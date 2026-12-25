@@ -2596,6 +2596,530 @@ msgstr "[ĥôôķ îţ ~]"
 msgid "That one goes on later."
 msgstr "[Ţĥàţ ôñé ĝôéš ôñ ļàţéŕ. ~~~~~]"
 
+#: planet/planets/tidewell/fun_chess.gd:192
+msgid "open the bottle"
+msgstr "[ôþéñ ţĥé bôţţļé ~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Something over there went clink."
+msgstr "[Šôméţĥîñĝ ôvéŕ ţĥéŕé ŵéñţ çļîñķ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Was it me?"
+msgstr "[Ŵàš îţ mé? ~]"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Not this time."
+msgstr "[Ñôţ ţĥîš ţîmé. ~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "That clink again. I thought they had stopped writing."
+msgstr "[Ţĥàţ çļîñķ àĝàîñ. Î ţĥôûĝĥţ ţĥéý ĥàð šţôþþéð ŵŕîţîñĝ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "Maybe the sea is slow."
+msgstr "[Màýbé ţĥé šéà îš šļôŵ. ~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Clink. That's number twelve."
+msgstr "[Çļîñķ. Ţĥàţ'š ñûmbéŕ ţŵéļvé. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Is it Hedda or Jory?"
+msgstr "[Îš îţ Ĥéððà ôŕ Ĵôŕý? ~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "It's Jory's turn."
+msgstr "[Îţ'š Ĵôŕý'š ţûŕñ. ~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:360
+msgid "The board from the letter is still standing at %s."
+msgstr "[Ţĥé bôàŕð ƒŕôm ţĥé ļéţţéŕ îš šţîļļ šţàñðîñĝ àţ %s. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:362
+msgid "Six bottles so far. The sea takes its time with the rest."
+msgstr "[Šîx bôţţļéš šô ƒàŕ. Ţĥé šéà ţàķéš îţš ţîmé ŵîţĥ ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:364
+msgid "That was the last bottle. The next move is yours, at %s."
+msgstr "[Ţĥàţ ŵàš ţĥé ļàšţ bôţţļé. Ţĥé ñéxţ môvé îš ýôûŕš, àţ %s. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+msgid "make the last move"
+msgstr "[màķé ţĥé ļàšţ môvé ~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:627
+msgid "read the note in the duck"
+msgstr "[ŕéàð ţĥé ñôţé îñ ţĥé ðûçķ ~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:629
+msgid "read Hedda's note again"
+msgstr "[ŕéàð Ĥéððà'š ñôţé àĝàîñ ~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:630
+msgid "look at the chess board"
+msgstr "[ļôôķ àţ ţĥé çĥéšš bôàŕð ~~~~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:645
+msgid "IN THE DUCK"
+msgstr "[ÎÑ ŢĤÉ ÐÛÇĶ ~]"
+
+#: planet/planets/tidewell/fun_chess.gd:650
+msgid "THE BOARD"
+msgstr "[ŢĤÉ BÔÀŔÐ ~]"
+
+#: planet/planets/tidewell/fun_chess.gd:655
+msgid "White has won"
+msgstr "[Ŵĥîţé ĥàš ŵôñ ~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "White to move"
+msgstr "[Ŵĥîţé ţô môvé ~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "Black to move"
+msgstr "[Bļàçķ ţô môvé ~~]"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "So who won?"
+msgstr "[Šô ŵĥô ŵôñ? ~]"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "Both of them, I think."
+msgstr "[Bôţĥ ôƒ ţĥém, Î ţĥîñķ. ~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid "White pawn to e4"
+msgstr "[Ŵĥîţé þàŵñ ţô é4 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid ""
+"Jory,\n"
+"\n"
+"this is not a letter. We are not speaking. It is a move.\n"
+"\n"
+"The board is still on its crate at Corran Rig, where you walked off in the middle of Sunday. The rig crew will move the pieces for us. They made them, so be polite.\n"
+"\n"
+"My second knight is missing. I am using a rubber duck until somebody owns up.\n"
+"\n"
+"Hedda, Tern Light"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"ţĥîš îš ñôţ à ļéţţéŕ. Ŵé àŕé ñôţ šþéàķîñĝ. Îţ îš à môvé.\n"
+"\n"
+"Ţĥé bôàŕð îš šţîļļ ôñ îţš çŕàţé àţ Çôŕŕàñ Ŕîĝ, ŵĥéŕé ýôû ŵàļķéð ôƒƒ îñ ţĥé mîððļé ôƒ Šûñðàý. Ţĥé ŕîĝ çŕéŵ ŵîļļ môvé ţĥé þîéçéš ƒôŕ ûš. Ţĥéý màðé ţĥém, šô bé þôļîţé.\n"
+"\n"
+"Mý šéçôñð ķñîĝĥţ îš mîššîñĝ. Î àm ûšîñĝ à ŕûbbéŕ ðûçķ ûñţîļ šômébôðý ôŵñš ûþ.\n"
+"\n"
+"Ĥéððà, Ţéŕñ Ļîĝĥţ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid "Black pawn to e5"
+msgstr "[Bļàçķ þàŵñ ţô é5 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid ""
+"Hedda,\n"
+"\n"
+"I did not walk off. I left, slowly, with my hat on.\n"
+"\n"
+"My pawn is standing right in front of yours, so that it can't get any ideas.\n"
+"\n"
+"I know nothing about a knight. And I have thrown your bottle back in the sea. I don't keep letters from people I'm not speaking to.\n"
+"\n"
+"Jory, Old Ferry Dock"
+msgstr ""
+"[Ĥéððà,\n"
+"\n"
+"Î ðîð ñôţ ŵàļķ ôƒƒ. Î ļéƒţ, šļôŵļý, ŵîţĥ mý ĥàţ ôñ.\n"
+"\n"
+"Mý þàŵñ îš šţàñðîñĝ ŕîĝĥţ îñ ƒŕôñţ ôƒ ýôûŕš, šô ţĥàţ îţ çàñ'ţ ĝéţ àñý îðéàš.\n"
+"\n"
+"Î ķñôŵ ñôţĥîñĝ àbôûţ à ķñîĝĥţ. Àñð Î ĥàvé ţĥŕôŵñ ýôûŕ bôţţļé bàçķ îñ ţĥé šéà. Î ðôñ'ţ ķééþ ļéţţéŕš ƒŕôm þéôþļé Î'm ñôţ šþéàķîñĝ ţô.\n"
+"\n"
+"Ĵôŕý, Ôļð Féŕŕý Ðôçķ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid "White knight to f3"
+msgstr "[Ŵĥîţé ķñîĝĥţ ţô ƒ3 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid ""
+"Jory,\n"
+"\n"
+"then yours goes back in the sea too. Now we are even.\n"
+"\n"
+"This is the knight I still have. It is looking at your pawn. It doesn't think much of it.\n"
+"\n"
+"Your bottle took five months. The mail boat takes a day. But then Olga would know that we write, and we don't.\n"
+"\n"
+"Hedda"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"ţĥéñ ýôûŕš ĝôéš bàçķ îñ ţĥé šéà ţôô. Ñôŵ ŵé àŕé évéñ.\n"
+"\n"
+"Ţĥîš îš ţĥé ķñîĝĥţ Î šţîļļ ĥàvé. Îţ îš ļôôķîñĝ àţ ýôûŕ þàŵñ. Îţ ðôéšñ'ţ ţĥîñķ mûçĥ ôƒ îţ.\n"
+"\n"
+"Ýôûŕ bôţţļé ţôôķ ƒîvé môñţĥš. Ţĥé màîļ bôàţ ţàķéš à ðàý. Bûţ ţĥéñ Ôļĝà ŵôûļð ķñôŵ ţĥàţ ŵé ŵŕîţé, àñð ŵé ðôñ'ţ.\n"
+"\n"
+"Ĥéððà ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid "Black pawn to d6"
+msgstr "[Bļàçķ þàŵñ ţô ð6 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid ""
+"Hedda,\n"
+"\n"
+"this pawn looks after the other pawn. That is called a plan. You should get one.\n"
+"\n"
+"I thought about it all autumn. I also painted the dock, so don't imagine I was only thinking about you.\n"
+"\n"
+"There was a crab in your bottle. It seemed glad to be out of the conversation.\n"
+"\n"
+"Jory"
+msgstr ""
+"[Ĥéððà,\n"
+"\n"
+"ţĥîš þàŵñ ļôôķš àƒţéŕ ţĥé ôţĥéŕ þàŵñ. Ţĥàţ îš çàļļéð à þļàñ. Ýôû šĥôûļð ĝéţ ôñé.\n"
+"\n"
+"Î ţĥôûĝĥţ àbôûţ îţ àļļ àûţûmñ. Î àļšô þàîñţéð ţĥé ðôçķ, šô ðôñ'ţ îmàĝîñé Î ŵàš ôñļý ţĥîñķîñĝ àbôûţ ýôû.\n"
+"\n"
+"Ţĥéŕé ŵàš à çŕàb îñ ýôûŕ bôţţļé. Îţ šééméð ĝļàð ţô bé ôûţ ôƒ ţĥé çôñvéŕšàţîôñ.\n"
+"\n"
+"Ĵôŕý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid "White bishop to c4"
+msgstr "[Ŵĥîţé bîšĥôþ ţô ç4 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid ""
+"Jory,\n"
+"\n"
+"my bishop has a lovely view of your king from there.\n"
+"\n"
+"The crab was a present. You're welcome.\n"
+"\n"
+"I have looked at your dock through the telescope. You missed a bit, on the left, behind the ladder. I was not looking for you. You were just in front of it. On Tuesday you waved.\n"
+"\n"
+"Hedda"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"mý bîšĥôþ ĥàš à ļôvéļý vîéŵ ôƒ ýôûŕ ķîñĝ ƒŕôm ţĥéŕé.\n"
+"\n"
+"Ţĥé çŕàb ŵàš à þŕéšéñţ. Ýôû'ŕé ŵéļçômé.\n"
+"\n"
+"Î ĥàvé ļôôķéð àţ ýôûŕ ðôçķ ţĥŕôûĝĥ ţĥé ţéļéšçôþé. Ýôû mîššéð à bîţ, ôñ ţĥé ļéƒţ, béĥîñð ţĥé ļàððéŕ. Î ŵàš ñôţ ļôôķîñĝ ƒôŕ ýôû. Ýôû ŵéŕé ĵûšţ îñ ƒŕôñţ ôƒ îţ. Ôñ Ţûéšðàý ýôû ŵàvéð.\n"
+"\n"
+"Ĥéððà ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid "Black bishop to g4"
+msgstr "[Bļàçķ bîšĥôþ ţô ĝ4 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid ""
+"Hedda,\n"
+"\n"
+"now your knight can't move, because your queen is standing behind it. I read about it in a book. You could try one, instead of other people's docks.\n"
+"\n"
+"I have painted the bit behind the ladder. It needed doing anyway.\n"
+"\n"
+"That was not a wave. That was a wasp.\n"
+"\n"
+"Jory"
+msgstr ""
+"[Ĥéððà,\n"
+"\n"
+"ñôŵ ýôûŕ ķñîĝĥţ çàñ'ţ môvé, béçàûšé ýôûŕ qûééñ îš šţàñðîñĝ béĥîñð îţ. Î ŕéàð àbôûţ îţ îñ à bôôķ. Ýôû çôûļð ţŕý ôñé, îñšţéàð ôƒ ôţĥéŕ þéôþļé'š ðôçķš.\n"
+"\n"
+"Î ĥàvé þàîñţéð ţĥé bîţ béĥîñð ţĥé ļàððéŕ. Îţ ñééðéð ðôîñĝ àñýŵàý.\n"
+"\n"
+"Ţĥàţ ŵàš ñôţ à ŵàvé. Ţĥàţ ŵàš à ŵàšþ.\n"
+"\n"
+"Ĵôŕý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid "White duck to c3"
+msgstr "[Ŵĥîţé ðûçķ ţô ç3 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid ""
+"Jory,\n"
+"\n"
+"the duck has moved. The crew say it squeaked when it landed. They are very fond of it. That makes four years, and still nobody has owned up.\n"
+"\n"
+"It was a long winter. Not many boats come past the light now. I counted two, and one of them was a door.\n"
+"\n"
+"I saw the wasp again on Tuesday. I waved back at it.\n"
+"\n"
+"Hedda"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"ţĥé ðûçķ ĥàš môvéð. Ţĥé çŕéŵ šàý îţ šqûéàķéð ŵĥéñ îţ ļàñðéð. Ţĥéý àŕé véŕý ƒôñð ôƒ îţ. Ţĥàţ màķéš ƒôûŕ ýéàŕš, àñð šţîļļ ñôbôðý ĥàš ôŵñéð ûþ.\n"
+"\n"
+"Îţ ŵàš à ļôñĝ ŵîñţéŕ. Ñôţ màñý bôàţš çômé þàšţ ţĥé ļîĝĥţ ñôŵ. Î çôûñţéð ţŵô, àñð ôñé ôƒ ţĥém ŵàš à ðôôŕ.\n"
+"\n"
+"Î šàŵ ţĥé ŵàšþ àĝàîñ ôñ Ţûéšðàý. Î ŵàvéð bàçķ àţ îţ.\n"
+"\n"
+"Ĥéððà ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid "Black pawn to g6"
+msgstr "[Bļàçķ þàŵñ ţô ĝ6 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid ""
+"Hedda,\n"
+"\n"
+"it is a small move. I had a better one, but I spilled tea on it.\n"
+"\n"
+"The dock is quiet. In the evenings I play your side as well, to see what you will do. You never do it.\n"
+"\n"
+"I have looked in the rules. There is nothing in them about ducks. I looked twice, because I had the time.\n"
+"\n"
+"The wasp says hello.\n"
+"\n"
+"Jory"
+msgstr ""
+"[Ĥéððà,\n"
+"\n"
+"îţ îš à šmàļļ môvé. Î ĥàð à béţţéŕ ôñé, bûţ Î šþîļļéð ţéà ôñ îţ.\n"
+"\n"
+"Ţĥé ðôçķ îš qûîéţ. Îñ ţĥé évéñîñĝš Î þļàý ýôûŕ šîðé àš ŵéļļ, ţô šéé ŵĥàţ ýôû ŵîļļ ðô. Ýôû ñévéŕ ðô îţ.\n"
+"\n"
+"Î ĥàvé ļôôķéð îñ ţĥé ŕûļéš. Ţĥéŕé îš ñôţĥîñĝ îñ ţĥém àbôûţ ðûçķš. Î ļôôķéð ţŵîçé, béçàûšé Î ĥàð ţĥé ţîmé.\n"
+"\n"
+"Ţĥé ŵàšþ šàýš ĥéļļô.\n"
+"\n"
+"Ĵôŕý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid "White knight takes the pawn on e5"
+msgstr "[Ŵĥîţé ķñîĝĥţ ţàķéš ţĥé þàŵñ ôñ é5 ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid ""
+"Jory,\n"
+"\n"
+"yes, I know what was standing behind that knight. Yes, I looked. No, I have not been drinking the lamp oil.\n"
+"\n"
+"I expect you will have something to say about this. Please use a big bottle.\n"
+"\n"
+"Hedda"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"ýéš, Î ķñôŵ ŵĥàţ ŵàš šţàñðîñĝ béĥîñð ţĥàţ ķñîĝĥţ. Ýéš, Î ļôôķéð. Ñô, Î ĥàvé ñôţ bééñ ðŕîñķîñĝ ţĥé ļàmþ ôîļ.\n"
+"\n"
+"Î éxþéçţ ýôû ŵîļļ ĥàvé šôméţĥîñĝ ţô šàý àbôûţ ţĥîš. Þļéàšé ûšé à bîĝ bôţţļé.\n"
+"\n"
+"Ĥéððà ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid "Black bishop takes the QUEEN on d1"
+msgstr "[Bļàçķ bîšĥôþ ţàķéš ţĥé QÛÉÉÑ ôñ ð1 ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid ""
+"HEDDA!\n"
+"\n"
+"Your queen! I read your letter eleven times to be sure. Then I ran round the dock. Then I told everybody. There are only four of us left, so it didn't take long.\n"
+"\n"
+"Seven years I have waited for this. I shall be unbearable.\n"
+"\n"
+"Are you all right, though? It isn't like you. If you are ill, light the lamp twice. I'll be looking.\n"
+"\n"
+"Jory"
+msgstr ""
+"[ĤÉÐÐÀ!\n"
+"\n"
+"Ýôûŕ qûééñ! Î ŕéàð ýôûŕ ļéţţéŕ éļévéñ ţîméš ţô bé šûŕé. Ţĥéñ Î ŕàñ ŕôûñð ţĥé ðôçķ. Ţĥéñ Î ţôļð évéŕýbôðý. Ţĥéŕé àŕé ôñļý ƒôûŕ ôƒ ûš ļéƒţ, šô îţ ðîðñ'ţ ţàķé ļôñĝ.\n"
+"\n"
+"Šévéñ ýéàŕš Î ĥàvé ŵàîţéð ƒôŕ ţĥîš. Î šĥàļļ bé ûñbéàŕàbļé.\n"
+"\n"
+"Àŕé ýôû àļļ ŕîĝĥţ, ţĥôûĝĥ? Îţ îšñ'ţ ļîķé ýôû. Îƒ ýôû àŕé îļļ, ļîĝĥţ ţĥé ļàmþ ţŵîçé. Î'ļļ bé ļôôķîñĝ.\n"
+"\n"
+"Ĵôŕý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid "White bishop takes the pawn on f7. Check."
+msgstr "[Ŵĥîţé bîšĥôþ ţàķéš ţĥé þàŵñ ôñ ƒ7. Çĥéçķ. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid ""
+"Jory,\n"
+"\n"
+"I am not ill. But I lit the lamp twice, to see if you really would be looking. You were on the dock before I got to the window.\n"
+"\n"
+"Now count the squares your king can go to. Take your time. It won't take much.\n"
+"\n"
+"They have written to me about the last ferry. I told them I can't leave. I am in the middle of a game.\n"
+"\n"
+"Hedda"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"Î àm ñôţ îļļ. Bûţ Î ļîţ ţĥé ļàmþ ţŵîçé, ţô šéé îƒ ýôû ŕéàļļý ŵôûļð bé ļôôķîñĝ. Ýôû ŵéŕé ôñ ţĥé ðôçķ béƒôŕé Î ĝôţ ţô ţĥé ŵîñðôŵ.\n"
+"\n"
+"Ñôŵ çôûñţ ţĥé šqûàŕéš ýôûŕ ķîñĝ çàñ ĝô ţô. Ţàķé ýôûŕ ţîmé. Îţ ŵôñ'ţ ţàķé mûçĥ.\n"
+"\n"
+"Ţĥéý ĥàvé ŵŕîţţéñ ţô mé àbôûţ ţĥé ļàšţ ƒéŕŕý. Î ţôļð ţĥém Î çàñ'ţ ļéàvé. Î àm îñ ţĥé mîððļé ôƒ à ĝàmé.\n"
+"\n"
+"Ĥéððà ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid "Black king to e7"
+msgstr "[Bļàçķ ķîñĝ ţô é7 ~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid ""
+"Hedda,\n"
+"\n"
+"it is the only square I have. I counted for a week and it stayed one.\n"
+"\n"
+"I can see your next move. I think I saw it when I took the queen. You will make it, and then the game is over, and I have no reason to go and look at the water in the morning.\n"
+"\n"
+"So here is your knight. I took it that Sunday, so that you would have to write and ask for it back. You did, for nine years. I copied out every letter before I threw it in.\n"
+"\n"
+"It is your move. There is no hurry.\n"
+"\n"
+"Jory"
+msgstr ""
+"[Ĥéððà,\n"
+"\n"
+"îţ îš ţĥé ôñļý šqûàŕé Î ĥàvé. Î çôûñţéð ƒôŕ à ŵééķ àñð îţ šţàýéð ôñé.\n"
+"\n"
+"Î çàñ šéé ýôûŕ ñéxţ môvé. Î ţĥîñķ Î šàŵ îţ ŵĥéñ Î ţôôķ ţĥé qûééñ. Ýôû ŵîļļ màķé îţ, àñð ţĥéñ ţĥé ĝàmé îš ôvéŕ, àñð Î ĥàvé ñô ŕéàšôñ ţô ĝô àñð ļôôķ àţ ţĥé ŵàţéŕ îñ ţĥé môŕñîñĝ.\n"
+"\n"
+"Šô ĥéŕé îš ýôûŕ ķñîĝĥţ. Î ţôôķ îţ ţĥàţ Šûñðàý, šô ţĥàţ ýôû ŵôûļð ĥàvé ţô ŵŕîţé àñð àšķ ƒôŕ îţ bàçķ. Ýôû ðîð, ƒôŕ ñîñé ýéàŕš. Î çôþîéð ôûţ évéŕý ļéţţéŕ béƒôŕé Î ţĥŕéŵ îţ îñ.\n"
+"\n"
+"Îţ îš ýôûŕ môvé. Ţĥéŕé îš ñô ĥûŕŕý.\n"
+"\n"
+"Ĵôŕý ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid "White duck to d5. Checkmate."
+msgstr "[Ŵĥîţé ðûçķ ţô ð5. Çĥéçķmàţé. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid ""
+"Jory,\n"
+"\n"
+"I have had this move ready since you took my queen. I never sent it. If I win, you stop writing.\n"
+"\n"
+"I knew about the knight. It was sticking out of your pocket.\n"
+"\n"
+"They have put us on the ferry on Friday, and I asked for the seat next to yours. Bring the letters. I'll bring something to talk about that isn't chess.\n"
+"\n"
+"Whoever finds this: I put the pieces back to the start, so that you had to read it all first. I hope you made the move for me. I would like to have won.\n"
+"\n"
+"Hedda"
+msgstr ""
+"[Ĵôŕý,\n"
+"\n"
+"Î ĥàvé ĥàð ţĥîš môvé ŕéàðý šîñçé ýôû ţôôķ mý qûééñ. Î ñévéŕ šéñţ îţ. Îƒ Î ŵîñ, ýôû šţôþ ŵŕîţîñĝ.\n"
+"\n"
+"Î ķñéŵ àbôûţ ţĥé ķñîĝĥţ. Îţ ŵàš šţîçķîñĝ ôûţ ôƒ ýôûŕ þôçķéţ.\n"
+"\n"
+"Ţĥéý ĥàvé þûţ ûš ôñ ţĥé ƒéŕŕý ôñ Fŕîðàý, àñð Î àšķéð ƒôŕ ţĥé šéàţ ñéxţ ţô ýôûŕš. Bŕîñĝ ţĥé ļéţţéŕš. Î'ļļ bŕîñĝ šôméţĥîñĝ ţô ţàļķ àbôûţ ţĥàţ îšñ'ţ çĥéšš.\n"
+"\n"
+"Ŵĥôévéŕ ƒîñðš ţĥîš: Î þûţ ţĥé þîéçéš bàçķ ţô ţĥé šţàŕţ, šô ţĥàţ ýôû ĥàð ţô ŕéàð îţ àļļ ƒîŕšţ. Î ĥôþé ýôû màðé ţĥé môvé ƒôŕ mé. Î ŵôûļð ļîķé ţô ĥàvé ŵôñ.\n"
+"\n"
+"Ĥéððà ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:37
+msgid ""
+"A chess board on a crate, all set up. The pieces are caps, nuts, taps and spark plugs. One white knight is a rubber duck.\n"
+"\n"
+"Nobody has moved yet."
+msgstr ""
+"[À çĥéšš bôàŕð ôñ à çŕàţé, àļļ šéţ ûþ. Ţĥé þîéçéš àŕé çàþš, ñûţš, ţàþš àñð šþàŕķ þļûĝš. Ôñé ŵĥîţé ķñîĝĥţ îš à ŕûbbéŕ ðûçķ.\n"
+"\n"
+"Ñôbôðý ĥàš môvéð ýéţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:38
+msgid "One white pawn has gone forward. It looks lonely."
+msgstr "[Ôñé ŵĥîţé þàŵñ ĥàš ĝôñé ƒôŕŵàŕð. Îţ ļôôķš ļôñéļý. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:39
+msgid "Two bottle caps, nose to nose. Neither of them is going to say sorry first."
+msgstr "[Ţŵô bôţţļé çàþš, ñôšé ţô ñôšé. Ñéîţĥéŕ ôƒ ţĥém îš ĝôîñĝ ţô šàý šôŕŕý ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:40
+msgid "A white knight is out. It is a tap. It is a very good tap."
+msgstr "[À ŵĥîţé ķñîĝĥţ îš ôûţ. Îţ îš à ţàþ. Îţ îš à véŕý ĝôôð ţàþ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:41
+msgid "Black has a plan now. It is two bottle caps."
+msgstr "[Bļàçķ ĥàš à þļàñ ñôŵ. Îţ îš ţŵô bôţţļé çàþš. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:42
+msgid "The white bishop is staring down the whole board at Black's king."
+msgstr "[Ţĥé ŵĥîţé bîšĥôþ îš šţàŕîñĝ ðôŵñ ţĥé ŵĥôļé bôàŕð àţ Bļàçķ'š ķîñĝ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:43
+msgid "Black's bishop is leaning on the white knight. The white queen stands right behind it."
+msgstr "[Bļàçķ'š bîšĥôþ îš ļéàñîñĝ ôñ ţĥé ŵĥîţé ķñîĝĥţ. Ţĥé ŵĥîţé qûééñ šţàñðš ŕîĝĥţ béĥîñð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:44
+msgid "The duck has moved. It sits on c3 as if it had always been a horse."
+msgstr "[Ţĥé ðûçķ ĥàš môvéð. Îţ šîţš ôñ ç3 àš îƒ îţ ĥàð àļŵàýš bééñ à ĥôŕšé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:45
+msgid "A small move for Black. There is a tea stain on g6."
+msgstr "[À šmàļļ môvé ƒôŕ Bļàçķ. Ţĥéŕé îš à ţéà šţàîñ ôñ ĝ6. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:46
+msgid "The white knight has jumped away and left the white queen standing there. That can't be right."
+msgstr "[Ţĥé ŵĥîţé ķñîĝĥţ ĥàš ĵûmþéð àŵàý àñð ļéƒţ ţĥé ŵĥîţé qûééñ šţàñðîñĝ ţĥéŕé. Ţĥàţ çàñ'ţ bé ŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:47
+msgid "The white queen lies beside the board. It takes a moment to see that White isn't worried."
+msgstr "[Ţĥé ŵĥîţé qûééñ ļîéš béšîðé ţĥé bôàŕð. Îţ ţàķéš à môméñţ ţô šéé ţĥàţ Ŵĥîţé îšñ'ţ ŵôŕŕîéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:48
+msgid "Check. Black's king has one square left. Count them again: one."
+msgstr "[Çĥéçķ. Bļàçķ'š ķîñĝ ĥàš ôñé šqûàŕé ļéƒţ. Çôûñţ ţĥém àĝàîñ: ôñé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:49
+msgid ""
+"Black's king stands on e7. There is nothing left to do but win.\n"
+"\n"
+"The duck is looking at d5."
+msgstr ""
+"[Bļàçķ'š ķîñĝ šţàñðš ôñ é7. Ţĥéŕé îš ñôţĥîñĝ ļéƒţ ţô ðô bûţ ŵîñ.\n"
+"\n"
+"Ţĥé ðûçķ îš ļôôķîñĝ àţ ð5. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:50
+msgid ""
+"Checkmate, by a duck.\n"
+"\n"
+"Black's king is lying down. It doesn't look unhappy about it."
+msgstr ""
+"[Çĥéçķmàţé, bý à ðûçķ.\n"
+"\n"
+"Bļàçķ'š ķîñĝ îš ļýîñĝ ðôŵñ. Îţ ðôéšñ'ţ ļôôķ ûñĥàþþý àbôûţ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:55
+msgid "On the slate: \"Waiting for the post.\""
+msgstr "[Ôñ ţĥé šļàţé: \"Ŵàîţîñĝ ƒôŕ ţĥé þôšţ.\" ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:59
+msgid "On the slate: \"No bottle yet from %s.\""
+msgstr "[Ôñ ţĥé šļàţé: \"Ñô bôţţļé ýéţ ƒŕôm %s.\" ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_chess_words.gd:63
+msgid "BOTTLE %d OF %d"
+msgstr "[BÔŢŢĻÉ %d ÔF %d ~~]"
+
 #: planet/planets/tidewell/grove_run.gd:353
 msgid "%s   plant the mangrove"
 msgstr "[%s   þļàñţ ţĥé màñĝŕôvé ~~~~~]"
@@ -3081,35 +3605,27 @@ msgstr ""
 "\n"
 "Àļļ ôƒƒ. Çôûñţéð ţŵîçé. Ţĥéý ţôôķ ûš šţŕàîĝĥţ ţô ţĥé bîĝ šĥîþ. Ļéţ ţĥé ôļð ĝîŕļ ĥàvé ĥéŕ ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:360
+#: planet/planets/tidewell/mail_run.gd:387
 msgid "%s   step off"
 msgstr "[%s   šţéþ ôƒƒ ~~]"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   get the mail boat going"
 msgstr "[%s   ĝéţ ţĥé màîļ bôàţ ĝôîñĝ ~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   take the wheel"
 msgstr "[%s   ţàķé ţĥé ŵĥééļ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:449
-msgid "%s   haul the sack aboard"
-msgstr "[%s   ĥàûļ ţĥé šàçķ àbôàŕð ~~~~~~]"
-
-#: planet/planets/tidewell/mail_run.gd:454
-msgid "%s   raise the bell buoy"
-msgstr "[%s   ŕàîšé ţĥé béļļ bûôý ~~~~~]"
-
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   open the letter box"
 msgstr "[%s   ôþéñ ţĥé ļéţţéŕ bôx ~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   post the letter"
 msgstr "[%s   þôšţ ţĥé ļéţţéŕ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:540
+#: planet/planets/tidewell/mail_run.gd:603
 msgid "A postcard: %s"
 msgstr "[À þôšţçàŕð: %s ~~]"
 
@@ -3322,6 +3838,74 @@ msgstr "[\"Ţéļļ ţĥé ļîĝĥţĥôûšé Î šàîð ĝôôð ñîĝĥţ.
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "[\"Îƒ ýôû ƒîñð ţĥîš, ŵŕîţé bàçķ. Î ĥàvé àļļ ţĥé ţîmé îñ ţĥé ŵôŕļð.\" ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:43
+msgid "%s   haul the sack aboard"
+msgstr "[%s   ĥàûļ ţĥé šàçķ àbôàŕð ~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:45
+msgid "%s   fish out the lunch box"
+msgstr "[%s   ƒîšĥ ôûţ ţĥé ļûñçĥ bôx ~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:47
+msgid "%s   pull the seat aboard"
+msgstr "[%s   þûļļ ţĥé šéàţ àbôàŕð ~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:49 planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "[%s   þîçķ ûþ ţĥé ţôý bôàţ ~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:51
+msgid "%s   haul in the flags"
+msgstr "[%s   ĥàûļ îñ ţĥé ƒļàĝš ~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:53
+msgid "%s   light the lamp buoy"
+msgstr "[%s   ļîĝĥţ ţĥé ļàmþ bûôý ~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:54
+msgid "%s   raise the bell buoy"
+msgstr "[%s   ŕàîšé ţĥé béļļ bûôý ~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:62
+msgid "A lunch box with Mr. Haddow's name on it. Something with a beak has opened it."
+msgstr "[À ļûñçĥ bôx ŵîţĥ Mŕ. Ĥàððôŵ'š ñàmé ôñ îţ. Šôméţĥîñĝ ŵîţĥ à béàķ ĥàš ôþéñéð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:63
+msgid "Another lunch box. The note inside says: \"For the gulls. Don't tell the harbour office.\""
+msgstr "[Àñôţĥéŕ ļûñçĥ bôx. Ţĥé ñôţé îñšîðé šàýš: \"Fôŕ ţĥé ĝûļļš. Ðôñ'ţ ţéļļ ţĥé ĥàŕbôûŕ ôƒƒîçé.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:67
+msgid "A seat from the ferry. Somebody scratched \"best view\" into the back."
+msgstr "[À šéàţ ƒŕôm ţĥé ƒéŕŕý. Šômébôðý šçŕàţçĥéð \"béšţ vîéŵ\" îñţô ţĥé bàçķ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:68
+msgid "Another ferry seat. The cushion was knitted by hand."
+msgstr "[Àñôţĥéŕ ƒéŕŕý šéàţ. Ţĥé çûšĥîôñ ŵàš ķñîţţéð bý ĥàñð. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:69
+msgid "A third seat. That made room for six more people."
+msgstr "[À ţĥîŕð šéàţ. Ţĥàţ màðé ŕôôm ƒôŕ šîx môŕé þéôþļé. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:73
+msgid "A toy boat with a paper sail. On its side it says: Pim the First."
+msgstr "[À ţôý bôàţ ŵîţĥ à þàþéŕ šàîļ. Ôñ îţš šîðé îţ šàýš: Þîm ţĥé Fîŕšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:74
+msgid "Another toy boat: Pim the Faster. It has a bigger sail."
+msgstr "[Àñôţĥéŕ ţôý bôàţ: Þîm ţĥé Fàšţéŕ. Îţ ĥàš à bîĝĝéŕ šàîļ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:75
+msgid "The third toy boat: Pim the Unsinkable. It has been mended twice."
+msgstr "[Ţĥé ţĥîŕð ţôý bôàţ: Þîm ţĥé Ûñšîñķàbļé. Îţ ĥàš bééñ méñðéð ţŵîçé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:79
+msgid "A string of flags. It goes from the mast to the bow."
+msgstr "[À šţŕîñĝ ôƒ ƒļàĝš. Îţ ĝôéš ƒŕôm ţĥé màšţ ţô ţĥé bôŵ. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/mail_words.gd:80
+msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
+msgstr "[Ţĥé ôţĥéŕ šţŕîñĝ ôƒ ƒļàĝš. Ñôŵ šĥé ļôôķš ļîķé à bôàţ ţĥàţ šômébôðý îš ŵàîţîñĝ ƒôŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"
@@ -4161,10 +4745,6 @@ msgstr "[ţûŕñ ţĥé ļîĝĥţ ~~]"
 msgid "%s   set the crate upright"
 msgstr "[%s   šéţ ţĥé çŕàţé ûþŕîĝĥţ ~~~~~~]"
 
-#: planet/planets/tidewell/wind_words.gd:14
-msgid "%s   pick up the toy boat"
-msgstr "[%s   þîçķ ûþ ţĥé ţôý bôàţ ~~~~~~]"
-
 #: planet/planets/tidewell/wind_words.gd:15
 msgid "%s   pull the boots out"
 msgstr "[%s   þûļļ ţĥé bôôţš ôûţ ~~~~~]"
@@ -4529,137 +5109,137 @@ msgstr "[Ñéŵ: %s ~]"
 msgid "New Lumi design: %s"
 msgstr "[Ñéŵ Ļûmî ðéšîĝñ: %s ~~~~]"
 
-#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1909 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:299 story/objectives.gd:1909 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "[Çļéàñ %d ĥéx ƒîŕšţ. ~~~~]"
 msgstr[1] "[Çļéàñ %d ĥéxéš ƒîŕšţ. ~~~~]"
 
-#: planet/sites/hub_purpose.gd:301
+#: planet/sites/hub_purpose.gd:302
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "[Çļéàñ ĥéxéš ĥéŕé ţô ŵàķé ţĥé %s: %d / %d ~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:303
+#: planet/sites/hub_purpose.gd:304
 msgid "Repair an outpost here: %d / %d"
 msgstr "[Ŕéþàîŕ àñ ôûţþôšţ ĥéŕé: %d / %d ~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:306
+#: planet/sites/hub_purpose.gd:307
 msgid "Build the trash bin on the marked spot."
 msgstr "[Bûîļð ţĥé ţŕàšĥ bîñ ôñ ţĥé màŕķéð šþôţ. ~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:307
+#: planet/sites/hub_purpose.gd:308
 msgid "Build on the marked spot: %s (%s)"
 msgstr "[Bûîļð ôñ ţĥé màŕķéð šþôţ: %s (%s) ~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:310
+#: planet/sites/hub_purpose.gd:311
 msgid "Build a %s at the Bot Bay"
 msgstr "[Bûîļð à %s àţ ţĥé Bôţ Bàý ~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: planet/sites/hub_purpose.gd:313 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
 #: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "[Bûîļð à ŕôbôţ àţ ţĥé Bôţ Bàý ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:313
+#: planet/sites/hub_purpose.gd:314
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "[Bûîļð ŕôbôţš àţ ţĥé Bôţ Bàý: %d / %d ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:318
+#: planet/sites/hub_purpose.gd:319
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ, ţĥéñ ŵàķé ţĥé %s ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:368
+#: planet/sites/hub_purpose.gd:320 systems/homeward.gd:368
 msgid "Wake the %s (%s)"
 msgstr "[Ŵàķé ţĥé %s (%s) ~~~]"
 
-#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:1194
+#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1194
 msgid "E   Wake the %s  (%s)"
 msgstr "E   [Ŵàķé ţĥé %s  (%s) ~~~]"
 
-#: planet/sites/hub_purpose.gd:371
+#: planet/sites/hub_purpose.gd:372
 msgid "%s: asleep. %s"
 msgstr "[%s: àšļééþ. %s ~~]"
 
-#: planet/sites/hub_purpose.gd:376
+#: planet/sites/hub_purpose.gd:377
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr "[Ţĥé ŕôçķéţ çàñ šûþþļý ôñļý %d bàšéš. Ûþĝŕàðé îţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:392
+#: planet/sites/hub_purpose.gd:393
 msgid "Waking the %s needs %s."
 msgstr "[Ŵàķîñĝ ţĥé %s ñééðš %s. ~~~~~]"
 
-#: planet/sites/hub_purpose.gd:420
+#: planet/sites/hub_purpose.gd:421
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "[%s îš àŵàķé. %s ķééþš çļéàñîñĝ àƒţéŕ ýôû ļéàvé. ~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:462
+#: planet/sites/hub_purpose.gd:463
 msgid "%s grows: level %d."
 msgstr "[%s ĝŕôŵš: ļévéļ %d. ~~~~]"
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:528
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "[Çļéàñš bý îţšéļƒ · %.1f ĥéxéš/mîñ ~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:530
+#: planet/sites/hub_purpose.gd:531
 msgid "%s · about %.1f hexes/min total"
 msgstr "[%s · àbôûţ %.1f ĥéxéš/mîñ ţôţàļ ~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:535
+#: planet/sites/hub_purpose.gd:536
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "[%d ŕôbôţ ŵôŕķîñĝ ~~~]"
 msgstr[1] "[%d ŕôbôţš ŵôŕķîñĝ ~~~]"
 
-#: planet/sites/hub_purpose.gd:557
+#: planet/sites/hub_purpose.gd:558
 msgid "All clean. The crew is waiting for you."
 msgstr "[Àļļ çļéàñ. Ţĥé çŕéŵ îš ŵàîţîñĝ ƒôŕ ýôû. ~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:559
+#: planet/sites/hub_purpose.gd:560
 msgid "Home: %s%% clean"
 msgstr "[Ĥômé: %s%% çļéàñ ~~~]"
 
-#: planet/sites/hub_purpose.gd:561
+#: planet/sites/hub_purpose.gd:562
 msgid "Awake: %s%% clean"
 msgstr "[Àŵàķé: %s%% çļéàñ ~~~]"
 
-#: planet/sites/hub_purpose.gd:563 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:564 ui/rocket_picker.gd:222
 msgid "New"
 msgstr "[Ñéŵ ~]"
 
-#: planet/sites/hub_purpose.gd:566
+#: planet/sites/hub_purpose.gd:567
 msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:587 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
+#: planet/sites/hub_purpose.gd:588 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
 #: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
-#: planet/sites/hub_purpose.gd:590
+#: planet/sites/hub_purpose.gd:591
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:592 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:593 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr "[%s   %s%% ÇĻÉÀÑ ~~]"
 
-#: planet/sites/hub_purpose.gd:726
+#: planet/sites/hub_purpose.gd:732
 msgid "This base is awake. Next: fly to %s."
 msgstr "[Ţĥîš bàšé îš àŵàķé. Ñéxţ: ƒļý ţô %s. ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:733 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:739 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš àŕé àŵàķé. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1080
+#: planet/sites/hub_purpose.gd:1139
 msgid "100% restored"
 msgstr "[100% ŕéšţôŕéð ~~]"
 
-#: planet/sites/hub_purpose.gd:1087
+#: planet/sites/hub_purpose.gd:1146
 msgid "%s · Base areas · %s%% clean"
 msgstr "[%s · Bàšé àŕéàš · %s%% çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1097
+#: planet/sites/hub_purpose.gd:1156
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
@@ -35925,6 +36505,18 @@ msgstr "[Ţĥé bôàţš ĥéŕé šţééŕéð ĥômé bý à béļļ. Ļéţ
 msgid "The bell is ringing. The outer islands can hear it."
 msgstr "[Ţĥé béļļ îš ŕîñĝîñĝ. Ţĥé ôûţéŕ îšļàñðš çàñ ĥéàŕ îţ. ~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].title data/planets/tidewell/route.json:objectives[tw_mail_boat].short
+msgid "The mail boat"
+msgstr "[Ţĥé màîļ bôàţ ~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
+msgid "Seven letters and one old boat, Lumi. Let's see if she still sails."
+msgstr "[Šévéñ ļéţţéŕš àñð ôñé ôļð bôàţ, Ļûmî. Ļéţ'š šéé îƒ šĥé šţîļļ šàîļš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+msgid "The first letter is home, and the first bells are ringing."
+msgstr "[Ţĥé ƒîŕšţ ļéţţéŕ îš ĥômé, àñð ţĥé ƒîŕšţ béļļš àŕé ŕîñĝîñĝ. ~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].title
 msgid "The outer islands"
 msgstr "[Ţĥé ôûţéŕ îšļàñðš ~~~]"
@@ -35937,15 +36529,15 @@ msgstr "[Ţĥŕéé môŕé îšļàñðš, Ļûmî. À çĥîļð ŵŕôţé ţ
 msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
 msgstr "[Þîm'š Ĥîļļ, ţĥé ƒéŕŕý ðôçķ àñð ţĥé ķéļþ béðš àŕé àŵàķé. ~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].title
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].title
 msgid "The last mail"
 msgstr "[Ţĥé ļàšţ màîļ ~~]"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
-msgid "The islands are awake. They only need somebody to sail between them."
-msgstr "[Ţĥé îšļàñðš àŕé àŵàķé. Ţĥéý ôñļý ñééð šômébôðý ţô šàîļ béţŵééñ ţĥém. ~~~~~~~~~~~~~~~~~~~~~]"
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].line
+msgid "The islands are awake, and three letters are left in the sack."
+msgstr "[Ţĥé îšļàñðš àŕé àŵàķé, àñð ţĥŕéé ļéţţéŕš àŕé ļéƒţ îñ ţĥé šàçķ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].done
 msgid "Every letter is home, and every bell on the sea is ringing."
 msgstr "[Évéŕý ļéţţéŕ îš ĥômé, àñð évéŕý béļļ ôñ ţĥé šéà îš ŕîñĝîñĝ. ~~~~~~~~~~~~~~~~~~]"
 
@@ -35961,18 +36553,6 @@ msgstr "[Ţĥé ţéŕñš ķééþ çîŕçļîñĝ ôvéŕ Ţéŕñ Ŕôçķš
 msgid "The terns have landed. Every nest under the light is full."
 msgstr "[Ţĥé ţéŕñš ĥàvé ļàñðéð. Évéŕý ñéšţ ûñðéŕ ţĥé ļîĝĥţ îš ƒûļļ. ~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
-msgid "The foreman's rhyme"
-msgstr "[Ţĥé ƒôŕémàñ'š ŕĥýmé ~~~~]"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still leaking. Somebody has to close the valves."
-msgstr "[Ţĥé ôļð çàññéŕý îš šţîļļ ļéàķîñĝ. Šômébôðý ĥàš ţô çļôšé ţĥé vàļvéš. ~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The valves are shut, and the bay is clearing."
-msgstr "[Ţĥé vàļvéš àŕé šĥûţ, àñð ţĥé bàý îš çļéàŕîñĝ. ~~~~~~~~~~~~~]"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
 msgstr "[Ţĥé šôñĝ ûñðéŕ ţĥé ŵàţéŕ ~~~~~]"
@@ -35984,6 +36564,18 @@ msgstr "[Ļîšţéñ ţô ţĥé ŕàðîô, Ļûmî. Šôméţĥîñĝ îš š
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
 msgid "Three whales are out in deep water, and they are not quiet about it."
 msgstr "[Ţĥŕéé ŵĥàļéš àŕé ôûţ îñ ðééþ ŵàţéŕ, àñð ţĥéý àŕé ñôţ qûîéţ àbôûţ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr "[Ţĥé ƒôŕémàñ'š ŕĥýmé ~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "[Ţĥé ôļð çàññéŕý îš šţîļļ ļéàķîñĝ. Šômébôðý ĥàš ţô çļôšé ţĥé vàļvéš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The valves are shut, and the bay is clearing."
+msgstr "[Ţĥé vàļvéš àŕé šĥûţ, àñð ţĥé bàý îš çļéàŕîñĝ. ~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -35997,18 +36589,6 @@ msgstr "[Màñĝŕôvéš ŵàļķ, Ļûmî. Véŕý šļôŵļý. Ļéţ'š ç�
 msgid "Five islets are green, and their roots keep the sea clean."
 msgstr "[Fîvé îšļéţš àŕé ĝŕééñ, àñð ţĥéîŕ ŕôôţš ķééþ ţĥé šéà çļéàñ. ~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
-msgid "The lost ferry"
-msgstr "[Ţĥé ļôšţ ƒéŕŕý ~~]"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
-msgid "The last ferry sailed into the fog. Let's find out where it went."
-msgstr "[Ţĥé ļàšţ ƒéŕŕý šàîļéð îñţô ţĥé ƒôĝ. Ļéţ'š ƒîñð ôûţ ŵĥéŕé îţ ŵéñţ. ~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
-msgid "The Marigold's bell hangs at the dock. Everyone got home."
-msgstr "[Ţĥé Màŕîĝôļð'š béļļ ĥàñĝš àţ ţĥé ðôçķ. Évéŕýôñé ĝôţ ĥômé. ~~~~~~~~~~~~~~~~~]"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_far].title
 msgid "The edge of the charts"
 msgstr "[Ţĥé éðĝé ôƒ ţĥé çĥàŕţš ~~~~~]"
@@ -36020,6 +36600,18 @@ msgstr "[Ôñé îšļàñð ļéƒţ. Ţĥé çĥàŕţš šţôþ ţĥéŕé, 
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "[Ţĥé Fàŕ Ļîĝĥţ îš šĥîñîñĝ. Ñôŵ ţĥé ŵĥôļé šéà çàñ ƒîñð îţš ŵàý ĥômé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
+msgid "The lost ferry"
+msgstr "[Ţĥé ļôšţ ƒéŕŕý ~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
+msgid "The last ferry sailed into the fog. Let's find out where it went."
+msgstr "[Ţĥé ļàšţ ƒéŕŕý šàîļéð îñţô ţĥé ƒôĝ. Ļéţ'š ƒîñð ôûţ ŵĥéŕé îţ ŵéñţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
+msgid "The Marigold's bell hangs at the dock. Everyone got home."
+msgstr "[Ţĥé Màŕîĝôļð'š béļļ ĥàñĝš àţ ţĥé ðôçķ. Évéŕýôñé ĝôţ ĥômé. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_wind].title
 msgid "The big wind"
@@ -36601,6 +37193,34 @@ msgstr "[Çļéàŕ ţĥé màŕķéð ĥéx. Ŕôbôţš àţ évéŕý bàšé
 msgid "The first islands are coming clean. You can see the shallows going green from the barge."
 msgstr "[Ţĥé ƒîŕšţ îšļàñðš àŕé çômîñĝ çļéàñ. Ýôû çàñ šéé ţĥé šĥàļļôŵš ĝôîñĝ ĝŕééñ ƒŕôm ţĥé bàŕĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
+msgid "Get the old mail boat going"
+msgstr "[Ĝéţ ţĥé ôļð màîļ bôàţ ĝôîñĝ ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "[Îţ ļîéš ôñ ţĥé ŵàţéŕ ôƒƒ ýôûŕ ƒîŕšţ bàšé. Fôļļôŵ ţĥé màŕķéŕ ţô îţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
+msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
+msgstr "[Ţĥéŕé îš àñ ôļð màîļ bôàţ ôƒƒ ţĥé ļàñðîñĝ, Ļûmî. Îţš šàçķš àŕé šţîļļ ƒûļļ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
+msgid "Sail the mail to Coral Reach"
+msgstr "[Šàîļ ţĥé màîļ ţô Çôŕàļ Ŕéàçĥ ~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
+msgid "Mail to Coral Reach"
+msgstr "[Màîļ ţô Çôŕàļ Ŕéàçĥ ~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
+msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
+msgstr "[Fôļļôŵ ţĥé çôŕķ ƒļôàţš. Ţĥé bôàţ çļéàŕš ţŕàšĥ àš îţ ĝôéš. Ŕàîšé ţĥé šûñķéñ béļļš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
+msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+msgstr "[Šévéñ ļéţţéŕš ñôbôðý bŕôûĝĥţ. Ţĥé ƒîŕšţ îš ƒôŕ Çôŕàļ Ŕéàçĥ. Ţĥé ôļð çàþţàîñ šţééŕéð bý ţĥé béļļš, šô ļéţ'š šţàñð ţĥém ûþ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
 msgstr "[Ŕûñ ţĥŕéé Ðŕéðĝéŕš ~~~]"
@@ -36628,6 +37248,22 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Ļévéļ 4 ôþéñš môŕ
 #: data/planets/tidewell/route.json:objectives[tw_base4].lines
 msgid "The salt works ran three shifts once. Build it up and it can run ours."
 msgstr "[Ţĥé šàļţ ŵôŕķš ŕàñ ţĥŕéé šĥîƒţš ôñçé. Bûîļð îţ ûþ àñð îţ çàñ ŕûñ ôûŕš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
+msgid "Sail the mail to North Quay"
+msgstr "[Šàîļ ţĥé màîļ ţô Ñôŕţĥ Qûàý ~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
+msgid "Mail to North Quay"
+msgstr "[Màîļ ţô Ñôŕţĥ Qûàý ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc
+msgid "Raise the bells. The lunch boxes in the water belong to Mr. Haddow."
+msgstr "[Ŕàîšé ţĥé béļļš. Ţĥé ļûñçĥ bôxéš îñ ţĥé ŵàţéŕ béļôñĝ ţô Mŕ. Ĥàððôŵ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
+msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+msgstr "[Ĥéàŕ ţĥàţ? À béļļ, àñð àñôţĥéŕ ôñé àñšŵéŕîñĝ. Ţĥé ñéxţ ļéţţéŕ îš à ŕéþļý ţô à çômþļàîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].text
 msgid "Grow the crew to fifteen robots"
@@ -36660,6 +37296,38 @@ msgstr "[Fôļļôŵ ţĥé màŕķéŕ ţô môŕé ţŕàšĥ. Éàçĥ çļé
 #: data/planets/tidewell/route.json:objectives[tw_pct15].lines
 msgid "The crew at Coral Reach saw a blue fish under the pier, Lumi. The first one back."
 msgstr "[Ţĥé çŕéŵ àţ Çôŕàļ Ŕéàçĥ šàŵ à bļûé ƒîšĥ ûñðéŕ ţĥé þîéŕ, Ļûmî. Ţĥé ƒîŕšţ ôñé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
+msgid "Sail the mail to the Old Ferry Dock"
+msgstr "[Šàîļ ţĥé màîļ ţô ţĥé Ôļð Féŕŕý Ðôçķ ~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
+msgid "Mail to the ferry dock"
+msgstr "[Màîļ ţô ţĥé ƒéŕŕý ðôçķ ~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc
+msgid "Raise the bells and pull the old ferry seats out of the water."
+msgstr "[Ŕàîšé ţĥé béļļš àñð þûļļ ţĥé ôļð ƒéŕŕý šéàţš ôûţ ôƒ ţĥé ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
+msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+msgstr "[Î ŵôûļð ĥàvé ļîķéð Mŕ. Ĥàððôŵ. Ţĥîš ôñé ĥàš ţĥé ƒéŕŕý'š šţàmþ ôñ îţ, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
+msgid "Sail the mail to the Ore Barge"
+msgstr "[Šàîļ ţĥé màîļ ţô ţĥé Ôŕé Bàŕĝé ~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
+msgid "Mail to the Ore Barge"
+msgstr "[Màîļ ţô ţĥé Ôŕé Bàŕĝé ~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
+msgid "The longest stretch. Light the lamp buoys for the night shift."
+msgstr "[Ţĥé ļôñĝéšţ šţŕéţçĥ. Ļîĝĥţ ţĥé ļàmþ bûôýš ƒôŕ ţĥé ñîĝĥţ šĥîƒţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
+msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+msgstr "[Ţĥéý ţôôķ ôûţ ţĥé šéàţš. Šô ţĥàţ îš ĥôŵ évéŕýôñé ĝôţ àŵàý. Ôñ ţô ţĥé bàŕĝé. Ţĥé ñîĝĥţ šĥîƒţ îš ôŵéð šômé màîļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].desc
 msgid "Workbench, Research tab. Keep a project running while you fly."
@@ -36701,82 +37369,6 @@ msgstr "[Bûîļð à ƒôûŕţĥ Ðŕéðĝéŕ àţ à Bôţ Bàý. Ţĥé ķ
 msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr "[Ţĥé ðŕéðĝîñĝ šçĥéðûļé çàļļéð ţĥé ķéļþ béðš ôvéŕbûŕðéñ. Î çàļļ ţĥém à ñûŕšéŕý. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
-msgid "Get the old mail boat going"
-msgstr "[Ĝéţ ţĥé ôļð màîļ bôàţ ĝôîñĝ ~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
-msgid "The mail boat"
-msgstr "[Ţĥé màîļ bôàţ ~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker to it."
-msgstr "[Îţ ļîéš ôñ ţĥé ŵàţéŕ ôƒƒ ýôûŕ ƒîŕšţ bàšé. Fôļļôŵ ţĥé màŕķéŕ ţô îţ. ~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
-msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
-msgstr "[Ţĥéŕé îš àñ ôļð màîļ bôàţ ôƒƒ ţĥé ļàñðîñĝ, Ļûmî. Îţš šàçķš àŕé šţîļļ ƒûļļ. ~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
-msgid "Sail the mail to Coral Reach"
-msgstr "[Šàîļ ţĥé màîļ ţô Çôŕàļ Ŕéàçĥ ~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
-msgid "Mail to Coral Reach"
-msgstr "[Màîļ ţô Çôŕàļ Ŕéàçĥ ~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
-msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
-msgstr "[Fôļļôŵ ţĥé çôŕķ ƒļôàţš. Ţĥé bôàţ çļéàŕš ţŕàšĥ àš îţ ĝôéš. Ŕàîšé ţĥé šûñķéñ béļļš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
-msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr "[Šévéñ ļéţţéŕš ñôbôðý bŕôûĝĥţ. Ţĥé ƒîŕšţ îš ƒôŕ Çôŕàļ Ŕéàçĥ. Ţĥé ôļð çàþţàîñ šţééŕéð bý ţĥé béļļš, šô ļéţ'š šţàñð ţĥém ûþ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
-msgid "Sail the mail to North Quay"
-msgstr "[Šàîļ ţĥé màîļ ţô Ñôŕţĥ Qûàý ~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
-msgid "Mail to North Quay"
-msgstr "[Màîļ ţô Ñôŕţĥ Qûàý ~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
-msgid "Follow the floats, raise the bells and pick up the lost sacks."
-msgstr "[Fôļļôŵ ţĥé ƒļôàţš, ŕàîšé ţĥé béļļš àñð þîçķ ûþ ţĥé ļôšţ šàçķš. ~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
-msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-msgstr "[Ĥéàŕ ţĥàţ? À béļļ, àñð àñôţĥéŕ ôñé àñšŵéŕîñĝ. Ţĥé ñéxţ ļéţţéŕ îš à ŕéþļý ţô à çômþļàîñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
-msgid "Sail the mail to the Old Ferry Dock"
-msgstr "[Šàîļ ţĥé màîļ ţô ţĥé Ôļð Féŕŕý Ðôçķ ~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
-msgid "Mail to the ferry dock"
-msgstr "[Màîļ ţô ţĥé ƒéŕŕý ðôçķ ~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
-msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-msgstr "[Î ŵôûļð ĥàvé ļîķéð Mŕ. Ĥàððôŵ. Ţĥîš ôñé ĥàš ţĥé ƒéŕŕý'š šţàmþ ôñ îţ, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
-msgid "Sail the mail to the Ore Barge"
-msgstr "[Šàîļ ţĥé màîļ ţô ţĥé Ôŕé Bàŕĝé ~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
-msgid "Mail to the Ore Barge"
-msgstr "[Màîļ ţô ţĥé Ôŕé Bàŕĝé ~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
-msgid "The longest stretch. Raise the bells and pick up the lost sacks."
-msgstr "[Ţĥé ļôñĝéšţ šţŕéţçĥ. Ŕàîšé ţĥé béļļš àñð þîçķ ûþ ţĥé ļôšţ šàçķš. ~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
-msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-msgstr "[Ţĥéý ţôôķ ôûţ ţĥé šéàţš. Šô ţĥàţ îš ĥôŵ évéŕýôñé ĝôţ àŵàý. Ôñ ţô ţĥé bàŕĝé. Ţĥé ñîĝĥţ šĥîƒţ îš ôŵéð šômé màîļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
 msgstr "[Šàîļ ţĥé màîļ ţô Þîm'š Ĥîļļ ~~~~~~]"
@@ -36784,6 +37376,10 @@ msgstr "[Šàîļ ţĥé màîļ ţô Þîm'š Ĥîļļ ~~~~~~]"
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
 msgid "Mail to Pim's Hill"
 msgstr "[Màîļ ţô Þîm'š Ĥîļļ ~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
+msgid "Raise the bells and catch the toy boats. They go round in circles."
+msgstr "[Ŕàîšé ţĥé béļļš àñð çàţçĥ ţĥé ţôý bôàţš. Ţĥéý ĝô ŕôûñð îñ çîŕçļéš. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
 msgid "The next letter has Pim's name on it. The writing is very large and very neat."
@@ -36814,8 +37410,8 @@ msgid "The last letter"
 msgstr "[Ţĥé ļàšţ ļéţţéŕ ~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
-msgid "Follow the floats back to your first base. One letter is left."
-msgstr "[Fôļļôŵ ţĥé ƒļôàţš bàçķ ţô ýôûŕ ƒîŕšţ bàšé. Ôñé ļéţţéŕ îš ļéƒţ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Haul in the flags and dress the boat. One letter is left."
+msgstr "[Ĥàûļ îñ ţĥé ƒļàĝš àñð ðŕéšš ţĥé bôàţ. Ôñé ļéţţéŕ îš ļéƒţ. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."

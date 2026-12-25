@@ -45,6 +45,7 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	sea.set("grove", grove)
 	sea.set("props", [jobs, mail, grove, song, lost, wind, band] as Array[Node])
 	host.add_child(sea)
+	host.add_child((load("res://planet/planets/tidewell/fun.gd") as GDScript).new())
 	if DevHooks.has("tw-finish"):  # dev: plays the 100% film (tools/tw_finish_preview.gd)
 		host.add_child((load("res://tools/tw_finish_preview.gd") as GDScript).new())
 	if DevHooks.has("tw-answer"):  # dev: the end of the story (tools/tw_answer_preview.gd)

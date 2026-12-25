@@ -2599,6 +2599,530 @@ msgstr "l'accrocher"
 msgid "That one goes on later."
 msgstr "Cette pièce se pose plus tard."
 
+#: planet/planets/tidewell/fun_chess.gd:192
+msgid "open the bottle"
+msgstr "ouvrir la bouteille"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Something over there went clink."
+msgstr "Quelque chose a tinté là-bas."
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Was it me?"
+msgstr "C'était moi ?"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Not this time."
+msgstr "Pas cette fois."
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "That clink again. I thought they had stopped writing."
+msgstr "Encore ce tintement. Je croyais qu'ils avaient arrêté de s'écrire."
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "Maybe the sea is slow."
+msgstr "La mer est peut-être lente."
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Clink. That's number twelve."
+msgstr "Cling. C'est la numéro douze."
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Is it Hedda or Jory?"
+msgstr "C'est Hedda ou Jory ?"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "It's Jory's turn."
+msgstr "C'est le tour de Jory."
+
+#: planet/planets/tidewell/fun_chess.gd:360
+msgid "The board from the letter is still standing at %s."
+msgstr "L'échiquier de la lettre est toujours en place : %s."
+
+#: planet/planets/tidewell/fun_chess.gd:362
+msgid "Six bottles so far. The sea takes its time with the rest."
+msgstr "Six bouteilles pour l'instant. Pour les autres, la mer prend son temps."
+
+#: planet/planets/tidewell/fun_chess.gd:364
+msgid "That was the last bottle. The next move is yours, at %s."
+msgstr "C'était la dernière bouteille. Le prochain coup est à toi : %s."
+
+#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+msgid "make the last move"
+msgstr "jouer le dernier coup"
+
+#: planet/planets/tidewell/fun_chess.gd:627
+msgid "read the note in the duck"
+msgstr "lire le mot dans le canard"
+
+#: planet/planets/tidewell/fun_chess.gd:629
+msgid "read Hedda's note again"
+msgstr "relire le mot de Hedda"
+
+#: planet/planets/tidewell/fun_chess.gd:630
+msgid "look at the chess board"
+msgstr "regarder l'échiquier"
+
+#: planet/planets/tidewell/fun_chess.gd:645
+msgid "IN THE DUCK"
+msgstr "DANS LE CANARD"
+
+#: planet/planets/tidewell/fun_chess.gd:650
+msgid "THE BOARD"
+msgstr "L'ÉCHIQUIER"
+
+#: planet/planets/tidewell/fun_chess.gd:655
+msgid "White has won"
+msgstr "Les blancs ont gagné"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "White to move"
+msgstr "Aux blancs de jouer"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "Black to move"
+msgstr "Aux noirs de jouer"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "So who won?"
+msgstr "Alors, qui a gagné ?"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "Both of them, I think."
+msgstr "Les deux, je crois."
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid "White pawn to e4"
+msgstr "Pion blanc en e4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid ""
+"Jory,\n"
+"\n"
+"this is not a letter. We are not speaking. It is a move.\n"
+"\n"
+"The board is still on its crate at Corran Rig, where you walked off in the middle of Sunday. The rig crew will move the pieces for us. They made them, so be polite.\n"
+"\n"
+"My second knight is missing. I am using a rubber duck until somebody owns up.\n"
+"\n"
+"Hedda, Tern Light"
+msgstr ""
+"Jory,\n"
+"\n"
+"ceci n'est pas une lettre. On ne se parle plus. C'est un coup.\n"
+"\n"
+"L'échiquier est toujours sur sa caisse, à la Plateforme de Corran, là où tu as quitté la partie en plein dimanche. L'équipe de la plateforme déplacera les pièces pour nous. C'est elle qui les a fabriquées, alors reste aimable.\n"
+"\n"
+"Mon deuxième cavalier a disparu. Je prends un canard en caoutchouc en attendant que quelqu'un avoue.\n"
+"\n"
+"Hedda, Feu des sternes"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid "Black pawn to e5"
+msgstr "Pion noir en e5"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid ""
+"Hedda,\n"
+"\n"
+"I did not walk off. I left, slowly, with my hat on.\n"
+"\n"
+"My pawn is standing right in front of yours, so that it can't get any ideas.\n"
+"\n"
+"I know nothing about a knight. And I have thrown your bottle back in the sea. I don't keep letters from people I'm not speaking to.\n"
+"\n"
+"Jory, Old Ferry Dock"
+msgstr ""
+"Hedda,\n"
+"\n"
+"je n'ai pas quitté la partie. J'ai pris congé, lentement, le chapeau sur la tête.\n"
+"\n"
+"Mon pion est juste devant le tien, pour qu'il ne se fasse pas d'idées.\n"
+"\n"
+"Je ne sais rien d'un cavalier. Et j'ai rejeté ta bouteille à la mer. Je ne garde pas les lettres des gens à qui je ne parle pas.\n"
+"\n"
+"Jory, Ancien Embarcadère"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid "White knight to f3"
+msgstr "Cavalier blanc en f3"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid ""
+"Jory,\n"
+"\n"
+"then yours goes back in the sea too. Now we are even.\n"
+"\n"
+"This is the knight I still have. It is looking at your pawn. It doesn't think much of it.\n"
+"\n"
+"Your bottle took five months. The mail boat takes a day. But then Olga would know that we write, and we don't.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"alors la tienne retourne à la mer aussi. Nous voilà quittes.\n"
+"\n"
+"Voici le cavalier qu'il me reste. Il regarde ton pion. Il n'en pense pas grand bien.\n"
+"\n"
+"Ta bouteille a mis cinq mois. Le bateau postal met un jour. Mais alors Olga saurait qu'on s'écrit, et on ne s'écrit pas.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid "Black pawn to d6"
+msgstr "Pion noir en d6"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid ""
+"Hedda,\n"
+"\n"
+"this pawn looks after the other pawn. That is called a plan. You should get one.\n"
+"\n"
+"I thought about it all autumn. I also painted the dock, so don't imagine I was only thinking about you.\n"
+"\n"
+"There was a crab in your bottle. It seemed glad to be out of the conversation.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"ce pion veille sur l'autre pion. Ça s'appelle un plan. Tu devrais t'en trouver un.\n"
+"\n"
+"J'y ai réfléchi tout l'automne. J'ai aussi repeint l'embarcadère, alors ne va pas croire que je ne pensais qu'à toi.\n"
+"\n"
+"Il y avait un crabe dans ta bouteille. Il avait l'air content de quitter la conversation.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid "White bishop to c4"
+msgstr "Fou blanc en c4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid ""
+"Jory,\n"
+"\n"
+"my bishop has a lovely view of your king from there.\n"
+"\n"
+"The crab was a present. You're welcome.\n"
+"\n"
+"I have looked at your dock through the telescope. You missed a bit, on the left, behind the ladder. I was not looking for you. You were just in front of it. On Tuesday you waved.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"de là, mon fou a une vue charmante sur ton roi.\n"
+"\n"
+"Le crabe était un cadeau. De rien.\n"
+"\n"
+"J'ai regardé ton embarcadère au télescope. Tu as oublié un coin, à gauche, derrière l'échelle. Ce n'est pas toi que je cherchais. Tu étais juste devant. Mardi, tu as fait signe.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid "Black bishop to g4"
+msgstr "Fou noir en g4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid ""
+"Hedda,\n"
+"\n"
+"now your knight can't move, because your queen is standing behind it. I read about it in a book. You could try one, instead of other people's docks.\n"
+"\n"
+"I have painted the bit behind the ladder. It needed doing anyway.\n"
+"\n"
+"That was not a wave. That was a wasp.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"maintenant ton cavalier ne peut plus bouger, parce que ta dame est derrière lui. J'ai lu ça dans un livre. Tu pourrais essayer d'en lire un, au lieu de regarder les embarcadères des autres.\n"
+"\n"
+"J'ai peint le coin derrière l'échelle. Il fallait le faire de toute façon.\n"
+"\n"
+"Ce n'était pas un signe. C'était une guêpe.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid "White duck to c3"
+msgstr "Canard blanc en c3"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid ""
+"Jory,\n"
+"\n"
+"the duck has moved. The crew say it squeaked when it landed. They are very fond of it. That makes four years, and still nobody has owned up.\n"
+"\n"
+"It was a long winter. Not many boats come past the light now. I counted two, and one of them was a door.\n"
+"\n"
+"I saw the wasp again on Tuesday. I waved back at it.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"le canard a joué. L'équipe dit qu'il a couiné en se posant. Ils l'aiment beaucoup. Ça fait quatre ans, et toujours personne n'a avoué.\n"
+"\n"
+"L'hiver a été long. Il ne passe plus beaucoup de bateaux devant le feu. J'en ai compté deux, et l'un des deux était une porte.\n"
+"\n"
+"Mardi, j'ai revu la guêpe. Je lui ai fait signe aussi.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid "Black pawn to g6"
+msgstr "Pion noir en g6"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid ""
+"Hedda,\n"
+"\n"
+"it is a small move. I had a better one, but I spilled tea on it.\n"
+"\n"
+"The dock is quiet. In the evenings I play your side as well, to see what you will do. You never do it.\n"
+"\n"
+"I have looked in the rules. There is nothing in them about ducks. I looked twice, because I had the time.\n"
+"\n"
+"The wasp says hello.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"c'est un petit coup. J'en avais un meilleur, mais j'ai renversé du thé dessus.\n"
+"\n"
+"L'embarcadère est calme. Le soir, je joue aussi ton camp, pour voir ce que tu vas faire. Tu ne le fais jamais.\n"
+"\n"
+"J'ai regardé dans les règles. Il n'y a rien sur les canards. J'ai regardé deux fois, parce que j'avais le temps.\n"
+"\n"
+"La guêpe te salue.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid "White knight takes the pawn on e5"
+msgstr "Le cavalier blanc prend le pion en e5"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid ""
+"Jory,\n"
+"\n"
+"yes, I know what was standing behind that knight. Yes, I looked. No, I have not been drinking the lamp oil.\n"
+"\n"
+"I expect you will have something to say about this. Please use a big bottle.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"oui, je sais ce qu'il y avait derrière ce cavalier. Oui, j'ai regardé. Non, je n'ai pas bu l'huile de la lampe.\n"
+"\n"
+"Je suppose que tu auras quelque chose à dire là-dessus. Prends une grande bouteille, s'il te plaît.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid "Black bishop takes the QUEEN on d1"
+msgstr "Le fou noir prend la DAME en d1"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid ""
+"HEDDA!\n"
+"\n"
+"Your queen! I read your letter eleven times to be sure. Then I ran round the dock. Then I told everybody. There are only four of us left, so it didn't take long.\n"
+"\n"
+"Seven years I have waited for this. I shall be unbearable.\n"
+"\n"
+"Are you all right, though? It isn't like you. If you are ill, light the lamp twice. I'll be looking.\n"
+"\n"
+"Jory"
+msgstr ""
+"HEDDA !\n"
+"\n"
+"Ta dame ! J'ai lu ta lettre onze fois pour en avoir le cœur net. Puis j'ai fait le tour de l'embarcadère en courant. Puis je l'ai dit à tout le monde. Nous ne sommes plus que quatre, alors ça n'a pas été long.\n"
+"\n"
+"Sept ans que j'attends ça. Je vais être insupportable.\n"
+"\n"
+"Est-ce que tu vas bien, au moins ? Ça ne te ressemble pas. Si tu es malade, allume la lampe deux fois. Je regarderai.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid "White bishop takes the pawn on f7. Check."
+msgstr "Le fou blanc prend le pion en f7. Échec."
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid ""
+"Jory,\n"
+"\n"
+"I am not ill. But I lit the lamp twice, to see if you really would be looking. You were on the dock before I got to the window.\n"
+"\n"
+"Now count the squares your king can go to. Take your time. It won't take much.\n"
+"\n"
+"They have written to me about the last ferry. I told them I can't leave. I am in the middle of a game.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"je ne suis pas malade. Mais j'ai allumé la lampe deux fois, pour voir si tu regardais vraiment. Tu étais sur l'embarcadère avant que j'arrive à la fenêtre.\n"
+"\n"
+"Maintenant, compte les cases où ton roi peut aller. Prends ton temps. Il n'en faudra pas beaucoup.\n"
+"\n"
+"On m'a écrit au sujet du dernier bac. J'ai répondu que je ne pouvais pas partir. Je suis au milieu d'une partie.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid "Black king to e7"
+msgstr "Roi noir en e7"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid ""
+"Hedda,\n"
+"\n"
+"it is the only square I have. I counted for a week and it stayed one.\n"
+"\n"
+"I can see your next move. I think I saw it when I took the queen. You will make it, and then the game is over, and I have no reason to go and look at the water in the morning.\n"
+"\n"
+"So here is your knight. I took it that Sunday, so that you would have to write and ask for it back. You did, for nine years. I copied out every letter before I threw it in.\n"
+"\n"
+"It is your move. There is no hurry.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"c'est la seule case que j'ai. J'ai compté pendant une semaine, et il n'y en avait toujours qu'une.\n"
+"\n"
+"Je vois ton prochain coup. Je crois que je l'ai vu en prenant la dame. Tu vas le jouer, et la partie sera finie, et je n'aurai plus de raison d'aller regarder l'eau le matin.\n"
+"\n"
+"Alors voici ton cavalier. Je l'ai pris ce dimanche-là, pour que tu doives m'écrire et le réclamer. Tu l'as fait, pendant neuf ans. J'ai recopié chaque lettre avant de la jeter à l'eau.\n"
+"\n"
+"C'est à toi de jouer. Rien ne presse.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid "White duck to d5. Checkmate."
+msgstr "Canard blanc en d5. Échec et mat."
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid ""
+"Jory,\n"
+"\n"
+"I have had this move ready since you took my queen. I never sent it. If I win, you stop writing.\n"
+"\n"
+"I knew about the knight. It was sticking out of your pocket.\n"
+"\n"
+"They have put us on the ferry on Friday, and I asked for the seat next to yours. Bring the letters. I'll bring something to talk about that isn't chess.\n"
+"\n"
+"Whoever finds this: I put the pieces back to the start, so that you had to read it all first. I hope you made the move for me. I would like to have won.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"j'ai ce coup tout prêt depuis que tu as pris ma dame. Je ne l'ai jamais envoyé. Si je gagne, tu arrêtes d'écrire.\n"
+"\n"
+"Pour le cavalier, je savais. Il dépassait de ta poche.\n"
+"\n"
+"On nous a mis sur le bac de vendredi, et j'ai demandé le siège à côté du tien. Apporte les lettres. J'apporterai un sujet de conversation qui ne soit pas les échecs.\n"
+"\n"
+"À qui trouvera ceci : j'ai remis les pièces au début, pour qu'il faille d'abord tout lire. J'espère que tu as joué le coup pour moi. J'aurais bien aimé gagner.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:37
+msgid ""
+"A chess board on a crate, all set up. The pieces are caps, nuts, taps and spark plugs. One white knight is a rubber duck.\n"
+"\n"
+"Nobody has moved yet."
+msgstr ""
+"Un échiquier sur une caisse, tout est en place. Les pièces sont des capsules, des écrous, des robinets et des bougies de moteur. Un des cavaliers blancs est un canard en caoutchouc.\n"
+"\n"
+"Personne n'a encore joué."
+
+#: planet/planets/tidewell/fun_chess_words.gd:38
+msgid "One white pawn has gone forward. It looks lonely."
+msgstr "Un pion blanc s'est avancé. Il a l'air bien seul."
+
+#: planet/planets/tidewell/fun_chess_words.gd:39
+msgid "Two bottle caps, nose to nose. Neither of them is going to say sorry first."
+msgstr "Deux capsules, nez à nez. Aucune des deux ne s'excusera la première."
+
+#: planet/planets/tidewell/fun_chess_words.gd:40
+msgid "A white knight is out. It is a tap. It is a very good tap."
+msgstr "Un cavalier blanc est sorti. C'est un robinet. C'est un très bon robinet."
+
+#: planet/planets/tidewell/fun_chess_words.gd:41
+msgid "Black has a plan now. It is two bottle caps."
+msgstr "Les noirs ont un plan, maintenant. Ce sont deux capsules."
+
+#: planet/planets/tidewell/fun_chess_words.gd:42
+msgid "The white bishop is staring down the whole board at Black's king."
+msgstr "Le fou blanc fixe le roi noir à travers tout l'échiquier."
+
+#: planet/planets/tidewell/fun_chess_words.gd:43
+msgid "Black's bishop is leaning on the white knight. The white queen stands right behind it."
+msgstr "Le fou noir fait pression sur le cavalier blanc. La dame blanche est juste derrière."
+
+#: planet/planets/tidewell/fun_chess_words.gd:44
+msgid "The duck has moved. It sits on c3 as if it had always been a horse."
+msgstr "Le canard a joué. Il est assis en c3 comme s'il avait toujours été un cheval."
+
+#: planet/planets/tidewell/fun_chess_words.gd:45
+msgid "A small move for Black. There is a tea stain on g6."
+msgstr "Un petit coup pour les noirs. Il y a une tache de thé en g6."
+
+#: planet/planets/tidewell/fun_chess_words.gd:46
+msgid "The white knight has jumped away and left the white queen standing there. That can't be right."
+msgstr "Le cavalier blanc a sauté plus loin et laissé la dame blanche toute seule. Il doit y avoir une erreur."
+
+#: planet/planets/tidewell/fun_chess_words.gd:47
+msgid "The white queen lies beside the board. It takes a moment to see that White isn't worried."
+msgstr "La dame blanche est à côté de l'échiquier. Il faut un moment pour voir que les blancs ne s'inquiètent pas."
+
+#: planet/planets/tidewell/fun_chess_words.gd:48
+msgid "Check. Black's king has one square left. Count them again: one."
+msgstr "Échec. Il reste une case au roi noir. Recompte : une."
+
+#: planet/planets/tidewell/fun_chess_words.gd:49
+msgid ""
+"Black's king stands on e7. There is nothing left to do but win.\n"
+"\n"
+"The duck is looking at d5."
+msgstr ""
+"Le roi noir est en e7. Il ne reste plus qu'à gagner.\n"
+"\n"
+"Le canard regarde d5."
+
+#: planet/planets/tidewell/fun_chess_words.gd:50
+msgid ""
+"Checkmate, by a duck.\n"
+"\n"
+"Black's king is lying down. It doesn't look unhappy about it."
+msgstr ""
+"Échec et mat, par un canard.\n"
+"\n"
+"Le roi noir est couché. Il n'a pas l'air malheureux."
+
+#: planet/planets/tidewell/fun_chess_words.gd:55
+msgid "On the slate: \"Waiting for the post.\""
+msgstr "Sur l'ardoise : « On attend le courrier. »"
+
+#: planet/planets/tidewell/fun_chess_words.gd:59
+msgid "On the slate: \"No bottle yet from %s.\""
+msgstr "Sur l'ardoise : « Pas encore de bouteille de : %s. »"
+
+#: planet/planets/tidewell/fun_chess_words.gd:63
+msgid "BOTTLE %d OF %d"
+msgstr "BOUTEILLE %d SUR %d"
+
 #: planet/planets/tidewell/grove_run.gd:353
 msgid "%s   plant the mangrove"
 msgstr "%s   planter le palétuvier"
@@ -3084,35 +3608,27 @@ msgstr ""
 "\n"
 "Tout le monde est descendu. Compté deux fois. On nous a menés droit au grand navire. Laissez ce vieux bateau se reposer."
 
-#: planet/planets/tidewell/mail_run.gd:360
+#: planet/planets/tidewell/mail_run.gd:387
 msgid "%s   step off"
 msgstr "%s   descendre du bateau"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   get the mail boat going"
 msgstr "%s   remettre le bateau postal en marche"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   take the wheel"
 msgstr "%s   prendre la barre"
 
-#: planet/planets/tidewell/mail_run.gd:449
-msgid "%s   haul the sack aboard"
-msgstr "%s   hisser le sac à bord"
-
-#: planet/planets/tidewell/mail_run.gd:454
-msgid "%s   raise the bell buoy"
-msgstr "%s   relever la bouée à cloche"
-
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   open the letter box"
 msgstr "%s   ouvrir la boîte aux lettres"
 
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:527
 msgid "%s   post the letter"
 msgstr "%s   poster la lettre"
 
-#: planet/planets/tidewell/mail_run.gd:540
+#: planet/planets/tidewell/mail_run.gd:603
 msgid "A postcard: %s"
 msgstr "Une carte postale : %s"
 
@@ -3325,6 +3841,74 @@ msgstr "« Souhaite bonne nuit au phare de ma part. »"
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "« Si tu trouves cette carte, réponds-moi. J'ai tout mon temps. »"
+
+#: planet/planets/tidewell/mail_words.gd:43
+msgid "%s   haul the sack aboard"
+msgstr "%s   hisser le sac à bord"
+
+#: planet/planets/tidewell/mail_words.gd:45
+msgid "%s   fish out the lunch box"
+msgstr "%s   repêcher la boîte à déjeuner"
+
+#: planet/planets/tidewell/mail_words.gd:47
+msgid "%s   pull the seat aboard"
+msgstr "%s   hisser le siège à bord"
+
+#: planet/planets/tidewell/mail_words.gd:49 planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "%s   ramasser le petit bateau"
+
+#: planet/planets/tidewell/mail_words.gd:51
+msgid "%s   haul in the flags"
+msgstr "%s   remonter les fanions"
+
+#: planet/planets/tidewell/mail_words.gd:53
+msgid "%s   light the lamp buoy"
+msgstr "%s   allumer la bouée lumineuse"
+
+#: planet/planets/tidewell/mail_words.gd:54
+msgid "%s   raise the bell buoy"
+msgstr "%s   relever la bouée à cloche"
+
+#: planet/planets/tidewell/mail_words.gd:62
+msgid "A lunch box with Mr. Haddow's name on it. Something with a beak has opened it."
+msgstr "Une boîte à déjeuner au nom de M. Haddow. Quelque chose avec un bec l'a ouverte."
+
+#: planet/planets/tidewell/mail_words.gd:63
+msgid "Another lunch box. The note inside says: \"For the gulls. Don't tell the harbour office.\""
+msgstr "Une autre boîte à déjeuner. Le mot à l'intérieur dit : « Pour les mouettes. Pas un mot au bureau du port. »"
+
+#: planet/planets/tidewell/mail_words.gd:67
+msgid "A seat from the ferry. Somebody scratched \"best view\" into the back."
+msgstr "Un siège du ferry. Quelqu'un a gravé « la plus belle vue » sur le dossier."
+
+#: planet/planets/tidewell/mail_words.gd:68
+msgid "Another ferry seat. The cushion was knitted by hand."
+msgstr "Un autre siège du ferry. Le coussin a été tricoté à la main."
+
+#: planet/planets/tidewell/mail_words.gd:69
+msgid "A third seat. That made room for six more people."
+msgstr "Un troisième siège. Cela a fait de la place pour six personnes de plus."
+
+#: planet/planets/tidewell/mail_words.gd:73
+msgid "A toy boat with a paper sail. On its side it says: Pim the First."
+msgstr "Un petit bateau à voile de papier. Sur le côté, on lit : Pim Premier."
+
+#: planet/planets/tidewell/mail_words.gd:74
+msgid "Another toy boat: Pim the Faster. It has a bigger sail."
+msgstr "Un autre petit bateau : Pim le Plus Rapide. Sa voile est plus grande."
+
+#: planet/planets/tidewell/mail_words.gd:75
+msgid "The third toy boat: Pim the Unsinkable. It has been mended twice."
+msgstr "Le troisième petit bateau : Pim l'Insubmersible. Il a été réparé deux fois."
+
+#: planet/planets/tidewell/mail_words.gd:79
+msgid "A string of flags. It goes from the mast to the bow."
+msgstr "Une guirlande de fanions. Elle va du mât à la proue."
+
+#: planet/planets/tidewell/mail_words.gd:80
+msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
+msgstr "L'autre guirlande de fanions. Maintenant, on dirait un bateau que quelqu'un attend."
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"
@@ -4164,10 +4748,6 @@ msgstr "tourner la lumière"
 msgid "%s   set the crate upright"
 msgstr "%s   redresser la caisse"
 
-#: planet/planets/tidewell/wind_words.gd:14
-msgid "%s   pick up the toy boat"
-msgstr "%s   ramasser le petit bateau"
-
 #: planet/planets/tidewell/wind_words.gd:15
 msgid "%s   pull the boots out"
 msgstr "%s   sortir les bottes"
@@ -4532,137 +5112,137 @@ msgstr "Nouveau : %s"
 msgid "New Lumi design: %s"
 msgstr "Nouveau design de Lumi : %s"
 
-#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1909 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:299 story/objectives.gd:1909 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "Nettoie d'abord %d hexagone."
 msgstr[1] "Nettoie d'abord %d hexagones."
 
-#: planet/sites/hub_purpose.gd:301
+#: planet/sites/hub_purpose.gd:302
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "À réveiller : %s. Hexagones nettoyés ici : %d / %d"
 
-#: planet/sites/hub_purpose.gd:303
+#: planet/sites/hub_purpose.gd:304
 msgid "Repair an outpost here: %d / %d"
 msgstr "Répare un avant-poste ici : %d / %d"
 
-#: planet/sites/hub_purpose.gd:306
+#: planet/sites/hub_purpose.gd:307
 msgid "Build the trash bin on the marked spot."
 msgstr "Construis la poubelle à l'emplacement marqué."
 
-#: planet/sites/hub_purpose.gd:307
+#: planet/sites/hub_purpose.gd:308
 msgid "Build on the marked spot: %s (%s)"
 msgstr "Construis sur l'emplacement marqué : %s (%s)"
 
-#: planet/sites/hub_purpose.gd:310
+#: planet/sites/hub_purpose.gd:311
 msgid "Build a %s at the Bot Bay"
 msgstr "Construis à la baie à robots : %s"
 
-#: planet/sites/hub_purpose.gd:312 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: planet/sites/hub_purpose.gd:313 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
 #: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "Construis un robot à la baie à robots"
 
-#: planet/sites/hub_purpose.gd:313
+#: planet/sites/hub_purpose.gd:314
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "Construis des robots à la baie à robots : %d / %d"
 
-#: planet/sites/hub_purpose.gd:318
+#: planet/sites/hub_purpose.gd:319
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "Améliore la fusée, puis réveille : %s"
 
-#: planet/sites/hub_purpose.gd:319 systems/homeward.gd:368
+#: planet/sites/hub_purpose.gd:320 systems/homeward.gd:368
 msgid "Wake the %s (%s)"
 msgstr "Réveille : %s (%s)"
 
-#: planet/sites/hub_purpose.gd:370 tools/ui_audit_run.gd:1194
+#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1194
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Réveiller : %s  (%s)"
 
-#: planet/sites/hub_purpose.gd:371
+#: planet/sites/hub_purpose.gd:372
 msgid "%s: asleep. %s"
 msgstr "%s : en sommeil. %s"
 
-#: planet/sites/hub_purpose.gd:376
+#: planet/sites/hub_purpose.gd:377
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr "La fusée ne peut ravitailler que %d bases. Améliore-la à l'établi."
 
-#: planet/sites/hub_purpose.gd:392
+#: planet/sites/hub_purpose.gd:393
 msgid "Waking the %s needs %s."
 msgstr "%s : pour le réveil, il faut %s."
 
-#: planet/sites/hub_purpose.gd:420
+#: planet/sites/hub_purpose.gd:421
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s : base réveillée. %s continue de nettoyer quand tu repars."
 
-#: planet/sites/hub_purpose.gd:462
+#: planet/sites/hub_purpose.gd:463
 msgid "%s grows: level %d."
 msgstr "%s grandit : niveau %d."
 
-#: planet/sites/hub_purpose.gd:527
+#: planet/sites/hub_purpose.gd:528
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Se nettoie toute seule · %.1f hexagones/min"
 
-#: planet/sites/hub_purpose.gd:530
+#: planet/sites/hub_purpose.gd:531
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · environ %.1f hexagones/min au total"
 
-#: planet/sites/hub_purpose.gd:535
+#: planet/sites/hub_purpose.gd:536
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robot au travail"
 msgstr[1] "%d robots au travail"
 
-#: planet/sites/hub_purpose.gd:557
+#: planet/sites/hub_purpose.gd:558
 msgid "All clean. The crew is waiting for you."
 msgstr "Tout est propre. Les robots t'attendent."
 
-#: planet/sites/hub_purpose.gd:559
+#: planet/sites/hub_purpose.gd:560
 msgid "Home: %s%% clean"
 msgstr "Maison : propre à %s %%"
 
-#: planet/sites/hub_purpose.gd:561
+#: planet/sites/hub_purpose.gd:562
 msgid "Awake: %s%% clean"
 msgstr "Réveillée : propre à %s %%"
 
-#: planet/sites/hub_purpose.gd:563 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:564 ui/rocket_picker.gd:222
 msgid "New"
 msgstr "Nouvelle"
 
-#: planet/sites/hub_purpose.gd:566
+#: planet/sites/hub_purpose.gd:567
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Endormie : %d hexagones propres sur %d"
 
-#: planet/sites/hub_purpose.gd:587 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
+#: planet/sites/hub_purpose.gd:588 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
 #: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "%d bases propres sur %d"
 
-#: planet/sites/hub_purpose.gd:590
+#: planet/sites/hub_purpose.gd:591
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:592 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:593 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s %% PROPRE"
 
-#: planet/sites/hub_purpose.gd:726
+#: planet/sites/hub_purpose.gd:732
 msgid "This base is awake. Next: fly to %s."
 msgstr "Cette base est réveillée. Ensuite : vole vers %s."
 
-#: planet/sites/hub_purpose.gd:733 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:739 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "Les %d bases sont réveillées. Construis la propulsion à la fusée."
 
-#: planet/sites/hub_purpose.gd:1080
+#: planet/sites/hub_purpose.gd:1139
 msgid "100% restored"
 msgstr "Restauration à 100 %"
 
-#: planet/sites/hub_purpose.gd:1087
+#: planet/sites/hub_purpose.gd:1146
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Zones des bases · propres à %s %%"
 
-#: planet/sites/hub_purpose.gd:1097
+#: planet/sites/hub_purpose.gd:1156
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -35928,6 +36508,18 @@ msgstr "Ici, une cloche guidait les bateaux jusqu'au port. Faisons-la sonner."
 msgid "The bell is ringing. The outer islands can hear it."
 msgstr "La cloche sonne. Les îles du large l'entendent."
 
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].title data/planets/tidewell/route.json:objectives[tw_mail_boat].short
+msgid "The mail boat"
+msgstr "Le bateau postal"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
+msgid "Seven letters and one old boat, Lumi. Let's see if she still sails."
+msgstr "Sept lettres et un vieux bateau, Lumi. Voyons s'il navigue encore."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+msgid "The first letter is home, and the first bells are ringing."
+msgstr "La première lettre est arrivée, et les premières cloches sonnent."
+
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].title
 msgid "The outer islands"
 msgstr "Les îles du large"
@@ -35940,15 +36532,15 @@ msgstr "Encore trois îles, Lumi. Un enfant nous a écrit de la première."
 msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
 msgstr "La Colline de Pim, l'embarcadère et les forêts d'algues sont réveillés."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].title
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].title
 msgid "The last mail"
 msgstr "Le dernier courrier"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
-msgid "The islands are awake. They only need somebody to sail between them."
-msgstr "Les îles sont réveillées. Il manque juste quelqu'un pour naviguer entre elles."
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].line
+msgid "The islands are awake, and three letters are left in the sack."
+msgstr "Les îles sont réveillées, et il reste trois lettres dans le sac."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].done
 msgid "Every letter is home, and every bell on the sea is ringing."
 msgstr "Chaque lettre est arrivée, et toutes les cloches de la mer sonnent."
 
@@ -35964,18 +36556,6 @@ msgstr "Les sternes tournent sans cesse au-dessus des Rochers des Sternes. Leurs
 msgid "The terns have landed. Every nest under the light is full."
 msgstr "Les sternes se sont posées. Tous les nids sous le feu sont pleins."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
-msgid "The foreman's rhyme"
-msgstr "La comptine du contremaître"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still leaking. Somebody has to close the valves."
-msgstr "La vieille conserverie fuit encore. Quelqu'un doit fermer les vannes."
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The valves are shut, and the bay is clearing."
-msgstr "Les vannes sont fermées, et la baie s'éclaircit."
-
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
 msgstr "Le chant sous l'eau"
@@ -35987,6 +36567,18 @@ msgstr "Écoute la radio, Lumi. Quelque chose chante, et ce n'est pas nous."
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
 msgid "Three whales are out in deep water, and they are not quiet about it."
 msgstr "Trois baleines sont au large, en eau profonde, et elles ne sont pas discrètes."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr "La comptine du contremaître"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "La vieille conserverie fuit encore. Quelqu'un doit fermer les vannes."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The valves are shut, and the bay is clearing."
+msgstr "Les vannes sont fermées, et la baie s'éclaircit."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -36000,18 +36592,6 @@ msgstr "Les palétuviers marchent, Lumi. Très lentement. Portons-les pour les p
 msgid "Five islets are green, and their roots keep the sea clean."
 msgstr "Cinq îlots sont verts, et leurs racines gardent la mer propre."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
-msgid "The lost ferry"
-msgstr "Le ferry perdu"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
-msgid "The last ferry sailed into the fog. Let's find out where it went."
-msgstr "Le dernier ferry est parti dans le brouillard. Voyons où il est allé."
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
-msgid "The Marigold's bell hangs at the dock. Everyone got home."
-msgstr "La cloche du Marigold est au quai. Tout le monde est bien rentré."
-
 #: data/planets/tidewell/chapters.json:chapters[tw_far].title
 msgid "The edge of the charts"
 msgstr "Le bord des cartes"
@@ -36023,6 +36603,18 @@ msgstr "Il reste une île. Les cartes s'arrêtent là, et la dernière lumière 
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "Le Feu du large brille. Maintenant, toute la mer peut retrouver le chemin de la maison."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
+msgid "The lost ferry"
+msgstr "Le ferry perdu"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
+msgid "The last ferry sailed into the fog. Let's find out where it went."
+msgstr "Le dernier ferry est parti dans le brouillard. Voyons où il est allé."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
+msgid "The Marigold's bell hangs at the dock. Everyone got home."
+msgstr "La cloche du Marigold est au quai. Tout le monde est bien rentré."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_wind].title
 msgid "The big wind"
@@ -36604,6 +37196,34 @@ msgstr "Dégage l'hexagone marqué. Les robots de chaque base aident aussi."
 msgid "The first islands are coming clean. You can see the shallows going green from the barge."
 msgstr "Les premières îles redeviennent propres. Depuis la péniche, on voit les hauts-fonds verdir."
 
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
+msgid "Get the old mail boat going"
+msgstr "Remets le vieux bateau postal en marche"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "Il est sur l'eau, au large de ta première base. Suis le repère jusqu'à lui."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
+msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
+msgstr "Il y a un vieux bateau postal au large de la base, Lumi. Ses sacs sont encore pleins."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
+msgid "Sail the mail to Coral Reach"
+msgstr "Apporte le courrier à la Passe du Corail"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
+msgid "Mail to Coral Reach"
+msgstr "Courrier : Passe du Corail"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
+msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
+msgstr "Suis les flotteurs de liège. Le bateau nettoie sur son passage. Relève les cloches coulées."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
+msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+msgstr "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Le vieux capitaine se guidait aux cloches, alors relevons-les."
+
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
 msgstr "Fais travailler trois Dredgers"
@@ -36631,6 +37251,22 @@ msgstr "Établi, onglet Améliorations. Le niveau 4 permet de construire plus de
 #: data/planets/tidewell/route.json:objectives[tw_base4].lines
 msgid "The salt works ran three shifts once. Build it up and it can run ours."
 msgstr "Les salines tournaient autrefois en trois équipes. Agrandis-les et elles feront vivre la nôtre."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
+msgid "Sail the mail to North Quay"
+msgstr "Apporte le courrier au Quai Nord"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
+msgid "Mail to North Quay"
+msgstr "Courrier : Quai Nord"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc
+msgid "Raise the bells. The lunch boxes in the water belong to Mr. Haddow."
+msgstr "Relève les cloches. Les boîtes à déjeuner dans l'eau sont à M. Haddow."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
+msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+msgstr "Tu entends ? Une cloche, et une autre qui répond. La prochaine lettre répond à une plainte."
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].text
 msgid "Grow the crew to fifteen robots"
@@ -36663,6 +37299,38 @@ msgstr "Suis le repère vers d'autres déchets. Chaque hexagone propre aide le r
 #: data/planets/tidewell/route.json:objectives[tw_pct15].lines
 msgid "The crew at Coral Reach saw a blue fish under the pier, Lumi. The first one back."
 msgstr "L'équipe de la Passe du Corail a vu un poisson bleu sous la jetée, Lumi. Le premier à revenir."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
+msgid "Sail the mail to the Old Ferry Dock"
+msgstr "Apporte le courrier à l'Ancien Embarcadère"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
+msgid "Mail to the ferry dock"
+msgstr "Courrier : embarcadère"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc
+msgid "Raise the bells and pull the old ferry seats out of the water."
+msgstr "Relève les cloches et sors de l'eau les vieux sièges du ferry."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
+msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+msgstr "M. Haddow m'aurait plu. Celle-ci porte le tampon du ferry, Lumi."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
+msgid "Sail the mail to the Ore Barge"
+msgstr "Apporte le courrier à la Péniche de Minerai"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
+msgid "Mail to the Ore Barge"
+msgstr "Courrier : la Péniche"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
+msgid "The longest stretch. Light the lamp buoys for the night shift."
+msgstr "La plus longue étape. Allume les bouées lumineuses pour l'équipe de nuit."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
+msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+msgstr "Ils ont enlevé les sièges. C'est donc comme ça que tout le monde a pu partir. En route pour la péniche. L'équipe de nuit attend son courrier."
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].desc
 msgid "Workbench, Research tab. Keep a project running while you fly."
@@ -36704,82 +37372,6 @@ msgstr "Construis un quatrième Dredger dans une baie à robots. Les forêts d'a
 msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr "Pour le planning de dragage, les forêts d'algues étaient des déblais. Pour moi, c'est une nurserie."
 
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
-msgid "Get the old mail boat going"
-msgstr "Remets le vieux bateau postal en marche"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
-msgid "The mail boat"
-msgstr "Le bateau postal"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker to it."
-msgstr "Il est sur l'eau, au large de ta première base. Suis le repère jusqu'à lui."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
-msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
-msgstr "Il y a un vieux bateau postal au large de la base, Lumi. Ses sacs sont encore pleins."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
-msgid "Sail the mail to Coral Reach"
-msgstr "Apporte le courrier à la Passe du Corail"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
-msgid "Mail to Coral Reach"
-msgstr "Courrier : Passe du Corail"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
-msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
-msgstr "Suis les flotteurs de liège. Le bateau nettoie sur son passage. Relève les cloches coulées."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
-msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Le vieux capitaine se guidait aux cloches, alors relevons-les."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
-msgid "Sail the mail to North Quay"
-msgstr "Apporte le courrier au Quai Nord"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
-msgid "Mail to North Quay"
-msgstr "Courrier : Quai Nord"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
-msgid "Follow the floats, raise the bells and pick up the lost sacks."
-msgstr "Suis les flotteurs, relève les cloches et récupère les sacs perdus."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
-msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-msgstr "Tu entends ? Une cloche, et une autre qui répond. La prochaine lettre répond à une plainte."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
-msgid "Sail the mail to the Old Ferry Dock"
-msgstr "Apporte le courrier à l'Ancien Embarcadère"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
-msgid "Mail to the ferry dock"
-msgstr "Courrier : embarcadère"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
-msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-msgstr "M. Haddow m'aurait plu. Celle-ci porte le tampon du ferry, Lumi."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
-msgid "Sail the mail to the Ore Barge"
-msgstr "Apporte le courrier à la Péniche de Minerai"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
-msgid "Mail to the Ore Barge"
-msgstr "Courrier : la Péniche"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
-msgid "The longest stretch. Raise the bells and pick up the lost sacks."
-msgstr "Le plus long trajet. Relève les cloches et récupère les sacs perdus."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
-msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-msgstr "Ils ont enlevé les sièges. C'est donc comme ça que tout le monde a pu partir. En route pour la péniche. L'équipe de nuit attend son courrier."
-
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
 msgstr "Apporte le courrier à la Colline de Pim"
@@ -36787,6 +37379,10 @@ msgstr "Apporte le courrier à la Colline de Pim"
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
 msgid "Mail to Pim's Hill"
 msgstr "Courrier : Colline de Pim"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
+msgid "Raise the bells and catch the toy boats. They go round in circles."
+msgstr "Relève les cloches et attrape les petits bateaux. Ils tournent en rond."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
 msgid "The next letter has Pim's name on it. The writing is very large and very neat."
@@ -36817,8 +37413,8 @@ msgid "The last letter"
 msgstr "La dernière lettre"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
-msgid "Follow the floats back to your first base. One letter is left."
-msgstr "Suis les flotteurs jusqu'à ta première base. Il reste une lettre."
+msgid "Haul in the flags and dress the boat. One letter is left."
+msgstr "Remonte les fanions et décore le bateau. Il reste une lettre."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
@@ -38349,6 +38945,18 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "The islands are awake. They only need somebody to sail between them."
+#~ msgstr "Les îles sont réveillées. Il manque juste quelqu'un pour naviguer entre elles."
+
+#~ msgid "Follow the floats, raise the bells and pick up the lost sacks."
+#~ msgstr "Suis les flotteurs, relève les cloches et récupère les sacs perdus."
+
+#~ msgid "The longest stretch. Raise the bells and pick up the lost sacks."
+#~ msgstr "Le plus long trajet. Relève les cloches et récupère les sacs perdus."
+
+#~ msgid "Follow the floats back to your first base. One letter is left."
+#~ msgstr "Suis les flotteurs jusqu'à ta première base. Il reste une lettre."
 
 #~ msgid "Here comes the tide, Lumi. Nothing in it but water."
 #~ msgstr "Voilà la marée, Lumi. Rien que de l'eau."

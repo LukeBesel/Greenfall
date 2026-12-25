@@ -6,6 +6,7 @@ extends Node3D
 
 const BEAM := preload("res://art/shaders/race_beam.gdshader")
 const ARROWS := preload("res://art/shaders/race_arrows.gdshader")
+const EASE: float = 2.5            # how fast an arrow comes and goes, 1 = in a second
 const TINT := Color(0.12, 1.0, 0.42)
 
 var _cfg: Dictionary = {}
@@ -13,10 +14,14 @@ var _frame: Callable              # (unit direction, forward) -> Transform3D on 
 var _trail: MultiMeshInstance3D
 var _beam: Node3D
 var _slots: Array[int] = []       # which arrow of the course each instance shows now
+var _shown: Array[float] = []     # how strong each one is, eased
+var _mats: Array[float] = []      # metres along the course of the boost mats
 
 
-## `cfg`: the numbers for this ride. `frame`: Races._frame for this ride.
-func setup(cfg: Dictionary, frame: Callable) -> void:
+## `cfg`: the numbers for this ride. `frame`: Races._frame for this ride. `pads`: the course's boost mats.
+func setup(cfg: Dictionary, frame: Callable, pads: Array = []) -> void:
+	for pad: Dictionary in pads:
+		_mats.append(float(pad["m"]))
 	_cfg = cfg
 	_frame = frame
 	_beam = beam(cfg)
@@ -25,15 +30,18 @@ func setup(cfg: Dictionary, frame: Callable) -> void:
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
 	mm.use_custom_data = true
-	mm.mesh = _chevron(float(cfg["arrow_m"]))
+	var sheet := PlaneMesh.new()  # the chevron is drawn by the shader, its tip toward -Z
+	sheet.size = Vector2(cfg["arrow_m"], cfg["long_m"])
+	mm.mesh = sheet
 	mm.instance_count = int(float(cfg["ahead_m"]) / float(cfg["every_m"])) + 1
 	_slots.resize(mm.instance_count)
 	_slots.fill(-1)
+	_shown.resize(mm.instance_count)
+	_shown.fill(0.0)
 	_trail.multimesh = mm
 	var mat := ShaderMaterial.new()
 	mat.shader = ARROWS
 	mat.set_shader_parameter("tint", TINT)
-	mat.set_shader_parameter("flow", 0.0 if Settings.reduced_motion else 1.0)
 	mat.render_priority = 18  # after the sea, which is see-through too and would lie over them
 	_trail.material_override = mat
 	_trail.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -75,9 +83,10 @@ func aim(at: Transform3D) -> void:
 	_beam.global_transform = at
 
 
-## Arrows along `way` from Lumi's place `m` on. `to_m`: where the goal lies; past it they are paler, and
-## before him (a flag he has passed) they point back.
-func trail(way: RefCounted, m: float, to_m: float) -> void:
+## Arrows along `way` from Lumi's place `m` on. `to_m`: where the goal lies; before him (a flag he has passed)
+## they point back. `stop`: none past the goal. Each stays where it lies and comes and goes softly: the row
+## must not blink when a gate is taken.
+func trail(way: RefCounted, m: float, to_m: float, stop: bool, delta: float) -> void:
 	var every: float = _cfg["every_m"]
 	var ahead: float = _cfg["ahead_m"]
 	var clear: float = _cfg["clear_m"]
@@ -91,40 +100,39 @@ func trail(way: RefCounted, m: float, to_m: float) -> void:
 		var at_m: float = i * every
 		var off: float = (at_m - m) * s
 		var show: float = smoothstep(clear, clear * 2.0, off) * (1.0 - smoothstep(ahead * 0.6, ahead, off))
-		if at_m < 2.0 or at_m > float(way.call("length_m")) - 2.0 or (back and at_m < to_m):
+		if at_m < 2.0 or at_m > float(way.call("length_m")) - 2.0 or _on_mat(at_m) or (stop and (at_m - to_m) * s > 0.0):
 			show = 0.0
-		elif not back and at_m > to_m:
-			show *= 0.4
 		var key: int = -i - 2 if back else i
-		if _slots[k] != key and show > 0.0:  # the ground is asked only once for each arrow
-			_slots[k] = key
-			var on: Vector3 = way.call("ahead", at_m)
-			var t: Transform3D = _frame.call(way.call("at", at_m), on * s)
-			t.origin += t.basis.y * float(_cfg["lift_m"])
-			t.basis = t.basis * Basis(Vector3.RIGHT, float(_cfg.get("tilt", 0.0)))  # its tip up: from low over the water a flat one is a line
-			mm.set_instance_transform(k, _trail.global_transform.affine_inverse() * t)
-		mm.set_instance_custom_data(k, Color(show, at_m * s, 0.0))
+		if _slots[k] != key:
+			_shown[k] = 0.0
+			if show > 0.0:  # the ground is asked only once for each arrow
+				_slots[k] = key
+				mm.set_instance_transform(k, _trail.global_transform.affine_inverse() * _lay(way.call("at", at_m), (way.call("ahead", at_m) as Vector3) * s))
+		_shown[k] = move_toward(_shown[k], show, delta * EASE)
+		mm.set_instance_custom_data(k, Color(_shown[k], 0.0, 0.0))
 	_trail.visible = true
+
+
+## The boost mats are arrows on the ground too: the two would lie across each other.
+func _on_mat(at_m: float) -> bool:
+	for p: float in _mats:
+		if absf(at_m - p) < float(_cfg["mat_m"]):
+			return true
+	return false
+
+
+## One arrow flat on the ground or the water, leaning as the ground leans under it.
+func _lay(d: Vector3, on: Vector3) -> Transform3D:
+	var t: Transform3D = _frame.call(d, on)
+	var x: Vector3 = t.basis.x * float(_cfg["arrow_m"]) * 0.35
+	var z: Vector3 = t.basis.z * float(_cfg["long_m"]) * 0.35
+	var p: Array[Vector3] = []
+	for to: Vector3 in [x, -x, z, -z]:
+		p.append((_frame.call((t.origin + to).normalized(), on) as Transform3D).origin)
+	var ez: Vector3 = (p[2] - p[3]).normalized()
+	var ey: Vector3 = ez.cross(p[0] - p[1]).normalized()
+	return Transform3D(Basis(ey.cross(ez), ey, ez), (p[0] + p[1] + p[2] + p[3]) * 0.25 + ey * float(_cfg["lift_m"]))
 
 
 func clear_trail() -> void:
 	_trail.visible = false
-
-
-## One broad chevron, long because it is seen flat over the ground, pointing along -Z, on a darker one that shows as its rim.
-static func _chevron(w: float) -> ArrayMesh:
-	var tool := SurfaceTool.new()
-	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for part: Array in [[1.0, 0.0, 0.0], [0.78, 1.0, 0.02]]:
-		var x: float = w * 0.5 * (1.0 if part[1] < 0.5 else 0.9)
-		var thick: float = w * 0.5 * float(part[0])
-		var mid: float = w * 0.17
-		for side: float in [-1.0, 1.0]:
-			var tip_a := Vector3(0, part[2], -w * 0.5 + mid - thick * 0.5)
-			var tip_b := Vector3(0, part[2], -w * 0.5 + mid + thick * 0.5)
-			var out_a := Vector3(side * x, part[2], w * 0.25 + mid - thick * 0.5)
-			var out_b := Vector3(side * x, part[2], w * 0.25 + mid + thick * 0.5)
-			for v: Vector3 in [tip_a, out_a, out_b, tip_a, out_b, tip_b]:
-				tool.set_uv(Vector2(part[1], 0.0))
-				tool.add_vertex(v)
-	return tool.commit()
