@@ -43,7 +43,7 @@ var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
 const FINISH_MAX_S: float = 60.0
-const FILM_READY_PCT: float = 0.97
+const FILM_READY_PCT: float = 0.95  # the shaders and the unseen set take an old Mac up to 2.5 minutes
 ## The planet whose look back is up (-1: none).
 var _looking: int = -1
 var finish_max_s: float = FINISH_MAX_S  # tests shorten it

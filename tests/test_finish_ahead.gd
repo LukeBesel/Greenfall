@@ -109,3 +109,29 @@ func test_the_shadow_filter_is_only_told_when_it_changes() -> void:
 	assert_between(sent, told, told + 1)
 	for f: String in ["res://autoload/Settings.gd"]:
 		assert_eq(FileAccess.get_file_as_string(f).count("shadow_filter_set_quality("), 2, "one place tells it")
+
+
+## One piece of every kind is drawn by itself; a second of the same material and mesh needs nothing new.
+func test_only_a_new_kind_of_piece_is_drawn_alone() -> void:
+	var seen: Dictionary = {}
+	var a := MeshInstance3D.new()
+	a.mesh = BoxMesh.new()
+	a.material_override = StandardMaterial3D.new()
+	var b := MeshInstance3D.new()
+	b.mesh = BoxMesh.new()
+	b.material_override = StandardMaterial3D.new()
+	(b.material_override as StandardMaterial3D).albedo_color = Color.RED
+	assert_true(FinishAhead.is_new(a, seen))
+	assert_false(FinishAhead.is_new(b, seen), "another colour is the same shader")
+	(b.material_override as StandardMaterial3D).transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	assert_true(FinishAhead.is_new(b, seen), "see-through is another")
+	b.material_override = StandardMaterial3D.new()
+	b.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	assert_true(FinishAhead.is_new(b, seen), "without a shadow it is drawn in another way")
+	var crowd := MultiMeshInstance3D.new()
+	crowd.multimesh = MultiMesh.new()
+	crowd.multimesh.mesh = a.mesh
+	crowd.material_override = a.material_override
+	assert_true(FinishAhead.is_new(crowd, seen), "many at once is another")
+	for n: Node in [a, b, crowd]:
+		n.free()

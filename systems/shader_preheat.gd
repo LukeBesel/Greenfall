@@ -266,6 +266,7 @@ static func _make_film(id: String) -> void:
 	for item: Variant in _of_film(id):
 		while BuildBudget.active():  # a load comes first
 			await _tree().process_frame
+		FinishAhead.at = str(item)
 		await _compile(vp, [item])
 	vp.queue_free()
 	print("[preheat] the film of %s: shaders ready in %d ms" % [id, Time.get_ticks_msec() - t0])
