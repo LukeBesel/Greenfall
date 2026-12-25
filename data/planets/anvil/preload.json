@@ -86,6 +86,15 @@
   }
  ],
   "film_shaders": [
+    "res://art/shaders/planet_atmo.gdshader",
+    "res://art/shaders/planet_clouds.gdshader",
+    "res://art/shaders/planet_motes.gdshader",
+    "res://art/shaders/planet_ochre.gdshader",
+    "res://art/shaders/planet_rime.gdshader",
+    "res://art/shaders/planet_ring.gdshader",
+    "res://art/shaders/planet_shard.gdshader",
+    "res://art/shaders/planet_tidewell.gdshader",
+    "res://art/shaders/planet_verdance.gdshader",
     "res://planet/planets/anvil/finish_ember.gdshader",
     "res://planet/planets/anvil/finish_glow.gdshader",
     "res://planet/planets/anvil/finish_grass.gdshader",

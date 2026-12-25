@@ -15,6 +15,7 @@ const PATH := "res://data/late_works.json"
 const FLAG := "late_works"
 const SEEN := "late_works_seen"    ## Lumi stood before one of the drawings, or built from them
 const SEEN_M := 5.0
+const SEEN_LOOKS := 4                ## looks in a row (CHECK_S apart): running past the boards is not seeing them
 const OPEN := "late_works_open"    ## stays open once it was
 const TOLD := "late_works_told"
 const RIDE := "res://systems/late/late_ride.gd"
@@ -36,6 +37,7 @@ var _films: Array[Dictionary] = [] ## purchases not shown yet: {id, stage}
 var _t := 0.0
 var _calm := 0.0
 var _night := -1.0
+var _seen_looks: int = 0          ## looks in a row with Lumi beside a board
 
 
 # --- Data and rules ---------------------------------------------------------------------------
@@ -196,6 +198,7 @@ func _look() -> void:
 	var lumi := world.get("patch") as Node3D
 	if lumi == null or not lumi.is_inside_tree():
 		return
+	var by_a_board: bool = false
 	for id: String in works:
 		var w: Dictionary = works[id]
 		var away: float = lumi.global_position.distance_to((w["frame"] as Transform3D).origin)
@@ -211,7 +214,10 @@ func _look() -> void:
 			_stand(id, shown)
 		_board(id)
 		if _boards.has(id) and lumi.global_position.distance_to((_boards[id] as Node3D).global_position) < SEEN_M:
-			GameState.flags[SEEN] = true
+			by_a_board = true
+	_seen_looks = _seen_looks + 1 if by_a_board else 0
+	if _seen_looks >= SEEN_LOOKS:
+		GameState.flags[SEEN] = true
 
 
 ## The drawing a card step leads to: the first work that can be had (null: none left, or not open yet).

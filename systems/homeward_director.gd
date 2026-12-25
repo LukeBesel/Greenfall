@@ -894,6 +894,7 @@ func _play_finish(k: int) -> bool:
 		return false
 	if k == 0 and Homeward.beat_done(Homeward.GREEN_SHOWN):  # an older save: its moment was given before there was a film
 		return false
+	FinishAhead.stop()
 	var sites := OrbitSites.of(world)
 	var show: Node = PlanetHooks.run(_pid(k), "finish", world, {"planet": _pid(k), "index": k, "lumi": world.get("patch"),
 		"site": sites.sm.nearest if sites and sites.sm else 0})

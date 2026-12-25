@@ -423,3 +423,35 @@ func test_a_node_freed_in_the_middle_of_its_instances() -> void:
 		steps += 1
 	assert_lt(steps, 5000, "the scan goes on with the next node")
 	assert_between(s.perches.size(), 1600, 2000, "the other four lamps, and what was found of the fifth")
+
+
+## The seats that ship with the game are the ones a mesh would give when it is read.
+func test_shipped_seats_are_the_meshes_own() -> void:
+	for species: int in FloraKit.TREES.size():
+		var m: Mesh = FloraKit.mesh(FloraKit.tree(species, 2, false))
+		var shipped: Variant = FaunaSpace._known_seat("boughs", m)
+		assert_not_null(shipped, "%s is in data/bird_seats.json (tools/bird_seats.py)" % FloraKit.TREES[species])
+		FaunaSpace._boughs.erase(m.get_rid().get_id())
+		var kept: Dictionary = FaunaSpace._seats
+		var with_file: Array[Vector4] = FaunaSpace.boughs(m)
+		FaunaSpace._boughs.erase(m.get_rid().get_id())
+		FaunaSpace._seats = {}
+		var read: Array[Vector4] = FaunaSpace.boughs(m)
+		FaunaSpace._seats = kept
+		assert_eq(with_file.size(), read.size())
+		for i: int in mini(with_file.size(), read.size()):
+			assert_almost_eq(with_file[i], read[i], Vector4.ONE * 0.001, "the same bough")
+
+
+func test_a_mesh_the_file_does_not_know_is_read() -> void:
+	var made: Array[ArrayMesh] = []
+	for h: float in [4.321, 4.4]:
+		var cyl := CylinderMesh.new()
+		cyl.height = h
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, cyl.get_mesh_arrays())
+		made.append(am)
+		assert_null(FaunaSpace._known_seat("tops", am))
+		assert_almost_eq(FaunaSpace.top_point(am).y, h * 0.5, 0.001)
+		assert_almost_eq(FaunaSpace.top_point(cyl).y, h * 0.5, 0.001, "an engine's own shape needs no file")
+	assert_ne(FaunaSpace.shape_key(made[0]), FaunaSpace.shape_key(made[1]), "another size, another key")
