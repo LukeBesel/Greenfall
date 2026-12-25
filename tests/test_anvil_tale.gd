@@ -97,12 +97,13 @@ func _card() -> Objectives:
 	return o
 
 
-## What WREN has to say once the next card shows.
+## The chapter lines WREN has to say once the next card shows (she also answers a milestone now and then).
 func _heard(o: Objectives) -> Array:
 	var wren: Wren = (o.world as World).wren
 	o._hold = 0.0
 	o._narrate()
-	var out: Array = wren._queue.map(func(l: Dictionary) -> String: return str(l["text"]))
+	var lines: Array = Chapters.list("anvil").map(func(ch: Dictionary) -> String: return str(ch["line"]))
+	var out: Array = wren._queue.map(func(l: Dictionary) -> String: return str(l["text"])).filter(func(text: String) -> bool: return text in lines)
 	wren._queue.clear()
 	return out
 
