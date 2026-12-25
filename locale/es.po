@@ -635,31 +635,31 @@ msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 
-#: fauna/fauna.gd:2793
+#: fauna/fauna.gd:2826
 msgid "E   pet %s"
 msgstr "E   acariciar a %s"
 
-#: fauna/fauna.gd:2794
+#: fauna/fauna.gd:2827
 msgid "E   pet the cat"
 msgstr "E   acariciar al gato"
 
-#: fauna/fauna.gd:2852
+#: fauna/fauna.gd:2885
 msgid "E   scatter crumbs for the birds"
 msgstr "E   echar migas a los pájaros"
 
-#: fauna/fauna.gd:2900
+#: fauna/fauna.gd:2933
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu Colección."
 
-#: fauna/fauna.gd:2971
+#: fauna/fauna.gd:3004
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:902
+#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
-#: fauna/fauna.gd:3491 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto hecha: %s. Está en tu Colección."
 
@@ -4702,151 +4702,151 @@ msgstr "Las cajas están quietas. Haya lo que haya dentro, está a salvo."
 msgid "%s   latch the shutter"
 msgstr "%s   echar el pestillo al postigo"
 
-#: planet/planets/tidewell/wind_watch.gd:124
+#: planet/planets/tidewell/wind_watch.gd:125
 msgid "The tide is over the flats. From up here it is all sea."
 msgstr "La marea cubre los bajíos. Desde aquí arriba todo es mar."
 
-#: planet/planets/tidewell/wind_watch.gd:125
+#: planet/planets/tidewell/wind_watch.gd:126
 msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
 msgstr "Quien siga ahí fuera buscará esta luz. Tú la giras, Lumi. Yo escucho."
 
-#: planet/planets/tidewell/wind_watch.gd:128
+#: planet/planets/tidewell/wind_watch.gd:129
 msgid "Still blowing. Somebody is still out there."
 msgstr "Sigue soplando. Todavía hay alguien ahí fuera."
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "Further left."
 msgstr "Más a la izquierda."
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "Further right."
 msgstr "Más a la derecha."
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "You are nearly on them."
 msgstr "Ya casi los tienes."
 
-#: planet/planets/tidewell/wind_watch.gd:172
+#: planet/planets/tidewell/wind_watch.gd:173
 msgid "They are waiting for the light. There is no hurry."
 msgstr "Están esperando la luz. No hay prisa."
 
-#: planet/planets/tidewell/wind_watch.gd:188
+#: planet/planets/tidewell/wind_watch.gd:189
 msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
 msgstr "Diario de Ruth: «Esta tarde he contado las luces. Once barcos, todos en casa. He contado dos veces porque me gusta el número»."
 
-#: planet/planets/tidewell/wind_watch.gd:189
+#: planet/planets/tidewell/wind_watch.gd:190
 msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
 msgstr "Diario de Ruth: «Mala noche. Diez en casa a la una. El undécimo quería acabarse antes la sopa»."
 
-#: planet/planets/tidewell/wind_watch.gd:190
+#: planet/planets/tidewell/wind_watch.gd:191
 msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
 msgstr "Diario de Ruth: «Me preguntan por qué me quedo en vela. Yo les pregunto quién contaría si no»."
 
-#: planet/planets/tidewell/wind_watch.gd:201
+#: planet/planets/tidewell/wind_watch.gd:202
 msgid "Lower the light a moment. Look at the horizon."
 msgstr "Baja la luz un momento. Mira el horizonte."
 
-#: planet/planets/tidewell/wind_watch.gd:211
+#: planet/planets/tidewell/wind_watch.gd:212
 msgid "Those are the islands you made ready. Every lamp is still burning."
 msgstr "Son las islas que preparaste. Todas las lámparas siguen encendidas."
 
-#: planet/planets/tidewell/wind_watch.gd:214
+#: planet/planets/tidewell/wind_watch.gd:215
 msgid "And one more. The Far Light is with us tonight."
 msgstr "Y una más. La Luz lejana está con nosotros esta noche."
 
-#: planet/planets/tidewell/wind_watch.gd:230
+#: planet/planets/tidewell/wind_watch.gd:231
 msgid "The wind is going round. That was the worst of it."
 msgstr "El viento está cambiando. Lo peor ya ha pasado."
 
-#: planet/planets/tidewell/wind_watch.gd:234
+#: planet/planets/tidewell/wind_watch.gd:235
 msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
 msgstr "Diario de Ruth: «Ya es de día. Todos en casa. Me voy a la cama»."
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, somewhere to the left."
 msgstr "Escucha. Charranes, por la izquierda."
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, somewhere to the right."
 msgstr "Escucha. Charranes, por la derecha."
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, straight ahead."
 msgstr "Escucha. Charranes, justo delante."
 
-#: planet/planets/tidewell/wind_watch.gd:272
+#: planet/planets/tidewell/wind_watch.gd:273
 msgid "They see it. Keep the light on them and they will follow it in."
 msgstr "La ven. Mantén la luz sobre ellos y la seguirán hasta aquí."
 
-#: planet/planets/tidewell/wind_watch.gd:273
+#: planet/planets/tidewell/wind_watch.gd:274
 msgid "Eight terns on the railing. They do not look grateful. Terns never do."
 msgstr "Ocho charranes en la barandilla. No parecen agradecidos. Los charranes nunca lo parecen."
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, far to the left. That is no star."
 msgstr "Una lamparita, muy a la izquierda. Eso no es una estrella."
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, far to the right. That is no star."
 msgstr "Una lamparita, muy a la derecha. Eso no es una estrella."
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, straight ahead. That is no star."
 msgstr "Una lamparita, justo delante. Eso no es una estrella."
 
-#: planet/planets/tidewell/wind_watch.gd:276
+#: planet/planets/tidewell/wind_watch.gd:277
 msgid "Two Skimmers on a raft. They were told to be home by four."
 msgstr "Dos Skimmers en una balsa. Tenían que estar en casa a las cuatro."
 
-#: planet/planets/tidewell/wind_watch.gd:277
+#: planet/planets/tidewell/wind_watch.gd:278
 msgid "The raft is in. Both of them say this was the plan."
 msgstr "La balsa ha llegado. Los dos dicen que ese era el plan."
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, to the left. Slow, and very large."
 msgstr "Algo respira, a la izquierda. Lento y muy grande."
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, to the right. Slow, and very large."
 msgstr "Algo respira, a la derecha. Lento y muy grande."
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, straight ahead. Slow, and very large."
 msgstr "Algo respira, justo delante. Lento y muy grande."
 
-#: planet/planets/tidewell/wind_watch.gd:280
+#: planet/planets/tidewell/wind_watch.gd:281
 msgid "A mother and her calf. The calf follows the light, and she follows the calf."
 msgstr "Una madre y su cría. La cría sigue la luz y ella sigue a la cría."
 
-#: planet/planets/tidewell/wind_watch.gd:281
+#: planet/planets/tidewell/wind_watch.gd:282
 msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
 msgstr "Descansarán aquí, a resguardo del viento. Bram dijo una vez que era una roca. No era una roca."
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, to the left. Something is blinking."
 msgstr "Espera. Muy lejos, a la izquierda. Algo parpadea."
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, to the right. Something is blinking."
 msgstr "Espera. Muy lejos, a la derecha. Algo parpadea."
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, straight ahead. Something is blinking."
 msgstr "Espera. Muy lejos, justo delante. Algo parpadea."
 
-#: planet/planets/tidewell/wind_watch.gd:284
+#: planet/planets/tidewell/wind_watch.gd:285
 msgid "It answers us. Three short. That is the mail boat's lantern."
 msgstr "Nos responde. Tres destellos cortos. Es el farol del barco correo."
 
-#: planet/planets/tidewell/wind_watch.gd:285
+#: planet/planets/tidewell/wind_watch.gd:286
 msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
 msgstr "Se soltó de su amarra y no hay nadie a bordo. El farol de Olga todavía responde a esta luz. Gracias a ella ha vuelto a casa."
 
-#: planet/planets/tidewell/wind_watch.gd:330
+#: planet/planets/tidewell/wind_watch.gd:331
 msgid "Keep the light on them"
 msgstr "Mantén la luz sobre ellos"
 
-#: planet/planets/tidewell/wind_watch.gd:332
+#: planet/planets/tidewell/wind_watch.gd:333
 msgid "turn the light"
 msgstr "girar la luz"
 
