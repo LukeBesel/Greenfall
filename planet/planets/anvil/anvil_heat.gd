@@ -154,9 +154,11 @@ static func _lights(root: Node3D, slag: Array[Flow], heat: float, q: int) -> voi
 				spots.append(f.at(t, -f.half.x))
 	for f: Flow in slag:
 		if f.pool:  # nearer the bank on the yard's side: from its middle little would reach the ground
-			var in_: Vector3 = f.pts[0] + to_yard(root, f) * f.half.y * 0.5
+			var dir: Vector3 = to_yard(root, f)
+			var edge: float = 1.0 / Vector2(dir.x / f.half.x, dir.z / f.half.y).length()
+			var in_: Vector3 = f.pts[0] + dir * maxf(edge - 3.0, 0.0)
 			if slag.size() == 1:
-				var side: Vector3 = to_yard(root, f).cross(Vector3.UP) * f.half.x * 0.5
+				var side: Vector3 = dir.cross(Vector3.UP) * f.half.x * 0.5
 				spots.append(in_ + side)
 				spots.append(in_ - side)
 			else:
