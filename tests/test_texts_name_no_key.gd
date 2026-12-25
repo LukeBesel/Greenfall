@@ -2,8 +2,6 @@ extends GutTest
 ## No sentence in the data names a key by its letter: keys can be changed and a controller has none.
 ## A sentence says {interact}, and the card, the notes and the lessons put the player's own key there.
 
-const FOLDERS: Array[String] = ["res://data", "res://data/parcels", "res://data/planets"]
-
 var _was: Array
 
 

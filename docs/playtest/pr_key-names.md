@@ -2,7 +2,7 @@ Requested by Lucas
 
 # No sentence names a key by its letter (job C11)
 
-Not READY yet: the tests are still in the queue, and it needs a review.
+NOT NEEDED: this repair is part of `team/playtest-tale-verdance` now, with a fifth sentence. Make no pull request from this branch.
 
 ## What was wrong
 
