@@ -134,9 +134,9 @@ func _at_the_lever(world: World, jobs: Jobs) -> Job:
 	world.add_child(jobs)
 	world.own.make_current()
 	var job := Job.new()
-	job.set_process(false)
 	job.setup(jobs, world, step)
 	world.add_child(job)
+	job.set_process(false)
 	job.rules = Rules.new(step)
 	for part: String in ["_o", "_stand", "_lever", "_wheel"]:
 		var n := Node3D.new()
@@ -167,3 +167,14 @@ func test_the_map_over_the_shaft_gives_the_screen_back_to_lumi() -> void:
 	map.close_view()
 	job._process(D)
 	assert_eq(get_viewport().get_camera_3d(), world.own, "the map closes, and there is Lumi again")
+
+
+func test_a_last_ride_cut_short_still_warms_the_hole() -> void:
+	var jobs := Jobs.new()
+	var job: Job = _at_the_lever(World.new(), jobs)
+	jobs.saved["done"] = [0, 1, 2, 3, 4]
+	job._go(Job.END)
+	(job.world as World).own.make_current()  # a film or the map took the screen
+	job._process(D)
+	assert_eq(job.mode, Job.AWAY)
+	assert_eq(job._hole.get_shader_parameter("warm"), 1.0, "all five are read: the shaft is warm from now on")

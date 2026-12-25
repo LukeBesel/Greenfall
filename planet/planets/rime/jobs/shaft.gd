@@ -361,6 +361,7 @@ func _let_go() -> void:
 	Audio.loop("ri_shaft_winch", 0.0)
 	if all_done():
 		rules.y = float(step["bottom"])  # it was left down there
+		_warm = 1.0  # also when the map cut the last ride short
 	_save()
 	_hold(false)
 	if is_instance_valid(_set):
