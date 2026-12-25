@@ -24,6 +24,7 @@ signal reporting
 
 const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+const SaveNumbers := preload("res://core/save_numbers.gd")
 var crossing: BellfordRoute
 var _haul_bridge_open := false
 var _yard_drive := preload("res://robots/sphere/yard_drive.gd").new()
@@ -4559,9 +4560,15 @@ func from_dict(d: Dictionary) -> void:
 			var a: Variant = (wl as Dictionary)[k]
 			if str(k).is_valid_int() and int(k) >= 0 and int(k) < grid.cell_count() and a is Array and (a as Array).size() == 2:
 				_left[int(k)] = [float(a[0]), float(a[1])]
+	# One empty number in an older or damaged save must not cost every robot and bale after it.
+	var empty: int = SaveNumbers.fill(d.get("robots")) + SaveNumbers.fill(d.get("bales"))
+	if empty > 0:
+		push_warning("[save] %d empty numbers in the crew are read as 0" % empty)
 	for r: Dictionary in d.get("robots", []):
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
+		if dir == Vector3.ZERO:
+			dir = grid.centers[clampi(int(r.get("hub", hub_cell)), 0, grid.cell_count() - 1)]
 		# [oldsaves] A type only a later build knows works as a Scoopie here and is itself again there.
 		var stype: String = str(r.get("later_type", r["type"]))
 		var rtype: String = stype if Economy.robots.has(stype) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans

@@ -10,18 +10,18 @@ extends RefCounted
 const Town := preload("res://planet/sites/character/town_look.gd")
 const LAWN := "garden_lawn"
 const STRAW := "garden_straw"
-const TIMBER: String = "paint:#6b4c34"
-const TIMBER_DARK: String = "paint:#4a3526"
+const TIMBER: String = "wood:#6b4c34"
+const TIMBER_DARK: String = "wood:#4a3526"
 const BRICK := "garden_brick"
 const ROOF: String = "paint:#3f3a37"
 const ROOF_TILE := "garden_roof"
 const FRAME: String = "paint:#d9d4c6"
-const PICKET: String = "paint:#cfc6b2"
+const PICKET: String = "wood:#cfc6b2"
 const BUTT: String = "paint:#34483a"
 const DEAD_HEDGE: String = "dead_hedge"  # what is left of a hedge: a brown thicket and bare twigs
 const DEAD_TWIGS: String = "dead_twigs"
 const POT: String = "paint:#a65a3a"
-const BARK: String = "paint:#4e3d2e"
+const BARK: String = "wood:#1f1812"
 
 ## Wall colours for a cottage row: brick, cream render, sage, rose render, pale blue-grey.
 const WALLS: Array[String] = [BRICK, "paint:#d4c4a0", "paint:#8d9a78", "paint:#c49a84", "paint:#9aa4a8"]
@@ -91,6 +91,7 @@ static func apply(mi: MeshInstance3D, state: String, powered: bool) -> void:
 			mi.set_surface_override_material(i, FloraKit.material())
 		elif key == "foliage":
 			mi.set_surface_override_material(i, FloraKit.material_near_fade())
+	KitMat.open_up(mi)  # a bare tree's boughs and a fence stand on the way to him too
 
 
 static func x(pos: Vector3, rot_deg: Vector3 = Vector3.ZERO) -> Transform3D:

@@ -727,6 +727,15 @@ static func _xf_to(root: Node3D, n: Node3D) -> Transform3D:
 	return xf
 
 
+## The hull without its wings, for the camera (YardArt.view_wall): it can see past a wing.
+static func _hull_box(shape: ConcavePolygonShape3D) -> AABB:
+	var box := AABB(Vector3(0, 0.8, 0), Vector3.ZERO)
+	for v: Vector3 in shape.get_faces():
+		if absf(v.x) < 0.8:
+			box = box.expand(v)
+	return box
+
+
 ## Turns the ship's body on or off. Returns true when this call turned it on.
 static func set_solid(s: ShipModel, on: bool) -> bool:
 	if s == null or not is_instance_valid(s):
@@ -735,6 +744,7 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 	if not on:
 		if body:
 			(body.get_child(0) as CollisionShape3D).disabled = true
+			(s.get_node("ViewWall") as Node3D).visible = false
 		return false
 	if body == null:
 		body = StaticBody3D.new()
@@ -746,6 +756,9 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 		cs.disabled = true
 		body.add_child(cs)
 		s.add_child(body)
+		var hull := _hull_box(cs.shape as ConcavePolygonShape3D)
+		YardArt.view_wall(s, hull.size, hull.get_center())
+	(s.get_node("ViewWall") as Node3D).visible = true
 	var cs2: CollisionShape3D = body.get_child(0)
 	if not cs2.disabled:
 		return false

@@ -42,6 +42,88 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/playtest-hunt-*`, `-close-first`, `-esc-under-hint`, `-two-hints` | eleven small repairs from the Dell's bug hunt, each with its own test |
 | (here) | animals walk round parked cars, barriers and pipes (`add_long`, `long_thing` in fauna/fauna_space.gd) |
 | (here) | the Parts Finder, Seedling and Drip work faster at each level like the other robots; a crew robot that crosses a Recharge Pad drives 40% faster for a while; Verdance's old ending no longer plays on other planets after the true one |
+| (here) | Lumi's scoop finds a quarter of the Parts while 5,000 or more lie unspent (docs/PACING.md) |
+| 399, 400, 401, 402 | posts, lamps, bare trees, sun hoods and awnings open up where they hide Lumi; the event card shrinks to one line; morning light in the garden deck film |
+| 403 | no dead lamp string across the first view after landing at Tank Hill |
+| 404 | a new game whose very first save was cut off starts again with CONTINUE; the half file and every older copy stay |
+| 405 | on Windows a window taller than the screen is maximized, so its title bar is within reach (1366x768) |
+| 406 | the camera treats the machines a player builds, the parked rocket and the crashed pod as walls, so they no longer hide Lumi |
+| 407 | Locker: a cabinet paid for at a far base opens, and its tab keys do no harm (the Dell) |
+| 408 | Workbench, Launch pad: the upgrade button follows the wallet (the Dell) |
+| 409 | Bloom: the Cradle's answer waits until the map and the rocket's list are closed (the Dell) |
+| 410 | Bloom Core films: Lumi stands still when they begin (the Dell) |
+| 411 | Old radio: a second E during the look at the sky does not leave the lens view on (the Dell) |
+| 412 | Engine Nine: E climbs down where the chain has to be hooked (the Dell) |
+| 413 | the letters on the town signs have mipmaps (`UITheme.sign_face`), so a small line stays readable from the middle of the yard |
+| none | a save skipped when the window loses the focus, because the last one was younger than 10 seconds, follows 2 seconds after that one. Godot gives no word when Windows shuts down, so this save is what the player keeps |
+| none | the animals' search for standing room (`FaunaSpace.scan_step`) looks at the clock inside a node's instances and while it sorts out covered perches |
+| none | a first save that was only half written: the title says before CONTINUE that the game starts from the beginning (`CradleMode.is_cut_landing`), and so does its card on the Profiles page |
+| none | a damaged or lost save goes on from the newest whole copy, the backup or a dated one (`History.choose`). It was always the backup first |
+| 414 | right up against a machine the camera stays low and near (Ochre's Fallen Wheel) |
+| none | the Dell's read-through of the German, Spanish, French, Japanese and Chinese texts (`team/playtest-words-*`), Portuguese as well. WREN is "he" in every language (`tests/test_wren_is_he.gd`); `ui/telescope_view.gd` takes a share with a space before its sign |
+| none | `team/playtest-collector`: the text collector reads the new data files (`tests/test_extract_strings.py` passes) |
+| none | `team/playtest-menus-again`: headings over found papers and the pets' coats in the player's language |
+| 415 | small discoveries and roadside figures in their true colours, a potato that looks like one |
+| 416 | Juno's window opens again with an older save |
+| (here) | Ochre after its last base: the dry gardens, the wind organ and the sun mirrors between the lamp roads, and a step to the late works' drawings. Goals on Ochre and Tidewell pay what fits the wallet of their hour |
+| (here) | small hitches while walking: where a bird sits on 237 meshes comes with the game (`data/bird_seats.json`, `tools/bird_seats.py`), and the new city's lamps keep their places readable without the graphics card |
+| (here) | Anvil's and Rime's films at 100%: their set is drawn unseen, a little at a time, from 95% clean on (`systems/finish_ahead.gd`) |
+| (here) | the shadow filter is only told to the engine when it changes (`Settings._set_shadow_filters`): Godot throws away every finished pipeline of the whole game on each such call, also with the value it already has. Every film, flight and loading screen made its shaders again |
+| (here) | the loading bar follows the real clock through frames of several seconds; no animal lies down on a street (`FaunaLife.bed_spot`); no "pet the cat" before the cat can be seen; WREN's first line in Chinese keeps his name on the line |
+| (here) | Rime's and Anvil's late cleaning goals fit the wallet of their hour, at most a tenth of what was earned there (`pay_least` in route.json, `Goals.reward_of`) |
+| 418 | Lumi stays in view at Old Haul Depot and ruined outposts; the haul truck is solid underneath. An older save under the truck or between the panels: Lumi walks out |
+| (here) | the unseen set of a film: each view is drawn empty first, then one piece of every kind by itself. On an old Mac Rime's first picture had held the game for 6.7 s |
+| 419 | twelve optional races (`docs/RACES.md`). Glass Dunes and Low Tide Lofi are prizes now: who has them keeps them; a scratched copy leaves the CD case, which it would have blocked |
+| 420 | the tipped skip at ruined outposts is solid where it lies, and the camera no longer stops inside it |
+| 421 | Esc closes only the speed test, not the test and the pause menu under it |
+| 422 | an ordinary bale makes at least what the same load makes loose; crews and machines keep their numbers |
+| 417 | Mac builds on Intel show the window at once on a first start (build scripts only: `tools/patch_engine_window.sh`; its one commit was taken over, the rest of that branch belongs to team/lead) |
+| 423 | before the walk to Garden Row the beam leads to the workbench while the card asks for the Depot |
+| 424 | Juno keeps 1.4 m from the play camera, so he no longer fills the edge of the picture in tight places |
+| 425 | Lumi is in the picture right after Continue or a flight, also with a wall close behind him |
+| Dell, `team/playtest-hunt-shuttle-tip`, 4a84ec29a | Juno mentions the free Crew shuttle once per planet when every robot's place is taken and some have nothing left to do. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-reward-tunes`, cf9d83ce6 | rewards play their little tunes again when the chosen song is out of earshot. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-waltz-slider`, a8eab2d77 | the waltz at town parties and the gramophone window follows the Music slider. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-opening-song`, 377222b93 | the opening film watched again keeps its song while the first CD is on. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-dive-water`, c00b95fc7 | the sea is heard under the water glass on Tidewell. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-pause-sounds`, 6eb465545 | sounds of menus that stop the game are heard every time. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-music-slider`, 10e23fb00 | Music on the first settings page moves the songs too. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-boost-rush`, b7c019772 | the boost's rush of air ends when Lumi sits down at a machine. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-sled-hum`, 3068bc966 | the sled's motor is silent on the still pages after a film. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-loops-left`, 3b169438b | motors and other loops end when their world is left. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-lake-lap`, 1a08e51af | a looping recording played as a single sound comes to an end. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-sled-again`, 316533f38 | twenty repairs to getting off the hover-sled and where a called one lands; changed here: the Wend Bridge's deck is asked of the bridge itself (a sled called to its end still landed 2.4 m under it). Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-sled-post-again`, ddc09f35d | every far base can have a Sled Post of its own. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-bugs-fauna`, 0b5d60d66 | animals: circling birds circle, scared flocks land on free ground, nobody runs through walls, the adopted cat lives at her base. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-bugs-travel`, b134178b3 | Lumi is lifted out of a pocket on a raised base and never steps out of the rocket inside a statue, a skipped flight leaves the parked sled where it stands, a bale stays on his side of a wall. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-bugs-systems`, 698ccdf47 | the Settler set and the Holo Halos work on the round world's robots, two goals ask for what they count, wildlife visits go on after a landing; its words in six languages. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-bugs-screens`, cc461ba07 | settings: the look speed shows what you get, a stick button that walks the menus no longer shuts them, long texts scroll at one speed. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-bugs-robots`, 8c1c3ef20 | the Parts Finder rides on when its base has nothing left to search, an idle Multibot carries bales, robots with the hiccups stay. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-bugs-story`, 13c047143 | parcels: the last look waits for a free screen, the goal card says where to go away from home; films do not start over the map; the town dance ends when Lumi leaves. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-key-names`, e7f557d2f | four goal texts name the player's own key instead of E. Taken before it was marked READY: read and tested on Linux by this thread |
+| none | three workbench bugs the Dell's bugs-screens branch proved and left open: a double click bought two things, finished rows blamed the money, the map on the D-pad shut the workbench. Repaired in this version, the lead need not do them |
+| 426, `team/test-player-bridge`, a60e77313 | the test player no longer gets stuck beside the Wend Bridge (only tools/walk_opening.gd) |
+| 427 | Juno's lens glow keeps one mesh instead of making a new one in every frame |
+| 428 | the camera keeps Lumi in view in the Bot Bay and at Tern Rocks |
+| (here) | films at 100%: Rime's set is laid part by part (`unhurried`), and both films are drawn from start to end while they are prepared (`EVERY_S` in systems/finish_ahead.gd), because lamps that come on in the middle need shaders of their own |
+| Dell, `team/playtest-frame-costs` 96f55c94b | less work a frame for robots, Lumi's step, the scales and the ground |
+| Dell, `team/playtest-no-digging` 1ffecc1a1, `team/playtest-old-code` 680963f40 | leftovers of digging removed, old code in better places |
+| Dell, `team/playtest-tests-gaps` 6c8d88399, `-tests-visions` ffc573187, `-tests-late` 1d128181c, `-tests-tidewell` 8dc6b7608, `-tests-anvil` f5fb4693e | new tests. Changed here: test_scale_look (its own two events fell on one tick), test_tidewell_lost_pieces (hung in GUT), and test_gap_crew_damage is back in, because its fault is repaired |
+| (here) | an empty number in an older or damaged save no longer costs every robot and bale after it (`SaveNumbers.fill`) |
+| (here) | Verdance's Snow Globe has its own model again: Rime's find had the same kind, now `rime_globe` |
+| (here) | loose bales are offered to the haulers with half the work and no more all at once every 3 s (`SphereBales.adopt_loose`) |
+| 429 | the races: no freeze at the first sea turtle, a finish line that faces who comes home, no pay for hexes the boat clears, story lines wait until the race is over |
+| Dell, `team/playtest-tale-rime` d5a3fdca7 | Rime's story: ten lines put right, ten for Juno |
+| (here) | 131 of WREN's story lines on Ochre, Tidewell and Rime are spoken (`"radio": true` in route.json; tests/test_story_lines_are_heard.gd: none before the tower, only the current step's, none in a race) |
+| Dell, `team/playtest-fun-ochre` bfef57a92 | the miners' five signs and the tap. Played on foot from a real save with `--ochre-signs-play` |
+| Dell, `team/playtest-look-ochre` 174633f7d, `team/playtest-look-anvil` 738265fbe | cacti that flower, sand over the roads, a furrow behind Lumi; lamps that reach the ground, slag that lights its yard and cools |
+| #430 `team/calm-climb` 4a163f868, #431 `team/test-player-card` d35de9d37 | the camera climbs in smaller steps behind a tall box; the test player buys the Depot when the card asks |
+| Dell, `team/playtest-fun-anvil` b288a56f1 | the ball run at Furnace Row; played on foot from an Anvil save with `--ball-run-play` |
+| NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
+| (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
+| (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
+| (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
+| (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
@@ -55,7 +137,7 @@ Lucas, 23 Dec: finish the game soon. So these stayed out. What the first update 
 | PR | Branch | Why it is out |
 |---|---|---|
 | none | `team/playtest-saves` (the game open twice on one profile saves over itself) | large, and only with two windows on one computer. Planned for the first update |
-| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, the 1280x720 window under the taskbar of a 1366x768 screen, a power cut in the very first save, achievement counts for each planet | rare, or with a way out. Planned for the first update |
+| none | the other finds in `docs/PLAYTEST_REPORT.md` of `team/playtest`: Parts of the last minute when the newest save of one planet is damaged, achievement counts for each planet | rare, or with a way out. Planned for the first update |
 | 383 | the animals on Anvil | unfinished |
 | 370, 371 | Tidewell's extras | unfinished |
 | 373 to 375 | Ochre's extras | unfinished |

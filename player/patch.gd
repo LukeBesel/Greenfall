@@ -362,8 +362,9 @@ func _rescue() -> void:
 	var from: Vector3 = global_position
 	# A closed room is walked over once: its other spots are then known without looking.
 	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
+	var feet: float = sphere.altitude(from) - sphere_motor.ride_height
 	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
-		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.shut_in(p, soft, hover):
+		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.buried(p, feet) or t.shut_in(p, soft, hover):
 			return true
 		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
 			rooms.append(t.last_room)
@@ -1001,9 +1002,9 @@ func _handle_tools(delta: float) -> void:
 	if _water_cap < 0.0:
 		_water_cap = float(Economy.read_json("res://data/plants.json").get("water_tank", 30))
 	# Refill at the hub's water barrel (anywhere in the yard).
-	if at_water_refill():
-		if water < _water_cap:
-			water = minf(_water_cap, water + delta * 8.0)
+	# [perf] A full can does not ask where he is: the hex and the workbench were looked up in every tick.
+	if water < _water_cap and at_water_refill():
+		water = minf(_water_cap, water + delta * 8.0)
 	elif water < _water_cap and world and not cine_hold and input.get("enabled") != false:
 		var local_sky := world.get("sky_director") as SkyDirector
 		if local_sky and local_sky.rain > 0.0:
@@ -1349,6 +1350,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_ENABLED and not _held_bites.is_empty():
 		# HubHop re-enables Lumi just before placing him on the ramp.
 		_deliver_held_bites.call_deferred()
+	elif what in [NOTIFICATION_PAUSED, NOTIFICATION_DISABLED, NOTIFICATION_EXIT_TREE]:
+		# His ticks fade the boost's rush, and there are none in a machine's seat, on a late ride or once the world is left.
+		if what != NOTIFICATION_PAUSED:
+			_boost_k = 0.0
+		Audio.loop("boost_loop", 0.0)
 
 
 func _deliver_held_bites() -> void:
@@ -1492,12 +1498,12 @@ func start_cube() -> void:
 func press_grade(info: Dictionary) -> String:
 	var streak := float(info.get("streak_bonus", 0.0))
 	var factor := float(info.get("press_mult", 1.0)) * (1.0 + streak)
-	var number := "×" + String.num(factor, 3)
+	var number := "×" + String.num(factor, 3) if factor != 1.0 else ""
 	var grade := number
 	if info.get("perfect", false):
 		grade = tr("PERFECT BALE  %s") % number
 	elif info.get("penalized", false):
-		grade = tr("OVERSTUFFED  %s") % number
+		grade = (tr("OVERSTUFFED  %s") % number).strip_edges()  # it makes what a loose load does: no number
 	if info.get("pure", false):
 		return tr("PURE  %s") % grade
 	if grade != number:
@@ -1703,7 +1709,7 @@ static func scoop_part_chance(type_id: String) -> float:
 	chance *= Designs.mult("junk_part_chance")
 	if Codex.is_unlocked("relics:echo"):
 		chance *= 1.2
-	return clampf(chance, 0.0, 1.0)
+	return clampf(chance * RobotParts.scoop_share(), 0.0, 1.0)
 
 
 func _maybe_salvage_part(type_id: String) -> void:
@@ -2113,6 +2119,12 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			_look_pid = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if _look_pid >= 0:
 			look = world.field.piece_pos[_look_pid]
+	# The parked sled reads E before he does (HoverSled._unhandled_input), also over a bale or with one
+	# in his hands. The screen said "pick up" then, and E rode the sled.
+	var sites := OrbitSites.of(world)
+	var ride: String = sites.interact_prompt() if sites else ""
+	if ride != "":
+		prompt = ride
 	if world and world.has_method("interact_prompt") and prompt == "":
 		if keep:
 			prompt_bill.merge(_answer_bill)

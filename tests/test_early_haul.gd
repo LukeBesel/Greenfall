@@ -72,7 +72,6 @@ func before_each() -> void:
 	guide = Guide.new()
 	Glim.set_found()
 	GameState.flags["glim_guide"] = {"hello": true, "scan": true, "hex10": true}
-	GameState.flags["signal_explained"] = true
 	GameState.flags["bench_tier"] = 2
 	GameState.flags["first_robot_t"] = 390.0
 	GameState.stats["time_played"] = 810.0

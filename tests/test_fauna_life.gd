@@ -454,3 +454,152 @@ func test_a_skinned_animal_rises_smoothly() -> void:
 	_run(fa, 3.0)
 	fa._drive_rig(a, Transform3D(Basis.IDENTITY, a.pos), 0.05)
 	assert_almost_eq(a.rig.position.y, a.pos.y, 0.01)
+
+
+# --- No search in every frame (it cost Verdance 2 ms a frame on an old Mac) -----------------------
+
+func test_a_young_one_without_a_way_looks_again_only_now_and_then_and_still_follows() -> void:
+	var fa := _fauna()
+	var c: Vector3 = fa.world.field.hex_center(18)
+	var out: Vector3 = -c.normalized()
+	var mother := _animal(fa, "deer", c, {})  # out in the lake: no way to her
+	mother.hold = true
+	var kid := _animal(fa, "deer", c + out * 12.0, {"run": 3.0}, 1)
+	kid.young = true
+	kid.guide = mother
+	kid.size = 0.6
+	kid.look_t = 0.0
+	var looks: Dictionary = {}
+	for i: int in 40:  # 2 s
+		_run(fa, 0.051)
+		looks[kid.try_at] = true
+	assert_ne(kid.act, "follow")
+	assert_between(looks.size(), 4, 7, "about every 0.4 s")
+	mother.pos = c + out * 20.0
+	_run(fa, 0.5)
+	assert_eq(kid.act, "follow", "off to her as soon as there is a way")
+	_run(fa, 6.0)
+	assert_lt(kid.pos.distance_to(mother.pos), 3.0, "and it gets there")
+
+
+func test_a_chase_with_nowhere_to_run_ends() -> void:
+	var fa := _fauna()
+	var c: Vector3 = fa.world.field.hex_center(18)
+	var out: Vector3 = -c.normalized()
+	var life: Dictionary = {"play": 1.0, "run": 3.0}
+	var a := _animal(fa, "rabbit", c + out * 11.0, life)
+	var b := _animal(fa, "rabbit", c + out * 15.0, life, 1)
+	a.home = c  # every spot it may run to lies in the lake
+	a.act = "flee_play"
+	b.act = "chase"
+	a.mate = b
+	b.mate = a
+	a.act_t = 9.0
+	b.act_t = 9.0
+	fa._rng.seed = 5
+	var ended: float = -1.0
+	for i: int in 60:
+		_run(fa, 0.051)
+		if a.act == "" and ended < 0.0:
+			ended = fa.age
+	assert_between(ended, 0.0, 3.0)
+	assert_eq(b.act, "", "for both")
+
+
+func test_a_sleeping_bird_is_moved_every_third_frame_and_wakes_at_once() -> void:
+	var fa := _fauna()
+	fa._plan_t = 1000.0
+	fa._crickets = AudioStreamPlayer.new()
+	fa.add_child(fa._crickets)
+	fa.world.patch.position = Vector3(5, 0, 0)
+	var a := _animal(fa, "sparrow", Vector3.ZERO, {"sleep": "night", "shy": 2.6})
+	a.act = "sleep"
+	a.state = Fauna.St.SLEEP
+	a.nap_until = 1000.0
+	assert_true(FaunaLife.still_asleep(a))
+	var moved: int = 0
+	for i: int in 12:
+		var bob: float = a.bob
+		fa._process(0.016)
+		moved += 0 if a.bob == bob else 1
+	assert_eq(moved, 4)
+	fa.world.patch.position = Vector3(1.0, 0, 0)
+	for i: int in 3:
+		fa._process(0.016)
+	assert_ne(a.act, "sleep", "Lumi stands beside it")
+
+
+func test_who_counts_as_still_asleep() -> void:
+	var a := Fauna.Animal.new()
+	a.kind = "bird"
+	a.act = "sleep"
+	a.state = Fauna.St.FLY
+	assert_false(FaunaLife.still_asleep(a), "on its way to the perch")
+	a.state = Fauna.St.PERCH
+	assert_true(FaunaLife.still_asleep(a))
+	a.kind = "swim"
+	assert_false(FaunaLife.still_asleep(a), "a duck rides the water")
+
+
+## Two rabbits stood within reach after a catch and changed roles ten times a second, trembling on the spot.
+func test_who_is_caught_gets_a_head_start() -> void:
+	for k: int in 4:
+		var fa := _fauna()
+		fa._rng.seed = k
+		var life: Dictionary = {"play": 1.0, "run": 2.6, "shy": 3.0}
+		var a := _animal(fa, "rabbit", Vector3(3, 0, 0), life)
+		var b := _animal(fa, "rabbit", Vector3(6, 0, 0), life, 1)
+		a.act = "flee_play"
+		b.act = "chase"
+		a.mate = b
+		b.mate = a
+		a.act_t = 12.0
+		b.act_t = 12.0
+		var turns: int = 0
+		var far: float = 0.0
+		for i: int in 200:  # 10 s
+			var was: String = a.act
+			_run(fa, 0.051)
+			if a.act == "":
+				break
+			turns += 1 if a.act != was else 0
+			far = maxf(far, a.pos.distance_to(b.pos))
+		assert_between(turns, 1, 11, "one catches the other now and then")
+		assert_gt(far, 1.8, "and the other one gets away")
+
+
+## Two deer lay on a zebra crossing by day.
+func test_nobody_lies_down_on_a_street() -> void:
+	var fa := _fauna()
+	var lay := CityLayout.new()
+	lay.wild = false
+	fa.world.field.layout = lay
+	var street: Vector3 = Vector3.INF
+	for i: int in 400:
+		var p := Vector3(-20.0 + float(i % 20) * 2.0, 0.0, -20.0 + float(i / 20) * 2.0)
+		if lay.surface_at(p.x, p.z) == CityLayout.Surface.ROAD:
+			street = p
+			break
+	assert_ne(street, Vector3.INF, "a street to stand on")
+	assert_true(FaunaLife.on_road(fa, street))
+	var a := _animal(fa, "deer", street, {"sleep": "night"})
+	for i: int in 30:
+		var bed: Vector3 = FaunaLife.bed_spot(fa, a, 3.0)
+		assert_true(bed == Vector3.INF or not FaunaLife.on_road(fa, bed), "off the carriageway")
+	a.act = "to_sleep"
+	FaunaLife._arrive(fa, a)
+	assert_eq(a.act, "", "stopped half way over the street: it stays on its feet")
+	lay.wild = true
+	a.act = "to_sleep"
+	FaunaLife._arrive(fa, a)
+	assert_eq(a.act, "sleep", "no streets in the wild")
+
+
+## The prompt stood on the screen while the cat was still to come.
+func test_no_petting_a_cat_nobody_sees_yet() -> void:
+	var fa := _fauna()
+	var a := _animal(fa, "cat", Vector3(3, 0, 0), {})
+	a.fade = 0.0
+	assert_false(fa._pet_enabled(a))
+	a.fade = 1.0
+	assert_true(fa._pet_enabled(a))
