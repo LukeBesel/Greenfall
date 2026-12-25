@@ -13293,7 +13293,7 @@ msgstr ""
 "Ðîšţŕîçţ %d%% çļéàñ · %d ŕôbôţš\n"
 "Ļàšţ vîšîţ %s ~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:734
+#: ui/telescope_view.gd:735
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -13302,7 +13302,7 @@ msgstr ""
 "[ÇÀŔÉ ÞÀÇĶÀĜÉ  %d:%02d ļéƒţ ~~~~~~]"
 
 #. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:736
+#: ui/telescope_view.gd:737
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -13310,23 +13310,23 @@ msgstr ""
 "[Ýôûŕ ŕôbôţš ţĥéŕé ŵôŕķ ŵĥîļé ýôû þļàý ĥéŕé.\n"
 "Ŵàîţîñĝ ƒôŕ ýôû: %s%s ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:739
+#: ui/telescope_view.gd:740
 msgid "Send a care package (%s)"
 msgstr "[Šéñð à çàŕé þàçķàĝé (%s) ~~~~~]"
 
-#: ui/telescope_view.gd:752
+#: ui/telescope_view.gd:753
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "[Çàŕé þàçķàĝé šéñţ ţô %s. Ûþ ţô %s× šþééð ƒôŕ %d mîñûţéš. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:836
+#: ui/telescope_view.gd:837
 msgid "Deer"
 msgstr "[Ðééŕ ~]"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:838
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "[Ļôĝĝéð ţĥŕôûĝĥ ţĥé ţéļéšçôþé: %s. Ñéŵ Çôðéx éñţŕý. ~~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:839
 msgid "Codex: %s"
 msgstr "[Çôðéx: %s ~]"
 
@@ -14813,8 +14813,8 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "[Ðô ýôû ţĥîñķ ŴŔÉÑ çàñ šéé ûš ƒŕôm ûþ ţĥéŕé? ~~~~~~~~~~~~]"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "He sees everything."
-msgstr "[Ĥé šééš évéŕýţĥîñĝ. ~~~~]"
+msgid "She sees everything."
+msgstr "[Šĥé šééš évéŕýţĥîñĝ. ~~~~]"
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
 msgid "Then you should know there's jam on your face."
@@ -16505,8 +16505,8 @@ msgid "Light the Cradle Returns beacon."
 msgstr "[Ļîĝĥţ ţĥé Çŕàðļé Ŕéţûŕñš béàçôñ. ~~~~~~~~]"
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
-msgstr "[Ţĥé Šéţţļéŕš ŵéñţ ţô šļééþ àñð ļéƒţ ŴŔÉÑ ôñé ļîñé: ŵàķé ûš ŵĥéñ àļļ ƒîvé ŵôŕļðš çàñ ƒééð ûš. Ĥé ĥàš ŕéàð îţ évéŕý môŕñîñĝ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš, îñ çàšé ţĥéŕé ŵàš môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+msgstr "[Ţĥé Šéţţļéŕš ŵéñţ ţô šļééþ àñð ļéƒţ ŴŔÉÑ ôñé ļîñé: ŵàķé ûš ŵĥéñ àļļ ƒîvé ŵôŕļðš çàñ ƒééð ûš. Šĥé ĥàš ŕéàð îţ évéŕý môŕñîñĝ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš, îñ çàšé ţĥéŕé ŵàš môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"

@@ -13043,36 +13043,36 @@ msgid ""
 "Last visit %s"
 msgstr ""
 
-#: ui/telescope_view.gd:734
+#: ui/telescope_view.gd:735
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
 msgstr ""
 
 #. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:736
+#: ui/telescope_view.gd:737
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
 msgstr ""
 
-#: ui/telescope_view.gd:739
+#: ui/telescope_view.gd:740
 msgid "Send a care package (%s)"
 msgstr ""
 
-#: ui/telescope_view.gd:752
+#: ui/telescope_view.gd:753
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr ""
 
-#: ui/telescope_view.gd:836
+#: ui/telescope_view.gd:837
 msgid "Deer"
 msgstr ""
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:838
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr ""
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:839
 msgid "Codex: %s"
 msgstr ""
 
@@ -14559,7 +14559,7 @@ msgid "Do you think WREN can see us from up there?"
 msgstr ""
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "He sees everything."
+msgid "She sees everything."
 msgstr ""
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
@@ -16251,7 +16251,7 @@ msgid "Light the Cradle Returns beacon."
 msgstr ""
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
 msgstr ""
 
 #: data/codex.json:homeward.buried_worlds.name

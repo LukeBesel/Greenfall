@@ -13296,7 +13296,7 @@ msgstr ""
 "Quartier propre à %d %% · %d robots\n"
 "Dernière visite %s"
 
-#: ui/telescope_view.gd:734
+#: ui/telescope_view.gd:735
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -13305,7 +13305,7 @@ msgstr ""
 "COLIS  encore %d:%02d"
 
 #. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:736
+#: ui/telescope_view.gd:737
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -13313,23 +13313,23 @@ msgstr ""
 "Tes robots là-bas travaillent pendant que tu joues ici.\n"
 "En attente : %s%s"
 
-#: ui/telescope_view.gd:739
+#: ui/telescope_view.gd:740
 msgid "Send a care package (%s)"
 msgstr "Envoyer un colis de soutien (%s)"
 
-#: ui/telescope_view.gd:752
+#: ui/telescope_view.gd:753
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "Colis envoyé sur %s. Vitesse jusqu'à %s× pendant %d minutes."
 
-#: ui/telescope_view.gd:836
+#: ui/telescope_view.gd:837
 msgid "Deer"
 msgstr "Chevreuil"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:838
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "Noté au télescope : %s. Nouvelle entrée du Codex."
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:839
 msgid "Codex: %s"
 msgstr "Codex : %s"
 
@@ -14816,8 +14816,8 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "Tu crois que WREN nous voit, de là-haut ?"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "He sees everything."
-msgstr "Il voit tout."
+msgid "She sees everything."
+msgstr "Elle voit tout."
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
 msgid "Then you should know there's jam on your face."
@@ -16508,8 +16508,8 @@ msgid "Light the Cradle Returns beacon."
 msgstr "Allume la balise du Retour du Cradle."
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
-msgstr "Les Colons se sont endormis en laissant une seule ligne à WREN : réveille-nous quand les cinq mondes pourront nous nourrir. Il la relit chaque matin depuis trois cents ans, au cas où il y aurait une suite."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+msgstr "Les Colons se sont endormis en laissant une seule ligne à WREN : réveille-nous quand les cinq mondes pourront nous nourrir. Elle la relit chaque matin depuis trois cents ans, au cas où il y aurait une suite."
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
@@ -19934,7 +19934,7 @@ msgstr ""
 "\n"
 "Gardés au chaud. Ils vont bien. Plus que bien.\n"
 "\n"
-"— LM-1 (et WREN, qui tient à préciser qu'il a aidé)"
+"— LM-1 (et WREN, qui tient à préciser qu'elle a aidé)"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -22850,7 +22850,7 @@ msgstr ""
 
 #: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[2].line
 msgid "Someone sat in that chair and minded. I'm glad you found them."
-msgstr "Quelqu'un était assis là, et ça ne lui était pas égal. Je suis content que tu aies trouvé ce mot."
+msgstr "Quelqu'un était assis là, et ça ne lui était pas égal. Je suis contente que tu aies trouvé ce mot."
 
 #: data/planets.json:rime.hubs[relay_ridge].chain[memos].signals[3].header
 msgid "R I M E   M I N E   ·   M E M O   2 2 1 0"
@@ -37337,6 +37337,12 @@ msgstr ""
 "\n"
 "Inger"
 
+#~ msgid "He sees everything."
+#~ msgstr "Elle voit tout."
+
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+#~ msgstr "Les Colons se sont endormis en laissant une seule ligne à WREN : réveille-nous quand les cinq mondes pourront nous nourrir. Elle la relit chaque matin depuis trois cents ans, au cas où il y aurait une suite."
+
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  masquer le panneau"
 
@@ -37417,7 +37423,7 @@ msgstr ""
 #~ "\n"
 #~ "Gardés au chaud. Ils vont bien. Plus que bien.\n"
 #~ "\n"
-#~ "— LM-1 (et WREN, qui tient à préciser qu'il a aidé)"
+#~ "— LM-1 (et WREN, qui tient à préciser qu'elle a aidé)"
 
 #~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 #~ msgstr "Quelque chose s'accroche encore à ta capsule, Lumi. Petit, avec une lampe. Répare-le à l'établi."

@@ -13262,7 +13262,7 @@ msgstr ""
 "地区 清掃率 %d%% · ロボット%d台\n"
 "最後の訪問 %s"
 
-#: ui/telescope_view.gd:734
+#: ui/telescope_view.gd:735
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -13271,7 +13271,7 @@ msgstr ""
 "支援物資  残り %d:%02d"
 
 #. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:736
+#: ui/telescope_view.gd:737
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -13279,23 +13279,23 @@ msgstr ""
 "ここで遊んでいるあいだも、あちらのロボットは働くよ。\n"
 "受け取り待ち：%s%s"
 
-#: ui/telescope_view.gd:739
+#: ui/telescope_view.gd:740
 msgid "Send a care package (%s)"
 msgstr "支援物資を送る（%s）"
 
-#: ui/telescope_view.gd:752
+#: ui/telescope_view.gd:753
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "%sに支援物資を送ったよ。最大%s倍の速さで%d分間働けるよ。"
 
-#: ui/telescope_view.gd:836
+#: ui/telescope_view.gd:837
 msgid "Deer"
 msgstr "シカ"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:838
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "望遠鏡で記録：%s。図鑑に新しい項目。"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:839
 msgid "Codex: %s"
 msgstr "図鑑：%s"
 
@@ -14782,7 +14782,7 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "WRENって、上からぼくらが見えるのかな？"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "He sees everything."
+msgid "She sees everything."
 msgstr "何でも見えてる。"
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
@@ -16474,7 +16474,7 @@ msgid "Light the Cradle Returns beacon."
 msgstr "「Cradle号の帰還」のビーコンを灯す。"
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
 msgstr "入植者たちは眠りにつき、WRENに一行だけ残した。「五つの星すべてで食べていけるようになったら起こして」。続きがあるかもしれないと、WRENは三百年間、毎朝読み返している。"
 
 #: data/codex.json:homeward.buried_worlds.name
@@ -37302,6 +37302,12 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "He sees everything."
+#~ msgstr "何でも見えてる。"
+
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+#~ msgstr "入植者たちは眠りにつき、WRENに一行だけ残した。「五つの星すべてで食べていけるようになったら起こして」。続きがあるかもしれないと、WRENは三百年間、毎朝読み返している。"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  パネルを隠す"

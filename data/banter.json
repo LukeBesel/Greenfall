@@ -35,7 +35,7 @@
     {"id": "spoon", "when": ["juno", "metal"], "beats": [{"lumi": "I found a nice spoon."}, {"juno": "That's trash."}, {"lumi": "It's a nice spoon."}, {"juno": "Keep the spoon."}]},
     {"id": "lantern", "when": ["juno", "night"], "beats": [{"juno": "Don't be afraid of the dark. I'm a lantern."}, {"lumi": "I'm not afraid."}, {"juno": "I'll stay close anyway. For you."}]},
     {"id": "bag", "when": ["juno", "night"], "beats": [{"lumi": "Something moved over there."}, {"juno": "It's a bag."}, {"lumi": "It looked at me."}, {"juno": "Then say good evening."}]},
-    {"id": "something_on_your_face", "when": ["juno", "night", "tower"], "beats": [{"juno": "Do you think WREN can see us from up there?"}, {"lumi": "He sees everything."}, {"juno": "Then you should know there's jam on your face."}]},
+    {"id": "something_on_your_face", "when": ["juno", "night", "tower"], "beats": [{"juno": "Do you think WREN can see us from up there?"}, {"lumi": "She sees everything."}, {"juno": "Then you should know there's jam on your face."}]},
     {"id": "resting_or_thinking", "when": ["juno", "idle"], "beats": [{"juno": "Are we resting or thinking?"}, {"lumi": "Which one looks better?"}, {"juno": "Thinking."}, {"lumi": "Then we're thinking."}]},
     {"id": "not_going_anywhere", "when": ["juno", "idle"], "beats": [{"juno": "Take your time. The trash isn't going anywhere."}, {"lumi": "That's the whole problem."}]},
     {"id": "grow_something", "when": ["idle"], "beats": [{"lumi": "If I stand still long enough, something might grow on me."}]},

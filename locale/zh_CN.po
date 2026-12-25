@@ -13262,7 +13262,7 @@ msgstr ""
 "区域已清理 %d%% · %d 台机器人\n"
 "上次到访 %s"
 
-#: ui/telescope_view.gd:734
+#: ui/telescope_view.gd:735
 msgid ""
 "\n"
 "CARE PACKAGE  %d:%02d left"
@@ -13271,7 +13271,7 @@ msgstr ""
 "补给包  剩余 %d:%02d"
 
 #. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:736
+#: ui/telescope_view.gd:737
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -13279,23 +13279,23 @@ msgstr ""
 "你在这里玩的时候，那边的机器人也在工作。\n"
 "等你来拿：%s%s"
 
-#: ui/telescope_view.gd:739
+#: ui/telescope_view.gd:740
 msgid "Send a care package (%s)"
 msgstr "发送补给包（%s）"
 
-#: ui/telescope_view.gd:752
+#: ui/telescope_view.gd:753
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "已向 %s 发送补给包。工作速度最高可达 %s 倍，持续 %d 分钟。"
 
-#: ui/telescope_view.gd:836
+#: ui/telescope_view.gd:837
 msgid "Deer"
 msgstr "鹿"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:838
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "通过望远镜记录：%s。图鉴新条目。"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:839
 msgid "Codex: %s"
 msgstr "图鉴：%s"
 
@@ -14782,7 +14782,7 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "你说 WREN 在上面看得见我们吗？"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "He sees everything."
+msgid "She sees everything."
 msgstr "她什么都看得见。"
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
@@ -16474,7 +16474,7 @@ msgid "Light the Cradle Returns beacon."
 msgstr "点亮“Cradle号归来”的信标。"
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
 msgstr "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来她每天早上都读一遍，怕后面还有别的话。"
 
 #: data/codex.json:homeward.buried_worlds.name
@@ -37302,6 +37302,12 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "He sees everything."
+#~ msgstr "她什么都看得见。"
+
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+#~ msgstr "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来她每天早上都读一遍，怕后面还有别的话。"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  隐藏面板"
