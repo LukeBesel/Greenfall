@@ -139,6 +139,9 @@
 			"100f",
 			"f"
 		],
+		"{\"normal_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
+			"101f"
+		],
 		"{\"rim_enabled\":true}": [
 			"2000101f"
 		],
@@ -195,9 +198,9 @@
 		},
 		{
 			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1
+			"billboard_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
 		},
 		{
 			"billboard_mode": 1.0,
@@ -269,7 +272,7 @@
 			"transparency": 1.0
 		},
 		{
-			"cull_mode": 2,
+			"cull_mode": 2.0,
 			"uv1_triplanar": true
 		},
 		{
@@ -289,34 +292,39 @@
 			"vertex_color_use_as_albedo": true
 		},
 		{
+			"normal_enabled": true,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
 			"normal_enabled": true
 		},
 		{
 			"rim_enabled": true,
-			"transparency": 1
+			"transparency": 1.0
 		},
 		{
 			"shading_mode": 0.0,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"texture_filter": 5,
-			"transparency": 2,
+			"texture_filter": 5.0,
+			"transparency": 2.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"texture_filter": 5,
+			"texture_filter": 5.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"transparency": 1,
+			"transparency": 1.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"transparency": 1,
+			"transparency": 1.0,
 			"vertex_color_use_as_albedo": true
 		},
 		{
@@ -741,16 +749,16 @@
 		{},
 		{
 			"ao_enabled": true,
-			"metallic_texture_channel": 2,
+			"metallic_texture_channel": 2.0,
 			"normal_enabled": true,
-			"roughness_texture_channel": 1
+			"roughness_texture_channel": 1.0
 		},
 		{
 			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"cull_mode": 2,
-			"shading_mode": 0,
-			"transparency": 1,
+			"billboard_mode": 1.0,
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		}
