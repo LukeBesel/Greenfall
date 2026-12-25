@@ -615,23 +615,23 @@ msgstr "需要基地等级 %d。"
 msgid "You still need %s."
 msgstr "还需要 %s。"
 
-#: core/pace.gd:257
+#: core/pace.gd:258
 msgid "This hex needs Lift %d to finish. Upgrade at the workbench."
 msgstr "这个六角格需要举升力 %d 才能清完。去工作台升级吧。"
 
-#: core/pace.gd:258
+#: core/pace.gd:259
 msgid "Too heavy: this needs Lift %d. Upgrade at the workbench."
 msgstr "太重了：需要举升力 %d。去工作台升级吧。"
 
-#: core/pace.gd:315
+#: core/pace.gd:316
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "这里装不下了。按 [%s] 压一个捆包。"
 
-#: core/pace.gd:328
+#: core/pace.gd:329
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "还没有打包机。先去垃圾桶那里倒空胸舱吧。"
 
-#: core/pace.gd:421 tools/walk_opening.gd:556
+#: core/pace.gd:422 tools/walk_opening.gd:556
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "垃圾桶现在只收捆包。按 [%s] 压一个，放到磅秤上。"
 

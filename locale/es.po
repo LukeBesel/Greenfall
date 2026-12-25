@@ -615,23 +615,23 @@ msgstr "Requiere base de nivel %d."
 msgid "You still need %s."
 msgstr "Aún necesitas %s."
 
-#: core/pace.gd:257
+#: core/pace.gd:258
 msgid "This hex needs Lift %d to finish. Upgrade at the workbench."
 msgstr "Este hexágono necesita Fuerza de elevación %d para terminarse. Mejórala en el banco de trabajo."
 
-#: core/pace.gd:258
+#: core/pace.gd:259
 msgid "Too heavy: this needs Lift %d. Upgrade at the workbench."
 msgstr "Pesa demasiado: necesita Fuerza de elevación %d. Mejórala en el banco de trabajo."
 
-#: core/pace.gd:315
+#: core/pace.gd:316
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "Nada de esto cabe. Pulsa [%s] para hacer una paca."
 
-#: core/pace.gd:328
+#: core/pace.gd:329
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 
-#: core/pace.gd:421 tools/walk_opening.gd:556
+#: core/pace.gd:422 tools/walk_opening.gd:556
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 

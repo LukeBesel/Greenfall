@@ -615,23 +615,23 @@ msgstr "Base niveau %d requise."
 msgid "You still need %s."
 msgstr "Il te manque encore %s."
 
-#: core/pace.gd:257
+#: core/pace.gd:258
 msgid "This hex needs Lift %d to finish. Upgrade at the workbench."
 msgstr "Il faut une force de levage de %d pour finir cet hexagone. Améliore-la à l'établi."
 
-#: core/pace.gd:258
+#: core/pace.gd:259
 msgid "Too heavy: this needs Lift %d. Upgrade at the workbench."
 msgstr "Trop lourd : il faut une force de levage de %d. Améliore-la à l'établi."
 
-#: core/pace.gd:315
+#: core/pace.gd:316
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "Plus rien ne rentre. Appuie sur [%s] pour faire une balle."
 
-#: core/pace.gd:328
+#: core/pace.gd:329
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Pas encore de presse à balles. Vide ton coffre à la poubelle."
 
-#: core/pace.gd:421 tools/walk_opening.gd:556
+#: core/pace.gd:422 tools/walk_opening.gd:556
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "La poubelle ne prend plus que des balles. Appuie sur [%s] pour en faire une, puis pose-la sur la balance."
 
