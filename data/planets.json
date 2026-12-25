@@ -79,7 +79,7 @@
        "hint": "The old works. The Tall Stack shows from far away."},
       {"site": 5, "order": 7, "id": "bus_depot", "name": "Bus Depot", "town": "oldtown",
        "landmark": {"kind": "old_bus", "name": "Last Bus"},
-       "desc": "Relight the last bus. Its route still leads home.", "gift": {"parts": 250}},
+       "desc": "The last bus never left. Switch its lights back on.", "gift": {"parts": 250}},
       {"site": 1, "order": 8, "id": "crane_court", "name": "Crane Court", "town": "downtown",
        "landmark": {"kind": "tower_crane", "name": "Tower Crane"},
        "desc": "Restart the crane that built this skyline.", "gift": {"cubes": 20000}},

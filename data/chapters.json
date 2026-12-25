@@ -1,5 +1,5 @@
 {
-  "_doc": "[chapters] The journey in chapters, per planet id (story/chapters.gd). Each chapter starts at a story step (data/objectives.json id) or a goal (data/goals.json id) and lasts until the next one starts; goals off the main path belong to the last chapter whose start was passed. The objective card shows 'Chapter N · title' above the step. When a step completes in play and the next one starts a new chapter, the completion notice ends with the finished chapter's 'done' line, and WREN says the new chapter's 'line' once as its first step shows (only if her tower carries her then). A planet with no entry shows no chapters. Lines: WREN's voice, short and plain, under 70 characters.",
+  "_doc": "[chapters] The journey in chapters, per planet id (story/chapters.gd). Each chapter starts at a story step (data/objectives.json id) or a goal (data/goals.json id) and lasts until the next one starts; goals off the main path belong to the last chapter whose start was passed. The objective card shows 'Chapter N · title' above the step. When a step completes in play and the next one starts a new chapter, the completion notice ends with the finished chapter's 'done' line, and WREN says the new chapter's 'line' once as its first step shows (only if the signal tower carries him then). A planet with no entry shows no chapters. Lines: WREN's voice, short and plain, under 70 characters.",
   "verdance": [
     {
       "id": "crash_yard",
@@ -34,6 +34,20 @@
       "title": "Bases by air",
       "starts_at": "hub_fly_3",
       "line": "Let's try for orbit over Gantry Works. I'll guide you up, Lumi.",
+      "done": "Four bases are awake, and the rocket has a star chart."
+    },
+    {
+      "id": "big_wheel",
+      "title": "Big Wheel",
+      "starts_at": "hub_fly_5",
+      "line": "The Settlers told me what to show them first. The Big Wheel won.",
+      "done": "The Big Wheel turns again, and its lamps are on."
+    },
+    {
+      "id": "tall_stack",
+      "title": "Tall Stack",
+      "starts_at": "hub_fly_6",
+      "line": "One child wrote: 'The tall chimney. Then I know we are home.'",
       "done": "All six bases are awake again."
     },
     {

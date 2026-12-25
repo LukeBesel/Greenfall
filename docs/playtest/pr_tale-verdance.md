@@ -1,0 +1,67 @@
+Requested by Lucas
+
+# Verdance: the story read through, 23 lines put right, and one small new thread
+
+Not READY yet: the tests are still in the queue, and it needs a review.
+
+## New: what the Settlers want to see first
+
+Between "Clean the west bank" and base 6 the story had long quiet stretches. A small thread now runs through them. It uses only what the game already has.
+
+- **Five cards in the paper trash** (`data/banter.json`, `card_*`). Before they slept, the Settlers wrote down what they want to see first. Lumi and Juno find the cards while picking up paper on Verdance, each once a game, in any order: a bed of one's own, the lake with fish in it, a robot called Helper (the one in Ellie's drawing), the Big Wheel with its lamps on, and nothing before ten o'clock.
+- **Two new chapters** (`data/chapters.json`). "Bases by air" was one chapter from base 3 to base 6. It now ends at the star chart; "Big Wheel" starts with the flight to base 5 and "Tall Stack" with the flight to base 6. WREN says one line at each start and tells what was on the list. The titles are names the game already has, so they are translated.
+- **One wish ticked off** (`data/story_arc.json`). On the first way back to Verdance WREN says that one Settler only asked to see grass again.
+
+Verdance has nine chapters now instead of seven. No goal, price, reward or step changed. An older save takes its place in the new list and plays nothing afterwards.
+
+## Changed lines, and why
+
+| File | Before | Now | Why |
+|---|---|---|---|
+| `wren_lines.json` | One of the old cleaners, working again. I had stopped hoping to see that. | A new cleaner, built today. I had stopped hoping to see that. | It is said about the first robot Lumi builds, not an old one. The same moment with a clearer signal already calls it the first new robot. |
+| `wren_lines.json` | That street is still there. You have driven down it. | That street is still there. You have been down it. | Lumi hovers, he has never driven. |
+| `wren_lines.json` | They wanted gardens on every roof. Let's give them that. | They wanted gardens on every roof. We have started with the ground. | A promise the game does not keep: nobody makes roof gardens. |
+| `wren_lines.json` | When the Greenfall comes, I will try to wake them. | You left them a flower, {name}. It was the best part of a long lunch. | A promise the game does not keep: the two never wake. Lumi leaves them a flower, so WREN speaks of that. |
+| `wren_lines.json` | The blue door, the flower box, the tomato that counts as a flower. Let's find it. | The tomato that counts as a flower. I hope somebody watered it. | "Let's find it" sent the player looking for a blue door that is nowhere in the game. |
+| `wren_lines.json` | Three beeps. | Three beeps. It has been trying to tell somebody for a long time. | Dull: it only named what one hears. |
+| `wren_lines.json` | One sock. | One sock is a start. | Dull: it only named the thing. |
+| `wren_lines.json` | One sock. The Settlers never found the other one either. | The Settlers never found the other one either. They did look. | Began with the same two words as the line above. |
+| `wren_lines.json` | A very large potato. | I did not know they could grow that big. | Dull: it only named the thing. |
+| `wren_lines.json` | A good catch. | That net held on for a very long time. Now it can rest. | Dull, and there is no catch: Lumi sets the net free. |
+| `wren_lines.json` | Notes. From the builders. | Somebody wrote down how all of this was made. | Dull: it only named the thing. |
+| `wren_lines.json` | A guard in the field. | An old robot in a hat, still on duty. | Dull: it only named the thing. |
+| `wren_lines.json` | ...signal... old one... | There is an old message here, Lumi. Faint, but still there. | Broken speech with dots, which WREN no longer has (docs/LOCALIZATION.md). |
+| `wren_lines.json` | Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate? | Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice. | Laughed at Lumi at the end of a whole planet, and called him "itself". |
+| `eggs.json` | Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow. | Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot. | Left over from the office with its papers that the story no longer has. The memo on the same planet says the power ran low. |
+| `eggs.json` | A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better. | A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better. | Said the robots kept painting for all the years. Their batteries ran out, as everywhere else. |
+| `homeward.json` | (and WREN, who wants it known she helped) | (and WREN, who wants it known he helped) | WREN is "he". |
+| `codex.json` | White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly. | White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to. | The ark never came down, so no eggs did either. The birds came back by themselves. |
+| `story_reasons.json` | The more ground is clean, the more the crews can keep clean without you. | Six bases are awake. Now their crews can show what they can do. | Went round in a circle and gave no reason. It comes right after base 6 wakes. |
+| `story_reasons.json (base2_4)` | A strong second base keeps its side of Verdance clean. | With more power, the second base can run a bigger crew. | Word for word the reason of the goal before it. |
+| `planets.json` | Relight the last bus. Its route still leads home. | The last bus never left. Switch its lights back on. | The bus never drives, so its route leads nowhere. |
+| `story_arc.json` | There's your first garden, Lumi. I can see it from the window now. | There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off. | Now part of the new thread. |
+| `chapters.json (by_air, done)` | All six bases are awake again. | Four bases are awake, and the rocket has a star chart. | The chapter now ends at base 4. The old line moved to the end of "Tall Stack". |
+
+All new words are in `tools/words/new/playtest-tale-verdance.json` in six languages. Until they are merged, the new lines show in English.
+
+## Files
+
+`data/banter.json`, `data/chapters.json`, `data/codex.json`, `data/eggs.json`, `data/homeward.json`, `data/planets.json` (one description, no numbers), `data/story_arc.json`, `data/story_reasons.json`, `data/wren_lines.json`, `tests/test_chapters.gd` (nine chapters), new `tests/test_tale_verdance.gd`, the words file, this text.
+
+## Tested
+
+Nothing yet: the tests are waiting for their turn.
+
+## UNTESTED
+
+- The drawn game: how the cards look in the bubbles, how often they come in a real hour of play, and the two chapter lines on screen.
+- The translations were written and checked for marks and known characters by a script, not read by a native speaker. `tools/words/check.py` was not run.
+- A whole new game from the start, and an old save opened by hand.
+
+## Seen on the way, not changed (other people's files)
+
+- `systems/camp/hub_builds.gd:218` says "Each level makes her clearer" about WREN. WREN is "he" (`docs/DECISIONS.md`). `docs/STORY_VERDANCE.md` also says "she".
+- `story/eggs.gd`: a curiosity found by walking up to it never gets WREN's line, so the lines for the mural, the cairn, the bonsai, the hopscotch, the welcome banner and the tin are never heard.
+- Several pools in `data/wren_lines.json` are not said by any code any more (`night`, `low_core`, `core_*`, `frontier_*`, `cradle_*`).
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
