@@ -335,7 +335,7 @@ func test_the_two_far_bases_have_a_reason() -> void:
 
 func test_chapters_start_at_real_steps_in_order() -> void:
 	var chapters: Array = Economy.read_json(OWN + "chapters.json").get("chapters", [])
-	assert_true(chapters.size() >= 5 and chapters.size() <= 11, "five to eleven chapters")
+	assert_true(chapters.size() >= 5 and chapters.size() <= 14, "five to fourteen chapters (four are on the goals after the story)")
 	var steps: Array = _ids(_chain())
 	var goals: Array = _ids(_goals())
 	assert_eq(str(chapters[0]["starts_at"]), steps[0], "the first chapter starts with the first step")
