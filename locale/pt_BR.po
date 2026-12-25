@@ -635,31 +635,31 @@ msgstr "Você ainda não tem a Enfardadeira. Esvazie o baú na lixeira."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "A lixeira agora só aceita fardos. Aperte [%s] para fazer um e leve-o à balança."
 
-#: fauna/fauna.gd:2793
+#: fauna/fauna.gd:2826
 msgid "E   pet %s"
 msgstr "E   fazer carinho em %s"
 
-#: fauna/fauna.gd:2794
+#: fauna/fauna.gd:2827
 msgid "E   pet the cat"
 msgstr "E   fazer carinho no gato"
 
-#: fauna/fauna.gd:2852
+#: fauna/fauna.gd:2885
 msgid "E   scatter crumbs for the birds"
 msgstr "E   jogar migalhas para os pássaros"
 
-#: fauna/fauna.gd:2900
+#: fauna/fauna.gd:2933
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Os pássaros decidiram que você é gente boa. Saco de migalhas adicionado à sua Coleção."
 
-#: fauna/fauna.gd:2971
+#: fauna/fauna.gd:3004
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "A gata decidiu que você é dela. Conheça %s. Agora ela mora nesta base."
 
-#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:902
+#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Novo avistamento: %s. Já está no Códice."
 
-#: fauna/fauna.gd:3491 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto tirada: %s. Está na sua Coleção."
 
@@ -2473,47 +2473,47 @@ msgstr "pôr %s na panela"
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "Primeiro mexa, diz o quadro. Tem lugar no banco ao lado do fogão."
 
-#: planet/planets/rime/tales/hall.gd:131
+#: planet/planets/rime/tales/hall.gd:132
 msgid "start this board again"
 msgstr "recomeçar este tabuleiro"
 
-#: planet/planets/rime/tales/hall.gd:133
+#: planet/planets/rime/tales/hall.gd:134
 msgid "read the note"
 msgstr "ler o bilhete"
 
-#: planet/planets/rime/tales/hall.gd:137
+#: planet/planets/rime/tales/hall.gd:138
 msgid "push the block"
 msgstr "empurrar o bloco"
 
-#: planet/planets/rime/tales/hall.gd:541
+#: planet/planets/rime/tales/hall.gd:548
 msgid "ring the camp bell"
 msgstr "tocar o sino do acampamento"
 
-#: planet/planets/rime/tales/hall.gd:541
+#: planet/planets/rime/tales/hall.gd:548
 msgid "take back the last push"
 msgstr "desfazer o último empurrão"
 
-#: planet/planets/rime/tales/hall.gd:699
+#: planet/planets/rime/tales/hall.gd:706
 msgid "light the lamp"
 msgstr "acender o lampião"
 
-#: planet/planets/rime/tales/hall.gd:729
+#: planet/planets/rime/tales/hall.gd:736
 msgid "read the guest book"
 msgstr "ler o livro de visitas"
 
-#: planet/planets/rime/tales/hall.gd:729
+#: planet/planets/rime/tales/hall.gd:736
 msgid "sit down at the table"
 msgstr "sentar-se à mesa"
 
-#: planet/planets/rime/tales/hall.gd:740
+#: planet/planets/rime/tales/hall.gd:747
 msgid "THE GUEST BOOK"
 msgstr "O LIVRO DE VISITAS"
 
-#: planet/planets/rime/tales/hall.gd:740
+#: planet/planets/rime/tales/hall.gd:747
 msgid "Midwinter at Lantern Lake"
 msgstr "Solstício de inverno no Lago das Lanternas"
 
-#: planet/planets/rime/tales/hall.gd:841
+#: planet/planets/rime/tales/hall.gd:848
 msgid "A NOTE ON THE CRATE"
 msgstr "UM BILHETE NA CAIXA"
 
@@ -4702,151 +4702,151 @@ msgstr "As caixas estão quietas. Seja lá o que tem dentro, está seguro."
 msgid "%s   latch the shutter"
 msgstr "%s   travar a veneziana"
 
-#: planet/planets/tidewell/wind_watch.gd:124
+#: planet/planets/tidewell/wind_watch.gd:125
 msgid "The tide is over the flats. From up here it is all sea."
 msgstr "A maré cobriu os baixios. Daqui de cima, tudo é mar."
 
-#: planet/planets/tidewell/wind_watch.gd:125
+#: planet/planets/tidewell/wind_watch.gd:126
 msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
 msgstr "Quem ainda estiver lá fora vai procurar esta luz. Você a gira, Lumi. Eu escuto."
 
-#: planet/planets/tidewell/wind_watch.gd:128
+#: planet/planets/tidewell/wind_watch.gd:129
 msgid "Still blowing. Somebody is still out there."
 msgstr "Ainda está ventando. Ainda tem alguém lá fora."
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "Further left."
 msgstr "Mais para a esquerda."
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "Further right."
 msgstr "Mais para a direita."
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "You are nearly on them."
 msgstr "Você está quase lá."
 
-#: planet/planets/tidewell/wind_watch.gd:172
+#: planet/planets/tidewell/wind_watch.gd:173
 msgid "They are waiting for the light. There is no hurry."
 msgstr "Eles estão esperando a luz. Não há pressa."
 
-#: planet/planets/tidewell/wind_watch.gd:188
+#: planet/planets/tidewell/wind_watch.gd:189
 msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
 msgstr "Diário da Ruth: \"Contei as luzes esta noite. Onze barcos, todos de volta. Contei duas vezes, porque gosto do número.\""
 
-#: planet/planets/tidewell/wind_watch.gd:189
+#: planet/planets/tidewell/wind_watch.gd:190
 msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
 msgstr "Diário da Ruth: \"Noite ruim. Dez de volta à uma hora. O décimo primeiro queria terminar a sopa antes.\""
 
-#: planet/planets/tidewell/wind_watch.gd:190
+#: planet/planets/tidewell/wind_watch.gd:191
 msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
 msgstr "Diário da Ruth: \"Perguntam por que fico acordada. Eu pergunto quem mais contaria.\""
 
-#: planet/planets/tidewell/wind_watch.gd:201
+#: planet/planets/tidewell/wind_watch.gd:202
 msgid "Lower the light a moment. Look at the horizon."
 msgstr "Baixe a luz um momento. Olhe para o horizonte."
 
-#: planet/planets/tidewell/wind_watch.gd:211
+#: planet/planets/tidewell/wind_watch.gd:212
 msgid "Those are the islands you made ready. Every lamp is still burning."
 msgstr "São as ilhas que você preparou. Todas as lâmpadas ainda estão acesas."
 
-#: planet/planets/tidewell/wind_watch.gd:214
+#: planet/planets/tidewell/wind_watch.gd:215
 msgid "And one more. The Far Light is with us tonight."
 msgstr "E mais uma. A Luz distante está conosco esta noite."
 
-#: planet/planets/tidewell/wind_watch.gd:230
+#: planet/planets/tidewell/wind_watch.gd:231
 msgid "The wind is going round. That was the worst of it."
 msgstr "O vento está virando. O pior já passou."
 
-#: planet/planets/tidewell/wind_watch.gd:234
+#: planet/planets/tidewell/wind_watch.gd:235
 msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
 msgstr "Diário da Ruth: \"Manhã. Todos de volta. Vou dormir.\""
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, somewhere to the left."
 msgstr "Escute. Andorinhas-do-mar, em algum lugar à esquerda."
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, somewhere to the right."
 msgstr "Escute. Andorinhas-do-mar, em algum lugar à direita."
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, straight ahead."
 msgstr "Escute. Andorinhas-do-mar, bem à frente."
 
-#: planet/planets/tidewell/wind_watch.gd:272
+#: planet/planets/tidewell/wind_watch.gd:273
 msgid "They see it. Keep the light on them and they will follow it in."
 msgstr "Elas viram. Mantenha a luz nelas e elas vão segui-la até aqui."
 
-#: planet/planets/tidewell/wind_watch.gd:273
+#: planet/planets/tidewell/wind_watch.gd:274
 msgid "Eight terns on the railing. They do not look grateful. Terns never do."
 msgstr "Oito andorinhas-do-mar no corrimão. Não parecem agradecidas. Elas nunca parecem."
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, far to the left. That is no star."
 msgstr "Uma luzinha, bem à esquerda. Aquilo não é estrela."
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, far to the right. That is no star."
 msgstr "Uma luzinha, bem à direita. Aquilo não é estrela."
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, straight ahead. That is no star."
 msgstr "Uma luzinha, bem à frente. Aquilo não é estrela."
 
-#: planet/planets/tidewell/wind_watch.gd:276
+#: planet/planets/tidewell/wind_watch.gd:277
 msgid "Two Skimmers on a raft. They were told to be home by four."
 msgstr "Dois Skimmers em uma jangada. Era para estarem em casa às quatro."
 
-#: planet/planets/tidewell/wind_watch.gd:277
+#: planet/planets/tidewell/wind_watch.gd:278
 msgid "The raft is in. Both of them say this was the plan."
 msgstr "A jangada chegou. Os dois dizem que era esse o plano."
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, to the left. Slow, and very large."
 msgstr "Alguma coisa está respirando, à esquerda. Devagar, e muito grande."
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, to the right. Slow, and very large."
 msgstr "Alguma coisa está respirando, à direita. Devagar, e muito grande."
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, straight ahead. Slow, and very large."
 msgstr "Alguma coisa está respirando, bem à frente. Devagar, e muito grande."
 
-#: planet/planets/tidewell/wind_watch.gd:280
+#: planet/planets/tidewell/wind_watch.gd:281
 msgid "A mother and her calf. The calf follows the light, and she follows the calf."
 msgstr "Uma mãe e seu filhote. O filhote segue a luz, e ela segue o filhote."
 
-#: planet/planets/tidewell/wind_watch.gd:281
+#: planet/planets/tidewell/wind_watch.gd:282
 msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
 msgstr "Vão descansar aqui, longe do vento. O Bram disse uma vez que era uma pedra. Não era uma pedra."
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, to the left. Something is blinking."
 msgstr "Espere. Muito longe, à esquerda. Alguma coisa está piscando."
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, to the right. Something is blinking."
 msgstr "Espere. Muito longe, à direita. Alguma coisa está piscando."
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, straight ahead. Something is blinking."
 msgstr "Espere. Muito longe, bem à frente. Alguma coisa está piscando."
 
-#: planet/planets/tidewell/wind_watch.gd:284
+#: planet/planets/tidewell/wind_watch.gd:285
 msgid "It answers us. Three short. That is the mail boat's lantern."
 msgstr "Está nos respondendo. Três piscadas curtas. É a lanterna do barco do correio."
 
-#: planet/planets/tidewell/wind_watch.gd:285
+#: planet/planets/tidewell/wind_watch.gd:286
 msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
 msgstr "Ele se soltou da corda e não tem ninguém a bordo. A lanterna da Olga ainda responde a esta luz. Foi assim que ele voltou para casa."
 
-#: planet/planets/tidewell/wind_watch.gd:330
+#: planet/planets/tidewell/wind_watch.gd:331
 msgid "Keep the light on them"
 msgstr "Mantenha a luz neles"
 
-#: planet/planets/tidewell/wind_watch.gd:332
+#: planet/planets/tidewell/wind_watch.gd:333
 msgid "turn the light"
 msgstr "girar a luz"
 
@@ -7204,7 +7204,7 @@ msgstr "Voe para %s"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
-#: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
+#: ui/locker_editors.gd:334 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Foguete"
@@ -8548,47 +8548,47 @@ msgstr "Construa no Pátio de pouso de Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
-#: systems/homeward_director.gd:631
+#: systems/homeward_director.gd:634
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "O lixo solto acabou. O que falta está mais fundo, então todos os robôs demoram mais agora. Cada robô novo ainda ajuda."
 
-#: systems/homeward_director.gd:676
+#: systems/homeward_director.gd:679
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: systems/homeward_director.gd:716
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:772 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou cinco mundos inteiros."
 
-#: systems/homeward_director.gd:856
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou um planeta inteiro."
 
-#: systems/homeward_director.gd:974
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:977
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:1271
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
@@ -9168,6 +9168,22 @@ msgstr[1] "há %d dias"
 #: systems/save_watch.gd:50
 msgid "The game has not been able to save for a while. Please quit and start it again."
 msgstr "O jogo não consegue salvar há algum tempo. Feche-o e abra-o de novo."
+
+#: systems/ship_style.gd:90
+msgid "New at the Locker for your rocket: %s."
+msgstr "Novidade no armário para o seu foguete: %s."
+
+#: systems/ship_style.gd:98
+msgid "A better rocket brings more looks."
+msgstr "Um foguete melhor traz mais visuais."
+
+#: systems/ship_style.gd:105
+msgid "Every planet has a color of its own for your rocket."
+msgstr "Cada planeta tem uma cor própria para o seu foguete."
+
+#: systems/ship_style.gd:106
+msgid "Clean {pct}% of {planet} for the next look."
+msgstr "Limpe {pct}% de {planet} para o próximo visual."
 
 #: systems/story_arc.gd:122
 msgid "Welcome home."
@@ -12744,10 +12760,6 @@ msgstr "Desbloquear e usar"
 #: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "Liso"
-
-#: ui/locker_editors.gd:313
-msgid "A better rocket brings more looks."
-msgstr "Um foguete melhor traz mais visuais."
 
 #: ui/locker_panel.gd:189
 msgid "Previous category"
@@ -27255,6 +27267,58 @@ msgstr ""
 msgid "I hope it packed a spare key."
 msgstr "Tomara que tenha levado uma chave reserva."
 
+#: data/robot_character.json:traits.sky.text
+msgid "Always looks up."
+msgstr "Está sempre olhando para cima."
+
+#: data/robot_character.json:traits.wary.text
+msgid "Doesn't trust puddles."
+msgstr "Não confia em poças."
+
+#: data/robot_character.json:traits.shadow.text
+msgid "Likes to walk behind you."
+msgstr "Gosta de andar atrás de você."
+
+#: data/robot_character.json:traits.tidy.text
+msgid "Can't leave a thing crooked."
+msgstr "Não consegue deixar nada torto."
+
+#: data/robot_character.json:traits.twice.text
+msgid "Waves twice, to be sure."
+msgstr "Acena duas vezes, por via das dúvidas."
+
+#: data/robot_character.json:traits.napper.text
+msgid "Naps standing up."
+msgstr "Cochila em pé."
+
+#: data/robot_character.json:traits.aloof.text
+msgid "Never nods back."
+msgstr "Nunca acena de volta."
+
+#: data/robot_character.json:traits.counter.text
+msgid "Counts everything. Loses count."
+msgstr "Conta tudo. Perde a conta."
+
+#: data/robot_character.json:traits.dancer.text
+msgid "Sways to a tune nobody else hears."
+msgstr "Balança ao som de uma música que ninguém mais ouve."
+
+#: data/robot_character.json:traits.jumpy.text
+msgid "Jumps when you come close. Hopes you didn't see."
+msgstr "Dá um pulo quando você chega perto. Torce para você não ter visto."
+
+#: data/robot_character.json:traits.proud.text
+msgid "Admires its own work."
+msgstr "Admira o próprio trabalho."
+
+#: data/robot_character.json:traits.checker.text
+msgid "Always looks back once more."
+msgstr "Sempre olha para trás mais uma vez."
+
+#: data/robot_character.json:traits.spinner.text
+msgid "Turns right round when a hex is done."
+msgstr "Dá uma volta completa quando um hexágono fica pronto."
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr "Chassi"
@@ -27979,6 +28043,30 @@ msgstr "Coral"
 msgid "Lunar Silver"
 msgstr "Prata lunar"
 
+#: data/ship_style.json:paints[ochre_sand].name
+msgid "Sand in Everything"
+msgstr "Areia em todo canto"
+
+#: data/ship_style.json:paints[tidewell_wet].name
+msgid "Wet Paint"
+msgstr "Tinta fresca"
+
+#: data/ship_style.json:paints[tidewell_kelp].name
+msgid "Kelp Wanted"
+msgstr "Procuram-se algas"
+
+#: data/ship_style.json:paints[rime_freeze].name
+msgid "Brain Freeze"
+msgstr "Cérebro congelado"
+
+#: data/ship_style.json:paints[anvil_rust].name
+msgid "Rust, on Purpose"
+msgstr "Ferrugem de propósito"
+
+#: data/ship_style.json:paints[anvil_soot].name
+msgid "Very Clean Soot"
+msgstr "Fuligem bem limpinha"
+
 #: data/ship_style.json:trims[tangerine].name
 msgid "Tangerine"
 msgstr "Tangerina"
@@ -27986,6 +28074,18 @@ msgstr "Tangerina"
 #: data/ship_style.json:trims[chrome].name
 msgid "Chrome"
 msgstr "Cromo"
+
+#: data/ship_style.json:trims[ochre_oasis].name
+msgid "Overdue Oasis"
+msgstr "Oásis atrasado"
+
+#: data/ship_style.json:trims[rime_aurora].name
+msgid "Borrowed Aurora"
+msgstr "Aurora emprestada"
+
+#: data/ship_style.json:trims[anvil_ember].name
+msgid "Still Hot"
+msgstr "Ainda quente"
 
 #: data/signal_tower.json:tiers[1].name
 msgid "Signal Tower Mk II"
@@ -32130,6 +32230,10 @@ msgstr "O robô contador se perdeu em um jardim hoje. Ficou muito contente."
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvil está limpo, e ninguém está contando."
 
+#: data/planets/anvil/robots_character.json:traits.hammers.text
+msgid "Still listens for the shift bell."
+msgstr "Ainda espera ouvir o sino da troca de turno."
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Limpe 3 hexágonos em Anvil"
@@ -33557,6 +33661,18 @@ msgstr "Parece mesmo um pouco melhor."
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "Uma vela numa porca de roda. O cartão tem a assinatura de todo o turno B. Diz que em casa vai ter um bolo de verdade."
+
+#: data/planets/ochre/robots_character.json:traits.two_suns.text
+msgid "Can't decide which sun to look at."
+msgstr "Não sabe para qual dos sóis olhar."
+
+#: data/planets/ochre/robots_character.json:traits.heaps.text
+msgid "Builds the neatest sandcastles on Ochre."
+msgstr "Faz os castelos de areia mais caprichados de Ochre."
+
+#: data/planets/ochre/robots_character.json:traits.grit.text
+msgid "Hates sand. Works in sand."
+msgstr "Odeia areia. Trabalha na areia."
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -35269,6 +35385,14 @@ msgstr "Para o turno do dia, do turno da noite: uma luminária cheia de furinhos
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "Um pacote, ainda amarrado. A equipe nem sacudiu."
+
+#: data/planets/rime/robots_character.json:traits.cold.text
+msgid "Never quite warm."
+msgstr "Nunca se aquece por completo."
+
+#: data/planets/rime/robots_character.json:traits.wary.text
+msgid "Doesn't trust the ice."
+msgstr "Não confia no gelo."
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -37041,6 +37165,10 @@ msgstr "Foto: Andorinha-do-mar"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "Pairou no ar só o tempo suficiente. A foto seguinte é só água."
+
+#: data/planets/tidewell/robots_character.json:traits.listener.text
+msgid "Stops to listen to the sea."
+msgstr "Faz uma pausa para escutar o mar."
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
@@ -39051,6 +39179,9 @@ msgstr ""
 "Marit está lá fora. Diz que a nave não vai esperar, e que ela vai. Então eu vou.\n"
 "\n"
 "Inger"
+
+#~ msgid "Makes the neatest heaps on Ochre."
+#~ msgstr "Faz os montes mais caprichados de Ochre."
 
 #~ msgid "The islands are awake. They only need somebody to sail between them."
 #~ msgstr "As ilhas estão acordadas. Só falta alguém que navegue entre elas."
