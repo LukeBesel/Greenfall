@@ -48,6 +48,7 @@ const LENS_M: float = 1.0                        # the lamp's lens over its foot
 const USE_M: float = 3.0
 const POLL_S: float = 0.4
 const SHOW_M: float = 900.0                      # further off only the light itself is drawn
+const SAT_M: float = 60.0                        # saved at a machine, he is within this of the yard's middle
 const LIP_M: float = 0.06                        # the slab stands this much over the highest ground
 const HEX_M: float = 6.0                         # a hex whose middle is this near is under the yard too
 
@@ -82,6 +83,7 @@ var _white: float = 0.0
 func setup(p_trail: Trail) -> void:
 	name = "HomeLight"
 	trail = p_trail
+	trail.seat.left.connect(_on_left)
 	cfg = JSON.parse_string(FileAccess.get_file_as_string(CONFIG))
 	props = load(PROPS)
 	_state = GameState.flags.get(STATE, {})
@@ -269,8 +271,15 @@ func _build() -> void:
 		if bool(_state.get("open", false)):
 			_lid(1.0)
 	_prepare()
-	if bool(_state.get("sat", false)):
-		_state["sat"] = false
+	_beside_the_machine()
+
+
+## Saved at a machine: he stands beside it now. Not when he is far off, as a save from before 25 December 2026 may
+## have it: the rocket had taken him out of the seat, and coming back within SHOW_M he was pulled to the yard.
+func _beside_the_machine() -> void:
+	var sat: bool = bool(_state.get("sat", false))
+	_state["sat"] = false
+	if sat and (trail.world.get("patch") as Node3D).global_position.distance_to(yard.global_position) < SAT_M:
 		_step_off(_job_kind())
 
 
@@ -588,6 +597,11 @@ func _step_off(kind: String) -> void:
 	else:
 		(trail.world.get("patch") as Patch).place_on_sphere(at, fwd)
 	_keep()
+
+
+## He is out of the seat, whoever took him: the rocket does so without a word to the machine.
+func _on_left() -> void:
+	_state["sat"] = false
 
 
 ## The machine is done: it counts at once, Lumi stays a moment to see it.

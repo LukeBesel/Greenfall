@@ -207,6 +207,32 @@ func test_a_machine_that_ends_by_itself_leaves_him_where_he_is() -> void:
 	assert_lt(world.patch.global_position.distance_to(at), 0.01, "he stands where he went")
 
 
+## The rocket can be sent off from the map. A save made after that still had him at the machine, and a load pulled him
+## to the yard as soon as he came within 900 m of it.
+func test_the_rocket_takes_him_off_a_machine_for_good() -> void:
+	var home: HomeLight = _light()
+	home._state["sat"] = true
+	home._keep()
+	home.trail.seat.left.emit()  # machine_seat.gd stand(), as he goes aboard
+	assert_false(bool(GameState.flags[HomeLight.STATE]["sat"]))
+
+
+func test_a_load_puts_him_beside_his_machine_only_if_he_is_there() -> void:
+	for away: float in [10.0, 700.0]:
+		var home: HomeLight = _light()
+		var world: World = _yard(home, away)
+		_on(home, "copper")
+		GameState.stats["anvil_light_r1"] = 1  # the furnace is next
+		home._state["sat"] = true
+		var at: Vector3 = world.patch.global_position
+		home.call("_beside_the_machine")
+		assert_false(bool(home._state["sat"]))
+		if away < 100.0:
+			assert_lt(world.patch.global_position.distance_to(home._at("furnace")), 3.0, "beside the furnace")
+		else:
+			assert_lt(world.patch.global_position.distance_to(at), 0.01, "he stays where he was saved")
+
+
 # --- Numbers and words ----------------------------------------------------------------------------------
 
 func test_the_steps_count_what_the_yard_counts() -> void:
