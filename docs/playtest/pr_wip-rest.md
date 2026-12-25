@@ -33,9 +33,9 @@ Nothing of the rocket is in the world until the player builds it. Its shaders we
 
 ## Tests
 
-**Not ready: the newest code, `4659e1b80` (the repairs from the review), has not been tested.** The run below took the commit before it, `f9155f009`: it counted 4 and 7 tests where the newest commit has 5 and 8.
+**Not ready: the newest code has not been tested yet.** All seven files are asked for on the newest commit (merged with `team/update-one` b394755c1), no result yet: `test_finds_ready`, `test_rocket_ready` (5 tests), `test_robots_ahead` (8 tests), `test_shader_preheat`, `test_ship`, `test_shuttle`, `test_ship_solid`. So is `test_rocket_ready` on the version without this change, to show that it fails there.
 
-Run on 24 December on `f9155f009`, merged with eleven other helpers' branches, not alone. No graphics chip:
+An older run, on 24 December, took `f9155f009`, before the repairs below, merged with eleven other helpers' branches. No graphics chip:
 
 | Test | Result |
 | --- | --- |
@@ -47,28 +47,32 @@ Run on 24 December on `f9155f009`, merged with eleven other helpers' branches, n
 | `test_shuttle` | 9 of 9 passed |
 | `test_ship_solid` | 2 of 2 passed |
 
-Still to run:
-
-- All seven again on the newest commit. Two tests have never run: `test_a_rocket_built_while_its_file_is_read_takes_the_file_over` and `test_drawing_ahead_leaves_nothing_in_the_save`. The audit has not built the rocket with straps yet either.
-- `test_rocket_ready` on the version without this change, to show that it fails there. It is in the queue.
+Never run so far: `test_a_rocket_built_while_its_file_is_read_takes_the_file_over`, `test_drawing_ahead_leaves_nothing_in_the_save`, and the audit's rocket with straps.
 
 ## Review
 
-Needs a review. A second helper read the first version (reading only, nothing run) and found four things, all changed since:
+Reviewed by a second helper, twice, by reading only. The first review found four things, all changed since:
 
 - The game could have stood still for good when the rocket was built just while its file was being read. `ShipModel._load()` now takes the file over from the thread, and `test_robots_ahead` has a test for it.
 - Drawing the rocket ahead left an empty `ship_style` record in the save. It is taken out again.
 - The audit's "patched" rocket had no straps. It has them now.
 - The test of the file read ahead compared meshes with themselves.
 
-Nobody has looked at these repairs yet, and they have not been tested.
+The second review read these repairs and found nothing to change in them:
+
+- The one new waiting loop (`ShipModel.fetch`) ends when the thread is done, when the ship is built meanwhile, and when the reading is called off. Quitting waits for the thread and serves the renderer (`FileLine.drop`). Flying, the map and the Locker take the file over the same way.
+- The file is not read twice. The meshes stay in memory from then on (the file is 1.8 MB), as they did before from the first rocket on.
+- The record in the save is made and taken out in one go, so no save can fall between.
+
+It is still needed after the newest work on films and shaders in `team/update-one`: nothing there prepares the rocket, and `docs/MERGE_QUEUE.md` still lists its stop as open. The branch no longer merged by itself: `data/shader_preheat.json` had new entries on both sides. It is merged now, and every entry of both sides is in the list once (compared by a script).
 
 ## UNTESTED
 
-- The repairs from the review (see Tests).
+- The repairs from the first review and the merge with the newest version (see Tests).
 - The time saved. The tests run without a graphics chip, so the 11.7 s has not been measured again on a Mac or on Windows. That these shaders are the cause is what the code shows, not a measurement.
 - The drawn game: I did not look at the rocket on screen. Its look is not changed.
 - Some work is still done in the frame that builds the rocket: its nodes, and the shape Lumi bumps into (`HubHop.solid_shape`, which reads the ship's larger meshes back from the graphics chip).
 - The parts of the crashed and the patched rocket are still cut to the hull in one frame, during the first flight and at the crane.
+- The rocket is drawn ahead a while after the game has started, behind everything else that is made in play. Somebody who continues a game and builds the rocket at once may still get part of the old stop.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
