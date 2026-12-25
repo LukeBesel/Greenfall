@@ -69,6 +69,23 @@ func test_a_beat_waits_for_the_map() -> void:
 	await _close_all()
 
 
+## The Cradle's answer (systems/bloom.gd) comes by itself too. Begun under the map, it left the map's camera on.
+func test_the_cradles_answer_waits_for_the_map() -> void:
+	await _close_all()
+	var so: SliceOrbit = _so()
+	var bloom: Bloom = _world.get_node_or_null("Bloom") as Bloom
+	assert_not_null(bloom)
+	if bloom == null:
+		return
+	assert_false(bloom._busy_story(), "with nothing on screen it may come")
+	so.layers.open_survey()
+	await get_tree().physics_frame
+	assert_true(so.layers.survey.is_open, "the map is open")
+	assert_true(bloom._busy_story(), "it does not start under the map")
+	await _close_all()
+	assert_false(bloom._busy_story(), "and may come once the map is shut")
+
+
 func test_a_beat_waits_for_the_rocket_list() -> void:
 	await _close_all()
 	var so: SliceOrbit = _so()
