@@ -228,14 +228,14 @@ func test_the_shaders_compile_and_know_what_is_sent() -> void:
 # --- The furrow behind Lumi --------------------------------------------------------------------
 
 ## Lumi goes along the middle of road 0 from point i to point j, `up_m` over the ground.
-func _walk(m: OchreLandMarks, i: int, j: int, up_m: float = 0.1) -> Vector3:
+func _walk(m: OchreLandMarks, i: int, j: int, up_m: float = 0.1, dt: float = 1.0 / 30.0) -> Vector3:
 	var line: PackedVector3Array = land.roads[0]
 	var pos := Vector3.ZERO
 	for k: int in range(i, j):
 		for s: int in 10:
 			var dir: Vector3 = line[k].lerp(line[k + 1], s / 10.0).normalized()
 			pos = land.mesh_ground(dir) + dir * up_m
-			m.follow(pos, 1.0 / 30.0)
+			m.follow(pos, dt)
 	return pos
 
 
@@ -275,6 +275,19 @@ func test_the_furrow_stays_short() -> void:
 	Settings.quality = was
 	assert_eq(low._n, OchreLandMarks.COUNT_LOW)
 	low.free()
+
+
+## The marks keep their seconds in half floats, which grow coarse: the clock must start anew on the way.
+func test_a_long_walk_keeps_the_marks_clock_small() -> void:
+	var m: OchreLandMarks = OchreLandMarks.make(land, null)
+	add_child_autofree(m)
+	m.set_process(false)
+	for k: int in 2:  # five minutes at a metre a second, never standing still
+		_walk(m, 10, 50, 0.1, 0.4)
+	assert_gt(m._alive, 0)
+	assert_lt(m._now, OchreLandMarks.WRAP_S + 1.0, "wound back")
+	assert_between(m._now - m._born[m._tail], 0.0, OchreLandMarks.LIFE_S + 1.0, "the oldest mark has kept its age")
+	assert_between(m._now - m._born[m._head], 0.0, 2.0, "and so has the newest")
 
 
 func test_no_furrow_in_the_air_on_a_pad_on_water_or_after_a_jump() -> void:
