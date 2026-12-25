@@ -38898,6 +38898,30 @@ msgstr "In einer warmen Nacht leuchtete das ganze Riff von selbst. Alles, was do
 msgid "It made its own light. We only have to give it clean water."
 msgstr "Es hat sein eigenes Licht gemacht. Wir müssen ihm nur sauberes Wasser geben."
 
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].name
+msgid "The small turtles"
+msgstr "Die kleinen Schildkröten"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].desc
+msgid "One night the sandbar came alive. The last small one went the wrong way, until the moon came out."
+msgstr "Eines Nachts erwachte die Sandbank zum Leben. Die letzte Kleine lief in die falsche Richtung, bis der Mond herauskam."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].wren
+msgid "This is the beach they remembered, {name}. Some of them still come to look."
+msgstr "An diesen Strand haben sie sich erinnert, {name}. Manche kommen immer noch und sehen nach."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].name
+msgid "The bell in the fog"
+msgstr "Die Glocke im Nebel"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].desc
+msgid "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell."
+msgstr "An manchen Morgen verbarg der Nebel das ganze Meer. Sie hörten auf zu rudern, lauschten und fanden mit einer einzigen Glocke nach Hause."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].wren
+msgid "One bell brought all of them home. I would be proud to be that bell."
+msgstr "Eine Glocke hat sie alle nach Hause gebracht. Ich wäre stolz, diese Glocke zu sein."
+
 #: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
 msgid "The evening ferry"
 msgstr "Die Abendfähre"

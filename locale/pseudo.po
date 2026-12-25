@@ -38895,6 +38895,30 @@ msgstr "[Ôñ à ŵàŕm ñîĝĥţ ţĥé ŵĥôļé ŕééƒ ļîţ îţšéļ
 msgid "It made its own light. We only have to give it clean water."
 msgstr "[Îţ màðé îţš ôŵñ ļîĝĥţ. Ŵé ôñļý ĥàvé ţô ĝîvé îţ çļéàñ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].name
+msgid "The small turtles"
+msgstr "[Ţĥé šmàļļ ţûŕţļéš ~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].desc
+msgid "One night the sandbar came alive. The last small one went the wrong way, until the moon came out."
+msgstr "[Ôñé ñîĝĥţ ţĥé šàñðbàŕ çàmé àļîvé. Ţĥé ļàšţ šmàļļ ôñé ŵéñţ ţĥé ŵŕôñĝ ŵàý, ûñţîļ ţĥé môôñ çàmé ôûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].wren
+msgid "This is the beach they remembered, {name}. Some of them still come to look."
+msgstr "[Ţĥîš îš ţĥé béàçĥ ţĥéý ŕémémbéŕéð, {name}. Šômé ôƒ ţĥém šţîļļ çômé ţô ļôôķ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].name
+msgid "The bell in the fog"
+msgstr "[Ţĥé béļļ îñ ţĥé ƒôĝ ~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].desc
+msgid "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell."
+msgstr "[Šômé môŕñîñĝš ţĥé ƒôĝ ĥîð ţĥé ŵĥôļé šéà. Ţĥéý šţôþþéð ŕôŵîñĝ, ļîšţéñéð, àñð šţééŕéð ĥômé bý ôñé béļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].wren
+msgid "One bell brought all of them home. I would be proud to be that bell."
+msgstr "[Ôñé béļļ bŕôûĝĥţ àļļ ôƒ ţĥém ĥômé. Î ŵôûļð bé þŕôûð ţô bé ţĥàţ béļļ. ~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
 msgid "The evening ferry"
 msgstr "[Ţĥé évéñîñĝ ƒéŕŕý ~~~]"

@@ -38864,6 +38864,30 @@ msgstr "一个温暖的夜晚，整片珊瑚礁自己亮了起来。住在那里
 msgid "It made its own light. We only have to give it clean water."
 msgstr "它自己就会发光。我们只要给它干净的水。"
 
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].name
+msgid "The small turtles"
+msgstr "小海龟"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].desc
+msgid "One night the sandbar came alive. The last small one went the wrong way, until the moon came out."
+msgstr "一天夜里，沙洲活了过来。最后一只小家伙走错了方向，直到月亮出来。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].wren
+msgid "This is the beach they remembered, {name}. Some of them still come to look."
+msgstr "这就是它们记得的那片沙滩，{name}。现在还有几只会回来看看。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].name
+msgid "The bell in the fog"
+msgstr "雾中的钟声"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].desc
+msgid "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell."
+msgstr "有些早晨，大雾遮住了整片海。他们停下桨，静静地听，靠着一口钟找到回家的路。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].wren
+msgid "One bell brought all of them home. I would be proud to be that bell."
+msgstr "一口钟，把他们全都带回了家。要是能当那口钟，我会很自豪。"
+
 #: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
 msgid "The evening ferry"
 msgstr "傍晚的渡船"

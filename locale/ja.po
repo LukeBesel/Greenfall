@@ -38864,6 +38864,30 @@ msgstr "あたたかい夜、サンゴ礁がひとりでに光りだした。そ
 msgid "It made its own light. We only have to give it clean water."
 msgstr "自分で光っていたんだね。わたしたちは、きれいな水をあげるだけでいい。"
 
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].name
+msgid "The small turtles"
+msgstr "小さなウミガメたち"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].desc
+msgid "One night the sandbar came alive. The last small one went the wrong way, until the moon came out."
+msgstr "ある夜、砂州が動きだした。最後の小さな一匹は、月が出るまで、反対のほうへ歩いていた。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].wren
+msgid "This is the beach they remembered, {name}. Some of them still come to look."
+msgstr "これが、みんなの覚えていた浜だよ、{name}。今でも見に来る子がいるんだ。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].name
+msgid "The bell in the fog"
+msgstr "霧の中の鐘"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].desc
+msgid "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell."
+msgstr "霧が海をすっかり隠す朝もあった。みんなは漕ぐ手を止め、耳をすまし、ひとつの鐘を頼りに家へ帰った。"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].wren
+msgid "One bell brought all of them home. I would be proud to be that bell."
+msgstr "ひとつの鐘が、みんなを家へ帰したんだ。そんな鐘になれたら、わたしは誇らしいよ。"
+
 #: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
 msgid "The evening ferry"
 msgstr "夕方のフェリー"

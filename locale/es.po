@@ -38898,6 +38898,30 @@ msgstr "Una noche cálida, todo el arrecife se iluminó solo. Todo lo que vivía
 msgid "It made its own light. We only have to give it clean water."
 msgstr "Creaba su propia luz. Solo tenemos que darle agua limpia."
 
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].name
+msgid "The small turtles"
+msgstr "Las tortugas pequeñas"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].desc
+msgid "One night the sandbar came alive. The last small one went the wrong way, until the moon came out."
+msgstr "Una noche, el banco de arena cobró vida. La última pequeña iba en la dirección equivocada, hasta que salió la luna."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].wren
+msgid "This is the beach they remembered, {name}. Some of them still come to look."
+msgstr "Esta es la playa que recordaban, {name}. Algunas todavía vienen a mirar."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].name
+msgid "The bell in the fog"
+msgstr "La campana en la niebla"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].desc
+msgid "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell."
+msgstr "Algunas mañanas la niebla escondía todo el mar. Dejaban de remar, escuchaban y volvían a casa guiados por una sola campana."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].wren
+msgid "One bell brought all of them home. I would be proud to be that bell."
+msgstr "Una sola campana los llevó a todos a casa. Me sentiría orgulloso de ser esa campana."
+
 #: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
 msgid "The evening ferry"
 msgstr "El ferri de la tarde"

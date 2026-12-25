@@ -38898,6 +38898,30 @@ msgstr "Numa noite quente, o recife inteiro se iluminou sozinho. Tudo o que vivi
 msgid "It made its own light. We only have to give it clean water."
 msgstr "Ele fazia a própria luz. Só precisamos dar água limpa a ele."
 
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].name
+msgid "The small turtles"
+msgstr "As tartaruguinhas"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].desc
+msgid "One night the sandbar came alive. The last small one went the wrong way, until the moon came out."
+msgstr "Uma noite, o banco de areia ganhou vida. A última pequenina foi para o lado errado, até a lua aparecer."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_turtles].wren
+msgid "This is the beach they remembered, {name}. Some of them still come to look."
+msgstr "Esta é a praia de que elas se lembravam, {name}. Algumas ainda vêm olhar."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].name
+msgid "The bell in the fog"
+msgstr "O sino na neblina"
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].desc
+msgid "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell."
+msgstr "Em algumas manhãs a neblina escondia o mar inteiro. Eles paravam de remar, escutavam e voltavam para casa guiados por um só sino."
+
+#: data/planets/tidewell/visions.json:visions[tidewell_bell].wren
+msgid "One bell brought all of them home. I would be proud to be that bell."
+msgstr "Um só sino levou todos para casa. Eu teria orgulho de ser esse sino."
+
 #: data/planets/tidewell/visions.json:visions[tidewell_ferry].name
 msgid "The evening ferry"
 msgstr "A balsa do entardecer"
