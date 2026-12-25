@@ -592,6 +592,23 @@ after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A fi
 or at the rocket while Lumi is at another base. The CD stays a
 goal: hidden CDs only show once Lumi owns Verdance's first one.
 
+Thirteen more things lie at the bases, left by other people (`data/planets/ochre/treasures.json`); no step asks for
+them. Five came first, at sites 3 to 7, then one more to every base, each looked for first in the corner it belongs to:
+
+| Base | Thing | Whose |
+|---|---|---|
+| Old Haul Depot | True Weight | the weighbridge clerk's |
+| The Fallen Wheel | Digger Driver's Cushion | the wheel's driver's |
+| Spring Terraces | Patched Watering Can | the dome's gardener's |
+| Bench Cut | Shell from the Pit Wall | a drill hand's |
+| Mirror Field | Sundial for Two Suns | the mirror fitter's |
+| Truck Stop OH-7 | Lizard's First Dish | a tanker driver's |
+| Slag Dunes | Marbles from the Pour | a ladle hand's |
+| Sun-Glass Flats | Boat for a Glass Sea | a glass cutter's |
+
+`tests/test_ochre_treasures.gd` lays them on the real planet and walks to each. If a side moment, a sign or a camp takes
+new ground near a base, run it.
+
 ### Not in the chain yet (needs shared code)
 
 - **Load 42 the lizard** has no flag or stat, so no goal can ask the player to visit him.

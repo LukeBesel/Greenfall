@@ -756,7 +756,13 @@ Each treasure has these fields:
 - `kind`: the model, built in `story/treasure_props.gd`.
 - `reveal`: `clean` hides it under the trash until its hex is cleaned; `open` lies in the open.
 - `max_m` (optional): how far from the pad it may lie.
+- `near` (optional): `[x, z]` in metres from the pad, the corner of the base where its place is looked for first.
 - `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
+- `lumi` or `juno` (optional): one line of small talk once it is kept (Lumi thinks his, Juno says his).
+
+What other people left at a planet's later bases stands in `data/planets/<id>/treasures.json` with the same fields and an
+`owner`. New ones go to the end of the list: the order is part of where a new game hides them. Their models are in
+`story/things/<id>.gd`, more of them in `story/things/<id>_more.gd`.
 
 Notes follow the story voice in docs/STORY.md: one real person, plain words. Top-level knobs:
 - `glint_m`: how near Lumi must be for the amber glint.
