@@ -351,6 +351,7 @@ func _takes_turns() -> void:
 
 
 func _play(second: bool) -> Hands:
+	(_world.get("events") as WorldEvents).active = {}  # the save has a rain shower with 7 s left
 	(_world.get("events") as Node).set_process(false)  # a supply drop is another test's; a bottle waits for its end
 	var hands := Hands.new()
 	hands.test = self
