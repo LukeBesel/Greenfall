@@ -66,6 +66,8 @@ func _go(from_m: float, to_m: float, step: float = 0.7) -> void:
 
 
 func test_a_trail_lies_on_the_ground_without_gaps() -> void:
+	t.look(0.2)  # he is still at the planet's middle while the world goes up
+	assert_eq(t._walkers.size(), 0)
 	assert_false(t.visible, "fresh snow at the start, and after a load")
 	_go(0.0, 28.0)
 	assert_between(t.marks, 36, 41)

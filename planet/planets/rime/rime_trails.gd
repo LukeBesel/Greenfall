@@ -107,7 +107,8 @@ func look(dt: float) -> void:
 	_clock += dt * (lerpf(1.0, FLURRY, clampf(sky.snow, 0.0, 1.0)) if sky != null else 1.0)
 	if _clock > REBASE_S:
 		_rebase()
-	if is_instance_valid(focus) and focus.is_inside_tree():
+	# While the world goes up he is still at the planet's middle: no ground under him there.
+	if is_instance_valid(focus) and focus.is_inside_tree() and focus.global_position.length() > terrain.R * 0.5:
 		_lumi()
 		_robots()
 	_forget()

@@ -20,10 +20,6 @@ func after_each() -> void:
 	Settings.quality = _quality
 
 
-func _corners(arrays: Array) -> int:
-	return (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
-
-
 func test_a_pillow_lies_on_its_top_and_faces_outwards() -> void:
 	var spots := Settled.Spots.new()
 	var bs := Basis(Vector3.UP, 0.7)
@@ -142,9 +138,7 @@ func test_the_state_shows_at_once_after_a_load_and_melts_slowly_in_play() -> voi
 	assert_true(s.cold.breath.visible, "the stoves are lit")
 	assert_lt(s.cold.melt, 0.1, "the snow does not vanish at a stroke")
 	s.cold._easing.custom_step(Settled.THAW_S + 1.0)
-	assert_almost_eq(s.cold.melt, Settled.thawed(1, 0.4), 0.001)
-	s.set_state(1, 1.0)
-	s.cold._easing.custom_step(Settled.THAW_S + 1.0)
+	assert_almost_eq(s.cold.melt, 1.0, 0.001)
 	assert_false(s.cold.visible, "all melted: nothing left to draw")
 	s.free()
 	var again: RimeHubSite = RimeHubSite.place("hub_camp", root, 1, 1.0, {})
@@ -153,15 +147,29 @@ func test_the_state_shows_at_once_after_a_load_and_melts_slowly_in_play() -> voi
 	again.free()
 
 
-func test_the_yard_thaws_before_the_edge_and_a_ruin_keeps_most() -> void:
+func test_in_the_film_it_changes_at_the_cut() -> void:
+	var s: RimeHubSite = RimeHubSite.place("hub_glasshouse", root, 1, 0.0, {})
+	s.cold.at_once = true
+	s.set_state(0, 0.0)
+	assert_true(s.cold.visible)
+	assert_eq(s.cold.melt, 0.0)
+	s.set_state(1, 1.0)
+	assert_false(s.cold.visible)
+	s.free()
+
+
+func test_the_yard_thaws_before_the_edge_and_a_woken_base_wholly() -> void:
 	assert_lt(Settled.order(Vector3(4, 3, 2)), Settled.order(Vector3(20, 1, 9)))
-	assert_eq(Settled.thawed(0, 0.0), 0.0)
-	assert_lt(Settled.thawed(0, 1.0), 0.25)
-	assert_gt(Settled.thawed(1, 0.0), Settled.thawed(0, 1.0))
-	assert_eq(Settled.thawed(2, 1.0), 1.0)
+	assert_eq(Settled.thawed(0), 0.0)
+	assert_eq(Settled.thawed(1), 1.0)
+	assert_eq(Settled.thawed(2), 1.0)
+	# Woken on dirty land: nothing may stay lying at the base's edge, it would never go.
+	var s: RimeHubSite = RimeHubSite.place("hub_depot", root, 1, 0.0, {})
+	assert_false(s.cold.visible)
+	s.free()
 
 
-func test_the_snow_takes_no_part_in_the_layout() -> void:
+func test_the_same_base_gets_the_same_snow() -> void:
 	var a: RimeHubSite = RimeHubSite.place("hub_camp", root, 0, 0.0, {})
 	var b: RimeHubSite = RimeHubSite.place("hub_camp", root, 0, 0.0, {})
 	assert_eq(a.settled.caps.size(), b.settled.caps.size())

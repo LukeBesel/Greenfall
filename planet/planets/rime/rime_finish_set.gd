@@ -164,7 +164,9 @@ func _build() -> void:
 		return
 	_site = holder.get_child(0) as RimeHubSite
 	_bare_site()
-	var hb := Transform3D(Basis(), Vector3(3.0, 0.0, -20.0))
+	if _site.cold != null:
+		_site.cold.at_once = true  # the snow on the lamps is there or gone at the cut, not seconds after it
+	var hb:= Transform3D(Basis(), Vector3(3.0, 0.0, -20.0))
 	anchors["house"] = holder.transform * hb
 	_build_bundle(anchors["house"])
 	for l: Array in (cfg.get("set", {}) as Dictionary).get("lamps", []):  # [x, y, z in the base, range, energy, size and strength of its shine from afar]

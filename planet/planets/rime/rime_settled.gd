@@ -11,7 +11,7 @@ extends MeshInstance3D
 const SHADER := preload("res://planet/planets/rime/rime_settled.gdshader")
 const BREATH := preload("res://planet/planets/rime/rime_breath.gdshader")
 const THAW_S: float = 7.0
-const SEE_M: float = 90.0          # past the base's own edge (44 m): nothing of it is bigger than a table
+const SEE_M: float = 90.0          # from the base's middle (its edge is 44 m out): nothing is bigger than a table
 const SEE_LOW_M: float = 62.0
 const REACH_M: float = 46.0        # what lies this far from the middle melts last
 const SPREAD: float = 0.3          # share of the thaw one pillow takes (as in the shader)
@@ -56,6 +56,7 @@ class Spots:
 
 var melt: float = 0.0
 var breath: MeshInstance3D
+var at_once: bool = false  # never eased: a film's set changes between two shots
 ## For checks: how much there is.
 var pillows: int = 0
 var icicles: int = 0
@@ -67,9 +68,10 @@ var _set_once: bool = false
 var _easing: Tween
 
 
-## How far a base in this state has thawed, 0..1.
-static func thawed(stage: int, restore: float) -> float:
-	return 0.5 + 0.5 * restore if stage >= 1 else 0.18 * restore
+## How far a base in this state has thawed: a ruin not at all, a woken one wholly. Not by how clean the
+## land is: a standing base is not told when that changes.
+static func thawed(stage: int) -> float:
+	return 1.0 if stage >= 1 else 0.0
 
 
 ## Makes the meshes of `spots`. Nothing here draws from the site's own random numbers: the layout of the
@@ -122,14 +124,14 @@ static func _quiet(mi: MeshInstance3D, see_m: float) -> void:
 
 
 ## The base's state. At once the first time (it is going up, or a save is loaded), eased after that.
-func dress(stage: int, restore: float) -> void:
+func dress(stage: int) -> void:
 	if breath != null:
 		breath.visible = stage >= 1
-	var want: float = thawed(stage, restore)
+	var want: float = thawed(stage)
 	if _easing != null:
 		_easing.kill()
 		_easing = null
-	if _set_once and is_inside_tree():
+	if _set_once and not at_once and is_inside_tree():
 		if is_equal_approx(want, melt):
 			return
 		_easing = create_tween()
@@ -303,7 +305,7 @@ static func puffs(chimneys: PackedVector3Array, each: int) -> ArrayMesh:
 				v.append(chimneys[i])
 				uv.append(q)
 				c.append(col)
-			idx.append_array([a, a + 1, a + 2, a, a + 2, a + 3])
+			idx.append_array([a, a + 2, a + 1, a, a + 3, a + 2])  # clockwise to the eye: the back of a face turns its normal round
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = v

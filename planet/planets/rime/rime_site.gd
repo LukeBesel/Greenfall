@@ -204,7 +204,7 @@ func set_state(p_stage: int, p_restoration: float) -> void:
 	for st: CPUParticles3D in _steam:
 		st.emitting = stage >= 1
 	if cold != null:
-		cold.dress(stage, restore)
+		cold.dress(stage)
 	TideProps.set_rust(self, stage, restore)
 
 
