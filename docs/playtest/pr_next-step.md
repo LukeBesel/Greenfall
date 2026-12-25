@@ -1,6 +1,6 @@
 Requested by Lucas (jobs G7 and G8: the small base card under the compass)
 
-Reviewed by a second helper (what the review changed stands below). Not READY yet: the tests have no result and nobody has looked at the drawn game (see UNTESTED).
+Reviewed by a second helper. The first part (583d1d360) is already merged into `team/update-one`; new since then is only "What the review changed" below. Not READY: the tests have no result yet and nobody has looked at the drawn game (see UNTESTED).
 
 ## One clear next step at a time (G8)
 
