@@ -466,6 +466,27 @@ func shuttle_on() -> bool:
 	return feature(planet_id, "crew_shuttle") and state(planet_id).get("shuttle", false)
 
 
+## Every robot's place is taken, some rest at a finished base, and the free shuttle that would take them to work is off:
+## worth a word from Juno (systems/glim/glim_guide.gd). Near the planet's end the crews ride by themselves (CrewRide.move_on).
+## The search goes through whole regions, so its answer stands for TIP_MS.
+const TIP_MS: int = 10000
+var _tip: bool = false
+var _tip_until: int = 0
+
+
+func shuttle_tip() -> bool:
+	if shuttle_on() or paused() or str(state(planet_id).get("cur", "")) != "" or fleet_size() < cap_now():
+		return false
+	var now := Time.get_ticks_msec()
+	if now >= _tip_until:
+		_tip_until = now + TIP_MS
+		var sites := OrbitSites.of(world)
+		var alone: float = float((Economy.robot_cfg.get("move_on", {}) as Dictionary).get("from_share", 0.9))
+		_tip = sites != null and sites.sm != null and shuttle_available() and sites.sm.planet_fraction() < alone \
+			and not CrewRide.next_ride(sites).is_empty()
+	return _tip
+
+
 func toggle_shuttle() -> bool:
 	if not shuttle_on() and not shuttle_available():
 		return false

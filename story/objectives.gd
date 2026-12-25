@@ -27,7 +27,7 @@ const POINT_AT: float = 0.7
 var world: Node
 var chain: Array = []
 var brief_lines: Array = []
-var wren_brief: Array = []  ## [v2guide] WREN's briefing once the tower carries her
+var wren_brief: Array = []  ## [v2guide] WREN's briefing once the tower carries him
 var step: int = 0
 var _river_id: String = ""
 var _west_scale := {}
@@ -131,6 +131,16 @@ func _follow_route() -> void:
 	for id: Variant in old.slice(0, step):
 		if id not in passed:
 			passed.append(id)
+	# A step that joined the route later ("joined") is not worth a way back: a save that has already done
+	# the next old step after it goes on from where it is.
+	for i: int in chain.size():
+		if not (chain[i] as Dictionary).get("joined", false) or ids[i] in passed:
+			continue
+		for j: int in range(i + 1, chain.size()):
+			if not (chain[j] as Dictionary).get("joined", false):
+				if ids[j] in passed:
+					passed.append(ids[i])
+				break
 	GameState.flags["route_done"] = passed
 	GameState.flags["route_ids"] = ids
 	step = 0
@@ -343,7 +353,7 @@ func _brief_after(delay: float, heard := 0) -> void:
 	get_tree().create_timer(delay).timeout.connect(_play_brief.bind(heard))
 
 
-## WREN's plan, then the card. The card shows when her last line starts (or after a while).
+## WREN's plan, then the card. The card shows when his last line starts (or after a while).
 func _play_brief(heard := 0) -> void:
 	if revealed:
 		return
@@ -702,6 +712,23 @@ static func ending_step() -> Dictionary:
 	return {"id": "ending_home", "type": "ending", "_ending": true, "text": str(hs.get("text", "")), "desc": str(hs.get("desc", ""))}
 
 
+## A story step that is also one of the planet's goals ("goal" in route.json) pays that goal as it ends.
+## The text of the reward, "" without one.
+func _pay_goal(id: String) -> String:
+	var g: Goals = goals()
+	if id == "" or g == null:
+		return ""
+	for i: int in g.chain.size():
+		if str(g.chain[i].get("id", "")) == id and not g.is_done(i):
+			var was: bool = g.quiet
+			var pays: Dictionary = g.reward_of(i)
+			g.quiet = true
+			g.complete(i)
+			g.quiet = was
+			return GoalsPanel.reward_text(pays, 1.0)
+	return ""
+
+
 ## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
 func _fold_goals() -> String:
 	var g: Goals = goals()
@@ -867,6 +894,8 @@ func current() -> Dictionary:
 	var g: Goals = goals()
 	var d: Dictionary = (g.chain[gi] as Dictionary).duplicate()
 	d["_goal"] = gi
+	if d.has("pay_least"):
+		d["reward"] = g.reward_of(gi)
 	# The last two Verdance bases are goals, but need the same live
 	# instructions for each machine and crew member as the first three.
 	var task := _far_step(d)
@@ -2070,6 +2099,10 @@ func complete() -> void:
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
+	var paid: String = ""
+	for k: int in range(i, step):  # one that held already was passed on the way
+		if chain[k].has("goal") and value_of(chain[k]) >= target_of(chain[k]):
+			paid = _pay_goal(str(chain[k]["goal"]))
 	_fold_goals()  # [v1guide] goals that already hold ride along (paid, without a word)
 	if chain[i].get("id") == "power" and goals() != null:
 		press_bonus = goals().fold_first_perfect()
@@ -2092,6 +2125,11 @@ func complete() -> void:
 		var hud: Variant = world.get("hud") if world else null
 		if hud != null and (hud as Object).has_method("notify"):
 			hud.call("notify", turn, "goal")
+	elif paid != "":
+		last_notice = tr("Goal complete  ·  %s") % (task_title(chain[i]) + "    " + paid)
+		var bar: Variant = world.get("hud") if world else null
+		if bar != null and (bar as Object).has_method("notify"):
+			bar.call("notify", last_notice, "goal")
 	completed.emit(i)
 	clear_receipt = null
 	if not done() and is_inside_tree():
@@ -2983,9 +3021,11 @@ func step_target(def: Dictionary) -> Dictionary:
 			if def.get("id") == "home_drive_5":
 				out["to"] = "bench"  # an earned reward can cover the remaining bill
 		return _resolve(out)
+	if def.has("_depot_row"):  # "Before you go: build the Depot": the beam goes where the words send him
+		return _resolve({"to": "bench", "row": ["patch", "hub_level"]})
 	var arc: Variant = _arc_beam(def, key)  # [v7play] station and drive steps: the rocket or the landmark
 	if arc is Vector3:
-		return _resolve({"to": "place", "pos": arc, "row": ["patch", "hub_level"] if def.has("_depot_row") else []})
+		return _resolve({"to": "place", "pos": arc, "row": []})
 	if arc is String:  # saving up for it: out to the junk
 		return _resolve({"to": str(arc), "row": []})
 	if not def.has("_goal") and not def.has("_planet"):  # Verdance has individual step targets
@@ -3600,7 +3640,7 @@ func _depot_pos() -> Variant:
 
 
 # --- [v2guide] WREN narrates the journey ----------------------------------------------------------
-# Owner 2026-11-08 playtest 2 #34: once the signal tower carries her, WREN says who she is and the
+# Owner 2026-11-08 playtest 2 #34: once the signal tower carries him, WREN says who he is and the
 # plan home (wren_brief), then gives one line (lines[0]) as each new story step starts. At most one
 # line per step (flags.wren_steps), nothing while a modal is open (Wren holds its queue then too),
 # and nothing before the tower (no backlog of step lines).
@@ -3663,7 +3703,7 @@ func _narrate() -> void:
 	var ls: Array = step_lines(def)
 	# [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
 	# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
-	# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
+	# "Keep cleaning. WREN is looking for Haul Bug plans." His step line said "Build one at the
 	# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
 	# (systems/research.gd), once.
 	if (companion and not def.get("radio", false) and id not in ["tower2", "shuttle", "hub_fly_2"]) \
@@ -4712,7 +4752,8 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 ## [late] From the bridge to Garden Row nothing was bought for 8 to 15 minutes in every logged full
 ## game, with the Depot's price in the purse for much of it: its own step only comes three bases later. Once
 ## the bridge is open the card offers it while it can be paid, on the east bank and before the long
-## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
+## walk (the yard is on the way): before the walk the beam goes to the workbench, on the east bank it
+## stays on the cleaning. The step ticks itself off later.
 ## Under "Clean the east bank" it is an extra, so it says what he can do and not where to click.
 const DEPOT_LINE := "At the workbench you can now build Landing Yard's Depot."  # l10n
 ## Under the title "Walk to Garden Row" the line above read like another step's.

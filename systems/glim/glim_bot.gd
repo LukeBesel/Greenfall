@@ -5,6 +5,7 @@ extends Node3D
 
 const SIZE: float = 0.17  # shell radius (Lumi is ~1.3 m tall)
 const FOLLOW_OFFSET := Vector3(0.67, 1.61, 0.22)  # clear of Lumi's shoulder and tall salvage
+const LENS_M: float = 1.4  # no nearer than this to the play camera: at 0.5 m he filled a corner of the picture
 const Wings := preload("res://systems/glim/glim_wings.gd")
 const HatArt := preload("res://systems/glim/glim_hats.gd")
 const Hull := preload("res://systems/glim/glim_armour.gd")
@@ -362,9 +363,32 @@ func snap_to_target() -> void:
 
 func _follow_point() -> Vector3:
 	if _sphere_up() != Vector3.ZERO:  # [orbE] round planet: beside his head in Lumi's own frame
-		return target.global_position + target.global_basis.orthonormalized() * FOLLOW_OFFSET
+		var at: Vector3 = target.global_position + target.global_basis.orthonormalized() * FOLLOW_OFFSET
+		return clear_of(at, _play_eye(), _sphere_up())
 	var b: Basis = Basis(Vector3.UP, target.global_rotation.y)
 	return target.global_position + b * FOLLOW_OFFSET
+
+
+## Where the play camera stands. Between walls it comes close to Lumi, and Juno hangs between them.
+## INF for every other camera, such as a scene's own or photo mode's, and while Lumi looks through his lens.
+func _play_eye() -> Vector3:
+	var w: Variant = target.get("world")
+	var orbit: Variant = (w as Object).get("orbit") if is_instance_valid(w) else null
+	var cam: Variant = (orbit as Object).get("cam") if is_instance_valid(orbit) else null
+	if not cam is SphereCam or (cam as SphereCam).lens_view or not is_instance_valid((cam as SphereCam).camera) or not (cam as SphereCam).camera.current:
+		return Vector3.INF
+	return (cam as SphereCam).camera.global_position
+
+
+## `at`, moved away from the eye along the ground until it is LENS_M off.
+static func clear_of(at: Vector3, eye: Vector3, up: Vector3) -> Vector3:
+	if not eye.is_finite() or at.distance_to(eye) >= LENS_M:
+		return at
+	var high: float = (at - eye).dot(up)
+	var flat: Vector3 = (at - eye).slide(up)
+	if flat.length() < 0.05:
+		return at
+	return eye + up * high + flat.normalized() * sqrt(LENS_M * LENS_M - high * high)
 
 
 ## [orbE] Local up when the target walks a round planet (Patch.sphere), else ZERO.

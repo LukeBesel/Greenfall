@@ -317,7 +317,7 @@ static func fill(template: String, vars: Dictionary) -> String:
 func _bar_busy() -> bool:
 	# Boarding and story shots own the radio. Flight cues such as the
 	# failed climb go straight to Subtitles. Ordinary calls wait here.
-	if Subtitles.film_holds_toasts:
+	if Subtitles.film_holds_toasts or Subtitles.race_holds:
 		return true
 	var s: Subtitles = Subtitles.current
 	if CdFinds.reading_first_card(world):

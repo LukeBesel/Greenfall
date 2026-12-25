@@ -30,7 +30,7 @@
   "hop_why": "The flower pots stand there, below a dry stone basin.",
   "land": ["The three blocks froze together on the way. It's one big one now.", "Someone swept a path to the basin. Push the ice along it, Lumi."],
   "push": "Push the ice to the stone basin",
-  "push_why": "Walk against it and it slides. Press E beside it to bring it back to the middle of the path.",
+  "push_why": "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path.",
   "middle_prompt": "slide the ice back to the middle",
   "run": "Watch the water find the pots",
   "run_why": "It runs down the channel, from one pot to the next.",

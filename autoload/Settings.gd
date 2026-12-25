@@ -222,7 +222,7 @@ var _axis_event_value: float = 0.0
 ## Only rows on the named page. Capture the initial values before loading
 ## preferences so data-driven volumes and the declared defaults stay in sync.
 const TAB_FIELDS := {
-	"Basics": ["master_volume", "music_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
+	"Basics": ["master_volume", "music_volume", "songs_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
 	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
 	"Graphics": ["fullscreen", "vsync", "render_scale"],
 	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "mouse_smoothing"],
@@ -1479,6 +1479,7 @@ func apply_display() -> void:
 	var is_full: bool = cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	if is_full != fullscreen:
 		DisplayServer.window_set_mode(want)
+		FirstPicture.fit_screen()  # back in a window: on a small screen its title bar is out of reach again
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 
 
@@ -1533,8 +1534,25 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	# OpenGL shares Low's 2048 atlas. Filter the long shadows on the
 	# pavement without adding another cascade or a larger shadow map.
 	var sun_quality := RenderingServer.SHADOW_QUALITY_SOFT_LOW if renderer == "gl_compatibility" else sq
-	RenderingServer.directional_soft_shadow_filter_set_quality(sun_quality)
-	RenderingServer.positional_soft_shadow_filter_set_quality(sq)
+	_set_shadow_filters(sun_quality, sq)
+
+
+## Godot throws away every finished pipeline in the game when it is told a shadow filter, also when it is the
+## one already in use, and makes them all again as they are drawn: seconds of stutter on an old Mac. A film's
+## set, a hidden view for shaders and a new environment all come through here, so it is told of changes only.
+func _set_shadow_filters(sun: RenderingServer.ShadowQuality, others: RenderingServer.ShadowQuality) -> void:
+	if sun == _sun_filter and others == _light_filter:
+		return
+	filters_told += 1
+	_sun_filter = sun
+	_light_filter = others
+	RenderingServer.directional_soft_shadow_filter_set_quality(sun)
+	RenderingServer.positional_soft_shadow_filter_set_quality(others)
+
+
+var _sun_filter: int = -1  # what the renderer was told last
+var _light_filter: int = -1
+var filters_told: int = 0  # how often (tests)
 
 
 ## Sun shadow settings per quality tier.

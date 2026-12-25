@@ -44,7 +44,7 @@ func _process(_delta: float) -> void:
 		_paused_ms = Time.get_ticks_msec()
 
 
-## Tidewell's water glass pauses the game and takes longer than STALL_S to play.
+## Tidewell's water glass and, on a slow computer, its sea chart take longer than STALL_S to play.
 func _hands_at_work() -> bool:
 	var hands: Node = world.find_child("LostHands", true, false) if world != null else null
 	return hands != null and hands.at_work()

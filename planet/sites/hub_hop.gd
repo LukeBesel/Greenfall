@@ -535,11 +535,45 @@ func _step_side(sm: SiteManager, i: int, pad: Transform3D, cam: SphereCam, terra
 	var faces: Array[Vector3] = []
 	for off: Vector3 in [STEP_OFF, other]:
 		faces.append(_exit_heading(sm, i, terrain.ground((pad * off).normalized()), cam))
-	if clear_side(pad, faces[0], faces[1], cam.distance * cos(cam.pitch)) == STEP_OFF or not cam.is_inside_tree():
+	if not cam.is_inside_tree():
 		return STEP_OFF
 	# Something may stand there (a bin, a crate): then the usual side after all.
 	var up := pad.basis.y.normalized()
-	return other if cam._free_at(terrain.ground((pad * other).normalized()) + up * 1.0, 0.6, PhysLayers.PROP | cam.collide_mask) else STEP_OFF
+	if clear_side(pad, faces[0], faces[1], cam.distance * cos(cam.pitch)) != STEP_OFF \
+			and cam._free_at(terrain.ground((pad * other).normalized()) + up * 1.0, 0.6, PhysLayers.PROP | cam.collide_mask):
+		return other
+	return _free_side(pad, cam, terrain)
+
+
+## STEP_OFF, or if something tall stands there the first free place on another side, just as far out and
+## on the pad's own level. Garden Mode keeps only the ship's outline clear, so the player's own statue can
+## stand where he climbs out, and he stepped down inside it.
+func _free_side(pad: Transform3D, cam: SphereCam, terrain: SphereTerrain) -> Vector3:
+	if _step_free(pad, STEP_OFF, 0.45, cam, terrain):
+		return STEP_OFF
+	var level := _floor_over(terrain.ground(pad.origin.normalized()), cam)
+	for side: Vector3 in [Vector3(-1, 1, 1), Vector3(1, 1, -1), Vector3(-1, 1, -1)]:
+		var off := STEP_OFF * side
+		var h := _floor_over(terrain.ground((pad * off).normalized()), cam)
+		if absf(h - level) < 0.6 and _step_free(pad, off, 0.6, cam, terrain):
+			return off
+	return STEP_OFF
+
+
+## Whether nothing solid stands within `r` of his chest where he steps down at `off`.
+func _step_free(pad: Transform3D, off: Vector3, r: float, cam: SphereCam, terrain: SphereTerrain) -> bool:
+	var at := terrain.ground((pad * off).normalized())
+	return cam._free_at(at + at.normalized() * (_floor_over(at, cam) + 1.0), r, PhysLayers.SOLID)
+
+
+## How high the deck he is put on (SphereMotor._stand_on_floor) lies over the globe's ground at `at`.
+func _floor_over(at: Vector3, cam: SphereCam) -> float:
+	if not cam.is_inside_tree():
+		return 0.0
+	var up := at.normalized()
+	var hit := cam.get_world_3d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters3D.create(at + up * SiteReach.FLOOR_UP_M, at, PhysLayers.WORLD))
+	return 0.0 if hit.is_empty() else ((hit["position"] as Vector3) - at).dot(up)
 
 
 ## STEP_OFF, or its mirror when only that side keeps the camera (`back` m behind him, looking along
@@ -577,7 +611,8 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	_touch_down(b, silent)
 	cam.distance = _saved_cam.x
 	cam.pitch = _saved_cam.z
-	if _skipped or silent:  # no approach chose the side
+	# No approach chose the side, or it did before the base and what the player put there stood.
+	if _skipped or silent or not _step_free(b, _off, 0.45, cam, terrain):
 		_off = _step_side(sm, to_i, b, cam, terrain)
 	var step := terrain.ground((b * _off).normalized())
 	var face := _exit_heading(sm, to_i, step, cam)
@@ -687,6 +722,15 @@ static func _xf_to(root: Node3D, n: Node3D) -> Transform3D:
 	return xf
 
 
+## The hull without its wings, for the camera (YardArt.view_wall): it can see past a wing.
+static func _hull_box(shape: ConcavePolygonShape3D) -> AABB:
+	var box := AABB(Vector3(0, 0.8, 0), Vector3.ZERO)
+	for v: Vector3 in shape.get_faces():
+		if absf(v.x) < 0.8:
+			box = box.expand(v)
+	return box
+
+
 ## Turns the ship's body on or off. Returns true when this call turned it on.
 static func set_solid(s: ShipModel, on: bool) -> bool:
 	if s == null or not is_instance_valid(s):
@@ -695,6 +739,7 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 	if not on:
 		if body:
 			(body.get_child(0) as CollisionShape3D).disabled = true
+			(s.get_node("ViewWall") as Node3D).visible = false
 		return false
 	if body == null:
 		body = StaticBody3D.new()
@@ -706,6 +751,9 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 		cs.disabled = true
 		body.add_child(cs)
 		s.add_child(body)
+		var hull := _hull_box(cs.shape as ConcavePolygonShape3D)
+		YardArt.view_wall(s, hull.size, hull.get_center())
+	(s.get_node("ViewWall") as Node3D).visible = true
 	var cs2: CollisionShape3D = body.get_child(0)
 	if not cs2.disabled:
 		return false

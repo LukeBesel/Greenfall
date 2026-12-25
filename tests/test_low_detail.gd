@@ -139,3 +139,14 @@ func test_a_tiny_part_of_the_pod_stays_for_thirty_metres() -> void:
 	LowDetail.trim(cable, 4.0, LowDetail.NEAR_PART_M)
 	assert_gte(cable.visibility_range_end, 30.0)
 	assert_eq(cable.cast_shadow, GeometryInstance3D.SHADOW_CASTING_SETTING_OFF)
+
+
+## Low joins the shadows of what stands in a yard only where a shadow is plainly its triangles. With the
+## kit's shader moved into an include that brings another one, all of it counted as cut out.
+func test_the_kits_shadows_are_plain_open_for_lumi_or_not() -> void:
+	for path: String in ["kit_surface", "kit_surface_open", "kit_trim", "kit_trim_open"]:
+		var code: String = (load("res://art/kit/%s.gdshader" % path) as Shader).code
+		assert_eq(LowDetail._side_of(code), BaseMaterial3D.CULL_BACK, path)
+	assert_eq(LowDetail._side_of("shader_type spatial;\n#define A\nvoid fragment() {\n#ifdef A\n\tdiscard;\n#endif\n}"), LowDetail.OWN)
+	assert_eq(LowDetail._side_of("shader_type spatial;\nvoid fragment() {\n#ifdef A\n\tdiscard;\n#endif\n}"), BaseMaterial3D.CULL_BACK)
+	assert_eq(LowDetail._side_of("shader_type spatial;\nvoid fragment() {\n\tif (UV.x > 0.5) {\n\t\tdiscard;\n\t}\n}"), LowDetail.OWN)

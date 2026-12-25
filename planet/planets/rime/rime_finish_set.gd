@@ -32,6 +32,7 @@ var cfg: Dictionary = {}
 var vp: SubViewport
 var cam: Camera3D
 var built: bool = false
+var rehearsal: bool = false  # finish_rehearsal.gd draws it itself, a little at a time
 ## Named places (Transform3D): "lake", "shore" (x along the bank, z away from the water), "house"
 ## (the long glasshouse, x along it).
 var anchors: Dictionary = {"lake": Transform3D.IDENTITY}
@@ -145,7 +146,7 @@ func _build() -> void:
 			return
 	_end_task()
 	_land()
-	for step: Callable in [_lake, _build_aurora, _build_steam, _build_life, _build_animals, _build_pair]:
+	for step: Callable in [_lake, _build_aurora, _build_steam, _build_life, _build_animals, _build_lumi, _build_juno]:
 		await get_tree().process_frame
 		if not is_inside_tree():
 			return
@@ -159,11 +160,17 @@ func _build() -> void:
 	at.y = _p("base_y", 1.5)
 	holder.transform = Transform3D(Basis(Vector3.UP, deg_to_rad(_p("base_yaw_deg", 180.0))), at)
 	_root.add_child(holder)
-	await RimeHubSite.build_async(holder, "hub_glasshouse", 1, 0.0, {"seed": int(_p("base_seed", 41.0))})
+	await RimeHubSite.build_async(holder, "hub_glasshouse", 1, 0.0, {"seed": int(_p("base_seed", 41.0)), "unhurried": rehearsal})
 	if not is_inside_tree():
 		return
 	_site = holder.get_child(0) as RimeHubSite
 	_bare_site()
+	if _site.cold != null:
+		_site.cold.at_once = true  # the snow on the lamps is there or gone at the cut, not seconds after it
+	if rehearsal:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	var hb := Transform3D(Basis(), Vector3(3.0, 0.0, -20.0))
 	anchors["house"] = holder.transform * hb
 	_build_bundle(anchors["house"])
@@ -178,11 +185,16 @@ func _build() -> void:
 		_lamps.append(o)
 		if l.size() > 6:
 			_shine(o.position, float(l[5]), float(l[6]), holder)
+	if rehearsal:
+		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	set_after(false)
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	_mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	if not rehearsal:
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		_mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	built = true
-	print("[rime-finish] set built")
+	print("[rime-finish] set built%s" % (" (rehearsal)" if rehearsal else ""))
 
 
 ## The base's own drifts and ice blocks stay away: it stands on the set's ground.
@@ -837,20 +849,13 @@ func _build_animals() -> void:
 
 
 ## Lumi and Juno at the near shore, looking over the lake.
-func _build_pair() -> void:
+func _build_lumi() -> void:
 	var at: Vector3 = shore_point(_p("pair_deg", 112.0), _p("pair_d", 1.4))
 	_lumi = PatchModel.new()
 	_lumi.name = "Lumi"
 	_root.add_child(_lumi)
 	_lumi.transform = Transform3D(Basis.looking_at(Vector3(-at.x * 0.4, 0.0, -40.0), Vector3.UP), at + Vector3(0, 0.3, 0))
 	_lumi.set_meta("y0", at.y + 0.3)
-	var juno := GlimBot.new()
-	juno.name = "Juno"
-	juno.target = _lumi
-	juno.set_meta("display_model", true)
-	_root.add_child(juno)
-	juno.set_light(2.5, 0.4)
-	juno.snap_to_target()
 	var l := OmniLight3D.new()  # so the two stay readable against the bright water
 	l.light_color = Color(1.0, 0.84, 0.64)
 	l.omni_range = 5.0
@@ -858,6 +863,16 @@ func _build_pair() -> void:
 	l.light_specular = 0.3
 	l.position = at + Vector3(1.2, 2.2, 2.4)
 	_root.add_child(l)
+
+
+func _build_juno() -> void:
+	var juno := GlimBot.new()
+	juno.name = "Juno"
+	juno.target = _lumi
+	juno.set_meta("display_model", true)
+	_root.add_child(juno)
+	juno.set_light(2.5, 0.4)
+	juno.snap_to_target()
 
 
 # --- The coat ------------------------------------------------------------------------------------
