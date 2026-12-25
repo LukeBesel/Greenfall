@@ -33,7 +33,24 @@ Nothing of the rocket is in the world until the player builds it. Its shaders we
 
 ## Tests
 
-**None has run yet**, they wait in the queue: `test_finds_ready`, `test_rocket_ready`, `test_robots_ahead`, `test_shader_preheat`, `test_ship`, `test_ship_solid`, `test_shuttle`, and `test_rocket_ready` on the version without this change. The new entries of `data/shader_preheat.json` were worked out by hand from the model file and the code; `test_finds_ready` is what checks them.
+**Not ready: the newest code, `4659e1b80` (the repairs from the review), has not been tested.** The run below took the commit before it, `f9155f009`: it counted 4 and 7 tests where the newest commit has 5 and 8.
+
+Run on 24 December on `f9155f009`, merged with eleven other helpers' branches, not alone. No graphics chip:
+
+| Test | Result |
+| --- | --- |
+| `test_finds_ready` | 5 tests. 4 passed. `test_every_find_and_cosmetic_is_prepared` is marked failed, only for a warning about a texture of `covered_car_1k` that this laptop is known for. Its own check found nothing missing in the list |
+| `test_rocket_ready` | 4 of 4 passed |
+| `test_robots_ahead` | 7 of 7 passed |
+| `test_shader_preheat` | 12 of 12 passed |
+| `test_ship` | 11 of 11 passed |
+| `test_shuttle` | 9 of 9 passed |
+| `test_ship_solid` | 2 of 2 passed |
+
+Still to run:
+
+- All seven again on the newest commit. Two tests have never run: `test_a_rocket_built_while_its_file_is_read_takes_the_file_over` and `test_drawing_ahead_leaves_nothing_in_the_save`. The audit has not built the rocket with straps yet either.
+- `test_rocket_ready` on the version without this change, to show that it fails there. It is in the queue.
 
 ## Review
 
@@ -44,10 +61,11 @@ Needs a review. A second helper read the first version (reading only, nothing ru
 - The audit's "patched" rocket had no straps. It has them now.
 - The test of the file read ahead compared meshes with themselves.
 
-Nobody has looked at these repairs yet.
+Nobody has looked at these repairs yet, and they have not been tested.
 
 ## UNTESTED
 
+- The repairs from the review (see Tests).
 - The time saved. The tests run without a graphics chip, so the 11.7 s has not been measured again on a Mac or on Windows. That these shaders are the cause is what the code shows, not a measurement.
 - The drawn game: I did not look at the rocket on screen. Its look is not changed.
 - Some work is still done in the frame that builds the rocket: its nodes, and the shape Lumi bumps into (`HubHop.solid_shape`, which reads the ship's larger meshes back from the graphics chip).
