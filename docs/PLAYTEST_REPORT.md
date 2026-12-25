@@ -2,7 +2,19 @@
 
 **Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
 
-**The test of `b1e8dd474` on Windows: NO VERDICT YET (24 December, 20:50).** Your new job list asks for this version, so the build of it is next in the queue; all scripted tests then run on it by themselves. **The 30 minutes by hand are waiting for a person:** playing by hand needs a click on this laptop's screen to allow it, and nobody was there at 20:30. As soon as Lucas answers, it is played.
+**`b1e8dd474` by hand on Windows: good so far, NO VERDICT YET (25 December, 01:33, still being played).** Exported build, new player, empty folder, 1280x720, Low (chosen by the game itself). New game, Quit from the pause menu, CONTINUE, real Alt+F4 in the middle of play, started again, CONTINUE: nothing lost, no crash, no error line. **The battery was at 17 % and falling, and the charger's plug loses contact about once a second, so the laptop slows itself down. Read all times and frame rates below with that in mind.**
+
+| What | Result |
+|---|---|
+| Very first start, right after the laptop was restarted | window after 21.7 s, title after 94.1 s |
+| First new game | film after 111 s, the longest single picture 5.8 s; Windows called the game "not answering" once in it |
+| Quit from the pause menu | title again after about 5 s, the save written at that moment |
+| CONTINUE | same place, 5 cubes, 3 Parts, bigger chest, hex 7 %: all there, about 30 s |
+| Real Alt+F4 in the middle of play | closed at once and saved at that moment |
+| Started again, CONTINUE | window 5.3 s, title 67.4 s, then about 53 s; 35 cubes, 7 Parts, chest 10 of 17, hex 5 %, two CDs: all there |
+| Speed test (F9), Low | 10 frames a second on average, 2 in the slowest 1 %, longest 681 ms. **Not a fair number:** at 11 % battery. It is measured again with a working charger |
+
+Not reached yet by hand: the Baler, a robot, a second base, a flight. The laptop restarted by itself at 00:58, so the scripted tests of this version did not run; they now run on `5324a2748`, the version you asked for since.
 
 **What was found with `f7eff10b7`, the version before it (stopped for `b1e8dd474`).** By script, exported build, Low, charger in:
 
