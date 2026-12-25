@@ -644,6 +644,7 @@ func _attach_power(i: int, p: SitePrefab) -> void:
 			TownGreen.attach(c, grid, cells, self)  # [greening] and their streets green up (plants/town_green.gd)
 			if life:
 				preload("res://planet/sites/town_lawns.gd").attach(c, life)
+				preload("res://planet/bellford/home_touches.gd").attach(c, life)  # curtains, flower boxes and chalk where it is clean
 			var sp: StreetPower = SitePower.attach(c, grid, hl, lvl)
 			if sp:
 				power[i] = sp
