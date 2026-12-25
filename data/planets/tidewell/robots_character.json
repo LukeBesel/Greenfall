@@ -1,0 +1,11 @@
+{
+	"_doc": "Tidewell's own robot characters, laid over data/robot_character.json (docs/ROBOT_CHARACTER.md).",
+	"traits": {
+		"listener": {
+			"weight": 3,
+			"text": "Stops to listen to the sea.",
+			"habits": [{"act": "listen", "when": "water", "every": [16, 36]}, {"act": "listen", "when": "work", "every": [40, 90]}, {"act": "listen", "when": "idle", "every": [20, 45]}]
+		},
+		"wary": {"weight": 3}
+	}
+}

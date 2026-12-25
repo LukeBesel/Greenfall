@@ -20,6 +20,7 @@ extends RefCounted
 ##   --crew-tour=PREFIX --crew-tour-start=S --crew-tour-stops="i,time,wait_s[,cam_dist,cam_pitch[,ahead_m,side_m]];..."
 ##                                    [art6] play-camera frames: Lumi is put ahead_m in front of robot i and
 ##                                    side_m to its right, looking back at it; the local time is set, PREFIX_<k>.png saved
+##   --robot-character=MODEL[:ACT+ACT] robots showing their characters (tools/robot_character_live.gd)
 ##   --crew-command=S                 [v6crew] opens the Command view after S seconds (as pressing B)
 ##                                    and prints its card's lines as [cmd] (renders, headless checks)
 ##   --crew-tend=S[,PREFIX]           every S seconds a [tend] line: hexes planted and watered, their
@@ -130,6 +131,10 @@ static func install(src: Object, parent: Node, lumi: Node3D, cam: SphereCam, wri
 					from.angle_to(crew.unit_dir(nu)) * crew.surface.radius, int(nu["job"]),
 					crew.grid.distance_m(int(nu["job"]), bc) if int(nu["job"]) >= 0 else -1.0, CrewTalk.look_text(crew, nu)])
 		wait.call_deferred()
+	if DevHooks.has("robot-character"):
+		var live: Node = (load("res://tools/robot_character_live.gd") as GDScript).new()
+		live.set("crew", crew)
+		parent.add_child(live)
 	if DevHooks.has("crew-bench"):  # [rime-robots] --crew-bench=type,type[@seconds]: the workbench's real build
 		bench_check(parent, crew, DevHooks.get_s("crew-bench", "scoopie"))
 	if DevHooks.has("crew-cam"):  # [v6crew] --crew-cam=i[,dist,height]: a dev camera watching robot i (renders)
