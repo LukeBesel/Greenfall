@@ -1,6 +1,6 @@
 class_name PadScroll
 extends Node
-## The right stick scrolls a page of text: the d-pad only moves between buttons, so a list
+## The look stick scrolls a page of text: the d-pad only moves between buttons, so a list
 ## without one (or with none near its end) could not be read to the end on a controller.
 
 const SPEED: float = 900.0  ## px a second, stick held all the way
@@ -21,7 +21,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var sc := get_parent() as ScrollContainer
 	if Settings.last_input_pad and sc.is_visible_in_tree():
-		scroll(Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_Y), delta)
+		# The look controls, not the right stick itself: with "Swap sticks" that one walks the rows.
+		scroll(Input.get_action_raw_strength("look_down") - Input.get_action_raw_strength("look_up"), delta)
 
 
 func scroll(push: float, delta: float) -> void:
