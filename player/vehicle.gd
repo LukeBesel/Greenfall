@@ -78,6 +78,13 @@ func _ready() -> void:
 	EventBus.cube_made.connect(_on_cube_made)
 
 
+## _ride() keeps the motor up frame by frame. When the game stops under it (the pages after a film play on, so
+## nothing else holds it) or the world is left, the motor stops too. _ride() starts it again.
+func _notification(what: int) -> void:
+	if mounted and (what == NOTIFICATION_PAUSED or what == NOTIFICATION_EXIT_TREE):
+		Audio.loop("sled_loop", 0.0)
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _got_off and lumi and is_inside_tree() and global_position.distance_to(lumi.global_position) > REACH:
