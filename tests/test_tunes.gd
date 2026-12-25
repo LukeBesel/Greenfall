@@ -297,6 +297,23 @@ func test_director_plays_title_and_intro_songs() -> void:
 	d.set_context("none")
 
 
+## The opening can be watched again while the first CD plays for the first time: the film's song faded out after 3 seconds.
+func test_the_opening_watched_again_keeps_its_song() -> void:
+	_all_files()
+	Tunes.grant("sunbaked", true)
+	var d: Node = Director.new()
+	d.manual = true
+	add_child_autofree(d)
+	d.set_context("play")
+	assert_true(d.play_now("sunbaked"))
+	d.tick(0.1)
+	d.intro_start()
+	for i: int in 40:
+		d.tick(0.1)
+	assert_eq(d.current(), "fall_of_lm1")
+	d.set_context("none")
+
+
 func test_radio_keeps_playing_the_same_cd_when_selected_during_its_first_play() -> void:
 	_all_files()
 	var d: Node = Director.new()
