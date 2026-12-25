@@ -2485,35 +2485,35 @@ msgstr "ler o bilhete"
 msgid "push the block"
 msgstr "empurrar o bloco"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "ring the camp bell"
 msgstr "tocar o sino do acampamento"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "take back the last push"
 msgstr "desfazer o último empurrão"
 
-#: planet/planets/rime/tales/hall.gd:706
+#: planet/planets/rime/tales/hall.gd:718
 msgid "light the lamp"
 msgstr "acender o lampião"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "read the guest book"
 msgstr "ler o livro de visitas"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "sit down at the table"
 msgstr "sentar-se à mesa"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "THE GUEST BOOK"
 msgstr "O LIVRO DE VISITAS"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "Midwinter at Lantern Lake"
 msgstr "Solstício de inverno no Lago das Lanternas"
 
-#: planet/planets/rime/tales/hall.gd:848
+#: planet/planets/rime/tales/hall.gd:860
 msgid "A NOTE ON THE CRATE"
 msgstr "UM BILHETE NA CAIXA"
 
@@ -4638,7 +4638,7 @@ msgid "%d of %d ready"
 msgstr "%d de %d prontas"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:336
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
 msgid "Ready"
 msgstr "Pronto"
 
@@ -6529,7 +6529,7 @@ msgstr "O rádio agora fica ao lado da bancada, fora do caminho."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Bancada consertada! Aperte %s nela para comprar melhorias."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:334
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
 msgid "Setting the scene"
 msgstr "Preparando a cena"
 
@@ -8786,35 +8786,35 @@ msgstr "Tudo o que Lumi encontrou em %s já está no Museu."
 msgid "Every plinth is full. The Museum is complete."
 msgstr "Todos os pedestais estão ocupados. O Museu está completo."
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "Há espaço para um museu perto da plataforma, Lumi."
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "Somewhere for all the things you kept."
 msgstr "Um lugar para tudo o que você guardou."
 
-#: systems/museum_guide.gd:22
+#: systems/museum_guide.gd:24
 msgid "Build the Museum"
 msgstr "Construa o Museu"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:25
 msgid "A place for everything Lumi found on this planet."
 msgstr "Um lugar para o que Lumi encontrou neste planeta."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "There is room for all of it here, Lumi."
 msgstr "Aqui há espaço para tudo, Lumi."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "All five worlds, under one roof."
 msgstr "Os cinco mundos, sob o mesmo teto."
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:27
 msgid "Room for everything Lumi found on all five planets."
 msgstr "Espaço para tudo o que Lumi encontrou nos cinco planetas."
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:28
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s já pode ter seu próprio museu, na base principal."
 
@@ -9849,11 +9849,11 @@ msgstr "Por aqui! Está na hora de despertar: %s."
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Você encontrou %s para o Juno. Experimente no Armário."
 
-#: systems/late/late_ride.gd:186
+#: systems/late/late_ride.gd:191
 msgid "E   Take a ride"
 msgstr "E   Dar uma volta"
 
-#: systems/late/late_ride.gd:815
+#: systems/late/late_ride.gd:820
 msgid "{interact}  to the end"
 msgstr "{interact}  ir para o fim"
 
@@ -12623,31 +12623,35 @@ msgstr "Recolha lixo para ganhar mais."
 msgid "You still need %s. %s"
 msgstr "Você ainda precisa de %s. %s"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:328
+msgid "First visit, takes longer"
+msgstr "Primeira visita, demora mais"
+
+#: ui/loading_screen.gd:331
 msgid "Engines steady"
 msgstr "Motores estáveis"
 
-#: ui/loading_screen.gd:330
+#: ui/loading_screen.gd:332
 msgid "In transit"
 msgstr "Em trânsito"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:333
 msgid "Approaching the landing pad"
 msgstr "Aproximando-se da plataforma"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:335
 msgid "Loading"
 msgstr "Carregando"
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:337
 msgid "Warming up"
 msgstr "Aquecendo"
 
-#: ui/loading_screen.gd:733
+#: ui/loading_screen.gd:736
 msgid "The first start takes longer. After that it is quick."
 msgstr "A primeira vez demora mais. Depois é rápido."
 
-#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Primeira órbita"
 
@@ -35031,6 +35035,18 @@ msgid "Every memo on this moon has the same stamp. Whose is it?"
 msgstr "Todo memorando nesta lua tem o mesmo carimbo. De quem é?"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Four memos, one stamp. Rime was sold a page at a time."
+msgstr "Quatro memorandos, um carimbo. Rime foi vendida página por página."
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].title
+msgid "Things they wished for"
+msgstr "O que eles desejavam"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].line
+msgid "The memos were about heat. The crew left something else, Lumi."
+msgstr "Os memorandos falavam de calor. A equipe deixou outra coisa, Lumi."
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rime está esquentando, e o caminho para Anvil está aberto."
 
@@ -36393,6 +36409,50 @@ msgstr "Bancada, aba Melhorias. O sinal da Serra do Retransmissor é fraco. Uma 
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "A Serra do Retransmissor ainda transmite, Lumi. Faz trezentos anos que ninguém responde."
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].text
+msgid "Look at the old crew's drawings"
+msgstr "Veja os desenhos da antiga equipe"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].short
+msgid "The crew's drawings"
+msgstr "Os desenhos da equipe"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].desc
+msgid "Three boards on the pad at Drill Camp. Stand in front of each one."
+msgstr "Três quadros na plataforma do Acampamento de perfuração. Pare na frente de cada um."
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].lines
+msgid "Four memos about heat, and not one about the people. The people left drawings. Go and see."
+msgstr "Quatro memorandos sobre calor e nenhum sobre as pessoas. As pessoas deixaram desenhos. Vá ver."
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].text data/planets/rime/route.json:objectives[rime_wish_run].short
+msgid "Build the Ice Run"
+msgstr "Construa a Pista de Gelo"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].desc
+msgid "At its board on the pad, press {interact}. The robots' Ice pays for it."
+msgstr "Aperte {interact} no quadro dela, na plataforma. O Gelo dos robôs paga a conta."
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].lines
+msgid "Head Office would never have paid for this one. We can. We have more ice than plans, Lumi."
+msgstr "A Sede nunca teria pago por isso. Nós podemos. Temos mais gelo do que planos, Lumi."
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].text
+msgid "Ride the Ice Run to the bottom"
+msgstr "Desça a Pista de Gelo até o fim"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].short
+msgid "Ride the Ice Run"
+msgstr "Desça a Pista de Gelo"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].desc
+msgid "The lift stands at the foot of the tower. Press {interact} there."
+msgstr "O elevador fica ao pé da torre. Aperte {interact} lá."
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].lines
+msgid "Somebody has to go first. I held a vote, Lumi. It is you."
+msgstr "Alguém precisa ir primeiro. Fiz uma votação, Lumi. É você."
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 10% of Rime"
@@ -39179,6 +39239,15 @@ msgstr ""
 "Marit está lá fora. Diz que a nave não vai esperar, e que ela vai. Então eu vou.\n"
 "\n"
 "Inger"
+
+#~ msgid "The first visit takes longer."
+#~ msgstr "A primeira visita demora mais."
+
+#~ msgid "The picture may stand still."
+#~ msgstr "A imagem pode ficar parada."
+
+#~ msgid "The first visit takes longer. The picture may stand still for a while."
+#~ msgstr "A primeira visita demora mais. A imagem pode ficar parada por um tempo."
 
 #~ msgid "Makes the neatest heaps on Ochre."
 #~ msgstr "Faz os montes mais caprichados de Ochre."

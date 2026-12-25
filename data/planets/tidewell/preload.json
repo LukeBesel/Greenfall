@@ -3,12 +3,12 @@
     "env.gd", "fun.gd", "fun_chess.gd", "fun_chess_props.gd", "fun_chess_words.gd", "fun_part.gd", "fun_regatta_props.gd", "grove_props.gd", "grove_run.gd", "grove_words.gd",
     "harbour_answer.gd", "island_job_props.gd", "island_jobs.gd", "lost_bell.gd", "lost_chart.gd", "lost_chart_card.gd", "lost_dive.gd", "lost_props.gd", "lost_run.gd",
     "lost_scope.gd", "lost_sounds.gd", "lost_words.gd", "lost_wreck.gd", "mail_boat.gd", "mail_lane.gd", "mail_props.gd", "mail_run.gd", "mail_words.gd", "outer_props.gd",
-    "outskirts_coast.gd", "outskirts_field.gd", "outskirts_meshes.gd", "outskirts_plan.gd", "outskirts_rocks.gd", "sea_guide.gd", "sea_life.gd", "sea_lines.gd", "sea_way.gd",
+    "outskirts_coast.gd", "outskirts_field.gd", "outskirts_meshes.gd", "outskirts_plan.gd", "outskirts_rocks.gd", "sea_guide.gd", "sea_looks.gd", "sea_life.gd", "sea_lines.gd", "sea_way.gd",
     "site_ground_probe.gd", "site_variants.gd", "sites.gd", "song_props.gd", "song_run.gd", "song_words.gd", "tide_band.gd", "tide_band_player.gd", "tide_band_props.gd",
     "tide_band_words.gd", "tide_hover.gd", "tide_props.gd", "whale.gd", "wind_board_props.gd", "wind_chart.gd", "wind_chart_sea.gd", "wind_run.gd", "wind_shore.gd",
     "wind_shore_props.gd", "wind_words.gd"
   ],
- "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
+ "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's, the boardwalks' and the sea's round the piers (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
  "shaders": [
   "res://planet/planets/tidewell/finish_sea.gdshader",
   "res://planet/planets/tidewell/finish_under.gdshader",
@@ -18,7 +18,8 @@
   "res://planet/planets/tidewell/finish_shaft.gdshader",
   "res://planet/planets/tidewell/finish_beam.gdshader",
   "res://planet/planets/tidewell/finish_glint.gdshader",
-  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader"
+  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader",
+  "res://planet/planets/tidewell/sea_foam.gdshader", "res://planet/planets/tidewell/sea_lamps.gdshader"
  ],
   "later_shaders": [
     "res://art/shaders/fauna_sea.gdshader",

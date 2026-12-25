@@ -2482,35 +2482,35 @@ msgstr "[ŕéàð ţĥé ñôţé ~~]"
 msgid "push the block"
 msgstr "[þûšĥ ţĥé bļôçķ ~~]"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "ring the camp bell"
 msgstr "[ŕîñĝ ţĥé çàmþ béļļ ~~~]"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "take back the last push"
 msgstr "[ţàķé bàçķ ţĥé ļàšţ þûšĥ ~~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:706
+#: planet/planets/rime/tales/hall.gd:718
 msgid "light the lamp"
 msgstr "[ļîĝĥţ ţĥé ļàmþ ~~]"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "read the guest book"
 msgstr "[ŕéàð ţĥé ĝûéšţ bôôķ ~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "sit down at the table"
 msgstr "[šîţ ðôŵñ àţ ţĥé ţàbļé ~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "THE GUEST BOOK"
 msgstr "[ŢĤÉ ĜÛÉŠŢ BÔÔĶ ~~]"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "Midwinter at Lantern Lake"
 msgstr "[Mîðŵîñţéŕ àţ Ļàñţéŕñ Ļàķé ~~~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:848
+#: planet/planets/rime/tales/hall.gd:860
 msgid "A NOTE ON THE CRATE"
 msgstr "[À ÑÔŢÉ ÔÑ ŢĤÉ ÇŔÀŢÉ ~~~~]"
 
@@ -4635,7 +4635,7 @@ msgid "%d of %d ready"
 msgstr "[%d ôƒ %d ŕéàðý ~~]"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:336
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
 msgid "Ready"
 msgstr "[Ŕéàðý ~]"
 
@@ -6526,7 +6526,7 @@ msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:334
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
 msgid "Setting the scene"
 msgstr "[Šéţţîñĝ ţĥé šçéñé ~~~]"
 
@@ -8783,35 +8783,35 @@ msgstr "[Évéŕý ƒîñð ƒŕôm %s îš îñ ţĥé Mûšéûm. ~~~~~~~~~~]"
 msgid "Every plinth is full. The Museum is complete."
 msgstr "[Évéŕý þļîñţĥ îš ƒûļļ. Ţĥé Mûšéûm îš çômþļéţé. ~~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "[Ţĥéŕé îš ŕôôm ƒôŕ à mûšéûm bý ţĥé þàð, Ļûmî. ~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "Somewhere for all the things you kept."
 msgstr "[Šôméŵĥéŕé ƒôŕ àļļ ţĥé ţĥîñĝš ýôû ķéþţ. ~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:22
+#: systems/museum_guide.gd:24
 msgid "Build the Museum"
 msgstr "[Bûîļð ţĥé Mûšéûm ~~~]"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:25
 msgid "A place for everything Lumi found on this planet."
 msgstr "[À þļàçé ƒôŕ évéŕýţĥîñĝ Ļûmî ƒôûñð ôñ ţĥîš þļàñéţ. ~~~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "There is room for all of it here, Lumi."
 msgstr "[Ţĥéŕé îš ŕôôm ƒôŕ àļļ ôƒ îţ ĥéŕé, Ļûmî. ~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "All five worlds, under one roof."
 msgstr "[Àļļ ƒîvé ŵôŕļðš, ûñðéŕ ôñé ŕôôƒ. ~~~~~~~~]"
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:27
 msgid "Room for everything Lumi found on all five planets."
 msgstr "[Ŕôôm ƒôŕ évéŕýţĥîñĝ Ļûmî ƒôûñð ôñ àļļ ƒîvé þļàñéţš. ~~~~~~~~~~~~~~~]"
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:28
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "[%s çàñ ĥàvé à mûšéûm ôƒ îţš ôŵñ ñôŵ, àţ îţš ĥômé bàšé. ~~~~~~~~~~~~~~~~]"
 
@@ -9846,11 +9846,11 @@ msgstr "[Ţîmé ţô ŵàķé ţĥé %s. Ŕîĝĥţ ţĥîš ŵàý! ~~~~~~~~~~
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "[Fôûñð %s ƒôŕ Ĵûñô. Ţŕý îţ ôñ àţ ţĥé Ļôçķéŕ. ~~~~~~~~~~~~]"
 
-#: systems/late/late_ride.gd:186
+#: systems/late/late_ride.gd:191
 msgid "E   Take a ride"
 msgstr "E   [Ţàķé à ŕîðé ~]"
 
-#: systems/late/late_ride.gd:815
+#: systems/late/late_ride.gd:820
 msgid "{interact}  to the end"
 msgstr "[{interact}  ţô ţĥé éñð ~~~~~]"
 
@@ -12620,31 +12620,35 @@ msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ môŕé. ~~~~~~]"
 msgid "You still need %s. %s"
 msgstr "[Ýôû šţîļļ ñééð %s. %s ~~~~]"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:328
+msgid "First visit, takes longer"
+msgstr "[Fîŕšţ vîšîţ, ţàķéš ļôñĝéŕ ~~~~~~]"
+
+#: ui/loading_screen.gd:331
 msgid "Engines steady"
 msgstr "[Éñĝîñéš šţéàðý ~~]"
 
-#: ui/loading_screen.gd:330
+#: ui/loading_screen.gd:332
 msgid "In transit"
 msgstr "[Îñ ţŕàñšîţ ~]"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:333
 msgid "Approaching the landing pad"
 msgstr "[Àþþŕôàçĥîñĝ ţĥé ļàñðîñĝ þàð ~~~~~~]"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:335
 msgid "Loading"
 msgstr "[Ļôàðîñĝ ~]"
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:337
 msgid "Warming up"
 msgstr "[Ŵàŕmîñĝ ûþ ~]"
 
-#: ui/loading_screen.gd:733
+#: ui/loading_screen.gd:736
 msgid "The first start takes longer. After that it is quick."
 msgstr "[Ţĥé ƒîŕšţ šţàŕţ ţàķéš ļôñĝéŕ. Àƒţéŕ ţĥàţ îţ îš qûîçķ. ~~~~~~~~~~~~~~~~]"
 
-#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "[Fîŕšţ ôŕbîţ ~]"
 
@@ -35028,6 +35032,18 @@ msgid "Every memo on this moon has the same stamp. Whose is it?"
 msgstr "[Évéŕý mémô ôñ ţĥîš môôñ ĥàš ţĥé šàmé šţàmþ. Ŵĥôšé îš îţ? ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_office].done
+msgid "Four memos, one stamp. Rime was sold a page at a time."
+msgstr "[Fôûŕ mémôš, ôñé šţàmþ. Ŕîmé ŵàš šôļð à þàĝé àţ à ţîmé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].title
+msgid "Things they wished for"
+msgstr "[Ţĥîñĝš ţĥéý ŵîšĥéð ƒôŕ ~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].line
+msgid "The memos were about heat. The crew left something else, Lumi."
+msgstr "[Ţĥé mémôš ŵéŕé àbôûţ ĥéàţ. Ţĥé çŕéŵ ļéƒţ šôméţĥîñĝ éļšé, Ļûmî. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/chapters.json:chapters[rime_wish].done
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "[Ŕîmé îš ŵàŕmîñĝ, àñð ţĥé ŵàý ţô Àñvîļ îš ôþéñ. ~~~~~~~~~~~~~]"
 
@@ -36390,6 +36406,50 @@ msgstr "[Ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. Ŕéļàý Ŕîðĝé îš �
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
 msgstr "[Ŕéļàý Ŕîðĝé îš šţîļļ šéñðîñĝ, Ļûmî. Ñôbôðý ĥàš àñšŵéŕéð îţ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].text
+msgid "Look at the old crew's drawings"
+msgstr "[Ļôôķ àţ ţĥé ôļð çŕéŵ'š ðŕàŵîñĝš ~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].short
+msgid "The crew's drawings"
+msgstr "[Ţĥé çŕéŵ'š ðŕàŵîñĝš ~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].desc
+msgid "Three boards on the pad at Drill Camp. Stand in front of each one."
+msgstr "[Ţĥŕéé bôàŕðš ôñ ţĥé þàð àţ Ðŕîļļ Çàmþ. Šţàñð îñ ƒŕôñţ ôƒ éàçĥ ôñé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_drawings].lines
+msgid "Four memos about heat, and not one about the people. The people left drawings. Go and see."
+msgstr "[Fôûŕ mémôš àbôûţ ĥéàţ, àñð ñôţ ôñé àbôûţ ţĥé þéôþļé. Ţĥé þéôþļé ļéƒţ ðŕàŵîñĝš. Ĝô àñð šéé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].text data/planets/rime/route.json:objectives[rime_wish_run].short
+msgid "Build the Ice Run"
+msgstr "[Bûîļð ţĥé Îçé Ŕûñ ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].desc
+msgid "At its board on the pad, press {interact}. The robots' Ice pays for it."
+msgstr "[Àţ îţš bôàŕð ôñ ţĥé þàð, þŕéšš {interact}. Ţĥé ŕôbôţš' Îçé þàýš ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_run].lines
+msgid "Head Office would never have paid for this one. We can. We have more ice than plans, Lumi."
+msgstr "[Ĥéàð Ôƒƒîçé ŵôûļð ñévéŕ ĥàvé þàîð ƒôŕ ţĥîš ôñé. Ŵé çàñ. Ŵé ĥàvé môŕé îçé ţĥàñ þļàñš, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].text
+msgid "Ride the Ice Run to the bottom"
+msgstr "[Ŕîðé ţĥé Îçé Ŕûñ ţô ţĥé bôţţôm ~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].short
+msgid "Ride the Ice Run"
+msgstr "[Ŕîðé ţĥé Îçé Ŕûñ ~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].desc
+msgid "The lift stands at the foot of the tower. Press {interact} there."
+msgstr "[Ţĥé ļîƒţ šţàñðš àţ ţĥé ƒôôţ ôƒ ţĥé ţôŵéŕ. Þŕéšš {interact} ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:objectives[rime_wish_ride].lines
+msgid "Somebody has to go first. I held a vote, Lumi. It is you."
+msgstr "[Šômébôðý ĥàš ţô ĝô ƒîŕšţ. Î ĥéļð à vôţé, Ļûmî. Îţ îš ýôû. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_exit].text
 msgid "Clean 10% of Rime"

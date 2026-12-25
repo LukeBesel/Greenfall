@@ -1,8 +1,8 @@
 class_name LateWorks
 extends Node3D
 ## [late works] Big things to buy late on planets 2 to 5, in stages (docs/LATE_WORKS.md,
-## data/late_works.json): a landmark, a grand base upgrade and a ride for Lumi. Optional for good:
-## no goal, no share of the 100%, no income, no timer.
+## data/late_works.json): a landmark, a grand base upgrade and a ride for Lumi. Optional: no
+## share of the 100%, no income, no timer. Only Rime's card asks for one (planet/planets/rime/tales/wish.gd).
 ## They open once every base of the planet's story is awake. Each then has a drawing board on the
 ## home pad (E buys the first stage); later stages are bought at the work itself or, like the first,
 ## from the workbench (Upgrades, Base: rows()). A purchase is paid and saved first; then a short film
