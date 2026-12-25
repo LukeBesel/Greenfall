@@ -1853,6 +1853,8 @@ func _card_trip() -> bool:
 func _card_at_home() -> bool:
 	match _card_type():
 		"robot":
+			if _card_key() == "any":  # any robot will do: the Bay's own choice of a machine comes from the crew round
+				return not _home_order().is_empty()
 			return not _home_order().is_empty() or (world.fleet != null and world.fleet.build_block_reason(_card_key()) == "")
 		"build":
 			return _card_trip()

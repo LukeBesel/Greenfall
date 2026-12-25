@@ -1124,7 +1124,7 @@ msgstr ""
 msgid "~ Hold it tipped until it runs"
 msgstr ""
 
-#: planet/planets/anvil/finish_scene.gd:63
+#: planet/planets/anvil/finish_scene.gd:64
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr ""
 
@@ -7217,23 +7217,23 @@ msgstr ""
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:960
+#: systems/homeward_director.gd:961
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:963
+#: systems/homeward_director.gd:964
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1257
+#: systems/homeward_director.gd:1258
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 
@@ -8462,15 +8462,15 @@ msgstr ""
 msgid "{interact}  to the end"
 msgstr ""
 
-#: systems/late/late_works.gd:317
+#: systems/late/late_works.gd:323
 msgid "E   build %s: %s"
 msgstr ""
 
-#: systems/late/late_works.gd:333
+#: systems/late/late_works.gd:339
 msgid "Stage"
 msgstr ""
 
-#: systems/late/late_works.gd:334 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:340 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1110 ui/objective_card.gd:573
@@ -8478,17 +8478,17 @@ msgstr ""
 msgid "Cost"
 msgstr ""
 
-#: systems/late/late_works.gd:339 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:345 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr ""
 
-#: systems/late/late_works.gd:348
+#: systems/late/late_works.gd:354
 msgid "Not enough %s."
 msgstr ""
 
-#: systems/late/late_works.gd:470
+#: systems/late/late_works.gd:476
 msgid "%s: %s is built."
 msgstr ""
 

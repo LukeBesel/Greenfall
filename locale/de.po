@@ -1125,7 +1125,7 @@ msgstr "~ Noch ein bisschen"
 msgid "~ Hold it tipped until it runs"
 msgstr "~ Halt sie gekippt, bis es läuft"
 
-#: planet/planets/anvil/finish_scene.gd:63
+#: planet/planets/anvil/finish_scene.gd:64
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "Der letzte Ofen ist aus. Der Himmel über Anvil klart auf."
 
@@ -7449,23 +7449,23 @@ msgstr "Ich hab ein Licht für dich brennen lassen, Lumi. Du hast fünf ganze We
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Ich hab ein Licht für dich brennen lassen, Lumi. Du hast einen ganzen Planeten zum Leuchten gebracht."
 
-#: systems/homeward_director.gd:960
+#: systems/homeward_director.gd:961
 msgid "%s is restored. System: %d%%."
 msgstr "%s ist wiederhergestellt. System: %d %%."
 
-#: systems/homeward_director.gd:963
+#: systems/homeward_director.gd:964
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Relikt: %s. Ein Erbstück mehr wählbar (Archenbrücke)."
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   launch home"
 msgstr "E   nach Hause starten"
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   plant the last seed"
 msgstr "E   den letzten Samen pflanzen"
 
-#: systems/homeward_director.gd:1257
+#: systems/homeward_director.gd:1258
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "Der letzte Samen ist in der Erde. Alles ist bereit. Drück hier noch einmal {interact}, um nach Hause zu starten."
 
@@ -8694,15 +8694,15 @@ msgstr "E   Eine Fahrt machen"
 msgid "{interact}  to the end"
 msgstr "{interact}  zum Ende"
 
-#: systems/late/late_works.gd:317
+#: systems/late/late_works.gd:323
 msgid "E   build %s: %s"
 msgstr "E   %s bauen: %s"
 
-#: systems/late/late_works.gd:333
+#: systems/late/late_works.gd:339
 msgid "Stage"
 msgstr "Stufe"
 
-#: systems/late/late_works.gd:334 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:340 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1110 ui/objective_card.gd:573
@@ -8710,17 +8710,17 @@ msgstr "Stufe"
 msgid "Cost"
 msgstr "Kosten"
 
-#: systems/late/late_works.gd:339 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:345 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "Bauen"
 
-#: systems/late/late_works.gd:348
+#: systems/late/late_works.gd:354
 msgid "Not enough %s."
 msgstr "Nicht genug %s."
 
-#: systems/late/late_works.gd:470
+#: systems/late/late_works.gd:476
 msgid "%s: %s is built."
 msgstr "%s: %s ist gebaut."
 

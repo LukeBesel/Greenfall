@@ -1125,7 +1125,7 @@ msgstr "~ もうちょっと"
 msgid "~ Hold it tipped until it runs"
 msgstr "~ 流れ出すまでかたむけたままで"
 
-#: planet/planets/anvil/finish_scene.gd:63
+#: planet/planets/anvil/finish_scene.gd:64
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr "最後の炉が消えた。Anvilの空が晴れていく。"
 
@@ -7440,23 +7440,23 @@ msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみ�
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:960
+#: systems/homeward_director.gd:961
 msgid "%s is restored. System: %d%%."
 msgstr "%sがよみがえった。星系：%d%%。"
 
-#: systems/homeward_director.gd:963
+#: systems/homeward_director.gd:964
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。選べる家宝 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   launch home"
 msgstr "E   故郷へ飛び立つ"
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:1257
+#: systems/homeward_director.gd:1258
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで{interact}を押すと、故郷へ飛び立つ。"
 
@@ -8668,15 +8668,15 @@ msgstr "E   乗ってみる"
 msgid "{interact}  to the end"
 msgstr "{interact}  終わりまで進む"
 
-#: systems/late/late_works.gd:317
+#: systems/late/late_works.gd:323
 msgid "E   build %s: %s"
 msgstr "E   %sを建てる：%s"
 
-#: systems/late/late_works.gd:333
+#: systems/late/late_works.gd:339
 msgid "Stage"
 msgstr "段階"
 
-#: systems/late/late_works.gd:334 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:340 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1110 ui/objective_card.gd:573
@@ -8684,17 +8684,17 @@ msgstr "段階"
 msgid "Cost"
 msgstr "コスト"
 
-#: systems/late/late_works.gd:339 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:345 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "作る"
 
-#: systems/late/late_works.gd:348
+#: systems/late/late_works.gd:354
 msgid "Not enough %s."
 msgstr "%sが足りない。"
 
-#: systems/late/late_works.gd:470
+#: systems/late/late_works.gd:476
 msgid "%s: %s is built."
 msgstr "%s：%sが完成した。"
 

@@ -90,3 +90,22 @@ func test_anvil_and_rime_bring_their_sets(id: String = use_parameters(["anvil", 
 	assert_gt(int(stage.call("shots")), 4)
 	stage.free()
 	await wait_process_frames(2)
+
+
+## Telling Godot a shadow filter, even the same one, throws away every finished pipeline in the game: what the
+## loading screen and the rehearsal had made was gone again as soon as something asked for the preset's look.
+func test_the_shadow_filter_is_only_told_when_it_changes() -> void:
+	var quality: int = Settings.quality
+	Settings.quality = Settings.Quality.LOW
+	Settings.apply_render_quality(Environment.new(), null)
+	var told: int = Settings.filters_told
+	Settings.apply_render_quality(Environment.new(), null)
+	assert_eq(Settings.filters_told, told, "the same preset again says nothing")
+	Settings.quality = Settings.Quality.HIGH
+	Settings.apply_render_quality(Environment.new(), null)
+	var sent: int = Settings.filters_told
+	Settings.quality = quality
+	Settings.apply_render_quality(Environment.new(), null)
+	assert_between(sent, told, told + 1)
+	for f: String in ["res://autoload/Settings.gd"]:
+		assert_eq(FileAccess.get_file_as_string(f).count("shadow_filter_set_quality("), 2, "one place tells it")
