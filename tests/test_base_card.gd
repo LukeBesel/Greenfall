@@ -198,3 +198,74 @@ func test_the_way_home_has_the_screen_to_itself() -> void:
 	goal.task = {"id": "home_return", "type": "ending", "_ending": true, "text": "Return to Landing Yard on Verdance"}
 	_land_at(t, 11)  # Raincatch
 	assert_false(t._card.visible)
+
+
+# --- [base-card] Its letters, in front of masts and ladders ------------------------------------------
+
+## Raincatch with its job on the card, so both lines show, in the tree where Text size reaches them.
+func _raincatch(factor: float) -> Town:
+	var t := _town("anvil")
+	t.remove_child(t._layer)
+	add_child_autofree(t._layer)
+	ReadableUI.set_scale(factor, get_tree())
+	goal.task = ERRAND
+	FarYard.mark_built(11, FarYard.BIN)
+	_land_at(t, 11)
+	return t
+
+
+func test_the_letters_stand_out_whatever_is_behind_the_card(factor: float = use_parameters([1.0, 1.3])) -> void:
+	var t := _raincatch(factor)
+	assert_ne(_order(t), "")
+	var lines := {t._card_title: UITheme.ICE, t._card_body: UITheme.CREAM}
+	for l: Label in lines:
+		var px := l.get_theme_font_size("font_size")
+		var edge := l.get_theme_constant("outline_size")
+		var shade := l.get_theme_constant("shadow_outline_size")
+		assert_gte(edge, ceili(px * 0.4), "the dark edge grows with the letters (%d px)" % px)
+		assert_gt(shade, edge, "a softer shadow round the edge")
+		var ink := l.get_theme_color("font_outline_color")
+		var soft := l.get_theme_color("font_shadow_color")
+		assert_between(soft.a, 0.2, 0.6, "soft: the card stays see-through")
+		var seen: Array[Color] = []
+		for world: Color in [Color.WHITE, Color(0.8, 0.85, 0.9), Color.BLACK]:
+			var bg := world
+			for layer: Color in [Color(ObjectiveCard.PLATE, ObjectiveCard.PLATE_ALPHA), soft, ink]:
+				bg = ColorCheck.over(layer, bg)
+			seen.append(bg)
+			assert_gte(ColorCheck.contrast(lines[l], bg), 7.0, "on %s" % world.to_html(false))
+		assert_lt(ColorCheck.contrast(seen[0], seen[2]), 1.3, "a white mast on a black sky does not show beside a letter")
+	assert_eq(t._card_body.get_theme_font_size("font_size"), roundi(15 * factor))
+	ReadableUI.set_scale(Settings.text_factor(), get_tree())
+
+
+func test_the_card_itself_looks_as_before() -> void:
+	var t := _raincatch(1.0)
+	assert_eq(ObjectiveCard.PLATE_ALPHA, 0.5, "see-through")
+	assert_true(t._card.is_in_group(ObjectiveCard.QUIET))
+	assert_eq(t._card.get_theme_stylebox("panel").get_minimum_size(), Vector2(23, 9))
+	assert_eq(t._card_title.get_theme_color("font_color"), UITheme.ICE)
+	assert_eq(t._card_body.get_theme_color("font_color"), UITheme.CREAM)
+	assert_eq(t._card_title.get_theme_font_size("font_size"), 12)
+	assert_eq(t._card_body.get_theme_font_size("font_size"), 15)
+	ReadableUI.set_scale(Settings.text_factor(), get_tree())
+
+
+func test_every_language_has_the_cards_letters() -> void:
+	var was := TranslationServer.get_locale()
+	var t := _raincatch(1.0)
+	for lang: String in Settings.SYSTEM_LOCALES:
+		TranslationServer.set_locale(lang)
+		t._refresh()
+		var words := {t._card_title: HubPlan.hub_name("anvil", 11).to_upper(), t._card_body: ""}
+		for step: Dictionary in t.steps(11):
+			words[t._card_body] += t.step_text(11, step)
+		for l: Label in words:
+			var font := l.get_theme_font("font")
+			var missing := ""
+			for c: String in str(words[l]):
+				if c != " " and not font.has_char(c.unicode_at(0)):
+					missing += c
+			assert_eq(missing, "", lang)
+	TranslationServer.set_locale(was)
+	ReadableUI.set_scale(Settings.text_factor(), get_tree())

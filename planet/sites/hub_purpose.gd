@@ -750,6 +750,31 @@ func _refresh() -> void:
 		_card_title.text = title.to_upper()
 		_card_body.text = body
 		_card_body.visible = body != ""
+		keep_readable(_card_title)
+		keep_readable(_card_body)
+
+
+## [base-card] The card is see-through, and a mast or a ladder behind it ran through its thin letters.
+## Every letter gets a firm dark edge and a wide soft shadow, in the card's own dark, so it stands apart
+## from whatever is behind, a bright noon or a lamp at night. Shares of the letters' height: they grow
+## with Text size. The card itself (its plate, colours, sizes) stays as it was.
+const EDGE_SHARE: float = 0.45  # an outline is drawn about a quarter of its number wide: some 1.75 px at 15 px
+const EDGE_ALPHA: float = 0.9
+const SHADE_SHARE: float = 0.75
+const SHADE_ALPHA: float = 0.4
+
+
+static func keep_readable(label: Label) -> void:
+	var px: int = label.get_theme_font_size("font_size")
+	var edge: int = ceili(px * EDGE_SHARE)
+	if label.has_theme_constant_override("outline_size") and label.get_theme_constant("outline_size") == edge:
+		return
+	label.add_theme_constant_override("outline_size", edge)
+	label.add_theme_color_override("font_outline_color", Color(ObjectiveCard.PLATE, EDGE_ALPHA))
+	label.add_theme_constant_override("shadow_outline_size", ceili(px * SHADE_SHARE))
+	label.add_theme_constant_override("shadow_offset_x", 0)
+	label.add_theme_constant_override("shadow_offset_y", 1)
+	label.add_theme_color_override("font_shadow_color", Color(ObjectiveCard.PLATE, SHADE_ALPHA))
 
 
 func _landmark_due(guided: bool, ready: bool) -> bool:
@@ -1014,6 +1039,7 @@ func _build_ui() -> void:
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_title)
 	_card_body = UITheme.label("", 15, UITheme.CREAM)
+	ObjectiveCard.lettering(_card_body, "semibold")  # the goal card's letters: the thin ones got lost first
 	_card_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_body)
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
