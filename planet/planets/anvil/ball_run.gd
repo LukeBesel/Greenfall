@@ -442,7 +442,7 @@ func _solids() -> void:
 	body.collision_mask = 0
 	for n: int in Track.POSTS + 1:
 		var pole := CylinderShape3D.new()
-		pole.radius = 0.7 if n == Track.BOWL else 0.24
+		pole.radius = 0.7 if n == Track.BOWL else 0.34
 		pole.height = 3.0
 		_solid(body, pole, Track.foot(n), 0.5)
 	var mast := BoxShape3D.new()
