@@ -31,6 +31,17 @@ class World extends Node3D:
 	var launching := false
 
 
+## The world's own screens: the pause menu, the map.
+class Screens extends SliceOrbit:
+	var up := false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
 ## The seat of the test: the keys count at once, Lumi and the view stay where they are.
 class QuickSeat extends Seat:
 	var press := ""
@@ -416,6 +427,36 @@ func test_an_engine_left_in_the_middle_of_nowhere_comes_round() -> void:
 	_world.patch.global_position = terrain.ground((_ground["hubs"] as Array)[12])
 	_nine._tend()
 	assert_almost_eq(float(_nine.line.vehicle("engine")["m"]), 900.0, 0.01, "not past the pipe that still lies there")
+
+
+## Esc or the map just after the book was closed: the evening went by behind it, and the step was done.
+func test_the_evening_waits_for_a_free_picture() -> void:
+	_open("book")
+	var screens := Screens.new()
+	screens.cam = _world.orbit.cam
+	_world.orbit = autofree(screens)
+	var films := func() -> Array: return get_tree().get_nodes_in_group(StoryScene.FILMS)
+	screens.up = true
+	_nine._read_book()
+	await wait_seconds(0.9)
+	assert_eq((films.call() as Array).size(), 0, "not behind a screen")
+	_world.launching = true  # on the map he chose another base
+	screens.up = false
+	await wait_seconds(0.2)
+	assert_eq((films.call() as Array).size(), 0, "nor in the rocket")
+	assert_false(_nine._busy, "the book can be read again")
+	assert_eq(int(GameState.stats.get("anvil_nine_book", 0)), 0)
+	_world.launching = false
+	_nine._read_book()
+	await wait_seconds(0.9)
+	var film: Cine = (films.call() as Array)[0] if not (films.call() as Array).is_empty() else null
+	assert_not_null(film, "now it is seen")
+	if film == null:
+		return
+	film.skipped = true
+	await wait_seconds(2.0)
+	assert_eq(int(GameState.stats["anvil_nine_book"]), 1)
+	assert_false(_nine._busy)
 
 
 ## The rocket can be sent off from the map while he drives: he is out of the seat before the engine hears of it. With

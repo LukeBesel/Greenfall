@@ -20,6 +20,17 @@ class OnStep extends Trail:
 		return def
 
 
+## The world's own screens: the pause menu, the map.
+class Screens extends SliceOrbit:
+	var up := false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
 class World extends Node3D:
 	var patch: Patch
 	var orbit: SliceOrbit
@@ -69,7 +80,7 @@ func _on(home: HomeLight, part: String) -> void:
 func _yard(home: HomeLight, away: float) -> World:
 	var world := World.new()
 	add_child_autofree(world)
-	world.orbit = autofree(SliceOrbit.new())
+	world.orbit = autofree(Screens.new())
 	var ball := SphereSurface.new(R)
 	var cam := SphereCam.new()
 	cam.surface = ball
@@ -231,6 +242,28 @@ func test_a_load_puts_him_beside_his_machine_only_if_he_is_there() -> void:
 			assert_lt(world.patch.global_position.distance_to(home._at("furnace")), 3.0, "beside the furnace")
 		else:
 			assert_lt(world.patch.global_position.distance_to(at), 0.01, "he stays where he was saved")
+
+
+## Esc or the map just after the switch: the last film ran out behind it, and the step was done.
+func test_the_last_film_waits_for_a_free_picture() -> void:
+	var home: HomeLight = _light()
+	var world: World = _yard(home, 10.0)
+	home.mast = home.props.call("mast")
+	home.yard.add_child(home.mast)
+	home.props.call("set_switch", home.mast, 0.0)
+	var off: float = (home.mast.get_node("Switch") as Node3D).rotation.x
+	(world.orbit as Screens).up = true
+	home._throw_switch()
+	await wait_seconds(1.3)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "not behind a screen")
+	assert_true(home.busy, "it is still to come")
+	world.launching = true  # on the map he chose another base
+	(world.orbit as Screens).up = false
+	await wait_seconds(0.2)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "nor in the rocket")
+	assert_false(home.busy)
+	assert_almost_eq((home.mast.get_node("Switch") as Node3D).rotation.x, off, 0.001, "the switch waits for him")
+	assert_eq(int(GameState.stats.get("anvil_light_lit", 0)), 0)
 
 
 # --- Numbers and words ----------------------------------------------------------------------------------

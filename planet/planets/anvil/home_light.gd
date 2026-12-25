@@ -508,7 +508,10 @@ func _throw_switch() -> void:
 	busy = true
 	Audio.play("an_train_lever")
 	mast.create_tween().tween_method(func(k: float) -> void: props.call("set_switch", mast, k), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await get_tree().create_timer(0.9).timeout
+	if not await trail.stage_free(self, 0.9):
+		props.call("set_switch", mast, 0.0)  # it waits for him
+		busy = false
+		return
 	var film: Node = (load(FILM) as GDScript).new()
 	add_child(film)
 	await film.call("play", self)

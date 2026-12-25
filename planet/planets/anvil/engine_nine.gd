@@ -1626,7 +1626,8 @@ func _read_book() -> void:
 
 ## Dusk over the quarry: the lights of the gardens come on, one after another. The step is done when it ends.
 func _evening() -> void:
-	await get_tree().create_timer(0.5).timeout
+	if not await trail.call("stage_free", self, 0.5):
+		return  # the book lies there still
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
