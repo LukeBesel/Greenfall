@@ -689,7 +689,9 @@ func _update_camera(delta: float) -> void:
 		# Nor for a machine he built, while a close view fits in front of it: straight down on his
 		# own yard at every machine is worse than a near one.
 		var flat_d := _collide(_focus, flat_dir, want_d)
-		var by_machine := flat_d >= VIEW_WALL_NEAR and flat_d >= _view_wall_hit(_focus, flat_dir, want_d)
+		var at_machine := flat_d < want_d and flat_d >= _view_wall_hit(_focus, flat_dir, want_d)
+		var by_machine := at_machine and flat_d >= VIEW_WALL_NEAR
+		_over_machine = lerpf(_over_machine, 1.0 if at_machine and not by_machine else 0.0, SphereMath.damp(3.0, delta))
 		if flat_d < minf(want_d, TILT_BELOW_M) and not by_machine and not _thin_block(flat_dir, want_d):
 			var best_d: float = 0.0
 			# [v6feel] Up to nearly overhead: backed against a tall wall, every slope still hit it and
@@ -700,7 +702,7 @@ func _update_camera(delta: float) -> void:
 				if dt_ > best_d + 0.3:
 					best_d = dt_
 					tilt_to = pitch - pt
-				if dt_ >= minf(want_d, TILT_BELOW_M + 0.6):
+				if dt_ >= minf(want_d, OVER_MACHINE_NEAR if at_machine else TILT_BELOW_M + 0.6):
 					break
 		var in_rate := TILT_IN_RATE if tilt_to > 0.0 else BENCH_IN_RATE
 		if not chasing and follow_focus_offset == Vector3.ZERO:
@@ -713,8 +715,12 @@ func _update_camera(delta: float) -> void:
 		_tilt = maxf(0.0, _tilt + _tilt_rate * delta)
 	else:
 		_tilt_rate = 0.0
+		_over_machine = 0.0
 		if delta <= 0.0:
 			_tilt = 0.0
+	# Behind a machine he built the view comes in close and looks a little ahead of him. It used to
+	# climb to the full distance: a small Lumi seen from straight above, and no horizon.
+	want_d = lerpf(want_d, minf(want_d, OVER_MACHINE_M), _over_machine)
 	var pitch_v: float = maxf(pitch - _tilt, TILT_MAX)
 	var dir: Vector3 = (vf.z * cos(pitch_v) - vf.y * sin(pitch_v)).normalized()
 	var d: float = _collide(_focus, dir, want_d, false)  # walls: the hard limit
@@ -806,6 +812,10 @@ func _update_camera(delta: float) -> void:
 	var look_at_p: Vector3 = look_follow.lerp(look_cmd, e)
 	global_position = pos
 	var up_ref: Vector3 = surface.up_at(pos)
+	if follow and _over_machine > 0.01:
+		var down := asin(clampf(-(look_at_p - pos).normalized().dot(up_ref), -1.0, 1.0))
+		var lift := OVER_MACHINE_LIFT * _over_machine * smoothstep(0.6, 1.1, down)
+		look_at_p = pos + (look_at_p - pos).rotated(vf.x, lift)
 	# Straight-down views use frame forward as the screen's up; otherwise the local up (level horizon).
 	var fwd_v: Vector3 = (look_at_p - pos).normalized()
 	if absf(fwd_v.dot(up_ref)) > 0.995:
@@ -972,6 +982,13 @@ func _free_at(p: Vector3, radius: float = 0.4, mask: int = -1) -> bool:
 ## The machines he builds (YardArt.view_wall), as [into the box's space, half size]: walls to the
 ## camera, that no physics query knows of. Only those the arm can reach, sorted out once a frame.
 var _view_walls: Array = []
+## Climbing at one of them: the least steep view with this much room (m) will do, it stays this far off
+## at most (m), and looks up from Lumi toward what lies ahead (radians). `_over_machine`: how much of
+## that holds now, 0 to 1.
+const OVER_MACHINE_NEAR := 1.7
+const OVER_MACHINE_M := 3.2
+const OVER_MACHINE_LIFT := 0.2
+var _over_machine: float = 0.0
 const VIEW_WALL_NEAR := 1.3  # m: a shorter arm than this climbs over the machine
 
 

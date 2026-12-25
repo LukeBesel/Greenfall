@@ -95,6 +95,23 @@ func test_a_close_view_stays_behind_him() -> void:
 	assert_gt(eye.z, 1.2, "and not from inside the bay")
 
 
+## Right up against it there is no room behind him: the view goes up, but stays low and near. From the
+## full distance (9 m up) he was small and seen from straight above, for a third of a turn.
+func test_right_up_against_it_the_view_stays_low() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	_machine("bot_bay")
+	await wait_physics_frames(3)
+	var highest := 0.0
+	for z: float in [2.3, 2.4, 2.5, 2.6]:
+		for off: float in [-0.7, -0.35, 0.0, 0.35, 0.7]:
+			var eye := _look(cam, lumi, Vector2(0, z), PI + off)
+			highest = maxf(highest, eye.y - R)
+			assert_false(cam.hides_target(), "%.1f m off, turned %.2f: he is shown" % [z, off])
+	assert_between(highest, 2.0, 5.0, "it did climb, and not far")
+
+
 func test_a_machine_not_built_is_no_wall() -> void:
 	var lumi := Lumi.new()
 	add_child_autofree(lumi)
