@@ -103,6 +103,15 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-key-names`, e7f557d2f | four goal texts name the player's own key instead of E. Taken before it was marked READY: read and tested on Linux by this thread |
 | none | three workbench bugs the Dell's bugs-screens branch proved and left open: a double click bought two things, finished rows blamed the money, the map on the D-pad shut the workbench. Repaired in this version, the lead need not do them |
 | 426, `team/test-player-bridge`, a60e77313 | the test player no longer gets stuck beside the Wend Bridge (only tools/walk_opening.gd) |
+| 427 | Juno's lens glow keeps one mesh instead of making a new one in every frame |
+| 428 | the camera keeps Lumi in view in the Bot Bay and at Tern Rocks |
+| (here) | films at 100%: Rime's set is laid part by part (`unhurried`), and both films are drawn from start to end while they are prepared (`EVERY_S` in systems/finish_ahead.gd), because lamps that come on in the middle need shaders of their own |
+| Dell, `team/playtest-frame-costs` 96f55c94b | less work a frame for robots, Lumi's step, the scales and the ground |
+| Dell, `team/playtest-no-digging` 1ffecc1a1, `team/playtest-old-code` 680963f40 | leftovers of digging removed, old code in better places |
+| Dell, `team/playtest-tests-gaps` 6c8d88399, `-tests-visions` ffc573187, `-tests-late` 1d128181c, `-tests-tidewell` 8dc6b7608, `-tests-anvil` f5fb4693e | new tests. Changed here: test_scale_look (its own two events fell on one tick), test_tidewell_lost_pieces (hung in GUT), and test_gap_crew_damage is back in, because its fault is repaired |
+| (here) | an empty number in an older or damaged save no longer costs every robot and bale after it (`SaveNumbers.fill`) |
+| (here) | Verdance's Snow Globe has its own model again: Rime's find had the same kind, now `rime_globe` |
+| (here) | loose bales are offered to the haulers with half the work and no more all at once every 3 s (`SphereBales.adopt_loose`) |
 | NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |

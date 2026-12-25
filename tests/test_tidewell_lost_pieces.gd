@@ -275,14 +275,16 @@ func test_the_spyglass_put_down_or_torn_away_takes_no_bearing() -> void:
 	var world: World = _world()
 	for early: bool in [true, false]:
 		var glass: Node = _glass(world, null)
-		watch_signals(glass)
+		# Counted by hand: GUT hangs when it lets go of two watched objects that are already freed.
+		var heard: Dictionary = {"closed": 0, "taken": 0}
+		glass.closed.connect(func() -> void: heard["closed"] += 1)
+		glass.taken.connect(func(_deg: float) -> void: heard["taken"] += 1)
 		for k: int in (2 if early else 20):
 			glass._process(0.1)
 		glass._leave()
 		for k: int in 20:
 			glass._process(0.1)
-		assert_signal_emit_count(glass, "closed", 1)
-		assert_signal_not_emitted(glass, "taken")
+		assert_eq(heard, {"closed": 1, "taken": 0})
 		assert_true(world.hud.visible)
 		assert_true(world.patch.input.enabled)
 		await _frames(2)

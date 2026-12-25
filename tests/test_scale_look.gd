@@ -86,7 +86,7 @@ func test_every_bale_is_taken_in_the_same_tick() -> void:
 		if t % 50 == 20:  # one is pressed right on the plate, or somewhere else
 			bales.append(_bale(_somewhere(rng, 1.5 if t % 100 == 20 else 25.0)))
 			speed.append(Vector3.ZERO)
-		if t % 70 == 30:  # one is sold elsewhere
+		if t % 70 == 30 and t % 50 != 20:  # one is sold elsewhere; not as another appears (the third test)
 			var gone: int = rng.randi() % bales.size()
 			bales[gone].free()
 			bales.remove_at(gone)
