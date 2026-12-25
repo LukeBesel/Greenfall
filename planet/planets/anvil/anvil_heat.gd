@@ -12,18 +12,22 @@ extends RefCounted
 ## and smoke move in their shaders.
 
 const LIGHT_COL := Color(1.0, 0.47, 0.2)
-const LIGHT_E: float = 4.5
+const LIGHT_E: float = 5.0
 const LIGHT_M: float = 12.0
 const LIGHT_UP: float = 2.4
 const LIGHTS: Array[int] = [2, 3, 3, 3]          # by quality, Low first
-## The Light renderer lets eight lamps shine on one mesh, and the yard's ground is one mesh.
-const ON_GROUND: int = 8
+## The Light renderer lets eight lamps shine on one mesh, and the yard's ground is one mesh: six for the
+## site with its slag, two left for the player's machines and Lumi.
+const SITE_LAMPS: int = 6
 const EMBERS: Array[int] = [14, 26, 40, 52]
 const TUFTS: Array[int] = [120, 220, 320, 400]   # for 100 m of bank
 const CHIMNEY := Vector3(-6.0, 36.6, -18.0)      # the mouth of The Pour's furnace chimney (AnvilKit.furnace)
 const SMOKE_H: float = 150.0                     # it has thinned away at two fifths of this
 const CELL_M: float = 0.5
-const YARD_M: float = 13.5                      # the ground the player builds on stays free
+const YARD_M: float = 13.5                       # the ground the player builds on stays free
+## The Pour's paving at the tap and its furnace's foot (AnvilSites._lava_forge): nothing grows through them.
+const PAVED := Rect2(-18.0, -10.0, 24.0, 12.0)
+const PLINTH_M: float = 9.6
 
 
 ## One run or pool of slag, in the site's frame.
@@ -149,12 +153,15 @@ static func _lights(root: Node3D, slag: Array[Flow], heat: float, q: int) -> voi
 			for t: float in ([0.04, 0.55] if has_pool else [0.3, 0.7, 0.5]):
 				spots.append(f.at(t, -f.half.x))
 	for f: Flow in slag:
-		if f.pool:
-			spots.insert(mini(1, spots.size()), f.pts[0])
-	var lit: int = 0
-	for o: Node in root.find_children("*", "OmniLight3D", true, false):
-		lit += 1 if (o as OmniLight3D).visible else 0
-	for k: int in mini(mini(LIGHTS[q], spots.size()), ON_GROUND - lit):
+		if f.pool:  # nearer the bank on the yard's side: from its middle little would reach the ground
+			var in_: Vector3 = f.pts[0] + to_yard(root, f) * f.half.y * 0.5
+			if slag.size() == 1:
+				var side: Vector3 = to_yard(root, f).cross(Vector3.UP) * f.half.x * 0.5
+				spots.append(in_ + side)
+				spots.append(in_ - side)
+			else:
+				spots.insert(mini(1, spots.size()), in_)
+	for k: int in mini(mini(LIGHTS[q], spots.size()), SITE_LAMPS - on_ground(root)):
 		var o := OmniLight3D.new()
 		o.name = "SlagLight%d" % k
 		o.position = Vector3(spots[k].x, LIGHT_UP, spots[k].z)
@@ -163,6 +170,24 @@ static func _lights(root: Node3D, slag: Array[Flow], heat: float, q: int) -> voi
 		o.light_specular = 0.3
 		YardArt.night_light(o, e)
 		root.add_child(o)
+
+
+## Level, from a pool's middle towards the yard the player works in.
+static func to_yard(root: Node3D, f: Flow) -> Vector3:
+	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
+	if not yard.is_finite():
+		yard = Vector3.ZERO
+	return Vector3(yard.x - f.pts[0].x, 0.0, yard.z - f.pts[0].z).normalized()
+
+
+## How many lit lamps of the site reach down to its ground (those high on a tower do not).
+static func on_ground(root: Node3D) -> int:
+	var n: int = 0
+	for o: Node in root.find_children("*", "OmniLight3D", true, false):
+		var l: OmniLight3D = o
+		if l.visible and KitBatch._relative(l, root).origin.y - l.omni_range < 0.5:
+			n += 1
+	return n
 
 
 static func _embers(root: Node3D, slag: Array[Flow], heat: float, q: int) -> void:
@@ -256,6 +281,7 @@ static func growth(root: Node3D, slag: Array[Flow], heat: float, q: int, ground:
 	if not yard.is_finite():
 		yard = Vector3.ZERO
 	var clear: Rect2 = root.get_meta("keep_clear", Rect2())
+	var pour: bool = String(root.name).ends_with("lava_forge")
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(String(root.name)) + 57 + kind
 	for tries: int in want * 4:
@@ -266,12 +292,19 @@ static func growth(root: Node3D, slag: Array[Flow], heat: float, q: int, ground:
 		var y: float = ground.height(p.x, p.z)
 		if not is_finite(y) or on_slag(wet, p.x, p.z) or Vector2(p.x - yard.x, p.z - yard.z).length() < YARD_M or AnvilSites._in_clear(clear, p, 0.5):
 			continue
+		if pour and on_paving(p):
+			continue
 		var h: float = rng.randf_range(0.28, 0.7) * (0.7 if kind == 1 else 1.0)
 		var w: float = rng.randf_range(0.7, 1.15) * (0.6 if kind == 1 else 1.0)
 		xfs.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3(w, h, w)), Vector3(p.x, y - 0.035, p.z)))
 		var g: Color = Color(0.3, 0.5, 0.18).lerp(Color(0.52, 0.5, 0.21), rng.randf())  # young, some of it dry
 		cols.append(Color(g.r, g.g, g.b, rng.randf()))
 	return [xfs, cols]
+
+
+## At The Pour: on the paving by the tap, or in the furnace's foot.
+static func on_paving(p: Vector3) -> bool:
+	return PAVED.has_point(Vector2(p.x, p.z)) or Vector2(p.x - CHIMNEY.x, p.z - CHIMNEY.z).length() < PLINTH_M
 
 
 static func _banks(root: Node3D, slag: Array[Flow], heat: float, q: int, ground: AnvilSites.PlantingSurface) -> void:

@@ -53,28 +53,52 @@ func test_molten_slag_lights_its_banks_within_the_light_renderers_eight() -> voi
 			for stage: int in REST:
 				var root: Node3D = _site(which, stage)
 				var slag: Array[OmniLight3D] = _lamps(root, true)
-				var all: int = _lamps(root).size()
-				print("[anvil-heat] %-14s stage %d quality %d: %d slag lights, %d lamps in all" % [which, stage, q, slag.size(), all])
+				var all: int = AnvilHeat.on_ground(root)
+				print("[anvil-heat] %-14s stage %d quality %d: %d slag lights, %d lamps on the ground" % [which, stage, q, slag.size(), all])
 				assert_lte(slag.size(), 2 if q == Settings.Quality.LOW else 3, which)
 				if not slag.is_empty():
-					assert_lte(all, AnvilHeat.ON_GROUND, "%s stage %d: the ground takes no more lamps than that" % [which, stage])
+					assert_lte(all, AnvilHeat.SITE_LAMPS, "%s stage %d: two of the eight are left for machines and Lumi" % [which, stage])
 				if stage == 1:
 					assert_gt(slag.size(), 0, which + ": the ruin's slag lights the yard")
 				elif stage == 5:
 					assert_eq(slag.size(), 0, which + ": healed, it is cold")
+				var wet: Dictionary = AnvilHeat.cells(root)
 				for o: OmniLight3D in slag:
 					assert_false(o.shadow_enabled)
 					assert_true(o.distance_fade_enabled, "gone from afar")
 					assert_true(o.is_in_group(YardArt.NIGHT_GROUP), "dimmed by day with the yard's lamps")
-					if stage == 1:
-						# Three metres beside the light's foot, the ground facing up.
-						var d: float = Vector2(3.0, o.position.y).length()
-						assert_gt(_omni(d, o.omni_range, o.light_energy) * o.position.y / d, 0.4, which + ": the bank is lit")
-					var near: float = INF
-					for f: AnvilHeat.Flow in AnvilHeat.flows(root):
-						for p: Vector3 in f.pts:
-							near = minf(near, Vector2(p.x - o.position.x, p.z - o.position.z).length())
-					assert_lt(near, 2.0, which + ": the light hangs over the slag")
+					assert_true(AnvilHeat.on_slag(wet, o.position.x, o.position.z), which + ": the light hangs over the slag")
+
+
+## The light the slag's lamps give level ground at p.
+func _on_bank(slag: Array[OmniLight3D], p: Vector3) -> float:
+	var out: float = 0.0
+	for o: OmniLight3D in slag:
+		var d: float = o.position.distance_to(Vector3(p.x, 0.0, p.z))
+		out += _omni(d, o.omni_range, o.light_energy) * o.position.y / d
+	return out
+
+
+## A metre out of the slag, not in the middle of it: that is where somebody walks.
+func test_the_bank_itself_is_lit() -> void:
+	Settings.quality = Settings.Quality.LOW
+	for which: String in WITH_SLAG:
+		var root: Node3D = _site(which, 1)
+		var slag: Array[OmniLight3D] = _lamps(root, true)
+		var wet: Dictionary = AnvilHeat.cells(root)
+		for f: AnvilHeat.Flow in AnvilHeat.flows(root):
+			var best: float = 0.0
+			for k: int in 48:
+				for left: bool in [false, true]:
+					best = maxf(best, _on_bank(slag, f.at(k / 48.0, 1.0, left)))
+			assert_gt(best, 0.4, "%s, %s: a metre from its edge the best lit spot gets %.2f" % [which, f.mi.name, best])
+			if f.pool:
+				var p: Vector3 = f.pts[0]
+				while AnvilHeat.on_slag(wet, p.x, p.z):
+					p += AnvilHeat.to_yard(root, f) * 0.25
+				p += AnvilHeat.to_yard(root, f) * 0.6
+				var got: float = _on_bank(slag, p)
+				assert_gt(got, 0.4, "%s: the pool's bank towards the yard gets %.2f" % [which, got])
 
 
 func test_embers_and_smoke_go_with_the_heat_and_are_few_on_low() -> void:
@@ -148,6 +172,9 @@ func test_grass_comes_back_beside_the_cooled_slag_and_not_in_it() -> void:
 			var at: Vector3 = xf.origin
 			if AnvilHeat.on_slag(wet, at.x, at.z) or Vector2(at.x - yard.x, at.z - yard.z).length() < 13.0 or absf(ground.height(at.x, at.z) - at.y) > 0.05:
 				fail_test("%s: a tuft at %s stands in the slag, in the yard or off the ground" % [which, at])
+				break
+			if which == "lava_forge" and AnvilHeat.on_paving(at):
+				fail_test("a tuft at %s grows through the paving or the furnace's foot" % at)
 				break
 		assert_eq((AnvilHeat.growth(root, slag, 0.95, 3, ground, 0)[0] as Array).size(), 0, "none while it runs")
 		bare.free()

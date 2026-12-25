@@ -494,3 +494,19 @@ func test_pieces_recover_with_the_land_and_collide_only_near_lumi() -> void:
 	assert_eq(p.band, O.RESTORED, "cleaned land restores the piece")
 	assert_true(field._dirty, "its look is drawn again")
 	assert_eq(int(field.stats["rebuilds"]), rebuilds)
+	# Its lamp is lit now, and follows the sun as a base's lamps do: it burned as bright at noon.
+	for far: bool in [false, true]:
+		O.built(p.piece, p.seed_v, 1.0, far)
+	field._colliders(focus.global_position)
+	assert_gt(field._lamps.size(), 0, "a lamp near Lumi")
+	if field._lamps.is_empty():
+		return
+	var lamp: OmniLight3D = field._lamps[0]
+	var up: Vector3 = lamp.global_position.normalized() if lamp.global_position.length() > 500.0 else Vector3.UP
+	var was: Vector3 = YardArt._to_sun
+	YardArt.drive_night_lights(get_tree(), up)
+	var noon: float = lamp.light_energy
+	YardArt.drive_night_lights(get_tree(), -up)
+	assert_gt(lamp.light_energy, 1.0, "lit at night")
+	assert_lt(noon, lamp.light_energy * 0.2, "hardly by day")
+	YardArt._to_sun = was

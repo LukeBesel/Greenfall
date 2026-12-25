@@ -7,8 +7,8 @@ Requested by Lucas
 - The three bases with molten slag (The Pour, Slagback Quarry, Blackglass Cut) in ruins: no lamp is on there yet, and the slag glowed over dark ground because it threw no light at all. Low has no screen glow either, so nothing else helped.
 
 **What is new**
-- Lamps on restored land get reach and energy by how high they hang, at most those of a base's lamp post.
-- Molten slag lights its banks: two lights on Low, up to three above it, never more than eight lamps in one yard (the Light renderer draws no more on one mesh). They have no shadows, end at 48 m, are dimmed by day together with the yard's lamps, and fade as the slag cools.
+- Lamps on restored land get reach and energy by how high they hang, at most those of a base's lamp post. They follow the sun now: before, they burned as bright at noon.
+- Molten slag lights its banks: two lights a base, three on the higher settings at The Pour and Blackglass Cut. The Light renderer draws at most eight lamps on one mesh, so the site's own lamps and the slag's together stay at six; the player's machines and Lumi come on top. They have no shadows, end at 48 m, are dimmed by day together with the yard's lamps, and fade as the slag cools.
 - Embers rise from the slag (14 on Low), and The Pour, whose furnace is the last one still running, smokes from its chimney (not on Low). Both go with the heat.
 - Slag now looks as if it cools: it flows slower and stops, closes to grey basalt, and a net of fine cracks glows in fewer and fewer places. Before, it still slid along as a black crust when it was cold. The plates in the pools are round now; they were stretched four times.
 - Grass and small flowers come back along the banks of cooled slag. No meadow grows in the slag any more.
@@ -16,8 +16,9 @@ Requested by Lucas
 
 **What changed**
 - New: `planet/planets/anvil/anvil_heat.gd`, `tests/test_anvil_heat.gd`.
-- Looks: `anvil_lava.gdshader`, `anvil_land.gdshader`, `finish_ember.gdshader` (three new settings; the film at 100% uses their defaults and looks as before).
-- `anvil_outskirts.gd`: reach of the lamps, one more material. `anvil_landmarks.gd`: the ridge uses it.
+- Looks: `anvil_lava.gdshader`, `anvil_land.gdshader`, `finish_ember.gdshader` (three new settings; the film at 100% uses their defaults).
+- In the film at 100% the meadow leaves the pour free too, so its plants stand in other spots than before.
+- `anvil_outskirts.gd`: reach of the lamps, one more material. `anvil_outskirts_field.gd`: the lamps follow the sun. `anvil_landmarks.gd`: the ridge uses the new material.
 - `anvil_sites.gd`: a few lines that call the new file.
 - `data/planets/anvil/preload.json`: the ember shader moved from the film's list to the first load's.
 - No new shader files, no new words, no change to saves: everything follows from a base's stage and restoration.
