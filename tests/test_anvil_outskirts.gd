@@ -143,6 +143,24 @@ func test_build_makes_one_mesh_boxes_and_a_lamp_when_restored() -> void:
 	assert_eq(f.find_children("*", "OmniLight3D", true, false).size(), 0, "no lamp on the far copy")
 
 
+## A lamp that hangs high needs more reach and light than one over a door: seven metres at energy 1.1 for
+## all of them left the ground under a five metre road lamp dark (0.16 where a base's lamp gives 1.2).
+func test_every_lamp_lights_the_ground_under_it() -> void:
+	var n: int = 0
+	for p: String in O.PIECES:
+		for v: int in O.VARIANTS:
+			var l: Dictionary = O.lamp(p, v, 1.0)
+			if l.is_empty():
+				continue
+			n += 1
+			var h: float = (l["pos"] as Vector3).y
+			# A lamp without shadows, as Godot works it out (attenuation 1).
+			var got: float = pow(maxf(1.0 - pow(h / float(l["range"]), 4.0), 0.0), 2.0) / h * float(l["energy"])
+			assert_gt(got, 0.4, "%s v%d: the lamp hangs %.1f m up and gives the ground %.2f" % [p, v, h, got])
+			assert_lte(float(l["range"]), 13.0, p + ": no further than a base's lamp post")
+	assert_gt(n, 10, "lamps were looked at")
+
+
 func test_add_gives_a_bare_mesh_a_batcher_can_merge() -> void:
 	var holder := Node3D.new()
 	add_child_autofree(holder)
@@ -476,3 +494,19 @@ func test_pieces_recover_with_the_land_and_collide_only_near_lumi() -> void:
 	assert_eq(p.band, O.RESTORED, "cleaned land restores the piece")
 	assert_true(field._dirty, "its look is drawn again")
 	assert_eq(int(field.stats["rebuilds"]), rebuilds)
+	# Its lamp is lit now, and follows the sun as a base's lamps do: it burned as bright at noon.
+	for far: bool in [false, true]:
+		O.built(p.piece, p.seed_v, 1.0, far)
+	field._colliders(focus.global_position)
+	assert_gt(field._lamps.size(), 0, "a lamp near Lumi")
+	if field._lamps.is_empty():
+		return
+	var lamp: OmniLight3D = field._lamps[0]
+	var up: Vector3 = lamp.global_position.normalized() if lamp.global_position.length() > 500.0 else Vector3.UP
+	var was: Vector3 = YardArt._to_sun
+	YardArt.drive_night_lights(get_tree(), up)
+	var noon: float = lamp.light_energy
+	YardArt.drive_night_lights(get_tree(), -up)
+	assert_gt(lamp.light_energy, 1.0, "lit at night")
+	assert_lt(noon, lamp.light_energy * 0.2, "hardly by day")
+	YardArt._to_sun = was

@@ -254,7 +254,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
+	if MenuNav.opener(event, "open_juno") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_screen()
 		get_viewport().set_input_as_handled()
 

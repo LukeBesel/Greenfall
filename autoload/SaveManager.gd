@@ -399,8 +399,11 @@ func tell_later(text: String) -> void:
 func title_damage() -> String:
 	var lines: Array[String] = []
 	var src := History.source(slot_path())
-	for t: String in [damage_notice, damage_text(slot_path(), true),
-			tr("Couldn’t read this save. Your files are unchanged.") if src["from"] == "none" and src["damaged"] else ""]:
+	var none: String = ""
+	if src["from"] == "none" and src["damaged"]:
+		none = tr("The first save of this game was cut short. The game will start from the beginning.") if CradleMode.is_cut_landing(0) \
+				else tr("Couldn’t read this save. Your files are unchanged.")
+	for t: String in [damage_notice, damage_text(slot_path(), true), none]:
 		if t != "":
 			lines.append(t)
 	return "\n".join(lines)
@@ -501,6 +504,8 @@ func _process(delta: float) -> void:
 	_watch.tick(delta)
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
+	if _late_save:
+		_save_late()
 	_timer += delta
 	if _timer >= AUTOSAVE_INTERVAL and _write_task < 0:  # a slow disk: never stand and wait for the save before
 		_timer = 0.0
@@ -886,6 +891,8 @@ func _notification(what: int) -> void:
 			save_game()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_save_unfocused()
+		NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_IN:
+			_late_save = false  # he plays on, and the autosave goes on
 
 
 ## Every alt-tab sends both focus notices, and each wrote the whole save on the main thread: on a
@@ -898,11 +905,26 @@ var _gathered_ms: int = -FOCUS_GAP_MS  # when the state of the last save was tak
 var _gathered_path: String = ""
 
 
+## Windows never tells the game that it shuts down (Godot passes no WM_QUERYENDSESSION on), and ends it.
+## The loss of the focus, as the Start menu opens, is all that comes before. So what was played since a
+## save that is too young, or still being written, is saved a moment later while the focus stays away.
+const LATE_SAVE_MS: int = 2000
+var _late_save: bool = false
+
+
 func _save_unfocused() -> void:
-	if _write_task >= 0:
+	var age: int = Time.get_ticks_msec() - _gathered_ms
+	if _write_task >= 0 or (not write_failed and _gathered_path == slot_path() and age < FOCUS_GAP_MS):
+		_late_save = _late_save or age > 500  # the second notice of one alt-tab has nothing new
 		return
-	if not write_failed and _gathered_path == slot_path() and Time.get_ticks_msec() - _gathered_ms < FOCUS_GAP_MS:
+	_late_save = false
+	save_game(true, true)
+
+
+func _save_late() -> void:
+	if _write_task >= 0 or Time.get_ticks_msec() - _gathered_ms < LATE_SAVE_MS:
 		return
+	_late_save = false
 	save_game(true, true)
 
 
@@ -1050,36 +1072,32 @@ func load_game() -> bool:
 		saw(path, tmp_md5 if renamed else old_md5)
 		saw(path + ".tmp", "" if renamed else tmp_md5)
 	var from := ""
-	for ext: String in ["", ".tmp", BACKUP_EXT] if d.is_empty() else []:
-		if FileAccess.file_exists(path + ext):
-			var md5 := tmp_md5 if ext == ".tmp" else md5_of(path + ext)
-			d = read_dict(path + ext)
-			if not d.is_empty() and well_formed(d) and not History.stray(path, d):
-				if ext != "":  # back under the save's own name: has_save() and the title look for that
-					DirAccess.rename_absolute(path + ext, path)
-				saw(path, md5)
-				from = ext
-				break
-			d = {}
-			damaged = true
-			if loose.is_empty():
+	if d.is_empty():
+		# [ss-damage] The file, or the newest whole copy of it: its .tmp, its backup or a dated one.
+		var best := History.choose(path, func(it: Dictionary) -> bool: return well_formed(it) and not History.stray(path, it))
+		d = best["data"]
+		from = best["from"]
+		damaged = not (best["damaged"] as Array).is_empty()
+		for ext: String in best["damaged"]:
+			if loose.is_empty() and d.is_empty():
 				loose = _loose(path + ext)
 			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
 			# backup that may be partly recoverable. A half-written .tmp is left where it is.
 			if ext != ".tmp":
 				var kept := set_aside(path + ext, path)  # [O126] never over an older .broken
 				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
-	if d.is_empty():
-		# [ss-damage] Neither the save nor its backup reads: the newest dated copy, back in place as the save.
-		var old := History.newest(path)
-		if not old.is_empty():
-			d = old["data"]
-			from = "history"
-			if History.put(old["file"], path):
+		if from == "":
+			saw(path, old_md5)
+		elif from == "history":  # back in place as the save
+			if History.put(best["file"], path):
 				saw(path, md5_of(path))
 			else:
 				write_dict(path, d)
-			push_warning("[save] %s: loaded the dated copy %s" % [path.get_file(), str(old["file"]).get_file()])
+			push_warning("[save] %s: loaded the dated copy %s" % [path.get_file(), str(best["file"]).get_file()])
+		elif from != "none":  # back under the save's own name: has_save() and the title look for that
+			var md5 := tmp_md5 if from == ".tmp" else md5_of(path + from)
+			DirAccess.rename_absolute(path + from, path)
+			saw(path, md5)
 		elif not loose.is_empty():
 			d = loose
 			from = "loose"
@@ -1316,7 +1334,8 @@ static func json_bytes(d: Variant, depth: int = 2) -> PackedByteArray:
 
 
 ## A save file's dictionary, or the newest readable copy next to it when the file itself cannot be
-## read: the .tmp of a save cut off between its two renames, then the save before it (.bak).
+## read (History.choose): the .tmp of a save cut off between its two renames, the save before it (.bak)
+## or a dated copy.
 ## {} when there is no save at `path` at all (a .bak alone is an erased game's leftover, not a save).
 static func read_save(path: String) -> Dictionary:
 	return _read_copy(path, false)
@@ -1374,21 +1393,11 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 			mend(newer)
 		History.note(path, ".tmp", false, newer)
 		return newer
-	var damaged := false
-	for ext: String in ["", ".tmp", BACKUP_EXT]:
-		if not FileAccess.file_exists(path + ext):
-			continue
-		var d := read_dict(path + ext)
-		if d.is_empty() or (world and (not well_formed(d) or History.stray(path, d))):
-			damaged = true
-			continue
-		if world:
-			mend(d)
-		History.note(path, ext, damaged, d)
-		return d
-	# [ss-damage] As load_game: the newest dated copy, then a file whose checksum alone is wrong.
-	var from := "history"
-	var last: Dictionary = History.newest(path).get("data", {})
+	# [ss-damage] As load_game: the newest whole copy, then a file whose checksum alone is wrong.
+	var best := History.choose(path, func(d: Dictionary) -> bool: return not world or (well_formed(d) and not History.stray(path, d)))
+	var damaged: bool = not (best["damaged"] as Array).is_empty()
+	var from: String = best["from"]
+	var last: Dictionary = best["data"]
 	if last.is_empty():
 		from = "loose"
 		for ext: String in ["", ".tmp", BACKUP_EXT]:

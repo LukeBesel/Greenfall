@@ -67,7 +67,7 @@ static func enamel() -> ShaderMaterial:
 		return _enamel
 	# The thin rails carry edge wear along their full length. Leave some
 	# enamel on the brasswork so it reads in the shade of the hood.
-	_enamel = KitMat.paint_vc().duplicate() as ShaderMaterial
+	_enamel = KitMat.opens(KitMat.paint_vc()).duplicate() as ShaderMaterial
 	_enamel.set_shader_parameter("edge_wear", 0.31)
 	_enamel.set_shader_parameter("paint_metallic", 0.22)
 	_enamel.set_shader_parameter("paint_roughness", 0.36)

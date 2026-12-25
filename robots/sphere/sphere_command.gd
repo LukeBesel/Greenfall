@@ -16,8 +16,8 @@ signal cell_picked(cell: int)
 ## [v6crew] Jobs a zone can be painted for (Haul Bugs follow the bales, so they have none).
 const ROLES: Array[String] = ["clean", "plant", "water", "skim"]
 
-const SignalNetwork := preload("res://systems/fable/f056/signal_network.gd")
-const SignalMask := preload("res://systems/fable/f051/signal_mask.gd")
+const SignalNetwork := preload("res://robots/sphere/signal_network.gd")
+const SignalMask := preload("res://robots/sphere/signal_mask.gd")
 var coverage: SignalMask
 var signal_edges := PackedVector3Array()
 var _network: SignalNetwork
@@ -854,7 +854,8 @@ func _send_closest(job: String, hub: int, workers: Array[Dictionary], area: Dict
 	var distance := SphereCrew.NO_ZONE_ROUTE_M
 	var survey := crew._survey_for(hub) if job == "clean" else {}
 	for u: Dictionary in workers:
-		if is_same(u, crew.rescue) or u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
+		# A robot that waits for Lumi takes no order. As the nearest one it stopped the search for the others.
+		if crew.waits(u) or u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
 			continue
 		if keep_assigned and area.has(int(u.job)):
 			continue

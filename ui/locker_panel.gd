@@ -46,9 +46,9 @@ static func remove_editor(id: String) -> void:
 	_editors.erase(id)
 
 
-## The local cabinet must stand before the player can use the Locker.
+## One cabinet must have been built, at home or at a far base (planet/sites/far_yard.gd), before the player can use the Locker.
 static func is_open_for(_w: Node) -> bool:
-	return DevHooks.has("locker") or YardBuilds.built("locker")  # [ui6] the cabinet stands
+	return LockerCabinet.owned()
 
 
 ## [ui6] The Locker over the game (from the cabinet's E prompt): [ui7] floating holo modules, Close / Esc / B.
@@ -355,7 +355,9 @@ func _tab_of(id: String) -> Button:
 ## LB / RB (and their keys): the next open tab, with the focus on it: the old page's controls are gone.
 func next_tab(step: int) -> void:
 	step_tab(step)
-	_tab_of(_who).grab_focus()
+	var b := _tab_of(_who)
+	if b != null:  # the locked page has no tabs, but the keys still get here
+		b.grab_focus()
 
 
 func _available(id: String) -> bool:

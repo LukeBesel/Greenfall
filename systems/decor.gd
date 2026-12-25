@@ -394,6 +394,9 @@ func _near_anchor(p: Vector3) -> bool:
 		var e: Variant = fy.spot_point(hub_index, id)
 		if e is Vector3 and _flat_m(to_local(e), p) < E_POINT_M:
 			return true
+	var park: Variant = fy.sled_park(hub_index)  # its Sled Post built or not, as at the home base
+	if park is Transform3D and _in_spot(park, SLED_PARK_SIZE, p):
+		return true
 	var dep: Depot = fy.depot_spot(hub_index)
 	if dep and dep.is_inside_tree():
 		if _flat_m(to_local(dep.global_position), p) < ANCHOR_M or _flat_m(to_local(dep.bin_world()), p) < ANCHOR_M:

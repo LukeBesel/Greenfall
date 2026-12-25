@@ -69,6 +69,11 @@ func _setup() -> void:
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
+	Races.attach(so)  # races for fun, on foot, by sled and by boat (planet/races/)
+	if DevHooks.has("race"):  # dev: drives one race (tools/race_play.gd)
+		so.w.add_child((load("res://tools/race_play.gd") as GDScript).new())
+	if DevHooks.has("race-bake"):  # dev: lays the races' courses out (tools/race_bake.gd)
+		so.w.add_child((load("res://tools/race_bake.gd") as GDScript).new())
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		DevHooks.tool("base_tour").run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)
@@ -1136,7 +1141,7 @@ func unstrand() -> bool:
 	if n <= 0:
 		return false
 	if sled != null and HoverSled.owned_tier() > 0:
-		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
+		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * patch.sphere_motor.ride_height)  # he is on foot here
 		print("[unstrand] Lumi on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
 	else:
 		var p: SitePrefab = sm.prefab(0)

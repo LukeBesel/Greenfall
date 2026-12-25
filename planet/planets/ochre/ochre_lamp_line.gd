@@ -13,6 +13,7 @@ extends Node3D
 ## Saved: GameState.flags[LIT] = {road key: "0110..."}, one digit a lamp.
 ## Dev: --ochre-lamps=all|<n roads> lights that many roads at the start.
 
+const DRAWINGS: String = "drawings"  # a step to the late works' boards on the depot's pad
 const LIT: String = "ochre_lamps"
 const DONE: String = "ochre_line_lit"      # the switch was thrown
 const TOTAL: String = "ochre_lamps_lit"    # stat: lamps awake on the planet
@@ -404,7 +405,7 @@ func trail_site(def: Dictionary) -> int:
 	var sites: OrbitSites = OrbitSites.of(get_parent())
 	if sites == null or not sites.rocket_unlocked() or _to_base(pos, site) < 320.0:
 		return -1
-	var k: int = next_lamp(def) if str(def.get("trail")) != "switch" else -1
+	var k: int = next_lamp(def) if str(def.get("trail")) not in ["switch", DRAWINGS] else -1
 	if k >= 0 and _xf[k].origin.distance_to(pos) < 700.0:
 		return -1
 	return _start_base(def, site)
@@ -441,13 +442,16 @@ func trail_target(def: Dictionary) -> Variant:
 		return _haul.trail_target(def)
 	if str(def.get("trail")) == "switch":
 		return _switch.spot()
+	if str(def.get("trail")) == DRAWINGS:
+		var late: LateWorks = LateWorks.of(get_parent())
+		return late.first_board() if late != null else null
 	var k: int = next_lamp(def)
 	return _xf[k].origin if k >= 0 else null
 
 
 ## The hex to clean when the next lamp is under the trash and Lumi stands by it (-1: none).
 func trail_hex(def: Dictionary) -> int:
-	if str(def.get("trail")) in ["haul", "moment"]:
+	if str(def.get("trail")) in ["haul", "moment", DRAWINGS]:
 		return -1
 	var k: int = next_lamp(def)
 	return _hex[k] if k >= 0 and buried(k) and _xf[k].origin.distance_to(land.focus.global_position) < 20.0 else -1

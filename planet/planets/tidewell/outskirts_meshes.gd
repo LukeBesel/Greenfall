@@ -10,6 +10,7 @@ const Plan := preload("res://planet/planets/tidewell/outskirts_plan.gd")
 
 const Coast := preload("res://planet/planets/tidewell/outskirts_coast.gd")
 const Rocks := preload("res://planet/planets/tidewell/outskirts_rocks.gd")
+const KIT_CODE: ShaderInclude = preload("res://art/kit/kit_surface.gdshaderinc")
 
 const TIMBER := Coast.WOOD
 const TIMBER_D := Coast.WOOD_D
@@ -187,7 +188,7 @@ const SKIN: String = """	if (skin_on) {
 
 static func kit_shader() -> Shader:
 	if _kit_shader == null:
-		var code: String = KitMat.SHADER.code.replace("\r\n", "\n")
+		var code: String = ("shader_type spatial;\n" + KIT_CODE.code).replace("\r\n", "\n")
 		code = code.replace("void vertex() {", RIDE_VARS + "void vertex() {\n\tto_world = mat3(MODEL_MATRIX);")
 		code = code.replace("\tvgrain = UV;\n}", "\tvgrain = UV;" + RIDE)
 		code = code.replace("void fragment() {\n", "void fragment() {\n" + SKIN)

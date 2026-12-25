@@ -126,3 +126,18 @@ func test_every_film_at_the_end_has_its_shaders_made_before_it() -> void:
 				n += 1
 				assert_true(ready.has(where[id][0] + f), "%s: %s" % [id, f])
 		assert_gt(n, 2, id)
+
+
+## The first sea turtle stopped a boat race for 5.7 s (third MacBook, 25 Dec 2026).
+func test_what_a_planet_shows_later_is_made_in_play() -> void:
+	for id: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var own: Dictionary = PlanetFiles.read(id, "preload.json")
+		var later: Array = own.get("later_shaders", [])
+		for f: String in later:
+			assert_true(ResourceLoader.exists(f), f)
+			assert_does_not_have(own.get("shaders", []) as Array, f, "not behind the loading screen as well")
+		for key: String in own.get("later_layouts", {}):
+			assert_has(later, key)
+			for text: String in own["later_layouts"][key]:
+				assert_eq("%x" % (ShaderPreheat.box_of(text.hex_to_int()).surface_get_format(0) & 0x7ffffffff), text, key)
+	assert_has(PlanetFiles.read("tidewell", "preload.json")["later_shaders"] as Array, "res://art/shaders/fauna_sea.gdshader")

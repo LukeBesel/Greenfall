@@ -55,7 +55,7 @@ func _refresh_stat(stat: String) -> void:
 		if u.has("spd0"):
 			u["spd0"] = speed  # finish the current slow sweep before speeding up
 		elif u["bot"] != null:
-			(u["bot"] as SphereBot).speed = speed
+			crew._yard_drive.cruise(u, u["bot"], speed)
 
 
 const ASSEMBLY_SECONDS := 60.0
@@ -443,6 +443,7 @@ func upgrade_tier(type_id: String) -> bool:
 			var b: SphereBot = u["bot"]
 			if b != null:
 				SphereRobotKinds.apply(b, type_id, t)
+				crew._yard_drive.cruise(u, b, b.speed)
 				var rv: RobotVisual = b.visual as RobotVisual
 				if rv:
 					rv.build(type_id, str(Economy.robot_tiers[clampi(t, 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")))

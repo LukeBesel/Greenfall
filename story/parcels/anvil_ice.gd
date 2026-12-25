@@ -35,7 +35,6 @@ const TRAIL_STEP: float = 0.22
 const FILL_S: float = 5.0
 const RUN_SPEED: float = 0.62
 const BLOOM_S: float = 3.4
-const DARK_S: float = 2.15                          # finish() has faded out by then
 const MELT_S: float = 21600.0
 const MELT_TO: float = 0.66
 
@@ -603,7 +602,7 @@ func _pour(delta: float) -> void:
 		_own()["pots"] = n + 1
 		parcels.keep()
 		_water_pot(n)
-	elif n >= Props.POTS and _run >= Props.stream_long():
+	elif n >= Props.POTS and _run >= Props.stream_long() and is_free():  # the water comes down also while he takes the rocket: then this is for his next visit
 		_close_up()
 
 
@@ -621,12 +620,14 @@ func _close_up() -> void:
 	if _spring == null:
 		return
 	_hide_new = true
-	get_tree().create_timer(DARK_S).timeout.connect(func() -> void:
-		_hide_new = false
-		if _spring != null:
-			_set_new_pot())
 	var x: Transform3D = _spring.global_transform
 	await finish(x * Vector3(4.6, 2.5, 8.0), x * Vector3(12.6, 1.9, 7.2), x * Vector3(10.6, 0.7, 1.5))
-	if _trail != null:
+	if is_instance_valid(_trail):
 		_wet.clear()
 		_trail.mesh = null
+
+
+func in_the_dark() -> void:
+	_hide_new = false
+	if _spring != null:
+		_set_new_pot()

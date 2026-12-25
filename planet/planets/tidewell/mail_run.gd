@@ -354,6 +354,8 @@ func _moor_at(stop: int) -> void:
 
 
 func _boat_prompt() -> String:
+	if boat.aboard and Races.running(_world):
+		return ""  # the start line is no place to step off
 	if boat.aboard:
 		return tr("%s   step off") % "E" if boat.lumi.sphere_motor.hv.length() < 3.0 else ""
 	return tr("%s   get the mail boat going") % "E" if not boat.running else tr("%s   take the wheel") % "E"
@@ -369,6 +371,9 @@ func _use_boat() -> void:
 		boat.running = true
 		GameState.stats[BOAT_STEP] = 1
 		Audio.play("tw_mail_engine_start")
+	var sites: OrbitSites = OrbitSites.of(_world)
+	if sites != null and sites.sled != null and sites.sled.mounted:
+		sites.sled.dismount()  # ridden up to the pier: one ride at a time
 	boat.board()
 	_keep()
 
@@ -685,6 +690,12 @@ func trail_hex(def: Dictionary) -> int:
 
 func trail_press(_def: Dictionary) -> bool:
 	return ready_
+
+
+## The test player's hand on something a chapter gives the player to work: true while it has it.
+func trail_play(def: Dictionary, _delta: float) -> bool:
+	var part: Node = _part(def)
+	return part != null and part.has_method("trail_play") and bool(part.call("trail_play"))
 
 
 ## Aboard, the way to the marker follows the lane: the point to steer for now.

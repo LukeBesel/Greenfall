@@ -81,6 +81,8 @@ static func options(sites: Node, from_i: int, to_i: int, automatic: bool = false
 	for u: Dictionary in crew.units:
 		if u.hub != src or u.mode != "idle" or u.job >= 0 or u.bale >= 0 or u.hopper > 0.0 or not u.carry.is_empty():
 			continue
+		if crew.waits(u):
+			continue  # Lumi is on his way to help it: it stays where the marker shows it.
 		if automatic and crew.is_called(u):
 			continue  # A painted zone keeps the workers Lumi called to it.
 		var role := str(u.role)
@@ -108,6 +110,18 @@ static func options(sites: Node, from_i: int, to_i: int, automatic: bool = false
 ## Compare the remaining work per worker after the move. Only the winning
 ## worker moves, so the next dispatch sees the new crew and any new claims.
 static func redeploy(sites: Node) -> Dictionary:
+	var ride := next_ride(sites)
+	if ride.is_empty():
+		return {}
+	var worker: Dictionary = ride.unit
+	var sm := sites.get("sm") as SiteManager
+	_fleet(sites).crew.transfer(worker, int(sm.sites[int(ride.to)].cell))
+	return {"from": ride.from, "site": ride.to, "type": worker.type, "name": worker.name,
+		"slot": worker.slot, "hub": worker.hub}
+
+
+## Who would ride next, and where to: {unit, from, to}, or {} when nobody is spare. Moves nobody.
+static func next_ride(sites: Node) -> Dictionary:
 	var sm := sites.get("sm") as SiteManager if sites else null
 	# [planet-features] "crew_shuttle": on every planet unless its data switches it off.
 	if not sm or not BotFabricator.feature(sm.planet_id, "crew_shuttle"):
@@ -156,18 +170,17 @@ static func redeploy(sites: Node) -> Dictionary:
 					destination = to_i
 	if worker.is_empty():
 		return {}
-	crew.transfer(worker, int(sm.sites[destination].cell))
-	return {"from": origin, "site": destination, "type": worker.type, "name": worker.name,
-		"slot": worker.slot, "hub": worker.hub}
+	return {"unit": worker, "from": origin, "to": destination}
 
 
 ## [last-tenth] Near the end of a planet (data/robots.json "move_on") nobody has to sort out crews by
 ## hand. Once the ground a base's crew can reach is clean, its cleaners ride to the base with the most ground left per
 ## cleaner, however far, and its haulers follow the bales. They stop sweeping streets outside the
-## survey for it. Water robots, planters, waterers and finders stay, and so do robots Lumi can see,
+## survey for it. Water robots, planters and waterers stay, and so do robots Lumi can see,
 ## robots called to painted ground and anything that carries a load. The rocket carries them, so
 ## islands are no obstacle. The crew limit only holds back buying: nobody new is hired here.
-## Returns the moves made: [{from, to, unit}].
+## The Parts Finder does not wait for the end of the planet (_finder_moves_on).
+## Returns the moves of cleaners and haulers: [{from, to, unit}].
 static func move_on(sites: Node) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	var sm := sites.get("sm") as SiteManager if sites else null
@@ -177,6 +190,7 @@ static func move_on(sites: Node) -> Array[Dictionary]:
 	var fleet := _fleet(sites)
 	if not fleet or fleet.crew.planet_id != sm.planet_id:
 		return out
+	_finder_moves_on(sites, sm, fleet.crew)
 	var share := sm.planet_fraction()
 	if share < float(rule.get("from_share", 0.9)) or share >= 1.0:
 		return out
@@ -225,8 +239,47 @@ static func move_on(sites: Node) -> Array[Dictionary]:
 	return out
 
 
+## A planet has one Parts Finder for all its bases, and a second one is not sold. After the last hex its
+## own base can reach it stood there for good, so it rides to the open base with the most trash that
+## nobody has searched yet. It never leaves in front of Lumi. Said once per planet, as for the crews.
+static func _finder_moves_on(sites: Node, sm: SiteManager, crew: SphereCrew) -> void:
+	for u: Dictionary in crew.units:
+		if u.role != "find" or u.bot != null or u.mode != "idle" or crew.waits(u) or _searchable(crew, int(u.hub)):
+			continue
+		var left: Array[Vector2i] = []  # x hexes to search, y the site
+		var from := -1
+		for i: int in mini(sm.sites.size(), sm.regions.size()):
+			if int(sm.sites[i].cell) == int(u.hub):
+				from = i
+			elif _open(sm, i):
+				var n := 0
+				for c: int in sm.regions[i]:
+					n += int(crew.wants("find", c))
+				if n > 0:
+					left.append(Vector2i(n, i))
+		left.sort()
+		left.reverse()
+		for goal: Vector2i in left:
+			var hub := int(sm.sites[goal.y].cell)
+			if not _searchable(crew, hub):
+				continue
+			crew.transfer(u, hub)
+			var said: Dictionary = GameState.flags.get("finder_moves_on", {})
+			if from >= 0 and not said.has(sm.planet_id):
+				said[sm.planet_id] = true
+				GameState.flags["finder_moves_on"] = said
+				EventBus.toast.emit(TranslationServer.translate("The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.")
+					% [sites.call("site_name", from), sites.call("site_name", goal.y)], "crew_parts")
+			break
+
+
+## Whether a finder of this base still has a hex to search: the same look it takes itself.
+static func _searchable(crew: SphereCrew, hub: int) -> bool:
+	return crew._free_target(hub, hub, crew.region_m(), "find") >= 0
+
+
 static func _can_leave(sm: SiteManager, crew: SphereCrew, u: Dictionary, all_regions: bool) -> bool:
-	if u.bot != null or u.mode == "passenger" or not u.carry.is_empty() or crew.is_called(u):
+	if u.bot != null or u.mode == "passenger" or not u.carry.is_empty() or crew.is_called(u) or crew.waits(u):
 		return false
 	match str(u.role):
 		"clean":  # a neighbour's ground still counts: that job is finished first

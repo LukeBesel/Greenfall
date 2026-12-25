@@ -334,7 +334,10 @@ func test_visible_pickups_start_at_the_real_cube_even_after_the_display_is_full(
 		assert_eq(holder.get_child_count(), mini(id, SphereBales.CARGO_SHOWN) * 2)
 		for slot: int in range(0, holder.get_child_count(), 2):
 			pairs[holder.get_child(slot).get_instance_id()] = true
-		assert_true(bale.global_transform.is_equal_approx(cube._visual.global_transform))
+		# 115 m from the middle of the planet a position is only exact to about 0.02 mm, and
+		# is_equal_approx allows 0.01 mm where a coordinate is 0. So: the same place to 0.1 mm.
+		assert_lt(bale.global_position.distance_to(cube._visual.global_position), 0.0001)
+		assert_true(bale.global_basis.is_equal_approx(cube._visual.global_basis))
 		assert_eq(bale.material_override, cube._mat)
 		if id == 1:
 			first = bale

@@ -287,7 +287,10 @@ static func _depot_before_walk() -> void:
 	var price: Dictionary = hub.level_def(3).get("cost", {})
 	if hub.level != 2 or not GameState.can_afford_all(price):
 		return
-	if not GameState.can_afford_all(GlimDirector.GuideVoice._depot_budget(hub)):
+	# The card asks as soon as the Depot itself is covered, and its beam then stands at the workbench: a
+	# script that walked on after that beam circled the yard for 25 minutes.
+	var asked: bool = (WalkOpening._w.get("objectives") as Objectives).current().has("_depot_row")
+	if not asked and not GameState.can_afford_all(GlimDirector.GuideVoice._depot_budget(hub)):
 		print("%s the Depot waits: Garden Row comes first" % TAG)
 		return
 	if Bellford.on_east(WalkOpening._p.global_position):
@@ -777,7 +780,7 @@ static func _ending() -> void:
 		await _after_film()
 		return
 	await WalkOpening._wait(func() -> bool: return Homeward.beat_done(StoryArc.exit_beat(0)), 180.0)
-	WalkOpening._check(Homeward.beat_done(StoryArc.exit_beat(0)), "WREN says her exit lines")
+	WalkOpening._check(Homeward.beat_done(StoryArc.exit_beat(0)), "WREN says his exit lines")
 	SaveManager.save_game()
 	SaveManager.finish_write()
 	await WalkOpening._wait(func() -> bool: return bool(GameState.flags.get(EndingWatch.CALLED, false)) or VerdanceEnding.playing, 180.0)

@@ -78,6 +78,7 @@ var _hatch: Node3D
 var _mark: MeshInstance3D
 var _silt: CPUParticles3D
 var _schools: Array[MultiMeshInstance3D] = []
+var _water: AudioStreamPlayer  # the sea all round, while he looks down
 
 
 func _init() -> void:
@@ -359,10 +360,27 @@ func _ahead() -> Vector2:
 	return Vector2(-cos(a), -sin(a))
 
 
+## The dive stops the game, and Audio.loop() starts nothing while it stands still: the sea has a player of its own.
+## It begins once the pause has come through, or it would be held with the world's sounds.
+func _hear_water(on: bool) -> void:
+	if on and _water == null and Audio.is_world_paused():
+		var takes: Array = Audio.streams_of(Sounds.PRE + "under")
+		if takes.is_empty():
+			return
+		_water = AudioStreamPlayer.new()
+		_water.stream = takes[0]
+		_water.bus = SoundCfg.bus_of(Sounds.PRE + "under")
+		add_child(_water)
+		_water.play()
+	elif not on and _water != null:
+		_water.queue_free()
+		_water = null
+
+
 func _process(delta: float) -> void:
 	if not is_open:
 		return
-	Sounds.loop("under", 0.0 if _state == LEAVE else 1.0)
+	_hear_water(_state != LEAVE)
 	var dt: float = minf(delta, 0.1)
 	_t += dt
 	_layout()
@@ -729,11 +747,11 @@ func _release() -> void:
 	_schools.clear()
 	HoloFrame.show_hud(_hidden_hud)
 	Input.mouse_mode = _mouse_was
+	_hear_water(false)
 	get_tree().paused = false
 
 
 func _exit_tree() -> void:
-	Sounds.loop("under", 0.0)
 	if is_open:
 		_release()
 

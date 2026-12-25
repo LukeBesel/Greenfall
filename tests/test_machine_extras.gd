@@ -36,7 +36,9 @@ func test_each_bought_scrubber_stands_in_the_yard_and_is_solid() -> void:
 	for u: Node3D in y._scrubbers:
 		assert_not_null(u.get_node_or_null("Scrubber"), "the modelled unit")
 		assert_not_null(u.get_node_or_null("FanPivot/Fan"), "with its rotor")
-		assert_eq(u.find_children("*", "CollisionShape3D", true, false).size(), 1, "Lumi and the robots go round it")
+		var solid: Array[Node] = u.find_children("*", "CollisionShape3D", true, false).filter(func(n: Node) -> bool: return n.get_parent() is CollisionObject3D)
+		assert_eq(solid.size(), 1, "Lumi and the robots go round it")
+		assert_not_null(u.get_node_or_null("ViewWall"), "and the camera (YardArt.view_wall, without a body)")
 	assert_eq(y._scrub_fans.size(), 6)
 	assert_true(y.solid_signature().count(":") >= 6, "the robots hear of them")
 

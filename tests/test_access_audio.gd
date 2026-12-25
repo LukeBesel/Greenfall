@@ -114,6 +114,24 @@ func test_cd_songs_follow_their_slider_and_still_give_way() -> void:
 	assert_false(_muted("Jukebox"), "but never itself")
 
 
+## The first page has one slider for music. At 0% the song on the title played on: songs have a level of their own.
+func test_music_on_the_first_page_moves_the_songs_too() -> void:
+	var panel := SettingsPanel.new()
+	add_child_autofree(panel)
+	panel.open_panel()
+	var music: HSlider = panel._pages[0].find_children("*", "HSlider", true, false)[1]
+	assert_almost_eq(music.value, Settings.music_volume, 0.03, "the second row is Music")
+	music.value = 0.0
+	assert_true(_muted("Music"))
+	assert_true(_muted("Songs"), "the song on the title is music")
+	music.value = 0.5
+	assert_almost_eq(_db("Songs"), linear_to_db(0.5), 0.01)
+	music.value = 0.0
+	Settings.reset_tab("Basics")
+	assert_false(_muted("Music"))
+	assert_false(_muted("Songs"), "Reset brings both back")
+
+
 func test_a_scratched_cd_asks_the_songs_slider() -> void:
 	var on: bool = Audio.music_enabled
 	Audio.music_enabled = true

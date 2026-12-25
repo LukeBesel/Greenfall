@@ -187,6 +187,11 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and ob.world.get("launching") != true and not d.has("_visit") \
 			and not str(d.get("id", "")).begins_with("hub_wake_") and target.get("to") != "rocket":
 		return {"id": "builder_start", "text": tr("Your builder is ready. Start it at the Bot Bay.")}
+	# Robots rest at finished bases and no new one can be bought: only a page of the Bot Bay spoke of the shuttle.
+	if not said.has("crew_shuttle"):
+		var builder := BotFabricator.of(ob.world)
+		if builder and builder.shuttle_tip():
+			return {"id": "crew_shuttle", "text": tr("Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work.")}
 	if ob.return_invite_until_ms > Time.get_ticks_msec() and not said.has("return_yard") and d.has("_goal") \
 			and not Goals.is_return(str(d.get("id", ""))):
 		var town := _return_destination(ob.world)

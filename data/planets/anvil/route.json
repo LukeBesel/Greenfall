@@ -85,18 +85,18 @@
     {"id": "anvil_g_hex120", "text": "Clean 120 hexes", "type": "stat", "key": "hexes_cleaned", "target": 120, "reward": {"cubes": 20000, "parts": 60}},
     {"id": "anvil_g_sell200", "text": "Burn 200 bales", "type": "stat", "key": "cubes_cashed", "target": 200, "reward": {"cubes": 20000}, "why": "The scale weighs your bale. The fire melts it into Ingots."},
     {"id": "anvil_g_built10", "text": "Build 10 robots on Anvil", "short": "Build 10 robots", "type": "stat", "key": "robots_built", "target": 10, "reward": {"cubes": 20000}},
-    {"id": "anvil_g_pct25", "text": "Clean Anvil to 25%", "type": "planet_pct", "target": 0.25, "reward": {"cubes": 40000, "parts": 200}, "why": "At 25%, Anvil's forge heat can help Verdance grow again."},
+    {"id": "anvil_g_pct25", "text": "Clean Anvil to 25%", "type": "planet_pct", "target": 0.25, "pay_least": 40000, "reward": {"cubes": 5000000000000, "parts": 200}, "why": "At 25%, Anvil's forge heat can help Verdance grow again."},
     {"id": "anvil_g_bots500", "text": "Robots press 500 bales", "type": "stat", "key": "robot_bales", "target": 500, "reward": {"cubes": 30000}},
     {"id": "anvil_g_hex200", "text": "Clean 200 hexes", "type": "stat", "key": "hexes_cleaned", "target": 200, "reward": {"cubes": 40000, "parts": 80}},
     {"id": "anvil_g_earn1m", "text": "Earn 1,000,000 Ingots", "type": "earned", "target": 1000000, "reward": {"cubes": 60000}, "why": "Big machines are built from a great many Ingots."},
-    {"id": "anvil_g_pct35", "text": "Clean Anvil to 35%", "type": "planet_pct", "target": 0.35, "reward": {"cubes": 60000, "parts": 120}, "why": "Blue sky over the works. The crane cabs have a view again."},
+    {"id": "anvil_g_pct35", "text": "Clean Anvil to 35%", "type": "planet_pct", "target": 0.35, "pay_least": 60000, "reward": {"cubes": 6000000000000, "parts": 120}, "why": "Blue sky over the works. The crane cabs have a view again."},
     {"id": "anvil_g_crew20", "text": "Grow the crew to 20 robots", "short": "20 robots", "type": "robot", "key": "any", "target": 20, "reward": {"cubes": 40000}},
     {"id": "anvil_g_hex300", "text": "Clean 300 hexes", "type": "stat", "key": "hexes_cleaned", "target": 300, "reward": {"cubes": 60000, "parts": 100}},
-    {"id": "anvil_g_pct50", "text": "Clean Anvil to 50%", "type": "planet_pct", "target": 0.5, "reward": {"cubes": 80000, "parts": 200}, "why": "Half of Anvil. The counting robot has put his tally down."},
-    {"id": "anvil_g_pct65", "text": "Clean Anvil to 65%", "type": "planet_pct", "target": 0.65, "reward": {"cubes": 100000, "parts": 300}, "why": "The gardens are joining up along the pipes and the canal."},
+    {"id": "anvil_g_pct50", "text": "Clean Anvil to 50%", "type": "planet_pct", "target": 0.5, "pay_least": 80000, "reward": {"cubes": 10000000000000, "parts": 200}, "why": "Half of Anvil. The counting robot has put his tally down."},
+    {"id": "anvil_g_pct65", "text": "Clean Anvil to 65%", "type": "planet_pct", "target": 0.65, "pay_least": 100000, "reward": {"cubes": 12000000000000, "parts": 300}, "why": "The gardens are joining up along the pipes and the canal."},
     {"id": "anvil_g_hex400", "text": "Clean 400 hexes", "type": "stat", "key": "hexes_cleaned", "target": 400, "reward": {"cubes": 80000, "parts": 120}},
-    {"id": "anvil_g_pct80", "text": "Clean Anvil to 80%", "type": "planet_pct", "target": 0.8, "reward": {"cubes": 150000, "parts": 450}, "why": "The rust is nearly gone. Grass grows between the rails."},
-    {"id": "anvil_g_pct90", "text": "Clean Anvil to 90%", "type": "planet_pct", "target": 0.9, "reward": {"cubes": 200000, "parts": 250}, "why": "What is left lies between the gardens. Follow the marker."},
-    {"id": "anvil_g_pct100", "text": "Finish cleaning Anvil", "type": "planet_pct", "target": 1.0, "reward": {"cubes": 250000, "parts": 300}, "why": "When the last hex is clean, the last furnace can go out."}
+    {"id": "anvil_g_pct80", "text": "Clean Anvil to 80%", "type": "planet_pct", "target": 0.8, "pay_least": 150000, "reward": {"cubes": 15000000000000, "parts": 450}, "why": "The rust is nearly gone. Grass grows between the rails."},
+    {"id": "anvil_g_pct90", "text": "Clean Anvil to 90%", "type": "planet_pct", "target": 0.9, "pay_least": 200000, "reward": {"cubes": 20000000000000, "parts": 250}, "why": "What is left lies between the gardens. Follow the marker."},
+    {"id": "anvil_g_pct100", "text": "Finish cleaning Anvil", "type": "planet_pct", "target": 1.0, "pay_least": 250000, "reward": {"cubes": 40000000000000, "parts": 300}, "why": "When the last hex is clean, the last furnace can go out."}
   ]
 }

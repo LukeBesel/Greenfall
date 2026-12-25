@@ -291,6 +291,7 @@ func _beat_memory() -> bool:
 	c.world = world
 	world.add_child(c)
 	c.begin()
+	StoryScene.stand_still(world)
 	var p: Vector3 = (world.patch as Node3D).global_position
 	var model: PatchModel = _model()
 	var up: Vector3 = WorldUp.at(world, p)  # [orbE] local up on a round planet
@@ -324,7 +325,7 @@ func _beat_memory() -> bool:
 	lumi.position = Vector3(0.6, 0.15, 1.2)
 	lumi.rotation.y = 0.6
 	lumi.set_happy(1.0)
-	st.env.adjustment_saturation = 0.8
+	st.env.adjustment_saturation = 1.0
 	st.aim(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), 44.0)
 	await c.settle()
 	st.shot(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), g + Vector3(3.2, 1.6, 4.6), g + Vector3(0.4, 0.9, 1.0), 11.0, 44.0, 40.0)
@@ -398,6 +399,7 @@ func _beat_ark_star() -> void:
 		sd.frozen = true
 		sd.time_of_day = 0.02
 	var patch: Node3D = world.patch
+	StoryScene.stand_still(world)  # the screen is black now
 	var p: Vector3 = patch.global_position
 	var model: PatchModel = _model()
 	# Low behind Lumi, looking up past it at the sky.

@@ -1,0 +1,10 @@
+{
+ "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.": {
+  "de": "Der Teilefinder hat bei %s den ganzen Müll abgesucht und fährt weiter nach %s. Ab jetzt zieht er dorthin, wo es noch etwas abzusuchen gibt.",
+  "es": "El Buscapiezas ya ha registrado toda la basura de %s y se va a %s. Desde ahora irá adonde quede algo por registrar.",
+  "fr": "Le Cherche-pièces a fouillé tous les déchets de %s, alors il part pour %s. Désormais, il va là où il reste à fouiller.",
+  "ja": "パーツ探査機は%sのゴミをすべて調べたので、%sへ向かう。これからは、まだ調べていないゴミのある場所へ行く。",
+  "pt_BR": "O Busca-peças já vasculhou todo o lixo de %s e segue para %s. A partir de agora, ele vai aonde ainda houver o que vasculhar.",
+  "zh_CN": "零件搜寻机器人已经搜完了%s的垃圾，正前往%s。从现在起，它会去还有垃圾可搜的地方。"
+ }
+}

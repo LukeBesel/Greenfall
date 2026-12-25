@@ -299,7 +299,7 @@ func _scroll_by(step: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and Settings.just_pressed(event, JunoHub.ACTION) and not event.is_echo():
+	if is_open and MenuNav.opener(event, JunoHub.ACTION) and not event.is_echo():
 		close()
 		get_viewport().set_input_as_handled()
 	elif is_open and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
@@ -390,7 +390,8 @@ func open() -> void:
 
 
 func _close_tip() -> void:
-	_hint.tooltip_text = (tr("%s  close") if Settings.last_input_pad else tr("%s / Esc  close")) % Settings.glyph(JunoHub.ACTION)
+	_hint.tooltip_text = tr("%s  close") % Settings.glyph(MenuNav.close_key(JunoHub.ACTION)) if Settings.last_input_pad \
+		else tr("%s / Esc  close") % Settings.glyph(JunoHub.ACTION)
 
 
 func close() -> void:

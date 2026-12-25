@@ -679,10 +679,20 @@ static func _reload(so: SliceOrbit) -> SliceOrbit:
 	_check(menu != null, "back at the title with Continue")
 	if menu == null:
 		return null
+	await Loader.wait_done()  # on a slow Mac the click was lost under the loading picture
 	await tree.create_timer(1.5).timeout
 	await _click(tree, menu.get("_continue") as Button)
 	DevHooks.args.erase("menu")
 	return await _next_world(tree, "Continue")
+
+
+## A question that holds the game (a parcel for another world): the safe answer, as Esc gives.
+static func _answer_box(tree: SceneTree) -> bool:
+	for box: Node in tree.root.get_children():
+		if box is ChoiceBox and not box.is_queued_for_deletion():
+			(box as ChoiceBox).answer(0)
+			return true
+	return false
 
 
 static func _open_rocket(so: SliceOrbit) -> void:
@@ -694,6 +704,8 @@ static func _open_rocket(so: SliceOrbit) -> void:
 			break
 		_stand(so, p, xf * off, xf.origin)
 		await so.w.get_tree().create_timer(0.3, true, false, true).timeout
+		if _answer_box(so.w.get_tree()):
+			await _frames(so.w.get_tree(), 20)
 		if p.prompt == os_.rocket_prompt():  # what the screen says: a bale or a parked sled on this side has E
 			break
 	await _tap(so.w.get_tree(), "interact")

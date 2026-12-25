@@ -16,12 +16,12 @@ static func _flag(panel: SettingsPanel, p: VBoxContainer, title: String, key: St
 	panel._toggle(p, title, Settings.get(key), func(v: bool) -> void: Settings.set(key, v), hint)
 
 
-static func _volume(panel: SettingsPanel, p: VBoxContainer, title: String, key: String, sample: String) -> void:
+static func _volume(panel: SettingsPanel, p: VBoxContainer, title: String, key: String, sample: String, hint: String = "") -> void:
 	panel._slider(p, title, Settings.get(key), 0.0, 1.0, 0.05, panel._pct, func(v: float) -> void:
 		Settings.set(key, v)
 		Audio.apply_volumes()
 		if sample != "":
-			Audio.play(sample, 1.0, -6.0))
+			Audio.play(sample, 1.0, -6.0), hint)
 
 
 static func _times(v: float) -> String:
@@ -31,7 +31,7 @@ static func _times(v: float) -> String:
 static func audio(panel: SettingsPanel, p: VBoxContainer) -> void:
 	_volume(panel, p, _t("Voices"), "voice_volume", "speech")
 	_volume(panel, p, _t("Robots"), "robot_volume", "robot_hello")
-	_volume(panel, p, _t("CD songs"), "songs_volume", "")
+	_volume(panel, p, _t("CD songs"), "songs_volume", "", _t("The songs while you play and in films."))
 	panel._section(p, _t("Listening"))
 	panel._toggle(p, _t("Mono sound"), Settings.mono_audio, func(v: bool) -> void:
 		Settings.mono_audio = v

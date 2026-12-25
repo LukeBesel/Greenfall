@@ -79,6 +79,7 @@ func _build_mesh() -> void:
 	sign.visibility_range_end = 32.0
 	add_child(sign)
 	YardArt.solid(self, Vector3(1.3, 2.2, 0.75), Vector3(0, 1.1, 0), "LockerSolid")
+	YardArt.view_wall(self, Vector3(1.4, 2.4, 0.85), Vector3(0, 1.2, 0))
 
 
 ## Opens the Locker over the game (Esc / B or Close shuts it).

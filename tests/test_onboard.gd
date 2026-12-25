@@ -1,6 +1,6 @@
 extends GutTest
 ## [onboard] First minutes: WREN's brief and the story objectives, the hex outline contour, the
-## Requests board unlock, the key-hint strip and the part detector's gate.
+## Requests board unlock and the key-hint strip.
 
 var _flags: Dictionary
 var _stats: Dictionary
