@@ -183,7 +183,10 @@ func build(p_world: Node3D) -> void:
 	_build_depot(site)
 	BuildBudget.lap("orbit depot")
 	await BuildBudget.check("orbit lumi")  # [orbE]
+	await PlanetHooks.make_ready(PlanetCfg.current)
+	BuildBudget.step("planet's own scripts")
 	sites = OrbitSites.attach(self)  # [orbD] sled, rocket hops, planet %, site state
+	PlanetHooks.forget()
 	BuildBudget.sub(0.5)
 	BuildBudget.lap("orbit sites attach")
 	await BuildBudget.check("orbit sites")  # [v5load]

@@ -112,3 +112,13 @@ func test_the_ground_colours_reach_a_shader() -> void:
 			assert_true(names.has("sphere_shell.gdshader" + ("far_" if k in SphereStreamer.FAR_KEYS else "orbit_") + k), "%s orbit.%s" % [id, k])
 		for k: String in lg:
 			assert_true(k in ["far", "orbit", "dirt", "clean", "grass"] or k.ends_with("_tex") or names.has("sphere_ground.gdshader" + str({"moss": "moss_col", "drift": "ground_drift", "stain": "ground_stain", "scrub": "ground_scrub"}.get(k, k))), "%s %s" % [id, k])
+
+
+## What each planet reads before its land is built (PlanetHooks.make_ready), a script a step.
+func test_the_scripts_read_ahead_are_there() -> void:
+	for id: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var list: Array = PlanetHooks._list(id)
+		assert_gt(list.size(), 10, id)
+		for f: String in list:
+			assert_true(ResourceLoader.exists("res://planet/planets/%s/%s" % [id, f]), "%s/%s" % [id, f])
+	assert_eq(PlanetHooks._list("verdance"), [])
