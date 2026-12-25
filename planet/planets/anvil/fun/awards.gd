@@ -458,7 +458,8 @@ func _dress(crew: SphereCrew) -> void:
 	_hat.rotation_degrees = Vector3(-4, 0, 5)
 	_hat.add_child(Props.hat(clampf(top.size.x, 0.35, 1.0) * HAT_SHARE))
 	(head if head != null else rv as Node3D).add_child(_hat)
-	on_use(bot, float(_cfg["medal_m"]), func() -> String: return _word("pin") % str(_state()["now"]["name"]), _pin,
+	# On the hat, not on the robot: what else may use him with E keeps its own entry.
+	on_use(_hat, float(_cfg["medal_m"]), func() -> String: return _word("pin") % str(_state()["now"]["name"]), _pin,
 		func() -> bool: return is_instance_valid(_hat) and _hat_bot == bot and not _state()["now"]["pinned"])
 	_hat_bot = bot
 	var badge: Node3D = bot.get_node_or_null("Badge") as Node3D
@@ -478,10 +479,10 @@ func _hang_medal() -> void:
 
 func _undress() -> void:
 	if is_instance_valid(_hat):
+		(world.get("interactables") as Interactables).unregister(_hat)
 		_hat.get_parent().remove_child(_hat)
 		_hat.queue_free()
 	if is_instance_valid(_hat_bot):
-		(world.get("interactables") as Interactables).unregister(_hat_bot)
 		var badge: Node3D = _hat_bot.get_node_or_null("Badge") as Node3D
 		if badge != null and is_equal_approx(badge.position.y, _badge_y):  # an upgrade seats it anew
 			badge.position.y -= _badge_up

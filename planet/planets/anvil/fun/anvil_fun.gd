@@ -13,7 +13,9 @@ extends Node3D
 const FLAG: String = "anvil_fun"
 const DIR: String = "res://planet/planets/anvil/fun/"
 ## In the order they are asked for a word: the first wins when two have something to say.
-const PARTS: Array[String] = ["clock", "machines_a", "machines_b", "counter", "finds", "gardens", "life", "awards", "bowling", "events", "spotless"]
+const PARTS: Array[String] = ["clock", "machines_a", "machines_b", "counter", "awards"]
+## Finished but not in the game yet (docs/planets/ANVIL_FUN.md). Only --fun-play=NAME starts one.
+const PARKED: Array[String] = ["finds", "gardens", "life", "bowling", "events", "spotless"]
 const POLL_S: float = 0.4
 const ROOM_M: float = 3.5
 const GAP_M: float = 11.0  # between two of these spots
@@ -39,6 +41,8 @@ static func attach(p_world: Node) -> AnvilFun:
 	fun.name = "AnvilFun"
 	fun.world = p_world
 	p_world.add_child(fun)
+	if DevHooks.has("fun-play"):
+		p_world.add_child((load(DIR + "fun_play.gd") as GDScript).new())
 	return fun
 
 
@@ -65,7 +69,8 @@ static func state(part: String) -> Dictionary:
 
 
 func _ready() -> void:
-	for part: String in PARTS:
+	var asked: PackedStringArray = DevHooks.get_s("fun-play", "").split(",", false)
+	for part: String in PARTS + PARKED.filter(func(p: String) -> bool: return p in asked):
 		if not ResourceLoader.exists(DIR + part + ".gd"):
 			continue
 		# A part that doesn't compile is left out, so that it can't take the others down with it.
