@@ -1,6 +1,7 @@
 {
 	"_doc": "Anvil's old TVs (story/vision_tvs.gd; the keys and the shared numbers are explained in data/visions.json). Each stands at one base (site) and shows that very place as it once was. wren: WREN's one line after it. Each scene is story/visions/<scene>.gd.",
 	"slots": [
+		{"site": 0, "minute": 12, "min_m": 34, "max_m": 78, "vision": "anvil_hands"},
 		{"site": 5, "minute": 60, "min_m": 30, "max_m": 78, "vision": "anvil_meadow"},
 		{"site": 14, "minute": 150, "min_m": 30, "max_m": 78, "vision": "anvil_bridge"},
 		{"site": 9, "minute": 170, "min_m": 30, "max_m": 78, "vision": "anvil_office"},
@@ -10,6 +11,7 @@
 		{"id": "anvil_bridge", "age": 1, "scene": "anvil_bridge", "name": "The first bridge", "desc": "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain.", "wren": ["Two towers and a bridge. We were not the first to think of it, {name}."]},
 		{"id": "anvil_meadow", "age": 2, "scene": "anvil_meadow", "name": "The red meadows", "desc": "Anvil was red before anyone built a furnace on it. It was the leaves.", "wren": ["All that red, and not one flake of it was rust."]},
 		{"id": "anvil_lanterns", "age": 3, "scene": "anvil_lanterns", "name": "The night of lanterns", "desc": "Once a year the furnaces were banked, so that people could see the stars. Everyone let a lantern go.", "wren": ["One night a year they let the sky in. You are giving it back, {name}."]},
-		{"id": "anvil_office", "age": 4, "scene": "anvil_office", "name": "The last light on", "desc": "The office emptied one window at a time. Somebody forgot to tell the night shift.", "wren": ["One light left on. He was still counting, all this time."]}
+		{"id": "anvil_hands", "age": 4, "scene": "anvil_hands", "name": "Hands in the sand", "desc": "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest.", "wren": ["There are hands in my hull, {name}. I never knew whose they were."]},
+		{"id": "anvil_office", "age": 5, "scene": "anvil_office", "name": "The last light on", "desc": "The office emptied one window at a time. Somebody forgot to tell the night shift.", "wren": ["One light left on. He was still counting, all this time."]}
 	]
 }
