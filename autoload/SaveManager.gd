@@ -501,6 +501,8 @@ func _process(delta: float) -> void:
 	_watch.tick(delta)
 	if _write_task >= 0 and WorkerThreadPool.is_task_completed(_write_task):
 		finish_write()
+	if _late_save:
+		_save_late()
 	_timer += delta
 	if _timer >= AUTOSAVE_INTERVAL and _write_task < 0:  # a slow disk: never stand and wait for the save before
 		_timer = 0.0
@@ -886,6 +888,8 @@ func _notification(what: int) -> void:
 			save_game()
 		NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_FOCUS_OUT:
 			_save_unfocused()
+		NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_IN:
+			_late_save = false  # he plays on, and the autosave goes on
 
 
 ## Every alt-tab sends both focus notices, and each wrote the whole save on the main thread: on a
@@ -898,11 +902,26 @@ var _gathered_ms: int = -FOCUS_GAP_MS  # when the state of the last save was tak
 var _gathered_path: String = ""
 
 
+## Windows never tells the game that it shuts down (Godot passes no WM_QUERYENDSESSION on), and ends it.
+## The loss of the focus, as the Start menu opens, is all that comes before. So what was played since a
+## save that is too young, or still being written, is saved a moment later while the focus stays away.
+const LATE_SAVE_MS: int = 2000
+var _late_save: bool = false
+
+
 func _save_unfocused() -> void:
-	if _write_task >= 0:
+	var age: int = Time.get_ticks_msec() - _gathered_ms
+	if _write_task >= 0 or (not write_failed and _gathered_path == slot_path() and age < FOCUS_GAP_MS):
+		_late_save = _late_save or age > 500  # the second notice of one alt-tab has nothing new
 		return
-	if not write_failed and _gathered_path == slot_path() and Time.get_ticks_msec() - _gathered_ms < FOCUS_GAP_MS:
+	_late_save = false
+	save_game(true, true)
+
+
+func _save_late() -> void:
+	if _write_task >= 0 or Time.get_ticks_msec() - _gathered_ms < LATE_SAVE_MS:
 		return
+	_late_save = false
 	save_game(true, true)
 
 
