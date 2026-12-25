@@ -139,7 +139,7 @@ began. Free play resumes after the credits. Quitting during the film leaves it t
 
 ## Visions on old TVs, planets 2 to 5
 
-One old TV at each of three bases shows that same place as it once was, for about 20 seconds. Nothing
+Old TVs at some bases (five on a planet, three on Rime) show that same place as it once was, for about 20 seconds. Nothing
 asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDANCE.md.
 
 | Planet | Base | Vision | What it says |
