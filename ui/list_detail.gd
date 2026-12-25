@@ -766,6 +766,7 @@ func _select(id: String) -> void:
 ## on the same row this soon is the same click.
 const REACT_MS: int = 450
 var _did_id: String = ""
+var _did_at: int = -1  # where that row stood in the list
 var _did_ms: int = -100000
 
 
@@ -774,10 +775,12 @@ func _do(id: String) -> void:
 	if it.is_empty() or it.get("read_only", false):
 		return
 	# Something bought once leaves the list at once and the next row takes its place: the second half of a
-	# double press is meant for the row that is gone, not for that one.
-	if Time.get_ticks_msec() - _did_ms < REACT_MS and (id == _did_id or _find(_did_id).is_empty()):
+	# double press is meant for the row that is gone, not for that one. The same goes for a row that moved:
+	# buying the base's level put the Locker under the pointer.
+	if Time.get_ticks_msec() - _did_ms < REACT_MS and (id == _did_id or _find(_did_id).is_empty() or _ids.find(_did_id) != _did_at):
 		return
 	_did_id = id
+	_did_at = _ids.find(id)
 	_did_ms = Time.get_ticks_msec()
 	# Interactive details can take focus without purchasing anything.
 	if id == _sel and _d_custom and _d_custom.has_method("focus_controls"):

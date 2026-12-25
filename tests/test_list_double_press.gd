@@ -83,6 +83,31 @@ func test_a_double_click_on_a_price_builds_one_thing() -> void:
 	assert_eq(_built, ["press", "tower"] as Array[String], "a click of its own does")
 
 
+## The base's level: bought, it goes to the end of the list and stays for sale at its next price.
+func _levels() -> Array:
+	var rows: Array = []
+	for id: String in (["locker", "level"] if "level" in _built else ["level", "locker"]):
+		rows.append({"id": id, "cat": "base", "name": id, "state": "ready", "action": "Build", "price": {"cubes": 10.0},
+			"act": _build.bind(id)})
+	return rows
+
+
+func test_a_double_click_on_a_row_that_moves_down_buys_once() -> void:
+	await _show(_levels)
+	var at := _price_tag("level")
+	_click(at)
+	await wait_process_frames(2)
+	assert_almost_eq(_price_tag("locker"), at, Vector2(2, 2), "the Locker now stands under the pointer")
+	_menu._did_ms = Time.get_ticks_msec()
+	_click(at)
+	await wait_process_frames(2)
+	assert_eq(_built, ["level"] as Array[String], "the second half of the double click buys nothing")
+	_menu._did_ms -= ListDetail.REACT_MS + 1
+	_click(at)
+	await wait_process_frames(2)
+	assert_eq(_built, ["level", "locker"] as Array[String], "a click of its own does")
+
+
 func test_the_row_that_moved_up_is_the_one_chosen() -> void:
 	await _show(_builds)
 	(_menu._rows["press"] as Button).grab_focus()
