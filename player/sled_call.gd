@@ -70,26 +70,27 @@ func call_to_lumi() -> bool:
 	var lumi: Patch = _lumi()
 	if lumi == null or reason() != "":
 		return false
-	var side: Vector3 = lumi.global_basis.x * float(cfg().get("side_m", 2.6))
-	return _send(lumi.global_position + side, lumi.forward())
+	var side: float = float(cfg().get("side_m", 2.6))
+	var spot: Vector3 = sites.sled.room_beside(side)
+	if spot == Vector3.INF:  # walls or water all round him: the nearest open ground
+		spot = _open(lumi.global_position + lumi.global_basis.x * side)
+	return _send(spot, lumi.forward())
 
 
 ## Calls it to a fixed place (the Sled Post): `at` on the ground, `fwd` the way it should face.
 func call_to(at: Vector3, fwd: Vector3) -> bool:
 	if reason(at) != "":
 		return false
-	return _send(at, fwd)
+	return _send(_open(at), fwd)
 
 
-func _send(want: Vector3, fwd: Vector3) -> bool:
+func _open(want: Vector3) -> Vector3:
+	var reach: TargetReach = TargetReach.for_world(sites.so.w, true, _lumi())
+	return reach.open_floor(want) if reach != null else sites.so.globe.terrain.ground(want.normalized())
+
+
+func _send(spot: Vector3, fwd: Vector3) -> bool:
 	var sled: HoverSled = sites.sled
-	var lumi: Patch = _lumi()
-	var spot: Vector3 = want
-	var reach: TargetReach = TargetReach.for_world(sites.so.w, true, lumi)
-	if reach != null:
-		spot = reach.open_spot(want)
-	else:
-		spot = sites.so.globe.terrain.ground(want.normalized())
 	var up: Vector3 = spot.normalized()
 	var f: Vector3 = (fwd - up * fwd.dot(up))
 	f = f.normalized() if f.length() > 0.01 else SphereGrid.frame(up).z
