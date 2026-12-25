@@ -786,6 +786,8 @@ func _on_scooped(_type_id: String, pos: Vector3) -> void:
 		if str(e["def"].get("trigger", "")) != "scoop_near":
 			continue
 		var n: Node3D = e["node"]
+		if not is_instance_valid(n) or not n.is_inside_tree():  # its base was put away: no place to measure to
+			continue
 		if n.global_position.distance_to(pos) > float(e["def"].get("range", 6.0)):
 			continue
 		var id: String = e["id"]

@@ -18,9 +18,14 @@ extends Node3D
 const FOG_MAX: float = 2.2
 const EASE_S: float = 24.0
 const SLOW_S: float = 0.1
+const WARN_S: float = 14.0
+const LENT_IN_S: float = 7.0
+const LENT_OUT_S: float = 10.0
 
 signal spell_began(id: String)
 signal spell_ended(id: String)
+## A spell with a "storm" block comes in WARN_S (WindStorm: the sign and Juno's word).
+signal storm_coming(id: String)
 
 var sky: SkyDirector
 var rainfall: Rainfall
@@ -31,6 +36,8 @@ var layers: Dictionary = {}  # id -> WeatherLayer
 var spell: String = ""
 var strength: float = 0.0
 var left: float = 0.0  # seconds until it leaves, or until the next one comes
+var coming: String = ""  # the storm that was announced and hasn't begun
+var calm: float = 0.0    # seconds without another storm, counted from the end of the last one
 ## How healed the weather is, 0..1: the planet's cleaned share, with a little of the land round Lumi.
 var clean: float = 0.0
 # What the layers share each frame.
@@ -48,7 +55,10 @@ var _world: Node
 var _axes := Basis.IDENTITY
 var _eye := Vector3.ZERO
 var _held: float = -1.0
+var _lent: String = ""       # a spell somebody asked for (lend), and what was in the air before it
+var _kept: String = ""
 var _held_clean: float = -1.0
+var _going: bool = false     # the lent one is leaving
 var _rng := RandomNumberGenerator.new()
 var _save_t: float = 0.0
 var _slow_t: float = 0.0
@@ -79,6 +89,7 @@ static func attach(world: Node, p_sky: SkyDirector) -> PlanetWeather:
 	w.setup(c)
 	world.add_child(w)
 	w.add_child(WeatherReactions.make(w, world))  # Lumi, the crew and the plants take a little notice
+	w.add_child(WindStorm.make(w, world))
 	p_sky.air_fn = w.color_air
 	return w
 
@@ -97,6 +108,7 @@ func setup(c: Dictionary) -> void:
 		layers[id] = l
 		add_child(l)
 	var saved: Dictionary = GameState.flags.get(_flag(), {}) if GameState.flags.get(_flag()) is Dictionary else {}
+	calm = float(saved.get("calm", 0.0))
 	if _spells.has(str(saved.get("spell", ""))):  # a Continue finds the weather it left
 		spell = str(saved["spell"])
 		left = maxf(20.0, float(saved.get("left", 60.0)))
@@ -125,6 +137,38 @@ func hold(what: String, p_clean: float = -1.0) -> void:
 		_held_clean = p_clean
 	if spell == "" and a[0] != "-":
 		push_warning("--weather=%s: %s has %s" % [a[0], planet, ", ".join(_spells.keys())])
+
+
+## A race brings its own weather (planet/races/races.gd): `id` comes in within a few seconds and stays
+## until "" is asked for. Then it settles, and what was in the air before goes on. Never saved.
+func lend(id: String) -> void:
+	if id != "" and _spells.has(id) and _held < 0.0:
+		if _lent == "":
+			_kept = spell
+			if is_storm() or coming != "":  # no storm of the planet's own right after the race's
+				_kept = ""
+				coming = ""
+				left = 30.0
+				calm = _span(_storm_calm(), 240.0, 420.0)
+		if spell != id:
+			spell = id
+			strength = 0.0
+			spell_began.emit(id)
+		_lent = id
+		_going = false
+	elif id == "" and _lent != "":
+		_going = true
+
+
+func _turn_lent(delta: float) -> void:
+	strength = move_toward(strength, 0.0 if _going else 1.0, delta / (LENT_OUT_S if _going else LENT_IN_S))
+	if _going and strength <= 0.0:
+		spell_ended.emit(_lent)
+		_lent = ""
+		_going = false
+		spell = _kept
+		if spell != "":
+			spell_began.emit(spell)
 
 
 func _flag() -> String:
@@ -173,6 +217,8 @@ func _pick() -> String:
 		var w: float = weight_of(s, clean)
 		if shower > 0.3 and not bool(s.get("with_rain", false)):
 			continue
+		if calm > 0.0 and s.has("storm"):
+			continue
 		if w > 0.0 and _hour_fits(s, wet, shower):
 			can.append(s)
 			total += w
@@ -193,27 +239,44 @@ func turn(delta: float) -> void:
 	if _held >= 0.0:
 		strength = _held if spell != "" else 0.0
 		return
+	if _lent != "":
+		_turn_lent(delta)
+		return
 	var fading: bool = left <= 0.0 and spell != ""
 	if sky.weather_grace > 0.0:  # clear air for the opening, a landing, a repair
 		strength = move_toward(strength, 0.0, delta * 0.25)
 		return
 	if not fading:
 		left -= delta
+	if spell != "":
+		coming = ""
+	calm = maxf(0.0, calm - delta)
+	if is_storm() and _racing():
+		left = minf(left, 0.0)  # a race has its own weather
 	if spell == "":
-		if left <= 0.0 and (_event_near() or _too_early()):
+		if left > 0.0:
+			pass
+		elif _racing() or (coming == "" and (_event_near() or _too_early())):
+			coming = ""
 			left = 30.0
-		elif left <= 0.0:
-			spell = _pick()
-			if spell == "":
+		elif coming != "":
+			_begin(coming)
+		else:
+			var next: String = _pick()
+			if next == "":
 				left = 20.0  # nothing fits this hour
+			elif _spells[next].has("storm"):
+				coming = next
+				left = WARN_S
+				storm_coming.emit(next)
 			else:
-				left = _span(_spells[spell].get("lasts"), 120.0, 240.0)
-				_said("begins")
-				spell_began.emit(spell)
+				_begin(next)
 	elif fading:
 		strength = move_toward(strength, 0.0, delta / EASE_S)
 		if strength <= 0.0:
 			var was := spell
+			if is_storm():
+				calm = _span(says("storm").get("calm"), 240.0, 420.0)
 			spell = ""
 			left = _span(cfg.get("rests"), 80.0, 200.0)
 			_said("%s is over, rest" % was)
@@ -229,7 +292,31 @@ func turn(delta: float) -> void:
 	_save_t -= delta
 	if _save_t <= 0.0:
 		_save_t = 5.0
-		GameState.flags[_flag()] = {"spell": spell if left > 0.0 else "", "left": snappedf(maxf(left, 0.0), 1.0)}
+		GameState.flags[_flag()] = {"spell": spell if left > 0.0 else "", "left": snappedf(maxf(left, 0.0), 1.0), "calm": snappedf(calm, 1.0)}
+
+
+func _begin(id: String) -> void:
+	coming = ""
+	spell = id
+	left = _span(_spells[id].get("lasts"), 120.0, 240.0)
+	_said("begins")
+	spell_began.emit(id)
+
+
+## The calm the planet's storm asks for after itself.
+func _storm_calm() -> Variant:
+	for id: String in _spells:
+		if _spells[id].has("storm"):
+			return _spells[id]["storm"].get("calm")
+	return null
+
+
+func _racing() -> bool:
+	return is_instance_valid(_world) and _world.is_inside_tree() and Races.running(_world)
+
+
+func is_storm() -> bool:
+	return says("storm") is Dictionary
 
 
 ## A surprise event (systems/events.gd) is on, or about to be: no weather starts on top of it.
@@ -247,7 +334,7 @@ func _too_early() -> bool:
 
 ## The other way round, for the events: a spell is just coming in, so an event should wait a little.
 func arriving() -> bool:
-	return spell != "" and left > 0.0 and strength < 1.0
+	return coming != "" or (spell != "" and left > 0.0 and strength < 1.0)
 
 
 ## A shower from the clouds, or the Rain Shower event.
@@ -294,6 +381,8 @@ func _process(delta: float) -> void:
 		_slow_t = SLOW_S
 	_follow(delta)
 	var shown: float = level()
+	# The dust a storm raises in the whole sky; a healed planet has none left to raise.
+	sky.spell_storm = shown * float((says("storm") as Dictionary).get("dust", 0.0)) * (1.0 - clean) if is_storm() else 0.0
 	var hidden: bool = sky.fog_scale < 0.99 or (sky.space_fn.is_valid() and bool(sky.space_fn.call()))
 	if shown <= 0.0 or hidden:
 		for id: String in layers:
@@ -351,7 +440,7 @@ func color_air(env: Environment, sun: DirectionalLight3D, shader: ShaderMaterial
 		env.fog_light_color = env.fog_light_color.lerp(c, float(air.get("fog_mix", 0.4)) * k)
 		var thick: float = clampf(_num(air, "fog_mult", 1.0), 0.3, FOG_MAX)
 		if thick > 1.0:  # a dust storm already fills the distance: the spell adds little to it
-			thick = lerpf(thick, 1.0, clampf(maxf(sky.storm, sky.weather_storm) * 2.0, 0.0, 1.0))
+			thick = lerpf(thick, 1.0, clampf(maxf(sky.storm, maxf(sky.weather_storm, sky.spell_storm)) * 2.0, 0.0, 1.0))
 		env.fog_density *= lerpf(1.0, thick, k)
 		sun.light_energy *= lerpf(1.0, _num(air, "sun", 1.0), k)
 		env.ambient_light_energy *= lerpf(1.0, _num(air, "ambient", 1.0), k)

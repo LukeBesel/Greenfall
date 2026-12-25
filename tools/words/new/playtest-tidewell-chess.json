@@ -1,0 +1,530 @@
+{
+ "White pawn to e4": {
+  "de": "Weißer Bauer nach e4",
+  "es": "Peón blanco a e4",
+  "fr": "Pion blanc en e4",
+  "ja": "白のポーン、e4へ",
+  "pt_BR": "Peão branco para e4",
+  "zh_CN": "白兵走到 e4"
+ },
+ "Jory,\n\nthis is not a letter. We are not speaking. It is a move.\n\nThe board is still on its crate at Corran Rig, where you walked off in the middle of Sunday. The rig crew will move the pieces for us. They made them, so be polite.\n\nMy second knight is missing. I am using a rubber duck until somebody owns up.\n\nHedda, Tern Light": {
+  "de": "Jory,\n\ndas hier ist kein Brief. Wir reden nicht miteinander. Es ist ein Zug.\n\nDas Brett steht noch auf seiner Kiste auf Corrans Plattform, wo du mitten am Sonntag davongelaufen bist. Die Leute von der Plattform ziehen die Figuren für uns. Sie haben sie auch gemacht, also sei höflich.\n\nMein zweiter Springer fehlt. Ich nehme eine Gummiente, bis es jemand zugibt.\n\nHedda, Seeschwalbenlicht",
+  "es": "Jory:\n\nEsto no es una carta. No nos hablamos. Es una jugada.\n\nEl tablero sigue sobre su cajón en la Plataforma de Corran, de donde te largaste en pleno domingo. La gente de la plataforma moverá las piezas por nosotros. Las hicieron ellos, así que pórtate bien.\n\nMe falta el segundo caballo. Usaré un pato de goma hasta que alguien confiese.\n\nHedda, Luz del charrán",
+  "fr": "Jory,\n\nceci n'est pas une lettre. On ne se parle plus. C'est un coup.\n\nL'échiquier est toujours sur sa caisse, à la Plateforme de Corran, là où tu as quitté la partie en plein dimanche. L'équipe de la plateforme déplacera les pièces pour nous. C'est elle qui les a fabriquées, alors reste aimable.\n\nMon deuxième cavalier a disparu. Je prends un canard en caoutchouc en attendant que quelqu'un avoue.\n\nHedda, Feu des sternes",
+  "ja": "ジョリーへ\n\nこれは手紙ではありません。わたしたちは口をきいていないのだから。これは、ただの一手です。\n\n盤はまだCorranのリグの木箱の上。日曜日の途中で、あなたが出ていったあの場所です。駒はリグの人たちが動かしてくれます。駒を作ったのもあの人たちだから、失礼のないように。\n\nわたしのナイトがひとつ足りません。誰かが白状するまで、ゴムのアヒルを使います。\n\nアジサシの灯り ヘッダ",
+  "pt_BR": "Jory,\n\nisto não é uma carta. Nós não estamos nos falando. É um lance.\n\nO tabuleiro continua em cima do caixote na Plataforma de Corran, de onde você foi embora no meio do domingo. O pessoal da plataforma vai mover as peças para nós. Foram eles que as fizeram, então seja gentil.\n\nMeu segundo cavalo sumiu. Vou usar um pato de borracha até alguém confessar.\n\nHedda, Luz das andorinhas-do-mar",
+  "zh_CN": "乔里：\n\n这不是信。我们现在不说话。这是一步棋。\n\n棋盘还在 Corran 平台的箱子上，就是那个星期天你下到一半走掉的地方。平台上的人会替我们走棋。棋子是他们做的，所以客气点。\n\n我的第二个马不见了。在有人承认之前，我先用一只橡皮鸭。\n\n燕鸥灯 赫达"
+ },
+ "Black pawn to e5": {
+  "de": "Schwarzer Bauer nach e5",
+  "es": "Peón negro a e5",
+  "fr": "Pion noir en e5",
+  "ja": "黒のポーン、e5へ",
+  "pt_BR": "Peão preto para e5",
+  "zh_CN": "黑兵走到 e5"
+ },
+ "Hedda,\n\nI did not walk off. I left, slowly, with my hat on.\n\nMy pawn is standing right in front of yours, so that it can't get any ideas.\n\nI know nothing about a knight. And I have thrown your bottle back in the sea. I don't keep letters from people I'm not speaking to.\n\nJory, Old Ferry Dock": {
+  "de": "Hedda,\n\nich bin nicht davongelaufen. Ich bin gegangen, langsam und mit Hut.\n\nMein Bauer steht genau vor deinem, damit der nicht auf Ideen kommt.\n\nVon einem Springer weiß ich nichts. Und deine Flasche habe ich wieder ins Meer geworfen. Ich behalte keine Briefe von Leuten, mit denen ich nicht rede.\n\nJory, Alter Fähranleger",
+  "es": "Hedda:\n\nNo me largué. Me fui, despacio y con el sombrero puesto.\n\nMi peón está justo delante del tuyo, para que no se le ocurra nada.\n\nDe un caballo no sé nada. Y he devuelto tu botella al mar. No guardo cartas de gente con la que no me hablo.\n\nJory, Viejo Embarcadero",
+  "fr": "Hedda,\n\nje n'ai pas quitté la partie. J'ai pris congé, lentement, le chapeau sur la tête.\n\nMon pion est juste devant le tien, pour qu'il ne se fasse pas d'idées.\n\nJe ne sais rien d'un cavalier. Et j'ai rejeté ta bouteille à la mer. Je ne garde pas les lettres des gens à qui je ne parle pas.\n\nJory, Ancien Embarcadère",
+  "ja": "ヘッダへ\n\n出ていったんじゃない。帰ったんだ。ゆっくりと、帽子をかぶって。\n\nこっちのポーンは、そっちのポーンの真正面に立っている。おかしな気を起こさせないためだ。\n\nナイトのことなど何も知らない。それから、瓶は海に投げ返しておいた。口をきいていない相手の手紙は、取っておかない主義だ。\n\n古い渡し場 ジョリー",
+  "pt_BR": "Hedda,\n\neu não fui embora assim. Eu saí, devagar e de chapéu.\n\nMeu peão está bem na frente do seu, para ele não ter ideias.\n\nNão sei nada de cavalo nenhum. E joguei a sua garrafa de volta no mar. Não guardo cartas de gente com quem não estou falando.\n\nJory, Antigo Cais da Balsa",
+  "zh_CN": "赫达：\n\n我没有走掉。我是离开的，慢慢地，还戴好了帽子。\n\n我的兵就站在你的兵正对面，免得它打什么主意。\n\n马的事我一点也不知道。还有，你的瓶子我已经扔回海里了。不说话的人写来的信，我不留。\n\n旧渡口 乔里"
+ },
+ "White knight to f3": {
+  "de": "Weißer Springer nach f3",
+  "es": "Caballo blanco a f3",
+  "fr": "Cavalier blanc en f3",
+  "ja": "白のナイト、f3へ",
+  "pt_BR": "Cavalo branco para f3",
+  "zh_CN": "白马走到 f3"
+ },
+ "Jory,\n\nthen yours goes back in the sea too. Now we are even.\n\nThis is the knight I still have. It is looking at your pawn. It doesn't think much of it.\n\nYour bottle took five months. The mail boat takes a day. But then Olga would know that we write, and we don't.\n\nHedda": {
+  "de": "Jory,\n\ndann fliegt deine auch wieder ins Meer. Jetzt sind wir quitt.\n\nDas ist der Springer, den ich noch habe. Er schaut deinen Bauern an. Er hält nicht viel von ihm.\n\nDeine Flasche hat fünf Monate gebraucht. Das Postboot braucht einen Tag. Aber dann wüsste Olga, dass wir uns schreiben, und das tun wir nicht.\n\nHedda",
+  "es": "Jory:\n\nEntonces la tuya también vuelve al mar. Ya estamos en paz.\n\nEste es el caballo que aún me queda. Está mirando a tu peón. No le parece gran cosa.\n\nTu botella tardó cinco meses. El barco correo tarda un día. Pero entonces Olga sabría que nos escribimos, y no nos escribimos.\n\nHedda",
+  "fr": "Jory,\n\nalors la tienne retourne à la mer aussi. Nous voilà quittes.\n\nVoici le cavalier qu'il me reste. Il regarde ton pion. Il n'en pense pas grand bien.\n\nTa bouteille a mis cinq mois. Le bateau postal met un jour. Mais alors Olga saurait qu'on s'écrit, et on ne s'écrit pas.\n\nHedda",
+  "ja": "ジョリーへ\n\nそれなら、あなたの瓶も海に返します。これでおあいこ。\n\nこれは、まだ手元にあるほうのナイトです。あなたのポーンを見ています。たいした相手だとは思っていないようです。\n\nあなたの瓶は5か月かかりました。郵便船なら1日です。でもそれだと、わたしたちが手紙を書いているとオルガに知られてしまう。書いてなんかいないのに。\n\nヘッダ",
+  "pt_BR": "Jory,\n\nentão a sua também volta para o mar. Agora estamos quites.\n\nEste é o cavalo que ainda tenho. Ele está olhando para o seu peão. Não achou grande coisa.\n\nSua garrafa levou cinco meses. O barco do correio leva um dia. Mas aí a Olga ia saber que a gente se escreve, e a gente não se escreve.\n\nHedda",
+  "zh_CN": "乔里：\n\n那你的瓶子也回海里去。这下扯平了。\n\n这是我还剩下的那个马。它正看着你的兵。它觉得那兵不怎么样。\n\n你的瓶子漂了五个月。邮船只要一天。可那样奥尔加就会知道我们在写信，而我们没有在写。\n\n赫达"
+ },
+ "Black pawn to d6": {
+  "de": "Schwarzer Bauer nach d6",
+  "es": "Peón negro a d6",
+  "fr": "Pion noir en d6",
+  "ja": "黒のポーン、d6へ",
+  "pt_BR": "Peão preto para d6",
+  "zh_CN": "黑兵走到 d6"
+ },
+ "Hedda,\n\nthis pawn looks after the other pawn. That is called a plan. You should get one.\n\nI thought about it all autumn. I also painted the dock, so don't imagine I was only thinking about you.\n\nThere was a crab in your bottle. It seemed glad to be out of the conversation.\n\nJory": {
+  "de": "Hedda,\n\ndieser Bauer passt auf den anderen Bauern auf. So etwas nennt man einen Plan. Du solltest dir einen zulegen.\n\nIch habe den ganzen Herbst darüber nachgedacht. Den Anleger habe ich auch gestrichen, also bilde dir nicht ein, ich hätte nur an dich gedacht.\n\nIn deiner Flasche war eine Krabbe. Sie schien froh zu sein, aus dem Gespräch heraus zu sein.\n\nJory",
+  "es": "Hedda:\n\nEste peón cuida del otro peón. Eso se llama un plan. Deberías hacerte con uno.\n\nLo pensé todo el otoño. También pinté el embarcadero, así que no te creas que solo pensaba en ti.\n\nEn tu botella había un cangrejo. Parecía alegrarse de salir de la conversación.\n\nJory",
+  "fr": "Hedda,\n\nce pion veille sur l'autre pion. Ça s'appelle un plan. Tu devrais t'en trouver un.\n\nJ'y ai réfléchi tout l'automne. J'ai aussi repeint l'embarcadère, alors ne va pas croire que je ne pensais qu'à toi.\n\nIl y avait un crabe dans ta bouteille. Il avait l'air content de quitter la conversation.\n\nJory",
+  "ja": "ヘッダへ\n\nこのポーンは、もうひとつのポーンを守っている。これを作戦という。そっちもひとつ持つといい。\n\n秋のあいだずっと考えていた。渡し場のペンキも塗ったから、そっちのことばかり考えていたとは思わないように。\n\n瓶の中にカニがいた。この会話から抜けられて、ほっとした様子だった。\n\nジョリー",
+  "pt_BR": "Hedda,\n\neste peão cuida do outro peão. Isso se chama plano. Você devia arranjar um.\n\nPensei nisso o outono inteiro. Também pintei o cais, então não vá imaginar que eu só pensava em você.\n\nTinha um caranguejo na sua garrafa. Pareceu contente de sair da conversa.\n\nJory",
+  "zh_CN": "赫达：\n\n这个兵照应着另一个兵。这叫计划。你也该弄一个。\n\n我想了整整一个秋天。码头我也刷了漆，所以别以为我光想着你。\n\n你的瓶子里有只螃蟹。它好像很高兴不用再听我们说话了。\n\n乔里"
+ },
+ "White bishop to c4": {
+  "de": "Weißer Läufer nach c4",
+  "es": "Alfil blanco a c4",
+  "fr": "Fou blanc en c4",
+  "ja": "白のビショップ、c4へ",
+  "pt_BR": "Bispo branco para c4",
+  "zh_CN": "白象走到 c4"
+ },
+ "Jory,\n\nmy bishop has a lovely view of your king from there.\n\nThe crab was a present. You're welcome.\n\nI have looked at your dock through the telescope. You missed a bit, on the left, behind the ladder. I was not looking for you. You were just in front of it. On Tuesday you waved.\n\nHedda": {
+  "de": "Jory,\n\nmein Läufer hat von dort einen herrlichen Blick auf deinen König.\n\nDie Krabbe war ein Geschenk. Gern geschehen.\n\nIch habe mir deinen Anleger durch das Fernrohr angesehen. Du hast eine Stelle vergessen, links, hinter der Leiter. Ich habe nicht nach dir geschaut. Du warst nur davor. Am Dienstag hast du gewinkt.\n\nHedda",
+  "es": "Jory:\n\nMi alfil tiene desde ahí una vista preciosa de tu rey.\n\nEl cangrejo era un regalo. De nada.\n\nHe mirado tu embarcadero por el telescopio. Te dejaste un trozo, a la izquierda, detrás de la escalera. No te estaba buscando a ti. Es que estabas delante. El martes saludaste con la mano.\n\nHedda",
+  "fr": "Jory,\n\nde là, mon fou a une vue charmante sur ton roi.\n\nLe crabe était un cadeau. De rien.\n\nJ'ai regardé ton embarcadère au télescope. Tu as oublié un coin, à gauche, derrière l'échelle. Ce n'est pas toi que je cherchais. Tu étais juste devant. Mardi, tu as fait signe.\n\nHedda",
+  "ja": "ジョリーへ\n\nわたしのビショップからは、あなたのキングがとてもよく見えます。\n\nカニは贈り物です。お礼はいりません。\n\n望遠鏡であなたの渡し場を見ました。左側の、はしごの裏に塗り残しがあります。あなたを探していたわけではありません。たまたま前に立っていただけ。火曜日に、手をふりましたね。\n\nヘッダ",
+  "pt_BR": "Jory,\n\ndali o meu bispo tem uma vista linda do seu rei.\n\nO caranguejo era um presente. De nada.\n\nOlhei o seu cais pelo telescópio. Você esqueceu um pedaço, à esquerda, atrás da escada. Eu não estava procurando você. Você só estava na frente. Na terça você acenou.\n\nHedda",
+  "zh_CN": "乔里：\n\n从那里看你的王，我的象视野好极了。\n\n螃蟹是礼物。不客气。\n\n我用望远镜看了你的码头。左边梯子后面有一块你漏刷了。我不是在找你。你只是刚好站在前面。星期二你挥了手。\n\n赫达"
+ },
+ "Black bishop to g4": {
+  "de": "Schwarzer Läufer nach g4",
+  "es": "Alfil negro a g4",
+  "fr": "Fou noir en g4",
+  "ja": "黒のビショップ、g4へ",
+  "pt_BR": "Bispo preto para g4",
+  "zh_CN": "黑象走到 g4"
+ },
+ "Hedda,\n\nnow your knight can't move, because your queen is standing behind it. I read about it in a book. You could try one, instead of other people's docks.\n\nI have painted the bit behind the ladder. It needed doing anyway.\n\nThat was not a wave. That was a wasp.\n\nJory": {
+  "de": "Hedda,\n\njetzt kann dein Springer nicht weg, weil deine Dame hinter ihm steht. Das habe ich aus einem Buch. Versuch es auch mal mit einem, statt mit fremden Anlegern.\n\nDie Stelle hinter der Leiter habe ich gestrichen. Das musste sowieso gemacht werden.\n\nDas war kein Winken. Das war eine Wespe.\n\nJory",
+  "es": "Hedda:\n\nAhora tu caballo no puede moverse, porque tu dama está detrás. Lo leí en un libro. Podrías probar con uno, en vez de con los embarcaderos ajenos.\n\nHe pintado el trozo de detrás de la escalera. Había que hacerlo de todos modos.\n\nEso no fue un saludo. Fue una avispa.\n\nJory",
+  "fr": "Hedda,\n\nmaintenant ton cavalier ne peut plus bouger, parce que ta dame est derrière lui. J'ai lu ça dans un livre. Tu pourrais essayer d'en lire un, au lieu de regarder les embarcadères des autres.\n\nJ'ai peint le coin derrière l'échelle. Il fallait le faire de toute façon.\n\nCe n'était pas un signe. C'était une guêpe.\n\nJory",
+  "ja": "ヘッダへ\n\nこれでそっちのナイトは動けない。後ろにクイーンが立っているからだ。本で読んだ。人の渡し場をのぞくかわりに、本でも読んでみるといい。\n\nはしごの裏は塗っておいた。どうせやるつもりだった。\n\nあれは手をふったんじゃない。ハチがいたんだ。\n\nジョリー",
+  "pt_BR": "Hedda,\n\nagora o seu cavalo não pode sair, porque a sua dama está atrás dele. Li isso num livro. Você podia experimentar um, em vez do cais dos outros.\n\nPintei o pedaço atrás da escada. Precisava mesmo.\n\nAquilo não foi um aceno. Foi uma vespa.\n\nJory",
+  "zh_CN": "赫达：\n\n现在你的马动不了了，因为你的后就站在它后面。我是从书上看来的。你也可以看看书，别老看别人的码头。\n\n梯子后面那块我刷好了。反正本来就该刷。\n\n那不是挥手。那是有只黄蜂。\n\n乔里"
+ },
+ "White duck to c3": {
+  "de": "Weiße Ente nach c3",
+  "es": "Pato blanco a c3",
+  "fr": "Canard blanc en c3",
+  "ja": "白のアヒル、c3へ",
+  "pt_BR": "Pato branco para c3",
+  "zh_CN": "白鸭走到 c3"
+ },
+ "Jory,\n\nthe duck has moved. The crew say it squeaked when it landed. They are very fond of it. That makes four years, and still nobody has owned up.\n\nIt was a long winter. Not many boats come past the light now. I counted two, and one of them was a door.\n\nI saw the wasp again on Tuesday. I waved back at it.\n\nHedda": {
+  "de": "Jory,\n\ndie Ente hat gezogen. Die Leute sagen, sie hat beim Landen gequietscht. Sie haben sie sehr gern. Das macht vier Jahre, und noch immer hat es niemand zugegeben.\n\nEs war ein langer Winter. Am Licht kommen nicht mehr viele Boote vorbei. Ich habe zwei gezählt, und eins davon war eine Tür.\n\nAm Dienstag habe ich die Wespe wieder gesehen. Ich habe ihr zurückgewinkt.\n\nHedda",
+  "es": "Jory:\n\nEl pato se ha movido. La gente de la plataforma dice que hizo cuac al posarse. Le tienen mucho cariño. Ya van cuatro años y todavía no ha confesado nadie.\n\nFue un invierno largo. Ya no pasan muchos barcos por la luz. Conté dos, y uno de ellos era una puerta.\n\nEl martes volví a ver a la avispa. Le devolví el saludo.\n\nHedda",
+  "fr": "Jory,\n\nle canard a joué. L'équipe dit qu'il a couiné en se posant. Ils l'aiment beaucoup. Ça fait quatre ans, et toujours personne n'a avoué.\n\nL'hiver a été long. Il ne passe plus beaucoup de bateaux devant le feu. J'en ai compté deux, et l'un des deux était une porte.\n\nMardi, j'ai revu la guêpe. Je lui ai fait signe aussi.\n\nHedda",
+  "ja": "ジョリーへ\n\nアヒルが動きました。置いたとき、キュッと鳴いたそうです。リグの人たちは、あのアヒルが大好きです。これで4年。まだ誰も白状しません。\n\n長い冬でした。この灯りの前を通る船は、もうあまりありません。数えたら2そう。そのうち1そうはドアでした。\n\n火曜日に、またあのハチを見ました。わたしも手をふり返しておきました。\n\nヘッダ",
+  "pt_BR": "Jory,\n\no pato se mexeu. O pessoal diz que ele fez cuém quando pousou. Eles gostam muito dele. Já são quatro anos, e ninguém confessou ainda.\n\nFoi um inverno comprido. Quase não passam mais barcos pela luz. Contei dois, e um deles era uma porta.\n\nNa terça vi a vespa de novo. Acenei de volta para ela.\n\nHedda",
+  "zh_CN": "乔里：\n\n鸭子走了一步。平台上的人说，它落下时吱地叫了一声。他们很喜欢它。已经四年了，还是没有人承认。\n\n这个冬天很长。现在很少有船从灯前经过了。我数到两艘，其中一艘是一扇门。\n\n星期二我又看见那只黄蜂了。我也朝它挥了手。\n\n赫达"
+ },
+ "Black pawn to g6": {
+  "de": "Schwarzer Bauer nach g6",
+  "es": "Peón negro a g6",
+  "fr": "Pion noir en g6",
+  "ja": "黒のポーン、g6へ",
+  "pt_BR": "Peão preto para g6",
+  "zh_CN": "黑兵走到 g6"
+ },
+ "Hedda,\n\nit is a small move. I had a better one, but I spilled tea on it.\n\nThe dock is quiet. In the evenings I play your side as well, to see what you will do. You never do it.\n\nI have looked in the rules. There is nothing in them about ducks. I looked twice, because I had the time.\n\nThe wasp says hello.\n\nJory": {
+  "de": "Hedda,\n\nes ist ein kleiner Zug. Ich hatte einen besseren, aber ich habe Tee darüber geschüttet.\n\nAuf dem Anleger ist es still. Abends spiele ich deine Seite mit, um zu sehen, was du tun wirst. Du tust es nie.\n\nIch habe in den Regeln nachgesehen. Über Enten steht nichts drin. Ich habe zweimal nachgesehen, ich hatte ja Zeit.\n\nDie Wespe lässt grüßen.\n\nJory",
+  "es": "Hedda:\n\nEs una jugada pequeña. Tenía una mejor, pero le tiré el té encima.\n\nEl embarcadero está tranquilo. Por las tardes juego también con tus piezas, para ver qué vas a hacer. Nunca lo haces.\n\nHe mirado en las reglas. No dicen nada de patos. Miré dos veces, porque tenía tiempo.\n\nLa avispa te manda saludos.\n\nJory",
+  "fr": "Hedda,\n\nc'est un petit coup. J'en avais un meilleur, mais j'ai renversé du thé dessus.\n\nL'embarcadère est calme. Le soir, je joue aussi ton camp, pour voir ce que tu vas faire. Tu ne le fais jamais.\n\nJ'ai regardé dans les règles. Il n'y a rien sur les canards. J'ai regardé deux fois, parce que j'avais le temps.\n\nLa guêpe te salue.\n\nJory",
+  "ja": "ヘッダへ\n\n小さな一手だ。もっといい手があったが、お茶をこぼしてしまった。\n\n渡し場は静かだ。夜はそっちの駒も動かして、次にどう来るかを考えている。その通りに来たことは一度もない。\n\n規則も調べた。アヒルのことは何も書いていない。時間があったから、2回調べた。\n\nハチがよろしくと言っている。\n\nジョリー",
+  "pt_BR": "Hedda,\n\né um lance pequeno. Eu tinha um melhor, mas derramei chá nele.\n\nO cais anda quieto. À noite eu jogo também do seu lado, para ver o que você vai fazer. Você nunca faz.\n\nOlhei nas regras. Não tem nada sobre patos. Olhei duas vezes, porque eu tinha tempo.\n\nA vespa manda um oi.\n\nJory",
+  "zh_CN": "赫达：\n\n这是一小步。我本来有更好的一步，可是把茶洒在上面了。\n\n码头很安静。晚上我也替你那边下，看看你会怎么走。你从来不那么走。\n\n我查了规则。里面没有提到鸭子。我查了两遍，因为有的是时间。\n\n黄蜂向你问好。\n\n乔里"
+ },
+ "White knight takes the pawn on e5": {
+  "de": "Weißer Springer schlägt den Bauern auf e5",
+  "es": "El caballo blanco captura el peón de e5",
+  "fr": "Le cavalier blanc prend le pion en e5",
+  "ja": "白のナイト、e5のポーンを取る",
+  "pt_BR": "O cavalo branco captura o peão em e5",
+  "zh_CN": "白马吃掉 e5 的兵"
+ },
+ "Jory,\n\nyes, I know what was standing behind that knight. Yes, I looked. No, I have not been drinking the lamp oil.\n\nI expect you will have something to say about this. Please use a big bottle.\n\nHedda": {
+  "de": "Jory,\n\nja, ich weiß, was hinter diesem Springer stand. Ja, ich habe hingesehen. Nein, ich habe nicht vom Lampenöl getrunken.\n\nIch nehme an, du hast etwas dazu zu sagen. Nimm bitte eine große Flasche.\n\nHedda",
+  "es": "Jory:\n\nSí, sé lo que había detrás de ese caballo. Sí, lo miré. No, no me he bebido el aceite de la lámpara.\n\nSupongo que tendrás algo que decir sobre esto. Usa una botella grande, por favor.\n\nHedda",
+  "fr": "Jory,\n\noui, je sais ce qu'il y avait derrière ce cavalier. Oui, j'ai regardé. Non, je n'ai pas bu l'huile de la lampe.\n\nJe suppose que tu auras quelque chose à dire là-dessus. Prends une grande bouteille, s'il te plaît.\n\nHedda",
+  "ja": "ジョリーへ\n\nええ、あのナイトの後ろに何が立っていたかは知っています。ええ、ちゃんと見ました。いいえ、ランプの油を飲んだりはしていません。\n\nきっと言いたいことがあるでしょう。大きな瓶を使ってください。\n\nヘッダ",
+  "pt_BR": "Jory,\n\nsim, eu sei o que estava atrás daquele cavalo. Sim, eu olhei. Não, eu não andei bebendo o óleo da lâmpada.\n\nImagino que você vá ter algo a dizer sobre isso. Use uma garrafa grande, por favor.\n\nHedda",
+  "zh_CN": "乔里：\n\n对，我知道那个马后面站着谁。对，我看过了。没有，我没有喝灯油。\n\n我想你对这一步会有话要说。请用个大瓶子。\n\n赫达"
+ },
+ "Black bishop takes the QUEEN on d1": {
+  "de": "Schwarzer Läufer schlägt die DAME auf d1",
+  "es": "El alfil negro captura la DAMA de d1",
+  "fr": "Le fou noir prend la DAME en d1",
+  "ja": "黒のビショップ、d1の「クイーン」を取る",
+  "pt_BR": "O bispo preto captura a DAMA em d1",
+  "zh_CN": "黑象吃掉 d1 的“后”"
+ },
+ "HEDDA!\n\nYour queen! I read your letter eleven times to be sure. Then I ran round the dock. Then I told everybody. There are only four of us left, so it didn't take long.\n\nSeven years I have waited for this. I shall be unbearable.\n\nAre you all right, though? It isn't like you. If you are ill, light the lamp twice. I'll be looking.\n\nJory": {
+  "de": "HEDDA!\n\nDeine Dame! Ich habe deinen Brief elfmal gelesen, um sicher zu sein. Dann bin ich um den Anleger gerannt. Dann habe ich es allen erzählt. Wir sind nur noch zu viert, es ging also schnell.\n\nSieben Jahre habe ich darauf gewartet. Ich werde unausstehlich sein.\n\nGeht es dir denn gut? Das passt gar nicht zu dir. Wenn du krank bist, mach die Lampe zweimal an. Ich schaue hin.\n\nJory",
+  "es": "¡HEDDA!\n\n¡Tu dama! Leí tu carta once veces para asegurarme bien. Luego di una vuelta corriendo al embarcadero. Luego se lo conté a todo el mundo. Solo quedamos cuatro, así que acabé pronto.\n\nSiete años llevo esperando esto. Voy a estar insoportable.\n\nPero ¿estás bien? No es propio de ti. Si te encuentras mal, enciende la lámpara dos veces. Estaré mirando.\n\nJory",
+  "fr": "HEDDA !\n\nTa dame ! J'ai lu ta lettre onze fois pour en avoir le cœur net. Puis j'ai fait le tour de l'embarcadère en courant. Puis je l'ai dit à tout le monde. Nous ne sommes plus que quatre, alors ça n'a pas été long.\n\nSept ans que j'attends ça. Je vais être insupportable.\n\nEst-ce que tu vas bien, au moins ? Ça ne te ressemble pas. Si tu es malade, allume la lampe deux fois. Je regarderai.\n\nJory",
+  "ja": "ヘッダ！\n\nクイーンだぞ！間違いないかと、手紙を11回読んだ。それから渡し場を走ってひと回りした。それから全員に話した。もう4人しか残っていないから、すぐ終わった。\n\n7年間、これを待っていた。しばらくは手がつけられないほど自慢するつもりだ。\n\nところで、大丈夫なのか？ らしくない手だ。もし具合が悪いなら、灯りを2回つけてくれ。見ているから。\n\nジョリー",
+  "pt_BR": "HEDDA!\n\nA sua dama! Li a sua carta onze vezes para ter certeza. Depois corri em volta do cais. Depois contei para todo mundo. Só sobramos quatro, então não demorou.\n\nFaz sete anos que espero por isso. Vou ficar insuportável.\n\nMas está tudo bem com você? Isso não é do seu feitio. Se estiver doente, acenda a lâmpada duas vezes. Vou estar olhando.\n\nJory",
+  "zh_CN": "赫达！\n\n你的后！你的信我读了十一遍才敢相信。然后我绕着码头跑了一圈。然后我告诉了所有人。我们只剩四个人了，所以没花多久。\n\n这一天我等了七年。我会得意得让人受不了。\n\n不过，你还好吗？这不像你。要是你病了，就把灯点亮两次。我会看着的。\n\n乔里"
+ },
+ "White bishop takes the pawn on f7. Check.": {
+  "de": "Weißer Läufer schlägt den Bauern auf f7. Schach.",
+  "es": "El alfil blanco captura el peón de f7. Jaque.",
+  "fr": "Le fou blanc prend le pion en f7. Échec.",
+  "ja": "白のビショップ、f7のポーンを取る。チェック。",
+  "pt_BR": "O bispo branco captura o peão em f7. Xeque.",
+  "zh_CN": "白象吃掉 f7 的兵。将军。"
+ },
+ "Jory,\n\nI am not ill. But I lit the lamp twice, to see if you really would be looking. You were on the dock before I got to the window.\n\nNow count the squares your king can go to. Take your time. It won't take much.\n\nThey have written to me about the last ferry. I told them I can't leave. I am in the middle of a game.\n\nHedda": {
+  "de": "Jory,\n\nich bin nicht krank. Aber ich habe die Lampe zweimal angemacht, um zu sehen, ob du wirklich hinschaust. Du warst auf dem Anleger, bevor ich am Fenster war.\n\nJetzt zähl die Felder, auf die dein König kann. Lass dir Zeit. Viel brauchst du nicht.\n\nSie haben mir wegen der letzten Fähre geschrieben. Ich habe gesagt, ich kann nicht weg. Ich bin mitten in einer Partie.\n\nHedda",
+  "es": "Jory:\n\nNo me encuentro mal. Pero encendí la lámpara dos veces, para ver si de verdad estabas mirando. Ya estabas en el embarcadero antes de que yo llegara a la ventana.\n\nAhora cuenta las casillas a las que puede ir tu rey. Tómate tu tiempo. No hará falta mucho.\n\nMe han escrito por lo del último ferri. Les dije que no puedo irme. Estoy en mitad de una partida.\n\nHedda",
+  "fr": "Jory,\n\nje ne suis pas malade. Mais j'ai allumé la lampe deux fois, pour voir si tu regardais vraiment. Tu étais sur l'embarcadère avant que j'arrive à la fenêtre.\n\nMaintenant, compte les cases où ton roi peut aller. Prends ton temps. Il n'en faudra pas beaucoup.\n\nOn m'a écrit au sujet du dernier bac. J'ai répondu que je ne pouvais pas partir. Je suis au milieu d'une partie.\n\nHedda",
+  "ja": "ジョリーへ\n\n具合は悪くありません。でも、灯りは2回つけました。本当に見ているのか、確かめたくて。わたしが窓に着くより先に、あなたはもう渡し場に出ていました。\n\nさあ、あなたのキングが行けるマスを数えてみて。ゆっくりどうぞ。そんなに時間はかからないはず。\n\n最後の渡し船のことで手紙が来ました。わたしは行けませんと答えました。勝負の途中ですから。\n\nヘッダ",
+  "pt_BR": "Jory,\n\nnão estou doente. Mas acendi a lâmpada duas vezes, para ver se você estaria mesmo olhando. Você já estava no cais antes de eu chegar à janela.\n\nAgora conte as casas para onde o seu rei pode ir. Não tenha pressa. Não vai demorar muito.\n\nEles me escreveram sobre a última balsa. Eu disse que não posso ir. Estou no meio de uma partida.\n\nHedda",
+  "zh_CN": "乔里：\n\n我没有生病。不过我把灯点亮了两次，想看看你是不是真的在看。我还没走到窗前，你已经在码头上了。\n\n现在数数你的王能走到哪些格子。慢慢来。用不了多久的。\n\n他们写信跟我说了最后一班渡船的事。我说我走不开。我正下着一盘棋呢。\n\n赫达"
+ },
+ "Black king to e7": {
+  "de": "Schwarzer König nach e7",
+  "es": "Rey negro a e7",
+  "fr": "Roi noir en e7",
+  "ja": "黒のキング、e7へ",
+  "pt_BR": "Rei preto para e7",
+  "zh_CN": "黑王走到 e7"
+ },
+ "Hedda,\n\nit is the only square I have. I counted for a week and it stayed one.\n\nI can see your next move. I think I saw it when I took the queen. You will make it, and then the game is over, and I have no reason to go and look at the water in the morning.\n\nSo here is your knight. I took it that Sunday, so that you would have to write and ask for it back. You did, for nine years. I copied out every letter before I threw it in.\n\nIt is your move. There is no hurry.\n\nJory": {
+  "de": "Hedda,\n\nes ist das einzige Feld, das ich habe. Ich habe eine Woche lang gezählt, und es blieb bei einem.\n\nIch sehe deinen nächsten Zug. Ich glaube, ich sah ihn schon, als ich die Dame nahm. Du wirst ihn machen, und dann ist die Partie vorbei, und ich habe keinen Grund mehr, morgens nach dem Wasser zu sehen.\n\nAlso, hier ist dein Springer. Ich habe ihn an dem Sonntag mitgenommen, damit du mir schreiben und ihn zurückverlangen musst. Das hast du getan, neun Jahre lang. Ich habe jeden Brief abgeschrieben, bevor ich ihn hineinwarf.\n\nDu bist am Zug. Es eilt nicht.\n\nJory",
+  "es": "Hedda:\n\nEs la única casilla que tengo. Conté durante una semana y siguió siendo una.\n\nVeo tu próxima jugada. Creo que ya la vi cuando capturé la dama. La harás, y entonces se acabará la partida, y yo no tendré motivo para ir a mirar el agua por la mañana.\n\nAsí que aquí tienes tu caballo. Me lo llevé aquel domingo, para que tuvieras que escribirme y pedírmelo. Lo hiciste, durante nueve años. Copié todas las cartas antes de tirarlas al mar.\n\nTe toca. No hay prisa.\n\nJory",
+  "fr": "Hedda,\n\nc'est la seule case que j'ai. J'ai compté pendant une semaine, et il n'y en avait toujours qu'une.\n\nJe vois ton prochain coup. Je crois que je l'ai vu en prenant la dame. Tu vas le jouer, et la partie sera finie, et je n'aurai plus de raison d'aller regarder l'eau le matin.\n\nAlors voici ton cavalier. Je l'ai pris ce dimanche-là, pour que tu doives m'écrire et le réclamer. Tu l'as fait, pendant neuf ans. J'ai recopié chaque lettre avant de la jeter à l'eau.\n\nC'est à toi de jouer. Rien ne presse.\n\nJory",
+  "ja": "ヘッダへ\n\n行けるマスはここしかない。1週間数えたが、ずっとひとつのままだった。\n\n次の手はわかっている。クイーンを取ったときには、もう見えていたと思う。その手が来れば勝負は終わりだ。そうしたら、朝、海を見に行く理由がなくなる。\n\nだから、ナイトを返す。あの日曜日に持って帰った。返してくれと、手紙を書いてもらいたかったからだ。そのとおり、9年も書いてくれた。手紙は海に投げる前に、全部書き写してある。\n\nそっちの番だ。急がなくていい。\n\nジョリー",
+  "pt_BR": "Hedda,\n\né a única casa que eu tenho. Contei durante uma semana, e continuou sendo uma.\n\nEstou vendo o seu próximo lance. Acho que já vi quando capturei a dama. Você vai fazer esse lance, e aí a partida acaba, e eu não vou ter motivo para ir olhar a água de manhã.\n\nEntão aqui está o seu cavalo. Peguei naquele domingo, para você ter que me escrever e pedir de volta. Você escreveu, durante nove anos. Copiei cada carta antes de jogar no mar.\n\nÉ a sua vez. Não tem pressa.\n\nJory",
+  "zh_CN": "赫达：\n\n我只剩这一格可走。我数了一个星期，还是只有一格。\n\n你的下一步我看得见。大概在吃掉后的时候，我就看见了。你会走那一步，然后棋就下完了，我早上也就没有理由去看海了。\n\n所以，这是你的马。那个星期天是我拿走的，这样你就得写信来要。你真的写了，写了九年。每封信扔回海里之前，我都抄了一份。\n\n该你走了。不着急。\n\n乔里"
+ },
+ "White duck to d5. Checkmate.": {
+  "de": "Weiße Ente nach d5. Schachmatt.",
+  "es": "Pato blanco a d5. Jaque mate.",
+  "fr": "Canard blanc en d5. Échec et mat.",
+  "ja": "白のアヒル、d5へ。チェックメイト。",
+  "pt_BR": "Pato branco para d5. Xeque-mate.",
+  "zh_CN": "白鸭走到 d5。将死。"
+ },
+ "Jory,\n\nI have had this move ready since you took my queen. I never sent it. If I win, you stop writing.\n\nI knew about the knight. It was sticking out of your pocket.\n\nThey have put us on the ferry on Friday, and I asked for the seat next to yours. Bring the letters. I'll bring something to talk about that isn't chess.\n\nWhoever finds this: I put the pieces back to the start, so that you had to read it all first. I hope you made the move for me. I would like to have won.\n\nHedda": {
+  "de": "Jory,\n\ndiesen Zug habe ich fertig, seit du meine Dame genommen hast. Ich habe ihn nie abgeschickt. Wenn ich gewinne, hörst du auf zu schreiben.\n\nDas mit dem Springer wusste ich. Er schaute aus deiner Tasche.\n\nSie haben uns für Freitag auf die Fähre gesetzt, und ich habe um den Platz neben dir gebeten. Bring die Briefe mit. Ich bringe etwas zum Reden mit, das nicht Schach ist.\n\nWer immer das hier findet: Ich habe die Figuren wieder an den Anfang gestellt, damit du erst alles lesen musstest. Ich hoffe, du hast den Zug für mich gemacht. Ich hätte gern gewonnen.\n\nHedda",
+  "es": "Jory:\n\nTengo esta jugada lista desde que capturaste mi dama. Nunca la envié. Si gano, dejas de escribir.\n\nLo del caballo lo sabía. Te asomaba del bolsillo.\n\nNos han puesto en el ferri del viernes, y he pedido el asiento de al lado del tuyo. Trae las cartas. Yo llevaré algo de que hablar que no sea ajedrez.\n\nA quien encuentre esto: volví a poner las piezas al principio, para que antes tuvieras que leerlo todo. Espero que hicieras la jugada por mí. Me habría gustado ganar.\n\nHedda",
+  "fr": "Jory,\n\nj'ai ce coup tout prêt depuis que tu as pris ma dame. Je ne l'ai jamais envoyé. Si je gagne, tu arrêtes d'écrire.\n\nPour le cavalier, je savais. Il dépassait de ta poche.\n\nOn nous a mis sur le bac de vendredi, et j'ai demandé le siège à côté du tien. Apporte les lettres. J'apporterai un sujet de conversation qui ne soit pas les échecs.\n\nÀ qui trouvera ceci : j'ai remis les pièces au début, pour qu'il faille d'abord tout lire. J'espère que tu as joué le coup pour moi. J'aurais bien aimé gagner.\n\nHedda",
+  "ja": "ジョリーへ\n\nこの手は、あなたがクイーンを取ったときから用意してありました。でも、送りませんでした。わたしが勝ったら、あなたは手紙をやめてしまうから。\n\nナイトのことは知っていました。あなたのポケットから、はみ出していましたよ。\n\nわたしたちは金曜日の渡し船に乗ることになりました。席はあなたの隣をお願いしておきました。手紙を持ってきてください。わたしは、チェスではない話を何か持っていきます。\n\nこれを見つけた人へ。駒は最初の位置に戻しておきました。先に全部読んでもらいたかったのです。わたしの代わりに、最後の一手を指してくれたでしょうか。勝ってみたかったのです。\n\nヘッダ",
+  "pt_BR": "Jory,\n\neste lance está pronto desde que você capturou a minha dama. Nunca enviei. Se eu ganhar, você para de escrever.\n\nEu sabia do cavalo. Ele estava aparecendo no seu bolso.\n\nColocaram a gente na balsa de sexta, e eu pedi o lugar ao lado do seu. Traga as cartas. Eu levo algum assunto que não seja xadrez.\n\nPara quem encontrar isto: pus as peças de volta no começo, para você ter que ler tudo primeiro. Espero que tenha feito o lance por mim. Eu gostaria de ter ganhado.\n\nHedda",
+  "zh_CN": "乔里：\n\n从你吃掉我的后那天起，这一步我就准备好了。我一直没有寄出去。我要是赢了，你就不写信了。\n\n马的事我早就知道。它从你口袋里露出来了。\n\n他们把我们安排在星期五的渡船上，我要了你旁边的座位。把那些信带上。我会带点别的话题，不谈棋。\n\n致找到这张纸的人：我把棋子摆回了开局，这样你得先把信都读完。希望你替我走了这一步。我还是挺想赢的。\n\n赫达"
+ },
+ "A chess board on a crate, all set up. The pieces are caps, nuts, taps and spark plugs. One white knight is a rubber duck.\n\nNobody has moved yet.": {
+  "de": "Ein Schachbrett auf einer Kiste, fertig aufgestellt. Die Figuren sind Kronkorken, Muttern, Wasserhähne und Zündkerzen. Ein weißer Springer ist eine Gummiente.\n\nNoch hat niemand gezogen.",
+  "es": "Un tablero de ajedrez sobre un cajón, con todo colocado. Las piezas son chapas, tuercas, grifos y bujías. Un caballo blanco es un pato de goma.\n\nTodavía no ha movido nadie.",
+  "fr": "Un échiquier sur une caisse, tout est en place. Les pièces sont des capsules, des écrous, des robinets et des bougies de moteur. Un des cavaliers blancs est un canard en caoutchouc.\n\nPersonne n'a encore joué.",
+  "ja": "木箱の上のチェス盤。駒は全部並んでいる。駒は、瓶のふた、ナット、蛇口、点火プラグ。白のナイトのひとつは、ゴムのアヒルだ。\n\nまだ誰も動かしていない。",
+  "pt_BR": "Um tabuleiro de xadrez em cima de um caixote, todo arrumado. As peças são tampinhas, porcas, torneiras e velas de motor. Um dos cavalos brancos é um pato de borracha.\n\nNinguém jogou ainda.",
+  "zh_CN": "箱子上摆着一副国际象棋，棋子都放好了。棋子是瓶盖、螺母、水龙头和火花塞。有一个白马是橡皮鸭。\n\n还没有人走过棋。"
+ },
+ "One white pawn has gone forward. It looks lonely.": {
+  "de": "Ein weißer Bauer ist vorgerückt. Er sieht einsam aus.",
+  "es": "Un peón blanco ha avanzado. Parece que está muy solo.",
+  "fr": "Un pion blanc s'est avancé. Il a l'air bien seul.",
+  "ja": "白のポーンがひとつ、前に出た。さびしそうだ。",
+  "pt_BR": "Um peão branco avançou. Parece solitário.",
+  "zh_CN": "一个白兵向前走了。它看起来有点孤单。"
+ },
+ "Two bottle caps, nose to nose. Neither of them is going to say sorry first.": {
+  "de": "Zwei Kronkorken, Nase an Nase. Keiner von beiden wird sich zuerst entschuldigen.",
+  "es": "Dos chapas, cara a cara. Ninguna de las dos va a pedir perdón primero.",
+  "fr": "Deux capsules, nez à nez. Aucune des deux ne s'excusera la première.",
+  "ja": "瓶のふたがふたつ、向かい合っている。どちらも、先にあやまる気はなさそうだ。",
+  "pt_BR": "Duas tampinhas, cara a cara. Nenhuma das duas vai pedir desculpas primeiro.",
+  "zh_CN": "两个瓶盖，脸对着脸。谁都不肯先道歉。"
+ },
+ "A white knight is out. It is a tap. It is a very good tap.": {
+  "de": "Ein weißer Springer ist draußen. Er ist ein Wasserhahn. Ein sehr guter Wasserhahn.",
+  "es": "Ha salido un caballo blanco. Es un grifo. Es un grifo muy bueno.",
+  "fr": "Un cavalier blanc est sorti. C'est un robinet. C'est un très bon robinet.",
+  "ja": "白のナイトが出てきた。蛇口だ。とてもいい蛇口だ。",
+  "pt_BR": "Um cavalo branco saiu. É uma torneira. É uma torneira muito boa.",
+  "zh_CN": "一个白马出来了。它是水龙头。是个很好的水龙头。"
+ },
+ "Black has a plan now. It is two bottle caps.": {
+  "de": "Schwarz hat jetzt einen Plan. Er besteht aus zwei Kronkorken.",
+  "es": "Las negras ya tienen un plan. Son dos chapas.",
+  "fr": "Les noirs ont un plan, maintenant. Ce sont deux capsules.",
+  "ja": "黒に作戦ができた。瓶のふた、ふたつ分の作戦だ。",
+  "pt_BR": "As pretas agora têm um plano. São duas tampinhas.",
+  "zh_CN": "黑方现在有计划了。计划就是两个瓶盖。"
+ },
+ "The white bishop is staring down the whole board at Black's king.": {
+  "de": "Der weiße Läufer starrt über das ganze Brett auf den schwarzen König.",
+  "es": "El alfil blanco mira fijamente al rey negro desde la otra punta del tablero.",
+  "fr": "Le fou blanc fixe le roi noir à travers tout l'échiquier.",
+  "ja": "白のビショップが、盤のはるか向こうから黒のキングをじっと見ている。",
+  "pt_BR": "O bispo branco encara o rei preto do outro lado do tabuleiro.",
+  "zh_CN": "白象隔着整个棋盘，死死盯着黑王。"
+ },
+ "Black's bishop is leaning on the white knight. The white queen stands right behind it.": {
+  "de": "Der schwarze Läufer bedrängt den weißen Springer. Gleich dahinter steht die weiße Dame.",
+  "es": "El alfil negro presiona al caballo blanco. La dama blanca está justo detrás.",
+  "fr": "Le fou noir fait pression sur le cavalier blanc. La dame blanche est juste derrière.",
+  "ja": "黒のビショップが白のナイトをにらんでいる。そのすぐ後ろに、白のクイーンが立っている。",
+  "pt_BR": "O bispo preto pressiona o cavalo branco. A dama branca está logo atrás dele.",
+  "zh_CN": "黑象压着白马。白后就站在它后面。"
+ },
+ "The duck has moved. It sits on c3 as if it had always been a horse.": {
+  "de": "Die Ente hat gezogen. Sie sitzt auf c3, als wäre sie schon immer ein Pferd gewesen.",
+  "es": "El pato se ha movido. Está en c3 como si toda la vida hubiera sido un caballo.",
+  "fr": "Le canard a joué. Il est assis en c3 comme s'il avait toujours été un cheval.",
+  "ja": "アヒルが動いた。ずっと前から馬だったような顔で、c3に座っている。",
+  "pt_BR": "O pato se mexeu. Está em c3 como se sempre tivesse sido um cavalo.",
+  "zh_CN": "鸭子走了一步。它坐在 c3 上，好像自己一直都是匹马。"
+ },
+ "A small move for Black. There is a tea stain on g6.": {
+  "de": "Ein kleiner Zug für Schwarz. Auf g6 ist ein Teefleck.",
+  "es": "Una jugada pequeña de las negras. Hay una mancha de té en g6.",
+  "fr": "Un petit coup pour les noirs. Il y a une tache de thé en g6.",
+  "ja": "黒の小さな一手。g6にお茶のしみがある。",
+  "pt_BR": "Um lance pequeno das pretas. Tem uma mancha de chá em g6.",
+  "zh_CN": "黑方走了一小步。g6 上有一块茶渍。"
+ },
+ "The white knight has jumped away and left the white queen standing there. That can't be right.": {
+  "de": "Der weiße Springer ist weggesprungen und hat die weiße Dame einfach stehen lassen. Das kann nicht stimmen.",
+  "es": "El caballo blanco ha saltado y ha dejado ahí sola a la dama blanca. Eso no puede estar bien.",
+  "fr": "Le cavalier blanc a sauté plus loin et laissé la dame blanche toute seule. Il doit y avoir une erreur.",
+  "ja": "白のナイトが、白のクイーンを残して跳んでいった。そんなはずはない。",
+  "pt_BR": "O cavalo branco saltou para longe e deixou a dama branca ali parada. Isso não pode estar certo.",
+  "zh_CN": "白马跳开了，把白后留在了那里。这不对劲吧。"
+ },
+ "The white queen lies beside the board. It takes a moment to see that White isn't worried.": {
+  "de": "Die weiße Dame liegt neben dem Brett. Erst auf den zweiten Blick sieht man, dass Weiß sich keine Sorgen macht.",
+  "es": "La dama blanca está fuera del tablero. Hace falta un momento para ver que las blancas no están preocupadas.",
+  "fr": "La dame blanche est à côté de l'échiquier. Il faut un moment pour voir que les blancs ne s'inquiètent pas.",
+  "ja": "白のクイーンは盤の横にいる。しばらく見ていると、白があわてていないことに気づく。",
+  "pt_BR": "A dama branca está ao lado do tabuleiro. Leva um instante para perceber que as brancas não estão preocupadas.",
+  "zh_CN": "白后躺在棋盘旁边。要看一会儿才会发现，白方一点也不担心。"
+ },
+ "Check. Black's king has one square left. Count them again: one.": {
+  "de": "Schach. Der schwarze König hat noch ein Feld. Zähl noch mal nach: eins.",
+  "es": "Jaque. Al rey negro le queda una casilla. Cuéntalas otra vez: una.",
+  "fr": "Échec. Il reste une case au roi noir. Recompte : une.",
+  "ja": "チェック。黒のキングが行けるマスは、あとひとつ。もう一度数えても、ひとつ。",
+  "pt_BR": "Xeque. O rei preto só tem uma casa. Conte de novo: uma.",
+  "zh_CN": "将军。黑王只剩一格可走。再数一遍：一格。"
+ },
+ "Black's king stands on e7. There is nothing left to do but win.\n\nThe duck is looking at d5.": {
+  "de": "Der schwarze König steht auf e7. Jetzt bleibt nur noch eins: gewinnen.\n\nDie Ente schaut auf d5.",
+  "es": "El rey negro está en e7. Ya no queda nada que hacer, salvo ganar.\n\nEl pato está mirando a d5.",
+  "fr": "Le roi noir est en e7. Il ne reste plus qu'à gagner.\n\nLe canard regarde d5.",
+  "ja": "黒のキングはe7にいる。あとは勝つだけだ。\n\nアヒルがd5を見ている。",
+  "pt_BR": "O rei preto está em e7. Só falta ganhar.\n\nO pato está olhando para d5.",
+  "zh_CN": "黑王站在 e7。现在只剩一件事：赢。\n\n鸭子正看着 d5。"
+ },
+ "Checkmate, by a duck.\n\nBlack's king is lying down. It doesn't look unhappy about it.": {
+  "de": "Schachmatt, durch eine Ente.\n\nDer schwarze König hat sich hingelegt. Unglücklich sieht er nicht aus.",
+  "es": "Jaque mate, de un pato.\n\nEl rey negro está tumbado. No parece que le importe.",
+  "fr": "Échec et mat, par un canard.\n\nLe roi noir est couché. Il n'a pas l'air malheureux.",
+  "ja": "アヒルのチェックメイト。\n\n黒のキングが横になっている。残念そうには見えない。",
+  "pt_BR": "Xeque-mate, dado por um pato.\n\nO rei preto está deitado. Não parece triste com isso.",
+  "zh_CN": "将死，是鸭子干的。\n\n黑王躺下了。它看起来并没有不高兴。"
+ },
+ "On the slate: \"Waiting for the post.\"": {
+  "de": "Auf der Schiefertafel: „Warten auf die Post.“",
+  "es": "En la pizarra: «Esperando el correo».",
+  "fr": "Sur l'ardoise : « On attend le courrier. »",
+  "ja": "石板には「郵便待ち」と書いてある。",
+  "pt_BR": "Na lousa: “Esperando o correio.”",
+  "zh_CN": "石板上写着：“等邮件。”"
+ },
+ "On the slate: \"No bottle yet from %s.\"": {
+  "de": "Auf der Schiefertafel: „Noch keine Flasche von: %s.“",
+  "es": "En la pizarra: «Aún sin botella de: %s».",
+  "fr": "Sur l'ardoise : « Pas encore de bouteille de : %s. »",
+  "ja": "石板には「まだ瓶が来ない場所：%s」と書いてある。",
+  "pt_BR": "Na lousa: “Ainda sem garrafa de: %s.”",
+  "zh_CN": "石板上写着：“还没有瓶子来的地方：%s。”"
+ },
+ "BOTTLE %d OF %d": {
+  "de": "FLASCHE %d VON %d",
+  "es": "BOTELLA %d DE %d",
+  "fr": "BOUTEILLE %d SUR %d",
+  "ja": "瓶 %d / %d",
+  "pt_BR": "GARRAFA %d DE %d",
+  "zh_CN": "瓶子 %d / %d"
+ },
+ "open the bottle": {
+  "de": "die Flasche öffnen",
+  "es": "abrir la botella",
+  "fr": "ouvrir la bouteille",
+  "ja": "瓶を開ける",
+  "pt_BR": "abrir a garrafa",
+  "zh_CN": "打开瓶子"
+ },
+ "Something over there went clink.": {
+  "de": "Da drüben hat etwas geklirrt.",
+  "es": "Algo ha tintineado por ahí.",
+  "fr": "Quelque chose a tinté là-bas.",
+  "ja": "あっちで何かがカチンと鳴った。",
+  "pt_BR": "Alguma coisa tilintou ali.",
+  "zh_CN": "那边有什么东西叮了一声。"
+ },
+ "Was it me?": {
+  "de": "War ich das?",
+  "es": "¿He sido yo?",
+  "fr": "C'était moi ?",
+  "ja": "もしかして、自分？",
+  "pt_BR": "Fui eu?",
+  "zh_CN": "是我吗？"
+ },
+ "Not this time.": {
+  "de": "Diesmal nicht.",
+  "es": "Esta vez no.",
+  "fr": "Pas cette fois.",
+  "ja": "今回はちがうよ。",
+  "pt_BR": "Desta vez não.",
+  "zh_CN": "这次不是。"
+ },
+ "That clink again. I thought they had stopped writing.": {
+  "de": "Wieder dieses Klirren. Ich dachte, sie hätten aufgehört zu schreiben.",
+  "es": "Otra vez ese tintineo. Creía que habían dejado de escribirse.",
+  "fr": "Encore ce tintement. Je croyais qu'ils avaient arrêté de s'écrire.",
+  "ja": "またあのカチンという音。手紙はもう終わったのかと思ってた。",
+  "pt_BR": "Aquele tilintar de novo. Achei que eles tinham parado de escrever.",
+  "zh_CN": "又是那个叮声。我还以为他们不写了。"
+ },
+ "Maybe the sea is slow.": {
+  "de": "Vielleicht ist das Meer langsam.",
+  "es": "Quizá el mar es lento.",
+  "fr": "La mer est peut-être lente.",
+  "ja": "海がのんびりしてるのかも。",
+  "pt_BR": "Talvez o mar seja lento.",
+  "zh_CN": "也许是海太慢了。"
+ },
+ "Clink. That's number twelve.": {
+  "de": "Klirr. Das ist Nummer zwölf.",
+  "es": "Clinc. Esa es la número doce.",
+  "fr": "Cling. C'est la numéro douze.",
+  "ja": "カチン。これで12本目。",
+  "pt_BR": "Tlim. É a número doze.",
+  "zh_CN": "叮。这是第十二个。"
+ },
+ "Is it Hedda or Jory?": {
+  "de": "Ist es Hedda oder Jory?",
+  "es": "¿Es de Hedda o de Jory?",
+  "fr": "C'est Hedda ou Jory ?",
+  "ja": "ヘッダかな、ジョリーかな？",
+  "pt_BR": "É de Hedda ou de Jory?",
+  "zh_CN": "是赫达还是乔里？"
+ },
+ "It's Jory's turn.": {
+  "de": "Jory ist dran.",
+  "es": "Le toca a Jory.",
+  "fr": "C'est le tour de Jory.",
+  "ja": "ジョリーの番だよ。",
+  "pt_BR": "É a vez de Jory.",
+  "zh_CN": "轮到乔里了。"
+ },
+ "The board from the letter is still standing at %s.": {
+  "de": "Das Brett aus dem Brief steht noch da: %s.",
+  "es": "El tablero de la carta sigue en su sitio: %s.",
+  "fr": "L'échiquier de la lettre est toujours en place : %s.",
+  "ja": "手紙に出てきた盤は、まだ%sにある。",
+  "pt_BR": "O tabuleiro da carta continua no lugar: %s.",
+  "zh_CN": "信里说的棋盘还在%s。"
+ },
+ "Six bottles so far. The sea takes its time with the rest.": {
+  "de": "Bisher sechs Flaschen. Mit den übrigen lässt sich das Meer Zeit.",
+  "es": "Seis botellas por ahora. Con las demás, el mar se toma su tiempo.",
+  "fr": "Six bouteilles pour l'instant. Pour les autres, la mer prend son temps.",
+  "ja": "瓶はこれで6本。残りは、海がゆっくり運んでくる。",
+  "pt_BR": "Seis garrafas até agora. Com as outras, o mar não tem pressa.",
+  "zh_CN": "目前有六个瓶子。剩下的，大海会慢慢送来。"
+ },
+ "That was the last bottle. The next move is yours, at %s.": {
+  "de": "Das war die letzte Flasche. Der nächste Zug gehört dir: %s.",
+  "es": "Era la última botella. La próxima jugada es tuya: %s.",
+  "fr": "C'était la dernière bouteille. Le prochain coup est à toi : %s.",
+  "ja": "これが最後の瓶だった。次の一手はきみの番。場所は%s。",
+  "pt_BR": "Essa foi a última garrafa. O próximo lance é seu: %s.",
+  "zh_CN": "这是最后一个瓶子。下一步由你来走，在%s。"
+ },
+ "make the last move": {
+  "de": "den letzten Zug machen",
+  "es": "hacer la última jugada",
+  "fr": "jouer le dernier coup",
+  "ja": "最後の一手を指す",
+  "pt_BR": "fazer o último lance",
+  "zh_CN": "走最后一步"
+ },
+ "read the note in the duck": {
+  "de": "den Zettel in der Ente lesen",
+  "es": "leer la nota del pato",
+  "fr": "lire le mot dans le canard",
+  "ja": "アヒルの中のメモを読む",
+  "pt_BR": "ler o bilhete no pato",
+  "zh_CN": "读鸭子里的便条"
+ },
+ "read Hedda's note again": {
+  "de": "Heddas Zettel noch einmal lesen",
+  "es": "leer otra vez la nota de Hedda",
+  "fr": "relire le mot de Hedda",
+  "ja": "ヘッダのメモをもう一度読む",
+  "pt_BR": "ler de novo o bilhete de Hedda",
+  "zh_CN": "再读一遍赫达的便条"
+ },
+ "look at the chess board": {
+  "de": "das Schachbrett ansehen",
+  "es": "mirar el tablero de ajedrez",
+  "fr": "regarder l'échiquier",
+  "ja": "チェス盤を見る",
+  "pt_BR": "olhar o tabuleiro de xadrez",
+  "zh_CN": "看看棋盘"
+ },
+ "IN THE DUCK": {
+  "de": "IN DER ENTE",
+  "es": "DENTRO DEL PATO",
+  "fr": "DANS LE CANARD",
+  "ja": "アヒルの中",
+  "pt_BR": "DENTRO DO PATO",
+  "zh_CN": "鸭子里"
+ },
+ "THE BOARD": {
+  "de": "DAS BRETT",
+  "es": "EL TABLERO",
+  "fr": "L'ÉCHIQUIER",
+  "ja": "チェス盤",
+  "pt_BR": "O TABULEIRO",
+  "zh_CN": "棋盘"
+ },
+ "White has won": {
+  "de": "Weiß hat gewonnen",
+  "es": "Ganan las blancas",
+  "fr": "Les blancs ont gagné",
+  "ja": "白の勝ち",
+  "pt_BR": "As brancas venceram",
+  "zh_CN": "白方赢了"
+ },
+ "White to move": {
+  "de": "Weiß ist am Zug",
+  "es": "Juegan las blancas",
+  "fr": "Aux blancs de jouer",
+  "ja": "白の番",
+  "pt_BR": "As brancas jogam",
+  "zh_CN": "轮到白方"
+ },
+ "Black to move": {
+  "de": "Schwarz ist am Zug",
+  "es": "Juegan las negras",
+  "fr": "Aux noirs de jouer",
+  "ja": "黒の番",
+  "pt_BR": "As pretas jogam",
+  "zh_CN": "轮到黑方"
+ },
+ "So who won?": {
+  "de": "Und wer hat jetzt gewonnen?",
+  "es": "Entonces, ¿quién ha ganado?",
+  "fr": "Alors, qui a gagné ?",
+  "ja": "それで、どっちが勝ったの？",
+  "pt_BR": "Então, quem ganhou?",
+  "zh_CN": "所以是谁赢了？"
+ },
+ "Both of them, I think.": {
+  "de": "Beide, glaube ich.",
+  "es": "Creo que los dos.",
+  "fr": "Les deux, je crois.",
+  "ja": "ふたりとも、だと思う。",
+  "pt_BR": "Os dois, eu acho.",
+  "zh_CN": "我觉得，两个都赢了。"
+ }
+}

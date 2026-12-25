@@ -156,7 +156,7 @@ func _depth(dir: Vector3) -> float:
 	var c: int = land.grid.cell_at(dir)
 	if land._is_water(c):
 		return 0.0
-	return 1.0 if land.cells.is_dirty(c) or land.on_road(dir * land.terrain.R) else 0.45
+	return 1.0 if land.cells.is_dirty(c) or land.on_road(dir * land.terrain.R) else 0.6
 
 
 func _put(xf: Transform3D, deep: float) -> void:

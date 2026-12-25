@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at the last step (tw_pct25: 25% clean, homeward.json leave), after the story; after base 9 comes the last mail (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; a leg's target is its spots in mail_run.json + 1), and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at the last step (tw_pct25: 25% clean, homeward.json leave), after the story; from base 6 on a chapter at sea stands between two bases and the next: the last mail in four parts (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; its legs keep their order, a leg follows the base it sails to, a leg's target is its spots in mail_run.json + 1), then the song, the mangroves and the lost ferry, and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
   "objectives": [
     {
       "id": "tw_pad",
@@ -259,6 +259,37 @@
       "hub": 6
     },
     {
+      "id": "tw_mail_boat",
+      "radio": true,
+      "text": "Get the old mail boat going",
+      "short": "The mail boat",
+      "desc": "It lies on the water off your first base. Follow the marker to it.",
+      "type": "stat",
+      "key": "tw_mail_boat",
+      "target": 1,
+      "trail": "mail",
+      "part": "boat",
+      "lines": [
+        "There is an old mail boat off the landing, Lumi. Its sacks are still full."
+      ]
+    },
+    {
+      "id": "tw_mail_reef",
+      "radio": true,
+      "text": "Sail the mail to Coral Reach",
+      "short": "Mail to Coral Reach",
+      "desc": "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells.",
+      "type": "stat",
+      "key": "tw_mail_leg_1",
+      "target": 8,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 0,
+      "lines": [
+        "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+      ]
+    },
+    {
       "id": "tw_dredger_3",
       "text": "Run three Dredgers",
       "short": "Three Dredgers",
@@ -283,6 +314,22 @@
     },
     {
       "hub": 7
+    },
+    {
+      "id": "tw_mail_quay",
+      "radio": true,
+      "text": "Sail the mail to North Quay",
+      "short": "Mail to North Quay",
+      "desc": "Raise the bells. The lunch boxes in the water belong to Mr. Haddow.",
+      "type": "stat",
+      "key": "tw_mail_leg_2",
+      "target": 8,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 1,
+      "lines": [
+        "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+      ]
     },
     {
       "id": "tw_crew15",
@@ -310,6 +357,38 @@
     },
     {
       "hub": 8
+    },
+    {
+      "id": "tw_mail_ferry",
+      "radio": true,
+      "text": "Sail the mail to the Old Ferry Dock",
+      "short": "Mail to the ferry dock",
+      "desc": "Raise the bells and pull the old ferry seats out of the water.",
+      "type": "stat",
+      "key": "tw_mail_leg_3",
+      "target": 7,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 2,
+      "lines": [
+        "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+      ]
+    },
+    {
+      "id": "tw_mail_barge",
+      "radio": true,
+      "text": "Sail the mail to the Ore Barge",
+      "short": "Mail to the Ore Barge",
+      "desc": "The longest stretch. Light the lamp buoys for the night shift.",
+      "type": "stat",
+      "key": "tw_mail_leg_4",
+      "target": 9,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 3,
+      "lines": [
+        "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+      ]
     },
     {
       "id": "tw_research8",
@@ -352,90 +431,11 @@
       ]
     },
     {
-      "id": "tw_mail_boat",
-      "radio": true,
-      "text": "Get the old mail boat going",
-      "short": "The mail boat",
-      "desc": "It lies on the water off your first base. Follow the marker to it.",
-      "type": "stat",
-      "key": "tw_mail_boat",
-      "target": 1,
-      "trail": "mail",
-      "part": "boat",
-      "lines": [
-        "There is an old mail boat off the landing, Lumi. Its sacks are still full."
-      ]
-    },
-    {
-      "id": "tw_mail_reef",
-      "radio": true,
-      "text": "Sail the mail to Coral Reach",
-      "short": "Mail to Coral Reach",
-      "desc": "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells.",
-      "type": "stat",
-      "key": "tw_mail_leg_1",
-      "target": 8,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 0,
-      "lines": [
-        "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-      ]
-    },
-    {
-      "id": "tw_mail_quay",
-      "radio": true,
-      "text": "Sail the mail to North Quay",
-      "short": "Mail to North Quay",
-      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
-      "type": "stat",
-      "key": "tw_mail_leg_2",
-      "target": 8,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 1,
-      "lines": [
-        "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-      ]
-    },
-    {
-      "id": "tw_mail_ferry",
-      "radio": true,
-      "text": "Sail the mail to the Old Ferry Dock",
-      "short": "Mail to the ferry dock",
-      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
-      "type": "stat",
-      "key": "tw_mail_leg_3",
-      "target": 7,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 2,
-      "lines": [
-        "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-      ]
-    },
-    {
-      "id": "tw_mail_barge",
-      "radio": true,
-      "text": "Sail the mail to the Ore Barge",
-      "short": "Mail to the Ore Barge",
-      "desc": "The longest stretch. Raise the bells and pick up the lost sacks.",
-      "type": "stat",
-      "key": "tw_mail_leg_4",
-      "target": 9,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 3,
-      "lines": [
-        "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-      ]
-    },
-    {
       "id": "tw_mail_hill",
       "radio": true,
       "text": "Sail the mail to Pim's Hill",
       "short": "Mail to Pim's Hill",
-      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
+      "desc": "Raise the bells and catch the toy boats. They go round in circles.",
       "type": "stat",
       "key": "tw_mail_leg_5",
       "target": 6,
@@ -467,7 +467,7 @@
       "radio": true,
       "text": "Bring the mail boat home",
       "short": "The last letter",
-      "desc": "Follow the floats back to your first base. One letter is left.",
+      "desc": "Haul in the flags and dress the boat. One letter is left.",
       "type": "stat",
       "key": "tw_mail_leg_7",
       "target": 4,
@@ -480,9 +480,6 @@
     },
     {
       "hub": 10
-    },
-    {
-      "hub": 11
     },
     {
       "id": "tw_song_boat",
@@ -650,6 +647,9 @@
       ]
     },
     {
+      "hub": 11
+    },
+    {
       "id": "tw_grove_load",
       "radio": true,
       "text": "Load the young mangroves at North Quay",
@@ -753,6 +753,9 @@
       "lines": [
         "So those are his trees on the quay. All that quiet, and he planted a home for the gulls. Take him his hat back, Lumi."
       ]
+    },
+    {
+      "hub": 12
     },
     {
       "id": "tw_lost_log",
@@ -873,9 +876,6 @@
       "lines": [
         "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
       ]
-    },
-    {
-      "hub": 12
     },
     {
       "hubs": "rest"
