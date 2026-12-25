@@ -445,9 +445,10 @@ func adopt(c: JunkCube) -> int:
 
 ## A cleaning Multibot offers to carry Lumi's bales only between sweeps.
 ## Until it runs out of cleaning jobs, loose cubes still belong to Lumi.
+## "islands": what is left lies across water, so it has as little to do as on clean ground.
 static func available_to_haul(u: Dictionary) -> bool:
 	return u["role"] == "haul" or (u["type"] == "multibot" and u["role"] == "clean"
-		and u["mode"] == "idle" and u["idle"] == "zone clean")
+		and u["mode"] == "idle" and u["idle"] in ["zone clean", "islands"])
 
 
 ## [g11] True when some hauler would fetch a bale lying at `d`: one of a base in whose reach it

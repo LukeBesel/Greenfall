@@ -141,6 +141,44 @@ func test_a_parts_finder_stays_while_it_has_work_or_nowhere_to_go() -> void:
 	assert_eq(int(finder.hub), HOME)
 
 
+class LooseYard extends Node3D:
+	var _cubes_root := Node3D.new()
+	var depot: Node3D = null
+
+
+## An idle Multibot carries Lumi's bales to the scale. One dirty islet in the lake ended that for good:
+## the bales lay there, and the Bay asked for a Haul Bug.
+func test_a_multibot_with_only_an_islet_left_still_carries_lumis_bales() -> void:
+	var islet: int = grid.cells_around(HOME, 4)[-1]
+	for nb: int in grid.neighbors(islet):
+		crew.cells.set_state(nb, 5)
+	crew.cells.set_junk(islet, 1.0)
+	var world := LooseYard.new()
+	add_child_autofree(world)
+	world.add_child(world._cubes_root)
+	crew.world = world
+	crew.focus = add_child_autofree(Node3D.new())
+	crew.focus.global_position = crew.surface.ground(grid.centers[HOME])
+	var view := SphereBales.new()
+	crew.add_child(view)
+	view.set_process(false)
+	view.crew = crew
+	crew.bale_view = view
+	var cube := JunkCube.create(BigNum.from_float(42.0), SphereBales.bale_info(10.0))
+	world._cubes_root.add_child(cube)
+	cube.freeze = true
+	var up: Vector3 = grid.centers[HOME]
+	var at: Vector3 = SphereMath.advance(up, SphereMath.any_perpendicular(up), 3.0 / crew.surface.radius)[0]
+	cube.global_position = crew.surface.ground(at) + at * 0.3
+	var bot := crew.spawn("multibot", 0, HOME, HOME)
+	assert_false(crew._find_job(bot))
+	assert_eq(str(bot.idle), "islands")
+	assert_eq(view.adopt_loose(SphereBales.ADOPT_REST_S), 1, "the bale at rest is the crew's")
+	assert_true(crew._find_job(bot))
+	assert_eq(str(bot.mode), "to_bale")
+	assert_false(SphereBales.available_to_haul(bot), "one load at a time")
+
+
 ## Juno's view said that no robot can get there while a second one stood beside the hex.
 func test_a_robot_with_the_hiccups_does_not_stop_the_order_for_the_others() -> void:
 	var sick := crew.spawn("scoopie", 0, HOME, HOME, "Tack")
