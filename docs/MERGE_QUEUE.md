@@ -153,6 +153,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-look-tidewell` 2b947fbb1 | white water round Tidewell's piers, wet timber, buoys that bob, lamps mirrored in the evening sea |
 | Dell, `team/playtest-look-verdance` d58943ae4 | curtains, flower boxes and chalk drawings where Bellford is clean; here the boxes rest on the windows that are drawn, and the chalk keeps its colours in the sun |
 | PR 439, `team/races-last-bend` 627d2004c | Grand Regatta starts and ends in open water |
+| Dell, `team/playtest-fun-verdance` 14adebe61 | the old town clock of Bellford and its four lost figures, after the ending |
+| PR 441, `team/soft-sea-edges` 143e5f686 | clean and dirty water blend instead of meeting at a straight edge |
+| PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 

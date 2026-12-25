@@ -13,6 +13,8 @@ A test player from an earned landing with 12,700 Ice. Bases and trips already ta
 | 10 | 115 | 26,000, enough by minute 117 | 220,000 |
 | 11 | 142 | 49 million | 400,000 |
 
+With the new last chapter a second play from the same landing reached base 11 at minute 159, had it awake at 168 and Anvil open at 183. It bought a Skimmer upgrade for 39 million just before the Ice Run and then saved for it from minute 169 to 180, most of that at the first price of 30 million.
+
 ## Tidewell from base 6 to base 12, 25 December 2026
 
 Bases 6 to 9 followed each other without a trip between them, and from base 10 on the prices were small change. Now the mail goes out in four parts between bases 6 and 10, and the whale's song, the mangroves and the lost ferry each stand between two bases. The left column is the third Mac's old play from its own landing, the right one a test player here from minute 41. They are two runs with two wallets.
