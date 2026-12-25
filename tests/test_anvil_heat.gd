@@ -105,6 +105,15 @@ func test_embers_and_smoke_go_with_the_heat_and_are_few_on_low() -> void:
 	assert_string_contains(FileAccess.get_file_as_string("res://planet/planets/anvil/finish_ember.gdshader"), "uniform float live = 0.0;")
 
 
+## Godot reads the shaders without a graphics card too: one with a fault in it has no settings at all.
+func test_the_shaders_have_what_the_code_sets() -> void:
+	for s: Array in [["anvil_lava", ["heat", "wide", "flow", "glow"]], ["anvil_land", ["crack", "crack_glow", "tint", "moss_amt"]],
+			["finish_ember", ["clock", "live", "lift", "blow", "amount"]]]:
+		var names: Array = (load("res://planet/planets/anvil/%s.gdshader" % s[0]) as Shader).get_shader_uniform_list().map(func(u: Dictionary) -> String: return str(u["name"]))
+		for nm: String in s[1]:
+			assert_has(names, nm, str(s[0]))
+
+
 func test_the_films_forge_is_left_alone() -> void:
 	for stage: int in [1, 5]:
 		var root: Node3D = _site("lava_forge", stage, false)
