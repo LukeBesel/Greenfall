@@ -1,0 +1,194 @@
+{
+ "Leave the Lights On": {
+  "de": "Lass das Licht an",
+  "es": "Deja la luz encendida",
+  "fr": "Laisse la lumière allumée",
+  "ja": "明かりはつけておいて",
+  "pt_BR": "Deixe a luz acesa",
+  "zh_CN": "留着灯"
+ },
+ "Switch on Sam's lamp line on Ochre.": {
+  "de": "Schalte auf Ochre Sams Lampenstrecke ein.",
+  "es": "Enciende la línea de lámparas de Sam en Ochre.",
+  "fr": "Allume la ligne de lampes de Sam sur Ochre.",
+  "ja": "Ochreで、サムのランプの道に明かりを入れる。",
+  "pt_BR": "Ligue a linha de lâmpadas do Sam em Ochre.",
+  "zh_CN": "在 Ochre 接通萨姆的灯线。"
+ },
+ "Load 42": {
+  "de": "Ladung 42",
+  "es": "Carga 42",
+  "fr": "Chargement 42",
+  "ja": "積み荷42",
+  "pt_BR": "Carga 42",
+  "zh_CN": "第 42 车"
+ },
+ "Bring OH-7 his last load on Ochre: a whole garden.": {
+  "de": "Bring OH-7 auf Ochre seine letzte Ladung: einen ganzen Garten.",
+  "es": "Lleva a OH-7 su última carga en Ochre: un jardín entero.",
+  "fr": "Apporte à OH-7 son dernier chargement sur Ochre : un jardin entier.",
+  "ja": "OchreのOH-7に、最後の積み荷を届ける。中身は庭ひとつ分。",
+  "pt_BR": "Leve a última carga ao OH-7 em Ochre: um jardim inteiro.",
+  "zh_CN": "在 Ochre 把最后一车货送到 OH-7：一整座花园。"
+ },
+ "Where Sam Stood": {
+  "de": "Wo Sam stand",
+  "es": "Donde estuvo Sam",
+  "fr": "Là où se tenait Sam",
+  "ja": "サムが立った場所",
+  "pt_BR": "Onde o Sam esteve",
+  "zh_CN": "萨姆站过的地方"
+ },
+ "Find all six places on Ochre where Sam took his pictures.": {
+  "de": "Finde auf Ochre alle sechs Orte, an denen Sam seine Fotos gemacht hat.",
+  "es": "Encuentra los seis lugares de Ochre donde Sam hizo sus fotos.",
+  "fr": "Trouve les six endroits d'Ochre où Sam a pris ses photos.",
+  "ja": "Ochreで、サムが写真を撮った場所を6つすべて見つける。",
+  "pt_BR": "Encontre os seis lugares de Ochre onde o Sam tirou as fotos.",
+  "zh_CN": "在 Ochre 找到萨姆拍照的全部六个地方。"
+ },
+ "Safe Journey": {
+  "de": "Gute Reise",
+  "es": "Buen viaje",
+  "fr": "Bon voyage",
+  "ja": "よい旅を",
+  "pt_BR": "Boa viagem",
+  "zh_CN": "一路平安"
+ },
+ "Bring the whale on Tidewell to deep water.": {
+  "de": "Bring den Wal auf Tidewell ins tiefe Wasser.",
+  "es": "Lleva a la ballena de Tidewell a aguas profundas.",
+  "fr": "Amène la baleine de Tidewell en eau profonde.",
+  "ja": "Tidewellのクジラを深い海へ連れていく。",
+  "pt_BR": "Leve a baleia de Tidewell até as águas profundas.",
+  "zh_CN": "在 Tidewell 带鲸鱼去深水。"
+ },
+ "Everyone Got Home": {
+  "de": "Alle sind heil angekommen",
+  "es": "Todos llegaron a casa",
+  "fr": "Tout le monde est bien rentré",
+  "ja": "みんな無事に帰れた",
+  "pt_BR": "Todos chegaram em casa",
+  "zh_CN": "每个人都平安到家"
+ },
+ "Hang the Marigold's bell at the Old Ferry Dock on Tidewell.": {
+  "de": "Häng auf Tidewell die Glocke der Marigold am Alten Fähranleger auf.",
+  "es": "Cuelga la campana del Marigold en el Viejo Embarcadero de Tidewell.",
+  "fr": "Accroche la cloche du Marigold à l'Ancien Embarcadère de Tidewell.",
+  "ja": "Tidewellの古い渡し場に、マリーゴールド号の鐘をつるす。",
+  "pt_BR": "Pendure o sino da Marigold no Antigo Cais da Balsa, em Tidewell.",
+  "zh_CN": "在 Tidewell 把金盏花号的钟挂在旧渡口。"
+ },
+ "After the Storm": {
+  "de": "Nach dem Sturm",
+  "es": "Después de la tormenta",
+  "fr": "Après la tempête",
+  "ja": "嵐のあとで",
+  "pt_BR": "Depois da tempestade",
+  "zh_CN": "风暴过后"
+ },
+ "Sit out the storm on Tidewell and hang up Ruth's lantern.": {
+  "de": "Warte auf Tidewell den Sturm ab und häng Ruths Laterne auf.",
+  "es": "Espera en Tidewell a que pase la tormenta y cuelga el farol de Ruth.",
+  "fr": "Attends la fin de la tempête sur Tidewell et accroche la lanterne de Ruth.",
+  "ja": "Tidewellで嵐が過ぎるのを待ち、ルースのランタンを掛ける。",
+  "pt_BR": "Espere a tempestade passar em Tidewell e pendure a lanterna da Ruth.",
+  "zh_CN": "在 Tidewell 等风暴过去，再挂上露丝的提灯。"
+ },
+ "A Seat at the Table": {
+  "de": "Ein Platz am Tisch",
+  "es": "Un sitio en la mesa",
+  "fr": "Une place à table",
+  "ja": "テーブルにきみの席",
+  "pt_BR": "Um lugar à mesa",
+  "zh_CN": "桌边有你的位子"
+ },
+ "Build the midwinter hall on Rime and sit down at the long table.": {
+  "de": "Bau auf Rime die Mittwinterhalle und setz dich an den langen Tisch.",
+  "es": "Construye el salón del solsticio en Rime y siéntate a la mesa larga.",
+  "fr": "Construis la salle du solstice sur Rime et assieds-toi à la longue table.",
+  "ja": "Rimeに真冬の広間を建てて、長いテーブルにつく。",
+  "pt_BR": "Construa o salão do solstício em Rime e sente-se à mesa comprida.",
+  "zh_CN": "在 Rime 建起隆冬大厅，在长桌边坐下。"
+ },
+ "What the Lake Says": {
+  "de": "Was der See erzählt",
+  "es": "Lo que cuenta el lago",
+  "fr": "Ce que dit le lac",
+  "ja": "湖のおしゃべり",
+  "pt_BR": "O que o lago diz",
+  "zh_CN": "湖在说话"
+ },
+ "Skate the old lines on Rime, then listen to the lake.": {
+  "de": "Lauf auf Rime die alten Linien, dann hör dem See zu.",
+  "es": "Patina las líneas viejas de Rime y luego escucha el lago.",
+  "fr": "Patine sur les vieilles lignes de Rime, puis écoute le lac.",
+  "ja": "Rimeの古い線を滑って、湖の音に耳をすます。",
+  "pt_BR": "Patine as linhas antigas de Rime e depois escute o lago.",
+  "zh_CN": "在 Rime 滑完那些旧线，再听一听湖的声音。"
+ },
+ "Warm Windows": {
+  "de": "Warme Fenster",
+  "es": "Ventanas cálidas",
+  "fr": "Des fenêtres chaleureuses",
+  "ja": "あたたかい窓",
+  "pt_BR": "Janelas quentinhas",
+  "zh_CN": "温暖的窗"
+ },
+ "Wake every base on Rime.": {
+  "de": "Weck alle Basen auf Rime.",
+  "es": "Despierta todas las bases de Rime.",
+  "fr": "Réveille toutes les bases de Rime.",
+  "ja": "Rimeの基地をすべて目覚めさせる。",
+  "pt_BR": "Acorde todas as bases de Rime.",
+  "zh_CN": "唤醒 Rime 上的所有基地。"
+ },
+ "The Ninth Engine": {
+  "de": "Die neunte Lok",
+  "es": "La novena locomotora",
+  "fr": "La neuvième locomotive",
+  "ja": "9台目の機関車",
+  "pt_BR": "A nona locomotiva",
+  "zh_CN": "第九台机车"
+ },
+ "Drive the garden train on Anvil and read the driver's book.": {
+  "de": "Fahr auf Anvil den Gartenzug und lies das Buch des Lokführers.",
+  "es": "Conduce el tren de los jardines en Anvil y lee el cuaderno del maquinista.",
+  "fr": "Conduis le train des jardins sur Anvil et lis le carnet du conducteur.",
+  "ja": "Anvilで庭の列車を走らせ、運転士の日誌を読む。",
+  "pt_BR": "Conduza o trem dos jardins em Anvil e leia o caderno do maquinista.",
+  "zh_CN": "在 Anvil 开花园列车，再读一读司机的本子。"
+ },
+ "The Way Home": {
+  "de": "Der Weg nach Hause",
+  "es": "El camino a casa",
+  "fr": "Le chemin du retour",
+  "ja": "帰り道",
+  "pt_BR": "O caminho de casa",
+  "zh_CN": "回家的路"
+ },
+ "Cast the five rings on Anvil and light the home light.": {
+  "de": "Gieß auf Anvil die fünf Ringe und zünde das Heimatlicht an.",
+  "es": "Funde los cinco anillos en Anvil y enciende la luz del hogar.",
+  "fr": "Coule les cinq anneaux sur Anvil et allume la lumière du retour.",
+  "ja": "Anvilで5つの輪を鋳て、帰り道の明かりをともす。",
+  "pt_BR": "Funda os cinco anéis em Anvil e acenda a luz de casa.",
+  "zh_CN": "在 Anvil 铸造五个圆环，点亮归家灯。"
+ },
+ "The Whole Works": {
+  "de": "Das ganze Werk",
+  "es": "Toda la fábrica",
+  "fr": "L'usine au complet",
+  "ja": "全工場、始動",
+  "pt_BR": "A fábrica inteira",
+  "zh_CN": "全厂开工"
+ },
+ "Wake every base on Anvil.": {
+  "de": "Weck alle Basen auf Anvil.",
+  "es": "Despierta todas las bases de Anvil.",
+  "fr": "Réveille toutes les bases d'Anvil.",
+  "ja": "Anvilの基地をすべて目覚めさせる。",
+  "pt_BR": "Acorde todas as bases de Anvil.",
+  "zh_CN": "唤醒 Anvil 上的所有基地。"
+ }
+}

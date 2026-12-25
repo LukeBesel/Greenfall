@@ -110,8 +110,8 @@ func test_no_skimmer_is_asked_for_once_the_planet_is_clean() -> void:
 
 
 func test_the_list_fits_steam_and_old_saves_keep_what_they_earned() -> void:
-	var shown: Array = Achievements.shown_defs()
-	assert_lte(shown.size(), 100, "Steam's limit for a new game")
+	var sent: Array = Achievements.shown_defs().filter(Achievements.on_steam)
+	assert_lte(sent.size(), 100, "Steam's limit for a new game")
 	var was: int = Achievements.unlocked_count()
 	GameState.flags["achievements"] = {"biome_1": 5.0, "hub_2": 6.0}
 	assert_true(Achievements.is_unlocked("biome_1"), "a retired one stays in the save")
