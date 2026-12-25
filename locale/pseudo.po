@@ -4751,7 +4751,7 @@ msgstr "[Ñôţ éñôûĝĥ Þàŕţš ~~~]"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
-#: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
+#: systems/research.gd:261 systems/robot_builder.gd:365 systems/robot_builder.gd:417
 #: ui/bench_bots.gd:405 ui/globe_view.gd:771
 msgid "Not enough %s"
 msgstr "[Ñôţ éñôûĝĥ %s ~~]"
@@ -7179,8 +7179,8 @@ msgstr "[Ĥéîŕļôôm: %s, ļévéļ %d. Îţ ţŕàvéļš ŵîţĥ Ļûmî 
 msgid "Needs %d Collection finds (%d so far)"
 msgstr "[Ñééðš %d Çôļļéçţîôñ ƒîñðš (%d šô ƒàŕ) ~~~~~~~~~~]"
 
-#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:347
-#: systems/robot_builder.gd:403 ui/telescope_panel.gd:44
+#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:419 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "[Ñééðš %s ~]"
 
@@ -7284,15 +7284,15 @@ msgstr "[Ļôôķš ôñļý ~]"
 msgid "+2% speed"
 msgstr "[+2% sþééð ~]"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Robot design"
 msgstr "[Ŕôbôţ ðéšîĝñ ~]"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Pet"
 msgstr "[Þéţ ~]"
 
-#: systems/designs.gd:264
+#: systems/designs.gd:278
 msgid "Design: %s"
 msgstr "[Ðéšîĝñ: %s ~]"
 
@@ -8055,55 +8055,59 @@ msgstr "[Ñéŵ ŕôbôţ þļàñš: %s. %s ~~~~~]"
 msgid "Research complete: %s."
 msgstr "[Ŕéšéàŕçĥ çômþļéţé: %s. ~~~~~]"
 
-#: systems/robot_builder.gd:261 systems/robot_design.gd:109
+#: systems/robot_builder.gd:246
+msgid "All three Settler parts fitted: +%d%% speed."
+msgstr "[Àļļ ţĥŕéé Šéţţļéŕ þàŕţš ƒîţţéð: +%d%% šþééð. ~~~~~~~~~~~~]"
+
+#: systems/robot_builder.gd:277 systems/robot_design.gd:109
 msgid "Wrong slot"
 msgstr "[Ŵŕôñĝ šļôţ ~]"
 
-#: systems/robot_builder.gd:263 systems/robot_design.gd:111
+#: systems/robot_builder.gd:279 systems/robot_design.gd:111
 msgid "Doesn't fit a %s"
 msgstr "[Ðôéšñ'ţ ƒîţ à %s ~~~]"
 
-#: systems/robot_builder.gd:265 systems/robot_design.gd:105 systems/robot_design.gd:113
+#: systems/robot_builder.gd:281 systems/robot_design.gd:105 systems/robot_design.gd:113
 msgid "Not unlocked yet"
 msgstr "[Ñôţ ûñļôçķéð ýéţ ~~~]"
 
-#: systems/robot_builder.gd:294
+#: systems/robot_builder.gd:310
 msgid "Names need at least 2 letters"
 msgstr "[Ñàméš ñééð àţ ļéàšţ 2 ļéţţéŕš ~~~~~~~]"
 
-#: systems/robot_builder.gd:296
+#: systems/robot_builder.gd:312
 msgid "Another robot is already called %s"
 msgstr "[Àñôţĥéŕ ŕôbôţ îš àļŕéàðý çàļļéð %s ~~~~~~~~~]"
 
-#: systems/robot_builder.gd:341
+#: systems/robot_builder.gd:357
 msgid "Can't be crafted"
 msgstr "[Çàñ'ţ bé çŕàƒţéð ~~~]"
 
-#: systems/robot_builder.gd:345
+#: systems/robot_builder.gd:361
 msgid "Research %s"
 msgstr "[Ŕéšéàŕçĥ %s ~]"
 
-#: systems/robot_builder.gd:358 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:374 systems/robot_builder.gd:379
 msgid "Unlock · %s"
 msgstr "[Ûñļôçķ · %s ~]"
 
-#: systems/robot_builder.gd:360
+#: systems/robot_builder.gd:376
 msgid "Requests reward · %d requests"
 msgstr "[Ŕéqûéšţš ŕéŵàŕð · %d ŕéqûéšţš ~~~~~~~]"
 
-#: systems/robot_builder.gd:398
+#: systems/robot_builder.gd:414
 msgid "Can't be bought"
 msgstr "[Çàñ'ţ bé bôûĝĥţ ~~]"
 
-#: systems/robot_builder.gd:425
+#: systems/robot_builder.gd:441
 msgid "Requests reward (%d of %d requests)"
 msgstr "[Ŕéqûéšţš ŕéŵàŕð (%d ôƒ %d ŕéqûéšţš) ~~~~~~~~~]"
 
-#: systems/robot_builder.gd:533
+#: systems/robot_builder.gd:549
 msgid "A Settler Fragment was tucked inside it: +%d Parts."
 msgstr "[À Šéţţļéŕ Fŕàĝméñţ ŵàš ţûçķéð îñšîðé îţ: +%d Þàŕţš. ~~~~~~~~~~~~~~~]"
 
-#: systems/robot_builder.gd:566
+#: systems/robot_builder.gd:582
 msgid "%s spotted something green in the trash: a Lucky Clover!"
 msgstr "[%s šþôţţéð šôméţĥîñĝ ĝŕééñ îñ ţĥé ţŕàšĥ: à Ļûçķý Çļôvéŕ! ~~~~~~~~~~~~~~~~~]"
 
@@ -14001,8 +14005,8 @@ msgid "Whole Family"
 msgstr "[Ŵĥôļé Fàmîļý ~]"
 
 #: data/achievements.json:achievements[robot_types].desc
-msgid "Build 5 different kinds of robot."
-msgstr "[Bûîļð 5 ðîƒƒéŕéñţ ķîñðš ôƒ ŕôbôţ. ~~~~~~~~~]"
+msgid "Build every kind of robot."
+msgstr "[Bûîļð évéŕý ķîñð ôƒ ŕôbôţ. ~~~~~~]"
 
 #: data/achievements.json:achievements[bloom_50].name
 msgid "In Bloom"
@@ -14161,8 +14165,8 @@ msgid "Sightseer"
 msgstr "[Šîĝĥţšééŕ ~]"
 
 #: data/achievements.json:achievements[landmarks_all].desc
-msgid "Visit 9 different kinds of landmark."
-msgstr "[Vîšîţ 9 ðîƒƒéŕéñţ ķîñðš ôƒ ļàñðmàŕķ. ~~~~~~~~~~]"
+msgid "Visit every kind of landmark."
+msgstr "[Vîšîţ évéŕý ķîñð ôƒ ļàñðmàŕķ. ~~~~~~~]"
 
 #: data/achievements.json:achievements[ach_25].name
 msgid "Overachiever"

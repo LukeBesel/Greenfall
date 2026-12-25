@@ -4752,7 +4752,7 @@ msgstr "パーツが足りない"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
-#: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
+#: systems/research.gd:261 systems/robot_builder.gd:365 systems/robot_builder.gd:417
 #: ui/bench_bots.gd:405 ui/globe_view.gd:771
 msgid "Not enough %s"
 msgstr "%sが足りない"
@@ -7173,8 +7173,8 @@ msgstr "家宝：%s、レベル%d。Lumiといっしょにどの世界へも旅�
 msgid "Needs %d Collection finds (%d so far)"
 msgstr "コレクションの品が%d個必要（いまは%d個）"
 
-#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:347
-#: systems/robot_builder.gd:403 ui/telescope_panel.gd:44
+#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:419 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "%sが必要"
 
@@ -7278,15 +7278,15 @@ msgstr "見た目のみ"
 msgid "+2% speed"
 msgstr "速度 +2%"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Robot design"
 msgstr "ロボットのデザイン"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Pet"
 msgstr "ペット"
 
-#: systems/designs.gd:264
+#: systems/designs.gd:278
 msgid "Design: %s"
 msgstr "デザイン：%s"
 
@@ -8035,55 +8035,59 @@ msgstr "新しいロボットの設計図：%s。%s"
 msgid "Research complete: %s."
 msgstr "研究完了：%s。"
 
-#: systems/robot_builder.gd:261 systems/robot_design.gd:109
+#: systems/robot_builder.gd:246
+msgid "All three Settler parts fitted: +%d%% speed."
+msgstr ""
+
+#: systems/robot_builder.gd:277 systems/robot_design.gd:109
 msgid "Wrong slot"
 msgstr "スロットが違う"
 
-#: systems/robot_builder.gd:263 systems/robot_design.gd:111
+#: systems/robot_builder.gd:279 systems/robot_design.gd:111
 msgid "Doesn't fit a %s"
 msgstr "%sには合わない"
 
-#: systems/robot_builder.gd:265 systems/robot_design.gd:105 systems/robot_design.gd:113
+#: systems/robot_builder.gd:281 systems/robot_design.gd:105 systems/robot_design.gd:113
 msgid "Not unlocked yet"
 msgstr "まだ解放されていない"
 
-#: systems/robot_builder.gd:294
+#: systems/robot_builder.gd:310
 msgid "Names need at least 2 letters"
 msgstr "名前は2文字以上必要"
 
-#: systems/robot_builder.gd:296
+#: systems/robot_builder.gd:312
 msgid "Another robot is already called %s"
 msgstr "ほかのロボットがすでに%sという名前"
 
-#: systems/robot_builder.gd:341
+#: systems/robot_builder.gd:357
 msgid "Can't be crafted"
 msgstr "作れない"
 
-#: systems/robot_builder.gd:345
+#: systems/robot_builder.gd:361
 msgid "Research %s"
 msgstr "研究 %s"
 
-#: systems/robot_builder.gd:358 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:374 systems/robot_builder.gd:379
 msgid "Unlock · %s"
 msgstr "解放 · %s"
 
-#: systems/robot_builder.gd:360
+#: systems/robot_builder.gd:376
 msgid "Requests reward · %d requests"
 msgstr "依頼の報酬 · 依頼%d件"
 
-#: systems/robot_builder.gd:398
+#: systems/robot_builder.gd:414
 msgid "Can't be bought"
 msgstr "購入できない"
 
-#: systems/robot_builder.gd:425
+#: systems/robot_builder.gd:441
 msgid "Requests reward (%d of %d requests)"
 msgstr "依頼の報酬（%d / %d件）"
 
-#: systems/robot_builder.gd:533
+#: systems/robot_builder.gd:549
 msgid "A Settler Fragment was tucked inside it: +%d Parts."
 msgstr "中に入植者の欠片が入っていた：+%dパーツ。"
 
-#: systems/robot_builder.gd:566
+#: systems/robot_builder.gd:582
 msgid "%s spotted something green in the trash: a Lucky Clover!"
 msgstr "%sがゴミの中に緑色のものを見つけた：幸運のクローバー！"
 
@@ -13970,8 +13974,8 @@ msgid "Whole Family"
 msgstr "家族勢ぞろい"
 
 #: data/achievements.json:achievements[robot_types].desc
-msgid "Build 5 different kinds of robot."
-msgstr "5種類のロボットを作る。"
+msgid "Build every kind of robot."
+msgstr "すべての種類のロボットを作る。"
 
 #: data/achievements.json:achievements[bloom_50].name
 msgid "In Bloom"
@@ -14130,8 +14134,8 @@ msgid "Sightseer"
 msgstr "名所めぐり"
 
 #: data/achievements.json:achievements[landmarks_all].desc
-msgid "Visit 9 different kinds of landmark."
-msgstr "9種類のランドマークを訪れる。"
+msgid "Visit every kind of landmark."
+msgstr "すべての種類のランドマークを訪れる。"
 
 #: data/achievements.json:achievements[ach_25].name
 msgid "Overachiever"
@@ -37655,6 +37659,12 @@ msgstr ""
 "\n"
 "インゲル"
 
+#~ msgid "Build 5 different kinds of robot."
+#~ msgstr "5種類のロボットを作る。"
+
+#~ msgid "Visit 9 different kinds of landmark."
+#~ msgstr "9種類のランドマークを訪れる。"
+
 #~ msgid "Bales sell for +%d%%"
 #~ msgstr "ベールの価値 +%d%%"
 
@@ -39160,9 +39170,6 @@ msgstr ""
 #~ msgid "Press a perfect bale."
 #~ msgstr "パーフェクトベールを作る。"
 
-#~ msgid "Build every kind of robot."
-#~ msgstr "すべての種類のロボットを作る。"
-
 #~ msgid "Upgrade the hub."
 #~ msgstr "基地をアップグレードする。"
 
@@ -39177,9 +39184,6 @@ msgstr ""
 
 #~ msgid "Fill in 20 codex entries."
 #~ msgstr "図鑑の項目を20埋める。"
-
-#~ msgid "Visit every kind of landmark."
-#~ msgstr "すべての種類のランドマークを訪れる。"
 
 #~ msgid "Land at a wilderness base."
 #~ msgstr "荒野の基地に着陸する。"

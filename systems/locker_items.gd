@@ -81,7 +81,8 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 	var rev := int(shared.get("locker_revision", 0))
 	var recent := int(local.get("locker_revision", 0)) >= rev
 	var out := {"locker_revision": maxi(rev, int(local.get("locker_revision", 0)))}
-	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats"]:
+	# photo_taught: whoever can take photos gets wildlife visits on every planet (systems/events.gd).
+	for flag: String in ["locker_owned", "glim_repaired", "cat_friend", "cat_styled", "legacy_cats", "photo_taught"]:
 		if local.get(flag, false) or shared.get(flag, false):
 			out[flag] = true
 	# Builds made once for the whole game (the camera robot) are not paid for again on the next planet.

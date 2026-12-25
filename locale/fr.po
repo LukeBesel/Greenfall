@@ -4754,7 +4754,7 @@ msgstr "Pas assez de pièces"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
-#: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
+#: systems/research.gd:261 systems/robot_builder.gd:365 systems/robot_builder.gd:417
 #: ui/bench_bots.gd:405 ui/globe_view.gd:771
 msgid "Not enough %s"
 msgstr "Pas assez de %s"
@@ -7182,8 +7182,8 @@ msgstr "Héritage : %s, niveau %d. Il suit Lumi sur chaque monde."
 msgid "Needs %d Collection finds (%d so far)"
 msgstr "Nécessite %d trouvailles de la Collection (%d pour l'instant)"
 
-#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:347
-#: systems/robot_builder.gd:403 ui/telescope_panel.gd:44
+#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:419 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "Nécessite %s"
 
@@ -7287,15 +7287,15 @@ msgstr "Apparence seule"
 msgid "+2% speed"
 msgstr "+2 % de vitesse"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Robot design"
 msgstr "Style du robot"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Pet"
 msgstr "Animal"
 
-#: systems/designs.gd:264
+#: systems/designs.gd:278
 msgid "Design: %s"
 msgstr "Design : %s"
 
@@ -8058,55 +8058,59 @@ msgstr "Nouveaux plans de robot : %s. %s"
 msgid "Research complete: %s."
 msgstr "Recherche terminée : %s."
 
-#: systems/robot_builder.gd:261 systems/robot_design.gd:109
+#: systems/robot_builder.gd:246
+msgid "All three Settler parts fitted: +%d%% speed."
+msgstr ""
+
+#: systems/robot_builder.gd:277 systems/robot_design.gd:109
 msgid "Wrong slot"
 msgstr "Mauvais emplacement"
 
-#: systems/robot_builder.gd:263 systems/robot_design.gd:111
+#: systems/robot_builder.gd:279 systems/robot_design.gd:111
 msgid "Doesn't fit a %s"
 msgstr "Incompatible avec : %s"
 
-#: systems/robot_builder.gd:265 systems/robot_design.gd:105 systems/robot_design.gd:113
+#: systems/robot_builder.gd:281 systems/robot_design.gd:105 systems/robot_design.gd:113
 msgid "Not unlocked yet"
 msgstr "Pas encore débloqué"
 
-#: systems/robot_builder.gd:294
+#: systems/robot_builder.gd:310
 msgid "Names need at least 2 letters"
 msgstr "Il faut au moins 2 lettres"
 
-#: systems/robot_builder.gd:296
+#: systems/robot_builder.gd:312
 msgid "Another robot is already called %s"
 msgstr "Un autre robot s'appelle déjà %s"
 
-#: systems/robot_builder.gd:341
+#: systems/robot_builder.gd:357
 msgid "Can't be crafted"
 msgstr "Impossible à fabriquer"
 
-#: systems/robot_builder.gd:345
+#: systems/robot_builder.gd:361
 msgid "Research %s"
 msgstr "Recherche %s"
 
-#: systems/robot_builder.gd:358 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:374 systems/robot_builder.gd:379
 msgid "Unlock · %s"
 msgstr "Débloquer · %s"
 
-#: systems/robot_builder.gd:360
+#: systems/robot_builder.gd:376
 msgid "Requests reward · %d requests"
 msgstr "Récompense de demandes · %d demandes"
 
-#: systems/robot_builder.gd:398
+#: systems/robot_builder.gd:414
 msgid "Can't be bought"
 msgstr "Ne s'achète pas"
 
-#: systems/robot_builder.gd:425
+#: systems/robot_builder.gd:441
 msgid "Requests reward (%d of %d requests)"
 msgstr "Récompense de demandes (%d sur %d demandes)"
 
-#: systems/robot_builder.gd:533
+#: systems/robot_builder.gd:549
 msgid "A Settler Fragment was tucked inside it: +%d Parts."
 msgstr "Un fragment des Colons était caché dedans : +%d pièces."
 
-#: systems/robot_builder.gd:566
+#: systems/robot_builder.gd:582
 msgid "%s spotted something green in the trash: a Lucky Clover!"
 msgstr "%s a repéré quelque chose de vert dans les déchets : un Trèfle porte-bonheur !"
 
@@ -14004,8 +14008,8 @@ msgid "Whole Family"
 msgstr "Toute la famille"
 
 #: data/achievements.json:achievements[robot_types].desc
-msgid "Build 5 different kinds of robot."
-msgstr "Construis 5 sortes de robots différentes."
+msgid "Build every kind of robot."
+msgstr "Construis chaque sorte de robot."
 
 #: data/achievements.json:achievements[bloom_50].name
 msgid "In Bloom"
@@ -14164,8 +14168,8 @@ msgid "Sightseer"
 msgstr "Touriste"
 
 #: data/achievements.json:achievements[landmarks_all].desc
-msgid "Visit 9 different kinds of landmark."
-msgstr "Visite 9 sortes de repères différentes."
+msgid "Visit every kind of landmark."
+msgstr "Visite chaque sorte de repère."
 
 #: data/achievements.json:achievements[ach_25].name
 msgid "Overachiever"
@@ -37689,6 +37693,12 @@ msgstr ""
 "\n"
 "Inger"
 
+#~ msgid "Build 5 different kinds of robot."
+#~ msgstr "Construis 5 sortes de robots différentes."
+
+#~ msgid "Visit 9 different kinds of landmark."
+#~ msgstr "Visite 9 sortes de repères différentes."
+
 #~ msgid "Bales sell for +%d%%"
 #~ msgstr "Les balles rapportent +%d %%"
 
@@ -39196,9 +39206,6 @@ msgstr ""
 #~ msgid "Press a perfect bale."
 #~ msgstr "Presse une balle parfaite."
 
-#~ msgid "Build every kind of robot."
-#~ msgstr "Construis chaque sorte de robot."
-
 #~ msgid "Upgrade the hub."
 #~ msgstr "Améliore la base."
 
@@ -39213,9 +39220,6 @@ msgstr ""
 
 #~ msgid "Fill in 20 codex entries."
 #~ msgstr "Remplis 20 entrées du Codex."
-
-#~ msgid "Visit every kind of landmark."
-#~ msgstr "Visite chaque sorte de repère."
 
 #~ msgid "Land at a wilderness base."
 #~ msgstr "Atterris sur une base sauvage."

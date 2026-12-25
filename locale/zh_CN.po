@@ -4752,7 +4752,7 @@ msgstr "零件不足"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
-#: systems/research.gd:261 systems/robot_builder.gd:349 systems/robot_builder.gd:401
+#: systems/research.gd:261 systems/robot_builder.gd:365 systems/robot_builder.gd:417
 #: ui/bench_bots.gd:405 ui/globe_view.gd:771
 msgid "Not enough %s"
 msgstr "%s不足"
@@ -7173,8 +7173,8 @@ msgstr "传家宝：%s，等级 %d。它会随 Lumi 前往每一个世界。"
 msgid "Needs %d Collection finds (%d so far)"
 msgstr "需要 %d 件收藏品（目前 %d 件）"
 
-#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:347
-#: systems/robot_builder.gd:403 ui/telescope_panel.gd:44
+#: systems/decor.gd:120 systems/research.gd:252 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:419 ui/telescope_panel.gd:44
 msgid "Needs %s"
 msgstr "需要 %s"
 
@@ -7278,15 +7278,15 @@ msgstr "仅改变外观"
 msgid "+2% speed"
 msgstr "速度 +2%"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Robot design"
 msgstr "机器人外观"
 
-#: systems/designs.gd:261
+#: systems/designs.gd:272
 msgid "Pet"
 msgstr "宠物"
 
-#: systems/designs.gd:264
+#: systems/designs.gd:278
 msgid "Design: %s"
 msgstr "外观：%s"
 
@@ -8035,55 +8035,59 @@ msgstr "新的机器人图纸：%s。%s"
 msgid "Research complete: %s."
 msgstr "研究完成：%s。"
 
-#: systems/robot_builder.gd:261 systems/robot_design.gd:109
+#: systems/robot_builder.gd:246
+msgid "All three Settler parts fitted: +%d%% speed."
+msgstr ""
+
+#: systems/robot_builder.gd:277 systems/robot_design.gd:109
 msgid "Wrong slot"
 msgstr "槽位不对"
 
-#: systems/robot_builder.gd:263 systems/robot_design.gd:111
+#: systems/robot_builder.gd:279 systems/robot_design.gd:111
 msgid "Doesn't fit a %s"
 msgstr "不适用于 %s"
 
-#: systems/robot_builder.gd:265 systems/robot_design.gd:105 systems/robot_design.gd:113
+#: systems/robot_builder.gd:281 systems/robot_design.gd:105 systems/robot_design.gd:113
 msgid "Not unlocked yet"
 msgstr "尚未解锁"
 
-#: systems/robot_builder.gd:294
+#: systems/robot_builder.gd:310
 msgid "Names need at least 2 letters"
 msgstr "名字至少要 2 个字"
 
-#: systems/robot_builder.gd:296
+#: systems/robot_builder.gd:312
 msgid "Another robot is already called %s"
 msgstr "已经有机器人叫 %s 了"
 
-#: systems/robot_builder.gd:341
+#: systems/robot_builder.gd:357
 msgid "Can't be crafted"
 msgstr "无法制作"
 
-#: systems/robot_builder.gd:345
+#: systems/robot_builder.gd:361
 msgid "Research %s"
 msgstr "研究 %s"
 
-#: systems/robot_builder.gd:358 systems/robot_builder.gd:363
+#: systems/robot_builder.gd:374 systems/robot_builder.gd:379
 msgid "Unlock · %s"
 msgstr "解锁 · %s"
 
-#: systems/robot_builder.gd:360
+#: systems/robot_builder.gd:376
 msgid "Requests reward · %d requests"
 msgstr "委托奖励 · %d 个委托"
 
-#: systems/robot_builder.gd:398
+#: systems/robot_builder.gd:414
 msgid "Can't be bought"
 msgstr "无法购买"
 
-#: systems/robot_builder.gd:425
+#: systems/robot_builder.gd:441
 msgid "Requests reward (%d of %d requests)"
 msgstr "委托奖励（%d / %d 个委托）"
 
-#: systems/robot_builder.gd:533
+#: systems/robot_builder.gd:549
 msgid "A Settler Fragment was tucked inside it: +%d Parts."
 msgstr "里面藏着一块定居者碎片：+%d 零件。"
 
-#: systems/robot_builder.gd:566
+#: systems/robot_builder.gd:582
 msgid "%s spotted something green in the trash: a Lucky Clover!"
 msgstr "%s 在垃圾里发现了一点绿色：是幸运草！"
 
@@ -13970,8 +13974,8 @@ msgid "Whole Family"
 msgstr "全家福"
 
 #: data/achievements.json:achievements[robot_types].desc
-msgid "Build 5 different kinds of robot."
-msgstr "建造 5 种不同的机器人。"
+msgid "Build every kind of robot."
+msgstr "建造每一种机器人。"
 
 #: data/achievements.json:achievements[bloom_50].name
 msgid "In Bloom"
@@ -14130,8 +14134,8 @@ msgid "Sightseer"
 msgstr "观光客"
 
 #: data/achievements.json:achievements[landmarks_all].desc
-msgid "Visit 9 different kinds of landmark."
-msgstr "参观 9 种不同的地标。"
+msgid "Visit every kind of landmark."
+msgstr "参观每一种地标。"
 
 #: data/achievements.json:achievements[ach_25].name
 msgid "Overachiever"
@@ -37655,6 +37659,12 @@ msgstr ""
 "\n"
 "英厄"
 
+#~ msgid "Build 5 different kinds of robot."
+#~ msgstr "建造 5 种不同的机器人。"
+
+#~ msgid "Visit 9 different kinds of landmark."
+#~ msgstr "参观 9 种不同的地标。"
+
 #~ msgid "Bales sell for +%d%%"
 #~ msgstr "捆包价值 +%d%%"
 
@@ -39160,9 +39170,6 @@ msgstr ""
 #~ msgid "Press a perfect bale."
 #~ msgstr "压制一个完美捆包。"
 
-#~ msgid "Build every kind of robot."
-#~ msgstr "建造每一种机器人。"
-
 #~ msgid "Upgrade the hub."
 #~ msgstr "升级基地。"
 
@@ -39177,9 +39184,6 @@ msgstr ""
 
 #~ msgid "Fill in 20 codex entries."
 #~ msgstr "收录 20 条图鉴条目。"
-
-#~ msgid "Visit every kind of landmark."
-#~ msgstr "参观每一种地标。"
 
 #~ msgid "Land at a wilderness base."
 #~ msgstr "降落在一座荒野基地。"
