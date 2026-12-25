@@ -1,0 +1,11 @@
+{
+	"_doc": "Rime's own robot characters, laid over data/robot_character.json (docs/ROBOT_CHARACTER.md).",
+	"traits": {
+		"cold": {
+			"weight": 3,
+			"text": "Never quite warm.",
+			"habits": [{"act": "shiver", "when": "work", "every": [16, 36]}, {"act": "shiver", "when": "idle", "every": [12, 26]}, {"act": "warm_up", "when": "idle", "every": [30, 70]}]
+		},
+		"wary": {"text": "Doesn't trust the ice."}
+	}
+}

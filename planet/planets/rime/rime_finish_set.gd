@@ -843,6 +843,7 @@ func _build_animals() -> void:
 			m.set_shader_parameter("coats", pal)
 			m.set_shader_parameter("fur_rim", 0.12)
 			m.set_shader_parameter("roughness_base", 0.35)
+			FaunaModels.dress(m, mesh)
 			mi.material_override = m
 		mi.layers = NO_MIRROR  # half under water: the mirror's camera would see its belly
 		_root.add_child(mi)

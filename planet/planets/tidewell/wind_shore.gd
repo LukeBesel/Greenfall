@@ -403,6 +403,7 @@ func _flock() -> MultiMeshInstance3D:
 	var flock := MultiMeshInstance3D.new()
 	flock.multimesh = mm
 	flock.material_override = _feathers()
+	FaunaModels.dress(flock.material_override, mm.mesh)
 	flock.custom_aabb = AABB(Vector3(-30, 0, -30), Vector3(60, 45, 60))
 	flock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	flock.visibility_range_end = float(cfg["see_m"]) + 20.0
@@ -769,6 +770,7 @@ func _land_gull() -> void:
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	glide.tween_callback(func() -> void:
 		flying.multimesh.mesh = FaunaModels.mesh("gull")
+		FaunaModels.dress(flying.material_override, flying.multimesh.mesh)
 		flying.multimesh.set_instance_custom_data(0, Color(0, 0, GULL_POSE, 0))
 		_gull.global_transform = Transform3D(SphereMath.basis_from_up_fwd(seat.basis.y, on), seat.origin).scaled_local(size)
 		Audio.play("gull", 1.0, -10.0))
