@@ -117,7 +117,7 @@ func _to_sea() -> bool:
 	card.step = card.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("tw_mail_boat")
 	GameState.flags["objective_step"] = card.step
 	var mail: Node = _mail()
-	for k: int in 6000:
+	for k: int in 30000:
 		if mail.ready_:
 			break
 		await get_tree().process_frame

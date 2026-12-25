@@ -44,6 +44,7 @@ var _wait: float = 0.0
 var _result_t: float = 0.0
 var _cells: Dictionary = {}      # race id -> course_cells
 var _grip: Dictionary = {}       # the sled's own handling, kept during a race on ice
+var _boost: float = 0.0          # the boat's own boost, kept during a race that has a stronger one
 var _plough: float = 0.0         # the boat's own speed in trash, kept during a race
 
 static var _all: Array = []
@@ -368,6 +369,8 @@ func start(id: String) -> void:
 		var boat_cfg: Dictionary = _mail().get("boat").get("cfg")
 		_plough = float(boat_cfg["plough_ms"])
 		boat_cfg["plough_ms"] = boat_cfg["clean_ms"]
+		_boost = lumi.sphere_motor.boost_mult
+		lumi.sphere_motor.boost_mult = float(def.get("boost", _boost))
 	var rival: Rival = null
 	if not is_hunt(def):
 		rival = Rival.new()
@@ -702,6 +705,9 @@ func _close(keep: bool) -> void:
 	if _plough > 0.0 and _mail() != null and _mail().get("boat") != null:
 		_mail().get("boat").get("cfg")["plough_ms"] = _plough
 	_plough = 0.0
+	if _boost > 0.0 and _aboard():  # off the boat he has his own again already
+		lumi.sphere_motor.boost_mult = _boost
+	_boost = 0.0
 	_slip(1.0)
 	if run["rival"] != null:
 		(run["rival"] as Node).queue_free()
