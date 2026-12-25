@@ -9,7 +9,7 @@ uniform float now = 0.0;
 uniform float life = 24.0;   // seconds until the wind has filled it
 uniform int head = 0;        // the newest mark
 uniform int count = 48;      // marks in the ring
-uniform float depth = 0.36;
+uniform float depth = 0.7;
 
 varying float deep;
 varying float grain;
