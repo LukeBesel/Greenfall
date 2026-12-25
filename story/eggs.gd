@@ -1198,7 +1198,12 @@ func _dispense_can(n: Node3D) -> void:
 		_flash(sign_, Color(1.0, 0.3, 0.2), 2.0)
 
 
+var _look_tw: Tween  # the look at the sky, while it lasts
+
+
 func _look_up() -> void:
+	if _look_tw != null and _look_tw.is_valid():
+		return  # a second one would take this one's lens view for the player's own, and leave it on
 	var so: SliceOrbit = world.get("orbit") as SliceOrbit  # [v6flat] the globe's camera (this read the flat rig: null on the globe)
 	var cam: SphereCam = so.cam if so else null
 	if cam == null:
@@ -1208,6 +1213,7 @@ func _look_up() -> void:
 	# Lens view allows looking up; peek at the constellation for a few seconds.
 	cam.lens_view = true
 	var tw := create_tween()
+	_look_tw = tw
 	tw.tween_property(cam, "pitch", 0.5, 1.2).set_trans(Tween.TRANS_SINE)
 	tw.tween_interval(3.5)
 	tw.tween_property(cam, "pitch", p0, 1.0).set_trans(Tween.TRANS_SINE)
