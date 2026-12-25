@@ -52,10 +52,14 @@ func _ready() -> void:
 	await _part("its shots", func() -> void:
 		for vp: SubViewport in show.call("views"):
 			vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-		for i: int in int(show.call("shots")):
-			show.call("show_shot", i)
-			for k: int in 3:
-				await get_tree().process_frame)
+		# The whole film, at other moments than FinishAhead drew.
+		var s: float = 0.0
+		while s < float(show.call("length")):
+			FinishAhead.at = "second %.1f" % s
+			show.call("seek", s)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			s += 0.17)
 	show.free()
 	get_tree().quit()
 

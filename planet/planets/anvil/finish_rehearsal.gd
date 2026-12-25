@@ -31,10 +31,14 @@ func views() -> Array:
 	return film.sky.worlds.map(func(w: Dictionary) -> SubViewport: return w["view"]) + [_vp]
 
 
-func shots() -> int:
-	return AnvilFinish.SHOTS.size()
+func moving() -> Array:
+	return [_vp]
 
 
-func show_shot(i: int) -> void:
+func length() -> float:
+	return AnvilFinish.DURATION
+
+
+func seek(at: float) -> void:
 	film.camera.current = true
-	film.seek(AnvilFinish.shot_start(i) + 2.0)
+	film.seek(at)

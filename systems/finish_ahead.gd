@@ -4,14 +4,18 @@ extends RefCounted
 ## were not enough on old Macs: Godot makes a pipeline for each kind of mesh in the film's own light, sky and
 ## view, and all of them in its first frame held Anvil's black for 14 seconds. So the film's own set is built
 ## once in small hidden views, each view is drawn empty, then one piece of every kind by itself, with a wait for
-## the workers after each, then every shot once, and the set is put away. What was compiled stays (ShaderPreheat.hold).
+## the workers after each, then the film from start to end, and the set is put away. What was compiled stays (ShaderPreheat.hold).
 ##
 ## A planet takes part with a hook in planet/planets/<id>/hooks.gd: rehearsal(host: Node, ctx: Dictionary) ->
 ## Node, a node added under host that brings
 ##   raise_piece() -> bool      builds the next piece of the set, true while there is more
 ##   views() -> Array           the SubViewports the set is drawn in, all on UPDATE_DISABLED, the camera's last
-##   shots() -> int, show_shot(i: int)
+##   moving() -> Array          those of them that the film draws all along
+##   length() -> float, seek(at: float)   the film's seconds
 
+## The film is drawn once every so many of its seconds. A lamp that comes on or a sun that sets in the middle of a
+## shot changes what everything it lights needs: with one picture a shot the end of Anvil's film crawled.
+const EVERY_S: float = 0.3
 const PIECE_S: float = 0.3  # between two pieces of the set: building one can take a frame of its own
 
 static var _on: Node = null
@@ -52,7 +56,7 @@ static func run(id: String) -> bool:
 			if not await _go_on(stage):
 				return false
 	at = "the empty views"
-	stage.call("show_shot", 0)
+	stage.call("seek", 0.0)
 	# The first picture of a view tells the renderer what its shaders need, for everything in the set at once.
 	# With a piece in that picture the frame waits for all of it: 6.7 s with Rime's on an old Mac.
 	for vp: SubViewport in stage.call("views"):
@@ -83,10 +87,11 @@ static func run(id: String) -> bool:
 		if is_instance_valid(g):
 			RenderingServer.instance_set_ignore_culling(g.get_instance(), false)
 			RenderingServer.instance_set_visible(g.get_instance(), g.is_visible_in_tree())
-	for i: int in int(stage.call("shots")):
-		at = "shot %d" % i
-		stage.call("show_shot", i)
-		await _draw(stage.call("views"))
+	for i: int in ceili(float(stage.call("length")) / EVERY_S) + 1:
+		var second: float = minf(i * EVERY_S, float(stage.call("length")))
+		at = "second %.1f" % second
+		stage.call("seek", second)
+		await _draw(stage.call("moving"))
 		if not await _go_on(stage):
 			return false
 	for g: GeometryInstance3D in hidden:

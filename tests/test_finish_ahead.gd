@@ -6,7 +6,7 @@ extends GutTest
 class Stage extends Node:
 	var left: int = 3
 	var vp := SubViewport.new()
-	var shown: Array[int] = []
+	var shown: Array[float] = []
 	var boxes: Array[MeshInstance3D] = []
 
 	func _ready() -> void:
@@ -26,11 +26,14 @@ class Stage extends Node:
 	func views() -> Array:
 		return [vp]
 
-	func shots() -> int:
-		return 2
+	func moving() -> Array:
+		return [vp]
 
-	func show_shot(i: int) -> void:
-		shown.append(i)
+	func length() -> float:
+		return FinishAhead.EVERY_S * 2.5
+
+	func seek(at: float) -> void:
+		shown.append(at)
 
 
 class Hooks extends RefCounted:
@@ -52,7 +55,8 @@ func test_a_set_is_built_shown_and_put_away() -> void:
 	assert_true(await FinishAhead.run("testball"))
 	var s: Stage = Hooks.stage
 	assert_eq(s.boxes.size(), 3)
-	assert_eq(s.shown, [0, 0, 1] as Array[int], "every shot once")
+	var step: float = FinishAhead.EVERY_S
+	assert_eq(s.shown, [0.0, 0.0, step, step * 2.0, step * 2.5] as Array[float], "the film from start to end")
 	assert_true(s.is_queued_for_deletion(), "nothing of it stays")
 
 
@@ -85,9 +89,9 @@ func test_anvil_and_rime_bring_their_sets(id: String = use_parameters(["anvil", 
 		assert_eq(vp.render_target_update_mode, SubViewport.UPDATE_DISABLED, "%s draws nothing by itself" % vp.name)
 		pieces += vp.find_children("*", "GeometryInstance3D", true, false).size()
 	assert_gt(pieces, 40)
-	for i: int in int(stage.call("shots")):
-		stage.call("show_shot", i)
-	assert_gt(int(stage.call("shots")), 4)
+	assert_gt(float(stage.call("length")), 30.0)
+	for i: int in 8:
+		stage.call("seek", float(stage.call("length")) * i / 7.0)
 	stage.free()
 	await wait_process_frames(2)
 
