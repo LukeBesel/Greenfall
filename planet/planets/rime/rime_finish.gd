@@ -168,19 +168,35 @@ func _ready() -> void:
 		print("[rime-finish] waits for the screen to clear")
 
 
+## For the director's time limit: it has not begun yet.
+func waits() -> bool:
+	return _holding
+
+
+## A menu, the map, the rocket's list, a flight or another film. The film never begins over one of these,
+## however long that takes: over the map it kept the map's camera as the one to give back at the end.
+func _screen_taken() -> bool:
+	if not is_instance_valid(world):
+		return false
+	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+		return true
+	var home: HomewardDirector = HomewardDirector.of(world)
+	return home != null and not home._quiet()
+
+
 ## Nothing else has the screen: no arrival card or title, no line of WREN's on the bar or
-## waiting, no menu. (The caller, HomewardDirector._quiet, already waits for screens, films,
-## flights and saves; cards and lines are not on its list.)
+## waiting, no menu or map. (The caller asks HomewardDirector._quiet too, but Lumi can open
+## the map while the film waits for a card or a line.)
 func _clear_to_start() -> bool:
 	if not is_instance_valid(world):
 		return true
+	if _screen_taken():
+		return false
 	for c: Node in world.get_children():
 		if c is WorldBanner and not c.is_queued_for_deletion():
 			return false
 	var os_: OrbitSites = OrbitSites.of(world)
 	if os_ and os_.purpose and os_.purpose.title_node() != null:
-		return false
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return false
 	var subs: Subtitles = Subtitles.current
 	if is_instance_valid(subs) and subs.is_inside_tree() and subs.is_busy():
@@ -1349,6 +1365,9 @@ func _process(delta: float) -> void:
 			_restore_step()
 		return
 	if _holding:
+		if _screen_taken():
+			_calm_t = 0.0
+			return
 		_hold_t += delta
 		_calm_t = _calm_t + delta if _clear_to_start() else 0.0
 		if _calm_t >= _f("wait_calm_s", 0.8) or _hold_t >= _f("wait_max_s", 18.0):

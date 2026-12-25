@@ -869,8 +869,6 @@ func _pace_bought(id: String, lv: int) -> void:
 			_mark("lift_%d_s" % lv)
 			_skip_hex.clear()  # heavy pieces are fair game now
 			_ignore_piece.clear()
-		"signal_finder":
-			_mark("signal_finder_s")
 		"hover_jets":  # [v4bots]
 			_mark("hover_jets_s")
 		"auto_compactor":
@@ -1853,6 +1851,8 @@ func _card_trip() -> bool:
 func _card_at_home() -> bool:
 	match _card_type():
 		"robot":
+			if _card_key() == "any":  # any robot will do: the Bay's own choice of a machine comes from the crew round
+				return not _home_order().is_empty()
 			return not _home_order().is_empty() or (world.fleet != null and world.fleet.build_block_reason(_card_key()) == "")
 		"build":
 			return _card_trip()
@@ -2237,7 +2237,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 			return true
 		if _job_hex_t - _dt < JOB_HEX_S:
 			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
-			job.call("skip_hex", d)
+			if job.has_method("skip_hex"):
+				job.call("skip_hex", d)
 	if job.has_method("trail_play") and bool(job.call("trail_play", d, _dt)):  # at the controls of one of Anvil's machines
 		_set_task("trail")
 		return true
@@ -2691,7 +2692,7 @@ func _goal_research() -> String:
 
 
 const CLEANING_UPGRADES: Array[String] = ["compartment_size", "scoop_width", "carry_stack", "compactor_pressure", "scoop_speed",
-	"auto_compactor", "magnet_arm", "detector_range", "belt_speed", "baler_speed", "recycler_yield", "laser_reach", "multi_lock"]
+	"auto_compactor", "magnet_arm", "belt_speed", "baler_speed", "recycler_yield", "laser_reach", "multi_lock"]
 
 
 func _useful_upgrade(id: String) -> bool:

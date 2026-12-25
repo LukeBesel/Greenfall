@@ -6,7 +6,10 @@
     "res://planet/planets/rime/fun/rime_low_lights.gdshader",
     "res://planet/planets/rime/fun/rime_sky_trail.gdshader",
     "res://planet/planets/rime/fun/song_ice.gdshader",
-    "res://planet/planets/rime/fun/vent_ground.gdshader"
+    "res://planet/planets/rime/fun/vent_ground.gdshader",
+    "res://planet/planets/rime/rime_breath.gdshader",
+    "res://planet/planets/rime/rime_settled.gdshader",
+    "res://planet/planets/rime/rime_trails.gdshader"
   ],
   "film_shaders": [
     "res://planet/planets/rime/rime_finish_ground.gdshader",

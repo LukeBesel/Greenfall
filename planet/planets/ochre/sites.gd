@@ -61,6 +61,56 @@ const FLATS: Dictionary = {
 
 
 static func build(id: String, root: Node3D, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
+	var budget: BuildBudget = BuildBudget.current
+	BuildBudget.current = null  # in one go
+	var site: Variant = _make.call(id, root, stage, restoration, opts)
+	BuildBudget.current = budget
+	return site as Node3D
+
+
+## The same, a few ms a frame while a BuildBudget is open: a base that went up in one frame as Lumi
+## came back to it stopped the game for up to a second. Null when the base went away meanwhile.
+static func build_async(root: Node3D, id: String, stage: int, restoration: float, opts: Dictionary = {}) -> Node3D:
+	return await _make(id, root, stage, restoration, opts)
+
+
+## Between two steps of a build: hands the frame back once its share is used up. What the steps leave
+## for each other in this script is put back afterwards, another base may have been built meanwhile.
+## False when the site is gone or the game is closing.
+static func breathe(site: Variant, at: String) -> bool:  # it may be freed already
+	if not BuildBudget.due():
+		return is_instance_valid(site) and not BuildBudget.closing
+	var kept: Array = _kept()
+	return await BuildBudget.breath("ochre:" + at) and _go_on(site, kept)
+
+
+## Before _kb(): the building's mesh, mostly made on a worker. False when the site is gone.
+static func _kb_ready(site: Variant, kind: String, stage: int, seed_v: int) -> bool:
+	if not BuildBudget.active():
+		return true
+	var kept: Array = _kept()
+	return await KitBuilding.warm(kind, kit_state(stage), seed_v, KIT_PALETTE) and _go_on(site, kept)
+
+
+static func _kept() -> Array:
+	return [_avoid, _tmat, _green, _palms, _gv, _g_rings, _g_spokes, _g_radius, _flats, _cordon]
+
+
+static func _go_on(site: Variant, kept: Array) -> bool:
+	_avoid = kept[0]
+	_tmat = kept[1]
+	_green = kept[2]
+	_palms = kept[3]
+	_gv = kept[4]
+	_g_rings = kept[5]
+	_g_spokes = kept[6]
+	_g_radius = kept[7]
+	_flats = kept[8]
+	_cordon = kept[9]
+	return is_instance_valid(site) and not (site as Node).is_queued_for_deletion()
+
+
+static func _make(id: String, root: Node3D, stage: int, restoration: float, opts: Dictionary) -> Node3D:
 	var site := Node3D.new()
 	site.name = "OchreSite_" + id
 	root.add_child(site)
@@ -78,11 +128,12 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	var frame: Transform3D = root.global_transform if root.is_inside_tree() else root.transform
 	tmat.set_shader_parameter("local_up", frame.basis.y.normalized())
 	tmat.set_shader_parameter("local_origin", frame.origin)
-	_avoid.clear()
+	_avoid = []
 	_tmat = tmat
 	_green = {"glass": 0.36, "slag": 0.45, "mirrors": 0.6}.get(variant, 1.0)
 	_palms = variant != "glass"
 	_gv = PackedVector3Array()
+	_flats = []
 	_flats.assign(FLATS.get("start" if start else "%s:%s" % [id, variant], FLATS.get(id, [])))
 	_cordon = id == "toppled_excavator" and variant != "truck"
 	ground_look(tmat, id, variant, st, r)
@@ -92,25 +143,35 @@ static func build(id: String, root: Node3D, stage: int, restoration: float, opts
 	match id:
 		"hub_base":
 			_ground(site, tmat, 46.0, 0.0, rng)
-			lm = _hub_base(site, st, r, rng, variant, start)
+			lm = await _hub_base(site, st, r, rng, variant, start)
+			if not await breathe(site, "yard"):
+				return null
 			_scatter(site, 44.0, 17.0, st, r, rng, 1100)
 		"toppled_excavator":
 			_ground(site, tmat, 48.0, 0.0, rng)
 			if variant == "truck":
-				lm = OchreHubs.truck_stop(site, st, r, rng)
+				lm = await OchreHubs.truck_stop(site, st, r, rng)
 			else:
-				_toppled(site, st, r, rng)
+				await _toppled(site, st, r, rng)
+				if not is_instance_valid(site):
+					return null
 				var wa: Vector3 = site.get_meta("wheel_at", Vector3(30.0, 10.0, 0.0))
 				lm = {"pos": Vector3(wa.x - 9.0, 0, wa.z + 13.5), "top": Vector3(wa.x, wa.y + 10.5, wa.z)}
+			if not await breathe(site, "wreck"):
+				return null
 			_scatter(site, 46.0, 13.0 if variant != "truck" else 15.0, st, r, rng, 1100)
 		"pit_fragment":
-			_pit(site, tmat, st, r, rng)
+			await _pit(site, tmat, st, r, rng)
 		"oasis":
 			_ground(site, tmat, 40.0, 1.0, rng)
-			lm = _oasis(site, st, r, rng, variant)
+			lm = await _oasis(site, st, r, rng, variant)
+			if not await breathe(site, "spring"):
+				return null
 			_scatter(site, 38.0, 17.0, st, r, rng, 800)
 		_:
 			push_warning("OchreSites: unknown site %s" % id)
+	if not await breathe(site, "scatter"):
+		return null
 	if st == 2 or st == 3:
 		_clean_repaired(site)
 	if not lm.is_empty():
@@ -882,6 +943,8 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	# smelter stack ("slag").
 	var st: String = kit_state(stage)
 	_plates(site, Vector2(30.0, 24.0), Vector3(0, 0, 0), 0.0, stage, 41)
+	if not await breathe(site, "plates"):
+		return {}
 	var b := KitMesh.Builder.new(4100 + stage, KIT_PALETTE, st)
 	var lm: Dictionary = {}
 	match variant:
@@ -905,6 +968,8 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 				_avoid.append([Vector2(19.0, -12.0), 7.0])
 				lm = {"pos": Vector3(17.0, 0, -6.0), "top": Vector3(19.0, 19.5, -12.0)}
 	_avoid.append([Vector2(2.0, -7.0), 7.0])
+	if not await breathe(site, "landmark"):
+		return {}
 	# Yard clutter: crate stacks, barrels, lamp posts, a hazard barrier line.
 	var crates: Array = [Vector3(-11.0, 0, 8.5), Vector3(9.0, 0, 9.0)] if not start else [Vector3(-14.5, 0, 12.5), Vector3(13.5, 0, 13.0)]
 	KitProps.crate_stack(b, KitMesh.xf(on_sand(crates[0]), Vector3(0, 20, 0)), 5, st)
@@ -924,12 +989,18 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		for k: int in 4:
 			KitProps.planter(b, KitMesh.xf(on_sand(Vector3(-9.0 + k * 3.0, 0, 11.0 if not start else 15.5))), 2.2, st)
 		if variant == "" or variant == "bench":
+			# Two short rows: one row of six was a fence up to the building south of it, its last
+			# panel stood in that wall, and Lumi got wedged behind it. Low, so he shows over them.
 			for k: int in 6:
-				KitProps.solar_panel(b, KitMesh.xf(Vector3(24.0, 0, -2.0 + k * 2.6), Vector3(0, 90, 0)), Vector2(2.4, 1.4), st, 1.2)
+				KitProps.solar_panel(b, KitMesh.xf(Vector3(24.0 + 3.2 * floorf(k / 3.0), 0, -2.0 + (k % 3) * 2.6), Vector3(0, 90, 0)), Vector2(2.4, 1.4), st, 0.5)
 		if not start:
 			b.decal("arrow", Vector2(1.6, 1.6), KitMesh.xf(Vector3(0, 0.07, 0), Vector3(-90, 0, 0)))
 			b.decal("chevrons", Vector2(3.0, 0.8), KitMesh.xf(Vector3(0, 0.07, 6.0), Vector3(-90, 0, 0)))
+	if not await breathe(site, "clutter"):
+		return {}
 	_kit_commit(site, b, stage, "Depot")
+	if not await breathe(site, "clutter mesh"):
+		return {}
 	# Every depot has the same pad and step-off. Keep the camera lane clear even before repair.
 	var t1 := Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
 	var t2 := Transform3D(Basis(Vector3.UP, 2.6), Vector3(-16.0, 0.0, -19.0)) if start else Transform3D(Basis(Vector3.UP, -1.59), Vector3(-7.0, 0.0, -21.0))
@@ -944,29 +1015,79 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		# The chassis runs along X. Roll onto the intact wheels and sink the hubs into the dust.
 		var wreck := Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 2.85, 0))
 		OchreSites.truck(tb, t2 * wreck if stage <= 1 else t2, _paint(stage), stage <= 1)
+	if not await breathe(site, "trucks"):
+		return {}
 	tb.flush(site, true, 700.0)
+	if not await breathe(site, "truck meshes"):
+		return {}
 	if parked:
 		OchreExcavator.truck_detail(site, t1, kit_state(stage), 1)
 	if wrecked and stage >= 2:
 		OchreExcavator.truck_detail(site, t2, kit_state(stage), 2)
+	if not await breathe(site, "truck plates"):
+		return {}
 	# Hub builds (stage 2+). Each base gets the buildings its work needs, not one fixed set.
 	if stage >= 2:
 		match variant:
 			"bench":  # a field office, and a greenhouse for the bench farms
+				if not await _kb_ready(site, "module_medium", stage, 51):
+					return {}
 				_kb(site, "module_medium", Vector3(-20.0, 0, -15.0), 15.0, stage, 51, 1.3)
+				if not await breathe(site, "module medium"):
+					return {}
+				if not await _kb_ready(site, "greenhouse", stage, 52):
+					return {}
 				_kb(site, "greenhouse", Vector3(21.0, 0, 15.0), -100.0, stage, 52)
+				if not await breathe(site, "greenhouse"):
+					return {}
 			"mirrors":  # the control room and the power house
+				if not await _kb_ready(site, "module_large", stage, 51):
+					return {}
 				_kb(site, "module_large", Vector3(-20.0, 0, -15.0), 15.0, stage, 51, 1.4)
+				if not await breathe(site, "module large"):
+					return {}
+				if not await _kb_ready(site, "machine_housing", stage, 53):
+					return {}
 				_kb(site, "machine_housing", Vector3(-21.0, 0, 15.0), 70.0, stage, 53, 1.25)
+				if not await breathe(site, "machine housing"):
+					return {}
 			"slag":  # the smelter office, the casting shed, the quench tanks
+				if not await _kb_ready(site, "module_medium", stage, 51):
+					return {}
 				_kb(site, "module_medium", Vector3(-21.0, 0, -14.0), 15.0, stage, 51, 1.3)
+				if not await breathe(site, "module medium"):
+					return {}
+				if not await _kb_ready(site, "hangar", stage, 52):
+					return {}
 				_kb(site, "hangar", Vector3(20.0, 0, 15.0), -100.0, stage, 52)
+				if not await breathe(site, "hangar"):
+					return {}
+				if not await _kb_ready(site, "tank_farm", stage, 54):
+					return {}
 				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0), 70.0, stage, 54)
+				if not await breathe(site, "tank farm"):
+					return {}
 			_:
+				if not await _kb_ready(site, "module_large", stage, 51):
+					return {}
 				_kb(site, "module_large", Vector3(-20.0, 0, -15.0) if not start else Vector3(-24.0, 0, -6.0), 15.0 if not start else 195.0, stage, 51, 1.55)  # the hero: site office
+				if not await breathe(site, "module large"):
+					return {}
+				if not await _kb_ready(site, "hangar", stage, 52):
+					return {}
 				_kb(site, "hangar", Vector3(20.0, 0, 15.0) if not start else Vector3(24.0, 0, 16.0), -100.0, stage, 52)
+				if not await breathe(site, "hangar"):
+					return {}
+				if not await _kb_ready(site, "machine_housing", stage, 53):
+					return {}
 				_kb(site, "machine_housing", Vector3(8.0, 0, -19.0) if not start else Vector3(4.0, 0, -24.0), 0.0, stage, 53)
+				if not await breathe(site, "machine housing"):
+					return {}
+				if not await _kb_ready(site, "tank_farm", stage, 54):
+					return {}
 				_kb(site, "tank_farm", Vector3(-21.0, 0, 15.0) if not start else Vector3(-24.0, 0, 18.0), 70.0, stage, 54)
+				if not await breathe(site, "tank farm"):
+					return {}
 	return lm
 
 
@@ -993,6 +1114,8 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	var xf := Transform3D(Basis.from_scale(Vector3.ONE * 0.9), Vector3(0.0, -0.3, -25.0))
 	_avoid.append([Vector2(0.0, -25.0), 16.0])
 	var ex: Dictionary = OchreExcavator.build({"always": site, "future": fut}, xf, machine_mats(stage), "fallen", 31)
+	if not await breathe(site, "excavator"):
+		return
 	site.set_meta("wheel_at", ex.get("wheel_at", Vector3(30.0, 10.0, 0.0)))
 	if stage <= 1:
 		var wa: Vector3 = site.get_meta("wheel_at")
@@ -1000,6 +1123,8 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	# Kit dressing: a cordon round the wreck, salvage clutter, a salvage hut and lamps once
 	# the site is worked, planters at the futuristic stage.
 	var st: String = kit_state(stage)
+	if not await breathe(site, "drifts"):
+		return
 	var b := KitMesh.Builder.new(3100 + stage, KIT_PALETTE, st)
 	for k: int in 18:
 		var a: float = TAU * k / 18.0
@@ -1014,10 +1139,14 @@ static func _toppled(site: Node3D, stage: int, _restore: float, _rng: RandomNumb
 	else:
 		for p: Vector3 in [Vector3(26.0, 0, -6.0), Vector3(-24.0, 0, 16.0), Vector3(6.0, 0, 27.0)]:
 			KitProps.lamp_post(b, KitMesh.xf(on_sand(p)), 4.5, st)
+		if not await _kb_ready(site, "module_small", stage, 61):
+			return
 		_kb(site, "module_small", Vector3(-25.0, 0, 11.0), 60.0, stage, 61)
 	if stage >= 4:
 		for k: int in 5:
 			KitProps.planter(b, KitMesh.xf(on_sand(Vector3(-14.0 + k * 3.0, 0, 22.0)), Vector3(0, 10, 0)), 2.2, st)
+	if not await breathe(site, "cordon"):
+		return
 	_kit_commit(site, b, stage, "Cordon")
 
 
@@ -1093,6 +1222,8 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 	mi.mesh = st.commit()
 	mi.material_override = tmat
 	site.add_child(mi)
+	if not await breathe(site, "pit"):
+		return
 	# Tailings on every bench, crates and drill scrap; boulders at wall feet.
 	var junk: Dictionary = OchreProps.junk_meshes()
 	var ids: Array = junk.keys()
@@ -1118,6 +1249,8 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 		_mm(site, junk[id], lists[id], 300.0, false)
 	for k: int in 3:
 		_mm(site, OchreProps.boulder(k + 4), rocks[k], 400.0, true, _pal(["ochre", "terracotta", "plum"][k], Color(0.8, 0.5, 0.3)).lerp(Color(0.8, 0.6, 0.42), 0.3))
+	if not await breathe(site, "tailings"):
+		return
 	# A pond on the floor (sludge -> oasis) and palms on the lower benches once restored.
 	var pond := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
@@ -1140,6 +1273,8 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 			var rr: float = (r_floor * 0.85 if k == 0 else r_floor + (k - 1) * pitch + wall + 1.0) + rng.randf() * 1.2
 			palms.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU), Vector3(cos(a) * rr, -float(steps - k) * step_h, sin(a) * rr)))
 		_mm(site, OchreProps.palm(2), palms, 400.0, true)
+	if not await breathe(site, "palms"):
+		return
 	# Kit dressing: rim railings and lamps, a pump house on the rim, an irrigation pipe from the
 	# floor pond up the ramp once restored; scrap barrels and crates on the benches while ruined.
 	var kst: String = kit_state(stage)
@@ -1153,7 +1288,11 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 		for k: int in 4:
 			var a: float = TAU * k / 4.0 + 0.5
 			KitProps.lamp_post(kb, KitMesh.xf(Vector3(cos(a) * (rim + 2.0), 0, sin(a) * (rim + 2.0))), 4.5, kst)
+		if not await _kb_ready(site, "machine_housing", stage, 71):
+			return
 		_kb(site, "machine_housing", Vector3(cos(ramp_a0) * (r_out + 6.0), 0, sin(ramp_a0) * (r_out + 6.0)), -rad_to_deg(ramp_a0) - 90.0, stage, 71)
+		if not await _kb_ready(site, "tower", stage, 72):
+			return
 		_kb(site, "tower", Vector3(cos(ramp_a0 + PI) * (r_out + 4.0), 0, sin(ramp_a0 + PI) * (r_out + 4.0)), 0.0, stage, 72, 1.6)  # the hero: pump tower
 	if stage >= 4:
 		var pts := PackedVector3Array()
@@ -1169,6 +1308,8 @@ static func _pit(site: Node3D, tmat: ShaderMaterial, stage: int, restore: float,
 			var rr: float = r_floor + (k + 1) * pitch + wall + 2.0
 			KitProps.crate_stack(kb, KitMesh.xf(Vector3(cos(a) * rr, -float(steps - k - 1) * step_h, sin(a) * rr), Vector3(0, rng.randf() * 180.0, 0)), 3, kst)
 			KitProps.barrel(kb, KitMesh.xf(Vector3(cos(a + 0.05) * rr, -float(steps - k - 1) * step_h, sin(a + 0.05) * rr)), "paint:barrel", true)
+	if not await breathe(site, "rim"):
+		return
 	_kit_commit(site, kb, stage, "PitKit")
 
 
@@ -1225,6 +1366,8 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		b.add(OchreProps.boulder(7), Transform3D(Basis(Vector3.UP, a) * Basis.from_scale(Vector3(s * 1.3, s * 0.5, s)), Vector3(cos(a) * 11.4, -0.1, sin(a) * 11.4)), mat("sandstone"), SANDSTONE[i % SANDSTONE.size()])
 	var openings := PackedVector2Array()
 	for k: int in 3:
+		if not await breathe(site, "terrace"):
+			return {}
 		var r0: float = 15.0 + k * 5.5
 		var segs: int = 40
 		for i: int in segs:
@@ -1238,6 +1381,8 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			_terrace_wall(b, KitMesh.xf(Vector3(cos(a) * r0, 0.0, sin(a) * r0), Vector3(0, -rad_to_deg(a) + 90.0, 0)), TAU * r0 / segs + 0.02, 0.7 + k * 1.0, k + 1, stage, hash(Vector2i(k, i)))
 			if restore > 0.3 and (i + k) % 2 == 0 and variant != "glass":
 				b.add(ProcMesh.sphere(0.9, 8, 4), ProcMesh.xf(Vector3(cos(a) * (r0 + 1.6), 0.45 + k * 0.5, sin(a) * (r0 + 1.6)), Vector3.ZERO, Vector3(1.3, 0.6, 1.3)), mat("leaf"))
+	if not await breathe(site, "terraces"):
+		return {}
 	# The projection follows these same gaps, including the second oasis.
 	site.set_meta("terrace_gates", openings)
 	# Palms: stumps while ruined, a ring of date palms once restored.
@@ -1263,7 +1408,11 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			site.add_child(mi)
 			for cc: Vector3 in corners:
 				b.beam(Vector3(cc.x, 0, cc.z), cc, 0.12, mat("steel"))
+	if not await breathe(site, "sails"):
+		return {}
 	b.flush(site, true, 600.0)
+	if not await breathe(site, "terrace meshes"):
+		return {}
 	# Kit dressing: the spring's pump house and header tank (Hub builds, stage 2+), pipes out to
 	# the beds and planters when restored, lamps; scrap barrels in the dry pan while ruined.
 	var lm: Dictionary = {}
@@ -1286,7 +1435,11 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 			# The spring runs: from the dome's wall down a stone flume into the pool.
 			var out := Vector3(27.0, 0, -13.0).normalized()
 			OchreLandmarks.flume(site, okb, Vector3(-27.0, 0, 13.0) + out * 11.3, out * -10.4, 2.3, 0.9)
+	if not await breathe(site, "dome"):
+		return {}
 	if stage >= 2:
+		if not await _kb_ready(site, "module_small", stage, 81):
+			return {}
 		_kb(site, "module_small", Vector3(30.0, 0, -12.0), -110.0, stage, 81)
 		KitProps.tank(okb, KitMesh.xf(Vector3(25.0, 0, 2.0)), 1.6, 4.0, "paint:main", ost)
 		for k: int in 3:
@@ -1301,5 +1454,7 @@ static func _oasis(site: Node3D, stage: int, restore: float, rng: RandomNumberGe
 		KitProps.debris(okb, KitMesh.xf(Vector3(0, 0.05, 0)), 9.0, 22)
 		for k: int in 3:
 			KitProps.barrel(okb, KitMesh.xf(Vector3(-4.0 + k * 3.0, 0.05, 2.0 - k)), "paint:barrel", true)
+	if not await breathe(site, "pipes"):
+		return {}
 	_kit_commit(site, okb, stage, "OasisKit")
 	return lm

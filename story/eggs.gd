@@ -522,6 +522,12 @@ func _spawn(p: Dictionary) -> void:
 		world.interactables.register(node, float(d.get("use_range", 2.6)), prompt, _use.bind(e))
 
 
+static func _pin_ribbon(potato: Node3D) -> void:
+	var ribbon: Node3D = potato.get_node_or_null("Anim/Ribbon")
+	if ribbon:
+		ribbon.visible = true
+
+
 ## Found eggs keep the change Patch made: the sock is gone, the fire is lit, the stone is on top.
 static func _show_found_state(node: Node3D, kind: String) -> void:
 	EggPropsLate.show_found_state(node, kind)  # [late]
@@ -530,6 +536,8 @@ static func _show_found_state(node: Node3D, kind: String) -> void:
 			var prize: Node3D = node.get_node_or_null("Anim/Prize")
 			if prize:
 				prize.visible = false
+		"potato":
+			_pin_ribbon(node)
 		"cairn":
 			var top: Node3D = node.get_node_or_null("Anim/Top")
 			if top:
@@ -891,14 +899,14 @@ func _use(e: Dictionary) -> void:
 			if kind == "poster":
 				var posters: Array = d.get("posters", [])
 				var doc: Dictionary = (posters[int(e["part"]) % posters.size()] as Dictionary).duplicate() if not posters.is_empty() else {}
-				doc["header"] = "A   P O S T E R   ·   %d  O F  %d" % [int(e["part"]) + 1, int(d.get("parts", 3))]
+				doc["header"] = tr("A   P O S T E R   ·   %d  O F  %d") % [int(e["part"]) + 1, int(d.get("parts", 3))]
 				_mark_part(e)
 				if world.get("doc_view") != null and not doc.is_empty():
 					world.doc_view.show_doc(doc)
 				return
 	if d.has("doc") and world.get("doc_view") != null:
 		var doc2: Dictionary = (d["doc"] as Dictionary).duplicate()
-		doc2["header"] = "T I M E   C A P S U L E   ·   L E T T E R" if kind == "time_capsule" else "A   C L I P B O A R D   ·   N O T E S"
+		doc2["header"] = tr("T I M E   C A P S U L E   ·   L E T T E R") if kind == "time_capsule" else tr("A   C L I P B O A R D   ·   N O T E S")
 		_effect(e)
 		found(id)
 		world.doc_view.show_doc(doc2)
@@ -1054,6 +1062,7 @@ func _effect(e: Dictionary) -> void:
 			var fc: Array[String] = [tr("CONFETTI"), tr("LIGHT JAZZ"), tr("99% DUCKS"), tr("SUNNY (INDOORS)"), tr("FOG OF NOODLES")]
 			Vfx.float_text(top + OrbitUp.up(top) * 1.4, tr("FORECAST: %s") % fc[randi() % fc.size()], Color(0.7, 0.9, 1.0), 1.1, 1.4)
 		"potato":
+			_pin_ribbon(n)
 			_squash(anim)
 			Audio.play("dig", 1.4, -6.0)
 			Vfx.float_text(top, tr("1ST PLACE"), Color(0.4, 0.7, 1.0), 1.2, 1.0)
@@ -1198,7 +1207,12 @@ func _dispense_can(n: Node3D) -> void:
 		_flash(sign_, Color(1.0, 0.3, 0.2), 2.0)
 
 
+var _look_tw: Tween  # the look at the sky, while it lasts
+
+
 func _look_up() -> void:
+	if _look_tw != null and _look_tw.is_valid():
+		return  # a second one would take this one's lens view for the player's own, and leave it on
 	var so: SliceOrbit = world.get("orbit") as SliceOrbit  # [v6flat] the globe's camera (this read the flat rig: null on the globe)
 	var cam: SphereCam = so.cam if so else null
 	if cam == null:
@@ -1208,6 +1222,7 @@ func _look_up() -> void:
 	# Lens view allows looking up; peek at the constellation for a few seconds.
 	cam.lens_view = true
 	var tw := create_tween()
+	_look_tw = tw
 	tw.tween_property(cam, "pitch", 0.5, 1.2).set_trans(Tween.TRANS_SINE)
 	tw.tween_interval(3.5)
 	tw.tween_property(cam, "pitch", p0, 1.0).set_trans(Tween.TRANS_SINE)
@@ -1258,11 +1273,21 @@ func _peek_stars(e: Dictionary) -> void:
 	peek.start()
 
 
+## E pressed again while it still moves: the first movement ends at once. The second one took the place or the
+## light it found half-way for the one to go back to: the snail rose a little with every press.
+static func _anew(n: Node3D) -> Tween:
+	if n.has_meta(&"egg_move"):
+		(n.get_meta(&"egg_move") as Tween).custom_step(10.0)
+	var tw: Tween = n.create_tween()
+	n.set_meta(&"egg_move", tw)
+	return tw
+
+
 func _hop(n: Node3D) -> void:
 	if n == null:
 		return
+	var tw: Tween = _anew(n)
 	var y0: float = n.position.y
-	var tw := n.create_tween()
 	tw.tween_property(n, "position:y", y0 + 0.18, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(n, "position:y", y0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
@@ -1288,12 +1313,12 @@ func _flash(n: Node3D, col: Color, energy: float) -> void:
 	var mi: MeshInstance3D = n as MeshInstance3D
 	if mi == null or not (mi.material_override is StandardMaterial3D):
 		return
+	var tw: Tween = _anew(mi)
 	var m: StandardMaterial3D = (mi.material_override as StandardMaterial3D).duplicate()
 	mi.material_override = m
 	var e0: float = m.emission_energy_multiplier
 	var c0: Color = m.emission
 	m.emission = col
-	var tw := mi.create_tween()
 	tw.tween_property(m, "emission_energy_multiplier", energy, 0.1)
 	tw.tween_interval(1.4)
 	tw.tween_property(m, "emission_energy_multiplier", e0, 0.6)

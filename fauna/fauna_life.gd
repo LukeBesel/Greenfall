@@ -31,6 +31,7 @@ const BUSY: Array[int] = [Fauna.St.FLEE, Fauna.St.FLY, Fauna.St.SOAR, Fauna.St.L
 const NONE: Array[String] = ["school", "swarm", "drift", "surfacer", "soarer"]  # kinds with no such habits
 const CHOOSE_S := Vector2(5.0, 11.0)  # seconds between two choices
 const LOOK_S: float = 0.4  # seconds between two looks at the herd and the robots
+const HEAD_START_S: float = 0.9  # what one that was just caught gets in a game of chase
 const WATER_M: float = 13.0  # how far it goes for a drink
 const PLAY_S: float = 5.0
 const ROBOT_M: float = 1.7  # a robot nearer than this makes it step aside
@@ -142,14 +143,20 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 			a.act = "sleep"
 		else:
 			var warm: Vector3 = Fauna.RIME.bed(fa, a)  # beside something warm, for a species that looks for it
-			_go(a, "to_sleep", warm if warm != Vector3.INF else fa._wander_target(a, 3.0), 12.0 if warm == Vector3.INF else 45.0)
+			if warm != Vector3.INF and on_road(fa, warm):
+				warm = Vector3.INF
+			var bed: Vector3 = warm if warm != Vector3.INF else bed_spot(fa, a, 3.0)
+			if bed != Vector3.INF:
+				_go(a, "to_sleep", bed, 20.0 if warm == Vector3.INF else 45.0)
 		return
 	if a.perch or a.kind == "swim":
 		return
 	var r: float = fa._rng.randf()
 	if r < float(l.get("nap", 0.0)) and not fa._scared(a, float(l.get("shy", 2.6)) * 1.6):
-		a.nap_until = fa.age + fa._rng.randf_range(25.0, 60.0)
-		_go(a, "to_sleep", fa._wander_target(a, 2.0), 8.0)
+		var spot: Vector3 = bed_spot(fa, a, 2.0)
+		if spot != Vector3.INF:
+			a.nap_until = fa.age + fa._rng.randf_range(25.0, 60.0)
+			_go(a, "to_sleep", spot, 20.0)
 		return
 	if a.young:
 		r = fa._rng.randf() * 0.4  # up for a game more often, and nothing else by itself
@@ -173,6 +180,28 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 	_maybe_play(fa, a, fa._rng.randf())
 
 
+## Is this the carriageway of a street? Animals cross it, but none lies down there.
+static func on_road(fa: Fauna, p: Vector3) -> bool:
+	var lay: CityLayout = fa.world.field.layout
+	return lay != null and not lay.wild and lay.surface_at(p.x, p.z) == CityLayout.Surface.ROAD
+
+
+## A place to lie down within r metres, or the nearest one off the street (INF: none, it stays up for now).
+static func bed_spot(fa: Fauna, a: Fauna.Animal, r: float) -> Vector3:
+	for k: int in 3:
+		var p: Vector3 = fa._wander_target(a, r)
+		if not on_road(fa, p):
+			return p
+	for ring: int in range(1, 7):
+		for k: int in 8:
+			var p: Vector3 = a.pos + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(k) / 8.0) * 2.0 * float(ring)
+			if not on_road(fa, p) and FaunaRules.spot_ok(fa.world.field, fa._w(p), 0.35) and fa._dry(a, p, a.pos) \
+					and fa.spot_free(p, a.sp, a.kind, a, a.size):
+				p.y = fa._ground_y(p)
+				return p
+	return Vector3.INF
+
+
 static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
 	if r < float(a.life.get("play", 0.0)):
 		var o: Fauna.Animal = _friend(fa, a)
@@ -190,8 +219,8 @@ static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
 static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 	match a.act:
 		"to_sleep":
-			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos):
-				end(a)  # not with its feet in the water
+			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos) or on_road(fa, a.pos):
+				end(a)  # not with its feet in the water, nor on a street
 				return
 			a.act = "sleep"
 		"to_drink":
@@ -214,7 +243,7 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	var shy: float = float(l.get("shy", 2.6))
 	var dl: float = fa._lumi_dist(a)
 	var woken: bool = dl < shy * 0.6 or (fa._lumi_speed > 3.0 and dl < shy * 1.6)
-	if a.perch and a.pos.y - fa._ground_y(a.pos) > 2.2:
+	if woken and a.perch and a.pos.y - fa._ground_y(a.pos) > 2.2:
 		woken = false
 	if woken or (not bedtime(l, OchreLife.dark(fa, a), true) and fa.age > a.nap_until):
 		end(a)
@@ -239,6 +268,11 @@ static func _sleep(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	else:
 		a.bob = lerpf(a.bob, (-float(l.get("lie", 0.0) if lying(fa, a) == "" else 0.0) + sin(fa.age * 1.3 + a.phase) * 0.004) * a.size, k)
 	return true
+
+
+## Asleep on land or on its perch, with a plain body (no skeleton to move): nothing but its breath moves.
+static func still_asleep(a: Fauna.Animal) -> bool:
+	return a.act == "sleep" and a.rig == null and a.kind != "swim" and a.state in [Fauna.St.SLEEP, Fauna.St.TUCK, Fauna.St.PERCH]
 
 
 ## The action a skinned sleeper lies down with ("" none: it is awake, or its model has none). A grown
@@ -360,7 +394,7 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	way.y = 0.0
 	var d: float = way.length()
 	a.home = g.pos
-	if g.act == "sleep" and a.act == "" and d < gap * 2.5:
+	if g.act == "sleep" and a.act == "" and d < gap * 2.5 and not on_road(fa, a.pos):
 		a.act = "sleep"
 		a.nap_until = g.nap_until
 		return true
@@ -371,10 +405,17 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 			a.bob = 0.0
 		return false
 	if a.look_t <= 0.0 or a.act == "":
+		if a.act == "" and fa.age < a.try_at:
+			return false  # there was no way to her a moment ago
 		a.look_t = LOOK_S
+		a.try_at = fa.age + LOOK_S
 		var to: Vector3 = g.pos + way / d * gap
 		to.y = fa._ground_y(to)
-		if not _path_ok(fa, a, to):
+		if not fa._line_clear(a.pos, to) or not _path_ok(fa, a, to):
+			if a.act == "follow":
+				end(a)
+				a.state = Fauna.St.IDLE
+				a.bob = 0.0
 			return false
 		a.target = to
 		a.act = "follow"
@@ -492,16 +533,26 @@ static func _play(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		return false
 	a.state = Fauna.St.WALK
 	var run: float = float(a.life.get("run", 2.6))
+	if a.act == "chase" and fa.age < a.try_at:  # it lets the other one get away first
+		a.gait = lerpf(a.gait, 0.0, minf(dt * 8.0, 1.0))
+		a.bob = lerpf(a.bob, 0.0, minf(dt * 10.0, 1.0))
+		fa._face(a, o.pos - a.pos, dt)
+		return true
 	if a.act == "chase":
 		a.target = o.pos
 		if a.pos.distance_to(o.pos) < 0.9 + fa._girth(a):  # caught: now the other one chases
 			a.act = "flee_play"
 			o.act = "chase"
 			a.target = a.pos
+			o.try_at = fa.age + HEAD_START_S  # or it is caught again in the same step, over and over
 	if a.act == "flee_play" and a.pos.distance_to(a.target) < 0.5:
 		a.target = fa._wander_target(a, 5.0)
+		if a.target == a.pos:  # nowhere to run: the game is over
+			a.act_t = 0.0
 	var was: Vector3 = a.pos
 	_run(fa, a, dt, run * (1.12 if a.act == "chase" else 1.0))
+	if a.act == "chase" and a.target == a.pos:  # a wall or a post between them: the game is over
+		a.act_t = 0.0
 	if not fa._dry(a, a.pos, was):  # not through the lake
 		a.pos = was
 		a.target = was
@@ -536,7 +587,7 @@ static func _herd(fa: Fauna, a: Fauna.Animal) -> bool:
 			a.t = o.t
 			var to: Vector3 = o.target + (a.pos - o.pos)
 			to.y = fa._ground_y(to)
-			a.target = to if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) else o.target
+			a.target = to if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) and fa._line_clear(a.pos, to) else fa._flee_target(a, maxf(o.pos.distance_to(o.target), 2.0))
 			return true
 	for o2: Fauna.Animal in fa.animals:
 		if o2.sp == a.sp and o2.hex == a.hex and o2.key < first.key:

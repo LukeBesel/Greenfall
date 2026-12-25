@@ -200,6 +200,12 @@ static func listed(world: Node, id: String) -> bool:
 	return YardBuilds.listed(id, _hub_level(world))
 
 
+## False for the Sled Post at a far base: from this list it would go up in the start yard, and the far
+## base has a marked spot for one of its own.
+static func sold_here(world: Node, id: String) -> bool:
+	return id != SledPost.ID or not FarYard.at_far_base(world)
+
+
 static func entry(world: Node, id: String) -> Dictionary:
 	var e: Dictionary = {"id": id, "kind": kind_now(id), "name": id, "desc": "", "cost": {}, "reason": "", "tier": ""}
 	var hl: int = _hub_level(world)
@@ -215,7 +221,7 @@ static func entry(world: Node, id: String) -> Dictionary:
 			var tiers: Array = SignalTower.cfg().get("tiers", [])
 			var td: Dictionary = tiers[SignalTower.tier()] if SignalTower.tier() < tiers.size() else {}
 			e["name"] = str(td.get("name", "Signal Tower"))
-			e["desc"] = TranslationServer.translate("WREN reaches you through the signal tower. Each level makes her clearer.")
+			e["desc"] = TranslationServer.translate("WREN reaches you through the signal tower. Each level makes him clearer.")
 			e["cost"] = SignalTower.next_cost()
 			e["reason"] = "" if Hub.can_pay(e["cost"]) else TranslationServer.translate("Not enough materials.")
 			if SignalTower.tier() > 0:
@@ -278,7 +284,7 @@ static func entry(world: Node, id: String) -> Dictionary:
 static func available(world: Node, kind: String = "") -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for id: String in ids():
-		if listed(world, id) and (kind == "" or kind_now(id) == kind):
+		if listed(world, id) and sold_here(world, id) and (kind == "" or kind_now(id) == kind):
 			out.append(entry(world, id))
 	return out
 
@@ -298,7 +304,7 @@ static func built_names(world: Node) -> Array[String]:
 
 ## Builds (or raises a tier of) `id`. Pays, puts it in the world and reveals it.
 static func build(world: Node, id: String) -> bool:
-	if not listed(world, id):
+	if not listed(world, id) or not sold_here(world, id):
 		return false
 	var e: Dictionary = entry(world, id)
 	if str(e["reason"]) != "":

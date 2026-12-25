@@ -93,14 +93,7 @@ static func _juno(slot: String, id: String, host: Node) -> Node3D:
 
 ## key of the list -> {"listed", "formats" (hex, not prepared), "on" (names)}, for what is not prepared.
 static func missing(host: Node) -> Dictionary:
-	var listed: Dictionary = {}
-	for part: String in ["", "later_"]:
-		for item: Variant in ShaderPreheat._listed(part):
-			listed[_name_of(item)] = true
-	var layouts: Dictionary = ShaderPreheat._layouts().duplicate(true)
-	var late: Dictionary = ShaderPreheat._layouts("later_layouts")
-	for key: String in late:
-		(layouts.get_or_add(key, []) as Array).append_array(late[key])
+	var ready: Array = prepared()
 	var out: Dictionary = {}
 	var all: Dictionary = everything(host)
 	for what: String in all:
@@ -109,9 +102,22 @@ static func missing(host: Node) -> Dictionary:
 			continue
 		for g: Node in [n] + n.find_children("*", "GeometryInstance3D", true, false):
 			if g is GeometryInstance3D:
-				_look(g, what, listed, layouts, out)
+				_look(g, what, ready[0], ready[1], out)
 		n.free()
 	return out
+
+
+## What the shared list makes ready: [names of shaders and materials, name -> vertex formats].
+static func prepared() -> Array:
+	var listed: Dictionary = {}
+	for part: String in ["", "later_"]:
+		for item: Variant in ShaderPreheat._listed(part):
+			listed[_name_of(item)] = true
+	var layouts: Dictionary = ShaderPreheat._layouts().duplicate(true)
+	var late: Dictionary = ShaderPreheat._layouts("later_layouts")
+	for key: String in late:
+		(layouts.get_or_add(key, []) as Array).append_array(late[key])
+	return [listed, layouts]
 
 
 static func _name_of(item: Variant) -> String:

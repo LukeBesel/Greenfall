@@ -14,7 +14,7 @@ extends RefCounted
 ##                        signal the line emits while it works (re-entrancy)
 ## Both return {runs, steps, faults: [{start, ops, at, hook, why}]}, shortest first.
 
-const HireLedger := preload("res://systems/fable/f001/hire_ledger.gd")
+const HireLedger := preload("res://tests/support/hire_ledger.gd")
 
 const PLANET := "verdance"
 const CAP := 3

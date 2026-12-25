@@ -87,6 +87,31 @@ func test_tree_pause_silences_world_sounds_and_resumes_them() -> void:
 	assert_true((Audio._loop_players["beam_hum"] as AudioStreamPlayer).playing, "the hum resumes")
 
 
+## The volume sliders play a sample at each step, the camera a shutter for each photo: heard once in a pause, then never again.
+func test_a_menus_sound_is_heard_every_time() -> void:
+	get_tree().paused = true
+	await _frames(2)
+	Audio._last_play.clear()
+	Audio.play("pop", 1.0, -6.0)
+	var first: float = float(Audio._last_play["pop"])
+	await get_tree().create_timer(0.2).timeout  # runs on in a pause
+	Audio.play("pop", 1.0, -6.0)
+	assert_gt(float(Audio._last_play["pop"]), first, "the second one is not dropped")
+
+
+## Photo mode and the sea chart stop the game and play a sound in the same moment. It was heard when they closed.
+func test_the_sound_a_screen_opens_with_is_heard_at_once() -> void:
+	await _start_world_sounds()
+	Audio._last_play.clear()
+	get_tree().paused = true
+	Audio.play("whoosh", 1.0, -6.0, 0.0, "pausetest%d" % Time.get_ticks_usec())
+	var p: AudioStreamPlayer = Audio._players[(Audio._next_player + Audio._players.size() - 1) % Audio._players.size()]
+	assert_true(p.playing)
+	await _frames(1)
+	assert_false(p.stream_paused, "it is the screen's own")
+	assert_true(_bed.stream_paused, "the world is held")
+
+
 func test_story_pause_hold_silences_world_sounds() -> void:
 	await _start_world_sounds()
 	Audio.hold_world("test", true)

@@ -1,0 +1,522 @@
+{
+ "Gate %d / %d": {
+  "de": "Tor %d / %d",
+  "es": "Puerta %d / %d",
+  "fr": "Porte %d / %d",
+  "ja": "ゲート %d / %d",
+  "pt_BR": "Portão %d / %d",
+  "zh_CN": "门 %d / %d"
+ },
+ "To the finish": {
+  "de": "Ins Ziel",
+  "es": "A la meta",
+  "fr": "Vers l’arrivée",
+  "ja": "ゴールへ",
+  "pt_BR": "Para a chegada",
+  "zh_CN": "冲向终点"
+ },
+ "%.1f s ahead of %s": {
+  "de": "%.1f s vor %s",
+  "es": "%.1f s por delante de %s",
+  "fr": "%.1f s devant %s",
+  "ja": "%.1f秒リード（%s）",
+  "pt_BR": "%.1f s à frente de %s",
+  "zh_CN": "领先 %.1f 秒（%s）"
+ },
+ "%.1f s behind %s": {
+  "de": "%.1f s hinter %s",
+  "es": "%.1f s por detrás de %s",
+  "fr": "%.1f s derrière %s",
+  "ja": "%.1f秒おくれ（%s）",
+  "pt_BR": "%.1f s atrás de %s",
+  "zh_CN": "落后 %.1f 秒（%s）"
+ },
+ "Flags %d / %d": {
+  "de": "Fahnen %d / %d",
+  "es": "Banderas %d / %d",
+  "fr": "Drapeaux %d / %d",
+  "ja": "旗 %d / %d",
+  "pt_BR": "Bandeiras %d / %d",
+  "zh_CN": "旗子 %d / %d"
+ },
+ "The course is still under trash. Hexes to clean: %d": {
+  "de": "Die Strecke liegt noch unter Müll. Felder zu reinigen: %d",
+  "es": "El recorrido sigue bajo la basura. Casillas por limpiar: %d",
+  "fr": "Le parcours est encore sous les déchets. Cases à nettoyer : %d",
+  "ja": "コースはまだごみの下です。きれいにするマス：%d",
+  "pt_BR": "O percurso ainda está sob o lixo. Hexágonos a limpar: %d",
+  "zh_CN": "赛道还埋在垃圾下。待清理的格子：%d"
+ },
+ "Come with the mail boat to race here": {
+  "de": "Komm mit dem Postboot, um hier ein Rennen zu fahren",
+  "es": "Ven con el barco correo para competir aquí",
+  "fr": "Viens avec le bateau postal pour faire la course ici",
+  "ja": "ここのレースには郵便船で来てください",
+  "pt_BR": "Venha com o barco do correio para correr aqui",
+  "zh_CN": "开邮船来这里参加比赛"
+ },
+ "%s   race against the clock": {
+  "de": "%s   Rennen gegen die Uhr",
+  "es": "%s   carrera contra el reloj",
+  "fr": "%s   course contre la montre",
+  "ja": "%s   タイムレース",
+  "pt_BR": "%s   corrida contra o relógio",
+  "zh_CN": "%s   计时赛"
+ },
+ "%s   race %s": {
+  "de": "%s   Rennen gegen %s",
+  "es": "%s   carrera contra %s",
+  "fr": "%s   course contre %s",
+  "ja": "%s   レース：対 %s",
+  "pt_BR": "%s   corrida contra %s",
+  "zh_CN": "%s   与 %s 比赛"
+ },
+ "Flags in any order": {
+  "de": "Fahnen in beliebiger Reihenfolge",
+  "es": "Banderas en cualquier orden",
+  "fr": "Drapeaux dans n’importe quel ordre",
+  "ja": "旗はどの順番でもOK",
+  "pt_BR": "Bandeiras em qualquer ordem",
+  "zh_CN": "旗子顺序不限"
+ },
+ "Against %s": {
+  "de": "Gegen %s",
+  "es": "Contra %s",
+  "fr": "Contre %s",
+  "ja": "対 %s",
+  "pt_BR": "Contra %s",
+  "zh_CN": "对手：%s"
+ },
+ "Time to beat: %s": {
+  "de": "Zeit zum Schlagen: %s",
+  "es": "Tiempo a batir: %s",
+  "fr": "Temps à battre : %s",
+  "ja": "目標タイム：%s",
+  "pt_BR": "Tempo a bater: %s",
+  "zh_CN": "目标时间：%s"
+ },
+ "Your best: %s": {
+  "de": "Deine Bestzeit: %s",
+  "es": "Tu mejor tiempo: %s",
+  "fr": "Ton record : %s",
+  "ja": "自己ベスト：%s",
+  "pt_BR": "Seu melhor tempo: %s",
+  "zh_CN": "你的最佳：%s"
+ },
+ "To win: %s": {
+  "de": "Zu gewinnen: %s",
+  "es": "Premio: %s",
+  "fr": "À gagner : %s",
+  "ja": "賞品：%s",
+  "pt_BR": "Prêmio: %s",
+  "zh_CN": "奖品：%s"
+ },
+ "%s sets off %d seconds after you. Stay ahead!": {
+  "de": "%s startet %d Sekunden nach dir. Bleib vorn!",
+  "es": "%s sale %d segundos después de ti. ¡Mantente delante!",
+  "fr": "%s part %d secondes après toi. Reste devant !",
+  "ja": "%sは%d秒後にスタートします。逃げきって！",
+  "pt_BR": "%s sai %d segundos depois de você. Fique na frente!",
+  "zh_CN": "%s 会在你出发 %d 秒后起步。别被追上！"
+ },
+ "Fetch all flags in any order, then back to the line": {
+  "de": "Hol alle Fahnen in beliebiger Reihenfolge, dann zurück zur Linie",
+  "es": "Recoge todas las banderas en cualquier orden y vuelve a la línea",
+  "fr": "Prends tous les drapeaux dans n’importe quel ordre, puis reviens à la ligne",
+  "ja": "好きな順番で旗を全部集めて、ラインに戻ろう",
+  "pt_BR": "Pegue todas as bandeiras em qualquer ordem e volte à linha",
+  "zh_CN": "以任意顺序取得所有旗子，然后回到起点线"
+ },
+ "Go!": {
+  "de": "Los!",
+  "es": "¡Ya!",
+  "fr": "Partez !",
+  "ja": "スタート！",
+  "pt_BR": "Já!",
+  "zh_CN": "出发！"
+ },
+ "Back to the course": {
+  "de": "Zurück zur Strecke",
+  "es": "Vuelve al recorrido",
+  "fr": "Reviens sur le parcours",
+  "ja": "コースに戻って",
+  "pt_BR": "Volte ao percurso",
+  "zh_CN": "回到赛道"
+ },
+ "Race left": {
+  "de": "Rennen verlassen",
+  "es": "Carrera abandonada",
+  "fr": "Course abandonnée",
+  "ja": "レースをやめました",
+  "pt_BR": "Corrida abandonada",
+  "zh_CN": "已退出比赛"
+ },
+ "Come back to the board to try again": {
+  "de": "Komm zurück zur Tafel, um es noch mal zu versuchen",
+  "es": "Vuelve al cartel para intentarlo de nuevo",
+  "fr": "Reviens au panneau pour réessayer",
+  "ja": "もう一度走るには看板に戻ってください",
+  "pt_BR": "Volte ao quadro para tentar de novo",
+  "zh_CN": "回到告示牌可以再试一次"
+ },
+ "Missed the gate": {
+  "de": "Tor verpasst",
+  "es": "Te saltaste la puerta",
+  "fr": "Porte manquée",
+  "ja": "ゲートを通っていません",
+  "pt_BR": "Você perdeu o portão",
+  "zh_CN": "错过了门"
+ },
+ "All flags with %.1f s to spare!": {
+  "de": "Alle Fahnen, und noch %.1f s übrig!",
+  "es": "¡Todas las banderas y sobran %.1f s!",
+  "fr": "Tous les drapeaux, avec %.1f s d’avance !",
+  "ja": "旗を全部集めました！残り%.1f秒！",
+  "pt_BR": "Todas as bandeiras, com %.1f s de sobra!",
+  "zh_CN": "集齐所有旗子，还剩 %.1f 秒！"
+ },
+ "You won! %.1f s ahead of %s": {
+  "de": "Gewonnen! %.1f s vor %s",
+  "es": "¡Ganaste! %.1f s por delante de %s",
+  "fr": "Gagné ! %.1f s devant %s",
+  "ja": "勝ちました！%.1f秒差（%s）",
+  "pt_BR": "Você venceu! %.1f s à frente de %s",
+  "zh_CN": "你赢了！领先 %.1f 秒（%s）"
+ },
+ "%s was %.1f s faster": {
+  "de": "%s war %.1f s schneller",
+  "es": "%s fue %.1f s más rápido",
+  "fr": "%s a été plus rapide de %.1f s",
+  "ja": "%sのほうが%.1f秒速かった",
+  "pt_BR": "%s foi %.1f s mais rápido",
+  "zh_CN": "%s 快了 %.1f 秒"
+ },
+ "Your best time": {
+  "de": "Deine Bestzeit",
+  "es": "Tu mejor tiempo",
+  "fr": "Ton meilleur temps",
+  "ja": "自己ベスト",
+  "pt_BR": "Seu melhor tempo",
+  "zh_CN": "你的最佳成绩"
+ },
+ "The time is up. One more try?": {
+  "de": "Die Zeit ist um. Noch ein Versuch?",
+  "es": "Se acabó el tiempo. ¿Otro intento?",
+  "fr": "Le temps est écoulé. Encore un essai ?",
+  "ja": "時間切れです。もう一度やってみる？",
+  "pt_BR": "O tempo acabou. Mais uma tentativa?",
+  "zh_CN": "时间到了。再试一次？"
+ },
+ "%s is home. One more try?": {
+  "de": "%s ist im Ziel. Noch ein Versuch?",
+  "es": "%s ya llegó. ¿Otro intento?",
+  "fr": "%s est arrivé. Encore un essai ?",
+  "ja": "%sがゴールしました。もう一度やってみる？",
+  "pt_BR": "%s já chegou. Mais uma tentativa?",
+  "zh_CN": "%s 已到终点。再试一次？"
+ },
+ "You won: %s": {
+  "de": "Gewonnen: %s",
+  "es": "Has ganado: %s",
+  "fr": "Tu as gagné : %s",
+  "ja": "獲得：%s",
+  "pt_BR": "Você ganhou: %s",
+  "zh_CN": "你赢得了：%s"
+ },
+ "CD: %s": {
+  "de": "CD: %s",
+  "es": "CD: %s",
+  "fr": "CD : %s",
+  "ja": "CD：%s",
+  "pt_BR": "CD: %s",
+  "zh_CN": "CD：%s"
+ },
+ "Sandstorm Run": {
+  "de": "Sandsturmlauf",
+  "es": "Carrera de la tormenta",
+  "fr": "Course de la tempête",
+  "ja": "砂嵐ラン",
+  "pt_BR": "Corrida da tempestade",
+  "zh_CN": "沙暴冲刺"
+ },
+ "Grand Regatta": {
+  "de": "Große Regatta",
+  "es": "Gran regata",
+  "fr": "Grande régate",
+  "ja": "グランドレガッタ",
+  "pt_BR": "Grande regata",
+  "zh_CN": "大帆船赛"
+ },
+ "Win the race Sandstorm Run on Ochre.": {
+  "de": "Gewinne das Rennen Sandsturmlauf auf Ochre.",
+  "es": "Gana la Carrera de la tormenta en Ochre.",
+  "fr": "Gagne la Course de la tempête sur Ochre.",
+  "ja": "Ochreの「砂嵐ラン」で勝つ。",
+  "pt_BR": "Vença a Corrida da tempestade em Ochre.",
+  "zh_CN": "在 Ochre 赢得“沙暴冲刺”。"
+ },
+ "Win the race Grand Regatta on Tidewell.": {
+  "de": "Gewinne das Rennen Große Regatta auf Tidewell.",
+  "es": "Gana la Gran regata en Tidewell.",
+  "fr": "Gagne la Grande régate sur Tidewell.",
+  "ja": "Tidewellの「グランドレガッタ」で勝つ。",
+  "pt_BR": "Vença a Grande regata em Tidewell.",
+  "zh_CN": "在 Tidewell 赢得“大帆船赛”。"
+ },
+ "Town Dash": {
+  "de": "Stadtsprint",
+  "es": "Sprint urbano",
+  "fr": "Sprint en ville",
+  "ja": "タウンダッシュ",
+  "pt_BR": "Disparada na cidade",
+  "zh_CN": "城镇冲刺"
+ },
+ "Straw hat": {
+  "de": "Strohhut",
+  "es": "Sombrero de paja",
+  "fr": "Chapeau de paille",
+  "ja": "麦わら帽子",
+  "pt_BR": "Chapéu de palha",
+  "zh_CN": "草帽"
+ },
+ "The boost mats fill your boost at once. Steer over them.": {
+  "de": "Die Schubmatten füllen deinen Schub sofort auf. Fahr darüber.",
+  "es": "Las alfombrillas de turbo llenan tu turbo al instante. Pasa por encima.",
+  "fr": "Les tapis de turbo remplissent ton turbo d’un coup. Passe dessus.",
+  "ja": "加速マットに乗ると、加速がすぐ満タンになります。",
+  "pt_BR": "Os tapetes de turbo enchem seu turbo na hora. Passe por cima.",
+  "zh_CN": "加速垫能立刻充满你的加速。从上面开过去。"
+ },
+ "Flag Hunt": {
+  "de": "Fahnenjagd",
+  "es": "Caza de banderas",
+  "fr": "Chasse aux drapeaux",
+  "ja": "旗あつめ",
+  "pt_BR": "Caça às bandeiras",
+  "zh_CN": "夺旗赛"
+ },
+ "Any order will do. Look for the shortest way round first.": {
+  "de": "Die Reihenfolge ist egal. Such dir erst den kürzesten Weg.",
+  "es": "Vale cualquier orden. Busca primero la ruta más corta.",
+  "fr": "L’ordre importe peu. Cherche d’abord le chemin le plus court.",
+  "ja": "順番は自由です。まず一番短い道を探しましょう。",
+  "pt_BR": "Qualquer ordem serve. Procure primeiro o caminho mais curto.",
+  "zh_CN": "顺序不限。先找出最短的路线。"
+ },
+ "Ring Road": {
+  "de": "Ringstraße",
+  "es": "Ronda",
+  "fr": "Périphérique",
+  "ja": "環状道路",
+  "pt_BR": "Anel viário",
+  "zh_CN": "环城路"
+ },
+ "A better sled is faster. The Hover Sled has three levels.": {
+  "de": "Ein besserer Schlitten ist schneller. Der Schwebeschlitten hat drei Stufen.",
+  "es": "Un trineo mejor es más rápido. El Trineo flotante tiene tres niveles.",
+  "fr": "Un meilleur traîneau va plus vite. Le Traîneau volant a trois niveaux.",
+  "ja": "よいそりほど速く走れます。ホバーそりは3段階あります。",
+  "pt_BR": "Um trenó melhor é mais rápido. O Trenó flutuante tem três níveis.",
+  "zh_CN": "更好的雪橇更快。悬浮雪橇有三个等级。"
+ },
+ "Dune Slalom": {
+  "de": "Dünenslalom",
+  "es": "Eslalon de dunas",
+  "fr": "Slalom des dunes",
+  "ja": "砂丘スラローム",
+  "pt_BR": "Slalom das dunas",
+  "zh_CN": "沙丘障碍赛"
+ },
+ "Racing goggles": {
+  "de": "Rennbrille",
+  "es": "Gafas de carreras",
+  "fr": "Lunettes de course",
+  "ja": "レースゴーグル",
+  "pt_BR": "Óculos de corrida",
+  "zh_CN": "赛车护目镜"
+ },
+ "Let the boost go before the tight gates and press it after them.": {
+  "de": "Lass den Schub vor den engen Toren los und drück ihn danach wieder.",
+  "es": "Suelta el turbo antes de las puertas cerradas y púlsalo después.",
+  "fr": "Relâche le turbo avant les portes serrées et appuie dessus après.",
+  "ja": "きついゲートの前で加速をやめ、抜けたらまた加速しましょう。",
+  "pt_BR": "Solte o turbo antes dos portões apertados e aperte depois deles.",
+  "zh_CN": "在急弯门前松开加速，过门后再按下。"
+ },
+ "Hover Speed at the workbench makes Lumi faster for good.": {
+  "de": "Das Schwebetempo an der Werkbank macht Lumi dauerhaft schneller.",
+  "es": "La Velocidad de flotación del banco hace a Lumi más rápido para siempre.",
+  "fr": "La Vitesse de vol à l’établi rend Lumi plus rapide pour de bon.",
+  "ja": "作業台の「ホバーの速さ」で、Lumiはずっと速くなります。",
+  "pt_BR": "A Velocidade de voo na bancada deixa Lumi mais rápido para sempre.",
+  "zh_CN": "在工作台升级悬浮速度，Lumi 会永久变快。"
+ },
+ "Stone Arch Run": {
+  "de": "Felsbogenlauf",
+  "es": "Carrera de los arcos",
+  "fr": "Course des arches",
+  "ja": "石のアーチラン",
+  "pt_BR": "Corrida dos arcos",
+  "zh_CN": "石拱门冲刺"
+ },
+ "the Bathtub": {
+  "de": "Team Badewanne",
+  "es": "Equipo Bañera",
+  "fr": "Team Baignoire",
+  "ja": "バスタブ号",
+  "pt_BR": "Equipe Banheira",
+  "zh_CN": "浴缸号"
+ },
+ "Captain's cap": {
+  "de": "Kapitänsmütze",
+  "es": "Gorra de capitán",
+  "fr": "Casquette de capitaine",
+  "ja": "船長の帽子",
+  "pt_BR": "Quepe de capitão",
+  "zh_CN": "船长帽"
+ },
+ "Lost Buoys": {
+  "de": "Verlorene Bojen",
+  "es": "Boyas perdidas",
+  "fr": "Bouées perdues",
+  "ja": "迷子のブイ",
+  "pt_BR": "Boias perdidas",
+  "zh_CN": "丢失的浮标"
+ },
+ "the Piano": {
+  "de": "Team Klavier",
+  "es": "Equipo Piano",
+  "fr": "Team Piano",
+  "ja": "ピアノ号",
+  "pt_BR": "Equipe Piano",
+  "zh_CN": "钢琴号"
+ },
+ "Boost Cells make the boost last longer, on every ride.": {
+  "de": "Schubzellen lassen den Schub länger halten, auf jedem Gefährt.",
+  "es": "Las Celdas de turbo hacen que el turbo dure más, en cualquier vehículo.",
+  "fr": "Les Cellules de turbo font durer le turbo plus longtemps, sur tous les véhicules.",
+  "ja": "加速セルがあると、どの乗り物でも加速が長く続きます。",
+  "pt_BR": "As Células de turbo fazem o turbo durar mais, em qualquer veículo.",
+  "zh_CN": "加速电池让加速更持久，任何载具都有效。"
+ },
+ "Ice Ring": {
+  "de": "Eisring",
+  "es": "Anillo de hielo",
+  "fr": "Anneau de glace",
+  "ja": "アイスリング",
+  "pt_BR": "Anel de gelo",
+  "zh_CN": "冰环赛"
+ },
+ "Bobble hat": {
+  "de": "Bommelmütze",
+  "es": "Gorro con pompón",
+  "fr": "Bonnet à pompon",
+  "ja": "ポンポン帽子",
+  "pt_BR": "Gorro com pompom",
+  "zh_CN": "绒球帽"
+ },
+ "Ice has little grip. Steer early and let the sled slide.": {
+  "de": "Eis hat wenig Halt. Lenk früh und lass den Schlitten gleiten.",
+  "es": "El hielo agarra poco. Gira pronto y deja que el trineo se deslice.",
+  "fr": "La glace accroche peu. Tourne tôt et laisse glisser le traîneau.",
+  "ja": "氷はすべります。早めに曲がり、そりをすべらせましょう。",
+  "pt_BR": "O gelo tem pouca aderência. Vire cedo e deixe o trenó deslizar.",
+  "zh_CN": "冰面很滑。提早转向，让雪橇滑过去。"
+ },
+ "Night Express": {
+  "de": "Nachtexpress",
+  "es": "Expreso nocturno",
+  "fr": "Express de nuit",
+  "ja": "ナイトエクスプレス",
+  "pt_BR": "Expresso noturno",
+  "zh_CN": "夜间快车"
+ },
+ "Hard hat": {
+  "de": "Schutzhelm",
+  "es": "Casco de obra",
+  "fr": "Casque de chantier",
+  "ja": "ヘルメット",
+  "pt_BR": "Capacete de obra",
+  "zh_CN": "安全帽"
+ },
+ "Double Shift": {
+  "de": "Doppelschicht",
+  "es": "Turno doble",
+  "fr": "Double journée",
+  "ja": "ダブルシフト",
+  "pt_BR": "Turno dobrado",
+  "zh_CN": "双班制"
+ },
+ "Two laps, and he never stops. Hover Speed and Boost Cells decide this one.": {
+  "de": "Zwei Runden, und er hält nie an. Hier entscheiden Schwebetempo und Schubzellen.",
+  "es": "Dos vueltas, y él no para nunca. Aquí deciden la Velocidad de flotación y las Celdas de turbo.",
+  "fr": "Deux tours, et il ne s’arrête jamais. Ici, la Vitesse de vol et les Cellules de turbo font la différence.",
+  "ja": "2周、相手は止まりません。ホバーの速さと加速セルが決め手です。",
+  "pt_BR": "Duas voltas, e ele nunca para. Aqui decidem a Velocidade de voo e as Células de turbo.",
+  "zh_CN": "共两圈，它从不停下。悬浮速度和加速电池决定胜负。"
+ },
+ "Win the Stone Arch Run on Tidewell": {
+  "de": "Gewinne den Felsbogenlauf auf Tidewell",
+  "es": "Gana la Carrera de los arcos en Tidewell",
+  "fr": "Gagne la Course des arches sur Tidewell",
+  "ja": "Tidewellの「石のアーチラン」で勝つ",
+  "pt_BR": "Vença a Corrida dos arcos em Tidewell",
+  "zh_CN": "在 Tidewell 赢得“石拱门冲刺”"
+ },
+ "Win a race on Ochre": {
+  "de": "Gewinne ein Rennen auf Ochre",
+  "es": "Gana una carrera en Ochre",
+  "fr": "Gagne une course sur Ochre",
+  "ja": "Ochreのレースで勝つ",
+  "pt_BR": "Vença uma corrida em Ochre",
+  "zh_CN": "在 Ochre 赢得一场比赛"
+ },
+ "Win a race on Verdance": {
+  "de": "Gewinne ein Rennen auf Verdance",
+  "es": "Gana una carrera en Verdance",
+  "fr": "Gagne une course sur Verdance",
+  "ja": "Verdanceのレースで勝つ",
+  "pt_BR": "Vença uma corrida em Verdance",
+  "zh_CN": "在 Verdance 赢得一场比赛"
+ },
+ "Win a race on Rime": {
+  "de": "Gewinne ein Rennen auf Rime",
+  "es": "Gana una carrera en Rime",
+  "fr": "Gagne une course sur Rime",
+  "ja": "Rimeのレースで勝つ",
+  "pt_BR": "Vença uma corrida em Rime",
+  "zh_CN": "在 Rime 赢得一场比赛"
+ },
+ "Win a race on Anvil": {
+  "de": "Gewinne ein Rennen auf Anvil",
+  "es": "Gana una carrera en Anvil",
+  "fr": "Gagne une course sur Anvil",
+  "ja": "Anvilのレースで勝つ",
+  "pt_BR": "Vença uma corrida em Anvil",
+  "zh_CN": "在 Anvil 赢得一场比赛"
+ },
+ "Frost Flags": {
+  "de": "Frostfahnen",
+  "es": "Banderas de escarcha",
+  "fr": "Drapeaux de givre",
+  "ja": "霜の旗",
+  "pt_BR": "Bandeiras de geada",
+  "zh_CN": "霜旗"
+ },
+ "Local Champion": {
+  "de": "Lokalmatador",
+  "es": "Campeón local",
+  "fr": "Champion local",
+  "ja": "地元チャンピオン",
+  "pt_BR": "Campeão local",
+  "zh_CN": "本地冠军"
+ },
+ "Win every race on one planet.": {
+  "de": "Gewinne alle Rennen auf einem Planeten.",
+  "es": "Gana todas las carreras de un planeta.",
+  "fr": "Gagne toutes les courses d’une planète.",
+  "ja": "1つの惑星のレースすべてに勝つ。",
+  "pt_BR": "Vença todas as corridas de um planeta.",
+  "zh_CN": "在一颗星球上赢得所有比赛。"
+ }
+}

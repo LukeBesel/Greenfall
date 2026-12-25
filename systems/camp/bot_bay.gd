@@ -121,6 +121,11 @@ func setup(p_world: Node, p_key: String = HOME) -> void:
 	YardArt.solid(self, Vector3(SIZE.x - 0.2, 2.6, 0.5), Vector3(0, 1.3, -0.95), "BayBack")
 	for s: float in [-1.0, 1.0]:
 		YardArt.solid(self, Vector3(0.4, 2.6, 1.9), Vector3(s * 1.3, 1.3, -0.2), "BaySide")
+	var shell: Array[MeshInstance3D] = [_shell]
+	var far := get_node_or_null("BayFar") as MeshInstance3D
+	if far:
+		shell.append(far)
+	YardArt.view_wall(self, Vector3(SIZE.x, 3.2, 2.56), Vector3(0, 1.6, -0.08), shell)
 	process_priority = 1  # after the robots have moved (_ride)
 	position = POS
 	_anchor = Node3D.new()

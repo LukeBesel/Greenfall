@@ -36,9 +36,9 @@ It never came. One by one the cleanup robots ran out of power and paused. Three 
 
 **Lumi** (LM-1) is the Cradle's small seed-keeper robot. He lives in the garden dome on the ark's
 back and keeps the last plants alive: every night he looks down for green, finds none, and hums to
-a tray of seedlings. **WREN** is the Cradle's mind: she is the ship, and she has looked after Lumi
+a tray of seedlings. **WREN** is the Cradle's mind: he is the ship, and he has looked after Lumi
 all that time. One night a meteor storm kills the Cradle's engines and breaks the dome's glass.
-WREN tells Lumi to take the tray to a pod, and then lets the pod go herself: she can't keep him
+WREN tells Lumi to take the tray to a pod, and then lets the pod go himself: he can't keep Lumi
 safe up there and, without engines, can't follow. The pod falls all the way down to Verdance.
 **Glim**, a little lantern bot, holds on to the outside the whole way. The tray stays in the pod's
 cabin (it can be seen through the hatch) until the Homecoming carries it back to the vault. The
@@ -55,7 +55,7 @@ So the plan, in the order the game teaches it:
    small clean building blocks. The workbench builds everything out of cubes. A small thing takes a
    few; a big machine takes a great many, and a rocket takes a mountain. That is why prices climb.
    Trash pressed into a tight **bale** recycles with nothing wasted, so a bale gives far more cubes.
-2. **A tower, so WREN can talk.** Her signal can't reach a dead station. The first thing built from
+2. **A tower, so WREN can talk.** His signal can't reach a dead station. The first thing built from
    cubes is the signal tower.
 3. **Clean ground turns green by itself.** The old seeds never died: they slept under the trash.
    Wherever Lumi (or a robot) cleans, grass comes back by itself, then flowers and bushes, then the
@@ -91,15 +91,15 @@ They are how the player learns what happened: found when the hex that holds them
 
 ## Every step, in order
 
-"Card" = the objective card's title and its reason line. "WREN" = her one line as the step starts
+"Card" = the objective card's title and its reason line. "WREN" = his one line as the step starts
 (only after the first signal tower). Minutes are from a bot run (`--autoplay --clarity-log`).
 
-### A. The crash and the first minutes (WREN silent after her crash message)
+### A. The crash and the first minutes (WREN silent after his crash message)
 
 | # | What the player does | In-world reason | Where the game says it | Problem / status |
 |---|---|---|---|---|
 | 0 | Watches the opening film | The people sleep on the Cradle until Verdance is green again; Lumi keeps the last plants; a storm breaks the ship and WREN lets his pod go to save him | story/intro.gd (`Intro.lines()`, WREN's eight lines) | **rewritten** (v11film, owner 20 Nov): one voice, no narrator, every line shown by a picture |
-| 1 | Hears WREN's crash message | She can hardly reach him; fix the old workbench, pick up trash, find parts, build a signal tower so they can talk again | objectives.json `brief` | **rewritten** (v11film): it starts with the game's first job (the bench) and ends on why (to talk again); what the bin and cubes are is said by the first card |
+| 1 | Hears WREN's crash message | He can hardly reach Lumi; fix the old workbench, pick up trash, find parts, build a signal tower so they can talk again | objectives.json `brief` | **rewritten** (v11film): it starts with the game's first job (the bench) and ends on why (to talk again); what the bin and cubes are is said by the first card |
 | 2 | Fixes the workbench | It is the Settlers' bench, dead for 300 years; everything is built on it | checklist (story/tutorial.gd) | **fixed**: the step now says whose bench it is |
 | 3 | Picks up trash, empties the chest in the bin | The bin's recycler turns trash into cubes | checklist + card `dump3` | **fixed**: nobody said why a bin pays cubes |
 | 4 | Buys a bigger chest | Carry more: fewer walks to the bin | card `compartment` | ok. **fixed**: the reason was hidden while saving up. v13goals: "Buy Scoop Size" is no card of its own any more (the bench's second upgrade card in a row); the bench still sells it |
@@ -111,7 +111,7 @@ They are how the player learns what happened: found when the hex that holds them
 
 | # | What the player does | In-world reason | Where the game says it | Problem / status |
 |---|---|---|---|---|
-| 8 | Hears WREN's briefing (two lines) | Who she is; clean ground turns green by itself; the green fills the Bloom Core and is the sign the Cradle looks for | objectives.json `wren_brief` | **fixed** (v13goals): two lines, not three (the tower beat was a burst), and no "plants make green light": nothing is planted |
+| 8 | Hears WREN's briefing (two lines) | Who he is; clean ground turns green by itself; the green fills the Bloom Core and is the sign the Cradle looks for | objectives.json `wren_brief` | **fixed** (v13goals): two lines, not three (the tower beat was a burst), and no "plants make green light": nothing is planted |
 | 9 | Repairs Glim | He held on to the pod; he lights the night and spots missed trash | card `glim` + WREN | **fixed** (card gave only where to click) |
 | 10 | Cleans the glowing hex, then 3 in all with the robot | Clean ground greens by itself; three clean hexes round the station give robots room to start | cards `hex`, `hex3` | **fixed** (v13goals): "Clean 2 hexes" is gone (the same action as "Clean 3 hexes" right after it) |
 | 11 | Adds a Bot Bay to the bench | A planet is too big for one small robot | card `bench2` + WREN | **fixed** (card gave only where to click) |
@@ -121,7 +121,7 @@ They are how the player learns what happened: found when the hex that holds them
 | 15 | Cleans 10 hexes with the robots | The more is clean, the faster it greens | card `hex10` | **fixed** (v13goals; was "room to plant") |
 | 16 | Rebuilds the base to level 2 | A bigger station makes more power: more robots can run | card `base2` | **fixed** ("the base can grow now" said nothing about why) |
 | 17 | Builds a Haul Bug | Robot bales pile up in the streets; a Haul Bug carries them to the scale | research.json `haul_rig` + card `haul` | ok |
-| 18 | Boosts the signal tower | A stronger tower lets WREN see further: she can find plans and the next station | card `tower2` | **fixed** ("WREN will sound clearer" is nice but not a reason) |
+| 18 | Boosts the signal tower | A stronger tower lets WREN see further: he can find plans and the next station | card `tower2` | **fixed** ("WREN will sound clearer" is nice but not a reason) |
 | 19 | Finishes a research project | The bench studies what Lumi digs up and learns to build it | card `research1` | ok |
 | 20 | Cleans 20 hexes | Green light for the core | card `hex20` | **fixed** |
 | 21 | Rebuilds the base to level 3 | A stronger base runs bigger machines | card `base3` | **fixed**: "the Cradle is watching" and "opens the Request Board" were not reasons |
@@ -196,7 +196,7 @@ happened here").
 | Why robots | Bot Bay card and WREN: a planet is too big for one robot; crews carry on when Lumi leaves |
 | Why the green matters, if we leave | Green light for the core; the Cradle counts green. Nobody plants: it greens by itself (v13goals) |
 | Why leave a dirty planet | The exit beat (E0–E3) |
-| WREN's step line could come a step late | A step line is dropped unsaid if its step is already done when her turn comes |
+| WREN's step line could come a step late | A step line is dropped unsaid if its step is already done when his turn comes |
 | Steps with only a "where to click" line | Each has a reason now; where to click moved behind the reason |
 | The reason vanished while saving up | The card keeps the reason and shows the "need N more cubes" hint under it |
 | Goals had no reason | `data/goal_reasons.json` + the card |
@@ -229,8 +229,8 @@ sees about 20 seconds of Verdance as it was. Numbers: data/visions.json. Code: s
 
 Found in any order: a set shows its own vision whichever comes first, and the Codex numbers them by
 age, so the gaps show. Nothing asks for them and nothing waits on them. WREN says one short line
-after a first viewing (wren_lines.json `vision_*`). She knows what came after the Settlers; for the
-older ones she is seeing it for the first time too.
+after a first viewing (wren_lines.json `vision_*`). He knows what came after the Settlers; for the
+older ones he is seeing it for the first time too.
 
 The other planets have three each, about the very place their set stands in (`data/planets/<id>/visions.json`,
 scenes in `story/visions/`). docs/STORY_ARC.md lists what they say.

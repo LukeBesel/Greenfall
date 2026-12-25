@@ -122,7 +122,8 @@ func _process(delta: float) -> void:
 	if _poll <= 0.0:
 		_poll = POLL_S
 		_tick()
-	if party and party.visible and _lumi_m(party.global_position) < 34.0:
+	# A dance that has begun goes on when Lumi walks off: its end gives the music back and hangs up the photo.
+	if party and (dance_t >= 0.0 or (party.visible and _lumi_m(party.global_position) < 34.0)):
 		_animate(delta)
 
 
@@ -543,7 +544,7 @@ func _petals() -> void:
 func _start_music() -> void:
 	StorySfx.ensure()
 	_music = AudioStreamPlayer3D.new()
-	_music.bus = "SFX"
+	_music.bus = "Jukebox"  # follows the Music slider, but not the hush it asks for (as in story/eggs.gd)
 	_music.stream = StorySfx.music_box()
 	_music.unit_size = 5.0
 	_music.max_distance = 40.0
