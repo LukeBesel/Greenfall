@@ -18,7 +18,7 @@ NOT READY: the tests have not run yet, and it needs a review.
 - No new words. Saves need no migration.
 
 **How it was tested**
-Not run yet. New tests:
+Not run yet: asked for on this laptop, also on the version without the repairs, no result so far. Point 1 is in `team/update-one` already, points 2 to 4 are new. New tests:
 - `tests/test_rime_hall.gd`: `test_a_block_called_back_while_it_sinks_stays_in_sight`
 - `tests/test_rime_tracks.gd`: `test_the_opened_shelter_has_its_door_and_her_note`
 - `tests/test_rime_fun_ice_blocks.gd`: `test_a_standing_one_makes_way_for_a_field_of_the_last_tracks`
