@@ -9,7 +9,7 @@ Eight lamp roads followed each other from about minute 97 to 170. Three of the h
 | The next planet opens (25%) | minute 192 and 201 | minute 190, 12,612 Parts |
 | The three jobs | after the story, at 20% to 30% | minutes 99, 128 and 150, one to two and a half minutes each |
 
-The test player knows the answers of these jobs. The three pay 30 to 50 million Glass, about three to five minutes of income then. The cleaning goals pay 20 to 150 million Glass on Ochre and 1.5 to 12 billion Salt on Tidewell (they paid 60,000 to 1 million and 30,000 to 200,000). Money stays on its planet, so nothing on Rime gets cheaper. The run was played before the cleaning goals on Ochre were raised; only the one at 20% comes earlier than the opening.
+The test player knows the answers of these jobs. The three pay 30 to 50 million Glass, about three to five minutes of income then. The cleaning goals pay 20 to 150 million Glass on Ochre, 1.5 to 12 billion Salt on Tidewell, 5 and 10 million on Rime and 5 to 40 trillion Ingots on Anvil (before: 30,000 to 1 million). That is half a minute to a few minutes of income at that hour. On Rime and Anvil such a goal never pays more than a tenth of all that was earned there (`pay_least` in route.json), because Anvil's income grows ten thousandfold with its last bases. Money stays on its planet. The run was played before the cleaning goals on Ochre were raised; only the one at 20% comes earlier than the opening.
 
 ## Parts pile up late: Lumi's scoop finds fewer from 5,000 on, 25 December 2026
 

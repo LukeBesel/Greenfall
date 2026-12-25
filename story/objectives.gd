@@ -721,10 +721,11 @@ func _pay_goal(id: String) -> String:
 	for i: int in g.chain.size():
 		if str(g.chain[i].get("id", "")) == id and not g.is_done(i):
 			var was: bool = g.quiet
+			var pays: Dictionary = g.reward_of(i)
 			g.quiet = true
 			g.complete(i)
 			g.quiet = was
-			return GoalsPanel.reward_text(g.reward_of(i), 1.0)
+			return GoalsPanel.reward_text(pays, 1.0)
 	return ""
 
 
@@ -893,6 +894,8 @@ func current() -> Dictionary:
 	var g: Goals = goals()
 	var d: Dictionary = (g.chain[gi] as Dictionary).duplicate()
 	d["_goal"] = gi
+	if d.has("pay_least"):
+		d["reward"] = g.reward_of(gi)
 	# The last two Verdance bases are goals, but need the same live
 	# instructions for each machine and crew member as the first three.
 	var task := _far_step(d)
