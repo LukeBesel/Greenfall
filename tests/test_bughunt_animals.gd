@@ -9,6 +9,20 @@ class FakeWorld:
 	var hub_index: int = 0
 
 
+var _flags: Dictionary
+var _planet: String
+
+
+func before_each() -> void:
+	_flags = GameState.flags.duplicate(true)
+	_planet = PlanetCfg.current
+
+
+func after_each() -> void:
+	GameState.flags = _flags
+	PlanetCfg.current = _planet
+
+
 ## Clean flat ground without a lake, and nobody near.
 func _fauna() -> Fauna:
 	var types: Array = []
@@ -59,7 +73,6 @@ func _animal(fa: Fauna, sp: String, pos: Vector3, k: int = 0) -> Fauna.Animal:
 ## On the globe the animals stand in their base's own frame, far from the world's origin (the planet's
 ## middle). The camera was asked about that local point: nothing Lumi looked at ever counted as seen.
 func test_an_animal_in_front_of_the_camera_is_seen_and_photographed_at_a_base() -> void:
-	var had: Dictionary = GameState.flags.duplicate(true)
 	GameState.flags.erase("fauna_seen")
 	var w: FakeWorld = add_child_autofree(FakeWorld.new())
 	var base := Node3D.new()
@@ -81,8 +94,7 @@ func test_an_animal_in_front_of_the_camera_is_seen_and_photographed_at_a_base() 
 	assert_true(fox.seen, "the fox in front of the camera counts as seen")
 	assert_false(behind.seen, "the rabbit behind it does not")
 	assert_true("fox" in fa.seen_list())
-	assert_eq(fa.photo_subjects(cam), ["fox"] as Array[String], "and only the fox is in the photo")
-	GameState.flags = had
+	assert_eq(str(fa.photo_subjects(cam)), str(["fox"]), "and only the fox is in the photo")
 
 
 ## One frame of the whole Fauna after another, as in play (Lumi 20 m off).
@@ -170,3 +182,59 @@ func test_a_perched_bird_with_nowhere_to_land_goes_back_to_its_perch() -> void:
 	fa._take_off(a, true)
 	assert_true(a.perch, "it sits down up there again")
 	assert_eq(a.target, Vector3(0, 2, 0))
+
+
+func _cat_at(planet: String, base: int) -> bool:
+	PlanetCfg.current = planet
+	var fa := _fauna()
+	fa.base_index = base
+	fa._rp_apply_rest()
+	return fa._desired.has("named_cat")
+
+
+## "She lives at this base now": the cat Lumi made friends with stood at every base of every planet.
+func test_the_adopted_cat_lives_at_her_own_base_only() -> void:
+	GameState.flags.erase("fauna_cat")
+	PlanetCfg.current = "verdance"
+	var fa := _fauna()
+	fa.base_index = 2
+	fa.adopt(_animal(fa, "cat", Vector3.ZERO))
+	GameState.flags["fauna_cat"] = JSON.parse_string(JSON.stringify(GameState.flags["fauna_cat"]))  # saved and loaded
+	assert_true(_cat_at("verdance", 2), "at the base where she chose him")
+	assert_false(_cat_at("verdance", 0), "not at another base")
+	assert_false(_cat_at("rime", 2), "nor on another planet")
+	assert_true(_cat_at("verdance", 2), "and still there when he comes back")
+
+
+func test_an_older_saves_cat_settles_where_lumi_finds_her_first() -> void:
+	GameState.flags["fauna_cat"] = {"name": "Biscuit", "coat": 1.0, "hub": 0.0}
+	assert_true(_cat_at("verdance", 3), "she is not lost")
+	assert_false(_cat_at("verdance", 1), "and has one home from now on")
+	assert_true(_cat_at("verdance", 3))
+
+
+## On a planet without cats she does not turn up at all, and does not settle there either.
+func test_an_older_saves_cat_does_not_settle_on_a_planet_without_cats() -> void:
+	GameState.flags["fauna_cat"] = {"name": "Biscuit", "coat": 1.0, "hub": 0.0}
+	PlanetCfg.current = "rime"
+	var fa := _fauna()
+	fa._globe = true
+	fa.regs.assign(["rime"])
+	fa._desired.clear()
+	fa._rp_apply_rest()
+	assert_false(fa._desired.has("named_cat"))
+	assert_false((GameState.flags["fauna_cat"] as Dictionary).has("planet"), "still free to settle on Verdance")
+
+
+## She came up to a metre off her warm spot without a look at what stood there.
+func test_the_adopted_cat_does_not_wake_up_inside_a_machine() -> void:
+	GameState.flags["fauna_cat"] = {"name": "Biscuit", "coat": 1, "hub": 0}
+	var fa := _fauna()
+	fa._warm.assign([Vector3(5, 0, 5)])
+	fa.space.add_rect(Rect2(5.6, 3.0, 2.0, 4.0))
+	for k: int in 12:
+		fa._rng.seed = k
+		assert_true(fa._spawn("named_cat", {"sp": "cat", "hex": -2, "n": 1}))
+		var cat: Fauna.Animal = fa.animals[0]
+		assert_false(fa.space.blocked(cat.pos, 0.1), "beside it (%.2f, %.2f)" % [cat.pos.x, cat.pos.z])
+		fa._remove(cat)

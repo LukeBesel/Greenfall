@@ -389,8 +389,7 @@ func _rp_apply_rest() -> void:
 			wc += 1 if c["water"] and c["clean"] else 0
 			edges += 1 if c["edge"] else 0
 		print("[fauna] plan ", plan.size(), " regs ", regs, " night ", _night, " desired ", _desired.size(), " water ", wn, " clean ", wc, " edges ", edges)
-	var named: Dictionary = adopted_cat()
-	if not named.is_empty() and int(named.get("hub", -1)) == int(world.get("hub_index") if world.get("hub_index") != null else 0):
+	if _cat_here():
 		_desired["named_cat"] = {"sp": "cat", "hex": -2, "n": 1}
 	var have: Dictionary = {}
 	for a: Animal in animals:
@@ -1102,9 +1101,14 @@ func _spawn(key: String, e: Dictionary) -> bool:
 		a.coat = int(adopted_cat().get("coat", 0))
 		a.size = 1.0
 		_warm_done()  # [v6qa]
-		var w: Vector3 = _warm[0] if not _warm.is_empty() else Vector3(2, 0, 2)
-		p = w + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1))
+		p = _warm[0] if not _warm.is_empty() else Vector3(2, 0, 2)
 		p.y = _ground_y(p)
+		for k: int in 8:  # beside it, not in the machine
+			var q: Vector3 = p + Vector3(_rng.randf_range(-1, 1), 0, _rng.randf_range(-1, 1))
+			q.y = _ground_y(q)
+			if FaunaRules.spot_ok(f, _w(q), 0.3) and spot_free(q, a.sp, a.kind, a):
+				p = q
+				break
 	elif a.hex == -1:
 		p = Vector3.ZERO
 	elif a.kind == "bird":
@@ -2851,10 +2855,25 @@ func adopted_cat() -> Dictionary:
 	return v if v is Dictionary else {}
 
 
+## Whether she lives at this base: at her own base of her own planet, as she was promised to. An older
+## record does not say where that is, so she settles at the first base with cats that Lumi comes to.
+## (`hub` is the flat game's district; on every globe it is 0.)
+func _cat_here() -> bool:
+	var cat: Dictionary = adopted_cat()
+	if cat.is_empty() or int(cat.get("hub", -1)) != int(world.get("hub_index") if world.get("hub_index") != null else 0):
+		return false
+	if not cat.has("planet"):
+		if _globe and not FaunaRules.in_region(FaunaRules.def("cat"), regs):
+			return false
+		cat["planet"] = PlanetCfg.current_or()
+		cat["base"] = base_index
+	return str(cat["planet"]) == PlanetCfg.current_or() and int(cat.get("base", 0)) == base_index
+
+
 func adopt(a: Animal) -> void:
 	var nm: String = CAT_NAMES[absi(hash([district_seed, a.coat, a.key])) % CAT_NAMES.size()]
 	var hub: int = int(world.get("hub_index") if world.get("hub_index") != null else 0)
-	GameState.flags["fauna_cat"] = {"name": nm, "coat": a.coat, "hub": hub}
+	GameState.flags["fauna_cat"] = {"name": nm, "coat": a.coat, "hub": hub, "planet": PlanetCfg.current_or(), "base": base_index}
 	GameState.flags["fauna_cat_named"] = true
 	a.named = true
 	a.cat_name = nm
