@@ -114,12 +114,15 @@ func test_a_flat_robot_gets_the_perk_once() -> void:
 
 
 func test_the_locker_says_what_the_set_gives() -> void:
-	var said: int = 0
-	for row: Dictionary in LockerEditors.bot_rows(null, "scoopie"):
-		if str(row["id"]) == "part_maker_shell":
-			said += 1
-			assert_string_contains(str(row["desc"]), tr("All three Settler parts fitted: +5% speed, +6% work."))
-	assert_eq(said, 1)
+	var kinds := {"scoopie": tr("All three Settler parts fitted: +5% speed, +6% work."),
+		"haulbug": tr("All three Settler parts fitted: +%d%% speed.") % 5}  # a Haul Bug has no work stat
+	for kind: String in kinds:
+		var said: int = 0
+		for row: Dictionary in LockerEditors.bot_rows(null, kind):
+			if str(row["id"]) == "part_maker_shell":
+				said += 1
+				assert_string_contains(str(row["desc"]), str(kinds[kind]))
+		assert_eq(said, 1, kind)
 
 
 # --- Holo Halos -----------------------------------------------------------------------------------
@@ -158,6 +161,9 @@ func test_an_achievement_asks_for_the_number_it_names() -> void:
 		if str(a["id"]) in ["robot_types", "landmarks_all"]:
 			texts.append(str(a["desc"]))
 	assert_eq(texts, ["Build every kind of robot.", "Visit every kind of landmark."] as Array[String])
+	# tools/polish_words.py writes this list's "new" texts back into data/ after a merge.
+	for edit: Dictionary in Economy.read_json("res://tools/words/polish/english-collect.json").get("english", []):
+		assert_false(str(edit["old"]) in texts, "the word list keeps \"%s\"" % edit["old"])
 
 
 # --- Wildlife visits ------------------------------------------------------------------------------

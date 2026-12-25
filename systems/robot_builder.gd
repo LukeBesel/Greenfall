@@ -232,13 +232,18 @@ static func refresh_mods(r: Robot) -> void:
 	r.build_mods = {} if has_set(RobotDesign.parts(r.type_id)) else concrete_mods(r.build, t)
 
 
-## A part's text on its Locker card. A Settler part also says what the whole set gives.
-static func part_text(id: String) -> String:
+## A part's text on its Locker card. A Settler part also says what the whole set gives this kind of
+## robot: a Haul Bug drives and carries, none of the work stats is its own.
+static func part_text(id: String, type_id: String) -> String:
 	var p: Dictionary = part(id)
 	var out: String = TranslationServer.translate(str(p.get("desc", "")))
-	if p.has("set") and not Designs.looks_only():
-		out += "\n" + TranslationServer.translate(str(cfg()["set_bonus"]["desc"]))
-	return out
+	if not p.has("set") or Designs.looks_only():
+		return out
+	var stats: Dictionary = Economy.robots.get(type_id, {}).get("stats", {})
+	if (CONCRETE["work"] as Array).any(func(s: String) -> bool: return stats.has(s)):
+		return out + "\n" + TranslationServer.translate(str(cfg()["set_bonus"]["desc"]))
+	var faster: float = float(cfg()["set_bonus"]["mods"]["speed"]) - 1.0
+	return out + "\n" + TranslationServer.translate("All three Settler parts fitted: +%d%% speed.") % roundi(faster * 100.0)
 
 
 ## Called from Robot.rebuild_visual: fit the part meshes, the name tag and the personality node.
