@@ -125,7 +125,7 @@ static func run(fa: Fauna) -> void:
 			cam.snap()
 			(cam.get("camera") as Camera3D).current = true
 			await _frames(tree, 40 if a.perch else 6)  # (the trees round a Lumi put down here are planted again first)
-			print("[tour] %s: state %s, %.1f m from Lumi, pos %s, %s" % [tag, Fauna.St.keys()[a.state], a.pos.distance_to(fa._l(patch.global_position)), str(a.pos.snapped(Vector3(0.1, 0.1, 0.1))), _inside(fa, a)])
+			print("[tour] %s: state %s, %.1f m from Lumi, pos %s, %s" % [tag, Fauna.St.keys()[a.state], a.pos.distance_to(fa._l(patch.global_position)), str(a.pos.snapped(Vector3(0.1, 0.1, 0.1))), _inside(fa, a) + ", lifted %.3f m, over it %s" % [a.step, _tops(fa, a)]])
 			DevHooks.save_viewport("%s_%s_play.png" % [prefix, tag])
 			# Close: the animal alone, three-quarter front, a body length or two away.
 			var size: float = maxf(fa._body_size(a), 0.25)
@@ -208,6 +208,21 @@ static func _find_cam(n: Node) -> SphereCam:
 		if r:
 			return r
 	return null
+
+
+## The solid tops over the land right where it stands: height and node.
+static func _tops(fa: Fauna, a: Fauna.Animal) -> String:
+	var out: PackedStringArray = []
+	var skip: Array[RID] = []
+	for k: int in 6:
+		var q := PhysicsRayQueryParameters3D.create(fa._w(a.pos + Vector3(0, 1.5, 0)), fa._w(a.pos - Vector3(0, 0.3, 0)), PhysLayers.WORLD | PhysLayers.PROP)
+		q.exclude = skip
+		var hit: Dictionary = fa.get_world_3d().direct_space_state.intersect_ray(q)
+		if hit.is_empty():
+			break
+		skip.append(hit["rid"])
+		out.append("%.3f %s" % [fa._l(hit["position"]).y - a.pos.y, str((hit["collider"] as Node).get_path()).right(70)])
+	return "[" + "; ".join(out) + "]"
 
 
 static func _frames(tree: SceneTree, n: int) -> void:

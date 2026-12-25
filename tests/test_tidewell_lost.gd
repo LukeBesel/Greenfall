@@ -84,7 +84,7 @@ func test_the_card_counts_every_stage_in_order() -> void:
 		assert_eq(int(d["target"]), int(Run.FULL[d["id"]]), d["id"])
 		assert_eq(d["trail"], "mail", d["id"])
 	var ids: Array = _route().map(func(d: Dictionary) -> String: return str(d.get("id", "")))
-	assert_eq(ids.find(Run.LOG_STEP), ids.find("tw_grove_quay") + 1, "it follows the walking forest")
+	assert_eq(ids.find(Run.LOG_STEP), ids.find("tw_grove_quay") + 2, "it follows the walking forest and one base")
 	assert_eq(ids.find(Run.HOME_STEP) - ids.find(Run.LOG_STEP), steps.size() - 1, "in one piece")
 
 

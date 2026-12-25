@@ -111,6 +111,7 @@ func _birds() -> void:
 		white.resize(8)
 		white.fill(Vector3.ONE)
 		m.set_shader_parameter("coats", white)
+		FaunaModels.dress(m, mm.mesh)
 		var mi := MultiMeshInstance3D.new()
 		mi.name = "Cranes%d" % _flocks.size()
 		mi.multimesh = mm
