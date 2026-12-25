@@ -27,6 +27,7 @@ var _shot: int = 0
 var _frame: int = 0
 var _last: Array = []
 var _stuck_t: float = 0.0
+var _eye_m: float = 0.0  # the highest the view rode over Lumi: the finish banner hangs above it
 var _worst: float = 0.0
 var _seen := Vector3.ZERO
 var _known: Array = []
@@ -105,8 +106,8 @@ func _go() -> void:
 		if _last.is_empty():
 			_say("the race came to its end", false)
 			return _end()
-		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m, cubes %+.0f)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
-			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst, GameState.get_currency("cubes").to_float() - had])
+		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m, view up to %.1f m, cubes %+.0f)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
+			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst, _eye_m, GameState.get_currency("cubes").to_float() - had])
 		await _seconds(4.0)
 		_say("the course is cleared away", races.run.is_empty())
 		if DevHooks.has("race-last"):
@@ -215,6 +216,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _watch(v: float, delta: float, m: float, off: float) -> void:
+	var eye: Vector3 = get_viewport().get_camera_3d().global_position
+	_eye_m = maxf(_eye_m, eye.length() - lumi.global_position.length())
 	var run: Dictionary = races.run
 	if run["rival"] == null and DevHooks.has("race-log") and Engine.get_physics_frames() % 240 == 0:
 		print("[race] t %.1f m %.0f off %.1f v %.1f flags %s boost %.2f" % [run["t"], m, off, v, (run["flags"] as Dictionary).keys(), lumi.boost_charge.charge])

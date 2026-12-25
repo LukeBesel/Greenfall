@@ -356,6 +356,8 @@
 		"res://art/shaders/holo_panel.gdshader",
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/lumi_icon.gdshader",
+		"res://art/shaders/race_arrows.gdshader",
+		"res://art/shaders/race_beam.gdshader",
 		"res://art/shaders/rain_puddle.gdshader",
 		"res://art/shaders/snow_flake.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
