@@ -254,6 +254,24 @@ func test_an_old_save_gets_its_first_after_some_scooping() -> void:
 	assert_eq(f.held_up, ["egg_box"])
 
 
+## The land itself says where its haul roads are (planet/planets/ochre/hooks.gd names it).
+class Road extends OchreHinter:
+	func on_road(p: Vector3) -> bool:
+		return p.x > 0.0
+
+
+func test_the_haul_road_is_asked_of_the_land() -> void:
+	var f := _new()
+	assert_true(f._can("places"))
+	var world: Node3D = add_child_autofree(Node3D.new())
+	assert_eq(Props.places(world, Vector3.ONE), [], "no land yet")
+	var land := Road.new()
+	land.name = "OchreLand"
+	world.add_child(land)
+	assert_eq(Props.places(world, Vector3.ONE), ["haul road"])
+	assert_eq(Props.places(world, -Vector3.ONE), [])
+
+
 # --- What is said -----------------------------------------------------------------------------------
 
 func test_a_second_line_and_the_word_that_closes_a_series() -> void:
@@ -445,7 +463,11 @@ func test_one_he_brings_joins_the_crate_as_it_is_kept() -> void:
 	assert_eq(f.crate.get_child_count(), had + 1)
 	assert_true(thing.is_queued_for_deletion())
 	assert_eq(f._solo.keys(), ["card_house"])
-	assert_almost_eq((f._solo["card_house"] as Node3D).transform.origin, OddProps.place(1), Vector3(0.1, 0.1, 0.15))
+	var kept: MeshInstance3D = f._solo["card_house"]
+	assert_eq(kept.get_child_count(), 0, "sixteen things, drawn as one")
+	assert_lte(kept.mesh.get_surface_count(), 2)
+	assert_true(kept.mesh.get_aabb().has_point(OddProps.place(1) + Vector3(0, 0.02, 0)), "at its place")
+	assert_eq(kept.visibility_range_end, 60.0, "not drawn from across the town")
 	await wait_physics_frames(1)
 
 
