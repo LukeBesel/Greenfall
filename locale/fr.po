@@ -635,31 +635,31 @@ msgstr "Pas encore de presse à balles. Vide ton coffre à la poubelle."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "La poubelle ne prend plus que des balles. Appuie sur [%s] pour en faire une, puis pose-la sur la balance."
 
-#: fauna/fauna.gd:2826
+#: fauna/fauna.gd:2841
 msgid "E   pet %s"
 msgstr "E   caresser %s"
 
-#: fauna/fauna.gd:2827
+#: fauna/fauna.gd:2842
 msgid "E   pet the cat"
 msgstr "E   caresser le chat"
 
-#: fauna/fauna.gd:2885
+#: fauna/fauna.gd:2900
 msgid "E   scatter crumbs for the birds"
 msgstr "E   lancer des miettes aux oiseaux"
 
-#: fauna/fauna.gd:2933
+#: fauna/fauna.gd:2948
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Les oiseaux ont décidé que tu étais quelqu'un de bien. Sac de miettes ajouté à ta Collection."
 
-#: fauna/fauna.gd:3004
+#: fauna/fauna.gd:3019
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La chatte a décidé que tu étais à elle. Voici %s. Elle vit à cette base maintenant."
 
-#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3456 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
-#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3547 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Photo prise : %s. Elle est dans ta Collection."
 
@@ -32341,6 +32341,146 @@ msgstr "Le robot compteur s'est perdu dans un jardin aujourd'hui. Il était ravi
 #: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvil est propre, et plus personne ne compte."
+
+#: data/planets/anvil/fauna.json:species[jackdaw].name
+msgid "Jackdaw"
+msgstr "Choucas"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.hint
+msgid "Where: Clean ground on Anvil by day, or up on the girders."
+msgstr "Où : sol propre sur Anvil, en journée, ou là-haut sur les poutrelles."
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.desc
+msgid "A small crow with a grey hood and pale eyes. Pairs stay together for life and nest in any hole they can find, and Anvil is mostly holes. Now and then the whole flock goes up and tumbles about in the warm air. Nobody has found a reason for it."
+msgstr "Un petit corbeau au capuchon gris et aux yeux clairs. Les couples restent unis pour la vie et nichent dans le moindre trou, et Anvil est surtout fait de trous. De temps en temps, toute la bande s'envole et fait des cabrioles dans l'air chaud. Personne n'a trouvé pourquoi."
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.name
+msgid "Photo: Jackdaw"
+msgstr "Photo : Choucas"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.desc
+msgid "One came down to look at the camera. Then all of them did."
+msgstr "L'un d'eux est descendu voir l'appareil. Puis ils sont tous venus."
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].name
+msgid "Lantern Moth"
+msgstr "Papillon des lanternes"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.hint
+msgid "Where: Round the lit lamps of Anvil, after dark."
+msgstr "Où : autour des lampes allumées d'Anvil, à la nuit tombée."
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.desc
+msgid "Pale, furry and as wide as a hand. It grows up on moss and flies for two weeks. It steers by whatever light is brightest, which for a long time here was molten iron. A lamp is easier on the wings."
+msgstr "Pâle, duveteux et large comme une main. Il grandit dans la mousse et vole deux semaines. Il se guide sur la lumière la plus vive, et ici, ce fut longtemps le fer en fusion. Une lampe est plus douce pour les ailes."
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.name
+msgid "Photo: Lantern Moth"
+msgstr "Photo : Papillon des lanternes"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.desc
+msgid "They went round and round the lamp. One held still, more or less."
+msgstr "Ils tournaient et tournaient autour de la lampe. L'un d'eux s'est tenu tranquille, plus ou moins."
+
+#: data/planets/anvil/fauna.json:species[works_bat].name
+msgid "Chimney Bat"
+msgstr "Chauve-souris des cheminées"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.hint
+msgid "Where: Over grassy ground on Anvil. Watch the chimneys at dusk."
+msgstr "Où : au-dessus du sol herbeux d'Anvil. Regarde les cheminées au crépuscule."
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.desc
+msgid "They sleep all day in the cold flues, packed together under the rim. At dusk they pour out in a long string and spread over the grass to hunt. Every bat eats its own weight in midges in two nights."
+msgstr "Elles dorment tout le jour dans les conduits froids, serrées sous le rebord. Au crépuscule, elles en sortent en longue file et se dispersent au-dessus de l'herbe pour chasser. En deux nuits, chacune mange son propre poids en moucherons."
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.name
+msgid "Photo: Chimney Bat"
+msgstr "Photo : Chauve-souris des cheminées"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.desc
+msgid "It took eleven tries. The other ten are pictures of the sky."
+msgstr "Il a fallu onze essais. Les dix autres sont des photos du ciel."
+
+#: data/planets/anvil/fauna.json:species[slag_toad].name
+msgid "Slag Toad"
+msgstr "Crapaud des scories"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.hint
+msgid "Where: By the rain-catch ponds on Anvil."
+msgstr "Où : au bord des bassins de pluie d'Anvil."
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.desc
+msgid "The colour of wet slag, so you mostly notice it when it jumps. The ponds were dug to cool iron. The iron stopped, the rain did not, and the toads moved in."
+msgstr "Il a la couleur des scories mouillées, si bien qu'on le remarque surtout quand il saute. Les bassins ont été creusés pour refroidir le fer. Le fer s'est arrêté, pas la pluie, et les crapauds ont emménagé."
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.name
+msgid "Photo: Slag Toad"
+msgstr "Photo : Crapaud des scories"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.desc
+msgid "There was a stone at the edge of the pond. It blinked."
+msgstr "Il y avait une pierre au bord du bassin. Elle a cligné des yeux."
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].name
+msgid "Cinder Hare"
+msgstr "Lièvre des cendres"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.hint
+msgid "Where: Regrown grass on Anvil. Evening and night are best."
+msgstr "Où : l'herbe repoussée d'Anvil. De préférence le soir et la nuit."
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.desc
+msgid "Bigger than a rabbit and it digs no burrow. By day it lies flat in the grass between the old works and trusts its colour. Get too near and it is across the yard before you have finished being surprised."
+msgstr "Plus grand qu'un lapin, et il ne creuse pas de terrier. Le jour, il reste à plat dans l'herbe entre les vieilles usines et se fie à sa couleur. Approche-toi trop, et il a traversé la cour avant que tu aies fini d'être surpris."
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.name
+msgid "Photo: Cinder Hare"
+msgstr "Photo : Lièvre des cendres"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.desc
+msgid "It let the camera come this close, and not one step closer."
+msgstr "Il a laissé l'appareil approcher jusque-là, et pas un pas de plus."
+
+#: data/planets/anvil/fauna.json:species[kestrel].name
+msgid "Kestrel"
+msgstr "Faucon crécerelle"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.hint
+msgid "Where: In the air over Anvil's warm stacks by day, above grassy ground."
+msgstr "Où : en journée, dans les airs près des cheminées chaudes d'Anvil, au-dessus du sol herbeux."
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.desc
+msgid "It hangs on the wind in one spot, wings shaking, head perfectly still, and reads the grass below. The warm air by the stacks does half the work. The grey-headed one is the male."
+msgstr "Il reste suspendu au vent, au même endroit, les ailes tremblantes, la tête parfaitement immobile, et lit l'herbe en dessous. L'air chaud des cheminées fait la moitié du travail. Celui à tête grise est le mâle."
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.name
+msgid "Photo: Kestrel"
+msgstr "Photo : Faucon crécerelle"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.desc
+msgid "Everything in this picture was moving except its head."
+msgstr "Tout bougeait sur cette photo, sauf sa tête."
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].name
+msgid "Slag Goat"
+msgstr "Chèvre des scories"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.hint
+msgid "Where: Blooming ground on Anvil, once a fifth of the planet is clean. Look up at the slag terraces."
+msgstr "Où : sol en fleurs sur Anvil, dès qu'un cinquième de la planète est propre. Lève les yeux vers les terrasses de scories."
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.desc
+msgid "Their great-grandparents belonged to the canteen. When the works shut, the goats walked out and nobody stopped them. They like the slag tips best, on the narrowest bench there is, with the kids jumping from one to the next behind them."
+msgstr "Leurs arrière-grands-parents appartenaient à la cantine. Quand les usines ont fermé, les chèvres sont sorties et personne ne les a arrêtées. Ce qu'elles préfèrent, ce sont les tas de scories, sur le gradin le plus étroit, avec les chevreaux qui sautent de l'un à l'autre derrière elles."
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.name
+msgid "Photo: Slag Goat"
+msgstr "Photo : Chèvre des scories"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
+msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
+msgstr "Elle était déjà là-haut. Elle a regardé Lumi comme si c'était lui qui s'était perdu."
 
 #: data/planets/anvil/robots_character.json:traits.hammers.text
 msgid "Still listens for the shift bell."

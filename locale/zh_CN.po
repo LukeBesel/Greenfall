@@ -635,31 +635,31 @@ msgstr "还没有打包机。先去垃圾桶那里倒空胸舱吧。"
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "垃圾桶现在只收捆包。按 [%s] 压一个，放到磅秤上。"
 
-#: fauna/fauna.gd:2826
+#: fauna/fauna.gd:2841
 msgid "E   pet %s"
 msgstr "E   摸摸%s"
 
-#: fauna/fauna.gd:2827
+#: fauna/fauna.gd:2842
 msgid "E   pet the cat"
 msgstr "E   摸摸猫咪"
 
-#: fauna/fauna.gd:2885
+#: fauna/fauna.gd:2900
 msgid "E   scatter crumbs for the birds"
 msgstr "E   给鸟儿撒面包屑"
 
-#: fauna/fauna.gd:2933
+#: fauna/fauna.gd:2948
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 
-#: fauna/fauna.gd:3004
+#: fauna/fauna.gd:3019
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你归她了。来认识一下%s吧。她现在住在这座基地。"
 
-#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3456 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
-#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3547 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
@@ -32307,6 +32307,146 @@ msgstr "计数机器人今天在一座花园里迷路了。他高兴得很。"
 #: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvil 干净了，也没有人在数了。"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].name
+msgid "Jackdaw"
+msgstr "寒鸦"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.hint
+msgid "Where: Clean ground on Anvil by day, or up on the girders."
+msgstr "出没：白天，Anvil 上干净的地面，或者高高的钢梁上。"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.desc
+msgid "A small crow with a grey hood and pale eyes. Pairs stay together for life and nest in any hole they can find, and Anvil is mostly holes. Now and then the whole flock goes up and tumbles about in the warm air. Nobody has found a reason for it."
+msgstr "戴着灰色头罩、眼睛浅浅的小乌鸦。它们成对相伴一生，见洞就筑巢，而 Anvil 到处都是洞。时不时整群飞上去，在暖空气里翻跟头。谁也没找出原因。"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.name
+msgid "Photo: Jackdaw"
+msgstr "照片：寒鸦"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.desc
+msgid "One came down to look at the camera. Then all of them did."
+msgstr "一只飞下来看相机。然后全都下来了。"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].name
+msgid "Lantern Moth"
+msgstr "提灯蛾"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.hint
+msgid "Where: Round the lit lamps of Anvil, after dark."
+msgstr "出没：天黑后，Anvil 亮着的灯周围。"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.desc
+msgid "Pale, furry and as wide as a hand. It grows up on moss and flies for two weeks. It steers by whatever light is brightest, which for a long time here was molten iron. A lamp is easier on the wings."
+msgstr "浅色，毛茸茸，有手掌那么宽。它在苔藓里长大，只飞两个星期。它朝着最亮的光飞，而在这里，很长一段时间里那都是铁水。还是灯对翅膀好一些。"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.name
+msgid "Photo: Lantern Moth"
+msgstr "照片：提灯蛾"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.desc
+msgid "They went round and round the lamp. One held still, more or less."
+msgstr "它们绕着灯转了一圈又一圈。有一只停住了，差不多算停住了。"
+
+#: data/planets/anvil/fauna.json:species[works_bat].name
+msgid "Chimney Bat"
+msgstr "烟囱蝙蝠"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.hint
+msgid "Where: Over grassy ground on Anvil. Watch the chimneys at dusk."
+msgstr "出没：Anvil 上长草的地面上空。黄昏时看看烟囱。"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.desc
+msgid "They sleep all day in the cold flues, packed together under the rim. At dusk they pour out in a long string and spread over the grass to hunt. Every bat eats its own weight in midges in two nights."
+msgstr "它们整天睡在冰冷的烟道里，挤在烟囱口下面。黄昏时排成长长一串涌出来，散到草地上空捕食。每只蝙蝠两个晚上就能吃下和自己一样重的小飞虫。"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.name
+msgid "Photo: Chimney Bat"
+msgstr "照片：烟囱蝙蝠"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.desc
+msgid "It took eleven tries. The other ten are pictures of the sky."
+msgstr "拍了十一次。另外十张都是天空的照片。"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].name
+msgid "Slag Toad"
+msgstr "矿渣蟾蜍"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.hint
+msgid "Where: By the rain-catch ponds on Anvil."
+msgstr "出没：Anvil 上的雨水池边。"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.desc
+msgid "The colour of wet slag, so you mostly notice it when it jumps. The ponds were dug to cool iron. The iron stopped, the rain did not, and the toads moved in."
+msgstr "颜色和湿矿渣一样，多半要等它跳起来你才会发现。这些池子当初是挖来冷却铁的。铁停了，雨没停，蟾蜍就搬进来了。"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.name
+msgid "Photo: Slag Toad"
+msgstr "照片：矿渣蟾蜍"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.desc
+msgid "There was a stone at the edge of the pond. It blinked."
+msgstr "池边有块石头。它眨了眨眼。"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].name
+msgid "Cinder Hare"
+msgstr "炉灰野兔"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.hint
+msgid "Where: Regrown grass on Anvil. Evening and night are best."
+msgstr "出没：Anvil 上重新长出的草地。傍晚和夜里最容易见到。"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.desc
+msgid "Bigger than a rabbit and it digs no burrow. By day it lies flat in the grass between the old works and trusts its colour. Get too near and it is across the yard before you have finished being surprised."
+msgstr "比兔子大，也不打洞。白天它平趴在旧工厂之间的草里，相信自己的颜色。靠得太近，你还没惊讶完，它已经窜到院子另一头了。"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.name
+msgid "Photo: Cinder Hare"
+msgstr "照片：炉灰野兔"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.desc
+msgid "It let the camera come this close, and not one step closer."
+msgstr "它让相机靠到这么近，再近一步都不行。"
+
+#: data/planets/anvil/fauna.json:species[kestrel].name
+msgid "Kestrel"
+msgstr "红隼"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.hint
+msgid "Where: In the air over Anvil's warm stacks by day, above grassy ground."
+msgstr "出没：白天，Anvil 温热的烟囱上空，下面是长草的地面。"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.desc
+msgid "It hangs on the wind in one spot, wings shaking, head perfectly still, and reads the grass below. The warm air by the stacks does half the work. The grey-headed one is the male."
+msgstr "它迎着风悬在一个点上，翅膀抖动，头却一动不动，细细读着下面的草地。烟囱旁的暖空气替它省了一半力气。灰脑袋的是雄鸟。"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.name
+msgid "Photo: Kestrel"
+msgstr "照片：红隼"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.desc
+msgid "Everything in this picture was moving except its head."
+msgstr "这张照片里，除了它的头，什么都在动。"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].name
+msgid "Slag Goat"
+msgstr "矿渣山羊"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.hint
+msgid "Where: Blooming ground on Anvil, once a fifth of the planet is clean. Look up at the slag terraces."
+msgstr "出没：星球清理干净五分之一后，Anvil 上开花的地面。抬头看看矿渣台地。"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.desc
+msgid "Their great-grandparents belonged to the canteen. When the works shut, the goats walked out and nobody stopped them. They like the slag tips best, on the narrowest bench there is, with the kids jumping from one to the next behind them."
+msgstr "它们的曾祖父母是食堂养的。工厂关门时，山羊们自己走了出去，没有人拦。它们最喜欢矿渣堆，专挑最窄的台阶站，小羊羔在后面一级一级地跳。"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.name
+msgid "Photo: Slag Goat"
+msgstr "照片：矿渣山羊"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
+msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
+msgstr "它早就在上面了。它看着 Lumi，好像迷路的是 Lumi。"
 
 #: data/planets/anvil/robots_character.json:traits.hammers.text
 msgid "Still listens for the shift bell."

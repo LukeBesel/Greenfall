@@ -632,31 +632,31 @@ msgstr "[Ñô Bàļéŕ ýéţ. Bŕîñĝ ýôûŕ çĥéšţ ţô ţĥé bîñ.
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "[Ţĥé bîñ ôñļý ţàķéš bàļéš ñôŵ. Þŕéšš [%s] ţô màķé ôñé ƒôŕ ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:2826
+#: fauna/fauna.gd:2841
 msgid "E   pet %s"
 msgstr "E   [þéţ %s ~]"
 
-#: fauna/fauna.gd:2827
+#: fauna/fauna.gd:2842
 msgid "E   pet the cat"
 msgstr "E   [þéţ ţĥé çàţ ~]"
 
-#: fauna/fauna.gd:2885
+#: fauna/fauna.gd:2900
 msgid "E   scatter crumbs for the birds"
 msgstr "E   [šçàţţéŕ çŕûmbš ƒôŕ ţĥé bîŕðš ~~~~~~~]"
 
-#: fauna/fauna.gd:2933
+#: fauna/fauna.gd:2948
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "[Ţĥé bîŕðš ĥàvé ðéçîðéð ýôû'ŕé àļļ ŕîĝĥţ. Çŕûmb Bàĝ àððéð ţô ýôûŕ Çôļļéçţîôñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3004
+#: fauna/fauna.gd:3019
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "[Ţĥé çàţ ĥàš ðéçîðéð ýôû'ŕé ĥéŕš. Mééţ %s. Šĥé ļîvéš àţ ţĥîš bàšé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3456 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "[Ñéŵ šîĝĥţîñĝ: %s. Îţ'š îñ ţĥé Çôðéx ñôŵ. ~~~~~~~~~~~]"
 
-#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3547 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "[Þĥôţô ţàķéñ: %s. Îţ'š îñ ýôûŕ Çôļļéçţîôñ. ~~~~~~~~~~~]"
 
@@ -32338,6 +32338,146 @@ msgstr "[Ţĥé çôûñţîñĝ ŕôbôţ ĝôţ ļôšţ îñ à ĝàŕðéñ 
 #: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
 msgid "Anvil is clean, and nobody is counting."
 msgstr "[Àñvîļ îš çļéàñ, àñð ñôbôðý îš çôûñţîñĝ. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].name
+msgid "Jackdaw"
+msgstr "[Ĵàçķðàŵ ~]"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.hint
+msgid "Where: Clean ground on Anvil by day, or up on the girders."
+msgstr "[Ŵĥéŕé: Çļéàñ ĝŕôûñð ôñ Àñvîļ bý ðàý, ôŕ ûþ ôñ ţĥé ĝîŕðéŕš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.desc
+msgid "A small crow with a grey hood and pale eyes. Pairs stay together for life and nest in any hole they can find, and Anvil is mostly holes. Now and then the whole flock goes up and tumbles about in the warm air. Nobody has found a reason for it."
+msgstr "[À šmàļļ çŕôŵ ŵîţĥ à ĝŕéý ĥôôð àñð þàļé éýéš. Þàîŕš šţàý ţôĝéţĥéŕ ƒôŕ ļîƒé àñð ñéšţ îñ àñý ĥôļé ţĥéý çàñ ƒîñð, àñð Àñvîļ îš môšţļý ĥôļéš. Ñôŵ àñð ţĥéñ ţĥé ŵĥôļé ƒļôçķ ĝôéš ûþ àñð ţûmbļéš àbôûţ îñ ţĥé ŵàŕm àîŕ. Ñôbôðý ĥàš ƒôûñð à ŕéàšôñ ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.name
+msgid "Photo: Jackdaw"
+msgstr "[Þĥôţô: Ĵàçķðàŵ ~~]"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.desc
+msgid "One came down to look at the camera. Then all of them did."
+msgstr "[Ôñé çàmé ðôŵñ ţô ļôôķ àţ ţĥé çàméŕà. Ţĥéñ àļļ ôƒ ţĥém ðîð. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].name
+msgid "Lantern Moth"
+msgstr "[Ļàñţéŕñ Môţĥ ~]"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.hint
+msgid "Where: Round the lit lamps of Anvil, after dark."
+msgstr "[Ŵĥéŕé: Ŕôûñð ţĥé ļîţ ļàmþš ôƒ Àñvîļ, àƒţéŕ ðàŕķ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.desc
+msgid "Pale, furry and as wide as a hand. It grows up on moss and flies for two weeks. It steers by whatever light is brightest, which for a long time here was molten iron. A lamp is easier on the wings."
+msgstr "[Þàļé, ƒûŕŕý àñð àš ŵîðé àš à ĥàñð. Îţ ĝŕôŵš ûþ ôñ môšš àñð ƒļîéš ƒôŕ ţŵô ŵééķš. Îţ šţééŕš bý ŵĥàţévéŕ ļîĝĥţ îš bŕîĝĥţéšţ, ŵĥîçĥ ƒôŕ à ļôñĝ ţîmé ĥéŕé ŵàš môļţéñ îŕôñ. À ļàmþ îš éàšîéŕ ôñ ţĥé ŵîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.name
+msgid "Photo: Lantern Moth"
+msgstr "[Þĥôţô: Ļàñţéŕñ Môţĥ ~~~~]"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.desc
+msgid "They went round and round the lamp. One held still, more or less."
+msgstr "[Ţĥéý ŵéñţ ŕôûñð àñð ŕôûñð ţĥé ļàmþ. Ôñé ĥéļð šţîļļ, môŕé ôŕ ļéšš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[works_bat].name
+msgid "Chimney Bat"
+msgstr "[Çĥîmñéý Bàţ ~]"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.hint
+msgid "Where: Over grassy ground on Anvil. Watch the chimneys at dusk."
+msgstr "[Ŵĥéŕé: Ôvéŕ ĝŕàššý ĝŕôûñð ôñ Àñvîļ. Ŵàţçĥ ţĥé çĥîmñéýš àţ ðûšķ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.desc
+msgid "They sleep all day in the cold flues, packed together under the rim. At dusk they pour out in a long string and spread over the grass to hunt. Every bat eats its own weight in midges in two nights."
+msgstr "[Ţĥéý šļééþ àļļ ðàý îñ ţĥé çôļð ƒļûéš, þàçķéð ţôĝéţĥéŕ ûñðéŕ ţĥé ŕîm. Àţ ðûšķ ţĥéý þôûŕ ôûţ îñ à ļôñĝ šţŕîñĝ àñð šþŕéàð ôvéŕ ţĥé ĝŕàšš ţô ĥûñţ. Évéŕý bàţ éàţš îţš ôŵñ ŵéîĝĥţ îñ mîðĝéš îñ ţŵô ñîĝĥţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.name
+msgid "Photo: Chimney Bat"
+msgstr "[Þĥôţô: Çĥîmñéý Bàţ ~~~]"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.desc
+msgid "It took eleven tries. The other ten are pictures of the sky."
+msgstr "[Îţ ţôôķ éļévéñ ţŕîéš. Ţĥé ôţĥéŕ ţéñ àŕé þîçţûŕéš ôƒ ţĥé šķý. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].name
+msgid "Slag Toad"
+msgstr "[Šļàĝ Ţôàð ~]"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.hint
+msgid "Where: By the rain-catch ponds on Anvil."
+msgstr "[Ŵĥéŕé: Bý ţĥé ŕàîñ-çàţçĥ þôñðš ôñ Àñvîļ. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.desc
+msgid "The colour of wet slag, so you mostly notice it when it jumps. The ponds were dug to cool iron. The iron stopped, the rain did not, and the toads moved in."
+msgstr "[Ţĥé çôļôûŕ ôƒ ŵéţ šļàĝ, šô ýôû môšţļý ñôţîçé îţ ŵĥéñ îţ ĵûmþš. Ţĥé þôñðš ŵéŕé ðûĝ ţô çôôļ îŕôñ. Ţĥé îŕôñ šţôþþéð, ţĥé ŕàîñ ðîð ñôţ, àñð ţĥé ţôàðš môvéð îñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.name
+msgid "Photo: Slag Toad"
+msgstr "[Þĥôţô: Šļàĝ Ţôàð ~~~]"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.desc
+msgid "There was a stone at the edge of the pond. It blinked."
+msgstr "[Ţĥéŕé ŵàš à šţôñé àţ ţĥé éðĝé ôƒ ţĥé þôñð. Îţ bļîñķéð. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].name
+msgid "Cinder Hare"
+msgstr "[Çîñðéŕ Ĥàŕé ~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.hint
+msgid "Where: Regrown grass on Anvil. Evening and night are best."
+msgstr "[Ŵĥéŕé: Ŕéĝŕôŵñ ĝŕàšš ôñ Àñvîļ. Évéñîñĝ àñð ñîĝĥţ àŕé béšţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.desc
+msgid "Bigger than a rabbit and it digs no burrow. By day it lies flat in the grass between the old works and trusts its colour. Get too near and it is across the yard before you have finished being surprised."
+msgstr "[Bîĝĝéŕ ţĥàñ à ŕàbbîţ àñð îţ ðîĝš ñô bûŕŕôŵ. Bý ðàý îţ ļîéš ƒļàţ îñ ţĥé ĝŕàšš béţŵééñ ţĥé ôļð ŵôŕķš àñð ţŕûšţš îţš çôļôûŕ. Ĝéţ ţôô ñéàŕ àñð îţ îš àçŕôšš ţĥé ýàŕð béƒôŕé ýôû ĥàvé ƒîñîšĥéð béîñĝ šûŕþŕîšéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.name
+msgid "Photo: Cinder Hare"
+msgstr "[Þĥôţô: Çîñðéŕ Ĥàŕé ~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.desc
+msgid "It let the camera come this close, and not one step closer."
+msgstr "[Îţ ļéţ ţĥé çàméŕà çômé ţĥîš çļôšé, àñð ñôţ ôñé šţéþ çļôšéŕ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[kestrel].name
+msgid "Kestrel"
+msgstr "[Ķéšţŕéļ ~]"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.hint
+msgid "Where: In the air over Anvil's warm stacks by day, above grassy ground."
+msgstr "[Ŵĥéŕé: Îñ ţĥé àîŕ ôvéŕ Àñvîļ'š ŵàŕm šţàçķš bý ðàý, àbôvé ĝŕàššý ĝŕôûñð. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.desc
+msgid "It hangs on the wind in one spot, wings shaking, head perfectly still, and reads the grass below. The warm air by the stacks does half the work. The grey-headed one is the male."
+msgstr "[Îţ ĥàñĝš ôñ ţĥé ŵîñð îñ ôñé šþôţ, ŵîñĝš šĥàķîñĝ, ĥéàð þéŕƒéçţļý šţîļļ, àñð ŕéàðš ţĥé ĝŕàšš béļôŵ. Ţĥé ŵàŕm àîŕ bý ţĥé šţàçķš ðôéš ĥàļƒ ţĥé ŵôŕķ. Ţĥé ĝŕéý-ĥéàðéð ôñé îš ţĥé màļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.name
+msgid "Photo: Kestrel"
+msgstr "[Þĥôţô: Ķéšţŕéļ ~~]"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.desc
+msgid "Everything in this picture was moving except its head."
+msgstr "[Évéŕýţĥîñĝ îñ ţĥîš þîçţûŕé ŵàš môvîñĝ éxçéþţ îţš ĥéàð. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].name
+msgid "Slag Goat"
+msgstr "[Šļàĝ Ĝôàţ ~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.hint
+msgid "Where: Blooming ground on Anvil, once a fifth of the planet is clean. Look up at the slag terraces."
+msgstr "[Ŵĥéŕé: Bļôômîñĝ ĝŕôûñð ôñ Àñvîļ, ôñçé à ƒîƒţĥ ôƒ ţĥé þļàñéţ îš çļéàñ. Ļôôķ ûþ àţ ţĥé šļàĝ ţéŕŕàçéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.desc
+msgid "Their great-grandparents belonged to the canteen. When the works shut, the goats walked out and nobody stopped them. They like the slag tips best, on the narrowest bench there is, with the kids jumping from one to the next behind them."
+msgstr "[Ţĥéîŕ ĝŕéàţ-ĝŕàñðþàŕéñţš béļôñĝéð ţô ţĥé çàñţééñ. Ŵĥéñ ţĥé ŵôŕķš šĥûţ, ţĥé ĝôàţš ŵàļķéð ôûţ àñð ñôbôðý šţôþþéð ţĥém. Ţĥéý ļîķé ţĥé šļàĝ ţîþš béšţ, ôñ ţĥé ñàŕŕôŵéšţ béñçĥ ţĥéŕé îš, ŵîţĥ ţĥé ķîðš ĵûmþîñĝ ƒŕôm ôñé ţô ţĥé ñéxţ béĥîñð ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.name
+msgid "Photo: Slag Goat"
+msgstr "[Þĥôţô: Šļàĝ Ĝôàţ ~~~]"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
+msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
+msgstr "[Îţ ŵàš àļŕéàðý ûþ ţĥéŕé. Îţ ļôôķéð àţ Ļûmî àš îƒ ĥé ŵéŕé ţĥé ôñé ŵĥô ŵàš ļôšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/robots_character.json:traits.hammers.text
 msgid "Still listens for the shift bell."

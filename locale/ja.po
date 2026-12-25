@@ -635,31 +635,31 @@ msgstr "ベーラーがまだない。収納のゴミをゴミ箱へ運ぼう。
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "ゴミ箱に入れられるのはベールだけになったよ。[%s]でベールを作って、はかりにのせよう。"
 
-#: fauna/fauna.gd:2826
+#: fauna/fauna.gd:2841
 msgid "E   pet %s"
 msgstr "E   %sをなでる"
 
-#: fauna/fauna.gd:2827
+#: fauna/fauna.gd:2842
 msgid "E   pet the cat"
 msgstr "E   ネコをなでる"
 
-#: fauna/fauna.gd:2885
+#: fauna/fauna.gd:2900
 msgid "E   scatter crumbs for the birds"
 msgstr "E   鳥にパンくずをまく"
 
-#: fauna/fauna.gd:2933
+#: fauna/fauna.gd:2948
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレクションに追加した。"
 
-#: fauna/fauna.gd:3004
+#: fauna/fauna.gd:3019
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%sだよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3456 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
-#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3547 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "写真を撮った：%s。コレクションに入ったよ。"
 
@@ -32307,6 +32307,146 @@ msgstr "計数ロボットが今日、庭で迷子になった。とてもうれ
 #: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvilはきれいになった。もう誰も数えていない。"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].name
+msgid "Jackdaw"
+msgstr "コクマルガラス"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.hint
+msgid "Where: Clean ground on Anvil by day, or up on the girders."
+msgstr "場所：昼間、Anvilのきれいな地面か、鉄骨の上。"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].codex.desc
+msgid "A small crow with a grey hood and pale eyes. Pairs stay together for life and nest in any hole they can find, and Anvil is mostly holes. Now and then the whole flock goes up and tumbles about in the warm air. Nobody has found a reason for it."
+msgstr "灰色の頭巾をかぶった、淡い目の小さなカラス。つがいは一生いっしょで、見つけた穴ならどこにでも巣を作る。そしてAnvilはほとんど穴だらけだ。ときどき群れ全体が舞い上がり、暖かい空気の中で宙返りをする。理由は誰にもわからない。"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.name
+msgid "Photo: Jackdaw"
+msgstr "写真：コクマルガラス"
+
+#: data/planets/anvil/fauna.json:species[jackdaw].photo.desc
+msgid "One came down to look at the camera. Then all of them did."
+msgstr "一羽がカメラを見に降りてきた。それから、みんな降りてきた。"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].name
+msgid "Lantern Moth"
+msgstr "トモシビガ"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.hint
+msgid "Where: Round the lit lamps of Anvil, after dark."
+msgstr "場所：日が暮れたあと、Anvilの明かりのついたランプのまわり。"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].codex.desc
+msgid "Pale, furry and as wide as a hand. It grows up on moss and flies for two weeks. It steers by whatever light is brightest, which for a long time here was molten iron. A lamp is easier on the wings."
+msgstr "色が淡くて、ふかふかで、手のひらほどの大きさ。コケの中で育ち、二週間だけ飛ぶ。いちばん明るい光を目印にするが、ここではそれが長いあいだ溶けた鉄だった。羽にはランプのほうがやさしい。"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.name
+msgid "Photo: Lantern Moth"
+msgstr "写真：トモシビガ"
+
+#: data/planets/anvil/fauna.json:species[lantern_moth].photo.desc
+msgid "They went round and round the lamp. One held still, more or less."
+msgstr "ランプのまわりをぐるぐる回っていた。一匹だけ、まあまあじっとしていてくれた。"
+
+#: data/planets/anvil/fauna.json:species[works_bat].name
+msgid "Chimney Bat"
+msgstr "エントツコウモリ"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.hint
+msgid "Where: Over grassy ground on Anvil. Watch the chimneys at dusk."
+msgstr "場所：Anvilの草の生えた地面の上。夕暮れに煙突を見ていよう。"
+
+#: data/planets/anvil/fauna.json:species[works_bat].codex.desc
+msgid "They sleep all day in the cold flues, packed together under the rim. At dusk they pour out in a long string and spread over the grass to hunt. Every bat eats its own weight in midges in two nights."
+msgstr "昼間はずっと、冷えた煙突の中で、ふちの下に身を寄せあって眠る。夕暮れになると長い列になってあふれ出し、草の上に広がって狩りをする。二晩で自分の体重と同じだけの小さな虫を食べる。"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.name
+msgid "Photo: Chimney Bat"
+msgstr "写真：エントツコウモリ"
+
+#: data/planets/anvil/fauna.json:species[works_bat].photo.desc
+msgid "It took eleven tries. The other ten are pictures of the sky."
+msgstr "十一回目でやっと撮れた。残りの十枚は空の写真だ。"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].name
+msgid "Slag Toad"
+msgstr "スラグヒキガエル"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.hint
+msgid "Where: By the rain-catch ponds on Anvil."
+msgstr "場所：Anvilの雨水をためる池のほとり。"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].codex.desc
+msgid "The colour of wet slag, so you mostly notice it when it jumps. The ponds were dug to cool iron. The iron stopped, the rain did not, and the toads moved in."
+msgstr "ぬれたスラグと同じ色なので、気づくのはたいてい跳んだとき。池は鉄を冷やすために掘られた。鉄は止まり、雨は止まらず、ヒキガエルが引っ越してきた。"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.name
+msgid "Photo: Slag Toad"
+msgstr "写真：スラグヒキガエル"
+
+#: data/planets/anvil/fauna.json:species[slag_toad].photo.desc
+msgid "There was a stone at the edge of the pond. It blinked."
+msgstr "池のふちに石がひとつあった。その石がまばたきした。"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].name
+msgid "Cinder Hare"
+msgstr "ハイイロノウサギ"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.hint
+msgid "Where: Regrown grass on Anvil. Evening and night are best."
+msgstr "場所：Anvilの、また生えてきた草地。夕方と夜がいちばん。"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].codex.desc
+msgid "Bigger than a rabbit and it digs no burrow. By day it lies flat in the grass between the old works and trusts its colour. Get too near and it is across the yard before you have finished being surprised."
+msgstr "ウサギより大きく、巣穴は掘らない。昼間は古い工場のあいだの草に平たく伏せて、自分の色を信じている。近づきすぎると、驚き終わるころにはもう庭の向こうだ。"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.name
+msgid "Photo: Cinder Hare"
+msgstr "写真：ハイイロノウサギ"
+
+#: data/planets/anvil/fauna.json:species[anvil_hare].photo.desc
+msgid "It let the camera come this close, and not one step closer."
+msgstr "カメラが近づくのを許してくれたのはここまで。あと一歩もだめだった。"
+
+#: data/planets/anvil/fauna.json:species[kestrel].name
+msgid "Kestrel"
+msgstr "チョウゲンボウ"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.hint
+msgid "Where: In the air over Anvil's warm stacks by day, above grassy ground."
+msgstr "場所：昼間、Anvilの暖かい煙突のあたり、草の生えた地面の上空。"
+
+#: data/planets/anvil/fauna.json:species[kestrel].codex.desc
+msgid "It hangs on the wind in one spot, wings shaking, head perfectly still, and reads the grass below. The warm air by the stacks does half the work. The grey-headed one is the male."
+msgstr "羽をふるわせ、頭だけはぴたりと止めて、風の中の一点に浮かび、下の草を読む。仕事の半分は、煙突のそばの暖かい空気がしてくれる。頭が灰色なのがオス。"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.name
+msgid "Photo: Kestrel"
+msgstr "写真：チョウゲンボウ"
+
+#: data/planets/anvil/fauna.json:species[kestrel].photo.desc
+msgid "Everything in this picture was moving except its head."
+msgstr "この写真の中では、頭以外のすべてが動いていた。"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].name
+msgid "Slag Goat"
+msgstr "スラグヤギ"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.hint
+msgid "Where: Blooming ground on Anvil, once a fifth of the planet is clean. Look up at the slag terraces."
+msgstr "場所：惑星の五分の一がきれいになったあと、Anvilの花咲く地面。スラグの段々を見上げてみよう。"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].codex.desc
+msgid "Their great-grandparents belonged to the canteen. When the works shut, the goats walked out and nobody stopped them. They like the slag tips best, on the narrowest bench there is, with the kids jumping from one to the next behind them."
+msgstr "ひいおじいさんとひいおばあさんは、食堂で飼われていた。工場が閉まると、ヤギたちは歩いて出ていき、誰も止めなかった。いちばん好きなのはスラグの山の、いちばん細い段。その後ろを、子ヤギたちが段から段へ跳んでついてくる。"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.name
+msgid "Photo: Slag Goat"
+msgstr "写真：スラグヤギ"
+
+#: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
+msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
+msgstr "もう上にいた。まるでLumiのほうが迷子だと言いたげに、こちらを見ていた。"
 
 #: data/planets/anvil/robots_character.json:traits.hammers.text
 msgid "Still listens for the shift bell."

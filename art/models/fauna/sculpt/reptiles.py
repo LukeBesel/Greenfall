@@ -6,8 +6,8 @@ from sculpt import Ell, Tube, fbm, mix, mirror, noise, rnd, sstep
 
 
 # ------------------------------------------------------------------------------------- lizard
-def lizard():
-	"""A spiny desert lizard: 15 cm of head and body, a tail half as long again."""
+def lizard(marked=False):
+	"""A spiny desert lizard: 15 cm of head and body, a tail half as long again. marked: Anvil's, in rust and slag."""
 	sh = []
 	# Low, broad and flat-bellied: chest, waist, hips, then a tail that starts thick.
 	sh.append(Tube([(0, 0.043, -0.074), (0, 0.041, -0.045), (0, 0.037, 0.0), (0, 0.034, 0.045), (0, 0.032, 0.075)],
@@ -71,6 +71,8 @@ def lizard():
 		h = ss[i] * (0.26 * dome + 0.12 * keel) + ss[i] * 0.12 * sstep(0, 1, off[:, 2] / ss[i] + 0.5) * dome
 		each = rnd(i, 3)
 		sand, rust, dark, pale = (0.60, 0.49, 0.36), (0.53, 0.38, 0.26), (0.21, 0.155, 0.115), (0.86, 0.79, 0.66)
+		if marked:
+			sand, rust, dark, pale = (0.34, 0.275, 0.225), (0.30, 0.215, 0.165), (0.060, 0.052, 0.052), (0.62, 0.54, 0.43)
 		s = sd[i]  # the pattern takes whole scales, as on a real one
 		sx, sz = np.abs(s[:, 0]), s[:, 2]
 		rgb = mix(np.tile(sand, (len(p), 1)), rust, sstep(0.45, 0.75, fbm(s, 45, 2)) * 0.7)
@@ -81,8 +83,18 @@ def lizard():
 		tail = sstep(0.1, 0.12, sz) * sstep(0.2, 0.7, np.sin(sz * 150.0 + noise(s, 60, 4)))
 		legb = sstep(0.034, 0.042, sx) * sstep(0.0, 0.7, np.sin(sx * 380.0 + sz * 150)) * 0.75
 		side = sstep(0.0, 0.5, fbm(s, 70, 8) - 0.45) * sstep(0.02, 0.028, sx) * sstep(0.034, 0.03, sx)
-		rgb = mix(rgb, pale, edgep * 0.7)
+		if marked:   # slag-black saddles right across, each with a rusty rear edge; pale flecks along the side
+			ph = sz * 40.0 - sx * 22.0
+			band = np.sin(ph * 2 + 1.1 * (noise(s, 90, 7) - 0.5))
+			on = sstep(0.030, 0.021, sx) * sstep(-0.09, -0.075, sz) * sstep(0.1, 0.085, sz)
+			sad = sstep(0.05, 0.4, band) * on
+			edgep = sstep(0.45, 0.85, np.sin(ph * 2 - 1.3)) * on
+			rgb = mix(rgb, (0.48, 0.21, 0.085), sstep(0.18, 0.33, sz))
+			fleck = (rnd(i, 9) > 0.72) * sstep(0.024, 0.028, sx) * sstep(0.037, 0.033, sx) * sstep(0.08, 0.06, np.abs(sz))
+		rgb = mix(rgb, (0.50, 0.215, 0.085) if marked else pale, edgep * (0.95 if marked else 0.7))
 		rgb = mix(rgb, dark, np.clip(sad + tail * 0.75 + legb * 0.8 + side * 0.9, 0, 1) * 0.88)
+		if marked:
+			rgb = mix(rgb, pale, fleck * 0.9)
 		# Dark collar, pale stripe from the eye.
 		col = sstep(0.006, 0.002, np.abs(sz + 0.084)) * sstep(0.006, 0.012, sx)
 		rgb = mix(rgb, dark, col * 0.9)
@@ -106,7 +118,7 @@ def lizard():
 		return mix(rgb, (0.03, 0.02, 0.02), sstep(0.35, 0.05, a))
 	eyes = [{"c": (0.0137 * x, 0.0525, -0.1185), "r": (0.0045,) * 3, "turn": (8, -72 * x, 0), "part": S.HEAD, "segs": 12, "rings": 8} for x in (1, -1)]
 	jl = lambda x, z: ((0.019 * x, 0.04, z), 0.02, None)
-	return {"id": "lizard", "shapes": sh, "voxel": 0.00095, "tris": 2600, "tex": 512, "reach": 0.02, "eyes": eyes, "skin": skin, "eye": eye,
+	return {"id": "lizard_marked" if marked else "lizard", "shapes": sh, "voxel": 0.00095, "tris": 2600, "tex": 512, "reach": 0.02, "eyes": eyes, "skin": skin, "eye": eye,
 		"focus": lambda p: np.where(p[:, 2] < -0.095, 1.5, np.where(p[:, 2] > 0.14, 0.8, 1.0)),
 		"joints": {S.HEAD: ((0, 0.044, -0.08), 0.02, None), 15: jl(-1, -0.056), 16: jl(1, 0.06), 17: jl(-1, 0.06), 18: jl(1, -0.056)}}
 
@@ -258,4 +270,4 @@ def tortoise(tuck=False):
 		"focus": lambda p: np.where((p[:, 2] < -0.15) & (np.abs(p[:, 0]) < 0.035), 1.5, np.where(p[:, 1] < 0.046, 0.6, 1.0))}
 
 
-SPECS = {"lizard": lizard, "tortoise": tortoise, "tortoise_tuck": lambda: tortoise(True)}
+SPECS = {"lizard": lizard, "lizard_marked": lambda: lizard(True), "tortoise": tortoise, "tortoise_tuck": lambda: tortoise(True)}
