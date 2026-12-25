@@ -12,11 +12,15 @@ Read in the order a player meets it, some lines on Rime did not fit the rest:
 - "Get the mast up and I can read the rest" of the weather log: no such page comes. The readings come down with the weather balloons.
 - Nobody said that the keeper of the glasshouse is the Tomas whose things Lumi finds.
 - "I think I know ..." twice in chapters that nearly follow each other, and two chapter ends that only listed bases.
-- Juno had no words of his own on Rime. He has them on Anvil and on two steps of Tidewell.
+- Juno had no words of his own for the steps of Rime's card, only for the first visit to a base. He has them on Anvil and on two steps of Tidewell.
 
 **What is new**
 - Ten lines rewritten: six in `story.json`, four in `chapters.json`.
-- A small thread of ten short lines for Juno, from the landing to the last step: first no sound at all, then a tick under the ice, then a drip, two drips, five drips, a lake, and at the end a whole moon that drips in time. Each line also names the job. Juno says it once on its step, and again when he is asked for the task.
+- A small thread of ten short lines for Juno, from the landing to the last step: first no sound at all, then a tick under the ice, then a drip, two drips, five drips, a lake, and at the end a whole moon that drips in time. Each line also names the job. Juno says it once on its step, and again when he is asked for the task. When the job costs more than Lumi has, he first says how to earn it, and his line comes after that.
+
+**Where the lines are heard** (followed through the code, not heard in the game)
+- Juno's ten lines, the four chapter lines, the goodbye, the line at half clean and the line on the bench by the lake all reach the voice.
+- The other three of the ten rewritten lines (`hub_wake_2`, `hub_wake_8`, `hub_wake_11` in `story.json`) are the reasons under a "wake this base" step. A player will hardly ever see them: at that base the card shows the job there instead, and from another base it shows the way. It was the same before this change. They are put right all the same, so that nothing false stands there.
 
 **What changed** (files)
 - `data/planets/rime/story.json`, `data/planets/rime/chapters.json`
@@ -38,5 +42,6 @@ Read in the order a player meets it, some lines on Rime did not fit the rest:
 - `data/planets/rime/visions.json:10`: WREN says "So that is what a lake sounds like. I had always wondered." But WREN knew lakes, and this comes before the lake chapter.
 - `data/planets/rime/planet.json:241`: the weather paper of year 17 has a second shaft. The Borehole's own papers put it after year 30.
 - `data/planets/rime/route.json:265`: "look at the heat bill", and there is no bill to look at.
+- `data/planets/rime/planet.json:235`: the arrival title at Relay Ridge still says "passed on every memo the mine sent". The memos there were sent to the mine by the head office.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
