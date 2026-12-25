@@ -761,8 +761,9 @@ func _input(event: InputEvent) -> void:
 		reset_camera()
 	elif pad and _panel.collapsed and Settings.just_pressed(event, "ui_accept"):
 		capture()
-	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "ui_cancel"):
-		close()
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel") \
+			or (MenuNav.opener(event, "open_juno") and not Settings.PHOTO.any(func(a: String) -> bool: return event.is_action(a))):
+		close()  # (not from a button that also moves the camera, when the player put Juno on one)
 	elif pad and event.is_pressed() and not _panel.collapsed and get_viewport().gui_get_focus_owner() == null \
 			and ["ui_up", "ui_down", "ui_left", "ui_right"].any(func(a: String) -> bool: return event.is_action(a)):
 		_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice

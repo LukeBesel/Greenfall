@@ -404,6 +404,32 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 	_film_players.erase(p)
 	if film:
 		_film_players[p] = null
+	var ending: Tween = _once_ends.get(p)
+	if ending:
+		ending.kill()
+	_once_ends.erase(p)
+
+
+## A recording that loops ("lake_lap") asked for as a single sound, a film's cue or a pump's stroke: by itself
+## it would never stop. It is heard once through and fades at its end.
+const ONCE_FADE_S: float = 1.5
+var _once_ends: Dictionary = {}  # player -> the Tween that ends its loop
+
+
+func _end_loop(p: AudioStreamPlayer) -> void:
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)  # the pause menu holds the sound as well
+	tw.tween_interval(maxf(0.1, p.stream.get_length() / p.pitch_scale - ONCE_FADE_S))
+	tw.tween_property(p, "volume_db", -60.0, ONCE_FADE_S)
+	tw.tween_callback(func() -> void:
+		p.stop()
+		_once_ends.erase(p))
+	_once_ends[p] = tw
+
+
+static func _runs_on(stream: AudioStream) -> bool:
+	if stream is AudioStreamWAV:
+		return (stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED
+	return stream is AudioStreamOggVorbis and (stream as AudioStreamOggVorbis).loop
 
 
 ## Where the sound now playing comes from (play_at), for its caption. INF: no place.
@@ -413,6 +439,7 @@ var _caption_at: Vector3 = Vector3.INF
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
+	_sync_world_pause()  # a screen that has just stopped the game: what it plays now is its own, not held with the world
 	var key: String = sound if tag == "" else tag + ":" + sound
 	_fetch(sound)
 	var list: Array = _sounds.get(key, _sounds.get(sound, []))
@@ -474,6 +501,8 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
 	p.bus = SoundCfg.bus_of(sound, tag)  # UI sounds, voices, robots and animal calls have their own sliders
 	p.play()
+	if _runs_on(p.stream):
+		_end_loop(p)
 	if Settings.sound_captions:
 		SoundCaptions.heard(sound, tag, _caption_at)
 	if sound_log:
@@ -1015,7 +1044,7 @@ func get_music_intensity() -> float:
 
 ## Whether the score can play a stinger now: not while a song has the music, nor in a hush.
 func can_sting() -> bool:
-	return not (is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""))
+	return not (is_music_hushed() or (_tunes_hush and Tunes.heard()))
 
 
 ## Short musical stinger built from the current chord: "upgrade", "hex_clean", "first_sprout",
@@ -1181,7 +1210,12 @@ func _process(delta: float) -> void:
 	if _loading_music_muted != loading:
 		_loading_music_muted = loading
 		apply_volumes()  # silence both the synth's existing tails and the CD player
+		# The world is left, or another one stands: what kept a loop up (the sled's motor, a boat's engine) is gone
+		# and can't switch it off. In a world that goes on it is asked for again in the next frame.
+		for p: AudioStreamPlayer in _loop_players.values():
+			p.stop()
 	if _world_paused:
+		game_t += delta  # a menu's sounds have their gaps too: with the clock still, each was heard only once
 		_music_last_us = Time.get_ticks_usec()
 		return
 	_turn_play(Time.get_ticks_msec() * 0.001)

@@ -85,7 +85,7 @@ func test_lamp_aim_and_pause_after_a_gesture() -> void:
 	guide._process(0.1)
 	guide._process(0.3)
 	assert_true(guide.visible)
-	assert_eq(guide.mesh.get_surface_count(), 1)
+	assert_gt(guide._corner, 0)
 	assert_eq(guide.global_position, bot.projection_origin())
 	assert_lt(bot._guide_target.distance_to(yard.objectives.spot), 0.3)
 	bot.global_position += Vector3(0.3, 0.18, 0.2)
@@ -100,7 +100,6 @@ func test_lamp_aim_and_pause_after_a_gesture() -> void:
 	yard.objectives.completed.emit(0)
 	assert_false(guide.visible, "completion extinguishes the old beam immediately")
 	assert_null(bot._guide_target)
-	assert_eq(guide.mesh.get_surface_count(), 0)
 
 
 func test_pause_rocket_and_hidden_hud_clear_the_projection_immediately() -> void:
@@ -542,12 +541,11 @@ func test_turn_marker_owns_the_route_behind_the_camera() -> void:
 	assert_true(guide.visible)
 	assert_lt(guide._age, 0.4)
 	assert_eq(bot._guide_target, step.origin)
-	assert_eq(guide.mesh.get_surface_count(), 1)
+	assert_gt(guide._corner, 0)
 	camera.position = at + Vector3(0, 4, 8)
 	camera.look_at(at, Vector3.UP)
 	guide._project(camera, at)
 	assert_false(guide.visible, "turning away clears the previous mesh immediately")
-	assert_eq(guide.mesh.get_surface_count(), 0)
 	assert_null(bot._guide_target)
 
 
@@ -634,3 +632,25 @@ func test_top_bearing_and_command_take_junos_first_safe_step_past_a_wall(side: f
 	marker._raw = sale
 	assert_eq(marker._destination_name(sale), "", "do not label the scale Garden Row")
 	assert_eq(marker.walk_heading(at, sale), sale, "a delivery interrupts road guidance immediately")
+
+
+## Its buffers are written over by hand, so their layout must be the engine's.
+func test_the_light_keeps_one_mesh_and_writes_it_in_the_engines_layout() -> void:
+	guide._process(0.1)
+	guide._process(0.3)
+	assert_true(guide.visible)
+	var mesh := guide.mesh as ArrayMesh
+	assert_eq(mesh.get_surface_count(), 1)
+	var format := mesh.surface_get_format(0)
+	var corners := mesh.surface_get_array_len(0)
+	assert_eq(corners, guide._spots.size())
+	assert_eq(RenderingServer.mesh_surface_get_format_vertex_stride(format, corners), 12)
+	assert_eq(RenderingServer.mesh_surface_get_format_attribute_stride(format, corners), GuideLight.LOOK)
+	assert_eq(RenderingServer.mesh_surface_get_format_offset(format, corners, Mesh.ARRAY_TEX_UV), 4)
+	assert_eq(RenderingServer.mesh_surface_get_format_offset(format, corners, Mesh.ARRAY_TEX_UV2), 12)
+	for i: int in range(guide._corner, corners):
+		assert_eq(guide._spots[i], guide._spots[guide._corner - 1], "a corner not in use covers nothing")
+	assert_true(guide.custom_aabb.has_volume() or guide.custom_aabb.has_surface())
+	var rid := mesh.get_rid()
+	guide._process(0.1)
+	assert_eq(guide.mesh.get_rid(), rid)

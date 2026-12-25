@@ -2,7 +2,7 @@ extends Node3D
 ## What a planet's film at 100% still has to compile when it starts, and its slowest frames, without playing the
 ## planet:
 ##   godot --path . --rendering-driver vulkan res://tools/film_start.tscn -- --film=anvil [--no-rehearsal] --quality=0
-## Runs what the game does from 97% on (ShaderPreheat.film; --no-rehearsal: only the shaders), then builds the
+## Runs what the game does from 95% on (ShaderPreheat.film; --no-rehearsal: only the shaders), then builds the
 ## film's set again, draws it at once as the film does, and goes through its shots. Use a new user folder
 ## (XDG_DATA_HOME) for each run: the graphics cache there makes a second one fast. The counts are the engine's own
 ## and hold on any computer; the seconds only on one with a real graphics chip.
@@ -22,6 +22,11 @@ func _process(_delta: float) -> void:
 	if _on:
 		if now - _last > 100:
 			_slow.append(now - _last)
+			if now - _last > 400:
+				var made: PackedStringArray = []
+				for k: String in KINDS:
+					made.append("%s %d" % [k, int(Performance.get_monitor(KINDS[k])) - int(_was.get(k, 0))])
+				print("[film-start] a frame of %d ms (its own work %d ms; %s): %s" % [now - _last, int(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0), ", ".join(made), FinishAhead.at])
 		for k: String in KINDS:
 			var n: int = int(Performance.get_monitor(KINDS[k]))
 			_most[k] = maxi(int(_most.get(k, 0)), n - int(_was.get(k, n)))
@@ -47,10 +52,14 @@ func _ready() -> void:
 	await _part("its shots", func() -> void:
 		for vp: SubViewport in show.call("views"):
 			vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-		for i: int in int(show.call("shots")):
-			show.call("show_shot", i)
-			for k: int in 3:
-				await get_tree().process_frame)
+		# The whole film, at other moments than FinishAhead drew.
+		var s: float = 0.0
+		while s < float(show.call("length")):
+			FinishAhead.at = "second %.1f" % s
+			show.call("seek", s)
+			await get_tree().process_frame
+			await get_tree().process_frame
+			s += 0.17)
 	show.free()
 	get_tree().quit()
 
