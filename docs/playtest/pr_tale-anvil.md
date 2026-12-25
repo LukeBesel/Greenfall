@@ -36,8 +36,8 @@ Run headless on Windows, merged with ten other helpers' branches onto the newest
 
 - Passed: `test_anvil_tale` (8, new), `test_anvil_story` (19), `test_anvil_engine_nine` (15), `test_anvil_home_light` (9), `test_chapters` (25), `test_planet_guidance` (18), `test_story_arc` (53).
 - Failed: `test_planet_files`, 4 failures in one of its 8 tests. It met `robots_character.json` in the planet folders. That file comes from the branch `team/playtest-robot-character`, which was in the same run. It is not in this branch.
-- After that run only comments, one test message and this text changed.
-- Not run yet: `test_planet_files` on this branch alone, and `test_anvil_tale` on the old version, where it has to fail.
+- That run tested commit `3d261e722`. After it, `test_anvil_tale` was changed to listen only for the chapters' own lines, and WREN became "he" in comments and one test message. No text of the game changed.
+- Not run yet: `test_planet_files`, `test_anvil_tale`, `test_anvil_story` and `test_anvil_home_light` on the newest commit of this branch alone, and `test_anvil_tale` on the old version, where it has to fail.
 
 ## UNTESTED
 
