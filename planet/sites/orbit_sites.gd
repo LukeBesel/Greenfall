@@ -1136,8 +1136,7 @@ func unstrand() -> bool:
 	if n <= 0:
 		return false
 	if sled != null and HoverSled.owned_tier() > 0:
-		# Under his feet. He is on foot here: less the height he rides at, it stood half a metre in the ground.
-		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * patch.sphere_motor.ride_height)
+		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
 		print("[unstrand] Lumi on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
 	else:
 		var p: SitePrefab = sm.prefab(0)
