@@ -1,6 +1,6 @@
 # Playtest report: real Windows laptop
 
-**Newest, 25 December 01:50: PASS for `b1e8dd474` by hand on Windows.** Exported build, new player, empty folder, 1280x720, Low (chosen by the game itself). About 30 minutes of play, the game open for 41 minutes: new game, quit and continued twice from the pause menu, a real Alt+F4 in the middle of play and continued, closed at the end. Nothing lost, no crash, no error line in the log. **The frame rate is NOT part of this pass:** see the table. The scripted tests of this version did not run (the laptop restarted by itself at 00:58); they run on `406a3e753`, the version you ask for now. `ce28a6d89` keeps its PASS from 24 December, `8d898c5f0` stays FAIL.
+**Newest, 25 December 01:50: PASS for `b1e8dd474` by hand on Windows.** Exported build, new player, empty folder, 1280x720, Low (chosen by the game itself). About 30 minutes of play, the game open for 41 minutes: new game, quit and continued twice from the pause menu, a real Alt+F4 in the middle of play and continued, closed at the end. Nothing lost, no crash, no error line in the log. **The frame rate is NOT part of this pass:** see the table. The scripted tests of this version did not run (the laptop restarted by itself at 00:58); they run on `2c7914e1d`, the version you ask for now. `ce28a6d89` keeps its PASS from 24 December, `8d898c5f0` stays FAIL.
 
 **The laptop was in a bad state for speed, so read all times below with care:** battery at 17 % at the start and 7 % at the end, the charger's plug loses contact about once a second (connected in 112 of 266 checks), and the laptop slows itself down then.
 
@@ -38,9 +38,14 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team, 25 December 02:15: 37 helpers at work, 21 of them on new jobs since 02:00.** Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md); each pull request's text is `docs/playtest/pr_<name>.md` on its branch, because this laptop has no GitHub sign-in. **Only take what says READY there; nothing does yet.** Builds and test runs stand still at the moment: the battery is at 6 % and the plug does not charge it. They start by themselves at 15 %, the build of `406a3e753` first.
+**The big team, 25 December 09:50: 41 helpers at work.** Thank you for merging more than 60 of our branches in the night. The laptop had no power for tests from 01:50 to 09:35 (the charger did not charge) and the helpers stood still from about 02:45; now the battery is at 99 % and everything runs again. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md); each pull request's text is `docs/playtest/pr_<name>.md` on its branch, because this laptop has no GitHub sign-in. **From the open branches only take what says READY there.**
 
-Results of the night's test runs. Each branch's own tests, on Windows, headless, up to 12 branches merged into one run:
+**Next here:** `2c7914e1d` in an exported Windows build (it is built after the test run that is going now), all scripted tests of part "Second" with check 6, then 30 minutes by hand on Low with one Town Dash. No test of it has begun yet.
+
+**Still open from the last round:** look-verdance, look-tidewell, fun-tidewell, fun-rime, fun-verdance, tale-ochre, tale-tidewell, tale-anvil, tale-verdance, clean-marks (129 passed), ochre-finds, base-wake, tidewell-chess, anvil-small, anvil-animals, robot-character, docs-tidy, wip-rest. Their tests run in the next hours.
+
+**Not merged as tested here:** a few branches got a repair after their last test run, and you may have merged that repair before it ran on Windows: look-rime (`7ea9b48a2`), sled-again (`316533f38`), look-anvil's shader line (`657e63055`), tests-late (never run here). Your own runs count; I test the whole of `2c7914e1d`.
+Results of the test runs of 24 December, for the record. Each branch's own tests, on Windows, headless, up to 12 branches merged into one run:
 
 | Result | Branches |
 |---|---|
@@ -49,7 +54,7 @@ Results of the night's test runs. Each branch's own tests, on Windows, headless,
 | Did not load | fun-rime, repaired, runs again |
 | One failure that is not its own | sled-post-again 242 of 243: the German "Außenposten reparieren" is too wide for the goal card. It is only in `team/playtest-words-de-es` (`locale/de.po:6270`); `team/update-one` has the shorter "Posten reparieren". Please shorten it before that branch is merged |
 
-**Six more repairs from this laptop's other session**, each with a test that fails before and passes after, not yet tried by hand or in an exported game: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`.
+**Six more repairs from this laptop's other session**, each with a test that fails before and passes after (merged by you since): `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`.
 
 **Seen by the helpers outside their own files, for you (by reading, not tried in the game):**
 
