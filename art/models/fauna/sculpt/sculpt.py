@@ -332,6 +332,30 @@ def blade(root, tip, width, up=(0, 1, 0), part=BODY, bid=0, segs=4, bend=0.0, ta
 	return {"v": v, "n": n, "f": f, "u": np.array(us), "part": part}
 
 
+def spike(root, tip, r, out, part=BODY, bid=0):
+	"""A quill or a blade of grass: a three-sided cone. out: which way the hide faces there."""
+	root, tip = v3(*root), v3(*tip)
+	ax = norm(tip - root)
+	a = norm(np.cross(ax, (0.31, 0.9, 0.27)))
+	b = np.cross(ax, a)
+	vs, ns, us = [], [], []
+	for i in range(3):
+		g = 2 * np.pi * i / 3
+		d = a * np.cos(g) + b * np.sin(g)
+		vs.append(root + d * r)
+		ns.append(norm(d * 0.6 + norm(v3(*out))))
+		us.append((0.0, i - 1.0, bid))
+	vs.append(tip)
+	ns.append(norm(norm(v3(*out)) + ax * 0.3))
+	us.append((1.0, 0.0, bid))
+	f = np.array([[0, 1, 3], [1, 2, 3], [2, 0, 3]])
+	v = np.array(vs)
+	mid = v[:3].mean(0)
+	flip = np.sum(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]) * (v[f].mean(1) - (mid + tip) / 2), -1) < 0
+	f[flip] = f[flip][:, ::-1]
+	return {"v": v, "n": np.array(ns), "f": f, "u": np.array(us), "part": part}
+
+
 def scallop(u, v, seed=0):
 	"""Feathers like roof tiles, one a unit along u (the way they lie) and v. Gives how far a spot is from
 	its feather's tip edge (0 at the edge, 1 a feather up), across it (-1..1), and the feather's number."""
@@ -462,9 +486,9 @@ def build(spec):
 	focus = spec.get("focus", lambda p: np.ones(len(p)))(V)
 	size = spec["tex"]
 	atlas = xatlas.Atlas()
-	fk = np.where(kind[F[:, 0]] == 1, 2.2, np.clip(focus[F].mean(1), 0.25, 3.0))
+	fk = np.where(kind[F[:, 0]] == 1, 2.2, np.where((kind[F[:, 0]] == 2) & ("blade_focus" in spec), spec.get("blade_focus", 1.0), np.clip(focus[F].mean(1), 0.25, 3.0)))
 	# xatlas packs by size: the mesh it sees has its dear faces blown up, each class on its own.
-	classes = np.round(fk * 2) / 2
+	classes = np.maximum(np.round(fk * 2) / 2, 0.5)
 	uv = np.zeros((len(F), 3, 2))
 	order = []
 	for c in np.unique(classes):
@@ -502,9 +526,13 @@ def build(spec):
 	V, N, P, G, K, kind, U, uv, F = (np.concatenate(x) for x in (nv, nn, np_, ng, nk, nkind, nu, nuv, nf))
 	col, nrm, fill = _paint(spec, field, hv, hf, V, N, U, kind, uv, F, size)
 	tint = np.ones(len(V))
-	gloss = np.where(kind == 1, 1.0, 0.0)
+	gloss = np.where(kind == 1, 1.0, np.where(kind == 2, 0.0, spec.get("gloss", 0.0)))   # wet skin shines
 	occ = np.where(kind == 1, 1.0, 1.0)
 	C = np.stack([tint, gloss, occ, np.ones(len(V))], -1)
+	z = spec.get("zoom", 1.0)     # the same animal, bigger
+	if z != 1.0:
+		V = V * z
+		spec["joints"] = {q: (tuple(t * z for t in j[0]), j[1], None if j[2] is None else tuple(t * z for t in j[2])) for q, j in spec["joints"].items()}
 	if "rig" in spec:
 		_save_rig(spec, field, V, N, uv, F, P, kind, C, col, nrm)
 	else:
@@ -539,6 +567,9 @@ def _weights(field, p, spec):
 		else:
 			knee = np.where(on, 0.0, knee)
 	give = 1.0 - best
+	if "whole" in spec:   # all that hangs on no joint moves as one part (a fish's body, FLEX or HEAVE)
+		part[best <= 0.0] = spec["whole"][0]
+		give[best <= 0.0] = 0.0
 	knee = np.where(best > 0.0, knee, 0.0)
 	return part, give, knee
 
@@ -704,7 +735,7 @@ def _save(spec, V, N, uv, F, P, G, K, C, col, nrm):
 	acc.append({"bufferView": len(views) - 1, "componentType": 5125, "count": len(i), "type": "SCALAR"})
 	blob += i.tobytes()
 	nodes = [{"name": "skin", "mesh": 0}]
-	for q, j in spec["joints"].items():
+	for q, j in {**spec["joints"], **({spec["whole"][0]: (spec["whole"][1], 0, None)} if "whole" in spec else {})}.items():
 		nodes.append({"name": "P%d" % q, "translation": [float(t) for t in j[0]]})
 		if j[2] is not None:
 			nodes.append({"name": "K%d" % q, "translation": [float(t) for t in j[2]]})
