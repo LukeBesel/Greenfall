@@ -80,6 +80,13 @@ vec3 relief(vec3 n, vec3 at, vec2 uv, vec3 m) {
 	return normalize((t * m.x + b * m.y) * hand * inversesqrt(s) + n * m.z);
 }
 
+// [skins] The game's sun burns a white coat out and drives a brown one to orange: whites come down to
+// where their strokes still show, colours a step towards their own grey.
+vec3 sunlit(vec3 a, float gloss) {
+	float l = dot(a, vec3(0.2126, 0.7152, 0.0722));
+	return mix(vec3(l), a, mix(0.72, 1.0, gloss)) * mix(1.0, 0.62, smoothstep(0.0, 0.5, l) * (1.0 - gloss));
+}
+
 void fragment() {
 	if (skinned) {
 		vec3 m = texture(skin_nrm, UV).xyz * 2.0 - 1.0;
@@ -101,6 +108,7 @@ void fragment() {
 			a = mix(lid, vec3(0.02, 0.015, 0.012), 1.0 - smoothstep(0.03, 0.08, abs(vc.r - 0.42)));
 			wet = 0.0;
 		}
+		a = sunlit(a, wet);
 		a = mix(a, pow(look_tint, vec3(2.2)) * clamp(dot(a, vec3(0.2126, 0.7152, 0.0722)) * 3.0 + 0.12, 0.0, 1.25), look_amt);
 		ALBEDO = a;
 		ROUGHNESS = mix(0.82, 0.08, wet);
