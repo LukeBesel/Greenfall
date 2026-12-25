@@ -1305,6 +1305,7 @@ func _step_up(a: Animal, cam_at: Vector3) -> void:
 		a.step_to = 0.0
 		if not hit.is_empty() and (hit["normal"] as Vector3).dot((_w(a.pos + Vector3.UP) - _w(a.pos)).normalized()) > 0.8:
 			a.step_to = clampf(_l(hit["position"]).y - a.pos.y, 0.0, STEP_MAX)
+		a.step_to = maxf(a.step_to, OutpostPad.stand_height(get_tree(), _w(a.pos)))
 		if new:
 			a.step = a.step_to
 	if a.step != a.step_to:

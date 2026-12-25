@@ -302,6 +302,52 @@ def ball(c, r, turn=(0, 0, 0), segs=14, rings=9):
 	return {"v": v, "n": n, "f": f, "u": u}
 
 
+def blade(root, tip, width, up=(0, 1, 0), part=BODY, bid=0, segs=4, bend=0.0, tail=0.25, thick=0.0006, neck=0.45, sweep=0.0):
+	"""One feather (or fin), two-sided: from root to tip, `width` across. bend: how far its middle bows up,
+	sweep: sideways (m); tail: how much of its length the tip takes to round off; neck: how narrow its root is.
+	bid tells the painter which one it is (its U is along 0..1, across -1..1, bid, + 0.5 underneath)."""
+	root, tip, up = v3(*root), v3(*tip), v3(*up)
+	ax = norm(tip - root)
+	side = norm(np.cross(ax, up))
+	u = np.cross(side, ax)
+	ts = 1.0 - (1.0 - np.linspace(0, 1, segs + 1)) ** 1.35
+	vs, ns, us, fs = [], [], [], []
+	for below in (0, 1):
+		sg = -1.0 if below else 1.0
+		b0 = len(vs)
+		for t in ts:
+			w = width * 0.5 * mix(neck, 1.0, sstep(0, 0.45, t)) * np.sqrt(max(1.0 - (max(t - (1 - tail), 0) / tail) ** 2, 0.02))
+			c = root + (tip - root) * t + u * bend * np.sin(np.pi * t) + side * sweep * np.sin(np.pi * 0.5 * t) ** 2
+			for a in (-1.0, 0.0, 1.0):
+				vs.append(c + side * a * w + u * (sg * thick * (1 - abs(a)) + (1 - abs(a)) * width * 0.05))
+				ns.append(norm(u * sg + side * a * 0.25 * sg))
+				us.append((t, a, bid + 0.5 * below))
+		for i in range(segs):
+			for j in range(2):
+				a, b, c2, d = b0 + i * 3 + j, b0 + i * 3 + j + 1, b0 + (i + 1) * 3 + j, b0 + (i + 1) * 3 + j + 1
+				fs += [[a, b, c2], [b, d, c2]]
+	v, n, f = np.array(vs), np.array(ns), np.array(fs)
+	flip = np.sum(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]) * n[f].mean(1), -1) < 0
+	f[flip] = f[flip][:, ::-1]
+	return {"v": v, "n": n, "f": f, "u": np.array(us), "part": part}
+
+
+def scallop(u, v, seed=0):
+	"""Feathers like roof tiles, one a unit along u (the way they lie) and v. Gives how far a spot is from
+	its feather's tip edge (0 at the edge, 1 a feather up), across it (-1..1), and the feather's number."""
+	r = np.floor(u)
+
+	def edge(row):
+		c = v + 0.5 * np.mod(row, 2)
+		q = (c - np.floor(c)) * 2 - 1
+		return row + 1 - 0.62 * q * q, q, np.floor(c)
+	e0, q0, j0 = edge(r)
+	e1, q1, j1 = edge(r + 1)
+	on = u < e0
+	row, q, j = np.where(on, r, r + 1), np.where(on, q0, q1), np.where(on, j0, j1)
+	return np.where(on, e0, e1) - u, q, _hash(np.stack([row, j, row * 0 + seed], -1), seed)
+
+
 # ------------------------------------------------------------------------------------- detail
 def flow_hair(field, p, n, flow, length, cell, seed=3, steps=14):
 	"""Hair: fine noise drawn out along the way the coat lies. 0..1, about 0.5 on average."""
@@ -398,8 +444,20 @@ def build(spec):
 		kind.append(np.ones(len(b["v"]), int))
 		U.append(b["u"])
 		base += len(b["v"])
+	for e in spec.get("blades", []):
+		V.append(e["v"])
+		N.append(e["n"])
+		F.append(e["f"] + base)
+		P.append(np.full(len(e["v"]), e["part"]))
+		G.append(np.zeros(len(e["v"])))
+		K.append(np.zeros(len(e["v"])))
+		kind.append(np.full(len(e["v"]), 2))
+		U.append(e["u"])
+		base += len(e["v"])
 	V, N, F = np.vstack(V), np.vstack(N), np.vstack(F)
 	P, G, K, kind, U = np.concatenate(P), np.concatenate(G), np.concatenate(K), np.concatenate(kind), np.vstack(U)
+	if "weigh" in spec:
+		P, G, K = spec["weigh"](V, P, G, K)
 	# Faces and eyes get more of the texture than their size gives them.
 	focus = spec.get("focus", lambda p: np.ones(len(p)))(V)
 	size = spec["tex"]
@@ -491,10 +549,11 @@ def _paint(spec, field, hv, hf, V, N, U, kind, uv, F, size):
 	p = lerp(V)
 	gn = norm(lerp(N))
 	isk = kind[a] == 1
+	isb = kind[a] == 2
 	rgb = np.zeros((len(p), 3))
 	tint = np.zeros(len(p))
 	tn = gn.copy()
-	s = ~isk
+	s = ~isk & ~isb
 	q = field.settle(p[s], 3)
 	n = field.grad(q)
 	occ = occlusion(field, q, n, spec.get("reach", 0.05))
@@ -502,6 +561,17 @@ def _paint(spec, field, hv, hf, V, N, U, kind, uv, F, size):
 	c3, t1, h = spec["skin"](ctx)
 	rgb[s] = np.clip(c3 * (0.45 + 0.55 * occ)[:, None], 0, 1)
 	tint[s] = t1
+	if isb.any():
+		w = lerp(U)[isb]
+		cb, hb = spec["blade"]({"t": w[:, 0], "a": w[:, 1], "id": np.floor(w[:, 2] + 0.01).astype(int), "below": np.mod(w[:, 2] + 0.01, 1) > 0.4, "p": p[isb]})
+		rgb[isb], tint[isb] = np.clip(cb, 0, 1), spec.get("blade_tint", 0.0)
+		q = np.vstack([q, p[isb]])
+		n = np.vstack([n, gn[isb]])
+		h = np.concatenate([h, hb])
+		order = np.concatenate([np.flatnonzero(s), np.flatnonzero(isb)])
+	else:
+		order = np.flatnonzero(s)
+	s = order
 	# The height's slope, from the neighbours in the texture.
 	H = np.full((size, size), np.nan)
 	H[yy[s], xx[s]] = h
