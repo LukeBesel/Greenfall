@@ -119,7 +119,8 @@ def bird(b):
 			right = V[:, 0] > 0
 			P = np.where(on, np.where(hand, np.where(right, S.TIP_R, S.TIP_L), np.where(right, S.WING_R, S.WING_L)), P)
 			s0, w0 = w["shoulder"][0], w["wrist"][0]
-			g = np.where(hand, 1 - sstep(w0, w0 + (w["hand"][0] - w0) * 0.7, ax), 1 - sstep(s0 * 0.5, s0 * 0.5 + (w0 - s0) * 0.5, ax))
+			# The bend lies close round its joint: spread along the wing it would add to the slope and break the wing.
+			g = np.where(hand, 1 - sstep(w0, w0 + (w["hand"][0] - w0) * 0.35, ax), 1 - sstep(s0 * 0.55, s0 * 1.45, ax))
 			return P, np.where(on, g, G), K
 		spec["weigh"] = weigh
 	return spec
@@ -216,6 +217,8 @@ def _skin(b, c):
 	arm = dist("arm")
 	if "wing" in b:
 		am = sstep(0.004, 0.001, arm) * sstep(b["wing"]["shoulder"][0] * 0.6, b["wing"]["shoulder"][0] * 1.0, ax)
+		s0 = b["wing"]["shoulder"][0]
+		am = np.maximum(am, sstep(s0 * 1.5, s0 * 2.0, ax) * sstep(hr[0] * 0.6, hr[0] * 1.2, parts[S.HEAD]))    # the wrist swells out over its two tubes
 		ac, ah = _arm(b, M, cell)
 		col, h = mix(col, ac, am), h * (1 - am) + ah * am
 	th = dist("thigh")

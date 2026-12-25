@@ -72,11 +72,12 @@ void vertex() {
 		p = rot_y(p, a); n = rot_y(n, a);
 	} else if (part == 7 || part == 8 || part == 10 || part == 11) {
 		float side = (part == 7 || part == 10) ? -1.0 : 1.0;
-		// Main stroke (a touch more up than down) plus a slight dihedral when gliding.
-		float a = ((sin(phase) * 0.85 + 0.1) * gait + tail * 0.12) * side * (part >= 10 ? 1.0 : give);
+		// Main stroke (a touch more up than down) plus a slight dihedral when gliding. A sculpted wing
+		// moves less at the arm and more at the hand: a stiff arm showed its whole flat side.
+		float a = ((sin(phase) * (skinned ? 0.56 : 0.85) + 0.1) * gait + tail * 0.12) * side * (part >= 10 ? 1.0 : give);
 		if (part >= 10) {
 			float fold = max(cos(phase), 0.0) * gait * give;
-			float lag = sin(phase - 0.9) * gait * 0.45 * give - fold * 0.3;
+			float lag = sin(phase - 0.9) * gait * (skinned ? 0.62 : 0.45) * give - fold * 0.3;
 			p = rot_y(p, -side * fold * 0.6); n = rot_y(n, -side * fold * 0.6);
 			p = rot_z(p, side * lag); n = rot_z(n, side * lag);
 			p += piv - CUSTOM1.xyz;

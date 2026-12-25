@@ -159,7 +159,10 @@ static func skinned(id: String) -> Mesh:
 		var p: Vector3 = at.get("P%d" % part, Vector3.ZERO)
 		var k: Vector3 = at.get("K%d" % part, Vector3.ZERO)
 		c0.append_array([p.x, p.y, p.z, float(part)])
-		c1.append_array([k.x, k.y, k.z, v.y])
+		# The import packs these numbers: a 0 may come back a hair below 0, which the shader would read as a
+		# part that turns the wrong way round.
+		var knee: float = floorf((v.y + 0.02) * 0.5)
+		c1.append_array([k.x, k.y, k.z, knee * 2.0 + clampf(v.y - knee * 2.0, 0.0, 1.0)])
 	var arrays: Array = []
 	arrays.resize(Mesh.ARRAY_MAX)
 	for i: int in [Mesh.ARRAY_VERTEX, Mesh.ARRAY_NORMAL, Mesh.ARRAY_COLOR, Mesh.ARRAY_TEX_UV, Mesh.ARRAY_INDEX]:
