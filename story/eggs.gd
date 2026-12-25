@@ -1258,11 +1258,21 @@ func _peek_stars(e: Dictionary) -> void:
 	peek.start()
 
 
+## E pressed again while it still moves: the first movement ends at once. The second one took the place or the
+## light it found half-way for the one to go back to: the snail rose a little with every press.
+static func _anew(n: Node3D) -> Tween:
+	if n.has_meta(&"egg_move"):
+		(n.get_meta(&"egg_move") as Tween).custom_step(10.0)
+	var tw: Tween = n.create_tween()
+	n.set_meta(&"egg_move", tw)
+	return tw
+
+
 func _hop(n: Node3D) -> void:
 	if n == null:
 		return
+	var tw: Tween = _anew(n)
 	var y0: float = n.position.y
-	var tw := n.create_tween()
 	tw.tween_property(n, "position:y", y0 + 0.18, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(n, "position:y", y0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
@@ -1288,12 +1298,12 @@ func _flash(n: Node3D, col: Color, energy: float) -> void:
 	var mi: MeshInstance3D = n as MeshInstance3D
 	if mi == null or not (mi.material_override is StandardMaterial3D):
 		return
+	var tw: Tween = _anew(mi)
 	var m: StandardMaterial3D = (mi.material_override as StandardMaterial3D).duplicate()
 	mi.material_override = m
 	var e0: float = m.emission_energy_multiplier
 	var c0: Color = m.emission
 	m.emission = col
-	var tw := mi.create_tween()
 	tw.tween_property(m, "emission_energy_multiplier", energy, 0.1)
 	tw.tween_interval(1.4)
 	tw.tween_property(m, "emission_energy_multiplier", e0, 0.6)
