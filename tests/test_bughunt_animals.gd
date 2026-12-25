@@ -47,6 +47,8 @@ func _fauna() -> Fauna:
 	fa._space_t = 1.0e9
 	fa._space_done = true
 	fa._lumi_pos = Vector3(500, 0, 500)
+	fa._crickets = AudioStreamPlayer.new()  # setup() makes it; _process looks at it
+	fa.add_child(fa._crickets)
 	return fa
 
 
