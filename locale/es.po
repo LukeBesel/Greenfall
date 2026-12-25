@@ -5747,11 +5747,11 @@ msgstr "El pato te chiva un secreto: «%s» desbloquea el diseño %s."
 msgid "The duck has taught you everything it knows."
 msgstr "El pato te ha enseñado todo lo que sabe."
 
-#: story/eggs.gd:1365
+#: story/eggs.gd:1371
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Curiosidad encontrada: %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1377
+#: story/eggs.gd:1383
 msgid "Every curiosity on the list is found."
 msgstr "Has encontrado todas las curiosidades de la lista."
 

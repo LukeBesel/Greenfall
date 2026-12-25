@@ -5738,11 +5738,11 @@ msgstr "鸭子吱吱地说出一个秘密：“%s”可以解锁 %s 外观。"
 msgid "The duck has taught you everything it knows."
 msgstr "鸭子知道的，都教给你了。"
 
-#: story/eggs.gd:1365
+#: story/eggs.gd:1371
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "发现奇物：%s（%d / %d）   %s"
 
-#: story/eggs.gd:1377
+#: story/eggs.gd:1383
 msgid "Every curiosity on the list is found."
 msgstr "清单上的奇物都找到了。"
 

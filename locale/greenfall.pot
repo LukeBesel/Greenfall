@@ -5515,11 +5515,11 @@ msgstr ""
 msgid "The duck has taught you everything it knows."
 msgstr ""
 
-#: story/eggs.gd:1365
+#: story/eggs.gd:1371
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr ""
 
-#: story/eggs.gd:1377
+#: story/eggs.gd:1383
 msgid "Every curiosity on the list is found."
 msgstr ""
 

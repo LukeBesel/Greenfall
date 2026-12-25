@@ -5738,11 +5738,11 @@ msgstr "アヒルがキュッと秘密をささやく：「%s」で%sデザイ�
 msgid "The duck has taught you everything it knows."
 msgstr "アヒルは知っていることをぜんぶ教えてくれた。"
 
-#: story/eggs.gd:1365
+#: story/eggs.gd:1371
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "珍品発見：%s（%d / %d）   %s"
 
-#: story/eggs.gd:1377
+#: story/eggs.gd:1383
 msgid "Every curiosity on the list is found."
 msgstr "リストの珍品をぜんぶ見つけた。"
 
