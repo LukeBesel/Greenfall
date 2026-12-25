@@ -520,7 +520,7 @@ msgstr "跳过"
 
 #: automation/rocket_tiers.gd:60 ui/robot_card.gd:260
 msgid "Top tier"
-msgstr "最高阶"
+msgstr "最高等阶"
 
 #: automation/rocket_tiers.gd:62 systems/homeward.gd:370 ui/locker_panel.gd:311
 #: data/objectives.json:objectives[shuttle].text
@@ -5380,7 +5380,7 @@ msgstr "已清理六角格"
 
 #: steam/demo_end_screen.gd:61
 msgid "Bales made"
-msgstr "已制作捆包"
+msgstr "已压出捆包"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
 #: ui/bench_bots.gd:501 ui/codex_screen.gd:1178 ui/ending_stats.gd:46
@@ -6889,7 +6889,7 @@ msgstr "奇物胶囊"
 
 #: systems/contracts.gd:165
 msgid "For Perfect bales, switch off Auto Bale under Upgrades → Lumi."
-msgstr "想压出完美捆包，可在升级 → Lumi 中关闭自动捆包。"
+msgstr "想压出完美捆包，可在“升级 → Lumi”中关闭自动捆包。"
 
 #: systems/contracts.gd:166
 msgid "For a Perfect bale, press {cube} when the check appears."
@@ -7032,7 +7032,7 @@ msgstr "默认"
 
 #: systems/designs.gd:163
 msgid "Best robot tier %s"
-msgstr "机器人最高阶 %s"
+msgstr "机器人最高等阶 %s"
 
 #: systems/designs.gd:214
 msgid "Saves a warm seat for you on every toolbox."
@@ -8170,7 +8170,7 @@ msgstr "WREN 通过信号塔联系你。每升一级，她的声音就更清楚�
 
 #: systems/camp/hub_builds.gd:222
 msgid "Tier %d of %d"
-msgstr "第 %d / %d 阶"
+msgstr "等阶 %d / %d"
 
 #: systems/camp/hub_builds.gd:231
 msgid "%d of %d built"
@@ -8365,7 +8365,7 @@ msgstr "你的制造机已就绪。去机器人舱启动它吧。"
 
 #: systems/glim/glim_guide.gd:205
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
-msgstr "按 %s，选择扫描，我就照亮剩下的垃圾。我的升级也在那里。"
+msgstr "按 %s，选择“扫描”，我就照亮剩下的垃圾。我的升级也在那里。"
 
 #: systems/glim/glim_guide.gd:211
 msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
@@ -8373,7 +8373,7 @@ msgstr "按 %s，选择“机器人”。选一个脏的六角格，让 Scoopie 
 
 #: systems/glim/glim_guide.gd:230
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
-msgstr "按 %s，选择扫描。收集菱形标记的废金属，攒零件。"
+msgstr "按 %s，选择“扫描”。收集菱形标记的废金属，攒零件。"
 
 #: systems/glim/glim_guide.gd:243
 msgid "Save Parts for the Workshop. Your bales will be worth more."
@@ -10001,7 +10001,7 @@ msgstr "委托会自动开始。完成后，在这里领取奖励。"
 
 #: ui/contracts_panel.gd:90
 msgid "With an empty chest, press {open_juno} and choose Scan. Face a metal diamond up close and press {cube}."
-msgstr "清空胸舱后按 {open_juno}，选择扫描。走近带菱形标记的废金属，对准后按 {cube}。"
+msgstr "清空胸舱后按 {open_juno}，选择“扫描”。走近带菱形标记的废金属，对准后按 {cube}。"
 
 #: ui/contracts_panel.gd:99
 msgid "%d done"
@@ -16951,7 +16951,7 @@ msgstr "研究速度 +8%"
 
 #: data/designs.json:designs[nova].unlock.text
 msgid "Finish 10 research projects"
-msgstr "完成 10 个研究项目"
+msgstr "完成 10 项研究"
 
 #: data/designs.json:designs[nova].unlock.any[0].unit
 msgid "projects"
@@ -23542,7 +23542,7 @@ msgstr "把矿车推出来"
 
 #: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].lines
 msgid "It moves. I had that shaft down as closed. It never said so."
-msgstr "它动了。我一直以为那个竖井关闭了。它也从来没说过。"
+msgstr "它动了。我一直以为那口竖井关闭了。它也从来没说过。"
 
 #: data/planets.json:rime.hubs[north_shaft].chain[bells].rounds[0].lines
 msgid "Clear ice from the very bottom. Older than the mine, and in a better mood."
@@ -23852,7 +23852,7 @@ msgid ""
 msgstr ""
 "湖面气温：零下 9 度。\n"
 "\n"
-"他们开始挖第二个竖井了。每个月，这张纸上的线都从更低一点的地方开始。\n"
+"他们开始挖第二口竖井了。每个月，这张纸上的线都从更低一点的地方开始。\n"
 "\n"
 "我们把数据寄给了总部。总部感谢我们提供数据。"
 
@@ -33015,7 +33015,7 @@ msgstr "公路雪地车准备好了。它比我更认得路。"
 
 #: data/planets/rime/base_lines.json:12.bin
 msgid "Another shaft. They really liked holes. Trash bin first."
-msgstr "又是一个竖井。他们可真喜欢挖洞。先建垃圾桶。"
+msgstr "又是一口竖井。他们可真喜欢挖洞。先建垃圾桶。"
 
 #: data/planets/rime/base_lines.json:12.clear
 msgid "Clear the hexes round the North Headframe. The wall has chalk on it."

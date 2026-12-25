@@ -10,7 +10,7 @@ Every line had a Chinese text, but many things had two or three names, a few tex
 
 ## What changed
 
-Only `locale/zh_CN.po`, and only translated lines: no English text, no order, no placeholder. 287 lines are new.
+Only `locale/zh_CN.po`, and only translated lines: no English text, no order, no placeholder. 299 lines are new.
 
 One name for each thing now:
 
@@ -58,7 +58,7 @@ Names of planets, robot models and towns stay in Latin letters, as before. WREN 
 
 ## How far
 
-Read once from beginning to end: all 8916 texts, in the order of the source files. The menus, HUD, goals, tutorial and WREN's lines were read a second time. The lines at the end of the file that the game no longer uses (`#~`) were left alone.
+Read twice from beginning to end: all 8916 texts, in the order of the source files. The lines at the end of the file that the game no longer uses (`#~`) were left alone.
 
 ## Tested
 
