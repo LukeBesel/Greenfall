@@ -27,7 +27,7 @@ without upgrades (25 Dec 2026):
 | Sandstorm Run (chased) | 40.1 s | 43 s |
 | Stone Arch Run (boat) | 59.8 s | 65 s |
 | Lost Buoys (boat) | 68.2 s | 80 s |
-| Grand Regatta (boat, stronger boost) | 111 to 123 s, 103.0 s with 1 Boost Cell, 99.9 s with 6 | 110 s |
+| Grand Regatta (boat, stronger boost) | 111 to 135 s, 102.0 s with 1 Boost Cell, 98.2 s with 6 | 110 s |
 | Ice Ring (sled) | 67.3 s, 63.0 s with sled 2 | 68 s |
 | Frost Flags | 82.3 s | 90 s |
 | Night Express (sled, chased) | 51.5 s | 53 s |
@@ -49,7 +49,7 @@ Lucas, 25 Dec 2026: the next checkpoint was hard to see; "beacons in sky or arro
 - A green light column stands over the next gate with an arrow under it. It shows through houses, arches, fog and
   sand, never gets thinner than 3% of its distance, and fades when Lumi is within 30 m.
 - Green arrows lie on the ground (or the water) along the course from Lumi to the gate, paler past it, so the
-  next bend shows too. A slow brighter wave runs forward; reduced motion stops it.
+  next bend shows too. They lie flat like road paint: over kerbs and litter, under everything taller than 35 cm, and none on a boost mat. They keep one brightness and come and go softly, so nothing blinks at a gate.
 - In a flag hunt every flag left has a slim column; the full one and the arrows go to the nearest, and stay with it
   until another flag is clearly nearer. More than 16 m off the course the arrows rest.
 - When the gate is out of the picture, the arrow at the screen's edge points to it.
@@ -64,6 +64,7 @@ Green belongs to the way alone: boost mats stay cyan. All sizes: `guide` in data
   never saved. Sandstorm Run brings `race_storm`, which has weight 0 and so never comes by itself.
 - The finish cloth hangs above the camera (7.6 m on land, 10.2 m at sea). The test driver prints the highest view
   ("view up to"); it was 5.4 m on land.
+- The mint light that runs round a hex when it comes clean (art/hex_finish.gd) rests: its lines lay over the green arrows.
 - Base cards wait until the finishing time is gone (`Races.on_screen`).
 - The start line turns to face Lumi's arrival halfway through (`Races.finish_xf`): Stone Arch Run comes home at
   about 100 degrees to the way it sets off.
