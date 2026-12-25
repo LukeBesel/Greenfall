@@ -539,6 +539,8 @@ func _use_post(i: int) -> void:
 	if stage() == CHART_STEP:
 		_open_chart(count(), false, true)
 		return
+	if is_instance_valid(scope) and scope.get("is_open"):
+		return  # a second press in the same moment put a second spyglass under the first
 	var post: Dictionary = cfg["posts"][i]
 	var eye: Vector3 = post_xf(i) * Props.EYE
 	var up: Vector3 = eye.normalized()
