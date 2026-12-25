@@ -23,6 +23,14 @@ class Screens extends SliceOrbit:
 		return open
 
 
+## Only whether his pages are up.
+class Juno extends JunoHub:
+	func _ready() -> void:
+		pass
+	func _input(_event: InputEvent) -> void:
+		pass
+
+
 ## At the truck stop, with the last scene only counted.
 class AtStop extends OchreLastHaul:
 	var films: int = 0
@@ -221,6 +229,30 @@ func test_the_last_scene_waits_while_a_screen_is_open() -> void:
 	for i: int in 40:
 		at_stop._process(0.1)
 	assert_eq(at_stop.films, 1, "once, when it is closed")
+
+
+## Juno's robots page does not stop the game, so any_screen_open() leaves it out: the scene began under his tabs.
+func test_the_last_scene_waits_while_the_robots_page_is_open() -> void:
+	world.orbit = autofree(Screens.new())
+	var juno := Juno.new()
+	juno.name = "JunoHub"
+	world.add_child(juno)
+	var at_stop := AtStop.new()
+	line.add_child(at_stop)
+	at_stop.setup(line)
+	at_stop.set_process(false)
+	at_stop._state["garden"] = "111110"
+	at_stop._tend_garden(world.interactables, true)
+	at_stop._plant(5)
+	juno.is_open = true
+	juno.page = "robots"
+	for i: int in 40:
+		at_stop._process(0.1)
+	assert_eq(at_stop.films, 0, "not under his tabs")
+	juno.is_open = false
+	for i: int in 40:
+		at_stop._process(0.1)
+	assert_eq(at_stop.films, 1, "once, when he is put away")
 
 
 func test_the_middle_of_the_garden_stays_free_for_the_lizard() -> void:

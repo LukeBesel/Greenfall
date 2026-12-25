@@ -576,9 +576,12 @@ func _end_soon() -> void:
 
 
 ## Not under an open screen: behind the pause menu the scene played out unseen, and the film's end then
-## left the HUD hidden for good. Not away from the garden either.
+## left the HUD hidden for good. Nor under Juno's robots page, which any_screen_open() does not count.
+## Not away from the garden either.
 func _may_film() -> bool:
 	var world: Node = line.get_parent()
+	if StoryScene.juno_open(world):
+		return false
 	var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
 	if orbit != null and (orbit.any_screen_open() or (orbit.sites != null and orbit.sites.hop != null and orbit.sites.hop.flying)):
 		return false
