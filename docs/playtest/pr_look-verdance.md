@@ -50,7 +50,14 @@ In the two places that make `lit` from `h21(id + 11.0 + ...)`, keep that number 
 
 ## How it was tested
 
-Not run yet: the tests wait in the queue.
+First run, together with eleven other branches: `test_city_repairs` (13), `test_town_lawns` (8), `test_town_life` (29), `test_fun_street` (11) and `test_shader_preheat` (12) passed. `test_home_touches` (6 tests) had 21 failed checks in two of its tests. Both causes were in the test, and the game code is unchanged since:
+
+- 20 checks said a flower box hangs 9 cm off the bare wall. The test looked only at corner points of the window model, and the apartments' sill is wider than the box, so none of its corners lie behind it. The sill stands 8 cm out there, and the box hangs 1 cm before it. The test now looks at the faces.
+- 1 check put the trash back without setting the cells' state back, so the block stayed clean.
+
+The whole home town came to 73 curtain pairs, 42 flower boxes and 14 drawings, 12304 triangles in all.
+
+Second run, with the test put right: not run yet.
 
 ## UNTESTED
 

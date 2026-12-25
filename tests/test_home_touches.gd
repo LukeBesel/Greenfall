@@ -106,6 +106,7 @@ func test_a_block_gets_its_things_when_it_is_clean_and_a_loaded_game_has_them_at
 	assert_eq(_places(again), _places(homes), "Continue shows the same things without waiting")
 
 	for i: int in life._cells_of[EAST]:
+		cells.set_state(i, 0)  # a cleaned cell stays clean until its state says trash again
 		cells.set_junk(i, 1.0)
 	_run(life, homes, 1.0)
 	assert_eq(homes.counts(), {"curtains": 0, "boxes": 0, "chalk": 0}, "and they leave with the trash back")
@@ -126,6 +127,8 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 		if node is MultiMeshInstance3D and node.has_meta(LowMerge.META):
 			for xf: Transform3D in node.get_meta(LowMerge.META):
 				(meshes.get_or_add(xf, []) as Array).append((node as MultiMeshInstance3D).multimesh.mesh)
+	var fronts := {}
+	var deepest := 0.0
 	for key: Vector2i in [EAST, WEST]:
 		assert_gt((found.get(key, []) as Array).size(), 12, "most upstairs bays have a window")
 		var once := {}
@@ -140,13 +143,14 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 			for at: Vector3 in Homes.box_places(glass):
 				var front := 0.0
 				for mesh: Mesh in meshes[w["xf"]]:
-					for s: int in mesh.get_surface_count():
-						for p: Vector3 in mesh.surface_get_arrays(s)[Mesh.ARRAY_VERTEX]:
-							if p.y > at.y - Kit.BOX.y and p.y < at.y and absf(p.x - at.x) < Kit.BOX.x * 0.5:
-								front = maxf(front, p.z)
+					if not fronts.has([mesh, at]):
+						fronts[[mesh, at]] = _front(mesh, at)
+					front = maxf(front, fronts[[mesh, at]])
 				assert_between(at.z - front, -0.005, 0.07, "a box rests against the wall or the sill, floor %d bay %d of %s" % [w["floor"], w["bay"], key])
+				deepest = maxf(deepest, front)
 				assert_lt(at.y, glass.position.y, "and does not cover the glass")
 				assert_between(at.x, glass.position.x, glass.end.x)
+	assert_gt(deepest, 0.05, "the apartments' deep sills are measured too")
 	# Signs, fire escapes and the iron balcony keep their place.
 	var low: Array = found[EAST].filter(func(w: Dictionary) -> bool: return w["floor"] == 1 and w["bay"] == 3)
 	assert_eq(low.size(), 1)
@@ -158,6 +162,20 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 	var at_wall: Vector3 = (low[0]["xf"] as Transform3D).origin
 	site.city.escapes.append(Vector2(at_wall.x, at_wall.z))
 	assert_false(Homes.box_fits(site, low[0], none))
+
+
+## How far a facade piece stands out of the wall behind a box that hangs at `at`. Looked at from the
+## street, on its faces: a sill wider than the box has none of its corners there.
+func _front(mesh: Mesh, at: Vector3) -> float:
+	var faces := mesh.generate_triangle_mesh()
+	var out := 0.0
+	for i: int in 9:
+		for k: int in 17:
+			var p := Vector3(at.x + Kit.BOX.x * (i - 4) / 8.4, at.y - Kit.BOX.y * (k + 0.5) / 17.0, 0)
+			var hit := faces.intersect_segment(p + Vector3.BACK, p + Vector3.FORWARD * 0.3)
+			if not hit.is_empty():
+				out = maxf(out, (hit["position"] as Vector3).z)
+	return out
 
 
 ## The town as it is built for the player: its own houses round the yard, its own street furniture.
