@@ -378,6 +378,10 @@ static func secret_source(id: String) -> String:
 			return TranslationServer.translate("The Last Jukebox")
 		"egg_lost_cat":
 			return TranslationServer.translate("Lost: Biscuit")
+		"race_oc_chase":
+			return TranslationServer.translate("Sandstorm Run")
+		"race_tw_grand":
+			return TranslationServer.translate("Grand Regatta")
 	return ""
 
 
@@ -397,6 +401,10 @@ static func secret_hint(id: String) -> String:
 			if posters >= 3:
 				return TranslationServer.translate("Find Biscuit and pet him.")
 			return TranslationServer.translate("Read the lost cat posters in Old Town (%d/3).") % posters
+		"race_oc_chase":
+			return TranslationServer.translate("Win the race Sandstorm Run on Ochre.")
+		"race_tw_grand":
+			return TranslationServer.translate("Win the race Grand Regatta on Tidewell.")
 	return ""
 
 

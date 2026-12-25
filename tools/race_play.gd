@@ -55,11 +55,10 @@ func _go() -> void:
 	else:
 		lumi.place_on_sphere(at.origin + at.basis.y * 0.5, -at.basis.z)
 		(so.cam as SphereCam).reset_frame(-at.basis.z)
-	for m: int in range(0, int(races.way_of(id).length_m()), 4):  # the course is clean
-		var c: int = so.globe.grid.cell_at(races.way_of(id).at(m))
-		if so.globe.cells.state[c] != 5 and def["ride"] != "boat":
-			for n: int in so.globe.grid.cells_around(c, 1):
-				(world.get("field") as SphereField).force_clean(n)
+	if def["ride"] != "boat":
+		_say("trash lies on the course: %d hexes of %d" % [races.trash_left(def), races.course_cells(def).size()], true)
+		for c: int in races.course_cells(def):
+			(world.get("field") as SphereField).force_clean(c)
 	await _seconds(2.5)
 	if def["ride"] != "boat":
 		var board: Vector3 = races.board_xf(def).origin
@@ -87,7 +86,7 @@ func _go() -> void:
 		if _last.is_empty():
 			_say("the race came to its end", false)
 			return _end()
-		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]),
+		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
 			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst])
 		await _seconds(4.0)
 		_say("the course is cleared away", races.run.is_empty())
@@ -142,7 +141,20 @@ func _physics_process(delta: float) -> void:
 	var goal: Vector3 = way.at(minf(m + look, way.length_m())) if m + look < way.length_m() else (way.at(way.length_m()) * way.radius + way.ahead(0.0) * 9.0).normalized()
 	var on: Vector3 = (goal * p.length() - p).slide(lumi.up()).normalized()
 	var next: int = run["next"]
-	if next < (run["gates"] as Array).size():
+	if run["rival"] == null:  # flags: as they come along the way, the last metres straight at them
+		var first: int = 0
+		while (run["flags"] as Dictionary).has(first):
+			first += 1
+		if first < (run["gates"] as Array).size():
+			var flag: Vector3 = Races._v(run["gates"][first]["at"])
+			on = (flag * p.length() - p).slide(lumi.up())
+			var k: float = way.nearest_m(flag)
+			if on.length() > 14.0 and absf(k - m) > 10.0:
+				var round_m: float = way.length_m()
+				var turn: float = signf(wrapf(k - m, -round_m * 0.5, round_m * 0.5))  # the shorter way round
+				on = (way.at(fposmod(m + turn * look, round_m)) * p.length() - p).slide(lumi.up()) * 9.0
+		_steer(on.normalized(), on.length() > 5.0 or run["ride"] == "boat")
+	elif next < (run["gates"] as Array).size():
 		var gate: Dictionary = run["gates"][next]
 		var past: float = (p - Races._v(gate["at"]) * p.length()).dot(Races._v(gate["on"]))
 		if past > 0.0 and absf(m - float(gate["m"])) < 3.0:
@@ -157,18 +169,49 @@ func _physics_process(delta: float) -> void:
 		var d: Vector3 = (mat["at"] - p).slide(lumi.up())
 		if float(mat["rest"]) <= 0.0 and d.length() < 45.0 and d.length() > 1.0 and d.normalized().dot(on) > 0.8:
 			on = d.normalized()
+	if run["rival"] == null:
+		_watch(v, delta, m, off)
+		return
+	if run["ride"] == "sled":  # as fast as the bends ahead allow
+		var a: float = lumi.sphere_motor.decel * 0.75
+		var may: float = 60.0
+		for d: float in range(0, 90, 5):
+			var turn: float = way.ahead(minf(m + d, way.length_m())).angle_to(way.ahead(minf(m + d + 10.0, way.length_m())))
+			may = minf(may, sqrt(a * 10.0 / maxf(turn, 0.01) + 2.0 * a * 0.7 * d))
+		var plain: float = lumi.sphere_motor.speed * lumi.sphere_motor.speed_mult
+		if may < v - 1.0:
+			on *= clampf(may / plain, 0.1, 1.0)
+		_steer(on, may > plain + 2.0 and may > v)
+		_watch(v, delta, m, off)
+		return
 	var bend: float = way.ahead(m).angle_to(way.ahead(minf(m + v * 0.9, way.length_m())))
 	_steer(on, bend < 0.5 and not DevHooks.has("race-dull"))
 	if DevHooks.has("race-log") and Engine.get_physics_frames() % 60 == 0:
 		print("[race] t %.1f m %.0f off %.1f v %.1f gate %d rival %.0f boost %.2f" % [run["t"], m, off, v, run["next"], run["rival"].metres_at(run["t"]), lumi.boost_charge.charge])
+	_watch(v, delta, m, off)
+
+
+func _watch(v: float, delta: float, m: float, off: float) -> void:
+	var run: Dictionary = races.run
+	if run["rival"] == null and DevHooks.has("race-log") and Engine.get_physics_frames() % 240 == 0:
+		print("[race] t %.1f m %.0f off %.1f v %.1f flags %s boost %.2f" % [run["t"], m, off, v, (run["flags"] as Dictionary).keys(), lumi.boost_charge.charge])
 	if v < 1.0 and float(run["t"]) > 2.0:
 		_stuck_t += delta
 		if _stuck_t > 4.0:
 			_say("stuck at %.0f m of the way, %.1f m off it" % [m, off], false)
+			var body: CharacterBody3D = lumi as CharacterBody3D
+			var hit := KinematicCollision3D.new()
+			if body.test_move(body.global_transform, (way_ahead(m) * 0.6), hit):
+				var what: Object = hit.get_collider()
+				print("[race]   against %s at %s" % [(what as Node).get_path() if what is Node else what, hit.get_position()])
 			_drive = false
 			races._close(false)
 	else:
 		_stuck_t = 0.0
+
+
+func way_ahead(m: float) -> Vector3:
+	return races.way_of(races.run["id"]).ahead(m)
 
 
 func _steer(dir: Vector3, boost: bool) -> void:

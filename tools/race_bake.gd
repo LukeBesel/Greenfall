@@ -4,7 +4,9 @@ extends Node
 ## Run it again when a base, the arches or a planet's seed change:
 ##   godot --headless --path . -- --fresh --save-dir=race_bake --planet-start=tidewell \
 ##       --orbit-planet=tidewell --no-intro --hop-skip --rocket-tier=9 --race-bake
-## `--race-bake=ID` lays out one race only. What to lay out: "course" of each race in data/races.json.
+## `--race-bake=ID` lays out one race only. `--race-site=N --race-chart=150` prints a chart of base N, 150 m
+## to each side: . free, b building, s something solid, w water; a row every 6 m, a letter every 3 m.
+## What to lay out: "course" of each race in data/races.json.
 
 const Way := preload("res://planet/races/race_way.gd")
 const Lane := preload("res://planet/planets/tidewell/mail_lane.gd")
@@ -36,6 +38,10 @@ func _go() -> void:
 	out["seed"] = so.globe.seed_value
 	out["courses"] = out.get("courses", {})
 	var only: String = DevHooks.get_s("race-bake", "")
+	if DevHooks.has("race-site"):  # only a chart of a base, to lay a new course on
+		await _land({"course": {"site": int(DevHooks.get_f("race-site", 0.0))}})
+		get_tree().quit()
+		return
 	for def: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/races.json"))["races"]:
 		if def["planet"] != planet or (only not in ["", "1", "true"] and only != def["id"]):
 			continue
@@ -150,7 +156,7 @@ func _sea(def: Dictionary) -> Dictionary:
 	var from: float = 4.0
 	for a: Array in marks:
 		var m: float = way.nearest_m(a[0], from, from + way.length_m() * 0.6)
-		var arch: bool = a[2] != "buoys"
+		var arch: bool = str(a[2]).ends_with("arch")
 		gates.append(_gate(a[0], way.ahead(m) if a[1] == Vector3.ZERO else a[1], a[2], 5.4 if arch else float(c.get("buoy_half_m", 7.0)), m))
 		from = m + 10.0
 	return _course(way, gates, float(c.get("pads_m", 0.0)), 4.5)
@@ -182,11 +188,19 @@ func _land(def: Dictionary) -> Dictionary:
 	var pts := PackedVector3Array()
 	for p: Array in c["points"]:
 		pts.append(_spot(f, p[0], p[1]))
+	if c.get("smooth", false):  # open land: one flowing line
+		var lap: PackedVector3Array = pts.duplicate()
+		for k: int in int(c.get("laps", 1)) - 1:
+			pts.append_array(lap)
+		return _gates_on_land(c, f, reach, Way.new(_curve(pts), _r))
 	pts.append(pts[0])
 	pts = _walk(reach, f, pts, float(c.get("clear_m", 1.6)))
 	if pts.is_empty():
 		return {}
-	var way := Way.new(Way.round_off(pts, 2), _r)
+	return _gates_on_land(c, f, reach, Way.new(Way.round_off(pts, 2), _r))
+
+
+func _gates_on_land(c: Dictionary, f: Transform3D, reach: TargetReach, way: Way) -> Dictionary:
 	var bad: int = 0
 	for m: int in range(0, int(way.length_m()), 2):
 		var why: String = _tight(reach, way, m, float(c.get("clear_m", 1.6)) - 0.5)
@@ -196,10 +210,22 @@ func _land(def: Dictionary) -> Dictionary:
 			print("[race-bake] at %d m (%.0f, %.0f) the way is blocked: %s" % [m, v.x, v.z, why])
 	var wide: float = float(c.get("half_m", 3.0))
 	var gates: Array = []
-	var n: int = maxi(3, roundi(way.length_m() / float(c["gates_m"])))
+	if c.get("flags", false):  # to fetch in any order: they stand on the points themselves
+		var from: float = 5.0
+		for p: Array in (c["points"] as Array).slice(1):
+			var at: Vector3 = _spot(f, p[0], p[1]).normalized()
+			var near: float = from   # the first time the way comes by, not a later one
+			while near < way.length_m() and way.at(near).angle_to(at) * _r > 9.0:
+				near += 1.0
+			var m: float = way.nearest_m(at, near, near + 14.0) if near < way.length_m() else way.nearest_m(at)
+			gates.append(_gate(way.at(m), way.ahead(m), "flag", wide, m))
+			from = m + 5.0
+		return _course(way, gates, float(c.get("pads_m", 0.0)), wide * 0.5)
+	var laps: int = int(c.get("laps", 1))
+	var n: int = maxi(3, roundi(way.length_m() / laps / float(c["gates_m"]))) * laps
 	for k: int in range(1, n):
 		var m: float = way.length_m() * k / n
-		for off: float in [0.0, 2.0, -2.0, 4.0, -4.0, 6.0, -6.0, 8.0, -8.0]:  # its posts stand on free ground
+		for off: float in [0.0] if laps > 1 else [0.0, 2.0, -2.0, 4.0, -4.0, 6.0, -6.0, 8.0, -8.0]:  # its posts stand on free ground
 			if _tight(reach, way, m + off, wide + 0.4) == "":
 				m += off
 				break

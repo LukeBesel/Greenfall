@@ -7,7 +7,7 @@ extends RefCounted
 const OWNED := ["pet_friends", "skins_unlocked", "style_bought", "style_earned", "ship_fittings", "treasures",
 	"trinkets", "shards_found", "museum_eggs", "codex", "visions_found"]
 const CHOICES := ["patch_skin", "lumi_style", "lumi_looks", "designs_looks_only"]
-const SECRETS := ["jukebox_encore", "egg_lost_cat"]
+const SECRETS := ["jukebox_encore", "egg_lost_cat", "race_oc_chase", "race_tw_grand"]
 
 
 static func _dict(src: Dictionary, key: String) -> Dictionary:

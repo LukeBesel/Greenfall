@@ -35,6 +35,20 @@ static func flags(half: float) -> Node3D:
 	return _done(root, b)
 
 
+## One flag to fetch: both its sides fly, so it is seen from everywhere.
+static func flag(afloat: bool) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6215)
+	var foot: float = 0.0
+	if afloat:
+		foot = 0.4
+		b.cyl(LEFT, 0.85, 0.55, KitMesh.xf(Vector3(0, 0.05, 0)), 0.16, 16)
+		b.cyl(CHALK, 0.62, 0.24, KitMesh.xf(Vector3(0, 0.41, 0)), 0.07, 14)
+	for s: float in [-1.0, 1.0]:
+		_pole(b, Vector3(0, foot, 0), s, LEFT, 1.25 if afloat else 1.0)
+	return _done(root, b, 420.0)
+
+
 static func _pole(b: KitMesh.Builder, at: Vector3, s: float, cloth: String, k: float) -> void:
 	b.cyl("rubber", 0.24 * k, 0.14, KitMesh.xf(at + Vector3(0, 0.06, 0)), 0.03, 12)
 	b.rod(CHALK, at - Vector3(0, 0.3, 0), at + Vector3(0, 3.1 * k, 0), 0.035 * k, 7)

@@ -84,7 +84,7 @@ func _plan() -> void:
 	for i: int in n + 1:
 		var a: Vector3 = way.ahead(maxf(i * STEP_M - 5.0, 0.0))
 		var b: Vector3 = way.ahead(minf(i * STEP_M + 5.0, way.length_m()))
-		pace.append(lerpf(1.0, 0.6, clampf(a.angle_to(b) / 1.2, 0.0, 1.0)))
+		pace.append(lerpf(1.0, 0.6, clampf(a.angle_to(b) / 1.2, 0.0, 1.0)) * lerpf(1.1, 0.92, float(i) / n))  # it sets off fast and tires a little
 	var sum: float = 0.0
 	_at_s = PackedFloat32Array([0.0])
 	for i: int in n:

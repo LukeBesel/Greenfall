@@ -2,7 +2,7 @@ extends CanvasLayer
 ## What a race shows: the clock, the gate, how far ahead of the robot Lumi is, the countdown, the result,
 ## and an arrow at the screen's edge while the next gate is out of sight (races.gd).
 
-const TOP: float = 104.0        # px, under the compass and its distance
+const TOP: float = 70.0        # px, under the compass and its distance
 const EDGE: float = 90.0
 const COUNT_PX: int = 76
 
@@ -24,21 +24,21 @@ func _ready() -> void:
 	layer = 6
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void: _screen_up = open)
 	_root = Control.new()
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.theme = HudReadable.theme()
 	add_child(_root)
 	_panel = PanelContainer.new()
-	_panel.set_anchors_preset(Control.PRESET_CENTER_TOP)
+	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_panel.offset_top = TOP
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_theme_stylebox_override("panel", UITheme.box(UITheme.PLUM, UITheme.RUST, 1, 6, 12))
+	ObjectiveCard.quiet_frame(_panel)
 	_root.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 0)
 	_panel.add_child(vb)
-	_name = _label(vb, HudReadable.PX_BODY, UITheme.MUTED)
+	_name = _label(vb, HudReadable.PX_BODY, UITheme.CREAM)
 	_clock = _label(vb, HudReadable.PX_DISPLAY, UITheme.CREAM)
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -47,15 +47,13 @@ func _ready() -> void:
 	_gate = _label(row, HudReadable.PX_BODY, UITheme.ICE)
 	_gap = _label(row, HudReadable.PX_BODY, UITheme.CREAM)
 	_big = _label(_root, COUNT_PX, UITheme.CREAM)
-	_big.set_anchors_preset(Control.PRESET_CENTER)
-	_big.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_big.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
 	_big.offset_top = -170.0
 	_note = _label(_root, HudReadable.PX_TITLE + 2, UITheme.CREAM)
-	_note.set_anchors_preset(Control.PRESET_CENTER)
-	_note.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_note.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
 	_note.offset_top = -78.0
 	_arrow = Control.new()
-	_arrow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_arrow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_arrow.draw.connect(_draw_arrow)
 	_root.add_child(_arrow)
@@ -108,11 +106,19 @@ func show_run(t: float, gate: int, gates: int, gap: float, rival: String) -> voi
 	_gap.add_theme_color_override("font_color", UITheme.GREEN if gap >= 0.0 else UITheme.GOLD)
 
 
-func show_flags(t: float, found: int, of: int, left: float) -> void:
+func show_flags(found: int, of: int, left: float) -> void:
 	_clock.text = clock_text(maxf(left, 0.0))
 	_gate.text = tr("Flags %d / %d") % [found, of]
 	_gap.text = ""
-	_clock.set_meta("t", t)
+
+
+func result(t: float, words: String, more: String = "") -> void:
+	_clock.text = clock_text(t)
+	_gate.text = words
+	_gap.text = more
+	_gap.add_theme_color_override("font_color", UITheme.GREEN)
+	_big.text = ""
+	_arrow.visible = false
 
 
 func count(text: String) -> void:
