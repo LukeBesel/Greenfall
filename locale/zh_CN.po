@@ -27800,8 +27800,8 @@ msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "那里的冰是冻住的燃料，而且多得很。"
 
 #: data/story_arc.json:planets.rime.half
-msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
-msgstr "有人用外套裹住了这些幼苗。以前你也这样给小苗盖被子。"
+msgid "Tomas gave the seedlings his own coat. You used to tuck yours in just like that."
+msgstr "托马斯把自己的外套给了这些幼苗。以前你也这样给小苗盖被子。"
 
 #: data/story_arc.json:planets.rime.arrive
 msgid "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."
@@ -27816,8 +27816,8 @@ msgid "I found the order to drain the heat. It came from the head office on Anvi
 msgstr "我找到了抽取热量的命令，来自 Anvil 的总部。"
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
-msgstr "听，Lumi。冰层下有水在流动。还算不上湖，但快了。"
+msgid "Let's go and see who signed it. The lake will still be talking when we come back."
+msgstr "我们去看看是谁签的字。等我们回来，湖还会在说话。"
 
 #: data/story_arc.json:planets.rime.tracks
 msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
@@ -27844,8 +27844,8 @@ msgid "The door stays open. If anyone comes back, they will see the light from t
 msgstr "门就一直开着吧。要是有人回来，在山脊上就能看见这灯光。"
 
 #: data/story_arc.json:planets.rime.lake_voice
-msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
-msgstr "听。这就是湖的声音。连我自己都快忘了。"
+msgid "There. It groans a little, and then it talks. I had almost forgotten."
+msgstr "听。它先低低地哼一声，然后就说起话来。我都快忘了。"
 
 #: data/story_arc.json:planets.rime.lake_voice
 msgid "You asked me every night, Lumi. I always said tomorrow. This is tomorrow."
@@ -27868,8 +27868,8 @@ msgid "I said it was a long night, Lumi. I never said it was a bad one."
 msgstr "我说过这一夜很长，Lumi。可我从没说过它不好。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
-msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
-msgstr "水泵房里堆满了备用零件。在这里留一支队伍，就能让温泉保持干净。"
+msgid "Spare Parts up to the ceiling, and warm water under the floor. Wake it, Lumi."
+msgstr "备用零件堆到了天花板，地板下面是温水。唤醒这座基地吧，Lumi。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_3.why
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
@@ -27900,8 +27900,8 @@ msgid "The keeper left a note: please keep them warm. We can do that."
 msgstr "管理员留了张纸条：请让它们保持温暖。这件事我们做得到。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_8.why
-msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
-msgstr "日志在一页的中间断了。把桅杆立起来，我就能读到后面的内容。"
+msgid "The log stops halfway down a page. The rest went up with the weather balloons."
+msgstr "日志在一页的中间断了。剩下的跟着气象气球升上了天。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_9.why
 msgid "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."
@@ -27912,8 +27912,48 @@ msgid "All the heat went past this valve on its way to the ships. I want to see 
 msgstr "所有的热量都经过这个阀门，送上了飞船。我想看看那块表。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_11.why
-msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
-msgstr "矿场的每份通知都从这根桅杆发出去。总得有人在上面签字。"
+msgid "Every order came in over this mast, Lumi. Somebody put a name under each one."
+msgstr "每一道命令都是从这根桅杆传来的，Lumi。每一道下面都有人署了名。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+msgstr "这里一点声音都没有，Lumi。先清理三个六角格吧。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio only hears wind. A signal tower would reach WREN."
+msgstr "我的无线电里只有风声。有了信号塔，就能联系上 WREN。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio hears a tick under the ice. Three projects while I listen."
+msgstr "我的无线电听到冰下有嗒嗒声。我来听，你去完成三个研究项目。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The tick is faster where we cleaned. Twelve bales for the Recycler."
+msgstr "清理过的地方，嗒嗒声更快。给回收炉送十二个捆包。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "That's no tick, Lumi. That's a drip. Three requests to fill."
+msgstr "那不是嗒嗒声，Lumi。那是滴水。还有三份委托要完成。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
+msgstr "现在有两处滴水了。一处在竖井底下。钻探营地该升到 4 级了。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
+msgstr "五处滴水，有一处不合拍。我们来完成八个研究项目。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
+msgstr "据我所知，天上没有滴水。造一台望远镜，看看就知道了。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."
+msgstr "整个月亮都在合着拍子滴水，Lumi。到百分之十，我们就能起飞。"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -33459,8 +33499,8 @@ msgid "This frost holds on to its trash. We need a plow."
 msgstr "这层霜把垃圾冻得死死的。我们需要一台 Frost Plow。"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
-msgid "A Frost Plow is working the ice at Drill Camp."
-msgstr "一台 Frost Plow 正在钻探营地的冰面上干活。"
+msgid "The Frost Plow thaws the ice, and the camp looks lived in again."
+msgstr "Frost Plow 正在化冰，营地又有了人住的样子。"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].title
 msgid "Ice for the rocket"
@@ -33471,8 +33511,8 @@ msgid "The rocket will need ice, Lumi. A lot of it, and cut to size."
 msgstr "火箭会需要冰，Lumi。要很多，还得切成合适的大小。"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].done
-msgid "Derrick Nine and Lantern Lake are awake."
-msgstr "九号钻塔和灯笼湖都醒来了。"
+msgid "There is Ice on the sledges again, and a light at Lantern Lake."
+msgstr "雪橇上又有了冰，灯笼湖也亮起了灯。"
 
 #: data/planets/rime/chapters.json:chapters[rime_tracks].title
 msgid "The last tracks"
@@ -33515,8 +33555,8 @@ msgid "The long night"
 msgstr "长夜"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].line
-msgid "No sun here until spring. The seedlings need another one."
-msgstr "这里到春天才有太阳。幼苗需要另一个太阳。"
+msgid "The keeper was Tomas, Lumi. One lantern, and a very long night."
+msgstr "那位管理员就是托马斯，Lumi。一盏灯笼，和一个很长很长的夜。"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].done
 msgid "Every glass bed is lit, and the seedlings are up."
@@ -33551,8 +33591,8 @@ msgid "Off the moon"
 msgstr "运离卫星"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].line
-msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
-msgstr "沿着最粗的管道走，Lumi。我想我知道它通向哪里。"
+msgid "Back to the pipes, Lumi. The biggest one never warmed a single hut."
+msgstr "再说回那些管道吧，Lumi。最粗的那条，从来没有暖过一间小屋。"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].done
 msgid "The heat went up the pipe, onto the ships, and away."
@@ -37663,6 +37703,36 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
+#~ msgstr "有人用外套裹住了这些幼苗。以前你也这样给小苗盖被子。"
+
+#~ msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
+#~ msgstr "听，Lumi。冰层下有水在流动。还算不上湖，但快了。"
+
+#~ msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
+#~ msgstr "听。这就是湖的声音。连我自己都快忘了。"
+
+#~ msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
+#~ msgstr "水泵房里堆满了备用零件。在这里留一支队伍，就能让温泉保持干净。"
+
+#~ msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
+#~ msgstr "日志在一页的中间断了。把桅杆立起来，我就能读到后面的内容。"
+
+#~ msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
+#~ msgstr "矿场的每份通知都从这根桅杆发出去。总得有人在上面签字。"
+
+#~ msgid "A Frost Plow is working the ice at Drill Camp."
+#~ msgstr "一台 Frost Plow 正在钻探营地的冰面上干活。"
+
+#~ msgid "Derrick Nine and Lantern Lake are awake."
+#~ msgstr "九号钻塔和灯笼湖都醒来了。"
+
+#~ msgid "No sun here until spring. The seedlings need another one."
+#~ msgstr "这里到春天才有太阳。幼苗需要另一个太阳。"
+
+#~ msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
+#~ msgstr "沿着最粗的管道走，Lumi。我想我知道它通向哪里。"
 
 #~ msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
 #~ msgstr "走过去顶着它，它就会滑动。在旁边按 E 可以把它移回路中间。"

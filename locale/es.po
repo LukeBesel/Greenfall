@@ -27834,8 +27834,8 @@ msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "Su hielo es combustible congelado, y hay muchísimo."
 
 #: data/story_arc.json:planets.rime.half
-msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
-msgstr "Alguien envolvió estos brotes en un abrigo. Tú también arropabas los tuyos así."
+msgid "Tomas gave the seedlings his own coat. You used to tuck yours in just like that."
+msgstr "Tomas les dio a los brotes su propio abrigo. Tú también arropabas los tuyos así."
 
 #: data/story_arc.json:planets.rime.arrive
 msgid "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."
@@ -27850,8 +27850,8 @@ msgid "I found the order to drain the heat. It came from the head office on Anvi
 msgstr "He encontrado la orden de extraer el calor. Vino de la oficina central de Anvil."
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
-msgstr "Escucha, Lumi. Agua moviéndose bajo el hielo. Aún no es un lago, pero ya viene."
+msgid "Let's go and see who signed it. The lake will still be talking when we come back."
+msgstr "Vamos a ver quién la firmó. El lago seguirá hablando cuando volvamos."
 
 #: data/story_arc.json:planets.rime.tracks
 msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
@@ -27878,8 +27878,8 @@ msgid "The door stays open. If anyone comes back, they will see the light from t
 msgstr "La puerta se queda abierta. Si alguien vuelve, verá la luz desde la loma."
 
 #: data/story_arc.json:planets.rime.lake_voice
-msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
-msgstr "Ahí está. Así suena un lago. Casi lo había olvidado yo también."
+msgid "There. It groans a little, and then it talks. I had almost forgotten."
+msgstr "Ahí está. Primero gruñe un poco y luego habla. Casi lo había olvidado."
 
 #: data/story_arc.json:planets.rime.lake_voice
 msgid "You asked me every night, Lumi. I always said tomorrow. This is tomorrow."
@@ -27902,8 +27902,8 @@ msgid "I said it was a long night, Lumi. I never said it was a bad one."
 msgstr "Dije que era una noche larga, Lumi. Nunca dije que fuera mala."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
-msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
-msgstr "La caseta de bombas está llena de piezas de repuesto. Un equipo aquí puede mantener limpios los manantiales."
+msgid "Spare Parts up to the ceiling, and warm water under the floor. Wake it, Lumi."
+msgstr "Piezas de repuesto hasta el techo y agua caliente bajo el suelo. Despiértala, Lumi."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_3.why
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
@@ -27934,8 +27934,8 @@ msgid "The keeper left a note: please keep them warm. We can do that."
 msgstr "El cuidador dejó una nota: por favor, mantenlos calientes. Eso podemos hacerlo."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_8.why
-msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
-msgstr "El registro se corta a media página. Levanta el mástil y podré leer el resto."
+msgid "The log stops halfway down a page. The rest went up with the weather balloons."
+msgstr "El registro se corta a media página. El resto subió con los globos del tiempo."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_9.why
 msgid "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."
@@ -27946,8 +27946,48 @@ msgid "All the heat went past this valve on its way to the ships. I want to see 
 msgstr "Todo el calor pasó por esta válvula camino de las naves. Quiero ver el contador."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_11.why
-msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
-msgstr "Todos los avisos de la mina subieron por este mástil. Alguien tuvo que firmarlos."
+msgid "Every order came in over this mast, Lumi. Somebody put a name under each one."
+msgstr "Todas las órdenes llegaron por este mástil, Lumi. Alguien puso un nombre debajo de cada una."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+msgstr "Aquí nada hace ruido, Lumi. Tres hexágonos para empezar."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio only hears wind. A signal tower would reach WREN."
+msgstr "Mi radio solo oye viento. Con una torre de señal llegaríamos a WREN."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio hears a tick under the ice. Three projects while I listen."
+msgstr "Mi radio oye un tic bajo el hielo. Tres proyectos mientras escucho."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The tick is faster where we cleaned. Twelve bales for the Recycler."
+msgstr "Donde limpiamos, el tic va más rápido. Doce pacas para la Recicladora."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "That's no tick, Lumi. That's a drip. Three requests to fill."
+msgstr "Eso no es un tic, Lumi. Es una gota. Tres encargos por cumplir."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
+msgstr "Ahora son dos gotas. Una cae en el pozo. El campamento necesita el nivel 4."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
+msgstr "Cinco gotas, y una va fuera de ritmo. Terminemos ocho proyectos."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
+msgstr "Que yo sepa, allá arriba no gotea nada. El Telescopio nos lo dirá."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgstr "Perdí la cuenta de las gotas. Ahora es un lago. Cinco Frost Plows lo cuidarán."
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."
+msgstr "Toda la luna gotea al compás, Lumi. Diez por ciento, y podremos volar."
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -33493,8 +33533,8 @@ msgid "This frost holds on to its trash. We need a plow."
 msgstr "Esta escarcha no suelta su basura. Necesitamos un Frost Plow."
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
-msgid "A Frost Plow is working the ice at Drill Camp."
-msgstr "Un Frost Plow trabaja el hielo en el Campamento de perforación."
+msgid "The Frost Plow thaws the ice, and the camp looks lived in again."
+msgstr "El Frost Plow derrite el hielo, y el campamento vuelve a parecer habitado."
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].title
 msgid "Ice for the rocket"
@@ -33505,8 +33545,8 @@ msgid "The rocket will need ice, Lumi. A lot of it, and cut to size."
 msgstr "El cohete necesitará hielo, Lumi. Mucho, y cortado a medida."
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].done
-msgid "Derrick Nine and Lantern Lake are awake."
-msgstr "Torre Nueve y el Lago de los Faroles han despertado."
+msgid "There is Ice on the sledges again, and a light at Lantern Lake."
+msgstr "Vuelve a haber hielo en los trineos, y una luz en el Lago de los Faroles."
 
 #: data/planets/rime/chapters.json:chapters[rime_tracks].title
 msgid "The last tracks"
@@ -33549,8 +33589,8 @@ msgid "The long night"
 msgstr "La larga noche"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].line
-msgid "No sun here until spring. The seedlings need another one."
-msgstr "Aquí no habrá sol hasta la primavera. Los brotes necesitan otro."
+msgid "The keeper was Tomas, Lumi. One lantern, and a very long night."
+msgstr "El cuidador era Tomas, Lumi. Un farol y una noche muy larga."
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].done
 msgid "Every glass bed is lit, and the seedlings are up."
@@ -33585,8 +33625,8 @@ msgid "Off the moon"
 msgstr "Fuera de la luna"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].line
-msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
-msgstr "Sigue la tubería más grande, Lumi. Creo que sé adónde va."
+msgid "Back to the pipes, Lumi. The biggest one never warmed a single hut."
+msgstr "Volvamos a las tuberías, Lumi. La más grande nunca calentó ni una sola cabaña."
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].done
 msgid "The heat went up the pipe, onto the ships, and away."
@@ -37697,6 +37737,36 @@ msgstr ""
 "Marit está fuera. Dice que la lanzadera no va a esperar, y que ella sí. Así que me voy.\n"
 "\n"
 "Inger"
+
+#~ msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
+#~ msgstr "Alguien envolvió estos brotes en un abrigo. Tú también arropabas los tuyos así."
+
+#~ msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
+#~ msgstr "Escucha, Lumi. Agua moviéndose bajo el hielo. Aún no es un lago, pero ya viene."
+
+#~ msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
+#~ msgstr "Ahí está. Así suena un lago. Casi lo había olvidado yo también."
+
+#~ msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
+#~ msgstr "La caseta de bombas está llena de piezas de repuesto. Un equipo aquí puede mantener limpios los manantiales."
+
+#~ msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
+#~ msgstr "El registro se corta a media página. Levanta el mástil y podré leer el resto."
+
+#~ msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
+#~ msgstr "Todos los avisos de la mina subieron por este mástil. Alguien tuvo que firmarlos."
+
+#~ msgid "A Frost Plow is working the ice at Drill Camp."
+#~ msgstr "Un Frost Plow trabaja el hielo en el Campamento de perforación."
+
+#~ msgid "Derrick Nine and Lantern Lake are awake."
+#~ msgstr "Torre Nueve y el Lago de los Faroles han despertado."
+
+#~ msgid "No sun here until spring. The seedlings need another one."
+#~ msgstr "Aquí no habrá sol hasta la primavera. Los brotes necesitan otro."
+
+#~ msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
+#~ msgstr "Sigue la tubería más grande, Lumi. Creo que sé adónde va."
 
 #~ msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
 #~ msgstr "Camina contra él y se desliza. Pulsa E a su lado para devolverlo al centro del camino."

@@ -27831,8 +27831,8 @@ msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "[Îţš îçé îš ƒŕôžéñ ƒûéļ, àñð ţĥéŕé îš ļôţš ôƒ îţ. ~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.half
-msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
-msgstr "[Šôméôñé ŵŕàþþéð ţĥéšé šééðļîñĝš îñ à çôàţ. Ýôû ûšéð ţô ţûçķ ýôûŕš îñ ĵûšţ ļîķé ţĥàţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Tomas gave the seedlings his own coat. You used to tuck yours in just like that."
+msgstr "[Ţômàš ĝàvé ţĥé šééðļîñĝš ĥîš ôŵñ çôàţ. Ýôû ûšéð ţô ţûçķ ýôûŕš îñ ĵûšţ ļîķé ţĥàţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.arrive
 msgid "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."
@@ -27847,8 +27847,8 @@ msgid "I found the order to drain the heat. It came from the head office on Anvi
 msgstr "[Î ƒôûñð ţĥé ôŕðéŕ ţô ðŕàîñ ţĥé ĥéàţ. Îţ çàmé ƒŕôm ţĥé ĥéàð ôƒƒîçé ôñ Àñvîļ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
-msgstr "[Ļîšţéñ, Ļûmî. Ŵàţéŕ, môvîñĝ ûñðéŕ ţĥé îçé. Ñôţ à ļàķé ýéţ, bûţ îţ'š çômîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Let's go and see who signed it. The lake will still be talking when we come back."
+msgstr "[Ļéţ'š ĝô àñð šéé ŵĥô šîĝñéð îţ. Ţĥé ļàķé ŵîļļ šţîļļ bé ţàļķîñĝ ŵĥéñ ŵé çômé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.tracks
 msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
@@ -27875,8 +27875,8 @@ msgid "The door stays open. If anyone comes back, they will see the light from t
 msgstr "[Ţĥé ðôôŕ šţàýš ôþéñ. Îƒ àñýôñé çôméš bàçķ, ţĥéý ŵîļļ šéé ţĥé ļîĝĥţ ƒŕôm ţĥé ŕîðĝé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.lake_voice
-msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
-msgstr "[Ţĥéŕé. Ţĥàţ îš ŵĥàţ à ļàķé šôûñðš ļîķé. Î ĥàð àļmôšţ ƒôŕĝôţţéñ îţ mýšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "There. It groans a little, and then it talks. I had almost forgotten."
+msgstr "[Ţĥéŕé. Îţ ĝŕôàñš à ļîţţļé, àñð ţĥéñ îţ ţàļķš. Î ĥàð àļmôšţ ƒôŕĝôţţéñ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.lake_voice
 msgid "You asked me every night, Lumi. I always said tomorrow. This is tomorrow."
@@ -27899,8 +27899,8 @@ msgid "I said it was a long night, Lumi. I never said it was a bad one."
 msgstr "[Î šàîð îţ ŵàš à ļôñĝ ñîĝĥţ, Ļûmî. Î ñévéŕ šàîð îţ ŵàš à bàð ôñé. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
-msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
-msgstr "[Ţĥé þûmþ ĥôûšé îš ƒûļļ ôƒ šþàŕé Þàŕţš. À çŕéŵ ĥéŕé çàñ ķééþ ţĥé šþŕîñĝš çļéàŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Spare Parts up to the ceiling, and warm water under the floor. Wake it, Lumi."
+msgstr "[Šþàŕé Þàŕţš ûþ ţô ţĥé çéîļîñĝ, àñð ŵàŕm ŵàţéŕ ûñðéŕ ţĥé ƒļôôŕ. Ŵàķé îţ, Ļûmî. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_3.why
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
@@ -27931,8 +27931,8 @@ msgid "The keeper left a note: please keep them warm. We can do that."
 msgstr "[Ţĥé ķééþéŕ ļéƒţ à ñôţé: þļéàšé ķééþ ţĥém ŵàŕm. Ŵé çàñ ðô ţĥàţ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_8.why
-msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
-msgstr "[Ţĥé ļôĝ šţôþš ĥàļƒŵàý ðôŵñ à þàĝé. Ĝéţ ţĥé màšţ ûþ àñð Î çàñ ŕéàð ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The log stops halfway down a page. The rest went up with the weather balloons."
+msgstr "[Ţĥé ļôĝ šţôþš ĥàļƒŵàý ðôŵñ à þàĝé. Ţĥé ŕéšţ ŵéñţ ûþ ŵîţĥ ţĥé ŵéàţĥéŕ bàļļôôñš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_9.why
 msgid "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."
@@ -27943,8 +27943,48 @@ msgid "All the heat went past this valve on its way to the ships. I want to see 
 msgstr "[Àļļ ţĥé ĥéàţ ŵéñţ þàšţ ţĥîš vàļvé ôñ îţš ŵàý ţô ţĥé šĥîþš. Î ŵàñţ ţô šéé ţĥé méţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_11.why
-msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
-msgstr "[Évéŕý mémô ţĥé mîñé šéñţ ŵéñţ ûþ ţĥîš màšţ. Šômébôðý ĥàð ţô šîĝñ ţĥém. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Every order came in over this mast, Lumi. Somebody put a name under each one."
+msgstr "[Évéŕý ôŕðéŕ çàmé îñ ôvéŕ ţĥîš màšţ, Ļûmî. Šômébôðý þûţ à ñàmé ûñðéŕ éàçĥ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+msgstr "[Ñôţĥîñĝ màķéš à šôûñð ĥéŕé, Ļûmî. Ţĥŕéé ĥéxéš ţô šţàŕţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio only hears wind. A signal tower would reach WREN."
+msgstr "[Mý ŕàðîô ôñļý ĥéàŕš ŵîñð. À šîĝñàļ ţôŵéŕ ŵôûļð ŕéàçĥ ŴŔÉÑ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio hears a tick under the ice. Three projects while I listen."
+msgstr "[Mý ŕàðîô ĥéàŕš à ţîçķ ûñðéŕ ţĥé îçé. Ţĥŕéé þŕôĵéçţš ŵĥîļé Î ļîšţéñ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The tick is faster where we cleaned. Twelve bales for the Recycler."
+msgstr "[Ţĥé ţîçķ îš ƒàšţéŕ ŵĥéŕé ŵé çļéàñéð. Ţŵéļvé bàļéš ƒôŕ ţĥé Ŕéçýçļéŕ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "That's no tick, Lumi. That's a drip. Three requests to fill."
+msgstr "[Ţĥàţ'š ñô ţîçķ, Ļûmî. Ţĥàţ'š à ðŕîþ. Ţĥŕéé ŕéqûéšţš ţô ƒîļļ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
+msgstr "[Ţŵô ðŕîþš ñôŵ. Ôñé îš ðôŵñ ţĥé šĥàƒţ. Ðŕîļļ Çàmþ ñééðš ļévéļ 4. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
+msgstr "[Fîvé ðŕîþš, àñð ôñé îš ôƒƒ ţĥé béàţ. Ļéţ'š ƒîñîšĥ éîĝĥţ þŕôĵéçţš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
+msgstr "[Ñôţĥîñĝ ðŕîþš ûþ ţĥéŕé, àš ƒàŕ àš Î ķñôŵ. Ţĥé Ţéļéšçôþé ŵîļļ ţéļļ ûš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgstr "[Î ļôšţ çôûñţ ôƒ ţĥé ðŕîþš. Îţ'š à ļàķé ñôŵ. Fîvé þļôŵš ŵîļļ mîñð îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."
+msgstr "[Ţĥé ŵĥôļé môôñ ðŕîþš îñ ţîmé, Ļûmî. Ţéñ þéŕçéñţ, àñð ŵé çàñ ƒļý. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -33490,8 +33530,8 @@ msgid "This frost holds on to its trash. We need a plow."
 msgstr "[Ţĥîš ƒŕôšţ ĥôļðš ôñ ţô îţš ţŕàšĥ. Ŵé ñééð à þļôŵ. ~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
-msgid "A Frost Plow is working the ice at Drill Camp."
-msgstr "[À Fŕôšţ Þļôŵ îš ŵôŕķîñĝ ţĥé îçé àţ Ðŕîļļ Çàmþ. ~~~~~~~~~~~~~]"
+msgid "The Frost Plow thaws the ice, and the camp looks lived in again."
+msgstr "[Ţĥé Fŕôšţ Þļôŵ ţĥàŵš ţĥé îçé, àñð ţĥé çàmþ ļôôķš ļîvéð îñ àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].title
 msgid "Ice for the rocket"
@@ -33502,8 +33542,8 @@ msgid "The rocket will need ice, Lumi. A lot of it, and cut to size."
 msgstr "[Ţĥé ŕôçķéţ ŵîļļ ñééð îçé, Ļûmî. À ļôţ ôƒ îţ, àñð çûţ ţô šîžé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].done
-msgid "Derrick Nine and Lantern Lake are awake."
-msgstr "[Ðéŕŕîçķ Ñîñé àñð Ļàñţéŕñ Ļàķé àŕé àŵàķé. ~~~~~~~~~~~]"
+msgid "There is Ice on the sledges again, and a light at Lantern Lake."
+msgstr "[Ţĥéŕé îš Îçé ôñ ţĥé šļéðĝéš àĝàîñ, àñð à ļîĝĥţ àţ Ļàñţéŕñ Ļàķé. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_tracks].title
 msgid "The last tracks"
@@ -33546,8 +33586,8 @@ msgid "The long night"
 msgstr "[Ţĥé ļôñĝ ñîĝĥţ ~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].line
-msgid "No sun here until spring. The seedlings need another one."
-msgstr "[Ñô šûñ ĥéŕé ûñţîļ šþŕîñĝ. Ţĥé šééðļîñĝš ñééð àñôţĥéŕ ôñé. ~~~~~~~~~~~~~~~~~]"
+msgid "The keeper was Tomas, Lumi. One lantern, and a very long night."
+msgstr "[Ţĥé ķééþéŕ ŵàš Ţômàš, Ļûmî. Ôñé ļàñţéŕñ, àñð à véŕý ļôñĝ ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].done
 msgid "Every glass bed is lit, and the seedlings are up."
@@ -33582,8 +33622,8 @@ msgid "Off the moon"
 msgstr "[Ôƒƒ ţĥé môôñ ~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].line
-msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
-msgstr "[Fôļļôŵ ţĥé bîĝĝéšţ þîþé, Ļûmî. Î ţĥîñķ Î ķñôŵ ŵĥéŕé îţ ĝôéš. ~~~~~~~~~~~~~~~~~~]"
+msgid "Back to the pipes, Lumi. The biggest one never warmed a single hut."
+msgstr "[Bàçķ ţô ţĥé þîþéš, Ļûmî. Ţĥé bîĝĝéšţ ôñé ñévéŕ ŵàŕméð à šîñĝļé ĥûţ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].done
 msgid "The heat went up the pipe, onto the ships, and away."

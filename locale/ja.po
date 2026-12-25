@@ -27800,8 +27800,8 @@ msgid "Its ice is frozen fuel, and there is lots of it."
 msgstr "あそこの氷は、凍った燃料。しかも、たっぷりある。"
 
 #: data/story_arc.json:planets.rime.half
-msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
-msgstr "誰かが苗をコートで包んでいた。きみもそうやって苗を寝かしつけていたね。"
+msgid "Tomas gave the seedlings his own coat. You used to tuck yours in just like that."
+msgstr "トマスは自分のコートで苗を包んでやったんだ。きみもそうやって苗を寝かしつけていたね。"
 
 #: data/story_arc.json:planets.rime.arrive
 msgid "Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it."
@@ -27816,8 +27816,8 @@ msgid "I found the order to drain the heat. It came from the head office on Anvi
 msgstr "熱を取り出す指令を見つけた。Anvilの本社からだよ。"
 
 #: data/story_arc.json:planets.rime.leave
-msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
-msgstr "聞いて、Lumi。氷の下で水が動いている。まだ湖じゃないけれど、もうすぐだよ。"
+msgid "Let's go and see who signed it. The lake will still be talking when we come back."
+msgstr "誰が署名したのか、見に行こう。帰ってきても、湖はまだおしゃべりしているよ。"
 
 #: data/story_arc.json:planets.rime.tracks
 msgid "She put it where it is cold and dry, so that the wood would keep. It kept."
@@ -27844,8 +27844,8 @@ msgid "The door stays open. If anyone comes back, they will see the light from t
 msgstr "扉は開けておこう。誰かが帰ってきたら、尾根からこの明かりが見える。"
 
 #: data/story_arc.json:planets.rime.lake_voice
-msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
-msgstr "ほら。これが湖の音だよ。わたしも忘れかけていた。"
+msgid "There. It groans a little, and then it talks. I had almost forgotten."
+msgstr "ほら。少しうなって、それから話しだす。わたしも忘れかけていた。"
 
 #: data/story_arc.json:planets.rime.lake_voice
 msgid "You asked me every night, Lumi. I always said tomorrow. This is tomorrow."
@@ -27868,8 +27868,8 @@ msgid "I said it was a long night, Lumi. I never said it was a bad one."
 msgstr "長い夜だとは言ったよ、Lumi。悪い夜だとは、一度も言っていない。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_2.why
-msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
-msgstr "ポンプ小屋は予備のパーツでいっぱいだよ。ここにクルーがいれば、泉をきれいに保てる。"
+msgid "Spare Parts up to the ceiling, and warm water under the floor. Wake it, Lumi."
+msgstr "天井まで積まれた予備のパーツ、床の下にはあたたかい水。基地を起こしてあげて、Lumi。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_3.why
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
@@ -27900,8 +27900,8 @@ msgid "The keeper left a note: please keep them warm. We can do that."
 msgstr "温室番の書き置きがある。「どうか温めておいてください」。わたしたちなら、できるよ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_8.why
-msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
-msgstr "記録はページの途中で終わっている。マストを立ててくれれば、続きが読めるよ。"
+msgid "The log stops halfway down a page. The rest went up with the weather balloons."
+msgstr "記録はページの途中で終わっている。続きは、気象気球といっしょに空へ上がったんだ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_9.why
 msgid "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."
@@ -27912,8 +27912,48 @@ msgid "All the heat went past this valve on its way to the ships. I want to see 
 msgstr "熱はすべて、このバルブを通って船へ送られた。メーターを見てみたい。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_11.why
-msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
-msgstr "鉱山の通達は、どれもこのマストから送られた。誰かが署名したはずなんだ。"
+msgid "Every order came in over this mast, Lumi. Somebody put a name under each one."
+msgstr "指令はどれも、このマストに届いたんだ、Lumi。そのひとつひとつに、誰かが名前を書いた。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+msgstr "ここは何の音もしないね、Lumi。まずはヘックス3個から。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio only hears wind. A signal tower would reach WREN."
+msgstr "ぼくの無線には風の音しか入らない。信号塔があれば、WRENに届くよ。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "My radio hears a tick under the ice. Three projects while I listen."
+msgstr "ぼくの無線に、氷の下からカチカチと音がする。聞いているあいだに、研究を3件。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The tick is faster where we cleaned. Twelve bales for the Recycler."
+msgstr "きれいにした所では、音が速くなっている。リサイクラーにベールを12個。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "That's no tick, Lumi. That's a drip. Three requests to fill."
+msgstr "カチカチじゃないよ、Lumi。しずくの音だ。依頼を3件こなそう。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
+msgstr "しずくが2つになった。ひとつは縦穴の底だよ。ドリルキャンプをレベル4にしよう。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
+msgstr "しずくが5つ。ひとつだけリズムがずれている。研究を8件、終わらせよう。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
+msgstr "ぼくの知るかぎり、空の上ではしずくは落ちない。望遠鏡で確かめよう。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
+
+#: data/story_arc.json:planets.rime.juno
+msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."
+msgstr "月じゅうのしずくがリズムをそろえているよ、Lumi。10パーセントになったら飛べる。"
 
 #: data/story_arc.json:planets.anvil.reason
 msgid "The miners' head office. Its last furnace has the power we still need."
@@ -33459,8 +33499,8 @@ msgid "This frost holds on to its trash. We need a plow."
 msgstr "この霜はゴミを離してくれない。Frost Plowが必要だね。"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
-msgid "A Frost Plow is working the ice at Drill Camp."
-msgstr "ドリルキャンプで、Frost Plowが氷の上で働いている。"
+msgid "The Frost Plow thaws the ice, and the camp looks lived in again."
+msgstr "Frost Plowが氷をとかし、キャンプに暮らしの気配が戻った。"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].title
 msgid "Ice for the rocket"
@@ -33471,8 +33511,8 @@ msgid "The rocket will need ice, Lumi. A lot of it, and cut to size."
 msgstr "ロケットには氷がいるよ、Lumi。たっぷりと、大きさをそろえてね。"
 
 #: data/planets/rime/chapters.json:chapters[rime_fuel].done
-msgid "Derrick Nine and Lantern Lake are awake."
-msgstr "第九掘削塔とランタン湖が目を覚ました。"
+msgid "There is Ice on the sledges again, and a light at Lantern Lake."
+msgstr "そりにはまた氷が積まれ、ランタン湖には明かりがともった。"
 
 #: data/planets/rime/chapters.json:chapters[rime_tracks].title
 msgid "The last tracks"
@@ -33515,8 +33555,8 @@ msgid "The long night"
 msgstr "長い夜"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].line
-msgid "No sun here until spring. The seedlings need another one."
-msgstr "ここは春まで日が昇らない。苗には、別の太陽が必要だ。"
+msgid "The keeper was Tomas, Lumi. One lantern, and a very long night."
+msgstr "温室番はトマスだったんだよ、Lumi。ランタンひとつと、とても長い夜。"
 
 #: data/planets/rime/chapters.json:chapters[rime_long_night].done
 msgid "Every glass bed is lit, and the seedlings are up."
@@ -33551,8 +33591,8 @@ msgid "Off the moon"
 msgstr "月の外へ"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].line
-msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
-msgstr "いちばん太いパイプをたどって、Lumi。行き先はわかる気がする。"
+msgid "Back to the pipes, Lumi. The biggest one never warmed a single hut."
+msgstr "パイプの話に戻ろう、Lumi。いちばん太いパイプは、小屋をひとつも暖めなかった。"
 
 #: data/planets/rime/chapters.json:chapters[rime_sold].done
 msgid "The heat went up the pipe, onto the ships, and away."
@@ -37663,6 +37703,36 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
+#~ msgstr "誰かが苗をコートで包んでいた。きみもそうやって苗を寝かしつけていたね。"
+
+#~ msgid "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."
+#~ msgstr "聞いて、Lumi。氷の下で水が動いている。まだ湖じゃないけれど、もうすぐだよ。"
+
+#~ msgid "There. That is what a lake sounds like. I had almost forgotten it myself."
+#~ msgstr "ほら。これが湖の音だよ。わたしも忘れかけていた。"
+
+#~ msgid "The pump house is full of spare Parts. A crew here can keep the springs clear."
+#~ msgstr "ポンプ小屋は予備のパーツでいっぱいだよ。ここにクルーがいれば、泉をきれいに保てる。"
+
+#~ msgid "The log stops halfway down a page. Get the mast up and I can read the rest."
+#~ msgstr "記録はページの途中で終わっている。マストを立ててくれれば、続きが読めるよ。"
+
+#~ msgid "Every memo the mine sent went up this mast. Somebody had to sign them."
+#~ msgstr "鉱山の通達は、どれもこのマストから送られた。誰かが署名したはずなんだ。"
+
+#~ msgid "A Frost Plow is working the ice at Drill Camp."
+#~ msgstr "ドリルキャンプで、Frost Plowが氷の上で働いている。"
+
+#~ msgid "Derrick Nine and Lantern Lake are awake."
+#~ msgstr "第九掘削塔とランタン湖が目を覚ました。"
+
+#~ msgid "No sun here until spring. The seedlings need another one."
+#~ msgstr "ここは春まで日が昇らない。苗には、別の太陽が必要だ。"
+
+#~ msgid "Follow the biggest pipe, Lumi. I think I know where it goes."
+#~ msgstr "いちばん太いパイプをたどって、Lumi。行き先はわかる気がする。"
 
 #~ msgid "Walk against it and it slides. Press E beside it to bring it back to the middle of the path."
 #~ msgstr "歩いて押すと滑る。そばでEを押すと、道の真ん中に戻る。"
