@@ -4214,7 +4214,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "El cohete está en vuelo."
 
-#: planet/sites/orbit_sites.gd:279 tools/walk_opening_garden.gd:807
+#: planet/sites/orbit_sites.gd:279 tools/walk_opening_garden.gd:828
 msgid "Bases awake: %d of %d"
 msgstr "Bases despiertas: %d de %d"
 
