@@ -343,23 +343,14 @@ static func read_profile_copy(path: String) -> Dictionary:
 			and float(newer.get("saved_unix", 0.0)) > float(SaveManager.read_dict(path).get("saved_unix", 0.0)):
 		History.note(path, ".tmp", false, newer)
 		return newer
-	var damaged := false
-	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
-		if not FileAccess.file_exists(path + ext):
-			continue
-		var d := SaveManager.read_dict(path + ext)
-		if not d.is_empty() and profile_well_formed(d):
-			if ext != "":
-				push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), (path + ext).get_file()])
-			History.note(path, ext, damaged, d)
-			return d
-		damaged = true
-	# [ss-damage] The newest dated copy, then a profile whose checksum alone is wrong.
-	var old := History.newest(path)
-	if not old.is_empty():
-		push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), str(old["file"]).get_file()])
-		History.note(path, "history", damaged, old["data"])
-		return old["data"]
+	var best := History.choose(path, profile_well_formed)
+	var damaged: bool = not (best["damaged"] as Array).is_empty()
+	if str(best["from"]) != "none":
+		if str(best["from"]) != "":
+			push_warning("[save] %s could not be used: the profile from %s was loaded" % [path.get_file(), str(best["file"]).get_file()])
+		History.note(path, best["from"], damaged, best["data"])
+		return best["data"]
+	# [ss-damage] A profile whose checksum alone is wrong.
 	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
 		var d := SaveManager.read_dict(path + ext, true) if FileAccess.file_exists(path + ext) else {}
 		if not d.is_empty() and _profile_shallow(d):
@@ -820,7 +811,6 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		# SignalTower.migrate took the finished checklist for an old save and gave the tower away.
 		GameState.flags["signal_tower"] = 0
 		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
-		GameState.flags["signal_explained"] = true  # the detector's first-part line
 		YardBuilds.state()["bin"] = false
 		YardBuilds.state()["bench"] = false
 	mirror_stats()
@@ -967,25 +957,10 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 ## refused the profile for good. The player is told. Not beside other worlds (their file was
 ## whole when Lumi left), and not in a profile whose index was lost (index_hold).
 static func set_aside_cut_landing(i: int) -> bool:
-	if i < 0 or i >= worlds().size() or (i == 0 and (worlds().size() > 1 or _p().has("index_hold"))):
+	if not is_cut_landing(i):
 		return false
-	var w: Dictionary = worlds()[i]
-	var slot := int(w.get("slot", -1))
-	if slot < 0 or slot == LEGACY_CHALLENGE_SLOT or w.has("last_unix"):
-		return false
-	var path := SaveManager.slot_path(slot)
-	# A power cut just after the landing leaves the file under its own name, but empty or without its end
-	# (SaveManager.SPARE_S). The Parts receipt can name the slot by then: the same slot is used again, so
-	# the arrival kit's Parts are not paid twice.
-	var cut: bool = FileAccess.file_exists(path) and not SaveManager.whole_file(path)
-	if cut and i == 0:
-		return false  # it was written once: that may be a long game, and is no first save for sure
-	if not cut and (FileAccess.file_exists(path) or slot in CampaignParts.receipt(_p()).get("slots", [])):
-		return false
-	if FileAccess.file_exists(path + SaveManager.BACKUP_EXT) or not (cut or FileAccess.file_exists(path + ".tmp")) \
-			or not SaveManager.read_world(path).is_empty():
-		return false
-	if cut:
+	var path := SaveManager.slot_path(int(worlds()[i]["slot"]))
+	if FileAccess.file_exists(path):  # cut under its own name (is_cut_landing)
 		SaveManager.set_aside(path, path)
 		if not FileAccess.file_exists(path + ".tmp"):
 			return true
@@ -995,6 +970,34 @@ static func set_aside_cut_landing(i: int) -> bool:
 		SaveManager.damage_notice = SaveManager.tr("A save file was damaged and could not be opened. It is kept, and a new game has started.")
 		SaveManager._notice_wait = SaveManager.NOTICE_DELAY
 	return true
+
+
+## Whether set_aside_cut_landing(i) would start that landing again. It moves nothing: the title asks, to
+## say so before CONTINUE is pressed.
+static func is_cut_landing(i: int) -> bool:
+	return cut_landing_in(_p(), i, SaveManager.save_dir())
+
+
+## The same for the profile `prof` with its saves in `dir`: the Profiles page asks for each card.
+static func cut_landing_in(prof: Dictionary, i: int, dir: String) -> bool:
+	var ws: Array = prof.get("worlds", [])
+	if i < 0 or i >= ws.size() or (i == 0 and (ws.size() > 1 or prof.has("index_hold"))):
+		return false
+	var w: Dictionary = ws[i]
+	var slot := int(w.get("slot", -1))
+	if slot < 0 or slot == LEGACY_CHALLENGE_SLOT or w.has("last_unix"):
+		return false
+	var path := dir.path_join("slot_%d.save" % slot)
+	# A power cut just after the landing leaves the file under its own name, but empty or without its end
+	# (SaveManager.SPARE_S). The Parts receipt can name the slot by then: the same slot is used again, so
+	# the arrival kit's Parts are not paid twice.
+	var cut: bool = FileAccess.file_exists(path) and not SaveManager.whole_file(path)
+	if cut and i == 0:
+		return false  # it was written once: that may be a long game, and is no first save for sure
+	if not cut and (FileAccess.file_exists(path) or slot in CampaignParts.receipt(prof).get("slots", [])):
+		return false
+	return not FileAccess.file_exists(path + SaveManager.BACKUP_EXT) and (cut or FileAccess.file_exists(path + ".tmp")) \
+			and SaveManager.read_world(path).is_empty()
 
 
 ## Leaves the district: its nodes stop processing first (no stray physics frames on old state).
@@ -1063,7 +1066,7 @@ static func select_world(i: int) -> bool:
 
 
 ## [O122] Recovery candidates for the title's "Recover a planet" list (read-only scan).
-const RecoveryCandidates := preload("res://systems/opus/o122/recovery_candidates.gd")
+const RecoveryCandidates := preload("res://systems/recovery_candidates.gd")
 
 
 ## [O122] Lists one orphaned world again, only after the player confirmed that exact slot on

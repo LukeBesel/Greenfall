@@ -18,6 +18,14 @@ Targets, presets, how to measure, and what the draw-call pass changed.
 - **Open:** the graphics chip of an Intel MacBook can hang. No cause found yet.
 - When you count long frames, leave out the ones that save a picture: each costs about 350 ms.
 
+### The shadow filter calls (25 Dec 2026)
+
+`RenderingServer.directional_soft_shadow_filter_set_quality` and `positional_soft_shadow_filter_set_quality` clear
+every finished pipeline of the whole game in Godot 4.7.2, also when the value is the one already set. Each new
+environment, film set and hidden preheat view called them through `Settings.apply_render_quality`. They now go
+through `Settings._set_shadow_filters`, which calls only on a change: never call them directly. Rime's film at
+100% compiled 143 pipelines in its first pictures before, 11 after (Vulkan in software, `tools/film_start.tscn`).
+
 ## Triangles on Low (22 Dec 2026)
 
 M5, 1920x1080, Low, 3D at 67%, `--fresh --orbit --no-intro --quality=0 --tri-split=DIR`.

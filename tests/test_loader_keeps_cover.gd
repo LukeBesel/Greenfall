@@ -86,3 +86,14 @@ func test_the_bar_moves_while_the_scene_file_loads() -> void:
 		last = LoadingScreen.waiting(t)
 	assert_gt(LoadingScreen.waiting(100.0), 0.14)
 	assert_lt(last, 0.18, "never past the next stage")
+
+
+## A first flight on an old Mac: nine frames of 8.5 s each while the scene file loads. The bar stood at 10%.
+func test_the_bar_keeps_the_real_time_through_long_frames() -> void:
+	var shown: float = 0.04
+	for i: int in 9:
+		shown = LoadingScreen.progress_step(shown, LoadingScreen.waiting(8.5 * float(i + 1)), 8.5)
+	assert_almost_eq(shown, LoadingScreen.waiting(76.5), 0.001, "where the time says")
+	assert_gt(shown, 0.13)
+	var run: String = FileAccess.get_file_as_string("res://ui/loading_screen.gd")
+	assert_true(run.contains("waiting((Time.get_ticks_msec() - _shown_ms) / 1000.0)"), "fed from the real clock")

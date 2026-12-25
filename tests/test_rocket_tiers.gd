@@ -159,6 +159,31 @@ func _pad() -> RocketsPanel:
 	return panel
 
 
+## The list keeps the panel of the chosen row: its button stayed grey with the old shortage.
+func test_the_launch_pad_row_follows_the_wallet() -> void:
+	GameState.flags.bench_tabs = ["rockets"]
+	GameState.orbit.rocket_owned = true
+	var pad: PadWorld = autofree(PadWorld.new())
+	var ld := ListDetail.new()
+	ld.bench = true
+	ld.world = pad
+	ld.categories = [["rocket", "Rocket"]]
+	ld.provider = func() -> Array: return BenchLists._rocket(pad)
+	add_child_autofree(ld)
+	await wait_process_frames(2)
+	ld.select_id("launch_pad")
+	var rp := ld._d_custom as RocketsPanel
+	assert_not_null(rp, "the row shows the launch pad")
+	if rp == null:
+		return
+	assert_true(rp._buy.disabled, "too few cubes")
+	_give(RocketTiers.def(2).cost)
+	ld.refresh()
+	rp = ld._d_custom as RocketsPanel
+	assert_false(rp._buy.disabled, "enough now, and the same row is still chosen")
+	assert_eq(rp._buy.text, tr("Upgrade to %s") % tr(str(RocketTiers.def(2)["name"])))
+
+
 func test_globe_bench_retains_access_to_all_bases_but_skips_hardware_on_the_drive() -> void:
 	Homeward.state().drive = 5
 	Research.grant("rocket_cargo")

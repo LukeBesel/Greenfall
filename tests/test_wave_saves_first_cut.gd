@@ -3,6 +3,8 @@ extends GutTest
 ## nothing else. The title showed CONTINUE for it, and pressing it only said the save could not be read.
 
 const HELD: String = "A save file was damaged and could not be opened. It is kept, and a new game has started."
+const AGAIN: String = "The first save of this game was cut short. The game will start from the beginning."
+const UNREADABLE: String = "Couldn’t read this save. Your files are unchanged."
 
 var _keep: Array
 var _before: Dictionary
@@ -102,6 +104,9 @@ func _cut_first_save() -> PackedByteArray:
 func test_the_new_game_starts_again_and_the_half_file_is_kept() -> void:
 	var half := _cut_first_save()
 	var path := SaveManager.slot_path()
+	assert_eq(SaveManager.title_damage(), tr(AGAIN), "the title says so before CONTINUE is pressed")
+	assert_eq(ProfilePicker.summary_text(ProfileSlots.summary(1))[0], tr(AGAIN), "and so does the card on the Profiles page")
+	assert_true(_bytes(path + ".tmp") == half, "and moves nothing for it")
 	_play(500.0)  # what a game left a moment ago still holds in memory
 	assert_true(CradleMode.select_world(0), "Continue starts the game")
 	assert_almost_eq(_cubes(), 0.0, 0.001, "from the beginning")
@@ -136,6 +141,7 @@ func test_another_profile_with_a_cut_first_save_starts_too() -> void:
 	_cut_first_save()
 	SaveManager.set_profile(2)
 	CradleMode.reload_for_profile()
+	assert_eq(ProfilePicker.summary_text(ProfileSlots.summary(1))[0], tr(AGAIN), "its card says so from another profile")
 	_play(500.0)
 	var picker := ProfilePicker.new()
 	add_child_autofree(picker)
@@ -196,6 +202,8 @@ func test_other_unreadable_saves_stay_untouched() -> void:
 	DirAccess.rename_absolute(path + ".tmp", path)
 	assert_false(CradleMode.select_world(0), "a cut file under its own name may be a long game")
 	assert_true(_bytes(path) == half)
+	assert_eq(SaveManager.title_damage(), tr(UNREADABLE), "and the title promises no new start")
+	assert_eq(ProfilePicker.summary_text(ProfileSlots.summary(1))[0], tr(UNREADABLE), "nor does the card")
 	DirAccess.rename_absolute(path, path + ".tmp")
 
 	Homeward.make_planet_world(1)

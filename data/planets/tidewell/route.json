@@ -27,6 +27,7 @@
     },
     {
       "id": "tw_salt",
+      "radio": true,
       "text": "Burn three bales for Salt",
       "short": "Burn 3 bales",
       "desc": "Press trash into bales and carry them to the scale by the bin.",
@@ -52,6 +53,7 @@
     },
     {
       "id": "tw_keepsake",
+      "radio": true,
       "text": "Find a keepsake on Tidewell",
       "short": "Find a keepsake",
       "desc": "Someone left their things behind here. The first is under the trash near Saltpan Landing.",
@@ -94,6 +96,7 @@
     },
     {
       "id": "tw_hex25",
+      "radio": true,
       "text": "Clean 25 hexes on Tidewell",
       "short": "Clean 25 hexes",
       "desc": "Clear hexes near a base. Its crew carries on when you fly.",
@@ -242,6 +245,7 @@
     },
     {
       "id": "tw_pct10",
+      "radio": true,
       "text": "Clean 2% of Tidewell",
       "short": "Tidewell to 2%",
       "desc": "Clear the marked hex. Robots at every base help too.",
@@ -294,6 +298,7 @@
     },
     {
       "id": "tw_pct15",
+      "radio": true,
       "text": "Clean 4% of Tidewell",
       "short": "Tidewell to 4%",
       "desc": "Follow the marker to more trash. Each clean hex helps the reef.",
@@ -321,6 +326,7 @@
     },
     {
       "id": "tw_pct20",
+      "radio": true,
       "text": "Clean 6% of Tidewell",
       "short": "Tidewell to 6%",
       "desc": "Keep clearing hexes near any base. The crews keep going while you follow the story.",
@@ -347,6 +353,7 @@
     },
     {
       "id": "tw_mail_boat",
+      "radio": true,
       "text": "Get the old mail boat going",
       "short": "The mail boat",
       "desc": "It lies on the water off your first base. Follow the marker to it.",
@@ -361,6 +368,7 @@
     },
     {
       "id": "tw_mail_reef",
+      "radio": true,
       "text": "Sail the mail to Coral Reach",
       "short": "Mail to Coral Reach",
       "desc": "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells.",
@@ -376,6 +384,7 @@
     },
     {
       "id": "tw_mail_quay",
+      "radio": true,
       "text": "Sail the mail to North Quay",
       "short": "Mail to North Quay",
       "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
@@ -391,6 +400,7 @@
     },
     {
       "id": "tw_mail_ferry",
+      "radio": true,
       "text": "Sail the mail to the Old Ferry Dock",
       "short": "Mail to the ferry dock",
       "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
@@ -406,6 +416,7 @@
     },
     {
       "id": "tw_mail_barge",
+      "radio": true,
       "text": "Sail the mail to the Ore Barge",
       "short": "Mail to the Ore Barge",
       "desc": "The longest stretch. Raise the bells and pick up the lost sacks.",
@@ -421,6 +432,7 @@
     },
     {
       "id": "tw_mail_hill",
+      "radio": true,
       "text": "Sail the mail to Pim's Hill",
       "short": "Mail to Pim's Hill",
       "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
@@ -436,6 +448,7 @@
     },
     {
       "id": "tw_mail_bell",
+      "radio": true,
       "text": "Sail out to the big bell",
       "short": "Out to the big bell",
       "desc": "It stands out at sea, halfway home. Follow the floats.",
@@ -451,6 +464,7 @@
     },
     {
       "id": "tw_mail_home",
+      "radio": true,
       "text": "Bring the mail boat home",
       "short": "The last letter",
       "desc": "Follow the floats back to your first base. One letter is left.",
@@ -472,6 +486,7 @@
     },
     {
       "id": "tw_song_boat",
+      "radio": true,
       "text": "Take the mail boat out",
       "short": "A song",
       "desc": "Something sings on the harbour radio, and it comes from under the water. The mail boat lies at your first base.",
@@ -486,6 +501,7 @@
     },
     {
       "id": "tw_song_1",
+      "radio": true,
       "text": "Follow the song over the sea",
       "short": "Follow the song",
       "desc": "Sail and listen. The rings on the water come from the song's side.",
@@ -500,6 +516,7 @@
     },
     {
       "id": "tw_song_2",
+      "radio": true,
       "text": "Follow the song further out",
       "short": "Further out",
       "desc": "Sail and listen. The rings on the water come from the song's side.",
@@ -514,6 +531,7 @@
     },
     {
       "id": "tw_song_3",
+      "radio": true,
       "text": "Find out where the song ends",
       "short": "Where it ends",
       "desc": "Sail and listen. The rings on the water come from the song's side.",
@@ -528,6 +546,7 @@
     },
     {
       "id": "tw_song_free",
+      "radio": true,
       "text": "Cut the whale out of the nets",
       "short": "The nets",
       "desc": "Follow the floats. Bring the boat slowly alongside and cut the net.",
@@ -542,6 +561,7 @@
     },
     {
       "id": "tw_song_breath",
+      "radio": true,
       "text": "Keep the water clear while the whale breathes",
       "short": "Let it breathe",
       "desc": "Push the drifting trash away from the whale with the bow.",
@@ -556,6 +576,7 @@
     },
     {
       "id": "tw_song_feed",
+      "radio": true,
       "text": "Herd the fish together for the whale",
       "short": "A meal",
       "desc": "Sail round and round the shoal, so that the fish bunch up.",
@@ -570,6 +591,7 @@
     },
     {
       "id": "tw_song_bells",
+      "radio": true,
       "text": "Lead the whale past the old bells",
       "short": "Lead the whale",
       "desc": "Sail slowly ahead. It follows the boat.",
@@ -584,6 +606,7 @@
     },
     {
       "id": "tw_song_horn",
+      "radio": true,
       "text": "Answer the song with the boat's horn",
       "short": "Sing back",
       "desc": "Turn the bow to where the answer comes from and sound the horn.",
@@ -598,6 +621,7 @@
     },
     {
       "id": "tw_song_deep",
+      "radio": true,
       "text": "Bring the whale to deep water",
       "short": "Deep water",
       "desc": "The last stretch, out to deep water. It is right behind you.",
@@ -612,6 +636,7 @@
     },
     {
       "id": "tw_song_log",
+      "radio": true,
       "text": "Take the whale log to North Quay",
       "short": "The whale log",
       "desc": "The school's box still hangs on the landing at North Quay. Follow the floats.",
@@ -626,6 +651,7 @@
     },
     {
       "id": "tw_grove_load",
+      "radio": true,
       "text": "Load the young mangroves at North Quay",
       "short": "Young mangroves",
       "desc": "A tray of them waits on the landing at North Quay. The mail boat comes along.",
@@ -640,6 +666,7 @@
     },
     {
       "id": "tw_grove_1",
+      "radio": true,
       "text": "Plant the mangroves on Chair Islet",
       "short": "Chair Islet",
       "desc": "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair.",
@@ -654,6 +681,7 @@
     },
     {
       "id": "tw_grove_2",
+      "radio": true,
       "text": "Plant the mangroves on Sign Islet",
       "short": "Sign Islet",
       "desc": "Sail on, clear the marked hexes and plant. Somebody left a sign there.",
@@ -668,6 +696,7 @@
     },
     {
       "id": "tw_grove_3",
+      "radio": true,
       "text": "Plant the mangroves on Kettle Islet",
       "short": "Kettle Islet",
       "desc": "It lies close by. Clear the marked hexes, plant, and see to the stove.",
@@ -682,6 +711,7 @@
     },
     {
       "id": "tw_grove_4",
+      "radio": true,
       "text": "Plant the mangroves on Turtle Islet",
       "short": "Turtle Islet",
       "desc": "Sail on, clear the marked hexes and plant. Something is caught in a net there.",
@@ -696,6 +726,7 @@
     },
     {
       "id": "tw_grove_5",
+      "radio": true,
       "text": "Plant the mangroves on Hat Islet",
       "short": "Hat Islet",
       "desc": "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind.",
@@ -710,6 +741,7 @@
     },
     {
       "id": "tw_grove_quay",
+      "radio": true,
       "text": "Bring Mr. Haddow's hat back to North Quay",
       "short": "The hat",
       "desc": "It belongs on the landing at the quay, by the trees he planted.",
@@ -724,6 +756,7 @@
     },
     {
       "id": "tw_lost_log",
+      "radio": true,
       "text": "Read the ferry's log at the Old Ferry Dock",
       "short": "The ferry's log",
       "desc": "It lies open on the landing. The mail boat comes along.",
@@ -738,6 +771,7 @@
     },
     {
       "id": "tw_lost_1",
+      "radio": true,
       "text": "Take a bearing from Red Cape",
       "short": "Bearing: Red Cape",
       "desc": "Sail to the lookout and look through the spyglass. Find the sea mark its note describes.",
@@ -752,6 +786,7 @@
     },
     {
       "id": "tw_lost_2",
+      "radio": true,
       "text": "Take a bearing from Long Neck",
       "short": "Bearing: Long Neck",
       "desc": "The second lookout. Look for the two white posts out at sea.",
@@ -766,6 +801,7 @@
     },
     {
       "id": "tw_lost_3",
+      "radio": true,
       "text": "Take a bearing from Gull Head",
       "short": "Bearing: Gull Head",
       "desc": "The last lookout. This note counts in fingers, and the spyglass shows them.",
@@ -780,6 +816,7 @@
     },
     {
       "id": "tw_lost_chart",
+      "radio": true,
       "text": "Mark the crossing on the sea chart",
       "short": "Mark the crossing",
       "desc": "The chart lies at the lookout on Gull Head. Mark the spot where the lines meet.",
@@ -794,6 +831,7 @@
     },
     {
       "id": "tw_lost_sound",
+      "radio": true,
       "text": "Find the wreck with the sounding line",
       "short": "The sounding line",
       "desc": "Sail into the ring of floats and stop. Lower the line in different places. The shallower, the closer.",
@@ -808,6 +846,7 @@
     },
     {
       "id": "tw_lost_raise",
+      "radio": true,
       "text": "Bring up what the Marigold left behind",
       "short": "The Marigold",
       "desc": "Stop over the wreck and look down through the water glass. Three things to lift with the hook.",
@@ -822,6 +861,7 @@
     },
     {
       "id": "tw_lost_home",
+      "radio": true,
       "text": "Hang the Marigold's bell at the Old Ferry Dock",
       "short": "Hang up the bell",
       "desc": "Bring the bell and the list home to the ferry's own landing.",
@@ -842,6 +882,7 @@
     },
     {
       "id": "tw_wind_warn",
+      "radio": true,
       "text": "Hear the storm warning at the Pan Light",
       "short": "Storm warning",
       "desc": "The radio plays a different call. The storm board stands at the foot of the light at your first base.",
@@ -856,6 +897,7 @@
     },
     {
       "id": "tw_wind_1",
+      "radio": true,
       "text": "Make a first island ready for the storm",
       "short": "The first island",
       "desc": "Fly to the island you picked on the storm chart. Follow the marker and make everything fast.",
@@ -870,6 +912,7 @@
     },
     {
       "id": "tw_wind_2",
+      "radio": true,
       "text": "Make a second island ready",
       "short": "The second island",
       "desc": "The storm board at the Pan Light shows which islands are waiting. Any order will do.",
@@ -884,6 +927,7 @@
     },
     {
       "id": "tw_wind_3",
+      "radio": true,
       "text": "Make a third island ready",
       "short": "The third island",
       "desc": "Fly to the next island and make everything fast.",
@@ -898,6 +942,7 @@
     },
     {
       "id": "tw_wind_4",
+      "radio": true,
       "text": "Make a fourth island ready",
       "short": "The fourth island",
       "desc": "Fly to the next island and make everything fast.",
@@ -912,6 +957,7 @@
     },
     {
       "id": "tw_wind_5",
+      "radio": true,
       "text": "Make the last island ready",
       "short": "The last island",
       "desc": "One more. Then go home to the Pan Light.",
@@ -926,6 +972,7 @@
     },
     {
       "id": "tw_wind_watch",
+      "radio": true,
       "text": "Sit out the storm at the Pan Light",
       "short": "The night at the light",
       "desc": "Light the lamp from the storm board at its foot. Everything you made fast will hold.",
@@ -940,6 +987,7 @@
     },
     {
       "id": "tw_wind_shore",
+      "radio": true,
       "text": "Look for what the sea washed up",
       "short": "After the storm",
       "desc": "The storm took nothing. It left a few things on the beach. Look where the gulls circle.",
@@ -954,6 +1002,7 @@
     },
     {
       "id": "tw_wind_lamp",
+      "radio": true,
       "text": "Hang Ruth's lantern at the Pan Light",
       "short": "Ruth's lantern",
       "desc": "It belongs on the hook of the storm board, at the foot of the light.",
@@ -982,6 +1031,7 @@
     },
     {
       "id": "tw_pct25",
+      "radio": true,
       "text": "Clean 25% of Tidewell",
       "short": "Tidewell to 25%",
       "desc": "Clear the marked hexes. The harbour is answered, so then we can fly to Rime.",
@@ -1015,7 +1065,7 @@
       "type": "planet_pct",
       "target": 0.2,
       "reward": {
-        "cubes": 30000,
+        "cubes": 1500000000,
         "parts": 150
       },
       "lines": [
@@ -1029,7 +1079,7 @@
       "type": "planet_pct",
       "target": 0.3,
       "reward": {
-        "cubes": 50000,
+        "cubes": 3000000000,
         "parts": 300
       },
       "desc": "Clear marked hexes near any base. Robots at every base help too.",
@@ -1045,7 +1095,7 @@
       "type": "planet_pct",
       "target": 0.5,
       "reward": {
-        "cubes": 80000,
+        "cubes": 5000000000,
         "parts": 300
       },
       "lines": [
@@ -1060,7 +1110,7 @@
       "type": "planet_pct",
       "target": 0.75,
       "reward": {
-        "cubes": 120000,
+        "cubes": 8000000000,
         "parts": 400
       },
       "lines": [
@@ -1075,7 +1125,7 @@
       "type": "planet_pct",
       "target": 1.0,
       "reward": {
-        "cubes": 200000,
+        "cubes": 12000000000,
         "parts": 600
       },
       "lines": [

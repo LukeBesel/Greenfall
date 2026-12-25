@@ -135,10 +135,16 @@ func _cam_rig(wall_behind_m: float, wall_size: Vector3) -> Array:
 
 
 # A wall 1.5 m behind Lumi: the camera climbs it and looks down at him from a usable distance,
-# instead of sitting 1.2 m away in the back of his head.
+# instead of sitting 1.2 m away in the back of his head. The wall comes behind him by a turn: a view
+# placed in front of one (a landing, Continue) stands at that slope from the start.
 func test_camera_climbs_a_wall_close_behind() -> void:
 	var rig: Array = await _cam_rig(1.5, Vector3(30, 30, 4))
 	var cam: SphereCam = rig[0]
+	assert_gt(cam._arm, 2.2, "placed there, the arm is %.2f m at once" % cam._arm)
+	cam.reset_frame(Vector3(0, 0, 1))  # the wall is before him, the camera in the open
+	assert_almost_eq(cam._tilt, 0.0, 0.001, "nothing to climb yet")
+	cam.frame = SphereMath.basis_from_up_fwd(Vector3.UP, Vector3(0, 0, -1))
+	cam.update_camera(1.0 / 60.0)
 	var first: float = cam._arm
 	assert_lt(first, 1.6, "the plain arm is cut short by the wall")
 	for k: int in 180:

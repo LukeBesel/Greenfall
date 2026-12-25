@@ -291,6 +291,7 @@ func _beat_memory() -> bool:
 	c.world = world
 	world.add_child(c)
 	c.begin()
+	StoryScene.stand_still(world)
 	var p: Vector3 = (world.patch as Node3D).global_position
 	var model: PatchModel = _model()
 	var up: Vector3 = WorldUp.at(world, p)  # [orbE] local up on a round planet
@@ -398,6 +399,7 @@ func _beat_ark_star() -> void:
 		sd.frozen = true
 		sd.time_of_day = 0.02
 	var patch: Node3D = world.patch
+	StoryScene.stand_still(world)  # the screen is black now
 	var p: Vector3 = patch.global_position
 	var model: PatchModel = _model()
 	# Low behind Lumi, looking up past it at the sky.

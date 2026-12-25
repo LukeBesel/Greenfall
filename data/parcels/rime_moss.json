@@ -33,7 +33,7 @@
   "thaw_why": "The warm water is in. It melts the ice from the pipe outward.",
   "warm_lines": ["Look at the steam, Lumi. The whole pool is warm.", "Now the kelp and the moss can have it."],
   "free": "Let the plants go into the pool",
-  "free_why": "Stand at the pool's edge and press E.",
+  "free_why": "Stand at the pool's edge and press {interact}.",
   "free_prompt": "let the plants go",
   "last": ["There they go. All the way across.", "Kelp from Tidewell, under a sky full of ice.", "This pool won't freeze again. Something lives in it now."],
   "done": "The green pool stays warm."

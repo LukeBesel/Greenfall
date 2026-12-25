@@ -55,6 +55,22 @@ static func face(weight: String = "regular", tracking: int = 0) -> Font:
 	return v
 
 
+## The same faces for letters that stand in the world: with mipmaps, so that a small line on a sign
+## a few steps off stays a soft line instead of breaking up into bits. (A copy: the screens keep
+## theirs sharp.)
+static func sign_face(weight: String = "medium", tracking: int = 0) -> Font:
+	var key: String = "sign:%s:%d" % [weight, tracking]
+	if not _faces.has(key):
+		var v := (face(weight, tracking) as FontVariation).duplicate() as FontVariation
+		var file := v.base_font as FontFile
+		if file:
+			file = file.duplicate() as FontFile
+			file.generate_mipmaps = true
+			v.base_font = file
+		_faces[key] = v
+	return _faces[key]
+
+
 ## The body font of every themed control (Barlow Regular, a hair of tracking for small sizes).
 static func font() -> FontVariation:
 	if _font == null:

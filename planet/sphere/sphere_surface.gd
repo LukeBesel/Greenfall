@@ -55,12 +55,17 @@ func project(p: Vector3, lift: float = 0.0) -> Vector3:
 
 ## Terrain normal at unit direction `dir` (equals `dir` on a smooth sphere).
 func ground_normal(dir: Vector3) -> Vector3:
+	return normal_at(dir, ground(dir)) if height_fn.is_valid() else dir
+
+
+## [perf] The same for a caller who has the ground point under `dir` already (`p0`): each height is
+## a walk through the planet's noise and its cells.
+func normal_at(dir: Vector3, p0: Vector3) -> Vector3:
 	if not height_fn.is_valid():
 		return dir
 	var t1: Vector3 = SphereMath.any_perpendicular(dir)
 	var t2: Vector3 = dir.cross(t1)
 	var a: float = normal_step / radius
-	var p0: Vector3 = ground(dir)
 	var p1: Vector3 = ground((dir + t1 * a).normalized())
 	var p2: Vector3 = ground((dir + t2 * a).normalized())
 	var n: Vector3 = (p1 - p0).cross(p2 - p0)

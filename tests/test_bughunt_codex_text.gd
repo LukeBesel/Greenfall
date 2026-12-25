@@ -8,6 +8,7 @@ const LANGS: Array[String] = ["de", "ja"]
 var _flags: Dictionary
 var _was_enabled: bool
 var _locale: String
+var _said: Array[Dictionary]
 
 
 func before_all() -> void:
@@ -15,6 +16,9 @@ func before_all() -> void:
 	SaveManager.enabled = false
 	_locale = TranslationServer.get_locale()
 	_flags = GameState.flags.duplicate(true)
+	# "Said lately" repeats lines as they were said. What earlier tests said in English is no leftover.
+	_said = SaidLately.lines.duplicate(true)
+	SaidLately.lines.clear()
 
 
 func after_each() -> void:
@@ -26,6 +30,7 @@ func after_all() -> void:
 	TranslationServer.set_locale(_locale)
 	GameState.flags = _flags
 	SaveManager.enabled = _was_enabled
+	SaidLately.lines = _said
 
 
 func _unlock_all() -> void:

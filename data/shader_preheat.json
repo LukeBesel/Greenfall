@@ -139,6 +139,9 @@
 			"100f",
 			"f"
 		],
+		"{\"normal_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
+			"101f"
+		],
 		"{\"rim_enabled\":true}": [
 			"2000101f"
 		],
@@ -182,6 +185,9 @@
 			"2000101f",
 			"1007",
 			"f"
+		],
+		"{\"cull_mode\":2,\"disable_receive_shadows\":true,\"shading_mode\":0,\"transparency\":1,\"vertex_color_use_as_albedo\":true}": [
+			"9"
 		]
 	},
 	"later_materials": [
@@ -195,9 +201,9 @@
 		},
 		{
 			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"shading_mode": 0,
-			"transparency": 1
+			"billboard_mode": 1.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0
 		},
 		{
 			"billboard_mode": 1.0,
@@ -210,6 +216,12 @@
 			"distance_fade_mode": 1.0,
 			"shading_mode": 0.0,
 			"transparency": 1.0
+		},
+		{
+			"billboard_mode": 3,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"blend_mode": 1.0,
@@ -265,11 +277,18 @@
 			"transparency": 1.0
 		},
 		{
+			"cull_mode": 2,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
 			"cull_mode": 2.0,
 			"transparency": 1.0
 		},
 		{
-			"cull_mode": 2,
+			"cull_mode": 2.0,
 			"uv1_triplanar": true
 		},
 		{
@@ -289,34 +308,39 @@
 			"vertex_color_use_as_albedo": true
 		},
 		{
+			"normal_enabled": true,
+			"vertex_color_is_srgb": true,
+			"vertex_color_use_as_albedo": true
+		},
+		{
 			"normal_enabled": true
 		},
 		{
 			"rim_enabled": true,
-			"transparency": 1
+			"transparency": 1.0
 		},
 		{
 			"shading_mode": 0.0,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"texture_filter": 5,
-			"transparency": 2,
+			"texture_filter": 5.0,
+			"transparency": 2.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"texture_filter": 5,
+			"texture_filter": 5.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"transparency": 1,
+			"transparency": 1.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"transparency": 1,
+			"transparency": 1.0,
 			"vertex_color_use_as_albedo": true
 		},
 		{
@@ -333,9 +357,14 @@
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/lumi_icon.gdshader",
 		"res://art/shaders/rain_puddle.gdshader",
+		"res://art/shaders/snow_flake.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
+		"res://art/shaders/weather_drift.gdshader",
+		"res://art/shaders/weather_veil.gdshader",
+		"res://art/shaders/weather_verdance_mist.gdshader",
+		"res://art/shaders/weather_verdance_piece.gdshader",
 		"res://art/shaders/worker_far.gdshader",
 		"res://art/shaders/worker_wheel.gdshader",
 		"res://robots/worker_tool.gdshader",
@@ -741,16 +770,16 @@
 		{},
 		{
 			"ao_enabled": true,
-			"metallic_texture_channel": 2,
+			"metallic_texture_channel": 2.0,
 			"normal_enabled": true,
-			"roughness_texture_channel": 1
+			"roughness_texture_channel": 1.0
 		},
 		{
 			"billboard_keep_scale": true,
-			"billboard_mode": 1,
-			"cull_mode": 2,
-			"shading_mode": 0,
-			"transparency": 1,
+			"billboard_mode": 1.0,
+			"cull_mode": 2.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
 		}

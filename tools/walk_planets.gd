@@ -679,6 +679,7 @@ static func _reload(so: SliceOrbit) -> SliceOrbit:
 	_check(menu != null, "back at the title with Continue")
 	if menu == null:
 		return null
+	await Loader.wait_done()  # on a slow Mac the click was lost under the loading picture
 	await tree.create_timer(1.5).timeout
 	await _click(tree, menu.get("_continue") as Button)
 	DevHooks.args.erase("menu")

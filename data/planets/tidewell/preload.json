@@ -1,5 +1,5 @@
 {
- "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/).",
+ "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
  "shaders": [
   "res://planet/planets/tidewell/finish_sea.gdshader",
   "res://planet/planets/tidewell/finish_under.gdshader",
@@ -9,8 +9,23 @@
   "res://planet/planets/tidewell/finish_shaft.gdshader",
   "res://planet/planets/tidewell/finish_beam.gdshader",
   "res://planet/planets/tidewell/finish_glint.gdshader",
-  "res://planet/planets/tidewell/outskirts_track.gdshader"
+  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader"
  ],
+  "later_shaders": [
+    "res://art/shaders/fauna_sea.gdshader",
+    "res://art/shaders/fauna.gdshader",
+    "res://planet/planets/tidewell/whale_skin.gdshader",
+    "res://planet/planets/tidewell/whale_net.gdshader",
+    "res://planet/planets/tidewell/whale_shadow.gdshader",
+    "res://planet/planets/tidewell/whale_foam.gdshader"
+  ],
+  "later_layouts": {
+    "res://art/shaders/fauna_sea.gdshader": ["7f0df"],
+    "res://art/shaders/fauna.gdshader": ["7f0df"],
+    "res://planet/planets/tidewell/whale_skin.gdshader": ["f05f"],
+    "res://planet/planets/tidewell/whale_net.gdshader": ["f05f"],
+    "res://planet/planets/tidewell/whale_shadow.gdshader": ["f05f"]
+  },
   "film_shaders": [
     "res://planet/planets/tidewell/finish_sky.gdshader",
     "res://story/finish/look_back.gdshader"

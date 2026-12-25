@@ -1,6 +1,6 @@
 class_name RobotParts
 extends RefCounted
-## [ui2] Salvaged robot parts are Parts now. The detector, robot salvage, events, Lumi Level
+## [ui2] Salvaged robot parts are Parts now. Lumi's scoop, robot salvage, events, Lumi Level
 ## rewards and the Requests track still roll a part type and a rarity (for the toast and the
 ## "parts_found" stat), but what the player gets is Parts at the rarity's value
 ## (data/parts.json rarities[].parts: Rusty 10, Worn 25, Restored 60, Vintage 150, Legendary 450).

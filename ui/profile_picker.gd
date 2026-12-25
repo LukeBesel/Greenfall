@@ -204,6 +204,8 @@ func _wealth(words: String, planet: String) -> Control:
 
 ## Two summary lines for a slot (pure): play time, worlds, current world; district and Bloom %.
 static func summary_text(s: Dictionary) -> Array[String]:
+	if s.get("starts_again", false):  # as the title says it (SaveManager.title_damage)
+		return [TranslationServer.translate("The first save of this game was cut short. The game will start from the beginning."), ""]
 	if s.get("unreadable", false):
 		return [TranslationServer.translate("Couldn’t read this save. Your files are unchanged."), ""]
 	if bool(s.get("empty", true)):

@@ -68,6 +68,9 @@ It scans:
   `wren_lines.json`, the `wren` pools in `events.json`,
   and memory-shard `kind`s. Data-only files (`assets.json`, `steam.json`, tuning files) are skipped.
   When a new JSON file or field is player-facing, add it to `JSON_RULES`.
+  A planet's own files are read too: `data/planets/<id>/*.json` (`marks.json`, `odd_finds.json`, ...),
+  `data/planets/<id>/fun/`, `planet/planets/<id>/fun_*.json` and `data/wakes/`. The fields of `fun/` and
+  `data/wakes/` are in `FOLDER_RULES`. `python3 -m unittest discover -s tests -p test_extract_strings.py` checks it.
 
 Rerun it after any text change. Existing translations are kept, new msgids are added empty, and
 msgids that disappeared stay at the end of each `.po` as obsolete `#~` entries (Poedit and Weblate
@@ -194,7 +197,7 @@ plain words a child can read. Rules for every string, in English and in every tr
 - Short and concrete. Say the one fact. No filler, no exclamation mark unless something
   really happened. Dry humour belongs in finds, letters, signs and small talk, never in instructions. Never say what the screen already shows, and never say a thing twice (a WREN
   line must not repeat its card).
-- **WREN** is the ark's mind: three hundred years awake, tired, kind. Short whole sentences to
+- **WREN** is "he" in every language, like Lumi and Juno (Lucas's rule; `tests/test_wren_is_he.gd`). The ark's mind: three hundred years awake, tired, kind. Short whole sentences to
   Lumi (informal address). He says what he sees from up there and what it means to him. He is
   not a mascot: no jokes about himself, no stammering dots (the subtitle's glitch shows the weak
   signal).

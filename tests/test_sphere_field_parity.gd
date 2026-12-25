@@ -33,7 +33,6 @@ func test_an_old_saves_dug_up_parts_are_kept_as_they_came() -> void:
 	assert_true(f.apply_dict({"seed": 4471, "parts_found": Marshalls.raw_to_base64(old.to_byte_array())}))
 	for c: int in cs:
 		f.materialize(c)
-	assert_eq(f.part_pos.size(), 0, "nothing is buried")
 	assert_eq(Marshalls.base64_to_raw(str(f.to_dict()["parts_found"])).to_int32_array(), old)
 
 

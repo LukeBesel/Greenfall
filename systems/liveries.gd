@@ -79,15 +79,36 @@ static func build(id: String) -> Node3D:
 	return n
 
 
-## Small per-frame motion (the halo turns, the pennant flutters).
+## Whether any robot can wear the halo: the fleet's livery, or one robot kind's own choice.
+static func halo_worn() -> bool:
+	if equipped() == "livery_halo":
+		return true
+	var designs: Variant = GameState.flags.get("robot_designs")
+	if designs is Dictionary:
+		for d: Variant in (designs as Dictionary).values():
+			if d is Dictionary and str((d as Dictionary).get("livery", "")) == "livery_halo":
+				return true
+	return false
+
+
+## Small per-frame motion: the halo turns. A round planet's robots are the crew's records; only
+## the near ones have a body.
 static func animate(fleet: Fleet, t: float) -> void:
-	if fleet == null or equipped() == "":
+	if fleet == null or not halo_worn():
+		return
+	if fleet is SphereFleet:
+		var crew: SphereCrew = (fleet as SphereFleet).crew
+		if not is_instance_valid(crew):
+			return
+		for unit: Dictionary in crew._near_list:
+			_turn_halo(unit["bot"] as Node3D, t, float(unit["slot"]))
 		return
 	for r: Robot in fleet.robots():
-		var n: Node3D = r.get_node_or_null(NODE_NAME) as Node3D
-		if n == null:
-			continue
-		var h: Node3D = n.get_node_or_null("Halo") as Node3D
-		if h:
-			h.rotation.y = t * 1.1
-			h.position.y = 1.45 + sin(t * 2.0 + r.position.x) * 0.04
+		_turn_halo(r, t, r.position.x)
+
+
+static func _turn_halo(robot: Node3D, t: float, phase: float) -> void:
+	var h: Node3D = robot.get_node_or_null(NODE_NAME + "/Halo") as Node3D
+	if h:
+		h.rotation.y = t * 1.1
+		h.position.y = 1.45 + sin(t * 2.0 + phase) * 0.04

@@ -31,6 +31,8 @@ func _ready() -> void:
 		tick.process_mode = Node.PROCESS_MODE_ALWAYS
 		tick.where = func() -> String: return "at %.0f m from start" % so.globe.grid.great_circle_m(_lumi().global_position, _hitch_from)
 		add_child(tick)
+	if DevHooks.has("base-return"):  # how long the game stands still while a base goes up (tools/base_return.gd)
+		so.w.add_child.call_deferred((load("res://tools/base_return.gd") as GDScript).new())
 	if DevHooks.has("orbit-walk") and not DevHooks.has("orbit-scoop"):
 		_lap_on = true
 		_lap_start = _lumi().global_position

@@ -281,6 +281,8 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 			var off := Vector3(rng.randf_range(-7.0, 7.0), -0.4, rng.randf_range(-4.0, 4.0))
 			var s: float = rng.randf_range(2.2, 3.6)
 			tb.add(OchreProps.boulder(8 + k % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.6, s * 0.45, s)), Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)) * off), rock_mat(), SAND)
+	if not await OchreSites.breathe(site, "truck"):
+		return {}
 	OchreSites._avoid.append([Vector2(-19.0, -18.0), 15.0])
 	var b := KitMesh.Builder.new(8800 + stage, OchreSites.KIT_PALETTE, st)
 	var marks: SurfaceTool = OchreSites.marks_begin()
@@ -300,11 +302,21 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	else:
 		KitProps.debris(b, KitMesh.xf(Vector3(6.0, 0, 6.0)), 10.0, 30)
 	OchreSites._avoid.append([Vector2(tk.x, tk.z), 7.0])
+	if not await OchreSites.breathe(site, "fuel tank"):
+		return {}
 	_fuel_island(site, b, tb, marks, f, stage)
+	if not await OchreSites.breathe(site, "fuel island"):
+		return {}
 	_diner(site, b, f * Vector3(14.0, 0, -10.2), STOP_YAW, stage)
+	if not await OchreSites.breathe(site, "diner"):
+		return {}
 	_tyre_stack(b, tb, Vector3(-28.5, 0, 4.5), stage)
 	_stop_tracks(marks, f, Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)), stage)
+	if not await OchreSites.breathe(site, "tyres"):
+		return {}
 	tb.flush(site, true, 900.0)
+	if not await OchreSites.breathe(site, "truck meshes"):
+		return {}
 	OchreSites.marks_commit(site, marks)
 	# Salvage crates and drums by the diner's back wall, bollards where the lane meets the yard.
 	KitProps.crate_stack(b, KitMesh.xf(OchreSites.on_sand(f * Vector3(21.5, 0, -11.5)), Vector3(0, 25, 0)), 5, st)
@@ -318,6 +330,8 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 			KitProps.planter(b, KitMesh.xf(OchreSites.on_sand(Vector3(-4.0 + k * 3.0, 0, 18.0))), 2.2, st)
 	var sign_at := Vector3(30.0, 0, 8.0)
 	OchreLandmarks.sign_pylon(site, b, sign_at, atan2(-sign_at.x, -sign_at.z) + 0.5, stage)
+	if not await OchreSites.breathe(site, "sign"):
+		return {}
 	OchreSites._kit_commit(site, b, stage, "TruckStop")
 	var front: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(4.6, 0, 0)
 	return {"pos": front, "top": Vector3(-19.0, 0, -18.0) + Basis(Vector3.UP, -0.55) * Vector3(2.1, 13.4, 0.0)}

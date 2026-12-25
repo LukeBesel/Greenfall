@@ -1,0 +1,26 @@
+{
+ "Make bales anywhere. Press when the check appears and they make the most at the scale.": {
+  "de": "Mach überall Ballen. Drück, wenn der Haken erscheint, dann bringen sie an der Waage am meisten.",
+  "es": "Haz pacas en cualquier sitio. Pulsa al ver la marca para que den lo máximo en la báscula.",
+  "fr": "Fais des balles où tu veux. Appuie quand la coche apparaît pour qu'elles rapportent le plus à la balance.",
+  "ja": "どこでもベールを作れる。チェックマークが出たときに圧縮すると、はかりでの稼ぎが一番多くなる。",
+  "pt_BR": "Faça fardos em qualquer lugar. Aperte quando a marca aparecer para eles renderem o máximo na balança.",
+  "zh_CN": "随时随地压捆包。出现对勾时按下，捆包在磅秤上得到的方块最多。"
+ },
+ "Press {cube} to bale. On the check, it makes the most.": {
+  "de": "Mit {cube} pressen. Beim Haken bringt der Ballen am meisten.",
+  "es": "Pulsa {cube} para prensar. Si aciertas en la marca, da lo máximo.",
+  "fr": "Appuie sur {cube} pour presser. Sur la coche, ça rapporte le plus.",
+  "ja": "{cube}でベールを作る。チェックが出たときに押すと、キューブが一番多くなる。",
+  "pt_BR": "Aperte {cube} para prensar. Se acertar a marca, rende o máximo.",
+  "zh_CN": "按 {cube} 压捆包。赶在对勾出现时按，方块最多。"
+ },
+ "Bales make +%d%%": {
+  "de": "Ballen bringen +%d %%",
+  "es": "Las pacas dan un +%d%%",
+  "fr": "Les balles rapportent +%d %%",
+  "ja": "ベールの価値 +%d%%",
+  "pt_BR": "Fardos rendem +%d%%",
+  "zh_CN": "捆包收益 +%d%%"
+ }
+}

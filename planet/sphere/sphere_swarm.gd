@@ -47,38 +47,34 @@ func _rebuild() -> void:
 		(_buckets[k] as Array).append(b)
 
 
-## Unit directions of other bots within `radius_m` (bucketed; exact distance filtered later).
-func neighbors(me: SphereBot, radius_m: float) -> Array:
-	_rebuild()
-	var out: Array = []
-	var k: Vector3i = _key(me.dir)
-	var lim: float = radius_m / surface.radius
-	for dx: int in [-1, 0, 1]:
-		for dy: int in [-1, 0, 1]:
-			for dz: int in [-1, 0, 1]:
-				var arr: Variant = _buckets.get(k + Vector3i(dx, dy, dz))
-				if arr == null:
-					continue
-				for b: SphereBot in arr:
-					if b != me and me.dir.angle_to(b.dir) < lim:
-						out.append(b.dir)
-	return out
+## How far a robot may have driven since this frame's buckets were filled (m).
+const DRIVEN_M: float = 2.0
 
 
-## [orbC] Like neighbors(), but the bots themselves (their heading and speed matter for avoidance).
+## [orbC] The other bots within `radius_m` (bucketed; the exact distance is tested here): the bots
+## themselves, as their heading and speed matter for avoidance.
+## [perf] A match is within radius_m along each axis too, so only the buckets that far away are
+## looked up, about 11 of the 27 round it for the 8 m every robot asks for, and in the same order.
 func neighbor_bots(me: SphereBot, radius_m: float) -> Array[SphereBot]:
 	_rebuild()
 	var out: Array[SphereBot] = []
-	var k: Vector3i = _key(me.dir)
+	var d: Vector3 = me.dir
+	var k: Vector3i = _key(d)
 	var lim: float = radius_m / surface.radius
-	for dx: int in [-1, 0, 1]:
-		for dy: int in [-1, 0, 1]:
-			for dz: int in [-1, 0, 1]:
-				var arr: Variant = _buckets.get(k + Vector3i(dx, dy, dz))
+	var s: float = surface.radius / bucket_m
+	var reach: float = (radius_m + DRIVEN_M) / bucket_m
+	var y0: int = maxi(floori(d.y * s - reach), k.y - 1)
+	var y1: int = mini(floori(d.y * s + reach), k.y + 1)
+	var z0: int = maxi(floori(d.z * s - reach), k.z - 1)
+	var z1: int = mini(floori(d.z * s + reach), k.z + 1)
+	for x: int in range(maxi(floori(d.x * s - reach), k.x - 1), mini(floori(d.x * s + reach), k.x + 1) + 1):
+		for y: int in range(y0, y1 + 1):
+			for z: int in range(z0, z1 + 1):
+				var arr: Variant = _buckets.get(Vector3i(x, y, z))
 				if arr == null:
 					continue
 				for b: SphereBot in arr:
-					if b != me and me.dir.angle_to(b.dir) < lim:
+					if b != me and d.angle_to(b.dir) < lim:
 						out.append(b)
 	return out
 

@@ -347,6 +347,7 @@
    "kind": "playlist",
    "bpm": 96,
    "unlock": "cd",
+   "secret": "race_oc_chase",
    "found_on": "ochre"
   },
   {
@@ -439,6 +440,7 @@
    "kind": "playlist",
    "bpm": 82,
    "unlock": "cd",
+   "secret": "race_tw_grand",
    "found_on": "tidewell"
   },
   {

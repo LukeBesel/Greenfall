@@ -158,7 +158,7 @@ func test_auto_scan_promises_no_interval_it_does_not_keep() -> void:
 func test_words_that_ran_ahead_of_the_player() -> void:
 	var pot := FileAccess.get_file_as_string("res://locale/greenfall.pot")
 	assert_false("keeps cleaning when you fly on" in pot, "the first base is woken before there is a rocket")
-	assert_false("WREN reaches you through the signal tower. Each level makes him clearer." in pot, "WREN is she")
+	assert_false("WREN reaches you through the signal tower. Each level makes her clearer." in pot, "WREN is he (Lucas's rule)")
 	for goal: Dictionary in Economy.read_json("res://data/goals.json")["goals"]:
 		if goal["id"] == "home_drive_5":
 			assert_string_contains(str(goal["short"]), "Orbital")

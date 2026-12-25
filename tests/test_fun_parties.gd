@@ -78,6 +78,45 @@ func test_a_save_keeps_it() -> void:
 	assert_false(TownEvenings.waiting(9), "a save from before this loads as it is")
 
 
+## The waltz takes the place of the game's music: it goes with the Music slider, as at the jukebox.
+func test_the_waltz_is_music_and_no_sound_effect() -> void:
+	var te := TownEvenings.new()
+	add_child_autofree(te)
+	te.set_process(false)
+	te.party = Node3D.new()
+	te.add_child(te.party)
+	te._start_music()
+	assert_eq(str(te._music.bus), "Jukebox")
+	te._end_music(false)
+
+
+## Lumi pressed E and rode off in the middle of the dance. It stood still from then on: the game's music
+## stayed silent, and the photo never came up.
+func test_the_dance_ends_also_when_lumi_leaves() -> void:
+	TownEvenings.note(9, 1.0)
+	var evening := TownEvenings.new()
+	evening.world = autofree(Node.new())  # nobody there: as far away as can be
+	evening.hub_index = 9
+	evening.def = TownEvenings.town(9)
+	add_child_autofree(evening)
+	evening.set_process(false)
+	evening.trace = TownEveningProps.trace(str(evening.def["caption"]), TownEvenings.cfg()["flags"], 6)
+	evening.add_child(evening.trace)
+	evening._photo().visible = false
+	evening.party = TownEveningProps.party(evening.def)
+	evening.add_child(evening.party)
+	evening._anchor = Node3D.new()
+	evening.party.add_child(evening._anchor)
+	evening.use()
+	assert_eq(evening.dance_t, 0.0, "they dance")
+	assert_true(Audio._hush_by.has("evening"), "to the music box alone")
+	for k: int in ceili(float(TownEvenings.cfg()["dance_s"]) / 0.1) + 5:
+		evening._process(0.1)
+	assert_lt(evening.dance_t, 0.0, "the dance is over")
+	assert_false(Audio._hush_by.has("evening"), "the game's music is back")
+	assert_true(evening._photo().visible, "the photo hangs on the post")
+
+
 func test_models_build() -> void:
 	var c: Dictionary = TownEvenings.cfg()
 	for id: String in c["towns"]:

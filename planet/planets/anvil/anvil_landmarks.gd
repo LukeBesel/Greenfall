@@ -1029,13 +1029,13 @@ static func _lava_ridge(c: AnvilOutskirts.Ctx) -> void:
 			var tilt: float = c.rng.randf_range(38.0, 66.0) * (0.7 + 0.3 * big)
 			var sc := Vector3(1.35 * big + 0.25, 1.0 + 0.5 * big, 1.9 * big)
 			var up: float = 0.72 * sc.z * sin(deg_to_rad(tilt))
-			b.add("basalt", AnvilLandKit.slab(k * 2 + (1 if s > 0.0 else 0) + c.variant), x(Vector3(px + c.rng.randf_range(-0.4, 0.4), up * 0.8 - 0.1, mz + s * 0.72 * sc.z * cos(deg_to_rad(tilt))), Vector3(s * tilt, c.rng.randf_range(-14, 14), c.rng.randf_range(-9, 9))) * Transform3D(Basis.from_scale(sc), Vector3.ZERO))
+			b.add("crust", AnvilLandKit.slab(k * 2 + (1 if s > 0.0 else 0) + c.variant), x(Vector3(px + c.rng.randf_range(-0.4, 0.4), up * 0.8 - 0.1, mz + s * 0.72 * sc.z * cos(deg_to_rad(tilt))), Vector3(s * tilt, c.rng.randf_range(-14, 14), c.rng.randf_range(-9, 9))) * Transform3D(Basis.from_scale(sc), Vector3.ZERO))
 			# Flatter plates run out from its foot.
 			if c.far and k % 2 == 0:
 				continue
 			var s2: float = c.rng.randf_range(0.7, 1.25) * (0.5 + 0.5 * big)
-			b.add("basalt", AnvilLandKit.slab(k + 3), x(Vector3(px + c.rng.randf_range(-0.8, 0.8), 0.22, mz + s * (1.5 * big + 1.25)), Vector3(s * c.rng.randf_range(4, 17), c.rng.randf() * 360.0, c.rng.randf_range(-6, 6))) * Transform3D(Basis.from_scale(Vector3(s2, 0.9, s2)), Vector3.ZERO))
-	_spill(c, Vector3.ZERO, Vector2(9.4, 3.4), 26, "basalt", 0.3, 0.95)
+			b.add("crust", AnvilLandKit.slab(k + 3), x(Vector3(px + c.rng.randf_range(-0.8, 0.8), 0.22, mz + s * (1.5 * big + 1.25)), Vector3(s * c.rng.randf_range(4, 17), c.rng.randf() * 360.0, c.rng.randf_range(-6, 6))) * Transform3D(Basis.from_scale(Vector3(s2, 0.9, s2)), Vector3.ZERO))
+	_spill(c, Vector3.ZERO, Vector2(9.4, 3.4), 26, "crust", 0.3, 0.95)
 	b.add("slag", _heap(c, c.variant % 3), _sc(Vector3(0, -0.3, 0), Vector3(8.6, 1.3, 2.7)), 0.3, 0.0)
 	if c.restored:
 		AnvilOutskirts._scrub(c, x(Vector3(-4.5, 0.5, 1.8)), 2.2, 9, 0.55)

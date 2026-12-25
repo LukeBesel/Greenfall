@@ -40,6 +40,8 @@ var _cells: Dictionary = {}  # cell -> Array[Shown]
 var _flies: Array[CPUParticles3D] = []
 var _wrecks: Dictionary = {}  # TrashPiles.Pile -> the look of its car
 var _look_t: float = 0.0
+## (place, m round it) -> bool: no car is set down there (planet/races/races.gd: the race courses).
+static var keep_free: Callable
 static var _stain_albedo: Texture2D
 static var _stain_orm: Texture2D
 
@@ -187,6 +189,8 @@ func _add_wreck(s: Shown) -> void:
 	var local := Transform3D(turn, mid - turn * Vector3(box.get_center().x, 0.0, box.get_center().z))
 	f.wreck = true
 	f.place = JunkLooks.on_slope(s.root.global_transform * local, box, field.terrain.ground)
+	if keep_free.is_valid() and keep_free.call(f.place.origin, half.z):
+		return
 	s.fill.append(f)
 	var body: StaticBody3D = PropColliders.body(s.root, "WreckBody")
 	body.global_transform = f.place

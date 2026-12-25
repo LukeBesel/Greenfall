@@ -7,7 +7,7 @@
       "name": "Baler",
       "tab": "patch",
       "icon": "press",
-      "desc": "Make bales anywhere. Press when the check appears for a 50% bonus at the scale.",
+      "desc": "Make bales anywhere. Press when the check appears and they make the most at the scale.",
       "stat": "baler_unlocked",
       "mode": "add",
       "amount": 1.0,
