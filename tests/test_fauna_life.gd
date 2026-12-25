@@ -539,3 +539,30 @@ func test_who_counts_as_still_asleep() -> void:
 	assert_true(FaunaLife.still_asleep(a))
 	a.kind = "swim"
 	assert_false(FaunaLife.still_asleep(a), "a duck rides the water")
+
+
+## Two rabbits stood within reach after a catch and changed roles ten times a second, trembling on the spot.
+func test_who_is_caught_gets_a_head_start() -> void:
+	for k: int in 4:
+		var fa := _fauna()
+		fa._rng.seed = k
+		var life: Dictionary = {"play": 1.0, "run": 2.6, "shy": 3.0}
+		var a := _animal(fa, "rabbit", Vector3(3, 0, 0), life)
+		var b := _animal(fa, "rabbit", Vector3(6, 0, 0), life, 1)
+		a.act = "flee_play"
+		b.act = "chase"
+		a.mate = b
+		b.mate = a
+		a.act_t = 12.0
+		b.act_t = 12.0
+		var turns: int = 0
+		var far: float = 0.0
+		for i: int in 200:  # 10 s
+			var was: String = a.act
+			_run(fa, 0.051)
+			if a.act == "":
+				break
+			turns += 1 if a.act != was else 0
+			far = maxf(far, a.pos.distance_to(b.pos))
+		assert_between(turns, 1, 11, "one catches the other now and then")
+		assert_gt(far, 1.8, "and the other one gets away")
