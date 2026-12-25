@@ -183,18 +183,27 @@ func scan(root: Node, skip: Array = []) -> int:
 var _stack: Array[Node] = []
 var _skip: Array = []
 var _n: int = 0
+const LOOK_AT_CLOCK: int = 16  # instances or boxes between two looks at the clock
+var _many: Variant = null  # the MultiMeshInstance3D the last step stopped in (it may be freed meanwhile)
+var _many_at: int = 0  # and its next instance
 
 
 func scan_begin(root: Node, skip: Array = []) -> void:
 	_stack = [root]
 	_skip = skip
 	_n = 0
+	_many = null
+	_cover = {}
+	_cover_at = 0
 
 
 ## Continues the scan for about budget_us (0: to the end). True when it is done.
 func scan_step(budget_us: int) -> bool:
 	var t0: int = Time.get_ticks_usec()
 	var n: int = 0
+	if is_instance_valid(_many) and not _scan_many(_many as MultiMeshInstance3D, t0, budget_us):
+		return false
+	_many = null
 	while not _stack.is_empty():
 		if BuildBudget.slice_over(t0, budget_us, n):
 			return false
@@ -221,34 +230,14 @@ func scan_step(budget_us: int) -> bool:
 		if skipped:
 			continue
 		if node is MultiMeshInstance3D:
-			var mmi := node as MultiMeshInstance3D
-			var mm: MultiMesh = mmi.multimesh
-			if mm and mm.mesh and mm.transform_format == MultiMesh.TRANSFORM_3D:
-				var aabb: AABB = mm.mesh.get_aabb()
-				var cnt: int = mm.instance_count if mm.visible_instance_count < 0 else mini(mm.visible_instance_count, mm.instance_count)
-				var gx: Transform3D = frame * mmi.global_transform  # [orbB] frame
-				for i: int in cnt:
-					var ixf: Transform3D = gx * mm.get_instance_transform(i)
-					if reach < INF and Vector2(ixf.origin.x, ixf.origin.z).distance_to(center) > reach:  # [orbB]
-						continue
-					var bb: AABB = ixf * aabb
-					if node.get_parent() is CellVerdure:
-						_add_plant(nm, bb, ixf, mm.mesh)
-						continue
-					var gy: float = _ground_under(bb)
-					if perch_sized(bb, gy):
-						perches.append(ixf * top_point(mm.mesh, mmi))
-						_tall.append(bb)
-					elif crown_sized(bb, gy):
-						_tall.append(bb.grow(-minf(bb.size.x, bb.size.z) * 0.12))
-					if prop_sized(bb, gy):
-						_stamp_bb(bb)
-						_n += 1
-						by_node[str(node.get_parent().name) + "/" + nm.left(18)] = int(by_node.get(str(node.get_parent().name) + "/" + nm.left(18), 0)) + 1
-					elif long_thing(aabb.size * ixf.basis.get_scale(), bb, gy):
-						add_long(ixf, aabb)
-						_n += 1
-		elif node is MeshInstance3D:
+			_many_at = 0
+			for c: Node in node.get_children():
+				_stack.append(c)
+			if not _scan_many(node as MultiMeshInstance3D, t0, budget_us):
+				_many = node
+				return false
+			continue
+		if node is MeshInstance3D:
 			var mi := node as MeshInstance3D
 			var mxf: Transform3D = frame * mi.global_transform  # [orbB] frame
 			if mi.mesh and (reach == INF or Vector2(mxf.origin.x, mxf.origin.z).distance_to(center) <= reach):
@@ -271,7 +260,46 @@ func scan_step(budget_us: int) -> bool:
 		for c: Node in node.get_children():
 			_stack.append(c)
 	_skip = []
-	_drop_covered()
+	return _drop_covered(t0, budget_us)
+
+
+## A town's plants, cars or lamps are hundreds in one node, and all of them in one step were a frame of 15 ms.
+## From instance _many_at on; false when the time is up before the last one.
+func _scan_many(mmi: MultiMeshInstance3D, t0: int, budget_us: int) -> bool:
+	var mm: MultiMesh = mmi.multimesh
+	if mm == null or mm.mesh == null or mm.transform_format != MultiMesh.TRANSFORM_3D or not mmi.is_inside_tree():
+		return true
+	var nm: String = str(mmi.name)
+	var plants: bool = mmi.get_parent() is CellVerdure
+	var key: String = str(mmi.get_parent().name) + "/" + nm.left(18)
+	var aabb: AABB = mm.mesh.get_aabb()
+	var cnt: int = mm.instance_count if mm.visible_instance_count < 0 else mini(mm.visible_instance_count, mm.instance_count)
+	var gx: Transform3D = frame * mmi.global_transform  # [orbB] frame
+	var first: int = _many_at
+	for i: int in range(first, cnt):
+		if i > first and (i - first) % LOOK_AT_CLOCK == 0 and BuildBudget.slice_over(t0, budget_us, i - first):
+			_many_at = i
+			return false
+		var ixf: Transform3D = gx * mm.get_instance_transform(i)
+		if reach < INF and Vector2(ixf.origin.x, ixf.origin.z).distance_to(center) > reach:  # [orbB]
+			continue
+		var bb: AABB = ixf * aabb
+		if plants:
+			_add_plant(nm, bb, ixf, mm.mesh)
+			continue
+		var gy: float = _ground_under(bb)
+		if perch_sized(bb, gy):
+			perches.append(ixf * top_point(mm.mesh, mmi))
+			_tall.append(bb)
+		elif crown_sized(bb, gy):
+			_tall.append(bb.grow(-minf(bb.size.x, bb.size.z) * 0.12))
+		if prop_sized(bb, gy):
+			_stamp_bb(bb)
+			_n += 1
+			by_node[key] = int(by_node.get(key, 0)) + 1
+		elif long_thing(aabb.size * ixf.basis.get_scale(), bb, gy):
+			add_long(ixf, aabb)
+			_n += 1
 	return true
 
 
@@ -280,26 +308,43 @@ func scan_step(budget_us: int) -> bool:
 var _tall: Array[AABB] = []
 
 
-func _drop_covered() -> void:
-	var by_cell: Dictionary = {}
-	for b: AABB in _tall:
+var _cover: Dictionary = {}  # square metre -> the tall boxes over it
+var _cover_at: int = 0  # boxes sorted in, then perches looked at
+var _open: PackedVector3Array = []
+
+
+## In steps like the scan; false when the time is up.
+func _drop_covered(t0: int = 0, budget_us: int = 0) -> bool:
+	var tall: int = _tall.size()
+	var first: int = _cover_at
+	for i: int in range(first, tall + perches.size()):
+		if i > first and (i - first) % LOOK_AT_CLOCK == 0 and BuildBudget.slice_over(t0, budget_us, i - first):
+			_cover_at = i
+			return false
+		if i >= tall:
+			if _is_open(perches[i - tall]):
+				_open.append(perches[i - tall])
+			continue
+		var b: AABB = _tall[i]
 		for x: int in range(floori(b.position.x), floori(b.end.x) + 1):
 			for z: int in range(floori(b.position.z), floori(b.end.z) + 1):
 				var k := Vector2i(x, z)
-				if not by_cell.has(k):
-					by_cell[k] = []
-				(by_cell[k] as Array).append(b)
-	var keep := PackedVector3Array()
-	for p: Vector3 in perches:
-		var free: bool = true
-		for b: AABB in by_cell.get(Vector2i(floori(p.x), floori(p.z)), []):
-			if b.end.y > p.y + 0.06 and b.position.y < p.y + 0.4 and p.x >= b.position.x and p.x <= b.end.x and p.z >= b.position.z and p.z <= b.end.z:
-				free = false
-				break
-		if free:
-			keep.append(p)
-	perches = keep
+				if not _cover.has(k):
+					_cover[k] = []
+				(_cover[k] as Array).append(b)
+	perches = _open
+	_open = []
 	_tall = []
+	_cover = {}
+	_cover_at = 0
+	return true
+
+
+func _is_open(p: Vector3) -> bool:
+	for b: AABB in _cover.get(Vector2i(floori(p.x), floori(p.z)), []):
+		if b.end.y > p.y + 0.06 and b.position.y < p.y + 0.4 and p.x >= b.position.x and p.x <= b.end.x and p.z >= b.position.z and p.z <= b.end.z:
+			return false
+	return true
 
 
 ## The ground under a box, asked only for one that could be a prop or a perch at all.
