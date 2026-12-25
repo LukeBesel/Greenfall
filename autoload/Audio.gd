@@ -1015,7 +1015,7 @@ func get_music_intensity() -> float:
 
 ## Whether the score can play a stinger now: not while a song has the music, nor in a hush.
 func can_sting() -> bool:
-	return not (is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""))
+	return not (is_music_hushed() or (_tunes_hush and Tunes.heard()))
 
 
 ## Short musical stinger built from the current chord: "upgrade", "hex_clean", "first_sprout",
