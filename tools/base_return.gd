@@ -71,6 +71,8 @@ func _base(i: int) -> void:
 			after += 1
 	var total: float = (Time.get_ticks_usec() - began) / 1000.0
 	var sum: float = 0.0
+	if DevHooks.has("base-return-all"):  # every frame round the moment it is shown
+		print("[base-return]   from #%d: %s" % [maxi(0, whole - 3), ", ".join(frames.slice(maxi(0, whole - 3), whole + 45).map(func(f: Array) -> String: return "%.0f" % f[0]))])
 	frames.sort_custom(func(a: Array, b: Array) -> bool: return a[0] > b[0])
 	for f: Array in frames.slice(0, 5):
 		sum += f[0]
