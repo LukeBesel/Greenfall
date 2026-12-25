@@ -16,7 +16,7 @@ Needs a review. The tests are still running.
 
 ## What changed
 
-Only `locale/pt_BR.po`, 253 translated lines. No line moved, no English touched. And this text.
+Only `locale/pt_BR.po`, 254 translated lines. No line moved, no English touched. And this text.
 
 ## Ten examples
 
@@ -38,7 +38,7 @@ Only `locale/pt_BR.po`, 253 translated lines. No line moved, no English touched.
 1. "The miners drilled for heat for years" read like "drilled years ago": Os mineiros perfuraram anos atrás de calor → Os mineradores perfuraram por anos em busca de calor.
 2. The crew's bench on Rime had lost "I think they were joking. Half.": the whole text is there now.
 3. "Weather is mostly knots" read like "is made of us": o tempo é quase todo feito de nós → meteorologia é quase só desatar nós.
-4. "Growing ground" on Rime and Tidewell read like farmland: solo em cultivo → solo onde algo cresce.
+4. "Growing ground" (the place to look for some animals) read like farmland: solo em cultivo → solo onde algo cresce.
 5. "The crew is standing up straight beside it": está toda ereta ao lado → está ao lado, em posição de sentido.
 6. The memos of the mine on Rime were "warnings": A V I S O → M E M O, avisos → memorandos.
 7. Black-headed Gull had its European name, which reads like "winch": Guincho-comum → Gaivota-de-capuz.
