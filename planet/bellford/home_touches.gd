@@ -233,7 +233,18 @@ static func _glass_of(mesh: Mesh) -> AABB:
 static func sill_of(mesh: Mesh, glass: AABB) -> float:
 	if glass.size.x < 0.5:
 		return 0.0
-	var faces := mesh.generate_triangle_mesh()
+	var corners := PackedVector3Array()  # not mesh.generate_triangle_mesh(): that reads from the graphics card
+	for s: int in mesh.get_surface_count():
+		var a := MeshData.plain(mesh, s)
+		var points: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+		if a[Mesh.ARRAY_INDEX] == null:
+			corners.append_array(points)
+			continue
+		for i: int in (a[Mesh.ARRAY_INDEX] as PackedInt32Array):
+			corners.append(points[i])
+	var faces := TriangleMesh.new()
+	if corners.is_empty() or not faces.create_from_faces(corners):
+		return 0.0
 	var out := 0.0
 	for at: Vector3 in box_places(glass, 0.0):
 		for i: int in 9:

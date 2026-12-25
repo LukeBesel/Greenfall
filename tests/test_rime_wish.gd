@@ -80,4 +80,4 @@ func test_the_ride_counts_when_he_is_down() -> void:
 func test_the_run_costs_ice_and_nothing_else() -> void:
 	var first: Dictionary = LateWorks.def(Wish.WORK, "rime")["stages"][0]["cost"]
 	assert_eq(first.keys(), ["cubes"])
-	assert_between(float(first["cubes"]), 20.0e6, 40.0e6, "a real part of the 26 to 49M a test player has by then, and never out of reach")
+	assert_between(float(first["cubes"]), 10.0e6, 20.0e6, "a real part of the 26 to 49M a test player has by then, and four minutes' income when the purse is empty")
