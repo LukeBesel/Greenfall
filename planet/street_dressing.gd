@@ -2742,7 +2742,11 @@ func _build_ruin() -> void:
 		if i < 2:  # only along the back: a wire to a front pole would hang across the view
 			var tip: Vector3 = bp + dir * 5.2 + Vector3(0, 0.15, 0)
 			_dead_wire(stand_top, tip, 0.4)
-	_dead_wire(stand_top, Vector3(stand_top.x * 0.4, 0.02, stand_top.z * 0.5), 0.2)
+	var loose := Vector3(stand_top.x * 0.4, 0.02, stand_top.z * 0.5)
+	var bulbs := int(stand_top.distance_to(loose) / 0.6)  # as many wherever it hangs: what follows keeps its place
+	if kit_yard and not start_base:  # outward here too: over the pad it hung across the first view (Tank Hill)
+		loose = Vector3(stand_top.x * 1.2, 0.02, stand_top.z * 1.2)
+	_dead_wire(stand_top, loose, 0.2, bulbs)
 	# Junk drifted onto the slab: rubble, planks, toppled drums, crates on their sides, broken pallets.
 	var h: float = CityLayout.YARD_HALF - 0.6
 	var placed: int = 0
@@ -2802,13 +2806,13 @@ func _fallen_pole(base: Vector3, dir: Vector3, h: float) -> void:
 
 
 ## A dead festoon run: sagging wire, cold bulbs, one end on the ground.
-func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
+func _dead_wire(a: Vector3, b: Vector3, sag: float, bulbs: int = -1) -> void:
 	var len_: float = a.distance_to(b)
 	var segs: int = maxi(6, int(len_ / 1.0))
 	var wire := Color(0.08, 0.08, 0.08, STEEL)
 	for i: int in segs:
 		_deco.rod(_catenary(a, b, sag, float(i) / segs), _catenary(a, b, sag, float(i + 1) / segs), 0.008, wire)
-	var n: int = int(len_ / 0.6)
+	var n: int = bulbs if bulbs >= 0 else int(len_ / 0.6)
 	for i: int in range(1, n):
 		if _rng.randf() < 0.3:
 			continue
