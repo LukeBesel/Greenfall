@@ -2,6 +2,7 @@ extends GutTest
 ## Robots that stood still for good, refused an order or lost what was paid for.
 ## HOME and AWAY are two bases with an open Bot Bay on flat, clean ground.
 
+const Ride := preload("res://robots/sphere/crew_ride.gd")
 const HOME := 100
 const AWAY := 3000
 
@@ -85,6 +86,59 @@ func _command() -> SphereCommand:
 	cmd.grid = grid
 	cmd.surface = crew.surface
 	return cmd
+
+
+func _dirty(site: int, n: int) -> void:
+	for i: int in n:
+		crew.cells.set_junk(sm.regions[site][i], 1.0)
+
+
+## One Parts Finder serves the whole planet and a second one is not sold: with its own base searched it
+## stood there for the rest of the game.
+func test_a_parts_finder_that_searched_its_base_rides_to_the_next() -> void:
+	var finder := crew.spawn("finder", 0, AWAY, AWAY)
+	var cleaner := crew.spawn("scoopie", 0, AWAY, AWAY)
+	_dirty(0, sm.regions[0].size() / 2)
+	assert_lt(sm.planet_fraction(), 0.9)
+	crew.run_far(3.0, 0.25)
+	assert_eq(finder.mode, "idle")
+	watch_signals(EventBus)
+	assert_eq(Ride.move_on(sites), [] as Array[Dictionary], "the crews still wait for the last tenth")
+	assert_eq(int(finder.hub), HOME, "but it goes where there is something to search")
+	assert_eq(int(cleaner.hub), AWAY)
+	assert_signal_emit_count(EventBus, "toast", 1)
+	crew.run_far(90.0, 0.25)
+	assert_gt(crew.searched.size(), 0)
+	assert_eq(GameState.get_currency("parts").to_float(), 2.0 * (1 + Hub.far_restored()) * crew.searched.size())
+	# Continue brings it back at its new base.
+	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	assert_eq(crew.units.filter(func(u: Dictionary) -> bool: return u.type == "finder").map(func(u: Dictionary) -> int: return int(u.hub)), [HOME])
+
+
+func test_a_parts_finder_stays_while_it_has_work_or_nowhere_to_go() -> void:
+	var finder := crew.spawn("finder", 0, AWAY, AWAY)
+	_dirty(0, 5)
+	_dirty(1, 1)
+	Ride.move_on(sites)
+	assert_eq(int(finder.hub), AWAY, "its own base first")
+	crew.searched[sm.regions[1][0]] = true
+	for i: int in 5:
+		crew.searched[sm.regions[0][i]] = true
+	Ride.move_on(sites)
+	assert_eq(int(finder.hub), AWAY, "every dirty hex has been searched")
+	crew.searched.erase(sm.regions[0][3])
+	GameState.flags.bench_tier = 1
+	Ride.move_on(sites)
+	assert_eq(int(finder.hub), AWAY, "HOME has no open Bot Bay")
+	GameState.flags.bench_tier = 2
+	crew.focus = add_child_autofree(Node3D.new())
+	crew.focus.global_position = crew.surface.ground(grid.centers[AWAY])
+	crew._promote(finder)
+	Ride.move_on(sites)
+	assert_eq(int(finder.hub), AWAY, "never in front of Lumi")
+	crew._demote(finder)
+	Ride.move_on(sites)
+	assert_eq(int(finder.hub), HOME)
 
 
 ## Juno's view said that no robot can get there while a second one stood beside the hex.
