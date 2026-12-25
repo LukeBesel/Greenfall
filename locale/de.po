@@ -631,7 +631,7 @@ msgstr "Hier passt nichts mehr rein. Drück [%s] für einen Ballen."
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 
-#: core/pace.gd:422 tools/walk_opening.gd:556
+#: core/pace.gd:422 tools/walk_opening.gd:559
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "Die Tonne nimmt jetzt nur noch Ballen. Drück [%s] und press einen für die Waage."
 
@@ -4538,6 +4538,30 @@ msgstr "Müllkäfer besiegt!"
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr "Lumi, ich kann den Grund des Sees sehen. Da unten bewegt sich etwas."
 
+#: planet/weather/storm_sign.gd:39
+msgid "Strong winds"
+msgstr "Starker Wind"
+
+#: planet/weather/wind_storm.gd:99
+msgid "Strong wind coming, Lumi. Walking into it will be slow."
+msgstr "Starker Wind zieht auf, Lumi. Dagegen kommst du nur langsam voran."
+
+#: planet/weather/wind_storm.gd:100
+msgid "I hear the sand already. Turn your back to it and you walk faster."
+msgstr "Ich höre den Sand schon. Mit dem Wind im Rücken gehst du schneller."
+
+#: planet/weather/wind_storm.gd:101
+msgid "Here comes the wind again. It blows itself out in a few minutes."
+msgstr "Da kommt der Wind wieder. In ein paar Minuten legt er sich."
+
+#: planet/weather/wind_storm.gd:102
+msgid "Strong wind, Lumi. Hold on to your hat."
+msgstr "Starker Wind, Lumi. Halt deinen Hut fest."
+
+#: planet/weather/wind_storm.gd:103
+msgid "The dust is getting up. Lean in."
+msgstr "Der Staub steigt auf. Lehn dich in den Wind."
+
 #: plants/composter.gd:82
 msgid "E   compost press  ·  dormant until something grows"
 msgstr "E   Kompostpresse  ·  ruht, bis etwas wächst"
@@ -4624,67 +4648,67 @@ msgstr "Lumi ist zurück auf dem Hof."
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi kann nicht schwimmen. Mit Schwebedüsen von der Werkbank schwebt er über Seen."
 
-#: player/patch.gd:984
+#: player/patch.gd:985
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Hol zuerst die Samendose: Folge dem Strahl zum Gewächshaus."
 
-#: player/patch.gd:985
+#: player/patch.gd:986
 msgid "No seeds yet. Keep cleaning."
 msgstr "Noch keine Samen. Weiter aufräumen."
 
-#: player/patch.gd:1032 player/patch.gd:1060
+#: player/patch.gd:1033 player/patch.gd:1061
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Keine Samen mehr. Blühende Pflanzen geben neue."
 
-#: player/patch.gd:1039
+#: player/patch.gd:1040
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Erst pflanzen: Drück  {tool_plant}  für den Samen"
 
-#: player/patch.gd:1043
+#: player/patch.gd:1044
 msgid "Watering can is empty. Refill at the base."
 msgstr "Gießkanne leer. An der Basis nachfüllen."
 
-#: player/patch.gd:1062
+#: player/patch.gd:1063
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Mach dieses Hexfeld zuerst sauber. Samen brauchen sauberen Boden."
 
-#: player/patch.gd:1064
+#: player/patch.gd:1065
 msgid "Something is growing here already. Try a free spot."
 msgstr "Hier wächst schon etwas. Such dir einen freien Platz."
 
-#: player/patch.gd:1065
+#: player/patch.gd:1066
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform. Versuch es in den Gewächshausbeeten."
 
-#: player/patch.gd:1066
+#: player/patch.gd:1067
 msgid "Seeds need soil, not road or the pad."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform."
 
-#: player/patch.gd:1442
+#: player/patch.gd:1443
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Dein Brustfach ist leer. Sammle zuerst etwas Müll auf."
 
-#: player/patch.gd:1504 ui/objective_card.gd:874
+#: player/patch.gd:1505 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "PERFEKTER BALLEN  %s"
 
-#: player/patch.gd:1506
+#: player/patch.gd:1507
 msgid "OVERSTUFFED  %s"
 msgstr "ÜBERSTOPFT  %s"
 
-#: player/patch.gd:1508
+#: player/patch.gd:1509
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1512 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1513 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1513 ui/lens_overlay.gd:72
+#: player/patch.gd:1514 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1752
+#: player/patch.gd:1753
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -6603,7 +6627,7 @@ msgstr "Weiter geht es bei %d %% sauber (jetzt %d %%) und mit Kapitel %d der G
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr "Ballenpresse montiert. Füll dein Brustfach, dann drück [%s] für einen Ballen."
 
-#: story/objectives.gd:3929 story/objectives.gd:4472 tools/walk_opening.gd:1399
+#: story/objectives.gd:3929 story/objectives.gd:4472 tools/walk_opening.gd:1402
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr "Dein Brustfach ist voll. Drück [%s] für einen Ballen."
 
@@ -9056,7 +9080,7 @@ msgid "Base"
 msgstr "Basis"
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:709 tools/title_walk.gd:218
-#: tools/walk_opening.gd:1205 tools/walk_pad.gd:580 ui/main_menu.gd:516
+#: tools/walk_opening.gd:1208 tools/walk_pad.gd:580 ui/main_menu.gd:516
 #: ui/pause_menu.gd:164 ui/pause_menu.gd:311
 msgid "Quit"
 msgstr "Beenden"
@@ -9149,7 +9173,7 @@ msgstr "Noch nicht gefunden"
 msgid "Each load here helps pay for the Baler."
 msgstr "Mit jeder Ladung kommst du der Ballenpresse näher."
 
-#: tools/walk_opening.gd:580 ui/objective_card.gd:554
+#: tools/walk_opening.gd:583 ui/objective_card.gd:554
 msgid "Optional bench upgrades"
 msgstr "Werkbank · Extra-Upgrades"
 
