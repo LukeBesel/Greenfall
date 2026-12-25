@@ -392,23 +392,23 @@ msgstr ""
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr ""
 
-#: automation/outpost.gd:531
+#: automation/outpost.gd:537
 msgid "SCALE"
 msgstr ""
 
-#: automation/outpost.gd:542
+#: automation/outpost.gd:548
 msgid "OUTPOST %d%s"
 msgstr ""
 
-#: automation/outpost.gd:542
+#: automation/outpost.gd:548
 msgid "  ·  BIG SKIP"
 msgstr ""
 
-#: automation/outpost.gd:657
+#: automation/outpost.gd:663
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr ""
 
-#: automation/outpost.gd:684
+#: automation/outpost.gd:690
 msgid "RECHARGE"
 msgstr ""
 
@@ -888,7 +888,7 @@ msgstr ""
 msgid "Use {interact} at the west end of the bridge."
 msgstr ""
 
-#: planet/bellford/bellford.gd:341 story/objectives.gd:4706
+#: planet/bellford/bellford.gd:341 story/objectives.gd:4744
 msgid "Find Parts in trash on the west bank."
 msgstr ""
 
@@ -920,7 +920,7 @@ msgstr ""
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr ""
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2886 systems/glim/glim_guide.gd:564
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:564
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr ""
 
@@ -1124,7 +1124,7 @@ msgstr ""
 msgid "~ Hold it tipped until it runs"
 msgstr ""
 
-#: planet/planets/anvil/finish_scene.gd:63
+#: planet/planets/anvil/finish_scene.gd:64
 msgid "The last furnace is out. The sky over Anvil clears."
 msgstr ""
 
@@ -1617,7 +1617,7 @@ msgstr ""
 msgid "Load 42"
 msgstr ""
 
-#: planet/planets/ochre/ochre_lamp_line.gd:284
+#: planet/planets/ochre/ochre_lamp_line.gd:285
 msgid "Road lit: %s to %s"
 msgstr ""
 
@@ -2621,8 +2621,8 @@ msgctxt "compass"
 msgid "N"
 msgstr ""
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4806
-#: story/objectives.gd:4878 story/waypoint_badge.gd:122
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4844
+#: story/objectives.gd:4916 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr ""
 
@@ -3807,7 +3807,7 @@ msgstr ""
 msgid "Locker"
 msgstr ""
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1873
+#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1902
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr ""
@@ -3905,7 +3905,7 @@ msgstr ""
 msgid "New Lumi design: %s"
 msgstr ""
 
-#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1880 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:298 story/objectives.gd:1909 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] ""
@@ -4067,7 +4067,7 @@ msgstr ""
 msgid "NEXT STOP"
 msgstr ""
 
-#: planet/sites/orbit_sites.gd:433 story/objectives.gd:1778
+#: planet/sites/orbit_sites.gd:433 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr ""
 
@@ -4608,7 +4608,7 @@ msgstr ""
 msgid "Waiting for cubes and Parts."
 msgstr ""
 
-#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:804
+#: robots/fabricator/bot_fabricator.gd:1057 story/objectives.gd:831
 msgid "Building."
 msgstr ""
 
@@ -4710,7 +4710,7 @@ msgstr ""
 msgid "No robots here yet."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:224 story/objectives.gd:819 data/objectives.json:objectives[bench2].text
+#: robots/sphere/command_overlay.gd:224 story/objectives.gd:846 data/objectives.json:objectives[bench2].text
 #: data/planets/anvil/route.json:objectives[anvil_bay].text data/planets/ochre/route.json:objectives[ochre_bay].text
 msgid "Build the Bot Bay"
 msgstr ""
@@ -5135,7 +5135,7 @@ msgstr ""
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr ""
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1754
+#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1783
 msgid "%s ready! Release it at the Bot Bay."
 msgstr ""
 
@@ -5647,11 +5647,11 @@ msgstr ""
 msgid "%s counts as %d%% clean for now. The rest needs %s from %s. Trash you clear still counts later."
 msgstr ""
 
-#: story/goals.gd:116 story/objectives.gd:584
+#: story/goals.gd:116 story/objectives.gd:594
 msgid "Clean Verdance to %d%%"
 msgstr ""
 
-#: story/goals.gd:116 story/objectives.gd:1501
+#: story/goals.gd:116 story/objectives.gd:1530
 msgid "Clean %d%% of base areas"
 msgstr ""
 
@@ -5839,411 +5839,411 @@ msgstr ""
 msgid "Build the Request Board at the workbench for more jobs."
 msgstr ""
 
-#: story/objectives.gd:356
+#: story/objectives.gd:366
 msgid "That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
 msgstr ""
 
-#: story/objectives.gd:462 story/objectives.gd:606 story/objectives.gd:647
-#: story/objectives.gd:688 systems/story_arc.gd:140
+#: story/objectives.gd:472 story/objectives.gd:616 story/objectives.gd:657
+#: story/objectives.gd:698 systems/story_arc.gd:140
 msgid "Fly to %s"
 msgstr ""
 
-#: story/objectives.gd:463 story/objectives.gd:803 story/objectives.gd:1716
+#: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:169 ui/bench_lists.gd:19 ui/globe_view.gd:335
 #: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr ""
 
-#: story/objectives.gd:463 story/objectives.gd:620 story/world_parcels.gd:169
+#: story/objectives.gd:473 story/objectives.gd:630 story/world_parcels.gd:169
 #: tools/walk_opening_drive.gd:1218 ui/rocket_picker.gd:276
 msgid "Other planets"
 msgstr ""
 
-#: story/objectives.gd:606 story/objectives.gd:882 story/objectives.gd:1814
-#: story/objectives.gd:4553 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
+#: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
+#: story/objectives.gd:4591 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr ""
 
-#: story/objectives.gd:607 systems/glim/glim_guide.gd:195
+#: story/objectives.gd:617 systems/glim/glim_guide.gd:195
 msgid "We could fly to %s and start a crew there."
 msgstr ""
 
-#: story/objectives.gd:651 data/goals.json:goals[home_drive_7].text
+#: story/objectives.gd:661 data/goals.json:goals[home_drive_7].text
 msgid "Build the Homeward rocket"
 msgstr ""
 
-#: story/objectives.gd:654 systems/story_arc.gd:139
+#: story/objectives.gd:664 systems/story_arc.gd:139
 msgid "Return to Landing Yard on Verdance"
 msgstr ""
 
-#: story/objectives.gd:658 ui/rocket_picker.gd:267 ui/system_map.gd:871
+#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:871
 #: ui/system_map.gd:886 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr ""
 
-#: story/objectives.gd:661 data/goals.json:goals[home_last_seed].text
+#: story/objectives.gd:671 data/goals.json:goals[home_last_seed].text
 msgid "Plant the last seed"
 msgstr ""
 
-#: story/objectives.gd:680
+#: story/objectives.gd:690
 msgid "Clean %d%% of %s (%d%% now)"
 msgstr ""
 
-#: story/objectives.gd:681 systems/homeward.gd:261
+#: story/objectives.gd:691 systems/homeward.gd:261
 msgid "Restore %s to %d%% (%d%%)"
 msgstr ""
 
-#: story/objectives.gd:769 story/objectives.gd:1863
+#: story/objectives.gd:796 story/objectives.gd:1892
 msgid "Wake %s"
 msgstr ""
 
-#: story/objectives.gd:785 story/objectives.gd:796
+#: story/objectives.gd:812 story/objectives.gd:823
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr ""
 
-#: story/objectives.gd:790
+#: story/objectives.gd:817
 msgid "Build the Bot Bay on the marked spot."
 msgstr ""
 
-#: story/objectives.gd:792
+#: story/objectives.gd:819
 msgid "Find Parts in trash to build the Bot Bay."
 msgstr ""
 
-#: story/objectives.gd:794 story/objectives.gd:1080 story/objectives.gd:1831
+#: story/objectives.gd:821 story/objectives.gd:1109 story/objectives.gd:1860
 #: systems/glim/glim_guide.gd:263
 msgid "Carry bales to the scale by the bin for %s."
 msgstr ""
 
-#: story/objectives.gd:811
+#: story/objectives.gd:838
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr ""
 
-#: story/objectives.gd:847 systems/glim/glim_guide.gd:474 systems/glim/glim_guide.gd:791
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:474 systems/glim/glim_guide.gd:791
 #: systems/glim/glim_guide.gd:984
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr ""
 
-#: story/objectives.gd:854
+#: story/objectives.gd:881
 msgid "Research is running. Help clear the next hex."
 msgstr ""
 
-#: story/objectives.gd:876 ui/objective_card.gd:674 ui/objective_card.gd:890
+#: story/objectives.gd:905 ui/objective_card.gd:674 ui/objective_card.gd:890
 msgid "Reward: %s"
 msgstr ""
 
-#: story/objectives.gd:882 story/objectives.gd:4551
+#: story/objectives.gd:911 story/objectives.gd:4589
 msgid "Go to the rocket on the pad. Home is first on its list."
 msgstr ""
 
-#: story/objectives.gd:927 story/vision_tvs.gd:472 tools/walk_visions.gd:61
+#: story/objectives.gd:956 story/vision_tvs.gd:472 tools/walk_visions.gd:61
 msgid "E   Tune in the old TV"
 msgstr ""
 
-#: story/objectives.gd:992
+#: story/objectives.gd:1021
 msgid "Keepsake nearby: %s. %s"
 msgstr ""
 
-#: story/objectives.gd:1037
+#: story/objectives.gd:1066
 msgid "Perfect! {interact} to pick up. Burn the rest for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:1038
+#: story/objectives.gd:1067
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr ""
 
-#: story/objectives.gd:1040
+#: story/objectives.gd:1069
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales."
 msgstr ""
 
-#: story/objectives.gd:1042
+#: story/objectives.gd:1071
 msgid "Perfect! {cube} to bale. Burn one more for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:1044
+#: story/objectives.gd:1073
 msgid "Perfect! {cube} to bale. Burn the rest for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:1061 ui/bench_kit.gd:196 ui/objective_card.gd:679
+#: story/objectives.gd:1090 ui/bench_kit.gd:196 ui/objective_card.gd:679
 #: ui/objective_card.gd:1170 ui/upgrade_card.gd:222
 msgid "need %s"
 msgstr ""
 
-#: story/objectives.gd:1079 story/objectives.gd:1140 story/objectives.gd:1177
-#: story/objectives.gd:1833 story/objectives.gd:4381 story/survey_route.gd:203
+#: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
+#: story/objectives.gd:1862 story/objectives.gd:4419 story/survey_route.gd:203
 #: systems/glim/glim_guide.gd:264 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr ""
 
-#: story/objectives.gd:1092 data/chapters.json:verdance[first_crew].done
+#: story/objectives.gd:1121 data/chapters.json:verdance[first_crew].done
 msgid "Your crew can clean and burn bales without you."
 msgstr ""
 
-#: story/objectives.gd:1101 story/objectives.gd:1230 story/objectives.gd:1299
-#: story/objectives.gd:4703 data/objectives.json:objectives[haul].desc
+#: story/objectives.gd:1130 story/objectives.gd:1259 story/objectives.gd:1328
+#: story/objectives.gd:4741 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr ""
 
-#: story/objectives.gd:1113 story/objectives.gd:1126 story/objectives.gd:1130
+#: story/objectives.gd:1142 story/objectives.gd:1155 story/objectives.gd:1159
 msgid "Carry bales to the scale while your crew cleans."
 msgstr ""
 
-#: story/objectives.gd:1115 story/objectives.gd:1181 ui/objective_card.gd:466
+#: story/objectives.gd:1144 story/objectives.gd:1210 ui/objective_card.gd:466
 msgid "Clean new hexes for Parts. Burn bales for cubes."
 msgstr ""
 
-#: story/objectives.gd:1116 story/objectives.gd:1119 story/objectives.gd:1124
-#: story/objectives.gd:1142 story/objectives.gd:1181 story/objectives.gd:1267
-#: story/objectives.gd:4287 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
+#: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
+#: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
+#: story/objectives.gd:4325 story/survey_route.gd:222 systems/glim/glim_guide.gd:248
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr ""
 
-#: story/objectives.gd:1117 story/objectives.gd:1120 tools/audit_fabricator.gd:545
+#: story/objectives.gd:1146 story/objectives.gd:1149 tools/audit_fabricator.gd:545
 #: data/robots.json:types[haulbug].name
 msgid "Haul Bug"
 msgstr ""
 
-#: story/objectives.gd:1134
+#: story/objectives.gd:1163
 msgid "You can build a second Scoopie at the Bot Bay now."
 msgstr ""
 
-#: story/objectives.gd:1143 data/robots.json:types[scoopie].name
+#: story/objectives.gd:1172 data/robots.json:types[scoopie].name
 msgid "Scoopie"
 msgstr ""
 
-#: story/objectives.gd:1179 story/objectives.gd:4285 systems/glim/glim_guide.gd:246
+#: story/objectives.gd:1208 story/objectives.gd:4323 systems/glim/glim_guide.gd:246
 msgid "Scoop up scrap metal for Parts."
 msgstr ""
 
-#: story/objectives.gd:1179
+#: story/objectives.gd:1208
 msgid "Scoop metal for Parts. Burn bales for cubes."
 msgstr ""
 
-#: story/objectives.gd:1211 story/objectives.gd:4692
+#: story/objectives.gd:1240 story/objectives.gd:4730
 msgid "Keep cleaning."
 msgstr ""
 
-#: story/objectives.gd:1220
+#: story/objectives.gd:1249
 msgid "The drive is covered. Help your crew clean the next hex."
 msgstr ""
 
-#: story/objectives.gd:1234 story/objectives.gd:4704
+#: story/objectives.gd:1263 story/objectives.gd:4742
 msgid "Add a Scoopie at the %s Bot Bay."
 msgstr ""
 
-#: story/objectives.gd:1242
+#: story/objectives.gd:1271
 msgid "Upgrade every Scoopie to clean faster."
 msgstr ""
 
-#: story/objectives.gd:1242
+#: story/objectives.gd:1271
 msgid "Upgrade every Haul Bug for faster deliveries."
 msgstr ""
 
-#: story/objectives.gd:1245
+#: story/objectives.gd:1274
 msgid "Press bales at 90–100% full for more cubes."
 msgstr ""
 
-#: story/objectives.gd:1268 story/survey_route.gd:203
+#: story/objectives.gd:1297 story/survey_route.gd:203
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr ""
 
-#: story/objectives.gd:1305
+#: story/objectives.gd:1334
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr ""
 
-#: story/objectives.gd:1310 systems/glim/glim_guide.gd:823
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:823
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr ""
 
-#: story/objectives.gd:1319
+#: story/objectives.gd:1348
 msgid "Keep the drive fund. Earn a little more for Mk II."
 msgstr ""
 
-#: story/objectives.gd:1632 ui/research_node_card.gd:184 ui/research_panel.gd:202
+#: story/objectives.gd:1661 ui/research_node_card.gd:184 ui/research_panel.gd:202
 msgid "%s left"
 msgstr ""
 
-#: story/objectives.gd:1751 ui/bench_bots.gd:364
+#: story/objectives.gd:1780 ui/bench_bots.gd:364
 msgid "Keep cleaning. Come back when your robot is ready."
 msgstr ""
 
-#: story/objectives.gd:1753 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
+#: story/objectives.gd:1782 systems/camp/bot_bay.gd:345 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr ""
 
-#: story/objectives.gd:1813 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1842 story/survey_route.gd:220 story/survey_route.gd:227
 #: systems/glim/glim_guide.gd:766 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr ""
 
-#: story/objectives.gd:1825 story/objectives.gd:1858
+#: story/objectives.gd:1854 story/objectives.gd:1887
 msgid "Save up for %s."
 msgstr ""
 
-#: story/objectives.gd:1840
+#: story/objectives.gd:1869
 msgid "Clean the hex with the ruined outpost."
 msgstr ""
 
-#: story/objectives.gd:1842 data/achievements.json:achievements[outpost_1].desc
+#: story/objectives.gd:1871 data/achievements.json:achievements[outpost_1].desc
 msgid "Repair a ruined outpost."
 msgstr ""
 
-#: story/objectives.gd:1843
+#: story/objectives.gd:1872
 msgid "Save up to repair the outpost."
 msgstr ""
 
-#: story/objectives.gd:1845
+#: story/objectives.gd:1874
 msgid "Repair outpost"
 msgstr ""
 
-#: story/objectives.gd:1860 ui/objective_card.gd:571 ui/telescope_panel.gd:46
+#: story/objectives.gd:1889 ui/objective_card.gd:571 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr ""
 
-#: story/objectives.gd:1871
+#: story/objectives.gd:1900
 msgid "Save up for a robot at this base."
 msgstr ""
 
-#: story/objectives.gd:1878
+#: story/objectives.gd:1907
 msgid "Clean %d hexes near %s."
 msgstr ""
 
-#: story/objectives.gd:2146
+#: story/objectives.gd:2129 story/objectives.gd:2184
 msgid "Goal complete  ·  %s"
 msgstr ""
 
-#: story/objectives.gd:2282
+#: story/objectives.gd:2320
 msgid "Follow the amber marker."
 msgstr ""
 
-#: story/objectives.gd:2289
+#: story/objectives.gd:2327
 msgid "Press %s and choose Show me the way."
 msgstr ""
 
-#: story/objectives.gd:2887 story/objectives.gd:4470 story/objectives.gd:4517
+#: story/objectives.gd:2925 story/objectives.gd:4508 story/objectives.gd:4555
 msgid "Too heavy. Buy Lift Strength at the workbench."
 msgstr ""
 
-#: story/objectives.gd:3685
+#: story/objectives.gd:3723
 msgid "The Windpump has a spare lift coil. Your crew can keep working here."
 msgstr ""
 
-#: story/objectives.gd:3780
+#: story/objectives.gd:3818
 msgid "The way on opens at %d%% clean (%d%% now) and chapter %d of the story."
 msgstr ""
 
-#: story/objectives.gd:3852
+#: story/objectives.gd:3890
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3889 story/objectives.gd:4432 tools/walk_opening.gd:1399
+#: story/objectives.gd:3927 story/objectives.gd:4470 tools/walk_opening.gd:1399
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:4282
+#: story/objectives.gd:4320
 msgid "Scoop metal for Parts while the crew burns bales."
 msgstr ""
 
-#: story/objectives.gd:4387
+#: story/objectives.gd:4425
 msgid "Stack another bale or take this one to the scale."
 msgstr ""
 
-#: story/objectives.gd:4388 ui/settings_panel.gd:1276
+#: story/objectives.gd:4426 ui/settings_panel.gd:1276
 msgid "Carry your bale to the scale by the bin."
 msgstr ""
 
-#: story/objectives.gd:4403
+#: story/objectives.gd:4441
 msgid "Build the trash bin first. Its scale takes your bales."
 msgstr ""
 
-#: story/objectives.gd:4405
+#: story/objectives.gd:4443
 msgid "Carry your bale onto the outpost scale."
 msgstr ""
 
-#: story/objectives.gd:4407 tools/walk_travel.gd:492
+#: story/objectives.gd:4445 tools/walk_travel.gd:492
 msgid "Carry your bale to the scale by this base's bin."
 msgstr ""
 
-#: story/objectives.gd:4410 story/objectives.gd:4485
+#: story/objectives.gd:4448 story/objectives.gd:4523
 msgid "Carry your bale on to %s. It has a scale."
 msgstr ""
 
-#: story/objectives.gd:4411
+#: story/objectives.gd:4449
 msgid "Carry your bale home: the scale is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4433
+#: story/objectives.gd:4471
 msgid "Your chest is full. Build the trash bin to empty it."
 msgstr ""
 
-#: story/objectives.gd:4434
+#: story/objectives.gd:4472
 msgid "Your chest is full. Bring it to the bin."
 msgstr ""
 
-#: story/objectives.gd:4469 story/objectives.gd:4503 story/objectives.gd:4516
+#: story/objectives.gd:4507 story/objectives.gd:4541 story/objectives.gd:4554
 msgid "Build the workbench on its marked spot first."
 msgstr ""
 
-#: story/objectives.gd:4481
+#: story/objectives.gd:4519
 msgid "Your chest is full. %s has a bin too."
 msgstr ""
 
-#: story/objectives.gd:4489
+#: story/objectives.gd:4527
 msgid "Chest full. Follow the amber marker to this base's bin."
 msgstr ""
 
-#: story/objectives.gd:4489
+#: story/objectives.gd:4527
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4542 ui/list_detail.gd:1190 ui/objective_card.gd:563
+#: story/objectives.gd:4580 ui/list_detail.gd:1190 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
-#: story/objectives.gd:4554
+#: story/objectives.gd:4592
 msgid "Follow the amber marker home to the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4562
+#: story/objectives.gd:4600
 msgid "Nothing to pick up here. Walk to more trash."
 msgstr ""
 
-#: story/objectives.gd:4648
+#: story/objectives.gd:4686
 msgid "Fly to Garden Row"
 msgstr ""
 
-#: story/objectives.gd:4649
+#: story/objectives.gd:4687
 msgid "Take your rocket to Garden Row. The Windpump has a spare lift coil."
 msgstr ""
 
-#: story/objectives.gd:4659
+#: story/objectives.gd:4697
 msgid "Clean here or fly to %s to wake another base."
 msgstr ""
 
-#: story/objectives.gd:4717
+#: story/objectives.gd:4755
 msgid "At the workbench you can now build Landing Yard's Depot."
 msgstr ""
 
-#: story/objectives.gd:4719
+#: story/objectives.gd:4757
 msgid "Before you go: build Landing Yard's Depot at the workbench."
 msgstr ""
 
-#: story/objectives.gd:4828
+#: story/objectives.gd:4866
 msgid "Follow the gold light to %s. Other lights are optional."
 msgstr ""
 
-#: story/objectives.gd:4867
+#: story/objectives.gd:4905
 msgid "Halfway, Lumi. Your crew burned a load back home."
 msgstr ""
 
-#: story/objectives.gd:4871
+#: story/objectives.gd:4909
 msgid "Halfway, Lumi. I can still hear you."
 msgstr ""
 
-#: story/objectives.gd:4877 ui/rocket_picker.gd:198
+#: story/objectives.gd:4915 ui/rocket_picker.gd:198
 msgid "%.1f km"
 msgstr ""
 
@@ -7217,23 +7217,23 @@ msgstr ""
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:960
+#: systems/homeward_director.gd:961
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:963
+#: systems/homeward_director.gd:964
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1235
+#: systems/homeward_director.gd:1236
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1257
+#: systems/homeward_director.gd:1258
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 
@@ -8462,15 +8462,15 @@ msgstr ""
 msgid "{interact}  to the end"
 msgstr ""
 
-#: systems/late/late_works.gd:304
+#: systems/late/late_works.gd:323
 msgid "E   build %s: %s"
 msgstr ""
 
-#: systems/late/late_works.gd:320
+#: systems/late/late_works.gd:339
 msgid "Stage"
 msgstr ""
 
-#: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
+#: systems/late/late_works.gd:340 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
 #: ui/bench_lists.gd:470 ui/list_detail.gd:1110 ui/objective_card.gd:573
@@ -8478,17 +8478,17 @@ msgstr ""
 msgid "Cost"
 msgstr ""
 
-#: systems/late/late_works.gd:326 ui/bench_bots.gd:13 ui/bench_bots.gd:534
+#: systems/late/late_works.gd:345 ui/bench_bots.gd:13 ui/bench_bots.gd:534
 #: ui/bench_lists.gd:402 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr ""
 
-#: systems/late/late_works.gd:335
+#: systems/late/late_works.gd:354
 msgid "Not enough %s."
 msgstr ""
 
-#: systems/late/late_works.gd:456
+#: systems/late/late_works.gd:476
 msgid "%s: %s is built."
 msgstr ""
 
@@ -31647,6 +31647,22 @@ msgstr ""
 msgid "Sam wrote inside the last lid: goggles on at the Flats, even at night."
 msgstr ""
 
+#: data/planets/ochre/route.json:objectives[ochre_gates].text data/planets/ochre/route.json:goals[ochre_side_gates].text
+msgid "Water the six dry gardens"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_gates].short data/planets/ochre/route.json:goals[ochre_side_gates].short
+msgid "Water the gardens"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_gates].desc
+msgid "Raise and lower the gates to share the spring's water."
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_gates].lines
+msgid "The spring is awake, Lumi, and six old gardens beside it are still dry."
+msgstr ""
+
 #: data/planets/ochre/route.json:objectives[ochre_sifters8].text
 msgid "Run 8 Sand Sifters"
 msgstr ""
@@ -31711,6 +31727,22 @@ msgstr ""
 msgid "Sam brought all of B shift down this road in the big storm. He counted them twice."
 msgstr ""
 
+#: data/planets/ochre/route.json:objectives[ochre_organ].text data/planets/ochre/route.json:goals[ochre_side_organ].text
+msgid "Bring back the wind organ"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_organ].short data/planets/ochre/route.json:goals[ochre_side_organ].short
+msgid "The wind organ"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_organ].desc
+msgid "Put up the fallen pipes, then play back what you hear."
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_organ].lines
+msgid "Hear the wind up here? B shift bolted old drill pipes to the rim, so it could play them something."
+msgstr ""
+
 #: data/planets/ochre/route.json:objectives[ochre_base5].text
 msgid "Rebuild the depot to level 5"
 msgstr ""
@@ -31725,6 +31757,22 @@ msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_base5].lines
 msgid "That is the high side lit. The long roads need more power than the depot has now."
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_drawings].text
+msgid "Look at the miners' drawings"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_drawings].short
+msgid "The miners' drawings"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_drawings].desc
+msgid "On the depot's pad. Build what you like, or nothing at all."
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_drawings].lines
+msgid "Somebody drew big plans for this pad, Lumi. Have a look before the long road."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_road_truck_half].text
@@ -31789,6 +31837,22 @@ msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_road_far].lines
 msgid "He wrote about rain in this one. It rained here once. He drew a star next to it."
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_mirrors].text data/planets/ochre/route.json:goals[ochre_side_mirrors].text
+msgid "Light Sam's old sun line"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_mirrors].short data/planets/ochre/route.json:goals[ochre_side_mirrors].short
+msgid "Sam's sun line"
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_mirrors].desc
+msgid "Turn the hand mirrors and lead the sunbeam on."
+msgstr ""
+
+#: data/planets/ochre/route.json:objectives[ochre_mirrors].lines
+msgid "Sam led the sun across this yard with hand mirrors, all the way to his tea boiler."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_road_last].text
@@ -31979,28 +32043,12 @@ msgstr ""
 msgid "Crews at every step of the pit. They clean while you are away."
 msgstr ""
 
-#: data/planets/ochre/route.json:goals[ochre_side_mirrors].text
-msgid "Light Sam's old sun line"
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_side_mirrors].short
-msgid "Sam's sun line"
-msgstr ""
-
 #: data/planets/ochre/route.json:goals[ochre_side_mirrors].why
 msgid "At Mirror Field. Turn the hand mirrors and lead the sunbeam on."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_25].why
 msgid "At 25% the miners' Deep Drill is ours. Verdance needs it."
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_side_gates].text
-msgid "Water the six dry gardens"
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_side_gates].short
-msgid "Water the gardens"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_side_gates].why
@@ -32017,14 +32065,6 @@ msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_30].why
 msgid "The dust is thinner now. You can see the far rim of the pit."
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_side_organ].text
-msgid "Bring back the wind organ"
-msgstr ""
-
-#: data/planets/ochre/route.json:goals[ochre_side_organ].short
-msgid "The wind organ"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_side_organ].why

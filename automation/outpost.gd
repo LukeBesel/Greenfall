@@ -440,6 +440,12 @@ func _build_ruin() -> void:
 	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), HUT_AT), HUT)
 	PropColliders.add_box(props, footing.global_transform * Transform3D(Basis(), EAVE_AT), EAVE)
 	PropColliders.add_box(props, _ruin.global_transform * Transform3D(Basis(Vector3.UP, deg_to_rad(14.0)), skip.position), Vector3(sk.x, sk.z, sk.y) * 0.92)
+	# The camera takes the hut and the skip, 2 m wide, for posts and looks past them with Lumi behind:
+	# it comes in front of them instead.
+	var here := _ruin.global_transform.affine_inverse()
+	StreetDressing.view_panel(_ruin, here * footing.global_transform * Transform3D(Basis(), HUT_AT), HUT)
+	StreetDressing.view_panel(_ruin, here * footing.global_transform * Transform3D(Basis(), EAVE_AT), EAVE)
+	StreetDressing.view_panel(_ruin, Transform3D(Basis(Vector3.UP, deg_to_rad(14.0)), skip.position), Vector3(sk.x, sk.z, sk.y) * 0.92)
 	# [perf] The wreck never moves until it is repaired: its 30 loose meshes (23 casting shadows)
 	# draw as one mesh per material (after the colliders are made from the pieces). Three outposts
 	# stand round every base from a new game on: 90 meshes, about 250 draws a frame with shadows. _clear_ruin takes the batch apart again first.

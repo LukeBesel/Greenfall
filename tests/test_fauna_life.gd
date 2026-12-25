@@ -566,3 +566,40 @@ func test_who_is_caught_gets_a_head_start() -> void:
 			far = maxf(far, a.pos.distance_to(b.pos))
 		assert_between(turns, 1, 11, "one catches the other now and then")
 		assert_gt(far, 1.8, "and the other one gets away")
+
+
+## Two deer lay on a zebra crossing by day.
+func test_nobody_lies_down_on_a_street() -> void:
+	var fa := _fauna()
+	var lay := CityLayout.new()
+	lay.wild = false
+	fa.world.field.layout = lay
+	var street: Vector3 = Vector3.INF
+	for i: int in 400:
+		var p := Vector3(-20.0 + float(i % 20) * 2.0, 0.0, -20.0 + float(i / 20) * 2.0)
+		if lay.surface_at(p.x, p.z) == CityLayout.Surface.ROAD:
+			street = p
+			break
+	assert_ne(street, Vector3.INF, "a street to stand on")
+	assert_true(FaunaLife.on_road(fa, street))
+	var a := _animal(fa, "deer", street, {"sleep": "night"})
+	for i: int in 30:
+		var bed: Vector3 = FaunaLife.bed_spot(fa, a, 3.0)
+		assert_true(bed == Vector3.INF or not FaunaLife.on_road(fa, bed), "off the carriageway")
+	a.act = "to_sleep"
+	FaunaLife._arrive(fa, a)
+	assert_eq(a.act, "", "stopped half way over the street: it stays on its feet")
+	lay.wild = true
+	a.act = "to_sleep"
+	FaunaLife._arrive(fa, a)
+	assert_eq(a.act, "sleep", "no streets in the wild")
+
+
+## The prompt stood on the screen while the cat was still to come.
+func test_no_petting_a_cat_nobody_sees_yet() -> void:
+	var fa := _fauna()
+	var a := _animal(fa, "cat", Vector3(3, 0, 0), {})
+	a.fade = 0.0
+	assert_false(fa._pet_enabled(a))
+	a.fade = 1.0
+	assert_true(fa._pet_enabled(a))

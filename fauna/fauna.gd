@@ -2683,7 +2683,7 @@ func _pet_prompt(a: Animal) -> String:
 
 
 func _pet_enabled(a: Animal) -> bool:
-	if a.state == St.LEAVE or a.state == St.PET:
+	if a.state == St.LEAVE or a.state == St.PET or a.fade < 0.5:  # still walking in out of sight: nothing to pet yet
 		return false
 	if world.has_method("near_bench") and bool(world.call("near_bench")):
 		return false

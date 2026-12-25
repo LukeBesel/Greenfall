@@ -389,10 +389,15 @@ static func top_point(m: Mesh, who: Node = null) -> Vector3:
 	var k: int = m.get_rid().get_id()
 	if _tops.has(k):
 		return _tops[k]
+	var known: Variant = _known_seat("tops", m)
+	if known != null:
+		_tops[k] = Vector3(known[0], known[1], known[2])
+		return _tops[k]
 	var top: float = -INF
 	var verts: Array[PackedVector3Array] = []
 	for si: int in m.get_surface_count():
-		var arr: Array = m.surface_get_arrays(si)
+		# A box or a cylinder of the engine works its corners out by itself, without the graphics card.
+		var arr: Array = (m as PrimitiveMesh).get_mesh_arrays() if m is PrimitiveMesh else m.surface_get_arrays(si)
 		# [v9a] A mesh the renderer does not hold (yet) gives no arrays (headless home walk: "Parameter
 		# m is null" in mesh_get_surface, then a SCRIPT ERROR here); its box gives the top below.
 		if arr.size() <= Mesh.ARRAY_VERTEX or not (arr[Mesh.ARRAY_VERTEX] is PackedVector3Array):
@@ -417,6 +422,7 @@ static func top_point(m: Mesh, who: Node = null) -> Vector3:
 		return out  # not cached: read again once the renderer holds it
 	out.y = top
 	_tops[k] = out
+	_tell_seat("tops", m, [out.x, out.y, out.z])
 	return out
 
 
@@ -430,6 +436,13 @@ static func boughs(m: Mesh) -> Array[Vector4]:
 	var k: int = m.get_rid().get_id()
 	if _boughs.has(k):
 		return _boughs[k]
+	var known: Variant = _known_seat("boughs", m)
+	if known != null:
+		var kept: Array[Vector4] = []
+		for b: Array in known:
+			kept.append(Vector4(b[0], b[1], b[2], b[3]))
+		_boughs[k] = kept
+		return kept
 	var cand: Array[Vector4] = []
 	for si: int in m.get_surface_count():
 		var arr: Array = m.surface_get_arrays(si)
@@ -448,7 +461,42 @@ static func boughs(m: Mesh) -> Array[Vector4]:
 		if out.size() < 3 and out.all(func(o: Vector4) -> bool: return Vector3(o.x - c.x, o.y - c.y, o.z - c.z).length() > 0.7):
 			out.append(c)
 	_boughs[k] = out
+	_tell_seat("boughs", m, out.map(func(b: Vector4) -> Array: return [b.x, b.y, b.z, b.w]))
 	return out
+
+
+## Reading a mesh's corners back from the graphics card stops the frame for 7 to 31 ms on the old Macs, and no
+## time budget can cut that. The answers for the meshes the planets are built of come with the game instead
+## (tools/bird_seats.py writes the file from played logs); a mesh that is not in it is read as before.
+const SEATS: String = "res://data/bird_seats.json"
+static var _seats: Dictionary = {}
+static var _seats_read: bool = false
+
+
+static func _known_seat(what: String, m: Mesh) -> Variant:
+	if not _seats_read:
+		_seats_read = true
+		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(SEATS)) if FileAccess.file_exists(SEATS) else null
+		_seats = d if d is Dictionary else {}
+	return (_seats.get(what, {}) as Dictionary).get(shape_key(m)) if m is ArrayMesh else null
+
+
+## A mesh by its corners per surface and its box, to the millimetre: built meshes have no name or path, and
+## what is asked here does not touch the graphics card.
+static func shape_key(m: ArrayMesh) -> String:
+	var lens := PackedStringArray()
+	for si: int in m.get_surface_count():
+		lens.append(str(m.surface_get_array_len(si)))
+	var bb: AABB = m.get_aabb()
+	for v: float in [bb.position.x, bb.position.y, bb.position.z, bb.size.x, bb.size.y, bb.size.z]:
+		lens.append(str(roundi(v * 1000.0)))
+	return ",".join(lens)
+
+
+## With --bird-seats: a line in the log for tools/bird_seats.py.
+static func _tell_seat(what: String, m: Mesh, seat: Array) -> void:
+	if m is ArrayMesh and "--bird-seats" in OS.get_cmdline_user_args():
+		print("[seat] ", JSON.stringify([what, shape_key(m), seat]))
 
 
 ## Perches within r of p (xz) that no one is using (taken: Array of Vector3), nearest first.

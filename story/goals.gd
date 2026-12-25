@@ -308,8 +308,23 @@ func progress(i: int) -> float:
 	return clampf(value_of(i) / maxf(target_of(i), 0.0001), 0.0, 1.0)
 
 
+## With "pay_least" a late goal's money stays under a tenth of all that was earned on this planet (and never
+## under that number): who cleans far ahead of the bases must not get the rest of the planet for nothing.
+const PAY_SHARE: float = 0.1
+
+
 func reward_of(i: int) -> Dictionary:
-	return chain[i].get("reward", {})
+	var r: Dictionary = chain[i].get("reward", {})
+	if not chain[i].has("pay_least"):
+		return r
+	var earned: float = BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()
+	var most: float = maxf(earned * PAY_SHARE, float(chain[i]["pay_least"]))
+	if most >= float(r.get("cubes", 0.0)):
+		return r
+	r = r.duplicate()
+	var step: float = pow(10.0, floorf(log(most) / log(10.0)) - 1.0)
+	r["cubes"] = floorf(most / step + 0.001) * step  # two digits: the card's number does not run
+	return r
 
 
 func _process(delta: float) -> void:
