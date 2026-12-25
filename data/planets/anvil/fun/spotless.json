@@ -1,0 +1,89 @@
+{
+ "_doc": "What happens when a base's land is all clean (planet/planets/anvil/fun/spotless.gd). plaques: a line for each base, by site number. lamps stand lamp_m from the pad. A base's name on its plaque comes from planet.json.",
+ "lamps": 7,
+ "lamp_m": [
+  12.5,
+  14.5,
+  16.5
+ ],
+ "lamp_gap_m": 2.4,
+ "near_m": 13.5,
+ "far_m": 26,
+ "crew_m": 45,
+ "crew_most": 8,
+ "crew_s": 8.5,
+ "calm_s": 6,
+ "say": "%s is finished. The works blow their whistle one last time.",
+ "prompt": "read the plaque",
+ "header": "C A S T   I N   I R O N",
+ "after": [
+  {
+   "lumi": "It's so quiet."
+  },
+  {
+   "juno": "That's what finished sounds like."
+  }
+ ],
+ "plaques": {
+  "0": {
+   "line": "Every ship that left had a piece of this yard in it. Most of them never wrote."
+  },
+  "1": {
+   "line": "Four hundred coils a week, all of them round."
+  },
+  "2": {
+   "line": "Sixty families, one canteen, and a rule about boots on the stairs."
+  },
+  "3": {
+   "line": "All lines met here. So did everyone who had missed a connection."
+  },
+  "4": {
+   "line": "Where the works kept what it didn't want to look at."
+  },
+  "5": {
+   "line": "It took in heat and gave back clouds. The clouds were never billed."
+  },
+  "6": {
+   "line": "Nine barges a day, and a tenth on days nobody checked."
+  },
+  "13": {
+   "line": "The wheel dug, the canal bent, and both blamed the other."
+  },
+  "11": {
+   "line": "It caught rain for the whole works. On dry days it practised."
+  },
+  "12": {
+   "line": "Every brick on Anvil started here, soft."
+  },
+  "10": {
+   "line": "The long way up. The wagons never complained about the way down."
+  },
+  "17": {
+   "line": "The last stop. Drivers were asked to turn round and mean it."
+  },
+  "16": {
+   "line": "Nobody meant to make the glass. It is the best thing they made."
+  },
+  "18": {
+   "line": "Nine hundred joints. Someone knew every drip by name."
+  },
+  "14": {
+   "line": "Two chimneys that shared one bridge and one opinion about the wind."
+  },
+  "15": {
+   "line": "Steel so thin you could read through it, if it had said anything."
+  },
+  "9": {
+   "line": "The tallest stack on Anvil. You could see it from home, and feel late."
+  },
+  "19": {
+   "line": "The street behind the shifts. People slept here in three turns."
+  },
+  "7": {
+   "line": "The furnace that never went out. Nobody could remember who lit it."
+  },
+  "8": {
+   "line": "The first one built, and the first one tired."
+  }
+ }
+}

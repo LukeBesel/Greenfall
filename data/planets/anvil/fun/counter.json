@@ -1,0 +1,233 @@
+{
+ "_doc": "The counting robot's own traces (planet/planets/anvil/fun/counter.gd). He is never seen. sheets: the 20 tally sheets, handed out in this order whatever base they hang at; {name} is a real number of this save, taken when the sheet is first read and kept: junk pieces picked up, boots a share of them, left / hexes dirty and clean hexes, bales / perfect / sold bales, crew robots owned, dist / short metres, stops times Lumi stood still a while, before sheets read before this one, days / hours played, landings flights to a base, pct clean share of the base it hangs at, bases awake. Every line must read right for 0, 1 and many. after: what they think of it, once. Nothing before sheet 10 may mention gardens or pots.",
+ "_share": "share: how clean a base's land must be before he puts a sheet up there, by site number. gap_s: play seconds between two new ones.",
+ "share": {
+  "0": 0.35,
+  "1": 0.1,
+  "2": 0.12,
+  "3": 0.95,
+  "4": 0.15,
+  "5": 0.3,
+  "6": 0.4,
+  "7": 0.9,
+  "8": 0.75,
+  "9": 0.8,
+  "10": 0.85,
+  "11": 0.6,
+  "12": 0.35,
+  "13": 0.2,
+  "14": 0.7,
+  "15": 0.65,
+  "16": 0.25,
+  "17": 0.45,
+  "18": 0.55,
+  "19": 0.5
+ },
+ "gap_s": 240,
+ "day_s": 1260,
+ "header": {
+  "text": "T A L L Y   S H E E T   ·   Sheet %d of %d"
+ },
+ "read": {
+  "prompt": "read the tally sheet"
+ },
+ "again": {
+  "prompt": "read sheet %d again"
+ },
+ "new_post": [
+  {
+   "juno": "There's a paper on that post."
+  },
+  {
+   "lumi": "It wasn't there before."
+  }
+ ],
+ "broom": [
+  {
+   "juno": "That broom was somewhere else last time."
+  },
+  {
+   "lumi": "The steps are clean, though."
+  }
+ ],
+ "window": [
+  {
+   "juno": "A light just went out up there."
+  },
+  {
+   "lumi": "He heard us coming."
+  }
+ ],
+ "pots": [
+  {
+   "lumi": "Every pot has a number."
+  },
+  {
+   "juno": "And wet soil."
+  }
+ ],
+ "chair": [
+  {
+   "juno": "There was only one chair here before."
+  },
+  {
+   "lumi": "Now there are two."
+  }
+ ],
+ "stays": [
+  {
+   "juno": "Lumi. He put it back on."
+  },
+  {
+   "lumi": "He knows it's us."
+  }
+ ],
+ "sheets": [
+  {
+   "title": "Trash, general",
+   "body": "Pieces picked up: {junk}.\nBoots, left: {boots}.\nBoots, right: 0.\n\nI looked again.\nBoots, right: 0.\n\nPicked up by: one small unit. Not on the staff list.\n\nCounted by: 0001.\nChecked by: post vacant.",
+   "after": [
+    {
+     "lumi": "He counted the boots."
+    },
+    {
+     "juno": "So it isn't just us."
+    }
+   ]
+  },
+  {
+   "title": "Ground",
+   "body": "Hexes to go: {left}.\nHexes clean: {hexes}.\n\nThe second number used to be 0. I had it printed on the form, to save ink.\nI've crossed it out and written it in by hand.\n\nCounted by: 0001.\nChecked by: post vacant."
+  },
+  {
+   "title": "Bales",
+   "body": "Bales pressed: {bales}.\nOf those, perfect: {perfect}.\nOf those, stacked a little crooked: some. I straightened what I could reach.\n\nThere's no column for straightening. I've put it under Bales."
+  },
+  {
+   "title": "Staff",
+   "body": "On the list: 4,112.\nIn today: 0.\n\nAt work today, not on the list:\nRobots: {crew}.\nSmall units: 1.\n\nI've marked the 4,112 as late. Absent needs a signature.",
+   "after": [
+    {
+     "juno": "Four thousand people, all late."
+    },
+    {
+     "lumi": "He's still holding the door."
+    }
+   ]
+  },
+  {
+   "title": "Small unit, movements of",
+   "body": "Distance covered, in metres: {dist}.\nSame jobs by the shortest way, in metres: {short}.\nStops for no reason: {stops}.\n\nI watched one of the stops. It stood there and looked at the hills. Then it went back to work.\n\nI've left the reason blank. I stood there a while myself, to check.",
+   "after": [
+    {
+     "juno": "You do stop a lot."
+    },
+    {
+     "lumi": "They're good hills."
+    }
+   ]
+  },
+  {
+   "title": "Clipboards",
+   "body": "Sheets put up before this one: {before}.\nSheets read: {before}.\nSheets I expected to be read: 0.\n\nEach time, the clip was shut again and the paper was straight. That isn't the wind.\n\nCounted by: 0001.\nChecked by: somebody.",
+   "after": [
+    {
+     "lumi": "He noticed I put them back straight."
+    }
+   ]
+  },
+  {
+   "title": "Canteen",
+   "body": "Meals served since closing: 0.\nChairs: 64.\nSteps: 3.\nMornings since the small unit came: {days}.\nMornings the steps were swept: {days}.\n\nNobody has asked for the steps to be swept. Nobody has asked for them not to be."
+  },
+  {
+   "title": "Sounds, after dark",
+   "body": "Old list:\nWind. Drips. Me.\n\nNew list:\nRobots: {crew}.\nRocket landings: {landings}.\nRadios, turned low: 1.\n\nThe new list takes longer to write down. I've started going out earlier."
+  },
+  {
+   "title": "Small unit, second count",
+   "body": "Units of this kind: 1.\nCounted again: 1.\nHours on site: {hours}.\nHours anyone paid for: 0.\n\nCorrection to sheet 5: I wrote \"it\". He reads these.\nPlease read \"he\".",
+   "after": [
+    {
+     "juno": "He changed one word."
+    },
+    {
+     "lumi": "It's a good word."
+    }
+   ]
+  },
+  {
+   "title": "Flower pots",
+   "body": "Pots seen on the round: several.\nLines for pots on this form: 0.\n\nI gave each pot a number, so they don't get mixed up. That's not the same as reporting them.\n\nWatered: only when it was on my way.\nI've changed my way."
+  },
+  {
+   "title": "Birds",
+   "body": "Birds, all years before this one: 0.\nBirds, today: 3.\nHexes clean: {hexes}.\n\nI think the last two are connected.\n\nOne sat on the clipboard while I wrote this. It may be one of the 3. I only counted it once, to be fair to the others."
+  },
+  {
+   "title": "Bench",
+   "body": "Benches: 1.\nSeats: 3.\nHours watched: 6.\nPeople seated: 0.\nGround in view that is clean, in percent: {pct}.\n\nAt the end I sat down, so the total wouldn't be 0.\nPeople seated: 1, if nobody objects.\nI waited. Nobody did.",
+   "after": [
+    {
+     "juno": "We could sit there too, next time."
+    },
+    {
+     "lumi": "Then he'd have to write 3."
+    }
+   ]
+  },
+  {
+   "title": "Windows, warm",
+   "body": "Bases with a light on: {bases}.\nBefore that: 1. It was my desk lamp.\n\nI go past some of them twice. It adds eleven minutes to the round.\n\nNobody has complained about the delay. I'd have been the one to write it down."
+  },
+  {
+   "title": "Names",
+   "body": "Small unit, name on the staff list: none.\nName heard on the radio: Lumi.\n\nPieces Lumi has picked up: {junk}.\nPieces that were his: 0.\n\nI checked that last number three times.\n\nCounted by: 0001.\nChecked by: Lumi.",
+   "after": [
+    {
+     "lumi": "He wrote my name down."
+    },
+    {
+     "juno": "In ink, too."
+    }
+   ]
+  },
+  {
+   "title": "Gardens",
+   "body": "Standing order: report every garden.\nGardens reported: 0.\nDays on which I could have reported them: {days}.\nGardens found: see below.\n\n\n\nThe space above is blank on purpose. It was a nice count, and I'd like to keep it."
+  },
+  {
+   "title": "Errors",
+   "body": "Errors, all years before this one: 0.\nErrors, this week: 1.\n\nI was counting this yard. I got to {pct} percent clean, saw a small tree, and lost my place.\nI went back to the start. Then I went back to the tree.\n\nTime lost: one hour. I'd have guessed less."
+  },
+  {
+   "title": "Not counted this week",
+   "body": "Rivets. Drips. Stairs.\nNothing fell down.\n\nBales melted: {sold}. The scale counts those. It's a good scale.\n\nRobots at work: {crew}. They know how many they are."
+  },
+  {
+   "title": "Ground, again",
+   "body": "Hexes clean: {hexes}.\nHexes to go: {left}.\n\nOn sheet 2 I had those the other way round.\n\nReason for the change: I looked out of the window before I sat down to write."
+  },
+  {
+   "title": "Letters",
+   "body": "Sheets sent to Head Office, all years: 14,610.\nReplies: 0.\n\nSheets left on a post: 19.\nRead: 18, and now this one.\n\nI've changed the address.",
+   "after": [
+    {
+     "lumi": "He means me."
+    }
+   ]
+  },
+  {
+   "title": "Last sheet",
+   "body": "Things counted on this sheet: 0.\n\nThere's a plant on my window sill. I know how many leaves it has, because I looked. I'm going to forget that one.\n\nThe lamp in the office will be on tonight. It isn't for work.\n\nThe pencil is yours, if you want it.\n\nCounted by: nobody.\nChecked by: Lumi.",
+   "after": [
+    {
+     "juno": "What do we do with the pencil?"
+    },
+    {
+     "lumi": "Leave it here. He might want to draw."
+    }
+   ]
+  }
+ ]
+}

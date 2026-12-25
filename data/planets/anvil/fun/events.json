@@ -1,0 +1,392 @@
+{
+ "_doc": "Anvil's small events (planet/planets/anvil/fun/events.gd). first_s: free play at Anvil before the first; gap: to the next; settle_s: not sooner after a landing. Per event: away_m from Lumi, room_m free ground, parts paid. Texts are English keys for tr(). hello: said when it starts, when nobody is speaking.",
+ "first_s": 360,
+ "gap_from_s": 420,
+ "gap_to_s": 720,
+ "settle_s": 60,
+ "retry_s": 45,
+ "cart": {
+  "way_m": [
+   14,
+   34
+  ],
+  "speed": 0.62,
+  "wait_s": 60,
+  "parts": 4,
+  "hello": [
+   {
+    "juno": "Lumi. That cart isn't tied to anything."
+   }
+  ],
+  "found": "Caught it. A few Parts between the ore, and a kettle, travelling alone.",
+  "met": [
+   {
+    "lumi": "Where was it going?"
+   },
+   {
+    "juno": "Downhill. It had no other plans."
+   }
+  ]
+ },
+ "magnet": {
+  "away_m": [
+   9,
+   18
+  ],
+  "room_m": 1.6,
+  "robot_m": 38,
+  "hold_s": 45,
+  "parts": 4,
+  "prompt": "pull the lever",
+  "hello": [
+   {
+    "juno": "That magnet just switched itself on."
+   }
+  ],
+  "robot": [
+   {
+    "juno": "It has one of ours."
+   },
+   {
+    "lumi": "He looks calm about it."
+   }
+  ],
+  "scrap": [
+   {
+    "juno": "It's collecting. Keep your distance, you're mostly metal."
+   },
+   {
+    "lumi": "So are you."
+   }
+  ],
+  "free_robot": "The magnet lets go. The robot goes back to work and won't discuss it.",
+  "free": "The magnet lets go. One bucket, one stove pipe and a few Parts."
+ },
+ "valve": {
+  "away_m": [
+   9,
+   18
+  ],
+  "room_m": 1.0,
+  "prompt": "turn the valve",
+  "blow_s": 100,
+  "beat_s": 0.34,
+  "hush_s": 2.2,
+  "_tune": "[semitones, beats]; null is a rest",
+  "tune": [
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    null,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    null,
+    3
+   ],
+   [
+    0,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    null,
+    1
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    -1,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    null,
+    5
+   ]
+  ],
+  "hello": [
+   {
+    "juno": "Something over there knows a tune."
+   }
+  ],
+  "off": "Quiet again.",
+  "last": [
+   {
+    "lumi": "I turned it off."
+   },
+   {
+    "juno": "You did. It disagreed."
+   }
+  ]
+ },
+ "ring": {
+  "away_m": [
+   11,
+   18
+  ],
+  "room_m": 1.3,
+  "drift": 0.75,
+  "float_s": 70,
+  "hello": [
+   {
+    "juno": "That chimney is clearing its throat."
+   }
+  ],
+  "round": [
+   {
+    "lumi": "It's a perfect circle."
+   },
+   {
+    "juno": "And you're a perfect middle. Hold still."
+   },
+   {
+    "lumi": "I have soot in my joints."
+   }
+  ]
+ },
+ "balloon": {
+  "away_m": [
+   8,
+   16
+  ],
+  "room_m": 1.6,
+  "high_m": 34,
+  "fall_s": 22,
+  "wait_s": 110,
+  "rise_s": 14,
+  "prompt": "read the report",
+  "hello": [
+   {
+    "juno": "Something is coming down. Slowly, and with a box."
+   }
+  ],
+  "paper": {
+   "kind": "log",
+   "header": "A N V I L   W O R K S   ·   W E A T H E R",
+   "title": "Report from the balloon, forty years late",
+   "body": "Sent up on a Monday to see if the smoke had a top.\n\n08:00   Smoke.\n12:00   Smoke.\n16:00   Above the smoke. The sky is blue up here. Please tell someone.\n\nNobody has pulled the line. Will wait for instructions.\n\nDay 14 610.   The smoke is gone. I can see the ground from here. Coming down to check."
+  },
+  "read": [
+   {
+    "lumi": "It's going back up."
+   },
+   {
+    "juno": "It has a job. And a better view now."
+   }
+  ]
+ },
+ "trolley": {
+  "way_m": [
+   11,
+   24
+  ],
+  "speed": 0.8,
+  "patience_s": 25,
+  "legs": 4,
+  "prompt": "take the last sandwich",
+  "hello": [
+   {
+    "juno": "Lunch is coming. I don't know whose."
+   }
+  ],
+  "offer": [
+   {
+    "lumi": "I don't eat."
+   },
+   {
+    "juno": "Take it. It has been going round for forty years."
+   }
+  ],
+  "taken": "One sandwich, cheese. The trolley rings twice and calls it a day."
+ },
+ "drums": {
+  "count": 11,
+  "lean_s": 14,
+  "fall_s": 1.15,
+  "near_m": 22,
+  "parts": 4,
+  "hello": [
+   {
+    "juno": "Those drums are standing very close together."
+   }
+  ],
+  "goes": [
+   {
+    "lumi": "Should I stop it?"
+   },
+   {
+    "juno": "They waited forty years for this. Let them."
+   }
+  ],
+  "rang": "The last drum rings the bell for the end of the shift. There were a few Parts in the tin."
+ },
+ "vending": {
+  "away_m": [
+   8,
+   16
+  ],
+  "room_m": 1.3,
+  "think_s": 9,
+  "wait_s": 110,
+  "parts": 3,
+  "prompt": "take what fell out",
+  "hello": [
+   {
+    "juno": "That machine was dead a minute ago."
+   }
+  ],
+  "things": [
+   {
+    "line": "A small parcel: a few Parts, and a receipt that says \"paid\". You didn't."
+   },
+   {
+    "line": "A small parcel: a few Parts, and one left glove. The right one costs extra."
+   },
+   {
+    "line": "A small parcel: a few Parts, and a token for a different machine."
+   },
+   {
+    "line": "A small parcel: a few Parts, and a card that says \"thank you for waiting\"."
+   }
+  ],
+  "got": [
+   {
+    "lumi": "I didn't put anything in."
+   },
+   {
+    "juno": "Maybe the last customer did."
+   }
+  ]
+ },
+ "slag": {
+  "away_m": [
+   8,
+   15
+  ],
+  "room_m": 2.2,
+  "cool_s": 130,
+  "enough": 5,
+  "notes": [
+   0,
+   2,
+   4,
+   7,
+   9,
+   12,
+   14
+  ],
+  "hello": [
+   {
+    "juno": "Listen. The slag is cooling down."
+   }
+  ],
+  "sang": [
+   {
+    "lumi": "They all knew the same song."
+   },
+   {
+    "juno": "They were all the same furnace once."
+   }
+  ]
+ },
+ "crates": {
+  "away_m": [
+   8,
+   15
+  ],
+  "room_m": 1.7,
+  "wake_m": 4.5,
+  "wait_s": 110,
+  "follow_s": 120,
+  "parts": 3,
+  "hello": [
+   {
+    "juno": "One of those crates just looked at us."
+   }
+  ],
+  "follow": [
+   {
+    "lumi": "Why are they following me?"
+   },
+   {
+    "juno": "You moved first. You're the conveyor now."
+   }
+  ],
+  "stop": "The crates line up and stop. This must be the place. The smallest one had a few Parts."
+ }
+}
