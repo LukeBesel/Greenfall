@@ -12,6 +12,7 @@ extends RefCounted
 ##   data/planets/<id>/treasures.json what people left at its later bases (story/treasures.gd others)
 ##   data/planets/<id>/finds.json     what the robots turn up while they clean (story/crew_finds.gd)
 ##   data/planets/<id>/base_lines.json  what Juno says at each base (systems/glim/base_lines.gd)
+##   data/planets/<id>/evenings.json  the evenings its bases celebrate (story/town_evenings.gd, docs/EVENINGS.md)
 ##   data/planets/<id>/fauna.json     its own animals (fauna/fauna_rules.gd)
 ##   data/planets/<id>/preload.json   {"models": [...], "shaders": [...], "materials": [...]}: what only
 ##                                    this planet's first load needs (planet/orbit_preload.gd,

@@ -6,6 +6,9 @@ extends Node3D
 ## photo. The bunting and the photo stay for good. At half clean a washing line goes up by the pad.
 ## For fun only: no step, goal or stat counts it, and it pays what a curiosity pays.
 ##
+## Another planet has the evenings of its own file, data/planets/<id>/evenings.json, in the manner of
+## its own script (story/evening_act.gd). A planet without that file has none. docs/EVENINGS.md
+##
 ## The robots are stand-ins (RobotVisual at the crew's own kinds and upgrade looks): the real crew
 ## has ridden on to dirtier bases, or is still at work. They exist only while Lumi is near.
 ## Hosted per hub by the hub frame (planet/orbit/hub_frame.gd), like the easter eggs.
@@ -23,13 +26,21 @@ const ROOM_TIGHT := Rect2(-3.6, -2.1, 7.2, 5.0)
 const LINE_ROOM := Rect2(-1.9, -0.7, 3.8, 1.6)
 const LEAVE_M: float = 45.0   # after the dance the party packs up once he is this far off
 const HALF_SEE_M: float = 32.0
+## On a base with ground of its own (TargetReach.rolling) nothing higher than this over the globe's is ground.
+const OWN_GROUND_M: float = 2.2
 const PETALS: Array[Color] = [Color(0.86, 0.5, 0.24), Color(0.91, 0.72, 0.36), Color(0.78, 0.33, 0.24), Color(0.93, 0.8, 0.68), Color(0.6, 0.62, 0.3)]
 
-static var _cfg: Dictionary = {}
+static var _cfgs: Dictionary = {}  # planet -> its settings
 
 var world: Node
+var planet: String = "verdance"
 var hub_index: int = 0
 var def: Dictionary = {}
+var act: EveningAct:            # how this one looks and what happens at it
+	get:
+		if act == null:
+			act = EveningAct.of(self)
+		return act
 var trace: Node3D
 var party: Node3D
 var wash: Node3D
@@ -47,14 +58,24 @@ var _dev: bool = false
 
 # --- Data and what is saved ----------------------------------------------------------------------
 
-static func cfg() -> Dictionary:
-	if _cfg.is_empty():
-		_cfg = Economy.read_json(PATH)
-	return _cfg
+## A planet's settings: Verdance's file, or its numbers with the planet's own file on top.
+static func cfg(planet_: String = "verdance") -> Dictionary:
+	if not _cfgs.has(planet_):
+		var c: Dictionary = Economy.read_json(PATH)
+		if planet_ != "verdance":
+			c["towns"] = {}
+			c.merge(PlanetFiles.read(planet_, "evenings.json"), true)
+		_cfgs[planet_] = c
+	return _cfgs[planet_]
 
 
-static func town(site: int) -> Dictionary:
-	return (cfg().get("towns", {}) as Dictionary).get(str(HubPlan.entry("verdance", site).get("id", "")), {})
+## Whether any base of the planet has an evening.
+static func has(planet_: String) -> bool:
+	return not (cfg(planet_).get("towns", {}) as Dictionary).is_empty()
+
+
+static func town(site: int, planet_: String = "verdance") -> Dictionary:
+	return (cfg(planet_).get("towns", {}) as Dictionary).get(str(HubPlan.entry(planet_, site).get("id", "")), {})
 
 
 static func peek(site: int) -> Dictionary:
@@ -74,12 +95,13 @@ static func state(site: int) -> Dictionary:
 
 ## A base's clean share, told by HubPurpose every few seconds. What was reached once stays reached,
 ## whatever blows in later.
-static func note(site: int, share: float) -> void:
-	if town(site).is_empty():
+static func note(site: int, share: float, planet_: String = "verdance") -> void:
+	var d: Dictionary = town(site, planet_)
+	if d.is_empty():
 		return
-	if share >= float(cfg().get("half_at", 0.5)) and not peek(site).get("half_due", false):
+	if d.has("line") and share >= float(cfg(planet_).get("half_at", 0.5)) and not peek(site).get("half_due", false):
 		state(site)["half_due"] = true
-	if share >= 1.0 and not peek(site).get("due", false):
+	if share >= float(cfg(planet_).get("party_at", 1.0)) and not peek(site).get("due", false):
 		state(site)["due"] = true
 
 
@@ -88,24 +110,33 @@ static func waiting(site: int) -> bool:
 	return bool(peek(site).get("due", false)) and not bool(peek(site).get("done", false))
 
 
+## What the rocket's list says of a base whose party waits, "" for any other.
+static func status(site: int, planet_: String) -> String:
+	if not waiting(site) or town(site, planet_).is_empty():
+		return ""
+	if float(cfg(planet_).get("party_at", 1.0)) < 1.0:
+		return TranslationServer.translate("The crew is waiting for you.")
+	return TranslationServer.translate("All clean. The crew is waiting for you.")
+
+
 ## Records the party as had and pays for it, once.
-static func finish(site: int) -> bool:
+static func finish(site: int, planet_: String = "verdance") -> bool:
 	if not waiting(site):
 		return false
 	state(site)["done"] = true
 	state(site)["told"] = true
-	GameState.award_scaled_cubes(float(cfg().get("cubes", 300)))
+	GameState.award_scaled_cubes(float(cfg(planet_).get("cubes", 300)))
 	return true
 
 
 # --- In the world --------------------------------------------------------------------------------
 
 func setup() -> void:
-	def = town(hub_index)
+	def = town(hub_index, planet)
 	for f: String in ["town-party", "town-party-half"]:
 		if DevHooks.has(f):
 			var id: String = DevHooks.get_s(f, "1")
-			def = (cfg()["towns"] as Dictionary).get(id, def)
+			def = (cfg(planet)["towns"] as Dictionary).get(id, def)
 			_dev_stage.call_deferred(f == "town-party-half")
 			_dev = true
 	set_process(not def.is_empty() and world != null and world.field is SphereField)
@@ -146,39 +177,44 @@ func _tick() -> void:
 		return
 	visible = not (lumi.cine_hold or StoryScene.busy(world))  # no film has a party in the background
 	var st: Dictionary = peek(hub_index)
-	var see: float = float(cfg().get("see_m", 70.0))
+	var see: float = float(cfg(planet).get("see_m", 70.0))
 	if st.get("half_due", false):
 		_tick_line(st, see)
 	if not (st.get("due", false) or st.get("done", false)):
 		return
-	if not (HubPlan.is_home("verdance", hub_index) or HubPlan.woken(hub_index) or _dev):
+	if not (HubPlan.is_home(planet, hub_index) or HubPlan.woken(hub_index) or _dev):
 		return  # its landmark still sleeps: that comes first
 	var spot: Variant = _spot("spot")
 	if spot == null:
 		return
 	var at: Vector3 = to_global((spot as Transform3D).origin)
 	var m: float = _lumi_m(at)
-	if trace == null and m < see and not _in_posts(spot):
-		trace = TownEveningProps.trace(tr(str(def["caption"])), cfg()["flags"], maxi(4, int(st.get("n", 6))))
+	if trace == null and m < see and not act.in_trace(_lumi_in(spot)):
+		trace = act.trace(tr(str(def["caption"])), cfg(planet)["flags"], maxi(4, int(st.get("n", 6))))
 		_stand(trace, spot)
 		_photo().visible = bool(st.get("done", false))
 		print("[evenings] hub %d: bunting up, party %s" % [hub_index, "had" if st.get("done", false) else "waits"])
 		_block(true)
 	if waiting(hub_index):
-		if party == null and trace and m < see and not ROOM.has_point(_lumi_in(spot)):
+		if party == null and trace and m < see and not act.rooms()[0].has_point(_lumi_in(spot)):
 			_put_party(spot)
 		if not st.get("told", false) and _may_speak():
 			state(hub_index)["told"] = true
 			print("[evenings] hub %d: told" % hub_index)
-			var town_name: String = HubPlan.hub_name("verdance", hub_index)
-			EventBus.toast.emit(tr("%s is finished. The crew is waiting by the %s.") % [town_name, HubPlan.landmark_name("verdance", hub_index)] if st.get("near", "") == "landmark"
-				else tr("%s is finished. The crew is waiting near the pad.") % town_name, "story")
+			var town_name: String = HubPlan.hub_name(planet, hub_index)
+			if def.has("call"):
+				EventBus.toast.emit(tr(str(def["call"])), "story")
+			else:
+				EventBus.toast.emit(tr("%s is finished. The crew is waiting by the %s.") % [town_name, HubPlan.landmark_name(planet, hub_index)] if st.get("near", "") == "landmark"
+					else tr("%s is finished. The crew is waiting near the pad.") % town_name, "story")
 	elif party and dance_t < 0.0 and m > LEAVE_M:
 		_pack_up()
 
 
 ## The line by the pad at half clean. A town that is already finished has it up without a word.
 func _tick_line(st: Dictionary, see: float) -> void:
+	if not def.has("line"):
+		return
 	var spot: Variant = _spot("line")
 	if spot == null:
 		return
@@ -200,12 +236,11 @@ func _lumi_in(spot: Transform3D) -> Vector2:
 	return Vector2(l.x, l.z)
 
 
-func _in_posts(spot: Transform3D) -> bool:
-	var l := _lumi_in(spot)
-	return absf(l.y - TownEveningProps.BACK_Z) < 1.4 and absf(absf(l.x) - TownEveningProps.HALF_W) < 1.6
-
-
 func _stand(n: Node3D, at: Transform3D) -> void:
+	if _own(at.origin) > 0.0:  # such a base is laid anew as it grows, and its sand not always at the same height
+		var y: float = _ground(at.origin)
+		if absf(y - at.origin.y) < 1.5:
+			at.origin.y = y
 	add_child(n)
 	n.transform = at
 	for g: Node in n.find_children("*", "GeometryInstance3D", true, false):
@@ -214,7 +249,7 @@ func _stand(n: Node3D, at: Transform3D) -> void:
 
 
 func _put_line(at: Transform3D, grow: bool) -> void:
-	wash = TownEveningProps.washing_line(str(def["line"]), cfg()["flags"])
+	wash = TownEveningProps.washing_line(str(def["line"]), cfg(planet)["flags"])
 	_stand(wash, at)
 	print("[evenings] hub %d: washing line up%s" % [hub_index, ", with a remark" if grow else ""])
 	if grow:
@@ -266,15 +301,17 @@ func _spot(key: String) -> Variant:
 	_looked[key] = true
 	var found: Array = []
 	if key == "spot":
+		var rooms: Array[Rect2] = act.rooms()
+		found = _given(rooms)
 		var lm: Dictionary = sites.purpose.landmark(hub_index)
-		if not lm.is_empty():
+		if found.is_empty() and not lm.is_empty():
 			var foot: Vector3 = to_local(lm["pos"])
-			found = _look(foot, 5.0, 24.0, ROOM)
+			found = _look(foot, 5.0, 24.0, rooms[0])
 			if found.is_empty():
-				found = _look(foot, 5.0, 24.0, ROOM_TIGHT)
+				found = _look(foot, 5.0, 24.0, rooms[-1])
 			state(hub_index)["near"] = "landmark"
 		if found.is_empty():
-			found = _look(Vector3.ZERO, 14.0, 46.0, ROOM_TIGHT)
+			found = _look(Vector3.ZERO, 14.0, 46.0, rooms[-1])
 			state(hub_index)["near"] = "pad"
 	else:
 		found = _look(Vector3.ZERO, 9.0, 30.0, LINE_ROOM)
@@ -286,23 +323,61 @@ func _spot(key: String) -> Variant:
 	return _spot(key)
 
 
+## The first place its data names that is free: "at": [[x, z, yaw in degrees], ..], in the base's own metres.
+func _given(rooms: Array[Rect2]) -> Array:
+	if not def.get("at") is Array:
+		return []
+	_scan()
+	for a: Array in def["at"]:
+		var q := Vector3(float(a[0]), 0, float(a[1]))
+		for room: Rect2 in rooms:
+			if _free(q, deg_to_rad(float(a[2])), room):
+				return [q.x, _ground(q), q.z, deg_to_rad(float(a[2]))]
+	return []
+
+
+var _reach: TargetReach           # what _free() goes by, looked up by _scan()
+var _used: Array[Vector3] = []    # whatever Lumi can already use keeps its own room and its E
+var _hall: Rect2
+var _loose: Array[Vector3] = []   # x, z, radius: boulders and heaps of a prefab base, which nothing solid gives away
+
+
+func _scan() -> void:
+	_reach = TargetReach.for_field(world.field, get_world_3d().direct_space_state)
+	_used.clear()
+	var ia := world.get("interactables") as Interactables
+	for e: Dictionary in ia._items if ia else []:
+		var n: Variant = e["node"]
+		if is_instance_valid(n) and (n as Node3D).is_inside_tree():
+			_used.append(to_local((n as Node3D).global_position))
+	_hall = Museum.ground(planet) if hub_index == 0 else Rect2()
+	_loose.clear()
+	if not TargetReach.rolling():
+		return
+	_reach._own_top = OWN_GROUND_M
+	var pre: SitePrefab = _sites().sm.prefab(hub_index)
+	for g: Node in pre.content.find_children("*", "MultiMeshInstance3D", true, false) if pre.content else []:
+		var mm: MultiMesh = (g as MultiMeshInstance3D).multimesh
+		if mm == null or mm.mesh == null or mm.instance_count > 3000:  # grass and the like
+			continue
+		var box: AABB = mm.mesh.get_aabb()
+		var here: Transform3D = global_transform.affine_inverse() * (g as Node3D).global_transform
+		for k: int in mm.instance_count:
+			var xf: Transform3D = here * mm.get_instance_transform(k)
+			if (xf * box).size.y > 0.25:
+				_loose.append(Vector3(xf.origin.x, xf.origin.z, maxf(box.size.x, box.size.z) * 0.5 * xf.basis.get_scale().x))
+
+
 ## The nearest open ground round `mid` with `room` to spare, facing the pad: [x, y, z, yaw] or [].
 ## Pavement and lots first, the road only when nothing else is free.
 func _look(mid: Vector3, r0: float, r1: float, room: Rect2) -> Array:
-	var reach := TargetReach.for_field(world.field, get_world_3d().direct_space_state)
+	_scan()
 	var layout: CityLayout = null
 	var pre: SitePrefab = _sites().sm.prefab(hub_index)
 	for c: Node in pre.content.get_children() if pre.content else []:
 		if c is VerdanceSite:
 			layout = (c as VerdanceSite).layout
-	var used: Array[Vector3] = []  # whatever Lumi can already use keeps its own room and its E
-	var ia := world.get("interactables") as Interactables
-	for e: Dictionary in ia._items if ia else []:
-		var n: Variant = e["node"]
-		if is_instance_valid(n) and (n as Node3D).is_inside_tree():
-			used.append(to_local((n as Node3D).global_position))
-	var hall: Rect2 = Museum.ground("verdance") if hub_index == 0 else Rect2()
-	for road: bool in [false, true]:
+	for road: bool in [false, true] if layout else [false]:
 		var r: float = r0
 		while r <= r1:
 			var steps: int = maxi(8, int(TAU * r / 2.0))
@@ -311,18 +386,22 @@ func _look(mid: Vector3, r0: float, r1: float, room: Rect2) -> Array:
 				if layout and (layout.surface_at(q.x, q.z) == CityLayout.Surface.ROAD) != road:
 					continue
 				var yaw: float = atan2(-q.x, -q.z)
-				if _free(q, yaw, room, reach, used, hall):
+				if _free(q, yaw, room):
 					q.y = _ground(q)
 					return [q.x, q.y, q.z, yaw]
 			r += 1.5
 	return []
 
 
-func _free(q: Vector3, yaw: float, room: Rect2, reach: TargetReach, used: Array[Vector3], hall: Rect2) -> bool:
+func _free(q: Vector3, yaw: float, room: Rect2) -> bool:
 	var turn := Basis(Vector3.UP, yaw)
-	for u: Vector3 in used:
+	for u: Vector3 in _used:
 		var l: Vector3 = turn.inverse() * (u - q)
 		if room.grow(1.6).has_point(Vector2(l.x, l.z)):
+			return false
+	for u: Vector3 in _loose:
+		var l: Vector3 = turn.inverse() * (Vector3(u.x, 0, u.y) - Vector3(q.x, 0, q.z))
+		if room.grow(u.z).has_point(Vector2(l.x, l.z)):
 			return false
 	var decor := (get_parent() as HubFrame).node("Decor") as Decor if get_parent() is HubFrame else null
 	var lo: float = INF
@@ -332,18 +411,41 @@ func _free(q: Vector3, yaw: float, room: Rect2, reach: TargetReach, used: Array[
 	for ix: int in nx + 1:
 		for iz: int in nz + 1:
 			var p: Vector3 = q + turn * Vector3(room.position.x + room.size.x * ix / nx, 0, room.position.y + room.size.y * iz / nz)
-			if hall.grow(0.5).has_point(Vector2(p.x, p.z)) and hall.has_area():
+			if _hall.grow(0.5).has_point(Vector2(p.x, p.z)) and _hall.has_area():
 				return false
-			if not reach.is_free(to_global(p).normalized()) or (decor and decor._near_anchor(p)):
+			if not _open(p) or (decor and decor._near_anchor(p)):
 				return false
 			var y: float = _ground(p)
 			lo = minf(lo, y)
 			hi = maxf(hi, y)
-	return hi - lo < 0.3 and reach.escapes(to_global(q + turn * Vector3(0, 0, room.end.y)).normalized())
+	var front: Vector3 = to_global(q + turn * Vector3(0, 0, room.end.y)).normalized()
+	return hi - lo < 0.3 and (not _reach.shut_in(front, null, true) if TargetReach.rolling() else _reach.escapes(front))
 
 
+## Nothing stands at p. A base with ground of its own is looked at from the sky: a deck over water counts, a
+## roof and the top of a container do not.
+func _open(p: Vector3) -> bool:
+	var d: Vector3 = to_global(p).normalized()
+	if not TargetReach.rolling():
+		return _reach.is_free(d)
+	var no: String = _reach.why_ground(d)
+	var h: float = _reach._own_h(d, TargetReach.SKY_M)
+	return (no == "" or (no == "water" and h > 0.1)) and h < OWN_GROUND_M and _reach._why_own(d) == ""
+
+
+## The height of the ground at (p.x, p.z): the globe's, or on a base with its own what lies uppermost there.
 func _ground(p: Vector3) -> float:
-	return to_local((world.field as SphereField).terrain.ground(to_global(Vector3(p.x, 0, p.z)).normalized())).y
+	var d: Vector3 = to_global(Vector3(p.x, 0, p.z)).normalized()
+	return to_local((world.field as SphereField).terrain.ground(d) + d * _own(p)).y
+
+
+## Metres from the globe's ground up to the base's own at (p.x, p.z), 0 where it has none.
+func _own(p: Vector3) -> float:
+	if not TargetReach.rolling() or not (world.field is SphereField):
+		return 0.0
+	if _reach == null:
+		_reach = TargetReach.for_field(world.field, get_world_3d().direct_space_state)
+	return _reach._own_h(to_global(Vector3(p.x, 0, p.z)).normalized(), TargetReach.SKY_M)
 
 
 func _up_basis(p: Vector3) -> Basis:
@@ -354,16 +456,16 @@ func _up_basis(p: Vector3) -> Basis:
 # --- The party -----------------------------------------------------------------------------------
 
 func _put_party(at: Transform3D) -> void:
-	party = TownEveningProps.party(def)
+	party = act.party()
 	_stand(party, at)
 	_block(true)
 	_anchor = Node3D.new()
-	_anchor.position = Vector3(0, 0.6, TownEveningProps.TABLE_Z)
+	_anchor.position = act.use_at()
 	party.add_child(_anchor)
 	var ia := world.get("interactables") as Interactables
 	if ia:
-		var e: Dictionary = ia.register(_anchor, float(cfg().get("use_m", 4.2)), func() -> String: return tr(str(def["prompt"])), use,
-			func() -> bool: return waiting(hub_index) and dance_t < 0.0 and visible and not _planet_moment())
+		var e: Dictionary = ia.register(_anchor, float(cfg(planet).get("use_m", 4.2)), func() -> String: return tr(str(def["prompt"])), use,
+			func() -> bool: return waiting(hub_index) and dance_t < 0.0 and visible and not _planet_moment() and not Races.running(world))
 		e["low"] = true  # never takes E from a thing of the job
 	for u: Array in _guests():
 		await get_tree().process_frame  # one robot a frame
@@ -375,7 +477,7 @@ func _put_party(at: Transform3D) -> void:
 ## Who comes: this base's own crew first, the ones that are away before the ones in sight.
 ## [[type, tier], ..]
 func _guests() -> Array:
-	var most: Array = cfg().get("robots", [4, 5, 6, 6])
+	var most: Array = cfg(planet).get("robots", [4, 5, 6, 6])
 	var n: int = int(most[clampi(Settings.quality, 0, most.size() - 1)])
 	if str(def.get("layout", "")) == "queue":
 		n = mini(n, 5)  # as long as the bunting
@@ -406,13 +508,7 @@ func _put_robot(u: Array) -> void:
 	rv.build(str(u[0]), str(tiers[clampi(int(u[1]), 0, tiers.size() - 1)].get("look", "salvage")) if not tiers.is_empty() else "salvage")
 	h.set_meta("rv", rv)
 	robots.append(h)
-	var kind: String = str(def.get("hats", ""))
-	var hat := TownEveningProps.hat(kind, robots.size(), cfg()["flags"], 0.44)
-	if hat:
-		hat.position = rv.back_point * Vector3(0, 0.95, 0) if kind == "lifebuoy" else TownEveningProps.crown(rv) - Vector3(0, 0.03, 0)
-		if kind == "flower":
-			hat.scale = Vector3.ONE * 1.6
-		h.add_child(hat)
+	act.dress(h, rv, robots.size())
 	for k: int in robots.size():
 		_place(k)
 
@@ -422,7 +518,11 @@ func _place(k: int) -> void:
 	var n: int = robots.size()
 	var h: Node3D = robots[k]
 	var look := Vector3.BACK
-	match str(def.get("layout", "arc")):
+	var own: Array = act.place(k, n)
+	match "own" if not own.is_empty() else str(def.get("layout", "arc")):
+		"own":
+			h.position = own[0]
+			look = own[1]
 		"queue":
 			h.position = Vector3(2.1 - 1.3 * k, 0, -0.35)
 			look = Vector3.RIGHT
@@ -439,7 +539,7 @@ func _place(k: int) -> void:
 
 
 func use() -> void:
-	if party == null or dance_t >= 0.0 or not finish(hub_index):
+	if party == null or dance_t >= 0.0 or not finish(hub_index, planet):
 		return
 	state(hub_index)["n"] = robots.size()
 	dance_t = 0.0
@@ -447,15 +547,15 @@ func use() -> void:
 	print("[evenings] hub %d: the party is on (%d robots)" % [hub_index, robots.size()])
 	Audio.play("pop", 1.0, -6.0)
 	_start_music()
-	_petals()
+	act.begin()
 	var up: Vector3 = OrbitUp.up(party.global_position)
-	Vfx.float_text(_anchor.global_position + up * 1.1, L10nFmt.reward(Currencies.CUBES, int(cfg().get("cubes", 300))), Color(1.0, 0.88, 0.62), 1.0, 0.8)
+	Vfx.float_text(_anchor.global_position + up * 1.1, L10nFmt.reward(Currencies.CUBES, int(cfg(planet).get("cubes", 300))), Color(1.0, 0.88, 0.62), 1.0, 0.8)
 	_juno_says(str(def["juno"]))
 
 
 func _animate(delta: float) -> void:
 	var calm: bool = Settings.reduced_motion
-	var total: float = float(cfg().get("dance_s", 10.0))
+	var total: float = float(cfg(planet).get("dance_s", 10.0))
 	var shot: float = total - 2.2
 	var dance: float = 0.0
 	if dance_t >= 0.0:
@@ -485,6 +585,7 @@ func _animate(delta: float) -> void:
 	var g := party.get_node_or_null("Gnome") as Node3D
 	if g:  # the gnome does not dance. Once, he turns round.
 		g.rotation.y = -0.25 + (TAU * smoothstep(0.0, 1.0, (dance_t - 4.0) / 1.2) if dance_t > 4.0 and not calm else 0.0)
+	act.step(delta, dance_t, dance)
 
 
 ## The camera goes off: one soft light, no picture taken over, and the print is up on the post.
@@ -545,10 +646,10 @@ func _start_music() -> void:
 	StorySfx.ensure()
 	_music = AudioStreamPlayer3D.new()
 	_music.bus = "Jukebox"  # follows the Music slider, but not the hush it asks for (as in story/eggs.gd)
-	_music.stream = StorySfx.music_box()
+	_music.stream = act.tune()
 	_music.unit_size = 5.0
 	_music.max_distance = 40.0
-	_music.volume_db = float(cfg().get("music_db", -7.0))
+	_music.volume_db = float(cfg(planet).get("music_db", -7.0))
 	_music.position = Vector3(0, 1.0, 0)
 	party.add_child(_music)
 	_music.play()
@@ -581,19 +682,20 @@ func _pack_up() -> void:
 
 ## The planet's own finish (100% of everything, its title and WREN's letter) goes first.
 func _planet_moment() -> bool:
-	if Homeward.hud_fraction() >= 1.0 and not Homeward.restored(0):
+	var k: int = maxi(Homeward.planet_index(planet), 0)
+	if Homeward.hud_fraction() >= 1.0 and not Homeward.restored(k):
 		return true
 	var home := HomewardDirector.of(world)
-	if home and (home._busy or "restored:0" in home._queue):
+	if home and (home._busy or "restored:%d" % k in home._queue):
 		return true
 	var sites := _sites()
 	return sites != null and sites.purpose != null and sites.purpose.title_node() != null
 
 
-## Nobody is talking, no screen, film, flight, event, lesson or last story step has the player.
+## Nobody is talking, no screen, film, flight, race, event, lesson or last story step has the player.
 func _may_speak() -> bool:
 	var lumi := _lumi()
-	if lumi == null or lumi.cine_hold or StoryScene.busy(world) or _planet_moment() or lumi.thermal.needs_gauge():
+	if lumi == null or lumi.cine_hold or StoryScene.busy(world) or _planet_moment() or Races.running(world) or lumi.thermal.needs_gauge():
 		return false
 	if (world.has_method("any_screen_open") and world.any_screen_open()) or world.get("launching") == true:
 		return false
@@ -635,14 +737,16 @@ func _dev_stage(half: bool) -> void:
 	if world.get("tutorial") is Tutorial and not (world.get("tutorial") as Tutorial).done():
 		(world.get("tutorial") as Tutorial).skip()
 	_sites().purpose.wake(hub_index, true)
-	note(hub_index, 0.5 if half else 1.0)
+	note(hub_index, 0.5 if half else 1.0, planet)
 	var key: String = "line" if half else "spot"
 	var spot: Variant = _spot(key)
 	if spot == null:
 		return
 	var xf: Transform3D = global_transform * (spot as Transform3D)
 	var lumi := _lumi()
-	lumi.place_on_sphere((world.field as SphereField).terrain.ground((xf * Vector3(0.4, 0, 3.4 if half else 4.4)).normalized()), -xf.basis.z)
+	var stand: Vector3 = to_local(xf * Vector3(0.4, 0, 3.4 if half else act.rooms()[0].end.y + 1.1))
+	stand.y = _ground(stand)
+	lumi.place_on_sphere(to_global(stand), -xf.basis.z)
 	var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam
 	var a: PackedStringArray = DevHooks.get_s("town-party-cam", "5.0,-0.3").split(",")
 	var back: Vector3 = xf.basis.z.rotated(xf.basis.y.normalized(), 0.15)

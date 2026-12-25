@@ -785,6 +785,8 @@ at a curiosity's level), `robots` how many stand there at each quality preset, `
 the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) has its `layout` (`arc`, `queue`, `ring`), its food
 (`table`), own prop (`extra`), what the robots wear (`hats`), the washing (`line`) and its words; the models are in
 `story/town_evening_props.gd`. The spots are chosen once and saved in `flags.town_evenings`. Checks: `tests/test_fun_parties.gd`.
+The later planets have theirs in `data/planets/<id>/evenings.json`: [EVENINGS.md](EVENINGS.md).
+
 ## The true ending (homecoming)
 `data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
 camera, the sun, how the globe is turned and the rocket's path (its `_doc` explains every key). The other

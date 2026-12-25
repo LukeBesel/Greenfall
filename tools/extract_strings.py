@@ -71,6 +71,7 @@ JSON_RULES: dict[str, dict] = {
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
     "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
+    "evenings.json": {"keys": {"juno", "half", "caption", "prompt", "call"}},  # the same on a later planet (docs/EVENINGS.md)
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
     "races.json": {"keys": {"name", "rival", "tip"}},  # races beside the story (planet/races/races.gd)

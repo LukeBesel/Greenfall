@@ -13,6 +13,11 @@ import extract_strings  # noqa: E402  (it looks for polish_words.py beside itsel
 
 # One small file of each kind: {path: (what is in it, the texts a player reads)}. Every other word in it is an id.
 SAMPLES = {
+    "data/planets/rime/evenings.json": (
+        {"_doc": "Not a text.", "script": "res://planet/planets/rime/evenings.gd", "party_at": 0.5, "flags": ["#c9503f"],
+         "towns": {"main_camp": {"layout": "arc", "table": "glasses", "hats": "cone", "at": [[12, -4, 90]], "call": "The crew has made soup.",
+                                 "prompt": "E   Try the soup", "juno": "It is mostly ice.", "caption": "Main Camp. Second helpings."}}},
+        {"The crew has made soup.", "E   Try the soup", "It is mostly ice.", "Main Camp. Second helpings."}),
     "data/planets/ochre/marks.json": (
         {"_doc": "Not a text.", "marks": [
             {"id": "board", "pct": 0.02, "site": 0, "title": "Wipe this board", "wren": "We could do a few.",
