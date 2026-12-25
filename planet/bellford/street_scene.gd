@@ -544,7 +544,7 @@ func _play_tune() -> void:
 	right.scale.x = 0.14
 	room.visible = false
 	var player := AudioStreamPlayer3D.new()
-	player.bus = "SFX"
+	player.bus = "Jukebox"  # the Music slider, without the hush it asks for
 	player.unit_size = 9.0
 	player.max_distance = 60.0
 	player.volume_db = -2.0

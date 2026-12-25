@@ -543,7 +543,7 @@ func _petals() -> void:
 func _start_music() -> void:
 	StorySfx.ensure()
 	_music = AudioStreamPlayer3D.new()
-	_music.bus = "SFX"
+	_music.bus = "Jukebox"  # follows the Music slider, but not the hush it asks for (as in story/eggs.gd)
 	_music.stream = StorySfx.music_box()
 	_music.unit_size = 5.0
 	_music.max_distance = 40.0
