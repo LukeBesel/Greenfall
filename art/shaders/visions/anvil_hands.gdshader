@@ -122,15 +122,15 @@ void fragment() {
 	if (part == 0) {
 		vec2 p = op.xz;
 		float near = 1.0 - smoothstep(1.5, 5.0, length(VERTEX));
-		const float E = 0.0015;
+		const float STEP_M = 0.0015;
 		vec2 at = print_at(p);
-		vec2 slope = vec2(print_at(p + vec2(E, 0.0)).x, print_at(p + vec2(0.0, E)).x) - at.x;
+		vec2 slope = vec2(print_at(p + vec2(STEP_M, 0.0)).x, print_at(p + vec2(0.0, STEP_M)).x) - at.x;
 		// Black founders' sand, smoothed with a board.
 		float grain = vn2(p * 210.0);
 		vec2 gs = vec2(vn2(p * 210.0 + vec2(0.4, 0.0)), vn2(p * 210.0 + vec2(0.0, 0.4))) - grain;
 		vec3 sand = mix(vec3(0.115, 0.085, 0.07), vec3(0.18, 0.135, 0.105), vn2(p * 3.1) * 0.6 + grain * 0.4 * near + 0.2 * (1.0 - near));
 		sand *= 1.0 - 0.5 * at.x;
-		vec2 tilt = slope * 0.012 / E - gs * 0.5 * near;
+		vec2 tilt = slope * 0.012 / STEP_M - gs * 0.5 * near;
 		// The iron: it fills the hands first, then runs on.
 		float way = length((p - gate) * vec2(1.0, 1.2)) + 0.44 * (vn2(p * 2.3) - 0.5) - 0.1 * at.x;
 		float age = now - flow_from - max(way, 0.0) / flow_speed;
@@ -141,7 +141,7 @@ void fragment() {
 		vec2 q = p * 5.0 + vec2(now * 0.12, now * 0.07);
 		vec2 wave = (vec2(vn2(q + vec2(0.2, 0.0)), vn2(q + vec2(0.0, 0.2))) - vn2(q)) * 1.1 * h;
 		vec2 crust = (vec2(vn2(p * 31.0 + vec2(0.3, 0.0)), vn2(p * 31.0 + vec2(0.0, 0.3))) - vn2(p * 31.0)) * 0.5 * near;
-		tilt = mix(tilt, wave - slope * 0.004 / E + crust, wet);
+		tilt = mix(tilt, wave - slope * 0.004 / STEP_M + crust, wet);
 		vec3 iron = mix(vec3(0.075, 0.072, 0.078), vec3(0.15, 0.125, 0.115), skin);
 		c = mix(sand, iron, wet);
 		rough = mix(0.95, 0.5, wet);
