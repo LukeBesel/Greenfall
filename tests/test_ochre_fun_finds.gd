@@ -464,3 +464,17 @@ func test_thirty_two_fit_the_same_crate() -> void:
 	assert_eq(spots.size(), 32)
 	_scoop(f, 34.0 * 430.0)
 	assert_eq(f.held_up.size(), 32, "a row needs no more than an id and a line")
+
+
+## They came out washed: a red glove pink, a white mug glowing in the sun.
+func test_the_colours_come_out_as_they_are_written() -> void:
+	var n: Node3D = Props.model("megaphone")
+	autofree(n)
+	var dark: float = 1.0
+	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
+		for s: int in m.mesh.get_surface_count():
+			var paint: Variant = m.mesh.surface_get_arrays(s)[Mesh.ARRAY_CUSTOM0]
+			for i: int in range(0, (paint as PackedFloat32Array).size() if paint is PackedFloat32Array else 0, 4):
+				if paint[i] > paint[i + 2] * 2.0:  # its red
+					dark = minf(dark, paint[i + 1])
+	assert_lt(dark, 0.08, "the red paint's green, as light and not as written (0.21)")

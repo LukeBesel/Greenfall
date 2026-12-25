@@ -62,7 +62,8 @@ func _init() -> void:
 		_part("Rail", Vector3(PANE.x + 0.1, 0.05, 0.07), Vector3(0, y * PANE.y * 0.5, 0), _brass)
 	_part("Lamp", Vector3(PANE.x * 0.8, 0.035, 0.05), Vector3(0, PANE.y * 0.5 + 0.09, 0.06), _lamp)
 	_name = _label(50, Vector3(0, PANE.y * 0.5 - 0.16, 0.025))
-	_stage = _label(36, Vector3(0, -PANE.y * 0.5 + 0.13, 0.025))
+	_stage = _label(50, Vector3(0, -PANE.y * 0.5 + 0.24, 0.025))
+	_stage.line_spacing = -10.0
 
 
 func _part(what: String, size: Vector3, at: Vector3, mat: Material) -> void:
@@ -97,9 +98,9 @@ func show_stage(def: Dictionary, bought: int) -> void:
 	_shown = bought
 	var all: Array = def["stages"]
 	_name.text = tr(str(def["name"]))
-	_stage.text = "%d / %d  ·  %s" % [bought + 1, all.size(), tr(str(all[bought]["name"]))] if bought < all.size() else ""
+	_stage.text = "%d / %d\n%s" % [bought + 1, all.size(), tr(str(all[bought]["name"]))] if bought < all.size() else ""
 	for l: Label3D in [_name, _stage]:  # a long name in any language stays on the glass
-		var wide: float = l.font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size).x * l.pixel_size if l.font else 0.0
+		var wide: float = l.font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size).x * l.pixel_size if l.font else 0.0
 		if wide > PANE.x - 0.16:
 			l.font_size = int(l.font_size * (PANE.x - 0.16) / wide)
 
@@ -108,12 +109,13 @@ func show_stage(def: Dictionary, bought: int) -> void:
 func _draw(lines: Array) -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var room := Vector2(PANE.x - 0.3, PANE.y - 0.6)
+	var room := Vector2(PANE.x - 0.3, PANE.y - 0.78)
+	var up := Vector2(0, 0.1)  # over the two lines at the bottom
 	var n := 0
 	for l: Array in lines:
 		for i: int in range(0, l.size() - 3, 2):
-			var a := (Vector2(float(l[i]), float(l[i + 1])) - Vector2(0.5, 0.5)) * room
-			var b := (Vector2(float(l[i + 2]), float(l[i + 3])) - Vector2(0.5, 0.5)) * room
+			var a := (Vector2(float(l[i]), float(l[i + 1])) - Vector2(0.5, 0.5)) * room + up
+			var b := (Vector2(float(l[i + 2]), float(l[i + 3])) - Vector2(0.5, 0.5)) * room + up
 			var along: Vector2 = (b - a).normalized() * LINE_M * 0.5
 			var side := Vector2(-along.y, along.x)
 			a -= along

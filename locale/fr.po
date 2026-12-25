@@ -2379,35 +2379,35 @@ msgstr "lire le mot"
 msgid "push the block"
 msgstr "pousser le bloc"
 
-#: planet/planets/rime/tales/hall.gd:540
+#: planet/planets/rime/tales/hall.gd:541
 msgid "ring the camp bell"
 msgstr "sonner la cloche du camp"
 
-#: planet/planets/rime/tales/hall.gd:540
+#: planet/planets/rime/tales/hall.gd:541
 msgid "take back the last push"
 msgstr "annuler la dernière poussée"
 
-#: planet/planets/rime/tales/hall.gd:695
+#: planet/planets/rime/tales/hall.gd:699
 msgid "light the lamp"
 msgstr "allumer la lampe"
 
-#: planet/planets/rime/tales/hall.gd:725
+#: planet/planets/rime/tales/hall.gd:729
 msgid "read the guest book"
 msgstr "lire le livre d'or"
 
-#: planet/planets/rime/tales/hall.gd:725
+#: planet/planets/rime/tales/hall.gd:729
 msgid "sit down at the table"
 msgstr "s'asseoir à la table"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:740
 msgid "THE GUEST BOOK"
 msgstr "LE LIVRE D'OR"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:740
 msgid "Midwinter at Lantern Lake"
 msgstr "Solstice d'hiver au Lac des Lanternes"
 
-#: planet/planets/rime/tales/hall.gd:837
+#: planet/planets/rime/tales/hall.gd:841
 msgid "A NOTE ON THE CRATE"
 msgstr "UN MOT SUR LA CAISSE"
 
@@ -2619,7 +2619,7 @@ msgstr "Le chapeau de M. Haddow est accroché sur le quai. Une mouette le regard
 msgid "%s   set the deck chair up"
 msgstr "%s   déplier la chaise longue"
 
-#: planet/planets/tidewell/grove_words.gd:14
+#: planet/planets/tidewell/grove_words.gd:14 planet/planets/tidewell/tide_band_words.gd:103
 msgid "Pinned to the deck chair"
 msgstr "Épinglé à la chaise longue"
 
@@ -3621,6 +3621,190 @@ msgstr ""
 "\n"
 "En dessous, à l'encre fraîche : trois. L'une d'elles est petite."
 
+#: planet/planets/tidewell/tide_band_words.gd:15
+msgid "%s   pick up the bait drum"
+msgstr "%s   ramasser le tambour à appâts"
+
+#: planet/planets/tidewell/tide_band_words.gd:16
+msgid "%s   pick up the half tuba"
+msgstr "%s   ramasser le demi-tuba"
+
+#: planet/planets/tidewell/tide_band_words.gd:17
+msgid "%s   pick up the plank piano"
+msgstr "%s   ramasser le piano en planches"
+
+#: planet/planets/tidewell/tide_band_words.gd:18
+msgid "%s   pick up the bottle rack"
+msgstr "%s   ramasser le jeu de bouteilles"
+
+#: planet/planets/tidewell/tide_band_words.gd:19
+msgid "%s   pick up the steel pan"
+msgstr "%s   ramasser le steel pan"
+
+#: planet/planets/tidewell/tide_band_words.gd:24
+msgid "%s   hang up the bait drum"
+msgstr "%s   accrocher le tambour à appâts"
+
+#: planet/planets/tidewell/tide_band_words.gd:25
+msgid "%s   hang up the half tuba"
+msgstr "%s   accrocher le demi-tuba"
+
+#: planet/planets/tidewell/tide_band_words.gd:26
+msgid "%s   hang up the plank piano"
+msgstr "%s   accrocher le piano en planches"
+
+#: planet/planets/tidewell/tide_band_words.gd:27
+msgid "%s   hang up the bottle rack"
+msgstr "%s   accrocher le jeu de bouteilles"
+
+#: planet/planets/tidewell/tide_band_words.gd:28
+msgid "%s   hang up the steel pan"
+msgstr "%s   accrocher le steel pan"
+
+#: planet/planets/tidewell/tide_band_words.gd:32
+msgid "%s   read the band's notice"
+msgstr "%s   lire l'avis de l'orchestre"
+
+#: planet/planets/tidewell/tide_band_words.gd:36
+msgid "%s   read the note on the chair"
+msgstr "%s   lire le mot sur la chaise"
+
+#: planet/planets/tidewell/tide_band_words.gd:40
+msgid "%s   turn the chair round"
+msgstr "%s   retourner la chaise"
+
+#: planet/planets/tidewell/tide_band_words.gd:45
+msgid "%s   ask for Tuesday Practice"
+msgstr "%s   demander « Répétition du mardi »"
+
+#: planet/planets/tidewell/tide_band_words.gd:45
+msgid "%s   ask for the Low Water Waltz"
+msgstr "%s   demander la « Valse de la marée basse »"
+
+#: planet/planets/tidewell/tide_band_words.gd:49
+msgid "%s   let the band rest"
+msgstr "%s   laisser l'orchestre se reposer"
+
+#: planet/planets/tidewell/tide_band_words.gd:56
+msgid "Five empty hooks stick out of the trash, and a notice. Clear this hex to read it."
+msgstr "Cinq crochets vides dépassent des déchets, avec un avis. Nettoie cet hexagone pour le lire."
+
+#: planet/planets/tidewell/tide_band_words.gd:57
+msgid "Five empty hooks and a notice. Somebody used to make music here."
+msgstr "Cinq crochets vides et un avis. Quelqu'un faisait de la musique ici."
+
+#: planet/planets/tidewell/tide_band_words.gd:63
+msgid "A drum made from a bait barrel. It still smells of herring."
+msgstr "Un tambour fait d'un baril d'appâts. Il sent encore le hareng."
+
+#: planet/planets/tidewell/tide_band_words.gd:64
+msgid "So this is where the other half of the tuba went."
+msgstr "Voilà donc où était passée l'autre moitié du tuba."
+
+#: planet/planets/tidewell/tide_band_words.gd:65
+msgid "A piano made of six deck planks. One has a bite in it."
+msgstr "Un piano fait de six planches de pont. Il manque une bouchée à l'une d'elles."
+
+#: planet/planets/tidewell/tide_band_words.gd:66
+msgid "Six bottles, each a little fuller than the last. Somebody tuned them by drinking."
+msgstr "Six bouteilles, chacune un peu plus remplie que la précédente. Quelqu'un les a accordées en buvant."
+
+#: planet/planets/tidewell/tide_band_words.gd:67
+msgid "The lid of an oil drum, hammered until it learned to sing."
+msgstr "Le couvercle d'un baril d'huile, martelé jusqu'à ce qu'il apprenne à chanter."
+
+#: planet/planets/tidewell/tide_band_words.gd:71
+msgid "Instruments found: %d / %d"
+msgstr "Instruments trouvés : %d / %d"
+
+#: planet/planets/tidewell/tide_band_words.gd:76
+msgid "There must be a hook for it somewhere on the shore."
+msgstr "Il doit y avoir un crochet pour ça quelque part sur le rivage."
+
+#: planet/planets/tidewell/tide_band_words.gd:80
+msgid "Back in the band: %d / %d"
+msgstr "De retour dans l'orchestre : %d / %d"
+
+#: planet/planets/tidewell/tide_band_words.gd:84
+msgid "The harbour band is together again. Practice is on Tuesday. And on every other day."
+msgstr "L'orchestre du port est de nouveau au complet. Répétition le mardi. Et tous les autres jours."
+
+#: planet/planets/tidewell/tide_band_words.gd:88
+msgid "Something rattled in the tuba: %s"
+msgstr "Quelque chose cliquetait dans le tuba : %s"
+
+#: planet/planets/tidewell/tide_band_words.gd:92
+msgid "The chair faces the music now. A gull has taken the seat."
+msgstr "La chaise est maintenant tournée vers la musique. Une mouette a pris la place."
+
+#: planet/planets/tidewell/tide_band_words.gd:98
+msgid "A   N O T I C E"
+msgstr "U N   A V I S"
+
+#: planet/planets/tidewell/tide_band_words.gd:98
+msgid "The Harbour Band"
+msgstr "L'orchestre du port"
+
+#: planet/planets/tidewell/tide_band_words.gd:99
+msgid ""
+"Practice is on Tuesday, here on the beach.\n"
+"\n"
+"Five players, five hooks. We tied the pipes to the tide, so the band plays by itself for whoever has gone home for supper.\n"
+"\n"
+"Before the ferry left, the wind took the instruments. We had no time to look. If you see a little flag in the trash, please look under it.\n"
+"\n"
+"Under it, in pencil: Must you? A. Haddow\n"
+"Under that, in ink: Yes."
+msgstr ""
+"Répétition le mardi, ici sur la plage.\n"
+"\n"
+"Cinq musiciens, cinq crochets. Nous avons relié les tuyaux à la marée. Comme ça, l'orchestre joue tout seul pour ceux qui sont rentrés dîner.\n"
+"\n"
+"Avant le départ du ferry, le vent a emporté les instruments. Nous n'avons pas eu le temps de chercher. Si tu vois un petit drapeau dans les déchets, regarde dessous, s'il te plaît.\n"
+"\n"
+"Dessous, au crayon : Est-ce vraiment nécessaire ? A. Haddow\n"
+"Et encore dessous, à l'encre : Oui."
+
+#: planet/planets/tidewell/tide_band_words.gd:103 planet/planets/tidewell/tide_band_words.gd:108 planet/planets/tidewell/wind_words.gd:28
+msgid "A   L E T T E R"
+msgstr "U N E   L E T T R E"
+
+#: planet/planets/tidewell/tide_band_words.gd:104
+msgid ""
+"This chair looks the other way on purpose.\n"
+"\n"
+"A. Haddow, North Quay"
+msgstr ""
+"Cette chaise regarde de l'autre côté exprès.\n"
+"\n"
+"A. Haddow, Quai Nord"
+
+#: planet/planets/tidewell/tide_band_words.gd:108
+msgid "Pinned to the other side"
+msgstr "Épinglé de l'autre côté"
+
+#: planet/planets/tidewell/tide_band_words.gd:109
+msgid ""
+"To the band,\n"
+"\n"
+"I have complained about you thirty-one times. I counted.\n"
+"\n"
+"On Tuesdays I left my window open. That was for the fresh air.\n"
+"\n"
+"You were always a little late in the third bar. Please do not change it.\n"
+"\n"
+"A. Haddow"
+msgstr ""
+"À l'orchestre,\n"
+"\n"
+"Je me suis plaint de vous trente et une fois. J'ai compté.\n"
+"\n"
+"Le mardi, je laissais ma fenêtre ouverte. C'était pour l'air frais.\n"
+"\n"
+"Vous étiez toujours un peu en retard à la troisième mesure. N'y changez rien, je vous prie.\n"
+"\n"
+"A. Haddow"
+
 #: planet/planets/tidewell/valve_play.gd:65
 msgid "read the foreman's board"
 msgstr "lire le tableau du contremaître"
@@ -4025,10 +4209,6 @@ msgstr ""
 "Restez au sec."
 
 #: planet/planets/tidewell/wind_words.gd:28
-msgid "A   L E T T E R"
-msgstr "U N E   L E T T R E"
-
-#: planet/planets/tidewell/wind_words.gd:28
 msgid "Rolled up in the bow"
 msgstr "Roulée dans la proue"
 
@@ -4295,7 +4475,7 @@ msgstr "Construction terminée : %s, au service de cette base."
 msgid "Building it needs %s."
 msgstr "Pour le construire, il faut %s."
 
-#: planet/sites/hub_hop.gd:1139
+#: planet/sites/hub_hop.gd:1144
 msgid "Losing height. Set down at Gantry Works."
 msgstr "Tu perds de l'altitude. Pose-toi au Chantier du Portique."
 
@@ -27918,16 +28098,16 @@ msgid "The water is clear down to the sand. The old boat lanes still show on the
 msgstr "L'eau est claire jusqu'au sable. Au fond, on voit encore les anciennes routes des bateaux."
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "Here comes the tide, Lumi. Nothing in it but water."
-msgstr "Voilà la marée, Lumi. Rien que de l'eau."
+msgid "That was the tide, Lumi. Nothing in it but water."
+msgstr "C'était la marée, Lumi. Rien que de l'eau."
 
 #: data/story_arc.json:planets.tidewell.finish
 msgid "Look at the reef. Every light down there is something alive."
 msgstr "Regarde le récif. Chaque lumière, là en bas, est un être vivant."
 
 #: data/story_arc.json:planets.tidewell.finish
-msgid "The harbour radio has stopped calling, Lumi. Someone came."
-msgstr "La radio du port n'appelle plus, Lumi. Quelqu'un est venu."
+msgid "Forty-one lights, Lumi. As many as in Ruth's book. I counted twice."
+msgstr "Quarante et une lumières, Lumi. Autant que dans le journal de Ruth. J'ai compté deux fois."
 
 #: data/story_arc.json:planets.tidewell.finish_toast
 msgid "Tidewell is clean. The tide comes in clear and the reef is lit."
@@ -27958,8 +28138,8 @@ msgid "Wake the Hill Pump. From the top you can see the whole harbour."
 msgstr "Réveille la Pompe de la colline. D'en haut, on voit tout le port."
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_8.why
-msgid "Wake the Ferry Crane so the raft can carry bales between islands."
-msgstr "Réveille la Grue du ferry pour que le radeau transporte les balles entre les îles."
+msgid "Wake the Ferry Crane to get the old ferry dock working again."
+msgstr "Réveille la Grue du bac pour remettre en marche l'Ancien Embarcadère."
 
 #: data/story_arc.json:planets.tidewell.steps.hub_wake_9.why
 msgid "Wake the Kelp Mast so the crews can find the old kelp beds."
@@ -35697,8 +35877,8 @@ msgid "Most of the trash here is under the water, Lumi."
 msgstr "Ici, presque tous les déchets sont sous l'eau, Lumi."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_under].done
-msgid "A Dredger is lifting the seabed clean."
-msgstr "Un Dredger nettoie le fond de la mer."
+msgid "A Dredger is lifting the trash off the seabed."
+msgstr "Un Dredger retire les déchets du fond de la mer."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_quay].title
 msgid "The north quay"
@@ -35757,8 +35937,8 @@ msgid "Three more islands, Lumi. A child wrote to us from the first one."
 msgstr "Encore trois îles, Lumi. Un enfant nous a écrit de la première."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
-msgid "The outer islands are awake."
-msgstr "Les îles du large sont réveillées."
+msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
+msgstr "La Colline de Pim, l'embarcadère et les forêts d'algues sont réveillés."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_mail].title
 msgid "The last mail"
@@ -35777,8 +35957,8 @@ msgid "The terns' light"
 msgstr "Le feu des sternes"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].line
-msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
-msgstr "Il y a des oiseaux au-dessus des Rochers des Sternes, Lumi. Ils tournent sans jamais se poser."
+msgid "The terns keep circling over Tern Rocks. Their chicks are lost, Lumi."
+msgstr "Les sternes tournent sans cesse au-dessus des Rochers des Sternes. Leurs poussins sont perdus, Lumi."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_terns].done
 msgid "The terns have landed. Every nest under the light is full."
@@ -35789,12 +35969,12 @@ msgid "The foreman's rhyme"
 msgstr "La comptine du contremaître"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still running. Somebody has to turn it off."
-msgstr "La vieille conserverie tourne encore. Quelqu'un doit l'arrêter."
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "La vieille conserverie fuit encore. Quelqu'un doit fermer les vannes."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The cannery is quiet, and the bay is clearing."
-msgstr "La conserverie s'est tue, et la baie s'éclaircit."
+msgid "The valves are shut, and the bay is clearing."
+msgstr "Les vannes sont fermées, et la baie s'éclaircit."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
@@ -35857,14 +36037,50 @@ msgid "The big wind has passed, and Ruth's lantern hangs at the Pan Light."
 msgstr "Le grand vent est passé, et la lanterne de Ruth est accrochée au Feu des salines."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_tide].title
+msgid "The evening count"
+msgstr "Le compte du soir"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
+msgid "Ruth counted the lights every evening. I do it now. Twelve so far."
+msgstr "Ruth comptait les lumières chaque soir. Maintenant, c'est moi. Douze pour l'instant."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+msgid "Nineteen lights. That is as many as on the day they packed."
+msgstr "Dix-neuf lumières. Autant que le jour où ils ont fait leurs bagages."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].title
+msgid "Lamps on the water"
+msgstr "Des lampes sur l'eau"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].line
+msgid "Ruth's book went from forty-one to nineteen to one. Ours goes up."
+msgstr "Dans le journal de Ruth : quarante et une, dix-neuf, puis une seule. Chez nous, ça monte."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lamps].done
+msgid "Thirty lights, and half the sea is clean."
+msgstr "Trente lumières, et la moitié de la mer est propre."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].title
+msgid "A green sea"
+msgstr "Une mer verte"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].line
+msgid "I start my count at Pim's Hill now, Lumi. That way I miss none."
+msgstr "Je commence maintenant par la Colline de Pim, Lumi. Comme ça, je n'en oublie aucune."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_green].done
+msgid "Forty lights. The sea is green again, as Pim's grandad told it."
+msgstr "Quarante lumières. La mer est de nouveau verte, comme le racontait le papi de Pim."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].title
 msgid "The tide comes in"
 msgstr "La marée monte"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_tide].line
-msgid "The crews have the harbour. There is still a lot of sea, Lumi."
-msgstr "Les équipes s'occupent du port. Il reste encore beaucoup de mer, Lumi."
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].line
+msgid "Ruth had forty-one lights. Let's find her the last one, Lumi."
+msgstr "Ruth avait quarante et une lumières. Trouvons-lui la dernière, Lumi."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_tide].done
+#: data/planets/tidewell/chapters.json:chapters[tw_last_light].done
 msgid "The tide came in clean, and the reef lit up."
 msgstr "La marée est montée, toute propre, et le récif s'est illuminé."
 
@@ -38133,6 +38349,33 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "Here comes the tide, Lumi. Nothing in it but water."
+#~ msgstr "Voilà la marée, Lumi. Rien que de l'eau."
+
+#~ msgid "The harbour radio has stopped calling, Lumi. Someone came."
+#~ msgstr "La radio du port n'appelle plus, Lumi. Quelqu'un est venu."
+
+#~ msgid "Wake the Ferry Crane so the raft can carry bales between islands."
+#~ msgstr "Réveille la Grue du ferry pour que le radeau transporte les balles entre les îles."
+
+#~ msgid "A Dredger is lifting the seabed clean."
+#~ msgstr "Un Dredger nettoie le fond de la mer."
+
+#~ msgid "The outer islands are awake."
+#~ msgstr "Les îles du large sont réveillées."
+
+#~ msgid "There are birds over Tern Rocks, Lumi. They circle and never land."
+#~ msgstr "Il y a des oiseaux au-dessus des Rochers des Sternes, Lumi. Ils tournent sans jamais se poser."
+
+#~ msgid "The old cannery is still running. Somebody has to turn it off."
+#~ msgstr "La vieille conserverie tourne encore. Quelqu'un doit l'arrêter."
+
+#~ msgid "The cannery is quiet, and the bay is clearing."
+#~ msgstr "La conserverie s'est tue, et la baie s'éclaircit."
+
+#~ msgid "The crews have the harbour. There is still a lot of sea, Lumi."
+#~ msgstr "Les équipes s'occupent du port. Il reste encore beaucoup de mer, Lumi."
 
 #~ msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
 #~ msgstr "Ma lumière est tombée sur une gamelle sous les déchets. Je crois qu'il y a un nom sur le couvercle."
