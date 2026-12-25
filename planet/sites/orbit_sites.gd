@@ -64,8 +64,10 @@ func _setup() -> void:
 	_wire_survey.call_deferred()
 	_build_stations()
 	_build_litter()
+	BuildBudget.lap("sites: litter")
 	_build_hinterland()  # [v3city]
 	_build_outskirts()  # [planet-hooks]
+	BuildBudget.lap("sites: outskirts")
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
@@ -618,7 +620,7 @@ func _step_out_of_ship(ship: ShipModel, pad: Transform3D) -> void:
 	var box: bool = absf(local.x) < 1.3 and local.z > -3.2 and local.z < 3.2  # in the hull's own footprint
 	if not inside and not box:
 		return
-	var step: Vector3 = pad * Vector3(4.5, 0, 3.0)
+	var step: Vector3 = pad * hop._free_side(pad, so.cam, so.globe.terrain)
 	var north: Vector3 = -SphereGrid.frame(step.normalized()).z
 	lumi.place_on_sphere(so.globe.terrain.ground(step.normalized()), north)
 	print("[rocket] Lumi stood in the parked rocket: put beside it")
