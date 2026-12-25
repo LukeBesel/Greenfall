@@ -5042,7 +5042,7 @@ msgstr "[ŠÀVÎÑĜ ~]"
 #: robots/fabricator/bot_fabricator.gd:1151 tools/audit_fabricator.gd:349 ui/bench_bots.gd:507
 #: ui/bench_bots.gd:695 ui/bench_bots.gd:736 ui/bench_lists.gd:79
 #: ui/bench_lists.gd:248 ui/garden_placer.gd:152 ui/holo_frame.gd:299
-#: ui/list_detail.gd:1119 ui/rockets_panel.gd:177 ui/stations_panel.gd:139
+#: ui/list_detail.gd:1122 ui/rockets_panel.gd:177 ui/stations_panel.gd:139
 #: ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "[Ñéxţ ~]"
@@ -6604,7 +6604,7 @@ msgstr "[Çĥéšţ ƒûļļ. Fôļļôŵ ţĥé àmbéŕ màŕķéŕ ţô ţĥ�
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "[Ýôûŕ çĥéšţ îš ƒûļļ. Ĥéàð ĥômé: ţĥé bîñ îš ûñðéŕ ţĥé ţàļļ šmôķé. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:4582 ui/list_detail.gd:1200 ui/objective_card.gd:563
+#: story/objectives.gd:4582 ui/list_detail.gd:1203 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "[Šçôôþ éļéçţŕôñîçš àñð méţàļ ţô ƒîñð Þàŕţš. ~~~~~~~~~~~~]"
@@ -7203,7 +7203,7 @@ msgid "Unlocks after %d requests"
 msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
-#: ui/holo_frame.gd:145 ui/list_detail.gd:993 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:913
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
@@ -8711,7 +8711,7 @@ msgstr "[Ţĥîš ŵàý ţô %s. Ĥôļð [%s] ţô bôôšţ. ~~~~~~~~~]"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "[Môŕé ţôŵñš ñééð šûþþļîéš. Ļéţ'š ûþĝŕàðé ţĥé ŕôçķéţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:571 ui/list_detail.gd:1042
+#: systems/glim/glim_guide.gd:571 ui/list_detail.gd:1045
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "[Šçôôþ Šîžé ÎÎ ĝŕàbš ûþ ţô ţĥŕéé þîéçéš àţ ôñçé. ~~~~~~~~~~~~~]"
 
@@ -8903,7 +8903,7 @@ msgstr "[Šţàĝé ~]"
 #: systems/late/late_works.gd:340 ui/bench_bots.gd:412 ui/bench_bots.gd:457
 #: ui/bench_lists.gd:79 ui/bench_lists.gd:259 ui/bench_lists.gd:287
 #: ui/bench_lists.gd:308 ui/bench_lists.gd:326 ui/bench_lists.gd:400
-#: ui/bench_lists.gd:474 ui/list_detail.gd:1120 ui/objective_card.gd:573
+#: ui/bench_lists.gd:474 ui/list_detail.gd:1123 ui/objective_card.gd:573
 #: ui/objective_card.gd:603 ui/objective_card.gd:609
 msgid "Cost"
 msgstr "[Çôšţ ~]"
@@ -9442,7 +9442,7 @@ msgid "Take  (%d picks)"
 msgstr "[Ţàķé  (%d þîçķš) ~~~]"
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:97 ui/list_detail.gd:478
-#: ui/list_detail.gd:1107 ui/upgrade_card.gd:83
+#: ui/list_detail.gd:1110 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "[Bûý ~]"
 
@@ -9573,8 +9573,8 @@ msgstr "[Ļévéļš ƒŕôm éàŕļîéŕ çŕéŵš ~~~~~~]"
 
 #: ui/bench_bots.gd:510 ui/bench_lists.gd:78 ui/bench_lists.gd:246
 #: ui/bench_lists.gd:287 ui/bench_lists.gd:308 ui/bench_lists.gd:326
-#: ui/bench_lists.gd:402 ui/hotbar.gd:419 ui/list_detail.gd:986
-#: ui/list_detail.gd:1117
+#: ui/bench_lists.gd:402 ui/hotbar.gd:419 ui/list_detail.gd:989
+#: ui/list_detail.gd:1120
 msgid "Level"
 msgstr "[Ļévéļ ~]"
 
@@ -9598,7 +9598,7 @@ msgid "On"
 msgstr "[Ôñ ~]"
 
 #: ui/bench_bots.gd:725 ui/bench_lists.gd:78 ui/bench_lists.gd:247
-#: ui/crew_board.gd:63 ui/list_detail.gd:1118 ui/list_detail.gd:1143
+#: ui/crew_board.gd:63 ui/list_detail.gd:1121 ui/list_detail.gd:1146
 msgid "Now"
 msgstr "[Ñôŵ ~]"
 
@@ -11630,31 +11630,31 @@ msgstr "[Ñôţĥîñĝ ĥéŕé ýéţ. Ķééþ þļàýîñĝ. ~~~~~~~~]"
 msgid "FREE"
 msgstr "[FŔÉÉ ~]"
 
-#: ui/list_detail.gd:1037 ui/list_detail.gd:1084
+#: ui/list_detail.gd:1040 ui/list_detail.gd:1087
 msgid "To unlock: %s"
 msgstr "[Ţô ûñļôçķ: %s ~~]"
 
-#: ui/list_detail.gd:1037 ui/list_detail.gd:1084
+#: ui/list_detail.gd:1040 ui/list_detail.gd:1087
 msgid "Locked. Keep playing to unlock it."
 msgstr "[Ļôçķéð. Ķééþ þļàýîñĝ ţô ûñļôçķ îţ. ~~~~~~~~~]"
 
-#: ui/list_detail.gd:1045
+#: ui/list_detail.gd:1048
 msgid "REQUIRES   %s"
 msgstr "[ŔÉQÛÎŔÉŠ   %s ~~]"
 
-#: ui/list_detail.gd:1056 ui/list_detail.gd:1059
+#: ui/list_detail.gd:1059 ui/list_detail.gd:1062
 msgid "You can buy this now."
 msgstr "[Ýôû çàñ bûý ţĥîš ñôŵ. ~~~~]"
 
-#: ui/list_detail.gd:1159
+#: ui/list_detail.gd:1162
 msgid "After buying"
 msgstr "[Àƒţéŕ bûýîñĝ ~]"
 
-#: ui/list_detail.gd:1200
+#: ui/list_detail.gd:1203
 msgid "Pick up trash to earn more."
 msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ môŕé. ~~~~~~]"
 
-#: ui/list_detail.gd:1203
+#: ui/list_detail.gd:1206
 msgid "You still need %s. %s"
 msgstr "[Ýôû šţîļļ ñééð %s. %s ~~~~]"
 

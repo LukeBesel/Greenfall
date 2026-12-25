@@ -712,7 +712,8 @@ func _update_camera(delta: float) -> void:
 			var best_d: float = 0.0
 			# [v6feel] Up to nearly overhead: backed against a tall wall, every slope still hit it and
 			# the camera sat in his head (arm 0.6 m, Lumi hidden).
-			for extra: float in [0.3, 0.6, 0.9, 1.2, 1.6]:
+			# In small steps: 0.3 apart, it often went well past the first view with room.
+			for extra: float in [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.6]:
 				var pt: float = maxf(pitch - extra, TILT_MAX)
 				var dt_: float = _collide(_focus, (vf.z * cos(pt) - vf.y * sin(pt)).normalized(), want_d)
 				if dt_ > best_d + 0.3:
