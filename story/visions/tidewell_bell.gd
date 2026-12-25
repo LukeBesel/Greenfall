@@ -18,7 +18,8 @@ static func make() -> VisionScenes.Stage:
 
 
 static func files() -> PackedStringArray:
-	return PackedStringArray([PAINT, DOME, WATER, GULLS, VisionKit.SHAFT, FaunaModels.PARTS % "gull"])
+	return PackedStringArray([PAINT, DOME, WATER, GULLS, VisionKit.SHAFT, FaunaModels.SKIN % "gull_fly",
+		"res://art/models/fauna/gull_fly_skin_col.png", "res://art/models/fauna/gull_fly_skin_nrm.png"])
 
 
 # --- Sound ------------------------------------------------------------------------------------
@@ -474,7 +475,9 @@ class Set extends VisionScenes.Stage:
 		for i: int in 7:
 			xfs.append(Transform3D())
 			cu.append(Color(0, 0, 0, 0))
-		var mi := VisionKit.many(FaunaModels.mesh("gull_fly"), VisionKit.mat(GULLS, {"coats": coats}), xfs, cu)
+		var m := VisionKit.mat(GULLS, {"coats": coats})
+		FaunaModels.dress(m, FaunaModels.mesh("gull_fly"))
+		var mi := VisionKit.many(FaunaModels.mesh("gull_fly"), m, xfs, cu)
 		_gulls = mi.multimesh
 		_gulls.custom_aabb = AABB(Vector3(-60, 0, -90), Vector3(120, 40, 90))
 		add_child(mi)
