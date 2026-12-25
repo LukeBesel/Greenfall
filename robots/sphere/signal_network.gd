@@ -1,9 +1,9 @@
 extends RefCounted
-## [F056] Where Juno's signal comes from once bases relay it. Domain code only: no camera, no
+## Where Juno's signal comes from once bases relay it. Domain code only: no camera, no
 ## drawing, no input, no save keys. Used by SphereCommand.
 ##
-## Two kinds of source feed the F051 mask:
-## - Lumi, always, with the small reach of his earned signal level (F051's ladder).
+## Two kinds of source feed the signal mask (signal_mask.gd):
+## - Lumi, always, with the small reach of his earned signal level (the mask's ladder).
 ## - A restored base, with a reach that grows with the base's level, but only while it is linked.
 ##
 ## A base is a Dictionary: "id" (stable), "dir" (where it stands), "restored" (bool), "level"
@@ -23,10 +23,9 @@ extends RefCounted
 ## Everything is monotone: restoring a base, raising a level or raising Lumi's level can only add
 ## live bases and ground, never take any away (the ladders are cleaned so they never step down).
 ##
-## The ladders are proposals for review, derived from the real Verdance layout
-## (tools/fable/f056/reach_report.gd prints where each number comes from).
+## The ladders are proposals for review, derived from the real Verdance layout.
 
-const SignalMask := preload("res://systems/fable/f051/signal_mask.gd")
+const SignalMask := preload("res://robots/sphere/signal_mask.gd")
 
 ## Ground reach in metres by base level 1..5. The top step is the layout's covering radius
 ## (1,810 m: the farthest any land or water lies from its nearest base) rounded up.
@@ -142,7 +141,7 @@ func solve(bases: Array, lumi_dir: Vector3 = Vector3.ZERO, lumi_level: int = 0) 
 	return {"state": state, "live": live, "links": links, "anchors": anchors}
 
 
-## The F051 mask for this moment: Lumi's own reach plus every live base's ground reach.
+## The signal mask for this moment: Lumi's own reach plus every live base's ground reach.
 func mask(bases: Array, lumi_dir: Vector3 = Vector3.ZERO, lumi_level: int = 0) -> SignalMask:
 	var m := SignalMask.new(grid, lumi_m)
 	if lumi_dir.length_squared() > 1e-12 and lumi_dir.is_finite():
@@ -153,7 +152,7 @@ func mask(bases: Array, lumi_dir: Vector3 = Vector3.ZERO, lumi_level: int = 0) -
 	return m
 
 
-## Lumi alone: what F051 had before bases relay.
+## Lumi alone, with no base relaying.
 func lumi_mask(lumi_dir: Vector3, lumi_level: int) -> SignalMask:
 	return mask([], lumi_dir, lumi_level)
 

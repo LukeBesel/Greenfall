@@ -1,6 +1,7 @@
 extends RefCounted
-## [F051] Juno's signal as a mask on the round planet. Domain code only: no camera, no drawing,
-## no input, no save keys. Used by SphereCommand.
+## Juno's signal as a mask on the round planet: which hexes the Command view may show. Domain
+## code only: no camera, no drawing, no input, no save keys. Used by SphereCommand; where the
+## sources come from is in signal_network.gd.
 ##
 ## The mask is a union of spherical caps. Each source is a unit direction and a reach in metres
 ## along the ground (great circle). A cell is in signal when its centre lies inside a cap, so the

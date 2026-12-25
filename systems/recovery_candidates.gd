@@ -1,11 +1,12 @@
 extends RefCounted
-## [O122] Read-only recovery candidates for one profile folder (prototype, docs/opus/O122.md).
+## Which lost planets of one profile folder could be brought back: the read-only list behind the
+## title's "Recover a planet" (ui/profile_picker.gd shows it, CradleMode.restore_orphan acts on it).
 ##
 ## An orphan is a world slot whose files are on disk but that the game will not use:
 ##  - "unlisted": slot_N.save / .tmp / .bak present, slot N not on the profile's world list
-##    (the profile file was lost or replaced, O012 root causes 1 and 3);
+##    (the profile file was lost or replaced);
 ##  - "lone_backup": slot N is listed but only slot_N.save.bak is left, which has_save and
-##    read_world treat as an erased game's leftover (O012 root cause 2).
+##    read_world treat as an erased game's leftover.
 ##
 ## scan() reads every copy with SaveManager's own readers and ranks the orphans by campaign
 ## evidence. Each point of score comes with a sentence saying why. Soft facts (save time, play
@@ -16,7 +17,7 @@ extends RefCounted
 ## DirAccess.get_files_at). It never writes, renames or deletes a file. It never touches
 ## CradleMode.profile, GameState, Economy or the locker, and it never imports gear, Heirlooms,
 ## Parts or currency. Restoring a candidate is a separate step that needs the player's
-## explicit choice (Codex decision on O012 part 2: no automatic import).
+## explicit choice: nothing is imported by itself.
 
 const SLOT_RE := "^slot_(\\d+)\\.save(\\.tmp|\\.bak|\\.broken)?$"
 const COPY_EXTS: Array[String] = ["", ".tmp", ".bak"]  # SaveManager._read_copy order
@@ -101,8 +102,8 @@ static func _profile_copies(dir: String) -> Array:
 
 
 ## The profile as CradleMode.load_profile reads it on this base: SaveManager.read_save (main,
-## then .tmp; a lone .bak is ignored), then from_dict. A wrong-typed file is a script error
-## there; here it is a default profile and a note (O012 part 1 fixes the game side).
+## then .tmp; a lone .bak is ignored), then from_dict. A wrong-typed file is a default profile
+## and a note here.
 static func _current_profile(dir: String, notes: Array) -> Dictionary:
 	var p := dir.path_join(CradleMode.PROFILE_FILE)
 	var d := SaveManager.read_save(p)
@@ -110,7 +111,7 @@ static func _current_profile(dir: String, notes: Array) -> Dictionary:
 		notes.append("no profile the game would read: it starts from a default profile (Verdance in slot 0)")
 		return {}
 	if not _profile_shape(d):
-		notes.append("the profile the game reads has the wrong shape (O012 root cause 1): treated as default")
+		notes.append("the profile the game reads has the wrong shape: treated as default")
 		return {}
 	return d
 
