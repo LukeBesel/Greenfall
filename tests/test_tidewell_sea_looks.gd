@@ -237,6 +237,12 @@ func test_there_is_only_so_much_and_less_on_low() -> void:
 		assert_true(glow.visible)
 		for c: int in looks.get("_cells"):
 			assert_true((field.get("plan") as Plan).is_water(c), "in the water only")
+		# Both are made ready for just the kind of vertices they are drawn with, or the first sight of them
+		# holds the game up.
+		var ready: Dictionary = PlanetFiles.read("tidewell", "preload.json")["later_layouts"]
+		for layer: MeshInstance3D in [looks.get("_foam"), glow]:
+			var drawn: String = "%x" % ((layer.mesh as ArrayMesh).surface_get_format(0) & 0x7ffffffff)
+			assert_has(ready.get((layer.material_override as ShaderMaterial).shader.resource_path, []), drawn, str(layer.name))
 		looks.call("light", 1.0, 0.5)
 		assert_false(glow.visible, "not by day")
 	assert_true(int(tris[Settings.Quality.LOW]) <= int(tris[Settings.Quality.HIGH]), "no more on Low")
