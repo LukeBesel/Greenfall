@@ -809,7 +809,8 @@ def _save_rig(spec, field, V, N, uv, F, P, kind, C, col, nrm):
 	d, i = cKDTree(pos).query(V, k=12)
 	w = 1.0 / np.square(d + spec.get("soft", 0.006))
 	W = np.einsum("ij,ijk->ik", w / w.sum(1, keepdims=True), wei[i])
-	rest = Field([s for s in field.shapes if not s.cut and not s.tag.startswith("ear")])
+	tied = {b[0] for b in spec.get("bind", [])}
+	rest = Field([s for s in field.shapes if not s.cut and s.tag not in tied])
 	for tag, bone, r in spec.get("bind", []):
 		k = sstep(-0.3 * r, r, rest.d(V)) * (field.tag_d(V, tag) < 0.004)
 		W = W * (1 - k)[:, None]
