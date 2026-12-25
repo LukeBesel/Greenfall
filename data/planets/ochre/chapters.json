@@ -1,5 +1,5 @@
 {
-  "_doc": "[ochre-story] Ochre's chapters (story/chapters.gd). Each starts at a step of data/planets/ochre/route.json (objectives, or a goal for the last one) and lasts until the next starts. line: WREN as the chapter starts, under 70 characters. done: what the chapter gave, said as it ends.",
+  "_doc": "[ochre-story] Ochre's chapters (story/chapters.gd). Each starts at a step of data/planets/ochre/route.json (objectives, or a goal for the last four) and lasts until the next starts. line: WREN as the chapter starts, under 70 characters. done: what the chapter gave, said as the next one starts. The last three follow OH-7's new log, after the planet's half (story.json \"half\", his old log).",
   "chapters": [
     {
       "id": "two_suns",
@@ -19,7 +19,7 @@
       "id": "own_depot",
       "title": "A depot of our own",
       "starts_at": "ochre_bay",
-      "line": "They left this depot as it fell. Let's make it ours.",
+      "line": "They walked out and left the door open. Let's make this depot ours.",
       "done": "The depot has a Bot Bay, a roof and a Sand Sifter."
     },
     {
@@ -76,6 +76,27 @@
       "title": "The whole pit",
       "starts_at": "ochre_pct_20",
       "line": "The crews can hold Ochre now. I would still like to see it green.",
+      "done": "More than half the pit is clean. B shift would know it again."
+    },
+    {
+      "id": "new_log",
+      "title": "A new log",
+      "starts_at": "ochre_pct_60",
+      "line": "OH-7 is writing again, Lumi. Nobody gave him an order to.",
+      "done": "New page in the log: the lizard has picked a favourite plant."
+    },
+    {
+      "id": "deep_ground",
+      "title": "Deep ground",
+      "starts_at": "ochre_pct_80",
+      "line": "The rest lies deep, Lumi. OH-7 says he can wait. He is good at it.",
+      "done": "OH-7 heard water and checked his radiator. It was the spring."
+    },
+    {
+      "id": "last_dust",
+      "title": "The last of the dust",
+      "starts_at": "ochre_pct_90",
+      "line": "OH-7's log is about rain today, Lumi. He has been dusty for years.",
       "done": "Ochre is clean. The spring runs across the pit."
     }
   ]
