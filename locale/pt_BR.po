@@ -5400,7 +5400,7 @@ msgstr "Segure %s para jogar lixo  ·  %d/%d"
 msgid "Scrap beetle cleared!"
 msgstr "Besouro de sucata eliminado!"
 
-#: planet/sites/sphere_water.gd:438
+#: planet/sites/sphere_water.gd:496
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr "Lumi, dá para ver o fundo do lago. Tem alguma coisa se mexendo lá embaixo."
 

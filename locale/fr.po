@@ -5400,7 +5400,7 @@ msgstr "Maintiens %s pour lancer des déchets  ·  %d/%d"
 msgid "Scrap beetle cleared!"
 msgstr "Scarabée ferrailleur vaincu !"
 
-#: planet/sites/sphere_water.gd:438
+#: planet/sites/sphere_water.gd:496
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr "Lumi, je vois le fond du lac. Quelque chose bouge en bas."
 

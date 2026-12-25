@@ -234,3 +234,52 @@ func test_loaded_water_follows_quality_without_rebuilding_the_lake() -> void:
 		assert_same(tile, sw._cell[_lake[0]])
 		assert_same(material, tile.material_override)
 	Settings.quality = old_quality
+
+
+## [soft-edges] Clean water beside dirty water: no hard step at the edge between two hexes.
+func test_neighbouring_hexes_meet_at_one_clarity() -> void:
+	var sw: SphereWater = _water()
+	var was: Array = _lake.map(func(c: int) -> float: return _cells.junk[c])
+	for i: int in _lake.size():
+		_cells.junk[_lake[i]] = float(i % 4) / 3.0
+	for c: int in _lake:
+		sw._build(c)
+	sw._flush_rims()
+	var seen: Dictionary = {}  # corner or edge middle -> the clarity the first hex shows there
+	var shared: int = 0
+	for c: int in _lake:
+		var corners: PackedVector3Array = _grid.corners(c)
+		var rim: PackedFloat32Array = sw._rim_of(c)
+		for k: int in corners.size():
+			var mid: Vector3 = (corners[k] + corners[(k + 1) % corners.size()]).normalized()
+			for at: Array in [[corners[k], rim[2 * k]], [mid, rim[2 * k + 1]]]:
+				var key: Vector3i = Vector3i(((at[0] as Vector3) * 1.0e5).round())
+				if seen.has(key):
+					shared += 1
+					assert_almost_eq(float(at[1]), float(seen[key]), 0.0001, "both hexes show the same water there")
+				seen[key] = at[1]
+	assert_gt(shared, 60)
+	var mi: MeshInstance3D = sw._cell[_lake[0]]
+	var rim0: PackedFloat32Array = sw._rim_of(_lake[0])
+	assert_eq(mi.get_instance_shader_parameter("rim_c"), Vector4(rim0[8], rim0[9], rim0[10], rim0[11]))
+	assert_eq(mi.get_instance_shader_parameter("clarity"), SphereWater.clearness(_cells.junk[_lake[0]]), "its middle keeps its own")
+	for i: int in _lake.size():
+		_cells.junk[_lake[i]] = was[i]
+
+
+func test_a_cleaned_hex_takes_its_neighbours_rims_along() -> void:
+	var sw: SphereWater = _water()
+	for c: int in _lake:
+		sw._build(c)
+	sw._flush_rims()
+	var nb: MeshInstance3D = sw._cell[_lake[1]]
+	var before: Array = ["rim_a", "rim_b", "rim_c"].map(func(p: String) -> Variant: return nb.get_instance_shader_parameter(p))
+	var was: float = _cells.junk[_lake[0]]
+	_cells.junk[_lake[0]] = 0.0
+	sw._tint(_lake[0])
+	for i: int in 100:
+		sw._ease_clarity(0.05)
+		sw._flush_rims()
+	assert_ne(["rim_a", "rim_b", "rim_c"].map(func(p: String) -> Variant: return nb.get_instance_shader_parameter(p)), before)
+	assert_true(sw._rims.is_empty(), "and then it rests")
+	_cells.junk[_lake[0]] = was
