@@ -1683,6 +1683,7 @@ func restore_world() -> void:
 		var p: Vector3 = g.from_dirh(ld["at"])
 		var f: Array = ld.get("fwd", [0.0, 0.0, -1.0])
 		patch.place_on_sphere(p, Vector3(float(f[0]), float(f[1]), float(f[2])), true)  # [O230] on a raised deck, stay on it
+		cam.turn_to_room = true
 		cam.reset_frame(patch.forward())
 		cam.snap()
 		if DevHooks.has("intro"):
@@ -1732,6 +1733,7 @@ func _step_out_of_machines() -> void:
 			var ground: Vector3 = yard.to_global(at)
 			if SiteReach.free_at(yard, globe.terrain, at) and not in_machine(patch, Transform3D(patch.global_basis, ground), 1.1):
 				patch.place_on_sphere(ground, patch.forward(), true)
+				cam.turn_to_room = true
 				cam.reset_frame(patch.forward())
 				cam.snap()
 				return

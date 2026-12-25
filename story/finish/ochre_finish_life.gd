@@ -586,7 +586,10 @@ func _make_birds() -> void:
 		_seats.append(Vector4(side * row * 2.7 + _rng.randf_range(-0.7, 0.7), _rng.randf_range(-0.8, 0.8), row * 2.5 + _rng.randf_range(-0.8, 0.8), _rng.randf() * TAU))
 		xfs.append(Transform3D())
 		cols.append(Color(0, 0, 0, 0))
-	_flock = _many(FaunaModels.mesh("crane_fly"), m, xfs, cols, "Cranes", false)
+	var wild: Mesh = FaunaModels.mesh("crane_fly")
+	var hm: ShaderMaterial = m.duplicate()
+	FaunaModels.dress(m, wild)
+	_flock = _many(wild, m, xfs, cols, "Cranes", false)
 	_flock.extra_cull_margin = 4000.0
 	var stand: Array = []
 	var still := PackedColorArray()
@@ -596,7 +599,8 @@ func _make_birds() -> void:
 		stand.append(Transform3D(Basis(Vector3.UP, deg_to_rad(float(h[2]))) * Basis.from_scale(Vector3.ONE * float(h[3])), p))
 		still.append(Color(0, 0, 100.0 + 0.4 * 0.99, 0.05))
 	if not stand.is_empty():
-		_after.append(_many(FaunaModels.mesh("heron"), m, stand, still, "Herons", true))
+		FaunaModels.dress(hm, FaunaModels.mesh("heron"))
+		_after.append(_many(FaunaModels.mesh("heron"), hm, stand, still, "Herons", true))
 
 
 func _make_dust() -> void:

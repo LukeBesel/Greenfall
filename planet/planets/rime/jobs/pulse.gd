@@ -445,7 +445,13 @@ func _wall(p0: Vector3, p1: Vector3) -> void:
 	var flat := Vector3(d.x, 0, d.z).normalized()
 	var top: float = maxf(p0.y, p1.y) + Props.R
 	var low: float = minf(p0.y, p1.y) - 1.4
-	TideProps.solid_box(_far, Vector3((p0.x + p1.x) * 0.5, (top + low) * 0.5, (p0.z + p1.z) * 0.5), Basis(Vector3.UP.cross(flat), Vector3.UP, flat), Vector3.ZERO, Vector3(0.84, top - low, Vector2(d.x, d.z).length() + 0.3))
+	var body := TideProps.solid_box(_far, Vector3((p0.x + p1.x) * 0.5, (top + low) * 0.5, (p0.z + p1.z) * 0.5), Basis(Vector3.UP.cross(flat), Vector3.UP, flat), Vector3.ZERO, Vector3(0.84, top - low, Vector2(d.x, d.z).length() + 0.3))
+	# To the camera it is a little taller: it looks over the pipe down at him, not past its edge.
+	var view := Node3D.new()
+	_far.add_child(view)
+	view.transform = body.transform
+	var size: Vector3 = ((body.get_child(0) as CollisionShape3D).shape as BoxShape3D).size
+	YardArt.view_wall(view, size + Vector3(0, 0.4, 0), Vector3(0, 0.2, 0))
 
 
 # --- Levers and the pulse ------------------------------------------------------------------------------------

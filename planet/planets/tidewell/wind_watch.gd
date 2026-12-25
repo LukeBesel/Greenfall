@@ -14,6 +14,7 @@ extends Node
 const DIR: String = "res://planet/planets/tidewell/"
 const SOUNDS: String = "res://audio/planets/tidewell/"
 const Props := preload("res://planet/planets/tidewell/wind_watch_props.gd")
+const TERN_SIZE: float = 1.3  # as big as they need to be to be found through the glass
 const BEAM_NODES: StringName = &"pan_light_beam"   # another turning light on the same tower: hidden meanwhile
 const LAMP_COL := Color(1.0, 0.84, 0.56)
 const LINE_WAIT_S: float = 14.0
@@ -762,11 +763,11 @@ func _fly(g: Lost, mid: Vector3, delta: float) -> void:
 			Props.pose(g.herd, i, Transform3D(Basis.from_scale(Vector3.ONE * 0.001), spot), 0.0, 0.0)
 			# Beak to the wind, a look over the shoulder now and then.
 			var face: float = atan2(_wind.x, _wind.y) + 0.35 * sin(i * 3.1)
-			Props.pose(g.perched, i, Transform3D(Basis(Vector3.UP, face).scaled(Vector3.ONE * 0.95), spot), 0.0, 0.0, 0.7 * sin(_clock * 0.35 + i * 1.9) * absf(sin(_clock * 0.21 + i)))
+			Props.pose(g.perched, i, Transform3D(Basis(Vector3.UP, face).scaled(Vector3.ONE * TERN_SIZE), spot), 0.0, 0.0, 0.7 * sin(_clock * 0.35 + i * 1.9) * absf(sin(_clock * 0.21 + i)))
 		elif went.length() > 0.0001:
 			var on: Basis = Basis.looking_at(Vector3(went.x, went.y * 0.4, went.z).normalized(), Vector3.UP)
 			var beat: float = _clock * 8.5 + i * 1.7
-			Props.pose(g.herd, i, Transform3D(on.scaled(Vector3.ONE * lerpf(size, 0.95, down)), p), beat, 0.55 + 0.35 * sin(_clock * 0.8 + i))
+			Props.pose(g.herd, i, Transform3D(on.scaled(Vector3.ONE * lerpf(size * TERN_SIZE, TERN_SIZE, down)), p), beat, 0.55 + 0.35 * sin(_clock * 0.8 + i))
 
 
 func _breathe(g: Lost, mid: Vector3) -> void:
