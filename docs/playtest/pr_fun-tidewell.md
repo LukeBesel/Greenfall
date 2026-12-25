@@ -35,6 +35,7 @@ The newest `team/update-one` is merged in. Repaired in the review:
 - Aboard the mail boat the key could pick up an instrument on the shore instead of stepping off. Now the band leaves it to the boat, and so it also keeps out of the races, which are all sailed here.
 - A save laid out again on another globe could complete the band without its reward. It is now given when Lumi comes by, once.
 - For weak graphics: the half tuba is made of some forty loose parts and was drawn from any distance. Its small parts now go at 35 m and cast no shadow, the instruments at 140 m, the ropes at 90 m, and on Low the bunting has no lamp of its own (the bulbs still shine).
+- The gull on the deck chair did not wear the coat of the new sculpted animals (they came into the game after the band).
 - One Chinese word (bait, not fish food).
 
 Checked and found in order: it stands only on dry land that can be walked to, outside the base's own 60 m and off the outposts and the old TV; no race course crosses land here; it is paid once, also after a save; nothing stays when the base is left.

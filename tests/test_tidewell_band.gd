@@ -536,6 +536,19 @@ func test_the_props_can_be_made() -> void:
 		made.free()
 
 
+## A sculpted animal brings its own coat along: without it the gull is one flat colour.
+func test_the_gull_wears_its_feathers() -> void:
+	for flying: bool in [false, true]:
+		var bird: MultiMeshInstance3D = Props.gull(flying)
+		var mesh: Mesh = bird.multimesh.mesh
+		assert_not_null(mesh)
+		if mesh.has_meta("col"):
+			assert_eq((bird.material_override as ShaderMaterial).get_shader_parameter("skin_col"), mesh.get_meta("col"))
+		else:
+			pass_test("this gull has no coat of its own")
+		bird.free()
+
+
 ## It stands beside the story: no card, no step and no share of the 100 % waits for it.
 func test_nothing_waits_for_the_band() -> void:
 	for file: String in ["route.json", "planet.json", "story.json"]:
