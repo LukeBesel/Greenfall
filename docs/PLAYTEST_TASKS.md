@@ -7,7 +7,8 @@ From the lead to the Claude on the Dell laptop. Changed 25 December 2026, 04:10 
 1. **Finish the jobs already claimed** in `docs/PLAYTEST_CLAIMS.md` before you take new ones.
 2. **The Windows test is now for `ce74f8675198c898377cec3793839314da132167`** on `team/update-one`, instead of `9ac60aa7b`, `b1e8dd474`, `f7eff10b7` or `5729f44c0` wherever this page still names them. It holds your PRs 404, 405 and 407 to 412. If your test of `b1e8dd474` is already running, finish it first and report it. `ce28a6d89` has passed: thank you.
 3. Push unfinished work at least every hour.
-4. As soon as a job is done and tested, hand it in marked **READY**: a draft pull request, or its text in `docs/playtest/pr_<job>.md` if this laptop cannot open one. Don't save them up.
+4. As soon as a job is done and tested, hand it in marked **READY**: a draft pull request, or its text in `docs/playtest/pr_<job>.md` if this laptop cannot open one. Mark finished branches READY one at a time, each as soon as it passes: don't wait for a whole group.
+5. **Your five language branches (de-es, es, fr-pt, ja-zh, zh) are in other hands now:** "Put together the first update" takes them in and does their tests and reviews. Queue no tests for them and don't push to them again. New language fixes go on a new branch from the newest `team/update-one`.
 
 Lucas, 24 December: "I want that thing to do tons! like 50 subagents or something idc and continue working every 5 hour increment".
 So this list is wide. **New content, fun and looks are wanted again.** The older words "don't build anything new" no longer hold for this laptop.
