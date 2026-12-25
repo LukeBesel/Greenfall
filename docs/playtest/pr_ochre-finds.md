@@ -37,7 +37,7 @@ The flag is the same as Verdance's, `odd_finds`, and is written into Ochre's own
 
 ## How it was tested
 
-Asked for, NO RESULT YET: `test_ochre_fun_finds` (23 tests), `test_fun_finds`, `test_banter`, `test_yard_spots`, `test_planet_files`, `test_planet_words`. The helper who wrote the finds and the one who reviewed them have seen no test result.
+Asked for, NO RESULT YET: `test_ochre_fun_finds` (23 tests), `test_fun_finds`, `test_banter`. The helper who wrote the finds and the one who reviewed them have seen no test result.
 
 What they cover: Verdance keeps its own finds; all 24 come up once, in five different orders, and the jokes in theirs; a save in the middle keeps them; an old Ochre save gets its first one; each is held up and let go, also with less motion set; each fits its place in the crate.
 
