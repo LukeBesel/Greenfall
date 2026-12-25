@@ -166,6 +166,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | (here) | later planets: small goals whose reward is nothing beside what came in stay off the card after the story (`Goals.SMALL_CHANGE`) |
 | Dell, `team/playtest-ochre-treasures` 5a41b6b74 | eight more things to find on Ochre; here the card's marker for Sam's things leads past them |
 | Dell, `team/playtest-visions-tidewell` e6e75935b | two more visions on Tidewell's old TVs, the small turtles and the bell in the fog; here the trodden sand is lighter |
+| Dell, `team/playtest-tidewell-treasures` 059c47c94 | eight more things to find on Tidewell, by the shore or on the heights |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.

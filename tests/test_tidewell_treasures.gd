@@ -371,7 +371,11 @@ func test_the_old_finds_stay_where_they_were() -> void:
 	_reload()
 	var clean: PackedByteArray = globe.field.hex_clean.duplicate()
 	globe.field.hex_clean.fill(1)
-	assert_eq_deep(_lay_all().keys(), later.keys())
+	var laid: Array = _lay_all().keys()
+	var had: Array = later.keys()
+	laid.sort()  # a save keeps them in another order
+	had.sort()
+	assert_eq_deep(laid, had)
 	for id: String in NEW:
 		assert_almost_eq(_at(GameState.flags["treasure_spots"][id]).distance_to(_at(later[id])), 0.0, 0.01, "%s stays" % id)
 	globe.field.hex_clean = clean
