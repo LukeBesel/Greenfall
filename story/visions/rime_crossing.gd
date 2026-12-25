@@ -137,12 +137,12 @@ static func _peep(b: PackedFloat32Array, at_s: float, hz: float, amp: float) -> 
 
 class Set extends VisionScenes.Stage:
 	const SUN_AT := Vector3(-0.33, 0.118, -1.0)
-	const HAZE := Color(0.95, 0.8, 0.7)
+	const HAZE := Color(0.97, 0.78, 0.64)
 	const BIG := 0.8                                  # metres to one metre of the shape below
 	const STONE_A := Vector2(-9.6, -3.4)              # the flat stone runs from the bank ...
 	const STONE_B := Vector2(-2.9, -6.55)             # ... to here
 	const STONE_H := 0.32
-	const DOCK := Vector2(2.75, -9.0)                 # its middle, when it lies at the stone
+	const DOCK := Vector2(3.0, -10.3)                 # its middle, when it lies at the stone
 	const AHEAD := Vector2(-0.951, 0.309)             # and where it looks
 	const COMES := 8.5                                # metres it has still to come when we look in
 	const NECK := Vector3(0, 0.5, 3.6)
@@ -151,7 +151,7 @@ class Set extends VisionScenes.Stage:
 	const BODY: Array = [
 		[Vector3(0, 0.1, -6.0), 0.35, 0.3, 0.35], [Vector3(0, 0.36, -5.3), 1.15, 0.62, 0.8], [Vector3(0, 0.62, -3.7), 1.9, 1.02, 1.4], [Vector3(0, 0.74, -1.5), 2.2, 1.22, 1.7],
 		[Vector3(0, 0.7, 0.8), 2.1, 1.14, 1.7], [Vector3(0, 0.58, 2.6), 1.62, 0.92, 1.4], [Vector3(0, 0.52, 4.1), 1.16, 0.76, 1.0], [Vector3(0, 0.54, 5.4), 1.0, 0.72, 0.85],
-		[Vector3(0, 0.58, 6.5), 1.04, 0.78, 0.8], [Vector3(0, 0.48, 7.5), 0.95, 0.6, 0.72], [Vector3(0, 0.38, 8.3), 0.88, 0.48, 0.6], [Vector3(0, 0.32, 8.85), 0.7, 0.36, 0.44], [Vector3(0, 0.3, 9.1), 0.36, 0.18, 0.24]]
+		[Vector3(0, 0.6, 6.4), 1.06, 0.82, 0.86], [Vector3(0, 0.54, 7.3), 1.02, 0.72, 0.84], [Vector3(0, 0.5, 8.1), 1.0, 0.64, 0.8], [Vector3(0, 0.48, 8.7), 0.88, 0.54, 0.68], [Vector3(0, 0.48, 8.98), 0.5, 0.32, 0.42]]
 	## Where each small one waits on the stone (metres back from its tip, metres aside), and where it will sit (x, z on the back).
 	const WAITS: Array[Vector2] = [Vector2(0.75, 0.1), Vector2(1.45, -0.3), Vector2(1.75, 0.38), Vector2(2.5, -0.12), Vector2(3.1, 0.36), Vector2(3.6, -0.3), Vector2(4.5, 0.1)]
 	const SEATS: Array[Vector2] = [Vector2(0.55, -3.3), Vector2(-0.45, -1.7), Vector2(0.75, -1.2), Vector2(-0.35, 0.2), Vector2(0.6, 1.0), Vector2(-0.1, 2.5), Vector2(0.0, 6.35)]
@@ -180,7 +180,7 @@ class Set extends VisionScenes.Stage:
 		_noise.seed = 4
 		_noise.frequency = 0.01
 		ambient(Color(0.66, 0.72, 0.8), 0.95)
-		fog(HAZE, 0.0058, 0.25)
+		fog(HAZE, 0.005, 0.25)
 		env.background_color = HAZE
 		light_from(Vector3(-0.42, 0.34, -1.0), Color(1.0, 0.8, 0.58), 2.6)
 		sun.light_specular = 0.4
@@ -192,14 +192,14 @@ class Set extends VisionScenes.Stage:
 		sky.light_specular = 0.0
 		add_child(sky)
 		env.tonemap_exposure = 1.1
-		env.adjustment_contrast = 1.1
-		env.adjustment_saturation = 1.06
+		env.adjustment_contrast = 1.16
+		env.adjustment_saturation = 1.2
 
 	func steps() -> Array[Callable]:
-		var out: Array[Callable] = [_sky, _giant, _measure, _coats, _bank, _stone, _far_land, _far_trees, _hide]
+		var out: Array[Callable] = [_sky, _giant, _measure, _coats, _bank, _stone, _far_land, _hide]
 		for i: int in 8:
 			out.append(_fur)
-		out.append_array([_face, _garden, _garden, _tree, _done, _watch, _small_ones, _other, _water, _reeds, _steam, _springs])
+		out.append_array([_face, _garden, _garden, _tree, _done, _far_trees, _watch, _small_ones, _other, _water, _reeds, _steam, _springs])
 		return out
 
 	# --- Its shape ---
@@ -210,7 +210,7 @@ class Set extends VisionScenes.Stage:
 		var leave: float = smoothstep(GO - 0.3, GO + 2.2, t)
 		var low: float = smoothstep(float(LOW[0]), float(LOW[1]), t) * (1.0 - smoothstep(UP + 0.9, UP + 2.2, t))
 		var turn: float = lerpf(0.1, 0.42, come) * (1.0 - leave) - 0.22 * leave * (1.0 - smoothstep(GO + 2.0, GO + 4.0, t))
-		var bow: float = lerpf(lerpf(-0.135, -0.075, come), -0.15, leave) + 0.07 * low + 0.008 * sin(t * 1.15)
+		var bow: float = lerpf(lerpf(-0.135, -0.085, come), -0.15, leave) + 0.085 * low + 0.008 * sin(t * 1.15)
 		return Vector2(turn, bow)
 
 	## A place on its body, in its own metres, with the neck as it is now.
@@ -283,7 +283,7 @@ class Set extends VisionScenes.Stage:
 		var n: float = 0.5 + 0.5 * _noise.get_noise_3d(p.x * 55.0, p.y * 55.0, p.z * 55.0)
 		var c: Color = Color(0.5, 0.4, 0.32).lerp(Color(0.66, 0.56, 0.46), n)
 		c = c.lerp(Color(0.72, 0.62, 0.52), smoothstep(5.6, 7.6, p.z) * 0.7)
-		c = c.lerp(Color(0.3, 0.24, 0.23), smoothstep(8.75, 8.95, p.z) * smoothstep(0.05, 0.3, p.y))
+		c = c.lerp(Color(0.25, 0.21, 0.21), smoothstep(8.72, 8.95, p.z) * smoothstep(0.2, 0.5, p.y))
 		var green: float = smoothstep(0.35, 0.8, nrm.y + (n - 0.5) * 0.9) * smoothstep(4.6, 2.6, p.z)
 		return c.lerp(Color(0.4, 0.47, 0.22).lerp(Color(0.55, 0.56, 0.28), n), green)
 
@@ -336,9 +336,9 @@ class Set extends VisionScenes.Stage:
 	## Ears, nose and whiskers.
 	func _face() -> void:
 		for sd: float in [-1.0, 1.0]:
-			_soup.loft([[Vector3(0.62 * sd, 1.1, 5.98), 0.17, 0.09], [Vector3(0.78 * sd, 1.36, 5.94), 0.21, 0.1], [Vector3(0.9 * sd, 1.56, 5.9), 0.17, 0.08], [Vector3(0.95 * sd, 1.66, 5.88), 0.07, 0.04]],
+			_soup.loft([[Vector3(0.64 * sd, 1.12, 6.0), 0.17, 0.1], [Vector3(0.78 * sd, 1.32, 5.97), 0.24, 0.11], [Vector3(0.88 * sd, 1.49, 5.94), 0.21, 0.09], [Vector3(0.94 * sd, 1.59, 5.92), 0.1, 0.05]],
 				Vector3(0.45 * sd, -0.2, 1.0).normalized(), 10, Vector2.ZERO, Vector2.ZERO, 0.0, Color(0.52, 0.42, 0.35), true)
-			_ball(Vector3(0.25 * sd, 0.43, 9.0), Vector3(0.1, 0.07, 0.1), Color(0.1, 0.07, 0.07))
+			_ball(Vector3(0.27 * sd, 0.66, 8.96), Vector3(0.11, 0.075, 0.12), Color(0.1, 0.07, 0.07))
 			for k: int in 5:
 				var from := Vector3(0.7 * sd, 0.36 - 0.06 * k, 8.45 - 0.08 * k)
 				_lock(from, Vector3(0.75 * sd, 0.05 - 0.11 * k, 0.12 - 0.12 * k), Vector3.UP, 0.012, Color(0.95, 0.9, 0.84), 0.02)
@@ -421,7 +421,7 @@ class Set extends VisionScenes.Stage:
 
 	# --- The small ones ---
 
-	## Round and woolly, short ears, big feet: half a metre from toes to ear tips, looking along +Z.
+	## Round and woolly, small round ears, big feet: half a metre from toes to ear tips, looking along +Z.
 	func _hopper() -> ArrayMesh:
 		_soup = VisionKit.Soup.new()
 		var wool := Color(0.93, 0.89, 0.84)
@@ -440,7 +440,7 @@ class Set extends VisionScenes.Stage:
 			var c: Color = wool.lerp(Color(0.6, 0.52, 0.45), smoothstep(0.1, 0.9, d.y) * 0.75) * r(0.94, 1.06)
 			_lock(p, (Vector3(0, -0.5, -0.8).slide(d).normalized() + d * 0.5).normalized() * r(0.05, 0.085), d, 0.014, c, 0.0)
 		for sd: float in [-1.0, 1.0]:
-			_soup.loft([[Vector3(0.05 * sd, 0.45, 0.07), 0.03, 0.02], [Vector3(0.075 * sd, 0.53, 0.05), 0.04, 0.02], [Vector3(0.09 * sd, 0.59, 0.03), 0.018, 0.012]], Vector3(1, -0.3 * sd, 0.3).normalized(), 7, Vector2.ZERO, Vector2.ZERO, 0.0, Color(0.66, 0.56, 0.5), true)
+			_soup.loft([[Vector3(0.055 * sd, 0.445, 0.06), 0.035, 0.02], [Vector3(0.085 * sd, 0.49, 0.045), 0.058, 0.02], [Vector3(0.105 * sd, 0.53, 0.03), 0.042, 0.015], [Vector3(0.113 * sd, 0.545, 0.025), 0.02, 0.01]], Vector3(1, -0.3 * sd, 0.3).normalized(), 7, Vector2.ZERO, Vector2.ZERO, 0.0, Color(0.66, 0.56, 0.5), true)
 			_soup.loft([[Vector3(0.1 * sd, 0.035, -0.12), 0.04, 0.035], [Vector3(0.105 * sd, 0.035, 0.03), 0.045, 0.036], [Vector3(0.105 * sd, 0.025, 0.14), 0.028, 0.024]], Vector3.RIGHT, 7, Vector2.ZERO, Vector2.ZERO, 0.0, Color(0.78, 0.7, 0.63), true)
 			_ball(Vector3(0.093 * sd, 0.39, 0.165), Vector3(0.018, 0.024, 0.022), Color(0.03, 0.02, 0.02), 6)
 		_ball(Vector3(0, 0.352, 0.262), Vector3(0.017, 0.013, 0.012), Color(0.3, 0.17, 0.16), 5)
@@ -465,9 +465,9 @@ class Set extends VisionScenes.Stage:
 			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if side > 0.0 else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			add_child(mi)
 		for i: int in 6:  # where feet come down close to the water, it trembles
-			_rings.append(Vector4(-2.7, -7.35, FIRST + i * GAP + HOP * 2.0, 0.16))
-		_rings.append(Vector4(-2.7, -7.35, UP + HOP, 0.14))
-		_rings.append(Vector4(-2.6, -7.4, HERE - 0.3, 0.2))
+			_rings.append(Vector4(-2.6, -7.2, FIRST + i * GAP + HOP * 2.0, 0.16))
+		_rings.append(Vector4(-2.6, -7.2, UP + HOP, 0.14))
+		_rings.append(Vector4(-2.5, -7.3, HERE - 0.3, 0.2))
 
 	## A waiting place on the stone, in the world.
 	func _wait_at(q: Vector2) -> Vector3:
@@ -550,17 +550,22 @@ class Set extends VisionScenes.Stage:
 		var tall: float = 1.0 + 0.16 * hop + 0.02 * sin(t * 5.0 + ph) - 0.14 * smoothstep(0.75, 1.0, u) * (1.0 - smoothstep(0.0, 0.16, t - _leaves(i, maxi(k - 1, 0)) - HOP * 0.84)) * (1.0 if k > 0 else 0.0)
 		if k == 0:
 			tall += 0.1 * smoothstep(0.7, 1.0, sin(t * 0.9 + ph)) + 0.09 * smoothstep(3.6, 5.4, t)
-		var size: float = (0.74 if i == 6 else 1.06 + 0.1 * sin(i * 2.1))
+		var size: float = (0.82 if i == 6 else 1.2 + 0.1 * sin(i * 2.1))
 		return Transform3D(Basis(Vector3.UP, yaw) * Basis(Vector3.RIGHT, -0.5 * cos(PI * u) * hop) * Basis.from_scale(Vector3(size / sqrt(tall), size * tall, size / sqrt(tall))), p)
 
 	# --- Land ---
 
+	## Where the water ends in front of us.
+	func _edge(x: float) -> float:
+		return -2.5 + 0.5 * sin(x * 0.5 + 0.4) + 0.24 * sin(x * 1.6) - 0.03 * x * x * smoothstep(2.0, 9.0, x)
+
 	func _bank_h(x: float, z: float) -> float:
-		var d: float = z + 2.5 - 0.5 * sin(x * 0.5 + 0.4) - 0.24 * sin(x * 1.6) + 0.03 * x * x * smoothstep(2.0, 9.0, x)
+		var d: float = z - _edge(x)
 		return clampf(d * 0.2, -0.9, 0.5) + 0.06 * sin(x * 2.1 + z) * smoothstep(0.0, 1.0, d) + 0.05 * _noise.get_noise_2d(x * 60.0, z * 60.0)
 
 	func _bank() -> void:
-		add_child(VisionKit.node(VisionKit.ground(30.0, 58, _bank_h, Vector2(0, 7)), VisionKit.mat(VisionKit.GROUND, {"tex": AssetLib.tex("snow_02", "diff"), "nrm": AssetLib.tex("snow_02", "nor_gl"), "tex_m": 2.2,
+		var none := func(_p: Vector3, _level: float) -> Color: return Color.WHITE
+		add_child(VisionKit.node(_sheet(_row(-14.0, 14.0, 80), _row(-0.12, 9.0, 34), func(x: float, d: float) -> float: return _bank_h(x, _edge(x) + d), none, _edge), VisionKit.mat(VisionKit.GROUND, {"tex": AssetLib.tex("snow_02", "diff"), "nrm": AssetLib.tex("snow_02", "nor_gl"), "tex_m": 2.2,
 			"tint": Color(0.86, 0.86, 0.9), "tint_b": Color(0.46, 0.5, 0.26), "steep": Color(0.36, 0.34, 0.32), "steep_at": 0.62, "patch_m": 1.5})))
 
 	func _stone_h(x: float, z: float) -> float:
@@ -569,13 +574,14 @@ class Set extends VisionScenes.Stage:
 		var d: float = p.distance_to(STONE_A.lerp(STONE_B, k)) + 0.35 * _noise.get_noise_2d(x * 60.0, z * 60.0)
 		return lerpf(STONE_H + 0.25 * (1.0 - k) + 0.03 * _noise.get_noise_2d(x * 130.0, z * 130.0), -0.5, smoothstep(0.62, 1.15 + 0.5 * (1.0 - k), d))
 
-	## A piece of land as a sheet of points, painted by `tone` (place, how level it is).
-	func _sheet(xs: PackedFloat32Array, zs: PackedFloat32Array, height: Callable, tone: Callable) -> ArrayMesh:
+	## A piece of land as a sheet of points, painted by `tone` (place, how level it is). With `edge` its
+	## rows follow that line: zs are metres behind it.
+	func _sheet(xs: PackedFloat32Array, zs: PackedFloat32Array, height: Callable, tone: Callable, edge: Callable = Callable()) -> ArrayMesh:
 		var s := VisionKit.Soup.new()
 		var w: int = xs.size()
 		for z: float in zs:
 			for x: float in xs:
-				s.vert(Vector3(x, float(height.call(x, z)), z), Vector3.UP, Color.WHITE)
+				s.vert(Vector3(x, float(height.call(x, z)), z + (float(edge.call(x)) if edge.is_valid() else 0.0)), Vector3.UP, Color.WHITE)
 		for j: int in zs.size():
 			for i: int in w:
 				var a: Vector3 = s.v[j * w + mini(i + 1, w - 1)] - s.v[j * w + maxi(i - 1, 0)]
@@ -662,7 +668,7 @@ class Set extends VisionScenes.Stage:
 	# --- Water and air ---
 
 	func _params() -> Dictionary:
-		return {"sky_top": Color(0.42, 0.6, 0.78), "sky_mid": Color(0.88, 0.8, 0.78), "sky_low": Color(1.0, 0.8, 0.62), "sun_dir": SUN_AT, "sun2_dir": SUN_AT,
+		return {"sky_top": Color(0.3, 0.56, 0.78), "sky_mid": Color(0.7, 0.78, 0.82), "sky_low": Color(1.0, 0.76, 0.54), "sun_dir": SUN_AT, "sun2_dir": SUN_AT,
 			"sun_col": Color(1.0, 0.84, 0.62), "sun2_col": Color(1.0, 0.8, 0.6), "sun_power": 7.0, "sun_size": 0.036, "cloud": 0.5, "cloud_lit": Color(1.0, 0.86, 0.76), "cloud_dark": Color(0.76, 0.7, 0.76)}
 
 	func _sky() -> void:
@@ -686,7 +692,7 @@ class Set extends VisionScenes.Stage:
 	## The pale giant in the morning sky: added light only, so its night side is the sky.
 	func _giant() -> void:
 		var m := StandardMaterial3D.new()
-		m.albedo_color = Color(0.4, 0.4, 0.42)
+		m.albedo_color = Color(0.52, 0.5, 0.52)
 		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.disable_fog = true
@@ -699,7 +705,7 @@ class Set extends VisionScenes.Stage:
 		sp.height = 300.0
 		sp.radial_segments = 40
 		sp.rings = 20
-		add_child(VisionKit.node(sp, m, Vector3(560, 330, -1080)))
+		add_child(VisionKit.node(sp, m, Vector3(500, 300, -1080)))
 
 	func _water() -> void:
 		_lake = VisionKit.mat(WATER, _params())
@@ -732,7 +738,7 @@ class Set extends VisionScenes.Stage:
 		var xfs: Array[Transform3D] = []
 		for i: int in 130:
 			var x: float = r(2.6, 7.5) if i % 3 > 0 else r(-7.0, -2.4)
-			var z: float = -2.6 + 0.5 * sin(x * 0.5 + 0.4) + r(-0.5, 1.3)
+			var z: float = _edge(x) + r(-0.5, 1.3)
 			xfs.append(Transform3D(Basis(Vector3.UP, r(0, TAU)).scaled(Vector3.ONE * r(0.5, 0.95)), Vector3(x, _bank_h(x, z) - 0.03, z)))
 		add_child(VisionKit.many(s.mesh(), VisionKit.mat(VisionKit.FROND, {"leaf": Color(0.52, 0.47, 0.26), "leaf_b": Color(0.7, 0.62, 0.38), "sway": 0.05, "sway_hz": 0.1, "glow": 0.7, "shine": 0.1}), xfs))
 
@@ -802,7 +808,7 @@ class Set extends VisionScenes.Stage:
 		for i: int in WAITS.size():
 			_small.set_instance_transform(i, small_at(i, t))
 		for n: Node3D in _far_one:
-			n.transform = Transform3D(Basis(Vector3.UP, 1.75).scaled(Vector3.ONE * BIG), Vector3(-25.0 + 0.5 * t, 0.0, -56.0))
+			n.transform = Transform3D(Basis(Vector3.UP, 1.75).scaled(Vector3.ONE * BIG), Vector3(-20.0 + 0.5 * t, 0.0, -42.0))
 		var f: Vector3 = body.basis.z.normalized()
 		_lake.set_shader_parameter("now", t)
 		_lake.set_shader_parameter("swimmer", Vector4(body.origin.x, body.origin.z, f.x, f.z))

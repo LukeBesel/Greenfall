@@ -3,11 +3,13 @@
 	"slots": [
 		{"site": 1, "minute": 35, "min_m": 30, "max_m": 78, "vision": "rime_snow"},
 		{"site": 3, "minute": 75, "min_m": 30, "max_m": 78, "vision": "rime_lake"},
-		{"site": 5, "minute": 125, "min_m": 30, "max_m": 78, "vision": "rime_heart"}
+		{"site": 5, "minute": 125, "min_m": 30, "max_m": 78, "vision": "rime_heart"},
+		{"site": 13, "minute": 185, "min_m": 44, "max_m": 68, "vision": "rime_crossing"}
 	],
 	"visions": [
 		{"id": "rime_heart", "age": 1, "scene": "rime_heart", "name": "The warm heart", "desc": "Deep under the ice there was a sea that had never seen the sky. It was warm, and it was not empty.", "wren": ["They drilled for the heat. I do not think they ever looked."]},
-		{"id": "rime_lake", "age": 2, "scene": "rime_lake", "name": "The lake that never froze", "desc": "Rime was cold on top and warm underneath. On clear nights the lake steamed, and the forest came down to its edge.", "wren": ["So that is what a lake sounds like. I had always wondered."]},
-		{"id": "rime_snow", "age": 3, "scene": "rime_snow", "name": "The first snow", "desc": "One evening it snowed on the hot springs, for the first time anyone could remember. Everybody came out to see. It was beautiful.", "wren": ["They thought it was a gift. It was the heat, leaving."]}
+		{"id": "rime_crossing", "age": 2, "scene": "rime_crossing", "name": "The slow crossing", "desc": "Long before the ferry, something large and patient crossed this lake. It never left while anyone was still on the shore.", "wren": ["It waited for the last one. That is how you run a ferry, {name}."]},
+		{"id": "rime_lake", "age": 3, "scene": "rime_lake", "name": "The lake that never froze", "desc": "Rime was cold on top and warm underneath. On clear nights the lake steamed, and the forest came down to its edge.", "wren": ["So that is what a lake sounds like. I had always wondered."]},
+		{"id": "rime_snow", "age": 4, "scene": "rime_snow", "name": "The first snow", "desc": "One evening it snowed on the hot springs, for the first time anyone could remember. Everybody came out to see. It was beautiful.", "wren": ["They thought it was a gift. It was the heat, leaving."]}
 	]
 }

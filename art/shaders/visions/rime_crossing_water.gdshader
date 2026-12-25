@@ -5,7 +5,7 @@ shader_type spatial;
 render_mode unshaded, shadows_disabled, blend_mix, depth_draw_never, fog_disabled;
 #include "res://art/shaders/vision_noise.gdshaderinc"
 #include "res://art/shaders/vision_sky.gdshaderinc"
-uniform vec3 water : source_color = vec3(0.1, 0.28, 0.3);
+uniform vec3 water : source_color = vec3(0.15, 0.36, 0.38);
 uniform float now = 0.0;
 uniform vec4 rings[8];          // x, z, first second, strength
 uniform vec4 swimmer;           // x, z of its middle, and the way it looks
@@ -32,8 +32,8 @@ vec2 wake(vec2 p) {
 	vec2 out_ = vec2(-dir.y, dir.x) * sign(across);
 	float behind = reach.x * 0.8 - along;
 	float arm = s - 0.9 - behind * 0.34;
-	float v = cos(arm * 3.4) * exp(-arm * arm * 0.55) * smoothstep(0.0, 1.5, behind) * exp(-behind * 0.075) * speed;
-	vec2 g = (out_ * 0.94 + dir * 0.34) * v * 0.2;
+	float v = cos(arm * 5.2 + 0.6 * vn2(p * 0.7)) * exp(-arm * arm * 1.3) * smoothstep(0.0, 1.5, behind) * exp(-behind * 0.14) * speed;
+	vec2 g = (out_ * 0.94 + dir * 0.34) * v * 0.13;
 	float d = length(vec2(max(max(along - reach.x, -reach.y - along), 0.0), max(s - 1.4, 0.0)));
 	g += out_ * cos(d * 8.0 - now * 3.1) * exp(-d * 1.1) * (0.035 + 0.06 * speed);
 	return g;
@@ -45,7 +45,7 @@ void fragment() {
 	vec3 v = to / dist;
 	vec2 p = wp.xz;
 	float h = swell(p);
-	vec2 g = vec2(swell(p + vec2(0.3, 0.0)) - h, swell(p + vec2(0.0, 0.3)) - h) * 0.2;
+	vec2 g = vec2(swell(p + vec2(0.3, 0.0)) - h, swell(p + vec2(0.0, 0.3)) - h) * 0.15;
 	float breeze = smoothstep(0.45, 0.75, vfbm(p * vec2(0.02, 0.06) + vec2(now * 0.015, 0.0)));
 	g *= mix(0.12, 0.8, breeze) * mix(1.0, 0.4, smoothstep(20.0, 140.0, dist));
 	for (int i = 0; i < 8; i++) {
