@@ -20,20 +20,9 @@ var _world: World
 var _lumi: Patch
 var _sled: HoverSled
 var _fr: Transform3D  # open, level ground: +Y up
-var _had: Dictionary
-
-
-func after_each() -> void:
-	GameState.upgrades = _had
-
-
-func _own_the_sled() -> void:
-	HoverSled.register_upgrade()
-	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
 
 
 func before_each() -> void:
-	_had = GameState.upgrades
 	var grid := SphereGrid.for_hex_size(7, 10.0)
 	_world = World.new()
 	_world.field = SphereField.new(grid, SphereTerrain.new(grid, 4471), SphereCells.new(grid.cell_count()), 4471)
@@ -139,7 +128,9 @@ func test_a_sled_inside_a_house_still_comes_out() -> void:
 
 
 func test_the_sled_brought_to_an_islet_stands_on_it() -> void:
-	_own_the_sled()
+	HoverSled.register_upgrade()
+	var had: Dictionary = GameState.upgrades
+	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
 	var sites: OrbitSites = autofree(Sites.new())
 	sites.so = autofree(SliceOrbit.new())
 	sites.so.w = _world
@@ -151,73 +142,4 @@ func test_the_sled_brought_to_an_islet_stands_on_it() -> void:
 	_put(_sled, Vector3(40, 0, 0))
 	assert_true(sites.unstrand(), "cut off by water with the sled out of reach: it is brought to him")
 	assert_almost_eq(_at(_sled).y, 0.0, 0.05, "on the ground, not half a metre in it")
-
-
-# --- Calling it (player/sled_call.gd) ---------------------------------------------------------------
-
-## Lumi at `lumi_at`, his sled 60 m off, and what calls it.
-func _call(lumi_at: Vector3) -> SledCall:
-	_own_the_sled()
-	var sites: OrbitSites = autofree(Sites.new())
-	sites.so = autofree(SliceOrbit.new())
-	sites.so.w = _world
-	sites.sled = _sled
-	var c := SledCall.new()
-	c.sites = sites
-	add_child_autofree(c)
-	c.set_process(false)
-	_put(_lumi, lumi_at)
-	_put(_sled, Vector3(60, 0, 0))
-	return c
-
-
-func _lands(c: SledCall) -> Vector3:
-	for k: int in 200:
-		c._process(0.05)
-	assert_false(c.flying, "it has landed")
-	return _at(_sled)
-
-
-func test_called_to_a_quay_it_lands_on_the_planks() -> void:
-	_deck(0.75, 1.75)
-	await wait_physics_frames(3)
-	var c := _call(Vector3(0, 0.75, 0))
-	assert_true(c.call_to_lumi())
-	assert_almost_eq(_lands(c).y, 0.75, 0.1)
-	assert_true(_sled.takes_e(), "E takes it")
-
-
-func test_called_to_the_bridge_it_lands_on_the_bridge() -> void:
-	_deck(2.2, 0.5)  # the Wend's deck: air and water under it
-	await wait_physics_frames(3)
-	var c := _call(Vector3(0, 2.2, 0))
-	assert_true(c.call_to_lumi())
-	assert_almost_eq(_lands(c).y, 2.2, 0.1)
-	assert_true(_sled.takes_e(), "in reach, not under his feet where no key gets at it")
-	assert_ne(c.reason(), "", "and here: no second call")
-
-
-func test_called_on_a_dune_it_lands_beside_him() -> void:
-	_solid(Vector3(0, 1.2, 0) - Basis(Vector3.RIGHT, deg_to_rad(15.0)).y * 0.5, Vector3(14, 1, 14), PhysLayers.WORLD, 15.0)
-	await wait_physics_frames(3)
-	var c := _call(Vector3(0, 1.2, 0))
-	assert_true(c.call_to_lumi())
-	assert_lt(_lands(c).distance_to(Vector3(0, 1.2, 0)), HoverSled.REACH)
-
-
-func test_called_beside_a_wall_it_lands_on_his_free_side() -> void:
-	_solid(Vector3(1.6, 1.0, 0), Vector3(0.4, 3.0, 9.0))
-	await wait_physics_frames(3)
-	var c := _call(Vector3.ZERO)
-	assert_true(c.call_to_lumi())
-	var at: Vector3 = _lands(c)
-	assert_lt(at.x, 1.0, "not behind the wall")
-	assert_lt(at.length(), HoverSled.REACH)
-
-
-func test_called_to_the_post_on_a_quay_it_lands_on_the_quay() -> void:
-	_deck(0.75, 1.75)
-	await wait_physics_frames(3)
-	var c := _call(Vector3(-5, 0.75, 0))
-	assert_true(c.call_to(_fr * Vector3(3, 0.75, 2), _fr.basis.z))
-	assert_almost_eq(_lands(c).y, 0.75, 0.1)
+	GameState.upgrades = had

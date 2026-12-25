@@ -346,7 +346,10 @@ func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: 
 	if not wet_ok and lumi._water_at(to):
 		return false
 	var ex: Array[RID] = [lumi.get_rid()]
-	var gnd: Vector3 = _step_ground(space, u, to)
+	var gnd: Vector3 = to - u * lumi.sphere.altitude(to)
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(to + u * 1.2, to - u * 3.0, PhysLayers.SOLID, ex))
+	if not hit.is_empty() and ((hit["position"] as Vector3) - gnd).dot(u) > 0.0:
+		gnd = hit["position"]
 	if (deck - gnd).dot(u) > STEP_DROP:
 		return false
 	# Nothing solid on the way at body height: a slim box swept from the sled to the spot (rays
@@ -373,36 +376,6 @@ func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: 
 		if not (h2["collider"] is Node and (h2["collider"] as Node).is_in_group("ground")):
 			return false
 	return true
-
-
-## What is under `to`: the planet's ground, or the deck or dune that lies over it.
-func _step_ground(space: PhysicsDirectSpaceState3D, u: Vector3, to: Vector3) -> Vector3:
-	var gnd: Vector3 = to - u * lumi.sphere.altitude(to)
-	var ex: Array[RID] = [lumi.get_rid()]
-	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(to + u * 1.2, to - u * 3.0, PhysLayers.SOLID, ex))
-	if not hit.is_empty() and ((hit["position"] as Vector3) - gnd).dot(u) > 0.0:
-		gnd = hit["position"]
-	return gnd
-
-
-## Where a called sled can land `r` metres beside Lumi (his right first), on the floor he stands on and
-## with nothing solid between them. INF when there is no such place.
-func room_beside(r: float) -> Vector3:
-	var reach: TargetReach = TargetReach.for_world(lumi.world) if lumi != null else null
-	if reach == null or lumi.sphere == null or not lumi.is_inside_tree() or not is_inside_tree():
-		return Vector3.INF
-	var space := lumi.get_world_3d().direct_space_state
-	var b: Basis = lumi.global_basis
-	var u: Vector3 = lumi.up()
-	var foot: Vector3 = lumi.global_position - u * lumi.sphere_motor.ride_height
-	for o: Vector2 in STEP_OFFSETS:
-		var d: Vector3 = (b.x * o.x + b.z * o.y) * r
-		if not _step_fits(space, u, foot, d, false):
-			continue
-		var at: Vector3 = _step_ground(space, u, foot + d)
-		if (at - foot).dot(u) <= STEP_DROP and reach.why_ground(at) == "" and _has_room(Transform3D(b, at)):
-			return at
-	return Vector3.INF
 
 
 # --- Model ------------------------------------------------------------------------------------
