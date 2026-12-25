@@ -25,7 +25,7 @@ func stand() -> void:
 
 func _parts(b: KitMesh.Builder) -> void:
 	Boots.post(b, Vector3(0, -0.3, 0), HIGH + 0.28, 0.06)
-	for i: int in 4:  # the four winds; north is the red one
+	for i: int in 4:  # a cross of arms, one of them red
 		var d := Vector3(0, 0, -1).rotated(Vector3.UP, i * PI * 0.5)
 		b.rod("dark_steel", Vector3(0, HIGH - 0.35, 0), Vector3(0, HIGH - 0.35, 0) + d * 0.5, 0.018)
 		b.cyl("paint:" + (Boots.RED if i == 0 else Boots.CREAM), 0.055, 0.09, KitMesh.xf(Vector3(0, HIGH - 0.395, 0) + d * 0.52), 0.02, 8)

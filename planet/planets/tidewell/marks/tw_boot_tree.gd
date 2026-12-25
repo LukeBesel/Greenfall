@@ -2,6 +2,7 @@ extends "res://planet/planets/tidewell/marks/boot_mark.gd"
 ## 40%, Kelp Shallows: the striped boots that went down the slide at Coral Reach (tw_boot_slide) have all come
 ## ashore here. They dry on a post with arms: three at least, more when the player sent more, six at most.
 
+const Slide := preload("res://planet/planets/tidewell/marks/tw_boot_slide.gd")
 const ARMS: int = 6
 
 var _boots: Array[Node3D] = []
@@ -15,8 +16,7 @@ func plan() -> void:
 func stand() -> void:
 	build(_parts)
 	solid(place, Vector3(0.4, 2.0, 0.4))
-	var slide := load("res://planet/planets/tidewell/marks/tw_boot_slide.gd") as GDScript
-	for i: int in mini(ARMS, int(slide.call("sent"))):
+	for i: int in mini(ARMS, Slide.sent()):
 		var n: Node3D = pivot(_tip(i), _turn(i))
 		hang(Boots.node(true, Boots.RED, Boots.SIZE, true), n, Boots.over_peg())
 		_boots.append(n)
