@@ -83,3 +83,45 @@ func test_an_animal_in_front_of_the_camera_is_seen_and_photographed_at_a_base() 
 	assert_true("fox" in fa.seen_list())
 	assert_eq(fa.photo_subjects(cam), ["fox"] as Array[String], "and only the fox is in the photo")
 	GameState.flags = had
+
+
+## One frame of the whole Fauna after another, as in play (Lumi 20 m off).
+func _frames(fa: Fauna, seconds: float) -> void:
+	(fa.world as FakeWorld).patch.position = Vector3(20, 0, 0)
+	for i: int in int(seconds / 0.05):
+		fa._process(0.05)
+
+
+## The clock of a circling bird was turned back as much as it was put on: the cranes hung in the air.
+func test_a_circling_bird_circles() -> void:
+	var fa := _fauna()
+	var a := _animal(fa, "crane", Vector3(20, 20, 0))
+	a.state = Fauna.St.SOAR
+	a.home = Vector3.ZERO
+	a.hex = -1
+	a.alt = 20.0
+	a.t = 0.0
+	a.target = Vector3(20.0, 0.0, 0.1)
+	_frames(fa, 0.1)
+	var from: Vector3 = a.pos
+	_frames(fa, 10.0)
+	assert_gt(Vector2(a.pos.x - from.x, a.pos.z - from.z).length(), 10.0, "a good way round after ten seconds")
+
+
+## The same clock and a fade that filled up again as fast as it ran out: a duck or a school of fish
+## whose time was over stayed where it was, stiff, and birds climbed on for ever. Their places stayed
+## taken, so none of them came back the next day either.
+func test_animals_that_leave_are_gone_after_a_while() -> void:
+	for seen: bool in [false, true]:
+		for sp: String in ["duck", "fish", "firefly", "pigeon", "crane", "fox"]:
+			var fa := _fauna()
+			if seen:
+				var cam := Camera3D.new()
+				fa.add_child(cam)
+				cam.position = Vector3(3, 1.5, 9)
+				cam.make_current()
+			var a := _animal(fa, sp, Vector3(3, 0, 0))
+			a.t = 0.0
+			fa._leave(a)
+			_frames(fa, 14.0)
+			assert_eq(fa.animals.size(), 0, "%s, %s" % [sp, "in front of the camera" if seen else "out of sight"])

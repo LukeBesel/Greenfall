@@ -1490,7 +1490,8 @@ func _process(delta: float) -> void:
 				continue
 		var dt: float = minf(a.acc, 0.25)
 		a.acc = 0.0
-		a.fade = minf(a.fade + dt * 1.6, 1.0)
+		if a.state != St.LEAVE:  # (one that leaves fades out in _update_leave)
+			a.fade = minf(a.fade + dt * 1.6, 1.0)
 		a.fresh = true
 		a.rig_dt += dt
 		_update(a, dt)
@@ -1645,8 +1646,13 @@ func _way_out(a: Animal) -> Vector3:
 	return a.pos
 
 
+## Their a.t is the time since they began (added up in _update_soar and _update_leave), not a countdown.
+const COUNTS_UP: Array[int] = [St.SOAR, St.LEAVE]
+
+
 func _update(a: Animal, dt: float) -> void:
-	a.t -= dt
+	if a.hold or not (a.state in COUNTS_UP):
+		a.t -= dt
 	a.fed_t = maxf(0.0, a.fed_t - dt)
 	a.sound_t -= dt
 	# Dev: hold a posed animal still for screenshots.
@@ -1726,7 +1732,9 @@ func _update_leave(a: Animal, dt: float) -> void:
 			a.gait = 0.6
 			if arrived:
 				a.fade -= dt * 2.0
-	if a.t > 9.0 or a.fade <= 0.0 or (a.t > 1.5 and not _in_view(a.pos)):
+	if a.t > 9.0:  # still in sight: it does not go out like a lamp
+		a.fade -= dt * 1.5
+	if a.fade <= 0.0 or (a.t > 1.5 and not _in_view(a.pos)):
 		_remove(a)
 
 
