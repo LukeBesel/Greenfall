@@ -82,6 +82,11 @@ var _prop_clear_t: float = 0.0
 var _placed_at: Vector3 = Vector3.INF
 var _placed_look: Vector3 = Vector3.ZERO
 var _placed_pitch: float = 0.0
+## A saved game is being opened: where only a view from overhead would have room behind him (the rocket at
+## his back), the view turns to the nearest side with a level one instead. Off again once he moves.
+var turn_to_room: bool = false
+const ROOM_TURNS: Array[float] = [0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.1, -2.1, 2.6, -2.6, PI]
+const STEEP_CLIMB: float = 0.7  # radians: a climb of more than this is a view from overhead
 var _shelter_reach := INF
 ## Auto swing-behind (rad/s at full boost); manual look suspends it for `manual_hold` seconds.
 var follow_rate: float = 1.6
@@ -697,6 +702,7 @@ func _update_camera(delta: float) -> void:
 		_placed_pitch = pitch
 	elif _placed_at.is_finite() and (tp.distance_squared_to(_placed_at) > 0.09 or vf.z.dot(_placed_look) < 0.9999 or pitch != _placed_pitch):
 		_placed_at = Vector3.INF
+		turn_to_room = false
 	var placed := _placed_at.is_finite() and not chasing
 	if (delta > 0.0 or placed) and view == "follow" and not lens_view:
 		# [v6feel] How much steeper the view must be for a usable arm (0 when the plain one is fine).
@@ -720,6 +726,16 @@ func _update_camera(delta: float) -> void:
 					best_d = dt_
 					tilt_to = pitch - pt
 				if dt_ >= minf(want_d, OVER_MACHINE_NEAR if at_machine else TILT_BELOW_M + 0.6):
+					break
+		if placed and turn_to_room and tilt_to > STEEP_CLIMB:
+			for turn: float in ROOM_TURNS:
+				if _collide(_focus, Basis(vf.y, turn) * flat_dir, want_d, true) >= minf(want_d, TILT_BELOW_M + 0.6):
+					frame = (Basis(frame.y, turn) * frame).orthonormalized()
+					vf = view_frame()
+					_placed_look = vf.z
+					tilt_to = 0.0
+					_tilt = 0.0
+					_over_machine = 0.0
 					break
 		var at_once := placed and (delta <= 0.0 or tilt_to > _tilt)  # over a wall; a shelf hides nobody, so it eases
 		var in_rate := TILT_IN_RATE if tilt_to > 0.0 else BENCH_IN_RATE

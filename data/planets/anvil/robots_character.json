@@ -1,0 +1,10 @@
+{
+	"_doc": "Anvil's own robot characters, laid over data/robot_character.json (docs/ROBOT_CHARACTER.md).",
+	"traits": {
+		"hammers": {
+			"weight": 3,
+			"text": "Still listens for the shift bell.",
+			"habits": [{"act": "listen", "when": "idle", "every": [18, 40]}, {"act": "listen", "when": "work", "every": [35, 75]}]
+		}
+	}
+}
