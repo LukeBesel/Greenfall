@@ -51,6 +51,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.flags.erase("rime_fun_ice_blocks")
 	GameState.flags.erase("rime_hall")
+	GameState.flags.erase("rime_tracks")
 	_world.free()
 	_world = null
 
@@ -333,6 +334,22 @@ func test_it_makes_way_for_a_story_chapters_ice() -> void:
 		_piece.call("_tend")
 	var after: Transform3D = _piece.get("_spots")["breakfast"]
 	assert_gt(after.origin.distance_to(before.origin), 20.0, "it stands somewhere else")
+
+
+## The last tracks lays seven fields round base 3, up to 22 m wide from their middle, beside the same trail.
+func test_a_standing_one_makes_way_for_a_field_of_the_last_tracks() -> void:
+	_open()
+	var before: Vector3 = _go_to("letterbox").global_position
+	var d: Vector3 = before.normalized()
+	GameState.flags["rime_tracks"] = {"ice": {"f2": [d.x, d.y, d.z, 21.0]}}
+	for k: int in 8:
+		_piece.call("_tend")
+	for b: Node3D in (_piece.get("_blocks") as Dictionary).values():
+		assert_gt(b.global_position.distance_to(before), 21.0, "no block of ice stands in the field")
+	var after: Variant = (_piece.get("_spots") as Dictionary).get("letterbox")
+	assert_true(after is Transform3D, "it has another place")
+	if after is Transform3D:
+		assert_gt((after as Transform3D).origin.distance_to(before), 21.0)
 
 
 func test_nothing_is_left_behind() -> void:
