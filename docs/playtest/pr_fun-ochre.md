@@ -1,6 +1,6 @@
 Requested by Lucas.
 
-Not ready yet: the tests passed, but two small speed-ups came after them and wait for their own run.
+Not ready yet, one thing is missing: the tests passed, but the review made two small speed-ups after them, and the tests of that state are asked for with no result yet.
 
 ## New on Ochre: the miners' long joke
 
@@ -46,6 +46,21 @@ Since then, from the review: the ground under the grass and the plants is worked
 
 To look at it: `--ochre-signs=N` puts Lumi before them with N signs standing (6: the tap runs too).
 
-The review was cut off and needs to be finished.
+## Review
+
+Reviewed by a second helper, by reading every line and the code it calls. Nothing was found that crashes, pays twice, or hurts an older save. The branch merges with `b54dbc967`, whose changes on Ochre do not touch the signs.
+
+Changed by the review:
+
+- `ochre_signs_props.gd`, `grass()`: the ground is asked once for each spot, not once for every corner of every triangle
+- `ochre_signs.gd`, `_wet()` and `_grow()`: each plant's foot is worked out once, not in every frame for six seconds
+- a wrong hex size in a comment of the test
+
+Seen and left as it is:
+
+- Draw calls, counted from the code and not measured: perhaps 40 to 50 when all is done and in view, more with shadows. The boards and the tap have no viewing distance of their own; they go when Lumi is 260 m away. Worth a look on Low.
+- A fallen board leans out of its upright collision box, so Lumi can walk through the leaning part.
+- If the game is closed in the two seconds between opening the tap and the water, WREN's last line never comes. The glass is paid.
+- No test puts the row beside a ruined outpost. From the code, those stand nearer to the pad.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
