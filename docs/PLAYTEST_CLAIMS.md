@@ -55,6 +55,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | running |
 | D6 | bugs-anvil | Anvil's chapters and machines, read | running |
 | D7 | bugs-late | The big late works on planets 2 to 5, read | running |
+| D13, D16 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7` and are untested by hand and in an exported game.
-Next: A2, A3 and B1 to B3 (after A1), A6 to A9 (after A5), A12, A13 (after A10), A15, A17, A22, B11 to B13 (after B10), D13, D16, F4, F5, G6 to G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
+Next: A2, A3 and B1 to B3 (after A1), A6 to A9 (after A5), A12, A13 (after A10), A15, A17, A22, B11 to B13 (after B10), F4, F5, G6 to G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.

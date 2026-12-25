@@ -24,6 +24,7 @@ Seen while playing, for you to decide:
 - **The speed test says "F9 or Esc closes this", but Esc opens the pause menu underneath it** and closes it again; the result stays on top. Only F9 closes it.
 - The chest can show more than it holds ("18 / 17").
 - The signal tower's text said "makes her clearer". `406a3e753` no longer has it.
+
 **What was found with `f7eff10b7`, the version before it (stopped for `b1e8dd474`).** By script, exported build, Low, charger in:
 
 | What | Result |
@@ -37,15 +38,30 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team (Lucas's order, since 17:07):** 47 helpers and 7 reviewers, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). This laptop has no GitHub sign-in for opening pull requests, so their texts are in `docs/playtest/pr_<name>.md` on each branch. **Only take what says READY there; nothing does yet.** Most are written and pushed and wait for their tests: one run after the other was far too slow for 62 waiting requests. Since 20:36 up to 12 branches are merged and tested in one run. The first twelve merge with each other and with `b1e8dd474` without a conflict, and Godot imports them together without a script error: look-ochre, wip-rest, words-ja-zh, look-anvil, look-verdance, bugs-travel, tests-gaps, fun-ochre, fun-rime, sled-again, look-rime, tale-rime. Their tests are running: Ochre's richer looks came first, 68 of 69 pass, the last one is a rounding error of 0.000003 in a clock and goes back to its helper.
+**The big team, 25 December 02:15: 37 helpers at work, 21 of them on new jobs since 02:00.** Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md); each pull request's text is `docs/playtest/pr_<name>.md` on its branch, because this laptop has no GitHub sign-in. **Only take what says READY there; nothing does yet.** Builds and test runs stand still at the moment: the battery is at 6 % and the plug does not charge it. They start by themselves at 15 %, the build of `406a3e753` first.
+
+Results of the night's test runs. Each branch's own tests, on Windows, headless, up to 12 branches merged into one run:
+
+| Result | Branches |
+|---|---|
+| All pass | look-anvil 129, clean-marks 129, bugs-fauna 119, tale-rime 297, look-rime 70, wip-rest 50, fun-anvil 40, bugs-travel's bales 57 (small repairs came after some of these runs; those run again) |
+| All pass but one or a few, repaired since, second run still to come | look-ochre 68 of 69, fun-ochre 41 of 42, tale-anvil 154 of 155, tale-tidewell 103 of 104, robot-character 125 of 126 (a time limit), tests-gaps, sled-again, bugs-travel, look-verdance, tale-ochre |
+| Did not load | fun-rime, repaired, runs again |
+| One failure that is not its own | sled-post-again 242 of 243: the German "Außenposten reparieren" (`locale/de.po:6270`) is too wide for the goal card |
+
+**Six more repairs from this laptop's other session**, each with a test that fails before and passes after, not yet tried by hand or in an exported game: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`.
 
 **Seen by the helpers outside their own files, for you (by reading, not tried in the game):**
 
+- `planet/sites/orbit_sites.gd:616`: when the rocket turns solid round Lumi (just built, or an old save), Lumi is put beside it without looking, even into a statue. The same fault after a flight is repaired in bugs-travel; this one is being added there.
+- `robots/kinds/keeper_post.gd:17` is never called: players never see the Keeper.
+- `planet/sites/hub_hop.gd:647`: the rocket's collision shape is built within one picture.
+- `story/objectives.gd:3669`: the route lines of Rime and most of Tidewell's stay silent, they lack `"radio": true`.
 - `planet/sites/site_manager.gd:166`: bases that already stand never hear that the land around them got cleaner.
-- `story/objectives.gd:3669`: the route lines of Rime and most of Tidewell's look as if nobody ever hears them.
 - `data/planets/ochre/route.json:63`: "Keep the hexes round it clean" is misleading.
-- `data/planets/rime/visions.json:10` gives away the ending at the lake; `planet.json:241` says year 17, other lines say after year 30.
+- `data/planets/rime/visions.json:10` gives away the ending at the lake; `planet.json:241` says year 17, other lines say after year 30; `planet.json:235` still says the mine sent the memos.
 - `art/kit/kit_surface.gdshader:188`: the dust is brown on Rime too.
+- Lumi wading in walled-in water is never rescued (`player/patch.gd`, `can_hop`).
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. A fifth at 15:49: `team/playtest-first-cut` (a new game whose very first save was cut off starts again with CONTINUE; 4 of its 6 tests fail without it. One still fails on this laptop only because of the texture warnings it always shows here: please run it once on your computer). It merges with `5729f44c0` without a conflict. The first four start at f71a4071d. **Leave `two-hints` out:** `5729f44c0` repairs the same fault in a better way (PR 396). The other twelve pushed repairs merge with `5729f44c0` without a conflict (checked on 24 December, 15:51). Only if you want `two-hints` anyway: it and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
 ## For the next test on this laptop (lead, 22 December 2026)
