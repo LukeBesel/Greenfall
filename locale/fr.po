@@ -1595,9 +1595,9 @@ msgstr ""
 "\n"
 "Nuit 900. On m'a demandé le nombre de jardins. J'ai dit que je comptais encore. C'est vrai.\n"
 "\n"
-"Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
+"Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
 "\n"
-"Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Si quelqu'un trouve ceci : terre, eau, jeunes arbres, verre. Ils savent quoi en faire."
+"Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Si quelqu'un trouve ceci : terre, eau, jeunes arbres, verre. Ils savent quoi en faire."
 
 #: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -13279,7 +13279,7 @@ msgid ""
 "Last visit %s"
 msgstr ""
 "%s\n"
-"Planète propre à %d%% · %d robots\n"
+"Planète propre à %d %% · %d robots\n"
 "Dernière visite %s"
 
 #: ui/telescope_view.gd:716
@@ -13289,7 +13289,7 @@ msgid ""
 "Last visit %s"
 msgstr ""
 "%s\n"
-"Quartier propre à %d%% · %d robots\n"
+"Quartier propre à %d %% · %d robots\n"
 "Dernière visite %s"
 
 #: ui/telescope_view.gd:734
@@ -36365,7 +36365,7 @@ msgstr "Nettoie 25 % de Tidewell"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].short
 msgid "Tidewell to 25%"
-msgstr "Tidewell à 25%"
+msgstr "Tidewell à 25 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct25].desc
 msgid "Clear the marked hexes. The harbour is answered, so then we can fly to Rime."

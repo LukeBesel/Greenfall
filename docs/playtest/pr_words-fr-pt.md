@@ -8,11 +8,11 @@ Only `locale/fr.po` changes, and in it only translated lines. Their order, the E
 
 ## What was wrong
 
-All 8,916 French texts were read once beside the English. More than half were read a second time in French only, and that second look found very little.
+All 8,916 French texts were read once beside the English, and then a second time in French only. The second look found five more small repairs.
 
-The file was good for the most part. 303 entries changed:
+The file was good for the most part. 306 entries changed:
 
-- 120 by hand: wrong meaning, one thing with two names, word-for-word sentences, and a few lines where part of the English was missing.
+- 124 by hand: wrong meaning, one thing with two names, word-for-word sentences, and a few lines where part of the English was missing.
 - 190 for the French space before `; : ? ! %` and inside `« »`. A normal space there lets a line break put the `?` alone on the next line. Some entries are in both groups.
 
 ## The 20 worst lines
@@ -62,7 +62,7 @@ The game says "tu" to the player. "Vous" stays only in letters, signs and memos 
 
 Not run yet, waiting in the queue: `test_l10n`, `test_l10n_fmt`, `test_language_change`, `test_bughunt_language_switch`, `test_planet1_words`, `test_planet_words`, `test_bughunt_codex_text`, `test_keys_in_text`, `test_bughunt_ending_fit`, `test_sale_feedback`, `test_hud`, `test_glim`, `test_command_survey`, `test_fun_street`.
 
-A small script compared the old and the new file: same entries in the same order, same placeholders, tags, line breaks and plurals, old `#~` entries unchanged. It found no problem in the 303 changed entries.
+A small script compared the old and the new file: same entries in the same order, same placeholders, tags, line breaks and plurals, old `#~` entries unchanged. It found no problem in the 306 changed entries.
 
 ## UNTESTED
 
