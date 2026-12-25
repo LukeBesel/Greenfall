@@ -4242,7 +4242,7 @@ msgstr "PRÓXIMA PARADA"
 msgid "Upgrade the rocket first"
 msgstr "Primero mejora el cohete"
 
-#: planet/sites/orbit_sites.gd:507 ui/globe_view.gd:613 ui/rockets_panel.gd:116
+#: planet/sites/orbit_sites.gd:507 ui/globe_view.gd:613 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "Lugar: %s"
 
@@ -4825,7 +4825,7 @@ msgstr "AHORRO"
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
 #: ui/bench_lists.gd:244 ui/garden_placer.gd:152 ui/holo_frame.gd:299
-#: ui/list_detail.gd:1107 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
+#: ui/list_detail.gd:1109 ui/rockets_panel.gd:177 ui/stations_panel.gd:139
 #: ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "Siguiente"
@@ -5330,7 +5330,7 @@ msgstr "%s %s está listo y empieza a limpiar."
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "Camina hasta el cohete en la plataforma de lanzamiento y pulsa [%s] para elegir adónde volar."
 
-#: scenes/slice.gd:148 ui/rockets_panel.gd:87
+#: scenes/slice.gd:148 ui/rockets_panel.gd:107
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Celdas de energía recargando: %s. Las mejoras del cohete las recargan más rápido."
 
@@ -6370,7 +6370,7 @@ msgstr "Cofre lleno. Sigue el marcador ámbar hasta el contenedor de esta base."
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "Tu cofre está lleno. Vuelve a casa: el contenedor está bajo la columna de humo."
 
-#: story/objectives.gd:4542 ui/list_detail.gd:1188 ui/objective_card.gd:563
+#: story/objectives.gd:4542 ui/list_detail.gd:1190 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "Recoge aparatos electrónicos y metal para encontrar piezas."
@@ -6969,7 +6969,7 @@ msgid "Unlocks after %d requests"
 msgstr "Se desbloquea tras %d encargos"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
-#: ui/holo_frame.gd:145 ui/list_detail.gd:981 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:983 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "Bloqueado"
@@ -8453,7 +8453,7 @@ msgstr "%s, por aquí. Mantén [%s] para acelerar."
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "Más ciudades necesitan suministros. Mejoremos el cohete en el banco de trabajo."
 
-#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1030
+#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1032
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Con Tamaño de pala II recoges hasta tres objetos a la vez."
 
@@ -8645,7 +8645,7 @@ msgstr "Etapa"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1108 ui/objective_card.gd:573
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1110 ui/objective_card.gd:573
 #: ui/objective_card.gd:603 ui/objective_card.gd:609
 msgid "Cost"
 msgstr "Coste"
@@ -9151,7 +9151,7 @@ msgid "The Cradle has to come home first."
 msgstr "Primero tiene que volver el Cradle."
 
 #: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:626
-#: ui/rockets_panel.gd:132 ui/system_map.gd:880
+#: ui/rockets_panel.gd:152 ui/system_map.gd:880
 msgid "Launch"
 msgstr "Despegar"
 
@@ -9180,7 +9180,7 @@ msgid "Take  (%d picks)"
 msgstr "Elegir  (quedan %d)"
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:472
-#: ui/list_detail.gd:1095 ui/upgrade_card.gd:83
+#: ui/list_detail.gd:1097 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "Comprar"
 
@@ -9297,7 +9297,7 @@ msgstr[0] "Mejora %d robot en este planeta"
 msgstr[1] "Mejora %d robots en este planeta"
 
 #: ui/bench_bots.gd:460 ui/bench_bots.gd:759 ui/robot_card.gd:267
-#: ui/rockets_panel.gd:164 ui/yard_builds_panel.gd:126
+#: ui/rockets_panel.gd:184 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "Mejorar a %s"
 
@@ -9311,8 +9311,8 @@ msgstr "Niveles heredados"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:974
-#: ui/list_detail.gd:1105
+#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:976
+#: ui/list_detail.gd:1107
 msgid "Level"
 msgstr "Nivel"
 
@@ -9336,7 +9336,7 @@ msgid "On"
 msgstr "Sí"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1106 ui/list_detail.gd:1131
+#: ui/crew_board.gd:63 ui/list_detail.gd:1108 ui/list_detail.gd:1133
 msgid "Now"
 msgstr "Ahora"
 
@@ -11368,31 +11368,31 @@ msgstr "Aquí aún no hay nada. Sigue jugando."
 msgid "FREE"
 msgstr "GRATIS"
 
-#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
+#: ui/list_detail.gd:1027 ui/list_detail.gd:1074
 msgid "To unlock: %s"
 msgstr "Para desbloquear: %s"
 
-#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
+#: ui/list_detail.gd:1027 ui/list_detail.gd:1074
 msgid "Locked. Keep playing to unlock it."
 msgstr "Bloqueado. Sigue jugando para desbloquearlo."
 
-#: ui/list_detail.gd:1033
+#: ui/list_detail.gd:1035
 msgid "REQUIRES   %s"
 msgstr "REQUIERE   %s"
 
-#: ui/list_detail.gd:1044 ui/list_detail.gd:1047
+#: ui/list_detail.gd:1046 ui/list_detail.gd:1049
 msgid "You can buy this now."
 msgstr "Ya puedes comprarlo."
 
-#: ui/list_detail.gd:1147
+#: ui/list_detail.gd:1149
 msgid "After buying"
 msgstr "Tras la compra"
 
-#: ui/list_detail.gd:1188
+#: ui/list_detail.gd:1190
 msgid "Pick up trash to earn more."
 msgstr "Recoge basura para ganar más."
 
-#: ui/list_detail.gd:1191
+#: ui/list_detail.gd:1193
 msgid "You still need %s. %s"
 msgstr "Aún necesitas %s. %s"
 
@@ -12251,7 +12251,7 @@ msgstr "Cada robot de este tipo trabaja más rápido."
 msgid "Build one first."
 msgstr "Primero construye uno."
 
-#: ui/rocket_picker.gd:76 ui/rockets_panel.gd:146
+#: ui/rocket_picker.gd:76 ui/rockets_panel.gd:166
 msgid "ROCKET"
 msgstr "COHETE"
 
@@ -12271,39 +12271,39 @@ msgstr "Si llevas un robot inactivo, trabajará en la nueva base."
 msgid "Fly with %s"
 msgstr "Volar con %s"
 
-#: ui/rockets_panel.gd:73
+#: ui/rockets_panel.gd:93
 msgid "LAUNCH PAD"
 msgstr "PLATAFORMA DE LANZAMIENTO"
 
-#: ui/rockets_panel.gd:80
+#: ui/rockets_panel.gd:100
 msgid "A flight costs %s."
 msgstr "Un vuelo cuesta %s."
 
-#: ui/rockets_panel.gd:85
+#: ui/rockets_panel.gd:105
 msgid "At the rocket: choose where to fly."
 msgstr "En el cohete: elige adónde volar."
 
-#: ui/rockets_panel.gd:93
+#: ui/rockets_panel.gd:113
 msgid "Not built yet"
 msgstr "Aún no construido"
 
-#: ui/rockets_panel.gd:96
+#: ui/rockets_panel.gd:116
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
 msgstr "Los cohetes al resto de Verdance están en el juego completo. La demo se queda en el primer distrito."
 
-#: ui/rockets_panel.gd:108
+#: ui/rockets_panel.gd:128
 msgid "NEARBY BASES"
 msgstr "BASES CERCANAS"
 
-#: ui/rockets_panel.gd:130
+#: ui/rockets_panel.gd:150
 msgid "%d sectors away  ·  %s"
 msgstr "a %d sectores  ·  %s"
 
-#: ui/rockets_panel.gd:149
+#: ui/rockets_panel.gd:169
 msgid "Supplies every base on this planet"
 msgstr "Abastece todas las bases de este planeta"
 
-#: ui/rockets_panel.gd:149
+#: ui/rockets_panel.gd:169
 msgid "Supplies up to %d bases"
 msgstr "Abastece hasta %d bases"
 

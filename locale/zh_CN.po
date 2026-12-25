@@ -4240,7 +4240,7 @@ msgstr "下一站"
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:507 ui/globe_view.gd:613 ui/rockets_panel.gd:116
+#: planet/sites/orbit_sites.gd:507 ui/globe_view.gd:613 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "%s地点"
 
@@ -4822,7 +4822,7 @@ msgstr "储备中"
 #: robots/fabricator/bot_fabricator.gd:1130 tools/audit_fabricator.gd:349 ui/bench_bots.gd:506
 #: ui/bench_bots.gd:694 ui/bench_bots.gd:735 ui/bench_lists.gd:78
 #: ui/bench_lists.gd:244 ui/garden_placer.gd:152 ui/holo_frame.gd:299
-#: ui/list_detail.gd:1107 ui/rockets_panel.gd:157 ui/stations_panel.gd:139
+#: ui/list_detail.gd:1109 ui/rockets_panel.gd:177 ui/stations_panel.gd:139
 #: ui/tunes_picker.gd:219
 msgid "Next"
 msgstr "下一个"
@@ -5321,7 +5321,7 @@ msgstr "%s %s 造好了，开始清理了。"
 msgid "Walk to the rocket on the launch pad and press [%s] to choose where to fly."
 msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 
-#: scenes/slice.gd:148 ui/rockets_panel.gd:87
+#: scenes/slice.gd:148 ui/rockets_panel.gd:107
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
@@ -6361,7 +6361,7 @@ msgstr "胸舱已满。跟着琥珀色标记去这座基地的垃圾桶。"
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr "你的胸舱满了。回家吧：垃圾桶就在高高的烟柱下面。"
 
-#: story/objectives.gd:4542 ui/list_detail.gd:1188 ui/objective_card.gd:563
+#: story/objectives.gd:4542 ui/list_detail.gd:1190 ui/objective_card.gd:563
 #: ui/objective_card.gd:967
 msgid "Scoop electronics and metal to find Parts."
 msgstr "捡电子设备和金属，从里面找零件。"
@@ -6960,7 +6960,7 @@ msgid "Unlocks after %d requests"
 msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
-#: ui/holo_frame.gd:145 ui/list_detail.gd:981 ui/locker_tab.gd:17
+#: ui/holo_frame.gd:145 ui/list_detail.gd:983 ui/locker_tab.gd:17
 #: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
 msgid "Locked"
 msgstr "未解锁"
@@ -8427,7 +8427,7 @@ msgstr "去%s走这边。按住 [%s] 就能加速。"
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "还有城镇需要补给。去工作台升级火箭吧。"
 
-#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1030
+#: systems/glim/glim_guide.gd:566 ui/list_detail.gd:1032
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "铲斗容量升到 II 级，一次最多能捡三件。"
 
@@ -8619,7 +8619,7 @@ msgstr "阶段"
 #: systems/late/late_works.gd:321 ui/bench_bots.gd:411 ui/bench_bots.gd:456
 #: ui/bench_lists.gd:78 ui/bench_lists.gd:255 ui/bench_lists.gd:283
 #: ui/bench_lists.gd:304 ui/bench_lists.gd:322 ui/bench_lists.gd:396
-#: ui/bench_lists.gd:470 ui/list_detail.gd:1108 ui/objective_card.gd:573
+#: ui/bench_lists.gd:470 ui/list_detail.gd:1110 ui/objective_card.gd:573
 #: ui/objective_card.gd:603 ui/objective_card.gd:609
 msgid "Cost"
 msgstr "费用"
@@ -9125,7 +9125,7 @@ msgid "The Cradle has to come home first."
 msgstr "Cradle号得先回家。"
 
 #: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:626
-#: ui/rockets_panel.gd:132 ui/system_map.gd:880
+#: ui/rockets_panel.gd:152 ui/system_map.gd:880
 msgid "Launch"
 msgstr "发射"
 
@@ -9154,7 +9154,7 @@ msgid "Take  (%d picks)"
 msgstr "领取（可选 %d 次）"
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:96 ui/list_detail.gd:472
-#: ui/list_detail.gd:1095 ui/upgrade_card.gd:83
+#: ui/list_detail.gd:1097 ui/upgrade_card.gd:83
 msgid "Buy"
 msgstr "购买"
 
@@ -9270,7 +9270,7 @@ msgid_plural "Upgrades %d robots on this planet"
 msgstr[0] "升级本星球上的 %d 台机器人"
 
 #: ui/bench_bots.gd:460 ui/bench_bots.gd:759 ui/robot_card.gd:267
-#: ui/rockets_panel.gd:164 ui/yard_builds_panel.gd:126
+#: ui/rockets_panel.gd:184 ui/yard_builds_panel.gd:126
 msgid "Upgrade to %s"
 msgstr "升级到 %s"
 
@@ -9284,8 +9284,8 @@ msgstr "继承等级"
 
 #: ui/bench_bots.gd:509 ui/bench_lists.gd:77 ui/bench_lists.gd:242
 #: ui/bench_lists.gd:283 ui/bench_lists.gd:304 ui/bench_lists.gd:322
-#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:974
-#: ui/list_detail.gd:1105
+#: ui/bench_lists.gd:398 ui/hotbar.gd:419 ui/list_detail.gd:976
+#: ui/list_detail.gd:1107
 msgid "Level"
 msgstr "等级"
 
@@ -9309,7 +9309,7 @@ msgid "On"
 msgstr "开"
 
 #: ui/bench_bots.gd:724 ui/bench_lists.gd:77 ui/bench_lists.gd:243
-#: ui/crew_board.gd:63 ui/list_detail.gd:1106 ui/list_detail.gd:1131
+#: ui/crew_board.gd:63 ui/list_detail.gd:1108 ui/list_detail.gd:1133
 msgid "Now"
 msgstr "当前"
 
@@ -11335,31 +11335,31 @@ msgstr "这里还什么都没有。继续游戏吧。"
 msgid "FREE"
 msgstr "免费"
 
-#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
+#: ui/list_detail.gd:1027 ui/list_detail.gd:1074
 msgid "To unlock: %s"
 msgstr "解锁方法：%s"
 
-#: ui/list_detail.gd:1025 ui/list_detail.gd:1072
+#: ui/list_detail.gd:1027 ui/list_detail.gd:1074
 msgid "Locked. Keep playing to unlock it."
 msgstr "未解锁。继续玩就能解锁。"
 
-#: ui/list_detail.gd:1033
+#: ui/list_detail.gd:1035
 msgid "REQUIRES   %s"
 msgstr "需要   %s"
 
-#: ui/list_detail.gd:1044 ui/list_detail.gd:1047
+#: ui/list_detail.gd:1046 ui/list_detail.gd:1049
 msgid "You can buy this now."
 msgstr "现在可以买了。"
 
-#: ui/list_detail.gd:1147
+#: ui/list_detail.gd:1149
 msgid "After buying"
 msgstr "购买后"
 
-#: ui/list_detail.gd:1188
+#: ui/list_detail.gd:1190
 msgid "Pick up trash to earn more."
 msgstr "捡垃圾就能赚到更多。"
 
-#: ui/list_detail.gd:1191
+#: ui/list_detail.gd:1193
 msgid "You still need %s. %s"
 msgstr "还需要 %s。%s"
 
@@ -12217,7 +12217,7 @@ msgstr "每台这种机器人都会干得更快。"
 msgid "Build one first."
 msgstr "先造一台。"
 
-#: ui/rocket_picker.gd:76 ui/rockets_panel.gd:146
+#: ui/rocket_picker.gd:76 ui/rockets_panel.gd:166
 msgid "ROCKET"
 msgstr "火箭"
 
@@ -12237,39 +12237,39 @@ msgstr "带上空闲的机器人，它会在新基地工作。"
 msgid "Fly with %s"
 msgstr "带上 %s 起飞"
 
-#: ui/rockets_panel.gd:73
+#: ui/rockets_panel.gd:93
 msgid "LAUNCH PAD"
 msgstr "发射台"
 
-#: ui/rockets_panel.gd:80
+#: ui/rockets_panel.gd:100
 msgid "A flight costs %s."
 msgstr "飞行一次花费 %s。"
 
-#: ui/rockets_panel.gd:85
+#: ui/rockets_panel.gd:105
 msgid "At the rocket: choose where to fly."
 msgstr "在火箭旁：选择飞往哪里。"
 
-#: ui/rockets_panel.gd:93
+#: ui/rockets_panel.gd:113
 msgid "Not built yet"
 msgstr "尚未建造"
 
-#: ui/rockets_panel.gd:96
+#: ui/rockets_panel.gd:116
 msgid "Rockets to the rest of Verdance are in the full game. The demo stays in the first district."
 msgstr "飞往 Verdance 其他地方的火箭在完整版中。试玩版只在第一个区域。"
 
-#: ui/rockets_panel.gd:108
+#: ui/rockets_panel.gd:128
 msgid "NEARBY BASES"
 msgstr "附近的基地"
 
-#: ui/rockets_panel.gd:130
+#: ui/rockets_panel.gd:150
 msgid "%d sectors away  ·  %s"
 msgstr "相隔 %d 个扇区  ·  %s"
 
-#: ui/rockets_panel.gd:149
+#: ui/rockets_panel.gd:169
 msgid "Supplies every base on this planet"
 msgstr "可为本星球的所有基地补给"
 
-#: ui/rockets_panel.gd:149
+#: ui/rockets_panel.gd:169
 msgid "Supplies up to %d bases"
 msgstr "最多可为 %d 座基地补给"
 
