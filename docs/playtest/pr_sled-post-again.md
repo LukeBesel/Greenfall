@@ -2,7 +2,7 @@
 
 Requested by Lucas (job A20: the Sled Posts at the far bases, brought into the update).
 
-**State:** NOT READY. The merge is done, its tests are waiting for their turn and none has run yet. Needs a review.
+**State:** NOT READY. The merge is done and its tests have run once: the only failure comes from another branch, and the run that shows it is still to come. Needs a review.
 
 **Merge order:** after `team/playtest-sled-again` (the hover-sled repairs). That one makes a called sled land on Tidewell's raised decks instead of inside them. The two change no file in common, and git merges them without a conflict. Their tests have not run on both together.
 
@@ -41,7 +41,13 @@ The Sled Post, where a player calls the hover-sled, could be built only at the s
 
 ## How it was tested
 
-On this version: nothing has run yet. Waiting for their turn: `tests/test_far_yard.gd`, `tests/test_bughunt_decor_spots.gd` and 16 more test files of the touched code.
+Godot 4.7.2 on the Windows laptop, headless, on 24 December, on the update at 0fcf2fc52 merged with this branch and with ten other branches (among them `team/playtest-words-de-es`):
+
+- `test_far_yard`: 58 tests, `test_bughunt_decor_spots`: 2 tests, no failure of the game's. One in each ends red on this laptop only because of its known texture warnings.
+- 16 test files of the touched code (builds, decorations, boost, bales on build spots, saves of empty bases, base plans, yard spots and obstacles, the way to every machine, Rime's yard, parties and walks, stations, pace, town lawns, bases): 183 tests, one failure and one more with the texture warnings.
+- The failure is `test_hub_plan`, `test_gantry_quotes_the_outpost_at_a_distance_only_after_the_ground_is_ready`: the German line is too wide for the goal card. It comes from `team/playtest-words-de-es`, where "Posten reparieren" became "Außenposten reparieren". This branch changes no words. That test file has not run again on this branch alone yet.
+
+The new tests have not run on the update without the change.
 
 On an earlier version (d1f9c467 of 23 December, Godot 4.7.2 on the Windows laptop, without a window), before its last four repairs, so these say little about today's code:
 
