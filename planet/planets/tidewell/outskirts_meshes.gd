@@ -112,19 +112,140 @@ static func _bake(b: KitMesh.Builder, restored: bool) -> ArrayMesh:
 ## The kit's surface shader works out its light in fragment(), where MODEL_MATRIX leaves out the
 ## turn of a MultiMesh's instance: every piece here was lit as if it stood at the pole, unturned.
 ## The same shader with that turn carried over from vertex(), and a ruin's paint gone in thin
-## streaks and at the edges, not in blots.
+## streaks and at the edges, not in blots. RIDE and WET go in with it, so what floats and what is wet
+## costs no shader and no draw of its own.
 static var _kit_shader: Shader
 static var _turned_mats: Dictionary = {}
+static var _skinned_mats: Dictionary = {}
+
+const RIDE_VARS: String = """varying mat3 to_world;
+varying flat float in_sea;   // 1 stands in the sea, 0.5 floats on it, 0 on land
+varying flat float lap;      // 0..1: how high the water stands at this piece now
+varying flat float splashed; // 1 as a wave has just gone over, 0 dry again
+uniform bool skin_on = false;  // a scanned model: base_alb / base_nrm / base_arm laid on by its own UVs
+"""
+## INSTANCE_CUSTOM (outskirts_field.gd _custom_of; all 0 on a mesh that is no MultiMesh): r how freely the
+## piece rides the waves (0 stands fast), g its own beat, b in_sea, a 1 for a line of floats, each on
+## its own water, with the stakes at its ends fast in the bed.
+const RIDE: String = """
+	float beat = INSTANCE_CUSTOM.g * 6.2831853;
+	in_sea = INSTANCE_CUSTOM.b;
+	lap = 0.5 + 0.3 * sin(TIME * 0.8 + beat) + 0.2 * sin(TIME * 0.47 + beat * 1.7);
+	float since = fract(TIME / 17.0 + INSTANCE_CUSTOM.g);
+	splashed = smoothstep(0.0, 0.02, since) * (1.0 - smoothstep(0.12, 0.85, since));
+	float free = INSTANCE_CUSTOM.r;
+	if (free > 0.0) {
+		if (INSTANCE_CUSTOM.a > 0.5) {
+			VERTEX.y += sin(TIME * 0.9 + VERTEX.z * 0.8 + beat) * 0.05 * free * (1.0 - smoothstep(4.95, 5.3, abs(VERTEX.z)));
+		} else {
+			float roll = 0.045 * free * sin(TIME * 0.67 + beat * 2.3);
+			float pitch = 0.012 * free * sin(TIME * 0.53 + beat * 1.3);
+			mat3 ride = mat3(vec3(cos(roll), sin(roll), 0.0), vec3(-sin(roll), cos(roll), 0.0), vec3(0.0, 0.0, 1.0))
+				* mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, cos(pitch), sin(pitch)), vec3(0.0, -sin(pitch), cos(pitch)));
+			VERTEX = ride * VERTEX;
+			VERTEX.y += (0.6 * sin(TIME * 0.8 + beat) + 0.4 * sin(TIME * 1.13 + beat * 1.7)) * 0.05 * free;
+			NORMAL = ride * NORMAL;
+			to_world = to_world * ride;
+		}
+	}
+}"""
+## What the sea does to timber and steel: weed below the waterline, a dark wet edge that rises and
+## falls, and boards along a pier's sides that a wave has wetted and that dry again.
+const WET: String = """	if (in_sea > 0.0) {
+		float rag = (big - 0.5) * 0.14;
+		float weed = (1.0 - smoothstep(0.0, 0.22, opos.y + rag)) * in_sea;
+		float soaked = 1.0 - smoothstep(0.08 + 0.16 * lap, 0.18 + 0.16 * lap, opos.y + rag);
+		soaked = max(soaked, splashed * step(0.9, in_sea) * (1.0 - smoothstep(0.62, 0.8, opos.y)) * smoothstep(0.5, 1.0, abs(opos.x) + (big - 0.5) * 0.9));
+		alb = max(mix(alb, alb * vec3(0.5, 0.56, 0.42), weed * 0.7) * (1.0 - 0.4 * soaked), vec3(0.03));
+		rough = mix(rough, 0.36, soaked * 0.8);
+	}
+"""
+## A scanned model under the same shader, so that it can ride too: its pictures by its own UVs, the
+## bumps by the turn of the UVs over the surface (the light copy of a model has no tangents).
+const SKIN: String = """	if (skin_on) {
+		vec3 nv = normalize(NORMAL);
+		vec3 px = dFdx(VERTEX);
+		vec3 py = dFdy(VERTEX);
+		vec2 ux = dFdx(vgrain);
+		vec2 uy = dFdy(vgrain);
+		vec3 a1 = cross(py, nv);
+		vec3 a2 = cross(nv, px);
+		float side = sign(dot(px, a1));
+		vec3 tu = (a1 * ux.x + a2 * uy.x) * side;
+		vec3 tv = (a1 * ux.y + a2 * uy.y) * side;
+		float unit = inversesqrt(max(max(dot(tu, tu), dot(tv, tv)), 1e-12));
+		vec2 bump = texture(base_nrm, vgrain).xy * 2.0 - 1.0;
+		vec3 arm = texture(base_arm, vgrain).rgb;
+		float soaked = in_sea > 0.0 ? 1.0 - smoothstep(0.06 + 0.12 * lap, 0.14 + 0.12 * lap, opos.y) : 0.0;
+		NORMAL = normalize(nv * sqrt(max(1.0 - dot(bump, bump), 0.05)) + (tu * bump.x - tv * bump.y) * unit);
+		ALBEDO = texture(base_alb, vgrain).rgb * base_tint.rgb * (1.0 - 0.4 * soaked);
+		ROUGHNESS = clamp(mix(arm.g, 0.36, soaked * 0.8), 0.32, 1.0);
+		METALLIC = arm.b * base_metallic;
+		AO = mix(1.0, arm.r, ao_strength);
+	} else {
+"""
 
 
 static func kit_shader() -> Shader:
 	if _kit_shader == null:
-		var code: String = "shader_type spatial;\n" + KIT_CODE.code
-		code = code.replace("void vertex() {", "varying mat3 to_world;\nvoid vertex() {\n\tto_world = mat3(MODEL_MATRIX);")
+		var code: String = ("shader_type spatial;\n" + KIT_CODE.code).replace("\r\n", "\n")
+		code = code.replace("void vertex() {", RIDE_VARS + "void vertex() {\n\tto_world = mat3(MODEL_MATRIX);")
+		code = code.replace("\tvgrain = UV;\n}", "\tvgrain = UV;" + RIDE)
+		code = code.replace("void fragment() {\n", "void fragment() {\n" + SKIN)
 		code = code.replace("(MODEL_MATRIX * vec4(on, 0.0))", "vec4(to_world * on, 0.0)")
+		code = code.replace("\tALBEDO = clamp(alb, 0.0, 1.0);", WET + "\tALBEDO = clamp(alb, 0.0, 1.0);")
 		_kit_shader = Shader.new()
-		_kit_shader.code = code
+		_kit_shader.code = code.strip_edges(false, true) + "\n}\n"
 	return _kit_shader
+
+
+## A scanned model's own material under kit_shader(); null if it has not the three pictures.
+static func _skinned(m: Material) -> ShaderMaterial:
+	var from := m as BaseMaterial3D
+	if from == null or from.albedo_texture == null or from.normal_texture == null or from.transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+		return null
+	var arm: Texture2D = from.orm_texture if from is ORMMaterial3D else from.roughness_texture
+	if arm == null:
+		return null
+	if not _skinned_mats.has(m):
+		var t := ShaderMaterial.new()
+		t.shader = kit_shader()
+		t.set_shader_parameter("skin_on", true)
+		t.set_shader_parameter("base_alb", from.albedo_texture)
+		t.set_shader_parameter("base_nrm", from.normal_texture)
+		t.set_shader_parameter("base_arm", arm)
+		t.set_shader_parameter("base_tint", from.albedo_color)
+		t.set_shader_parameter("base_metallic", from.metallic)
+		t.set_shader_parameter("ao_strength", 1.0 if from is ORMMaterial3D or from.ao_texture != null else 0.0)
+		_skinned_mats[m] = t
+	return _skinned_mats[m]
+
+
+## Surface s of a mesh with every triangle turned to face the other way.
+static func _inside_out(src: Mesh, s: int) -> ArrayMesh:
+	var a: Array = src.surface_get_arrays(s)
+	var at: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var idx := PackedInt32Array()
+	if a[Mesh.ARRAY_INDEX] != null:
+		idx = a[Mesh.ARRAY_INDEX]
+	if idx.is_empty():
+		idx = PackedInt32Array(range(at.size()))
+	for i: int in range(0, idx.size(), 3):
+		var k: int = idx[i + 1]
+		idx[i + 1] = idx[i + 2]
+		idx[i + 2] = k
+	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	for i: int in n.size():
+		n[i] = -n[i]
+	var turned: Array = []
+	turned.resize(Mesh.ARRAY_MAX)
+	turned[Mesh.ARRAY_VERTEX] = at
+	turned[Mesh.ARRAY_NORMAL] = n
+	turned[Mesh.ARRAY_TEX_UV] = a[Mesh.ARRAY_TEX_UV]
+	turned[Mesh.ARRAY_INDEX] = idx
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, turned)
+	return out
 
 
 static func _turned(m: Material, restored: bool) -> Material:
@@ -185,7 +306,7 @@ static func _track(restored: bool) -> ArrayMesh:
 	return m
 
 
-## The channel buoy: the scanned ocean buoy (art/vendor/polyhaven), standing in the water.
+## The channel buoy: the scanned ocean buoy (art/vendor/polyhaven), riding the water (RIDE).
 static func _buoy(restored: bool, far: bool = false) -> ArrayMesh:
 	if AssetLib.has_model("ocean_buoy"):
 		var src: Mesh = AssetLib.model_mesh_lite("ocean_buoy", 180 if far else 700)
@@ -195,10 +316,14 @@ static func _buoy(restored: bool, far: bool = false) -> ArrayMesh:
 			var xf := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * k), Vector3(0, -aabb.position.y * k - 0.5, 0))
 			var out := ArrayMesh.new()
 			for s: int in src.get_surface_count():
+				var skin: ShaderMaterial = _skinned(src.surface_get_material(s))
 				var st := SurfaceTool.new()
 				st.append_from(src, s, xf)
+				# kit_shader() leaves out what faces away: a model meant to be seen from both sides gets its inside.
+				if skin != null and (src.surface_get_material(s) as BaseMaterial3D).cull_mode == BaseMaterial3D.CULL_DISABLED:
+					st.append_from(_inside_out(src, s), 0, xf)
 				st.commit(out)
-				out.surface_set_material(out.get_surface_count() - 1, src.surface_get_material(s))
+				out.surface_set_material(out.get_surface_count() - 1, skin if skin != null else src.surface_get_material(s))
 			return out
 	var b := KitMesh.Builder.new(11, {}, "restored" if restored else "broken")
 	b.cyl("paint:red", 0.55, 0.7, X(Vector3(0, -0.3, 0)), 0.2, 14)
@@ -373,10 +498,10 @@ static func _shack(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 		2:
 			for k9: int in 3:
 				b.cyl("paint:#c9603a" if k9 != 1 else "paint:#d6d0c2", 0.12, 0.3, t * X(Vector3(1.62 - 0.16 * k9, y0 + 1.5 - 0.28 * (k9 % 2), fz + 0.12)), 0.05, 8)
-	for k8: int in 3:
+	for k8: int in 13:  # on past the porch's own level: where the ground falls away the lowest one hung in the air
 		Coast.board(b, TIMBER, Vector3(1.0, 0.055, 0.28), X(Vector3(0, fy - 0.24 - 0.26 * k8, 2.05 + 0.3 * k8)))
 	for sx2: float in [-0.5, 0.5]:
-		b.rod(TIMBER_D, Vector3(sx2, fy, 1.9), Vector3(sx2, -0.2, 3.1), 0.045, 6)
+		b.rod(TIMBER_D, Vector3(sx2, fy, 1.9), Vector3(sx2, -2.6, 5.72), 0.045, 6)
 
 
 static func far_build(b: KitMesh.Builder) -> bool:
@@ -413,7 +538,7 @@ static func _shed(b: KitMesh.Builder, restored: bool) -> void:
 	for tz: float in [-1.3, 1.3]:
 		b.box(TIMBER, Vector3(1.9, 0.12, 0.14), X(Vector3(0, 0.62, tz)), 0.015)
 		for sx3: float in [-0.8, 0.8]:
-			b.rod(TIMBER, Vector3(sx3 * 1.2, -0.3, tz), Vector3(sx3, 0.62, tz), 0.05, 6)
+			b.rod(TIMBER, Vector3(sx3 * 1.4, -1.6, tz), Vector3(sx3, 0.62, tz), 0.05, 6)
 	var hull: Mesh = _hull(b, TideProps.hull_mesh(4.6, 1.6, 0.75, 0.3, 1.2, 0.14))
 	var hx: Transform3D = X(Vector3(0, 0.68, 0), Vector3(0, 0, 0.0 if restored else 9.0))
 	TideProps.add_mesh(b, HULLS[2], hull, hx, 0)
