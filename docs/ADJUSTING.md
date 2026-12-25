@@ -66,7 +66,9 @@ Landmark kinds: `water_tower`, `crane`, `tower_crane`, `ferris_wheel`, `radio_ma
 hub where the lake reaches into the town is always built (and named) as a harbour.
 
 Code: `planet/sites/hub_plan.gd` (data and saved state), `planet/sites/hub_purpose.gd` (arrival,
-steps, the wake, the field bench, HUD lines). Check with
+steps, the wake, the field bench, HUD lines). The small card under
+the compass gives one order at a time: while the goal card asks for something else it only names the base, until
+Lumi has begun there (`goal_elsewhere()`, `begun()`; tests/test_base_card.gd). Check with
 `godot --headless --path . -- --fresh --orbit --no-intro --rocket --orbit-hop=9 --hub-dev-chain=3 --hub-report=20 --quit-after=50`
 (`--hub-wake=9,7` wakes hubs for free at start; `--hop-skip` skips the flight; `--hop-shots=PREFIX` saves pictures in a rendered run).
 The rocket hop between hubs and the arrival are `hub_defaults.hop` in the same entry: `leg_s`, `leg_m`,
@@ -468,7 +470,7 @@ frame bursts from the play camera). All listed at the top of tools/feel_probe.gd
 
 ## Odd finds and odd bales
 
-`data/odd_finds.json`. While Lumi scoops, something odd turns up now and then: the first after `first_s` seconds of play, the next after `gap_s` seconds of real scooping (time between two pieces counts up to `work_gap_s`), each once per game. A new one is a line in `finds` (its `line`, and `at` for a fixed place in the order; without `at` it is shuffled) and a builder of the same name in `story/odd_props.gd`; the crate has 24 places, so more needs a fifth board (`OddProps.ROW`, `place()`). The crate stands at `OddFinds.SPOT`. `bales.every` is how many of Lumi's own bales go by between two odd ones. Neither changes a price, a count or a weight. What is painted on things goes in `painted.words` too, so that it is translated. Run `tools/scene_freezes/find_audit.tscn` after adding a model.
+`data/odd_finds.json`. While Lumi scoops, something odd turns up now and then: the first after `first_s` seconds of play, the next after `gap_s` seconds of real scooping (time between two pieces counts up to `work_gap_s`), each once per game. A new one is a line in `finds` (its `line`, and `at` for a fixed place in the order; without `at` it is shuffled) and a builder of the same name in `story/odd_props.gd`; the crate has 24 places, and with more finds they stand closer together. Another planet has finds of its own when it has a `data/planets/<id>/odd_finds.json` (Ochre does; the first lines of `story/odd_finds.gd` say what may be in it). The crate stands at `OddFinds.SPOT`. `bales.every` is how many of Lumi's own bales go by between two odd ones. Neither changes a price, a count or a weight. What is painted on things goes in `painted.words` too, so that it is translated. Run `tools/scene_freezes/find_audit.tscn` after adding a model.
 
 ## Lumi's hop (v11jump)
 `data/patch.json` `jump` holds the hop (Space, or A on a controller; rebindable in Settings > Controls as "Jump").
@@ -754,7 +756,13 @@ Each treasure has these fields:
 - `kind`: the model, built in `story/treasure_props.gd`.
 - `reveal`: `clean` hides it under the trash until its hex is cleaned; `open` lies in the open.
 - `max_m` (optional): how far from the pad it may lie.
+- `near` (optional): `[x, z]` in metres from the pad, the corner of the base where its place is looked for first.
 - `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
+- `lumi` or `juno` (optional): one line of small talk once it is kept (Lumi thinks his, Juno says his).
+
+What other people left at a planet's later bases stands in `data/planets/<id>/treasures.json` with the same fields and an
+`owner`. New ones go to the end of the list: the order is part of where a new game hides them. Their models are in
+`story/things/<id>.gd`, more of them in `story/things/<id>_more.gd`.
 
 Notes follow the story voice in docs/STORY.md: one real person, plain words. Top-level knobs:
 - `glint_m`: how near Lumi must be for the amber glint.

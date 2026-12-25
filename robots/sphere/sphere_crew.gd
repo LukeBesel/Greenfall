@@ -234,7 +234,12 @@ var _smart: bool = false
 var _ground_for: String = "?"
 var _ground: float = 1.0
 var _late_for: String = "?"
-var _late_frame: int = -1
+## A heap a robot took a piece from is stacked again at once near Lumi. Further off it waits for the pieces
+## taken in the meantime, so three robots on one heap don't have it laid three times: hex -> when.
+const RESTACK_NEAR_M: float = 30.0
+const RESTACK_S: float = 0.5
+var _restack: Dictionary = {}
+var _late_until: int = 0
 var _late: float = 1.0
 var _late_seen: float = 1.0
 var _late_unseen: float = 1.0
@@ -268,10 +273,11 @@ func late_pace_of(u: Dictionary) -> float:
 
 
 func _read_late() -> void:
-	var frame := Engine.get_process_frames()
-	if _late_frame == frame and _late_for == planet_id:
+	# Twice a second: the share clean moves slowly, and every working robot asks each frame.
+	var now := Time.get_ticks_msec()
+	if _late_for == planet_id and now < _late_until:
 		return
-	_late_frame = frame
+	_late_until = now + 500
 	_late_for = planet_id
 	var clean := Homeward.stored_pct(Homeward.planet_index(planet_id))
 	_late = late_pace_at(planet_id, clean)
@@ -2621,6 +2627,12 @@ func _tick(delta: float) -> void:
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
 	_far_turn(delta)
+	for c: int in _restack.keys():
+		if _t >= float(_restack[c]):
+			_restack.erase(c)
+			if junk_view != null:
+				junk_view.call("refresh_hex", c)
+			break
 	# A robot waiting for Lumi's help does nothing but come into view and leave it.
 	for w: Dictionary in [rescue, hiccup]:
 		if w.is_empty():
@@ -3375,7 +3387,10 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	if junk_view != null:
 		junk_view.call("hide_piece", pid)
 		if junk_view.has_method("refresh_hex"):
-			junk_view.call("refresh_hex", c)
+			if _focus_dist(unit_dir(u)) < RESTACK_NEAR_M:
+				junk_view.call("refresh_hex", c)
+			elif not _restack.has(c):
+				_restack[c] = _t + RESTACK_S
 	var left: float = 1.0 - field.removed_fraction(c) if field.hex_clean[c] == 0 else 0.0
 	SphereWork.write_cell(cells, field, c, left)
 	cell_worked.emit(c)
@@ -3538,10 +3553,21 @@ static func sweep_key(xy: Vector2, sw: Dictionary) -> float:
 func _next_piece(c: int, sw: Dictionary) -> int:
 	var best: int = -1
 	var bk: float = INF
+	# _hex_xy() and sweep_key() in one: asked for every piece of the hex each time one is taken, the calls and
+	# the hex's axes made anew for each were most of what a cleaner near Lumi cost.
+	var o: Vector3 = grid.centers[c]
+	var fr: Basis = SphereGrid.frame(o)
+	var ex: Vector3 = fr.x * float(sw["sx"])
+	var ez: Vector3 = fr.z * float(sw["sy"])
+	var mid: Vector3 = surface.center
+	var r: float = surface.radius
 	for pid: int in field.pieces_in(c):
 		if field.piece_alive[pid] == 0:
 			continue
-		var k: float = sweep_key(_hex_xy(c, field.piece_pos[pid]), sw)
+		var rel: Vector3 = (field.piece_pos[pid] - mid).normalized() - o
+		var lane: int = floori((rel.dot(ez) * r + 40.0) / LANE_M)
+		var x: float = rel.dot(ex) * r
+		var k: float = lane * 1000.0 + (x if lane % 2 == 0 else -x)
 		if k < bk:
 			bk = k
 			best = pid

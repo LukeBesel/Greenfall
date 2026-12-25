@@ -1,0 +1,170 @@
+{
+ "read the lid": {
+  "de": "den Deckel lesen",
+  "es": "leer la tapa",
+  "fr": "lire le couvercle",
+  "ja": "ふたを読む",
+  "pt_BR": "ler a tampa",
+  "zh_CN": "看看盖子上的字"
+ },
+ "fill the round tin": {
+  "de": "die runde Form füllen",
+  "es": "llenar el molde redondo",
+  "fr": "remplir le moule rond",
+  "ja": "丸い型に入れる",
+  "pt_BR": "encher a forma redonda",
+  "zh_CN": "倒进圆形模具"
+ },
+ "fill the star tin": {
+  "de": "die Sternform füllen",
+  "es": "llenar el molde de estrella",
+  "fr": "remplir le moule en étoile",
+  "ja": "星の型に入れる",
+  "pt_BR": "encher a forma de estrela",
+  "zh_CN": "倒进星形模具"
+ },
+ "fill the flower tin": {
+  "de": "die Blumenform füllen",
+  "es": "llenar el molde de flor",
+  "fr": "remplir le moule en fleur",
+  "ja": "花の型に入れる",
+  "pt_BR": "encher a forma de flor",
+  "zh_CN": "倒进花形模具"
+ },
+ "set the suns swinging": {
+  "de": "die Sonnen anstoßen",
+  "es": "balancear los soles",
+  "fr": "faire balancer les soleils",
+  "ja": "太陽をゆらす",
+  "pt_BR": "balançar os sóis",
+  "zh_CN": "让太阳们荡起来"
+ },
+ "The ribbon points right here. It must be under the junk.": {
+  "de": "Das Band zeigt genau hierher. Es muss unter dem Müll liegen.",
+  "es": "La cinta apunta justo aquí. Debe de estar bajo la chatarra.",
+  "fr": "Le ruban pointe juste ici. C'est sûrement sous la ferraille.",
+  "ja": "リボンはちょうどここを指している。ゴミの下にあるはず。",
+  "pt_BR": "A fita aponta bem para cá. Deve estar debaixo do lixo.",
+  "zh_CN": "丝带正指着这里。一定在垃圾下面。"
+ },
+ "take the red berries": {
+  "de": "die roten Beeren nehmen",
+  "es": "tomar las bayas rojas",
+  "fr": "prendre les baies rouges",
+  "ja": "赤い木の実を取る",
+  "pt_BR": "pegar as frutinhas vermelhas",
+  "zh_CN": "拿起红浆果"
+ },
+ "take the blue buttons": {
+  "de": "die blauen Knöpfe nehmen",
+  "es": "tomar los botones azules",
+  "fr": "prendre les boutons bleus",
+  "ja": "青いボタンを取る",
+  "pt_BR": "pegar os botões azuis",
+  "zh_CN": "拿起蓝纽扣"
+ },
+ "take the orange peel": {
+  "de": "die Orangenschale nehmen",
+  "es": "tomar la cáscara de naranja",
+  "fr": "prendre la peau d'orange",
+  "ja": "オレンジの皮を取る",
+  "pt_BR": "pegar a casca de laranja",
+  "zh_CN": "拿起橙子皮"
+ },
+ "take the green twig": {
+  "de": "den grünen Zweig nehmen",
+  "es": "tomar la ramita verde",
+  "fr": "prendre le rameau vert",
+  "ja": "緑の小枝を取る",
+  "pt_BR": "pegar o raminho verde",
+  "zh_CN": "拿起绿树枝"
+ },
+ "take the yellow wool": {
+  "de": "die gelbe Wolle nehmen",
+  "es": "tomar la lana amarilla",
+  "fr": "prendre la laine jaune",
+  "ja": "黄色い毛糸を取る",
+  "pt_BR": "pegar a lã amarela",
+  "zh_CN": "拿起黄毛线"
+ },
+ "Something bright. There's a frame with empty hooks near here.": {
+  "de": "Etwas Buntes. Hier in der Nähe steht ein Gestell mit leeren Haken.",
+  "es": "Algo de color vivo. Cerca de aquí hay un marco con ganchos vacíos.",
+  "fr": "Quelque chose de coloré. Il y a un cadre aux crochets vides près d'ici.",
+  "ja": "色のきれいなもの。近くに、空っぽのフックがついた枠がある。",
+  "pt_BR": "Algo bem colorido. Aqui perto há uma armação com ganchos vazios.",
+  "zh_CN": "一件鲜艳的小东西。附近有个架子，钩子都空着。"
+ },
+ "Bright things found: %d / %d": {
+  "de": "Bunte Sachen gefunden: %d / %d",
+  "es": "Cosas de colores encontradas: %d / %d",
+  "fr": "Objets colorés trouvés : %d / %d",
+  "ja": "見つけた色のきれいなもの：%d / %d",
+  "pt_BR": "Coisas coloridas encontradas: %d / %d",
+  "zh_CN": "找到的鲜艳小东西：%d / %d"
+ },
+ "O N   T H E   L I D   O F   A   C A K E   T I N": {
+  "de": "A U F   D E M   D E C K E L   E I N E R   K U C H E N F O R M",
+  "es": "E N   L A   T A P A   D E   U N   M O L D E",
+  "fr": "S U R   L E   C O U V E R C L E   D ' U N   M O U L E",
+  "ja": "ケ ー キ 型 の ふ た",
+  "pt_BR": "N A   T A M P A   D E   U M A   F O R M A",
+  "zh_CN": "蛋 糕 模 具 的 盖 子"
+ },
+ "How to make a sun": {
+  "de": "Wie man eine Sonne macht",
+  "es": "Cómo se hace un sol",
+  "fr": "Comment faire un soleil",
+  "ja": "太陽の作り方",
+  "pt_BR": "Como fazer um sol",
+  "zh_CN": "怎样做一个太阳"
+ },
+ "The nights here are long, so the kitchen has a plan.\n\n1. Water in a tin.\n2. Something bright in the water.\n3. Leave it outside. It's cold enough. It's always cold enough.\n4. Hang it up.\n\nThere are five of us, so five hooks. One sun each.\n\nP.S. The wind took the bright things. The ribbons still point after them.\nP.P.S. The cake was very good.": {
+  "de": "Die Nächte hier sind lang, darum hat die Küche einen Plan.\n\n1. Wasser in eine Form.\n2. Etwas Buntes ins Wasser.\n3. Draußen stehen lassen. Es ist kalt genug. Es ist immer kalt genug.\n4. Aufhängen.\n\nWir sind zu fünft, also fünf Haken. Für jeden eine Sonne.\n\nP.S. Der Wind hat die bunten Sachen mitgenommen. Die Bänder zeigen ihnen noch nach.\nP.P.S. Der Kuchen war sehr gut.",
+  "es": "Aquí las noches son largas, así que la cocina tiene un plan.\n\n1. Agua en un molde.\n2. Algo de color vivo en el agua.\n3. Dejarlo fuera. Hace bastante frío. Siempre hace bastante frío.\n4. Colgarlo.\n\nSomos cinco, así que hay cinco ganchos. Un sol para cada uno.\n\nP. D. El viento se llevó las cosas de colores. Las cintas todavía apuntan hacia ellas.\nP. P. D. El pastel estaba muy bueno.",
+  "fr": "Ici, les nuits sont longues, alors la cuisine a un plan.\n\n1. De l'eau dans un moule.\n2. Quelque chose de coloré dans l'eau.\n3. Laisser dehors. Il fait assez froid. Il fait toujours assez froid.\n4. Accrocher.\n\nNous sommes cinq, donc cinq crochets. Un soleil chacun.\n\nP.-S. Le vent a emporté les objets colorés. Les rubans pointent encore vers eux.\nP.P.-S. Le gâteau était très bon.",
+  "ja": "ここの夜は長い。だから、台所でこう考えた。\n\n1. 型に水を入れる。\n2. 水に、色のきれいなものを入れる。\n3. 外に置いておく。寒さは足りている。いつだって足りている。\n4. つるす。\n\nわたしたちは5人だから、フックも5つ。太陽は1人に1つ。\n\n追伸　色のきれいなものは風に飛ばされた。リボンは今もそっちを指している。\n追追伸　ケーキはとてもおいしかった。",
+  "pt_BR": "As noites aqui são longas, então a cozinha tem um plano.\n\n1. Água na forma.\n2. Algo bem colorido na água.\n3. Deixar lá fora. Está frio o bastante. Está sempre frio o bastante.\n4. Pendurar.\n\nSomos cinco, então são cinco ganchos. Um sol para cada um.\n\nP.S.: O vento levou as coisas coloridas. As fitas ainda apontam para elas.\nP.P.S.: O bolo estava muito bom.",
+  "zh_CN": "这里的夜很长，所以厨房想了个办法。\n\n1. 模具里倒上水。\n2. 水里放一件鲜艳的小东西。\n3. 放到外面。外面够冷。外面总是够冷。\n4. 挂起来。\n\n我们有五个人，所以有五个钩子。每人一个太阳。\n\n附：鲜艳的小东西被风吹走了。丝带还指着它们的方向。\n又附：蛋糕非常好吃。"
+ },
+ "All five suns are up. They stay.": {
+  "de": "Alle fünf Sonnen hängen. Sie bleiben.",
+  "es": "Los cinco soles están colgados. Se quedan.",
+  "fr": "Les cinq soleils sont accrochés. Ils restent.",
+  "ja": "5つの太陽がそろった。ずっとここにある。",
+  "pt_BR": "Os cinco sóis estão pendurados. Eles ficam.",
+  "zh_CN": "五个太阳都挂好了。它们会一直在这里。"
+ },
+ "Five ribbons, five hooks, and nothing on them. Somebody stopped halfway.": {
+  "de": "Fünf Bänder, fünf Haken, und nichts hängt dran. Da hat jemand mittendrin aufgehört.",
+  "es": "Cinco cintas, cinco ganchos y nada colgado. Alguien lo dejó a medias.",
+  "fr": "Cinq rubans, cinq crochets, et rien dessus. Quelqu'un s'est arrêté à mi-chemin.",
+  "ja": "リボンが5本、フックが5つ、でも何もかかってない。誰かが途中でやめたんだね。",
+  "pt_BR": "Cinco fitas, cinco ganchos e nada pendurado. Alguém parou no meio.",
+  "zh_CN": "五条丝带，五个钩子，上面什么也没有。有人做到一半就停下了。"
+ },
+ "It's a sun. It's a small one. It still counts.": {
+  "de": "Eine Sonne. Eine kleine. Sie zählt trotzdem.",
+  "es": "Es un sol. Es pequeño. Cuenta igual.",
+  "fr": "C'est un soleil. Un petit. Ça compte quand même.",
+  "ja": "太陽だ。小さいけど、ちゃんと太陽だよ。",
+  "pt_BR": "É um sol. É pequeno. Vale do mesmo jeito.",
+  "zh_CN": "是个太阳。很小的太阳。那也算数。"
+ },
+ "Five more suns than this place had this morning.": {
+  "de": "Fünf Sonnen mehr, als es hier heute Morgen gab.",
+  "es": "Cinco soles más de los que había aquí esta mañana.",
+  "fr": "Cinq soleils de plus que ce matin.",
+  "ja": "今朝より、太陽が5つも増えたね。",
+  "pt_BR": "Cinco sóis a mais do que havia aqui de manhã.",
+  "zh_CN": "比今天早上多了五个太阳。"
+ },
+ "Look up. I think the sky just answered.": {
+  "de": "Schau nach oben. Ich glaube, der Himmel hat gerade geantwortet.",
+  "es": "Mira arriba. Creo que el cielo acaba de responder.",
+  "fr": "Regarde en haut. Je crois que le ciel vient de répondre.",
+  "ja": "上を見て。空が返事をくれたみたい。",
+  "pt_BR": "Olhe para cima. Acho que o céu acabou de responder.",
+  "zh_CN": "抬头看。我想，天空刚刚回答了。"
+ }
+}
