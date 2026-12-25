@@ -26,10 +26,10 @@
 - Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180, 258 and 269) and long runs.
 - Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
-**State on 25 December, 22:09 UTC: ready to play on the Mac, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
+**State on 25 December, 23:01 UTC: ready to play on the Mac, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
 - `team/lead` is `ce28a6d89` plus documents. New work goes into `team/update-one` as small PRs; the thread "Put together the first update" merges them.
-- Lucas's Mac app in `Play Greenfall` is `985cdf24c` from `team/update-one`; the one before, `bbb6f229f`, is in `Previous Mac app`. Saves from before each update are in `Save copies`.
-- The Dell passed `ce28a6d89` and, by hand, `b1e8dd474` on Windows. In `Windows test build`, `5729f44c`, `f7eff10b`, `9ac60aa7`, `5324a274`, `406a3e75`, `2cb8565c`, `cffd244c`, `338eb77e`, `015d7ffd`, `2c7914e1`, `b394755c`, `56a8f74e`, `4fe40fde`, `40a4e7d5`, `bbb6f229` and `985cdf24` are UNTESTED on Windows. The broken older ones are in `broken - saves fail`.
+- Lucas's Mac app in `Play Greenfall` is `6f32fbec2` from `team/update-one`; the one before, `985cdf24c`, is in `Previous Mac app`. Saves from before each update are in `Save copies`.
+- The Dell passed `ce28a6d89` and, by hand, `b1e8dd474` on Windows. In `Windows test build`, `5729f44c`, `f7eff10b`, `9ac60aa7`, `5324a274`, `406a3e75`, `2cb8565c`, `cffd244c`, `338eb77e`, `015d7ffd`, `2c7914e1`, `b394755c`, `56a8f74e`, `4fe40fde`, `40a4e7d5`, `bbb6f229`, `985cdf24` and `6f32fbec` are UNTESTED on Windows. The broken older ones are in `broken - saves fail`.
 - Lucas, 24 Dec: keep improving the game, the Dell with many helpers (docs/PLAYTEST_TASKS.md, 116 jobs), this Mac with few. docs/FINISHED.md lists what is still open.
 - From this Mac nothing waits to be merged.
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"): `ui/loading_screen.gd`.
