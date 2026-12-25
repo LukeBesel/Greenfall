@@ -199,7 +199,7 @@ For each base of Anvil: one or two of the 13 acts and one sentence from Juno tha
 From `team/tidewell-fun` (PR 371). `PARTS` in `fun.gd` is empty: switch on chess alone. Teach `fun.gd` to pick up a part from its own file, so that A11 to A13 need no change in it.
 **Done when** a whole game of chess can be played by script, with a save and load in the middle, and the texts are translated.
 
-### A11. Tidewell: the bathtub regatta
+### A11. Tidewell: the bathtub regatta (NOT for the Dell: `team/races` has it)
 
 **Headless** · Files: `fun_regatta*.gd` · **After A10**
 
