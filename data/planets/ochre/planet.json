@@ -90,6 +90,7 @@
       "rubble_tex": "rubble",
       "clean_tex": "terrain_red_01",
       "grass_tex": "sparse_grass",
+      "wetness": 0.05,
       "dirt": [1.12, 0.86, 0.66],
       "clean": [1.1, 0.92, 0.74],
       "grass": [1.0, 1.0, 0.7]

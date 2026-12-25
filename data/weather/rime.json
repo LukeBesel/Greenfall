@@ -65,7 +65,8 @@
     1.1,
     1.16
    ],
-   "glint": 0.5
+   "glint": 0.5,
+   "low_sun": [0.85, 0.6]
   },
   "grains": {
    "kind": "drift",
