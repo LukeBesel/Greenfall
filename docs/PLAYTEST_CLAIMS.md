@@ -15,19 +15,19 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A16 | anvil-small | Anvil: ten small systems, first half | in review, waits for its tests |
 | A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | in review, waits for its tests |
 | A19 | collector | The text collector learns the new data files | merged by the lead |
-| A20 | sled-again | The hover-sled and Sled Post repairs | sled: 284 of 286 pass, the last fault is repaired and waits for its test; Sled Post: tested (243, one failure from a German word of another branch); both in review |
+| A20 | sled-again | The hover-sled and Sled Post repairs | sled: 284 of 286 pass, the last fault is repaired and waits for its test; Sled Post: tested (243, one failure from a German word of another branch); both reviewed, wait for their tests |
 | A21 | open-branches | The laptop's other open branches | done: all three merged by the lead |
 | B23 | fun-verdance | A new thing to do on Verdance | pushed, waits for its tests |
-| own | fun-ochre, fun-tidewell, fun-rime, fun-anvil | One new small thing to do on each planet, none of those in part A or B | Ochre and Anvil: tested, in review. Rime: does not load at 83516a8c9, repaired in 78e5297f6, waits for its test. Tidewell: waits for its tests |
-| own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | Ochre, Rime and Anvil: tested, in review. Verdance: its test is repaired and waits for its run. Tidewell: waits for its tests |
+| own | fun-ochre, fun-tidewell, fun-rime, fun-anvil | One new small thing to do on each planet, none of those in part A or B | Ochre: reviewed, waits for its second run. Anvil: tested, in review. Rime: does not load at 83516a8c9, repaired in 78e5297f6, waits for its test. Tidewell: waits for its tests |
+| own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | Anvil: tested, in review. Ochre: in review. Rime: reviewed and repaired, waits for its test. Verdance: its test is repaired and waits for its run. Tidewell: waits for its tests |
 | C1 to C6 | words-de, words-es, words-fr, words-ja, words-pt, words-zh | Each language read from beginning to end (the German, French and Japanese branches are called words-de-es, words-fr-pt, words-ja-zh) | in the hands of "Put together the first update"; nothing more from here |
-| C7 to C10 | tale-ochre, tale-tidewell, tale-rime, tale-anvil | Each planet's story in English | Rime: tested (297), in review. Ochre, Tidewell, Anvil: repaired after their tests, wait for the second run |
-| C11, own | tale-verdance | Verdance's story, small sentences that are wrong | pushed, waits for its tests |
+| C7 to C10 | tale-ochre, tale-tidewell, tale-rime, tale-anvil | Each planet's story in English | Rime: tested (297), reviewed, two runs still to come. Ochre, Tidewell, Anvil: repaired after their tests, wait for the second run |
+| C11, own | tale-verdance | Verdance's story, small sentences that are wrong | in review, waits for its tests |
 | D8 | bugs-travel | Flying, map, sled, walking on the globe | tested (139 and 57), one repair more waits for its test, in review |
-| D9 | bugs-robots | Robots, machines, outposts | pushed, waits for its tests |
-| D10, D11 | bugs-systems | Prices, research, requests, collection, achievements | pushed, waits for its tests |
+| D9 | bugs-robots | Robots, machines, outposts | in review, waits for its tests |
+| D10, D11 | bugs-systems | Prices, research, requests, collection, achievements | in review, waits for its tests |
 | D12 | bugs-fauna | Animals and plants | tested (119), in review |
-| D14 | bugs-screens | Controller and keys on every screen, menus | pushed, waits for its tests |
+| D14 | bugs-screens | Controller and keys on every screen, menus | in review, waits for its tests |
 | D15 | bugs-story | Films, endings, credits, story steps | pushed, waits for its tests |
 | E1, E2 | tests-rime | Tests for Rime's bases, tales and job props | running |
 | E3, E4 | tests-tidewell | Tests for Tidewell's lost ship and big wind | running |

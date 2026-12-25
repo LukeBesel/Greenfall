@@ -44,10 +44,10 @@ Results of the night's test runs. Each branch's own tests, on Windows, headless,
 
 | Result | Branches |
 |---|---|
-| All pass | look-anvil 129, clean-marks 129, bugs-fauna 119, tale-rime 297, look-rime 70, wip-rest 50, fun-anvil 40, bugs-travel's bales 57 (small repairs came after some of these runs; those run again) |
+| All pass | look-anvil 129, clean-marks 129, bugs-fauna 119, tale-rime 297, wip-rest 50, fun-anvil 40, bugs-travel's bales 57 (small repairs came after some of these runs; those run again). **Corrected:** look-rime stood here with 70. Those were for an older state, `0a44670b9`; the one after it had a test file that did not load. Repaired in `7ea9b48a2`, runs again |
 | All pass but one or a few, repaired since, second run still to come | look-ochre 68 of 69, fun-ochre 41 of 42, tale-anvil 154 of 155, tale-tidewell 103 of 104, robot-character 125 of 126 (a time limit), tests-gaps, sled-again, bugs-travel, look-verdance, tale-ochre |
 | Did not load | fun-rime, repaired, runs again |
-| One failure that is not its own | sled-post-again 242 of 243: the German "Außenposten reparieren" (`locale/de.po:6270`) is too wide for the goal card |
+| One failure that is not its own | sled-post-again 242 of 243: the German "Außenposten reparieren" is too wide for the goal card. It is only in `team/playtest-words-de-es` (`locale/de.po:6270`); `team/update-one` has the shorter "Posten reparieren". Please shorten it before that branch is merged |
 
 **Six more repairs from this laptop's other session**, each with a test that fails before and passes after, not yet tried by hand or in an exported game: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`.
 
