@@ -320,7 +320,7 @@
   {
    "id": "robot_types",
    "name": "Whole Family",
-   "desc": "Build 5 different kinds of robot.",
+   "desc": "Build every kind of robot.",
    "icon": "swarm",
    "cond": {
     "type": "codex",
@@ -535,7 +535,7 @@
   {
    "id": "landmarks_all",
    "name": "Sightseer",
-   "desc": "Visit 9 different kinds of landmark.",
+   "desc": "Visit every kind of landmark.",
    "icon": "map",
    "cond": {
     "type": "codex",
@@ -1086,6 +1086,7 @@
     {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Fully restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
     {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Fully restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
     {"id": "trail_rescue", "name": "A Helping Hand", "desc": "Free a stuck cleaner by walking up to it.", "icon": "heart", "cond": {"type": "stat", "target": 1, "key": "robots_rescued"}},
-    {"id": "trail_cat_walk", "name": "Four Paws on Tour", "desc": "Walk 1 km together with a pet.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
+    {"id": "trail_cat_walk", "name": "Four Paws on Tour", "desc": "Walk 1 km together with a pet.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}},
+    {"id": "races_planet", "name": "Local Champion", "desc": "Win every race on one planet.", "icon": "trophy", "cond": {"type": "stat", "target": 1, "key": "races_all_here"}}
  ]
 }

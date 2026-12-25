@@ -40,6 +40,13 @@ static func _restore_finish(host: Node, ctx: Dictionary) -> void:
 		(load(FINISH_PATH) as GDScript).restore(host, ctx)
 
 
+## The film's set for systems/finish_ahead.gd, drawn unseen while the last hexes are cleaned.
+static func rehearsal(host: Node, _ctx: Dictionary) -> Node:
+	var n: Node = (load("res://planet/planets/rime/finish_rehearsal.gd") as GDScript).new()
+	host.add_child(n)
+	return n
+
+
 ## Called once at 100% when no screen is open. ctx: planet, index, lumi, site. Returns a node
 ## with the signal `finished`, emitted once, or null when the piece is not there.
 static func finish(world: Node, ctx: Dictionary) -> Node:

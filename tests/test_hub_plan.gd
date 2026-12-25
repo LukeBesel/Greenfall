@@ -1952,6 +1952,22 @@ func test_legacy_rocket_changes_both_garden_row_card_and_wren() -> void:
 	assert_eq(o.chain[0]["text"], "Walk to Garden Row", "the next fresh game still walks")
 
 
+class FarBeam extends Objectives:
+	func _arc_beam(_def: Dictionary, _key: String) -> Variant:
+		return Vector3(0.0, 9.0, 0.0)  # Garden Row's pad
+
+
+## "Before you go: build Landing Yard's Depot": the beam stood on Garden Row, over a kilometre away.
+func test_the_beam_goes_to_the_workbench_for_the_depot_before_the_walk() -> void:
+	var o: FarBeam = autofree(FarBeam.new())
+	o.world = autofree(TravelWorld.new())
+	var walk: Dictionary = {"id": "hub_fly_2", "walk_to": 1, "type": "stat", "key": "hubs_seen", "target": 2}
+	assert_eq(o.step_target(walk)["to"], "place", "on to Garden Row")
+	walk["_depot_row"] = true
+	assert_eq(o.step_target(walk)["to"], "bench", "first where the card sends him")
+	assert_eq(o.step_target(walk)["row"], ["patch", "hub_level"])
+
+
 func test_rocket_picker_retires_completed_base_offers() -> void:
 	assert_eq(OrbitSites.destination_offer("verdance", 9), HubPlan.reason("verdance", 9))
 	assert_string_contains(OrbitSites.destination_offer("verdance", 7), "hull plates")

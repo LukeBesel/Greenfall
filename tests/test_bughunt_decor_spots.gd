@@ -98,6 +98,15 @@ func test_far_base_build_spots_and_pad_take_no_decor() -> void:
 		for t: String in SOLID:
 			assert_eq(_why(t, holder.global_position), _machines(), "%s on base %d's %s spot" % [t, FAR, id])
 			assert_eq(_why(t, fy.spot_point(FAR, id)), _machines(), "%s on the E point of base %d's %s spot" % [t, FAR, id])
+	# Where a sled called to this base's Sled Post comes down (1.0 x 1.8 m), with only its spot there and with the post.
+	var park: Transform3D = (fy.spot_node(FAR, SledPost.ID).get_parent() as Node3D).global_transform * Transform3D(Basis(), SledPost.PARK - SledPost.POST)
+	for built: bool in [false, true]:
+		if built:
+			assert_true(fy.build(FAR, SledPost.ID, true), "the Sled Post is built")
+			await _ticks(4)
+		for off: Vector3 in [Vector3.ZERO, Vector3(0.45, 0, 0.85), Vector3(-0.45, 0, -0.85), Vector3(0.45, 0, -0.85), Vector3(-0.45, 0, 0.85)]:
+			for t: String in SOLID:
+				assert_eq(_why(t, park * off), _machines(), "%s on the sled's parking place at %s, post built %s" % [t, str(off), str(built)])
 	var pad: Transform3D = sites.sm.pad_xf(FAR)
 	for off: Vector3 in [Vector3(0, 0, 0), Vector3(1.6, 0, 2.3), Vector3(-2.0, 0, -2.4)]:
 		for t: String in SOLID:

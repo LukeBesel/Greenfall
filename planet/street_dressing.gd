@@ -908,7 +908,7 @@ func _painted_sign(text: String, center: Vector3, _al: Vector3, out: Vector3, wi
 	_deco.box(xf.translated_local(Vector3(0, -h * 0.5, 0.01)), Vector3(width + 0.06, 0.05, 0.07), trim)
 	var l := Label3D.new()
 	l.text = text
-	l.font = UITheme.face("bold", 2)
+	l.font = UITheme.sign_face("bold", 2)
 	l.font_size = 72
 	l.outline_size = 0
 	var ink := l.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size)
@@ -2226,6 +2226,7 @@ func _prop(id: String, xf: Transform3D) -> void:
 func _label(text: String, xf: Transform3D, font: int, pixel: float, col: Color, unshaded: bool = false) -> Label3D:
 	var l := Label3D.new()
 	l.text = text
+	l.font = UITheme.sign_face("medium")
 	l.font_size = font
 	l.pixel_size = pixel
 	l.outline_size = 0

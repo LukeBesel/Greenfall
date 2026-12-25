@@ -1,8 +1,8 @@
 class_name OchreMoments
 extends Node3D
 ## Ochre's side moments (docs/planets/OCHRE.md "Side moments"): small places to play at between the
-## bases' work and 100%. They open when the next planet does (Homeward.leave_ready) and are never
-## needed for the story. Each is an OchreMoment in its own script, listed in ALL.
+## bases' work and 100%. They open when all eight bases are awake, or with the next planet. Three of them
+## are steps between the lamp roads (gates, organ, mirrors). Each is an OchreMoment in its own script, listed in ALL.
 ##
 ## The card can ask for one with a goal in route.json: {"type": "stat", "key": "ochre_m_<id>",
 ## "trail": "moment", "moment": "<id>", "from": <base>}. OchreLampLine hands those on to here.
@@ -49,7 +49,7 @@ static func open() -> bool:
 	if GameState.flags.get(OPEN, false):
 		return true
 	var k: int = Homeward.planet_index("ochre")
-	if k > 0 and Homeward.current_planet() == k and Homeward.leave_ready(k):
+	if k > 0 and Homeward.current_planet() == k and (HubPlan.restored_main("ochre") >= HubPlan.main_total("ochre") or Homeward.leave_ready(k)):
 		GameState.flags[OPEN] = true
 		return true
 	return false

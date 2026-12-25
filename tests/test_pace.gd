@@ -65,7 +65,8 @@ func test_perfect_bonus_compares_the_same_mixed_load_at_the_starting_scale() -> 
 	var regular: float = ordinary.value.to_float() * depot.sell_factor()
 	assert_true(perfect.perfect)
 	assert_false(ordinary.perfect)
-	assert_almost_eq(payout, regular * 1.5, 0.0001, "the check adds half a regular bale")
+	assert_almost_eq(payout, regular * 1.5 / Economy.loose_mult, 0.0001, "the check adds to a regular bale")
+	assert_almost_eq(regular, loose, 0.0001, "a regular bale makes what the loose load did")
 	assert_gt(payout, loose)
 	assert_gt(Currencies.have_units(payout), Currencies.have_units(regular))
 	GameState.world = saved_world
