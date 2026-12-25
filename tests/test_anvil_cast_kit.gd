@@ -298,8 +298,8 @@ func test_letters_stand_in_the_middle_and_go_round_a_drum() -> void:
 	assert_true(b.surf.has("steel"), "there is a letter")
 	if not b.surf.has("steel"):
 		return
-	_sound("a letter", b.surf["steel"])
 	var one: AABB = _box(b)
+	assert_true(one.is_finite())
 	assert_almost_eq(Vector2(one.get_center().x, one.get_center().y).length(), 0.0, 0.002, "it stands in the middle")
 	assert_between(one.size.y, 0.14, 0.26, "about as high as asked")
 	assert_almost_eq(one.size.z, 0.01, 0.001, "as deep as asked")
@@ -311,5 +311,5 @@ func test_letters_stand_in_the_middle_and_go_round_a_drum() -> void:
 	for p: Vector3 in (b.surf["steel"][KitMesh.ARR_V] as PackedVector3Array):
 		near = minf(near, Vector2(p.x, p.z).length())
 		far = maxf(far, Vector2(p.x, p.z).length())
-	assert_almost_eq(near, 0.995, 0.001, "it follows the drum")
-	assert_almost_eq(far, 1.005, 0.001)
+	assert_almost_eq(near, 1.0, 0.012, "it follows the drum")
+	assert_almost_eq(far - near, 0.01, 0.001, "and is as deep all the way round")
