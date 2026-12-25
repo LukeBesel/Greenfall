@@ -33,6 +33,7 @@ const HINT_S: float = 90.0
 const AGAIN_MAX: int = 3
 const LAMPS: int = 5
 const NIGHT: float = 0.02              # the hour of the last scene
+const LOW_EXTRA: float = 0.45  # m
 const KINDS: Array[String] = ["block", "long", "long", "key"]
 
 var cfg: Dictionary = {}
@@ -181,6 +182,12 @@ func _solid(n: Node3D, body: PhysicsBody3D) -> PhysicsBody3D:
 		box.size = s[1]
 		shape.shape = box
 		shape.transform = s[0]
+		# The camera climbs over a block or a wall right behind Lumi (they hid him while he pushed). To it a
+		# block is a little taller than it is: past its edge only his head showed.
+		if box.size.y >= 1.0 and box.size.y < 1.5 and shape.position.y < 1.0:
+			YardArt.view_wall(n, box.size + Vector3(0, LOW_EXTRA, 0), shape.position + Vector3(0, LOW_EXTRA * 0.5, 0))
+		elif box.size.y >= 1.0 and maxf(box.size.x, box.size.z) >= 0.6:
+			shape.add_to_group(&"view_wall")
 		body.add_child(shape)
 	n.add_child(body)
 	return body
