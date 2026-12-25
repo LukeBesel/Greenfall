@@ -97,7 +97,7 @@ func _card() -> Objectives:
 	return o
 
 
-## The chapter lines WREN has to say once the next card shows (she also answers a milestone now and then).
+## The chapter lines WREN has to say once the next card shows (he also answers a milestone now and then).
 func _heard(o: Objectives) -> Array:
 	var wren: Wren = (o.world as World).wren
 	o._hold = 0.0
@@ -178,7 +178,7 @@ func test_an_old_save_past_the_light_joins_in_without_late_lines() -> void:
 
 
 func test_edwins_letter_reaches_the_counting_robot() -> void:
-	# "Someone has to tell the counting robot" is a promise: WREN keeps it once she can talk to the office.
+	# "Someone has to tell the counting robot" is a promise: WREN keeps it once he can talk to the office.
 	assert_string_contains(str(_chapter("live_wire")["done"]), "has to tell the counting robot")
 	var told: String = str(_chapter("last_furnace")["line"])
 	assert_string_contains(told, "Edwin's letter")

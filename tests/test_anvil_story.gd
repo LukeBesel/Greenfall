@@ -111,7 +111,7 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
 	assert_eq(ids.back(), "anvil_light_on", "the story ends with a step of its own; the goals go on to 100%")
-	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
+	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after his tower")
 
 
 func test_every_main_base_is_flown_to_and_woken_in_order() -> void:

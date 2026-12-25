@@ -1,6 +1,6 @@
 Requested by Lucas (job C10, Anvil's story in English)
 
-State: tests are queued, not run yet. Needs a review.
+State: its own tests pass, two runs are still open (see "Tested"). Needs a review.
 
 ## What was wrong
 
@@ -24,7 +24,7 @@ Read in the order a player meets it, with the code beside it:
 - `tools/words/new/playtest-tale-anvil.json`: all six languages for the 22 changed or new texts.
 - `tests/test_anvil_story.gd`: chapters may start at goals. It asks for at least 12 story chapters now, not exactly 12, so Night shift fits in. New: `tests/test_anvil_tale.gd`.
 
-`light_words.gd` was read and left as it is.
+The lines in `light_words.gd` were read and left as they are. WREN is "he" now in the comments of the files above (Lucas's rule); no line a player reads called him "she".
 
 ## For the merge with Night shift (A15)
 
@@ -32,7 +32,12 @@ The chapter lines beside its new entry were left alone on purpose. `tests/test_a
 
 ## Tested
 
-Not yet: the tests wait in the queue.
+Run headless on Windows, merged with ten other helpers' branches onto the newest `team/update-one`: 155 tests, 4 failed.
+
+- Passed: `test_anvil_tale` (8, new), `test_anvil_story` (19), `test_anvil_engine_nine` (15), `test_anvil_home_light` (9), `test_chapters` (25), `test_planet_guidance` (18), `test_story_arc` (53).
+- Failed: `test_planet_files`, 4 failures in one of its 8 tests. It met `robots_character.json` in the planet folders. That file comes from the branch `team/playtest-robot-character`, which was in the same run. It is not in this branch.
+- After that run only comments, one test message and this text changed.
+- Not run yet: `test_planet_files` on this branch alone, and `test_anvil_tale` on the old version, where it has to fail.
 
 ## UNTESTED
 
