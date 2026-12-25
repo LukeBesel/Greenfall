@@ -26,6 +26,7 @@ var _wind := Vector3.ZERO    # its own drift, before gusts
 var _drift := Vector3.ZERO
 var _alpha: float = 0.6
 var _alpha_clean: float = 0.6
+var _low_sun := Vector2.ONE  # light and alpha left when the sun is low
 var _fresh: bool = true      # just come into view: everything goes to the shader once
 var _amount_sent: float = -1.0
 var _ground_sent: float = INF
@@ -70,6 +71,8 @@ func _build(id: String) -> void:
 	_wind = Vector3(v[0], v[1], v[2])
 	_alpha = float(cfg.get("alpha", 0.16 if veil else 0.6))
 	_alpha_clean = float(cfg.get("alpha_clean", _alpha))
+	if cfg.has("low_sun"):
+		_low_sun = Vector2(cfg["low_sun"][0], cfg["low_sun"][1])
 	var quad := QuadMesh.new()
 	quad.size = Vector2.ONE
 	quad.material = mat
@@ -92,6 +95,12 @@ func _build(id: String) -> void:
 	gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 	visible = false
+
+
+## What is left of a layer's light (x) and alpha (y) with the sun this high (the sine of its height).
+## The sheets take no light of their own: over ground that a low sun leaves dark they would glow.
+static func by_sun(low: Vector2, height: float) -> Vector2:
+	return low.lerp(Vector2.ONE, smoothstep(0.12, 0.6, height))
 
 
 ## One frame. `gust` scales this layer's own wind; `clean` 0..1 is how healed the planet's weather is.
@@ -128,16 +137,17 @@ func step(delta: float, p_amount: float, gust: float, clean: float, w: PlanetWea
 func _send_slow(gust: float, clean: float, w: PlanetWeather) -> void:
 	var calm: bool = Settings.reduced_motion
 	_drift = Vector3(_wind.x * gust, _wind.y, _wind.z * gust) * (0.4 if calm else 1.0)
-	mat.set_shader_parameter(&"alpha", lerpf(_alpha, _alpha_clean, clean) * (0.6 if calm else 1.0))
+	var sun: Vector2 = by_sun(_low_sun, w.sun_dir.dot(w.global_basis.y.normalized())) if cfg.has("low_sun") else Vector2.ONE
+	mat.set_shader_parameter(&"alpha", lerpf(_alpha, _alpha_clean, clean) * (0.6 if calm else 1.0) * sun.y)
 	if not veil:
 		mat.set_shader_parameter(&"drift", _drift)
 		if cfg.has("glow"):  # own light shows at night and fades by day
 			mat.set_shader_parameter(&"glow", float(cfg["glow"]) * lerpf(1.0, float(cfg.get("glow_day", 0.0)), w.sky.daylight))
-	var a := _tint.lerp(_tint_clean, clean) * w.light
+	var a := _tint.lerp(_tint_clean, clean) * w.light * sun.x
 	mat.set_shader_parameter(&"tint", Vector3(a.r, a.g, a.b))
 	if not veil:
 		var b := _tint_b.lerp(_tint_b_clean, clean) * w.light
 		mat.set_shader_parameter(&"tint_b", Vector3(b.r, b.g, b.b))
 	if cfg.has("glint"):
 		mat.set_shader_parameter(&"sun_dir", w.sun_dir)
-		mat.set_shader_parameter(&"sun_tint", Vector3(w.sun_tint.r, w.sun_tint.g, w.sun_tint.b))
+		mat.set_shader_parameter(&"sun_tint", Vector3(w.sun_tint.r, w.sun_tint.g, w.sun_tint.b) * sun.x)

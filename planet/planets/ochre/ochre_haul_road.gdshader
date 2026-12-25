@@ -8,8 +8,8 @@ render_mode cull_disabled, blend_mix, depth_draw_never;
 // Per instance (MultiMesh custom data): x = metres along the road at the strip's start,
 // y = the strip's length, z = 1 when tidy, w = a seed.
 uniform sampler2D bed_tex : source_color, filter_linear_mipmap, repeat_enable;
-uniform vec3 bed = vec3(0.2, 0.14, 0.115);
-uniform vec3 dust = vec3(0.255, 0.185, 0.15);
+uniform vec3 bed = vec3(0.255, 0.195, 0.165);
+uniform vec3 dust = vec3(0.325, 0.25, 0.21);
 uniform float half_width = 2.8;
 // Blown sand (OchreLandAir sends these a few times a second).
 uniform float blow = 0.0;                   // 0 still air .. 1 a sand drift
