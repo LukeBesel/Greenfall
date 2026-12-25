@@ -3608,35 +3608,27 @@ msgstr ""
 "\n"
 "全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
 
-#: planet/planets/tidewell/mail_run.gd:360
+#: planet/planets/tidewell/mail_run.gd:387
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:449
-msgid "%s   haul the sack aboard"
-msgstr "%s   把邮袋拉上船"
-
-#: planet/planets/tidewell/mail_run.gd:454
-msgid "%s   raise the bell buoy"
-msgstr "%s   立起钟浮标"
-
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:526
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:526
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:540
+#: planet/planets/tidewell/mail_run.gd:602
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
@@ -3849,6 +3841,74 @@ msgstr "“替我跟灯塔说声晚安。”"
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "“如果你捡到了这个，就给我回信吧。我有的是时间。”"
+
+#: planet/planets/tidewell/mail_words.gd:43
+msgid "%s   haul the sack aboard"
+msgstr "%s   把邮袋拉上船"
+
+#: planet/planets/tidewell/mail_words.gd:45
+msgid "%s   fish out the lunch box"
+msgstr "%s   捞起饭盒"
+
+#: planet/planets/tidewell/mail_words.gd:47
+msgid "%s   pull the seat aboard"
+msgstr "%s   把座椅拉上船"
+
+#: planet/planets/tidewell/mail_words.gd:49 planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "%s   捡起玩具船"
+
+#: planet/planets/tidewell/mail_words.gd:51
+msgid "%s   haul in the flags"
+msgstr "%s   收起彩旗"
+
+#: planet/planets/tidewell/mail_words.gd:53
+msgid "%s   light the lamp buoy"
+msgstr "%s   点亮灯浮标"
+
+#: planet/planets/tidewell/mail_words.gd:54
+msgid "%s   raise the bell buoy"
+msgstr "%s   立起钟浮标"
+
+#: planet/planets/tidewell/mail_words.gd:62
+msgid "A lunch box with Mr. Haddow's name on it. Something with a beak has opened it."
+msgstr "一个写着哈多先生名字的饭盒。有什么长着喙的东西打开过它。"
+
+#: planet/planets/tidewell/mail_words.gd:63
+msgid "Another lunch box. The note inside says: \"For the gulls. Don't tell the harbour office.\""
+msgstr "又一个饭盒。里面的纸条写着：“给海鸥的。别告诉港务处。”"
+
+#: planet/planets/tidewell/mail_words.gd:67
+msgid "A seat from the ferry. Somebody scratched \"best view\" into the back."
+msgstr "渡轮上的一张座椅。有人在椅背上刻了“视野最好”。"
+
+#: planet/planets/tidewell/mail_words.gd:68
+msgid "Another ferry seat. The cushion was knitted by hand."
+msgstr "又一张渡轮座椅。坐垫是手工织的。"
+
+#: planet/planets/tidewell/mail_words.gd:69
+msgid "A third seat. That made room for six more people."
+msgstr "第三张座椅。这样就多腾出了六个人的位置。"
+
+#: planet/planets/tidewell/mail_words.gd:73
+msgid "A toy boat with a paper sail. On its side it says: Pim the First."
+msgstr "一艘挂着纸帆的玩具船。船身上写着：皮姆一号。"
+
+#: planet/planets/tidewell/mail_words.gd:74
+msgid "Another toy boat: Pim the Faster. It has a bigger sail."
+msgstr "又一艘玩具船：更快的皮姆号。它的帆更大。"
+
+#: planet/planets/tidewell/mail_words.gd:75
+msgid "The third toy boat: Pim the Unsinkable. It has been mended twice."
+msgstr "第三艘玩具船：永不沉没的皮姆号。它补过两次。"
+
+#: planet/planets/tidewell/mail_words.gd:79
+msgid "A string of flags. It goes from the mast to the bow."
+msgstr "一串彩旗。从桅杆一直挂到船头。"
+
+#: planet/planets/tidewell/mail_words.gd:80
+msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
+msgstr "另一串彩旗。现在它看起来像一艘有人在等的船了。"
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"
@@ -4687,10 +4747,6 @@ msgstr "转动灯"
 #: planet/planets/tidewell/wind_words.gd:13
 msgid "%s   set the crate upright"
 msgstr "%s   把箱子扶正"
-
-#: planet/planets/tidewell/wind_words.gd:14
-msgid "%s   pick up the toy boat"
-msgstr "%s   捡起玩具船"
 
 #: planet/planets/tidewell/wind_words.gd:15
 msgid "%s   pull the boots out"
@@ -36418,6 +36474,18 @@ msgstr "这里的船从前靠一口钟引路回家。我们来敲响它吧。"
 msgid "The bell is ringing. The outer islands can hear it."
 msgstr "钟声响起来了。外围的岛屿也能听见。"
 
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].title data/planets/tidewell/route.json:objectives[tw_mail_boat].short
+msgid "The mail boat"
+msgstr "邮船"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
+msgid "Seven letters and one old boat, Lumi. Let's see if she still sails."
+msgstr "七封信，一条旧船，Lumi。看看它还能不能开。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+msgid "The first letter is home, and the first bells are ringing."
+msgstr "第一封信到家了，第一批钟也响了。"
+
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].title
 msgid "The outer islands"
 msgstr "外围的岛屿"
@@ -36430,15 +36498,15 @@ msgstr "还有三座岛，Lumi。第一座岛上有个孩子给我们写过信�
 msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
 msgstr "Pim 的小山、渡口和海带林都醒了。"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].title
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].title
 msgid "The last mail"
 msgstr "最后一趟邮件"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
-msgid "The islands are awake. They only need somebody to sail between them."
-msgstr "岛屿都醒了。现在只缺一个人，开船在岛与岛之间来往。"
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].line
+msgid "The islands are awake, and three letters are left in the sack."
+msgstr "岛屿都醒了，袋子里还剩三封信。"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].done
 msgid "Every letter is home, and every bell on the sea is ringing."
 msgstr "每封信都到家了，海上的每一口钟都在响。"
 
@@ -36454,18 +36522,6 @@ msgstr "燕鸥一直在燕鸥礁上空盘旋。它们的雏鸟走失了，Lumi�
 msgid "The terns have landed. Every nest under the light is full."
 msgstr "燕鸥落下来了。灯下的每个窝都满满的。"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
-msgid "The foreman's rhyme"
-msgstr "工头的歌谣"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still leaking. Somebody has to close the valves."
-msgstr "旧罐头厂还在漏水。得有人去把阀门关上。"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The valves are shut, and the bay is clearing."
-msgstr "阀门都关上了，海湾也渐渐变清。"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
 msgstr "水下的歌声"
@@ -36477,6 +36533,18 @@ msgstr "听听电台，Lumi。有什么在唱歌，而且不是我们。"
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
 msgid "Three whales are out in deep water, and they are not quiet about it."
 msgstr "三头鲸鱼在深水里，而且一点也不安静。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr "工头的歌谣"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "旧罐头厂还在漏水。得有人去把阀门关上。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The valves are shut, and the bay is clearing."
+msgstr "阀门都关上了，海湾也渐渐变清。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -36490,18 +36558,6 @@ msgstr "红树会走路，Lumi。走得很慢。最开始这一段，我们来�
 msgid "Five islets are green, and their roots keep the sea clean."
 msgstr "五座小岛绿了，它们的根让大海保持干净。"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
-msgid "The lost ferry"
-msgstr "失踪的渡船"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
-msgid "The last ferry sailed into the fog. Let's find out where it went."
-msgstr "最后一班渡船开进了雾里。我们去查查它去了哪儿。"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
-msgid "The Marigold's bell hangs at the dock. Everyone got home."
-msgstr "金盏花号的钟挂在渡口。每个人都平安到家了。"
-
 #: data/planets/tidewell/chapters.json:chapters[tw_far].title
 msgid "The edge of the charts"
 msgstr "海图的边缘"
@@ -36513,6 +36569,18 @@ msgstr "还剩一座岛。海图到那里为止，最后的灯光也是。"
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "远海灯亮了。现在整片大海都能找到回家的路。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
+msgid "The lost ferry"
+msgstr "失踪的渡船"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
+msgid "The last ferry sailed into the fog. Let's find out where it went."
+msgstr "最后一班渡船开进了雾里。我们去查查它去了哪儿。"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
+msgid "The Marigold's bell hangs at the dock. Everyone got home."
+msgstr "金盏花号的钟挂在渡口。每个人都平安到家了。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_wind].title
 msgid "The big wind"
@@ -37094,6 +37162,34 @@ msgstr "清理标记的六角格。各基地的机器人也会帮忙。"
 msgid "The first islands are coming clean. You can see the shallows going green from the barge."
 msgstr "最先的几座岛正在变干净。从驳船上能看到浅滩正在变绿。"
 
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
+msgid "Get the old mail boat going"
+msgstr "启动旧邮船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "它就停在你第一座基地外的水面上。跟着标记走过去吧。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
+msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
+msgstr "着陆场外停着一艘旧邮船，Lumi。船上的邮袋还是满的。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
+msgid "Sail the mail to Coral Reach"
+msgstr "把邮件送到珊瑚水道"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
+msgid "Mail to Coral Reach"
+msgstr "送信：珊瑚水道"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
+msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
+msgstr "跟着软木浮标走。船会一路清理垃圾。把沉下去的钟立起来。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
+msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+msgstr "七封没人送的信。第一封是给珊瑚水道的。以前的船长靠钟声认路，我们把那些钟重新立起来吧。"
+
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
 msgstr "拥有 3 台 Dredger"
@@ -37121,6 +37217,22 @@ msgstr "工作台，“升级”页签。4 级后，盐田这里能建造更多�
 #: data/planets/tidewell/route.json:objectives[tw_base4].lines
 msgid "The salt works ran three shifts once. Build it up and it can run ours."
 msgstr "盐场以前一天三班倒。把它扩建起来，就够我们的队伍用了。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
+msgid "Sail the mail to North Quay"
+msgstr "把邮件送到北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
+msgid "Mail to North Quay"
+msgstr "送信：北码头"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc
+msgid "Raise the bells. The lunch boxes in the water belong to Mr. Haddow."
+msgstr "把钟立起来。水里的饭盒是哈多先生的。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
+msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+msgstr "听见了吗？一口钟响了，另一口在回应。下一封信是对一份投诉的答复。"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].text
 msgid "Grow the crew to fifteen robots"
@@ -37153,6 +37265,38 @@ msgstr "跟着标记找到更多垃圾。每清干净一个六角格，都是在
 #: data/planets/tidewell/route.json:objectives[tw_pct15].lines
 msgid "The crew at Coral Reach saw a blue fish under the pier, Lumi. The first one back."
 msgstr "珊瑚水道的队伍在栈桥下看到一条蓝色的鱼，Lumi。第一条回来的鱼。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
+msgid "Sail the mail to the Old Ferry Dock"
+msgstr "把邮件送到旧渡口"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
+msgid "Mail to the ferry dock"
+msgstr "送信：旧渡口"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc
+msgid "Raise the bells and pull the old ferry seats out of the water."
+msgstr "把钟立起来，再把旧渡轮座椅从水里拉上来。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
+msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+msgstr "我应该会喜欢哈多先生。这封上面盖着渡船的邮戳，Lumi。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
+msgid "Sail the mail to the Ore Barge"
+msgstr "把邮件送到矿石驳船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
+msgid "Mail to the Ore Barge"
+msgstr "送信：矿石驳船"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
+msgid "The longest stretch. Light the lamp buoys for the night shift."
+msgstr "最长的一段。为夜班的人点亮灯浮标。"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
+msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+msgstr "他们把座位拆了。原来大家就是这样离开的。去驳船吧，夜班的人还等着信呢。"
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].desc
 msgid "Workbench, Research tab. Keep a project running while you fly."
@@ -37194,82 +37338,6 @@ msgstr "在机器人舱建造第 4 台 Dredger。海带林需要清澈的水。"
 msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr "疏浚计划把海带林叫作“覆盖层”。我叫它“摇篮”。"
 
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
-msgid "Get the old mail boat going"
-msgstr "启动旧邮船"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
-msgid "The mail boat"
-msgstr "邮船"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker to it."
-msgstr "它就停在你第一座基地外的水面上。跟着标记走过去吧。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
-msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
-msgstr "着陆场外停着一艘旧邮船，Lumi。船上的邮袋还是满的。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
-msgid "Sail the mail to Coral Reach"
-msgstr "把邮件送到珊瑚水道"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
-msgid "Mail to Coral Reach"
-msgstr "送信：珊瑚水道"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
-msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
-msgstr "跟着软木浮标走。船会一路清理垃圾。把沉下去的钟立起来。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
-msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr "七封没人送的信。第一封是给珊瑚水道的。以前的船长靠钟声认路，我们把那些钟重新立起来吧。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
-msgid "Sail the mail to North Quay"
-msgstr "把邮件送到北码头"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
-msgid "Mail to North Quay"
-msgstr "送信：北码头"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
-msgid "Follow the floats, raise the bells and pick up the lost sacks."
-msgstr "跟着浮标走，把钟立起来，捡回丢失的邮袋。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
-msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-msgstr "听见了吗？一口钟响了，另一口在回应。下一封信是对一份投诉的答复。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
-msgid "Sail the mail to the Old Ferry Dock"
-msgstr "把邮件送到旧渡口"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
-msgid "Mail to the ferry dock"
-msgstr "送信：旧渡口"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
-msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-msgstr "我应该会喜欢哈多先生。这封上面盖着渡船的邮戳，Lumi。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
-msgid "Sail the mail to the Ore Barge"
-msgstr "把邮件送到矿石驳船"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
-msgid "Mail to the Ore Barge"
-msgstr "送信：矿石驳船"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
-msgid "The longest stretch. Raise the bells and pick up the lost sacks."
-msgstr "最长的一段路。把钟立起来，捡回丢失的邮袋。"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
-msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-msgstr "他们把座位拆了。原来大家就是这样离开的。去驳船吧，夜班的人还等着信呢。"
-
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
 msgstr "把邮件送到皮姆的小山"
@@ -37277,6 +37345,10 @@ msgstr "把邮件送到皮姆的小山"
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
 msgid "Mail to Pim's Hill"
 msgstr "送信：皮姆的小山"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
+msgid "Raise the bells and catch the toy boats. They go round in circles."
+msgstr "把钟立起来，抓住那些玩具船。它们一直在转圈。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
 msgid "The next letter has Pim's name on it. The writing is very large and very neat."
@@ -37307,8 +37379,8 @@ msgid "The last letter"
 msgstr "最后一封信"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
-msgid "Follow the floats back to your first base. One letter is left."
-msgstr "跟着浮标回到你的第一座基地。还剩一封信。"
+msgid "Haul in the flags and dress the boat. One letter is left."
+msgstr "收起彩旗，把船装扮起来。还剩一封信。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
@@ -38839,6 +38911,18 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "The islands are awake. They only need somebody to sail between them."
+#~ msgstr "岛屿都醒了。现在只缺一个人，开船在岛与岛之间来往。"
+
+#~ msgid "Follow the floats, raise the bells and pick up the lost sacks."
+#~ msgstr "跟着浮标走，把钟立起来，捡回丢失的邮袋。"
+
+#~ msgid "The longest stretch. Raise the bells and pick up the lost sacks."
+#~ msgstr "最长的一段路。把钟立起来，捡回丢失的邮袋。"
+
+#~ msgid "Follow the floats back to your first base. One letter is left."
+#~ msgstr "跟着浮标回到你的第一座基地。还剩一封信。"
 
 #~ msgid "Here comes the tide, Lumi. Nothing in it but water."
 #~ msgstr "涨潮了，Lumi。里面除了水，什么都没有。"

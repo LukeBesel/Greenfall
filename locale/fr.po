@@ -3608,35 +3608,27 @@ msgstr ""
 "\n"
 "Tout le monde est descendu. Compté deux fois. On nous a menés droit au grand navire. Laissez ce vieux bateau se reposer."
 
-#: planet/planets/tidewell/mail_run.gd:360
+#: planet/planets/tidewell/mail_run.gd:387
 msgid "%s   step off"
 msgstr "%s   descendre du bateau"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   get the mail boat going"
 msgstr "%s   remettre le bateau postal en marche"
 
-#: planet/planets/tidewell/mail_run.gd:361
+#: planet/planets/tidewell/mail_run.gd:388
 msgid "%s   take the wheel"
 msgstr "%s   prendre la barre"
 
-#: planet/planets/tidewell/mail_run.gd:449
-msgid "%s   haul the sack aboard"
-msgstr "%s   hisser le sac à bord"
-
-#: planet/planets/tidewell/mail_run.gd:454
-msgid "%s   raise the bell buoy"
-msgstr "%s   relever la bouée à cloche"
-
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:526
 msgid "%s   open the letter box"
 msgstr "%s   ouvrir la boîte aux lettres"
 
-#: planet/planets/tidewell/mail_run.gd:465
+#: planet/planets/tidewell/mail_run.gd:526
 msgid "%s   post the letter"
 msgstr "%s   poster la lettre"
 
-#: planet/planets/tidewell/mail_run.gd:540
+#: planet/planets/tidewell/mail_run.gd:602
 msgid "A postcard: %s"
 msgstr "Une carte postale : %s"
 
@@ -3849,6 +3841,74 @@ msgstr "« Souhaite bonne nuit au phare de ma part. »"
 #: planet/planets/tidewell/mail_words.gd:35
 msgid "\"If you find this, write back. I have all the time in the world.\""
 msgstr "« Si tu trouves cette carte, réponds-moi. J'ai tout mon temps. »"
+
+#: planet/planets/tidewell/mail_words.gd:43
+msgid "%s   haul the sack aboard"
+msgstr "%s   hisser le sac à bord"
+
+#: planet/planets/tidewell/mail_words.gd:45
+msgid "%s   fish out the lunch box"
+msgstr "%s   repêcher la boîte à déjeuner"
+
+#: planet/planets/tidewell/mail_words.gd:47
+msgid "%s   pull the seat aboard"
+msgstr "%s   hisser le siège à bord"
+
+#: planet/planets/tidewell/mail_words.gd:49 planet/planets/tidewell/wind_words.gd:14
+msgid "%s   pick up the toy boat"
+msgstr "%s   ramasser le petit bateau"
+
+#: planet/planets/tidewell/mail_words.gd:51
+msgid "%s   haul in the flags"
+msgstr "%s   remonter les fanions"
+
+#: planet/planets/tidewell/mail_words.gd:53
+msgid "%s   light the lamp buoy"
+msgstr "%s   allumer la bouée lumineuse"
+
+#: planet/planets/tidewell/mail_words.gd:54
+msgid "%s   raise the bell buoy"
+msgstr "%s   relever la bouée à cloche"
+
+#: planet/planets/tidewell/mail_words.gd:62
+msgid "A lunch box with Mr. Haddow's name on it. Something with a beak has opened it."
+msgstr "Une boîte à déjeuner au nom de M. Haddow. Quelque chose avec un bec l'a ouverte."
+
+#: planet/planets/tidewell/mail_words.gd:63
+msgid "Another lunch box. The note inside says: \"For the gulls. Don't tell the harbour office.\""
+msgstr "Une autre boîte à déjeuner. Le mot à l'intérieur dit : « Pour les mouettes. Pas un mot au bureau du port. »"
+
+#: planet/planets/tidewell/mail_words.gd:67
+msgid "A seat from the ferry. Somebody scratched \"best view\" into the back."
+msgstr "Un siège du ferry. Quelqu'un a gravé « la plus belle vue » sur le dossier."
+
+#: planet/planets/tidewell/mail_words.gd:68
+msgid "Another ferry seat. The cushion was knitted by hand."
+msgstr "Un autre siège du ferry. Le coussin a été tricoté à la main."
+
+#: planet/planets/tidewell/mail_words.gd:69
+msgid "A third seat. That made room for six more people."
+msgstr "Un troisième siège. Cela a fait de la place pour six personnes de plus."
+
+#: planet/planets/tidewell/mail_words.gd:73
+msgid "A toy boat with a paper sail. On its side it says: Pim the First."
+msgstr "Un petit bateau à voile de papier. Sur le côté, on lit : Pim Premier."
+
+#: planet/planets/tidewell/mail_words.gd:74
+msgid "Another toy boat: Pim the Faster. It has a bigger sail."
+msgstr "Un autre petit bateau : Pim le Plus Rapide. Sa voile est plus grande."
+
+#: planet/planets/tidewell/mail_words.gd:75
+msgid "The third toy boat: Pim the Unsinkable. It has been mended twice."
+msgstr "Le troisième petit bateau : Pim l'Insubmersible. Il a été réparé deux fois."
+
+#: planet/planets/tidewell/mail_words.gd:79
+msgid "A string of flags. It goes from the mast to the bow."
+msgstr "Une guirlande de fanions. Elle va du mât à la proue."
+
+#: planet/planets/tidewell/mail_words.gd:80
+msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
+msgstr "L'autre guirlande de fanions. Maintenant, on dirait un bateau que quelqu'un attend."
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"
@@ -4687,10 +4747,6 @@ msgstr "tourner la lumière"
 #: planet/planets/tidewell/wind_words.gd:13
 msgid "%s   set the crate upright"
 msgstr "%s   redresser la caisse"
-
-#: planet/planets/tidewell/wind_words.gd:14
-msgid "%s   pick up the toy boat"
-msgstr "%s   ramasser le petit bateau"
 
 #: planet/planets/tidewell/wind_words.gd:15
 msgid "%s   pull the boots out"
@@ -36452,6 +36508,18 @@ msgstr "Ici, une cloche guidait les bateaux jusqu'au port. Faisons-la sonner."
 msgid "The bell is ringing. The outer islands can hear it."
 msgstr "La cloche sonne. Les îles du large l'entendent."
 
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].title data/planets/tidewell/route.json:objectives[tw_mail_boat].short
+msgid "The mail boat"
+msgstr "Le bateau postal"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
+msgid "Seven letters and one old boat, Lumi. Let's see if she still sails."
+msgstr "Sept lettres et un vieux bateau, Lumi. Voyons s'il navigue encore."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+msgid "The first letter is home, and the first bells are ringing."
+msgstr "La première lettre est arrivée, et les premières cloches sonnent."
+
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].title
 msgid "The outer islands"
 msgstr "Les îles du large"
@@ -36464,15 +36532,15 @@ msgstr "Encore trois îles, Lumi. Un enfant nous a écrit de la première."
 msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
 msgstr "La Colline de Pim, l'embarcadère et les forêts d'algues sont réveillés."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].title
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].title
 msgid "The last mail"
 msgstr "Le dernier courrier"
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].line
-msgid "The islands are awake. They only need somebody to sail between them."
-msgstr "Les îles sont réveillées. Il manque juste quelqu'un pour naviguer entre elles."
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].line
+msgid "The islands are awake, and three letters are left in the sack."
+msgstr "Les îles sont réveillées, et il reste trois lettres dans le sac."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_mail].done
+#: data/planets/tidewell/chapters.json:chapters[tw_letters].done
 msgid "Every letter is home, and every bell on the sea is ringing."
 msgstr "Chaque lettre est arrivée, et toutes les cloches de la mer sonnent."
 
@@ -36488,18 +36556,6 @@ msgstr "Les sternes tournent sans cesse au-dessus des Rochers des Sternes. Leurs
 msgid "The terns have landed. Every nest under the light is full."
 msgstr "Les sternes se sont posées. Tous les nids sous le feu sont pleins."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
-msgid "The foreman's rhyme"
-msgstr "La comptine du contremaître"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
-msgid "The old cannery is still leaking. Somebody has to close the valves."
-msgstr "La vieille conserverie fuit encore. Quelqu'un doit fermer les vannes."
-
-#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
-msgid "The valves are shut, and the bay is clearing."
-msgstr "Les vannes sont fermées, et la baie s'éclaircit."
-
 #: data/planets/tidewell/chapters.json:chapters[tw_song].title
 msgid "The song under the water"
 msgstr "Le chant sous l'eau"
@@ -36511,6 +36567,18 @@ msgstr "Écoute la radio, Lumi. Quelque chose chante, et ce n'est pas nous."
 #: data/planets/tidewell/chapters.json:chapters[tw_song].done
 msgid "Three whales are out in deep water, and they are not quiet about it."
 msgstr "Trois baleines sont au large, en eau profonde, et elles ne sont pas discrètes."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].title
+msgid "The foreman's rhyme"
+msgstr "La comptine du contremaître"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].line
+msgid "The old cannery is still leaking. Somebody has to close the valves."
+msgstr "La vieille conserverie fuit encore. Quelqu'un doit fermer les vannes."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_cannery].done
+msgid "The valves are shut, and the bay is clearing."
+msgstr "Les vannes sont fermées, et la baie s'éclaircit."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].title
 msgid "The walking forest"
@@ -36524,18 +36592,6 @@ msgstr "Les palétuviers marchent, Lumi. Très lentement. Portons-les pour les p
 msgid "Five islets are green, and their roots keep the sea clean."
 msgstr "Cinq îlots sont verts, et leurs racines gardent la mer propre."
 
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
-msgid "The lost ferry"
-msgstr "Le ferry perdu"
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
-msgid "The last ferry sailed into the fog. Let's find out where it went."
-msgstr "Le dernier ferry est parti dans le brouillard. Voyons où il est allé."
-
-#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
-msgid "The Marigold's bell hangs at the dock. Everyone got home."
-msgstr "La cloche du Marigold est au quai. Tout le monde est bien rentré."
-
 #: data/planets/tidewell/chapters.json:chapters[tw_far].title
 msgid "The edge of the charts"
 msgstr "Le bord des cartes"
@@ -36547,6 +36603,18 @@ msgstr "Il reste une île. Les cartes s'arrêtent là, et la dernière lumière 
 #: data/planets/tidewell/chapters.json:chapters[tw_far].done
 msgid "The Far Light is shining. Now the whole sea can find its way home."
 msgstr "Le Feu du large brille. Maintenant, toute la mer peut retrouver le chemin de la maison."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].title
+msgid "The lost ferry"
+msgstr "Le ferry perdu"
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].line
+msgid "The last ferry sailed into the fog. Let's find out where it went."
+msgstr "Le dernier ferry est parti dans le brouillard. Voyons où il est allé."
+
+#: data/planets/tidewell/chapters.json:chapters[tw_lost].done
+msgid "The Marigold's bell hangs at the dock. Everyone got home."
+msgstr "La cloche du Marigold est au quai. Tout le monde est bien rentré."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_wind].title
 msgid "The big wind"
@@ -37128,6 +37196,34 @@ msgstr "Dégage l'hexagone marqué. Les robots de chaque base aident aussi."
 msgid "The first islands are coming clean. You can see the shallows going green from the barge."
 msgstr "Les premières îles redeviennent propres. Depuis la péniche, on voit les hauts-fonds verdir."
 
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
+msgid "Get the old mail boat going"
+msgstr "Remets le vieux bateau postal en marche"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
+msgid "It lies on the water off your first base. Follow the marker to it."
+msgstr "Il est sur l'eau, au large de ta première base. Suis le repère jusqu'à lui."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
+msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
+msgstr "Il y a un vieux bateau postal au large de la base, Lumi. Ses sacs sont encore pleins."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
+msgid "Sail the mail to Coral Reach"
+msgstr "Apporte le courrier à la Passe du Corail"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
+msgid "Mail to Coral Reach"
+msgstr "Courrier : Passe du Corail"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
+msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
+msgstr "Suis les flotteurs de liège. Le bateau nettoie sur son passage. Relève les cloches coulées."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
+msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+msgstr "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Le vieux capitaine se guidait aux cloches, alors relevons-les."
+
 #: data/planets/tidewell/route.json:objectives[tw_dredger_3].text
 msgid "Run three Dredgers"
 msgstr "Fais travailler trois Dredgers"
@@ -37155,6 +37251,22 @@ msgstr "Établi, onglet Améliorations. Le niveau 4 permet de construire plus de
 #: data/planets/tidewell/route.json:objectives[tw_base4].lines
 msgid "The salt works ran three shifts once. Build it up and it can run ours."
 msgstr "Les salines tournaient autrefois en trois équipes. Agrandis-les et elles feront vivre la nôtre."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
+msgid "Sail the mail to North Quay"
+msgstr "Apporte le courrier au Quai Nord"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
+msgid "Mail to North Quay"
+msgstr "Courrier : Quai Nord"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc
+msgid "Raise the bells. The lunch boxes in the water belong to Mr. Haddow."
+msgstr "Relève les cloches. Les boîtes à déjeuner dans l'eau sont à M. Haddow."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
+msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+msgstr "Tu entends ? Une cloche, et une autre qui répond. La prochaine lettre répond à une plainte."
 
 #: data/planets/tidewell/route.json:objectives[tw_crew15].text
 msgid "Grow the crew to fifteen robots"
@@ -37187,6 +37299,38 @@ msgstr "Suis le repère vers d'autres déchets. Chaque hexagone propre aide le r
 #: data/planets/tidewell/route.json:objectives[tw_pct15].lines
 msgid "The crew at Coral Reach saw a blue fish under the pier, Lumi. The first one back."
 msgstr "L'équipe de la Passe du Corail a vu un poisson bleu sous la jetée, Lumi. Le premier à revenir."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
+msgid "Sail the mail to the Old Ferry Dock"
+msgstr "Apporte le courrier à l'Ancien Embarcadère"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
+msgid "Mail to the ferry dock"
+msgstr "Courrier : embarcadère"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc
+msgid "Raise the bells and pull the old ferry seats out of the water."
+msgstr "Relève les cloches et sors de l'eau les vieux sièges du ferry."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
+msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+msgstr "M. Haddow m'aurait plu. Celle-ci porte le tampon du ferry, Lumi."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
+msgid "Sail the mail to the Ore Barge"
+msgstr "Apporte le courrier à la Péniche de Minerai"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
+msgid "Mail to the Ore Barge"
+msgstr "Courrier : la Péniche"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
+msgid "The longest stretch. Light the lamp buoys for the night shift."
+msgstr "La plus longue étape. Allume les bouées lumineuses pour l'équipe de nuit."
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
+msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+msgstr "Ils ont enlevé les sièges. C'est donc comme ça que tout le monde a pu partir. En route pour la péniche. L'équipe de nuit attend son courrier."
 
 #: data/planets/tidewell/route.json:objectives[tw_research8].desc
 msgid "Workbench, Research tab. Keep a project running while you fly."
@@ -37228,82 +37372,6 @@ msgstr "Construis un quatrième Dredger dans une baie à robots. Les forêts d'a
 msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr "Pour le planning de dragage, les forêts d'algues étaient des déblais. Pour moi, c'est une nurserie."
 
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
-msgid "Get the old mail boat going"
-msgstr "Remets le vieux bateau postal en marche"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].short
-msgid "The mail boat"
-msgstr "Le bateau postal"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].desc
-msgid "It lies on the water off your first base. Follow the marker to it."
-msgstr "Il est sur l'eau, au large de ta première base. Suis le repère jusqu'à lui."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_boat].lines
-msgid "There is an old mail boat off the landing, Lumi. Its sacks are still full."
-msgstr "Il y a un vieux bateau postal au large de la base, Lumi. Ses sacs sont encore pleins."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].text
-msgid "Sail the mail to Coral Reach"
-msgstr "Apporte le courrier à la Passe du Corail"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].short
-msgid "Mail to Coral Reach"
-msgstr "Courrier : Passe du Corail"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].desc
-msgid "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells."
-msgstr "Suis les flotteurs de liège. Le bateau nettoie sur son passage. Relève les cloches coulées."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
-msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Le vieux capitaine se guidait aux cloches, alors relevons-les."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
-msgid "Sail the mail to North Quay"
-msgstr "Apporte le courrier au Quai Nord"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].short
-msgid "Mail to North Quay"
-msgstr "Courrier : Quai Nord"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].desc data/planets/tidewell/route.json:objectives[tw_mail_ferry].desc data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
-msgid "Follow the floats, raise the bells and pick up the lost sacks."
-msgstr "Suis les flotteurs, relève les cloches et récupère les sacs perdus."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_quay].lines
-msgid "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-msgstr "Tu entends ? Une cloche, et une autre qui répond. La prochaine lettre répond à une plainte."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].text
-msgid "Sail the mail to the Old Ferry Dock"
-msgstr "Apporte le courrier à l'Ancien Embarcadère"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].short
-msgid "Mail to the ferry dock"
-msgstr "Courrier : embarcadère"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_ferry].lines
-msgid "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-msgstr "M. Haddow m'aurait plu. Celle-ci porte le tampon du ferry, Lumi."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].text
-msgid "Sail the mail to the Ore Barge"
-msgstr "Apporte le courrier à la Péniche de Minerai"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].short
-msgid "Mail to the Ore Barge"
-msgstr "Courrier : la Péniche"
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].desc
-msgid "The longest stretch. Raise the bells and pick up the lost sacks."
-msgstr "Le plus long trajet. Relève les cloches et récupère les sacs perdus."
-
-#: data/planets/tidewell/route.json:objectives[tw_mail_barge].lines
-msgid "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-msgstr "Ils ont enlevé les sièges. C'est donc comme ça que tout le monde a pu partir. En route pour la péniche. L'équipe de nuit attend son courrier."
-
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
 msgstr "Apporte le courrier à la Colline de Pim"
@@ -37311,6 +37379,10 @@ msgstr "Apporte le courrier à la Colline de Pim"
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].short
 msgid "Mail to Pim's Hill"
 msgstr "Courrier : Colline de Pim"
+
+#: data/planets/tidewell/route.json:objectives[tw_mail_hill].desc
+msgid "Raise the bells and catch the toy boats. They go round in circles."
+msgstr "Relève les cloches et attrape les petits bateaux. Ils tournent en rond."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].lines
 msgid "The next letter has Pim's name on it. The writing is very large and very neat."
@@ -37341,8 +37413,8 @@ msgid "The last letter"
 msgstr "La dernière lettre"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].desc
-msgid "Follow the floats back to your first base. One letter is left."
-msgstr "Suis les flotteurs jusqu'à ta première base. Il reste une lettre."
+msgid "Haul in the flags and dress the boat. One letter is left."
+msgstr "Remonte les fanions et décore le bateau. Il reste une lettre."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_home].lines
 msgid "I can hear it up here, Lumi. Every crew on the sea has stopped to listen. One letter left, and the box is at home."
@@ -38873,6 +38945,18 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "The islands are awake. They only need somebody to sail between them."
+#~ msgstr "Les îles sont réveillées. Il manque juste quelqu'un pour naviguer entre elles."
+
+#~ msgid "Follow the floats, raise the bells and pick up the lost sacks."
+#~ msgstr "Suis les flotteurs, relève les cloches et récupère les sacs perdus."
+
+#~ msgid "The longest stretch. Raise the bells and pick up the lost sacks."
+#~ msgstr "Le plus long trajet. Relève les cloches et récupère les sacs perdus."
+
+#~ msgid "Follow the floats back to your first base. One letter is left."
+#~ msgstr "Suis les flotteurs jusqu'à ta première base. Il reste une lettre."
 
 #~ msgid "Here comes the tide, Lumi. Nothing in it but water."
 #~ msgstr "Voilà la marée, Lumi. Rien que de l'eau."

@@ -72,18 +72,18 @@
       "done": "The terns have landed. Every nest under the light is full."
     },
     {
-      "id": "tw_cannery",
-      "title": "The foreman's rhyme",
-      "starts_at": "hub_fly_11",
-      "line": "The old cannery is still leaking. Somebody has to close the valves.",
-      "done": "The valves are shut, and the bay is clearing."
-    },
-    {
       "id": "tw_song",
       "title": "The song under the water",
       "starts_at": "tw_song_boat",
       "line": "Listen to the radio, Lumi. Something is singing, and it isn't us.",
       "done": "Three whales are out in deep water, and they are not quiet about it."
+    },
+    {
+      "id": "tw_cannery",
+      "title": "The foreman's rhyme",
+      "starts_at": "hub_fly_11",
+      "line": "The old cannery is still leaking. Somebody has to close the valves.",
+      "done": "The valves are shut, and the bay is clearing."
     },
     {
       "id": "tw_grove",
@@ -93,18 +93,18 @@
       "done": "Five islets are green, and their roots keep the sea clean."
     },
     {
-      "id": "tw_lost",
-      "title": "The lost ferry",
-      "starts_at": "tw_lost_log",
-      "line": "The last ferry sailed into the fog. Let's find out where it went.",
-      "done": "The Marigold's bell hangs at the dock. Everyone got home."
-    },
-    {
       "id": "tw_far",
       "title": "The edge of the charts",
       "starts_at": "hub_fly_12",
       "line": "One island left. The charts stop there, and so did the last light.",
       "done": "The Far Light is shining. Now the whole sea can find its way home."
+    },
+    {
+      "id": "tw_lost",
+      "title": "The lost ferry",
+      "starts_at": "tw_lost_log",
+      "line": "The last ferry sailed into the fog. Let's find out where it went.",
+      "done": "The Marigold's bell hangs at the dock. Everyone got home."
     },
     {
       "id": "tw_wind",

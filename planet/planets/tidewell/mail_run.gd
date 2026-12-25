@@ -512,6 +512,7 @@ func _sail_round(n: Node3D, look: Node3D) -> void:
 	var hub := Node3D.new()
 	n.add_child(hub)
 	look.reparent(hub, false)
+	look.rotation.y = PI  # bow first
 	hub.create_tween().set_loops().tween_property(hub, "rotation:y", TAU, float(cfg["toy_round_s"])).from(0.0)
 
 
