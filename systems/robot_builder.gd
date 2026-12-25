@@ -225,9 +225,20 @@ static func trait_of(r: Robot) -> String:
 	return r.trait_id
 
 
-## Recompute a robot's stat multipliers from its build + trait (Robot.stat reads build_mods).
+## Recompute a robot's stat multipliers from its build + trait (Robot.stat reads build_mods). A set
+## its whole kind wears already counts in Economy.stat (Designs.set_mult): never twice.
 static func refresh_mods(r: Robot) -> void:
-	r.build_mods = concrete_mods(r.build, trait_of(r))
+	var t := trait_of(r)
+	r.build_mods = {} if has_set(RobotDesign.parts(r.type_id)) else concrete_mods(r.build, t)
+
+
+## A part's text on its Locker card. A Settler part also says what the whole set gives.
+static func part_text(id: String) -> String:
+	var p: Dictionary = part(id)
+	var out: String = TranslationServer.translate(str(p.get("desc", "")))
+	if p.has("set") and not Designs.looks_only():
+		out += "\n" + TranslationServer.translate(str(cfg()["set_bonus"]["desc"]))
+	return out
 
 
 ## Called from Robot.rebuild_visual: fit the part meshes, the name tag and the personality node.
