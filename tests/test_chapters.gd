@@ -304,7 +304,7 @@ func test_a_chapter_wren_cannot_reach_shows_on_the_card_alone() -> void:
 	o._hold = 0.0
 	o._narrate()
 	assert_eq(o._chapter_due, -1, "dropped, not kept for later")
-	GameState.flags["signal_tower"] = 1  # the tower goes up later: her chapter line does not come late
+	GameState.flags["signal_tower"] = 1  # the tower goes up later: his chapter line does not come late
 	o._narrate()
 	assert_false(_texts((w.get("wren") as Wren)._queue).has("Power's back. Now a signal, so we can talk."))
 	await wait_seconds(Objectives.NEXT_DELAY_S + 0.1)

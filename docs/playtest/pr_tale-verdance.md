@@ -2,7 +2,7 @@ Requested by Lucas
 
 # Verdance: the story read through, 23 lines put right, and one small new thread
 
-Not READY yet: the tests are still in the queue, and it needs a review.
+Not READY yet: the tests are asked for but have no result yet, and it needs a review.
 
 ## New: what the Settlers want to see first
 
@@ -45,7 +45,7 @@ Verdance has nine chapters now instead of seven. No goal, price, reward or step 
 ## Small wrong sentences (job C11)
 
 - **Five sentences named the key "E"** on the card of the parcels between planets: `data/parcels/anvil_ice.json` (`push_why`), `rime_moss.json` (`turn_why`, `free_why`), `tidewell_lens.json` (`cloudy_why`, `turn_why`). That is wrong with a controller or a changed key. They say `{interact}` now, and the card puts the player's own key there: "[E]" on the keyboard, "[A]" on an Xbox controller. No parcel text did this before; other card texts do.
-- **WREN is "he"** in `banter.json` ("He sees everything.") and `codex.json` ("He has read it every morning"). Both are right and stay: `docs/DECISIONS.md` says "Lumi and WREN are male". The one "she" a player can still read is named below.
+- **WREN is "he"** in `banter.json` ("He sees everything.") and `codex.json` ("He has read it every morning"). Both are right and stay: WREN is "he" in every language. The note in `homeward.json` and a comment in `tests/test_chapters.gd` said "she" and "her", and are put right here. No text of this branch calls WREN "she" any more.
 - "Roll 1 km." and "Roll 10 km." were already gone from the game. So were the Ochre lines that say "Dig".
 
 All new words are in `tools/words/new/playtest-tale-verdance.json` in six languages. Until they are merged, the new lines show in English.
@@ -58,7 +58,9 @@ The branch `team/playtest-key-names` held a first version of the key repair. It 
 
 ## Tested
 
-Nothing yet: the tests are waiting for their turn.
+No game test has run yet. These are asked for and wait in the queue: `test_tale_verdance`, `test_texts_name_no_key`, `test_chapters`, `test_banter`, `test_story_reasons`, `test_story_arc`, `test_late_eggs`, `test_curiosities`, `test_wren`, `test_visions`, `test_find_everything`, `test_ledger_gone`, `test_planet_words`, `test_l10n`, `test_hub_plan`, `test_bughunt_codex_text`, `test_parcel_anvil_ice`, `test_parcel_rime_moss`, `test_parcel_tidewell_lens`, `test_world_parcels`, `test_homeward`.
+
+A script (not the game) checked the words file: all 45 texts have six languages, and every `{name}`, `{interact}` and `%d` is there in each.
 
 ## UNTESTED
 
@@ -68,7 +70,7 @@ Nothing yet: the tests are waiting for their turn.
 
 ## Seen on the way, not changed (other people's files)
 
-- `systems/camp/hub_builds.gd:218` says "Each level makes her clearer" about WREN, who is "he" (`docs/DECISIONS.md:5`). `tests/test_play_messages.gd:161` keeps it that way with the note "WREN is she", so both must change together. The German text already says "ihn". `docs/STORY_VERDANCE.md` also says "she".
+- Three notes for writers still call WREN "she": the first lines of `data/signal_tower.json` and `data/research.json` (line 7), and `docs/STORY_ARC.md:29`. No player sees them.
 - `story/eggs.gd`: a curiosity found by walking up to it never gets WREN's line, so the lines for the mural, the cairn, the bonsai, the hopscotch, the welcome banner and the tin are never heard.
 - A search found no code that says these pools in `data/wren_lines.json`: `night`, `low_core`, `core_25`, `core_50`, `core_75`, `frontier_*`, `cradle_pad`, `cradle_complete`.
 
