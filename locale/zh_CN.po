@@ -635,31 +635,31 @@ msgstr "还没有打包机。先去垃圾桶那里倒空胸舱吧。"
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "垃圾桶现在只收捆包。按 [%s] 压一个，放到磅秤上。"
 
-#: fauna/fauna.gd:2793
+#: fauna/fauna.gd:2826
 msgid "E   pet %s"
 msgstr "E   摸摸%s"
 
-#: fauna/fauna.gd:2794
+#: fauna/fauna.gd:2827
 msgid "E   pet the cat"
 msgstr "E   摸摸猫咪"
 
-#: fauna/fauna.gd:2852
+#: fauna/fauna.gd:2885
 msgid "E   scatter crumbs for the birds"
 msgstr "E   给鸟儿撒面包屑"
 
-#: fauna/fauna.gd:2900
+#: fauna/fauna.gd:2933
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 
-#: fauna/fauna.gd:2971
+#: fauna/fauna.gd:3004
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你归她了。来认识一下%s吧。她现在住在这座基地。"
 
-#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:902
+#: fauna/fauna.gd:3439 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
-#: fauna/fauna.gd:3491 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3527 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
@@ -4702,151 +4702,151 @@ msgstr "箱子不动了。不管里面是什么，都安全了。"
 msgid "%s   latch the shutter"
 msgstr "%s   扣上护窗"
 
-#: planet/planets/tidewell/wind_watch.gd:124
+#: planet/planets/tidewell/wind_watch.gd:125
 msgid "The tide is over the flats. From up here it is all sea."
 msgstr "潮水漫过了浅滩。从这上面看，到处都是海。"
 
-#: planet/planets/tidewell/wind_watch.gd:125
+#: planet/planets/tidewell/wind_watch.gd:126
 msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
 msgstr "还在外面的，都会找这盏灯。你来转，Lumi。我来听。"
 
-#: planet/planets/tidewell/wind_watch.gd:128
+#: planet/planets/tidewell/wind_watch.gd:129
 msgid "Still blowing. Somebody is still out there."
 msgstr "风还在刮。外面还有谁在。"
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "Further left."
 msgstr "再往左。"
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "Further right."
 msgstr "再往右。"
 
-#: planet/planets/tidewell/wind_watch.gd:163
+#: planet/planets/tidewell/wind_watch.gd:164
 msgid "You are nearly on them."
 msgstr "就快照到了。"
 
-#: planet/planets/tidewell/wind_watch.gd:172
+#: planet/planets/tidewell/wind_watch.gd:173
 msgid "They are waiting for the light. There is no hurry."
 msgstr "它们在等灯光。不着急。"
 
-#: planet/planets/tidewell/wind_watch.gd:188
+#: planet/planets/tidewell/wind_watch.gd:189
 msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
 msgstr "露丝的日志：“今晚数了灯。十一条船，都回来了。我数了两遍，因为我喜欢这个数。”"
 
-#: planet/planets/tidewell/wind_watch.gd:189
+#: planet/planets/tidewell/wind_watch.gd:190
 msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
 msgstr "露丝的日志：“糟糕的一夜。一点钟回来了十条。第十一条想先把汤喝完。”"
 
-#: planet/planets/tidewell/wind_watch.gd:190
+#: planet/planets/tidewell/wind_watch.gd:191
 msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
 msgstr "露丝的日志：“他们问我为什么不睡。我问他们，不然谁来数。”"
 
-#: planet/planets/tidewell/wind_watch.gd:201
+#: planet/planets/tidewell/wind_watch.gd:202
 msgid "Lower the light a moment. Look at the horizon."
 msgstr "把灯放低一会儿。看看海平线。"
 
-#: planet/planets/tidewell/wind_watch.gd:211
+#: planet/planets/tidewell/wind_watch.gd:212
 msgid "Those are the islands you made ready. Every lamp is still burning."
 msgstr "那些是你准备好的岛。每盏灯都还亮着。"
 
-#: planet/planets/tidewell/wind_watch.gd:214
+#: planet/planets/tidewell/wind_watch.gd:215
 msgid "And one more. The Far Light is with us tonight."
 msgstr "还有一盏。今晚远海灯也陪着我们。"
 
-#: planet/planets/tidewell/wind_watch.gd:230
+#: planet/planets/tidewell/wind_watch.gd:231
 msgid "The wind is going round. That was the worst of it."
 msgstr "风向在变。最糟的已经过去了。"
 
-#: planet/planets/tidewell/wind_watch.gd:234
+#: planet/planets/tidewell/wind_watch.gd:235
 msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
 msgstr "露丝的日志：“早上。都回来了。我去睡了。”"
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, somewhere to the left."
 msgstr "听。燕鸥，在左边什么地方。"
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, somewhere to the right."
 msgstr "听。燕鸥，在右边什么地方。"
 
-#: planet/planets/tidewell/wind_watch.gd:271
+#: planet/planets/tidewell/wind_watch.gd:272
 msgid "Listen. Terns, straight ahead."
 msgstr "听。燕鸥，就在正前方。"
 
-#: planet/planets/tidewell/wind_watch.gd:272
+#: planet/planets/tidewell/wind_watch.gd:273
 msgid "They see it. Keep the light on them and they will follow it in."
 msgstr "它们看见了。一直照着，它们就会跟着光回来。"
 
-#: planet/planets/tidewell/wind_watch.gd:273
+#: planet/planets/tidewell/wind_watch.gd:274
 msgid "Eight terns on the railing. They do not look grateful. Terns never do."
 msgstr "栏杆上有八只燕鸥。看不出感激的样子。燕鸥从来都这样。"
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, far to the left. That is no star."
 msgstr "一盏小灯，在左边很远的地方。那不是星星。"
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, far to the right. That is no star."
 msgstr "一盏小灯，在右边很远的地方。那不是星星。"
 
-#: planet/planets/tidewell/wind_watch.gd:275
+#: planet/planets/tidewell/wind_watch.gd:276
 msgid "A small lamp, straight ahead. That is no star."
 msgstr "一盏小灯，就在正前方。那不是星星。"
 
-#: planet/planets/tidewell/wind_watch.gd:276
+#: planet/planets/tidewell/wind_watch.gd:277
 msgid "Two Skimmers on a raft. They were told to be home by four."
 msgstr "木筏上有两台 Skimmer。说好四点前回家的。"
 
-#: planet/planets/tidewell/wind_watch.gd:277
+#: planet/planets/tidewell/wind_watch.gd:278
 msgid "The raft is in. Both of them say this was the plan."
 msgstr "木筏到了。它们俩都说，这是计划好的。"
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, to the left. Slow, and very large."
 msgstr "有什么在呼吸，在左边。很慢，也很大。"
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, to the right. Slow, and very large."
 msgstr "有什么在呼吸，在右边。很慢，也很大。"
 
-#: planet/planets/tidewell/wind_watch.gd:279
+#: planet/planets/tidewell/wind_watch.gd:280
 msgid "Something is breathing, straight ahead. Slow, and very large."
 msgstr "有什么在呼吸，就在正前方。很慢，也很大。"
 
-#: planet/planets/tidewell/wind_watch.gd:280
+#: planet/planets/tidewell/wind_watch.gd:281
 msgid "A mother and her calf. The calf follows the light, and she follows the calf."
 msgstr "是鲸鱼妈妈和它的孩子。孩子跟着光，妈妈跟着孩子。"
 
-#: planet/planets/tidewell/wind_watch.gd:281
+#: planet/planets/tidewell/wind_watch.gd:282
 msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
 msgstr "它们会在这里避风休息。布拉姆曾说那是块石头。那不是石头。"
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, to the left. Something is blinking."
 msgstr "等等。很远的地方，在左边。有什么在闪。"
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, to the right. Something is blinking."
 msgstr "等等。很远的地方，在右边。有什么在闪。"
 
-#: planet/planets/tidewell/wind_watch.gd:283
+#: planet/planets/tidewell/wind_watch.gd:284
 msgid "Wait. Very far out, straight ahead. Something is blinking."
 msgstr "等等。很远的地方，就在正前方。有什么在闪。"
 
-#: planet/planets/tidewell/wind_watch.gd:284
+#: planet/planets/tidewell/wind_watch.gd:285
 msgid "It answers us. Three short. That is the mail boat's lantern."
 msgstr "它在回应我们。三下短闪。那是邮船的提灯。"
 
-#: planet/planets/tidewell/wind_watch.gd:285
+#: planet/planets/tidewell/wind_watch.gd:286
 msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
 msgstr "它的缆绳松了，船上没有人。奥尔加的提灯仍会回应这盏灯。它就是跟着灯光回家的。"
 
-#: planet/planets/tidewell/wind_watch.gd:330
+#: planet/planets/tidewell/wind_watch.gd:331
 msgid "Keep the light on them"
 msgstr "让灯光一直照着"
 
-#: planet/planets/tidewell/wind_watch.gd:332
+#: planet/planets/tidewell/wind_watch.gd:333
 msgid "turn the light"
 msgstr "转动灯"
 
