@@ -71,3 +71,25 @@ func test_the_focus_stays_on_the_language_row(tab: int = use_parameters([0, 4]))
 	await _press(JOY_BUTTON_DPAD_LEFT)
 	assert_eq(Settings.language, codes[(at + 1) % codes.size()], "one step back")
 	assert_eq(Settings.quality, quality)
+
+
+## A small window shows a few rows at a time, and the new page starts at its top.
+func test_the_row_is_still_in_view_in_a_small_window() -> void:
+	var window := SubViewport.new()
+	window.size = Vector2i(960, 420)
+	add_child_autofree(window)
+	_sp = SettingsPanel.new()
+	window.add_child(_sp)
+	await wait_process_frames(2)
+	_sp.open_panel()
+	await wait_process_frames(2)
+	for step: int in 2:
+		var row := _language_button()
+		row.grab_focus()
+		await wait_process_frames(3)
+		row.pressed.emit()
+		await wait_process_frames(4)
+		row = _language_button()
+		assert_true(row.has_focus())
+		assert_true(_sp._scroll.get_global_rect().grow(1.0).encloses(row.get_global_rect()), "step %d: %s is in the list's %s"
+			% [step, row.get_global_rect(), _sp._scroll.get_global_rect()])

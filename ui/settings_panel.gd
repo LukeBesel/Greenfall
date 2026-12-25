@@ -190,8 +190,7 @@ static func _tab_look(b: Button, on: bool) -> void:
 	b.set_meta("own_focus_ring", true)
 
 
-## [l10n] Rebuilds the pages after a language change so every row shows the new language, and
-## puts focus back on the language picker.
+## [l10n] Rebuilds the pages, so that every row shows the new language (and the new values).
 func _relocalize() -> void:
 	_end_capture()
 	_bind_buttons.clear()
@@ -203,10 +202,30 @@ func _relocalize() -> void:
 	for i: int in TABS.size():
 		_tab_buttons[i].text = tr(TABS[i]).to_upper()
 	_show_tab(_tab)
+
+
+## Another language was picked: the pages are new, and the focus is on the language row of this one again.
+## (It went to the first row with a button, the graphics on Basics: the next step changed those.)
+func _language_changed() -> void:
+	_relocalize()
+	var row := _language_button()
+	if row:
+		row.grab_focus()
+		if not get_tree().process_frame.is_connected(_show_language):  # the new rows have their places by then
+			get_tree().process_frame.connect(_show_language, CONNECT_ONE_SHOT)
+
+
+func _language_button() -> Button:
 	for c: Node in _pages[_tab].find_children("*", "Button", true, false):
-		if (c as Control).has_meta("row_ctl"):
-			(c as Control).grab_focus()
-			break
+		if c.has_meta("language"):
+			return c as Button
+	return null
+
+
+func _show_language() -> void:
+	var b := _language_button()
+	if b and b.has_focus():
+		_show_row(b.get_parent().get_parent() as Control)
 
 
 ## Keeps the panel inside the visible area at large UI scales.
@@ -399,13 +418,7 @@ func _build_basics(p: VBoxContainer) -> void:
 			else:
 				Settings.mouse_sensitivity = v * 0.0035)
 	_look_slider = p.get_child(p.get_child_count() - 1).find_children("*", "HSlider", true, false)[0] as HSlider
-	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
-	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
-	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
-	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
-		Settings.language = codes[i]
-		Settings.apply_language()
-		_relocalize.call_deferred())
+	_language_row(p)
 	var more := Button.new()
 	more.text = tr("More settings")
 	more.custom_minimum_size = Vector2(ROW_W, 36)
@@ -416,6 +429,18 @@ func _build_basics(p: VBoxContainer) -> void:
 		select_tab(1)
 		_tab_buttons[1].grab_focus.call_deferred())
 	_row(p, tr("Everything else"), more, tr("Graphics, controls, subtitles and accessibility."))
+
+
+## The language picker, on Basics and on Gameplay.
+func _language_row(p: VBoxContainer) -> void:
+	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
+	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
+	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
+	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
+		Settings.language = codes[i]
+		Settings.apply_language()
+		_language_changed.call_deferred())
+	p.get_child(-1).find_children("*", "Button", true, false)[0].set_meta("language", true)
 
 
 func _show_tab(i: int) -> void:
@@ -935,13 +960,7 @@ func clear_binding(action: String) -> void:
 func _build_gameplay(p: VBoxContainer) -> void:
 	# [l10n] Language picker: System default, English, sample languages, Pseudo (test).
 	_section(p, tr("Language"))
-	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
-	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
-	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
-	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
-		Settings.language = codes[i]
-		Settings.apply_language()
-		_relocalize.call_deferred())  # [v6screens] the hint named the test language, which players no longer see
+	_language_row(p)
 	# [a11y] Reduced motion is on Accessibility > Motion.
 	_section(p, tr("Interface"))
 	# [v6screens] No "Number format" (the HUD, the workbench and the map never used it) and no
