@@ -212,7 +212,7 @@ func is_open() -> bool:
 	return int(state().get("tap", 0)) > 0
 
 
-## Each of WREN's lines once; without her radio, or with speech off, it is a notice.
+## Each of WREN's lines once; without his radio, or with speech off, it is a notice.
 func _tell(n: int, text: String, kind: String = "story") -> void:
 	if int(state().get("said", 0)) >= n:
 		return

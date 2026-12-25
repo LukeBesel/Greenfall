@@ -1,14 +1,14 @@
 Requested by Lucas.
 
-Not ready yet: the tests wait in the queue and have not run.
+Not ready yet: the tests passed, but two small speed-ups came after them and wait for their own run.
 
 ## New on Ochre: the miners' long joke
 
-Five painted signs lie in a row along a haul road, by the old depot where there is room. The miners put them up for the drivers, one line on each. All five have fallen over and stick in the trash.
+Five painted signs lie in a row along a haul road out of the old depot. The miners put them up for the drivers, one line on each. All five have fallen over and stick in the trash.
 
 - Clean the hex a sign lies in and it comes free. Stand it up, and its line can be read on the board.
 - Any order. No timer, nothing can go wrong, no step of the card needs it.
-- When all five stand, WREN understands that the joke is directions: "Look behind the fourth sign."
+- When all five stand, WREN says that the joke is directions: "Look behind the fourth sign."
 - There is a tap there. Lumi opens it, the basin fills, and grass, reeds, flowers and a palm come up round it. That stays, and the lantern beside it burns at dusk.
 - It pays once: 500 glass (Ochre's money) times the trade multiplier, as much as five scrap beetles. After that the tap only splashes.
 
@@ -28,17 +28,24 @@ The prompts follow the way the other Ochre prompts are written (`"%s   open the 
 
 ## Tests
 
-Not run yet.
+Commit `3ccb9aaa8`, run together with eleven other branches on `b1e8dd474`:
+
+- `test_ochre_signs`: 9 tests, 0 failed. It also lays out the ground of the real Ochre: there is room for the row, and the first sign stands 177 m from the middle of the depot.
+- `test_ochre_land` 7, `test_ochre_moment_camps` 10, `test_ochre_lamps` 8, `test_planet_hooks` 7: 0 failed
+- `test_every_test_loads`: failed on `test_rime_ice_suns.gd`, a file of another branch in the same run (`fun-rime`), not of this one
+
+Since then, from the review: the ground under the grass and the plants is worked out once, not on every frame while they grow. NOT run yet.
 
 ## UNTESTED
 
 - The drawn game: how the signs, the tap, the water and the plants look, by day and at night
 - How it sounds
 - A walk to it with keyboard or controller in the real game
+- A real save file: the test sends the saved state through JSON and back, not through the save system
 - The six translations were written without a native reader, and nobody has seen them on the boards
 
 To look at it: `--ochre-signs=N` puts Lumi before them with N signs standing (6: the tap runs too).
 
-Needs a review.
+The review was cut off and needs to be finished.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
