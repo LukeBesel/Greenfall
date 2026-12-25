@@ -113,7 +113,7 @@ class Set extends VisionScenes.Stage:
 	const ADULT := Vector3(0.36, 0.5, -1.35)
 	const CHILD := Vector3(-0.12, 0.2, 0.72)
 	const CHILD_SIZE: float = 0.68
-	const BOW_LAMP := Vector3(0.0, 1.3, 1.95)
+	const BOW_LAMP := Vector3(0.0, 1.72, 1.95)  # over the child's cap, seen from the stern
 	# The other boats: where each is when the picture ends, how it heads, how fast it comes.
 	const OTHERS: Array = [[Vector2(-3.2, -33.0), Vector2(0.95, 0.25), 0.75], [Vector2(12.0, -33.0), Vector2(-0.9, 0.35), 0.7], [Vector2(15.5, -47.0), Vector2(-0.95, 0.3), 0.8], [Vector2(-10.0, -46.0), Vector2(0.95, 0.3), 0.8]]
 
@@ -250,7 +250,7 @@ class Set extends VisionScenes.Stage:
 		for k: int in 6:
 			var f := Vector3(-0.38 + 0.09 * cos(k * 2.4), 0.77 + 0.02 * (k % 3), 0.05 + 0.09 * sin(k * 2.4))
 			p.rod(f, f + Vector3(0, 0.08, 0), 0.055, 0.03, Color(0.82, 0.42, 0.26) if k % 2 == 0 else Color(0.88, 0.83, 0.72), 7)
-		p.rod(Vector3(0, 0.55, 1.95), Vector3(0, 1.2, 1.95), 0.03, 0.025, WOOD * 0.8, 6)
+		p.rod(Vector3(0, 0.55, 1.95), BOW_LAMP - Vector3(0, 0.1, 0), 0.03, 0.025, WOOD * 0.8, 6)
 		p.box(BOW_LAMP - Vector3(0, 0.1, 0), Vector3(0.16, 0.03, 0.16), Color(0.2, 0.19, 0.18), 0.0, 0.0, Basis(), true)
 		p.box(BOW_LAMP, Vector3(0.1, 0.16, 0.1), LAMP, 0.0, 2.2)
 		p.rod(BOW_LAMP + Vector3(0, 0.08, 0), BOW_LAMP + Vector3(0, 0.17, 0), 0.1, 0.02, Color(0.2, 0.19, 0.18), 8)
