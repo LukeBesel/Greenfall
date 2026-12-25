@@ -5,6 +5,7 @@ extends RefCounted
 ## children ("Anim", "Screen", "Light", ...) the EasterEggs system pokes at.
 
 static var _vc_cache: Dictionary = {}
+static var _potato: ArrayMesh
 
 
 ## One material for merged vertex-coloured meshes (painted plastic / ceramic look). It takes the
@@ -769,6 +770,8 @@ static func _card() -> StandardMaterial3D:
 
 ## The potato itself: one body, thicker at one end, with dents, sunken eyes and soil in the hollows.
 static func _potato_mesh() -> ArrayMesh:
+	if _potato:  # every town has one: 20 ms of work, done once
+		return _potato
 	var lumps := FastNoiseLite.new()
 	lumps.seed = 7
 	lumps.frequency = 0.9
@@ -808,7 +811,8 @@ static func _potato_mesh() -> ArrayMesh:
 				st.add_index(q)
 	st.generate_normals()
 	st.generate_tangents()
-	return st.commit()
+	_potato = st.commit()
+	return _potato
 
 
 static func _potato_skin() -> StandardMaterial3D:
