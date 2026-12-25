@@ -10,7 +10,7 @@ test keeps it that way. Bellford's street moments (`data/street_wakes.json`) are
 
 ## The file
 
-One block for each far base, by the base's `id` in `data/planets/<planet>/planet.json`. This one is an example:
+One block for each far base, by the base's `id` in `data/planets/<planet>/planet.json`. These two are examples:
 
 ```json
 {
@@ -19,6 +19,11 @@ One block for each far base, by the base's `id` in `data/planets/<planet>/planet
     "line": "The {landmark} is lit again. {base} can see the shore.",
     "acts": [{"do": "beam", "when": 0.6, "turns": 1}],
     "chat": [{"juno": "They left it on for whoever came last. That was us."}]
+  },
+  "melt_works": {
+    "line": "The {landmark} clears its throat. {base} is awake.",
+    "acts": [{"do": "horn", "when": 0.8, "coughs": 1}, {"do": "birds", "when": 5.0, "count": 6}],
+    "look": {"side": 25, "hold": 6.0}
   }
 }
 ```
@@ -26,10 +31,10 @@ One block for each far base, by the base's `id` in `data/planets/<planet>/planet
 | Key | What it is |
 |---|---|
 | `line` | The sentence on the message bar. `{landmark}` and `{base}` are filled in. Left out: "X is awake. Y keeps cleaning after you leave." |
-| `acts` | One or two acts, each with `"do"` and `"when"` (seconds after the wake). The other keys are the act's own, below |
+| `acts` | One or two acts, each with `"do"` and `"when"` (seconds after the wake). The other keys are the act's own options, below. An act lasts 6 to 9 seconds, `birds` up to 12: start the second when the first has had its best moment |
 | `chat` | What Juno (or Lumi) says about it afterwards, once the bar is quiet. As in `data/banter.json`. Not said if small talk is switched off, so nothing the player needs belongs here |
 | `sound` | `{"name", "pitch", "db"}`: a sound from the landmark at the start. An act brings its own sounds, so mostly left out |
-| `sting_s` | Seconds until the music's short stinger. 0 if left out. About 1.5 when the landmark's own sound should come first |
+| `sting_s` | Seconds until the music's short stinger. 0 if left out. Only together with `sound`: about 1.5, so that the landmark's own voice comes first |
 | `look` | Left out: the view drifts to the landmark and back. `false`: it stays with Lumi. Or any of `back`, `up` (metres), `side` (degrees), `aim` (0 foot to 1 top), `hold` (seconds) |
 
 A key you leave out comes from `data/wakes/_kinds.json`, by the kind of landmark. That file is empty now.
@@ -62,9 +67,15 @@ The options of each act are in the comment at the top of `planet/sites/wake/act_
 
 ## What always holds
 
-- The wake is saved before the moment starts. A quit in the middle loses nothing and it never plays twice.
+- The wake counts before the moment starts. A quit in the middle loses nothing and it never plays twice.
 - The player is never held. Any key, step or look brings the view home; with Reduced motion it does not move.
-- It ends when Lumi flies off or the base is built anew. What stays is then simply there.
+- It ends when Lumi flies off, a film begins or the base is built anew. What stays is then simply there.
+- It begins when the base stands. If it still goes up a piece at a time (Ochre, Tidewell), the sound comes at
+  once and the moment as soon as it is whole.
+- A map or a menu on top gets the view, the acts go on. Other small surprises wait for its end: it is in the
+  group `surprise` and answers `surprise_on()`.
+- What stays looks for its place with rays each time the base is built. Its place must not depend on where Lumi
+  stands or on chance, or it is somewhere else after a load.
 - Nothing solid, no shadows, nothing on the rocket's pad. No timer, no reward, nothing to miss.
 
 ## Trying it
@@ -73,4 +84,5 @@ The options of each act are in the comment at the top of `planet/sites/wake/act_
   It fails when an act that stays found no place. `tests/test_wakes.gd` checks the file itself.
 - In the game (someone with a free screen): the first lines of `tools/wake_preview.gd` say how to fly
   to a base, wake it for nothing and take pictures. `--wake-acts='[{"do": "beam"}]'` tries acts on any base.
-- New sentences go through translation like all others: `docs/LOCALIZATION.md`.
+- `tools/extract_strings.py` finds the sentences of `data/wakes/` (`line`, `juno`, `lumi`, `says`) by itself. Their six
+  translations go into a file of your own in `tools/words/new/` (`docs/LOCALIZATION.md`).

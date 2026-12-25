@@ -1,6 +1,6 @@
 Requested by Lucas
 
-Needs a review.
+Reviewed by a second helper. Tests asked for, no result yet.
 
 ## What is new
 
@@ -17,15 +17,23 @@ One way is kept. `data/street_wakes.json` is something else (small moments while
   - what an act leaves behind is put up anew after every new level of the base. Ochre, Tidewell and Anvil build the whole base again for a level, and it kept the old places there;
   - a new level or a flight in the middle of a moment ends it cleanly, and the music's stinger is never lost;
   - a base that is still going up when it wakes has its moment as soon as it stands.
+- What the review changed:
+  - an act looks for its place a few physics steps after the base stands. Before, its rays could miss new walls and floors, above all after a load, and a thing could stand somewhere else than at the wake;
+  - a film ends the moment, and none begins during a film. A map or a film that opened in the middle remembered the wake's camera, which was then gone: now the view goes back to Lumi;
+  - the view starts only from a place that sees the landmark, never under the ground, not while Lumi walks or a screen is open. The right stick brings it home, too;
+  - the moment is in the group `surprise`, so other small surprises can wait for it;
+  - an act that never ends stops after 40 seconds; bell, searchlight, bulbs and crane arm are not drawn from far away; the bell's place no longer depends on where Lumi stood.
 - `planet/sites/hub_purpose.gd`: a small hook in the wake, and no new level while a moment plays.
 - `data/wakes/_kinds.json`: empty on purpose.
 - `tools/wake_preview.gd`: plays the wakes in the real game (dev only).
-- `tools/words/new/playtest-base-wake.json`: the four sentences of the old radio, in six languages. `tools/extract_strings.py` is not touched here: the sentences in `data/wakes/` are collected for translation once `team/playtest-collector` is in.
+- `tools/words/new/playtest-base-wake.json`: the four sentences of the old radio, in six languages. `tools/extract_strings.py` already collects the sentences in `data/wakes/`.
 - `docs/WAKES.md`, one line each in `docs/ADJUSTING.md` and `docs/README.md`.
 
 ## How it was tested
 
-NOT RUN YET.
+NOT RUN YET. `test_wakes`, `test_wakes_bases`, `test_hub_sites`, `test_far_yard` and `test_every_test_loads` wait in the queue; they run on the newest commit of this branch.
+
+The tests cover: every act on 13 kinds of landmark from the wake to the end and after a load; a quit, a flight, a film, a map, a second wake and a new level in the middle; a base that still goes up; a planet without a file.
 
 ## UNTESTED
 
