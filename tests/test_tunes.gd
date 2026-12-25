@@ -403,3 +403,19 @@ func test_director_background_gaps_and_cd_player() -> void:
 	assert_eq(d.current(), "", "off: back to the quiet between songs")
 	assert_gt(d.gap_left, 0.0)
 	d.set_context("none")
+
+
+## Glass Dunes and Low Tide Lofi were CDs like any other before the races came.
+func test_an_older_save_keeps_the_songs_that_became_prizes() -> void:
+	_all_files()
+	GameState.stats["hexes_cleaned"] = 50.0
+	GameState.flags["songs"] = {"found": ["glass_dunes"], "first_cd": true, "scratched": ["low_tide_lofi", "sunbaked"]}
+	Tunes.adopt_old_save()
+	assert_true(Tunes.is_found("glass_dunes"), "found before: it stays, without a race won")
+	assert_true("glass_dunes" in Tunes.found())
+	assert_eq(Tunes.held(), ["sunbaked"], "a copy that cannot be played any more leaves its slot")
+	assert_false(Tunes.is_found("low_tide_lofi"))
+	assert_ne(Tunes.secret_hint("low_tide_lofi"), "", "and says how to win it")
+	GameState.flags["race_tw_grand"] = true
+	Tunes.collect_secret_cds(true)
+	assert_true(Tunes.is_found("low_tide_lofi"))

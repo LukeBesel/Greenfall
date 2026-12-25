@@ -547,11 +547,12 @@ static func held() -> Array:
 	return st_["scratched"]
 
 
-## A permanent unlock (including another planet's library) frees up its old case slots.
+## A permanent unlock (including another planet's library) frees up its old case slots. So does a song that became
+## a prize since: an older save's scratched copy of it could never be played and kept its slot for good.
 static func _drop_owned_previews() -> void:
 	var case: Array = held()
 	for i: int in range(case.size() - 1, -1, -1):
-		if is_found(str(case[i])):
+		if is_found(str(case[i])) or is_secret(str(case[i])):
 			case.remove_at(i)
 
 
