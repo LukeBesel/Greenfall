@@ -68,6 +68,7 @@ var _late: bool = false
 var _late_note: String = ""
 var _scale: float = 1.0
 var _stop: bool = false
+var _going: bool = false          # from the start until the card is closed
 var _sampling: bool = false
 var _step: String = ""
 var _frames: Dictionary = {}      # step -> PackedFloat32Array of frame times (ms)
@@ -151,13 +152,16 @@ func _exit_tree() -> void:
 		_inst = null
 
 
-func _unhandled_input(event: InputEvent) -> void:
+## Before the game sees it: the world is built anew at the end of the test, so it stands behind this
+## node in the tree and was asked first. Esc opened the pause menu under the card.
+func _input(event: InputEvent) -> void:
+	if not (_card_open or _going):
+		return
 	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
+		get_viewport().set_input_as_handled()
 		if _card_open:
-			get_viewport().set_input_as_handled()
 			_close()
-		elif _sampling:
-			get_viewport().set_input_as_handled()
+		else:
 			_stop = true
 
 
@@ -535,6 +539,7 @@ func _run() -> void:
 	# 1. The state, as a save in memory; from here on nothing is written to disk: not the save
 	# (SaveManager), not the profile (the system's progress, worlds, relics: CradleMode), not Steam.
 	active = true
+	_going = true
 	var profile_writes: bool = CradleMode.persist
 	CradleMode.persist = false
 	var control: bool = DevHooks.has("bench-control")
