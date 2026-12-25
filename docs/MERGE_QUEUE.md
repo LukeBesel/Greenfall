@@ -77,6 +77,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 420 | the tipped skip at ruined outposts is solid where it lies, and the camera no longer stops inside it |
 | 421 | Esc closes only the speed test, not the test and the pause menu under it |
 | 422 | an ordinary bale makes at least what the same load makes loose; crews and machines keep their numbers |
+| 417 | Mac builds on Intel show the window at once on a first start (build scripts only: `tools/patch_engine_window.sh`; its one commit was taken over, the rest of that branch belongs to team/lead) |
 | 423 | before the walk to Garden Row the beam leads to the workbench while the card asks for the Depot |
 | 424 | Juno keeps 1.4 m from the play camera, so he no longer fills the edge of the picture in tight places |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
