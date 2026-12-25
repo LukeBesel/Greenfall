@@ -21,6 +21,7 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | What is the story? | [STORY_ARC.md](STORY_ARC.md), [STORY_VERDANCE.md](STORY_VERDANCE.md) |
 | How is the start city built? | [BELLFORD.md](BELLFORD.md) |
 | How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
+| How do I give robots habits, traits, found things? | [ROBOT_CHARACTER.md](ROBOT_CHARACTER.md) |
 | Sound, music, languages | [AUDIO.md](AUDIO.md), [music/](music/), [LOCALIZATION.md](LOCALIZATION.md) |
 | How do people play a test build? | [PLAYTEST.md](PLAYTEST.md) |
 | What should the Windows laptop test next? | [PLAYTEST_TASKS.md](PLAYTEST_TASKS.md) |

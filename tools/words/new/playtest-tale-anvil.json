@@ -1,0 +1,178 @@
+{
+ "The pumps run again. Let's clear the canal, so the water can get by.": {
+  "de": "Die Pumpen laufen wieder. Räumen wir den Kanal frei, damit das Wasser durchkommt.",
+  "es": "Las bombas vuelven a funcionar. Despejemos el canal para que pase el agua.",
+  "fr": "Les pompes tournent à nouveau. Dégageons le canal, pour que l'eau puisse passer.",
+  "ja": "ポンプがまた動きだした。水が通れるように、運河を片づけよう。",
+  "pt_BR": "As bombas voltaram a funcionar. Vamos limpar o canal, para a água passar.",
+  "zh_CN": "水泵又转起来了。我们把运河清干净，好让水流过去。"
+ },
+ "He gave every pot a number. Let's see how many gardens he found.": {
+  "de": "Er hat jedem Topf eine Nummer gegeben. Mal sehen, wie viele Gärten er gefunden hat.",
+  "es": "Le puso un número a cada maceta. Veamos cuántos jardines encontró.",
+  "fr": "Il a donné un numéro à chaque pot. Voyons combien de jardins il a trouvés.",
+  "ja": "彼は植木鉢ひとつひとつに番号をつけた。庭をいくつ見つけたのか、見にいこう。",
+  "pt_BR": "Ele deu um número a cada vaso. Vamos ver quantos jardins ele achou.",
+  "zh_CN": "他给每个花盆都编了号。我们去看看他找到了多少座花园。"
+ },
+ "The gardens along the pipes have room to grow.": {
+  "de": "Die Gärten an den Rohren haben Platz zum Wachsen.",
+  "es": "Los jardines junto a las tuberías tienen sitio para crecer.",
+  "fr": "Les jardins le long des tuyaux ont de la place pour pousser.",
+  "ja": "パイプぞいの庭に、育つ場所ができた。",
+  "pt_BR": "Os jardins ao longo dos canos têm espaço para crescer.",
+  "zh_CN": "管道边的花园有地方生长了。"
+ },
+ "He is still counting, Lumi. Let's find a way to talk to that office.": {
+  "de": "Er zählt noch immer, Lumi. Suchen wir einen Weg, mit der Zentrale zu sprechen.",
+  "es": "Sigue contando, Lumi. Busquemos la forma de hablar con esa oficina.",
+  "fr": "Il compte encore, Lumi. Trouvons un moyen de parler à ce bureau.",
+  "ja": "彼はまだ数えているよ、Lumi。あの本社と話せる方法を探そう。",
+  "pt_BR": "Ele ainda está contando, Lumi. Vamos achar um jeito de falar com aquele escritório.",
+  "zh_CN": "他还在数，Lumi。我们想个办法跟那间办公室说上话吧。"
+ },
+ "WREN can talk to the head office now.": {
+  "de": "WREN kann jetzt mit der Zentrale sprechen.",
+  "es": "WREN ya puede hablar con la oficina central.",
+  "fr": "WREN peut maintenant parler au siège.",
+  "ja": "WRENが本社と話せるようになった。",
+  "pt_BR": "O WREN já consegue falar com a sede.",
+  "zh_CN": "WREN 现在能和总部通话了。"
+ },
+ "I read the counting robot Edwin's letter. He asked to hear it twice.": {
+  "de": "Ich habe dem Zählroboter Edwins Brief vorgelesen. Er wollte ihn zweimal hören.",
+  "es": "Le he leído al robot contador la carta de Edwin. Quiso oírla dos veces.",
+  "fr": "J'ai lu la lettre d'Edwin au robot compteur. Il a voulu l'entendre deux fois.",
+  "ja": "計数ロボットに、エドウィンの手紙を読んであげた。もう一度聞きたいって。",
+  "pt_BR": "Li a carta do Edwin para o robô contador. Ele quis ouvir duas vezes.",
+  "zh_CN": "我把埃德温的信念给计数机器人听了。他想再听一遍。"
+ },
+ "Something from each of the five planets, for one light.": {
+  "de": "Von jedem der fünf Planeten etwas, für ein einziges Licht.",
+  "es": "Algo de cada uno de los cinco planetas, para una sola luz.",
+  "fr": "Quelque chose de chacune des cinq planètes, pour une seule lumière.",
+  "ja": "5つの惑星からひとつずつ、ひとつの明かりのために。",
+  "pt_BR": "Algo de cada um dos cinco planetas, para uma só luz.",
+  "zh_CN": "五颗星球各出一样东西，只为一盏灯。"
+ },
+ "The open door": {
+  "de": "Die offene Tür",
+  "es": "La puerta abierta",
+  "fr": "La porte ouverte",
+  "ja": "開いたままのドア",
+  "pt_BR": "A porta aberta",
+  "zh_CN": "敞开的门"
+ },
+ "The counting robot is still outside, Lumi. He has left the door open.": {
+  "de": "Der Zählroboter ist noch draußen, Lumi. Die Tür hat er offen gelassen.",
+  "es": "El robot contador sigue fuera, Lumi. Ha dejado la puerta abierta.",
+  "fr": "Le robot compteur est encore dehors, Lumi. Il a laissé la porte ouverte.",
+  "ja": "計数ロボットはまだ外にいるよ、Lumi。ドアは開けたままだ。",
+  "pt_BR": "O robô contador ainda está lá fora, Lumi. Ele deixou a porta aberta.",
+  "zh_CN": "计数机器人还在外面，Lumi。他把门敞着就走了。"
+ },
+ "More than a third of Anvil is clean.": {
+  "de": "Mehr als ein Drittel von Anvil ist sauber.",
+  "es": "Más de un tercio de Anvil está limpio.",
+  "fr": "Plus d'un tiers d'Anvil est propre.",
+  "ja": "Anvilの3分の1以上が、きれいになった。",
+  "pt_BR": "Mais de um terço de Anvil está limpo.",
+  "zh_CN": "Anvil 已经有三分之一以上干净了。"
+ },
+ "Names for flowers": {
+  "de": "Namen für Blumen",
+  "es": "Nombres para las flores",
+  "fr": "Des noms de fleurs",
+  "ja": "花の名前",
+  "pt_BR": "Nomes para as flores",
+  "zh_CN": "花的名字"
+ },
+ "The counting robot asks me for flower names. I make some of them up.": {
+  "de": "Der Zählroboter fragt mich nach Blumennamen. Ein paar davon erfinde ich.",
+  "es": "El robot contador me pregunta nombres de flores. Algunos me los invento.",
+  "fr": "Le robot compteur me demande des noms de fleurs. J'en invente quelques-uns.",
+  "ja": "計数ロボットが花の名前をきいてくる。いくつかは、わたしの作り話だ。",
+  "pt_BR": "O robô contador me pergunta nomes de flores. Alguns eu invento.",
+  "zh_CN": "计数机器人向我打听花的名字。有几个是我现编的。"
+ },
+ "The gardens are growing into each other.": {
+  "de": "Die Gärten wachsen zusammen.",
+  "es": "Los jardines se van juntando.",
+  "fr": "Les jardins se rejoignent.",
+  "ja": "庭と庭が、つながりはじめた。",
+  "pt_BR": "Os jardins estão se juntando.",
+  "zh_CN": "花园渐渐连成了一片。"
+ },
+ "Lost in a garden": {
+  "de": "Verlaufen im Garten",
+  "es": "Perdido en un jardín",
+  "fr": "Perdu dans un jardin",
+  "ja": "庭で迷子",
+  "pt_BR": "Perdido em um jardim",
+  "zh_CN": "在花园里迷路"
+ },
+ "The counting robot got lost in a garden today. He was very pleased.": {
+  "de": "Der Zählroboter hat sich heute in einem Garten verlaufen. Er hat sich sehr gefreut.",
+  "es": "Hoy el robot contador se ha perdido en un jardín. Estaba encantado.",
+  "fr": "Le robot compteur s'est perdu dans un jardin aujourd'hui. Il était ravi.",
+  "ja": "計数ロボットが今日、庭で迷子になった。とてもうれしそうだったよ。",
+  "pt_BR": "O robô contador se perdeu em um jardim hoje. Ficou muito contente.",
+  "zh_CN": "计数机器人今天在一座花园里迷路了。他高兴得很。"
+ },
+ "Anvil is clean, and nobody is counting.": {
+  "de": "Anvil ist sauber, und niemand zählt mehr.",
+  "es": "Anvil está limpio y ya nadie cuenta.",
+  "fr": "Anvil est propre, et plus personne ne compte.",
+  "ja": "Anvilはきれいになった。もう誰も数えていない。",
+  "pt_BR": "Anvil está limpo, e ninguém está contando.",
+  "zh_CN": "Anvil 干净了，也没有人在数了。"
+ },
+ "One last report from the counting robot, Lumi. 215 gardens, and he is sitting in one.": {
+  "de": "Ein letzter Bericht vom Zählroboter, Lumi. 215 Gärten, und in einem davon sitzt er.",
+  "es": "Un último informe del robot contador, Lumi. 215 jardines, y está sentado en uno.",
+  "fr": "Un dernier rapport du robot compteur, Lumi. 215 jardins, et il est assis dans l'un d'eux.",
+  "ja": "計数ロボットから最後の報告だよ、Lumi。庭は215か所。そのひとつに、今すわっている。",
+  "pt_BR": "Um último relatório do robô contador, Lumi. 215 jardins, e ele está sentado em um deles.",
+  "zh_CN": "计数机器人发来了最后一份报告，Lumi。215 座花园，他正坐在其中一座里。"
+ },
+ "Wake the Looping Tower and let the last strip of steel down gently.": {
+  "de": "Weck den Schlingenturm und lass das letzte Stahlband sanft herunter.",
+  "es": "Despierta la Torre de bucles y baja con cuidado la última tira de acero.",
+  "fr": "Réveille la Tour à boucles et fais descendre en douceur la dernière bande d'acier.",
+  "ja": "ループタワーを起こして、最後の帯鋼をそっと下ろそう。",
+  "pt_BR": "Desperte a Torre de laços e baixe com cuidado a última tira de aço.",
+  "zh_CN": "唤醒活套塔，把最后一条钢带轻轻放下来。"
+ },
+ "One home. The bed was ready. It was only waiting for the soil.": {
+  "de": "Einer ist zu Hause. Das Beet war fertig. Es hat nur auf die Erde gewartet.",
+  "es": "Uno ya está en casa. El bancal estaba listo. Solo esperaba la tierra.",
+  "fr": "Un de rentré. Le carré était prêt. Il n'attendait plus que la terre.",
+  "ja": "ひとつ到着。花壇はもうできていた。土を待つだけだったんだ。",
+  "pt_BR": "Um em casa. O canteiro estava pronto. Só esperava a terra.",
+  "zh_CN": "一节到家了。花床早就备好了，就等着土呢。"
+ },
+ "Three hundred pots, and only five gardens here. There must be more. Let's find them.": {
+  "de": "Dreihundert Töpfe, und hier sind nur fünf Gärten. Es muss noch mehr geben. Suchen wir sie.",
+  "es": "Trescientas macetas, y aquí solo hay cinco jardines. Tiene que haber más. Vamos a buscarlos.",
+  "fr": "Trois cents pots, et seulement cinq jardins ici. Il doit y en avoir d'autres. Trouvons-les.",
+  "ja": "植木鉢は300個。でも、ここの庭は5つだけ。まだほかにもあるはずだ。探そう。",
+  "pt_BR": "Trezentos vasos, e só cinco jardins aqui. Deve haver mais. Vamos achá-los.",
+  "zh_CN": "三百个花盆，这里却只有五座花园。一定还有别的。我们去找吧。"
+ },
+ "Three hundred flower pots, plain, with a hole in the bottom.\n\nPlease press a number into each one, starting at 216.\n\nWhat for: the customer would not say.\nPaid: in full, in very small coins, all counted.\n\nNote for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked.": {
+  "de": "Dreihundert Blumentöpfe, schlicht, mit einem Loch im Boden.\n\nBitte in jeden eine Nummer drücken, angefangen bei 216.\n\nWofür: wollte der Kunde nicht sagen.\nBezahlt: vollständig, in sehr kleinen Münzen, alle abgezählt.\n\nHinweis für die Nachtschicht: auf dem Bahnsteig stehen lassen. Er kommt kurz nach Mitternacht. Er mag es nicht, wenn man sich bedankt.",
+  "es": "Trescientas macetas, lisas, con un agujero en el fondo.\n\nPor favor, marcar un número en cada una, empezando por el 216.\n\nPara qué: el cliente no quiso decirlo.\nPagado: todo, en monedas muy pequeñas, todas contadas.\n\nNota para el turno de noche: dejadlas en el andén. Viene justo después de medianoche. No le gusta que le den las gracias.",
+  "fr": "Trois cents pots de fleurs, simples, avec un trou au fond.\n\nMerci d'imprimer un numéro dans chacun, en commençant par 216.\n\nPour quoi faire : le client n'a pas voulu le dire.\nPayé : en totalité, en très petites pièces, toutes comptées.\n\nNote pour l'équipe de nuit : laissez-les sur le quai. Il passe juste après minuit. Il n'aime pas qu'on le remercie.",
+  "ja": "植木鉢300個、かざりなし、底に穴ひとつ。\n\nひとつずつ、216から順に番号を押してください。\n\n使いみち：お客さんは教えてくれなかった。\n支払い：全額、とても小さな硬貨で、きっちり数えてあった。\n\n夜勤への連絡：ホームに置いておくこと。真夜中を過ぎたころに来る。お礼を言われるのは苦手らしい。",
+  "pt_BR": "Trezentos vasos de flores, simples, com um furo no fundo.\n\nFavor gravar um número em cada um, começando pelo 216.\n\nPara quê: o cliente não quis dizer.\nPago: tudo, em moedas bem pequenas, todas contadas.\n\nRecado para o turno da noite: deixem na plataforma. Ele vem logo depois da meia-noite. Não gosta que agradeçam.",
+  "zh_CN": "三百个花盆，素面，底部留一个孔。\n\n请在每个上压一个编号，从 216 开始。\n\n用途：客人不肯说。\n付款：全款，都是很小的硬币，全数过。\n\n给夜班的留言：放在站台上就好。他午夜刚过就来。他不喜欢别人道谢。"
+ },
+ "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n\nNight 2. Still dry. More water. Report tomorrow.\n\nNight 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n\nNight 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n\nNight 900. Asked for the number of gardens. Said I was still counting. This is true.\n\nNight 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n\nNight 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you.": {
+  "de": "Nacht 1. Einen Garten am Steinbruch gefunden. Zu melden. Er sah trocken aus. Erst Wasser gebracht.\n\nNacht 2. Noch trocken. Mehr Wasser. Melde es morgen.\n\nNacht 40. Vier Gärten. Erde gebracht. Lok steht nicht in den Büchern, also steht die Fahrt nicht in den Büchern.\n\nNacht 212. Zwei Minuten Verspätung. Jemand hatte eine Lampe für mich angelassen. Lampe nicht gezählt.\n\nNacht 900. Nach der Zahl der Gärten gefragt worden. Gesagt, ich zähle noch. Das stimmt.\n\nNacht 1.306. Dreihundert Töpfe bestellt. Es wird mehr Gärten geben, als ich Nummern habe. Gut.\n\nNacht 1.307. Zug halb zusammengestellt. Soll am Schreibtisch bleiben und zählen. Ich rolle die Lok noch hinaus und zurück, damit die Räder rund bleiben. Für den, der das findet: Erde, Wasser, Setzlinge, Glas. Danke.",
+  "es": "Noche 1. Un jardín encontrado en la cantera. Hay que informar. Parecía seco. Primero he llevado agua.\n\nNoche 2. Sigue seco. Más agua. Informaré mañana.\n\nNoche 40. Cuatro jardines. He llevado tierra. La locomotora no está en los libros, así que el viaje tampoco.\n\nNoche 212. Dos minutos de retraso. Alguien me había dejado una lámpara encendida. No he contado la lámpara.\n\nNoche 900. Me han preguntado el número de jardines. He dicho que aún estaba contando. Es verdad.\n\nNoche 1306. Trescientas macetas encargadas. Habrá más jardines que números tengo. Bien.\n\nNoche 1307. Tren a medio formar. Me ordenan quedarme en la mesa y contar. Aún saco la locomotora y la traigo de vuelta, para que las ruedas sigan redondas. Para quien encuentre esto: tierra, agua, plantones, vidrio. Gracias.",
+  "fr": "Nuit 1. Un jardin trouvé à la carrière. À signaler. Il avait l'air sec. J'ai d'abord apporté de l'eau.\n\nNuit 2. Toujours sec. Encore de l'eau. Je signalerai demain.\n\nNuit 40. Quatre jardins. Apporté de la terre. La locomotive n'est pas dans les registres, donc le trajet non plus.\n\nNuit 212. Deux minutes de retard. Quelqu'un m'avait laissé une lampe allumée. Pas compté la lampe.\n\nNuit 900. On m'a demandé le nombre de jardins. J'ai dit que je comptais encore. C'est vrai.\n\nNuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n\nNuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Je sors encore la locomotive et je la ramène, pour que les roues restent rondes. Pour qui trouvera ceci : terre, eau, jeunes arbres, verre. Merci.",
+  "ja": "1日目の夜。採石場で庭をひとつ発見。要報告。乾いているようだった。先に水を運んだ。\n\n2日目の夜。まだ乾いている。水を追加。報告は明日。\n\n40日目の夜。庭が4つ。土を運んだ。機関車は帳簿にない。だからこの運行も帳簿にない。\n\n212日目の夜。2分の遅れ。誰かが明かりをつけておいてくれた。明かりは数えなかった。\n\n900日目の夜。庭の数をきかれた。まだ数えていると答えた。これは本当だ。\n\n1,306日目の夜。植木鉢を300個注文。庭は、手持ちの番号より多くなるだろう。よろしい。\n\n1,307日目の夜。列車は半分まで編成。机に残って数えろと言われた。機関車は今も外へ出して、また戻している。車輪が丸いままでいるように。これを見つけた人へ：土、水、苗木、ガラス。ありがとう。",
+  "pt_BR": "Noite 1. Um jardim encontrado na pedreira. A relatar. Parecia seco. Levei água primeiro.\n\nNoite 2. Ainda seco. Mais água. Relato amanhã.\n\nNoite 40. Quatro jardins. Levei terra. A locomotiva não está nos livros, então a viagem não está nos livros.\n\nNoite 212. Dois minutos de atraso. Alguém deixou uma luz acesa para mim. Não contei a luz.\n\nNoite 900. Perguntaram o número de jardins. Disse que ainda estava contando. É verdade.\n\nNoite 1.306. Trezentos vasos encomendados. Haverá mais jardins do que tenho números. Bom.\n\nNoite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Ainda levo a locomotiva até lá fora e de volta, para as rodas continuarem redondas. Para quem achar isto: terra, água, mudas, vidro. Obrigado.",
+  "zh_CN": "第 1 夜。在采石场发现一座花园。待上报。看上去很干。先送了水。\n\n第 2 夜。还是很干。又送了水。明天再上报。\n\n第 40 夜。四座花园。送了土。机车不在账上，所以这趟车也不在账上。\n\n第 212 夜。晚点两分钟。有人为我留了一盏灯。没有把灯计入。\n\n第 900 夜。被问到花园的数量。我说还在数。这是实话。\n\n第 1,306 夜。订了三百个花盆。花园会比我手头的编号还多。很好。\n\n第 1,307 夜。列车编到一半。奉命留在桌前计数。我仍把机车开出去再开回来，好让车轮一直是圆的。留给找到这本子的人：土、水、树苗、玻璃。谢谢。"
+ }
+}

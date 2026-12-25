@@ -47,6 +47,7 @@ class Walker extends Node3D:
 
 
 class Boat extends Node3D:
+	var flags: int = 0
 	var aboard: bool = true
 	var lumi: Walker
 
@@ -386,7 +387,7 @@ func test_a_leg_of_the_mail_round_finished_for_the_player_is_saved_as_if_sailed(
 	var run: Round = _round()
 	for k: int in run.spots_of(0):
 		_thing(run, "0:%d" % k)
-		if run.is_sack(k):
+		if not run.is_buoy(0, k):
 			run._haul("0:%d" % k, 0, k)
 		else:
 			run._right("0:%d" % k, 0, k)

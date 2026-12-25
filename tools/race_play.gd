@@ -10,6 +10,7 @@ extends Node
 ## `--race-last`: every other race of the planet is won already (the achievement).
 ## `--race-draw`: with a window, nothing is drawn before the race and all of it from the countdown on (for `--hitch`),
 ## and every frame over 0.9 s is named: a first look at something that nothing made ready.
+## `--race-clear`: how near the rocks stand to a boat race's line (nothing is driven).
 ## `--race-audit`: which shaders and vertex formats near the course nothing makes ready before the race
 ## (data/shader_preheat.json, preload.json): each would stop the game the first time it is seen.
 ## `[race] ok / FAIL` lines are its checks; it quits when done, 1 after a FAIL.
@@ -27,6 +28,7 @@ var _shot: int = 0
 var _frame: int = 0
 var _last: Array = []
 var _stuck_t: float = 0.0
+var _eye_m: float = 0.0  # the highest the view rode over Lumi: the finish banner hangs above it
 var _worst: float = 0.0
 var _seen := Vector3.ZERO
 var _known: Array = []
@@ -51,6 +53,9 @@ func _go() -> void:
 	var def: Dictionary = races.def_of(id)
 	if def.is_empty():
 		_say("a race called '%s' on %s" % [id, races.planet], false)
+		return _end()
+	if DevHooks.has("race-clear"):
+		_clear(id)
 		return _end()
 	if DevHooks.has("race-look"):  # after a restart: what the save knows of it
 		var worn: Dictionary = LumiStyle.option("head", str(def["prize"].get("head", "none")))
@@ -105,8 +110,8 @@ func _go() -> void:
 		if _last.is_empty():
 			_say("the race came to its end", false)
 			return _end()
-		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m, cubes %+.0f)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
-			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst, GameState.get_currency("cubes").to_float() - had])
+		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m, view up to %.1f m, cubes %+.0f)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
+			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst, _eye_m, GameState.get_currency("cubes").to_float() - had])
 		await _seconds(4.0)
 		_say("the course is cleared away", races.run.is_empty())
 		if DevHooks.has("race-last"):
@@ -215,6 +220,8 @@ func _physics_process(delta: float) -> void:
 
 
 func _watch(v: float, delta: float, m: float, off: float) -> void:
+	var eye: Vector3 = get_viewport().get_camera_3d().global_position
+	_eye_m = maxf(_eye_m, eye.length() - lumi.global_position.length())
 	var run: Dictionary = races.run
 	if run["rival"] == null and DevHooks.has("race-log") and Engine.get_physics_frames() % 240 == 0:
 		print("[race] t %.1f m %.0f off %.1f v %.1f flags %s boost %.2f" % [run["t"], m, off, v, (run["flags"] as Dictionary).keys(), lumi.boost_charge.charge])
@@ -272,6 +279,20 @@ func _process(_delta: float) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s/f%05d.jpg" % [DevHooks.get_s("race-film", "/tmp"), _shot], 0.92)
 		_shot += 1
+
+
+## How near the rocks stand to a boat race's line, and how sharply it turns: a line for each 10 m.
+func _clear(id: String) -> void:
+	var way: RefCounted = races._ways[id]
+	var field: Node = world.find_child("TideOutskirts", true, false)
+	for m: int in range(0, int(way.length_m()), 10):
+		var p: Vector3 = way.at(m)
+		var free: float = 99.0
+		for s: Array in field.solid_circles_near(p, 60.0):
+			free = minf(free, p.angle_to(s[0]) * way.radius - float(s[1]))
+		var on: Vector3 = way.ahead(m)
+		var turn: float = rad_to_deg(on.signed_angle_to(way.ahead(minf(m + 20.0, way.length_m())), p))
+		print("[race] clear %4d m: %.1f m to a rock, turns %.0f deg in 20 m" % [m, free, turn])
 
 
 ## Everything that stands in the world now, also what is too far away to be drawn yet.

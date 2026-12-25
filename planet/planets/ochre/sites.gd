@@ -50,7 +50,7 @@ static var _flats: Array[Vector3] = []
 const CORDON := Vector2(34.0, 30.0)
 static var _cordon: bool = false
 const FLATS: Dictionary = {
-	"start": [Vector3(17.0, -18.0, 7.0), Vector3(25.0, -21.0, 7.0), Vector3(-16.0, -19.0, 8.0), Vector3(-19.0, 1.0, 8.0), Vector3(-31.0, -5.0, 13.0), Vector3(26.0, 17.0, 11.0), Vector3(4.0, -26.0, 9.0), Vector3(-26.0, 19.0, 10.0), Vector3(24.0, 4.5, 8.0)],
+	"start": [Vector3(17.0, -18.0, 7.0), Vector3(25.0, -21.0, 7.0), Vector3(-16.0, -19.0, 8.0), Vector3(-19.0, 1.0, 8.0), Vector3(-18.0, 5.0, 8.0), Vector3(-31.0, -5.0, 13.0), Vector3(26.0, 17.0, 11.0), Vector3(4.0, -26.0, 9.0), Vector3(-26.0, 19.0, 10.0), Vector3(24.0, 4.5, 8.0)],
 	"hub_base": [Vector3(19.0, -12.0, 8.0), Vector3(-7.0, -21.0, 8.0), Vector3(-19.0, 1.0, 8.0), Vector3(-22.0, -15.0, 14.0), Vector3(22.0, 16.0, 11.0), Vector3(-23.0, 16.0, 10.0), Vector3(24.0, 4.5, 8.0)],
 	"hub_base:slag": [Vector3(21.0, -17.0, 10.0), Vector3(-19.0, 1.0, 8.0), Vector3(-22.0, -14.0, 11.0), Vector3(22.0, 16.0, 11.0), Vector3(-23.0, 16.0, 10.0)],
 	"hub_base:mirrors": [Vector3(21.0, -17.0, 7.0), Vector3(-22.0, -15.0, 15.0), Vector3(-23.0, 16.0, 9.0)],
@@ -1002,7 +1002,9 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 	if not await breathe(site, "clutter mesh"):
 		return {}
 	# Every depot has the same pad and step-off. Keep the camera lane clear even before repair.
-	var t1 := Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
+	# At the start yard the big office stands on this side: the truck parks along its south wall, with
+	# more than a metre of way all round it (it stood with its cab in that wall).
+	var t1 := Transform3D(Basis(Vector3.UP, 0.2), Vector3(-18.0, 0.0, 5.0)) if start else Transform3D(Basis(Vector3.UP, 1.75), Vector3(-19.0, 0.0, 1.0))
 	var t2 := Transform3D(Basis(Vector3.UP, 2.6), Vector3(-16.0, 0.0, -19.0)) if start else Transform3D(Basis(Vector3.UP, -1.59), Vector3(-7.0, 0.0, -21.0))
 	# The depot keeps both haul trucks; the other bases have one each, or none among the mirrors,
 	# so their own landmark is what the eye finds.
