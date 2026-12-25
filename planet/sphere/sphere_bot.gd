@@ -165,14 +165,18 @@ func step(delta: float) -> void:
 				# Haul Bug with its speed upgrades) circles a goal beside it and never gets there.
 				spd = minf(spd, maxf(turn_rate * d_m * 0.5, 0.3))
 	if swarm:
-		var near: Array = swarm.neighbors(self, 8.0)
+		# [perf] Who is near is looked up once: their places for the spacing, themselves for the dodge.
+		var round_me: Array[SphereBot] = swarm.neighbor_bots(self, 8.0)
+		var near: Array[Vector3] = []
+		for nb: SphereBot in round_me:
+			near.append(nb.dir)
 		var sep: Vector3 = SphereSteer.separation(dir, near, body_radius * 2.6, surface.radius)
 		# Other bots ahead are steered around like obstacles (both keep right on a head-on).
 		var obs: Array = swarm.obstacles_round(self, SphereSwarm.NEARBY_M) if avoid_static else []
 		# [orbC] Bots driving the same way (a convoy) only keep their spacing; dodging them made
 		# both weave side to side. Oncoming and parked bots are still steered round.
 		var bots: Array = []
-		for nb: SphereBot in swarm.neighbor_bots(self, 8.0):
+		for nb: SphereBot in round_me:
 			if nb.moving_speed > 0.3 and nb.heading.dot(heading) > 0.6:
 				continue
 			bots.append([nb.dir, body_radius])
