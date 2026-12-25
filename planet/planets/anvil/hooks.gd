@@ -12,6 +12,7 @@ static func ahead() -> Array[Callable]:
 
 static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child((load("res://planet/planets/anvil/foundry_jobs.gd") as GDScript).new())
+	AnvilFun.attach(host)  # the small surprises
 	if DevHooks.has("tw-jobs"):  # dev: walks the bases' own jobs (tools/tw_jobs_preview.gd)
 		host.add_child((load("res://tools/tw_jobs_preview.gd") as GDScript).new())
 	var land: Node3D = AnvilOutskirts.hook(host, ctx)
