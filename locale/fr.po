@@ -1657,15 +1657,15 @@ msgstr "L'équipe B avait un four à verre ici. Quatre sables, et toutes les cou
 
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:620
 msgid "%s   scoop red iron sand"
-msgstr "%s   prendre du sable rouge de fer"
+msgstr "%s   prendre du sable de fer rouge"
 
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:621
 msgid "%s   scoop green copper sand"
-msgstr "%s   prendre du sable vert de cuivre"
+msgstr "%s   prendre du sable de cuivre vert"
 
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:622
 msgid "%s   scoop blue cobalt sand"
-msgstr "%s   prendre du sable bleu de cobalt"
+msgstr "%s   prendre du sable de cobalt bleu"
 
 #: planet/planets/ochre/moments/ochre_moment_bells.gd:623
 msgid "%s   scoop white salt"
@@ -15113,7 +15113,7 @@ msgstr "C'est une grande planète, Lumi."
 
 #: data/banter.json:moments[employee].beats[0].lumi
 msgid "Employee of the month. What does it do that I don't?"
-msgstr "Employé du mois. Il fait quoi que je ne fais pas ?"
+msgstr "Employé du mois. Qu'est-ce qu'il fait de plus que moi ?"
 
 #: data/banter.json:moments[employee].beats[1].juno
 msgid "Nothing. But it does it all day."
@@ -20080,7 +20080,7 @@ msgstr "On a plus de verre qu'il n'en faut, Lumi."
 
 #: data/late_works.json:planets.ochre.lines
 msgid "The miners left drawings on the pad. None of it is work. Build it if you like it."
-msgstr "Les mineurs ont laissé des dessins sur l'aire. Rien de tout ça n'est du travail. Construis-les si ça te plaît."
+msgstr "Les mineurs ont laissé des dessins sur l'aire. Ce n'est pas du travail. Construis-les si ça te plaît."
 
 #: data/late_works.json:planets.ochre.works[night_sun].name
 msgid "The Night Sun"
@@ -20156,7 +20156,7 @@ msgstr "Des nervures de fer, de hautes vitres, un sol de pierre et les premiers 
 
 #: data/late_works.json:planets.ochre.works[palm_house].stages[0].caption
 msgid "Every pane was sand once."
-msgstr "Chaque vitre a été du sable."
+msgstr "Chaque vitre a d'abord été du sable."
 
 #: data/late_works.json:planets.ochre.works[palm_house].stages[1].name
 msgid "The Spring"
@@ -20276,7 +20276,7 @@ msgstr "Vingt feuilles de plus, où l'eau tombe de feuille en feuille, éclairé
 
 #: data/late_works.json:planets.tidewell.works[rain_tree].stages[3].caption
 msgid "It has never once been late with the rain."
-msgstr "Il n'a jamais été en retard d'une pluie."
+msgstr "Avec lui, la pluie n'est jamais en retard."
 
 #: data/late_works.json:planets.tidewell.works[reef_hall].name
 msgid "The Reef Hall"
@@ -20284,7 +20284,7 @@ msgstr "La Halle du récif"
 
 #: data/late_works.json:planets.tidewell.works[reef_hall].desc
 msgid "A hall like an upturned boat, with a living reef behind the glass."
-msgstr "Une halle comme un bateau retourné, avec un récif vivant derrière la vitre."
+msgstr "Une halle en forme de bateau retourné, avec un récif vivant derrière la vitre."
 
 #: data/late_works.json:planets.tidewell.works[reef_hall].stages[0].name
 msgid "The Upturned Hull"
@@ -20412,7 +20412,7 @@ msgstr "L'étoile de neige"
 
 #: data/late_works.json:planets.rime.works[winter_wheel].stages[3].desc
 msgid "A star of icicle-glass between the spokes, lamps along them, and a small plaza with lanterns, firs in tubs and benches."
-msgstr "Une étoile de verre en glaçons entre les rayons, garnie de lampes, et une petite place avec lanternes, sapins en pots et bancs."
+msgstr "Une étoile de glaçons en verre entre les rayons garnis de lampes, et une petite place avec lanternes, sapins en pots et bancs."
 
 #: data/late_works.json:planets.rime.works[winter_wheel].stages[3].caption
 msgid "The biggest snowflake on Rime. It does not melt. I asked."
@@ -20460,7 +20460,7 @@ msgstr "Une haute maison au toit vitré, un troisième bassin, une cascade chaud
 
 #: data/late_works.json:planets.rime.works[bath_house].stages[2].caption
 msgid "The miners drilled for heat for years. It was just waiting to be asked."
-msgstr "Les mineurs ont foré des années pour de la chaleur. Elle attendait juste qu'on lui demande."
+msgstr "Pendant des années, les mineurs ont foré pour trouver de la chaleur. Elle attendait juste qu'on le lui demande."
 
 #: data/late_works.json:planets.rime.works[ice_run].name
 msgid "The Ice Run"
@@ -20704,7 +20704,7 @@ msgstr "Restaure Anvil."
 
 #: data/museum.json:exhibits[things_ochre].name
 msgid "Left Behind on Ochre"
-msgstr "Laissés sur Ochre"
+msgstr "Oubliés sur Ochre"
 
 #: data/museum.json:exhibits[things_ochre].hint
 msgid "Every later base on Ochre hides something its people left. Clean the ground around it."
@@ -20712,7 +20712,7 @@ msgstr "Chaque base suivante sur Ochre cache un objet laissé par ses habitants.
 
 #: data/museum.json:exhibits[things_tidewell].name
 msgid "Left Behind on Tidewell"
-msgstr "Laissés sur Tidewell"
+msgstr "Oubliés sur Tidewell"
 
 #: data/museum.json:exhibits[things_tidewell].hint
 msgid "Every later base on Tidewell hides something its people left. Clean the ground around it."
@@ -20720,7 +20720,7 @@ msgstr "Chaque base suivante sur Tidewell cache un objet laissé par ses habitan
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
-msgstr "Laissés sur Rime"
+msgstr "Oubliés sur Rime"
 
 #: data/museum.json:exhibits[things_rime].hint
 msgid "Every later base on Rime hides something its people left. Clean the ground around it."
@@ -20728,7 +20728,7 @@ msgstr "Chaque base suivante sur Rime cache un objet laissé par ses habitants. 
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
-msgstr "Laissés sur Anvil"
+msgstr "Oubliés sur Anvil"
 
 #: data/museum.json:exhibits[things_anvil].hint
 msgid "Every later base on Anvil hides something its people left. Clean the ground around it."
@@ -21014,7 +21014,7 @@ msgstr "Attends. Celle-ci tourne de l'autre côté."
 
 #: data/odd_finds.json:finds[umbrella].line
 msgid "It still opens. It was just waiting to be asked."
-msgstr "Il s'ouvre encore. Il attendait juste qu'on lui demande."
+msgstr "Il s'ouvre encore. Il attendait juste qu'on le lui demande."
 
 #: data/odd_finds.json:finds[clock].line
 msgid "Good morning. You're about three hundred years late."
@@ -22342,7 +22342,7 @@ msgstr "Crête des Serres. Réveille le Réservoir de la crête et les dômes au
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].text
 msgid "Plant the keeper's five beds: %d / %d"
-msgstr "Plante les cinq carrés du jardin : %d / %d"
+msgstr "Plante les cinq carrés du gardien : %d / %d"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].done
 msgid "Five beds, just as the diary has them."
@@ -22350,15 +22350,15 @@ msgstr "Cinq carrés, exactement comme dans le journal."
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.text
 msgid "Read the keeper's diary on the bench"
-msgstr "Lis le journal du jardin sur le banc"
+msgstr "Lis le journal du gardien sur le banc"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.prompt
 msgid "read the keeper's diary"
-msgstr "lire le journal du jardin"
+msgstr "lire le journal du gardien"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.header
 msgid "T H E   K E E P E R ' S   D I A R Y"
-msgstr "J O U R N A L   D U   J A R D I N"
+msgstr "J O U R N A L   D U   G A R D I E N"
 
 #: data/planets.json:rime.hubs[glasshouse_ridge].chain[beds].diary.title
 msgid "Five plants, five beds"
@@ -22652,7 +22652,7 @@ msgstr "Et voilà. Des années à dormir, et elle n'a toussé que deux fois."
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].lines
 msgid "Blown snow. Lean on it. That is what the blade is for."
-msgstr "De la neige soufflée. Pousse dedans. La lame est faite pour ça."
+msgstr "De la neige soufflée. Pousse-la. La lame est faite pour ça."
 
 #: data/planets.json:rime.hubs[snowcat_depot].chain[snowcat].lines
 msgid "Look behind you. It still combs the snow as it goes."
@@ -23236,7 +23236,7 @@ msgstr "La dernière ligne est effacée. Quelqu'un ici devait la connaître."
 
 #: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].line
 msgid "Dill. There it is. Forty people just looked up from their work, long ago."
-msgstr "De l'aneth. Le voilà. Il y a bien longtemps, quarante personnes viennent de lever le nez de leur travail."
+msgstr "De l'aneth. Le voilà. Il y a bien longtemps, quarante personnes ont levé le nez de leur travail."
 
 #: data/planets.json:rime.hubs[mess_hall].chain[soup].food[jar].desc
 msgid "The pinch comes last. Cooks are strict about last."
@@ -23772,7 +23772,7 @@ msgstr "attacher la boîte"
 
 #: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.wind.text
 msgid "Look at the streamers. They show where the wind goes."
-msgstr "Regarde les banderoles. Elles montrent où va le vent."
+msgstr "Regarde les rubans. Ils montrent où va le vent."
 
 #: data/planets.json:rime.hubs[weather_hut].chain[balloons].acts.wind.prompt
 msgid "look at the wind"
@@ -26170,7 +26170,7 @@ msgstr "Une pousse sur un ressort. Fait boing quand il freine."
 
 #: data/robot_parts.json:parts[bobble_plant].source.hint
 msgid "Comes with the Locker"
-msgstr "Fourni avec le casier"
+msgstr "Fourni avec le Casier"
 
 #: data/robot_parts.json:parts[traffic_cone].name
 msgid "Traffic Cone"
@@ -27510,7 +27510,7 @@ msgstr "Envoyé. Écoute, les mâts se le transmettent d'île en île : quelqu'
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "The gardeners asked for one thing, Lumi. Somebody to look after the mangroves. Now they have you."
-msgstr "Les jardiniers ne demandaient qu'une chose, Lumi : quelqu'un pour veiller sur les palétuviers. Maintenant, ils t'ont, toi."
+msgstr "Les jardiniers ne demandaient qu'une chose, Lumi : quelqu'un pour veiller sur les palétuviers. Maintenant, tu es là."
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "The rest of the sea can take its time. So can we."
@@ -27958,7 +27958,7 @@ msgstr "Surveille les couleurs. Refroidis d'abord le côté brillant."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The big one. Follow the mould round."
-msgstr "Le grand. Suis le moule dans son tour."
+msgstr "Le grand. Suis le moule tout autour."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "The lamp goes on top. The switch is at the foot of the mast."
@@ -33281,7 +33281,7 @@ msgstr "Où : sol en croissance sur Rime. La nuit, endormi dans la neige."
 
 #: data/planets/rime/fauna.json:species[ptarmigan].codex.desc
 msgid "A snow grouse with feathers down to its toes. It trusts its colour until the last moment, then the whole covey bursts out of the snow at once. At night it fluffs up into a ball and sleeps where it sits."
-msgstr "Une poule des neiges emplumée jusqu'aux doigts. Il se fie à sa couleur jusqu'au dernier moment, puis tout le groupe jaillit d'un coup de la neige. La nuit, il se gonfle en boule et dort là où il est."
+msgstr "Un tétras des neiges, emplumé jusqu'aux doigts. Il se fie à sa couleur jusqu'au dernier moment, puis tout le groupe jaillit d'un coup de la neige. La nuit, il se gonfle en boule et dort là où il est."
 
 #: data/planets/rime/fauna.json:species[ptarmigan].photo.name
 msgid "Photo: Ptarmigan"
@@ -33745,7 +33745,7 @@ msgstr "Regarde les bottes"
 
 #: data/planets/rime/route.json:objectives[rime_tracks_boots].desc
 msgid "Three pairs, soles up, with names in them. Press {interact} at each."
-msgstr "Trois paires, semelles en l'air, avec des noms. Appuie sur {interact} à chacune."
+msgstr "Trois paires, semelles en l'air, avec des noms. Appuie sur {interact} devant chacune."
 
 #: data/planets/rime/route.json:objectives[rime_tracks_boots].hint
 msgid "The boots stand on a rack beside the hut at Lantern Lake. Find Inger's."
@@ -33765,7 +33765,7 @@ msgstr "Trouve la piste d'Inger"
 
 #: data/planets/rime/route.json:objectives[rime_tracks_1].desc
 msgid "Follow her line and press {interact} at the flag where it leaves."
-msgstr "Suis sa piste et appuie sur {interact} au drapeau par où elle sort."
+msgstr "Suis sa piste et appuie sur {interact} au drapeau où elle s'éloigne."
 
 #: data/planets/rime/route.json:objectives[rime_tracks_1].hint
 msgid "Square bars across the sole, like a ladder. The same as her boots."
@@ -33773,7 +33773,7 @@ msgstr "Des barres droites en travers de la semelle, comme une échelle. Comme s
 
 #: data/planets/rime/route.json:objectives[rime_tracks_1].lines
 msgid "The snow they trod on turned to ice. The wind took the rest, so the tracks stand up."
-msgstr "La neige sous leurs pas est devenue glace. Le vent a pris le reste, alors les traces dépassent."
+msgstr "La neige sous leurs pas est devenue glace. Le vent a pris le reste, alors les traces sont en relief."
 
 #: data/planets/rime/route.json:objectives[rime_tracks_2].text
 msgid "Follow her under the loose snow"
@@ -33817,11 +33817,11 @@ msgstr "La moitié de la salle du treuil avait ces bottes. Ils n'avaient pas tou
 
 #: data/planets/rime/route.json:objectives[rime_tracks_4].text
 msgid "Follow the line with the load"
-msgstr "Suis la piste chargée"
+msgstr "Suis la piste la plus lourde"
 
 #: data/planets/rime/route.json:objectives[rime_tracks_4].short
 msgid "The line with the load"
-msgstr "La piste chargée"
+msgstr "La piste la plus lourde"
 
 #: data/planets/rime/route.json:objectives[rime_tracks_4].desc
 msgid "A load presses the snow hard. Those prints stand higher and closer."
@@ -33841,7 +33841,7 @@ msgstr "Trouve où elle a quitté la luge"
 
 #: data/planets/rime/route.json:objectives[rime_tracks_5].short
 msgid "Off the sledge again"
-msgstr "Descente de luge"
+msgstr "Elle quitte la luge"
 
 #: data/planets/rime/route.json:objectives[rime_tracks_5].desc
 msgid "Her prints end between two runners. Find where they begin again."
@@ -34045,7 +34045,7 @@ msgstr "Il a gardé tout un jardin en vie avec une seule lanterne. Il était tê
 
 #: data/planets/rime/route.json:objectives[rime_light_3].text
 msgid "Find a way past the ice"
-msgstr "Trouve un passage malgré la glace"
+msgstr "Trouve un passage dans la glace"
 
 #: data/planets/rime/route.json:objectives[rime_light_3].short
 msgid "A way past the ice"
@@ -34269,7 +34269,7 @@ msgstr "Ces lignes demandent de la vitesse. Enchaîne une courbe après l'autre.
 
 #: data/planets/rime/route.json:objectives[rime_lake_3].hint data/planets/rime/route.json:objectives[rime_lake_7].hint
 msgid "The line lights up as you gain speed. Bright enough, and it cuts."
-msgstr "La ligne s'illumine quand tu prends de la vitesse. Assez vive, elle s'ouvre."
+msgstr "La ligne s'illumine quand tu prends de la vitesse. Quand elle brille assez, la glace s'ouvre."
 
 #: data/planets/rime/route.json:objectives[rime_lake_3].lines
 msgid "This part is thicker. It says here: do not push the ice. Lean on it, and keep moving."
@@ -34297,11 +34297,11 @@ msgstr "La glace blanche est épaisse et ne dit rien. La glace sombre est fine, 
 
 #: data/planets/rime/route.json:objectives[rime_lake_5].text
 msgid "Skate the ferrymen's knot"
-msgstr "Patine le nœud des passeurs"
+msgstr "Trace le nœud des passeurs"
 
 #: data/planets/rime/route.json:objectives[rime_lake_5].short
 msgid "Skate the knot"
-msgstr "Patine le nœud"
+msgstr "Trace le nœud"
 
 #: data/planets/rime/route.json:objectives[rime_lake_5].desc
 msgid "One line, over and under itself. Where it crosses, it rings."
@@ -34329,7 +34329,7 @@ msgstr "Glisse de trou en trou, à ta façon. Ne t'arrête pas et évite la glac
 
 #: data/planets/rime/route.json:objectives[rime_lake_6].hint
 msgid "If a glide ends, start again at the last blue hole."
-msgstr "Si une glisse s'arrête, repars du dernier trou bleu."
+msgstr "Si tu t'arrêtes, repars du dernier trou bleu."
 
 #: data/planets/rime/route.json:objectives[rime_lake_6].lines
 msgid "No line to follow here, Lumi. The fishermen's holes are enough. The way is up to you."
@@ -34337,11 +34337,11 @@ msgstr "Pas de ligne à suivre ici, Lumi. Les trous des pêcheurs suffisent. Le 
 
 #: data/planets/rime/route.json:objectives[rime_lake_7].text
 msgid "Skate the long line over the lake"
-msgstr "Patine la longue ligne sur le lac"
+msgstr "Trace la longue ligne sur le lac"
 
 #: data/planets/rime/route.json:objectives[rime_lake_7].short
 msgid "Skate the long line"
-msgstr "Patine la longue ligne"
+msgstr "Trace la longue ligne"
 
 #: data/planets/rime/route.json:objectives[rime_lake_7].desc
 msgid "From shore to shore, with speed. The water follows behind you."
@@ -34501,7 +34501,7 @@ msgstr "Dresse les piliers"
 
 #: data/planets/rime/route.json:objectives[rime_hall_5].desc
 msgid "A melt hole catches one block. After that it is smooth ice."
-msgstr "Un trou de fonte avale un bloc. Ensuite, c'est de la glace lisse."
+msgstr "Un trou d'eau avale un bloc. Ensuite, c'est de la glace lisse."
 
 #: data/planets/rime/route.json:objectives[rime_hall_5].lines
 msgid "One block always went in the water. They called it the lake's share."
@@ -34541,7 +34541,7 @@ msgstr "C'était toujours le plus jeune de l'équipe qui posait la clé de voût
 
 #: data/planets/rime/route.json:objectives[rime_hall_8].text
 msgid "Set the windows and the last stone"
-msgstr "Pose fenêtres et dernière pierre"
+msgstr "Pose les fenêtres et la dernière pierre"
 
 #: data/planets/rime/route.json:objectives[rime_hall_8].short
 msgid "Set the last stones"
@@ -34597,7 +34597,7 @@ msgstr "Tour radio au Mk IV"
 
 #: data/planets/rime/route.json:objectives[rime_tower4].desc
 msgid "Workbench, Upgrades tab. Relay Ridge is faint. A taller tower can hear it."
-msgstr "Établi, onglet Améliorations. La Crête du Relais est faible. Une tour plus haute l'entendra."
+msgstr "Établi, onglet Améliorations. On capte mal la Crête du Relais. Une tour plus haute l'entendra."
 
 #: data/planets/rime/route.json:objectives[rime_tower4].lines
 msgid "Relay Ridge is still sending, Lumi. Nobody has answered it for three hundred years."
@@ -34661,7 +34661,7 @@ msgstr "Le fondeur de nuit, Usine de Fonte"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].name
 msgid "Ice Tongs in Sleeves"
-msgstr "Pince à glace en tricot"
+msgstr "Pince à glace habillée de laine"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
 msgid "The ice is cold and the tongs are colder. I had some wool left over."
@@ -34689,7 +34689,7 @@ msgstr "Sous les déchets au Puits de forage."
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].owner
 msgid "The keeper, Glasshouse Ridge"
-msgstr "La gardienne, Crête des Serres"
+msgstr "Le gardien, Crête des Serres"
 
 #: data/planets/rime/treasures.json:treasures[coat_hanger].name
 msgid "Coat Hanger"
@@ -34741,11 +34741,11 @@ msgstr "Un tuyauteur, Coude du Tuyau"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].name
 msgid "Pipe Toast Rack"
-msgstr "Grille-pain de tuyau"
+msgstr "Grille-pain sur tuyau"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].note
 msgid "Stood on the big pipe, it made toast by six. Every year it took a bit longer."
-msgstr "Posé sur le gros tuyau, il grillait le pain pour six heures. Chaque année, un peu plus tard."
+msgstr "Posé sur le gros tuyau, il faisait griller le pain pour six heures. Chaque année, un peu plus tard."
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].hint
 msgid "Under the trash at Pipe Bend."
@@ -35013,7 +35013,7 @@ msgstr "La forêt qui marche"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].line
 msgid "Mangroves walk, Lumi. Very slowly. Let's carry them the first bit."
-msgstr "Les palétuviers marchent, Lumi. Très lentement. Portons-les au début."
+msgstr "Les palétuviers marchent, Lumi. Très lentement. Portons-les pour les premiers pas."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_grove].done
 msgid "Five islets are green, and their roots keep the sea clean."
@@ -35117,7 +35117,7 @@ msgstr "Où : sol propre sur Tidewell, de jour comme de nuit. Ils viennent par 
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].codex.desc
 msgid "Black and white, with a bill like a carrot. A pair keeps the same few metres of shore for twenty years and shouts at anybody who crosses them. When these two moved out, there was no shore left to shout about."
-msgstr "Noir et blanc, avec un bec comme une carotte. Un couple garde les mêmes quelques mètres de rivage pendant vingt ans et crie sur quiconque les traverse. Quand ces deux-là sont partis, il ne restait plus de rivage pour lequel crier."
+msgstr "Noir et blanc, avec un bec comme une carotte. Un couple garde ses quelques mètres de rivage pendant vingt ans et crie sur quiconque les traverse. Quand ces deux-là sont partis, il ne restait plus de rivage pour lequel crier."
 
 #: data/planets/tidewell/fauna.json:species[oystercatcher].photo.name
 msgid "Photo: Oystercatcher"
@@ -35485,7 +35485,7 @@ msgstr "Dix robots"
 
 #: data/planets/tidewell/route.json:objectives[tw_crew10].desc
 msgid "Build more at any Bot Bay. Tidewell is big and mostly water."
-msgstr "À n'importe quelle baie à robots. Tidewell est grande, et c'est surtout de l'eau."
+msgstr "Construis-en dans n'importe quelle baie à robots. Tidewell est grande, et presque tout est sous l'eau."
 
 #: data/planets/tidewell/route.json:objectives[tw_crew10].lines
 msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
@@ -35665,7 +35665,7 @@ msgstr "Tidewell à 6 %"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].desc
 msgid "Keep clearing hexes near any base. The crews keep going while you follow the story."
-msgstr "Continue à dégager des hexagones près des bases. Les équipes continuent pendant que tu suis l'histoire."
+msgstr "Continue à dégager des hexagones près des bases. Les équipes travaillent pendant que tu suis l'histoire."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct20].lines
 msgid "The bell buoy rang all night. I kept the channel open. It is good company."
@@ -35685,7 +35685,7 @@ msgstr "Construis un quatrième Dredger dans une baie à robots. Les forêts d'a
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
 msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
-msgstr "Pour le planning de dragage, les forêts d'algues étaient des morts-terrains. Pour moi, c'est une nurserie."
+msgstr "Pour le planning de dragage, les forêts d'algues étaient des déblais. Pour moi, c'est une nurserie."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_boat].text
 msgid "Get the old mail boat going"
@@ -35717,7 +35717,7 @@ msgstr "Suis les flotteurs de liège. Le bateau nettoie sur son passage. Relève
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_reef].lines
 msgid "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-msgstr "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Ce bateau se guidait aux cloches, alors relevons-les."
+msgstr "Sept lettres que personne n'a apportées. La première est pour la Passe du Corail. Le vieux capitaine se guidait aux cloches, alors relevons-les."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
@@ -36665,7 +36665,7 @@ msgstr "Ils garnissent les caisses de neige, Lumi. La glace voyage bien comme ç
 
 #: data/parcels/anvil_ice.json:arrive
 msgid "Knock on a block before you take it. Clear ice rings."
-msgstr "Toque un bloc avant de le prendre. La glace claire tinte."
+msgstr "Toque sur un bloc avant de le prendre. La glace claire tinte."
 
 #: data/parcels/anvil_ice.json:away
 msgid "Fetch clean ice from Rime"
@@ -36673,11 +36673,11 @@ msgstr "Va chercher de la glace pure sur Rime"
 
 #: data/parcels/anvil_ice.json:pick
 msgid "Knock on the ice: %d of 3"
-msgstr "Toque la glace : %d sur 3"
+msgstr "Toque sur la glace : %d sur 3"
 
 #: data/parcels/anvil_ice.json:pick_why
 msgid "Clear ice rings, cloudy ice sounds dull. Take the ones you like best."
-msgstr "La glace claire tinte, la trouble sonne sourd. Prends celles que tu préfères."
+msgstr "La glace claire tinte, la glace trouble sonne sourd. Prends celles que tu préfères."
 
 #: data/parcels/anvil_ice.json:pick_prompt
 msgid "take the block"
@@ -36761,7 +36761,7 @@ msgstr "Regarde au bout de la rangée, Lumi. Ce pot n'y était pas avant."
 
 #: data/parcels/anvil_ice.json:last
 msgid "It's empty, and the paint on its number is still wet. Someone wants to plant one more."
-msgstr "Il est vide, et la peinture de son numéro est encore fraîche. Quelqu'un veut en planter une de plus."
+msgstr "Il est vide, et la peinture de son numéro est encore fraîche. Quelqu'un veut planter une fleur de plus."
 
 #: data/parcels/anvil_ice.json:done
 msgid "A cold spring runs at Slagback Quarry."
@@ -36905,11 +36905,11 @@ msgstr "Les algues sont dans l'eau peu profonde du rivage. La mousse est sur les
 
 #: data/parcels/rime_moss.json:pick_prompt
 msgid "lift it out"
-msgstr "le sortir"
+msgstr "ramasser la plante"
 
 #: data/parcels/rime_moss.json:stow
 msgid "Bring it to a tub by the rocket"
-msgstr "Apporte-le dans un bac près de la fusée"
+msgstr "Apporte la plante dans un bac près de la fusée"
 
 #: data/parcels/rime_moss.json:stow_why
 msgid "The tubs hold sea water, so it stays wet on the way."
@@ -36917,7 +36917,7 @@ msgstr "Les bacs contiennent de l'eau de mer : rien ne sèche en route."
 
 #: data/parcels/rime_moss.json:stow_prompt
 msgid "put it in the water"
-msgstr "le mettre dans l'eau"
+msgstr "mettre la plante dans l'eau"
 
 #: data/parcels/rime_moss.json:packed_line
 msgid "All six tubs are full. Let's not spill any."
