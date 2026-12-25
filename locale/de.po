@@ -6271,7 +6271,7 @@ msgstr "Spar für die Reparatur des Außenpostens."
 
 #: story/objectives.gd:1845
 msgid "Repair outpost"
-msgstr "Außenposten reparieren"
+msgstr "Posten reparieren"
 
 #: story/objectives.gd:1860 ui/objective_card.gd:571 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126

@@ -3962,7 +3962,7 @@ msgstr "Ruth llegó a casa. Queda una cosa más ahí fuera."
 
 #: planet/planets/tidewell/wind_words.gd:44
 msgid "Scratched into its foot: RUTH, PAN LIGHT. PLEASE LEAVE IT ON."
-msgstr "Grabado en la base: RUTH, LUZ DE LAS SALINAS. DEJADLO ENCENDIDO, POR FAVOR."
+msgstr "Grabado en la base: RUTH, LUZ DE LAS SALINAS. DEJADLA ENCENDIDA, POR FAVOR."
 
 #: planet/planets/tidewell/wind_words.gd:48
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
