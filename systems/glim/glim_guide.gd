@@ -859,7 +859,12 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 				line = tr("Wake the Windpump and every bale makes %s× as much!") % factor
 			else:
 				line = BaseLines.said(hp.planet, hp.site, "wake", tr("Time to wake the %s. Right this way!") % HubPlan.landmark_name(hp.planet, hp.site))
-	return {"id": cue_id, "text": line}
+	var cue := {"id": cue_id, "text": line}
+	# An early visit turns into the card's own step when the planet passes its next mark, and the cue gets a
+	# new id. What he says about this one base still comes once.
+	if BaseLines.owns(hp.planet, hp.site, line):
+		cue["topic"] = "base_line/%d/%s" % [hp.site, action]
+	return cue
 
 
 ## An optional yard only requires one worker. The Fabricator starts

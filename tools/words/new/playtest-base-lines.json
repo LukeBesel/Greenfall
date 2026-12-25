@@ -1,0 +1,170 @@
+{
+ "The digger lay down for a rest and stayed. We start with the trash bin.": {
+  "de": "Der Bagger hat sich kurz hingelegt und ist liegen geblieben. Erst die Mülltonne.",
+  "es": "La excavadora se tumbó a descansar y ahí se quedó. Primero el contenedor.",
+  "fr": "L'excavatrice s'est couchée pour une sieste et n'a plus bougé. D'abord la poubelle.",
+  "ja": "掘削機はちょっと横になって、それきりなんだね。まずゴミ箱から。",
+  "pt_BR": "A escavadeira deitou para descansar e ficou. Primeiro a lixeira.",
+  "zh_CN": "挖掘机躺下歇一会儿，就再没起来。我们先建垃圾桶。"
+ },
+ "Clear the hexes round the Bucket Wheel. It hasn't turned since the last shift.": {
+  "de": "Räum die Hexfelder um das Schaufelrad. Seit der letzten Schicht steht es still.",
+  "es": "Limpia los hexágonos de la Rueda de cangilones. No gira desde el último turno.",
+  "fr": "Nettoie les hexagones autour de la Roue à godets. Elle n'a pas tourné depuis le dernier jour de travail.",
+  "ja": "バケットホイールの周りのヘックスを片づけよう。最後の仕事の日から、ずっと止まったままだよ。",
+  "pt_BR": "Limpe os hexágonos em volta da Roda de caçambas. Ela não gira desde o último turno.",
+  "zh_CN": "清理斗轮周围的六角格。从最后一班起，它就没再转过。"
+ },
+ "The Bucket Wheel is ready. Wake it, and then we both take a step back.": {
+  "de": "Das Schaufelrad ist bereit. Weck es, und dann gehen wir beide einen Schritt zurück.",
+  "es": "La Rueda de cangilones está lista. Despiértala, y luego los dos un paso atrás.",
+  "fr": "La Roue à godets est prête. Réveille-la, et ensuite on recule tous les deux d'un pas.",
+  "ja": "バケットホイールは準備できたよ。起こしたら、ふたりで一歩下がろう。",
+  "pt_BR": "A Roda de caçambas está pronta. Você a acorda, e depois nós dois damos um passo para trás.",
+  "zh_CN": "斗轮准备好了。唤醒它，然后我们俩都退后一步。"
+ },
+ "Somebody built a glass house for a spring. Let's build it a trash bin.": {
+  "de": "Jemand hat einer Quelle ein Glashaus gebaut. Bauen wir ihr eine Mülltonne.",
+  "es": "Alguien le hizo una casa de cristal a un manantial. Hagámosle un contenedor.",
+  "fr": "Quelqu'un a construit une maison de verre pour une source. Ajoutons-y une poubelle.",
+  "ja": "誰かが泉のためにガラスの家を建てたんだね。ぼくたちはゴミ箱を建てよう。",
+  "pt_BR": "Alguém fez uma casa de vidro para uma nascente. Vamos fazer uma lixeira para ela.",
+  "zh_CN": "有人给泉水盖了一座玻璃房子。我们给它添个垃圾桶吧。"
+ },
+ "Clear the hexes round the Spring Dome. Water doesn't like climbing over trash.": {
+  "de": "Räum die Hexfelder um die Quellkuppel. Wasser klettert nicht gern über Müll.",
+  "es": "Limpia los hexágonos de la Cúpula del manantial. Al agua no le gusta trepar por la basura.",
+  "fr": "Nettoie les hexagones autour du Dôme de la source. L'eau n'aime pas grimper sur les déchets.",
+  "ja": "泉のドームの周りのヘックスを片づけよう。水はゴミを乗りこえるのが苦手なんだ。",
+  "pt_BR": "Limpe os hexágonos em volta da Cúpula da nascente. A água não gosta de subir em lixo.",
+  "zh_CN": "清理泉水穹顶周围的六角格。水可不喜欢翻过垃圾堆。"
+ },
+ "The Spring Dome is ready. Ochre has been thirsty for a long time.": {
+  "de": "Die Quellkuppel ist bereit. Ochre hat schon sehr lange Durst.",
+  "es": "La Cúpula del manantial está lista. Ochre lleva mucho tiempo con sed.",
+  "fr": "Le Dôme de la source est prêt. Ochre a soif depuis très longtemps.",
+  "ja": "泉のドームは準備できたよ。Ochreはずっと、のどがかわいていたんだ。",
+  "pt_BR": "A Cúpula da nascente está pronta. Faz muito tempo que Ochre está com sede.",
+  "zh_CN": "泉水穹顶准备好了。Ochre 已经渴了很久了。"
+ },
+ "These steps were cut for diggers, not for us. Trash bin first, down here.": {
+  "de": "Diese Stufen sind für Bagger, nicht für uns. Erst die Mülltonne, hier unten.",
+  "es": "Estos escalones son para excavadoras, no para nosotros. Primero el contenedor, aquí abajo.",
+  "fr": "Ces marches sont faites pour les excavatrices, pas pour nous. D'abord la poubelle, ici en bas.",
+  "ja": "この段は掘削機用で、ぼくたちには大きすぎるね。まず下にゴミ箱を建てよう。",
+  "pt_BR": "Estes degraus são para escavadeiras, não para nós. Primeiro a lixeira, aqui embaixo.",
+  "zh_CN": "这些台阶是给挖掘机走的，不是给我们的。先在下面建垃圾桶。"
+ },
+ "Clear the hexes round the Wind Pump. Hold on to the light pieces.": {
+  "de": "Räum die Hexfelder um die Windpumpe. Halt die leichten Stücke gut fest.",
+  "es": "Limpia los hexágonos de la Bomba de viento. Sujeta bien las piezas ligeras.",
+  "fr": "Nettoie les hexagones autour de l'Éolienne de pompage. Tiens bien les morceaux légers.",
+  "ja": "風力ポンプの周りのヘックスを片づけよう。軽いものは飛ばされないようにね。",
+  "pt_BR": "Limpe os hexágonos em volta da Bomba de vento. Segure bem as peças leves.",
+  "zh_CN": "清理风力水泵周围的六角格。轻的东西要抓牢。"
+ },
+ "The Wind Pump is ready, and the wind never left. Let's introduce them.": {
+  "de": "Die Windpumpe ist bereit, und der Wind war nie weg. Stellen wir sie einander vor.",
+  "es": "La Bomba de viento está lista, y el viento nunca se fue. Vamos a presentarlos.",
+  "fr": "L'Éolienne de pompage est prête, et le vent n'est jamais parti. Faisons les présentations.",
+  "ja": "風力ポンプは準備できたし、風はずっとここにいる。ふたりを会わせてあげよう。",
+  "pt_BR": "A Bomba de vento está pronta, e o vento nunca foi embora. Vamos apresentar os dois.",
+  "zh_CN": "风力水泵准备好了，风也一直都在。让它们认识一下吧。"
+ },
+ "So many mirrors, and I can't see myself in one. Trash bin first!": {
+  "de": "So viele Spiegel, und in keinem kann ich mich sehen. Erst die Mülltonne!",
+  "es": "Tantos espejos, y no me veo en ninguno. ¡Primero el contenedor!",
+  "fr": "Tant de miroirs, et je ne me vois dans aucun. D'abord la poubelle !",
+  "ja": "鏡がこんなにあるのに、ぼくはどれにも映らないよ。まずゴミ箱！",
+  "pt_BR": "Tantos espelhos, e não me vejo em nenhum. Primeiro a lixeira!",
+  "zh_CN": "这么多镜子，没有一面能照出我。先建垃圾桶！"
+ },
+ "Clear the hexes round the Sun Mirrors. They can't shine through all this.": {
+  "de": "Räum die Hexfelder um die Sonnenspiegel. Durch das alles können sie nicht scheinen.",
+  "es": "Limpia los hexágonos de los Espejos solares. Con todo esto encima no pueden brillar.",
+  "fr": "Nettoie les hexagones autour des Miroirs solaires. Ils ne peuvent pas briller à travers tout ça.",
+  "ja": "集光鏡の周りのヘックスを片づけよう。こんなに散らかっていたら光れないよ。",
+  "pt_BR": "Limpe os hexágonos em volta dos Espelhos solares. Com tudo isso eles não conseguem brilhar.",
+  "zh_CN": "清理聚光镜周围的六角格。埋在这堆东西里，它们可没法发光。"
+ },
+ "The Sun Mirrors are ready. Two suns at once, so don't look straight in.": {
+  "de": "Die Sonnenspiegel sind bereit. Zwei Sonnen auf einmal, also schau nicht direkt hinein.",
+  "es": "Los Espejos solares están listos. Son dos soles a la vez: no mires de frente.",
+  "fr": "Les Miroirs solaires sont prêts. Deux soleils d'un coup : ne regarde pas en face.",
+  "ja": "集光鏡は準備できたよ。太陽ふたつ分だから、まっすぐ見ないでね。",
+  "pt_BR": "Os Espelhos solares estão prontos. São dois sóis de uma vez, não olhe direto.",
+  "zh_CN": "聚光镜准备好了。一次有两个太阳，别直接盯着看。"
+ },
+ "A truck, a diner and no customers. We'll open with a trash bin.": {
+  "de": "Ein Laster, ein Diner und keine Gäste. Wir eröffnen mit einer Mülltonne.",
+  "es": "Un camión, una cafetería y ningún cliente. Abrimos con un contenedor.",
+  "fr": "Un camion, un restaurant et aucun client. On ouvre avec une poubelle.",
+  "ja": "トラックと食堂はあるのに、お客さんがいない。ゴミ箱で開店だ。",
+  "pt_BR": "Um caminhão, uma lanchonete e nenhum cliente. Vamos abrir com uma lixeira.",
+  "zh_CN": "有卡车，有餐馆，就是没有客人。我们先用垃圾桶开张。"
+ },
+ "Clear the hexes round Haul Truck OH-7. There are very small tracks by his bumper.": {
+  "de": "Räum die Hexfelder um Muldenkipper OH-7. An seiner Stoßstange sind winzige Spuren.",
+  "es": "Limpia los hexágonos del Camión minero OH-7. Hay huellas muy pequeñas junto a su parachoques.",
+  "fr": "Nettoie les hexagones autour du Camion minier OH-7. Il y a de toutes petites traces près de son pare-chocs.",
+  "ja": "鉱山ダンプOH-7の周りのヘックスを片づけよう。バンパーのそばに、とても小さな足跡があるよ。",
+  "pt_BR": "Limpe os hexágonos em volta do Caminhão de mineração OH-7. Há pegadas bem pequenas perto do para-choque dele.",
+  "zh_CN": "清理矿用卡车 OH-7 周围的六角格。他的保险杠旁边有很小很小的脚印。"
+ },
+ "Let's wake Haul Truck OH-7. Gently, he still thinks he's on shift.": {
+  "de": "Wecken wir Muldenkipper OH-7. Aber sanft, er glaubt, er hat noch Schicht.",
+  "es": "Despertemos al Camión minero OH-7. Con cuidado, aún cree que está de turno.",
+  "fr": "Réveillons le Camion minier OH-7. Doucement, il se croit encore en service.",
+  "ja": "鉱山ダンプOH-7を起こそう。そっとね。まだ仕事中のつもりなんだ。",
+  "pt_BR": "Vamos acordar o Caminhão de mineração OH-7. Com jeitinho, ele ainda acha que está no turno.",
+  "zh_CN": "唤醒矿用卡车 OH-7 吧。轻一点，他还以为自己在上班呢。"
+ },
+ "Even the sand is black here, and soon I will be too. Trash bin first.": {
+  "de": "Hier ist sogar der Sand schwarz, und ich bin es auch bald. Erst die Mülltonne.",
+  "es": "Aquí hasta la arena es negra, y pronto yo también. Primero el contenedor.",
+  "fr": "Ici, même le sable est noir, et moi aussi bientôt. D'abord la poubelle.",
+  "ja": "ここは砂まで真っ黒。ぼくももうすぐ真っ黒だ。まずゴミ箱。",
+  "pt_BR": "Aqui até a areia é preta, e logo eu também vou ficar. Primeiro a lixeira.",
+  "zh_CN": "这里连沙子都是黑的，我很快也要变黑了。先建垃圾桶。"
+ },
+ "Clear the hexes round the Smelter Stack. Its top is lying down here with us.": {
+  "de": "Räum die Hexfelder um den Hüttenschlot. Seine Spitze liegt hier unten bei uns.",
+  "es": "Limpia los hexágonos de la Chimenea de la fundición. La punta está aquí abajo, con nosotros.",
+  "fr": "Nettoie les hexagones autour de la Cheminée de la fonderie. Son sommet est couché ici, avec nous.",
+  "ja": "製錬所の煙突の周りのヘックスを片づけよう。てっぺんはここに落ちてるよ。",
+  "pt_BR": "Limpe os hexágonos em volta da Chaminé da fundição. A ponta dela está caída aqui com a gente.",
+  "zh_CN": "清理冶炼厂烟囱周围的六角格。它的顶端就躺在我们旁边。"
+ },
+ "The Smelter Stack is ready. It only ever wanted to make glass.": {
+  "de": "Der Hüttenschlot ist bereit. Er wollte immer nur Glas machen.",
+  "es": "La Chimenea de la fundición está lista. Lo único que quería era hacer vidrio.",
+  "fr": "La Cheminée de la fonderie est prête. Elle n'a jamais voulu faire que du verre.",
+  "ja": "製錬所の煙突は準備できたよ。ずっとガラスを作りたかっただけなんだ。",
+  "pt_BR": "A Chaminé da fundição está pronta. Tudo o que ela queria era fazer vidro.",
+  "zh_CN": "冶炼厂烟囱准备好了。它只是一直想做玻璃而已。"
+ },
+ "The ground is glass here, so put things down gently. Trash bin first.": {
+  "de": "Hier ist der Boden aus Glas, also stell alles sanft ab. Erst die Mülltonne.",
+  "es": "Aquí el suelo es de cristal, así que déjalo todo con cuidado. Primero el contenedor.",
+  "fr": "Ici, le sol est en verre, alors pose tout doucement. D'abord la poubelle.",
+  "ja": "ここは地面がガラスだから、そっと置こうね。まずゴミ箱。",
+  "pt_BR": "Aqui o chão é de vidro, então ponha tudo com cuidado. Primeiro a lixeira.",
+  "zh_CN": "这里的地面是玻璃，放东西要轻一点。先建垃圾桶。"
+ },
+ "Clear the hexes round the Survey Mast. It has bent down to look at something.": {
+  "de": "Räum die Hexfelder um den Vermessungsmast. Er hat sich gebückt, um etwas anzusehen.",
+  "es": "Limpia los hexágonos del Mástil topográfico. Se ha agachado a mirar algo.",
+  "fr": "Nettoie les hexagones autour du Mât de relevé. Il s'est penché pour regarder quelque chose.",
+  "ja": "測量マストの周りのヘックスを片づけよう。かがんで何か見ているみたいだよ。",
+  "pt_BR": "Limpe os hexágonos em volta do Mastro de topografia. Ele se abaixou para olhar alguma coisa.",
+  "zh_CN": "清理测绘桅杆周围的六角格。它弯下身子，好像在看什么。"
+ },
+ "The Survey Mast is ready. Time to stand up straight again.": {
+  "de": "Der Vermessungsmast ist bereit. Zeit, sich wieder gerade hinzustellen.",
+  "es": "El Mástil topográfico está listo. Ya es hora de ponerse derecho.",
+  "fr": "Le Mât de relevé est prêt. Il est temps de se redresser.",
+  "ja": "測量マストは準備できたよ。そろそろ、まっすぐ立とう。",
+  "pt_BR": "O Mastro de topografia está pronto. Hora de ficar em pé de novo.",
+  "zh_CN": "测绘桅杆准备好了。该重新站直了。"
+ }
+}
