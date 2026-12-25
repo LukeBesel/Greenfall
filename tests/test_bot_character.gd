@@ -473,7 +473,9 @@ func test_of_hundreds_only_the_near_ones_carry_anything() -> void:
 	assert_between(bodies, 10, crew.max_near)
 
 
-func test_fifty_near_robots_cost_under_a_fifth_of_a_millisecond_a_frame() -> void:
+## Held against what the same robots' own step costs in the same frames, so it says the same on a busy
+## machine. (A limit of 0.2 ms failed with 0.59 ms while a dozen test runs shared one laptop.)
+func test_fifty_characters_cost_little_beside_their_robots() -> void:
 	var crew := _crew()
 	crew.max_near = 50
 	var chars: Array[BotCharacter] = []
@@ -487,32 +489,35 @@ func test_fifty_near_robots_cost_under_a_fifth_of_a_millisecond_a_frame() -> voi
 	# The worst of it: as many as may play at once, all the time.
 	for i: int in 3:
 		assert_true(chars[i].play("heap"))
-	# The middle frame of many: on a busy machine a mean counts the other programs too.
-	var full := PackedInt64Array()
-	for f: int in 60:
-		for i: int in 3:
-			(units_[i]["bot"] as SphereBot).step(0.016)
+	var most: Vector2 = _cost(units_, chars, 330)  # nearly the whole act: it stands, turns, looks, turns back
+	assert_eq(BotCharacter.on_stage, 3, "three played all the time, and nobody else began")
+	gut.p("three of 50 playing: %.3f ms a frame, the robots themselves %.3f ms" % [most.y, most.x])
+	assert_lt(most.y, most.x * 0.25)
+	for c: BotCharacter in chars:
+		c._leave_stage()
+	BotCharacter._next_ms = Time.get_ticks_msec() + 600000  # nobody's turn: all of them only look round
+	var least: Vector2 = _cost(units_, chars, 330)
+	assert_eq(BotCharacter.on_stage, 0)
+	gut.p("50 waiting: %.3f ms a frame, the robots themselves %.3f ms" % [least.y, least.x])
+	assert_lt(least.y, least.x * 0.1)
+
+
+## The middle frame of many, in ms: x the robots' own step, y their characters.
+func _cost(units_: Array[Dictionary], chars: Array[BotCharacter], frames: int) -> Vector2:
+	var own := PackedInt64Array()
+	var ours := PackedInt64Array()
+	for f: int in frames:
+		var t0: int = Time.get_ticks_usec()
+		for u: Dictionary in units_:
+			(u["bot"] as SphereBot).step(0.016)
 		var t1: int = Time.get_ticks_usec()
 		for c: BotCharacter in chars:
 			c._process(0.016)
-		full.append(Time.get_ticks_usec() - t1)
-	full.sort()
-	gut.p("three playing: %.3f ms a frame" % (full[30] / 1000.0))
-	assert_lt(full[30] / 1000.0, 0.2)
-	var spent := PackedInt64Array()
-	for f: int in 600:
-		for u: Dictionary in units_:
-			if _of(u).playing() != "":
-				(u["bot"] as SphereBot).step(0.016)
-		var t0: int = Time.get_ticks_usec()
-		for c: BotCharacter in chars:
-			c._process(0.016)
-		spent.append(Time.get_ticks_usec() - t0)
-	spent.sort()
-	var ms: float = spent[300] / 1000.0
-	gut.p("50 near robots: %.3f ms a frame, %d playing at the end" % [ms, BotCharacter.on_stage])
-	assert_lt(ms, 0.2)
-	assert_lte(BotCharacter.on_stage, 3)
+		ours.append(Time.get_ticks_usec() - t1)
+		own.append(t1 - t0)
+	own.sort()
+	ours.sort()
+	return Vector2(own[frames / 2], ours[frames / 2]) / 1000.0
 
 
 func test_a_line_for_a_card() -> void:

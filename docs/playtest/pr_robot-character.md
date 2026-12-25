@@ -27,7 +27,7 @@ Files outside the character's own: `robots/sphere/sphere_crew.gd` (4 lines), `ro
 
 ## Cost
 
-Only robots with a body carry a character, 48 at most (`SphereCrew.max_near`). A waiting one looks round twice a second; 1 / 2 / 3 / 3 play at once from Low to Ultra.
+Only robots with a body carry a character, 48 at most (`SphereCrew.max_near`). A waiting one looks round twice a second; 1 / 2 / 3 / 3 play at once from Low to Ultra. A playing one writes to its body only when something changed.
 
 ## How it was tested
 

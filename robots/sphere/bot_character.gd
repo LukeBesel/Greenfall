@@ -487,8 +487,10 @@ func _move_body(bot: SphereBot, rv: RobotVisual, was: Vector3, dt: float) -> voi
 	var step := facing * Vector3(_v[BotCharacterBook.SIDE] * _side, 0, -_v[BotCharacterBook.STEP])
 	# It rocks on its wheels, not into the ground.
 	var up: float = _v[BotCharacterBook.HOP] + absf(sin(tip)) * 0.3 + absf(sin(lean)) * 0.26
-	rv.transform = Transform3D(Basis(_lean * facing * Quaternion(Vector3.RIGHT, tip) * Quaternion(Vector3.BACK, lean)),
+	var to := Transform3D(Basis(_lean * facing * Quaternion(Vector3.RIGHT, tip) * Quaternion(Vector3.BACK, lean)),
 		Vector3(_off.x + step.x, rv._floor_up + _off.y + up, _off.z + step.z))
+	if not rv.transform.is_equal_approx(to):  # every write goes down through all the robot's parts
+		rv.transform = to
 	_carry_along(bot, _off)
 	# RobotVisual rolled the wheels by the robot's own speed: add what the drawn body does on top.
 	var rolled: float = (_off - was).dot(facing * Vector3.FORWARD)
@@ -500,9 +502,8 @@ func _move_body(bot: SphereBot, rv: RobotVisual, was: Vector3, dt: float) -> voi
 ## The state light goes where the body goes.
 func _carry_along(bot: SphereBot, to: Vector3) -> void:
 	var badge := bot.get_node_or_null("Badge") as Node3D
-	if badge != null:
-		badge.position.x = to.x
-		badge.position.z = to.z
+	if badge != null and (badge.position.x != to.x or badge.position.z != to.z):
+		badge.position = Vector3(to.x, badge.position.y, to.z)
 
 
 ## The head, over the look RobotVisual gave it this frame (it sets both angles anew every time).
@@ -524,7 +525,8 @@ func _turn_head(bot: SphereBot, rv: RobotVisual) -> void:
 		_tilt_rest = rot.z
 	rot.z = _tilt_rest + _v[BotCharacterBook.HEAD_TILT] * _side
 	_tilt_set = rot.z
-	head.rotation = rot
+	if head.rotation != rot:
+		head.rotation = rot
 
 
 func _look_at(bot: SphereBot, rv: RobotVisual) -> Vector3:
