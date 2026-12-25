@@ -53,6 +53,7 @@ static func _asked(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 		so = await go_to(so, to)
 		if so == null:
 			return null
+	WorldParcels.here._landed = WorldParcels.SETTLE_S  # the player's time to look round is not waited out here
 	for i: int in 180:
 		if WorldParcels.here._asking:
 			break
