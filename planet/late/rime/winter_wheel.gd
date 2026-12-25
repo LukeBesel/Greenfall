@@ -74,7 +74,7 @@ static func build(stage: int, opts: Dictionary) -> Node3D:
 	root.pose()
 
 	_lights(root, stage, low)
-	_solid(root, stage)
+	_solid(root, stage, low)
 	_facts(root, stage)
 	root.set_night(0.0)
 	return root
@@ -209,7 +209,7 @@ static func _lights(root: Root, stage: int, low: bool) -> void:
 
 
 ## Plain shapes to stand on and bump into. In no render layer, so they are never drawn.
-static func _solid(root: Node3D, stage: int) -> void:
+static func _solid(root: Node3D, stage: int, low: bool) -> void:
 	var b := Geo.new(1, {})
 	var pts: PackedVector2Array = Frame.outline()
 	for i: int in 8:
@@ -237,7 +237,8 @@ static func _solid(root: Node3D, stage: int) -> void:
 			var l: Array = Frame.leg_xf(sx, sz)
 			var y: Vector3 = ((l[1] as Vector3) - (l[0] as Vector3)).normalized()
 			b.cube("solid", Vector3(2.3, (l[0] as Vector3).distance_to(l[1]), 2.3), Transform3D(Basis(l[2], y, (l[2] as Vector3).cross(y)), Frame.leg_point(l, 0.5)))
-	b.cube("solid", Vector3(1.4, 2.6, 1.4), KitMesh.xf(Vector3(9.8, Frame.TOP + 1.2, 7.6)))
+	if not low:  # the old drill bit is not drawn on Low (Frame.base)
+		b.cube("solid", Vector3(1.4, 2.6, 1.4), KitMesh.xf(Vector3(9.8, Frame.TOP + 1.2, 7.6)))
 	if stage >= 2:
 		for sx: float in [-1.0, 1.0]:
 			for sz: float in [-1.0, 1.0]:
