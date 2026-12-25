@@ -1,21 +1,29 @@
 # Playtest report: real Windows laptop
 
-**Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
+**Newest, 25 December 01:50: PASS for `b1e8dd474` by hand on Windows.** Exported build, new player, empty folder, 1280x720, Low (chosen by the game itself). About 30 minutes of play, the game open for 41 minutes: new game, quit and continued twice from the pause menu, a real Alt+F4 in the middle of play and continued, closed at the end. Nothing lost, no crash, no error line in the log. **The frame rate is NOT part of this pass:** see the table. The scripted tests of this version did not run (the laptop restarted by itself at 00:58); they run on `406a3e753`, the version you ask for now. `ce28a6d89` keeps its PASS from 24 December, `8d898c5f0` stays FAIL.
 
-**`b1e8dd474` by hand on Windows: good so far, NO VERDICT YET (25 December, 01:33, still being played).** Exported build, new player, empty folder, 1280x720, Low (chosen by the game itself). New game, Quit from the pause menu, CONTINUE, real Alt+F4 in the middle of play, started again, CONTINUE: nothing lost, no crash, no error line. **The battery was at 17 % and falling, and the charger's plug loses contact about once a second, so the laptop slows itself down. Read all times and frame rates below with that in mind.**
+**The laptop was in a bad state for speed, so read all times below with care:** battery at 17 % at the start and 7 % at the end, the charger's plug loses contact about once a second (connected in 112 of 266 checks), and the laptop slows itself down then.
 
 | What | Result |
 |---|---|
 | Very first start, right after the laptop was restarted | window after 21.7 s, title after 94.1 s |
 | First new game | film after 111 s, the longest single picture 5.8 s; Windows called the game "not answering" once in it |
-| Quit from the pause menu | title again after about 5 s, the save written at that moment |
-| CONTINUE | same place, 5 cubes, 3 Parts, bigger chest, hex 7 %: all there, about 30 s |
+| Quit from the pause menu, twice | title again after 5.3 s and 6.7 s, the save written at that moment |
+| CONTINUE after it, twice | 35.1 s and 37.6 s; same place, same cubes, Parts, chest, upgrades, tower, level: all there |
 | Real Alt+F4 in the middle of play | closed at once and saved at that moment |
-| Started again, CONTINUE | window 5.3 s, title 67.4 s, then about 53 s; 35 cubes, 7 Parts, chest 10 of 17, hex 5 %, two CDs: all there |
-| Speed test (F9), Low | 10 frames a second on average, 2 in the slowest 1 %, longest 681 ms. **Not a fair number:** at 11 % battery. It is measured again with a working charger |
+| Started again, CONTINUE | window 5.3 s, title 67.4 s, then 53.3 s; 35 cubes, 7 Parts, chest 10 of 17, hex 5 %, two CDs: all there |
+| Closed at the end | 1.6 s, saved while closing |
+| Speed test (F9), Low | 10 frames a second on average, 2 in the slowest 1 %, longest 681 ms. **Not a fair number** at 11 % battery; `ce28a6d89` had 23. It is measured again with a working charger |
+| Memory | the game used up to 4.5 GB; the least free memory of the laptop was **72 MB** of 16 GB, with the helpers' programs beside it |
 
-Not reached yet by hand: the Baler, a robot, a second base, a flight. The laptop restarted by itself at 00:58, so the scripted tests of this version did not run; they now run on `5324a2748`, the version you asked for since.
+Played: radio, workbench, bin, bigger chest, two CDs, level 2, Baler, four bales, signal tower with WREN's first words, map, goals. Not reached by hand: a robot, a second base, a flight.
 
+Seen while playing, for you to decide:
+
+- **The Baler pays less than no Baler.** Before it, a chest of 17 loose pieces paid 5 to 6 cubes at the bin. After buying it for 80 cubes, the bin takes no loose trash any more, and the bales paid 4 (17 pieces), 3 (13 pieces) and 5 (15 pieces, pressed at the check mark). So the first thing a new player saves up for makes each load slower and worth less, until the 40 cubes for three bales come. Four bales only, so please look at the numbers.
+- **The speed test says "F9 or Esc closes this", but Esc opens the pause menu underneath it** and closes it again; the result stays on top. Only F9 closes it.
+- The chest can show more than it holds ("18 / 17").
+- The signal tower's text said "makes her clearer". `406a3e753` no longer has it.
 **What was found with `f7eff10b7`, the version before it (stopped for `b1e8dd474`).** By script, exported build, Low, charger in:
 
 | What | Result |
