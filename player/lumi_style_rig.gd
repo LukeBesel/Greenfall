@@ -8,6 +8,8 @@ extends Node3D
 ##     stand-in (antenna, halo, medkit, watering_can, firefly, drone)
 ## Everything goes through get()/has_method() so the hero rebuild can change the model under it.
 
+const Hats := preload("res://player/lumi_hats.gd")
+
 var model: Node3D
 var style: Dictionary = {}
 var _icon_mat: ShaderMaterial
@@ -181,7 +183,11 @@ func _build_part(slot: String, o: Dictionary) -> void:
 				if kind == "halo":
 					_halo = hn
 				return
-			if kind == "antenna":
+			if Hats.has(kind):
+				var hat: Node3D = Hats.build(kind)
+				hat.position = Vector3(0, _anchor_pos("head_top", Vector3(0, 0.66, 0)).y, 0)
+				head.add_child(hat)
+			elif kind == "antenna":
 				_build_antenna(head)
 			elif kind == "halo":
 				_build_halo(head)

@@ -372,6 +372,7 @@ static func _assembly_row(item: Dictionary, fleet: SphereFleet, bay: BotBay, rid
 		item.state = "busy"
 		item.tag = _tr("%ds") % left if left else model
 		item.action = ""
+		item.reason = item.desc
 		item.erase("act")
 
 

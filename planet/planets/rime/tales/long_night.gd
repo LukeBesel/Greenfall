@@ -130,8 +130,8 @@ func _tend() -> void:
 		GameState.stats[key_of(k)] = mini(view_now.lit.size(), (boards[k]["beds"] as Array).size() - 1)
 		if view_now.still() and Rules.solved(boards[k], board_state(k)):
 			_win(k)
-	if str(step().get("id")) == DAWN and int(state["dawn"]) > 0 and _door != null and not _busy:
-		_farewell()  # the game was closed during the last scene
+	if str(step().get("id")) == DAWN and int(state["dawn"]) > 0 and not _busy and _by_the_house():
+		_farewell()  # the game was closed during the last scene, or he flew off before it
 	var held: int = _held()
 	if held >= 0 and _was_near:
 		var home: Variant = _spot(boards[k]["ice"], Vector2.ZERO)
@@ -520,19 +520,35 @@ func _last_lamp() -> void:
 	_farewell()
 
 
+## The map, the rocket's list, a menu, a flight or the loading screen. Begun over the map, the film kept the
+## map's camera as the one to give back, and Lumi's view stood still afterwards.
+func _screen_taken() -> bool:
+	var home: HomewardDirector = HomewardDirector.of(world)
+	return home != null and not home._quiet()
+
+
+func _by_the_house() -> bool:
+	return _door != null and _door.global_position.distance_to(lumi().global_position) < LOST_M
+
+
 ## The garden under the aurora. The step is counted when it ends, so a game closed in it shows it again.
 func _farewell() -> void:
 	_busy = true
 	var lines: Array = PlanetFiles.read("rime", "story.json").get("light", [])
+	await StoryScene.wait(self, 1.8)
+	while _screen_taken():
+		await StoryScene.frame(self)
+	if not _by_the_house():
+		_busy = false  # he took the rocket meanwhile: it comes when he is back (_tend)
+		return
+	var it: Ice = standing(boards[-1]["ice"])
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
-	await get_tree().create_timer(1.8).timeout
 	film.begin()
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
-	var it: Ice = standing(boards[-1]["ice"])
 	var sky: SkyDirector = world.get("sky_director") as SkyDirector
 	var was: Array = []
 	if sky != null:

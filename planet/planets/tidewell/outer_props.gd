@@ -151,6 +151,10 @@ static func nests(boxes: int, home: Array, chicks: int) -> Node3D:
 				sits.rotation.y = (j - 1) * 0.35
 				sits.scale = Vector3.ONE * 0.85
 				root.add_child(sits)
+	# He goes round them, and they don't come between him and the camera.
+	var row := Vector3(half * 2.0 + 0.2, BOX_Y + 0.95, 1.1)
+	YardArt.solid(root, row, Vector3(0, row.y * 0.5, 0), "NestSolid")
+	YardArt.view_wall(root, row + Vector3(0, 0.35, 0), Vector3(0, row.y * 0.5 + 0.17, 0))  # with the birds on top
 	return _done(root, b)
 
 

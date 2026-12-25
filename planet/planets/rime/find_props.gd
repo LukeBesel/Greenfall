@@ -26,7 +26,7 @@ const LEAF := Color(0.27, 0.42, 0.25)
 const SNOW := Color(0.94, 0.97, 1.0)
 
 const KINDS: Array[String] = ["iced_spoon", "nailed_boot", "complaint_form", "locked_kettle", "short_chair",
-	"muffled_bell", "line_tape", "warm_trophy", "soup_tin", "slate_game", "hat_cactus", "snow_globe",
+	"muffled_bell", "line_tape", "warm_trophy", "soup_tin", "slate_game", "hat_cactus", "rime_globe",
 	"shared_mug", "hot_bottle", "ukulele", "ringed_calendar", "party_hats", "sawn_cake", "brass_sun", "star_present"]
 
 static var _meshes: Dictionary = {}
@@ -92,7 +92,7 @@ static func _make(kind: String) -> ArrayMesh:
 		"soup_tin": _soup_tin(s)
 		"slate_game": _slate_game(s)
 		"hat_cactus": _hat_cactus(s)
-		"snow_globe": _snow_globe(s)
+		"rime_globe": _snow_globe(s)
 		"shared_mug": _shared_mug(s)
 		"hot_bottle": _hot_bottle(s)
 		"ukulele": _ukulele(s)

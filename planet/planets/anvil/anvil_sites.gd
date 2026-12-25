@@ -61,6 +61,7 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 					step.call()
 			else:
 				push_warning("AnvilSites: unknown site " + site_id)
+	AnvilHeat.dress(kit, root, opts)  # molten slag: its light, embers, smoke and what grows back
 	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
@@ -93,6 +94,7 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 		await BuildBudget.check("anvil:" + site_id)
 		if not is_instance_valid(root):
 			return null  # flown on before it stood
+	AnvilHeat.dress(kit, root, opts)  # molten slag: its light, embers, smoke and what grows back
 	_vary(root, site_id if look == "" else look, opts)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
@@ -253,6 +255,7 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 	root.remove_meta("planting_surface")
 	if restoration < 0.08:
 		return
+	kit.set_meta("planted", surface)  # AnvilHeat.dress plants the banks on it, and drops it
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
 	var nz := FastNoiseLite.new()
@@ -277,8 +280,9 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 		path_ribbon(kit, root, pts, 1.8, seed_v + p)
 	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
 	var clear: Rect2 = root.get_meta("keep_clear", Rect2())
+	var wet: Dictionary = AnvilHeat.cells(root)  # no meadow in the slag
 	var near_path := func(x: float, z: float, w: float) -> bool:
-		if (yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0) or _in_clear(clear, Vector3(x, 0, z), 0.5):
+		if (yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0) or AnvilHeat.on_slag(wet, x, z) or _in_clear(clear, Vector3(x, 0, z), 0.5):
 			return true
 		for pts: PackedVector3Array in paths:
 			for k: int in range(0, pts.size(), 1):
@@ -511,6 +515,8 @@ static func lava_channel(kit: AnvilEnv, root: Node3D, pts: PackedVector3Array, w
 	st.generate_normals()
 	var mi := MeshInstance3D.new()
 	mi.name = "LavaChannel"
+	mi.set_meta("line", pts)  # for AnvilHeat
+	mi.set_meta("width", width)
 	mi.mesh = st.commit()
 	mi.material_override = lava
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

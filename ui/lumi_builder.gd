@@ -1061,7 +1061,7 @@ func _input(event: InputEvent) -> void:
 	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_done()
 		get_viewport().set_input_as_handled()
-	elif Settings.just_pressed(event, "open_globe"):
+	elif MenuNav.opener(event, "open_globe"):
 		get_viewport().set_input_as_handled()
 	elif Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var i: int = maxi(0, _order.find(_slot))

@@ -44,7 +44,8 @@ var _places: Array[Place] = []
 var _wait: float = 0.0
 var _t: float = 0.0
 var _planning: bool = false
-var _busy: int = -1
+var _busy: int = -1              # the place whose thing Lumi is lifting: nothing else is settled then
+var _is_right: bool = false      # the saved kinds were looked through (_set_right)
 var _aim: int = -1
 var _held: Node3D                # Ruth's lantern in Lumi's hand
 var _hung: Node3D
@@ -89,6 +90,8 @@ func _process(delta: float) -> void:
 		if phase in ["watch", "shore"] and not _planning and run.at_home() and _isle() != null:
 			_lay_out()
 	else:
+		if not _is_right:
+			_set_right()
 		for k: int in count():
 			_tend(k, phase)
 		_tend_boat()
@@ -261,7 +264,7 @@ func _tend(k: int, phase: String) -> void:
 			p.root.add_child(p.gulls)
 	elif m < float(cfg["beach_m"]) and p.pieces <= Props.PIECES:
 		_strew(p, k)
-	elif p.kind == "" and m < float(cfg["beach_m" if (run.state.get("kinds", {}) as Dictionary).has(str(k)) else "near_m"]):
+	elif p.kind == "" and _busy < 0 and m < float(cfg["beach_m" if (run.state.get("kinds", {}) as Dictionary).has(str(k)) else "near_m"]):
 		_put(p, k)
 
 
@@ -271,6 +274,34 @@ func _drop(k: int) -> void:
 		run.free_spot(p.thing)
 	p.root.queue_free()
 	_places[k] = Place.new()
+
+
+## Until 25 Dec 2026 a place could be settled while Lumi was lifting the thing at another one: that
+## thing was given away, so the log book was found twice and the lantern never. In a save from then
+## the fifth find is the log book and the sixth the lantern again, and no found place is without its
+## thing.
+func _set_right() -> void:
+	_is_right = true
+	var kinds: Dictionary = run.state.get("kinds", {})
+	var had: Dictionary = kinds.duplicate()
+	var seen: Array[String] = []
+	for n: int in _finds().size():
+		var key: String = str(int(_finds()[n]))
+		var kind: String = str(kinds.get(key, ""))
+		if n >= count() - 2:
+			kind = KINDS[n]
+		elif kind == "" or kind in seen or kind in KINDS.slice(count() - 2):
+			var free: Array = KINDS.slice(0, count() - 2).filter(func(s: String) -> bool: return not s in seen)
+			var nowhere: Array = free.filter(func(s: String) -> bool: return not s in kinds.values())
+			kind = free[0] if nowhere.is_empty() else nowhere[0]
+		for other: String in kinds.keys():
+			if other != key and str(kinds[other]) == kind:
+				kinds.erase(other)
+		kinds[key] = kind
+		seen.append(kind)
+	if kinds != had:
+		run.state["kinds"] = kinds
+		run.save()
 
 
 ## The beach round a find, a piece at a time.

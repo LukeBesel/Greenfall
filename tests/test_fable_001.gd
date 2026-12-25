@@ -1,10 +1,10 @@
 extends GutTest
 ## F001. Automatic hires as transactions (robots/fabricator/bot_fabricator.gd):
 ## one paid order is one robot or one refund, whatever happens around a tick.
-## The search and its ledger: tools/fable/f001/interleave.gd, systems/fable/f001/hire_ledger.gd.
+## The search and its ledger: tools/fable/f001/interleave.gd, tests/support/hire_ledger.gd.
 
 const Interleave := preload("res://tools/fable/f001/interleave.gd")
-const HireLedger := preload("res://systems/fable/f001/hire_ledger.gd")
+const HireLedger := preload("res://tests/support/hire_ledger.gd")
 
 var _sim: Interleave
 var _g5: SphereGrid
