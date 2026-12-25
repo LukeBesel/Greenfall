@@ -62,8 +62,8 @@ with the new order of the bases and the mail: every line of this branch is still
   `test_tale_tidewell` (6, new), `test_tidewell_story` (13), `test_chapters` (25), `test_planet_guidance` (18),
   `test_tidewell_mail` (14), `test_tidewell_old_saves` (9), `test_l10n` (11).
 - The 4 failures are all in one test of `test_planet_files`. It met `anvil/robots_character.json`, a file of the branch
-  `team/playtest-robot-character`, which was in the same run. This branch does not have that file.
-- Not run yet: the same tests after the review and the merge with the newest `team/update-one`.
+  `team/playtest-robot-character`, which was in the same run. This branch never touched that file.
+- Asked for again after the review and the merge with the newest `team/update-one`, no result yet: the same tests.
 
 ## UNTESTED
 
