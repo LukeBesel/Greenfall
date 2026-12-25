@@ -81,6 +81,8 @@ static func options(sites: Node, from_i: int, to_i: int, automatic: bool = false
 	for u: Dictionary in crew.units:
 		if u.hub != src or u.mode != "idle" or u.job >= 0 or u.bale >= 0 or u.hopper > 0.0 or not u.carry.is_empty():
 			continue
+		if crew.waits(u):
+			continue  # Lumi is on his way to help it: it stays where the marker shows it.
 		if automatic and crew.is_called(u):
 			continue  # A painted zone keeps the workers Lumi called to it.
 		var role := str(u.role)
@@ -267,7 +269,7 @@ static func _searchable(crew: SphereCrew, hub: int) -> bool:
 
 
 static func _can_leave(sm: SiteManager, crew: SphereCrew, u: Dictionary, all_regions: bool) -> bool:
-	if u.bot != null or u.mode == "passenger" or not u.carry.is_empty() or crew.is_called(u):
+	if u.bot != null or u.mode == "passenger" or not u.carry.is_empty() or crew.is_called(u) or crew.waits(u):
 		return false
 	match str(u.role):
 		"clean":  # a neighbour's ground still counts: that job is finished first

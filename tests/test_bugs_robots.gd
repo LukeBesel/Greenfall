@@ -212,6 +212,24 @@ func test_a_speed_bought_on_the_way_out_of_a_corner_is_kept(what: String = use_p
 	assert_almost_eq(float(u.rec.speed), paid, 0.001, "also far away from Lumi")
 
 
+## The marker over a robot with the hiccups shows where Lumi can help it. The shuttle flew both away.
+func test_a_robot_with_the_hiccups_is_not_flown_to_another_base() -> void:
+	_dirty(0, 3)
+	var sick := crew.spawn("scoopie", 0, AWAY, AWAY, "Tack")
+	var well := crew.spawn("scoopie", 0, AWAY, AWAY, "Dot")
+	crew.run_far(2.0, 0.25)
+	crew.start_hiccup(sick)
+	assert_eq(Ride.options(sites, 1, 0), [well] as Array[Dictionary], "the free one gets the seat")
+	assert_true(Ride.board(sites, 1, 0, sick).is_empty())
+	assert_gt(sm.planet_fraction(), 0.9)
+	Ride.move_on(sites)
+	assert_eq(int(well.hub), HOME)
+	assert_eq(int(sick.hub), AWAY)
+	crew.end_hiccup()
+	Ride.move_on(sites)
+	assert_eq(int(sick.hub), HOME, "it follows once Lumi has helped")
+
+
 ## Juno's view said that no robot can get there while a second one stood beside the hex.
 func test_a_robot_with_the_hiccups_does_not_stop_the_order_for_the_others() -> void:
 	var sick := crew.spawn("scoopie", 0, HOME, HOME, "Tack")
