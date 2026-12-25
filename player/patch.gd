@@ -1346,6 +1346,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_ENABLED and not _held_bites.is_empty():
 		# HubHop re-enables Lumi just before placing him on the ramp.
 		_deliver_held_bites.call_deferred()
+	elif what in [NOTIFICATION_PAUSED, NOTIFICATION_DISABLED, NOTIFICATION_EXIT_TREE]:
+		# His ticks fade the boost's rush, and there are none in a machine's seat, on a late ride or once the world is left.
+		if what != NOTIFICATION_PAUSED:
+			_boost_k = 0.0
+		Audio.loop("boost_loop", 0.0)
 
 
 func _deliver_held_bites() -> void:
