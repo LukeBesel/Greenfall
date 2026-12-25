@@ -1,7 +1,7 @@
 # Who does which job (Windows laptop, team/playtest)
 
 Written before a job starts, so nothing is done twice. Only the foreman of the laptop writes here. Branch of each job: `team/playtest-<name>`, from the newest `team/update-one`, pushed when it is ready.
-States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 15:20 (Central).
+States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 16:45 (Central).
 
 | No. | Name | Job | State |
 |---|---|---|---|
@@ -50,7 +50,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | W4 | frame-costs | What costs time in every frame, read and repaired | merged by the lead |
 | B4 | ochre-treasures | Ochre: eight more treasures | eight finds, in review, tests asked for |
 | B5 | tidewell-treasures | Tidewell: eight more treasures | running |
-| B6 to B9 | visions-ochre, visions-tidewell, visions-rime, visions-anvil | Two more visions on old TVs for each planet | Ochre and Tidewell: pushed, in review; Rime and Anvil: running |
+| B6 to B9 | visions-ochre, visions-tidewell, visions-rime, visions-anvil | Two more visions on old TVs for each planet | Ochre, Tidewell and Anvil: pushed, in review; Rime: running |
 | B10 | evenings-ochre | Ochre: an evening at the robots' own party, with the shared code for B11 to B13 | running |
 | B14 | goals-rime | Rime: goals worth following | running |
 | B15 | goals-tidewell | Tidewell: goals worth following | running |
@@ -62,7 +62,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | D1 | bugs-ochre | Ochre's chapters and jobs, read | four repairs, in review, tests asked for |
 | D2, D3 | bugs-tidewell-one, bugs-tidewell-two | Tidewell's chapters, a to l and m to z, read | a to l: merged by the lead; m to z: one repair, in review, tests asked for |
 | D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | both merged by the lead |
-| D6 | bugs-anvil | Anvil's chapters and machines, read | running |
+| D6 | bugs-anvil | Anvil's chapters and machines, read | eight repairs, in review, tests asked for |
 | D7 | bugs-late | The big late works on planets 2 to 5, read | two of four repairs merged by the lead; the other two are reviewed, being brought up to date |
 | D13, D16 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | running |
 | A15 | night-shift | Anvil: Night shift, a finished chapter that needs its words | pushed, in review, tests asked for |
