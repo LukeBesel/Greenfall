@@ -27789,14 +27789,6 @@ msgstr "Ya no hay más encargos, OH-7. Ahora puedes descansar. Dejaremos las luc
 msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
 msgstr "WREN aún no nos oye. La torre está en el banco de trabajo, en Base."
 
-#: data/story_arc.json:planets.ochre.juno
-msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
-msgstr "Mi luz ha dado con una fiambrera bajo la basura. Creo que hay un nombre en la tapa."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sam_2].lines
-msgid "Sam Okafor, B shift. He hung his tally on the board every morning."
-msgstr "Sam Okafor, turno B. Colgaba su chapa en el tablero cada mañana."
-
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_bay].lines
 msgid "The miners left their robot workshop in its crate. Let's unpack it."
 msgstr "Los mineros dejaron su taller de robots en la caja. Vamos a desembalarlo."
@@ -27808,14 +27800,6 @@ msgstr "Ponle techo al viejo depósito, Lumi. El equipo va a necesitar la sombra
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifter].lines
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr "Ochre tiene un robot propio. Ruedas blandas, para no hundirse nunca en una duna."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_hex20].lines
-msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
-msgstr "La rueda ha molido fina la escoria. Que el Sifter se ocupe de la arena y tú del resto."
-
-#: data/story_arc.json:planets.ochre.juno
-msgid "Sam took his breaks up here, in the shade. I think he left his goggles."
-msgstr "Sam descansaba aquí arriba, a la sombra. Creo que se dejó las gafas."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
@@ -27833,93 +27817,13 @@ msgstr "A los espejos les sobra luz. Ponle al depósito un techo que dé energí
 msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
 msgstr "La chimenea está encendida y las dunas de alrededor están sueltas. Cinco Sifters darían abasto."
 
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_lamp_1].lines
-msgid "I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust."
-msgstr "He encontrado el mapa de Sam, Lumi. Una lámpara cada cuarenta pasos, para que nadie se perdiera en el polvo."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_glass].lines
-msgid "It still works. Walk the road and the rest will wake. The rocket will meet you at the far end."
-msgstr "Todavía funciona. Recorre el camino y las demás despertarán. El cohete te esperará al otro extremo."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_spring].lines
-msgid "Sam wrote inside the last lid: goggles on at the Flats, even at night."
-msgstr "Sam escribió dentro de la última tapa: en la llanura, gafas puestas, incluso de noche."
-
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
 msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
 msgstr "En el manantial escribió: llena todas las botellas. Ahora toca el camino de las dunas. Manda más Sifters por delante."
 
-#: data/story_arc.json:planets.ochre.juno
-msgid "For the dune road he wrote: if the dust comes, stay by a lamp. One of us will come."
-msgstr "Para el camino de las dunas escribió: si llega el polvo, quédate junto a una lámpara. Alguno de nosotros irá."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_wheel].lines
-msgid "At the smelter: warm your hands, then keep walking. He knew every lamp by heart."
-msgstr "En la fundición: caliéntate las manos y sigue andando. Se sabía cada lámpara de memoria."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_bench].lines
-msgid "Sam brought all of B shift down this road in the big storm. He counted them twice."
-msgstr "En la gran tormenta, Sam bajó a todo el turno B por este camino. Los contó dos veces."
-
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
 msgid "That is the high side lit. The long roads need more power than the depot has now."
 msgstr "El lado alto ya está iluminado. Los caminos largos necesitan más energía de la que tiene ahora el depósito."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_truck_half].lines
-msgid "The longest road of all, Lumi. Sam says to bring a song for this one."
-msgstr "El camino más largo de todos, Lumi. Sam dice que para este hay que llevar una canción."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_truck].lines
-msgid "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote."
-msgstr "A mitad de camino. Sam durmió aquí una vez, apoyado en la rueda de un camión. La mejor noche de este trabajo, escribió."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_far_half].lines
-msgid "At the truck stop: say good night to the lizard. So it was here all along."
-msgstr "En la parada de camiones: dale las buenas noches a la lagartija. Así que siempre estuvo aquí."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_far].lines
-msgid "He wrote about rain in this one. It rained here once. He drew a star next to it."
-msgstr "En esta escribió sobre la lluvia. Aquí llovió una vez. Dibujó una estrella al lado."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_road_last].lines
-msgid "No note in the next one. The mine closed before Sam got this far. It is ours to finish."
-msgstr "En la siguiente no hay nota. La mina cerró antes de que Sam llegara hasta aquí. Nos toca terminarla."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_switch].lines
-msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
-msgstr "Esa era la última lámpara. El interruptor de la línea está en la torre del depósito. Vamos a casa."
-
-#: data/story_arc.json:planets.ochre.juno
-msgid "It's OH-7, the old truck. He says one thing, over and over: depot, come in."
-msgstr "Es OH-7, el viejo camión. Repite lo mismo una y otra vez: depósito, responda."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_load_glass].lines
-msgid "One order was never sent: load 42. OH-7 can't roll now, but his little brother OH-3 can."
-msgstr "Un encargo nunca se envió: la carga 42. OH-7 ya no puede rodar, pero su hermano pequeño OH-3 sí."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
-msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
-msgstr "Ladrillos de vidrio, para un muro. El resto está en el manantial. Ve delante, Lumi, y así no tendrá que parar."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_load_green].lines
-msgid "So that is load 42, a garden. The truck stop's cook ordered it, for the shade."
-msgstr "Así que la carga 42 es un jardín. Lo encargó el cocinero de la parada de camiones, para tener sombra."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
-msgid "Gently now, OH-3. The palms have never been on a truck before."
-msgstr "Con cuidado, OH-3. Las palmeras nunca han viajado en camión."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
-msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
-msgstr "OH-7 no deja de preguntar dónde está su carga. Le he dicho: bajo las luces, y en camino."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_haul_home].lines
-msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
-msgstr "El último tramo, Lumi. OH-7 ha encendido los faros. Uno todavía funciona."
-
-#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_garden].lines
-msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
-msgstr "Aquí mismo, junto a su parachoques. Deja libre el centro. Ahí vive alguien."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
 msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
@@ -32804,6 +32708,10 @@ msgstr "Encuentra la chapa de Sam"
 msgid "His shift tally is under the trash at the Fallen Wheel."
 msgstr "Su chapa de turno está bajo la basura en la Rueda Caída."
 
+#: data/planets/ochre/route.json:objectives[ochre_sam_2].lines
+msgid "Sam Okafor, B shift. He hung his tally on the board every morning."
+msgstr "Sam Okafor, turno B. Colgaba su chapa en el tablero cada mañana."
+
 #: data/planets/ochre/route.json:objectives[ochre_bay].desc
 msgid "Workbench, under Base. The depot needs its own workshop."
 msgstr "Banco de trabajo, en Base. El depósito necesita su propio taller."
@@ -32836,6 +32744,10 @@ msgstr "Limpia 20 hexágonos en Ochre"
 msgid "Follow the marker. Your Sand Sifter's hexes count too."
 msgstr "Sigue el marcador. Los hexágonos de tu Sand Sifter también cuentan."
 
+#: data/planets/ochre/route.json:objectives[ochre_hex20].lines
+msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+msgstr "La rueda ha molido fina la escoria. Que el Sifter se ocupe de la arena y tú del resto."
+
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].text
 msgid "Find all three of Sam's things"
 msgstr "Encuentra las tres cosas de Sam"
@@ -32849,8 +32761,8 @@ msgid "His dust goggles are under the trash at Spring Terraces."
 msgstr "Sus gafas antipolvo están bajo la basura en las Terrazas del Manantial."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
-msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
-msgstr "Sam comía aquí arriba, a la sombra. Creo que se dejó las gafas."
+msgid "Sam took his breaks up here, in the shade. I think he left his goggles."
+msgstr "Sam descansaba aquí arriba, a la sombra. Creo que se dejó las gafas."
 
 #: data/planets/ochre/route.json:objectives[ochre_green].text
 msgid "Clean 1% of Ochre"
@@ -32972,6 +32884,10 @@ msgstr "Enciende la primera lámpara"
 msgid "It stands where the haul road leaves the depot."
 msgstr "Está donde el camino de carga sale del depósito."
 
+#: data/planets/ochre/route.json:objectives[ochre_lamp_1].lines
+msgid "I found Sam's map, Lumi. A lamp every forty paces, so nobody got lost in the dust."
+msgstr "He encontrado el mapa de Sam, Lumi. Una lámpara cada cuarenta pasos, para que nadie se perdiera en el polvo."
+
 #: data/planets/ochre/route.json:objectives[ochre_road_glass].text
 msgid "Light the road to Sun-Glass Flats"
 msgstr "Ilumina el camino a la Llanura de Vidrio Solar"
@@ -32984,6 +32900,26 @@ msgstr "Camino a la llanura"
 msgid "Lamps wake as you pass. A buried one needs its hex clean."
 msgstr "Las lámparas se encienden a tu paso. Si una está enterrada, limpia su hexágono."
 
+#: data/planets/ochre/route.json:objectives[ochre_road_glass].lines
+msgid "It still works. Walk the road and the rest will wake. The rocket will meet you at the far end."
+msgstr "Todavía funciona. Recorre el camino y las demás despertarán. El cohete te esperará al otro extremo."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].text
+msgid "Wake two of B shift's camps"
+msgstr "Despierta dos campamentos del turno B"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].short
+msgid "Two camps"
+msgstr "Dos campamentos"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].desc
+msgid "Along the haul roads. Each one has something to bring back."
+msgstr "Junto a los caminos. En cada uno hay algo que revivir."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].lines
+msgid "B shift slept out here when the dust closed the roads, Lumi. Look in at two of their camps."
+msgstr "El turno B dormía aquí fuera cuando el polvo cerraba los caminos, Lumi. Pásate por dos de sus campamentos."
+
 #: data/planets/ochre/route.json:objectives[ochre_road_spring].text
 msgid "Light the road to Spring Terraces"
 msgstr "Ilumina el camino a las Terrazas del Manantial"
@@ -32995,6 +32931,10 @@ msgstr "Camino al manantial"
 #: data/planets/ochre/route.json:objectives[ochre_road_spring].desc
 msgid "It starts at Sun-Glass Flats. Follow the marker."
 msgstr "Empieza en la Llanura de Vidrio Solar. Sigue el marcador."
+
+#: data/planets/ochre/route.json:objectives[ochre_road_spring].lines
+msgid "Sam wrote inside the last lid: goggles on at the Flats, even at night."
+msgstr "Sam escribió dentro de la última tapa: en la llanura, gafas puestas, incluso de noche."
 
 #: data/planets/ochre/route.json:objectives[ochre_gates].text data/planets/ochre/route.json:goals[ochre_side_gates].text
 msgid "Water the six dry gardens"
@@ -33037,8 +32977,20 @@ msgid "It starts at Spring Terraces. Follow the marker."
 msgstr "Empieza en las Terrazas del Manantial. Sigue el marcador."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_slag].lines
-msgid "The Sifters are out on the dune road. Let's follow them."
-msgstr "Los Sifters ya están en el camino de las dunas. Sigámoslos."
+msgid "For the dune road he wrote: if the dust comes, stay by a lamp. One of us will come."
+msgstr "Para el camino de las dunas escribió: si llega el polvo, quédate junto a una lámpara. Alguno de nosotros irá."
+
+#: data/planets/ochre/route.json:objectives[ochre_bells].text data/planets/ochre/route.json:goals[ochre_side_bells].text
+msgid "Hang six glass bells"
+msgstr "Cuelga seis campanas de vidrio"
+
+#: data/planets/ochre/route.json:objectives[ochre_bells].desc data/planets/ochre/route.json:goals[ochre_side_bells].why
+msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
+msgstr "En las Dunas de Escoria. Recoge arena de color, sopla el vidrio y cuelga la campana."
+
+#: data/planets/ochre/route.json:objectives[ochre_bells].lines
+msgid "The smelter crew blew glass bells here after work, Lumi. Their hooks are empty now."
+msgstr "La gente de la fundición soplaba aquí campanas de vidrio después del trabajo, Lumi. Ahora los ganchos están vacíos."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_wheel].text
 msgid "Light the road to the Fallen Wheel"
@@ -33052,6 +33004,26 @@ msgstr "Camino a la rueda"
 msgid "It starts at Slag Dunes. The rocket meets you there."
 msgstr "Empieza en las Dunas de Escoria. El cohete te espera allí."
 
+#: data/planets/ochre/route.json:objectives[ochre_road_wheel].lines
+msgid "At the smelter: warm your hands, then keep walking. He knew every lamp by heart."
+msgstr "En la fundición: caliéntate las manos y sigue andando. Se sabía cada lámpara de memoria."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].text data/planets/ochre/route.json:goals[ochre_side_camps].text
+msgid "Wake B shift's five camps"
+msgstr "Despierta los cinco campamentos del turno B"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].short data/planets/ochre/route.json:goals[ochre_side_camps].short
+msgid "B shift's camps"
+msgstr "Campamentos del turno B"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].desc
+msgid "The other three lie at other bases. Follow the marker."
+msgstr "Los otros tres están en otras bases. Sigue el marcador."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].lines
+msgid "Two camps are awake, Lumi. Three more are out there, and the rocket knows the way."
+msgstr "Dos campamentos están despiertos, Lumi. Quedan tres ahí fuera, y el cohete conoce el camino."
+
 #: data/planets/ochre/route.json:objectives[ochre_road_bench].text
 msgid "Light the road to Bench Cut"
 msgstr "Ilumina el camino al Corte en Terrazas"
@@ -33063,6 +33035,10 @@ msgstr "Camino al Corte en Terrazas"
 #: data/planets/ochre/route.json:objectives[ochre_road_bench].desc
 msgid "It starts at Slag Dunes and climbs to the pit's rim."
 msgstr "Empieza en las Dunas de Escoria y sube hasta el borde de la mina."
+
+#: data/planets/ochre/route.json:objectives[ochre_road_bench].lines
+msgid "Sam brought all of B shift down this road in the big storm. He counted them twice."
+msgstr "En la gran tormenta, Sam bajó a todo el turno B por este camino. Los contó dos veces."
 
 #: data/planets/ochre/route.json:objectives[ochre_organ].text data/planets/ochre/route.json:goals[ochre_side_organ].text
 msgid "Bring back the wind organ"
@@ -33120,6 +33096,10 @@ msgstr "Medio camino a OH-7"
 msgid "It starts at the depot. Follow the marker."
 msgstr "Empieza en el depósito. Sigue el marcador."
 
+#: data/planets/ochre/route.json:objectives[ochre_road_truck_half].lines
+msgid "The longest road of all, Lumi. Sam says to bring a song for this one."
+msgstr "El camino más largo de todos, Lumi. Sam dice que para este hay que llevar una canción."
+
 #: data/planets/ochre/route.json:objectives[ochre_road_truck].text
 msgid "Light the road to Truck Stop OH-7"
 msgstr "Ilumina el camino a la Parada de Camiones OH-7"
@@ -33131,6 +33111,26 @@ msgstr "Camino a OH-7"
 #: data/planets/ochre/route.json:objectives[ochre_road_truck].desc
 msgid "On from the halfway lamp. Follow the marker."
 msgstr "Continúa desde la lámpara de la mitad. Sigue el marcador."
+
+#: data/planets/ochre/route.json:objectives[ochre_road_truck].lines
+msgid "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote."
+msgstr "A mitad de camino. Sam durmió aquí una vez, apoyado en la rueda de un camión. La mejor noche de este trabajo, escribió."
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].text data/planets/ochre/route.json:goals[ochre_side_photos].text
+msgid "Find where Sam took his pictures"
+msgstr "Busca dónde hizo Sam sus fotos"
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].short data/planets/ochre/route.json:goals[ochre_side_photos].short
+msgid "Sam's pictures"
+msgstr "Las fotos de Sam"
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].desc data/planets/ochre/route.json:goals[ochre_side_photos].why
+msgid "His tin box is at Truck Stop OH-7, next to the diner."
+msgstr "Su caja de lata está en la Parada de Camiones OH-7, junto a la cafetería."
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].lines
+msgid "Sam had a camera, Lumi. His tin box still stands by the diner."
+msgstr "Sam tenía una cámara, Lumi. Su caja de lata sigue junto a la cafetería."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_far_half].text
 msgid "Light half the road to Mirror Field"
@@ -33144,6 +33144,10 @@ msgstr "Medio camino a los espejos"
 msgid "It starts at Sun-Glass Flats. Take the rocket there."
 msgstr "Empieza en la Llanura de Vidrio Solar. Ve en el cohete."
 
+#: data/planets/ochre/route.json:objectives[ochre_road_far_half].lines
+msgid "At the truck stop: say good night to the lizard. So it was here all along."
+msgstr "En la parada de camiones: dale las buenas noches a la lagartija. Así que siempre estuvo aquí."
+
 #: data/planets/ochre/route.json:objectives[ochre_road_far].text
 msgid "Light the road to Mirror Field"
 msgstr "Ilumina el camino al Campo de Espejos"
@@ -33155,6 +33159,10 @@ msgstr "Camino a los espejos"
 #: data/planets/ochre/route.json:objectives[ochre_road_far].desc
 msgid "The second half runs down to the mirrors. Follow the marker."
 msgstr "La segunda mitad baja hasta los espejos. Sigue el marcador."
+
+#: data/planets/ochre/route.json:objectives[ochre_road_far].lines
+msgid "He wrote about rain in this one. It rained here once. He drew a star next to it."
+msgstr "En esta escribió sobre la lluvia. Aquí llovió una vez. Dibujó una estrella al lado."
 
 #: data/planets/ochre/route.json:objectives[ochre_mirrors].text data/planets/ochre/route.json:goals[ochre_side_mirrors].text
 msgid "Light Sam's old sun line"
@@ -33184,6 +33192,10 @@ msgstr "El último camino"
 msgid "From Mirror Field to the lit road by OH-7."
 msgstr "Del Campo de Espejos al camino iluminado junto a OH-7."
 
+#: data/planets/ochre/route.json:objectives[ochre_road_last].lines
+msgid "No note in the next one. The mine closed before Sam got this far. It is ours to finish."
+msgstr "En la siguiente no hay nota. La mina cerró antes de que Sam llegara hasta aquí. Nos toca terminarla."
+
 #: data/planets/ochre/route.json:objectives[ochre_switch].text
 msgid "Switch on Sam's lamp line"
 msgstr "Enciende la línea de lámparas de Sam"
@@ -33195,6 +33207,10 @@ msgstr "Enciende la línea"
 #: data/planets/ochre/route.json:objectives[ochre_switch].desc
 msgid "At the depot's signal tower, press {interact}."
 msgstr "En la torre de señal del depósito, pulsa {interact}."
+
+#: data/planets/ochre/route.json:objectives[ochre_switch].lines
+msgid "That was the last lamp. The switch for the line is at the depot's tower. Let's go home."
+msgstr "Esa era la última lámpara. El interruptor de la línea está en la torre del depósito. Vamos a casa."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_call].text
 msgid "Answer the call from OH-7"
@@ -33224,6 +33240,10 @@ msgstr "Carga el vidrio"
 msgid "At Slag Dunes, press {interact} at each crate beside the little truck."
 msgstr "En las Dunas de Escoria, pulsa {interact} ante cada caja que hay junto al camioncito."
 
+#: data/planets/ochre/route.json:objectives[ochre_load_glass].lines
+msgid "One order was never sent: load 42. OH-7 can't roll now, but his little brother OH-3 can."
+msgstr "Un encargo nunca se envió: la carga 42. OH-7 ya no puede rodar, pero su hermano pequeño OH-3 sí."
+
 #: data/planets/ochre/route.json:objectives[ochre_haul_spring].text
 msgid "Bring OH-3 to Spring Terraces"
 msgstr "Lleva a OH-3 a las Terrazas del Manantial"
@@ -33235,6 +33255,10 @@ msgstr "A las Terrazas del Manantial"
 #: data/planets/ochre/route.json:objectives[ochre_haul_spring].desc
 msgid "Go ahead and clear his road. He waits if you fall far behind."
 msgstr "Ve delante y despéjale el camino. Te espera si te quedas muy atrás."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_spring].lines
+msgid "Glass bricks, for a wall. The rest is at the spring. Walk ahead, Lumi, and he won't have to stop."
+msgstr "Ladrillos de vidrio, para un muro. El resto está en el manantial. Ve delante, Lumi, y así no tendrá que parar."
 
 #: data/planets/ochre/route.json:objectives[ochre_load_green].text
 msgid "Load six young plants"
@@ -33248,6 +33272,10 @@ msgstr "Carga las plantas"
 msgid "At Spring Terraces, press {interact} at each pot beside the truck."
 msgstr "En las Terrazas del Manantial, pulsa {interact} ante cada maceta que hay junto al camión."
 
+#: data/planets/ochre/route.json:objectives[ochre_load_green].lines
+msgid "So that is load 42, a garden. The truck stop's cook ordered it, for the shade."
+msgstr "Así que la carga 42 es un jardín. Lo encargó el cocinero de la parada de camiones, para tener sombra."
+
 #: data/planets/ochre/route.json:objectives[ochre_haul_flats].text
 msgid "Bring OH-3 to Sun-Glass Flats"
 msgstr "Lleva a OH-3 a la Llanura de Vidrio Solar"
@@ -33259,6 +33287,10 @@ msgstr "A la Llanura de Vidrio Solar"
 #: data/planets/ochre/route.json:objectives[ochre_haul_flats].desc
 msgid "Roll the stones aside and open the gates."
 msgstr "Aparta las piedras y abre las verjas."
+
+#: data/planets/ochre/route.json:objectives[ochre_haul_flats].lines
+msgid "Gently now, OH-3. The palms have never been on a truck before."
+msgstr "Con cuidado, OH-3. Las palmeras nunca han viajado en camión."
 
 #: data/planets/ochre/route.json:objectives[ochre_haul_mirror].text
 msgid "Bring OH-3 to Mirror Field"
@@ -33272,6 +33304,10 @@ msgstr "Al Campo de Espejos"
 msgid "The long way round. Go ahead and clear his road."
 msgstr "Toca dar un rodeo. Ve delante y despéjale el camino."
 
+#: data/planets/ochre/route.json:objectives[ochre_haul_mirror].lines
+msgid "OH-7 keeps asking where his load is. I told him: under the lights, and on its way."
+msgstr "OH-7 no deja de preguntar dónde está su carga. Le he dicho: bajo las luces, y en camino."
+
 #: data/planets/ochre/route.json:objectives[ochre_haul_home].text
 msgid "Bring OH-3 to OH-7"
 msgstr "Lleva a OH-3 hasta OH-7"
@@ -33284,6 +33320,10 @@ msgstr "A la Parada de Camiones OH-7"
 msgid "Clear his road. The truck stop is at the end of the lights."
 msgstr "Despéjale el camino. La parada de camiones está al final de las luces."
 
+#: data/planets/ochre/route.json:objectives[ochre_haul_home].lines
+msgid "Last stretch, Lumi. OH-7 has switched on his headlights. One of them still works."
+msgstr "El último tramo, Lumi. OH-7 ha encendido los faros. Uno todavía funciona."
+
 #: data/planets/ochre/route.json:objectives[ochre_garden].text
 msgid "Plant the garden at OH-7"
 msgstr "Planta el jardín junto a OH-7"
@@ -33295,6 +33335,10 @@ msgstr "Planta el jardín"
 #: data/planets/ochre/route.json:objectives[ochre_garden].desc
 msgid "Press {interact} at each round bed in front of the old truck."
 msgstr "Pulsa {interact} junto a cada parterre redondo delante del camión viejo."
+
+#: data/planets/ochre/route.json:objectives[ochre_garden].lines
+msgid "Right here, by his bumper. Leave the middle free. Somebody lives there."
+msgstr "Aquí mismo, junto a su parachoques. Deja libre el centro. Ahí vive alguien."
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].text data/planets/ochre/route.json:goals[ochre_pct_25].text
 msgid "Clean 25% of Ochre"
@@ -33364,14 +33408,6 @@ msgstr "Ochre al 35%"
 msgid "Grass is holding on the pit's first step. It is the hardest one."
 msgstr "La hierba resiste en el primer escalón de la mina. Es el más difícil."
 
-#: data/planets/ochre/route.json:goals[ochre_side_camps].text
-msgid "Wake B shift's five camps"
-msgstr "Despierta los cinco campamentos del turno B"
-
-#: data/planets/ochre/route.json:goals[ochre_side_camps].short
-msgid "B shift's camps"
-msgstr "Campamentos del turno B"
-
 #: data/planets/ochre/route.json:goals[ochre_side_camps].why
 msgid "Along the haul roads. Each camp has one thing you can bring back."
 msgstr "Junto a los caminos de carga. En cada campamento hay algo que puedes recuperar."
@@ -33388,14 +33424,6 @@ msgstr "Ochre al 40%"
 msgid "Eight crews at work. Ochre has not been this busy since the mine."
 msgstr "Ocho equipos trabajando. Ochre no tenía tanto movimiento desde los tiempos de la mina."
 
-#: data/planets/ochre/route.json:goals[ochre_side_bells].text
-msgid "Hang six glass bells"
-msgstr "Cuelga seis campanas de vidrio"
-
-#: data/planets/ochre/route.json:goals[ochre_side_bells].why
-msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
-msgstr "En las Dunas de Escoria. Recoge arena de color, sopla el vidrio y cuelga la campana."
-
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Limpia el 45% de Ochre"
@@ -33407,18 +33435,6 @@ msgstr "Ochre al 45%"
 #: data/planets/ochre/route.json:goals[ochre_pct_45].why
 msgid "The spring has reached the second terrace. Keep the hexes round it clean."
 msgstr "El manantial ha llegado a la segunda terraza. Mantén limpios los hexágonos de alrededor."
-
-#: data/planets/ochre/route.json:goals[ochre_side_photos].text
-msgid "Find where Sam took his pictures"
-msgstr "Busca dónde hizo Sam sus fotos"
-
-#: data/planets/ochre/route.json:goals[ochre_side_photos].short
-msgid "Sam's pictures"
-msgstr "Las fotos de Sam"
-
-#: data/planets/ochre/route.json:goals[ochre_side_photos].why
-msgid "His tin box is at Truck Stop OH-7, next to the diner."
-msgstr "Su caja de lata está en la Parada de Camiones OH-7, junto a la cafetería."
 
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
@@ -38093,6 +38109,18 @@ msgstr ""
 "Marit está fuera. Dice que la lanzadera no va a esperar, y que ella sí. Así que me voy.\n"
 "\n"
 "Inger"
+
+#~ msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
+#~ msgstr "Mi luz ha dado con una fiambrera bajo la basura. Creo que hay un nombre en la tapa."
+
+#~ msgid "It's OH-7, the old truck. He says one thing, over and over: depot, come in."
+#~ msgstr "Es OH-7, el viejo camión. Repite lo mismo una y otra vez: depósito, responda."
+
+#~ msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
+#~ msgstr "Sam comía aquí arriba, a la sombra. Creo que se dejó las gafas."
+
+#~ msgid "The Sifters are out on the dune road. Let's follow them."
+#~ msgstr "Los Sifters ya están en el camino de las dunas. Sigámoslos."
 
 #~ msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
 #~ msgstr "Lumi, escucha el diario de este camión. Esperó años un encargo. Luego se le instaló una lagartija."

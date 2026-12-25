@@ -146,8 +146,8 @@ func test_every_step_that_tells_something_is_heard() -> void:
 		assert_has(ids, id, "%s is a step on the card" % id)
 
 
-## Juno is along, and the card stands on the dark road to Slag Dunes.
-func _on_the_dune_road() -> World:
+## Juno is along, and the card asks for the depot's last level.
+func _before_the_long_roads() -> World:
 	Glim.set_found()
 	GameState.flags["glim_repaired"] = true
 	var w := _world()
@@ -157,7 +157,7 @@ func _on_the_dune_road() -> World:
 	var o: RoadCard = autofree(RoadCard.new())
 	o.world = w
 	o.revealed = true
-	o.chain = _steps().filter(func(d: Dictionary) -> bool: return str(d["id"]) == "ochre_road_slag")
+	o.chain = _steps().filter(func(d: Dictionary) -> bool: return str(d["id"]) == "ochre_base5")
 	w.objectives = o
 	return w
 
@@ -169,8 +169,8 @@ func _later() -> void:
 
 
 func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() -> void:
-	var w := _on_the_dune_road()
-	var note: String = tr(str(_juno().get("ochre_road_slag", "")))
+	var w := _before_the_long_roads()
+	var note: String = tr(str(_juno().get("ochre_base5", "")))
 	assert_ne(note, "")
 	assert_eq(_settle(GuideVoice.new(), w), [note])
 	_later()
@@ -180,9 +180,9 @@ func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() ->
 
 ## "Show me the way" and the tip for a player who is lost: a note from Sam is no answer to either.
 func test_who_asks_for_the_way_hears_the_job_and_the_note_still_comes() -> void:
-	var w := _on_the_dune_road()
+	var w := _before_the_long_roads()
 	var job: String = Objectives.texts(w.objectives.current())[1]
-	var note: String = tr(str(_juno().get("ochre_road_slag", "")))
+	var note: String = tr(str(_juno().get("ochre_base5", "")))
 	assert_ne(job, "")
 	assert_eq(GuideVoice.new().say_again(w), job, "asked before the note came")
 	_later()

@@ -1,8 +1,8 @@
 class_name OchreMoments
 extends Node3D
 ## Ochre's side moments (docs/planets/OCHRE.md "Side moments"): small places to play at between the
-## bases' work and 100%. They open when all eight bases are awake, or with the next planet. Three of them
-## are steps between the lamp roads (gates, organ, mirrors). Each is an OchreMoment in its own script, listed in ALL.
+## bases' work and 100%. They open when all eight bases are awake, or with the next planet. All of
+## them are steps between the lamp roads too. Each is an OchreMoment in its own script, listed in ALL.
 ##
 ## The card can ask for one with a goal in route.json: {"type": "stat", "key": "ochre_m_<id>",
 ## "trail": "moment", "moment": "<id>", "from": <base>}. OchreLampLine hands those on to here.

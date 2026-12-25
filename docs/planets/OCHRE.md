@@ -504,7 +504,7 @@ Planet-% steps show the engine's own title on the card ("Clean 5% of base areas"
 After the last base the card asks for a different kind of work: walking. Sam Okafor kept a line of lamps
 along the haul roads so that nobody got lost in the dust, and the mine closed before he had finished it. A lamp
 stands every 40 m beside each of the eight roads (332 in all). A lamp wakes when Lumi comes within 13 m; every
-eighth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
+sixteenth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
 the base ahead. Each lit road stays lit, and shows from the air. When all eight are lit, the switch at the
 depot's signal tower plays a 25 s film: the evening falls, the light runs out along the roads from the depot,
 and every base answers with a light that stays.

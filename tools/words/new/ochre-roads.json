@@ -1,0 +1,66 @@
+{
+ "Wake two of B shift's camps": {
+  "de": "Weck zwei Lager der B-Schicht",
+  "es": "Despierta dos campamentos del turno B",
+  "fr": "Réveille deux camps de l'équipe B",
+  "ja": "B班の二つのキャンプを起こす",
+  "pt_BR": "Desperte dois acampamentos do turno B",
+  "zh_CN": "唤醒 B 班的两座营地"
+ },
+ "Two camps": {
+  "de": "Zwei Lager",
+  "es": "Dos campamentos",
+  "fr": "Deux camps",
+  "ja": "キャンプ二つ",
+  "pt_BR": "Dois acampamentos",
+  "zh_CN": "两座营地"
+ },
+ "B shift slept out here when the dust closed the roads, Lumi. Look in at two of their camps.": {
+  "de": "Hier draußen hat die B-Schicht geschlafen, wenn der Staub die Straßen schloss, Lumi. Schau bei zwei ihrer Lager vorbei.",
+  "es": "El turno B dormía aquí fuera cuando el polvo cerraba los caminos, Lumi. Pásate por dos de sus campamentos.",
+  "fr": "L'équipe B dormait ici quand la poussière fermait les routes, Lumi. Passe voir deux de ses camps.",
+  "ja": "砂ぼこりで道が閉ざされると、B班はここで眠ったんだ、Lumi。キャンプを二つのぞいてみて。",
+  "pt_BR": "O turno B dormia aqui fora quando a poeira fechava as estradas, Lumi. Dê uma olhada em dois acampamentos deles.",
+  "zh_CN": "Lumi，沙尘封路的时候，B 班就睡在外面。去看看他们的两座营地吧。"
+ },
+ "The smelter crew blew glass bells here after work, Lumi. Their hooks are empty now.": {
+  "de": "Die Leute aus der Schmelzhütte haben hier nach der Arbeit Glasglocken geblasen, Lumi. Jetzt sind die Haken leer.",
+  "es": "La gente de la fundición soplaba aquí campanas de vidrio después del trabajo, Lumi. Ahora los ganchos están vacíos.",
+  "fr": "Après le travail, l'équipe de la fonderie soufflait ici des cloches de verre, Lumi. Leurs crochets sont vides.",
+  "ja": "製錬所のみんなは、仕事のあとここでガラスの鐘を吹いていたんだ、Lumi。今はフックが空っぽだよ。",
+  "pt_BR": "O pessoal da fundição soprava sinos de vidro aqui depois do trabalho, Lumi. Agora os ganchos estão vazios.",
+  "zh_CN": "Lumi，冶炼厂的人下班后在这里吹玻璃铃铛。现在挂钩都空着。"
+ },
+ "Two camps are awake, Lumi. Three more are out there, and the rocket knows the way.": {
+  "de": "Zwei Lager sind wach, Lumi. Drei sind noch da draußen, und die Rakete kennt den Weg.",
+  "es": "Dos campamentos están despiertos, Lumi. Quedan tres ahí fuera, y el cohete conoce el camino.",
+  "fr": "Deux camps sont réveillés, Lumi. Il en reste trois là-bas, et la fusée connaît le chemin.",
+  "ja": "二つのキャンプが起きたよ、Lumi。あと三つある。道はロケットが知っているよ。",
+  "pt_BR": "Dois acampamentos estão acordados, Lumi. Faltam três, e o foguete conhece o caminho.",
+  "zh_CN": "Lumi，两座营地醒了。外面还有三座，火箭认得路。"
+ },
+ "Sam had a camera, Lumi. His tin box still stands by the diner.": {
+  "de": "Sam hatte eine Kamera, Lumi. Seine Blechdose steht noch neben dem Diner.",
+  "es": "Sam tenía una cámara, Lumi. Su caja de lata sigue junto a la cafetería.",
+  "fr": "Sam avait un appareil photo, Lumi. Sa boîte en fer est toujours à côté du restaurant.",
+  "ja": "サムはカメラを持っていたんだ、Lumi。缶の箱が今も食堂のとなりにあるよ。",
+  "pt_BR": "Sam tinha uma câmera, Lumi. A caixa de lata dele ainda está ao lado da lanchonete.",
+  "zh_CN": "Lumi，萨姆有一台相机。他的铁皮盒还在餐馆旁边。"
+ },
+ "Along the haul roads. Each one has something to bring back.": {
+  "de": "An den Transportstraßen. In jedem wartet etwas auf dich.",
+  "es": "Junto a los caminos. En cada uno hay algo que revivir.",
+  "fr": "Le long des routes. Chacun a quelque chose à ranimer.",
+  "ja": "運搬道路ぞい。どのキャンプにも直せるものが一つある。",
+  "pt_BR": "Junto às estradas. Em cada um há algo para recuperar.",
+  "zh_CN": "就在运输路旁。每座营地都有一样东西等你修好。"
+ },
+ "The other three lie at other bases. Follow the marker.": {
+  "de": "Die anderen drei liegen bei anderen Basen. Folge der Markierung.",
+  "es": "Los otros tres están en otras bases. Sigue el marcador.",
+  "fr": "Les trois autres sont près d'autres bases. Suis le repère.",
+  "ja": "残りの三つは別の基地のそば。目印をたどろう。",
+  "pt_BR": "Os outros três ficam em outras bases. Siga o marcador.",
+  "zh_CN": "另外三座在别的基地附近。跟着标记走。"
+ }
+}

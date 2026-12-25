@@ -335,7 +335,7 @@ func test_freed_in_the_middle() -> void:
 		var t: Tween = Props.act(id, n)
 		t.custom_step(1.0)
 		n.free()
-		await wait_physics_frames(3)
+		await wait_process_frames(3)  # a tween without its node ends at the next drawn frame
 		assert_false(t.is_valid(), id + ": its tween went with it")
 
 
