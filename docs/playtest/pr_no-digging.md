@@ -28,7 +28,7 @@ A player should notice nothing.
 - `autoload/SaveManager.gd`, `core/save*`, `story/objectives.gd` and the workbench screens belong to others and were not touched.
 
 **Other branches**
-Looked at every unmerged commit since 22 December, on any branch known here. `slice_orbit.gd`, `cradle_mode.gd`, `DevHooks.gd`, `robot_builder.gd`, `shared_roundtrip.gd` and `autoplay.gd` are changed in others too, so the change here is one to three lines in each. One spot touches: `team/verdance-fun-events` changes the same comment line 40 in `DevHooks.gd`; either version is fine.
+Looked at every unmerged commit since 22 December, on any branch known here. `slice_orbit.gd`, `cradle_mode.gd`, `DevHooks.gd`, `robot_builder.gd`, `shared_roundtrip.gd` and `autoplay.gd` are changed in others too, so the change here is one to three lines in each. One spot touches: `team/verdance-fun-events` adds three events to the same comment line 40 in `DevHooks.gd`. When both come together, keep its line and take out only `rare_part_signal`.
 
 **How it was tested**
 Asked for, no result yet: `test_every_test_loads`, `test_sphere_field_parity`, `test_field`, `test_save`, `test_cradle_mode`, `test_events`, `test_event_save`, `test_robot_builder`, `test_bench_tiers`, `test_early_haul`, `test_glim_guide`, `test_onboard`, and those that load old saves from `tests/fixtures/`: `test_old_saves`, `test_old_real_saves`, `test_newer_saves`, `test_flat_import`, `test_orbit_migrate`, `test_old_steps`, `test_bughunt_empty_base_saves`.
