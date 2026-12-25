@@ -266,7 +266,7 @@
   ],
   "goals": [
     {"id": "rime_plow_3", "text": "Run eight Frost Plows", "short": "Eight Frost Plows", "type": "robot", "key": "frost_plow", "target": 8, "reward": {"parts": 300}},
-    {"id": "rime_pct30", "text": "Clean 30% of Rime", "short": "Rime to 30%", "type": "planet_pct", "target": 0.30, "reward": {"cubes": 50000, "parts": 300}},
-    {"id": "rime_pct50", "text": "Clean 50% of Rime", "short": "Rime to 50%", "type": "planet_pct", "target": 0.50, "reward": {"cubes": 100000, "parts": 500}}
+    {"id": "rime_pct30", "text": "Clean 30% of Rime", "short": "Rime to 30%", "type": "planet_pct", "target": 0.30, "pay_least": 50000, "reward": {"cubes": 5000000, "parts": 300}},
+    {"id": "rime_pct50", "text": "Clean 50% of Rime", "short": "Rime to 50%", "type": "planet_pct", "target": 0.50, "pay_least": 100000, "reward": {"cubes": 10000000, "parts": 500}}
   ]
 }

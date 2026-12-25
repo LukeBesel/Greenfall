@@ -48,6 +48,7 @@ func test_a_stage_in_pieces_builds_only_what_the_scene_shows() -> void:
 		await get_tree().process_frame
 	assert_true(st.has_set("garden"))
 	assert_null(st.ark, "no ark")
+	assert_lt((st.root_of("garden").get_node("Dome") as Node3D).position.y, -0.4, "the glass's underside is under the lawn, not in it")
 	assert_null(st.vault_pod, "no vault")
 	assert_not_null(st.lumi)
 	assert_eq(st.vp.msaa_3d, Viewport.MSAA_DISABLED, "the antialiasing Godot makes pipelines ahead for")

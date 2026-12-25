@@ -268,8 +268,9 @@ static func _make_film(id: String) -> void:
 			await _tree().process_frame
 		await _compile(vp, [item])
 	vp.queue_free()
+	print("[preheat] the film of %s: shaders ready in %d ms" % [id, Time.get_ticks_msec() - t0])
+	await FinishAhead.run(id)
 	_films[id] = true
-	print("[preheat] the film of %s: ready in %d ms" % [id, Time.get_ticks_msec() - t0])
 
 
 static var _films: Dictionary = {}  # planet -> all made
@@ -422,6 +423,24 @@ static func _material_of(r: Resource) -> Material:
 		(m as ShaderMaterial).shader = r
 	_held.append(m)
 	return m
+
+
+## Keeps the shader of `m`, and with it every pipeline made for it, without its textures.
+static func hold(m: Material) -> void:
+	var key: String = ""
+	if m is ShaderMaterial and (m as ShaderMaterial).shader != null:
+		key = str((m as ShaderMaterial).shader.get_rid().get_id())
+		if not _kept.has(key):
+			_held.append((m as ShaderMaterial).shader)
+	elif m is BaseMaterial3D:
+		var kind: Dictionary = settings_of(m)
+		key = JSON.stringify(kind, "", true)
+		if not _kept.has(key):
+			_held.append(_start(kind))
+	_kept[key] = true
+
+
+static var _kept: Dictionary = {}  # what hold() has: a shader's id or a material's settings
 
 
 static func _unpack() -> void:

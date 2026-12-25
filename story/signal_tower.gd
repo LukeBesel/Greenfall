@@ -3,7 +3,7 @@ extends Node3D
 ## [onboard] The Signal Tower: the only way WREN can reach Lumi (owner, playtest 2: "We should
 ## build a signal before it can talk to us again"). After her one last message in the crash she is
 ## silent until the broken mast in the yard is rebuilt (E). Each tier raises the relay signal
-## (25/50/75/100%), which makes WREN clearer (Wren.stage) and releases the lines she couldn't send
+## (25/50/75/100%), which makes WREN clearer (Wren.stage) and releases the lines he couldn't send
 ## (Wren backlog). A standing local mast can use the best relay in the campaign.
 ## Old saves get the tier matching the signal they had (restoration stages).
 

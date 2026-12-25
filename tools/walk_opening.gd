@@ -1308,7 +1308,7 @@ static func _short(v: Variant) -> String:
 	return _yard(v) if v is Vector3 else str(v)
 
 
-## Quitting while WREN gives her first brief (before the card shows), then Continue.
+## Quitting while WREN gives his first brief (before the card shows), then Continue.
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return

@@ -218,7 +218,7 @@ func _first_page() -> String:
 	_asked = ""
 	if id == "":
 		id = str(GameState.flags.get("juno_page", ""))
-		if id not in pages():
+		if id not in pages() or id in MODES:  # an older save can remember one: J would start it every time, and Juno never open
 			id = pages()[0]
 	return id
 

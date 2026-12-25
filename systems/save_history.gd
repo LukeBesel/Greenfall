@@ -5,7 +5,9 @@ extends RefCounted
 ## one .bak, about a minute older, so a bad state is in both after two minutes. <save folder>/history/
 ## keeps a few older whole copies of each world and of the profile: from the start of the session,
 ## about 10 minutes, an hour and a day back, and from before a new version of the game first wrote over
-## the file. A copy is only read when the save, its .tmp and its .bak all fail. Copies are never
+## the file. A copy is only read when the save fails, and used when it is newer than its .tmp and its
+## .bak (or those fail too): while saves come fast the .bak stays (SaveManager.SPARE_S), and a dated copy
+## made in between is the later game. Copies are never
 ## uploaded (steam/steam_cloud.gd and Auto-Cloud take *.save in the save folder itself), never counted
 ## as saves (EXT, and no scanner looks in DIR), and they go when the player erases the game (forget,
 ## SaveManager.erased_at).
@@ -84,15 +86,52 @@ static func copies(path: String) -> Array[Dictionary]:
 
 
 ## The newest copy that reads whole and was not erased since: {data, file, stamp}, or {}.
-static func newest(path: String) -> Dictionary:
+## `after`: only one later than that, for a caller that has a whole file from then. A date still to come
+## is from a clock that was wrong, and says nothing about which of the two is later.
+static func newest(path: String, after: float = -1.0) -> Dictionary:
 	var gone := SaveManager.erased_at(path.get_base_dir(), path.get_file())
 	for c: Dictionary in copies(path):
+		if after >= 0.0 and c["stamp"] > Time.get_unix_time_from_system() + 60.0:
+			continue
+		if c["stamp"] <= after:
+			break
 		if c["stamp"] <= gone or _failed.has("%s@%d" % [path, int(c["stamp"])]):
 			continue
 		var d := SaveManager.read_dict(c["file"])
 		if not d.is_empty() and shaped(path, d):
 			return {"data": d, "file": c["file"], "stamp": c["stamp"]}
 	return {}
+
+
+## A save's file, or the copy to use when it is damaged or gone: {data, from, file, damaged}, from as in
+## note() ("none" and no data when nothing reads whole). The file itself comes first, whatever its age,
+## and without a damaged one a whole .tmp, the save cut off between its renames. After a damaged one it
+## is the newest of the .tmp, the .bak and the dated copies. `fits`: whether what was read is such a save.
+static func choose(path: String, fits: Callable) -> Dictionary:
+	var best := {"data": {}, "from": "none", "file": "", "damaged": [] as Array[String]}
+	var at := -1.0
+	for ext: String in ["", ".tmp", SaveManager.BACKUP_EXT]:
+		if not FileAccess.file_exists(path + ext):
+			continue
+		var d := SaveManager.read_dict(path + ext)
+		if d.is_empty() or not fits.call(d):
+			(best["damaged"] as Array[String]).append(ext)
+			continue
+		var t := stamp_in(d)
+		if t > at:
+			at = t
+			best.merge({"data": d, "from": ext, "file": path + ext}, true)
+		if (best["damaged"] as Array[String]).is_empty():
+			return best
+	var old := newest(path, at)
+	if not old.is_empty():
+		best.merge({"data": old["data"], "from": "history", "file": old["file"]}, true)
+	return best
+
+
+static func stamp_in(d: Dictionary) -> float:
+	var t: Variant = d.get("saved_unix", 0.0)
+	return maxf(float(t), 0.0) if SaveManager._number(t) else 0.0
 
 
 static func shaped(path: String, d: Dictionary) -> bool:
@@ -358,20 +397,23 @@ static func forget(path: String) -> float:
 # --- Files that are gone ---------------------------------------------------------------------------
 
 ## A listed, played world whose file is gone (not erased: see SaveManager.erased_at) gets the copy
-## saved before it back under its own name, or the newest dated one. Writes only where nothing is.
+## saved before it back under its own name, or a dated one that is newer. Writes only where nothing is.
 ## Returns the stamp of the copy, 0 when there was nothing to do.
 static func bring_back(path: String) -> float:
 	if FileAccess.file_exists(path) or FileAccess.file_exists(path + ".tmp"):
 		return 0.0
 	var bak := path + SaveManager.BACKUP_EXT
+	var at := -1.0
 	if FileAccess.file_exists(bak):
 		var d := SaveManager.read_dict(bak)
 		var t: Variant = d.get("saved_unix", 0.0)
 		if not d.is_empty() and shaped(path, d) and SaveManager._number(t) and not _failed.has("%s@%d" % [path, int(t)]) \
 				and float(t) > SaveManager.erased_at(path.get_base_dir(), path.get_file()):
-			return float(t) if put(bak, path) else 0.0
-	var old := newest(path)
-	return float(old["stamp"]) if not old.is_empty() and put(old["file"], path) else 0.0
+			at = float(t)
+	var old := newest(path, at)
+	if not old.is_empty() and put(old["file"], path):
+		return float(old["stamp"])
+	return at if at > 0.0 and put(bak, path) else 0.0
 
 
 ## Copies `from` to the free name `path`, never half: through another name, checked.

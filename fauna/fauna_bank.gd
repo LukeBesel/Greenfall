@@ -12,6 +12,9 @@ const WADE: float = 0.03  # a walker goes no deeper than this under the water
 var _job := SphereChunkJob.new()
 var _drops: Dictionary = {}  # cell -> how far each of its corners is let down: centre, spokes, corners, edges; empty inland (the water never moves)
 
+var _dry: Dictionary = {}  # small cube of directions -> true when the cell there and all round it are inland
+var _cubes: float = 0.0  # how many of those cubes lie along the globe's radius
+
 
 static func of(field: SphereField) -> FaunaBank:
 	if not field.has_meta("fauna_bank"):
@@ -28,21 +31,34 @@ func setup(field: SphereField) -> void:
 	_job.terrain = field.terrain
 	_job.state = field.cells.state
 	_job._cell_ang = g.centers[c0].angle_to(g.tri_center[g.cell_tri[c0 * SphereGrid.MAX_N]])
+	_cubes = 2.5 / _job._cell_ang  # a cube's far corners are nearer together than a cell and its neighbour
 	var nz := FastNoiseLite.new()
 	nz.seed = field.terrain.seed_value + 300
 	nz.frequency = 1.0 / 26.0
 	_job.warp = [nz]
 
 
-## Metres the drawn ground lies under terrain.ground(d) (0 away from water).
-func dip(d: Vector3) -> float:
-	var g: SphereGrid = _job.grid
-	var c: int = g.cell_at(d)
+## No water in this cell or beside it: the land there is dry and has no slope down to a lake.
+func inland(c: int) -> bool:
+	if c < 0:
+		return false
 	if not _drops.has(c):
 		_drops[c] = _corners(c)
-	var low: PackedFloat32Array = _drops[c]
-	if low.is_empty():
+	return (_drops[c] as PackedFloat32Array).is_empty()
+
+
+## Metres the drawn ground lies under terrain.ground(d) (0 away from water).
+func dip(d: Vector3) -> float:
+	var cube := Vector3i((d * _cubes).round())  # most ground is far from water, and to find the cell takes longest
+	if _dry.get(cube, false):
 		return 0.0
+	var g: SphereGrid = _job.grid
+	var c: int = g.cell_at(d)
+	if not _dry.has(cube):
+		_dry[cube] = inland(c) and Array(g.neighbors(c)).all(inland)
+	if inland(c):
+		return 0.0
+	var low: PackedFloat32Array = _drops[c]
 	var n: int = g.nbr_count[c]
 	var mid: Vector3 = g.centers[c]
 	var p: Vector3 = d / d.dot(mid) - mid

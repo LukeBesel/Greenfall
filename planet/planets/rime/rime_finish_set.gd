@@ -32,6 +32,7 @@ var cfg: Dictionary = {}
 var vp: SubViewport
 var cam: Camera3D
 var built: bool = false
+var rehearsal: bool = false  # finish_rehearsal.gd draws it itself, a little at a time
 ## Named places (Transform3D): "lake", "shore" (x along the bank, z away from the water), "house"
 ## (the long glasshouse, x along it).
 var anchors: Dictionary = {"lake": Transform3D.IDENTITY}
@@ -179,10 +180,11 @@ func _build() -> void:
 		if l.size() > 6:
 			_shine(o.position, float(l[5]), float(l[6]), holder)
 	set_after(false)
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	_mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	if not rehearsal:
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		_mirror.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	built = true
-	print("[rime-finish] set built")
+	print("[rime-finish] set built%s" % (" (rehearsal)" if rehearsal else ""))
 
 
 ## The base's own drifts and ice blocks stay away: it stands on the set's ground.
