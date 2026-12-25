@@ -757,7 +757,9 @@
 	],
 	"shaders": [
 		"res://art/kit/kit_surface.gdshader",
+		"res://art/kit/kit_surface_open.gdshader",
 		"res://art/kit/kit_trim.gdshader",
+		"res://art/kit/kit_trim_open.gdshader",
 		"res://art/models/outpost/outpost_pad.gdshader",
 		"res://art/shaders/building_city.gdshader",
 		"res://art/shaders/building_ivy.gdshader",

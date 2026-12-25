@@ -961,16 +961,47 @@ func _free_at(p: Vector3, radius: float = 0.4, mask: int = -1) -> bool:
 	return space.intersect_shape(q, 1).is_empty()
 
 
+## The panels that can come between him and the eye. A town has a few hundred (every awning, sign
+## and hood), so the ones out of reach are sorted out twice a second, not in every frame.
+var _panels: Array = []
+var _panels_at := Vector3.ZERO
+var _panels_reach := 0.0
+var _panels_n := -1
+var _panels_ms := 0
+const PANELS_MS := 500
+const PANELS_SLACK := 4.0
+
+
+func _panels_near(chest: Vector3, reach: float) -> Array:
+	var n := get_tree().get_node_count_in_group(&"shelter_panel")
+	var now := Time.get_ticks_msec()
+	if n != _panels_n or now - _panels_ms > PANELS_MS or reach > _panels_reach \
+			or chest.distance_squared_to(_panels_at) > PANELS_SLACK * PANELS_SLACK:
+		_panels_n = n
+		_panels_ms = now
+		_panels_at = chest
+		_panels_reach = reach + PANELS_SLACK
+		_panels.clear()
+		for panel: CollisionShape3D in get_tree().get_nodes_in_group(&"shelter_panel"):
+			var far := maxf(5.0, _panels_reach + (panel.shape as BoxShape3D).size.length() * 0.5) + PANELS_SLACK
+			if panel.global_position.distance_squared_to(chest) < far * far:
+				_panels.append(panel)
+	return _panels
+
+
 ## When backing under a bus stop both the rear panel and the roof can be
 ## inside PROP_NEAR. Check the actual tilted boxes along the final sightline
 ## from Lumi, since the camera pivot lags behind during a hop. Keep the
 ## normal spring running so other props, zoom and wall tilt are unaffected.
 func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 	var limit := INF
-	for panel: CollisionShape3D in get_tree().get_nodes_in_group(&"shelter_panel"):
+	for found: Variant in _panels_near(chest, chest.distance_to(eye)):
+		if not is_instance_valid(found) or not (found as Node).is_inside_tree():
+			continue  # gone since the list was made
+		var panel: CollisionShape3D = found
 		# A bus stop's panels count within 5 m of him, as before (further out the prop sweep eases
 		# the arm in). A sign board up on posts has nothing a sweep can find (no body: StreetDressing.
-		# _view_panel), so it counts wherever the sight line can reach it; a hidden hub layer's never.
+		# view_panel), so it counts wherever the sight line can reach it; a hidden hub layer's never.
 		var far := 5.0 if panel.get_parent() is CollisionObject3D else chest.distance_to(eye) + (panel.shape as BoxShape3D).size.length() * 0.5
 		if panel.global_position.distance_squared_to(chest) > far * far or panel.disabled or not panel.is_visible_in_tree() or panel.get_world_3d() != get_world_3d():
 			continue
