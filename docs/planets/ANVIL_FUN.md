@@ -9,11 +9,16 @@ game's own small talk (`Banter.hands_free()` and `Banter.aside()`), so it keeps 
 A part is `fun/<part>.gd` (extends `FunPart`) with its texts and numbers in
 `data/planets/anvil/fun/<part>.json`.
 
+A base that sleeps has none of this: everything comes once Lumi has woken it. A wake builds the base anew
+over many frames, so wait for `standing(i)` in `on_woke()`. While something moves that Lumi should look at,
+`showing()` is true; `AnvilFun` is in the group `surprise` and hands that on (`surprise_on()`), so the game's
+own list of surprises can keep them apart. New spots keep off the old TV, the ball run and each other.
+
 In the game (`AnvilFun.PARTS`):
 
 | Part | What the player meets |
 | --- | --- |
-| `clock` | A punch clock at Cinder Gate, a works card with a stamp per base, five surprises in the first ten minutes, overtime slips from 50% on |
+| `clock` | A punch clock at Cinder Gate, a works card with a stamp per woken base, five surprises in the first ten minutes, overtime slips from 50% on |
 | `machines_a`, `machines_b` | Each of the 19 landmarks wakes in its own way, and has a lever, bell or chain to play with afterwards |
 | `counter` | The counting robot's 20 tally sheets with real numbers from the save, and traces of him; he is never seen |
 | `awards` | Robot of the shift: a board with real names and reasons, a paper hat and a medal |
@@ -54,12 +59,16 @@ world and continues. Each part also has its own `tests/test_anvil_fun_<part>.gd`
    a row with the other nine events, it did.
 4. The finds and the events were written when the company had closed forty years ago. In the story the
    miners left three hundred years ago: read every number of years again.
+5. `life.gd` reads whole meshes back (`get_faces()`) while Lumi plays, which makes the game wait for the
+   graphics card. `counter.gd` did the same; a base's ground now keeps its heights (`Ground`, meta `heights`).
 
 ## Still to do for the first half
 
 1. Play it for real: a whole planet has not been played with this, only single bases by a scripted player.
 2. Look at it: most stands and most wake shows were seen only as models.
-3. Measure frame time on a real graphics card, mostly on arriving at a base.
+3. Measure frame time on a real graphics card, mostly on arriving at a base. Roundhouse End first:
+   `machines_b_rig.gd` (`refit()`) cuts the turntable out of the building's mesh and collider in one frame, on
+   arriving and after every new level.
 
 ## Sounds still to record
 
