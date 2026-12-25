@@ -91,26 +91,38 @@ static func add_hot(fa: Fauna, space: FaunaSpace) -> void:
 	for n: Node in fa.get_tree().get_nodes_in_group("anvil_hot"):
 		var mi := n as MeshInstance3D
 		if mi != null and mi.mesh != null and mi.is_inside_tree():
-			stamp_flat(space, mi.mesh, back * mi.global_transform)
+			stamp_flat(space, mi.mesh, back * mi.global_transform, mi)
 
 
-## Every bit of a flat thing: a bent channel's box covers the ground beside it too, its triangles do not.
-static func stamp_flat(space: FaunaSpace, m: Mesh, xf: Transform3D) -> void:
+## Every bit of a flat thing: a bent channel's box covers the ground beside it too. mi: the node, for what
+## its builder left on it.
+static func stamp_flat(space: FaunaSpace, m: Mesh, xf: Transform3D, mi: Node = null) -> void:
 	if space.reach < INF:
 		var box: AABB = xf * m.get_aabb()
 		var mid: Vector3 = box.get_center()
 		if Vector2(mid.x, mid.z).distance_to(space.center) > space.reach + box.size.length() * 0.5:
 			return
-	for p: Vector3 in _flat_points(m, xf.basis.get_scale()):
+	for p: Vector3 in _flat_points(m, xf.basis.get_scale(), mi):
 		var q: Vector3 = xf * p
 		space.add_disc(Vector2(q.x, q.z), HOT_M)
 
 
-## One point for each half metre of a mesh (read from the renderer once, not at every scan).
-static func _flat_points(m: Mesh, scl: Vector3) -> PackedVector3Array:
-	var big: float = maxf(absf(scl.x), maxf(absf(scl.y), absf(scl.z)))
+## One point for each half metre of it. A run of slag has its line on the node (meta "line" and "width",
+## AnvilSites.lava_channel), a pool or a ring mould the meta "round". Only what has neither is read back from
+## the graphics card, once: that stops a frame for up to 30 ms.
+static func _flat_points(m: Mesh, scl: Vector3, mi: Node = null) -> PackedVector3Array:
+	var big: float = maxf(maxf(absf(scl.x), maxf(absf(scl.y), absf(scl.z))), 0.01)
 	var id: String = "%d|%.2f" % [m.get_rid().get_id(), big]
 	if _hot_at.has(id):
+		return _hot_at[id]
+	if _hot_at.size() > 40:  # (a base is built anew at each of its steps)
+		_hot_at.clear()
+	var gap: float = FaunaSpace.CELL / big
+	if mi != null and mi.has_meta("line"):
+		_hot_at[id] = run_points(mi.get_meta("line"), float(mi.get_meta("width")) * 0.65, gap)  # (its edge wavers by three tenths)
+		return _hot_at[id]
+	if mi != null and mi.has_meta("round"):
+		_hot_at[id] = round_points(m.get_aabb(), gap)
 		return _hot_at[id]
 	var one: Dictionary = {}
 	var f: PackedVector3Array = m.get_faces()
@@ -127,6 +139,32 @@ static func _flat_points(m: Mesh, scl: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array(one.values())
 	if not out.is_empty():
 		_hot_at[id] = out
+	return out
+
+
+## All over a band along a line, half: its half width.
+static func run_points(line: PackedVector3Array, half: float, gap: float) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var rows: int = maxi(1, ceili(half / gap))
+	for k: int in range(1, line.size()):
+		var way := Vector3(line[k].x - line[k - 1].x, 0.0, line[k].z - line[k - 1].z)
+		var side: Vector3 = Vector3(-way.z, 0.0, way.x).normalized() * half / rows
+		var n: int = maxi(1, ceili(way.length() / gap))
+		for i: int in n + (1 if k == line.size() - 1 else 0):
+			for j: int in range(-rows, rows + 1):
+				out.append(line[k - 1] + way * (float(i) / n) + side * j)
+	return out
+
+
+## All over the round thing that fills this box.
+static func round_points(box: AABB, gap: float) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var c: Vector3 = box.get_center()
+	var r := Vector2(box.size.x, box.size.z) * 0.5 + Vector2.ONE * gap * 0.5
+	for i: int in range(-ceili(r.x / gap), ceili(r.x / gap) + 1):
+		for j: int in range(-ceili(r.y / gap), ceili(r.y / gap) + 1):
+			if (Vector2(i, j) * gap / r).length_squared() <= 1.0:
+				out.append(c + Vector3(i * gap, 0.0, j * gap))
 	return out
 
 
@@ -340,6 +378,10 @@ static func _kestrel(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		return false
 	a.act_t -= dt
 	var k: float = minf(dt * 3.0, 1.0)
+	if a.act == "" or a.state == Fauna.St.FLY:  # its post is gone (Fauna._leave_lost_perches): into the air, not down on the ground
+		a.perch = false
+		a.state = Fauna.St.SOAR
+		_kestrel_on(fa, a, false)
 	match a.act:
 		"hover":
 			# Head to the wind, body slanted up, tail spread, wings beating fast and shallow; the head
@@ -474,6 +516,9 @@ static func _tumble(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		a.state = Fauna.St.SOAR
 		fa._take_off(a, false)  # it picks a girder, a post or the grass to come down on
 		a.vel = a.vel.limit_length(3.0)
+		if a.state != Fauna.St.FLY:  # no room anywhere near: away, and back in a while
+			fa._cooldown[a.key] = 20.0
+			fa._leave(a)
 	return true
 
 
