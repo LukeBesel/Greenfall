@@ -74,6 +74,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 418 | Lumi stays in view at Old Haul Depot and ruined outposts; the haul truck is solid underneath. An older save under the truck or between the panels: Lumi walks out |
 | (here) | the unseen set of a film: each view is drawn empty first, then one piece of every kind by itself. On an old Mac Rime's first picture had held the game for 6.7 s |
 | 419 | twelve optional races (`docs/RACES.md`). Glass Dunes and Low Tide Lofi are prizes now: who has them keeps them; a scratched copy leaves the CD case, which it would have blocked |
+| 420 | the tipped skip at ruined outposts is solid where it lies, and the camera no longer stops inside it |
+| 421 | Esc closes only the speed test, not the test and the pause menu under it |
+| 422 | an ordinary bale makes at least what the same load makes loose; crews and machines keep their numbers |
+| (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
