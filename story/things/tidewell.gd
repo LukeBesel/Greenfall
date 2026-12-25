@@ -1,6 +1,6 @@
 extends RefCounted
-## The things that lie at Tidewell's later bases (data/planets/tidewell/treasures.json "kind"), one to a base,
-## Ruth's three keepsakes (data/treasures.json) and the planet's pearl: small models built from
+## The things that lie at Tidewell's later bases (data/planets/tidewell/treasures.json "kind"), one to a base
+## (the second one of a base is in tidewell_more.gd), Ruth's three keepsakes (data/treasures.json) and the planet's pearl: small models built from
 ## plain shapes in the game's palette, like story/treasure_props.gd. The origin is on the ground,
 ## the front faces +z.
 
@@ -45,14 +45,19 @@ static func build(kind: String, b: Node3D) -> bool:
 		"tern_hat": _tern_hat(b)
 		"mouse_bed": _mouse_bed(b)
 		"bottled_rig": _bottled_rig(b)
-		_: return false
+		_: return _more().call("build", kind, b)
 	_settle(b)
 	return true
 
 
+## The second thing at bases 4 to 11. (load: it uses this file.)
+static func _more() -> GDScript:
+	return load("res://story/things/tidewell_more.gd")
+
+
 ## Rough height in metres, 0 for a kind that is not here.
 static func height(kind: String) -> float:
-	return float(HEIGHTS.get(kind, 0.0))
+	return float(HEIGHTS[kind]) if HEIGHTS.has(kind) else float(_more().call("height", kind))
 
 
 # --- Shapes ------------------------------------------------------------------------------------

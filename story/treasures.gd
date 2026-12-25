@@ -303,6 +303,10 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 	var id: String = str(d["id"])
 	var defs: Dictionary = {id: {"min_spawn_dist": min_r}}
 	var seed_v: int = f.seed_value + 4421 + hub_index * 53 + k * 7
+	if d.has("by"):  # by the shore, on the heights
+		var own: Dictionary = TreasurePlaces.plan(self, f, d, frame_cells, avoid, min_r, seed_v)
+		if not own.is_empty():
+			return own
 	if str(d.get("reveal", "open")) == "clean":
 		var max_m: float = float(d.get("max_m", 0.0))  # near the yard: found while the first hexes get cleaned
 		# Where the yard and the shore leave no spot that near, a little farther out each time.
@@ -505,6 +509,10 @@ func _kept(e: Dictionary) -> void:
 	if not Audio.has_sound("find"):
 		Audio.play("chime", 0.9, -10.0)
 	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_juno}).") % tr(str(d.get("name", id))), "story")
+	var juno: GlimDirector = GlimDirector.of(world)
+	if juno and is_instance_valid(juno.bot) and not juno.bot.broken:
+		for line: String in d.get("lines", []):  # what he says of it, once
+			Subtitles.say(tr(line), "glim")
 	if set_done(planet) and d in list(planet):
 		_open_set_letter.call_deferred()
 
