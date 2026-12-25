@@ -924,6 +924,7 @@ func _batch(model: String) -> MultiMeshInstance3D:
 		var c := Color.html(str(coats[k % coats.size()]))
 		pal.append(Vector3(c.r, c.g, c.b))
 	mat.set_shader_parameter("coats", pal)
+	FaunaModels.dress(mat, mm.mesh, model)
 	if not (id in FLYING):
 		mat.render_priority = 1  # after the sea itself
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
