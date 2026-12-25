@@ -5,7 +5,7 @@ extends GutTest
 ## keeps the older campaign line (tests/test_bot_fabricator.gd, "test_planet").
 
 const Ride := preload("res://robots/sphere/crew_ride.gd")
-const HireLedger := preload("res://systems/fable/f001/hire_ledger.gd")
+const HireLedger := preload("res://tests/support/hire_ledger.gd")
 const OTHERS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
 const HOME := 100
 const DONE := 3000

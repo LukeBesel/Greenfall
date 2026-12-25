@@ -1067,7 +1067,7 @@ static func select_world(i: int) -> bool:
 
 
 ## [O122] Recovery candidates for the title's "Recover a planet" list (read-only scan).
-const RecoveryCandidates := preload("res://systems/opus/o122/recovery_candidates.gd")
+const RecoveryCandidates := preload("res://systems/recovery_candidates.gd")
 
 
 ## [O122] Lists one orphaned world again, only after the player confirmed that exact slot on

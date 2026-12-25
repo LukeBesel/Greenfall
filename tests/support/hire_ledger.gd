@@ -1,5 +1,6 @@
 extends RefCounted
-## F001. A reference ledger for automatic hires on one planet's Bot Fabricator.
+## A reference ledger for automatic hires on one planet's Bot Fabricator. For tests only: the game
+## never loads it. Used by test_fable_001, test_robots_every_planet and tools/fable/f001/interleave.gd.
 ##
 ## It listens to what the real line reports (EventBus.fabricator_order_paid,
 ## EventBus.fabricator_order_refunded, BotFabricator.robot_made) and is told

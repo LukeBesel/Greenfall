@@ -16,8 +16,8 @@ signal cell_picked(cell: int)
 ## [v6crew] Jobs a zone can be painted for (Haul Bugs follow the bales, so they have none).
 const ROLES: Array[String] = ["clean", "plant", "water", "skim"]
 
-const SignalNetwork := preload("res://systems/fable/f056/signal_network.gd")
-const SignalMask := preload("res://systems/fable/f051/signal_mask.gd")
+const SignalNetwork := preload("res://robots/sphere/signal_network.gd")
+const SignalMask := preload("res://robots/sphere/signal_mask.gd")
 var coverage: SignalMask
 var signal_edges := PackedVector3Array()
 var _network: SignalNetwork
