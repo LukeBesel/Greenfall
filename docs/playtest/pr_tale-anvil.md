@@ -1,6 +1,6 @@
 Requested by Lucas (job C10, Anvil's story in English)
 
-State: its own tests pass, two runs are still open (see "Tested"). Needs a review.
+State: the lead has merged this story into `team/update-one` (commit 31e44d691). Reviewed by a second helper; what is left here are three small corrections on top (see "Review").
 
 ## What was wrong
 
@@ -26,9 +26,14 @@ Read in the order a player meets it, with the code beside it:
 
 The lines in `light_words.gd` were read and left as they are. WREN is "he" now in the comments of the files above (Lucas's rule); no line a player reads called him "she".
 
-## For the merge with Night shift (A15)
+## Review
 
-The chapter lines beside its new entry were left alone on purpose. `tests/test_anvil_story.gd` clashes in one line, the number of chapters: keep this branch's side.
+Reviewed by a second helper, by reading: every changed line against the route, the bases, the letters, the finds and the code that speaks it. The English lines and the tests stayed as they were. Changed on top of the merged story:
+
+- `data/planets/anvil/story.json`, the writer's notes on the counting robot (never shown): the flower names come on the way to 50%, before his last report, and he gets lost on the way to 80%. The note had both after it. And he is "he" in the note on Edwin's letter.
+- `tools/words/polish/tale-anvil.json` (new): one Japanese line. WREN's made-up flower names were called a made-up story.
+
+A matter of taste, not changed: at Blackglass Cut WREN still says "Someone up there has written that down" (`planet.json`), after the player has read whose numbers these are.
 
 ## Tested
 
