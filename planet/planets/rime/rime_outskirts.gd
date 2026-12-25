@@ -1893,4 +1893,6 @@ func _colliders(pos: Vector3) -> void:
 					box.size = bx[1]
 					cs.shape = box
 					cs.transform = bx[0]
+					if int(e[0]) == K_RISER and box.size.x > 1.5:
+						cs.add_to_group(&"view_wall")  # the ground box and its pipe: right behind Lumi it filled the picture
 					_body.add_child(cs)

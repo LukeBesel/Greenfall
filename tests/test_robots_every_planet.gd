@@ -447,7 +447,7 @@ func test_big_crews_leave_the_way_onward_to_the_story_and_speed_up_after_it() ->
 	CradleMode.profile = CradleMode.default_profile()
 	crew.planet_id = "ochre"
 	Homeward.state()["pct"]["ochre"] = 0.6
-	crew._late_frame = -1
+	crew._late_until = 0
 	assert_almost_eq(crew.work_rate("scoopie", 1), CrewRate.unit_rate("scoopie", 1) * SphereCrew.late_pace_at("ochre", 0.6), 0.0001)
 	var far := {"type": "scoopie", "tier": 1, "role": "clean", "bot": null}
 	assert_almost_eq(crew._unit_rate(far) / crew.work_rate("scoopie", 1),
@@ -456,7 +456,7 @@ func test_big_crews_leave_the_way_onward_to_the_story_and_speed_up_after_it() ->
 	assert_gt(SphereCrew.late_pace_at("ochre", 0.2, "unseen"), slow, "the way is open: the crews speed up")
 	CradleMode.profile = before
 	CradleMode.persist = persist
-	crew._late_frame = -1
+	crew._late_until = 0
 
 
 ## The map counts a planet left behind from its save, the landing counts it from the live crew. The
