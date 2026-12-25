@@ -7599,7 +7599,7 @@ msgstr "[Ĥàļƒŵàý, Ļûmî. Î çàñ šţîļļ ĥéàŕ ýôû. ~~~~~~~~
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
-#: story/planet_steps.gd:135
+#: story/planet_steps.gd:143
 msgid "Wake base %d of %d"
 msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 
@@ -7681,15 +7681,15 @@ msgstr "[%s îš ƒîñîšĥéð. Ţĥé çŕéŵ îš ŵàîţîñĝ bý ţĥ�
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "[%s îš ƒîñîšĥéð. Ţĥé çŕéŵ îš ŵàîţîñĝ ñéàŕ ţĥé þàð. ~~~~~~~~~~~~~~]"
 
-#: story/treasures.gd:370 tools/walk_treasures.gd:179
+#: story/treasures.gd:374 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   [Þîçķ ûþ ţĥé ÇÐ ~~]"
 
-#: story/treasures.gd:371
+#: story/treasures.gd:375
 msgid "E   Pick up the %s"
 msgstr "E   [Þîçķ ûþ ţĥé %s ~~]"
 
-#: story/treasures.gd:526 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:530 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "[Ñéŵ ƒôŕ ýôûŕ Çôļļéçţîôñ: %s. Šéé îţ îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~]"
 
@@ -38755,7 +38755,7 @@ msgstr "[Þŕôþéŕţý ôƒ ţĥé þôšţ ôƒƒîçé. Ŵé ôñļý bôŕ
 msgid "Under the trash at the Ore Barge."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ ţĥé Ôŕé Bàŕĝé. ~~~~~~~~~]"
 
-#: data/planets/tidewell/treasures.json:treasures[diving_mask].owner
+#: data/planets/tidewell/treasures.json:treasures[diving_mask].owner data/planets/tidewell/treasures.json:treasures[reef_slate].owner
 msgid "Ines, Coral Reach"
 msgstr "[Îñéš, Çôŕàļ Ŕéàçĥ ~~~]"
 
@@ -38771,7 +38771,7 @@ msgstr "[Ŕûb ĥàļƒ à þôţàţô ôñ ţĥé ĝļàšš àñð îţ ŵô�
 msgid "Under the trash at Coral Reach."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Çôŕàļ Ŕéàçĥ. ~~~~~~~~]"
 
-#: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner
+#: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner data/planets/tidewell/treasures.json:treasures[knot_board].owner
 msgid "The mooring keeper, Bell Moorings"
 msgstr "[Ţĥé môôŕîñĝ ķééþéŕ, Béļļ Môôŕîñĝš ~~~~~~~~~]"
 
@@ -38787,7 +38787,7 @@ msgstr "[Šômébôðý çômþļàîñéð àbôûţ ţĥé béļļ, šô Î ķ
 msgid "Under the trash at Bell Moorings."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Béļļ Môôŕîñĝš. ~~~~~~~~~]"
 
-#: data/planets/tidewell/treasures.json:treasures[growing_stick].owner
+#: data/planets/tidewell/treasures.json:treasures[growing_stick].owner data/planets/tidewell/treasures.json:treasures[paper_spyglass].owner
 msgid "Pim, Pim's Hill"
 msgstr "[Þîm, Þîm'š Ĥîļļ ~~]"
 
@@ -38835,7 +38835,7 @@ msgstr "[Ŵéţ ķéļþ méàñš ŕàîñ. Ðŕý ķéļþ méàñš šûñ. �
 msgid "Under the trash at Kelp Shallows."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Ķéļþ Šĥàļļôŵš. ~~~~~~~~~]"
 
-#: data/planets/tidewell/treasures.json:treasures[tern_hat].owner
+#: data/planets/tidewell/treasures.json:treasures[tern_hat].owner data/planets/tidewell/treasures.json:treasures[tern_counter].owner
 msgid "The tern counter, Tern Rocks"
 msgstr "[Ţĥé ţéŕñ çôûñţéŕ, Ţéŕñ Ŕôçķš ~~~~~~~]"
 
@@ -38882,6 +38882,150 @@ msgstr "[Î bûîļţ ôûŕ ŕîĝ ƒîŕšţ. Ţĥéŕé ŵàš ŕôôm ļéƒ
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].hint
 msgid "Under the trash at Far Rig."
 msgstr "[Ûñðéŕ ţĥé ţŕàšĥ àţ Fàŕ Ŕîĝ. ~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].name
+msgid "Reef Slate"
+msgstr "[Ŕééƒ Šļàţé ~]"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].note
+msgid "Spring count: white, white, white, one pink. I went back down to make sure. Still pink."
+msgstr "[Šþŕîñĝ çôûñţ: ŵĥîţé, ŵĥîţé, ŵĥîţé, ôñé þîñķ. Î ŵéñţ bàçķ ðôŵñ ţô màķé šûŕé. Šţîļļ þîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].hint
+msgid "Under the trash by the water at Coral Reach."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ bý ţĥé ŵàţéŕ àţ Çôŕàļ Ŕéàçĥ. ~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].juno
+msgid "One pink coral, counted twice. I would have gone back to look, too."
+msgstr "[Ôñé þîñķ çôŕàļ, çôûñţéð ţŵîçé. Î ŵôûļð ĥàvé ĝôñé bàçķ ţô ļôôķ, ţôô. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].name
+msgid "Knot Board"
+msgstr "[Ķñôţ Bôàŕð ~]"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].note
+msgid "Bowline, reef knot, cleat hitch. The last one is my own. Nobody can undo it, and that includes me."
+msgstr "[Bôŵļîñé, ŕééƒ ķñôţ, çļéàţ ĥîţçĥ. Ţĥé ļàšţ ôñé îš mý ôŵñ. Ñôbôðý çàñ ûñðô îţ, àñð ţĥàţ îñçļûðéš mé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].hint
+msgid "Under the trash by the water at Bell Moorings."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ bý ţĥé ŵàţéŕ àţ Béļļ Môôŕîñĝš. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].juno
+msgid "I can't undo the last one either, Lumi. It is a very good knot."
+msgstr "[Î çàñ'ţ ûñðô ţĥé ļàšţ ôñé éîţĥéŕ, Ļûmî. Îţ îš à véŕý ĝôôð ķñôţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].name
+msgid "Cardboard Spyglass"
+msgstr "[Çàŕðbôàŕð Šþýĝļàšš ~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].note
+msgid "It only shows a small round bit of sea. Grandad says that's plenty to start with."
+msgstr "[Îţ ôñļý šĥôŵš à šmàļļ ŕôûñð bîţ ôƒ šéà. Ĝŕàñðàð šàýš ţĥàţ'š þļéñţý ţô šţàŕţ ŵîţĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].hint
+msgid "Under the trash on higher ground at Pim's Hill."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ ôñ ĥîĝĥéŕ ĝŕôûñð àţ Þîm'š Ĥîļļ. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].juno
+msgid "Grandad is right, Lumi. We started with a small round bit, too."
+msgstr "[Ĝŕàñðàð îš ŕîĝĥţ, Ļûmî. Ŵé šţàŕţéð ŵîţĥ à šmàļļ ŕôûñð bîţ, ţôô. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].owner
+msgid "A ticket puncher, Old Ferry Dock"
+msgstr "[À ţîçķéţ þûñçĥéŕ, Ôļð Féŕŕý Ðôçķ ~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].name
+msgid "Ticket Punch"
+msgstr "[Ţîçķéţ Þûñçĥ ~]"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].note
+msgid "Every ticket got a hole like a fish. On the last day I punched hearts. Nobody threw theirs away."
+msgstr "[Évéŕý ţîçķéţ ĝôţ à ĥôļé ļîķé à ƒîšĥ. Ôñ ţĥé ļàšţ ðàý Î þûñçĥéð ĥéàŕţš. Ñôbôðý ţĥŕéŵ ţĥéîŕš àŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].hint
+msgid "Under the trash by the water at the Old Ferry Dock."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ bý ţĥé ŵàţéŕ àţ ţĥé Ôļð Féŕŕý Ðôçķ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].juno
+msgid "There is one ticket left with no hole in it. I think it is ours."
+msgstr "[Ţĥéŕé îš ôñé ţîçķéţ ļéƒţ ŵîţĥ ñô ĥôļé îñ îţ. Î ţĥîñķ îţ îš ôûŕš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].owner
+msgid "A kelp cutter, Kelp Shallows"
+msgstr "[À ķéļþ çûţţéŕ, Ķéļþ Šĥàļļôŵš ~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].name
+msgid "Kelp Fiddle"
+msgstr "[Ķéļþ Fîððļé ~]"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].note
+msgid "The strings are dried kelp. When it rains they go soft, and so do the songs."
+msgstr "[Ţĥé šţŕîñĝš àŕé ðŕîéð ķéļþ. Ŵĥéñ îţ ŕàîñš ţĥéý ĝô šôƒţ, àñð šô ðô ţĥé šôñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].hint
+msgid "Under the trash on higher ground at Kelp Shallows."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ ôñ ĥîĝĥéŕ ĝŕôûñð àţ Ķéļþ Šĥàļļôŵš. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].juno
+msgid "It plays one note, Lumi. It is a good one. Let's keep it dry."
+msgstr "[Îţ þļàýš ôñé ñôţé, Ļûmî. Îţ îš à ĝôôð ôñé. Ļéţ'š ķééþ îţ ðŕý. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].name
+msgid "Tally Counter"
+msgstr "[Ţàļļý Çôûñţéŕ ~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].note
+msgid "I counted the terns every morning. The last count was one. I think it came to say goodbye."
+msgstr "[Î çôûñţéð ţĥé ţéŕñš évéŕý môŕñîñĝ. Ţĥé ļàšţ çôûñţ ŵàš ôñé. Î ţĥîñķ îţ çàmé ţô šàý ĝôôðbýé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].hint
+msgid "Under the trash on higher ground at Tern Rocks."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ ôñ ĥîĝĥéŕ ĝŕôûñð àţ Ţéŕñ Ŕôçķš. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].juno
+msgid "One is not zero, Lumi. We can count up from one."
+msgstr "[Ôñé îš ñôţ žéŕô, Ļûmî. Ŵé çàñ çôûñţ ûþ ƒŕôm ôñé. ~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].owner
+msgid "Line one, the Sunk Pier cannery"
+msgstr "[Ļîñé ôñé, ţĥé Šûñķ Þîéŕ çàññéŕý ~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].name
+msgid "Can of Sea Air"
+msgstr "[Çàñ ôƒ Šéà Àîŕ ~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].note
+msgid "The fish ran out before the cans did. This one is full of good sea air. Save it for someone."
+msgstr "[Ţĥé ƒîšĥ ŕàñ ôûţ béƒôŕé ţĥé çàñš ðîð. Ţĥîš ôñé îš ƒûļļ ôƒ ĝôôð šéà àîŕ. Šàvé îţ ƒôŕ šôméôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].hint
+msgid "Under the trash by the water at the Sunk Pier."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ bý ţĥé ŵàţéŕ àţ ţĥé Šûñķ Þîéŕ. ~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].juno
+msgid "Keep it shut, Lumi. Soon there will be plenty outside."
+msgstr "[Ķééþ îţ šĥûţ, Ļûmî. Šôôñ ţĥéŕé ŵîļļ bé þļéñţý ôûţšîðé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].owner
+msgid "The cook, Far Rig"
+msgstr "[Ţĥé çôôķ, Fàŕ Ŕîĝ ~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].name
+msgid "Rail Lantern"
+msgstr "[Ŕàîļ Ļàñţéŕñ ~]"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].note
+msgid "I hung it on the rail every night at seven. If a boat comes, say the soup is hot."
+msgstr "[Î ĥûñĝ îţ ôñ ţĥé ŕàîļ évéŕý ñîĝĥţ àţ šévéñ. Îƒ à bôàţ çôméš, šàý ţĥé šôûþ îš ĥôţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].hint
+msgid "Under the trash on higher ground at Far Rig."
+msgstr "[Ûñðéŕ ţĥé ţŕàšĥ ôñ ĥîĝĥéŕ ĝŕôûñð àţ Fàŕ Ŕîĝ. ~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
+msgid "The soup is cold by now, Lumi. But somebody did come."
+msgstr "[Ţĥé šôûþ îš çôļð bý ñôŵ, Ļûmî. Bûţ šômébôðý ðîð çômé. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"

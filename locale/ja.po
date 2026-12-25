@@ -7593,7 +7593,7 @@ msgstr "半分まで来たね、Lumi。まだ声が聞こえるよ。"
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:135
+#: story/planet_steps.gd:143
 msgid "Wake base %d of %d"
 msgstr "基地を目覚めさせる（%d/%d）"
 
@@ -7675,15 +7675,15 @@ msgstr "%sの掃除が終わった。ロボットたちが待つ場所：%s。"
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%sの掃除が終わった。ロボットたちが着陸パッドのそばで待っている。"
 
-#: story/treasures.gd:370 tools/walk_treasures.gd:179
+#: story/treasures.gd:374 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
-#: story/treasures.gd:371
+#: story/treasures.gd:375
 msgid "E   Pick up the %s"
 msgstr "E   %sを拾う"
 
-#: story/treasures.gd:526 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:530 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "コレクションに追加：%s。図鑑（{open_juno}）で見られる。"
 
@@ -38724,7 +38724,7 @@ msgstr "郵便局の備品。ひと晩借りただけです。春のことでし
 msgid "Under the trash at the Ore Barge."
 msgstr "鉱石運搬船、ゴミの下。"
 
-#: data/planets/tidewell/treasures.json:treasures[diving_mask].owner
+#: data/planets/tidewell/treasures.json:treasures[diving_mask].owner data/planets/tidewell/treasures.json:treasures[reef_slate].owner
 msgid "Ines, Coral Reach"
 msgstr "サンゴの瀬のイネス"
 
@@ -38740,7 +38740,7 @@ msgstr "半分に切ったジャガイモでガラスをこすると、くもら
 msgid "Under the trash at Coral Reach."
 msgstr "サンゴの瀬、ゴミの下。"
 
-#: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner
+#: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner data/planets/tidewell/treasures.json:treasures[knot_board].owner
 msgid "The mooring keeper, Bell Moorings"
 msgstr "鐘の係留地の係留番"
 
@@ -38756,7 +38756,7 @@ msgstr "鐘がうるさいと言われたので、セーターを編みました
 msgid "Under the trash at Bell Moorings."
 msgstr "鐘の係留地、ゴミの下。"
 
-#: data/planets/tidewell/treasures.json:treasures[growing_stick].owner
+#: data/planets/tidewell/treasures.json:treasures[growing_stick].owner data/planets/tidewell/treasures.json:treasures[paper_spyglass].owner
 msgid "Pim, Pim's Hill"
 msgstr "Pimの丘のPim"
 
@@ -38804,7 +38804,7 @@ msgstr "海藻がぬれていたら雨。乾いていたら晴れ。なくなっ
 msgid "Under the trash at Kelp Shallows."
 msgstr "海藻の浅瀬、ゴミの下。"
 
-#: data/planets/tidewell/treasures.json:treasures[tern_hat].owner
+#: data/planets/tidewell/treasures.json:treasures[tern_hat].owner data/planets/tidewell/treasures.json:treasures[tern_counter].owner
 msgid "The tern counter, Tern Rocks"
 msgstr "アジサシ岩のアジサシ係"
 
@@ -38851,6 +38851,150 @@ msgstr "先におれたちのリグを作った。すき間が余ったので、
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].hint
 msgid "Under the trash at Far Rig."
 msgstr "沖のリグ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].name
+msgid "Reef Slate"
+msgstr "サンゴの記録板"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].note
+msgid "Spring count: white, white, white, one pink. I went back down to make sure. Still pink."
+msgstr "春の記録。白、白、白、ピンクがひとつ。念のため、もう一度もぐった。やっぱりピンク。"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].hint
+msgid "Under the trash by the water at Coral Reach."
+msgstr "サンゴの瀬の水ぎわ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].juno
+msgid "One pink coral, counted twice. I would have gone back to look, too."
+msgstr "ピンクのサンゴがひとつ、数えたのは2回。ぼくでも、もう一度見に行くな。"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].name
+msgid "Knot Board"
+msgstr "結び目の板"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].note
+msgid "Bowline, reef knot, cleat hitch. The last one is my own. Nobody can undo it, and that includes me."
+msgstr "もやい結び、本結び、クリート結び。最後のは自分で作った。だれにもほどけない。わたしにも。"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].hint
+msgid "Under the trash by the water at Bell Moorings."
+msgstr "鐘の係留地の水ぎわ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].juno
+msgid "I can't undo the last one either, Lumi. It is a very good knot."
+msgstr "最後のはぼくにもほどけないよ、Lumi。とてもいい結び目だね。"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].name
+msgid "Cardboard Spyglass"
+msgstr "紙の望遠鏡"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].note
+msgid "It only shows a small round bit of sea. Grandad says that's plenty to start with."
+msgstr "見えるのは、小さくて丸い海だけ。はじめはそれで十分だって、おじいちゃんが言ってる。"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].hint
+msgid "Under the trash on higher ground at Pim's Hill."
+msgstr "Pimの丘の高いところ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].juno
+msgid "Grandad is right, Lumi. We started with a small round bit, too."
+msgstr "おじいちゃんの言うとおりだよ、Lumi。ぼくたちも、小さくて丸いところから始めた。"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].owner
+msgid "A ticket puncher, Old Ferry Dock"
+msgstr "古い渡し場の切符係"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].name
+msgid "Ticket Punch"
+msgstr "切符ばさみ"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].note
+msgid "Every ticket got a hole like a fish. On the last day I punched hearts. Nobody threw theirs away."
+msgstr "切符にはいつも魚の形の穴をあけた。最後の日はハートにした。捨てた人はいなかった。"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].hint
+msgid "Under the trash by the water at the Old Ferry Dock."
+msgstr "古い渡し場の水ぎわ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].juno
+msgid "There is one ticket left with no hole in it. I think it is ours."
+msgstr "穴のあいていない切符が1枚残ってる。きっと、ぼくたちの分だ。"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].owner
+msgid "A kelp cutter, Kelp Shallows"
+msgstr "海藻の浅瀬の海藻刈り"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].name
+msgid "Kelp Fiddle"
+msgstr "海藻のバイオリン"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].note
+msgid "The strings are dried kelp. When it rains they go soft, and so do the songs."
+msgstr "弦は干した海藻。雨がふるとやわらかくなる。歌もやわらかくなる。"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].hint
+msgid "Under the trash on higher ground at Kelp Shallows."
+msgstr "海藻の浅瀬の高いところ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].juno
+msgid "It plays one note, Lumi. It is a good one. Let's keep it dry."
+msgstr "音はひとつだけ出るよ、Lumi。いい音だ。ぬらさないようにしよう。"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].name
+msgid "Tally Counter"
+msgstr "手持ちカウンター"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].note
+msgid "I counted the terns every morning. The last count was one. I think it came to say goodbye."
+msgstr "毎朝、アジサシを数えた。最後の日は一羽。お別れを言いに来たんだと思う。"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].hint
+msgid "Under the trash on higher ground at Tern Rocks."
+msgstr "アジサシ岩の高いところ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].juno
+msgid "One is not zero, Lumi. We can count up from one."
+msgstr "1は0じゃないよ、Lumi。1から、また数えていける。"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].owner
+msgid "Line one, the Sunk Pier cannery"
+msgstr "沈んだ桟橋の缶詰工場、1番ライン"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].name
+msgid "Can of Sea Air"
+msgstr "海の空気の缶詰"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].note
+msgid "The fish ran out before the cans did. This one is full of good sea air. Save it for someone."
+msgstr "缶より先に魚がなくなった。これには、いい海の空気がつまっている。だれかのために取っておいて。"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].hint
+msgid "Under the trash by the water at the Sunk Pier."
+msgstr "沈んだ桟橋の水ぎわ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].juno
+msgid "Keep it shut, Lumi. Soon there will be plenty outside."
+msgstr "開けないでおこう、Lumi。もうすぐ外にもいっぱいになるから。"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].owner
+msgid "The cook, Far Rig"
+msgstr "沖のリグのコック"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].name
+msgid "Rail Lantern"
+msgstr "手すりのランタン"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].note
+msgid "I hung it on the rail every night at seven. If a boat comes, say the soup is hot."
+msgstr "毎晩7時に、手すりにつるした。船が来たら、スープは熱いと伝えて。"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].hint
+msgid "Under the trash on higher ground at Far Rig."
+msgstr "沖のリグの高いところ、ゴミの下。"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
+msgid "The soup is cold by now, Lumi. But somebody did come."
+msgstr "スープはもう冷めちゃったね、Lumi。でも、ちゃんと来た人がいるよ。"
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"

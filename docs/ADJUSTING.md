@@ -758,6 +758,8 @@ Each treasure has these fields:
 - `reveal`: `clean` hides it under the trash until its hex is cleaned; `open` lies in the open.
 - `max_m` (optional): how far from the pad it may lie.
 - `near` (optional): `[x, z]` in metres from the pad, the corner of the base where its place is looked for first.
+- `by` (optional): what it lies by, chosen in `story/treasure_places.gd`: `shore` (a hex that touches the water) or `high` (one of the
+  highest near the base). Always on dry, level ground of the base's own island.
 - `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
 - `lumi` or `juno` (optional): one line of small talk once it is kept (Lumi thinks his, Juno says his).
 

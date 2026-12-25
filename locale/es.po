@@ -7602,7 +7602,7 @@ msgstr "Ya vas por la mitad, Lumi. Todavía te oigo."
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:135
+#: story/planet_steps.gd:143
 msgid "Wake base %d of %d"
 msgstr "Despierta la base %d de %d"
 
@@ -7684,15 +7684,15 @@ msgstr "%s: terminado. Los robots te esperan aquí: %s."
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s: terminado. Los robots te esperan junto a la plataforma."
 
-#: story/treasures.gd:370 tools/walk_treasures.gd:179
+#: story/treasures.gd:374 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   Recoger el CD"
 
-#: story/treasures.gd:371
+#: story/treasures.gd:375
 msgid "E   Pick up the %s"
 msgstr "E   Recoger: %s"
 
-#: story/treasures.gd:526 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:530 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "Nuevo en tu Colección: %s. Míralo en el Códice ({open_juno})."
 
@@ -38758,7 +38758,7 @@ msgstr "Propiedad de la oficina de correos. Solo la cogimos prestada una noche. 
 msgid "Under the trash at the Ore Barge."
 msgstr "Bajo la basura de la Barcaza de Mineral."
 
-#: data/planets/tidewell/treasures.json:treasures[diving_mask].owner
+#: data/planets/tidewell/treasures.json:treasures[diving_mask].owner data/planets/tidewell/treasures.json:treasures[reef_slate].owner
 msgid "Ines, Coral Reach"
 msgstr "Ines, Canal de Coral"
 
@@ -38774,7 +38774,7 @@ msgstr "Frota el cristal con media patata y no se empañará. Luego enjuágalas 
 msgid "Under the trash at Coral Reach."
 msgstr "Bajo la basura del Canal de Coral."
 
-#: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner
+#: data/planets/tidewell/treasures.json:treasures[bell_cosy].owner data/planets/tidewell/treasures.json:treasures[knot_board].owner
 msgid "The mooring keeper, Bell Moorings"
 msgstr "Guarda de amarres, Amarres de la Campana"
 
@@ -38790,7 +38790,7 @@ msgstr "Alguien se quejó de la campana, así que le tejí un jersey. Sigue sona
 msgid "Under the trash at Bell Moorings."
 msgstr "Bajo la basura de los Amarres de la Campana."
 
-#: data/planets/tidewell/treasures.json:treasures[growing_stick].owner
+#: data/planets/tidewell/treasures.json:treasures[growing_stick].owner data/planets/tidewell/treasures.json:treasures[paper_spyglass].owner
 msgid "Pim, Pim's Hill"
 msgstr "Pim, Colina de Pim"
 
@@ -38838,7 +38838,7 @@ msgstr "Alga mojada, lluvia. Alga seca, sol. Si no hay alga, es que hizo mucho v
 msgid "Under the trash at Kelp Shallows."
 msgstr "Bajo la basura de los Bajíos de Algas."
 
-#: data/planets/tidewell/treasures.json:treasures[tern_hat].owner
+#: data/planets/tidewell/treasures.json:treasures[tern_hat].owner data/planets/tidewell/treasures.json:treasures[tern_counter].owner
 msgid "The tern counter, Tern Rocks"
 msgstr "El cuentacharranes, Rocas del Charrán"
 
@@ -38885,6 +38885,150 @@ msgstr "Primero hice nuestra plataforma. Quedaba sitio, así que puse un barco q
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].hint
 msgid "Under the trash at Far Rig."
 msgstr "Bajo la basura de la Plataforma Lejana."
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].name
+msgid "Reef Slate"
+msgstr "Pizarra del arrecife"
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].note
+msgid "Spring count: white, white, white, one pink. I went back down to make sure. Still pink."
+msgstr "Recuento de primavera: blanco, blanco, blanco, uno rosa. Volví a bajar para asegurarme. Sigue rosa."
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].hint
+msgid "Under the trash by the water at Coral Reach."
+msgstr "Bajo la basura, junto al agua, en el Canal de Coral."
+
+#: data/planets/tidewell/treasures.json:treasures[reef_slate].juno
+msgid "One pink coral, counted twice. I would have gone back to look, too."
+msgstr "Un coral rosa, contado dos veces. Yo también habría vuelto a mirar."
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].name
+msgid "Knot Board"
+msgstr "Tablero de nudos"
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].note
+msgid "Bowline, reef knot, cleat hitch. The last one is my own. Nobody can undo it, and that includes me."
+msgstr "As de guía, nudo llano, vuelta de cornamusa. El último es mío. Nadie sabe deshacerlo, y yo tampoco."
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].hint
+msgid "Under the trash by the water at Bell Moorings."
+msgstr "Bajo la basura, junto al agua, en los Amarres de la Campana."
+
+#: data/planets/tidewell/treasures.json:treasures[knot_board].juno
+msgid "I can't undo the last one either, Lumi. It is a very good knot."
+msgstr "Yo tampoco puedo deshacer el último, Lumi. Es un nudo muy bueno."
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].name
+msgid "Cardboard Spyglass"
+msgstr "Catalejo de cartón"
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].note
+msgid "It only shows a small round bit of sea. Grandad says that's plenty to start with."
+msgstr "Solo enseña un trocito redondo de mar. El abuelo dice que para empezar es de sobra."
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].hint
+msgid "Under the trash on higher ground at Pim's Hill."
+msgstr "Bajo la basura, en lo alto de la Colina de Pim."
+
+#: data/planets/tidewell/treasures.json:treasures[paper_spyglass].juno
+msgid "Grandad is right, Lumi. We started with a small round bit, too."
+msgstr "El abuelo tiene razón, Lumi. Nosotros también empezamos con un trocito redondo."
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].owner
+msgid "A ticket puncher, Old Ferry Dock"
+msgstr "Un revisor, Viejo Embarcadero"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].name
+msgid "Ticket Punch"
+msgstr "Picabilletes"
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].note
+msgid "Every ticket got a hole like a fish. On the last day I punched hearts. Nobody threw theirs away."
+msgstr "Cada billete llevaba un agujero con forma de pez. El último día hice corazones. Nadie tiró el suyo."
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].hint
+msgid "Under the trash by the water at the Old Ferry Dock."
+msgstr "Bajo la basura, junto al agua, en el Viejo Embarcadero."
+
+#: data/planets/tidewell/treasures.json:treasures[ticket_punch].juno
+msgid "There is one ticket left with no hole in it. I think it is ours."
+msgstr "Queda un billete sin agujero. Creo que es el nuestro."
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].owner
+msgid "A kelp cutter, Kelp Shallows"
+msgstr "Un cortador de algas, Bajíos de Algas"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].name
+msgid "Kelp Fiddle"
+msgstr "Violín de algas"
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].note
+msgid "The strings are dried kelp. When it rains they go soft, and so do the songs."
+msgstr "Las cuerdas son de alga seca. Cuando llueve se ablandan, y las canciones también."
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].hint
+msgid "Under the trash on higher ground at Kelp Shallows."
+msgstr "Bajo la basura, en lo alto de los Bajíos de Algas."
+
+#: data/planets/tidewell/treasures.json:treasures[kelp_fiddle].juno
+msgid "It plays one note, Lumi. It is a good one. Let's keep it dry."
+msgstr "Toca una nota, Lumi. Es buena. Vamos a guardarlo seco."
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].name
+msgid "Tally Counter"
+msgstr "Contador de mano"
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].note
+msgid "I counted the terns every morning. The last count was one. I think it came to say goodbye."
+msgstr "Contaba los charranes cada mañana. La última vez había uno. Creo que vino a despedirse."
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].hint
+msgid "Under the trash on higher ground at Tern Rocks."
+msgstr "Bajo la basura, en lo alto de las Rocas del Charrán."
+
+#: data/planets/tidewell/treasures.json:treasures[tern_counter].juno
+msgid "One is not zero, Lumi. We can count up from one."
+msgstr "Uno no es cero, Lumi. Podemos seguir contando desde uno."
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].owner
+msgid "Line one, the Sunk Pier cannery"
+msgstr "Línea uno, conservera del Muelle Hundido"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].name
+msgid "Can of Sea Air"
+msgstr "Lata de aire de mar"
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].note
+msgid "The fish ran out before the cans did. This one is full of good sea air. Save it for someone."
+msgstr "El pescado se acabó antes que las latas. Esta está llena de buen aire de mar. Guárdala para alguien."
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].hint
+msgid "Under the trash by the water at the Sunk Pier."
+msgstr "Bajo la basura, junto al agua, en el Muelle Hundido."
+
+#: data/planets/tidewell/treasures.json:treasures[sea_air_can].juno
+msgid "Keep it shut, Lumi. Soon there will be plenty outside."
+msgstr "No la abras, Lumi. Pronto habrá de sobra ahí fuera."
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].owner
+msgid "The cook, Far Rig"
+msgstr "El cocinero, Plataforma Lejana"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].name
+msgid "Rail Lantern"
+msgstr "Farol de la barandilla"
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].note
+msgid "I hung it on the rail every night at seven. If a boat comes, say the soup is hot."
+msgstr "Lo colgaba en la barandilla cada noche a las siete. Si viene un barco, di que la sopa está caliente."
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].hint
+msgid "Under the trash on higher ground at Far Rig."
+msgstr "Bajo la basura, en lo alto de la Plataforma Lejana."
+
+#: data/planets/tidewell/treasures.json:treasures[rail_lantern].juno
+msgid "The soup is cold by now, Lumi. But somebody did come."
+msgstr "La sopa ya está fría, Lumi. Pero alguien sí vino."
 
 #: data/planets/tidewell/visions.json:visions[tidewell_reef].name
 msgid "The reef awake"
