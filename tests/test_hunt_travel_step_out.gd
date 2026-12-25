@@ -6,7 +6,7 @@ const STATUE := Vector3(1.1, 2.4, 1.1)  # as DecorProps.statue()
 
 
 ## The base's own frame: it sets out what the player put there while the veil covers the base.
-class Garden extends HubFrame:
+class Plot extends HubFrame:
 	var stand: Callable
 
 	func _ready() -> void:
@@ -182,9 +182,9 @@ func _fly_in(local: bool) -> void:
 	town.character.showpiece = Vector3(-59, 8, 0)
 	_sm.prefabs.append(yard)
 	_pad = _sm.pad_xf(0)
-	var garden := Garden.new()
-	garden.stand = _stand.bind(HubHop.STEP_OFF, STATUE)
-	add_child_autofree(garden)
+	var plot := Plot.new()
+	plot.stand = _stand.bind(HubHop.STEP_OFF, STATUE)
+	add_child_autofree(plot)
 	var last: Dictionary = {}
 	var watch := func() -> void:
 		if _hop.flying and _hop.progress == 1.0:
