@@ -56,6 +56,7 @@ Everything about a planet's hubs is in `data/planets.json`, under the planet's i
 | Which landmark stands there and what it is called | `hubs[].landmark.kind` and `.name` |
 | The rocket piece a hub gives | `hubs[].piece` (sets flags `rocket_piece_<id>` and the count `rocket_pieces`) |
 | The gift at the wake | `hubs[].gift`: `cubes`, `parts`, `seeds`, `research` (a node, free), `design` (a Lumi look), `flag` |
+| What a base does when it wakes, and the sentence for it | `data/wakes/<planet>.json` (docs/WAKES.md) |
 | A stat boost while a hub is woken (not used on Verdance) | `hubs[].boosts`: `[{stat, mult, text}]` |
 | The price of a wake and the sell multiplier per hub | `data/hub.json` `far_hub` (v6pace) |
 | How many hubs a rocket tier can keep | `data/rockets.json` tiers' `hubs` (v6pace) |

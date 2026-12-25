@@ -148,7 +148,7 @@ func _process(delta: float) -> void:
 		if site >= 0:
 			_enter(site, false)
 	_lvl_t += POLL_S
-	if _lvl_t >= 3.0:
+	if _lvl_t >= 3.0 and not (moment and moment.playing()):  # a base is not built anew in the middle of its waking
 		_lvl_t = 0.0
 		_update_levels()
 	_refresh()
@@ -463,6 +463,8 @@ func _update_levels() -> void:
 		lv = clampi(lv, 2, 5)
 		if lv > sm.levels[i]:
 			sm.set_level(i, lv)
+			if moment:
+				moment.grown(i)
 			if i == site:
 				EventBus.toast.emit(tr("%s grows: level %d.") % [HubPlan.hub_name(planet, i), lv], "info")
 	if planet == "verdance" and not TownEvenings.peek(0).get("due", false):

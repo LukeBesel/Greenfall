@@ -1,0 +1,34 @@
+{
+ "...tomorrow dry, the day after dry, and that is the end of the weather.": {
+  "de": "... morgen trocken, übermorgen trocken, und das war das Wetter.",
+  "es": "... mañana seco, pasado mañana seco, y hasta aquí el tiempo.",
+  "fr": "... demain sec, après-demain sec, et c'est tout pour la météo.",
+  "ja": "……あしたは晴れ、あさっても晴れ。天気予報は以上です。",
+  "pt_BR": "... amanhã seco, depois de amanhã seco, e essa foi a previsão do tempo.",
+  "zh_CN": "……明天晴，后天晴，天气预报就到这里。"
+ },
+ "...would the owner of a small grey dog please come to the gate. He has opened it.": {
+  "de": "... der Besitzer eines kleinen grauen Hundes bitte zum Tor. Der Hund hat es aufgemacht.",
+  "es": "... se ruega al dueño de un perrito gris que venga a la puerta. El perro la ha abierto.",
+  "fr": "... le maître d'un petit chien gris est attendu au portail. Le chien l'a ouvert.",
+  "ja": "……小さな灰色の犬の飼い主さん、門までお越しください。犬が門を開けました。",
+  "pt_BR": "... o dono de um cachorrinho cinza, por favor, venha ao portão. O cachorro abriu o portão.",
+  "zh_CN": "……请灰色小狗的主人到大门口来。小狗把门打开了。"
+ },
+ "...the four o'clock is late. The three o'clock is also late. Please share the bench.": {
+  "de": "... der Vier-Uhr-Bus hat Verspätung. Der Drei-Uhr-Bus auch. Bitte teilt euch die Bank.",
+  "es": "... el de las cuatro llega tarde. El de las tres también. Por favor, compartan el banco.",
+  "fr": "... celui de quatre heures est en retard. Celui de trois heures aussi. Merci de partager le banc.",
+  "ja": "……4時の便は遅れています。3時の便も遅れています。ベンチはゆずり合ってお使いください。",
+  "pt_BR": "... o das quatro está atrasado. O das três também. Por favor, dividam o banco.",
+  "zh_CN": "……四点的班车晚点了。三点的也晚点了。请大家挤一挤，一起坐长椅。"
+ },
+ "...light wind, some cloud, and one lost umbrella, last seen heading east.": {
+  "de": "... leichter Wind, ein paar Wolken und ein verlorener Regenschirm, zuletzt gesehen auf dem Weg nach Osten.",
+  "es": "... viento flojo, algunas nubes y un paraguas perdido, visto por última vez camino del este.",
+  "fr": "... vent léger, quelques nuages et un parapluie perdu, aperçu pour la dernière fois en route vers l'est.",
+  "ja": "……風は弱く、ところにより雲。それと、迷子の傘が1本。東へ飛んでいくのが最後に目撃されています。",
+  "pt_BR": "... vento fraco, algumas nuvens e um guarda-chuva perdido, visto pela última vez indo para o leste.",
+  "zh_CN": "……微风，有些云，还有一把走失的雨伞，最后一次有人看见时，它正往东去。"
+ }
+}

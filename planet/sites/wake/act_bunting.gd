@@ -34,7 +34,6 @@ var _lines: Array[Dictionary] = []
 var _rng := RandomNumberGenerator.new()
 var _still: bool = false
 var _hung: bool = false
-var _redo: bool = false          # the base was built anew while they were being hung
 var _run0: float = -1.0
 var _johns: bool = false         # the one pair is up
 
@@ -51,38 +50,11 @@ var _c3 := PackedFloat32Array()
 
 
 func begin() -> void:
-	_watch()
 	_hang_all()
 
 
 func rest() -> void:
 	_still = true
-	_watch()
-	_hang_all()
-
-
-## A base that grows is built anew: its lines look for their places again.
-func _watch() -> void:
-	var p: SitePrefab = purpose.sm.prefab(site)
-	if p and not p.rebuilt.is_connected(_again):
-		p.rebuilt.connect(_again)
-
-
-func _again() -> void:
-	if not _hung:
-		_redo = true
-		return
-	var where: Dictionary = purpose.landmark(site)
-	if where.is_empty():
-		return
-	for k: Node in get_children():
-		k.queue_free()
-	_lines.clear()
-	foot = where["pos"]
-	top = where["top"]
-	up = where["up"]
-	_still = true
-	_johns = false
 	_hang_all()
 
 
@@ -116,9 +88,6 @@ func _hang_all() -> void:
 	_spots = null
 	_run0 = t
 	_hung = true
-	if _redo:
-		_redo = false
-		_again()
 
 
 # --- Where the lines go ---------------------------------------------------------------------------

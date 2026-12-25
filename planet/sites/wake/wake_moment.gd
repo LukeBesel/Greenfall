@@ -4,10 +4,11 @@ extends Node3D
 ## HubPurpose.wake() asks begin(site); the wake itself (price, gift, levels, save) stays there, so a
 ## moment that is cut short, or a quit in the middle of one, loses nothing.
 ##
-## What happens is data: data/wakes/<planet>.json, one block per base, by its hub id. Any key may be left out;
-## it then comes from data/wakes/_kinds.json, by the landmark's kind and turn (so two cranes on one
-## planet differ), or its "any" block:
-##   "line"   the bar's sentence, in place of "X is awake. Y keeps cleaning when you fly on."
+## What happens is data: data/wakes/<planet>.json, one block per base, by its hub id (docs/WAKES.md).
+## A planet without that file wakes as it always did: no view, no act, the plain sound (Verdance).
+## Any key of a block may be left out; it then comes from data/wakes/_kinds.json, by the landmark's
+## kind and turn (so two cranes on one planet differ), or its "any" block:
+##   "line"   the bar's sentence, in place of "X is awake. Y keeps cleaning after you leave."
 ##            ({landmark} and {base} are filled in)
 ##   "sound"  {"name", "pitch", "db"}: the landmark's own voice, first; the score's stinger follows
 ##            "sting_s" seconds later (negative: none)
@@ -15,13 +16,14 @@ extends Node3D
 ##            write one), "when" seconds into it; other keys are the act's own. A planet's own act
 ##            gives "script": "res://..." instead of "do"
 ##   "look"   false: the view stays with Lumi. Or {"back", "up", "side", "aim", "hold"}: metres from
-##            the landmark's foot toward the pad, above it, sideways, the share of its height the
-##            view aims at, seconds held
-##   "chat"   beats of Lumi and Juno's talk afterwards, as in data/banter.json
+##            the landmark's foot toward the pad, above it, degrees sideways, the share of its height
+##            the view aims at, seconds held
+##   "chat"   beats of Lumi and Juno's talk once the message bar is quiet again, as in data/banter.json
 ##
 ## The player is never held: the view drifts to the landmark and back, and any move, look or key
 ## brings it home at once. With Reduced motion it stays where it is.
-## Some acts leave something behind (STAYS): it stands again whenever the woken base is built.
+## Some acts leave something behind (STAYS): it stands again whenever the woken base is built, also
+## after each level it goes up. Nothing about a moment is saved: what stands follows from the data.
 ## Dev: --wake-show=SITE[,SITE] (tools/wake_preview.gd), --wake-acts='[{"do": "beam"}]'.
 
 signal began(site: int)
@@ -40,24 +42,38 @@ var view: WakeView
 var _due: Array[Dictionary] = []
 var _live: Array[WakeAct] = []
 var _stay: Dictionary = {}   # site -> Array[WakeAct]
+var _asked: Dictionary = {}  # sites whose things are put up at the end of this frame
+var _of: int = 0             # the base's content it plays on (instance id): anew, and the acts hold what is gone
+var _late: int = -1          # a base that woke while its new level was still going up
 var _sting_s: float = -1.0
 var _chat_s: float = -1.0
+var _chat_at: int = -1
 
 static var _files: Dictionary = {}
 static var _scripts: Dictionary = {}
+static var _now: WakeMoment
 
 
 static func attach(to: HubPurpose) -> WakeMoment:
 	var m := WakeMoment.new()
 	m.name = "WakeMoment"
 	m.purpose = to
+	_now = m
 	to.add_child(m)
 	return m
 
 
+## A base's moment plays now: other small surprises wait.
+static func busy() -> bool:
+	return is_instance_valid(_now) and _now.playing()
+
+
 func _ready() -> void:
 	set_process(false)
-	purpose.sm.site_built.connect(func(i: int, _p: SitePrefab) -> void: _stand.call_deferred(i))
+	purpose.sm.site_built.connect(func(i: int, _p: SitePrefab) -> void: _ask(i))
+	for i: int in purpose.sm.prefabs.size():  # those that stand already
+		if purpose.sm.prefab(i) != null:
+			_ask(i)
 
 
 # --- The plan -----------------------------------------------------------------------------------
@@ -74,10 +90,11 @@ static func forget_files() -> void:
 	_files.clear()
 
 
-## A base's own block over its landmark kind's.
+## A base's own block over its landmark kind's. {}: this planet has no moments.
 static func plan_of(planet: String, i: int) -> Dictionary:
+	var dev: bool = DevHooks.has("wake-acts")
 	var e: Dictionary = HubPlan.entry(planet, i)
-	if e.is_empty():
+	if e.is_empty() or HubPlan.is_home(planet, i) or (_file(planet).is_empty() and not dev):
 		return {}
 	var kind: String = kind_of(e)
 	var kinds: Dictionary = _file("_kinds")
@@ -88,9 +105,15 @@ static func plan_of(planet: String, i: int) -> Dictionary:
 	var own: Variant = _file(planet).get(str(e.get("id", "")), {})
 	if own is Dictionary:
 		out.merge((own as Dictionary).duplicate(true), true)
-	if DevHooks.has("wake-acts"):  # dev: these acts instead, as JSON
-		out["acts"] = JSON.parse_string(DevHooks.get_s("wake-acts", "[]"))
+	if dev:  # these acts instead, as JSON
+		var acts: Variant = JSON.parse_string(DevHooks.get_s("wake-acts", "[]"))
+		out["acts"] = acts if acts is Array else []
 	return out
+
+
+## Whether a plan has more to it than another sentence on the bar.
+static func shows(p: Dictionary) -> bool:
+	return not (p.get("acts", []) as Array).is_empty() or p.has("sound") or p.has("chat") or p.get("look", false) is Dictionary
 
 
 static func kind_of(e: Dictionary) -> String:
@@ -119,20 +142,38 @@ static func line(planet: String, i: int) -> String:
 
 # --- Playing it ---------------------------------------------------------------------------------
 
-## Plays base i's moment. False when Lumi is not there to see it: the caller then plays the plain sound.
+## Plays base i's moment. False when it has none, or Lumi is not there to see it: the caller then
+## plays the plain sound.
 func begin(i: int) -> bool:
-	var lumi: Node3D = purpose.so.w.get("patch") as Node3D
-	if i != purpose.site or Loader.active or lumi == null or not lumi.is_visible_in_tree() or bool(purpose.sites.hop.flying):
-		_stand.call_deferred(i)
+	var todo: Dictionary = plan_of(purpose.planet, i)
+	if not shows(todo):
 		return false
+	if not _seen(i):
+		_ask(i)
+		return false
+	_watch(i)
 	var where: Dictionary = purpose.landmark(i)
-	if where.is_empty():
+	if where.is_empty():  # its new level is still going up: the plain sound now, the moment once it stands
+		_late = i
 		return false
+	_play(i, todo, where, float(todo.get("sting_s", 0.0)))
+	return true
+
+
+func _seen(i: int) -> bool:
+	var lumi: Node3D = purpose.so.w.get("patch") as Node3D
+	return i == purpose.site and not Loader.active and lumi != null and lumi.is_visible_in_tree() and not bool(purpose.sites.hop.flying)
+
+
+func _play(i: int, todo: Dictionary, where: Dictionary, sting_s: float) -> void:
 	stop()
-	plan = plan_of(purpose.planet, i)
+	_drop(i)
+	plan = todo
 	site = i
 	t = 0.0
-	_sting_s = float(plan.get("sting_s", 0.0))
+	_of = _content_of(i)
+	_late = -1
+	_sting_s = sting_s
 	_chat_s = -1.0
 	_due.clear()
 	for a: Variant in plan.get("acts", []):
@@ -152,7 +193,6 @@ func begin(i: int) -> bool:
 		view.start(purpose, where, look)
 	set_process(true)
 	began.emit(i)
-	return true
 
 
 func playing() -> bool:
@@ -169,6 +209,8 @@ static func sting() -> void:
 func _process(delta: float) -> void:
 	if site < 0:
 		return _talk(delta)
+	if purpose.site != site or _content_of(site) != _of:  # flown off in the middle of it, or the base was built anew
+		return stop()
 	t += delta
 	if _sting_s >= 0.0 and t >= _sting_s:
 		_sting_s = -1.0
@@ -187,13 +229,12 @@ func _process(delta: float) -> void:
 				_keep(site, a)
 			else:
 				a.queue_free()
-	if purpose.site != site:  # flown off in the middle of it
-		stop()
-	elif _due.is_empty() and _live.is_empty() and _sting_s < 0.0 and (view == null or view.over):
+	if _due.is_empty() and _live.is_empty() and _sting_s < 0.0 and (view == null or view.over):
 		var was: int = site
 		_finish()
 		if plan.has("chat"):
 			_chat_s = 0.0
+			_chat_at = was
 			set_process(true)
 		over.emit(was)
 
@@ -204,11 +245,15 @@ func stop() -> void:
 		return
 	var was: int = site
 	for a: WakeAct in _live:
+		remove_child(a)  # it gives back what it borrowed (lamps, robots, the music) before the next one looks
 		a.queue_free()
 	_live.clear()
 	_due.clear()
 	_finish()
-	_stand.call_deferred(was)
+	if _sting_s >= 0.0:  # cut off before the stinger's turn: a base never wakes without one
+		_sting_s = -1.0
+		sting()
+	_ask(was)
 
 
 func _finish() -> void:
@@ -220,28 +265,32 @@ func _finish() -> void:
 	set_process(false)
 
 
+## What the two say about it, once the bar has nothing to show (Banter keeps chats out of the way of
+## everything else, and follows the setting for them). They don't talk about a base they have left.
 func _talk(delta: float) -> void:
 	_chat_s += delta
 	var talk: Banter = purpose.so.w.get_node_or_null("Banter") as Banter
-	if talk == null or _chat_s > CHAT_WAIT_S or not plan.has("chat"):
+	if talk == null or _chat_s > CHAT_WAIT_S or purpose.site != _chat_at or not plan.has("chat"):
 		set_process(false)
-	elif _chat_s > CHAT_AFTER_S and talk.playing.is_empty() and talk.play_free():
-		talk.play({"id": "wake_%s_%d" % [purpose.planet, purpose.site], "beats": plan["chat"]})
+	elif _chat_s > CHAT_AFTER_S and talk.aside({"id": "wake_%s_%d" % [purpose.planet, _chat_at], "beats": plan["chat"]}):
 		set_process(false)
 
 
-func _make(d: Dictionary, i: int) -> WakeAct:
-	var where: Dictionary = purpose.landmark(i)
-	if where.is_empty():
-		return null
+static func _script_of(d: Dictionary) -> GDScript:
 	var path: String = str(d.get("script", ACTS % str(d.get("do", ""))))
 	if not _scripts.has(path):
 		_scripts[path] = load(path) if ResourceLoader.exists(path) else null
 		if _scripts[path] == null:
 			push_warning("[wake] no act %s" % path)
-	if _scripts[path] == null:
+	return _scripts[path] as GDScript
+
+
+func _make(d: Dictionary, i: int) -> WakeAct:
+	var where: Dictionary = purpose.landmark(i)
+	var script: GDScript = _script_of(d)
+	if where.is_empty() or script == null:
 		return null
-	var a: WakeAct = (_scripts[path] as GDScript).new()
+	var a: WakeAct = script.new()
 	a.moment = self
 	a.purpose = purpose
 	a.world = purpose.so.w
@@ -261,9 +310,6 @@ func _make(d: Dictionary, i: int) -> WakeAct:
 func _keep(i: int, a: WakeAct) -> void:
 	if not _stay.has(i):
 		_stay[i] = [] as Array[WakeAct]
-		var p: SitePrefab = purpose.sm.prefab(i)
-		if p:  # it goes when the base's own buildings go
-			p.tree_exiting.connect(_drop.bind(i), CONNECT_ONE_SHOT)
 	(_stay[i] as Array[WakeAct]).append(a)
 
 
@@ -274,12 +320,62 @@ func _drop(i: int) -> void:
 	_stay.erase(i)
 
 
-## A woken base comes into being (a load, a flight back): what its moment left stands there, still.
-func _stand(i: int) -> void:
-	if i == site or not is_inside_tree() or not HubPlan.woken(i) or purpose.sm.prefab(i) == null:
+func _content_of(i: int) -> int:
+	var p: SitePrefab = purpose.sm.prefab(i)
+	return p.content.get_instance_id() if p and p.is_built and is_instance_valid(p.content) else 0
+
+
+## Base i has gone up a level (HubPurpose). Some planets build the whole base anew for it, others only
+## change what shows: either way its things look for their places again.
+func grown(i: int) -> void:
+	_ask(i)
+
+
+## Hears when the base is built anew and when it goes.
+func _watch(i: int) -> void:
+	var p: SitePrefab = purpose.sm.prefab(i)
+	if p == null or int(p.get_meta(&"wake_moment", 0)) == get_instance_id():
 		return
+	p.set_meta(&"wake_moment", get_instance_id())
+	p.rebuilt.connect(_rebuilt.bind(i))
+	p.tree_exiting.connect(_gone.bind(i))
+
+
+func _gone(i: int) -> void:
+	if i == _late:
+		_late = -1
 	_drop(i)
-	for d: Variant in plan_of(purpose.planet, i).get("acts", []):
+
+
+func _rebuilt(i: int) -> void:
+	if i == _late:
+		_late = -1
+		var where: Dictionary = purpose.landmark(i)
+		if _seen(i) and not where.is_empty():
+			return _play(i, plan_of(purpose.planet, i), where, -1.0)
+	if i == site:
+		stop()
+	else:
+		_ask(i)
+
+
+func _ask(i: int) -> void:
+	if not _asked.has(i):
+		_asked[i] = true
+		_stand.call_deferred(i)
+
+
+## A woken base comes into being (a load, a flight back, a new level): what its moment left stands there, still.
+func _stand(i: int) -> void:
+	_asked.erase(i)
+	if i == site or i == _late or not is_inside_tree() or not HubPlan.woken(i) or purpose.sm.prefab(i) == null:
+		return
+	var acts: Array = plan_of(purpose.planet, i).get("acts", [])
+	if acts.is_empty():
+		return
+	_watch(i)
+	_drop(i)
+	for d: Variant in acts:
 		if d is Dictionary and _leaves(d):
 			var a: WakeAct = _make(d, i)
 			if a:
@@ -287,9 +383,6 @@ func _stand(i: int) -> void:
 				_keep(i, a)
 
 
-func _leaves(d: Dictionary) -> bool:
-	var path: String = str(d.get("script", ACTS % str(d.get("do", ""))))
-	if not _scripts.has(path):
-		_scripts[path] = load(path) if ResourceLoader.exists(path) else null
-	var s: GDScript = _scripts[path] as GDScript
+static func _leaves(d: Dictionary) -> bool:
+	var s: GDScript = _script_of(d)
 	return s != null and bool(s.get_script_constant_map().get("STAYS", false)) and not bool(d.get("goes", false))

@@ -74,34 +74,10 @@ var _idle_t: float = 0.0
 
 
 func begin() -> void:
-	_watch()
 	_come(false)
 
 
 func rest() -> void:
-	_watch()
-	_come(true)
-
-
-## A base that grows is built anew: the birds look for their seats again.
-func _watch() -> void:
-	var p: SitePrefab = purpose.sm.prefab(site)
-	if p and not p.rebuilt.is_connected(_again):
-		p.rebuilt.connect(_again)
-
-
-func _again() -> void:
-	var where: Dictionary = purpose.landmark(site)
-	if not _made or where.is_empty():
-		return
-	for k: Node in get_children():
-		k.queue_free()
-	_birds.clear()
-	_made = false
-	_over = false
-	foot = where["pos"]
-	top = where["top"]
-	up = where["up"]
 	_come(true)
 
 
