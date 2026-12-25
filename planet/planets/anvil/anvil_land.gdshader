@@ -5,6 +5,7 @@ shader_type spatial;
 //   - each brick wall, sheet, plank or stone has its own slightly different tone
 //   - rain has run down the sides in thin streaks, soot sits at the foot
 //   - ash and red dust lie on what faces up; on restored land lichen does
+//   - crust that has only just set (crack > 0) is split by fine cracks, warm low down where the heat is left
 // Pieces stand upright in their own frame, so the mesh's +Y is up wherever on the globe they are.
 render_mode diffuse_burley, specular_schlick_ggx;
 
@@ -26,6 +27,9 @@ uniform float dust_amt = 0.6;
 uniform float moss_amt = 0.0;
 uniform float metal = 0.0;
 uniform float rough = 1.0;
+uniform float crack = 0.0;       // 1: a net of fine cracks (AnvilOutskirts.mat "crust")
+uniform float crack_glow = 0.0;  // how much of the fire still shows in them
+uniform vec3 hot_col = vec3(1.0, 0.26, 0.04);
 
 varying vec3 mp;
 varying vec3 mn;
@@ -42,6 +46,22 @@ float vnoise(vec2 p) {
 	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
 	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
+
+// Distance to the nearest cell edge: the cracks of a crust.
+float seams(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	float d1 = 8.0;
+	float d2 = 8.0;
+	for (int y = -1; y <= 1; y++) {
+		for (int x = -1; x <= 1; x++) {
+			vec2 g = vec2(float(x), float(y));
+			float d = length(g + vec2(h21(i + g), h21(i + g + 17.3)) - f);
+			if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) { d2 = d; }
+		}
+	}
+	return d2 - d1;
 }
 
 void vertex() {
@@ -110,6 +130,16 @@ void fragment() {
 	float damp = max(smoothstep(0.2, 0.9, n.y), side * (1.0 - smoothstep(0.0, 1.1, mp.y)) * 0.7);
 	float spots = smoothstep(0.42, 0.8, vnoise(mp.xz * 1.3 + mp.y * 0.6) * 0.6 + vnoise(mp.xz * 6.0 + mp.y * 5.0) * 0.4);
 	c = mix(c, moss.rgb * (0.7 + 0.5 * vnoise(mp.xz * 13.0 + mp.y * 11.0)), damp * spots * moss_amt);
+	if (crack > 0.0 && VERTEX.z > -60.0) {
+		// Plan view on what lies, the wall's own measure on what stands. Thinner than a pixel far off, so they
+		// fade, and from 60 m on the graphics card skips them.
+		vec2 at = abs(n.y) > 0.6 ? mp.xz : vec2(along, mp.y);
+		at += vec2(vnoise(at * 2.3), vnoise(at * 2.3 + 9.0)) * 0.45;
+		float line = (1.0 - smoothstep(0.02, 0.09, seams(at * 1.5))) * crack * (1.0 - smoothstep(22.0, 60.0, -VERTEX.z));
+		c *= 1.0 - 0.75 * line;
+		float left = smoothstep(0.35, 0.75, vnoise(at * 0.55 + 4.0)) * (1.0 - smoothstep(0.2, 1.9, mp.y));
+		EMISSION = hot_col * line * left * crack_glow;
+	}
 	ALBEDO = c;
 	NORMAL_MAP = nm;
 	AO = arm.r * mix(0.6, 1.0, COLOR.g);
