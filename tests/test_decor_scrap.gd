@@ -174,6 +174,19 @@ func test_each_stays_on_its_cells_and_is_solid_where_it_is_seen() -> void:
 		assert_lt(solid.end.y, seen.end.y + 0.05)
 
 
+## (The headless renderer keeps no instance data: ask how wide one plant is when it is as tall as in the boat.)
+func test_the_boats_flowers_are_single_plants_that_fit_in_it() -> void:
+	var n: Node3D = DecorProps.build("dinghy_bed")
+	autofree(n)
+	var beds: Array[Node] = n.find_children("*", "MultiMeshInstance3D", true, false)
+	assert_eq(beds.size(), 2, "two kinds of flowers")
+	for c: Node in beds:
+		var mm: MultiMesh = (c as MultiMeshInstance3D).multimesh
+		var size: Vector3 = mm.mesh.get_aabb().size
+		assert_eq(mm.instance_count, 5)
+		assert_lt(maxf(size.x, size.z) / size.y * 0.31, 0.5, "not a clump that hangs over its sides")
+
+
 func test_cheap_to_draw_and_shared() -> void:
 	for id: String in DecorScrap.KINDS:
 		var n: Node3D = DecorProps.build(id)
@@ -273,6 +286,8 @@ func test_lumi_walks_and_hops_at_each_and_stands_on_the_low_ones() -> void:
 					assert_lt(most - m.ride_height, 0.05, "%s: he stands beside it, on the ground" % tag)
 					if not hop:
 						assert_lt(high, 0.1, "%s: and was not lifted" % tag)
+				elif id == "truck_bench" and way == Vector3.FORWARD and not hop:
+					assert_lt(high, 0.1, "%s: the door stops him, it does not lift him" % tag)
 				elif way == Vector3.BACK and not hop:
 					assert_between(most - m.ride_height, 0.38, 0.5, "%s: he stands on it" % tag)
 				for i: int in 90:
@@ -281,6 +296,43 @@ func test_lumi_walks_and_hops_at_each_and_stands_on_the_low_ones() -> void:
 				assert_gt(gone.dot(way), 2.0, "%s: he walks away again" % tag)
 		n.free()
 		await wait_physics_frames(1)
+
+
+## The Bench of the first ten had nothing solid in its back: he walked up through it from behind.
+func test_the_first_bench_stops_him_from_behind_and_is_still_a_seat() -> void:
+	var lumi: Patch = _lumi()
+	var m: SphereMotor = lumi.sphere_motor
+	var n: Node3D = DecorProps.build("bench")
+	add_child_autofree(n)
+	n.global_position = Vector3(0, R, 0)
+	await wait_physics_frames(3)
+	for way: Vector3 in [Vector3.FORWARD, Vector3.BACK]:
+		lumi.place_on_sphere(Vector3(0, R, 0) + way * 2.5, -way)
+		for i: int in 180:
+			var to: Vector3 = Vector3(0, R, 0) - lumi.global_position
+			m.step(lumi, (Vector3(to.x, 0, to.z) * 1.2).limit_length(1.0), DT)
+		var high: float = lumi.sphere.altitude(lumi.global_position) - m.ride_height
+		if way == Vector3.FORWARD:
+			assert_lt(lumi.global_position.z, -0.7, "he stops behind its back")
+			assert_lt(high, 0.1, "on the ground")
+		else:
+			assert_between(high, 0.38, 0.5, "from the front he steps up on it, as before")
+	assert_eq(Decor.solid_boxes("bench").size(), 1, "the robots' way round it is what it was")
+
+
+## By day the old Garden Lamp and the new lantern are faint, as the yard's own lamps.
+func test_the_lamps_are_bright_at_night_only() -> void:
+	var was: Vector3 = YardArt._to_sun
+	for id: String in ["lamp", "drum_lantern"]:
+		var n: Node3D = DecorProps.build(id)
+		add_child_autofree(n)
+		var l := n.find_child("Light", true, false) as Light3D
+		YardArt.drive_night_lights(get_tree(), Vector3.UP)
+		var noon: float = l.light_energy
+		YardArt.drive_night_lights(get_tree(), Vector3.DOWN)
+		assert_gt(l.light_energy, 0.5, "%s: lit at night" % id)
+		assert_lt(noon, l.light_energy * 0.2, "%s: hardly by day" % id)
+	YardArt._to_sun = was
 
 
 # --- Out of the rocket --------------------------------------------------------------------

@@ -48,7 +48,8 @@ static func build(kind: String) -> Node3D:
 	match kind:
 		"truck_bench":
 			EggProps.collider(n, Vector3(1.64, 0.445, 0.6), Vector3(0, 0.2225, -0.04))
-			EggProps.collider(n, Vector3(1.48, 1.3, 0.13), Vector3(0, 0.65, -0.425))
+			# (The back is over 0.15 m thick: SphereMotor._can_climb looks that far in from behind, found the seat and lifted him.)
+			EggProps.collider(n, Vector3(1.48, 1.3, 0.16), Vector3(0, 0.65, -0.41))
 		"hubcap_flowers":
 			_prop(n, Vector3(0.86, 1.6, 0.7))
 		"spoon_chime":
@@ -398,14 +399,23 @@ static func _dinghy_bed(k: Dictionary) -> void:
 
 ## One kind of flower at each point of the soil, `h` tall: one draw for all of them.
 static func _flowers(n: Node3D, id: String, h: float, at: Array[Vector3]) -> void:
-	var kinds: Array[Mesh] = PlantParts.variants(id, 900)
-	if kinds.is_empty():
+	# The slimmest plant of the file: its wide clumps, made `h` tall, would lie a metre and more across, far
+	# over the boat's sides. As thin as the gardens have them, so that work is done once for both.
+	var plant: Mesh = null
+	var least: float = INF
+	for m: Mesh in PlantParts.variants(id, Garden.VARIANT_TRIS):
+		var size: Vector3 = m.get_aabb().size
+		var wide: float = maxf(size.x, size.z) / maxf(size.y, 0.01)
+		if wide < least:
+			least = wide
+			plant = m
+	if plant == null:
 		return
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = kinds[0]
+	mm.mesh = plant
 	mm.instance_count = at.size()
-	var ab: AABB = kinds[0].get_aabb()
+	var ab: AABB = plant.get_aabb()
 	var mid: Vector3 = ab.get_center()
 	for i: int in at.size():
 		var b: Basis = Basis(Vector3.UP, i * 2.4) * Basis.from_scale(Vector3.ONE * (h * (1.0 - 0.09 * (i % 3)) / maxf(ab.size.y, 0.01)))
