@@ -630,7 +630,7 @@ msgstr ""
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr ""
 
-#: core/pace.gd:422 tools/walk_opening.gd:556
+#: core/pace.gd:422 tools/walk_opening.gd:559
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr ""
 
@@ -4479,6 +4479,30 @@ msgstr ""
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr ""
 
+#: planet/weather/storm_sign.gd:39
+msgid "Strong winds"
+msgstr ""
+
+#: planet/weather/wind_storm.gd:99
+msgid "Strong wind coming, Lumi. Walking into it will be slow."
+msgstr ""
+
+#: planet/weather/wind_storm.gd:100
+msgid "I hear the sand already. Turn your back to it and you walk faster."
+msgstr ""
+
+#: planet/weather/wind_storm.gd:101
+msgid "Here comes the wind again. It blows itself out in a few minutes."
+msgstr ""
+
+#: planet/weather/wind_storm.gd:102
+msgid "Strong wind, Lumi. Hold on to your hat."
+msgstr ""
+
+#: planet/weather/wind_storm.gd:103
+msgid "The dust is getting up. Lean in."
+msgstr ""
+
 #: plants/composter.gd:82
 msgid "E   compost press  ·  dormant until something grows"
 msgstr ""
@@ -4561,67 +4585,67 @@ msgstr ""
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr ""
 
-#: player/patch.gd:984
+#: player/patch.gd:985
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr ""
 
-#: player/patch.gd:985
+#: player/patch.gd:986
 msgid "No seeds yet. Keep cleaning."
 msgstr ""
 
-#: player/patch.gd:1032 player/patch.gd:1060
+#: player/patch.gd:1033 player/patch.gd:1061
 msgid "Out of seeds. Blooming plants drop more."
 msgstr ""
 
-#: player/patch.gd:1039
+#: player/patch.gd:1040
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr ""
 
-#: player/patch.gd:1043
+#: player/patch.gd:1044
 msgid "Watering can is empty. Refill at the base."
 msgstr ""
 
-#: player/patch.gd:1062
+#: player/patch.gd:1063
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr ""
 
-#: player/patch.gd:1064
+#: player/patch.gd:1065
 msgid "Something is growing here already. Try a free spot."
 msgstr ""
 
-#: player/patch.gd:1065
+#: player/patch.gd:1066
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr ""
 
-#: player/patch.gd:1066
+#: player/patch.gd:1067
 msgid "Seeds need soil, not road or the pad."
 msgstr ""
 
-#: player/patch.gd:1442
+#: player/patch.gd:1443
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1504 ui/objective_card.gd:874
+#: player/patch.gd:1505 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr ""
 
-#: player/patch.gd:1506
+#: player/patch.gd:1507
 msgid "OVERSTUFFED  %s"
 msgstr ""
 
-#: player/patch.gd:1508
+#: player/patch.gd:1509
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1512 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1513 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr ""
 
-#: player/patch.gd:1513 ui/lens_overlay.gd:72
+#: player/patch.gd:1514 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr ""
 
-#: player/patch.gd:1752
+#: player/patch.gd:1753
 msgid "Found: %s"
 msgstr ""
 
@@ -5503,15 +5527,15 @@ msgstr ""
 msgid "Robots heading there or working: %d"
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2527
+#: robots/sphere/sphere_crew.gd:2533
 msgid "%s is free! Back to work."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2549
+#: robots/sphere/sphere_crew.gd:2555
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2549
+#: robots/sphere/sphere_crew.gd:2555
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr ""
 
@@ -6531,7 +6555,7 @@ msgstr ""
 msgid "Baler fitted. Fill your chest, then press [%s] to make a bale."
 msgstr ""
 
-#: story/objectives.gd:3929 story/objectives.gd:4472 tools/walk_opening.gd:1399
+#: story/objectives.gd:3929 story/objectives.gd:4472 tools/walk_opening.gd:1402
 msgid "Your chest is full. Press [%s] to make a bale."
 msgstr ""
 
@@ -8984,7 +9008,7 @@ msgid "Base"
 msgstr ""
 
 #: tools/focus_shot.gd:65 tools/full_run.gd:709 tools/title_walk.gd:218
-#: tools/walk_opening.gd:1205 tools/walk_pad.gd:580 ui/main_menu.gd:516
+#: tools/walk_opening.gd:1208 tools/walk_pad.gd:580 ui/main_menu.gd:516
 #: ui/pause_menu.gd:164 ui/pause_menu.gd:311
 msgid "Quit"
 msgstr ""
@@ -9077,7 +9101,7 @@ msgstr ""
 msgid "Each load here helps pay for the Baler."
 msgstr ""
 
-#: tools/walk_opening.gd:580 ui/objective_card.gd:554
+#: tools/walk_opening.gd:583 ui/objective_card.gd:554
 msgid "Optional bench upgrades"
 msgstr ""
 

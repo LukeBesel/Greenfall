@@ -22,6 +22,14 @@ Rules: no flashes, no camera shake, nothing sudden, and the way ahead always sho
 
 On Tidewell the `rain_mist` spell lifts `tide_wet`: on a healed planet a rainbow stands opposite the sun while the steam lasts (planet/orbit/sky_tidewell.gdshaderinc).
 
+## A storm
+
+A spell with a `storm` block is a storm (`planet/weather/wind_storm.gd`; only Ochre's `sand_drift` has one). It is announced `PlanetWeather.WARN_S` before it starts: the sign "Strong winds" (`storm_sign.gd`) and, once Juno works, one of his five lines. While it blows it pushes Lumi, on foot and only while he walks: slower against it, a little faster with it, a little sideways across it. No push on the sled, on top of something, in a film or a menu. While he scoops it only holds him back.
+
+- `push`: the share of his walking speed a full storm takes from him head on. `dust`: how much dust it raises in the whole sky on dirty land. `calm` [from, to]: seconds without another storm afterwards.
+- No storm starts while a race runs, and one that blows dies down.
+- `--wind-walk` measures the walk in still air and in a storm (`tools/wind_walk.gd`).
+
 ## Who takes notice
 
 `planet/weather/weather_reactions.gd`, a child of PlanetWeather, works five times a second and puts everything back when the planet is left:

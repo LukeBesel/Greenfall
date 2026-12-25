@@ -123,6 +123,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-tale-anvil` 31e44d691 | the counting robot's tale holds together, three short chapters up to 100% |
 | Dell, `team/playtest-tale-ochre` c68b3c913 | Juno has lines on Ochre's own steps, OH-7 writes a new log up to 100%. Left out: Juno's lines for the steps WREN reads since then |
 | Dell, `team/playtest-ochre-finds` 191f4f7d1 | 24 odd finds in Ochre's trash; one Chinese word changed that the game's font lacks |
+| 432, 1165d22d2 | Ochre by eye: roads and drifts in their own colour on Low, softer sand sheets, the haul truck out of the office wall |
+| (here) | Rime's snow streamers are softer under a low sun |
 | NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
