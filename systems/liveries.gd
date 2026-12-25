@@ -100,9 +100,8 @@ static func animate(fleet: Fleet, t: float) -> void:
 		var crew: SphereCrew = (fleet as SphereFleet).crew
 		if not is_instance_valid(crew):
 			return
-		for unit: Dictionary in crew.robots():
-			if unit["bot"] != null:
-				_turn_halo(unit["bot"] as Node3D, t, float(unit["slot"]))
+		for unit: Dictionary in crew._near_list:
+			_turn_halo(unit["bot"] as Node3D, t, float(unit["slot"]))
 		return
 	for r: Robot in fleet.robots():
 		_turn_halo(r, t, r.position.x)
