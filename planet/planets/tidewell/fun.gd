@@ -8,7 +8,9 @@ extends Node3D
 ## are never taken for a part.
 ##
 ## A part never adds a route step, a price or a wait, never stops the player, and stays silent while
-## a chapter speaks (at_ease()). Saved: GameState.flags["tw_fun"] {part id: Dictionary, "spots": {}}.
+## a chapter speaks (at_ease()). One small surprise at a time: a part begins by itself only when
+## may_begin(), and says on_now() while its own moment lasts. Nothing is polled during a race.
+## Saved: GameState.flags["tw_fun"] {part id: Dictionary, "spots": {}}.
 ## Numbers and lines: data beside the code, fun_<name>.json; text through tr().
 ## Dev: --tw-fun=PART plays one part (tools/tw_fun_preview.gd), switched on or not.
 
@@ -21,6 +23,10 @@ const HUSHED: Array[String] = ["song", "wind", "ferry"]
 const GAP_S: float = 75.0   # at least this long between two surprises that speak up by themselves
 const DIR: String = "res://planet/planets/tidewell/"
 const SWITCH: String = "IN_THE_GAME"
+## The game's list of the small surprises that are on (class Surprises). It comes with the clean marks:
+## asked by its path, so that this works before and after they are in the game.
+const LIST: String = "res://systems/marks/surprises.gd"
+const GROUP: StringName = &"surprise"  # Surprises.GROUP: whoever is in it answers surprise_on()
 
 var world: Node
 var purpose: HubPurpose
@@ -33,13 +39,17 @@ var _wait: float = 0.0
 var _quiet_until: float = 0.0
 var _t: float = 0.0
 var _scripts: Dictionary = {}   # id -> its script, read while the planet is still being built
+var _list: GDScript             # LIST, null in a version without it
 
 
 func _init() -> void:
 	name = "TideFun"
+	add_to_group(GROUP)
 
 
 func _ready() -> void:
+	if ResourceLoader.exists(LIST):
+		_list = load(LIST)
 	for id: String in switched_on():
 		_scripts[id] = _script_of(id)
 	var asked: String = DevHooks.get_s("tw-fun", "")
@@ -110,6 +120,8 @@ func _process(delta: float) -> void:
 			_site = purpose.site
 			for p: Node in parts.values():
 				p.call("came", _site)
+		if Races.running(world):
+			return
 		for p: Node in parts.values():
 			p.call("poll", POLL_S)
 
@@ -140,7 +152,8 @@ func chapter() -> String:
 	return str(card.current().get("part", "")) if card != null else ""
 
 
-## Nobody else has the player: no screen, film, flight, event, story line or chat.
+## Nobody else has the player: no screen, film, flight, race, event, story line or chat. Enough for what
+## answers something the player did.
 func at_ease() -> bool:
 	if Loader.active or lumi == null or lumi.cine_hold or not lumi.is_visible_in_tree():
 		return false
@@ -149,15 +162,27 @@ func at_ease() -> bool:
 	if (world.has_method("any_screen_open") and bool(world.call("any_screen_open"))) or world.get("launching") == true:
 		return false
 	var hop: Node = purpose.sites.hop
-	if hop != null and bool(hop.get("flying")):
+	if (hop != null and bool(hop.get("flying"))) or Races.running(world):
+		return false
+	if _list != null and bool(_list.call("holds", world, self)):  # a clean mark has its moment
 		return false
 	var events: WorldEvents = world.get("events") as WorldEvents
 	return events == null or events.active.is_empty()
 
 
+## One of our parts has its moment: the game's other small surprises wait.
+func surprise_on() -> bool:
+	return parts.values().any(func(p: Node) -> bool: return bool(p.call("on_now")))
+
+
+## For what begins by itself: no other small surprise is on either, ours or the game's.
+func may_begin() -> bool:
+	return at_ease() and not surprise_on() and (_list == null or str(_list.call("on", world)) == "")
+
+
 ## The same for something that calls for attention by itself. Whoever does so then calls spoke().
 func may_speak() -> bool:
-	if not at_ease() or _t < _quiet_until:
+	if not may_begin() or _t < _quiet_until:
 		return false
 	var wren: Wren = world.get("wren") as Wren
 	var bar: Subtitles = Subtitles.current
@@ -334,9 +359,11 @@ func chat(name_: String, beats: Array) -> bool:
 	return true
 
 
-## WREN over the harbour radio.
+## WREN over the harbour radio. The lines are translated already.
 func radio(lines: Array) -> void:
-	StoryArc.speak(world, lines)
+	var said: Array[String] = []
+	said.assign(lines)  # speak() takes nothing but an Array[String]
+	StoryArc.speak(world, said)
 	spoke()
 
 

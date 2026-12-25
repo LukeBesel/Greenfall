@@ -53,6 +53,37 @@ class Hands extends "res://tools/tw_fun_preview.gd":
 		pass
 
 
+## Stand-ins for the game's list of what is on (systems/marks/surprises.gd): a clean mark has its moment,
+## and an odd find is in Lumi's hands.
+class MarkIsOn extends RefCounted:
+	static func holds(_world_: Node, _but: Node = null) -> bool:
+		return true
+
+	static func on(_world_: Node) -> String:
+		return "surprise"
+
+
+class FindIsOn extends RefCounted:
+	static func holds(_world_: Node, _but: Node = null) -> bool:
+		return false
+
+	static func on(_world_: Node) -> String:
+		return "odd find"
+
+
+## The chess and what it asks about the sea, without a world.
+class Sea extends "res://planet/planets/tidewell/fun.gd":
+	var bases: int = 0
+
+	func awake(at: int) -> bool:
+		return at <= bases
+
+
+class Game extends "res://planet/planets/tidewell/fun_chess.gd":
+	func purpose_sites() -> int:
+		return BOTTLES
+
+
 func before_all() -> void:
 	_args = DevHooks.args.duplicate()
 	_keep = [SaveManager.dev_dir, SaveManager.profile_slot, SaveManager.slot, SaveManager.enabled,
@@ -119,6 +150,7 @@ func _close() -> void:
 func test_a_part_is_switched_on_in_its_own_file() -> void:
 	var on: Array[String] = Fun.switched_on()
 	assert_has(on, "chess")
+	assert_does_not_have(on, "regatta", "the races are planet/races")
 	for id: String in on:
 		var part: GDScript = load(Fun.DIR + "fun_%s.gd" % id)
 		assert_eq(part.get_base_script(), Part, "%s is a part" % id)
@@ -220,6 +252,48 @@ func test_the_letters_are_a_real_game_and_it_ends_in_mate() -> void:
 	assert_eq(ways_out, [] as Array[String], "Black has no move left")
 
 
+## A save after any letter sets up the board of that letter.
+func test_the_board_can_be_set_up_after_every_move() -> void:
+	GameState.flags.erase(Fun.STATE)
+	var at: Dictionary = Props.start()
+	for k: int in Chess.BOTTLES + 1:
+		var got: Dictionary = Chess.replay(k)
+		assert_eq(got["at"], at, "after %d moves" % k)
+		assert_eq((got["taken"] as Array).size(), 32 - at.size(), "taken after %d moves" % k)
+		var next: String = str(Words.bottles()[k]["uci"]) if k < Chess.BOTTLES else Chess.LAST_MOVE
+		at = _after(at, next.left(2), next.right(2))
+	Fun.state("chess")["mate"] = true
+	assert_eq(Chess.replay(Chess.BOTTLES)["at"], at, "after the mate")
+	GameState.flags.erase(Fun.STATE)
+
+
+## Between two letters there is always an awake island where the next one can wash up.
+func test_no_letter_is_ever_without_an_island() -> void:
+	var sea := Sea.new()
+	var game := Game.new()
+	game.fun = sea
+	game.id = "chess"
+	GameState.flags.erase(Fun.STATE)
+	GameState.flags.erase(Fun.ANSWERED)
+	var had: Array = []
+	for k: int in Chess.BOTTLES:
+		sea.bases = Chess.FIRST_AWAKE + k if k < Chess.EARLY else Chess.BOTTLES - 1
+		if k == Chess.EARLY:
+			assert_false(range(Chess.BOTTLES).any(game.due), "the later half waits for the end of the story")
+			GameState.flags[Fun.ANSWERED] = true
+		var open: Array = range(Chess.BOTTLES).filter(func(i: int) -> bool: return sea.awake(i) and game.due(i))
+		assert_false(open.is_empty(), "letter %d has an island" % (k + 1))
+		if open.is_empty():
+			break
+		had.append(float(open[-1]))  # a loaded save has them as floats
+		Fun.state("chess")["found"] = had.duplicate()
+	assert_false(range(Chess.BOTTLES).any(game.due), "and there is no thirteenth")
+	GameState.flags.erase(Fun.STATE)
+	GameState.flags.erase(Fun.ANSWERED)
+	game.free()
+	sea.free()
+
+
 func test_the_board_has_words_for_every_move() -> void:
 	var seen: Array[String] = []
 	for k: int in Chess.BOTTLES + 2:
@@ -239,6 +313,7 @@ func test_a_whole_game_with_a_save_in_the_middle() -> void:
 		return
 	var first: Hands = await _play(false)
 	assert_true(first.saved, "saved after three bottles")
+	_takes_turns()
 	await _close()
 	GameState.new_game()
 	assert_true(await _continue(), "and continued")
@@ -246,6 +321,33 @@ func test_a_whole_game_with_a_save_in_the_middle() -> void:
 	var chess: Dictionary = Fun.state("chess")
 	assert_eq((chess["found"] as Array).size(), Chess.BOTTLES)
 	assert_true(bool(chess["mate"]) and bool(chess["note"]), "won, and the note in the duck is read")
+
+
+## One small surprise at a time: ours, the game's others and the races.
+func _takes_turns() -> void:
+	var fun: Fun = _world.get_node("TideFun")
+	var chess: Chess = fun.parts["chess"]
+	var list: GDScript = fun._list
+	fun._list = null
+	assert_true(fun.at_ease() and fun.may_begin() and not fun.surprise_on(), "a free moment")
+	chess.moving = true
+	assert_true(fun.surprise_on(), "the others see that the pieces move")
+	assert_true(fun.at_ease() and not fun.may_begin(), "and no other part begins")
+	chess.moving = false
+	fun._list = FindIsOn
+	assert_true(fun.at_ease() and not fun.may_begin(), "nothing begins beside an odd find")
+	fun._list = MarkIsOn
+	assert_false(fun.at_ease(), "a clean mark has its moment")
+	fun._list = null
+	var races: Races = _world.get_node("Races")
+	races.run = {"id": "tw_flags"}
+	assert_false(fun.at_ease(), "nor during a race")
+	races.run = {}
+	assert_true(fun.may_begin(), "free again")
+	fun._list = list
+	fun._quiet_until = 0.0
+	fun.radio(["Hello."])
+	assert_gt(fun._quiet_until, 0.0, "the radio takes a plain list of lines")
 
 
 func _play(second: bool) -> Hands:

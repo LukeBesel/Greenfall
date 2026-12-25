@@ -24,9 +24,16 @@ func left(_site: int) -> void:
 	pass
 
 
-## About twice a second.
+## About twice a second, but not during a race.
 func poll(_dt: float) -> void:
 	pass
+
+
+## True from the first second of the part's own moment to the last. Meanwhile no other small surprise
+## begins and nobody chats, this part neither. It must end by itself, and soon: what lies there waiting
+## for Lumi, or only drifts by, is no moment.
+func on_now() -> bool:
+	return false
 
 
 ## For tools/tw_fun_preview.gd: plays the part from first to last with `p`'s helpers and checks it.

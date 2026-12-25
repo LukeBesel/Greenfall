@@ -129,6 +129,11 @@ func left(_site: int) -> void:
 	_film = null
 
 
+## It looks for a place, a bottle drifts in, or the pieces move.
+func on_now() -> bool:
+	return _busy or moving or (bottle != null and not _ashore)
+
+
 func poll(dt: float) -> void:
 	var at: int = fun.site()
 	if at < 0 or fun.purpose.sm.prefab(at) == null:
@@ -143,7 +148,7 @@ func poll(dt: float) -> void:
 	if at == BOARD_SITE and table == null and _no_table <= 0.0 and begun():
 		_set_table()
 		return
-	if bottle == null and not _opened and _nowhere <= 0.0 and _since > ARRIVE_S and due(at) and fun.at_ease():
+	if bottle == null and not _opened and _nowhere <= 0.0 and _since > ARRIVE_S and due(at) and fun.may_begin():
 		_wash_up(at)
 		return
 	if bottle != null and not _opened:
@@ -897,7 +902,6 @@ func _stands_right() -> bool:
 		if man.position.distance_to(Props.square(sq)) > 0.12:
 			return false
 	return true
-
 
 
 func _demo_mate(p: Node) -> void:
