@@ -100,6 +100,19 @@ func test_old_strips_go_before_the_save_grows() -> void:
 	assert_lte(t.points(), Track.MOST)
 
 
+func test_laps_without_a_stop_do_not_pile_up() -> void:
+	var t: Track = _track()
+	for i: int in 10:
+		t.comb(t.frame * Vector3(i * 0.9, 0, 60))
+	t.lift()
+	for i: int in 160 * 8:  # eight times round, 138 m each
+		var a: float = TAU * i / 160.0
+		t.comb(t.frame * Vector3(cos(a) * 22.0, 0, sin(a) * 22.0))
+	t.lift()
+	assert_true(t.groomed(Vector2(4.5, 60), 1.0), "what was combed before is still there")
+	assert_lt(t.points(), 200, "the second lap adds nothing to the first")
+
+
 func test_every_step_has_its_words() -> void:
 	var s: Dictionary = _step()
 	assert_eq(str(s["id"]), "snowcat")
