@@ -185,6 +185,9 @@
 			"2000101f",
 			"1007",
 			"f"
+		],
+		"{\"cull_mode\":2,\"disable_receive_shadows\":true,\"shading_mode\":0,\"transparency\":1,\"vertex_color_use_as_albedo\":true}": [
+			"9"
 		]
 	},
 	"later_materials": [
@@ -213,6 +216,12 @@
 			"distance_fade_mode": 1.0,
 			"shading_mode": 0.0,
 			"transparency": 1.0
+		},
+		{
+			"billboard_mode": 3,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"blend_mode": 1.0,
@@ -266,6 +275,13 @@
 			"cull_mode": 1.0,
 			"shading_mode": 0.0,
 			"transparency": 1.0
+		},
+		{
+			"cull_mode": 2,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"cull_mode": 2.0,
@@ -341,9 +357,14 @@
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/lumi_icon.gdshader",
 		"res://art/shaders/rain_puddle.gdshader",
+		"res://art/shaders/snow_flake.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
+		"res://art/shaders/weather_drift.gdshader",
+		"res://art/shaders/weather_veil.gdshader",
+		"res://art/shaders/weather_verdance_mist.gdshader",
+		"res://art/shaders/weather_verdance_piece.gdshader",
 		"res://art/shaders/worker_far.gdshader",
 		"res://art/shaders/worker_wheel.gdshader",
 		"res://robots/worker_tool.gdshader",

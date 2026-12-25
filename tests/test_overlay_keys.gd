@@ -266,6 +266,40 @@ func test_esc_closes_every_page_and_the_tabs_with_it() -> void:
 	await get_tree().process_frame
 
 
+## The Dell, 25 Dec 2026: "F9 or Esc closes this", but Esc opened the pause menu underneath and the
+## speed test's card stayed on top.
+func test_esc_closes_only_the_speed_test() -> void:
+	await _close_all()
+	var menu := _world.get("pause_menu") as PauseMenu
+	for step: String in ["card", "running", "between two parts"]:
+		var test := PerfBench.new()
+		test.process_mode = Node.PROCESS_MODE_ALWAYS
+		test._tree = get_tree()
+		get_tree().root.add_child(test)
+		get_tree().root.move_child(test, 0)  # the test builds the world anew: it stands before it then
+		if step == "card":
+			test._show_card({"seconds": 60.0, "fps": 60.0, "low1_fps": 50.0, "longest_ms": 20.0, "draw_calls_avg": 1, "draw_calls_max": 2, "video_mem_mb": 1,
+				"texture_mem_mb": 1, "quality": "Low", "window": "1x1", "render_scale": 1.0, "renderer": "r", "driver": "d", "gpu": "g", "steps": {}, "seconds_real": 1.0}, "")
+		else:
+			test._going = true
+			test._sampling = step == "running"
+		await _tap("pause")
+		assert_false(menu.is_open, "%s: the pause menu stays shut" % step)
+		if step == "card":
+			assert_false(is_instance_valid(test) and not test.is_queued_for_deletion(), "Esc closes the card")
+		else:
+			assert_true(test._stop, "%s: Esc stops the test" % step)
+		if menu.is_open:
+			menu.close_menu()
+		if is_instance_valid(test):
+			test.queue_free()
+		await get_tree().process_frame
+	await _tap("pause")
+	assert_true(menu.is_open, "with no speed test up it opens as always")
+	menu.close_menu()
+	await _close_all()
+
+
 func test_numbers_and_triggers_change_the_page() -> void:
 	await _close_all()
 	var flags := GameState.flags.duplicate(true)

@@ -135,13 +135,47 @@ func is_open(p: Vector3) -> bool:
 
 
 ## The parcel is done: a slow look from `a` to `z` at `look` (global places) while WREN says def["last"].
+## It waits until the screen is free.
 func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 	busy = true
 	WorldParcels.offer = false
 	WorldParcels.state(str(def["id"]))["at"] = "done"
 	parcels.keep()
 	GameState.add_currency("parts", BigNum.from_float(float(def.get("parts", 0))))
-	await get_tree().create_timer(1.6).timeout
+	var past: float = 0.0
+	var calm: float = 0.0
+	while is_here() and (past < 1.6 or calm < 0.3):
+		await StoryScene.frame(self)
+		past += get_process_delta_time()
+		calm = calm + get_process_delta_time() if is_free() else 0.0
+	if is_here():
+		await _last_look(a, z, look)
+	else:  # he took the rocket meanwhile: nothing is left here to look at
+		in_the_dark()
+		EventBus.toast.emit(tr(str(def["done"])), "reward")
+	open = false
+	busy = false
+
+
+## Lumi is still at the base all this belongs to, and not on his way to another one.
+func is_here() -> bool:
+	var sites: OrbitSites = OrbitSites.of(world)
+	return sites == null or sites.purpose == null or sites.purpose.site == site and world.get("launching") != true
+
+
+## Nothing else has the screen. A film that began under an open menu or map played on behind it, and
+## when that closed, Lumi could walk about in the middle of the film.
+func is_free() -> bool:
+	var story: HomewardDirector = HomewardDirector.of(world)
+	return is_here() and (story == null or story._quiet())
+
+
+## The screen is black before the last look: what nobody should see change does so now.
+func in_the_dark() -> void:
+	pass
+
+
+func _last_look(a: Vector3, z: Vector3, look: Vector3) -> void:
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
@@ -149,6 +183,7 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.5)
 	await film.hold(0.6)
+	in_the_dark()
 	var up: Vector3 = look.normalized()
 	var cam: Camera3D = film.cam  # the film lets go of it while the move still runs
 	cam.fov = 48.0
@@ -167,8 +202,6 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 	EventBus.toast.emit(tr(str(def["done"])), "reward")
 	Audio.play("fanfare", 1.0, -8.0)
 	await film.end()
-	open = false
-	busy = false
 
 
 # --- The old world: choose, stow, and robots packing ------------------------------------------------

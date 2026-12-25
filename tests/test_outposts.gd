@@ -438,3 +438,34 @@ func test_outpost_achievements_and_wren_lines_exist() -> void:
 	var lines: Dictionary = Economy.read_json("res://data/wren_lines.json")
 	assert_true(lines.has("outpost_repaired"))
 	assert_eq((lines["outpost_repaired"] as Array).size(), 3, "one pool per WREN stage")
+
+
+## The hut and the tipped skip are 2 m wide: the camera looked past them as past a post, with Lumi hidden.
+func test_the_camera_comes_in_front_of_the_wreck() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var panels := o.get_node("Ruin").find_children("*", "CollisionShape3D", true, false).filter(func(n: Node) -> bool: return n.is_in_group(&"shelter_panel"))
+	assert_eq(panels.size(), 3, "the hut, its fallen roof and the skip")
+	for y: float in [0.3, 0.9, 1.5]:
+		assert_true(panels.any(func(n: CollisionShape3D) -> bool:
+			var half := (n.shape as BoxShape3D).size * 0.5
+			return AABB(-half, half * 2.0).has_point(n.global_transform.affine_inverse() * (o.global_transform * (Outpost.KIOSK + Vector3(0, y, 0))))), "%.1f m up in the hut" % y)
+
+
+## The tipped skip's boxes stood over its floor, 0.6 m off: he walked half into it, and with his back
+## to it the camera stopped inside.
+func test_the_tipped_skip_is_solid_where_it_lies() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var sk: Vector3 = Outpost._skip_size(1)
+	var lies := Transform3D(Basis.from_euler(Vector3(deg_to_rad(-84), deg_to_rad(14), 0)), Outpost._skip_pos(1) + Vector3(-0.2, sk.z * 0.5, -0.2))
+	var boxes := o.find_children("*", "CollisionShape3D", true, false).filter(func(n: CollisionShape3D) -> bool: return n.shape is BoxShape3D)
+	for solid: bool in [true, false]:
+		var mine := boxes.filter(func(n: CollisionShape3D) -> bool: return (n.get_parent() is CollisionObject3D) == solid)
+		for h: float in [0.12, 0.5, 0.88]:
+			var at: Vector3 = o.global_transform * (lies * Vector3(0, sk.y * h, 0))
+			assert_true(mine.any(func(n: CollisionShape3D) -> bool:
+				var half := (n.shape as BoxShape3D).size * 0.5
+				return AABB(-half, half * 2.0).has_point(n.global_transform.affine_inverse() * at)), "%s, %.2f of the way in" % ["solid" if solid else "seen by the camera", h])

@@ -65,6 +65,7 @@ func setup(p_surface: SphereSurface, p_dir: Vector3, p_heading: Vector3 = Vector
 	dir = p_dir.normalized()
 	heading = SphereMath.tangent_dir(p_heading if p_heading != Vector3.ZERO else SphereMath.any_perpendicular(dir), dir)
 	_normal = surface.ground_normal(dir)
+	_asked_dir = Vector3.ZERO  # another surface may lie elsewhere under the same direction
 	_apply_transform(0.0)
 
 
@@ -165,14 +166,18 @@ func step(delta: float) -> void:
 				# Haul Bug with its speed upgrades) circles a goal beside it and never gets there.
 				spd = minf(spd, maxf(turn_rate * d_m * 0.5, 0.3))
 	if swarm:
-		var near: Array = swarm.neighbors(self, 8.0)
+		# [perf] Who is near is looked up once: their places for the spacing, themselves for the dodge.
+		var round_me: Array[SphereBot] = swarm.neighbor_bots(self, 8.0)
+		var near: Array[Vector3] = []
+		for nb: SphereBot in round_me:
+			near.append(nb.dir)
 		var sep: Vector3 = SphereSteer.separation(dir, near, body_radius * 2.6, surface.radius)
 		# Other bots ahead are steered around like obstacles (both keep right on a head-on).
 		var obs: Array = swarm.obstacles_round(self, SphereSwarm.NEARBY_M) if avoid_static else []
 		# [orbC] Bots driving the same way (a convoy) only keep their spacing; dodging them made
 		# both weave side to side. Oncoming and parked bots are still steered round.
 		var bots: Array = []
-		for nb: SphereBot in swarm.neighbor_bots(self, 8.0):
+		for nb: SphereBot in round_me:
 			if nb.moving_speed > 0.3 and nb.heading.dot(heading) > 0.6:
 				continue
 			bots.append([nb.dir, body_radius])
@@ -327,15 +332,28 @@ func _on_arrived() -> void:
 		working = true
 
 
+## [perf] The ground under the spot this robot asked about last. Most of a crew cleans, loads or
+## waits on the spot, and asked for four heights of the same place in every frame. The planet's
+## ground never changes once it is built.
+var _asked_dir := Vector3.ZERO
+var _asked_fn: Callable
+var _asked_at := Vector3.ZERO
+var _asked_n := Vector3.UP
+
+
 func _apply_transform(delta: float) -> void:
 	if crossing != null and crossing.on_deck(dir):
 		_normal = dir
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(dir, heading), crossing.ground(dir) + dir * hover)
 		return
-	var n: Vector3 = surface.ground_normal(dir)
-	_normal = n if delta <= 0.0 else SphereMath.slerp_safe(_normal, n, SphereMath.damp(8.0, delta))
+	if dir != _asked_dir or surface.height_fn != _asked_fn:
+		_asked_dir = dir
+		_asked_fn = surface.height_fn
+		_asked_at = surface.ground(dir)
+		_asked_n = surface.normal_at(dir, _asked_at)
+	_normal = _asked_n if delta <= 0.0 else SphereMath.slerp_safe(_normal, _asked_n, SphereMath.damp(8.0, delta))
 	var up_v: Vector3 = SphereMath.slerp_safe(dir, _normal, tilt)
-	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), surface.ground(dir) + dir * hover)
+	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), _asked_at + dir * hover)
 
 
 ## Compact state for far-away simulation (SphereCrewSim) or saving.

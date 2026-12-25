@@ -222,7 +222,7 @@ var _axis_event_value: float = 0.0
 ## Only rows on the named page. Capture the initial values before loading
 ## preferences so data-driven volumes and the declared defaults stay in sync.
 const TAB_FIELDS := {
-	"Basics": ["master_volume", "music_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
+	"Basics": ["master_volume", "music_volume", "songs_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
 	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
 	"Graphics": ["fullscreen", "vsync", "render_scale"],
 	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "mouse_smoothing"],
