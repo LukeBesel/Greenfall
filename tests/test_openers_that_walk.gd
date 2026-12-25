@@ -131,3 +131,16 @@ func test_the_map_on_its_own_button_still_shuts_it() -> void:
 	assert_string_contains(_map().hint_text(), "{open_globe}")
 	await _tap(JOY_BUTTON_Y)
 	assert_false(_map().is_open)
+
+
+func test_the_map_on_the_dpad_does_not_shut_the_workbench() -> void:
+	_put("open_globe", JOY_BUTTON_DPAD_DOWN)
+	var bench: UpgradesScreen = _world.get("upgrades") as UpgradesScreen
+	bench.open_screen()
+	await _ticks(10)
+	assert_true(bench.is_open)
+	await _tap(JOY_BUTTON_DPAD_DOWN)
+	assert_true(bench.is_open, "a step down is a step down")
+	assert_false(_map().is_open)
+	bench.close_screen()
+	await _ticks(6)

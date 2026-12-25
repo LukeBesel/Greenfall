@@ -672,6 +672,9 @@ func test_a_player_who_rides_up_to_the_spot_buys_the_sled_post() -> void:
 		p.sphere_motor = SphereMotor.new()
 		p.world = w
 		w.add_child(p)
+		for still: Callable in [p.set_process, p.set_physics_process, p.set_process_unhandled_input]:
+			still.call(false)
+		p.process_mode = Node.PROCESS_MODE_INHERIT  # switched off he sits in the rocket (HoverSled.takes_e)
 		var s := HoverSled.new()
 		s.lumi = p
 		w.add_child(s)
