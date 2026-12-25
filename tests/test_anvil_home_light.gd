@@ -66,8 +66,8 @@ func _light() -> HomeLight:
 	trail.seat = Seat.new()
 	trail.add_child(trail.seat)
 	var home := HomeLight.new()
-	home.set_process(false)
 	trail.add_child(home)
+	home.set_process(false)  # in the tree: going in switches it on again
 	home.setup(trail)
 	return home
 

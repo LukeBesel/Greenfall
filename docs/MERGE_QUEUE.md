@@ -156,6 +156,14 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-fun-verdance` 14adebe61 | the old town clock of Bellford and its four lost figures, after the ending |
 | PR 441, `team/soft-sea-edges` 143e5f686 | clean and dirty water blend instead of meeting at a straight edge |
 | PR 442, `team/anvil-view` e1bf9c8c1 | guard rails on the ore wagons, a carried load that leaves the picture when the camera is inside it, turtles and ducks in the water |
+| Dell, `team/playtest-bugs-late` 405043c6c | a hole in the Warm House's high terrace, the hoops of the Long Slide's glass |
+| Dell, `team/playtest-bugs-anvil` c42531d77 | eight repairs in Engine Nine and the home light |
+| Dell, `team/playtest-bugs-ochre` 7b58e24e4 | the last scene waits for Juno's page, lights before their beam, a tray over the empty pad |
+| Dell, `team/playtest-bugs-rime-rest` 64bdaca6d | her note can be read again, ice blocks keep off the fields of The last tracks, the crack on the lake comes back |
+| Dell, `team/playtest-bugs-tidewell-two` 28ac44037 | what Lumi lifts on the beach waits for the map to close |
+| Dell, `team/playtest-next-step` 3350c1002 | the base card with a hidden HUD and in large letters |
+| Dell, `team/playtest-ochre-finds` 9c260298b | a find in the crate is one mesh, two better jokes |
+| (here) | later planets: small goals whose reward is nothing beside what came in stay off the card after the story (`Goals.SMALL_CHANGE`) |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.

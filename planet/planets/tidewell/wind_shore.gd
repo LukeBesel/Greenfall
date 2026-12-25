@@ -736,6 +736,8 @@ func hang_lantern() -> void:
 	await _pause(0.6)
 	run.finish()
 	await _screen_free()
+	if not is_inside_tree():
+		return
 	_controls(true)
 	hanging = false
 

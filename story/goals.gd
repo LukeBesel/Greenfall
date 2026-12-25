@@ -133,7 +133,22 @@ func _too_late(i: int) -> bool:
 		from = 1.0 - Homeward.SHARE_EPS
 	elif k > 0 and str(g.get("key", "")) == "cubes_cashed":
 		from = NO_BALES_FROM
+	if k > 0 and _pays_nothing(g):
+		return value_of(i) < target_of(i)
 	return from <= 1.0 and value_of(i) < target_of(i) and Homeward.stored_pct(k) >= from
+
+
+## A planet's small goals come up after its story. By then "Burn 200 bales" could stand on the card for half an
+## hour, for a reward nobody would notice, right after the story's great moment: the card goes on to the next real
+## one. A goal that is reached all the same is still paid, without a word.
+const SMALL_CHANGE: float = 0.00001
+
+
+func _pays_nothing(g: Dictionary) -> bool:
+	var pay: float = float((g.get("reward", {}) as Dictionary).get("cubes", 0.0))
+	if pay <= 0.0 or g.has("trail") or g.get("type") == "planet_pct":
+		return false  # it pays in something else, or it is a stretch of the way to 100%
+	return pay < BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float() * SMALL_CHANGE
 
 
 func done_count() -> int:
