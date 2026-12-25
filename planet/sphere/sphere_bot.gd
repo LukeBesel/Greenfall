@@ -65,6 +65,7 @@ func setup(p_surface: SphereSurface, p_dir: Vector3, p_heading: Vector3 = Vector
 	dir = p_dir.normalized()
 	heading = SphereMath.tangent_dir(p_heading if p_heading != Vector3.ZERO else SphereMath.any_perpendicular(dir), dir)
 	_normal = surface.ground_normal(dir)
+	_asked_dir = Vector3.ZERO  # another surface may lie elsewhere under the same direction
 	_apply_transform(0.0)
 
 
@@ -331,15 +332,28 @@ func _on_arrived() -> void:
 		working = true
 
 
+## [perf] The ground under the spot this robot asked about last. Most of a crew cleans, loads or
+## waits on the spot, and asked for four heights of the same place in every frame. The planet's
+## ground never changes once it is built.
+var _asked_dir := Vector3.ZERO
+var _asked_fn: Callable
+var _asked_at := Vector3.ZERO
+var _asked_n := Vector3.UP
+
+
 func _apply_transform(delta: float) -> void:
 	if crossing != null and crossing.on_deck(dir):
 		_normal = dir
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(dir, heading), crossing.ground(dir) + dir * hover)
 		return
-	var n: Vector3 = surface.ground_normal(dir)
-	_normal = n if delta <= 0.0 else SphereMath.slerp_safe(_normal, n, SphereMath.damp(8.0, delta))
+	if dir != _asked_dir or surface.height_fn != _asked_fn:
+		_asked_dir = dir
+		_asked_fn = surface.height_fn
+		_asked_at = surface.ground(dir)
+		_asked_n = surface.normal_at(dir, _asked_at)
+	_normal = _asked_n if delta <= 0.0 else SphereMath.slerp_safe(_normal, _asked_n, SphereMath.damp(8.0, delta))
 	var up_v: Vector3 = SphereMath.slerp_safe(dir, _normal, tilt)
-	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), surface.ground(dir) + dir * hover)
+	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), _asked_at + dir * hover)
 
 
 ## Compact state for far-away simulation (SphereCrewSim) or saving.
