@@ -118,7 +118,7 @@ func test_a_dust_storm_and_sand_do_not_pile_up() -> void:
 	env.fog_density = 0.001
 	w.color_air(env, sun, sh)
 	assert_gt(env.fog_density, 0.0015, "sand by itself thickens the distance")
-	w.sky.weather_storm = float(w.sky.planet_sky["weather"]["storm_amount"])
+	w.sky.spell_storm = float(w.says("storm")["dust"])
 	env.fog_density = 0.001
 	w.color_air(env, sun, sh)
 	assert_lt(env.fog_density, 0.00115, "in a storm it adds next to nothing")

@@ -1,6 +1,8 @@
 Requested by Lucas
 
-Not ready yet, one thing is missing: the tests are asked for and have no result yet. Reviewed by a second helper (what it changed stands below).
+The finds themselves (`191f4f7d1`) are in `team/update-one` already, with better colours since `15fc85106`. What is left on this branch is the review by a second helper: one small repair, two translations, one test.
+
+Not ready yet, one thing is missing: the tests are asked for and have no result yet.
 
 ## What is new
 
@@ -35,7 +37,7 @@ The flag is the same as Verdance's, `odd_finds`, and is written into Ochre's own
 
 ## How it was tested
 
-Asked for, NO RESULT YET: `test_ochre_fun_finds` (new, 22 tests), `test_fun_finds`, `test_banter`, `test_yard_spots`, `test_planet_files`, `test_planet_words`. Nothing of this branch has run so far, neither before nor after the review.
+Asked for, NO RESULT YET: `test_ochre_fun_finds` (23 tests), `test_fun_finds`, `test_banter`, `test_yard_spots`, `test_planet_files`, `test_planet_words`. The helper who wrote the finds and the one who reviewed them have seen no test result.
 
 What they cover: Verdance keeps its own finds; all 24 come up once, in five different orders, and the jokes in theirs; a save in the middle keeps them; an old Ochre save gets its first one; each is held up and let go, also with less motion set; each fits its place in the crate.
 
@@ -45,12 +47,12 @@ Read against the newest `team/update-one`, which is merged in:
 
 - They count nowhere on purpose: not in the Codex, the museum, the goals or the achievements. Nothing is dug up, nothing pays.
 - How often: 24 finds, 4 to 7 minutes of Lumi's own scooping between two, so a little over two hours of scooping for all. Ochre's story takes a bit more than three hours, so some are left for afterwards. Once a tenth of the planet is clean, none of them waits for more.
-- Nothing in here is on Ochre already: no such thing or joke among its treasures, visions, moments, signs or Verdance's finds. For the eight new treasures (job B4) these are taken: gloves, safety manual, mug, chess, numbered eggs, megaphone, alarm clock, clockwork teeth, barrier tape, swivel chair, house of cards, sunglasses, key ring, rock on a lead, jar of sand, birthday nut.
+- Nothing in here is on Ochre already: no such thing or joke among its treasures, visions, moments, signs or Verdance's finds. The eight new treasures of job B4 (`team/playtest-ochre-treasures`, `ce013386f`) were compared too: none is the same thing or the same joke.
 
 Changed by the review:
 
 - A find that joins the crate while playing is one mesh now. The house of cards stood there as sixteen until the next start.
-- Chinese: one character of the wheel nut is not in the game's font. Spanish and Portuguese: the MINE joke reads better.
+- Spanish and Portuguese: the MINE joke reads better (Spanish asked whether MINE was "the lady who owns it"). `locale/es.po` and `locale/pt_BR.po` still have the old line and need collecting once more.
 - A test that the haul road is asked of the land itself.
 
 ## UNTESTED
