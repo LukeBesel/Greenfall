@@ -54,7 +54,8 @@ func begin() -> void:
 	g.fill_to = Vector2(1.0, 1.0)
 	var grad := Gradient.new()
 	grad.set_color(0, Color(0.15, 0.1, 0.02, 0.0))
-	grad.set_color(1, Color(0.15, 0.1, 0.02, 0.85))
+	grad.set_color(1, Color(0.15, 0.1, 0.02, 0.6))
+	grad.add_point(0.5, Color(0.15, 0.1, 0.02, 0.0))  # the corners only: from the middle on it lay over all as a brown haze
 	g.gradient = grad
 	_vignette.texture = g
 	_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)

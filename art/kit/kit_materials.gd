@@ -514,5 +514,34 @@ static func apply(mi: MeshInstance3D, state: String = "repaired", powered: bool 
 		mi.set_surface_override_material(s, for_key(key, state, powered, palette))
 
 
+const OPEN_SHADERS := {
+	SHADER: preload("res://art/kit/kit_surface_open.gdshader"),
+	TRIM_SHADER: preload("res://art/kit/kit_trim_open.gdshader"),
+}
+
+
+## The same material for a post, sign or trunk along a street: it opens where it would hide Lumi from the
+## camera that follows him. Any other material comes back as it is.
+static func opens(m: Material) -> Material:
+	var sm := m as ShaderMaterial
+	if sm == null or not OPEN_SHADERS.has(sm.shader):
+		return m
+	var key: String = "opens:%d" % sm.get_instance_id()
+	if not _cache.has(key):
+		var o := sm.duplicate() as ShaderMaterial
+		o.shader = OPEN_SHADERS[sm.shader]
+		_cache[key] = o
+	return _cache[key]
+
+
+## Every surface of a node that already has its kit materials.
+static func open_up(mi: MeshInstance3D) -> void:
+	for i: int in mi.get_surface_override_material_count():
+		var m := mi.get_active_material(i)
+		var o := opens(m)
+		if o != m:
+			mi.set_surface_override_material(i, o)
+
+
 static func clear_cache() -> void:
 	_cache.clear()

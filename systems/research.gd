@@ -768,7 +768,7 @@ func _process(delta: float) -> void:
 		apply_garden(world.get("garden"))
 
 
-## [v4bots] One message for a story unlock: WREN says it, or (while she is silent) a toast.
+## [v4bots] One message for a story unlock: WREN says it, or (while he is silent) a toast.
 func _announce_story(id: String) -> void:
 	# An arrival kit and its base level can supply several plans at once.
 	# Keep them on the Bay build list. Leave the landing channel to WREN.

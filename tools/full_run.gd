@@ -777,7 +777,7 @@ static func _ending() -> void:
 		await _after_film()
 		return
 	await WalkOpening._wait(func() -> bool: return Homeward.beat_done(StoryArc.exit_beat(0)), 180.0)
-	WalkOpening._check(Homeward.beat_done(StoryArc.exit_beat(0)), "WREN says her exit lines")
+	WalkOpening._check(Homeward.beat_done(StoryArc.exit_beat(0)), "WREN says his exit lines")
 	SaveManager.save_game()
 	SaveManager.finish_write()
 	await WalkOpening._wait(func() -> bool: return bool(GameState.flags.get(EndingWatch.CALLED, false)) or VerdanceEnding.playing, 180.0)

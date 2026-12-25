@@ -687,6 +687,12 @@ func trail_press(_def: Dictionary) -> bool:
 	return ready_
 
 
+## The test player's hand on something a chapter gives the player to work: true while it has it.
+func trail_play(def: Dictionary, _delta: float) -> bool:
+	var part: Node = _part(def)
+	return part != null and part.has_method("trail_play") and bool(part.call("trail_play"))
+
+
 ## Aboard, the way to the marker follows the lane: the point to steer for now.
 func trail_way(def: Dictionary) -> Variant:
 	if _part(def) != null:

@@ -1,0 +1,89 @@
+class_name FinishAhead
+extends RefCounted
+## A planet's film at 100% made ready while the last hexes are cleaned. Its shaders alone (ShaderPreheat.film)
+## were not enough on old Macs: Godot makes a pipeline for each kind of mesh in the film's own light, sky and
+## view, and all of them in its first frame held Anvil's black for 14 seconds. So the film's own set is built
+## once in small hidden views, its pieces are drawn a few at a time, with a wait for the workers after each,
+## then every shot once, and the set is put away. What was compiled stays (ShaderPreheat.hold).
+##
+## A planet takes part with a hook in planet/planets/<id>/hooks.gd: rehearsal(host: Node, ctx: Dictionary) ->
+## Node, a node added under host that brings
+##   raise_piece() -> bool      builds the next piece of the set, true while there is more
+##   views() -> Array           the SubViewports the set is drawn in, all on UPDATE_DISABLED, the camera's last
+##   shots() -> int, show_shot(i: int)
+
+const PIECE_S: float = 0.3  # between two pieces of the set: building one can take a frame of its own
+const AT_ONCE: int = 2      # pieces of the picture that are new in one drawn frame
+
+static var _on: Node = null
+
+
+## True once the set was drawn, or when the planet has none to rehearse; false when it was stopped.
+static func run(id: String) -> bool:
+	if not PlanetHooks.has(id, "rehearsal"):
+		return true
+	var tree: SceneTree = Engine.get_main_loop()
+	var stage: Node = PlanetHooks.run(id, "rehearsal", tree.root, {"planet": id})
+	if stage == null:
+		return true
+	_on = stage
+	var t0: int = Time.get_ticks_msec()
+	while stage.call("raise_piece"):
+		await tree.create_timer(PIECE_S, true, false, true).timeout
+		if not await _go_on(stage):
+			return false
+	var hidden: Array[GeometryInstance3D] = []
+	for vp: SubViewport in stage.call("views"):
+		for n: Node in vp.find_children("*", "GeometryInstance3D", true, false):
+			if n.get_viewport() == vp:
+				RenderingServer.instance_set_visible((n as GeometryInstance3D).get_instance(), false)
+				hidden.append(n)
+	var pieces: int = hidden.size()
+	stage.call("show_shot", 0)
+	for i: int in range(0, pieces, AT_ONCE):
+		for g: GeometryInstance3D in hidden.slice(i, i + AT_ONCE):
+			if is_instance_valid(g):
+				# Drawn wherever the camera looks: the sky's shaders alone are in every shot.
+				RenderingServer.instance_set_visible(g.get_instance(), true)
+				RenderingServer.instance_set_ignore_culling(g.get_instance(), true)
+		await _draw(stage)
+		if not await _go_on(stage):
+			return false
+	for g: GeometryInstance3D in hidden:
+		if is_instance_valid(g):
+			RenderingServer.instance_set_ignore_culling(g.get_instance(), false)
+			RenderingServer.instance_set_visible(g.get_instance(), g.is_visible_in_tree())
+	for i: int in int(stage.call("shots")):
+		stage.call("show_shot", i)
+		await _draw(stage)
+		if not await _go_on(stage):
+			return false
+	for g: GeometryInstance3D in hidden:
+		if is_instance_valid(g):
+			for m: Material in ShaderWarmup._materials_of(g):
+				ShaderPreheat.hold(m)
+	stage.queue_free()
+	_on = null
+	print("[preheat] the film of %s: %d pieces rehearsed in %d ms" % [id, pieces, Time.get_ticks_msec() - t0])
+	return true
+
+
+## The film itself begins, or the world is left.
+static func stop() -> void:
+	if is_instance_valid(_on):
+		_on.queue_free()
+	_on = null
+
+
+## Every view once, then until what that asked for is compiled.
+static func _draw(stage: Node) -> void:
+	for vp: SubViewport in stage.call("views"):
+		vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await stage.get_tree().process_frame
+	await ShaderPreheat._settled()
+
+
+static func _go_on(stage: Variant) -> bool:
+	while BuildBudget.active():  # a load comes first
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	return is_instance_valid(stage) and not (stage as Node).is_queued_for_deletion()

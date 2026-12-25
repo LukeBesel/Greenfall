@@ -402,7 +402,7 @@ func _drop_cover() -> void:
 		c.queue_free()
 
 
-## Every line the intro says, in order: [text, speaker] ("wren" = WREN; she is the film's only
+## Every line the intro says, in order: [text, speaker] ("wren" = WREN; he is the film's only
 ## voice), plus an optional "tail": the signal breaks up on the last words (heavy glitch on that
 ## span only). Kept in one place so tests can check the subtitle timing rule against all of them.
 ## [v11film] Rewritten (owner: "make sure the entire story makes full sense and is emotional and
