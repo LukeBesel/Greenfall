@@ -29,6 +29,7 @@ const FIGURE_SCALE: float = 1.35
 const LOW_NOTE: float = 0.5     # the clock's lowest note, an octave under the music box's
 const FOOT_CLEAR: float = 0.9
 const FACES: Array[String] = ["Front", "Back"]
+const FAR_PARTS: Array[String] = ["Body", "Brass", "Dial", "Rooster"]  # seen from down the street, the rest from near by
 
 static var _cfg: Dictionary = {}
 
@@ -248,12 +249,17 @@ func tick() -> void:
 	var now: int = part_at(_time())
 	if _awake and now != _part:
 		_part = now
-		if _show_over() and _quiet() and _lumi_m(stand.global_position) < HEAR_M:
+		if _show_over() and not _playing() and _quiet() and _lumi_m(stand.global_position) < HEAR_M:
 			_chime([now], -16.0 if now == figures().size() - 1 else -10.0)  # the moon comes round softly
 
 
 func _show_over() -> bool:
 	return _show == null or not _show.is_valid() or not _show.is_running()
+
+
+## Its whole tune is on: the music is hushed until its end, so no other chime may cut it short.
+func _playing() -> bool:
+	return _hushed and _tune != null and _tune.is_running()
 
 
 ## Puts the clock and the missing figures into the street. False: not now, or no room at this base.
@@ -270,7 +276,7 @@ func _raise() -> bool:
 		state()["at"] = a
 		at = _saved(a)
 	var xf: Transform3D = at
-	if _lumi_m(to_global(xf.origin)) < (1.7 if peek().get("told", false) else 9.0):
+	if _lumi_m(to_global(xf.origin)) < (1.3 if peek().get("told", false) else 9.0):
 		return false  # nothing solid is put down on him, also not when a save loads him here
 	finish()  # a save with every figure back and no more to come
 	stand = Node3D.new()
@@ -284,7 +290,7 @@ func _raise() -> bool:
 	_block(true)
 	var ia := world.get("interactables") as Interactables
 	if ia:
-		var e: Dictionary = ia.register(stand, float(cfg().get("use_m", 3.4)), prompt, use, func() -> bool: return visible and _show_over())
+		var e: Dictionary = ia.register(stand, float(cfg().get("use_m", 3.4)), prompt, use, func() -> bool: return visible and _show_over() and not _playing())
 		e["low"] = true  # never takes E from a thing of the job
 	return true
 
@@ -308,7 +314,7 @@ func _dress(awake: bool) -> void:
 	for id: String in back():
 		_seat(id)
 	for g: Node in c.find_children("*", "GeometryInstance3D", true, false):
-		(g as GeometryInstance3D).visibility_range_end = 170.0
+		(g as GeometryInstance3D).visibility_range_end = 170.0 if str(g.name) in FAR_PARTS else 60.0  # few draws from afar
 	_awake = awake
 	_sweep = 1.0
 	_hands(_time() if awake else STOPPED)
@@ -376,6 +382,13 @@ func _survey() -> Survey:
 			s.solid.append_array(s.town.footprints())
 			s.solid.append_array(s.town.prop_rects())
 	s.solid.append(Museum.ground("verdance"))
+	for key: String in ["spot", "line"]:  # this town's party and its washing line, up already or still to come
+		var party: Variant = _saved(TownEvenings.peek(hub_index).get(key))
+		if party != null:
+			s.solid.append(_round((party as Transform3D).origin, 4.5))
+	var races := world.get_node_or_null("Races") as Races
+	for def: Dictionary in races.defs if races else []:  # the start boards, also of a race that is not offered yet
+		s.solid.append(_round(to_local(races.board_xf(def).origin), 6.0))
 	if get_parent() is HubFrame:
 		s.decor = (get_parent() as HubFrame).node("Decor") as Decor
 	var ia := world.get("interactables") as Interactables
@@ -388,7 +401,12 @@ func _survey() -> Survey:
 	return s
 
 
-## Open land, off the yard, clear of houses, of the Museum's ground and of everything Lumi can use.
+func _round(p: Vector3, m: float) -> Rect2:
+	return Rect2(p.x - m, p.z - m, m * 2.0, m * 2.0)
+
+
+## Open land, off the yard, clear of houses, of the Museum's ground, of the race courses and of everything
+## Lumi can use.
 func _open_ground(q: Vector3, s: Survey, room: float, apart: float) -> bool:
 	var at := Vector2(q.x, q.z)
 	for r: Rect2 in s.solid:
@@ -407,7 +425,7 @@ func _open_ground(q: Vector3, s: Survey, room: float, apart: float) -> bool:
 		return false
 	if s.decor and s.decor._near_anchor(q):
 		return false
-	return s.reach.is_free(d)
+	return s.reach.is_free(d) and not (TrashPileView.keep_free.is_valid() and bool(TrashPileView.keep_free.call(g, room)))
 
 
 ## The nearest pavement to the pad with room for the clock, its face to the pad; else any ground beside
@@ -460,7 +478,7 @@ func _lay_out() -> void:
 	s.use(stand.position)
 	for id: String in missing():
 		var at: Variant = _saved(spots.get(id))
-		if at == null or s.reach.reach(to_global((at as Transform3D).origin)) != "":  # something was built over it
+		if at == null or _built_over(to_global((at as Transform3D).origin), s.reach):
 			spots[id] = _plan_figure(index_of(id), s)
 			at = _saved(spots[id])
 		s.use((at as Transform3D).origin)
@@ -468,6 +486,11 @@ func _lay_out() -> void:
 	state()["spots"] = spots
 	print("[clock] missing: %s" % str(placed.map(func(e: Dictionary) -> String:
 		return "%s %.0f m" % [e["id"], (e["node"] as Node3D).position.distance_to(stand.position)])))
+
+
+## Something stands on a figure's place now. Trash does not count: it goes, and the figure waits under it.
+func _built_over(p: Vector3, reach: TargetReach) -> bool:
+	return _field().is_clean(_field().hex_at(p)) and reach.reach(p) != ""
 
 
 ## A place in the streets, on the clock's side of the river. Farther out when there is no room, and in
@@ -589,9 +612,9 @@ func prompt() -> String:
 ## E at the clock: put a figure back, else ask the rooster; once it runs, its tune.
 func use() -> void:
 	if done():
-		if _tune == null or not _tune.is_running():
+		if not _playing():
 			_whole_tune()
-			EventBus.toast.emit(tr(str(figures()[part_at(_time())]["caption"])), "hint")
+			EventBus.toast.emit(tr(str(figures()[part_at(_time())]["caption"])), "info")
 		return
 	var id := put_back()
 	if id == "":
@@ -629,7 +652,7 @@ func _point() -> void:
 		line += " " + tr(_say("under"))
 	StorySfx.ensure()
 	_strike(LOW_NOTE, -12.0)
-	EventBus.toast.emit(line, "hint")
+	EventBus.toast.emit(line, "info")  # an answer to E: a "hint" can wait 20 s for the last one
 	Vfx.pillar(n.global_position, Treasures.AMBER, 9.0, 4.0)
 
 
@@ -758,17 +781,18 @@ func _glint(delta: float) -> void:
 
 # --- Saying things -------------------------------------------------------------------------------
 
-## No film, screen, flight, event or lesson has the player.
+## No film, screen, flight, race, event or lesson has the player.
 func _quiet() -> bool:
-	if StoryScene.busy(world):
+	if StoryScene.busy(world) or Races.running(world):
 		return false
 	var b := world.get_node_or_null("Banter") as Banter
 	return b == null or b.scene_free()
 
 
-## And nobody is talking.
+## And nobody is talking or has something to say: right after the ending the story goes first.
 func _may_speak() -> bool:
-	if not _quiet():
+	var home := HomewardDirector.of(world)
+	if not _quiet() or (home and not home._calm()):
 		return false
 	var bar := Subtitles.current
 	return not Settings.subtitles_enabled or not is_instance_valid(bar) or (not Subtitles.chat_up and bar.story_toast_ready())

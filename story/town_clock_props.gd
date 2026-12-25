@@ -149,13 +149,13 @@ static func _face(n: Node3D, back: bool, awake: bool) -> void:
 		var a: float = TAU * h / 12.0
 		var big: bool = h % 3 == 0
 		_p(marks, ProcMesh.box(Vector3(0.05 if big else 0.024, 0.12 if big else 0.07, 0.012)), Vector3(sin(a) * 0.41, cos(a) * 0.41, 0.21), DARK, Vector3(0, 0, -rad_to_deg(a)))
-	_add(f, "Marks", marks, 0.7)
+	_add(f, "Marks", marks, 0.7).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	for d: Array in [["Hour", 0.27, 0.05, 0.222], ["Minute", 0.4, 0.032, 0.236]]:
 		var hand := _node(f, str(d[0]), Vector3(0, 0, float(d[3])))
 		var h: Array = []
 		_p(h, ProcMesh.box(Vector3(float(d[2]), float(d[1]), 0.01)), Vector3(0, float(d[1]) * 0.5 - 0.04, 0), DARK)
 		_p(h, ProcMesh.cyl(0.035, 0.035, 0.014, 10), Vector3.ZERO, DARK, Vector3(90, 0, 0))
-		_add(hand, "Hand", h, 0.6)
+		_add(hand, "Hand", h, 0.6).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 static func _bell(n: Node3D, trim: Color, awake: bool) -> void:
@@ -215,7 +215,7 @@ static func figure(id: String) -> Node3D:
 		"sun": _sun(p)
 		"kettle": _kettle(p)
 		"moon": _moon(p)
-	_add(n, "Paint", p, 0.42, 0.1)
+	_add(n, "Paint", p, 0.42, 0.1).visibility_range_end = 60.0
 	return n
 
 

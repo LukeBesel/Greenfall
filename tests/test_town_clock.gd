@@ -275,6 +275,83 @@ func test_no_room_never_locks_it() -> void:
 	assert_eq(TownClock.carried().size(), 4)
 
 
+## The hush of its whole tune stayed on for good when another figure's turn came in the middle of it.
+func test_the_music_comes_back_when_the_day_moves_on_under_its_tune() -> void:
+	_end_verdance()
+	GameState.flags[TownClock.FLAG] = {"in": ["milk", "sun", "kettle", "moon"], "done": true}
+	var w := _world()
+	var c := _clock(w)
+	c.tick()
+	_go(w, c.stand)
+	assert_eq(_press(w), "E   Listen to the clock")
+	assert_true(Audio._hush_by.has(TownClock.FLAG), "the music makes room for it")
+	assert_eq(w.interactables.prompt(w.patch.global_position), "", "no key while it plays")
+	c._part = 3
+	c.tick()
+	c._tune.custom_step(60.0)
+	assert_false(Audio._hush_by.has(TownClock.FLAG), "and comes back after it")
+
+
+func test_trash_over_a_figure_does_not_move_it_but_a_building_does() -> void:
+	_end_verdance()
+	var w := _world(false)
+	var c := _clock(w)
+	c.tick()
+	var hidden: Array = c.placed.filter(func(e: Dictionary) -> bool: return not w.field.is_clean(int(e["hex"])))
+	assert_gt(hidden.size(), 0)
+	if hidden.is_empty():
+		return
+	var id: String = hidden[0]["id"]
+	var lies: Vector3 = _node(hidden[0]).position
+	var heap := StaticBody3D.new()
+	heap.collision_layer = PhysLayers.WORLD
+	var cs := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3.ONE * 6.0
+	cs.shape = box
+	heap.add_child(cs)
+	w.add_child(heap)
+	heap.global_position = _node(hidden[0]).global_position
+	for k: int in 3:
+		await get_tree().physics_frame
+	for clean: bool in [false, true]:
+		if clean:
+			w.field.force_clean(int(hidden[0]["hex"]))
+		_reload()
+		var again := _clock(w)
+		again.tick()
+		var there: Array = again.placed.filter(func(e: Dictionary) -> bool: return e["id"] == id)
+		assert_eq(there.size(), 1)
+		var m: float = _node(there[0]).position.distance_to(lies)
+		if clean:
+			assert_gt(m, 3.0, "%s is laid down again where Lumi gets to it" % id)
+		else:
+			assert_almost_eq(m, 0.0, 0.01, "%s waits under the trash" % id)
+
+
+func test_it_keeps_off_a_race_course_and_a_party() -> void:
+	_end_verdance()
+	var w := _world()
+	var c := _clock(w)
+	c.tick()
+	var at: Vector3 = c.stand.position
+	c.free()
+	GameState.flags.erase(TownClock.FLAG)
+	var was: Callable = TrashPileView.keep_free
+	var pad: Transform3D = w.get_meta("pad")
+	TrashPileView.keep_free = func(p: Vector3, room: float) -> bool: return p.distance_to(pad * at) < 8.0 + room
+	c = _clock(w)
+	c.tick()
+	TrashPileView.keep_free = was
+	assert_gt(c.stand.position.distance_to(at), 8.0, "not on a race course")
+	c.free()
+	GameState.flags.erase(TownClock.FLAG)
+	GameState.flags[TownEvenings.FLAG] = {"0": {"spot": [at.x, at.y, at.z, 0.0]}}
+	c = _clock(w)
+	c.tick()
+	assert_gt(c.stand.position.distance_to(at), 4.5, "nor where the town's party has its place")
+
+
 func test_nothing_solid_is_put_down_on_lumi() -> void:
 	_end_verdance()
 	var w := _world()

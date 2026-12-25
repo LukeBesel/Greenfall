@@ -791,8 +791,8 @@ the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) h
 `data/town_clock.json`: once Verdance's ending is over, a stopped street clock stands on a pavement near the Landing Yard. Its four
 figures lie in the streets; put back, they make it run for good. `clock` is how near and how far from the pad it may stand, `ring`
 how far from the clock each figure lies, `from` when its part of the day begins, `notes` its few notes, `cubes` what it pays, once
-(keep it at a curiosity's level). The models are in `story/town_clock_props.gd`. The places are chosen once and saved in
-`flags.town_clock`. In any save, `--town-clock=N --town-clock-use=S` shows it. Checks: `tests/test_town_clock.gd`.
+(keep it at a curiosity's level). The models are in `story/town_clock_props.gd`. The places are chosen once, off the race
+courses and the town party's ground, and saved in `flags.town_clock`. In any save, `--town-clock=N --town-clock-use=S` shows it. Checks: `tests/test_town_clock.gd`.
 
 ## The true ending (homecoming)
 `data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
