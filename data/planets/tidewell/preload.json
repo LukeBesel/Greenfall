@@ -8,7 +8,7 @@
     "tide_band_words.gd", "tide_hover.gd", "tide_props.gd", "whale.gd", "wind_board_props.gd", "wind_chart.gd", "wind_chart_sea.gd", "wind_run.gd", "wind_shore.gd",
     "wind_shore_props.gd", "wind_words.gd"
   ],
- "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's, the boardwalks' and the sea's round the piers (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
+ "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
  "shaders": [
   "res://planet/planets/tidewell/finish_sea.gdshader",
   "res://planet/planets/tidewell/finish_under.gdshader",
@@ -18,8 +18,7 @@
   "res://planet/planets/tidewell/finish_shaft.gdshader",
   "res://planet/planets/tidewell/finish_beam.gdshader",
   "res://planet/planets/tidewell/finish_glint.gdshader",
-  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader",
-  "res://planet/planets/tidewell/sea_foam.gdshader", "res://planet/planets/tidewell/sea_lamps.gdshader"
+  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader"
  ],
   "later_shaders": [
     "res://planet/planets/tidewell/sea_foam.gdshader",
