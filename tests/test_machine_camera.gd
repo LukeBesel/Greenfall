@@ -185,3 +185,28 @@ func test_a_machine_that_comes_after_him_does_not_hide_him() -> void:
 		else:
 			assert_gt(cam._tilt, 1.0, "at once")
 			assert_false(cam.hides_target())
+
+
+## Inside the Bot Bay its shell hid him from every side but the open one.
+func test_in_the_bot_bay_the_camera_looks_through_its_shell() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	var bay := _machine("bot_bay").get_child(0) as BotBay
+	await wait_physics_frames(3)
+	var before := bay._shell.layers
+	var through := 0
+	for at: Vector2 in [Vector2(0, 0.2), Vector2(0.5, 0.6), Vector2(0, 1.1)]:
+		for k: int in 24:
+			_look(cam, lumi, at, k * TAU / 24.0)
+			var seen: bool = (cam.camera.cull_mask & bay._shell.layers) != 0
+			through += int(not seen)
+			if seen:
+				assert_lt(_hidden(bay, cam, lumi), 5, "Lumi at %s, turn %d: the shell is shown and doesn't hide him" % [at, k])
+	assert_between(through, 30, 66, "shown through its open side only")
+	_look(cam, lumi, Vector2(0, 0.2), 0.0)
+	assert_eq(bay._shell.layers, before, "from the front it is all there")
+	_look(cam, lumi, Vector2(0, 0.2), PI)
+	assert_ne(bay._shell.layers, before)
+	_look(cam, lumi, Vector2(0, 4), PI)
+	assert_eq(bay._shell.layers, before, "and again once he is out")

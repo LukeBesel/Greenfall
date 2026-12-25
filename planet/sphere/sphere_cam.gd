@@ -464,6 +464,7 @@ func update_camera(delta: float) -> void:
 	# Also while a card or a line holds his controls: the picture still shows him.
 	var on_him := camera.current and view == "follow" and not lens_view and _mode_t <= 0.05 and model != null
 	FloraKit.set_sight(camera.global_position.distance_to(target.global_position) if on_him else 0.0)
+	_see_into(camera.current and view == "follow" and not lens_view and _mode_t <= 0.05)
 	if follow:
 		_clear_sight(model, delta)
 	elif not _masked_posts.is_empty():
@@ -474,6 +475,7 @@ func update_camera(delta: float) -> void:
 func _exit_tree() -> void:
 	FloraKit.set_sight(0.0)
 	_restore_posts(_masked_posts.keys())
+	_see_into(false)
 
 
 func _restore_posts(posts: Array, delta: float = 0.0) -> void:
@@ -1019,7 +1021,41 @@ func _find_view_walls(chasing: bool) -> void:
 		var size := (wall.shape as BoxShape3D).size
 		var far := distance * (1.0 + BOOST_BACK) + size.length() * 0.5 + 1.0
 		if wall.global_position.distance_squared_to(_focus) < far * far and wall.is_visible_in_tree() and wall.get_world_3d() == get_world_3d():
-			_view_walls.append([wall.global_transform.affine_inverse(), size * 0.5 + Vector3.ONE * 0.2])
+			_view_walls.append([wall.global_transform.affine_inverse(), size * 0.5 + Vector3.ONE * 0.2, wall.get_meta("shell", [])])
+
+
+## Shells the camera looks through now, with the layers to give back.
+var _open_shells: Dictionary = {}
+const SHELL_POST := 0.5  # m of a shell's mouth, at each side and on top, that its frame takes
+const SHELL_KEEP := 0.2  # m: once looked through, the lens must come this much further round
+
+
+## He stands in one (the Bot Bay): its shell leaves the picture while it is between him and the lens, so
+## from every side but the open one. Its shadow stays.
+func _see_into(on: bool) -> void:
+	var gone := _open_shells.keys()
+	if on:
+		for wall: Array in _view_walls:
+			var shell: Array = wall[2]
+			var half: Vector3 = wall[1]
+			var him: Vector3 = (wall[0] as Transform3D) * _focus
+			if shell.is_empty() or not AABB(-half, half * 2.0).has_point(him):
+				continue
+			var eye: Vector3 = (wall[0] as Transform3D) * camera.global_position
+			var edge := SHELL_POST + (SHELL_KEEP if _open_shells.has(shell[0]) else 0.0)
+			if eye.z > half.z:
+				var mouth := him.lerp(eye, (half.z - him.z) / (eye.z - him.z))
+				if absf(mouth.x) < half.x - edge and mouth.y < half.y - edge:
+					continue
+			for part: MeshInstance3D in shell:
+				gone.erase(part)
+				if not _open_shells.has(part):
+					_open_shells[part] = part.layers
+					LiveLayers.put(part, 1 << (POST_LAYER - 1))
+	for part: Variant in gone:
+		if is_instance_valid(part):
+			LiveLayers.put(part as VisualInstance3D, _open_shells[part])
+		_open_shells.erase(part)
 
 
 ## How far the arm gets before one of them. One he stands in (the Bot Bay's open mouth) is no wall.
