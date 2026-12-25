@@ -5,6 +5,7 @@ extends CanvasLayer
 const TOP: float = 70.0        # px, under the compass and its distance
 const EDGE: float = 90.0
 const COUNT_PX: int = 76
+const LINE_PX: int = 19        # the gate and the lead
 
 var _root: Control
 var _panel: PanelContainer
@@ -34,6 +35,8 @@ func _ready() -> void:
 	_panel.offset_top = TOP
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ObjectiveCard.quiet_frame(_panel)
+	# Twice as thick as the other cards' plate: here the world rushes by behind it.
+	_panel.draw.connect(func() -> void: ObjectiveCard.plate(_panel, Rect2(Vector2.ZERO, _panel.size), ObjectiveCard.PLATE_ALPHA))
 	_root.add_child(_panel)
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 0)
@@ -44,8 +47,12 @@ func _ready() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 14)
 	vb.add_child(row)
-	_gate = _label(row, HudReadable.PX_BODY, UITheme.ICE)
-	_gap = _label(row, HudReadable.PX_BODY, UITheme.CREAM)
+	_gate = _label(row, LINE_PX, UITheme.CREAM)
+	_gap = _label(row, LINE_PX, UITheme.CREAM)
+	for l: Label in [_gate, _gap]:  # read at full speed, against stone arches and foam
+		l.add_theme_font_override("font", UITheme.face("bold"))
+		l.add_theme_constant_override("outline_size", 7)
+		l.add_theme_color_override("font_outline_color", Color(0.03, 0.06, 0.09, 0.95))
 	_big = _label(_root, COUNT_PX, UITheme.CREAM)
 	_big.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
 	_big.offset_top = -170.0

@@ -655,7 +655,7 @@ msgstr "Les oiseaux ont décidé que tu étais quelqu'un de bien. Sac de miettes
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La chatte a décidé que tu étais à elle. Voici %s. Elle vit à cette base maintenant."
 
-#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
@@ -4064,123 +4064,123 @@ msgstr "Gravé sur le pied : RUTH, FEU DES SALINES. LAISSEZ-LA ALLUMÉE, SVP."
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "La lanterne de Ruth est rentrée, et elle est allumée. On la voit depuis l'eau."
 
-#: planet/races/race_hud.gd:107
+#: planet/races/race_hud.gd:114
 msgid "Gate %d / %d"
 msgstr "Porte %d / %d"
 
-#: planet/races/race_hud.gd:107
+#: planet/races/race_hud.gd:114
 msgid "To the finish"
 msgstr "Vers l’arrivée"
 
-#: planet/races/race_hud.gd:108
+#: planet/races/race_hud.gd:115
 msgid "%.1f s ahead of %s"
 msgstr "%.1f s devant %s"
 
-#: planet/races/race_hud.gd:108
+#: planet/races/race_hud.gd:115
 msgid "%.1f s behind %s"
 msgstr "%.1f s derrière %s"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:121
 msgid "Flags %d / %d"
 msgstr "Drapeaux %d / %d"
 
-#: planet/races/races.gd:231
+#: planet/races/races.gd:252
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "Le parcours est encore sous les déchets. Cases à nettoyer : %d"
 
-#: planet/races/races.gd:233
+#: planet/races/races.gd:254
 msgid "Come with the mail boat to race here"
 msgstr "Viens avec le bateau postal pour faire la course ici"
 
-#: planet/races/races.gd:235
+#: planet/races/races.gd:256
 msgid "%s   race against the clock"
 msgstr "%s   course contre la montre"
 
-#: planet/races/races.gd:236
+#: planet/races/races.gd:257
 msgid "%s   race %s"
 msgstr "%s   course contre %s"
 
-#: planet/races/races.gd:252
+#: planet/races/races.gd:273
 msgid "CD: %s"
 msgstr "CD : %s"
 
-#: planet/races/races.gd:254 planet/races/races.gd:738 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:275 planet/races/races.gd:765 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d pièces"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:364
 msgid "Flags in any order"
 msgstr "Drapeaux dans n’importe quel ordre"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:364
 msgid "Against %s"
 msgstr "Contre %s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:365
 msgid "Time to beat: %s"
 msgstr "Temps à battre : %s"
 
-#: planet/races/races.gd:344
+#: planet/races/races.gd:366
 msgid "Your best: %s"
 msgstr "Ton record : %s"
 
-#: planet/races/races.gd:344
+#: planet/races/races.gd:366
 msgid "To win: %s"
 msgstr "À gagner : %s"
 
-#: planet/races/races.gd:414
+#: planet/races/races.gd:437
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s part %d secondes après toi. Reste devant !"
 
-#: planet/races/races.gd:416
+#: planet/races/races.gd:439
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "Prends tous les drapeaux dans n’importe quel ordre, puis reviens à la ligne"
 
-#: planet/races/races.gd:453
+#: planet/races/races.gd:476
 msgid "Go!"
 msgstr "Partez !"
 
-#: planet/races/races.gd:498
+#: planet/races/races.gd:523
 msgid "Back to the course"
 msgstr "Reviens sur le parcours"
 
-#: planet/races/races.gd:503
+#: planet/races/races.gd:528
 msgid "Race left"
 msgstr "Course abandonnée"
 
-#: planet/races/races.gd:504
+#: planet/races/races.gd:529
 msgid "Come back to the board to try again"
 msgstr "Reviens au panneau pour réessayer"
 
-#: planet/races/races.gd:580
+#: planet/races/races.gd:605
 msgid "Missed the gate"
 msgstr "Porte manquée"
 
-#: planet/races/races.gd:629
+#: planet/races/races.gd:654
 msgid "All flags with %.1f s to spare!"
 msgstr "Tous les drapeaux, avec %.1f s d’avance !"
 
-#: planet/races/races.gd:631
+#: planet/races/races.gd:656
 msgid "You won! %.1f s ahead of %s"
 msgstr "Gagné ! %.1f s devant %s"
 
-#: planet/races/races.gd:631
+#: planet/races/races.gd:656
 msgid "%s was %.1f s faster"
 msgstr "%s a été plus rapide de %.1f s"
 
-#: planet/races/races.gd:632
+#: planet/races/races.gd:657
 msgid "Your best time"
 msgstr "Ton meilleur temps"
 
-#: planet/races/races.gd:664
+#: planet/races/races.gd:689
 msgid "The time is up. One more try?"
 msgstr "Le temps est écoulé. Encore un essai ?"
 
-#: planet/races/races.gd:664
+#: planet/races/races.gd:689
 msgid "%s is home. One more try?"
 msgstr "%s est arrivé. Encore un essai ?"
 
-#: planet/races/races.gd:738
+#: planet/races/races.gd:765
 msgid "You won: %s"
 msgstr "Tu as gagné : %s"
 
@@ -5558,28 +5558,28 @@ msgstr "Va jusqu'à la fusée sur le pas de tir et appuie sur [%s] pour choisir 
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "Cellules d'énergie en recharge : %s. Les améliorations de fusée les remplissent plus vite."
 
-#: scenes/slice_orbit.gd:583
+#: scenes/slice_orbit.gd:584
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "Peinture %s trouvée ! Essaie-la au Casier près de l'établi."
 
-#: scenes/slice_orbit.gd:605 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:606 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "Étape : %d hexagones propres !"
 
-#: scenes/slice_orbit.gd:684 scenes/slice_orbit.gd:690 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:685 scenes/slice_orbit.gd:691 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   Ouvrir l'établi"
 
-#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:691 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   Réparer l'établi"
 
-#: scenes/slice_orbit.gd:1321
+#: scenes/slice_orbit.gd:1322
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio est maintenant près de l'établi, elle ne gêne plus."
 
-#: scenes/slice_orbit.gd:1470 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1471 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Établi réparé ! Appuie sur %s devant lui pour acheter des améliorations."
 
@@ -7015,7 +7015,7 @@ msgstr "Ce soir, j'ai essayé de les compter, Lumi. J'ai perdu le compte."
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "%d succès débloqués. Retrouve-les dans le Codex ({open_juno})."
 
-#: systems/achievements.gd:282 ui/subtitles.gd:888
+#: systems/achievements.gd:282 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "Succès : %s. %s"
 
@@ -8107,11 +8107,11 @@ msgstr "Débloque les graines : %s"
 msgid "Unlocks: %s"
 msgstr "Débloque : %s"
 
-#: systems/research.gd:786
+#: systems/research.gd:792
 msgid "New robot plans: %s. %s"
 msgstr "Nouveaux plans de robot : %s. %s"
 
-#: systems/research.gd:791
+#: systems/research.gd:797
 msgid "Research complete: %s."
 msgstr "Recherche terminée : %s."
 

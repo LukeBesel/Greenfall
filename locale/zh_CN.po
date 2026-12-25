@@ -655,7 +655,7 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你归她了。来认识一下%s吧。她现在住在这座基地。"
 
-#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
@@ -4064,123 +4064,123 @@ msgstr "底座上刻着：露丝，盐田灯。请让它亮着。"
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "露丝的提灯回家了，也点亮了。在海上就能看见。"
 
-#: planet/races/race_hud.gd:107
+#: planet/races/race_hud.gd:114
 msgid "Gate %d / %d"
 msgstr "门 %d / %d"
 
-#: planet/races/race_hud.gd:107
+#: planet/races/race_hud.gd:114
 msgid "To the finish"
 msgstr "冲向终点"
 
-#: planet/races/race_hud.gd:108
+#: planet/races/race_hud.gd:115
 msgid "%.1f s ahead of %s"
 msgstr "领先 %.1f 秒（%s）"
 
-#: planet/races/race_hud.gd:108
+#: planet/races/race_hud.gd:115
 msgid "%.1f s behind %s"
 msgstr "落后 %.1f 秒（%s）"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:121
 msgid "Flags %d / %d"
 msgstr "旗子 %d / %d"
 
-#: planet/races/races.gd:231
+#: planet/races/races.gd:252
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "赛道还埋在垃圾下。待清理的格子：%d"
 
-#: planet/races/races.gd:233
+#: planet/races/races.gd:254
 msgid "Come with the mail boat to race here"
 msgstr "开邮船来这里参加比赛"
 
-#: planet/races/races.gd:235
+#: planet/races/races.gd:256
 msgid "%s   race against the clock"
 msgstr "%s   计时赛"
 
-#: planet/races/races.gd:236
+#: planet/races/races.gd:257
 msgid "%s   race %s"
 msgstr "%s   与 %s 比赛"
 
-#: planet/races/races.gd:252
+#: planet/races/races.gd:273
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:254 planet/races/races.gd:738 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:275 planet/races/races.gd:765 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d 零件"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:364
 msgid "Flags in any order"
 msgstr "旗子顺序不限"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:364
 msgid "Against %s"
 msgstr "对手：%s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:365
 msgid "Time to beat: %s"
 msgstr "目标时间：%s"
 
-#: planet/races/races.gd:344
+#: planet/races/races.gd:366
 msgid "Your best: %s"
 msgstr "你的最佳：%s"
 
-#: planet/races/races.gd:344
+#: planet/races/races.gd:366
 msgid "To win: %s"
 msgstr "奖品：%s"
 
-#: planet/races/races.gd:414
+#: planet/races/races.gd:437
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
 
-#: planet/races/races.gd:416
+#: planet/races/races.gd:439
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "以任意顺序取得所有旗子，然后回到起点线"
 
-#: planet/races/races.gd:453
+#: planet/races/races.gd:476
 msgid "Go!"
 msgstr "出发！"
 
-#: planet/races/races.gd:498
+#: planet/races/races.gd:523
 msgid "Back to the course"
 msgstr "回到赛道"
 
-#: planet/races/races.gd:503
+#: planet/races/races.gd:528
 msgid "Race left"
 msgstr "已退出比赛"
 
-#: planet/races/races.gd:504
+#: planet/races/races.gd:529
 msgid "Come back to the board to try again"
 msgstr "回到告示牌可以再试一次"
 
-#: planet/races/races.gd:580
+#: planet/races/races.gd:605
 msgid "Missed the gate"
 msgstr "错过了门"
 
-#: planet/races/races.gd:629
+#: planet/races/races.gd:654
 msgid "All flags with %.1f s to spare!"
 msgstr "集齐所有旗子，还剩 %.1f 秒！"
 
-#: planet/races/races.gd:631
+#: planet/races/races.gd:656
 msgid "You won! %.1f s ahead of %s"
 msgstr "你赢了！领先 %.1f 秒（%s）"
 
-#: planet/races/races.gd:631
+#: planet/races/races.gd:656
 msgid "%s was %.1f s faster"
 msgstr "%s 快了 %.1f 秒"
 
-#: planet/races/races.gd:632
+#: planet/races/races.gd:657
 msgid "Your best time"
 msgstr "你的最佳成绩"
 
-#: planet/races/races.gd:664
+#: planet/races/races.gd:689
 msgid "The time is up. One more try?"
 msgstr "时间到了。再试一次？"
 
-#: planet/races/races.gd:664
+#: planet/races/races.gd:689
 msgid "%s is home. One more try?"
 msgstr "%s 已到终点。再试一次？"
 
-#: planet/races/races.gd:738
+#: planet/races/races.gd:765
 msgid "You won: %s"
 msgstr "你赢得了：%s"
 
@@ -5549,28 +5549,28 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:583
+#: scenes/slice_orbit.gd:584
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:605 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:606 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:684 scenes/slice_orbit.gd:690 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:685 scenes/slice_orbit.gd:691 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:691 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1321
+#: scenes/slice_orbit.gd:1322
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1470 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1471 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
@@ -7006,7 +7006,7 @@ msgstr "今晚我想数一数有多少盏灯，Lumi。数着数着就乱了。"
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "已解锁 %d 个成就。在图鉴（{open_juno}）里查看。"
 
-#: systems/achievements.gd:282 ui/subtitles.gd:888
+#: systems/achievements.gd:282 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "成就：%s。%s"
 
@@ -8084,11 +8084,11 @@ msgstr "解锁%s种子"
 msgid "Unlocks: %s"
 msgstr "解锁：%s"
 
-#: systems/research.gd:786
+#: systems/research.gd:792
 msgid "New robot plans: %s. %s"
 msgstr "新的机器人图纸：%s。%s"
 
-#: systems/research.gd:791
+#: systems/research.gd:797
 msgid "Research complete: %s."
 msgstr "研究完成：%s。"
 

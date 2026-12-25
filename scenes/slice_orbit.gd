@@ -527,6 +527,7 @@ func piece_bitten(pid: int) -> void:
 ## part again and doesn't count twice), milestones, the first hex's fanfare, the event.
 ## quiet: [orbC] a robot cleaned it out of Lumi's sight: same bonus, stats and milestones, no
 ## chime or sparkles.
+## Research.unpaid_hex: no bonus (the mail boat clearing its way in a race).
 ## Visibility is independent of ownership. Nearby robots also play the clear effect.
 func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lumi: bool = false) -> void:
 	var field: SphereField = globe.field
@@ -536,7 +537,7 @@ func on_hex_clean(hid: int, quiet: bool = false, report: Dictionary = {}, by_lum
 	var first: bool = not paid.has(str(hid))
 	paid[str(hid)] = true
 	GameState.orbit["hexes_paid"] = paid
-	var bonus: BigNum = Economy.hex_bonus(field.hex_total[hid] if first else 0.0)
+	var bonus: BigNum = Economy.hex_bonus(field.hex_total[hid] if first else 0.0) if not Research.unpaid_hex else BigNum.zero()
 	GameState.add_currency("cubes", bonus)
 	if first:
 		GameState.inc_stat("hexes_cleaned")

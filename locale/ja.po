@@ -655,7 +655,7 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%sだよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
@@ -4064,123 +4064,123 @@ msgstr "台座に刻んである：「ルース 塩田の灯り。消さない�
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "ルースのランタンが帰ってきて、灯りがついた。海の上からも見える。"
 
-#: planet/races/race_hud.gd:107
+#: planet/races/race_hud.gd:114
 msgid "Gate %d / %d"
 msgstr "ゲート %d / %d"
 
-#: planet/races/race_hud.gd:107
+#: planet/races/race_hud.gd:114
 msgid "To the finish"
 msgstr "ゴールへ"
 
-#: planet/races/race_hud.gd:108
+#: planet/races/race_hud.gd:115
 msgid "%.1f s ahead of %s"
 msgstr "%.1f秒リード（%s）"
 
-#: planet/races/race_hud.gd:108
+#: planet/races/race_hud.gd:115
 msgid "%.1f s behind %s"
 msgstr "%.1f秒おくれ（%s）"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:121
 msgid "Flags %d / %d"
 msgstr "旗 %d / %d"
 
-#: planet/races/races.gd:231
+#: planet/races/races.gd:252
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "コースはまだごみの下です。きれいにするマス：%d"
 
-#: planet/races/races.gd:233
+#: planet/races/races.gd:254
 msgid "Come with the mail boat to race here"
 msgstr "ここのレースには郵便船で来てください"
 
-#: planet/races/races.gd:235
+#: planet/races/races.gd:256
 msgid "%s   race against the clock"
 msgstr "%s   タイムレース"
 
-#: planet/races/races.gd:236
+#: planet/races/races.gd:257
 msgid "%s   race %s"
 msgstr "%s   レース：対 %s"
 
-#: planet/races/races.gd:252
+#: planet/races/races.gd:273
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:254 planet/races/races.gd:738 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:275 planet/races/races.gd:765 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:364
 msgid "Flags in any order"
 msgstr "旗はどの順番でもOK"
 
-#: planet/races/races.gd:342
+#: planet/races/races.gd:364
 msgid "Against %s"
 msgstr "対 %s"
 
-#: planet/races/races.gd:343
+#: planet/races/races.gd:365
 msgid "Time to beat: %s"
 msgstr "目標タイム：%s"
 
-#: planet/races/races.gd:344
+#: planet/races/races.gd:366
 msgid "Your best: %s"
 msgstr "自己ベスト：%s"
 
-#: planet/races/races.gd:344
+#: planet/races/races.gd:366
 msgid "To win: %s"
 msgstr "賞品：%s"
 
-#: planet/races/races.gd:414
+#: planet/races/races.gd:437
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "%sは%d秒後にスタートします。逃げきって！"
 
-#: planet/races/races.gd:416
+#: planet/races/races.gd:439
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "好きな順番で旗を全部集めて、ラインに戻ろう"
 
-#: planet/races/races.gd:453
+#: planet/races/races.gd:476
 msgid "Go!"
 msgstr "スタート！"
 
-#: planet/races/races.gd:498
+#: planet/races/races.gd:523
 msgid "Back to the course"
 msgstr "コースに戻って"
 
-#: planet/races/races.gd:503
+#: planet/races/races.gd:528
 msgid "Race left"
 msgstr "レースをやめました"
 
-#: planet/races/races.gd:504
+#: planet/races/races.gd:529
 msgid "Come back to the board to try again"
 msgstr "もう一度走るには看板に戻ってください"
 
-#: planet/races/races.gd:580
+#: planet/races/races.gd:605
 msgid "Missed the gate"
 msgstr "ゲートを通っていません"
 
-#: planet/races/races.gd:629
+#: planet/races/races.gd:654
 msgid "All flags with %.1f s to spare!"
 msgstr "旗を全部集めました！残り%.1f秒！"
 
-#: planet/races/races.gd:631
+#: planet/races/races.gd:656
 msgid "You won! %.1f s ahead of %s"
 msgstr "勝ちました！%.1f秒差（%s）"
 
-#: planet/races/races.gd:631
+#: planet/races/races.gd:656
 msgid "%s was %.1f s faster"
 msgstr "%sのほうが%.1f秒速かった"
 
-#: planet/races/races.gd:632
+#: planet/races/races.gd:657
 msgid "Your best time"
 msgstr "自己ベスト"
 
-#: planet/races/races.gd:664
+#: planet/races/races.gd:689
 msgid "The time is up. One more try?"
 msgstr "時間切れです。もう一度やってみる？"
 
-#: planet/races/races.gd:664
+#: planet/races/races.gd:689
 msgid "%s is home. One more try?"
 msgstr "%sがゴールしました。もう一度やってみる？"
 
-#: planet/races/races.gd:738
+#: planet/races/races.gd:765
 msgid "You won: %s"
 msgstr "獲得：%s"
 
@@ -5549,28 +5549,28 @@ msgstr "発射台のロケットまで歩いて、[%s]を押して行き先を�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "エネルギーセル充電中：%s。ロケットのアップグレードで充電が速くなる。"
 
-#: scenes/slice_orbit.gd:583
+#: scenes/slice_orbit.gd:584
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "%sの塗料を発見！作業台のそばのロッカーで試そう。"
 
-#: scenes/slice_orbit.gd:605 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:606 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "マイルストーン：きれいなヘックス%d個！"
 
-#: scenes/slice_orbit.gd:684 scenes/slice_orbit.gd:690 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:685 scenes/slice_orbit.gd:691 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   作業台を開く"
 
-#: scenes/slice_orbit.gd:690 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:691 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1321
+#: scenes/slice_orbit.gd:1322
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1470 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1471 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -7006,7 +7006,7 @@ msgstr "今夜は数えてみたんだ、Lumi。途中でわからなくなっ�
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "実績を%d個解除。図鑑（{open_juno}）で見られる。"
 
-#: systems/achievements.gd:282 ui/subtitles.gd:888
+#: systems/achievements.gd:282 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
@@ -8084,11 +8084,11 @@ msgstr "%sの種を解放"
 msgid "Unlocks: %s"
 msgstr "解放：%s"
 
-#: systems/research.gd:786
+#: systems/research.gd:792
 msgid "New robot plans: %s. %s"
 msgstr "新しいロボットの設計図：%s。%s"
 
-#: systems/research.gd:791
+#: systems/research.gd:797
 msgid "Research complete: %s."
 msgstr "研究完了：%s。"
 
