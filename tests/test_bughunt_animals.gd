@@ -125,3 +125,48 @@ func test_animals_that_leave_are_gone_after_a_while() -> void:
 			fa._leave(a)
 			_frames(fa, 14.0)
 			assert_eq(fa.animals.size(), 0, "%s, %s" % [sp, "in front of the camera" if seen else "out of sight"])
+
+
+## When the first pigeon chose a roof or a lamp, the rest of the flock came down on the ground under it:
+## inside the house, several on one spot.
+func test_a_scared_flock_lands_on_free_ground_each_on_its_own_spot() -> void:
+	var fa := _fauna()
+	fa._lumi_pos = Vector3(-2, 0, 0)
+	for x: int in range(4, 30, 5):
+		for z: int in range(-20, 21, 5):
+			fa.space.add_disc(Vector2(x, z), 1.2)
+			fa.space.perches.append(Vector3(x, 6, z))
+	var up: int = 0
+	var bad: int = 0
+	var crowded: int = 0
+	for k: int in 40:
+		fa.animals.clear()
+		fa._rng.seed = 100 + k
+		for i: int in 5:
+			var b := _animal(fa, "pigeon", Vector3(0.3 * i, 0, 0.6 * (i % 2)), i)
+			b.state = Fauna.St.PECK
+		fa._take_off(fa.animals[0], true)
+		up += 1 if fa.animals[0].perch else 0
+		for i: int in range(1, 5):
+			var o: Fauna.Animal = fa.animals[i]
+			assert_eq(o.state, Fauna.St.FLY)
+			bad += 1 if fa.space.blocked(o.target, 0.05) else 0
+			for j: int in range(i):
+				crowded += 1 if o.target.distance_to(fa.animals[j].target) < 0.3 else 0
+	assert_gt(up, 4, "the first bird often picks a perch")
+	assert_eq(bad, 0, "no bird comes down in a house or a post")
+	assert_eq(crowded, 0, "and no two on one spot")
+
+
+## With no free ground anywhere a bird up on a lamp goes back up there; it used to land in the air at
+## the lamp's height and peck there.
+func test_a_perched_bird_with_nowhere_to_land_goes_back_to_its_perch() -> void:
+	var fa := _fauna()
+	fa._lumi_pos = Vector3(0, 0, 1)
+	fa.space.add_disc(Vector2.ZERO, 40.0)
+	var a := _animal(fa, "pigeon", Vector3(0, 2, 0))
+	a.state = Fauna.St.PERCH
+	a.perch = true
+	fa._take_off(a, true)
+	assert_true(a.perch, "it sits down up there again")
+	assert_eq(a.target, Vector3(0, 2, 0))

@@ -2031,10 +2031,13 @@ func _take_off(a: Animal, scared: bool) -> void:
 			p.y = _ground_y(p)
 			land = p
 			break
-	if land == Vector3.INF:
-		land = a.home
-	# [fauna2] Perching species often head for a lamp post or a roof edge instead.
+	var ground: Vector3 = land  # where the flock comes down, also when this one picks a perch
+	var sat: bool = a.perch
 	a.perch = false
+	if land == Vector3.INF:  # no room anywhere: back to where it was, up there too
+		land = a.pos if sat else a.home
+		a.perch = sat
+	# [fauna2] Perching species often head for a lamp post or a roof edge instead.
 	if _rng.randf() < float(PERCH_LIKE.get(a.like, 0.0)) * (1.4 if scared else 1.0):
 		var pr: Vector3 = _pick_perch(land, 10.0)
 		if pr != Vector3.INF:
@@ -2049,16 +2052,29 @@ func _take_off(a: Animal, scared: bool) -> void:
 		if a.sp == "ptarmigan":
 			RIME.snow(self, a.pos)
 		# The flock goes together.
+		var taken: Array[Vector3] = [land]
 		for o: Animal in animals:
 			if o != a and o.sp == a.sp and o.state != St.FLY and o.state != St.LEAVE and o.state != St.SOAR and o.pos.distance_to(a.pos) < 6.0:
+				o.target = _flock_spot(o, ground, taken)
+				o.perch = o.perch and o.target == o.pos
 				o.state = St.FLY
-				o.perch = false
-				o.target = land + Vector3(_rng.randf_range(-1.2, 1.2), 0, _rng.randf_range(-1.2, 1.2))
-				if not FaunaRules.spot_ok(f, _w(o.target), 0.3) or not spot_free(o.target, o.sp, o.kind, o, o.size):
-					o.target = land
-				o.target.y = _ground_y(o.target)
+				taken.append(o.target)
 				o.alt = 1.0
 				o.vel = away * _rng.randf_range(1.5, 2.5) + Vector3(_rng.randf_range(-0.5, 0.5), _rng.randf_range(3.0, 4.2), _rng.randf_range(-0.5, 0.5))
+
+
+## Where one of a flock comes down when it was scared up: its own free place near `ground` (INF: the
+## flock found none), else where it sat. It used to be the first bird's own spot, and when that was a
+## lamp or a roof, the ground under it: in the post or inside the house.
+func _flock_spot(o: Animal, ground: Vector3, taken: Array[Vector3]) -> Vector3:
+	if ground != Vector3.INF:
+		for k: int in 8:
+			var r: float = 1.2 + 0.2 * k
+			var p: Vector3 = ground + Vector3(_rng.randf_range(-r, r), 0, _rng.randf_range(-r, r))
+			p.y = _ground_y(p)
+			if taken.all(func(t: Vector3) -> bool: return t.distance_to(p) > 0.4) and FaunaRules.spot_ok(world.field, _w(p), 0.3) and spot_free(p, o.sp, o.kind, o, o.size):
+				return p
+	return o.pos
 
 
 ## Circling high: cradle cranes, soaring gulls. target = (radius, -, angular speed).
