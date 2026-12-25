@@ -1,19 +1,19 @@
 # Who does which job (Windows laptop, team/playtest)
 
 Written before a job starts, so nothing is done twice. Only the foreman of the laptop writes here. Branch of each job: `team/playtest-<name>`, from the newest `team/update-one`, pushed when it is ready.
-States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 02:00 (Central).
+States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 02:15 (Central).
 
 | No. | Name | Job | State |
 |---|---|---|---|
 | 0 | hand-ce28 | 30 minutes by hand on `ce28a6d89` | done: PASS |
 | Second | hand-update | Windows build of the newest `team/update-one` (`b1e8dd474`), saving, Gantry, frame rate, flight, 30 minutes by hand | `b1e8dd474`: PASS by hand (25 December). `406a3e753`: the build is first in the queue, then all scripted tests, then by hand |
 | A1 | clean-marks | Something new at each "Clean N%" step, the shared part | tested (129), in review |
-| A4 | ochre-finds | Ochre: 24 odd finds in the trash | pushed, waits for its tests |
-| A5 | base-wake | Waking a base, the shared part | pushed, waits for its tests |
-| A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | pushed, waits for its tests |
+| A4 | ochre-finds | Ochre: 24 odd finds in the trash | in review, waits for its tests |
+| A5 | base-wake | Waking a base, the shared part | in review, waits for its tests |
+| A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | in review, waits for its tests |
 | A14 | robot-character | Robots with a character | 125 of 126 pass, the last one (a time limit) is repaired and waits for its test |
-| A16 | anvil-small | Anvil: ten small systems, first half | pushed, waits for its tests |
-| A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | pushed, waits for its tests |
+| A16 | anvil-small | Anvil: ten small systems, first half | in review, waits for its tests |
+| A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | in review, waits for its tests |
 | A19 | collector | The text collector learns the new data files | merged by the lead |
 | A20 | sled-again | The hover-sled and Sled Post repairs | sled: 284 of 286 pass, the last fault is repaired and waits for its test; Sled Post: tested (243, one failure from a German word of another branch); both in review |
 | A21 | open-branches | The laptop's other open branches | done: all three merged by the lead |
@@ -56,6 +56,10 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | D6 | bugs-anvil | Anvil's chapters and machines, read | running |
 | D7 | bugs-late | The big late works on planets 2 to 5, read | running |
 | D13, D16 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | running |
+| A15 | night-shift | Anvil: Night shift, a finished chapter that needs its words | running |
+| F4 | asset-sources | Where every picture, model and sound comes from | running |
+| F5 | planet-six | A guide for whoever builds planet six | running |
+| G7, G8 | next-step | The small base card: easier to read, and one clear next step (pictures come with the drawn queue) | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7` and are untested by hand and in an exported game.
-Next: A2, A3 and B1 to B3 (after A1), A6 to A9 (after A5), A12, A13 (after A10), A15, A17, A22, B11 to B13 (after B10), F4, F5, G6 to G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
+Next: A2, A3 and B1 to B3 (after A1), A6 to A9 (after A5), A12, A13 (after A10), A17, A22, B11 to B13 (after B10), G6, G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
