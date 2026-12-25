@@ -699,6 +699,7 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 			cs.position = Vector3(0, 0.5, 0)
 			sb.add_child(cs)
 			m.add_child(sb)
+			YardArt.view_wall(m, Vector3(2.3, 2.15, 0.9), Vector3(0, 1.08, 0))
 			var sign_mi: MeshInstance3D = MachineArt.sign_post("workbench", 2.3).mi(0.15, "Sign")
 			sign_mi.position = Vector3(-1.4, 0, -0.3)
 			m.add_child(sign_mi)
@@ -707,6 +708,7 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 			m.name = "Locker"
 			YardModels.locker(m)
 			YardArt.solid(m, Vector3(1.3, 2.2, 0.75), Vector3(0, 1.1, 0), "LockerSolid")
+			YardArt.view_wall(m, Vector3(1.4, 2.4, 0.85), Vector3(0, 1.2, 0))
 		"bot_bay":
 			var bay := BotBay.new()
 			holder.add_child(bay)

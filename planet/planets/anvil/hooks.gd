@@ -19,5 +19,12 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	return land
 
 
+## The film's set for systems/finish_ahead.gd, drawn unseen while the last hexes are cleaned.
+static func rehearsal(host: Node, _ctx: Dictionary) -> Node:
+	var n: Node = (load("res://planet/planets/anvil/finish_rehearsal.gd") as GDScript).new()
+	host.add_child(n)
+	return n
+
+
 static func finish(world: Node, ctx: Dictionary) -> Node:
 	return AnvilFinish.hook(world, ctx)

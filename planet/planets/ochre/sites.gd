@@ -924,8 +924,10 @@ static func _hub_base(site: Node3D, stage: int, _restore: float, _rng: RandomNum
 		for k: int in 4:
 			KitProps.planter(b, KitMesh.xf(on_sand(Vector3(-9.0 + k * 3.0, 0, 11.0 if not start else 15.5))), 2.2, st)
 		if variant == "" or variant == "bench":
+			# Two short rows: one row of six was a fence up to the building south of it, its last
+			# panel stood in that wall, and Lumi got wedged behind it. Low, so he shows over them.
 			for k: int in 6:
-				KitProps.solar_panel(b, KitMesh.xf(Vector3(24.0, 0, -2.0 + k * 2.6), Vector3(0, 90, 0)), Vector2(2.4, 1.4), st, 1.2)
+				KitProps.solar_panel(b, KitMesh.xf(Vector3(24.0 + 3.2 * floorf(k / 3.0), 0, -2.0 + (k % 3) * 2.6), Vector3(0, 90, 0)), Vector2(2.4, 1.4), st, 0.5)
 		if not start:
 			b.decal("arrow", Vector2(1.6, 1.6), KitMesh.xf(Vector3(0, 0.07, 0), Vector3(-90, 0, 0)))
 			b.decal("chevrons", Vector2(3.0, 0.8), KitMesh.xf(Vector3(0, 0.07, 6.0), Vector3(-90, 0, 0)))

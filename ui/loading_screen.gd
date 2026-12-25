@@ -430,8 +430,8 @@ func _process(delta: float) -> void:
 				if _max_cpu_us > 100000:
 					print("[loader] a %.0f ms (cpu) frame; last build yield: %s" % [_max_cpu_us / 1000.0, BuildBudget.last_at])
 			_last_cpu_us = cpu
-	var real: float = delta / maxf(Engine.time_scale, 0.0001)  # [intro2] pacing in real seconds
-	real = minf(real, 0.1)
+	var whole: float = delta / maxf(Engine.time_scale, 0.0001)  # [intro2] pacing in real seconds
+	var real: float = minf(whole, 0.1)
 	_t += real
 	if not _fading_out and _alpha < 1.0:
 		_alpha = minf(1.0, _alpha + real / FADE_IN_S)
@@ -445,7 +445,7 @@ func _process(delta: float) -> void:
 			var st: int = ResourceLoader.load_threaded_get_status(_path, prog)
 			if prog.size() > 0:
 				target = maxf(target, 0.04 + 0.14 * float(prog[0]))
-			target = maxf(target, waiting(_t))
+			target = maxf(target, waiting((Time.get_ticks_msec() - _shown_ms) / 1000.0))  # not _t: it counts 0.1 s for a frame of 8 s
 			if st == ResourceLoader.THREAD_LOAD_LOADED and _alpha >= 1.0:
 				_stage = 2
 				target = maxf(target, 0.18)
@@ -513,7 +513,7 @@ func _process(delta: float) -> void:
 					print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
 			_fade_out(real, frame_us)
-	shown = progress_step(shown, target, real)
+	shown = progress_step(shown, target, whole)
 	_update_lumi(minf(real, ANIM_DT_MAX))
 	if _vignette:
 		_vignette.progress = shown

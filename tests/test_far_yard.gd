@@ -409,6 +409,7 @@ func test_earned_orbit_waits_for_the_pad_and_spends_its_one_welcome_there(
 	Settings.music_volume = 0.0 if score == "off" else 0.8
 	if score == "held":
 		Audio.hush_music("orbit_test")
+	deck.call("_fade_all", 0.0)  # a song from the test before would take the phrase's place
 	Audio._turn_wait = {}
 	Audio._turn_free_s = -100.0
 	Audio._sting_last = {}

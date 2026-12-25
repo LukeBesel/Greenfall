@@ -639,3 +639,21 @@ func test_the_map_counts_what_is_really_left_after_cleaning_and_a_load() -> void
 	await _tap("open_globe")
 	_nothing_up("Tab shuts the map")
 	assert_true(cells.apply_dict(saved))
+
+
+## With decorating unlocked "garden" can be used, but as a mode: remembered from an older save it was
+## started by every press, and Juno's window never opened.
+func test_a_remembered_mode_is_no_page() -> void:
+	await _close_all()
+	var flags := GameState.flags.duplicate(true)
+	var level: Variant = GameState.world.get("hub_level", 1)
+	GameState.world["hub_level"] = 9
+	assert_true(Decor.unlocked(), "decorating is there")
+	GameState.flags["juno_page"] = "garden"
+	await _tap("open_juno")
+	assert_true(_hub().is_open, "Juno opens")
+	assert_eq(_hub().page, _hub().pages()[0], "on his first page")
+	await _tap("open_juno")
+	await _close_all()
+	GameState.world["hub_level"] = level
+	GameState.flags = flags

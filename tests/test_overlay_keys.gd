@@ -567,6 +567,24 @@ func test_first_cleanup_returns_to_the_same_assignment_after_reading_the_find() 
 
 ## Lucas, 23 Dec: "boost like sprint for minecraft ... double tap w", with the real key and Lumi's
 ## own motor. Small steps nudged one after the other at the bench must not set it off.
+## The old radio lifts the view to the sky for 5.7 s. E again in that time left the lens view on for good.
+func test_a_second_look_at_the_sky_gives_the_view_back() -> void:
+	await _close_all()
+	var cam: SphereCam = _so().cam
+	var eggs: EasterEggs = _world.get("eggs") as EasterEggs
+	assert_not_null(eggs, "the home base has its curiosities")
+	if eggs == null:
+		return
+	cam.lens_view = false
+	eggs.call("_look_up")
+	await get_tree().create_timer(1.5).timeout
+	assert_true(cam.lens_view, "the view is up")
+	eggs.call("_look_up")
+	await get_tree().create_timer(6.5).timeout
+	assert_false(cam.lens_view, "and the player has his own view back")
+	cam.lens_view = false
+
+
 func test_double_tap_w_boosts_and_small_steps_do_not() -> void:
 	await _close_all()
 	var pilot: Patch = _world.get("patch")
