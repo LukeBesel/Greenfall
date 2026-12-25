@@ -377,7 +377,8 @@ func test_the_chart_is_marked_once_and_closes() -> void:
 func test_a_chart_torn_away_lets_the_game_go_on() -> void:
 	var world: World = _world()
 	var chart: CanvasLayer = _chart()
-	chart.free()  # while its shores are still being followed
+	remove_child(chart)  # while its shores are still being followed: it waits for them on its way out
+	chart.free()
 	assert_true(world.hud.visible)
 	chart = _chart()
 	chart.open(3, false, false)

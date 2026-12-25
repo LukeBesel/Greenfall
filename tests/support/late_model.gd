@@ -149,7 +149,7 @@ func _judge(root: Node3D, what: String) -> int:
 			heart += at * (sum / v.size()) * v.size()
 			corners += v.size()
 			high = maxf(high, box.end.y)
-			if box.position.y < FOOT:
+			if box.position.y < FOOT and g.name != &"Halo":  # the glow round a lamp is no part of the building
 				for p: Vector3 in v:
 					var q: Vector3 = at * p
 					if q.y < FOOT:
