@@ -12610,11 +12610,19 @@ msgstr "加载中"
 msgid "Warming up"
 msgstr "预热中"
 
-#: ui/loading_screen.gd:733
+#: ui/loading_screen.gd:743
 msgid "The first start takes longer. After that it is quick."
 msgstr "首次启动需要更长时间，之后会很快。"
 
-#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:745
+msgid "The first visit takes longer."
+msgstr "首次到访需要更长时间。"
+
+#: ui/loading_screen.gd:745
+msgid "The picture may stand still."
+msgstr "画面可能会静止。"
+
+#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "首次进入轨道"
 
@@ -39201,6 +39209,9 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "The first visit takes longer. The picture may stand still for a while."
+#~ msgstr "首次到访需要更长时间，画面可能会静止一会儿。"
 
 #~ msgid "Makes the neatest heaps on Ochre."
 #~ msgstr "堆得出 Ochre 上最整齐的沙堆。"

@@ -141,3 +141,16 @@ func test_what_a_planet_shows_later_is_made_in_play() -> void:
 			for text: String in own["later_layouts"][key]:
 				assert_eq("%x" % (ShaderPreheat.box_of(text.hex_to_int()).surface_get_format(0) & 0x7ffffffff), text, key)
 	assert_has(PlanetFiles.read("tidewell", "preload.json")["later_shaders"] as Array, "res://art/shaders/fauna_sea.gdshader")
+
+
+func test_a_first_visit_says_that_it_takes_longer() -> void:
+	var was: Array[bool] = [ShaderPreheat.first_time, ShaderPreheat.first_visit]
+	ShaderPreheat.first_time = false
+	ShaderPreheat.first_visit = false
+	assert_eq(Loader.first_words().size(), 0)
+	ShaderPreheat.first_visit = true
+	assert_string_contains(Loader.first_words()[0], "first visit")
+	ShaderPreheat.first_time = true
+	assert_string_contains(Loader.first_words()[0], "first start")  # never both
+	ShaderPreheat.first_time = was[0]
+	ShaderPreheat.first_visit = was[1]

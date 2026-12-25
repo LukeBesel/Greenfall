@@ -12610,11 +12610,19 @@ msgstr "読み込み中"
 msgid "Warming up"
 msgstr "ウォームアップ中"
 
-#: ui/loading_screen.gd:733
+#: ui/loading_screen.gd:743
 msgid "The first start takes longer. After that it is quick."
 msgstr "初回の起動は時間がかかります。次回からはすぐに始まります。"
 
-#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:745
+msgid "The first visit takes longer."
+msgstr "初めての訪問は時間がかかります。"
+
+#: ui/loading_screen.gd:745
+msgid "The picture may stand still."
+msgstr "画面が止まることがあります。"
+
+#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "初めての軌道飛行"
 
@@ -39201,6 +39209,9 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "The first visit takes longer. The picture may stand still for a while."
+#~ msgstr "初めて訪れるときは時間がかかります。しばらく画面が止まることがあります。"
 
 #~ msgid "Makes the neatest heaps on Ochre."
 #~ msgstr "Ochreでいちばんきれいな砂山を作る。"

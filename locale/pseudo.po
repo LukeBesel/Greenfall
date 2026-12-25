@@ -12640,11 +12640,19 @@ msgstr "[Ļôàðîñĝ ~]"
 msgid "Warming up"
 msgstr "[Ŵàŕmîñĝ ûþ ~]"
 
-#: ui/loading_screen.gd:733
+#: ui/loading_screen.gd:743
 msgid "The first start takes longer. After that it is quick."
 msgstr "[Ţĥé ƒîŕšţ šţàŕţ ţàķéš ļôñĝéŕ. Àƒţéŕ ţĥàţ îţ îš qûîçķ. ~~~~~~~~~~~~~~~~]"
 
-#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:745
+msgid "The first visit takes longer."
+msgstr "[Ţĥé ƒîŕšţ vîšîţ ţàķéš ļôñĝéŕ. ~~~~~~~]"
+
+#: ui/loading_screen.gd:745
+msgid "The picture may stand still."
+msgstr "[Ţĥé þîçţûŕé màý šţàñð šţîļļ. ~~~~~~~]"
+
+#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "[Fîŕšţ ôŕbîţ ~]"
 

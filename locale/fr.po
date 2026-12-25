@@ -12643,11 +12643,19 @@ msgstr "Chargement"
 msgid "Warming up"
 msgstr "Préchauffage"
 
-#: ui/loading_screen.gd:733
+#: ui/loading_screen.gd:743
 msgid "The first start takes longer. After that it is quick."
 msgstr "Le premier démarrage est plus long. Ensuite, c'est rapide."
 
-#: ui/loading_screen.gd:762 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:745
+msgid "The first visit takes longer."
+msgstr "La première visite est plus longue."
+
+#: ui/loading_screen.gd:745
+msgid "The picture may stand still."
+msgstr "L'image peut rester figée."
+
+#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Première orbite"
 
@@ -39235,6 +39243,9 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "The first visit takes longer. The picture may stand still for a while."
+#~ msgstr "La première visite est plus longue. L'image peut rester figée un moment."
 
 #~ msgid "Makes the neatest heaps on Ochre."
 #~ msgstr "Fait les tas les plus soignés d'Ochre."

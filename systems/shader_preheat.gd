@@ -30,6 +30,9 @@ const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scen
 ## True while the shaders compile for the first time (minutes on a slow machine): the loading
 ## screen may say so.
 static var first_time: bool = false
+## True while a planet is made ready that this computer has not drawn before. An old Intel Mac stands
+## still for up to 13 s at a time then, so the loading screen says that this is normal and only once.
+static var first_visit: bool = false
 ## Kept for good: a shader and its pipelines go with their last user, and some of these are first
 ## used long after the start (an animal, a robot).
 static var _held: Array[Resource] = []
@@ -60,9 +63,11 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
+	first_visit = false
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
+	first_visit = p_planet != "" and not FileAccess.file_exists(_visited(p_planet))
 	if _ready:
 		if _planet not in _planets_done:
 			_share = 0.0
@@ -90,6 +95,15 @@ static func finish() -> void:
 	release()
 	if _go and not _ready and BuildBudget.active():
 		await _wait(func() -> bool: return _ready)
+	if first_visit and BuildBudget.active():  # not when the player quit meanwhile
+		var note := FileAccess.open(_visited(_planet), FileAccess.WRITE)
+		if note:
+			note.close()
+
+
+## The note that this computer has drawn a planet. It lies with the shaders, so that it goes with them.
+static func _visited(id: String) -> String:
+	return "%s/visited_%s_%s" % [CACHE, id, RenderingServer.get_current_rendering_method()]
 
 
 ## Waits for `work` as part of the build, MAX_MS at most. Its frames count as the build's: without them
