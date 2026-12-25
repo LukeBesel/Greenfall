@@ -86,3 +86,18 @@ func test_the_question_answers_once_and_gives_the_focus_back() -> void:
 	assert_true(b.has_focus())
 	await get_tree().process_frame
 	assert_false(is_instance_valid(box))
+
+
+## Pause on Start, or on a key of the player's own, did nothing while a question stood on the screen.
+func test_the_pause_key_answers_with_the_safe_one() -> void:
+	var box := ChoiceBox.ask("Trees", "Text", ["Not now", "Fetch"], true)
+	watch_signals(box)
+	assert_true(get_tree().paused)
+	var ev := InputEventJoypadButton.new()
+	ev.button_index = JOY_BUTTON_START
+	ev.pressed = true
+	assert_true(ev.is_action("pause"))
+	box._input(ev)
+	assert_signal_emitted_with_parameters(box, "chosen", [0])
+	assert_false(get_tree().paused, "and the game goes on")
+	await get_tree().process_frame

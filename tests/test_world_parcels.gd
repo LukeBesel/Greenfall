@@ -104,6 +104,23 @@ func test_not_now_is_taken_for_an_answer() -> void:
 	p.free()
 
 
+## The question opened six seconds after a flight or Continue (third Mac, 25 Dec).
+func test_nobody_is_asked_right_after_an_arrival() -> void:
+	var p: WorldParcels = autofree(WorldParcels.new())
+	var t: float = 0.0
+	while not p._may_ask(0.5, true):
+		t += 0.5
+		assert_lt(t, 200.0)
+		if t >= 200.0:
+			return
+	assert_gt(t, 60.0, "first he looks round")
+	assert_false(p._may_ask(0.5, false), "something is going on")
+	assert_false(p._may_ask(0.5, true), "and the quiet starts anew")
+	p._landed = 0.0  # a flight
+	for k: int in 40:
+		assert_false(p._may_ask(0.5, true))
+
+
 ## Lumi flew back to the old planet, took the rocket on to another base there and saved: after Continue the
 ## goal card was empty, and nothing said where the pieces are.
 func test_away_from_the_old_home_base_the_card_says_where_to_go() -> void:
