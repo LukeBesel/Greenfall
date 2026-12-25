@@ -102,6 +102,7 @@ func open(boxes: Array[Dictionary], text: Dictionary, newest: int = -1) -> void:
 	foot.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	rows.add_child(foot)
 	rows.add_child(PromptLabel.new(tr("{interact}  [k]/ Esc  [/k]close"), 13, Color(PRINT, 0.75)))
+	MouseClose.inline(rows, tr("Close"), close)
 	is_open = true
 	_hidden_hud = HoloFrame.hide_hud(get_tree(), layer)
 	get_tree().paused = true
@@ -136,7 +137,14 @@ func close() -> void:
 	queue_free()
 
 
+## With the mouse alone a right click is "use", which closes the card too.
+func _input(event: InputEvent) -> void:
+	if is_open and MouseClose.leaves(event):
+		get_viewport().set_input_as_handled()
+		close()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and (event.is_action_pressed("interact") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()

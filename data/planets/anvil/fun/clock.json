@@ -38,7 +38,7 @@
     "full": {"text": "A full card. Forty years were needed. The machine rounds up."}
   },
 
-  "clocked_in": [{"lumi": "I have a job. The company closed forty years ago."}, {"juno": "Then nobody can fire you."}],
+  "clocked_in": [{"lumi": "I have a job. The company closed three hundred years ago."}, {"juno": "Then nobody can fire you."}],
   "clocked_in_late": [{"lumi": "I've worked here for weeks. Now it counts."}, {"juno": "They'll owe you nothing at all."}],
   "award": {"line": "Long-service award: one brass clock. It is standing by the gate. Nobody made a speech."},
   "award_far": {"line": "The card is full. The long-service award is waiting by the clock at Cinder Gate."},
@@ -51,7 +51,6 @@
   "tannoy_answer": {"line": "A long crackle. Then: Thank you, Mr Crabbe. No hurry."},
   "locker": {"line": "A locker by the yard's edge swings open. The name on the door is nearly right."},
   "locker_look": {"line": "A jacket for someone three times his size, and a tin of good screws for the new one."},
-  "locker_chat": [{"lumi": "L, O, O, M, I, E. I'll answer to that."}],
   "menu": {"line": "A lamp comes on over the canteen board. Today's menu is up."},
 
   "page": {
@@ -64,7 +63,7 @@
     {"name": "TODAY: AS YESTERDAY", "title": "Canteen, today", "body": "As yesterday.\n\nYesterday: see the day before."},
     {"name": "TODAY: SOUP (HOT)", "title": "Canteen, today", "body": "Soup, hot.\n\nIt is poured at 1,400 degrees. Bring your own spoon. Bring a spare."},
     {"name": "TODAY: NUTS", "title": "Canteen, today", "body": "Nuts.\nBolts on request.\n\nWashers are for guests."},
-    {"name": "TODAY: CLOSED", "title": "Canteen, today", "body": "Closed for a short break.\n\nBack in ten minutes. (Signed: the cook. Forty years ago.)"}
+    {"name": "TODAY: CLOSED", "title": "Canteen, today", "body": "Closed for a short break.\n\nBack in ten minutes. (Signed: the cook. Three hundred years ago.)"}
   ],
 
   "slip": {

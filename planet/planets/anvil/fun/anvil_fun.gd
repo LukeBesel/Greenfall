@@ -284,10 +284,17 @@ func free_to_play() -> bool:
 	return events == null or events.active.is_empty()
 
 
-## Whether something nobody asked for may say a word now.
+## Whether something nobody asked for may say a word now: by the game's own rule for that (Banter),
+## which also waits for WREN, for Juno's own moments and for a lesson.
 func may_talk() -> bool:
 	var bar: Subtitles = Subtitles.current
-	return _talk_t <= 0.0 and free_to_play() and is_instance_valid(bar) and bar.story_toast_ready() and not Subtitles.chat_up
+	var banter: Banter = _banter()
+	return _talk_t <= 0.0 and free_to_play() and banter != null and banter.hands_free() \
+			and is_instance_valid(bar) and bar.story_toast_ready() and not Subtitles.chat_up
+
+
+func _banter() -> Banter:
+	return world.get_node_or_null("Banter") as Banter
 
 
 ## One line on the message bar. unasked: only when nobody is speaking; false when it had to wait.
@@ -302,15 +309,11 @@ func say(text: String, unasked: bool = false) -> bool:
 ## A thought of Lumi's or a word of Juno's over their heads: [{"lumi": ".."}, {"juno": ".."}], in
 ## English (tr() is done for you). False when they are not free to chat.
 func chat(beats: Array) -> bool:
-	var banter: Banter = world.get_node_or_null("Banter") as Banter
-	if banter == null or not banter.playing.is_empty() or not banter.play_free() or not may_talk():
-		return false
 	if not Glim.is_found():
 		beats = beats.filter(func(b: Dictionary) -> bool: return b.has("lumi"))
-	if beats.is_empty():
+	if beats.is_empty() or not may_talk() or not _banter().aside({"id": "anvil_fun", "beats": beats}):
 		return false
 	_talk_t = TALK_GAP_S
-	banter.play({"id": "anvil_fun", "beats": beats})
 	return true
 
 

@@ -31,7 +31,7 @@
   {"id": "far_least", "of": "far", "who": "least", "max": 90, "among": 4, "clear": 4, "kin": "far", "lines": [{"line": "Never strayed far from the pad. Somebody has to mind the house."}]},
   {"id": "lumi", "of": "lumi", "min": 30, "clear": 5, "kin": "lumi", "lines": [{"line": "Spent the most time near Lumi. Says it was on the way."}, {"line": "Was always somewhere near Lumi. This counts as work."}]},
   {"id": "mates", "of": "mates", "min": 60, "clear": 5, "kin": "mates", "lines": [{"line": "Best company. Stood next to a colleague longer than anyone."}]},
-  {"id": "fill", "of": "fill", "min": 0.75, "clear": 0.03, "jobs": ["clean"], "kin": "fill", "lines": [{"line": "Fullest hopper when the shift ended. Not a crumb lost."}]},
+  {"id": "fill", "of": "fill", "min": 0.75, "clear": 0.03, "jobs": ["clean"], "kin": "fill", "lines": [{"line": "Fullest load when the shift ended. Not a crumb lost."}]},
   {"id": "newest", "of": "order", "min": 0, "needs_new": true, "kin": "age", "lines": [{"line": "Newest here. Welcome."}]},
   {"id": "oldest", "of": "order", "who": "least", "first": true, "kin": "age", "lines": [{"line": "Longest in this crew. Knows where everything was."}, {"line": "Was here before the rest of them. Does not mention it."}]},
   {"id": "tier", "of": "tier", "min": 1, "first": true, "kin": "tier", "lines": [{"line": "Best kept machine in the crew. Even the bolts match."}]},
