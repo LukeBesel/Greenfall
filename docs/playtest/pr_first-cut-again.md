@@ -26,7 +26,7 @@ Requested by Lucas
 
 ## How it was tested
 
-RESULTS
+**Not run yet**: the tests wait in the queue of this laptop.
 
 ## UNTESTED
 
