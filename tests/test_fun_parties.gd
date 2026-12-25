@@ -78,6 +78,18 @@ func test_a_save_keeps_it() -> void:
 	assert_false(TownEvenings.waiting(9), "a save from before this loads as it is")
 
 
+## The waltz takes the place of the game's music: it goes with the Music slider, as at the jukebox.
+func test_the_waltz_is_music_and_no_sound_effect() -> void:
+	var te := TownEvenings.new()
+	add_child_autofree(te)
+	te.set_process(false)
+	te.party = Node3D.new()
+	te.add_child(te.party)
+	te._start_music()
+	assert_eq(str(te._music.bus), "Jukebox")
+	te._end_music(false)
+
+
 func test_models_build() -> void:
 	var c: Dictionary = TownEvenings.cfg()
 	for id: String in c["towns"]:
