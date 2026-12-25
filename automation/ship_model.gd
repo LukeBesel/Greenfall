@@ -126,6 +126,18 @@ static func _load() -> void:
 	_subs = _pts.get("subs", {})
 
 
+## In play, before the first ship is built (RobotsAhead): its file is read on a thread of its own, not in
+## the ship's frame.
+static func fetch() -> void:
+	if not _parts.is_empty() or not FileLine.ask(MODEL_PATH):
+		return
+	while FileLine.busy(MODEL_PATH):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	var file: Resource = FileLine.take(MODEL_PATH)  # held until _load() has the meshes
+	_load()
+	file = null
+
+
 static func points() -> Dictionary:
 	_load()
 	return _pts

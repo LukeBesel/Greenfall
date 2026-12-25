@@ -1,5 +1,5 @@
 extends GutTest
-## A find or a cosmetic seen for the first time must not stop the game while its shader is made (a hat's cloth
+## A find, a cosmetic or the rocket seen for the first time must not stop the game while its shader is made (a hat's cloth
 ## did, for 5.6 s, 23 Dec 2026): all of them are in data/shader_preheat.json, and in the part made in play.
 
 const Audit := preload("res://tools/scene_freezes/find_audit.gd")
@@ -7,7 +7,7 @@ const Audit := preload("res://tools/scene_freezes/find_audit.gd")
 
 func test_every_find_and_cosmetic_is_prepared() -> void:
 	var missing: Dictionary = Audit.missing(self)
-	assert_eq(missing.keys(), [], "run tools/scene_freezes/find_audit.tscn -- --write")
+	assert_eq(missing.keys(), [], "run tools/scene_freezes/find_audit.tscn -- --write\n%s" % "\n".join(Audit.lines(missing)))
 
 
 func test_what_the_finds_need_waits_until_the_game_has_loaded() -> void:

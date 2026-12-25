@@ -24,7 +24,7 @@ func test_machines_stand_alone() -> void:
 		var shown: Node3D = make.call()
 		add_child_autofree(shown)
 		assert_gt(shown.find_children("*", "MeshInstance3D", true, false).size(), 0, shown.name)
-	assert_eq(RobotsAhead.machines().size(), 6)
+	assert_eq(RobotsAhead.machines().size(), 6 if Hub.rocket_built() else 7)
 
 
 ## The light over a new machine is copied by hand: the same pipelines as the real one's.
@@ -78,3 +78,15 @@ func test_parts_read_ahead_are_the_parts_read_at_once() -> void:
 		assert_eq((RobotVisual._wparts[part] as Mesh).get_aabb(), (at_once[part] as Mesh).get_aabb(), part)
 	RobotVisual._load_wparts()
 	assert_not_null(RobotVisual._lamp_mat)
+
+
+func test_the_rocket_read_ahead_is_the_one_read_at_once() -> void:
+	ShipModel._load()
+	var at_once: Dictionary = ShipModel._parts.duplicate()
+	ShipModel._parts.clear()
+	await ShipModel.fetch()
+	assert_eq(ShipModel._parts.keys(), at_once.keys())
+	for part: String in ShipModel._parts:
+		assert_eq((ShipModel._parts[part]["mesh"] as Mesh).get_aabb(), (at_once[part]["mesh"] as Mesh).get_aabb(), part)
+		assert_eq(ShipModel._parts[part]["pos"], at_once[part]["pos"], part)
+	assert_false(FileLine.busy(ShipModel.MODEL_PATH), "nothing is left on its way")
