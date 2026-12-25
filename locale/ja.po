@@ -5181,7 +5181,7 @@ msgid "Dirty"
 msgstr "汚れあり"
 
 #: robots/sphere/command_overlay.gd:741 ui/globe_view.gd:282 ui/hud.gd:827
-#: ui/settings_panel.gd:1302 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
+#: ui/settings_panel.gd:1356 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "きれい"
 
@@ -6493,7 +6493,7 @@ msgstr "クルーがベールを燃やす間に、金属を拾ってパーツを
 msgid "Stack another bale or take this one to the scale."
 msgstr "もう1個積むか、このベールをはかりへ運ぼう。"
 
-#: story/objectives.gd:4428 ui/settings_panel.gd:1277
+#: story/objectives.gd:4428 ui/settings_panel.gd:1331
 msgid "Carry your bale to the scale by the bin."
 msgstr "ベールをゴミ箱のそばのはかりへ運ぼう。"
 
@@ -6624,14 +6624,14 @@ msgstr "信号%d%%。WRENの声がはっきりしてきた。"
 
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
 #: ui/close_button.gd:40 ui/document_view.gd:54 ui/document_view.gd:95
-#: ui/globe_view.gd:378 ui/juno_hub.gd:534 ui/juno_hub.gd:535
+#: ui/globe_view.gd:378 ui/juno_hub.gd:542 ui/juno_hub.gd:543
 #: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:430
 #: ui/rocket_picker.gd:104 ui/telescope_view.gd:393 ui/tunes_picker.gd:352
 #: ui/version_choice.gd:22
 msgid "Close"
 msgstr "閉じる"
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:627
+#: story/story_pause.gd:30 ui/tunes_picker.gd:628
 msgid "Paused"
 msgstr "一時停止"
 
@@ -7141,7 +7141,7 @@ msgstr "依頼%d件で解放"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:983 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:912
+#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:913
 msgid "Locked"
 msgstr "ロック中"
 
@@ -7865,21 +7865,21 @@ msgid "Dec"
 msgstr "12月"
 
 #: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1468 tools/ui_audit_run.gd:1469
-#: ui/settings_panel.gd:388 ui/settings_panel.gd:508
+#: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "Low"
 msgstr "低"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:388 ui/settings_panel.gd:508
-#: ui/settings_panel.gd:1009
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:439 ui/settings_panel.gd:566
+#: ui/settings_panel.gd:1061
 msgid "Medium"
 msgstr "中"
 
 #: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1468 tools/ui_audit_run.gd:1469
-#: ui/settings_panel.gd:388 ui/settings_panel.gd:508
+#: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "High"
 msgstr "高"
 
-#: systems/quality_detect.gd:160 ui/settings_panel.gd:388 ui/settings_panel.gd:508
+#: systems/quality_detect.gd:160 ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "Ultra"
 msgstr "最高"
 
@@ -8509,7 +8509,7 @@ msgid "Scan %d times with Juno"
 msgstr "Junoで%d回スキャンする"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:529 ui/key_hints.gd:19 ui/key_hints.gd:22
+#: ui/juno_hub.gd:534 ui/key_hints.gd:19 ui/key_hints.gd:22
 #: ui/key_hints.gd:31 ui/locker_panel.gd:305 ui/mouse_bar.gd:13
 #: data/glim.json:name
 msgid "Juno"
@@ -8860,7 +8860,7 @@ msgstr "予約する"
 #: tools/walk_pad_title.gd:114 ui/bench_lists.gd:497 ui/fabricator_panel.gd:485
 #: ui/letter_grid.gd:96 ui/lumi_builder.gd:224 ui/profile_picker.gd:358
 #: ui/profile_picker.gd:430 ui/profile_picker.gd:465 ui/profile_picker.gd:484
-#: ui/settings_panel.gd:277
+#: ui/settings_panel.gd:299
 msgid "Cancel"
 msgstr "キャンセル"
 
@@ -8963,7 +8963,7 @@ msgid "Settings"
 msgstr "設定"
 
 #: tools/title_walk.gd:281 ui/key_names.gd:14 ui/licenses_page.gd:49
-#: ui/profile_picker.gd:61 ui/settings_panel.gd:277 ui/system_map.gd:921
+#: ui/profile_picker.gd:61 ui/settings_panel.gd:299 ui/system_map.gd:921
 #: ui/world_picker.gd:55
 msgid "Back"
 msgstr "戻る"
@@ -9019,7 +9019,7 @@ msgid "Fly"
 msgstr "飛ぶ"
 
 #: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:499
-#: ui/profile_picker.gd:358 ui/tunes_picker.gd:623
+#: ui/profile_picker.gd:358 ui/tunes_picker.gd:624
 msgid "Play"
 msgstr "プレイ"
 
@@ -9102,7 +9102,7 @@ msgstr "カメラがLumiに合わせて回る"
 #: ui/bench_bots.gd:710 ui/bench_lists.gd:98 ui/bench_lists.gd:110
 #: ui/bench_lists.gd:119 ui/colorblind_palette.gd:24 ui/fabricator_panel.gd:318
 #: ui/photo_mode.gd:385 ui/photo_panel.gd:274 ui/photo_panel.gd:276
-#: ui/photo_panel.gd:314 ui/settings_panel.gd:1162
+#: ui/photo_panel.gd:314 ui/settings_panel.gd:1214
 msgid "Off"
 msgstr "オフ"
 
@@ -9512,7 +9512,7 @@ msgstr "%d秒ごとに手の空いたロボットを探し、無料で移動。�
 #: ui/bench_bots.gd:710 ui/bench_lists.gd:98 ui/bench_lists.gd:99
 #: ui/bench_lists.gd:110 ui/bench_lists.gd:119 ui/fabricator_panel.gd:318
 #: ui/photo_panel.gd:274 ui/photo_panel.gd:276 ui/photo_panel.gd:314
-#: ui/settings_panel.gd:1162
+#: ui/settings_panel.gd:1214
 msgid "On"
 msgstr "オン"
 
@@ -9541,8 +9541,8 @@ msgstr "強化後は積立が%s足りない。"
 msgid "This base"
 msgstr "この基地"
 
-#: ui/bench_lists.gd:19 ui/juno_hub.gd:529 ui/key_hints.gd:128
-#: ui/photo_mode.gd:370 ui/photo_mode.gd:416 ui/settings_panel.gd:1302
+#: ui/bench_lists.gd:19 ui/juno_hub.gd:534 ui/key_hints.gd:128
+#: ui/photo_mode.gd:370 ui/photo_mode.gd:416 ui/settings_panel.gd:1356
 #: ui/upgrades_panel.gd:32
 msgid "Lumi"
 msgstr "Lumi"
@@ -9930,8 +9930,8 @@ msgstr "統計"
 msgid "Curiosities"
 msgstr "珍品"
 
-#: ui/codex_screen.gd:24 ui/tunes_picker.gd:441 ui/tunes_picker.gd:507
-#: ui/tunes_picker.gd:629
+#: ui/codex_screen.gd:24 ui/tunes_picker.gd:442 ui/tunes_picker.gd:508
+#: ui/tunes_picker.gd:630
 msgid "Collection"
 msgstr "コレクション"
 
@@ -10350,11 +10350,11 @@ msgstr "ベールボーナス"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "新しいデザインを解放"
 
-#: ui/design_toast.gd:75 ui/tunes_picker.gd:959
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:960
 msgid "Wear it at the Locker"
 msgstr "ロッカーで着替えよう"
 
-#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:623
+#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:624
 msgid "1 PLAY"
 msgstr "残り1回"
 
@@ -10415,7 +10415,7 @@ msgstr "基地のCDプレーヤーを使うか、Junoの「ミュージック」
 msgid "Hidden under the trash in %s"
 msgstr "%sのゴミの下に隠れている"
 
-#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:599
+#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:600
 msgid "Found on %s"
 msgstr "%sで見つかる"
 
@@ -10447,11 +10447,11 @@ msgstr "再生中：%s（%s）"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CDケース  ·  傷あり、各1回だけ再生  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:736
+#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:737
 msgid "Play once: %s"
 msgstr "1回だけ再生：%s"
 
-#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:627
+#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:628
 msgid "NOW PLAYING"
 msgstr "再生中"
 
@@ -10528,7 +10528,7 @@ msgid "Photos you take in photo mode show up here."
 msgstr "フォトモードで撮った写真がここに並ぶ。"
 
 #: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
-#: ui/settings_panel.gd:618
+#: ui/settings_panel.gd:676
 msgid "Photo mode"
 msgstr "フォトモード"
 
@@ -10753,7 +10753,7 @@ msgstr "適用"
 msgid "Design %d / %d"
 msgstr "デザイン %d / %d"
 
-#: ui/glim_panel.gd:511 ui/glim_panel.gd:680 ui/tunes_picker.gd:959
+#: ui/glim_panel.gd:511 ui/glim_panel.gd:680 ui/tunes_picker.gd:960
 msgid "Equipped"
 msgstr "装備中"
 
@@ -10765,7 +10765,7 @@ msgstr "装備する"
 msgid "Wear hat"
 msgstr "帽子をかぶる"
 
-#: ui/glim_panel.gd:550 ui/glim_panel.gd:790 ui/tunes_picker.gd:922
+#: ui/glim_panel.gd:550 ui/glim_panel.gd:790 ui/tunes_picker.gd:923
 msgid "Remove hat"
 msgstr "帽子を脱ぐ"
 
@@ -10777,15 +10777,15 @@ msgstr "前の帽子"
 msgid "Next hat"
 msgstr "次の帽子"
 
-#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:777
+#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:778
 msgid "Forward"
 msgstr "前向き"
 
-#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:777
+#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:778
 msgid "Backward"
 msgstr "後ろ向き"
 
-#: ui/glim_panel.gd:611 ui/tunes_picker.gd:910
+#: ui/glim_panel.gd:611 ui/tunes_picker.gd:911
 msgid "Find hats in the trash."
 msgstr "ゴミの中から帽子を探そう。"
 
@@ -10814,7 +10814,7 @@ msgid "Shell"
 msgstr "外装"
 
 #: ui/glim_panel.gd:743 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:933 ui/tunes_picker.gd:939
+#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:934 ui/tunes_picker.gd:940
 msgid "Glow"
 msgstr "発光"
 
@@ -11169,7 +11169,7 @@ msgstr "道"
 msgid "Finish"
 msgstr "終わらせる"
 
-#: ui/juno_hub.gd:109 ui/juno_hub.gd:533 ui/rocket_picker.gd:291
+#: ui/juno_hub.gd:109 ui/juno_hub.gd:541 ui/rocket_picker.gd:291
 #: ui/system_map.gd:928
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  決定"
@@ -11227,7 +11227,7 @@ msgstr "加速"
 msgid "jump"
 msgstr "ジャンプ"
 
-#: ui/key_names.gd:14 ui/settings_panel.gd:276
+#: ui/key_names.gd:14 ui/settings_panel.gd:298
 msgid "Confirm"
 msgstr "決定"
 
@@ -11510,7 +11510,7 @@ msgstr "Aa"
 msgid "Erase"
 msgstr "消す"
 
-#: ui/licenses_page.gd:38 ui/settings_panel.gd:967
+#: ui/licenses_page.gd:38 ui/settings_panel.gd:1019
 msgid "Licenses"
 msgstr "ライセンス"
 
@@ -12023,8 +12023,8 @@ msgstr "フォトモードは着陸後にまた使えます。"
 msgid "Photo mode opens again after this scene."
 msgstr "フォトモードはこのシーンのあとでまた使えます。"
 
-#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:584
-#: ui/settings_panel.gd:956
+#: ui/photo_mode.gd:363 ui/photo_mode.gd:416 ui/settings_panel.gd:642
+#: ui/settings_panel.gd:1008
 msgid "Camera"
 msgstr "カメラ"
 
@@ -12032,7 +12032,7 @@ msgstr "カメラ"
 msgid "Mode"
 msgstr "モード"
 
-#: ui/photo_mode.gd:365 ui/settings_panel.gd:957
+#: ui/photo_mode.gd:365 ui/settings_panel.gd:1009
 msgid "Field of view"
 msgstr "視野角"
 
@@ -12149,19 +12149,19 @@ msgstr "Greenfallスタンプ"
 msgid "Resolution"
 msgstr "解像度"
 
-#: ui/photo_mode.gd:869
+#: ui/photo_mode.gd:870
 msgid "Photo failed. Try again."
 msgstr "撮影に失敗しました。もう一度お試しください。"
 
-#: ui/photo_mode.gd:878
+#: ui/photo_mode.gd:879
 msgid "Couldn't save the photo (%s)."
 msgstr "写真を保存できませんでした（%s）。"
 
-#: ui/photo_mode.gd:891
+#: ui/photo_mode.gd:892
 msgid "Saved  %s  (%dx%d)"
 msgstr "保存しました  %s  （%dx%d）"
 
-#: ui/photo_panel.gd:60 ui/settings_panel.gd:610
+#: ui/photo_panel.gd:60 ui/settings_panel.gd:668
 msgid "Hide"
 msgstr "隠す"
 
@@ -12517,7 +12517,7 @@ msgstr "CDケースがいっぱいだ（%d）。"
 msgid "Juno: I can play this just once. Listen now?"
 msgstr "Juno：一度しか再生できないよ。今聴く？"
 
-#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:505 ui/tunes_picker.gd:589
+#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:506 ui/tunes_picker.gd:590
 msgid "A scratched CD breaks after one play."
 msgstr "傷ついたCDは1回再生すると壊れる。"
 
@@ -12525,11 +12525,11 @@ msgstr "傷ついたCDは1回再生すると壊れる。"
 msgid "Leave it here and come back later."
 msgstr "ここに置いて、あとで取りに来よう。"
 
-#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:719
+#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:720
 msgid "Turn up the volume to play this CD."
 msgstr "音量を上げてCDを再生しよう。"
 
-#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:719 ui/tunes_picker.gd:728
+#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:720 ui/tunes_picker.gd:729
 msgid "Wait for the current CD to finish."
 msgstr "再生中のCDが終わるまで待ってね。"
 
@@ -12581,478 +12581,478 @@ msgstr "{ui_tab_prev}{ui_tab_next}  タブ切り替え     {ui_cancel}  戻る"
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  戻る"
 
-#: ui/settings_panel.gd:275
+#: ui/settings_panel.gd:297
 msgid "Reset %s?"
 msgstr "%sをリセットしますか？"
 
-#: ui/settings_panel.gd:275
+#: ui/settings_panel.gd:297
 msgid "Changes are saved automatically."
 msgstr "変更は自動で保存されます。"
 
-#: ui/settings_panel.gd:276
+#: ui/settings_panel.gd:298
 msgid "Reset to defaults"
 msgstr "初期設定に戻す"
 
-#: ui/settings_panel.gd:297
+#: ui/settings_panel.gd:319
 msgid "This page is back to how it was at the start."
 msgstr "このページを最初の設定に戻しました。"
 
-#: ui/settings_panel.gd:380 ui/settings_panel.gd:485
+#: ui/settings_panel.gd:431 ui/settings_panel.gd:543
 msgid "Overall volume"
 msgstr "全体の音量"
 
-#: ui/settings_panel.gd:388 ui/settings_panel.gd:508
+#: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "Quality preset"
 msgstr "画質プリセット"
 
-#: ui/settings_panel.gd:389 ui/settings_panel.gd:532
+#: ui/settings_panel.gd:440 ui/settings_panel.gd:590
 msgid "Fullscreen"
 msgstr "フルスクリーン"
 
-#: ui/settings_panel.gd:395
+#: ui/settings_panel.gd:447
 msgid "Look speed"
 msgstr "視点の速さ"
 
-#: ui/settings_panel.gd:405 ui/settings_panel.gd:941
-msgid "System default"
-msgstr "システムの設定"
-
-#: ui/settings_panel.gd:406 ui/settings_panel.gd:938 ui/settings_panel.gd:942
-msgid "Language"
-msgstr "言語"
-
-#: ui/settings_panel.gd:411
+#: ui/settings_panel.gd:456
 msgid "More settings"
 msgstr "その他の設定"
 
-#: ui/settings_panel.gd:419
+#: ui/settings_panel.gd:464
 msgid "Everything else"
 msgstr "その他すべて"
 
-#: ui/settings_panel.gd:419
+#: ui/settings_panel.gd:464
 msgid "Graphics, controls, subtitles and accessibility."
 msgstr "グラフィック、操作、字幕、アクセシビリティ。"
 
-#: ui/settings_panel.gd:470
+#: ui/settings_panel.gd:471
+msgid "System default"
+msgstr "システムの設定"
+
+#: ui/settings_panel.gd:472 ui/settings_panel.gd:996
+msgid "Language"
+msgstr "言語"
+
+#: ui/settings_panel.gd:528
 msgid "Sound effects"
 msgstr "効果音"
 
-#: ui/settings_panel.gd:473
+#: ui/settings_panel.gd:531
 msgid "Scooping, pressing bales and machines."
 msgstr "ゴミ拾い、ベールの圧縮、機械の音です。"
 
-#: ui/settings_panel.gd:474
+#: ui/settings_panel.gd:532
 msgid "Reward sounds"
 msgstr "ごほうびの音"
 
-#: ui/settings_panel.gd:477
+#: ui/settings_panel.gd:535
 msgid "The tunes and chimes when you finish or earn something."
 msgstr "何かを達成したり手に入れたりしたときの音です。"
 
-#: ui/settings_panel.gd:478
+#: ui/settings_panel.gd:536
 msgid "Wind and animals"
 msgstr "風と動物"
 
-#: ui/settings_panel.gd:481
+#: ui/settings_panel.gd:539
 msgid "Wind, water, birds and other animals."
 msgstr "風、水、鳥、ほかの動物の音です。"
 
-#: ui/settings_panel.gd:484
+#: ui/settings_panel.gd:542
 msgid "Volume"
 msgstr "音量"
 
-#: ui/settings_panel.gd:487
+#: ui/settings_panel.gd:545
 msgid "Everything you hear."
 msgstr "聞こえる音すべてです。"
 
-#: ui/settings_panel.gd:492 ui/settings_panel.gd:947
+#: ui/settings_panel.gd:550 ui/settings_panel.gd:999
 msgid "Interface"
 msgstr "インターフェース"
 
-#: ui/settings_panel.gd:495
+#: ui/settings_panel.gd:553
 msgid "Clicks in menus like this one."
 msgstr "このようなメニューのクリック音です。"
 
-#: ui/settings_panel.gd:500
+#: ui/settings_panel.gd:558
 msgid "Rendering"
 msgstr "レンダリング"
 
-#: ui/settings_panel.gd:501 ui/settings_panel.gd:507
+#: ui/settings_panel.gd:559 ui/settings_panel.gd:565
 msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
 msgstr "「低」は最も軽快です。「最高」は最も美しく、高性能なグラフィックカードが必要です。"
 
-#: ui/settings_panel.gd:502
+#: ui/settings_panel.gd:560
 msgid "The Light renderer always uses Low."
 msgstr "レンダラーが「軽量」のときは、常に「低」になります。"
 
-#: ui/settings_panel.gd:504
+#: ui/settings_panel.gd:562
 msgid "Detected: %s for %s. "
 msgstr "検出：%s（%s）。 "
 
-#: ui/settings_panel.gd:505
+#: ui/settings_panel.gd:563
 msgid "Your choice (hardware: %s). "
 msgstr "現在の設定（ハードウェア：%s）。 "
 
-#: ui/settings_panel.gd:517
+#: ui/settings_panel.gd:575
 msgid "Restart the game to switch."
 msgstr "ゲームを再起動すると切り替わります。"
 
-#: ui/settings_panel.gd:517
+#: ui/settings_panel.gd:575
 msgid "Light can run better on an older computer."
 msgstr "古いパソコンでは「軽量」のほうが快適に動くことがあります。"
 
-#: ui/settings_panel.gd:519
+#: ui/settings_panel.gd:577
 msgid "Renderer"
 msgstr "レンダラー"
 
-#: ui/settings_panel.gd:519
+#: ui/settings_panel.gd:577
 msgid "Standard"
 msgstr "標準"
 
-#: ui/settings_panel.gd:519
+#: ui/settings_panel.gd:577
 msgid "Light"
 msgstr "軽量"
 
-#: ui/settings_panel.gd:528
+#: ui/settings_panel.gd:586
 msgid "Render scale"
 msgstr "レンダースケール"
 
-#: ui/settings_panel.gd:530
+#: ui/settings_panel.gd:588
 msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
 msgstr "下げると軽快に動きますが、3D画面がぼやけます。メニューはくっきりしたままです。"
 
-#: ui/settings_panel.gd:531
+#: ui/settings_panel.gd:589
 msgid "Display"
 msgstr "ディスプレイ"
 
-#: ui/settings_panel.gd:535
+#: ui/settings_panel.gd:593
 msgid "V-Sync"
 msgstr "垂直同期"
 
-#: ui/settings_panel.gd:537
+#: ui/settings_panel.gd:595
 msgid "Stops the picture from tearing when you look around."
 msgstr "視点を動かしたときに画面がずれて見えるのを防ぎます。"
 
-#: ui/settings_panel.gd:540
+#: ui/settings_panel.gd:598
 msgid "Start the test"
 msgstr "テスト開始"
 
-#: ui/settings_panel.gd:542
+#: ui/settings_panel.gd:600
 msgid "Speed test"
 msgstr "スピードテスト"
 
-#: ui/settings_panel.gd:542
+#: ui/settings_panel.gd:600
 msgid "Walks a short route by itself and shows how smoothly the game runs."
 msgstr "短い道を自動で歩き、ゲームがどれだけなめらかに動くかを調べます。"
 
-#: ui/settings_panel.gd:546
+#: ui/settings_panel.gd:604
 msgid "Keys and buttons"
 msgstr "キーとボタン"
 
-#: ui/settings_panel.gd:549
+#: ui/settings_panel.gd:607
 msgid "Pick a key or button to change it."
 msgstr "変更するキーかボタンを選んでください。"
 
-#: ui/settings_panel.gd:552
+#: ui/settings_panel.gd:610
 msgid "KEYBOARD / MOUSE"
 msgstr "キーボード / マウス"
 
-#: ui/settings_panel.gd:552
+#: ui/settings_panel.gd:610
 msgid "CONTROLLER"
 msgstr "コントローラー"
 
-#: ui/settings_panel.gd:571
+#: ui/settings_panel.gd:629
 msgid "Reset keys and buttons"
 msgstr "キーとボタンをリセット"
 
-#: ui/settings_panel.gd:577
+#: ui/settings_panel.gd:635
 msgid "Every key and button is back to normal."
 msgstr "キーとボタンをすべて初期設定に戻しました。"
 
-#: ui/settings_panel.gd:579
+#: ui/settings_panel.gd:637
 msgid "Start again"
 msgstr "初期設定に戻す"
 
-#: ui/settings_panel.gd:579
+#: ui/settings_panel.gd:637
 msgid "Puts every key and button back to normal."
 msgstr "キーとボタンをすべて初期設定に戻します。"
 
-#: ui/settings_panel.gd:581
+#: ui/settings_panel.gd:639
 msgid "Button prompts"
 msgstr "ボタン表示"
 
-#: ui/settings_panel.gd:583
+#: ui/settings_panel.gd:641
 msgid "Button icons. Automatic matches your controller."
 msgstr "ボタンのアイコンです。「自動」は使用中のコントローラーに合わせます。"
 
-#: ui/settings_panel.gd:585
+#: ui/settings_panel.gd:643
 msgid "Mouse sensitivity"
 msgstr "マウス感度"
 
-#: ui/settings_panel.gd:588
+#: ui/settings_panel.gd:646
 msgid "Stick look speed"
 msgstr "スティックの視点速度"
 
-#: ui/settings_panel.gd:591
+#: ui/settings_panel.gd:649
 msgid "Invert look Y"
 msgstr "視点の上下を反転"
 
-#: ui/settings_panel.gd:592
+#: ui/settings_panel.gd:650
 msgid "Mouse smoothing"
 msgstr "マウススムージング"
 
-#: ui/settings_panel.gd:593
+#: ui/settings_panel.gd:651
 msgid "Smoother mouse look, slight delay."
 msgstr "マウスの視点移動がなめらかになりますが、少し遅れます。"
 
-#: ui/settings_panel.gd:599
+#: ui/settings_panel.gd:657
 msgid "More controls"
 msgstr "その他の操作"
 
-#: ui/settings_panel.gd:599
+#: ui/settings_panel.gd:657
 msgid "Old keys, menus, robot orders and photo mode."
 msgstr "以前のキー、メニュー、ロボットへの指示、フォトモード。"
 
-#: ui/settings_panel.gd:610
+#: ui/settings_panel.gd:668
 msgid "Show"
 msgstr "表示"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:675
 msgid "In play"
 msgstr "プレイ中"
 
-#: ui/settings_panel.gd:617
+#: ui/settings_panel.gd:675
 msgid "In menus"
 msgstr "メニュー中"
 
-#: ui/settings_panel.gd:618
+#: ui/settings_panel.gd:676
 msgid "Robot orders"
 msgstr "ロボットへの指示"
 
-#: ui/settings_panel.gd:660
+#: ui/settings_panel.gd:718
 msgctxt "remove a key"
 msgid "Clear"
 msgstr "消す"
 
-#: ui/settings_panel.gd:661
+#: ui/settings_panel.gd:719
 msgid "Leaves it without a key and a button."
 msgstr "キーもボタンも割り当てなしにします。"
 
-#: ui/settings_panel.gd:690
+#: ui/settings_panel.gd:748
 msgid "press a button…"
 msgstr "ボタンを押してください…"
 
-#: ui/settings_panel.gd:690
+#: ui/settings_panel.gd:748
 msgid "press a key…"
 msgstr "キーを押してください…"
 
-#: ui/settings_panel.gd:706
+#: ui/settings_panel.gd:764
 msgid "Also: %s"
 msgstr "ほかに：%s"
 
-#: ui/settings_panel.gd:728
+#: ui/settings_panel.gd:786
 msgid "%s does both %s and %s. Change one."
 msgstr "%sが「%s」と「%s」の両方に使われています。どちらかを変えてください。"
 
-#: ui/settings_panel.gd:747
+#: ui/settings_panel.gd:805
 msgid "Left click"
 msgstr "左クリック"
 
-#: ui/settings_panel.gd:748
+#: ui/settings_panel.gd:806
 msgid "Right click"
 msgstr "右クリック"
 
-#: ui/settings_panel.gd:749
+#: ui/settings_panel.gd:807
 msgid "Middle click"
 msgstr "中クリック"
 
-#: ui/settings_panel.gd:777
+#: ui/settings_panel.gd:835
 msgid "Press the controller button for %s. Wait to keep the old one."
 msgstr "「%s」に使うコントローラーのボタンを押してください。何も押さずに待つと元のままです。"
 
-#: ui/settings_panel.gd:777
+#: ui/settings_panel.gd:835
 msgid "Hold %s to cancel."
 msgstr "%s長押しでキャンセル。"
 
-#: ui/settings_panel.gd:778
+#: ui/settings_panel.gd:836
 msgid "Press the key for %s. Esc keeps the old one."
 msgstr "「%s」に使うキーを押してください。Escで元のままにします。"
 
-#: ui/settings_panel.gd:788
+#: ui/settings_panel.gd:846
 msgid "Nothing changed."
 msgstr "変更はありません。"
 
-#: ui/settings_panel.gd:912
+#: ui/settings_panel.gd:970
 msgid "%s is already %s there. Choose another one."
 msgstr "%sはそこですでに「%s」に使われています。別のものを選んでください。"
 
-#: ui/settings_panel.gd:914
+#: ui/settings_panel.gd:972
 msgid "%s would be left without a button. Give it another one first."
 msgstr "「%s」のボタンがなくなります。先に別のボタンを割り当ててください。"
 
-#: ui/settings_panel.gd:918
+#: ui/settings_panel.gd:976
 msgid "%s: now on %s."
 msgstr "%s：%sに設定しました。"
 
-#: ui/settings_panel.gd:920
+#: ui/settings_panel.gd:978
 msgid "%s was used by %s, which is on %s now."
 msgstr "%sは「%s」に使われていました。そちらは今、%sです。"
 
-#: ui/settings_panel.gd:922
+#: ui/settings_panel.gd:980
 msgid "%s is not used by %s any more."
 msgstr "%sは「%s」に使われなくなりました。"
 
-#: ui/settings_panel.gd:950
+#: ui/settings_panel.gd:1002
 msgid "Show control hints"
 msgstr "操作ヒントを表示"
 
-#: ui/settings_panel.gd:951
+#: ui/settings_panel.gd:1003
 msgid "The small list of keys in the corner while you play."
 msgstr "プレイ中、画面のすみに出る小さなキー一覧です。"
 
-#: ui/settings_panel.gd:952
+#: ui/settings_panel.gd:1004
 msgid "Lumi and Juno's chats"
 msgstr "LumiとJunoのおしゃべり"
 
-#: ui/settings_panel.gd:953
+#: ui/settings_panel.gd:1005
 msgid "Now and then they share a thought. Just for fun."
 msgstr "ときどき、ふと思ったことを話します。ただのお楽しみです。"
 
-#: ui/settings_panel.gd:954
+#: ui/settings_panel.gd:1006
 msgid "HUD"
 msgstr "HUD"
 
-#: ui/settings_panel.gd:954
+#: ui/settings_panel.gd:1006
 msgctxt "HUD mode"
 msgid "Full"
 msgstr "すべて"
 
-#: ui/settings_panel.gd:954
+#: ui/settings_panel.gd:1006
 msgid "Minimal"
 msgstr "最小"
 
-#: ui/settings_panel.gd:954
+#: ui/settings_panel.gd:1006
 msgid "Hidden"
 msgstr "非表示"
 
-#: ui/settings_panel.gd:955
+#: ui/settings_panel.gd:1007
 msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
 msgstr "「最小」は数秒後に補助表示を消します。「非表示」はプロンプトとメッセージだけを残します。"
 
-#: ui/settings_panel.gd:960
+#: ui/settings_panel.gd:1012
 msgid "Camera shake"
 msgstr "カメラの揺れ"
 
-#: ui/settings_panel.gd:962
+#: ui/settings_panel.gd:1014
 msgid "About"
 msgstr "このゲームについて"
 
-#: ui/settings_panel.gd:964
+#: ui/settings_panel.gd:1016
 msgid "Read"
 msgstr "読む"
 
-#: ui/settings_panel.gd:967
+#: ui/settings_panel.gd:1019
 msgid "Notices for the engine, fonts, models and textures."
 msgstr "エンジン、フォント、モデル、テクスチャの表示です。"
 
-#: ui/settings_panel.gd:990
+#: ui/settings_panel.gd:1042
 msgid "Text"
 msgstr "文字"
 
-#: ui/settings_panel.gd:995
+#: ui/settings_panel.gd:1047
 msgid "Text size"
 msgstr "文字サイズ"
 
-#: ui/settings_panel.gd:996
+#: ui/settings_panel.gd:1048
 msgid "Larger text everywhere: menus, HUD, cards and subtitles."
 msgstr "すべての文字を大きく：メニュー、HUD、カード、字幕。"
 
-#: ui/settings_panel.gd:1002
+#: ui/settings_panel.gd:1054
 msgid "Interface scale"
 msgstr "UIの大きさ"
 
-#: ui/settings_panel.gd:1004
+#: ui/settings_panel.gd:1056
 msgid "Size of menus, HUD and subtitles."
 msgstr "メニュー、HUD、字幕の大きさ。"
 
-#: ui/settings_panel.gd:1006 ui/settings_panel.gd:1007
+#: ui/settings_panel.gd:1058 ui/settings_panel.gd:1059
 msgid "Subtitles"
 msgstr "字幕"
 
-#: ui/settings_panel.gd:1008
+#: ui/settings_panel.gd:1060
 msgid "WREN's lines and story captions, with the speaker's name."
 msgstr "WRENのセリフとストーリーの字幕。話し手の名前つき。"
 
-#: ui/settings_panel.gd:1009
+#: ui/settings_panel.gd:1061
 msgid "Subtitle size"
 msgstr "字幕の大きさ"
 
-#: ui/settings_panel.gd:1009
+#: ui/settings_panel.gd:1061
 msgid "Small"
 msgstr "小"
 
-#: ui/settings_panel.gd:1009
+#: ui/settings_panel.gd:1061
 msgid "Large"
 msgstr "大"
 
-#: ui/settings_panel.gd:1009
+#: ui/settings_panel.gd:1061
 msgid "Extra large"
 msgstr "特大"
 
-#: ui/settings_panel.gd:1011
+#: ui/settings_panel.gd:1063
 msgid "Subtitle backing"
 msgstr "字幕の背景"
 
-#: ui/settings_panel.gd:1011 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
+#: ui/settings_panel.gd:1063 data/style_parts.json:options.head[none].name data/style_parts.json:options.shoulders[none].name
 #: data/style_parts.json:options.held[none].name data/style_parts.json:options.companion[none].name
 msgid "None"
 msgstr "なし"
 
-#: ui/settings_panel.gd:1011
+#: ui/settings_panel.gd:1063
 msgid "Soft"
 msgstr "うすめ"
 
-#: ui/settings_panel.gd:1011
+#: ui/settings_panel.gd:1063
 msgid "Solid"
 msgstr "不透明"
 
-#: ui/settings_panel.gd:1012
+#: ui/settings_panel.gd:1064
 msgid "The dark band behind subtitle text."
 msgstr "字幕の文字の後ろの暗い帯。"
 
-#: ui/settings_panel.gd:1015
+#: ui/settings_panel.gd:1067
 msgid "Colour"
 msgstr "色"
 
-#: ui/settings_panel.gd:1016
+#: ui/settings_panel.gd:1068
 msgid "Colour-blind mode"
 msgstr "色覚モード"
 
-#: ui/settings_panel.gd:1017
+#: ui/settings_panel.gd:1069
 msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
 msgstr "画面の赤・緑・琥珀色を、見分けやすい色に変えます。"
 
-#: ui/settings_panel.gd:1020
+#: ui/settings_panel.gd:1072
 msgid "Motion"
 msgstr "動き"
 
-#: ui/settings_panel.gd:1021
+#: ui/settings_panel.gd:1073
 msgid "Reduced motion"
 msgstr "動きを減らす"
 
-#: ui/settings_panel.gd:1022
+#: ui/settings_panel.gd:1074
 msgid "No screen flashes, shaking or flicker; a steadier camera."
 msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏やかに。"
 
-#: ui/settings_panel.gd:1273
+#: ui/settings_panel.gd:1327
 msgid "WREN"
 msgstr "WREN"
 
-#: ui/settings_panel.gd:1302
+#: ui/settings_panel.gd:1356
 msgid "Next step"
 msgstr "次の手順"
 
-#: ui/settings_panel.gd:1302
+#: ui/settings_panel.gd:1356
 msgid "Can't / danger"
 msgstr "不可／危険"
 
@@ -13567,33 +13567,33 @@ msgstr "スキン"
 msgid "Wings"
 msgstr "翼"
 
-#: ui/tunes_picker.gd:393
+#: ui/tunes_picker.gd:394
 msgid "%s / Esc  close"
 msgstr "%s / Esc  閉じる"
 
-#: ui/tunes_picker.gd:442 ui/tunes_picker.gd:507 ui/tunes_picker.gd:629
-#: ui/tunes_picker.gd:656
+#: ui/tunes_picker.gd:443 ui/tunes_picker.gd:508 ui/tunes_picker.gd:630
+#: ui/tunes_picker.gd:657
 msgid "Scratched"
 msgstr "傷あり"
 
-#: ui/tunes_picker.gd:498 ui/tunes_picker.gd:504
+#: ui/tunes_picker.gd:499 ui/tunes_picker.gd:505
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "ゴミの中から傷ついたCDを探そう。1枚につき、あと1回だけ再生できる。"
 
-#: ui/tunes_picker.gd:504 ui/tunes_picker.gd:793 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: ui/tunes_picker.gd:505 ui/tunes_picker.gd:794 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "CDを見つけよう"
 
-#: ui/tunes_picker.gd:593
+#: ui/tunes_picker.gd:594
 msgid "Somebody left this CD in the radio."
 msgstr "誰かがラジオに入れたままにしたCD。"
 
-#: ui/tunes_picker.gd:597
+#: ui/tunes_picker.gd:598
 msgid "Juno can play your collection anywhere."
 msgstr "Junoがどこでもコレクションを再生してくれる。"
 
-#: ui/tunes_picker.gd:908
+#: ui/tunes_picker.gd:909
 msgid "Build the Locker at the workbench."
 msgstr "作業台でロッカーを建てよう。"
 
