@@ -5,7 +5,7 @@ extends GutTest
 ## keeps the older campaign line (tests/test_bot_fabricator.gd, "test_planet").
 
 const Ride := preload("res://robots/sphere/crew_ride.gd")
-const HireLedger := preload("res://systems/fable/f001/hire_ledger.gd")
+const HireLedger := preload("res://tests/support/hire_ledger.gd")
 const OTHERS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
 const HOME := 100
 const DONE := 3000
@@ -312,6 +312,30 @@ func test_the_shuttle_switch_opens_at_two_bays_off_verdance() -> void:
 	f.planet_id = "verdance"
 	BotFabricator.state("verdance")["built"] = true
 	assert_false(f.shuttle_available(), "Verdance still waits until every town is awake")
+
+
+## Late on Rime: every place for a robot taken, the crews of clean bases at rest, the shuttle still off. Nobody said a word.
+func test_a_full_crew_with_nothing_left_to_do_asks_for_the_shuttle() -> void:
+	var sites := _three_yards("rime")
+	GameState.orbit.hub_plan["2"] = {"woken": true}
+	GameState.orbit.bot_bays["2"] = true
+	crew.spawn("scoopie", 1, DONE, DONE)
+	crew.spawn("scoopie", 1, DONE, DONE)
+	for i: int in 2:
+		crew.cells.set_junk(grid.neighbors(THIRD)[i], 1.0)
+	crew.run_far(2.0, 0.25)
+	var f := _fab("rime")
+	f.world = sites.so.w
+	f.shuttle_fn = func() -> Dictionary: return {}
+	f.cap = 3
+	assert_false(f.shuttle_tip(), "a robot can still be bought: that comes first")
+	f.cap = 2
+	assert_true(f.shuttle_tip())
+	assert_eq(crew.hub_robots(DONE).size(), 2, "the question moves nobody")
+	assert_true(f.toggle_shuttle())
+	assert_false(f.shuttle_tip(), "it runs")
+	assert_eq(Ride.redeploy(sites).get("site"), 2, "and carries one to the base with work")
+	assert_eq(crew.hub_robots(DONE).size(), 1)
 
 
 func test_deliveries_only_go_to_open_bays_and_leave_a_slip() -> void:

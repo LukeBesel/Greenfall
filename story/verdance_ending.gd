@@ -1,7 +1,7 @@
 class_name VerdanceEnding
 extends Node3D
 ## [g8film] The ending of this release: Verdance is awake, and the Cradle comes home to it.
-## The opening film ends on WREN losing Lumi ("I will find you"); this is her finding him. A short
+## The opening film ends on WREN losing Lumi ("I will find you"); this is WREN finding him. A short
 ## letterboxed film in the live world (the robots keep working behind it), five shots:
 ##   1. look    behind Lumi on the pad: WREN asks him to look up;
 ##   2. light   a long lens on the sky: one light among the stars is moving;

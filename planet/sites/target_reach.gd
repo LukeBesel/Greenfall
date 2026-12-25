@@ -33,6 +33,9 @@ var keep_out: YardKeepOut
 var space: PhysicsDirectSpaceState3D
 var ignore: Node
 var _q: PhysicsShapeQueryParameters3D
+var _own_top: float = 0.0  # set_down on a planet with ground of its own: how high over the globe's to look from
+var _firm: bool = false  # set_down: a wide, flat heap of trash is no deck, it goes as he cleans
+var _on_heap: bool = false  # what the last _surface_h() met
 
 
 ## The test for a globe field (null on the flat game). p_space: also probe colliders (only
@@ -65,9 +68,15 @@ func why(d: Vector3) -> String:
 	var g: String = why_ground(d)
 	if g != "":
 		return g
-	if space and _solid(d):
-		var h: float = _deck_h(d)
-		if h <= 0.0 or _solid(d, null, h):
+	if space and _own_top > 0.0:
+		return _why_own(d)
+	if space:
+		var low: bool = _solid(d)
+		var bridge: bool = Bellford.deck_at(terrain.ground(d))
+		var h: float = _deck_h(d) if low or bridge else 0.0
+		if bridge and h <= 0.0 and _surface_h(d, null) > 0.0:  # something stands on the bridge: the river bed under it is no place
+			low = true
+		if low and h <= 0.0 or h > 0.0 and _solid(d, null, h):
 			return "solid"
 	return ""
 
@@ -80,14 +89,101 @@ const DECK_M: float = 1.5
 
 func _deck_h(d: Vector3) -> float:
 	var h: float = _surface_h(d, null)
-	if h <= 0.0:
+	if h <= 0.0 or _firm and _on_heap:
 		return 0.0
+	var g: Vector3 = terrain.ground(d)
+	if Bellford.deck_at(g):  # its deck is known: over the banks and the bed under it nothing would look level
+		var b: BellfordBridge = Bellford.inst.bridge
+		var l: Vector3 = b.to_local(g)
+		return h if absf(b.deck_h(l.x) - l.y - h) < 0.15 else 0.0  # else something stands on it
 	var f: Basis = SphereGrid.frame(d)
 	var level: int = 0
 	for o: Vector3 in [f.x, f.z, -f.x, -f.z]:
 		if absf(_surface_h((d * terrain.R + o * DECK_M).normalized(), null) - h) < 0.15:
 			level += 1
 	return h if level >= 3 else 0.0
+
+
+## A ground point (open_spot gives those) raised onto the deck over it, for what is to stand there. The
+## point itself where no deck is, or where something stands on it. Needs `space`.
+func on_deck(p: Vector3) -> Vector3:
+	if space == null:
+		return p
+	var d: Vector3 = p.normalized()
+	var h: float = _deck_h(d)
+	return p if h <= 0.0 or _solid(d, null, h) else terrain.ground(d) + d * h
+
+
+## Where something is set down for Lumi at p: open ground near it, or the deck there. why_ground knows
+## the globe's own ground only and says "water" on a deck over a lake: one right at p still counts.
+func set_down(p: Vector3) -> Vector3:
+	var d: Vector3 = p.normalized()
+	var g: Vector3 = terrain.ground(d)
+	var over_lake: bool = why_ground(d) == "water" and not (keep_out and keep_out.in_building(d))
+	if space and rolling():
+		_own_top = maxf((p - g).dot(d), 0.0) + 1.0  # no higher over him, or E does not reach it
+		var at: Vector3 = g if over_lake and _own_h(d, _own_top) > 0.1 and _why_own(d) == "" else open_spot(p)
+		at += at.normalized() * _own_h(at.normalized(), _own_top)
+		_own_top = 0.0
+		return at
+	_firm = true
+	var to: Vector3 = on_deck(g) if over_lake else g
+	if to == g:
+		to = on_deck(open_spot(p))
+	_firm = false
+	return to
+
+
+## A prefab planet's base has ground of its own over the globe's (Rime's drifts, Ochre's dunes), up to
+## several metres high and hollow below: a look from the globe's ground up is a look from inside it.
+static func rolling() -> bool:
+	return not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
+
+
+const SKY_M: float = 60.0
+
+
+## Metres from the globe's ground up to a site's own at d, seen from `from_m` up. Junk is no ground.
+func _own_h(d: Vector3, from_m: float) -> float:
+	var g: Vector3 = terrain.ground(d)
+	var hit: Dictionary = space.intersect_ray(PhysicsRayQueryParameters3D.create(g + d * from_m, g, PhysLayers.WORLD))
+	return 0.0 if hit.is_empty() else ((hit["position"] as Vector3) - g).dot(d)
+
+
+## Whether what lies over a surface h up at d is a roof he can stand under. From below a roof shows its
+## front and a drift only its back; and nothing may lie between (a drift under a roof).
+func _roofed(d: Vector3, h: float) -> bool:
+	var g: Vector3 = terrain.ground(d)
+	var ray := PhysicsRayQueryParameters3D.create(g + d * (h + 0.3), g + d * SKY_M, PhysLayers.WORLD)
+	ray.hit_back_faces = false
+	var hit: Dictionary = space.intersect_ray(ray)
+	if hit.is_empty():
+		return false
+	var roof: float = ((hit["position"] as Vector3) - g).dot(d)
+	return roof > h + 1.9 and _own_h(d, roof - 0.05) <= h + 0.1
+
+
+## why() on such ground: inside a drift or a block, on a slope he can't walk, or on top of a crate.
+func _why_own(d: Vector3) -> String:
+	var h: float = _own_h(d, _own_top)
+	if _own_h(d, SKY_M) > h + 0.1 and not _roofed(d, h):
+		return "solid"
+	var f: Basis = SphereGrid.frame(d)
+	for o: Vector3 in [f.x, f.z]:
+		var a: float = _own_h((d * terrain.R + o).normalized(), _own_top) - h
+		var b: float = _own_h((d * terrain.R - o).normalized(), _own_top) - h
+		if maxf(absf(a), absf(b)) > MAX_RISE or absf(a + b) > 0.5:
+			return "steep"
+	return "solid" if _solid(d, null, h + 0.2) else ""
+
+
+## Whether the globe's ground at p lies under a drift, or under the deck he stands on (`feet` metres over
+## it): no place to put him. A roof over his head does not count.
+func buried(p: Vector3, feet: float) -> bool:
+	if space == null or not rolling():
+		return false
+	var d: Vector3 = p.normalized()
+	return _own_h(d, feet + 0.5) > SURFACE_M or _own_h(d, SKY_M) > SURFACE_M and not _roofed(d, _own_h(d, SURFACE_M))
 
 
 ## why() without the collider probe (footprints, water, slope only): the walk out uses this.
@@ -263,11 +359,14 @@ var last_shut: Array[Vector2i] = []  # the last pockets() call's shut-in points 
 ## Metres from the globe's ground up to the lowest surface Lumi could stand on at d, 0 where nothing
 ## lies on it. Looks no higher than SURFACE_M, so a roof or a crane overhead is not the floor.
 const SURFACE_M: float = 1.6
+const BRIDGE_M: float = 12.0  # the Wend Bridge's deck is higher over the river bed, with nothing above it
 
 
 func _surface_h(d: Vector3, soft: Node) -> float:
+	_on_heap = false
 	var g: Vector3 = terrain.ground(d)
-	var ray := PhysicsRayQueryParameters3D.create(g + d * SURFACE_M, g, PhysLayers.SOLID)
+	var top: float = BRIDGE_M if Bellford.deck_at(g) else SURFACE_M
+	var ray := PhysicsRayQueryParameters3D.create(g + d * top, g, PhysLayers.SOLID)
 	if ignore is CollisionObject3D:
 		ray.exclude = [(ignore as CollisionObject3D).get_rid()]
 	var hit: Dictionary = space.intersect_ray(ray)
@@ -275,6 +374,7 @@ func _surface_h(d: Vector3, soft: Node) -> float:
 		return 0.0
 	if soft != null and soft.is_ancestor_of(hit["collider"] as Node):
 		return 0.0
+	_on_heap = hit["collider"] is CollisionObject3D and (hit["collider"] as CollisionObject3D).collision_layer & PhysLayers.MOUND != 0
 	return ((hit["position"] as Vector3) - g).dot(d)
 
 
@@ -296,8 +396,8 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var R: float = terrain.R
 	var lim: int = int(r_m / step)
 	var seen: Dictionary = {Vector2i.ZERO: true}
-	var rolling: bool = not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
-	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if rolling else 0.0}  # metres over the globe's ground
+	var own: bool = rolling()
+	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if own else 0.0}  # metres over the globe's ground
 	var stack: Array[Vector2i] = [Vector2i.ZERO]
 	var n: int = 0
 	var gone: Dictionary = {}
@@ -321,7 +421,7 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 			# (Close by, the walls themselves are asked: a footprint is a metre wider than its house.)
 			if g != "" and not (g == "water" and hover) and not (g == "building" and _slim):
 				continue
-			if rolling:
+			if own:
 				var h: float = _surface_h(qd, soft)
 				# A step down is a way out (he drops off a slab). His body then clears the edge he comes from.
 				if h - float(high[at]) > step * MAX_RISE or _solid(qd, soft, maxf(h, float(high[at]))):

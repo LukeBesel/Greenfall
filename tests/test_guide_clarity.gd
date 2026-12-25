@@ -870,6 +870,40 @@ class Lumi extends Patch:
 		pass
 
 
+## The scripted player, 25 Dec 2026: a heavy piece on the way kept the bin silent for five seconds.
+func test_the_buzz_of_a_heavy_piece_does_not_hold_back_the_line_at_the_bin() -> void:
+	var saved := GameState.upgrades
+	var was: Array = [Pace._hint_t, Pace._buzz_t, Pace.heavy_at, Pace.heavy_need, Pace.heavy_hex, JunkCube.planet_radius]
+	GameState.upgrades = {Pace.UP_BALER: 1}
+	JunkCube.planet_radius = 0.0
+	var field := HexField.new(3, 3.2, 99)
+	field.generate(Economy.junk_ids.map(func(id: String) -> Variant: return Economy.junk_types[id]))
+	field.piece_size.resize(field.piece_count())
+	field.piece_size.fill(Pace.SIZE_LARGE)
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	lumi.position = Vector3(0, 10, 0)
+	lumi.compartment.fill = lumi.capacity() * 0.7
+	Pace._hint_t = -5000
+	Pace._buzz_t = -5000
+	Pace.heavy_hint(lumi, field, field.piece_pos[0] + Vector3(0, 0, 1), Vector3.FORWARD, 3.0, 3.0)
+	var buzzed: int = Pace._buzz_t
+	assert_gt(buzzed, -5000, "it is too heavy")
+	var i0: int = Vfx._text_idx
+	Pace.bin_refused_hint(lumi, lumi.global_position)
+	assert_eq(_floated(i0), 1, "the bin says at once what to do")
+	Pace._buzz_t = -5000
+	Pace.heavy_hint(lumi, field, field.piece_pos[0] + Vector3(0, 0, 1), Vector3.FORWARD, 3.0, 3.0)
+	assert_eq(Pace._buzz_t, -5000, "and no buzz right after a line")
+	GameState.upgrades = saved
+	Pace._hint_t = was[0]
+	Pace._buzz_t = was[1]
+	Pace.heavy_at = was[2]
+	Pace.heavy_need = was[3]
+	Pace.heavy_hex = was[4]
+	JunkCube.planet_radius = was[5]
+
+
 func test_new_stack_slot_is_optional_and_keeps_the_scale_marked() -> void:
 	var original := GameState.upgrades
 	GameState.upgrades = {"baler": 1, "carry_stack": 1}
