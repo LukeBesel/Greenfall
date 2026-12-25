@@ -919,6 +919,12 @@ static func director() -> Node:
 	return Audio.get_node_or_null("TunesDirector")
 
 
+## A song is really heard. One picked at the CD player goes on without a sound when Lumi is far from it.
+static func heard() -> bool:
+	var d: Node = director()
+	return now_playing() != "" and (str(d.get("context")) != "play" or bool(d.call("on_air")))
+
+
 ## The owned song audible now ("" in a gap, under the synth score, or when nothing plays).
 static func now_playing() -> String:
 	var d: Node = director()
