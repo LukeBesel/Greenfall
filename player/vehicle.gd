@@ -218,6 +218,8 @@ func prompt() -> String:
 func takes_e() -> bool:
 	if lumi == null or mounted or _calling or lumi.has_meta("aboard") or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return false  # [v1yard] not there until it is bought
+	if lumi.process_mode == Node.PROCESS_MODE_DISABLED:
+		return false  # he is in the rocket: the E that skips the flight took a sled parked by the pad along
 	return not _bale_first() and not _rocket_first()  # [O081] Patch's "pick up" prompt has E
 
 
