@@ -461,3 +461,17 @@ func test_the_line_waits_for_its_turn_and_is_said_once() -> void:
 	assert_eq(talk.said[1]["beats"], [{"lumi": str(Treasures.def("glass_boat")["lumi"])}])
 	finds.free()
 	talk.free()
+
+
+## Two finds lie at the depot now: the card's marker for "Find Sam's lunch tin" may only lead to Sam's.
+func test_the_step_for_sams_things_leads_past_the_new_ones() -> void:
+	var was: String = PlanetCfg.current
+	PlanetCfg.current = PID
+	assert_eq(PlanetSteps.planet(), PID)
+	for d: Dictionary in Treasures.list(PID):
+		assert_true(PlanetSteps.leads_to("treasures_found", d), str(d["id"]))
+	for d: Dictionary in Treasures.others(PID):
+		assert_false(PlanetSteps.leads_to("treasures_found", d), str(d["id"]))
+	assert_true(PlanetSteps.leads_to("cds_found", {"id": "cd:x", "cd": "x"}))
+	assert_false(PlanetSteps.leads_to("treasures_found", {"id": "cd:x", "cd": "x"}))
+	PlanetCfg.current = was

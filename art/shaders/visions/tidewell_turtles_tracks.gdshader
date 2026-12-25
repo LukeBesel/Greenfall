@@ -22,5 +22,7 @@ void fragment() {
 	float dent = exp(-o * o) * (1.0 - smoothstep(0.25, 0.75, step_));
 	float belly = exp(-at.y * at.y / 0.05) * 0.35;
 	ALBEDO = dark;
-	ALPHA = (dent * 0.55 + belly * 0.5) * smoothstep(born, born + 0.25, now) * smoothstep(-1.95, -1.4, z);
+	// All of them begin at the nest and lie over each other there: laid on at full strength they were one black hole.
+	float alone = mix(0.12, 0.7, smoothstep(0.2, 1.8, at.x));
+	ALPHA = alone * (dent * 0.55 + belly * 0.5) * smoothstep(born, born + 0.25, now) * smoothstep(-1.95, -1.4, z);
 }
