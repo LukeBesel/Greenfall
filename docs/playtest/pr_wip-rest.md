@@ -33,7 +33,7 @@ Nothing of the rocket is in the world until the player builds it. Its shaders we
 
 ## Tests
 
-**Not finished yet.** `test_finds_ready`, `test_rocket_ready` and `test_robots_ahead` wait in the queue; none has run. The entries for `data/shader_preheat.json` come from the first run, so that file is not changed yet and the first two tests are expected to fail until then.
+**None has run yet**, they wait in the queue: `test_finds_ready`, `test_rocket_ready`, `test_robots_ahead`, `test_shader_preheat`, `test_ship`, `test_shuttle`, and `test_rocket_ready` on the version without this change. The new entries of `data/shader_preheat.json` were worked out by hand from the model file and the code; `test_finds_ready` is what checks them.
 
 ## UNTESTED
 

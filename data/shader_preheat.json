@@ -76,6 +76,21 @@
 			"2000101f",
 			"101f"
 		],
+		"res://art/shaders/shuttle_decal.gdshader": [
+			"2000101f"
+		],
+		"res://art/shaders/shuttle_hull.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"res://art/shaders/shuttle_metal.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"res://art/shaders/shuttle_tile.gdshader": [
+			"2000100f",
+			"100f"
+		],
 		"res://player/lumi_hatch.gdshader": [
 			"2000101f"
 		],
@@ -128,7 +143,8 @@
 			"100f",
 			"f",
 			"2000101f",
-			"1007"
+			"1007",
+			"2000100f"
 		],
 		"{\"normal_enabled\":true,\"uv1_triplanar\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
 			"101f",
@@ -138,6 +154,9 @@
 			"1007",
 			"100f",
 			"f"
+		],
+		"{\"rim_enabled\":true,\"transparency\":1}": [
+			"2000100f"
 		],
 		"{\"rim_enabled\":true}": [
 			"2000101f"
@@ -181,7 +200,8 @@
 			"100f",
 			"2000101f",
 			"1007",
-			"f"
+			"f",
+			"2000100f"
 		]
 	},
 	"later_materials": [
@@ -200,6 +220,17 @@
 			"transparency": 1
 		},
 		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 3,
+			"cull_mode": 2,
+			"disable_receive_shadows": true,
+			"proximity_fade_enabled": true,
+			"shading_mode": 2,
+			"specular_mode": 2,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
 			"billboard_mode": 1.0,
 			"blend_mode": 1.0,
 			"shading_mode": 0.0,
@@ -210,6 +241,13 @@
 			"distance_fade_mode": 1.0,
 			"shading_mode": 0.0,
 			"transparency": 1.0
+		},
+		{
+			"billboard_mode": 3,
+			"cull_mode": 2,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
 		},
 		{
 			"blend_mode": 1.0,
@@ -223,6 +261,13 @@
 			"blend_mode": 1.0,
 			"cull_mode": 2.0,
 			"shading_mode": 0.0
+		},
+		{
+			"blend_mode": 1,
+			"disable_fog": true,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1
 		},
 		{
 			"blend_mode": 1.0,
@@ -328,14 +373,22 @@
 	"later_shaders": [
 		"res://art/shaders/ark_dome.gdshader",
 		"res://art/shaders/ark_hull.gdshader",
+		"res://art/shaders/bot_face.gdshader",
 		"res://art/shaders/fauna.gdshader",
 		"res://art/shaders/holo_panel.gdshader",
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/lumi_icon.gdshader",
 		"res://art/shaders/rain_puddle.gdshader",
+		"res://art/shaders/rocket_plume.gdshader",
+		"res://art/shaders/shuttle_decal.gdshader",
+		"res://art/shaders/shuttle_hull.gdshader",
+		"res://art/shaders/shuttle_metal.gdshader",
+		"res://art/shaders/shuttle_scorch.gdshader",
+		"res://art/shaders/shuttle_tile.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
+		"res://art/shaders/vapour_puff.gdshader",
 		"res://art/shaders/worker_far.gdshader",
 		"res://art/shaders/worker_wheel.gdshader",
 		"res://robots/worker_tool.gdshader",
