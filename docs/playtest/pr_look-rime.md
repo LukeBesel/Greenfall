@@ -32,13 +32,19 @@ Requested by Lucas
 **Tests**
 
 - `test_rime_ice_plants` (new) on the version before the repair: both tests fail, plants stand on the ice 10 to 12 m from its middle.
-- **Not run yet with this branch's code.** Waiting in the laptop's test queue: `test_rime_ice_plants`, `test_rime_settled`, `test_rime_trails` (new), and `test_rime_bases`, `test_rime_outskirts`, `test_rime_lead_grass`, `test_rime_fun_sky_ice`, `test_planet_files`, `test_rime_finish`.
-- Until they have run, nothing here is known to work, not even that the new scripts and shaders load.
-- Reviewed by a second helper, by reading only. Repaired after it: snow at the edge of a base woken on dirty land would have stayed for good; the chimney puffs were lit from the wrong side; two wrong sentences.
+- Passed on 24 December, together with eleven other branches: 70 tests, 0 failed (`test_rime_ice_plants` 2, `test_rime_settled` 8, `test_rime_trails` 8, `test_rime_bases` 6, `test_rime_outskirts` 10, `test_rime_lead_grass` 2, `test_rime_fun_sky_ice` 10, `test_planet_files` 8, `test_rime_finish` 16). **That run had commit 0a44670b9, not the two later ones.**
+- **Not run yet: the last two code commits** (fa820408d and the review's repairs). The same nine files and `test_every_test_loads` are asked for; no result yet.
+
+**Reviewed by a second helper** (by reading). Repaired in the review:
+
+- After Continue the home base's snow would have lain there again and melted a second time: that base goes up as a ruin on every load and gets its saved level a little later. Behind the loading screen it now changes at once (new test).
+- A base that reached its next level seconds after the waking started its thaw again from a standstill (new test).
+- `test_rime_settled` could not load since fa820408d: one call still had an argument too many.
+- Before that, by the first review: snow at the edge of a base woken on dirty land would have stayed for good; the chimney puffs were lit from the wrong side; two wrong sentences.
 
 **UNTESTED**
 
-- How any of it looks, on any graphics setting: it was not drawn once. Place to look: Drill Camp, the two northern cabins and the lamp posts beside the yard, before and after the base is woken; then walk some twenty metres out of the yard in the evening sun and look back at the marks.
+- How any of it looks, on any graphics setting: it was not drawn once. Place to look: Drill Camp, the two northern cabins and the lamp posts beside the yard, before and after the base is woken, and once more after Continue (no snow may be left to melt); then walk some twenty metres out of the yard in the evening sun and look back at the marks.
 - Rime's film at 100% with the snow and the breath on its base.
 - The frame rate on a laptop with built-in graphics.
 - The plants under a story chapter's ice in the played game (only the rule is tested).
