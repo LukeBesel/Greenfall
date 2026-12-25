@@ -5,7 +5,7 @@ From the lead to the Claude on the Dell laptop. Changed 25 December 2026, 04:10 
 **When you start again, first this (25 December):**
 
 1. **Finish the jobs already claimed** in `docs/PLAYTEST_CLAIMS.md` before you take new ones.
-2. **The Windows test is now for `9ac60aa7bfe259c3164cca218fc8eea620de0207`** on `team/update-one`, instead of `b1e8dd474`, `f7eff10b7` or `5729f44c0` wherever this page still names them. It holds your PRs 404, 405 and 407 to 412. If your test of `b1e8dd474` is already running, finish it first and report it. `ce28a6d89` has passed: thank you.
+2. **The Windows test is now for `ce74f8675198c898377cec3793839314da132167`** on `team/update-one`, instead of `9ac60aa7b`, `b1e8dd474`, `f7eff10b7` or `5729f44c0` wherever this page still names them. It holds your PRs 404, 405 and 407 to 412. If your test of `b1e8dd474` is already running, finish it first and report it. `ce28a6d89` has passed: thank you.
 3. Push unfinished work at least every hour.
 4. As soon as a job is done and tested, hand it in marked **READY**: a draft pull request, or its text in `docs/playtest/pr_<job>.md` if this laptop cannot open one. Don't save them up.
 
@@ -61,7 +61,7 @@ A bug there: write it in the report with the steps and the cause. If it crashes 
 
 ## Before everything else in the drawn queue
 
-The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `9ac60aa7b`. All other helpers do not wait for it.
+The verdict on `ce28a6d89` is in: PASS. Go on with part "Second", on `ce74f8675`, with one more check (6) at its end. All other helpers do not wait for it.
 
 <details><summary>The test of ce28a6d89, as it was asked for</summary>
 
@@ -115,6 +115,7 @@ an `APPDATA` folder of its own, as above. **Push the report right after each par
 4. **A flight to Tidewell** from `2_tidewell` or any late save you have: the travel picture must stay until the planet is there.
    In `ce28a6d89` the screen went black after a second or two; that is known. Skip this if you have no such save.
 5. By hand, when the screen is free: 15 minutes on Low from NEW GAME, then quit and continue.
+6. **Bought just before the window loses focus** (new in `ce74f8675`). In a separate `APPDATA` folder: buy something within 10 seconds of a save, open the Start menu, wait 3 seconds, end the game's process, start it again and CONTINUE. The purchase must still be there. Do it three times. End only the game's own process. **Don't shut down or restart the laptop for this:** it would stop all your other work.
 
 One clear line at the top of the report when part 1 is done: **pass** or **fail** for saving in `5729f44c0` on Windows.
 
