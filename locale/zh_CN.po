@@ -589,8 +589,8 @@ msgid "Requires base level %d or research: %s."
 msgstr "需要基地等级 %d 或研究：%s。"
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:220
-#: systems/camp/hub_builds.gd:230 systems/camp/hub_builds.gd:260 systems/camp/yard_builds.gd:106
+#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:106
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "材料不足。"
@@ -607,7 +607,7 @@ msgstr "天文台"
 msgid "E   Telescope: look across the system"
 msgstr "E   望远镜：眺望整个星系"
 
-#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:273 systems/camp/yard_builds.gd:101
+#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:101
 msgid "Requires base level %d."
 msgstr "需要基地等级 %d。"
 
@@ -4132,54 +4132,58 @@ msgstr "%s 已到终点。再试一次？"
 msgid "You won: %s"
 msgstr "你赢得了：%s"
 
-#: planet/sites/far_yard.gd:159
+#: planet/sites/far_yard.gd:169
 msgid "Trash bin"
 msgstr "垃圾桶"
 
-#: planet/sites/far_yard.gd:161 ui/bench_bots.gd:536 ui/bench_bots.gd:538
+#: planet/sites/far_yard.gd:171 ui/bench_bots.gd:536 ui/bench_bots.gd:538
 #: ui/objective_card.gd:552 ui/objective_card.gd:557 ui/objective_card.gd:572
 #: ui/objective_card.gd:589 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr "工作台"
 
-#: planet/sites/far_yard.gd:163 data/camp.json:builds.locker.name
+#: planet/sites/far_yard.gd:173 data/camp.json:builds.locker.name
 msgid "Locker"
 msgstr "储物柜"
 
-#: planet/sites/far_yard.gd:165 story/launch_jobs.gd:157 story/objectives.gd:1902
+#: planet/sites/far_yard.gd:175 story/launch_jobs.gd:157 story/objectives.gd:1902
 #: data/camp.json:builds.bot_bay.name data/workbench.json:tiers[1].name
 msgid "Bot Bay"
 msgstr "机器人舱"
 
-#: planet/sites/far_yard.gd:561 systems/camp/camp.gd:501
+#: planet/sites/far_yard.gd:177 data/camp.json:builds.sled_post.name
+msgid "Sled Post"
+msgstr "雪橇呼叫桩"
+
+#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:501
 msgid "E   Build the trash bin"
 msgstr "E   建造垃圾桶"
 
-#: planet/sites/far_yard.gd:645
+#: planet/sites/far_yard.gd:724
 msgid "E   Build the rocket here  (%s)"
 msgstr "E   在这里建造火箭（%s）"
 
-#: planet/sites/far_yard.gd:659
+#: planet/sites/far_yard.gd:738
 msgid "The rocket needs %s."
 msgstr "火箭需要 %s。"
 
-#: planet/sites/far_yard.gd:741 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:341
+#: planet/sites/far_yard.gd:827 systems/camp/locker_cabinet.gd:41 tools/ui_audit_run.gd:341
 msgid "E   open locker"
 msgstr "E   打开储物柜"
 
-#: planet/sites/far_yard.gd:743
+#: planet/sites/far_yard.gd:829
 msgid "%s: wake this base first."
 msgstr "%s：先唤醒这座基地。"
 
-#: planet/sites/far_yard.gd:745
+#: planet/sites/far_yard.gd:831
 msgid "E   Build here: %s  (%s)"
 msgstr "E   在这里建造：%s（%s）"
 
-#: planet/sites/far_yard.gd:762
+#: planet/sites/far_yard.gd:848
 msgid "Built: %s. It belongs to this base."
 msgstr "建好了：%s。它属于这座基地。"
 
-#: planet/sites/far_yard.gd:794
+#: planet/sites/far_yard.gd:880
 msgid "Building it needs %s."
 msgstr "建造它需要 %s。"
 
@@ -8352,31 +8356,31 @@ msgstr "垃圾桶已升级：%s。捆包在这里能换到 %d%% 的价值。"
 msgid "Not enough %s, Parts or seeds"
 msgstr "%s、零件或种子不足"
 
-#: systems/camp/hub_builds.gd:213
+#: systems/camp/hub_builds.gd:219
 msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d 级"
 
-#: systems/camp/hub_builds.gd:218
+#: systems/camp/hub_builds.gd:224
 msgid "WREN reaches you through the signal tower. Each level makes him clearer."
 msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
-#: systems/camp/hub_builds.gd:222
+#: systems/camp/hub_builds.gd:228
 msgid "Tier %d of %d"
 msgstr "等阶 %d / %d"
 
-#: systems/camp/hub_builds.gd:231
+#: systems/camp/hub_builds.gd:237
 msgid "%d of %d built"
 msgstr "已建 %d / %d"
 
-#: systems/camp/hub_builds.gd:247
+#: systems/camp/hub_builds.gd:253
 msgid "Museum"
 msgstr "博物馆"
 
-#: systems/camp/hub_builds.gd:248
+#: systems/camp/hub_builds.gd:254
 msgid "A hall with a plinth for everything Lumi found, for whoever comes next."
 msgstr "一座大厅，为 Lumi 找到的每件东西都设了展台，留给后来的人。"
 
-#: systems/camp/hub_builds.gd:249
+#: systems/camp/hub_builds.gd:255
 msgid "A hall for everything Lumi found on this planet, for whoever comes next."
 msgstr "一座大厅，安放 Lumi 在这颗星球上找到的一切，留给后来的人。"
 
@@ -8384,7 +8388,7 @@ msgstr "一座大厅，安放 Lumi 在这颗星球上找到的一切，留给后
 msgid "LOCKER"
 msgstr "储物柜"
 
-#: systems/camp/sled_post.gd:81
+#: systems/camp/sled_post.gd:92
 msgid "E   call the hover-sled"
 msgstr "E   呼叫悬浮雪橇"
 
@@ -15488,10 +15492,6 @@ msgstr "机器人苗圃"
 #: data/camp.json:builds.nursery.desc
 msgid "A walled lawn with flower beds where retired robots tend the garden and lend your crew a hand."
 msgstr "一片围着矮墙、种着花坛的草坪，退休的机器人在这里照料花园，还会给你的队伍搭把手。"
-
-#: data/camp.json:builds.sled_post.name
-msgid "Sled Post"
-msgstr "雪橇呼叫桩"
 
 #: data/camp.json:builds.sled_post.desc
 msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
