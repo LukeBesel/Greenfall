@@ -478,6 +478,9 @@ func _take(k: int) -> void:
 	GameState.stats[SHORE] = _finds().size()
 	run.save()
 	p.away_s = 0.0
+	await _screen_free()
+	if not is_inside_tree():
+		return
 	_busy = -1
 	_controls(true)
 	if p.kind == "cup":
@@ -497,6 +500,13 @@ func _take(k: int) -> void:
 
 func _controls(on: bool) -> void:
 	(run.world().get("orbit") as Node).call("set_input", on)
+
+
+## The map opens while Lumi is busy here, and it does not stop the game: his legs came back under it and
+## the letter lay on top. What is found is saved before this.
+func _screen_free() -> void:
+	while is_inside_tree() and (StoryScene.screen_over(run.world()) or StoryScene.busy(run.world())):
+		await get_tree().process_frame
 
 
 ## Each comes out of the sand in its own way.
@@ -724,8 +734,9 @@ func hang_lantern() -> void:
 	await _pause(3.6)
 	EventBus.toast.emit(Words.hung(), "story")
 	await _pause(0.6)
-	_controls(true)
 	run.finish()
+	await _screen_free()
+	_controls(true)
 	hanging = false
 
 
