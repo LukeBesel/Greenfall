@@ -181,7 +181,7 @@ def _skin(b, c):
 	M = {"p": p, "n": n, "ax": ax, "y": y, "z": z, "u": u, "ang": ang, "up": n[:, 1], "head": head, "hq": np.stack([np.abs(hq[:, 0]), hq[:, 1], hq[:, 2]], -1),
 		"ns": lambda s, k=1: fbm(p, s, k), "eye": lambda r0, r1: near(p, b["eye"]["at"], b["eye"]["r"] * r0, b["eye"]["r"] * r1)}
 	base = b["coat"](M)
-	nf = b.get("feather", (13, 11))
+	nf = b.get("feather", (15, 13))
 	e, q, idn = scallop(u * nf[0] + 0.25 * np.cos(ang * 3), ang / np.pi * nf[1], 3)
 	small = np.clip(head * 1.3, 0, 1)
 	flow = norm(np.tile(d, (m, 1)) * 1.0 + np.stack([p[:, 0] * 2, np.full(m, -0.35), np.zeros(m)], -1) + 0.25 * np.stack([noise(p, 1.6 / hr[0], 31) - 0.5, noise(p, 1.6 / hr[0], 32) - 0.5, np.zeros(m)], -1))
@@ -195,9 +195,9 @@ def _skin(b, c):
 		s = b["scale"](M, e, q, idn, col)
 		col = mix(col, s, 1 - small * b.get("scale_head", 1.0))
 	else:
-		col = col * (1 + (1 - small) * b.get("tile", 0.10) * (tip * 0.9 - under * 0.9))[:, None]
+		col = col * (1 + (1 - small) * b.get("tile", 0.07) * (tip * 0.9 - under * 0.9))[:, None]
 	col = col * (0.93 + 0.14 * hair)[:, None] * (0.94 + 0.12 * fbm(p, 0.9 / hr[0], 8))[:, None]
-	h = (1 - small) * cell * 1.1 * (sstep(1, 0, e) * 0.8 - sstep(0.06, 0.0, e) * 0.5) + hair * cell * 0.4
+	h = (1 - small) * cell * b.get("relief", 0.55) * (sstep(1, 0, e) * 0.8 - sstep(0.06, 0.0, e) * 0.5) + hair * cell * 0.4
 	soft = np.zeros(m)
 	fold = b.get("fold")
 	if fold:

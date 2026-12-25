@@ -6,7 +6,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sculpt
 
-KINDS = ["reptiles", "crab", "hoppers", "canids", "birds_town"]
+KINDS = ["reptiles", "crab", "hoppers", "canids", "birds_town", "birds_water", "birds_big"]
 specs = {}
 for k in KINDS:
 	if os.path.exists(os.path.join(sculpt.HERE, k + ".py")):
