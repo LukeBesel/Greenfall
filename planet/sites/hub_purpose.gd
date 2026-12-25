@@ -737,7 +737,7 @@ func _refresh() -> void:
 	# [clarity] ONE card: while the objective card is on this base's own step ("Wake base N": it shows
 	# this same line and count, Objectives._far_step) or on the flight this line names, the station's
 	# card stays away. It shows when the objective card is about something else.
-	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not guided and not StoryScene.busy(so.w) and not Races.running(so.w)  # no card over a film; the name first, then the step
+	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not guided and not StoryScene.busy(so.w) and not Races.on_screen(so.w)  # no card over a film; the name first, then the step
 	if _card.visible:
 		_card.offset_top = CARD_TOP * ReadableUI.drawn()  # under the compass, however large that is drawn
 		_card_title.text = title.to_upper()

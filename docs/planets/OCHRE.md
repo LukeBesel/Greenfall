@@ -388,8 +388,8 @@ Six small places to play at once the next planet is open, never needed for the s
 Play or show one: `--fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket
 --ochre-moment=<id>` (more flags at the top of `tools/ochre_moment_preview.gd`). Saved in
 `GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. They open once all eight bases are awake.
-Three are steps between the lamp roads (`ochre_gates`, `ochre_organ`, `ochre_mirrors`), so the roads don't follow each
-other eight times; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
+All six are steps between the lamp roads (`ochre_camps_two`, `ochre_gates`, `ochre_bells`, `ochre_camps`, `ochre_organ`,
+`ochre_photos`, `ochre_mirrors`), so never more than two stretches of road follow each other; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
 past them, between the cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`). `ochre_drawings` leads
 to the boards of the late works (docs/LATE_WORKS.md): looking is enough.
 
@@ -504,7 +504,7 @@ Planet-% steps show the engine's own title on the card ("Clean 5% of base areas"
 After the last base the card asks for a different kind of work: walking. Sam Okafor kept a line of lamps
 along the haul roads so that nobody got lost in the dust, and the mine closed before he had finished it. A lamp
 stands every 40 m beside each of the eight roads (332 in all). A lamp wakes when Lumi comes within 13 m; every
-eighth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
+sixteenth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
 the base ahead. Each lit road stays lit, and shows from the air. When all eight are lit, the switch at the
 depot's signal tower plays a 25 s film: the evening falls, the light runs out along the roads from the depot,
 and every base answers with a light that stays.

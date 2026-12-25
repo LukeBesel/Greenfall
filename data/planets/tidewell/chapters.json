@@ -1,5 +1,5 @@
 {
-  "_doc": "[chapters] Tidewell's chapters (story/chapters.gd; same entry shape as data/chapters.json, under one key). starts_at is a step of route.json (objectives or goals) or a generated hub step (hub_fly_N, hub_wake_N, N = 2..9). line: WREN's, said once as the chapter's first step shows, only when her tower carries her, so chapter 1's is never heard and reads as the card's own. done: added to the notice when the chapter ends. Lines under 70 characters.",
+  "_doc": "[chapters] Tidewell's chapters (story/chapters.gd; same entry shape as data/chapters.json, under one key). starts_at is a step of route.json (objectives or goals) or a generated hub step (hub_fly_N, hub_wake_N, N = 2..12). line: WREN's, said once as the chapter's first step shows, only when the signal tower carries him, so chapter 1's is never heard and reads as the card's own. done: added to the notice when the chapter ends (the last chapter has no next one, so its done is never shown). Lines under 70 characters. The last four start at goals, after the way to Rime is open: WREN takes over Ruth's count of the lights (12 at 25% clean, 19 at 30%, 30 at 50%, 40 at 75%), and story.json's finish names the forty-first.",
   "chapters": [
     {
       "id": "tw_radio",
@@ -13,7 +13,7 @@
       "title": "Under the water",
       "starts_at": "tw_dredger",
       "line": "Most of the trash here is under the water, Lumi.",
-      "done": "A Dredger is lifting the seabed clean."
+      "done": "A Dredger is lifting the trash off the seabed."
     },
     {
       "id": "tw_quay",
@@ -48,7 +48,7 @@
       "title": "The outer islands",
       "starts_at": "hub_fly_7",
       "line": "Three more islands, Lumi. A child wrote to us from the first one.",
-      "done": "The outer islands are awake."
+      "done": "Pim's Hill, the ferry dock and the kelp beds are awake."
     },
     {
       "id": "tw_mail",
@@ -61,15 +61,15 @@
       "id": "tw_terns",
       "title": "The terns' light",
       "starts_at": "hub_fly_10",
-      "line": "There are birds over Tern Rocks, Lumi. They circle and never land.",
+      "line": "The terns keep circling over Tern Rocks. Their chicks are lost, Lumi.",
       "done": "The terns have landed. Every nest under the light is full."
     },
     {
       "id": "tw_cannery",
       "title": "The foreman's rhyme",
       "starts_at": "hub_fly_11",
-      "line": "The old cannery is still running. Somebody has to turn it off.",
-      "done": "The cannery is quiet, and the bay is clearing."
+      "line": "The old cannery is still leaking. Somebody has to close the valves.",
+      "done": "The valves are shut, and the bay is clearing."
     },
     {
       "id": "tw_song",
@@ -91,8 +91,8 @@
       "starts_at": "tw_lost_log",
       "line": "The last ferry sailed into the fog. Let's find out where it went.",
       "done": "The Marigold's bell hangs at the dock. Everyone got home."
-      },
-      {
+    },
+    {
       "id": "tw_far",
       "title": "The edge of the charts",
       "starts_at": "hub_fly_12",
@@ -108,9 +108,30 @@
     },
     {
       "id": "tw_tide",
-      "title": "The tide comes in",
+      "title": "The evening count",
       "starts_at": "tw_drive_6",
-      "line": "The crews have the harbour. There is still a lot of sea, Lumi.",
+      "line": "Ruth counted the lights every evening. I do it now. Twelve so far.",
+      "done": "Nineteen lights. That is as many as on the day they packed."
+    },
+    {
+      "id": "tw_lamps",
+      "title": "Lamps on the water",
+      "starts_at": "tw_sea50",
+      "line": "Ruth's book went from forty-one to nineteen to one. Ours goes up.",
+      "done": "Thirty lights, and half the sea is clean."
+    },
+    {
+      "id": "tw_green",
+      "title": "A green sea",
+      "starts_at": "tw_sea75",
+      "line": "I start my count at Pim's Hill now, Lumi. That way I miss none.",
+      "done": "Forty lights. The sea is green again, as Pim's grandad told it."
+    },
+    {
+      "id": "tw_last_light",
+      "title": "The tide comes in",
+      "starts_at": "tw_sea100",
+      "line": "Ruth had forty-one lights. Let's find her the last one, Lumi.",
       "done": "The tide came in clean, and the reef lit up."
     }
   ]
