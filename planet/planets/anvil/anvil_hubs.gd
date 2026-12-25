@@ -887,6 +887,9 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		m.set_shader_parameter("restore", r * 0.85)
 		mi.material_override = m
 		mi.position = c
+		mi.set_meta("arc", deg_to_rad(QUARRY_ARC_DEG))
+		mi.set_meta("benches", [[13.4, top_h * 0.345], [18.1, top_h * 0.68], [23.2, top_h * 1.01]])
+		mi.add_to_group("anvil_terraces")  # goats live up on it (fauna/planets/anvil_life.gd)
 		root.add_child(mi)
 		# The pit floor: a slag pool (molten when ruined, a cooled crust then a pond's dark glass).
 		var pool := MeshInstance3D.new()
@@ -895,6 +898,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		pool.position = c + Vector3(0, 0.08, -1.0)
 		pool.material_override = AnvilSites.lava_material(heat)
 		pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pool.add_to_group("anvil_hot")  # animals keep off it
 		root.add_child(pool))
 	# The tipping rail: a trestle from the east up onto the top terrace, pot cars at its end, one
 	# tipped, its slag tongue frozen down the terrace faces.
@@ -1565,6 +1569,7 @@ static func terrace_row(b: KitMesh.Builder, t: Transform3D, n: int, w: float, rn
 			var cht: Transform3D = ht * x(Vector3(w * 0.5, h + 1.6, -0.6))
 			b.box("brick", Vector3(0.9, 3.6, 1.6), cht, 0.03)
 			b.box("concrete", Vector3(1.05, 0.2, 1.75), cht * x(Vector3(0, 1.8, 0)), 0.02)
+			AnvilKit.lip(b, cht * Vector3(0, 2.5, 0))
 			for pz: float in [-0.4, 0.4]:
 				if broken and rng.randf() < 0.4:
 					continue

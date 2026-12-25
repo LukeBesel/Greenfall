@@ -2,6 +2,14 @@
  "arctic_fox": {
   "Gallop": 3.2252,
   "Walk": 0.7167
+  },
+ "anvil_goat": {
+  "Gallop": 4.3846,
+  "Walk": 0.5786
+ },
+ "anvil_goat_kid": {
+  "Gallop": 4.3846,
+  "Walk": 0.5786
  },
  "cat": {
   "Trot": 1.0615,

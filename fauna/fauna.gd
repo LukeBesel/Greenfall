@@ -32,7 +32,7 @@ extends Node3D
 enum St { IDLE, WALK, GRAZE, SIT, GROOM, SLEEP, FOLLOW, FLEE, FLY, PECK, PET, BASK, SWIM, SOAR, LEAVE, PERCH, TUCK }  # [wildlife] TUCK: a mossback in its shell
 ## [fauna2] Share of each species that likes a perch (lamp posts, roof crowns, trees) over the ground.
 const RIME := preload("res://fauna/planets/rime_life.gd")
-const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3}
+const PERCH_LIKE: Dictionary = {"songbird": 0.6, "sparrow": 0.3, "pigeon": 0.3, "gull": 0.25, "cormorant": 0.95, "pelican": 0.3, "jackdaw": 0.55}
 
 const CAT_NAMES: Array[String] = ["Biscuit", "Pixel", "Mochi", "Rivet", "Clover", "Sprocket", "Juniper", "Nimbus", "Pepper", "Tofu"]
 const UPDATE_FAR: float = 32.0
@@ -937,6 +937,7 @@ func _ensure_space() -> void:
 	var t0: int = Time.get_ticks_usec()
 	var n: int = space.scan(world, skip)
 	RIME.add_ice(self, space)
+	AnvilFauna.add_hot(self, space)
 	_space_done = _globe  # an empty result is a result too (it rescanned on every call)
 	if DevHooks.has("fauna-debug") or DevHooks.has("fauna-report"):
 		print("[fauna] space: %d props, %d cells, %d perches, %.1f ms" % [n, space.cells.size(), space.perches.size(), (Time.get_ticks_usec() - t0) / 1000.0])
@@ -957,6 +958,7 @@ func _space_step() -> void:
 	var h: int = Hitch.t()
 	if _space_next.scan_step(1500):
 		RIME.add_ice(self, _space_next)
+		AnvilFauna.add_hot(self, _space_next)
 		var old: FaunaSpace = space
 		space = _space_next
 		_space_next = null
@@ -1264,6 +1266,11 @@ func _spawn(key: String, e: Dictionary) -> bool:
 			a.yaw = atan2(-to.x, -to.z)
 	elif not a.young:  # (a young one follows its mother in)
 		FaunaArrival.begin(self, a)  # [wildlife] in view or near Lumi: walks in to its spot (fauna/fauna_arrival.gd)
+	if a.sp in AnvilFauna.OWN and not AnvilFauna.begin(self, a):  # Anvil's bats, moths, kestrels ... find their chimney or lamp
+		if a.rig:
+			a.rig.queue_free()
+		_cooldown[key] = float(AnvilFauna.AGAIN_S.get(a.sp, 20.0))
+		return false
 	animals.append(a)
 	return true
 
@@ -1770,6 +1777,8 @@ func _update(a: Animal, dt: float) -> void:
 		_hold_pose(a, dt)
 		return
 	if a.sp in TIDE.OWN and TIDE.update(self, a, dt):  # Tidewell's cormorants, flamingos, pelicans, crabs
+		return
+	if a.sp in AnvilFauna.OWN and AnvilFauna.step(self, a, dt):  # Anvil's bats, moths, kestrels, jackdaws, goats
 		return
 	if a.state == St.LEAVE:
 		if not a.life.is_empty():
@@ -3241,6 +3250,8 @@ func _draw_pass() -> void:
 				a.rig.visible = false
 				a.rig_dt = 0.0
 			continue
+		if a.kind == "swarm" and AnvilFauna.draw(self, a, s):
+			continue
 		match a.kind:
 			"school":
 				_slot(a, a.sp)
@@ -3466,6 +3477,7 @@ func _sightings() -> void:
 		var reach: float = 14.0 if a.kind in ["swarm", "school", "frog", "lizard", "rat", "drift", "skitter"] else 26.0  # [wildlife] drift, skitter
 		if a.kind in ["soarer", "surfacer"]:
 			reach = 60.0
+		reach = float(FaunaRules.def(a.sp).get("sight_m", reach))
 		if a.kind == "surfacer" and a.state != St.SWIM:
 			continue  # [wildlife] seen only while it is up
 		if a.kind == "swarm" and a.like == "firefly" and _night < 0.5:
@@ -3508,6 +3520,8 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 
 
 func _body_size(a: Animal) -> float:
+	if FaunaRules.def(a.sp).has("body_m"):
+		return float(FaunaRules.def(a.sp)["body_m"])
 	match a.kind:
 		"surfacer": return 4.0  # [wildlife]
 		"deer", "heron", "soarer": return 1.2
