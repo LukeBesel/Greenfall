@@ -1,13 +1,16 @@
 Requested by Lucas
 
-**Something new at each "Clean N%" step: the shared part.** Not ready yet: tests still to run.
+READY. Needs a review.
+
+**Something new at each "Clean N%" step: the shared part.**
 
 The card says "Clean N%" many times on every planet. This is the shared part that lets such a step also put something in the world, for good, which Lumi sees happen once. No planet has a visible mark yet, so a player sees nothing new. Ochre, Tidewell, Rime and Anvil can now each add theirs with one row and one script; `docs/CLEAN_MARKS.md` says how.
 
 ## What is new
 
 - The parked branch `team/clean-marks` (PR 373) on top of the update of 24 December: the director, the class a mark extends, the preview tool, an example and its test.
-- **Two surprises never start together.** `systems/marks/surprises.gd` knows what is on now: world events, odd finds, Bellford's street, parcels, the evening dance, the duck parade, a first animal walking in, Rime's passing pieces, the title of a base that woke, a scrap beetle on the hunt. A mark waits for all of them. While a mark's moment is on, small talk, odd finds, the street, world events, parcels, evenings and Rime's pieces wait for it.
+- **A mark never begins while another surprise is on.** `systems/marks/surprises.gd` knows what is on now: world events, odd finds, Bellford's street, parcels, the evening dance, the duck parade, a first animal walking in, Rime's passing pieces, the title of a base that woke, a scrap beetle on the hunt. While a mark's moment is on, small talk, odd finds, the street, world events, parcels, evenings and Rime's pieces wait for it.
+- **Not held back by a mark:** an animal walking in, the duck parade, a scrap beetle and a base's title. They follow what the player does, so one of these can still begin during a mark's moment. How the older kinds treat each other is as it was.
 - **Ground kept free now holds on water.** Floating trash that would come down on it takes another spot in its hex. All other pieces lie as before, and nothing is lost: with no other room it stays, so that a lake can always be cleaned.
 - A mark's own line no longer counts as one of Lumi and Juno's jokes (it was added to the list of heard ones), and its moment lasts until the line has been read.
 - The guide showed prompts in the wrong form (the key twice, and always E). It now gives the form in which the player's own key or button is shown.
@@ -26,15 +29,36 @@ Left out of the parked branch: its line in `tools/extract_strings.py`, because `
 
 ## Tested
 
-Not run yet.
+Commit 2360e172e, on Windows without a picture, merged onto the update 0fcf2fc52 together with ten other branches of the same evening. After it only this text and `docs/CLEAN_MARKS.md` changed.
+
+129 tests in 11 files, none failed:
+
+| File | Tests |
+|---|---|
+| `test_clean_marks` | 21 |
+| `test_surprises` (new) | 7 |
+| `test_clean_marks_saves` (new) | 2 |
+| `test_sphere_field` | 6 |
+| `test_sphere_field_parity` | 7 |
+| `test_fun_street` | 11 |
+| `test_fun_finds` | 16 |
+| `test_banter` | 16 |
+| `test_events` | 31 |
+| `test_rime_fun` | 3 |
+| `test_planet_tidewell` | 9 |
+
+Five of the 129 are marked by the test tool only because of this laptop's known texture warnings. One of them is the new save test on Ochre: its own checks all passed, and the warning is about the picture of a covered car.
+
+`test_clean_marks_saves` builds the real game on Ochre and on Rime, lets the example mark stand and play, saves, closes the world and opens the save again. The mark stands, does not play a second time, and E works at it. The test adds the mark itself and starts its moment directly, without waiting for a quiet time. The program itself keeps running between the two; only the world and the game's memory are emptied.
 
 ## UNTESTED
 
 - The drawn game: looks, sound, how it feels.
 - The preview tool `--mark=example` on this version.
+- A mark reached by really cleaning up to its share: the tests set the share by hand.
 - That parcels and town evenings wait for a mark: one condition each, no test of its own.
+- This branch by itself, without the ten others.
+- The new tests on the version before the change.
 - Other languages: there is no new text for the player.
-
-Needs a review.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

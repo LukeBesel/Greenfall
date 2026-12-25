@@ -89,9 +89,9 @@ It takes the share as reached, sets Lumi down beside it, waits for the moment, r
 | `waking` | the title of a base that has just woken |
 | `beetle` | a scrap beetle that has seen him |
 
-The other way round, while a mark's moment is on, small talk, odd finds, the street, world events, parcels, evenings and Rime's passing pieces do not begin. Not held back: an animal walking in, the duck parade and the beetles (they follow what the player does).
+The other way round, while a mark's moment is on, small talk, odd finds, the street, world events, parcels, evenings and Rime's passing pieces do not begin. Not held back: an animal walking in, the duck parade, the beetles and a base's title (they follow what the player does), so one of these can still begin during a mark's moment.
 
-**A new kind of surprise joins with two lines**, and then waits for nobody by accident and is waited for by all of the above:
+**A new kind of surprise joins with two lines.** From then on marks and everything that waits for a mark wait for it too:
 
 ```gdscript
 add_to_group(Surprises.GROUP)
@@ -99,7 +99,7 @@ func surprise_on() -> bool:     # true from its first second to its last. It mus
 	return _playing
 ```
 
-Before it begins it asks `Surprises.on(world) == ""`. A line it says itself while it is on goes through `Banter.line_of(self, {"id": "my_thing", "beats": [{"juno": tr("...")}]})`: plain `Banter.play()` would be cut off, since small talk waits too. A mark's `chat()` does this already.
+It does not wait for the others by itself: before it begins it asks `Surprises.on(world) == ""`. A line it says itself while it is on goes through `Banter.line_of(self, {"id": "my_thing", "beats": [{"juno": tr("...")}]})`: plain `Banter.play()` would be cut off, since small talk waits too. A mark's `chat()` does this already.
 
 ## Traps
 
