@@ -1,7 +1,7 @@
 extends GutTest
 ## What WREN says at Tidewell's chapters (data/planets/tidewell/chapters.json, story.json), driven on the
 ## planet's real card: every chapter's line is heard once and its last line stands in the notice. After
-## the way to Rime is open she takes over Ruth's count of the lights, up to the last one at 100% clean.
+## the way to Rime is open he takes over Ruth's count of the lights, up to the last one at 100% clean.
 
 const DIR: String = "res://data/planets/tidewell/"
 const WORDS: String = "res://tools/words/new/playtest-tale-tidewell.json"

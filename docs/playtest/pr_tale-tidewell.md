@@ -12,7 +12,7 @@ Requested by Lucas (job C8: Tidewell's story in English, read from beginning to 
 | Where | Before | Now | Why |
 |---|---|---|---|
 | `story.json` hub_wake_8 | Wake the Ferry Crane so the raft can carry bales between islands. | Wake the Ferry Crane to get the old ferry dock working again. | No raft carries bales. |
-| `story.json` finish 1 | Here comes the tide, Lumi. Nothing in it but water. | That was the tide, Lumi. Nothing in it but water. | She says it after the film of the tide. |
+| `story.json` finish 1 | Here comes the tide, Lumi. Nothing in it but water. | That was the tide, Lumi. Nothing in it but water. | He says it after the film of the tide. |
 | `story.json` finish 3 | The harbour radio has stopped calling, Lumi. Someone came. | Forty-one lights, Lumi. As many as in Ruth's book. I counted twice. | The radio is answered before 25%; the count ends here. |
 | `chapters.json` tw_terns | There are birds over Tern Rocks, Lumi. They circle and never land. | The terns keep circling over Tern Rocks. Their chicks are lost, Lumi. | There are nests and chicks on the rocks. |
 | `chapters.json` tw_cannery | The old cannery is still running. Somebody has to turn it off. / The cannery is quiet, ... | The old cannery is still leaking. Somebody has to close the valves. / The valves are shut, ... | The job is six open valves, no machine runs. |
@@ -21,7 +21,7 @@ Requested by Lucas (job C8: Tidewell's story in English, read from beginning to 
 
 ## What is new
 
-The evening count. Ruth's log book says forty-one lights, then nineteen, then one. WREN takes over her
+The evening count. Ruth's log book says forty-one lights, then nineteen, then one. WREN takes over Ruth's
 count: twelve lights at 25% clean, nineteen at 30%, thirty at 50%, forty at 75%, and the forty-first when
 the sea is clean. Three new chapters (`tw_lamps`, `tw_green`, `tw_last_light`) start at the goals for 50%,
 75% and 100%, and `tw_tide` has a new title and new lines. No new code: chapters could start at goals already.
