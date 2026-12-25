@@ -2796,6 +2796,10 @@ func _promote(u: Dictionary) -> void:
 		lf.name = "Life"
 		b.add_child(lf)
 		lf.setup(self, u)
+		var ch := BotCharacter.new()  # its own habits and found thing (visual only)
+		ch.name = "Character"
+		b.add_child(ch)
+		ch.setup(self, u)
 	u["bot"] = b
 	_float(u, 0.0)
 	u.erase("spd0")

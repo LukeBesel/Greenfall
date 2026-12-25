@@ -19,7 +19,7 @@ The card says "Clean N%" many times on every planet. This is the shared part tha
 
 Found by reading the code, not seen in the game:
 
-- The newest update (b394755c1) is merged in.
+- The newest update (985cdf24c) is merged in.
 - A mark's line could get lost: the card says "Goal complete" just when a mark begins, and that cut Lumi's or Juno's line off for good. The line now waits until the message bar is free, 20 s at most.
 - No mark begins during a race (the races are new in the update), nor while the heat or cold gauge is up, when nobody could say its line.
 - After Continue a mark near Lumi stands before the loading picture goes. It used to pop up in front of him just after.
