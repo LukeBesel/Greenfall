@@ -29,3 +29,4 @@ func test_the_winter_wheels_old_drill_bit_is_solid_only_where_it_is_drawn() -> v
 		var body: StaticBody3D = await _stand("rime", "winter_wheel", 1, low)
 		assert_eq(_meets(body, from, to).is_finite(), not low, "on Low it is not there" if low else "there it stands")
 		assert_almost_eq(_meets(body, Vector3(9.8, 4.0, 7.6), Vector3(9.8, 0.0, 7.6)).y, Wheel.TOP if low else Wheel.TOP + 2.5, 0.05, "what he can stand on there")
+		body.get_parent().free()  # or the next one stands in the same place
