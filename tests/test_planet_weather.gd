@@ -150,7 +150,7 @@ func test_weather_and_a_surprise_event_never_start_together() -> void:
 	world.events.active = {}
 	w.left = 0.0
 	w.turn(1.0)
-	assert_ne(w.spell, "")
+	assert_ne(w.spell + w.coming, "", "it comes, or its warning")
 	assert_true(w.arriving(), "and events can see it coming")
 
 

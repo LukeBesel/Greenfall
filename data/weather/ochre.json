@@ -103,7 +103,8 @@
    "weight_clean": 0.5,
    "amount": 1.0,
    "amount_clean": 0.65,
-   "lasts": [120, 240],
+   "lasts": [80, 140],
+   "storm": {"push": 0.26, "dust": 0.5, "calm": [240, 420]},
    "layers": {
     "sand": 1.0,
     "ribbons": 1.0

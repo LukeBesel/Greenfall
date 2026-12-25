@@ -843,6 +843,7 @@ func _move(delta: float) -> void:
 		var jump: bool = input.has_method("jump_pressed") and bool(input.call("jump_pressed"))  # read every tick (a latched source forgets it here)
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
+		sphere_motor.wind = WindStorm.push(self, wish, speed, input.scoop_held())
 		sphere_motor.step(self, wish, delta, boost, jump)
 		_boost_sound(boost and wish.length_squared() > 0.01, delta)
 		_aim_scoop(delta, wish)

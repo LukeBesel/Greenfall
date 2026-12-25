@@ -315,6 +315,8 @@ var planet_sky: Dictionary = {}
 ## [sky] A weather dust storm (planet weather storm_chance), added to `storm` (frontier / film).
 var weather_storm: float = 0.0
 var _storm_target: float = 0.0
+## The same from a planet's own storm (PlanetWeather, Ochre's sand).
+var spell_storm: float = 0.0
 
 
 ## Sphere mode setup. Set player_fn / eye_fn (and optionally space_fn, clean_fn) first. The clock
@@ -528,7 +530,7 @@ func _apply_sphere() -> void:
 	if env == null or sky_shader == null:
 		return
 	var storm_keep: float = storm
-	storm = maxf(storm, weather_storm)
+	storm = maxf(storm, maxf(weather_storm, spell_storm))
 	_apply_sphere_inner()
 	storm = storm_keep
 

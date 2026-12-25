@@ -36,6 +36,8 @@ var boost_mult: float = 4.0
 ## [orbD] Vehicle multiplier on the walking top speed (the hover-sled sets it; Patch keeps
 ## setting `speed` from its stat every frame).
 var speed_mult: float = 1.0
+## What the wind adds to the speed he asks for, m/s in the world. Only while he walks: standing he stays put.
+var wind: Vector3 = Vector3.ZERO
 var boost_ramp: float = 0.8
 var boost_lift: float = 0.35
 var jump_speed: float = 6.5
@@ -284,6 +286,8 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 	var ease_b: float = boost_t * boost_t * (3.0 - 2.0 * boost_t)
 	var top: float = speed * speed_mult * lerpf(1.0, boost_mult, ease_b)  # [orbD] speed_mult
 	var target: Vector3 = w * top
+	if grounded and w.length() > 0.1:
+		target += SphereMath.tangent(wind, u)
 	# Slopes: the tangent part of the ground normal points downhill.
 	var down: Vector3 = SphereMath.tangent(ground_normal, u)
 	var steep: float = down.length()  # sin(slope)
