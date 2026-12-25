@@ -7195,7 +7195,7 @@ msgstr "%sへ飛ぶ"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
-#: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
+#: ui/locker_editors.gd:334 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "ロケット"
@@ -8539,47 +8539,47 @@ msgstr "Verdanceの着陸ヤードで作る"
 msgid "Rocket drive built: %s."
 msgstr "ロケットのドライブが完成：%s。"
 
-#: systems/homeward_director.gd:631
+#: systems/homeward_director.gd:634
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面のゴミはなくなった。残りはもっと深いところにあるから、どのロボットも前より時間がかかる。それでも、新しいロボットが増えればちゃんと助けになる。"
 
-#: systems/homeward_director.gd:676
+#: systems/homeward_director.gd:679
 msgid "Codex  [%s]"
 msgstr "図鑑  [%s]"
 
-#: systems/homeward_director.gd:716
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr "傍受：%s"
 
-#: systems/homeward_director.gd:772 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは五つの星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:856
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi、帰れるように灯りを一つ残しておいたよ。きみは星をまるごと照らしたんだね。"
 
-#: systems/homeward_director.gd:974
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr "%sがよみがえった。星系：%d%%。"
 
-#: systems/homeward_director.gd:977
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遺物：%s。選べる家宝 +1（アークブリッジ）。"
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr "E   故郷へ飛び立つ"
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr "E   最後の種を植える"
 
-#: systems/homeward_director.gd:1271
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最後の種が土に入った。準備は全部できた。もう一度ここで{interact}を押すと、故郷へ飛び立つ。"
 
@@ -9142,6 +9142,22 @@ msgstr[0] "%d日前"
 #: systems/save_watch.gd:50
 msgid "The game has not been able to save for a while. Please quit and start it again."
 msgstr "しばらくセーブできていません。ゲームを終了して、もう一度起動してください。"
+
+#: systems/ship_style.gd:90
+msgid "New at the Locker for your rocket: %s."
+msgstr "ロッカーにロケットの新しい外見：%s。"
+
+#: systems/ship_style.gd:98
+msgid "A better rocket brings more looks."
+msgstr "ロケットを強化すると、外見が増える。"
+
+#: systems/ship_style.gd:105
+msgid "Every planet has a color of its own for your rocket."
+msgstr "どの惑星にも、ロケット用の色がある。"
+
+#: systems/ship_style.gd:106
+msgid "Clean {pct}% of {planet} for the next look."
+msgstr "{planet}を{pct}%きれいにすると、次の外見が開く。"
 
 #: systems/story_arc.gd:122
 msgid "Welcome home."
@@ -12711,10 +12727,6 @@ msgstr "解放して着る"
 #: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "無地"
-
-#: ui/locker_editors.gd:313
-msgid "A better rocket brings more looks."
-msgstr "ロケットを強化すると、外見が増える。"
 
 #: ui/locker_panel.gd:189
 msgid "Previous category"
@@ -27997,6 +28009,30 @@ msgstr "コーラル"
 msgid "Lunar Silver"
 msgstr "ルナシルバー"
 
+#: data/ship_style.json:paints[ochre_sand].name
+msgid "Sand in Everything"
+msgstr "どこもかしこも砂"
+
+#: data/ship_style.json:paints[tidewell_wet].name
+msgid "Wet Paint"
+msgstr "ペンキぬりたて"
+
+#: data/ship_style.json:paints[tidewell_kelp].name
+msgid "Kelp Wanted"
+msgstr "海藻、求む"
+
+#: data/ship_style.json:paints[rime_freeze].name
+msgid "Brain Freeze"
+msgstr "頭がキーン"
+
+#: data/ship_style.json:paints[anvil_rust].name
+msgid "Rust, on Purpose"
+msgstr "わざとサビ色"
+
+#: data/ship_style.json:paints[anvil_soot].name
+msgid "Very Clean Soot"
+msgstr "とてもきれいなすす"
+
 #: data/ship_style.json:trims[tangerine].name
 msgid "Tangerine"
 msgstr "タンジェリン"
@@ -28004,6 +28040,18 @@ msgstr "タンジェリン"
 #: data/ship_style.json:trims[chrome].name
 msgid "Chrome"
 msgstr "クローム"
+
+#: data/ship_style.json:trims[ochre_oasis].name
+msgid "Overdue Oasis"
+msgstr "遅れてきたオアシス"
+
+#: data/ship_style.json:trims[rime_aurora].name
+msgid "Borrowed Aurora"
+msgstr "借りてきたオーロラ"
+
+#: data/ship_style.json:trims[anvil_ember].name
+msgid "Still Hot"
+msgstr "まだアツアツ"
 
 #: data/signal_tower.json:tiers[1].name
 msgid "Signal Tower Mk II"

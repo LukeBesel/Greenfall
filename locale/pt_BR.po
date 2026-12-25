@@ -7204,7 +7204,7 @@ msgstr "Voe para %s"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
-#: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
+#: ui/locker_editors.gd:334 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Foguete"
@@ -8548,47 +8548,47 @@ msgstr "Construa no Pátio de pouso de Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Propulsor construído: %s."
 
-#: systems/homeward_director.gd:631
+#: systems/homeward_director.gd:634
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "O lixo solto acabou. O que falta está mais fundo, então todos os robôs demoram mais agora. Cada robô novo ainda ajuda."
 
-#: systems/homeward_director.gd:676
+#: systems/homeward_director.gd:679
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: systems/homeward_director.gd:716
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:772 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou cinco mundos inteiros."
 
-#: systems/homeward_director.gd:856
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou um planeta inteiro."
 
-#: systems/homeward_director.gd:974
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:977
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:1271
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
@@ -9168,6 +9168,22 @@ msgstr[1] "há %d dias"
 #: systems/save_watch.gd:50
 msgid "The game has not been able to save for a while. Please quit and start it again."
 msgstr "O jogo não consegue salvar há algum tempo. Feche-o e abra-o de novo."
+
+#: systems/ship_style.gd:90
+msgid "New at the Locker for your rocket: %s."
+msgstr "Novidade no armário para o seu foguete: %s."
+
+#: systems/ship_style.gd:98
+msgid "A better rocket brings more looks."
+msgstr "Um foguete melhor traz mais visuais."
+
+#: systems/ship_style.gd:105
+msgid "Every planet has a color of its own for your rocket."
+msgstr "Cada planeta tem uma cor própria para o seu foguete."
+
+#: systems/ship_style.gd:106
+msgid "Clean {pct}% of {planet} for the next look."
+msgstr "Limpe {pct}% de {planet} para o próximo visual."
 
 #: systems/story_arc.gd:122
 msgid "Welcome home."
@@ -12744,10 +12760,6 @@ msgstr "Desbloquear e usar"
 #: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "Liso"
-
-#: ui/locker_editors.gd:313
-msgid "A better rocket brings more looks."
-msgstr "Um foguete melhor traz mais visuais."
 
 #: ui/locker_panel.gd:189
 msgid "Previous category"
@@ -28031,6 +28043,30 @@ msgstr "Coral"
 msgid "Lunar Silver"
 msgstr "Prata lunar"
 
+#: data/ship_style.json:paints[ochre_sand].name
+msgid "Sand in Everything"
+msgstr "Areia em todo canto"
+
+#: data/ship_style.json:paints[tidewell_wet].name
+msgid "Wet Paint"
+msgstr "Tinta fresca"
+
+#: data/ship_style.json:paints[tidewell_kelp].name
+msgid "Kelp Wanted"
+msgstr "Procuram-se algas"
+
+#: data/ship_style.json:paints[rime_freeze].name
+msgid "Brain Freeze"
+msgstr "Cérebro congelado"
+
+#: data/ship_style.json:paints[anvil_rust].name
+msgid "Rust, on Purpose"
+msgstr "Ferrugem de propósito"
+
+#: data/ship_style.json:paints[anvil_soot].name
+msgid "Very Clean Soot"
+msgstr "Fuligem bem limpinha"
+
 #: data/ship_style.json:trims[tangerine].name
 msgid "Tangerine"
 msgstr "Tangerina"
@@ -28038,6 +28074,18 @@ msgstr "Tangerina"
 #: data/ship_style.json:trims[chrome].name
 msgid "Chrome"
 msgstr "Cromo"
+
+#: data/ship_style.json:trims[ochre_oasis].name
+msgid "Overdue Oasis"
+msgstr "Oásis atrasado"
+
+#: data/ship_style.json:trims[rime_aurora].name
+msgid "Borrowed Aurora"
+msgstr "Aurora emprestada"
+
+#: data/ship_style.json:trims[anvil_ember].name
+msgid "Still Hot"
+msgstr "Ainda quente"
 
 #: data/signal_tower.json:tiers[1].name
 msgid "Signal Tower Mk II"

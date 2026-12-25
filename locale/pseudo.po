@@ -7201,7 +7201,7 @@ msgstr "[Fļý ţô %s ~]"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
-#: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
+#: ui/locker_editors.gd:334 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "[Ŕôçķéţ ~]"
@@ -8545,47 +8545,47 @@ msgstr "[Bûîļð îţ àţ Véŕðàñçé'š Ļàñðîñĝ Ýàŕð ~~~~~~~~
 msgid "Rocket drive built: %s."
 msgstr "[Ŕôçķéţ ðŕîvé bûîļţ: %s. ~~~~~]"
 
-#: systems/homeward_director.gd:631
+#: systems/homeward_director.gd:634
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "[Ţĥé ļôôšé ţŕàšĥ îš ĝôñé. Ŵĥàţ'š ļéƒţ ļîéš ðééþéŕ, šô évéŕý ŕôbôţ ñééðš ļôñĝéŕ ñôŵ. Éàçĥ ñéŵ ŕôbôţ šţîļļ ĥéļþš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:676
+#: systems/homeward_director.gd:679
 msgid "Codex  [%s]"
 msgstr "[Çôðéx  [%s] ~]"
 
-#: systems/homeward_director.gd:716
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr "[Îñţéŕçéþţéð: %s ~~]"
 
-#: systems/homeward_director.gd:772 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "[%s: %s]"
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "[Î ļéƒţ ôñé ļîĝĥţ ôñ ƒôŕ ýôû, Ļûmî. Ýôû ļîţ ûþ ƒîvé ŵĥôļé ŵôŕļðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:856
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "[Î ļéƒţ ôñé ļîĝĥţ ôñ ƒôŕ ýôû, Ļûmî. Ýôû ļîţ ûþ à ŵĥôļé þļàñéţ. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:974
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr "[%s îš ŕéšţôŕéð. Šýšţém: %d%%. ~~~~~~~]"
 
-#: systems/homeward_director.gd:977
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "[Ŕéļîç: %s. Ĥéîŕļôôm þîçķ +1 (Àŕķ Bŕîðĝé). ~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr "E   [ļàûñçĥ ĥômé ~]"
 
-#: systems/homeward_director.gd:1249
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr "E   [þļàñţ ţĥé ļàšţ šééð ~~~~]"
 
-#: systems/homeward_director.gd:1271
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "[Ţĥé ļàšţ šééð îš îñ ţĥé ĝŕôûñð. Évéŕýţĥîñĝ îš ŕéàðý. Þŕéšš {interact} àĝàîñ ĥéŕé ţô ļàûñçĥ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -9165,6 +9165,22 @@ msgstr[1] "[%d ðàýš àĝô ~]"
 #: systems/save_watch.gd:50
 msgid "The game has not been able to save for a while. Please quit and start it again."
 msgstr "[Ţĥé ĝàmé ĥàš ñôţ bééñ àbļé ţô šàvé ƒôŕ à ŵĥîļé. Þļéàšé qûîţ àñð šţàŕţ îţ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: systems/ship_style.gd:90
+msgid "New at the Locker for your rocket: %s."
+msgstr "[Ñéŵ àţ ţĥé Ļôçķéŕ ƒôŕ ýôûŕ ŕôçķéţ: %s. ~~~~~~~~~~]"
+
+#: systems/ship_style.gd:98
+msgid "A better rocket brings more looks."
+msgstr "[À béţţéŕ ŕôçķéţ bŕîñĝš môŕé ļôôķš. ~~~~~~~~~]"
+
+#: systems/ship_style.gd:105
+msgid "Every planet has a color of its own for your rocket."
+msgstr "[Évéŕý þļàñéţ ĥàš à çôļôŕ ôƒ îţš ôŵñ ƒôŕ ýôûŕ ŕôçķéţ. ~~~~~~~~~~~~~~~]"
+
+#: systems/ship_style.gd:106
+msgid "Clean {pct}% of {planet} for the next look."
+msgstr "[Çļéàñ {pct}% oƒ {planet} ƒôŕ ţĥé ñéxţ ļôôķ. ~~~~~~~~~~~~]"
 
 #: systems/story_arc.gd:122
 msgid "Welcome home."
@@ -12741,10 +12757,6 @@ msgstr "[Ûñļôçķ àñð ŵéàŕ ~~]"
 #: ui/locker_editors.gd:232 data/style_parts.json:options.pattern[plain].name
 msgid "Plain"
 msgstr "[Þļàîñ ~]"
-
-#: ui/locker_editors.gd:313
-msgid "A better rocket brings more looks."
-msgstr "[À béţţéŕ ŕôçķéţ bŕîñĝš môŕé ļôôķš. ~~~~~~~~~]"
 
 #: ui/locker_panel.gd:189
 msgid "Previous category"
@@ -28028,6 +28040,30 @@ msgstr "[Çôŕàļ ~]"
 msgid "Lunar Silver"
 msgstr "[Ļûñàŕ Šîļvéŕ ~]"
 
+#: data/ship_style.json:paints[ochre_sand].name
+msgid "Sand in Everything"
+msgstr "[Šàñð îñ Évéŕýţĥîñĝ ~~~]"
+
+#: data/ship_style.json:paints[tidewell_wet].name
+msgid "Wet Paint"
+msgstr "[Ŵéţ Þàîñţ ~]"
+
+#: data/ship_style.json:paints[tidewell_kelp].name
+msgid "Kelp Wanted"
+msgstr "[Ķéļþ Ŵàñţéð ~]"
+
+#: data/ship_style.json:paints[rime_freeze].name
+msgid "Brain Freeze"
+msgstr "[Bŕàîñ Fŕééžé ~]"
+
+#: data/ship_style.json:paints[anvil_rust].name
+msgid "Rust, on Purpose"
+msgstr "[Ŕûšţ, ôñ Þûŕþôšé ~~~]"
+
+#: data/ship_style.json:paints[anvil_soot].name
+msgid "Very Clean Soot"
+msgstr "[Véŕý Çļéàñ Šôôţ ~~]"
+
 #: data/ship_style.json:trims[tangerine].name
 msgid "Tangerine"
 msgstr "[Ţàñĝéŕîñé ~]"
@@ -28035,6 +28071,18 @@ msgstr "[Ţàñĝéŕîñé ~]"
 #: data/ship_style.json:trims[chrome].name
 msgid "Chrome"
 msgstr "[Çĥŕômé ~]"
+
+#: data/ship_style.json:trims[ochre_oasis].name
+msgid "Overdue Oasis"
+msgstr "[Ôvéŕðûé Ôàšîš ~~]"
+
+#: data/ship_style.json:trims[rime_aurora].name
+msgid "Borrowed Aurora"
+msgstr "[Bôŕŕôŵéð Àûŕôŕà ~~]"
+
+#: data/ship_style.json:trims[anvil_ember].name
+msgid "Still Hot"
+msgstr "[Šţîļļ Ĥôţ ~]"
 
 #: data/signal_tower.json:tiers[1].name
 msgid "Signal Tower Mk II"
