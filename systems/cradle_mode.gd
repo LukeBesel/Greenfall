@@ -811,7 +811,6 @@ static func prepare_new_world_state(carry: Dictionary) -> void:
 		# SignalTower.migrate took the finished checklist for an old save and gave the tower away.
 		GameState.flags["signal_tower"] = 0
 		GameState.flags["wren_briefed"] = true  # WREN's "who I am, make Verdance green" lines
-		GameState.flags["signal_explained"] = true  # the detector's first-part line
 		YardBuilds.state()["bin"] = false
 		YardBuilds.state()["bench"] = false
 	mirror_stats()

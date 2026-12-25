@@ -527,7 +527,7 @@ static func starter_looks() -> void:
 
 ## Found parts sometimes come with a Settler Fragment (much likelier on Vintage/Legendary finds).
 func _on_part_found(_t: int, r: int) -> void:
-	var ch: Array = cfg().get("salvage", {}).get("dig_fragment_chance", [0.02])
+	var ch: Array = cfg().get("salvage", {}).get("find_fragment_chance", [0.02])
 	if rng.randf() < float(ch[clampi(r, 0, ch.size() - 1)]):
 		add_fragments(1)
 		EventBus.toast.emit(tr("A Settler Fragment was tucked inside it: +%d Parts.") % int(FRAGMENT_PARTS), "hint")  # [money]
