@@ -1308,7 +1308,7 @@ static func _short(v: Variant) -> String:
 	return _yard(v) if v is Vector3 else str(v)
 
 
-## Quitting while WREN gives her first brief (before the card shows), then Continue.
+## Quitting while WREN gives his first brief (before the card shows), then Continue.
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return
@@ -1861,12 +1861,23 @@ static func _shown_prompt() -> String:
 	return pl.text if pl else str(_w.call("interact_prompt", _p))
 
 
+## A story scene waits for the menus and comes the moment one closes: watch it, as a player would.
+static func _story() -> void:
+	var t0 := _gt()
+	while StoryScene.busy(_w) and _gt() - t0 < 90.0:
+		await _tree.process_frame
+	if _gt() - t0 > 0.5:
+		print("%s a story scene played for %.1f game s" % [TAG, _gt() - t0])
+		await _secs(0.3)  # its last frame, and the controls are back
+
+
 static func _close_bench() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	if not scr.is_open:
 		return
 	await _tap("open_globe")  # Tab on the keyboard, Y on a pad
 	await _secs(0.6)
+	await _story()
 	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
@@ -1947,6 +1958,7 @@ static func _close_bay(site: int = -1) -> void:
 		return
 	await _tap("open_globe")
 	await _secs(0.6)
+	await _story()
 	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
@@ -2145,6 +2157,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var tries: int = 0
 	var detour: Vector3 = Vector3.ZERO
 	var best_d: float = INF
+	var aimed: Vector3 = to.call()
 	var from_pos: Vector3 = _p.global_position
 	var path: Array[Vector3] = []
 	var plans: int = 0
@@ -2222,6 +2235,15 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 				await _linger("walk")
 				t0 += _gt() - stood
 		var tgt: Vector3 = to.call()
+		# A guide's next point is a new goal. Measured against the best distance to the last one he
+		# never got nearer, and swung left and right beside the Wend Bridge until his time was up.
+		if _flat(tgt - aimed).length() > 3.0:
+			best_d = INF
+			still = 0.0
+			tries = 0
+			detour = Vector3.ZERO
+			path.clear()
+		aimed = tgt
 		# The first search on a long trip ends before the yard loads.
 		# Plan again on open ground once the whole landing site fits.
 		if approach_pending and _flat(tgt - _p.global_position).length() < 44.0:

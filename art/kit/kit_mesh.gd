@@ -40,6 +40,10 @@ static func cached(key: String, build: Callable) -> Resource:
 	return r
 
 
+static func has_mesh(key: String) -> bool:
+	return _meshes.has(key)
+
+
 static func clear_cache() -> void:
 	_prims.clear()
 	_prim_verts = 0
@@ -243,17 +247,22 @@ class Builder:
 	func surface_count() -> int:
 		return order.size()
 
+	## The mesh before its versions for far away are made (generate_lods).
+	func importer() -> ImporterMesh:
+		var im := ImporterMesh.new()
+		for k: String in order:
+			var s2: Array = surf[k]
+			if (s2[4] as PackedInt32Array).is_empty():
+				continue
+			im.add_surface(Mesh.PRIMITIVE_TRIANGLES, _arrays(s2), [], {}, null, k,
+				Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+		return im
+
 	## lods: also generate automatic LODs (ImporterMesh) so distant copies draw far fewer
 	## triangles. Slower to build (cache the result); used by KitBuilding.
 	func commit(into: ArrayMesh = null, lods: bool = false) -> ArrayMesh:
 		if lods and into == null:
-			var im := ImporterMesh.new()
-			for k: String in order:
-				var s2: Array = surf[k]
-				if (s2[4] as PackedInt32Array).is_empty():
-					continue
-				im.add_surface(Mesh.PRIMITIVE_TRIANGLES, _arrays(s2), [], {}, null, k,
-					Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+			var im: ImporterMesh = importer()
 			im.generate_lods(25.0, 60.0, [])
 			return im.get_mesh()
 		var m: ArrayMesh = into if into else ArrayMesh.new()

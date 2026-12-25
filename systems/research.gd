@@ -731,8 +731,14 @@ func persist_save() -> void:
 		state()["pending_notes"] = owed
 
 
+## Set round one on_hex_clean call: that hex pays nothing, neither its bonus nor its notes
+## (planet/planets/tidewell/mail_boat.gd, in a race).
+static var unpaid_hex: bool = false
+
+
 func _on_hex_cleaned(_h: int, _p: Vector3, _b: BigNum) -> void:
-	award_data(reward("hex_cleaned"))
+	if not unpaid_hex:
+		award_data(reward("hex_cleaned"))
 
 
 func _on_hex_restored(_h: int) -> void:
@@ -768,7 +774,7 @@ func _process(delta: float) -> void:
 		apply_garden(world.get("garden"))
 
 
-## [v4bots] One message for a story unlock: WREN says it, or (while she is silent) a toast.
+## [v4bots] One message for a story unlock: WREN says it, or (while he is silent) a toast.
 func _announce_story(id: String) -> void:
 	# An arrival kit and its base level can supply several plans at once.
 	# Keep them on the Bay build list. Leave the landing channel to WREN.

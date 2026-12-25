@@ -1,6 +1,6 @@
 extends RefCounted
 ## Every text of the home light (home_light.gd, light_scene.gd). English here; tr() where it is shown.
-## WREN speaks for all of them: nobody on the five planets is heard, only what she sees and a sound.
+## WREN speaks for all of them: nobody on the five planets is heard, only what he sees and a sound.
 
 # l10n:begin
 const PROMPTS: Dictionary = {

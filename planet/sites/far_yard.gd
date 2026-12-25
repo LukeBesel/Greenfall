@@ -12,7 +12,9 @@ extends Node3D
 ##     for this base's workbench, locker and Bot Bay. E at a spot shows its price and builds it;
 ##     the machine then stands there and works like base 1's. As at home, the base's level opens
 ##     them (data/builds.json "far"): the Locker waits for the wake, which is level 2 (the workbench's menu, the Locker,
-##     the Bot Bay's own screen: robots built there roll out at this base).
+##     the Bot Bay's own screen: robots built there roll out at this base);
+##   - a marked spot by the rocket for this base's Sled Post (systems/camp/sled_post.gd), where the
+##     home yard's post stands. As at home it is offered once a hover-sled is owned.
 ## Built-state per base: HubPlan.state(site)["yard"][id] (saved with the orbit); the Bot Bay's is
 ## BotBay's own (GameState.orbit.bot_bays[site]). Prices: data/planets.json hub_defaults.yard.
 ## A base's yard is made the first time Lumi is there in a session and kept (a handful of nodes).
@@ -30,8 +32,9 @@ const SPOTS: Dictionary = {
 	"bench": [Vector3(-8.0, 0, 7.5), PI * 0.5, Vector2(2.8, 1.6), "workbench", 3.0],
 	"locker": [Vector3(8.5, 0, 0.2), -PI * 0.5, Vector2(1.9, 1.4), "locker", 2.4],
 	"bot_bay": [Vector3(8.0, 0, 7.6), -PI * 0.5, Vector2(3.2, 2.6), "bot_bay", 2.6],
+	"sled_post": [Vector3(9.3, 0, -3.6), 0.0, Vector2(1.6, 1.6), "", 2.2],  # the rocket pad + SledPost.POST; no sign: no picture of it, the prompt names it
 }
-const ORDER: Array[String] = ["bench", "locker", "bot_bay"]
+const ORDER: Array[String] = ["bench", "locker", "bot_bay", "sled_post"]
 ## Spots whose sign post stands on the front corner away from the rocket. The Locker's stood 0.5 m
 ## from the line between the play camera and Lumi at the rocket's E spot (as after landing), its
 ## panel over him (tools/walk_bases.gd sightlines).
@@ -52,6 +55,8 @@ const BIN_OFF_M: float = 3.3
 ## Room the rocket takes round the rocket_pad anchor (it lands there), and Lumi's landing spot.
 const ROCKET_R: float = 3.5
 const LAND_R: float = 1.2
+## Room the called hover-sled takes on its parking place beside the Sled Post (1.0 x 1.8 m).
+const SLED_R: float = 1.0
 ## A spot may go this far past the clear core when the core has no room (reported as "far").
 const PAST_CORE_M: float = 10.0
 
@@ -147,6 +152,11 @@ static func level_locked(planet_id: String, site: int, id: String) -> bool:
 	return base_level(planet_id, site) < HubBuilds.far_level(id)
 
 
+## Whether spot `id` is marked and sold at all: the Sled Post's waits for a hover-sled to call, as at home.
+static func offered(id: String) -> bool:
+	return id != SledPost.ID or GameState.level_of(HoverSled.UPGRADE_ID) > 0  # asked every frame: not owned_tier(), which works out the whole stat
+
+
 static func cost(planet_id: String, id: String) -> Dictionary:
 	var y: Variant = HubPlan.defaults(planet_id).get("yard", {})
 	var c: Variant = (y as Dictionary).get(id, {}) if y is Dictionary else {}
@@ -163,6 +173,8 @@ static func title(id: String) -> String:
 			return TranslationServer.translate("Locker")
 		"bot_bay":
 			return TranslationServer.translate("Bot Bay")
+		SledPost.ID:
+			return TranslationServer.translate("Sled Post")
 	return id
 
 
@@ -189,6 +201,12 @@ func site() -> int:
 	return s if s > 0 and _roots.has(s) else -1
 
 
+## Whether Lumi is at a far base, whose machines have marked spots of their own.
+static func at_far_base(world: Node) -> bool:
+	var fy: FarYard = FarYard.of(world)
+	return fy != null and fy.site() > 0
+
+
 ## The hub Lumi is at: HubPurpose's, or (a planet with no hubs[], where HubPurpose stands idle)
 ## the hub frame's, as HubPurpose reads it. -1 between hubs and in the hop.
 func _here() -> int:
@@ -203,6 +221,12 @@ func _here() -> int:
 func spot_point(i: int, id: String) -> Variant:
 	var e: Node3D = _e.get("%d:%s" % [i, id]) as Node3D
 	return e.global_position if e and e.is_inside_tree() else null
+
+
+## Where a hover-sled called to base `i`'s Sled Post parks, built or not (its world transform), or null.
+func sled_park(i: int) -> Variant:
+	var e: Node3D = _e.get("%d:%s" % [i, SledPost.ID]) as Node3D
+	return (e.get_parent() as Node3D).global_transform * Transform3D(Basis(), SledPost.PARK - SledPost.POST) if e and e.is_inside_tree() else null
 
 
 ## The built workbench of the far base Lumi is at, else null.
@@ -258,6 +282,12 @@ func spot_node(i: int, id: String) -> Node3D:
 	return r.get_node_or_null("Spot_%s/BuildSpot_%s" % [id, id]) as Node3D if r else null
 
 
+## Whether base i's yard has ground for `id`. Only the Sled Post is left out of a prefab yard without room
+## (pick_spots), and never one that is paid for (_make).
+func has_room(i: int, id: String) -> bool:
+	return not layouts.has(i) or (layouts[i] as Dictionary).has(id)
+
+
 # --- SitePrefab's anchor calls, for Depot.seat_bin ------------------------------------------------
 
 func anchor(nm: String) -> Variant:
@@ -270,7 +300,7 @@ func anchor_local(_nm: String) -> Transform3D:
 
 # --- Prefab planets: where the yard goes ---------------------------------------------------------
 
-const LAYOUT_KEYS: Array[String] = ["depot", "bin", "bench", "locker", "bot_bay"]
+const LAYOUT_KEYS: Array[String] = ["depot", "bin", "bench", "locker", "bot_bay", "sled_post"]
 
 
 ## Room (m) kept round each machine for spacing: its footprint (SiteReach.FOOT) or, for a build
@@ -282,11 +312,16 @@ static func spot_r(id: String) -> float:
 	return r
 
 
-## A far base's yard on a prefab planet, site-local: {depot, bin, bench, locker, bot_bay:
+## Where Lumi stands for E at build spot `id`, from the middle of the spot.
+static func e_local(id: String) -> Vector3:
+	return Vector3(0, 0, ((SPOTS[id] as Array)[2] as Vector2).y * 0.5 + 0.9)
+
+
+## A far base's yard on a prefab planet, site-local: {depot, bin, bench, locker, bot_bay, sled_post:
 ## Transform3D (y on the prefab's floor or the ground), moved, far: PackedStringArray}. Walkable
 ## ground is SiteReach's audit of the prefab's colliders (the same walk --site-reach checks).
-## A coroutine. Discard both searches if the prefab was removed or rebuilt.
-static func prefab_layout(p: SitePrefab, terrain: SphereTerrain, walk: SiteReach.LandingWalk = null) -> Dictionary:
+## `post_paid`: see pick_spots. A coroutine. Discard both searches if the prefab was removed or rebuilt.
+static func prefab_layout(p: SitePrefab, terrain: SphereTerrain, walk: SiteReach.LandingWalk = null, post_paid: bool = false) -> Dictionary:
 	if not SiteReach._alive(p) or not SiteReach._alive(p.content) or terrain == null:
 		return {}
 	var content := p.content
@@ -302,10 +337,12 @@ static func prefab_layout(p: SitePrefab, terrain: SphereTerrain, walk: SiteReach
 		if not (nm in ["depot", "bench", "rocket_pad"]):
 			others.append([p.anchor_local(nm).origin, SiteReach.foot(nm)])
 	var lay: Dictionary = await pick_spots(p.anchor_local("depot"), p.anchor_local("bench"), p.anchor_local("rocket_pad"),
-		others, r["state"], int(r["n"]), maxf(p.clear_core_m, 9.0), p, content)
+		others, r["state"], int(r["n"]), maxf(p.clear_core_m, 9.0), p, content, post_paid)
 	if lay.is_empty() or not SiteReach._same_build(p, content):
 		return {}
 	for k: String in LAYOUT_KEYS:
+		if not lay.has(k):
+			continue  # no room for a Sled Post
 		var xf: Transform3D = lay[k]
 		xf.origin.y = floor_y(p, terrain, xf.origin)
 		lay[k] = xf
@@ -333,19 +370,22 @@ static func floor_y(p: SitePrefab, terrain: SphereTerrain, local: Vector3) -> fl
 	return (p.global_transform.affine_inverse() * top).y
 
 
-## Where the depot (and its bin), the workbench, the Locker and the Bot Bay go, given the prefab's
+## Where the depot (and its bin), the workbench, the Locker, the Bot Bay and the Sled Post go, given the prefab's
 ## depot / bench / rocket_pad anchors (site-local), the room other machines keep ([pos, radius]),
 ## and SiteReach.audit's walk grid (state: 3 = free and reached from the landing spot). Each
 ## starts at its anchor (the Locker beside the bench, the Bot Bay beside the depot, away from its
-## bin) and moves, if it has to, ring by ring to the nearest spot that is
+## bin; the Sled Post beside the rocket, as at home) and moves, if it has to, ring by ring to the nearest spot that is
 ##   - within `core` m of the yard's centre (the clear core; else up to PAST_CORE_M past it, "far"),
 ##   - on reachable ground under its whole footprint, its E point (where Lumi stands) too,
 ##   - a walking lane (SiteReach.LANE_M) clear of the rocket, the landing spot and every machine,
 ##   - not cutting Lumi's walk off from any machine reached before it stood there.
-## A moved machine faces the yard's centre. Returns {depot, bin, bench, locker, bot_bay: Transform3D,
-## moved, far: PackedStringArray}. A coroutine (yields on SiteReach's frame budget).
+## The Sled Post comes last, so the others stand where they would without it, and is left out when
+## no spot is free. One that is paid for (`post_paid`) then takes the nearest spot Lumi can walk to
+## without the lane and without open ground for the sled (a call finds that by itself, SledCall).
+## A moved machine faces the yard's centre. Returns {depot, bin, bench, locker, bot_bay, sled_post:
+## Transform3D, moved, far: PackedStringArray}. A coroutine (yields on SiteReach's frame budget).
 static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, others: Array,
-		state: PackedByteArray, n: int, core: float, site: SitePrefab = null, content: Node3D = null) -> Dictionary:
+		state: PackedByteArray, n: int, core: float, site: SitePrefab = null, content: Node3D = null, post_paid: bool = false) -> Dictionary:
 	var in_world := site != null
 	var centre: Vector3 = site.yard_frame.origin if in_world else Vector3.ZERO
 	var land: Vector3 = pad * Vector3(4.5, 0, 3.0)
@@ -355,23 +395,30 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 		return ix >= 0 and iz >= 0 and ix < n and iz < n and state[iz * n + ix] == 3
 	var placed: Array = [[land, LAND_R], [Vector3(pad.origin.x, 0, pad.origin.z), ROCKET_R]]
 	placed.append_array(others)
+	var e_points: Array[Vector3] = []  # where Lumi stands at the machines placed so far
 	var out: Dictionary = {}
 	var moved := PackedStringArray()  # (packed arrays are values: kept here, put in `out` at the end)
 	var far := PackedStringArray()
 	var want: Dictionary = {"depot": dep, "bench": bench}
-	for id: String in ["depot", "bench", "locker", "bot_bay"]:
+	for id: String in ["depot", "bench", "locker", "bot_bay", SledPost.ID]:
 		var pref: Transform3D
 		match id:
 			"locker":  # beside the workbench
 				pref = (out["bench"] as Transform3D) * Transform3D(Basis(), Vector3(3.6, 0, 0))
 			"bot_bay":  # beside the depot, on the side away from its bin
 				pref = (out["depot"] as Transform3D) * Transform3D(Basis(), Vector3(-4.6, 0, 0))
+			SledPost.ID:
+				pref = pad * Transform3D(Basis(), SledPost.POST)
 			_:
 				pref = want[id]
 		pref.origin.y = 0.0
 		var before: Array = SiteReach._reached(state, n, placed, land)
 		var got: Array = []  # [xf, discs]
-		for lim: float in [core, core + PAST_CORE_M]:
+		var tries: Array = [[core, false], [core + PAST_CORE_M, false]]  # [how far out, tight: without the lane]
+		if id == SledPost.ID and post_paid:
+			tries.append_array([[core, true], [core + PAST_CORE_M, true]])
+		for t: Array in tries:
+			var lim: float = t[0]
 			var rr: float = 0.0
 			while got.is_empty() and rr <= lim * 2.0:
 				var k_n: int = 1 if rr == 0.0 else maxi(8, int(TAU * rr / SiteReach.STEP))
@@ -386,7 +433,7 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 						continue
 					var b: Basis = pref.basis if rr == 0.0 or offset.length() < 1.0 \
 						else Basis(Vector3.UP, atan2(-offset.x, -offset.y))
-					var discs: Array = _spot_discs(id, Transform3D(b, c), reach_at, placed)
+					var discs: Array = _spot_discs(id, Transform3D(b, c), reach_at, placed, e_points, bool(t[1]))
 					if discs.is_empty():
 						continue
 					var trial: Array = placed.duplicate()
@@ -402,11 +449,15 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 						break
 				rr += SiteReach.STEP
 			if not got.is_empty():
-				if lim > core:
+				if bool(t[1]):
+					far.append(id + "(no lane)")
+				elif lim > core:
 					far.append(id)
 				break
 		if got.is_empty():  # no room anywhere near: it stays on its anchor (reported)
 			far.append(id + "(no room)")
+			if id == SledPost.ID:
+				continue  # nobody needs it to play on (Juno calls the sled too): none, not one inside a wall
 			got = [pref, [[pref.origin, spot_r(id)]]]
 		var xf: Transform3D = got[0]
 		out[id] = xf
@@ -415,6 +466,8 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 		if (id == "depot" or id == "bench") and xf.origin.distance_to(pref.origin) > 0.01:
 			moved.append(id)
 		placed.append_array(got[1])
+		if SPOTS.has(id):
+			e_points.append(xf * e_local(id))
 	out["moved"] = moved
 	out["far"] = far
 	return out
@@ -422,12 +475,15 @@ static func pick_spots(dep: Transform3D, bench: Transform3D, pad: Transform3D, o
 
 ## The discs [pos, radius] a machine at xf takes, if it fits there (else []): on reachable ground
 ## under its footprint, its E point reachable, a lane clear of everything placed. The depot brings
-## its bin (on its +X, or its -X when that side has no room).
-static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed: Array) -> Array:
+## its bin (on its +X, or its -X when that side has no room). The Sled Post needs open ground for the
+## sled it calls, too: not kept as a disc, because a parked sled stops nobody. But it takes E within
+## HoverSled.REACH, so it parks further than that from the other machines' `e_points`. `tight` (a Sled Post
+## that is paid for): only off the other machines, its E point too, no lane and no ground for the sled.
+static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed: Array, e_points: Array[Vector3], tight: bool = false) -> Array:
 	var spaced := func(l: Vector3, rad: float) -> bool:
 		for q: Array in placed:
 			var qp: Vector3 = q[0]
-			if Vector2(qp.x - l.x, qp.z - l.z).length() < rad + float(q[1]) + SiteReach.LANE_M:
+			if Vector2(qp.x - l.x, qp.z - l.z).length() < rad + float(q[1]) + (0.0 if tight else SiteReach.LANE_M):
 				return false
 		return true
 	var fits := func(l: Vector3, rad: float) -> bool:
@@ -435,8 +491,21 @@ static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed:
 	var r: float = spot_r(id)
 	if not fits.call(xf.origin, r):
 		return []
-	if SPOTS.has(id) and not reach_at.call(xf * Vector3(0, 0, ((SPOTS[id] as Array)[2] as Vector2).y * 0.5 + 0.9)):
+	if SPOTS.has(id) and not reach_at.call(xf * e_local(id)):
 		return []
+	if tight and not spaced.call(xf * e_local(id), 0.5):
+		return []
+	if id == SledPost.ID and not tight:
+		var park: Vector3 = xf * (SledPost.PARK - SledPost.POST)
+		if not SiteReach._all_reach(reach_at, park, SLED_R):
+			return []
+		for q: Array in placed:
+			var qp: Vector3 = q[0]
+			if Vector2(qp.x - park.x, qp.z - park.z).length() < SLED_R + float(q[1]):
+				return []
+		for at: Vector3 in e_points:
+			if Vector2(at.x - park.x, at.z - park.z).length() <= HoverSled.REACH:
+				return []
 	if id != "depot":
 		return [[xf.origin, r]]
 	for side: float in [1.0, -1.0]:
@@ -450,6 +519,8 @@ static func _spot_discs(id: String, xf: Transform3D, reach_at: Callable, placed:
 static func layout_text(lay: Dictionary) -> String:
 	var parts: PackedStringArray = []
 	for k: String in LAYOUT_KEYS:
+		if not lay.has(k):
+			continue
 		var o: Vector3 = (lay[k] as Transform3D).origin
 		parts.append("%s(%.1f,%.1f)" % [k, o.x, o.z])
 	var t: String = " ".join(parts)
@@ -516,18 +587,24 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 	for id: String in ORDER:
 		at[id] = Transform3D(Basis(Vector3.UP, float((SPOTS[id] as Array)[1])), (SPOTS[id] as Array)[0])
 	if not PlanetCfg.uses_towns(planet):
-		var lay: Dictionary = await prefab_layout(sm.prefab(i), so.globe.terrain, walk)
+		var lay: Dictionary = await prefab_layout(sm.prefab(i), so.globe.terrain, walk, FarYard.is_built(i, SledPost.ID))
 		if not is_instance_valid(root) or lay.is_empty():
 			print("[faryard] base %d (%s): no layout (the site went away while it was audited)" % [i, planet])
 			if is_instance_valid(root):
 				root.queue_free()
 			_roots.erase(i)
 			return
+		if not lay.has(SledPost.ID) and FarYard.is_built(i, SledPost.ID):
+			# Paid for at a base level that had room, and at this one Lumi can walk to no spot at all: by the rocket, not gone.
+			var kept: Transform3D = sm.prefab(i).anchor_local("rocket_pad") * Transform3D(Basis(), SledPost.POST)
+			kept.origin.y = FarYard.floor_y(sm.prefab(i), so.globe.terrain, kept.origin)
+			lay[SledPost.ID] = kept
 		layouts[i] = lay
 		dep_xf = lay["depot"]
 		bin_xf = lay["bin"]
 		for id: String in ORDER:
-			at[id] = lay[id]
+			if has_room(i, id):
+				at[id] = lay[id]
 		print("[faryard] base %d (%s) prefab layout: %s" % [i, planet, FarYard.layout_text(lay)])
 	# The trash bin and its scale, or their marked spot.
 	var dep := Depot.new()
@@ -562,19 +639,21 @@ func _make(i: int, walk: SiteReach.LandingWalk = null) -> void:
 		func() -> void: build(i, BIN),
 		func() -> bool: return is_instance_valid(dep) and dep.is_inside_tree() and not dep.standing and not sites.hop.flying), true)
 	for id: String in ORDER:
+		if not has_room(i, id):
+			continue
 		var sp: Array = SPOTS[id]
 		var holder := Node3D.new()
 		holder.name = "Spot_%s" % id
 		holder.transform = at[id]
 		root.add_child(holder)
 		var size: Vector2 = sp[2]
-		var spot: BuildSpot = BuildSpot.mark(holder, id, size, func() -> bool: return FarYard.is_built(i, id), Callable(), str(sp[3]))
+		var spot: BuildSpot = BuildSpot.mark(holder, id, size, func() -> bool: return FarYard.is_built(i, id), func() -> bool: return FarYard.offered(id), str(sp[3]))
 		var post: Node3D = spot.get_node_or_null("Sign") as Node3D
 		if post and id in SIGN_FAR_CORNER:  # the other front corner, out of the camera's line at the rocket
 			post.position.x = -post.position.x
 		var e := Node3D.new()
 		e.name = "E"
-		e.position = Vector3(0, 0, size.y * 0.5 + 0.9)
+		e.position = FarYard.e_local(id)
 		holder.add_child(e)
 		_e["%d:%s" % [i, id]] = e
 		_register_spot(ia, e, i, id)
@@ -671,11 +750,14 @@ func build_rocket(i: int, free: bool = false) -> bool:
 ## The E entry of base i's build spot `id` at its E point. A build: while it can be paid, E there
 ## is the spot's, not a bale's (Interactables.at_build).
 func _register_spot(ia: Interactables, e: Node3D, i: int, id: String) -> void:
-	ia.mark_build(ia.register(e, float((SPOTS[id] as Array)[4]),
+	var entry: Dictionary = ia.register(e, float((SPOTS[id] as Array)[4]),
 		func() -> String: return _prompt(i, id),
 		func() -> void: _use(i, id),
-		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)),
-		func() -> Dictionary: return {} if FarYard.is_built(i, id) or FarYard.level_locked(planet, i, id) else FarYard.cost(planet, id)))
+		func() -> bool: return is_instance_valid(e) and e.is_inside_tree() and not sites.hop.flying and (id == "locker" or not FarYard.is_built(i, id)) and FarYard.offered(id),
+		func() -> Dictionary: return {} if FarYard.is_built(i, id) or FarYard.level_locked(planet, i, id) else FarYard.cost(planet, id))
+	if id == SledPost.ID:
+		entry["over_sled"] = true  # who rides up to buy it gets off beside the sled: E is the spot's, as at the rocket (HoverSled.takes_e)
+	ia.mark_build(entry)
 
 
 ## The machine on its spot (hidden until built; the Bot Bay shows itself).
@@ -699,6 +781,7 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 			cs.position = Vector3(0, 0.5, 0)
 			sb.add_child(cs)
 			m.add_child(sb)
+			YardArt.view_wall(m, Vector3(2.3, 2.15, 0.9), Vector3(0, 1.08, 0))
 			var sign_mi: MeshInstance3D = MachineArt.sign_post("workbench", 2.3).mi(0.15, "Sign")
 			sign_mi.position = Vector3(-1.4, 0, -0.3)
 			m.add_child(sign_mi)
@@ -707,6 +790,7 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 			m.name = "Locker"
 			YardModels.locker(m)
 			YardArt.solid(m, Vector3(1.3, 2.2, 0.75), Vector3(0, 1.1, 0), "LockerSolid")
+			YardArt.view_wall(m, Vector3(1.4, 2.4, 0.85), Vector3(0, 1.2, 0))
 		"bot_bay":
 			var bay := BotBay.new()
 			holder.add_child(bay)
@@ -715,6 +799,10 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 			bay.reseat()
 			_models["%d:%s" % [i, id]] = bay
 			return
+		SledPost.ID:
+			var post := SledPost.new()
+			post.setup(sites, i)
+			m = post
 	holder.add_child(m)
 	_models["%d:%s" % [i, id]] = m
 	_show(m, FarYard.is_built(i, id))
@@ -781,9 +869,9 @@ func _build_bin(i: int) -> bool:
 func build(i: int, id: String, free: bool = false) -> bool:
 	if id == BIN:
 		return _build_bin(i)
-	if FarYard.is_built(i, id) or not SPOTS.has(id):
+	if FarYard.is_built(i, id) or not SPOTS.has(id) or not has_room(i, id):
 		return false
-	if not free and FarYard.level_locked(planet, i, id):
+	if not free and (FarYard.level_locked(planet, i, id) or not FarYard.offered(id)):
 		Audio.play("blip", 0.7, -6.0)
 		return false
 	var c: Dictionary = FarYard.cost(planet, id)
@@ -830,8 +918,8 @@ func build(i: int, id: String, free: bool = false) -> bool:
 ## Dev: --faryard-look=PREFIX (a rendered run with --orbit-hop=N --hop-skip): at the first far
 ## base Lumi lands on, frames of what the player sees: Lumi by the rocket as after landing
 ## (PREFIX_rocket.png: the prompt, the base's name and WREN on one spot was play-tester item 22),
-## the pad with its bin bay and marked spots (PREFIX_pad.png), then this base's Workbench, Locker
-## and Bot Bay built (free) and each seen from in front of its spot (PREFIX_<id>.png); then quits.
+## the pad with its bin bay and marked spots (PREFIX_pad.png), then this base's Workbench, Locker,
+## Bot Bay and Sled Post built (free) and each seen from in front of its spot (PREFIX_<id>.png); then quits.
 ## --faryard-look-wait=S: seconds after the yard is made before the first frame (the title fades).
 func _dev_look(i: int) -> void:
 	var pre: String = DevHooks.get_s("faryard-look", "screenshots/v10/faryard")
@@ -850,6 +938,11 @@ func _dev_look(i: int) -> void:
 		await DevHooks.wait_wall_for(3.0)
 	var looks: Array = [["rocket", pad * Vector3(4.5, 0, 3.0), pad.origin],
 		["pad", root.global_transform * Vector3(4.0, 0, 9.5), root.global_transform * Vector3(-6.0, 0, 1.0)]]
+	if has_room(i, SledPost.ID):  # its marked spot, which shows only once a sled is owned
+		GameState.upgrades[HoverSled.UPGRADE_ID] = maxi(1, GameState.level_of(HoverSled.UPGRADE_ID))
+		var se: Node3D = _e["%d:%s" % [i, SledPost.ID]]
+		var sh: Vector3 = (se.get_parent() as Node3D).global_position
+		looks.append(["sled_spot", se.global_position + (se.global_position - sh).normalized() * 1.2, sh])
 	for lk: Array in looks:
 		_dev_stand(p, cam, lk[1], lk[2])
 		await DevHooks.wait_wall_for(3.0)
@@ -877,6 +970,8 @@ func _dev_look(i: int) -> void:
 		build(i, id, true)
 	await DevHooks.wait_wall_for(2.0)
 	for id: String in ORDER:
+		if not has_room(i, id):
+			continue
 		var e: Node3D = _e["%d:%s" % [i, id]]
 		var h: Node3D = e.get_parent() as Node3D
 		var out: Vector3 = e.global_position - h.global_position
@@ -909,7 +1004,8 @@ func _dev_reach(i: int) -> void:
 		var inv: Transform3D = (_roots[i] as Node3D).global_transform.affine_inverse()
 		var pts: Array = [["bin", (_depots[i] as Depot).bin_world()]]
 		for id: String in ORDER:
-			pts.append([id, spot_point(i, id)])
+			if has_room(i, id):
+				pts.append([id, spot_point(i, id)])
 		for e: Array in pts:
 			if e[1] == null:
 				print("[faryard] reach %s base %d %s: NO POINT" % [pass_, i, e[0]])

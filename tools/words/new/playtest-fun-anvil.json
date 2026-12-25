@@ -1,0 +1,114 @@
+{
+ "A ball run. The children of the furnace crews built it from scrap, and the foreman wrote it down as a machine.": {
+  "de": "Eine Kugelbahn. Die Kinder der Ofenleute haben sie aus Schrott gebaut, und der Vorarbeiter hat sie als Maschine eingetragen.",
+  "es": "Un circuito de bolas. Los hijos de la gente de los hornos lo construyeron con chatarra, y el capataz lo apuntó como máquina.",
+  "fr": "Un circuit à billes. Les enfants des équipes des fours l'ont construit avec de la ferraille, et le contremaître l'a inscrit comme machine.",
+  "ja": "ボールコースだよ。炉で働く人たちの子どもが、がらくたで作ったんだ。監督は帳面に「機械」と書いた。",
+  "pt_BR": "Uma pista de bolas. Os filhos do pessoal dos fornos fizeram com sucata, e o capataz anotou como máquina.",
+  "zh_CN": "是滚球轨道。炉工们的孩子用废铁搭的，工头把它登记成了一台机器。"
+ },
+ "pick up the steel ball": {
+  "de": "Stahlkugel aufheben",
+  "es": "recoger la bola de acero",
+  "fr": "ramasser la bille d'acier",
+  "ja": "鉄の玉を拾う",
+  "pt_BR": "pegar a bola de aço",
+  "zh_CN": "捡起钢球"
+ },
+ "Something round and heavy lies under this trash": {
+  "de": "Unter diesem Müll liegt etwas Rundes, Schweres",
+  "es": "Hay algo redondo y pesado bajo esta basura",
+  "fr": "Il y a quelque chose de rond et de lourd sous ces déchets",
+  "ja": "このごみの下に、丸くて重いものがある",
+  "pt_BR": "Tem algo redondo e pesado debaixo deste lixo",
+  "zh_CN": "这堆垃圾下面有个又圆又重的东西"
+ },
+ "put the ball under the magnet": {
+  "de": "Kugel unter den Magneten legen",
+  "es": "poner la bola bajo el imán",
+  "fr": "poser la bille sous l'aimant",
+  "ja": "玉を磁石の下に置く",
+  "pt_BR": "pôr a bola debaixo do ímã",
+  "zh_CN": "把球放到磁铁下面"
+ },
+ "The magnet has no ball. Its arrow points to a small flag.": {
+  "de": "Dem Magneten fehlt die Kugel. Sein Pfeil zeigt auf eine kleine Fahne.",
+  "es": "Al imán le falta la bola. Su flecha señala una banderita.",
+  "fr": "L'aimant n'a pas de bille. Sa flèche montre un petit drapeau.",
+  "ja": "磁石に玉がない。矢印は小さな旗を指している。",
+  "pt_BR": "O ímã está sem bola. A seta aponta para uma bandeirinha.",
+  "zh_CN": "磁铁上没有球。箭头指着一面小旗。"
+ },
+ "send the ball up": {
+  "de": "Kugel hochschicken",
+  "es": "subir la bola",
+  "fr": "faire monter la bille",
+  "ja": "玉を上げる",
+  "pt_BR": "mandar a bola para cima",
+  "zh_CN": "把球送上去"
+ },
+ "The ball is on its way": {
+  "de": "Die Kugel ist unterwegs",
+  "es": "La bola está en camino",
+  "fr": "La bille est en route",
+  "ja": "玉が転がっている",
+  "pt_BR": "A bola está a caminho",
+  "zh_CN": "球正在路上"
+ },
+ "Eight plates, eight notes. They tried to make the ball ring every one of them on a single trip.": {
+  "de": "Acht Platten, acht Töne. Sie wollten, dass die Kugel auf einer einzigen Fahrt jede davon zum Klingen bringt.",
+  "es": "Ocho placas, ocho notas. Querían que la bola las hiciera sonar todas en un solo viaje.",
+  "fr": "Huit plaques, huit notes. Ils voulaient que la bille les fasse toutes sonner en un seul trajet.",
+  "ja": "鉄板が八枚で、音も八つ。一回の旅でぜんぶ鳴らそうと、みんなでがんばっていたんだ。",
+  "pt_BR": "Oito placas, oito notas. Eles queriam que a bola tocasse todas numa única viagem.",
+  "zh_CN": "八块铁板，八个音。他们想让球一趟就把每一块都敲响。"
+ },
+ "The ball is on this chute. Let it pass.": {
+  "de": "Die Kugel ist auf dieser Rinne. Lass sie vorbei.",
+  "es": "La bola va por este canal. Déjala pasar.",
+  "fr": "La bille est sur cette rigole. Laisse-la passer.",
+  "ja": "玉がこのレールの上にいる。通してあげよう。",
+  "pt_BR": "A bola está nesta calha. Deixe passar.",
+  "zh_CN": "球正在这条滑道上。让它先过去。"
+ },
+ "turn the chute": {
+  "de": "Rinne drehen",
+  "es": "girar el canal",
+  "fr": "tourner la rigole",
+  "ja": "レールを回す",
+  "pt_BR": "girar a calha",
+  "zh_CN": "转动滑道"
+ },
+ "It finds its own way home, it always did. Turn a chute and send it up again.": {
+  "de": "Sie findet allein nach Hause, das war schon immer so. Dreh eine Rinne und schick sie wieder hoch.",
+  "es": "Vuelve sola a casa, siempre lo ha hecho. Gira un canal y súbela otra vez.",
+  "fr": "Elle rentre toute seule, elle l'a toujours fait. Tourne une rigole et fais-la remonter.",
+  "ja": "玉はひとりで帰ってくるよ、昔からそう。レールを回して、もう一度上げてみて。",
+  "pt_BR": "Ela volta sozinha para casa, sempre voltou. Gire uma calha e mande a bola de novo para cima.",
+  "zh_CN": "它会自己回家，一直都是这样。转一下滑道，再把它送上去吧。"
+ },
+ "A short cut. The children allowed those on Sundays. Some plates are still waiting for their note.": {
+  "de": "Eine Abkürzung. Sonntags haben die Kinder das erlaubt. Ein paar Platten warten noch auf ihren Ton.",
+  "es": "Un atajo. Los niños los permitían los domingos. Algunas placas aún esperan su nota.",
+  "fr": "Un raccourci. Les enfants les permettaient le dimanche. Quelques plaques attendent encore leur note.",
+  "ja": "近道だね。日曜日だけは、いいことになっていたんだ。まだ鳴るのを待っている鉄板があるよ。",
+  "pt_BR": "Um atalho. As crianças deixavam aos domingos. Algumas placas ainda esperam a sua nota.",
+  "zh_CN": "这是条近路。孩子们只在星期天才这样玩。还有几块铁板在等着自己的音。"
+ },
+ "All eight notes. The ball run plays its tune again.": {
+  "de": "Alle acht Töne. Die Kugelbahn spielt wieder ihr Lied.",
+  "es": "Las ocho notas. El circuito de bolas vuelve a tocar su melodía.",
+  "fr": "Les huit notes. Le circuit à billes rejoue son air.",
+  "ja": "八つの音がそろった。ボールコースがまた曲を鳴らしている。",
+  "pt_BR": "As oito notas. A pista de bolas toca a sua música de novo.",
+  "zh_CN": "八个音都响了。滚球轨道又响起了它的曲子。"
+ },
+ "It makes nothing at all, Lumi. I have been watching it for some time now.": {
+  "de": "Sie stellt überhaupt nichts her, Lumi. Ich schaue ihr schon eine ganze Weile zu.",
+  "es": "No fabrica nada de nada, Lumi. Llevo un buen rato mirándolo.",
+  "fr": "Il ne fabrique rien du tout, Lumi. Je le regarde depuis un bon moment déjà.",
+  "ja": "これ、何も作らない機械なんだよ、Lumi。さっきからずっと見ているんだ。",
+  "pt_BR": "Ela não produz nada, Lumi. Já faz um bom tempo que estou olhando.",
+  "zh_CN": "它什么也不生产，Lumi。我已经看了好一会儿了。"
+ }
+}

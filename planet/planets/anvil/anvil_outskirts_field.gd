@@ -766,15 +766,18 @@ func _colliders(pos: Vector3) -> void:
 			continue
 		if k >= _lamps.size():
 			var o := OmniLight3D.new()
-			o.shadow_enabled = false
+			YardArt.night_light(o, 0.0)  # follows the sun with the yard's lamps, no shadow
+			o.distance_fade_begin = 50.0
+			o.distance_fade_length = 20.0
 			add_child(o)
 			_lamps.append(o)
 		var l: Dictionary = lamps[k][2]
 		_lamps[k].position = lamps[k][1]
 		_lamps[k].light_color = l.get("color", Color(1.0, 0.8, 0.55))
 		_lamps[k].omni_range = float(l.get("range", 7.0))
-		_lamps[k].light_energy = float(l.get("energy", 1.1))
+		_lamps[k].set_meta("night_e", float(l.get("energy", 1.1)))
 		_lamps[k].visible = true
+		YardArt._drive_night_light(_lamps[k], YardArt._to_sun)  # at once: it may have come from another piece
 
 
 ## Dev: where a spot on way `link` is, `along` metres from its first base and `side` to the right.

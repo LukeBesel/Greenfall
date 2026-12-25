@@ -143,14 +143,20 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 			a.act = "sleep"
 		else:
 			var warm: Vector3 = Fauna.RIME.bed(fa, a)  # beside something warm, for a species that looks for it
-			_go(a, "to_sleep", warm if warm != Vector3.INF else fa._wander_target(a, 3.0), 12.0 if warm == Vector3.INF else 45.0)
+			if warm != Vector3.INF and on_road(fa, warm):
+				warm = Vector3.INF
+			var bed: Vector3 = warm if warm != Vector3.INF else bed_spot(fa, a, 3.0)
+			if bed != Vector3.INF:
+				_go(a, "to_sleep", bed, 20.0 if warm == Vector3.INF else 45.0)
 		return
 	if a.perch or a.kind == "swim":
 		return
 	var r: float = fa._rng.randf()
 	if r < float(l.get("nap", 0.0)) and not fa._scared(a, float(l.get("shy", 2.6)) * 1.6):
-		a.nap_until = fa.age + fa._rng.randf_range(25.0, 60.0)
-		_go(a, "to_sleep", fa._wander_target(a, 2.0), 8.0)
+		var spot: Vector3 = bed_spot(fa, a, 2.0)
+		if spot != Vector3.INF:
+			a.nap_until = fa.age + fa._rng.randf_range(25.0, 60.0)
+			_go(a, "to_sleep", spot, 20.0)
 		return
 	if a.young:
 		r = fa._rng.randf() * 0.4  # up for a game more often, and nothing else by itself
@@ -174,6 +180,28 @@ static func _choose(fa: Fauna, a: Fauna.Animal) -> void:
 	_maybe_play(fa, a, fa._rng.randf())
 
 
+## Is this the carriageway of a street? Animals cross it, but none lies down there.
+static func on_road(fa: Fauna, p: Vector3) -> bool:
+	var lay: CityLayout = fa.world.field.layout
+	return lay != null and not lay.wild and lay.surface_at(p.x, p.z) == CityLayout.Surface.ROAD
+
+
+## A place to lie down within r metres, or the nearest one off the street (INF: none, it stays up for now).
+static func bed_spot(fa: Fauna, a: Fauna.Animal, r: float) -> Vector3:
+	for k: int in 3:
+		var p: Vector3 = fa._wander_target(a, r)
+		if not on_road(fa, p):
+			return p
+	for ring: int in range(1, 7):
+		for k: int in 8:
+			var p: Vector3 = a.pos + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(k) / 8.0) * 2.0 * float(ring)
+			if not on_road(fa, p) and FaunaRules.spot_ok(fa.world.field, fa._w(p), 0.35) and fa._dry(a, p, a.pos) \
+					and fa.spot_free(p, a.sp, a.kind, a, a.size):
+				p.y = fa._ground_y(p)
+				return p
+	return Vector3.INF
+
+
 static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
 	if r < float(a.life.get("play", 0.0)):
 		var o: Fauna.Animal = _friend(fa, a)
@@ -191,8 +219,8 @@ static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
 static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 	match a.act:
 		"to_sleep":
-			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos):
-				end(a)  # not with its feet in the water
+			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos) or on_road(fa, a.pos):
+				end(a)  # not with its feet in the water, nor on a street
 				return
 			a.act = "sleep"
 		"to_drink":
@@ -366,7 +394,7 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	way.y = 0.0
 	var d: float = way.length()
 	a.home = g.pos
-	if g.act == "sleep" and a.act == "" and d < gap * 2.5:
+	if g.act == "sleep" and a.act == "" and d < gap * 2.5 and not on_road(fa, a.pos):
 		a.act = "sleep"
 		a.nap_until = g.nap_until
 		return true
@@ -383,7 +411,11 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		a.try_at = fa.age + LOOK_S
 		var to: Vector3 = g.pos + way / d * gap
 		to.y = fa._ground_y(to)
-		if not _path_ok(fa, a, to):
+		if not fa._line_clear(a.pos, to) or not _path_ok(fa, a, to):
+			if a.act == "follow":
+				end(a)
+				a.state = Fauna.St.IDLE
+				a.bob = 0.0
 			return false
 		a.target = to
 		a.act = "follow"
@@ -519,6 +551,8 @@ static func _play(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 			a.act_t = 0.0
 	var was: Vector3 = a.pos
 	_run(fa, a, dt, run * (1.12 if a.act == "chase" else 1.0))
+	if a.act == "chase" and a.target == a.pos:  # a wall or a post between them: the game is over
+		a.act_t = 0.0
 	if not fa._dry(a, a.pos, was):  # not through the lake
 		a.pos = was
 		a.target = was
@@ -553,7 +587,7 @@ static func _herd(fa: Fauna, a: Fauna.Animal) -> bool:
 			a.t = o.t
 			var to: Vector3 = o.target + (a.pos - o.pos)
 			to.y = fa._ground_y(to)
-			a.target = to if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) else o.target
+			a.target = to if FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.35) and fa._line_clear(a.pos, to) else fa._flee_target(a, maxf(o.pos.distance_to(o.target), 2.0))
 			return true
 	for o2: Fauna.Animal in fa.animals:
 		if o2.sp == a.sp and o2.hex == a.hex and o2.key < first.key:
