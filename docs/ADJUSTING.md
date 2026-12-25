@@ -12,7 +12,8 @@ explain the file; the game ignores them. Keep the commas and quotes as they are.
 1. Find the thing: a **robot** in `data/robots.json` (`cost` in Cubes, `parts`), a **workbench upgrade** in `data/upgrades.json` (`base_cost`,
    `growth` per level, sometimes `first_cost` for level 1 alone), a **yard machine** in `data/camp.json` (`builds.<id>.cost`), the **Bot Bay, Research
    Desk and Request Board** in `data/workbench.json` (`tiers[].cost`), a **base level** in `data/hub.json` (`levels[].cost`), a **rocket** in
-   `data/rockets.json` (the first one: `builds.shuttle` in `data/camp.json`), the **Bot Fabricator** in `data/fabricator.json`. Later planets may replace a value in `data/planets/<id>/`.
+   `data/rockets.json` (the first one: `builds.shuttle` in `data/camp.json`), the **Bot Fabricator** in `data/fabricator.json`,
+   the **workbench, Bot Bay, Locker and Sled Post of a far base** in `data/planets.json` (`_default.hub_defaults.yard`). Later planets may replace a value in `data/planets/<id>/`.
 2. Change the number. Example: the Haul Bug from 400 to 420 Cubes is `"cost": 420` in the entry with `"id": "haulbug"`.
 3. Run `test_v6pace`, `test_opening_pace` and `test_crew_v6` (command below).
 

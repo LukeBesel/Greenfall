@@ -1,6 +1,6 @@
 Requested by Lucas
 
-**Not ready yet: the tests are waiting in the queue.** Reviewed by a second helper.
+**Tests asked for, no result yet.** Reviewed by a second helper, merged with `team/update-one` of 25 December (985cdf24c).
 
 # Documents that match the game
 
@@ -30,9 +30,20 @@ Only documents. No code, no data, nothing a player sees. Job F3 of the lead's li
 - AGENTS.md gives docs/PACING.md to QA. It was named in this job, so it was changed here.
 - docs/FINISHED.md is left alone: the newest one is on `team/lead`.
 
+**What the review changed**
+
+- The newest `team/update-one` is merged in. Conflicts in PACING.md, TOOLS.md and README.md: the new runs, the Sled Post in the stations walk and the new pages are kept, the older runs stay in the archive.
+  RACES.md and ROBOT_CHARACTER.md are in the list of README.md.
+- The guide for a goal says what each later planet's test asks for (Tidewell: `short`, `desc`, `lines`; Anvil: more than the goal of the same kind before it; `pay_least`). The guide for a price names the machines
+  of a far base, which have prices of their own.
+- Put right after a look at the code: a bale Lumi presses never makes less than 1.3 times its material; Tidewell has base prices of its own too; the game also saves when it loses the focus, so BUILDS.md no
+  longer says that it saves nothing before Windows shuts down; script counts; WREN is "he" in two places.
+- About 45 statements in ten papers were compared with data and code. No change to AGENTS.md, CLAUDE.md, MERGE_QUEUE.md, NEW_PLANET.md or PLAYTEST_*.md, and no script in the branch.
+- The moved parts: every line of the old PACING.md and BALANCE.md is in the archive or in the new page, apart from the few sentences that were corrected.
+
 **How tested**
 
-- Links: a script followed every link and heading link in docs/. Before, 8 led nowhere; now none.
+- Links: a script followed every link and heading link in docs/. Before, 8 led nowhere; now none. Done again after the last merge: 1,705 links, none broken.
 - Second look: a helper used only the new section of ADJUSTING.md to change two prices, a robot and two goals on paper, then checked it and BALANCE.md against data
   and code. The prices went well. For the Parts Finder and for goals on other planets it found gaps, and in BALANCE.md and PACING.md seven wrong facts, for example that robots' bales are
   priced like Lumi's, and that the Mk VI opens at 15% of Tidewell (it is 25% and a story step). Each was looked up in the code again and repaired.

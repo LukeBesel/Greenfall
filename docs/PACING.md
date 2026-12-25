@@ -12,7 +12,7 @@ Nobody has timed a first-time player yet: every time below is a test player's, a
 
 **After changing a price or a step** (minutes, no drawn game):
 
-- `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_opening_pace.gd -gexit`: the opening, from an empty wallet to the Haul Bug, with four ways to spend.
+- `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_opening_pace.gd -gexit`: the opening, from an empty wallet to the Haul Bug, with five ways to spend.
 - The same with `test_verdance_departure.gd`: all six bases and the Mk V drive from one wallet.
 - `python3 tools/verdance_pace.py --gaps`: every wait over 6 minutes, for seven play styles. `--trace` prints each purchase.
 - The real game at 8 times the speed: `tools/full_run.gd` (its head has the command).
