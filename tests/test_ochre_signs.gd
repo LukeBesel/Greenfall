@@ -183,7 +183,6 @@ func test_a_sign_comes_free_when_its_hex_is_clean() -> void:
 
 
 func test_any_order_then_the_tap_and_it_pays_once() -> void:
-	watch_signals(EventBus)
 	_go(OchreSigns.TAP)
 	assert_eq(signs.built.size(), 6)
 	assert_eq(world.interactables.prompt(lumi.global_position), "", "the tap keeps its secret")
@@ -246,8 +245,8 @@ func test_a_save_in_the_middle_and_one_at_the_end_come_back() -> void:
 	_go(OchreSigns.TAP)
 	var tap: Dictionary = signs.built[OchreSigns.TAP]
 	assert_true((tap["stream"] as Node3D).visible, "the water runs on")
-	var grown: MultiMesh = tap["beds"][0][0]
-	assert_gt(grown.get_instance_transform(0).basis.get_scale().x, 0.5, "and the palm is there")
+	var green: StandardMaterial3D = (tap["grass"] as MeshInstance3D).material_override
+	assert_almost_eq(green.albedo_color.a, 1.0, 0.01, "and it is green at once, not growing again")
 	assert_true(_press())
 	assert_eq(GameState.get_currency("cubes").to_float(), purse)
 
