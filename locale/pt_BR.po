@@ -6130,7 +6130,7 @@ msgstr "Pegue com {interact}. Leve o fardo até a balança."
 
 #: story/objectives.gd:1040
 msgid "Press {cube} on the check. One Perfect adds %d cubes after %d bales."
-msgstr "Aperte {cube} quando a marca aparecer. Um fardo perfeito rende mais %d cubos após %d fardos."
+msgstr "Aperte {cube} na hora da marca. Um fardo perfeito rende mais %d cubos após %d fardos."
 
 #: story/objectives.gd:1042
 msgid "Perfect! {cube} to bale. Burn one more for +%d cubes."
