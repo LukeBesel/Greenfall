@@ -1,7 +1,7 @@
 class_name EndingWatch
 extends Node
 ## [ending] Starts Verdance's onward ending (story/verdance_ending.gd) while the other planets are
-## open. It is owed once Verdance's way onward has opened (15% clean) and WREN has said her exit
+## open. It is owed once Verdance's way onward has opened (15% clean) and WREN has said his exit
 ## lines (systems/homeward_director.gd). It waits for a quiet moment, on foot, and for Landing Yard,
 ## where the film can show the yard as it was: away from it WREN asks Lumi home once, and after
 ## AWAY_S more of play the film plays where Lumi stands, without the yard. A game closed after the

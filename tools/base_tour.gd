@@ -15,6 +15,8 @@ extends RefCounted
 ## PREFIX_b<i>_arrive_clean.png a few seconds on (the same view, the title gone, the junk streamed
 ## in). A `[base-tour] arrive` line per base: Lumi's heading, the landmark's and the showpiece's
 ## bearings from the camera (deg, + right) and whether each is inside the frame.
+## --base-tour-seats instead (headless is fine, with --bird-seats): no pictures; at each base the animals look for
+## places to sit from the pad and from 60 m to each side, at base levels 1, 3 and 5 (for tools/bird_seats.py).
 ##   --base-tour-time=T   the local time of day at each base as it lands (0..1, the sun held there),
 ##                        so the bases are compared in the same light (default: the globe's clock)
 
@@ -64,6 +66,9 @@ static func run(os: OrbitSites) -> void:
 		print("[base-tour] base %d %s: town %s, built in %d ms" % [i, str(entry.get("name", "?")), vs.kind if vs else "?", Time.get_ticks_msec() - t0])
 		var pad: Transform3D = sm.pad_xf(i)
 		var p: Patch = so.w.get("patch") as Patch
+		if DevHooks.has("base-tour-seats"):
+			await _seats(os, i, p, pad)
+			continue
 		var to_town: Vector3 = _town_dir(pad, vs)
 		if "play" in views:
 			_stand(os, p, pad.origin + to_town * -6.0, pad.origin + to_town * 40.0)
@@ -87,6 +92,30 @@ static func run(os: OrbitSites) -> void:
 			so.cam.camera.make_current()
 	print("[base-tour] done")
 	tree.quit()
+
+
+static func _seats(os: OrbitSites, i: int, p: Patch, pad: Transform3D) -> void:
+	var fauna: Fauna = os.so.w.get("fauna") as Fauna
+	if fauna == null or p == null:
+		return
+	for nm: String in FloraKit.meshes():
+		if nm.begins_with("tree_"):
+			FaunaSpace.boughs(FloraKit.mesh(nm))
+	for lv: int in [1, 3, 5]:
+		os.sm.set_level(i, lv)
+		await DevHooks.wait_wall_for(6.0)
+		for off: Vector3 in [Vector3.ZERO, Vector3(60, 0, 0), Vector3(-60, 0, 0), Vector3(0, 0, 60), Vector3(0, 0, -60)]:
+			var at: Vector3 = pad * off
+			_stand(os, p, at, at - pad.basis.z)
+			await DevHooks.wait_wall_for(1.0)
+			var sp := FaunaSpace.new()
+			sp.frame = fauna.global_transform.affine_inverse()
+			sp.ground_at = fauna._ground_y
+			sp.reach = 90.0
+			var c: Vector3 = sp.frame * p.global_position
+			sp.center = Vector2(c.x, c.z)
+			sp.scan(os.so.w, [fauna, p])
+	print("[base-tour] base %d: seats read" % i)
 
 
 static func _site_of(p: SitePrefab) -> VerdanceSite:

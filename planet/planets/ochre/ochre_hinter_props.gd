@@ -64,6 +64,9 @@ const KINDS: Dictionary = {
 	"bucket": [4.0, 5.2, 2.2, 320.0, 0.0, 0.1],
 	"dump_body": [5.0, 8.0, 2.8, 380.0, 0.0, 0.1],
 	"boiler": [2.6, 6.0, 2.8, 340.0, 2.0, 0.1],
+	# Cacti (OchreHinterCacti); their flowers are OchreLandBlooms'.
+	"cactus_tall": [1.3, 1.1, 2.9, 300.0, 5.0, 0.06],
+	"cactus_pear": [1.7, 1.5, 0.9, 200.0, 0.0, 0.05],
 }
 ## Rock and dead wood look the same whether the ground is clean or not: one mesh, never asked about.
 const STILL: Array[String] = ["spire_a", "spire_b", "spire_c", "butte", "arch", "arch_foot", "rocks_a", "rocks_b", "slabs", "stones", "dead_tree", "dead_tree_b", "spoil"]
@@ -141,7 +144,7 @@ static func lod_m(kind: String) -> float:
 
 
 static func _build(kind: String, b: KitMesh.Builder, r: bool) -> void:
-	if OchreHinterRocks.build(kind, b, r) or OchreHinterWorks.build(kind, b, r):
+	if OchreHinterRocks.build(kind, b, r) or OchreHinterWorks.build(kind, b, r) or OchreHinterCacti.build(kind, b, r):
 		return
 	match kind:
 		"shack_a": _shack(b, r, 4.2, 3.4, false)

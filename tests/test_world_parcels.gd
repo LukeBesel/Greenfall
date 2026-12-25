@@ -104,6 +104,112 @@ func test_not_now_is_taken_for_an_answer() -> void:
 	p.free()
 
 
+## Lumi flew back to the old planet, took the rocket on to another base there and saved: after Continue the
+## goal card was empty, and nothing said where the pieces are.
+func test_away_from_the_old_home_base_the_card_says_where_to_go() -> void:
+	var was: String = PlanetCfg.current
+	PlanetCfg.current = str(_d["from"])
+	WorldParcels.state(str(_d["id"]))["at"] = "go"
+	var trips: WorldParcels = autofree(WorldParcels.new())
+	trips.def = _d
+	for site: int in [2, -1]:
+		trips._site = site
+		var card: Dictionary = trips._step()
+		assert_eq(str(card.get("text", "")), tr("Back to %s") % HubPlan.hub_name(str(_d["from"]), 0), "at %d" % site)
+		assert_ne(str(card.get("desc", "")), "")
+		assert_eq(WorldParcels.flight_site(card), 0, "and the rocket's list marks it")
+	trips._site = 0
+	assert_eq(WorldParcels.flight_site(trips._step()), -1, "there he is in the right place")
+	PlanetCfg.current = was
+
+
+class StubWorld extends Node3D:
+	var launching := false
+	var modal := false
+	var orbit: SliceOrbit
+
+	func any_modal_open() -> bool:
+		return modal
+
+
+class StubOrbit extends SliceOrbit:
+	func set_input(_on: bool) -> void:
+		pass
+
+
+## A base with a parcel that has just been put to use.
+func _last_piece() -> ParcelWork:
+	var world: StubWorld = add_child_autofree(StubWorld.new())
+	world.orbit = autofree(StubOrbit.new())
+	world.orbit.sites = autofree(OrbitSites.new())
+	world.orbit.sites.purpose = autofree(HubPurpose.new())
+	world.orbit.sites.purpose.site = int(_d["base"])
+	var story := HomewardDirector.new()
+	story.name = "HomewardDirector"
+	story.world = world
+	story.set_process(false)
+	world.add_child(story)
+	var work := ParcelWork.new()
+	work.world = world
+	work.def = _d
+	work.site = int(_d["base"])
+	work.parcels = autofree(WorldParcels.new())
+	world.add_child(work)
+	return work
+
+
+func _film(work: ParcelWork) -> Cine:
+	for n: Node in work.get_children():
+		if n is Cine:
+			return n
+	return null
+
+
+## Esc, or the map, in the second and a half between the last piece and the film: the film played on behind
+## the menu, and closing that let Lumi walk about in it.
+func test_the_last_look_waits_for_a_free_screen() -> void:
+	var parts: Dictionary = GameState.currencies.duplicate()
+	var persist: bool = CradleMode.persist
+	CradleMode.persist = false
+	var work: ParcelWork = _last_piece()
+	(work.world as StubWorld).modal = true
+	work.finish(Vector3(0, 105, 10), Vector3(5, 105, 10), Vector3(0, 100, 0))
+	assert_eq(WorldParcels.at(_d), "done", "what is done is kept at once")
+	await wait_seconds(2.4)
+	assert_null(_film(work), "no film under an open menu")
+	assert_true(work.busy)
+	(work.world as StubWorld).modal = false
+	await wait_until(func() -> bool: return _film(work) != null, 3.0)
+	var film: Cine = _film(work)
+	assert_not_null(film, "it comes when the menu is closed")
+	if film != null:
+		film.skipped = true
+	await wait_until(func() -> bool: return not work.busy, 6.0)
+	assert_false(work.busy, "and ends")
+	Subtitles.film_hold(false)
+	CradleMode.persist = persist
+	GameState.currencies = parts
+
+
+## The rocket takes off in that moment: the film took the camera in the middle of the flight.
+func test_no_last_look_once_lumi_has_flown_off() -> void:
+	var parts: Dictionary = GameState.currencies.duplicate()
+	var persist: bool = CradleMode.persist
+	CradleMode.persist = false
+	var work: ParcelWork = _last_piece()
+	work.finish(Vector3(0, 105, 10), Vector3(5, 105, 10), Vector3(0, 100, 0))
+	await wait_seconds(0.3)
+	(work.world as StubWorld).orbit.sites.purpose.site = -1
+	await wait_seconds(2.0)
+	var film: Cine = _film(work)
+	assert_null(film, "no film over the flight")
+	assert_false(work.busy)
+	if film != null:
+		film.free()
+	CradleMode.persist = persist
+	GameState.currencies = parts
+
+
 ## On a planet whose story was over, the card went on saying "Fly to Tidewell" after Lumi had said yes.
 func test_a_trip_lumi_said_yes_to_goes_before_the_way_on() -> void:
 	WorldParcels.state(str(_d["id"]))["at"] = "go"

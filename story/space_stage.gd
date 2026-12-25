@@ -236,11 +236,13 @@ func show_set(id: String) -> void:
 			env.ambient_light_energy = 0.4
 		"garden":
 			env.background_energy_multiplier = 0.6
-			env.ambient_light_color = Color(0.6, 0.55, 0.45)
-			env.ambient_light_energy = 0.8
-			sun.light_energy = 2.0
-			sun.light_color = Color(1.0, 0.86, 0.66)
-			sun.rotation_degrees = Vector3(-38, 30, 0)
+			# A bright morning: a warm, low sun from the side and the dome's own daylight. (It was the picture
+			# of a dark evening, with the memory's brown edge over it.)
+			env.ambient_light_color = Color(0.86, 0.88, 0.84)
+			env.ambient_light_energy = 1.3
+			sun.light_energy = 3.0
+			sun.light_color = Color(1.0, 0.88, 0.7)
+			sun.rotation_degrees = Vector3(-34, 82, 0)
 
 
 ## [g9film] The sun's light travels along `dir` (world space); the planet's air glows on the side
@@ -1041,8 +1043,13 @@ func _build_garden() -> void:
 	dome.flip_faces = true
 	var dm := Mats.glass(Color(0.6, 0.85, 0.95, 0.12), 0.02)
 	dm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	dm.emission_enabled = true  # daylight in the glass: black space behind it made the deck a night
+	dm.emission = Color(0.62, 0.74, 0.76)
+	dm.emission_energy_multiplier = 2.6
 	dm.disable_receive_shadows = true  # the trees' shadows stood on the glass as black discs
-	var dmi := _mesh(root, dome, dm, Vector3.ZERO)
+	# Its flat underside lies below the deck: level with the lawn, the lawn flickered in the glass's colour.
+	var dmi := _mesh(root, dome, dm, Vector3(0, -0.8, 0))
+	dmi.name = "Dome"
 	dmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var rib_m := StandardMaterial3D.new()
 	rib_m.albedo_color = Color(0.9, 0.9, 0.88)

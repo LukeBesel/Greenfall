@@ -5,6 +5,7 @@ extends GutTest
 
 var _world: Node3D
 var _was_enabled: bool
+var _profile0: Dictionary
 var _args: Dictionary
 var _flags: Dictionary
 var _hub_level: Variant
@@ -12,6 +13,8 @@ var _hub_level: Variant
 
 func before_all() -> void:
 	_was_enabled = SaveManager.enabled
+	_profile0 = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	_args = DevHooks.args.duplicate()
 	SaveManager.enabled = false
 
@@ -25,6 +28,7 @@ func after_all() -> void:
 	StorySfx.finish_pending()
 	get_tree().paused = false
 	DevHooks.args = _args
+	CradleMode.profile = _profile0
 	SaveManager.enabled = _was_enabled
 	GameState.new_game()
 

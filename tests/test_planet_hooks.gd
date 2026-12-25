@@ -4,6 +4,9 @@ extends GutTest
 const HOOKS: String = """extends RefCounted
 class Show extends Node:
 	signal finished
+	var holding := false
+	func waits() -> bool:
+		return holding
 static var last: Show
 static var ctx: Dictionary = {}
 static func finish(world: Node, c: Dictionary) -> Node:
@@ -119,6 +122,37 @@ func test_the_time_limit_stands_still_while_the_game_is_paused() -> void:
 	await get_tree().create_timer(0.3).timeout
 	assert_false(d._busy)
 	assert_true(Homeward.beat_done("anvil_restored"))
+
+
+## Rime's film waits up to 18 s until WREN has said her lines, then runs 48 s: the limit came in its last shot,
+## and the look back and the letter came up over it.
+func test_the_time_limit_does_not_break_into_a_film_that_still_plays() -> void:
+	var d := _director()
+	d.finish_max_s = 0.1
+	_reach_100(d)
+	var show: Node = _hooks.get("last")
+	show.add_to_group(StoryScene.FILMS)  # as a Cine is while it has the screen
+	await get_tree().create_timer(0.4).timeout
+	assert_true(d._busy, "the film plays on")
+	assert_false(Homeward.beat_done("anvil_restored"), "the letter waits for its end")
+	show.emit_signal("finished")
+	assert_true(Homeward.beat_done("anvil_restored"))
+	assert_false(d._busy)
+
+
+## Rime's film waits as long as the map is open: the look back must not come first, and the film after it.
+func test_the_time_limit_leaves_a_waiting_film_its_turn() -> void:
+	var d := _director()
+	d.finish_max_s = 0.1
+	_reach_100(d)
+	var show: Node = _hooks.get("last")
+	show.set("holding", true)
+	await get_tree().create_timer(0.4).timeout
+	assert_true(d._busy, "it still waits for its turn")
+	assert_false(Homeward.beat_done("anvil_restored"))
+	show.emit_signal("finished")
+	assert_true(Homeward.beat_done("anvil_restored"))
+	assert_false(d._busy)
 
 
 func test_a_planet_without_hooks_finishes_as_before() -> void:

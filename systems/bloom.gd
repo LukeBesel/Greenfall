@@ -413,4 +413,7 @@ func _busy_story() -> bool:
 	var hud := world.get("hud") as HUD
 	if SaveManager.in_flight() or (hud and hud.all_held()):
 		return true
+	var orb := world.get("orbit") as SliceOrbit
+	if orb != null and orb.overlay_open():
+		return true  # the map or the rocket's list: a film begun under the map kept its camera at the end
 	return StoryScene.busy(world) or StoryScene.juno_open(world)

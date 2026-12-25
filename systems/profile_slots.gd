@@ -106,6 +106,7 @@ static func summary(n: int) -> Dictionary:
 	if save.is_empty() and (FileAccess.file_exists(sp) or FileAccess.file_exists(sp + ".tmp")):
 		card["empty"] = false
 		card["unreadable"] = true
+		card["starts_again"] = CradleMode.cut_landing_in(prof, 0, SaveManager.profile_dir(n))
 	return card
 
 

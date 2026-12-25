@@ -1326,10 +1326,10 @@ func test_only_an_available_multibot_can_take_over_lumis_loose_bale_here() -> vo
 	crew.add_child(view)
 	view.crew = crew
 	var bot := crew.spawn("multibot", 0, HOME, HOME)
-	assert_false(view._has_hauler())
+	assert_true(view._hauler_hubs().is_empty())
 	crew.cells.junk.fill(0.0)
 	assert_false(crew._find_job(bot))
-	assert_true(view._has_hauler())
+	assert_false(view._hauler_hubs().is_empty())
 	assert_true(view._a_hauler_can_fetch(grid.centers[HOME]))
 	assert_false(view._a_hauler_can_fetch(grid.centers[AWAY]))
 	crew.cells.set_junk(HOME, 1.0)

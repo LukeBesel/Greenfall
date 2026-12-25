@@ -41,6 +41,7 @@ const SOURCES: Dictionary = {
 	"homecoming": "core",  # [planets] Homeward.mirror_stats once the Homeward launch ends the game (OrbitSites.launch_home)
 	# [o099] Trail achievements (all live writers on the round world):
 	"cat_friend": "core", "cat_styled": "core", "cat_metres": "core",  # fauna/trail_cat.gd select / _process
+	"races_all_here": "node:Races",
 	"cds_found": "core",  # systems/tunes.gd grant
 	"glim_scans": "core",  # systems/glim/glim_director.gd do_scan
 	"lumi_levels": "core",  # systems/lumi_level.gd add

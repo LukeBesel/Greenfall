@@ -345,6 +345,7 @@ func _stand_scrubbers(count: int) -> void:
 		unit.transform = YardSite.scrubber_xf(_scrubbers.size())
 		add_child(unit)
 		YardArt.solid(unit, Vector3(1.45, 2.2, 1.6), Vector3(0, 1.1, -0.1), "ScrubberBody")
+		YardArt.view_wall(unit, Vector3(1.5, 2.6, 1.8), Vector3(0, 1.3, -0.05))
 		_scrub_fans.append(unit.get_node("FanPivot") as Node3D)
 		_scrubbers.append(unit)
 		if _built_once and is_inside_tree():

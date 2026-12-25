@@ -13,11 +13,14 @@ var _pos0: Vector3
 var _scale0: float
 var _planet0: String
 var _mood0: String
+var _profile0: Dictionary
 
 
 func before_all() -> void:
 	_args = DevHooks.args.duplicate()
 	_was_enabled = SaveManager.enabled
+	_profile0 = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	_scale0 = Engine.time_scale
 	_planet0 = PlanetCfg.current
 	_mood0 = Audio.get_music_mood()
@@ -56,6 +59,7 @@ func after_all() -> void:
 	get_tree().paused = false
 	get_viewport().disable_3d = false
 	DevHooks.args = _args
+	CradleMode.profile = _profile0  # its beats say the way onward is open: the next test's world would play the film
 	SaveManager.enabled = _was_enabled
 	GameState.new_game()
 	PlanetCfg.current = _planet0

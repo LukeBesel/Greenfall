@@ -1,0 +1,34 @@
+{
+ "He sees everything.": {
+  "de": "Er sieht alles.",
+  "es": "Lo ve todo.",
+  "fr": "Il voit tout.",
+  "ja": "何でも見えてる。",
+  "pt_BR": "Ele vê tudo.",
+  "zh_CN": "他什么都看得见。"
+ },
+ "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more.": {
+  "de": "Die Siedler legten sich schlafen und ließen WREN eine Zeile da: Weck uns, wenn alle fünf Welten uns ernähren können. Er liest sie seit dreihundert Jahren jeden Morgen, falls da noch mehr steht.",
+  "es": "Los Colonos se durmieron y le dejaron a WREN una sola línea: despiértanos cuando los cinco mundos puedan alimentarnos. La ha leído cada mañana durante trescientos años, por si había algo más.",
+  "fr": "Les Colons se sont endormis en laissant une seule ligne à WREN : réveille-nous quand les cinq mondes pourront nous nourrir. Il la relit chaque matin depuis trois cents ans, au cas où il y aurait une suite.",
+  "ja": "入植者たちは眠りにつき、WRENに一行だけ残した。「五つの星すべてで食べていけるようになったら起こして」。続きがあるかもしれないと、WRENは三百年間、毎朝読み返している。",
+  "pt_BR": "Os Colonos foram dormir e deixaram uma linha para o WREN: acorde-nos quando os cinco mundos puderem nos alimentar. Ele a lê toda manhã há trezentos anos, para o caso de haver mais.",
+  "zh_CN": "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来他每天早上都读一遍，怕后面还有别的话。"
+ },
+ "WREN reaches you through the signal tower. Each level makes him clearer.": {
+  "de": "WREN erreicht dich über den Funkturm. Jede Stufe macht ihn klarer.",
+  "es": "WREN te habla a través de la torre de señal. Con cada nivel se le oye mejor.",
+  "fr": "WREN te parle par la tour radio. Chaque niveau rend sa voix plus claire.",
+  "ja": "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。",
+  "pt_BR": "WREN chega até você pela torre de sinal. Cada nível o deixa mais claro.",
+  "zh_CN": "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
+ },
+ "[Under the note from Day 30, a new line in bright ink:]\n\nKept them warm. They're fine. They're more than fine.\n\n— LM-1 (and WREN, who wants it known he helped)": {
+  "de": "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n\nWarm gehalten. Es geht ihnen gut. Mehr als gut.\n\n— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)",
+  "es": "[Bajo la nota del día 30, una línea nueva con tinta brillante:]\n\nLos mantuvimos calientes. Están bien. Más que bien.\n\n— LM-1 (y WREN, que quiere que conste que ayudó)",
+  "fr": "[Sous le mot du jour 30, une nouvelle ligne à l'encre vive :]\n\nGardés au chaud. Ils vont bien. Plus que bien.\n\n— LM-1 (et WREN, qui tient à préciser qu'il a aidé)",
+  "ja": "［30日目のメモの下に、明るいインクで新しい1行：］\n\n温めておいたよ。元気だよ。元気すぎるくらい。\n\n— LM-1（と、手伝ったことを知っておいてほしいWREN）",
+  "pt_BR": "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n\nMantivemos aquecidas. Estão bem. Mais do que bem.\n\n— LM-1 (e WREN, que faz questão de dizer que ajudou)",
+  "zh_CN": "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n\n一直让它们暖着。它们很好。好得不得了。\n\n—— LM-1（还有 WREN，他希望大家知道他帮了忙）"
+ }
+}

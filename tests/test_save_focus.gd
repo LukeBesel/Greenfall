@@ -19,6 +19,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	SaveManager._late_save = false
 	SaveManager.finish_write()
 	SaveManager.remove_tree(SaveManager.root_dir())
 	SaveManager.dev_dir = _keep[0]
@@ -39,6 +40,7 @@ func test_an_alt_tab_saves_once_and_off_the_main_thread() -> void:
 	assert_gt(SaveManager._write_task, -1, "written on the save thread")
 	SaveManager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	SaveManager.finish_write()
+	assert_false(SaveManager._late_save, "one alt-tab, one save")
 	SaveManager.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)  # and out again at once
 	SaveManager.finish_write()
 	assert_signal_emit_count(EventBus, "game_saved", 1)
@@ -72,3 +74,42 @@ func test_an_autosave_never_waits_for_the_one_before() -> void:
 	assert_gte(SaveManager._timer, SaveManager.AUTOSAVE_INTERVAL, "and the autosave is still due")
 	SaveManager.finish_write()
 	SaveManager._timer = keep
+
+
+func _cubes_on_disk() -> float:
+	return BigNum.from_serialized(SaveManager.read_world(SaveManager.slot_path())["currencies"]["cubes"]).to_float()
+
+
+## The Start menu, Shut down: Windows ends the game without a word. What was bought 4 s after the last
+## save was gone, because the save at the loss of the focus was left out as too soon.
+func test_what_was_played_since_a_young_save_is_saved_too() -> void:
+	var keep := SaveManager._timer
+	SaveManager._timer = 0.0
+	GameState.currencies["cubes"] = BigNum.from_float(100.0)
+	SaveManager._gathered_path = ""
+	assert_true(SaveManager.save_game(false))
+	SaveManager._gathered_ms -= 1000
+	GameState.currencies["cubes"] = BigNum.from_float(40.0)
+	SaveManager.notification(Node.NOTIFICATION_WM_WINDOW_FOCUS_OUT)
+	SaveManager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	SaveManager._process(0.0)
+	assert_eq(SaveManager._write_task, -1, "not at once")
+	SaveManager._gathered_ms -= SaveManager.LATE_SAVE_MS
+	SaveManager._process(0.0)
+	assert_gt(SaveManager._write_task, -1, "but a moment later, on the save thread")
+	SaveManager.finish_write()
+	assert_almost_eq(_cubes_on_disk(), 40.0, 0.001)
+	SaveManager._gathered_ms -= SaveManager.LATE_SAVE_MS
+	SaveManager._process(0.0)
+	assert_eq(SaveManager._write_task, -1, "once")
+	SaveManager._timer = keep
+
+
+func test_who_comes_back_at_once_costs_no_second_save() -> void:
+	SaveManager._gathered_path = ""
+	assert_true(SaveManager.save_game(false))
+	SaveManager._gathered_ms -= 1000
+	SaveManager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	assert_true(SaveManager._late_save)
+	SaveManager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_IN)
+	assert_false(SaveManager._late_save)

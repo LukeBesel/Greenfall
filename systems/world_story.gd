@@ -7,7 +7,7 @@ extends Node
 ## world's own save (GameState.flags["world_story"]), so each world tells its thread once.
 ## The five planets of the campaign tell their own story (story/story_arc.gd, HomewardDirector): this
 ## thread stays out of it, its silos and "halfway" are not theirs.
-## WREN speaks over the ark's relay here, so her lines arrive clear from the start.
+## WREN speaks over the ark's relay here, so his lines arrive clear from the start.
 
 const BEATS: Array[String] = ["arrival", "memory_1", "halfway", "memory_2", "restored"]
 ## Progress each beat waits for (restored also comes with base level 5 or the world's finale).

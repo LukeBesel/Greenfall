@@ -60,9 +60,8 @@ static func setup(s: Node, check: Callable) -> void:
 	EggCollect.add("gnomes", 0)
 	GameState.flags["museum_built"] = true
 	WorldEvents.persist_state()["recent"] = ["supply_drop", "rain_shower"]
-	# [onboard] Past the brief, detector explained, board open, a line WREN couldn't send.
+	# [onboard] Past the brief, board open, a line WREN couldn't send.
 	GameState.flags["onboard_brief"] = true
-	GameState.flags["signal_explained"] = true
 	GameState.flags["requests_unlocked"] = true
 	GameState.flags["signal_tower"] = 2
 	GameState.flags["wren_backlog"] = ["A line WREN couldn't send."]
@@ -162,7 +161,7 @@ static func snap(s: Node) -> Dictionary:
 		"lumi_model": (_style_sig(LumiStyle.style_for_model(model)) + " laser=" + LumiStyle.laser_of(model).to_html(false) + " rig=" + str(model.get_node_or_null("LumiStyleRig") != null)) if model else "-",
 		"lumi_looks": JSON.stringify(LumiStyle.looks().map(func(l: Variant) -> String: return _style_sig(l) if l is Dictionary and not (l as Dictionary).is_empty() else "-")),
 		"style_bought": JSON.stringify(LumiStyle.bought()),
-		"onboard": "tower=%d backlog=%d brief=%s signal=%s requests=%s" % [SignalTower.tier(), (GameState.flags.get("wren_backlog", []) as Array).size(), str(GameState.flags.get("onboard_brief", false)), str(GameState.flags.get("signal_explained", false)), str(GameState.flags.get("requests_unlocked", false))],
+		"onboard": "tower=%d backlog=%d brief=%s requests=%s" % [SignalTower.tier(), (GameState.flags.get("wren_backlog", []) as Array).size(), str(GameState.flags.get("onboard_brief", false)), str(GameState.flags.get("requests_unlocked", false))],
 		"telescope": "%s uses=%d" % [str(Codex.is_unlocked("sightings:first_light")), int(GameState.stats.get("telescope_uses", 0))],
 		"extras": JSON.stringify(ExtrasRoundtrip.snap(s)),
 		"camera_bot": str(CameraBot.available()),

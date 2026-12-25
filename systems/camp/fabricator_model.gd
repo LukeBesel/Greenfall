@@ -60,6 +60,7 @@ func _ready() -> void:
 	_sync_arms()
 	_set_power()
 	YardArt.solid(self, Vector3(4.4, 2.8, 3.2), Vector3(0, 1.4, -0.3), "FabricatorSolid")
+	YardArt.view_wall(self, Vector3(4.6, 3.1, 3.4), Vector3(0, 1.55, -0.3))
 
 
 ## The workpiece's three stages, one inside the other: the tracked chassis, its housing, the

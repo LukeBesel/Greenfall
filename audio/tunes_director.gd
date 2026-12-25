@@ -287,6 +287,8 @@ func intro_start() -> void:
 	_finish_scratch()
 	_listen(false)
 	context = "intro"
+	moment = ""  # the first CD may still have its turn: the end of that would fade out the film's song
+	_moment_id = ""
 	paused = false
 	var pool: Array[String] = Tunes.moment_songs("intro", _planet())
 	if not pool.is_empty():

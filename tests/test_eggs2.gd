@@ -41,6 +41,31 @@ func _defs() -> Dictionary:
 	return out
 
 
+## E pressed twice in a row: the snail stayed a little higher each time, and a screen stayed bright in the
+## colour of its flash.
+func test_a_second_press_leaves_nothing_moved_or_bright() -> void:
+	var eggs: EasterEggs = autofree(EasterEggs.new())
+	var snail: Node3D = add_child_autofree(Node3D.new())
+	eggs._hop(snail)
+	await wait_seconds(0.12)
+	assert_gt(snail.position.y, 0.02, "it hops")
+	eggs._hop(snail)
+	await wait_seconds(0.7)
+	assert_almost_eq(snail.position.y, 0.0, 0.001, "and comes down where it was")
+	var screen: MeshInstance3D = add_child_autofree(MeshInstance3D.new())
+	var glass := StandardMaterial3D.new()
+	glass.emission = Color(0.0, 0.0, 1.0)
+	glass.emission_energy_multiplier = 0.5
+	screen.material_override = glass
+	eggs._flash(screen, Color(1.0, 0.0, 0.0), 4.0)
+	await wait_seconds(0.4)
+	eggs._flash(screen, Color(1.0, 0.0, 0.0), 4.0)
+	await wait_seconds(2.6)
+	var now: StandardMaterial3D = screen.material_override
+	assert_eq(now.emission, Color(0.0, 0.0, 1.0), "its own colour again")
+	assert_almost_eq(now.emission_energy_multiplier, 0.5, 0.001)
+
+
 func test_gnomes_are_collectible_pickups() -> void:
 	var g: Dictionary = _defs()["gnomes"]
 	assert_true(bool(g.get("collect", false)))

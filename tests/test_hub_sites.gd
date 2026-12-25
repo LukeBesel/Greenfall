@@ -263,6 +263,33 @@ func test_sled_mount_retunes_motor_and_restores() -> void:
 	assert_ne(s.get_parent(), p)
 
 
+## On the sled when the numbers come up after a film, or when the world is left: the motor hummed on.
+func test_the_sleds_motor_stops_with_the_game_and_with_its_world() -> void:
+	for way: String in ["stopped", "left"]:
+		var p := Patch.new()
+		p.sphere_motor = SphereMotor.new()
+		add_child(p)
+		p.set_physics_process(false)
+		var s := HoverSled.new()
+		s.lumi = p
+		add_child(s)
+		s.mount()
+		s._ride(0.016)
+		var motor: AudioStreamPlayer = Audio._loop_players["sled_loop"]
+		assert_true(motor.playing, "it runs")
+		if way == "stopped":
+			Audio.film_plays = true  # as behind those pages: Audio holds nothing itself
+			get_tree().paused = true
+			assert_false(motor.playing, "the game stands still")
+			get_tree().paused = false
+			Audio.film_plays = false
+			s._ride(0.016)
+			assert_true(motor.playing, "and goes on")
+		p.free()  # the sled is his child while he rides
+		assert_false(motor.playing, "the world is left (%s)" % way)
+		Audio.loop("sled_loop", 0.0)
+
+
 func test_boost_is_rebindable_without_conflicts() -> void:
 	var names: Array = Settings.REBINDABLE.map(func(e: Array) -> String: return e[0])
 	assert_true(names.has("boost"))

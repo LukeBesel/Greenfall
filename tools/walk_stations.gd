@@ -3,7 +3,7 @@ extends RefCounted
 ## Every base's own setup, built and put to work (owner, 8 Dec: "Make sure each station in the game
 ## has a full correct setup you build and start to create robot workers").
 ## With base 1's crew full, the rocket takes Lumi to each far base in turn. There: nothing
-## stands; the bin is built free, then the Workbench and Bot Bay are paid for on their marked spots (the Locker's waits for the wake); the Bot Bay gives
+## stands; the bin is built free, then the Workbench and Bot Bay are paid for on their marked spots (the Locker's waits for the wake, the Sled Post's for a hover-sled); the Bot Bay gives
 ## the robot plans; two Scoopies and a Haul Bug are built at the bay although base 1's crew is full;
 ## they belong to this base, unload at this base's scale, stand in no machine, and within the watch
 ## time clean this base's hexes and sell bales here.
@@ -193,6 +193,9 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 			"%s: one clean hex opens the yard" % nm)
 	# The machines, each for its price. The Locker's spot waits for the wake (base level 2).
 	for id: String in FarYard.ORDER:
+		if id == SledPost.ID:
+			_sled_post(fy, site, nm)
+			continue
 		if FarYard.level_locked(fy.planet, site, id):
 			var full: Dictionary = FarYard.cost(fy.planet, id)
 			_set_money(float(full.get("cubes", 0)), float(full.get("parts", 0)))
@@ -296,6 +299,33 @@ static func _base(so: SliceOrbit, site: int, watch_s: float) -> void:
 		_set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))
 		_check(fy.build(site, "locker") and FarYard.is_built(site, "locker") and GameState.get_currency("cubes").to_float() < 0.6,
 			"%s: once awake its Locker is built for its price (%s)" % [nm, Currencies.cost_text(price)])
+
+
+## The Sled Post: not sold while no hover-sled is owned, then for its price.
+static func _sled_post(fy: FarYard, site: int, nm: String) -> void:
+	if not fy.has_room(site, SledPost.ID):
+		print("%s %s: no room for a Sled Post in this yard" % [TAG, nm])
+		return
+	var ground := TargetReach.for_world(fy.so.w, true, fy.so.w.get("patch") as Node)
+	var at: Vector3 = (fy.spot_node(site, SledPost.ID).get_parent() as Node3D).global_position
+	var park: Transform3D = fy.sled_park(site)
+	var taken: PackedStringArray = []
+	for p: Vector3 in [at, park.origin, park * Vector3(0, 0, 0.85), park * Vector3(0, 0, -0.85)]:
+		if ground.why(p) != "":
+			taken.append(ground.why(p))
+	_check(taken.is_empty(), "%s: nothing stands on the Sled Post's ground or where a called sled parks%s" % [nm, "" if taken.is_empty() else " (%s)" % ", ".join(taken)])
+	var level: int = int(GameState.upgrades.get(HoverSled.UPGRADE_ID, 0))
+	var price: Dictionary = FarYard.cost(fy.planet, SledPost.ID)
+	_set_money(float(price.get("cubes", 0)), float(price.get("parts", 0)))
+	GameState.upgrades.erase(HoverSled.UPGRADE_ID)
+	_check(not fy.build(site, SledPost.ID) and GameState.can_afford_all(price), "%s: no hover-sled owned, no Sled Post sold" % nm)
+	GameState.upgrades[HoverSled.UPGRADE_ID] = maxi(level, 1)
+	var built: bool = fy.build(site, SledPost.ID)
+	var post: Node3D = fy._models.get("%d:%s" % [site, SledPost.ID]) as Node3D
+	_check(built and post != null and post.is_visible_in_tree() and GameState.get_currency("cubes").to_float() < 0.6,
+		"%s: the Sled Post is built on its spot for its price (%s)" % [nm, Currencies.cost_text(price)])
+	if level <= 0:
+		GameState.upgrades.erase(HoverSled.UPGRADE_ID)
 
 
 static func _end(tree: SceneTree) -> void:

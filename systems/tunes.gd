@@ -378,6 +378,10 @@ static func secret_source(id: String) -> String:
 			return TranslationServer.translate("The Last Jukebox")
 		"egg_lost_cat":
 			return TranslationServer.translate("Lost: Biscuit")
+		"race_oc_chase":
+			return TranslationServer.translate("Sandstorm Run")
+		"race_tw_grand":
+			return TranslationServer.translate("Grand Regatta")
 	return ""
 
 
@@ -397,6 +401,10 @@ static func secret_hint(id: String) -> String:
 			if posters >= 3:
 				return TranslationServer.translate("Find Biscuit and pet him.")
 			return TranslationServer.translate("Read the lost cat posters in Old Town (%d/3).") % posters
+		"race_oc_chase":
+			return TranslationServer.translate("Win the race Sandstorm Run on Ochre.")
+		"race_tw_grand":
+			return TranslationServer.translate("Win the race Grand Regatta on Tidewell.")
 	return ""
 
 
@@ -539,11 +547,12 @@ static func held() -> Array:
 	return st_["scratched"]
 
 
-## A permanent unlock (including another planet's library) frees up its old case slots.
+## A permanent unlock (including another planet's library) frees up its old case slots. So does a song that became
+## a prize since: an older save's scratched copy of it could never be played and kept its slot for good.
 static func _drop_owned_previews() -> void:
 	var case: Array = held()
 	for i: int in range(case.size() - 1, -1, -1):
-		if is_found(str(case[i])):
+		if is_found(str(case[i])) or is_secret(str(case[i])):
 			case.remove_at(i)
 
 
@@ -908,6 +917,12 @@ static func glim_music() -> bool:
 
 static func director() -> Node:
 	return Audio.get_node_or_null("TunesDirector")
+
+
+## A song is really heard. One picked at the CD player goes on without a sound when Lumi is far from it.
+static func heard() -> bool:
+	var d: Node = director()
+	return now_playing() != "" and (str(d.get("context")) != "play" or bool(d.call("on_air")))
 
 
 ## The owned song audible now ("" in a gap, under the synth score, or when nothing plays).

@@ -78,6 +78,10 @@ const PROP_IN_FAST: float = 26.0  # while the camera is inside it
 const PROP_HOLD_S: float = 0.6
 var _prop_cut: float = 0.0  # how much shorter than wanted a prop makes the arm (m)
 var _prop_clear_t: float = 0.0
+# Where he stood and how the view lay when it was placed; INF once either has changed.
+var _placed_at: Vector3 = Vector3.INF
+var _placed_look: Vector3 = Vector3.ZERO
+var _placed_pitch: float = 0.0
 var _shelter_reach := INF
 ## Auto swing-behind (rad/s at full boost); manual look suspends it for `manual_hold` seconds.
 var follow_rate: float = 1.6
@@ -460,6 +464,7 @@ func update_camera(delta: float) -> void:
 	# Also while a card or a line holds his controls: the picture still shows him.
 	var on_him := camera.current and view == "follow" and not lens_view and _mode_t <= 0.05 and model != null
 	FloraKit.set_sight(camera.global_position.distance_to(target.global_position) if on_him else 0.0)
+	_see_into(camera.current and view == "follow" and not lens_view and _mode_t <= 0.05)
 	if follow:
 		_clear_sight(model, delta)
 	elif not _masked_posts.is_empty():
@@ -470,6 +475,7 @@ func update_camera(delta: float) -> void:
 func _exit_tree() -> void:
 	FloraKit.set_sight(0.0)
 	_restore_posts(_masked_posts.keys())
+	_see_into(false)
 
 
 func _restore_posts(posts: Array, delta: float = 0.0) -> void:
@@ -678,38 +684,65 @@ func _update_camera(delta: float) -> void:
 	if delta > 0.0:  # [g9] how fast the view is turning (rad/s, eased)
 		_yaw_rate = lerpf(_yaw_rate, clampf(_yaw_acc / delta, -6.0, 6.0), SphereMath.damp(20.0, delta))
 	_yaw_acc = 0.0
+	_find_view_walls(chasing)
 	# Follow pose (spring-arm collision against walls and props, never below the ground).
 	var want_d: float = distance * (1.0 + BOOST_BACK * _boost_fx * boost_k)
 	var flat_dir: Vector3 = (vf.z * cos(pitch) - vf.y * sin(pitch)).normalized()
-	if delta > 0.0 and view == "follow" and not lens_view:
+	# Placed (a landing, Continue), it stands at the slope it would climb to: starting level, a wall behind
+	# him left the lens in his head and him out of the picture for up to 1.4 s. That holds until he moves
+	# or the view is turned: after Continue a base's machines come some frames after him.
+	if delta <= 0.0:
+		_placed_at = tp
+		_placed_look = vf.z
+		_placed_pitch = pitch
+	elif _placed_at.is_finite() and (tp.distance_squared_to(_placed_at) > 0.09 or vf.z.dot(_placed_look) < 0.9999 or pitch != _placed_pitch):
+		_placed_at = Vector3.INF
+	var placed := _placed_at.is_finite() and not chasing
+	if (delta > 0.0 or placed) and view == "follow" and not lens_view:
 		# [v6feel] How much steeper the view must be for a usable arm (0 when the plain one is fine).
 		var tilt_to: float = 0.0
 		# [g9] Not for a post: the arm looks past those (a lamp post behind him pitched the view down).
-		if _collide(_focus, flat_dir, want_d) < minf(want_d, TILT_BELOW_M) and not _thin_block(flat_dir, want_d):
+		# Nor for a machine he built, while a close view fits in front of it: straight down on his
+		# own yard at every machine is worse than a near one.
+		var flat_d := _collide(_focus, flat_dir, want_d)
+		var at_machine := flat_d < want_d and flat_d >= _view_wall_hit(_focus, flat_dir, want_d)
+		var by_machine := at_machine and flat_d >= VIEW_WALL_NEAR
+		_over_machine = lerpf(_over_machine, 1.0 if at_machine and not by_machine else 0.0, 1.0 if placed else SphereMath.damp(3.0, delta))
+		if flat_d < minf(want_d, TILT_BELOW_M) and not by_machine and not _thin_block(flat_dir, want_d):
 			var best_d: float = 0.0
 			# [v6feel] Up to nearly overhead: backed against a tall wall, every slope still hit it and
 			# the camera sat in his head (arm 0.6 m, Lumi hidden).
-			for extra: float in [0.3, 0.6, 0.9, 1.2, 1.6]:
+			# In small steps: 0.3 apart, it often went well past the first view with room.
+			for extra: float in [0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.05, 1.2, 1.6]:
 				var pt: float = maxf(pitch - extra, TILT_MAX)
 				var dt_: float = _collide(_focus, (vf.z * cos(pt) - vf.y * sin(pt)).normalized(), want_d)
 				if dt_ > best_d + 0.3:
 					best_d = dt_
 					tilt_to = pitch - pt
-				if dt_ >= minf(want_d, TILT_BELOW_M + 0.6):
+				if dt_ >= minf(want_d, OVER_MACHINE_NEAR if at_machine else TILT_BELOW_M + 0.6):
 					break
+		var at_once := placed and (delta <= 0.0 or tilt_to > _tilt)  # over a wall; a shelf hides nobody, so it eases
 		var in_rate := TILT_IN_RATE if tilt_to > 0.0 else BENCH_IN_RATE
 		if not chasing and follow_focus_offset == Vector3.ZERO:
 			tilt_to = maxf(tilt_to, _bench_tilt(vf, want_d, motor.hv if motor else Vector3.ZERO))
 		# A glance past the shelf used to start the full climb in one frame.
 		# Ease the angular speed too. The hard wall sweep below stays immediate.
-		var change := (tilt_to - _tilt) * SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta)
-		var rate := clampf(change / delta, -TILT_OUT_RATE, in_rate)
-		_tilt_rate = move_toward(_tilt_rate, rate, TILT_ACCEL * delta)
-		_tilt = maxf(0.0, _tilt + _tilt_rate * delta)
+		if at_once:
+			_tilt = maxf(0.0, tilt_to)
+			_tilt_rate = 0.0
+		else:
+			var change := (tilt_to - _tilt) * SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta)
+			var rate := clampf(change / delta, -TILT_OUT_RATE, in_rate)
+			_tilt_rate = move_toward(_tilt_rate, rate, TILT_ACCEL * delta)
+			_tilt = maxf(0.0, _tilt + _tilt_rate * delta)
 	else:
 		_tilt_rate = 0.0
+		_over_machine = 0.0
 		if delta <= 0.0:
 			_tilt = 0.0
+	# Behind a machine he built the view comes in close and looks a little ahead of him. It used to
+	# climb to the full distance: a small Lumi seen from straight above, and no horizon.
+	want_d = lerpf(want_d, minf(want_d, OVER_MACHINE_M), _over_machine)
 	var pitch_v: float = maxf(pitch - _tilt, TILT_MAX)
 	var dir: Vector3 = (vf.z * cos(pitch_v) - vf.y * sin(pitch_v)).normalized()
 	var d: float = _collide(_focus, dir, want_d, false)  # walls: the hard limit
@@ -793,7 +826,7 @@ func _update_camera(delta: float) -> void:
 			p_follow = _focus.lerp(p_follow, minf(1.0, _shelter_reach / maxf(0.1, keel.distance_to(p_follow))))
 	else:
 		_shelter_reach = INF
-	_hide_target(follow)
+	_hide_target(follow, p_follow.distance_to(tp + u * 0.6))
 	# Command pose: high above the local area looking down, screen-up = frame forward.
 	var p_cmd: Vector3 = _focus + fu * command_height * cos(command_tilt) + vf.z * command_height * sin(command_tilt)
 	var look_cmd: Vector3 = _focus - vf.z * command_height * 0.12
@@ -801,6 +834,10 @@ func _update_camera(delta: float) -> void:
 	var look_at_p: Vector3 = look_follow.lerp(look_cmd, e)
 	global_position = pos
 	var up_ref: Vector3 = surface.up_at(pos)
+	if follow and _over_machine > 0.01:
+		var down := asin(clampf(-(look_at_p - pos).normalized().dot(up_ref), -1.0, 1.0))
+		var lift := OVER_MACHINE_LIFT * _over_machine * smoothstep(0.6, 1.1, down)
+		look_at_p = pos + (look_at_p - pos).rotated(vf.x, lift)
 	# Straight-down views use frame forward as the screen's up; otherwise the local up (level horizon).
 	var fwd_v: Vector3 = (look_at_p - pos).normalized()
 	if absf(fwd_v.dot(up_ref)) > 0.995:
@@ -914,6 +951,7 @@ func _collide(from: Vector3, dir: Vector3, length: float, props: bool = false) -
 	q.motion = dir * length
 	var r: PackedFloat32Array = space.cast_motion(q)
 	var d: float = length if r.size() < 2 or r[0] >= 1.0 else maxf(0.6, length * r[0] - 0.1)
+	d = _view_wall_hit(from, dir, d)
 	if props and prop_mask != 0 and d > PROP_NEAR + 0.1:  # [lumicam] props, from PROP_NEAR out
 		q.collision_mask = prop_mask
 		q.transform = Transform3D(Basis(), from + dir * PROP_NEAR)
@@ -938,6 +976,8 @@ func _collide(from: Vector3, dir: Vector3, length: float, props: bool = false) -
 ## street props count (the prop rule); walls alone otherwise (the wall rule, as before).
 func _thin_block(dir: Vector3, length: float, at: float = -1.0, props: bool = false) -> bool:
 	var mask: int = collide_mask | (prop_mask if props else 0)
+	if _view_wall_hit(_focus, dir, length) < length:
+		return false  # a locker is narrow too, and hides him all the same
 	for b: Basis in [Basis(frame.y, 0.22), Basis(frame.y, -0.22)]:
 		if _collide(_focus, b * dir, length, props) < length - 0.05:
 			return false
@@ -961,16 +1001,120 @@ func _free_at(p: Vector3, radius: float = 0.4, mask: int = -1) -> bool:
 	return space.intersect_shape(q, 1).is_empty()
 
 
+## The machines he builds (YardArt.view_wall), as [into the box's space, half size]: walls to the
+## camera, that no physics query knows of. Only those the arm can reach, sorted out once a frame.
+var _view_walls: Array = []
+## Climbing at one of them: the least steep view with this much room (m) will do, it stays this far off
+## at most (m), and looks up from Lumi toward what lies ahead (radians). `_over_machine`: how much of
+## that holds now, 0 to 1.
+const OVER_MACHINE_NEAR := 1.7
+const OVER_MACHINE_M := 3.2
+const OVER_MACHINE_LIFT := 0.2
+var _over_machine: float = 0.0
+const VIEW_WALL_NEAR := 1.3  # m: a shorter arm than this climbs over the machine
+
+
+func _find_view_walls(chasing: bool) -> void:
+	_view_walls.clear()
+	if collide_mask == 0 or chasing or not is_inside_tree():
+		return
+	for wall: CollisionShape3D in get_tree().get_nodes_in_group(&"view_wall"):
+		var size := (wall.shape as BoxShape3D).size
+		var far := distance * (1.0 + BOOST_BACK) + size.length() * 0.5 + 1.0
+		if wall.global_position.distance_squared_to(_focus) < far * far and wall.is_visible_in_tree() and wall.get_world_3d() == get_world_3d():
+			_view_walls.append([wall.global_transform.affine_inverse(), size * 0.5 + Vector3.ONE * 0.2, wall.get_meta("shell", [])])
+
+
+## Shells the camera looks through now, with the layers to give back.
+var _open_shells: Dictionary = {}
+const SHELL_POST := 0.5  # m of a shell's mouth, at each side and on top, that its frame takes
+const SHELL_KEEP := 0.2  # m: once looked through, the lens must come this much further round
+
+
+## He stands in one (the Bot Bay): its shell leaves the picture while it is between him and the lens, so
+## from every side but the open one. Its shadow stays.
+func _see_into(on: bool) -> void:
+	var gone := _open_shells.keys()
+	if on:
+		for wall: Array in _view_walls:
+			var shell: Array = wall[2]
+			var half: Vector3 = wall[1]
+			var him: Vector3 = (wall[0] as Transform3D) * _focus
+			if shell.is_empty() or not AABB(-half, half * 2.0).has_point(him):
+				continue
+			var eye: Vector3 = (wall[0] as Transform3D) * camera.global_position
+			var edge := SHELL_POST + (SHELL_KEEP if _open_shells.has(shell[0]) else 0.0)
+			if eye.z > half.z:
+				var mouth := him.lerp(eye, (half.z - him.z) / (eye.z - him.z))
+				if absf(mouth.x) < half.x - edge and mouth.y < half.y - edge:
+					continue
+			for part: MeshInstance3D in shell:
+				gone.erase(part)
+				if not _open_shells.has(part):
+					_open_shells[part] = part.layers
+					LiveLayers.put(part, 1 << (POST_LAYER - 1))
+	for part: Variant in gone:
+		if is_instance_valid(part):
+			LiveLayers.put(part as VisualInstance3D, _open_shells[part])
+		_open_shells.erase(part)
+
+
+## How far the arm gets before one of them. One he stands in (the Bot Bay's open mouth) is no wall.
+func _view_wall_hit(from: Vector3, dir: Vector3, length: float) -> float:
+	var d := length
+	for wall: Array in _view_walls:
+		var half: Vector3 = wall[1]
+		var box := AABB(-half, half * 2.0)
+		var start: Vector3 = (wall[0] as Transform3D) * from
+		if box.has_point(start):
+			continue
+		var hit: Variant = box.intersects_segment(start, (wall[0] as Transform3D) * (from + dir * length))
+		if hit is Vector3:
+			d = minf(d, maxf(0.6, start.distance_to(hit) - 0.1))
+	return d
+
+
+## The panels that can come between him and the eye. A town has a few hundred (every awning, sign
+## and hood), so the ones out of reach are sorted out twice a second, not in every frame.
+var _panels: Array = []
+var _panels_at := Vector3.ZERO
+var _panels_reach := 0.0
+var _panels_n := -1
+var _panels_ms := 0
+const PANELS_MS := 500
+const PANELS_SLACK := 4.0
+
+
+func _panels_near(chest: Vector3, reach: float) -> Array:
+	var n := get_tree().get_node_count_in_group(&"shelter_panel")
+	var now := Time.get_ticks_msec()
+	if n != _panels_n or now - _panels_ms > PANELS_MS or reach > _panels_reach \
+			or chest.distance_squared_to(_panels_at) > PANELS_SLACK * PANELS_SLACK:
+		_panels_n = n
+		_panels_ms = now
+		_panels_at = chest
+		_panels_reach = reach + PANELS_SLACK
+		_panels.clear()
+		for panel: CollisionShape3D in get_tree().get_nodes_in_group(&"shelter_panel"):
+			var far := maxf(5.0, _panels_reach + (panel.shape as BoxShape3D).size.length() * 0.5) + PANELS_SLACK
+			if panel.global_position.distance_squared_to(chest) < far * far:
+				_panels.append(panel)
+	return _panels
+
+
 ## When backing under a bus stop both the rear panel and the roof can be
 ## inside PROP_NEAR. Check the actual tilted boxes along the final sightline
 ## from Lumi, since the camera pivot lags behind during a hop. Keep the
 ## normal spring running so other props, zoom and wall tilt are unaffected.
 func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 	var limit := INF
-	for panel: CollisionShape3D in get_tree().get_nodes_in_group(&"shelter_panel"):
+	for found: Variant in _panels_near(chest, chest.distance_to(eye)):
+		if not is_instance_valid(found) or not (found as Node).is_inside_tree():
+			continue  # gone since the list was made
+		var panel: CollisionShape3D = found
 		# A bus stop's panels count within 5 m of him, as before (further out the prop sweep eases
 		# the arm in). A sign board up on posts has nothing a sweep can find (no body: StreetDressing.
-		# _view_panel), so it counts wherever the sight line can reach it; a hidden hub layer's never.
+		# view_panel), so it counts wherever the sight line can reach it; a hidden hub layer's never.
 		var far := 5.0 if panel.get_parent() is CollisionObject3D else chest.distance_to(eye) + (panel.shape as BoxShape3D).size.length() * 0.5
 		if panel.global_position.distance_squared_to(chest) > far * far or panel.disabled or not panel.is_visible_in_tree() or panel.get_world_3d() != get_world_3d():
 			continue
@@ -991,10 +1135,16 @@ func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 
 ## [v6feel] With a wall right behind him the arm ends in Lumi's head, which then fills the screen:
 ## closer than HIDE_IN_M his model is hidden (and shown again past HIDE_OUT_M, so it never flickers).
-func _hide_target(allowed: bool) -> void:
+## `off`: how far the lens is from him. Tilted steeply the same arm ends well above his head, and a
+## picture of bare ground is no better than one of his neck: past SHOW_M he is always there.
+const SHOW_M := 1.8
+
+
+func _hide_target(allowed: bool, off: float = 0.0) -> void:
 	var m: Node3D = target.get("model") as Node3D if target and "model" in target else null
 	# The camera can look back through the shell at any arm length in Lens view.
 	var inside := _arm < HIDE_IN_M or (_hid != null and _arm < HIDE_OUT_M)
+	inside = inside and off < (SHOW_M if _hid != null else SHOW_M - 0.1)
 	var hide := m != null and ((lens_view and view == "follow") or (allowed and inside))
 	if hide == (_hid != null):
 		return

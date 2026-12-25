@@ -9,7 +9,7 @@ CUBE_1,Bale Begins,Press your first bale.,no,Client,,,,cube_1,press
 CUBE_100,Bale Baron,Press 100 bales.,no,Client,CUBES_MADE,0,100,cube_100,press
 CUBE_1000,Mountain of Bales,"Press 1,000 bales.",no,Client,CUBES_MADE,0,1000,cube_1000,trophy
 PURE_10,Pure Intentions,Press 10 pure bales (one kind of trash only).,no,Client,,,,pure_10,sort
-PERFECT_1,Just Right,Press a perfect bale.,no,Client,,,,perfect_1,check
+PERFECT_1,Just Right,"Press a perfect bale: chest full, but not overfilled.",no,Client,,,,perfect_1,check
 PERFECT_50,Perfectionist,Press 50 perfect bales.,no,Client,PERFECT_CUBES,0,50,perfect_50,check
 LUMPY_10,Lumpy but Loved,Press 10 lumpy bales. They still count.,no,Client,,,,lumpy_10,junk
 EARN_1K,Pocket Change,"Earn 1,000 cubes in total.",no,Client,,,,earn_1k,data
@@ -28,7 +28,7 @@ UPGRADE_50,Fully Kitted,Buy 50 upgrade levels.,no,Client,UPGRADES_BOUGHT,0,50,up
 ROBOT_1,Not Alone,Build your first robot.,no,Client,,,,robot_1,bot
 ROBOT_5,Little Crew,Build 5 robots.,no,Client,ROBOTS_BUILT,0,5,robot_5,bot
 ROBOT_15,Fleet Commander,Build 15 robots.,no,Client,ROBOTS_BUILT,0,15,robot_15,swarm
-ROBOT_TYPES,Whole Family,Build every kind of robot.,no,Client,,,,robot_types,swarm
+ROBOT_TYPES,Whole Family,Build 5 different kinds of robot.,no,Client,,,,robot_types,swarm
 BLOOM_50,In Bloom,See 50 plants bloom.,no,Client,PLANTS_BLOOMED,0,50,bloom_50,flower
 RESTORED_1,Alive Again,Fully restore a hex.,no,Client,,,,restored_1,tree
 RESTORED_25,Meadowmaker,Fully restore 25 hexes.,no,Client,HEXES_RESTORED,0,25,restored_25,tree
@@ -42,11 +42,11 @@ ROCKET_CARGO,Special Delivery,Research Rocket Cargo.,no,Client,,,,rocket_cargo,r
 DISTANCE_1K,Long Way Round,Travel 1 km.,no,Client,DISTANCE_M,0,1000,distance_1k,map
 DISTANCE_10K,Marathon Robot,Travel 10 km.,no,Client,DISTANCE_M,0,10000,distance_10k,map
 TIME_1H,Settling In,Spend an hour on the planet.,no,Client,MINUTES_PLAYED,0,60,time_1h,star
-HUB_5,Hub Sweet Hub,Reach hub level 5.,no,Client,,,,hub_5,rocket
-PARTS_10,Magpie,Collect 10 robot parts.,no,Client,,,,parts_10,chip
-AIR,Breath of Fresh Air,Filter 500 units of dusty air.,no,Client,,,,air,wave
-CODEX_20,Well Read,Fill in 20 codex entries.,no,Client,,,,codex_20,book
-LANDMARKS_ALL,Sightseer,Visit every kind of landmark.,no,Client,,,,landmarks_all,map
+HUB_5,Hub Sweet Hub,Upgrade a base to level 5.,no,Client,,,,hub_5,rocket
+PARTS_10,Magpie,Find Parts in trash 10 times.,no,Client,,,,parts_10,chip
+AIR,Breath of Fresh Air,Filter 500 units of air: build Air Scrubbers at a base.,no,Client,,,,air,wave
+CODEX_20,Well Read,Fill in 20 Codex entries.,no,Client,,,,codex_20,book
+LANDMARKS_ALL,Sightseer,Visit 9 different kinds of landmark.,no,Client,,,,landmarks_all,map
 ACH_25,Overachiever,Unlock 25 achievements.,no,Client,,,,ach_25,trophy
 CURIO_5,Nosy Parker,Find 5 curiosities.,no,Client,,,,curio_5,star
 CURIO_15,Cabinet of Curiosities,Find 15 curiosities.,no,Client,,,,curio_15,star
@@ -58,8 +58,8 @@ BIOME_3,Postcards From Verdance,Land on three planets beyond Verdance.,no,Client
 CAMPFIRE,Sit a While,Rekindle the last campfire.,yes,Client,,,,campfire,flower
 BLOOM_MEADOW,First Meadow,Reach 25 Thriving hexes across Verdance.,no,Client,,,,bloom_meadow,flower
 BLOOM_DISTRICT,A District in Bloom,Make 60% of the land round one base fully green.,no,Client,,,,bloom_district,tree
-BLOOM_VERDANCE,Verdance Bloom,The Cradle picked up Lumi's signal.,no,Client,,,,bloom_verdance,tree
-BLOOM_EVERGREEN,Evergreen,"Reach Evergreen, the last Bloom milestone.",no,Client,,,,bloom_evergreen,leaf
+BLOOM_VERDANCE,Verdance Bloom,Clean more of Verdance until the Cradle picks up Lumi's signal.,no,Client,,,,bloom_verdance,tree
+BLOOM_EVERGREEN,Evergreen,"Clean Verdance until it reaches Evergreen, the last Bloom milestone.",no,Client,,,,bloom_evergreen,leaf
 OUTPOST_1,Frontier Scale,Repair a ruined outpost.,no,Client,,,,outpost_1,map
 OUTPOST_3,Outpost Network,Repair 3 outposts.,no,Client,OUTPOSTS_REPAIRED,0,3,outpost_3,map
 OUTPOST_CHARGE,Pit Stop,Build a recharge pad at an outpost.,no,Client,,,,outpost_charge,gear
@@ -77,15 +77,15 @@ LATE_DECOR_25,Landscaper,Place 25 decorations.,no,Client,,,,late_decor_25,tree
 LATE_DECOR_ALL,Full Catalogue,Place every kind of decoration at least once.,no,Client,,,,late_decor_all,check
 LATE_CHARM_25,Picture Perfect,Reach 25 charm at one base.,no,Client,,,,late_charm_25,leaf
 HOME_LANDED,"Two Suns, New Ground",Land on another planet of the Verdance system.,no,Client,,,,home_landed,map
-HOME_PLANETS_2,One Down,Restore a second planet.,no,Client,,,,home_planets_2,leaf
-HOME_PLANETS_4,Most of the Way,Restore four planets.,no,Client,,,,home_planets_4,tree
-HOME_PLANETS_5,Five Alive,Restore every planet in the system.,no,Client,,,,home_planets_5,trophy
+HOME_PLANETS_2,Two Down,Clean two planets to 100%.,no,Client,,,,home_planets_2,leaf
+HOME_PLANETS_4,Most of the Way,Clean four planets to 100%.,no,Client,,,,home_planets_4,tree
+HOME_PLANETS_5,Five Alive,Clean all five planets to 100%.,no,Client,,,,home_planets_5,trophy
 HOME_RELICS,Keepsakes,Collect all four planet relics.,no,Client,,,,home_relics,star
 HOME_DRIVE_6,Fold Space,Build the Mk VI Interplanetary drive.,no,Client,,,,home_drive_6,rocket
 HOME_HOMECOMING,Homecoming,Launch home to the Cradle.,no,Client,,,,home_homecoming,trophy
 EXTRAS_RADIO_6,Pirate Radio,Unlock 6 songs on the base radio.,no,Client,,,,extras_radio_6,wave
 EXTRAS_RADIO_ALL,Full Rotation,Unlock every song on the base radio.,no,Client,,,,extras_radio_all,star
-EXTRAS_ALBUM_4,Then and Now,Collect 4 pictures in the photo album.,no,Client,,,,extras_album_4,map
+EXTRAS_ALBUM_4,Then and Now,Collect 4 before and after pictures in the photo album.,no,Client,,,,extras_album_4,map
 TRAIL_CAT_FRIEND_1,Room for Two,Choose a pet to walk with Lumi.,no,Client,,,,trail_cat_friend_1,heart
 TRAIL_CAT_STYLED_1,A Perfect Fit,Give your pet a hat from Juno’s collection.,no,Client,,,,trail_cat_styled_1,star
 TRAIL_CDS_FOUND_3,Road Trip Mix,Find three CDs.,no,Client,,,,trail_cds_found_3,wave
@@ -94,7 +94,8 @@ TRAIL_LUMI_LEVELS_10,Growing Up,Help Lumi level up ten times.,no,Client,,,,trail
 TRAIL_BELLFORD_BRIDGE_1,Meet Me Halfway,Repair the Bellford bridge.,no,Client,,,,trail_bellford_bridge_1,map
 TRAIL_HUBS_WOKEN_3,Lights in the Windows,Wake three bases.,no,Client,,,,trail_hubs_woken_3,bot
 TRAIL_PLANET_FLIGHTS_5,Frequent Flyer,Take five flights between planets.,no,Client,,,,trail_planet_flights_5,rocket
-TRAIL_HEXES_RESTORED_100,A Hundred Little Gardens,Restore 100 hexes.,no,Client,HEXES_RESTORED,0,100,trail_hexes_restored_100,flower
-TRAIL_HEXES_RESTORED_1000,A Greener Horizon,"Restore 1,000 hexes.",no,Client,HEXES_RESTORED,0,1000,trail_hexes_restored_1000,flower
+TRAIL_HEXES_RESTORED_100,A Hundred Little Gardens,Fully restore 100 hexes.,no,Client,HEXES_RESTORED,0,100,trail_hexes_restored_100,flower
+TRAIL_HEXES_RESTORED_1000,A Greener Horizon,"Fully restore 1,000 hexes.",no,Client,HEXES_RESTORED,0,1000,trail_hexes_restored_1000,flower
 TRAIL_RESCUE,A Helping Hand,Free a stuck cleaner by walking up to it.,no,Client,,,,trail_rescue,heart
 TRAIL_CAT_WALK,Four Paws on Tour,Walk 1 km together with a pet.,no,Client,,,,trail_cat_walk,heart
+RACES_PLANET,Local Champion,Win every race on one planet.,no,Client,,,,races_planet,trophy

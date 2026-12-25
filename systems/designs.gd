@@ -248,8 +248,19 @@ static func companion_mult(stat_id: String) -> float:
 			return 1.02
 	return 1.0
 
+## The Settler set a robot kind wears (RobotDesign.parts): its small perk. Here, so that every robot
+## of the kind has it: near ones, far records and the crews of other bases all read Economy.stat.
+static func set_mult(stat_id: String) -> float:
+	if not "." in stat_id or looks_only():
+		return 1.0
+	var build: Dictionary = RobotDesign.parts(stat_id.get_slice(".", 0))
+	if build.is_empty():
+		return 1.0
+	return float(RobotBuilder.concrete_mods(build).get(stat_id.get_slice(".", 1), 1.0))
+
+
 static func apply(stat_id: String, value: float) -> float:
-	var m: float = mult(stat_id) * companion_mult(stat_id)
+	var m: float = mult(stat_id) * companion_mult(stat_id) * set_mult(stat_id)
 	return value * m if m != 1.0 else value
 
 
@@ -259,6 +270,9 @@ static func breakdown(stat_id: String) -> Array[Dictionary]:
 	var extra := companion_mult(stat_id)
 	if extra != 1.0:
 		out.append({"source": TranslationServer.translate("Robot design" if "." in stat_id else "Pet"), "text": "x%.2f" % extra})  # l10n
+	var perk := set_mult(stat_id)
+	if perk != 1.0:
+		out.append({"source": TranslationServer.translate(str(RobotBuilder.cfg()["set_bonus"]["name"])), "text": "x%.2f" % perk})
 	var m: float = mult(stat_id)
 	if m != 1.0:
 		out.append({"source": TranslationServer.translate("Design: %s") % TranslationServer.translate(str(def(current()).get("name", ""))), "text": "x%.2f" % m})

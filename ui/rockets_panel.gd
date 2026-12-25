@@ -5,6 +5,7 @@ extends VBoxContainer
 var world: Node
 var _buy: Button  # the hull upgrade, when one is offered
 var _entry: Button  # the list row that opened this panel
+var _shown: String = ""  # what the panel was made from (_state)
 
 
 ## Keep the supply upgrades on every globe, even on saves that first
@@ -62,8 +63,27 @@ func _box(heading: String) -> VBoxContainer:
 	return v
 
 
+## The list keeps this panel as long as its row stays chosen, also while the workbench is shut.
+func refresh_if_changed() -> void:
+	if _state() == _shown:
+		return
+	var held: bool = is_instance_valid(_buy) and _buy.has_focus()
+	refresh()
+	if not held:
+		return
+	if is_instance_valid(_buy) and not _buy.disabled:
+		_buy.grab_focus()
+	elif is_instance_valid(_entry) and _entry.is_visible_in_tree():
+		_entry.grab_focus()
+
+
+func _state() -> String:
+	return "%d|%s|%s|%s" % [RocketTiers.tier(), RocketTiers.blocker(), Hub.flight_cost(), _ready_to_launch()]
+
+
 func refresh() -> void:
 	_buy = null
+	_shown = _state()
 	for c: Node in get_children():
 		c.queue_free()
 	if world == null or world.get("planet") == null:
