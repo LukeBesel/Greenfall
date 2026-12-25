@@ -22,7 +22,7 @@ Small changes in files of others:
 - `systems/events.gd`, `story/world_parcels.gd`, `story/town_evenings.gd`, `planet/planets/rime/fun/fun.gd`: one condition each, wait for a mark
 - `planet/orbit/sphere_field.gd`: floating trash keeps off ground that is kept free
 
-Left out of the parked branch: its line in `tools/extract_strings.py`, because another job owns that file now. It is needed with the first planet that has marks; the guide has it.
+Left out of the parked branch: its line in `tools/extract_strings.py`, because `team/playtest-collector` owns that file now and has the same rule. The guide says that each planet has one `marks.json`, since split files are read by nobody.
 
 ## Tested
 

@@ -59,11 +59,7 @@ godot --headless --path . -- --fresh --save-dir=mark_x --planet-start=ochre --or
 
 It takes the share as reached, sets Lumi down beside it, waits for the moment, runs the mark's own `func demo(p: Node) -> void` if it has one (`p.go`, `p.press`, `p.prompt`, `p.wait`, `p.check`, `p.picture`), then leaves and comes back. For pictures run it with a screen (no `--headless`; on Linux `xvfb-run -a -s "-screen 0 960x540x24" godot --rendering-driver opengl3 --resolution 960x540 ...`) and add `--mark-shots=DIR`, a whole path to a folder that exists (`/abs/dir`, `C:/dir`). `--mark-dusk`: evening light. `--mark-stay`: it does not quit. For Verdance leave out both planet flags.
 
-**4. The words.** Lines in marks.json are player text: plain English, translated like all the rest. `tools/extract_strings.py` does not read marks.json yet; it needs this line in its table of data files, once, with the first planet that has marks:
-
-```python
-"marks.json": {"keys": COMMON_KEYS | {"wren", "juno", "lumi", "call"}},
-```
+**4. The words.** Lines in marks.json are player text: plain English, translated like all the rest. `tools/extract_strings.py` takes `wren`, `juno`, `lumi` and `call` from every `data/planets/<id>/marks.json` (the rule comes with the text collector's own branch, `team/playtest-collector`). **One marks.json for each planet:** neither the game nor the collector reads a split file such as `marks_early.json`, so its marks would be missing and its texts would stay English. Ochre's parked marks come as two such files: join them.
 
 **5. The tests**: `tests/test_clean_marks.gd` also checks every planet's own list. `tests/test_clean_marks_saves.gd` plays the example mark on Ochre and Rime through a save, a quit and a Continue.
 
