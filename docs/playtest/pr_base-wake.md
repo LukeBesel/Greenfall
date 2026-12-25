@@ -20,8 +20,7 @@ One way is kept. `data/street_wakes.json` is something else (small moments while
 - `planet/sites/hub_purpose.gd`: a small hook in the wake, and no new level while a moment plays.
 - `data/wakes/_kinds.json`: empty on purpose.
 - `tools/wake_preview.gd`: plays the wakes in the real game (dev only).
-- `tools/extract_strings.py`: one line, so that sentences in `data/wakes/` are found for translation.
-- `tools/words/new/playtest-base-wake.json`: the four sentences of the old radio, in six languages.
+- `tools/words/new/playtest-base-wake.json`: the four sentences of the old radio, in six languages. `tools/extract_strings.py` is not touched here: the sentences in `data/wakes/` are collected for translation once `team/playtest-collector` is in.
 - `docs/WAKES.md`, one line each in `docs/ADJUSTING.md` and `docs/README.md`.
 
 ## How it was tested
@@ -32,6 +31,6 @@ NOT RUN YET.
 
 - UNTESTED: by hand in the game, and how any act looks or sounds. The tests run without a window.
 - UNTESTED: `tools/wake_preview.gd`.
-- `python3` is not on this laptop: `extract_strings.py` and `words/check.py` were not run.
+- `python3` is not on this laptop: `words/check.py` was not run on the translations.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

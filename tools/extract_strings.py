@@ -98,7 +98,6 @@ JSON_RULES: dict[str, dict] = {
 FOLDER_RULES = {
     # Parcels between worlds (story/world_parcels.gd): every text is shown but the ids and plain word lists.
     "parcels": {"all_top": True, "skip_fields": {"id", "to", "from", "offers", "packed", "marks"}},
-    "wakes": {"keys": {"line", "lumi", "juno", "says"}},  # what a base does when it wakes (planet/sites/wake/)
 }
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
