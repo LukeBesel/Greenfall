@@ -6,6 +6,8 @@ extends "res://tools/tw_mail_preview.gd"
 ## `[signs] ok / FAIL` lines are its checks; it saves and quits when done, 1 after a FAIL.
 ## With `--ochre-signs-kept` it only looks whether a save still has them all.
 
+var tag: String = "[signs]"
+var flag: String = "ochre-signs-play"
 var _signs: OchreSigns
 var _swept: int = 0
 
@@ -21,7 +23,7 @@ func _process(_delta: float) -> void:
 		return
 	for box: Node in get_tree().root.find_children("*", "ChoiceBox", true, false):
 		if not box.is_queued_for_deletion():
-			print("[signs]   answers a question")
+			print("%s   answers a question" % tag)
 			(box as ChoiceBox).answer(0)
 			return
 
@@ -103,7 +105,7 @@ func _walk_to(goal: Vector3) -> bool:
 			best = INF
 		if path.is_empty() and _now() - looked > 4.0:
 			looked = _now()
-			print("[signs]   %.0f s: %.0f m left" % [_now() - t0, _lumi.global_position.distance_to(goal)])
+			print("%s   %.0f s: %.0f m left" % [tag, _now() - t0, _lumi.global_position.distance_to(goal)])
 			path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, goal, 90))
 		while not path.is_empty() and path[0].distance_to(_lumi.global_position) < 1.5:
 			path.pop_front()
@@ -125,7 +127,7 @@ func _sweep(cell: int) -> void:
 
 
 func _pictures() -> bool:
-	return DevHooks.get_s("ochre-signs-play", "1") != "1" and DisplayServer.get_name() != "headless"
+	return DevHooks.get_s(flag, "1") != "1" and DisplayServer.get_name() != "headless"
 
 
 func _picture(name_: String) -> void:
@@ -134,15 +136,15 @@ func _picture(name_: String) -> void:
 	_shots += 1
 	for k: int in 8:
 		await RenderingServer.frame_post_draw
-	get_viewport().get_texture().get_image().save_png("%s/%02d_%s.png" % [DevHooks.get_s("ochre-signs-play", "1"), _shots, name_])
+	get_viewport().get_texture().get_image().save_png("%s/%02d_%s.png" % [DevHooks.get_s(flag, "1"), _shots, name_])
 
 
 func _say(what: String, ok: bool) -> void:
-	print("[signs] %s %s" % ["ok  " if ok else "FAIL", what])
+	print("%s %s %s" % [tag, "ok  " if ok else "FAIL", what])
 	if not ok:
 		_fails += 1
 
 
 func _end() -> void:
-	print("[signs] %s" % ("PASS" if _fails == 0 else "%d FAILED" % _fails))
+	print("%s %s" % [tag, "PASS" if _fails == 0 else "%d FAILED" % _fails])
 	get_tree().quit(mini(_fails, 1))

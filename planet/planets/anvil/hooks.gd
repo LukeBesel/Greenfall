@@ -17,6 +17,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	var run: Node3D = (load("res://planet/planets/anvil/ball_run.gd") as GDScript).new()
 	run.set("ctx", ctx)
 	host.add_child(run)
+	if DevHooks.has("ball-run-play") or DevHooks.has("ball-run-kept"):  # dev: plays it on foot (tools/ball_run_play.gd)
+		host.add_child((load("res://tools/ball_run_play.gd") as GDScript).new())
 	if DevHooks.has("anvil-chapter"):  # dev: plays a late chapter (tools/anvil_chapters_preview.gd)
 		host.add_child((load("res://tools/anvil_chapters_preview.gd") as GDScript).new())
 	return land
