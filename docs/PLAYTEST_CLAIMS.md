@@ -25,11 +25,12 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A19 | collector | The text collector learns the new data files | merged by the lead |
 | A20 | sled-again | The hover-sled and Sled Post repairs | merged by the lead |
 | A21 | open-branches | The laptop's other open branches | done: all three merged by the lead |
-| B23 | fun-verdance | A new thing to do on Verdance | pushed, waits for its tests |
-| own | fun-ochre, fun-tidewell, fun-rime, fun-anvil | One new small thing to do on each planet, none of those in part A or B | all four merged by the lead. fun-anvil has two more repairs on top (`8b6fb2bb8`), waiting for their test |
-| own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | Ochre, Rime and Anvil: merged by the lead. Verdance: reviewed and repaired (`d58943ae4`), its test waits. Tidewell: in review |
+| B23 | fun-verdance | A new thing to do on Verdance | reviewed and repaired (`14adebe61`), waits for its tests |
+| own | fun-ochre, fun-tidewell, fun-rime, fun-anvil | One new small thing to do on each planet, none of those in part A or B | all four merged by the lead. More repairs on top wait for their tests: fun-anvil `8b6fb2bb8`, fun-tidewell `ca9373275` |
+| own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | Ochre, Rime and Anvil: merged by the lead. Verdance: reviewed and repaired (`d58943ae4`), its test waits. Tidewell: reviewed and repaired (`d2fe5287c`), its tests wait |
 | C1 to C6 | words-de, words-es, words-fr, words-ja, words-pt, words-zh | Each language read from beginning to end (the German, French and Japanese branches are called words-de-es, words-fr-pt, words-ja-zh) | merged by the lead |
 | C7 to C10 | tale-ochre, tale-tidewell, tale-rime, tale-anvil | Each planet's story in English | all four merged by the lead |
+| own | wren-heard | WREN's lines on every planet's route: are they heard? On Tidewell 60 of 71 seem never to play | running |
 | C11, own | tale-verdance | Verdance's story, small sentences that are wrong | in review, waits for its tests |
 | D8 | bugs-travel | Flying, map, sled, walking on the globe | merged by the lead |
 | D9 | bugs-robots | Robots, machines, outposts | merged by the lead |
@@ -47,14 +48,14 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | F3 | docs-tidy | Papers that tell the truth | pushed, waits for its tests |
 | 24 (old) | wip-rest | What is still missing from the `team/wip-*` branches | reviewed (`dc4e775e2`), still needed, tests asked for |
 | W4 | frame-costs | What costs time in every frame, read and repaired | merged by the lead |
-| B4 | ochre-treasures | Ochre: eight more treasures | running |
+| B4 | ochre-treasures | Ochre: eight more treasures | eight finds, in review, tests asked for |
 | B5 | tidewell-treasures | Tidewell: eight more treasures | running |
-| B6 to B9 | visions-ochre, visions-tidewell, visions-rime, visions-anvil | Two more visions on old TVs for each planet | running |
+| B6 to B9 | visions-ochre, visions-tidewell, visions-rime, visions-anvil | Two more visions on old TVs for each planet | Ochre and Tidewell: pushed, in review; Rime and Anvil: running |
 | B10 | evenings-ochre | Ochre: an evening at the robots' own party, with the shared code for B11 to B13 | running |
 | B14 | goals-rime | Rime: goals worth following | running |
 | B15 | goals-tidewell | Tidewell: goals worth following | running |
 | B16 to B18 | base-lines | What Juno says at each base on Ochre, Tidewell and Anvil | 111 lines, in review, tests asked for |
-| B19 | road-folk | Friends on the road, on the other planets | running |
+| B19 | road-folk | Friends on the road, on the other planets | eight friends, in review, tests asked for |
 | B20 | achievements | Achievements for planets 2 to 5 | pushed, in review, tests asked for |
 | B21 | yard-decor | More to build in the yard | pushed, in review, tests asked for |
 | B22 | ship-paints | More paints and trims for the ship | merged by the lead; the review goes on |
@@ -64,7 +65,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | D6 | bugs-anvil | Anvil's chapters and machines, read | running |
 | D7 | bugs-late | The big late works on planets 2 to 5, read | two of four repairs merged by the lead; the other two are reviewed, being brought up to date |
 | D13, D16 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | running |
-| A15 | night-shift | Anvil: Night shift, a finished chapter that needs its words | running |
+| A15 | night-shift | Anvil: Night shift, a finished chapter that needs its words | pushed, in review, tests asked for |
 | F4 | asset-sources | Where every picture, model and sound comes from | pushed (`0371e9804`), in review |
 | F5 | planet-six | A guide for whoever builds planet six | running |
 | G7, G8 | next-step | The small base card: easier to read, and one clear next step (pictures come with the drawn queue) | merged by the lead |
