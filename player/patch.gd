@@ -1860,9 +1860,41 @@ func place_top_cube() -> void:
 		c.squish(0.18))
 
 
+const DROP_M: float = 1.25
+const DROP_LEAST_M: float = 0.7  # nearer than this the bale would stand in him
+const DROP_LOOK_M: float = 1.4   # over a belt, a bale, a bench or a fence: those he sets it down on or over
+const DROP_LOOK_R: float = 0.25
+
+
+## Where a bale goes down, from where he stands: DROP_M ahead, or nearer if a wall is there, or beside or
+## behind him when he stands right at it. It went through the wall and lay in the house, where he could
+## leave it and no robot could fetch it.
+func _drop_way(size: float) -> Vector3:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()
+	ball.radius = DROP_LOOK_R
+	q.shape = ball
+	q.collision_mask = PhysLayers.SOLID
+	q.exclude = [get_rid()]
+	q.transform = Transform3D(Basis.IDENTITY, global_position + up() * DROP_LOOK_M)
+	var most: float = DROP_M + size * 0.5 - DROP_LOOK_R
+	var best := forward() * DROP_LEAST_M
+	var room: float = 0.0
+	for way: Vector3 in [forward(), global_basis.x, -global_basis.x, -forward()]:
+		q.motion = way * most
+		var r: PackedFloat32Array = get_world_3d().direct_space_state.cast_motion(q)
+		var free: float = DROP_M if r.is_empty() or r[0] >= 1.0 else most * r[0] + DROP_LOOK_R - size * 0.5
+		if free >= DROP_LEAST_M:
+			return way * free
+		if free > room:
+			room = free
+			best = way * free
+	return best
+
+
 ## [orbit] place_top_cube on a round planet: everything along the local up.
 func _place_cube_sphere(c: JunkCube) -> void:
-	var front: Vector3 = global_position + forward() * 1.25
+	var front: Vector3 = global_position + _drop_way(c.size)
 	var u: Vector3 = sphere.up_at(front)
 	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
 	var q := PhysicsRayQueryParameters3D.create(front + u * 2.5, front - u * 1.0, 1 | 4 | PhysLayers.MOUND)
