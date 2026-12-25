@@ -965,6 +965,62 @@ msgstr "Ton robot a nettoyé un hexagone."
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "Zone propre ! Marque un autre endroit dans la commande des robots ou laisse ton équipe continuer."
 
+#: planet/planets/anvil/ball_run.gd:537
+msgid "A ball run. The children of the furnace crews built it from scrap, and the foreman wrote it down as a machine."
+msgstr "Un circuit à billes. Les enfants des équipes des fours l'ont construit avec de la ferraille, et le contremaître l'a inscrit comme machine."
+
+#: planet/planets/anvil/ball_run.gd:568
+msgid "pick up the steel ball"
+msgstr "ramasser la bille d'acier"
+
+#: planet/planets/anvil/ball_run.gd:568
+msgid "Something round and heavy lies under this trash"
+msgstr "Il y a quelque chose de rond et de lourd sous ces déchets"
+
+#: planet/planets/anvil/ball_run.gd:615
+msgid "put the ball under the magnet"
+msgstr "poser la bille sous l'aimant"
+
+#: planet/planets/anvil/ball_run.gd:617
+msgid "The magnet has no ball. Its arrow points to a small flag."
+msgstr "L'aimant n'a pas de bille. Sa flèche montre un petit drapeau."
+
+#: planet/planets/anvil/ball_run.gd:618
+msgid "send the ball up"
+msgstr "faire monter la bille"
+
+#: planet/planets/anvil/ball_run.gd:618
+msgid "The ball is on its way"
+msgstr "La bille est en route"
+
+#: planet/planets/anvil/ball_run.gd:628
+msgid "Eight plates, eight notes. They tried to make the ball ring every one of them on a single trip."
+msgstr "Huit plaques, huit notes. Ils voulaient que la bille les fasse toutes sonner en un seul trajet."
+
+#: planet/planets/anvil/ball_run.gd:655
+msgid "The ball is on this chute. Let it pass."
+msgstr "La bille est sur cette rigole. Laisse-la passer."
+
+#: planet/planets/anvil/ball_run.gd:655
+msgid "turn the chute"
+msgstr "tourner la rigole"
+
+#: planet/planets/anvil/ball_run.gd:699
+msgid "It finds its own way home, it always did. Turn a chute and send it up again."
+msgstr "Elle rentre toute seule, elle l'a toujours fait. Tourne une rigole et fais-la remonter."
+
+#: planet/planets/anvil/ball_run.gd:717
+msgid "A short cut. The children allowed those on Sundays. Some plates are still waiting for their note."
+msgstr "Un raccourci. Les enfants les permettaient le dimanche. Quelques plaques attendent encore leur note."
+
+#: planet/planets/anvil/ball_run.gd:726
+msgid "All eight notes. The ball run plays its tune again."
+msgstr "Les huit notes. Le circuit à billes rejoue son air."
+
+#: planet/planets/anvil/ball_run.gd:747
+msgid "It makes nothing at all, Lumi. I have been watching it for some time now."
+msgstr "Il ne fabrique rien du tout, Lumi. Je le regarde depuis un bon moment déjà."
+
 #: planet/planets/anvil/cast_crane.gd:361 planet/planets/anvil/cast_furnace.gd:141 planet/planets/anvil/cast_ladle.gd:310
 msgid "Step off"
 msgstr "Descendre"
