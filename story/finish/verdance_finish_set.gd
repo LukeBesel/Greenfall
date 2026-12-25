@@ -680,6 +680,7 @@ func _flock(model: String, n: int) -> MultiMesh:
 	mat.set_shader_parameter("coats", coats)
 	mat.set_shader_parameter("fur_rim", 0.12)
 	mat.set_shader_parameter("roughness_base", 0.5)
+	FaunaModels.dress(mat, mm.mesh, model)
 	if Fauna.is_rigged(mm.mesh):
 		mi.material_override = mat
 	_site.add_child(mi)

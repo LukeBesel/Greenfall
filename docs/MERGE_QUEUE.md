@@ -146,6 +146,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-fun-rime` 78e5297f6 | five suns of ice outside Rime's home camp; here also seen in the drawn game |
 | Dell, `team/playtest-tale-ochre` 4d02c5d59 | the rest of the review: who asks Juno for the way hears the job |
 | (here) | travel and arrival: a planet's scripts and land are read in small steps (`PlanetHooks.make_ready`, "scripts" in data/planets/<id>/preload.json), Tidewell's first base too; on a flight one mesh at a time gets its graphics |
+| PR 437, `team/animal-looks` af2e21d1f | new bodies for the animals of Verdance, Ochre, Tidewell and Rime; they stand on slabs instead of in them |
+| Dell, `team/playtest-robot-character` ae863a7b7 | robots with habits, one trait each and small found things; here a sandcastle instead of the sand heap |
+| Dell, `team/playtest-ship-paints` 75090cf43 | six paints and three trims for the rocket, opened by cleaning the later planets |
+| PR 438, `team/rime-view` 0373b1283 | places on Rime that hid Lumi from the camera, the view when a save opens beside the rocket, an error in the balloons job |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 
