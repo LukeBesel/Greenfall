@@ -4502,75 +4502,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着一些这样的种子。"
 
-#: player/patch.gd:532
+#: player/patch.gd:533
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:755
+#: player/patch.gd:756
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:980
+#: player/patch.gd:981
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:981
+#: player/patch.gd:982
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:1028 player/patch.gd:1056
+#: player/patch.gd:1029 player/patch.gd:1057
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:1035
+#: player/patch.gd:1036
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先播种：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:1039
+#: player/patch.gd:1040
 msgid "Watering can is empty. Refill at the base."
 msgstr "洒水壶空了。回基地加水。"
 
-#: player/patch.gd:1058
+#: player/patch.gd:1059
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1060
+#: player/patch.gd:1061
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1061
+#: player/patch.gd:1062
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1062
+#: player/patch.gd:1063
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1438
+#: player/patch.gd:1439
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1500 ui/objective_card.gd:874
+#: player/patch.gd:1501 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1502
+#: player/patch.gd:1503
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1504
+#: player/patch.gd:1505
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1508 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1509 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1509 ui/lens_overlay.gd:72
+#: player/patch.gd:1510 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1748
+#: player/patch.gd:1749
 msgid "Found: %s"
 msgstr "找到：%s"
 
@@ -4714,7 +4714,7 @@ msgstr "悬浮雪橇"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "悬浮雪橇，适合基地之间的长路。每升一级都更快、更稳。"
 
-#: player/vehicle.gd:202
+#: player/vehicle.gd:237
 msgid "Ride the hover-sled"
 msgstr "乘上悬浮雪橇"
 

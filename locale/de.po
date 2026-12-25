@@ -4504,75 +4504,75 @@ msgstr "+1 SAMEN"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "Ein alter, trockener Samen, noch fest in seiner Hülse. Im Müll stecken noch ein paar davon."
 
-#: player/patch.gd:532
+#: player/patch.gd:533
 msgid "Lumi is back in the yard."
 msgstr "Lumi ist zurück auf dem Hof."
 
-#: player/patch.gd:755
+#: player/patch.gd:756
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi kann nicht schwimmen. Mit Schwebedüsen von der Werkbank schwebt er über Seen."
 
-#: player/patch.gd:980
+#: player/patch.gd:981
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Hol zuerst die Samendose: Folge dem Strahl zum Gewächshaus."
 
-#: player/patch.gd:981
+#: player/patch.gd:982
 msgid "No seeds yet. Keep cleaning."
 msgstr "Noch keine Samen. Weiter aufräumen."
 
-#: player/patch.gd:1028 player/patch.gd:1056
+#: player/patch.gd:1029 player/patch.gd:1057
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Keine Samen mehr. Blühende Pflanzen geben neue."
 
-#: player/patch.gd:1035
+#: player/patch.gd:1036
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Erst pflanzen: Drück  {tool_plant}  für den Samen"
 
-#: player/patch.gd:1039
+#: player/patch.gd:1040
 msgid "Watering can is empty. Refill at the base."
 msgstr "Gießkanne leer. An der Basis nachfüllen."
 
-#: player/patch.gd:1058
+#: player/patch.gd:1059
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Mach dieses Hexfeld zuerst sauber. Samen brauchen sauberen Boden."
 
-#: player/patch.gd:1060
+#: player/patch.gd:1061
 msgid "Something is growing here already. Try a free spot."
 msgstr "Hier wächst schon etwas. Such dir einen freien Platz."
 
-#: player/patch.gd:1061
+#: player/patch.gd:1062
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform. Versuch es in den Gewächshausbeeten."
 
-#: player/patch.gd:1062
+#: player/patch.gd:1063
 msgid "Seeds need soil, not road or the pad."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform."
 
-#: player/patch.gd:1438
+#: player/patch.gd:1439
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Dein Brustfach ist leer. Sammle zuerst etwas Müll auf."
 
-#: player/patch.gd:1500 ui/objective_card.gd:874
+#: player/patch.gd:1501 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "PERFEKTER BALLEN  %s"
 
-#: player/patch.gd:1502
+#: player/patch.gd:1503
 msgid "OVERSTUFFED  %s"
 msgstr "ÜBERSTOPFT  %s"
 
-#: player/patch.gd:1504
+#: player/patch.gd:1505
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1508 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1509 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1509 ui/lens_overlay.gd:72
+#: player/patch.gd:1510 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1748
+#: player/patch.gd:1749
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -4716,7 +4716,7 @@ msgstr "Schwebeschlitten"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "Ein Schwebeschlitten für die langen Wege zwischen den Basen. Mit jeder Stufe schneller und stabiler."
 
-#: player/vehicle.gd:202
+#: player/vehicle.gd:237
 msgid "Ride the hover-sled"
 msgstr "Auf den Schwebeschlitten steigen"
 
