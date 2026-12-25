@@ -144,7 +144,7 @@ static func _cog(k: Dictionary, mat: String, teeth: int, r: float, h: float, pos
 
 
 ## Triangles for a skin that no simple shape gives. Each faces the way its normals point.
-class Skin:
+class Faces:
 	var at := PackedVector3Array()
 	var up := PackedVector3Array()
 
@@ -171,7 +171,7 @@ class Skin:
 
 ## A shovel's blade: `length` along +Z from the socket to the tip, hollow side down, two sides thick.
 static func _blade(length: float, width: float, dish: float) -> Mesh:
-	var s := Skin.new()
+	var s := Faces.new()
 	var nu: int = 9
 	var nv: int = 6
 	for side: float in [1.0, -1.0]:
@@ -191,7 +191,7 @@ static func _blade(length: float, width: float, dish: float) -> Mesh:
 
 ## Six-sided spots on a drum's side: `rows` x `cols` of them over the height `h`.
 static func _holes(r: float, h: float, rows: int, cols: int, size: float) -> Mesh:
-	var s := Skin.new()
+	var s := Faces.new()
 	for i: int in rows:
 		for j: int in cols:
 			var a: float = TAU * (j + 0.5 * (i % 2)) / cols
@@ -337,7 +337,7 @@ static func _boat_at(t: float, a: float, s: float, thin: float) -> Vector3:
 
 ## The hull: outside, the inside down to the soil, and the flat stern.
 static func _hull() -> Mesh:
-	var s := Skin.new()
+	var s := Faces.new()
 	var nt: int = 16
 	var na: int = 7
 	for side: float in [-1.0, 1.0]:
@@ -385,7 +385,7 @@ static func _dinghy_bed(k: Dictionary) -> void:
 	_put(k, "matt", ProcMesh.rounded_box(Vector3(0.035, 0.05, 0.74), 0.01, 1), Vector3(-0.9, _boat_at(0.0, 1.0, 1.0, 0.0).y, 0), Vector3.ZERO, WOOD)
 	# The thwart (its seat) and the soil on both sides of it.
 	_put(k, "matt", ProcMesh.rounded_box(Vector3(0.2, 0.03, 0.8), 0.008, 1), Vector3(0.02, 0.365, 0), Vector3.ZERO, WOOD.lightened(0.06))
-	var s := Skin.new()
+	var s := Faces.new()
 	for i: int in nt:
 		var a: float = float(i) / nt
 		var b: float = float(i + 1) / nt
