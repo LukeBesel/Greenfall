@@ -2,7 +2,7 @@
 
 ## Rime from its landing, 25 December 2026
 
-A test player from an earned landing with 12,700 Ice. Bases and trips already take turns: the walk after the old tracks after base 4, the light between 7 and 8, the skating lake after 9, the hall after 10. Prices were 6 to 90% of the wallet up to base 10. Only base 11 is small change: 400,000 of 49 million Ice, 1%, because the crew earns through the 25 minutes of the hall. Left as it is: `tests/test_rime_pace.gd` holds all prices to one curve, and a dearer base 11 would need a run of its own first.
+A test player from an earned landing with 12,700 Ice. Bases and trips already take turns: the walk after the old tracks after base 4, the light between 7 and 8, the skating lake after 9, the hall after 10. Prices were 6 to 90% of the wallet up to base 10. Only base 11 is small change: 400,000 of 49 million Ice, 1%, because the crew earns through the 25 minutes of the hall. The price is left as it is. What the Ice is for comes right after: the old crew's Ice Run for 30 million, and a ride down it (`planet/planets/rime/tales/wish.gd`). Before, the last 11 minutes had only "Clean 10%" on the card. Bases 6 to 9 also got an order of their own (`data/planets/rime/planet.json`). `tests/test_rime_pace.gd` holds all prices to one curve, and a dearer base 11 would need a run of its own first.
 
 | Base | Reached at minute | In the wallet | Price |
 |---|---:|---:|---:|
