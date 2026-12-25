@@ -114,6 +114,7 @@ class Animal:
 	var nap_until: float = -1.0  # the age until which it sleeps outside its hours
 	var wall_m: float = 0.0  # metres to walk before it looks for a wall again (_wall_ahead)
 	var wall_dir := Vector3.ZERO  # ... in this direction
+	var cornered_until: float = -1.0  # the age until which it stays put: walls all round, no way to run
 
 var world: Node
 var animals: Array[Animal] = []
@@ -969,8 +970,9 @@ func _leave_lost_perches(old: FaunaSpace) -> void:
 		FaunaLife.end(a)
 		a.perch = false
 		a.home = Vector3(at.x, _ground_y(at), at.z)
+		a.state = St.IDLE
 		_take_off(a, false)
-		if a.state != St.FLY:  # one that never comes to the ground, and no perch near: it comes back when there is one
+		if a.state != St.FLY:  # no place near: it comes back when there is one
 			_leave(a)
 
 
@@ -1623,17 +1625,24 @@ func _wall_ahead(a: Animal, dir: Vector3, left: float, mv: float) -> bool:
 	return false
 
 
-## Nothing solid between two places on the ground, at an animal's height. (A place inside a solid body
-## counts as open: whoever got in there can walk out.)
+## Nothing solid between two places on the ground, at an animal's height; it follows the ground in steps
+## of 5 m. (A place inside a solid body counts as open: whoever got in there can walk out.)
 func _line_clear(from: Vector3, to: Vector3) -> bool:
 	if not is_inside_tree():
 		return true
 	var w3: World3D = get_world_3d()
 	if w3 == null or w3.direct_space_state == null:
 		return true
-	to.y = _ground_y(to)
-	var ray := PhysicsRayQueryParameters3D.create(_w(from + KNEE), _w(to + KNEE), 1 | (PhysLayers.PROP if _globe else 0))
-	return w3.direct_space_state.intersect_ray(ray).is_empty()
+	var n: int = maxi(1, ceili(from.distance_to(to) / 5.0))
+	var at: Vector3 = from
+	for i: int in n:
+		var next: Vector3 = from.lerp(to, float(i + 1) / n)
+		next.y = _ground_y(next)
+		var ray := PhysicsRayQueryParameters3D.create(_w(at + KNEE), _w(next + KNEE), 1 | (PhysLayers.PROP if _globe else 0))
+		if not w3.direct_space_state.intersect_ray(ray).is_empty():
+			return false
+		at = next
+	return true
 
 
 func _look_at_lumi(a: Animal, dt: float, amount: float = 1.0) -> void:
@@ -1648,7 +1657,7 @@ func _relax_head(a: Animal, dt: float) -> void:
 
 ## Lumi is close (or rushing at it): a reason to bolt.
 func _scared(a: Animal, r: float) -> bool:
-	if a.fed_t > 0.0:
+	if a.fed_t > 0.0 or age < a.cornered_until:
 		return false
 	if a.act == "to_watch":
 		r = minf(r, float(a.life.get("watch_m", 3.0)) - 0.4)  # it comes nearer than it lets him come
@@ -1678,7 +1687,10 @@ func _flee_target(a: Animal, dist: float) -> Vector3:
 		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and (a.kind != "rat" or _hex_at(p) >= 0) and _dry(a, p, a.pos) and _line_clear(a.pos, p) and spot_free(p, a.sp, a.kind, a, a.size):
 			p.y = _ground_y(p)
 			return p
-	return a.pos + away * 1.5  # (_step stops it at a wall)
+	if _line_clear(a.pos, a.pos + away * 1.5):
+		return a.pos + away * 1.5
+	a.cornered_until = age + 1.0
+	return a.pos
 
 
 func _wander_target(a: Animal, r: float) -> Vector3:
@@ -1793,7 +1805,8 @@ func _update_leave(a: Animal, dt: float) -> void:
 				a.fade -= dt * 2.0
 	if a.t > 9.0:  # still in sight: it does not go out like a lamp
 		a.fade -= dt * 1.5
-	if a.fade <= 0.0 or (a.t > 1.5 and not _in_view(a.pos)):
+	# (not _in_view: that one ends at 30 m, and a crane far off in the picture is still seen)
+	if a.fade <= 0.0 or (a.t > 1.5 and not (_cam != null and _cam.is_position_in_frustum(_w(a.pos)))):
 		_remove(a)
 
 
@@ -2083,8 +2096,12 @@ func _take_off(a: Animal, scared: bool) -> void:
 	var dist: float = _rng.randf_range(10.0, 20.0) if scared else _rng.randf_range(3.0, 6.0)
 	var land: Vector3 = Vector3.INF
 	var f: HexField = world.field
-	for k: int in 8:
+	for k: int in 16 if scared else 8:
 		var p: Vector3 = a.pos + away.rotated(Vector3.UP, _rng.randf_range(-0.9, 0.9)) * dist
+		if k >= 8:  # not far enough out is clean yet: nearer by, to any side but his
+			p = a.pos + away.rotated(Vector3.UP, _rng.randf_range(-PI, PI)) * _rng.randf_range(5.0, 10.0)
+			if _dist_xz(p) < 6.0:
+				continue
 		var h: int = _hex_at(p)
 		if h >= 0 and (f.is_clean(h) or f.hex_hub[h] != 0) and FaunaRules.spot_ok(f, _w(p), 0.4) and spot_free(p, a.sp, a.kind, a, a.size):
 			p.y = _ground_y(p)
@@ -2093,15 +2110,20 @@ func _take_off(a: Animal, scared: bool) -> void:
 	var ground: Vector3 = land  # where the flock comes down, also when this one picks a perch
 	var sat: bool = a.perch
 	a.perch = false
-	if land == Vector3.INF:  # no room anywhere: back to where it was, up there too
-		land = a.pos if sat else a.home
-		a.perch = sat
 	# [fauna2] Perching species often head for a lamp post or a roof edge instead.
 	if _rng.randf() < float(PERCH_LIKE.get(a.like, 0.0)) * (1.4 if scared else 1.0):
-		var pr: Vector3 = _pick_perch(land, 10.0)
+		var pr: Vector3 = _pick_perch(land if land != Vector3.INF else a.pos, 10.0)
 		if pr != Vector3.INF:
 			land = pr
 			a.perch = true
+	if land == Vector3.INF:  # no room anywhere (it used to land where it stood, on a perch's height too)
+		a.perch = sat
+		a.t = _rng.randf_range(4.0, 9.0)
+		if scared:  # away with it, and back in a while
+			_sound_at("flutter", a.pos, -13.0)
+			_cooldown[a.key] = 20.0
+			_leave(a)
+		return
 	a.state = St.FLY
 	a.target = land
 	a.alt = 1.0 if scared else 0.6
@@ -2114,17 +2136,20 @@ func _take_off(a: Animal, scared: bool) -> void:
 		var taken: Array[Vector3] = [land]
 		for o: Animal in animals:
 			if o != a and o.sp == a.sp and o.state != St.FLY and o.state != St.LEAVE and o.state != St.SOAR and o.pos.distance_to(a.pos) < 6.0:
-				o.target = _flock_spot(o, ground, taken)
-				o.perch = o.perch and o.target == o.pos
+				var spot: Vector3 = _flock_spot(o, ground, taken)
+				if spot == Vector3.INF:
+					continue  # it finds its own way when Lumi comes near it
+				taken.append(spot)
+				o.target = spot
+				o.perch = false
 				o.state = St.FLY
-				taken.append(o.target)
 				o.alt = 1.0
 				o.vel = away * _rng.randf_range(1.5, 2.5) + Vector3(_rng.randf_range(-0.5, 0.5), _rng.randf_range(3.0, 4.2), _rng.randf_range(-0.5, 0.5))
 
 
 ## Where one of a flock comes down when it was scared up: its own free place near `ground` (INF: the
-## flock found none), else where it sat. It used to be the first bird's own spot, and when that was a
-## lamp or a roof, the ground under it: in the post or inside the house.
+## flock found none), or INF. It used to be the first bird's own spot, and when that was a lamp or a
+## roof, the ground under it: in the post or inside the house.
 func _flock_spot(o: Animal, ground: Vector3, taken: Array[Vector3]) -> Vector3:
 	if ground != Vector3.INF:
 		for k: int in 8:
@@ -2133,7 +2158,7 @@ func _flock_spot(o: Animal, ground: Vector3, taken: Array[Vector3]) -> Vector3:
 			p.y = _ground_y(p)
 			if taken.all(func(t: Vector3) -> bool: return t.distance_to(p) > 0.4) and FaunaRules.spot_ok(world.field, _w(p), 0.3) and spot_free(p, o.sp, o.kind, o, o.size):
 				return p
-	return o.pos
+	return Vector3.INF
 
 
 ## Circling high: cradle cranes, soaring gulls. target = (radius, -, angular speed).

@@ -186,6 +186,8 @@ static func _land_apart(fa: Fauna, a: Fauna.Animal) -> void:
 static func _runs_to(fa: Fauna, a: Fauna.Animal, to: Vector3) -> bool:
 	if to.distance_to(a.pos) < 0.4 or not FaunaRules.spot_ok(fa.world.field, fa._w(to), 0.3) or fa.space.blocked(to, 0.25):
 		return false
+	if not fa._line_clear(a.pos, to + (to - a.pos).normalized() * 0.4):  # a wall: it would run on the spot
+		return false
 	to.y = fa._ground_y(to)
 	a.target = to
 	a.state = Fauna.St.WALK

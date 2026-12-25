@@ -153,6 +153,7 @@ func test_a_scared_flock_lands_on_free_ground_each_on_its_own_spot() -> void:
 	var up: int = 0
 	var bad: int = 0
 	var crowded: int = 0
+	var away: int = 0
 	for k: int in 40:
 		fa.animals.clear()
 		fa._rng.seed = 100 + k
@@ -163,27 +164,29 @@ func test_a_scared_flock_lands_on_free_ground_each_on_its_own_spot() -> void:
 		up += 1 if fa.animals[0].perch else 0
 		for i: int in range(1, 5):
 			var o: Fauna.Animal = fa.animals[i]
-			assert_eq(o.state, Fauna.St.FLY)
+			away += 1 if o.state == Fauna.St.FLY else 0
 			bad += 1 if fa.space.blocked(o.target, 0.05) else 0
 			for j: int in range(i):
 				crowded += 1 if o.target.distance_to(fa.animals[j].target) < 0.3 else 0
 	assert_gt(up, 4, "the first bird often picks a perch")
+	assert_gt(away, 150, "nearly all of the other 160 go with it")
 	assert_eq(bad, 0, "no bird comes down in a house or a post")
 	assert_eq(crowded, 0, "and no two on one spot")
 
 
-## With no free ground anywhere a bird up on a lamp goes back up there; it used to land in the air at
-## the lamp's height and peck there.
-func test_a_perched_bird_with_nowhere_to_land_goes_back_to_its_perch() -> void:
+## With no free ground anywhere a bird up on a lamp "landed" where it was, in the air, and pecked there.
+func test_a_perched_bird_with_nowhere_to_land_stays_or_flies_away() -> void:
 	var fa := _fauna()
 	fa._lumi_pos = Vector3(0, 0, 1)
 	fa.space.add_disc(Vector2.ZERO, 40.0)
 	var a := _animal(fa, "pigeon", Vector3(0, 2, 0))
 	a.state = Fauna.St.PERCH
 	a.perch = true
+	fa._take_off(a, false)
+	assert_eq(a.state, Fauna.St.PERCH, "it only wanted a change: it stays")
+	assert_true(a.perch)
 	fa._take_off(a, true)
-	assert_true(a.perch, "it sits down up there again")
-	assert_eq(a.target, Vector3(0, 2, 0))
+	assert_eq(a.state, Fauna.St.LEAVE, "scared: it flies away")
 
 
 func _cat_at(planet: String, base: int) -> bool:

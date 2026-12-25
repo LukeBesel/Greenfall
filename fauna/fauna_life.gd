@@ -374,7 +374,11 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 		a.look_t = LOOK_S
 		var to: Vector3 = g.pos + way / d * gap
 		to.y = fa._ground_y(to)
-		if not _path_ok(fa, a, to):
+		if not fa._line_clear(a.pos, to) or not _path_ok(fa, a, to):
+			if a.act == "follow":
+				end(a)
+				a.state = Fauna.St.IDLE
+				a.bob = 0.0
 			return false
 		a.target = to
 		a.act = "follow"
