@@ -21,7 +21,10 @@ Outside this job's own files:
 New: `story/evening_act.gd` (how one evening looks; as it stands, Verdance's), `docs/EVENINGS.md`, `tests/test_planet_evenings.gd`.
 
 Verdance keeps its places, numbers, words and looks. One thing is new there too: the crew does not call and E does not start the
-party while a race is running.
+party while a race or its result is on screen.
+
+No party in a storm (the new wind storms, Ochre only so far): from the first word of it until it has blown over, robots and table go
+in, nobody calls and E does nothing. A dance that has begun is danced to its end.
 
 ## How tested
 

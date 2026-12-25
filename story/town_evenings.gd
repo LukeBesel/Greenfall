@@ -195,8 +195,10 @@ func _tick() -> void:
 		_photo().visible = bool(st.get("done", false))
 		print("[evenings] hub %d: bunting up, party %s" % [hub_index, "had" if st.get("done", false) else "waits"])
 		_block(true)
+	if party and dance_t < 0.0 and stormy():
+		_pack_up(m < see)  # everybody goes in, and comes back when it has blown over
 	if waiting(hub_index):
-		if party == null and trace and m < see and not act.rooms()[0].has_point(_lumi_in(spot)):
+		if party == null and trace and m < see and not stormy() and not act.rooms()[0].has_point(_lumi_in(spot)):
 			_put_party(spot)
 		if not st.get("told", false) and _may_speak():
 			state(hub_index)["told"] = true
@@ -465,7 +467,7 @@ func _put_party(at: Transform3D) -> void:
 	var ia := world.get("interactables") as Interactables
 	if ia:
 		var e: Dictionary = ia.register(_anchor, float(cfg(planet).get("use_m", 4.2)), func() -> String: return tr(str(def["prompt"])), use,
-			func() -> bool: return waiting(hub_index) and dance_t < 0.0 and visible and not _planet_moment() and not Races.running(world))
+			func() -> bool: return waiting(hub_index) and dance_t < 0.0 and visible and not stormy() and not _planet_moment() and not Races.on_screen(world))
 		e["low"] = true  # never takes E from a thing of the job
 	for u: Array in _guests():
 		await get_tree().process_frame  # one robot a frame
@@ -668,13 +670,19 @@ func _end_music(fade: bool) -> void:
 	_music = null
 
 
-func _pack_up() -> void:
+func _pack_up(seen: bool = false) -> void:
 	var ia := world.get("interactables") as Interactables
 	if ia:
 		ia.unregister(_anchor)
 	robots.clear()
-	party.queue_free()
+	var gone := party
 	party = null
+	if seen and not Settings.reduced_motion:
+		var tw := gone.create_tween()
+		tw.tween_property(gone, "scale", Vector3.ONE * 0.02, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+		tw.tween_callback(gone.queue_free)
+	else:
+		gone.queue_free()
 	_block(true)
 
 
@@ -692,10 +700,16 @@ func _planet_moment() -> bool:
 	return sites != null and sites.purpose != null and sites.purpose.title_node() != null
 
 
-## Nobody is talking, no screen, film, flight, race, event, lesson or last story step has the player.
+## A storm (planet/weather/wind_storm.gd) blows, or has been announced: nobody celebrates outside.
+static func stormy() -> bool:
+	var s: WindStorm = WindStorm.live if is_instance_valid(WindStorm.live) else null
+	return s != null and (s.weather.is_storm() or s.weather.coming != "")
+
+
+## Nobody is talking, no screen, film, flight, race, storm, event, lesson or last story step has the player.
 func _may_speak() -> bool:
 	var lumi := _lumi()
-	if lumi == null or lumi.cine_hold or StoryScene.busy(world) or _planet_moment() or Races.running(world) or lumi.thermal.needs_gauge():
+	if lumi == null or lumi.cine_hold or StoryScene.busy(world) or _planet_moment() or Races.on_screen(world) or stormy() or lumi.thermal.needs_gauge():
 		return false
 	if (world.has_method("any_screen_open") and world.any_screen_open()) or world.get("launching") == true:
 		return false

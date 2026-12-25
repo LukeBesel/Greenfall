@@ -120,6 +120,25 @@ func _trade() -> float:
 	return (GameState.get_currency("cubes").to_float() - before) / 1000.0
 
 
+func test_no_party_in_a_storm() -> void:
+	var was: WindStorm = WindStorm.live
+	var storm: WindStorm = autofree(WindStorm.new())  # not in the world: only its weather is asked
+	storm.weather = autofree(PlanetWeather.new())
+	WindStorm.live = null
+	assert_false(TownEvenings.stormy(), "a planet without storms")
+	WindStorm.live = storm
+	assert_false(TownEvenings.stormy(), "calm air")
+	storm.weather.coming = "sand_drift"
+	assert_true(TownEvenings.stormy(), "from the first word of it")
+	storm.weather.coming = ""
+	storm.weather._spells = {"sand_drift": {"storm": {}}, "haze": {}}
+	storm.weather.spell = "sand_drift"
+	assert_true(TownEvenings.stormy(), "while it blows")
+	storm.weather.spell = "haze"
+	assert_false(TownEvenings.stormy(), "other weather is no storm")
+	WindStorm.live = was
+
+
 func test_the_script_is_asked() -> void:
 	var e := _evening("verdance", 9)
 	var act := TryAct.new()

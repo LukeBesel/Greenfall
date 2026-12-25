@@ -42,7 +42,8 @@ Every later planet can have the same for some of its bases, in its own manner. A
 ## What the shared code does for all of them
 
 Once for each base; the crew waits as long as it takes; nothing is said over a film, screen, flight, race, event or somebody's
-words, and E does nothing during a race or the planet's own finish. The place, "told" and "had" are in
+words, and E does nothing during a race or the planet's own finish. While a storm (docs/WEATHER.md, a "storm" block) blows or has
+been announced there is no party: robots and table go in and come back afterwards. A dance that has begun is danced to its end. The place, "told" and "had" are in
 `flags.town_evenings {site: ...}` of that planet's save, so a load goes on where it was. Models stand only while Lumi is within `see_m`.
 
 Look at one: `-- --fresh --orbit --no-intro --orbit-planet=<id> --orbit-hop=<site> --hop-skip --town-party --town-party-use=5`
