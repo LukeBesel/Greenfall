@@ -529,9 +529,12 @@ func _step_clear(root: Node3D) -> void:
 	await get_tree().physics_frame
 	if not is_instance_valid(root) or not blocked(lumi.global_position):
 		return
-	var id: String = str(root.name).trim_prefix("Late_")
-	var to: Transform3D = desk(id)
-	lumi.place_on_sphere(to * Vector3(0, 0.3, 2.0), -to.basis.z)
+	# (Not by its name: the stage before it still has that in the frame the new one comes.)
+	for id: String in works:
+		if works[id]["root"] == root:
+			var to: Transform3D = desk(id)
+			lumi.place_on_sphere(to * Vector3(0, 0.3, 2.0), -to.basis.z)
+			return
 
 
 ## Something solid of a work, not the ground, is where Lumi would stand at p.
