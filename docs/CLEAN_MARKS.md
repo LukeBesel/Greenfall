@@ -23,7 +23,7 @@ The card says "Clean N%" many times on every planet. With a mark, that step also
 | `call` | optional: said once in the message bar when the share is reached and Lumi is not there |
 | `see` | optional: within how many metres of it he sees it happen (90) |
 
-**2. The script**, `planet/planets/<id>/marks/<mark id>.gd`, with its `.uid` file. No class_name. Without a script a mark is only its line.
+**2. The script**, `planet/planets/<id>/marks/<mark id>.gd`, with its `.uid` file. No class_name. Without a script a mark is only its line. Name the scripts in `data/planets/<id>/preload.json` under `scripts` too (`"marks/och_lamp.gd"`): they are then read one by one while the loading picture moves, not all in one go.
 
 ```gdscript
 extends CleanMark
