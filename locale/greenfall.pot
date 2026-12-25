@@ -4493,7 +4493,7 @@ msgstr ""
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr ""
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr ""
 

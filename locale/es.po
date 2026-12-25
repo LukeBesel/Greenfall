@@ -4716,7 +4716,7 @@ msgstr "Trineo flotante"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "Un trineo flotante para los largos caminos entre bases. Cada nivel es más rápido y estable."
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr "Sube al trineo flotante"
 

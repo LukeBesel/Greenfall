@@ -4713,7 +4713,7 @@ msgstr "[Ĥôvéŕ Šļéð ~]"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "[À ĥôvéŕ-šļéð ƒôŕ ţĥé ļôñĝ ŕôàðš béţŵééñ bàšéš. Éàçĥ ļévéļ îš ƒàšţéŕ àñð šţéàðîéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr "[Ŕîðé ţĥé ĥôvéŕ-šļéð ~~~~]"
 

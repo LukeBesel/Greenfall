@@ -4716,7 +4716,7 @@ msgstr "Schwebeschlitten"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "Ein Schwebeschlitten für die langen Wege zwischen den Basen. Mit jeder Stufe schneller und stabiler."
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr "Auf den Schwebeschlitten steigen"
 

@@ -4714,7 +4714,7 @@ msgstr "悬浮雪橇"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "悬浮雪橇，适合基地之间的长路。每升一级都更快、更稳。"
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr "乘上悬浮雪橇"
 

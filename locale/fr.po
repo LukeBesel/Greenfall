@@ -4716,7 +4716,7 @@ msgstr "Traîneau volant"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "Un traîneau volant pour les longues routes entre les bases. Chaque niveau est plus rapide et plus stable."
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr "Monter sur le traîneau volant"
 

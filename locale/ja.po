@@ -4714,7 +4714,7 @@ msgstr "ホバーそり"
 msgid "A hover-sled for the long roads between bases. Each level is faster and steadier."
 msgstr "基地から基地への長い道のりを走るホバーそり。レベルが上がるごとに速く、安定する。"
 
-#: player/vehicle.gd:195
+#: player/vehicle.gd:202
 msgid "Ride the hover-sled"
 msgstr "ホバーそりに乗る"
 
