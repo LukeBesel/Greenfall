@@ -387,7 +387,7 @@ func _build_sign(k: int, root: Node3D) -> void:
 	board.add_child(old)
 	var lie: Vector3 = FALLEN[k]
 	board.transform = Transform3D(Basis.from_euler(Vector3(deg_to_rad(lie.x), 0, deg_to_rad(lie.y))), Vector3(0, -lie.z, 0))
-	var sand: MeshInstance3D = OchreMoment.kit(420, Props.sign_sand, false)
+	var sand: MeshInstance3D = Props.sand_heap()
 	root.add_child(sand)
 	built[k]["old"] = old
 	built[k]["sand"] = sand

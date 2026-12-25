@@ -2,7 +2,9 @@ extends CanvasLayer
 ## What a race shows: the clock, the gate, how far ahead of the robot Lumi is, the countdown, the result,
 ## and an arrow at the screen's edge while the next gate is out of sight (races.gd).
 
-const TOP: float = 70.0        # px, under the compass and its distance
+const TOP: float = 70.0        # px, under the compass and its distance: the start message and the result
+const SIDE := Vector2(27.0, 128.0)  # px, the clock during a race: under the counters, so the light over the next gate shows
+const GUIDE := Color(0.45, 1.0, 0.62)  # the green of the light and the arrows (race_guide.gd)
 const EDGE: float = 90.0
 const COUNT_PX: int = 76
 const LINE_PX: int = 19        # the gate and the lead
@@ -15,10 +17,12 @@ var _gate: Label
 var _gap: Label
 var _big: Label
 var _note: Label
+var _note_box: PanelContainer
 var _arrow: Control
 var _to := Vector3.INF
 var _note_t: float = 0.0
 var _screen_up: bool = false
+var _middle: bool = false      # the result stands in the middle, the running clock at the side
 
 
 func _ready() -> void:
@@ -30,9 +34,6 @@ func _ready() -> void:
 	_root.theme = HudReadable.theme()
 	add_child(_root)
 	_panel = PanelContainer.new()
-	_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	_panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	_panel.offset_top = TOP
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ObjectiveCard.quiet_frame(_panel)
 	# Twice as thick as the other cards' plate: here the world rushes by behind it.
@@ -56,9 +57,14 @@ func _ready() -> void:
 	_big = _label(_root, COUNT_PX, UITheme.CREAM)
 	_big.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
 	_big.offset_top = -170.0
-	_note = _label(_root, HudReadable.PX_TITLE + 2, UITheme.CREAM)
-	_note.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
-	_note.offset_top = -78.0
+	# Under the compass: in the middle of the picture it lay over the start board and the course.
+	_note_box = PanelContainer.new()
+	_note_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+	_note_box.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_note_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ObjectiveCard.quiet_frame(_note_box)
+	_root.add_child(_note_box)
+	_note = _label(_note_box, HudReadable.PX_TITLE + 2, UITheme.CREAM)
 	for l: Label in [_big, _note]:  # over the world, with no panel behind them
 		l.add_theme_constant_override("outline_size", 8)
 		l.add_theme_color_override("font_outline_color", Color(0.04, 0.07, 0.1, 0.85))
@@ -83,10 +89,14 @@ func _label(into: Node, px: int, color: Color) -> Label:
 func _process(delta: float) -> void:
 	_root.visible = not _screen_up
 	_panel.scale = Vector2.ONE * Settings.hud_factor()
-	_panel.pivot_offset = Vector2(_panel.size.x * 0.5, 0.0)
-	if _note_t > 0.0:
-		_note_t -= delta
-		_note.modulate.a = clampf(_note_t * 2.0, 0.0, 1.0)
+	_panel.position = Vector2((_root.size.x - _panel.size.x * _panel.scale.x) * 0.5, TOP) if _middle else SIDE * _panel.scale.x
+	_note_t = maxf(0.0, _note_t - delta)
+	_note_box.visible = _note_t > 0.0
+	if _note_box.visible:
+		_note_box.modulate.a = clampf(_note_t * 2.0, 0.0, 1.0)
+		_note_box.scale = _panel.scale
+		_note_box.pivot_offset = Vector2(_note_box.size.x * 0.5, 0.0)
+		_note_box.position.y = TOP
 	if _arrow.visible:
 		_arrow.queue_redraw()
 
@@ -95,10 +105,13 @@ func hide_all() -> void:
 	_panel.visible = false
 	_big.text = ""
 	_note.text = ""
+	_note_t = 0.0
 	_arrow.visible = false
 
 
 func open(title: String) -> void:
+	_middle = false
+	_panel.reset_size()
 	_panel.visible = true
 	_name.text = title
 	_gap.text = ""
@@ -123,6 +136,9 @@ func show_flags(found: int, of: int, left: float) -> void:
 
 
 func result(t: float, words: String, more: String = "") -> void:
+	_middle = true
+	_note_t = 0.0
+	_panel.reset_size()
 	_clock.text = clock_text(t)
 	_gate.text = words
 	_gap.text = more
@@ -138,7 +154,8 @@ func count(text: String) -> void:
 func note(text: String, seconds: float = 2.0) -> void:
 	_note.text = text
 	_note_t = seconds
-	_note.modulate.a = 1.0
+	_note_box.reset_size()
+	_note_box.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP, Control.PRESET_MODE_KEEP_SIZE)
 
 
 func point_to(at: Vector3) -> void:
@@ -161,7 +178,7 @@ func _draw_arrow() -> void:
 	var half: Vector2 = mid - Vector2(EDGE, EDGE + 60.0)
 	var at: Vector2 = mid + on * minf(half.x / maxf(absf(on.x), 0.001), half.y / maxf(absf(on.y), 0.001))
 	var side: Vector2 = on.orthogonal()
-	var pts := PackedVector2Array([at + on * 20.0, at - on * 10.0 + side * 15.0, at - on * 3.0, at - on * 10.0 - side * 15.0])
-	var edge := PackedVector2Array([at + on * 24.0, at - on * 14.0 + side * 19.0, at - on * 5.0, at - on * 14.0 - side * 19.0])
+	var pts := PackedVector2Array([at + on * 34.0, at - on * 17.0 + side * 26.0, at - on * 5.0, at - on * 17.0 - side * 26.0])
+	var edge := PackedVector2Array([at + on * 41.0, at - on * 24.0 + side * 33.0, at - on * 9.0, at - on * 24.0 - side * 33.0])
 	_arrow.draw_colored_polygon(edge, Color(0.02, 0.06, 0.09, 0.7))
-	_arrow.draw_colored_polygon(pts, UITheme.ICE)
+	_arrow.draw_colored_polygon(pts, GUIDE)

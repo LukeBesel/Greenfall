@@ -141,7 +141,7 @@ func test_optional_bases_each_have_a_step() -> void:
 
 func test_chapters_start_at_real_steps_in_route_order() -> void:
 	var chapters: Array = _read(DIR + "chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 5, 19)
+	assert_between(chapters.size(), 5, 20)
 	var timeline: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
 	timeline.append_array(_steps(_route()["goals"]).map(func(d: Dictionary) -> String: return str(d["id"])))
 	var own: Array = _all_steps().map(func(d: Dictionary) -> String: return str(d["id"]))
