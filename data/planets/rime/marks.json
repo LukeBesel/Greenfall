@@ -1,0 +1,7 @@
+{
+  "_doc": "Something new at each 'Clean N%' step (docs/CLEAN_MARKS.md): one small story, the Kettle Cup. The crews slid kettles full of frozen tea at a target, base against base, and the last match was never finished. Each thing is planet/planets/rime/marks/<id>.gd.",
+  "marks": [
+    {"id": "kettle_one", "pct": 0.01, "site": 0, "juno": "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?", "call": "Something round has come up out of the snow at Drill Camp."},
+    {"id": "kettle_board", "pct": 0.04, "site": 0, "juno": "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go.", "call": "The snow has let go of something at Drill Camp. It has writing on it."}
+  ]
+}

@@ -1,0 +1,106 @@
+{
+ "A kettle, all alone on the ice, with a number painted on it. Who gives a kettle a number?": {
+  "de": "Ein Kessel, ganz allein auf dem Eis, mit einer Nummer darauf. Wer gibt denn einem Kessel eine Nummer?",
+  "es": "Una tetera sola en el hielo, con un número pintado. ¿Quién le pone número a una tetera?",
+  "fr": "Une bouilloire toute seule sur la glace, avec un numéro peint dessus. Qui donne un numéro à une bouilloire ?",
+  "ja": "氷の上に、やかんがひとつだけ。番号が書いてあるよ。やかんに番号をつけるなんて、だれだろう？",
+  "pt_BR": "Uma chaleira sozinha no gelo, com um número pintado. Quem dá número a uma chaleira?",
+  "zh_CN": "冰上孤零零地放着一只水壶，上面还写着号码。谁会给水壶编号呢？"
+ },
+ "Something round has come up out of the snow at Drill Camp.": {
+  "de": "Beim Bohrlager ist etwas Rundes aus dem Schnee gekommen.",
+  "es": "En el Campamento de perforación ha salido algo redondo de la nieve.",
+  "fr": "Quelque chose de rond est sorti de la neige au Camp de forage.",
+  "ja": "ドリルキャンプで、雪の中から丸いものが出てきた。",
+  "pt_BR": "Alguma coisa redonda saiu da neve no Acampamento de perfuração.",
+  "zh_CN": "钻探营地的雪里冒出了一个圆圆的东西。"
+ },
+ "%s   knock on the kettle": {
+  "de": "%s   an den Kessel klopfen",
+  "es": "%s   dar golpecitos en la tetera",
+  "fr": "%s   toquer à la bouilloire",
+  "ja": "%s   やかんをたたく",
+  "pt_BR": "%s   bater na chaleira",
+  "zh_CN": "%s   敲敲水壶"
+ },
+ "Clonk. It is full to the lid, and frozen solid.": {
+  "de": "Klonk. Er ist voll bis zum Deckel und steinhart gefroren.",
+  "es": "Clonc. Está llena hasta la tapa y congelada por completo.",
+  "fr": "Clong. Elle est pleine jusqu'au couvercle, et complètement gelée.",
+  "ja": "コン。ふたのところまでいっぱいで、かちかちに凍っている。",
+  "pt_BR": "Clonc. Está cheia até a tampa e congelada por completo.",
+  "zh_CN": "咚。里面满满的，冻得结结实实。"
+ },
+ "A score board! They slid kettles at a target, Lumi. Seven all, and one kettle to go.": {
+  "de": "Eine Punktetafel! Sie haben Kessel auf ein Ziel geschoben, Lumi. Sieben zu sieben, und ein Kessel fehlt noch.",
+  "es": "¡Un marcador! Deslizaban teteras hacia una diana, Lumi. Siete a siete, y falta una tetera.",
+  "fr": "Un tableau des points ! Ils faisaient glisser des bouilloires vers une cible, Lumi. Sept partout, et il en reste une à jouer.",
+  "ja": "得点板だ！やかんを的に向かってすべらせてたんだね、Lumi。7対7で、残りはやかんひとつ。",
+  "pt_BR": "Um placar! Eles deslizavam chaleiras até um alvo, Lumi. Sete a sete, e falta uma chaleira.",
+  "zh_CN": "是记分牌！他们把水壶滑向靶心，Lumi。七比七，还剩最后一壶。"
+ },
+ "The snow has let go of something at Drill Camp. It has writing on it.": {
+  "de": "Beim Bohrlager hat der Schnee etwas freigegeben. Es steht etwas darauf.",
+  "es": "La nieve ha soltado algo en el Campamento de perforación. Tiene algo escrito.",
+  "fr": "La neige a laissé sortir quelque chose au Camp de forage. Il y a quelque chose d'écrit dessus.",
+  "ja": "ドリルキャンプで、雪が何かを手放した。字が書いてある。",
+  "pt_BR": "A neve soltou alguma coisa no Acampamento de perfuração. Tem algo escrito nela.",
+  "zh_CN": "钻探营地的雪松开了一样东西，上面有字。"
+ },
+ "THE KETTLE CUP": {
+  "de": "DER KESSELPOKAL",
+  "es": "LA COPA DE LA TETERA",
+  "fr": "LA COUPE DE LA BOUILLOIRE",
+  "ja": "やかんカップ",
+  "pt_BR": "A TAÇA DA CHALEIRA",
+  "zh_CN": "水壶杯"
+ },
+ "The Kettle Cup": {
+  "de": "Der Kesselpokal",
+  "es": "La Copa de la Tetera",
+  "fr": "La Coupe de la Bouilloire",
+  "ja": "やかんカップ",
+  "pt_BR": "A Taça da Chaleira",
+  "zh_CN": "水壶杯"
+ },
+ "One kettle to go": {
+  "de": "Noch ein Kessel",
+  "es": "Falta una tetera",
+  "fr": "Encore une bouilloire",
+  "ja": "残り ひとつ",
+  "pt_BR": "Falta uma chaleira",
+  "zh_CN": "还剩一壶"
+ },
+ "Eight all. The end.": {
+  "de": "Acht zu acht. Ende.",
+  "es": "Ocho a ocho. Fin.",
+  "fr": "Huit partout. Fin.",
+  "ja": "8対8。おしまい。",
+  "pt_BR": "Oito a oito. Fim.",
+  "zh_CN": "八比八。结束。"
+ },
+ "%s   read the house rules": {
+  "de": "%s   die Hausregeln lesen",
+  "es": "%s   leer las reglas de la casa",
+  "fr": "%s   lire les règles de la maison",
+  "ja": "%s   きまりを読む",
+  "pt_BR": "%s   ler as regras da casa",
+  "zh_CN": "%s   读读规则"
+ },
+ "H O U S E   R U L E S": {
+  "de": "H A U S R E G E L N",
+  "es": "R E G L A S   D E   L A   C A S A",
+  "fr": "R È G L E S   D E   L A   M A I S O N",
+  "ja": "き ま り",
+  "pt_BR": "R E G R A S   D A   C A S A",
+  "zh_CN": "规  则"
+ },
+ "1. Every base plays with one kettle. Fill it with tea and let it freeze.\n\n2. Slide it at the rings. The nearest kettle gets the point.\n\n3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n\n4. Soup is not tea.\n\n5. The last kettle of the winter is only played when everybody is there.": {
+  "de": "1. Jede Basis spielt mit einem Kessel. Mit Tee füllen und einfrieren lassen.\n\n2. Schiebt ihn auf die Ringe. Der nächste Kessel bekommt den Punkt.\n\n3. Niemand fasst einen Kessel an, der noch rutscht. Es redet auch niemand mit ihm.\n\n4. Suppe ist kein Tee.\n\n5. Der letzte Kessel des Winters wird erst gespielt, wenn alle da sind.",
+  "es": "1. Cada base juega con una tetera. Se llena de té y se deja congelar.\n\n2. Se desliza hacia los anillos. La tetera más cercana gana el punto.\n\n3. Nadie toca una tetera que aún se mueve. Tampoco se le habla.\n\n4. La sopa no es té.\n\n5. La última tetera del invierno solo se juega cuando están todos.",
+  "fr": "1. Chaque base joue avec une bouilloire. On la remplit de thé et on la laisse geler.\n\n2. On la fait glisser vers les anneaux. La plus proche gagne le point.\n\n3. Personne ne touche une bouilloire qui glisse encore. Personne ne lui parle non plus.\n\n4. La soupe n'est pas du thé.\n\n5. La dernière bouilloire de l'hiver ne se joue que quand tout le monde est là.",
+  "ja": "1. どの基地も、やかんはひとつ。お茶を入れて凍らせること。\n\n2. 輪に向かってすべらせる。いちばん近いやかんに1点。\n\n3. 動いているやかんにはさわらない。話しかけるのもだめ。\n\n4. スープはお茶ではない。\n\n5. 冬の最後のやかんは、みんながそろってからすべらせる。",
+  "pt_BR": "1. Cada base joga com uma chaleira. Encha de chá e deixe congelar.\n\n2. Deslize até os anéis. A chaleira mais perto ganha o ponto.\n\n3. Ninguém toca numa chaleira que ainda está andando. Ninguém fala com ela também.\n\n4. Sopa não é chá.\n\n5. A última chaleira do inverno só é jogada quando todo mundo está lá.",
+  "zh_CN": "1. 每个基地用一只水壶。装满茶，冻起来。\n\n2. 把它滑向圆环。离得最近的水壶得一分。\n\n3. 还在滑的水壶谁也不许碰，也不许跟它说话。\n\n4. 汤不算茶。\n\n5. 冬天的最后一壶，要等大家都到齐了才滑。"
+ }
+}
