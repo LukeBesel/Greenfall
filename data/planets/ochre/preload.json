@@ -1,4 +1,13 @@
 {
+  "scripts": [
+    "env.gd", "excavator.gd", "haul_truck.gd", "hubs.gd", "landmarks.gd", "lookbook.gd", "motion.gd", "pit.gd", "props.gd", "sites.gd", "ochre_hinter_kit.gd",
+    "ochre_hinter_props.gd", "ochre_hinter_works.gd", "ochre_hinter_rocks.gd", "ochre_hinter_cacti.gd", "ochre_hinter_far.gd", "ochre_hinter_wide.gd", "ochre_hinter.gd",
+    "ochre_lamp_line.gd", "ochre_lamp_switch.gd", "ochre_land_air.gd", "ochre_land_blooms.gd", "ochre_land_marks.gd", "ochre_last_haul.gd", "ochre_signs.gd",
+    "ochre_signs_props.gd", "moments/ochre_moment.gd", "moments/ochre_moment_bells.gd", "moments/ochre_moment_camps.gd", "moments/ochre_moment_camps_props.gd",
+    "moments/ochre_moment_gates.gd", "moments/ochre_moment_gates_flow.gd", "moments/ochre_moment_mirrors.gd", "moments/ochre_moment_organ.gd",
+    "moments/ochre_moment_photos.gd", "moments/ochre_moment_photos_art.gd", "moments/ochre_moment_photos_card.gd", "moments/ochre_moment_photos_view.gd",
+    "moments/ochre_moments.gd"
+  ],
   "_doc": "What only Ochre draws (core/planet_files.gd).",
   "shaders": [
     "res://planet/planets/ochre/ochre_land_mark.gdshader"

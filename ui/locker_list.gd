@@ -107,6 +107,34 @@ func _rebuild_cats(cats_here: Array[String]) -> void:
 				break
 
 
+## A long list opens at the look that is worn, not at its top.
+func _rebuild_rows(rows: Array) -> void:
+	super._rebuild_rows(rows)
+	if not _showing_row:
+		_showing_row = true
+		_show_row.call_deferred()
+
+
+## The line under the list says how to get to the next look. A controller only walks the rows, so it
+## comes into view with the last of them.
+func _keep_row_in_view() -> void:
+	super._keep_row_in_view()
+	_show_foot()
+
+
+func _select(id: String) -> void:
+	super._select(id)
+	_show_foot.call_deferred()
+
+
+func _show_foot() -> void:
+	if _rows.is_empty() or str(_rows.keys()[-1]) != _sel or not is_visible_in_tree():
+		return
+	var foot := _list.get_child(-1) as Label
+	if foot:
+		(_list.get_parent() as ScrollContainer).ensure_control_visible(foot)
+
+
 func _show_detail(it: Dictionary) -> void:
 	super._show_detail(it)
 	_d_icon_box.visible = false

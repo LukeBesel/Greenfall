@@ -152,7 +152,7 @@ static func photo(id: String, have: bool) -> MuseumHall.Baked:
 		if not lk.is_empty():
 			ink = Color.WHITE.lerp(Color.html(str(lk["tint"])), float(lk.get("amount", 0.7)))
 		var flies: bool = species in FLYERS or not FaunaModels.has(species)
-		var m: Mesh = FaunaModels.mesh(species + "_fly" if flies else species)
+		var m: Mesh = FaunaModels.painted(FaunaModels.mesh(species + "_fly" if flies else species))
 		# Side on, a little towards the camera. A flyer is seen from above instead.
 		var turn := Basis.from_euler(Vector3(deg_to_rad(62.0), 0, 0) if flies else Vector3(0, deg_to_rad(68.0 if n % 2 == 0 else -68.0), 0))
 		var bb: AABB = Transform3D(turn, Vector3.ZERO) * m.get_aabb()

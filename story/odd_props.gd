@@ -251,7 +251,7 @@ static func _crate(k: Kit) -> void:
 			k.p(_box(0.018, 0.14, DEEP), tone[i % 3], Vector3(sx * (w * 0.5 + 0.008), BOARD_Y + 0.09 + i * TIER_H, 0))
 	for i: int in 9:
 		k.p(_box(w + 0.05, 0.165, 0.016), tone[(i * 2 + 1) % 3].darkened(0.18), Vector3(0, 0.17 + i * 0.187, -DEEP * 0.5 - 0.004))
-	k.p(_box(w + 0.1, 0.17, 0.03), CREAM.darkened(0.08), Vector3(0, tall + 0.045, DEEP * 0.5 - 0.02))
+	k.p(_box(w + 0.1, 0.17, 0.03), CREAM.darkened(0.4), Vector3(0, tall + 0.045, DEEP * 0.5 - 0.02))
 	k.p(_box(w + 0.13, 0.02, 0.036), tone[1], Vector3(0, tall + 0.135, DEEP * 0.5 - 0.02))
 	k.p(_box(w + 0.13, 0.02, 0.036), tone[1], Vector3(0, tall - 0.045, DEEP * 0.5 - 0.02))
 	for sx: float in [-1.0, 1.0]:

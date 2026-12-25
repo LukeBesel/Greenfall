@@ -34,7 +34,7 @@ func test_folders_hold_only_known_files_of_known_planets() -> void:
 	for id: String in DirAccess.get_directories_at(PlanetFiles.DIR):
 		assert_true(PlanetCfg.has(id), "data/planets/%s is a planet in data/planets.json" % id)
 		for f: String in DirAccess.get_files_at(PlanetFiles.DIR + id):
-			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json", "life.json", "finish_shots.json", "preload.json", "museum.json", "finish.json", "visions.json", "treasures.json", "finds.json", "base_lines.json", "fauna.json"], f, "%s/%s is read by the game" % [id, f])
+			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json", "life.json", "finish_shots.json", "preload.json", "museum.json", "finish.json", "visions.json", "treasures.json", "finds.json", "odd_finds.json", "base_lines.json", "fauna.json", "robots_character.json"], f, "%s/%s is read by the game" % [id, f])
 
 
 func test_every_export_ships_the_planet_folders() -> void:
@@ -112,3 +112,13 @@ func test_the_ground_colours_reach_a_shader() -> void:
 			assert_true(names.has("sphere_shell.gdshader" + ("far_" if k in SphereStreamer.FAR_KEYS else "orbit_") + k), "%s orbit.%s" % [id, k])
 		for k: String in lg:
 			assert_true(k in ["far", "orbit", "dirt", "clean", "grass"] or k.ends_with("_tex") or names.has("sphere_ground.gdshader" + str({"moss": "moss_col", "drift": "ground_drift", "stain": "ground_stain", "scrub": "ground_scrub"}.get(k, k))), "%s %s" % [id, k])
+
+
+## What each planet reads before its land is built (PlanetHooks.make_ready), a script a step.
+func test_the_scripts_read_ahead_are_there() -> void:
+	for id: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var list: Array = PlanetHooks._list(id)
+		assert_gt(list.size(), 10, id)
+		for f: String in list:
+			assert_true(ResourceLoader.exists("res://planet/planets/%s/%s" % [id, f]), "%s/%s" % [id, f])
+	assert_eq(PlanetHooks._list("verdance"), [])

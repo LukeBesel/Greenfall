@@ -1,8 +1,19 @@
 {
-  "_doc": "The last mail (mail_run.gd, mail_boat.gd): the mail boat's round over the sea before the harbour radio is answered. Metres, metres per second. stops: the bases the round calls at, in order; -1 is the big bell halfway to the next stop. spots: what lies in the lane of each leg; every sack_every-th is a floating mail sack, the others are sunken bell buoys. A leg's card step in route.json has target = its spots + 1, the letter.",
+  "_doc": "The last mail (mail_run.gd, mail_boat.gd): the mail boat's round over the sea before the harbour radio is answered. Metres, metres per second. stops: the bases the round calls at, in order; -1 is the big bell halfway to the next stop. spots: how many things lie in the lane of each leg. finds: what each is; bell and lamp are buoys to put right, the others (mail_props.gd find, mail_words.gd) are hauled aboard. toy boats sail a circle of toy_round_m in toy_round_s. Bells that stand ring when the boat passes within ring_m. A leg's card step in route.json has target = its spots + 1, the letter.",
   "stops": [0, 4, 1, 7, 3, 6, -1, 0],
   "spots": [7, 7, 6, 8, 5, 3, 3],
-  "sack_every": 3,
+  "finds": [
+    ["bell", "bell", "sack", "bell", "bell", "sack", "bell"],
+    ["bell", "lunch", "bell", "bell", "lunch", "bell", "sack"],
+    ["bell", "seat", "bell", "seat", "bell", "seat"],
+    ["lamp", "lamp", "sack", "lamp", "lamp", "sack", "lamp", "lamp"],
+    ["toy", "bell", "toy", "bell", "toy"],
+    ["bell", "bell", "sack"],
+    ["flags", "bell", "flags"]
+  ],
+  "toy_round_m": 3.0,
+  "toy_round_s": 9.0,
+  "ring_m": 14.0,
   "side_m": 6.0,
   "use_m": 10.0,
   "landing_m": 16.0,

@@ -446,14 +446,14 @@ static func _arrival(so: SliceOrbit, site: int, first: bool) -> void:
 		var shown: String = _hex_shown(so, pad) if not (wt is Vector3) else ""
 		if str(ob.current().get("key", "")) != "hubs_woken":
 			# Off the card's road (the card is on another step): the one beam is the card's, so this
-			# base says its step on its own card and draws no beam of its own.
+			# base names itself on its own card (and its step once he has begun here) and draws no beam of its own.
 			for k2: int in 20:  # the arrival title goes first, then the base's card
 				if hp._card.visible:
 					break
 				await WalkTravel._wait(tree, 0.5)
 			var own: Variant = hp._way._target if hp._way else null
 			WalkTravel._check(hp.card_text.begins_with(nm) and hp._card.visible and not (own is Vector3),
-				"%s, off the card's road (card '%s'): the base's own card says its step ('%s') and it draws no beam of its own" % [nm, str(ob.current().get("id", "")), hp.card_text])
+				"%s, off the card's road (card '%s'): the base's own card names it ('%s') and it draws no beam of its own" % [nm, str(ob.current().get("id", "")), hp.card_text])
 		elif wt is Vector3:
 			WalkTravel._check(far_from < 160.0, "%s: the beam points at this base's step (%s, %.0f m from the pad)" % [nm, to, far_from])
 		else:

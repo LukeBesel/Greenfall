@@ -129,7 +129,9 @@ static func beacon() -> Node3D:
 					tool.set_color(Color(1, 1, 1, v[1]))
 					tool.add_vertex(v[0])
 		beam.mesh = tool.commit()
-		beam.material_override = _light(CYAN, 0.75)
+		var m := _light(Color(0.3, 1.0, 0.5), 0.9)  # the green of race_guide.gd
+		m.disable_fog = true
+		beam.material_override = m
 		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		beam.set_meta("no_collide", true)
 		root.add_child(beam)
@@ -145,7 +147,8 @@ static func spread(light: Node3D, half: float) -> void:
 static func line(half: float, afloat: bool) -> Node3D:
 	var root := Node3D.new()
 	var b := _builder(6230)
-	var top: float = 10.2 if afloat else 4.3  # at sea the view rides 2 to 7 m up: the cloth hangs above it
+	# The view follows up to 7 m up at sea and 5.3 m on land: the cloth hangs above it, or it stands across the picture.
+	var top: float = 10.2 if afloat else 7.6
 	for s: float in [-1.0, 1.0]:
 		var at := Vector3(s * (half + 0.4), 0, 0)
 		if afloat:
