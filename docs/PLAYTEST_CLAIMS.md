@@ -1,12 +1,12 @@
 # Who does which job (Windows laptop, team/playtest)
 
 Written before a job starts, so nothing is done twice. Only the foreman of the laptop writes here. Branch of each job: `team/playtest-<name>`, from the newest `team/update-one`, pushed when it is ready.
-States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 14:50 (Central).
+States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tested" = its own tests passed here in a shared run with ten other branches. "No." is the number in docs/PLAYTEST_TASKS.md on `team/lead`. Last changed 25 December, 15:20 (Central).
 
 | No. | Name | Job | State |
 |---|---|---|---|
 | 0 | hand-ce28 | 30 minutes by hand on `ce28a6d89` | done: PASS |
-| Second | hand-update | Windows build of the newest `team/update-one` (`b1e8dd474`), saving, Gantry, frame rate, flight, 30 minutes by hand | `b1e8dd474`: PASS by hand. `2c7914e1d`: built, starts in 63 s, 10 minutes played without a fault, then replaced. `40a4e7d58`: is being built; scripted tests next, by hand as soon as the screen is unlocked |
+| Second | hand-update | Windows build of the newest `team/update-one` (`b1e8dd474`), saving, Gantry, frame rate, flight, 30 minutes by hand | `b1e8dd474`: PASS by hand. `2c7914e1d`: built, starts in 63 s, about three minutes played without a fault, then replaced. `40a4e7d58`: built and unpacked, its first start is running; scripted tests next, by hand as soon as the screen is unlocked |
 | A1 | clean-marks | Something new at each "Clean N%" step, the shared part | reviewed and repaired (`6b540f225`), its last test run is asked for |
 | A2 | marks-ochre | Ochre: 21 clean marks | running |
 | A3 | roads-ochre | Ochre: surprises along the lamp roads, machine reactions | running |
@@ -16,9 +16,11 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A4 | ochre-finds | Ochre: 24 odd finds in the trash | merged by the lead |
 | A5 | base-wake | Waking a base, the shared part | in review, waits for its tests |
 | A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | merged by the lead |
-| A14 | robot-character | Robots with a character | 125 of 126 pass, the last one (a time limit) is repaired and waits for its test |
+| A12 | favours-tidewell | Tidewell: eight favours after the story | running |
+| A13 | drift-tidewell | Tidewell: things that drift past, and odd catches | running |
+| A14 | robot-character | Robots with a character | merged by the lead |
 | A16 | anvil-small | Anvil: ten small systems, first half | in review, waits for its tests |
-| A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | in review, waits for its tests |
+| A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | reviewed and repaired; now fitted to the new animal bodies; tests asked for |
 | A19 | collector | The text collector learns the new data files | merged by the lead |
 | A20 | sled-again | The hover-sled and Sled Post repairs | merged by the lead |
 | A21 | open-branches | The laptop's other open branches | done: all three merged by the lead |
@@ -52,17 +54,17 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | B15 | goals-tidewell | Tidewell: goals worth following | running |
 | B16 to B18 | base-lines | What Juno says at each base on Ochre, Tidewell and Anvil | running |
 | B19 | road-folk | Friends on the road, on the other planets | running |
-| B20 | achievements | Achievements for planets 2 to 5 | running |
-| B21 | yard-decor | More to build in the yard | running |
-| B22 | ship-paints | More paints and trims for the ship | nine looks, in review, tests asked for |
-| D1 | bugs-ochre | Ochre's chapters and jobs, read | running |
-| D2, D3 | bugs-tidewell-one, bugs-tidewell-two | Tidewell's chapters, a to l and m to z, read | running |
-| D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | running |
+| B20 | achievements | Achievements for planets 2 to 5 | pushed, in review, tests asked for |
+| B21 | yard-decor | More to build in the yard | pushed, in review, tests asked for |
+| B22 | ship-paints | More paints and trims for the ship | merged by the lead; the review goes on |
+| D1 | bugs-ochre | Ochre's chapters and jobs, read | four repairs, in review, tests asked for |
+| D2, D3 | bugs-tidewell-one, bugs-tidewell-two | Tidewell's chapters, a to l and m to z, read | a to l: merged by the lead; m to z: one repair, in review, tests asked for |
+| D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | both merged by the lead |
 | D6 | bugs-anvil | Anvil's chapters and machines, read | running |
-| D7 | bugs-late | The big late works on planets 2 to 5, read | merged by the lead |
+| D7 | bugs-late | The big late works on planets 2 to 5, read | two of four repairs merged by the lead; the other two are reviewed, being brought up to date |
 | D13, D16 | hunt-* | Sound and music that never stops; five old notes: still true? (the laptop's other session) | running |
 | A15 | night-shift | Anvil: Night shift, a finished chapter that needs its words | running |
-| F4 | asset-sources | Where every picture, model and sound comes from | running |
+| F4 | asset-sources | Where every picture, model and sound comes from | pushed (`0371e9804`), in review |
 | F5 | planet-six | A guide for whoever builds planet six | running |
 | G7, G8 | next-step | The small base card: easier to read, and one clear next step (pictures come with the drawn queue) | merged by the lead |
 
