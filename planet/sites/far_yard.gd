@@ -699,6 +699,7 @@ func _stand(i: int, id: String, holder: Node3D) -> void:
 			cs.position = Vector3(0, 0.5, 0)
 			sb.add_child(cs)
 			m.add_child(sb)
+			YardArt.view_wall(m, Vector3(2.3, 2.15, 0.9), Vector3(0, 1.08, 0))
 			var sign_mi: MeshInstance3D = MachineArt.sign_post("workbench", 2.3).mi(0.15, "Sign")
 			sign_mi.position = Vector3(-1.4, 0, -0.3)
 			m.add_child(sign_mi)
