@@ -189,7 +189,9 @@ func test_juno_says_each_line_on_its_own_step_once_also_after_a_load() -> void:
 		_quiet()
 		_settle()
 		assert_eq(_spoken.size(), 1, "%s is not said again after a load" % id)
-		assert_eq(str(director.guide.task_again(card).get("text", "")), line, "%s: asked again, he says it again" % id)
+		var how := Objectives.texts(card.current())[1]
+		assert_ne(how, "", "%s: the card says how" % id)
+		assert_eq(str(director.guide.task_again(card).get("text", "")), how, "%s: who asks for the way hears the job, not the tale" % id)
 
 
 func test_a_job_that_costs_too_much_first_says_how_to_earn_it() -> void:
