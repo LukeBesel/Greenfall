@@ -177,6 +177,22 @@ func test_the_random_songs_take_over_once_lumi_is_far_away() -> void:
 	assert_eq(Radio.playing(), "")
 
 
+## A song picked at the player goes on unheard when Lumi walks off, and it kept the rewards' little tunes silent as well.
+func test_a_song_out_of_earshot_leaves_the_rewards_their_tunes() -> void:
+	Audio._duck_until_us = 0
+	Audio._duck = 0.0
+	GameState.flags["songs"] = {"found": [Tunes.first_cd_id(), "morning_shift"], "first_cd": true}
+	var r := _yard()
+	assert_true(Radio.play("morning_shift"))
+	await wait_process_frames(5)
+	assert_eq(Tunes.now_playing(), "morning_shift")
+	assert_false(Audio.can_sting(), "beside the player the song has the music")
+	(r.world as Yard).patch.global_position += Vector3(60, 0, 0)
+	await wait_process_frames(5)
+	assert_eq(Tunes.now_playing(), "morning_shift", "it waits for him")
+	assert_true(Audio.can_sting(), "60 m away it can't be heard")
+
+
 func test_other_planets_still_buy_theirs() -> void:
 	GameState.current_hub = 1
 	var r := _yard()

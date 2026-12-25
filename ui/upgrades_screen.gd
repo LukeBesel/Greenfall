@@ -588,7 +588,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
-	if Settings.just_pressed(event, "open_globe"):
+	if MenuNav.opener(event, "open_globe"):  # not a button that also walks the list
 		close_screen()
 		get_viewport().set_input_as_handled()
 		return

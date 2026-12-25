@@ -1,0 +1,34 @@
+{
+ "Walk against it and it slides. Press {interact} beside it to bring it back to the middle of the path.": {
+  "de": "Lauf dagegen, dann rutscht es. Drück daneben {interact}, um es zurück in die Mitte des Weges zu holen.",
+  "es": "Camina contra él y se desliza. Pulsa {interact} a su lado para devolverlo al centro del camino.",
+  "fr": "Avance contre elle et elle glisse. Appuie sur {interact} à côté pour la ramener au milieu du chemin.",
+  "ja": "歩いて押すと滑る。そばで{interact}を押すと、道の真ん中に戻る。",
+  "pt_BR": "Ande contra ele e ele desliza. Aperte {interact} ao lado para trazê-lo de volta ao meio do caminho.",
+  "zh_CN": "走过去顶着它，它就会滑动。在旁边按 {interact} 可以把它移回路中间。"
+ },
+ "Stand at the pool's edge and press {interact}.": {
+  "de": "Stell dich an den Beckenrand und drück {interact}.",
+  "es": "Ponte en el borde del estanque y pulsa {interact}.",
+  "fr": "Mets-toi au bord du bassin et appuie sur {interact}.",
+  "ja": "池のふちに立って{interact}を押そう。",
+  "pt_BR": "Fique na beira do tanque e aperte {interact}.",
+  "zh_CN": "站到池边，按 {interact}。"
+ },
+ "Hardly any light comes through. Put it down with {interact}, or bring it: it makes a softer light.": {
+  "de": "Es kommt kaum Licht durch. Leg es mit {interact} ab oder nimm es mit: Es macht ein weicheres Licht.",
+  "es": "Apenas pasa luz. Déjalo con {interact} o llévalo: da una luz más suave.",
+  "fr": "La lumière passe à peine. Pose-le avec {interact}, ou emporte-le : il donne une lumière plus douce.",
+  "ja": "光がほとんど通らない。{interact}で置くか、そのまま運ぼう。やわらかい光になる。",
+  "pt_BR": "Quase não passa luz. Solte com {interact} ou leve assim mesmo: ele dá uma luz mais suave.",
+  "zh_CN": "几乎不透光。按 {interact} 放下，或者带上它：它的光更柔和。"
+ },
+ "Walk round the crank, or hold {interact}. Let the light rest there. %d of 3 have answered.": {
+  "de": "Geh um die Kurbel herum oder halt {interact}. Lass das Licht dort ruhen. %d von 3 haben geantwortet.",
+  "es": "Camina alrededor de la manivela o mantén {interact}. Deja la luz quieta allí. Han respondido %d de 3.",
+  "fr": "Tourne autour de la manivelle, ou maintiens {interact}. Laisse la lumière s'y poser. %d sur 3 ont répondu.",
+  "ja": "クランクのまわりを歩くか、{interact}を長押し。光をそこで止めよう。応えたのは%d / 3。",
+  "pt_BR": "Ande em volta da manivela ou segure {interact}. Deixe a luz parada ali. %d de 3 responderam.",
+  "zh_CN": "绕着曲柄走，或按住 {interact}。让光停在那里。已有 %d / 3 回应。"
+ }
+}

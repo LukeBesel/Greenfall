@@ -997,7 +997,7 @@ func test_press_shows_grade_and_leaves_the_money_receipt_to_the_sale() -> void:
 	assert_string_contains(player.press_grade(sorted), "×2")
 	assert_string_contains(player.press_grade(perfect), "×1.5")
 	assert_string_contains(player.press_grade(both), "×3")
-	assert_string_contains(player.press_grade(stuffed), "×0.8")
+	assert_eq(player.press_grade(stuffed), "OVERSTUFFED", "no bonus, no loss against a loose load")
 	both["streak_bonus"] = 0.15
 	assert_string_contains(player.press_grade(both), "×3.45")
 	plain["streak_bonus"] = 0.06
