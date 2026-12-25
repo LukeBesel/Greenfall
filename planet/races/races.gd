@@ -1,0 +1,580 @@
+class_name Races
+extends Node3D
+## Races for fun, beside the story: a painted board stands at the start, E there and Lumi races a robot
+## of the crew over the course, through the gates in order. On foot, on the hover-sled or with
+## Tidewell's mail boat, whose courses lead through the stone arches. Losing costs nothing and the start
+## is where the finish is, so the next try is one press away. Nothing in the story asks for a race.
+##
+## Which races there are, how fast the robots go and what is to win: data/races.json. The courses:
+## data/race_courses/<planet>.json, laid out by tools/race_bake.gd. The robot: race_rival.gd. Looks:
+## race_props.gd. The clock and the words on screen: race_hud.gd.
+## Saved: GameState.flags["races"][id] = {"best": s, "won": bool, "tries": n}, stats "races_won" (each
+## race once) and "race_<id>" (1 once won).
+## Dev: --race=ID plays one with a test driver (tools/race_play.gd), --race-open opens all of them.
+
+signal ended(id: String, won: bool, seconds: float)
+
+const Way := preload("res://planet/races/race_way.gd")
+const Props := preload("res://planet/races/race_props.gd")
+const Rival := preload("res://planet/races/race_rival.gd")
+const Hud := preload("res://planet/races/race_hud.gd")
+const PATH: String = "res://data/races.json"
+const NEAR_M: float = 300.0     # the board and the line stand while Lumi is this near the start
+const ARCH_M: float = 520.0
+const POLL_S: float = 0.5
+const COUNT_S: float = 3.0
+const LANE_M: float = 2.2       # Lumi starts this far right of the middle, the robot left of it
+const LOST_M: Dictionary = {"foot": 45.0, "sled": 70.0, "boat": 110.0}
+const LOST_S: float = 7.0       # so long off the course and the race is over
+const LATE_S: float = 25.0      # and so long after the robot is home
+const BOARD_M: Dictionary = {"foot": 3.2, "sled": 4.0, "boat": 13.0}
+
+var world: Node
+var so: SliceOrbit
+var lumi: Patch
+var planet: String = ""
+var defs: Array[Dictionary] = []
+var hud: Hud
+var run: Dictionary = {}         # the race that is on: see _start()
+var _ways: Dictionary = {}       # id -> Way
+var _stands: Dictionary = {}     # id -> Node3D
+var _arches: Dictionary = {}     # "id:n" -> Node3D
+var _wait: float = 0.0
+var _result_t: float = 0.0
+var _plough: float = 0.0         # the boat's own speed in trash, kept during a race
+
+static var _all: Array = []
+
+
+static func attach(p_so: SliceOrbit) -> Races:
+	var r := Races.new()
+	r.name = "Races"
+	r.so = p_so
+	r.world = p_so.w
+	p_so.w.add_child(r)
+	return r
+
+
+## Every race of the game as in data/races.json.
+static func all() -> Array:
+	if _all.is_empty():
+		_all = JSON.parse_string(FileAccess.get_file_as_string(PATH))["races"]
+	return _all
+
+
+static func saved(id: String) -> Dictionary:
+	var f: Variant = GameState.flags.get("races")
+	if not f is Dictionary:
+		f = {}
+		GameState.flags["races"] = f
+	if not (f as Dictionary).get(id) is Dictionary:
+		f[id] = {}
+	return f[id]
+
+
+static func won(id: String) -> bool:
+	return bool(saved(id).get("won", false))
+
+
+func _ready() -> void:
+	planet = PlanetCfg.current_or("verdance")
+	var path: String = "res://data/race_courses/%s.json" % planet
+	if not FileAccess.file_exists(path):
+		set_process(false)
+		set_physics_process(false)
+		return
+	var file: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var courses: Dictionary = file["courses"] if int(file.get("seed", -1)) == so.globe.seed_value else {}
+	for d: Dictionary in all():
+		if d["planet"] == planet and courses.has(d["id"]):
+			var def: Dictionary = d.duplicate()
+			def["laid"] = courses[d["id"]]
+			defs.append(def)
+			_ways[d["id"]] = Way.new(_points(def["laid"]["way"]), so.globe.terrain.R)
+	hud = Hud.new()
+	add_child(hud)
+	_wait = 1.0
+
+
+static func _v(a: Array) -> Vector3:
+	return Vector3(a[0], a[1], a[2])
+
+
+static func _points(list: Array) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for a: Array in list:
+		out.append(_v(a).normalized())
+	return out
+
+
+func def_of(id: String) -> Dictionary:
+	for d: Dictionary in defs:
+		if d["id"] == id:
+			return d
+	return {}
+
+
+func way_of(id: String) -> Way:
+	return _ways.get(id)
+
+
+# --- Where things stand -----------------------------------------------------------------------------
+
+func spot_at(d: Vector3, ride: String) -> Vector3:
+	var g: Vector3 = so.globe.terrain.ground(d)
+	return g - d * SphereWater.BELOW_LAND if ride == "boat" else g
+
+
+func _frame(d: Vector3, on: Vector3, ride: String, side: float = 0.0) -> Transform3D:
+	var up: Vector3 = d
+	if side != 0.0:
+		up = (d * so.globe.terrain.R + on.cross(d).normalized() * side).normalized()
+	return Transform3D(SphereMath.basis_from_up_fwd(up, on.slide(up).normalized()), spot_at(up, ride))
+
+
+## The line's frame, `side` metres to the right of its middle, -Z the way on.
+func start_xf(id: String, side: float = 0.0, back: float = 0.0) -> Transform3D:
+	var way: Way = _ways[id]
+	var t: Transform3D = _frame(way.at(0.0), way.ahead(0.0), def_of(id)["ride"], side)
+	if back != 0.0:
+		t = _frame((t.origin + t.basis.z * back).normalized(), -t.basis.z, def_of(id)["ride"])
+	return t
+
+
+func board_xf(def: Dictionary) -> Transform3D:
+	var side: float = 9.5 if def["ride"] == "boat" else float(def["course"].get("board_m", 4.6))
+	var t: Transform3D = start_xf(def["id"], side, 1.0)
+	return Transform3D(Basis(t.basis.y, -0.5) * t.basis, t.origin)  # its front looks to whoever comes to the line
+
+
+# --- Which races are open ---------------------------------------------------------------------------
+
+func _mail() -> Node:
+	return world.find_child("MailRun", true, false) if planet == "tidewell" else null
+
+
+## Whether a race is there to be seen at all.
+func offered(def: Dictionary) -> bool:
+	if DevHooks.has("race-open") or DevHooks.has("race"):
+		return true
+	if def.has("after") and not won(def["after"]):
+		return false
+	match def["ride"]:
+		"boat":  # once the mail is out and the boat is Lumi's own
+			var mail: Node = _mail()
+			return mail != null and mail.get("ready_") and mail.get("boat") != null and int(mail.call("leg_now")) >= int(mail.call("legs"))
+		"sled":
+			return HoverSled.owned_tier() > 0 and _awake(def)
+	return _awake(def)
+
+
+func _awake(def: Dictionary) -> bool:
+	var site: int = int(def["course"]["site"])
+	return HubPlan.is_home(planet, site) or HubPlan.woken(site)
+
+
+## Hexes of the course still under trash (a boat pushes it aside).
+func trash_left(def: Dictionary) -> int:
+	if def["ride"] == "boat" or DevHooks.has("race-open"):
+		return 0
+	var field: SphereField = world.get("field") as SphereField
+	var way: Way = _ways[def["id"]]
+	var seen: Dictionary = {}
+	for m: int in range(0, int(way.length_m()), 5):
+		var c: int = so.globe.grid.cell_at(way.at(m))
+		if not seen.has(c) and field.counts_hex(c) and field.hex_clean[c] == 0:
+			seen[c] = true
+	return seen.size()
+
+
+func _prompt(def: Dictionary) -> String:
+	if not run.is_empty():
+		return ""
+	var left: int = int(def.get("_left", 0))
+	if left > 0:
+		return "~ " + tr("The course is still under trash. Hexes to clean: %d") % left
+	if def["ride"] == "boat" and not _aboard():
+		return "~ " + tr("Come with the mail boat to race here")
+	return tr("%s   race %s") % ["E", rival_name(def)]
+
+
+func _aboard() -> bool:
+	var mail: Node = _mail()
+	return mail != null and mail.get("boat") != null and bool(mail.get("boat").get("aboard"))
+
+
+static func rival_name(def: Dictionary) -> String:
+	return TranslationServer.translate(str(def["rival"]))
+
+
+# --- Every half second: what stands and what does not -------------------------------------------------
+
+func _process(delta: float) -> void:
+	if _result_t > 0.0:
+		_result_t -= delta
+		if _result_t <= 0.0 and run.is_empty():
+			hud.hide_all()
+	_wait -= delta
+	if _wait > 0.0:
+		return
+	_wait = POLL_S
+	if lumi == null:
+		lumi = world.get("patch") as Patch
+		if lumi == null or world.get("interactables") == null:
+			lumi = null
+			return
+	for def: Dictionary in defs:
+		_tend(def)
+
+
+func _tend(def: Dictionary) -> void:
+	var id: String = def["id"]
+	var open: bool = offered(def)
+	var gates: Array = def["laid"]["gates"]
+	for i: int in gates.size():
+		if gates[i]["look"] != "new_arch":
+			continue
+		var key: String = "%s:%d" % [id, i]
+		var at: Vector3 = spot_at(_v(gates[i]["at"]), "boat")
+		var near: bool = at.distance_to(lumi.global_position) < ARCH_M
+		if near and not _arches.has(key):
+			var a: Node3D = Props.arch()
+			add_child(a)
+			a.global_transform = _frame(_v(gates[i]["at"]), _v(gates[i]["on"]), "boat")
+			_arches[key] = a
+		elif not near and _arches.has(key):
+			(_arches[key] as Node3D).queue_free()
+			_arches.erase(key)
+	var far: float = start_xf(id).origin.distance_to(lumi.global_position)
+	var on: bool = open and (far < NEAR_M or run.get("id") == id)
+	if on and not _stands.has(id):
+		_put_up(def)
+	elif not on and _stands.has(id) and run.get("id") != id:
+		_take_down(id)
+	if on and far < 60.0:
+		def["_left"] = trash_left(def)
+
+
+func _put_up(def: Dictionary) -> void:
+	var id: String = def["id"]
+	var boat: bool = def["ride"] == "boat"
+	var root := Node3D.new()
+	add_child(root)
+	var line: Node3D = Props.line(8.0 if boat else 4.0, boat)
+	root.add_child(line)
+	line.global_transform = start_xf(id)
+	var board: Node3D = Props.board(tr(str(def["name"])), ["", "", ""], boat)
+	board.name = "Board"
+	root.add_child(board)
+	board.global_transform = board_xf(def)
+	_stands[id] = root
+	_write_board(def)
+	var use: Interactables = world.get("interactables") as Interactables
+	var e: Dictionary = use.register(board, BOARD_M[def["ride"]], _prompt.bind(def), _press.bind(def), func() -> bool: return run.is_empty() and not _busy())
+	use.mark_build(e, true)
+	e["over_sled"] = true
+
+
+func _take_down(id: String) -> void:
+	var root: Node3D = _stands[id]
+	(world.get("interactables") as Interactables).unregister(root.get_node("Board"))
+	root.queue_free()
+	_stands.erase(id)
+
+
+func _write_board(def: Dictionary) -> void:
+	if not _stands.has(def["id"]):
+		return
+	var board: Node3D = (_stands[def["id"]] as Node3D).get_node("Board")
+	var mine: Dictionary = saved(def["id"])
+	Props.set_line(board, 0, tr("Against %s") % rival_name(def))
+	Props.set_line(board, 1, tr("Time to beat: %s") % Hud.clock_text(float(def["rival_s"])))
+	Props.set_line(board, 2, tr("Your best: %s") % Hud.clock_text(float(mine["best"])) if mine.has("best") else tr("To win: %s") % tr(str(def["prize"]["name"])))
+
+
+func _busy() -> bool:
+	var sites: OrbitSites = OrbitSites.of(world)
+	return sites != null and sites.hop != null and sites.hop.flying or bool(world.get("launching"))
+
+
+# --- The race ---------------------------------------------------------------------------------------
+
+func _press(def: Dictionary) -> void:
+	if int(def.get("_left", 0)) > 0 or (def["ride"] == "boat" and not _aboard()) or not run.is_empty():
+		return
+	start(def["id"])
+
+
+func start(id: String) -> void:
+	var def: Dictionary = def_of(id)
+	var ride: String = def["ride"]
+	var sled: HoverSled = OrbitSites.of(world).sled
+	if ride == "sled" and not sled.mounted:
+		sled.mount()
+	elif ride != "sled" and sled.mounted:
+		sled.dismount()
+	if ride == "boat":  # in a race the trash it pushes aside does not slow it
+		var boat_cfg: Dictionary = _mail().get("boat").get("cfg")
+		_plough = float(boat_cfg["plough_ms"])
+		boat_cfg["plough_ms"] = boat_cfg["clean_ms"]
+	var rival := Rival.new()
+	add_child(rival)
+	rival.setup(_ways[id], ride, def, spot_at.bind(ride))
+	rival.name_ = rival_name(def)
+	var root := Node3D.new()   # the gates, only while the race is on
+	add_child(root)
+	run = {"id": id, "def": def, "ride": ride, "phase": "count", "t": 0.0, "next": 0, "m": 0.0, "rival": rival, "root": root,
+		"gates": def["laid"]["gates"], "mats": [], "lost": 0.0, "was": 0.0, "said": -1, "count": COUNT_S}
+	for g: Dictionary in run["gates"]:
+		if str(g["look"]).ends_with("arch"):
+			continue
+		var n: Node3D = Props.buoys(float(g["half"])) if g["look"] == "buoys" else Props.flags(float(g["half"]))
+		root.add_child(n)
+		n.global_transform = _frame(_v(g["at"]), _v(g["on"]), ride)
+	for p: Dictionary in def["laid"]["pads"]:
+		var n: Node3D = Props.mat(ride == "boat")
+		root.add_child(n)
+		n.global_transform = _frame(_v(p["at"]), _v(p["on"]), ride)
+		run["mats"].append({"at": n.global_position, "rest": 0.0})
+	var light: Node3D = Props.beacon()
+	root.add_child(light)
+	run["light"] = light
+	_to_line()
+	_light_next()
+	saved(id)["tries"] = int(saved(id).get("tries", 0)) + 1
+	hud.hide_all()
+	hud.open(tr(str(def["name"])))
+	hud.show_run(0.0, 1, (run["gates"] as Array).size(), 0.0, rival.name_)
+	_result_t = 0.0
+
+
+## Lumi on the line, looking down the course, with a full boost.
+func _to_line() -> void:
+	var t: Transform3D = start_xf(run["id"], LANE_M * (1.6 if run["ride"] == "boat" else 1.0), 1.5)
+	if run["ride"] == "boat":
+		_mail().get("boat").call("carry", t.origin, -t.basis.z)
+	else:
+		lumi.place_on_sphere(t.origin + t.basis.y * (HoverSled.RIDE_LIFT if run["ride"] == "sled" else 0.0), -t.basis.z)
+		(so.cam as SphereCam).reset_frame(-t.basis.z)
+	lumi.sphere_motor.hv = Vector3.ZERO
+	lumi.boost_charge.refill()
+	so.set_input(false)
+
+
+func _physics_process(delta: float) -> void:
+	if run.is_empty():
+		return
+	if not is_instance_valid(lumi) or _busy():
+		_close(false)
+		return
+	match run["phase"]:
+		"count": _count(delta)
+		"race": _race(delta)
+		"home": _home(delta)
+
+
+func _count(delta: float) -> void:
+	run["count"] = float(run["count"]) - delta
+	lumi.sphere_motor.hv = Vector3.ZERO
+	var n: int = ceili(run["count"])
+	(run["rival"] as Rival).run(0.0, delta, lumi.global_position)
+	if n != int(run["said"]):
+		run["said"] = n
+		hud.count(str(n) if n > 0 else tr("Go!"))
+		Audio.play("blip" if n > 0 else "confirm", 0.9 if n > 0 else 1.2, -4.0)
+	if n <= 0:
+		run["phase"] = "race"
+		so.set_input(true)
+
+
+func _race(delta: float) -> void:
+	var t: float = float(run["t"]) + delta
+	run["t"] = t
+	if t > 0.9:
+		hud.count("")
+	var way: Way = _ways[run["id"]]
+	var p: Vector3 = lumi.global_position
+	var gates: Array = run["gates"]
+	var next: int = run["next"]
+	var rival: Rival = run["rival"]
+	rival.run(t, delta, p)
+	# How far he is: looked for between the last gate and a little past the next one.
+	var lo: float = float(gates[next - 1]["m"]) if next > 0 else 0.0
+	var hi: float = float(gates[next]["m"]) if next < gates.size() else way.length_m()
+	run["m"] = way.nearest_m(p, lo, hi)
+	_mats(p, delta)
+	if _through(next, p):
+		next += 1
+		run["next"] = next
+		if next > gates.size():
+			_finish(t)
+			return
+		Audio.play("ding", 0.94 + 0.012 * next, -9.0)
+		_light_next()
+	hud.show_run(t, next + 1, gates.size(), rival.clock_at(run["m"]) - t, rival.name_)
+	# Off the course for long, off the boat or the sled: the race is over.
+	var off: float = way.at(run["m"]).angle_to(p.normalized()) * way.radius
+	run["lost"] = float(run["lost"]) + delta if off > float(LOST_M[run["ride"]]) else 0.0
+	if float(run["lost"]) > 1.5:
+		hud.note(tr("Back to the course"), 0.6)
+	var ride_ok: bool = _aboard() if run["ride"] == "boat" else OrbitSites.of(world).sled.mounted == (run["ride"] == "sled")
+	if float(run["lost"]) > LOST_S or not ride_ok:
+		_close(false)
+		hud.open(tr("Race left"))
+		hud._clock.text = Hud.clock_text(t)
+		hud._gate.text = tr("Come back to the board to try again")
+		_result_t = 4.0
+	elif t > rival.total_s + LATE_S:
+		_lose(t)
+
+
+## Whether Lumi has just gone through a gate (or, after the last one, over the line).
+func _through(i: int, p: Vector3) -> bool:
+	var gates: Array = run["gates"]
+	var at: Vector3
+	var on: Vector3
+	var half: float = 8.4 if run["ride"] == "boat" else 4.4
+	if i < gates.size():
+		at = _v(gates[i]["at"])
+		on = _v(gates[i]["on"])
+		half = float(gates[i]["half"]) + (1.2 if run["ride"] == "boat" else 0.7)
+	else:
+		at = (_ways[run["id"]] as Way).at(0.0)
+		on = (_ways[run["id"]] as Way).ahead(0.0)
+	var v: Vector3 = p - at * p.length()
+	var past: float = v.dot(on)
+	var side: float = absf(v.dot(on.cross(at).normalized()))
+	var was: float = run["was"]
+	run["was"] = past
+	if absf(past) > 40.0 or was > 0.0 or past <= 0.0 or was < -12.0:
+		return false
+	if side <= half:
+		run["was"] = -99.0
+		return true
+	if side < half + 25.0:
+		hud.note(tr("Missed the gate"))
+		Audio.play("blip", 0.6, -6.0)
+	return false
+
+
+func _mats(p: Vector3, delta: float) -> void:
+	var wide: float = 3.4 if run["ride"] == "boat" else 1.9
+	for mat: Dictionary in run["mats"]:
+		mat["rest"] = maxf(0.0, float(mat["rest"]) - delta)
+		if float(mat["rest"]) > 0.0 or (p - (mat["at"] as Vector3)).slide(p.normalized()).length() > wide:
+			continue
+		mat["rest"] = 4.0
+		lumi.boost_charge.refill()
+		Audio.play("charge", 1.25, -8.0)
+		Vfx.burst("puff", mat["at"], Color(0.6, 0.93, 1.0, 0.6), 1.2)
+
+
+func _light_next() -> void:
+	var gates: Array = run["gates"]
+	var i: int = run["next"]
+	var light: Node3D = run["light"]
+	run["was"] = -99.0
+	if i < gates.size():
+		light.global_transform = _frame(_v(gates[i]["at"]), _v(gates[i]["on"]), run["ride"])
+		Props.spread(light, float(gates[i]["half"]))
+	else:
+		light.global_transform = start_xf(run["id"])
+		Props.spread(light, 8.4 if run["ride"] == "boat" else 4.4)
+	hud.point_to(light.global_position + light.global_basis.y * 2.0)
+
+
+func _finish(t: float) -> void:
+	var def: Dictionary = run["def"]
+	var rival: Rival = run["rival"]
+	var ahead: float = rival.total_s - t
+	var mine: Dictionary = saved(def["id"])
+	var record: bool = not mine.has("best") or t < float(mine["best"])
+	if record:
+		mine["best"] = snappedf(t, 0.01)
+	var first: bool = ahead >= 0.0 and not won(def["id"])
+	run["phase"] = "home"
+	run["won"] = ahead >= 0.0
+	hud.point_to(Vector3.INF)
+	(run["light"] as Node3D).visible = false
+	hud._clock.text = Hud.clock_text(t)
+	hud._gate.text = tr("You won! %.1f s ahead of %s") % [ahead, rival.name_] if ahead >= 0.0 else tr("%s was %.1f s faster") % [rival.name_, -ahead]
+	hud._gap.text = tr("Your best time") if record and int(mine["tries"]) > 1 else ""
+	hud._gap.add_theme_color_override("font_color", UITheme.GREEN)
+	if ahead >= 0.0:
+		Audio.play("fanfare", 1.0, -5.0)
+		rival.cheer()
+	else:
+		Audio.play("confirm", 0.8, -4.0)
+	if first:
+		mine["won"] = true
+		GameState.stats["race_%s" % def["id"]] = 1
+		GameState.stats["races_won"] = int(GameState.stats.get("races_won", 0)) + 1
+		_prize(def)
+	elif ahead < 0.0 and def.has("tip"):
+		EventBus.toast.emit(tr(str(def["tip"])), "hint")
+	_write_board(def)
+	ended.emit(def["id"], ahead >= 0.0, t)
+
+
+## The robot has long been home: Lumi is brought back to the line for another try.
+func _lose(t: float) -> void:
+	var def: Dictionary = run["def"]
+	var back: Transform3D = start_xf(run["id"], LANE_M * 1.6, 3.0)
+	if run["ride"] == "boat":
+		_mail().get("boat").call("carry", back.origin, -back.basis.z)
+	else:
+		lumi.place_on_sphere(back.origin + back.basis.y * 0.3, -back.basis.z)
+		(so.cam as SphereCam).reset_frame(-back.basis.z)
+	run["phase"] = "home"
+	run["won"] = false
+	hud.point_to(Vector3.INF)
+	hud._gate.text = tr("%s is home. One more try?") % (run["rival"] as Rival).name_
+	hud._gap.text = ""
+	if def.has("tip"):
+		EventBus.toast.emit(tr(str(def["tip"])), "hint")
+	ended.emit(def["id"], false, t)
+
+
+## After the finish: the robot comes in as well, then the gates are taken away.
+func _home(delta: float) -> void:
+	run["t"] = float(run["t"]) + delta
+	var rival: Rival = run["rival"]
+	rival.run(run["t"], delta, lumi.global_position)
+	run["over"] = float(run.get("over", 0.0)) + delta
+	if float(run["over"]) > 3.0:
+		_close(true)
+		_result_t = 5.0
+
+
+## Takes the course away. `keep`: the result stays on screen a while.
+func _close(keep: bool) -> void:
+	if run.is_empty():
+		return
+	if run["phase"] == "count":
+		so.set_input(true)
+	if _plough > 0.0 and _mail() != null and _mail().get("boat") != null:
+		_mail().get("boat").get("cfg")["plough_ms"] = _plough
+	_plough = 0.0
+	(run["rival"] as Node).queue_free()
+	(run["root"] as Node).queue_free()
+	run = {}
+	if not keep:
+		hud.hide_all()
+
+
+# --- What is to win ---------------------------------------------------------------------------------
+
+func _prize(def: Dictionary) -> void:
+	var prize: Dictionary = def["prize"]
+	if prize.has("head"):
+		var earned: Array = GameState.flags.get("style_earned", [])
+		var key: String = "head:%s" % prize["head"]
+		if not key in earned:
+			earned.append(key)
+		GameState.flags["style_earned"] = earned
+	if prize.has("flag"):  # a secret CD waits for it (data/songs.json, systems/tunes.gd)
+		GameState.flags[prize["flag"]] = true
+		Tunes.collect_secret_cds()
+	if prize.has("parts"):
+		GameState.add_currency(Currencies.PARTS, BigNum.from_float(float(prize["parts"])))
+	EventBus.toast.emit(tr("You won: %s") % tr(str(prize["name"])), "reward")
