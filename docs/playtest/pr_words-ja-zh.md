@@ -1,8 +1,10 @@
 Requested by Lucas
 
-NOT READY YET, needs a review: job C4, the Japanese texts, read from beginning to end two times. The work is finished, but the tests are still in the queue and have not run.
+NOT READY YET: job C4, the Japanese texts, read from beginning to end two times by its author and once more by a second helper. The work is finished. The tests on the last state have not run yet.
 
-No native speaker has read these texts, neither before nor now.
+Reviewed by a second helper: every changed line and every active text of the file was read. That changed 91 more lines, see "What the review changed".
+
+No native speaker has read these texts, neither before nor now. Both readers were AI helpers.
 
 **What was wrong**
 
@@ -15,7 +17,23 @@ No native speaker has read these texts, neither before nor now.
 
 **What changed**
 
-Only `locale/ja.po`: 283 lines. Only translated lines, never their order. The branch name still says zh, but no Chinese line is changed here. Chinese is on its own branch.
+Only `locale/ja.po`: 367 lines. Only translated lines, never their order. The branch name still says zh, but no Chinese line is changed here. Chinese is on its own branch.
+
+**What the review changed**
+
+| What | Before | After |
+|---|---|---|
+| Continue, on the button and in the text that names it | つづきから, 続ける | つづける |
+| Play, Build, Launch on buttons | あそぶ, 建造, 発射 | プレイ, 作る, 発進 |
+| yard (was still a garden, a square or a workshop in 13 lines) | 庭, 広場, 作業場 | ヤード |
+| Tidewell's ferry (Rime's small lake ferry stays 渡し船) | 渡し船 | フェリー |
+| the keeper of the glasshouse, and the diary | 栽培係, 栽培日記 | 温室番, 温室番の日記 |
+| the potters of Anvil | 焼き物屋 | 陶工 |
+| robots in descriptions | …ロボ | …ロボット |
+| Old Barrel (it is an oil drum) | 古いたる | 古いドラム缶 |
+| %d:%02d h (play time) | %d:%02d時間 | %d時間%02d分 |
+| Launch home (the Japanese word was the one for firing a rocket or a gun) | ふるさとへ発射 | 故郷へ飛び立つ |
+| Any order will do. (sounded like "who cares") | 順番はどうでもいいよ。 | どの順番でもいいよ。 |
 
 **The 20 worst lines**
 
@@ -68,11 +86,11 @@ Only `locale/ja.po`: 283 lines. Only translated lines, never their order. The br
 
 **How it was tested**
 
-- With a small script outside the game, on the final file: no text is empty, and placeholders, tags, key signs and line breaks fit the English. Every character is in the game's font.
-- The same script on the file before the last two small wordings: no old wording from `tools/words/polish` comes back.
+- With a small script outside the game, on the final file: no text is empty, the order of the entries is the old one, and placeholders, tags, key signs and line breaks fit the English. No new wording is one that `tools/words/polish` would replace.
 - `git diff`: only lines of translations changed.
 - A trial merge with the newest `team/update-one` had no conflict.
+- `test_l10n`, `test_l10n_fmt`, `test_ui_fit` and `test_bughunt_language_switch` are in the queue and have not run yet.
 
-UNTESTED: `test_l10n`, `test_l10n_fmt`, `test_ui_fit` and `test_bughunt_language_switch` are in the queue and have not run. Nothing was looked at in the running game, so a longer line could still be too wide on a button.
+UNTESTED: nobody has seen these texts drawn in the running game, so a longer line could still be too wide on a button. Look first at the title menu (つづける, プレイ), the Bot Bay (作る), the rocket (発進, ドライブを作る) and the play time on a profile card (%d時間%02d分).
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
