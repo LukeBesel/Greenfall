@@ -231,6 +231,75 @@ func test_the_fuses() -> void:
 	assert_eq(_night.part(), "line1")
 
 
+func _all_fuses() -> void:
+	for amps: int in [20, 60, 10]:
+		_night._take_fuse(amps)
+		_night._use_box((_night.cfg["boxes"] as Array).map(func(a: Variant) -> int: return int(a)).find(amps))
+
+
+## Hangs the first pylons of the way, walks on with the end in his hand, and there the game is saved and loaded.
+func _lay_line_with_a_save(pylons: int) -> void:
+	_put(_night._cable().end)
+	_night._take_end()
+	var way: Array[String] = _night._cable().plan()
+	for p: String in way.slice(0, pylons):
+		_hang(p)
+	_go(_night._cable().pylons[way[pylons - 1]].lerp(_night._cable().pylons[way[pylons]], 0.4))
+	var before: Array = [_night.part(), _night.line_now(), _hung(), _night._cable().hung.duplicate()]
+	var left: float = _night._cable().left()
+	assert_true(_night.carrying())
+	_through_a_save()
+	assert_eq([_night.part(), _night.line_now(), _hung(), _night._cable().hung.duplicate()], before, "the half laid cable")
+	assert_almost_eq(_night._cable().left(), left, 0.1, "as many metres on the drum")
+	_lay_line()
+
+
+## From the first fuse to the lit streets, with a load wherever a player is likeliest to stop.
+func test_the_whole_chapter_in_one_go() -> void:
+	_open("fuses")
+	_all_fuses()
+	assert_eq(_night.part(), "line1")
+	_lay_line_with_a_save(1)
+	assert_eq(_night.part(), "street")
+	_play_board(_never)
+	assert_eq(_night.part(), "line2")
+	_lay_line_with_a_save(2)
+	assert_eq(_night.part(), "share")
+	_play_board(func() -> bool: return _night.board.running() >= 2 and _night.board.settled())
+	_night._stand_up()
+	_through_a_save()
+	_play_board(_never)
+	assert_eq([_night.part(), _night.line_now()], ["line3", "line3"])
+	_lay_line_with_a_save(1)
+	assert_eq(_night.line_now(), "line4")
+	_lay_line_with_a_save(1)
+	assert_eq(_night.part(), "on")
+	for p: Array in Night.PARTS.slice(0, 6):
+		assert_eq(int(GameState.stats[p[1]]), p[2], "the card's %s" % p[0])
+	_night._throw_main()
+	var film: Cine = _night.get_children().filter(func(n: Node) -> bool: return n is Cine)[0]
+	assert_eq(_night.part(), "on", "who leaves during the film sees it again")
+	film.skipped = true
+	await wait_until(func() -> bool: return not _night._busy, 15.0)
+	assert_eq(_night.part(), "", "skipped or not, it is done")
+	assert_true(_night.done("lit"))
+	assert_true((_world.patch.input as PlayerInput).enabled, "he has the controls back")
+	_through_a_save()
+	assert_eq(_night.part(), "")
+
+
+## A save that was past the chapter before it came: the card never asks, the substation waits all the same.
+func test_who_was_past_it_can_still_play_it() -> void:
+	_open("fuses")
+	_world.objectives.step = _world.objectives.chain.size()
+	assert_lt(int(_night.trail.call("steps_until", Night.FIRST)), 0, "his card is past it")
+	assert_eq(_night.part(), "fuses")
+	assert_true((_night.lines["line1"] as Night.Cable).hung.is_empty(), "nothing hangs yet")
+	_all_fuses()
+	_lay_line()
+	assert_eq(_night.part(), "street")
+
+
 func test_every_line_and_board_one_after_the_other() -> void:
 	_open("line1")
 	_lay_line()

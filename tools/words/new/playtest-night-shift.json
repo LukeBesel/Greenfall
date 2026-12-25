@@ -765,7 +765,7 @@
   "fr": "Les lampes, c'est facile. Les moteurs sont gourmands au démarrage et polis ensuite.",
   "ja": "明かりは簡単だよ。モーターは、動き始めだけ食いしんぼうで、あとは行儀がいい。",
   "pt_BR": "Lâmpadas são fáceis. Motores são gulosos ao ligar e educados depois.",
-  "zh_CN": "灯好办。电机刚启动时贪心，之后就很有礼貌了。"
+  "zh_CN": "灯好办。电机刚启动时要得很多，之后就很有礼貌了。"
  },
  "It holds. I'll leave the main switch off until every street has its cable. Then we do it properly.": {
   "de": "Es hält. Den Hauptschalter lasse ich aus, bis jede Straße ihr Kabel hat. Dann machen wir es richtig.",
@@ -883,7 +883,7 @@
   "de": "Um Strom zu sparen, wird ab heute Nacht in dieser Reihenfolge abgeschaltet:\n\n1. Die Straßenlampen\n2. Das Waschhaus\n3. Der Tanzsaal\n4. Die Häuser\n\nDie Zentrale steht nicht auf dieser Liste.\n\nDie Nachtschicht bringt bitte ihr eigenes Licht mit.\n\n(Darunter, mit Bleistift: Haben wir. Es war sehr hübsch. Ihr hättet runterkommen und es euch ansehen sollen.)",
   "es": "Para ahorrar corriente, desde esta noche se apagará lo siguiente, en este orden:\n\n1. Las farolas\n2. El lavadero\n3. El salón de baile\n4. Las casas\n\nLa oficina central no está en esta lista.\n\nSe ruega al turno de noche que traiga su propia luz.\n\n(Debajo, a lápiz: La trajimos. Era muy bonito. Tendríais que haber bajado a verlo.)",
   "fr": "Pour économiser le courant, seront éteints dès ce soir, dans cet ordre :\n\n1. Les réverbères\n2. Le lavoir\n3. Le dancing\n4. Les maisons\n\nLe siège ne figure pas sur cette liste.\n\nL'équipe de nuit est priée d'apporter sa propre lumière.\n\n(Dessous, au crayon : On l'a fait. C'était très joli. Vous auriez dû descendre voir.)",
-  "ja": "節電のため、今夜から次の順に電気を止めます。\n\n1. 街灯\n2. 洗濯場\n3. ダンスホール\n4. 住宅\n\n本社はこの表に含まれません。\n\n夜勤の者は、各自で明かりを持参すること。\n\n（下に鉛筆で：持ってきたよ。とてもきれいだった。見に下りてくればよかったのに。）",
+  "ja": "節電のため、今夜から次の順に電気を止めます。\n\n1. 街灯\n2. 洗濯場\n3. ダンスホール\n4. 家々の明かり\n\n本社はこの表にありません。\n\n夜勤の者は、各自で明かりを持参すること。\n\n（下に鉛筆で：持ってきたよ。とてもきれいだった。見に下りてくればよかったのに。）",
   "pt_BR": "Para economizar corrente, a partir de hoje à noite serão desligados, nesta ordem:\n\n1. Os postes de luz\n2. A lavanderia\n3. O salão de dança\n4. As casas\n\nA sede não está nesta lista.\n\nPede-se ao turno da noite que traga sua própria luz.\n\n(Embaixo, a lápis: Trouxemos. Ficou muito bonito. Vocês deviam ter descido para ver.)",
   "zh_CN": "为节约用电，从今晚起按以下顺序停电：\n\n1. 路灯\n2. 洗衣房\n3. 舞厅\n4. 住房\n\n总部不在此列。\n\n请夜班人员自带照明。\n\n（下面用铅笔写着：我们带了。非常漂亮。你们真该下来看看。）"
  },
@@ -907,7 +907,7 @@
   "de": "Einlass um sieben. Es spielt die Tagschicht. Die Nachtschicht darf in Stiefeln kommen.\n\nDamen, Herren und alle anderen: eine Münze. Kinder: ein Lied.\n\nWenn das Licht ausgeht, haltet fest, mit wem ihr gerade tanzt, und wartet. Die Kapelle kann das Stück auch im Dunkeln.",
   "es": "Puertas a las siete. Toca el turno de día. El turno de noche puede venir con las botas puestas.\n\nDamas, caballeros y quien sea: una moneda. Niños: una canción.\n\nSi se va la luz, no sueltes a tu pareja de baile y espera. La banda se sabe la pieza a oscuras.",
   "fr": "Ouverture à sept heures. L'orchestre, c'est l'équipe de jour. L'équipe de nuit peut venir en bottes.\n\nDames, messieurs et tous les autres : une pièce. Enfants : une chanson.\n\nSi la lumière s'éteint, ne lâchez pas la personne avec qui vous dansez, et attendez. L'orchestre connaît l'air dans le noir.",
-  "ja": "開場は七時。演奏は日勤のみんな。夜勤の人は作業靴のままでどうぞ。\n\n紳士も淑女も、そのほかの方も：硬貨一枚。子ども：歌を一曲。\n\n明かりが消えたら、踊っている相手の手をはなさずに待つこと。楽団は暗やみでも演奏できます。",
+  "ja": "開場は夜の7時。演奏は日勤のみんな。夜勤の人は作業靴のままでどうぞ。\n\n男の人も女の人も、そのほかの方も：硬貨一枚。子ども：歌を一曲。\n\n明かりが消えたら、踊っている相手の手をはなさずに待つこと。楽団は暗やみでも演奏できます。",
   "pt_BR": "Portas às sete. A banda é o turno do dia. O turno da noite pode vir de botas.\n\nDamas, cavalheiros e quem mais vier: uma moeda. Crianças: uma canção.\n\nSe as luzes se apagarem, segure firme quem estiver dançando com você e espere. A banda sabe a música no escuro.",
   "zh_CN": "七点开门。乐队是白班的人。夜班的人可以穿着靴子来。\n\n女士、先生和其他各位：一枚硬币。孩子：一首歌。\n\n要是灯灭了，就拉住你的舞伴等一等。乐队摸黑也会奏这支曲子。"
  }
