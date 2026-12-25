@@ -3,6 +3,7 @@ extends GutTest
 ## laid out where Lumi can walk, played with E from the first flag to the whole band, kept over a save
 ## and paid once. How it looks and sounds in the game is not tested here.
 
+const PlanetSynth := preload("res://audio/planet_synth.gd")
 const Band := preload("res://planet/planets/tidewell/tide_band.gd")
 const Player := preload("res://planet/planets/tidewell/tide_band_player.gd")
 const Props := preload("res://planet/planets/tidewell/tide_band_props.gd")
