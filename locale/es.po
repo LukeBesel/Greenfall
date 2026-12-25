@@ -393,23 +393,23 @@ msgstr "Base mejorada: %s. Nuevo para construir: %s."
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Depurador de aire construido. Ahora el cielo se despeja más rápido."
 
-#: automation/outpost.gd:537
+#: automation/outpost.gd:541
 msgid "SCALE"
 msgstr "BÁSCULA"
 
-#: automation/outpost.gd:548
+#: automation/outpost.gd:552
 msgid "OUTPOST %d%s"
 msgstr "PUESTO %d%s"
 
-#: automation/outpost.gd:548
+#: automation/outpost.gd:552
 msgid "  ·  BIG SKIP"
 msgstr "  ·  GRAN CONTENEDOR"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:667
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "PUESTO %d  ·  ACTIVO"
 
-#: automation/outpost.gd:690
+#: automation/outpost.gd:694
 msgid "RECHARGE"
 msgstr "RECARGA"
 

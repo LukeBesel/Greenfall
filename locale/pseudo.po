@@ -390,23 +390,23 @@ msgstr "[Bàšé ûþĝŕàðéð: %s. Ñéŵ ţô bûîļð: %s. ~~~~~~~~~~]"
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "[Àîŕ Šçŕûbbéŕ bûîļţ. Ţĥé šķý çļéàŕš ƒàšţéŕ ñôŵ. ~~~~~~~~~~~~~]"
 
-#: automation/outpost.gd:537
+#: automation/outpost.gd:541
 msgid "SCALE"
 msgstr "[ŠÇÀĻÉ ~]"
 
-#: automation/outpost.gd:548
+#: automation/outpost.gd:552
 msgid "OUTPOST %d%s"
 msgstr "[ÔÛŢÞÔŠŢ %d%s ~]"
 
-#: automation/outpost.gd:548
+#: automation/outpost.gd:552
 msgid "  ·  BIG SKIP"
 msgstr "  [·  BÎĜ ŠĶÎÞ ~~]"
 
-#: automation/outpost.gd:663
+#: automation/outpost.gd:667
 msgid "OUTPOST %d  ·  ONLINE"
 msgstr "[ÔÛŢÞÔŠŢ %d  ·  ÔÑĻÎÑÉ ~~~~]"
 
-#: automation/outpost.gd:690
+#: automation/outpost.gd:694
 msgid "RECHARGE"
 msgstr "[ŔÉÇĤÀŔĜÉ ~]"
 
