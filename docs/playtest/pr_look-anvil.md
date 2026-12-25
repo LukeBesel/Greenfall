@@ -8,7 +8,7 @@ Requested by Lucas
 
 **What is new**
 - Lamps on restored land get reach and energy by how high they hang, at most those of a base's lamp post. They follow the sun now: before, they burned as bright at noon.
-- Molten slag lights its banks: two lights a base, three on the higher settings at The Pour and Blackglass Cut. The Light renderer draws at most eight lamps on one mesh, so the site's own lamps and the slag's together stay at six; the player's machines and Lumi come on top. They have no shadows, end at 48 m, are dimmed by day together with the yard's lamps, and fade as the slag cools.
+- Molten slag lights its banks. In ruins: two lights a base, three on the higher settings at The Pour and Blackglass Cut. After the first repair: one. From the third stage on: none, the base has its own lamps by then (8 to 11 that reach the ground, as before). The Light renderer draws at most eight lamps on one mesh, so the slag only gets a light while the site has fewer than six; the player's machines and Lumi come on top. The slag's lights have no shadows, end at 48 m, are dimmed by day together with the yard's lamps, and fade as the slag cools.
 - Embers rise from the slag (14 on Low), and The Pour, whose furnace is the last one still running, smokes from its chimney (not on Low). Both go with the heat.
 - Slag now looks as if it cools: it flows slower and stops, closes to grey basalt, and a net of fine cracks glows in fewer and fewer places. Before, it still slid along as a black crust when it was cold. The plates in the pools are round now; they were stretched four times.
 - Grass and small flowers come back along the banks of cooled slag. No meadow grows in the slag any more.
@@ -24,10 +24,17 @@ Requested by Lucas
 - No new shader files, no new words, no change to saves: everything follows from a base's stage and restoration.
 
 **How it was tested**
-- Not finished yet.
+- Reviewed by a second helper, by reading only. Repaired after it: lamps that burned at noon, one light where the text said two, a test that measured on the slag and not on the bank, no room left for the player's own lamps, grass through The Pour's paving, streaks on the tap hole.
+- Tests on commit d52bd4e6c, merged onto `team/update-one` b1e8dd474 together with eleven other branches: import without a fault, then 129 tests, 0 failed. test_anvil_heat 9, test_anvil_outskirts 22, test_anvil_look 6, test_anvil_hubs 10, test_anvil_finish 27, test_planet_anvil 14, test_hub_sites 19 (one shows only this laptop's known texture warnings), test_shader_preheat 12, test_live_layers 2, test_planet_files 8.
 
 **UNTESTED**
 - How any of it looks. Nobody has seen it drawn: no lamp, no slag, no smoke, no crack. The shaders have not been compiled by a graphics card yet.
+- One line of `anvil_lava.gdshader` (how the cracks lie on the upright tap hole) was changed after those tests.
+- That the new lamp tests in test_anvil_outskirts fail without the repair: that run is still waiting.
+- The repairs after the review have not been read by a second helper yet.
 - Speed on a laptop with built-in graphics.
+
+**Where to look**
+- The Pour in ruins, at night, on Low: the bank of the slag by the tap.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

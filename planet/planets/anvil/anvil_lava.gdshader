@@ -50,7 +50,8 @@ float vn(vec2 p) {
 }
 
 void vertex() {
-	mp = vec2(VERTEX.x + VERTEX.y, VERTEX.z);  // runs and pools are level; the tap hole stands upright
+	// Runs and pools are level (y hardly counts); the tap hole is upright, its mouth at -x: there y takes over.
+	mp = vec2(VERTEX.x + VERTEX.y * 1.7, VERTEX.z);
 }
 
 void fragment() {
