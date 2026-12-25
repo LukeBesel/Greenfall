@@ -703,6 +703,13 @@ static func _open_rocket(so: SliceOrbit) -> void:
 		if p.prompt == os_.rocket_prompt():
 			break
 		_stand(so, p, xf * off, xf.origin)
+		# Put down at a base he was far from: it goes up over many frames, and its rocket answers when it stands.
+		for k: int in 120:
+			var base: SitePrefab = os_.sm.prefab(os_.rocket_site())
+			if base != null and base.is_built:
+				break
+			await so.w.get_tree().create_timer(0.25, true, false, true).timeout
+			_stand(so, p, xf * off, xf.origin)
 		await so.w.get_tree().create_timer(0.3, true, false, true).timeout
 		if _answer_box(so.w.get_tree()):
 			await _frames(so.w.get_tree(), 20)
