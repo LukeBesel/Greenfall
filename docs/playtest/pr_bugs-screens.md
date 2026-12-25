@@ -64,6 +64,7 @@ the game.
   still says "Press E": `data/parcels/anvil_ice.json:33`, `data/parcels/rime_moss.json:36`,
   `data/parcels/tidewell_lens.json:25` and `:44`. The card already turns `{interact}` into the right key
   (`Objectives.glyphs`). The translations have the same letter in them and must change with it.
+  `tests/test_keys_in_text.gd` misses them because it does not look at names that end in `_why`.
 - **Films name keys that were changed.** Move Back and Pause off Esc, then watch a film: the hint still
   says "Esc  skip", and Esc does nothing (`story/story_pause.gd:36` and `:48`). The hints with "/ Esc" in
   `story/tv_broadcast.gd:140`, `story/vision_player.gd:107` and
