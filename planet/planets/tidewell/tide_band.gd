@@ -35,7 +35,6 @@ const TO_SEA: float = 0.2  # so many hex sizes from the middle of its hex toward
 const CLEAR_M: float = 7.0  # free of other things to use, round the stage
 const CARRY_UP_M: float = 1.15
 const CARRY_SIZE: float = 0.7
-
 const BARE_M: float = 5.0  # nothing is planted or grows so near the middle of the stage
 
 
@@ -64,6 +63,7 @@ var _seats: Array[Node3D] = []
 var _bounce: Array[float] = []
 var _stand: Node3D
 var _chair: Node3D
+var _turning: bool = false
 var _gull: Node3D
 var _lights: Node3D
 var _finds: Dictionary = {}  # instrument -> its place in the trash
@@ -222,8 +222,8 @@ static func _point(place: Array) -> Vector3:
 
 # --- Laying it out, once ------------------------------------------------------------------------------
 
-## {stage, spots, got, set}, empty where the island has no room. One reach test a frame: each floods
-## the ground round its point.
+## {stage, spots, home: the instruments there was no place for}, empty where the island has no room.
+## One reach test a frame: each floods the ground round its point.
 func _plan() -> Dictionary:
 	var field: SphereField = _field()
 	var reach: TargetReach = TargetReach.for_field(field)
@@ -267,8 +267,7 @@ func _plan() -> Dictionary:
 	var spots: Array = await _plan_spots(field, reach, _ways(field, region, [_hex_of(stage)] as Array[int]), taken, stage)
 	if spots.size() < LEAST:
 		return {}
-	var home: Array = range(spots.size(), COUNT)  # a small island: the wind left these on their hooks
-	return {"stage": stage, "spots": spots, "got": home, "set": home.duplicate()}
+	return {"stage": stage, "spots": spots, "home": range(spots.size(), COUNT)}  # a small island: the wind left those on their hooks
 
 
 func _plan_spots(field: SphereField, reach: TargetReach, near: Dictionary, taken: Dictionary, stage: Array) -> Array:
@@ -415,6 +414,8 @@ func _is_crowded(at: Vector3, m: float) -> bool:
 
 func _arrive() -> void:
 	_busy = true
+	if peek().has("stage") and not _fits(_field(), peek()["stage"]):
+		state().erase("stage")  # a globe built anew: other hexes, so other places; what is found stays found
 	if not peek().has("stage"):
 		var found: Dictionary = await _plan()
 		if not _is_here():
@@ -424,10 +425,20 @@ func _arrive() -> void:
 			_no_room = true
 			_busy = false
 			return
-		state().merge(found, true)
+		state()["stage"] = found["stage"]
+		state()["spots"] = found["spots"]
+		for k: int in found["home"]:
+			_add("got", k)
+			_add("set", k)
 		print("[tw-band] the stage and %d places" % (found["spots"] as Array).size())
 	_set_up()
 	_busy = false
+
+
+## Whether a saved place still lies in the hex it was saved with.
+static func _fits(field: SphereField, place: Array) -> bool:
+	var c: int = _hex_of(place)
+	return c >= 0 and c < field.hex_count() and not field.is_water(c) and field.hex_center(c).distance_to(_point(place)) < field.hex_size * 1.5
 
 
 func _set_up() -> void:
@@ -465,7 +476,7 @@ func _set_up() -> void:
 	_stage.add_child(_chair)
 	var use: Interactables = _use()
 	use.mark_build(use.register(_stand, STAND_M, _stand_prompt, _use_stand, _stage_clean), true, INF, func() -> bool: return not carried().is_empty())
-	use.register(_chair, CHAIR_M, _chair_prompt, _use_chair, _stage_clean)
+	use.register(_chair, CHAIR_M, _chair_prompt, _use_chair, func() -> bool: return _stage_clean() and not _turning)
 	var got: Array[int] = listed("got")
 	var spots: Array = peek()["spots"]
 	for k: int in spots.size():
@@ -535,6 +546,7 @@ func _leave() -> void:
 	_pile = null
 	_seats.clear()
 	_bounce.clear()
+	_turning = false
 	_up = false
 
 
@@ -735,12 +747,14 @@ func _use_chair() -> void:
 ## Round it goes: on the other side there is another letter, and a gull has been waiting for the seat.
 func _turn_chair() -> void:
 	state()["chair"] = true
+	_turning = true
 	Audio.play("sweep", 0.8, -6.0)
 	var chair: Node3D = _chair
 	var turn: Tween = chair.create_tween()
 	turn.tween_property(chair, "rotation:y", PI, 0.9).set_trans(Tween.TRANS_SINE)
 	turn.tween_interval(0.3)
 	turn.tween_callback(func() -> void:
+		_turning = false
 		_read(Words.chair_after())
 		_land_gull())
 

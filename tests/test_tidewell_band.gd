@@ -252,6 +252,17 @@ func test_a_finished_band_is_there_after_loading_and_pays_nothing_more() -> void
 	back.player.stop()
 
 
+## A save whose globe was built anew points at hexes that are elsewhere now.
+func test_places_that_do_not_fit_the_globe_are_laid_out_again_and_nothing_found_is_lost() -> void:
+	GameState.flags[Band.KEY] = {"stage": [0.0, -300.0, 0.0, 999999.0], "spots": [], "got": [0.0, 1.0], "set": [1.0], "paid": false}
+	var w := _island(4)
+	var band: Quay = await _band(w)
+	assert_true(Band._fits(w.field, Band.peek()["stage"]))
+	assert_eq(Band.listed("set"), [1] as Array[int])
+	assert_eq(Band.carried(), [0] as Array[int])
+	assert_eq(band._finds.keys(), [2, 3, 4])
+
+
 func test_flying_off_takes_it_down_and_coming_back_puts_it_up() -> void:
 	var w := _island(4)
 	var band: Quay = await _band(w)
