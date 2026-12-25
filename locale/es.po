@@ -635,31 +635,31 @@ msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 
-#: fauna/fauna.gd:2681
+#: fauna/fauna.gd:2793
 msgid "E   pet %s"
 msgstr "E   acariciar a %s"
 
-#: fauna/fauna.gd:2682
+#: fauna/fauna.gd:2794
 msgid "E   pet the cat"
 msgstr "E   acariciar al gato"
 
-#: fauna/fauna.gd:2740
+#: fauna/fauna.gd:2852
 msgid "E   scatter crumbs for the birds"
 msgstr "E   echar migas a los pájaros"
 
-#: fauna/fauna.gd:2788
+#: fauna/fauna.gd:2900
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Los pájaros han decidido que eres de fiar. Bolsa de migas añadida a tu Colección."
 
-#: fauna/fauna.gd:2844
+#: fauna/fauna.gd:2971
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La gata ha decidido que eres suyo. Te presento a %s. Ahora vive en esta base."
 
-#: fauna/fauna.gd:3276 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nuevo avistamiento: %s. Ya está en el Códice."
 
-#: fauna/fauna.gd:3365 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3491 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto hecha: %s. Está en tu Colección."
 

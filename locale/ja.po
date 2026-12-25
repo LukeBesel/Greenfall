@@ -635,31 +635,31 @@ msgstr "ベーラーがまだない。収納のゴミをゴミ箱へ運ぼう。
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "ゴミ箱に入れられるのはベールだけになったよ。[%s]でベールを作って、はかりにのせよう。"
 
-#: fauna/fauna.gd:2681
+#: fauna/fauna.gd:2793
 msgid "E   pet %s"
 msgstr "E   %sをなでる"
 
-#: fauna/fauna.gd:2682
+#: fauna/fauna.gd:2794
 msgid "E   pet the cat"
 msgstr "E   ネコをなでる"
 
-#: fauna/fauna.gd:2740
+#: fauna/fauna.gd:2852
 msgid "E   scatter crumbs for the birds"
 msgstr "E   鳥にパンくずをまく"
 
-#: fauna/fauna.gd:2788
+#: fauna/fauna.gd:2900
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレクションに追加した。"
 
-#: fauna/fauna.gd:2844
+#: fauna/fauna.gd:2971
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%sだよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:3276 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3403 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
-#: fauna/fauna.gd:3365 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3491 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "写真を撮った：%s。コレクションに入ったよ。"
 
