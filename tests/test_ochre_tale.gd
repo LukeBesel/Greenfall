@@ -146,7 +146,8 @@ func test_every_step_that_tells_something_is_heard() -> void:
 		assert_has(ids, id, "%s is a step on the card" % id)
 
 
-func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() -> void:
+## Juno is along, and the card stands on the dark road to Slag Dunes.
+func _on_the_dune_road() -> World:
 	Glim.set_found()
 	GameState.flags["glim_repaired"] = true
 	var w := _world()
@@ -158,13 +159,40 @@ func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() ->
 	o.revealed = true
 	o.chain = _steps().filter(func(d: Dictionary) -> bool: return str(d["id"]) == "ochre_road_slag")
 	w.objectives = o
+	return w
+
+
+## The bar is free again, a good while later.
+func _later() -> void:
+	Subtitles.current.clear()
+	Subtitles.current._clock += Subtitles.PACE_WINDOW_S + 1.0
+
+
+func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() -> void:
+	var w := _on_the_dune_road()
 	var note: String = tr(str(_juno().get("ochre_road_slag", "")))
 	assert_ne(note, "")
 	assert_eq(_settle(GuideVoice.new(), w), [note])
-	bar.clear()
-	bar._clock += Subtitles.PACE_WINDOW_S + 1.0
+	_later()
 	GameState.flags["glim_guide"] = JSON.parse_string(JSON.stringify(GameState.flags["glim_guide"]))
 	assert_eq(_settle(GuideVoice.new(), w), [], "once")
+
+
+## "Show me the way" and the tip for a player who is lost: a note from Sam is no answer to either.
+func test_who_asks_for_the_way_hears_the_job_and_the_note_still_comes() -> void:
+	var w := _on_the_dune_road()
+	var job: String = Objectives.texts(w.objectives.current())[1]
+	var note: String = tr(str(_juno().get("ochre_road_slag", "")))
+	assert_ne(job, "")
+	assert_eq(GuideVoice.new().say_again(w), job, "asked before the note came")
+	_later()
+	assert_eq(_settle(GuideVoice.new(), w), [note], "the note is not lost")
+	_later()
+	assert_eq(GuideVoice.new().say_again(w), job, "asked after it")
+	_later()
+	assert_eq(GuideVoice.new().say_again(w, true), (job + " " + Objectives.ask_tip()).strip_edges(), "nobody asked")
+	_later()
+	assert_eq(_settle(GuideVoice.new(), w), [], "and the note is not told twice")
 
 
 # --- OH-7's new log -------------------------------------------------------------------------------
