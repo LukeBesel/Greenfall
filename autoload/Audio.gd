@@ -413,6 +413,7 @@ var _caption_at: Vector3 = Vector3.INF
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
+	_sync_world_pause()  # a screen that has just stopped the game: what it plays now is its own, not held with the world
 	var key: String = sound if tag == "" else tag + ":" + sound
 	_fetch(sound)
 	var list: Array = _sounds.get(key, _sounds.get(sound, []))
@@ -1182,6 +1183,7 @@ func _process(delta: float) -> void:
 		_loading_music_muted = loading
 		apply_volumes()  # silence both the synth's existing tails and the CD player
 	if _world_paused:
+		game_t += delta  # a menu's sounds have their gaps too: with the clock still, each was heard only once
 		_music_last_us = Time.get_ticks_usec()
 		return
 	_turn_play(Time.get_ticks_msec() * 0.001)
