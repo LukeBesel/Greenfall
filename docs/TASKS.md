@@ -26,16 +26,17 @@
 - Intel MacBooks: the graphics hang (**open launch blocker**; PRs 180, 258 and 269) and long runs.
 - Cloud threads: planets 2 to 5, their texts, looks, bug hunt, the whole-game play, QA.
 
-**State on 24 December, 18:30 UTC: ready to play on the Mac, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
-- `team/lead` is `ce28a6d89` plus documents. Lucas's Mac app in `Play Greenfall` is built from `ce28a6d89`; the one before, `8d898c5f0`, is in `Previous Mac app`.
-- Fixed in it: a save at Gantry Works could crash the game while loading on Low, every save failed on Windows (from `08de3fc22` on), the first start could freeze on the loading picture, and an automatic restart skipped the title.
-- `Windows test build/Greenfall-windows-ce28a6d8 - UNTESTED on Windows.zip` waits for the Dell. Hand it out only after that. The broken older ones are in `broken - saves fail`.
-- Lucas, 23 Dec: finish soon, no more helpers. From now on only real bugs: crashes, getting stuck, lost progress, unreadable or broken screens. docs/FINISHED.md lists what is still open.
+**State on 25 December, 01:30 UTC: ready to play on the Mac, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
+- `team/lead` is `ce28a6d89` plus documents. New work goes into `team/update-one` as small PRs; the thread "Put together the first update" merges them.
+- Lucas's Mac app in `Play Greenfall` is `f7eff10b7` from `team/update-one`; the one before, `5729f44c0`, is in `Previous Mac app`. Saves from before each update are in `Save copies`.
+- The Dell passed `ce28a6d89` on Windows. In `Windows test build`, `5729f44c` and `f7eff10b` are UNTESTED on Windows. The broken older ones are in `broken - saves fail`.
+- Lucas, 24 Dec: keep improving the game, the Dell with many helpers (docs/PLAYTEST_TASKS.md, 111 jobs), this Mac with few. docs/FINISHED.md lists what is still open.
+- Waiting to be merged from this Mac: PR 399 (posts, lamps and bare trees no longer hide Lumi).
 - **The loading screen stays as it is** (Lucas, 23 Dec: "I liked how it has been"): `ui/loading_screen.gd`.
 - Left out on purpose: `team/wip-first-arrival-two` and PRs 180, 269, 273 and 274.
 - Not confirmed by eye: far shacks on Tidewell (PR 355), and Rime's lake ice on ground a story chapter cleared.
 
-**Exact next step:** the Dell tests an exported build of `ce28a6d89` (docs/PLAYTEST_TASKS.md, first part). When it passes, take UNTESTED out of the zip's name and cross off docs/FINISHED.md. Real bugs only.
+**Exact next step:** the Dell tests the newest `team/update-one` on Windows. When a version passes, take UNTESTED out of its zip's name and update docs/FINISHED.md. The Dell cannot open pull requests: their texts are in `docs/playtest/pr_<name>.md` on its branches, and the lead opens them.
 
 **A batch, step by step:** merge the ready PRs onto team/lead in a snapshot, import, run the whole unit suite and `tools/check_exit.sh`, look at pictures of what changed, then fast-forward team/lead. Never push main or a claude/ branch: that publishes a release.
 
