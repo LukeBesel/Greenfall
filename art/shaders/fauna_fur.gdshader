@@ -84,7 +84,7 @@ vec3 relief(vec3 n, vec3 at, vec2 uv, vec3 m) {
 // where their strokes still show, colours a step towards their own grey.
 vec3 sunlit(vec3 a, float gloss) {
 	float l = dot(a, vec3(0.2126, 0.7152, 0.0722));
-	return mix(vec3(l), a, mix(0.72, 1.0, gloss)) * mix(1.0, 0.62, smoothstep(0.0, 0.5, l) * (1.0 - gloss));
+	return mix(vec3(l), a, mix(0.72, 1.0, gloss)) * mix(1.0, 0.72, smoothstep(0.0, 0.5, l) * (1.0 - gloss));
 }
 
 void fragment() {

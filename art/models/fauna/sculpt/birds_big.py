@@ -123,21 +123,21 @@ def crane_fly():
 
 # ------------------------------------------------------------------ flamingo
 def _flamingo():
-	pink, deep, black = rgb("b87b70"), rgb("a8453a"), rgb("19151a")
+	pink, deep, black = rgb("d0766f"), rgb("b93a34"), rgb("19151a")
 
 	def folded(M, s, t, f):
-		c = mix(fill(M["p"], rgb("b5695e")), deep, f["edge"] * 0.35 + 0.35 * sstep(0.35, 0.1, s))
-		return mix(c, rgb("bb8378"), sstep(0.7, 0.9, s) * 0.8)
+		c = mix(fill(M["p"], rgb("cd6460")), deep, f["edge"] * 0.35 + 0.35 * sstep(0.35, 0.1, s))
+		return mix(c, rgb("d8908a"), sstep(0.7, 0.9, s) * 0.8)
 
 	def spread(M, u, span, above, f):
-		return mix(mix(fill(M["p"], deep), rgb("b5695e"), sstep(0.3, 0.8, u)), rgb("c08a80"), f["edge"] * 0.4)
+		return mix(mix(fill(M["p"], deep), rgb("cd6460"), sstep(0.3, 0.8, u)), rgb("d8908a"), f["edge"] * 0.4)
 
 	def coat(M):
 		p = M["p"]
-		return mix(fill(p, pink), rgb("bd8b81"), M["ns"](14) * 0.8) * (1 - 0.06 * M["head"])[:, None]
+		return mix(fill(p, pink), rgb("dc9890"), M["ns"](14) * 0.8) * (1 - 0.06 * M["head"])[:, None]
 
 	def bill_col(M, bl):
-		c = mix(fill(M["p"], rgb("b9a49a")), rgb("b9695e"), sstep(0.25, 0.5, bl[0]) * 0.7)
+		c = mix(fill(M["p"], rgb("b9a49a")), rgb("cc6a62"), sstep(0.25, 0.5, bl[0]) * 0.7)
 		c = mix(c, black, sstep(0.60, 0.66, bl[0]))
 		return mix(c, c * 0.45, sstep(0.13, 0.05, np.abs(bl[1] + 0.1))), np.zeros(len(M["p"]))
 	return {"id": "flamingo", "voxel": 0.0042, "tris": 2500, "tex": 512, "k": 0.03, "relief": 0.4, "thick": 0.0018,
@@ -145,10 +145,10 @@ def _flamingo():
 		"neck": ([(0.8900, -0.1200), (0.9300, -0.2050), (1.0200, -0.2150), (1.1200, -0.1550), (1.2300, -0.1150), (1.3300, -0.1350), (1.3850, -0.1900)], [0.0500, 0.0310, 0.0250, 0.0225, 0.0215, 0.0210, 0.0230]), "pivot": (0.900, -0.130), "neck_r": 0.06, "neck_flow": -1.0,
 		"head": ((1.3850, -0.2220), (0.0270, 0.0310, 0.0440), 14),
 		"bill": [([(1.3780, -0.2580), (1.3670, -0.2880), (1.3370, -0.3130), (1.2980, -0.3160)], [0.0230, 0.0225, 0.0195, 0.0060], (0.72, 1.0))], "bill_col": bill_col, "bill_edge": 0.0015,
-		"eye": {"at": (0.0232, 1.3910, -0.2370), "r": 0.0062, "iris": "c0a430", "pupil": 0.80}, "lid": rgb("a86a60"),
+		"eye": {"at": (0.0232, 1.3910, -0.2370), "r": 0.0062, "iris": "c0a430", "pupil": 0.80}, "lid": rgb("c07068"),
 		"leg": {"hip": (0.0350, 0.8000, 0.0150), "ankle": (0.0360, 0.4300, 0.0330), "foot": (0.0360, 0.0100, 0.0120), "r": 0.0085, "thigh": 0.0280, "toe": 0.0780, "toe_r": 0.0070, "web": True, "back": 0},
-		"leg_col": rgb("b0645c"), "coat": coat,
-		"fold": {"a": (0.0700, 0.8800, -0.0600), "b": (0.0430, 0.8180, 0.1700), "thick": 0.0240, "deep": 0.0660, "k": 0.007, "tip": 0.055, "w": 0.0360}, "folded": folded, "foldf": solid(rgb("b5695e")),
+		"leg_col": rgb("c65c58"), "coat": coat,
+		"fold": {"a": (0.0700, 0.8800, -0.0600), "b": (0.0430, 0.8180, 0.1700), "thick": 0.0240, "deep": 0.0660, "k": 0.007, "tip": 0.055, "w": 0.0360}, "folded": folded, "foldf": solid(rgb("cd6460")),
 		"tail": {"at": (0.7980, 0.1550), "len": 0.080, "w": 0.0330, "n": 7, "spread": 9, "up": -22, "root_w": 0.0180}, "rect": solid(pink), "prim": solid(black, rgb("2a2024")), "sec": solid(black, rgb("2a2024")), "spread": spread}
 
 
@@ -164,7 +164,7 @@ def flamingo_rest():
 	d["head"] = ((0.9600, 0.0100), (0.0275, 0.0300, 0.0420), 30)
 	d["face"] = []
 	d["bill"] = [([(0.9450, 0.0420), (0.9250, 0.0650), (0.9020, 0.0800)], [0.0200, 0.0190, 0.0120], (0.75, 1.0))]
-	d["bill_col"] = lambda M, bl: (mix(fill(M["p"], rgb("b9a49a")), rgb("b9695e"), sstep(0.3, 0.8, bl[0]) * 0.7), np.zeros(len(M["p"])))
+	d["bill_col"] = lambda M, bl: (mix(fill(M["p"], rgb("b9a49a")), rgb("cc6a62"), sstep(0.3, 0.8, bl[0]) * 0.7), np.zeros(len(M["p"])))
 	d["eye"] = {**d["eye"], "at": (0.0238, 0.9660, 0.0130)}
 	d["pivot"] = (0.895, -0.120)
 	d["leg"] = {**d["leg"], "one": True, "hip": (0.0080, 0.8000, 0.0100), "ankle": (0.0030, 0.4300, 0.0250), "foot": (0.0000, 0.0100, 0.0060), "out": 0}
