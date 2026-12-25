@@ -921,7 +921,7 @@ msgstr "Il y a des pièces de fusée sur les deux rives. Commence de ce côté d
 msgid "Cross the bridge, Lumi. Your crew can bring the bales back."
 msgstr "Traverse le pont, Lumi. Ton équipe peut rapporter les balles."
 
-#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:569
+#: planet/bellford/bellford.gd:361 story/objectives.gd:2924 systems/glim/glim_guide.gd:574
 msgid "Let your crew lift heavy trash or buy Lift Strength II at the workbench."
 msgstr "Laisse les déchets lourds à ton équipe ou achète Force de levage II à l'établi."
 
@@ -1578,8 +1578,8 @@ msgid "Five tracks, five gardens. He built himself a railway station for vegetab
 msgstr "Cinq voies, cinq jardins. Il s'est construit une gare pour légumes."
 
 #: planet/planets/anvil/nine_words.gd:138
-msgid "One home. The bed was already dug. It was only waiting for the soil."
-msgstr "Un de rentré. Le carré était déjà creusé. Il n'attendait plus que la terre."
+msgid "One home. The bed was ready. It was only waiting for the soil."
+msgstr "Un de rentré. Le carré était prêt. Il n'attendait plus que la terre."
 
 #: planet/planets/anvil/nine_words.gd:139
 msgid "That was the last one. It is very quiet down there now. Nice quiet."
@@ -1598,8 +1598,8 @@ msgid "One line a night, for years. He never wrote down why. I think he didn't k
 msgstr "Une ligne par nuit, pendant des années. Il n'a jamais écrit pourquoi. Je crois qu'il ne savait pas que c'était de la gentillesse."
 
 #: planet/planets/anvil/nine_words.gd:149
-msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
-msgstr "Il y a plus de pots que de jardins sur cette liste. Il y a donc d'autres jardins. Trouvons-les."
+msgid "Three hundred pots, and only five gardens here. There must be more. Let's find them."
+msgstr "Trois cents pots, et seulement cinq jardins ici. Il doit y en avoir d'autres. Trouvons-les."
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "W A Y B I L L"
@@ -1649,7 +1649,7 @@ msgstr "Commande, trois cents pots"
 msgid ""
 "Three hundred flower pots, plain, with a hole in the bottom.\n"
 "\n"
-"Please press a number into each one, starting at 1.\n"
+"Please press a number into each one, starting at 216.\n"
 "\n"
 "What for: the customer would not say.\n"
 "Paid: in full, in very small coins, all counted.\n"
@@ -1658,12 +1658,12 @@ msgid ""
 msgstr ""
 "Trois cents pots de fleurs, simples, avec un trou au fond.\n"
 "\n"
-"Merci d'imprimer un numéro dans chacun, en commençant par 1.\n"
+"Merci d'imprimer un numéro dans chacun, en commençant par 216.\n"
 "\n"
-"Pour quoi faire : le client n'a pas voulu le dire.\n"
-"Payé : en totalité, en très petites pièces, toutes comptées.\n"
+"Pour quoi faire : le client n'a pas voulu le dire.\n"
+"Payé : en totalité, en très petites pièces, toutes comptées.\n"
 "\n"
-"Note pour l'équipe de nuit : laissez-les sur le quai. Il passe juste après minuit. Il n'aime pas qu'on le remercie."
+"Note pour l'équipe de nuit : laissez-les sur le quai. Il passe juste après minuit. Il n'aime pas qu'on le remercie."
 
 #: planet/planets/anvil/nine_words.gd:161
 msgid "E N G I N E   N I N E"
@@ -1677,7 +1677,7 @@ msgstr "Le carnet du conducteur"
 msgid ""
 "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
 "\n"
-"Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+"Night 2. Still dry. More water. Report tomorrow.\n"
 "\n"
 "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
 "\n"
@@ -1687,11 +1687,11 @@ msgid ""
 "\n"
 "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
 "\n"
-"Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+"Night 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you."
 msgstr ""
 "Nuit 1. Un jardin trouvé à la carrière. À signaler. Il avait l'air sec. J'ai d'abord apporté de l'eau.\n"
 "\n"
-"Nuit 2. Jardin toujours sec. Apporté plus d'eau. Je signalerai demain.\n"
+"Nuit 2. Toujours sec. Encore de l'eau. Je signalerai demain.\n"
 "\n"
 "Nuit 40. Quatre jardins. Apporté de la terre. La locomotive n'est pas dans les registres, donc le trajet non plus.\n"
 "\n"
@@ -1699,9 +1699,9 @@ msgstr ""
 "\n"
 "Nuit 900. On m'a demandé le nombre de jardins. J'ai dit que je comptais encore. C'est vrai.\n"
 "\n"
-"Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
+"Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
 "\n"
-"Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Si quelqu'un trouve ceci : terre, eau, jeunes arbres, verre. Ils savent quoi en faire."
+"Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Je sors encore la locomotive et je la ramène, pour que les roues restent rondes. Pour qui trouvera ceci : terre, eau, jeunes arbres, verre. Merci."
 
 #: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -5951,99 +5951,99 @@ msgstr "MOTS CROISÉS"
 msgid "Something metal lay under the trash."
 msgstr "Il y avait un objet en métal sous les déchets."
 
-#: story/eggs.gd:812 story/eggs.gd:874
+#: story/eggs.gd:814 story/eggs.gd:876
 msgid "Gnome %d / %d"
 msgstr "Nain %d / %d"
 
-#: story/eggs.gd:820
+#: story/eggs.gd:822
 msgid "The last poster points somewhere close. Something orange is curled up nearby."
 msgstr "La dernière affiche indique un endroit tout proche. Quelque chose d'orange est roulé en boule pas loin."
 
-#: story/eggs.gd:875
+#: story/eggs.gd:877
 msgid "%s   ·   added to Lumi's collection"
 msgstr "%s   ·   ajouté à la collection de Lumi"
 
-#: story/eggs.gd:891
+#: story/eggs.gd:893
 msgid "The radio only hisses. Nobody up there is awake yet. Come back after dark."
 msgstr "La radio ne fait que grésiller. Là-haut, personne n'est encore réveillé. Reviens à la nuit tombée."
 
-#: story/eggs.gd:892
+#: story/eggs.gd:894
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "Dans le télescope : rien qu'un ciel lumineux et poussiéreux. Reviens à la nuit tombée."
 
-#: story/eggs.gd:902
+#: story/eggs.gd:904
 msgid "A   P O S T E R   ·   %d  O F  %d"
 msgstr "U N E   A F F I C H E   ·   %d  S U R  %d"
 
-#: story/eggs.gd:909
+#: story/eggs.gd:911
 msgid "T I M E   C A P S U L E   ·   L E T T E R"
 msgstr "C A P S U L E   T E M P O R E L L E   ·   L E T T R E"
 
-#: story/eggs.gd:909
+#: story/eggs.gd:911
 msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr "U N   P O R T E - B L O C   ·   N O T E S"
 
-#: story/eggs.gd:921
+#: story/eggs.gd:923
 msgid "SOLD OUT"
 msgstr "ÉPUISÉ"
 
-#: story/eggs.gd:963
+#: story/eggs.gd:965
 msgid "QUACK!"
 msgstr "COIN !"
 
-#: story/eggs.gd:986
+#: story/eggs.gd:988
 msgid "NEW CHALLENGER!"
 msgstr "NOUVEAU CHALLENGER !"
 
-#: story/eggs.gd:989
+#: story/eggs.gd:991
 msgid "GAME OVER  ·  SCORE 12"
 msgstr "GAME OVER  ·  SCORE 12"
 
-#: story/eggs.gd:1017
+#: story/eggs.gd:1019
 msgid "hi, Gus"
 msgstr "salut, Gus"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "CONFETTI"
 msgstr "CONFETTIS"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "LIGHT JAZZ"
 msgstr "JAZZ DOUX"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "99% DUCKS"
 msgstr "CANARDS : 99 %"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "SUNNY (INDOORS)"
 msgstr "ENSOLEILLÉ (DEDANS)"
 
-#: story/eggs.gd:1062
+#: story/eggs.gd:1064
 msgid "FOG OF NOODLES"
 msgstr "BROUILLARD DE NOUILLES"
 
-#: story/eggs.gd:1063
+#: story/eggs.gd:1065
 msgid "FORECAST: %s"
 msgstr "PRÉVISIONS : %s"
 
-#: story/eggs.gd:1068
+#: story/eggs.gd:1070
 msgid "1ST PLACE"
 msgstr "1RE PLACE"
 
-#: story/eggs.gd:1126
+#: story/eggs.gd:1128
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "Le canard couine un secret : « %s » débloque le design %s."
 
-#: story/eggs.gd:1127
+#: story/eggs.gd:1129
 msgid "The duck has taught you everything it knows."
 msgstr "Le canard t'a appris tout ce qu'il sait."
 
-#: story/eggs.gd:1390
+#: story/eggs.gd:1392
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Curiosité trouvée : %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1402
+#: story/eggs.gd:1404
 msgid "Every curiosity on the list is found."
 msgstr "Tu as trouvé toutes les curiosités de la liste."
 
@@ -6281,11 +6281,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "Balles portées"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1000 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1005 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "Vitesse de ramassage"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1017
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1022
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Essaie « %s » à la baie à robots. Tous les Scoopies iront plus vite."
 
@@ -6313,24 +6313,24 @@ msgid "Fly to %s"
 msgstr "Vole vers %s"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
-#: story/world_parcels.gd:169 ui/bench_lists.gd:19 ui/globe_view.gd:335
+#: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
 #: ui/locker_editors.gd:333 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
 msgstr "Fusée"
 
-#: story/objectives.gd:473 story/objectives.gd:630 story/world_parcels.gd:169
+#: story/objectives.gd:473 story/objectives.gd:630 story/world_parcels.gd:171
 #: tools/walk_opening_drive.gd:1218 ui/rocket_picker.gd:276
 msgid "Other planets"
 msgstr "Autres planètes"
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
-#: story/objectives.gd:4593 story/world_parcels.gd:172 ui/ark_bridge.gd:186
+#: story/objectives.gd:4593 story/world_parcels.gd:174 ui/ark_bridge.gd:186
 #: ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "Retour sur %s"
 
-#: story/objectives.gd:617 systems/glim/glim_guide.gd:200
+#: story/objectives.gd:617 systems/glim/glim_guide.gd:205
 msgid "We could fly to %s and start a crew there."
 msgstr "On pourrait prendre la fusée pour %s et y monter une équipe."
 
@@ -6376,7 +6376,7 @@ msgid "Find Parts in trash to build the Bot Bay."
 msgstr "Cherche des pièces dans les déchets pour construire la baie à robots."
 
 #: story/objectives.gd:821 story/objectives.gd:1109 story/objectives.gd:1860
-#: systems/glim/glim_guide.gd:268
+#: systems/glim/glim_guide.gd:273
 msgid "Carry bales to the scale by the bin for %s."
 msgstr "Porte des balles à la balance, près de la poubelle, en échange de %s."
 
@@ -6384,8 +6384,8 @@ msgstr "Porte des balles à la balance, près de la poubelle, en échange de %s.
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "Vole vers %s. Ouvre les améliorations à l'établi."
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:479 systems/glim/glim_guide.gd:796
-#: systems/glim/glim_guide.gd:989
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:801
+#: systems/glim/glim_guide.gd:994
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "Ajoute un Haul Bug ici pour porter les balles de l'équipe à la poubelle."
 
@@ -6436,7 +6436,7 @@ msgstr "manque %s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
 #: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:203
-#: systems/glim/glim_guide.gd:269 ui/objective_card.gd:565
+#: systems/glim/glim_guide.gd:274 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "Porte des balles à la balance, près de la poubelle, pour gagner des cubes."
 
@@ -6459,7 +6459,7 @@ msgstr "Nettoie d'autres hexagones pour les pièces. Brûle des balles pour les 
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:253
+#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:258
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces."
@@ -6477,7 +6477,7 @@ msgstr "Tu peux maintenant construire un deuxième Scoopie à la baie à robots.
 msgid "Scoopie"
 msgstr "Scoopie"
 
-#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:251
+#: story/objectives.gd:1208 story/objectives.gd:4325 systems/glim/glim_guide.gd:256
 msgid "Scoop up scrap metal for Parts."
 msgstr "Ramasse des déchets en métal pour obtenir des pièces."
 
@@ -6517,7 +6517,7 @@ msgstr "Brûle des balles pleines pour payer la propulsion orbitale."
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "Construis le tableau des demandes à l'établi pour gagner des cubes."
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:828
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:833
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "Améliore « %s » à l'établi pendant que ton équipe nettoie."
 
@@ -6538,7 +6538,7 @@ msgid "Release %s"
 msgstr "Faire sortir %s"
 
 #: story/objectives.gd:1842 story/survey_route.gd:220 story/survey_route.gd:227
-#: systems/glim/glim_guide.gd:771 ui/system_map.gd:945
+#: systems/glim/glim_guide.gd:776 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Prochain arrêt, %s. Choisis cette destination à la fusée."
 
@@ -6745,7 +6745,7 @@ msgid "Signal %d%%. WREN is clearer now."
 msgstr "Signal %d %%. On entend mieux WREN maintenant."
 
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
-#: ui/close_button.gd:40 ui/document_view.gd:54 ui/document_view.gd:95
+#: ui/close_button.gd:40 ui/document_view.gd:58 ui/document_view.gd:135
 #: ui/globe_view.gd:378 ui/juno_hub.gd:542 ui/juno_hub.gd:543
 #: ui/mouse_bar.gd:14 ui/photo_panel.gd:101 ui/profile_picker.gd:430
 #: ui/rocket_picker.gd:104 ui/telescope_view.gd:393 ui/tunes_picker.gd:352
@@ -8682,259 +8682,259 @@ msgstr "Il ne reste que les gros déchets."
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno scanne encore. Réessaie dans un instant."
 
-#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:183
+#: systems/glim/glim_guide.gd:105 systems/glim/glim_guide.gd:188
 msgid "Let's fly back to the workbench at home."
 msgstr "Rentrons en fusée à l'établi de la base."
 
-#: systems/glim/glim_guide.gd:156
+#: systems/glim/glim_guide.gd:161
 msgid "Lumi! Follow my light. For music, open %s."
 msgstr "Lumi ! Suis ma lumière. Pour la musique, ouvre %s."
 
-#: systems/glim/glim_guide.gd:177
+#: systems/glim/glim_guide.gd:182
 msgid "I'll lead you to the scale. Bring that bale!"
 msgstr "Je te guide jusqu'à la balance. Prends cette balle !"
 
-#: systems/glim/glim_guide.gd:179
+#: systems/glim/glim_guide.gd:184
 msgid "Full chest? Let's empty it at the bin."
 msgstr "Coffre plein ? Vidons-le à la poubelle."
 
-#: systems/glim/glim_guide.gd:189
+#: systems/glim/glim_guide.gd:194
 msgid "Your builder is ready. Start it at the Bot Bay."
 msgstr "Ton fabricateur est prêt. Lance-le à la baie à robots."
 
-#: systems/glim/glim_guide.gd:194
+#: systems/glim/glim_guide.gd:199
 msgid "Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work."
 msgstr "Certains robots n'ont plus rien à faire. Active la navette gratuite à la baie à robots. Elle les emmène là où il y a du travail."
 
-#: systems/glim/glim_guide.gd:210
+#: systems/glim/glim_guide.gd:215
 msgid "Press %s and choose Scan. I'll light up what's left. My upgrades are there too."
 msgstr "Appuie sur %s et choisis Scan : j'éclairerai ce qui reste. Mes améliorations y sont aussi."
 
-#: systems/glim/glim_guide.gd:216
+#: systems/glim/glim_guide.gd:221
 msgid "Press %s and choose Robots. Pick a dirty hex to send Scoopie there first."
 msgstr "Appuie sur %s et choisis Robots. Choisis un hexagone sale pour que Scoopie commence par là."
 
-#: systems/glim/glim_guide.gd:235
+#: systems/glim/glim_guide.gd:240
 msgid "Press %s and choose Scan. Diamonds mark metal for Parts."
 msgstr "Appuie sur %s et choisis Scan. Les losanges indiquent le métal à recycler en pièces."
 
-#: systems/glim/glim_guide.gd:248
+#: systems/glim/glim_guide.gd:253
 msgid "Save Parts for the Workshop. Your bales will be worth more."
 msgstr "Garde des pièces pour l'Atelier. Tes balles vaudront plus."
 
-#: systems/glim/glim_guide.gd:265
+#: systems/glim/glim_guide.gd:270
 msgid "Press bales. Your Haul Bug burns them for %s."
 msgstr "Presse des balles. Ton Haul Bug les brûle en échange de %s."
 
-#: systems/glim/glim_guide.gd:266
+#: systems/glim/glim_guide.gd:271
 msgid "Press bales. Your Haul Bug burns them for cubes."
 msgstr "Presse des balles. Ton Haul Bug les brûle pour gagner des cubes."
 
-#: systems/glim/glim_guide.gd:272
+#: systems/glim/glim_guide.gd:277
 msgid "We can afford the Depot at the home workbench. Bales are worth more with it."
 msgstr "On peut s'offrir le Dépôt à l'établi de la base. Les balles vaudront plus."
 
-#: systems/glim/glim_guide.gd:280
+#: systems/glim/glim_guide.gd:285
 msgid "Want a robot that builds robots? Look under Base."
 msgstr "Tu veux un robot qui fabrique des robots ? Regarde sous Base."
 
-#: systems/glim/glim_guide.gd:523
+#: systems/glim/glim_guide.gd:528
 msgid "Until we have a Haul Bug, press [%s] by a bale and carry it to the scale."
 msgstr "En attendant le Haul Bug, appuie sur [%s] près d'une balle et porte-la à la balance."
 
-#: systems/glim/glim_guide.gd:536
+#: systems/glim/glim_guide.gd:541
 msgid "Press [%s] to pick up Scoopie's bale. Take it to the scale to reach %d burned!"
 msgstr "Appuie sur [%s] pour ramasser la balle de Scoopie. Porte-la à la balance pour atteindre %d balles brûlées !"
 
-#: systems/glim/glim_guide.gd:538
+#: systems/glim/glim_guide.gd:543
 msgid "Scoopie made a bale! Press [%s] beside it and take it to the scale."
 msgstr "Scoopie a fait une balle ! Appuie sur [%s] à côté et porte-la à la balance."
 
-#: systems/glim/glim_guide.gd:544
+#: systems/glim/glim_guide.gd:549
 msgid "This way to %s. I'll stay close."
 msgstr "Par ici pour rejoindre %s. Je reste près de toi."
 
-#: systems/glim/glim_guide.gd:553
+#: systems/glim/glim_guide.gd:558
 msgid "This way to %s. Double-tap [%s] to boost."
 msgstr "%s, par ici. Appuie deux fois vite sur [%s] pour accélérer."
 
-#: systems/glim/glim_guide.gd:556
+#: systems/glim/glim_guide.gd:561
 msgid "This way to %s. Click and hold [%s] to boost."
 msgstr "%s, par ici. Garde le stick [%s] enfoncé pour accélérer."
 
-#: systems/glim/glim_guide.gd:557
+#: systems/glim/glim_guide.gd:562
 msgid "This way to %s. Hold [%s] to boost."
 msgstr "%s, par ici. Maintiens [%s] pour accélérer."
 
-#: systems/glim/glim_guide.gd:566
+#: systems/glim/glim_guide.gd:571
 msgid "More towns need supplies. Let's upgrade the rocket at the workbench."
 msgstr "D'autres villes ont besoin de provisions. Améliorons la fusée à l'établi."
 
-#: systems/glim/glim_guide.gd:571 ui/list_detail.gd:1045
+#: systems/glim/glim_guide.gd:576 ui/list_detail.gd:1045
 msgid "Scoop Size II grabs up to three pieces at once."
 msgstr "Avec Taille de pelle II, tu ramasses jusqu'à trois objets à la fois."
 
-#: systems/glim/glim_guide.gd:578
+#: systems/glim/glim_guide.gd:583
 msgid "Follow my light to the east bank."
 msgstr "Suis ma lumière jusqu'à la rive est."
 
-#: systems/glim/glim_guide.gd:580
+#: systems/glim/glim_guide.gd:585
 msgid "Help the crew clear the east bank for rocket parts."
 msgstr "Aide l'équipe à dégager la rive est pour récupérer des pièces de fusée."
 
-#: systems/glim/glim_guide.gd:582
+#: systems/glim/glim_guide.gd:587
 msgid "Repair this outpost for %s to shorten the drive."
 msgstr "Répare cet avant-poste pour %s et raccourcis le trajet."
 
-#: systems/glim/glim_guide.gd:584
+#: systems/glim/glim_guide.gd:589
 msgid "Clear this bank for rocket parts. I'll light the way."
 msgstr "Nettoie cette rive pour récupérer des pièces de fusée. Je t'éclaire le chemin."
 
-#: systems/glim/glim_guide.gd:597
+#: systems/glim/glim_guide.gd:602
 msgid "Pick %s at the rocket. I'm riding inside this time!"
 msgstr "Choisis %s à la fusée. Cette fois, je voyage à l'intérieur !"
 
-#: systems/glim/glim_guide.gd:617
+#: systems/glim/glim_guide.gd:622
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
 msgstr "Continue ici ou vole vers {base}. Réveille la base pour gagner {reward}."
 
-#: systems/glim/glim_guide.gd:631
+#: systems/glim/glim_guide.gd:636
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
 msgstr "J'ai survolé toutes les rues, Lumi. Les dix villes sont propres !"
 
-#: systems/glim/glim_guide.gd:633
+#: systems/glim/glim_guide.gd:638
 msgid "All ten towns are clear, Lumi! Ochre's drill gets us past 68%."
 msgstr "Les dix villes sont propres, Lumi ! La foreuse d'Ochre nous fera dépasser les 68 %."
 
-#: systems/glim/glim_guide.gd:673
+#: systems/glim/glim_guide.gd:678
 msgid "Let's build a Bot Bay at the workbench. I could use a hand."
 msgstr "Construisons une baie à robots à l'établi. Un coup de main serait le bienvenu !"
 
-#: systems/glim/glim_guide.gd:675
+#: systems/glim/glim_guide.gd:680
 msgid "The Bot Bay is ready. Let's make our first robot!"
 msgstr "La baie à robots est prête. Fabriquons notre premier robot !"
 
-#: systems/glim/glim_guide.gd:677
+#: systems/glim/glim_guide.gd:682
 msgid "Look at it go! Let's clear three hexes together."
 msgstr "Regarde-le filer ! Nettoyons trois hexagones ensemble."
 
-#: systems/glim/glim_guide.gd:677
+#: systems/glim/glim_guide.gd:682
 msgid "Let's clear three hexes. Scoopie's work counts too."
 msgstr "Nettoyons trois hexagones. Ceux de Scoopie comptent aussi."
 
-#: systems/glim/glim_guide.gd:682
+#: systems/glim/glim_guide.gd:687
 msgid "Haul the crew’s bales while they clear the next hex."
 msgstr "Transporte les balles pendant que l'équipe nettoie l'hexagone suivant."
 
-#: systems/glim/glim_guide.gd:684 data/objectives.json:objectives[hex10].lines
+#: systems/glim/glim_guide.gd:689 data/objectives.json:objectives[hex10].lines
 msgid "Let's clear five hexes. I'll count the crew's, too."
 msgstr "Nettoyons cinq hexagones. Je compte aussi ceux de l'équipe."
 
-#: systems/glim/glim_guide.gd:694
+#: systems/glim/glim_guide.gd:699
 msgid "Your tools came along. Burn bales at the scale for %d%% more %s."
 msgstr "On a pris tes outils. Brûle des balles à la balance : %d %% de %s en plus."
 
-#: systems/glim/glim_guide.gd:696
+#: systems/glim/glim_guide.gd:701
 msgid "Your tools came along, Lumi. Burn bales at the scale for %s."
 msgstr "On a pris tes outils, Lumi. Brûle des balles à la balance en échange de %s."
 
-#: systems/glim/glim_guide.gd:698
+#: systems/glim/glim_guide.gd:703
 msgid "Three hexes, Lumi. Let's see where those tracks go."
 msgstr "Trois hexagones, Lumi. Voyons où mènent ces traces."
 
-#: systems/glim/glim_guide.gd:701
+#: systems/glim/glim_guide.gd:706
 msgid "We found the coil! Build the rocket on Garden Row's pad."
 msgstr "On a trouvé la bobine ! Construis la fusée sur le pas de tir de l'Allée des Jardins."
 
-#: systems/glim/glim_guide.gd:703
+#: systems/glim/glim_guide.gd:708
 msgid "Build our rocket on the marked pad at Garden Row."
 msgstr "Construis notre fusée sur le pas de tir indiqué de l'Allée des Jardins."
 
-#: systems/glim/glim_guide.gd:753
+#: systems/glim/glim_guide.gd:758
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "Presse des balles. Celles que brûle notre Haul Bug aideront à financer %s."
 
-#: systems/glim/glim_guide.gd:757 systems/glim/glim_guide.gd:823
+#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:828
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "Pour %s, une baie à robots et un Haul Bug peuvent brûler nos balles ici."
 
-#: systems/glim/glim_guide.gd:758
+#: systems/glim/glim_guide.gd:763
 msgid "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s."
 msgstr "Les balles rapportent plus ! Nettoie l'hexagone indiqué et brûle des balles à la balance pour financer %s."
 
-#: systems/glim/glim_guide.gd:766
+#: systems/glim/glim_guide.gd:771
 msgid "Pick %s at the rocket. We need that star chart."
 msgstr "À la fusée, choisis %s. Il nous faut cette carte des étoiles."
 
-#: systems/glim/glim_guide.gd:768
+#: systems/glim/glim_guide.gd:773
 msgid "Fly to %s. The Big Wheel has a fuel cell."
 msgstr "Cap sur %s. La Grande roue a une pile à combustible."
 
-#: systems/glim/glim_guide.gd:770
+#: systems/glim/glim_guide.gd:775
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "Cap sur %s pour les propulseurs. On va vaincre la gravité !"
 
-#: systems/glim/glim_guide.gd:808
+#: systems/glim/glim_guide.gd:813
 msgid "Help the crew clear the yard for the crane."
 msgstr "Aide l'équipe à dégager la cour pour le pont roulant."
 
-#: systems/glim/glim_guide.gd:810
+#: systems/glim/glim_guide.gd:815
 msgid "Help the crew clear the streets below the mast."
 msgstr "Aide l'équipe à dégager les rues au pied du mât."
 
-#: systems/glim/glim_guide.gd:812
+#: systems/glim/glim_guide.gd:817
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "Aidons l'équipe. J'ai envie de voir cette roue tourner !"
 
-#: systems/glim/glim_guide.gd:814
+#: systems/glim/glim_guide.gd:819
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "Six équipes ! Nettoyons les derniers hexagones pour les propulseurs."
 
-#: systems/glim/glim_guide.gd:824
+#: systems/glim/glim_guide.gd:829
 msgid "Clear the hexes around the %s."
 msgstr "Nettoie les hexagones tout autour : %s."
 
-#: systems/glim/glim_guide.gd:826
+#: systems/glim/glim_guide.gd:831
 msgid "The crew can help us clear the rest of this patch."
 msgstr "L'équipe peut nous aider à finir de nettoyer ce coin."
 
-#: systems/glim/glim_guide.gd:830
+#: systems/glim/glim_guide.gd:835
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "Je vois l'éolienne de l'Allée des Jardins ! Nettoie un hexagone pour l'équipe."
 
-#: systems/glim/glim_guide.gd:832
+#: systems/glim/glim_guide.gd:837
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "Je suis toujours là, Lumi. Nettoie un hexagone pour l'équipe de réparation."
 
-#: systems/glim/glim_guide.gd:834
+#: systems/glim/glim_guide.gd:839
 msgid "Let's clear a spot for our crew at %s."
 msgstr "Faisons de la place pour l'équipe à %s."
 
-#: systems/glim/glim_guide.gd:840
+#: systems/glim/glim_guide.gd:845
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "Nettoyons l'hexagone marqué pour pouvoir réparer l'avant-poste."
 
-#: systems/glim/glim_guide.gd:842
+#: systems/glim/glim_guide.gd:847
 msgid "This outpost needs repairs. Follow me!"
 msgstr "Il faut réparer cet avant-poste. Suis-moi !"
 
-#: systems/glim/glim_guide.gd:844
+#: systems/glim/glim_guide.gd:849
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "Il n'y a encore rien ici. Commençons par la poubelle."
 
-#: systems/glim/glim_guide.gd:845
+#: systems/glim/glim_guide.gd:850
 msgid "I've marked a spot for the %s."
 msgstr "J'ai marqué un emplacement : %s."
 
-#: systems/glim/glim_guide.gd:849
+#: systems/glim/glim_guide.gd:854
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "Réveille le pont roulant. Fixons ces plaques sur la fusée."
 
-#: systems/glim/glim_guide.gd:854
+#: systems/glim/glim_guide.gd:859
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "Réveille l'éolienne de pompage et chaque balle rapportera %s fois plus !"
 
-#: systems/glim/glim_guide.gd:856
+#: systems/glim/glim_guide.gd:861
 msgid "Time to wake the %s. Right this way!"
 msgstr "C'est l'heure du réveil : %s. Par ici !"
 
@@ -10501,7 +10501,7 @@ msgstr "Porte-le au Casier"
 msgid "1 PLAY"
 msgstr "1 ÉCOUTE"
 
-#: ui/document_view.gd:86
+#: ui/document_view.gd:126
 msgid "MEMORY SHARD  ·  %s"
 msgstr "ÉCLAT DE MÉMOIRE  ·  %s"
 
@@ -27750,16 +27750,16 @@ msgid "Its mirrors can turn two suns into power for the trip home."
 msgstr "Ses miroirs peuvent capter la lumière de deux soleils pour alimenter le voyage du retour."
 
 #: data/story_arc.json:planets.ochre.half
-msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
-msgstr "Lumi, écoute le journal de ce camion. Il a attendu du travail pendant des années. Puis un lézard a emménagé."
+msgid "I found OH-7's old log. Years without one order. Then he noticed the lizard under his bumper."
+msgstr "J'ai trouvé le vieux journal d'OH-7. Des années sans une seule commande. Puis il a remarqué le lézard sous son pare-chocs."
 
 #: data/story_arc.json:planets.ochre.arrive
 msgid "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
 msgstr "Deux soleils sur Ochre. De quoi faire pousser un jardin. D'ici tu peux rentrer sur Verdance."
 
 #: data/story_arc.json:planets.ochre.leave
-msgid "That call for help is from Tidewell. You heard it before I did."
-msgstr "Cet appel au secours vient de Tidewell. Tu l'as entendu avant moi."
+msgid "The voice is on Tidewell, Lumi. It calls every hour, on the hour. Nobody has answered yet."
+msgstr "La voix vient de Tidewell, Lumi. Elle appelle toutes les heures pile. Personne n'a encore répondu."
 
 #: data/story_arc.json:planets.ochre.lamps
 msgid "Here it comes."
@@ -27785,6 +27785,46 @@ msgstr "Reçu et signé par un lézard."
 msgid "No more orders, OH-7. You can rest now. We'll leave the lights on."
 msgstr "Plus aucune commande, OH-7. Tu peux te reposer. On laisse les lumières allumées."
 
+#: data/story_arc.json:planets.ochre.juno data/story_arc.json:planets.anvil.juno
+msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
+msgstr "WREN ne nous entend pas encore. La tour est à l'établi, sous Base."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_bay].lines
+msgid "The miners left their robot workshop in its crate. Let's unpack it."
+msgstr "Les mineurs ont laissé leur atelier à robots dans sa caisse. Déballons-le."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base2].lines
+msgid "Put a roof on the old depot, Lumi. The crew will need the shade."
+msgstr "Mets un toit au vieux dépôt, Lumi. L'équipe aura besoin d'ombre."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifter].lines
+msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
+msgstr "Ochre a son propre robot. Des pneus souples, pour ne jamais s'enfoncer dans une dune."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
+msgid "There is water on Ochre now. The depot can grow with it."
+msgstr "Il y a de l'eau sur Ochre maintenant. Le dépôt peut grandir avec elle."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters3].lines
+msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sifters peuvent l'enlever sans une rayure."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
+msgid "The mirrors have light to spare. Give the depot a roof that makes power."
+msgstr "Les miroirs ont de la lumière à revendre. Donne au dépôt un toit qui produit de l'énergie."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
+msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
+msgstr "La cheminée est allumée, et les dunes autour sont meubles. Cinq Sifters pourraient suivre."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
+msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
+msgstr "À la source, il a écrit : remplis toutes les bouteilles. La route des dunes vient ensuite. Envoie plus de Sifters devant."
+
+#: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
+msgid "That is the high side lit. The long roads need more power than the depot has now."
+msgstr "Le côté haut est éclairé. Les longues routes demandent plus de courant que le dépôt n'en a."
+
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
 msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
 msgstr "Dégage la Roue à godets et réveille-la. Elle broie les scories en un sable qu'un Sifter peut nettoyer."
@@ -27798,12 +27838,12 @@ msgid "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim.
 msgstr "Installe Mk II Glide à l'établi pour atteindre la Taille en gradins, tout au bord de la mine."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_4.why
-msgid "Wake the Wind Pump on the top bench. It is the first of our power for home."
-msgstr "Réveille l'Éolienne de pompage sur le gradin du haut. C'est notre première énergie pour rentrer."
+msgid "Wake the Wind Pump on the top bench. B shift boiled their tea on its power."
+msgstr "Réveille l'Éolienne de pompage sur le gradin du haut. L'équipe B faisait bouillir son thé grâce à elle."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_5.why
-msgid "Turn the Sun Mirrors back to the suns. They make the rest of our power."
-msgstr "Tourne les Miroirs solaires vers les soleils. Ils fournissent le reste de notre énergie."
+msgid "Turn the Sun Mirrors back to the suns. They have looked at the ground for years."
+msgstr "Tourne les Miroirs solaires vers les soleils. Ils regardent le sol depuis des années."
 
 #: data/story_arc.json:planets.ochre.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
@@ -27826,8 +27866,8 @@ msgid "At the rocket, pick Sun-Glass Flats. The suns melted its sand to glass."
 msgstr "À la fusée, choisis la Plaine du Verre Solaire. Les soleils y ont fondu le sable en verre."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_8.why
-msgid "Raise the Survey Mast. From the flats it can see all eight bases."
-msgstr "Redresse le Mât de relevé. Depuis la plaine, il voit les huit bases."
+msgid "Raise the Survey Mast. The surveyor drew the whole mine from up there."
+msgstr "Redresse le Mât de relevé. De là-haut, le géomètre a dessiné toute la mine."
 
 #: data/story_arc.json:planets.tidewell.reason
 msgid "Its sea water can be made into fuel. And someone is calling."
@@ -28102,8 +28142,8 @@ msgid "The miners' head office. Its last furnace has the power we still need."
 msgstr "Le siège des mines. Son dernier fourneau a l'énergie qui nous manque encore."
 
 #: data/story_arc.json:planets.anvil.half
-msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
-msgstr "Le robot compteur a trouvé 215 jardins. Il voudrait arrêter de compter et s'asseoir dans l'un d'eux."
+msgid "One last report from the counting robot, Lumi. 215 gardens, and he is sitting in one."
+msgstr "Un dernier rapport du robot compteur, Lumi. 215 jardins, et il est assis dans l'un d'eux."
 
 #: data/story_arc.json:planets.anvil.arrive
 msgid "Anvil. One light in the whole office. Someone else has been keeping watch."
@@ -28178,8 +28218,8 @@ msgid "Wake the Flue Bridge now that its beams are back."
 msgstr "Réveille le Pont des cheminées, maintenant que ses poutres sont revenues."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_16.why
-msgid "Wake the Looping Tower and roll one last clean strip of steel."
-msgstr "Réveille la Tour à boucles et lamine une dernière bande d'acier propre."
+msgid "Wake the Looping Tower and let the last strip of steel down gently."
+msgstr "Réveille la Tour à boucles et fais descendre en douceur la dernière bande d'acier."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_17.why
 msgid "Wake the Foundry Tower. From its top you can see the head office."
@@ -28200,10 +28240,6 @@ msgstr "Trois hexagones, Lumi. Suis ma lumière."
 #: data/story_arc.json:planets.anvil.juno
 msgid "Press what you carry into bales. The scale pays in Ingots here."
 msgstr "Presse ce que tu portes en balles. Ici, la balance paie en lingots."
-
-#: data/story_arc.json:planets.anvil.juno
-msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
-msgstr "WREN ne nous entend pas encore. La tour est à l'établi, sous Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A Bot Bay next. Workbench, under Base."
@@ -31089,8 +31125,8 @@ msgid "Down the canal"
 msgstr "Au fil du canal"
 
 #: data/planets/anvil/chapters.json:chapters[canal].line
-msgid "Water first, then barges. Follow the canal, Lumi."
-msgstr "D'abord l'eau, puis les péniches. Suis le canal, Lumi."
+msgid "The pumps run again. Let's clear the canal, so the water can get by."
+msgstr "Les pompes tournent à nouveau. Dégageons le canal, pour que l'eau puisse passer."
 
 #: data/planets/anvil/chapters.json:chapters[canal].done
 msgid "The canal is full, and the barges can move."
@@ -31125,32 +31161,32 @@ msgid "Unauthorised gardens"
 msgstr "Jardins non autorisés"
 
 #: data/planets/anvil/chapters.json:chapters[gardens].line
-msgid "Every pot has a number. Someone expects to find them all."
-msgstr "Chaque pot a un numéro. Quelqu'un compte bien tous les retrouver."
+msgid "He gave every pot a number. Let's see how many gardens he found."
+msgstr "Il a donné un numéro à chaque pot. Voyons combien de jardins il a trouvés."
 
 #: data/planets/anvil/chapters.json:chapters[gardens].done
-msgid "Every garden on the list has been found."
-msgstr "Tous les jardins de la liste ont été trouvés."
+msgid "The gardens along the pipes have room to grow."
+msgstr "Les jardins le long des tuyaux ont de la place pour pousser."
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].title
 msgid "Above the smoke"
 msgstr "Au-dessus de la fumée"
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].line
-msgid "Someone is still counting, Lumi. Let's get a view of that office."
-msgstr "Quelqu'un compte encore, Lumi. Trouvons un endroit d'où voir ce bureau."
+msgid "He is still counting, Lumi. Let's find a way to talk to that office."
+msgstr "Il compte encore, Lumi. Trouvons un moyen de parler à ce bureau."
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].done
-msgid "WREN can hear the head office."
-msgstr "WREN entend le siège."
+msgid "WREN can talk to the head office now."
+msgstr "WREN peut maintenant parler au siège."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].title
 msgid "The last furnace"
 msgstr "Le dernier fourneau"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "One furnace is still burning. We're nearly there."
-msgstr "Un fourneau brûle encore. On y est presque."
+msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+msgstr "J'ai lu la lettre d'Edwin au robot compteur. Il a voulu l'entendre deux fois."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -31161,12 +31197,48 @@ msgid "The home light"
 msgstr "La lumière du retour"
 
 #: data/planets/anvil/chapters.json:chapters[home_light].line
-msgid "Five metals from five planets, for one light."
-msgstr "Cinq métaux de cinq planètes, pour une seule lumière."
+msgid "Something from each of the five planets, for one light."
+msgstr "Quelque chose de chacune des cinq planètes, pour une seule lumière."
 
 #: data/planets/anvil/chapters.json:chapters[home_light].done
 msgid "The Cradle has a light to steer by."
 msgstr "Le Cradle a une lumière pour se guider."
+
+#: data/planets/anvil/chapters.json:chapters[open_door].title
+msgid "The open door"
+msgstr "La porte ouverte"
+
+#: data/planets/anvil/chapters.json:chapters[open_door].line
+msgid "The counting robot is still outside, Lumi. He has left the door open."
+msgstr "Le robot compteur est encore dehors, Lumi. Il a laissé la porte ouverte."
+
+#: data/planets/anvil/chapters.json:chapters[open_door].done
+msgid "More than a third of Anvil is clean."
+msgstr "Plus d'un tiers d'Anvil est propre."
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].title
+msgid "Names for flowers"
+msgstr "Des noms de fleurs"
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].line
+msgid "The counting robot asks me for flower names. I make some of them up."
+msgstr "Le robot compteur me demande des noms de fleurs. J'en invente quelques-uns."
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].done
+msgid "The gardens are growing into each other."
+msgstr "Les jardins se rejoignent."
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].title
+msgid "Lost in a garden"
+msgstr "Perdu dans un jardin"
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].line
+msgid "The counting robot got lost in a garden today. He was very pleased."
+msgstr "Le robot compteur s'est perdu dans un jardin aujourd'hui. Il était ravi."
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
+msgid "Anvil is clean, and nobody is counting."
+msgstr "Anvil est propre, et plus personne ne compte."
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
@@ -32201,8 +32273,8 @@ msgid "A depot of our own"
 msgstr "Un dépôt à nous"
 
 #: data/planets/ochre/chapters.json:chapters[own_depot].line
-msgid "They left this depot as it fell. Let's make it ours."
-msgstr "Ils ont laissé ce dépôt en plan. Faisons-en le nôtre."
+msgid "They walked out and left the door open. Let's make this depot ours."
+msgstr "Ils sont partis en laissant la porte ouverte. Faisons de ce dépôt le nôtre."
 
 #: data/planets/ochre/chapters.json:chapters[own_depot].done
 msgid "The depot has a Bot Bay, a roof and a Sand Sifter."
@@ -32297,6 +32369,42 @@ msgid "The crews can hold Ochre now. I would still like to see it green."
 msgstr "Les équipes peuvent tenir Ochre maintenant. J'aimerais quand même la voir verte."
 
 #: data/planets/ochre/chapters.json:chapters[whole_pit].done
+msgid "More than half the pit is clean. B shift would know it again."
+msgstr "Plus de la moitié de la mine est propre. L'équipe B la reconnaîtrait."
+
+#: data/planets/ochre/chapters.json:chapters[new_log].title
+msgid "A new log"
+msgstr "Un nouveau journal"
+
+#: data/planets/ochre/chapters.json:chapters[new_log].line
+msgid "OH-7 is writing again, Lumi. Nobody gave him an order to."
+msgstr "OH-7 écrit de nouveau, Lumi. Personne ne le lui a demandé."
+
+#: data/planets/ochre/chapters.json:chapters[new_log].done
+msgid "New page in the log: the lizard has picked a favourite plant."
+msgstr "Nouvelle page dans le journal : le lézard a choisi sa plante préférée."
+
+#: data/planets/ochre/chapters.json:chapters[deep_ground].title
+msgid "Deep ground"
+msgstr "Sol profond"
+
+#: data/planets/ochre/chapters.json:chapters[deep_ground].line
+msgid "The rest lies deep, Lumi. OH-7 says he can wait. He is good at it."
+msgstr "Le reste est profond, Lumi. OH-7 dit qu'il peut attendre. Il sait faire."
+
+#: data/planets/ochre/chapters.json:chapters[deep_ground].done
+msgid "OH-7 heard water and checked his radiator. It was the spring."
+msgstr "OH-7 a entendu de l'eau et vérifié son radiateur. C'était la source."
+
+#: data/planets/ochre/chapters.json:chapters[last_dust].title
+msgid "The last of the dust"
+msgstr "La dernière poussière"
+
+#: data/planets/ochre/chapters.json:chapters[last_dust].line
+msgid "OH-7's log is about rain today, Lumi. He has been dusty for years."
+msgstr "Aujourd'hui, OH-7 écrit sur la pluie, Lumi. Il est couvert de poussière depuis des années."
+
+#: data/planets/ochre/chapters.json:chapters[last_dust].done
 msgid "Ochre is clean. The spring runs across the pit."
 msgstr "Ochre est propre. La source traverse toute la mine."
 
@@ -32400,6 +32508,166 @@ msgstr "Photo : Milan noir"
 msgid "The forked tail is the steering. The air does the rest."
 msgstr "La queue fourchue sert de gouvernail. L'air fait le reste."
 
+#: data/planets/ochre/odd_finds.json:series[gloves].done
+msgid "Two left gloves and a right one. That makes one pair, and a spare for somebody very specific."
+msgstr "Deux gants gauches et un droit. Ça fait une paire, et un de rechange pour quelqu'un de très particulier."
+
+#: data/planets/ochre/odd_finds.json:series[safety].done
+msgid "The book, the fall over the book, and the sign. As investigations go, this one was quick."
+msgstr "Le livre, la chute sur le livre et le panneau. Pour une enquête, c'était rapide."
+
+#: data/planets/ochre/odd_finds.json:series[mug].done
+msgid "The hook, the IOU and the mug, all accounted for. Nobody has to write another note."
+msgstr "Le crochet, la reconnaissance de dette et la tasse : tout y est. Plus personne n'a de mot à écrire."
+
+#: data/planets/ochre/odd_finds.json:series[chess].done
+msgid "The board, the book and the king. It is B shift's move. There is no hurry."
+msgstr "L'échiquier, le carnet et le roi. C'est à l'équipe B de jouer. Rien ne presse."
+
+#: data/planets/ochre/odd_finds.json:finds[glove_left].line
+msgid "A work glove, left hand. The right one can't be far."
+msgstr "Un gant de travail, main gauche. Le droit ne doit pas être loin."
+
+#: data/planets/ochre/odd_finds.json:finds[glove_left_2].line
+msgid "Not the right one. Also a left one."
+msgstr "Pas le droit. Encore un gauche."
+
+#: data/planets/ochre/odd_finds.json:finds[glove_left_2].lumi
+msgid "Somewhere there is a very cold right hand."
+msgstr "Quelque part, une main droite a très froid."
+
+#: data/planets/ochre/odd_finds.json:finds[glove_right].line
+msgid "A right glove, never worn, still on its card. There was one the whole time."
+msgstr "Un gant droit, jamais porté, encore sur son carton. Il y en avait un depuis le début."
+
+#: data/planets/ochre/odd_finds.json:finds[safety_manual].line
+msgid "Six hundred pages. Only the cover is worn, from years of holding this door open."
+msgstr "Six cents pages. Seule la couverture est usée, à force de tenir cette porte ouverte."
+
+#: data/planets/ochre/odd_finds.json:finds[incident_report].line
+msgid "\"Tripped over the safety manual.\" Signed, witnessed, and filed in triplicate."
+msgstr "« A trébuché sur le manuel de sécurité. » Signé, attesté et classé en trois exemplaires."
+
+#: data/planets/ochre/odd_finds.json:finds[incident_report].juno
+msgid "There's a drawing. They were thorough."
+msgstr "Il y a un dessin. Ils faisaient les choses à fond."
+
+#: data/planets/ochre/odd_finds.json:finds[zero_days].line
+msgid "It has said 0 since the mine closed. It was only waiting for someone to move the trash."
+msgstr "Il affiche 0 depuis la fermeture de la mine. Il attendait juste que quelqu'un bouge les déchets."
+
+#: data/planets/ochre/odd_finds.json:finds[zero_days].lumi
+msgid "One. That might be the record."
+msgstr "Un. C'est peut-être le record."
+
+#: data/planets/ochre/odd_finds.json:finds[mug_hook].line
+msgid "Three hooks, two mugs. The note underneath uses the word \"again\" four times."
+msgstr "Trois crochets, deux tasses. Le mot en dessous dit « encore » quatre fois."
+
+#: data/planets/ochre/odd_finds.json:finds[mug_iou].line
+msgid "\"I owe you one mug.\" Signed: a friend. The handwriting is trying to look like someone else's."
+msgstr "« Je te dois une tasse. » Signé : un ami. L'écriture essaie de ressembler à celle d'un autre."
+
+#: data/planets/ochre/odd_finds.json:finds[mug_mine].line
+msgid "It says MINE. Hard to tell whether that is the owner or the location."
+msgstr "Il est écrit MINE : « à moi » ou « la mine ». Difficile de dire si c'est le propriétaire ou le lieu."
+
+#: data/planets/ochre/odd_finds.json:finds[mug_mine].juno
+msgid "This is what all the notes were about. It's a good mug."
+msgstr "C'est de ça que parlaient tous les mots. C'est une bonne tasse."
+
+#: data/planets/ochre/odd_finds.json:finds[chess_board].line
+msgid "Stopped halfway. The black queen is a wing nut, and the white king is missing."
+msgstr "Arrêtée en plein milieu. La dame noire est un écrou papillon, et le roi blanc manque."
+
+#: data/planets/ochre/odd_finds.json:finds[chess_book].line
+msgid "A shift against B shift, one move at every changeover. Under move 61 somebody wrote: \"Oh, that's good.\""
+msgstr "L'équipe A contre l'équipe B, un coup à chaque relève. Sous le coup 61, quelqu'un a écrit : « Oh, bien joué. »"
+
+#: data/planets/ochre/odd_finds.json:finds[chess_book].juno
+msgid "They worked opposite shifts. I don't think they ever met."
+msgstr "Leurs équipes ne se croisaient jamais. Je crois qu'ils ne se sont jamais rencontrés."
+
+#: data/planets/ochre/odd_finds.json:finds[chess_king].line
+msgid "He is packed in a matchbox, with a note: \"So nobody can finish it without us.\""
+msgstr "Il est rangé dans une boîte d'allumettes, avec un mot : « Pour que personne ne la finisse sans nous. »"
+
+#: data/planets/ochre/odd_finds.json:finds[egg_box].line
+msgid "\"To whoever keeps eating my eggs: I have numbered them.\" One, two, four."
+msgstr "« À celui qui mange mes œufs : je les ai numérotés. » Un, deux, quatre."
+
+#: data/planets/ochre/odd_finds.json:finds[egg_box].lumi
+msgid "So it worked, in a way."
+msgstr "Ça a donc marché, d'une certaine façon."
+
+#: data/planets/ochre/odd_finds.json:finds[megaphone].line
+msgid "It has three settings. The dial has rusted solid on the loudest."
+msgstr "Il a trois réglages. La molette a rouillé sur le plus fort."
+
+#: data/planets/ochre/odd_finds.json:finds[megaphone].juno
+msgid "You don't have to say anything into it, Lumi."
+msgstr "Rien ne t'oblige à parler dedans, Lumi."
+
+#: data/planets/ochre/odd_finds.json:finds[alarm_clock].line
+msgid "It rings for the early shift, waits for somebody to be late, and gives up."
+msgstr "Il sonne pour l'équipe du matin, attend un retardataire, puis abandonne."
+
+#: data/planets/ochre/odd_finds.json:finds[teeth].line
+msgid "Fully wound, and never let go. They have been saving up two steps."
+msgstr "Remontées à fond, jamais lâchées. Elles gardaient deux pas en réserve."
+
+#: data/planets/ochre/odd_finds.json:finds[teeth].juno
+msgid "I'd like to walk on the other side of you for a while."
+msgstr "Je vais marcher de l'autre côté de toi, un moment."
+
+#: data/planets/ochre/odd_finds.json:finds[tape_roll].line
+msgid "Two hundred metres of DO NOT CROSS. It has decided to make a start."
+msgstr "Deux cents mètres de DÉFENSE D'ENTRER. Le ruban a décidé de s'y mettre."
+
+#: data/planets/ochre/odd_finds.json:finds[tape_roll].lumi
+msgid "I think I'm on the wrong side of it now."
+msgstr "Je crois que je suis du mauvais côté, maintenant."
+
+#: data/planets/ochre/odd_finds.json:finds[swivel_chair].line
+msgid "Someone kept a tally of full turns on the armrest. It still has one in it."
+msgstr "Quelqu'un comptait les tours complets sur l'accoudoir. Il lui en reste un."
+
+#: data/planets/ochre/odd_finds.json:finds[card_house].line
+msgid "Three storeys, built on a quiet night shift. It stood through every storm since. Until about now."
+msgstr "Trois étages, montés pendant une nuit calme. Il a tenu dans toutes les tempêtes. Jusqu'à maintenant, à peu près."
+
+#: data/planets/ochre/odd_finds.json:finds[card_house].lumi
+msgid "I only looked at it."
+msgstr "Je l'ai juste regardé."
+
+#: data/planets/ochre/odd_finds.json:finds[sun_glasses].line
+msgid "Two pairs, taped together. One for each sun."
+msgstr "Deux paires, scotchées ensemble. Une pour chaque soleil."
+
+#: data/planets/ochre/odd_finds.json:finds[key_ring].line
+msgid "Thirty-nine keys and one label. The label says NOT THIS ONE."
+msgstr "Trente-neuf clés et une étiquette. L'étiquette dit PAS CELLE-CI."
+
+#: data/planets/ochre/odd_finds.json:finds[key_ring].juno
+msgid "That narrows it down to thirty-eight."
+msgstr "Il n'en reste plus que trente-huit."
+
+#: data/planets/ochre/odd_finds.json:finds[pet_rock].line
+msgid "The tag says STAY. Nobody has ever been so well obeyed."
+msgstr "La médaille dit PAS BOUGER. Personne n'a jamais été si bien obéi."
+
+#: data/planets/ochre/odd_finds.json:finds[good_sand].line
+msgid "Sand from a beach, carried all the way to a desert. The label says GOOD SAND."
+msgstr "Du sable de plage, apporté jusque dans un désert. L'étiquette dit BON SABLE."
+
+#: data/planets/ochre/odd_finds.json:finds[good_sand].lumi
+msgid "It does look a bit better."
+msgstr "C'est vrai qu'il a l'air un peu mieux."
+
+#: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
+msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
+msgstr "Une bougie dans un écrou de roue. La carte est signée par toute l'équipe B. Elle promet un vrai gâteau à la maison."
+
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
 msgstr "Nettoie 3 hexagones sur Ochre"
@@ -32448,10 +32716,6 @@ msgstr "Sam Okafor, équipe B. Il accrochait son jeton au tableau chaque matin."
 msgid "Workbench, under Base. The depot needs its own workshop."
 msgstr "Établi, sous Base. Le dépôt a besoin de son propre atelier."
 
-#: data/planets/ochre/route.json:objectives[ochre_bay].lines
-msgid "The miners left their robot workshop in its crate. Let's unpack it."
-msgstr "Les mineurs ont laissé leur atelier à robots dans sa caisse. Déballons-le."
-
 #: data/planets/ochre/route.json:objectives[ochre_base2].text
 msgid "Rebuild the depot to level 2"
 msgstr "Reconstruis le dépôt au niveau 2"
@@ -32464,10 +32728,6 @@ msgstr "Dépôt au niveau 2"
 msgid "Workbench, Upgrades tab. Room for one more robot."
 msgstr "Établi, onglet Améliorations. De la place pour un robot de plus."
 
-#: data/planets/ochre/route.json:objectives[ochre_base2].lines
-msgid "Put a roof on the old depot, Lumi. The crew will need the shade."
-msgstr "Mets un toit au vieux dépôt, Lumi. L'équipe aura besoin d'ombre."
-
 #: data/planets/ochre/route.json:objectives[ochre_sifter].text
 msgid "Build a Sand Sifter"
 msgstr "Construis un Sand Sifter"
@@ -32475,10 +32735,6 @@ msgstr "Construis un Sand Sifter"
 #: data/planets/ochre/route.json:objectives[ochre_sifter].desc
 msgid "At the Bot Bay. Its drum sifts trash out of the sand."
 msgstr "À la baie à robots. Son tambour tamise le sable pour en sortir les déchets."
-
-#: data/planets/ochre/route.json:objectives[ochre_sifter].lines
-msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
-msgstr "Ochre a son propre robot. Des pneus souples, pour ne jamais s'enfoncer dans une dune."
 
 #: data/planets/ochre/route.json:objectives[ochre_hex20].text
 msgid "Clean 20 hexes on Ochre"
@@ -32505,8 +32761,8 @@ msgid "His dust goggles are under the trash at Spring Terraces."
 msgstr "Ses lunettes anti-poussière sont sous les déchets, aux Terrasses de la source."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
-msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
-msgstr "Sam déjeunait ici, à l'ombre. Je crois qu'il a oublié ses lunettes."
+msgid "Sam took his breaks up here, in the shade. I think he left his goggles."
+msgstr "Sam faisait ses pauses ici, à l'ombre. Je crois qu'il a oublié ses lunettes."
 
 #: data/planets/ochre/route.json:objectives[ochre_green].text
 msgid "Clean 1% of Ochre"
@@ -32536,10 +32792,6 @@ msgstr "Dépôt au niveau 3"
 msgid "Workbench, Upgrades tab. The spring gives the depot water."
 msgstr "Établi, onglet Améliorations. La source donne de l'eau au dépôt."
 
-#: data/planets/ochre/route.json:objectives[ochre_base3].lines
-msgid "There is water on Ochre now. The depot can grow with it."
-msgstr "Il y a de l'eau sur Ochre maintenant. Le dépôt peut grandir avec elle."
-
 #: data/planets/ochre/route.json:objectives[ochre_seed].text
 msgid "Clean 2% of Ochre"
 msgstr "Nettoie 2 % d'Ochre"
@@ -32567,10 +32819,6 @@ msgstr "3 Sand Sifters"
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
 msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
 msgstr "À la baie à robots. Les Sifters enlèvent le sable autour des miroirs."
-
-#: data/planets/ochre/route.json:objectives[ochre_sifters3].lines
-msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
-msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sifters peuvent l'enlever sans une rayure."
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
 msgid "Clean 3% of Ochre"
@@ -32600,10 +32848,6 @@ msgstr "Dépôt au niveau 4"
 msgid "Workbench, Upgrades tab. Sun panels for the depot's roof."
 msgstr "Établi, onglet Améliorations. Des panneaux solaires pour le toit du dépôt."
 
-#: data/planets/ochre/route.json:objectives[ochre_base4].lines
-msgid "The mirrors have light to spare. Give the depot a roof that makes power."
-msgstr "Les miroirs ont de la lumière à revendre. Donne au dépôt un toit qui produit de l'énergie."
-
 #: data/planets/ochre/route.json:objectives[ochre_charge].text
 msgid "Clean 4% of Ochre"
 msgstr "Nettoie 4 % d'Ochre"
@@ -32632,10 +32876,6 @@ msgstr "5 Sand Sifters"
 msgid "At the Bot Bay. The dunes between the bases are theirs."
 msgstr "À la baie à robots. Les dunes entre les bases sont leur domaine."
 
-#: data/planets/ochre/route.json:objectives[ochre_sifters5].lines
-msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
-msgstr "La cheminée est allumée, et les dunes autour sont meubles. Cinq Sifters pourraient suivre."
-
 #: data/planets/ochre/route.json:objectives[ochre_lamp_1].text
 msgid "Light the first lamp"
 msgstr "Allume la première lampe"
@@ -32663,6 +32903,22 @@ msgstr "Les lampes s'allument sur ton passage. Si l'une est enfouie, nettoie son
 #: data/planets/ochre/route.json:objectives[ochre_road_glass].lines
 msgid "It still works. Walk the road and the rest will wake. The rocket will meet you at the far end."
 msgstr "Elle marche encore. Suis la route, et les autres se réveilleront. La fusée t'attendra à l'autre bout."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].text
+msgid "Wake two of B shift's camps"
+msgstr "Réveille deux camps de l'équipe B"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].short
+msgid "Two camps"
+msgstr "Deux camps"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].desc
+msgid "Along the haul roads. Each one has something to bring back."
+msgstr "Le long des routes. Chacun a quelque chose à ranimer."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps_two].lines
+msgid "B shift slept out here when the dust closed the roads, Lumi. Look in at two of their camps."
+msgstr "L'équipe B dormait ici quand la poussière fermait les routes, Lumi. Passe voir deux de ses camps."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_spring].text
 msgid "Light the road to Spring Terraces"
@@ -32708,10 +32964,6 @@ msgstr "8 Sand Sifters"
 msgid "At the Bot Bay. The next road runs through the dunes."
 msgstr "À la baie à robots. La prochaine route traverse les dunes."
 
-#: data/planets/ochre/route.json:objectives[ochre_sifters8].lines
-msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
-msgstr "À la source, il a écrit : remplis toutes les bouteilles. La route des dunes vient ensuite. Envoie plus de Sifters devant."
-
 #: data/planets/ochre/route.json:objectives[ochre_road_slag].text
 msgid "Light the road to Slag Dunes"
 msgstr "Éclaire la route des Dunes de Scories"
@@ -32725,8 +32977,20 @@ msgid "It starts at Spring Terraces. Follow the marker."
 msgstr "Elle part des Terrasses de la source. Suis le repère."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_slag].lines
-msgid "The Sifters are out on the dune road. Let's follow them."
-msgstr "Les Sifters sont déjà sur la route des dunes. Suivons-les."
+msgid "For the dune road he wrote: if the dust comes, stay by a lamp. One of us will come."
+msgstr "Pour la route des dunes, il a écrit : si la poussière arrive, reste près d'une lampe. L'un de nous viendra."
+
+#: data/planets/ochre/route.json:objectives[ochre_bells].text data/planets/ochre/route.json:goals[ochre_side_bells].text
+msgid "Hang six glass bells"
+msgstr "Accroche six cloches de verre"
+
+#: data/planets/ochre/route.json:objectives[ochre_bells].desc data/planets/ochre/route.json:goals[ochre_side_bells].why
+msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
+msgstr "Aux Dunes de Scories. Prends du sable coloré, souffle une cloche et accroche-la."
+
+#: data/planets/ochre/route.json:objectives[ochre_bells].lines
+msgid "The smelter crew blew glass bells here after work, Lumi. Their hooks are empty now."
+msgstr "Après le travail, l'équipe de la fonderie soufflait ici des cloches de verre, Lumi. Leurs crochets sont vides."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_wheel].text
 msgid "Light the road to the Fallen Wheel"
@@ -32743,6 +33007,22 @@ msgstr "Elle part des Dunes de Scories. La fusée t'y attend."
 #: data/planets/ochre/route.json:objectives[ochre_road_wheel].lines
 msgid "At the smelter: warm your hands, then keep walking. He knew every lamp by heart."
 msgstr "À la fonderie : réchauffe-toi les mains, puis continue. Il connaissait chaque lampe par cœur."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].text data/planets/ochre/route.json:goals[ochre_side_camps].text
+msgid "Wake B shift's five camps"
+msgstr "Réveille les cinq camps de l'équipe B"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].short data/planets/ochre/route.json:goals[ochre_side_camps].short
+msgid "B shift's camps"
+msgstr "Les camps de l'équipe B"
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].desc
+msgid "The other three lie at other bases. Follow the marker."
+msgstr "Les trois autres sont près d'autres bases. Suis le repère."
+
+#: data/planets/ochre/route.json:objectives[ochre_camps].lines
+msgid "Two camps are awake, Lumi. Three more are out there, and the rocket knows the way."
+msgstr "Deux camps sont réveillés, Lumi. Il en reste trois là-bas, et la fusée connaît le chemin."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_bench].text
 msgid "Light the road to Bench Cut"
@@ -32787,10 +33067,6 @@ msgstr "Dépôt au niveau 5"
 #: data/planets/ochre/route.json:objectives[ochre_base5].desc
 msgid "Workbench, Upgrades tab. The long roads need its power."
 msgstr "Établi, onglet Améliorations. Les longues routes ont besoin de son courant."
-
-#: data/planets/ochre/route.json:objectives[ochre_base5].lines
-msgid "That is the high side lit. The long roads need more power than the depot has now."
-msgstr "Le côté haut est éclairé. Les longues routes demandent plus de courant que le dépôt n'en a."
 
 #: data/planets/ochre/route.json:objectives[ochre_drawings].text
 msgid "Look at the miners' drawings"
@@ -32839,6 +33115,22 @@ msgstr "Continue après la lampe de mi-chemin. Suis le repère."
 #: data/planets/ochre/route.json:objectives[ochre_road_truck].lines
 msgid "Halfway. Sam slept here once, against the wheel of a truck. Best night of the job, he wrote."
 msgstr "Mi-chemin. Sam a dormi ici une fois, contre la roue d'un camion. La plus belle nuit du métier, a-t-il écrit."
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].text data/planets/ochre/route.json:goals[ochre_side_photos].text
+msgid "Find where Sam took his pictures"
+msgstr "Trouve où Sam a pris ses photos"
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].short data/planets/ochre/route.json:goals[ochre_side_photos].short
+msgid "Sam's pictures"
+msgstr "Les photos de Sam"
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].desc data/planets/ochre/route.json:goals[ochre_side_photos].why
+msgid "His tin box is at Truck Stop OH-7, next to the diner."
+msgstr "Sa boîte en fer est au Relais Routier OH-7, à côté du restaurant."
+
+#: data/planets/ochre/route.json:objectives[ochre_photos].lines
+msgid "Sam had a camera, Lumi. His tin box still stands by the diner."
+msgstr "Sam avait un appareil photo, Lumi. Sa boîte en fer est toujours à côté du restaurant."
 
 #: data/planets/ochre/route.json:objectives[ochre_road_far_half].text
 msgid "Light half the road to Mirror Field"
@@ -33116,14 +33408,6 @@ msgstr "Ochre à 35 %"
 msgid "Grass is holding on the pit's first step. It is the hardest one."
 msgstr "L'herbe tient sur le premier gradin de la mine. C'est le plus dur."
 
-#: data/planets/ochre/route.json:goals[ochre_side_camps].text
-msgid "Wake B shift's five camps"
-msgstr "Réveille les cinq camps de l'équipe B"
-
-#: data/planets/ochre/route.json:goals[ochre_side_camps].short
-msgid "B shift's camps"
-msgstr "Les camps de l'équipe B"
-
 #: data/planets/ochre/route.json:goals[ochre_side_camps].why
 msgid "Along the haul roads. Each camp has one thing you can bring back."
 msgstr "Le long des pistes. Chaque camp a une chose que tu peux remettre en marche."
@@ -33140,14 +33424,6 @@ msgstr "Ochre à 40 %"
 msgid "Eight crews at work. Ochre has not been this busy since the mine."
 msgstr "Huit équipes au travail. Ochre n'a pas été aussi animée depuis la mine."
 
-#: data/planets/ochre/route.json:goals[ochre_side_bells].text
-msgid "Hang six glass bells"
-msgstr "Accroche six cloches de verre"
-
-#: data/planets/ochre/route.json:goals[ochre_side_bells].why
-msgid "At Slag Dunes. Scoop coloured sand, blow a bell and hang it."
-msgstr "Aux Dunes de Scories. Prends du sable coloré, souffle une cloche et accroche-la."
-
 #: data/planets/ochre/route.json:goals[ochre_pct_45].text
 msgid "Clean 45% of Ochre"
 msgstr "Nettoie 45 % d'Ochre"
@@ -33159,18 +33435,6 @@ msgstr "Ochre à 45 %"
 #: data/planets/ochre/route.json:goals[ochre_pct_45].why
 msgid "The spring has reached the second terrace. Keep the hexes round it clean."
 msgstr "La source a atteint la deuxième terrasse. Garde propres les hexagones autour."
-
-#: data/planets/ochre/route.json:goals[ochre_side_photos].text
-msgid "Find where Sam took his pictures"
-msgstr "Trouve où Sam a pris ses photos"
-
-#: data/planets/ochre/route.json:goals[ochre_side_photos].short
-msgid "Sam's pictures"
-msgstr "Les photos de Sam"
-
-#: data/planets/ochre/route.json:goals[ochre_side_photos].why
-msgid "His tin box is at Truck Stop OH-7, next to the diner."
-msgstr "Sa boîte en fer est au Relais Routier OH-7, à côté du restaurant."
 
 #: data/planets/ochre/route.json:goals[ochre_cd_1].text
 msgid "Find a CD on Ochre"
@@ -37845,6 +38109,117 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "My light caught a lunch tin under the trash. I think there's a name on the lid."
+#~ msgstr "Ma lumière est tombée sur une gamelle sous les déchets. Je crois qu'il y a un nom sur le couvercle."
+
+#~ msgid "It's OH-7, the old truck. He says one thing, over and over: depot, come in."
+#~ msgstr "C'est OH-7, le vieux camion. Il répète toujours la même chose : dépôt, répondez."
+
+#~ msgid "Sam ate his lunch up here, in the shade. I think he left his goggles."
+#~ msgstr "Sam déjeunait ici, à l'ombre. Je crois qu'il a oublié ses lunettes."
+
+#~ msgid "The Sifters are out on the dune road. Let's follow them."
+#~ msgstr "Les Sifters sont déjà sur la route des dunes. Suivons-les."
+
+#~ msgid "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+#~ msgstr "Lumi, écoute le journal de ce camion. Il a attendu du travail pendant des années. Puis un lézard a emménagé."
+
+#~ msgid "That call for help is from Tidewell. You heard it before I did."
+#~ msgstr "Cet appel au secours vient de Tidewell. Tu l'as entendu avant moi."
+
+#~ msgid "Wake the Wind Pump on the top bench. It is the first of our power for home."
+#~ msgstr "Réveille l'Éolienne de pompage sur le gradin du haut. C'est notre première énergie pour rentrer."
+
+#~ msgid "Turn the Sun Mirrors back to the suns. They make the rest of our power."
+#~ msgstr "Tourne les Miroirs solaires vers les soleils. Ils fournissent le reste de notre énergie."
+
+#~ msgid "Raise the Survey Mast. From the flats it can see all eight bases."
+#~ msgstr "Redresse le Mât de relevé. Depuis la plaine, il voit les huit bases."
+
+#~ msgid "They left this depot as it fell. Let's make it ours."
+#~ msgstr "Ils ont laissé ce dépôt en plan. Faisons-en le nôtre."
+
+#~ msgid "One home. The bed was already dug. It was only waiting for the soil."
+#~ msgstr "Un de rentré. Le carré était déjà creusé. Il n'attendait plus que la terre."
+
+#~ msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
+#~ msgstr "Il y a plus de pots que de jardins sur cette liste. Il y a donc d'autres jardins. Trouvons-les."
+
+#~ msgid ""
+#~ "Three hundred flower pots, plain, with a hole in the bottom.\n"
+#~ "\n"
+#~ "Please press a number into each one, starting at 1.\n"
+#~ "\n"
+#~ "What for: the customer would not say.\n"
+#~ "Paid: in full, in very small coins, all counted.\n"
+#~ "\n"
+#~ "Note for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked."
+#~ msgstr ""
+#~ "Trois cents pots de fleurs, simples, avec un trou au fond.\n"
+#~ "\n"
+#~ "Merci d'imprimer un numéro dans chacun, en commençant par 1.\n"
+#~ "\n"
+#~ "Pour quoi faire : le client n'a pas voulu le dire.\n"
+#~ "Payé : en totalité, en très petites pièces, toutes comptées.\n"
+#~ "\n"
+#~ "Note pour l'équipe de nuit : laissez-les sur le quai. Il passe juste après minuit. Il n'aime pas qu'on le remercie."
+
+#~ msgid ""
+#~ "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
+#~ "\n"
+#~ "Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+#~ "\n"
+#~ "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
+#~ "\n"
+#~ "Night 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n"
+#~ "\n"
+#~ "Night 900. Asked for the number of gardens. Said I was still counting. This is true.\n"
+#~ "\n"
+#~ "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
+#~ "\n"
+#~ "Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+#~ msgstr ""
+#~ "Nuit 1. Un jardin trouvé à la carrière. À signaler. Il avait l'air sec. J'ai d'abord apporté de l'eau.\n"
+#~ "\n"
+#~ "Nuit 2. Jardin toujours sec. Apporté plus d'eau. Je signalerai demain.\n"
+#~ "\n"
+#~ "Nuit 40. Quatre jardins. Apporté de la terre. La locomotive n'est pas dans les registres, donc le trajet non plus.\n"
+#~ "\n"
+#~ "Nuit 212. Deux minutes de retard. Quelqu'un m'avait laissé une lampe allumée. Pas compté la lampe.\n"
+#~ "\n"
+#~ "Nuit 900. On m'a demandé le nombre de jardins. J'ai dit que je comptais encore. C'est vrai.\n"
+#~ "\n"
+#~ "Nuit 1 306. Trois cents pots commandés. Il y aura plus de jardins que je n'ai de numéros. Bien.\n"
+#~ "\n"
+#~ "Nuit 1 307. Train à moitié formé. Ordre de rester à mon bureau et de compter. Si quelqu'un trouve ceci : terre, eau, jeunes arbres, verre. Ils savent quoi en faire."
+
+#~ msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+#~ msgstr "Le robot compteur a trouvé 215 jardins. Il voudrait arrêter de compter et s'asseoir dans l'un d'eux."
+
+#~ msgid "Wake the Looping Tower and roll one last clean strip of steel."
+#~ msgstr "Réveille la Tour à boucles et lamine une dernière bande d'acier propre."
+
+#~ msgid "Water first, then barges. Follow the canal, Lumi."
+#~ msgstr "D'abord l'eau, puis les péniches. Suis le canal, Lumi."
+
+#~ msgid "Every pot has a number. Someone expects to find them all."
+#~ msgstr "Chaque pot a un numéro. Quelqu'un compte bien tous les retrouver."
+
+#~ msgid "Every garden on the list has been found."
+#~ msgstr "Tous les jardins de la liste ont été trouvés."
+
+#~ msgid "Someone is still counting, Lumi. Let's get a view of that office."
+#~ msgstr "Quelqu'un compte encore, Lumi. Trouvons un endroit d'où voir ce bureau."
+
+#~ msgid "WREN can hear the head office."
+#~ msgstr "WREN entend le siège."
+
+#~ msgid "One furnace is still burning. We're nearly there."
+#~ msgstr "Un fourneau brûle encore. On y est presque."
+
+#~ msgid "Five metals from five planets, for one light."
+#~ msgstr "Cinq métaux de cinq planètes, pour une seule lumière."
 
 #~ msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
 #~ msgstr "Quelqu'un a enveloppé ces pousses dans un manteau. Toi aussi, tu bordais les tiennes comme ça."

@@ -1734,7 +1734,7 @@ func _step_out_of_machines() -> void:
 				return
 
 
-const YARD_R: float = 16.0
+const YARD_R: float = 28.0  # as far as the haul truck beside Old Haul Depot
 
 
 ## True when a solid thing fills the middle of Lumi's box with him standing at `xf`.
@@ -1748,6 +1748,11 @@ func in_machine(patch: Patch, xf: Transform3D, grow: float = 0.7) -> bool:
 	q.transform = xf.translated_local(Vector3(0, SiteReach.BOX_Y, 0))
 	for hit: Dictionary in patch.get_world_3d().direct_space_state.intersect_shape(q, 8):
 		if hit["collider"] is StaticBody3D:
+			return true
+	# A big solid is a hollow shell to this question: in the middle of it nothing touches the box.
+	var mid: Vector3 = xf * Vector3(0, SiteReach.BOX_Y, 0)
+	for n: Node in patch.get_tree().get_nodes_in_group(&"fills_space"):
+		if n is Node3D and (n.get_meta("fills") as AABB).grow(0.3).has_point((n as Node3D).global_transform.affine_inverse() * mid):
 			return true
 	return false
 

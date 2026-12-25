@@ -33,6 +33,33 @@ func test_there_is_a_way_past_the_solar_panels() -> void:
 		site.free()
 
 
+## The truck stood with its cab in the office's wall. Now nothing touches it, and there is a way
+## all round it at every stage of the base.
+func test_there_is_a_way_all_round_the_haul_truck() -> void:
+	var at := Transform3D(Basis(Vector3.UP, 0.2), Vector3(-18.0, 0.0, 5.0))
+	for stage: int in [1, 2, 3, 4, 5]:
+		var site := _depot(stage)
+		SitePrefab.collision_for(site, site)
+		await wait_physics_frames(3)
+		assert_false(_gets_there(site, at * Vector3(0, 0, 6), at * Vector3(0, 0, -3)), "stage %d: the truck is there" % stage)
+		var way: Array[Vector3] = [Vector3(-6.4, 0, -3.5), Vector3(6.4, 0, -3.5), Vector3(6.4, 0, 3.5), Vector3(-6.4, 0, 3.5)]
+		for k: int in 4:
+			assert_true(_gets_there(site, at * way[k], at * way[(k + 1) % 4]), "stage %d: side %d of it is open" % [stage, k])
+		site.free()
+
+
+## A save made where the truck stands now: he is put beside it (SliceOrbit asks for this space).
+func test_the_truck_says_what_space_it_fills() -> void:
+	var site := Node3D.new()
+	add_child_autofree(site)
+	OchreHaulTruck.mount(site, Transform3D.IDENTITY, "Truck")
+	var fills: Array[Node] = get_tree().get_nodes_in_group(&"fills_space")
+	assert_eq(fills.size(), 1)
+	var room: AABB = fills[0].get_meta("fills")
+	assert_true(room.has_point(Vector3(0, 0.7, 0)))
+	assert_false(room.grow(0.3).has_point(Vector3(0, 0.7, 4.0)), "beside it he stands free")
+
+
 func test_nobody_gets_under_the_haul_truck() -> void:
 	for look: String in ["Truck", "TruckFuture", "TruckRuin"]:
 		var site := Node3D.new()

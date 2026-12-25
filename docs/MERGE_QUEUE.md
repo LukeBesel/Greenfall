@@ -119,6 +119,12 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-look-ochre` 174633f7d, `team/playtest-look-anvil` 738265fbe | cacti that flower, sand over the roads, a furrow behind Lumi; lamps that reach the ground, slag that lights its yard and cools |
 | #430 `team/calm-climb` 4a163f868, #431 `team/test-player-card` d35de9d37 | the camera climbs in smaller steps behind a tall box; the test player buys the Depot when the card asks |
 | Dell, `team/playtest-fun-anvil` b288a56f1 | the ball run at Furnace Row; played on foot from an Anvil save with `--ball-run-play` |
+| Dell, `team/playtest-look-rime` 7ea9b48a2 | snow and icicles on ruined bases that melt when they wake, steam from the chimneys, marks in the snow; drawn once in software |
+| Dell, `team/playtest-tale-anvil` 31e44d691 | the counting robot's tale holds together, three short chapters up to 100% |
+| Dell, `team/playtest-tale-ochre` c68b3c913 | Juno has lines on Ochre's own steps, OH-7 writes a new log up to 100%. Left out: Juno's lines for the steps WREN reads since then |
+| Dell, `team/playtest-ochre-finds` 191f4f7d1 | 24 odd finds in Ochre's trash; one Chinese word changed that the game's font lacks |
+| 432, 1165d22d2 | Ochre by eye: roads and drifts in their own colour on Low, softer sand sheets, the haul truck out of the office wall |
+| (here) | Rime's snow streamers are softer under a low sun |
 | NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |

@@ -39,7 +39,8 @@
    "alpha": 0.85,
    "alpha_clean": 0.45,
    "color": [1.42, 0.84, 0.56],
-   "glint": 0.6
+   "glint": 0.6,
+   "low_sun": [0.5, 0.6]
   },
   "gale": {
    "kind": "drift",

@@ -206,3 +206,16 @@ func test_a_layer_shows_whole_from_its_first_frame() -> void:
 	var from: Vector3 = l.mat.get_shader_parameter("travel")
 	w._process(0.016)
 	assert_ne(l.mat.get_shader_parameter("travel"), from, "and moves every frame")
+
+
+## The sheets take no light of their own: with the sun low they keep only a part of theirs, and
+## nothing changes for a layer without the setting.
+func test_pale_sheets_are_softer_when_the_sun_is_low() -> void:
+	var low := Vector2(0.5, 0.6)
+	assert_eq(WeatherLayer.by_sun(low, 0.0), low)
+	assert_eq(WeatherLayer.by_sun(low, -0.4), low, "and at night")
+	assert_eq(WeatherLayer.by_sun(low, 0.9), Vector2.ONE, "a high sun: as it was")
+	assert_between(WeatherLayer.by_sun(low, 0.35).x, 0.55, 0.95, "with no jump between")
+	var w := _weather("ochre")
+	assert_lt((w.layers["ribbons"] as WeatherLayer)._low_sun.x, 1.0)
+	assert_eq((w.layers["sand"] as WeatherLayer)._low_sun, Vector2.ONE)
