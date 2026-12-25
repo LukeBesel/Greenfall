@@ -1,6 +1,6 @@
 class_name BotProps
 extends Node3D
-## The little things robots set down (a neat heap of sand, three cans, a snow figure): they pop up,
+## The little things robots set down (a sandcastle, three cans, a snow figure): they pop up,
 ## stand a while and sink away. One node under the crew with a few meshes that are used again and
 ## again; when all are out the oldest one goes to the next robot. Nobody bumps into them.
 

@@ -1,7 +1,7 @@
 # Robot character
 
 Robots don't chat. What makes one a someone is what it does in the pauses of its work: it looks up at
-the suns, straightens a crooked piece, leaves a neat heap and admires it. This page is how to add to that.
+the suns, straightens a crooked piece, builds a small sandcastle and admires it. This page is how to add to that.
 
 Three things, all data, no code:
 

@@ -71,7 +71,7 @@ func _robot(model: String, robot_name: String, at: Vector3) -> SphereBot:
 	b.setup(_crew.surface, _crew.surface.up_at(at), Vector3(-0.25, 0, -1).normalized())
 	b.add_visual(model, _look)
 	b.speed = 0.5
-	var u: Dictionary = {"name": robot_name, "type": model, "role": str(Economy.robots[model]["role"]), "mode": "work" if DevHooks.has("rc-work") else "idle", "carry": [], "log": {}, "bot": b, "tier": 1}
+	var u: Dictionary = {"name": robot_name, "type": model, "role": str(Economy.robots[model]["role"]), "mode": "work" if DevHooks.has("rc-work") else "idle", "idle": "", "carry": [], "log": {}, "bot": b, "tier": 1}
 	for k: String in SphereCrew.LOG_KEYS:
 		u["log"][k] = 0.0
 	b.working = DevHooks.has("rc-work")

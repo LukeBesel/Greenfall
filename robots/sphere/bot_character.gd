@@ -1,7 +1,7 @@
 class_name BotCharacter
 extends Node
 ## What makes one robot of the crew this robot: in the pauses of its work it plays a short habit of its
-## machine or of its own (looks up at the suns, straightens a crooked piece, leaves a neat heap and
+## machine or of its own (looks up at the suns, straightens a crooked piece, builds a sandcastle and
 ## admires it), and some wear a small found thing. Which ones, comes from its name (BotCharacterBook);
 ## the habits themselves are lists of keys in data/robot_character.json (docs/ROBOT_CHARACTER.md).
 ##
