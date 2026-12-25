@@ -160,6 +160,8 @@ func salvage_materials(type_id: String, vol: float) -> void:
 	if m.is_empty():
 		return
 	var got: float = vol * float(m.get("per_unit", 0.1))
+	if str(m["id"]) == "parts":
+		got *= RobotParts.scoop_share()
 	GameState.add_currency(str(m["id"]), BigNum.from_float(got))
 	if orbit:
 		GameState.inc_stat("parts_salvaged", got)

@@ -17,6 +17,18 @@ Nobody has timed a first-time player yet: every time below is a test player's, a
 - `python3 tools/verdance_pace.py --gaps`: every wait over 6 minutes, for seven play styles. `--trace` prints each purchase.
 - The real game at 8 times the speed: `tools/full_run.gd` (its head has the command).
 
+## Parts pile up late: Lumi's scoop finds fewer from 5,000 on, 25 December 2026
+
+Late on a planet Lumi's wide, fast scoop found about 700 Parts a minute with nothing left to buy, and they went along to the next planet, where a drive costs 500. Counted by source: nearly all of it was the scoop (scrap and robot parts), not bases, goals or robots. Since then the scoop finds a quarter as many while the wallet holds 5,000 or more, or the price of the next rocket if that is higher (Mk IV: 10,000). `full_store` in data/parts.json, `RobotParts.scoop_share()`. Nothing is taken from a save; everything else pays in full.
+
+| Test player, same start | Without | With |
+|---|---|---|
+| Ochre until the next planet opens | minute 203, 20,787 Parts | minute 194, 13,619 Parts |
+| Tidewell, minute 250 | 42,550 Parts (landed with 23,240) | 11,621 Parts (landed with 492) |
+| Rime, minute 168 (both landed with 1,572) | 6,137 Parts, 12,452 at most | 5,092 Parts, 10,410 at most |
+
+The Tidewell runs did not start with the same wallet: the first carries Ochre's old pile. Neither reached the next planet: the test player did not know how to work the light in the storm night. It does now.
+
 ## When the next planet opens on planets 2 to 5, 23 December 2026 (final values)
 
 The way onward opens at a clean share plus the last step of the planet's story. Test player from the earned landing saves, game minutes.

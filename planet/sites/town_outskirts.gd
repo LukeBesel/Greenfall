@@ -536,6 +536,7 @@ func _build_tile(tk: Vector2i, blds: Array, cleared: Dictionary) -> void:
 		_detail.roof_damage = damage
 		_detail.proxy_building(lbd, body, det)
 		_detail.roof_damage = null
+		_detail.ledges.clear()  # out here the camera has no panels
 		var block := Vector2i((middle / CityLayout.PITCH).round())
 		if not blocks.has(block):
 			blocks[block] = false

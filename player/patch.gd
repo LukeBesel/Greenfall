@@ -1700,7 +1700,7 @@ static func scoop_part_chance(type_id: String) -> float:
 	chance *= Designs.mult("junk_part_chance")
 	if Codex.is_unlocked("relics:echo"):
 		chance *= 1.2
-	return clampf(chance, 0.0, 1.0)
+	return clampf(chance * RobotParts.scoop_share(), 0.0, 1.0)
 
 
 func _maybe_salvage_part(type_id: String) -> void:

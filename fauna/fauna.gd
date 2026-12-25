@@ -103,6 +103,7 @@ class Animal:
 	var act: String = ""  # what FaunaLife has it doing
 	var act_t: float = 0.0
 	var look_t: float = 0.0
+	var try_at: float = 0.0  # Fauna.age from which it looks again for a way it did not find
 	var mate: Animal  # the other one in a chase (cleared by FaunaLife.end, _remove and on the way out)
 	var robot := Vector3.INF  # the robot it looks at
 	var wet := Vector3.ZERO  # the way to the water it drinks from
@@ -494,10 +495,12 @@ func _dense_plan(ctxs: Array, fd: Dictionary) -> Array:
 var _snow: Object = null  # [rime] the base's snow under these animals (rime_life.gd Snow)
 
 
-func _ground_y(p: Vector3) -> float:
+## `inland`: the caller knows that no water is near (FaunaBank.inland), so there is no slope to look up.
+func _ground_y(p: Vector3, inland: bool = false) -> float:
 	if _globe:  # [orbB] the globe's ground in this hub frame
 		var up: Vector3 = to_global(p).normalized()
-		return RIME.on_snow(self, p, to_local((world.field as SphereField).terrain.ground(up) - up * FaunaBank.of(world.field as SphereField).dip(up)).y)  # [wildlife] on the beach's slope, not over it
+		var dip: float = 0.0 if inland else FaunaBank.of(world.field as SphereField).dip(up)
+		return RIME.on_snow(self, p, to_local((world.field as SphereField).terrain.ground(up) - up * dip).y)  # [wildlife] on the beach's slope, not over it
 	var lay: CityLayout = world.field.layout
 	return clampf(lay.height_at(p.x, p.z), 0.0, 0.3) if lay else 0.0
 
@@ -1478,6 +1481,8 @@ func _process(delta: float) -> void:
 		if third and a.hex >= 0 and (a.home if a.kind in ["soarer", "surfacer"] else a.pos).distance_to(_lumi_pos) > despawn_r:  # [wildlife] circlers and longbacks by the spot they keep to
 			_remove(a)
 			continue
+		if not third and not FaunaClip.smooth and FaunaLife.still_asleep(a):
+			continue  # it only breathes: every 3rd frame shows the same
 		if not FaunaClip.smooth and turn != 0:  # [wildlife] a clip (dev) updates every frame
 			var cam_d: float = a.pos.distance_to(cam_p)
 			var far: bool = cam_d > UPDATE_FAR
@@ -1563,7 +1568,8 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 			if space.blocked(np, r) and not space.blocked(a.pos, r):
 				a.target = a.pos
 				return true
-		var w: float = FaunaShore.wet(self, np) if _globe else 0.0
+		var inland: bool = not _globe or FaunaBank.of(world.field as SphereField).inland(_hex_at(np))
+		var w: float = 0.0 if inland else FaunaShore.wet(self, np)
 		if w > 0.35:
 			var down: float = FaunaShore.low(self, np, w)
 			if a.kind in SHORE_SHY and down < -FaunaShore.DRY_M - 0.02 and w > FaunaShore.wet(self, a.pos):  # at the water's edge
@@ -1571,7 +1577,7 @@ func _step(a: Animal, speed: float, dt: float, stop: float = 0.15) -> bool:
 				return true
 			np.y = _land_y(np) + maxf(down, -FaunaShore.DEEP_M)
 		else:
-			np.y = _ground_y(np)
+			np.y = _ground_y(np, inland)
 	a.pos = np
 	_face(a, to, dt)
 	return false

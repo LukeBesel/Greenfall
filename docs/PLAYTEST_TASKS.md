@@ -58,6 +58,34 @@ Write one clear line at the top of the report when parts 1 to 3 are done: **pass
 Lucas wants the game finished soon, so **don't build anything new**: only fix crashes, getting stuck, lost
 progress, and unreadable or broken screens. Where a job below asks for something new, skip it.
 
+## Second (24 December, 21:00 UTC): the first update, `5729f44c0`, in an exported Windows build
+
+**Only after your verdict on `ce28a6d89` stands in the report.** If the 30 minutes by hand can't happen because nobody unlocks
+the screen, write that, do the scripted parts below, and go back to the 30 minutes when the screen is free.
+
+**The commit is `5729f44c0807be4530485f426775e34366c619a9` on `team/update-one`**, exactly this one, also if the branch has moved on.
+It is `ce28a6d89` plus the first update (what is in it: `docs/MERGE_QUEUE.md` on that branch). Your eleven repairs are not in this commit:
+they come in the next one, so don't report those faults again. Build it once with `tools/make_builds.sh`, and give each run
+an `APPDATA` folder of its own, as above. **Push the report right after each part.**
+
+1. **Saving, quitting and continuing. This comes first:** how a save is written has changed (PR 384), and it has only run on Linux and Mac.
+   - The table of your part 2 on `ce28a6d89` once more, every row.
+   - Take a **copy** of a save made by `ce28a6d89`, open it with this build, play a minute, quit, continue. Everything must be there.
+   - Quit from the pause menu ten times in a row, with CONTINUE after each. After every quit look at the save folder:
+     no file may be left over from writing, and the backup must be there.
+   - Damage a copy on purpose: cut `slot_0.save` to half its length, then CONTINUE. The game must say so and take the backup.
+     Then the same with the backup cut too: it must load a dated copy from `history/` and say how old it is.
+   - Open the game twice on the same copy. Write down what the second window says, and which progress is there afterwards.
+   - Sell some bales before the first save, with a Haul Bug at work, then quit and continue: no notice about a damaged save.
+2. **The save at Gantry Works on Low**, as in part 1 above: three good loads.
+3. **The frame rate** by script on Low, Medium and High, in the same way and place as for `ce28a6d89`, with the charger noted. Low is the one that matters:
+   on a MacBook this version was about a tenth slower there.
+4. **A flight to Tidewell** from `2_tidewell` or any late save you have: the travel picture must stay until the planet is there.
+   In `ce28a6d89` the screen went black after a second or two; that is known. Skip this if you have no such save.
+5. By hand, when the screen is free: 15 minutes on Low from NEW GAME, then quit and continue.
+
+One clear line at the top of the report when part 1 is done: **pass** or **fail** for saving in `5729f44c0` on Windows.
+
 ## Six days on your own (23 to 29 December)
 
 The lead's account is out of usage until 29 December, 19:00 UTC. **You go on, and you don't need an answer from anyone.** There is work here for all six days:
