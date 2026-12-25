@@ -78,6 +78,10 @@ const PROP_IN_FAST: float = 26.0  # while the camera is inside it
 const PROP_HOLD_S: float = 0.6
 var _prop_cut: float = 0.0  # how much shorter than wanted a prop makes the arm (m)
 var _prop_clear_t: float = 0.0
+# Where he stood and how the view lay when it was placed; INF once either has changed.
+var _placed_at: Vector3 = Vector3.INF
+var _placed_look: Vector3 = Vector3.ZERO
+var _placed_pitch: float = 0.0
 var _shelter_reach := INF
 ## Auto swing-behind (rad/s at full boost); manual look suspends it for `manual_hold` seconds.
 var follow_rate: float = 1.6
@@ -682,7 +686,17 @@ func _update_camera(delta: float) -> void:
 	# Follow pose (spring-arm collision against walls and props, never below the ground).
 	var want_d: float = distance * (1.0 + BOOST_BACK * _boost_fx * boost_k)
 	var flat_dir: Vector3 = (vf.z * cos(pitch) - vf.y * sin(pitch)).normalized()
-	if delta > 0.0 and view == "follow" and not lens_view:
+	# Placed (a landing, Continue), it stands at the slope it would climb to: starting level, a wall behind
+	# him left the lens in his head and him out of the picture for up to 1.4 s. That holds until he moves
+	# or the view is turned: after Continue a base's machines come some frames after him.
+	if delta <= 0.0:
+		_placed_at = tp
+		_placed_look = vf.z
+		_placed_pitch = pitch
+	elif _placed_at.is_finite() and (tp.distance_squared_to(_placed_at) > 0.09 or vf.z.dot(_placed_look) < 0.9999 or pitch != _placed_pitch):
+		_placed_at = Vector3.INF
+	var placed := _placed_at.is_finite() and not chasing
+	if (delta > 0.0 or placed) and view == "follow" and not lens_view:
 		# [v6feel] How much steeper the view must be for a usable arm (0 when the plain one is fine).
 		var tilt_to: float = 0.0
 		# [g9] Not for a post: the arm looks past those (a lamp post behind him pitched the view down).
@@ -691,7 +705,7 @@ func _update_camera(delta: float) -> void:
 		var flat_d := _collide(_focus, flat_dir, want_d)
 		var at_machine := flat_d < want_d and flat_d >= _view_wall_hit(_focus, flat_dir, want_d)
 		var by_machine := at_machine and flat_d >= VIEW_WALL_NEAR
-		_over_machine = lerpf(_over_machine, 1.0 if at_machine and not by_machine else 0.0, SphereMath.damp(3.0, delta))
+		_over_machine = lerpf(_over_machine, 1.0 if at_machine and not by_machine else 0.0, 1.0 if placed else SphereMath.damp(3.0, delta))
 		if flat_d < minf(want_d, TILT_BELOW_M) and not by_machine and not _thin_block(flat_dir, want_d):
 			var best_d: float = 0.0
 			# [v6feel] Up to nearly overhead: backed against a tall wall, every slope still hit it and
@@ -704,15 +718,20 @@ func _update_camera(delta: float) -> void:
 					tilt_to = pitch - pt
 				if dt_ >= minf(want_d, OVER_MACHINE_NEAR if at_machine else TILT_BELOW_M + 0.6):
 					break
+		var at_once := placed and (delta <= 0.0 or tilt_to > _tilt)  # over a wall; a shelf hides nobody, so it eases
 		var in_rate := TILT_IN_RATE if tilt_to > 0.0 else BENCH_IN_RATE
 		if not chasing and follow_focus_offset == Vector3.ZERO:
 			tilt_to = maxf(tilt_to, _bench_tilt(vf, want_d, motor.hv if motor else Vector3.ZERO))
 		# A glance past the shelf used to start the full climb in one frame.
 		# Ease the angular speed too. The hard wall sweep below stays immediate.
-		var change := (tilt_to - _tilt) * SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta)
-		var rate := clampf(change / delta, -TILT_OUT_RATE, in_rate)
-		_tilt_rate = move_toward(_tilt_rate, rate, TILT_ACCEL * delta)
-		_tilt = maxf(0.0, _tilt + _tilt_rate * delta)
+		if at_once:
+			_tilt = maxf(0.0, tilt_to)
+			_tilt_rate = 0.0
+		else:
+			var change := (tilt_to - _tilt) * SphereMath.damp(5.0 if tilt_to > _tilt else 1.5, delta)
+			var rate := clampf(change / delta, -TILT_OUT_RATE, in_rate)
+			_tilt_rate = move_toward(_tilt_rate, rate, TILT_ACCEL * delta)
+			_tilt = maxf(0.0, _tilt + _tilt_rate * delta)
 	else:
 		_tilt_rate = 0.0
 		_over_machine = 0.0
