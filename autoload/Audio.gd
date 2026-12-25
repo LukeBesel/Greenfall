@@ -1181,6 +1181,10 @@ func _process(delta: float) -> void:
 	if _loading_music_muted != loading:
 		_loading_music_muted = loading
 		apply_volumes()  # silence both the synth's existing tails and the CD player
+		# The world is left, or another one stands: what kept a loop up (the sled's motor, a boat's engine) is gone
+		# and can't switch it off. In a world that goes on it is asked for again in the next frame.
+		for p: AudioStreamPlayer in _loop_players.values():
+			p.stop()
 	if _world_paused:
 		_music_last_us = Time.get_ticks_usec()
 		return
