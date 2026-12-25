@@ -50,7 +50,7 @@ const BEAT_S: float = 0.44
 const NOTES: Array[int] = [5, 2, 0, -3, 0]  # semitones from D, from the first hook to the last
 
 # l10n:begin
-const JUNO_MET: String = "Five hooks, five ribbons, no suns. Somebody stopped halfway."
+const JUNO_MET: String = "Five ribbons, five hooks, and nothing on them. Somebody stopped halfway."
 const JUNO_FIRST: String = "It's a sun. It's a small one. It still counts."
 const JUNO_DONE: String = "Five more suns than this place had this morning."
 const JUNO_ANSWER: String = "Look up. I think the sky just answered."
