@@ -1,0 +1,98 @@
+{
+ "E   Take the toy boat along": {
+  "de": "E   Das Spielzeugboot mitnehmen",
+  "es": "E   Llevar el barquito",
+  "fr": "E   Emmener le petit bateau",
+  "ja": "E   おもちゃの舟を連れていく",
+  "pt_BR": "E   Levar o barquinho junto",
+  "zh_CN": "E   带上玩具船"
+ },
+ "That is a boat. In a desert.": {
+  "de": "Das ist ein Boot. In einer Wüste.",
+  "es": "Es un barco. En un desierto.",
+  "fr": "C'est un bateau. Dans un désert.",
+  "ja": "舟だ。砂漠なのに。",
+  "pt_BR": "É um barco. Num deserto.",
+  "zh_CN": "那是一条船。在沙漠里。"
+ },
+ "It must have missed the tide.": {
+  "de": "Es hat wohl die Flut verpasst.",
+  "es": "Se le habrá escapado la marea.",
+  "fr": "Il a dû rater la marée.",
+  "ja": "潮に乗りおくれたんだね。",
+  "pt_BR": "Deve ter perdido a maré.",
+  "zh_CN": "它一定是错过了涨潮。"
+ },
+ "It only wants to see some water.": {
+  "de": "Es möchte nur ein bisschen Wasser sehen.",
+  "es": "Solo quiere ver un poco de agua.",
+  "fr": "Il veut juste voir un peu d'eau.",
+  "ja": "ただ、水が見たいんだよ。",
+  "pt_BR": "Ele só quer ver um pouco de água.",
+  "zh_CN": "它只是想看看水。"
+ },
+ "There's your water, little boat.": {
+  "de": "Da ist dein Wasser, kleines Boot.",
+  "es": "Ahí tienes tu agua, barquito.",
+  "fr": "La voilà, ton eau, petit bateau.",
+  "ja": "ほら、水だよ、小さな舟。",
+  "pt_BR": "Aí está a sua água, barquinho.",
+  "zh_CN": "你的水就在那儿，小船。"
+ },
+ "It wants to look at it first.": {
+  "de": "Es will es sich erst mal ansehen.",
+  "es": "Primero quiere mirarla.",
+  "fr": "Il veut d'abord la regarder.",
+  "ja": "まずは、ながめたいって。",
+  "pt_BR": "Primeiro ele quer olhar.",
+  "zh_CN": "它想先看一看。"
+ },
+ "E   Take the weathervane along": {
+  "de": "E   Die Wetterfahne mitnehmen",
+  "es": "E   Llevar la veleta",
+  "fr": "E   Emmener la girouette",
+  "ja": "E   風見を連れていく",
+  "pt_BR": "E   Levar o cata-vento junto",
+  "zh_CN": "E   带上风向标"
+ },
+ "A weathervane, down here, out of the wind.": {
+  "de": "Eine Wetterfahne, hier unten, wo kein Wind weht.",
+  "es": "Una veleta, aquí abajo, donde no da el viento.",
+  "fr": "Une girouette, ici en bas, à l'abri du vent.",
+  "ja": "風見だ。風の来ない、こんな低いところに。",
+  "pt_BR": "Um cata-vento, aqui embaixo, longe do vento.",
+  "zh_CN": "风向标，竟然在这没风的低处。"
+ },
+ "It has pointed the same way for years.": {
+  "de": "Seit Jahren zeigt sie in dieselbe Richtung.",
+  "es": "Lleva años señalando hacia el mismo lado.",
+  "fr": "Elle montre la même direction depuis des années.",
+  "ja": "何年も、ずっと同じほうを指してるね。",
+  "pt_BR": "Há anos ele aponta para o mesmo lado.",
+  "zh_CN": "它好多年都指着同一个方向。"
+ },
+ "I know a place where the wind never stops.": {
+  "de": "Ich kenne einen Ort, wo der Wind nie aufhört.",
+  "es": "Conozco un sitio donde el viento no para nunca.",
+  "fr": "Je connais un endroit où le vent ne s'arrête jamais.",
+  "ja": "風がやまない場所、ぼく、知ってるよ。",
+  "pt_BR": "Conheço um lugar onde o vento nunca para.",
+  "zh_CN": "我知道一个风从不停的地方。"
+ },
+ "North. No, east. No, north.": {
+  "de": "Norden. Nein, Osten. Nein, Norden.",
+  "es": "Norte. No, este. No, norte.",
+  "fr": "Nord. Non, est. Non, nord.",
+  "ja": "北。いや、東。いや、北。",
+  "pt_BR": "Norte. Não, leste. Não, norte.",
+  "zh_CN": "北。不，东。不，北。"
+ },
+ "I think it's happy.": {
+  "de": "Ich glaube, sie ist glücklich.",
+  "es": "Creo que está contenta.",
+  "fr": "Je crois qu'elle est heureuse.",
+  "ja": "うれしいんだと思うな。",
+  "pt_BR": "Acho que ele está feliz.",
+  "zh_CN": "我觉得它很开心。"
+ }
+}

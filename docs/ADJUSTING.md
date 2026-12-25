@@ -584,6 +584,21 @@ telephone, the trolley, the three signs and the wind-up robot beside the road to
 fast the trolley rolls (`roll_m`, `speed`), when the telephone rings and stops (`ring_m`, `hush_m`, `again_m`) and how fast the
 robot walks (`speed`; `away_speed` and `away_max_m` while nobody is near). The state is `GameState.flags.road_folk`.
 
+## What wants a lift on the later planets
+
+`data/planets/<id>/road_folk.json` (code `planet/sites/road_folk_lifts.gd`, looks `planet/planets/<id>/road_folk_props.gd`): two old
+things on each later planet, standing on a crate by a road with a sign that names the base they long for. Taken along with E, each
+gets off in the yard of that base. Like the gnome they pay nothing.
+
+| To change | Edit |
+|---|---|
+| Where one waits and where it wants to go | `from`, `to`: the bases' `site` in the planet's `planet.json`; `to` is a far base, and no two on a planet share it |
+| How far from the pad it stands | `out_m` (70 to 110). The place itself is looked for once and kept in the save: a road's verge, else any dry open ground |
+| What Lumi and Juno say | `say` (first seen), `take`, `home`: bubbles as in `data/banter.json`, under 60 letters |
+| A new one | an entry in the file, and its looks in the planet's props file: `make(id, home)`, at most 0.45 m to each side, and `move(...)` |
+
+The state is `GameState.flags.road_lifts`. Look at one: `-- --fresh --orbit --no-intro --orbit-planet=ochre --road-folk=boat`, and at home with `--road-folk-home` as well.
+
 ## A new planet (v7planet)
 
 `data/planets.json` `_default` is what every planet gets; a planet block (`"<id>": {...}`) repeats only what it changes: `name`, `globe` (`frequency`, `hub_count`, optional `seed`: the size), `site_kit` (`towns` or `prefab`), `look.ground` (ground textures and colour multipliers), `hub_defaults`, `hubs`, `hub_steps` (`generated`: the card's fly/wake/rocket steps come from the planet's `hubs[]`; Verdance keeps `shared`). `"dev": true` makes a test planet that only `--orbit-planet=<id>` reaches.

@@ -796,6 +796,8 @@ func _build_yard_systems() -> void:
 		preload("res://fauna/pet_friends.gd").attach(self)
 		preload("res://planet/sites/road_folk.gd").attach(self)
 		DuckConvoy.attach(self)  # the lost rubber ducks (data/ducks.json)
+	else:
+		preload("res://planet/sites/road_folk_lifts.gd").join(self)  # what wants a lift on the later planets
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w
