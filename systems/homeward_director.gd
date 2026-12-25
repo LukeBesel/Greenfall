@@ -905,8 +905,17 @@ func _play_finish(k: int) -> bool:
 		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
 	else:
 		push_error("The finish moment of %s has no signal finished" % _pid(k))
-	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_over.bind(k))
+	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_late.bind(k))
 	return true
+
+
+## The time limit is for a moment that never says it is over. A film that still has the screen plays to its
+## end: Rime's waits up to 18 s for WREN before it begins, and the look back then broke into its last shot.
+func _finish_late(k: int) -> void:
+	if _finishing == k and StoryScene.busy(world):
+		get_tree().create_timer(1.0, false).timeout.connect(_finish_late.bind(k))
+		return
+	_finish_over(k)
 
 
 ## Profile beat: this planet's film and look back have played through or were skipped. Verdance's title
