@@ -14,6 +14,7 @@ Only new files:
 
 - `tests/support/rime_pieces.gd`: the questions the tests below share, on top of `tests/support/pieces.gd`.
 - `tests/test_rime_tale_props.gd`: `tales/hall_props.gd`, `lake_props.gd`, `night_props.gd`, `tracks_props.gd`.
+- `tests/test_rime_more_bases_build.gd`: the seven bases of `rime_more_bases.gd`, built as sites without a planet. All that is solid in them stands on the snow or on something that does; each state shows its own things.
 
 ## How it was tested
 
