@@ -34277,6 +34277,18 @@ msgstr ""
 msgid "There was a whole river. That spring is the last of it, {name}."
 msgstr ""
 
+#: data/planets/ochre/visions.json:visions[ochre_snails].name
+msgid "The first roads"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].desc
+msgid "The river was gone, but great snails still crossed its bed in the cool of the morning. Wherever they had been, the ground was wet, and something grew."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].wren
+msgid "The first roads on Ochre were wet, {name}. The flowers used them too."
+msgstr ""
+
 #: data/planets/ochre/visions.json:visions[ochre_lamps].name
 msgid "First shift"
 msgstr ""
@@ -34287,6 +34299,18 @@ msgstr ""
 
 #: data/planets/ochre/visions.json:visions[ochre_lamps].wren
 msgid "They sang on the way down. The records never mentioned that."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].name
+msgid "Tea by sunlight"
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].desc
+msgid "B shift handed the first sunbeam of the day across the yard, from mirror to mirror, until it reached the tea boiler. Whoever held the last mirror got the first cup."
+msgstr ""
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].wren
+msgid "First light of the day, and they put the kettle on with it."
 msgstr ""
 
 #: data/planets/ochre/visions.json:visions[ochre_convoy].name

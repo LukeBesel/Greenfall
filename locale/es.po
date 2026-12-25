@@ -35050,6 +35050,18 @@ msgstr "Antes de las minas había aquí un río, y hierba hasta donde llegaban l
 msgid "There was a whole river. That spring is the last of it, {name}."
 msgstr "Había un río entero. Ese manantial es lo último que queda de él, {name}."
 
+#: data/planets/ochre/visions.json:visions[ochre_snails].name
+msgid "The first roads"
+msgstr "Los primeros caminos"
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].desc
+msgid "The river was gone, but great snails still crossed its bed in the cool of the morning. Wherever they had been, the ground was wet, and something grew."
+msgstr "El río ya no estaba, pero grandes caracoles seguían cruzando su cauce con el fresco de la mañana. Por donde habían pasado, el suelo quedaba mojado y algo crecía."
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].wren
+msgid "The first roads on Ochre were wet, {name}. The flowers used them too."
+msgstr "Los primeros caminos de Ochre estaban mojados, {name}. Las flores también los usaban."
+
 #: data/planets/ochre/visions.json:visions[ochre_lamps].name
 msgid "First shift"
 msgstr "El primer turno"
@@ -35061,6 +35073,18 @@ msgstr "Los primeros mineros bajaron antes de que salieran los soles. Cada uno l
 #: data/planets/ochre/visions.json:visions[ochre_lamps].wren
 msgid "They sang on the way down. The records never mentioned that."
 msgstr "Cantaban al bajar. Los registros nunca lo mencionaron."
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].name
+msgid "Tea by sunlight"
+msgstr "Té con luz del sol"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].desc
+msgid "B shift handed the first sunbeam of the day across the yard, from mirror to mirror, until it reached the tea boiler. Whoever held the last mirror got the first cup."
+msgstr "El turno B pasaba el primer rayo de sol del día por el patio, de espejo en espejo, hasta el hervidor de té. Quien sostenía el último espejo recibía la primera taza."
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].wren
+msgid "First light of the day, and they put the kettle on with it."
+msgstr "La primera luz del día, y la usaban para calentar el té."
 
 #: data/planets/ochre/visions.json:visions[ochre_convoy].name
 msgid "The last convoy"

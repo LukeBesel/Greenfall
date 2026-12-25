@@ -35047,6 +35047,18 @@ msgstr "[Béƒôŕé ţĥé þîţš ţĥéŕé ŵàš à ŕîvéŕ ĥéŕé, à
 msgid "There was a whole river. That spring is the last of it, {name}."
 msgstr "[Ţĥéŕé ŵàš à ŵĥôļé ŕîvéŕ. Ţĥàţ šþŕîñĝ îš ţĥé ļàšţ ôƒ îţ, {name}. ~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/visions.json:visions[ochre_snails].name
+msgid "The first roads"
+msgstr "[Ţĥé ƒîŕšţ ŕôàðš ~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].desc
+msgid "The river was gone, but great snails still crossed its bed in the cool of the morning. Wherever they had been, the ground was wet, and something grew."
+msgstr "[Ţĥé ŕîvéŕ ŵàš ĝôñé, bûţ ĝŕéàţ šñàîļš šţîļļ çŕôššéð îţš béð îñ ţĥé çôôļ ôƒ ţĥé môŕñîñĝ. Ŵĥéŕévéŕ ţĥéý ĥàð bééñ, ţĥé ĝŕôûñð ŵàš ŵéţ, àñð šôméţĥîñĝ ĝŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].wren
+msgid "The first roads on Ochre were wet, {name}. The flowers used them too."
+msgstr "[Ţĥé ƒîŕšţ ŕôàðš ôñ Ôçĥŕé ŵéŕé ŵéţ, {name}. Ţĥé ƒļôŵéŕš ûšéð ţĥém ţôô. ~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/visions.json:visions[ochre_lamps].name
 msgid "First shift"
 msgstr "[Fîŕšţ šĥîƒţ ~]"
@@ -35058,6 +35070,18 @@ msgstr "[Ţĥé ƒîŕšţ mîñéŕš ŵéñţ ðôŵñ béƒôŕé ţĥé šû
 #: data/planets/ochre/visions.json:visions[ochre_lamps].wren
 msgid "They sang on the way down. The records never mentioned that."
 msgstr "[Ţĥéý šàñĝ ôñ ţĥé ŵàý ðôŵñ. Ţĥé ŕéçôŕðš ñévéŕ méñţîôñéð ţĥàţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].name
+msgid "Tea by sunlight"
+msgstr "[Ţéà bý šûñļîĝĥţ ~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].desc
+msgid "B shift handed the first sunbeam of the day across the yard, from mirror to mirror, until it reached the tea boiler. Whoever held the last mirror got the first cup."
+msgstr "[B šĥîƒţ ĥàñðéð ţĥé ƒîŕšţ šûñbéàm ôƒ ţĥé ðàý àçŕôšš ţĥé ýàŕð, ƒŕôm mîŕŕôŕ ţô mîŕŕôŕ, ûñţîļ îţ ŕéàçĥéð ţĥé ţéà bôîļéŕ. Ŵĥôévéŕ ĥéļð ţĥé ļàšţ mîŕŕôŕ ĝôţ ţĥé ƒîŕšţ çûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].wren
+msgid "First light of the day, and they put the kettle on with it."
+msgstr "[Fîŕšţ ļîĝĥţ ôƒ ţĥé ðàý, àñð ţĥéý þûţ ţĥé ķéţţļé ôñ ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/ochre/visions.json:visions[ochre_convoy].name
 msgid "The last convoy"

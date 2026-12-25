@@ -35016,6 +35016,18 @@ msgstr "在矿坑出现之前，这里有一条河，太阳照得到的地方全
 msgid "There was a whole river. That spring is the last of it, {name}."
 msgstr "这里曾经有一整条河。那眼泉水是它最后剩下的部分，{name}。"
 
+#: data/planets/ochre/visions.json:visions[ochre_snails].name
+msgid "The first roads"
+msgstr "最早的路"
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].desc
+msgid "The river was gone, but great snails still crossed its bed in the cool of the morning. Wherever they had been, the ground was wet, and something grew."
+msgstr "河已经没了，但清晨凉爽的时候，巨大的蜗牛仍会穿过河床。它们走过的地方，地面湿润，长出了东西。"
+
+#: data/planets/ochre/visions.json:visions[ochre_snails].wren
+msgid "The first roads on Ochre were wet, {name}. The flowers used them too."
+msgstr "Ochre 最早的路是湿的，{name}。花儿也走那些路。"
+
 #: data/planets/ochre/visions.json:visions[ochre_lamps].name
 msgid "First shift"
 msgstr "第一班"
@@ -35027,6 +35039,18 @@ msgstr "第一批矿工在日出前就下了矿。每个人都提着一盏灯，
 #: data/planets/ochre/visions.json:visions[ochre_lamps].wren
 msgid "They sang on the way down. The records never mentioned that."
 msgstr "他们一路唱着歌下去。记录里从没提过这件事。"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].name
+msgid "Tea by sunlight"
+msgstr "用阳光煮茶"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].desc
+msgid "B shift handed the first sunbeam of the day across the yard, from mirror to mirror, until it reached the tea boiler. Whoever held the last mirror got the first cup."
+msgstr "B 班把当天的第一缕阳光从一面镜子传到另一面镜子，穿过院子，一直送到茶炉。拿着最后一面镜子的人，喝到第一杯茶。"
+
+#: data/planets/ochre/visions.json:visions[ochre_tea].wren
+msgid "First light of the day, and they put the kettle on with it."
+msgstr "一天的第一缕光，他们拿来烧水泡茶。"
 
 #: data/planets/ochre/visions.json:visions[ochre_convoy].name
 msgid "The last convoy"

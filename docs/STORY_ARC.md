@@ -145,7 +145,9 @@ asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDA
 | Planet | Base | Vision | What it says |
 |---|---|---|---|
 | Ochre | Spring Terraces | The river: a herd drinks at sunrise | The desert was a savanna |
+| Ochre | Slag Dunes | The first roads: great snails cross the dry river bed, flowers come up on their wet trails | Life went on after the river, and it was not people |
 | Ochre | Bench Cut | First shift: lamps wind down the pit before dawn | The miners were proud, not villains |
+| Ochre | Mirror Field | Tea by sunlight: B shift hands the first sunbeam from mirror to mirror to the tea boiler | They were kind to each other; Sam's sun line, before it fell apart |
 | Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on, a small trail leads under the bumper | Who stayed behind (the lizard himself is never shown) |
 | Tidewell | Coral Reach | The reef awake: it lights itself at night | What lives under the plastic |
 | Tidewell | The Ore Barge | The small turtles walk down to the sea; the moon turns the last one round | Whose beach the sandbar was |
