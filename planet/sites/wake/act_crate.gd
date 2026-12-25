@@ -51,7 +51,6 @@ func begin() -> void:
 
 
 func rest() -> void:
-	await get_tree().physics_frame  # the base's floors have just been put in the world
 	_plan()
 	_build()
 	_fill()
@@ -259,7 +258,9 @@ func _arm() -> void:
 	b.box("concrete", Vector3(0.6, 0.6, 0.5), KitMesh.xf(Vector3(0, y, -1.1)), 0.05)
 	b.cyl("dark_steel", 0.16, 0.44, KitMesh.xf(Vector3(-0.22, y + 0.3, 0.5), Vector3(0, 0, -90)), 0.03, 14)
 	b.cyl("dark_steel", 0.15, 0.1, KitMesh.xf(Vector3(-0.05, y - 0.2, r), Vector3(0, 0, -90)), 0.02, 14)
-	d.add_child(KitMesh.instance(b))
+	var arm: MeshInstance3D = KitMesh.instance(b)
+	arm.visibility_range_end = 180.0
+	d.add_child(arm)
 
 
 # --- Moving it --------------------------------------------------------------------------------------

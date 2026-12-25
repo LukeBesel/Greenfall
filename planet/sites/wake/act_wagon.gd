@@ -85,7 +85,6 @@ func begin() -> void:
 
 
 func rest() -> void:
-	await get_tree().physics_frame  # the base's floors have just been put in the world
 	if not _find():
 		return
 	_car = Props.car(_kind, "#c9772e", _side, _state)  # only for where its door is

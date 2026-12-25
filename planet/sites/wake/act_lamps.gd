@@ -49,11 +49,6 @@ func begin() -> void:
 
 func rest() -> void:
 	_mid = WakeGround.middle(self)
-	# The base's bodies are in the physics world a moment after it is built.
-	for k: int in 3:
-		await get_tree().physics_frame
-		if not is_inside_tree():
-			return
 	var p: SitePrefab = purpose.sm.prefab(site)
 	if p and p.content:
 		_put_lanterns(_lantern_count(p.content, FEW))

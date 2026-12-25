@@ -38,6 +38,8 @@ func after_each() -> void:
 	HubPlan.active_planet = _active
 	Settings.reduced_motion = _calm
 	Engine.time_scale = 1.0
+	if BuildBudget.active():
+		BuildBudget.end()
 	WakeMoment.forget_files()
 	HubPlan.reload()
 
@@ -165,16 +167,18 @@ func test_a_moment_plays_ends_and_leaves_its_things() -> void:
 	var s: Stage = await _stage("rime", "thaw_springs")
 	var m: WakeMoment = s.purpose.moment
 	watch_signals(m)
-	assert_false(WakeMoment.busy())
+	assert_true(m.is_in_group(&"surprise"), "the other small surprises ask it (Surprises)")
+	assert_false(m.surprise_on())
 	assert_true(s.purpose.wake(s.hub, true))
 	assert_true(m.playing())
-	assert_true(WakeMoment.busy(), "others can ask")
+	assert_true(m.surprise_on())
+	await s.starts()
 	assert_not_null(m.view)
 	assert_false(s.eye.current, "the view looks at the landmark")
 	var secs: float = await s.play()
 	assert_lt(secs, 40.0, "it ends by itself")
 	assert_signal_emitted_with_parameters(m, "over", [s.hub])
-	assert_false(WakeMoment.busy())
+	assert_false(m.surprise_on())
 	assert_null(m.view)
 	assert_true(s.eye.current, "the view is Lumi's again")
 	assert_eq(s.left().keys(), ["bell", "horn"])
@@ -190,6 +194,7 @@ func test_with_reduced_motion_the_view_stays() -> void:
 	_write("rime", "thaw_springs", {"acts": [{"do": "bell"}]})
 	var s: Stage = await _stage("rime", "thaw_springs")
 	assert_true(s.purpose.wake(s.hub, true))
+	await s.starts()
 	assert_true(s.purpose.moment.playing())
 	assert_null(s.purpose.moment.view)
 	assert_true(s.eye.current)
@@ -199,17 +204,132 @@ func test_a_key_brings_the_view_home() -> void:
 	_write("rime", "thaw_springs", {"acts": [{"do": "bell"}]})
 	var s: Stage = await _stage("rime", "thaw_springs")
 	s.purpose.wake(s.hub, true)
+	await s.starts()
 	var view: WakeView = s.purpose.moment.view
 	view._t = 1.0
 	var key := InputEventKey.new()
 	key.keycode = KEY_W
 	key.pressed = true
+	key.echo = true
+	view._input(key)
+	assert_lt(view._home, 0.0, "the key that woke the base is still held")
+	key.echo = false
 	view._input(key)
 	assert_gte(view._home, 0.0, "it turns home at the first press")
 	assert_true(s.purpose.moment.playing(), "what the landmark does goes on")
 
 
+## The map, photo mode and the films remember the camera they found and give the view back to that one.
+func test_a_map_over_it_gets_the_view_and_gives_it_back() -> void:
+	_write("rime", "thaw_springs", {"acts": [{"do": "bell"}]})
+	var s: Stage = await _stage("rime", "thaw_springs")
+	s.purpose.wake(s.hub, true)
+	await s.starts()
+	var found: Camera3D = get_viewport().get_camera_3d()
+	assert_ne(found, s.eye, "in the middle of the look")
+	var map := Camera3D.new()
+	s.world.add_child(map)
+	map.current = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(map.current, "nobody takes the view from the map")
+	assert_true(s.purpose.moment.playing(), "what the landmark does goes on")
+	await s.play()
+	await get_tree().process_frame
+	assert_true(map.current, "nor at the end")
+	assert_true(is_instance_valid(found), "the map can still give the view back")
+	if is_instance_valid(found):
+		found.current = true
+	map.free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(s.eye.current, "and from there it goes to Lumi")
+	assert_false(is_instance_valid(found), "nothing is left of it")
+
+
+func test_the_view_stays_when_a_screen_is_open_already() -> void:
+	_write("rime", "thaw_springs", {"acts": [{"do": "bell"}]})
+	var s: Stage = await _stage("rime", "thaw_springs")
+	s.world.screen = true
+	s.purpose.wake(s.hub, true)
+	await s.starts()
+	assert_true(s.purpose.moment.playing())
+	assert_null(s.purpose.moment.view)
+	assert_true(s.eye.current)
+
+
 # --- Cut short ----------------------------------------------------------------------------------
+
+func test_a_film_ends_it() -> void:
+	_write("rime", "thaw_springs", {"acts": [{"do": "bell", "when": 0.3}, {"do": "horn", "when": 9.0}]})
+	var s: Stage = await _stage("rime", "thaw_springs")
+	var m: WakeMoment = s.purpose.moment
+	s.purpose.wake(s.hub, true)
+	await s.play(1.0)
+	var found: Camera3D = get_viewport().get_camera_3d()
+	var film := Camera3D.new()
+	film.add_to_group(StoryScene.FILMS)
+	s.world.add_child(film)
+	film.current = true
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_false(m.playing(), "nothing toots behind a film")
+	assert_true(film.current)
+	if is_instance_valid(found):
+		found.current = true  # Cine._restore()
+	film.free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(s.eye.current, "after the film the view is Lumi's")
+	await s.settle()
+	assert_eq(s.left().keys(), ["bell", "horn"], "what it leaves stands all the same")
+
+
+func test_one_that_wakes_during_a_film_has_its_things_but_no_moment() -> void:
+	_write("rime", "thaw_springs", {"acts": [{"do": "bell"}]})
+	var s: Stage = await _stage("rime", "thaw_springs")
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	s.world.add_child(film)
+	assert_true(s.purpose.wake(s.hub, true))
+	assert_false(s.purpose.moment.playing())
+	await s.settle()
+	assert_eq(s.left().keys(), ["bell"])
+
+
+func test_an_act_that_never_ends_does_not_hold_up_the_base() -> void:
+	_write("rime", "thaw_springs", {"acts": [{"do": "bell", "when": 0.1}]})
+	var s: Stage = await _stage("rime", "thaw_springs")
+	s.purpose.wake(s.hub, true)
+	await s.play(1.0)
+	s.purpose.moment.t = WakeMoment.MOST_S + 1.0
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_false(s.purpose.moment.playing())
+	assert_true(s.eye.current)
+
+
+func test_a_second_base_wakes_in_the_middle_of_the_first_ones_moment() -> void:
+	var block: Dictionary = {"acts": [{"do": "bell", "when": 0.2}]}
+	WakeMoment._files["rime"] = {"thaw_springs": block, "lantern_lake": block}
+	var s: Stage = await _stage("rime", "thaw_springs")
+	var m: WakeMoment = s.purpose.moment
+	var one: int = s.hub
+	var two: int = _site("rime", "lantern_lake")
+	s.hub = two
+	await s.raise(1)
+	assert_true(s.purpose.wake(one, true))
+	await s.starts()
+	s.purpose.site = two
+	assert_true(s.purpose.wake(two, true))
+	assert_eq(m.site, two, "the new one plays")
+	await s.play()
+	await s.settle()
+	assert_true(s.eye.current)
+	assert_eq(s.left().keys(), ["bell"])
+	s.hub = one
+	assert_eq(s.left().keys(), ["bell"], "and the first has its bell")
+
 
 func test_a_quit_in_the_middle_keeps_the_wake_and_what_it_leaves() -> void:
 	_write("rime", "thaw_springs", {"acts": [{"do": "bell", "when": 0.3}, {"do": "horn", "when": 9.0}]})
@@ -257,6 +377,61 @@ func test_a_base_that_goes_and_comes_back_has_its_things() -> void:
 	await s.raise(3)
 	await s.settle()
 	assert_eq(s.left().keys(), ["bell"])
+
+
+## An act looks for its place with rays: they meet a new base's walls and decks a few steps after it stands.
+func test_things_stand_after_a_load_where_the_wake_left_them() -> void:
+	for at: Array in [["tidewell", "ore_barge"], ["ochre", "bench_cut"], ["rime", "thaw_springs"]]:
+		_write(at[0], at[1], {"acts": [{"do": "bell"}, {"do": "radio", "when": 0.2, "tune": ""}]})
+		var s: Stage = await _stage(at[0], at[1])
+		assert_true(s.purpose.wake(s.hub, true))
+		await s.play()
+		await get_tree().process_frame
+		var was: PackedVector3Array = s.places()
+		s.free()
+		var again: Stage = await _stage(at[0], at[1], 2)
+		await again.settle()
+		var now: PackedVector3Array = again.places()
+		assert_gt(was.size(), 2, str(at))
+		assert_gt(now.size(), 2, str(at))
+		var off: float = 0.0
+		for p: Vector3 in now:
+			var near: float = INF
+			for q: Vector3 in was:
+				near = minf(near, p.distance_to(q))
+			off = maxf(off, near)
+		assert_lt(off, 0.3, "%s: metres moved" % str(at))
+		again.free()
+
+
+## Ochre: a base goes up over many frames when Lumi comes back to it (OchreSites.build_async).
+func test_a_base_that_goes_up_slowly_has_its_things_when_it_stands() -> void:
+	_write("ochre", "bench_cut", {"acts": [{"do": "bell"}]})
+	var hub: int = _site("ochre", "bench_cut")
+	HubPlan.active_planet = "ochre"
+	HubPlan.state(hub)["woken"] = true
+	var s := Stage.new()
+	add_child_autofree(s)
+	var up: Array[bool] = [false]
+	BuildBudget.begin_play(get_tree(), 1)
+	(func() -> void:
+		await s.setup("ochre", hub, 2)
+		up[0] = true).call()
+	assert_false(up[0], "it goes up a piece at a time")
+	s.purpose.moment.grown(hub)  # somebody asks for its things too early
+	for k: int in 5:
+		await get_tree().physics_frame
+	assert_false(s.purpose.moment.playing())
+	for k: int in 3000:
+		if up[0]:
+			break
+		await get_tree().process_frame
+	BuildBudget.end()
+	assert_true(up[0])
+	await s.settle()
+	assert_eq(s.left().keys(), ["bell"])
+	assert_eq(s.purpose.moment.get_child_count(), 1, "one of it")
+	assert_false(s.purpose.moment.playing(), "a base that is awake does not wake again")
 
 
 ## Ochre, Tidewell and Anvil build the whole base anew for a level.

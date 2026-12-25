@@ -112,7 +112,6 @@ func _come(settled: bool) -> void:
 	var spots := Spots.new()
 	spots.name = "Spots"
 	add_child(spots)
-	await get_tree().physics_frame  # bodies made this frame are not in the space yet
 	await spots.scan(self, true)
 	global_transform = spots.frame
 	var n: int = int(opt("count", 0))

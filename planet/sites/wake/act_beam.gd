@@ -237,6 +237,8 @@ func _build_searchlight() -> void:
 	var m: ShaderMaterial = KitMat.trim_vc(false).duplicate() as ShaderMaterial
 	_lens.material_override = m
 	_tilt.add_child(_lens)
+	for part: Node in _turn.find_children("*", "MeshInstance3D", true, false):
+		(part as MeshInstance3D).visibility_range_end = 180.0
 
 
 func _make_beam() -> void:

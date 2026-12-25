@@ -233,6 +233,8 @@ func _stand() -> void:
 	clapper.mesh = KitMesh.cached("wake:clapper", _clapper_mesh) as Mesh
 	KitMat.apply(clapper, "repaired", true)
 	_tongue.add_child(clapper)
+	for g: MeshInstance3D in [frame, bell, clapper]:
+		g.visibility_range_end = 160.0
 
 
 ## A dry, open place at the landmark's front corner, out of the way between it and the pad.
@@ -246,7 +248,7 @@ func _spot() -> Vector3:
 			var p: Vector3 = f["pos"]
 			if first == Vector3.ZERO:
 				first = p
-			if f["water"] or absf((p - foot).dot(up)) > 1.6 or p.distance_to(lumi.global_position) < 1.8:
+			if f["water"] or absf((p - foot).dot(up)) > 1.6:
 				continue
 			var edge: bool = false
 			for q: Vector3 in [Vector3(0.6, 0, 0), Vector3(-0.6, 0, 0), Vector3(0, 0, 0.6), Vector3(0, 0, -0.6)]:

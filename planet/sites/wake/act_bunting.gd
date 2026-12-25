@@ -69,8 +69,6 @@ func _hang_all() -> void:
 	_spots = Spots.new()
 	_spots.name = "Spots"
 	add_child(_spots)
-	await get_tree().physics_frame  # bodies made this frame are not in the space yet
-	await get_tree().physics_frame
 	await _spots.scan(self)
 	global_transform = _spots.frame
 	var ends: Array[Dictionary] = await _choose()

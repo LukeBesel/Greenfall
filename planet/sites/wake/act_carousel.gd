@@ -291,6 +291,7 @@ func _lines() -> void:
 	pegs.multimesh = peg
 	for s: int in peg.mesh.get_surface_count():
 		peg.mesh.surface_set_material(s, KitMat.for_key((peg.mesh as ArrayMesh).surface_get_name(s), "repaired", true))
+	pegs.visibility_range_end = 90.0
 	add_child(pegs)
 	_string(self, paths, Vector3.DOWN)
 	_lamp(self, paths[0][5] + Vector3(0, -0.4, 0))
@@ -345,6 +346,7 @@ func _string(to: Node3D, paths: Array[PackedVector3Array], hang: Vector3) -> voi
 	rope.mesh = cord.commit()
 	rope.material_override = _material(CORD, false)
 	rope.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rope.visibility_range_end = 180.0
 	to.add_child(rope)
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
@@ -361,6 +363,7 @@ func _string(to: Node3D, paths: Array[PackedVector3Array], hang: Vector3) -> voi
 	var bulbs := MultiMeshInstance3D.new()
 	bulbs.multimesh = mm
 	bulbs.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	bulbs.visibility_range_end = 180.0
 	to.add_child(bulbs)
 	mm.mesh.surface_set_material(0, _material(BULB, true))
 	mm.mesh.surface_set_material(1, _material(BULB, false))

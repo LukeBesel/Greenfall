@@ -50,7 +50,7 @@ func _breath() -> void:
 	var us: int = Time.get_ticks_usec() - _t0
 	if us > SLICE_US:
 		longest_ms = maxf(longest_ms, us * 0.001)
-		await get_tree().process_frame
+		await StoryScene.frame(self)  # ends with this node, when the base goes in the middle of it
 		_t0 = Time.get_ticks_usec()
 
 
@@ -99,7 +99,7 @@ func _read_landmark() -> void:
 	# A whole yard can be one mesh: sorting its faces is a worker's job.
 	_task = WorkerThreadPool.add_task(_sort.bind(skins), false, "wake spots")
 	while not WorkerThreadPool.is_task_completed(_task):
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 	WorkerThreadPool.wait_for_task_completion(_task)
 	_task = -1
 	_t0 = Time.get_ticks_usec()

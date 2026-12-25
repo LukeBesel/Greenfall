@@ -9,6 +9,8 @@ extends Node3D
 ##             (opts "seconds"; override seconds() for another default, SECONDS can't be declared twice)
 ##   rest()    only with `const STAYS: bool = true`: stand as it does afterwards, no motion or sound.
 ##             Called instead of begin() when a woken base is loaded or flown back to
+## Rays meet the base's walls and floors in all of them: the moment waits for that.
+## A wait inside an act: `await StoryScene.frame(self)`, which ends with the act.
 ## No solid bodies, no light with shadows, nothing across a door or the pad. Calm: nothing flashes
 ## or shakes. Numbers an owner may want to change come from opt("name", default).
 

@@ -21,18 +21,21 @@ extends Node3D
 ##   "chat"   beats of Lumi and Juno's talk once the message bar is quiet again, as in data/banter.json
 ##
 ## The player is never held: the view drifts to the landmark and back, and any move, look or key
-## brings it home at once. With Reduced motion it stays where it is.
+## brings it home at once. With Reduced motion it stays where it is. A film ends the moment.
+## It is one of the small surprises (systems/marks/surprises.gd): the others wait for its end.
 ## Some acts leave something behind (STAYS): it stands again whenever the woken base is built, also
 ## after each level it goes up. Nothing about a moment is saved: what stands follows from the data.
 ## Dev: --wake-show=SITE[,SITE] (tools/wake_preview.gd), --wake-acts='[{"do": "beam"}]'.
 
 signal began(site: int)
-signal over(site: int)
+signal over(site: int)  # it came to its end; not when it was cut short (stop)
 
 const DIR: String = "res://data/wakes/"
 const ACTS: String = "res://planet/sites/wake/act_%s.gd"
 const CHAT_AFTER_S: float = 1.5
 const CHAT_WAIT_S: float = 40.0
+const MOST_S: float = 40.0   # an act that never ends must not hold up the base's levels
+const BODIES_IN: int = 3     # physics steps until rays meet the walls and floors a base has just got
 
 var purpose: HubPurpose
 var site: int = -1           # the base whose moment plays, -1: none
@@ -42,7 +45,9 @@ var view: WakeView
 var _due: Array[Dictionary] = []
 var _live: Array[WakeAct] = []
 var _stay: Dictionary = {}   # site -> Array[WakeAct]
-var _asked: Dictionary = {}  # sites whose things are put up at the end of this frame
+var _asked: Dictionary = {}  # sites whose things are put up soon -> physics steps left till then
+var _bodies: int = 0         # physics steps left till the acts may begin
+var _look: Variant           # the plan's view, until it has been opened
 var _of: int = 0             # the base's content it plays on (instance id): anew, and the acts hold what is gone
 var _late: int = -1          # a base that woke while its new level was still going up
 var _sting_s: float = -1.0
@@ -51,25 +56,20 @@ var _chat_at: int = -1
 
 static var _files: Dictionary = {}
 static var _scripts: Dictionary = {}
-static var _now: WakeMoment
 
 
 static func attach(to: HubPurpose) -> WakeMoment:
 	var m := WakeMoment.new()
 	m.name = "WakeMoment"
 	m.purpose = to
-	_now = m
 	to.add_child(m)
 	return m
 
 
-## A base's moment plays now: other small surprises wait.
-static func busy() -> bool:
-	return is_instance_valid(_now) and _now.playing()
-
-
 func _ready() -> void:
 	set_process(false)
+	set_physics_process(false)
+	add_to_group(&"surprise")  # Surprises.GROUP
 	purpose.sm.site_built.connect(func(i: int, _p: SitePrefab) -> void: _ask(i))
 	for i: int in purpose.sm.prefabs.size():  # those that stand already
 		if purpose.sm.prefab(i) != null:
@@ -162,7 +162,8 @@ func begin(i: int) -> bool:
 
 func _seen(i: int) -> bool:
 	var lumi: Node3D = purpose.so.w.get("patch") as Node3D
-	return i == purpose.site and not Loader.active and lumi != null and lumi.is_visible_in_tree() and not bool(purpose.sites.hop.flying)
+	return i == purpose.site and not Loader.active and lumi != null and lumi.is_visible_in_tree() \
+		and not bool(purpose.sites.hop.flying) and not StoryScene.busy(purpose.so.w)
 
 
 func _play(i: int, todo: Dictionary, where: Dictionary, sting_s: float) -> void:
@@ -185,18 +186,35 @@ func _play(i: int, todo: Dictionary, where: Dictionary, sting_s: float) -> void:
 		Audio.play_at(str(voice["name"]), where["top"], float(voice.get("pitch", 1.0)), float(voice.get("db", 0.0)))
 	else:
 		_sting_s = minf(_sting_s, 0.0)
-	var look: Variant = plan.get("look", {})
-	if look is Dictionary and not Settings.reduced_motion:
-		view = WakeView.new()
-		view.name = "View"
-		add_child(view)
-		view.start(purpose, where, look)
+	_look = plan.get("look", {})
+	_bodies = BODIES_IN  # its level has just gone up: some planets have built every wall anew this frame
+	set_physics_process(true)
 	set_process(true)
 	began.emit(i)
 
 
 func playing() -> bool:
 	return site >= 0
+
+
+## Surprises asks this of everybody in its group.
+func surprise_on() -> bool:
+	return playing()
+
+
+func _open_view() -> void:
+	var look: Variant = _look
+	_look = null
+	var where: Dictionary = purpose.landmark(site)
+	if not look is Dictionary or Settings.reduced_motion or where.is_empty():
+		return
+	view = WakeView.new()
+	view.name = "View"
+	add_child(view)
+	view.start(purpose, where, look)
+	if view.over:  # no good place, or the player is looking at something else
+		view.leave()
+		view = null
 
 
 ## The score's own sound for a woken base. A song plays, or the music rests: the biggest reward still has a sound.
@@ -209,8 +227,13 @@ static func sting() -> void:
 func _process(delta: float) -> void:
 	if site < 0:
 		return _talk(delta)
-	if purpose.site != site or _content_of(site) != _of:  # flown off in the middle of it, or the base was built anew
+	# Flown off in the middle of it, the base was built anew, or a film began.
+	if purpose.site != site or _content_of(site) != _of or t > MOST_S or StoryScene.busy(purpose.so.w):
 		return stop()
+	if _bodies > 0:
+		return
+	if _look != null:
+		_open_view()
 	t += delta
 	if _sting_s >= 0.0 and t >= _sting_s:
 		_sting_s = -1.0
@@ -258,9 +281,9 @@ func stop() -> void:
 
 func _finish() -> void:
 	if view:
-		view.stop()
-		view.queue_free()
+		view.leave()
 		view = null
+	_look = null
 	site = -1
 	set_process(false)
 
@@ -359,10 +382,21 @@ func _rebuilt(i: int) -> void:
 		_ask(i)
 
 
+## Not at once: an act looks for its place with rays, and new walls and floors are only there for them a
+## few physics steps later. Behind the loading screen the world stands still, and this with it.
 func _ask(i: int) -> void:
-	if not _asked.has(i):
-		_asked[i] = true
-		_stand.call_deferred(i)
+	_asked[i] = BODIES_IN
+	set_physics_process(true)
+
+
+func _physics_process(_delta: float) -> void:
+	_bodies = maxi(0, _bodies - 1)
+	for i: int in _asked.keys():
+		_asked[i] = int(_asked[i]) - 1
+		if int(_asked[i]) <= 0:
+			_stand(i)
+	if _asked.is_empty() and _bodies <= 0:
+		set_physics_process(false)
 
 
 ## A woken base comes into being (a load, a flight back, a new level): what its moment left stands there, still.

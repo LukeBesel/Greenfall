@@ -11,6 +11,10 @@ const FAST: float = 5.0  # a moment of 15 seconds in 3
 class World extends Node3D:
 	var patch: Node3D
 	var field: SphereField
+	var screen: bool = false  # a map or a menu is open
+
+	func any_screen_open() -> bool:
+		return screen
 
 
 ## The real one's wake() and landmark(), without its cards, its marks and the rocket.
@@ -112,6 +116,14 @@ func add_crew(types: Array[String]) -> Array[SphereBot]:
 	return out
 
 
+## Until the acts may begin (WakeMoment.BODIES_IN): the view is on its way then.
+func starts() -> void:
+	for k: int in WakeMoment.BODIES_IN + 3:
+		await get_tree().physics_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
 ## Waits until the moment is over, or until it has run `until` seconds. Returns how long that was, in its own time.
 func play(until: float = 60.0) -> float:
 	var m: WakeMoment = purpose.moment
@@ -134,6 +146,16 @@ func settle() -> void:
 			break
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+
+
+## Where the drawn things of a wake stand now, in the order they were made.
+func places() -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for a: WakeAct in purpose.moment._stay.get(hub, []):
+		for g: Node in a.find_children("*", "MeshInstance3D", true, false):
+			if not g.is_queued_for_deletion():
+				out.append((g as Node3D).global_position)
+	return out
 
 
 ## What its wake left at the base: act name -> how many drawn things it has.
