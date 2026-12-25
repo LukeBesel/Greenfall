@@ -678,6 +678,7 @@ func _update_camera(delta: float) -> void:
 	if delta > 0.0:  # [g9] how fast the view is turning (rad/s, eased)
 		_yaw_rate = lerpf(_yaw_rate, clampf(_yaw_acc / delta, -6.0, 6.0), SphereMath.damp(20.0, delta))
 	_yaw_acc = 0.0
+	_find_view_walls(chasing)
 	# Follow pose (spring-arm collision against walls and props, never below the ground).
 	var want_d: float = distance * (1.0 + BOOST_BACK * _boost_fx * boost_k)
 	var flat_dir: Vector3 = (vf.z * cos(pitch) - vf.y * sin(pitch)).normalized()
@@ -685,7 +686,11 @@ func _update_camera(delta: float) -> void:
 		# [v6feel] How much steeper the view must be for a usable arm (0 when the plain one is fine).
 		var tilt_to: float = 0.0
 		# [g9] Not for a post: the arm looks past those (a lamp post behind him pitched the view down).
-		if _collide(_focus, flat_dir, want_d) < minf(want_d, TILT_BELOW_M) and not _thin_block(flat_dir, want_d):
+		# Nor for a machine he built, while a close view fits in front of it: straight down on his
+		# own yard at every machine is worse than a near one.
+		var flat_d := _collide(_focus, flat_dir, want_d)
+		var by_machine := flat_d >= VIEW_WALL_NEAR and flat_d >= _view_wall_hit(_focus, flat_dir, want_d)
+		if flat_d < minf(want_d, TILT_BELOW_M) and not by_machine and not _thin_block(flat_dir, want_d):
 			var best_d: float = 0.0
 			# [v6feel] Up to nearly overhead: backed against a tall wall, every slope still hit it and
 			# the camera sat in his head (arm 0.6 m, Lumi hidden).
@@ -914,6 +919,7 @@ func _collide(from: Vector3, dir: Vector3, length: float, props: bool = false) -
 	q.motion = dir * length
 	var r: PackedFloat32Array = space.cast_motion(q)
 	var d: float = length if r.size() < 2 or r[0] >= 1.0 else maxf(0.6, length * r[0] - 0.1)
+	d = _view_wall_hit(from, dir, d)
 	if props and prop_mask != 0 and d > PROP_NEAR + 0.1:  # [lumicam] props, from PROP_NEAR out
 		q.collision_mask = prop_mask
 		q.transform = Transform3D(Basis(), from + dir * PROP_NEAR)
@@ -938,6 +944,8 @@ func _collide(from: Vector3, dir: Vector3, length: float, props: bool = false) -
 ## street props count (the prop rule); walls alone otherwise (the wall rule, as before).
 func _thin_block(dir: Vector3, length: float, at: float = -1.0, props: bool = false) -> bool:
 	var mask: int = collide_mask | (prop_mask if props else 0)
+	if _view_wall_hit(_focus, dir, length) < length:
+		return false  # a locker is narrow too, and hides him all the same
 	for b: Basis in [Basis(frame.y, 0.22), Basis(frame.y, -0.22)]:
 		if _collide(_focus, b * dir, length, props) < length - 0.05:
 			return false
@@ -959,6 +967,38 @@ func _free_at(p: Vector3, radius: float = 0.4, mask: int = -1) -> bool:
 	q.collision_mask = collide_mask if mask < 0 else mask
 	q.transform = Transform3D(Basis(), p)
 	return space.intersect_shape(q, 1).is_empty()
+
+
+## The machines he builds (YardArt.view_wall), as [into the box's space, half size]: walls to the
+## camera, that no physics query knows of. Only those the arm can reach, sorted out once a frame.
+var _view_walls: Array = []
+const VIEW_WALL_NEAR := 1.3  # m: a shorter arm than this climbs over the machine
+
+
+func _find_view_walls(chasing: bool) -> void:
+	_view_walls.clear()
+	if collide_mask == 0 or chasing or not is_inside_tree():
+		return
+	for wall: CollisionShape3D in get_tree().get_nodes_in_group(&"view_wall"):
+		var size := (wall.shape as BoxShape3D).size
+		var far := distance * (1.0 + BOOST_BACK) + size.length() * 0.5 + 1.0
+		if wall.global_position.distance_squared_to(_focus) < far * far and wall.is_visible_in_tree() and wall.get_world_3d() == get_world_3d():
+			_view_walls.append([wall.global_transform.affine_inverse(), size * 0.5 + Vector3.ONE * 0.2])
+
+
+## How far the arm gets before one of them. One he stands in (the Bot Bay's open mouth) is no wall.
+func _view_wall_hit(from: Vector3, dir: Vector3, length: float) -> float:
+	var d := length
+	for wall: Array in _view_walls:
+		var half: Vector3 = wall[1]
+		var box := AABB(-half, half * 2.0)
+		var start: Vector3 = (wall[0] as Transform3D) * from
+		if box.has_point(start):
+			continue
+		var hit: Variant = box.intersects_segment(start, (wall[0] as Transform3D) * (from + dir * length))
+		if hit is Vector3:
+			d = minf(d, maxf(0.6, start.distance_to(hit) - 0.1))
+	return d
 
 
 ## The panels that can come between him and the eye. A town has a few hundred (every awning, sign
