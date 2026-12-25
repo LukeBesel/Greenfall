@@ -336,6 +336,8 @@ func _rp_make_plan() -> void:
 		_rp_plan = _dense_plan(_rp_ctxs, _rp_fd)
 	else:
 		_rp_plan = FaunaRules.plan(_rp_ctxs, regs, _night > 0.5, district_seed, _rp_fd, clarity(), _family_homes())
+	if _globe and "anvil_foundry" in regs:
+		_rp_plan = AnvilFauna.with_tip_herd(self, _rp_plan, _rp_ctxs)
 
 
 func _rp_apply() -> void:
@@ -1143,6 +1145,9 @@ func _spawn(key: String, e: Dictionary) -> bool:
 				break
 	elif a.hex == -1:
 		p = Vector3.ZERO
+	elif e.has("tip"):
+		a.set_meta("tip_only", true)
+		p = _hex_c(a.hex)  # (AnvilFauna gives it its place on the terraces, or it doesn't come)
 	elif a.kind == "bird":
 		var ak: String = "%s|%d" % [sid, a.hex]
 		var anc: Vector3 = _anchors.get(ak, Vector3.INF)

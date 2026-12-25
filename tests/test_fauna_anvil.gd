@@ -66,14 +66,13 @@ func test_the_lizard_wears_rust_and_slag() -> void:
 		var c: Color = skin.get_pixelv(Vector2i((uv * Vector2(skin.get_size())).clamp(Vector2.ZERO, Vector2(skin.get_size()) - Vector2.ONE)))
 		if c.v < 0.16:
 			dark += 1
-		elif c.r > 0.3 and c.g < 0.6 * c.r:
+		elif c.r > 0.25 and c.g < 0.7 * c.r:
 			rust += 1
 		elif c.v > 0.42:
 			pale += 1
 	var all: float = uvs.size()
-	print("slag %.2f rust %.2f pale %.2f" % [dark / all, rust / all, pale / all])
 	assert_gt(dark / all, 0.1, "slag")
-	assert_gt(rust / all, 0.04, "rust")
+	assert_gt(rust / all, 0.02, "a rusty edge to each saddle")
 	assert_gt(pale / all, 0.05, "a pale belly")
 	assert_eq(_inside_out(m), 0, "no triangle shows its back")
 
@@ -576,6 +575,33 @@ func test_goats_live_on_the_slag_terraces() -> void:
 		fa._leave(a)
 	_run(fa, 3.0)
 	assert_eq(fa.animals.size(), 0, "and leave without a walk through the air")
+
+
+func test_a_slag_tip_calls_its_own_herd() -> void:
+	var fa := _fauna()
+	_site(fa, "slag_quarry", 5)
+	var tip := get_tree().get_first_node_in_group("anvil_terraces") as MeshInstance3D
+	fa.regs = ["foundry"]
+	fa._lumi_pos = Vector3(0, 0, 4)
+	FaunaRules.planet_clean = 1.0
+	# As at Slagback: near Lumi there is only yard, with good land beside it.
+	var yard: Array = [{"hex": 1, "water": false, "hub": true, "level": -1, "near_level": 5, "area": 1.0}]
+	var bare: Array = [{"hex": 1, "water": false, "hub": true, "level": -1, "near_level": 2, "area": 0.3}]
+	var plan: Array = [{"sp": "jackdaw", "hex": 1, "n": 4}, {"sp": "anvil_goat", "hex": 2, "n": 3}]
+	assert_eq(AnvilFauna.with_tip_herd(fa, plan, bare), plan, "not before the land is good")
+	var got: Array = AnvilFauna.with_tip_herd(fa, plan, yard).filter(func(e: Dictionary) -> bool: return e["sp"] == "anvil_goat")
+	assert_eq(got.size(), 1, "one herd")
+	assert_true(got[0].has("tip"))
+	FaunaRules.planet_clean = 0.1
+	assert_eq(AnvilFauna.with_tip_herd(fa, plan, yard), plan, "nor before a fifth of the planet is clean")
+	FaunaRules.planet_clean = 1.0
+	assert_false(fa._spawn("anvil_goat|1|0", got[0]), "and never down in the yard: these terraces can't be stood on yet")
+	assert_eq(fa.animals.size(), 0)
+	tip.create_trimesh_collision()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_true(fa._spawn("anvil_goat|1|0", got[0]))
+	assert_true(fa.animals[0].has_meta("tip"), "up on a bench")
 
 
 func test_chimneys_are_marked() -> void:

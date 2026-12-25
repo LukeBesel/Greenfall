@@ -37,7 +37,7 @@ static func begin(fa: Fauna, a: Fauna.Animal) -> bool:
 		"lantern_moth": return _moths_begin(fa, a)
 		"kestrel": return _kestrel_begin(fa, a)
 		"jackdaw": a.base = fa._rng.randf_range(15.0, 90.0)
-		"anvil_goat": _goat_begin(fa, a)
+		"anvil_goat": return _goat_begin(fa, a) or not a.has_meta("tip_only")
 	return true
 
 
@@ -529,7 +529,30 @@ const HOP_S: float = 0.62
 static var _tips: Dictionary = {}  # terrace node id -> {at: {Vector2i(bench, k): Vector3 (its own space)}, benches: int}
 
 
-static func _goat_begin(fa: Fauna, a: Fauna.Animal) -> void:
+## The slag tips stand in the middle of a base's yard, 50 m and more from the nearest open ground, and the plan
+## puts goats on open ground only: the terraces stayed empty for as long as Lumi was near enough to see them.
+## So a tip near Lumi calls a herd of its own once the land round the base is good enough for goats.
+static func with_tip_herd(fa: Fauna, plan: Array, ctxs: Array) -> Array:
+	var d: Dictionary = FaunaRules.def("anvil_goat")
+	if not FaunaRules.in_region(d, fa.regs) or FaunaRules.planet_clean < float(d["min_planet"]):
+		return plan
+	var tip: Node3D = null
+	for n: Node in fa.get_tree().get_nodes_in_group("anvil_terraces"):
+		var far: float = fa._l((n as Node3D).global_position).distance_to(fa._lumi_pos)
+		if far < TIP_SEEN_M and (tip == null or far < fa._l(tip.global_position).distance_to(fa._lumi_pos)):
+			tip = n as Node3D
+	if tip == null:
+		return plan
+	var level: int = int((d["levels"] as Array)[0])
+	if not ctxs.any(func(c: Dictionary) -> bool: return not c["water"] and maxi(int(c["level"]), int(c.get("near_level", -1))) >= level and float(c["area"]) >= float(d["min_area"])):
+		return plan
+	var out: Array = plan.filter(func(e: Dictionary) -> bool: return str(e["sp"]) != "anvil_goat")  # (those would climb up too: one herd)
+	out.append({"sp": "anvil_goat", "hex": fa._hex_at(fa._l(tip.global_position)), "n": int((d["per_hex"] as Array)[1]), "tip": true})
+	return out
+
+
+## True when it found a place on a terrace.
+static func _goat_begin(fa: Fauna, a: Fauna.Animal) -> bool:
 	if int(a.key.get_slice("|", 2)) >= 2:  # the third of a herd and on are kids
 		a.size *= 0.6
 		if a.rig:
@@ -560,7 +583,8 @@ static func _goat_begin(fa: Fauna, a: Fauna.Animal) -> void:
 					a.fade = 0.0 if fa._in_view(a.pos) else 1.0
 					a.act = "stand"
 					a.act_t = fa._rng.randf_range(3.0, 14.0)
-					return
+					return true
+	return false
 
 
 ## Where a goat can stand on a terraced tip: along the middle of each bench, every TURN radians, where a ray

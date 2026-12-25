@@ -2,6 +2,8 @@ Requested by Lucas
 
 NOT READY yet: every animal still has to be seen in a picture. Reviewed by a second helper (what the review changed is below).
 
+> 25 Dec, later: taken into `team/animals-anvil-looks`, where every animal here has a new sculpted body (docs/art/FAUNA.md), the marked lizard is a sculpted model instead of code (`loft()` and `LATE` are gone) and the slag terraces call their own herd of goats (`AnvilFauna.with_tip_herd`).
+
 # Anvil gets animals of its own: goats, jackdaws, kestrels, hares, bats, toads and moths
 
 **What a player gets**

@@ -24,6 +24,7 @@ static func run(fa: Fauna) -> void:
 	var prefix: String = DevHooks.get_s("anvil-fauna-shots", "/tmp/s")
 	GameState.flags["core_beats"] = range(0, 101)  # no story film over the pictures
 	await DevHooks.wait_wall(DevHooks.get_f("anvil-fauna-start", 200.0))
+	tree.root.disable_3d = true  # the flight and the wait need no picture: minutes faster without a graphics card
 	var patch: Patch = world.get("patch")
 	var sites: OrbitSites = OrbitSites.of(world)
 	var hub: int = int(DevHooks.get_f("anvil-fauna-hub", 0.0))
@@ -31,11 +32,12 @@ static func run(fa: Fauna) -> void:
 		print("[shots] base %d: no flight there" % hub)
 		tree.quit(1)
 		return
+	tree.root.disable_3d = true  # (the flight switches it on)
 	if DevHooks.has("anvil-fauna-level"):
 		sites.sm.set_level(hub, int(DevHooks.get_f("anvil-fauna-level", 3.0)))
 		await FaunaTour._frames(tree, 100)
 	if hub > 0:
-		LifeDev._clean_one(sites.so, "8,5")
+		LifeDev._clean_one(sites.so, "16,5")  # this base is wide: its yard alone reaches 50 m
 		await FaunaTour._frames(tree, 60)
 	fa = world.get("fauna")
 	fa._hide_hud()
