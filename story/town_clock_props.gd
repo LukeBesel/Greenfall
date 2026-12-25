@@ -15,7 +15,7 @@ const FACE_R: float = 0.5
 const BELL_Y: float = 4.12
 const TOP_Y: float = 4.72      # where the rooster turns
 const FOOT_R: float = 0.66
-const FIGURE_H: float = 0.52   # none is much taller than this
+const FIGURE_H: float = 0.54   # none is taller than this
 
 const DARK := Color(0.13, 0.12, 0.12)
 const STONE := Color(0.55, 0.53, 0.49)

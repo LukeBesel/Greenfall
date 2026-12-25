@@ -242,8 +242,9 @@ func tick() -> void:
 				Audio.play_at("pop", n.global_position, 1.1, -10.0)
 	if not done() and not peek().get("told", false) and _lumi_m(stand.global_position) < 130.0 and _may_speak():
 		state()["told"] = true
-		_juno_says(_say("hello"))
-		Vfx.pillar(stand.global_position, Treasures.AMBER, 9.0, 4.0)
+		if missing().size() == figures().size():  # else he knows already
+			_juno_says(_say("hello"))
+			Vfx.pillar(stand.global_position, Treasures.AMBER, 9.0, 4.0)
 	var now: int = part_at(_time())
 	if _awake and now != _part:
 		_part = now
@@ -371,7 +372,7 @@ func _survey() -> Survey:
 	var p: SitePrefab = sites.sm.prefab(hub_index) if sites and sites.sm else null
 	for c: Node in p.content.get_children() if p and p.content else []:
 		if c is VerdanceSite:
-			s.town = c
+			s.town = c as VerdanceSite
 			s.solid.append_array(s.town.footprints())
 			s.solid.append_array(s.town.prop_rects())
 	s.solid.append(Museum.ground("verdance"))

@@ -27,9 +27,9 @@
 		"de": "Hör mal! Bellford weiß wieder, wie spät es ist.",
 		"es": "¡Escucha! Bellford vuelve a saber qué hora es.",
 		"fr": "Écoute ! Bellford sait de nouveau l'heure qu'il est.",
-		"ja": "聞いて！ベルフォードに時間がもどってきたよ。",
+		"ja": "聞いて！Bellfordに時間がもどってきたよ。",
 		"pt_BR": "Escute! Bellford sabe de novo que horas são.",
-		"zh_CN": "听！贝尔福德又知道现在几点了。"
+		"zh_CN": "听！Bellford 又知道现在几点了。"
 	},
 	"The town clock is running again. Its four figures take turns through the day.": {
 		"de": "Die Stadtuhr geht wieder. Ihre vier Figuren wechseln sich über den Tag ab.",
@@ -83,9 +83,9 @@
 		"de": "Die Milchflasche ist dran. Guten Morgen, Bellford.",
 		"es": "Ha salido la botella de leche. Buenos días, Bellford.",
 		"fr": "La bouteille de lait est sortie. Bonjour, Bellford.",
-		"ja": "牛乳びんの番だ。おはよう、ベルフォード。",
+		"ja": "牛乳びんの番だ。おはよう、Bellford。",
 		"pt_BR": "A garrafa de leite saiu. Bom dia, Bellford.",
-		"zh_CN": "牛奶瓶出来了。早上好，贝尔福德。"
+		"zh_CN": "牛奶瓶出来了。早上好，Bellford。"
 	},
 	"Pick up the brass sun": {
 		"de": "Die Messingsonne aufheben",
@@ -203,8 +203,8 @@
 		"de": "Der Silbermond ist dran. Schlaf gut, Bellford.",
 		"es": "Ha salido la luna de plata. Que descanses, Bellford.",
 		"fr": "La lune d'argent est sortie. Dors bien, Bellford.",
-		"ja": "銀の月の番だ。おやすみ、ベルフォード。",
+		"ja": "銀の月の番だ。おやすみ、Bellford。",
 		"pt_BR": "A lua de prata saiu. Durma bem, Bellford.",
-		"zh_CN": "银月亮出来了。晚安，贝尔福德。"
+		"zh_CN": "银月亮出来了。晚安，Bellford。"
 	}
 }

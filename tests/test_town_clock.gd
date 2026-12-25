@@ -20,6 +20,7 @@ class FakeGlobe extends Node3D:
 		return ko
 
 const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
+const WORDS: String = "res://tools/words/new/playtest-fun-verdance.json"
 
 var _flags: Dictionary
 var _stats: Dictionary
@@ -63,14 +64,12 @@ func _world(clean: bool = true) -> World:
 	var terrain := SphereTerrain.new(grid, 7)
 	var pad: Dictionary = terrain.reserve_site(0, 120.0)
 	var cells := SphereCells.new(grid.cell_count())
+	cells.junk.fill(0.0 if clean else 1.0)
 	var w := World.new()
 	add_child_autofree(w)
 	w.field = SphereField.new(grid, terrain, cells)
 	w.set_meta("pad", terrain.site_transform(pad))
 	JunkCube.planet_radius = terrain.R
-	if clean:
-		for c: int in grid.cells_within(grid.centers[0], 260.0):
-			w.field.force_clean(c)
 	w.patch = Node3D.new()
 	w.add_child(w.patch)
 	w.patch.global_position = terrain.ground(grid.centers[0])
@@ -216,7 +215,7 @@ func test_a_save_keeps_every_step() -> void:
 	var again := _clock(w)
 	again.tick()
 	assert_almost_eq(again.stand.position.distance_to(at), 0.0, 0.01, "the clock stays where it is")
-	assert_eq([TownClock.back(), TownClock.carried()], [["milk"], ["sun"]])
+	assert_eq("%s / %s" % [",".join(TownClock.back()), ",".join(TownClock.carried())], "milk / sun")
 	assert_eq(again.placed.size(), 2, "the two that are missing")
 	for e: Dictionary in again.placed:
 		assert_almost_eq(_node(e).position.distance_to(lies[e["id"]]), 0.0, 0.01, "%s lies where it lay" % e["id"])
@@ -239,11 +238,11 @@ func test_a_save_keeps_every_step() -> void:
 
 func test_odd_saves_do_no_harm() -> void:
 	_end_verdance()
+	var w := _world()
 	for bad: Variant in ["x", 3, [], {"at": "no", "got": 5, "in": ["ghost", "milk", "milk"], "spots": []}, {"at": [1.0], "got": ["sun", null]}]:
-		GameState.flags[TownClock.FLAG] = bad
+		GameState.flags[TownClock.FLAG] = (bad as Dictionary).duplicate(true) if bad is Dictionary else bad
 		assert_lte(TownClock.back().size(), 1)
 		assert_false(TownClock.done())
-		var w := _world()
 		var c := _clock(w)
 		c.tick()
 		assert_not_null(c.stand, "the clock stands with %s" % str(bad))
@@ -281,7 +280,7 @@ func test_nothing_solid_is_put_down_on_lumi() -> void:
 	var w := _world()
 	var c := _clock(w)
 	c.tick()
-	c.state()["told"] = true
+	TownClock.state()["told"] = true
 	w.patch.global_position = c.stand.global_position
 	var again := _clock(w)
 	again.tick()
@@ -299,6 +298,7 @@ func test_it_finds_its_place_in_the_real_streets() -> void:
 	g.grid = SphereGrid.for_hex_size(6, GlobeSpec.HEX_M)
 	g.terrain = SphereTerrain.new(g.grid, 7)
 	g.cells = SphereCells.new(g.grid.cell_count())
+	g.cells.junk.fill(0.0)
 	var s: Dictionary = g.terrain.reserve_site(77, 100.0, 20.0)
 	assert_false(s.is_empty())
 	g.ko = YardKeepOut.for_site(s, g.terrain)
@@ -314,8 +314,6 @@ func test_it_finds_its_place_in_the_real_streets() -> void:
 	var p: SitePrefab = sm.build_hub(0, true)
 	if not p.is_built:
 		await p.rebuilt
-	for c: int in g.grid.cells_within(g.grid.centers[77], 220.0):
-		g.field.force_clean(c)
 	for k: int in 3:
 		await get_tree().physics_frame
 	var w := World.new()
@@ -396,11 +394,12 @@ func _texts() -> Array[String]:
 
 
 func test_every_text_is_short_and_there_in_every_language() -> void:
-	var words: Dictionary = Economy.read_json("res://tools/words/new/playtest-fun-verdance.json")
+	var words: Dictionary = {}
+	if FileAccess.file_exists(WORDS):
+		words = JSON.parse_string(FileAccess.get_file_as_string(WORDS))
 	var ready: Dictionary = {}
 	for lang: String in LANGS:
-		var tr_ := load("res://locale/%s.po" % lang) as Translation
-		ready[lang] = tr_
+		ready[lang] = load("res://locale/%s.po" % lang) as Translation
 	var seen: Array[String] = []
 	for t: String in _texts():
 		assert_between(t.length(), 8, 90, t)
