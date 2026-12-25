@@ -42,11 +42,19 @@ Verdance has nine chapters now instead of seven. No goal, price, reward or step 
 | `story_arc.json` | There's your first garden, Lumi. I can see it from the window now. | There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off. | Now part of the new thread. |
 | `chapters.json (by_air, done)` | All six bases are awake again. | Four bases are awake, and the rocket has a star chart. | The chapter now ends at base 4. The old line moved to the end of "Tall Stack". |
 
+## Small wrong sentences (job C11)
+
+- **Five sentences named the key "E"** on the card of the parcels between planets: `data/parcels/anvil_ice.json` (`push_why`), `rime_moss.json` (`turn_why`, `free_why`), `tidewell_lens.json` (`cloudy_why`, `turn_why`). That is wrong with a controller or a changed key. They say `{interact}` now, and the card puts the player's own key there: "[E]" on the keyboard, "[A]" on an Xbox controller. No parcel text did this before; other card texts do.
+- **WREN is "he"** in `banter.json` ("He sees everything.") and `codex.json` ("He has read it every morning"). Both are right and stay: `docs/DECISIONS.md` says "Lumi and WREN are male". The one "she" a player can still read is named below.
+- "Roll 1 km." and "Roll 10 km." were already gone from the game. So were the Ochre lines that say "Dig".
+
 All new words are in `tools/words/new/playtest-tale-verdance.json` in six languages. Until they are merged, the new lines show in English.
+
+The branch `team/playtest-key-names` held a first version of the key repair. It is part of this branch now and needs no pull request.
 
 ## Files
 
-`data/banter.json`, `data/chapters.json`, `data/codex.json`, `data/eggs.json`, `data/homeward.json`, `data/planets.json` (one description, no numbers), `data/story_arc.json`, `data/story_reasons.json`, `data/wren_lines.json`, `tests/test_chapters.gd` (nine chapters), new `tests/test_tale_verdance.gd`, the words file, this text.
+`data/parcels/anvil_ice.json`, `data/parcels/rime_moss.json`, `data/parcels/tidewell_lens.json`, new `tests/test_texts_name_no_key.gd`, `data/banter.json`, `data/chapters.json`, `data/codex.json`, `data/eggs.json`, `data/homeward.json`, `data/planets.json` (one description, no numbers), `data/story_arc.json`, `data/story_reasons.json`, `data/wren_lines.json`, `tests/test_chapters.gd` (nine chapters), new `tests/test_tale_verdance.gd`, the words file, this text.
 
 ## Tested
 
@@ -54,14 +62,14 @@ Nothing yet: the tests are waiting for their turn.
 
 ## UNTESTED
 
-- The drawn game: how the cards look in the bubbles, how often they come in a real hour of play, and the two chapter lines on screen.
+- The drawn game: the parcel card with the five key sentences, how the cards look in the bubbles, how often they come in a real hour of play, and the two chapter lines on screen.
 - The translations were written and checked for marks and known characters by a script, not read by a native speaker. `tools/words/check.py` was not run.
 - A whole new game from the start, and an old save opened by hand.
 
 ## Seen on the way, not changed (other people's files)
 
-- `systems/camp/hub_builds.gd:218` says "Each level makes her clearer" about WREN. WREN is "he" (`docs/DECISIONS.md`). `docs/STORY_VERDANCE.md` also says "she".
+- `systems/camp/hub_builds.gd:218` says "Each level makes her clearer" about WREN, who is "he" (`docs/DECISIONS.md:5`). `tests/test_play_messages.gd:161` keeps it that way with the note "WREN is she", so both must change together. The German text already says "ihn". `docs/STORY_VERDANCE.md` also says "she".
 - `story/eggs.gd`: a curiosity found by walking up to it never gets WREN's line, so the lines for the mural, the cairn, the bonsai, the hopscotch, the welcome banner and the tin are never heard.
-- Several pools in `data/wren_lines.json` are not said by any code any more (`night`, `low_core`, `core_*`, `frontier_*`, `cradle_*`).
+- A search found no code that says these pools in `data/wren_lines.json`: `night`, `low_core`, `core_25`, `core_50`, `core_75`, `frontier_*`, `cradle_pad`, `cradle_complete`.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
