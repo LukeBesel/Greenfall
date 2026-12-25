@@ -47,13 +47,14 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 403 | no dead lamp string across the first view after landing at Tank Hill |
 | 404 | a new game whose very first save was cut off starts again with CONTINUE; the half file and every older copy stay |
 | 405 | on Windows a window taller than the screen is maximized, so its title bar is within reach (1366x768) |
-| 406 | the camera treats the machines a player builds and the parked rocket as walls, so they no longer hide Lumi |
+| 406 | the camera treats the machines a player builds, the parked rocket and the crashed pod as walls, so they no longer hide Lumi |
 | 407 | Locker: a cabinet paid for at a far base opens, and its tab keys do no harm (the Dell) |
 | 408 | Workbench, Launch pad: the upgrade button follows the wallet (the Dell) |
 | 409 | Bloom: the Cradle's answer waits until the map and the rocket's list are closed (the Dell) |
 | 410 | Bloom Core films: Lumi stands still when they begin (the Dell) |
 | 411 | Old radio: a second E during the look at the sky does not leave the lens view on (the Dell) |
 | 412 | Engine Nine: E climbs down where the chain has to be hooked (the Dell) |
+| 413 | the letters on the town signs have mipmaps (`UITheme.sign_face`), so a small line stays readable from the middle of the yard |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
