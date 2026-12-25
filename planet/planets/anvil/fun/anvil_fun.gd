@@ -22,6 +22,8 @@ const GAP_M: float = 11.0  # between two of these spots
 ## Between two remarks nobody asked for. What Lumi himself sets off with E may answer at once.
 const TALK_GAP_S: float = 40.0
 
+const BallRun := preload("res://planet/planets/anvil/ball_run.gd")
+
 static var _files: Dictionary = {}
 
 var world: Node
@@ -69,6 +71,7 @@ static func state(part: String) -> Dictionary:
 
 
 func _ready() -> void:
+	add_to_group(&"surprise")  # the game's own list of them, where it is there (systems/marks/surprises.gd): one at a time
 	var asked: PackedStringArray = DevHooks.get_s("fun-play", "").split(",", false)
 	for part: String in PARTS + PARKED.filter(func(p: String) -> bool: return p in asked):
 		if not ResourceLoader.exists(DIR + part + ".gd"):
@@ -243,9 +246,19 @@ func _search(i: int, want: Dictionary) -> Array:
 	return []
 
 
-## Spots nothing new may stand on: this node's own at the base, and those of the base's job.
+## Spots nothing new may stand on: this node's own at the base, those of the base's job, the old TV, and at
+## Furnace Row the ball run and its lost ball.
 func _taken(i: int) -> Array[Vector3]:
 	var out: Array[Vector3] = []
+	var tv: int = int(VisionTvs.saved_spot(i).get("hex", -1))
+	if tv >= 0:
+		out.append(field().terrain.ground(field().hex_center(tv).normalized()))
+	var run: Variant = GameState.flags.get(BallRun.STATE)
+	if i == BallRun.SITE and run is Dictionary:
+		for key: String in ["at", "spot"]:
+			var v: Variant = (run as Dictionary).get(key)
+			if v is Array and (v as Array).size() >= 4:
+				out.append(Vector3(v[0], v[1], v[2]))
 	var kept: Dictionary = state("spots")
 	for id: String in kept:
 		if id.begins_with("%d/" % i):
@@ -267,6 +280,11 @@ func make_room(at: Vector3, room_m: float = ROOM_M) -> void:
 
 
 # --- When, and who speaks -----------------------------------------------------------------------
+
+## Something of ours is moving that Lumi should be let look at (nobody else starts anything meanwhile).
+func surprise_on() -> bool:
+	return parts.values().any(func(part: FunPart) -> bool: return part.showing())
+
 
 ## Play is free: no screen, film or flight has the player, and no world event is on.
 func free_to_play() -> bool:

@@ -33,6 +33,17 @@ func tick(_dt: float) -> void:
 	pass
 
 
+## Whether something of this part is moving right now that Lumi should be let look at (AnvilFun.surprise_on).
+func showing() -> bool:
+	return false
+
+
+## Whether base i stands complete. A wake or a new level builds it anew, over many frames.
+func standing(i: int) -> bool:
+	var base: SitePrefab = fun.purpose.sm.prefab(i)
+	return base != null and base.is_built
+
+
 ## Dev: shows the part at the base Lumi is at, as a player would meet it, and returns what failed.
 ## snap.call("name") saves a picture of what Lumi sees (headless: does nothing). Await it.
 func play_through(_i: int, _snap: Callable) -> Array[String]:

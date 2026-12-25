@@ -241,7 +241,8 @@ func on_arrive(i: int) -> void:
 		s["landings"] = int(s.get("landings", 0)) + 1
 		_map("visits")[str(i)] = int(_map("visits").get(str(i), 0)) + 1
 	_still_t = 0.0
-	match i:
+	var here: int = i if fun.awake(i) else -1  # nothing at a base that sleeps: he was there when Lumi comes back to it
+	match here:
 		OFFICE_SITE:
 			_build_office()
 		CANTEEN_SITE:
@@ -466,14 +467,19 @@ func _count_stops(him: Vector3, dt: float) -> void:
 
 # --- His other traces ---------------------------------------------------------------------------
 
-## The base's own space, as its builder saw it ({} while it isn't built).
+var _yard_seen: Node3D
+
+## The base's own space, as its builder saw it (null while it isn't built).
 func _yard(i: int) -> Node3D:
 	var p: SitePrefab = fun.purpose.sm.prefab(i)
 	if p == null or p.content == null:
 		return null
+	if is_instance_valid(_yard_seen) and p.content.is_ancestor_of(_yard_seen):
+		return _yard_seen  # asked for at every place that is tried, and a base has thousands of nodes
 	for c: Node in p.content.find_children("*", "Node3D", true, false):
 		if c.has_meta("site") and c.has_meta("restoration"):
-			return c as Node3D
+			_yard_seen = c as Node3D
+			return _yard_seen
 	return null
 
 
@@ -490,29 +496,15 @@ func _floor(i: int, points: PackedVector3Array, drop_m: float = 1.0) -> PackedVe
 			out[k] = hit["position"]
 	var yard: Node3D = _yard(i)
 	var ground: MeshInstance3D = yard.find_child("Ground", false, false) as MeshInstance3D if yard else null
-	if ground == null or ground.mesh == null:
+	if ground == null or not ground.has_meta("heights"):
 		return out
+	var heights: AnvilSites.PlantingSurface = ground.get_meta("heights")
 	var into: Transform3D = ground.global_transform.affine_inverse()
-	var flat := PackedVector3Array()
-	var box := Rect2(Vector2((into * out[0]).x, (into * out[0]).z), Vector2.ZERO)
-	for p: Vector3 in out:
-		flat.append(into * p)
-		box = box.expand(Vector2(flat[-1].x, flat[-1].z))
-	var faces: PackedVector3Array = ground.mesh.get_faces()
-	for f: int in range(0, faces.size(), 3):
-		var a := Vector2(faces[f].x, faces[f].z)
-		var b := Vector2(faces[f + 1].x, faces[f + 1].z)
-		var c := Vector2(faces[f + 2].x, faces[f + 2].z)
-		var tri := Rect2(a, Vector2.ZERO).expand(b).expand(c)
-		if not box.intersects(tri, true):
-			continue
-		for k: int in flat.size():
-			var p := Vector2(flat[k].x, flat[k].z)
-			if tri.has_point(p) and Geometry2D.point_is_inside_triangle(p, a, b, c):
-				var n: Vector3 = (faces[f + 1] - faces[f]).cross(faces[f + 2] - faces[f])
-				var y: float = faces[f].y - (n.x * (p.x - a.x) + n.z * (p.y - a.y)) / n.y
-				if y > flat[k].y:
-					out[k] = ground.global_transform * Vector3(p.x, y, p.y)
+	for k: int in out.size():
+		var p: Vector3 = into * out[k]
+		var y: float = heights.height(p.x, p.z)
+		if is_finite(y) and y > p.y:
+			out[k] = ground.global_transform * Vector3(p.x, y, p.z)
 	return out
 
 

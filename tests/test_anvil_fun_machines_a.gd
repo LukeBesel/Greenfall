@@ -43,6 +43,18 @@ func test_every_step_names_a_piece_that_is_there_and_a_sound_the_game_has() -> v
 		rig.free()
 
 
+## The game's own list of surprises asks AnvilFun: only a machine that is moving holds the others back.
+func test_only_a_moving_machine_is_a_surprise() -> void:
+	var fun := AnvilFun.new()
+	var part: FunPart = Part.new()
+	fun.parts["machines_a"] = part
+	assert_false(fun.surprise_on())
+	part.set("busy", true)
+	assert_true(fun.surprise_on())
+	part.free()
+	fun.free()
+
+
 ## Any act may follow any other, so each has to bring its pieces home.
 func test_every_act_ends_as_it_began() -> void:
 	for i: int in SITES:

@@ -80,8 +80,11 @@ func tick(_dt: float) -> void:
 # --- Setting up ---------------------------------------------------------------------------------
 
 func _standing(i: int) -> bool:
-	var town: SitePrefab = fun.purpose.sm.prefab(i)
-	return town != null and town.is_built and _ground(i) != null
+	return standing(i) and _ground(i) != null
+
+
+func showing() -> bool:
+	return busy
 
 
 ## The landmark's own node: its metres are those of anvil_hubs.gd.
@@ -193,13 +196,23 @@ func _add(step: Array, node: Node3D) -> void:
 	var at: float = step[0]
 	var op: String = step[1]
 	moved[str(step[2])] = true
+	var called: String = str(step[2])  # looked up when it is due: a base that grows a level builds its nodes anew
 	match op:
 		"sound":
-			_at(at, func() -> void: Audio.play_at(_sound(str(step[3])), node.global_position, float(step[4]), float(step[5])))
+			_at(at, func() -> void:
+				var from: Node3D = _node(called)
+				if from != null and from.is_inside_tree():
+					Audio.play_at(_sound(str(step[3])), from.global_position, float(step[4]), float(step[5])))
 		"puff":
-			_at(at, func() -> void: (node as CPUParticles3D).restart())
+			_at(at, func() -> void:
+				var drops: CPUParticles3D = _node(called) as CPUParticles3D
+				if drops != null:
+					drops.restart())
 		"on", "off":
-			_at(at, func() -> void: _show(node, op == "on"))
+			_at(at, func() -> void:
+				var it: Node3D = _node(called)
+				if it != null and (_rest.has(it) or op == "on"):  # what is new since the act began is at rest already
+					_show(it, op == "on"))
 		_:
 			var secs: float = step[4]
 			for m: Array in _moves(node, op, float(step[3])):

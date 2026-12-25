@@ -51,6 +51,22 @@ func test_gardens_are_not_given_away_early() -> void:
 		assert_false(text.contains("garden") or text.contains("pot"), "sheet %d" % n)
 
 
+## His post is set down while Lumi plays: the ground's own mesh must not be read back for it.
+func test_a_base_keeps_the_heights_of_its_ground() -> void:
+	var kit := AnvilEnv.kit()
+	var root := Node3D.new()
+	AnvilSites.ground_patch(kit, root, 48.0, 555)
+	AnvilSites.ground_cover(kit, root, 46.0, 13.0, 0.0, 655)
+	var ground := root.get_node("Ground") as MeshInstance3D
+	assert_true(ground.has_meta("heights"))
+	var heights: AnvilSites.PlantingSurface = ground.get_meta("heights")
+	assert_almost_eq(heights.height(0.0, 0.0), -0.03, 0.05)
+	assert_false(is_finite(heights.height(60.0, 0.0)))
+	assert_false(FileAccess.get_file_as_string("res://planet/planets/anvil/fun/counter.gd").contains("get_faces"))
+	root.free()
+	kit.free()
+
+
 func test_he_waits_for_the_base_to_be_awake_and_clean_enough() -> void:
 	assert_false(Counter.due(4, false, 1.0))
 	assert_false(Counter.due(4, true, 0.05))

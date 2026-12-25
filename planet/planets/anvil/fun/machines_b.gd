@@ -13,6 +13,7 @@ const Props := preload("res://planet/planets/anvil/fun/machines_b_props.gd")
 const PAD_M: float = 11.0
 const CONSOLE_M: float = 4.0
 const OTHER_M: float = 3.5
+const REBUILD_S: float = 40.0
 
 var rig: Rig
 var _prefab: SitePrefab
@@ -49,21 +50,31 @@ func on_leave(_i: int) -> void:
 	rig = null
 
 
-## The base goes up anew when it wakes (restored now), and may take some frames over it.
+## The base goes up anew when it wakes (restored now), and may take some seconds over it. The show plays
+## only this once: it also waits until no film, screen or flight has the player. After REBUILD_S the stand
+## goes up without it.
 func on_woke(i: int) -> void:
-	if row(i).is_empty() or fun.site != i:
+	if row(i).is_empty():
 		return
-	for k: int in 600:
-		var p: SitePrefab = fun.purpose.sm.prefab(i)
-		if p != null and p.is_built and not _frame(p).is_empty():
-			break
-		await get_tree().process_frame
-		if fun.site != i:
-			return
+	var left: float = REBUILD_S
+	while left > 0.0 and fun.site == i and not (_standing(i) and fun.free_to_play()):
+		left -= 0.25
+		await get_tree().create_timer(0.25).timeout
+	if fun.site != i or not _standing(i):
+		return
+	var show_it: bool = fun.free_to_play()
 	if not is_instance_valid(rig):
-		_put_up(i, true)
-	if is_instance_valid(rig):
+		_put_up(i, show_it)
+	if show_it and is_instance_valid(rig):
 		rig.wake()
+
+
+func _standing(i: int) -> bool:
+	return standing(i) and not _frame(fun.purpose.sm.prefab(i)).is_empty()
+
+
+func showing() -> bool:
+	return is_instance_valid(rig) and rig.busy
 
 
 ## Puts the machine's rig in the base's own frame. fresh: before its wake show (what stays is not there yet).
@@ -309,7 +320,7 @@ func play_through(i: int, snap: Callable) -> Array[String]:
 	var t0: int = Time.get_ticks_msec()
 	while not is_instance_valid(rig) or not rig.busy:
 		await get_tree().process_frame
-		if Time.get_ticks_msec() - t0 > 30000:
+		if Time.get_ticks_msec() - t0 > 60000:
 			return ["the wake show did not start"]
 	var cam: Camera3D = _dev_camera(i, console)
 	for k: int in 4:

@@ -2,7 +2,7 @@ extends FunPart
 ## Clocking in. At Cinder Gate a big punch clock lights up when Lumi comes near; E stamps his works card and
 ## puts him on the payroll of a company that closed long ago. In the ten minutes after that the old works
 ## answers five times (data "surprises"): shift whistle, post tube, tannoy, locker, canteen board. Every other
-## base has a small clock with a stamp of its own; a full card earns the long-service award. Late, with half
+## base Lumi wakes has a small clock with a stamp of its own; a full card earns the long-service award. Late, with half
 ## the planet clean, the gate clock prints overtime slips with what was really done.
 ## Saved (AnvilFun.state "clock"): card, stamps [site ..], t (seconds since clocking in), last (t of the last
 ## surprise), did {id: 1 happened / 2 looked at}, award, told, away [site ..], slip {..}, slips, slip_at, base
@@ -13,6 +13,7 @@ const Props := preload("res://planet/planets/anvil/fun/clock_props.gd")
 const CardView := preload("res://planet/planets/anvil/fun/clock_card.gd")
 const PLANET: String = "anvil"
 const OWN_M: float = 1.4  # hex sizes from its middle: a hex that comes clean with Lumi this near is his
+const REBUILD_S: float = 40.0
 
 var _clock: Node3D       # the clock of the base he is at
 var _things: Dictionary = {}  # Cinder Gate: id -> its node
@@ -117,7 +118,17 @@ func on_arrive(i: int) -> void:
 		_note_away(i)
 	if i == 0:
 		_build_home()
-	else:
+	elif fun.awake(i):
+		_build_post(i)
+
+
+## A base that sleeps has no clock yet. It comes with everything else, once the woken base stands.
+func on_woke(i: int) -> void:
+	var left: float = REBUILD_S
+	while left > 0.0 and fun.site == i and not standing(i):
+		left -= 0.25
+		await get_tree().create_timer(0.25).timeout
+	if i > 0 and fun.site == i and not is_instance_valid(_clock):
 		_build_post(i)
 
 
@@ -243,6 +254,8 @@ func _yard_spot(i: int) -> Dictionary:
 			if fun.site != i or not is_instance_valid(yard):
 				return {}
 		if _is_open(reach, open[k], pad.origin):
+			if fun._taken(i).any(func(o: Vector3) -> bool: return o.distance_to(open[k]) <= float(want["clear"])):
+				continue  # the machine's stand went up meanwhile
 			var ground: Vector3 = _floor_at(open[k])
 			kept[id] = [ground.x, ground.y, ground.z, -1]
 			return {"pos": ground}
@@ -405,8 +418,9 @@ func _clock_in(i: int) -> void:
 		elif not fun.chat(AnvilFun.data("clock")["clocked_in"]):
 			fun.say(tr(_stamp_line(0)))
 	elif int(s.get("award", 0)) > 0:
-		_show_card(i)
-		await _view.closed
+		if fun.free_to_play():
+			_show_card(i)
+			await _view.closed
 		fun.say(tr(_line("award_far")))
 	else:
 		fun.say(tr(_stamp_line(i)))
@@ -604,7 +618,7 @@ func _hall(on: bool) -> void:
 	if on and _lamps.is_empty():
 		_hang_lamps()
 	_hall_t = float(_data("hall")["lit_s"]) if on else 0.0
-	var steps: Tween = create_tween()
+	var steps: Tween = _clock.create_tween()  # goes with the yard when he flies on
 	steps.tween_interval(1.4 if on else 0.1)
 	for lamp: Node3D in _lamps:
 		steps.tween_callback(func() -> void:
@@ -831,7 +845,7 @@ func play_through(i: int, snap: Callable) -> Array[String]:
 		print("[clock] %s  %s" % ["ok  " if ok else "FAIL", what])
 		if not ok:
 			bad.append(what)
-	for k: int in 40:
+	for k: int in 80:
 		if is_instance_valid(_clock) and fun.free_to_play():
 			break
 		await _wait(0.5)

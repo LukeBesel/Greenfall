@@ -117,6 +117,8 @@ func test_three_bases_then_save_quit_and_continue() -> void:
 
 	await _fly(fun, CRANE)
 	FunPlay._clean(fun, CRANE, 0.2)
+	assert_false(is_instance_valid(fun.parts["clock"].get("_clock")), "a base that sleeps has no clock yet")
+	assert_false(is_instance_valid(fun.parts["machines_a"].get("_stand")), "and nothing to play with")
 	await _play(fun, "machines_a", CRANE)
 	assert_true(fun.awake(CRANE), "woken at its console")
 	await _play(fun, "clock", CRANE)
