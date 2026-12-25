@@ -49,13 +49,13 @@ missing or broken: get it again.
 2. Keep `Greenfall.pck` beside `Greenfall.exe` and open `Greenfall.exe`.
 3. Windows may show **Windows protected your PC**. Choose **More info**, then **Run anyway**.
 4. Wait for the title. On our test laptop (16 GB of memory, no graphics card of its own) the first start took 35 to 41
-   seconds, later ones 33 to 35. A new game or **Continue** took another 16 to 50. The loading picture can stand still for
+   seconds, later ones 33 to 35, and 94 right after the laptop itself was restarted. A new game or **Continue** took another 16 to 57. The loading picture can stand still for
    some seconds in between; on a computer that has never run the game it may be longer.
 
 ## Saves and logs
 
-The game saves every minute and when you quit. Quit before you copy a save, and before you shut the computer down:
-when Windows shuts down with the game open, the game does not save, and up to the last minute is lost.
+The game saves every minute, when you click away from it and when you quit. Quit before you copy a save, and before you shut the
+computer down: Windows does not tell the game that it is shutting down, so what you played since the last save can be lost.
 
 | | Folder |
 |---|---|

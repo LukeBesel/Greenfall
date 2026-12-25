@@ -1,6 +1,6 @@
 # Balance
 
-How the economy works, and how to tune a planet. Checked against the data on 24 December 2026.
+How the economy works, and how to tune a planet. Checked against the data on 25 December 2026.
 
 | Looking for | Where |
 |---|---|
@@ -21,7 +21,8 @@ From 5,000 Parts on (or the price of the next rocket, if that is higher) Lumi's 
 ## Formulas
 
 - **Lumi's bale:** sum of (volume × the trash's `value` in `data/junk.json`) × `cube_value_mult` × 2 if it is one material × 1.5 if perfect × 0.8 if
-  far too full (`data/patch.json` `cube`). A bale from a machine never gets the 1.5.
+  far too full (`data/patch.json` `cube`), but never less than × 1.3, what the same load makes when it is thrown in loose (`dump.mult`). So a mixed bale that
+  is not perfect makes × 1.3. A bale from a machine or a robot gets neither the 1.5 nor the 1.3.
 - **Selling it on the scale:** × (the bin's `value_mult`, 1 to 1.45 in `data/trash_bin.json`, + the base's `sell_mult`, `data/hub.json` `levels`)
   × `sell_growth` (3.5) for each far base awake ÷ `pace` (3.2).
 - **A robot's bale:** volume × 0.75 × the cleaner's `efficiency` (`core/crew_rate.gd`), whatever the trash is. A Haul Bug sells it for that × `sell_growth`
@@ -33,8 +34,8 @@ From 5,000 Parts on (or the price of the next rocket, if that is higher) Lumi's 
 - **A model (Mk II, III, IV) for a whole kind:** the robot's `cost` × `tiers[].cost_mult` (6, 300, 3,000) and 200, 700 or 2,000 Parts
   (`TIER_PARTS` in `robots/fleet.gd`).
 - **Robots hired per crew and base:** 1 + 2 × base level (`crew_cap`).
-- **Waking far base n:** 600 Cubes × 4^n and 30 Parts × 1.4^n (n from 0), with single steps replaced by `cost_override`. Rime and Anvil have
-  ladders of their own (`far_hub` in `data/planets/<id>/homeward.json`).
+- **Waking far base n:** 600 Cubes × 4^n and 30 Parts × 1.4^n (n from 0), with single steps replaced by `cost_override`. Tidewell, Rime and Anvil have
+  prices of their own (`far_hub` in `data/planets/<id>/homeward.json`).
 - **A flight between two bases:** 200 Cubes (`far_hub.flight`) × 3.5 for each far base awake ÷ `pace`: about 63 at first.
 
 ## Measuring a planet's arc

@@ -94,4 +94,4 @@ Saves live in Godot's user folder:
 
 ## Reporting issues
 
-Note what you were doing and take a screenshot. Then tell Claude, or add it to `docs/PLAYTEST_REPORT.md`.
+Note what you were doing and take a screenshot. Then tell Claude.

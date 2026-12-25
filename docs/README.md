@@ -27,15 +27,10 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | What can be bought late, on planets 2 to 5? | [LATE_WORKS.md](LATE_WORKS.md) |
 | Weather, help in puzzles, accessibility | [WEATHER.md](WEATHER.md), [PUZZLE_HELP.md](PUZZLE_HELP.md), [ACCESS.md](ACCESS.md) |
 | How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
-<<<<<<< HEAD
+| How do I give robots habits, traits, found things? | [ROBOT_CHARACTER.md](ROBOT_CHARACTER.md) |
+| What are the races, and how hard are they? | [RACES.md](RACES.md) |
 | Sound, music, languages | [AUDIO.md](AUDIO.md), [sounds/](sounds/), [music/](music/), [LOCALIZATION.md](LOCALIZATION.md) |
 | How do people play a test build? | [BUILDS.md](BUILDS.md) (starting one), [PLAYTEST.md](PLAYTEST.md) (what to try) |
 | What should the Windows laptop test next, and what did it find? | [PLAYTEST_TASKS.md](PLAYTEST_TASKS.md), [PLAYTEST_REPORT.md](PLAYTEST_REPORT.md) (newest on the branches `team/lead` and `team/playtest`) |
-=======
-| How do I give robots habits, traits, found things? | [ROBOT_CHARACTER.md](ROBOT_CHARACTER.md) |
-| Sound, music, languages | [AUDIO.md](AUDIO.md), [music/](music/), [LOCALIZATION.md](LOCALIZATION.md) |
-| How do people play a test build? | [PLAYTEST.md](PLAYTEST.md) |
-| What should the Windows laptop test next? | [PLAYTEST_TASKS.md](PLAYTEST_TASKS.md) |
->>>>>>> origin/team/update-one
 | Steam page material | [steam/](steam/) |
 | Test evidence and old screenshots | [qa/](qa/), [progress/](progress/) |

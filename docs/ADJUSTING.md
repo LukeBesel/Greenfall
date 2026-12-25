@@ -45,8 +45,13 @@ carries more instead. A whole **new kind** of robot needs a body and code as wel
    - `target`: must be reachable. A robot goal at most 11, the room for one crew at base level 5.
    - `reward`: `cubes`, `parts` or both.
 3. Give it a reason, the small line under it, 80 letters at most. Verdance: `goal_reasons` in `data/story_reasons.json`, by the goal's id (`by_id`) or by what it
-   counts (`by_kind`, for example `"stat:cats_petted"`). If that kind has a line already, as here, you are done. Another planet: a `"why"` in the goal itself.
-4. Run `test_goal_audit`, `test_story_reasons`, `test_missions` and `test_l10n`. The first two only know Verdance's goals; for another planet run its own
+   counts (`by_kind`, for example `"stat:cats_petted"`). If that kind has a line already, as here, you are done. Another planet: a `"why"` in the goal itself
+   (without one the card shows a general line; a `desc` on a goal is not shown).
+4. Another planet: its test asks for a little more, so copy the goal beside it. Tidewell: also `short` (32 letters at most), `desc` and
+   `lines` (what WREN says). Ochre: no two goals with the same reason. Rime: a `planet_pct` goal lies above the share that opens the next planet.
+   Anvil: each goal asks for more than the one of the same `type` and `key` before it. With `pay_least` the goal pays at most a tenth of
+   all that was earned there, or that number if it is higher.
+5. Run `test_goal_audit`, `test_story_reasons`, `test_missions` and `test_l10n`. The first two only know Verdance's goals; for another planet run its own
    `test_ochre_route`, `test_tidewell_story`, `test_rime_data` or `test_anvil_story`. New text also has to be translated: [LOCALIZATION.md](LOCALIZATION.md).
 
 ### Check it
@@ -343,7 +348,7 @@ current targets, shorter GUT checks and timing a fresh player run.
 | When the rocket appears | `data/camp.json` `builds.shuttle.cost` and `data/planets.json` Garden Row `gift` | 2,000 cubes, 100 Parts | Waking Garden Row pays for the first rocket at its marked pad. Keep the gift large enough for the launch. |
 | What comes before the first flight | `data/objectives.json` steps through `shuttle` | Two Scoopies, 5 clean hexes, a Haul Bug, home base level 2 and Garden Row awake | Lumi walks to Garden Row and builds a rocket there. Home crews should be selling bales during the walk. |
 | When the Haul Bug's plans arrive | `data/research.json` `story_unlocks[haul_rig].when` | 7 min after the first robot, 4 clean hexes | It must come before the Shuttle step so cubes come in by themselves at base 1. |
-| Single far-hub prices | `data/hub.json` `far_hub.cost_override` (step number as the key, e.g. `"2": {"cubes": 8000}`) | hub 6 (`"4"`): 200K cubes, 60 Parts | Replaces one step of the curve without moving the others. |
+| Single far-hub prices | `data/hub.json` `far_hub.cost_override` (step number as the key, e.g. `"2": {"cubes": 8000}`) | hub 6 (`"4"`): 200K cubes, 60 Parts | Replaces one step of the curve without moving the others. Tidewell, Rime and Anvil have their own prices: `far_hub` in `data/planets/<id>/homeward.json`. A `cost_override` there takes the place of the whole shared one, so step 4 is repeated in it. |
 | The whole planet's speed | `data/hub.json` `far_hub.pace` | 3.2 | Every sale pays 1/pace before regional bonuses. Test buying a second upgrade and saving for a robot after a change. |
 | Woken bases clean while Lumi is away | `data/hub.json` `far_hub.keep` | Default 2 cells/min + 0.5 per base level above 1 + 0.3 per robot | Verdance has its own rates below. Set `home` to true to include the starting hub. |
 | What the planet % counts | `data/hub.json` `far_hub.pct_over` | `all_regions` | `all_regions`: every hub region's land (only goes up). `built_regions`: only the woken hubs' regions (drops at each wake). |
@@ -761,7 +766,7 @@ its own, so the save and the world cannot change (`tools/check_rewatch.sh`).
 **The ending of Verdance** (`story/verdance_ending.gd`, class `VerdanceEnding`). There are two films in that file. With the other
 planets open, as now, the "onward" one plays: Lumi looks up from the work, the yard as it was and as it is now,
 Verdance from the Cradle, Lumi again and the title. Its tables are `ONWARD_LINES`, `ONWARD_TITLE` and `PARTS`.
-`story/ending_watch.gd` starts it at Landing Yard once 15% is clean and WREN has said her exit lines. Then come the
+`story/ending_watch.gd` starts it at Landing Yard once 15% is clean and WREN has said his exit lines. Then come the
 numbers of this save, the credits and a card that points at Ochre.
 
 The other film is for a game that ends on Verdance (`--close-planets`): the Cradle comes
