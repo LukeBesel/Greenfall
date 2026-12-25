@@ -5258,7 +5258,7 @@ msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ, ţĥéñ ŵàķé ţĥé %s ~~~~~~~
 msgid "Wake the %s (%s)"
 msgstr "[Ŵàķé ţĥé %s (%s) ~~~]"
 
-#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1194
+#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1195
 msgid "E   Wake the %s  (%s)"
 msgstr "E   [Ŵàķé ţĥé %s  (%s) ~~~]"
 
@@ -5337,15 +5337,15 @@ msgstr "[Ţĥîš bàšé îš àŵàķé. Ñéxţ: ƒļý ţô %s. ~~~~~~~~~~]"
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš àŕé àŵàķé. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1139
+#: planet/sites/hub_purpose.gd:1149
 msgid "100% restored"
 msgstr "[100% ŕéšţôŕéð ~~]"
 
-#: planet/sites/hub_purpose.gd:1146
+#: planet/sites/hub_purpose.gd:1156
 msgid "%s · Base areas · %s%% clean"
 msgstr "[%s · Bàšé àŕéàš · %s%% çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1156
+#: planet/sites/hub_purpose.gd:1166
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
@@ -8887,7 +8887,7 @@ msgstr "[Ñôv ~]"
 msgid "Dec"
 msgstr "[Ðéç ~]"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1468 tools/ui_audit_run.gd:1469
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1469 tools/ui_audit_run.gd:1470
 #: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "Low"
 msgstr "[Ļôŵ ~]"
@@ -8897,7 +8897,7 @@ msgstr "[Ļôŵ ~]"
 msgid "Medium"
 msgstr "[Méðîûm ~]"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1468 tools/ui_audit_run.gd:1469
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1469 tools/ui_audit_run.gd:1470
 #: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "High"
 msgstr "[Ĥîĝĥ ~]"
@@ -10014,19 +10014,19 @@ msgstr "[Bàçķ ~]"
 msgid "Signal Tower"
 msgstr "[Šîĝñàļ Ţôŵéŕ ~]"
 
-#: tools/ui_audit_run.gd:1467 ui/main_menu.gd:112 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1468 ui/main_menu.gd:112 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "[Ĝŕàþĥîçš ~]"
 
-#: tools/ui_audit_run.gd:1468 ui/main_menu.gd:113
+#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:113
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "[Ĝŕàþĥîçš àŕé šéţ ţô {now}, ŵĥîçĥ îš ĥéàvý ƒôŕ ţĥîš çômþûţéŕ. {low} ŕûñš šmôôţĥéŕ. Ýôû çàñ çĥàñĝé ţĥîš îñ Šéţţîñĝš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:114
+#: tools/ui_audit_run.gd:1470 ui/main_menu.gd:114
 msgid "Keep {preset}"
 msgstr "[Ķééþ {preset} ~~]"
 
-#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:114
+#: tools/ui_audit_run.gd:1470 ui/main_menu.gd:114
 msgid "Use {preset}"
 msgstr "[Ûšé {preset} ~]"
 

@@ -5261,7 +5261,7 @@ msgstr "Améliore la fusée, puis réveille : %s"
 msgid "Wake the %s (%s)"
 msgstr "Réveille : %s (%s)"
 
-#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1194
+#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1195
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Réveiller : %s  (%s)"
 
@@ -5340,15 +5340,15 @@ msgstr "Cette base est réveillée. Ensuite : vole vers %s."
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "Les %d bases sont réveillées. Construis la propulsion à la fusée."
 
-#: planet/sites/hub_purpose.gd:1139
+#: planet/sites/hub_purpose.gd:1149
 msgid "100% restored"
 msgstr "Restauration à 100 %"
 
-#: planet/sites/hub_purpose.gd:1146
+#: planet/sites/hub_purpose.gd:1156
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Zones des bases · propres à %s %%"
 
-#: planet/sites/hub_purpose.gd:1156
+#: planet/sites/hub_purpose.gd:1166
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
@@ -8890,7 +8890,7 @@ msgstr "nov."
 msgid "Dec"
 msgstr "déc."
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1468 tools/ui_audit_run.gd:1469
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1469 tools/ui_audit_run.gd:1470
 #: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "Low"
 msgstr "Bas"
@@ -8900,7 +8900,7 @@ msgstr "Bas"
 msgid "Medium"
 msgstr "Moyen"
 
-#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1468 tools/ui_audit_run.gd:1469
+#: systems/quality_detect.gd:160 tools/ui_audit_run.gd:1469 tools/ui_audit_run.gd:1470
 #: ui/settings_panel.gd:439 ui/settings_panel.gd:566
 msgid "High"
 msgstr "Élevé"
@@ -10017,19 +10017,19 @@ msgstr "Retour"
 msgid "Signal Tower"
 msgstr "Tour radio"
 
-#: tools/ui_audit_run.gd:1467 ui/main_menu.gd:112 ui/settings_panel.gd:14
+#: tools/ui_audit_run.gd:1468 ui/main_menu.gd:112 ui/settings_panel.gd:14
 msgid "Graphics"
 msgstr "Graphismes"
 
-#: tools/ui_audit_run.gd:1468 ui/main_menu.gd:113
+#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:113
 msgid "Graphics are set to {now}, which is heavy for this computer. {low} runs smoother. You can change this in Settings."
 msgstr "Les graphismes sont réglés sur « {now} », ce qui est lourd pour cet ordinateur. « {low} » est plus fluide. Tu peux changer cela dans les paramètres."
 
-#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:114
+#: tools/ui_audit_run.gd:1470 ui/main_menu.gd:114
 msgid "Keep {preset}"
 msgstr "Garder « {preset} »"
 
-#: tools/ui_audit_run.gd:1469 ui/main_menu.gd:114
+#: tools/ui_audit_run.gd:1470 ui/main_menu.gd:114
 msgid "Use {preset}"
 msgstr "Utiliser « {preset} »"
 
