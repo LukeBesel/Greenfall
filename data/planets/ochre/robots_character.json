@@ -1,0 +1,23 @@
+{
+	"_doc": "Ochre's own robot characters, laid over data/robot_character.json (docs/ROBOT_CHARACTER.md).",
+	"traits": {
+		"two_suns": {
+			"weight": 3,
+			"text": "Can't decide which sun to look at.",
+			"habits": [{"act": "two_suns", "when": "idle", "every": [18, 40]}, {"act": "two_suns", "when": "work", "every": [35, 75]}]
+		},
+		"heaps": {
+			"weight": 3,
+			"text": "Builds the neatest sandcastles on Ochre.",
+			"models": ["sand_sifter"],
+			"habits": [{"act": "heap_twice", "when": "work", "every": [40, 85]}, {"act": "heap_twice", "when": "idle", "every": [45, 90]}],
+			"without": ["heap"]
+		},
+		"grit": {
+			"weight": 2,
+			"text": "Hates sand. Works in sand.",
+			"habits": [{"act": "shake_sand", "when": "work", "every": [16, 36]}, {"act": "shake_sand", "when": "idle", "every": [14, 30]}]
+		}
+	},
+	"keepsakes": {"spoon": {"weight": 4}, "key": {"weight": 3}}
+}

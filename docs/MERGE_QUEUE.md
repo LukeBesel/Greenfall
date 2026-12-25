@@ -119,12 +119,37 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-look-ochre` 174633f7d, `team/playtest-look-anvil` 738265fbe | cacti that flower, sand over the roads, a furrow behind Lumi; lamps that reach the ground, slag that lights its yard and cools |
 | #430 `team/calm-climb` 4a163f868, #431 `team/test-player-card` d35de9d37 | the camera climbs in smaller steps behind a tall box; the test player buys the Depot when the card asks |
 | Dell, `team/playtest-fun-anvil` b288a56f1 | the ball run at Furnace Row; played on foot from an Anvil save with `--ball-run-play` |
+| Dell, `team/playtest-look-rime` 7ea9b48a2 | snow and icicles on ruined bases that melt when they wake, steam from the chimneys, marks in the snow; drawn once in software |
+| Dell, `team/playtest-tale-anvil` 31e44d691 | the counting robot's tale holds together, three short chapters up to 100% |
+| Dell, `team/playtest-tale-ochre` c68b3c913 | Juno has lines on Ochre's own steps, OH-7 writes a new log up to 100%. Left out: Juno's lines for the steps WREN reads since then |
+| Dell, `team/playtest-ochre-finds` 191f4f7d1 | 24 odd finds in Ochre's trash; one Chinese word changed that the game's font lacks |
+| 432, 1165d22d2 | Ochre by eye: roads and drifts in their own colour on Low, softer sand sheets, the haul truck out of the office wall |
+| (here) | Rime's snow streamers are softer under a low sun |
+| Dell, `team/playtest-tale-tidewell` bbb0d5f90 | WREN tells Tidewell's story on up to 100%, with lights in the evening |
+| Dell, `team/playtest-fun-tidewell` 04b29591d | the harbour band at North Quay |
+| (here) | sand storms on Ochre: shorter, with calm between, a push while walking, a sign and Juno's warning; cleaning robots near Lumi cost less |
+| 434, 26aaa1a1a | a light column over a race's next gate, arrows on the ground, a calm sandstorm in Sandstorm Run; put together with the storms: no storm of the planet's own during that race or right after it |
+| (here) | late works: the drawings stand free of the haul truck (one was inside it since 432), say the price, are bigger and solid; the card leads to each |
+| Dell, `team/playtest-bugs-late` d9a4bb742, `-bugs-tidewell-one` b55cde19f, `-bugs-rime-rest` fa8f816c0, `-bugs-rime-jobs` ccef5b512, `-bugs-travel` f259270b9 | repairs: Lumi is put before the desk when a late work grows round him, no invisible block at the Winter Wheel on Low, E at a job's spot beside the sled, a block in Rime's hall, the black screen at the Borehole after the map, laps with the snowcat, the way out of the rocket. Their new tests fail without them |
+| 433, 15fc85106 | Ochre's odd finds keep their colours, white ones no longer glow |
 | NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
+| Dell, `team/playtest-next-step` 583d1d360 | the small card of a base shows only its name while the goal card asks for something elsewhere; letters on it have stronger edges |
+| Dell, `team/playtest-tidewell-chess` 4b7ebdf4f | chess by bottle post on Tidewell: twelve bottles, the board at Corran Rig |
+| PR 436, `team/races-arrows` de6ad258b | race arrows lie on the ground and on the waves, using the depth picture |
+| (here) | Tidewell from base 6 on: a trip at sea stands between every two bases (the mail in four parts, the whale, the mangroves, the lost ferry), each leg of the mail has its own things in the water (`finds` in mail_run.json), bases 9 to 12 cost about a third of the wallet (`far_hub` in homeward.json) |
+| PR 435, `team/ochre-dry` 894ee3e16 | Ochre has its own wetness (0.05): dry red ground until its first rain |
+| Dell, `team/playtest-fun-rime` 78e5297f6 | five suns of ice outside Rime's home camp; here also seen in the drawn game |
+| Dell, `team/playtest-tale-ochre` 4d02c5d59 | the rest of the review: who asks Juno for the way hears the job |
+| (here) | travel and arrival: a planet's scripts and land are read in small steps (`PlanetHooks.make_ready`, "scripts" in data/planets/<id>/preload.json), Tidewell's first base too; on a flight one mesh at a time gets its graphics |
+| PR 437, `team/animal-looks` af2e21d1f | new bodies for the animals of Verdance, Ochre, Tidewell and Rime; they stand on slabs instead of in them |
+| Dell, `team/playtest-robot-character` ae863a7b7 | robots with habits, one trait each and small found things; here a sandcastle instead of the sand heap |
+| Dell, `team/playtest-ship-paints` 75090cf43 | six paints and three trims for the rocket, opened by cleaning the later planets |
+| PR 438, `team/rime-view` 0373b1283 | places on Rime that hid Lumi from the camera, the view when a save opens beside the rocket, an error in the balloons job |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 
