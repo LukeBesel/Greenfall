@@ -843,7 +843,7 @@ msgstr "一起绽放"
 msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:513 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -2050,6 +2050,112 @@ msgstr "板子贴满一半了。萨姆很有眼光。"
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:377
 msgid "Then and now, side by side. I like now."
 msgstr "过去和现在，并排在一起。我喜欢现在。"
+
+#: planet/planets/rime/ice_suns.gd:53
+msgid "Five ribbons, five hooks, and nothing on them. Somebody stopped halfway."
+msgstr "五条丝带，五个钩子，上面什么也没有。有人做到一半就停下了。"
+
+#: planet/planets/rime/ice_suns.gd:54
+msgid "It's a sun. It's a small one. It still counts."
+msgstr "是个太阳。很小的太阳。那也算数。"
+
+#: planet/planets/rime/ice_suns.gd:55
+msgid "Five more suns than this place had this morning."
+msgstr "比今天早上多了五个太阳。"
+
+#: planet/planets/rime/ice_suns.gd:56
+msgid "Look up. I think the sky just answered."
+msgstr "抬头看。我想，天空刚刚回答了。"
+
+#: planet/planets/rime/ice_suns.gd:376
+msgid "read the lid"
+msgstr "看看盖子上的字"
+
+#: planet/planets/rime/ice_suns.gd:380
+msgid "fill the round tin"
+msgstr "倒进圆形模具"
+
+#: planet/planets/rime/ice_suns.gd:380
+msgid "fill the star tin"
+msgstr "倒进星形模具"
+
+#: planet/planets/rime/ice_suns.gd:380
+msgid "fill the flower tin"
+msgstr "倒进花形模具"
+
+#: planet/planets/rime/ice_suns.gd:402
+msgid "set the suns swinging"
+msgstr "让太阳们荡起来"
+
+#: planet/planets/rime/ice_suns.gd:512
+msgid "The ribbon points right here. It must be under the junk."
+msgstr "丝带正指着这里。一定在垃圾下面。"
+
+#: planet/planets/rime/ice_suns.gd:547
+msgid "take the red berries"
+msgstr "拿起红浆果"
+
+#: planet/planets/rime/ice_suns.gd:549
+msgid "take the blue buttons"
+msgstr "拿起蓝纽扣"
+
+#: planet/planets/rime/ice_suns.gd:551
+msgid "take the orange peel"
+msgstr "拿起橙子皮"
+
+#: planet/planets/rime/ice_suns.gd:553
+msgid "take the green twig"
+msgstr "拿起绿树枝"
+
+#: planet/planets/rime/ice_suns.gd:554
+msgid "take the yellow wool"
+msgstr "拿起黄毛线"
+
+#: planet/planets/rime/ice_suns.gd:571
+msgid "Something bright. There's a frame with empty hooks near here."
+msgstr "一件鲜艳的小东西。附近有个架子，钩子都空着。"
+
+#: planet/planets/rime/ice_suns.gd:573
+msgid "Bright things found: %d / %d"
+msgstr "找到的鲜艳小东西：%d / %d"
+
+#: planet/planets/rime/ice_suns.gd:585
+msgid "O N   T H E   L I D   O F   A   C A K E   T I N"
+msgstr "蛋 糕 模 具 的 盖 子"
+
+#: planet/planets/rime/ice_suns.gd:585
+msgid "How to make a sun"
+msgstr "怎样做一个太阳"
+
+#: planet/planets/rime/ice_suns.gd:586
+msgid ""
+"The nights here are long, so the kitchen has a plan.\n"
+"\n"
+"1. Water in a tin.\n"
+"2. Something bright in the water.\n"
+"3. Leave it outside. It's cold enough. It's always cold enough.\n"
+"4. Hang it up.\n"
+"\n"
+"There are five of us, so five hooks. One sun each.\n"
+"\n"
+"P.S. The wind took the bright things. The ribbons still point after them.\n"
+"P.P.S. The cake was very good."
+msgstr ""
+"这里的夜很长，所以厨房想了个办法。\n"
+"\n"
+"1. 模具里倒上水。\n"
+"2. 水里放一件鲜艳的小东西。\n"
+"3. 放到外面。外面够冷。外面总是够冷。\n"
+"4. 挂起来。\n"
+"\n"
+"我们有五个人，所以有五个钩子。每人一个太阳。\n"
+"\n"
+"附：鲜艳的小东西被风吹走了。丝带还指着它们的方向。\n"
+"又附：蛋糕非常好吃。"
+
+#: planet/planets/rime/ice_suns.gd:662
+msgid "All five suns are up. They stay."
+msgstr "五个太阳都挂好了。它们会一直在这里。"
 
 #: planet/planets/rime/rime_finish.gd:54
 msgid "You used to ask me what a lake sounds like. Listen."
@@ -3334,7 +3440,7 @@ msgctxt "compass"
 msgid "N"
 msgstr "北"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4847
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:781 story/objectives.gd:4847
 #: story/objectives.gd:4919 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "%d 米"
@@ -3415,51 +3521,51 @@ msgstr "%s   用望远镜看"
 msgid "%s   spread out the sea chart"
 msgstr "%s   摊开海图"
 
-#: planet/planets/tidewell/lost_run.gd:694
+#: planet/planets/tidewell/lost_run.gd:696
 msgid "Sail into the ring."
 msgstr "把船开进圈里。"
 
-#: planet/planets/tidewell/lost_run.gd:696
+#: planet/planets/tidewell/lost_run.gd:698
 msgid "Stop to lower the line."
 msgstr "停下来再放绳。"
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Lower the line here."
 msgstr "在这里放绳。"
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Try another place."
 msgstr "换个地方试试。"
 
-#: planet/planets/tidewell/lost_run.gd:701
+#: planet/planets/tidewell/lost_run.gd:703
 msgid "Shallower. Getting closer."
 msgstr "变浅了。越来越近。"
 
-#: planet/planets/tidewell/lost_run.gd:701
+#: planet/planets/tidewell/lost_run.gd:703
 msgid "Deeper. Wrong way."
 msgstr "变深了。方向不对。"
 
-#: planet/planets/tidewell/lost_run.gd:701
+#: planet/planets/tidewell/lost_run.gd:703
 msgid "As deep as the last one."
 msgstr "和上次一样深。"
 
-#: planet/planets/tidewell/lost_run.gd:723
+#: planet/planets/tidewell/lost_run.gd:725
 msgid "%s   lower the sounding line"
 msgstr "%s   放下测深绳"
 
-#: planet/planets/tidewell/lost_run.gd:725
+#: planet/planets/tidewell/lost_run.gd:727
 msgid "%s   look down through the water glass"
 msgstr "%s   用观水镜往下看"
 
-#: planet/planets/tidewell/lost_run.gd:799
+#: planet/planets/tidewell/lost_run.gd:801
 msgid "%d m, and a knock on wood. That is her deck."
 msgstr "%d 米，碰到了木头。那是它的甲板。"
 
-#: planet/planets/tidewell/lost_run.gd:801
+#: planet/planets/tidewell/lost_run.gd:803
 msgid "%d m. On the lead: %s"
 msgstr "%d 米。铅锤上沾着：%s"
 
-#: planet/planets/tidewell/lost_run.gd:803
+#: planet/planets/tidewell/lost_run.gd:805
 msgid "A shoal of fish stands still over one spot. The marker shows it."
 msgstr "有一群鱼停在一个地方不动。标记指着那里。"
 
@@ -5244,39 +5350,39 @@ msgstr "%s · 基地周边 · 已清理 %s%%"
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
-#: planet/sites/orbit_sites.gd:252
+#: planet/sites/orbit_sites.gd:254
 msgid "The rocket is in flight."
 msgstr "火箭正在飞行。"
 
-#: planet/sites/orbit_sites.gd:284 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:286 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "已醒来的基地：%d / %d"
 
-#: planet/sites/orbit_sites.gd:287
+#: planet/sites/orbit_sites.gd:289
 msgid "You can fly even if you can't pay the full price."
 msgstr "付不起全价也可以起飞。"
 
-#: planet/sites/orbit_sites.gd:343
+#: planet/sites/orbit_sites.gd:345
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "火箭：已损毁。唤醒%s来修好它。"
 
-#: planet/sites/orbit_sites.gd:348
+#: planet/sites/orbit_sites.gd:350
 msgid "E   Rocket: choose where to fly"
 msgstr "E   火箭：选择飞往哪里"
 
-#: planet/sites/orbit_sites.gd:436
+#: planet/sites/orbit_sites.gd:438
 msgid "HOME"
 msgstr "家"
 
-#: planet/sites/orbit_sites.gd:436 planet/sites/orbit_sites.gd:492 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "下一站"
 
-#: planet/sites/orbit_sites.gd:438 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:440 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "先升级火箭"
 
-#: planet/sites/orbit_sites.gd:512 ui/globe_view.gd:613 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:613 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "%s地点"
 
@@ -6389,28 +6495,28 @@ msgstr "走到发射台上的火箭旁，按 [%s] 选择要飞去的地方。"
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "能量电池充能中：%s。火箭升级能让它们充得更快。"
 
-#: scenes/slice_orbit.gd:584
+#: scenes/slice_orbit.gd:587
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "找到了%s涂料！去工作台旁的储物柜试试吧。"
 
-#: scenes/slice_orbit.gd:606 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:609 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "里程碑：%d 个六角格已清理！"
 
-#: scenes/slice_orbit.gd:685 scenes/slice_orbit.gd:691 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:688 scenes/slice_orbit.gd:694 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   打开工作台"
 
-#: scenes/slice_orbit.gd:691 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:694 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   修理工作台"
 
-#: scenes/slice_orbit.gd:1322
+#: scenes/slice_orbit.gd:1325
 msgid "The radio is by the workbench now, out of the way."
 msgstr "收音机现在放在工作台旁边，不再挡路了。"
 
-#: scenes/slice_orbit.gd:1471 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1474 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 

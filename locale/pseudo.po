@@ -840,7 +840,7 @@ msgstr "[ŢÔĜÉŢĤÉŔ ŴÉ BĻÔÔM ~~~]"
 msgid "LIGHT  WATER  LIFE"
 msgstr "[ĻÎĜĤŢ  ŴÀŢÉŔ  ĻÎFÉ ~~~]"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:513 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -2047,6 +2047,112 @@ msgstr "[Ĥàļƒ ôƒ ţĥé bôàŕð îš ƒûļļ. Šàm ĥàð à ĝôôð 
 #: planet/planets/ochre/moments/ochre_moment_photos.gd:377
 msgid "Then and now, side by side. I like now."
 msgstr "[Ţĥéñ àñð ñôŵ, šîðé bý šîðé. Î ļîķé ñôŵ. ~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:53
+msgid "Five ribbons, five hooks, and nothing on them. Somebody stopped halfway."
+msgstr "[Fîvé ŕîbbôñš, ƒîvé ĥôôķš, àñð ñôţĥîñĝ ôñ ţĥém. Šômébôðý šţôþþéð ĥàļƒŵàý. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:54
+msgid "It's a sun. It's a small one. It still counts."
+msgstr "[Îţ'š à šûñ. Îţ'š à šmàļļ ôñé. Îţ šţîļļ çôûñţš. ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:55
+msgid "Five more suns than this place had this morning."
+msgstr "[Fîvé môŕé šûñš ţĥàñ ţĥîš þļàçé ĥàð ţĥîš môŕñîñĝ. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:56
+msgid "Look up. I think the sky just answered."
+msgstr "[Ļôôķ ûþ. Î ţĥîñķ ţĥé šķý ĵûšţ àñšŵéŕéð. ~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:376
+msgid "read the lid"
+msgstr "[ŕéàð ţĥé ļîð ~]"
+
+#: planet/planets/rime/ice_suns.gd:380
+msgid "fill the round tin"
+msgstr "[ƒîļļ ţĥé ŕôûñð ţîñ ~~~]"
+
+#: planet/planets/rime/ice_suns.gd:380
+msgid "fill the star tin"
+msgstr "[ƒîļļ ţĥé šţàŕ ţîñ ~~~]"
+
+#: planet/planets/rime/ice_suns.gd:380
+msgid "fill the flower tin"
+msgstr "[ƒîļļ ţĥé ƒļôŵéŕ ţîñ ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:402
+msgid "set the suns swinging"
+msgstr "[šéţ ţĥé šûñš šŵîñĝîñĝ ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:512
+msgid "The ribbon points right here. It must be under the junk."
+msgstr "[Ţĥé ŕîbbôñ þôîñţš ŕîĝĥţ ĥéŕé. Îţ mûšţ bé ûñðéŕ ţĥé ĵûñķ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:547
+msgid "take the red berries"
+msgstr "[ţàķé ţĥé ŕéð béŕŕîéš ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:549
+msgid "take the blue buttons"
+msgstr "[ţàķé ţĥé bļûé bûţţôñš ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:551
+msgid "take the orange peel"
+msgstr "[ţàķé ţĥé ôŕàñĝé þééļ ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:553
+msgid "take the green twig"
+msgstr "[ţàķé ţĥé ĝŕééñ ţŵîĝ ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:554
+msgid "take the yellow wool"
+msgstr "[ţàķé ţĥé ýéļļôŵ ŵôôļ ~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:571
+msgid "Something bright. There's a frame with empty hooks near here."
+msgstr "[Šôméţĥîñĝ bŕîĝĥţ. Ţĥéŕé'š à ƒŕàmé ŵîţĥ émþţý ĥôôķš ñéàŕ ĥéŕé. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:573
+msgid "Bright things found: %d / %d"
+msgstr "[Bŕîĝĥţ ţĥîñĝš ƒôûñð: %d / %d ~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:585
+msgid "O N   T H E   L I D   O F   A   C A K E   T I N"
+msgstr "[Ô Ñ   Ţ Ĥ É   Ļ Î Ð   Ô F   À   Ç À Ķ É   Ţ Î Ñ ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:585
+msgid "How to make a sun"
+msgstr "[Ĥôŵ ţô màķé à šûñ ~~~]"
+
+#: planet/planets/rime/ice_suns.gd:586
+msgid ""
+"The nights here are long, so the kitchen has a plan.\n"
+"\n"
+"1. Water in a tin.\n"
+"2. Something bright in the water.\n"
+"3. Leave it outside. It's cold enough. It's always cold enough.\n"
+"4. Hang it up.\n"
+"\n"
+"There are five of us, so five hooks. One sun each.\n"
+"\n"
+"P.S. The wind took the bright things. The ribbons still point after them.\n"
+"P.P.S. The cake was very good."
+msgstr ""
+"[Ţĥé ñîĝĥţš ĥéŕé àŕé ļôñĝ, šô ţĥé ķîţçĥéñ ĥàš à þļàñ.\n"
+"\n"
+"1. Ŵàţéŕ îñ à ţîñ.\n"
+"2. Šôméţĥîñĝ bŕîĝĥţ îñ ţĥé ŵàţéŕ.\n"
+"3. Ļéàvé îţ ôûţšîðé. Îţ'š çôļð éñôûĝĥ. Îţ'š àļŵàýš çôļð éñôûĝĥ.\n"
+"4. Ĥàñĝ îţ ûþ.\n"
+"\n"
+"Ţĥéŕé àŕé ƒîvé ôƒ ûš, šô ƒîvé ĥôôķš. Ôñé šûñ éàçĥ.\n"
+"\n"
+"Þ.Š. Ţĥé ŵîñð ţôôķ ţĥé bŕîĝĥţ ţĥîñĝš. Ţĥé ŕîbbôñš šţîļļ þôîñţ àƒţéŕ ţĥém.\n"
+"Þ.Þ.Š. Ţĥé çàķé ŵàš véŕý ĝôôð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/ice_suns.gd:662
+msgid "All five suns are up. They stay."
+msgstr "[Àļļ ƒîvé šûñš àŕé ûþ. Ţĥéý šţàý. ~~~~~~~~]"
 
 #: planet/planets/rime/rime_finish.gd:54
 msgid "You used to ask me what a lake sounds like. Listen."
@@ -3331,7 +3437,7 @@ msgctxt "compass"
 msgid "N"
 msgstr "[Ñ ~]"
 
-#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:779 story/objectives.gd:4847
+#: planet/planets/tidewell/lost_chart.gd:796 planet/planets/tidewell/lost_run.gd:781 story/objectives.gd:4847
 #: story/objectives.gd:4919 story/waypoint_badge.gd:122
 msgid "%d m"
 msgstr "[%d m ~]"
@@ -3412,51 +3518,51 @@ msgstr "[%s   ļôôķ ţĥŕôûĝĥ ţĥé šþýĝļàšš ~~~~~~~]"
 msgid "%s   spread out the sea chart"
 msgstr "[%s   šþŕéàð ôûţ ţĥé šéà çĥàŕţ ~~~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:694
+#: planet/planets/tidewell/lost_run.gd:696
 msgid "Sail into the ring."
 msgstr "[Šàîļ îñţô ţĥé ŕîñĝ. ~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:696
+#: planet/planets/tidewell/lost_run.gd:698
 msgid "Stop to lower the line."
 msgstr "[Šţôþ ţô ļôŵéŕ ţĥé ļîñé. ~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Lower the line here."
 msgstr "[Ļôŵéŕ ţĥé ļîñé ĥéŕé. ~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:699
+#: planet/planets/tidewell/lost_run.gd:701
 msgid "Try another place."
 msgstr "[Ţŕý àñôţĥéŕ þļàçé. ~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:701
+#: planet/planets/tidewell/lost_run.gd:703
 msgid "Shallower. Getting closer."
 msgstr "[Šĥàļļôŵéŕ. Ĝéţţîñĝ çļôšéŕ. ~~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:701
+#: planet/planets/tidewell/lost_run.gd:703
 msgid "Deeper. Wrong way."
 msgstr "[Ðééþéŕ. Ŵŕôñĝ ŵàý. ~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:701
+#: planet/planets/tidewell/lost_run.gd:703
 msgid "As deep as the last one."
 msgstr "[Àš ðééþ àš ţĥé ļàšţ ôñé. ~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:723
+#: planet/planets/tidewell/lost_run.gd:725
 msgid "%s   lower the sounding line"
 msgstr "[%s   ļôŵéŕ ţĥé šôûñðîñĝ ļîñé ~~~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:725
+#: planet/planets/tidewell/lost_run.gd:727
 msgid "%s   look down through the water glass"
 msgstr "[%s   ļôôķ ðôŵñ ţĥŕôûĝĥ ţĥé ŵàţéŕ ĝļàšš ~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:799
+#: planet/planets/tidewell/lost_run.gd:801
 msgid "%d m, and a knock on wood. That is her deck."
 msgstr "[%d m, àñð à ķñôçķ ôñ ŵôôð. Ţĥàţ îš ĥéŕ ðéçķ. ~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:801
+#: planet/planets/tidewell/lost_run.gd:803
 msgid "%d m. On the lead: %s"
 msgstr "[%d m. Ôñ ţĥé ļéàð: %s ~~~~]"
 
-#: planet/planets/tidewell/lost_run.gd:803
+#: planet/planets/tidewell/lost_run.gd:805
 msgid "A shoal of fish stands still over one spot. The marker shows it."
 msgstr "[À šĥôàļ ôƒ ƒîšĥ šţàñðš šţîļļ ôvéŕ ôñé šþôţ. Ţĥé màŕķéŕ šĥôŵš îţ. ~~~~~~~~~~~~~~~~~~~]"
 
@@ -5243,39 +5349,39 @@ msgstr "[%s · Bàšé àŕéàš · %s%% çļéàñ ~~~~~~~]"
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
-#: planet/sites/orbit_sites.gd:252
+#: planet/sites/orbit_sites.gd:254
 msgid "The rocket is in flight."
 msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:284 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:286 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "[Bàšéš àŵàķé: %d ôƒ %d ~~~~]"
 
-#: planet/sites/orbit_sites.gd:287
+#: planet/sites/orbit_sites.gd:289
 msgid "You can fly even if you can't pay the full price."
 msgstr "[Ýôû çàñ ƒļý évéñ îƒ ýôû çàñ'ţ þàý ţĥé ƒûļļ þŕîçé. ~~~~~~~~~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:343
+#: planet/sites/orbit_sites.gd:345
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "[Ŕôçķéţ: ŵŕéçķéð. Ŵàķé ţĥé %s ţô ŕéþàîŕ îţ. ~~~~~~~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:348
+#: planet/sites/orbit_sites.gd:350
 msgid "E   Rocket: choose where to fly"
 msgstr "E   [Ŕôçķéţ: çĥôôšé ŵĥéŕé ţô ƒļý ~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:436
+#: planet/sites/orbit_sites.gd:438
 msgid "HOME"
 msgstr "[ĤÔMÉ ~]"
 
-#: planet/sites/orbit_sites.gd:436 planet/sites/orbit_sites.gd:492 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "[ÑÉXŢ ŠŢÔÞ ~]"
 
-#: planet/sites/orbit_sites.gd:438 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:440 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:512 ui/globe_view.gd:613 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:613 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "[%s šîţé ~]"
 
@@ -6395,28 +6501,28 @@ msgstr "[Ŵàļķ ţô ţĥé ŕôçķéţ ôñ ţĥé ļàûñçĥ þàð àñ�
 msgid "Energy cells recharging: %s. Rocket upgrades refill them faster."
 msgstr "[Éñéŕĝý çéļļš ŕéçĥàŕĝîñĝ: %s. Ŕôçķéţ ûþĝŕàðéš ŕéƒîļļ ţĥém ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:584
+#: scenes/slice_orbit.gd:587
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr "[Fôûñð %s þàîñţ! Ţŕý îţ àţ ţĥé Ļôçķéŕ bý ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:606 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:609 ui/objective_card.gd:879
 msgid "Milestone: %d hexes clean!"
 msgstr "[Mîļéšţôñé: %d ĥéxéš çļéàñ! ~~~~~~]"
 
-#: scenes/slice_orbit.gd:685 scenes/slice_orbit.gd:691 systems/camp/camp.gd:258
+#: scenes/slice_orbit.gd:688 scenes/slice_orbit.gd:694 systems/camp/camp.gd:258
 #: ui/hud.gd:988
 msgid "E   Open the workbench"
 msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:691 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
+#: scenes/slice_orbit.gd:694 systems/camp/camp.gd:257 tools/orbit_roundtrip.gd:566
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1322
+#: scenes/slice_orbit.gd:1325
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1471 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1474 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 

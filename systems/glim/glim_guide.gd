@@ -105,8 +105,8 @@ func task_again(ob: Objectives) -> Dictionary:
 		return {"text": tr("Let's fly back to the workbench at home.")}
 	var cue := task_cue(d, target, ob)
 	var card := Objectives.texts(d)
-	# On a planet's route his own line may tell a story (Sam's notes on Ochre's lamps). Who has lost the
-	# way needs the job. Without an id the story still comes by itself, once.
+	# On a planet's route his own line may tell a story (what the depot needs next, on Ochre). Who has
+	# lost the way needs the job. Without an id the story still comes by itself, once.
 	var own := _planet_line(d)
 	if own != "" and str(cue.get("text", "")) == own and not PlanetSteps.is_hub_step(d) and not card[1].strip_edges().is_empty():
 		return {"text": card[1]}
