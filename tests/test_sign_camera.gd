@@ -162,3 +162,46 @@ func test_an_awning_and_a_neon_sign_have_a_panel_for_the_camera() -> void:
 	var out := awning.global_basis.z.normalized()
 	assert_true(is_finite(cam._shelter_limit(mid + Vector3.DOWN * 1.5 + out * 0.2, mid + Vector3.UP * 2.0, 0.0)), "from above: it is in the way")
 	assert_false(is_finite(cam._shelter_limit(mid, mid + Vector3.UP * 2.0, 0.0)), "he is in it: it is not")
+
+
+## The kit fronts carry a row of metal sun hoods (or a small balcony) over the first storey. Backed
+## against such a wall the view climbed over them, and a hood filled the picture (Stack Works).
+func test_the_hoods_and_balconies_on_a_wall_have_a_panel(seed_v: int = use_parameters([4539, 4539 | 8, 4539 & ~8])) -> void:
+	var city := CityView.new()
+	add_child_autofree(city)
+	city.position = Vector3(0, R, 0)
+	await city._load_kit(CityView.APT)
+	await city._load_kit(CityView.FAC)
+	city._body = BuildingDetail.Geo.new()
+	city._det = BuildingDetail.Geo.new()
+	city._mended = BuildingDetail.Geo.new()
+	city._detail.roof_damage = BuildingDetail.Geo.new()
+	var r := Rect2(-6, -6, 12, 12)
+	city._build_building(Vector2i.RIGHT, {"rect": r, "face": Vector2.UP, "bays": 4, "floors": 5,
+		"style": "apartments", "seed": seed_v})
+	city._flush_block(Vector2i.RIGHT, false)
+	var panels: Array = get_tree().get_nodes_in_group(&"shelter_panel").filter(func(n: Node) -> bool: return city.is_ancestor_of(n))
+	assert_eq(panels.size(), 1, "one panel for the whole row")
+	assert_true(city._detail.ledges.is_empty(), "and none left over for the next block")
+	if panels.size() != 1:
+		return
+	var panel: CollisionShape3D = panels[0]
+	assert_null(panel.get_parent() as CollisionObject3D, "nothing to bump into")
+	var at := city.to_local(panel.global_position)
+	assert_between(at.z, -6.8, -6.0, "it stands out over the pavement")
+	assert_between(at.y, 5.0, 6.5, "over the first storey")
+	var cam := SphereCam.new()
+	cam.surface = SphereSurface.new(R)
+	cam.input_enabled = false
+	add_child_autofree(cam)
+	cam.set_process(false)
+	var chest := city.to_global(Vector3(at.x, 0.6, -8.0))
+	var over := city.to_global(Vector3(at.x, at.y + 1.0, -6.15))
+	var limit: float = cam._shelter_limit(chest, over, 0.0)
+	assert_true(is_finite(limit), "the camera above it comes down")
+	assert_lt(city.to_local(chest.move_toward(over, limit)).y, at.y, "to under the hood")
+	# The list of near panels is made again when one goes or he is somewhere else.
+	assert_false(is_finite(cam._shelter_limit(chest + Vector3.LEFT * 60.0, over + Vector3.LEFT * 60.0, 0.0)), "60 m on there is none")
+	assert_true(is_finite(cam._shelter_limit(chest, over, 0.0)), "back again: it counts")
+	panel.free()
+	assert_false(is_finite(cam._shelter_limit(chest, over, 0.0)), "gone: it does not")
