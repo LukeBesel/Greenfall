@@ -94,5 +94,293 @@
   "ja": "うれしいんだと思うな。",
   "pt_BR": "Acho que ele está feliz.",
   "zh_CN": "我觉得它很开心。"
+ },
+ "E   Take the anchor along": {
+  "de": "E   Den Anker mitnehmen",
+  "es": "E   Llevar el ancla",
+  "fr": "E   Emmener l'ancre",
+  "ja": "E   いかりを連れていく",
+  "pt_BR": "E   Levar a âncora junto",
+  "zh_CN": "E   带上船锚"
+ },
+ "An anchor, all on its own.": {
+  "de": "Ein Anker, ganz allein.",
+  "es": "Un ancla, completamente sola.",
+  "fr": "Une ancre, toute seule.",
+  "ja": "いかりだ。ひとりぼっちで。",
+  "pt_BR": "Uma âncora, sozinha.",
+  "zh_CN": "一只船锚，孤零零的。"
+ },
+ "Its ship must have left in a hurry.": {
+  "de": "Sein Schiff hatte es wohl eilig.",
+  "es": "Su barco se iría con prisas.",
+  "fr": "Son bateau a dû partir en vitesse.",
+  "ja": "船のほうは、急いで出ちゃったんだね。",
+  "pt_BR": "O navio dela deve ter saído às pressas.",
+  "zh_CN": "它的船一定走得很匆忙。"
+ },
+ "What it needs is a ship that stays put.": {
+  "de": "Er braucht ein Schiff, das dableibt.",
+  "es": "Lo que necesita es un barco que no se mueva.",
+  "fr": "Il lui faut un bateau qui reste en place.",
+  "ja": "どこへも行かない船がいるね。",
+  "pt_BR": "Ela precisa é de um navio que fique parado.",
+  "zh_CN": "它需要一条不会跑掉的船。"
+ },
+ "This one hasn't moved in three hundred years.": {
+  "de": "Der hier liegt seit dreihundert Jahren still.",
+  "es": "Este lleva trescientos años sin moverse.",
+  "fr": "Celui-ci n'a pas bougé depuis trois cents ans.",
+  "ja": "この船は、三百年動いてないよ。",
+  "pt_BR": "Este não sai do lugar há trezentos anos.",
+  "zh_CN": "这条船三百年没动过了。"
+ },
+ "Then the anchor is doing very well.": {
+  "de": "Dann macht der Anker das sehr gut.",
+  "es": "Entonces el ancla lo hace muy bien.",
+  "fr": "Alors l'ancre fait du très bon travail.",
+  "ja": "じゃあ、いかりはよくやってるね。",
+  "pt_BR": "Então a âncora está indo muito bem.",
+  "zh_CN": "那这只船锚干得真不错。"
+ },
+ "E   Take the diving helmet along": {
+  "de": "E   Den Taucherhelm mitnehmen",
+  "es": "E   Llevar la escafandra",
+  "fr": "E   Emmener le casque de scaphandre",
+  "ja": "E   潜水ヘルメットを連れていく",
+  "pt_BR": "E   Levar o capacete de mergulho junto",
+  "zh_CN": "E   带上潜水头盔"
+ },
+ "An old diving helmet. Nobody in it.": {
+  "de": "Ein alter Taucherhelm. Keiner drin.",
+  "es": "Una escafandra vieja. No hay nadie dentro.",
+  "fr": "Un vieux casque de scaphandre. Personne dedans.",
+  "ja": "古い潜水ヘルメット。中はからっぽ。",
+  "pt_BR": "Um velho capacete de mergulho. Ninguém dentro.",
+  "zh_CN": "一顶旧潜水头盔。里面没有人。"
+ },
+ "I looked twice.": {
+  "de": "Ich hab zweimal nachgesehen.",
+  "es": "Lo he mirado dos veces.",
+  "fr": "J'ai regardé deux fois.",
+  "ja": "二回、のぞいてみたよ。",
+  "pt_BR": "Eu olhei duas vezes.",
+  "zh_CN": "我看了两遍。"
+ },
+ "It has seen enough of the bottom.": {
+  "de": "Den Meeresgrund hat er lange genug gesehen.",
+  "es": "Del fondo ya ha visto bastante.",
+  "fr": "Le fond, il l'a assez vu.",
+  "ja": "海の底は、もう見あきたんだよ。",
+  "pt_BR": "Do fundo do mar ele já viu o bastante.",
+  "zh_CN": "海底它已经看够了。"
+ },
+ "There. The whole sea, and from above.": {
+  "de": "Da. Das ganze Meer, und zwar von oben.",
+  "es": "Ahí está. Todo el mar, y desde arriba.",
+  "fr": "Voilà. Toute la mer, et vue d'en haut.",
+  "ja": "ほら。海がぜんぶ、上から見えるよ。",
+  "pt_BR": "Pronto. O mar inteiro, e visto de cima.",
+  "zh_CN": "看。整片大海，而且是从上面看。"
+ },
+ "It can't stop looking.": {
+  "de": "Er kann gar nicht mehr wegsehen.",
+  "es": "No puede dejar de mirar.",
+  "fr": "Il ne peut plus s'arrêter de regarder.",
+  "ja": "ずっと見てるね。",
+  "pt_BR": "Ele não consegue parar de olhar.",
+  "zh_CN": "它看个不停。"
+ },
+ "E   Take the beach ball along": {
+  "de": "E   Den Strandball mitnehmen",
+  "es": "E   Llevar la pelota de playa",
+  "fr": "E   Emmener le ballon de plage",
+  "ja": "E   ビーチボールを連れていく",
+  "pt_BR": "E   Levar a bola de praia junto",
+  "zh_CN": "E   带上沙滩球"
+ },
+ "A beach ball. On Rime.": {
+  "de": "Ein Strandball. Auf Rime.",
+  "es": "Una pelota de playa. En Rime.",
+  "fr": "Un ballon de plage. Sur Rime.",
+  "ja": "ビーチボールだ。Rimeなのに。",
+  "pt_BR": "Uma bola de praia. Em Rime.",
+  "zh_CN": "沙滩球。在 Rime 上。"
+ },
+ "Somebody packed for another planet.": {
+  "de": "Da hat jemand für einen anderen Planeten gepackt.",
+  "es": "Alguien hizo la maleta para otro planeta.",
+  "fr": "Quelqu'un a fait sa valise pour une autre planète.",
+  "ja": "ほかの星に行くつもりの荷物だね。",
+  "pt_BR": "Alguém fez a mala para outro planeta.",
+  "zh_CN": "有人收拾行李时想的是别的星球。"
+ },
+ "The cold let its air down. It needs to warm up.": {
+  "de": "In der Kälte ist er schlapp. Er muss ins Warme.",
+  "es": "El frío la ha desinflado. Necesita calor.",
+  "fr": "Le froid l'a ramolli. Il lui faut du chaud.",
+  "ja": "寒くてしぼんだんだ。あたためてあげよう。",
+  "pt_BR": "O frio murchou a bola. Ela precisa de calor.",
+  "zh_CN": "它冻得瘪下去了，得暖和暖和。"
+ },
+ "Look, it's round again!": {
+  "de": "Guck, er ist wieder rund!",
+  "es": "¡Mira, vuelve a estar redonda!",
+  "fr": "Regarde, il est de nouveau rond !",
+  "ja": "見て、またまんまる！",
+  "pt_BR": "Olha, está redonda de novo!",
+  "zh_CN": "看，它又圆了！"
+ },
+ "That's the steam. I'd puff up here, too.": {
+  "de": "Das macht der Dampf. Ich würde hier auch aufgehen.",
+  "es": "Es el vapor. Yo también me hincharía aquí.",
+  "fr": "C'est la vapeur. Moi aussi, je gonflerais, ici.",
+  "ja": "湯気のおかげだよ。ぼくだって、ふくらみそう。",
+  "pt_BR": "É o vapor. Eu também incharia aqui.",
+  "zh_CN": "是蒸汽的功劳。换我在这儿也会鼓起来。"
+ },
+ "E   Take the snow shovel along": {
+  "de": "E   Die Schneeschaufel mitnehmen",
+  "es": "E   Llevar la pala de nieve",
+  "fr": "E   Emmener la pelle à neige",
+  "ja": "E   雪かきシャベルを連れていく",
+  "pt_BR": "E   Levar a pá de neve junto",
+  "zh_CN": "E   带上雪铲"
+ },
+ "A snow shovel. It looks worn out.": {
+  "de": "Eine Schneeschaufel. Sie sieht erschöpft aus.",
+  "es": "Una pala de nieve. Parece agotada.",
+  "fr": "Une pelle à neige. Elle a l'air épuisée.",
+  "ja": "雪かきシャベルだ。くたびれてるね。",
+  "pt_BR": "Uma pá de neve. Parece exausta.",
+  "zh_CN": "一把雪铲。看起来累坏了。"
+ },
+ "It must have been snowing the whole time.": {
+  "de": "Es hat bestimmt die ganze Zeit geschneit.",
+  "es": "Habrá nevado todo el tiempo.",
+  "fr": "Il a dû neiger tout ce temps.",
+  "ja": "ずっと雪だったんだろうね。",
+  "pt_BR": "Deve ter nevado o tempo todo.",
+  "zh_CN": "雪一定一直下个没停。"
+ },
+ "It would like to see something green.": {
+  "de": "Sie würde gern mal was Grünes sehen.",
+  "es": "Le gustaría ver algo verde.",
+  "fr": "Elle aimerait voir un peu de vert.",
+  "ja": "みどりのものが見たいんだって。",
+  "pt_BR": "Ela gostaria de ver algo verde.",
+  "zh_CN": "它想看看绿色的东西。"
+ },
+ "Things that grow, and nothing to shovel.": {
+  "de": "Hier wächst was, und zu schaufeln gibt es nichts.",
+  "es": "Cosas que crecen, y nada que palear.",
+  "fr": "Des choses qui poussent, et rien à déblayer.",
+  "ja": "育つものがあって、雪かきはなし。",
+  "pt_BR": "Coisas que crescem, e nada para limpar.",
+  "zh_CN": "有东西在生长，没有雪要铲。"
+ },
+ "I think it wants to be planted, too.": {
+  "de": "Ich glaube, sie will auch eingepflanzt werden.",
+  "es": "Creo que ella también quiere que la planten.",
+  "fr": "Je crois qu'elle veut être plantée, elle aussi.",
+  "ja": "自分も植えてほしいみたい。",
+  "pt_BR": "Acho que ela também quer ser plantada.",
+  "zh_CN": "我觉得它也想被种下去。"
+ },
+ "E   Take the bolt figure along": {
+  "de": "E   Die Schraubenfigur mitnehmen",
+  "es": "E   Llevar la figura de tornillos",
+  "fr": "E   Emmener la figurine en boulons",
+  "ja": "E   ボルトの人形を連れていく",
+  "pt_BR": "E   Levar o boneco de parafusos junto",
+  "zh_CN": "E   带上螺栓小人"
+ },
+ "Somebody built that from nuts and bolts.": {
+  "de": "Das hat jemand aus Schrauben und Muttern gebaut.",
+  "es": "Alguien la hizo con tuercas y tornillos.",
+  "fr": "Quelqu'un l'a faite avec des écrous et des boulons.",
+  "ja": "だれかがボルトとナットで作ったんだね。",
+  "pt_BR": "Alguém fez isso com porcas e parafusos.",
+  "zh_CN": "有人用螺母和螺栓拼了它。"
+ },
+ "And gave it a flag to hold.": {
+  "de": "Und ihr eine Fahne in die Hand gegeben.",
+  "es": "Y le dio una bandera.",
+  "fr": "Et lui a donné un drapeau à tenir.",
+  "ja": "旗まで持たせてる。",
+  "pt_BR": "E deu uma bandeira para ele segurar.",
+  "zh_CN": "还给了它一面旗子。"
+ },
+ "A flag, and not one train to wave at.": {
+  "de": "Eine Fahne, und kein einziger Zug zum Winken.",
+  "es": "Una bandera, y ni un tren al que hacer señas.",
+  "fr": "Un drapeau, et pas un train à qui faire signe.",
+  "ja": "旗はあるのに、合図する列車がないんだ。",
+  "pt_BR": "Uma bandeira, e nenhum trem para acenar.",
+  "zh_CN": "有旗子，却没有一列火车可以挥。"
+ },
+ "Tracks, wagons, signals. All for you.": {
+  "de": "Gleise, Wagen, Signale. Alles für dich.",
+  "es": "Vías, vagones, señales. Todo para ti.",
+  "fr": "Des rails, des wagons, des signaux. Tout pour toi.",
+  "ja": "線路に、貨車に、信号。ぜんぶ、きみのだよ。",
+  "pt_BR": "Trilhos, vagões, sinais. Tudo para você.",
+  "zh_CN": "铁轨、车厢、信号灯，都是你的了。"
+ },
+ "It just waved one through. I saw it.": {
+  "de": "Sie hat gerade einen durchgewinkt. Ich hab's gesehen.",
+  "es": "Acaba de dar paso a uno. Lo he visto.",
+  "fr": "Elle vient d'en faire passer un. Je l'ai vu.",
+  "ja": "いま、一本通したよ。見たもん。",
+  "pt_BR": "Ele acabou de liberar um. Eu vi.",
+  "zh_CN": "它刚放行了一列。我看见了。"
+ },
+ "E   Take the fishing rod along": {
+  "de": "E   Die Angel mitnehmen",
+  "es": "E   Llevar la caña de pescar",
+  "fr": "E   Emmener la canne à pêche",
+  "ja": "E   釣りざおを連れていく",
+  "pt_BR": "E   Levar a vara de pesca junto",
+  "zh_CN": "E   带上钓鱼竿"
+ },
+ "A fishing rod? What do you catch on Anvil?": {
+  "de": "Eine Angel? Was fängt man denn auf Anvil?",
+  "es": "¿Una caña de pescar? ¿Qué se pesca en Anvil?",
+  "fr": "Une canne à pêche ? On attrape quoi, sur Anvil ?",
+  "ja": "釣りざお？Anvilで何が釣れるの？",
+  "pt_BR": "Uma vara de pesca? O que se pesca em Anvil?",
+  "zh_CN": "钓鱼竿？在 Anvil 上能钓到什么？"
+ },
+ "Patience, mostly.": {
+  "de": "Vor allem Geduld.",
+  "es": "Paciencia, sobre todo.",
+  "fr": "De la patience, surtout.",
+  "ja": "だいたい、がまん。",
+  "pt_BR": "Paciência, na maior parte.",
+  "zh_CN": "主要是耐心。"
+ },
+ "I know a place with still water.": {
+  "de": "Ich kenne einen Ort mit stillem Wasser.",
+  "es": "Conozco un sitio con agua mansa.",
+  "fr": "Je connais un endroit où l'eau dort.",
+  "ja": "しずかな水のある場所、ぼく、知ってるよ。",
+  "pt_BR": "Conheço um lugar de água parada.",
+  "zh_CN": "我知道一个水面平静的地方。"
+ },
+ "No bites yet.": {
+  "de": "Noch hat nichts gebissen.",
+  "es": "Todavía no pica nada.",
+  "fr": "Ça ne mord pas encore.",
+  "ja": "まだ、かからないね。",
+  "pt_BR": "Nada mordeu ainda.",
+  "zh_CN": "还没有鱼上钩。"
+ },
+ "Give it a few hundred years.": {
+  "de": "Lass ihr ein paar Hundert Jahre.",
+  "es": "Dale unos cientos de años.",
+  "fr": "Laisse-lui quelques siècles.",
+  "ja": "あと何百年か、待ってみよう。",
+  "pt_BR": "Dê uns séculos a ela.",
+  "zh_CN": "再等几百年吧。"
  }
 }

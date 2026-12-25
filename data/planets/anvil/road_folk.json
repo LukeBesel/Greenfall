@@ -1,0 +1,13 @@
+{
+  "_doc": "Two old things by Anvil's roads that want a lift (planet/sites/road_folk_lifts.gd, docs/ADJUSTING.md 'What wants a lift on the later planets'). from / to: the bases (site) it waits by and longs for; out_m: about how far from the pad of `from` it stands, on a road's verge where there is a road. say: when Lumi first comes near; take: as it comes along; home: as it gets off. Bubbles as in data/banter.json, once a game and only while play is free. Things, not people: they never speak.",
+  "folk": {
+    "bolts": {"from": 0, "to": 3, "out_m": 85.0, "prompt": "E   Take the bolt figure along",
+      "say": [{"juno": "Somebody built that from nuts and bolts."}, {"lumi": "And gave it a flag to hold."}],
+      "take": [{"juno": "A flag, and not one train to wave at."}],
+      "home": [{"juno": "Tracks, wagons, signals. All for you."}, {"lumi": "It just waved one through. I saw it."}]},
+    "rod": {"from": 2, "to": 5, "out_m": 85.0, "prompt": "E   Take the fishing rod along",
+      "say": [{"juno": "A fishing rod? What do you catch on Anvil?"}, {"lumi": "Patience, mostly."}],
+      "take": [{"juno": "I know a place with still water."}],
+      "home": [{"lumi": "No bites yet."}, {"juno": "Give it a few hundred years."}]}
+  }
+}

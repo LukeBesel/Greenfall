@@ -4,7 +4,7 @@ extends GutTest
 ## other bases, gets off in the yard it longed for, and pays nothing.
 
 const Lifts := preload("res://planet/sites/road_folk_lifts.gd")
-const PLANETS: Array[String] = ["ochre"]
+const PLANETS: Array[String] = ["ochre", "tidewell", "rime", "anvil"]
 const FREQ: int = 40
 const BASES: int = 8
 
