@@ -65,92 +65,96 @@ msgstr "Base niveau %d requise"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:403 ui/profile_picker.gd:208 ui/profile_picker.gd:306
+#: autoload/SaveManager.gd:404
+msgid "The first save of this game was cut short. The game will start from the beginning."
+msgstr "La première sauvegarde de cette partie est restée incomplète. Le jeu reprendra depuis le début."
+
+#: autoload/SaveManager.gd:405 ui/profile_picker.gd:208 ui/profile_picker.gd:306
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "Impossible de lire cette sauvegarde. Tes fichiers sont intacts."
 
-#: autoload/SaveManager.gd:417
+#: autoload/SaveManager.gd:420
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "Un fichier de sauvegarde était endommagé et n'a pas pu être ouvert. Il est conservé, et une nouvelle partie a commencé."
 
-#: autoload/SaveManager.gd:419
+#: autoload/SaveManager.gd:422
 msgid "Your profile was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong."
 msgstr "Ton profil était endommagé et il n'y avait pas de copie plus ancienne. Il a été chargé tel quel, et une partie peut être fausse."
 
-#: autoload/SaveManager.gd:420
+#: autoload/SaveManager.gd:423
 msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
 msgstr "Une sauvegarde était endommagée et il n’y avait pas de copie plus ancienne. Elle a été chargée telle quelle, alors certaines choses peuvent être fausses. Le fichier endommagé est conservé."
 
-#: autoload/SaveManager.gd:424
+#: autoload/SaveManager.gd:427
 msgid "Your profile file was missing. A copy from {age} was loaded."
 msgstr "Le fichier de ton profil manquait. Une copie enregistrée {age} a été chargée."
 
-#: autoload/SaveManager.gd:425 systems/cradle_mode.gd:155
+#: autoload/SaveManager.gd:428 systems/cradle_mode.gd:155
 msgid "Your save file was missing. A copy from {age} was loaded."
 msgstr "Ta sauvegarde manquait. Une copie enregistrée {age} a été chargée."
 
-#: autoload/SaveManager.gd:427
+#: autoload/SaveManager.gd:430
 msgid "Your profile was damaged. A copy from {age} was loaded. The damaged file is kept."
 msgstr "Ton profil était endommagé. Une copie enregistrée {age} a été chargée. Le fichier endommagé est conservé."
 
-#: autoload/SaveManager.gd:429
+#: autoload/SaveManager.gd:432
 msgid "Your save was damaged. Continue loads a copy from {age}. The damaged file is kept."
 msgstr "Ta sauvegarde est endommagée. Continuer charge une copie enregistrée {age}. Le fichier endommagé est conservé."
 
-#: autoload/SaveManager.gd:431
+#: autoload/SaveManager.gd:434
 msgid "Your save was damaged. A copy from {age} was loaded. The damaged file is kept."
 msgstr "Ta sauvegarde était endommagée. Une copie enregistrée {age} a été chargée. Le fichier endommagé est conservé."
 
-#: autoload/SaveManager.gd:432
+#: autoload/SaveManager.gd:435
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "Une sauvegarde était endommagée, alors la précédente a été chargée. Le fichier endommagé est conservé."
 
-#: autoload/SaveManager.gd:484
+#: autoload/SaveManager.gd:487
 msgid "Your save could not be opened fully. A copy from {age} was loaded instead. The save is kept."
 msgstr "Ta sauvegarde n'a pas pu être ouverte entièrement. Une copie enregistrée {age} a été chargée à la place. La sauvegarde est conservée."
 
-#: autoload/SaveManager.gd:488
+#: autoload/SaveManager.gd:491
 msgid "Your save could not be opened fully, and there was no older copy. Nothing in it was changed."
 msgstr "Ta sauvegarde n'a pas pu être ouverte entièrement, et il n'y avait pas de copie plus ancienne. Rien n'y a été modifié."
 
-#: autoload/SaveManager.gd:707
+#: autoload/SaveManager.gd:712
 msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
 msgstr "Cette partie a aussi été sauvegardée dans une autre fenêtre. Laquelle veux-tu continuer ? Une copie de l'autre reste dans le dossier de sauvegarde."
 
-#: autoload/SaveManager.gd:708
+#: autoload/SaveManager.gd:713
 msgid "Keep this game"
 msgstr "Garder cette partie"
 
-#: autoload/SaveManager.gd:708
+#: autoload/SaveManager.gd:713
 msgid "Open the other game"
 msgstr "Ouvrir l'autre partie"
 
-#: autoload/SaveManager.gd:785
+#: autoload/SaveManager.gd:790
 msgid "Another program is using the save file. Nothing was changed. You will be asked again."
 msgstr "Un autre programme utilise le fichier de sauvegarde. Rien n'a été modifié. La question te sera posée à nouveau."
 
-#: autoload/SaveManager.gd:846 autoload/SaveManager.gd:923 ui/pause_menu.gd:293
+#: autoload/SaveManager.gd:851 autoload/SaveManager.gd:945 ui/pause_menu.gd:293
 #: ui/profile_picker.gd:340 ui/profile_picker.gd:447 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "La partie n'a pas pu être sauvegardée. Vérifie qu'il reste de l'espace disque."
 
-#: autoload/SaveManager.gd:852
+#: autoload/SaveManager.gd:857
 msgid "Part of your save could not be read, and the game went on without it. The save from before is kept."
 msgstr "Une partie de ta sauvegarde n'a pas pu être lue, et le jeu a continué sans elle. La sauvegarde d'avant est conservée."
 
-#: autoload/SaveManager.gd:924 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:946 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "Continuer à jouer"
 
-#: autoload/SaveManager.gd:924 ui/pause_menu.gd:298
+#: autoload/SaveManager.gd:946 ui/pause_menu.gd:298
 msgid "Quit without saving"
 msgstr "Quitter sans sauvegarder"
 
-#: autoload/SaveManager.gd:1095
+#: autoload/SaveManager.gd:1117
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "Un fichier de sauvegarde manquait. La copie précédente a été chargée."
 
-#: autoload/SaveManager.gd:1105
+#: autoload/SaveManager.gd:1127
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "Cette sauvegarde vient d'une version plus récente du jeu : il peut en manquer une partie ici. Une copie est conservée."
 

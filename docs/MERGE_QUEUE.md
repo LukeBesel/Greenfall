@@ -57,6 +57,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 413 | the letters on the town signs have mipmaps (`UITheme.sign_face`), so a small line stays readable from the middle of the yard |
 | none | a save skipped when the window loses the focus, because the last one was younger than 10 seconds, follows 2 seconds after that one. Godot gives no word when Windows shuts down, so this save is what the player keeps |
 | none | the animals' search for standing room (`FaunaSpace.scan_step`) looks at the clock inside a node's instances and while it sorts out covered perches |
+| none | a first save that was only half written: the title says before CONTINUE that the game starts from the beginning (`CradleMode.is_cut_landing`) |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
 | (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |

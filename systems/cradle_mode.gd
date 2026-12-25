@@ -967,6 +967,24 @@ static func switch_world(i: int, tree: SceneTree = null) -> bool:
 ## refused the profile for good. The player is told. Not beside other worlds (their file was
 ## whole when Lumi left), and not in a profile whose index was lost (index_hold).
 static func set_aside_cut_landing(i: int) -> bool:
+	if not is_cut_landing(i):
+		return false
+	var path := SaveManager.slot_path(int(worlds()[i]["slot"]))
+	if FileAccess.file_exists(path):  # cut under its own name (is_cut_landing)
+		SaveManager.set_aside(path, path)
+		if not FileAccess.file_exists(path + ".tmp"):
+			return true
+	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
+	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
+	if i == 0:
+		SaveManager.damage_notice = SaveManager.tr("A save file was damaged and could not be opened. It is kept, and a new game has started.")
+		SaveManager._notice_wait = SaveManager.NOTICE_DELAY
+	return true
+
+
+## Whether set_aside_cut_landing(i) would start that landing again. It moves nothing: the title asks, to
+## say so before CONTINUE is pressed.
+static func is_cut_landing(i: int) -> bool:
 	if i < 0 or i >= worlds().size() or (i == 0 and (worlds().size() > 1 or _p().has("index_hold"))):
 		return false
 	var w: Dictionary = worlds()[i]
@@ -982,19 +1000,8 @@ static func set_aside_cut_landing(i: int) -> bool:
 		return false  # it was written once: that may be a long game, and is no first save for sure
 	if not cut and (FileAccess.file_exists(path) or slot in CampaignParts.receipt(_p()).get("slots", [])):
 		return false
-	if FileAccess.file_exists(path + SaveManager.BACKUP_EXT) or not (cut or FileAccess.file_exists(path + ".tmp")) \
-			or not SaveManager.read_world(path).is_empty():
-		return false
-	if cut:
-		SaveManager.set_aside(path, path)
-		if not FileAccess.file_exists(path + ".tmp"):
-			return true
-	var kept := SaveManager.set_aside(path + ".tmp", path)  # [O126] keeps an older .broken
-	push_warning("[save] %s: a first landing cut off mid-write, kept as %s; the landing starts again" % [path.get_file(), kept.get_file()])
-	if i == 0:
-		SaveManager.damage_notice = SaveManager.tr("A save file was damaged and could not be opened. It is kept, and a new game has started.")
-		SaveManager._notice_wait = SaveManager.NOTICE_DELAY
-	return true
+	return not FileAccess.file_exists(path + SaveManager.BACKUP_EXT) and (cut or FileAccess.file_exists(path + ".tmp")) \
+			and SaveManager.read_world(path).is_empty()
 
 
 ## Leaves the district: its nodes stop processing first (no stray physics frames on old state).

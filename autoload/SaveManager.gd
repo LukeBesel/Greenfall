@@ -399,8 +399,11 @@ func tell_later(text: String) -> void:
 func title_damage() -> String:
 	var lines: Array[String] = []
 	var src := History.source(slot_path())
-	for t: String in [damage_notice, damage_text(slot_path(), true),
-			tr("Couldn’t read this save. Your files are unchanged.") if src["from"] == "none" and src["damaged"] else ""]:
+	var none: String = ""
+	if src["from"] == "none" and src["damaged"]:
+		none = tr("The first save of this game was cut short. The game will start from the beginning.") if CradleMode.is_cut_landing(0) \
+				else tr("Couldn’t read this save. Your files are unchanged.")
+	for t: String in [damage_notice, damage_text(slot_path(), true), none]:
 		if t != "":
 			lines.append(t)
 	return "\n".join(lines)

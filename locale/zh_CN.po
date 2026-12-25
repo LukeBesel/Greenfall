@@ -65,92 +65,96 @@ msgstr "需要基地等级 %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:403 ui/profile_picker.gd:208 ui/profile_picker.gd:306
+#: autoload/SaveManager.gd:404
+msgid "The first save of this game was cut short. The game will start from the beginning."
+msgstr "这个游戏的第一个存档没有保存完整。游戏将从头开始。"
+
+#: autoload/SaveManager.gd:405 ui/profile_picker.gd:208 ui/profile_picker.gd:306
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "无法读取此存档。你的文件没有被更改。"
 
-#: autoload/SaveManager.gd:417
+#: autoload/SaveManager.gd:420
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "一个存档文件已损坏，无法打开。文件仍然保留，已开始新游戏。"
 
-#: autoload/SaveManager.gd:419
+#: autoload/SaveManager.gd:422
 msgid "Your profile was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong."
 msgstr "你的个人档案已损坏，且没有更早的副本。游戏按原样载入了它，部分内容可能有误。"
 
-#: autoload/SaveManager.gd:420
+#: autoload/SaveManager.gd:423
 msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
 msgstr "一个存档文件已损坏，而且没有更早的存档。已按原样载入，所以有些内容可能不对。损坏的文件仍然保留。"
 
-#: autoload/SaveManager.gd:424
+#: autoload/SaveManager.gd:427
 msgid "Your profile file was missing. A copy from {age} was loaded."
 msgstr "你的个人档案文件不见了。已载入{age}的副本。"
 
-#: autoload/SaveManager.gd:425 systems/cradle_mode.gd:155
+#: autoload/SaveManager.gd:428 systems/cradle_mode.gd:155
 msgid "Your save file was missing. A copy from {age} was loaded."
 msgstr "你的存档文件不见了。已载入{age}的副本。"
 
-#: autoload/SaveManager.gd:427
+#: autoload/SaveManager.gd:430
 msgid "Your profile was damaged. A copy from {age} was loaded. The damaged file is kept."
 msgstr "你的个人档案已损坏。已载入{age}的副本。损坏的文件已保留。"
 
-#: autoload/SaveManager.gd:429
+#: autoload/SaveManager.gd:432
 msgid "Your save was damaged. Continue loads a copy from {age}. The damaged file is kept."
 msgstr "你的存档已损坏。“继续”会载入{age}的副本。损坏的文件已保留。"
 
-#: autoload/SaveManager.gd:431
+#: autoload/SaveManager.gd:434
 msgid "Your save was damaged. A copy from {age} was loaded. The damaged file is kept."
 msgstr "你的存档已损坏。已载入{age}的副本。损坏的文件已保留。"
 
-#: autoload/SaveManager.gd:432
+#: autoload/SaveManager.gd:435
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "一个存档文件已损坏，已载入它之前的存档。损坏的文件仍然保留。"
 
-#: autoload/SaveManager.gd:484
+#: autoload/SaveManager.gd:487
 msgid "Your save could not be opened fully. A copy from {age} was loaded instead. The save is kept."
 msgstr "你的存档无法完整打开，已改为载入{age}的副本。原存档已保留。"
 
-#: autoload/SaveManager.gd:488
+#: autoload/SaveManager.gd:491
 msgid "Your save could not be opened fully, and there was no older copy. Nothing in it was changed."
 msgstr "你的存档无法完整打开，也没有更早的副本。存档内容未做任何改动。"
 
-#: autoload/SaveManager.gd:707
+#: autoload/SaveManager.gd:712
 msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
 msgstr "这个游戏也在另一个窗口中保存过。你想继续玩哪一个？另一个会在存档文件夹中保留一份副本。"
 
-#: autoload/SaveManager.gd:708
+#: autoload/SaveManager.gd:713
 msgid "Keep this game"
 msgstr "保留这个游戏"
 
-#: autoload/SaveManager.gd:708
+#: autoload/SaveManager.gd:713
 msgid "Open the other game"
 msgstr "打开另一个游戏"
 
-#: autoload/SaveManager.gd:785
+#: autoload/SaveManager.gd:790
 msgid "Another program is using the save file. Nothing was changed. You will be asked again."
 msgstr "另一个程序正在使用存档文件。没有做任何更改。稍后会再次询问你。"
 
-#: autoload/SaveManager.gd:846 autoload/SaveManager.gd:923 ui/pause_menu.gd:293
+#: autoload/SaveManager.gd:851 autoload/SaveManager.gd:945 ui/pause_menu.gd:293
 #: ui/profile_picker.gd:340 ui/profile_picker.gd:447 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "无法保存游戏。请检查磁盘可用空间。"
 
-#: autoload/SaveManager.gd:852
+#: autoload/SaveManager.gd:857
 msgid "Part of your save could not be read, and the game went on without it. The save from before is kept."
 msgstr "你的存档有一部分无法读取，游戏在缺少该部分的情况下继续。之前的存档已保留。"
 
-#: autoload/SaveManager.gd:924 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:946 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "继续游戏"
 
-#: autoload/SaveManager.gd:924 ui/pause_menu.gd:298
+#: autoload/SaveManager.gd:946 ui/pause_menu.gd:298
 msgid "Quit without saving"
 msgstr "不保存并退出"
 
-#: autoload/SaveManager.gd:1095
+#: autoload/SaveManager.gd:1117
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "缺少一个存档文件。已载入之前保存的副本。"
 
-#: autoload/SaveManager.gd:1105
+#: autoload/SaveManager.gd:1127
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "此存档来自更新版本的游戏，部分内容在这里可能会缺失。已保留一份副本。"
 

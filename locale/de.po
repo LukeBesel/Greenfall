@@ -65,92 +65,96 @@ msgstr "Benötigt Basisstufe %d"
 msgid "Mk I"
 msgstr "Mk I"
 
-#: autoload/SaveManager.gd:403 ui/profile_picker.gd:208 ui/profile_picker.gd:306
+#: autoload/SaveManager.gd:404
+msgid "The first save of this game was cut short. The game will start from the beginning."
+msgstr "Der erste Spielstand dieses Spiels wurde nicht fertig gespeichert. Das Spiel beginnt von vorn."
+
+#: autoload/SaveManager.gd:405 ui/profile_picker.gd:208 ui/profile_picker.gd:306
 msgid "Couldn’t read this save. Your files are unchanged."
 msgstr "Dieser Spielstand konnte nicht gelesen werden. Deine Dateien sind unverändert."
 
-#: autoload/SaveManager.gd:417
+#: autoload/SaveManager.gd:420
 msgid "A save file was damaged and could not be opened. It is kept, and a new game has started."
 msgstr "Eine Speicherdatei war beschädigt und ließ sich nicht öffnen. Sie bleibt erhalten, und ein neues Spiel hat begonnen."
 
-#: autoload/SaveManager.gd:419
+#: autoload/SaveManager.gd:422
 msgid "Your profile was damaged and there was no older copy. It was loaded as it is, and some of it may be wrong."
 msgstr "Dein Profil war beschädigt, und es gab keine ältere Kopie. Es wurde so geladen, wie es ist; einiges darin kann falsch sein."
 
-#: autoload/SaveManager.gd:420
+#: autoload/SaveManager.gd:423
 msgid "A save file was damaged, and there was no older copy. It was loaded as it is, so some of it may be wrong. The damaged file is kept."
 msgstr "Eine Speicherdatei war beschädigt, und es gab keinen älteren Spielstand. Sie wurde so geladen, wie sie ist, deshalb kann einiges darin falsch sein. Die beschädigte Datei bleibt erhalten."
 
-#: autoload/SaveManager.gd:424
+#: autoload/SaveManager.gd:427
 msgid "Your profile file was missing. A copy from {age} was loaded."
 msgstr "Deine Profildatei fehlte. Eine Kopie wurde geladen (gespeichert {age})."
 
-#: autoload/SaveManager.gd:425 systems/cradle_mode.gd:155
+#: autoload/SaveManager.gd:428 systems/cradle_mode.gd:155
 msgid "Your save file was missing. A copy from {age} was loaded."
 msgstr "Dein Spielstand fehlte. Eine Kopie wurde geladen (gespeichert {age})."
 
-#: autoload/SaveManager.gd:427
+#: autoload/SaveManager.gd:430
 msgid "Your profile was damaged. A copy from {age} was loaded. The damaged file is kept."
 msgstr "Dein Profil war beschädigt. Eine Kopie wurde geladen (gespeichert {age}). Die beschädigte Datei bleibt erhalten."
 
-#: autoload/SaveManager.gd:429
+#: autoload/SaveManager.gd:432
 msgid "Your save was damaged. Continue loads a copy from {age}. The damaged file is kept."
 msgstr "Dein Spielstand ist beschädigt. „Fortsetzen“ lädt eine Kopie (gespeichert {age}). Die beschädigte Datei bleibt erhalten."
 
-#: autoload/SaveManager.gd:431
+#: autoload/SaveManager.gd:434
 msgid "Your save was damaged. A copy from {age} was loaded. The damaged file is kept."
 msgstr "Dein Spielstand war beschädigt. Eine Kopie wurde geladen (gespeichert {age}). Die beschädigte Datei bleibt erhalten."
 
-#: autoload/SaveManager.gd:432
+#: autoload/SaveManager.gd:435
 msgid "A save file was damaged, so the save before it was loaded. The damaged file is kept."
 msgstr "Eine Speicherdatei war beschädigt, deshalb wurde der Spielstand davor geladen. Die beschädigte Datei bleibt erhalten."
 
-#: autoload/SaveManager.gd:484
+#: autoload/SaveManager.gd:487
 msgid "Your save could not be opened fully. A copy from {age} was loaded instead. The save is kept."
 msgstr "Dein Spielstand ließ sich nicht vollständig öffnen. Stattdessen wurde eine Kopie geladen (gespeichert {age}). Der Spielstand bleibt erhalten."
 
-#: autoload/SaveManager.gd:488
+#: autoload/SaveManager.gd:491
 msgid "Your save could not be opened fully, and there was no older copy. Nothing in it was changed."
 msgstr "Dein Spielstand ließ sich nicht vollständig öffnen, und es gab keine ältere Kopie. Er wurde nicht verändert."
 
-#: autoload/SaveManager.gd:707
+#: autoload/SaveManager.gd:712
 msgid "This game was also saved in another window. Which one do you want to keep playing? A copy of the other one stays in the save folder."
 msgstr "Dieses Spiel wurde auch in einem anderen Fenster gespeichert. Welches möchtest du weiterspielen? Vom anderen bleibt eine Kopie im Speicherordner."
 
-#: autoload/SaveManager.gd:708
+#: autoload/SaveManager.gd:713
 msgid "Keep this game"
 msgstr "Dieses Spiel behalten"
 
-#: autoload/SaveManager.gd:708
+#: autoload/SaveManager.gd:713
 msgid "Open the other game"
 msgstr "Das andere Spiel öffnen"
 
-#: autoload/SaveManager.gd:785
+#: autoload/SaveManager.gd:790
 msgid "Another program is using the save file. Nothing was changed. You will be asked again."
 msgstr "Ein anderes Programm benutzt gerade die Speicherdatei. Es wurde nichts geändert. Du wirst gleich noch einmal gefragt."
 
-#: autoload/SaveManager.gd:846 autoload/SaveManager.gd:923 ui/pause_menu.gd:293
+#: autoload/SaveManager.gd:851 autoload/SaveManager.gd:945 ui/pause_menu.gd:293
 #: ui/profile_picker.gd:340 ui/profile_picker.gd:447 ui/version_choice.gd:22
 msgid "The game could not be saved. Check for free disk space."
 msgstr "Das Spiel konnte nicht gespeichert werden. Prüfe, ob genug Speicherplatz frei ist."
 
-#: autoload/SaveManager.gd:852
+#: autoload/SaveManager.gd:857
 msgid "Part of your save could not be read, and the game went on without it. The save from before is kept."
 msgstr "Ein Teil deines Spielstands ließ sich nicht lesen, und das Spiel ging ohne ihn weiter. Der Spielstand von vorher bleibt erhalten."
 
-#: autoload/SaveManager.gd:924 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
+#: autoload/SaveManager.gd:946 steam/demo_end_screen.gd:87 ui/to_be_continued.gd:20
 msgid "Keep playing"
 msgstr "Weiterspielen"
 
-#: autoload/SaveManager.gd:924 ui/pause_menu.gd:298
+#: autoload/SaveManager.gd:946 ui/pause_menu.gd:298
 msgid "Quit without saving"
 msgstr "Beenden ohne zu speichern"
 
-#: autoload/SaveManager.gd:1095
+#: autoload/SaveManager.gd:1117
 msgid "A save file was missing. The copy saved before it was loaded."
 msgstr "Eine Speicherdatei fehlte. Die zuvor gespeicherte Kopie wurde geladen."
 
-#: autoload/SaveManager.gd:1105
+#: autoload/SaveManager.gd:1127
 msgid "This save is from a newer version of the game, so some of it may be missing here. A copy of it is kept."
 msgstr "Dieser Spielstand stammt aus einer neueren Version des Spiels, daher kann hier etwas davon fehlen. Eine Kopie bleibt erhalten."
 
