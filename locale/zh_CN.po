@@ -2529,31 +2529,31 @@ msgstr "穿上冰鞋"
 msgid "sit down and listen"
 msgstr "坐下来听"
 
-#: planet/planets/rime/tales/lake.gd:450
+#: planet/planets/rime/tales/lake.gd:452
 msgid "The sled leaves no mark on this ice. Get off and skate."
 msgstr "悬浮雪橇在这种冰上留不下痕迹。下来滑吧。"
 
-#: planet/planets/rime/tales/lake.gd:580
+#: planet/planets/rime/tales/lake.gd:582
 msgid "Too slow. This ice only lets go at speed."
 msgstr "太慢了。这里的冰，要有速度才会裂开。"
 
-#: planet/planets/rime/tales/lake.gd:582
+#: planet/planets/rime/tales/lake.gd:584
 msgid "White ice. This line is dead from here on."
 msgstr "是白冰。这条线从这里起就走不通了。"
 
-#: planet/planets/rime/tales/lake.gd:582
+#: planet/planets/rime/tales/lake.gd:584
 msgid "White ice. The blades find nothing here."
 msgstr "是白冰。冰刀在这里划不进去。"
 
-#: planet/planets/rime/tales/lake.gd:638
+#: planet/planets/rime/tales/lake.gd:640
 msgid "White ice. The crack ends here."
 msgstr "是白冰。裂缝到这里就断了。"
 
-#: planet/planets/rime/tales/lake.gd:640
+#: planet/planets/rime/tales/lake.gd:642
 msgid "The glide ended. Go on from the last hole."
 msgstr "滑行停了。从上一个冰洞接着滑。"
 
-#: planet/planets/rime/tales/lake.gd:660
+#: planet/planets/rime/tales/lake.gd:662
 msgid "Start at the last open hole. Its water is blue."
 msgstr "从最后打开的冰洞开始。那里的水是蓝色的。"
 
@@ -2665,15 +2665,15 @@ msgstr "再看一遍"
 msgid "she left this way"
 msgstr "她是从这里走的"
 
-#: planet/planets/rime/tales/tracks.gd:544
+#: planet/planets/rime/tales/tracks.gd:546
 msgid "read her note"
 msgstr "读她的便条"
 
-#: planet/planets/rime/tales/tracks.gd:544
+#: planet/planets/rime/tales/tracks.gd:546
 msgid "look inside"
 msgstr "看看里面"
 
-#: planet/planets/rime/tales/tracks.gd:556
+#: planet/planets/rime/tales/tracks.gd:558
 msgid "A NOTE IN THE FIDDLE CASE"
 msgstr "琴盒里的便条"
 

@@ -2484,31 +2484,31 @@ msgstr ""
 msgid "sit down and listen"
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:450
+#: planet/planets/rime/tales/lake.gd:452
 msgid "The sled leaves no mark on this ice. Get off and skate."
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:580
+#: planet/planets/rime/tales/lake.gd:582
 msgid "Too slow. This ice only lets go at speed."
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:582
+#: planet/planets/rime/tales/lake.gd:584
 msgid "White ice. This line is dead from here on."
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:582
+#: planet/planets/rime/tales/lake.gd:584
 msgid "White ice. The blades find nothing here."
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:638
+#: planet/planets/rime/tales/lake.gd:640
 msgid "White ice. The crack ends here."
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:640
+#: planet/planets/rime/tales/lake.gd:642
 msgid "The glide ended. Go on from the last hole."
 msgstr ""
 
-#: planet/planets/rime/tales/lake.gd:660
+#: planet/planets/rime/tales/lake.gd:662
 msgid "Start at the last open hole. Its water is blue."
 msgstr ""
 
@@ -2606,15 +2606,15 @@ msgstr ""
 msgid "she left this way"
 msgstr ""
 
-#: planet/planets/rime/tales/tracks.gd:544
+#: planet/planets/rime/tales/tracks.gd:546
 msgid "read her note"
 msgstr ""
 
-#: planet/planets/rime/tales/tracks.gd:544
+#: planet/planets/rime/tales/tracks.gd:546
 msgid "look inside"
 msgstr ""
 
-#: planet/planets/rime/tales/tracks.gd:556
+#: planet/planets/rime/tales/tracks.gd:558
 msgid "A NOTE IN THE FIDDLE CASE"
 msgstr ""
 
