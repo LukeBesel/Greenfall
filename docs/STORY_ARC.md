@@ -148,6 +148,8 @@ asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDA
 | Ochre | Bench Cut | First shift: lamps wind down the pit before dawn | The miners were proud, not villains |
 | Ochre | Truck Stop OH-7 | The last convoy leaves, OH-7 keeps its lights on, a small trail leads under the bumper | Who stayed behind (the lizard himself is never shown) |
 | Tidewell | Coral Reach | The reef awake: it lights itself at night | What lives under the plastic |
+| Tidewell | The Ore Barge | The small turtles walk down to the sea; the moon turns the last one round | Whose beach the sandbar was |
+| Tidewell | Bell Moorings | The bell in the fog: a small boat stops, listens, and follows it home with all the others | Why the bell matters |
 | Tidewell | Old Ferry Dock | The evening ferry comes home | People lived gently with the sea |
 | Tidewell | North Quay | The gardeners plant mangroves, their boat waiting | They left something growing for whoever comes |
 | Rime | The Borehole | The warm heart: life in the sea under the ice | What the drill was aimed at |

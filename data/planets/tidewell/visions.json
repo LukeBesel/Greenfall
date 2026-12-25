@@ -2,12 +2,16 @@
 	"_doc": "Tidewell's old TVs (story/vision_tvs.gd; the keys and the shared numbers are explained in data/visions.json). Each stands at one base (site) and shows that very place as it once was. wren: WREN's one line after it. Each scene is story/visions/<scene>.gd.",
 	"slots": [
 		{"site": 1, "minute": 35, "min_m": 30, "max_m": 78, "vision": "tidewell_mangroves"},
+		{"site": 3, "minute": 52, "min_m": 30, "max_m": 78, "vision": "tidewell_turtles"},
 		{"site": 4, "minute": 70, "min_m": 30, "max_m": 78, "vision": "tidewell_reef"},
+		{"site": 5, "minute": 95, "min_m": 30, "max_m": 78, "vision": "tidewell_bell"},
 		{"site": 7, "minute": 130, "min_m": 30, "max_m": 78, "vision": "tidewell_ferry"}
 	],
 	"visions": [
 		{"id": "tidewell_reef", "age": 1, "scene": "tidewell_reef", "name": "The reef awake", "desc": "On a warm night the whole reef lit itself. Everything that lived there came out to see.", "wren": ["It made its own light. We only have to give it clean water."]},
-		{"id": "tidewell_ferry", "age": 2, "scene": "tidewell_ferry", "name": "The evening ferry", "desc": "Every evening the ferry brought the islands home. Someone hung a lantern out for each boat still at sea.", "wren": ["They counted the boats in every night. I like these people."]},
-		{"id": "tidewell_mangroves", "age": 3, "scene": "tidewell_mangroves", "name": "The gardeners", "desc": "It rained on the day they planted the mangroves. The last boat waited until they were done.", "wren": ["They knew they would never see them grown. You have, {name}."]}
+		{"id": "tidewell_turtles", "age": 2, "scene": "tidewell_turtles", "name": "The small turtles", "desc": "One night the sandbar came alive. The last small one went the wrong way, until the moon came out.", "wren": ["This is the beach they remembered, {name}. Some of them still come to look."]},
+		{"id": "tidewell_bell", "age": 3, "scene": "tidewell_bell", "name": "The bell in the fog", "desc": "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell.", "wren": ["One bell brought all of them home. I would be proud to be that bell."]},
+		{"id": "tidewell_ferry", "age": 4, "scene": "tidewell_ferry", "name": "The evening ferry", "desc": "Every evening the ferry brought the islands home. Someone hung a lantern out for each boat still at sea.", "wren": ["They counted the boats in every night. I like these people."]},
+		{"id": "tidewell_mangroves", "age": 5, "scene": "tidewell_mangroves", "name": "The gardeners", "desc": "It rained on the day they planted the mangroves. The last boat waited until they were done.", "wren": ["They knew they would never see them grown. You have, {name}."]}
 	]
 }
