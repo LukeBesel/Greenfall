@@ -1,0 +1,7 @@
+{
+  "_doc": "Tidewell's \"Clean N%\" marks (docs/CLEAN_MARKS.md). One small story through all of them: the sea sorts lost boots, left ones to one side, right ones to the other. planet/planets/tidewell/marks/<id>.gd; what they share is in boot_mark.gd.",
+  "marks": [
+    {"id": "tw_boot_post", "pct": 0.02, "site": 0, "see": 40,
+     "juno": "One wet boot. Up there, somebody may see it and come back for it."}
+  ]
+}
