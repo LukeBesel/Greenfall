@@ -70,7 +70,7 @@ func test_nothing_makes_nothing() -> void:
 	var s := Settled.new()
 	s.bake(Settled.Spots.new(), 5)
 	add_child_autofree(s)
-	s.dress(0, 0.0)
+	s.dress(0)
 	assert_false(s.visible)
 	assert_null(s.breath)
 
@@ -145,6 +145,36 @@ func test_the_state_shows_at_once_after_a_load_and_melts_slowly_in_play() -> voi
 	assert_false(again.cold.visible, "a loaded save with a woken base: no snow from the first frame")
 	assert_true(again.cold.breath.visible)
 	again.free()
+
+
+func test_after_continue_nothing_melts_a_second_time() -> void:
+	# The home base goes up as a ruin on every load and gets its saved level later, still behind the screen.
+	var was: bool = Loader.active
+	Loader.active = true
+	var s: RimeHubSite = RimeHubSite.place("hub_camp", root, 0, 0.0, {})
+	s.set_state(1, 0.4)
+	Loader.active = was
+	assert_eq(s.cold.melt, 1.0)
+	assert_false(s.cold.visible, "no snow when the screen lifts")
+	assert_null(s.cold._easing, "and nothing still melting")
+	assert_true(s.cold.breath.visible)
+	s.free()
+
+
+func test_the_next_level_does_not_start_the_thaw_again() -> void:
+	var s: RimeHubSite = RimeHubSite.place("hub_camp", root, 0, 0.0, {})
+	s.set_state(1, 0.4)
+	var thaw: Tween = s.cold._easing
+	thaw.custom_step(3.0)
+	var so_far: float = s.cold.melt
+	assert_between(so_far, 0.1, 0.9)
+	s.set_state(2, 0.5)
+	assert_eq(s.cold._easing, thaw, "the same thaw goes on")
+	assert_eq(s.cold.melt, so_far)
+	thaw.custom_step(Settled.THAW_S)
+	assert_eq(s.cold.melt, 1.0)
+	assert_false(s.cold.visible)
+	s.free()
 
 
 func test_in_the_film_it_changes_at_the_cut() -> void:

@@ -64,7 +64,7 @@ var triangles: int = 0
 
 var _mat: ShaderMaterial
 var _latest: float = 0.0  # the order() of what melts last
-var _set_once: bool = false
+var _want: float = -1.0  # the melt that dress() last asked for
 var _easing: Tween
 
 
@@ -123,22 +123,24 @@ static func _quiet(mi: MeshInstance3D, see_m: float) -> void:
 	mi.visibility_range_end_margin = 6.0
 
 
-## The base's state. At once the first time (it is going up, or a save is loaded), eased after that.
+## The base's state. At once the first time and behind the loading screen (the home base goes up as a ruin
+## on every load and gets its saved level a little later), eased after that.
 func dress(stage: int) -> void:
 	if breath != null:
 		breath.visible = stage >= 1
 	var want: float = thawed(stage)
+	var now: bool = _want < 0.0 or at_once or Loader.active or not is_inside_tree()
+	if not now and is_equal_approx(want, _want):
+		return  # the next level comes seconds after the waking: a thaw under way goes on
+	_want = want
 	if _easing != null:
 		_easing.kill()
 		_easing = null
-	if _set_once and not at_once and is_inside_tree():
-		if is_equal_approx(want, melt):
-			return
+	if now:
+		_melt_to(want)
+	else:
 		_easing = create_tween()
 		_easing.tween_method(_melt_to, melt, want, THAW_S).set_trans(Tween.TRANS_SINE)
-	else:
-		_melt_to(want)
-	_set_once = true
 
 
 func _melt_to(v: float) -> void:
