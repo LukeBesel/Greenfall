@@ -80,6 +80,20 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 417 | Mac builds on Intel show the window at once on a first start (build scripts only: `tools/patch_engine_window.sh`; its one commit was taken over, the rest of that branch belongs to team/lead) |
 | 423 | before the walk to Garden Row the beam leads to the workbench while the card asks for the Depot |
 | 424 | Juno keeps 1.4 m from the play camera, so he no longer fills the edge of the picture in tight places |
+| 425 | Lumi is in the picture right after Continue or a flight, also with a wall close behind him |
+| Dell, `team/playtest-hunt-shuttle-tip`, 4a84ec29a | Juno mentions the free Crew shuttle once per planet when every robot's place is taken and some have nothing left to do. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-reward-tunes`, cf9d83ce6 | rewards play their little tunes again when the chosen song is out of earshot. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-waltz-slider`, a8eab2d77 | the waltz at town parties and the gramophone window follows the Music slider. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-opening-song`, 377222b93 | the opening film watched again keeps its song while the first CD is on. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-dive-water`, c00b95fc7 | the sea is heard under the water glass on Tidewell. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-pause-sounds`, 6eb465545 | sounds of menus that stop the game are heard every time. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-music-slider`, 10e23fb00 | Music on the first settings page moves the songs too. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-boost-rush`, b7c019772 | the boost's rush of air ends when Lumi sits down at a machine. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-sled-hum`, 3068bc966 | the sled's motor is silent on the still pages after a film. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-loops-left`, 3b169438b | motors and other loops end when their world is left. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-hunt-lake-lap`, 1a08e51af | a looping recording played as a single sound comes to an end. Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-sled-again`, 316533f38 | twenty repairs to getting off the hover-sled and where a called one lands; changed here: the Wend Bridge's deck is asked of the bridge itself (a sled called to its end still landed 2.4 m under it). Taken before it was marked READY: read and tested on Linux by this thread |
+| Dell, `team/playtest-sled-post-again`, ddc09f35d | every far base can have a Sled Post of its own. Taken before it was marked READY: read and tested on Linux by this thread |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |

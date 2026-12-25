@@ -91,15 +91,15 @@ func _deck_h(d: Vector3) -> float:
 	var h: float = _surface_h(d, null)
 	if h <= 0.0 or _firm and _on_heap:
 		return 0.0
+	var g: Vector3 = terrain.ground(d)
+	if Bellford.deck_at(g):  # its deck is known: over the banks and the bed under it nothing would look level
+		var b: BellfordBridge = Bellford.inst.bridge
+		var l: Vector3 = b.to_local(g)
+		return h if absf(b.deck_h(l.x) - l.y - h) < 0.15 else 0.0  # else something stands on it
 	var f: Basis = SphereGrid.frame(d)
-	var bridge: bool = Bellford.deck_at(terrain.ground(d))  # level (its ramps nearly), but the banks and the bed under it are not
 	var level: int = 0
 	for o: Vector3 in [f.x, f.z, -f.x, -f.z]:
-		var q: Vector3 = (d * terrain.R + o * DECK_M).normalized()
-		var rise: float = _surface_h(q, null) - h
-		if bridge:
-			rise += terrain.height(q) - terrain.height(d)
-		if absf(rise) < (0.25 if bridge else 0.15):
+		if absf(_surface_h((d * terrain.R + o * DECK_M).normalized(), null) - h) < 0.15:
 			level += 1
 	return h if level >= 3 else 0.0
 
