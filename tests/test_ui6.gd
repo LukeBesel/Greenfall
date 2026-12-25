@@ -203,8 +203,8 @@ func test_ship_style_unlocks_and_wear() -> void:
 	GameState.flags = {}
 	GameState.flags["locker_owned"] = true
 	var paints: Array = ShipStyle.items("paints")
-	assert_eq(paints.size(), 6)
-	assert_eq(ShipStyle.items("trims").size(), 3)
+	assert_eq(paints.size(), 12)
+	assert_eq(ShipStyle.items("trims").size(), 6)
 	assert_true(ShipStyle.unlocked("paints", "pearl"))
 	assert_false(ShipStyle.listed("paints", "lunar"), "tier-locked looks stay hidden")
 	assert_true(ShipStyle.wear("paints", "sunset"))

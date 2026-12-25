@@ -55,7 +55,7 @@ static func _owned() -> Array:
 	return v
 
 
-## Unlocked: free, the ship's Mk reached, or bought.
+## Unlocked: free, the ship's Mk reached, bought, or its planet clean enough.
 static func unlocked(slot: String, id: String) -> bool:
 	var choice := item(slot, id)
 	if choice.is_empty():
@@ -66,10 +66,48 @@ static func unlocked(slot: String, id: String) -> bool:
 	if u.has("tier"):
 		# Mk V and later are orbital drives, beyond the four local rocket tiers.
 		return LockerCabinet.owned() and ShipTiers.look() >= int(u["tier"])
+	if u.has("planet"):
+		# The best share ever kept in the profile: open on every world from then on.
+		return LockerCabinet.owned() and _clean_enough(u, Homeward.stored_pct(Homeward.planet_index(str(u["planet"]))))
 	return false
 
 
-## Shown in the Locker: unlocked, or buyable right now (parts). Tier locks stay hidden.
+static func _clean_enough(u: Dictionary, share: float) -> bool:
+	return share >= float(u.get("clean", 1.0)) - Homeward.SHARE_EPS
+
+
+## One line for the radio when planet k's clean share rose from `before` to `now` and that opened a
+## look ("" for none). An older save that is past the mark already has the looks and hears nothing.
+static func opened_line(k: int, before: float, now: float) -> String:
+	if now <= before or not LockerCabinet.owned():
+		return ""
+	var names: PackedStringArray = []
+	for slot: String in SLOTS:
+		for it: Dictionary in items(slot):
+			var u: Dictionary = it.get("unlock", {})
+			if u.has("planet") and Homeward.planet_index(str(u["planet"])) == k and _clean_enough(u, now) and not _clean_enough(u, before):
+				names.append(TranslationServer.translate(str(it["name"])))
+	return "" if names.is_empty() else TranslationServer.translate("New at the Locker for your rocket: %s.") % " · ".join(names)
+
+
+## How to get to the looks `slot` still keeps back ("" when nothing is left to open in this release).
+static func more_text(slot: String) -> String:
+	var hidden: Array = items(slot).filter(func(it: Dictionary) -> bool: return not listed(slot, str(it["id"])))
+	for it: Dictionary in hidden:
+		if (it.get("unlock", {}) as Dictionary).has("tier"):
+			return TranslationServer.translate("A better rocket brings more looks.")
+	for it: Dictionary in hidden:
+		var u: Dictionary = it.get("unlock", {})
+		var k: int = Homeward.planet_index(str(u.get("planet", "")))
+		if k < 0 or not Homeward.planet_open(k):
+			continue
+		if Homeward.world_of(k) < 0:  # not landed there yet: no names ahead of time
+			return TranslationServer.translate("Every planet has a color of its own for your rocket.")
+		return TranslationServer.translate("Clean {pct}% of {planet} for the next look.").format({"pct": roundi(float(u.get("clean", 1.0)) * 100.0), "planet": Homeward.planet_name(k)})
+	return ""
+
+
+## Shown in the Locker: unlocked, or buyable right now (parts). Tier and planet locks stay hidden.
 static func listed(slot: String, id: String) -> bool:
 	return unlocked(slot, id) or item(slot, id).get("unlock", {}).has("parts")
 
@@ -96,6 +134,8 @@ static func wear(slot: String, id: String) -> bool:
 	return true
 
 
+## A look this version does not know (a save from a newer one) shows the ship's own colour. The save
+## keeps the id, so the newer version finds it again.
 static func color(slot: String) -> Color:
 	var it: Dictionary = item(slot, worn(slot))
 	return Color.html(str(it["color"])) if it.has("color") else DEFAULTS[slot]

@@ -1,0 +1,98 @@
+{
+ "Sand in Everything": {
+  "de": "Sand in jeder Ritze",
+  "es": "Arena por todas partes",
+  "fr": "Du sable partout",
+  "ja": "どこもかしこも砂",
+  "pt_BR": "Areia em todo canto",
+  "zh_CN": "到处都是沙"
+ },
+ "Wet Paint": {
+  "de": "Frisch gestrichen",
+  "es": "Recién pintado",
+  "fr": "Peinture fraîche",
+  "ja": "ペンキぬりたて",
+  "pt_BR": "Tinta fresca",
+  "zh_CN": "油漆未干"
+ },
+ "Kelp Wanted": {
+  "de": "Tang gesucht",
+  "es": "Se buscan algas",
+  "fr": "On cherche des algues",
+  "ja": "海藻、求む",
+  "pt_BR": "Procuram-se algas",
+  "zh_CN": "急寻海带"
+ },
+ "Brain Freeze": {
+  "de": "Hirnfrost",
+  "es": "Cerebro congelado",
+  "fr": "Cerveau gelé",
+  "ja": "頭がキーン",
+  "pt_BR": "Cérebro congelado",
+  "zh_CN": "冰到头疼"
+ },
+ "Rust, on Purpose": {
+  "de": "Rost mit Absicht",
+  "es": "Óxido a propósito",
+  "fr": "Rouillé exprès",
+  "ja": "わざとサビ色",
+  "pt_BR": "Ferrugem de propósito",
+  "zh_CN": "故意生锈"
+ },
+ "Very Clean Soot": {
+  "de": "Sehr sauberer Ruß",
+  "es": "Hollín muy limpio",
+  "fr": "Suie très propre",
+  "ja": "とてもきれいなすす",
+  "pt_BR": "Fuligem bem limpinha",
+  "zh_CN": "很干净的煤灰"
+ },
+ "Overdue Oasis": {
+  "de": "Überfällige Oase",
+  "es": "Oasis con retraso",
+  "fr": "Oasis en retard",
+  "ja": "遅れてきたオアシス",
+  "pt_BR": "Oásis atrasado",
+  "zh_CN": "迟到的绿洲"
+ },
+ "Borrowed Aurora": {
+  "de": "Geborgtes Polarlicht",
+  "es": "Aurora prestada",
+  "fr": "Aurore empruntée",
+  "ja": "借りてきたオーロラ",
+  "pt_BR": "Aurora emprestada",
+  "zh_CN": "借来的极光"
+ },
+ "Still Hot": {
+  "de": "Noch heiß",
+  "es": "Aún quema",
+  "fr": "Encore chaud",
+  "ja": "まだアツアツ",
+  "pt_BR": "Ainda quente",
+  "zh_CN": "还很烫"
+ },
+ "New at the Locker for your rocket: %s.": {
+  "de": "Neu am Spind für deine Rakete: %s.",
+  "es": "Nuevo en la taquilla para tu cohete: %s.",
+  "fr": "Nouveau au casier pour ta fusée : %s.",
+  "ja": "ロッカーにロケットの新しい外見：%s。",
+  "pt_BR": "Novidade no armário para o seu foguete: %s.",
+  "zh_CN": "储物柜里有火箭的新外观：%s。"
+ },
+ "Clean {pct}% of {planet} for the next look.": {
+  "de": "Säubere {pct} % von {planet} für den nächsten Look.",
+  "es": "Limpia el {pct}% de {planet} para el próximo aspecto.",
+  "fr": "{planet} : nettoie {pct} % pour le prochain look.",
+  "ja": "{planet}を{pct}%きれいにすると、次の外見が開く。",
+  "pt_BR": "Limpe {pct}% de {planet} para o próximo visual.",
+  "zh_CN": "把 {planet} 清理到 {pct}%，就能解锁下一款外观。"
+ },
+ "Every planet has a color of its own for your rocket.": {
+  "de": "Jeder Planet hat eine eigene Farbe für deine Rakete.",
+  "es": "Cada planeta tiene un color propio para tu cohete.",
+  "fr": "Chaque planète a sa propre couleur pour ta fusée.",
+  "ja": "どの惑星にも、ロケット用の色がある。",
+  "pt_BR": "Cada planeta tem uma cor própria para o seu foguete.",
+  "zh_CN": "每颗星球都有一种属于火箭的颜色。"
+ }
+}

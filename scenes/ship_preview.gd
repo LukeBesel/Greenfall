@@ -2,7 +2,8 @@ extends Node3D
 ## [ship] Quick look at Lumi's ship without loading a district (fast on software Vulkan). Usage:
 ##   godot --path . --rendering-driver vulkan res://scenes/ship_preview.tscn -- --ship-view=lineup --out=screenshots/ship_lineup
 ## Views: lineup (Mk I, IV, V, VI, VII side by side), hero (Mk I on its pad, 3/4), top (lineup from
-## above). --ship-tier=N picks the hero's look; --wait=S wall seconds before the shot.
+## above), paints and trims (the looks the later planets open, side by side in daylight).
+## --ship-tier=N picks the look of the hero, the paints and the trims; --wait=S wall seconds before the shot.
 ## Headless (no --out): builds every look, checks parts and prints a summary, then quits.
 
 const LINEUP: Array[int] = [1, 4, 5, 6, 7]
@@ -71,6 +72,14 @@ func _ready() -> void:
 		"lineup":
 			var w: float = _row(LINEUP, 9.6, 32.0)
 			_frame(w, 57.0, 24.0)
+		"paints", "trims":
+			var ids: Array = ShipStyle.items(_view).filter(func(it: Dictionary) -> bool: return it["unlock"].has("planet")).map(
+				func(it: Dictionary) -> String: return str(it["id"]))
+			var tiers: Array[int] = []
+			tiers.resize(ids.size())
+			tiers.fill(int(DevHooks.get_f("ship-tier", 5.0)))
+			var w3: float = _row(tiers, 9.6, 32.0, _view, ids)
+			_frame(w3, 11.5 + w3 * 1.23, 24.0)
 		_:
 			_lineup()
 	if _out == "":
@@ -185,9 +194,12 @@ static func _disp_scale(t: int) -> float:
 	return 8.0 / maxf(e.x, e.y * 2.0) * (1.0 + 0.04 * float(t - 1))
 
 
-func _row(tiers: Array[int], spacing: float, yaw_deg: float) -> float:
+## With a `slot` and its `ids` each ship wears one of those looks and carries its name.
+func _row(tiers: Array[int], spacing: float, yaw_deg: float, slot: String = "", ids: Array = []) -> float:
 	for i: int in tiers.size():
 		var t: int = tiers[i]
+		if slot != "":
+			ShipStyle.st()[ShipStyle.KEY[slot]] = ids[i]
 		var m := ShipModel.new()
 		add_child(m)
 		m.build(t)
@@ -198,8 +210,8 @@ func _row(tiers: Array[int], spacing: float, yaw_deg: float) -> float:
 		var centre_z: float = (3.1 + ShipModel.front_shift(t) - e.x * 0.5) * sc
 		m.position = Vector3(i * spacing, 0, 0) - Basis(Vector3.UP, m.rotation.y) * Vector3(0, 0, centre_z)
 		var l := Label3D.new()
-		l.text = ShipTiers.mark(t)
-		l.font_size = 110
+		l.text = ShipTiers.mark(t) if slot == "" else str(ShipStyle.item(slot, ids[i])["name"])
+		l.font_size = 110 if slot == "" else 70
 		l.pixel_size = 0.009
 		l.modulate = Color(0.4, 1.0, 1.4)
 		l.outline_size = 0
