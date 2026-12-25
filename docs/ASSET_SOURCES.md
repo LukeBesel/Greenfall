@@ -1,7 +1,69 @@
 # ASSET SOURCES
-See data/assets.json and docs/CREDITS.md for the existing manifest. Audit licenses before adding content.
 
-docs/reference/world_target.jpg and lumi_concept.png are exact copies of art/concept assets matching Lucas's two-panel reference. Internal visual guides only. No new third-party runtime assets.
+Where every picture, model, sound, song and font in the game comes from, and what its licence allows.
+
+**A new file needs a row here before it is committed.** If it is from outside, read its licence on its own page first and write down the maker and the address. Then run the check:
+
+    node tools/asset_sources.js
+
+It prints what cannot be sold, files without a row, rows without a file, recordings nobody listed, and names a licence asks for that [CREDITS.md](CREDITS.md) does not have. `--all` shows the long lists in full, `--commits` the commit that brought each file without a row. It reads the next two tables and all "Recording, Author, Source" tables below.
+
+**Never guess a source or a licence.** What nobody wrote down goes into the second table, with the commit that brought it.
+
+## Every file, by folder
+
+`*` stops at a folder, `**` does not, `{a,b}` is a choice. "own" is made for Greenfall by us or by our AI helpers. Every file with the licence CC0 may be sold, changed and shared without naming anybody.
+
+| Files | What it is and where it comes from | Licence | Name owed | Proof |
+|---|---|---|---|---|
+| `audio/songs/{greenfall_main,fall_of_lm1,clean_sweep,morning_shift,sunbaked,dune_caravan,strip_mine_shuffle}.mp3` | Seven songs Lucas made with Suno, on its free plan | personal, non-commercial use only | - | [songs](../audio/songs/README.md), [rights](steam/music_rights.json), commits 970408b8e and cf0a11e12 |
+| `audio/songs/{sprout_step,neon_gutters,old_town_at_rest,verdance_in_bloom,glass_dunes,low_tide_lofi,salt_and_sails,aurora_drift,ember_market}.ogg` | Nine songs composed and played by a script, without samples | own | - | tools/compose_old_world.py, tools/old_world_score.py |
+| `audio/songs/{harbor_lights,pocket_orbit}.ogg` | Two songs composed and played by a script, without samples | own | - | tools/compose_bonus.py |
+| `audio/sfx/*.{ogg,wav}` | Our mixes of recordings from Freesound and of two packs from OpenGameArt; each recording has a row in the tables below | CC0 1.0 | - | tools/build_sounds.py |
+| `audio/sfx/{an_light,an_train,core,ending,tv,tw_lost,tw_more,ui,weather}/*.ogg` | Our mixes of recordings from Freesound; each recording has a row in docs/sounds | CC0 1.0 | - | tools/build_area_sounds.py, tools/sounds |
+| `audio/planets/{anvil,ochre,tidewell}/*.ogg`, `audio/planets/rime/{chickadee,drift,ice,melt,raven}*.ogg` | Our mixes of recordings from Freesound; each recording has a row under "Planet sound beds" | CC0 1.0 | - | tools/build_planet_sounds.py |
+| `audio/made/{animals,crickets,native,start}.res` | Sounds computed by our own code, stored ready-made | own | - | audio/made_sounds.gd, tools/first_start/sounds.gd |
+| `art/vendor/polyhaven/**` | Models and ground textures from [Poly Haven](https://polyhaven.com); each has a row in CREDITS.md | CC0 1.0 | - | data/assets.json, tools/fetch_assets.py |
+| `art/vendor/quaternius/*.gltf` | Deer, stag and fox of the [Ultimate Animated Animal Pack](https://quaternius.com/packs/ultimateanimatedanimals.html), as they came. Not in the game themselves | CC0 1.0 | - | art/vendor/quaternius/LICENSE.txt, docs/DECISIONS.md ("Real models after owner feedback") |
+| `art/models/fauna/{arctic_fox,fennec}.glb` | Quaternius's fox, smoothed and recoloured | CC0 1.0 | - | art/models/fauna/build_quaternius.py, commit df560ff1d |
+| `art/models/fauna/{cat,deer,stag,fox,gazelle,reindeer}.glb`, `art/models/fauna/*_parts.glb` | Animals sculpted by script in Blender. Deer, stag and fox were Quaternius's until commit 03b223957 | own | - | art/models/fauna/build_*.py |
+| `art/models/fauna/built{,_ochre,_rime,_tidewell,_verdance}.res` | The animals above and Poly Haven's street rat, stored ready-made | own and CC0 1.0 | - | tools/bake_fauna.gd |
+| `art/models/aurora/{aurora,designs}.glb`, `art/models/aurora/aurora_masks.png` | Lumi and the add-ons of the other designs, by script in Blender | own | - | art/models/aurora/build_aurora.py, tools/hero/bake_masks.py |
+| `art/models/{cradle/cradle,flora/flora,junk/junk_kit,junk/junk_kit_b,outpost/outpost_pad,robots/workers,ship/ark,ship/ship,shuttle/shuttle}.glb` | Models built by script in Blender | own | - | the build_*.py beside each |
+| `art/models/flora/flora_atlas.png`, `art/models/junk/*.png`, `art/models/outpost/{pad,quay}_*.png` | Textures painted or baked by script | own | - | build_atlas.py, build_junk.py, build_litter.py, build_pad_maps.py beside them |
+| `art/models/shuttle/shuttle_decals.png` | Painted marks, lettered in Anonymous Pro | own | - | art/models/shuttle/build_shuttle.py |
+| `art/kit/decals/{arrow,chevrons,grille,logo,power,solar_cells,warn}.png` | Signs drawn by script | own | - | tools/kit_decals.py |
+| `art/flora/dead_twigs.png`, `art/signs/ghost_signs.png` | Drawn by script, see "Painted adverts and dead shrubs" | own | - | tools/make_dead_twigs.py, tools/make_ghost_signs.py |
+| `assets/buildings/*.{glb,png}` | Shop fronts and their textures by the art workspace | own | - | docs/ART_LOG.md slot 51, docs/bakeoff/codex/checkpoint/README.md ("original, editable mesh and material sources") |
+| `assets/critters/beetle/*.{glb,png}`, `assets/junk/**.{glb,png,res}`, `assets/litter/*.{glb,png,res}` | Beetle, large junk and litter by the art workspace | own | - | "Ending and litter" below, docs/ART_LOG.md slots 1 to 38 |
+| `assets/helpers/*.{glb,png}` | Bodies of the robots by the art workspace, old-garbage parts by script | own | - | docs/ART_LOG.md slots 39 to 45, art/models/robots/build_robot_junk.py |
+| `assets/yard/{workbench,bot_bay,incinerator,charger,signal}.glb`, `assets/yard/yard_{color,normal,orm}.png` | Yard machines and their textures by the art workspace | own | - | docs/ART_LOG.md slots 46 to 50 ("No outside assets") |
+| `assets/yard/{baler,boombox,conveyor,conveyor_belt,depot_pad,excavator,fabricator,generator,haul_truck,locker,museum,nursery,radio_stand,reclaimer,recycler,scrubber,shelter,signs,telescope,yard_lamp}.glb` | Yard machines built by script | own | - | tools/yard_build/machines |
+| `assets/currency/{cube,parts}.png` | Pictures of cubes and Parts, made with ChatGPT's image generation, chosen by Lucas | own (AI image) | - | [currency](../assets/currency/README.md) |
+| `ui/{juno_sleeves,old_world_records}.png` | Eighteen CD covers, made with OpenAI's image generation | own (AI image) | - | [CREDITS.md](CREDITS.md) |
+| `ui/treasure_pictures.png`, `ui/pictures/codex/*.webp`, `ui/pictures/*.png` | Photographs of the game's own models and places | own | - | tools/treasure_pictures.gd, tools/codex_pictures.gd, tools/item_pictures.gd, tools/ending_shots.gd |
+| `planet/planets/rime/fun/shapes/*.res` | Snow and ice shapes baked from our robots | own | - | tools/rime_snow_bake.gd |
+| `ui/fonts/barlow/*.ttf` | Barlow, with one letter added by us | OFL 1.1 | Barlow, Jeremy Tribby | ui/fonts/barlow/README.md, OFL_Barlow.txt |
+| `ui/fonts/AnonymousPro-*.ttf` | Anonymous Pro | OFL 1.1 | Anonymous Pro, Mark Simonson | ui/fonts/OFL_AnonymousPro.txt |
+| `ui/fonts/cjk/NotoSans{JP,SC}-Subset.otf` | Noto Sans CJK, cut down to the letters we use | OFL 1.1 | Noto Sans CJK | tools/build_cjk_fonts.py, ui/fonts/cjk/OFL_NotoSansCJK.txt |
+| `tools/gpu_lamp_probe.gd`, `tools/gpu_lampmap_probe.gd` | Two test tools with a shader copied from Godot 4.7.2 (cluster_render.glsl) | MIT | Godot | the first lines of both files; Godot's licence is on the Licenses page |
+| `addons/gut/**` | GUT, the test framework, with its fonts and pictures. Not in the game | MIT, fonts OFL 1.1 | - | addons/gut/LICENSE.md, addons/gut/fonts/OFL.txt |
+| `website/assets/fonts/*.woff2` | Inter and Anonymous Pro for the website. Not in the game | OFL 1.1 | - | the OFL texts beside them |
+
+## Missing: source or licence
+
+Nobody has written down where these come from, or what their licence is. Checked on 25 December 2026, the worst first. Whoever knows: move the line up into the table above.
+
+| Files | What is missing | Brought in by | What its message says |
+|---|---|---|---|
+| `audio/planets/rime/{wind,tread}.ogg` | Mixed from the Freesound recordings 117136 and 842553 (tools/build_planet_sounds.py). Their titles, makers and licences are written nowhere. Read both pages: only if both say CC0 may the files stay | ab64a7377, 2026-12-23 | "Rime's wind is a cleaner recording. docs/ASSET_SOURCES.md lists the 42 CC0 recordings." It listed the two old ones (505999, 380041) and not the new ones |
+| `art/shaders/lumi_eyes.gdshader`, `art/shaders/bot_face.gdshader`, `art/shaders/planet_lib.gdshaderinc` | Two small pieces of maths, a heart shape and a noise, that the comments call Inigo Quilez's. Not written: which page they are from, whether the lines are copied, and the licence. If it asks for a name, he goes into CREDITS.md | e643ce61c 2026-11-07, 3d4c79c8a 2026-11-06, 9e1221344 2026-11-07 | nothing about it |
+| `art/kit/decals/{num_*,label_*,atlas}.png` | Drawn by us (tools/kit_decals.py), but lettered in DejaVu Sans Bold from the computer that ran the script. That font's licence is not in this repository | acebaad53, 2026-11-08 | "decals", nothing about the font |
+| The shaders with the constants 0.1031 and 33.33 (the tool lists them with --all) | The same three-line random number stands in all of them, so it was most likely copied from one place. No file says from where | many commits | not looked through |
+| `art/concept/*.{png,jpg}`, `docs/reference/*.{png,jpg}` | The pictures Lucas gave as a goal for Lumi and the world. Not in the game, but in this public repository. Who made them, and with what, is not written | 7db3f787d and b623b3b16 2026-11-26, 64f687fd5 2026-12-13 | "the owner's concept sheet", "World target from the owner" |
+| `website/assets/brand/*.svg` | The logos of the website. Not in the game. Who drew them is not written | a8c294081, 2026-11-06 | "Static Greenfall site", nothing about the logo |
+
+docs/reference/world_target.jpg and lumi_concept.png are exact copies of art/concept assets matching Lucas's two-panel reference. Internal visual guides only.
 
 ## December 11 · hidden records
 
@@ -96,7 +158,7 @@ art/signs/ghost_signs.png is drawn by [tools/make_ghost_signs.py](../tools/make_
 
 ## December 23 · Planet sound beds
 
-The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.
+The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording in this table is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. **Two are not in it:** Rime's wind (117136) and the snow under Lumi (842553), see "Missing" above. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.
 
 | Recording | Author | Source |
 |---|---|---|
@@ -111,7 +173,6 @@ The files in [audio/planets](../audio/planets/) are the wind, water, machinery, 
 | Ice cracking | timbreknight | https://freesound.org/people/timbreknight/sounds/342546/ |
 | canyon_wren.mp3 | alyceobvious | https://freesound.org/people/alyceobvious/sounds/351649/ |
 | Ship Bell Single Ring | Sojan | https://freesound.org/people/Sojan/sounds/353233/ |
-| SnowSteps.wav | edschaefer | https://freesound.org/people/edschaefer/sounds/380041/ |
 | SFX_Steps_Gravel_Walk.wav | GiocoSound | https://freesound.org/people/GiocoSound/sounds/401345/ |
 | Stone on frozen lake | hellonyou | https://freesound.org/people/hellonyou/sounds/426852/ |
 | G21-06-Tern calls.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/438260/ |
@@ -119,7 +180,6 @@ The files in [audio/planets](../audio/planets/) are the wind, water, machinery, 
 | Gentle Stream Natural Stream Sound | BurghRecords | https://freesound.org/people/BurghRecords/sounds/446019/ |
 | Meise im Winter-Wald / chikadee in forest (winter) | FunkyFilms | https://freesound.org/people/FunkyFilms/sounds/458512/ |
 | Frozen boing in Alaska | angel4audio | https://freesound.org/people/angel4audio/sounds/497048/ |
-| Howling winter storm ambient sounds | DBlover | https://freesound.org/people/DBlover/sounds/505999/ |
 | Snow Dripping | LilMati | https://freesound.org/people/LilMati/sounds/514967/ |
 | Small Waves Lapping on Lake Ontario Close Perspective | robotjay | https://freesound.org/people/robotjay/sounds/518467/ |
 | Common Raven - Yellowstone National Park | Nivatius | https://freesound.org/people/Nivatius/sounds/519591/ |
