@@ -34,6 +34,15 @@ func setup(field: SphereField) -> void:
 	_job.warp = [nz]
 
 
+## No water in this cell or beside it: the land there is dry and has no slope down to a lake.
+func inland(c: int) -> bool:
+	if c < 0:
+		return false
+	if not _drops.has(c):
+		_drops[c] = _corners(c)
+	return (_drops[c] as PackedFloat32Array).is_empty()
+
+
 ## Metres the drawn ground lies under terrain.ground(d) (0 away from water).
 func dip(d: Vector3) -> float:
 	var g: SphereGrid = _job.grid

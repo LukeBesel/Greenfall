@@ -127,3 +127,16 @@ func test_the_bank_is_the_drawn_shore() -> void:
 		worst = maxf(worst, absf(terrain.ground(p).length() - dip - p.length()))
 	assert_gt(sloped, 10, "part of the chunk is a shore")
 	assert_lt(worst, 0.06, "metres off the drawn ground")
+	# Where no water is near, nothing is left to look up: no slope and no wet ground anywhere in the cell.
+	var dry: int = 0
+	for c: int in grid.cells_around(500, 8):
+		if not bank.inland(c):
+			continue
+		dry += 1
+		for i: int in grid.nbr_count[c]:
+			var d: Vector3 = grid.centers[c].lerp(grid.tri_center[grid.cell_tri[c * SphereGrid.MAX_N + i]], 0.9).normalized()
+			assert_eq(bank.dip(d), 0.0)
+			assert_eq(bank._job._wetness(d, c), 0.0)
+	assert_gt(dry, 20)
+	assert_false(bank.inland(500), "a lake")
+	assert_false(bank.inland(-1))
