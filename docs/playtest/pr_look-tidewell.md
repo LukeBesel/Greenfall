@@ -20,19 +20,25 @@ Requested by Lucas
 - The riding and the wet edge are lines in the outskirts' own shader: no new shader, no draw call.
 - White water and lamps are two meshes, so two draws at most, whatever stands there. At most 48 pieces, only near the camera.
 - Low: white water to 26 m instead of 48 m, no mirrored lamps. Medium: four lamps. High and Ultra: eight.
-- Two small unshaded shaders are new. They are in the list that is made behind the loading screen; whether the first sight of them still costs a moment is not measured.
+- Two small unshaded shaders are new. They are made ready soon after the start, for just the kind of vertices they are drawn with (`later_shaders` and `later_layouts`). Whether the first sight of them still costs a moment is not measured.
 - No code moves anything each frame. New patches of water are cut in steps of about a millisecond a frame.
 
 ## Files
 
 - `planet/planets/tidewell/sea_looks.gd`, `sea_foam.gdshader`, `sea_lamps.gdshader`: new
 - `planet/planets/tidewell/outskirts_field.gd`, `outskirts_meshes.gd`
-- `data/planets/tidewell/preload.json`: the two shaders (outside the looks files, two lines)
+- `data/planets/tidewell/preload.json`: the two shaders (outside the looks files, four lines)
 - `tests/test_tidewell_shacks.gd`, `tests/test_tidewell_sea_looks.gd`: new
+
+## Reviewed by a second helper
+
+- The newest `team/update-one` is merged in. Both had changed the kit's shader for the outskirts and the shader list; the outskirts' shader now takes the shared kit code from its new file.
+- The two new shaders were made ready only for a plain box, not for the meshes they are drawn with. Now they are, and a test checks it.
+- Read for what else could go wrong: nothing here is solid, so nothing stands on a race course; everything is a child of the outskirts and goes with it; nothing already in the world changes its layers; Low mirrors no lamps.
 
 ## Tested
 
-Not run yet: the tests wait in the queue.
+Asked for, no result yet, so nothing here has been run: test_tidewell_sea_looks, test_tidewell_shacks, test_tidewell_outskirts, test_tidewell_coast, test_tidewell_variants, test_shader_preheat, test_planet_files.
 
 ## UNTESTED
 
