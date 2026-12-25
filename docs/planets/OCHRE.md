@@ -388,8 +388,8 @@ Six small places to play at once the next planet is open, never needed for the s
 Play or show one: `--fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket
 --ochre-moment=<id>` (more flags at the top of `tools/ochre_moment_preview.gd`). Saved in
 `GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. They open once all eight bases are awake.
-Three are steps between the lamp roads (`ochre_gates`, `ochre_organ`, `ochre_mirrors`), so the roads don't follow each
-other eight times; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
+All six are steps between the lamp roads (`ochre_camps_two`, `ochre_gates`, `ochre_bells`, `ochre_camps`, `ochre_organ`,
+`ochre_photos`, `ochre_mirrors`), so never more than two stretches of road follow each other; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
 past them, between the cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`). `ochre_drawings` leads
 to the boards of the late works (docs/LATE_WORKS.md): looking is enough.
 
