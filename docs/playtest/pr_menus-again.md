@@ -19,12 +19,13 @@ With the game in another language these stayed English:
 ## Not taken over from `team/playtest-menus`
 
 - "lantern robot" on Juno's panel after a change of language: that label is gone, and the panel is built anew each time it opens (`ui/glim_panel.gd:126`).
-- Four lines of the goal card, the hover-sled's upgrade and Juno's lock in the Locker came to `team/update-one` with other branches.
+- Already in `team/update-one`: the lines under the goal (`story/free_play.gd:33-37`), the hover-sled (`player/vehicle.gd:55-57`), "Robot design" and the lines about the pets (`systems/designs.gd:212-261`), Juno's lock in the Locker (`systems/glim/glim_director.gd:143`), the telescope dome.
+- "A   L E T T E R" over the treasures' letter: `ui/document_view.gd:86` translates it, and the words are in the language files (`locale/de.po:3872`).
 - The additions to the screen check (`tools/ui_audit*.gd`). `team/update-one` has grown its own version with more screens. Only the search for English words and missing letters on the screen (`UIAudit.words`) is not in it. It is a test tool and would be a job of its own.
 
 ## How it was tested
 
-RESULTS
+**Not run yet**: the tests wait in the queue of this laptop.
 
 ## UNTESTED
 
