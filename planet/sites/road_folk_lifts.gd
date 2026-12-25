@@ -290,6 +290,8 @@ func _is_free(p: Vector3) -> bool:
 	var reach := _reach()
 	if reach.keep_out and reach.keep_out.blocks(p) or _on_road(p) or reach.why(p) != "":  # a road's lane, a yard, a wall, water, a slope
 		return false
+	if reach.space and reach._own_h(p, TargetReach.SKY_M) > 0.3:  # a base's drifts and dunes lie over the globe's ground: not under one
+		return false
 	var at := terrain.ground(p)
 	return not (registry and registry.crowds(at, ROOM_M)) and reach.reach(at) == ""
 
