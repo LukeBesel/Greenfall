@@ -23,6 +23,8 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	var signs := OchreSigns.new()
 	signs.setup(land, host)
 	host.add_child(signs)
+	if DevHooks.has("ochre-signs-play"):  # dev: plays them on foot (tools/ochre_signs_play.gd)
+		host.add_child((load("res://tools/ochre_signs_play.gd") as GDScript).new())
 	if DevHooks.has("ochre-moment"):
 		var show: Node = (load("res://tools/ochre_moment_preview.gd") as GDScript).new()
 		show.set("moments", moments)
