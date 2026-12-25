@@ -13,6 +13,8 @@ extends Node3D
 
 const PATH := "res://data/late_works.json"
 const FLAG := "late_works"
+const SEEN := "late_works_seen"    ## Lumi stood before one of the drawings, or built from them
+const SEEN_M := 5.0
 const OPEN := "late_works_open"    ## stays open once it was
 const TOLD := "late_works_told"
 const RIDE := "res://systems/late/late_ride.gd"
@@ -131,6 +133,7 @@ func _setup() -> void:
 		works[id] = {"def": d, "frame": frame_at(d["pos"]), "root": null, "body": null, "stage": 0, "ride": null}
 		if stage(id) > 0:
 			_clear_ground(id, false)
+			GameState.flags[SEEN] = true
 	if ["walk-late-works", "late-works-shots", "late-works-probe", "late-works-beauty", "late-works-clip"].any(DevHooks.has):
 		var dev: Node = (load("res://tools/walk_late_works.gd") as GDScript).new()
 		dev.set("late", self)
@@ -207,6 +210,16 @@ func _look() -> void:
 		elif shown > 0 and away < NEAR_M and int(w["stage"]) != shown:
 			_stand(id, shown)
 		_board(id)
+		if _boards.has(id) and lumi.global_position.distance_to((_boards[id] as Node3D).global_position) < SEEN_M:
+			GameState.flags[SEEN] = true
+
+
+## The drawing a card step leads to: the first work that can be had (null: none left, or not open yet).
+func first_board() -> Variant:
+	for d: Dictionary in defs():
+		if offered(str(d["id"])):
+			return desk(str(d["id"])).origin
+	return null
 
 
 func _free(id: String) -> void:
@@ -336,6 +349,7 @@ func buy(id: String) -> bool:
 		return false
 	var n: int = stage(id) + 1
 	state()[id] = n
+	GameState.flags[SEEN] = true
 	_films.append({"id": id, "stage": n})
 	_clear_ground(id, n == 1)
 	Audio.play("buy", 0.85, -4.0)

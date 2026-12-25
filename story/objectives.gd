@@ -131,6 +131,16 @@ func _follow_route() -> void:
 	for id: Variant in old.slice(0, step):
 		if id not in passed:
 			passed.append(id)
+	# A step that joined the route later ("joined") is not worth a way back: a save that has already done
+	# the next old step after it goes on from where it is.
+	for i: int in chain.size():
+		if not (chain[i] as Dictionary).get("joined", false) or ids[i] in passed:
+			continue
+		for j: int in range(i + 1, chain.size()):
+			if not (chain[j] as Dictionary).get("joined", false):
+				if ids[j] in passed:
+					passed.append(ids[i])
+				break
 	GameState.flags["route_done"] = passed
 	GameState.flags["route_ids"] = ids
 	step = 0
@@ -703,6 +713,22 @@ static func ending_step() -> Dictionary:
 
 
 ## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
+## A story step that is also one of the planet's goals ("goal" in route.json) pays that goal as it ends.
+## The text of the reward, "" without one.
+func _pay_goal(id: String) -> String:
+	var g: Goals = goals()
+	if id == "" or g == null:
+		return ""
+	for i: int in g.chain.size():
+		if str(g.chain[i].get("id", "")) == id and not g.is_done(i):
+			var was: bool = g.quiet
+			g.quiet = true
+			g.complete(i)
+			g.quiet = was
+			return GoalsPanel.reward_text(g.reward_of(i), 1.0)
+	return ""
+
+
 func _fold_goals() -> String:
 	var g: Goals = goals()
 	if g == null:
@@ -2070,6 +2096,10 @@ func complete() -> void:
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
+	var paid: String = ""
+	for k: int in range(i, step):  # one that held already was passed on the way
+		if chain[k].has("goal") and value_of(chain[k]) >= target_of(chain[k]):
+			paid = _pay_goal(str(chain[k]["goal"]))
 	_fold_goals()  # [v1guide] goals that already hold ride along (paid, without a word)
 	if chain[i].get("id") == "power" and goals() != null:
 		press_bonus = goals().fold_first_perfect()
@@ -2092,6 +2122,11 @@ func complete() -> void:
 		var hud: Variant = world.get("hud") if world else null
 		if hud != null and (hud as Object).has_method("notify"):
 			hud.call("notify", turn, "goal")
+	elif paid != "":
+		last_notice = tr("Goal complete  ·  %s") % (task_title(chain[i]) + "    " + paid)
+		var bar: Variant = world.get("hud") if world else null
+		if bar != null and (bar as Object).has_method("notify"):
+			bar.call("notify", last_notice, "goal")
 	completed.emit(i)
 	clear_receipt = null
 	if not done() and is_inside_tree():
