@@ -320,7 +320,7 @@
   {
    "id": "robot_types",
    "name": "Whole Family",
-   "desc": "Build 5 different kinds of robot.",
+   "desc": "Build every kind of robot.",
    "icon": "swarm",
    "cond": {
     "type": "codex",
@@ -535,7 +535,7 @@
   {
    "id": "landmarks_all",
    "name": "Sightseer",
-   "desc": "Visit 9 different kinds of landmark.",
+   "desc": "Visit every kind of landmark.",
    "icon": "map",
    "cond": {
     "type": "codex",
