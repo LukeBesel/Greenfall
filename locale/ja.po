@@ -2599,6 +2599,530 @@ msgstr "フックをかける"
 msgid "That one goes on later."
 msgstr "それをのせるのは、もっとあと。"
 
+#: planet/planets/tidewell/fun_chess.gd:192
+msgid "open the bottle"
+msgstr "瓶を開ける"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Something over there went clink."
+msgstr "あっちで何かがカチンと鳴った。"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Was it me?"
+msgstr "もしかして、自分？"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Not this time."
+msgstr "今回はちがうよ。"
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "That clink again. I thought they had stopped writing."
+msgstr "またあのカチンという音。手紙はもう終わったのかと思ってた。"
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "Maybe the sea is slow."
+msgstr "海がのんびりしてるのかも。"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Clink. That's number twelve."
+msgstr "カチン。これで12本目。"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Is it Hedda or Jory?"
+msgstr "ヘッダかな、ジョリーかな？"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "It's Jory's turn."
+msgstr "ジョリーの番だよ。"
+
+#: planet/planets/tidewell/fun_chess.gd:360
+msgid "The board from the letter is still standing at %s."
+msgstr "手紙に出てきた盤は、まだ%sにある。"
+
+#: planet/planets/tidewell/fun_chess.gd:362
+msgid "Six bottles so far. The sea takes its time with the rest."
+msgstr "瓶はこれで6本。残りは、海がゆっくり運んでくる。"
+
+#: planet/planets/tidewell/fun_chess.gd:364
+msgid "That was the last bottle. The next move is yours, at %s."
+msgstr "これが最後の瓶だった。次の一手はきみの番。場所は%s。"
+
+#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+msgid "make the last move"
+msgstr "最後の一手を指す"
+
+#: planet/planets/tidewell/fun_chess.gd:627
+msgid "read the note in the duck"
+msgstr "アヒルの中のメモを読む"
+
+#: planet/planets/tidewell/fun_chess.gd:629
+msgid "read Hedda's note again"
+msgstr "ヘッダのメモをもう一度読む"
+
+#: planet/planets/tidewell/fun_chess.gd:630
+msgid "look at the chess board"
+msgstr "チェス盤を見る"
+
+#: planet/planets/tidewell/fun_chess.gd:645
+msgid "IN THE DUCK"
+msgstr "アヒルの中"
+
+#: planet/planets/tidewell/fun_chess.gd:650
+msgid "THE BOARD"
+msgstr "チェス盤"
+
+#: planet/planets/tidewell/fun_chess.gd:655
+msgid "White has won"
+msgstr "白の勝ち"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "White to move"
+msgstr "白の番"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "Black to move"
+msgstr "黒の番"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "So who won?"
+msgstr "それで、どっちが勝ったの？"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "Both of them, I think."
+msgstr "ふたりとも、だと思う。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid "White pawn to e4"
+msgstr "白のポーン、e4へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid ""
+"Jory,\n"
+"\n"
+"this is not a letter. We are not speaking. It is a move.\n"
+"\n"
+"The board is still on its crate at Corran Rig, where you walked off in the middle of Sunday. The rig crew will move the pieces for us. They made them, so be polite.\n"
+"\n"
+"My second knight is missing. I am using a rubber duck until somebody owns up.\n"
+"\n"
+"Hedda, Tern Light"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"これは手紙ではありません。わたしたちは口をきいていないのだから。これは、ただの一手です。\n"
+"\n"
+"盤はまだCorranのリグの木箱の上。日曜日の途中で、あなたが出ていったあの場所です。駒はリグの人たちが動かしてくれます。駒を作ったのもあの人たちだから、失礼のないように。\n"
+"\n"
+"わたしのナイトがひとつ足りません。誰かが白状するまで、ゴムのアヒルを使います。\n"
+"\n"
+"アジサシの灯り ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid "Black pawn to e5"
+msgstr "黒のポーン、e5へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid ""
+"Hedda,\n"
+"\n"
+"I did not walk off. I left, slowly, with my hat on.\n"
+"\n"
+"My pawn is standing right in front of yours, so that it can't get any ideas.\n"
+"\n"
+"I know nothing about a knight. And I have thrown your bottle back in the sea. I don't keep letters from people I'm not speaking to.\n"
+"\n"
+"Jory, Old Ferry Dock"
+msgstr ""
+"ヘッダへ\n"
+"\n"
+"出ていったんじゃない。帰ったんだ。ゆっくりと、帽子をかぶって。\n"
+"\n"
+"こっちのポーンは、そっちのポーンの真正面に立っている。おかしな気を起こさせないためだ。\n"
+"\n"
+"ナイトのことなど何も知らない。それから、瓶は海に投げ返しておいた。口をきいていない相手の手紙は、取っておかない主義だ。\n"
+"\n"
+"古い渡し場 ジョリー"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid "White knight to f3"
+msgstr "白のナイト、f3へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid ""
+"Jory,\n"
+"\n"
+"then yours goes back in the sea too. Now we are even.\n"
+"\n"
+"This is the knight I still have. It is looking at your pawn. It doesn't think much of it.\n"
+"\n"
+"Your bottle took five months. The mail boat takes a day. But then Olga would know that we write, and we don't.\n"
+"\n"
+"Hedda"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"それなら、あなたの瓶も海に返します。これでおあいこ。\n"
+"\n"
+"これは、まだ手元にあるほうのナイトです。あなたのポーンを見ています。たいした相手だとは思っていないようです。\n"
+"\n"
+"あなたの瓶は5か月かかりました。郵便船なら1日です。でもそれだと、わたしたちが手紙を書いているとオルガに知られてしまう。書いてなんかいないのに。\n"
+"\n"
+"ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid "Black pawn to d6"
+msgstr "黒のポーン、d6へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid ""
+"Hedda,\n"
+"\n"
+"this pawn looks after the other pawn. That is called a plan. You should get one.\n"
+"\n"
+"I thought about it all autumn. I also painted the dock, so don't imagine I was only thinking about you.\n"
+"\n"
+"There was a crab in your bottle. It seemed glad to be out of the conversation.\n"
+"\n"
+"Jory"
+msgstr ""
+"ヘッダへ\n"
+"\n"
+"このポーンは、もうひとつのポーンを守っている。これを作戦という。そっちもひとつ持つといい。\n"
+"\n"
+"秋のあいだずっと考えていた。渡し場のペンキも塗ったから、そっちのことばかり考えていたとは思わないように。\n"
+"\n"
+"瓶の中にカニがいた。この会話から抜けられて、ほっとした様子だった。\n"
+"\n"
+"ジョリー"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid "White bishop to c4"
+msgstr "白のビショップ、c4へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid ""
+"Jory,\n"
+"\n"
+"my bishop has a lovely view of your king from there.\n"
+"\n"
+"The crab was a present. You're welcome.\n"
+"\n"
+"I have looked at your dock through the telescope. You missed a bit, on the left, behind the ladder. I was not looking for you. You were just in front of it. On Tuesday you waved.\n"
+"\n"
+"Hedda"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"わたしのビショップからは、あなたのキングがとてもよく見えます。\n"
+"\n"
+"カニは贈り物です。お礼はいりません。\n"
+"\n"
+"望遠鏡であなたの渡し場を見ました。左側の、はしごの裏に塗り残しがあります。あなたを探していたわけではありません。たまたま前に立っていただけ。火曜日に、手をふりましたね。\n"
+"\n"
+"ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid "Black bishop to g4"
+msgstr "黒のビショップ、g4へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid ""
+"Hedda,\n"
+"\n"
+"now your knight can't move, because your queen is standing behind it. I read about it in a book. You could try one, instead of other people's docks.\n"
+"\n"
+"I have painted the bit behind the ladder. It needed doing anyway.\n"
+"\n"
+"That was not a wave. That was a wasp.\n"
+"\n"
+"Jory"
+msgstr ""
+"ヘッダへ\n"
+"\n"
+"これでそっちのナイトは動けない。後ろにクイーンが立っているからだ。本で読んだ。人の渡し場をのぞくかわりに、本でも読んでみるといい。\n"
+"\n"
+"はしごの裏は塗っておいた。どうせやるつもりだった。\n"
+"\n"
+"あれは手をふったんじゃない。ハチがいたんだ。\n"
+"\n"
+"ジョリー"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid "White duck to c3"
+msgstr "白のアヒル、c3へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid ""
+"Jory,\n"
+"\n"
+"the duck has moved. The crew say it squeaked when it landed. They are very fond of it. That makes four years, and still nobody has owned up.\n"
+"\n"
+"It was a long winter. Not many boats come past the light now. I counted two, and one of them was a door.\n"
+"\n"
+"I saw the wasp again on Tuesday. I waved back at it.\n"
+"\n"
+"Hedda"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"アヒルが動きました。置いたとき、キュッと鳴いたそうです。リグの人たちは、あのアヒルが大好きです。これで4年。まだ誰も白状しません。\n"
+"\n"
+"長い冬でした。この灯りの前を通る船は、もうあまりありません。数えたら2そう。そのうち1そうはドアでした。\n"
+"\n"
+"火曜日に、またあのハチを見ました。わたしも手をふり返しておきました。\n"
+"\n"
+"ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid "Black pawn to g6"
+msgstr "黒のポーン、g6へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid ""
+"Hedda,\n"
+"\n"
+"it is a small move. I had a better one, but I spilled tea on it.\n"
+"\n"
+"The dock is quiet. In the evenings I play your side as well, to see what you will do. You never do it.\n"
+"\n"
+"I have looked in the rules. There is nothing in them about ducks. I looked twice, because I had the time.\n"
+"\n"
+"The wasp says hello.\n"
+"\n"
+"Jory"
+msgstr ""
+"ヘッダへ\n"
+"\n"
+"小さな一手だ。もっといい手があったが、お茶をこぼしてしまった。\n"
+"\n"
+"渡し場は静かだ。夜はそっちの駒も動かして、次にどう来るかを考えている。その通りに来たことは一度もない。\n"
+"\n"
+"規則も調べた。アヒルのことは何も書いていない。時間があったから、2回調べた。\n"
+"\n"
+"ハチがよろしくと言っている。\n"
+"\n"
+"ジョリー"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid "White knight takes the pawn on e5"
+msgstr "白のナイト、e5のポーンを取る"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid ""
+"Jory,\n"
+"\n"
+"yes, I know what was standing behind that knight. Yes, I looked. No, I have not been drinking the lamp oil.\n"
+"\n"
+"I expect you will have something to say about this. Please use a big bottle.\n"
+"\n"
+"Hedda"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"ええ、あのナイトの後ろに何が立っていたかは知っています。ええ、ちゃんと見ました。いいえ、ランプの油を飲んだりはしていません。\n"
+"\n"
+"きっと言いたいことがあるでしょう。大きな瓶を使ってください。\n"
+"\n"
+"ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid "Black bishop takes the QUEEN on d1"
+msgstr "黒のビショップ、d1の「クイーン」を取る"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid ""
+"HEDDA!\n"
+"\n"
+"Your queen! I read your letter eleven times to be sure. Then I ran round the dock. Then I told everybody. There are only four of us left, so it didn't take long.\n"
+"\n"
+"Seven years I have waited for this. I shall be unbearable.\n"
+"\n"
+"Are you all right, though? It isn't like you. If you are ill, light the lamp twice. I'll be looking.\n"
+"\n"
+"Jory"
+msgstr ""
+"ヘッダ！\n"
+"\n"
+"クイーンだぞ！間違いないかと、手紙を11回読んだ。それから渡し場を走ってひと回りした。それから全員に話した。もう4人しか残っていないから、すぐ終わった。\n"
+"\n"
+"7年間、これを待っていた。しばらくは手がつけられないほど自慢するつもりだ。\n"
+"\n"
+"ところで、大丈夫なのか？ らしくない手だ。もし具合が悪いなら、灯りを2回つけてくれ。見ているから。\n"
+"\n"
+"ジョリー"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid "White bishop takes the pawn on f7. Check."
+msgstr "白のビショップ、f7のポーンを取る。チェック。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid ""
+"Jory,\n"
+"\n"
+"I am not ill. But I lit the lamp twice, to see if you really would be looking. You were on the dock before I got to the window.\n"
+"\n"
+"Now count the squares your king can go to. Take your time. It won't take much.\n"
+"\n"
+"They have written to me about the last ferry. I told them I can't leave. I am in the middle of a game.\n"
+"\n"
+"Hedda"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"具合は悪くありません。でも、灯りは2回つけました。本当に見ているのか、確かめたくて。わたしが窓に着くより先に、あなたはもう渡し場に出ていました。\n"
+"\n"
+"さあ、あなたのキングが行けるマスを数えてみて。ゆっくりどうぞ。そんなに時間はかからないはず。\n"
+"\n"
+"最後の渡し船のことで手紙が来ました。わたしは行けませんと答えました。勝負の途中ですから。\n"
+"\n"
+"ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid "Black king to e7"
+msgstr "黒のキング、e7へ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid ""
+"Hedda,\n"
+"\n"
+"it is the only square I have. I counted for a week and it stayed one.\n"
+"\n"
+"I can see your next move. I think I saw it when I took the queen. You will make it, and then the game is over, and I have no reason to go and look at the water in the morning.\n"
+"\n"
+"So here is your knight. I took it that Sunday, so that you would have to write and ask for it back. You did, for nine years. I copied out every letter before I threw it in.\n"
+"\n"
+"It is your move. There is no hurry.\n"
+"\n"
+"Jory"
+msgstr ""
+"ヘッダへ\n"
+"\n"
+"行けるマスはここしかない。1週間数えたが、ずっとひとつのままだった。\n"
+"\n"
+"次の手はわかっている。クイーンを取ったときには、もう見えていたと思う。その手が来れば勝負は終わりだ。そうしたら、朝、海を見に行く理由がなくなる。\n"
+"\n"
+"だから、ナイトを返す。あの日曜日に持って帰った。返してくれと、手紙を書いてもらいたかったからだ。そのとおり、9年も書いてくれた。手紙は海に投げる前に、全部書き写してある。\n"
+"\n"
+"そっちの番だ。急がなくていい。\n"
+"\n"
+"ジョリー"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid "White duck to d5. Checkmate."
+msgstr "白のアヒル、d5へ。チェックメイト。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid ""
+"Jory,\n"
+"\n"
+"I have had this move ready since you took my queen. I never sent it. If I win, you stop writing.\n"
+"\n"
+"I knew about the knight. It was sticking out of your pocket.\n"
+"\n"
+"They have put us on the ferry on Friday, and I asked for the seat next to yours. Bring the letters. I'll bring something to talk about that isn't chess.\n"
+"\n"
+"Whoever finds this: I put the pieces back to the start, so that you had to read it all first. I hope you made the move for me. I would like to have won.\n"
+"\n"
+"Hedda"
+msgstr ""
+"ジョリーへ\n"
+"\n"
+"この手は、あなたがクイーンを取ったときから用意してありました。でも、送りませんでした。わたしが勝ったら、あなたは手紙をやめてしまうから。\n"
+"\n"
+"ナイトのことは知っていました。あなたのポケットから、はみ出していましたよ。\n"
+"\n"
+"わたしたちは金曜日の渡し船に乗ることになりました。席はあなたの隣をお願いしておきました。手紙を持ってきてください。わたしは、チェスではない話を何か持っていきます。\n"
+"\n"
+"これを見つけた人へ。駒は最初の位置に戻しておきました。先に全部読んでもらいたかったのです。わたしの代わりに、最後の一手を指してくれたでしょうか。勝ってみたかったのです。\n"
+"\n"
+"ヘッダ"
+
+#: planet/planets/tidewell/fun_chess_words.gd:37
+msgid ""
+"A chess board on a crate, all set up. The pieces are caps, nuts, taps and spark plugs. One white knight is a rubber duck.\n"
+"\n"
+"Nobody has moved yet."
+msgstr ""
+"木箱の上のチェス盤。駒は全部並んでいる。駒は、瓶のふた、ナット、蛇口、点火プラグ。白のナイトのひとつは、ゴムのアヒルだ。\n"
+"\n"
+"まだ誰も動かしていない。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:38
+msgid "One white pawn has gone forward. It looks lonely."
+msgstr "白のポーンがひとつ、前に出た。さびしそうだ。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:39
+msgid "Two bottle caps, nose to nose. Neither of them is going to say sorry first."
+msgstr "瓶のふたがふたつ、向かい合っている。どちらも、先にあやまる気はなさそうだ。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:40
+msgid "A white knight is out. It is a tap. It is a very good tap."
+msgstr "白のナイトが出てきた。蛇口だ。とてもいい蛇口だ。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:41
+msgid "Black has a plan now. It is two bottle caps."
+msgstr "黒に作戦ができた。瓶のふた、ふたつ分の作戦だ。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:42
+msgid "The white bishop is staring down the whole board at Black's king."
+msgstr "白のビショップが、盤のはるか向こうから黒のキングをじっと見ている。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:43
+msgid "Black's bishop is leaning on the white knight. The white queen stands right behind it."
+msgstr "黒のビショップが白のナイトをにらんでいる。そのすぐ後ろに、白のクイーンが立っている。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:44
+msgid "The duck has moved. It sits on c3 as if it had always been a horse."
+msgstr "アヒルが動いた。ずっと前から馬だったような顔で、c3に座っている。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:45
+msgid "A small move for Black. There is a tea stain on g6."
+msgstr "黒の小さな一手。g6にお茶のしみがある。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:46
+msgid "The white knight has jumped away and left the white queen standing there. That can't be right."
+msgstr "白のナイトが、白のクイーンを残して跳んでいった。そんなはずはない。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:47
+msgid "The white queen lies beside the board. It takes a moment to see that White isn't worried."
+msgstr "白のクイーンは盤の横にいる。しばらく見ていると、白があわてていないことに気づく。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:48
+msgid "Check. Black's king has one square left. Count them again: one."
+msgstr "チェック。黒のキングが行けるマスは、あとひとつ。もう一度数えても、ひとつ。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:49
+msgid ""
+"Black's king stands on e7. There is nothing left to do but win.\n"
+"\n"
+"The duck is looking at d5."
+msgstr ""
+"黒のキングはe7にいる。あとは勝つだけだ。\n"
+"\n"
+"アヒルがd5を見ている。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:50
+msgid ""
+"Checkmate, by a duck.\n"
+"\n"
+"Black's king is lying down. It doesn't look unhappy about it."
+msgstr ""
+"アヒルのチェックメイト。\n"
+"\n"
+"黒のキングが横になっている。残念そうには見えない。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:55
+msgid "On the slate: \"Waiting for the post.\""
+msgstr "石板には「郵便待ち」と書いてある。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:59
+msgid "On the slate: \"No bottle yet from %s.\""
+msgstr "石板には「まだ瓶が来ない場所：%s」と書いてある。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:63
+msgid "BOTTLE %d OF %d"
+msgstr "瓶 %d / %d"
+
 #: planet/planets/tidewell/grove_run.gd:353
 msgid "%s   plant the mangrove"
 msgstr "%s   マングローブを植える"

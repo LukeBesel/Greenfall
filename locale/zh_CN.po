@@ -2599,6 +2599,530 @@ msgstr "挂上吊钩"
 msgid "That one goes on later."
 msgstr "那一块要晚点再装。"
 
+#: planet/planets/tidewell/fun_chess.gd:192
+msgid "open the bottle"
+msgstr "打开瓶子"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Something over there went clink."
+msgstr "那边有什么东西叮了一声。"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Was it me?"
+msgstr "是我吗？"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Not this time."
+msgstr "这次不是。"
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "That clink again. I thought they had stopped writing."
+msgstr "又是那个叮声。我还以为他们不写了。"
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "Maybe the sea is slow."
+msgstr "也许是海太慢了。"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Clink. That's number twelve."
+msgstr "叮。这是第十二个。"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Is it Hedda or Jory?"
+msgstr "是赫达还是乔里？"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "It's Jory's turn."
+msgstr "轮到乔里了。"
+
+#: planet/planets/tidewell/fun_chess.gd:360
+msgid "The board from the letter is still standing at %s."
+msgstr "信里说的棋盘还在%s。"
+
+#: planet/planets/tidewell/fun_chess.gd:362
+msgid "Six bottles so far. The sea takes its time with the rest."
+msgstr "目前有六个瓶子。剩下的，大海会慢慢送来。"
+
+#: planet/planets/tidewell/fun_chess.gd:364
+msgid "That was the last bottle. The next move is yours, at %s."
+msgstr "这是最后一个瓶子。下一步由你来走，在%s。"
+
+#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+msgid "make the last move"
+msgstr "走最后一步"
+
+#: planet/planets/tidewell/fun_chess.gd:627
+msgid "read the note in the duck"
+msgstr "读鸭子里的便条"
+
+#: planet/planets/tidewell/fun_chess.gd:629
+msgid "read Hedda's note again"
+msgstr "再读一遍赫达的便条"
+
+#: planet/planets/tidewell/fun_chess.gd:630
+msgid "look at the chess board"
+msgstr "看看棋盘"
+
+#: planet/planets/tidewell/fun_chess.gd:645
+msgid "IN THE DUCK"
+msgstr "鸭子里"
+
+#: planet/planets/tidewell/fun_chess.gd:650
+msgid "THE BOARD"
+msgstr "棋盘"
+
+#: planet/planets/tidewell/fun_chess.gd:655
+msgid "White has won"
+msgstr "白方赢了"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "White to move"
+msgstr "轮到白方"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "Black to move"
+msgstr "轮到黑方"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "So who won?"
+msgstr "所以是谁赢了？"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "Both of them, I think."
+msgstr "我觉得，两个都赢了。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid "White pawn to e4"
+msgstr "白兵走到 e4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid ""
+"Jory,\n"
+"\n"
+"this is not a letter. We are not speaking. It is a move.\n"
+"\n"
+"The board is still on its crate at Corran Rig, where you walked off in the middle of Sunday. The rig crew will move the pieces for us. They made them, so be polite.\n"
+"\n"
+"My second knight is missing. I am using a rubber duck until somebody owns up.\n"
+"\n"
+"Hedda, Tern Light"
+msgstr ""
+"乔里：\n"
+"\n"
+"这不是信。我们现在不说话。这是一步棋。\n"
+"\n"
+"棋盘还在 Corran 平台的箱子上，就是那个星期天你下到一半走掉的地方。平台上的人会替我们走棋。棋子是他们做的，所以客气点。\n"
+"\n"
+"我的第二个马不见了。在有人承认之前，我先用一只橡皮鸭。\n"
+"\n"
+"燕鸥灯 赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid "Black pawn to e5"
+msgstr "黑兵走到 e5"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid ""
+"Hedda,\n"
+"\n"
+"I did not walk off. I left, slowly, with my hat on.\n"
+"\n"
+"My pawn is standing right in front of yours, so that it can't get any ideas.\n"
+"\n"
+"I know nothing about a knight. And I have thrown your bottle back in the sea. I don't keep letters from people I'm not speaking to.\n"
+"\n"
+"Jory, Old Ferry Dock"
+msgstr ""
+"赫达：\n"
+"\n"
+"我没有走掉。我是离开的，慢慢地，还戴好了帽子。\n"
+"\n"
+"我的兵就站在你的兵正对面，免得它打什么主意。\n"
+"\n"
+"马的事我一点也不知道。还有，你的瓶子我已经扔回海里了。不说话的人写来的信，我不留。\n"
+"\n"
+"旧渡口 乔里"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid "White knight to f3"
+msgstr "白马走到 f3"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid ""
+"Jory,\n"
+"\n"
+"then yours goes back in the sea too. Now we are even.\n"
+"\n"
+"This is the knight I still have. It is looking at your pawn. It doesn't think much of it.\n"
+"\n"
+"Your bottle took five months. The mail boat takes a day. But then Olga would know that we write, and we don't.\n"
+"\n"
+"Hedda"
+msgstr ""
+"乔里：\n"
+"\n"
+"那你的瓶子也回海里去。这下扯平了。\n"
+"\n"
+"这是我还剩下的那个马。它正看着你的兵。它觉得那兵不怎么样。\n"
+"\n"
+"你的瓶子漂了五个月。邮船只要一天。可那样奥尔加就会知道我们在写信，而我们没有在写。\n"
+"\n"
+"赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid "Black pawn to d6"
+msgstr "黑兵走到 d6"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid ""
+"Hedda,\n"
+"\n"
+"this pawn looks after the other pawn. That is called a plan. You should get one.\n"
+"\n"
+"I thought about it all autumn. I also painted the dock, so don't imagine I was only thinking about you.\n"
+"\n"
+"There was a crab in your bottle. It seemed glad to be out of the conversation.\n"
+"\n"
+"Jory"
+msgstr ""
+"赫达：\n"
+"\n"
+"这个兵照应着另一个兵。这叫计划。你也该弄一个。\n"
+"\n"
+"我想了整整一个秋天。码头我也刷了漆，所以别以为我光想着你。\n"
+"\n"
+"你的瓶子里有只螃蟹。它好像很高兴不用再听我们说话了。\n"
+"\n"
+"乔里"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid "White bishop to c4"
+msgstr "白象走到 c4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid ""
+"Jory,\n"
+"\n"
+"my bishop has a lovely view of your king from there.\n"
+"\n"
+"The crab was a present. You're welcome.\n"
+"\n"
+"I have looked at your dock through the telescope. You missed a bit, on the left, behind the ladder. I was not looking for you. You were just in front of it. On Tuesday you waved.\n"
+"\n"
+"Hedda"
+msgstr ""
+"乔里：\n"
+"\n"
+"从那里看你的王，我的象视野好极了。\n"
+"\n"
+"螃蟹是礼物。不客气。\n"
+"\n"
+"我用望远镜看了你的码头。左边梯子后面有一块你漏刷了。我不是在找你。你只是刚好站在前面。星期二你挥了手。\n"
+"\n"
+"赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid "Black bishop to g4"
+msgstr "黑象走到 g4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid ""
+"Hedda,\n"
+"\n"
+"now your knight can't move, because your queen is standing behind it. I read about it in a book. You could try one, instead of other people's docks.\n"
+"\n"
+"I have painted the bit behind the ladder. It needed doing anyway.\n"
+"\n"
+"That was not a wave. That was a wasp.\n"
+"\n"
+"Jory"
+msgstr ""
+"赫达：\n"
+"\n"
+"现在你的马动不了了，因为你的后就站在它后面。我是从书上看来的。你也可以看看书，别老看别人的码头。\n"
+"\n"
+"梯子后面那块我刷好了。反正本来就该刷。\n"
+"\n"
+"那不是挥手。那是有只黄蜂。\n"
+"\n"
+"乔里"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid "White duck to c3"
+msgstr "白鸭走到 c3"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid ""
+"Jory,\n"
+"\n"
+"the duck has moved. The crew say it squeaked when it landed. They are very fond of it. That makes four years, and still nobody has owned up.\n"
+"\n"
+"It was a long winter. Not many boats come past the light now. I counted two, and one of them was a door.\n"
+"\n"
+"I saw the wasp again on Tuesday. I waved back at it.\n"
+"\n"
+"Hedda"
+msgstr ""
+"乔里：\n"
+"\n"
+"鸭子走了一步。平台上的人说，它落下时吱地叫了一声。他们很喜欢它。已经四年了，还是没有人承认。\n"
+"\n"
+"这个冬天很长。现在很少有船从灯前经过了。我数到两艘，其中一艘是一扇门。\n"
+"\n"
+"星期二我又看见那只黄蜂了。我也朝它挥了手。\n"
+"\n"
+"赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid "Black pawn to g6"
+msgstr "黑兵走到 g6"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid ""
+"Hedda,\n"
+"\n"
+"it is a small move. I had a better one, but I spilled tea on it.\n"
+"\n"
+"The dock is quiet. In the evenings I play your side as well, to see what you will do. You never do it.\n"
+"\n"
+"I have looked in the rules. There is nothing in them about ducks. I looked twice, because I had the time.\n"
+"\n"
+"The wasp says hello.\n"
+"\n"
+"Jory"
+msgstr ""
+"赫达：\n"
+"\n"
+"这是一小步。我本来有更好的一步，可是把茶洒在上面了。\n"
+"\n"
+"码头很安静。晚上我也替你那边下，看看你会怎么走。你从来不那么走。\n"
+"\n"
+"我查了规则。里面没有提到鸭子。我查了两遍，因为有的是时间。\n"
+"\n"
+"黄蜂向你问好。\n"
+"\n"
+"乔里"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid "White knight takes the pawn on e5"
+msgstr "白马吃掉 e5 的兵"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid ""
+"Jory,\n"
+"\n"
+"yes, I know what was standing behind that knight. Yes, I looked. No, I have not been drinking the lamp oil.\n"
+"\n"
+"I expect you will have something to say about this. Please use a big bottle.\n"
+"\n"
+"Hedda"
+msgstr ""
+"乔里：\n"
+"\n"
+"对，我知道那个马后面站着谁。对，我看过了。没有，我没有喝灯油。\n"
+"\n"
+"我想你对这一步会有话要说。请用个大瓶子。\n"
+"\n"
+"赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid "Black bishop takes the QUEEN on d1"
+msgstr "黑象吃掉 d1 的“后”"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid ""
+"HEDDA!\n"
+"\n"
+"Your queen! I read your letter eleven times to be sure. Then I ran round the dock. Then I told everybody. There are only four of us left, so it didn't take long.\n"
+"\n"
+"Seven years I have waited for this. I shall be unbearable.\n"
+"\n"
+"Are you all right, though? It isn't like you. If you are ill, light the lamp twice. I'll be looking.\n"
+"\n"
+"Jory"
+msgstr ""
+"赫达！\n"
+"\n"
+"你的后！你的信我读了十一遍才敢相信。然后我绕着码头跑了一圈。然后我告诉了所有人。我们只剩四个人了，所以没花多久。\n"
+"\n"
+"这一天我等了七年。我会得意得让人受不了。\n"
+"\n"
+"不过，你还好吗？这不像你。要是你病了，就把灯点亮两次。我会看着的。\n"
+"\n"
+"乔里"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid "White bishop takes the pawn on f7. Check."
+msgstr "白象吃掉 f7 的兵。将军。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid ""
+"Jory,\n"
+"\n"
+"I am not ill. But I lit the lamp twice, to see if you really would be looking. You were on the dock before I got to the window.\n"
+"\n"
+"Now count the squares your king can go to. Take your time. It won't take much.\n"
+"\n"
+"They have written to me about the last ferry. I told them I can't leave. I am in the middle of a game.\n"
+"\n"
+"Hedda"
+msgstr ""
+"乔里：\n"
+"\n"
+"我没有生病。不过我把灯点亮了两次，想看看你是不是真的在看。我还没走到窗前，你已经在码头上了。\n"
+"\n"
+"现在数数你的王能走到哪些格子。慢慢来。用不了多久的。\n"
+"\n"
+"他们写信跟我说了最后一班渡船的事。我说我走不开。我正下着一盘棋呢。\n"
+"\n"
+"赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid "Black king to e7"
+msgstr "黑王走到 e7"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid ""
+"Hedda,\n"
+"\n"
+"it is the only square I have. I counted for a week and it stayed one.\n"
+"\n"
+"I can see your next move. I think I saw it when I took the queen. You will make it, and then the game is over, and I have no reason to go and look at the water in the morning.\n"
+"\n"
+"So here is your knight. I took it that Sunday, so that you would have to write and ask for it back. You did, for nine years. I copied out every letter before I threw it in.\n"
+"\n"
+"It is your move. There is no hurry.\n"
+"\n"
+"Jory"
+msgstr ""
+"赫达：\n"
+"\n"
+"我只剩这一格可走。我数了一个星期，还是只有一格。\n"
+"\n"
+"你的下一步我看得见。大概在吃掉后的时候，我就看见了。你会走那一步，然后棋就下完了，我早上也就没有理由去看海了。\n"
+"\n"
+"所以，这是你的马。那个星期天是我拿走的，这样你就得写信来要。你真的写了，写了九年。每封信扔回海里之前，我都抄了一份。\n"
+"\n"
+"该你走了。不着急。\n"
+"\n"
+"乔里"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid "White duck to d5. Checkmate."
+msgstr "白鸭走到 d5。将死。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid ""
+"Jory,\n"
+"\n"
+"I have had this move ready since you took my queen. I never sent it. If I win, you stop writing.\n"
+"\n"
+"I knew about the knight. It was sticking out of your pocket.\n"
+"\n"
+"They have put us on the ferry on Friday, and I asked for the seat next to yours. Bring the letters. I'll bring something to talk about that isn't chess.\n"
+"\n"
+"Whoever finds this: I put the pieces back to the start, so that you had to read it all first. I hope you made the move for me. I would like to have won.\n"
+"\n"
+"Hedda"
+msgstr ""
+"乔里：\n"
+"\n"
+"从你吃掉我的后那天起，这一步我就准备好了。我一直没有寄出去。我要是赢了，你就不写信了。\n"
+"\n"
+"马的事我早就知道。它从你口袋里露出来了。\n"
+"\n"
+"他们把我们安排在星期五的渡船上，我要了你旁边的座位。把那些信带上。我会带点别的话题，不谈棋。\n"
+"\n"
+"致找到这张纸的人：我把棋子摆回了开局，这样你得先把信都读完。希望你替我走了这一步。我还是挺想赢的。\n"
+"\n"
+"赫达"
+
+#: planet/planets/tidewell/fun_chess_words.gd:37
+msgid ""
+"A chess board on a crate, all set up. The pieces are caps, nuts, taps and spark plugs. One white knight is a rubber duck.\n"
+"\n"
+"Nobody has moved yet."
+msgstr ""
+"箱子上摆着一副国际象棋，棋子都放好了。棋子是瓶盖、螺母、水龙头和火花塞。有一个白马是橡皮鸭。\n"
+"\n"
+"还没有人走过棋。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:38
+msgid "One white pawn has gone forward. It looks lonely."
+msgstr "一个白兵向前走了。它看起来有点孤单。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:39
+msgid "Two bottle caps, nose to nose. Neither of them is going to say sorry first."
+msgstr "两个瓶盖，脸对着脸。谁都不肯先道歉。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:40
+msgid "A white knight is out. It is a tap. It is a very good tap."
+msgstr "一个白马出来了。它是水龙头。是个很好的水龙头。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:41
+msgid "Black has a plan now. It is two bottle caps."
+msgstr "黑方现在有计划了。计划就是两个瓶盖。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:42
+msgid "The white bishop is staring down the whole board at Black's king."
+msgstr "白象隔着整个棋盘，死死盯着黑王。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:43
+msgid "Black's bishop is leaning on the white knight. The white queen stands right behind it."
+msgstr "黑象压着白马。白后就站在它后面。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:44
+msgid "The duck has moved. It sits on c3 as if it had always been a horse."
+msgstr "鸭子走了一步。它坐在 c3 上，好像自己一直都是匹马。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:45
+msgid "A small move for Black. There is a tea stain on g6."
+msgstr "黑方走了一小步。g6 上有一块茶渍。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:46
+msgid "The white knight has jumped away and left the white queen standing there. That can't be right."
+msgstr "白马跳开了，把白后留在了那里。这不对劲吧。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:47
+msgid "The white queen lies beside the board. It takes a moment to see that White isn't worried."
+msgstr "白后躺在棋盘旁边。要看一会儿才会发现，白方一点也不担心。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:48
+msgid "Check. Black's king has one square left. Count them again: one."
+msgstr "将军。黑王只剩一格可走。再数一遍：一格。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:49
+msgid ""
+"Black's king stands on e7. There is nothing left to do but win.\n"
+"\n"
+"The duck is looking at d5."
+msgstr ""
+"黑王站在 e7。现在只剩一件事：赢。\n"
+"\n"
+"鸭子正看着 d5。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:50
+msgid ""
+"Checkmate, by a duck.\n"
+"\n"
+"Black's king is lying down. It doesn't look unhappy about it."
+msgstr ""
+"将死，是鸭子干的。\n"
+"\n"
+"黑王躺下了。它看起来并没有不高兴。"
+
+#: planet/planets/tidewell/fun_chess_words.gd:55
+msgid "On the slate: \"Waiting for the post.\""
+msgstr "石板上写着：“等邮件。”"
+
+#: planet/planets/tidewell/fun_chess_words.gd:59
+msgid "On the slate: \"No bottle yet from %s.\""
+msgstr "石板上写着：“还没有瓶子来的地方：%s。”"
+
+#: planet/planets/tidewell/fun_chess_words.gd:63
+msgid "BOTTLE %d OF %d"
+msgstr "瓶子 %d / %d"
+
 #: planet/planets/tidewell/grove_run.gd:353
 msgid "%s   plant the mangrove"
 msgstr "%s   种下红树"

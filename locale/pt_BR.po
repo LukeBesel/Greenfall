@@ -2599,6 +2599,530 @@ msgstr "enganchar"
 msgid "That one goes on later."
 msgstr "Essa peça vai depois."
 
+#: planet/planets/tidewell/fun_chess.gd:192
+msgid "open the bottle"
+msgstr "abrir a garrafa"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Something over there went clink."
+msgstr "Alguma coisa tilintou ali."
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Was it me?"
+msgstr "Fui eu?"
+
+#: planet/planets/tidewell/fun_chess.gd:319
+msgid "Not this time."
+msgstr "Desta vez não."
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "That clink again. I thought they had stopped writing."
+msgstr "Aquele tilintar de novo. Achei que eles tinham parado de escrever."
+
+#: planet/planets/tidewell/fun_chess.gd:320
+msgid "Maybe the sea is slow."
+msgstr "Talvez o mar seja lento."
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Clink. That's number twelve."
+msgstr "Tlim. É a número doze."
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "Is it Hedda or Jory?"
+msgstr "É de Hedda ou de Jory?"
+
+#: planet/planets/tidewell/fun_chess.gd:321
+msgid "It's Jory's turn."
+msgstr "É a vez de Jory."
+
+#: planet/planets/tidewell/fun_chess.gd:360
+msgid "The board from the letter is still standing at %s."
+msgstr "O tabuleiro da carta continua no lugar: %s."
+
+#: planet/planets/tidewell/fun_chess.gd:362
+msgid "Six bottles so far. The sea takes its time with the rest."
+msgstr "Seis garrafas até agora. Com as outras, o mar não tem pressa."
+
+#: planet/planets/tidewell/fun_chess.gd:364
+msgid "That was the last bottle. The next move is yours, at %s."
+msgstr "Essa foi a última garrafa. O próximo lance é seu: %s."
+
+#: planet/planets/tidewell/fun_chess.gd:625 planet/planets/tidewell/fun_chess.gd:910
+msgid "make the last move"
+msgstr "fazer o último lance"
+
+#: planet/planets/tidewell/fun_chess.gd:627
+msgid "read the note in the duck"
+msgstr "ler o bilhete no pato"
+
+#: planet/planets/tidewell/fun_chess.gd:629
+msgid "read Hedda's note again"
+msgstr "ler de novo o bilhete de Hedda"
+
+#: planet/planets/tidewell/fun_chess.gd:630
+msgid "look at the chess board"
+msgstr "olhar o tabuleiro de xadrez"
+
+#: planet/planets/tidewell/fun_chess.gd:645
+msgid "IN THE DUCK"
+msgstr "DENTRO DO PATO"
+
+#: planet/planets/tidewell/fun_chess.gd:650
+msgid "THE BOARD"
+msgstr "O TABULEIRO"
+
+#: planet/planets/tidewell/fun_chess.gd:655
+msgid "White has won"
+msgstr "As brancas venceram"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "White to move"
+msgstr "As brancas jogam"
+
+#: planet/planets/tidewell/fun_chess.gd:656
+msgid "Black to move"
+msgstr "As pretas jogam"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "So who won?"
+msgstr "Então, quem ganhou?"
+
+#: planet/planets/tidewell/fun_chess.gd:697
+msgid "Both of them, I think."
+msgstr "Os dois, eu acho."
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid "White pawn to e4"
+msgstr "Peão branco para e4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:14
+msgid ""
+"Jory,\n"
+"\n"
+"this is not a letter. We are not speaking. It is a move.\n"
+"\n"
+"The board is still on its crate at Corran Rig, where you walked off in the middle of Sunday. The rig crew will move the pieces for us. They made them, so be polite.\n"
+"\n"
+"My second knight is missing. I am using a rubber duck until somebody owns up.\n"
+"\n"
+"Hedda, Tern Light"
+msgstr ""
+"Jory,\n"
+"\n"
+"isto não é uma carta. Nós não estamos nos falando. É um lance.\n"
+"\n"
+"O tabuleiro continua em cima do caixote na Plataforma de Corran, de onde você foi embora no meio do domingo. O pessoal da plataforma vai mover as peças para nós. Foram eles que as fizeram, então seja gentil.\n"
+"\n"
+"Meu segundo cavalo sumiu. Vou usar um pato de borracha até alguém confessar.\n"
+"\n"
+"Hedda, Luz das andorinhas-do-mar"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid "Black pawn to e5"
+msgstr "Peão preto para e5"
+
+#: planet/planets/tidewell/fun_chess_words.gd:15
+msgid ""
+"Hedda,\n"
+"\n"
+"I did not walk off. I left, slowly, with my hat on.\n"
+"\n"
+"My pawn is standing right in front of yours, so that it can't get any ideas.\n"
+"\n"
+"I know nothing about a knight. And I have thrown your bottle back in the sea. I don't keep letters from people I'm not speaking to.\n"
+"\n"
+"Jory, Old Ferry Dock"
+msgstr ""
+"Hedda,\n"
+"\n"
+"eu não fui embora assim. Eu saí, devagar e de chapéu.\n"
+"\n"
+"Meu peão está bem na frente do seu, para ele não ter ideias.\n"
+"\n"
+"Não sei nada de cavalo nenhum. E joguei a sua garrafa de volta no mar. Não guardo cartas de gente com quem não estou falando.\n"
+"\n"
+"Jory, Antigo Cais da Balsa"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid "White knight to f3"
+msgstr "Cavalo branco para f3"
+
+#: planet/planets/tidewell/fun_chess_words.gd:16
+msgid ""
+"Jory,\n"
+"\n"
+"then yours goes back in the sea too. Now we are even.\n"
+"\n"
+"This is the knight I still have. It is looking at your pawn. It doesn't think much of it.\n"
+"\n"
+"Your bottle took five months. The mail boat takes a day. But then Olga would know that we write, and we don't.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"então a sua também volta para o mar. Agora estamos quites.\n"
+"\n"
+"Este é o cavalo que ainda tenho. Ele está olhando para o seu peão. Não achou grande coisa.\n"
+"\n"
+"Sua garrafa levou cinco meses. O barco do correio leva um dia. Mas aí a Olga ia saber que a gente se escreve, e a gente não se escreve.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid "Black pawn to d6"
+msgstr "Peão preto para d6"
+
+#: planet/planets/tidewell/fun_chess_words.gd:17
+msgid ""
+"Hedda,\n"
+"\n"
+"this pawn looks after the other pawn. That is called a plan. You should get one.\n"
+"\n"
+"I thought about it all autumn. I also painted the dock, so don't imagine I was only thinking about you.\n"
+"\n"
+"There was a crab in your bottle. It seemed glad to be out of the conversation.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"este peão cuida do outro peão. Isso se chama plano. Você devia arranjar um.\n"
+"\n"
+"Pensei nisso o outono inteiro. Também pintei o cais, então não vá imaginar que eu só pensava em você.\n"
+"\n"
+"Tinha um caranguejo na sua garrafa. Pareceu contente de sair da conversa.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid "White bishop to c4"
+msgstr "Bispo branco para c4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:18
+msgid ""
+"Jory,\n"
+"\n"
+"my bishop has a lovely view of your king from there.\n"
+"\n"
+"The crab was a present. You're welcome.\n"
+"\n"
+"I have looked at your dock through the telescope. You missed a bit, on the left, behind the ladder. I was not looking for you. You were just in front of it. On Tuesday you waved.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"dali o meu bispo tem uma vista linda do seu rei.\n"
+"\n"
+"O caranguejo era um presente. De nada.\n"
+"\n"
+"Olhei o seu cais pelo telescópio. Você esqueceu um pedaço, à esquerda, atrás da escada. Eu não estava procurando você. Você só estava na frente. Na terça você acenou.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid "Black bishop to g4"
+msgstr "Bispo preto para g4"
+
+#: planet/planets/tidewell/fun_chess_words.gd:19
+msgid ""
+"Hedda,\n"
+"\n"
+"now your knight can't move, because your queen is standing behind it. I read about it in a book. You could try one, instead of other people's docks.\n"
+"\n"
+"I have painted the bit behind the ladder. It needed doing anyway.\n"
+"\n"
+"That was not a wave. That was a wasp.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"agora o seu cavalo não pode sair, porque a sua dama está atrás dele. Li isso num livro. Você podia experimentar um, em vez do cais dos outros.\n"
+"\n"
+"Pintei o pedaço atrás da escada. Precisava mesmo.\n"
+"\n"
+"Aquilo não foi um aceno. Foi uma vespa.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid "White duck to c3"
+msgstr "Pato branco para c3"
+
+#: planet/planets/tidewell/fun_chess_words.gd:20
+msgid ""
+"Jory,\n"
+"\n"
+"the duck has moved. The crew say it squeaked when it landed. They are very fond of it. That makes four years, and still nobody has owned up.\n"
+"\n"
+"It was a long winter. Not many boats come past the light now. I counted two, and one of them was a door.\n"
+"\n"
+"I saw the wasp again on Tuesday. I waved back at it.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"o pato se mexeu. O pessoal diz que ele fez cuém quando pousou. Eles gostam muito dele. Já são quatro anos, e ninguém confessou ainda.\n"
+"\n"
+"Foi um inverno comprido. Quase não passam mais barcos pela luz. Contei dois, e um deles era uma porta.\n"
+"\n"
+"Na terça vi a vespa de novo. Acenei de volta para ela.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid "Black pawn to g6"
+msgstr "Peão preto para g6"
+
+#: planet/planets/tidewell/fun_chess_words.gd:21
+msgid ""
+"Hedda,\n"
+"\n"
+"it is a small move. I had a better one, but I spilled tea on it.\n"
+"\n"
+"The dock is quiet. In the evenings I play your side as well, to see what you will do. You never do it.\n"
+"\n"
+"I have looked in the rules. There is nothing in them about ducks. I looked twice, because I had the time.\n"
+"\n"
+"The wasp says hello.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"é um lance pequeno. Eu tinha um melhor, mas derramei chá nele.\n"
+"\n"
+"O cais anda quieto. À noite eu jogo também do seu lado, para ver o que você vai fazer. Você nunca faz.\n"
+"\n"
+"Olhei nas regras. Não tem nada sobre patos. Olhei duas vezes, porque eu tinha tempo.\n"
+"\n"
+"A vespa manda um oi.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid "White knight takes the pawn on e5"
+msgstr "O cavalo branco captura o peão em e5"
+
+#: planet/planets/tidewell/fun_chess_words.gd:22
+msgid ""
+"Jory,\n"
+"\n"
+"yes, I know what was standing behind that knight. Yes, I looked. No, I have not been drinking the lamp oil.\n"
+"\n"
+"I expect you will have something to say about this. Please use a big bottle.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"sim, eu sei o que estava atrás daquele cavalo. Sim, eu olhei. Não, eu não andei bebendo o óleo da lâmpada.\n"
+"\n"
+"Imagino que você vá ter algo a dizer sobre isso. Use uma garrafa grande, por favor.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid "Black bishop takes the QUEEN on d1"
+msgstr "O bispo preto captura a DAMA em d1"
+
+#: planet/planets/tidewell/fun_chess_words.gd:23
+msgid ""
+"HEDDA!\n"
+"\n"
+"Your queen! I read your letter eleven times to be sure. Then I ran round the dock. Then I told everybody. There are only four of us left, so it didn't take long.\n"
+"\n"
+"Seven years I have waited for this. I shall be unbearable.\n"
+"\n"
+"Are you all right, though? It isn't like you. If you are ill, light the lamp twice. I'll be looking.\n"
+"\n"
+"Jory"
+msgstr ""
+"HEDDA!\n"
+"\n"
+"A sua dama! Li a sua carta onze vezes para ter certeza. Depois corri em volta do cais. Depois contei para todo mundo. Só sobramos quatro, então não demorou.\n"
+"\n"
+"Faz sete anos que espero por isso. Vou ficar insuportável.\n"
+"\n"
+"Mas está tudo bem com você? Isso não é do seu feitio. Se estiver doente, acenda a lâmpada duas vezes. Vou estar olhando.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid "White bishop takes the pawn on f7. Check."
+msgstr "O bispo branco captura o peão em f7. Xeque."
+
+#: planet/planets/tidewell/fun_chess_words.gd:24
+msgid ""
+"Jory,\n"
+"\n"
+"I am not ill. But I lit the lamp twice, to see if you really would be looking. You were on the dock before I got to the window.\n"
+"\n"
+"Now count the squares your king can go to. Take your time. It won't take much.\n"
+"\n"
+"They have written to me about the last ferry. I told them I can't leave. I am in the middle of a game.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"não estou doente. Mas acendi a lâmpada duas vezes, para ver se você estaria mesmo olhando. Você já estava no cais antes de eu chegar à janela.\n"
+"\n"
+"Agora conte as casas para onde o seu rei pode ir. Não tenha pressa. Não vai demorar muito.\n"
+"\n"
+"Eles me escreveram sobre a última balsa. Eu disse que não posso ir. Estou no meio de uma partida.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid "Black king to e7"
+msgstr "Rei preto para e7"
+
+#: planet/planets/tidewell/fun_chess_words.gd:25
+msgid ""
+"Hedda,\n"
+"\n"
+"it is the only square I have. I counted for a week and it stayed one.\n"
+"\n"
+"I can see your next move. I think I saw it when I took the queen. You will make it, and then the game is over, and I have no reason to go and look at the water in the morning.\n"
+"\n"
+"So here is your knight. I took it that Sunday, so that you would have to write and ask for it back. You did, for nine years. I copied out every letter before I threw it in.\n"
+"\n"
+"It is your move. There is no hurry.\n"
+"\n"
+"Jory"
+msgstr ""
+"Hedda,\n"
+"\n"
+"é a única casa que eu tenho. Contei durante uma semana, e continuou sendo uma.\n"
+"\n"
+"Estou vendo o seu próximo lance. Acho que já vi quando capturei a dama. Você vai fazer esse lance, e aí a partida acaba, e eu não vou ter motivo para ir olhar a água de manhã.\n"
+"\n"
+"Então aqui está o seu cavalo. Peguei naquele domingo, para você ter que me escrever e pedir de volta. Você escreveu, durante nove anos. Copiei cada carta antes de jogar no mar.\n"
+"\n"
+"É a sua vez. Não tem pressa.\n"
+"\n"
+"Jory"
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid "White duck to d5. Checkmate."
+msgstr "Pato branco para d5. Xeque-mate."
+
+#: planet/planets/tidewell/fun_chess_words.gd:31
+msgid ""
+"Jory,\n"
+"\n"
+"I have had this move ready since you took my queen. I never sent it. If I win, you stop writing.\n"
+"\n"
+"I knew about the knight. It was sticking out of your pocket.\n"
+"\n"
+"They have put us on the ferry on Friday, and I asked for the seat next to yours. Bring the letters. I'll bring something to talk about that isn't chess.\n"
+"\n"
+"Whoever finds this: I put the pieces back to the start, so that you had to read it all first. I hope you made the move for me. I would like to have won.\n"
+"\n"
+"Hedda"
+msgstr ""
+"Jory,\n"
+"\n"
+"este lance está pronto desde que você capturou a minha dama. Nunca enviei. Se eu ganhar, você para de escrever.\n"
+"\n"
+"Eu sabia do cavalo. Ele estava aparecendo no seu bolso.\n"
+"\n"
+"Colocaram a gente na balsa de sexta, e eu pedi o lugar ao lado do seu. Traga as cartas. Eu levo algum assunto que não seja xadrez.\n"
+"\n"
+"Para quem encontrar isto: pus as peças de volta no começo, para você ter que ler tudo primeiro. Espero que tenha feito o lance por mim. Eu gostaria de ter ganhado.\n"
+"\n"
+"Hedda"
+
+#: planet/planets/tidewell/fun_chess_words.gd:37
+msgid ""
+"A chess board on a crate, all set up. The pieces are caps, nuts, taps and spark plugs. One white knight is a rubber duck.\n"
+"\n"
+"Nobody has moved yet."
+msgstr ""
+"Um tabuleiro de xadrez em cima de um caixote, todo arrumado. As peças são tampinhas, porcas, torneiras e velas de motor. Um dos cavalos brancos é um pato de borracha.\n"
+"\n"
+"Ninguém jogou ainda."
+
+#: planet/planets/tidewell/fun_chess_words.gd:38
+msgid "One white pawn has gone forward. It looks lonely."
+msgstr "Um peão branco avançou. Parece solitário."
+
+#: planet/planets/tidewell/fun_chess_words.gd:39
+msgid "Two bottle caps, nose to nose. Neither of them is going to say sorry first."
+msgstr "Duas tampinhas, cara a cara. Nenhuma das duas vai pedir desculpas primeiro."
+
+#: planet/planets/tidewell/fun_chess_words.gd:40
+msgid "A white knight is out. It is a tap. It is a very good tap."
+msgstr "Um cavalo branco saiu. É uma torneira. É uma torneira muito boa."
+
+#: planet/planets/tidewell/fun_chess_words.gd:41
+msgid "Black has a plan now. It is two bottle caps."
+msgstr "As pretas agora têm um plano. São duas tampinhas."
+
+#: planet/planets/tidewell/fun_chess_words.gd:42
+msgid "The white bishop is staring down the whole board at Black's king."
+msgstr "O bispo branco encara o rei preto do outro lado do tabuleiro."
+
+#: planet/planets/tidewell/fun_chess_words.gd:43
+msgid "Black's bishop is leaning on the white knight. The white queen stands right behind it."
+msgstr "O bispo preto pressiona o cavalo branco. A dama branca está logo atrás dele."
+
+#: planet/planets/tidewell/fun_chess_words.gd:44
+msgid "The duck has moved. It sits on c3 as if it had always been a horse."
+msgstr "O pato se mexeu. Está em c3 como se sempre tivesse sido um cavalo."
+
+#: planet/planets/tidewell/fun_chess_words.gd:45
+msgid "A small move for Black. There is a tea stain on g6."
+msgstr "Um lance pequeno das pretas. Tem uma mancha de chá em g6."
+
+#: planet/planets/tidewell/fun_chess_words.gd:46
+msgid "The white knight has jumped away and left the white queen standing there. That can't be right."
+msgstr "O cavalo branco saltou para longe e deixou a dama branca ali parada. Isso não pode estar certo."
+
+#: planet/planets/tidewell/fun_chess_words.gd:47
+msgid "The white queen lies beside the board. It takes a moment to see that White isn't worried."
+msgstr "A dama branca está ao lado do tabuleiro. Leva um instante para perceber que as brancas não estão preocupadas."
+
+#: planet/planets/tidewell/fun_chess_words.gd:48
+msgid "Check. Black's king has one square left. Count them again: one."
+msgstr "Xeque. O rei preto só tem uma casa. Conte de novo: uma."
+
+#: planet/planets/tidewell/fun_chess_words.gd:49
+msgid ""
+"Black's king stands on e7. There is nothing left to do but win.\n"
+"\n"
+"The duck is looking at d5."
+msgstr ""
+"O rei preto está em e7. Só falta ganhar.\n"
+"\n"
+"O pato está olhando para d5."
+
+#: planet/planets/tidewell/fun_chess_words.gd:50
+msgid ""
+"Checkmate, by a duck.\n"
+"\n"
+"Black's king is lying down. It doesn't look unhappy about it."
+msgstr ""
+"Xeque-mate, dado por um pato.\n"
+"\n"
+"O rei preto está deitado. Não parece triste com isso."
+
+#: planet/planets/tidewell/fun_chess_words.gd:55
+msgid "On the slate: \"Waiting for the post.\""
+msgstr "Na lousa: “Esperando o correio.”"
+
+#: planet/planets/tidewell/fun_chess_words.gd:59
+msgid "On the slate: \"No bottle yet from %s.\""
+msgstr "Na lousa: “Ainda sem garrafa de: %s.”"
+
+#: planet/planets/tidewell/fun_chess_words.gd:63
+msgid "BOTTLE %d OF %d"
+msgstr "GARRAFA %d DE %d"
+
 #: planet/planets/tidewell/grove_run.gd:353
 msgid "%s   plant the mangrove"
 msgstr "%s   plantar o mangue"
