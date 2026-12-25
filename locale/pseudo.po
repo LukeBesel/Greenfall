@@ -32601,6 +32601,166 @@ msgstr "[Þĥôţô: Bļàçķ Ķîţé ~~~]"
 msgid "The forked tail is the steering. The air does the rest."
 msgstr "[Ţĥé ƒôŕķéð ţàîļ îš ţĥé šţééŕîñĝ. Ţĥé àîŕ ðôéš ţĥé ŕéšţ. ~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/odd_finds.json:series[gloves].done
+msgid "Two left gloves and a right one. That makes one pair, and a spare for somebody very specific."
+msgstr "[Ţŵô ļéƒţ ĝļôvéš àñð à ŕîĝĥţ ôñé. Ţĥàţ màķéš ôñé þàîŕ, àñð à šþàŕé ƒôŕ šômébôðý véŕý šþéçîƒîç. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:series[safety].done
+msgid "The book, the fall over the book, and the sign. As investigations go, this one was quick."
+msgstr "[Ţĥé bôôķ, ţĥé ƒàļļ ôvéŕ ţĥé bôôķ, àñð ţĥé šîĝñ. Àš îñvéšţîĝàţîôñš ĝô, ţĥîš ôñé ŵàš qûîçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:series[mug].done
+msgid "The hook, the IOU and the mug, all accounted for. Nobody has to write another note."
+msgstr "[Ţĥé ĥôôķ, ţĥé ÎÔÛ àñð ţĥé mûĝ, àļļ àççôûñţéð ƒôŕ. Ñôbôðý ĥàš ţô ŵŕîţé àñôţĥéŕ ñôţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:series[chess].done
+msgid "The board, the book and the king. It is B shift's move. There is no hurry."
+msgstr "[Ţĥé bôàŕð, ţĥé bôôķ àñð ţĥé ķîñĝ. Îţ îš B šĥîƒţ'š môvé. Ţĥéŕé îš ñô ĥûŕŕý. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[glove_left].line
+msgid "A work glove, left hand. The right one can't be far."
+msgstr "[À ŵôŕķ ĝļôvé, ļéƒţ ĥàñð. Ţĥé ŕîĝĥţ ôñé çàñ'ţ bé ƒàŕ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[glove_left_2].line
+msgid "Not the right one. Also a left one."
+msgstr "[Ñôţ ţĥé ŕîĝĥţ ôñé. Àļšô à ļéƒţ ôñé. ~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[glove_left_2].lumi
+msgid "Somewhere there is a very cold right hand."
+msgstr "[Šôméŵĥéŕé ţĥéŕé îš à véŕý çôļð ŕîĝĥţ ĥàñð. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[glove_right].line
+msgid "A right glove, never worn, still on its card. There was one the whole time."
+msgstr "[À ŕîĝĥţ ĝļôvé, ñévéŕ ŵôŕñ, šţîļļ ôñ îţš çàŕð. Ţĥéŕé ŵàš ôñé ţĥé ŵĥôļé ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[safety_manual].line
+msgid "Six hundred pages. Only the cover is worn, from years of holding this door open."
+msgstr "[Šîx ĥûñðŕéð þàĝéš. Ôñļý ţĥé çôvéŕ îš ŵôŕñ, ƒŕôm ýéàŕš ôƒ ĥôļðîñĝ ţĥîš ðôôŕ ôþéñ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[incident_report].line
+msgid "\"Tripped over the safety manual.\" Signed, witnessed, and filed in triplicate."
+msgstr "[\"Ţŕîþþéð ôvéŕ ţĥé šàƒéţý màñûàļ.\" Šîĝñéð, ŵîţñéššéð, àñð ƒîļéð îñ ţŕîþļîçàţé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[incident_report].juno
+msgid "There's a drawing. They were thorough."
+msgstr "[Ţĥéŕé'š à ðŕàŵîñĝ. Ţĥéý ŵéŕé ţĥôŕôûĝĥ. ~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[zero_days].line
+msgid "It has said 0 since the mine closed. It was only waiting for someone to move the trash."
+msgstr "[Îţ ĥàš šàîð 0 šîñçé ţĥé mîñé çļôšéð. Îţ ŵàš ôñļý ŵàîţîñĝ ƒôŕ šôméôñé ţô môvé ţĥé ţŕàšĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[zero_days].lumi
+msgid "One. That might be the record."
+msgstr "[Ôñé. Ţĥàţ mîĝĥţ bé ţĥé ŕéçôŕð. ~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[mug_hook].line
+msgid "Three hooks, two mugs. The note underneath uses the word \"again\" four times."
+msgstr "[Ţĥŕéé ĥôôķš, ţŵô mûĝš. Ţĥé ñôţé ûñðéŕñéàţĥ ûšéš ţĥé ŵôŕð \"àĝàîñ\" ƒôûŕ ţîméš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[mug_iou].line
+msgid "\"I owe you one mug.\" Signed: a friend. The handwriting is trying to look like someone else's."
+msgstr "[\"Î ôŵé ýôû ôñé mûĝ.\" Šîĝñéð: à ƒŕîéñð. Ţĥé ĥàñðŵŕîţîñĝ îš ţŕýîñĝ ţô ļôôķ ļîķé šôméôñé éļšé'š. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[mug_mine].line
+msgid "It says MINE. Hard to tell whether that is the owner or the location."
+msgstr "[Îţ šàýš MÎÑÉ. Ĥàŕð ţô ţéļļ ŵĥéţĥéŕ ţĥàţ îš ţĥé ôŵñéŕ ôŕ ţĥé ļôçàţîôñ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[mug_mine].juno
+msgid "This is what all the notes were about. It's a good mug."
+msgstr "[Ţĥîš îš ŵĥàţ àļļ ţĥé ñôţéš ŵéŕé àbôûţ. Îţ'š à ĝôôð mûĝ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[chess_board].line
+msgid "Stopped halfway. The black queen is a wing nut, and the white king is missing."
+msgstr "[Šţôþþéð ĥàļƒŵàý. Ţĥé bļàçķ qûééñ îš à ŵîñĝ ñûţ, àñð ţĥé ŵĥîţé ķîñĝ îš mîššîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[chess_book].line
+msgid "A shift against B shift, one move at every changeover. Under move 61 somebody wrote: \"Oh, that's good.\""
+msgstr "[À šĥîƒţ àĝàîñšţ B šĥîƒţ, ôñé môvé àţ évéŕý çĥàñĝéôvéŕ. Ûñðéŕ môvé 61 šômébôðý ŵŕôţé: \"Ôĥ, ţĥàţ'š ĝôôð.\" ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[chess_book].juno
+msgid "They worked opposite shifts. I don't think they ever met."
+msgstr "[Ţĥéý ŵôŕķéð ôþþôšîţé šĥîƒţš. Î ðôñ'ţ ţĥîñķ ţĥéý évéŕ méţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[chess_king].line
+msgid "He is packed in a matchbox, with a note: \"So nobody can finish it without us.\""
+msgstr "[Ĥé îš þàçķéð îñ à màţçĥbôx, ŵîţĥ à ñôţé: \"Šô ñôbôðý çàñ ƒîñîšĥ îţ ŵîţĥôûţ ûš.\" ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[egg_box].line
+msgid "\"To whoever keeps eating my eggs: I have numbered them.\" One, two, four."
+msgstr "[\"Ţô ŵĥôévéŕ ķééþš éàţîñĝ mý éĝĝš: Î ĥàvé ñûmbéŕéð ţĥém.\" Ôñé, ţŵô, ƒôûŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[egg_box].lumi
+msgid "So it worked, in a way."
+msgstr "[Šô îţ ŵôŕķéð, îñ à ŵàý. ~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[megaphone].line
+msgid "It has three settings. The dial has rusted solid on the loudest."
+msgstr "[Îţ ĥàš ţĥŕéé šéţţîñĝš. Ţĥé ðîàļ ĥàš ŕûšţéð šôļîð ôñ ţĥé ļôûðéšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[megaphone].juno
+msgid "You don't have to say anything into it, Lumi."
+msgstr "[Ýôû ðôñ'ţ ĥàvé ţô šàý àñýţĥîñĝ îñţô îţ, Ļûmî. ~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[alarm_clock].line
+msgid "It rings for the early shift, waits for somebody to be late, and gives up."
+msgstr "[Îţ ŕîñĝš ƒôŕ ţĥé éàŕļý šĥîƒţ, ŵàîţš ƒôŕ šômébôðý ţô bé ļàţé, àñð ĝîvéš ûþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[teeth].line
+msgid "Fully wound, and never let go. They have been saving up two steps."
+msgstr "[Fûļļý ŵôûñð, àñð ñévéŕ ļéţ ĝô. Ţĥéý ĥàvé bééñ šàvîñĝ ûþ ţŵô šţéþš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[teeth].juno
+msgid "I'd like to walk on the other side of you for a while."
+msgstr "[Î'ð ļîķé ţô ŵàļķ ôñ ţĥé ôţĥéŕ šîðé ôƒ ýôû ƒôŕ à ŵĥîļé. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[tape_roll].line
+msgid "Two hundred metres of DO NOT CROSS. It has decided to make a start."
+msgstr "[Ţŵô ĥûñðŕéð méţŕéš ôƒ ÐÔ ÑÔŢ ÇŔÔŠŠ. Îţ ĥàš ðéçîðéð ţô màķé à šţàŕţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[tape_roll].lumi
+msgid "I think I'm on the wrong side of it now."
+msgstr "[Î ţĥîñķ Î'm ôñ ţĥé ŵŕôñĝ šîðé ôƒ îţ ñôŵ. ~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[swivel_chair].line
+msgid "Someone kept a tally of full turns on the armrest. It still has one in it."
+msgstr "[Šôméôñé ķéþţ à ţàļļý ôƒ ƒûļļ ţûŕñš ôñ ţĥé àŕmŕéšţ. Îţ šţîļļ ĥàš ôñé îñ îţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[card_house].line
+msgid "Three storeys, built on a quiet night shift. It stood through every storm since. Until about now."
+msgstr "[Ţĥŕéé šţôŕéýš, bûîļţ ôñ à qûîéţ ñîĝĥţ šĥîƒţ. Îţ šţôôð ţĥŕôûĝĥ évéŕý šţôŕm šîñçé. Ûñţîļ àbôûţ ñôŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[card_house].lumi
+msgid "I only looked at it."
+msgstr "[Î ôñļý ļôôķéð àţ îţ. ~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[sun_glasses].line
+msgid "Two pairs, taped together. One for each sun."
+msgstr "[Ţŵô þàîŕš, ţàþéð ţôĝéţĥéŕ. Ôñé ƒôŕ éàçĥ šûñ. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[key_ring].line
+msgid "Thirty-nine keys and one label. The label says NOT THIS ONE."
+msgstr "[Ţĥîŕţý-ñîñé ķéýš àñð ôñé ļàbéļ. Ţĥé ļàbéļ šàýš ÑÔŢ ŢĤÎŠ ÔÑÉ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[key_ring].juno
+msgid "That narrows it down to thirty-eight."
+msgstr "[Ţĥàţ ñàŕŕôŵš îţ ðôŵñ ţô ţĥîŕţý-éîĝĥţ. ~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[pet_rock].line
+msgid "The tag says STAY. Nobody has ever been so well obeyed."
+msgstr "[Ţĥé ţàĝ šàýš ŠŢÀÝ. Ñôbôðý ĥàš évéŕ bééñ šô ŵéļļ ôbéýéð. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[good_sand].line
+msgid "Sand from a beach, carried all the way to a desert. The label says GOOD SAND."
+msgstr "[Šàñð ƒŕôm à béàçĥ, çàŕŕîéð àļļ ţĥé ŵàý ţô à ðéšéŕţ. Ţĥé ļàbéļ šàýš ĜÔÔÐ ŠÀÑÐ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[good_sand].lumi
+msgid "It does look a bit better."
+msgstr "[Îţ ðôéš ļôôķ à bîţ béţţéŕ. ~~~~~~]"
+
+#: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
+msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
+msgstr "[À çàñðļé îñ à ŵĥééļ ñûţ. Ţĥé çàŕð îš šîĝñéð bý àļļ ôƒ B šĥîƒţ. Îţ šàýš ţĥéŕé ŵîļļ bé à ŕéàļ çàķé àţ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
 msgstr "[Çļéàñ 3 ĥéxéš ôñ Ôçĥŕé ~~~~~]"

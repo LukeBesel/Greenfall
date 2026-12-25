@@ -1,0 +1,43 @@
+{
+  "_doc": "Odd things that turn up in Ochre's trash (story/odd_finds.gd; its first lines say what each key does and how another planet brings its own). None is needed for anything. id: the model and the save key, never rename one. _name: only for us. line: what Lumi thinks. lumi (he thinks it) or juno (says it): an optional second line. min_share: how much of Ochre has to be clean (0 to 1). where: any, haul road, or a base (0 depot, 1 Fallen Wheel, 2 Spring Terraces, 3 Bench Cut, 4 Mirror Field, 5 Truck Stop, 6 Slag Dunes, 7 Sun-Glass Flats): it comes first there, and last elsewhere. rarity: common, uncommon, rare. at: its fixed place in the order. act: it does something once in his hands. after: only once that one has been found, because the joke needs it. series: the last of a series found also shows its `done` line. held_m, tray: its size in his hands and a board under it. first_s: the first comes after so many seconds of play; gap_s: then one every so many seconds of scooping.",
+  "models": "res://planet/planets/ochre/fun/ochre_fun_finds_props.gd",
+  "first_s": [240, 420],
+  "gap_s": [240, 420],
+  "series": [
+    {"id": "gloves", "_name": "Left Behind", "done": "Two left gloves and a right one. That makes one pair, and a spare for somebody very specific."},
+    {"id": "safety", "_name": "Safety First", "done": "The book, the fall over the book, and the sign. As investigations go, this one was quick."},
+    {"id": "mug", "_name": "The Missing Mug", "done": "The hook, the IOU and the mug, all accounted for. Nobody has to write another note."},
+    {"id": "chess", "_name": "A Shift Against B Shift", "done": "The board, the book and the king. It is B shift's move. There is no hurry."}
+  ],
+  "finds": [
+    {"id": "glove_left", "_name": "Left Glove", "line": "A work glove, left hand. The right one can't be far.", "min_share": 0.0, "where": "any", "rarity": "common", "series": "gloves"},
+    {"id": "glove_left_2", "_name": "Another Left Glove", "line": "Not the right one. Also a left one.", "lumi": "Somewhere there is a very cold right hand.", "min_share": 0.01, "where": "any", "rarity": "common", "series": "gloves", "after": "glove_left"},
+    {"id": "glove_right", "_name": "Right Glove", "line": "A right glove, never worn, still on its card. There was one the whole time.", "min_share": 0.03, "where": "any", "rarity": "uncommon", "series": "gloves", "after": "glove_left_2"},
+
+    {"id": "safety_manual", "_name": "Safety Manual, Fourth Edition", "line": "Six hundred pages. Only the cover is worn, from years of holding this door open.", "min_share": 0.0, "where": 1, "rarity": "common", "series": "safety"},
+    {"id": "incident_report", "_name": "Incident Report", "line": "\"Tripped over the safety manual.\" Signed, witnessed, and filed in triplicate.", "juno": "There's a drawing. They were thorough.", "min_share": 0.01, "where": 1, "rarity": "common", "series": "safety", "after": "safety_manual"},
+    {"id": "zero_days", "_name": "Days Since Last Incident", "line": "It has said 0 since the mine closed. It was only waiting for someone to move the trash.", "lumi": "One. That might be the record.", "min_share": 0.02, "where": "haul road", "rarity": "uncommon", "act": "flip", "series": "safety", "after": "incident_report"},
+
+    {"id": "mug_hook", "_name": "The Empty Hook", "line": "Three hooks, two mugs. The note underneath uses the word \"again\" four times.", "min_share": 0.0, "where": 0, "rarity": "common", "series": "mug"},
+    {"id": "mug_iou", "_name": "An IOU", "line": "\"I owe you one mug.\" Signed: a friend. The handwriting is trying to look like someone else's.", "min_share": 0.02, "where": "any", "rarity": "common", "series": "mug", "after": "mug_hook"},
+    {"id": "mug_mine", "_name": "The Mug", "line": "It says MINE. Hard to tell whether that is the owner or the location.", "juno": "This is what all the notes were about. It's a good mug.", "min_share": 0.04, "where": 3, "rarity": "uncommon", "series": "mug", "after": "mug_iou"},
+
+    {"id": "chess_board", "_name": "A Game of Chess", "line": "Stopped halfway. The black queen is a wing nut, and the white king is missing.", "min_share": 0.02, "where": 5, "rarity": "uncommon", "series": "chess"},
+    {"id": "chess_book", "_name": "The Move Book", "line": "A shift against B shift, one move at every changeover. Under move 61 somebody wrote: \"Oh, that's good.\"", "juno": "They worked opposite shifts. I don't think they ever met.", "min_share": 0.04, "where": "any", "rarity": "uncommon", "series": "chess", "after": "chess_board"},
+    {"id": "chess_king", "_name": "The White King", "line": "He is packed in a matchbox, with a note: \"So nobody can finish it without us.\"", "min_share": 0.08, "where": "any", "rarity": "rare", "series": "chess", "after": "chess_book"},
+
+    {"id": "egg_box", "_name": "The Numbered Eggs", "line": "\"To whoever keeps eating my eggs: I have numbered them.\" One, two, four.", "lumi": "So it worked, in a way.", "min_share": 0.0, "where": "any", "rarity": "common", "at": 0, "act": "open"},
+    {"id": "megaphone", "_name": "The Foreman's Megaphone", "line": "It has three settings. The dial has rusted solid on the loudest.", "juno": "You don't have to say anything into it, Lumi.", "min_share": 0.01, "where": 3, "rarity": "common", "act": "squawk"},
+    {"id": "alarm_clock", "_name": "A Shift's Alarm Clock", "line": "It rings for the early shift, waits for somebody to be late, and gives up.", "min_share": 0.01, "where": 0, "rarity": "common", "act": "ring"},
+    {"id": "teeth", "_name": "Clockwork Teeth", "line": "Fully wound, and never let go. They have been saving up two steps.", "juno": "I'd like to walk on the other side of you for a while.", "min_share": 0.03, "where": "any", "rarity": "uncommon", "act": "walk", "held_m": 0.4, "tray": [-0.38, 0.42, -0.38, 0.72]},
+    {"id": "tape_roll", "_name": "Barrier Tape", "line": "Two hundred metres of DO NOT CROSS. It has decided to make a start.", "lumi": "I think I'm on the wrong side of it now.", "min_share": 0.0, "where": "haul road", "rarity": "common", "act": "roll", "held_m": 0.32, "tray": [-0.95, 1.1, -0.25, 0.42]},
+    {"id": "swivel_chair", "_name": "The Only Swivel Chair on Ochre", "line": "Someone kept a tally of full turns on the armrest. It still has one in it.", "min_share": 0.02, "where": 6, "rarity": "uncommon", "act": "turn"},
+    {"id": "card_house", "_name": "House of Cards", "line": "Three storeys, built on a quiet night shift. It stood through every storm since. Until about now.", "lumi": "I only looked at it.", "min_share": 0.05, "where": "any", "rarity": "rare", "act": "topple"},
+
+    {"id": "sun_glasses", "_name": "Sunglasses for Ochre", "line": "Two pairs, taped together. One for each sun.", "min_share": 0.01, "where": 4, "rarity": "common"},
+    {"id": "key_ring", "_name": "The Keys to Everything", "line": "Thirty-nine keys and one label. The label says NOT THIS ONE.", "juno": "That narrows it down to thirty-eight.", "min_share": 0.01, "where": "any", "rarity": "common"},
+    {"id": "pet_rock", "_name": "Rock on a Lead", "line": "The tag says STAY. Nobody has ever been so well obeyed.", "min_share": 0.02, "where": 2, "rarity": "uncommon"},
+    {"id": "good_sand", "_name": "A Jar of Good Sand", "line": "Sand from a beach, carried all the way to a desert. The label says GOOD SAND.", "lumi": "It does look a bit better.", "min_share": 0.03, "where": 7, "rarity": "uncommon"},
+    {"id": "birthday_nut", "_name": "Happy Birthday", "line": "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home.", "min_share": 0.06, "where": "any", "rarity": "rare"}
+  ]
+}
