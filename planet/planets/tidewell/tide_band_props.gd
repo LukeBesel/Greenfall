@@ -23,6 +23,7 @@ const TALL: Array[float] = [0.62, 0.8, 0.22, 0.82, 0.24]
 const POST_H: float = 2.35
 const ARM := Vector3(0, 2.05, 0.5)  # where the ropes are tied, from the foot of the post
 const FLAG_H: float = 3.4  # sticks out of the highest heap
+const SEEN_M: float = 140.0  # an instrument is less than a metre wide: a speck from farther off
 ## On its post: [height of its foot, tilt toward the listeners, half its width at the ropes, where they are tied].
 const HUNG: Array = [[0.72, 24.0, 0.3, 0.5], [0.78, 0.0, 0.16, 0.55], [0.95, 58.0, 0.44, 0.12], [0.8, 0.0, 0.48, 0.8], [1.05, 52.0, 0.4, 0.2]]
 const GULL_SIZE: float = 1.7
@@ -50,6 +51,13 @@ static func instrument(k: int) -> Node3D:
 		Things.build("half_tuba", root)
 		for part: Node in root.get_children():
 			(part as Node3D).transform = Transform3D(Basis().scaled(Vector3.ONE * TUBA_SIZE), Vector3.ZERO) * (part as Node3D).transform
+		for part: Node in root.find_children("*", "GeometryInstance3D", true, false):
+			# Made for a shelf, of some forty loose parts: screws, valves and tag are drawn from near by only.
+			var g := part as GeometryInstance3D
+			var small: bool = g.get_aabb().get_longest_axis_size() < 0.12
+			g.visibility_range_end = 35.0 if small else SEEN_M
+			if small:
+				g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		return root
 	var b := KitMesh.Builder.new(5700 + k, {}, "restored")
 	match k:
@@ -57,7 +65,7 @@ static func instrument(k: int) -> Node3D:
 		2: _piano(b)
 		3: _bottles(b)
 		_: _pan(b)
-	return _done(root, b)
+	return _done(root, b, SEEN_M)
 
 
 static func _drum(b: KitMesh.Builder) -> void:
@@ -144,7 +152,7 @@ static func ropes(k: int) -> Node3D:
 	for s: float in [-1.0, 1.0]:
 		b.rod(ROPE, ARM + Vector3(0, -0.08, 0.03), hang(k) * Vector3(s * float(HUNG[k][2]), float(HUNG[k][3]), 0), 0.012, 5)
 	b.tube("paint:#2f3a40", PackedVector3Array([Vector3(0.12, 1.0, -0.1), Vector3(0.14, 1.25, 0.05), hang(k) * Vector3(0.05, float(HUNG[k][3]) * 0.5, -0.05)]), 0.018, 6, 0.15)
-	return _done(root, b, 160.0)
+	return _done(root, b, 90.0)
 
 
 ## The notice in front of the band.
@@ -192,6 +200,8 @@ static func bunting(tops: PackedVector3Array) -> Node3D:
 				b.cyl(IRON, 0.018, 0.04, KitMesh.xf(at + Vector3(0, -0.04, 0)), 0.004, 6)
 				b.add("trim:warm", KitMesh.pebble(2), Transform3D(Basis().scaled(Vector3(0.04, 0.052, 0.04)), at + Vector3(0, -0.085, 0)))
 	_done(root, b)
+	if Settings.quality <= Settings.Quality.LOW:
+		return root  # the bulbs shine by themselves
 	var glow := OmniLight3D.new()
 	glow.name = "Glow"
 	glow.light_color = Color(1.0, 0.72, 0.42)

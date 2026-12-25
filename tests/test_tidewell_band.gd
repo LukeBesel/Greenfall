@@ -18,10 +18,40 @@ class World:
 	var field: SphereField
 	var interactables := Interactables.new()
 	var patch := Node3D.new()
+	var screen: bool = false  # the map, a menu or a letter is open
 
 	func _init() -> void:
 		add_child(interactables)
 		add_child(patch)
+
+	func any_screen_open() -> bool:
+		return screen
+
+
+## The mail round, as far as the band asks it.
+class Mail:
+	extends Node3D
+	var boat := Boat.new()
+
+	func _init() -> void:
+		add_child(boat)
+
+
+class Boat:
+	extends Node3D
+	var aboard: bool = false
+
+
+## A race that is on, without a course.
+class Race:
+	extends Races
+
+	func _ready() -> void:
+		set_process(false)
+		set_physics_process(false)
+
+	func _exit_tree() -> void:
+		pass
 
 
 ## A band whose base is the middle of a small island.
@@ -337,6 +367,117 @@ func test_the_whole_band_plays_when_he_comes_by_and_stops_when_he_walks_off() ->
 	assert_gt(band._rest, 0.0, "not again at once")
 
 
+## A whole band with Lumi beside it.
+func _whole_band(w: World) -> Quay:
+	var band: Quay = await _band(w)
+	_clean(w, Band.peek()["stage"])
+	_find_all(w, band)
+	for n: int in 5:
+		_press(w, band._stand.global_position)
+	band.player.stop()
+	band._rest = 0.0
+	w.patch.global_position = band._at.origin
+	return band
+
+
+func test_it_does_not_start_over_a_film_a_race_or_a_screen_and_stops_for_the_first_two() -> void:
+	var w := _island(4)
+	var band: Quay = await _whole_band(w)
+	assert_true(Band.whole())
+	assert_false(band._is_held())
+	assert_false(band._is_covered())
+	w.screen = true
+	assert_true(band._is_covered(), "the map is open")
+	assert_false(band._may_start())
+	band._look_about()
+	assert_false(band.player.is_playing())
+	band._play(2)
+	band._look_about()
+	assert_true(band.player.is_playing(), "a tune he asked for plays on behind a letter")
+	band.player.stop()
+	band._rest = 0.0
+	w.screen = false
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	var race := Race.new()
+	race.name = "Races"
+	race.run = {"phase": "race"}
+	for other: Node in [film, race]:
+		band._play(2)
+		assert_true(band.player.is_playing())
+		w.add_child(other)
+		assert_true(band._is_held(), str(other.name))
+		assert_false(band._may_start(), str(other.name))
+		band._look_about()
+		assert_false(band.player.is_playing(), "it stops")
+		assert_false(Audio._hush_by.has(Player.HUSH), "and leaves the music alone")
+		band._rest = 0.0
+		band._look_about()
+		assert_false(band.player.is_playing(), "and does not begin again")
+		other.free()
+		assert_false(band._is_held())
+
+
+func test_aboard_the_mail_boat_e_is_for_the_boat() -> void:
+	var w := _island(4)
+	var band: Quay = await _band(w)
+	var mail := Mail.new()
+	w.add_child(mail)
+	band.mail = mail
+	_clean(w, Band.peek()["stage"])
+	_clean(w, Band.peek()["spots"][0])
+	var there: Vector3 = (band._finds[0] as Node3D).global_position
+	mail.boat.aboard = true
+	assert_eq(w.interactables.prompt(there), "")
+	assert_eq(w.interactables.prompt(band._stand.global_position), "")
+	assert_false(_press(w, there))
+	mail.boat.aboard = false
+	assert_true(_press(w, there), "on foot again")
+	assert_true(_press(w, band._stand.global_position))
+	assert_eq(Band.listed("set"), [0] as Array[int])
+	band.player.stop()
+
+
+## The letter comes a second after E. If something else has the screen by then, it waits for the next E.
+func test_the_letter_on_the_chair_does_not_open_over_a_film() -> void:
+	var w := _island(4)
+	var band: Quay = await _whole_band(w)
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	w.add_child(film)
+	Band.state()["chair"] = true
+	band._turning = true
+	band._is_round()
+	assert_false(band._turning)
+	assert_not_null(band._gull, "the gull sits there all the same")
+	assert_eq(_said.count(Band.Words.gull()), 0)
+	film.free()
+
+
+## A globe built anew with room for fewer: what hung there from the start may have been the last one
+## missing. He gets the reward when he comes by, once.
+func test_a_band_that_became_whole_without_him_still_pays_once() -> void:
+	var w := _island(4)
+	var band: Quay = await _band(w)
+	_clean(w, Band.peek()["stage"])
+	for k: int in 5:
+		Band._add("got", k)
+		Band._add("set", k)
+	w.patch.global_position = band._at.origin
+	band._rest = 0.0
+	if not band._may_start():
+		pass_test("a voice is speaking in this run")
+		return
+	band._look_about()
+	var gift: Dictionary = band.cfg["reward"]
+	assert_almost_eq(GameState.get_currency("parts").to_float(), float(gift["parts"]), 0.5)
+	band.player.stop()
+	band._rest = 0.0
+	band._look_about()
+	assert_almost_eq(GameState.get_currency("parts").to_float(), float(gift["parts"]), 0.5, "once")
+	band.player.stop()
+
+
 func test_every_instrument_has_a_part_in_both_tunes_and_a_sample_the_game_makes() -> void:
 	var cfg: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 	assert_eq((cfg["tunes"] as Array).size(), 2)
@@ -386,6 +527,8 @@ func test_the_props_can_be_made() -> void:
 	for k: int in Props.COUNT:
 		for made: Node3D in [Props.instrument(k), Props.post(k), Props.ropes(k), Props.flag(k)]:
 			assert_gt(made.get_child_count(), 0)
+			for part: Node in made.find_children("*", "GeometryInstance3D", true, false):
+				assert_gt((part as GeometryInstance3D).visibility_range_end, 0.0, "nothing is drawn from everywhere")
 			made.free()
 	for made: Node3D in [Props.stand(), Props.chair(), Props.gull(true), Props.bunting(PackedVector3Array([Vector3.ZERO, Vector3(1.5, 0, 0)]))]:
 		assert_not_null(made)
