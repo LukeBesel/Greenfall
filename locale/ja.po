@@ -8042,7 +8042,7 @@ msgstr "研究完了：%s。"
 
 #: systems/robot_builder.gd:246
 msgid "All three Settler parts fitted: +%d%% speed."
-msgstr ""
+msgstr "入植者のパーツ3つをすべて装着：速度 +%d%%。"
 
 #: systems/robot_builder.gd:277 systems/robot_design.gd:109
 msgid "Wrong slot"

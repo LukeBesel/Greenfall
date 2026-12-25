@@ -8065,7 +8065,7 @@ msgstr "Forschung abgeschlossen: %s."
 
 #: systems/robot_builder.gd:246
 msgid "All three Settler parts fitted: +%d%% speed."
-msgstr ""
+msgstr "Alle drei Siedler-Teile montiert: +%d %% Tempo."
 
 #: systems/robot_builder.gd:277 systems/robot_design.gd:109
 msgid "Wrong slot"
