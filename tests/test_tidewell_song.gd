@@ -124,7 +124,7 @@ func test_the_card_asks_for_every_place_net_and_bell() -> void:
 
 func test_the_song_comes_between_the_mail_and_the_forest() -> void:
 	var ids: Array = _route().map(func(d: Dictionary) -> String: return str(d.get("id", "")))
-	assert_eq(ids.find(Run.LOG_STEP), ids.find("tw_grove_load") - 1)
+	assert_eq(ids.find(Run.LOG_STEP), ids.find("tw_grove_load") - 2, "one base before the forest")
 	assert_gt(ids.find(Run.BOAT_STEP), ids.find("tw_mail_home"))
 
 
