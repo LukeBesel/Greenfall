@@ -1008,15 +1008,18 @@ static func wagon(b: KitMesh.Builder, t: Transform3D, loaded: bool, off: bool, k
 	for ex: float in [-1.0, 1.0]:
 		b.box("hazard", Vector3(0.3, 0.35, 1.6), tt * x(Vector3(ex * 4.35, 1.05, 0)), 0.03)
 	# Guard rails along both sides, out as far as the body leans: without them Lumi walked in under it,
-	# where no camera can see him.
+	# where no camera can see him. Thin square pipes: boxes with rounded edges cost a third of a wagon.
 	for sz3: float in [-1.0, 1.0]:
 		var out: float = 1.95 if off and sz3 > 0.0 else 1.6
 		var raised: bool = off and sz3 < 0.0  # a derailed one's other side: he would pass below them
+		var pipe := func(from: Vector3, to: Vector3) -> void:
+			b.rod("dark_steel", tt * from, tt * to, 0.059, 4)
 		for y: float in ([-0.2, 0.3, 0.8] if raised else [0.45, 0.85]):
-			b.box("dark_steel", Vector3(7.8, 0.14, 0.09), tt * x(Vector3(0, y, sz3 * out)), 0.02)
+			pipe.call(Vector3(-3.9, y, sz3 * out), Vector3(3.9, y, sz3 * out))
 		for k2: int in 4:
-			b.box("dark_steel", Vector3(0.12, 1.1 if raised else 0.5, 0.1), tt * x(Vector3(-3.6 + k2 * 2.4, 0.35 if raised else 0.65, sz3 * (out - 0.06))), 0.02)
-			b.box("dark_steel", Vector3(0.12, 0.1, out - 0.95), tt * x(Vector3(-3.6 + k2 * 2.4, 0.9, sz3 * (out + 0.95) * 0.5)), 0.02)
+			var px: float = -3.6 + k2 * 2.4
+			pipe.call(Vector3(px, -0.2 if raised else 0.4, sz3 * (out - 0.06)), Vector3(px, 0.9, sz3 * (out - 0.06)))
+			pipe.call(Vector3(px, 0.9, sz3 * 0.95), Vector3(px, 0.9, sz3 * out))
 	if loaded:
 		b.add("rusty", KitMesh.pebble(3), tt * Transform3D(Basis.from_scale(Vector3(3.4, 0.8, 1.3)), Vector3(0, 3.0, 0)))
 
