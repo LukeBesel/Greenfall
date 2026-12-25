@@ -5449,15 +5449,15 @@ msgstr "没有空闲的机器人能到那里。试试近一点的六角格。"
 msgid "Robots heading there or working: %d"
 msgstr "正在前往或已在工作的机器人：%d 台"
 
-#: robots/sphere/sphere_crew.gd:2526
+#: robots/sphere/sphere_crew.gd:2527
 msgid "%s is free! Back to work."
 msgstr "%s 脱困了！继续工作吧。"
 
-#: robots/sphere/sphere_crew.gd:2548
+#: robots/sphere/sphere_crew.gd:2549
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进沙里了！按 {open_juno}，选择“机器人”，走到“救援”标记处。"
 
-#: robots/sphere/sphere_crew.gd:2548
+#: robots/sphere/sphere_crew.gd:2549
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s陷进泥里了！按 {open_juno}，选择“机器人”，走到“救援”标记处。"
 

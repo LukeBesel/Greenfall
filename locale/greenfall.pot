@@ -5235,15 +5235,15 @@ msgstr ""
 msgid "Robots heading there or working: %d"
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2526
+#: robots/sphere/sphere_crew.gd:2527
 msgid "%s is free! Back to work."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2548
+#: robots/sphere/sphere_crew.gd:2549
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr ""
 
-#: robots/sphere/sphere_crew.gd:2548
+#: robots/sphere/sphere_crew.gd:2549
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr ""
 
