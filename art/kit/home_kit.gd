@@ -8,21 +8,21 @@ extends RefCounted
 const BOX := Vector3(0.72, 0.17, 0.17)
 ## The chalk drawings: where each is in the texture (pixels) and its size on the ground (metres).
 const DRAWINGS: Array[Dictionary] = [
-	{"id": "hopscotch", "px": Rect2(0, 0, 512, 141), "size": Vector2(2.9, 0.8)},
-	{"id": "sun", "px": Rect2(0, 150, 170, 170), "size": Vector2(1.1, 1.1)},
-	{"id": "house", "px": Rect2(170, 150, 170, 170), "size": Vector2(1.1, 1.1)},
-	{"id": "fish", "px": Rect2(340, 150, 170, 170), "size": Vector2(1.1, 1.1)},
-	{"id": "boat", "px": Rect2(0, 320, 170, 170), "size": Vector2(1.1, 1.1)},
-	{"id": "snail", "px": Rect2(170, 320, 170, 170), "size": Vector2(1.1, 1.1)},
-	{"id": "kite", "px": Rect2(340, 320, 170, 170), "size": Vector2(1.1, 1.1)},
+	{"id": "hopscotch", "px": Rect2(0, 0, 512, 141), "size": Vector2(4.0, 1.1)},
+	{"id": "sun", "px": Rect2(0, 150, 170, 170), "size": Vector2(1.25, 1.25)},
+	{"id": "house", "px": Rect2(170, 150, 170, 170), "size": Vector2(1.25, 1.25)},
+	{"id": "fish", "px": Rect2(340, 150, 170, 170), "size": Vector2(1.25, 1.25)},
+	{"id": "boat", "px": Rect2(0, 320, 170, 170), "size": Vector2(1.25, 1.25)},
+	{"id": "snail", "px": Rect2(170, 320, 170, 170), "size": Vector2(1.25, 1.25)},
+	{"id": "kite", "px": Rect2(340, 320, 170, 170), "size": Vector2(1.25, 1.25)},
 ]
 const ATLAS_PX: float = 512.0
 
 const WHITE := "#f3f0e6"
-const YELLOW := "#ead38a"
-const PINK := "#dba5a0"
-const BLUE := "#9fbfd0"
-const GREEN := "#a9c7a0"
+const YELLOW := "#f5d04e"
+const PINK := "#e8837c"
+const BLUE := "#6db6e2"
+const GREEN := "#86c97c"
 
 static var _chalk: StandardMaterial3D
 
@@ -148,7 +148,7 @@ static func chalk() -> StandardMaterial3D:
 		_chalk = StandardMaterial3D.new()
 		_chalk.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		_chalk.albedo_texture = ImageTexture.create_from_image(chalk_image())
-		_chalk.albedo_color = Color(1, 1, 1, 0.8)
+		_chalk.albedo_color = Color(0.68, 0.68, 0.68, 0.95)  # full white burns out in the sun and takes the colours with it
 		_chalk.roughness = 1.0
 	return _chalk
 
@@ -185,9 +185,9 @@ static func chalk_image() -> Image:
 
 
 static func _line(d: String, col: String) -> String:
-	var out := '<path d="%s" stroke="%s" stroke-width="3.4" opacity="0.42"/>' % [d, col]
+	var out := '<path d="%s" stroke="%s" stroke-width="4.2" opacity="0.6"/>' % [d, col]
 	for pass_: Array in [["-0.9 -0.5", "7 2.4 3 1.3 9 3"], ["0.2 0.7", "4 1.7 8 2.2 2.5 1.6"], ["0.9 -0.7", "2.6 2.8 6 1.5 3.6 2.1"]]:
-		out += '<path d="%s" transform="translate(%s)" stroke="%s" stroke-width="1.15" stroke-dasharray="%s" opacity="0.85"/>' % [d, pass_[0], col, pass_[1]]
+		out += '<path d="%s" transform="translate(%s)" stroke="%s" stroke-width="1.5" stroke-dasharray="%s" opacity="0.85"/>' % [d, pass_[0], col, pass_[1]]
 	return out
 
 
