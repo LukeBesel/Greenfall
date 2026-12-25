@@ -334,6 +334,37 @@ func test_pots_and_water() -> void:
 	assert_almost_eq(float(_nine.state["level"]), 1.0, 0.001)
 
 
+## E still down as he drives off, or as he climbs down: the water ran on beside the rails, with the spout over them.
+func test_the_water_crane_stops_when_he_leaves_it() -> void:
+	_open("water")
+	await _play(func() -> bool: return _nine.stage() == "water" and _nine._at_aim())
+	var spout: Node3D = _nine.land.thing("crane").get_node("Spout")
+	var stream: Node3D = spout.get_node("Stream")
+	for drives: bool in [false, true]:
+		_nine._climb()
+		_seat.bot_axis = Vector2.ZERO
+		_seat.press = "interact"
+		for i: int in 40:
+			_nine._drive(DT)
+		assert_true(stream.visible, "it runs while E is held")
+		if drives:
+			_seat.bot_axis = Vector2(0.0, 1.0)
+			for i: int in 4:
+				_nine._drive(DT)
+			_seat.press = ""
+			for i: int in 80:
+				_nine._drive(DT)
+		else:
+			_seat.press = "drop"
+			_nine._drive(DT)
+			_seat.press = ""
+			assert_false(_seat.taken())
+			await wait_seconds(1.6)
+		assert_false(stream.visible, "no more water")
+		assert_almost_eq(absf(spout.rotation.y), PI * 0.5, 0.02, "and the rails are free")
+	assert_lt(float(_nine.state["level"]), 1.0)
+
+
 ## Into the side track forwards: the wagon with the pots stands in front of the engine. It coupled there, where
 ## no key lets go of it and nothing counts it, and the story stood still.
 func test_no_other_wagon_couples_in_front() -> void:

@@ -583,6 +583,8 @@ func _off_duty() -> void:
 	_on_duty = false
 	_run_sound(0.0, false)
 	line.halt()
+	if part() == "water":
+		_rest_crane()
 	_mark.visible = false
 	_pin.visible = false
 	_arrows.multimesh.visible_instance_count = 0
@@ -793,9 +795,9 @@ func _drive(delta: float) -> void:
 	if _busy:
 		return
 	var act: String = _act()
-	if act == "water":
-		_fill(seat.held("interact"), delta)
-	elif seat.pressed("interact"):
+	if part() == "water":  # also when he drives off with E down: the crane has to stop then
+		_fill(act == "water" and seat.held("interact"), delta)
+	if act != "water" and seat.pressed("interact"):
 		_do(act)
 	if seat.taken() and seat.pressed("drop") and absf(line.speed) < 0.05:
 		_leave()
@@ -1135,15 +1137,22 @@ func _fill(on: bool, delta: float) -> void:
 		Audio.play("lake_lap", 1.2, -10.0)
 	if float(state["level"]) < 1.0:
 		return
-	if stream != null:
-		stream.visible = false
-	if spout != null:
-		spout.create_tween().tween_property(spout, "rotation:y", PI * 0.5, 1.4).set_trans(Tween.TRANS_SINE)
+	_rest_crane()
 	_count("water", 1)
 	_settle_gates()
 	Audio.play("ding", 0.8, -4.0)
 	EventBus.toast.emit(Words.toast("tank"), "reward")
 	_say("tank_done")
+
+
+## No more water, and the spout swings off the rails.
+func _rest_crane() -> void:
+	var spout: Node3D = land.thing("crane").get_node_or_null("Spout") as Node3D
+	if spout == null:
+		return
+	if spout.has_node("Stream"):
+		(spout.get_node("Stream") as Node3D).visible = false
+	spout.create_tween().tween_property(spout, "rotation:y", PI * 0.5, 1.4).set_trans(Tween.TRANS_SINE)
 
 
 func _deliver(kind: String) -> void:
