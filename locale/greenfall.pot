@@ -19,48 +19,48 @@ msgstr ""
 msgid "Needs Lift %d"
 msgstr ""
 
-#: autoload/Economy.gd:86
+#: autoload/Economy.gd:88
 msgid "Every %s you have."
 msgstr ""
 
-#: autoload/Economy.gd:144
+#: autoload/Economy.gd:146
 msgid "Base (Mk I, before tier and part rarity)"
 msgstr ""
 
-#: autoload/Economy.gd:144
+#: autoload/Economy.gd:146
 msgid "Base value"
 msgstr ""
 
-#: autoload/Economy.gd:152 autoload/Economy.gd:154 ui/bench_lists.gd:103
+#: autoload/Economy.gd:154 autoload/Economy.gd:156 ui/bench_lists.gd:103
 #: ui/upgrade_card.gd:170
 msgid "%s Lv %d"
 msgstr ""
 
-#: autoload/Economy.gd:200
+#: autoload/Economy.gd:202
 msgid "Chart %s"
 msgstr ""
 
-#: autoload/Economy.gd:205
+#: autoload/Economy.gd:207
 msgid "Wake a base on %s"
 msgstr ""
 
-#: autoload/Economy.gd:270 data/radio.json:songs[ochre_sunbaked].hint
+#: autoload/Economy.gd:272 data/radio.json:songs[ochre_sunbaked].hint
 msgid "Land on Ochre"
 msgstr ""
 
-#: autoload/Economy.gd:279
+#: autoload/Economy.gd:281
 msgid "Needs %s Lv %d"
 msgstr ""
 
-#: autoload/Economy.gd:282 ui/list_detail.gd:741
+#: autoload/Economy.gd:284 ui/list_detail.gd:741
 msgid "Needs research: %s"
 msgstr ""
 
-#: autoload/Economy.gd:285 systems/research.gd:256
+#: autoload/Economy.gd:287 systems/research.gd:256
 msgid "Needs base level %d"
 msgstr ""
 
-#: autoload/Economy.gd:446 data/robots.json:tiers[0].name
+#: autoload/Economy.gd:453 data/robots.json:tiers[0].name
 msgid "Mk I"
 msgstr ""
 
@@ -9399,7 +9399,7 @@ msgid "Base level %d"
 msgstr ""
 
 #: ui/bench_lists.gd:260
-msgid "Bales sell for +%d%%"
+msgid "Bales make +%d%%"
 msgstr ""
 
 #: ui/bench_lists.gd:261
@@ -20584,7 +20584,7 @@ msgid "Burn 3 bales"
 msgstr ""
 
 #: data/objectives.json:objectives[power].desc
-msgid "Press {cube} to bale. On the check, it makes 50% more."
+msgid "Press {cube} to bale. On the check, it makes the most."
 msgstr ""
 
 #: data/objectives.json:objectives[power].lines
@@ -28847,7 +28847,7 @@ msgid "Baler"
 msgstr ""
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check appears for a 50% bonus at the scale."
+msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
 msgstr ""
 
 #: data/upgrades.json:upgrades[lift_strength].name

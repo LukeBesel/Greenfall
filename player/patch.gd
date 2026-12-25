@@ -1489,12 +1489,12 @@ func start_cube() -> void:
 func press_grade(info: Dictionary) -> String:
 	var streak := float(info.get("streak_bonus", 0.0))
 	var factor := float(info.get("press_mult", 1.0)) * (1.0 + streak)
-	var number := "×" + String.num(factor, 3)
+	var number := "×" + String.num(factor, 3) if factor != 1.0 else ""
 	var grade := number
 	if info.get("perfect", false):
 		grade = tr("PERFECT BALE  %s") % number
 	elif info.get("penalized", false):
-		grade = tr("OVERSTUFFED  %s") % number
+		grade = (tr("OVERSTUFFED  %s") % number).strip_edges()  # it makes what a loose load does: no number
 	if info.get("pure", false):
 		return tr("PURE  %s") % grade
 	if grade != number:
