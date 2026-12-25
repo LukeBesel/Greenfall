@@ -1010,7 +1010,7 @@ static func wagon(b: KitMesh.Builder, t: Transform3D, loaded: bool, off: bool, k
 	# Guard rails along both sides, out as far as the body leans: without them Lumi walked in under it,
 	# where no camera can see him. Thin square pipes: boxes with rounded edges cost a third of a wagon.
 	for sz3: float in [-1.0, 1.0]:
-		var out: float = 1.95 if off and sz3 > 0.0 else 1.6
+		var out: float = 1.89 if off and sz3 > 0.0 else 1.54  # any further and the walk beside it is too narrow for him
 		var raised: bool = off and sz3 < 0.0  # a derailed one's other side: he would pass below them
 		var pipe := func(from: Vector3, to: Vector3) -> void:
 			b.rod("dark_steel", tt * from, tt * to, 0.059, 4)
