@@ -387,8 +387,11 @@ Six small places to play at once the next planet is open, never needed for the s
 
 Play or show one: `--fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket
 --ochre-moment=<id>` (more flags at the top of `tools/ochre_moment_preview.gd`). Saved in
-`GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. The card asks for each once, between the
-cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`).
+`GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. They open once all eight bases are awake.
+Three are steps between the lamp roads (`ochre_gates`, `ochre_organ`, `ochre_mirrors`), so the roads don't follow each
+other eight times; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
+past them, between the cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`). `ochre_drawings` leads
+to the boards of the late works (docs/LATE_WORKS.md): looking is enough.
 
 ## Guided play
 
@@ -558,30 +561,30 @@ Chapter 11 starts at a goal.
 
 | # | Goal id | On the card | Done when | Why (card) | Reward |
 |---|---|---|---|---|---|
-| 1 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 60,000 Glass, 100 Parts |
-| 2 | `ochre_side_mirrors` | Light Sam's old sun line | 4 of its parts done | At Mirror Field. Turn the hand mirrors and lead the sunbeam on. | 70,000 Glass, 100 Parts |
-| 3 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 80,000 Glass, 150 Parts |
-| 4 | `ochre_side_gates` | Water the six dry gardens | 6 of its parts done | At Spring Terraces. Raise and lower the gates to share the water. | 90,000 Glass, 150 Parts |
-| 5 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 100,000 Glass, 150 Parts |
-| 6 | `ochre_side_organ` | Bring back the wind organ | 7 of its parts done | At Bench Cut. Put up the pipes, then play back what you hear. | 110,000 Glass, 150 Parts |
-| 7 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 120,000 Glass, 150 Parts |
-| 8 | `ochre_side_camps` | Wake B shift's five camps | 5 of its parts done | Along the haul roads. Each camp has one thing you can bring back. | 130,000 Glass, 150 Parts |
-| 9 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 150,000 Glass, 200 Parts |
-| 10 | `ochre_side_bells` | Hang six glass bells | 6 of its parts done | At Slag Dunes. Scoop coloured sand, blow a bell and hang it. | 160,000 Glass, 200 Parts |
-| 11 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 180,000 Glass, 200 Parts |
-| 12 | `ochre_side_photos` | Find where Sam took his pictures | 6 of its parts done | His tin box is at Truck Stop OH-7, next to the diner. | 190,000 Glass, 200 Parts |
+| 1 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 20 million Glass, 100 Parts |
+| 2 | `ochre_side_mirrors` | Light Sam's old sun line | 4 of its parts done | At Mirror Field. Turn the hand mirrors and lead the sunbeam on. | 50 million Glass, 100 Parts |
+| 3 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 30 million Glass, 150 Parts |
+| 4 | `ochre_side_gates` | Water the six dry gardens | 6 of its parts done | At Spring Terraces. Raise and lower the gates to share the water. | 30 million Glass, 150 Parts |
+| 5 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 30 million Glass, 150 Parts |
+| 6 | `ochre_side_organ` | Bring back the wind organ | 7 of its parts done | At Bench Cut. Put up the pipes, then play back what you hear. | 40 million Glass, 150 Parts |
+| 7 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 30 million Glass, 150 Parts |
+| 8 | `ochre_side_camps` | Wake B shift's five camps | 5 of its parts done | Along the haul roads. Each camp has one thing you can bring back. | 60 million Glass, 150 Parts |
+| 9 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 40 million Glass, 200 Parts |
+| 10 | `ochre_side_bells` | Hang six glass bells | 6 of its parts done | At Slag Dunes. Scoop coloured sand, blow a bell and hang it. | 70 million Glass, 200 Parts |
+| 11 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 40 million Glass, 200 Parts |
+| 12 | `ochre_side_photos` | Find where Sam took his pictures | 6 of its parts done | His tin box is at Truck Stop OH-7, next to the diner. | 80 million Glass, 200 Parts |
 | 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
-| 14 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 250,000 Glass, 300 Parts |
-| 15 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 250,000 Glass, 200 Parts |
-| 16 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 300,000 Glass, 200 Parts |
-| 17 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 300,000 Glass, 200 Parts |
-| 18 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 350,000 Glass, 200 Parts |
-| 19 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 400,000 Glass, 300 Parts |
-| 20 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 400,000 Glass, 300 Parts |
-| 21 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 450,000 Glass, 300 Parts |
-| 22 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 500,000 Glass, 400 Parts |
-| 23 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 500,000 Glass, 400 Parts |
-| 24 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 1,000,000 Glass, 500 Parts |
+| 14 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 60 million Glass, 300 Parts |
+| 15 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 50 million Glass, 200 Parts |
+| 16 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 50 million Glass, 200 Parts |
+| 17 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 50 million Glass, 200 Parts |
+| 18 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 60 million Glass, 200 Parts |
+| 19 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 80 million Glass, 300 Parts |
+| 20 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 70 million Glass, 300 Parts |
+| 21 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 70 million Glass, 300 Parts |
+| 22 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 80 million Glass, 400 Parts |
+| 23 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 80 million Glass, 400 Parts |
+| 24 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 150 million Glass, 500 Parts |
 
 Sam's three things are steps of the story, each asked for at the base where it lies: the lunch tin near
 the depot before the first flight, the tally at the Fallen Wheel and the goggles at Spring Terraces right

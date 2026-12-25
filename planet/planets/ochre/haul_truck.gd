@@ -32,15 +32,18 @@ static func mount(parent: Node3D, xf: Transform3D, look: String) -> void:
 		node.set_meta("no_collide", true)
 		for far: Node in node.get_children():
 			far.set_meta("no_collide", true)
-	root.add_child(_solid(ruined))
+	root.add_child(_solid(ruined, xf.basis.y.normalized().y > 0.9))
 
 
-## A few boxes and drums in the truck's shape: collision only, never drawn.
-static func _solid(ruined: bool) -> MeshInstance3D:
+## A few boxes and drums in the truck's shape: collision only, never drawn. On its wheels nobody
+## gets in between them: Lumi fitted there, but no view of him did (the camera sat in his head).
+static func _solid(ruined: bool, upright: bool = true) -> MeshInstance3D:
 	var b := OchreProps.Batch.new()
 	var m: Material = OchreSites.mat("dark")
 	var in_bed: Transform3D = bed(ruined)
 	b.box(Vector3(-0.1, 1.95, 0), Vector3(10.6, 0.7, 2.3), m)
+	if upright:
+		b.box(Vector3(-0.5, 0.85, 0), Vector3(10.6, 1.7, 4.2), m)
 	b.box(Vector3(5.45, 2.35, 0), Vector3(0.62, 1.86, 5.2), m)
 	b.box(Vector3(4.25, 3.25, 0), Vector3(2.8, 0.2, 5.44), m)
 	b.box(Vector3(4.34, 4.15, 1.48), Vector3(1.75, 1.7, 1.9), m)

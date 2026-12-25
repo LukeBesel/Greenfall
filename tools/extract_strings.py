@@ -11,6 +11,7 @@ Sources:
     A `# TRANSLATORS: ...` comment on the line(s) just above a call becomes a translator note.
   * Scenes (.tscn): text / tooltip_text / placeholder_text / title properties.
   * data/*.json and data/planets/<id>/*.json: player-facing fields listed in JSON_RULES below.
+    Also data/wakes/, data/planets/<id>/fun/ and planet/planets/<id>/fun_*.json.
 
 Usage:  python3 tools/extract_strings.py [--check | --missing]
   --check    exit 1 if the POT on disk is out of date (for CI), write nothing.
@@ -19,6 +20,7 @@ Usage:  python3 tools/extract_strings.py [--check | --missing]
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -48,7 +50,15 @@ COMMON_KEYS = {"name", "desc", "hint", "text", "text_1", "title", "body", "lore"
 JSON_RULES: dict[str, dict] = {
     "*": {"keys": COMMON_KEYS},
     "wren_lines.json": {"all_top": True},
-    "odd_finds.json": {"keys": {"line", "words"}},  # odd finds and bales (story/odd_finds.gd)
+    # odd finds and bales (story/odd_finds.gd), Verdance's and a planet's own
+    "odd_finds.json": {"keys": COMMON_KEYS | {"line", "words", "lumi", "juno", "done"}},
+    "marks.json": {"keys": COMMON_KEYS | {"wren", "juno", "lumi", "call"}},  # what each "Clean N%" step adds (systems/marks/)
+    # A planet's small surprises, kept beside their scripts (planet/planets/<id>/fun_*.json). pools: lists at the top.
+    # The regatta's "boats" are proper names, painted on the boats: never translated.
+    "fun_*.json": {"keys": COMMON_KEYS | {"line", "lumi", "juno", "use", "use_again", "notes", "board", "radio", "empty", "read", "take",
+                                          "found", "ashore", "shelved", "prize_name", "prize_label", "trophy_after",
+                                          "start", "start_for", "again", "again_for"},
+                   "pools": {"acts", "invite", "finish", "found", "notes"}},
     "banter.json": {"keys": {"lumi", "juno"}},  # Lumi and Juno's small talk (story/banter.gd)
     "street_wakes.json": {"keys": {"lumi", "juno", "label", "text"}},  # the street wakes up (planet/bellford/street_wakes.gd)
     "road_folk.json": {"keys": {"lumi", "juno", "prompt", "front", "back"}},  # the folk by the road (planet/sites/road_folk.gd)
@@ -63,6 +73,7 @@ JSON_RULES: dict[str, dict] = {
     "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
+    "races.json": {"keys": {"name", "rival", "tip"}},  # races beside the story (planet/races/races.gd)
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
     "base_lines.json": {"keys": {"bin", "clear", "wake"}},  # Juno's own lines at each base (systems/glim/base_lines.gd)
     "finds.json": {"keys": COMMON_KEYS | {"note", "done"}},  # what the robots turn up (story/crew_finds.gd)
@@ -98,6 +109,11 @@ JSON_RULES: dict[str, dict] = {
 FOLDER_RULES = {
     # Parcels between worlds (story/world_parcels.gd): every text is shown but the ids and plain word lists.
     "parcels": {"all_top": True, "skip_fields": {"id", "to", "from", "offers", "packed", "marks"}},
+    # What a base does when it wakes (data/wakes/). Not COMMON_KEYS: "name" is a sound's there.
+    "wakes": {"keys": {"line", "says", "lumi", "juno", "text", "prompt"}},
+    # Small surprises with a folder of their own (data/planets/<id>/fun/). "unit" says how to count there.
+    "fun": {"keys": (COMMON_KEYS - {"unit"}) | {"line", "lumi", "juno", "note", "say", "found", "free", "free_robot",
+                                                "off", "stop", "taken", "rang"}},
 }
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
@@ -278,7 +294,8 @@ def merge_planet_files(data: dict, name: str) -> None:
 
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
-    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) or JSON_RULES.get(name, JSON_RULES["*"])
+    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) \
+        or JSON_RULES.get("fun_*.json" if name.startswith("fun_") else name, JSON_RULES["*"])
     if rule.get("skip"):
         return
     keys = rule.get("keys", COMMON_KEYS)
@@ -519,6 +536,10 @@ def build() -> Catalog:
                 scan_json(cat, os.path.join(folder, f))
     for f in ("hall.json", "tracks.json"):
         scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", f))
+    # Last, so that the older texts keep their order in the template.
+    for pattern in ("data/planets/*/fun/*.json", "planet/planets/*/fun_*.json"):
+        for p in sorted(glob.glob(os.path.join(glob.escape(ROOT), *pattern.split("/")))):
+            scan_json(cat, p)
     return cat
 
 

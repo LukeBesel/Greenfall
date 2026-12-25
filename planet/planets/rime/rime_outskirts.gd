@@ -32,6 +32,7 @@ extends Node3D
 
 const SELF_PATH := "res://planet/planets/rime/rime_outskirts.gd"
 const Land := preload("res://planet/planets/rime/rime_land.gd")
+const Trails := preload("res://planet/planets/rime/rime_trails.gd")
 const ICE_SHADER := preload("res://planet/planets/rime/rime_outskirts_ice.gdshader")
 
 const VIEW_M: float = 520.0        # props and the open ice
@@ -143,6 +144,9 @@ static func build(host: Node3D, ctx: Dictionary) -> Node3D:
 	n.name = "RimeOutskirts"
 	host.add_child(n)
 	n.call("setup", ctx)
+	var trails := Trails.new()  # marks in the loose snow behind Lumi and the robots
+	trails.setup(ctx)
+	n.add_child(trails)
 	print("[rimeout] built: %d runs between %d bases" % [(n.get("_edges") as Array).size(), (n.get("hub_dirs") as Array).size()])
 	return n
 

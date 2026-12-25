@@ -572,6 +572,22 @@ static func solid(parent: Node3D, size: Vector3, pos: Vector3, nm: String = "Sol
 	return sb
 
 
+## The whole of a machine, for the follow camera alone: it treats the box as a wall (comes in front of
+## it, or climbs over it), so no roof or sign stands between it and Lumi. Without a body, so nothing
+## bumps into it and no query finds it; under the machine, so it counts once that is built.
+## `shell`: the meshes of one he can step into, open toward +Z. With him inside, the camera looks through
+## them from the other sides (SphereCam._see_into).
+static func view_wall(machine: Node3D, size: Vector3, pos: Vector3, shell: Array[MeshInstance3D] = []) -> void:
+	var cs := CollisionShape3D.new()
+	cs.name = "ViewWall"
+	cs.shape = PropColliders.box_shape(size)
+	cs.position = pos
+	cs.add_to_group(&"view_wall")
+	if not shell.is_empty():
+		cs.set_meta("shell", shell)
+	machine.add_child(cs)
+
+
 # --- The lean-to, workbench, yard lamp and generator ---------------------------------------------
 
 ## Restyles the yard pieces scenes/slice.gd _build_board made, in place: same nodes, names,
