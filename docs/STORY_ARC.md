@@ -154,5 +154,7 @@ asks for them and nothing waits on them. Verdance's five are in docs/STORY_VERDA
 | Rime | Lantern Lake | The lake that never froze | The moon was warm underneath |
 | Rime | Thaw Springs | The first snow | It looked like a gift; it was the heat leaving |
 | Anvil | Stillwater Towers | The red meadows | Before the first foundry |
+| Anvil | Twin Flues | The first bridge: small shelled builders close the gap between two towers, grain by grain | We were not the first to build here |
+| Anvil | Cinder Gate | Hands in the sand: the whole town in the mould before the last pour | The people of Anvil are in the hulls of the ships |
 | Anvil | Lantern Court | The night of lanterns | One night the furnaces were banked |
 | Anvil | Tallstack | The last light on | Somebody in the basement was never told |
