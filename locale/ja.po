@@ -1578,8 +1578,8 @@ msgid "Five tracks, five gardens. He built himself a railway station for vegetab
 msgstr "線路が5本、庭が5つ。野菜のための駅を作ったんだね。"
 
 #: planet/planets/anvil/nine_words.gd:138
-msgid "One home. The bed was already dug. It was only waiting for the soil."
-msgstr "ひとつ到着。花壇はもう掘ってあった。土を待つだけだったんだ。"
+msgid "One home. The bed was ready. It was only waiting for the soil."
+msgstr "ひとつ到着。花壇はもうできていた。土を待つだけだったんだ。"
 
 #: planet/planets/anvil/nine_words.gd:139
 msgid "That was the last one. It is very quiet down there now. Nice quiet."
@@ -1598,8 +1598,8 @@ msgid "One line a night, for years. He never wrote down why. I think he didn't k
 msgstr "毎晩1行、何年も。理由は一度も書いていない。それがやさしさだとは、気づいていなかったんだと思う。"
 
 #: planet/planets/anvil/nine_words.gd:149
-msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
-msgstr "あのリスト、庭より鉢のほうが多い。ということは、庭はまだある。探そう。"
+msgid "Three hundred pots, and only five gardens here. There must be more. Let's find them."
+msgstr "植木鉢は300個。でも、ここの庭は5つだけ。まだほかにもあるはずだ。探そう。"
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "W A Y B I L L"
@@ -1649,7 +1649,7 @@ msgstr "注文、植木鉢300個"
 msgid ""
 "Three hundred flower pots, plain, with a hole in the bottom.\n"
 "\n"
-"Please press a number into each one, starting at 1.\n"
+"Please press a number into each one, starting at 216.\n"
 "\n"
 "What for: the customer would not say.\n"
 "Paid: in full, in very small coins, all counted.\n"
@@ -1658,7 +1658,7 @@ msgid ""
 msgstr ""
 "植木鉢300個、かざりなし、底に穴ひとつ。\n"
 "\n"
-"ひとつずつ、1から順に番号を押してください。\n"
+"ひとつずつ、216から順に番号を押してください。\n"
 "\n"
 "使いみち：お客さんは教えてくれなかった。\n"
 "支払い：全額、とても小さな硬貨で、きっちり数えてあった。\n"
@@ -1677,7 +1677,7 @@ msgstr "運転士の日誌"
 msgid ""
 "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
 "\n"
-"Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+"Night 2. Still dry. More water. Report tomorrow.\n"
 "\n"
 "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
 "\n"
@@ -1687,11 +1687,11 @@ msgid ""
 "\n"
 "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
 "\n"
-"Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+"Night 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you."
 msgstr ""
 "1日目の夜。採石場で庭をひとつ発見。要報告。乾いているようだった。先に水を運んだ。\n"
 "\n"
-"2日目の夜。庭はまだ乾いている。水を追加。報告は明日。\n"
+"2日目の夜。まだ乾いている。水を追加。報告は明日。\n"
 "\n"
 "40日目の夜。庭が4つ。土を運んだ。機関車は帳簿にない。だからこの運行も帳簿にない。\n"
 "\n"
@@ -1701,7 +1701,7 @@ msgstr ""
 "\n"
 "1,306日目の夜。植木鉢を300個注文。庭は、手持ちの番号より多くなるだろう。よろしい。\n"
 "\n"
-"1,307日目の夜。列車は半分まで編成。机に残って数えろと言われた。これを見つけた人へ：土、水、苗木、ガラス。使いかたは、向こうの人たちが知っている。"
+"1,307日目の夜。列車は半分まで編成。机に残って数えろと言われた。機関車は今も外へ出して、また戻している。車輪が丸いままでいるように。これを見つけた人へ：土、水、苗木、ガラス。ありがとう。"
 
 #: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -28068,8 +28068,8 @@ msgid "The miners' head office. Its last furnace has the power we still need."
 msgstr "採掘者たちの本社。最後の炉には、まだ足りない電力がある。"
 
 #: data/story_arc.json:planets.anvil.half
-msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
-msgstr "計数ロボットが庭を215か所見つけた。数えるのをやめて、庭に座ってみたいんだって。"
+msgid "One last report from the counting robot, Lumi. 215 gardens, and he is sitting in one."
+msgstr "計数ロボットから最後の報告だよ、Lumi。庭は215か所。そのひとつに、今すわっている。"
 
 #: data/story_arc.json:planets.anvil.arrive
 msgid "Anvil. One light in the whole office. Someone else has been keeping watch."
@@ -28144,8 +28144,8 @@ msgid "Wake the Flue Bridge now that its beams are back."
 msgstr "鉄骨がそろった。さあ、煙突の橋を起こそう。"
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_16.why
-msgid "Wake the Looping Tower and roll one last clean strip of steel."
-msgstr "ループタワーを起こして、最後にきれいな帯鋼を一本作ろう。"
+msgid "Wake the Looping Tower and let the last strip of steel down gently."
+msgstr "ループタワーを起こして、最後の帯鋼をそっと下ろそう。"
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_17.why
 msgid "Wake the Foundry Tower. From its top you can see the head office."
@@ -31055,8 +31055,8 @@ msgid "Down the canal"
 msgstr "運河を下って"
 
 #: data/planets/anvil/chapters.json:chapters[canal].line
-msgid "Water first, then barges. Follow the canal, Lumi."
-msgstr "まず水、それからはしけだ。運河に沿って進もう、Lumi。"
+msgid "The pumps run again. Let's clear the canal, so the water can get by."
+msgstr "ポンプがまた動きだした。水が通れるように、運河を片づけよう。"
 
 #: data/planets/anvil/chapters.json:chapters[canal].done
 msgid "The canal is full, and the barges can move."
@@ -31091,32 +31091,32 @@ msgid "Unauthorised gardens"
 msgstr "無許可の庭"
 
 #: data/planets/anvil/chapters.json:chapters[gardens].line
-msgid "Every pot has a number. Someone expects to find them all."
-msgstr "どの植木鉢にも番号がある。全部見つかるのを、誰かが待っている。"
+msgid "He gave every pot a number. Let's see how many gardens he found."
+msgstr "彼は植木鉢ひとつひとつに番号をつけた。庭をいくつ見つけたのか、見にいこう。"
 
 #: data/planets/anvil/chapters.json:chapters[gardens].done
-msgid "Every garden on the list has been found."
-msgstr "リストの庭が、ぜんぶ見つかった。"
+msgid "The gardens along the pipes have room to grow."
+msgstr "パイプぞいの庭に、育つ場所ができた。"
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].title
 msgid "Above the smoke"
 msgstr "煙の上へ"
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].line
-msgid "Someone is still counting, Lumi. Let's get a view of that office."
-msgstr "まだ誰かが数えているよ、Lumi。あの本社が見えるところまで行こう。"
+msgid "He is still counting, Lumi. Let's find a way to talk to that office."
+msgstr "彼はまだ数えているよ、Lumi。あの本社と話せる方法を探そう。"
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].done
-msgid "WREN can hear the head office."
-msgstr "WRENに本社の音が聞こえるようになった。"
+msgid "WREN can talk to the head office now."
+msgstr "WRENが本社と話せるようになった。"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].title
 msgid "The last furnace"
 msgstr "最後の炉"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "One furnace is still burning. We're nearly there."
-msgstr "まだひとつ、炉が燃えている。もうすぐだよ。"
+msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+msgstr "計数ロボットに、エドウィンの手紙を読んであげた。もう一度聞きたいって。"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -31127,12 +31127,48 @@ msgid "The home light"
 msgstr "帰り道の明かり"
 
 #: data/planets/anvil/chapters.json:chapters[home_light].line
-msgid "Five metals from five planets, for one light."
-msgstr "5つの惑星から5つの金属を、ひとつの明かりのために。"
+msgid "Something from each of the five planets, for one light."
+msgstr "5つの惑星からひとつずつ、ひとつの明かりのために。"
 
 #: data/planets/anvil/chapters.json:chapters[home_light].done
 msgid "The Cradle has a light to steer by."
 msgstr "Cradle号に、目印の明かりができた。"
+
+#: data/planets/anvil/chapters.json:chapters[open_door].title
+msgid "The open door"
+msgstr "開いたままのドア"
+
+#: data/planets/anvil/chapters.json:chapters[open_door].line
+msgid "The counting robot is still outside, Lumi. He has left the door open."
+msgstr "計数ロボットはまだ外にいるよ、Lumi。ドアは開けたままだ。"
+
+#: data/planets/anvil/chapters.json:chapters[open_door].done
+msgid "More than a third of Anvil is clean."
+msgstr "Anvilの3分の1以上が、きれいになった。"
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].title
+msgid "Names for flowers"
+msgstr "花の名前"
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].line
+msgid "The counting robot asks me for flower names. I make some of them up."
+msgstr "計数ロボットが花の名前をきいてくる。いくつかは、わたしの作り話だ。"
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].done
+msgid "The gardens are growing into each other."
+msgstr "庭と庭が、つながりはじめた。"
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].title
+msgid "Lost in a garden"
+msgstr "庭で迷子"
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].line
+msgid "The counting robot got lost in a garden today. He was very pleased."
+msgstr "計数ロボットが今日、庭で迷子になった。とてもうれしそうだったよ。"
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
+msgid "Anvil is clean, and nobody is counting."
+msgstr "Anvilはきれいになった。もう誰も数えていない。"
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
@@ -37811,6 +37847,87 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "One home. The bed was already dug. It was only waiting for the soil."
+#~ msgstr "ひとつ到着。花壇はもう掘ってあった。土を待つだけだったんだ。"
+
+#~ msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
+#~ msgstr "あのリスト、庭より鉢のほうが多い。ということは、庭はまだある。探そう。"
+
+#~ msgid ""
+#~ "Three hundred flower pots, plain, with a hole in the bottom.\n"
+#~ "\n"
+#~ "Please press a number into each one, starting at 1.\n"
+#~ "\n"
+#~ "What for: the customer would not say.\n"
+#~ "Paid: in full, in very small coins, all counted.\n"
+#~ "\n"
+#~ "Note for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked."
+#~ msgstr ""
+#~ "植木鉢300個、かざりなし、底に穴ひとつ。\n"
+#~ "\n"
+#~ "ひとつずつ、1から順に番号を押してください。\n"
+#~ "\n"
+#~ "使いみち：お客さんは教えてくれなかった。\n"
+#~ "支払い：全額、とても小さな硬貨で、きっちり数えてあった。\n"
+#~ "\n"
+#~ "夜勤への連絡：ホームに置いておくこと。真夜中を過ぎたころに来る。お礼を言われるのは苦手らしい。"
+
+#~ msgid ""
+#~ "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
+#~ "\n"
+#~ "Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+#~ "\n"
+#~ "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
+#~ "\n"
+#~ "Night 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n"
+#~ "\n"
+#~ "Night 900. Asked for the number of gardens. Said I was still counting. This is true.\n"
+#~ "\n"
+#~ "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
+#~ "\n"
+#~ "Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+#~ msgstr ""
+#~ "1日目の夜。採石場で庭をひとつ発見。要報告。乾いているようだった。先に水を運んだ。\n"
+#~ "\n"
+#~ "2日目の夜。庭はまだ乾いている。水を追加。報告は明日。\n"
+#~ "\n"
+#~ "40日目の夜。庭が4つ。土を運んだ。機関車は帳簿にない。だからこの運行も帳簿にない。\n"
+#~ "\n"
+#~ "212日目の夜。2分の遅れ。誰かが明かりをつけておいてくれた。明かりは数えなかった。\n"
+#~ "\n"
+#~ "900日目の夜。庭の数をきかれた。まだ数えていると答えた。これは本当だ。\n"
+#~ "\n"
+#~ "1,306日目の夜。植木鉢を300個注文。庭は、手持ちの番号より多くなるだろう。よろしい。\n"
+#~ "\n"
+#~ "1,307日目の夜。列車は半分まで編成。机に残って数えろと言われた。これを見つけた人へ：土、水、苗木、ガラス。使いかたは、向こうの人たちが知っている。"
+
+#~ msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+#~ msgstr "計数ロボットが庭を215か所見つけた。数えるのをやめて、庭に座ってみたいんだって。"
+
+#~ msgid "Wake the Looping Tower and roll one last clean strip of steel."
+#~ msgstr "ループタワーを起こして、最後にきれいな帯鋼を一本作ろう。"
+
+#~ msgid "Water first, then barges. Follow the canal, Lumi."
+#~ msgstr "まず水、それからはしけだ。運河に沿って進もう、Lumi。"
+
+#~ msgid "Every pot has a number. Someone expects to find them all."
+#~ msgstr "どの植木鉢にも番号がある。全部見つかるのを、誰かが待っている。"
+
+#~ msgid "Every garden on the list has been found."
+#~ msgstr "リストの庭が、ぜんぶ見つかった。"
+
+#~ msgid "Someone is still counting, Lumi. Let's get a view of that office."
+#~ msgstr "まだ誰かが数えているよ、Lumi。あの本社が見えるところまで行こう。"
+
+#~ msgid "WREN can hear the head office."
+#~ msgstr "WRENに本社の音が聞こえるようになった。"
+
+#~ msgid "One furnace is still burning. We're nearly there."
+#~ msgstr "まだひとつ、炉が燃えている。もうすぐだよ。"
+
+#~ msgid "Five metals from five planets, for one light."
+#~ msgstr "5つの惑星から5つの金属を、ひとつの明かりのために。"
 
 #~ msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
 #~ msgstr "誰かが苗をコートで包んでいた。きみもそうやって苗を寝かしつけていたね。"

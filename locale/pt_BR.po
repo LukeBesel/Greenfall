@@ -1578,8 +1578,8 @@ msgid "Five tracks, five gardens. He built himself a railway station for vegetab
 msgstr "Cinco trilhos, cinco jardins. Ele construiu para si uma estação de trem para verduras."
 
 #: planet/planets/anvil/nine_words.gd:138
-msgid "One home. The bed was already dug. It was only waiting for the soil."
-msgstr "Um em casa. O canteiro já estava cavado. Só esperava a terra."
+msgid "One home. The bed was ready. It was only waiting for the soil."
+msgstr "Um em casa. O canteiro estava pronto. Só esperava a terra."
 
 #: planet/planets/anvil/nine_words.gd:139
 msgid "That was the last one. It is very quiet down there now. Nice quiet."
@@ -1598,8 +1598,8 @@ msgid "One line a night, for years. He never wrote down why. I think he didn't k
 msgstr "Uma linha por noite, durante anos. Nunca escreveu o motivo. Acho que ele não sabia que era bondade."
 
 #: planet/planets/anvil/nine_words.gd:149
-msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
-msgstr "Há mais vasos do que jardins nessa lista. Então há mais jardins. Vamos achá-los."
+msgid "Three hundred pots, and only five gardens here. There must be more. Let's find them."
+msgstr "Trezentos vasos, e só cinco jardins aqui. Deve haver mais. Vamos achá-los."
 
 #: planet/planets/anvil/nine_words.gd:157
 msgid "W A Y B I L L"
@@ -1649,7 +1649,7 @@ msgstr "Pedido, trezentos vasos"
 msgid ""
 "Three hundred flower pots, plain, with a hole in the bottom.\n"
 "\n"
-"Please press a number into each one, starting at 1.\n"
+"Please press a number into each one, starting at 216.\n"
 "\n"
 "What for: the customer would not say.\n"
 "Paid: in full, in very small coins, all counted.\n"
@@ -1658,7 +1658,7 @@ msgid ""
 msgstr ""
 "Trezentos vasos de flores, simples, com um furo no fundo.\n"
 "\n"
-"Favor gravar um número em cada um, começando pelo 1.\n"
+"Favor gravar um número em cada um, começando pelo 216.\n"
 "\n"
 "Para quê: o cliente não quis dizer.\n"
 "Pago: tudo, em moedas bem pequenas, todas contadas.\n"
@@ -1677,7 +1677,7 @@ msgstr "O caderno do maquinista"
 msgid ""
 "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
 "\n"
-"Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+"Night 2. Still dry. More water. Report tomorrow.\n"
 "\n"
 "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
 "\n"
@@ -1687,11 +1687,11 @@ msgid ""
 "\n"
 "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
 "\n"
-"Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+"Night 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you."
 msgstr ""
 "Noite 1. Um jardim encontrado na pedreira. A relatar. Parecia seco. Levei água primeiro.\n"
 "\n"
-"Noite 2. Jardim ainda seco. Levei mais água. Relato amanhã.\n"
+"Noite 2. Ainda seco. Mais água. Relato amanhã.\n"
 "\n"
 "Noite 40. Quatro jardins. Levei terra. A locomotiva não está nos livros, então a viagem não está nos livros.\n"
 "\n"
@@ -1701,7 +1701,7 @@ msgstr ""
 "\n"
 "Noite 1.306. Trezentos vasos encomendados. Haverá mais jardins do que tenho números. Bom.\n"
 "\n"
-"Noite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Se alguém achar isto: terra, água, mudas, vidro. Eles sabem o que fazer."
+"Noite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Ainda levo a locomotiva até lá fora e de volta, para as rodas continuarem redondas. Para quem achar isto: terra, água, mudas, vidro. Obrigado."
 
 #: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
@@ -28102,8 +28102,8 @@ msgid "The miners' head office. Its last furnace has the power we still need."
 msgstr "A sede da mineradora. O último forno tem a energia que ainda falta."
 
 #: data/story_arc.json:planets.anvil.half
-msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
-msgstr "O robô contador achou 215 jardins. Quer parar de contar e se sentar em um deles."
+msgid "One last report from the counting robot, Lumi. 215 gardens, and he is sitting in one."
+msgstr "Um último relatório do robô contador, Lumi. 215 jardins, e ele está sentado em um deles."
 
 #: data/story_arc.json:planets.anvil.arrive
 msgid "Anvil. One light in the whole office. Someone else has been keeping watch."
@@ -28178,8 +28178,8 @@ msgid "Wake the Flue Bridge now that its beams are back."
 msgstr "Desperte a Ponte das chaminés, agora que as vigas voltaram."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_16.why
-msgid "Wake the Looping Tower and roll one last clean strip of steel."
-msgstr "Desperte a Torre de laços e lamine uma última tira de aço limpo."
+msgid "Wake the Looping Tower and let the last strip of steel down gently."
+msgstr "Desperte a Torre de laços e baixe com cuidado a última tira de aço."
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_17.why
 msgid "Wake the Foundry Tower. From its top you can see the head office."
@@ -31089,8 +31089,8 @@ msgid "Down the canal"
 msgstr "Canal abaixo"
 
 #: data/planets/anvil/chapters.json:chapters[canal].line
-msgid "Water first, then barges. Follow the canal, Lumi."
-msgstr "Primeiro a água, depois as barcaças. Siga o canal, Lumi."
+msgid "The pumps run again. Let's clear the canal, so the water can get by."
+msgstr "As bombas voltaram a funcionar. Vamos limpar o canal, para a água passar."
 
 #: data/planets/anvil/chapters.json:chapters[canal].done
 msgid "The canal is full, and the barges can move."
@@ -31125,32 +31125,32 @@ msgid "Unauthorised gardens"
 msgstr "Jardins não autorizados"
 
 #: data/planets/anvil/chapters.json:chapters[gardens].line
-msgid "Every pot has a number. Someone expects to find them all."
-msgstr "Cada vaso tem um número. Alguém espera encontrar todos."
+msgid "He gave every pot a number. Let's see how many gardens he found."
+msgstr "Ele deu um número a cada vaso. Vamos ver quantos jardins ele achou."
 
 #: data/planets/anvil/chapters.json:chapters[gardens].done
-msgid "Every garden on the list has been found."
-msgstr "Todos os jardins da lista foram encontrados."
+msgid "The gardens along the pipes have room to grow."
+msgstr "Os jardins ao longo dos canos têm espaço para crescer."
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].title
 msgid "Above the smoke"
 msgstr "Acima da fumaça"
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].line
-msgid "Someone is still counting, Lumi. Let's get a view of that office."
-msgstr "Alguém ainda está contando, Lumi. Vamos achar um lugar com vista para aquele escritório."
+msgid "He is still counting, Lumi. Let's find a way to talk to that office."
+msgstr "Ele ainda está contando, Lumi. Vamos achar um jeito de falar com aquele escritório."
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].done
-msgid "WREN can hear the head office."
-msgstr "O WREN consegue ouvir a sede."
+msgid "WREN can talk to the head office now."
+msgstr "O WREN já consegue falar com a sede."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].title
 msgid "The last furnace"
 msgstr "O último forno"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "One furnace is still burning. We're nearly there."
-msgstr "Um forno ainda está aceso. Estamos quase lá."
+msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+msgstr "Li a carta do Edwin para o robô contador. Ele quis ouvir duas vezes."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -31161,12 +31161,48 @@ msgid "The home light"
 msgstr "A luz de casa"
 
 #: data/planets/anvil/chapters.json:chapters[home_light].line
-msgid "Five metals from five planets, for one light."
-msgstr "Cinco metais de cinco planetas, para uma só luz."
+msgid "Something from each of the five planets, for one light."
+msgstr "Algo de cada um dos cinco planetas, para uma só luz."
 
 #: data/planets/anvil/chapters.json:chapters[home_light].done
 msgid "The Cradle has a light to steer by."
 msgstr "A Cradle tem uma luz para se guiar."
+
+#: data/planets/anvil/chapters.json:chapters[open_door].title
+msgid "The open door"
+msgstr "A porta aberta"
+
+#: data/planets/anvil/chapters.json:chapters[open_door].line
+msgid "The counting robot is still outside, Lumi. He has left the door open."
+msgstr "O robô contador ainda está lá fora, Lumi. Ele deixou a porta aberta."
+
+#: data/planets/anvil/chapters.json:chapters[open_door].done
+msgid "More than a third of Anvil is clean."
+msgstr "Mais de um terço de Anvil está limpo."
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].title
+msgid "Names for flowers"
+msgstr "Nomes para as flores"
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].line
+msgid "The counting robot asks me for flower names. I make some of them up."
+msgstr "O robô contador me pergunta nomes de flores. Alguns eu invento."
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].done
+msgid "The gardens are growing into each other."
+msgstr "Os jardins estão se juntando."
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].title
+msgid "Lost in a garden"
+msgstr "Perdido em um jardim"
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].line
+msgid "The counting robot got lost in a garden today. He was very pleased."
+msgstr "O robô contador se perdeu em um jardim hoje. Ficou muito contente."
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
+msgid "Anvil is clean, and nobody is counting."
+msgstr "Anvil está limpo, e ninguém está contando."
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
@@ -37845,6 +37881,87 @@ msgstr ""
 "Marit está lá fora. Diz que a nave não vai esperar, e que ela vai. Então eu vou.\n"
 "\n"
 "Inger"
+
+#~ msgid "One home. The bed was already dug. It was only waiting for the soil."
+#~ msgstr "Um em casa. O canteiro já estava cavado. Só esperava a terra."
+
+#~ msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
+#~ msgstr "Há mais vasos do que jardins nessa lista. Então há mais jardins. Vamos achá-los."
+
+#~ msgid ""
+#~ "Three hundred flower pots, plain, with a hole in the bottom.\n"
+#~ "\n"
+#~ "Please press a number into each one, starting at 1.\n"
+#~ "\n"
+#~ "What for: the customer would not say.\n"
+#~ "Paid: in full, in very small coins, all counted.\n"
+#~ "\n"
+#~ "Note for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked."
+#~ msgstr ""
+#~ "Trezentos vasos de flores, simples, com um furo no fundo.\n"
+#~ "\n"
+#~ "Favor gravar um número em cada um, começando pelo 1.\n"
+#~ "\n"
+#~ "Para quê: o cliente não quis dizer.\n"
+#~ "Pago: tudo, em moedas bem pequenas, todas contadas.\n"
+#~ "\n"
+#~ "Recado para o turno da noite: deixem na plataforma. Ele vem logo depois da meia-noite. Não gosta que agradeçam."
+
+#~ msgid ""
+#~ "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
+#~ "\n"
+#~ "Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+#~ "\n"
+#~ "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
+#~ "\n"
+#~ "Night 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n"
+#~ "\n"
+#~ "Night 900. Asked for the number of gardens. Said I was still counting. This is true.\n"
+#~ "\n"
+#~ "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
+#~ "\n"
+#~ "Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+#~ msgstr ""
+#~ "Noite 1. Um jardim encontrado na pedreira. A relatar. Parecia seco. Levei água primeiro.\n"
+#~ "\n"
+#~ "Noite 2. Jardim ainda seco. Levei mais água. Relato amanhã.\n"
+#~ "\n"
+#~ "Noite 40. Quatro jardins. Levei terra. A locomotiva não está nos livros, então a viagem não está nos livros.\n"
+#~ "\n"
+#~ "Noite 212. Dois minutos de atraso. Alguém deixou uma luz acesa para mim. Não contei a luz.\n"
+#~ "\n"
+#~ "Noite 900. Perguntaram o número de jardins. Disse que ainda estava contando. É verdade.\n"
+#~ "\n"
+#~ "Noite 1.306. Trezentos vasos encomendados. Haverá mais jardins do que tenho números. Bom.\n"
+#~ "\n"
+#~ "Noite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Se alguém achar isto: terra, água, mudas, vidro. Eles sabem o que fazer."
+
+#~ msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+#~ msgstr "O robô contador achou 215 jardins. Quer parar de contar e se sentar em um deles."
+
+#~ msgid "Wake the Looping Tower and roll one last clean strip of steel."
+#~ msgstr "Desperte a Torre de laços e lamine uma última tira de aço limpo."
+
+#~ msgid "Water first, then barges. Follow the canal, Lumi."
+#~ msgstr "Primeiro a água, depois as barcaças. Siga o canal, Lumi."
+
+#~ msgid "Every pot has a number. Someone expects to find them all."
+#~ msgstr "Cada vaso tem um número. Alguém espera encontrar todos."
+
+#~ msgid "Every garden on the list has been found."
+#~ msgstr "Todos os jardins da lista foram encontrados."
+
+#~ msgid "Someone is still counting, Lumi. Let's get a view of that office."
+#~ msgstr "Alguém ainda está contando, Lumi. Vamos achar um lugar com vista para aquele escritório."
+
+#~ msgid "WREN can hear the head office."
+#~ msgstr "O WREN consegue ouvir a sede."
+
+#~ msgid "One furnace is still burning. We're nearly there."
+#~ msgstr "Um forno ainda está aceso. Estamos quase lá."
+
+#~ msgid "Five metals from five planets, for one light."
+#~ msgstr "Cinco metais de cinco planetas, para uma só luz."
 
 #~ msgid "Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."
 #~ msgstr "Alguém embrulhou essas mudas num casaco. Você cobria as suas do mesmo jeito."

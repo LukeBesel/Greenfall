@@ -1577,7 +1577,7 @@ msgid "Five tracks, five gardens. He built himself a railway station for vegetab
 msgstr ""
 
 #: planet/planets/anvil/nine_words.gd:138
-msgid "One home. The bed was already dug. It was only waiting for the soil."
+msgid "One home. The bed was ready. It was only waiting for the soil."
 msgstr ""
 
 #: planet/planets/anvil/nine_words.gd:139
@@ -1597,7 +1597,7 @@ msgid "One line a night, for years. He never wrote down why. I think he didn't k
 msgstr ""
 
 #: planet/planets/anvil/nine_words.gd:149
-msgid "There are more pots than gardens on that list. So there are more gardens. Let's find them."
+msgid "Three hundred pots, and only five gardens here. There must be more. Let's find them."
 msgstr ""
 
 #: planet/planets/anvil/nine_words.gd:157
@@ -1636,7 +1636,7 @@ msgstr ""
 msgid ""
 "Three hundred flower pots, plain, with a hole in the bottom.\n"
 "\n"
-"Please press a number into each one, starting at 1.\n"
+"Please press a number into each one, starting at 216.\n"
 "\n"
 "What for: the customer would not say.\n"
 "Paid: in full, in very small coins, all counted.\n"
@@ -1656,7 +1656,7 @@ msgstr ""
 msgid ""
 "Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n"
 "\n"
-"Night 2. Garden still dry. Brought more water. Report tomorrow.\n"
+"Night 2. Still dry. More water. Report tomorrow.\n"
 "\n"
 "Night 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n"
 "\n"
@@ -1666,7 +1666,7 @@ msgid ""
 "\n"
 "Night 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n"
 "\n"
-"Night 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it."
+"Night 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you."
 msgstr ""
 
 #: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
@@ -27521,7 +27521,7 @@ msgid "The miners' head office. Its last furnace has the power we still need."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.half
-msgid "The counting robot found 215 gardens. He wants to stop counting and sit in one."
+msgid "One last report from the counting robot, Lumi. 215 gardens, and he is sitting in one."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.arrive
@@ -27597,7 +27597,7 @@ msgid "Wake the Flue Bridge now that its beams are back."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_16.why
-msgid "Wake the Looping Tower and roll one last clean strip of steel."
+msgid "Wake the Looping Tower and let the last strip of steel down gently."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.steps.hub_wake_17.why
@@ -30477,7 +30477,7 @@ msgid "Down the canal"
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[canal].line
-msgid "Water first, then barges. Follow the canal, Lumi."
+msgid "The pumps run again. Let's clear the canal, so the water can get by."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[canal].done
@@ -30513,11 +30513,11 @@ msgid "Unauthorised gardens"
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[gardens].line
-msgid "Every pot has a number. Someone expects to find them all."
+msgid "He gave every pot a number. Let's see how many gardens he found."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[gardens].done
-msgid "Every garden on the list has been found."
+msgid "The gardens along the pipes have room to grow."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].title
@@ -30525,11 +30525,11 @@ msgid "Above the smoke"
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].line
-msgid "Someone is still counting, Lumi. Let's get a view of that office."
+msgid "He is still counting, Lumi. Let's find a way to talk to that office."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].done
-msgid "WREN can hear the head office."
+msgid "WREN can talk to the head office now."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].title
@@ -30537,7 +30537,7 @@ msgid "The last furnace"
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "One furnace is still burning. We're nearly there."
+msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
@@ -30549,11 +30549,47 @@ msgid "The home light"
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[home_light].line
-msgid "Five metals from five planets, for one light."
+msgid "Something from each of the five planets, for one light."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[home_light].done
 msgid "The Cradle has a light to steer by."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[open_door].title
+msgid "The open door"
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[open_door].line
+msgid "The counting robot is still outside, Lumi. He has left the door open."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[open_door].done
+msgid "More than a third of Anvil is clean."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].title
+msgid "Names for flowers"
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].line
+msgid "The counting robot asks me for flower names. I make some of them up."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[flower_names].done
+msgid "The gardens are growing into each other."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].title
+msgid "Lost in a garden"
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].line
+msgid "The counting robot got lost in a garden today. He was very pleased."
+msgstr ""
+
+#: data/planets/anvil/chapters.json:chapters[lost_in_a_garden].done
+msgid "Anvil is clean, and nobody is counting."
 msgstr ""
 
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
