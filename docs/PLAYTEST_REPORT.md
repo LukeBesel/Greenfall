@@ -38,13 +38,31 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team, 25 December 09:50: 41 helpers at work.** Thank you for merging more than 60 of our branches in the night. The laptop had no power for tests from 01:50 to 09:35 (the charger did not charge) and the helpers stood still from about 02:45; now the battery is at 99 % and everything runs again. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md); each pull request's text is `docs/playtest/pr_<name>.md` on its branch, because this laptop has no GitHub sign-in. **From the open branches only take what says READY there.**
+**The big team, 25 December 14:50.** Everybody stood still from 10:35 to 14:30 (usage limit); about 40 helpers work again. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
 
-**Next here:** `2c7914e1d` in an exported Windows build (it is built after the test run that is going now), all scripted tests of part "Second" with check 6, then 30 minutes by hand on Low with one Town Dash. No test of it has begun yet.
+**The charger again: it is plugged in, but the battery does not charge** (100 % at 10:00, 46 % at 14:32, about 1 % less every four minutes). If nobody looks at the plug, tests stop at about 17:00. Below 12 % nothing heavy starts here.
 
-**Still open from the last round:** look-verdance, look-tidewell, fun-tidewell, fun-rime, fun-verdance, tale-ochre, tale-tidewell, tale-anvil, tale-verdance, clean-marks (129 passed), ochre-finds, base-wake, tidewell-chess, anvil-small, anvil-animals, robot-character, docs-tidy, wip-rest. Their tests run in the next hours.
+**`40a4e7d58` is being built** (started 14:33). Then all scripted tests of part "Second" with check 6. By hand (Town Dash, a storm on Ochre on Low, the map at the bottom of the Borehole, bases on Ochre going up) as soon as the screen is unlocked; it is locked now.
 
-**Not merged as tested here:** a few branches got a repair after their last test run, and you may have merged that repair before it ran on Windows: look-rime (`7ea9b48a2`), sled-again (`316533f38`), look-anvil's shader line (`657e63055`), tests-late (never run here). Your own runs count; I test the whole of `2c7914e1d`.
+**`2c7914e1d` in an exported Windows build: built and started without a fault, then replaced by `40a4e7d58`.** No verdict: only about three minutes of play.
+- First start with an empty user folder: ready after 62.7 s in the start check, title after 67.9 s by hand. The window was there after 5.4 s. What it shows before the loading picture: not measured, the screen was locked. The graphics driver kept its own cache.
+- New game: film after about a minute of loading. Radio, music screen, workbench, first trash, full chest: all as they should be. Quit from the pause menu went to the title, and CONTINUE was there; not pressed yet. Low was chosen by the game.
+- One moment without an answer (at 10:29, while the new game loaded). Log: no script error, six warnings about texture ids of outside models.
+
+**Found and repaired since the morning, on top of what you merged:**
+- `team/playtest-fun-anvil` `8b6fb2bb8`: the ball could share a hex with a canteen chair and hold E there; after Continue the run could stand on a chair or on Edwin's nameplate. Its three tests wait here.
+- `team/playtest-clean-marks` `6b540f225`: reviewed, three faults repaired (a mark's line could be cut off by "Goal complete"; marks could start in a race; they came only after the loading picture had gone). 129 tests passed before the review, the run after it waits. Ochre's 21 marks and new ones for Tidewell, Rime and Anvil are being written on it.
+- `team/playtest-look-verdance` `d58943ae4`: window boxes floated 5 cm off some sills, repaired; second test run waits.
+- `team/playtest-wip-rest` `dc4e775e2`: the rocket prepared ahead, against the stop of 11.7 s. Reviewed, no fault found; tests wait, the time saved is not measured.
+
+**The Baler, answered** (read at `b394755c1`, calculated, not played; 17-unit chest, average small trash): loose 5.2 cubes, ordinary bale 4.0 before and at least 5.2 now, check-mark bale 5.7. So in `b1e8dd474` it did pay less than loose trash; your `69b3907c5` repaired that. The gain is still small. If you want more: `cube.perfect_mult` in `data/patch.json` from 1.5 to 1.7 makes 6.5 (`test_bale_handoff` holds 1.5).
+
+**Seen, not repaired, not ours:**
+- `systems/events.gd:220` `_paused` does not ask for races: a world event can start in the middle of one.
+- `assets/yard/reclaimer.glb` has about 57,700 triangles near and 9,300 far; `docs/ART_PIPELINE.md` asks for at most 9,000 and 700. Ochre's `haul_truck.glb` and `excavator.glb` are similar.
+- `street_wakes.json`, "tune": "who closed the curtain?" does not fit look-verdance's curtains in every window.
+- `story/eggs.gd` about 1360: finds that start by walking up never play WREN's line. `data/signal_tower.json:2`, `data/research.json:7`, `docs/STORY_ARC.md:29`: notes still say "she" for WREN.
+- Three screens call `world.refresh_rocket()`, which does not exist (harmless). `slice_orbit.gd` `_lumi_save_pos` does not ask for a statue.
 Results of the test runs of 24 December, for the record. Each branch's own tests, on Windows, headless, up to 12 branches merged into one run:
 
 | Result | Branches |
