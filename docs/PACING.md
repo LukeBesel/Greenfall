@@ -1,5 +1,33 @@
 # Pacing sheet · 13 December 2026
 
+## Rime from its landing, 25 December 2026
+
+A test player from an earned landing with 12,700 Ice. Bases and trips already take turns: the walk after the old tracks after base 4, the light between 7 and 8, the skating lake after 9, the hall after 10. Prices were 6 to 90% of the wallet up to base 10. Only base 11 is small change: 400,000 of 49 million Ice, 1%, because the crew earns through the 25 minutes of the hall. Left as it is: `tests/test_rime_pace.gd` holds all prices to one curve, and a dearer base 11 would need a run of its own first.
+
+| Base | Reached at minute | In the wallet | Price |
+|---|---:|---:|---:|
+| 3 | 22 | 10,600 | 3,600 |
+| 5 | 44 | 20,600 | 12,000 |
+| 7 | 75 | 620,000 | 38,000 |
+| 9 | 101 | 143,000 | 120,000 |
+| 10 | 115 | 26,000, enough by minute 117 | 220,000 |
+| 11 | 142 | 49 million | 400,000 |
+
+## Tidewell from base 6 to base 12, 25 December 2026
+
+Bases 6 to 9 followed each other without a trip between them, and from base 10 on the prices were small change. Now the mail goes out in four parts between bases 6 and 10, and the whale's song, the mangroves and the lost ferry each stand between two bases. The left column is the third Mac's old play from its own landing, the right one a test player here from minute 41. They are two runs with two wallets.
+
+| | Before | With |
+|---|---|---|
+| Minutes 41 to 124 | bases 6, 7, 8, 9 back to back, then 26 minutes of mail | 6, mail boat, 7, mail quay, 8, mail ferry, 9, last mail |
+| Price of base 9, share of the wallet | 9.8 million of 55 million, 18% | 40 million of 361 million, 11% |
+| Price of base 10 | 39 million of 3.6 billion, 1% | 1.2 billion of 2.8 billion, 42% |
+| Price of base 11 | 160 million of 4.0 billion, 4% | 3 billion of 7.4 billion, 40% |
+| Price of base 12 | 630 million of 45.7 billion, 1% | 12 billion of 28.3 billion, 42% |
+| Rime opens | minute 223 | minute 239 (30% clean) |
+
+The right run still had the longer work at bases 6, 8 and 9 (three outposts, nine crates, twelve heads of kelp; now one, six and nine), which took it 12, 17 and 12 minutes. How much time the shorter work saves is not measured. The test player could pay every base on arrival. The prices are in `data/planets/tidewell/homeward.json`, `cost_override`.
+
 ## Ochre after its last base, 25 December 2026
 
 Eight lamp roads followed each other from about minute 97 to 170. Three of the hand-made jobs now stand between them, each at the base where the road before it ends, and a step leads to the drawings of the late works. Test player from the earned landing save, one run each:
@@ -8,6 +36,14 @@ Eight lamp roads followed each other from about minute 97 to 170. Three of the h
 |---|---|---|
 | The next planet opens (25%) | minute 192 and 201 | minute 190, 12,612 Parts |
 | The three jobs | after the story, at 20% to 30% | minutes 99, 128 and 150, one to two and a half minutes each |
+
+With camps, glass bells and Sam's pictures between the lamp roads too, the same save and the same test player, the version before and after, one run each:
+
+| | Before | With |
+|---|---|---|
+| Longest stretch of nothing but lamp roads | 23 minutes | about 8 minutes |
+| 25% clean | minute 191 | minute 188 |
+| The way to Tidewell opens | minute 212, about 20 of them lost at the seventh base | minute 190 |
 
 The test player knows the answers of these jobs. The three pay 30 to 50 million Glass, about three to five minutes of income then. The cleaning goals pay 20 to 150 million Glass on Ochre, 1.5 to 12 billion Salt on Tidewell, 5 and 10 million on Rime and 5 to 40 trillion Ingots on Anvil (before: 30,000 to 1 million). That is half a minute to a few minutes of income at that hour. On Rime and Anvil such a goal never pays more than a tenth of all that was earned there (`pay_least` in route.json), because Anvil's income grows ten thousandfold with its last bases. Money stays on its planet. The run was played before the cleaning goals on Ochre were raised; only the one at 20% comes earlier than the opening.
 

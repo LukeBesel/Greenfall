@@ -663,11 +663,7 @@ static func washing_line() -> Node3D:
 static func duck(size: float) -> MeshInstance3D:
 	var n := MeshInstance3D.new()
 	n.mesh = FaunaModels.mesh("duck")
-	var m := StandardMaterial3D.new()
-	m.vertex_color_use_as_albedo = true
-	m.vertex_color_is_srgb = true
-	m.roughness = 0.8
-	n.material_override = m
+	n.material_override = FaunaModels.still(n.mesh)
 	n.scale = Vector3.ONE * size
 	n.visibility_range_end = 160.0
 	return n
