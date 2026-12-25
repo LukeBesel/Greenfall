@@ -950,9 +950,28 @@ func _space_step() -> void:
 	var h: int = Hitch.t()
 	if _space_next.scan_step(1500):
 		RIME.add_ice(self, _space_next)
+		var old: FaunaSpace = space
 		space = _space_next
 		_space_next = null
+		_leave_lost_perches(old)
 	Hitch.mark("fauna space scan", h)
+
+
+## A street was repaired, a tree grew: birds whose lamp post or roof is no longer in the new scan sat on
+## in the air there, asleep all night. They fly to another place.
+func _leave_lost_perches(old: FaunaSpace) -> void:
+	for a: Animal in animals.duplicate():
+		if not a.perch or not (a.state in [St.PERCH, St.FLY]):
+			continue
+		var at: Vector3 = a.target if a.state == St.FLY else a.pos
+		if not old.has_perch(at) or space.has_perch(at) or Vector2(at.x, at.z).distance_to(space.center) > space.reach - 6.0:
+			continue  # (out at the edge the new scan may just not reach it)
+		FaunaLife.end(a)
+		a.perch = false
+		a.home = Vector3(at.x, _ground_y(at), at.z)
+		_take_off(a, false)
+		if a.state != St.FLY:  # one that never comes to the ground, and no perch near: it comes back when there is one
+			_leave(a)
 
 
 ## Physics: nothing on the static layer (buildings, hydrants, boxes, fences with colliders,

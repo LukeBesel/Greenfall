@@ -302,3 +302,25 @@ func test_a_cat_does_not_follow_through_a_wall() -> void:
 		assert_lt(cat.pos.x, 4.85)
 		walking += 1 if i > 200 and cat.state == Fauna.St.FOLLOW else 0
 	assert_lt(walking, 20, "and does not keep walking on the spot")
+
+
+## A street is repaired and a lamp post is gone: the bird on it sat on in the air.
+func test_a_bird_whose_perch_is_gone_flies_off() -> void:
+	var fa := _fauna()
+	fa.space.perches.append(Vector3(10, 5, 0))
+	fa.space.perches.append(Vector3(14, 5, 0))
+	var a := _animal(fa, "pigeon", Vector3(10, 5, 0), 0)
+	var b := _animal(fa, "pigeon", Vector3(14, 5, 0), 1)
+	for o: Fauna.Animal in fa.animals:
+		o.state = Fauna.St.PERCH
+		o.perch = true
+	fa._space_next = FaunaSpace.new()  # the next look round finds only the second lamp
+	fa._space_next.perches.append(Vector3(14, 5, 0))
+	fa._space_step()
+	assert_eq(fa.space.perches.size(), 1)
+	for i: int in 300:
+		fa.age += 0.05
+		fa._update(a, 0.05)
+	assert_lt(a.pos.y, 0.2, "it came down to the ground")
+	assert_eq(b.state, Fauna.St.PERCH, "the other one stays on its lamp")
+	assert_true(b.perch)

@@ -406,6 +406,14 @@ static func boughs(m: Mesh) -> Array[Vector4]:
 	return out
 
 
+## Whether this scan found a perch at p.
+func has_perch(p: Vector3) -> bool:
+	for q: Vector3 in perches:
+		if q.distance_to(p) < 0.35:
+			return true
+	return false
+
+
 ## Perches within r of p (xz) that no one is using (taken: Array of Vector3), nearest first.
 func free_perches(p: Vector3, r: float, taken: Array, max_n: int = 6) -> Array[Vector3]:
 	var cand: Array = []
