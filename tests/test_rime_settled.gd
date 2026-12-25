@@ -169,3 +169,12 @@ func test_the_snow_takes_no_part_in_the_layout() -> void:
 	assert_true(a.cold.has_meta("no_collide"), "nothing to walk against")
 	a.free()
 	b.free()
+
+
+## A shader that does not compile has no parameters to set.
+func test_the_shaders_compile_with_what_the_scripts_set() -> void:
+	var want: Dictionary = {"rime_settled": ["melt", "snow_tex"], "rime_breath": ["rise_m", "thick"], "rime_trails": ["now", "sun", "life_s", "reach_m"]}
+	for id: String in want:
+		var has: Array = (load("res://planet/planets/rime/%s.gdshader" % id) as Shader).get_shader_uniform_list().map(func(u: Dictionary) -> String: return u["name"])
+		for u: String in want[id]:
+			assert_has(has, u, id)
