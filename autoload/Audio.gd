@@ -410,16 +410,16 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 	_once_ends.erase(p)
 
 
-## A recording that loops ("lake_lap") asked for as a single sound, a pump's stroke or a splash: by itself it
-## would never stop. It is heard for ONCE_S and fades out.
-const ONCE_S: float = 2.5
+## A recording that loops ("lake_lap") asked for as a single sound, a film's cue or a pump's stroke: by itself
+## it would never stop. It is heard once through and fades at its end.
+const ONCE_FADE_S: float = 1.5
 var _once_ends: Dictionary = {}  # player -> the Tween that ends its loop
 
 
 func _end_loop(p: AudioStreamPlayer) -> void:
-	var tw := create_tween().set_ignore_time_scale()
-	tw.tween_interval(ONCE_S)
-	tw.tween_property(p, "volume_db", -60.0, 1.0)
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)  # the pause menu holds the sound as well
+	tw.tween_interval(maxf(0.1, p.stream.get_length() / p.pitch_scale - ONCE_FADE_S))
+	tw.tween_property(p, "volume_db", -60.0, ONCE_FADE_S)
 	tw.tween_callback(func() -> void:
 		p.stop()
 		_once_ends.erase(p))
