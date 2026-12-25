@@ -4297,123 +4297,123 @@ msgstr "[Šçŕàţçĥéð îñţô îţš ƒôôţ: ŔÛŢĤ, ÞÀÑ ĻÎĜĤ�
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "[Ŕûţĥ'š ļàñţéŕñ îš ĥômé, àñð îţ îš ļîţ. Ýôû çàñ šéé îţ ƒŕôm ţĥé ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "[Ĝàţé %d / %d ~]"
 
-#: planet/races/race_hud.gd:114
+#: planet/races/race_hud.gd:127
 msgid "To the finish"
 msgstr "[Ţô ţĥé ƒîñîšĥ ~~]"
 
-#: planet/races/race_hud.gd:115
+#: planet/races/race_hud.gd:128
 msgid "%.1f s ahead of %s"
 msgstr "[%.1f š àĥéàð ôƒ %s ~~~]"
 
-#: planet/races/race_hud.gd:115
+#: planet/races/race_hud.gd:128
 msgid "%.1f s behind %s"
 msgstr "[%.1f š béĥîñð %s ~~~]"
 
-#: planet/races/race_hud.gd:121
+#: planet/races/race_hud.gd:134
 msgid "Flags %d / %d"
 msgstr "[Fļàĝš %d / %d ~~]"
 
-#: planet/races/races.gd:252
+#: planet/races/races.gd:261
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "[Ţĥé çôûŕšé îš šţîļļ ûñðéŕ ţŕàšĥ. Ĥéxéš ţô çļéàñ: %d ~~~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:254
+#: planet/races/races.gd:263
 msgid "Come with the mail boat to race here"
 msgstr "[Çômé ŵîţĥ ţĥé màîļ bôàţ ţô ŕàçé ĥéŕé ~~~~~~~~~~]"
 
-#: planet/races/races.gd:256
+#: planet/races/races.gd:265
 msgid "%s   race against the clock"
 msgstr "[%s   ŕàçé àĝàîñšţ ţĥé çļôçķ ~~~~~~]"
 
-#: planet/races/races.gd:257
+#: planet/races/races.gd:266
 msgid "%s   race %s"
 msgstr "[%s   ŕàçé %s ~]"
 
-#: planet/races/races.gd:273
+#: planet/races/races.gd:289
 msgid "CD: %s"
 msgstr "[ÇÐ: %s ~]"
 
-#: planet/races/races.gd:275 planet/races/races.gd:765 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:291 planet/races/races.gd:824 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "[+%d Þàŕţš ~]"
 
-#: planet/races/races.gd:364
+#: planet/races/races.gd:380
 msgid "Flags in any order"
 msgstr "[Fļàĝš îñ àñý ôŕðéŕ ~~~]"
 
-#: planet/races/races.gd:364
+#: planet/races/races.gd:380
 msgid "Against %s"
 msgstr "[Àĝàîñšţ %s ~]"
 
-#: planet/races/races.gd:365
+#: planet/races/races.gd:381
 msgid "Time to beat: %s"
 msgstr "[Ţîmé ţô béàţ: %s ~~~]"
 
-#: planet/races/races.gd:366
+#: planet/races/races.gd:382
 msgid "Your best: %s"
 msgstr "[Ýôûŕ béšţ: %s ~~]"
 
-#: planet/races/races.gd:366
+#: planet/races/races.gd:382
 msgid "To win: %s"
 msgstr "[Ţô ŵîñ: %s ~]"
 
-#: planet/races/races.gd:437
+#: planet/races/races.gd:460
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "[%s šéţš ôƒƒ %d šéçôñðš àƒţéŕ ýôû. Šţàý àĥéàð! ~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:439
+#: planet/races/races.gd:462
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "[Féţçĥ àļļ ƒļàĝš îñ àñý ôŕðéŕ, ţĥéñ bàçķ ţô ţĥé ļîñé ~~~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:476
+#: planet/races/races.gd:518
 msgid "Go!"
 msgstr "[Ĝô! ~]"
 
-#: planet/races/races.gd:523
+#: planet/races/races.gd:566
 msgid "Back to the course"
 msgstr "[Bàçķ ţô ţĥé çôûŕšé ~~~]"
 
-#: planet/races/races.gd:528
+#: planet/races/races.gd:571
 msgid "Race left"
 msgstr "[Ŕàçé ļéƒţ ~]"
 
-#: planet/races/races.gd:529
+#: planet/races/races.gd:572
 msgid "Come back to the board to try again"
 msgstr "[Çômé bàçķ ţô ţĥé bôàŕð ţô ţŕý àĝàîñ ~~~~~~~~~]"
 
-#: planet/races/races.gd:605
+#: planet/races/races.gd:654
 msgid "Missed the gate"
 msgstr "[Mîššéð ţĥé ĝàţé ~~]"
 
-#: planet/races/races.gd:654
+#: planet/races/races.gd:705
 msgid "All flags with %.1f s to spare!"
 msgstr "[Àļļ ƒļàĝš ŵîţĥ %.1f š ţô šþàŕé! ~~~~~~~~]"
 
-#: planet/races/races.gd:656
+#: planet/races/races.gd:707
 msgid "You won! %.1f s ahead of %s"
 msgstr "[Ýôû ŵôñ! %.1f š àĥéàð ôƒ %s ~~~~~~]"
 
-#: planet/races/races.gd:656
+#: planet/races/races.gd:707
 msgid "%s was %.1f s faster"
 msgstr "[%s ŵàš %.1f š ƒàšţéŕ ~~~~]"
 
-#: planet/races/races.gd:657
+#: planet/races/races.gd:708
 msgid "Your best time"
 msgstr "[Ýôûŕ béšţ ţîmé ~~]"
 
-#: planet/races/races.gd:689
+#: planet/races/races.gd:740
 msgid "The time is up. One more try?"
 msgstr "[Ţĥé ţîmé îš ûþ. Ôñé môŕé ţŕý? ~~~~~~~]"
 
-#: planet/races/races.gd:689
+#: planet/races/races.gd:740
 msgid "%s is home. One more try?"
 msgstr "[%s îš ĥômé. Ôñé môŕé ţŕý? ~~~~~~]"
 
-#: planet/races/races.gd:765
+#: planet/races/races.gd:824
 msgid "You won: %s"
 msgstr "[Ýôû ŵôñ: %s ~]"
 
@@ -9152,15 +9152,15 @@ msgstr "E   [Ţàķé à ŕîðé ~]"
 msgid "{interact}  to the end"
 msgstr "[{interact}  ţô ţĥé éñð ~~~~~]"
 
-#: systems/late/late_works.gd:323
+#: systems/late/late_works.gd:347
 msgid "E   build %s: %s"
 msgstr "E   [bûîļð %s: %s ~]"
 
-#: systems/late/late_works.gd:339
+#: systems/late/late_works.gd:363
 msgid "Stage"
 msgstr "[Šţàĝé ~]"
 
-#: systems/late/late_works.gd:340 ui/bench_bots.gd:412 ui/bench_bots.gd:457
+#: systems/late/late_works.gd:364 ui/bench_bots.gd:412 ui/bench_bots.gd:457
 #: ui/bench_lists.gd:79 ui/bench_lists.gd:259 ui/bench_lists.gd:287
 #: ui/bench_lists.gd:308 ui/bench_lists.gd:326 ui/bench_lists.gd:400
 #: ui/bench_lists.gd:474 ui/list_detail.gd:1123 ui/objective_card.gd:573
@@ -9168,17 +9168,17 @@ msgstr "[Šţàĝé ~]"
 msgid "Cost"
 msgstr "[Çôšţ ~]"
 
-#: systems/late/late_works.gd:345 ui/bench_bots.gd:13 ui/bench_bots.gd:535
+#: systems/late/late_works.gd:369 ui/bench_bots.gd:13 ui/bench_bots.gd:535
 #: ui/bench_lists.gd:406 ui/robot_card.gd:114 ui/robot_card.gd:249
 #: ui/yard_builds_panel.gd:17
 msgid "Build"
 msgstr "[Bûîļð ~]"
 
-#: systems/late/late_works.gd:354
+#: systems/late/late_works.gd:378
 msgid "Not enough %s."
 msgstr "[Ñôţ éñôûĝĥ %s. ~~]"
 
-#: systems/late/late_works.gd:476
+#: systems/late/late_works.gd:500
 msgid "%s: %s is built."
 msgstr "[%s: %s îš bûîļţ. ~~~]"
 

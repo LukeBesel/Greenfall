@@ -40,7 +40,7 @@ A spell with a `storm` block is a storm (`planet/weather/wind_storm.gd`; only Oc
 - **One near robot** nods now and then in sand, snow or ash. Work goes on at the same pace.
 - Reduced motion: no shake, look or nod, and never more wind than normal. Juno is left alone: his squint is tied to his lamp.
 
-Reading it from other code: `PlanetWeather.of(world)`, then `.spell` (id or ""), `.level()` (0..1, how strong it shows now), `.says(key)` (anything else in the spell's block), signals `spell_began(id)` and `spell_ended(id)`.
+Reading it from other code: `PlanetWeather.of(world)`, then `.spell` (id or ""), `.level()` (0..1, how strong it shows now), `.says(key)` (anything else in the spell's block), signals `spell_began(id)` and `spell_ended(id)`. `lend(id)` brings a spell for a while, `lend("")` sends it away again (races).
 
 ## Looking at it
 

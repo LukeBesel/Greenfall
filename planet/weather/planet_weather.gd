@@ -19,6 +19,8 @@ const FOG_MAX: float = 2.2
 const EASE_S: float = 24.0
 const SLOW_S: float = 0.1
 const WARN_S: float = 14.0
+const LENT_IN_S: float = 7.0
+const LENT_OUT_S: float = 10.0
 
 signal spell_began(id: String)
 signal spell_ended(id: String)
@@ -53,7 +55,10 @@ var _world: Node
 var _axes := Basis.IDENTITY
 var _eye := Vector3.ZERO
 var _held: float = -1.0
+var _lent: String = ""       # a spell somebody asked for (lend), and what was in the air before it
+var _kept: String = ""
 var _held_clean: float = -1.0
+var _going: bool = false     # the lent one is leaving
 var _rng := RandomNumberGenerator.new()
 var _save_t: float = 0.0
 var _slow_t: float = 0.0
@@ -134,6 +139,38 @@ func hold(what: String, p_clean: float = -1.0) -> void:
 		push_warning("--weather=%s: %s has %s" % [a[0], planet, ", ".join(_spells.keys())])
 
 
+## A race brings its own weather (planet/races/races.gd): `id` comes in within a few seconds and stays
+## until "" is asked for. Then it settles, and what was in the air before goes on. Never saved.
+func lend(id: String) -> void:
+	if id != "" and _spells.has(id) and _held < 0.0:
+		if _lent == "":
+			_kept = spell
+			if is_storm() or coming != "":  # no storm of the planet's own right after the race's
+				_kept = ""
+				coming = ""
+				left = 30.0
+				calm = _span(_storm_calm(), 240.0, 420.0)
+		if spell != id:
+			spell = id
+			strength = 0.0
+			spell_began.emit(id)
+		_lent = id
+		_going = false
+	elif id == "" and _lent != "":
+		_going = true
+
+
+func _turn_lent(delta: float) -> void:
+	strength = move_toward(strength, 0.0 if _going else 1.0, delta / (LENT_OUT_S if _going else LENT_IN_S))
+	if _going and strength <= 0.0:
+		spell_ended.emit(_lent)
+		_lent = ""
+		_going = false
+		spell = _kept
+		if spell != "":
+			spell_began.emit(spell)
+
+
 func _flag() -> String:
 	return "weather_" + planet
 
@@ -202,6 +239,9 @@ func turn(delta: float) -> void:
 	if _held >= 0.0:
 		strength = _held if spell != "" else 0.0
 		return
+	if _lent != "":
+		_turn_lent(delta)
+		return
 	var fading: bool = left <= 0.0 and spell != ""
 	if sky.weather_grace > 0.0:  # clear air for the opening, a landing, a repair
 		strength = move_toward(strength, 0.0, delta * 0.25)
@@ -261,6 +301,14 @@ func _begin(id: String) -> void:
 	left = _span(_spells[id].get("lasts"), 120.0, 240.0)
 	_said("begins")
 	spell_began.emit(id)
+
+
+## The calm the planet's storm asks for after itself.
+func _storm_calm() -> Variant:
+	for id: String in _spells:
+		if _spells[id].has("storm"):
+			return _spells[id]["storm"].get("calm")
+	return null
 
 
 func _racing() -> bool:

@@ -128,6 +128,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-tale-tidewell` bbb0d5f90 | WREN tells Tidewell's story on up to 100%, with lights in the evening |
 | Dell, `team/playtest-fun-tidewell` 04b29591d | the harbour band at North Quay |
 | (here) | sand storms on Ochre: shorter, with calm between, a push while walking, a sign and Juno's warning; cleaning robots near Lumi cost less |
+| 434, 26aaa1a1a | a light column over a race's next gate, arrows on the ground, a calm sandstorm in Sandstorm Run; put together with the storms: no storm of the planet's own during that race or right after it |
+| (here) | late works: the drawings stand free of the haul truck (one was inside it since 432), say the price, are bigger and solid; the card leads to each |
 | NOT taken: Dell, `team/playtest-small-screen-again` 6ee1c0c4e and `team/playtest-first-cut-again` 4b1e6ba47 | both repairs are in already (`FirstPicture.fit_screen`, which asks before the first picture; `CradleMode.is_cut_landing`, which the title and the Profiles page ask too). Nothing left to do on them |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
