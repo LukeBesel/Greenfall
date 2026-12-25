@@ -42,6 +42,11 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/playtest-hunt-*`, `-close-first`, `-esc-under-hint`, `-two-hints` | eleven small repairs from the Dell's bug hunt, each with its own test |
 | (here) | animals walk round parked cars, barriers and pipes (`add_long`, `long_thing` in fauna/fauna_space.gd) |
 | (here) | the Parts Finder, Seedling and Drip work faster at each level like the other robots; a crew robot that crosses a Recharge Pad drives 40% faster for a while; Verdance's old ending no longer plays on other planets after the true one |
+| (here) | Lumi's scoop finds a quarter of the Parts while 5,000 or more lie unspent (docs/PACING.md) |
+| 399, 400, 401, 402 | posts, lamps, bare trees, sun hoods and awnings open up where they hide Lumi; the event card shrinks to one line; morning light in the garden deck film |
+| 403 | no dead lamp string across the first view after landing at Tank Hill |
+| (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
+| (here) | animals search for a way less often (young ones without a way to their mother, sleeping birds, dry ground); in a chase the caught one gets a head start |
 | (here) | `tests/test_every_test_loads.gd`: a test file that does not load fails the set (GUT only skips it) |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.

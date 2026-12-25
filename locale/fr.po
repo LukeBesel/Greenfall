@@ -631,31 +631,31 @@ msgstr "Pas encore de presse à balles. Vide ton coffre à la poubelle."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "La poubelle ne prend plus que des balles. Appuie sur [%s] pour en faire une, puis pose-la sur la balance."
 
-#: fauna/fauna.gd:2675
+#: fauna/fauna.gd:2681
 msgid "E   pet %s"
 msgstr "E   caresser %s"
 
-#: fauna/fauna.gd:2676
+#: fauna/fauna.gd:2682
 msgid "E   pet the cat"
 msgstr "E   caresser le chat"
 
-#: fauna/fauna.gd:2734
+#: fauna/fauna.gd:2740
 msgid "E   scatter crumbs for the birds"
 msgstr "E   lancer des miettes aux oiseaux"
 
-#: fauna/fauna.gd:2782
+#: fauna/fauna.gd:2788
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Les oiseaux ont décidé que tu étais quelqu'un de bien. Sac de miettes ajouté à ta Collection."
 
-#: fauna/fauna.gd:2838
+#: fauna/fauna.gd:2844
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "La chatte a décidé que tu étais à elle. Voici %s. Elle vit à cette base maintenant."
 
-#: fauna/fauna.gd:3270 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
+#: fauna/fauna.gd:3276 planet/planets/tidewell/sea_life.gd:981 ui/subtitles.gd:890
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Nouvelle observation : %s. Elle est maintenant dans le Codex."
 
-#: fauna/fauna.gd:3359 planet/planets/tidewell/sea_life.gd:1018
+#: fauna/fauna.gd:3365 planet/planets/tidewell/sea_life.gd:1018
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Photo prise : %s. Elle est dans ta Collection."
 
@@ -4214,7 +4214,7 @@ msgstr "%s  ·  %s"
 msgid "The rocket is in flight."
 msgstr "La fusée est en vol."
 
-#: planet/sites/orbit_sites.gd:279 tools/walk_opening_garden.gd:807
+#: planet/sites/orbit_sites.gd:279 tools/walk_opening_garden.gd:828
 msgid "Bases awake: %d of %d"
 msgstr "Bases réveillées : %d sur %d"
 
@@ -4400,7 +4400,7 @@ msgstr "TROP PLEINE  %s"
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1503 ui/event_hud.gd:240 ui/event_hud.gd:404
+#: player/patch.gd:1503 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SÉRIE"
 
@@ -10205,27 +10205,27 @@ msgstr "Chansons trouvées"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} est propre à {pct} %. Tes robots continuent."
 
-#: ui/event_hud.gd:358
+#: ui/event_hud.gd:368
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "DEMANDE PRÊTE  ·  récupère-la à l'établi"
 
-#: ui/event_hud.gd:358
+#: ui/event_hud.gd:368
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d DEMANDES PRÊTES  ·  récupère-les à l'établi"
 
-#: ui/event_hud.gd:375
+#: ui/event_hud.gd:385
 msgid "Rain  ·  %s× growth"
 msgstr "Pluie  ·  pousse ×%s"
 
-#: ui/event_hud.gd:375
+#: ui/event_hud.gd:385
 msgid "Every plant is drinking"
 msgstr "Toutes les plantes boivent"
 
-#: ui/event_hud.gd:404
+#: ui/event_hud.gd:423
 msgid "BALE"
 msgstr "BALLE"
 
-#: ui/event_hud.gd:404
+#: ui/event_hud.gd:423
 msgid "NEXT"
 msgstr "SUIVANT"
 

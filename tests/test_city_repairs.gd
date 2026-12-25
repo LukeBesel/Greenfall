@@ -358,6 +358,11 @@ func test_side_by_side_repairs_close_the_correct_openings_in_both_kits() -> void
 	assert_false(site.city.is_processing(), "reduced motion needs no follow-up tick")
 
 
+## What there is to bump into: the camera's panels over the hoods have no body.
+func _solid(city: CityView) -> Array[Node]:
+	return city.find_children("*", "CollisionShape3D", true, false).filter(func(n: Node) -> bool: return n.get_parent() is CollisionObject3D)
+
+
 func test_last_cell_refits_the_kit_and_removes_only_that_blocks_roof_damage() -> void:
 	var grid := SphereGrid.for_freq(8)
 	var site := await _site(grid)
@@ -367,7 +372,7 @@ func test_last_cell_refits_the_kit_and_removes_only_that_blocks_roof_damage() ->
 	life._process(0.1)
 	var before := _front(city, EAST)
 	var west := _front(city, WEST)
-	var shapes := city.find_children("*", "CollisionShape3D", true, false)
+	var shapes := _solid(city)
 	assert_eq(shapes.size(), 3)
 	var far: MeshInstance3D = city._caps[FAR].node
 	var east: MeshInstance3D = city._caps[EAST].node
@@ -394,7 +399,7 @@ func test_last_cell_refits_the_kit_and_removes_only_that_blocks_roof_damage() ->
 	life._process(3.0)
 	city._process(3.0)
 	assert_false(far.visible, "the exposed ironwork, black patch and debris are gone")
-	assert_eq(city.find_children("*", "CollisionShape3D", true, false), shapes)
+	assert_eq(_solid(city), shapes)
 	for shape: CollisionShape3D in shapes:
 		var box := shape.shape as BoxShape3D
 		assert_eq(shape.position.y + box.size.y * 0.5, STOREYS * CityView.FLOOR_H)
