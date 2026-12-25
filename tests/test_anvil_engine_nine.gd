@@ -365,6 +365,21 @@ func test_the_water_crane_stops_when_he_leaves_it() -> void:
 	assert_lt(float(_nine.state["level"]), 1.0)
 
 
+## He climbs down while the view still swings from the cab over the yard: it swung on, away from his own.
+func test_his_own_view_stays_when_he_climbs_down() -> void:
+	_open("deliver")
+	_nine._climb()
+	_nine._drive(DT)
+	assert_eq(_nine._view, "yard", "it begins to rise")
+	_nine._leave()
+	var cam: SphereCam = _world.orbit.cam as SphereCam
+	cam.distance = 9.0  # as the seat gives it back
+	cam.pitch = -0.2
+	await wait_seconds(1.5)
+	assert_almost_eq(cam.distance, 9.0, 0.01)
+	assert_almost_eq(cam.pitch, -0.2, 0.01)
+
+
 ## Into the side track forwards: the wagon with the pots stands in front of the engine. It coupled there, where
 ## no key lets go of it and nothing counts it, and the story stood still.
 func test_no_other_wagon_couples_in_front() -> void:

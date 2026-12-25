@@ -127,6 +127,7 @@ var _marked: Dictionary = {}       # the move the white mark was laid for
 var _eye: Node3D
 var _eye_k: float = 0.0           # 0 looks at the engine, 1 at the train's end
 var _view: String = ""
+var _view_tw: Tween               # on its way to another view
 var _fwd := Vector3.ZERO
 var _mark: Node3D
 var _arrows: MultiMeshInstance3D
@@ -581,6 +582,8 @@ func _leave() -> void:
 
 func _off_duty() -> void:
 	_on_duty = false
+	if _view_tw != null:
+		_view_tw.kill()  # his own view is back already (machine_seat.gd stand())
 	_run_sound(0.0, false)
 	line.halt()
 	if part() == "water":
@@ -1412,9 +1415,11 @@ func _view_tick(delta: float) -> void:
 		_view = want
 		var v: Array = cfg["camera"][want]
 		var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam as SphereCam
-		var tw: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-		tw.tween_property(cam, "distance", minf(float(v[0]), cam.max_distance), 1.2)
-		tw.tween_property(cam, "pitch", float(v[1]), 1.2)
+		if _view_tw != null:
+			_view_tw.kill()
+		_view_tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+		_view_tw.tween_property(cam, "distance", minf(float(v[0]), cam.max_distance), 1.2)
+		_view_tw.tween_property(cam, "pitch", float(v[1]), 1.2)
 
 
 ## The hint, the prompt, the strip, the white mark, the arrows over the points and the pin.
