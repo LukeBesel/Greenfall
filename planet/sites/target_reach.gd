@@ -305,6 +305,12 @@ func open_floor(p: Vector3) -> Vector3:
 	return hit["position"]
 
 
+## Whether the bases here may stand on floors of their own over the globe's ground (decks, dunes,
+## plateaus). shut_in() then starts from the floor under him and knows a step down as a way out.
+func raised() -> bool:
+	return not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
+
+
 var last_room: Dictionary = {}  # where the last shut_in() that said yes could walk: see in_room()
 
 
@@ -323,7 +329,7 @@ func shut_in(d: Vector3, soft: Node = null, hover: bool = false, r_m: float = 9.
 	var R: float = terrain.R
 	var lim: int = int(r_m / step)
 	var seen: Dictionary = {Vector2i.ZERO: true}
-	var rolling: bool = not PlanetCfg.uses_towns(PlanetCfg.current_or("verdance"))
+	var rolling: bool = raised()
 	var high: Dictionary = {Vector2i.ZERO: _surface_h(d, soft) if rolling else 0.0}  # metres over the globe's ground
 	var stack: Array[Vector2i] = [Vector2i.ZERO]
 	var n: int = 0

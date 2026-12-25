@@ -313,14 +313,15 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 			_shut_try = 0.0
 
 
-## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.
+## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out. A
+## base's own deck or plateau is ground too: a pocket up there held him for good.
 ## `close`: with his own round body and quarter steps, asked only when the quick look says shut.
 func _is_shut(close: bool = false) -> bool:
 	var m: SphereMotor = sphere_motor
-	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > 0.45 or not can_hop():
+	if not m.grounded or cine_hold or m._perch > 0.0 or not can_hop():
 		return false
 	var t: TargetReach = TargetReach.for_world(world, true, self)
-	if t == null:
+	if t == null or sphere.altitude(global_position) - m.ride_height > (TargetReach.SURFACE_M if t.raised() else 0.45):
 		return false
 	if close:
 		return t.shut_in_close(global_position, _junk_node(), can_hover_water())
