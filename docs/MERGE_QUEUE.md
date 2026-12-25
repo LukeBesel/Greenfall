@@ -78,6 +78,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | 421 | Esc closes only the speed test, not the test and the pause menu under it |
 | 422 | an ordinary bale makes at least what the same load makes loose; crews and machines keep their numbers |
 | 423 | before the walk to Garden Row the beam leads to the workbench while the card asks for the Depot |
+| 424 | Juno keeps 1.4 m from the play camera, so he no longer fills the edge of the picture in tight places |
 | (here) | a heavy piece's buzz no longer holds back the line at the trash bin |
 | (here) | storm story on Tidewell: no other find is settled while Lumi lifts one (the log book was found twice, Ruth's lantern never); such saves are set right |
 | (here) | after 399 the kit's shader is an include: Tidewell's sea pieces take their light from it again, Low joins the kit's shadows again |
