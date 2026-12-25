@@ -56,6 +56,7 @@ const NO_WALL: float = 100.0
 
 const FLOOR_H: float = 3.0
 const BAY: float = 3.0
+const LEDGE_TOP: float = 10.0  # the follow camera climbs a wall about this far at its usual zoom
 ## [v8bld] Gaps that keep faces off each other's planes (CoplanarAudit, tests/test_v8bld_zfight.gd).
 const SETBACK_IN: float = 0.06
 const ROOF_IN: float = 0.02
@@ -315,6 +316,9 @@ class Geo:
 # --- Builders --------------------------------------------------------------------------------
 
 var rng := RandomNumberGenerator.new()
+## What stands out from a wall over the pavement, as [Transform3D, size] in the city's frame: the
+## camera has no other way to know of it (CityView gives each a panel, SphereCam._shelter_limit).
+var ledges: Array = []
 var way_in := Vector2.ZERO  # from and to, metres along the next kit front: no room panel on its ground floor there
 ## CityView supplies a removable layer for the current block. Outskirts
 ## and standalone models keep the same pieces in their ordinary batches.
@@ -796,6 +800,8 @@ func _balcony(g: Geo, c: Vector2, along: Vector2, face: Vector2, y: float, deep:
 	var p: Vector3 = _v3(c, y) + f3 * d * 0.5
 	g.mat(K_COPING, COPING.darkened(0.12))
 	g.box(Transform3D(b, p), Vector3(w, 0.16, d))
+	if y < LEDGE_TOP:
+		ledges.append([Transform3D(b, p), Vector3(w, 0.16, d)])
 	if deep:
 		g.mat(K_PLAIN, tint.darkened(0.08), T_CONCRETE)
 		g.box(Transform3D(b, p + f3 * (d * 0.5 - 0.04) + Vector3(0, 0.5, 0)), Vector3(w, 0.85, 0.08))
@@ -819,6 +825,7 @@ func _awning(g: Geo, c: Vector2, along: Vector2, face: Vector2, col: Color, stri
 	var start := g.v.size()
 	g.mat(K_CANVAS, col.darkened(rng.randf_range(0.0, 0.15)), 0, F_STRIPES if striped else 0)
 	g.box(Transform3D(b, (back + front) * 0.5), Vector3(2.6, 0.05, (front - back).length()), -1, true)
+	ledges.append([Transform3D(b, (back + front) * 0.5), Vector3(2.6, 0.05, (front - back).length())])
 	# Measure across the eave, not across the world. The folds and piping
 	# must turn the corner with the shop, including on east-facing fronts.
 	for i: int in range(start, g.v.size()):
@@ -1207,6 +1214,9 @@ func _kit_front(body: Geo, det: Geo, r: Rect2, face: Vector2, height: float, fac
 		var depth: float = 0.66 if factory else 0.54
 		var pitch := f * depth - Vector3.UP * 0.19
 		var roof := Basis(a, (Vector3.UP * depth + f * 0.19).normalized(), pitch.normalized())
+		# The hoods of a run are one ledge to the camera: the gaps are 0.5 m.
+		var middle := first + a * (BAY * (float(start) + float(run - 1) * 0.5)) + Vector3.UP * 5.58 + pitch * 0.5
+		ledges.append([Transform3D(roof, middle), Vector3(BAY * float(run) - 0.52, 0.055, pitch.length() + 0.05)])
 		for i: int in range(start, start + run):
 			var p := first + a * (BAY * float(i)) + Vector3.UP * 5.58
 			var nose := p + pitch
@@ -1223,6 +1233,7 @@ func _kit_front(body: Geo, det: Geo, r: Rect2, face: Vector2, height: float, fac
 		var rail := p + f * 0.49 + Vector3.UP * 0.98
 		det.mat(K_COPING, COPING)
 		det.box(Transform3D(b, p + f * 0.255), Vector3(2.72, 0.16, 0.55), -1, true)
+		ledges.append([Transform3D(b, p + f * 0.255), Vector3(2.72, 0.16, 0.55)])
 		det.mat(K_METAL, METAL_DARK, 0, F_RUST)
 		det.box(Transform3D(b, rail), Vector3(2.67, 0.073, 0.085), -1, true)
 		for side: float in [-1.3, 1.3]:

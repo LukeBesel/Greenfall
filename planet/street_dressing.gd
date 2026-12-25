@@ -804,7 +804,7 @@ func _awning(base: Vector3, al: Vector3, out: Vector3, width: float, col: Color,
 	canopies.append({"at": base, "along": al, "width": width})
 	var left := Vector3(base.x, 2.95, base.z) - al * width * 0.5
 	var reach := out * depth * (0.85 if style == Canopy.MARQUEE else 1.0) + Vector3.DOWN * (0.19 if style == Canopy.MARQUEE else drop)
-	_view_panel(_cur, Transform3D(Basis(-al, al.cross(reach).normalized(), reach.normalized()), left + (al * width + reach) * 0.5),
+	view_panel(_cur, Transform3D(Basis(-al, al.cross(reach).normalized(), reach.normalized()), left + (al * width + reach) * 0.5),
 		Vector3(width, 0.1, reach.length()))
 	if style == Canopy.MARQUEE:
 		_marquee(left, al, out, width, depth * 0.85, col)
@@ -983,7 +983,7 @@ func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Colo
 	back.mesh = _deco.mesh()
 	back.material_override = _deco_mat()
 	node.add_child(back)
-	_view_panel(node, xf, Vector3(bw, bh, 0.2))
+	view_panel(node, xf, Vector3(bw, bh, 0.2))
 	var nm := ShaderMaterial.new()
 	nm.shader = preload("res://art/shaders/neon.gdshader")
 	nm.set_shader_parameter("energy", 5.0)
@@ -2840,7 +2840,7 @@ func _build_name_sign(broken: bool) -> void:
 	if broken:  # [world2] the board hangs down to the ground
 		_solid_box(Transform3D(board_xf.basis.orthonormalized(), board_xf.origin), Vector3(4.8, 1.3, 0.2))
 	else:
-		_view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
+		view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
 	var bg: Color = _sign_bg.lerp(Color(0.62, 0.6, 0.55), 0.45 if broken else 0.12)
 	# [v10ui] Owner, playtest 3: the board's face "looks blotchy". The painted-board class of the
 	# deco shader flakes down to the grime texture in hand-sized patches: on a dark 4.8 m face
@@ -2989,7 +2989,7 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 ## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). So too for a shop's
 ## awning and neon sign: with a wall behind him the view tilts up over them. Not under a
 ## body, so no physics; under `parent`, so it is hidden with its hub layer.
-func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
+static func view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> CollisionShape3D:
 	var cs := CollisionShape3D.new()
 	cs.name = "ViewPanel"
 	var box := BoxShape3D.new()
@@ -2998,6 +2998,7 @@ func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
 	cs.transform = xf
 	cs.add_to_group(&"shelter_panel")
 	parent.add_child(cs)
+	return cs
 
 
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
@@ -3045,7 +3046,7 @@ func _build_holo_sign() -> void:
 	panel.material_override = pm
 	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holo.add_child(panel)
-	_view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
+	view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
 	var txt: String = district.to_upper()
 	var prev: Node3D = _cur
 	_cur = holo
