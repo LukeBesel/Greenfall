@@ -24,7 +24,7 @@ const Props := preload("res://planet/planets/anvil/ball_run_props.gd")
 
 const STATE: String = "anvil_ball_run"
 const SITE: int = 2                              # Furnace Row
-const GIFT: Dictionary = {"cubes": 1500.0, "parts": 15.0}  # under a third of what waking this base gives
+const GIFT: Dictionary = {"cubes": 1500.0, "parts": 15.0}  # waking this base gives 5000 and 40
 const VOICE: String = "an_ball_run_plate"
 const TUNE: Array[int] = [7, 4, 2, 4, 7, 9, 7, 4]  # half tones over C, plate by plate
 const LAST_NOTE: int = 0                         # the bowl
