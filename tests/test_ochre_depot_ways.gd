@@ -48,6 +48,22 @@ func test_there_is_a_way_all_round_the_haul_truck() -> void:
 		site.free()
 
 
+## The drawings of the late works stand on the depot's pad: Lumi can walk along them and up to each, and
+## none is inside something (the truck once parked on one).
+func test_the_drawing_boards_stand_free() -> void:
+	for stage: int in [4, 5]:
+		var site := _depot(stage)
+		SitePrefab.collision_for(site, site)
+		await wait_physics_frames(3)
+		for d: Dictionary in LateWorks.defs("ochre"):
+			var at := Vector3(float(d["board"][0]), 0, float(d["board"][1]))
+			var to_pad: Vector3 = -at.normalized()
+			var side: Vector3 = Vector3.UP.cross(to_pad)
+			for off: Array in [[at + to_pad * 5.0, at], [at - side * 1.7, at + side * 1.7], [at + to_pad * 1.6 - side * 2.2, at + to_pad * 1.6 + side * 2.2]]:
+				assert_true(_gets_there(site, off[0], off[1]), "stage %d: room round %s" % [stage, d["id"]])
+		site.free()
+
+
 ## A save made where the truck stands now: he is put beside it (SliceOrbit asks for this space).
 func test_the_truck_says_what_space_it_fills() -> void:
 	var site := Node3D.new()
