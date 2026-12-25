@@ -13,10 +13,10 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "No.
 | A10 | tidewell-chess | Tidewell: chess by bottle post, the switch for surprises | written, waits for its tests |
 | A14 | robot-character | Robots with a character | written, waits for its tests |
 | A16 | anvil-small | Anvil: ten small systems, first half | written, waits for its tests |
-| A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | running |
-| A19 | collector | The text collector learns the new data files | running |
+| A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | written, waits for its tests |
+| A19 | collector | The text collector learns the new data files | pushed, not READY: its Python could not be run on this laptop; in review |
 | A20 | sled-again | The hover-sled and Sled Post repairs | pushed, waits for its tests |
-| A21 | open-branches | The laptop's other open branches | repairs again on the newest version, two of three wait for their tests |
+| A21 | open-branches | The laptop's other open branches | two of three are merged (PR 404, 405), the third is being renewed |
 | B23 | fun-verdance | A new thing to do on Verdance | pushed, waits for its tests |
 | own | fun-ochre, fun-tidewell, fun-rime, fun-anvil | One new small thing to do on each planet, none of those in part A or B | pushed, waits for its tests |
 | own | look-verdance, look-ochre, look-tidewell, look-rime, look-anvil | Richer looks, new files, nothing in the lead's Planet 1 files | pushed, waits for its tests |
@@ -29,13 +29,13 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "No.
 | D12 | bugs-fauna | Animals and plants | pushed, waits for its tests |
 | D14 | bugs-screens | Controller and keys on every screen, menus | pushed, waits for its tests |
 | D15 | bugs-story | Films, endings, credits, story steps | pushed, waits for its tests |
-| E1, E2 | tests-rime | Tests for Rime's bases, tales and job props | starting now, 20:45 |
-| E3, E4 | tests-tidewell | Tests for Tidewell's lost ship and big wind | starting now, 20:45 |
-| E5 | tests-anvil | Tests for Anvil's rail yard and casting hall | starting now, 20:45 |
-| E6, E7 | tests-late | Tests for the late works on planets 2 to 5 | starting now, 20:45 |
-| E8, E9 | tests-visions | Tests for visions, trinkets, Lumi's bodies, ship pieces | starting now, 20:45 |
+| E1, E2 | tests-rime | Tests for Rime's bases, tales and job props | running |
+| E3, E4 | tests-tidewell | Tests for Tidewell's lost ship and big wind | running |
+| E5 | tests-anvil | Tests for Anvil's rail yard and casting hall | running |
+| E6, E7 | tests-late | Tests for the late works on planets 2 to 5 | running |
+| E8, E9 | tests-visions | Tests for visions, trinkets, Lumi's bodies, ship pieces | running |
 | own | tests-gaps | Tests where a fault would hurt a player most | pushed, waits for its tests |
-| F1, F2 | old-code | Old studies among the live code, digging | starting now, 20:45 |
+| F1, F2 | old-code | Old studies among the live code, digging | running |
 | F3 | docs-tidy | Papers that tell the truth | pushed, waits for its tests |
 | 24 (old) | wip-rest | What is still missing from the `team/wip-*` branches | pushed, waits for its tests |
 | W4 | frame-costs | What costs time in every frame, read and repaired | pushed, waits for its tests |
