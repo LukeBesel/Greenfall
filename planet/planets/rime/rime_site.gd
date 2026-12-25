@@ -105,6 +105,7 @@ static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoratio
 	if RimeBases.is_more(p_site):
 		s.variant = 1  # these seven are laid out round the mirrored yard only
 	s.set_notify_transform(true)
+	s._unhurried = bool(opts.get("unhurried", false))
 	root.add_child(s)
 	await s._make(p_site, int(opts.get("seed", hash(p_site) % 100000)), float(opts.get("radius", float(SITES.get(p_site, {}).get("radius", 44.0)))), true)
 	if is_instance_valid(s):
@@ -125,6 +126,20 @@ func _notification(what: int) -> void:
 
 func _process(_delta: float) -> void:
 	pass
+
+
+## A film's set (rime_finish_set.gd) is built beside the running game: its parts come one by one, never two in
+## a frame. The graphics driver makes what a part needs when it appears, and the whole base at once held the
+## game for seconds on an old Mac.
+var _unhurried: bool = false
+
+
+func _next_part(at: String) -> void:
+	if _unhurried:
+		await get_tree().process_frame
+		await get_tree().process_frame
+	else:
+		await BuildBudget.check(at)
 
 
 ## yielding: BuildBudget.check between the steps (build_async only; place() stays synchronous).
@@ -155,10 +170,14 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 		RimeBases.plan(self)
 	_ground()
 	add_to_group("snow_ground")  # the animals stand on this snow (rime_life.gd)
+	if yielding and _unhurried:
+		await _next_part("")
 	_pad_dressing()
+	if yielding and _unhurried:
+		await _next_part("")
 	_ice_rocks()
 	if yielding:
-		await BuildBudget.check("rime:ground")
+		await _next_part("rime:ground")
 	match site_id:
 		"hub_camp":
 			_site_camp()
@@ -170,12 +189,18 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 			_site_springs()
 		_:
 			if RimeBases.has(site_id):
-				RimeBases.build(self)
+				var later: Array = []
+				RimeBases.build(self, later if yielding and _unhurried else null)
+				for lay: Callable in later:
+					await _next_part("")
+					lay.call()
 	if yielding:
-		await BuildBudget.check("rime:site")
+		await _next_part("rime:site")
 	await _set_ice(yielding)
 	_ice_bounds.clear()
 	for g: String in _ice_b:
+		if yielding and _unhurried:
+			await _next_part("")
 		(_ice_b[g] as PropBatch.Batch).flush(_groups[g])
 
 

@@ -147,7 +147,8 @@ static func foot(s: RimeHubSite, p: Vector3, r: float) -> void:
 	s._decks.append(Vector3(p.x, p.z, r))
 
 
-static func build(s: RimeHubSite) -> void:
+## With `later` the big meshes are not laid at once: each is a call in there.
+static func build(s: RimeHubSite, later: Variant = null) -> void:
 	var a := TideProps.builder(s, "always")
 	var r := TideProps.builder(s, "ruin")
 	var g := TideProps.builder(s, "green")
@@ -174,10 +175,12 @@ static func build(s: RimeHubSite) -> void:
 			(load(MORE_PATH) as GDScript).call("build", s, a, r, g, f)
 			s.layout_plain = false
 	_yard(s, a, r, g, f)
-	TideProps.flush(s, a, "always")
-	TideProps.flush(s, r, "ruin")
-	TideProps.flush(s, g, "green")
-	TideProps.flush(s, f, "future")
+	for part: Array in [[a, "always"], [r, "ruin"], [g, "green"], [f, "future"]]:
+		var lay: Callable = TideProps.flush.bind(s, part[0], part[1])
+		if later is Array:
+			(later as Array).append(lay)
+		else:
+			lay.call()
 
 
 # --- The yard (every base) -------------------------------------------------------------------
