@@ -1861,12 +1861,23 @@ static func _shown_prompt() -> String:
 	return pl.text if pl else str(_w.call("interact_prompt", _p))
 
 
+## A story scene waits for the menus and comes the moment one closes: watch it, as a player would.
+static func _story() -> void:
+	var t0 := _gt()
+	while StoryScene.busy(_w) and _gt() - t0 < 90.0:
+		await _tree.process_frame
+	if _gt() - t0 > 0.5:
+		print("%s a story scene played for %.1f game s" % [TAG, _gt() - t0])
+		await _secs(0.3)  # its last frame, and the controls are back
+
+
 static func _close_bench() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	if not scr.is_open:
 		return
 	await _tap("open_globe")  # Tab on the keyboard, Y on a pad
 	await _secs(0.6)
+	await _story()
 	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
@@ -1947,6 +1958,7 @@ static func _close_bay(site: int = -1) -> void:
 		return
 	await _tap("open_globe")
 	await _secs(0.6)
+	await _story()
 	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
