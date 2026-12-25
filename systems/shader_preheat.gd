@@ -31,7 +31,7 @@ const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scen
 ## screen may say so.
 static var first_time: bool = false
 ## True while a planet is made ready that this computer has not drawn before. An old Intel Mac stands
-## still for up to 13 s at a time then, so the loading screen says that this is normal and only once.
+## still for up to 13 s at a time then, so the loading screen's own line of text says that it takes longer.
 static var first_visit: bool = false
 ## Kept for good: a shader and its pipelines go with their last user, and some of these are first
 ## used long after the start (an animal, a robot).
@@ -99,6 +99,7 @@ static func finish() -> void:
 		var note := FileAccess.open(_visited(_planet), FileAccess.WRITE)
 		if note:
 			note.close()
+	first_visit = false
 
 
 ## The note that this computer has drawn a planet. It lies with the shaders, so that it goes with them.

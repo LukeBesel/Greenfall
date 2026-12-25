@@ -143,14 +143,22 @@ func test_what_a_planet_shows_later_is_made_in_play() -> void:
 	assert_has(PlanetFiles.read("tidewell", "preload.json")["later_shaders"] as Array, "res://art/shaders/fauna_sea.gdshader")
 
 
-func test_a_first_visit_says_that_it_takes_longer() -> void:
-	var was: Array[bool] = [ShaderPreheat.first_time, ShaderPreheat.first_visit]
+func test_a_first_visit_is_said_in_the_line_that_changes_anyway() -> void:
+	var was: Array = [ShaderPreheat.first_time, ShaderPreheat.first_visit, TranslationServer.get_locale()]
 	ShaderPreheat.first_time = false
 	ShaderPreheat.first_visit = false
-	assert_eq(Loader.first_words().size(), 0)
+	var plain: String = Loader._status_text(1)
 	ShaderPreheat.first_visit = true
-	assert_string_contains(Loader.first_words()[0], "first visit")
-	ShaderPreheat.first_time = true
-	assert_string_contains(Loader.first_words()[0], "first start")  # never both
+	assert_string_contains(Loader._status_text(1), "First visit")
+	assert_false(Loader._status_text(2).contains("First visit"))
+	var face: Font = UITheme.face("cond", 3)
+	for locale: String in ["en", "de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
+		TranslationServer.set_locale(locale)
+		var line: String = Loader.status_line(Loader._status_text(1), 0.99, false).to_upper()
+		assert_eq(Loader.flight_text_size(face, line, 16.0, 1280.0 * (Loader.Flight.CAPTION_END - 0.09)), 16, "%s keeps its size: %s" % [locale, line])
+		assert_eq(Loader.flight_text_size(face, line, 15.0, minf(Loader.BAR_W, 1170.0)), 15, "%s on the plain screen: %s" % [locale, line])
+	TranslationServer.set_locale(was[2])
+	ShaderPreheat.first_time = true  # the first start of all has its own words already
+	assert_eq(Loader._status_text(1), plain)
 	ShaderPreheat.first_time = was[0]
 	ShaderPreheat.first_visit = was[1]

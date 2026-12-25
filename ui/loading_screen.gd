@@ -324,6 +324,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _status_text(stage: int) -> String:
+	if stage == 1 and ShaderPreheat.first_visit and not ShaderPreheat.first_time:
+		return tr("First visit, takes longer")
 	if not flight_destination.is_empty():
 		match stage:
 			0: return tr("Engines steady")
@@ -477,6 +479,7 @@ func _process(delta: float) -> void:
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
+				_status.text = _status_text(1)  # it learns now whether this is a first visit
 			elif _scene_changed and get_tree().current_scene != null:
 				BuildBudget.end()
 				_stage = 3
@@ -729,21 +732,11 @@ func _draw_bar() -> void:
 	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
-	var lines := first_words()
-	for i: int in lines.size():
-		var first := lines[i]
+	if ShaderPreheat.first_time:
+		var first := tr("The first start takes longer. After that it is quick.")
 		var fs := flight_text_size(small_font, first, 15.0 * k, sz.x * 0.9)
 		var fw: float = small_font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		c.draw_string(small_font, Vector2((sz.x - fw) * 0.5, by + (55.0 + 22.0 * i) * k), first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(CREAM, 0.8))
-
-
-## Why this once it takes longer, line by line; empty at any other time.
-func first_words() -> PackedStringArray:
-	if ShaderPreheat.first_time:
-		return [tr("The first start takes longer. After that it is quick.")]
-	if ShaderPreheat.first_visit:
-		return [tr("The first visit takes longer."), tr("The picture may stand still.")]
-	return []
+		c.draw_string(small_font, Vector2((sz.x - fw) * 0.5, by + 55.0 * k), first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(CREAM, 0.8))
 
 
 static func status_line(caption: String, progress: float, complete: bool) -> String:
@@ -776,9 +769,6 @@ func _draw_flight(c: Control) -> void:
 	c.draw_rect(Rect2(start, bar), Color(INK, 0.2))
 	c.draw_rect(Rect2(start, Vector2(bar.x * clampf(shown, 0, 1), bar.y)), gold)
 	_flight_line(c, small, start + Vector2(0, 32) * k, status_line(_status.text, shown, _stage == 4), 16 * k, Color(CREAM, 0.9), available)
-	var lines := first_words()
-	for i: int in lines.size():
-		_flight_line(c, small, start + Vector2(0, 58 + 22 * i) * k, lines[i], 14 * k, Color(CREAM, 0.7), available)
 
 
 ## Longer destination names and localized approach text stay inside the

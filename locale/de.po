@@ -4638,7 +4638,7 @@ msgid "%d of %d ready"
 msgstr "%d von %d bereit"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:336
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
 msgid "Ready"
 msgstr "Bereit"
 
@@ -6529,7 +6529,7 @@ msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:334
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
 msgid "Setting the scene"
 msgstr "Die Bühne wird bereitet"
 
@@ -12623,39 +12623,35 @@ msgstr "Sammle Müll, um mehr zu verdienen."
 msgid "You still need %s. %s"
 msgstr "Du brauchst noch %s. %s"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:328
+msgid "First visit, takes longer"
+msgstr "Erster Besuch, dauert länger"
+
+#: ui/loading_screen.gd:331
 msgid "Engines steady"
 msgstr "Triebwerke stabil"
 
-#: ui/loading_screen.gd:330
+#: ui/loading_screen.gd:332
 msgid "In transit"
 msgstr "Unterwegs"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:333
 msgid "Approaching the landing pad"
 msgstr "Im Landeanflug"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:335
 msgid "Loading"
 msgstr "Lädt"
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:337
 msgid "Warming up"
 msgstr "Wärmt auf"
 
-#: ui/loading_screen.gd:743
+#: ui/loading_screen.gd:736
 msgid "The first start takes longer. After that it is quick."
 msgstr "Der erste Start dauert länger. Danach geht es schnell."
 
-#: ui/loading_screen.gd:745
-msgid "The first visit takes longer."
-msgstr "Der erste Besuch dauert länger."
-
-#: ui/loading_screen.gd:745
-msgid "The picture may stand still."
-msgstr "Das Bild kann stillstehen."
-
-#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "Erster Orbit"
 
@@ -39487,6 +39483,12 @@ msgstr ""
 "Marit steht draußen. Sie sagt, das Shuttle wartet nicht, aber sie wartet. Also gehe ich.\n"
 "\n"
 "Inger"
+
+#~ msgid "The first visit takes longer."
+#~ msgstr "Der erste Besuch dauert länger."
+
+#~ msgid "The picture may stand still."
+#~ msgstr "Das Bild kann stillstehen."
 
 #~ msgid "The first visit takes longer. The picture may stand still for a while."
 #~ msgstr "Der erste Besuch dauert länger. Das Bild kann eine Weile stillstehen."

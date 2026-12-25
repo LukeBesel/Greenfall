@@ -1,18 +1,10 @@
 {
- "The first visit takes longer.": {
-  "de": "Der erste Besuch dauert länger.",
-  "es": "La primera visita tarda más.",
-  "fr": "La première visite est plus longue.",
-  "ja": "初めての訪問は時間がかかります。",
-  "pt_BR": "A primeira visita demora mais.",
-  "zh_CN": "首次到访需要更长时间。"
- },
- "The picture may stand still.": {
-  "de": "Das Bild kann stillstehen.",
-  "es": "La imagen puede detenerse.",
-  "fr": "L'image peut rester figée.",
-  "ja": "画面が止まることがあります。",
-  "pt_BR": "A imagem pode ficar parada.",
-  "zh_CN": "画面可能会静止。"
+ "First visit, takes longer": {
+  "de": "Erster Besuch, dauert länger",
+  "es": "Primera visita, tarda más",
+  "fr": "Première visite, plus long",
+  "ja": "初めての訪問、少し長めです",
+  "pt_BR": "Primeira visita, demora mais",
+  "zh_CN": "首次到访，需要更久"
  }
 }

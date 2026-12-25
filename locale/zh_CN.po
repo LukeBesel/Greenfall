@@ -4638,7 +4638,7 @@ msgid "%d of %d ready"
 msgstr "已准备 %d / %d"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:336
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
 msgid "Ready"
 msgstr "就绪"
 
@@ -6520,7 +6520,7 @@ msgstr "收音机现在放在工作台旁边，不再挡路了。"
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "工作台修好了！在它旁边按 %s 购买升级。"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:334
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
 msgid "Setting the scene"
 msgstr "正在布置场景"
 
@@ -12590,39 +12590,35 @@ msgstr "捡垃圾就能赚到更多。"
 msgid "You still need %s. %s"
 msgstr "还需要 %s。%s"
 
-#: ui/loading_screen.gd:329
+#: ui/loading_screen.gd:328
+msgid "First visit, takes longer"
+msgstr "首次到访，需要更久"
+
+#: ui/loading_screen.gd:331
 msgid "Engines steady"
 msgstr "引擎稳定"
 
-#: ui/loading_screen.gd:330
+#: ui/loading_screen.gd:332
 msgid "In transit"
 msgstr "航行中"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:333
 msgid "Approaching the landing pad"
 msgstr "正在接近停机坪"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:335
 msgid "Loading"
 msgstr "加载中"
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:337
 msgid "Warming up"
 msgstr "预热中"
 
-#: ui/loading_screen.gd:743
+#: ui/loading_screen.gd:736
 msgid "The first start takes longer. After that it is quick."
 msgstr "首次启动需要更长时间，之后会很快。"
 
-#: ui/loading_screen.gd:745
-msgid "The first visit takes longer."
-msgstr "首次到访需要更长时间。"
-
-#: ui/loading_screen.gd:745
-msgid "The picture may stand still."
-msgstr "画面可能会静止。"
-
-#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "首次进入轨道"
 
@@ -39453,6 +39449,12 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "The first visit takes longer."
+#~ msgstr "首次到访需要更长时间。"
+
+#~ msgid "The picture may stand still."
+#~ msgstr "画面可能会静止。"
 
 #~ msgid "The first visit takes longer. The picture may stand still for a while."
 #~ msgstr "首次到访需要更长时间，画面可能会静止一会儿。"

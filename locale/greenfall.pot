@@ -4286,7 +4286,7 @@ msgid "%d of %d ready"
 msgstr ""
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:336
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
 msgid "Ready"
 msgstr ""
 
@@ -6145,7 +6145,7 @@ msgstr ""
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr ""
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:334
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
 msgid "Setting the scene"
 msgstr ""
 
@@ -12223,39 +12223,35 @@ msgstr ""
 msgid "You still need %s. %s"
 msgstr ""
 
-#: ui/loading_screen.gd:329
-msgid "Engines steady"
-msgstr ""
-
-#: ui/loading_screen.gd:330
-msgid "In transit"
+#: ui/loading_screen.gd:328
+msgid "First visit, takes longer"
 msgstr ""
 
 #: ui/loading_screen.gd:331
-msgid "Approaching the landing pad"
+msgid "Engines steady"
+msgstr ""
+
+#: ui/loading_screen.gd:332
+msgid "In transit"
 msgstr ""
 
 #: ui/loading_screen.gd:333
-msgid "Loading"
+msgid "Approaching the landing pad"
 msgstr ""
 
 #: ui/loading_screen.gd:335
+msgid "Loading"
+msgstr ""
+
+#: ui/loading_screen.gd:337
 msgid "Warming up"
 msgstr ""
 
-#: ui/loading_screen.gd:743
+#: ui/loading_screen.gd:736
 msgid "The first start takes longer. After that it is quick."
 msgstr ""
 
-#: ui/loading_screen.gd:745
-msgid "The first visit takes longer."
-msgstr ""
-
-#: ui/loading_screen.gd:745
-msgid "The picture may stand still."
-msgstr ""
-
-#: ui/loading_screen.gd:772 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr ""
 
