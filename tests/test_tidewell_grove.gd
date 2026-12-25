@@ -71,10 +71,10 @@ func test_the_card_asks_for_every_mangrove_and_find() -> void:
 		assert_eq(int(steps[i + 1]["target"]), run.spots_of(i), Run.key_of(i))
 
 
-func test_the_forest_comes_between_the_mail_and_the_lost_ferry() -> void:
+func test_the_forest_comes_between_two_bases() -> void:
 	var ids: Array = _route().map(func(d: Dictionary) -> String: return str(d.get("id", "")))
-	assert_eq(ids.find(Run.LOAD_STEP), ids.find("tw_song_log") + 1)
-	assert_eq(ids.find(Run.QUAY_STEP), ids.find("tw_lost_log") - 1)
+	assert_eq(ids.find(Run.LOAD_STEP), ids.find("tw_song_log") + 2, "one base after the song")
+	assert_eq(ids.find(Run.QUAY_STEP), ids.find("tw_lost_log") - 2, "one base before the lost ferry")
 
 
 func test_every_find_has_its_words_and_looks() -> void:

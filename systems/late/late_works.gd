@@ -13,8 +13,9 @@ extends Node3D
 
 const PATH := "res://data/late_works.json"
 const FLAG := "late_works"
-const SEEN := "late_works_seen"    ## Lumi stood before one of the drawings, or built from them
-const SEEN_M := 5.0
+const SEEN := "late_works_seen"    ## Lumi stood before every drawing on the pad, or built from it
+const SEEN_IDS := "late_works_seen_ids"  ## which of them so far
+const SEEN_M := 4.0
 const SEEN_LOOKS := 4                ## looks in a row (CHECK_S apart): running past the boards is not seeing them
 const OPEN := "late_works_open"    ## stays open once it was
 const TOLD := "late_works_told"
@@ -37,7 +38,7 @@ var _films: Array[Dictionary] = [] ## purchases not shown yet: {id, stage}
 var _t := 0.0
 var _calm := 0.0
 var _night := -1.0
-var _seen_looks: int = 0          ## looks in a row with Lumi beside a board
+var _seen_looks: Dictionary = {}  ## id -> looks in a row with Lumi beside its board
 
 
 # --- Data and rules ---------------------------------------------------------------------------
@@ -135,7 +136,7 @@ func _setup() -> void:
 		works[id] = {"def": d, "frame": frame_at(d["pos"]), "root": null, "body": null, "stage": 0, "ride": null}
 		if stage(id) > 0:
 			_clear_ground(id, false)
-			GameState.flags[SEEN] = true
+			_saw(id)
 	if ["walk-late-works", "late-works-shots", "late-works-probe", "late-works-beauty", "late-works-clip"].any(DevHooks.has):
 		var dev: Node = (load("res://tools/walk_late_works.gd") as GDScript).new()
 		dev.set("late", self)
@@ -198,7 +199,6 @@ func _look() -> void:
 	var lumi := world.get("patch") as Node3D
 	if lumi == null or not lumi.is_inside_tree():
 		return
-	var by_a_board: bool = false
 	for id: String in works:
 		var w: Dictionary = works[id]
 		var away: float = lumi.global_position.distance_to((w["frame"] as Transform3D).origin)
@@ -213,15 +213,39 @@ func _look() -> void:
 		elif shown > 0 and away < NEAR_M and int(w["stage"]) != shown:
 			_stand(id, shown)
 		_board(id)
-		if _boards.has(id) and lumi.global_position.distance_to((_boards[id] as Node3D).global_position) < SEEN_M:
-			by_a_board = true
-	_seen_looks = _seen_looks + 1 if by_a_board else 0
-	if _seen_looks >= SEEN_LOOKS:
-		GameState.flags[SEEN] = true
+		var by: bool = _boards.has(id) and lumi.global_position.distance_to((_boards[id] as Node3D).global_position) < SEEN_M
+		_seen_looks[id] = int(_seen_looks.get(id, 0)) + 1 if by else 0
+		if int(_seen_looks[id]) >= SEEN_LOOKS:
+			_saw(id)
 
 
-## The drawing a card step leads to: the first work that can be had (null: none left, or not open yet).
+## Lumi knows this work's drawing. SEEN is set once none on the pad is left to look at.
+func _saw(id: String) -> void:
+	if GameState.flags.get(SEEN, false):
+		return
+	if not GameState.flags.get(SEEN_IDS) is Array:
+		GameState.flags[SEEN_IDS] = []
+	var ids: Array = GameState.flags[SEEN_IDS]
+	if not id in ids:
+		ids.append(id)
+	GameState.flags[SEEN] = _unseen() == ""
+
+
+## The first drawing on the pad he has not stood before ("" when there is none).
+static func _unseen() -> String:
+	var ids: Variant = GameState.flags.get(SEEN_IDS)
+	for d: Dictionary in defs():
+		var id: String = str(d["id"])
+		if stage(id) == 0 and offered(id) and not (ids is Array and id in ids):
+			return id
+	return ""
+
+
+## The drawing a card step leads to: one he has not looked at yet, else the first work that can be had
+## (null: none left, or not open yet).
 func first_board() -> Variant:
+	if _unseen() != "":
+		return desk(_unseen()).origin
 	for d: Dictionary in defs():
 		if offered(str(d["id"])):
 			return desk(str(d["id"])).origin
@@ -320,7 +344,7 @@ func board(id: String) -> LateBoard:
 
 
 func _prompt(id: String) -> String:
-	return tr("E   build %s: %s") % [tr(str(def(id)["name"])), tr(str(next_stage(id).get("name", "")))]
+	return tr("E   build %s: %s") % [tr(str(def(id)["name"])), tr(str(next_stage(id).get("name", "")))] + "  (%s)" % Currencies.cost_text(cost(id))
 
 
 # --- Buying -----------------------------------------------------------------------------------
@@ -355,7 +379,7 @@ func buy(id: String) -> bool:
 		return false
 	var n: int = stage(id) + 1
 	state()[id] = n
-	GameState.flags[SEEN] = true
+	_saw(id)
 	_films.append({"id": id, "stage": n})
 	_clear_ground(id, n == 1)
 	Audio.play("buy", 0.85, -4.0)
@@ -505,9 +529,12 @@ func _step_clear(root: Node3D) -> void:
 	await get_tree().physics_frame
 	if not is_instance_valid(root) or not blocked(lumi.global_position):
 		return
-	var id: String = str(root.name).trim_prefix("Late_")
-	var to: Transform3D = desk(id)
-	lumi.place_on_sphere(to * Vector3(0, 0.3, 2.0), -to.basis.z)
+	# (Not by its name: the stage before it still has that in the frame the new one comes.)
+	for id: String in works:
+		if works[id]["root"] == root:
+			var to: Transform3D = desk(id)
+			lumi.place_on_sphere(to * Vector3(0, 0.3, 2.0), -to.basis.z)
+			return
 
 
 ## Something solid of a work, not the ground, is where Lumi would stand at p.
