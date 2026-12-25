@@ -4137,7 +4137,7 @@ msgstr "%s : pour le réveil, il faut %s."
 
 #: planet/sites/hub_purpose.gd:420
 msgid "%s is awake. %s keeps cleaning after you leave."
-msgstr "%s est réveillé. %s continue de nettoyer quand tu repars."
+msgstr "%s : base réveillée. %s continue de nettoyer quand tu repars."
 
 #: planet/sites/hub_purpose.gd:462
 msgid "%s grows: level %d."
