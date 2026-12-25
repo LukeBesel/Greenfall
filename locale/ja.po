@@ -2067,7 +2067,7 @@ msgstr "何年も軌道を回っていたのに、まだ左に曲がっていく
 msgid "It'll be right one day. We're working on it."
 msgstr "いつか本当になるよ。いま頑張ってるところ。"
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:474
+#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:487
 msgid "FIZZ"
 msgstr "FIZZ"
 
@@ -5620,43 +5620,43 @@ msgstr "E   アヒルをにぎってみる"
 msgid "E   greet the ducks"
 msgstr "E   アヒルたちにあいさつ"
 
-#: story/egg_props.gd:187
+#: story/egg_props.gd:200
 msgid "SELECT  A1  ·  B4  ·  C7"
 msgstr "セレクト  A1  ·  B4  ·  C7"
 
-#: story/egg_props.gd:217
+#: story/egg_props.gd:230
 msgid "WE'LL BE BACK AFTER LUNCH"
 msgstr "昼休み後に戻ります"
 
-#: story/egg_props.gd:332
+#: story/egg_props.gd:345
 msgid "OPEN IN 100 YEARS"
 msgstr "100年後に開店"
 
-#: story/egg_props.gd:349
+#: story/egg_props.gd:362
 msgid "HI-SCORE"
 msgstr "ハイスコア"
 
-#: story/egg_props.gd:350
+#: story/egg_props.gd:363
 msgid "WREN  999990"
 msgstr "WREN  999990"
 
-#: story/egg_props.gd:351
+#: story/egg_props.gd:364
 msgid "INSERT COIN"
 msgstr "コインを入れてね"
 
-#: story/egg_props.gd:354
+#: story/egg_props.gd:367
 msgid "SWEEP-O-TRON"
 msgstr "スイープ・オ・トロン"
 
-#: story/egg_props.gd:446
+#: story/egg_props.gd:459
 msgid "BISCUIT"
 msgstr "ビスケット"
 
-#: story/egg_props.gd:620
+#: story/egg_props.gd:633
 msgid "(it is not wet)"
 msgstr "（濡れてないよ）"
 
-#: story/egg_props.gd:637
+#: story/egg_props.gd:650
 msgid ""
 "SMILE!\n"
 "YOU ARE ON CAMERA"
@@ -5664,7 +5664,7 @@ msgstr ""
 "スマイル！\n"
 "カメラに映っています"
 
-#: story/egg_props.gd:715
+#: story/egg_props.gd:728
 msgid ""
 "EMPLOYEE OF\n"
 "THE MONTH\n"
@@ -5674,7 +5674,7 @@ msgstr ""
 "優秀社員\n"
 "— キューブ —"
 
-#: story/egg_props.gd:745
+#: story/egg_props.gd:758
 msgid ""
 "FORECAST\n"
 "ALWAYS RIGHT*"
@@ -5682,19 +5682,19 @@ msgstr ""
 "天気予報\n"
 "いつも的中*"
 
-#: story/egg_props.gd:770
+#: story/egg_props.gd:862
 msgid "SHOW ENTRY"
 msgstr "品評会 出品"
 
-#: story/egg_props.gd:812
+#: story/egg_props.gd:906
 msgid "THE BUILDERS · DO NOT TIDY"
 msgstr "作った人たちより · 片づけ禁止"
 
-#: story/egg_props.gd:900
+#: story/egg_props.gd:994
 msgid "FINE"
 msgstr "罰金"
 
-#: story/egg_props.gd:977
+#: story/egg_props.gd:1071
 msgid ""
 "BACK IN\n"
 "5 MINUTES"
@@ -5706,103 +5706,103 @@ msgstr ""
 msgid "CROSSWORD"
 msgstr "クロスワード"
 
-#: story/eggs.gd:561
+#: story/eggs.gd:569
 msgid "Something metal lay under the trash."
 msgstr "ゴミの下に、何か金属のものがあった。"
 
-#: story/eggs.gd:804 story/eggs.gd:866
+#: story/eggs.gd:812 story/eggs.gd:874
 msgid "Gnome %d / %d"
 msgstr "ノーム %d / %d"
 
-#: story/eggs.gd:812
+#: story/eggs.gd:820
 msgid "The last poster points somewhere close. Something orange is curled up nearby."
 msgstr "最後のポスターがすぐ近くを指している。近くでオレンジ色の何かが丸まっている。"
 
-#: story/eggs.gd:867
+#: story/eggs.gd:875
 msgid "%s   ·   added to Lumi's collection"
 msgstr "%s   ·   Lumiのコレクションに追加"
 
-#: story/eggs.gd:883
+#: story/eggs.gd:891
 msgid "The radio only hisses. Nobody up there is awake yet. Come back after dark."
 msgstr "ラジオはザーッと鳴るだけ。上ではまだ誰も起きていない。暗くなってからまた来よう。"
 
-#: story/eggs.gd:884
+#: story/eggs.gd:892
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "望遠鏡をのぞく。明るくほこりっぽい空が見えるだけ。暗くなってからまた来よう。"
 
-#: story/eggs.gd:894
+#: story/eggs.gd:902
 msgid "A   P O S T E R   ·   %d  O F  %d"
 msgstr "ポ ス タ ー   ·   %d / %d"
 
-#: story/eggs.gd:901
+#: story/eggs.gd:909
 msgid "T I M E   C A P S U L E   ·   L E T T E R"
 msgstr "タ イ ム カ プ セ ル   ·   手 紙"
 
-#: story/eggs.gd:901
+#: story/eggs.gd:909
 msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr "ク リ ッ プ ボ ー ド   ·   メ モ"
 
-#: story/eggs.gd:913
+#: story/eggs.gd:921
 msgid "SOLD OUT"
 msgstr "売り切れ"
 
-#: story/eggs.gd:955
+#: story/eggs.gd:963
 msgid "QUACK!"
 msgstr "グワッ！"
 
-#: story/eggs.gd:978
+#: story/eggs.gd:986
 msgid "NEW CHALLENGER!"
 msgstr "新たな挑戦者！"
 
-#: story/eggs.gd:981
+#: story/eggs.gd:989
 msgid "GAME OVER  ·  SCORE 12"
 msgstr "ゲームオーバー  ·  スコア 12"
 
-#: story/eggs.gd:1009
+#: story/eggs.gd:1017
 msgid "hi, Gus"
 msgstr "やあ、ガス"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "CONFETTI"
 msgstr "紙吹雪"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "LIGHT JAZZ"
 msgstr "ライトジャズ"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "99% DUCKS"
 msgstr "アヒル率 99%"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "SUNNY (INDOORS)"
 msgstr "晴れ（屋内）"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "FOG OF NOODLES"
 msgstr "ヌードルの霧"
 
-#: story/eggs.gd:1055
+#: story/eggs.gd:1063
 msgid "FORECAST: %s"
 msgstr "予報：%s"
 
-#: story/eggs.gd:1059
+#: story/eggs.gd:1068
 msgid "1ST PLACE"
 msgstr "1位"
 
-#: story/eggs.gd:1117
+#: story/eggs.gd:1126
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "アヒルがキュッと秘密をささやく：「%s」で%sデザインが解放される。"
 
-#: story/eggs.gd:1118
+#: story/eggs.gd:1127
 msgid "The duck has taught you everything it knows."
 msgstr "アヒルは知っていることをぜんぶ教えてくれた。"
 
-#: story/eggs.gd:1371
+#: story/eggs.gd:1380
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "珍品発見：%s（%d / %d）   %s"
 
-#: story/eggs.gd:1383
+#: story/eggs.gd:1392
 msgid "Every curiosity on the list is found."
 msgstr "リストの珍品をぜんぶ見つけた。"
 

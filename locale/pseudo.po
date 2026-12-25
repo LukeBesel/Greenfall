@@ -2064,7 +2064,7 @@ msgstr "[Àļļ ţĥôšé ýéàŕš îñ ôŕbîţ, àñð îţ šţîļļ þ�
 msgid "It'll be right one day. We're working on it."
 msgstr "[Îţ'ļļ bé ŕîĝĥţ ôñé ðàý. Ŵé'ŕé ŵôŕķîñĝ ôñ îţ. ~~~~~~~~~~~~]"
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:474
+#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:487
 msgid "FIZZ"
 msgstr "[FÎŽŽ ~]"
 
@@ -5626,43 +5626,43 @@ msgstr "E   [šqûééžé à ðûçķ ~~]"
 msgid "E   greet the ducks"
 msgstr "E   [ĝŕééţ ţĥé ðûçķš ~~]"
 
-#: story/egg_props.gd:187
+#: story/egg_props.gd:200
 msgid "SELECT  A1  ·  B4  ·  C7"
 msgstr "[ŠÉĻÉÇŢ  À1  ·  B4  ·  Ç7 ~~~~~]"
 
-#: story/egg_props.gd:217
+#: story/egg_props.gd:230
 msgid "WE'LL BE BACK AFTER LUNCH"
 msgstr "[ŴÉ'ĻĻ BÉ BÀÇĶ ÀFŢÉŔ ĻÛÑÇĤ ~~~~~~]"
 
-#: story/egg_props.gd:332
+#: story/egg_props.gd:345
 msgid "OPEN IN 100 YEARS"
 msgstr "[ÔÞÉÑ ÎÑ 100 ÝÉÀŔŠ ~~~]"
 
-#: story/egg_props.gd:349
+#: story/egg_props.gd:362
 msgid "HI-SCORE"
 msgstr "[ĤÎ-ŠÇÔŔÉ ~]"
 
-#: story/egg_props.gd:350
+#: story/egg_props.gd:363
 msgid "WREN  999990"
 msgstr "[ŴŔÉÑ  999990 ~]"
 
-#: story/egg_props.gd:351
+#: story/egg_props.gd:364
 msgid "INSERT COIN"
 msgstr "[ÎÑŠÉŔŢ ÇÔÎÑ ~]"
 
-#: story/egg_props.gd:354
+#: story/egg_props.gd:367
 msgid "SWEEP-O-TRON"
 msgstr "[ŠŴÉÉÞ-Ô-ŢŔÔÑ ~]"
 
-#: story/egg_props.gd:446
+#: story/egg_props.gd:459
 msgid "BISCUIT"
 msgstr "[BÎŠÇÛÎŢ ~]"
 
-#: story/egg_props.gd:620
+#: story/egg_props.gd:633
 msgid "(it is not wet)"
 msgstr "[(îţ îš ñôţ ŵéţ) ~~]"
 
-#: story/egg_props.gd:637
+#: story/egg_props.gd:650
 msgid ""
 "SMILE!\n"
 "YOU ARE ON CAMERA"
@@ -5670,7 +5670,7 @@ msgstr ""
 "[ŠMÎĻÉ!\n"
 "ÝÔÛ ÀŔÉ ÔÑ ÇÀMÉŔÀ ~~~~~]"
 
-#: story/egg_props.gd:715
+#: story/egg_props.gd:728
 msgid ""
 "EMPLOYEE OF\n"
 "THE MONTH\n"
@@ -5680,7 +5680,7 @@ msgstr ""
 "ŢĤÉ MÔÑŢĤ\n"
 "— ÇÛBÉ — ~~~~~~~]"
 
-#: story/egg_props.gd:745
+#: story/egg_props.gd:758
 msgid ""
 "FORECAST\n"
 "ALWAYS RIGHT*"
@@ -5688,19 +5688,19 @@ msgstr ""
 "[FÔŔÉÇÀŠŢ\n"
 "ÀĻŴÀÝŠ ŔÎĜĤŢ* ~~~~~]"
 
-#: story/egg_props.gd:770
+#: story/egg_props.gd:862
 msgid "SHOW ENTRY"
 msgstr "[ŠĤÔŴ ÉÑŢŔÝ ~]"
 
-#: story/egg_props.gd:812
+#: story/egg_props.gd:906
 msgid "THE BUILDERS · DO NOT TIDY"
 msgstr "[ŢĤÉ BÛÎĻÐÉŔŠ · ÐÔ ÑÔŢ ŢÎÐÝ ~~~~~~]"
 
-#: story/egg_props.gd:900
+#: story/egg_props.gd:994
 msgid "FINE"
 msgstr "[FÎÑÉ ~]"
 
-#: story/egg_props.gd:977
+#: story/egg_props.gd:1071
 msgid ""
 "BACK IN\n"
 "5 MINUTES"
@@ -5712,103 +5712,103 @@ msgstr ""
 msgid "CROSSWORD"
 msgstr "[ÇŔÔŠŠŴÔŔÐ ~]"
 
-#: story/eggs.gd:561
+#: story/eggs.gd:569
 msgid "Something metal lay under the trash."
 msgstr "[Šôméţĥîñĝ méţàļ ļàý ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~~]"
 
-#: story/eggs.gd:804 story/eggs.gd:866
+#: story/eggs.gd:812 story/eggs.gd:874
 msgid "Gnome %d / %d"
 msgstr "[Ĝñômé %d / %d ~~]"
 
-#: story/eggs.gd:812
+#: story/eggs.gd:820
 msgid "The last poster points somewhere close. Something orange is curled up nearby."
 msgstr "[Ţĥé ļàšţ þôšţéŕ þôîñţš šôméŵĥéŕé çļôšé. Šôméţĥîñĝ ôŕàñĝé îš çûŕļéð ûþ ñéàŕbý. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/eggs.gd:867
+#: story/eggs.gd:875
 msgid "%s   ·   added to Lumi's collection"
 msgstr "[%s   ·   àððéð ţô Ļûmî'š çôļļéçţîôñ ~~~~~~~~~]"
 
-#: story/eggs.gd:883
+#: story/eggs.gd:891
 msgid "The radio only hisses. Nobody up there is awake yet. Come back after dark."
 msgstr "[Ţĥé ŕàðîô ôñļý ĥîššéš. Ñôbôðý ûþ ţĥéŕé îš àŵàķé ýéţ. Çômé bàçķ àƒţéŕ ðàŕķ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/eggs.gd:884
+#: story/eggs.gd:892
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "[Ţĥŕôûĝĥ ţĥé ţéļéšçôþé: ĵûšţ à bŕîĝĥţ, ðûšţý šķý. Çômé bàçķ àƒţéŕ ðàŕķ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/eggs.gd:894
+#: story/eggs.gd:902
 msgid "A   P O S T E R   ·   %d  O F  %d"
 msgstr "[À   Þ Ô Š Ţ É Ŕ   ·   %d  Ô F  %d ~~~~~~~~~]"
 
-#: story/eggs.gd:901
+#: story/eggs.gd:909
 msgid "T I M E   C A P S U L E   ·   L E T T E R"
 msgstr "[Ţ Î M É   Ç À Þ Š Û Ļ É   ·   Ļ É Ţ Ţ É Ŕ ~~~~~~~~~~~]"
 
-#: story/eggs.gd:901
+#: story/eggs.gd:909
 msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr "[À   Ç Ļ Î Þ B Ô À Ŕ Ð   ·   Ñ Ô Ţ É Š ~~~~~~~~~~]"
 
-#: story/eggs.gd:913
+#: story/eggs.gd:921
 msgid "SOLD OUT"
 msgstr "[ŠÔĻÐ ÔÛŢ ~]"
 
-#: story/eggs.gd:955
+#: story/eggs.gd:963
 msgid "QUACK!"
 msgstr "[QÛÀÇĶ! ~]"
 
-#: story/eggs.gd:978
+#: story/eggs.gd:986
 msgid "NEW CHALLENGER!"
 msgstr "[ÑÉŴ ÇĤÀĻĻÉÑĜÉŔ! ~~]"
 
-#: story/eggs.gd:981
+#: story/eggs.gd:989
 msgid "GAME OVER  ·  SCORE 12"
 msgstr "[ĜÀMÉ ÔVÉŔ  ·  ŠÇÔŔÉ 12 ~~~~~]"
 
-#: story/eggs.gd:1009
+#: story/eggs.gd:1017
 msgid "hi, Gus"
 msgstr "[ĥî, Ĝûš ~]"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "CONFETTI"
 msgstr "[ÇÔÑFÉŢŢÎ ~]"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "LIGHT JAZZ"
 msgstr "[ĻÎĜĤŢ ĴÀŽŽ ~]"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "99% DUCKS"
 msgstr "[99% ÐÛÇĶŠ ~]"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "SUNNY (INDOORS)"
 msgstr "[ŠÛÑÑÝ (ÎÑÐÔÔŔŠ) ~~]"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "FOG OF NOODLES"
 msgstr "[FÔĜ ÔF ÑÔÔÐĻÉŠ ~~]"
 
-#: story/eggs.gd:1055
+#: story/eggs.gd:1063
 msgid "FORECAST: %s"
 msgstr "[FÔŔÉÇÀŠŢ: %s ~]"
 
-#: story/eggs.gd:1059
+#: story/eggs.gd:1068
 msgid "1ST PLACE"
 msgstr "[1ŠŢ ÞĻÀÇÉ ~]"
 
-#: story/eggs.gd:1117
+#: story/eggs.gd:1126
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "[Ţĥé ðûçķ šqûéàķš à šéçŕéţ: \"%s\" ûñļôçķš ţĥé %s ðéšîĝñ. ~~~~~~~~~~~~~~~~]"
 
-#: story/eggs.gd:1118
+#: story/eggs.gd:1127
 msgid "The duck has taught you everything it knows."
 msgstr "[Ţĥé ðûçķ ĥàš ţàûĝĥţ ýôû évéŕýţĥîñĝ îţ ķñôŵš. ~~~~~~~~~~~~]"
 
-#: story/eggs.gd:1371
+#: story/eggs.gd:1380
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "[Çûŕîôšîţý ƒôûñð: %s  (%d / %d)   %s ~~~~~~~~~]"
 
-#: story/eggs.gd:1383
+#: story/eggs.gd:1392
 msgid "Every curiosity on the list is found."
 msgstr "[Évéŕý çûŕîôšîţý ôñ ţĥé ļîšţ îš ƒôûñð. ~~~~~~~~~~]"
 

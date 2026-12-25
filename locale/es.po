@@ -2067,7 +2067,7 @@ msgstr "Tantos años en órbita, y todavía se va hacia la izquierda."
 msgid "It'll be right one day. We're working on it."
 msgstr "Algún día tendrá razón. Estamos en ello."
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:474
+#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:487
 msgid "FIZZ"
 msgstr "FIZZ"
 
@@ -5629,43 +5629,43 @@ msgstr "E   apretar un pato"
 msgid "E   greet the ducks"
 msgstr "E   saludar a los patos"
 
-#: story/egg_props.gd:187
+#: story/egg_props.gd:200
 msgid "SELECT  A1  ·  B4  ·  C7"
 msgstr "ELIGE  A1  ·  B4  ·  C7"
 
-#: story/egg_props.gd:217
+#: story/egg_props.gd:230
 msgid "WE'LL BE BACK AFTER LUNCH"
 msgstr "VOLVEMOS DESPUÉS DE COMER"
 
-#: story/egg_props.gd:332
+#: story/egg_props.gd:345
 msgid "OPEN IN 100 YEARS"
 msgstr "ABRIR EN 100 AÑOS"
 
-#: story/egg_props.gd:349
+#: story/egg_props.gd:362
 msgid "HI-SCORE"
 msgstr "RÉCORD"
 
-#: story/egg_props.gd:350
+#: story/egg_props.gd:363
 msgid "WREN  999990"
 msgstr "WREN  999990"
 
-#: story/egg_props.gd:351
+#: story/egg_props.gd:364
 msgid "INSERT COIN"
 msgstr "INSERTE MONEDA"
 
-#: story/egg_props.gd:354
+#: story/egg_props.gd:367
 msgid "SWEEP-O-TRON"
 msgstr "BARRE-O-TRÓN"
 
-#: story/egg_props.gd:446
+#: story/egg_props.gd:459
 msgid "BISCUIT"
 msgstr "GALLETA"
 
-#: story/egg_props.gd:620
+#: story/egg_props.gd:633
 msgid "(it is not wet)"
 msgstr "(no está mojado)"
 
-#: story/egg_props.gd:637
+#: story/egg_props.gd:650
 msgid ""
 "SMILE!\n"
 "YOU ARE ON CAMERA"
@@ -5673,7 +5673,7 @@ msgstr ""
 "¡SONRÍE!\n"
 "TE ESTAMOS GRABANDO"
 
-#: story/egg_props.gd:715
+#: story/egg_props.gd:728
 msgid ""
 "EMPLOYEE OF\n"
 "THE MONTH\n"
@@ -5683,7 +5683,7 @@ msgstr ""
 "DEL MES\n"
 "— CUBO —"
 
-#: story/egg_props.gd:745
+#: story/egg_props.gd:758
 msgid ""
 "FORECAST\n"
 "ALWAYS RIGHT*"
@@ -5691,19 +5691,19 @@ msgstr ""
 "PRONÓSTICO\n"
 "SIEMPRE ACIERTA*"
 
-#: story/egg_props.gd:770
+#: story/egg_props.gd:862
 msgid "SHOW ENTRY"
 msgstr "A CONCURSO"
 
-#: story/egg_props.gd:812
+#: story/egg_props.gd:906
 msgid "THE BUILDERS · DO NOT TIDY"
 msgstr "LOS CONSTRUCTORES · NO ORDENAR"
 
-#: story/egg_props.gd:900
+#: story/egg_props.gd:994
 msgid "FINE"
 msgstr "MULTA"
 
-#: story/egg_props.gd:977
+#: story/egg_props.gd:1071
 msgid ""
 "BACK IN\n"
 "5 MINUTES"
@@ -5715,103 +5715,103 @@ msgstr ""
 msgid "CROSSWORD"
 msgstr "CRUCIGRAMA"
 
-#: story/eggs.gd:561
+#: story/eggs.gd:569
 msgid "Something metal lay under the trash."
 msgstr "Había algo de metal bajo la basura."
 
-#: story/eggs.gd:804 story/eggs.gd:866
+#: story/eggs.gd:812 story/eggs.gd:874
 msgid "Gnome %d / %d"
 msgstr "Gnomo %d / %d"
 
-#: story/eggs.gd:812
+#: story/eggs.gd:820
 msgid "The last poster points somewhere close. Something orange is curled up nearby."
 msgstr "El último cartel señala un sitio cercano. Hay algo naranja hecho un ovillo por ahí."
 
-#: story/eggs.gd:867
+#: story/eggs.gd:875
 msgid "%s   ·   added to Lumi's collection"
 msgstr "%s   ·   añadido a la colección de Lumi"
 
-#: story/eggs.gd:883
+#: story/eggs.gd:891
 msgid "The radio only hisses. Nobody up there is awake yet. Come back after dark."
 msgstr "La radio solo sisea. Ahí arriba aún no se ha despertado nadie. Vuelve cuando oscurezca."
 
-#: story/eggs.gd:884
+#: story/eggs.gd:892
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "Por el telescopio: solo un cielo claro y polvoriento. Vuelve cuando oscurezca."
 
-#: story/eggs.gd:894
+#: story/eggs.gd:902
 msgid "A   P O S T E R   ·   %d  O F  %d"
 msgstr "U N   C A R T E L   ·   %d  D E  %d"
 
-#: story/eggs.gd:901
+#: story/eggs.gd:909
 msgid "T I M E   C A P S U L E   ·   L E T T E R"
 msgstr "C Á P S U L A   D E L   T I E M P O   ·   C A R T A"
 
-#: story/eggs.gd:901
+#: story/eggs.gd:909
 msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr "U N   P O R T A P A P E L E S   ·   N O T A S"
 
-#: story/eggs.gd:913
+#: story/eggs.gd:921
 msgid "SOLD OUT"
 msgstr "AGOTADO"
 
-#: story/eggs.gd:955
+#: story/eggs.gd:963
 msgid "QUACK!"
 msgstr "¡CUAC!"
 
-#: story/eggs.gd:978
+#: story/eggs.gd:986
 msgid "NEW CHALLENGER!"
 msgstr "¡NUEVO RIVAL!"
 
-#: story/eggs.gd:981
+#: story/eggs.gd:989
 msgid "GAME OVER  ·  SCORE 12"
 msgstr "GAME OVER  ·  PUNTOS 12"
 
-#: story/eggs.gd:1009
+#: story/eggs.gd:1017
 msgid "hi, Gus"
 msgstr "hola, Gus"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "CONFETTI"
 msgstr "CONFETI"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "LIGHT JAZZ"
 msgstr "JAZZ SUAVE"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "99% DUCKS"
 msgstr "PATOS: 99%"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "SUNNY (INDOORS)"
 msgstr "SOLEADO (DENTRO)"
 
-#: story/eggs.gd:1054
+#: story/eggs.gd:1062
 msgid "FOG OF NOODLES"
 msgstr "NIEBLA DE FIDEOS"
 
-#: story/eggs.gd:1055
+#: story/eggs.gd:1063
 msgid "FORECAST: %s"
 msgstr "PRONÓSTICO: %s"
 
-#: story/eggs.gd:1059
+#: story/eggs.gd:1068
 msgid "1ST PLACE"
 msgstr "1.ER PUESTO"
 
-#: story/eggs.gd:1117
+#: story/eggs.gd:1126
 msgid "The duck squeaks a secret: \"%s\" unlocks the %s design."
 msgstr "El pato te chiva un secreto: «%s» desbloquea el diseño %s."
 
-#: story/eggs.gd:1118
+#: story/eggs.gd:1127
 msgid "The duck has taught you everything it knows."
 msgstr "El pato te ha enseñado todo lo que sabe."
 
-#: story/eggs.gd:1371
+#: story/eggs.gd:1380
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Curiosidad encontrada: %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1383
+#: story/eggs.gd:1392
 msgid "Every curiosity on the list is found."
 msgstr "Has encontrado todas las curiosidades de la lista."
 
