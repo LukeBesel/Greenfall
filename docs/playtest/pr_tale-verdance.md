@@ -67,7 +67,7 @@ The branch `team/playtest-key-names` held a first version of the key repair. It 
 
 No game test has run yet. These are asked for and wait in the queue: `test_tale_verdance`, `test_texts_name_no_key`, `test_chapters`, `test_banter`, `test_story_reasons`, `test_story_arc`, `test_late_eggs`, `test_curiosities`, `test_wren`, `test_visions`, `test_find_everything`, `test_ledger_gone`, `test_planet_words`, `test_l10n`, `test_hub_plan`, `test_bughunt_codex_text`, `test_parcel_anvil_ice`, `test_parcel_rime_moss`, `test_parcel_tidewell_lens`, `test_world_parcels`, `test_homeward`. The review asked for `test_wren_is_he`, `test_route_goals` and `test_story_lines_are_heard` as well.
 
-Scripts (not the game) read the data after the merge: none of the 16,228 texts in `data/` names a key by its letter, and every text in the words file is in the game, has six languages and keeps its `{name}`, `{interact}` and `%d`. The Japanese and Chinese lines use no character that the game's own translations do not have yet.
+Scripts (not the game) read the data after the merge: none of the 16,633 texts in `data/` names a key by its letter, and every text in the words file is in the game, has six languages and keeps its `{name}`, `{interact}` and `%d`. The Japanese and Chinese lines use no character that the game's own translations do not have yet.
 
 ## UNTESTED
 
