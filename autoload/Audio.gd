@@ -404,6 +404,32 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 	_film_players.erase(p)
 	if film:
 		_film_players[p] = null
+	var ending: Tween = _once_ends.get(p)
+	if ending:
+		ending.kill()
+	_once_ends.erase(p)
+
+
+## A recording that loops ("lake_lap") asked for as a single sound, a film's cue or a pump's stroke: by itself
+## it would never stop. It is heard once through and fades at its end.
+const ONCE_FADE_S: float = 1.5
+var _once_ends: Dictionary = {}  # player -> the Tween that ends its loop
+
+
+func _end_loop(p: AudioStreamPlayer) -> void:
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)  # the pause menu holds the sound as well
+	tw.tween_interval(maxf(0.1, p.stream.get_length() / p.pitch_scale - ONCE_FADE_S))
+	tw.tween_property(p, "volume_db", -60.0, ONCE_FADE_S)
+	tw.tween_callback(func() -> void:
+		p.stop()
+		_once_ends.erase(p))
+	_once_ends[p] = tw
+
+
+static func _runs_on(stream: AudioStream) -> bool:
+	if stream is AudioStreamWAV:
+		return (stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED
+	return stream is AudioStreamOggVorbis and (stream as AudioStreamOggVorbis).loop
 
 
 ## Where the sound now playing comes from (play_at), for its caption. INF: no place.
@@ -475,6 +501,8 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
 	p.bus = SoundCfg.bus_of(sound, tag)  # UI sounds, voices, robots and animal calls have their own sliders
 	p.play()
+	if _runs_on(p.stream):
+		_end_loop(p)
 	if Settings.sound_captions:
 		SoundCaptions.heard(sound, tag, _caption_at)
 	if sound_log:
