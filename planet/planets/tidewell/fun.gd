@@ -337,9 +337,13 @@ func make_room(at: Vector3, room_m: float = 3.0) -> void:
 
 # --- Talking and giving -------------------------------------------------------------------------
 
-## Something with E at it. words() is the text after the key: "squeeze the duck".
-func usable(n: Node3D, reach_m: float, words: Callable, on_use: Callable, open: Callable = Callable()) -> void:
-	(world.get("interactables") as Interactables).register(n, reach_m, func() -> String: return "E   " + str(words.call()), on_use, open)
+## Something with E at it. words() is the text after the key: "squeeze the duck". It keeps E when a bale
+## lies beside it or Lumi carries one. first() narrows that: a thing that can be looked at again and again
+## must not hold on to E for good, or no bale near it could be picked up.
+func usable(n: Node3D, reach_m: float, words: Callable, on_use: Callable, open: Callable = Callable(), first: Callable = Callable()) -> void:
+	var use: Interactables = world.get("interactables") as Interactables
+	var e: Dictionary = use.register(n, reach_m, func() -> String: return "E   " + str(words.call()), on_use, open)
+	use.mark_build(e, true, INF, first)
 
 
 func forget(n: Node3D) -> void:
