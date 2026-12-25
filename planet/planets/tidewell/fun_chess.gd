@@ -500,7 +500,7 @@ func _set_table() -> void:
 		_lay_king(_men[KING_FALLS], 1.0)
 		_show_roll()
 		_seat_tern()
-	fun.usable(made, BOARD_M, _board_words, use_board, func() -> bool: return not moving and shown() == found().size())
+	fun.usable(made, BOARD_M, _board_words, use_board, func() -> bool: return not moving and shown() == found().size(), func() -> bool: return last_move_due() or note_waits())
 	_busy = false
 
 
@@ -620,10 +620,14 @@ func last_move_due() -> bool:
 	return shown() == BOTTLES and not mated()
 
 
+func note_waits() -> bool:
+	return mated() and not bool(mine().get("note", false))
+
+
 func _board_words() -> String:
 	if last_move_due():
 		return tr("make the last move")
-	if mated() and not bool(mine().get("note", false)):
+	if note_waits():
 		return tr("read the note in the duck")
 	if mated() and not _look_next:
 		return tr("read Hedda's note again")
@@ -844,6 +848,7 @@ func _demo_bottle(p: Node, nth: int, shot: bool) -> void:
 	print("[tw-chess] site %d, %.0f m from the pad, clear %s, water %s" % [fun.site(), at.distance_to(fun.pad(fun.site())), _is_clear(at, 0.5), fun.field.is_water(fun.field.grid.cell_at_exact(at.normalized()))])
 	await p.stand_at(at, 1.7)
 	p.say("Lumi stands by it", fun.near_m(at) < OPEN_M)
+	p.say("E is the bottle's, also with a bale beside it", _keeps_e())
 	if shot:
 		var up: Vector3 = at.normalized()
 		await p.pic("bottle_%d_far" % nth, at, at - bottle.global_basis.z * 8.0 + bottle.global_basis.x * 4.0 + up * 3.2)
@@ -852,6 +857,10 @@ func _demo_bottle(p: Node, nth: int, shot: bool) -> void:
 	p.say("letter %d is read" % nth, found().size() == nth)
 	await _demo_page(p, "letter %d" % nth, "letter_%d" % nth if nth in [1, 11, 12] else "")
 	await p.seconds(1.0)
+
+
+func _keeps_e() -> bool:
+	return (fun.world.get("interactables") as Interactables).at_build(fun.lumi.global_position, fun.lumi.up())
 
 
 func _demo_page(p: Node, what: String, shot: String) -> void:
@@ -878,6 +887,7 @@ func _demo_table(p: Node, shot: String) -> void:
 		await p.pic("board_%s_play" % shot)
 		await _demo_shot(p, "board_" + shot, 2.1)
 	if shown() < BOTTLES:
+		p.say("a look at the board leaves E to a bale", not _keeps_e())
 		await p.press()
 		await _demo_page(p, "the look at the board", "")
 
@@ -907,7 +917,7 @@ func _stands_right() -> bool:
 func _demo_mate(p: Node) -> void:
 	await p.fly(BOARD_SITE)
 	await _demo_table(p, "late")
-	p.say("the last move is offered", str(p.prompt()).contains(tr("make the last move")))
+	p.say("the last move is offered", str(p.prompt()).contains(tr("make the last move")) and _keeps_e())
 	await p.press()
 	await p.seconds(5.4)
 	await _demo_shot(p, "mate_king", 2.1)

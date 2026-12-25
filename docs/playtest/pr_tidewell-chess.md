@@ -27,6 +27,7 @@ Not READY yet: the tests of the last commit have been asked for and have no resu
 - Tidewell's surprises and the clean marks (`team/playtest-clean-marks`) wait for each other. `fun.gd` is in that branch's group `surprise`, and asks its list `systems/marks/surprises.gd` by path, so the two branches can come in any order.
 - During one of the new boat races no bottle comes, nobody chats and the board waits.
 - `fun.radio()` handed WREN a plain list, which `StoryArc.speak()` refuses. The chess does not use it, the favours do.
+- A bale beside a bottle, or one in Lumi's arms, took the use key, and the bottle could not be opened. Now the bottle comes first, as at the game's other spots. The board comes first only for the last move and the note in the duck; a mere look at it leaves the key to the bale.
 - Three new tests: the board after every single move, an island for every letter before and after the end of the story, and taking turns with marks, finds and races.
 - The newest `team/update-one` (b394755c1) is merged in.
 
