@@ -8,7 +8,13 @@ extends Node
 ## `--race-from=S` to `--race-to=S` of the clock, every `--race-every=N` frames. `--race-stop=S`: ends then.
 ## `--race-save` saves after it; a second start without --fresh, with `--race-look`, prints what is kept.
 ## `--race-last`: every other race of the planet is won already (the achievement).
+## `--race-draw`: with a window, nothing is drawn before the race and all of it from the countdown on (for `--hitch`),
+## and every frame over 0.9 s is named: a first look at something that nothing made ready.
+## `--race-audit`: which shaders and vertex formats near the course nothing makes ready before the race
+## (data/shader_preheat.json, preload.json): each would stop the game the first time it is seen.
 ## `[race] ok / FAIL` lines are its checks; it quits when done, 1 after a FAIL.
+
+const Audit := preload("res://tools/scene_freezes/find_audit.gd")
 
 var world: Node
 var races: Races
@@ -23,6 +29,9 @@ var _last: Array = []
 var _stuck_t: float = 0.0
 var _worst: float = 0.0
 var _seen := Vector3.ZERO
+var _known: Array = []
+var _tick: int = 0
+var _unready: Dictionary = {}
 
 
 func _ready() -> void:
@@ -33,7 +42,7 @@ func _go() -> void:
 	world = get_parent()
 	while Loader.busy() or OrbitSites.of(world) == null or OrbitSites.of(world).purpose == null:
 		await get_tree().process_frame
-	RenderingServer.render_loop_enabled = not DevHooks.has("race-film")  # drawn only when a picture is taken
+	RenderingServer.render_loop_enabled = not (DevHooks.has("race-film") or DevHooks.has("race-draw"))  # drawn only when a picture is taken
 	await _seconds(3.0)
 	so = world.get("orbit")
 	races = world.get_node("Races")
@@ -85,6 +94,7 @@ func _go() -> void:
 		_drive = true
 		_stuck_t = 0.0
 		_worst = 0.0
+		var had: float = GameState.get_currency("cubes").to_float()
 		while _last.is_empty() and not races.run.is_empty():
 			await get_tree().physics_frame
 			if float(races.run.get("t", 0.0)) > DevHooks.get_f("race-stop", 1.0e9):
@@ -95,8 +105,8 @@ func _go() -> void:
 		if _last.is_empty():
 			_say("the race came to its end", false)
 			return _end()
-		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
-			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst])
+		print("[race] RESULT %s: %s in %.2f s, the robot %.1f s (tread %d, cells %d, sled %d, widest off the way %.1f m, cubes %+.0f)" % [id, "won" if _last[0] else "lost", _last[1], float(def["rival_s"]) + float(def.get("behind_s", 0.0)),
+			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst, GameState.get_currency("cubes").to_float() - had])
 		await _seconds(4.0)
 		_say("the course is cleared away", races.run.is_empty())
 		if DevHooks.has("race-last"):
@@ -151,7 +161,7 @@ func _physics_process(delta: float) -> void:
 	var off: float = way.at(m).angle_to(p.normalized()) * way.radius
 	_worst = maxf(_worst, off)
 	var look: float = clampf(v * 0.42, 3.0, 15.0)
-	var goal: Vector3 = way.at(minf(m + look, way.length_m())) if m + look < way.length_m() else (way.at(way.length_m()) * way.radius + way.ahead(0.0) * 9.0).normalized()
+	var goal: Vector3 = way.at(minf(m + look, way.length_m())) if m + look < way.length_m() else (way.at(way.length_m()) * way.radius + way.ahead(way.length_m()) * 9.0).normalized()
 	var on: Vector3 = (goal * p.length() - p).slide(lumi.up()).normalized()
 	var next: int = run["next"]
 	if run["rival"] == null:  # flags: as they come along the way, the last metres straight at them
@@ -243,6 +253,14 @@ func _steer(dir: Vector3, boost: bool) -> void:
 
 
 func _process(_delta: float) -> void:
+	if DevHooks.has("race-draw") and lumi != null:
+		RenderingServer.render_loop_enabled = _drive
+		var now: int = Time.get_ticks_msec()
+		if _drive and _tick > 0 and now - _tick > 900:
+			print("[race] a frame of %d ms at %.1f s of the clock, %.0f m" % [now - _tick, races.run.get("t", 0.0), races.run.get("m", 0.0)])
+		_tick = now
+	if _drive and DevHooks.has("race-audit") and Engine.get_process_frames() % 20 == 0:
+		_audit()
 	if not DevHooks.has("race-film") or races == null or races.run.is_empty() or DisplayServer.get_name() == "headless":
 		return
 	var t: float = float(races.run["t"]) - float(races.run["count"] if races.run["phase"] == "count" else 0.0)
@@ -254,6 +272,28 @@ func _process(_delta: float) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s/f%05d.jpg" % [DevHooks.get_s("race-film", "/tmp"), _shot], 0.92)
 		_shot += 1
+
+
+## Everything that stands in the world now, also what is too far away to be drawn yet.
+func _audit() -> void:
+	if _known.is_empty():
+		_known = Audit.prepared()
+		for item: Variant in ShaderPreheat._of_planet(races.planet):
+			_known[0][Audit._name_of(item)] = true
+		var own: Dictionary = PlanetFiles.read(races.planet, "preload.json")
+		for item: String in own.get("later_shaders", []):
+			_known[0][item] = true
+		for key: String in own.get("later_layouts", {}):
+			(_known[1].get_or_add(key, []) as Array).append_array(own["later_layouts"][key])
+	var now: Dictionary = {}
+	for g: Node in get_tree().root.find_children("*", "GeometryInstance3D", true, false):
+		Audit._look(g, str(g.get_path()).trim_prefix("/root/"), _known[0], _known[1], now)
+	for key: String in now:
+		var fresh: Array = (now[key]["formats"] as Dictionary).keys().filter(func(f: String) -> bool: return not (_unready.get(key, []) as Array).has(f))
+		if _unready.has(key) and fresh.is_empty():
+			continue
+		(_unready.get_or_add(key, []) as Array).append_array(fresh)
+		print("[race] NOT READY at %.1f s: %s formats %s on %s" % [races.run.get("t", 0.0), key, fresh, (now[key]["on"] as Dictionary).keys().slice(0, 4)])
 
 
 func _seconds(s: float) -> void:

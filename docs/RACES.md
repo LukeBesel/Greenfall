@@ -25,7 +25,7 @@ without upgrades (25 Dec 2026):
 | Ring Road (sled) | 50.7 s | 55 s |
 | Dune Slalom (sled) | 55.2 s | 58 s |
 | Sandstorm Run (chased) | 40.1 s | 43 s |
-| Stone Arch Run (boat) | 69.4 s | 72 s |
+| Stone Arch Run (boat) | 59.8 s | 65 s |
 | Lost Buoys (boat) | 68.2 s | 80 s |
 | Grand Regatta (boat, stronger boost) | 111 to 123 s, 103.0 s with 1 Boost Cell, 99.9 s with 6 | 110 s |
 | Ice Ring (sled) | 67.3 s, 63.0 s with sled 2 | 68 s |
@@ -41,3 +41,13 @@ without upgrades (25 Dec 2026):
    `--race-site=N --race-chart=165` prints a chart of the ground. Courses belong to a planet's seed.
 3. Drive it: the same with `--race=ID` (`tools/race_play.gd` lists the switches).
 4. `tests/test_races.gd`, and new texts into `tools/words/new/`.
+
+## What a race changes around it
+
+- The start line turns to face Lumi's arrival halfway through (`Races.finish_xf`): Stone Arch Run comes home at
+  about 100 degrees to the way it sets off.
+- Story lines, hints and rewards wait until it is over (`Subtitles.race_hold`); warnings still come.
+- The mail boat clears its way, but those hexes pay nothing (`Research.unpaid_hex`).
+- What a course shows for the first time must be made ready before, or it stops the race: the first sea turtle did, for
+  5.7 s on a MacBook. `--race-audit` lists what nothing prepares; put it in `later_shaders` and `later_layouts` of the
+  planet's `preload.json`. `--race-draw` (in a window, with an empty shader cache) names every frame over 0.9 s.

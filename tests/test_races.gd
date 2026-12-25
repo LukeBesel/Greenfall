@@ -95,3 +95,38 @@ func test_an_old_save_knows_of_no_race() -> void:
 func test_the_achievement_fits_under_steams_limit() -> void:
 	assert_lte(Achievements.defs().size() - (Homeward.later_cfg()["achievements"] as Array).size(), 100)
 	assert_eq(str(Achievements.def("races_planet")["cond"]["key"]), "races_all_here")
+
+
+## Stone Arch Run comes home at a right angle to the way it sets off: measured by the start, a straight
+## run over the line did not count.
+func test_the_finish_looks_the_way_lumi_comes() -> void:
+	for def: Dictionary in Races.all():
+		var way: Way = _way(_course(def))
+		way = Way.new(way.pts, 115.0 * float(_course(def)["length_m"]) / way.length_m())  # as big as the planet is
+		assert_gt(Races.home_on(way).dot(way.ahead(way.length_m() - 6.0)), 0.85, "%s: he goes straight through it" % def["id"])
+
+
+func test_story_lines_wait_until_the_race_is_over() -> void:
+	var was: Subtitles = Subtitles.current
+	var subs := Subtitles.new()
+	add_child_autofree(subs)
+	await get_tree().process_frame
+	Subtitles.current = subs
+	Subtitles.race_hold(true)
+	subs.queue_toast("Every letter is home.", "goal")
+	assert_eq(subs._held_toasts.size(), 1, "kept, not shown")
+	assert_false(subs.guide_ready(), "Juno waits too")
+	Subtitles.race_hold(false)
+	subs._flush_held_toasts()
+	assert_eq(subs._held_toasts.size(), 0, "shown after the race")
+	Subtitles.current = was
+
+
+func test_the_boat_earns_nothing_in_a_race() -> void:
+	var notes := Research.new()
+	add_child_autofree(notes)
+	var before: float = GameState.get_currency("cubes").to_float()
+	Research.unpaid_hex = true
+	EventBus.hex_cleaned.emit(0, Vector3.ZERO, BigNum.zero())
+	Research.unpaid_hex = false
+	assert_eq(GameState.get_currency("cubes").to_float(), before)

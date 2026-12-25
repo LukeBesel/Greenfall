@@ -145,7 +145,7 @@ static func spread(light: Node3D, half: float) -> void:
 static func line(half: float, afloat: bool) -> Node3D:
 	var root := Node3D.new()
 	var b := _builder(6230)
-	var top: float = 6.4 if afloat else 4.3
+	var top: float = 10.2 if afloat else 4.3  # at sea the view rides 2 to 7 m up: the cloth hangs above it
 	for s: float in [-1.0, 1.0]:
 		var at := Vector3(s * (half + 0.4), 0, 0)
 		if afloat:

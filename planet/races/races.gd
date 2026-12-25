@@ -108,6 +108,8 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	if not run.is_empty():
+		Subtitles.race_hold(false)
 	if _plough > 0.0 and is_instance_valid(_mail()) and _mail().get("boat") != null:  # left in the middle of a race
 		_mail().get("boat").get("cfg")["plough_ms"] = _plough
 
@@ -166,6 +168,25 @@ func start_xf(id: String, side: float = 0.0, back: float = 0.0) -> Transform3D:
 	if back != 0.0:
 		t = _frame((t.origin + t.basis.z * back).normalized(), -t.basis.z, def_of(id)["ride"])
 	return t
+
+
+## The same line turned to face whoever comes home: a course may come in from another side than it sets off
+## to. Lumi ran past the end of a line that stood along his way.
+func finish_xf(id: String) -> Transform3D:
+	var way: Way = _ways[id]
+	return _frame(way.at(0.0), home_on(way), def_of(id)["ride"])
+
+
+## Which way Lumi crosses the finish: as he comes over the last metres, not as the very end is bent to meet the start.
+static func home_on(way: Way) -> Vector3:
+	var end: Vector3 = way.at(way.length_m())
+	return (end - way.at(way.length_m() - 12.0)).slide(end).normalized()
+
+
+## The cloth turns from the start to the finish while Lumi is far off, and back when the race is over.
+func _turn_line(id: String, home: bool) -> void:
+	if _stands.has(id):
+		(_stands[id].get_node("Line") as Node3D).global_transform = finish_xf(id) if home else start_xf(id)
 
 
 func board_xf(def: Dictionary) -> Transform3D:
@@ -313,6 +334,7 @@ func _put_up(def: Dictionary) -> void:
 	var root := Node3D.new()
 	add_child(root)
 	var line: Node3D = Props.line(8.0 if boat else 4.0, boat)
+	line.name = "Line"
 	root.add_child(line)
 	line.global_transform = start_xf(id)
 	var board: Node3D = Props.board(tr(str(def["name"])), ["", "", ""], boat)
@@ -381,6 +403,7 @@ func start(id: String) -> void:
 	add_child(root)
 	run = {"id": id, "def": def, "ride": ride, "phase": "count", "t": 0.0, "next": 0, "m": 0.0, "rival": rival, "root": root,
 		"gates": def["laid"]["gates"], "mats": [], "lost": 0.0, "was": 0.0, "said": -1, "count": COUNT_S, "flags": {}, "nodes": [], "limit": float(def["rival_s"]), "behind": float(def.get("behind_s", 0.0))}
+	Subtitles.race_hold(true)
 	_slip(float(def.get("grip", 1.0)))
 	for g: Dictionary in run["gates"]:
 		if str(g["look"]).ends_with("arch"):
@@ -485,6 +508,8 @@ func _race(delta: float) -> void:
 			return
 		Audio.play("ding", 0.94 + 0.012 * next, -9.0)
 		_light_next()
+		if next == maxi(1, gates.size() / 2):
+			_turn_line(run["id"], true)
 	hud.show_run(t, next + 1, gates.size(), rival.clock_at(run["m"]) + behind - t, rival.name_)
 	if not _still_on(way, p, delta, t) and t > rival.total_s + behind + LATE_S:
 		_lose(t)
@@ -565,7 +590,7 @@ func _through(i: int, p: Vector3) -> bool:
 		half = float(gates[i]["half"]) + (1.2 if run["ride"] == "boat" else 0.7)
 	else:
 		at = (_ways[run["id"]] as Way).at(0.0)
-		on = (_ways[run["id"]] as Way).ahead(0.0)
+		on = home_on(_ways[run["id"]])
 	var v: Vector3 = p - at * p.length()
 	var past: float = v.dot(on)
 	var side: float = absf(v.dot(on.cross(at).normalized()))
@@ -606,7 +631,7 @@ func _light_next() -> void:
 		light.global_transform = _frame(_v(gates[i]["at"]), _v(gates[i]["on"]), run["ride"])
 		Props.spread(light, float(gates[i]["half"]))
 	else:
-		light.global_transform = start_xf(run["id"])
+		light.global_transform = finish_xf(run["id"]) if run["rival"] != null else start_xf(run["id"])
 		Props.spread(light, 8.4 if run["ride"] == "boat" else 4.4)
 	hud.point_to(light.global_position + light.global_basis.y * 2.0)
 
@@ -712,6 +737,8 @@ func _close(keep: bool) -> void:
 	if run["rival"] != null:
 		(run["rival"] as Node).queue_free()
 	(run["root"] as Node).queue_free()
+	_turn_line(run["id"], false)
+	Subtitles.race_hold(false)
 	run = {}
 	if not keep:
 		hud.hide_all()
