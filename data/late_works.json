@@ -19,7 +19,7 @@
         {
           "id": "night_sun", "name": "The Night Sun", "model": "res://planet/late/ochre/night_sun.gd", "base": 0,
           "desc": "A tower that keeps the light of two suns and gives it back at night.",
-          "pos": [-73.5, 26.5], "size": [36.0, 36.0], "board": [-9.8, 11.4],
+          "pos": [-73.5, 26.5], "size": [36.0, 36.0], "board": [-8.7, 12.2],
           "sketch": [[0.32, 0.06, 0.42, 0.7], [0.68, 0.06, 0.58, 0.7], [0.36, 0.3, 0.64, 0.3], [0.39, 0.5, 0.61, 0.5], [0.33, 0.12, 0.63, 0.3, 0.38, 0.5, 0.59, 0.7], [0.34, 0.7, 0.66, 0.7], [0.4, 0.82, 0.43, 0.75, 0.5, 0.72, 0.57, 0.75, 0.6, 0.82, 0.57, 0.89, 0.5, 0.92, 0.43, 0.89, 0.4, 0.82], [0.1, 0.06, 0.9, 0.06]],
           "stages": [
             {"name": "The Footing", "desc": "A round stone base, and the first steel above it.", "cost": {"cubes": 200000000}, "caption": "That is a deep hole for a lamp."},
@@ -43,7 +43,7 @@
           "id": "long_slide", "name": "The Long Slide", "model": "res://planet/late/ochre/long_slide.gd", "base": 0,
           "desc": "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes.",
           "needs": {"work": "night_sun", "stage": 3},
-          "pos": [-73.5, 26.5], "size": [10.0, 30.0], "clear": [[0.0, 33.0, 10.0, 34.0], [-10.0, 16.0, 20.0, 36.0]], "board": [-9.8, 11.4],
+          "pos": [-73.5, 26.5], "size": [10.0, 30.0], "clear": [[0.0, 33.0, 10.0, 34.0], [-10.0, 16.0, 20.0, 36.0]], "board": [-8.7, 12.2],
           "sketch": [[0.2, 0.08, 0.2, 0.9], [0.3, 0.08, 0.3, 0.9], [0.14, 0.86, 0.36, 0.86], [0.3, 0.84, 0.44, 0.76, 0.42, 0.68, 0.26, 0.62, 0.12, 0.55, 0.13, 0.47, 0.28, 0.43, 0.46, 0.38, 0.6, 0.24, 0.76, 0.14, 0.92, 0.12], [0.55, 0.28, 0.55, 0.08], [0.74, 0.15, 0.74, 0.08], [0.05, 0.08, 0.95, 0.08]],
           "stages": [
             {"name": "The Slide", "desc": "Amber and teal glass all the way down, and a lift to the top.", "cost": {"cubes": 600000000}, "caption": "I would hold on, if I had hands."},
