@@ -162,6 +162,22 @@ func test_every_mark_has_its_script_and_its_line() -> void:
 			assert_lt(str(row.get(who, "")).length(), 125, "%s: a line that fits" % id)
 
 
+## The first slide of the last kettle ends as near to the middle as the Mess Hall's: eight all.
+func test_the_last_kettle_is_a_draw() -> void:
+	var stops: Array = (load(MARKS + "kettle_last.gd") as GDScript).get_script_constant_map()["STOPS"]
+	var theirs: Vector2 = (load(MARKS + "kettle_lane.gd") as GDScript).get_script_constant_map()["THEIRS"]
+	assert_almost_eq((stops[0] as Vector2).length(), theirs.length(), 0.001)
+	for s: Vector2 in stops:
+		assert_gt(s.distance_to(theirs), 0.6, "it never stops inside the other kettle: %s" % s)
+
+
+## Every script here is loaded one by one while the planet is built, not all in one go (docs/CLEAN_MARKS.md).
+func test_the_scripts_are_loaded_ahead() -> void:
+	var ahead: Array = PlanetFiles.read("rime", "preload.json")["scripts"]
+	for row: Dictionary in _list():
+		assert_true("marks/%s.gd" % row["id"] in ahead, "%s is in preload.json" % row["id"])
+
+
 # --- On Rime -------------------------------------------------------------------------------------------
 
 func test_the_kettle_cup_on_the_real_rime() -> void:
@@ -190,6 +206,7 @@ func test_the_kettle_cup_on_the_real_rime() -> void:
 			if _says(e) == "":
 				continue
 			assert_true(_says(e).begins_with("E   "), "%s: %s" % [id, _says(e)])
+			assert_eq((_world.get("interactables") as Interactables).nearest((e["node"] as Node3D).global_position).get("node"), e["node"], "%s: E there is its own" % id)
 			(e["use"] as Callable).call()
 			(e["use"] as Callable).call()  # twice at once must not break it
 			uses[id] = int(uses.get(id, 0)) + 1
@@ -230,3 +247,17 @@ func test_the_kettle_cup_on_the_real_rime() -> void:
 		assert_eq(_uses(mark).size() > 0, true, "%s: E works at it again" % id)
 		for key: String in own[id]:
 			assert_almost_eq(float(CleanMarks.state_of(id)[key]), float(own[id][key]), 0.001, "%s: %s is kept" % [id, key])
+		if not id in ["kettle_one", "kettle_lights", "kettle_hats", "kettle_cup"]:  # these look different after E
+			assert_eq(int(_shape(mark)["nodes"]), int(shapes[id]["nodes"]), "%s: with all its parts" % id)
+	_the_end_of_it(m)
+
+
+## The last kettle was played before the save: the board, the cup and the first kettle's place know it.
+func _the_end_of_it(m: CleanMarks) -> void:
+	assert_eq(((m.marks["kettle_board"].get("_points") as Array)[0] as Label3D).text, "8", "the board says eight all")
+	assert_true((m.marks["kettle_cup"].get("_third") as Label3D).visible, "Lumi's name is on the cup")
+	assert_false((m.marks["kettle_one"].get("_kettle") as Node3D).visible, "the first kettle has left its place")
+	assert_false((_uses(m.marks["kettle_one"])[0]["node"] as Node3D).visible, "and takes no E there")
+	var last: Node3D = m.marks["kettle_last"].get("_kettle")
+	var start: Vector3 = m.marks["kettle_last"].stand_point()
+	assert_between(last.global_position.distance_to(start), 9.0, 13.0, "it lies among the rings, where it stopped")

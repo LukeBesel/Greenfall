@@ -62,4 +62,4 @@ func tend(_lumi: Vector3) -> void:
 
 func _rules() -> void:
 	used("read")
-	read(tr("H O U S E   R U L E S"), tr("The Kettle Cup"), tr("1. Every base plays with one kettle. Fill it with tea and let it freeze.\n\n2. Slide it at the rings. The nearest kettle gets the point.\n\n3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n\n4. Soup is not tea.\n\n5. The last kettle of the winter is only played when everybody is there."))
+	read(tr("H O U S E   R U L E S"), tr("The Kettle Cup"), tr("1. Every base plays with one kettle. Fill it with tea and let it freeze.\n\n2. Slide it at the rings. The nearest kettle gets the point.\n\n3. Nobody touches a kettle that is still moving. Nobody talks to it either.\n\n4. Soup is not tea.\n\n5. No ramps.\n\n6. The last kettle of the winter is only played when everybody is there."))
