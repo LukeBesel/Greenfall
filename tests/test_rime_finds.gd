@@ -20,7 +20,8 @@ func test_twenty_whole_finds() -> void:
 	for d: Dictionary in _finds:
 		for k: String in ["id", "kind", "name", "note", "hint", "reveal", "at"]:
 			assert_true(d.has(k), "%s has %s" % [d.get("id", "?"), k])
-		assert_eq(str(d["id"]), "ri_" + str(d["kind"]))
+		# The globe's id is in saves; its model is "rime_globe", because Verdance's trinket is "snow_globe".
+		assert_eq(str(d["id"]), "ri_" + str(d["kind"]).replace("rime_globe", "snow_globe"))
 		assert_eq(str(d["reveal"]), "crew")
 
 

@@ -119,6 +119,28 @@ static func pressed(event: InputEvent, action: StringName) -> bool:
 	return event.is_action_pressed(action) and (not event is InputEventJoypadMotion or Input.is_action_just_pressed_by_event(action, event))
 
 
+## What a button does inside a menu, whatever else the player put on it.
+const WALKS: Array[StringName] = [&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_accept",
+	&"ui_tab_next", &"ui_tab_prev", &"juno_tab_next", &"juno_tab_prev"]
+
+
+## `event` presses a key that opens a page (the map, Juno, the goals) while a screen is up: it shuts
+## or swaps that screen. Not from a button that also walks the menus: with Goals on the D-pad, every
+## step up in the Codex went to the goals.
+static func opener(event: InputEvent, action: StringName) -> bool:
+	return Settings.just_pressed(event, action) and not walks(event)
+
+
+static func walks(event: InputEvent) -> bool:
+	return WALKS.any(func(a: StringName) -> bool: return InputMap.has_action(a) and event.is_action(a))
+
+
+## The action a hint names for closing: `action`, or Back when its button walks the menus.
+static func close_key(action: String) -> String:
+	var ev := Settings.prompt_binding(action, Settings.last_input_pad)
+	return "ui_cancel" if ev != null and walks(ev) else action
+
+
 static func _dpad_action(b: JoyButton) -> String:
 	match b:
 		JOY_BUTTON_DPAD_LEFT: return "ui_left"

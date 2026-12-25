@@ -54,6 +54,27 @@ func test_a_dry_charge_waits_for_restart_so_a_held_key_does_not_stutter() -> voi
 	assert_gt(first_on, float(BoostCharge.cfg()["restart"]) - 0.02, "back only once `restart` is there")
 
 
+## E at a run put him in a machine's seat in the middle of the boost, and its rush stayed on as long as he sat there.
+func test_the_rush_ends_when_lumi_is_switched_off() -> void:
+	for way: String in ["seat", "left"]:
+		var p := Patch.new()
+		p.sphere_motor = SphereMotor.new()
+		add_child(p)
+		p.set_physics_process(false)
+		p._boost_sound(true, 1.0)
+		var rush: AudioStreamPlayer = Audio._loop_players["boost_loop"]
+		assert_true(rush.playing, "he boosts")
+		if way == "seat":
+			p.process_mode = Node.PROCESS_MODE_DISABLED  # planet/planets/anvil/machine_seat.gd, systems/late/late_ride.gd
+			assert_false(rush.playing, "he sits")
+			p.process_mode = Node.PROCESS_MODE_INHERIT
+			p._boost_sound(false, 0.016)
+			assert_false(rush.playing, "and nothing of it is left when he gets up")
+		p.free()
+		assert_false(rush.playing, "the world is left (%s)" % way)
+		Audio.loop("boost_loop", 0.0)
+
+
 func test_the_upgrade_adds_seconds() -> void:
 	var def: Dictionary = Economy.upgrade_defs.get("boost_cell", {})
 	assert_eq(str(def.get("stat", "")), "boost_seconds")

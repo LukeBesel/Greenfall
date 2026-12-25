@@ -16,7 +16,7 @@ extends RefCounted
 ##     planet, index (1 to 4), lumi, site (the nearest base). Return a node with a signal `finished`
 ##     and emit it once. The tree keeps running. The toast, relic and letter follow.
 ##   rehearsal(host: Node, ctx: Dictionary) -> Node
-##     The set of that moment, to be drawn unseen a little at a time from 97% on, so that the graphics
+##     The set of that moment, to be drawn unseen a little at a time from 95% on, so that the graphics
 ##     driver has nothing left to make when it plays. What the node brings: systems/finish_ahead.gd.
 
 ## planet id -> its hooks script (null: none). Tests put their own here.

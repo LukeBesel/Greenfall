@@ -4,15 +4,15 @@
   "reason": "Its ice is frozen fuel, and there is lots of it.",
   "answers": "The miners drilled out the moon's warm heart and sold it. So the lakes froze.",
   "question": "Every mine memo is signed by a head office. Where is it?",
-  "half": ["Someone wrapped these seedlings in a coat. You used to tuck yours in just like that."],
+  "half": ["Tomas gave the seedlings his own coat. You used to tuck yours in just like that."],
   "arrive": ["Rime. You used to ask me what a lake sounds like. Let's wake this one up so you can hear it.", "Melt enough of that ice and the rocket can fly on it, Lumi."],
-  "leave": ["I found the order to drain the heat. It came from the head office on Anvil.", "Listen, Lumi. Water, moving under the ice. Not a lake yet, but it's coming."],
+  "leave": ["I found the order to drain the heat. It came from the head office on Anvil.", "Let's go and see who signed it. The lake will still be talking when we come back."],
   "tracks": ["She put it where it is cold and dry, so that the wood would keep. It kept.", "Look at the snow outside. Two lines go back to the pads. Nailed boots, right beside hers.", "So Marit came to fetch her. Good. I have wondered about that for a very long time."],
   "hall": ["Once a year they sat here and nobody talked about work. There is no memo about it.", "This is the sky they came out to look at. It never sent anyone a bill.", "The door stays open. If anyone comes back, they will see the light from the ridge."],
-  "lake_voice": ["There. That is what a lake sounds like. I had almost forgotten it myself.", "You asked me every night, Lumi. I always said tomorrow. This is tomorrow.", "We can stay a while. Nobody is waiting, and it has a lot to say."],
+  "lake_voice": ["There. It groans a little, and then it talks. I had almost forgotten.", "You asked me every night, Lumi. I always said tomorrow. This is tomorrow.", "We can stay a while. Nobody is waiting, and it has a lot to say."],
   "light": ["There. They think it is morning.", "He did this every night for eleven years, so that something here would be green.", "I said it was a long night, Lumi. I never said it was a bad one."],
   "steps": {
-    "hub_wake_2": {"why": "The pump house is full of spare Parts. A crew here can keep the springs clear."},
+    "hub_wake_2": {"why": "Spare Parts up to the ceiling, and warm water under the floor. Wake it, Lumi."},
     "hub_wake_3": {"why": "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."},
     "rocket_tier_2": {"why": "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."},
     "hub_wake_4": {"why": "Light the lamp again, Lumi. Then your crew can find the lake in the dark."},
@@ -20,9 +20,21 @@
     "rocket_tier_3": {"why": "Five bases is all this rocket can supply. The Borehole needs a bigger one."},
     "hub_wake_6": {"why": "The miners never collected their last pay. It is still in the winder house."},
     "hub_wake_7": {"why": "The keeper left a note: please keep them warm. We can do that."},
-    "hub_wake_8": {"why": "The log stops halfway down a page. Get the mast up and I can read the rest."},
+    "hub_wake_8": {"why": "The log stops halfway down a page. The rest went up with the weather balloons."},
     "hub_wake_9": {"why": "I promised you the sound of a lake, Lumi. This is the thinnest ice on Rime."},
     "hub_wake_10": {"why": "All the heat went past this valve on its way to the ships. I want to see the meter."},
-    "hub_wake_11": {"why": "Every memo the mine sent went up this mast. Somebody had to sign them."}
+    "hub_wake_11": {"why": "Every order came in over this mast, Lumi. Somebody put a name under each one."}
+  },
+  "juno": {
+    "rime_camp": "Nothing makes a sound here, Lumi. Three hexes to start.",
+    "tower": "My radio only hears wind. A signal tower would reach WREN.",
+    "rime_research3": "My radio hears a tick under the ice. Three projects while I listen.",
+    "rime_recycle": "The tick is faster where we cleaned. Twelve bales for the Recycler.",
+    "rime_requests": "That's no tick, Lumi. That's a drip. Three requests to fill.",
+    "rime_base4": "Two drips now. One is down the shaft. Drill Camp needs level 4.",
+    "rime_research8": "Five drips, and one is off the beat. Let's finish eight projects.",
+    "rime_telescope": "Nothing drips up there, as far as I know. The Telescope will tell us.",
+    "rime_plow5": "I lost count of the drips. It's a lake now. Five plows will mind it.",
+    "rime_exit": "The whole moon drips in time, Lumi. Ten percent, and we can fly."
   }
 }

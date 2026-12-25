@@ -120,6 +120,11 @@ static func due() -> bool:
 
 ## Hand the frame back (draws the loading screen), then carry on. No-op without a budget.
 static func pause(at: String = "") -> void:
+	if current != null:
+		await _pause(at, current.tree.process_frame)
+
+
+static func _pause(at: String, next: Signal) -> void:
 	var b: BuildBudget = current
 	if b == null:
 		return
@@ -128,7 +133,7 @@ static func pause(at: String = "") -> void:
 	# Estimate renderer cost from the final yield. An earlier waiter can
 	# also spend hundreds of milliseconds waiting for other builders.
 	b._last_yield_us = Time.get_ticks_usec()
-	await b.tree.process_frame
+	await next
 	# Several builders can resume from the same signal. Only the first one
 	# starts the clock. Later continuations spend what remains of this slice.
 	var frame := Engine.get_process_frames()
@@ -179,6 +184,41 @@ static func wait_while(busy_now: Callable, at: String) -> void:
 		_served_us += Time.get_ticks_usec() - t0
 		if busy_now.call():
 			await pause(at)
+
+
+## The same as pause(), for a builder that can stop halfway: false when the game is closing, and then it
+## returns at once. A static builder (OchreSites) left waiting for a frame that never comes was torn down
+## with its half-made meshes at the engine's exit: "corrupted size vs. prev_size in fastbins", exit 134
+## (repro: --base-return=6 --base-return-quit=2).
+static func breath(at: String) -> bool:
+	if current == null or closing:
+		return not closing
+	if _bell == null:
+		_bell = Bell.new()
+	if not current.tree.process_frame.is_connected(_bell.ring):
+		current.tree.process_frame.connect(_bell.ring)
+	await _pause(at, _bell.rang)
+	return not closing
+
+
+## breath() while a task from add_task() is at work.
+static func done(task_id: int, at: String) -> bool:
+	while running(task_id):
+		if not await breath(at):
+			return false
+	await join(task_id)
+	return not closing
+
+
+class Bell:
+	signal rang
+
+	func ring() -> void:
+		rang.emit()
+
+
+static var _bell: Bell
+static var closing: bool = false  # the game is quitting: finish_pending()
 
 
 ## Yield only if this frame's slice is used up.
@@ -334,6 +374,10 @@ static func finish_pending() -> void:
 	_group_refs.clear()
 	_fetching.clear()
 	FileLine.drop()
+	if _bell != null:  # those who wait in breath() go home
+		closing = true
+		_bell.ring()
+		_bell = null
 
 
 ## [v10quit] Main thread, while it blocks on a worker: runs the rendering server's queued calls

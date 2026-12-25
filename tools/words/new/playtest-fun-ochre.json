@@ -1,0 +1,114 @@
+{
+ "A driver asked the desert:": {
+  "de": "Ein Fahrer fragte die Wüste:",
+  "es": "Un conductor preguntó al desierto:",
+  "fr": "Un chauffeur demanda au désert :",
+  "ja": "運転手が砂漠に聞いた。",
+  "pt_BR": "Um motorista perguntou ao deserto:",
+  "zh_CN": "司机问沙漠："
+ },
+ "How far is it to water?": {
+  "de": "Wie weit ist es bis zum Wasser?",
+  "es": "¿Cuánto falta para el agua?",
+  "fr": "L'eau, c'est encore loin ?",
+  "ja": "水のある所まで、あとどのくらい？",
+  "pt_BR": "Quanto falta até a água?",
+  "zh_CN": "离水还有多远？"
+ },
+ "The desert thought about it.": {
+  "de": "Die Wüste dachte nach.",
+  "es": "El desierto se lo pensó.",
+  "fr": "Le désert réfléchit.",
+  "ja": "砂漠は考えた。",
+  "pt_BR": "O deserto pensou no assunto.",
+  "zh_CN": "沙漠想了想。"
+ },
+ "Deserts think slowly.": {
+  "de": "Wüsten denken langsam.",
+  "es": "Los desiertos piensan despacio.",
+  "fr": "Les déserts réfléchissent lentement.",
+  "ja": "砂漠は考えるのがおそい。",
+  "pt_BR": "Desertos pensam devagar.",
+  "zh_CN": "沙漠想得很慢。"
+ },
+ "Then it said: you just passed it.": {
+  "de": "Dann sagte sie: Du bist gerade daran vorbeigefahren.",
+  "es": "Luego dijo: acabas de pasarla.",
+  "fr": "Puis il dit : tu viens de passer devant.",
+  "ja": "そして言った。今、通りすぎたよ。",
+  "pt_BR": "Aí ele disse: você acabou de passar por ela.",
+  "zh_CN": "然后它说：你刚刚开过去了。"
+ },
+ "A painted sign, stuck in the trash. Clean this hex and it comes free.": {
+  "de": "Ein bemaltes Schild, es steckt im Müll fest. Säubere dieses Hexfeld, dann kommt es frei.",
+  "es": "Un letrero pintado, atascado en la basura. Limpia este hexágono y quedará libre.",
+  "fr": "Un panneau peint, coincé dans les déchets. Nettoie cet hexagone et il se libérera.",
+  "ja": "ペンキで書いた看板が、ゴミにはまっている。このヘックスを片づければ外れるよ。",
+  "pt_BR": "Uma placa pintada, presa no lixo. Limpe este hexágono e ela se solta.",
+  "zh_CN": "一块手绘的牌子，卡在垃圾里了。清理这个六角格，它就松开了。"
+ },
+ "Sign %d: %s": {
+  "de": "Schild %d: %s",
+  "es": "Letrero %d: %s",
+  "fr": "Panneau %d : %s",
+  "ja": "看板%d：%s",
+  "pt_BR": "Placa %d: %s",
+  "zh_CN": "牌子%d：%s"
+ },
+ "Painted signs, one line on each. The miners put them up for the drivers. There should be five.": {
+  "de": "Bemalte Schilder, auf jedem eine Zeile. Die Bergleute haben sie für die Fahrer aufgestellt. Es müssten fünf sein.",
+  "es": "Letreros pintados, con una línea en cada uno. Los mineros los pusieron para los conductores. Deberían ser cinco.",
+  "fr": "Des panneaux peints, une ligne sur chacun. Les mineurs les ont plantés pour les chauffeurs. Il devrait y en avoir cinq.",
+  "ja": "手書きの看板だね。一枚に一行ずつ。鉱夫たちが運転手のために立てたんだ。全部で五枚あるはずだよ。",
+  "pt_BR": "Placas pintadas, uma linha em cada. Os mineiros as puseram para os motoristas. Devem ser cinco.",
+  "zh_CN": "手绘的牌子，每块一行字。是矿工们给司机立的。应该有五块。"
+ },
+ "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign.": {
+  "de": "Warte. Das ist kein Witz, Lumi. Das ist eine Wegbeschreibung. Schau hinter das vierte Schild.",
+  "es": "Espera. No es un chiste, Lumi. Son indicaciones. Mira detrás del cuarto letrero.",
+  "fr": "Attends. Ce n'est pas une blague, Lumi. C'est un itinéraire. Regarde derrière le quatrième panneau.",
+  "ja": "待って。これは冗談じゃないよ、Lumi。道案内だよ。四枚目の看板のうしろを見て。",
+  "pt_BR": "Espere. Isso não é piada, Lumi. É uma indicação. Olhe atrás da quarta placa.",
+  "zh_CN": "等等。这不是笑话，Lumi。这是在指路。看看第四块牌子后面。"
+ },
+ "The joke was true: water, right by the road.": {
+  "de": "Der Witz stimmte: Wasser, gleich an der Straße.",
+  "es": "El chiste era verdad: agua, junto al camino.",
+  "fr": "La blague disait vrai : de l'eau, juste au bord de la route.",
+  "ja": "冗談は本当だった。道のすぐそばに水がある。",
+  "pt_BR": "A piada era verdade: água, bem ao lado da estrada.",
+  "zh_CN": "笑话是真的：水就在路边。"
+ },
+ "Cold and clean. They told everyone, and everyone laughed and drove on.": {
+  "de": "Kalt und sauber. Sie haben es allen gesagt, und alle haben gelacht und sind weitergefahren.",
+  "es": "Fría y limpia. Se lo dijeron a todos, y todos se rieron y siguieron su camino.",
+  "fr": "Froide et propre. Ils l'ont dit à tout le monde, et tout le monde a ri et a continué sa route.",
+  "ja": "冷たくて、きれい。みんなに教えていたのに、みんな笑って通りすぎたんだね。",
+  "pt_BR": "Fria e limpa. Eles contaram para todo mundo, e todo mundo riu e seguiu viagem.",
+  "zh_CN": "又凉又干净。他们告诉了每一个人，大家都笑一笑就开走了。"
+ },
+ "%s   stand the sign up": {
+  "de": "%s   das Schild aufstellen",
+  "es": "%s   levantar el letrero",
+  "fr": "%s   redresser le panneau",
+  "ja": "%s   看板を立てる",
+  "pt_BR": "%s   levantar a placa",
+  "zh_CN": "%s   把牌子立起来"
+ },
+ "%s   open the tap": {
+  "de": "%s   den Hahn aufdrehen",
+  "es": "%s   abrir el grifo",
+  "fr": "%s   ouvrir le robinet",
+  "ja": "%s   蛇口を開ける",
+  "pt_BR": "%s   abrir a torneira",
+  "zh_CN": "%s   打开水龙头"
+ },
+ "%s   rinse off the dust": {
+  "de": "%s   den Staub abspülen",
+  "es": "%s   enjuagar el polvo",
+  "fr": "%s   rincer la poussière",
+  "ja": "%s   ほこりを洗い流す",
+  "pt_BR": "%s   lavar a poeira",
+  "zh_CN": "%s   冲掉灰尘"
+ }
+}

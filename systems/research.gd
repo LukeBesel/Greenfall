@@ -731,8 +731,14 @@ func persist_save() -> void:
 		state()["pending_notes"] = owed
 
 
+## Set round one on_hex_clean call: that hex pays nothing, neither its bonus nor its notes
+## (planet/planets/tidewell/mail_boat.gd, in a race).
+static var unpaid_hex: bool = false
+
+
 func _on_hex_cleaned(_h: int, _p: Vector3, _b: BigNum) -> void:
-	award_data(reward("hex_cleaned"))
+	if not unpaid_hex:
+		award_data(reward("hex_cleaned"))
 
 
 func _on_hex_restored(_h: int) -> void:
