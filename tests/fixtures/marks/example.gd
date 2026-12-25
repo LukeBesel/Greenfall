@@ -30,7 +30,7 @@ func stand() -> void:
 	_lamp.mesh = ball
 	put(_lamp, _at.translated_local(Vector3(0.0, 3.1, 0.0)))
 	solid(_at, Vector3(0.3, 3.0, 0.3))
-	use_at(_at, "E   Ring the post (%s)", _ring)
+	use_at(_at, "%s   ring the post", _ring)
 
 
 func play() -> void:

@@ -51,6 +51,15 @@ var _play_over: bool = false
 var _line_said: bool = false
 
 
+func _init() -> void:
+	add_to_group(Surprises.GROUP)
+
+
+## A mark's moment is on: the game's other small surprises wait (Surprises).
+func surprise_on() -> bool:
+	return playing_id != ""
+
+
 ## After OrbitSites (the bases' places, the junk keep-out), before the first trash is laid (slice_orbit.gd).
 static func attach(p_world: Node) -> CleanMarks:
 	var m := CleanMarks.new()
@@ -358,10 +367,16 @@ func _play_on(dt: float) -> void:
 	if not gone and not _line_said and _play_t >= LINE_S:
 		_line_said = true
 		_say(_play)
-	if gone or (_line_said and (_play_over or _play_t > MAX_PLAY_S)):
+	if gone or (_line_said and (_play_over and not _chatting(playing_id) or _play_t > MAX_PLAY_S)):
 		playing_id = ""
 		_play = null
 		_next = clock + GAP_S
+
+
+## Its own line is still up in the thought bubble (CleanMark.chat).
+func _chatting(id: String) -> bool:
+	var b := world.get_node_or_null("Banter") as Banter
+	return b != null and str(b.playing.get("id", "")) == "mark_" + id
 
 
 ## A line of WREN's waits for his tower.
@@ -392,7 +407,7 @@ func play_free() -> bool:
 	return s == null or s.hop == null or not s.hop.flying
 
 
-## And he stands on the ground, nobody talks and no world event runs: a moment would be seen.
+## And he stands on the ground, nobody talks and no other small surprise is on: a moment would be seen.
 func quiet() -> bool:
 	if not play_free() or Subtitles.scene_up():
 		return false
@@ -401,9 +416,6 @@ func quiet() -> bool:
 		return false
 	var sled := lumi.get_node_or_null("HoverSled") as HoverSled
 	if sled != null and sled.mounted:
-		return false
-	var events := world.get("events") as WorldEvents
-	if events != null and not events.active.is_empty():
 		return false
 	var banter := world.get_node_or_null("Banter") as Banter
 	if banter != null and not banter.playing.is_empty():
@@ -415,12 +427,13 @@ func quiet() -> bool:
 	if juno != null and (juno._moment or (juno.panel != null and juno.panel.is_open)):
 		return false
 	var bar := Subtitles.current
-	return not is_instance_valid(bar) or not bar.needs_bar()
+	return (not is_instance_valid(bar) or not bar.needs_bar()) and Surprises.on(world) == ""
 
 
 # --- A mark's tools -------------------------------------------------------------------------------
 
-## Trash already laid there (none at a load: this comes first) moves off, as for a building placed later.
+## Trash already laid there (none at a load: this comes first) moves off, as for a building placed later. Only
+## floating trash already laid stays where it is: on water this holds from plan() on, never later.
 func keep_free(key: String, xf: Transform3D, half: Vector2) -> void:
 	var s: OrbitSites = OrbitSites.of(world)
 	if not _planning or s == null or s.so == null or s.so.globe == null:

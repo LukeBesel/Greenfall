@@ -82,7 +82,9 @@ func ground_xf(dir: Vector3, front: Vector3) -> Transform3D:
 	return Transform3D(Basis(up.cross(z).normalized(), up, z).orthonormalized(), at)
 
 
-## No trash and no props are laid on this ground. `half`: metres to each side of xf's middle. From plan() only.
+## No trash and no props are laid on this ground, nor does any float on this water. `half`: metres to each side of
+## xf's middle. From plan() only. In water keep it small: a hex (10 m) that is kept free as a whole still gets its
+## floating trash, because a lake has no other place for it.
 func keep_free(key: String, xf: Transform3D, half: Vector2) -> void:
 	marks.keep_free("mark_%s_%s" % [id, key], xf, half)
 
@@ -114,7 +116,8 @@ func solid(xf: Transform3D, size: Vector3) -> StaticBody3D:
 	return b
 
 
-## A place to press E at. `words`: a tr() text with one %s for the key, or a Callable that gives it ("" = no prompt).
+## A place to press E at. `words`: a tr() text that begins with %s and three spaces, tr("%s   ring the post"): the
+## player's own key or button comes there. Or a Callable that gives "E   ring the post" ("" = no prompt).
 func use_at(xf: Transform3D, words: Variant, on_use: Callable, radius: float = 3.2) -> Node3D:
 	return marks.use_at(self, xf, words, on_use, radius)
 
@@ -135,10 +138,7 @@ func say(text: String) -> void:
 		w.speak(text, w.stage())
 
 
-## Lumi thinks it or Juno says it: [{"lumi": ".."}, {"juno": ".."}].
+## Lumi thinks it or Juno says it: [{"lumi": ".."}, {"juno": ".."}]. False: small talk is switched off, or not now.
 func chat(beats: Array) -> bool:
 	var b: Banter = world.get_node_or_null("Banter") as Banter
-	if b == null or not b.play_free() or not b.playing.is_empty():
-		return false
-	b.play({"id": "mark_" + id, "beats": beats})
-	return true
+	return b != null and b.line_of(marks, {"id": "mark_" + id, "beats": beats})

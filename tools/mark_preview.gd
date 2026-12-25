@@ -110,7 +110,8 @@ func _go_there() -> void:
 	await wait(3.0)
 
 
-## Trash floating on water keeps to no ground that is kept free (SphereField): say so.
+## What still lies on ground that is kept free. Floating trash keeps off it too, but only while its hex has another
+## spot for it (SphereField._float_off): a mark in the water is worth a look.
 func _ground() -> void:
 	var at: Variant = mark().stand_point()
 	if not at is Vector3:
@@ -119,7 +120,7 @@ func _ground() -> void:
 	var field := world.get("field") as SphereField
 	print("[mark] %d live pieces of trash on ground that is kept free, within 60 m of Lumi" % s.keep_out_junk(60.0))
 	if field.hex_water[s.sm.grid.cell_at(at as Vector3)] == 1:
-		print("[mark] NOTE it stands in water: keep_free() does not keep floating trash away")
+		print("[mark] NOTE it stands in water: floating trash only keeps off if its hex has other room")
 
 
 func _leave_and_return() -> void:
@@ -207,7 +208,7 @@ func _light(tod: float) -> void:
 ## Saves what the player sees, or the view of a camera at `eye` looking at `at` (both in the world).
 func picture(eye: Variant = null, at: Variant = null) -> void:
 	var out: String = DevHooks.get_s("mark-shots", "")
-	if not out.begins_with("/") or DisplayServer.get_name() == "headless":
+	if not out.is_absolute_path() or DisplayServer.get_name() == "headless":
 		return
 	var cam: Camera3D = null
 	if eye is Vector3 and at is Vector3:

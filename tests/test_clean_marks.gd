@@ -375,18 +375,54 @@ func test_e_works_beside_a_bale_and_goes_with_the_mark() -> void:
 	var mark: CleanMark = m.marks["quick"]
 	var rung: Array = []
 	var use: Interactables = (m.world as World).interactables
-	var n: Node3D = mark.use_at(Transform3D(), "E   Ring (%s)", func() -> void: rung.append(1))
-	assert_eq(use.prompt(Vector3.ZERO), "E   Ring (E)")
+	var n: Node3D = mark.use_at(Transform3D(), "%s   ring", func() -> void: rung.append(1))
+	assert_eq(use.prompt(Vector3.ZERO), "E   ring", "the form in which the HUD shows the player's own key")
 	assert_true(use.at_build(Vector3.ZERO, Vector3.UP))
 	assert_true(use.try_use(Vector3.ZERO))
 	assert_eq(rung.size(), 1)
 	mark.drop_use(n)
 	assert_eq(use.prompt(Vector3.ZERO), "")
-	mark.use_at(Transform3D(), "E   Again (%s)", func() -> void: pass)
+	mark.use_at(Transform3D(), "%s   again", func() -> void: pass)
 	m.at.x = 900.0
 	_look(m, 1.0)
 	await wait_process_frames(2)
 	assert_eq(use.prompt(Vector3.ZERO), "")
+
+
+## Ground kept free in a lake (CleanMark.keep_free): what floats there keeps off it, nothing is lost, and all
+## else lies as it always did.
+func test_floating_trash_keeps_off_a_mark_in_the_water() -> void:
+	var grid := SphereGrid.for_hex_size(7, 10.0)
+	var terrain := SphereTerrain.new(grid, 4471)
+	var lake: int = grid.cell_at(Vector3(0.3, 0.8, 0.2).normalized())
+	var at := Transform3D(SphereGrid.frame(grid.centers[lake]), grid.centers[lake] * grid.radius_m)
+	var dirs := func(kept_free: YardKeepOut) -> Array:
+		var cells := SphereCells.new(grid.cell_count())
+		cells.state[lake] = 5
+		cells.junk[lake] = 1.0
+		var f := SphereField.new(grid, terrain, cells, 4471)
+		if kept_free != null:
+			f.keep_out = kept_free.blocks
+		return Array(f.materialize(lake)).map(func(pid: int) -> Vector3: return f.piece_pos[pid].normalized())
+	var small := YardKeepOut.new()
+	small.radius = grid.radius_m
+	small.add_world("mark", [[at, Rect2(-3.0, -3.0, 6.0, 6.0)]], true)
+	var before: Array = dirs.call(null)
+	var after: Array = dirs.call(small)
+	assert_eq(after.size(), before.size(), "nothing is lost")
+	var moved: int = 0
+	for i: int in before.size():
+		assert_false(small.blocks(after[i]), "piece %d keeps off" % i)
+		if small.blocks(before[i]):
+			moved += 1
+		else:
+			assert_eq(after[i], before[i], "piece %d lies as it did" % i)
+	assert_gt(moved, 0, "some had to move")
+	assert_eq(dirs.call(small), after, "the same after a load")
+	var whole := YardKeepOut.new()
+	whole.radius = grid.radius_m
+	whole.add_world("mark", [[at, Rect2(-30.0, -30.0, 60.0, 60.0)]], true)
+	assert_eq(dirs.call(whole), before, "no other room: it stays, so that the lake can still be cleaned")
 
 
 ## Every planet's own list: ids once, shares in range, a script that loads, one line.

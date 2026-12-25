@@ -279,7 +279,7 @@ func _ready_here(sites: OrbitSites) -> bool:
 
 func _quiet() -> bool:
 	var d: HomewardDirector = HomewardDirector.of(world)
-	return d != null and d._calm()
+	return d != null and d._calm() and not Surprises.holds(world)
 
 
 func _ask() -> void:

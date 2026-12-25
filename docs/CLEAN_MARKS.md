@@ -1,6 +1,6 @@
 # Clean marks: something new at each "Clean N%" step
 
-The card says "Clean N%" many times on every planet. With a mark, that step also puts something in the world, for good, and Lumi sees it happen once. Shared by all five planets; code in `systems/marks/` (`clean_marks.gd` the director, `clean_mark.gd` the class to extend). A planet only adds a row and a script.
+The card says "Clean N%" many times on every planet. With a mark, that step also puts something in the world, for good, and Lumi sees it happen once. Shared by all five planets; code in `systems/marks/` (`clean_marks.gd` the director, `clean_mark.gd` the class to extend, `surprises.gd` one surprise at a time). A planet only adds a row and a script: **nothing in `systems/marks/` or `scenes/` changes for a new mark.** No planet has one yet.
 
 ## Add one
 
@@ -19,11 +19,11 @@ The card says "Clean N%" many times on every planet. With a mark, that step also
 | `id` | also the script's name and the save key: never rename or reuse one |
 | `pct` | 0.05 is 5%. The step's own `target` in route.json, so the two come together |
 | `site` | the base it stands at (0 when left out); -1: everywhere, round Lumi |
-| `wren`, `juno` or `lumi` | one line, said about a second after it starts. WREN's waits for his tower |
+| `wren`, `juno` or `lumi` | exactly one line, said about a second after it starts. WREN's waits for his tower |
 | `call` | optional: said once in the message bar when the share is reached and Lumi is not there |
 | `see` | optional: within how many metres of it he sees it happen (90) |
 
-**2. The script**, `planet/planets/<id>/marks/<mark id>.gd`. No class_name. Without a script a mark is only its line.
+**2. The script**, `planet/planets/<id>/marks/<mark id>.gd`, with its `.uid` file. No class_name. Without a script a mark is only its line.
 
 ```gdscript
 extends CleanMark
@@ -42,7 +42,7 @@ func stand() -> void:           # finished, no sound, no words: this runs at eve
 	_lamp = MeshInstance3D.new()
 	_lamp.mesh = SphereMesh.new()
 	put(_lamp, _at.translated_local(Vector3.UP * 3.0))
-	use_at(_at, tr("E   Ring the post (%s)"), func() -> void: Audio.play_at("chime", _at.origin))
+	use_at(_at, tr("%s   ring the post"), func() -> void: Audio.play_at("chime", _at.origin))
 
 func play() -> void:            # once, the first time he is there; may await
 	_lamp.scale = Vector3.ONE * 0.05
@@ -57,17 +57,53 @@ func play() -> void:            # once, the first time he is there; may await
 godot --headless --path . -- --fresh --save-dir=mark_x --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket --mark=och_lamp
 ```
 
-It takes the share as reached, sets Lumi down beside it, waits for the moment, runs the mark's own `func demo(p: Node) -> void` if it has one (`p.go`, `p.press`, `p.prompt`, `p.wait`, `p.check`, `p.picture`), then leaves and comes back. For pictures run it with a screen (`xvfb-run -a -s "-screen 0 960x540x24" godot --rendering-driver opengl3 --resolution 960x540 ...`, no `--headless`) and add `--mark-shots=/abs/dir` (the folder must exist). `--mark-dusk`: evening light. `--mark-stay`: it does not quit. For Verdance leave out both planet flags.
+It takes the share as reached, sets Lumi down beside it, waits for the moment, runs the mark's own `func demo(p: Node) -> void` if it has one (`p.go`, `p.press`, `p.prompt`, `p.wait`, `p.check`, `p.picture`), then leaves and comes back. For pictures run it with a screen (no `--headless`; on Linux `xvfb-run -a -s "-screen 0 960x540x24" godot --rendering-driver opengl3 --resolution 960x540 ...`) and add `--mark-shots=DIR`, a whole path to a folder that exists (`/abs/dir`, `C:/dir`). `--mark-dusk`: evening light. `--mark-stay`: it does not quit. For Verdance leave out both planet flags.
 
-**4. Then** `python3 tools/extract_strings.py` (it reads every marks.json) and `tests/test_clean_marks.gd`, which also checks every planet's list.
+**4. The words.** Lines in marks.json are player text: plain English, translated like all the rest. `tools/extract_strings.py` does not read marks.json yet; it needs this line in its table of data files, once, with the first planet that has marks:
+
+```python
+"marks.json": {"keys": COMMON_KEYS | {"wren", "juno", "lumi", "call"}},
+```
+
+**5. The tests**: `tests/test_clean_marks.gd` also checks every planet's own list. `tests/test_clean_marks_saves.gd` plays the example mark on Ochre and Rime through a save, a quit and a Continue.
 
 ## What the director does
 
 - Share: the card's own number, the highest ever seen. It never goes back.
 - Stands a mark within 250 m of Lumi once its base is built, frees it past 380 m, puts up one a frame.
-- Moments only in a quiet time (on the ground, no screen, film, flight, talk, message or event), 90 s apart, none in the first 25 s after a load.
+- Moments only in a quiet time: on the ground, not on the sled, no screen, film, flight, talk or message, and no other small surprise (below). 90 s apart, none in the first 25 s after a load.
 - Share reached far away: the mark waits there, new. Calls are 4 minutes apart.
 - Several passed at once (robots while the player was away): the highest gets its moment, the others just stand. An old save, or a mark added to the game later: it just stands.
+
+## One surprise at a time
+
+`Surprises.on(world)` (`systems/marks/surprises.gd`) says which small surprise is on now, "" for none. A mark waits for all of these:
+
+| It says | What is on |
+|---|---|
+| `surprise` | anything that joined the group (marks themselves too) |
+| `event` | a world event: a visitor for a photo, a robot with the hiccups, rain (`systems/events.gd`) |
+| `odd find` | an odd find in Lumi's hands (`story/odd_finds.gd`) |
+| `street` | a scene of Bellford's waking street (`planet/bellford/street_wakes.gd`) |
+| `parcel` | a parcel's scene (`story/world_parcels.gd`) |
+| `party` | the evening dance in town (`story/town_evenings.gd`) |
+| `ducks` | the duck parade (`story/duck_convoy.gd`) |
+| `animal` | the first of its kind walks in within 60 m (`fauna/fauna_arrival.gd`) |
+| `planet` | one of Rime's passing pieces (`planet/planets/rime/fun/fun.gd`) |
+| `waking` | the title of a base that has just woken |
+| `beetle` | a scrap beetle that has seen him |
+
+The other way round, while a mark's moment is on, small talk, odd finds, the street, world events, parcels, evenings and Rime's passing pieces do not begin. Not held back: an animal walking in, the duck parade and the beetles (they follow what the player does).
+
+**A new kind of surprise joins with two lines**, and then waits for nobody by accident and is waited for by all of the above:
+
+```gdscript
+add_to_group(Surprises.GROUP)
+func surprise_on() -> bool:     # true from its first second to its last. It must end by itself, and soon
+	return _playing
+```
+
+Before it begins it asks `Surprises.on(world) == ""`. A line it says itself while it is on goes through `Banter.line_of(self, {"id": "my_thing", "beats": [{"juno": tr("...")}]})`: plain `Banter.play()` would be cut off, since small talk waits too. A mark's `chat()` does this already.
 
 ## Traps
 
@@ -76,6 +112,8 @@ It takes the share as reached, sets Lumi down beside it, waits for the moment, r
 - Reached with Lumi right there, a mark appears together with its moment: `stand()` and `play()` in one frame. Start `play()` from small, dark or below ground, or it pops.
 - A new node stands each time: member variables start fresh. Keep things in `state()` (numbers come back as 3.0).
 - `plan()` runs several times: work out places and `keep_free()` there, nothing else.
-- `keep_free()` does not hold on water cells (floating trash ignores it) and does not move the planet's own rocks, roads or houses. The preview says when a mark stands in water. Look at the pictures for the rest.
+- `keep_free()` holds on land and, since 24 December, on water: floating trash comes down elsewhere in its hex. A hex (10 m) that is kept free as a whole still gets its floating trash, because a lake has no other place for it and must stay cleanable: keep `half` at 4 m or less in water. What floated there before the mark was planned stays (only a dev tool does that).
+- `keep_free()` does not move the planet's own rocks, roads or houses. Look at the pictures.
 - `stand_point()` more than 90 m from where he works means he misses it: raise `see` for something big.
-- Prompts go through `use_at()`: it keeps E when a bale lies beside it. Give the text with one `%s` for the key.
+- Prompts go through `use_at()`: it keeps E when a bale lies beside it. The text begins with `%s` and three spaces, `tr("%s   ring the post")`; the player's own key or button comes there. Never write a key's letter.
+- Never a timer the player must beat, never a price, never a held player: `play()` leaves him in control.
