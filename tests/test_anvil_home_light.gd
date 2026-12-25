@@ -266,6 +266,22 @@ func test_the_last_film_waits_for_a_free_picture() -> void:
 	assert_eq(int(GameState.stats.get("anvil_light_lit", 0)), 0)
 
 
+func test_a_skipped_film_leaves_the_five_rings_alike() -> void:
+	var home: HomeLight = _light()
+	_yard(home, 10.0)
+	home.mast = home.props.call("mast")
+	home.yard.add_child(home.mast)
+	for part: String in HomeLight.PARTS:
+		var ring: Node3D = home.props.call("ring", part)
+		home.yard.add_child(ring)
+		home.rings.append(ring)
+	home._build_light()
+	home.glow_ring(4, 1.0, 0.4)  # it warms up in the film
+	home.light_up(1.0)           # Esc: the light as it stays
+	await wait_seconds(0.7)
+	assert_almost_eq(home._ring_k[4], home._ring_k[0], 0.001)
+
+
 # --- Numbers and words ----------------------------------------------------------------------------------
 
 func test_the_steps_count_what_the_yard_counts() -> void:

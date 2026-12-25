@@ -70,6 +70,7 @@ var _covers: Array[Node3D] = []
 var _begun: String = ""                          # the job its machine has now
 var _lift: Node3D                                # the finished ring, or the lamp, for the crane's hook
 var _ring_k := PackedFloat32Array([0, 0, 0, 0, 0])
+var _ring_tw: Dictionary = {}                    # ring -> the tween it warms or fades by
 var _light: Node3D
 var _lamp: Node3D
 var _lamp_light: OmniLight3D
@@ -689,10 +690,13 @@ static func _adding(colour: Color) -> StandardMaterial3D:
 
 ## Ring `i` glows in its own colour, 0 to 1, over `s` seconds.
 func glow_ring(i: int, k: float, s: float) -> void:
+	if _ring_tw.has(i):
+		(_ring_tw[i] as Tween).kill()  # the film was skipped: that ring went on to full and stayed brighter than the rest
 	if s <= 0.0:
 		_set_ring(k, i)
 		return
-	create_tween().tween_method(_set_ring.bind(i), _ring_k[i], k, s).set_trans(Tween.TRANS_SINE)
+	_ring_tw[i] = create_tween()
+	(_ring_tw[i] as Tween).tween_method(_set_ring.bind(i), _ring_k[i], k, s).set_trans(Tween.TRANS_SINE)
 
 
 func _set_ring(k: float, i: int) -> void:
