@@ -1,12 +1,14 @@
 extends GutTest
-## [tale-ochre] Ochre's story reaches the player. With Juno along WREN leaves a route step to him
-## (Objectives._narrate), so what a step tells stands in "juno" of data/planets/ochre/story.json: Sam's
-## notes on the lamp line, the last order. After the story OH-7's new log comes in three chapters on the
-## goals to 100% (data/planets/ochre/chapters.json).
+## [tale-ochre] Ochre's story reaches the player, each line once. WREN tells the steps with "radio" in
+## data/planets/ochre/route.json (Sam's notes, the last order). With Juno along he leaves the others to him
+## (Objectives._narrate): their lines stand in "juno" of data/planets/ochre/story.json. After the story OH-7's
+## new log comes in three chapters on the goals to 100% (data/planets/ochre/chapters.json).
 
 const STORY: String = "res://data/planets/ochre/story.json"
 const GuideVoice := preload("res://systems/glim/glim_guide.gd")
 const LINE_MAX: int = 100
+## A step where Juno's own line tells something and the card gives the job.
+const TOLD_BY_JUNO: String = "ochre_base5"
 const LOADED: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey", "research_grant_v9", "onboard_brief", "wren_briefed"]
 
 
@@ -137,6 +139,7 @@ func test_every_step_that_tells_something_is_heard() -> void:
 			continue  # he reads the live repair there, and has his own words for the landing
 		if bool(d.get("radio", false)):
 			assert_false(juno.has(id), "%s: WREN says it, nobody says it twice" % id)
+			assert_false((d.get("lines", []) as Array).is_empty(), "%s: and he has something to say" % id)
 		elif Objectives.offers_survey_flight(d):
 			assert_false(juno.has(id), "%s: his flight tip comes instead, a line here is never heard" % id)
 		else:
@@ -146,8 +149,8 @@ func test_every_step_that_tells_something_is_heard() -> void:
 		assert_has(ids, id, "%s is a step on the card" % id)
 
 
-## Juno is along, and the card asks for the depot's last level.
-func _before_the_long_roads() -> World:
+## Juno is along, half the lamps are lit, and the card asks for a bigger depot.
+func _half_the_line_is_lit() -> World:
 	Glim.set_found()
 	GameState.flags["glim_repaired"] = true
 	var w := _world()
@@ -157,7 +160,7 @@ func _before_the_long_roads() -> World:
 	var o: RoadCard = autofree(RoadCard.new())
 	o.world = w
 	o.revealed = true
-	o.chain = _steps().filter(func(d: Dictionary) -> bool: return str(d["id"]) == "ochre_base5")
+	o.chain = _steps().filter(func(d: Dictionary) -> bool: return str(d["id"]) == TOLD_BY_JUNO)
 	w.objectives = o
 	return w
 
@@ -168,9 +171,9 @@ func _later() -> void:
 	Subtitles.current._clock += Subtitles.PACE_WINDOW_S + 1.0
 
 
-func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() -> void:
-	var w := _before_the_long_roads()
-	var note: String = tr(str(_juno().get("ochre_base5", "")))
+func test_junos_line_is_said_once_and_not_again_after_continue() -> void:
+	var w := _half_the_line_is_lit()
+	var note: String = tr(str(_juno().get(TOLD_BY_JUNO, "")))
 	assert_ne(note, "")
 	assert_eq(_settle(GuideVoice.new(), w), [note])
 	_later()
@@ -178,11 +181,11 @@ func test_a_note_on_the_lamp_line_is_said_once_and_not_again_after_continue() ->
 	assert_eq(_settle(GuideVoice.new(), w), [], "once")
 
 
-## "Show me the way" and the tip for a player who is lost: a note from Sam is no answer to either.
+## "Show me the way" and the tip for a player who is lost: a line that tells something is no answer to either.
 func test_who_asks_for_the_way_hears_the_job_and_the_note_still_comes() -> void:
-	var w := _before_the_long_roads()
+	var w := _half_the_line_is_lit()
 	var job: String = Objectives.texts(w.objectives.current())[1]
-	var note: String = tr(str(_juno().get("ochre_base5", "")))
+	var note: String = tr(str(_juno().get(TOLD_BY_JUNO, "")))
 	assert_ne(job, "")
 	assert_eq(GuideVoice.new().say_again(w), job, "asked before the note came")
 	_later()
@@ -248,16 +251,28 @@ func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_para
 	await wait_seconds(Objectives.NEXT_DELAY_S + 0.1)
 
 
-func test_a_save_from_before_the_new_log_keeps_its_place_quietly() -> void:
+## A save from before the new log: the route without the steps that joined it later, and only the old
+## chapters seen. The load tells nothing. What the save is past already stays untold, as with every chapter,
+## and the next page comes in its turn.
+func test_a_save_from_before_the_new_log_keeps_its_place_quietly(at: Array = use_parameters([["ochre_pct_55", "whole_pit"], ["ochre_pct_75", "new_log"], ["ochre_pct_85", "deep_ground"]])) -> void:
 	GameState.flags["chapters_seen"] = ["two_suns", "fallen_wheel", "own_depot", "water_under_glass", "wind_and_mirrors",
 		"load_42", "slag_and_glass", "lamp_line", "last_road", "last_order", "whole_pit"]
-	var w := _back_on_ochre("ochre_pct_85")
+	var w := _back_on_ochre(str(at[0]))
+	var old: Array = _steps().filter(func(d: Dictionary) -> bool: return not d.get("joined", false)).map(func(d: Dictionary) -> String: return str(d["id"]))
+	GameState.flags["route_ids"] = old
+	GameState.flags["objective_step"] = old.size()
 	var o := _card(w)
-	assert_eq(str(o.current().get("id", "")), "ochre_pct_85")
-	assert_eq(o.chapter(), Chapters.index_of("deep_ground", "ochre"))
+	var here: int = Chapters.index_of(str(at[1]), "ochre")
+	assert_eq(str(o.current().get("id", "")), str(at[0]))
+	assert_eq(o.chapter(), here)
 	o._narrate()
 	assert_eq(_heard(w), [])
 	assert_eq((w.hud as Notes).notes, [])
+	o.complete()
+	o._hold = 0.0
+	o._narrate()
+	assert_eq(_heard(w), [tr(Chapters.line(here + 1, "ochre"))], "the next page alone")
+	await wait_seconds(Objectives.NEXT_DELAY_S + 0.1)
 
 
 # --- The words ------------------------------------------------------------------------------------
@@ -267,6 +282,9 @@ func test_the_lines_are_short_plain_and_said_once() -> void:
 	var lines: Array = (story.get("juno", {}) as Dictionary).values()
 	for k: String in ["arrive", "half", "leave", "lamps", "load_42"]:
 		lines.append_array(story[k])
+	for d: Dictionary in _steps():
+		if bool(d.get("radio", false)):
+			lines.append_array(d["lines"])
 	for ch: Dictionary in Chapters.list("ochre"):
 		lines.append_array([ch["line"], ch["done"]])
 	var seen: Dictionary = {}

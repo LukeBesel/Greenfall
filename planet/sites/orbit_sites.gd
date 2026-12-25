@@ -64,8 +64,10 @@ func _setup() -> void:
 	_wire_survey.call_deferred()
 	_build_stations()
 	_build_litter()
+	BuildBudget.lap("sites: litter")
 	_build_hinterland()  # [v3city]
 	_build_outskirts()  # [planet-hooks]
+	BuildBudget.lap("sites: outskirts")
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
