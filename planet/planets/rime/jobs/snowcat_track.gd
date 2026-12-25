@@ -10,6 +10,7 @@ const HALF: float = 1.6
 const CHUNK: int = 24           # rows to a mesh
 const MOST: int = 900
 const NEAR_M: float = 1.5       # groomed already: another row this close and along the same way adds nothing
+const BEHIND: int = 8            # a strip's own last rows, no reason to end it
 const SEE_M: float = 220.0
 const LIFT_M: float = 0.03
 const SPARE: int = 3
@@ -118,7 +119,7 @@ func comb(p: Vector3) -> bool:
 	if c > 0 and (n - 1) % CHUNK <= 2:  # its last rows were thin while they were the strip's end
 		_draw(k, c - 1)
 	_draw(k, c)
-	if _covered_by_older(at, k):
+	if _on_combed(at, k):
 		lift()
 	return true
 
@@ -152,12 +153,14 @@ func groomed(p: Vector2, r: float) -> bool:
 	return false
 
 
-func _covered_by_older(p: Vector2, but: int) -> bool:
+## Whether the strip `now` has come to snow combed before, by an older strip or by itself a while ago: without the
+## second it lay over itself lap after lap, and the older ones went to make room for it. It goes on over its own
+## first rows, which are thin.
+func _on_combed(p: Vector2, now: int) -> bool:
 	for k: int in strips.size():
-		if k == but:
-			continue
-		for q: Vector2 in strips[k]:
-			if q.distance_squared_to(p) < 0.35 * 0.35:
+		var s: PackedVector2Array = strips[k]
+		for i: int in range(SPARE if k == now else 0, s.size() - (BEHIND if k == now else 0)):
+			if s[i].distance_squared_to(p) < 0.35 * 0.35:
 				return true
 	return false
 
