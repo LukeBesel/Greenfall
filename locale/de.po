@@ -691,6 +691,50 @@ msgstr "Federpfote bereit"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "Du und %s seid jetzt Freunde! Öffne am Spind die Auswahl „Haustiere“."
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "Braun getigert"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "Schwarz-weiß"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "Silbern getigert"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "Kastanienbraun"
+
+#: fauna/trail_cat.gd:5 data/style_parts.json:swatches[cream].name
+msgid "Cream"
+msgstr "Creme"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "Dreifarbig"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "Waschbär"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "Retriever-Welpe"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "Corgi-Welpe"
+
+#: fauna/trail_cat.gd:5 data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
+msgid "Rabbit"
+msgstr "Kaninchen"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "Rotfuchs"
+
 #: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr "Unter dem Müll lag eine zerkratzte CD."
@@ -5694,6 +5738,18 @@ msgstr "Das Radio rauscht nur. Da oben ist noch niemand wach. Komm nach Einbruch
 #: story/eggs.gd:884
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "Durchs Teleskop: nur ein heller, staubiger Himmel. Komm nach Einbruch der Dunkelheit wieder."
+
+#: story/eggs.gd:894
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "E I N   P L A K A T   ·   %d  V O N  %d"
+
+#: story/eggs.gd:901
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "Z E I T K A P S E L   ·   B R I E F"
+
+#: story/eggs.gd:901
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "E I N   K L E M M B R E T T   ·   N O T I Z E N"
 
 #: story/eggs.gd:913
 msgid "SOLD OUT"
@@ -16234,10 +16290,6 @@ msgstr "Wo: im aufgetürmten Müll und nachts in sauberen Städten."
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are only tenants: clean a hex and they pack up and move to the next heap."
 msgstr "Ratten leben in den Lücken zwischen den Haufen. Sie wohnen nur zur Miete: Säubere ein Hexfeld, und sie packen ihre Sachen und ziehen zum nächsten Haufen."
-
-#: data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
-msgid "Rabbit"
-msgstr "Kaninchen"
 
 #: data/codex.json:animals.rabbit.hint
 msgid "Where: Blooming hexes, or greener."
@@ -28537,10 +28589,6 @@ msgstr "Honig"
 #: data/style_parts.json:swatches[pink].name
 msgid "Pink"
 msgstr "Pink"
-
-#: data/style_parts.json:swatches[cream].name
-msgid "Cream"
-msgstr "Creme"
 
 #: data/style_parts.json:swatches[gunmetal].name
 msgid "Gunmetal"

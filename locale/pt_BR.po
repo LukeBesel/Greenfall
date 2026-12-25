@@ -691,6 +691,50 @@ msgstr "Pata com mola pronta"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "Você fez amizade com %s! Escolha seu pet na aba Pets do Armário."
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "Rajado marrom"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "Preto e branco"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "Rajado prateado"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "Castanho"
+
+#: fauna/trail_cat.gd:5 data/style_parts.json:swatches[cream].name
+msgid "Cream"
+msgstr "Creme"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "Tricolor"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "Guaxinim"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "Filhote de retriever"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "Filhote de corgi"
+
+#: fauna/trail_cat.gd:5 data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
+msgid "Rabbit"
+msgstr "Coelho"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "Raposa-vermelha"
+
 #: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr "Havia um CD arranhado debaixo do lixo."
@@ -5694,6 +5738,18 @@ msgstr "O rádio só chia. Ninguém lá em cima acordou ainda. Volte depois que 
 #: story/eggs.gd:884
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "Pelo telescópio: só um céu claro e empoeirado. Volte depois que escurecer."
+
+#: story/eggs.gd:894
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "U M   C A R T A Z   ·   %d  D E  %d"
+
+#: story/eggs.gd:901
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "C Á P S U L A   D O   T E M P O   ·   C A R T A"
+
+#: story/eggs.gd:901
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "U M A   P R A N C H E T A   ·   A N O T A Ç Õ E S"
 
 #: story/eggs.gd:913
 msgid "SOLD OUT"
@@ -16234,10 +16290,6 @@ msgstr "Onde: no lixo empilhado e, à noite, em cidades limpas."
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are only tenants: clean a hex and they pack up and move to the next heap."
 msgstr "Os ratos vivem nos vãos entre as pilhas. São só inquilinos: limpe um hexágono e eles fazem as malas e se mudam para o próximo monte."
-
-#: data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
-msgid "Rabbit"
-msgstr "Coelho"
 
 #: data/codex.json:animals.rabbit.hint
 msgid "Where: Blooming hexes, or greener."
@@ -28537,10 +28589,6 @@ msgstr "Mel"
 #: data/style_parts.json:swatches[pink].name
 msgid "Pink"
 msgstr "Rosa"
-
-#: data/style_parts.json:swatches[cream].name
-msgid "Cream"
-msgstr "Creme"
 
 #: data/style_parts.json:swatches[gunmetal].name
 msgid "Gunmetal"

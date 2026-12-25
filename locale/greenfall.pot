@@ -690,6 +690,50 @@ msgstr ""
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr ""
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr ""
+
+#: fauna/trail_cat.gd:5 data/style_parts.json:swatches[cream].name
+msgid "Cream"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr ""
+
+#: fauna/trail_cat.gd:5 data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
+msgid "Rabbit"
+msgstr ""
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr ""
+
 #: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr ""
@@ -5461,6 +5505,18 @@ msgstr ""
 
 #: story/eggs.gd:884
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
+msgstr ""
+
+#: story/eggs.gd:894
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr ""
+
+#: story/eggs.gd:901
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr ""
+
+#: story/eggs.gd:901
+msgid "A   C L I P B O A R D   ·   N O T E S"
 msgstr ""
 
 #: story/eggs.gd:913
@@ -15976,10 +16032,6 @@ msgstr ""
 
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are only tenants: clean a hex and they pack up and move to the next heap."
-msgstr ""
-
-#: data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
-msgid "Rabbit"
 msgstr ""
 
 #: data/codex.json:animals.rabbit.hint
@@ -27955,10 +28007,6 @@ msgstr ""
 
 #: data/style_parts.json:swatches[pink].name
 msgid "Pink"
-msgstr ""
-
-#: data/style_parts.json:swatches[cream].name
-msgid "Cream"
 msgstr ""
 
 #: data/style_parts.json:swatches[gunmetal].name

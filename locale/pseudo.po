@@ -688,6 +688,50 @@ msgstr "[Šþŕîñĝ þàŵ ŕéàðý ~~~]"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "[%s îš ýôûŕ ƒŕîéñð! Çĥôôšé ţĥém àţ ţĥé Ļôçķéŕ ûñðéŕ Þéţš. ~~~~~~~~~~~~~~~~~]"
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "[Bŕôŵñ ţàbbý ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "[Ţûxéðô ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "[Šîļvéŕ ţàbbý ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "[Çĥéšţñûţ ~]"
+
+#: fauna/trail_cat.gd:5 data/style_parts.json:swatches[cream].name
+msgid "Cream"
+msgstr "[Çŕéàm ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "[Çàļîçô ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "[Ŕàççôôñ ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "[Ŕéţŕîévéŕ þûþ ~~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "[Çôŕĝî þûþ ~]"
+
+#: fauna/trail_cat.gd:5 data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
+msgid "Rabbit"
+msgstr "[Ŕàbbîţ ~]"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "[Ŕéð ƒôx ~]"
+
 #: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr "[À šçŕàţçĥéð ÇÐ ļàý ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~~~~]"
@@ -5691,6 +5735,18 @@ msgstr "[Ţĥé ŕàðîô ôñļý ĥîššéš. Ñôbôðý ûþ ţĥéŕé î
 #: story/eggs.gd:884
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "[Ţĥŕôûĝĥ ţĥé ţéļéšçôþé: ĵûšţ à bŕîĝĥţ, ðûšţý šķý. Çômé bàçķ àƒţéŕ ðàŕķ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: story/eggs.gd:894
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "[À   Þ Ô Š Ţ É Ŕ   ·   %d  Ô F  %d ~~~~~~~~~]"
+
+#: story/eggs.gd:901
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "[Ţ Î M É   Ç À Þ Š Û Ļ É   ·   Ļ É Ţ Ţ É Ŕ ~~~~~~~~~~~]"
+
+#: story/eggs.gd:901
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "[À   Ç Ļ Î Þ B Ô À Ŕ Ð   ·   Ñ Ô Ţ É Š ~~~~~~~~~~]"
 
 #: story/eggs.gd:913
 msgid "SOLD OUT"
@@ -16231,10 +16287,6 @@ msgstr "[Ŵĥéŕé: Þîļéð-ûþ ţŕàšĥ, àñð çļéàñ ţôŵñš à
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are only tenants: clean a hex and they pack up and move to the next heap."
 msgstr "[Ŕàţš ļîvé îñ ţĥé ĝàþš béţŵééñ ţĥé þîļéš. Ţĥéý àŕé ôñļý ţéñàñţš: çļéàñ à ĥéx àñð ţĥéý þàçķ ûþ àñð môvé ţô ţĥé ñéxţ ĥéàþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
-msgid "Rabbit"
-msgstr "[Ŕàbbîţ ~]"
 
 #: data/codex.json:animals.rabbit.hint
 msgid "Where: Blooming hexes, or greener."
@@ -28534,10 +28586,6 @@ msgstr "[Ĥôñéý ~]"
 #: data/style_parts.json:swatches[pink].name
 msgid "Pink"
 msgstr "[Þîñķ ~]"
-
-#: data/style_parts.json:swatches[cream].name
-msgid "Cream"
-msgstr "[Çŕéàm ~]"
 
 #: data/style_parts.json:swatches[gunmetal].name
 msgid "Gunmetal"

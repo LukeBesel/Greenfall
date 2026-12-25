@@ -691,6 +691,50 @@ msgstr "バネ付きの足の準備完了"
 msgid "%s is your friend! Choose them at the Locker under Pets."
 msgstr "%sと友だちになったよ！ロッカーの「ペット」で選ぼう。"
 
+#: fauna/trail_cat.gd:5
+msgid "Brown tabby"
+msgstr "茶トラ"
+
+#: fauna/trail_cat.gd:5
+msgid "Tuxedo"
+msgstr "白黒"
+
+#: fauna/trail_cat.gd:5
+msgid "Silver tabby"
+msgstr "サバトラ"
+
+#: fauna/trail_cat.gd:5
+msgid "Chestnut"
+msgstr "栗色"
+
+#: fauna/trail_cat.gd:5 data/style_parts.json:swatches[cream].name
+msgid "Cream"
+msgstr "クリーム"
+
+#: fauna/trail_cat.gd:5
+msgid "Calico"
+msgstr "三毛"
+
+#: fauna/trail_cat.gd:5
+msgid "Raccoon"
+msgstr "アライグマ"
+
+#: fauna/trail_cat.gd:5
+msgid "Retriever pup"
+msgstr "レトリバーの子犬"
+
+#: fauna/trail_cat.gd:5
+msgid "Corgi pup"
+msgstr "コーギーの子犬"
+
+#: fauna/trail_cat.gd:5 data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
+msgid "Rabbit"
+msgstr "ウサギ"
+
+#: fauna/trail_cat.gd:5
+msgid "Red fox"
+msgstr "アカギツネ"
+
 #: planet/cd_finds.gd:496
 msgid "A scratched CD lay under the trash."
 msgstr "ゴミの下に、傷のついたCDがあった。"
@@ -5685,6 +5729,18 @@ msgstr "ラジオはザーッと鳴るだけ。上ではまだ誰も起きてい
 #: story/eggs.gd:884
 msgid "Through the telescope: just a bright, dusty sky. Come back after dark."
 msgstr "望遠鏡をのぞく。明るくほこりっぽい空が見えるだけ。暗くなってからまた来よう。"
+
+#: story/eggs.gd:894
+msgid "A   P O S T E R   ·   %d  O F  %d"
+msgstr "ポ ス タ ー   ·   %d / %d"
+
+#: story/eggs.gd:901
+msgid "T I M E   C A P S U L E   ·   L E T T E R"
+msgstr "タ イ ム カ プ セ ル   ·   手 紙"
+
+#: story/eggs.gd:901
+msgid "A   C L I P B O A R D   ·   N O T E S"
+msgstr "ク リ ッ プ ボ ー ド   ·   メ モ"
 
 #: story/eggs.gd:913
 msgid "SOLD OUT"
@@ -16200,10 +16256,6 @@ msgstr "場所：積もったゴミの中と、夜のきれいな町。"
 #: data/codex.json:animals.rat.desc
 msgid "Rats live in the gaps between the piles. They are only tenants: clean a hex and they pack up and move to the next heap."
 msgstr "ネズミはゴミの山のすき間に住んでいる。ただの間借り人なので、ヘックスをきれいにすると、荷物をまとめて次の山へ引っ越していく。"
-
-#: data/codex.json:animals.rabbit.name data/fauna.json:species[rabbit].name
-msgid "Rabbit"
-msgstr "ウサギ"
 
 #: data/codex.json:animals.rabbit.hint
 msgid "Where: Blooming hexes, or greener."
@@ -28503,10 +28555,6 @@ msgstr "ハニー"
 #: data/style_parts.json:swatches[pink].name
 msgid "Pink"
 msgstr "ピンク"
-
-#: data/style_parts.json:swatches[cream].name
-msgid "Cream"
-msgstr "クリーム"
 
 #: data/style_parts.json:swatches[gunmetal].name
 msgid "Gunmetal"

@@ -891,14 +891,14 @@ func _use(e: Dictionary) -> void:
 			if kind == "poster":
 				var posters: Array = d.get("posters", [])
 				var doc: Dictionary = (posters[int(e["part"]) % posters.size()] as Dictionary).duplicate() if not posters.is_empty() else {}
-				doc["header"] = "A   P O S T E R   ·   %d  O F  %d" % [int(e["part"]) + 1, int(d.get("parts", 3))]
+				doc["header"] = tr("A   P O S T E R   ·   %d  O F  %d") % [int(e["part"]) + 1, int(d.get("parts", 3))]
 				_mark_part(e)
 				if world.get("doc_view") != null and not doc.is_empty():
 					world.doc_view.show_doc(doc)
 				return
 	if d.has("doc") and world.get("doc_view") != null:
 		var doc2: Dictionary = (d["doc"] as Dictionary).duplicate()
-		doc2["header"] = "T I M E   C A P S U L E   ·   L E T T E R" if kind == "time_capsule" else "A   C L I P B O A R D   ·   N O T E S"
+		doc2["header"] = tr("T I M E   C A P S U L E   ·   L E T T E R") if kind == "time_capsule" else tr("A   C L I P B O A R D   ·   N O T E S")
 		_effect(e)
 		found(id)
 		world.doc_view.show_doc(doc2)
