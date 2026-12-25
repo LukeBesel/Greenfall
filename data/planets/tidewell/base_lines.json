@@ -1,0 +1,58 @@
+{
+ "_doc": "What Juno says on the first visit to each base of Tidewell, by site number: bin = nothing is built yet, clear = the hexes round the landmark, wake = the landmark can be woken (after the base's own job, if it has one). A missing one keeps the general line (systems/glim/base_lines.gd). English; tr() at display.",
+ "1": {
+  "bin": "Little stakes in the mud, all in a row. Trash bin first, then we look closer.",
+  "clear": "Clear the hexes round the Quay Pump. The mangroves are waiting for their water.",
+  "wake": "The Quay Pump is ready. One good push, and the trees get a drink."
+ },
+ "2": {
+  "bin": "Corran took everything but the rig. Let's add a trash bin.",
+  "clear": "Clear the hexes round the Bucket Crane. The gulls have been using it as a chair.",
+  "wake": "Let's wake the Bucket Crane. It has a lot to make up for."
+ },
+ "3": {
+  "bin": "It's only half sunk, and I like the other half. Trash bin first.",
+  "clear": "Clear the hexes round the Barge Stack. This ship has carried enough.",
+  "wake": "Let's wake the Barge Stack. And no more leaking after this, barge."
+ },
+ "4": {
+  "bin": "The coral is as white as snow, and it shouldn't be. Trash bin first.",
+  "clear": "Clear the hexes round the Reef Beacon. What we pick up can't fall into the sea.",
+  "wake": "Let's light the Reef Beacon. I hope the fish are still looking this way."
+ },
+ "5": {
+  "bin": "Buoys in rows, and not one boat. Then we'll moor a trash bin here.",
+  "clear": "Clear the hexes round the Bell Buoy. Nobody can ring with their mouth full.",
+  "wake": "The Bell Buoy is ready. It's had three hundred years to think of a good note."
+ },
+ "6": {
+  "bin": "There's a view up here, behind all that trash. Let's start with the bin.",
+  "clear": "Clear the hexes round the Hill Pump. Pim would want to see the water from here.",
+  "wake": "The Hill Pump is ready. After that, I'd like to just look at the sea for a bit."
+ },
+ "7": {
+  "bin": "Look, lines to queue in! We're first, so let's build the trash bin.",
+  "clear": "Clear the hexes round the Ferry Crane. People stood here with all their bags.",
+  "wake": "You carried the crates, I counted them. Now let's wake the Ferry Crane."
+ },
+ "8": {
+  "bin": "It's very bare down there. Trash bin first, and then we do some gardening.",
+  "clear": "Clear the hexes round the Kelp Mast. Kelp likes light, and trash only makes shade.",
+  "wake": "The Kelp Mast is ready. Soon the fish can play hide and seek again."
+ },
+ "9": {
+  "bin": "The terns are watching us. Let's show them how a trash bin works.",
+  "clear": "Clear the hexes round the Tern Light. Terns peck whoever is tallest. That's me.",
+  "wake": "Let's light the Tern Light. Quietly, the chicks have walked a long way."
+ },
+ "10": {
+  "bin": "This pier ends under water. We'll build the trash bin at the dry end.",
+  "clear": "Clear the hexes round the Pier Stack. So many cans, and we forgot the opener.",
+  "wake": "Let's wake the Pier Stack. I still can't get that rhyme out of my head."
+ },
+ "11": {
+  "bin": "My map stops here, so I drew us on it. Trash bin first.",
+  "clear": "Clear the hexes round the Far Crane. It hasn't had visitors in a very long time.",
+  "wake": "The Far Crane is ready. Past here it's only sea, and now the sea has a light."
+ }
+}
