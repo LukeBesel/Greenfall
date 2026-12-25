@@ -2,9 +2,11 @@
 
 Requested by Lucas (job A20: the Sled Posts at the far bases, brought into the update).
 
-**State:** NOT READY. The merge is done and its tests have run once: the only failure comes from another branch, and the run that shows it is still to come. Needs a review.
+**State:** NOT READY only because one test has no result yet: `test_hub_plan` on this branch alone. It is asked for, but the laptop is saving its battery. 242 of 243 tests passed. The one failure comes from another branch (see "How it was tested").
 
-**Merge order:** after `team/playtest-sled-again` (the hover-sled repairs). That one makes a called sled land on Tidewell's raised decks instead of inside them. The two change no file in common, and git merges them without a conflict. Their tests have not run on both together.
+**Reviewed by a second helper** on 25 December, by reading every changed line. Nothing was changed.
+
+**Merge order:** after `team/playtest-sled-again` (the hover-sled repairs). That one makes a called sled land on Tidewell's raised decks instead of inside them. The two change no file in common. Git merges each of them, and both together, into the update at b54dbc967 without a conflict. Their tests have not run on both together.
 
 This is the finished work of `team/playtest-sled-post` on top of the update, with nothing added to the game. Another helper (`team/playtest-bugs-travel`) looks for bugs in `player/` and `planet/` at the same time.
 
@@ -45,7 +47,7 @@ Godot 4.7.2 on the Windows laptop, headless, on 24 December, on the update at 0f
 
 - `test_far_yard`: 58 tests, `test_bughunt_decor_spots`: 2 tests, no failure of the game's. One in each ends red on this laptop only because of its known texture warnings.
 - 16 test files of the touched code (builds, decorations, boost, bales on build spots, saves of empty bases, base plans, yard spots and obstacles, the way to every machine, Rime's yard, parties and walks, stations, pace, town lawns, bases): 183 tests, one failure and one more with the texture warnings.
-- The failure is `test_hub_plan`, `test_gantry_quotes_the_outpost_at_a_distance_only_after_the_ground_is_ready`: the German line is too wide for the goal card. It comes from `team/playtest-words-de-es`, where "Posten reparieren" became "Außenposten reparieren". This branch changes no words. That test file has not run again on this branch alone yet.
+- The failure is `test_hub_plan`, `test_gantry_quotes_the_outpost_at_a_distance_only_after_the_ground_is_ready`: the German line is too wide for the goal card. It comes from `team/playtest-words-de-es`, where "Posten reparieren" became "Außenposten reparieren". This branch changes no words: here and in the update at b54dbc967 the line is still "Posten reparieren". That test file is asked for again on this branch alone, no result yet.
 
 The new tests have not run on the update without the change.
 
