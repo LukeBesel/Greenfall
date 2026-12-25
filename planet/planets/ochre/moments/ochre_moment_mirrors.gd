@@ -833,10 +833,9 @@ func turn_glass() -> void:
 
 # --- Lit or dark ---------------------------------------------------------------------------------------
 
+## A row whose beam has not come yet is dark: its lamp and the colours on the sand came on by themselves.
 func _show_ends(k: int) -> void:
-	if k > row():
-		return
-	var lit: Array = trace(k, turns_of(k))["lit"]
+	var lit: Array = trace(k, turns_of(k))["lit"] if k <= row() else []
 	for i: int in (ROWS[k]["ends"] as Array).size():
 		var key: String = "%d:%d" % [k, i]
 		var on: bool = lit.has(i)
