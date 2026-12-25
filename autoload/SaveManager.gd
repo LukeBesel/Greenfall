@@ -1072,36 +1072,32 @@ func load_game() -> bool:
 		saw(path, tmp_md5 if renamed else old_md5)
 		saw(path + ".tmp", "" if renamed else tmp_md5)
 	var from := ""
-	for ext: String in ["", ".tmp", BACKUP_EXT] if d.is_empty() else []:
-		if FileAccess.file_exists(path + ext):
-			var md5 := tmp_md5 if ext == ".tmp" else md5_of(path + ext)
-			d = read_dict(path + ext)
-			if not d.is_empty() and well_formed(d) and not History.stray(path, d):
-				if ext != "":  # back under the save's own name: has_save() and the title look for that
-					DirAccess.rename_absolute(path + ext, path)
-				saw(path, md5)
-				from = ext
-				break
-			d = {}
-			damaged = true
-			if loose.is_empty():
+	if d.is_empty():
+		# [ss-damage] The file, or the newest whole copy of it: its .tmp, its backup or a dated one.
+		var best := History.choose(path, func(it: Dictionary) -> bool: return well_formed(it) and not History.stray(path, it))
+		d = best["data"]
+		from = best["from"]
+		damaged = not (best["damaged"] as Array).is_empty()
+		for ext: String in best["damaged"]:
+			if loose.is_empty() and d.is_empty():
 				loose = _loose(path + ext)
 			# Out of the way, so no later save rotates over the good backup, or deletes an unreadable
 			# backup that may be partly recoverable. A half-written .tmp is left where it is.
 			if ext != ".tmp":
 				var kept := set_aside(path + ext, path)  # [O126] never over an older .broken
 				push_warning("[save] %s could not be read: kept as %s, loading the copy before it if there is one" % [path + ext, kept.get_file()])
-	if d.is_empty():
-		# [ss-damage] Neither the save nor its backup reads: the newest dated copy, back in place as the save.
-		var old := History.newest(path)
-		if not old.is_empty():
-			d = old["data"]
-			from = "history"
-			if History.put(old["file"], path):
+		if from == "":
+			saw(path, old_md5)
+		elif from == "history":  # back in place as the save
+			if History.put(best["file"], path):
 				saw(path, md5_of(path))
 			else:
 				write_dict(path, d)
-			push_warning("[save] %s: loaded the dated copy %s" % [path.get_file(), str(old["file"]).get_file()])
+			push_warning("[save] %s: loaded the dated copy %s" % [path.get_file(), str(best["file"]).get_file()])
+		elif from != "none":  # back under the save's own name: has_save() and the title look for that
+			var md5 := tmp_md5 if from == ".tmp" else md5_of(path + from)
+			DirAccess.rename_absolute(path + from, path)
+			saw(path, md5)
 		elif not loose.is_empty():
 			d = loose
 			from = "loose"
@@ -1338,7 +1334,8 @@ static func json_bytes(d: Variant, depth: int = 2) -> PackedByteArray:
 
 
 ## A save file's dictionary, or the newest readable copy next to it when the file itself cannot be
-## read: the .tmp of a save cut off between its two renames, then the save before it (.bak).
+## read (History.choose): the .tmp of a save cut off between its two renames, the save before it (.bak)
+## or a dated copy.
 ## {} when there is no save at `path` at all (a .bak alone is an erased game's leftover, not a save).
 static func read_save(path: String) -> Dictionary:
 	return _read_copy(path, false)
@@ -1396,21 +1393,11 @@ static func _read_copy(path: String, world: bool) -> Dictionary:
 			mend(newer)
 		History.note(path, ".tmp", false, newer)
 		return newer
-	var damaged := false
-	for ext: String in ["", ".tmp", BACKUP_EXT]:
-		if not FileAccess.file_exists(path + ext):
-			continue
-		var d := read_dict(path + ext)
-		if d.is_empty() or (world and (not well_formed(d) or History.stray(path, d))):
-			damaged = true
-			continue
-		if world:
-			mend(d)
-		History.note(path, ext, damaged, d)
-		return d
-	# [ss-damage] As load_game: the newest dated copy, then a file whose checksum alone is wrong.
-	var from := "history"
-	var last: Dictionary = History.newest(path).get("data", {})
+	# [ss-damage] As load_game: the newest whole copy, then a file whose checksum alone is wrong.
+	var best := History.choose(path, func(d: Dictionary) -> bool: return not world or (well_formed(d) and not History.stray(path, d)))
+	var damaged: bool = not (best["damaged"] as Array).is_empty()
+	var from: String = best["from"]
+	var last: Dictionary = best["data"]
 	if last.is_empty():
 		from = "loose"
 		for ext: String in ["", ".tmp", BACKUP_EXT]:
