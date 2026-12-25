@@ -438,3 +438,16 @@ func test_outpost_achievements_and_wren_lines_exist() -> void:
 	var lines: Dictionary = Economy.read_json("res://data/wren_lines.json")
 	assert_true(lines.has("outpost_repaired"))
 	assert_eq((lines["outpost_repaired"] as Array).size(), 3, "one pool per WREN stage")
+
+
+## The hut and the tipped skip are 2 m wide: the camera looked past them as past a post, with Lumi hidden.
+func test_the_camera_comes_in_front_of_the_wreck() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var panels := o.get_node("Ruin").find_children("*", "CollisionShape3D", true, false).filter(func(n: Node) -> bool: return n.is_in_group(&"shelter_panel"))
+	assert_eq(panels.size(), 3, "the hut, its fallen roof and the skip")
+	for y: float in [0.3, 0.9, 1.5]:
+		assert_true(panels.any(func(n: CollisionShape3D) -> bool:
+			var half := (n.shape as BoxShape3D).size * 0.5
+			return AABB(-half, half * 2.0).has_point(n.global_transform.affine_inverse() * (o.global_transform * (Outpost.KIOSK + Vector3(0, y, 0))))), "%.1f m up in the hut" % y)

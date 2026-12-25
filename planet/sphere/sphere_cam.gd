@@ -804,7 +804,7 @@ func _update_camera(delta: float) -> void:
 			p_follow = _focus.lerp(p_follow, minf(1.0, _shelter_reach / maxf(0.1, keel.distance_to(p_follow))))
 	else:
 		_shelter_reach = INF
-	_hide_target(follow)
+	_hide_target(follow, p_follow.distance_to(tp + u * 0.6))
 	# Command pose: high above the local area looking down, screen-up = frame forward.
 	var p_cmd: Vector3 = _focus + fu * command_height * cos(command_tilt) + vf.z * command_height * sin(command_tilt)
 	var look_cmd: Vector3 = _focus - vf.z * command_height * 0.12
@@ -1079,10 +1079,16 @@ func _shelter_limit(chest: Vector3, eye: Vector3, delta: float) -> float:
 
 ## [v6feel] With a wall right behind him the arm ends in Lumi's head, which then fills the screen:
 ## closer than HIDE_IN_M his model is hidden (and shown again past HIDE_OUT_M, so it never flickers).
-func _hide_target(allowed: bool) -> void:
+## `off`: how far the lens is from him. Tilted steeply the same arm ends well above his head, and a
+## picture of bare ground is no better than one of his neck: past SHOW_M he is always there.
+const SHOW_M := 1.8
+
+
+func _hide_target(allowed: bool, off: float = 0.0) -> void:
 	var m: Node3D = target.get("model") as Node3D if target and "model" in target else null
 	# The camera can look back through the shell at any arm length in Lens view.
 	var inside := _arm < HIDE_IN_M or (_hid != null and _arm < HIDE_OUT_M)
+	inside = inside and off < (SHOW_M if _hid != null else SHOW_M - 0.1)
 	var hide := m != null and ((lens_view and view == "follow") or (allowed and inside))
 	if hide == (_hid != null):
 		return
