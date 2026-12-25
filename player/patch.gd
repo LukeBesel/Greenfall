@@ -359,8 +359,9 @@ func _rescue() -> void:
 	var from: Vector3 = global_position
 	# A closed room is walked over once: its other spots are then known without looking.
 	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
+	var feet: float = sphere.altitude(from) - sphere_motor.ride_height
 	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
-		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.shut_in(p, soft, hover):
+		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.buried(p, feet) or t.shut_in(p, soft, hover):
 			return true
 		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
 			rooms.append(t.last_room)
@@ -2078,6 +2079,12 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			_look_pid = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if _look_pid >= 0:
 			look = world.field.piece_pos[_look_pid]
+	# The parked sled reads E before he does (HoverSled._unhandled_input), also over a bale or with one
+	# in his hands. The screen said "pick up" then, and E rode the sled.
+	var sites := OrbitSites.of(world)
+	var ride: String = sites.interact_prompt() if sites else ""
+	if ride != "":
+		prompt = ride
 	if world and world.has_method("interact_prompt") and prompt == "":
 		if keep:
 			prompt_bill.merge(_answer_bill)
