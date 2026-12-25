@@ -1,6 +1,6 @@
 Requested by Lucas
 
-NOT READY: work in progress. About half of the texts are read (see "How far"). Needs a review. No native speaker has read it.
+NOT READY: the tests have not run yet. Every text is read once. Needs a review. No native speaker has read it.
 
 ## What was wrong
 
@@ -12,7 +12,7 @@ Only `locale/zh_CN.po`, and only translated lines. No English text, no order, no
 
 ## How far
 
-Read from the start of the file to `data/codex.json` (title, settings, tutorial, goals, HUD, workbench, map, Bot Bay, research, WREN's lines, songs, planet data). The rest of the codex, the museum, and the chapters and letters of the planets are still to come.
+Read from beginning to end: all 8916 texts, in the order of the source files.
 
 ## Tested
 
