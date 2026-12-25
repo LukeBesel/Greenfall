@@ -60,6 +60,15 @@ static func sign_sand(b: KitMesh.Builder) -> void:
 	OchreHinterProps._drift(b, Vector3(0.1, 0, 0.1), Vector3(2.9, 0.42, 1.7), 0.15, 8)
 
 
+## That sand as a node, in the open ground's own colour like every other drift out here (the kit's
+## "sand" is a pale paint, and its worn look put a dark cap on the heap).
+static func sand_heap() -> MeshInstance3D:
+	var mi: MeshInstance3D = OchreMoment.kit(420, sign_sand, false)
+	for s: int in mi.mesh.get_surface_count():
+		mi.set_surface_override_material(s, OchreHinterKit.material("sand", true))
+	return mi
+
+
 ## The words and the number on it. Not translated by the node: the caller gives tr().
 static func paint_words(parent: Node3D, k: int, text: String) -> void:
 	letters(parent, text, BOARD_AT + Vector3(0, 0, 0.032), ROOM, INK)
