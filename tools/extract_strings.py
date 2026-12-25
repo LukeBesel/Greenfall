@@ -101,6 +101,8 @@ FOLDER_RULES = {
 }
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
+for _p in ("_kinds", "verdance", "ochre", "tidewell", "rime", "anvil"):  # data/wakes/: what a base does when it wakes
+    JSON_RULES[_p + ".json"] = {"keys": COMMON_KEYS | {"line", "lumi", "juno"}}
 ID_KEYS = {"id", "icon", "ears", "shape", "style", "pattern", "action", "mode", "kind", "type", "body", "anim", "set", "source", "stat", "look"}
 SPEAKERS = {"wren", "lumi", "patch", "narrator", "sys"}
 
