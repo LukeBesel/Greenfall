@@ -28,7 +28,7 @@
 
 **State on 25 December, 01:30 UTC: ready to play on the Mac, not finished.** The account's weekly limit resets on 29 December, 19:00 UTC, so it may stop before that. The Dell uses another account.
 - `team/lead` is `ce28a6d89` plus documents. New work goes into `team/update-one` as small PRs; the thread "Put together the first update" merges them.
-- Lucas's Mac app in `Play Greenfall` is `f7eff10b7` from `team/update-one`; the one before, `5729f44c0`, is in `Previous Mac app`. Saves from before each update are in `Save copies`.
+- Lucas's Mac app in `Play Greenfall` is `b1e8dd474` from `team/update-one`; the one before, `f7eff10b7`, is in `Previous Mac app`. Saves from before each update are in `Save copies`.
 - The Dell passed `ce28a6d89` on Windows. In `Windows test build`, `5729f44c` and `f7eff10b` are UNTESTED on Windows. The broken older ones are in `broken - saves fail`.
 - Lucas, 24 Dec: keep improving the game, the Dell with many helpers (docs/PLAYTEST_TASKS.md, 111 jobs), this Mac with few. docs/FINISHED.md lists what is still open.
 - Waiting to be merged from this Mac: PR 399 (posts, lamps and bare trees no longer hide Lumi).
