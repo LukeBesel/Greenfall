@@ -379,7 +379,7 @@ msgstr "Bloqueado. Melhore a base até o nível %d para construir a plataforma d
 
 #: automation/hub.gd:87
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
-msgstr "Ainda não há foguete. Você poderá construir um quando a WREN achar um lugar para onde voar."
+msgstr "Ainda não há foguete. Você poderá construir um quando o WREN achar um lugar para onde voar."
 
 #: automation/hub.gd:193
 msgid "Base upgraded: %s."
@@ -5503,7 +5503,7 @@ msgstr "Capítulo %d · %s"
 
 #: story/core_charge.gd:273
 msgid "Bloom Core 25%: WREN's signal is clear now."
-msgstr "Núcleo Floral 25%: o sinal da WREN está claro agora."
+msgstr "Núcleo Floral 25%: o sinal do WREN está claro agora."
 
 #: story/core_charge.gd:279
 msgid "Bloom Core 100%. Lumi's core is full of green light."
@@ -6505,11 +6505,11 @@ msgstr "A torre precisa de %s."
 
 #: story/signal_tower.gd:143
 msgid "Signal %d%%. WREN can reach you."
-msgstr "Sinal %d%%. A WREN consegue falar com você."
+msgstr "Sinal %d%%. O WREN consegue falar com você."
 
 #: story/signal_tower.gd:143
 msgid "Signal %d%%. WREN is clearer now."
-msgstr "Sinal %d%%. A voz da WREN está mais clara."
+msgstr "Sinal %d%%. A voz do WREN está mais clara."
 
 #: story/star_peek.gd:84 story/tv_broadcast.gd:142 tools/ui_audit_run.gd:496
 #: ui/close_button.gd:40 ui/document_view.gd:54 ui/document_view.gd:95
@@ -8251,8 +8251,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "Lixeira, nível %d de %d"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-msgstr "WREN chega até você pela torre de sinal. Cada nível a deixa mais clara."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgstr "O WREN fala com você pela torre de sinal. A cada nível, a voz dele fica mais nítida."
 
 #: systems/camp/hub_builds.gd:222
 msgid "Tier %d of %d"
@@ -12871,7 +12871,7 @@ msgstr "Legendas"
 
 #: ui/settings_panel.gd:1007
 msgid "WREN's lines and story captions, with the speaker's name."
-msgstr "As falas da WREN e os textos da história, com o nome de quem fala."
+msgstr "As falas do WREN e os textos da história, com o nome de quem fala."
 
 #: ui/settings_panel.gd:1008
 msgid "Subtitle size"
@@ -14869,11 +14869,11 @@ msgstr "Então diga boa noite."
 
 #: data/banter.json:moments[something_on_your_face].beats[0].juno
 msgid "Do you think WREN can see us from up there?"
-msgstr "Será que a WREN vê a gente lá de cima?"
+msgstr "Será que o WREN vê a gente lá de cima?"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "She sees everything."
-msgstr "Ela vê tudo."
+msgid "He sees everything."
+msgstr "Ele vê tudo."
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
 msgid "Then you should know there's jam on your face."
@@ -15433,7 +15433,7 @@ msgstr "A energia voltou. Agora um sinal, para a gente conversar."
 
 #: data/chapters.json:verdance[voice].done
 msgid "WREN can reach you, and Juno is back."
-msgstr "A WREN consegue falar com você, e o Juno voltou."
+msgstr "O WREN consegue falar com você, e o Juno voltou."
 
 #: data/chapters.json:verdance[first_crew].title
 msgid "The first crew"
@@ -15697,7 +15697,7 @@ msgstr "Requer a pesquisa Cercas vivas."
 
 #: data/codex.json:plants.hedge.desc
 msgid "A thick green wall, full of small rustlings. A wren moved into the first one. WREN has asked twice if it can sing."
-msgstr "Um muro verde cheio de barulhinhos. Uma cambaxirra, wren em inglês, se mudou para o primeiro. A WREN já perguntou duas vezes se ela canta."
+msgstr "Um muro verde cheio de barulhinhos. Uma cambaxirra, wren em inglês, se mudou para o primeiro. O WREN já perguntou duas vezes se ela canta."
 
 #: data/codex.json:plants.pine.name
 msgid "Pine Sapling"
@@ -15825,7 +15825,7 @@ msgstr "Ele limpa, carrega, planta ou rega, o que você escolher. Não faz nada 
 
 #: data/codex.json:robots.skimmer.hint
 msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr "A WREN acha os planos perto do nível 3 da base. Aí, construa um na Baia de robôs."
+msgstr "O WREN acha os planos perto do nível 3 da base. Aí, construa um na Baia de robôs."
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -16089,7 +16089,7 @@ msgstr "Perto das velhas fundições, longe de Verdance."
 
 #: data/codex.json:landmarks.namaqualand_rocks_01.desc
 msgid "Wind-polished stones. Lumi swears one of them looks like WREN's logo. WREN says it does not."
-msgstr "Pedras polidas pelo vento. Lumi jura que uma parece o logo da WREN. A WREN diz que não."
+msgstr "Pedras polidas pelo vento. Lumi jura que uma parece o logo do WREN. O WREN diz que não."
 
 #: data/codex.json:landmarks.small_lpg_tank.name
 msgid "Gas Bottle"
@@ -16560,8 +16560,8 @@ msgid "Light the Cradle Returns beacon."
 msgstr "Acenda o farol do Retorno da Cradle."
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
-msgstr "Os Colonos foram dormir e deixaram uma linha para a WREN: acorde-nos quando os cinco mundos puderem nos alimentar. Ela a lê toda manhã há trezentos anos, para o caso de haver mais."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgstr "Os Colonos foram dormir e deixaram uma linha para o WREN: acorde-nos quando os cinco mundos puderem nos alimentar. Ele a lê toda manhã há trezentos anos, para o caso de haver mais."
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
@@ -16937,11 +16937,11 @@ msgstr "Uma escultura de topiaria e latão de Lumi erguendo uma muda. Muito mode
 
 #: data/decor.json:types[wren_kite].name
 msgid "WREN Wind Kite"
-msgstr "Pipa da WREN"
+msgstr "Pipa do WREN"
 
 #: data/decor.json:types[wren_kite].desc
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
-msgstr "Uma pipa no formato do pássaro da WREN, presa a um poste e sempre no ar."
+msgstr "Uma pipa no formato do pássaro do WREN, presa a um poste e sempre no ar."
 
 #: data/designs.json:designs[aurora].tagline
 msgid "Always looking for a lost treasure."
@@ -17329,7 +17329,7 @@ msgstr "Uma máquina de bebidas vermelha com uma última lata. Dê um tapa nela.
 
 #: data/eggs.json:eggs[stars].name data/museum.json:exhibits[wren].name
 msgid "WREN's Constellation"
-msgstr "A constelação da WREN"
+msgstr "A constelação do WREN"
 
 #: data/eggs.json:eggs[stars].prompt
 msgid "E   look through the telescope"
@@ -17651,7 +17651,7 @@ msgstr ""
 "\n"
 "Dia 15. Tentamos empilhar os cubos mais alto. Eles caíram. Empilhamos mais alto mesmo assim.\n"
 "\n"
-"Dia 22. A WREN sempre fica com as melhores falas. Parece justo.\n"
+"Dia 22. O WREN sempre fica com as melhores falas. Parece justo.\n"
 "\n"
 "Dia 30. Se você está lendo isto: obrigado por limpar. Escondemos mais algumas coisas. Vá procurar.\n"
 "\n"
@@ -18277,7 +18277,7 @@ msgstr "Estêncil das caixas da Cradle"
 
 #: data/events.json:trinkets[crate_stencil].desc
 msgid "The stencil used to paint every supply crate. WREN asked for it back. You said no."
-msgstr "O estêncil usado para pintar cada caixa de suprimentos. A WREN pediu de volta. Você disse não."
+msgstr "O estêncil usado para pintar cada caixa de suprimentos. O WREN pediu de volta. Você disse não."
 
 #: data/events.json:trinkets[golden_bolt].name
 msgid "Golden Bolt"
@@ -18597,7 +18597,7 @@ msgstr "Cristal de sinal"
 
 #: data/events.json:trinkets[signal_crystal].desc
 msgid "It was pinging when it came out of the capsule and it hasn't stopped. WREN pinged back once. Now they do it every evening."
-msgstr "Já saiu da cápsula apitando e não parou mais. A WREN apitou de volta uma vez. Agora eles fazem isso toda noite."
+msgstr "Já saiu da cápsula apitando e não parou mais. O WREN apitou de volta uma vez. Agora eles fazem isso toda noite."
 
 #: data/events.json:trinkets[streak_medal].name
 msgid "Streak Medal"
@@ -19876,7 +19876,7 @@ msgstr ""
 "\n"
 "O VERDE VOLTOU.\n"
 "\n"
-"[Embaixo, menor, na fonte manuscrita da WREN:] Eu vi daqui, Lumi."
+"[Embaixo, menor, na fonte manuscrita do WREN:] Eu vi daqui, Lumi."
 
 #: data/homeward.json:docs.tidewell_arrive.title
 msgid "Dredging schedule, final revision"
@@ -19980,13 +19980,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"— LM-1 (and WREN, who wants it known he helped)"
 msgstr ""
 "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n"
 "\n"
 "Mantivemos aquecidas. Estão bem. Mais do que bem.\n"
 "\n"
-"— LM-1 (e WREN, que faz questão de dizer que ajudou)"
+"— LM-1 (e o WREN, que faz questão de dizer que ajudou)"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -20800,7 +20800,7 @@ msgstr "Não dá para decolar. A queda quebrou sua bobina de elevação. Há uma
 
 #: data/objectives.json:brief.lines
 msgid "Lumi? It's WREN. Clear the trash so sunlight can reach the seeds below."
-msgstr "Lumi? É a WREN. Tire o lixo para que a luz do sol chegue às sementes lá embaixo."
+msgstr "Lumi? É o WREN. Tire o lixo para que a luz do sol chegue às sementes lá embaixo."
 
 #: data/objectives.json:brief.lines
 msgid "Fix the old workbench. That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]"
@@ -20861,7 +20861,7 @@ msgstr "Construa a torre de sinal"
 
 #: data/objectives.json:objectives[tower].desc data/planets/ochre/route.json:objectives[tower].desc data/planets/rime/route.json:objectives[tower].desc
 msgid "Workbench, under Base. Then WREN can talk to you."
-msgstr "Bancada, em Base. Aí a WREN pode falar com você."
+msgstr "Bancada, em Base. Aí o WREN pode falar com você."
 
 #: data/objectives.json:objectives[tower].lines data/planets/ochre/route.json:objectives[tower].lines data/planets/rime/route.json:objectives[tower].lines
 msgid "Build the tower, Lumi. Then I can stay with you."
@@ -20933,7 +20933,7 @@ msgstr "Os hexágonos que sua equipe limpa também contam."
 
 #: data/objectives.json:objectives[haul].hint
 msgid "Keep cleaning. WREN is looking for Haul Bug plans."
-msgstr "Continue limpando. A WREN está procurando os planos do Haul Bug."
+msgstr "Continue limpando. O WREN está procurando os planos do Haul Bug."
 
 #: data/objectives.json:objectives[haul].lines
 msgid "Build a Haul Bug. It will burn bales while we are away."
@@ -20994,7 +20994,7 @@ msgstr "Reforce a torre de sinal"
 
 #: data/objectives.json:objectives[tower2].desc
 msgid "Workbench, Upgrades tab. WREN will sound clearer."
-msgstr "Bancada, aba Melhorias. A voz da WREN vai ficar mais clara."
+msgstr "Bancada, aba Melhorias. A voz do WREN vai ficar mais clara."
 
 #: data/objectives.json:objectives[tower2].lines
 msgid "Boost the tower. I'll listen for the next town."
@@ -25582,7 +25582,7 @@ msgstr "Planos do Haul Bug"
 
 #: data/research.json:story_unlocks[haul_rig].hint
 msgid "WREN is looking for Haul Bug plans. Keep your Scoopie busy."
-msgstr "A WREN está procurando os planos do Haul Bug. Mantenha seu Scoopie ocupado."
+msgstr "O WREN está procurando os planos do Haul Bug. Mantenha seu Scoopie ocupado."
 
 #: data/research.json:story_unlocks[haul_rig].line
 msgid "Bales are piling up, Lumi. I found plans for a Haul Bug."
@@ -27558,7 +27558,7 @@ msgstr "Limpe um pouco perto da plataforma, Lumi. Depois a gente escuta."
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "This radio only plays the harbour's old call. A tower would let WREN through."
-msgstr "Este rádio só repete o velho chamado do porto. Com uma torre, a WREN conseguiria falar conosco."
+msgstr "Este rádio só repete o velho chamado do porto. Com uma torre, o WREN conseguiria falar conosco."
 
 #: data/story_arc.json:planets.tidewell.answer
 msgid "Sent. Listen, the masts are passing it on, island to island: someone is here."
@@ -27802,7 +27802,7 @@ msgstr "Prense em fardos o que você carrega. Aqui a balança paga em Lingotes."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "WREN can't hear us yet. The tower is in the workbench, under Base."
-msgstr "A WREN ainda não nos ouve. A torre está na bancada, em Base."
+msgstr "O WREN ainda não nos ouve. A torre está na bancada, em Base."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "A Bot Bay next. Workbench, under Base."
@@ -30289,7 +30289,7 @@ msgstr "Alguém ficou para lembrar onde ficavam as ruas. A gente devia plantar o
 
 #: data/wren_lines.json:egg_bottle_message
 msgid "Red lever goes down, not up. Noted. Thank you, R."
-msgstr "Alavanca vermelha para baixo, não para cima. Anotado. Obrigada, R."
+msgstr "Alavanca vermelha para baixo, não para cima. Anotado. Obrigado, R."
 
 #: data/wren_lines.json:egg_welcome_home
 msgid "...welcome... home..."
@@ -30613,7 +30613,7 @@ msgstr "Comece pelo portão, Lumi. Uma carga de cada vez."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].done
 msgid "WREN can reach you on Anvil."
-msgstr "A WREN consegue falar com você em Anvil."
+msgstr "O WREN consegue falar com você em Anvil."
 
 #: data/planets/anvil/chapters.json:chapters[office_light].title
 msgid "A light in the office"
@@ -30721,7 +30721,7 @@ msgstr "Alguém ainda está contando, Lumi. Vamos achar um lugar com vista para 
 
 #: data/planets/anvil/chapters.json:chapters[tall_stack].done
 msgid "WREN can hear the head office."
-msgstr "A WREN consegue ouvir a sede."
+msgstr "O WREN consegue ouvir a sede."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].title
 msgid "The last furnace"
@@ -30757,7 +30757,7 @@ msgstr "Siga o marcador. Remova todo o lixo de cada hexágono."
 
 #: data/planets/anvil/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Anvil until it stands."
-msgstr "Bancada, em Base. A WREN só vai alcançar Anvil quando a torre estiver de pé."
+msgstr "Bancada, em Base. O WREN só vai alcançar Anvil quando a torre estiver de pé."
 
 #: data/planets/anvil/route.json:objectives[anvil_ingots].text
 msgid "Burn 3 bales for Ingots"
@@ -30937,7 +30937,7 @@ msgstr "Os tanques estão enchendo. Mais dois Scrap Cutters liberariam os canos.
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].desc
 msgid "Workbench, under Base. WREN can hear further with a taller mast."
-msgstr "Bancada, em Base. Com um mastro mais alto, a WREN ouve mais longe."
+msgstr "Bancada, em Base. Com um mastro mais alto, o WREN ouve mais longe."
 
 #: data/planets/anvil/route.json:objectives[anvil_tower2].lines
 msgid "There's a second signal down there, Lumi. Very faint. It sounds like counting."
@@ -31129,7 +31129,7 @@ msgstr "Reforce a torre de sinal de novo"
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].desc
 msgid "Workbench, under Base. With Tallstack awake, WREN can reach the head office."
-msgstr "Bancada, em Base. Com a Chaminé Alta acordada, a WREN consegue alcançar a sede."
+msgstr "Bancada, em Base. Com a Chaminé Alta acordada, o WREN consegue alcançar a sede."
 
 #: data/planets/anvil/route.json:objectives[anvil_tower3].lines
 msgid "Your signal clears every chimney on Anvil now. I can hear the office, and somebody counting."
@@ -31765,7 +31765,7 @@ msgstr "Os dois sóis já nasceram, Lumi. Comece onde os mineradores pararam."
 
 #: data/planets/ochre/chapters.json:chapters[two_suns].done
 msgid "The old depot is clear, and WREN is on the air."
-msgstr "O velho depósito está limpo e a WREN está no ar."
+msgstr "O velho depósito está limpo e o WREN está no ar."
 
 #: data/planets/ochre/chapters.json:chapters[fallen_wheel].line
 msgid "The big wheel fell the day the mine closed. Let's set it grinding."
@@ -31829,7 +31829,7 @@ msgstr "Faltam duas bases, Lumi. A fundição e, depois dela, o vidro."
 
 #: data/planets/ochre/chapters.json:chapters[slag_and_glass].done
 msgid "All eight bases are awake, and WREN hears a call in the static."
-msgstr "As oito bases estão acordadas, e a WREN ouve um chamado na estática."
+msgstr "As oito bases estão acordadas, e o WREN ouve um chamado na estática."
 
 #: data/planets/ochre/chapters.json:chapters[lamp_line].title
 msgid "The lamp line"
@@ -32573,7 +32573,7 @@ msgstr "Ochre até 25%"
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].desc
 msgid "Help the crews clear the dust while WREN traces the signal."
-msgstr "Ajude as equipes a tirar a poeira enquanto a WREN rastreia o sinal."
+msgstr "Ajude as equipes a tirar a poeira enquanto o WREN rastreia o sinal."
 
 #: data/planets/ochre/route.json:objectives[ochre_exit].lines
 msgid "There's a voice under the static. Let's see if we can get a fix on it."
@@ -32729,7 +32729,7 @@ msgstr "Ochre até 50%"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_50].why
 msgid "WREN has a truck log to read you once half the pit is clean."
-msgstr "Com metade da mina limpa, a WREN lê um diário de caminhão para você."
+msgstr "Com metade da mina limpa, o WREN lê um diário de caminhão para você."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_55].text
 msgid "Clean 55% of Ochre"
@@ -34421,7 +34421,7 @@ msgstr "O banco fica perto do cabideiro, na beira do gelo."
 
 #: data/planets/rime/route.json:objectives[rime_lake_voice].lines
 msgid "Come and sit down, Lumi. I said I would do this, and I am late enough already."
-msgstr "Venha se sentar, Lumi. Eu disse que faria isto, e já estou bem atrasada."
+msgstr "Venha se sentar, Lumi. Eu disse que faria isto, e já estou bem atrasado."
 
 #: data/planets/rime/route.json:objectives[rime_plow5].text
 msgid "Run five Frost Plows"
@@ -34937,7 +34937,7 @@ msgstr "O chamado veio deste porto. Comece perto da plataforma."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].done
 msgid "The tower stands, and WREN can hear the harbour."
-msgstr "A torre está de pé e a WREN consegue ouvir o porto."
+msgstr "A torre está de pé e o WREN consegue ouvir o porto."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_under].title
 msgid "Under the water"
@@ -35397,7 +35397,7 @@ msgstr "Construa a torre"
 
 #: data/planets/tidewell/route.json:objectives[tower].desc
 msgid "Workbench, under Base. WREN can't reach Tidewell without it."
-msgstr "Bancada, em Base. Sem ela, a WREN não alcança Tidewell."
+msgstr "Bancada, em Base. Sem ela, o WREN não alcança Tidewell."
 
 #: data/planets/tidewell/route.json:objectives[tower].hint
 msgid "The tower is at the workbench, under Base."
@@ -37385,6 +37385,28 @@ msgstr ""
 "\n"
 "Inger"
 
+#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+#~ msgstr "WREN chega até você pela torre de sinal. Cada nível o deixa mais claro."
+
+#~ msgid "She sees everything."
+#~ msgstr "Ele vê tudo."
+
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+#~ msgstr "Os Colonos foram dormir e deixaram uma linha para o WREN: acorde-nos quando os cinco mundos puderem nos alimentar. Ele a lê toda manhã há trezentos anos, para o caso de haver mais."
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known she helped)"
+#~ msgstr ""
+#~ "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n"
+#~ "\n"
+#~ "Mantivemos aquecidas. Estão bem. Mais do que bem.\n"
+#~ "\n"
+#~ "— LM-1 (e WREN, que faz questão de dizer que ajudou)"
+
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  ocultar painel"
 
@@ -37439,9 +37461,6 @@ msgstr ""
 #~ msgid "The signal tower picks up the Cradle's old work orders now. We may as well do them."
 #~ msgstr "A torre de sinal agora capta as velhas ordens de serviço da Cradle. Não custa nada cumpri-las."
 
-#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
-#~ msgstr "A WREN fala com você pela torre de sinal. A cada nível, a voz dela fica mais nítida."
-
 #~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 #~ msgstr "Até termos um Haul Bug, aperte [%s] ao lado do fardo e leve-o até a balança."
 
@@ -37453,19 +37472,6 @@ msgstr ""
 
 #~ msgid "Build the Mk V drive"
 #~ msgstr "Construa o propulsor Mk V"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known he helped)"
-#~ msgstr ""
-#~ "[Embaixo do bilhete do dia 30, uma linha nova em tinta brilhante:]\n"
-#~ "\n"
-#~ "Mantivemos aquecidas. Estão bem. Mais do que bem.\n"
-#~ "\n"
-#~ "— LM-1 (e a WREN, que faz questão de dizer que ajudou)"
 
 #~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 #~ msgstr "Tem algo ainda se segurando na sua cápsula, Lumi. Pequeno, com uma lâmpada. Conserte-o na bancada."

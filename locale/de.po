@@ -8251,8 +8251,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "Mülltonne, Stufe %d von %d"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihre Stimme klarer."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihn klarer."
 
 #: systems/camp/hub_builds.gd:222
 msgid "Tier %d of %d"
@@ -14872,8 +14872,8 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "Ob WREN uns von da oben sehen kann?"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "She sees everything."
-msgstr "Sie sieht alles."
+msgid "He sees everything."
+msgstr "Er sieht alles."
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
 msgid "Then you should know there's jam on your face."
@@ -16560,8 +16560,8 @@ msgid "Light the Cradle Returns beacon."
 msgstr "Entzünde das Leuchtfeuer „Cradle-Rückkehr“."
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
-msgstr "Die Siedler legten sich schlafen und ließen WREN eine Zeile da: Weck uns, wenn alle fünf Welten uns ernähren können. Sie liest sie seit dreihundert Jahren jeden Morgen, falls da noch mehr steht."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgstr "Die Siedler legten sich schlafen und ließen WREN eine Zeile da: Weck uns, wenn alle fünf Welten uns ernähren können. Er liest sie seit dreihundert Jahren jeden Morgen, falls da noch mehr steht."
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
@@ -19980,13 +19980,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"— LM-1 (and WREN, who wants it known he helped)"
 msgstr ""
 "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n"
 "\n"
 "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
 "\n"
-"— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)"
+"— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -37385,11 +37385,27 @@ msgstr ""
 "\n"
 "Inger"
 
-#~ msgid "He sees everything."
-#~ msgstr "Sie sieht alles."
+#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+#~ msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihn klarer."
 
-#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
-#~ msgstr "Die Siedler legten sich schlafen und ließen WREN eine Zeile da: Weck uns, wenn alle fünf Welten uns ernähren können. Sie liest sie seit dreihundert Jahren jeden Morgen, falls da noch mehr steht."
+#~ msgid "She sees everything."
+#~ msgstr "Er sieht alles."
+
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+#~ msgstr "Die Siedler legten sich schlafen und ließen WREN eine Zeile da: Weck uns, wenn alle fünf Welten uns ernähren können. Er liest sie seit dreihundert Jahren jeden Morgen, falls da noch mehr steht."
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known she helped)"
+#~ msgstr ""
+#~ "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n"
+#~ "\n"
+#~ "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
+#~ "\n"
+#~ "— LM-1 (und WREN, der betonen möchte, dass er geholfen hat)"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  Leiste ausblenden"
@@ -37445,9 +37461,6 @@ msgstr ""
 #~ msgid "The signal tower picks up the Cradle's old work orders now. We may as well do them."
 #~ msgstr "Der Funkturm empfängt jetzt die alten Arbeitsaufträge der Cradle. Dann können wir sie auch erledigen."
 
-#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
-#~ msgstr "WREN erreicht dich über den Funkturm. Jede Stufe macht ihre Stimme klarer."
-
 #~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 #~ msgstr "Bis wir einen Haul Bug haben, drück am Ballen [%s] und trag ihn zur Waage."
 
@@ -37459,19 +37472,6 @@ msgstr ""
 
 #~ msgid "Build the Mk V drive"
 #~ msgstr "Bau den Mk-V-Antrieb"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known he helped)"
-#~ msgstr ""
-#~ "[Unter dem Zettel von Tag 30 eine neue Zeile in leuchtender Tinte:]\n"
-#~ "\n"
-#~ "Warm gehalten. Es geht ihnen gut. Mehr als gut.\n"
-#~ "\n"
-#~ "— LM-1 (und WREN, die betonen möchte, dass sie geholfen hat)"
 
 #~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 #~ msgstr "An deiner Kapsel hält sich noch etwas fest, Lumi. Klein, mit einer Lampe. Repariere ihn an der Werkbank."

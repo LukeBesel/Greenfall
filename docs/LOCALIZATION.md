@@ -197,7 +197,7 @@ plain words a child can read. Rules for every string, in English and in every tr
 - Short and concrete. Say the one fact. No filler, no exclamation mark unless something
   really happened. Dry humour belongs in finds, letters, signs and small talk, never in instructions. Never say what the screen already shows, and never say a thing twice (a WREN
   line must not repeat its card).
-- **WREN** is the ark's mind: three hundred years awake, tired, kind. Short whole sentences to
+- **WREN** is "he" in every language, like Lumi and Juno (Lucas's rule; `tests/test_wren_is_he.gd`). The ark's mind: three hundred years awake, tired, kind. Short whole sentences to
   Lumi (informal address). He says what he sees from up there and what it means to him. He is
   not a mascot: no jokes about himself, no stammering dots (the subtitle's glitch shows the weak
   signal).

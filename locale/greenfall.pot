@@ -8019,7 +8019,7 @@ msgid "Trash bin, level %d of %d"
 msgstr ""
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
 msgstr ""
 
 #: systems/camp/hub_builds.gd:222
@@ -14615,7 +14615,7 @@ msgid "Do you think WREN can see us from up there?"
 msgstr ""
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "She sees everything."
+msgid "He sees everything."
 msgstr ""
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
@@ -16303,7 +16303,7 @@ msgid "Light the Cradle Returns beacon."
 msgstr ""
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
 msgstr ""
 
 #: data/codex.json:homeward.buried_worlds.name
@@ -19601,7 +19601,7 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"— LM-1 (and WREN, who wants it known he helped)"
 msgstr ""
 
 #: data/homeward.json:docs.anvil_arrive.header

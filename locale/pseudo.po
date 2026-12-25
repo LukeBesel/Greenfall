@@ -8248,8 +8248,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "[Ţŕàšĥ bîñ, ļévéļ %d ôƒ %d ~~~~~~]"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-msgstr "[ŴŔÉÑ ŕéàçĥéš ýôû ţĥŕôûĝĥ ţĥé šîĝñàļ ţôŵéŕ. Éàçĥ ļévéļ màķéš ĥéŕ çļéàŕéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgstr "[ŴŔÉÑ ŕéàçĥéš ýôû ţĥŕôûĝĥ ţĥé šîĝñàļ ţôŵéŕ. Éàçĥ ļévéļ màķéš ĥîm çļéàŕéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: systems/camp/hub_builds.gd:222
 msgid "Tier %d of %d"
@@ -14869,8 +14869,8 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "[Ðô ýôû ţĥîñķ ŴŔÉÑ çàñ šéé ûš ƒŕôm ûþ ţĥéŕé? ~~~~~~~~~~~~]"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "She sees everything."
-msgstr "[Šĥé šééš évéŕýţĥîñĝ. ~~~~]"
+msgid "He sees everything."
+msgstr "[Ĥé šééš évéŕýţĥîñĝ. ~~~~]"
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
 msgid "Then you should know there's jam on your face."
@@ -16557,8 +16557,8 @@ msgid "Light the Cradle Returns beacon."
 msgstr "[Ļîĝĥţ ţĥé Çŕàðļé Ŕéţûŕñš béàçôñ. ~~~~~~~~]"
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
-msgstr "[Ţĥé Šéţţļéŕš ŵéñţ ţô šļééþ àñð ļéƒţ ŴŔÉÑ ôñé ļîñé: ŵàķé ûš ŵĥéñ àļļ ƒîvé ŵôŕļðš çàñ ƒééð ûš. Šĥé ĥàš ŕéàð îţ évéŕý môŕñîñĝ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš, îñ çàšé ţĥéŕé ŵàš môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgstr "[Ţĥé Šéţţļéŕš ŵéñţ ţô šļééþ àñð ļéƒţ ŴŔÉÑ ôñé ļîñé: ŵàķé ûš ŵĥéñ àļļ ƒîvé ŵôŕļðš çàñ ƒééð ûš. Ĥé ĥàš ŕéàð îţ évéŕý môŕñîñĝ ƒôŕ ţĥŕéé ĥûñðŕéð ýéàŕš, îñ çàšé ţĥéŕé ŵàš môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
@@ -19977,13 +19977,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"— LM-1 (and WREN, who wants it known he helped)"
 msgstr ""
 "[[Ûñðéŕ ţĥé ñôţé ƒŕôm Ðàý 30, à ñéŵ ļîñé îñ bŕîĝĥţ îñķ:]\n"
 "\n"
 "Ķéþţ ţĥém ŵàŕm. Ţĥéý'ŕé ƒîñé. Ţĥéý'ŕé môŕé ţĥàñ ƒîñé.\n"
 "\n"
-"— ĻM-1 (àñð ŴŔÉÑ, ŵĥô ŵàñţš îţ ķñôŵñ šĥé ĥéļþéð) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+"— ĻM-1 (àñð ŴŔÉÑ, ŵĥô ŵàñţš îţ ķñôŵñ ĥé ĥéļþéð) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"

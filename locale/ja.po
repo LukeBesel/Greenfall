@@ -693,7 +693,7 @@ msgstr "%sと友だちになったよ！ロッカーの「ペット」で選ぼ�
 
 #: fauna/trail_cat.gd:5
 msgid "Brown tabby"
-msgstr "茶トラ"
+msgstr "キジトラ"
 
 #: fauna/trail_cat.gd:5
 msgid "Tuxedo"
@@ -8225,7 +8225,7 @@ msgid "Trash bin, level %d of %d"
 msgstr "ゴミ箱 レベル%d / %d"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
 msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
 
 #: systems/camp/hub_builds.gd:222
@@ -14838,7 +14838,7 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "WRENって、上からぼくらが見えるのかな？"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "She sees everything."
+msgid "He sees everything."
 msgstr "何でも見えてる。"
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
@@ -16526,7 +16526,7 @@ msgid "Light the Cradle Returns beacon."
 msgstr "「Cradle号の帰還」のビーコンを灯す。"
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
 msgstr "入植者たちは眠りにつき、WRENに一行だけ残した。「五つの星すべてで食べていけるようになったら起こして」。続きがあるかもしれないと、WRENは三百年間、毎朝読み返している。"
 
 #: data/codex.json:homeward.buried_worlds.name
@@ -19946,7 +19946,7 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"— LM-1 (and WREN, who wants it known he helped)"
 msgstr ""
 "［30日目のメモの下に、明るいインクで新しい1行：］\n"
 "\n"
@@ -37351,11 +37351,27 @@ msgstr ""
 "\n"
 "インゲル"
 
-#~ msgid "He sees everything."
+#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+#~ msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
+
+#~ msgid "She sees everything."
 #~ msgstr "何でも見えてる。"
 
-#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
 #~ msgstr "入植者たちは眠りにつき、WRENに一行だけ残した。「五つの星すべてで食べていけるようになったら起こして」。続きがあるかもしれないと、WRENは三百年間、毎朝読み返している。"
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known she helped)"
+#~ msgstr ""
+#~ "［30日目のメモの下に、明るいインクで新しい1行：］\n"
+#~ "\n"
+#~ "温めておいたよ。元気だよ。元気すぎるくらい。\n"
+#~ "\n"
+#~ "— LM-1（と、手伝ったことを知っておいてほしいWREN）"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  パネルを隠す"
@@ -37411,9 +37427,6 @@ msgstr ""
 #~ msgid "The signal tower picks up the Cradle's old work orders now. We may as well do them."
 #~ msgstr "信号塔がCradle号の古い作業指示を拾うようになった。せっかくだから、片づけていこう。"
 
-#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
-#~ msgstr "WRENの声は信号塔を通して届く。レベルが上がるほど、はっきり聞こえる。"
-
 #~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 #~ msgstr "Haul Bugが来るまでは、ベールのそばで[%s]を押して、はかりまで運ぼう。"
 
@@ -37425,19 +37438,6 @@ msgstr ""
 
 #~ msgid "Build the Mk V drive"
 #~ msgstr "Mk Vドライブを作る"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known he helped)"
-#~ msgstr ""
-#~ "［30日目のメモの下に、明るいインクで新しい1行：］\n"
-#~ "\n"
-#~ "温めておいたよ。元気だよ。元気すぎるくらい。\n"
-#~ "\n"
-#~ "— LM-1（と、手伝ったことを知っておいてほしいWREN）"
 
 #~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 #~ msgstr "まだ何かがきみのポッドにつかまってるよ、Lumi。小さくて、明かりを持ってる。作業台で直してあげて。"

@@ -717,7 +717,7 @@ msgstr "三花"
 
 #: fauna/trail_cat.gd:5
 msgid "Raccoon"
-msgstr "狸猫"
+msgstr "浣熊"
 
 #: fauna/trail_cat.gd:5
 msgid "Retriever pup"
@@ -8225,8 +8225,8 @@ msgid "Trash bin, level %d of %d"
 msgstr "垃圾桶，%d / %d 级"
 
 #: systems/camp/hub_builds.gd:218
-msgid "WREN reaches you through the signal tower. Each level makes her clearer."
-msgstr "WREN 通过信号塔联系你。每升一级，她的声音就更清楚。"
+msgid "WREN reaches you through the signal tower. Each level makes him clearer."
+msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
 #: systems/camp/hub_builds.gd:222
 msgid "Tier %d of %d"
@@ -14838,8 +14838,8 @@ msgid "Do you think WREN can see us from up there?"
 msgstr "你说 WREN 在上面看得见我们吗？"
 
 #: data/banter.json:moments[something_on_your_face].beats[1].lumi
-msgid "She sees everything."
-msgstr "她什么都看得见。"
+msgid "He sees everything."
+msgstr "他什么都看得见。"
 
 #: data/banter.json:moments[something_on_your_face].beats[2].juno
 msgid "Then you should know there's jam on your face."
@@ -16526,8 +16526,8 @@ msgid "Light the Cradle Returns beacon."
 msgstr "点亮“Cradle号归来”的信标。"
 
 #: data/codex.json:homeward.charter.desc
-msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
-msgstr "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来她每天早上都读一遍，怕后面还有别的话。"
+msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
+msgstr "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来他每天早上都读一遍，怕后面还有别的话。"
 
 #: data/codex.json:homeward.buried_worlds.name
 msgid "The Buried Worlds"
@@ -19946,13 +19946,13 @@ msgid ""
 "\n"
 "Kept them warm. They're fine. They're more than fine.\n"
 "\n"
-"— LM-1 (and WREN, who wants it known she helped)"
+"— LM-1 (and WREN, who wants it known he helped)"
 msgstr ""
 "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
 "\n"
 "一直让它们暖着。它们很好。好得不得了。\n"
 "\n"
-"—— LM-1（还有 WREN，她希望大家知道她帮了忙）"
+"—— LM-1（还有 WREN，他希望大家知道他帮了忙）"
 
 #: data/homeward.json:docs.anvil_arrive.header
 msgid "M I N E   H E A D   O F F I C E"
@@ -37351,11 +37351,27 @@ msgstr ""
 "\n"
 "英厄"
 
-#~ msgid "He sees everything."
-#~ msgstr "她什么都看得见。"
+#~ msgid "WREN reaches you through the signal tower. Each level makes her clearer."
+#~ msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
 
-#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. He has read it every morning for three hundred years, in case there was more."
-#~ msgstr "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来她每天早上都读一遍，怕后面还有别的话。"
+#~ msgid "She sees everything."
+#~ msgstr "他什么都看得见。"
+
+#~ msgid "The Settlers went to sleep and left WREN one line: wake us when all five worlds can feed us. She has read it every morning for three hundred years, in case there was more."
+#~ msgstr "定居者睡去前，给 WREN 留了一句话：等五个世界都能养活我们，就叫醒我们。三百年来他每天早上都读一遍，怕后面还有别的话。"
+
+#~ msgid ""
+#~ "[Under the note from Day 30, a new line in bright ink:]\n"
+#~ "\n"
+#~ "Kept them warm. They're fine. They're more than fine.\n"
+#~ "\n"
+#~ "— LM-1 (and WREN, who wants it known she helped)"
+#~ msgstr ""
+#~ "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
+#~ "\n"
+#~ "一直让它们暖着。它们很好。好得不得了。\n"
+#~ "\n"
+#~ "—— LM-1（还有 WREN，他希望大家知道他帮了忙）"
 
 #~ msgid "{kbd:open_globe}{pad:#3}  hide panel"
 #~ msgstr "{kbd:open_globe}{pad:#3}  隐藏面板"
@@ -37411,9 +37427,6 @@ msgstr ""
 #~ msgid "The signal tower picks up the Cradle's old work orders now. We may as well do them."
 #~ msgstr "信号塔现在能收到Cradle号的旧工作单了。既然收到了，那就做了吧。"
 
-#~ msgid "WREN reaches you through the signal tower. Each level makes him clearer."
-#~ msgstr "WREN 通过信号塔联系你。每升一级，他的声音就更清楚。"
-
 #~ msgid "Until we hire a Haul Bug, press [%s] by a bale and carry it to the scale."
 #~ msgstr "在有 Haul Bug 之前，走到捆包旁按 [%s]，把它搬到磅秤上。"
 
@@ -37425,19 +37438,6 @@ msgstr ""
 
 #~ msgid "Build the Mk V drive"
 #~ msgstr "建造 Mk V 推进器"
-
-#~ msgid ""
-#~ "[Under the note from Day 30, a new line in bright ink:]\n"
-#~ "\n"
-#~ "Kept them warm. They're fine. They're more than fine.\n"
-#~ "\n"
-#~ "— LM-1 (and WREN, who wants it known he helped)"
-#~ msgstr ""
-#~ "［在第 30 天的纸条下面，用明亮的墨水写着新的一行：］\n"
-#~ "\n"
-#~ "一直让它们暖着。它们很好。好得不得了。\n"
-#~ "\n"
-#~ "—— LM-1（还有 WREN，他希望大家知道他帮了忙）"
 
 #~ msgid "Something is still holding on to your pod, Lumi. Small, with a lamp. Repair him at the workbench."
 #~ msgstr "还有个东西抓着你的逃生舱，Lumi。小小的，带着一盏灯。到工作台把他修好吧。"

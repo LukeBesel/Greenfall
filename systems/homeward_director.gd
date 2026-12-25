@@ -537,7 +537,7 @@ func _owed_words(here: int) -> void:
 			_queue.append("words:%d" % k)
 
 
-## Profile beats: planet k passed its halfway mark and WREN has not answered yet; she has not
+## Profile beats: planet k passed its halfway mark and WREN has not answered yet; he has not
 ## finished the lines of planet k's exit beat.
 func _half_due(k: int) -> String:
 	return "%s_half_due" % _pid(k)
@@ -772,7 +772,7 @@ func _arrival_beat(k: int) -> void:
 		_doc_beat(arrival, "" if not arc.is_empty() else "home_arrive")
 
 
-## This planet's signal tower stands: WREN's welcome, if she still owes it (Wren.on_signal_raised).
+## This planet's signal tower stands: WREN's welcome, if he still owes it (Wren.on_signal_raised).
 func signal_up() -> void:
 	var k := Homeward.current_planet()
 	if k > 0 and Homeward.beat_done("%s_arrive" % _pid(k)):

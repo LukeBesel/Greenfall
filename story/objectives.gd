@@ -27,7 +27,7 @@ const POINT_AT: float = 0.7
 var world: Node
 var chain: Array = []
 var brief_lines: Array = []
-var wren_brief: Array = []  ## [v2guide] WREN's briefing once the tower carries her
+var wren_brief: Array = []  ## [v2guide] WREN's briefing once the tower carries him
 var step: int = 0
 var _river_id: String = ""
 var _west_scale := {}
@@ -343,7 +343,7 @@ func _brief_after(delay: float, heard := 0) -> void:
 	get_tree().create_timer(delay).timeout.connect(_play_brief.bind(heard))
 
 
-## WREN's plan, then the card. The card shows when her last line starts (or after a while).
+## WREN's plan, then the card. The card shows when his last line starts (or after a while).
 func _play_brief(heard := 0) -> void:
 	if revealed:
 		return
@@ -3600,7 +3600,7 @@ func _depot_pos() -> Variant:
 
 
 # --- [v2guide] WREN narrates the journey ----------------------------------------------------------
-# Owner 2026-11-08 playtest 2 #34: once the signal tower carries her, WREN says who she is and the
+# Owner 2026-11-08 playtest 2 #34: once the signal tower carries him, WREN says who he is and the
 # plan home (wren_brief), then gives one line (lines[0]) as each new story step starts. At most one
 # line per step (flags.wren_steps), nothing while a modal is open (Wren holds its queue then too),
 # and nothing before the tower (no backlog of step lines).
@@ -3663,7 +3663,7 @@ func _narrate() -> void:
 	var ls: Array = step_lines(def)
 	# [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
 	# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
-	# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
+	# "Keep cleaning. WREN is looking for Haul Bug plans." His step line said "Build one at the
 	# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
 	# (systems/research.gd), once.
 	if (companion and not def.get("radio", false) and id not in ["tower2", "shuttle", "hub_fly_2"]) \
