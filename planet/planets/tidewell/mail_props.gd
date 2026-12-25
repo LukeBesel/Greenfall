@@ -23,7 +23,8 @@ static func _done(root: Node3D, b: KitMesh.Builder, far_m: float = 420.0) -> Nod
 
 ## The bow looks along +Z, the wheel stands aft. Before Lumi gets it going its paint is worn.
 ## nets: -1 has the mail aboard, else the song's deck with so many cut nets (song_props.gd).
-static func boat(running: bool, plants: bool = false, nets: int = -1) -> Node3D:
+## flags: strings of flags from the mast's top, the first to the bow, the second to the stern.
+static func boat(running: bool, plants: bool = false, nets: int = -1, flags: int = 0) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(5201, {}, "restored" if running else "broken")
 	var hull: Mesh = TideProps.hull_mesh(7.4, 2.7, 1.25, 0.6, 2.4, 0.42)
@@ -62,6 +63,8 @@ static func boat(running: bool, plants: bool = false, nets: int = -1) -> Node3D:
 	b.box(RED, Vector3(0.02, 0.34, 0.8), KitMesh.xf(foot + Vector3(0, 2.05, -0.42)), 0.004)
 	b.box(CREAM, Vector3(0.026, 0.12, 0.8), KitMesh.xf(foot + Vector3(0, 2.05, -0.42)), 0.004)
 	b.cyl("trim:warm" if running else "glass", 0.08, 0.14, KitMesh.xf(foot + Vector3(0, 2.3, 0)), 0.03, 8)
+	for k: int in mini(flags, 2):
+		_bunting(b, foot + Vector3(0, 2.25, 0), Vector3(0, deck + 0.35, 3.3) if k == 0 else Vector3(0, deck + 0.95, -3.3), 9)
 	# Sacks of old mail along the sides.
 	if plants:
 		GroveProps.cargo(b, deck)
@@ -112,8 +115,99 @@ static func sack() -> Node3D:
 	return _done(root, b)
 
 
+## Something in the lane that is hauled aboard.
+static func find(kind: String) -> Node3D:
+	match kind:
+		"lunch":
+			return _lunch()
+		"seat":
+			return _seat()
+		"toy":
+			return _toy()
+		"flags":
+			return _flags()
+	return sack()
+
+
+## A tin lunch box, bigger than life so that it is seen from the wheel, with a gull's feather on it.
+static func _lunch() -> Node3D:
+	var root := Node3D.new()
+	var b := KitMesh.Builder.new(5203, {}, "restored")
+	var at: Transform3D = KitMesh.xf(Vector3(0, 0.1, 0), Vector3(10, 24, 7))
+	b.box("paint:#3f7fa6", Vector3(1.5, 0.62, 0.95), at, 0.12)
+	b.box(CREAM, Vector3(1.54, 0.09, 0.99), at * KitMesh.xf(Vector3(0, 0.14, 0)), 0.03)
+	b.box("paint:#3f7fa6", Vector3(1.46, 0.2, 0.91), at * KitMesh.xf(Vector3(0, 0.36, 0)), 0.09)
+	b.box(CREAM, Vector3(0.62, 0.26, 0.03), at * KitMesh.xf(Vector3(0, -0.06, 0.485)), 0.01)
+	for s: float in [-1.0, 1.0]:
+		b.box("steel", Vector3(0.14, 0.24, 0.05), at * KitMesh.xf(Vector3(s * 0.52, 0.16, 0.5)), 0.015)
+		b.rod("dark_steel", at * Vector3(s * 0.32, 0.44, 0), at * Vector3(s * 0.24, 0.66, 0), 0.03, 6)
+	b.rod(RED, at * Vector3(-0.26, 0.67, 0), at * Vector3(0.26, 0.67, 0), 0.06, 8)
+	b.box("paint:#f4f4f0", Vector3(0.1, 0.02, 0.5), at * KitMesh.xf(Vector3(0.45, 0.48, 0.1), Vector3(8, 38, 0)), 0.008)
+	return _done(root, b)
+
+
+## A double seat from the ferry, afloat on its back rest's cushion.
+static func _seat() -> Node3D:
+	var root := Node3D.new()
+	var b := KitMesh.Builder.new(5204, {}, "restored")
+	var at: Transform3D = KitMesh.xf(Vector3(0, -0.05, 0), Vector3(-16, 18, 6))
+	b.box("paint:#2f7d6b", Vector3(1.9, 0.22, 0.9), at * KitMesh.xf(Vector3(0, 0.15, 0)), 0.09)
+	b.box("paint:#2f7d6b", Vector3(1.9, 1.05, 0.2), at * KitMesh.xf(Vector3(0, 0.72, -0.5), Vector3(-12, 0, 0)), 0.09)
+	b.box(CREAM, Vector3(0.05, 1.0, 0.22), at * KitMesh.xf(Vector3(0, 0.74, -0.49), Vector3(-12, 0, 0)), 0.01)
+	b.box(TIMBER, Vector3(2.05, 0.08, 1.0), at, 0.02)
+	for s: float in [-1.0, 1.0]:
+		var arm := PackedVector3Array([at * Vector3(s * 1.02, 0.0, 0.42), at * Vector3(s * 1.02, 0.55, 0.42), at * Vector3(s * 1.02, 0.6, 0.0), at * Vector3(s * 1.02, 0.6, -0.5)])
+		b.tube("steel", arm, 0.045, 7, 0.0)
+		b.cyl("paint:#e06a2c", 0.2, 0.36, KitMesh.xf(Vector3(s * 1.25, -0.1, 0.3)), 0.09, 10)
+	return _done(root, b)
+
+
+## A child's boat with a paper sail, bow along +Z.
+static func _toy() -> Node3D:
+	var root := Node3D.new()
+	var b := KitMesh.Builder.new(5205, {}, "restored")
+	var hull: Mesh = TideProps.hull_mesh(2.0, 0.8, 0.45, 0.2, 0.7, 0.42)
+	TideProps.add_mesh(b, YELLOW, hull, KitMesh.xf(Vector3(0, -0.12, 0)), 0)
+	TideProps.add_mesh(b, RED, hull, KitMesh.xf(Vector3(0, -0.12, 0)), 1)
+	b.box(TIMBER, Vector3(0.52, 0.05, 1.2), KitMesh.xf(Vector3(0, 0.28, -0.1)), 0.01)
+	b.rod(TIMBER_DARK, Vector3(0, 0.25, 0.15), Vector3(0, 1.85, 0.15), 0.035, 6)
+	for k: int in 5:  # the sail: strips that get shorter to the top
+		b.box("paint:#f7f3e6", Vector3(0.025, 0.25, 0.95 - 0.17 * k), KitMesh.xf(Vector3(0.0, 0.62 + 0.25 * k, 0.1 - (0.95 - 0.17 * k) * 0.5)), 0.004)
+	b.box(BLUE, Vector3(0.03, 0.2, 0.2), KitMesh.xf(Vector3(0.0, 0.88, -0.25)), 0.004)
+	b.box(RED, Vector3(0.02, 0.14, 0.32), KitMesh.xf(Vector3(0, 1.8, -0.03)), 0.003)
+	return _done(root, b)
+
+
+## A string of flags, afloat between two corks.
+static func _flags() -> Node3D:
+	var root := Node3D.new()
+	var b := KitMesh.Builder.new(5206, {}, "restored")
+	for s: float in [-1.0, 1.0]:
+		b.cyl("paint:#e06a2c", 0.24, 0.4, KitMesh.xf(Vector3(s * 2.0, -0.12, 0)), 0.1, 10)
+		b.rod(TIMBER_DARK, Vector3(s * 2.0, 0.2, 0), Vector3(s * 2.0, 1.5, 0), 0.04, 6)
+	_bunting(b, Vector3(-2.0, 1.45, 0), Vector3(2.0, 1.45, 0), 8)
+	return _done(root, b)
+
+
+## Small flags in four colours on a line that sags a little.
+static func _bunting(b: KitMesh.Builder, from: Vector3, to: Vector3, count: int) -> void:
+	var line := PackedVector3Array()
+	for k: int in count + 1:
+		var t: float = float(k) / count
+		line.append(from.lerp(to, t) - Vector3(0, sin(t * PI) * 0.28, 0))
+	b.tube(ROPE, line, 0.018, 5, 0.0)
+	var flat: Vector3 = (to - from) * Vector3(1, 0, 1)
+	var turn: float = rad_to_deg(atan2(flat.x, flat.z))
+	for k: int in count:
+		var col: String = [RED, YELLOW, BLUE, CREAM][k % 4]
+		var mid: Vector3 = (line[k] + line[k + 1]) * 0.5
+		b.box(col, Vector3(0.02, 0.17, 0.24), KitMesh.xf(mid - Vector3(0, 0.1, 0), Vector3(0, turn, 0)), 0.003)
+		b.box(col, Vector3(0.02, 0.12, 0.12), KitMesh.xf(mid - Vector3(0, 0.23, 0), Vector3(0, turn, 0)), 0.003)
+
+
 ## A bell buoy: float, cage, bell and a top mark. It stands; mail_run.gd lays it on its side.
-static func buoy(index: int, righted: bool, size: float = 1.0) -> Node3D:
+## lamp: a lantern hangs in the cage instead of the bell, and shines once it is put right.
+static func buoy(index: int, righted: bool, size: float = 1.0, lamp: bool = false) -> Node3D:
 	var root := Node3D.new()
 	var b := KitMesh.Builder.new(5210 + index, {}, "restored" if righted else "broken")
 	var col: String = RED if index % 2 == 0 else "paint:#2f7d6b"
@@ -133,12 +227,26 @@ static func buoy(index: int, righted: bool, size: float = 1.0) -> Node3D:
 		for k: int in 13:
 			ring.append(t * Vector3(cos(TAU * k / 12.0) * r, y, sin(TAU * k / 12.0) * r))
 		b.tube(col, ring, 0.03 * size, 6, 0.0)
-	# The bell under its yoke.
-	b.cyl("paint:#c99a3f" if righted else "paint:#6d6748", 0.3, 0.12, t * KitMesh.xf(Vector3(0, 1.12, 0)), 0.03, 14)
-	b.cyl("paint:#c99a3f" if righted else "paint:#6d6748", 0.23, 0.26, t * KitMesh.xf(Vector3(0, 1.22, 0)), 0.1, 14)
+	if lamp:
+		b.cyl("trim:warm" if righted else "glass", 0.24, 0.46, t * KitMesh.xf(Vector3(0, 1.1, 0)), 0.06, 14)
+		b.cyl("dark_steel", 0.29, 0.08, t * KitMesh.xf(Vector3(0, 1.04, 0)), 0.02, 14)
+	else:  # the bell under its yoke
+		b.cyl("paint:#c99a3f" if righted else "paint:#6d6748", 0.3, 0.12, t * KitMesh.xf(Vector3(0, 1.12, 0)), 0.03, 14)
+		b.cyl("paint:#c99a3f" if righted else "paint:#6d6748", 0.23, 0.26, t * KitMesh.xf(Vector3(0, 1.22, 0)), 0.1, 14)
 	b.rod("dark_steel", t * Vector3(0, 1.48, 0), t * Vector3(0, 1.75, 0), 0.03 * size, 6)
 	b.cyl(col, 0.3, 0.08, t * KitMesh.xf(Vector3(0, 2.3, 0)), 0.02, 12)
 	b.cyl(YELLOW if righted else "paint:#8a7a4e", 0.22, 0.4, t * KitMesh.xf(Vector3(0, 2.4, 0)), 0.1, 10)
+	if lamp and righted:
+		var light := OmniLight3D.new()
+		light.position = Vector3(0, 1.4 * size, 0)
+		light.light_color = Color(1.0, 0.78, 0.48)
+		light.light_energy = 1.6
+		light.omni_range = 14.0
+		light.shadow_enabled = false
+		light.distance_fade_enabled = true
+		light.distance_fade_begin = 120.0
+		light.distance_fade_length = 40.0
+		root.add_child(light)
 	return _done(root, b)
 
 

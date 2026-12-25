@@ -4,7 +4,9 @@ extends Node3D
 ## Coral Reach, North Quay, the Old Ferry Dock, the Ore Barge, Pim's Hill, the big bell out at sea and
 ## home again. The boat's bow
 ## clears the lane, sunken bell buoys along it are righted so that they ring again, and sacks lost
-## overboard are fished out. Nothing is timed; the boat waits wherever Lumi leaves it.
+## overboard are fished out. Nothing is timed; the boat waits wherever Lumi leaves it. The legs stand
+## between the outer islands on the card, and each has its own things in the water ("finds"): lunch
+## boxes, ferry seats, lamps to light, toy boats that sail round, flags for the mast.
 ##
 ## The card's steps are in route.json with "trail": "mail": part "boat" (get it going), then part
 ## "leg" with "leg": 0.. . Each counts in GameState.stats[key]; a leg counts its spots and its letter.
@@ -47,6 +49,7 @@ var _state: Dictionary = {}
 var _lines: Array[PackedVector3Array] = []
 var _along: Array[PackedFloat32Array] = []
 var _things: Dictionary = {}     # "leg:spot" or "stop:n" -> Node3D
+var _rung: Dictionary = {}       # the buoys the boat is passing now
 var _floats: MultiMeshInstance3D
 var _floats_leg: int = -1
 var _wait: float = 0.0
@@ -295,8 +298,31 @@ func boat_sea(dir: Vector3) -> float:
 	return (_world.get("orbit").get("globe") as OrbitPlanet).terrain.ground(dir).length() - SphereWater.BELOW_LAND
 
 
-func is_sack(k: int) -> bool:
-	return k % int(cfg["sack_every"]) == int(cfg["sack_every"]) - 1
+## What lies at a spot: "bell" or "lamp" (a buoy to put right), else something to haul aboard.
+func kind_of(leg: int, k: int) -> String:
+	return str(((cfg["finds"] as Array)[leg] as Array)[k])
+
+
+func is_buoy(leg: int, k: int) -> bool:
+	return kind_of(leg, k) in ["bell", "lamp"]
+
+
+## How many of the same kind come before it on the round.
+func nth_of(leg: int, k: int) -> int:
+	var kind: String = kind_of(leg, k)
+	var n: int = (cfg["finds"][leg] as Array).slice(0, k).count(kind)
+	for l: int in leg:
+		n += (cfg["finds"][l] as Array).count(kind)
+	return n
+
+
+## Strings of flags hauled in so far: the boat wears them.
+func flags_up() -> int:
+	var n: int = 0
+	for leg: int in legs():
+		for k: int in spots_of(leg):
+			n += 1 if kind_of(leg, k) == "flags" and _done("%d:%d" % [leg, k]) else 0
+	return n
 
 
 func spot_xf(leg: int, k: int) -> Transform3D:
@@ -329,6 +355,7 @@ func _build_boat() -> void:
 	boat.cfg = cfg["boat"]
 	boat.lane = lane
 	boat.running = int(GameState.stats.get(BOAT_STEP, 0)) > 0
+	boat.flags = flags_up()
 	add_child(boat)
 	if _state.get("at") is Array:
 		var a: Array = _state["at"]
@@ -410,7 +437,23 @@ func _tend() -> void:
 			_put_landing(id, stop)
 		elif not near and _things.has(id):
 			_drop(id)
+	_ring_in_passing()
 	_tend_floats(leg)
+
+
+## The bells that stand again ring as the boat goes by, once each time.
+func _ring_in_passing() -> void:
+	for id: String in _things:
+		if id.begins_with("stop:"):
+			continue
+		var at: PackedStringArray = id.split(":")
+		var near: bool = boat.aboard and boat.spot().distance_to((_things[id] as Node3D).global_position) < float(cfg["ring_m"])
+		if near and not _rung.has(id) and _done(id) and kind_of(int(at[0]), int(at[1])) == "bell":
+			Audio.play("tw_mail_buoy_bell")
+		if near:
+			_rung[id] = true  # also one just raised: it has rung already
+		else:
+			_rung.erase(id)
 
 
 func spot_xf_near(leg: int, k: int) -> Vector3:
@@ -442,16 +485,35 @@ func _put(id: String, leg: int, k: int) -> void:
 	n.global_transform = spot_xf(leg, k)
 	_things[id] = n
 	var done: bool = _done(id)
-	if is_sack(k):
+	var kind: String = kind_of(leg, k)
+	if not is_buoy(leg, k):
 		if done:
 			return
-		n.add_child(Props.sack())
-		_use(n, tr("%s   haul the sack aboard") % "E", _haul.bind(id, leg, k))
+		var look: Node3D = Props.find(kind)
+		n.add_child(look)
+		if kind == "toy":
+			_sail_round(n, look)
+		_use(n, Words.prompt(kind) % "E", _haul.bind(id, leg, k))
 		return
-	n.add_child(Props.buoy(leg + k, done))
-	_lean(n, 0.0 if done else 1.0)
+	n.add_child(Props.buoy(leg + k, done, 1.0, kind == "lamp"))
+	_lean(n, 0.0 if done else _tilt(kind))
 	if not done:
-		_use(n, tr("%s   raise the bell buoy") % "E", _right.bind(id, leg, k))
+		_use(n, Words.prompt(kind) % "E", _right.bind(id, leg, k))
+
+
+## A lamp buoy only hangs askew: it is dark, not sunk.
+func _tilt(kind: String) -> float:
+	return 0.2 if kind == "lamp" else 1.0
+
+
+## A toy boat goes round and round by itself.
+func _sail_round(n: Node3D, look: Node3D) -> void:
+	look.position = Vector3(float(cfg["toy_round_m"]), 0.0, 0.0)
+	var hub := Node3D.new()
+	n.add_child(hub)
+	look.reparent(hub, false)
+	look.rotation.y = PI  # bow first
+	hub.create_tween().set_loops().tween_property(hub, "rotation:y", TAU, float(cfg["toy_round_s"])).from(0.0)
 
 
 func _put_landing(id: String, stop: int) -> void:
@@ -499,13 +561,16 @@ func _right(id: String, leg: int, k: int) -> void:
 	var n: Node3D = _things[id]
 	(_world.get("interactables") as Interactables).unregister(n)
 	n.get_child(0).free()
-	n.add_child(Props.buoy(leg + k, true))
-	_lean(n, 1.0)
-	Audio.play("tw_mail_buoy_up")
+	var lamp: bool = kind_of(leg, k) == "lamp"
+	n.add_child(Props.buoy(leg + k, true, 1.0, lamp))
+	var from: float = _tilt(kind_of(leg, k))
+	_lean(n, from)
+	Audio.play("an_light_lamp" if lamp else "tw_mail_buoy_up")
 	Vfx.burst("puff", n.global_position, Color(0.9, 0.97, 1.0, 0.8), 2.0)
 	var tw: Tween = n.create_tween()
-	tw.tween_method(func(v: float) -> void: _lean(n, v), 1.0, 0.0, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	tw.tween_callback(func() -> void: Audio.play("tw_mail_buoy_bell"))
+	tw.tween_method(func(v: float) -> void: _lean(n, v), from, 0.0, 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	if not lamp:
+		tw.tween_callback(func() -> void: Audio.play("tw_mail_buoy_bell"))
 	_count(leg)
 
 
@@ -525,19 +590,17 @@ func _haul(id: String, leg: int, k: int) -> void:
 		Audio.play("tw_mail_haul_in")
 		for c: Node in n.get_children():
 			c.queue_free())
-	_postcard(leg, k)
+	_tell(leg, k)
 	_count(leg)
+	boat.flags = flags_up()
 
 
-## What is in the sack.
-func _postcard(leg: int, k: int) -> void:
-	@warning_ignore("integer_division")
-	var nth: int = k / int(cfg["sack_every"])
-	for l: int in leg:
-		@warning_ignore("integer_division")
-		nth += spots_of(l) / int(cfg["sack_every"])
-	var cards: PackedStringArray = Words.postcards()
-	EventBus.toast.emit(tr("A postcard: %s") % cards[nth % cards.size()], "info")
+## What it was, or what is in the sack.
+func _tell(leg: int, k: int) -> void:
+	var kind: String = kind_of(leg, k)
+	var lines: PackedStringArray = Words.postcards() if kind == "sack" else Words.finds(kind)
+	var line: String = lines[nth_of(leg, k) % lines.size()]
+	EventBus.toast.emit(tr("A postcard: %s") % line if kind == "sack" else line, "info")
 
 
 func _post(id: String, stop: int) -> void:
@@ -586,8 +649,8 @@ func skip_leg(leg: int) -> void:
 		if _done(id):
 			continue
 		(_state["done"] as Array).append(id)
-		if is_sack(k):
-			_postcard(leg, k)
+		if not is_buoy(leg, k):
+			_tell(leg, k)
 		if _things.has(id):
 			_drop(id)  # _tend puts it back as it looks when done
 	if not _read(leg):
@@ -596,6 +659,7 @@ func skip_leg(leg: int) -> void:
 	if _things.has(landing):
 		_drop(landing)
 	_count(leg)
+	boat.flags = flags_up()
 	_bring_boat(leg + 1 if boat.aboard else recall_stop())
 	_keep()
 	_ashore = boat.aboard and leg_now() >= legs()
