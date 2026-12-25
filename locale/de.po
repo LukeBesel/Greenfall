@@ -635,31 +635,31 @@ msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "Die Tonne nimmt jetzt nur noch Ballen. Drück [%s] und press einen für die Waage."
 
-#: fauna/fauna.gd:2841
+#: fauna/fauna.gd:2853
 msgid "E   pet %s"
 msgstr "E   %s streicheln"
 
-#: fauna/fauna.gd:2842
+#: fauna/fauna.gd:2854
 msgid "E   pet the cat"
 msgstr "E   die Katze streicheln"
 
-#: fauna/fauna.gd:2900
+#: fauna/fauna.gd:2912
 msgid "E   scatter crumbs for the birds"
 msgstr "E   Krümel für die Vögel streuen"
 
-#: fauna/fauna.gd:2948
+#: fauna/fauna.gd:2960
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sammlung hinzugefügt."
 
-#: fauna/fauna.gd:3019
+#: fauna/fauna.gd:3031
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:3456 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3468 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
-#: fauna/fauna.gd:3547 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3559 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto gemacht: %s. Es ist in deiner Sammlung."
 
@@ -2685,23 +2685,23 @@ msgstr "die Linse aufheben"
 msgid "put the lens in"
 msgstr "die Linse einsetzen"
 
-#: planet/planets/tidewell/crane_play.gd:321
+#: planet/planets/tidewell/crane_play.gd:322
 msgid "take the crane's lever"
 msgstr "den Kranhebel nehmen"
 
-#: planet/planets/tidewell/crane_play.gd:325
+#: planet/planets/tidewell/crane_play.gd:326
 msgid "set it down"
 msgstr "absetzen"
 
-#: planet/planets/tidewell/crane_play.gd:328 data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.leave.prompt
+#: planet/planets/tidewell/crane_play.gd:329 data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.leave.prompt
 msgid "let go of the lever"
 msgstr "den Hebel loslassen"
 
-#: planet/planets/tidewell/crane_play.gd:329
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "hook it"
 msgstr "anhängen"
 
-#: planet/planets/tidewell/crane_play.gd:329
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "That one goes on later."
 msgstr "Das kommt erst später drauf."
 
@@ -5400,7 +5400,7 @@ msgstr "Halt %s gedrückt, um Müll zu werfen  ·  %d/%d"
 msgid "Scrap beetle cleared!"
 msgstr "Müllkäfer besiegt!"
 
-#: planet/sites/sphere_water.gd:496
+#: planet/sites/sphere_water.gd:523
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr "Lumi, ich kann den Grund des Sees sehen. Da unten bewegt sich etwas."
 

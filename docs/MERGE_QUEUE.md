@@ -155,6 +155,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | PR 439, `team/races-last-bend` 627d2004c | Grand Regatta starts and ends in open water |
 | Dell, `team/playtest-fun-verdance` 14adebe61 | the old town clock of Bellford and its four lost figures, after the ending |
 | PR 441, `team/soft-sea-edges` 143e5f686 | clean and dirty water blend instead of meeting at a straight edge |
+| PR 442, `team/anvil-view` e1bf9c8c1 | guard rails on the ore wagons, a carried load that leaves the picture when the camera is inside it, turtles and ducks in the water |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.

@@ -634,31 +634,31 @@ msgstr ""
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr ""
 
-#: fauna/fauna.gd:2841
+#: fauna/fauna.gd:2853
 msgid "E   pet %s"
 msgstr ""
 
-#: fauna/fauna.gd:2842
+#: fauna/fauna.gd:2854
 msgid "E   pet the cat"
 msgstr ""
 
-#: fauna/fauna.gd:2900
+#: fauna/fauna.gd:2912
 msgid "E   scatter crumbs for the birds"
 msgstr ""
 
-#: fauna/fauna.gd:2948
+#: fauna/fauna.gd:2960
 msgid "The birds have decided you're all right. Crumb Bag added to your Collection."
 msgstr ""
 
-#: fauna/fauna.gd:3019
+#: fauna/fauna.gd:3031
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr ""
 
-#: fauna/fauna.gd:3456 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3468 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr ""
 
-#: fauna/fauna.gd:3547 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3559 planet/planets/tidewell/sea_life.gd:1019
 msgid "Photo taken: %s. It's in your Collection."
 msgstr ""
 
@@ -2626,23 +2626,23 @@ msgstr ""
 msgid "put the lens in"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:321
+#: planet/planets/tidewell/crane_play.gd:322
 msgid "take the crane's lever"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:325
+#: planet/planets/tidewell/crane_play.gd:326
 msgid "set it down"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:328 data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.leave.prompt
+#: planet/planets/tidewell/crane_play.gd:329 data/planets.json:rime.hubs[the_borehole].chain[shaft].guide.leave.prompt
 msgid "let go of the lever"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:329
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "hook it"
 msgstr ""
 
-#: planet/planets/tidewell/crane_play.gd:329
+#: planet/planets/tidewell/crane_play.gd:330
 msgid "That one goes on later."
 msgstr ""
 
@@ -5020,7 +5020,7 @@ msgstr ""
 msgid "Scrap beetle cleared!"
 msgstr ""
 
-#: planet/sites/sphere_water.gd:496
+#: planet/sites/sphere_water.gd:523
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr ""
 

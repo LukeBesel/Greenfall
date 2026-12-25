@@ -283,3 +283,26 @@ func test_a_cleaned_hex_takes_its_neighbours_rims_along() -> void:
 	assert_ne(["rim_a", "rim_b", "rim_c"].map(func(p: String) -> Variant: return nb.get_instance_shader_parameter(p)), before)
 	assert_true(sw._rims.is_empty(), "and then it rests")
 	_cells.junk[_lake[0]] = was
+
+
+## Ducks and turtles are set on the surface by SphereWater.fan_r: it is the one that is drawn.
+func test_a_swimmer_is_set_on_the_drawn_surface() -> void:
+	var sw: SphereWater = _water()
+	var off_land: float = 0.0
+	for c: int in _lake.slice(0, 6):
+		sw._build(c)
+		var mi: MeshInstance3D = sw.get_child(-1)
+		var tris: TriangleMesh = mi.mesh.generate_triangle_mesh()
+		var inv: Transform3D = mi.transform.affine_inverse()
+		var points: PackedVector3Array = SphereWater.fan(_grid, _terrain, c)
+		var up: Basis = SphereGrid.frame(_grid.centers[c])
+		for k: int in 24:
+			var d: Vector3 = (_grid.centers[c] * _terrain.R + (up * Vector3(cos(k * 2.4), 0, sin(k * 2.4))) * (0.4 + k * 0.17)).normalized()
+			var hit: Dictionary = tris.intersect_ray(inv * (d * (_terrain.R + 50.0)), inv.basis * -d)
+			assert_false(hit.is_empty())
+			if hit.is_empty():
+				continue
+			var drawn: float = (mi.transform * (hit["position"] as Vector3)).length()
+			assert_almost_eq(SphereWater.fan_r(points, d), drawn, 0.004)
+			off_land = maxf(off_land, absf(_terrain.ground(d).length() - SphereWater.BELOW_LAND - drawn))
+	gut.p("the land's own curve is up to %.3f m off it" % off_land)

@@ -533,10 +533,22 @@ func _land_y(p: Vector3) -> float:
 	return to_local((world.field as SphereField).terrain.ground(to_global(p).normalized())).y
 
 
-## The lake surface (flat: HexField.WATER_Y).
+## The lake surface as it is drawn (flat: HexField.WATER_Y).
+var _fans: Dictionary = {}  # water cell -> SphereWater.fan
+
+
 func _water_y(p: Vector3) -> float:
 	if _globe:
-		return _land_y(p) - SphereWater.BELOW_LAND
+		var h: int = _hex_at(p)
+		if h < 0 or not world.field.is_water(h):
+			return _land_y(p) - SphereWater.BELOW_LAND
+		if not _fans.has(h):
+			if _fans.size() > 64:
+				_fans.clear()
+			var f := world.field as SphereField
+			_fans[h] = SphereWater.fan(f.grid, f.terrain, h)
+		var d: Vector3 = to_global(p).normalized()
+		return to_local(d * SphereWater.fan_r(_fans[h], d)).y
 	return HexField.WATER_Y  # (it was 0.33 m over the globe's water: swimmers hung in the air)
 
 
@@ -2336,7 +2348,7 @@ func _update_swim(a: Animal, dt: float) -> void:
 		_face(a, to, dt, 2.0)
 	elif a.t <= 0.0:
 		a.state = St.SWIM
-	a.pos.y = _water_y(a.pos) + (-0.005 if duck else -0.04)  # [orbB]
+	a.pos.y = _water_y(a.pos) + (-0.05 if duck else -0.075) * a.size  # [orbB]
 	a.phase += dt * 3.0
 	a.bob = sin(a.phase) * 0.008
 	a.head_pitch = lerpf(a.head_pitch, 1.3 if a.state == St.GRAZE else 0.0, dt * 5.0)

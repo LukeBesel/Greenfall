@@ -130,6 +130,33 @@ func _build(c: int) -> void:
 		_stock_fish(c)
 
 
+## The surface as _build draws it over a cell: its middle, then the corners and edge midpoints round it.
+static func fan(g: SphereGrid, land: SphereTerrain, c: int) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var mid: Vector3 = g.centers[c]
+	out.append(mid * (land.R + land.height(mid) - BELOW_LAND))
+	var rim: PackedVector3Array = g.corners(c)
+	for k: int in rim.size():
+		var a: Vector3 = rim[k].normalized()
+		for d: Vector3 in [a, (a + rim[(k + 1) % rim.size()].normalized()).normalized()]:
+			out.append(d * (land.R + land.height(d) - BELOW_LAND))
+	return out
+
+
+## How far from the planet's centre that surface is in direction `d`. It is flat between its points, up to
+## a tenth of a metre off the land's own curve: a swimmer set by the land hung over the water.
+static func fan_r(points: PackedVector3Array, d: Vector3) -> float:
+	var n: int = points.size() - 1
+	for k: int in n:
+		var a: Vector3 = points[1 + k]
+		var b: Vector3 = points[1 + (k + 1) % n]
+		var side: float = signf(points[0].cross(a).dot(b))
+		if points[0].cross(a).dot(d) * side >= -1e-3 and points[0].cross(b).dot(d) * side <= 1e-3:
+			var up: Vector3 = (a - points[0]).cross(b - points[0])
+			return points[0].dot(up) / d.dot(up)
+	return points[0].length()
+
+
 ## [v4world] Shore and depth at a ground direction: r = 1 at the waterline fading out ~4 m onto
 ## the water, g = 0 at the bank to 1 about SHORE_DEEP_M out (the deep middle of a lake).
 ## [water] b = metres to land / SHORE_B_M (0 at the waterline): the shader's waves lapping in.
