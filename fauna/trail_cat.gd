@@ -2,7 +2,7 @@ extends Node3D
 ## A Locker companion follows the ground Lumi actually travelled over.
 ## Wild cats, their adoption and their home territory remain independent.
 const NAMES := ["Biscuit", "Domino", "Pebble", "Acorn", "Mochi", "Patches", "Bandit", "Sunny", "Waffles", "Pip", "Ember"]
-const COATS := ["Brown tabby", "Tuxedo", "Silver tabby", "Chestnut", "Cream", "Calico", "Raccoon", "Retriever pup", "Corgi pup", "Rabbit", "Red fox"]
+const COATS := ["Brown tabby", "Tuxedo", "Silver tabby", "Chestnut", "Cream", "Calico", "Raccoon", "Retriever pup", "Corgi pup", "Rabbit", "Red fox"]  # l10n
 # Stable numeric IDs keep the original coats and their fitted hats.
 const METRES := [42, 244, 442, 740, 866, 1050, 156, 78, 354, 560, 960]
 
