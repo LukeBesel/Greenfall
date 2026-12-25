@@ -544,13 +544,16 @@ static func _power() -> void:
 	await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)
 	print("%s note: power: chest for the bin test %.1f / %.1f" % [TAG, _p.compartment.fill, _p.capacity()])
 	var bin0: Vector3 = _bin_side(4.5)
-	await _walk_to(func() -> Vector3: return bin0, func() -> bool: return _flat(_p.global_position - bin0).length() < 1.5, "near the bin")
+	# Counted from here: the way there may lead past the bin, and a line still up isn't drawn a second time.
 	var fl0: int = _float_idx()
 	_toasts.clear()
+	await _walk_to(func() -> Vector3: return bin0, func() -> bool: return _flat(_p.global_position - bin0).length() < 1.5, "near the bin")
+	var on_way: int = _floats_since(fl0).size()
 	Pace._hint_t = -5000  # the line waits 5 real seconds between showings: at 6x an earlier pass by the bin hid it
 	var f0: float = _p.compartment.fill
 	await _to_bin()
 	await _secs(1.5)
+	print("%s note: power: lines on the way to the bin %d, at it %d" % [TAG, on_way, _floats_since(fl0).size() - on_way])
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
 	_check(said.contains(TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
