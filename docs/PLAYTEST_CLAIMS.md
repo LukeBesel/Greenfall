@@ -19,7 +19,8 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A12 | favours-tidewell | Tidewell: eight favours after the story | running |
 | A13 | drift-tidewell | Tidewell: things that drift past, and odd catches | running |
 | A14 | robot-character | Robots with a character | merged by the lead |
-| A16 | anvil-small | Anvil: ten small systems, first half | in review, waits for its tests |
+| A16 | anvil-small | Anvil: ten small systems, first half | reviewed and repaired, waits for its tests |
+| A17 | anvil-small-two | Anvil: ten small systems, second half | running |
 | A18 | anvil-animals | Anvil: goats, jackdaws, kestrels, hares, bats, toads, moths | reviewed and repaired; now fitted to the new animal bodies; tests asked for |
 | A19 | collector | The text collector learns the new data files | merged by the lead |
 | A20 | sled-again | The hover-sled and Sled Post repairs | merged by the lead |
@@ -52,7 +53,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | B10 | evenings-ochre | Ochre: an evening at the robots' own party, with the shared code for B11 to B13 | running |
 | B14 | goals-rime | Rime: goals worth following | running |
 | B15 | goals-tidewell | Tidewell: goals worth following | running |
-| B16 to B18 | base-lines | What Juno says at each base on Ochre, Tidewell and Anvil | running |
+| B16 to B18 | base-lines | What Juno says at each base on Ochre, Tidewell and Anvil | 111 lines, in review, tests asked for |
 | B19 | road-folk | Friends on the road, on the other planets | running |
 | B20 | achievements | Achievements for planets 2 to 5 | pushed, in review, tests asked for |
 | B21 | yard-decor | More to build in the yard | pushed, in review, tests asked for |

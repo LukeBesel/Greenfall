@@ -38,12 +38,36 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team, 25 December 14:50.** Everybody stood still from 10:35 to 14:30 (usage limit); about 40 helpers work again. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
+**The big team, 25 December 15:25.** About 50 helpers work. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
 
-**The charger again: it is plugged in, but the battery does not charge** (100 % at 10:00, 46 % at 14:32, about 1 % less every four minutes). If nobody looks at the plug, tests stop at about 17:00. Below 12 % nothing heavy starts here.
+**`40a4e7d58` in an exported Windows build: built, unpacked the same byte for byte, started without a script error.** That start took 135.7 s with one picture of 48.1 s, but 45 helpers worked beside it, so this says nothing about speed. The scripted tests of part "Second" run since 15:21; no result yet. By hand (30 minutes on Low, check 6, Town Dash, a storm on Ochre, the Borehole's map, bases on Ochre going up) as soon as the screen is unlocked. It has been locked since at least 14:32.
 
-**`40a4e7d58` is being built** (started 14:33). Then all scripted tests of part "Second" with check 6. By hand (Town Dash, a storm on Ochre on Low, the map at the bottom of the Borehole, bases on Ochre going up) as soon as the screen is unlocked; it is locked now.
+**The charger:** plugged in, 48 %, charging on and off since 14:40; the battery holds its level for now. Below 12 % nothing heavy starts here.
 
+**For Lucas, before a release** (from `team/playtest-asset-sources` `0371e9804`, every one of the game's 1,827 files now has a line in `docs/ASSET_SOURCES.md`): seven Suno songs are for personal use only (known). New: Rime's `wind.ogg` and `tread.ogg` (Freesound 117136 and 842553) have no known maker or licence; somebody must read both pages.
+
+**For the lead, in files that are yours** (read, not run):
+- `story/objectives.gd` `_catch_up`, `_fold_front`, `_chapter_turn`: Ochre's story lines never come twice or in the wrong order, but some are skipped for good, in old saves past 60 % and in new games when crews clean while Lumi is away. Cure: keep the owed pages and tell them in order.
+- `story/objectives.gd:2119`: if level 4 is bought before base 4 wakes, "Four bases are awake" follows directly after the waking notice.
+
+**Handed in since 14:50. Every one waits for its test run; most were never loaded in Godot yet:**
+
+| Branch | What a player gets | State |
+|---|---|---|
+| `bugs-ochre` `7b58e24e4` | four repairs, the worst: Ochre's last scene could start under Juno's Robots page and give camera and controls back at the wrong moment | in review |
+| `bugs-tidewell-two` `28ac44037` | a letter no longer opens on top of the map on the storm beach | in review |
+| `bugs-rime-rest` `64bdaca6d` | three more repairs in Rime's tales, the worst: her note could not be read after the shelter film and the open door stayed solid | in review |
+| `bugs-late` `5f63196d4` | no more fall of 5 m through the Bath House's high terrace; the Long Slide's hoops are the right way out | reviewed; clashes in one test file, being repaired |
+| `next-step` `3350c1002` | on top of the merged part: long jobs no longer run under the goal card at text size 130 % | reviewed |
+| `tidewell-chess` `c2c3740eb` | on top of the merged part: a bale beside a bottle no longer takes E | reviewed |
+| `tale-verdance` `1529a908b` | small sentences on Verdance put right | reviewed |
+| `anvil-small` `3fef7600c` | works clock, wake shows, toys at the big machines, tally sheets, robot of the shift | reviewed, seven faults repaired |
+| `anvil-animals` `924159559` | goats, jackdaws, kestrels, hares, bats, toads and moths; five of the seven are still silent | reviewed; clashes with your new animal bodies, being fitted |
+| `achievements` `559f9ad65` | twelve new ones for planets 2 to 5, in the game only, because Steam's 100 places are full; Naturalist and Wildlife Photographer now count every planet | in review |
+| `yard-decor` `78b5cec2e` | eight things to build in the yard from scrap | in review |
+| `base-lines` `a08f17785` | 111 new lines of Juno at the bases of Ochre, Tidewell and Anvil | in review |
+
+Started: A12 and A13 (Tidewell's favours and drifting things), A17 (Anvil's second five systems). For A9: Anvil's 19 landmarks have a wake show of their own in `anvil-small`, so `base-wake` must leave them out.
 **`2c7914e1d` in an exported Windows build: built and started without a fault, then replaced by `40a4e7d58`.** No verdict: only about three minutes of play.
 - First start with an empty user folder: ready after 62.7 s in the start check, title after 67.9 s by hand. The window was there after 5.4 s. What it shows before the loading picture: not measured, the screen was locked. The graphics driver kept its own cache.
 - New game: film after about a minute of loading. Radio, music screen, workbench, first trash, full chest: all as they should be. Quit from the pause menu went to the title, and CONTINUE was there; not pressed yet. Low was chosen by the game.
