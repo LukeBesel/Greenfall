@@ -15,6 +15,8 @@ const GLINT_PERIOD_S: float = 5.5
 const LIFT_S: float = 0.8
 ## Drawn a little bigger than the models so they read from the play camera.
 const WORLD_SCALE: float = 1.35
+const CORNER_M: float = 22.0  # so close to its "near" a find is looked for first (a hex is 10 m)
+const REMARK_TRIES: int = 40  # twice a second
 
 static var _cfg: Dictionary = {}
 static var _others: Dictionary = {}
@@ -221,6 +223,10 @@ func setup() -> void:
 			avoid.append(to_local(so.call("yard_point", nm)))
 	var min_r: float = float(cfg().get("min_spawn_m", 22.0))
 	var spots: Dictionary = GameState.flags.get("treasure_spots", {}) if GameState.flags.get("treasure_spots") is Dictionary else {}
+	for d: Dictionary in here:  # a find that is new to this save keeps off the spots it already has
+		var had: Dictionary = _saved_spot(spots, str(d["id"]))
+		if not had.is_empty():
+			avoid.append(had["pos"] as Vector3)
 	for k: int in here.size():
 		var d: Dictionary = here[k]
 		var id: String = str(d["id"])
@@ -308,12 +314,12 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 		if not own.is_empty():
 			return own
 	if str(d.get("reveal", "open")) == "clean":
-		var max_m: float = float(d.get("max_m", 0.0))  # near the yard: found while the first hexes get cleaned
-		# Where the yard and the shore leave no spot that near, a little farther out each time.
-		for m: float in ([max_m, max_m * 1.4, max_m * 2.0, max_m * 2.8, 0.0] if max_m > 0.0 else [0.0]):
+		for ring: Array in _rings(d):
+			var mid: Vector3 = ring[0]
+			var m: float = ring[1]
 			var dirty := PackedInt32Array()
 			for c: int in frame_cells:
-				if not f.is_clean(c) and (m <= 0.0 or to_local(f.hex_center(c)).length() < m):
+				if not f.is_clean(c) and (m <= 0.0 or to_local(f.hex_center(c)).distance_to(mid) < m):
 					dirty.append(c)
 			if dirty.size() > 0:
 				var pl: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, dirty, [id], defs, avoid, seed_v)
@@ -321,6 +327,19 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 					return pl[0]
 	var pl2: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, frame_cells, [id], defs, avoid, seed_v)
 	return pl2[0] if not pl2.is_empty() else {}
+
+
+## Where a find under the trash is looked for, one after the other: [the middle, metres round it] (0: anywhere here).
+static func _rings(d: Dictionary) -> Array:
+	var out: Array = []
+	if d.has("near"):  # the corner of the base it belongs to: [x, z] in metres from the pad
+		var at := Vector3(float(d["near"][0]), 0.0, float(d["near"][1]))
+		out = [[at, CORNER_M], [at, CORNER_M * 1.8]]
+	var max_m: float = float(d.get("max_m", 0.0))  # near the yard: found while the first hexes get cleaned
+	# Where the yard and the shore leave no spot that near, a little farther out each time.
+	for m: float in ([max_m, max_m * 1.4, max_m * 2.0, max_m * 2.8, 0.0] if max_m > 0.0 else [0.0]):
+		out.append([Vector3.ZERO, m])
+	return out
 
 
 func _planet_id() -> String:
@@ -509,12 +528,24 @@ func _kept(e: Dictionary) -> void:
 	if not Audio.has_sound("find"):
 		Audio.play("chime", 0.9, -10.0)
 	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_juno}).") % tr(str(d.get("name", id))), "story")
-	var juno: GlimDirector = GlimDirector.of(world)
-	if juno and is_instance_valid(juno.bot) and not juno.bot.broken:
-		for line: String in d.get("lines", []):  # what he says of it, once
-			Subtitles.say(tr(line), "glim")
 	if set_done(planet) and d in list(planet):
 		_open_set_letter.call_deferred()
+	_remark(d)
+
+
+## What Lumi thinks or Juno says about it ("lumi" or "juno" in the data), as small talk (story/banter.gd):
+## once the message bar is free and nobody else is speaking. Left out when that takes too long.
+func _remark(d: Dictionary) -> void:
+	var who: String = "juno" if d.has("juno") else "lumi"
+	if not d.has(who):
+		return
+	for k: int in REMARK_TRIES:
+		await StoryScene.wait(self, 0.5, false)
+		var talk := world.get_node_or_null("Banter") as Banter if is_instance_valid(world) else null
+		if talk == null or (who == "juno" and not talk.tag("juno")):
+			return
+		if talk.aside({"id": "treasure_" + str(d["id"]), "beats": [{who: str(d[who])}]}):
+			return
 
 
 func _kept_cd(song_id: String) -> void:

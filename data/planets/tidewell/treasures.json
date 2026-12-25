@@ -1,5 +1,5 @@
 {
-  "_doc": "What somebody left at Tidewell's later bases: one thing at each of sites 3 to 11, then a second one at each of sites 4 to 11 (story/treasures.gd reads it after data/treasures.json, same entry shape; a new one goes to the end, so that the others stay where they are). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd or tidewell_more.gd; owner = whose it was, as a label shows it. by = what it lies by (story/treasure_places.gd): shore or high; lines = what Juno says when Lumi picks it up. Text is English data; tr() at display.",
+  "_doc": "What somebody left at Tidewell's later bases: one thing at each of sites 3 to 11, then a second one at each of sites 4 to 11 (story/treasures.gd reads it after data/treasures.json, same entry shape; a new one goes to the end, so that the others stay where they are). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd or tidewell_more.gd; owner = whose it was, as a label shows it. by = what it lies by (story/treasure_places.gd): shore or high; juno = what he says when Lumi picks it up. Text is English data; tr() at display.",
   "treasures": [
     {
       "id": "borrowed_teapot",
@@ -111,7 +111,7 @@
       "name": "Reef Slate",
       "note": "Spring count: white, white, white, one pink. I went back down to make sure. Still pink.",
       "hint": "Under the trash by the water at Coral Reach.",
-      "lines": ["One pink coral, counted twice. I would have gone back to look, too."]
+      "juno": "One pink coral, counted twice. I would have gone back to look, too."
     },
     {
       "id": "knot_board",
@@ -124,7 +124,7 @@
       "name": "Knot Board",
       "note": "Bowline, reef knot, cleat hitch. The last one is my own. Nobody can undo it, and that includes me.",
       "hint": "Under the trash by the water at Bell Moorings.",
-      "lines": ["I can't undo the last one either, Lumi. It is a very good knot."]
+      "juno": "I can't undo the last one either, Lumi. It is a very good knot."
     },
     {
       "id": "paper_spyglass",
@@ -137,7 +137,7 @@
       "name": "Cardboard Spyglass",
       "note": "It only shows a small round bit of sea. Grandad says that's plenty to start with.",
       "hint": "Under the trash on higher ground at Pim's Hill.",
-      "lines": ["Grandad is right, Lumi. We started with a small round bit, too."]
+      "juno": "Grandad is right, Lumi. We started with a small round bit, too."
     },
     {
       "id": "ticket_punch",
@@ -150,7 +150,7 @@
       "name": "Ticket Punch",
       "note": "Every ticket got a hole like a fish. On the last day I punched hearts. Nobody threw theirs away.",
       "hint": "Under the trash by the water at the Old Ferry Dock.",
-      "lines": ["There is one ticket left with no hole in it. I think it is ours."]
+      "juno": "There is one ticket left with no hole in it. I think it is ours."
     },
     {
       "id": "kelp_fiddle",
@@ -163,7 +163,7 @@
       "name": "Kelp Fiddle",
       "note": "The strings are dried kelp. When it rains they go soft, and so do the songs.",
       "hint": "Under the trash on higher ground at Kelp Shallows.",
-      "lines": ["It plays one note, Lumi. It is a good one. Let's keep it dry."]
+      "juno": "It plays one note, Lumi. It is a good one. Let's keep it dry."
     },
     {
       "id": "tern_counter",
@@ -176,7 +176,7 @@
       "name": "Tally Counter",
       "note": "I counted the terns every morning. The last count was one. I think it came to say goodbye.",
       "hint": "Under the trash on higher ground at Tern Rocks.",
-      "lines": ["One is not zero, Lumi. We can count up from one."]
+      "juno": "One is not zero, Lumi. We can count up from one."
     },
     {
       "id": "sea_air_can",
@@ -189,7 +189,7 @@
       "name": "Can of Sea Air",
       "note": "The fish ran out before the cans did. This one is full of good sea air. Save it for someone.",
       "hint": "Under the trash by the water at the Sunk Pier.",
-      "lines": ["Keep it shut, Lumi. Soon there will be plenty outside."]
+      "juno": "Keep it shut, Lumi. Soon there will be plenty outside."
     },
     {
       "id": "rail_lantern",
@@ -202,7 +202,7 @@
       "name": "Rail Lantern",
       "note": "I hung it on the rail every night at seven. If a boat comes, say the soup is hot.",
       "hint": "Under the trash on higher ground at Far Rig.",
-      "lines": ["The soup is cold by now, Lumi. But somebody did come."]
+      "juno": "The soup is cold by now, Lumi. But somebody did come."
     }
   ]
 }
