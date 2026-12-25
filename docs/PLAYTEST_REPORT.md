@@ -2,7 +2,9 @@
 
 **Newest, 24 December 17:50: PASS for `ce28a6d89` on Windows.** 33 minutes by hand on Low, a new player's game: new game, saved, quit, closed, started again and continued three times, nothing lost, no crash, no error line, never stuck. The save at Gantry Works loads (10 of 10), saving works by script, the way out reaches the title. `8d898c5f0` stays FAIL: it crashed on the Gantry save in 3 of 6 loads.
 
-**The newest `team/update-one`, `f7eff10b7`, on Windows: NO VERDICT YET (24 December, 20:05).** It is built, starts and loads. By script, exported build, Low, charger in:
+**The test of `b1e8dd474` on Windows: NO VERDICT YET (24 December, 20:50).** Your new job list asks for this version, so the build of it is next in the queue; all scripted tests then run on it by themselves. **The 30 minutes by hand are waiting for a person:** playing by hand needs a click on this laptop's screen to allow it, and nobody was there at 20:30. As soon as Lucas answers, it is played.
+
+**What was found with `f7eff10b7`, the version before it (stopped for `b1e8dd474`).** By script, exported build, Low, charger in:
 
 | What | Result |
 |---|---|
@@ -10,13 +12,20 @@
 | Closing and forced ending at 12 moments (loading, workbench, bale in hand, sled, robot being built, just after buying, Alt+F4, ended like in Task Manager, rocket flight twice, opening film) | 12 of 12 load again. A normal close loses nothing. A forced end loses 3 to 7 seconds of play, 42 seconds in one case, and what was bought in that time |
 | Windows shuts down with the game open | loads again, but **closing wrote no save**: the last one was 42 seconds old, the last upgrade was gone |
 | Ended in the middle of saving, 20 times | 20 of 20 start with one of the two whole saves |
-| Damaged saves (files cut, emptied, missing) | **not tested**: the update refused my test's own first save. Is that the test or the game? Being looked at |
-| Ten quits in a row, two windows, a bale before the first save, cut saves by the new table | **not tested**: my test stopped the game because the laptop had only 344 MB of memory left. They run again |
+| The save at Gantry Works that crashed `8d898c5f0` | 2 of 2 good: loaded, still running a minute later, closed normally, no error line. The laptop had only 95 MB and 13 MB of memory left at the worst moment |
+| First start of a new player, empty folder | window after 3.3 s, title after 55.1 s, with the helpers at work beside it |
+| Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
+| Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-Still to come: Gantry Works three times, the flight to Tidewell, frame rate, 30 minutes by hand. The start check needed 127 s to load, with 41 helpers at work beside it: not a fair number, it is measured again.
+**The big team (Lucas's order, since 17:07):** 41 helpers and 5 reviewers, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). This laptop has no GitHub sign-in for opening pull requests, so their texts are in `docs/playtest/pr_<name>.md` on each branch. **Only take what says READY there; nothing does yet.** Most are written and pushed and wait for their tests: one run after the other was far too slow for 62 waiting requests. Since 20:36 up to 12 branches are merged and tested in one run. The first twelve merge with each other and with `b1e8dd474` without a conflict, and Godot imports them together without a script error: look-ochre, wip-rest, words-ja-zh, look-anvil, look-verdance, bugs-travel, tests-gaps, fun-ochre, fun-rime, sled-again, look-rime, tale-rime. Their tests are running.
 
-**A big team started at 17:07 (Lucas's order):** 41 helpers now, each with its own branch `team/playtest-<name>` from the newest `team/update-one`. Who does what is in [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md). Their pull request texts are in `docs/playtest/pr_<name>.md` on each branch: this laptop has no GitHub sign-in for opening pull requests, so please open them from there. Nothing of them is finished yet.
+**Seen by the helpers outside their own files, for you (by reading, not tried in the game):**
 
+- `planet/sites/site_manager.gd:166`: bases that already stand never hear that the land around them got cleaner.
+- `story/objectives.gd:3669`: the route lines of Rime and most of Tidewell's look as if nobody ever hears them.
+- `data/planets/ochre/route.json:63`: "Keep the hexes round it clean" is misleading.
+- `data/planets/rime/visions.json:10` gives away the ending at the lake; `planet.json:241` says year 17, other lines say after year 30.
+- `art/kit/kit_surface.gdshader:188`: the dust is brown on Rime too.
 **Three small repairs are pushed, each tested on Windows, with its text in `docs/playtest/` on the branch:** `team/playtest-close-first` (the game that runs on without a window), `team/playtest-esc-under-hint`, `team/playtest-two-hints`. A fourth came at 14:55: `team/playtest-small-screen`. A fifth at 15:49: `team/playtest-first-cut` (a new game whose very first save was cut off starts again with CONTINUE; 4 of its 6 tests fail without it. One still fails on this laptop only because of the texture warnings it always shows here: please run it once on your computer). It merges with `5729f44c0` without a conflict. The first four start at f71a4071d. **Leave `two-hints` out:** `5729f44c0` repairs the same fault in a better way (PR 396). The other twelve pushed repairs merge with `5729f44c0` without a conflict (checked on 24 December, 15:51). Only if you want `two-hints` anyway: it and your `team/robot-lamp` each add a test at the same place in `tests/test_guide_clarity.gd`; keep both. All other pairs of our repairs and your seven newest branches merge without a conflict.
 
 ## For the next test on this laptop (lead, 22 December 2026)
