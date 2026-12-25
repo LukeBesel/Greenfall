@@ -54,6 +54,10 @@ func _field_by_a_pier(clean: bool) -> Node3D:
 	add_child_autofree(focus)
 	focus.global_position = at
 	w["focus"] = focus
+	return _settled_field(w)
+
+
+func _settled_field(w: Dictionary) -> Node3D:
 	var field: Node3D = Field.new()
 	add_child_autofree(field)
 	field.call("setup", w)
@@ -101,23 +105,70 @@ func test_a_scanned_model_can_wear_the_same_shader() -> void:
 	assert_true(worn.get_shader_parameter("skin_on"))
 	assert_eq(worn.get_shader_parameter("base_tint"), Color(0.5, 0.6, 0.7))
 	assert_eq(Meshes._skinned(m), worn, "one material for one model")
+	# The shader leaves out what faces away; a model seen from both sides gets its inside as well.
+	var box := BoxMesh.new()
+	var inside: Array = Meshes._inside_out(box, 0).surface_get_arrays(0)
+	var a: Array = box.surface_get_arrays(0)
+	assert_eq((inside[Mesh.ARRAY_INDEX] as PackedInt32Array).size(), (a[Mesh.ARRAY_INDEX] as PackedInt32Array).size())
+	for t: int in range(0, (a[Mesh.ARRAY_INDEX] as PackedInt32Array).size(), 3):
+		var faces: Array[Vector3] = []
+		for from: Array in [a, inside]:
+			var v: PackedVector3Array = from[Mesh.ARRAY_VERTEX]
+			var i: PackedInt32Array = from[Mesh.ARRAY_INDEX]
+			faces.append((v[i[t + 1]] - v[i[t]]).cross(v[i[t + 2]] - v[i[t]]).normalized())
+		assert_almost_eq(faces[0].dot(faces[1]), -1.0, 0.001, "triangle %d faces the other way" % (t / 3))
 
 
 func test_what_floats_rides_and_what_is_aground_does_not() -> void:
 	var field: Node3D = _field_by_a_pier(false)
 	var p: Plan = field.get("plan")
 	var seen: Dictionary = {}
+	var wrong: int = 0
+	var off: float = 0.0
 	for c: int in p.grid.cell_count():
 		for e: Array in p.decide(c):
 			var k: int = e[0]
 			var own: Color = field.call("_custom_of", e, c)
-			var wet: bool = p.is_water(c) and Plan.WHERE[k] != 0
-			assert_eq(own.b > 0.0, wet, "%s knows whether it stands in the sea" % Plan.NAMES[k])
+			var wet: bool = p.is_water(c) and Plan.WHERE[k] != 0 and not int(e[5]) & Plan.F_WRECKED
+			if (own.b > 0.0) != wet:
+				wrong += 1
+			if wet:  # the wet edge is drawn at the piece's own zero: the waterline must be there
+				var at: Vector3 = (e[1] as Transform3D).origin
+				off = maxf(off, absf(at.length() - p.terrain.R - p.sea_h(at.normalized())))
 			if own.r > 0.0:
 				seen[k] = true
-				assert_true(wet and not int(e[5]) & Plan.F_WRECKED, "%s floats" % Plan.NAMES[k])
+	assert_eq(wrong, 0, "in the sea or not, afloat or a wreck")
+	assert_lt(off, 0.13, "each stands in the water up to its own zero")
 	for k: int in [Plan.K_BUOY, Plan.K_BOAT, Plan.K_FLOATS]:
 		assert_has(seen, k, "a %s rides the waves" % Plan.NAMES[k])
+
+
+## Measured against the hexes of water the game itself lays, not against this file's own sums.
+func test_the_surface_is_the_one_the_game_draws() -> void:
+	var w: Dictionary = _world()
+	var p: Plan = _plan(w)
+	var looks: Node3D = autofree(Looks.new())
+	looks.plan = p
+	var sea: SphereWater = autofree(SphereWater.new())
+	sea.grid = w["grid"]
+	sea.terrain = w["terrain"]
+	sea.cells = w["cells"]
+	var done: int = 0
+	var worst: float = 0.0
+	for c: int in range(0, p.grid.cell_count(), 97):
+		if not p.is_water(c) or done >= 25:
+			continue
+		done += 1
+		sea._build(c)
+		var hex: MeshInstance3D = sea._cell[c]
+		var mine: PackedVector3Array = looks.surface(c)
+		for at: Vector3 in hex.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			var best: float = INF
+			for m: Vector3 in mine:
+				best = minf(best, m.distance_to(hex.transform * at))
+			worst = maxf(worst, best)
+	assert_gt(done, 10)
+	assert_lt(worst, 0.01, "corner on corner")
 
 
 func test_white_water_lies_on_the_water() -> void:
@@ -162,6 +213,7 @@ func test_white_water_lies_on_the_water() -> void:
 
 func test_there_is_only_so_much_and_less_on_low() -> void:
 	var tris: Dictionary = {}
+	var far: Dictionary = {}
 	for q: int in [Settings.Quality.LOW, Settings.Quality.HIGH]:
 		Settings.quality = q
 		var field: Node3D = _field_by_a_pier(true)
@@ -171,6 +223,7 @@ func test_there_is_only_so_much_and_less_on_low() -> void:
 		var st: Dictionary = looks.get("stats")
 		gut.p("preset %d: %s" % [q, st])
 		tris[q] = int(st["foam_tris"])
+		far[q] = float((looks.get("_foam_mat") as ShaderMaterial).get_shader_parameter("far_m"))
 		assert_gt(int(st["foam_tris"]), 0, "white water at the pier")
 		assert_lt(int(st["foam_tris"]), 6000)
 		assert_true(int(st["pieces"]) <= Looks.MAX_PIECES)
@@ -187,6 +240,7 @@ func test_there_is_only_so_much_and_less_on_low() -> void:
 		looks.call("light", 1.0, 0.5)
 		assert_false(glow.visible, "not by day")
 	assert_true(int(tris[Settings.Quality.LOW]) <= int(tris[Settings.Quality.HIGH]), "no more on Low")
+	assert_lt(float(far[Settings.Quality.LOW]), float(far[Settings.Quality.HIGH]), "and it ends nearer")
 
 
 func test_a_ruin_has_no_lamp_in_the_water() -> void:
@@ -198,18 +252,45 @@ func test_a_ruin_has_no_lamp_in_the_water() -> void:
 	assert_false((looks.get("_glow") as MeshInstance3D).visible)
 
 
-## Nothing here is saved: after a load it is made from where Lumi stands and what is clean.
-func test_the_same_again_after_a_load() -> void:
+## The sea by night round one field: the numbers and the meshes.
+func _seen(field: Node3D) -> Array:
+	var looks: Node3D = field.get("_sea")
+	looks.call("light", 0.0, 0.0)
+	looks.call("finish")
+	var st: Dictionary = (looks.get("stats") as Dictionary).duplicate()
+	st.erase("cut_ms")
+	var out: Array = [st]
+	for layer: String in ["_foam", "_glow"]:
+		var mi: MeshInstance3D = looks.get(layer)
+		out.append(mi.position)
+		out.append((mi.mesh as ArrayMesh).surface_get_arrays(0)[Mesh.ARRAY_VERTEX] if mi.mesh.get_surface_count() > 0 else null)
+	return out
+
+
+## Cleaned up in play, walked away from and come back to, or loaded from the save of that: the same sea.
+func test_the_same_after_a_load_as_before() -> void:
 	Settings.quality = Settings.Quality.HIGH
-	var made: Array = []
-	for _i: int in 2:
-		var looks: Node3D = _field_by_a_pier(true).get("_sea")
-		looks.call("light", 0.0, 0.0)
-		looks.call("finish")
-		var st: Dictionary = (looks.get("stats") as Dictionary).duplicate()
-		st.erase("cut_ms")
-		made.append(st)
-	assert_eq(made[0], made[1])
+	var played: Node3D = _field_by_a_pier(false)
+	var focus: Node3D = played.get("focus")
+	var cells: SphereCells = played.get("_cells")
+	var p: Plan = played.get("plan")
+	var home: Vector3 = focus.global_position
+	for c: int in p.grid.cells_within(home.normalized(), 200.0):
+		if p.is_water(c):
+			cells.set_junk(c, 0.0)
+		else:
+			cells.set_state(c, 1)
+	for at: Vector3 in [p.terrain.ground(home.rotated(home.normalized().cross(Vector3.UP).normalized(), 0.2)), home]:
+		focus.global_position = at
+		for _i: int in 400:
+			played.call("_process", 0.02)
+	var before: Array = _seen(played)
+	assert_gt(int(before[0]["lamps"]), 0, "his clean pier has its lamp in the water")
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(cells.to_dict()))
+	var w: Dictionary = _world()
+	assert_true((w["cells"] as SphereCells).apply_dict(saved))
+	w["focus"] = focus
+	assert_true(before == _seen(_settled_field(w)), "the same pieces, the same water, the same lamps")
 
 
 func test_a_mirrored_lamp_is_where_the_lamp_is() -> void:

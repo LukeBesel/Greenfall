@@ -11,7 +11,7 @@ Requested by Lucas
 ## New
 
 - **White water** laps at piers, boats, channel marks and rock: a thin line and a loose lace that drifts out. Dim and grey-green until the water is clean.
-- **Wet timber:** piles and hulls have a dark wet edge that rises and falls, weed at the waterline, and boards at a pier's sides that a wave has wetted and that dry again.
+- **Wet timber:** piles and the hulls afloat have a dark wet edge that rises and falls, weed at the waterline, and boards at a pier's sides that a wave has wetted and that dry again. Wrecks stay as they were.
 - **Buoys, small boats, net floats and pontoons ride the water**, each to its own beat. Wrecks and boats on land lie still.
 - **Lamps in the evening sea:** the lit lamps of restored piers, channel marks, sea marks and work boats throw a long broken streak on the water at dusk and by night.
 
@@ -20,8 +20,8 @@ Requested by Lucas
 - The riding and the wet edge are lines in the outskirts' own shader: no new shader, no draw call.
 - White water and lamps are two meshes, so two draws at most, whatever stands there. At most 48 pieces, only near the camera.
 - Low: white water to 26 m instead of 48 m, no mirrored lamps. Medium: four lamps. High and Ultra: eight.
-- Two small unshaded shaders are new. They are made behind the loading screen with Tidewell's others.
-- No code moves anything each frame.
+- Two small unshaded shaders are new. They are in the list that is made behind the loading screen; whether the first sight of them still costs a moment is not measured.
+- No code moves anything each frame. New patches of water are cut in steps of about a millisecond a frame.
 
 ## Files
 

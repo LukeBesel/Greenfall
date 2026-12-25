@@ -9,6 +9,7 @@ uniform int count = 0;
 uniform vec4 lamps[8];  // xyz the lamp from the node's middle, w how strong
 uniform vec4 tones[8];  // rgb its colour
 uniform vec3 up = vec3(0.0, 1.0, 0.0);
+uniform vec3 home = vec3(0.0);  // where the node stands: the ripples stay put when it moves on with Lumi
 uniform float night = 0.0;
 uniform float far_m = 58.0;
 
@@ -34,7 +35,7 @@ void fragment() {
 	float away = length(v);
 	v /= away;
 	float near = 1.0 - smoothstep(14.0, 40.0, away);  // past it a ripple is less than a pixel: a smooth streak
-	vec3 slope = ripples(at, TIME, near);
+	vec3 slope = ripples(at + home, TIME, near);
 	float spread = mix(0.0052, 0.0016, near);
 	vec3 sum = vec3(0.0);
 	for (int i = 0; i < count; i++) {

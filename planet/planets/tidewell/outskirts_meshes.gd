@@ -180,7 +180,7 @@ const SKIN: String = """	if (skin_on) {
 		ALBEDO = texture(base_alb, vgrain).rgb * base_tint.rgb * (1.0 - 0.4 * soaked);
 		ROUGHNESS = clamp(mix(arm.g, 0.36, soaked * 0.8), 0.32, 1.0);
 		METALLIC = arm.b * base_metallic;
-		AO = arm.r;
+		AO = mix(1.0, arm.r, ao_strength);
 	} else {
 """
 
@@ -215,8 +215,36 @@ static func _skinned(m: Material) -> ShaderMaterial:
 		t.set_shader_parameter("base_arm", arm)
 		t.set_shader_parameter("base_tint", from.albedo_color)
 		t.set_shader_parameter("base_metallic", from.metallic)
+		t.set_shader_parameter("ao_strength", 1.0 if from is ORMMaterial3D or from.ao_texture != null else 0.0)
 		_skinned_mats[m] = t
 	return _skinned_mats[m]
+
+
+## Surface s of a mesh with every triangle turned to face the other way.
+static func _inside_out(src: Mesh, s: int) -> ArrayMesh:
+	var a: Array = src.surface_get_arrays(s)
+	var at: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var idx := PackedInt32Array()
+	if a[Mesh.ARRAY_INDEX] != null:
+		idx = a[Mesh.ARRAY_INDEX]
+	if idx.is_empty():
+		idx = PackedInt32Array(range(at.size()))
+	for i: int in range(0, idx.size(), 3):
+		var k: int = idx[i + 1]
+		idx[i + 1] = idx[i + 2]
+		idx[i + 2] = k
+	var n: PackedVector3Array = a[Mesh.ARRAY_NORMAL]
+	for i: int in n.size():
+		n[i] = -n[i]
+	var turned: Array = []
+	turned.resize(Mesh.ARRAY_MAX)
+	turned[Mesh.ARRAY_VERTEX] = at
+	turned[Mesh.ARRAY_NORMAL] = n
+	turned[Mesh.ARRAY_TEX_UV] = a[Mesh.ARRAY_TEX_UV]
+	turned[Mesh.ARRAY_INDEX] = idx
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, turned)
+	return out
 
 
 static func _turned(m: Material, restored: bool) -> Material:
@@ -287,10 +315,13 @@ static func _buoy(restored: bool, far: bool = false) -> ArrayMesh:
 			var xf := Transform3D(Basis.IDENTITY.scaled(Vector3.ONE * k), Vector3(0, -aabb.position.y * k - 0.5, 0))
 			var out := ArrayMesh.new()
 			for s: int in src.get_surface_count():
+				var skin: ShaderMaterial = _skinned(src.surface_get_material(s))
 				var st := SurfaceTool.new()
 				st.append_from(src, s, xf)
+				# kit_shader() leaves out what faces away: a model meant to be seen from both sides gets its inside.
+				if skin != null and (src.surface_get_material(s) as BaseMaterial3D).cull_mode == BaseMaterial3D.CULL_DISABLED:
+					st.append_from(_inside_out(src, s), 0, xf)
 				st.commit(out)
-				var skin: ShaderMaterial = _skinned(src.surface_get_material(s))
 				out.surface_set_material(out.get_surface_count() - 1, skin if skin != null else src.surface_get_material(s))
 			return out
 	var b := KitMesh.Builder.new(11, {}, "restored" if restored else "broken")
@@ -466,10 +497,10 @@ static func _shack(b: KitMesh.Builder, variant: int, restored: bool) -> void:
 		2:
 			for k9: int in 3:
 				b.cyl("paint:#c9603a" if k9 != 1 else "paint:#d6d0c2", 0.12, 0.3, t * X(Vector3(1.62 - 0.16 * k9, y0 + 1.5 - 0.28 * (k9 % 2), fz + 0.12)), 0.05, 8)
-	for k8: int in 7:  # on past the porch's own level: where the ground falls away the lowest one hung in the air
+	for k8: int in 13:  # on past the porch's own level: where the ground falls away the lowest one hung in the air
 		Coast.board(b, TIMBER, Vector3(1.0, 0.055, 0.28), X(Vector3(0, fy - 0.24 - 0.26 * k8, 2.05 + 0.3 * k8)))
 	for sx2: float in [-0.5, 0.5]:
-		b.rod(TIMBER_D, Vector3(sx2, fy, 1.9), Vector3(sx2, -1.3, 4.3), 0.045, 6)
+		b.rod(TIMBER_D, Vector3(sx2, fy, 1.9), Vector3(sx2, -2.6, 5.72), 0.045, 6)
 
 
 static func far_build(b: KitMesh.Builder) -> bool:

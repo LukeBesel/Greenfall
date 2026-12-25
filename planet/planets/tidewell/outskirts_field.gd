@@ -338,12 +338,13 @@ func _stand_in(key: int) -> int:
 	return key
 
 
-## What the sea does to a piece, for outskirts_meshes.gd RIDE. Aground or on land: nothing.
+## What the sea does to a piece, for outskirts_meshes.gd RIDE. On land, aground or sunk: nothing (a
+## wreck lies aslant and deep, so its own y says nothing about where the water stands on it).
 func _custom_of(e: Array, c: int) -> Color:
 	var k: int = e[0]
-	if Plan.WHERE[k] == 0 or (Plan.WHERE[k] == 2 and not plan.is_water(c)):
+	if Plan.WHERE[k] == 0 or int(e[5]) & Plan.F_WRECKED or (Plan.WHERE[k] == 2 and not plan.is_water(c)):
 		return Color(0, 0, 0, 0)
-	var free: float = 0.0 if int(e[5]) & Plan.F_WRECKED else float(RIDES.get(k, 0.0))
+	var free: float = float(RIDES.get(k, 0.0))
 	var beat: float = fposmod((e[1] as Transform3D).origin.dot(Vector3(0.37, 0.59, 0.73)), 1.0)
 	return Color(free, beat, 0.5 if free > 0.0 else 1.0, 1.0 if k == Plan.K_FLOATS else 0.0)
 
@@ -388,7 +389,8 @@ func _fill(pos: Vector3) -> void:
 			if r:
 				n_res += 1
 			if d2 < sea2 and SeaLooks.matters(k):
-				by_the_sea.append([e, xf, res, r, Plan.WHERE[k] == 1 or (Plan.WHERE[k] == 2 and plan.is_water(c))])
+				# Its lamps are lit if the mesh that is drawn has them: the full build, restored (_key).
+				by_the_sea.append([e, xf, res, key & 3 == 2, Plan.WHERE[k] == 1 or (Plan.WHERE[k] == 2 and plan.is_water(c))])
 	for key: int in _mm:
 		var mm: MultiMesh = (_mm[key] as MultiMeshInstance3D).multimesh
 		var drawn: Array = lists.get(key, [])

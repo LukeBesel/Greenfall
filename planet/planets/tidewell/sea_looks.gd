@@ -57,6 +57,8 @@ var _patches: Dictionary = {}  # key -> {v, uv, half, shape, bays, seed}
 var _surfaces: Dictionary = {}  # water hex -> its 13 points
 var _lamps: Array = []       # [world position, colour, strength]
 var _cells := PackedInt32Array()  # the water hexes they show on
+var _cells_at: int = 0       # so many of them have their surface
+var _cells_found: bool = false
 var _foam_due: bool = false
 var _glow_due: bool = false
 var _look_in: float = 0.0
@@ -139,6 +141,7 @@ func show_round(pos: Vector3, pieces: Array) -> void:
 	_lamps = lit.map(func(l: Array) -> Array: return l.slice(1))
 	stats["lamps"] = _lamps.size()
 	_glow_due = true
+	_cells_found = false
 
 
 # --- Pieces ----------------------------------------------------------------------------------------
@@ -247,8 +250,15 @@ func _process(delta: float) -> void:
 			_foam_due = false
 			_lay_foam()
 	elif _glow_due and night > 0.01:
-		_glow_due = false
-		_lay_lamps()
+		var t1: int = Time.get_ticks_usec()
+		if not _cells_found:
+			_find_cells()
+		while _cells_at < _cells.size() and Time.get_ticks_usec() - t1 < BUDGET_US:
+			surface(_cells[_cells_at])  # kept for _lay_lamps()
+			_cells_at += 1
+		if _cells_at >= _cells.size():
+			_glow_due = false
+			_lay_lamps()
 
 
 ## Everything that is due, now (tests, and whoever takes a picture).
@@ -259,6 +269,7 @@ func finish() -> void:
 	_lay_foam()
 	if night > 0.01:
 		_glow_due = false
+		_find_cells()
 		_lay_lamps()
 
 
@@ -301,22 +312,28 @@ func _lay_foam() -> void:
 	stats["foam_tris"] = v.size() / 3
 
 
-func _lay_lamps() -> void:
+## The water hexes that can throw a lamp back.
+func _find_cells() -> void:
 	var seen: Dictionary = {}
 	for l: Array in _lamps:
 		for c: int in plan.grid.cells_within((l[0] as Vector3).normalized(), LAMP_ROUND_M):
 			if plan.is_water(c) and plan.grid.centers[c].angle_to(_mid.normalized()) * plan.terrain.R < WATER_M:
 				seen[c] = true
+	_cells = PackedInt32Array(seen.keys())
+	_cells_at = 0
+	_cells_found = true
+
+
+func _lay_lamps() -> void:
 	var v := PackedVector3Array()
 	var lift: Vector3 = _mid.normalized() * LIFT_M * 2.0 - _mid
-	for c: int in seen:
+	for c: int in _cells:
 		var p: PackedVector3Array = surface(c)
 		var n: int = p.size() - 1
 		for k: int in n:
 			v.append(p[0] + lift)
 			v.append(p[1 + k] + lift)
 			v.append(p[1 + (k + 1) % n] + lift)
-	_cells = PackedInt32Array(seen.keys())
 	_lay(_glow, v)
 	var at := PackedVector4Array()
 	var tones := PackedVector4Array()
@@ -331,6 +348,7 @@ func _lay_lamps() -> void:
 	_glow_mat.set_shader_parameter("tones", tones)
 	_glow_mat.set_shader_parameter("count", _lamps.size())
 	_glow_mat.set_shader_parameter("up", _mid.normalized())
+	_glow_mat.set_shader_parameter("home", _mid)
 	_glow.visible = night > 0.01 and not v.is_empty()
 	@warning_ignore("integer_division")
 	stats["lamp_tris"] = v.size() / 3
