@@ -42,6 +42,7 @@ var _queue: Array[String] = []
 var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
+var _moment: Node
 const FINISH_MAX_S: float = 60.0
 const FILM_READY_PCT: float = 0.95  # the shaders and the unseen set take an old Mac up to 2.5 minutes
 ## The planet whose look back is up (-1: none).
@@ -902,12 +903,24 @@ func _play_finish(k: int) -> bool:
 		return false
 	print("[home] planet %d %s finish moment" % [k, _pid(k)])
 	_finishing = k
+	_moment = show
 	if show.has_signal("finished"):
 		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
 	else:
 		push_error("The finish moment of %s has no signal finished" % _pid(k))
-	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_over.bind(k))
+	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_late.bind(k))
 	return true
+
+
+## The time limit is for a moment that never says it is over. A film that still has the screen plays to its
+## end, and one that waits for its turn (behind the open map) still gets it: Rime's waits up to 18 s for WREN
+## before it begins, and the look back then broke into its last shot.
+func _finish_late(k: int) -> void:
+	var waits: bool = is_instance_valid(_moment) and _moment.has_method("waits") and _moment.call("waits")
+	if _finishing == k and (waits or StoryScene.busy(world)):
+		get_tree().create_timer(1.0, false).timeout.connect(_finish_late.bind(k))
+		return
+	_finish_over(k)
 
 
 ## Profile beat: this planet's film and look back have played through or were skipped. Verdance's title

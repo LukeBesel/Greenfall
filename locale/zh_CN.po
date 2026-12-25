@@ -2371,15 +2371,15 @@ msgstr "读灯笼上的那页笔记"
 msgid "put the lenses back"
 msgstr "把透镜放回原位"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:572
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:588
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "托 马 斯 的 笔 记 本"
 
-#: planet/planets/rime/tales/long_night.gd:586
+#: planet/planets/rime/tales/long_night.gd:602
 msgid "The first winter"
 msgstr "第一个冬天"
 
-#: planet/planets/rime/tales/long_night.gd:586
+#: planet/planets/rime/tales/long_night.gd:602
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -2389,11 +2389,11 @@ msgstr ""
 "\n"
 "今天我从湖里切出了一块透镜。它把灯笼的光送出了一百米。办公室那些人，从来没看过这么远。"
 
-#: planet/planets/rime/tales/long_night.gd:587
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The prism"
 msgstr "棱镜"
 
-#: planet/planets/rime/tales/long_night.gd:587
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -2403,11 +2403,11 @@ msgstr ""
 "\n"
 "绿光往左，紫光往右。我在框上分别刻了一道杠和两道杠。我的眼睛不如从前了。"
 
-#: planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The lens that walks"
 msgstr "会走路的透镜"
 
-#: planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -2417,11 +2417,11 @@ msgstr ""
 "\n"
 "今晚我喝杯咖啡的工夫，它就冻住了。才四分钟。"
 
-#: planet/planets/rime/tales/long_night.gd:589
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The last page"
 msgstr "最后一页"
 
-#: planet/planets/rime/tales/long_night.gd:589
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
@@ -5922,11 +5922,11 @@ msgstr "鸭子吱吱地说出一个秘密：“%s”可以解锁 %s 外观。"
 msgid "The duck has taught you everything it knows."
 msgstr "鸭子知道的，都教给你了。"
 
-#: story/eggs.gd:1380
+#: story/eggs.gd:1390
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "发现奇物：%s（%d / %d）   %s"
 
-#: story/eggs.gd:1392
+#: story/eggs.gd:1402
 msgid "Every curiosity on the list is found."
 msgstr "清单上的奇物都找到了。"
 
@@ -6208,7 +6208,8 @@ msgid "Other planets"
 msgstr "其他星球"
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
-#: story/objectives.gd:4593 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
+#: story/objectives.gd:4593 story/world_parcels.gd:172 ui/ark_bridge.gd:186
+#: ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "返回%s"
 
@@ -6668,11 +6669,11 @@ msgstr "飞往%s，那里有更多垃圾可烧。"
 msgid "WELCOME HOME"
 msgstr "欢迎回家"
 
-#: story/town_evenings.gd:173
+#: story/town_evenings.gd:174
 msgid "%s is finished. The crew is waiting by the %s."
 msgstr "%s清理完成。队伍在这里等你：%s。"
 
-#: story/town_evenings.gd:174
+#: story/town_evenings.gd:175
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s清理完成。队伍在停机坪旁等你。"
 
@@ -7540,47 +7541,47 @@ msgstr "在 Verdance 的降落场建造"
 msgid "Rocket drive built: %s."
 msgstr "火箭推进器已建成：%s。"
 
-#: systems/homeward_director.gd:630
+#: systems/homeward_director.gd:631
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "表面的垃圾已经清完了。剩下的埋得更深，所以现在每台机器人都要花更长时间。不过每多一台新机器人，还是会有帮助。"
 
-#: systems/homeward_director.gd:675
+#: systems/homeward_director.gd:676
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
 
-#: systems/homeward_director.gd:715
+#: systems/homeward_director.gd:716
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:771 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:772 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:854
+#: systems/homeward_director.gd:855
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整整五颗星球。"
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:856
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整颗星球。"
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:974
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:964
+#: systems/homeward_director.gd:977
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。可选传家宝 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:1236
+#: systems/homeward_director.gd:1249
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:1236
+#: systems/homeward_director.gd:1249
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:1258
+#: systems/homeward_director.gd:1271
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 

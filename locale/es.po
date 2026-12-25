@@ -2371,15 +2371,15 @@ msgstr "leer la página del farol"
 msgid "put the lenses back"
 msgstr "devolver las lentes a su sitio"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:572
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:588
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "C U A D E R N O   D E   T O M A S"
 
-#: planet/planets/rime/tales/long_night.gd:586
+#: planet/planets/rime/tales/long_night.gd:602
 msgid "The first winter"
 msgstr "El primer invierno"
 
-#: planet/planets/rime/tales/long_night.gd:586
+#: planet/planets/rime/tales/long_night.gd:602
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -2389,11 +2389,11 @@ msgstr ""
 "\n"
 "Hoy he cortado una lente del hielo del lago. Ha llevado la luz de mi farol a cien metros. Más lejos de lo que la oficina ha mirado nunca."
 
-#: planet/planets/rime/tales/long_night.gd:587
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The prism"
 msgstr "El prisma"
 
-#: planet/planets/rime/tales/long_night.gd:587
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -2403,11 +2403,11 @@ msgstr ""
 "\n"
 "El verde va a la izquierda; el violeta, a la derecha. He grabado una raya y dos rayas en los marcos. Mis ojos ya no son lo que eran."
 
-#: planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The lens that walks"
 msgstr "La lente que camina"
 
-#: planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -2417,11 +2417,11 @@ msgstr ""
 "\n"
 "Esta noche se quedó atrapada en el hielo mientras me tomaba el café. Cuatro minutos."
 
-#: planet/planets/rime/tales/long_night.gd:589
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The last page"
 msgstr "La última página"
 
-#: planet/planets/rime/tales/long_night.gd:589
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
@@ -5931,11 +5931,11 @@ msgstr "El pato te chiva un secreto: «%s» desbloquea el diseño %s."
 msgid "The duck has taught you everything it knows."
 msgstr "El pato te ha enseñado todo lo que sabe."
 
-#: story/eggs.gd:1380
+#: story/eggs.gd:1390
 msgid "Curiosity found: %s  (%d / %d)   %s"
 msgstr "Curiosidad encontrada: %s  (%d / %d)   %s"
 
-#: story/eggs.gd:1392
+#: story/eggs.gd:1402
 msgid "Every curiosity on the list is found."
 msgstr "Has encontrado todas las curiosidades de la lista."
 
@@ -6217,7 +6217,8 @@ msgid "Other planets"
 msgstr "Otros planetas"
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
-#: story/objectives.gd:4593 ui/ark_bridge.gd:186 ui/ark_bridge.gd:299
+#: story/objectives.gd:4593 story/world_parcels.gd:172 ui/ark_bridge.gd:186
+#: ui/ark_bridge.gd:299
 msgid "Back to %s"
 msgstr "Volver a %s"
 
@@ -6677,11 +6678,11 @@ msgstr "Vuela a %s: allí hay más basura que quemar."
 msgid "WELCOME HOME"
 msgstr "BIENVENIDO A CASA"
 
-#: story/town_evenings.gd:173
+#: story/town_evenings.gd:174
 msgid "%s is finished. The crew is waiting by the %s."
 msgstr "%s: terminado. Los robots te esperan aquí: %s."
 
-#: story/town_evenings.gd:174
+#: story/town_evenings.gd:175
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s: terminado. Los robots te esperan junto a la plataforma."
 
@@ -7549,47 +7550,47 @@ msgstr "Constrúyelo en el Patio de aterrizaje de Verdance"
 msgid "Rocket drive built: %s."
 msgstr "Motor construido: %s."
 
-#: systems/homeward_director.gd:630
+#: systems/homeward_director.gd:631
 msgid "The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps."
 msgstr "La basura suelta ya no está. La que queda está más hondo, así que ahora todos los robots tardan más. Cada robot nuevo sigue ayudando."
 
-#: systems/homeward_director.gd:675
+#: systems/homeward_director.gd:676
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: systems/homeward_director.gd:715
+#: systems/homeward_director.gd:716
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:771 ui/bench_bots.gd:481
+#: systems/homeward_director.gd:772 ui/bench_bots.gd:481
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:854
+#: systems/homeward_director.gd:855
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Te dejé una luz encendida, Lumi. Tú iluminaste cinco mundos enteros."
 
-#: systems/homeward_director.gd:855
+#: systems/homeward_director.gd:856
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Te dejé una luz encendida, Lumi. Tú iluminaste un planeta entero."
 
-#: systems/homeward_director.gd:961
+#: systems/homeward_director.gd:974
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:964
+#: systems/homeward_director.gd:977
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Reliquia: %s. Elección de herencia +1 (Puente del Arca)."
 
-#: systems/homeward_director.gd:1236
+#: systems/homeward_director.gd:1249
 msgid "E   launch home"
 msgstr "E   despegar hacia casa"
 
-#: systems/homeward_director.gd:1236
+#: systems/homeward_director.gd:1249
 msgid "E   plant the last seed"
 msgstr "E   plantar la última semilla"
 
-#: systems/homeward_director.gd:1258
+#: systems/homeward_director.gd:1271
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "La última semilla está en la tierra. Todo está listo. Pulsa {interact} otra vez aquí para despegar hacia casa."
 

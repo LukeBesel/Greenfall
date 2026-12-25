@@ -350,6 +350,44 @@ func test_it_waits_for_an_arrival_card_to_clear() -> void:
 	assert_eq(_count, 0)
 
 
+class MapWorld extends Node3D:
+	var launching := false
+	var orbit: SliceOrbit
+
+
+class MapOrbit extends SliceOrbit:
+	var over := true
+
+	func overlay_open() -> bool:
+		return over
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
+## M or the rocket's list while the film waits for WREN's lines: it began over the map, took the map's camera
+## for Lumi's, and gave that back at the end.
+func test_it_never_begins_over_the_open_map() -> void:
+	var world: MapWorld = add_child_autofree(MapWorld.new())
+	world.orbit = autofree(MapOrbit.new())
+	var story := HomewardDirector.new()
+	story.name = "HomewardDirector"
+	story.world = world
+	story.set_process(false)
+	world.add_child(story)
+	var n: Node = RimeHooks.finish(world, {})
+	await wait_seconds(0.3)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "no film over the open map")
+	n.set("_hold_t", 17.9)  # as long as it waits for a line
+	await wait_seconds(0.5)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "however long the map is open")
+	assert_eq(get_viewport().get_camera_3d(), _cam)
+	(world.orbit as MapOrbit).over = false
+	await wait_seconds(1.3)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 1, "it starts once the map is closed")
+	n.free()
+
+
 func _tone() -> AudioStreamWAV:
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
