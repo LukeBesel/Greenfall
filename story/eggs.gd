@@ -522,6 +522,12 @@ func _spawn(p: Dictionary) -> void:
 		world.interactables.register(node, float(d.get("use_range", 2.6)), prompt, _use.bind(e))
 
 
+static func _pin_ribbon(potato: Node3D) -> void:
+	var ribbon: Node3D = potato.get_node_or_null("Anim/Ribbon")
+	if ribbon:
+		ribbon.visible = true
+
+
 ## Found eggs keep the change Patch made: the sock is gone, the fire is lit, the stone is on top.
 static func _show_found_state(node: Node3D, kind: String) -> void:
 	EggPropsLate.show_found_state(node, kind)  # [late]
@@ -530,6 +536,8 @@ static func _show_found_state(node: Node3D, kind: String) -> void:
 			var prize: Node3D = node.get_node_or_null("Anim/Prize")
 			if prize:
 				prize.visible = false
+		"potato":
+			_pin_ribbon(node)
 		"cairn":
 			var top: Node3D = node.get_node_or_null("Anim/Top")
 			if top:
@@ -1054,6 +1062,7 @@ func _effect(e: Dictionary) -> void:
 			var fc: Array[String] = [tr("CONFETTI"), tr("LIGHT JAZZ"), tr("99% DUCKS"), tr("SUNNY (INDOORS)"), tr("FOG OF NOODLES")]
 			Vfx.float_text(top + OrbitUp.up(top) * 1.4, tr("FORECAST: %s") % fc[randi() % fc.size()], Color(0.7, 0.9, 1.0), 1.1, 1.4)
 		"potato":
+			_pin_ribbon(n)
 			_squash(anim)
 			Audio.play("dig", 1.4, -6.0)
 			Vfx.float_text(top, tr("1ST PLACE"), Color(0.4, 0.7, 1.0), 1.2, 1.0)
