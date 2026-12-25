@@ -4400,7 +4400,7 @@ msgstr "ABARROTADO  %s"
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1503 ui/event_hud.gd:240 ui/event_hud.gd:404
+#: player/patch.gd:1503 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
@@ -10205,27 +10205,27 @@ msgstr "Músicas reunidas"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{pct}% de {planet} está limpo. Seus robôs continuam."
 
-#: ui/event_hud.gd:358
+#: ui/event_hud.gd:368
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "PEDIDO PRONTO  ·  receba na bancada"
 
-#: ui/event_hud.gd:358
+#: ui/event_hud.gd:368
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d PEDIDOS PRONTOS  ·  receba na bancada"
 
-#: ui/event_hud.gd:375
+#: ui/event_hud.gd:385
 msgid "Rain  ·  %s× growth"
 msgstr "Chuva  ·  cresce %s×"
 
-#: ui/event_hud.gd:375
+#: ui/event_hud.gd:385
 msgid "Every plant is drinking"
 msgstr "Todas as plantas estão bebendo"
 
-#: ui/event_hud.gd:404
+#: ui/event_hud.gd:423
 msgid "BALE"
 msgstr "FARDO"
 
-#: ui/event_hud.gd:404
+#: ui/event_hud.gd:423
 msgid "NEXT"
 msgstr "PRÓX."
 

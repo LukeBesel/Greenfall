@@ -24,6 +24,12 @@ var events: WorldEvents
 var _root: Control
 const SHOWER_NOTICE_S := 8.0
 var _shower_elapsed := 0.0
+## A visitor or a robot with the hiccups waits for minutes. What to do shows this long, then the card is one
+## line (name and time) until Lumi is near or little time is left. The marker in the world stays.
+const TASK_NOTICE_S := 14.0
+const TASK_NEAR_M := 14.0
+const TASK_LAST_S := 20.0
+var _task_elapsed := 0.0
 var _banner: PanelContainer
 var _b_icon: Control
 var _b_col: Color = UITheme.GOLD
@@ -337,6 +343,10 @@ var _marked: bool = false
 func _update_banner(delta: float) -> void:
 	var a: Dictionary = events.active
 	var shower := str(a.get("id", "")) == "rain_shower"
+	if _shown_id == "" or _shown_id != str(a.get("id", "")):
+		_task_elapsed = 0.0
+	elif _banner_box.is_visible_in_tree():
+		_task_elapsed += delta
 	if not shower:
 		_shower_elapsed = 0.0
 	elif _banner_box.is_visible_in_tree():
@@ -373,14 +383,23 @@ func _update_banner(delta: float) -> void:
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
 	if shower:
 		_b_title.text = (tr("Rain  ·  %s× growth") % String.num(WorldEvents.RAIN_GROW, 1)).to_upper() if AutoGrow.on() else tr("Every plant is drinking").to_upper()
-	_b_hint.text = "" if shower else tr(str(a.get("hint", "")))
-	_b_hint.visible = _b_hint.text != ""
-	_b_prog.text = "" if shower else str(a.get("progress", ""))
-	_b_prog.visible = _b_prog.text != ""
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
+	var short := not shower and _task_is_short(left)
+	_b_hint.text = "" if shower else tr(str(a.get("hint", "")))
+	_b_hint.visible = _b_hint.text != "" and not short
+	_b_prog.text = "" if shower else str(a.get("progress", ""))
+	_b_prog.visible = _b_prog.text != "" and not short
 	@warning_ignore("integer_division")
 	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
 	_ink(_b_time, UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+
+
+func _task_is_short(left: float) -> bool:
+	if _task_elapsed < TASK_NOTICE_S or left <= TASK_LAST_S or Settings.hud_mode == Settings.HudMode.FULL:
+		return false
+	var at: Variant = events.marker_pos()
+	var lumi: Node3D = events.world.get("patch") as Node3D if events.world else null
+	return not (at is Vector3 and lumi and lumi.global_position.distance_to(at as Vector3) < TASK_NEAR_M)
 
 
 ## A label's colour, set only when it changes: each setting measures, places and draws the label again.
