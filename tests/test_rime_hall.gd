@@ -275,6 +275,29 @@ func test_undo_and_start_again() -> void:
 	assert_eq((hall.state["undo"] as Array).size(), 0)
 
 
+## It goes down for 0.7 s after it came to rest; the bell and the sign answer already.
+func test_a_block_called_back_while_it_sinks_stays_in_sight() -> void:
+	_open()
+	_to_board(4)
+	for m: Array in hall.boards[4]["way"].slice(0, 5):
+		hall.push(m[0], m[1])
+		for i: int in 80:
+			hall._live(0.05)
+			if not hall._any_moves():
+				break  # at once when it lies: the hole has only begun to take it
+		if (hall.state["at"] as Array).any(func(c: int) -> bool: return c < 0):
+			break
+	var i: int = (hall.state["at"] as Array).find_custom(func(c: int) -> bool: return c < 0)
+	assert_gt(i, -1, "one block lies in the hole")
+	hall._ring()
+	assert_true(int(hall.state["at"][i]) >= 0, "the bell takes it out")
+	await wait_seconds(1.0)
+	_run()
+	var node: Node3D = hall._blocks[i]["node"]
+	assert_true(node.visible, "it is on the board again, and not only to bump into")
+	assert_almost_eq(node.position.y, 0.0, 0.01)
+
+
 func test_a_full_board_counts_once_and_the_hall_grows() -> void:
 	_open()
 	_to_board(2)

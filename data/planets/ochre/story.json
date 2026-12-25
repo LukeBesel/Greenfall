@@ -8,13 +8,13 @@
   "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
   "question": "A radio on Tidewell is still calling for help. Is anyone there?",
   "half": [
-    "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+    "I found OH-7's old log. Years without one order. Then he noticed the lizard under his bumper."
   ],
   "arrive": [
     "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
   ],
   "leave": [
-    "That call for help is from Tidewell. You heard it before I did."
+    "The voice is on Tidewell, Lumi. It calls every hour, on the hour. Nobody has answered yet."
   ],
   "lamps": [
     "Here it comes.",
@@ -26,6 +26,18 @@
     "Signed for by one lizard.",
     "No more orders, OH-7. You can rest now. We'll leave the lights on."
   ],
+  "juno": {
+    "tower": "WREN can't hear us yet. The tower is in the workbench, under Base.",
+    "ochre_bay": "The miners left their robot workshop in its crate. Let's unpack it.",
+    "ochre_base2": "Put a roof on the old depot, Lumi. The crew will need the shade.",
+    "ochre_sifter": "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune.",
+    "ochre_base3": "There is water on Ochre now. The depot can grow with it.",
+    "ochre_sifters3": "The mirrors stand knee deep in sand. Sifters can clear it without a scratch.",
+    "ochre_base4": "The mirrors have light to spare. Give the depot a roof that makes power.",
+    "ochre_sifters5": "The stack is lit, and the dunes round it are loose. Five Sifters could keep up.",
+    "ochre_sifters8": "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead.",
+    "ochre_base5": "That is the high side lit. The long roads need more power than the depot has now."
+  },
   "steps": {
     "hub_wake_2": {
       "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
@@ -37,10 +49,10 @@
       "why": "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim."
     },
     "hub_wake_4": {
-      "why": "Wake the Wind Pump on the top bench. It is the first of our power for home."
+      "why": "Wake the Wind Pump on the top bench. B shift boiled their tea on its power."
     },
     "hub_wake_5": {
-      "why": "Turn the Sun Mirrors back to the suns. They make the rest of our power."
+      "why": "Turn the Sun Mirrors back to the suns. They have looked at the ground for years."
     },
     "rocket_tier_3": {
       "why": "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
@@ -58,7 +70,7 @@
       "why": "At the rocket, pick Sun-Glass Flats. The suns melted its sand to glass."
     },
     "hub_wake_8": {
-      "why": "Raise the Survey Mast. From the flats it can see all eight bases."
+      "why": "Raise the Survey Mast. The surveyor drew the whole mine from up there."
     }
   }
 }
