@@ -502,5 +502,21 @@
   "ja": "霜の旗",
   "pt_BR": "Bandeiras de geada",
   "zh_CN": "霜旗"
+ },
+ "Local Champion": {
+  "de": "Lokalmatador",
+  "es": "Campeón local",
+  "fr": "Champion local",
+  "ja": "地元チャンピオン",
+  "pt_BR": "Campeão local",
+  "zh_CN": "本地冠军"
+ },
+ "Win every race on one planet.": {
+  "de": "Gewinne alle Rennen auf einem Planeten.",
+  "es": "Gana todas las carreras de un planeta.",
+  "fr": "Gagne toutes les courses d’une planète.",
+  "ja": "1つの惑星のレースすべてに勝つ。",
+  "pt_BR": "Vença todas as corridas de um planeta.",
+  "zh_CN": "在一颗星球上赢得所有比赛。"
  }
 }

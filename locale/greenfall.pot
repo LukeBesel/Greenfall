@@ -3793,123 +3793,123 @@ msgstr ""
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr ""
 
-#: planet/races/race_hud.gd:104
+#: planet/races/race_hud.gd:107
 msgid "Gate %d / %d"
 msgstr ""
 
-#: planet/races/race_hud.gd:104
+#: planet/races/race_hud.gd:107
 msgid "To the finish"
 msgstr ""
 
-#: planet/races/race_hud.gd:105
+#: planet/races/race_hud.gd:108
 msgid "%.1f s ahead of %s"
 msgstr ""
 
-#: planet/races/race_hud.gd:105
+#: planet/races/race_hud.gd:108
 msgid "%.1f s behind %s"
 msgstr ""
 
-#: planet/races/race_hud.gd:111
+#: planet/races/race_hud.gd:114
 msgid "Flags %d / %d"
 msgstr ""
 
-#: planet/races/races.gd:225
+#: planet/races/races.gd:230
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr ""
 
-#: planet/races/races.gd:227
+#: planet/races/races.gd:232
 msgid "Come with the mail boat to race here"
 msgstr ""
 
-#: planet/races/races.gd:229
+#: planet/races/races.gd:234
 msgid "%s   race against the clock"
 msgstr ""
 
-#: planet/races/races.gd:230
+#: planet/races/races.gd:235
 msgid "%s   race %s"
 msgstr ""
 
-#: planet/races/races.gd:246
+#: planet/races/races.gd:251
 msgid "CD: %s"
 msgstr ""
 
-#: planet/races/races.gd:248 planet/races/races.gd:725 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:253 planet/races/races.gd:732 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr ""
 
-#: planet/races/races.gd:336
+#: planet/races/races.gd:341
 msgid "Flags in any order"
 msgstr ""
 
-#: planet/races/races.gd:336
+#: planet/races/races.gd:341
 msgid "Against %s"
 msgstr ""
 
-#: planet/races/races.gd:337
+#: planet/races/races.gd:342
 msgid "Time to beat: %s"
 msgstr ""
 
-#: planet/races/races.gd:338
+#: planet/races/races.gd:343
 msgid "Your best: %s"
 msgstr ""
 
-#: planet/races/races.gd:338
+#: planet/races/races.gd:343
 msgid "To win: %s"
 msgstr ""
 
-#: planet/races/races.gd:406
+#: planet/races/races.gd:411
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr ""
 
-#: planet/races/races.gd:408
+#: planet/races/races.gd:413
 msgid "Fetch all flags in any order, then back to the line"
 msgstr ""
 
-#: planet/races/races.gd:445
+#: planet/races/races.gd:450
 msgid "Go!"
 msgstr ""
 
-#: planet/races/races.gd:490
+#: planet/races/races.gd:495
 msgid "Back to the course"
 msgstr ""
 
-#: planet/races/races.gd:495
+#: planet/races/races.gd:500
 msgid "Race left"
 msgstr ""
 
-#: planet/races/races.gd:496
+#: planet/races/races.gd:501
 msgid "Come back to the board to try again"
 msgstr ""
 
-#: planet/races/races.gd:572
+#: planet/races/races.gd:577
 msgid "Missed the gate"
 msgstr ""
 
-#: planet/races/races.gd:621
+#: planet/races/races.gd:626
 msgid "All flags with %.1f s to spare!"
 msgstr ""
 
-#: planet/races/races.gd:623
+#: planet/races/races.gd:628
 msgid "You won! %.1f s ahead of %s"
 msgstr ""
 
-#: planet/races/races.gd:623
+#: planet/races/races.gd:628
 msgid "%s was %.1f s faster"
 msgstr ""
 
-#: planet/races/races.gd:624
+#: planet/races/races.gd:629
 msgid "Your best time"
 msgstr ""
 
-#: planet/races/races.gd:654
+#: planet/races/races.gd:661
 msgid "The time is up. One more try?"
 msgstr ""
 
-#: planet/races/races.gd:654
+#: planet/races/races.gd:661
 msgid "%s is home. One more try?"
 msgstr ""
 
-#: planet/races/races.gd:725
+#: planet/races/races.gd:732
 msgid "You won: %s"
 msgstr ""
 
@@ -14408,6 +14408,14 @@ msgstr ""
 
 #: data/achievements.json:achievements[trail_cat_walk].desc
 msgid "Walk 1 km together with a pet."
+msgstr ""
+
+#: data/achievements.json:achievements[races_planet].name
+msgid "Local Champion"
+msgstr ""
+
+#: data/achievements.json:achievements[races_planet].desc
+msgid "Win every race on one planet."
 msgstr ""
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi

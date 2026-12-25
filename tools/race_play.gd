@@ -7,6 +7,7 @@ extends Node
 ## races. `--race-dull`: a driver who never boosts. `--race-film=DIR`: numbered pictures (absolute path) from
 ## `--race-from=S` to `--race-to=S` of the clock, every `--race-every=N` frames. `--race-stop=S`: ends then.
 ## `--race-save` saves after it; a second start without --fresh, with `--race-look`, prints what is kept.
+## `--race-last`: every other race of the planet is won already (the achievement).
 ## `[race] ok / FAIL` lines are its checks; it quits when done, 1 after a FAIL.
 
 var world: Node
@@ -69,6 +70,9 @@ func _go() -> void:
 		var board: Vector3 = races.board_xf(def).origin
 		lumi.place_on_sphere(board + races.board_xf(def).basis.z * 2.0 + board.normalized() * 0.5, -at.basis.z)
 		await _seconds(1.0)
+	if DevHooks.has("race-last"):  # the planet's other races count as won
+		for d: Dictionary in races.defs:
+			Races.saved(d["id"])["won"] = d["id"] != id
 	races.ended.connect(func(_id: String, won: bool, s: float) -> void: _last = [won, s])
 	for k: int in int(DevHooks.get_f("race-runs", 1.0)):
 		var words: String = (world.get("interactables") as Interactables).prompt(lumi.global_position)
@@ -95,6 +99,8 @@ func _go() -> void:
 			GameState.upgrades["tread_speed"], GameState.upgrades["boost_cell"], HoverSled.owned_tier(), _worst])
 		await _seconds(4.0)
 		_say("the course is cleared away", races.run.is_empty())
+		if DevHooks.has("race-last"):
+			_say("Local Champion", Achievements.is_unlocked("races_planet"))
 		if DevHooks.has("race-save"):
 			_say("saved", SaveManager.save_game())
 	_end()
