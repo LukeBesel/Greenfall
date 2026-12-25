@@ -29,7 +29,7 @@ const CHALK_Y: float = 0.035      # over the pavement, under the kerb stones
 const CHALK_IN: float = 11.85     # from the block's middle: between the house walls and the trees at the kerb
 const CHALK_RINGS: int = 2
 const LOOK_S: float = 1.0
-const UNSEEN_M: float = 16.0
+const UNSEEN_M: float = 40.0      # from here a drawing on the ground is a pixel or two
 
 const CLOTH: Array[String] = ["ddd3c0", "c9b48c", "b98d84", "8f9fac", "98a48b", "d8c7b4"]
 const PETALS: Array[String] = ["b9483c", "efe8da", "d48c95", "9a8cba", "d79b42"]
@@ -44,6 +44,7 @@ var _coming: Dictionary[Vector2i, int] = {}             # block whose walls are 
 var _pending: Dictionary[Vector2i, Dictionary] = {}     # drawings that wait until nobody looks
 var _ctx: Dictionary = {}
 var _boards: Array[Vector3] = []
+var _glass: Dictionary[Mesh, AABB] = {}                 # window model -> its panes
 var _look: float = 0.0
 var _curtains: MultiMeshInstance3D
 var _boxes: MultiMeshInstance3D
@@ -75,6 +76,7 @@ func _ready() -> void:
 	life.settled.connect(_restore)
 	life.repair_changed.connect(_changed)
 	Settings.changed.connect(_write_boxes)
+	windows(site, _glass)  # reads the window models now: in play that would hold up the frame a block is finished in
 	_restore()  # the town may have settled before its decor was built again
 
 
@@ -106,7 +108,7 @@ func _restore() -> void:
 	for key: Vector2i in site.layout.blocks:
 		if life.is_repaired(key) and not _age.has(key):
 			if found.is_empty():
-				found = windows(site)
+				found = windows(site, _glass)
 			_move_in(key, SETTLED_S, found)
 	_write_curtains()
 	_write_boxes()
@@ -152,7 +154,7 @@ func _process(delta: float) -> void:
 			if _coming[key] > 2:
 				here.append(key)
 	if not here.is_empty():
-		var found := windows(site)
+		var found := windows(site, _glass)
 		for key: Vector2i in here:
 			_coming.erase(key)
 			_move_in(key, SETTLED_S if Settings.reduced_motion else 0.0, found)
@@ -176,8 +178,8 @@ func _process(delta: float) -> void:
 # --- Windows -------------------------------------------------------------------------------------
 
 ## The upstairs windows that have their glass now: block -> [{xf (the bay's start, +z out of the
-## wall), glass (AABB in the bay), floor, bay, factory}].
-static func windows(vs: VerdanceSite) -> Dictionary:
+## wall), glass (AABB in the bay), floor, bay, factory}]. `known`: the panes of the models read so far.
+static func windows(vs: VerdanceSite, known: Dictionary = {}) -> Dictionary:
 	var out := {}
 	if vs.city == null:
 		return out
@@ -192,7 +194,9 @@ static func windows(vs: VerdanceSite) -> Dictionary:
 				continue
 			if not looked:
 				looked = true
-				glass = _glass_of(batch.multimesh.mesh)
+				if not known.has(batch.multimesh.mesh):
+					known[batch.multimesh.mesh] = _glass_of(batch.multimesh.mesh)
+				glass = known[batch.multimesh.mesh]
 			if glass.size.x < 0.5 or glass.size.y < 0.7:
 				break  # a wall, a cornice, a lantern, a slit under a ceiling
 			var key := vs.layout.block_key_at(xf.origin.x, xf.origin.z)
@@ -399,9 +403,14 @@ func _unseen(spot: Dictionary) -> bool:
 	if not lumi is Node3D:
 		return true
 	var at := site.global_transform * Vector3(spot["at"].x, 0, spot["at"].y)
-	var away := at.distance_to((lumi as Node3D).global_position)
 	var cam := get_viewport().get_camera_3d()
-	return away > UNSEEN_M or (away > 5.0 and cam != null and (at - cam.global_position).dot(-cam.global_basis.z) < -2.0)
+	return cam == null or out_of_sight(at, (lumi as Node3D).global_position, cam.global_transform)
+
+
+## Far from both Lumi and the camera, or behind the camera and not at his feet.
+static func out_of_sight(at: Vector3, lumi: Vector3, eye: Transform3D) -> bool:
+	var away := at.distance_to(lumi)
+	return minf(away, at.distance_to(eye.origin)) > UNSEEN_M or (away > 5.0 and (at - eye.origin).dot(-eye.basis.z) < -2.0)
 
 
 # --- What is drawn -------------------------------------------------------------------------------

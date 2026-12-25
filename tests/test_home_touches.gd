@@ -83,6 +83,7 @@ func test_a_block_gets_its_things_when_it_is_clean_and_a_loaded_game_has_them_at
 	for node: Node3D in homes.get_children():
 		assert_false(node.visible, "no draw call for nothing")
 	assert_false(homes.is_processing())
+	assert_false(homes._glass.is_empty(), "the window models are read while the town loads, not when a block is finished")
 
 	_clean(life, EAST)
 	_run(life, homes, 0.8)
@@ -296,6 +297,13 @@ func test_a_drawing_waits_until_nobody_looks_and_gives_way_to_what_stands_there(
 	homes._draw_chalk(false)
 	assert_eq(homes.chalk_spots.keys(), [EAST])
 	assert_not_null(homes.get_node("Decal_chalk").mesh)
+
+	# Lumi at the origin, the camera seven metres behind him, both looking north (-z).
+	var eye := Transform3D(Basis.IDENTITY, Vector3(0, 3, 7))
+	for ahead: float in [3.0, 17.0, 30.0]:
+		assert_false(Homes.out_of_sight(Vector3(0, 0, -ahead), Vector3.ZERO, eye), "in view, %d m ahead" % ahead)
+	assert_true(Homes.out_of_sight(Vector3(0, 0, -60), Vector3.ZERO, eye), "too far to see")
+	assert_true(Homes.out_of_sight(Vector3(0, 0, 12), Vector3.ZERO, eye), "behind the camera")
 
 
 func test_only_the_home_town_has_them_and_nothing_new_has_to_be_compiled() -> void:
