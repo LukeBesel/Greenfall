@@ -33619,8 +33619,8 @@ msgid "Can't decide which sun to look at."
 msgstr "N'arrive pas à choisir quel soleil regarder."
 
 #: data/planets/ochre/robots_character.json:traits.heaps.text
-msgid "Makes the neatest heaps on Ochre."
-msgstr "Fait les tas les plus soignés d'Ochre."
+msgid "Builds the neatest sandcastles on Ochre."
+msgstr "Fait les châteaux de sable les plus soignés d'Ochre."
 
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."
@@ -39131,6 +39131,9 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "Makes the neatest heaps on Ochre."
+#~ msgstr "Fait les tas les plus soignés d'Ochre."
 
 #~ msgid "The islands are awake. They only need somebody to sail between them."
 #~ msgstr "Les îles sont réveillées. Il manque juste quelqu'un pour naviguer entre elles."

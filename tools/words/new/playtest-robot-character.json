@@ -111,13 +111,13 @@
   "pt_BR": "Não sabe para qual dos sóis olhar.",
   "zh_CN": "拿不定主意该看哪个太阳。"
  },
- "Makes the neatest heaps on Ochre.": {
-  "de": "Macht die ordentlichsten Haufen auf Ochre.",
-  "es": "Hace los montones más ordenados de Ochre.",
-  "fr": "Fait les tas les plus soignés d'Ochre.",
-  "ja": "Ochreでいちばんきれいな砂山を作る。",
-  "pt_BR": "Faz os montes mais caprichados de Ochre.",
-  "zh_CN": "堆得出 Ochre 上最整齐的沙堆。"
+ "Builds the neatest sandcastles on Ochre.": {
+  "de": "Baut die ordentlichsten Sandburgen auf Ochre.",
+  "es": "Hace los castillos de arena más cuidados de Ochre.",
+  "fr": "Fait les châteaux de sable les plus soignés d'Ochre.",
+  "ja": "Ochreでいちばんきれいな砂の城を作る。",
+  "pt_BR": "Faz os castelos de areia mais caprichados de Ochre.",
+  "zh_CN": "堆得出 Ochre 上最漂亮的沙堡。"
  },
  "Hates sand. Works in sand.": {
   "de": "Hasst Sand. Arbeitet im Sand.",

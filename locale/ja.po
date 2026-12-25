@@ -33585,8 +33585,8 @@ msgid "Can't decide which sun to look at."
 msgstr "どちらの太陽を見るか決められない。"
 
 #: data/planets/ochre/robots_character.json:traits.heaps.text
-msgid "Makes the neatest heaps on Ochre."
-msgstr "Ochreでいちばんきれいな砂山を作る。"
+msgid "Builds the neatest sandcastles on Ochre."
+msgstr "Ochreでいちばんきれいな砂の城を作る。"
 
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."
@@ -39097,6 +39097,9 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "Makes the neatest heaps on Ochre."
+#~ msgstr "Ochreでいちばんきれいな砂山を作る。"
 
 #~ msgid "The islands are awake. They only need somebody to sail between them."
 #~ msgstr "島は目を覚ました。あとは、そのあいだを船で行き来する誰かがいればいい。"

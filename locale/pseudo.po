@@ -33616,8 +33616,8 @@ msgid "Can't decide which sun to look at."
 msgstr "[Çàñ'ţ ðéçîðé ŵĥîçĥ šûñ ţô ļôôķ àţ. ~~~~~~~~~]"
 
 #: data/planets/ochre/robots_character.json:traits.heaps.text
-msgid "Makes the neatest heaps on Ochre."
-msgstr "[Màķéš ţĥé ñéàţéšţ ĥéàþš ôñ Ôçĥŕé. ~~~~~~~~~]"
+msgid "Builds the neatest sandcastles on Ochre."
+msgstr "[Bûîļðš ţĥé ñéàţéšţ šàñðçàšţļéš ôñ Ôçĥŕé. ~~~~~~~~~~~]"
 
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."

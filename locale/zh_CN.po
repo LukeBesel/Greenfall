@@ -33585,8 +33585,8 @@ msgid "Can't decide which sun to look at."
 msgstr "拿不定主意该看哪个太阳。"
 
 #: data/planets/ochre/robots_character.json:traits.heaps.text
-msgid "Makes the neatest heaps on Ochre."
-msgstr "堆得出 Ochre 上最整齐的沙堆。"
+msgid "Builds the neatest sandcastles on Ochre."
+msgstr "堆得出 Ochre 上最漂亮的沙堡。"
 
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."
@@ -39097,6 +39097,9 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "Makes the neatest heaps on Ochre."
+#~ msgstr "堆得出 Ochre 上最整齐的沙堆。"
 
 #~ msgid "The islands are awake. They only need somebody to sail between them."
 #~ msgstr "岛屿都醒了。现在只缺一个人，开船在岛与岛之间来往。"

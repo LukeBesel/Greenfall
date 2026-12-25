@@ -32846,7 +32846,7 @@ msgid "Can't decide which sun to look at."
 msgstr ""
 
 #: data/planets/ochre/robots_character.json:traits.heaps.text
-msgid "Makes the neatest heaps on Ochre."
+msgid "Builds the neatest sandcastles on Ochre."
 msgstr ""
 
 #: data/planets/ochre/robots_character.json:traits.grit.text

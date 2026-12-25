@@ -8,7 +8,7 @@
 		},
 		"heaps": {
 			"weight": 3,
-			"text": "Makes the neatest heaps on Ochre.",
+			"text": "Builds the neatest sandcastles on Ochre.",
 			"models": ["sand_sifter"],
 			"habits": [{"act": "heap_twice", "when": "work", "every": [40, 85]}, {"act": "heap_twice", "when": "idle", "every": [45, 90]}],
 			"without": ["heap"]
