@@ -1,5 +1,5 @@
 extends CleanMark
-## 5%, the Fallen Wheel: a ride-on digger the size of a sofa, made after the giant that lies behind it. It has
+## 2%, the Fallen Wheel: a ride-on digger the size of a sofa, made after the giant that lies behind it. It has
 ## started again: when somebody comes near it digs away at nothing, and stops a while after they have gone.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
@@ -33,6 +33,7 @@ func stand() -> void:
 
 
 func play() -> void:
+	P.arrive(self, _root.global_transform, Vector2(1.4, 1.8))
 	_asleep = true
 	var here: Vector3 = _root.global_position
 	P.sound("oc_digger_start", "engine_cough", here, 1.7, -8.0)
@@ -46,6 +47,7 @@ func play() -> void:
 		_wants = true
 		P.dust(_root.to_global(Vector3(0, 0.2, -0.9)), 0.5)
 		P.sound("oc_digger_bell", "ding", here, 1.2, -10.0))
+	await t.finished
 
 
 func tend(lumi: Vector3) -> void:

@@ -32,7 +32,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("row", on_ground(AT.x, AT.y, YAW), Vector2(8.0, 6.0))
+	P.clear_ground(self, "row", on_ground(AT.x, AT.y, YAW), Vector2(8.0, 6.0))
 
 
 func stand() -> void:
@@ -46,8 +46,13 @@ func stand() -> void:
 	use_at(_xf * _path[0] * Transform3D(Basis(), Vector3(0, 0, -0.9)), _words, func() -> void: _tip(0), 2.6)
 
 
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
+
+
 func play() -> void:
-	P.arrive(_xf, Vector2(6.0, 4.5))
+	P.arrive(self, _xf, Vector2(6.0, 4.5))
 	await get_tree().create_timer(1.6).timeout
 	_tip(0)
 	await get_tree().create_timer(BEAT * _path.size() + 1.0).timeout

@@ -20,7 +20,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("bench", on_ground(AT.x, AT.y, YAW) * Transform3D(Basis(), Vector3(3.6, 0, 0)), Vector2(10.4, 3.6))
+	P.clear_ground(self, "bench", on_ground(AT.x, AT.y, YAW) * Transform3D(Basis(), Vector3(3.6, 0, 0)), Vector2(10.4, 3.6))
 
 
 func stand() -> void:
@@ -46,7 +46,7 @@ static func _beside() -> Transform3D:
 
 ## One plank was still missing: it comes down on the seat.
 func play() -> void:
-	P.arrive(_xf, Vector2(5.0, 2.4))
+	P.arrive(self, _xf, Vector2(5.0, 2.4))
 	var last: Node3D = put(P.kit(32, func(b: KitMesh.Builder) -> void: b.box(P.PLANK, Vector3(HALF_W * 2.0, 0.24, 0.6), Transform3D.IDENTITY, 0.03)), _xf * Transform3D(Basis(), Vector3(0, SEAT_Y + 5.0, 1.42)))
 	var tw := create_tween()
 	tw.tween_property(last, "global_position", (_xf * Vector3(0, SEAT_Y - 0.1, 1.42)), 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -58,6 +58,8 @@ func play() -> void:
 
 ## He has climbed up and stays a while.
 func tend(lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 	var p: Vector3 = _xf.affine_inverse() * lumi
 	var up_here: bool = absf(p.x) < HALF_W and absf(p.z) < DEEP * 0.6 and p.y > SEAT_Y - 0.4
 	_sat = _sat + 0.3 if up_here else 0.0

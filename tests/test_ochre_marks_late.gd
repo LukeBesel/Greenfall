@@ -1,13 +1,11 @@
 extends GutTest
-## Ochre's marks from 50 to 100% (planet/planets/ochre/marks/, rows in data/planets/ochre/marks_late.json until
-## they are joined into marks.json).
+## Ochre's clean marks from 50 to 100% (planet/planets/ochre/marks/, their rows in data/planets/ochre/marks.json).
 
 const P := preload("res://planet/planets/ochre/marks/marks_late_props.gd")
 const Dominoes := preload("res://planet/planets/ochre/marks/mirror_dominoes.gd")
 const Curling := preload("res://planet/planets/ochre/marks/glass_curling.gd")
 const Sea := preload("res://planet/planets/ochre/marks/tin_sea.gd")
 const DIR: String = "res://planet/planets/ochre/marks/"
-const DATA: String = "res://data/planets/ochre/"
 
 var _flags: Dictionary = {}
 
@@ -22,9 +20,7 @@ func after_each() -> void:
 
 
 func _rows() -> Array:
-	var from: String = DATA + ("marks_late.json" if FileAccess.file_exists(DATA + "marks_late.json") else "marks.json")
-	var all: Array = (JSON.parse_string(FileAccess.get_file_as_string(from)) as Dictionary)["marks"]
-	return all.filter(func(r: Dictionary) -> bool: return float(r["pct"]) > 0.49)
+	return (PlanetFiles.read("ochre", "marks.json")["marks"] as Array).filter(func(r: Dictionary) -> bool: return float(r["pct"]) > 0.49)
 
 
 func test_eleven_rows_five_percent_apart_on_all_eight_bases() -> void:

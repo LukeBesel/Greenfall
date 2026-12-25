@@ -54,6 +54,7 @@ func play() -> void:
 	var stream: MeshInstance3D = _root.get_node("Stream")
 	var light: OmniLight3D = _root.get_node("Warm")
 	var here: Vector3 = _root.to_global(LADLE_AT)
+	P.arrive(self, _root.global_transform, Vector2(3.4, 1.2))
 	_before()
 	P.sound("oc_ladle", "groan", here, 0.8, -8.0)
 	var t: Tween = _root.create_tween()
@@ -66,6 +67,7 @@ func play() -> void:
 	t.tween_callback(stream.hide)
 	t.tween_property(ladle, "rotation:z", -0.35, 2.0).set_trans(Tween.TRANS_SINE)
 	t.tween_method(func(k: float) -> void: glass.set_shader_parameter("filled", k), 1.1, 1.2, 2.0)
+	await t.finished
 
 
 static func model() -> Node3D:

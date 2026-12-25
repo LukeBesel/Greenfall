@@ -29,7 +29,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("mast", on_ground(AT.x, AT.y), Vector2(3.6, 3.0))
+	P.clear_ground(self, "mast", on_ground(AT.x, AT.y), Vector2(3.6, 3.0))
 
 
 func stand() -> void:
@@ -42,13 +42,15 @@ func stand() -> void:
 
 
 func play() -> void:
-	P.arrive(_xf, Vector2(2.2, 2.2))
+	P.arrive(self, _xf, Vector2(2.2, 2.2))
 	_y = 0.4
 	_show = 17.0
 	P.sound("oc_balloon_burner", "steam", _xf.origin, 0.7, -10.0)
 
 
 func tend(lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 	_show -= 0.33
 	_near = _show <= 0.0 and lumi.distance_to(_xf.origin) < NEAR_M
 

@@ -38,15 +38,19 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if not wanted():
 		return
+	var ht: int = Hitch.t()
 	for i: int in mini(PER_FRAME, _todo.size()):
 		var row: Array = _todo.pop_back()
 		if is_instance_valid(row[0]):
 			trim(row[0] as GeometryInstance3D, row[1], row[2])
+	Hitch.mark("low detail", ht)
 	_look -= delta
 	if _look > 0.0 or not _todo.is_empty():
 		return
 	_look = LOOK_S
+	ht = Hitch.t()
 	_find()
+	Hitch.mark("low detail look", ht)
 
 
 ## One new place, or one kind of thing, at a time.

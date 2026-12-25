@@ -1,9 +1,11 @@
 extends RefCounted
-## Shared by Ochre's marks from 50 to 100% (planet/planets/ochre/marks/, rows in data/planets/ochre/marks_late.json):
+## Shared by Ochre's marks from 50 to 100% (planet/planets/ochre/marks/, their rows in data/planets/ochre/marks.json):
 ## B shift's suggestion box. The office stamped every slip "NO", the robots read "NO 10" as "number ten" and
 ## carry them out from the top of the pile: No. 10 at 55% down to No. 1, the first one ever written, at 100%.
 ## No. 2 is Sam Okafor's: find out who eats my sandwich. The places give it away bit by bit; the answer is at 95%.
 ## The five of B shift are the ones on the tally board of the camps (ochre_moment_camps.gd).
+
+const Early := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
 
 const PLANK: String = "wood:#a37a4c"
 const PLANK_DARK: String = "wood:#7a5836"
@@ -42,10 +44,9 @@ static func slip(k: int) -> String:
 
 ## How many slips are carried out by now.
 static func slips_done() -> int:
-	var top: float = float(CleanMarks.st().get("top", 0.0))
 	var n: int = 0
 	for p: float in SLIPS:
-		n += 1 if top >= p - 0.0001 else 0
+		n += 1 if Early.share() >= p - Homeward.SHARE_EPS else 0
 	return n
 
 
@@ -185,10 +186,19 @@ static func sound(own: String, stand_in: String, at: Vector3, pitch: float = 1.0
 
 ## The crew has just let go of it: dust round its foot, `half` metres to each side of xf's middle. A mark whose share
 ## is reached before Lumi's eyes appears in this.
-static func arrive(xf: Transform3D, half: Vector2) -> void:
-	for k: int in 6:
-		var a: float = TAU * k / 6.0
-		Vfx.burst("dust", xf * Vector3(cos(a) * half.x, 0.4, sin(a) * half.y), Color(0.82, 0.64, 0.45, 0.6), 1.5)
+static func arrive(m: CleanMark, xf: Transform3D, half: Vector2) -> void:
+	if bool(m.get_meta("waited", false)):
+		Early.dust_round(xf, half)
+	Early.arrive(m, xf, half)
+
+
+## No trash here, and nothing the base strews about (marks_early_props.gd). Again from tend() while not swept().
+static func clear_ground(m: CleanMark, key: String, xf: Transform3D, half: Vector2) -> void:
+	Early.clear_ground(m, key, xf, half)
+
+
+static func swept(m: CleanMark) -> bool:
+	return Early.swept(m)
 
 
 ## The two suns of this world, the brighter one first: the directions they stand in.

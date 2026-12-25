@@ -31,6 +31,7 @@ func tend(_lumi: Vector3) -> void:
 func play() -> void:
 	var sheet: Node3D = _root.get_node("Sheet")
 	var eyes: StandardMaterial3D = (_root.get_node("Eyes") as MeshInstance3D).material_override
+	P.arrive(self, _root.global_transform, Vector2(1.4, 1.4))
 	sheet.visible = true
 	eyes.emission_energy_multiplier = 0.0
 	var t: Tween = _root.create_tween()
@@ -46,6 +47,7 @@ func play() -> void:
 	t.tween_property(eyes, "emission_energy_multiplier", 1.2, 1.2)
 	t.tween_interval(6.0)
 	t.tween_callback(func() -> void: chat([{"lumi": tr("My head is not that big.")}, {"juno": tr("It is a very good likeness.")}]))
+	await t.finished
 
 
 static func model() -> Node3D:

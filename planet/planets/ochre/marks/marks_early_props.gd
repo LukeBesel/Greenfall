@@ -1,9 +1,7 @@
 extends RefCounted
-## What Ochre's marks from 2 to 45% share (planet/planets/ochre/marks/, data/planets/ochre/marks_early.json):
+## What Ochre's marks from 1 to 45% share (planet/planets/ochre/marks/, their rows in data/planets/ochre/marks.json):
 ## the kit, chalk and paint lettering, the soft materials, sounds with a stand-in until the real one is there.
 
-const DATA: Array[String] = ["res://data/planets/ochre/marks.json", "res://data/planets/ochre/marks_early.json"]
-const LAST: float = 0.45
 const CHALK := Color(0.93, 0.9, 0.82)
 const CHALK_YELLOW := Color(0.98, 0.78, 0.3)
 const INK := Color(0.28, 0.1, 0.07)
@@ -25,13 +23,8 @@ static func at(pos: Vector3, rot: Vector3 = Vector3.ZERO) -> Transform3D:
 
 ## The marks that are a job on Sam's board (they have a `title`), by share.
 static func rows() -> Array:
-	for path: String in DATA:
-		if not _rows.is_empty() or not FileAccess.file_exists(path):
-			continue
-		var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
-		for row: Dictionary in ((d as Dictionary).get("marks", []) if d is Dictionary else []):
-			if row.has("title") and float(row["pct"]) <= LAST + 0.001:
-				_rows.append(row)
+	if _rows.is_empty():
+		_rows = (PlanetFiles.read("ochre", "marks.json").get("marks", []) as Array).filter(func(r: Dictionary) -> bool: return r.has("title"))
 	return _rows
 
 
@@ -59,6 +52,7 @@ static func facing(m: CleanMark, x: float, z: float) -> Transform3D:
 ## No trash on this ground, and none of the crates, stones and plants the base itself strews about (they have no
 ## colliders, and lie elsewhere at every level of the base). From plan(), and from tend() while not swept().
 static func clear_ground(m: CleanMark, key: String, xf: Transform3D, half: Vector2) -> void:
+	m.set_meta("waited", fresh(m))  # the last plan() comes right before stand(): for arrive()
 	m.keep_free(key, xf, half)
 	if swept(m):
 		return
@@ -83,6 +77,29 @@ static func swept(m: CleanMark) -> bool:
 	var s: OrbitSites = m.sites()
 	var p: SitePrefab = s.sm.prefab(m.site()) if s != null and s.sm != null else null
 	return p == null or not p.is_built or not is_instance_valid(p.content) or p.content.has_meta("swept_" + m.id)
+
+
+## The top of a play(). A share reached right beside Lumi puts the mark up together with its moment: it is there when
+## the dust settles, or it would pop up before his eyes. One that stood there and waited for him is left as it is.
+static func arrive(m: CleanMark, xf: Transform3D, half: Vector2) -> void:
+	if bool(m.get_meta("waited", false)):
+		return
+	dust_round(xf, half)
+	var shown: Array = m.get_children().filter(func(n: Node) -> bool: return n is Node3D and (n as Node3D).visible and not n is StaticBody3D)
+	for n: Node3D in shown:
+		n.visible = false
+	var t: Tween = m.create_tween()
+	t.tween_interval(0.45)
+	t.tween_callback(func() -> void:
+		for n: Node3D in shown:
+			n.visible = true)
+
+
+## Dust round its foot, `half` metres to each side of xf's middle.
+static func dust_round(xf: Transform3D, half: Vector2) -> void:
+	for k: int in 6:
+		var a: float = TAU * k / 6.0
+		Vfx.burst("dust", xf * Vector3(cos(a) * half.x, 0.4, sin(a) * half.y), Color(0.82, 0.64, 0.45, 0.6), 1.5)
 
 
 # --- Lettering -------------------------------------------------------------------------------------

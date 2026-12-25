@@ -41,6 +41,7 @@ func _before() -> void:
 
 
 func play() -> void:
+	P.arrive(self, _root.global_transform, Vector2(3.2, 3.2))
 	_before()
 	var pole: Node3D = _root.get_node("Pole")
 	P.sound("oc_dial_up", "servo", _root.global_position, 0.6, -10.0)
@@ -54,6 +55,7 @@ func play() -> void:
 	t.tween_method(func(k: float) -> void:
 		_spread = k
 		_hands(), 0.001, 1.0, 2.4).set_trans(Tween.TRANS_SINE)
+	await t.finished
 
 
 func tend(_lumi: Vector3) -> void:

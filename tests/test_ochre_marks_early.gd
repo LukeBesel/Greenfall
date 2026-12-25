@@ -1,9 +1,10 @@
 extends GutTest
-## Ochre's marks from 2 to 45% (data/planets/ochre/marks_early.json, planet/planets/ochre/marks/).
+## Ochre's clean marks from 1 to 45% (data/planets/ochre/marks.json, planet/planets/ochre/marks/), and that all 21
+## stand at the steps of Ochre's own route.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
 const DIR: String = "res://planet/planets/ochre/marks/"
-const PCTS: Array[float] = [0.02, 0.05, 0.08, 0.11, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45]
+const PCTS: Array[float] = [0.01, 0.02, 0.03, 0.04, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45]
 
 var _flags: Dictionary = {}
 
@@ -43,6 +44,28 @@ func test_ten_rows_one_for_each_step() -> void:
 	assert_eq(got, PCTS)
 
 
+## The number on the card and the thing in the world come together: a mark for each "Clean N%" step, and no other.
+func test_a_mark_at_every_clean_step_of_the_route() -> void:
+	var steps: Dictionary = {}
+	_clean_steps(PlanetFiles.read("ochre", "route.json"), steps)
+	var got: Array = (PlanetFiles.read("ochre", "marks.json")["marks"] as Array).map(func(r: Dictionary) -> int: return roundi(float(r["pct"]) * 100.0))
+	var want: Array = steps.keys()
+	want.sort()
+	assert_eq(got, want)
+	assert_eq(got.size(), 21)
+
+
+func _clean_steps(v: Variant, out: Dictionary) -> void:
+	if v is Dictionary:
+		if str((v as Dictionary).get("type", "")) == "planet_pct":
+			out[roundi(float(v["target"]) * 100.0)] = true
+		for x: Variant in (v as Dictionary).values():
+			_clean_steps(x, out)
+	elif v is Array:
+		for x: Variant in v:
+			_clean_steps(x, out)
+
+
 func test_the_first_four_stand_at_the_first_bases() -> void:
 	for i: int in 4:
 		assert_lt(int((P.rows()[i] as Dictionary)["site"]), 3, "awake long before its share")
@@ -68,7 +91,7 @@ func test_every_model_builds() -> void:
 
 func test_the_board_ticks_what_is_reached() -> void:
 	var board := load(DIR + "sams_board.gd") as GDScript
-	CleanMarks.st()["top"] = 0.11
+	CleanMarks.st()["top"] = 0.04
 	var ticks: Array[bool] = []
 	for i: int in P.rows().size():
 		ticks.append(bool(board.call("done", i)))

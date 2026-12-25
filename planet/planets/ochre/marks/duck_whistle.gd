@@ -1,5 +1,5 @@
 extends CleanMark
-## 8%, the depot: the shift whistle has steam again. E pulls the chain. Sam's note says it sounds like a duck.
+## 3%, the depot: the shift whistle has steam again. Lumi pulls the chain. Sam's note says it sounds like a duck.
 ## It does. After DUCK_AFTER pulls somebody has put a rubber duck on it.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
@@ -35,6 +35,7 @@ func tend(_lumi: Vector3) -> void:
 
 
 func play() -> void:
+	P.arrive(self, _root.global_transform, Vector2(1.2, 1.2))
 	_busy = true
 	var needle: Node3D = _root.get_node("Needle")
 	needle.rotation.z = 2.2
@@ -45,6 +46,7 @@ func play() -> void:
 	t.tween_callback(func() -> void:
 		_puff(0.4)
 		_busy = false)
+	await t.finished
 
 
 func pulls() -> int:

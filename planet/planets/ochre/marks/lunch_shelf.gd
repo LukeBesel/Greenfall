@@ -15,7 +15,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("shelf", on_ground(AT.x, AT.y, YAW), Vector2(3.6, 3.0))
+	P.clear_ground(self, "shelf", on_ground(AT.x, AT.y, YAW), Vector2(3.6, 3.0))
 
 
 func stand() -> void:
@@ -28,9 +28,14 @@ func stand() -> void:
 	use_at(_xf * Transform3D(Basis(), Vector3(0.0, 0, 1.3)), tr("%s   read the note in Sam's tin"), _read, 2.6)
 
 
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
+
+
 ## Closed until now.
 func play() -> void:
-	P.arrive(_xf, Vector2(2.2, 1.2))
+	P.arrive(self, _xf, Vector2(2.2, 1.2))
 	var shut: Transform3D = _xf * _lid_at(false)
 	var open: Transform3D = _xf * _lid_at(true)
 	_lid.global_transform = shut

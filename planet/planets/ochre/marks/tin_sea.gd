@@ -22,7 +22,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("sea", on_ground(AT.x, AT.y, YAW), Vector2(5.6, 5.2))
+	P.clear_ground(self, "sea", on_ground(AT.x, AT.y, YAW), Vector2(5.6, 5.2))
 
 
 func stand() -> void:
@@ -45,8 +45,13 @@ func stand() -> void:
 	_float(0.0)
 
 
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
+
+
 func play() -> void:
-	P.arrive(_xf, Vector2(4.4, 4.4))
+	P.arrive(self, _xf, Vector2(4.4, 4.4))
 	await get_tree().create_timer(0.6).timeout
 	_splash()
 

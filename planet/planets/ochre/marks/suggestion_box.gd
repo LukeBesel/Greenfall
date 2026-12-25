@@ -21,7 +21,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("box", on_ground(AT.x, AT.y, YAW), Vector2(4.2, 3.6))
+	P.clear_ground(self, "box", on_ground(AT.x, AT.y, YAW), Vector2(4.2, 3.6))
 
 
 func stand() -> void:
@@ -38,8 +38,13 @@ func stand() -> void:
 	use_at(_xf * Transform3D(Basis(), Vector3(-1.0, 0, 1.3)), _words, _press, 2.6)
 
 
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
+
+
 func play() -> void:
-	P.arrive(_xf, Vector2(2.4, 1.2))
+	P.arrive(self, _xf, Vector2(2.4, 1.2))
 	_busy = true
 	await _bang(null)
 	_busy = false

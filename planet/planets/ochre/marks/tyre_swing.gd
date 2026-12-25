@@ -25,7 +25,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("swing", on_ground(AT.x, AT.y, YAW), Vector2(5.0, 6.0))
+	P.clear_ground(self, "swing", on_ground(AT.x, AT.y, YAW), Vector2(5.0, 6.0))
 
 
 func stand() -> void:
@@ -40,8 +40,13 @@ func stand() -> void:
 	use_at(_xf, _words, _sit, 3.4)
 
 
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
+
+
 func play() -> void:
-	P.arrive(_xf, Vector2(3.6, 2.4))
+	P.arrive(self, _xf, Vector2(3.6, 2.4))
 	_amp = 0.3
 	P.sound("oc_swing_creak", "groan", _arm.global_position, 1.5, -18.0)
 

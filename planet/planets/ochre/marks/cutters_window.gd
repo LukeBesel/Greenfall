@@ -48,6 +48,7 @@ func _before() -> void:
 ## The dust runs off from the foot up, colour by colour; then the picture comes up on the ground.
 func play() -> void:
 	var glass: ShaderMaterial = (_root.get_node("Glass") as MeshInstance3D).material_override
+	P.arrive(self, _root.global_transform, Vector2(2.2, 1.0))
 	_before()
 	_throw()
 	var t: Tween = _root.create_tween()
@@ -57,6 +58,7 @@ func play() -> void:
 	t.tween_method(func(k: float) -> void:
 		_show = k
 		_throw(), 0.0, 1.0, 2.5)
+	await t.finished
 
 
 func tend(_lumi: Vector3) -> void:

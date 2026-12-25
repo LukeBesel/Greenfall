@@ -1,5 +1,5 @@
 extends CleanMark
-## 11%, Spring Terraces: the spring runs, so the crew did B shift's washing, everything that lay about: overalls,
+## 4%, Spring Terraces: there is water, so the crew did B shift's washing, everything that lay about: overalls,
 ## socks, a tablecloth, one boot and a spanner. It hangs there for good and moves in the wind.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
@@ -44,6 +44,7 @@ func tend(_lumi: Vector3) -> void:
 
 ## It is hung up piece by piece, from left to right.
 func play() -> void:
+	P.arrive(self, _root.global_transform, Vector2(5.0, 1.4))
 	_hang(0.0)
 	var t: Tween = _root.create_tween()
 	t.tween_interval(0.7)
@@ -52,6 +53,7 @@ func play() -> void:
 		var s: Tween = _root.create_tween()
 		s.tween_interval(1.0 + k * 1.15)
 		s.tween_callback(func() -> void: P.sound("oc_cloth", "whoosh", _root.to_global(Vector3(-4.0 + k * 2.6, 2, 0)), 1.5, -16.0))
+	await t.finished
 
 
 static func line_y(x: float) -> float:

@@ -1,0 +1,322 @@
+{
+ "A work glove, left hand. The right one can't be far.": {
+  "de": "Ein Arbeitshandschuh, linke Hand. Der rechte kann nicht weit sein.",
+  "es": "Un guante de trabajo, mano izquierda. El derecho no puede andar lejos.",
+  "fr": "Un gant de travail, main gauche. Le droit ne doit pas être loin.",
+  "ja": "作業用の手袋、左手。右手のもきっと近くにある。",
+  "pt_BR": "Uma luva de trabalho, mão esquerda. A direita não deve estar longe.",
+  "zh_CN": "一只工作手套，左手的。右手那只应该不远。"
+ },
+ "Not the right one. Also a left one.": {
+  "de": "Nicht der rechte. Noch ein linker.",
+  "es": "No es el derecho. Es otro izquierdo.",
+  "fr": "Pas le droit. Encore un gauche.",
+  "ja": "右手のじゃない。これも左手だ。",
+  "pt_BR": "Não é a direita. É outra esquerda.",
+  "zh_CN": "不是右手的。又是一只左手的。"
+ },
+ "Somewhere there is a very cold right hand.": {
+  "de": "Irgendwo gibt es eine sehr kalte rechte Hand.",
+  "es": "En algún lugar hay una mano derecha con mucho frío.",
+  "fr": "Quelque part, une main droite a très froid.",
+  "ja": "どこかに、とても寒い右手があるんだな。",
+  "pt_BR": "Em algum lugar há uma mão direita com muito frio.",
+  "zh_CN": "某个地方，有一只很冷的右手。"
+ },
+ "A right glove, never worn, still on its card. There was one the whole time.": {
+  "de": "Ein rechter Handschuh, nie getragen, noch auf der Pappe. Es gab die ganze Zeit einen.",
+  "es": "Un guante derecho, sin estrenar, aún en su cartón. Estuvo ahí todo el tiempo.",
+  "fr": "Un gant droit, jamais porté, encore sur son carton. Il y en avait un depuis le début.",
+  "ja": "右手の手袋。一度も使われず、台紙についたまま。ずっとここにあったんだ。",
+  "pt_BR": "Uma luva direita, nunca usada, ainda no papelão. Havia uma o tempo todo.",
+  "zh_CN": "一只右手手套，从没戴过，还别在纸板上。原来一直都有。"
+ },
+ "Two left gloves and a right one. That makes one pair, and a spare for somebody very specific.": {
+  "de": "Zwei linke Handschuhe und ein rechter. Das macht ein Paar und einen Ersatz für jemand ganz Bestimmten.",
+  "es": "Dos guantes izquierdos y uno derecho. Eso es un par, y uno de repuesto para alguien muy concreto.",
+  "fr": "Deux gants gauches et un droit. Ça fait une paire, et un de rechange pour quelqu'un de très particulier.",
+  "ja": "左手が二つに右手が一つ。これで一組と、だれか特別な人のための予備が一つ。",
+  "pt_BR": "Duas luvas esquerdas e uma direita. Dá um par, e uma reserva para alguém muito específico.",
+  "zh_CN": "两只左手，一只右手。正好一双，外加一只备用，留给某个很特别的人。"
+ },
+ "Six hundred pages. Only the cover is worn, from years of holding this door open.": {
+  "de": "Sechshundert Seiten. Nur der Einband ist abgenutzt, weil es jahrelang diese Tür aufgehalten hat.",
+  "es": "Seiscientas páginas. Solo la tapa está gastada, de tantos años sujetando esta puerta.",
+  "fr": "Six cents pages. Seule la couverture est usée, à force de tenir cette porte ouverte.",
+  "ja": "六百ページ。すり減っているのは表紙だけ。何年もこのドアを押さえていたから。",
+  "pt_BR": "Seiscentas páginas. Só a capa está gasta, de tantos anos segurando esta porta.",
+  "zh_CN": "六百页。只有封面磨旧了，因为它多年来一直顶着这扇门。"
+ },
+ "\"Tripped over the safety manual.\" Signed, witnessed, and filed in triplicate.": {
+  "de": "„Über das Sicherheitshandbuch gestolpert.“ Unterschrieben, bezeugt und dreifach abgelegt.",
+  "es": "«Tropezó con el manual de seguridad». Firmado, con testigos y archivado por triplicado.",
+  "fr": "« A trébuché sur le manuel de sécurité. » Signé, attesté et classé en trois exemplaires.",
+  "ja": "「安全マニュアルにつまずいた」。署名あり、証人あり、控えは三通。",
+  "pt_BR": "“Tropeçou no manual de segurança.” Assinado, com testemunhas e arquivado em três vias.",
+  "zh_CN": "“被安全手册绊倒。”有签名，有证人，一式三份存档。"
+ },
+ "There's a drawing. They were thorough.": {
+  "de": "Mit Zeichnung. Die waren gründlich.",
+  "es": "Hay un dibujo. Eran muy minuciosos.",
+  "fr": "Il y a un dessin. Ils faisaient les choses à fond.",
+  "ja": "絵までついてる。きちんとした人たちだね。",
+  "pt_BR": "Tem um desenho. Eles eram caprichosos.",
+  "zh_CN": "还画了图。他们真仔细。"
+ },
+ "It has said 0 since the mine closed. It was only waiting for someone to move the trash.": {
+  "de": "Seit die Mine zu ist, steht da 0. Es hat nur darauf gewartet, dass jemand den Müll wegräumt.",
+  "es": "Marca 0 desde que cerró la mina. Solo esperaba que alguien apartara la basura.",
+  "fr": "Il affiche 0 depuis la fermeture de la mine. Il attendait juste que quelqu'un bouge les déchets.",
+  "ja": "鉱山が閉まってから、ずっと0のまま。だれかがゴミをどけるのを待っていただけなんだ。",
+  "pt_BR": "Marca 0 desde que a mina fechou. Só esperava alguém tirar o lixo do caminho.",
+  "zh_CN": "矿场关闭以来，它一直写着 0。它只是在等人把垃圾挪开。"
+ },
+ "One. That might be the record.": {
+  "de": "Eins. Das könnte der Rekord sein.",
+  "es": "Uno. Puede que sea el récord.",
+  "fr": "Un. C'est peut-être le record.",
+  "ja": "1。これが最高記録かも。",
+  "pt_BR": "Um. Talvez seja o recorde.",
+  "zh_CN": "1。这可能就是最高纪录了。"
+ },
+ "The book, the fall over the book, and the sign. As investigations go, this one was quick.": {
+  "de": "Das Buch, der Sturz über das Buch und das Schild. Für eine Ermittlung ging das schnell.",
+  "es": "El libro, el tropiezo con el libro y el cartel. Para ser una investigación, fue rápida.",
+  "fr": "Le livre, la chute sur le livre et le panneau. Pour une enquête, c'était rapide.",
+  "ja": "本と、本につまずいた人と、看板。調査としては早く片づいた。",
+  "pt_BR": "O livro, o tropeço no livro e a placa. Para uma investigação, esta foi rápida.",
+  "zh_CN": "手册，被手册绊倒的人，还有牌子。作为调查，这次算很快了。"
+ },
+ "Three hooks, two mugs. The note underneath uses the word \"again\" four times.": {
+  "de": "Drei Haken, zwei Becher. Auf dem Zettel darunter steht viermal das Wort „wieder“.",
+  "es": "Tres ganchos, dos tazas. La nota de abajo usa la expresión «otra vez» cuatro veces.",
+  "fr": "Trois crochets, deux tasses. Le mot en dessous dit « encore » quatre fois.",
+  "ja": "フックは三つ、マグは二つ。下のメモには「また」が四回も出てくる。",
+  "pt_BR": "Três ganchos, duas canecas. O bilhete embaixo usa a palavra “novamente” quatro vezes.",
+  "zh_CN": "三个挂钩，两只杯子。下面的字条里，“又”字出现了四次。"
+ },
+ "\"I owe you one mug.\" Signed: a friend. The handwriting is trying to look like someone else's.": {
+  "de": "„Ich schulde dir einen Becher.“ Gezeichnet: ein Freund. Die Handschrift will nach jemand anderem aussehen.",
+  "es": "«Te debo una taza». Firmado: un amigo. La letra intenta parecer de otra persona.",
+  "fr": "« Je te dois une tasse. » Signé : un ami. L'écriture essaie de ressembler à celle d'un autre.",
+  "ja": "「マグを一つ借りています」。署名は「友より」。だれか別の人の字に見せようとしている。",
+  "pt_BR": "“Eu te devo uma caneca.” Assinado: um amigo. A letra tenta parecer a de outra pessoa.",
+  "zh_CN": "“我欠你一只杯子。”署名：一个朋友。字迹努力装成别人的样子。"
+ },
+ "It says MINE. Hard to tell whether that is the owner or the location.": {
+  "de": "Darauf steht MINE: „meins“ oder „Mine“. Schwer zu sagen, ob das der Besitzer ist oder der Ort.",
+  "es": "Dice MINE: «mía» o «mina». No queda claro si es la dueña o el lugar.",
+  "fr": "Il est écrit MINE : « à moi » ou « la mine ». Difficile de dire si c'est le propriétaire ou le lieu.",
+  "ja": "「MINE」と書いてある。「わたしの」なのか「鉱山」なのか、わからない。",
+  "pt_BR": "Está escrito MINE: “minha” ou “mina”. Difícil saber se é de quem ou de onde.",
+  "zh_CN": "上面写着 MINE。是“我的”，还是“矿场”？很难说。"
+ },
+ "This is what all the notes were about. It's a good mug.": {
+  "de": "Um den ging es auf all den Zetteln. Es ist ein guter Becher.",
+  "es": "De esto hablaban todas las notas. Es una buena taza.",
+  "fr": "C'est de ça que parlaient tous les mots. C'est une bonne tasse.",
+  "ja": "メモはぜんぶ、これのことだったんだね。いいマグだよ。",
+  "pt_BR": "Era disto que todos os bilhetes falavam. É uma boa caneca.",
+  "zh_CN": "那些字条说的都是它。是只好杯子。"
+ },
+ "The hook, the IOU and the mug, all accounted for. Nobody has to write another note.": {
+  "de": "Haken, Schuldschein und Becher, alles wieder da. Niemand muss noch einen Zettel schreiben.",
+  "es": "El gancho, el pagaré y la taza: está todo. Nadie tiene que escribir otra nota.",
+  "fr": "Le crochet, la reconnaissance de dette et la tasse : tout y est. Plus personne n'a de mot à écrire.",
+  "ja": "フックと借用書とマグ、これで全部そろった。もうだれもメモを書かなくていい。",
+  "pt_BR": "O gancho, o vale e a caneca: está tudo aqui. Ninguém precisa escrever outro bilhete.",
+  "zh_CN": "挂钩、欠条和杯子，全都齐了。谁也不用再写字条了。"
+ },
+ "Stopped halfway. The black queen is a wing nut, and the white king is missing.": {
+  "de": "Mittendrin aufgehört. Die schwarze Dame ist eine Flügelmutter, und der weiße König fehlt.",
+  "es": "Quedó a medias. La dama negra es una tuerca de mariposa, y falta el rey blanco.",
+  "fr": "Arrêtée en plein milieu. La dame noire est un écrou papillon, et le roi blanc manque.",
+  "ja": "途中で止まったチェス。黒のクイーンは蝶ナットで、白のキングがいない。",
+  "pt_BR": "Parou no meio. A dama preta é uma porca borboleta, e falta o rei branco.",
+  "zh_CN": "一盘下到一半的棋。黑后是一只蝶形螺母，白王不见了。"
+ },
+ "A shift against B shift, one move at every changeover. Under move 61 somebody wrote: \"Oh, that's good.\"": {
+  "de": "A-Schicht gegen B-Schicht, ein Zug bei jedem Schichtwechsel. Unter Zug 61 steht: „Oh, der ist gut.“",
+  "es": "El turno A contra el turno B, una jugada en cada relevo. Bajo la jugada 61 alguien escribió: «Vaya, qué buena».",
+  "fr": "L'équipe A contre l'équipe B, un coup à chaque relève. Sous le coup 61, quelqu'un a écrit : « Oh, bien joué. »",
+  "ja": "A班対B班、交代のたびに一手ずつ。61手目の下に、だれかが「おお、いい手だ」と書いている。",
+  "pt_BR": "Turno A contra turno B, um lance a cada troca. Embaixo do lance 61 alguém escreveu: “Ah, essa foi boa.”",
+  "zh_CN": "A 班对 B 班，每次换班走一步。第 61 步下面有人写着：“哦，这步妙。”"
+ },
+ "They worked opposite shifts. I don't think they ever met.": {
+  "de": "Sie hatten entgegengesetzte Schichten. Ich glaube, sie sind sich nie begegnet.",
+  "es": "Trabajaban en turnos opuestos. Creo que nunca se conocieron.",
+  "fr": "Leurs équipes ne se croisaient jamais. Je crois qu'ils ne se sont jamais rencontrés.",
+  "ja": "働く時間が逆だったんだ。たぶん、一度も会ってないと思う。",
+  "pt_BR": "Trabalhavam em turnos opostos. Acho que nunca se encontraram.",
+  "zh_CN": "他们上的是相反的班。我想他们从没见过面。"
+ },
+ "He is packed in a matchbox, with a note: \"So nobody can finish it without us.\"": {
+  "de": "Er steckt in einer Streichholzschachtel, mit einem Zettel: „Damit niemand ohne uns zu Ende spielt.“",
+  "es": "Está guardado en una caja de cerillas, con una nota: «Para que nadie la termine sin nosotros».",
+  "fr": "Il est rangé dans une boîte d'allumettes, avec un mot : « Pour que personne ne la finisse sans nous. »",
+  "ja": "マッチ箱にしまってあった。メモには「わたしたち抜きで終わらせないように」。",
+  "pt_BR": "Está guardado numa caixa de fósforos, com um bilhete: “Para ninguém terminar sem a gente.”",
+  "zh_CN": "他被收在火柴盒里，附着字条：“这样谁也不能丢下我们把棋下完。”"
+ },
+ "The board, the book and the king. It is B shift's move. There is no hurry.": {
+  "de": "Das Brett, das Buch und der König. Die B-Schicht ist am Zug. Es eilt nicht.",
+  "es": "El tablero, el cuaderno y el rey. Le toca al turno B. No hay prisa.",
+  "fr": "L'échiquier, le carnet et le roi. C'est à l'équipe B de jouer. Rien ne presse.",
+  "ja": "盤と、棋譜と、キング。次はB班の番。急がなくていい。",
+  "pt_BR": "O tabuleiro, o caderno e o rei. É a vez do turno B. Não há pressa.",
+  "zh_CN": "棋盘、棋谱和王。轮到 B 班走了。不着急。"
+ },
+ "\"To whoever keeps eating my eggs: I have numbered them.\" One, two, four.": {
+  "de": "„An den, der immer meine Eier isst: Sie sind jetzt nummeriert.“ Eins, zwei, vier.",
+  "es": "«Para quien se come mis huevos: los he numerado». Uno, dos, cuatro.",
+  "fr": "« À celui qui mange mes œufs : je les ai numérotés. » Un, deux, quatre.",
+  "ja": "「わたしの卵を食べている人へ。番号をつけました」。一、二、四。",
+  "pt_BR": "“Para quem anda comendo meus ovos: eu numerei todos.” Um, dois, quatro.",
+  "zh_CN": "“致总是偷吃我鸡蛋的人：我编了号。”一、二、四。"
+ },
+ "So it worked, in a way.": {
+  "de": "Hat also funktioniert, irgendwie.",
+  "es": "Pues funcionó, en cierto modo.",
+  "fr": "Ça a donc marché, d'une certaine façon.",
+  "ja": "ある意味、うまくいったんだね。",
+  "pt_BR": "Então funcionou, de certo modo.",
+  "zh_CN": "这么说，也算管用了。"
+ },
+ "It has three settings. The dial has rusted solid on the loudest.": {
+  "de": "Es hat drei Stufen. Der Regler ist auf der lautesten festgerostet.",
+  "es": "Tiene tres niveles. El mando se ha oxidado en el más alto.",
+  "fr": "Il a trois réglages. La molette a rouillé sur le plus fort.",
+  "ja": "音量は三段階。つまみは一番大きいところでさびついている。",
+  "pt_BR": "Tem três níveis. O botão enferrujou no mais alto.",
+  "zh_CN": "它有三档音量。旋钮锈死在最响的那一档。"
+ },
+ "You don't have to say anything into it, Lumi.": {
+  "de": "Du musst nichts hineinsagen, Lumi.",
+  "es": "No hace falta que digas nada por él, Lumi.",
+  "fr": "Rien ne t'oblige à parler dedans, Lumi.",
+  "ja": "無理に何か言わなくていいよ、Lumi。",
+  "pt_BR": "Você não precisa dizer nada nele, Lumi.",
+  "zh_CN": "你不用对着它说什么，Lumi。"
+ },
+ "It rings for the early shift, waits for somebody to be late, and gives up.": {
+  "de": "Er klingelt für die Frühschicht, wartet, ob jemand zu spät kommt, und gibt auf.",
+  "es": "Suena para el turno de mañana, espera a que alguien llegue tarde y se rinde.",
+  "fr": "Il sonne pour l'équipe du matin, attend un retardataire, puis abandonne.",
+  "ja": "早番のために鳴って、だれかの遅刻を待って、あきらめる。",
+  "pt_BR": "Toca para o turno da manhã, espera alguém se atrasar e desiste.",
+  "zh_CN": "它为早班响铃，等着有人迟到，然后放弃了。"
+ },
+ "Fully wound, and never let go. They have been saving up two steps.": {
+  "de": "Voll aufgezogen und nie losgelassen. Sie haben sich zwei Schritte aufgespart.",
+  "es": "Con toda la cuerda dada, y nunca los soltaron. Llevan años ahorrando dos pasos.",
+  "fr": "Remontées à fond, jamais lâchées. Elles gardaient deux pas en réserve.",
+  "ja": "ねじはいっぱいなのに、一度も放してもらえなかった。二歩分、ためていたんだ。",
+  "pt_BR": "Com a corda toda, e nunca soltos. Estavam guardando dois passos.",
+  "zh_CN": "发条上得满满的，却从没松开过。它们一直攒着两步路。"
+ },
+ "I'd like to walk on the other side of you for a while.": {
+  "de": "Ich gehe mal eine Weile auf deiner anderen Seite.",
+  "es": "Voy a ir un rato por tu otro lado.",
+  "fr": "Je vais marcher de l'autre côté de toi, un moment.",
+  "ja": "しばらく、きみの反対側を歩こうかな。",
+  "pt_BR": "Vou andar do seu outro lado por um tempo.",
+  "zh_CN": "我想在你另一边走一会儿。"
+ },
+ "Two hundred metres of DO NOT CROSS. It has decided to make a start.": {
+  "de": "Zweihundert Meter BETRETEN VERBOTEN. Es hat beschlossen, schon mal anzufangen.",
+  "es": "Doscientos metros de PROHIBIDO EL PASO. Ha decidido ir empezando.",
+  "fr": "Deux cents mètres de DÉFENSE D'ENTRER. Le ruban a décidé de s'y mettre.",
+  "ja": "「立入禁止」が二百メートル。自分から始めることにしたみたいだ。",
+  "pt_BR": "Duzentos metros de NÃO ULTRAPASSE. Resolveu começar sozinha.",
+  "zh_CN": "两百米长的“禁止通行”。它决定自己先开工。"
+ },
+ "I think I'm on the wrong side of it now.": {
+  "de": "Ich glaube, jetzt stehe ich auf der falschen Seite.",
+  "es": "Creo que ahora estoy en el lado equivocado.",
+  "fr": "Je crois que je suis du mauvais côté, maintenant.",
+  "ja": "いま、まちがった側にいる気がする。",
+  "pt_BR": "Acho que agora estou do lado errado.",
+  "zh_CN": "我好像站到错的那一边了。"
+ },
+ "Someone kept a tally of full turns on the armrest. It still has one in it.": {
+  "de": "Jemand hat auf der Armlehne die ganzen Drehungen gezählt. Eine steckt noch drin.",
+  "es": "Alguien llevaba la cuenta de las vueltas completas en el reposabrazos. Aún le queda una.",
+  "fr": "Quelqu'un comptait les tours complets sur l'accoudoir. Il lui en reste un.",
+  "ja": "ひじ掛けに、何回転したか数えた跡がある。まだ一回転、残っているみたい。",
+  "pt_BR": "Alguém contava as voltas completas no braço da cadeira. Ainda resta uma.",
+  "zh_CN": "有人在扶手上记着转了多少圈。它还剩一圈。"
+ },
+ "Three storeys, built on a quiet night shift. It stood through every storm since. Until about now.": {
+  "de": "Drei Stockwerke, gebaut in einer ruhigen Nachtschicht. Es hat seitdem jeden Sturm überstanden. Bis ungefähr jetzt.",
+  "es": "Tres pisos, hechos en un turno de noche tranquilo. Ha aguantado todas las tormentas. Hasta más o menos ahora.",
+  "fr": "Trois étages, montés pendant une nuit calme. Il a tenu dans toutes les tempêtes. Jusqu'à maintenant, à peu près.",
+  "ja": "静かな夜勤に建てられた三階建て。それからどんな嵐にも耐えてきた。だいたい、いままでは。",
+  "pt_BR": "Três andares, feitos num turno da noite tranquilo. Resistiu a todas as tempestades. Até mais ou menos agora.",
+  "zh_CN": "三层楼，在一个安静的夜班里搭成。此后每场风暴它都撑住了。大概直到现在。"
+ },
+ "I only looked at it.": {
+  "de": "Ich habe es nur angeschaut.",
+  "es": "Solo lo he mirado.",
+  "fr": "Je l'ai juste regardé.",
+  "ja": "見ただけなのに。",
+  "pt_BR": "Eu só olhei.",
+  "zh_CN": "我只是看了它一眼。"
+ },
+ "Two pairs, taped together. One for each sun.": {
+  "de": "Zwei Brillen, zusammengeklebt. Eine für jede Sonne.",
+  "es": "Dos pares, pegados con cinta. Uno para cada sol.",
+  "fr": "Deux paires, scotchées ensemble. Une pour chaque soleil.",
+  "ja": "サングラスを二つ、テープでくっつけてある。太陽一つに一つずつ。",
+  "pt_BR": "Dois pares, colados com fita. Um para cada sol.",
+  "zh_CN": "两副墨镜用胶带粘在一起。一个太阳一副。"
+ },
+ "Thirty-nine keys and one label. The label says NOT THIS ONE.": {
+  "de": "Neununddreißig Schlüssel und ein Schild. Darauf steht: DER NICHT.",
+  "es": "Treinta y nueve llaves y una etiqueta. La etiqueta dice ESTA NO.",
+  "fr": "Trente-neuf clés et une étiquette. L'étiquette dit PAS CELLE-CI.",
+  "ja": "鍵が三十九本に、札が一枚。札には「これじゃない」。",
+  "pt_BR": "Trinta e nove chaves e uma etiqueta. A etiqueta diz ESTA NÃO.",
+  "zh_CN": "三十九把钥匙，一张标签。标签上写着：不是这把。"
+ },
+ "That narrows it down to thirty-eight.": {
+  "de": "Dann bleiben nur noch achtunddreißig.",
+  "es": "Eso lo reduce a treinta y ocho.",
+  "fr": "Il n'en reste plus que trente-huit.",
+  "ja": "これで三十八本までしぼれたね。",
+  "pt_BR": "Isso reduz para trinta e oito.",
+  "zh_CN": "这样就只剩三十八把了。"
+ },
+ "The tag says STAY. Nobody has ever been so well obeyed.": {
+  "de": "Auf der Marke steht BLEIB. Noch nie hat jemand so gut gehorcht.",
+  "es": "La chapa dice QUIETO. Nunca nadie ha obedecido tan bien.",
+  "fr": "La médaille dit PAS BOUGER. Personne n'a jamais été si bien obéi.",
+  "ja": "札には「マテ」。こんなに言うことを聞く子はいない。",
+  "pt_BR": "A plaquinha diz FICA. Ninguém nunca foi tão bem obedecido.",
+  "zh_CN": "牌子上写着：别动。从没有谁这么听话。"
+ },
+ "Sand from a beach, carried all the way to a desert. The label says GOOD SAND.": {
+  "de": "Sand vom Strand, den ganzen Weg bis in die Wüste getragen. Auf dem Etikett steht GUTER SAND.",
+  "es": "Arena de playa, traída hasta un desierto. La etiqueta dice ARENA BUENA.",
+  "fr": "Du sable de plage, apporté jusque dans un désert. L'étiquette dit BON SABLE.",
+  "ja": "浜辺の砂を、わざわざ砂漠まで。ラベルには「いい砂」。",
+  "pt_BR": "Areia de praia, trazida até um deserto. A etiqueta diz AREIA BOA.",
+  "zh_CN": "海滩的沙子，一路带到了沙漠。标签上写着：好沙子。"
+ },
+ "It does look a bit better.": {
+  "de": "Er sieht wirklich ein bisschen besser aus.",
+  "es": "Sí que parece un poco mejor.",
+  "fr": "C'est vrai qu'il a l'air un peu mieux.",
+  "ja": "たしかに、ちょっとよさそう。",
+  "pt_BR": "Parece mesmo um pouco melhor.",
+  "zh_CN": "看起来确实好一点。"
+ },
+ "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home.": {
+  "de": "Eine Kerze in einer Radmutter. Die ganze B-Schicht hat die Karte unterschrieben. Zu Hause gibt es einen richtigen Kuchen, steht da.",
+  "es": "Una vela en una tuerca de rueda. La tarjeta la firma todo el turno B. Dice que en casa habrá una tarta de verdad.",
+  "fr": "Une bougie dans un écrou de roue. La carte est signée par toute l'équipe B. Elle promet un vrai gâteau à la maison.",
+  "ja": "ホイールナットに立てたろうそく。カードにはB班全員の署名。帰ったら本物のケーキがあるって。",
+  "pt_BR": "Uma vela numa porca de roda. O cartão tem a assinatura de todo o turno B. Diz que em casa vai ter um bolo de verdade.",
+  "zh_CN": "一支蜡烛插在轮子的大螺母里。卡片上有 B 班全体的签名，说回家后会有真正的蛋糕。"
+ }
+}

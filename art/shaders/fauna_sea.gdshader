@@ -11,6 +11,10 @@ uniform vec3 coats[8];
 uniform float roughness_base = 0.4;
 uniform float clear_m = 1.15; // metres of water after which only a third of it is left
 
+uniform bool skinned = false; // sculpted as one body with a painted skin (fauna.gdshader, [skins])
+uniform sampler2D skin_col : source_color, filter_linear_mipmap_anisotropic, repeat_disable, hint_default_white;
+
+varying vec2 v_uv;
 varying vec2 v_mask;
 varying vec3 v_tint;
 varying float v_wet; // metres of water between it and the eye
@@ -34,19 +38,20 @@ void vertex() {
 	vec3 p = VERTEX - piv;
 	vec3 n = NORMAL;
 	vec3 base = piv;
+	float give = skinned ? 1.0 - mod(CUSTOM1.w, 2.0) : 1.0;
 	if (part >= 1 && part <= 4) {
-		float a = sin(phase + ((part == 2 || part == 3) ? 3.14159 : 0.0)) * gait;
+		float a = sin(phase + ((part == 2 || part == 3) ? 3.14159 : 0.0)) * gait * give;
 		p = rot_x(p, a); n = rot_x(n, a);
 	} else if (part == 5) {
-		p = rot_y(rot_x(p, -head_pitch), head_yaw); n = rot_y(rot_x(n, -head_pitch), head_yaw);
+		p = rot_y(rot_x(p, -head_pitch * give), head_yaw * give); n = rot_y(rot_x(n, -head_pitch * give), head_yaw * give);
 	} else if (part == 6) {
-		float a = sin(TIME * 1.6 + float(INSTANCE_ID) * 1.7) * tail;
+		float a = sin(TIME * 1.6 + float(INSTANCE_ID) * 1.7) * tail * give;
 		p = rot_y(p, a); n = rot_y(n, a);
 	} else if (part == 7 || part == 8 || part == 10 || part == 11) {
 		float side = (part == 7 || part == 10) ? -1.0 : 1.0;
-		float a = (sin(phase) * 0.85 + 0.1) * gait * side;
+		float a = (sin(phase) * 0.85 + 0.1) * gait * side * (part >= 10 ? 1.0 : give);
 		if (part >= 10) {
-			float lag = sin(phase - 0.9) * gait * 0.45;
+			float lag = sin(phase - 0.9) * gait * 0.45 * give;
 			p = rot_z(p, side * lag); n = rot_z(n, side * lag);
 			p += piv - CUSTOM1.xyz;
 			base = CUSTOM1.xyz;
@@ -79,12 +84,14 @@ void vertex() {
 	VERTEX = (VIEW_MATRIX * vec4(at, 1.0)).xyz;
 	NORMAL = normalize(mat3(VIEW_MATRIX) * mat3(MODEL_MATRIX) * n);
 	v_ao = mix(0.62, 1.0, smoothstep(-0.7, 0.5, n.y));
-	v_mask = UV;
+	v_mask = skinned ? COLOR.rg : UV;
+	v_uv = UV;
 	v_tint = coats[clamp(int(floor(w / 2.0) + 0.5), 0, 7)];
 }
 
 void fragment() {
-	vec3 alb = pow(mix(COLOR.rgb, COLOR.rgb * v_tint, v_mask.x), vec3(2.2)) * v_ao;
+	vec4 skin = skinned ? texture(skin_col, v_uv) : vec4(1.0);
+	vec3 alb = (skinned ? skin.rgb * mix(vec3(1.0), pow(v_tint, vec3(2.2)), skin.a) : pow(mix(COLOR.rgb, COLOR.rgb * v_tint, v_mask.x), vec3(2.2))) * v_ao;
 	float left = exp(-v_wet / clear_m);
 	float under = smoothstep(0.0, 0.06, v_wet);
 	ALBEDO = mix(alb, alb * vec3(0.42, 0.78, 0.86), 1.0 - left * left);

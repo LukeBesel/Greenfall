@@ -22,7 +22,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("table", on_ground(AT.x, AT.y, YAW), Vector2(6.2, 5.0))
+	P.clear_ground(self, "table", on_ground(AT.x, AT.y, YAW), Vector2(6.2, 5.0))
 
 
 func stand() -> void:
@@ -47,7 +47,7 @@ func stand() -> void:
 
 ## The lamps come on over the table, one side to the other.
 func play() -> void:
-	P.arrive(_xf, Vector2(4.0, 2.4))
+	P.arrive(self, _xf, Vector2(4.0, 2.4))
 	_lamps.visible = false
 	await get_tree().create_timer(0.8).timeout
 	_lamps.visible = true
@@ -57,6 +57,8 @@ func play() -> void:
 
 
 func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 	var s: Array[Vector3] = P.suns(self)
 	var day: float = clampf((s[0].dot(_xf.basis.y) + 0.05) / 0.3, 0.0, 1.0) if not s.is_empty() else 1.0
 	_glow.light_energy = lerpf(_glow.light_energy, 1.5 * (1.0 - day), 0.2)

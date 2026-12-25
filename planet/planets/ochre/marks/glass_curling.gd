@@ -29,7 +29,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("lane", on_ground(AT.x, AT.y, YAW), HALF + Vector2(2.4, 1.6))
+	P.clear_ground(self, "lane", on_ground(AT.x, AT.y, YAW), HALF + Vector2(2.4, 1.6))
 
 
 func stand() -> void:
@@ -48,12 +48,17 @@ func stand() -> void:
 	use_at(_xf * Transform3D(Basis(), Vector3(-HALF.x - 1.1, 0, -9.4)), tr("%s   bring the stones back"), _back, 2.4)
 
 
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
+
+
 static func _board_at() -> Transform3D:
 	return P.X(Vector3(-HALF.x - 1.1, 0, HOUSE_Z), Vector3(0, 90, 0))
 
 
 func play() -> void:
-	P.arrive(_xf, Vector2(2.6, 9.0))
+	P.arrive(self, _xf, Vector2(2.6, 9.0))
 	# One stone is still on its way when he comes.
 	_at[1] = Vector2(-0.4, -6.0)
 	_v[1] = Vector2(0.03, 4.05)

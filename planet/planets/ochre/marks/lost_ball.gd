@@ -1,6 +1,6 @@
 extends CleanMark
 ## 30%, Truck Stop OH-7: B shift's ball comes down from the diner roof, and rolls to its old spot in front of the
-## goal painted on a wall of tin. E kicks it. It always comes back. The score is still up; Lumi's is kept beside it.
+## goal painted on a wall of tin. Lumi kicks it. It always comes back. The score is still up; his is kept beside it.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
 const SPOT := Vector2(-1.0, 25.0)
@@ -39,6 +39,7 @@ func tend(_lumi: Vector3) -> void:
 
 
 func play() -> void:
+	P.arrive(self, _root.global_transform, Vector2(3.0, 1.0))
 	_busy = true
 	var ball: Node3D = _root.get_node("Ball")
 	var from := Vector3(3.4, 5.2, 9.5)

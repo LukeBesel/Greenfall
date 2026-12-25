@@ -19,7 +19,7 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	keep_free("field", on_ground(AT.x, AT.y, YAW), SIZE * 0.5)
+	P.clear_ground(self, "field", on_ground(AT.x, AT.y, YAW), SIZE * 0.5)
 
 
 func stand() -> void:
@@ -31,6 +31,11 @@ func stand() -> void:
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	put(mi, _xf)
 	put(P.kit(40, _rake), _xf * Transform3D(Basis(), Vector3(SIZE.x * 0.5 - 1.0, 0, SIZE.y * 0.5 + 0.3)))
+
+
+func tend(_lumi: Vector3) -> void:
+	if not P.swept(self):
+		plan()
 
 
 ## The furrows are drawn across the field as if the last rake had just gone over it.

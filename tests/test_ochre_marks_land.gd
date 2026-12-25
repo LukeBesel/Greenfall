@@ -165,14 +165,13 @@ func test_2_nothing_else_stands_on_their_ground() -> void:
 		if here.is_empty():
 			continue
 		assert_true(await _go(site), "base %d is built" % site)
-		if site > 0:
-			await _until(func() -> bool: return FarYard.of(_world).layouts.has(site), 40.0)
-		var kept: Array = _kept_for_others(site)
+		var all_levels: Array = _kept_for_others(site)
 		for lv: Array in LEVELS:
 			_sites.sm.prefab(site).set_state(lv[0], lv[1])
 			await _until(_stands.bind(site), 60.0)
 			for k: int in 3:
 				await get_tree().physics_frame
+			var kept: Array = all_levels + await _yard_ground(site)
 			for m: CleanMark in here:
 				for g: Array in _ground(m):
 					_check_ground("%s (%s) at level %d" % [m.id, g[0], lv[0]], g[1], g[2], kept)
@@ -239,14 +238,7 @@ func _kept_for_others(site: int) -> Array:
 		for g: Array in _moment_ground(m):  # the photo spots are at six bases
 			if (g[0] as Transform3D).origin.distance_to(home.origin) < 150.0:
 				out.append(["the side moment %s" % m.id, g[0], g[1]])
-	if site > 0:
-		var lay: Dictionary = FarYard.of(_world).layouts.get(site, {})
-		assert_false(lay.is_empty(), "base %d has its yard" % site)
-		for k: String in lay:
-			if lay[k] is Transform3D:
-				out.append(["the yard's %s" % k, home * (lay[k] as Transform3D), Vector2.ONE * FarYard.spot_r(k) * 2.0])
-		out.append(["the rocket", _sites.sm.pad_xf(site), Vector2.ONE * FarYard.ROCKET_R * 2.0])
-	else:
+	if site == 0:
 		var hall: Rect2 = Museum.ground(PLANET)
 		out.append(["the Museum", home * Transform3D(Basis(), Vector3(hall.get_center().x, 0.0, hall.get_center().y)), hall.size])
 		out.append(["the start yard", home, Vector2.ONE * YardKeepOut.PAD_HALF_M * 2.0])
@@ -261,6 +253,21 @@ func _kept_for_others(site: int) -> Array:
 	for t: OchreSigns in _world.find_children("*", "OchreSigns", true, false):
 		for p: Transform3D in t.places:
 			out.append(["the painted signs", p, OchreSigns.SIGN_HALF * 2.0])
+	return out
+
+
+## The machines of a far base's yard, where they go at the level it has now.
+func _yard_ground(site: int) -> Array:
+	var out: Array = []
+	if site == 0:
+		return out
+	var home: Transform3D = _sites.sm.sites[site]["transform"]
+	var lay: Dictionary = await FarYard.prefab_layout(_sites.sm.prefab(site), _sites.sm.terrain)
+	assert_false(lay.is_empty(), "base %d has its yard" % site)
+	for k: String in lay:
+		if lay[k] is Transform3D:
+			out.append(["the yard's %s" % k, home * (lay[k] as Transform3D), Vector2.ONE * FarYard.spot_r(k) * 2.0])
+	out.append(["the rocket", _sites.sm.pad_xf(site), Vector2.ONE * FarYard.ROCKET_R * 2.0])
 	return out
 
 

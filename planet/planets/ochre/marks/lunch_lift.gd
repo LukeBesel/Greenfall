@@ -44,6 +44,7 @@ func tend(_lumi: Vector3) -> void:
 
 
 func play() -> void:
+	P.arrive(self, _root.global_transform, Vector2(1.6, 1.4))
 	_held = true
 	_t = 0.0
 	var car: Node3D = _root.get_node("Car")
@@ -61,6 +62,7 @@ func play() -> void:
 	t.tween_callback(func() -> void:
 		P.sound("oc_digger_bell", "ding", here, 0.9, -10.0)
 		_held = false)
+	await t.finished
 
 
 func _process(delta: float) -> void:

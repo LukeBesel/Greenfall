@@ -1,5 +1,5 @@
 extends CleanMark
-## 2%, the depot: the dust slides off a big board and Sam's list for the next morning can be read again, the
+## 1%, the depot: the dust slides off a big board and Sam's list for the next morning can be read again, the
 ## morning that never came. Each later mark up to 45% is one of its jobs, and gets its tick here (tend()).
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
@@ -38,11 +38,10 @@ func _before() -> void:
 
 
 func play() -> void:
+	P.arrive(self, _board.global_transform, Vector2(2.4, 0.8))
 	_before()
 	var dust: MeshInstance3D = _board.get_node("Face/Dust")
 	await get_tree().create_timer(0.8).timeout
-	if not is_instance_valid(dust):
-		return
 	P.sound("oc_board_dust", "whoosh", _board.global_position, 0.6, -10.0)
 	P.dust(_board.to_global(Vector3(-1.2, 0.5, 0.6)))
 	P.dust(_board.to_global(Vector3(1.2, 0.5, 0.6)))
@@ -51,6 +50,7 @@ func play() -> void:
 	t.tween_callback(dust.hide)
 	t.tween_interval(0.7)
 	t.tween_callback(_tick.bind(0))
+	await t.finished
 
 
 func tend(_lumi: Vector3) -> void:
@@ -65,7 +65,7 @@ func tend(_lumi: Vector3) -> void:
 
 
 static func done(i: int) -> bool:
-	return P.share() >= float((P.rows()[i] as Dictionary)["pct"]) - 0.00001
+	return P.share() >= float((P.rows()[i] as Dictionary)["pct"]) - Homeward.SHARE_EPS
 
 
 func _show_ticks() -> void:
