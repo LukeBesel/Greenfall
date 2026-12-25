@@ -179,6 +179,39 @@ func test_a_multibot_with_only_an_islet_left_still_carries_lumis_bales() -> void
 	assert_false(SphereBales.available_to_haul(bot), "one load at a time")
 
 
+## A robot that finds its way out of a corner drives carefully. An upgrade bought in those seconds was
+## taken away from it again at the end of the corner.
+func test_a_speed_bought_on_the_way_out_of_a_corner_is_kept(what: String = use_parameters(["speed", "level"])) -> void:
+	GameState.currencies = {"cubes": BigNum.from_float(1.0e6), "parts": BigNum.from_float(1.0e5)}
+	crew.focus = add_child_autofree(Node3D.new())
+	crew.focus.global_position = crew.surface.ground(grid.centers[HOME])
+	var own: SphereFleet = add_child_autofree(SphereFleet.new())
+	own.crew = crew
+	var u := crew.spawn("scoopie", 0, HOME, HOME)
+	var bot: SphereBot = u.bot
+	assert_not_null(bot)
+	var before := bot.speed
+	var out: Vector3 = grid.centers[grid.neighbors(HOME)[0]]
+	bot.go_via([out] as Array[Vector3])
+	u.mode = "go"
+	u["way_out"] = out
+	u["way_line"] = [bot.dir, out]
+	u["way_at"] = 0
+	crew._yard_drive.guide(u, bot, 0.1)
+	assert_true(u.has("way_speed"), "it drives carefully now")
+	if what == "speed":
+		assert_eq(Economy.buy_upgrade("bot_scoopie_speed"), 1)
+	else:
+		assert_true(own.upgrade_tier("scoopie"))
+	assert_lte(bot.speed, 2.4, "still careful in the bends")
+	crew._yard_drive.leave(u, bot)
+	var paid := SphereRobotKinds.speed("scoopie", int(u.tier))
+	assert_gt(paid, before)
+	assert_almost_eq(bot.speed, paid, 0.001)
+	crew._demote(u)
+	assert_almost_eq(float(u.rec.speed), paid, 0.001, "also far away from Lumi")
+
+
 ## Juno's view said that no robot can get there while a second one stood beside the hex.
 func test_a_robot_with_the_hiccups_does_not_stop_the_order_for_the_others() -> void:
 	var sick := crew.spawn("scoopie", 0, HOME, HOME, "Tack")
