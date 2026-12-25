@@ -175,8 +175,12 @@ static func grass(ground: Callable) -> MeshInstance3D:
 	Gates._blot(st, 1.0, 5411)
 	var arrays: Array = st.commit_to_arrays()
 	var pts: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var heights: Dictionary = {}  # its triangles share their corners: the ground is asked once for each
 	for i: int in pts.size():
-		pts[i].y = float(ground.call(pts[i].x, pts[i].z)) + 0.045
+		var at := Vector2(pts[i].x, pts[i].z)
+		if not heights.has(at):
+			heights[at] = float(ground.call(at.x, at.y)) + 0.045
+		pts[i].y = float(heights[at])
 	arrays[Mesh.ARRAY_VERTEX] = pts
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)

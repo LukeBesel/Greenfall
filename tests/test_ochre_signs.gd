@@ -110,7 +110,7 @@ func _check_row(on: OchreHinter, places: Array[Transform3D]) -> void:
 		if i > 0 and i < OchreSigns.N:
 			assert_between(places[i].origin.distance_to(places[i - 1].origin), 18.0, 40.0, "the next one is in sight")
 			assert_gt(places[i - 1].basis.z.dot(places[i - 1].origin - places[i].origin), 0.0, "a driver from the base reads it")
-			if on != land:  # there the hexes are 35 m wide
+			if on != land:  # the test land's hexes are twice as large as the real ones
 				assert_ne(on.grid.cell_at(dir), on.grid.cell_at(places[i - 1].origin.normalized()), "each has a hex of its own")
 		out_m = maxf(out_m, dir.angle_to(places[0].origin.normalized()) * r)
 	var board: Transform3D = places[OchreSigns.TAP_SIGN]

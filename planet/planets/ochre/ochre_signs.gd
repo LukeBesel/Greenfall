@@ -479,7 +479,10 @@ func _wet() -> void:
 		mi.multimesh = mm
 		mi.visibility_range_end = 240.0
 		root.add_child(mi)
-		beds.append([mm, spots])
+		var feet := PackedVector3Array()  # the ground does not move while they grow
+		for s: Vector3 in spots:
+			feet.append(Vector3(s.x, _tap_ground(s.x, s.y) - 0.04, s.y))
+		beds.append([mm, spots, feet])
 	tap["beds"] = beds
 	_running = AudioStreamPlayer3D.new()
 	_running.bus = "SFX"
@@ -509,11 +512,11 @@ func _grow(k: float) -> void:
 	var j: int = 0
 	for bed: Array in tap["beds"]:
 		var spots: Array[Vector3] = bed[1]
+		var feet: PackedVector3Array = bed[2]
 		for i: int in spots.size():
 			var late: float = 0.4 * fposmod(j * 0.618, 1.0)
 			var size: float = spots[i].z * maxf(smoothstep(0.0, 1.0, clampf((k - late) / 0.6, 0.0, 1.0)), 0.001)
-			var foot := Vector3(spots[i].x, _tap_ground(spots[i].x, spots[i].y) - 0.04, spots[i].y)
-			(bed[0] as MultiMesh).set_instance_transform(i, Transform3D(Basis(Vector3.UP, j * 2.4).scaled(Vector3.ONE * size), foot))
+			(bed[0] as MultiMesh).set_instance_transform(i, Transform3D(Basis(Vector3.UP, j * 2.4).scaled(Vector3.ONE * size), feet[i]))
 			j += 1
 
 
