@@ -247,7 +247,9 @@ func _plough(delta: float) -> void:
 		return
 	_push = 0.7
 	orbit.get("crews").call("work_cell", best, 0.0)
+	Research.unpaid_hex = Races.running(world)  # a race clears its way, but it is no way to earn
 	orbit.call("on_hex_clean", best, true)
+	Research.unpaid_hex = false
 	var at: Vector3 = grid.centers[best] * p.length()
 	Vfx.burst("puff", at, Color(0.9, 0.97, 1.0, 0.7), 1.6)
 	Audio.play("tw_mail_push")

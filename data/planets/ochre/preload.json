@@ -1,5 +1,8 @@
 {
   "_doc": "What only Ochre draws (core/planet_files.gd).",
+  "shaders": [
+    "res://planet/planets/ochre/ochre_land_mark.gdshader"
+  ],
   "film_shaders": [
     "res://story/finish/ochre_finish_dust.gdshader",
     "res://story/finish/ochre_finish_glint.gdshader",

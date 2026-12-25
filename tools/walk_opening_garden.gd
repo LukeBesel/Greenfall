@@ -9,6 +9,7 @@ extends RefCounted
 ## No staging. The ordinary autosaves can also resume at a later checkpoint.
 ## Play clock deltas include time working alongside the crew, excluding loads and menus.
 
+const LaunchJobs = preload("res://story/launch_jobs.gd")
 const Rusher := preload("res://tools/rusher.gd")
 const TAG := "[opening-garden]"
 static var _last_t: float
@@ -518,12 +519,16 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 		await _hire(fleet, "haulbug", "haul")
 	if not WalkOpening._fails.is_empty():
 		return
-	if Rusher.on() and fleet.crew_size("clean") < 1:
+	if fleet.crew_size("clean") < 1:
 		await _hire_offered(fleet)
 		if not WalkOpening._fails.is_empty():
 			return
 	if fleet.crew_size("clean") < 1 and not _enough(fleet, "scoopie"):
 		await _hire(fleet, "scoopie", "clean")
+	if WalkOpening._fails.is_empty() and fleet.crew_size("clean") < 1:  # the card's offer came first: that one, then a cleaner
+		await _hire_offered(fleet)
+		if WalkOpening._fails.is_empty() and not _enough(fleet, "scoopie"):
+			await _hire(fleet, "scoopie", "clean")
 	if not WalkOpening._fails.is_empty():
 		return
 	if fleet.crew_size("haul") < 1 and not _enough(fleet, "haulbug"):
@@ -534,11 +539,12 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 	# hauler, or by Lumi at the local scale, cannot satisfy this check.
 	var start := _now()
 	var crew := fleet.crew
-	while _now() - start < 300.0 and not Rusher.on():
+	var pair := fleet.crew_size("clean") > 0 and fleet.crew_size("haul") > 0  # without both, nobody bales and sells alone here
+	while _now() - start < 300.0 and pair and not Rusher.on():
 		if _local_sales > 0 and _produced(crew):
 			break
 		await WalkOpening._secs(1.0)
-	WalkOpening._check(Rusher.on() or _local_sales > 0 and _produced(crew),
+	WalkOpening._check(Rusher.on() or not pair or _local_sales > 0 and _produced(crew),
 		"the local Scoopie makes bales and the local Haul Bug sells independently within %.1f game s" % (_now() - start))
 	_mark("automated delivery")
 	if optional or not WalkOpening._fails.is_empty():
@@ -573,25 +579,38 @@ static func _station(fleet: SphereFleet, optional := false) -> void:
 	_mark(landmark)
 
 
-## The rusher (tools/rusher.gd) short of Parts for a cleaner: any first robot does the base's job, so it
-## buys the one the goal card offers for what the wallet holds.
+## Short of Parts for a cleaner: any first robot does the base's job, so the player buys the one the goal
+## card offers for what the wallet holds (at Fairground often the Skimmer).
 static func _hire_offered(fleet: SphereFleet) -> void:
-	var offer := BenchBots.local_hire_offer(fleet, WalkOpening._so.sites.purpose.planet)
-	if fleet.crew.hub_robots(_local_cell).is_empty() and not offer.is_empty() and offer.id != "scoopie" \
-			and GameState.can_afford_all(offer.price):
+	if _offer_ready(fleet):
+		var offer := BenchBots.local_hire_offer(fleet, WalkOpening._so.sites.purpose.planet)
 		await _hire(fleet, str(offer.id), Fleet.crew_of_type(str(offer.id)))
 
 
-## A rusher does not wait for a second robot it cannot pay: one robot here is all the goal asks.
+static func _offer_ready(fleet: SphereFleet) -> bool:
+	if not fleet.crew.hub_robots(_local_cell).is_empty():
+		return false
+	var offer := BenchBots.local_hire_offer(fleet, WalkOpening._so.sites.purpose.planet)
+	return not offer.is_empty() and offer.id != "scoopie" and GameState.can_afford_all(offer.price)
+
+
+## One robot here is all the goal asks. A rusher never waits for a second one it cannot pay, and nobody
+## goes on saving for it once the card says "Wake" and the wallet covers that.
 static func _enough(fleet: SphereFleet, model: String) -> bool:
-	return Rusher.on() and not fleet.crew.hub_robots(_local_cell).is_empty() and not GameState.can_afford_all(
-		{"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()})
+	if fleet.crew.hub_robots(_local_cell).is_empty():
+		return false
+	var price := {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}
+	if Rusher.on() and not GameState.can_afford_all(price):
+		return true
+	var hp := WalkOpening._so.sites.purpose
+	var wake := HubPlan.wake_cost(hp.planet)
+	return hp.can_wake(_site) and GameState.can_afford_all(wake) and not LaunchJobs.spare(wake, price)
 
 
 static func _hire(fleet: SphereFleet, model: String, role: String) -> void:
 	var price := {"cubes": fleet.build_cost(model).to_float(), "parts": fleet.build_parts(model).to_float()}
-	await _save_for(price, model)
-	if not WalkOpening._fails.is_empty():
+	await _save_for(price, model, func() -> bool: return _enough(fleet, model) or _offer_ready(fleet))
+	if not WalkOpening._fails.is_empty() or not GameState.can_afford_all(price):
 		return
 	var bay := BotBay.of(WalkOpening._w, str(_site))
 	var before := fleet.crew_size(role)
@@ -622,20 +641,22 @@ static func _hire(fleet: SphereFleet, model: String, role: String) -> void:
 	_mark(model)
 
 
-static func _save_for(price: Dictionary, label: String) -> void:
+## `else_done`: also stop once this holds (the base can be woken without the second robot).
+static func _save_for(price: Dictionary, label: String, else_done: Callable = Callable()) -> void:
+	var done := func() -> bool: return GameState.can_afford_all(price) or (else_done.is_valid() and else_done.call())
 	if not GameState.can_afford_all(price):
 		print("%s saving for %s %s" % [TAG, label, str(price)])
 		if DevHooks.has("walk-opening-route"):
 			# A late upgrade can cost more than a yard has earned since the
 			# last wake. Keep pressing for the active crew during that gap.
-			await _clean_until(func() -> bool: return GameState.can_afford_all(price), "saving for " + label)
+			await _clean_until(done, "saving for " + label)
 		else:
 			for i: int in 40:
-				if GameState.can_afford_all(price) or not WalkOpening._fails.is_empty():
+				if done.call() or not WalkOpening._fails.is_empty():
 					break
 				await WalkOpening._secs(10.0)
 			_mark("saving for " + label)
-	WalkOpening._check(GameState.can_afford_all(price), "earned the price of %s" % label)
+	WalkOpening._check(done.call(), "earned the price of %s" % label)
 
 
 ## The price must actually leave the wallet. Subtracting balances across an
@@ -729,6 +750,8 @@ static func _stay_grounded() -> void:
 static func _build_rocket(launch: int) -> void:
 	var sites := WalkOpening._so.sites
 	var yard := FarYard.of(WalkOpening._w)
+	# Right after a slow start the base may not have noticed Lumi yet: the goal's beam still moves then.
+	await WalkOpening._wait(func() -> bool: return sites.purpose.site == launch, 10.0)
 	WalkOpening._check(await WalkOpening._on_step("shuttle") and sites.purpose.site == launch, "the rocket is next at Garden Row")
 	if not WalkOpening._fails.is_empty():
 		return

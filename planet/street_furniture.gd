@@ -80,6 +80,7 @@ func set_state(st: String) -> void:
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi) and not mi.has_meta("wreck"):
 			KitMat.apply(mi, state, false)
+			KitMat.open_up(mi)
 	for slats: MultiMesh in _slats.values():
 		slats.mesh.surface_set_material(0, KitMat.for_key("paint", state, false))
 
@@ -1053,6 +1054,8 @@ func _flush() -> void:
 			mi.name = ("Furniture_%d_%d" if pass_i == 0 else "Boats_%d_%d") % [c.x, c.y]
 			mi.mesh = b.commit()
 			KitMat.apply(mi, "broken" if pass_i == 1 else state, false)
+			if pass_i == 0:
+				KitMat.open_up(mi)  # a signal post at a corner stood right in front of Lumi
 			mi.visibility_range_end = 230.0 if pass_i == 0 else 330.0
 			mi.visibility_range_end_margin = 20.0
 			if pass_i == 0:

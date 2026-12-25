@@ -1000,6 +1000,9 @@ func _act() -> String:
 		"shunt":
 			if still and (str(_move().get("do", "")) == "uncouple" or (_cut >= 0 and _can_cut_anywhere())):
 				return "let_go"
+		"chain":
+			if _at_aim():
+				return "leave"  # also on E: Q may be the player's own key by now (Settings.QUIET)
 		"bay":
 			if _at_aim():
 				return "load"
@@ -1033,6 +1036,8 @@ func _do(act: String) -> void:
 	match act:
 		"let_go":
 			_let_go()
+		"leave":
+			_leave()
 		"load":
 			_load_pots(_bay())
 		"stray":
@@ -1417,12 +1422,14 @@ func _guide(move: Dictionary) -> void:
 		keys.append(["move_right", Words.key("table" if str(next["id"]) == "table" else "points")])
 	if act == "horn" and _bell_near() == "":
 		keys.append(["interact", Words.prompt("horn")])
-	if still:
+	if act == "leave":
+		keys.append(["interact", Words.key("leave")])
+	elif still:
 		keys.append(["drop", Words.key("leave")])
 	seat.set_keys(keys)
 	if _busy:
 		seat.say("")
-	elif act != "horn" or _bell_near() != "":
+	elif not act in ["horn", "leave"] or _bell_near() != "":  # "leave": the hint says why, the keys below say how
 		seat.say(Words.e(Words.prompt(act)))
 	else:
 		var text: String = _hint(move)

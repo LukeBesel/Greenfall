@@ -18,7 +18,7 @@ static func _p(m: Mesh, pos: Vector3, col: Color, rot: Vector3 = Vector3.ZERO, s
 
 
 static func _node(parent: Node3D, nm: String, parts: Array, at: Vector3 = Vector3.ZERO, rough: float = 0.45, metal: float = 0.0) -> MeshInstance3D:
-	var mi := EggProps.mesh(ProcMesh.merge(parts), EggProps.vc(rough, metal), at)
+	var mi := EggProps.mesh(ProcMesh.merge(parts), EggProps.paint(rough, metal), at)
 	mi.name = nm
 	parent.add_child(mi)
 	return mi

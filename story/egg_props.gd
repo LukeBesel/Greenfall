@@ -5,15 +5,29 @@ extends RefCounted
 ## children ("Anim", "Screen", "Light", ...) the EasterEggs system pokes at.
 
 static var _vc_cache: Dictionary = {}
+static var _potato: ArrayMesh
 
 
-## One material for merged vertex-coloured meshes (painted plastic / ceramic look).
+## One material for merged vertex-coloured meshes (painted plastic / ceramic look). It takes the
+## colours as light values: a caller that writes them as seen on screen passes them through
+## srgb_to_linear() first, or uses paint().
 static func vc(rough: float = 0.6, metal: float = 0.0) -> StandardMaterial3D:
-	var key: String = "%.2f_%.2f" % [rough, metal]
+	return _vertex_paint(rough, metal, false)
+
+
+## vc() for colours written as seen on screen. Through vc() they come out washed: a red hat pink,
+## a potato cream.
+static func paint(rough: float = 0.6, metal: float = 0.0) -> StandardMaterial3D:
+	return _vertex_paint(rough, metal, true)
+
+
+static func _vertex_paint(rough: float, metal: float, as_seen: bool) -> StandardMaterial3D:
+	var key: String = "%.2f_%.2f_%s" % [rough, metal, as_seen]
 	if _vc_cache.has(key):
 		return _vc_cache[key]
 	var m := StandardMaterial3D.new()
 	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = as_seen
 	m.roughness = rough
 	m.metallic = metal
 	_vc_cache[key] = m
@@ -122,7 +136,7 @@ static func build(kind: String, part: int = 0) -> Node3D:
 	if late:
 		return late
 	var n := Node3D.new()
-	n.add_child(mesh(ProcMesh.box(Vector3(0.4, 0.4, 0.4)), vc()))
+	n.add_child(mesh(ProcMesh.box(Vector3(0.4, 0.4, 0.4)), paint()))
 	return n
 
 
@@ -307,7 +321,7 @@ static func gnome(i: int) -> Node3D:
 	if i % 5 == 1:
 		parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.015, 0.3, 0.015)), ProcMesh.xf(Vector3(0.14, 0.15, 0.05)), Color(0.5, 0.35, 0.2)))
 		parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.06, 0.07, 0.01)), ProcMesh.xf(Vector3(0.14, 0.0, 0.05)), Color(0.5, 0.5, 0.52)))
-	var body := mesh(ProcMesh.merge(parts), vc(0.35))
+	var body := mesh(ProcMesh.merge(parts), paint(0.35))
 	body.name = "Anim"
 	n.add_child(body)
 	if i % 5 == 3:
@@ -465,7 +479,7 @@ static func vending() -> Node3D:
 			if row > 0 and (k + row) % 3 == 0:
 				continue
 			cans.append(ProcMesh.part(ProcMesh.cyl(0.04, 0.04, 0.13, 10), ProcMesh.xf(Vector3(-0.34 + k * 0.12, 0.8 + row * 0.28, 0.3)), cols[(k + row) % 4]))
-	var shelf := mesh(ProcMesh.merge(cans), vc(0.3, 0.5))
+	var shelf := mesh(ProcMesh.merge(cans), paint(0.3, 0.5))
 	shelf.name = "Shelf"
 	n.add_child(shelf)
 	var sign_ := mesh(ProcMesh.box(Vector3(0.86, 0.22, 0.02)), Mats.lamp(Color(1.0, 0.9, 0.75), 1.2), Vector3(0, 1.9 - 0.12, 0.41))
@@ -559,7 +573,7 @@ static func snail() -> Node3D:
 	for s: float in [-1.0, 1.0]:
 		parts.append(ProcMesh.part(ProcMesh.cyl(0.005, 0.006, 0.06, 4), ProcMesh.xf(Vector3(s * 0.012, 0.05, 0.09), Vector3(-30, 0, s * 15)), Color(0.75, 0.68, 0.55)))
 		parts.append(ProcMesh.part(ProcMesh.sphere(0.008, 6, 3), ProcMesh.xf(Vector3(s * 0.02, 0.08, 0.105)), Color(0.15, 0.12, 0.1)))
-	g.add_child(mesh(ProcMesh.merge(parts), vc(0.25)))
+	g.add_child(mesh(ProcMesh.merge(parts), paint(0.25)))
 	g.scale = Vector3.ONE * 1.6
 	collider(n, Vector3(0.56, 0.88, 0.56), Vector3(0, 0.44, 0))
 	return n
@@ -689,7 +703,7 @@ static func clothesline() -> Node3D:
 		parts.append(ProcMesh.part(ProcMesh.cyl(0.055, 0.055, 0.07, 10), ProcMesh.xf(Vector3(0, -0.07 - k * 0.07, 0)), Color(0.9, 0.25, 0.3) if k % 2 == 0 else Color(0.95, 0.92, 0.85)))
 	parts.append(ProcMesh.part(ProcMesh.capsule(0.055, 0.22), ProcMesh.xf(Vector3(0.07, -0.34, 0), Vector3(0, 0, 90)), Color(0.9, 0.25, 0.3)))
 	parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.03, 0.06, 0.02)), ProcMesh.xf(Vector3(0, 0.0, 0)), Color(0.9, 0.75, 0.3)))
-	sock.add_child(mesh(ProcMesh.merge(parts), vc(0.9)))
+	sock.add_child(mesh(ProcMesh.merge(parts), paint(0.9)))
 	collider(n, Vector3(2.6, 1.8, 0.2), Vector3(0, 0.9, 0))
 	return n
 
@@ -747,28 +761,112 @@ static func weather_bot() -> Node3D:
 	return n
 
 
+static func _card() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.84, 0.8, 0.68)
+	m.roughness = 0.95
+	return m
+
+
+## The potato itself: one body, thicker at one end, with dents, sunken eyes and soil in the hollows.
+static func _potato_mesh() -> ArrayMesh:
+	if _potato:  # every town has one: 20 ms of work, done once
+		return _potato
+	var lumps := FastNoiseLite.new()
+	lumps.seed = 7
+	lumps.frequency = 0.9
+	lumps.fractal_octaves = 2
+	var patches := FastNoiseLite.new()
+	patches.seed = 21
+	patches.frequency = 3.2
+	var eyes: Array[Vector3] = []
+	for k: int in 13:  # spread over the whole body
+		var y: float = 1.0 - (k + 0.5) / 6.5
+		eyes.append(Vector3(y, cos(k * 2.4) * sqrt(1.0 - y * y), sin(k * 2.4) * sqrt(1.0 - y * y)).normalized())
+	const SEGS := 72
+	const RINGS := 40
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i: int in RINGS + 1:
+		for j: int in SEGS + 1:
+			var th: float = PI * i / RINGS
+			var ph: float = TAU * (j % SEGS) / SEGS
+			var d := Vector3(cos(th), sin(th) * cos(ph), sin(th) * sin(ph))  # the poles are the two ends
+			var r: float = 1.0 + lumps.get_noise_3dv(d) * 0.13
+			var dark: float = clampf(0.5 - patches.get_noise_3dv(d) * 0.9, 0.0, 1.0) * 0.55
+			for e: Vector3 in eyes:
+				var a: float = d.angle_to(e)
+				r -= 0.075 * exp(-pow(a / 0.1, 2.0)) - 0.025 * exp(-pow((a - 0.2) / 0.08, 2.0))
+				dark = maxf(dark, exp(-pow(a / 0.1, 2.0)))
+			var p := d * r * Vector3(0.5, 0.31, 0.32)
+			p *= Vector3(1.0, 1.0 + d.x * 0.2, 1.0 + d.x * 0.2)
+			st.set_smooth_group(0)
+			st.set_uv(Vector2(5.0 * j / SEGS, 3.0 * i / RINGS))
+			st.set_color(Color(0.62, 0.42, 0.22).lerp(Color(0.24, 0.14, 0.07), dark))
+			st.add_vertex(p)
+	for i: int in RINGS:
+		for j: int in SEGS:
+			var v: int = i * (SEGS + 1) + j
+			for q: int in [v, v + 1, v + SEGS + 1, v + 1, v + SEGS + 2, v + SEGS + 1]:
+				st.add_index(q)
+	st.generate_normals()
+	st.generate_tangents()
+	_potato = st.commit()
+	return _potato
+
+
+static func _potato_skin() -> StandardMaterial3D:
+	if _vc_cache.has("potato"):
+		return _vc_cache["potato"]
+	var grain := FastNoiseLite.new()
+	grain.seed = 3
+	grain.frequency = 0.045
+	grain.fractal_octaves = 4
+	var bumps: Image = grain.get_seamless_image(256, 256)
+	bumps.convert(Image.FORMAT_RGBA8)
+	bumps.bump_map_to_normal_map(2.5)
+	bumps.generate_mipmaps(true)
+	var m := StandardMaterial3D.new()
+	m.vertex_color_use_as_albedo = true
+	m.vertex_color_is_srgb = true
+	m.roughness = 0.92
+	m.normal_enabled = true
+	m.normal_texture = ImageTexture.create_from_image(bumps)
+	m.normal_scale = 0.7
+	_vc_cache["potato"] = m
+	return m
+
+
 ## A show crate with one enormous potato in it.
 static func potato() -> Node3D:
 	var n := Node3D.new()
 	var sc: float = _fit("wooden_crate_02", 0.55)
-	n.add_child(model("wooden_crate_02", Vector3.ZERO, 0.0, sc))
-	var top: float = AssetLib.model_aabb("wooden_crate_02").end.y * sc
-	var parts: Array = []
-	var skin := Color(0.72, 0.55, 0.33)
-	parts.append(ProcMesh.part(ProcMesh.sphere(0.5, 20, 12), ProcMesh.xf(Vector3.ZERO, Vector3(0, 0, 8), Vector3(1.0, 0.62, 0.72)), skin))
-	parts.append(ProcMesh.part(ProcMesh.sphere(0.3, 14, 8), ProcMesh.xf(Vector3(0.32, 0.05, 0.05), Vector3.ZERO, Vector3(1.0, 0.75, 0.85)), skin.darkened(0.04)))
-	for k: int in 9:
-		var a: float = k * 2.4
-		parts.append(ProcMesh.part(ProcMesh.sphere(0.025, 6, 3), ProcMesh.xf(Vector3(cos(a) * 0.38, sin(k * 1.7) * 0.2, sin(a) * 0.3)), skin.darkened(0.35)))
-	var pot := mesh(ProcMesh.merge(parts), vc(0.85))
+	n.add_child(model("wooden_crate_02", Vector3.ZERO, 90.0, sc))  # its long side to the front
+	var box: AABB = AssetLib.model_aabb("wooden_crate_02")
+	var top: float = box.end.y * sc
+	var front: float = maxf(box.end.x, -box.position.x) * sc
+	var pot := mesh(_potato_mesh(), _potato_skin())
 	pot.name = "Anim"
-	pot.position = Vector3(0, top + 0.22, 0)
+	pot.position = Vector3(0, top + 0.26, 0)
 	n.add_child(pot)
-	var ribbon := mesh(ProcMesh.cyl(0.08, 0.08, 0.02, 12), Mats.lamp(Color(0.25, 0.45, 0.95), 0.3), Vector3(0, top + 0.2, 0.36), Vector3(80, 0, 0))
+	# The rosette: a pleated rim, a button and two tails.
+	var rosette: Array = []
+	var blue := Color(0.12, 0.27, 0.66)
+	for k: int in 14:
+		var a: float = TAU * k / 14.0
+		rosette.append(ProcMesh.part(ProcMesh.box(Vector3(0.036, 0.05, 0.012)), ProcMesh.xf(Vector3(sin(a) * 0.065, cos(a) * 0.065, 0), Vector3(0, 14, -rad_to_deg(a))), blue.lightened(0.12 * (k % 2))))
+	rosette.append(ProcMesh.part(ProcMesh.cyl(0.05, 0.05, 0.03, 18), ProcMesh.xf(Vector3.ZERO, Vector3(90, 0, 0)), Color(0.93, 0.9, 0.8)))
+	for side: float in [-1.0, 1.0]:
+		rosette.append(ProcMesh.part(ProcMesh.box(Vector3(0.042, 0.17, 0.006)), ProcMesh.xf(Vector3(side * 0.035, -0.13, -0.008), Vector3(0, 0, side * 14.0)), blue.darkened(0.12)))
+	var ribbon := mesh(ProcMesh.merge(rosette), paint(0.7), Vector3(0.12, 0.04, 0.345), Vector3(-8, 10, 0))
+	ribbon.name = "Ribbon"
+	ribbon.visible = false  # Lumi pins it on (eggs.gd)
 	pot.add_child(ribbon)
-	ribbon.position = Vector3(0, 0.0, 0.36)
-	n.add_child(label(TranslationServer.translate("SHOW ENTRY"), 26, Color(0.18, 0.1, 0.05), Vector3(0, top * 0.5, 0.33)))
-	collider(n, Vector3(1.0, top + 0.6, 0.8), Vector3(0, (top + 0.6) * 0.5, 0))
+	n.add_child(mesh(ProcMesh.box(Vector3(0.74, 0.17, 0.008)), _card(), Vector3(0, top * 0.5, front + 0.004)))
+	var entry := label(TranslationServer.translate("SHOW ENTRY"), 32, Color(0.12, 0.07, 0.03), Vector3(0, top * 0.5, front + 0.012))
+	entry.font_size = mini(32, int(0.68 / (maxi(1, entry.text.length()) * 0.6 * entry.pixel_size)))  # on the card in every language
+	n.add_child(entry)
+	collider(n, Vector3(1.4, top + 0.55, 0.8), Vector3(0, (top + 0.55) * 0.5, 0))
 	return n
 
 
@@ -868,7 +966,7 @@ static func fishing_net() -> Node3D:
 			parts.append(ProcMesh.part(ProcMesh.box(Vector3(2.2 / cols + 0.01, 0.012, 0.012)), ProcMesh.xf(Vector3(x0, y - sag2, 0)), cord))
 	for k: int in 5:
 		parts.append(ProcMesh.part(ProcMesh.sphere(0.05, 8, 4), ProcMesh.xf(Vector3(-0.9 + k * 0.45, 0.02 - 0.2 * (1.0 - pow((k - 2) / 2.0, 2.0)), 0.02)), Color(0.95, 0.6, 0.15)))
-	net.add_child(mesh(ProcMesh.merge(parts), vc(0.95)))
+	net.add_child(mesh(ProcMesh.merge(parts), paint(0.95)))
 	var buoy := model("ocean_buoy", Vector3(0.35, -1.05, 0.12), 20.0, _fit("ocean_buoy", 0.55))
 	buoy.name = "Prize"
 	net.add_child(buoy)
@@ -933,7 +1031,7 @@ static func campfire() -> Node3D:
 	for k: int in 3:
 		parts.append(ProcMesh.part(ProcMesh.cyl(0.04, 0.045, 0.6, 8), ProcMesh.xf(Vector3(0, 0.08, 0), Vector3(90, k * 60.0, 12)), Color(0.32, 0.22, 0.14)))
 	parts.append(ProcMesh.part(ProcMesh.cyl(0.25, 0.3, 0.02, 14), ProcMesh.xf(Vector3(0, 0.01, 0)), Color(0.15, 0.14, 0.13)))
-	n.add_child(mesh(ProcMesh.merge(parts), vc(0.95)))
+	n.add_child(mesh(ProcMesh.merge(parts), paint(0.95)))
 	var canvas: ShaderMaterial = Mats.worn_paint(Color(0.3, 0.45, 0.6), 0.9, 0.0, 131.0, 0.5)
 	for sx: float in [-1.0, 1.0]:
 		var st := Node3D.new()

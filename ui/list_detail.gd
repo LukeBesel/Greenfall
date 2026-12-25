@@ -41,6 +41,8 @@ var _cat: String = ""
 var _sel: String = ""
 var _items: Array = []
 var _sig: String = ""
+var _ids: Array[String] = []  # the rows as last shown, and their category
+var _ids_cat: String = ""
 var _cat_row: HBoxContainer
 var _cat_btns: Dictionary = {}
 var _counter: Label
@@ -289,7 +291,11 @@ func refresh(force: bool = false) -> void:
 	for it: Dictionary in rows:
 		ids.append(str(it["id"]))
 	if _sel == "" or not (_sel in ids):
-		_sel = ids[0] if not ids.is_empty() else ""
+		# The chosen row is gone (bought once): the row that took its place, else the one above it.
+		var at: int = maxi(0, _ids.find(_sel)) if _ids_cat == _cat else 0
+		_sel = ids[mini(at, ids.size() - 1)] if not ids.is_empty() else ""
+	_ids = ids
+	_ids_cat = _cat
 	var sig: String = _cat + "|" + ",".join(ids)
 	if force or sig != _sig:
 		_sig = sig
@@ -760,6 +766,7 @@ func _select(id: String) -> void:
 ## on the same row this soon is the same click.
 const REACT_MS: int = 450
 var _did_id: String = ""
+var _did_at: int = -1  # where that row stood in the list
 var _did_ms: int = -100000
 
 
@@ -767,9 +774,13 @@ func _do(id: String) -> void:
 	var it: Dictionary = _find(id)
 	if it.is_empty() or it.get("read_only", false):
 		return
-	if id == _did_id and Time.get_ticks_msec() - _did_ms < REACT_MS:
+	# Something bought once leaves the list at once and the next row takes its place: the second half of a
+	# double press is meant for the row that is gone, not for that one. The same goes for a row that moved:
+	# buying the base's level put the Locker under the pointer.
+	if Time.get_ticks_msec() - _did_ms < REACT_MS and (id == _did_id or _find(_did_id).is_empty() or _ids.find(_did_id) != _did_at):
 		return
 	_did_id = id
+	_did_at = _ids.find(id)
 	_did_ms = Time.get_ticks_msec()
 	# Interactive details can take focus without purchasing anything.
 	if id == _sel and _d_custom and _d_custom.has_method("focus_controls"):
@@ -781,6 +792,8 @@ func _do(id: String) -> void:
 		var why: String = str(it.get("reason", ""))  # [v9d] say why
 		if why == "" and it.get("state") == "locked":
 			why = str(it.get("requires", ""))  # what opens it: with the price in hand the line blamed the money
+		if why == "" and str(it.get("state", "")) in ["done", "busy"]:
+			return  # nothing for sale here: no word about money
 		# A sale can change the wallet before a queued shortage reaches
 		# the field. Keep the feedback beside the live quote instead.
 		if id == _sel and it.get("state") == "short" and why.is_empty() and str(it.get("requires", "")).is_empty():
@@ -966,6 +979,8 @@ func _show_detail(it: Dictionary) -> void:
 		# Refresh the open controls with their badge and next order.
 		# Preserve the focused button when a sale changes the line.
 		(_d_custom as FabricatorPanel).refresh(_rows.get(_sel))
+	elif _d_custom is RocketsPanel:
+		(_d_custom as RocketsPanel).refresh_if_changed()
 	var rows_in: Array = it.get("table", [])
 	var squeezed: Array = squeeze_table(rows_in)  # [v9d] level to the eyebrow, cost to the chips, now/next to one line
 	var level: String = str(squeezed[0])
