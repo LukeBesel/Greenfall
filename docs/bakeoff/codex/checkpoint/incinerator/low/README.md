@@ -1,6 +1,6 @@
 # Incinerator detail study · 48
 
-[All five levels](../../../production/chest48lo_levels.jpg) · [Press detail](../../../production/chest48lo_piston.jpg) · [Bale intake](../../../production/chest48lo_press.jpg)
+Pictures (not in this repository): All five levels `chest48lo_levels.jpg`, Press detail `chest48lo_piston.jpg`, Bale intake `chest48lo_press.jpg`.
 
 From the first level down to the fifth, the left column shows the game’s current assembly. The right column shows the light pieces joined on those same nodes. These are 2× crops of the 62° Verdance chase view at 7.25 m. The close comparison pairs the high and low press. The Low press retains the feed hoses, orange cylinder, steel seals, bright piston and black hazard rail.
 

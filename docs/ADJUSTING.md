@@ -4,7 +4,7 @@ Where to change things without reading the code. One section per area. New here?
 
 ## Three small changes to start with
 
-Every number is in a text file under `data/`. Open it in any text editor, change the value, save, and start the game again. `_doc` keys
+Nearly every number is in a text file under `data/`. Open it in any text editor, change the value, save, and start the game again. `_doc` keys
 explain the file; the game ignores them. Keep the commas and quotes as they are. New prices and speeds also hold in old saves.
 
 ### A price
@@ -12,7 +12,7 @@ explain the file; the game ignores them. Keep the commas and quotes as they are.
 1. Find the thing: a **robot** in `data/robots.json` (`cost` in Cubes, `parts`), a **workbench upgrade** in `data/upgrades.json` (`base_cost`,
    `growth` per level, sometimes `first_cost` for level 1 alone), a **yard machine** in `data/camp.json` (`builds.<id>.cost`), the **Bot Bay, Research
    Desk and Request Board** in `data/workbench.json` (`tiers[].cost`), a **base level** in `data/hub.json` (`levels[].cost`), a **rocket** in
-   `data/rockets.json`, the **Bot Fabricator** in `data/fabricator.json`. Later planets may replace a value in `data/planets/<id>/`.
+   `data/rockets.json` (the first one: `builds.shuttle` in `data/camp.json`), the **Bot Fabricator** in `data/fabricator.json`. Later planets may replace a value in `data/planets/<id>/`.
 2. Change the number. Example: the Haul Bug from 400 to 420 Cubes is `"cost": 420` in the entry with `"id": "haulbug"`.
 3. Run `test_v6pace`, `test_opening_pace` and `test_crew_v6` (command below).
 
@@ -21,27 +21,33 @@ The price on screen can be higher: each further robot of a kind costs 1.35 times
 ### A robot
 
 1. In `data/robots.json`, find its entry in `types` by `id`. `stats` are the values of a new Mk I: `speed` in metres a second, `scoop_rate` how
-   fast it picks up, `capacity` how much trash it holds, `carry` how many bales a Haul Bug takes.
+   fast it picks up, `capacity` how much trash it holds, `carry` how many bales a Haul Bug takes, `work_rate` how fast the others
+   do their job (the Parts Finder searches with it; its `speed` is only how fast it drives).
 2. Change one. Example: Scoopie from 1.6 to 1.7 m/s is `"speed": 1.7`. `upgrades` below it are what the player can buy for it, `tiers` at the
    end of the file is what Mk II, III and IV multiply (1.5, 2.4, 4).
 3. Run `test_crew_v6`, `test_robot_levels` and `test_bot_fabricator`.
 
-On screen no robot rolls faster than 3.4 m/s and no Haul Bug faster than 6 (`CALM_TOP_OTHER` in `robots/kinds/sphere_robot_kinds.gd`); a faster hauler
+On screen no robot rolls faster than 3.4 m/s and no Haul Bug faster than 6 (`CALM_TOP_OTHER` and `CALM_TOP` in `robots/sphere/sphere_robot_kinds.gd`); a faster hauler
 carries more instead. A whole **new kind** of robot needs a body and code as well: [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md), "Rules in code".
 
 ### A goal
 
 1. Verdance: `goals` in `data/goals.json`. Another planet: `goals` in `data/planets/<id>/route.json`. The card asks for them in this order.
+   (On Verdance, from the fourth base on, it leaves out small goals that are still open until free play: `Goals.verdance_card_index`.)
 2. Add a line where it belongs. Example, after `pet_cat`:
    `{"id": "pet_cats_5", "text": "Pet 5 stray cats", "type": "stat", "key": "cats_petted", "target": 5, "reward": {"cubes": 400}},`
-   - `id`: new, and never used before. Saves remember finished goals by it, so never rename one either.
-   - `type` and `key`: what is counted. `_doc` at the top of `data/goals.json` lists the types. The easiest is a `key` another goal already uses.
-     A new `stat` also needs a line in `SOURCES` in `tools/goal_audit.gd` that says what raises it.
+   - `id`: new, and never used before. Saves remember finished goals by it, so never rename one either. On another planet begin it like its
+     neighbours (`rime_`, `anvil_g_`).
+   - `type` and `key`: what is counted. The easiest is a `type` and `key` another goal already uses. The types that work are `TYPES` at the top of
+     `tools/goal_audit.gd`; `_doc` in `data/goals.json` explains them, but also names a few that are gone (`zone`, `bases_l5`, `frontier_...`).
+     `planet_pct` counts how clean the planet is, as a share: 30% is `0.30`.
+     A new `stat` on Verdance also needs a line in `SOURCES` in the same file that says what raises it.
    - `target`: must be reachable. A robot goal at most 11, the room for one crew at base level 5.
    - `reward`: `cubes`, `parts` or both.
-3. Give it a reason, the small line under it: `goal_reasons` in `data/story_reasons.json`, by the goal's id (`by_id`) or by what it counts
-   (`by_type`, for example `stat:cats_petted`). If the same kind of goal has one already, you are done.
-4. Run `test_goal_audit`, `test_story_reasons`, `test_missions` and `test_l10n`. New text also has to be translated: [LOCALIZATION.md](LOCALIZATION.md).
+3. Give it a reason, the small line under it, 80 letters at most. Verdance: `goal_reasons` in `data/story_reasons.json`, by the goal's id (`by_id`) or by what it
+   counts (`by_kind`, for example `"stat:cats_petted"`). If that kind has a line already, as here, you are done. Another planet: a `"why"` in the goal itself.
+4. Run `test_goal_audit`, `test_story_reasons`, `test_missions` and `test_l10n`. The first two only know Verdance's goals; for another planet run its own
+   `test_ochre_route`, `test_tidewell_story`, `test_rime_data` or `test_anvil_story`. New text also has to be translated: [LOCALIZATION.md](LOCALIZATION.md).
 
 ### Check it
 
@@ -345,7 +351,7 @@ current targets, shorter GUT checks and timing a fresh player run.
 | Verdance's extra cleanup while away | `data/homeward.json` `planets[0].far_hub.keep` | 1.4 cells/min + 0.5 per base level above 1 + 0.6 per robot | A level 2 remote yard with two robots clears 3.1 cells/min in addition to crew work. Check other planets separately. |
 | How many hubs a rocket tier reaches | `data/rockets.json` `tiers[].hubs` | Mk I 3, Mk II 5, Mk III all | Hubs kept restored, the start hub included. |
 | Rocket tier prices | `data/rockets.json` `tiers[].cost` | Mk II 8K, Mk III 100K, Mk IV 2.5M | Mk IV (warp) is not needed to leave. |
-| When Lumi may leave a planet | Verdance: `data/homeward.json` `planets[0].leave.pct`; later planets: `leave.pct` in `data/planets/<id>/homeward.json`; the drives: `drive[].requires_planet_pct` in `data/homeward.json` | Verdance 15%, Ochre 25%, Tidewell 25%, Rime 10% | Check the goals, map and exit dialogue together. Aim for six working yards over 3½–5 active hours on Verdance. |
+| When Lumi may leave a planet | Verdance: `data/homeward.json` `planets[0].leave.pct`; later planets: `leave.pct` and `leave.story` in `data/planets/<id>/homeward.json` | Verdance 15%, Ochre 25%, Tidewell 25%, Rime 10% | On Verdance the six main bases and the rocket's repair count too, on the others the story step in `leave.story`. The next drive opens with it; `drive[].requires_planet_pct` in `data/homeward.json` only counts for a planet without `leave.pct`. Check the goals, map and exit dialogue together. Aim for six working yards over 3½–5 active hours on Verdance. |
 | What WREN says then | `data/homeward.json` `planets[k].leave.toast` | "Your robots can keep working while we're away, Lumi." | Said once before the exit lines. |
 | The drive that leaves Verdance | `data/homeward.json` `drive[0].cost` | 1,200,000 cubes, 300 Parts | Run `tests/test_launch_affordability.gd` after a change. |
 | Cold and heat protection | `data/upgrades.json` `heater` and `air_conditioner` | `chart_levels` sets the planet and its optional first `wake` requirement for each level. Resistance rises to 65%, then 100%. | `travels` keeps the best level across visits. Change the base cost and growth to tune local prices. Run `tests/test_climate_upgrades.gd`. |
@@ -355,6 +361,9 @@ current targets, shorter GUT checks and timing a fresh player run.
 | First choice after baling | `data/upgrades.json` `first_cost` | Carry Stack I 8 cubes, Bale Pressure I 10 | A first-level price leaves later prices on the original curve. Each level rounds up, including bulk purchases. In `data/goals.json` keep `bale_1` ahead of `baler_1` so the first sales matter before their rewards arrive. |
 | Allowance for a final scoop | `data/patch.json` `cube.overfill_grace`, `cube.overfill_grace_max` | 9% of capacity up to 1.53 units | Protects one final bite at Chest Size I. Only a 90–100% fill earns the perfect bonus. Keep the first allowance at least as large as the last bite from `SphereField.bite`. |
 | The first robot's price | `data/robots.json` `scoopie.cost`, `.parts`, `cost_growth`, `parts_growth` | 150 cubes, 30 Parts | Each additional Scoopie costs 1.35× as many cubes and 1.2× as many Parts. Round both prices up after scaling. |
+| Lumi's tools at the workbench | `data/upgrades.json` `base_cost`, `growth`, `first_cost`, `max_level` | see the file | Level n costs `base_cost` × `growth`^(n-1), rounded up. A lower `growth` makes late levels much cheaper; `base_cost` moves all of them. |
+| Better models of a robot (Mk II, III, IV) | `data/robots.json` `tiers[].cost_mult` (Cubes); `TIER_PARTS` in `robots/fleet.gd` (Parts) | 6 / 300 / 3,000 times the robot's `cost`; 200 / 700 / 2,000 Parts | One purchase lifts every robot of that kind. Lower the last two and income runs away (see [BALANCE.md](BALANCE.md)). |
+| The Bot Fabricator | `data/fabricator.json` (Verdance has its own block) | Verdance 5,000 cubes and 200 Parts, a robot every 120 / 90 / 60 s; later planets 8,000 and 300, every 240 / 150 / 60 s | The faster levels cost 20,000 and 200,000 on Verdance, 30,000 and 1,200,000 later. Lucas wants no more than about one robot a minute. |
 | The Bot Bay and its robot kit | `data/workbench.json` `tiers[1].cost`, `.grants` | 180 cubes, 35 Parts after Signal Tower I and one clean hex | The first Bot Bay grants 150 cubes and 55 Parts once. Keep the kit large enough for the first Scoopie even if building the Bay empties the wallet. |
 | Early Parts prices | `data/camp.json` `builds.glim/generator/lamps.cost.parts`, `data/workbench.json` `tiers[1].cost.parts` | Juno 25, generator 15, lamps 25, Bot Bay 35 | Run `tests/test_opening_pace.gd` to compare the direct route with buying the generator before the first Scoopie. |
 | What a found robot part pays | `data/parts.json` `rarities[].parts` | 5 / 12 / 30 / 75 / 200 (was 10 / 25 / 60 / 150 / 450) | The main early source of Parts (robot parts inside the junk). Raise them and Parts stop mattering again. |
@@ -642,8 +651,8 @@ The step-by-step recipe, the per-planet blocks in the other files (`landmarks.js
 `home.fuel` and `home.power`; each planet's `planets.<id>` block says what it gives (`gives`), its
 one-line reason to go (`reason`), the question it leaves open (`question`), and WREN's lines on the
 first rocket landing (`arrive`) and at its exit beat (`leave`). A planet gives its fuel and power
-once, when its way onward opens (`data/homeward.json` `planets[k].leave`, else restoration at
-`chart_at`).
+once, when its way onward opens (`leave`: Verdance's in `data/homeward.json` `planets[0]`, the others' in
+`data/planets/<id>/homeward.json`; without one, at the clean share `chart_at`).
 
 | To change | Edit |
 |---|---|

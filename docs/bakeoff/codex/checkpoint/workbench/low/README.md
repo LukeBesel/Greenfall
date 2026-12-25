@@ -1,6 +1,6 @@
 # Workbench detail study · 46
 
-[Verdance chase camera](../../../production/bench46lo_game.jpg) · [Repair details](../../../production/bench46lo_parts.jpg)
+Pictures (not in this repository): Verdance chase camera `bench46lo_game.jpg`, Repair details `bench46lo_parts.jpg`.
 
 Left is the approved model, right the Low study. The first row shows the damaged bench, the second the repaired one. The same 62° camera and 7.25 m chase arm frame both, enlarged 1.8×. The separate close views show the damaged and restored Low tool boards.
 

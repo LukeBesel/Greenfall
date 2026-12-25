@@ -19,17 +19,22 @@ Each planet has its own balance of the first, under its own name (Ochre Glass, T
 
 ## Formulas
 
-- **A bale:** sum of (volume × the trash's `value` in `data/junk.json`) × `cube_value_mult` × 2 if it is one material × 1.5 if perfect × 0.8 if
-  far too full (`data/patch.json` `cube`). Robots and machines never get the 1.5.
-- **Selling it:** × (1 + the base's `sell_mult`, `data/hub.json` `levels`) × `sell_growth` (3.5) for each far base awake ÷ `pace` (3.2).
+- **Lumi's bale:** sum of (volume × the trash's `value` in `data/junk.json`) × `cube_value_mult` × 2 if it is one material × 1.5 if perfect × 0.8 if
+  far too full (`data/patch.json` `cube`). A bale from a machine never gets the 1.5.
+- **Selling it on the scale:** × (the bin's `value_mult`, 1 to 1.45 in `data/trash_bin.json`, + the base's `sell_mult`, `data/hub.json` `levels`)
+  × `sell_growth` (3.5) for each far base awake ÷ `pace` (3.2).
+- **A robot's bale:** volume × 0.75 × the cleaner's `efficiency` (`core/crew_rate.gd`), whatever the trash is. A Haul Bug sells it for that × `sell_growth`
+  for each far base awake ÷ `pace`; bin and base level only count when it goes over the conveyor or is sold at an outpost.
+  After Verdance's ending robots' sales pay less the fuller the wallet is (`Currencies.crew_pay`).
 - **A workbench upgrade:** `base_cost` × `growth`^level; the first level costs `first_cost` if there is one (`data/upgrades.json`).
 - **A robot:** `cost` × 1.35^n Cubes and `parts` × 1.2^n Parts, n = how many of its kind work on this planet, not counting those the Bot
   Fabricator made (`data/robots.json`).
 - **A model (Mk II, III, IV) for a whole kind:** the robot's `cost` × `tiers[].cost_mult` (6, 300, 3,000) and 200, 700 or 2,000 Parts
   (`TIER_PARTS` in `robots/fleet.gd`).
 - **Robots hired per crew and base:** 1 + 2 × base level (`crew_cap`).
-- **Waking far base n:** 600 Cubes × 4^n and 30 Parts × 1.4^n (n from 0), with single steps replaced by `cost_override`. Rime has its own ladder.
-- **A flight between two bases:** 200 Cubes (`far_hub.flight`), growing with sales as above.
+- **Waking far base n:** 600 Cubes × 4^n and 30 Parts × 1.4^n (n from 0), with single steps replaced by `cost_override`. Rime and Anvil have
+  ladders of their own (`far_hub` in `data/planets/<id>/homeward.json`).
+- **A flight between two bases:** 200 Cubes (`far_hub.flight`) × 3.5 for each far base awake ÷ `pace`: about 63 at first.
 
 ## Measuring a planet's arc
 
@@ -59,7 +64,7 @@ in `data/planets.json` (v6hubs), the leave gate in `leave`. **Planets 2 to 5 hav
 | `far_hub.sell_growth` | 3.5 | Income multiplier per woken hub. Keep it below `cost_growth`, or later hubs come faster and faster. |
 | `far_hub.keep` | 1.4 + 0.5 per base level above 1 + 0.6 per robot, cells a minute (others: 2 + 0.5 + 0.3; Rime far less) | How fast woken bases clean while Lumi is away: the main lever on the % at leave. |
 | `far_hub.pct_over` | all_regions | What the HUD's planet % counts. |
-| `leave.pct` (homeward) | 15% clean | When the drive and the system map open. The six bases count only while the next planet is closed (`leave.closed`). |
+| `leave.pct` (homeward) | 15% clean | When the drive and the system map open. On Verdance the six main bases and the rocket's repair count too (`Homeward.repair_blocker`), later the planet's story (`leave.story`). |
 | `drive[k].cost` (homeward) | 1,200,000 Cubes, 300 Parts | The planet's last and biggest buy. |
 | `data/rockets.json` `tiers[].hubs`, `.cost` | Mk I 3, Mk II 5 (8K), Mk III all (100K) | How many hubs each rocket reaches, so the rocket is upgraded along the arc. Global, not per planet. |
 | `data/objectives.json`, `data/goals.json` | | Step order. Hub, wake and rocket steps carry no `desc`: their why is `data/story_reasons.json`. |
@@ -73,8 +78,8 @@ on the globe (a known stat or flag writer, no flat-world-only system).
 ## Lumi Level
 
 The level shown on the bar above the hotbar (`systems/lumi_level.gd`, `data/lumi_level.json`). Everything Lumi does gives XP: a piece scooped 1,
-a bale pressed 3, a bale sold 4 (robots' deliveries too), a hex cleaned 25, a goal 20 and more later in the chain, and so on (`xp`).
-From level L to the next it takes `round(150 × L^1.5)` XP: 150, 424, 779 for the first three, 4,743 at level 10, 13,416 at level 20.
+a bale pressed 3, a bale sold on the scale 4, a hex cleaned 25, a goal 20 and more later in the chain, and so on (`xp`).
+A bale a Haul Bug sells gives none; one that comes over the conveyor does. From level L to the next it takes `round(150 × L^1.5)` XP: 150, 424, 779 for the first three, 4,743 at level 10, 13,416 at level 20.
 
 A level pays about 30 seconds of the present income: at least 5 × L Cubes, at most 8 × L^1.5 or 0.4% of all Cubes ever earned, whichever is more.
 Every 5th level adds a robot part and 5 Parts (5 more for every 10 levels). Every 10th adds a keepsake, or 15 Parts once all are found.
@@ -85,8 +90,8 @@ Robots on the other planets keep working while Lumi is elsewhere **and the game 
 (the owner: "They work when I am in different locations and on different planets but not when i log off").
 
 - **Rate:** half of what the crew does with Lumi there (`remote_factor` in `data/telescope.json`). Planets 2 to 5 also follow `data/crew_pace.json`.
-- **When it pays:** on landing (`RemoteProgress.arrive`): the land is really cleaned, Lumi gets the Cubes, the count goes back to 0. Under 120 s away pays
-  nothing. A stay counts for at most 24 hours of play and never more trash than the crews' regions hold. On planets 2 to 5 a trip pays in full until Lumi
+- **When it pays:** on landing (`RemoteProgress.arrive`): the land is really cleaned, Lumi gets the Cubes, the count goes back to 0. Under 120 s away
+  nothing is paid yet: it is added to the next stay. A stay counts for at most 24 hours of play and never more trash than the crews' regions hold. On planets 2 to 5 a trip pays in full until Lumi
   owns twice the price of the next base there, then less and less (`away_pay`).
 - **The planet %** on the system map and in the Telescope is the live estimate of the same number (`Homeward.planet_clean`).
 - **The Telescope** costs 6,000 Cubes and 40 Parts, from base level 4 or with the research Observatory Optics. A **care package** (400 Cubes) lets one crew

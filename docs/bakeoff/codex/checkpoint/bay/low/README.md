@@ -1,6 +1,6 @@
 # Bot Bay detail study · 47
 
-[Verdance chase camera](../../../production/bay47lo_game.jpg) · [Rollout](../../../production/bay47lo_drive.jpg) · [Workbench side](../../../production/bay47lo_detail.jpg)
+Pictures (not in this repository): Verdance chase camera `bay47lo_game.jpg`, Rollout `bay47lo_drive.jpg`, Workbench side `bay47lo_detail.jpg`.
 
 At left is Near and at right the Low study. The two rows are idle and assembling. Both use a 62° field of view and the 7.25 m chase arm, enlarged 1.8×. The exit comparison shows Scoopie and Haul Bug on the same roll-out heading. The close view shows the spanners, cable reels, gripper and indexed bearings.
 
