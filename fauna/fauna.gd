@@ -3303,7 +3303,7 @@ func _sightings() -> void:
 		if a.kind == "swarm" and a.like == "firefly" and _night < 0.5:
 			continue
 		var p: Vector3 = a.pos + Vector3(0, 0.2, 0)
-		if p.distance_to(_lumi_pos) < reach and _cam.is_position_in_frustum(p):
+		if p.distance_to(_lumi_pos) < reach and _cam.is_position_in_frustum(_w(p)):  # the camera is in the world, p in this base's frame
 			a.seen = true
 			mark_seen(a.sp)
 
@@ -3327,7 +3327,7 @@ func photo_subjects(cam: Camera3D) -> Array[String]:
 		if a.state == St.LEAVE or a.sp in out or (a.kind == "surfacer" and a.state != St.SWIM):  # [wildlife] not a longback down below
 			continue
 		var p: Vector3 = a.pos + Vector3(0, 0.25 * a.size, 0)
-		if not cam.is_position_in_frustum(p):
+		if not cam.is_position_in_frustum(_w(p)):
 			continue
 		var d: float = _l(cam.global_position).distance_to(p)
 		var body: float = _body_size(a)
