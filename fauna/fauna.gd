@@ -2664,7 +2664,7 @@ func _update_cat(a: Animal, dt: float) -> void:
 	var dl: float = _lumi_dist(a)
 	var follow_r: float = 20.0 if a.named else 7.0
 	# Startled by Lumi rushing right past (not if he's just standing there).
-	if a.state != St.PET and a.state != St.FOLLOW and _lumi_speed > 3.5 and dl < 1.6:
+	if a.state != St.PET and a.state != St.FOLLOW and _lumi_speed > 3.5 and dl < 1.6 and age >= a.cornered_until:
 		a.state = St.WALK
 		a.target = _flee_target(a, 3.0)
 	if a.state == St.PET:
@@ -2946,14 +2946,14 @@ func adopted_cat() -> Dictionary:
 
 
 ## Whether she lives at this base: at her own base of her own planet, as she was promised to. An older
-## record does not say where that is, so she settles at the first base with cats that Lumi comes to.
+## record does not say where that is, so she settles at the first awake base with cats that Lumi comes to.
 ## (`hub` is the flat game's district; on every globe it is 0.)
 func _cat_here() -> bool:
 	var cat: Dictionary = adopted_cat()
 	if cat.is_empty() or int(cat.get("hub", -1)) != int(world.get("hub_index") if world.get("hub_index") != null else 0):
 		return false
 	if not cat.has("planet"):
-		if _globe and not FaunaRules.in_region(FaunaRules.def("cat"), regs):
+		if _globe and not (FaunaRules.in_region(FaunaRules.def("cat"), regs) and (HubPlan.is_home(PlanetCfg.current_or(), base_index) or HubPlan.woken(base_index))):
 			return false
 		cat["planet"] = PlanetCfg.current_or()
 		cat["base"] = base_index
@@ -3405,14 +3405,13 @@ func mark_seen(sid: String) -> bool:
 
 
 ## The opening owns the camera from its loading cover through the final
-## fade. Hold previously queued notices too, including on a rewatch.
+## fade, and so does every other film. Hold previously queued notices too, including on a rewatch.
 func _sightings_tick(delta: float) -> void:
 	_sight_t -= delta
 	_toast_t -= delta
 	if _sight_t > 0.0 and (_toast_t > 0.0 or _toast_q.is_empty()):
 		return
-	var intro: Variant = world.get("intro") if world else null
-	if Loader.busy() or (intro is Intro and (intro as Intro).busy()):
+	if Loader.busy() or StoryScene.busy(world):
 		return
 	if _sight_t <= 0.0:
 		_sight_t = 0.5

@@ -11,16 +11,19 @@ class FakeWorld:
 
 var _flags: Dictionary
 var _planet: String
+var _orbit: Dictionary
 
 
 func before_each() -> void:
 	_flags = GameState.flags.duplicate(true)
 	_planet = PlanetCfg.current
+	_orbit = GameState.orbit.duplicate(true)
 
 
 func after_each() -> void:
 	GameState.flags = _flags
 	PlanetCfg.current = _planet
+	GameState.orbit = _orbit
 
 
 ## Clean flat ground without a lake, and nobody near.
@@ -92,7 +95,13 @@ func test_an_animal_in_front_of_the_camera_is_seen_and_photographed_at_a_base() 
 	fa._cam = cam
 	var fox := _animal(fa, "fox", Vector3(0, 0, 0))
 	var behind := _animal(fa, "rabbit", Vector3(0, 0, 12))
-	fa._sightings()
+	var film := Node.new()
+	film.add_to_group(StoryScene.FILMS)
+	w.add_child(film)
+	fa._sightings_tick(1.0)
+	assert_false(fox.seen, "a film has the camera: Lumi is not looking")
+	film.free()
+	fa._sightings_tick(1.0)
 	assert_true(fox.seen, "the fox in front of the camera counts as seen")
 	assert_false(behind.seen, "the rabbit behind it does not")
 	assert_true("fox" in fa.seen_list())
@@ -231,6 +240,25 @@ func test_an_older_saves_cat_does_not_settle_on_a_planet_without_cats() -> void:
 	assert_false((GameState.flags["fauna_cat"] as Dictionary).has("planet"), "still free to settle on Verdance")
 
 
+## A base that is still asleep is empty: she waits for one that Lumi has woken.
+func test_an_older_saves_cat_waits_for_a_base_that_is_awake() -> void:
+	GameState.flags["fauna_cat"] = {"name": "Biscuit", "coat": 1.0, "hub": 0.0}
+	GameState.orbit["hub_plan"] = {}
+	PlanetCfg.current = "verdance"
+	var fa := _fauna()
+	fa._globe = true
+	fa.regs.assign(["city"])
+	fa.base_index = 3
+	fa._desired.clear()
+	fa._rp_apply_rest()
+	assert_false(fa._desired.has("named_cat"), "nobody lives there yet")
+	assert_false((GameState.flags["fauna_cat"] as Dictionary).has("planet"))
+	HubPlan.state(3)["woken"] = true
+	fa._rp_apply_rest()
+	assert_true(fa._desired.has("named_cat"), "now she moves in")
+	assert_eq(int(GameState.flags["fauna_cat"]["base"]), 3)
+
+
 ## She came up to a metre off her warm spot without a look at what stood there.
 func test_the_adopted_cat_does_not_wake_up_inside_a_machine() -> void:
 	GameState.flags["fauna_cat"] = {"name": "Biscuit", "coat": 1, "hub": 0}
@@ -307,6 +335,22 @@ func test_a_cat_does_not_follow_through_a_wall() -> void:
 		assert_lt(cat.pos.x, 4.85)
 		walking += 1 if i > 200 and cat.state == Fauna.St.FOLLOW else 0
 	assert_lt(walking, 20, "and does not keep walking on the spot")
+
+
+## The covey is behind a house: a bird that wants to catch up ran through it, or on the spot in front of it.
+func test_a_sandgrouse_does_not_run_at_a_wall() -> void:
+	var fa := _fauna()
+	_wall(fa, 5.0)
+	await wait_physics_frames(2)
+	var a := _animal(fa, "sandgrouse", Vector3(4, 0, 0))
+	var running: int = 0
+	for i: int in 100:
+		fa.age += 0.05
+		a.home = Vector3(8, 0, 0)  # the first bird of its covey
+		fa._update(a, 0.05)
+		running += 1 if a.base > 0.0 else 0
+	assert_lt(a.pos.x, 4.85, "it stays on its side")
+	assert_lt(running, 5, "and stands still there")
 
 
 ## A street is repaired and a lamp post is gone: the bird on it sat on in the air.
