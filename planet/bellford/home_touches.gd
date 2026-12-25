@@ -24,7 +24,7 @@ const BOXES_LOW: int = 4
 const BOX_FLOORS: int = 3         # higher up nobody sees them
 const BOX_EVERY_S: float = 0.35
 const BOX_GROW_S: float = 0.6
-const DEEP_M: float = 0.1          # a window model with a deep sill has a hood that stands 15 cm out, the others end at 4 cm
+const BOX_AIR: float = 0.01        # between a box and the sill or wall behind it
 const SETTLED_S: float = 1000.0   # a block that has had its flowers for a while
 const CHALK_Y: float = 0.035      # over the pavement, under the kerb stones
 const CHALK_IN: float = 11.85     # from the block's middle: between the house walls and the trees at the kerb
@@ -45,7 +45,7 @@ var _coming: Dictionary[Vector2i, int] = {}             # block whose walls are 
 var _pending: Dictionary[Vector2i, Dictionary] = {}     # drawings that wait until nobody looks
 var _ctx: Dictionary = {}
 var _boards: Array[Vector3] = []
-var _glass: Dictionary[Mesh, AABB] = {}                 # window model -> its panes
+var _glass: Dictionary[Mesh, Dictionary] = {}           # window model -> {glass, sill}
 var _look: float = 0.0
 var _curtains: MultiMeshInstance3D
 var _boxes: MultiMeshInstance3D
@@ -179,7 +179,8 @@ func _process(delta: float) -> void:
 # --- Windows -------------------------------------------------------------------------------------
 
 ## The upstairs windows that have their glass now: block -> [{xf (the bay's start, +z out of the
-## wall), glass (AABB in the bay), deep (its sill), floor, bay, factory}]. `known`: the panes of the models read so far.
+## wall), glass (AABB in the bay), sill (how far it stands out), floor, bay, factory}]. `known`: the
+## models read so far.
 static func windows(vs: VerdanceSite, known: Dictionary = {}) -> Dictionary:
 	var out := {}
 	if vs.city == null:
@@ -189,6 +190,7 @@ static func windows(vs: VerdanceSite, known: Dictionary = {}) -> Dictionary:
 		if batch == null or not batch.has_meta(LowMerge.META) or batch.multimesh == null or batch.multimesh.mesh == null:
 			continue
 		var glass := AABB()
+		var sill := 0.0
 		var looked := false
 		for xf: Transform3D in batch.get_meta(LowMerge.META):
 			if xf.origin.y < CityView.FLOOR_H - 0.1:
@@ -196,15 +198,17 @@ static func windows(vs: VerdanceSite, known: Dictionary = {}) -> Dictionary:
 			if not looked:
 				looked = true
 				if not known.has(batch.multimesh.mesh):
-					known[batch.multimesh.mesh] = _glass_of(batch.multimesh.mesh)
-				glass = known[batch.multimesh.mesh]
+					var panes := _glass_of(batch.multimesh.mesh)
+					known[batch.multimesh.mesh] = {"glass": panes, "sill": sill_of(batch.multimesh.mesh, panes)}
+				glass = known[batch.multimesh.mesh]["glass"]
+				sill = known[batch.multimesh.mesh]["sill"]
 			if glass.size.x < 0.5 or glass.size.y < 0.7:
 				break  # a wall, a cornice, a lantern, a slit under a ceiling
 			var key := vs.layout.block_key_at(xf.origin.x, xf.origin.z)
 			var bay := _bay_of(vs, key, xf)
 			if bay.is_empty():
 				continue
-			bay.merge({"xf": xf, "glass": glass, "deep": batch.multimesh.mesh.get_aabb().end.z > DEEP_M, "floor": roundi(xf.origin.y / CityView.FLOOR_H)})
+			bay.merge({"xf": xf, "glass": glass, "sill": sill, "floor": roundi(xf.origin.y / CityView.FLOOR_H)})
 			(out.get_or_add(key, []) as Array).append(bay)
 	return out
 
@@ -222,6 +226,23 @@ static func _glass_of(mesh: Mesh) -> AABB:
 		for p: Vector3 in points:
 			box = box.expand(p)
 	return box
+
+
+## How far a window model stands out of the wall where its boxes would hang. Read from the model that
+## is drawn: the town's light copies (AssetLib.lite) have lost some of the sills their originals have.
+static func sill_of(mesh: Mesh, glass: AABB) -> float:
+	if glass.size.x < 0.5:
+		return 0.0
+	var faces := mesh.generate_triangle_mesh()
+	var out := 0.0
+	for at: Vector3 in box_places(glass, 0.0):
+		for i: int in 9:
+			for k: int in 17:
+				var p := Vector3(at.x + Kit.BOX.x * (i - 4) / 8.4, at.y - Kit.BOX.y * (k + 0.5) / 17.0, 0)
+				var hit := faces.intersect_segment(p + Vector3.BACK, p)
+				if not hit.is_empty():
+					out = maxf(out, (hit["position"] as Vector3).z)
+	return out
 
 
 ## Which house a facade piece belongs to: {bay, factory}, {} for a piece on no street front.
@@ -255,18 +276,16 @@ static func home_of(vs: VerdanceSite, found: Array, boards: Array[Vector3]) -> D
 		var timber := TIMBER[rng.randi() % TIMBER.size()]
 		var petals := Kit.paint(PETALS[rng.randi() % PETALS.size()])
 		if rank < BOX_SHARE and box_fits(vs, w, boards):
-			for at: Vector3 in box_places(glass, w["deep"]):
+			for at: Vector3 in box_places(glass, w["sill"]):
 				ranked.append([rank, [xf * Transform3D(Basis.IDENTITY, at), timber, petals]])
 	ranked.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	return {"curtains": curtains, "boxes": ranked.slice(0, BOXES).map(func(r: Array) -> Array: return r[1])}
 
 
-## One box under a narrow window, two under a wide one, before the sill that belongs to its glass:
-## a deep sill stands 8 cm out of the wall, all others 3 or 4 cm.
-static func box_places(glass: AABB, deep: bool) -> Array[Vector3]:
+## One box under a narrow window, two under a wide one, before its sill or against the bare wall.
+static func box_places(glass: AABB, sill: float) -> Array[Vector3]:
 	var mid := glass.get_center()
-	var out := 0.09 if deep else 0.05
-	var at := Vector3(mid.x, glass.position.y - 0.06, out)
+	var at := Vector3(mid.x, glass.position.y - 0.06, sill + BOX_AIR)
 	if glass.size.x < 1.5:
 		return [at]
 	var apart := Vector3(minf(glass.size.x * 0.26, 0.56), 0, 0)

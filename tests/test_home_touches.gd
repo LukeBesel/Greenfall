@@ -130,7 +130,7 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 				(meshes.get_or_add(xf, []) as Array).append((node as MultiMeshInstance3D).multimesh.mesh)
 	var fronts := {}
 	for key: Vector2i in [EAST, WEST]:
-		assert_gt((found.get(key, []) as Array).size(), 12, "most upstairs bays have a window")
+		assert_gt((found.get(key, []) as Array).size(), 12 if key == EAST else 6, "upstairs bays with a window, block %s: the factory has slits too, which get nothing" % key)
 		var once := {}
 		for w: Dictionary in found[key]:
 			var glass: AABB = w["glass"]
@@ -140,7 +140,7 @@ func test_every_piece_hangs_on_a_window_of_both_kinds_of_house() -> void:
 			assert_lt(glass.end.z, 0.0, "the glass is set back in the wall")
 			assert_between(glass.position.z - 0.055, -0.27, -0.12, "a curtain hangs between the glass and the room behind it (0.31 m)")
 			# How far the frame and its sill stand out where a box would hang.
-			for at: Vector3 in Homes.box_places(glass, w["deep"]):
+			for at: Vector3 in Homes.box_places(glass, w["sill"]):
 				var front := 0.0
 				for mesh: Mesh in meshes[w["xf"]]:
 					if not fronts.has([mesh, at]):
@@ -170,17 +170,19 @@ func _boxes_rest_on_every_model(city: CityView) -> void:
 		for piece: String in city._kit[kit]:
 			if not (piece.begins_with("window_centered") or piece.begins_with("window_offset")):
 				continue
-			var mesh: Mesh = city._kit[kit][piece]
-			var glass: AABB = Homes._glass_of(mesh)
-			if glass.size.x < 0.5 or glass.size.y < 0.7:
-				continue  # no box there (Homes.windows)
-			for at: Vector3 in Homes.box_places(glass, mesh.get_aabb().end.z > Homes.DEEP_M):
-				var front := _front(mesh, at)
-				assert_between(at.z - front, -0.005, BOX_GAP, "a box rests against the sill of %s" % piece)
-				sills[piece] = front
+			var full: Mesh = city._kit[kit][piece]
+			for mesh: Mesh in [full, AssetLib.lite(full, 600)]:  # the town draws the light one (CityView)
+				var glass: AABB = Homes._glass_of(mesh)
+				if glass.size.x < 0.5 or glass.size.y < 0.7:
+					continue  # no box there (Homes.windows)
+				for at: Vector3 in Homes.box_places(glass, Homes.sill_of(mesh, glass)):
+					var front := _front(mesh, at)
+					assert_between(at.z - front, -0.005, BOX_GAP, "a box rests against the sill of %s" % piece)
+					if mesh == full:
+						sills["%s|%s" % [kit, piece]] = front
 	assert_gt(sills.size(), 20, "the windows of both kits")
-	assert_almost_eq(float(sills.get("window_centered_large_01", 0.0)), 0.08, 0.005, "a deep sill")
-	assert_almost_eq(float(sills.get("window_centered_large_03", 0.0)), 0.04, 0.005, "a shallow one with the same panes")
+	assert_almost_eq(float(sills.get(CityView.APT + "|window_centered_large_01", 0.0)), 0.08, 0.005, "a deep sill")
+	assert_almost_eq(float(sills.get(CityView.APT + "|window_centered_large_03", 0.0)), 0.04, 0.005, "a shallow one with the same panes")
 
 
 ## How far a facade piece stands out of the wall behind a box that hangs at `at`. Looked at from the
