@@ -5442,7 +5442,7 @@ msgstr "[Ţĥé Šéţţļéŕš çàñ çômé ĥômé ñôŵ. ~~~~~~~~]"
 msgid "Thank you, {name}. We are home."
 msgstr "[Ţĥàñķ ýôû, {name}. Ŵé àŕé ĥômé. ~~~~~~~~]"
 
-#: story/bloom_finale.gd:238
+#: story/bloom_finale.gd:239
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. See the progress on the map ({open_globe})."
 msgstr "[Ţĥé Çŕàðļé îš ĥômé. Ţĥé Šééð Àŕķ îš ôþéñ: évéŕý bļôôm ôñ Véŕðàñçé çôûñţš ţôŵàŕð ţĥé ñéxţ ŵàvé. Šéé ţĥé þŕôĝŕéšš ôñ ţĥé màþ ({open_globe}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -5458,47 +5458,47 @@ msgstr "[Bļôôm Çôŕé 25%: ŴŔÉÑ'š šîĝñàļ îš çļéàŕ ñôŵ.
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "[Bļôôm Çôŕé 100%. Ļûmî'š çôŕé îš ƒûļļ ôƒ ĝŕééñ ļîĝĥţ. ~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:306
+#: story/core_charge.gd:307
 msgid "Bloom Core  25%"
 msgstr "[Bļôôm Çôŕé  25% ~~]"
 
-#: story/core_charge.gd:307
+#: story/core_charge.gd:308
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "[Ţĥéŕé. Ţĥé šîĝñàļ ĥôļðš ñôŵ. Î çàñ ĥéàŕ ýôû çļéàŕļý, Ļûmî. ~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:332
+#: story/core_charge.gd:333
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "[À mémôŕý  ·  ţĥé ĝàŕðéñ ðéçķ ôƒ ţĥé Çŕàðļé ~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:343
+#: story/core_charge.gd:344
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "[Ŕémémbéŕ ţĥé ĝàŕðéñ ðéçķ? Ýôû ŵàţéŕéð évéŕý béð ţŵîçé, ĵûšţ ţô bé šûŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:346
+#: story/core_charge.gd:347
 msgid "Every patch you clean down there turns into a bed like these. You are bringing the garden back."
 msgstr "[Évéŕý þàţçĥ ýôû çļéàñ ðôŵñ ţĥéŕé ţûŕñš îñţô à béð ļîķé ţĥéšé. Ýôû àŕé bŕîñĝîñĝ ţĥé ĝàŕðéñ bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:377
+#: story/core_charge.gd:378
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "[Ĥàļƒ çĥàŕĝéð. Ýôû'ŕé ĝļôŵîñĝ, Ļûmî. Þŕôþéŕļý ĝļôŵîñĝ. Î'ð ƒôŕĝôţţéñ ýôû çôûļð bé ţĥîš bŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:380
+#: story/core_charge.gd:381
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "[Bļôôm Çôŕé 50%: Ļûmî'š ĝļôŵ îš bàçķ, bŕîĝĥţéŕ ţĥàñ îţ ĥàš bééñ îñ ýéàŕš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:413
+#: story/core_charge.gd:415
 msgid "That night..."
 msgstr "[Ţĥàţ ñîĝĥţ... ~~]"
 
-#: story/core_charge.gd:437
+#: story/core_charge.gd:439
 msgid "There, Lumi, over the rooftops. West to east, steady, not twinkling."
 msgstr "[Ţĥéŕé, Ļûmî, ôvéŕ ţĥé ŕôôƒţôþš. Ŵéšţ ţô éàšţ, šţéàðý, ñôţ ţŵîñķļîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:442
+#: story/core_charge.gd:444
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "[Ţĥàţ'š ţĥé Çŕàðļé. Î çàñ šéé ýôûŕ ļàmþ ƒŕôm ĥéŕé. Çàñ ýôû šéé mîñé? ~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:452
+#: story/core_charge.gd:454
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "[Bļôôm Çôŕé 75%. Ļôôķ ƒôŕ ţĥé Çŕàðļé çŕôššîñĝ ţĥé ñîĝĥţ šķý. ~~~~~~~~~~~~~~~~~~]"
 

@@ -5445,7 +5445,7 @@ msgstr "Os Colonos já podem voltar para casa."
 msgid "Thank you, {name}. We are home."
 msgstr "Obrigado, {name}. Estamos em casa."
 
-#: story/bloom_finale.gd:238
+#: story/bloom_finale.gd:239
 msgid "The Cradle is home. The Seed Ark is open: every bloom on Verdance counts toward the next wave. See the progress on the map ({open_globe})."
 msgstr "A Cradle está em casa. A Arca de Sementes está aberta: cada flor em Verdance conta para a próxima onda. Veja o progresso no mapa ({open_globe})."
 
@@ -5461,47 +5461,47 @@ msgstr "Núcleo Floral 25%: o sinal do WREN está claro agora."
 msgid "Bloom Core 100%. Lumi's core is full of green light."
 msgstr "Núcleo Floral 100%. O núcleo de Lumi está cheio de luz verde."
 
-#: story/core_charge.gd:306
+#: story/core_charge.gd:307
 msgid "Bloom Core  25%"
 msgstr "Núcleo Floral  25%"
 
-#: story/core_charge.gd:307
+#: story/core_charge.gd:308
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "Pronto. O sinal está firme agora. Eu te ouço bem, Lumi."
 
-#: story/core_charge.gd:332
+#: story/core_charge.gd:333
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "Uma lembrança  ·  o convés-jardim da Cradle"
 
-#: story/core_charge.gd:343
+#: story/core_charge.gd:344
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "Lembra do convés-jardim? Você regava cada canteiro duas vezes, só para garantir."
 
-#: story/core_charge.gd:346
+#: story/core_charge.gd:347
 msgid "Every patch you clean down there turns into a bed like these. You are bringing the garden back."
 msgstr "Cada pedaço que você limpa aí embaixo vira um canteiro como estes. Você está trazendo o jardim de volta."
 
-#: story/core_charge.gd:377
+#: story/core_charge.gd:378
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "Meia carga. Você está brilhando, Lumi. De verdade. Eu tinha esquecido que você podia brilhar tanto."
 
-#: story/core_charge.gd:380
+#: story/core_charge.gd:381
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "Núcleo Floral 50%: o brilho de Lumi voltou, mais forte do que nos últimos anos."
 
-#: story/core_charge.gd:413
+#: story/core_charge.gd:415
 msgid "That night..."
 msgstr "Naquela noite..."
 
-#: story/core_charge.gd:437
+#: story/core_charge.gd:439
 msgid "There, Lumi, over the rooftops. West to east, steady, not twinkling."
 msgstr "Ali, Lumi, por cima dos telhados. De oeste para leste, firme, sem piscar."
 
-#: story/core_charge.gd:442
+#: story/core_charge.gd:444
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "É a Cradle. Daqui eu vejo sua luz. Consegue ver a minha?"
 
-#: story/core_charge.gd:452
+#: story/core_charge.gd:454
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "Núcleo Floral 75%. Procure a Cradle cruzando o céu à noite."
 
