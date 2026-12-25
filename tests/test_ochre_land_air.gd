@@ -287,7 +287,7 @@ func test_a_long_walk_keeps_the_marks_clock_small() -> void:
 	assert_gt(m._alive, 0)
 	assert_lt(m._now, OchreLandMarks.WRAP_S + 1.0, "wound back")
 	assert_between(m._now - m._born[m._tail], 0.0, OchreLandMarks.LIFE_S + 1.0, "the oldest mark has kept its age")
-	assert_between(m._now - m._born[m._head], 0.0, 2.0, "and so has the newest")
+	assert_between(m._now - m._born[m._head], -0.01, 2.0, "and so has the newest")  # kept in 32 bits: a hair of rounding
 
 
 func test_no_furrow_in_the_air_on_a_pad_on_water_or_after_a_jump() -> void:
