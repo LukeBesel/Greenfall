@@ -27221,6 +27221,58 @@ msgstr ""
 msgid "I hope it packed a spare key."
 msgstr "希望它带了备用的发条钥匙。"
 
+#: data/robot_character.json:traits.sky.text
+msgid "Always looks up."
+msgstr "总是抬头看天。"
+
+#: data/robot_character.json:traits.wary.text
+msgid "Doesn't trust puddles."
+msgstr "信不过水坑。"
+
+#: data/robot_character.json:traits.shadow.text
+msgid "Likes to walk behind you."
+msgstr "喜欢跟在你身后走。"
+
+#: data/robot_character.json:traits.tidy.text
+msgid "Can't leave a thing crooked."
+msgstr "看不得东西歪着。"
+
+#: data/robot_character.json:traits.twice.text
+msgid "Waves twice, to be sure."
+msgstr "挥两次手，以防万一。"
+
+#: data/robot_character.json:traits.napper.text
+msgid "Naps standing up."
+msgstr "站着就能睡着。"
+
+#: data/robot_character.json:traits.aloof.text
+msgid "Never nods back."
+msgstr "从不点头回应。"
+
+#: data/robot_character.json:traits.counter.text
+msgid "Counts everything. Loses count."
+msgstr "什么都数。数着数着就乱了。"
+
+#: data/robot_character.json:traits.dancer.text
+msgid "Sways to a tune nobody else hears."
+msgstr "随着一首别人听不见的曲子摇摆。"
+
+#: data/robot_character.json:traits.jumpy.text
+msgid "Jumps when you come close. Hopes you didn't see."
+msgstr "你一靠近就吓一跳。希望你没看见。"
+
+#: data/robot_character.json:traits.proud.text
+msgid "Admires its own work."
+msgstr "欣赏自己的劳动成果。"
+
+#: data/robot_character.json:traits.checker.text
+msgid "Always looks back once more."
+msgstr "总要再回头看一眼。"
+
+#: data/robot_character.json:traits.spinner.text
+msgid "Turns right round when a hex is done."
+msgstr "清完一个六角格就转一圈。"
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr "底盘"
@@ -32096,6 +32148,10 @@ msgstr "计数机器人今天在一座花园里迷路了。他高兴得很。"
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvil 干净了，也没有人在数了。"
 
+#: data/planets/anvil/robots_character.json:traits.hammers.text
+msgid "Still listens for the shift bell."
+msgstr "还在留意换班的钟声。"
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "在 Anvil 上清理 3 个六角格"
@@ -33523,6 +33579,18 @@ msgstr "看起来确实好一点。"
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "一支蜡烛插在轮子的大螺母里。卡片上有 B 班全体的签名，说回家后会有真正的蛋糕。"
+
+#: data/planets/ochre/robots_character.json:traits.two_suns.text
+msgid "Can't decide which sun to look at."
+msgstr "拿不定主意该看哪个太阳。"
+
+#: data/planets/ochre/robots_character.json:traits.heaps.text
+msgid "Makes the neatest heaps on Ochre."
+msgstr "堆得出 Ochre 上最整齐的沙堆。"
+
+#: data/planets/ochre/robots_character.json:traits.grit.text
+msgid "Hates sand. Works in sand."
+msgstr "讨厌沙子。在沙子里干活。"
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -35235,6 +35303,14 @@ msgstr "夜班送给白班：一盏布满小孔的灯。在黑暗里打开它，
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "一个还系着绳子的包裹。机器人们连晃都没晃一下。"
+
+#: data/planets/rime/robots_character.json:traits.cold.text
+msgid "Never quite warm."
+msgstr "总是暖和不起来。"
+
+#: data/planets/rime/robots_character.json:traits.wary.text
+msgid "Doesn't trust the ice."
+msgstr "信不过冰面。"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -37007,6 +37083,10 @@ msgstr "照片：燕鸥"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "它在空中停得刚刚够久。下一张照片里只有水。"
+
+#: data/planets/tidewell/robots_character.json:traits.listener.text
+msgid "Stops to listen to the sea."
+msgstr "会停下来听海的声音。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"

@@ -27221,6 +27221,58 @@ msgstr ""
 msgid "I hope it packed a spare key."
 msgstr "ねじの予備、持ってるといいな。"
 
+#: data/robot_character.json:traits.sky.text
+msgid "Always looks up."
+msgstr "いつも空を見ている。"
+
+#: data/robot_character.json:traits.wary.text
+msgid "Doesn't trust puddles."
+msgstr "水たまりを信用していない。"
+
+#: data/robot_character.json:traits.shadow.text
+msgid "Likes to walk behind you."
+msgstr "きみの後ろを歩くのが好き。"
+
+#: data/robot_character.json:traits.tidy.text
+msgid "Can't leave a thing crooked."
+msgstr "曲がったものを放っておけない。"
+
+#: data/robot_character.json:traits.twice.text
+msgid "Waves twice, to be sure."
+msgstr "念のため、2回手をふる。"
+
+#: data/robot_character.json:traits.napper.text
+msgid "Naps standing up."
+msgstr "立ったまま居眠りする。"
+
+#: data/robot_character.json:traits.aloof.text
+msgid "Never nods back."
+msgstr "うなずき返すことがない。"
+
+#: data/robot_character.json:traits.counter.text
+msgid "Counts everything. Loses count."
+msgstr "なんでも数える。途中でわからなくなる。"
+
+#: data/robot_character.json:traits.dancer.text
+msgid "Sways to a tune nobody else hears."
+msgstr "ほかのだれにも聞こえない曲に合わせてゆれる。"
+
+#: data/robot_character.json:traits.jumpy.text
+msgid "Jumps when you come close. Hopes you didn't see."
+msgstr "近づくと飛び上がる。見られていないと思いたい。"
+
+#: data/robot_character.json:traits.proud.text
+msgid "Admires its own work."
+msgstr "自分の仕事ぶりにうっとりする。"
+
+#: data/robot_character.json:traits.checker.text
+msgid "Always looks back once more."
+msgstr "いつももう一度ふり返る。"
+
+#: data/robot_character.json:traits.spinner.text
+msgid "Turns right round when a hex is done."
+msgstr "ヘックスが片づくと、くるりと一回転する。"
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr "シャーシ"
@@ -32096,6 +32148,10 @@ msgstr "計数ロボットが今日、庭で迷子になった。とてもうれ
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvilはきれいになった。もう誰も数えていない。"
 
+#: data/planets/anvil/robots_character.json:traits.hammers.text
+msgid "Still listens for the shift bell."
+msgstr "今も交代の鐘に耳をすましている。"
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Anvilでヘックスを3個片づける"
@@ -33523,6 +33579,18 @@ msgstr "たしかに、ちょっとよさそう。"
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "ホイールナットに立てたろうそく。カードにはB班全員の署名。帰ったら本物のケーキがあるって。"
+
+#: data/planets/ochre/robots_character.json:traits.two_suns.text
+msgid "Can't decide which sun to look at."
+msgstr "どちらの太陽を見るか決められない。"
+
+#: data/planets/ochre/robots_character.json:traits.heaps.text
+msgid "Makes the neatest heaps on Ochre."
+msgstr "Ochreでいちばんきれいな砂山を作る。"
+
+#: data/planets/ochre/robots_character.json:traits.grit.text
+msgid "Hates sand. Works in sand."
+msgstr "砂がきらい。仕事場は砂の上。"
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -35235,6 +35303,14 @@ msgstr "夜勤から日勤へ。小さな穴がたくさんあいたランプ。
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "まだひもで結んだままの包み。クルーは振ってもいない。"
+
+#: data/planets/rime/robots_character.json:traits.cold.text
+msgid "Never quite warm."
+msgstr "いつも少し寒い。"
+
+#: data/planets/rime/robots_character.json:traits.wary.text
+msgid "Doesn't trust the ice."
+msgstr "氷を信用していない。"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -37007,6 +37083,10 @@ msgstr "写真：アジサシ"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "ちょうど間に合うだけ、空中に止まっていてくれた。次の写真は水だけ。"
+
+#: data/planets/tidewell/robots_character.json:traits.listener.text
+msgid "Stops to listen to the sea."
+msgstr "立ち止まって海の音を聞く。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"

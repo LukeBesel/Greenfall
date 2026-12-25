@@ -27255,6 +27255,58 @@ msgstr ""
 msgid "I hope it packed a spare key."
 msgstr "Hoffentlich hat er einen Ersatzschlüssel eingepackt."
 
+#: data/robot_character.json:traits.sky.text
+msgid "Always looks up."
+msgstr "Schaut immer nach oben."
+
+#: data/robot_character.json:traits.wary.text
+msgid "Doesn't trust puddles."
+msgstr "Traut keiner Pfütze."
+
+#: data/robot_character.json:traits.shadow.text
+msgid "Likes to walk behind you."
+msgstr "Läuft gern hinter dir her."
+
+#: data/robot_character.json:traits.tidy.text
+msgid "Can't leave a thing crooked."
+msgstr "Kann nichts schief stehen lassen."
+
+#: data/robot_character.json:traits.twice.text
+msgid "Waves twice, to be sure."
+msgstr "Winkt zweimal, sicher ist sicher."
+
+#: data/robot_character.json:traits.napper.text
+msgid "Naps standing up."
+msgstr "Macht Nickerchen im Stehen."
+
+#: data/robot_character.json:traits.aloof.text
+msgid "Never nods back."
+msgstr "Nickt nie zurück."
+
+#: data/robot_character.json:traits.counter.text
+msgid "Counts everything. Loses count."
+msgstr "Zählt alles. Verzählt sich."
+
+#: data/robot_character.json:traits.dancer.text
+msgid "Sways to a tune nobody else hears."
+msgstr "Wiegt sich zu einer Melodie, die sonst keiner hört."
+
+#: data/robot_character.json:traits.jumpy.text
+msgid "Jumps when you come close. Hopes you didn't see."
+msgstr "Zuckt zusammen, wenn du näher kommst. Hofft, dass du es nicht gesehen hast."
+
+#: data/robot_character.json:traits.proud.text
+msgid "Admires its own work."
+msgstr "Bewundert die eigene Arbeit."
+
+#: data/robot_character.json:traits.checker.text
+msgid "Always looks back once more."
+msgstr "Schaut immer noch einmal zurück."
+
+#: data/robot_character.json:traits.spinner.text
+msgid "Turns right round when a hex is done."
+msgstr "Dreht sich einmal im Kreis, wenn ein Hexfeld fertig ist."
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr "Chassis"
@@ -32130,6 +32182,10 @@ msgstr "Der Zählroboter hat sich heute in einem Garten verlaufen. Er hat sich s
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvil ist sauber, und niemand zählt mehr."
 
+#: data/planets/anvil/robots_character.json:traits.hammers.text
+msgid "Still listens for the shift bell."
+msgstr "Horcht immer noch auf die Schichtglocke."
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Säubere 3 Hexfelder auf Anvil"
@@ -33557,6 +33613,18 @@ msgstr "Er sieht wirklich ein bisschen besser aus."
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "Eine Kerze in einer Radmutter. Die ganze B-Schicht hat die Karte unterschrieben. Zu Hause gibt es einen richtigen Kuchen, steht da."
+
+#: data/planets/ochre/robots_character.json:traits.two_suns.text
+msgid "Can't decide which sun to look at."
+msgstr "Kann sich nicht für eine der beiden Sonnen entscheiden."
+
+#: data/planets/ochre/robots_character.json:traits.heaps.text
+msgid "Makes the neatest heaps on Ochre."
+msgstr "Macht die ordentlichsten Haufen auf Ochre."
+
+#: data/planets/ochre/robots_character.json:traits.grit.text
+msgid "Hates sand. Works in sand."
+msgstr "Hasst Sand. Arbeitet im Sand."
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -35269,6 +35337,14 @@ msgstr "An die Tagschicht, von der Nachtschicht: eine Lampe voll winziger Löche
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "Ein Päckchen, noch verschnürt. Das Team hat es nicht mal geschüttelt."
+
+#: data/planets/rime/robots_character.json:traits.cold.text
+msgid "Never quite warm."
+msgstr "Wird nie richtig warm."
+
+#: data/planets/rime/robots_character.json:traits.wary.text
+msgid "Doesn't trust the ice."
+msgstr "Traut dem Eis nicht."
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -37041,6 +37117,10 @@ msgstr "Foto: Seeschwalbe"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "Sie stand gerade lange genug in der Luft. Das nächste Bild zeigt nur Wasser."
+
+#: data/planets/tidewell/robots_character.json:traits.listener.text
+msgid "Stops to listen to the sea."
+msgstr "Bleibt stehen, um dem Meer zuzuhören."
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"

@@ -27252,6 +27252,58 @@ msgstr ""
 msgid "I hope it packed a spare key."
 msgstr "[Î ĥôþé îţ þàçķéð à šþàŕé ķéý. ~~~~~~~]"
 
+#: data/robot_character.json:traits.sky.text
+msgid "Always looks up."
+msgstr "[Àļŵàýš ļôôķš ûþ. ~~~]"
+
+#: data/robot_character.json:traits.wary.text
+msgid "Doesn't trust puddles."
+msgstr "[Ðôéšñ'ţ ţŕûšţ þûððļéš. ~~~~~]"
+
+#: data/robot_character.json:traits.shadow.text
+msgid "Likes to walk behind you."
+msgstr "[Ļîķéš ţô ŵàļķ béĥîñð ýôû. ~~~~~~]"
+
+#: data/robot_character.json:traits.tidy.text
+msgid "Can't leave a thing crooked."
+msgstr "[Çàñ'ţ ļéàvé à ţĥîñĝ çŕôôķéð. ~~~~~~~]"
+
+#: data/robot_character.json:traits.twice.text
+msgid "Waves twice, to be sure."
+msgstr "[Ŵàvéš ţŵîçé, ţô bé šûŕé. ~~~~~]"
+
+#: data/robot_character.json:traits.napper.text
+msgid "Naps standing up."
+msgstr "[Ñàþš šţàñðîñĝ ûþ. ~~~]"
+
+#: data/robot_character.json:traits.aloof.text
+msgid "Never nods back."
+msgstr "[Ñévéŕ ñôðš bàçķ. ~~~]"
+
+#: data/robot_character.json:traits.counter.text
+msgid "Counts everything. Loses count."
+msgstr "[Çôûñţš évéŕýţĥîñĝ. Ļôšéš çôûñţ. ~~~~~~~~]"
+
+#: data/robot_character.json:traits.dancer.text
+msgid "Sways to a tune nobody else hears."
+msgstr "[Šŵàýš ţô à ţûñé ñôbôðý éļšé ĥéàŕš. ~~~~~~~~~]"
+
+#: data/robot_character.json:traits.jumpy.text
+msgid "Jumps when you come close. Hopes you didn't see."
+msgstr "[Ĵûmþš ŵĥéñ ýôû çômé çļôšé. Ĥôþéš ýôû ðîðñ'ţ šéé. ~~~~~~~~~~~~~~]"
+
+#: data/robot_character.json:traits.proud.text
+msgid "Admires its own work."
+msgstr "[Àðmîŕéš îţš ôŵñ ŵôŕķ. ~~~~]"
+
+#: data/robot_character.json:traits.checker.text
+msgid "Always looks back once more."
+msgstr "[Àļŵàýš ļôôķš bàçķ ôñçé môŕé. ~~~~~~~]"
+
+#: data/robot_character.json:traits.spinner.text
+msgid "Turns right round when a hex is done."
+msgstr "[Ţûŕñš ŕîĝĥţ ŕôûñð ŵĥéñ à ĥéx îš ðôñé. ~~~~~~~~~~]"
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr "[Çĥàššîš ~]"
@@ -32127,6 +32179,10 @@ msgstr "[Ţĥé çôûñţîñĝ ŕôbôţ ĝôţ ļôšţ îñ à ĝàŕðéñ 
 msgid "Anvil is clean, and nobody is counting."
 msgstr "[Àñvîļ îš çļéàñ, àñð ñôbôðý îš çôûñţîñĝ. ~~~~~~~~~~~]"
 
+#: data/planets/anvil/robots_character.json:traits.hammers.text
+msgid "Still listens for the shift bell."
+msgstr "[Šţîļļ ļîšţéñš ƒôŕ ţĥé šĥîƒţ béļļ. ~~~~~~~~~]"
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "[Çļéàñ 3 ĥéxéš ôñ Àñvîļ ~~~~~]"
@@ -33554,6 +33610,18 @@ msgstr "[Îţ ðôéš ļôôķ à bîţ béţţéŕ. ~~~~~~]"
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
 msgstr "[À çàñðļé îñ à ŵĥééļ ñûţ. Ţĥé çàŕð îš šîĝñéð bý àļļ ôƒ B šĥîƒţ. Îţ šàýš ţĥéŕé ŵîļļ bé à ŕéàļ çàķé àţ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/robots_character.json:traits.two_suns.text
+msgid "Can't decide which sun to look at."
+msgstr "[Çàñ'ţ ðéçîðé ŵĥîçĥ šûñ ţô ļôôķ àţ. ~~~~~~~~~]"
+
+#: data/planets/ochre/robots_character.json:traits.heaps.text
+msgid "Makes the neatest heaps on Ochre."
+msgstr "[Màķéš ţĥé ñéàţéšţ ĥéàþš ôñ Ôçĥŕé. ~~~~~~~~~]"
+
+#: data/planets/ochre/robots_character.json:traits.grit.text
+msgid "Hates sand. Works in sand."
+msgstr "[Ĥàţéš šàñð. Ŵôŕķš îñ šàñð. ~~~~~~]"
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -35266,6 +35334,14 @@ msgstr "[Ţô ţĥé ðàý šĥîƒţ, ƒŕôm ţĥé ñîĝĥţ šĥîƒţ: à
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
 msgstr "[Ôñé þàŕçéļ, šţîļļ ţîéð. Ţĥé çŕéŵ ðîðñ'ţ évéñ šĥàķé îţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/robots_character.json:traits.cold.text
+msgid "Never quite warm."
+msgstr "[Ñévéŕ qûîţé ŵàŕm. ~~~]"
+
+#: data/planets/rime/robots_character.json:traits.wary.text
+msgid "Doesn't trust the ice."
+msgstr "[Ðôéšñ'ţ ţŕûšţ ţĥé îçé. ~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -37038,6 +37114,10 @@ msgstr "[Þĥôţô: Šéà Ţéŕñ ~~]"
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "[Îţ ĥûñĝ îñ ţĥé àîŕ ĵûšţ ļôñĝ éñôûĝĥ. Ţĥé ñéxţ þîçţûŕé îš ôñļý ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/robots_character.json:traits.listener.text
+msgid "Stops to listen to the sea."
+msgstr "[Šţôþš ţô ļîšţéñ ţô ţĥé šéà. ~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"

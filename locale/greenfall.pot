@@ -26577,6 +26577,58 @@ msgstr ""
 msgid "I hope it packed a spare key."
 msgstr ""
 
+#: data/robot_character.json:traits.sky.text
+msgid "Always looks up."
+msgstr ""
+
+#: data/robot_character.json:traits.wary.text
+msgid "Doesn't trust puddles."
+msgstr ""
+
+#: data/robot_character.json:traits.shadow.text
+msgid "Likes to walk behind you."
+msgstr ""
+
+#: data/robot_character.json:traits.tidy.text
+msgid "Can't leave a thing crooked."
+msgstr ""
+
+#: data/robot_character.json:traits.twice.text
+msgid "Waves twice, to be sure."
+msgstr ""
+
+#: data/robot_character.json:traits.napper.text
+msgid "Naps standing up."
+msgstr ""
+
+#: data/robot_character.json:traits.aloof.text
+msgid "Never nods back."
+msgstr ""
+
+#: data/robot_character.json:traits.counter.text
+msgid "Counts everything. Loses count."
+msgstr ""
+
+#: data/robot_character.json:traits.dancer.text
+msgid "Sways to a tune nobody else hears."
+msgstr ""
+
+#: data/robot_character.json:traits.jumpy.text
+msgid "Jumps when you come close. Hopes you didn't see."
+msgstr ""
+
+#: data/robot_character.json:traits.proud.text
+msgid "Admires its own work."
+msgstr ""
+
+#: data/robot_character.json:traits.checker.text
+msgid "Always looks back once more."
+msgstr ""
+
+#: data/robot_character.json:traits.spinner.text
+msgid "Turns right round when a hex is done."
+msgstr ""
+
 #: data/robot_parts.json:slots[chassis].name
 msgid "Chassis"
 msgstr ""
@@ -31357,6 +31409,10 @@ msgstr ""
 msgid "Anvil is clean, and nobody is counting."
 msgstr ""
 
+#: data/planets/anvil/robots_character.json:traits.hammers.text
+msgid "Still listens for the shift bell."
+msgstr ""
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr ""
@@ -32783,6 +32839,18 @@ msgstr ""
 
 #: data/planets/ochre/odd_finds.json:finds[birthday_nut].line
 msgid "A candle in a wheel nut. The card is signed by all of B shift. It says there will be a real cake at home."
+msgstr ""
+
+#: data/planets/ochre/robots_character.json:traits.two_suns.text
+msgid "Can't decide which sun to look at."
+msgstr ""
+
+#: data/planets/ochre/robots_character.json:traits.heaps.text
+msgid "Makes the neatest heaps on Ochre."
+msgstr ""
+
+#: data/planets/ochre/robots_character.json:traits.grit.text
+msgid "Hates sand. Works in sand."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
@@ -34483,6 +34551,14 @@ msgstr ""
 
 #: data/planets/rime/finds.json:finds[ri_star_present].hint
 msgid "One parcel, still tied. The crew didn't even shake it."
+msgstr ""
+
+#: data/planets/rime/robots_character.json:traits.cold.text
+msgid "Never quite warm."
+msgstr ""
+
+#: data/planets/rime/robots_character.json:traits.wary.text
+msgid "Doesn't trust the ice."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
@@ -36255,6 +36331,10 @@ msgstr ""
 
 #: data/planets/tidewell/fauna.json:species[tern].photo.desc
 msgid "It hung in the air just long enough. The next picture is only water."
+msgstr ""
+
+#: data/planets/tidewell/robots_character.json:traits.listener.text
+msgid "Stops to listen to the sea."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
