@@ -52,6 +52,9 @@ func _ready() -> void:
 	_note = _label(_root, HudReadable.PX_TITLE + 2, UITheme.CREAM)
 	_note.set_anchors_and_offsets_preset(Control.PRESET_HCENTER_WIDE)
 	_note.offset_top = -78.0
+	for l: Label in [_big, _note]:  # over the world, with no panel behind them
+		l.add_theme_constant_override("outline_size", 8)
+		l.add_theme_color_override("font_outline_color", Color(0.04, 0.07, 0.1, 0.85))
 	_arrow = Control.new()
 	_arrow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE

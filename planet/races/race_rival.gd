@@ -60,7 +60,7 @@ func setup(p_way: Way, p_ride: String, def: Dictionary, p_height: Callable) -> v
 			_body.add_child(_sled())
 		_robot = RobotVisual.new()
 		_robot.build(bot[0], bot[1])
-		_robot.position.y = 0.42 if ride == "sled" else 0.0
+		_robot.position.y = 0.8 if ride == "sled" else 0.0
 		_robot.scale = Vector3.ONE * (0.9 if ride == "sled" else 1.0)
 		_body.add_child(_robot)
 	if _robot._ground != null:
