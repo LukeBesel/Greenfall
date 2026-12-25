@@ -5,7 +5,7 @@ import birds as B
 from birds import bird, cone_bill, lerp3, rgb
 from birds_town import fly
 from fur import fill
-from sculpt import fbm, mix, sstep
+from sculpt import fbm, mix, noise, sstep
 
 
 def solid(col, under=None, tip=None, at=0.8):
@@ -353,4 +353,33 @@ def duckling():
 	return bird(d)
 
 
-SPECS = {f.__name__: f for f in (gull, gull_fly, hooded_gull, hooded_gull_fly, tern, tern_fly, oystercatcher, oystercatcher_fly, duck, duck_hen, duck_fly, duckling)}
+def tern_chick():
+	"""Tern Rocks' broods (planet/planets/tidewell/outer_props.gd): speckled down, a short pointed bill."""
+	buff, spot, pale = rgb("9c8260"), rgb("33281d"), rgb("c9b999")
+
+	def coat(M):
+		q, ang, p = M["hq"], M["ang"], M["p"]
+		s = sstep(0.60, 0.68, noise(p, 150, 9)) * 0.9
+		c = mix(fill(p, buff), spot, s * sstep(2.3, 1.7, ang))
+		c = mix(c, pale, sstep(1.7, 2.4, ang))
+		h = mix(fill(p, buff * 1.05), spot, sstep(0.60, 0.68, noise(p, 210, 4)) * sstep(-0.1, 0.25, q[:, 1]))
+		h = mix(h, pale, sstep(0.0, -0.45, q[:, 1]) * 0.8)
+		return mix(c, h, M["head"])
+	d = _duck(True)
+	d.pop("scale")
+	d.pop("feather")
+	d = {**d, "id": "tern_chick", "voxel": 0.0011, "tris": 1500, "tex": 512, "k": 0.010, "coat": coat, "tile": 0.0, "relief": 0.0, "barb": 0.0013,
+		"body": ([(0.0340, -0.0290), (0.0300, -0.0060), (0.0310, 0.0180), (0.0360, 0.0370)], [0.0270, 0.0325, 0.0300, 0.0130]), "flat": (1.04, 0.98),
+		"neck": ([(0.0420, -0.0280), (0.0600, -0.0340), (0.0710, -0.0360)], [0.0250, 0.0215, 0.0205]), "pivot": (0.046, -0.032), "neck_r": 0.015,
+		"head": ((0.0850, -0.0400), (0.0225, 0.0215, 0.0240)), "face": [((0.0085, 0.0795, -0.0490), (0.0120, 0.0115, 0.0130))],
+		"bill": [([(0.0815, -0.0590), (0.0805, -0.0700), (0.0785, -0.0800), (0.0770, -0.0850)], [0.0060, 0.0044, 0.0024, 0.0009], (0.85, 1.0))],
+		"bill_col": lambda M, bl: (mix(fill(M["p"], rgb("b5512a")), rgb("1c1614"), sstep(0.66, 0.80, bl[0])), np.zeros(len(M["p"]))),
+		"eye": {"at": (0.0190, 0.0890, -0.0480), "r": 0.0037, "iris": "120c0a"},
+		"fold": {"a": (0.0300, 0.0420, -0.0080), "b": (0.0275, 0.0380, 0.0210), "thick": 0.0070, "deep": 0.0110, "k": 0.004, "tip": 0.006, "w": 0.0050, "n": 1}, "folded": lambda M, s, t, f: mix(fill(M["p"], buff * 0.85), spot, sstep(0.58, 0.66, noise(M["p"], 170, 21))), "foldf": solid(buff * 0.8),
+		"tail": {"at": (0.0370, 0.0360), "len": 0.012, "w": 0.0070, "n": 3, "spread": 12, "up": 20, "root_w": 0.0040}, "rect": solid(buff * 0.8)}
+	if "leg_col" in d:
+		d["leg_col"] = rgb("a84f26")
+	return bird(d)
+
+
+SPECS = {f.__name__: f for f in (gull, gull_fly, hooded_gull, hooded_gull_fly, tern, tern_fly, oystercatcher, oystercatcher_fly, duck, duck_hen, duck_fly, duckling, tern_chick)}

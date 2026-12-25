@@ -187,6 +187,18 @@ static func dress(mat: ShaderMaterial, m: Mesh, id: String = "") -> void:
 		mat.set_shader_parameter("wave", 0.022)
 
 
+## For one that stands alone and still, outside a MultiMesh (fauna.gdshader reads its pose from there).
+static func still(m: Mesh) -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.roughness = 0.8
+	if m != null and m.has_meta("col"):
+		mat.albedo_texture = m.get_meta("col")
+	else:
+		mat.vertex_color_use_as_albedo = true
+		mat.vertex_color_is_srgb = true
+	return mat
+
+
 ## The mesh with its skin's colours put into the vertices, for a place that draws it with a plain
 ## vertex-colour material (the museum's photos). Any other mesh comes back as it is.
 static func painted(m: Mesh) -> Mesh:
