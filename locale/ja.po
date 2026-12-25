@@ -2485,35 +2485,35 @@ msgstr "メモを読む"
 msgid "push the block"
 msgstr "ブロックを押す"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "ring the camp bell"
 msgstr "キャンプの鐘を鳴らす"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "take back the last push"
 msgstr "最後のひと押しを取り消す"
 
-#: planet/planets/rime/tales/hall.gd:706
+#: planet/planets/rime/tales/hall.gd:718
 msgid "light the lamp"
 msgstr "ランプをともす"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "read the guest book"
 msgstr "ゲストブックを読む"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "sit down at the table"
 msgstr "テーブルにつく"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "THE GUEST BOOK"
 msgstr "ゲストブック"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "Midwinter at Lantern Lake"
 msgstr "ランタン湖の真冬"
 
-#: planet/planets/rime/tales/hall.gd:848
+#: planet/planets/rime/tales/hall.gd:860
 msgid "A NOTE ON THE CRATE"
 msgstr "木箱の上のメモ"
 
@@ -6512,11 +6512,11 @@ msgstr "E   作業台を開く"
 msgid "E   Fix the workbench"
 msgstr "E   作業台を直す"
 
-#: scenes/slice_orbit.gd:1325
+#: scenes/slice_orbit.gd:1329
 msgid "The radio is by the workbench now, out of the way."
 msgstr "ラジオを作業台のそばに移した。もう邪魔にならない。"
 
-#: scenes/slice_orbit.gd:1474 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1478 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"
 
@@ -8763,35 +8763,35 @@ msgstr "%sで見つけたものは、これですべて博物館に収まった�
 msgid "Every plinth is full. The Museum is complete."
 msgstr "すべての台座が埋まった。博物館の完成だ。"
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "着陸パッドのそばに、博物館を建てる場所があるよ、Lumi。"
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "Somewhere for all the things you kept."
 msgstr "きみが取っておいたものすべての居場所だ。"
 
-#: systems/museum_guide.gd:22
+#: systems/museum_guide.gd:24
 msgid "Build the Museum"
 msgstr "博物館を建てよう"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:25
 msgid "A place for everything Lumi found on this planet."
 msgstr "Lumiがこの惑星で見つけたすべての居場所。"
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "There is room for all of it here, Lumi."
 msgstr "ここなら全部入るよ、Lumi。"
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "All five worlds, under one roof."
 msgstr "5つの世界が、ひとつ屋根の下にそろう。"
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:27
 msgid "Room for everything Lumi found on all five planets."
 msgstr "Lumiが5つの惑星で見つけたすべてを収める場所。"
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:28
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%sのホームベースに、専用の博物館を建てられるようになった。"
 
@@ -30082,6 +30082,110 @@ msgstr "ローズゴールド"
 #: data/telescope.json:desc
 msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
 msgstr "高性能な望遠鏡をそなえた小さな天文台。訪れたほかの星をながめて、そこで働くクルーのようすを見られる。"
+
+#: data/town_clock.json:say.hello.text
+msgid "The crew put the old town clock back on its feet. Four small figures are missing."
+msgstr "クルーが古い街の時計を立て直したよ。小さな人形が4つ足りないみたい。"
+
+#: data/town_clock.json:say.look.prompt
+msgid "Look at the old clock"
+msgstr "古い時計を見る"
+
+#: data/town_clock.json:say.under.text
+msgid "It is under the trash there."
+msgstr "そこのゴミの下にあるよ。"
+
+#: data/town_clock.json:say.done.text
+msgid "Listen! Bellford knows what time it is again."
+msgstr "聞いて！Bellfordに時間がもどってきたよ。"
+
+#: data/town_clock.json:say.runs.toast
+msgid "The town clock is running again. Its four figures take turns through the day."
+msgstr "街の時計がまた動きだした。4つの人形が一日を順番にめぐる。"
+
+#: data/town_clock.json:say.listen.prompt
+msgid "Listen to the clock"
+msgstr "時計の音を聞く"
+
+#: data/town_clock.json:figures[milk].prompt
+msgid "Pick up the tin milk bottle"
+msgstr "ブリキの牛乳びんを拾う"
+
+#: data/town_clock.json:figures[milk].final_prompt
+msgid "Put the milk bottle back"
+msgstr "牛乳びんを元にもどす"
+
+#: data/town_clock.json:figures[milk].hint
+msgid "The rooster on top points to the milk bottle, about %d m away."
+msgstr "てっぺんの風見鶏が牛乳びんを指している。約%d m先。"
+
+#: data/town_clock.json:figures[milk].text
+msgid "A tin milk bottle from the old town clock. It came round every morning."
+msgstr "古い街の時計についていたブリキの牛乳びん。毎朝、顔を出していた。"
+
+#: data/town_clock.json:figures[milk].caption
+msgid "The milk bottle is out. Good morning, Bellford."
+msgstr "牛乳びんの番だ。おはよう、Bellford。"
+
+#: data/town_clock.json:figures[sun].prompt
+msgid "Pick up the brass sun"
+msgstr "真ちゅうの太陽を拾う"
+
+#: data/town_clock.json:figures[sun].final_prompt
+msgid "Put the brass sun back"
+msgstr "真ちゅうの太陽を元にもどす"
+
+#: data/town_clock.json:figures[sun].hint
+msgid "The rooster on top points to the brass sun, about %d m away."
+msgstr "てっぺんの風見鶏が真ちゅうの太陽を指している。約%d m先。"
+
+#: data/town_clock.json:figures[sun].text
+msgid "A brass sun from the old town clock. It came round at noon."
+msgstr "古い街の時計についていた真ちゅうの太陽。お昼に顔を出していた。"
+
+#: data/town_clock.json:figures[sun].caption
+msgid "The brass sun is out. It is the middle of the day."
+msgstr "真ちゅうの太陽の番だ。ちょうど昼どき。"
+
+#: data/town_clock.json:figures[kettle].prompt
+msgid "Pick up the red kettle"
+msgstr "赤いやかんを拾う"
+
+#: data/town_clock.json:figures[kettle].final_prompt
+msgid "Put the red kettle back"
+msgstr "赤いやかんを元にもどす"
+
+#: data/town_clock.json:figures[kettle].hint
+msgid "The rooster on top points to the red kettle, about %d m away."
+msgstr "てっぺんの風見鶏が赤いやかんを指している。約%d m先。"
+
+#: data/town_clock.json:figures[kettle].text
+msgid "A red kettle from the old town clock. It came round when work was done."
+msgstr "古い街の時計についていた赤いやかん。仕事が終わるころに顔を出していた。"
+
+#: data/town_clock.json:figures[kettle].caption
+msgid "The red kettle is out. Time to sit down for a while."
+msgstr "赤いやかんの番だ。すわってひと休みしよう。"
+
+#: data/town_clock.json:figures[moon].prompt
+msgid "Pick up the silver moon"
+msgstr "銀の月を拾う"
+
+#: data/town_clock.json:figures[moon].final_prompt
+msgid "Put the silver moon back"
+msgstr "銀の月を元にもどす"
+
+#: data/town_clock.json:figures[moon].hint
+msgid "The rooster on top points to the silver moon, about %d m away."
+msgstr "てっぺんの風見鶏が銀の月を指している。約%d m先。"
+
+#: data/town_clock.json:figures[moon].text
+msgid "A silver moon from the old town clock. It came round at bedtime."
+msgstr "古い街の時計についていた銀の月。寝る時間に顔を出していた。"
+
+#: data/town_clock.json:figures[moon].caption
+msgid "The silver moon is out. Sleep well, Bellford."
+msgstr "銀の月の番だ。おやすみ、Bellford。"
 
 #: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
 #: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt

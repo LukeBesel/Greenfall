@@ -2485,35 +2485,35 @@ msgstr "leer la nota"
 msgid "push the block"
 msgstr "empujar el bloque"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "ring the camp bell"
 msgstr "tocar la campana del campamento"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "take back the last push"
 msgstr "deshacer el último empujón"
 
-#: planet/planets/rime/tales/hall.gd:706
+#: planet/planets/rime/tales/hall.gd:718
 msgid "light the lamp"
 msgstr "encender la lámpara"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "read the guest book"
 msgstr "leer el libro de visitas"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "sit down at the table"
 msgstr "sentarse a la mesa"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "THE GUEST BOOK"
 msgstr "EL LIBRO DE VISITAS"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "Midwinter at Lantern Lake"
 msgstr "Solsticio de invierno en el Lago de los Faroles"
 
-#: planet/planets/rime/tales/hall.gd:848
+#: planet/planets/rime/tales/hall.gd:860
 msgid "A NOTE ON THE CRATE"
 msgstr "UNA NOTA SOBRE LA CAJA"
 
@@ -6521,11 +6521,11 @@ msgstr "E   Abrir el banco de trabajo"
 msgid "E   Fix the workbench"
 msgstr "E   Arreglar el banco de trabajo"
 
-#: scenes/slice_orbit.gd:1325
+#: scenes/slice_orbit.gd:1329
 msgid "The radio is by the workbench now, out of the way."
 msgstr "La radio está ahora junto al banco de trabajo, donde no estorba."
 
-#: scenes/slice_orbit.gd:1474 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1478 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."
 
@@ -8786,35 +8786,35 @@ msgstr "Todos los hallazgos de %s están en el Museo."
 msgid "Every plinth is full. The Museum is complete."
 msgstr "Todos los pedestales están llenos. El Museo está completo."
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "Hay sitio para un museo junto a la plataforma, Lumi."
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "Somewhere for all the things you kept."
 msgstr "Un lugar para todo lo que has guardado."
 
-#: systems/museum_guide.gd:22
+#: systems/museum_guide.gd:24
 msgid "Build the Museum"
 msgstr "Construye el Museo"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:25
 msgid "A place for everything Lumi found on this planet."
 msgstr "Un lugar para lo que Lumi encontró en este planeta."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "There is room for all of it here, Lumi."
 msgstr "Aquí hay sitio para todo, Lumi."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "All five worlds, under one roof."
 msgstr "Los cinco mundos, bajo un mismo techo."
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:27
 msgid "Room for everything Lumi found on all five planets."
 msgstr "Sitio para todo lo que Lumi encontró en los cinco planetas."
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:28
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s ya puede tener su propio museo, en su base principal."
 
@@ -30116,6 +30116,110 @@ msgstr "Oro rosa"
 #: data/telescope.json:desc
 msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
 msgstr "Una pequeña cúpula de observatorio con un potente telescopio. Mira los otros mundos que has visitado y observa trabajar allí a tus equipos."
+
+#: data/town_clock.json:say.hello.text
+msgid "The crew put the old town clock back on its feet. Four small figures are missing."
+msgstr "El equipo ha vuelto a poner en pie el viejo reloj del pueblo. Faltan cuatro figuritas."
+
+#: data/town_clock.json:say.look.prompt
+msgid "Look at the old clock"
+msgstr "Mirar el viejo reloj"
+
+#: data/town_clock.json:say.under.text
+msgid "It is under the trash there."
+msgstr "Está ahí, debajo de la basura."
+
+#: data/town_clock.json:say.done.text
+msgid "Listen! Bellford knows what time it is again."
+msgstr "¡Escucha! Bellford vuelve a saber qué hora es."
+
+#: data/town_clock.json:say.runs.toast
+msgid "The town clock is running again. Its four figures take turns through the day."
+msgstr "El reloj del pueblo vuelve a funcionar. Sus cuatro figuras se turnan durante el día."
+
+#: data/town_clock.json:say.listen.prompt
+msgid "Listen to the clock"
+msgstr "Escuchar el reloj"
+
+#: data/town_clock.json:figures[milk].prompt
+msgid "Pick up the tin milk bottle"
+msgstr "Recoger la botella de leche de hojalata"
+
+#: data/town_clock.json:figures[milk].final_prompt
+msgid "Put the milk bottle back"
+msgstr "Volver a poner la botella de leche"
+
+#: data/town_clock.json:figures[milk].hint
+msgid "The rooster on top points to the milk bottle, about %d m away."
+msgstr "El gallo de arriba señala la botella de leche, a unos %d m."
+
+#: data/town_clock.json:figures[milk].text
+msgid "A tin milk bottle from the old town clock. It came round every morning."
+msgstr "Una botella de leche de hojalata del viejo reloj. Salía cada mañana."
+
+#: data/town_clock.json:figures[milk].caption
+msgid "The milk bottle is out. Good morning, Bellford."
+msgstr "Ha salido la botella de leche. Buenos días, Bellford."
+
+#: data/town_clock.json:figures[sun].prompt
+msgid "Pick up the brass sun"
+msgstr "Recoger el sol de latón"
+
+#: data/town_clock.json:figures[sun].final_prompt
+msgid "Put the brass sun back"
+msgstr "Volver a poner el sol de latón"
+
+#: data/town_clock.json:figures[sun].hint
+msgid "The rooster on top points to the brass sun, about %d m away."
+msgstr "El gallo de arriba señala el sol de latón, a unos %d m."
+
+#: data/town_clock.json:figures[sun].text
+msgid "A brass sun from the old town clock. It came round at noon."
+msgstr "Un sol de latón del viejo reloj. Salía a mediodía."
+
+#: data/town_clock.json:figures[sun].caption
+msgid "The brass sun is out. It is the middle of the day."
+msgstr "Ha salido el sol de latón. Es pleno día."
+
+#: data/town_clock.json:figures[kettle].prompt
+msgid "Pick up the red kettle"
+msgstr "Recoger la tetera roja"
+
+#: data/town_clock.json:figures[kettle].final_prompt
+msgid "Put the red kettle back"
+msgstr "Volver a poner la tetera roja"
+
+#: data/town_clock.json:figures[kettle].hint
+msgid "The rooster on top points to the red kettle, about %d m away."
+msgstr "El gallo de arriba señala la tetera roja, a unos %d m."
+
+#: data/town_clock.json:figures[kettle].text
+msgid "A red kettle from the old town clock. It came round when work was done."
+msgstr "Una tetera roja del viejo reloj. Salía cuando terminaba el trabajo."
+
+#: data/town_clock.json:figures[kettle].caption
+msgid "The red kettle is out. Time to sit down for a while."
+msgstr "Ha salido la tetera roja. Es hora de sentarse un rato."
+
+#: data/town_clock.json:figures[moon].prompt
+msgid "Pick up the silver moon"
+msgstr "Recoger la luna de plata"
+
+#: data/town_clock.json:figures[moon].final_prompt
+msgid "Put the silver moon back"
+msgstr "Volver a poner la luna de plata"
+
+#: data/town_clock.json:figures[moon].hint
+msgid "The rooster on top points to the silver moon, about %d m away."
+msgstr "El gallo de arriba señala la luna de plata, a unos %d m."
+
+#: data/town_clock.json:figures[moon].text
+msgid "A silver moon from the old town clock. It came round at bedtime."
+msgstr "Una luna de plata del viejo reloj. Salía a la hora de dormir."
+
+#: data/town_clock.json:figures[moon].caption
+msgid "The silver moon is out. Sleep well, Bellford."
+msgstr "Ha salido la luna de plata. Que descanses, Bellford."
 
 #: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
 #: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt

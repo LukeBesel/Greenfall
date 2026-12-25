@@ -2485,35 +2485,35 @@ msgstr "den Zettel lesen"
 msgid "push the block"
 msgstr "den Block schieben"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "ring the camp bell"
 msgstr "die Lagerglocke läuten"
 
-#: planet/planets/rime/tales/hall.gd:548
+#: planet/planets/rime/tales/hall.gd:560
 msgid "take back the last push"
 msgstr "den letzten Schub zurücknehmen"
 
-#: planet/planets/rime/tales/hall.gd:706
+#: planet/planets/rime/tales/hall.gd:718
 msgid "light the lamp"
 msgstr "die Lampe anzünden"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "read the guest book"
 msgstr "das Gästebuch lesen"
 
-#: planet/planets/rime/tales/hall.gd:736
+#: planet/planets/rime/tales/hall.gd:748
 msgid "sit down at the table"
 msgstr "an den Tisch setzen"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "THE GUEST BOOK"
 msgstr "DAS GÄSTEBUCH"
 
-#: planet/planets/rime/tales/hall.gd:747
+#: planet/planets/rime/tales/hall.gd:759
 msgid "Midwinter at Lantern Lake"
 msgstr "Mittwinter am Laternensee"
 
-#: planet/planets/rime/tales/hall.gd:848
+#: planet/planets/rime/tales/hall.gd:860
 msgid "A NOTE ON THE CRATE"
 msgstr "EIN ZETTEL AUF DER KISTE"
 
@@ -6521,11 +6521,11 @@ msgstr "E   Werkbank öffnen"
 msgid "E   Fix the workbench"
 msgstr "E   Werkbank reparieren"
 
-#: scenes/slice_orbit.gd:1325
+#: scenes/slice_orbit.gd:1329
 msgid "The radio is by the workbench now, out of the way."
 msgstr "Das Radio steht jetzt neben der Werkbank, da stört es nicht."
 
-#: scenes/slice_orbit.gd:1474 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1478 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "Werkbank repariert! Drück dort %s, um Upgrades zu kaufen."
 
@@ -8786,35 +8786,35 @@ msgstr "Alle Funde von %s sind im Museum."
 msgid "Every plinth is full. The Museum is complete."
 msgstr "Jeder Sockel ist besetzt. Das Museum ist vollständig."
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "There is room for a museum by the pad, Lumi."
 msgstr "Neben dem Landeplatz ist Platz für ein Museum, Lumi."
 
-#: systems/museum_guide.gd:21
+#: systems/museum_guide.gd:23
 msgid "Somewhere for all the things you kept."
 msgstr "Ein Ort für alles, was du aufgehoben hast."
 
-#: systems/museum_guide.gd:22
+#: systems/museum_guide.gd:24
 msgid "Build the Museum"
 msgstr "Das Museum bauen"
 
-#: systems/museum_guide.gd:23
+#: systems/museum_guide.gd:25
 msgid "A place for everything Lumi found on this planet."
 msgstr "Ein Ort für alles, was Lumi auf diesem Planeten fand."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "There is room for all of it here, Lumi."
 msgstr "Hier ist Platz für alles, Lumi."
 
-#: systems/museum_guide.gd:24
+#: systems/museum_guide.gd:26
 msgid "All five worlds, under one roof."
 msgstr "Alle fünf Welten unter einem Dach."
 
-#: systems/museum_guide.gd:25
+#: systems/museum_guide.gd:27
 msgid "Room for everything Lumi found on all five planets."
 msgstr "Platz für alles, was Lumi auf allen fünf Planeten gefunden hat."
 
-#: systems/museum_guide.gd:26
+#: systems/museum_guide.gd:28
 msgid "%s can have a museum of its own now, at its home base."
 msgstr "%s kann jetzt ein eigenes Museum bekommen, an der Heimatbasis."
 
@@ -30116,6 +30116,110 @@ msgstr "Roségold"
 #: data/telescope.json:desc
 msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
 msgstr "Eine kleine Sternwarte mit starken Linsen. Schau zu den anderen Welten, die du besucht hast, und sieh deinen Teams dort bei der Arbeit zu."
+
+#: data/town_clock.json:say.hello.text
+msgid "The crew put the old town clock back on its feet. Four small figures are missing."
+msgstr "Die Crew hat die alte Stadtuhr wieder aufgestellt. Vier kleine Figuren fehlen."
+
+#: data/town_clock.json:say.look.prompt
+msgid "Look at the old clock"
+msgstr "Die alte Uhr ansehen"
+
+#: data/town_clock.json:say.under.text
+msgid "It is under the trash there."
+msgstr "Die Figur liegt dort unter dem Müll."
+
+#: data/town_clock.json:say.done.text
+msgid "Listen! Bellford knows what time it is again."
+msgstr "Hör mal! Bellford weiß wieder, wie spät es ist."
+
+#: data/town_clock.json:say.runs.toast
+msgid "The town clock is running again. Its four figures take turns through the day."
+msgstr "Die Stadtuhr geht wieder. Ihre vier Figuren wechseln sich über den Tag ab."
+
+#: data/town_clock.json:say.listen.prompt
+msgid "Listen to the clock"
+msgstr "Der Uhr zuhören"
+
+#: data/town_clock.json:figures[milk].prompt
+msgid "Pick up the tin milk bottle"
+msgstr "Die Milchflasche aus Blech aufheben"
+
+#: data/town_clock.json:figures[milk].final_prompt
+msgid "Put the milk bottle back"
+msgstr "Die Milchflasche zurückstellen"
+
+#: data/town_clock.json:figures[milk].hint
+msgid "The rooster on top points to the milk bottle, about %d m away."
+msgstr "Der Hahn oben zeigt zur Milchflasche, etwa %d m entfernt."
+
+#: data/town_clock.json:figures[milk].text
+msgid "A tin milk bottle from the old town clock. It came round every morning."
+msgstr "Eine Milchflasche aus Blech von der alten Stadtuhr. Sie kam jeden Morgen heraus."
+
+#: data/town_clock.json:figures[milk].caption
+msgid "The milk bottle is out. Good morning, Bellford."
+msgstr "Die Milchflasche ist dran. Guten Morgen, Bellford."
+
+#: data/town_clock.json:figures[sun].prompt
+msgid "Pick up the brass sun"
+msgstr "Die Messingsonne aufheben"
+
+#: data/town_clock.json:figures[sun].final_prompt
+msgid "Put the brass sun back"
+msgstr "Die Messingsonne zurückstellen"
+
+#: data/town_clock.json:figures[sun].hint
+msgid "The rooster on top points to the brass sun, about %d m away."
+msgstr "Der Hahn oben zeigt zur Messingsonne, etwa %d m entfernt."
+
+#: data/town_clock.json:figures[sun].text
+msgid "A brass sun from the old town clock. It came round at noon."
+msgstr "Eine Messingsonne von der alten Stadtuhr. Sie kam mittags heraus."
+
+#: data/town_clock.json:figures[sun].caption
+msgid "The brass sun is out. It is the middle of the day."
+msgstr "Die Messingsonne ist dran. Es ist mitten am Tag."
+
+#: data/town_clock.json:figures[kettle].prompt
+msgid "Pick up the red kettle"
+msgstr "Den roten Kessel aufheben"
+
+#: data/town_clock.json:figures[kettle].final_prompt
+msgid "Put the red kettle back"
+msgstr "Den roten Kessel zurückstellen"
+
+#: data/town_clock.json:figures[kettle].hint
+msgid "The rooster on top points to the red kettle, about %d m away."
+msgstr "Der Hahn oben zeigt zum roten Kessel, etwa %d m entfernt."
+
+#: data/town_clock.json:figures[kettle].text
+msgid "A red kettle from the old town clock. It came round when work was done."
+msgstr "Ein roter Kessel von der alten Stadtuhr. Er kam heraus, wenn Feierabend war."
+
+#: data/town_clock.json:figures[kettle].caption
+msgid "The red kettle is out. Time to sit down for a while."
+msgstr "Der rote Kessel ist dran. Zeit, sich ein wenig hinzusetzen."
+
+#: data/town_clock.json:figures[moon].prompt
+msgid "Pick up the silver moon"
+msgstr "Den Silbermond aufheben"
+
+#: data/town_clock.json:figures[moon].final_prompt
+msgid "Put the silver moon back"
+msgstr "Den Silbermond zurückstellen"
+
+#: data/town_clock.json:figures[moon].hint
+msgid "The rooster on top points to the silver moon, about %d m away."
+msgstr "Der Hahn oben zeigt zum Silbermond, etwa %d m entfernt."
+
+#: data/town_clock.json:figures[moon].text
+msgid "A silver moon from the old town clock. It came round at bedtime."
+msgstr "Ein Silbermond von der alten Stadtuhr. Er kam zur Schlafenszeit heraus."
+
+#: data/town_clock.json:figures[moon].caption
+msgid "The silver moon is out. Sleep well, Bellford."
+msgstr "Der Silbermond ist dran. Schlaf gut, Bellford."
 
 #: data/town_evenings.json:towns.landing_yard.prompt data/town_evenings.json:towns.garden_row.prompt data/town_evenings.json:towns.gantry_works.prompt
 #: data/town_evenings.json:towns.fairground.prompt data/town_evenings.json:towns.stack_works.prompt data/town_evenings.json:towns.crane_court.prompt

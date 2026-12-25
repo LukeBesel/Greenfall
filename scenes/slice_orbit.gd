@@ -1059,6 +1059,10 @@ func _build_hub_frame() -> void:
 		f.add_child(dc)
 		dc.setup(w)
 		return dc)
+	var pid: String = globe.site_manager.planet_id if globe.site_manager else ""
+	if PlanetHooks.has(pid, "hub"):
+		hub_frame.host("PlanetHub", func(f: HubFrame, hub: int) -> Node:  # what the planet puts at its own bases
+			return PlanetHooks.run(pid, "hub", f, {"planet": pid, "hub": hub, "world": w}))
 	w.set("eggs", hub_frame.node("EasterEggs") as EasterEggs)
 	w.set("outposts", hub_frame.node("Outposts") as Outposts)
 
