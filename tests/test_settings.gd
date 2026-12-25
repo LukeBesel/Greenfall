@@ -486,3 +486,13 @@ func test_a_key_the_player_chose_never_doubles_with_the_map() -> void:
 func _job_clash() -> InputEvent:
 	var ev := SphereCommand.job_binding(false)
 	return ev if ev and Settings.find_conflict("", ev) != "" else null
+
+
+## 1280x720 with the frame Windows 11 draws at 100 %, and the room its taskbar leaves.
+func test_a_window_too_tall_for_a_small_laptop_is_maximized() -> void:
+	assert_true(Settings.window_too_big(Vector2i(1296, 759), Vector2i(1366, 720)), "a 1366x768 screen")
+	assert_false(Settings.window_too_big(Vector2i(1296, 759), Vector2i(1920, 1032)), "a 1920x1080 screen keeps the window")
+	assert_false(Settings.window_too_big(Vector2i(1296, 759), Vector2i.ZERO), "an unknown screen changes nothing")
+	var code := FileAccess.get_file_as_string("res://autoload/Settings.gd").replace("\r", "")
+	assert_true(code.contains("\tapply_display()\n\tfit_window()\n"), "asked at the start")
+	assert_true(code.contains("window_set_mode(want)\n\t\tfit_window()"), "and back from the full screen")

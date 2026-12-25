@@ -259,6 +259,7 @@ func _ready() -> void:
 		_a11y_arg(a)
 	apply_language()
 	apply_display()
+	fit_window()
 	apply_ui_scale()
 	add_child(QualityProbe.new())  # [deck] first-play frame-time probe (steps a detected preset down)
 	ReadableUI.install(get_tree())  # [deck] font-size floor for every Label/Button; [a11y] Text size, colour-blind
@@ -1479,7 +1480,24 @@ func apply_display() -> void:
 	var is_full: bool = cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	if is_full != fullscreen:
 		DisplayServer.window_set_mode(want)
+		fit_window()  # back in a window: its title bar would be out of reach again
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
+
+
+## On a small laptop screen (1366x768) the window and its title bar are taller than the room above the taskbar:
+## the title bar with the X lay above the screen, out of reach. Such a window is maximized. Only the size the
+## game starts with: a size asked for on the command line or pulled by the player stays.
+func fit_window() -> void:
+	if DisplayServer.get_name() != "Windows" or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+	var usual := Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")), int(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	if DisplayServer.window_get_size() == usual and window_too_big(DisplayServer.window_get_size_with_decorations(), DisplayServer.screen_get_usable_rect().size):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+
+
+## An unknown room (0) says nothing.
+static func window_too_big(window: Vector2i, room: Vector2i) -> bool:
+	return room.x > 0 and room.y > 0 and (window.x > room.x or window.y > room.y)
 
 
 ## Re-applies the quality preset to every WorldEnvironment and shadowed sun under `root`
