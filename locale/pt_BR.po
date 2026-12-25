@@ -1703,7 +1703,7 @@ msgstr ""
 "\n"
 "Noite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Se alguém achar isto: terra, água, mudas, vidro. Eles sabem o que fazer."
 
-#: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Carga 42"
 

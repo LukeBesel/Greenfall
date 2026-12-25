@@ -1703,7 +1703,7 @@ msgstr ""
 "\n"
 "第 1,307 夜。列车编到一半。奉命留在桌前计数。如果有人找到这本子：土、水、树苗、玻璃。他们知道该怎么用。"
 
-#: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "第 42 车"
 

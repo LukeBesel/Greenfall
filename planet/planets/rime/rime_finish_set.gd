@@ -165,6 +165,8 @@ func _build() -> void:
 		return
 	_site = holder.get_child(0) as RimeHubSite
 	_bare_site()
+	if _site.cold != null:
+		_site.cold.at_once = true  # the snow on the lamps is there or gone at the cut, not seconds after it
 	if rehearsal:
 		await get_tree().process_frame
 		if not is_inside_tree():

@@ -1703,7 +1703,7 @@ msgstr ""
 "\n"
 "Nacht 1.307. Zug halb zusammengestellt. Soll am Schreibtisch bleiben und zählen. Falls das jemand findet: Erde, Wasser, Setzlinge, Glas. Sie wissen, was damit zu tun ist."
 
-#: planet/planets/ochre/hubs.gd:359 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Ladung 42"
 
