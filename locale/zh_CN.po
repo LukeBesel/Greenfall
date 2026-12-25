@@ -844,7 +844,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  生命"
 
 #: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
@@ -7675,15 +7675,15 @@ msgstr "%s清理完成。队伍在这里等你：%s。"
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s清理完成。队伍在停机坪旁等你。"
 
-#: story/treasures.gd:351 tools/walk_treasures.gd:179
+#: story/treasures.gd:370 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   捡起 CD"
 
-#: story/treasures.gd:352
+#: story/treasures.gd:371
 msgid "E   Pick up the %s"
 msgstr "E   捡起%s"
 
-#: story/treasures.gd:507 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:526 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "收藏新增：%s。在图鉴（{open_juno}）里查看。"
 
@@ -30493,7 +30493,7 @@ msgstr "萨姆的饭盒"
 msgid "Sam Okafor, B shift. If you eat my sandwich I will know."
 msgstr "萨姆·奥卡福，B 班。谁吃了我的三明治，我会知道的。"
 
-#: data/treasures.json:planets.ochre.treasures[lunch_tin].hint
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].hint data/planets/ochre/treasures.json:treasures[true_weight].hint
 msgid "Under the trash near Old Haul Depot."
 msgstr "在旧运输站附近的垃圾下面。"
 
@@ -30505,7 +30505,7 @@ msgstr "下井牌"
 msgid "Hang it on the board going down, take it off coming up. That's how they know you're out."
 msgstr "下井时挂到牌板上，上井时摘下来。这样他们就知道你出来了。"
 
-#: data/treasures.json:planets.ochre.treasures[shift_tally].hint
+#: data/treasures.json:planets.ochre.treasures[shift_tally].hint data/planets/ochre/treasures.json:treasures[seat_cushion].hint
 msgid "Under the trash at the Fallen Wheel."
 msgstr "在倒下的巨轮那里的垃圾下面。"
 
@@ -30517,7 +30517,7 @@ msgstr "防尘护目镜"
 msgid "Second sun's up at ten. Don't look at either of them."
 msgstr "第二个太阳十点升起。两个都别看。"
 
-#: data/treasures.json:planets.ochre.treasures[dust_goggles].hint
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].hint data/planets/ochre/treasures.json:treasures[patched_can].hint
 msgid "Under the trash at Spring Terraces."
 msgstr "在泉水梯田的垃圾下面。"
 
@@ -34808,7 +34808,7 @@ msgstr "桃罐头风车"
 msgid "Made from two tins of peaches. If it ever stops turning, wake me up."
 msgstr "用两个桃罐头做的。哪天它不转了，就叫醒我。"
 
-#: data/planets/ochre/treasures.json:treasures[peach_windmill].hint
+#: data/planets/ochre/treasures.json:treasures[peach_windmill].hint data/planets/ochre/treasures.json:treasures[bench_shell].hint
 msgid "Under the trash at Bench Cut."
 msgstr "在台阶采面的垃圾下面。"
 
@@ -34824,7 +34824,7 @@ msgstr "镜子煎蛋"
 msgid "Mirror nineteen fries an egg in nine seconds. Ten is too many."
 msgstr "十九号镜子九秒煎好一个蛋。十秒就过头了。"
 
-#: data/planets/ochre/treasures.json:treasures[mirror_egg].hint
+#: data/planets/ochre/treasures.json:treasures[mirror_egg].hint data/planets/ochre/treasures.json:treasures[two_sun_dial].hint
 msgid "Under the trash at Mirror Field."
 msgstr "在镜场的垃圾下面。"
 
@@ -34840,7 +34840,7 @@ msgstr "出餐铃"
 msgid "One ding means food's up. The truck outside always flashed his lights. He never ate a thing."
 msgstr "叮一声就是饭好了。外面那辆卡车每次都闪闪灯。他一口也没吃过。"
 
-#: data/planets/ochre/treasures.json:treasures[order_bell].hint
+#: data/planets/ochre/treasures.json:treasures[order_bell].hint data/planets/ochre/treasures.json:treasures[lizard_dish].hint
 msgid "Under the trash at Truck Stop OH-7."
 msgstr "在卡车驿站 OH-7 的垃圾下面。"
 
@@ -34856,7 +34856,7 @@ msgstr "炉工木鞋"
 msgid "The floor melted our boots, so we wore wood. You could hear the whole shift walking home."
 msgstr "地面把靴子都烫化了，我们就穿木头的。整个班下工走回家，老远都听得见。"
 
-#: data/planets/ochre/treasures.json:treasures[furnace_clogs].hint
+#: data/planets/ochre/treasures.json:treasures[furnace_clogs].hint data/planets/ochre/treasures.json:treasures[pour_marbles].hint
 msgid "Under the trash at Slag Dunes."
 msgstr "在矿渣沙丘的垃圾下面。"
 
@@ -34872,9 +34872,137 @@ msgstr "雨量计"
 msgid "Eleven years of nothing, then four drops. I drew a line so they'd believe me."
 msgstr "十一年什么都没有，然后来了四滴。我画了条线，免得他们不信。"
 
-#: data/planets/ochre/treasures.json:treasures[rain_gauge].hint
+#: data/planets/ochre/treasures.json:treasures[rain_gauge].hint data/planets/ochre/treasures.json:treasures[glass_boat].hint
 msgid "Under the trash at Sun-Glass Flats."
 msgstr "在日光玻璃平原的垃圾下面。"
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].owner
+msgid "The weighbridge clerk"
+msgstr "地磅记录员"
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].name
+msgid "True Weight"
+msgstr "标准砝码"
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].note
+msgid "Every morning I put this on the big scale first. In twenty years the two of them never argued."
+msgstr "每天早上，我先把它放上大秤。二十年了，它们俩从没吵过架。"
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].juno
+msgid "It weighs exactly what it says on it. I find that restful."
+msgstr "上面写多重，它就有多重。真让人安心。"
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].owner
+msgid "The wheel's driver"
+msgstr "开巨轮的司机"
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].name
+msgid "Digger Driver's Cushion"
+msgstr "挖掘机司机的坐垫"
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].note
+msgid "Nineteen years on this cushion. The wheel dug and the cushion did the hard part."
+msgstr "在这个坐垫上坐了十九年。轮子负责挖，坐垫负责最难的那部分。"
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].lumi
+msgid "There are patches on the patches. Nobody would throw this away."
+msgstr "补丁上面还有补丁。谁舍得把它扔掉呢。"
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].owner
+msgid "The dome's gardener"
+msgstr "穹顶里的园丁"
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].name
+msgid "Patched Watering Can"
+msgstr "打补丁的喷壶"
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].note
+msgid "I mended it three times. It still waters my left boot first, then the beans."
+msgstr "我补过它三次。它还是先浇我的左靴子，再浇豆子。"
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].juno
+msgid "It has more patches than can. Somebody loved those beans."
+msgstr "补丁比壶还多。有人真的很爱那些豆子。"
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].owner
+msgid "A drill hand"
+msgstr "一名钻工"
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].name
+msgid "Shell from the Pit Wall"
+msgstr "矿坑岩壁里的贝壳"
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].note
+msgid "Came out of the rock forty metres down. So there was water here once. I ate my lunch at the beach."
+msgstr "从四十米深的岩石里挖出来的。原来这里曾经有水。我的午饭是在海滩上吃的。"
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].lumi
+msgid "Water was here first. That is good to know."
+msgstr "最先来到这里的是水。知道这个真好。"
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].owner
+msgid "The mirror fitter"
+msgstr "装镜子的人"
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].name
+msgid "Sundial for Two Suns"
+msgstr "两颗太阳的日晷"
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].note
+msgid "Two suns, two shadows, two times. When they lie on top of each other, it is lunch."
+msgstr "两颗太阳，两道影子，两个时间。影子叠在一起，就该吃午饭了。"
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].juno
+msgid "One shadow says noon. The other one would like to talk about it."
+msgstr "一道影子说是正午。另一道说，这事还可以商量。"
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].owner
+msgid "A tanker driver"
+msgstr "一名油罐车司机"
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].name
+msgid "Lizard's First Dish"
+msgstr "蜥蜴的第一个碟子"
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].note
+msgid "The small one under the bumper drank from this. Then it grew, and moved on to the washing up bowl."
+msgstr "保险杠下面的小家伙以前用它喝水。后来长大了，就改用洗碗盆了。"
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].juno
+msgid "Look, tiny claw marks on the rim. It was in a hurry to have breakfast."
+msgstr "看，边上有小小的爪印。它急着吃早饭呢。"
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].owner
+msgid "A ladle hand"
+msgstr "一名浇包工"
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].name
+msgid "Marbles from the Pour"
+msgstr "浇铸弹珠"
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].note
+msgid "A few drops of every pour land round. I kept the best ones for my girls. They always count them."
+msgstr "每次浇铸，总有几滴落成圆的。最好看的我都留给女儿们。她们每次都要数一数。"
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].lumi
+msgid "One for each time somebody thought of home."
+msgstr "每想家一次，就有一颗。"
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].owner
+msgid "A glass cutter"
+msgstr "一名切玻璃的工人"
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].name
+msgid "Boat for a Glass Sea"
+msgstr "玻璃海上的小船"
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].note
+msgid "From the mast the flats look like water. So I built a boat, in case."
+msgstr "从桅杆上看，平原就像水面。所以我造了一条船，以防万一。"
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].lumi
+msgid "It has never been wet. It still looks ready."
+msgstr "它从没沾过水，看上去却随时可以出发。"
 
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"

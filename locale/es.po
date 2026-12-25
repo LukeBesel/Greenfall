@@ -844,7 +844,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
 #: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:257 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Base %d"
@@ -7684,15 +7684,15 @@ msgstr "%s: terminado. Los robots te esperan aquí: %s."
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s: terminado. Los robots te esperan junto a la plataforma."
 
-#: story/treasures.gd:351 tools/walk_treasures.gd:179
+#: story/treasures.gd:370 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   Recoger el CD"
 
-#: story/treasures.gd:352
+#: story/treasures.gd:371
 msgid "E   Pick up the %s"
 msgstr "E   Recoger: %s"
 
-#: story/treasures.gd:507 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:526 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "Nuevo en tu Colección: %s. Míralo en el Códice ({open_juno})."
 
@@ -30527,7 +30527,7 @@ msgstr "Fiambrera de Sam"
 msgid "Sam Okafor, B shift. If you eat my sandwich I will know."
 msgstr "Sam Okafor, turno B. Si te comes mi sándwich, me enteraré."
 
-#: data/treasures.json:planets.ochre.treasures[lunch_tin].hint
+#: data/treasures.json:planets.ochre.treasures[lunch_tin].hint data/planets/ochre/treasures.json:treasures[true_weight].hint
 msgid "Under the trash near Old Haul Depot."
 msgstr "Bajo la basura, cerca del Viejo Depósito de Carga."
 
@@ -30539,7 +30539,7 @@ msgstr "Chapa de turno"
 msgid "Hang it on the board going down, take it off coming up. That's how they know you're out."
 msgstr "Cuélgala en el tablero al bajar y quítala al subir. Así saben que has salido."
 
-#: data/treasures.json:planets.ochre.treasures[shift_tally].hint
+#: data/treasures.json:planets.ochre.treasures[shift_tally].hint data/planets/ochre/treasures.json:treasures[seat_cushion].hint
 msgid "Under the trash at the Fallen Wheel."
 msgstr "Bajo la basura, en la Rueda Caída."
 
@@ -30551,7 +30551,7 @@ msgstr "Gafas antipolvo"
 msgid "Second sun's up at ten. Don't look at either of them."
 msgstr "El segundo sol sale a las diez. No mires a ninguno de los dos."
 
-#: data/treasures.json:planets.ochre.treasures[dust_goggles].hint
+#: data/treasures.json:planets.ochre.treasures[dust_goggles].hint data/planets/ochre/treasures.json:treasures[patched_can].hint
 msgid "Under the trash at Spring Terraces."
 msgstr "Bajo la basura, en las Terrazas del Manantial."
 
@@ -34842,7 +34842,7 @@ msgstr "Molinillo de latas"
 msgid "Made from two tins of peaches. If it ever stops turning, wake me up."
 msgstr "Hecho con dos latas de melocotón. Si alguna vez deja de girar, despiértame."
 
-#: data/planets/ochre/treasures.json:treasures[peach_windmill].hint
+#: data/planets/ochre/treasures.json:treasures[peach_windmill].hint data/planets/ochre/treasures.json:treasures[bench_shell].hint
 msgid "Under the trash at Bench Cut."
 msgstr "Bajo la basura del Corte en Terrazas."
 
@@ -34858,7 +34858,7 @@ msgstr "Huevo frito al espejo"
 msgid "Mirror nineteen fries an egg in nine seconds. Ten is too many."
 msgstr "El espejo diecinueve fríe un huevo en nueve segundos. Diez ya son demasiados."
 
-#: data/planets/ochre/treasures.json:treasures[mirror_egg].hint
+#: data/planets/ochre/treasures.json:treasures[mirror_egg].hint data/planets/ochre/treasures.json:treasures[two_sun_dial].hint
 msgid "Under the trash at Mirror Field."
 msgstr "Bajo la basura del Campo de Espejos."
 
@@ -34874,7 +34874,7 @@ msgstr "Timbre de comandas"
 msgid "One ding means food's up. The truck outside always flashed his lights. He never ate a thing."
 msgstr "Un «ding» es que la comida está lista. El camión de fuera siempre daba las luces. Nunca comió nada."
 
-#: data/planets/ochre/treasures.json:treasures[order_bell].hint
+#: data/planets/ochre/treasures.json:treasures[order_bell].hint data/planets/ochre/treasures.json:treasures[lizard_dish].hint
 msgid "Under the trash at Truck Stop OH-7."
 msgstr "Bajo la basura de la Parada de Camiones OH-7."
 
@@ -34890,7 +34890,7 @@ msgstr "Zuecos de fundición"
 msgid "The floor melted our boots, so we wore wood. You could hear the whole shift walking home."
 msgstr "El suelo nos derretía las botas, así que íbamos con madera. Se oía a todo el turno volver a casa."
 
-#: data/planets/ochre/treasures.json:treasures[furnace_clogs].hint
+#: data/planets/ochre/treasures.json:treasures[furnace_clogs].hint data/planets/ochre/treasures.json:treasures[pour_marbles].hint
 msgid "Under the trash at Slag Dunes."
 msgstr "Bajo la basura de las Dunas de Escoria."
 
@@ -34906,9 +34906,137 @@ msgstr "Pluviómetro"
 msgid "Eleven years of nothing, then four drops. I drew a line so they'd believe me."
 msgstr "Once años de nada y luego cuatro gotas. Tracé una raya para que me creyeran."
 
-#: data/planets/ochre/treasures.json:treasures[rain_gauge].hint
+#: data/planets/ochre/treasures.json:treasures[rain_gauge].hint data/planets/ochre/treasures.json:treasures[glass_boat].hint
 msgid "Under the trash at Sun-Glass Flats."
 msgstr "Bajo la basura de la Llanura de Vidrio Solar."
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].owner
+msgid "The weighbridge clerk"
+msgstr "Quien llevaba la báscula de camiones"
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].name
+msgid "True Weight"
+msgstr "Pesa exacta"
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].note
+msgid "Every morning I put this on the big scale first. In twenty years the two of them never argued."
+msgstr "Cada mañana ponía esto primero en la báscula grande. En veinte años nunca discutieron."
+
+#: data/planets/ochre/treasures.json:treasures[true_weight].juno
+msgid "It weighs exactly what it says on it. I find that restful."
+msgstr "Pesa justo lo que pone. Me resulta relajante."
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].owner
+msgid "The wheel's driver"
+msgstr "Quien manejaba la gran rueda"
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].name
+msgid "Digger Driver's Cushion"
+msgstr "Cojín de la excavadora"
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].note
+msgid "Nineteen years on this cushion. The wheel dug and the cushion did the hard part."
+msgstr "Diecinueve años en este cojín. La rueda cavaba y el cojín hacía lo difícil."
+
+#: data/planets/ochre/treasures.json:treasures[seat_cushion].lumi
+msgid "There are patches on the patches. Nobody would throw this away."
+msgstr "Hay remiendos sobre los remiendos. Nadie tiraría esto."
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].owner
+msgid "The dome's gardener"
+msgstr "Quien cuidaba el jardín de la cúpula"
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].name
+msgid "Patched Watering Can"
+msgstr "Regadera remendada"
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].note
+msgid "I mended it three times. It still waters my left boot first, then the beans."
+msgstr "La arreglé tres veces. Sigue regando primero mi bota izquierda y después las judías."
+
+#: data/planets/ochre/treasures.json:treasures[patched_can].juno
+msgid "It has more patches than can. Somebody loved those beans."
+msgstr "Tiene más remiendos que regadera. Alguien quería mucho a esas judías."
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].owner
+msgid "A drill hand"
+msgstr "Alguien del equipo de perforación"
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].name
+msgid "Shell from the Pit Wall"
+msgstr "Concha de la pared de la mina"
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].note
+msgid "Came out of the rock forty metres down. So there was water here once. I ate my lunch at the beach."
+msgstr "Salió de la roca, a cuarenta metros de hondo. Así que aquí hubo agua. Comí mi almuerzo en la playa."
+
+#: data/planets/ochre/treasures.json:treasures[bench_shell].lumi
+msgid "Water was here first. That is good to know."
+msgstr "El agua estuvo aquí primero. Es bueno saberlo."
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].owner
+msgid "The mirror fitter"
+msgstr "Quien montaba los espejos"
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].name
+msgid "Sundial for Two Suns"
+msgstr "Reloj para dos soles"
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].note
+msgid "Two suns, two shadows, two times. When they lie on top of each other, it is lunch."
+msgstr "Dos soles, dos sombras, dos horas. Cuando caen una sobre otra, toca comer."
+
+#: data/planets/ochre/treasures.json:treasures[two_sun_dial].juno
+msgid "One shadow says noon. The other one would like to talk about it."
+msgstr "Una sombra dice que es mediodía. La otra quiere hablarlo."
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].owner
+msgid "A tanker driver"
+msgstr "Alguien de un camión cisterna"
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].name
+msgid "Lizard's First Dish"
+msgstr "Primer plato de la lagartija"
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].note
+msgid "The small one under the bumper drank from this. Then it grew, and moved on to the washing up bowl."
+msgstr "La pequeña de debajo del parachoques bebía de aquí. Luego creció y se pasó al barreño de fregar."
+
+#: data/planets/ochre/treasures.json:treasures[lizard_dish].juno
+msgid "Look, tiny claw marks on the rim. It was in a hurry to have breakfast."
+msgstr "Mira, marcas de garras diminutas en el borde. Tenía prisa por desayunar."
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].owner
+msgid "A ladle hand"
+msgstr "Alguien del cucharón de colada"
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].name
+msgid "Marbles from the Pour"
+msgstr "Canicas de la colada"
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].note
+msgid "A few drops of every pour land round. I kept the best ones for my girls. They always count them."
+msgstr "En cada colada, unas gotas caen redondas. Guardé las mejores para mis niñas. Siempre las cuentan."
+
+#: data/planets/ochre/treasures.json:treasures[pour_marbles].lumi
+msgid "One for each time somebody thought of home."
+msgstr "Una por cada vez que alguien pensó en su casa."
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].owner
+msgid "A glass cutter"
+msgstr "Alguien que cortaba vidrio"
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].name
+msgid "Boat for a Glass Sea"
+msgstr "Barco para un mar de vidrio"
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].note
+msgid "From the mast the flats look like water. So I built a boat, in case."
+msgstr "Desde el mástil, la llanura parece agua. Así que hice un barco, por si acaso."
+
+#: data/planets/ochre/treasures.json:treasures[glass_boat].lumi
+msgid "It has never been wet. It still looks ready."
+msgstr "Nunca se ha mojado. Aun así, parece listo."
 
 #: data/planets/ochre/visions.json:visions[ochre_river].name
 msgid "The river"
