@@ -486,3 +486,5 @@ func _stand_lumi(lumi: Patch, at: Vector3, look: Vector3) -> void:
 	var f := look.slide(up).normalized()
 	lumi.velocity = Vector3.ZERO
 	lumi.global_transform = Transform3D(Basis(f.cross(up), up, -f), at)
+	if orbit.cam:
+		orbit.cam.reset_frame(f)
