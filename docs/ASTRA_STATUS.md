@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:47 UTC
+26 December 2026 · 08:53 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -59,7 +59,7 @@
 | G73 · ways-read | `team/astra-ways-read` | blocked | — | Checked all four story.json files on update-one 304086876 and lead fbd259423. They have juno dialogue and zero ways entries. | Fetch the first update-one carrying Claude’s separated ways, then check every card and destination against that text. | Waiting for the separated entries. Leaving automatic juno lines alone. |
 | G70 · autoplay-bridge | `team/astra-autoplay-bridge` · [e05970f6e](https://github.com/LukeBesel/Greenfall/commit/e05970f6e5171f964c0572443c97cce703f21d3c) | CODE READY | [#509](https://github.com/LukeBesel/Greenfall/pull/509) | Two readers traced 24 vs 25 Parts, offer and prompt, bend movement, competing controls and the real Patch payment. New 25-assertion GUT test. | No engine. Import, autoplay and Bellford suites, real Verdance crossing, reload, travel and both quality settings. | The test supplies a bend. The live dry path still needs a timed run. |
 | G35 · texts-german | `team/astra-texts-german` | claimed | — | None, starting at `304086876` | as above; nothing cut off at 1280x720 | None |
-| G36 · texts-asian | `team/astra-texts-asian` | claimed | — | None, starting at `304086876` | as above, and all signs are in the fonts | None |
+| G36 · texts-asian | `team/astra-texts-asian` · [3b5dca8a2](https://github.com/LukeBesel/Greenfall/commit/3b5dca8a2f3e9d0d10a5ba87cfaa512fcb27a2ed) | CODE READY | [#511](https://github.com/LukeBesel/Greenfall/pull/511) | 31,503 entries screened. Two readers, 142 guards on 84 keys, ordered markers, CJK glyphs, widths estimated. JS pass 142 first / 0 repeat. | Python extraction and word check, import, settings/save/Photo at 720p High/Low, reload, return and human language review pending. No runner. | None |
 | G55 · long-words | `team/astra-long-words` | claimed | — | None, starting at `304086876` | A list with the letters counted; shorter wording where it is too long | None |
 | G4 · find-guide | `team/astra-find-guide` | claimed | — | None, starting at `304086876` | Test per planet | None |
 | G26 · bugs-tidewell | `team/astra-bugs-tidewell` | claimed | — | None, starting at `304086876` | as above | None |
