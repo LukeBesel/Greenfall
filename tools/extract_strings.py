@@ -73,6 +73,7 @@ JSON_RULES: dict[str, dict] = {
     "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
+    "yard_games.json": {"keys": {"name", "how", "unlock", "told"}},  # the yard games (planet/games/yard_games.gd)
     "races.json": {"keys": {"name", "rival", "tip"}},  # races beside the story (planet/races/races.gd)
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
     "base_lines.json": {"keys": {"bin", "clear", "wake"}},  # Juno's own lines at each base (systems/glim/base_lines.gd)

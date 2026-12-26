@@ -62,14 +62,18 @@ static func attach(p_so: SliceOrbit) -> Races:
 	return r
 
 
-## Whether a race is on in this world.
+## Whether a race is on in this world, or a yard game (planet/games/): storms, visits and story lines wait for both.
 static func running(p_world: Node) -> bool:
+	if YardGames.running(p_world):
+		return true
 	var r := p_world.get_node_or_null("Races") as Races
 	return r != null and not r.run.is_empty()
 
 
 ## A race or its result is on screen: no other card may lie over it.
 static func on_screen(p_world: Node) -> bool:
+	if YardGames.on_screen(p_world):
+		return true
 	var r := p_world.get_node_or_null("Races") as Races
 	return r != null and (not r.run.is_empty() or r._result_t > 0.0)
 

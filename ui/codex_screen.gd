@@ -1032,7 +1032,7 @@ func _build_achievements() -> Control:
 	var got: Array = Achievements.shown_defs().filter(func(a: Dictionary) -> bool: return um.has(a["id"]))
 	var rest: Array = Achievements.shown_defs().filter(func(a: Dictionary) -> bool: return not um.has(a["id"]))
 	got.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(um[a["id"]]) > float(um[b["id"]]))
-	rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return Achievements.progress(str(a["id"])) > Achievements.progress(str(b["id"])))
+	rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (-1.0 if Achievements.secret(a) else Achievements.progress(str(a["id"]))) > (-1.0 if Achievements.secret(b) else Achievements.progress(str(b["id"]))))  # the secret ones last
 	for part: Array in [[tr("Unlocked"), got], [tr("Still to do"), rest]]:
 		if (part[1] as Array).is_empty():
 			continue
@@ -1055,6 +1055,7 @@ func _build_achievements() -> Control:
 func _achievement_card(a: Dictionary) -> Button:
 	var id: String = str(a["id"])
 	var got: bool = Achievements.is_unlocked(id)
+	var secret: bool = Achievements.secret(a)
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 84)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1076,11 +1077,11 @@ func _achievement_card(a: Dictionary) -> Button:
 	vb.add_theme_constant_override("separation", 2)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_child(vb)
-	var n := UITheme.label(tr(str(a["name"])), 16, UITheme.CREAM)
+	var n := UITheme.label(tr("Secret achievement") if secret else tr(str(a["name"])), 16, UITheme.CREAM)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(n)
-	var d := UITheme.label(tr(str(a.get("desc", ""))), 14, UITheme.MUTED)
+	var d := UITheme.label(tr("You will know it when you do it.") if secret else tr(str(a.get("desc", ""))), 14, UITheme.MUTED)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(d)
@@ -1090,6 +1091,8 @@ func _achievement_card(a: Dictionary) -> Button:
 		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 14, UITheme.ICE)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
+	elif secret:
+		pass  # how far along would tell what it is
 	elif not a.has("planet") or Achievements.is_on(str(a["planet"])):  # a planet counts its own only while Lumi is there: no "0 / 16" from afar
 		var row := HBoxContainer.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE

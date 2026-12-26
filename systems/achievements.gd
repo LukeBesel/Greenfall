@@ -54,6 +54,11 @@ static func on_steam(a: Dictionary) -> bool:
 	return bool(a.get("steam", true))
 
 
+## One that nobody is told how to get until he has it (the longest throws, planet/games/free_throw.gd).
+static func secret(a: Dictionary) -> bool:
+	return bool(a.get("hidden", false)) and not is_unlocked(str(a["id"]))
+
+
 static func shown_unlocked_count() -> int:
 	var n: int = 0
 	for a: Dictionary in shown_defs():

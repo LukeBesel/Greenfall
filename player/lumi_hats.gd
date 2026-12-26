@@ -1,5 +1,5 @@
 extends RefCounted
-## The hats Lumi wins in the races (data/races.json, data/style_parts.json "head"), worn in the Locker's
+## The hats Lumi wins in the races and the yard games (data/races.json, data/yard_games.json, data/style_parts.json "head"), worn in the Locker's
 ## Head slot. Each sits on "head_top", looking along -Z like he does; y 0 is the top of his head.
 
 const SIZE: float = 1.2
@@ -27,6 +27,7 @@ static func build(kind: String) -> Node3D:
 		"hat_straw": _straw(b)
 		"hat_bobble": _bobble(b)
 		"hat_hard": _hard(b)
+		"hat_bucket": _bucket(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -111,3 +112,17 @@ static func _hard(b: KitMesh.Builder) -> void:
 		b.tube(YELLOW, rib, 0.011, 6)
 	b.cyl("steel", 0.032, 0.03, KitMesh.xf(Vector3(0, 0.02, -0.178), Vector3(-80, 0, 0)), 0.008, 14)  # its lamp
 	b.cyl("glass", 0.024, 0.012, KitMesh.xf(Vector3(0, 0.022, -0.2), Vector3(-80, 0, 0)), 0.003, 14)
+
+
+## A tin pail upside down, a little askew, its handle hanging over the brow.
+static func _bucket(b: KitMesh.Builder) -> void:
+	var tilt := KitMesh.xf(Vector3(0, -0.045, 0.0), Vector3(-4, 0, 7))
+	_turned(b, "steel", [Vector2(0.196, -0.012), Vector2(0.206, -0.004), Vector2(0.206, 0.008), Vector2(0.192, 0.012), Vector2(0.158, 0.2), Vector2(0.152, 0.212), Vector2(0.14, 0.212), Vector2(0.138, 0.2), Vector2(0.0, 0.198)], tilt, 32)
+	_turned(b, "pad:#2f8f9d", [Vector2(0.186, 0.052), Vector2(0.1885, 0.054), Vector2(0.1775, 0.112), Vector2(0.175, 0.114)], tilt, 32)
+	var bow := PackedVector3Array()
+	for i: int in 15:
+		var a: float = PI * i / 14.0
+		bow.append(tilt * Vector3(cos(a) * 0.206, 0.012 - sin(a) * 0.012, -sin(a) * 0.232))
+	b.tube("steel", bow, 0.0065, 6)
+	for s: float in [-1.0, 1.0]:
+		b.cyl("steel", 0.02, 0.014, tilt * KitMesh.xf(Vector3(s * 0.2, 0.014, 0), Vector3(0, 0, 90)), 0.004, 10)

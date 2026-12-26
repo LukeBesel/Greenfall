@@ -72,6 +72,7 @@ func _setup() -> void:
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
 	Races.attach(so)  # races for fun, on foot, by sled and by boat (planet/races/)
+	YardGames.attach(so)  # small games to replay, each with something to unlock (planet/games/)
 	if DevHooks.has("race"):  # dev: drives one race (tools/race_play.gd)
 		so.w.add_child((load("res://tools/race_play.gd") as GDScript).new())
 	if DevHooks.has("race-bake"):  # dev: lays the races' courses out (tools/race_bake.gd)

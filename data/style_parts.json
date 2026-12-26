@@ -289,6 +289,19 @@
         }
       },
       {
+        "id": "bucket",
+        "name": "Bucket",
+        "build": "hat_bucket",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_toss_master",
+            "target": 1
+          },
+          "text": "Get the master score in Trash Toss"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [
