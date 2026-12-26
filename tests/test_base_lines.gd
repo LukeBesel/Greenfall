@@ -64,6 +64,11 @@ class GuideWorld extends Node3D:
 		return false
 
 
+class LocalFleet extends SphereFleet:
+	func here_hub() -> int:
+		return 17
+
+
 var world: GuideWorld
 var director: GlimDirector
 var bar: Subtitles
@@ -205,14 +210,16 @@ func test_no_line_belongs_to_a_base_that_is_not_there() -> void:
 func test_no_line_repeats_what_the_screen_says() -> void:
 	for planet: String in PLANETS:
 		var steps: Dictionary = PlanetFiles.read(planet, "story.json").get("steps", {})
+		var flights: Dictionary = PlanetFiles.read(planet, "story.json").get("juno", {})
 		for site: int in _bases(planet):
 			var e: Dictionary = HubPlan.entry(planet, site)
 			var shown: Array[String] = [str(e.get("desc", "")), str(e.get("reason", "")), str(e.get("hint", ""))]
 			shown.append(str((steps.get("hub_wake_%d" % int(e["order"]), {}) as Dictionary).get("why", "")))
+			shown.append(str(flights.get("hub_fly_%d" % int(e["order"]), "")))
 			for d: Dictionary in HubPlan.chain(planet, site):
 				shown.append(str(d.get("done", "")))
 			for moment: String in MOMENTS:
-				for part: String in BaseLines.said(planet, site, moment, "").split(". "):
+				for part: String in BaseLines.said(planet, site, moment, "").replace(", so ", ". ").split(". "):
 					var words: String = part.trim_suffix(".").trim_suffix("!")
 					for text: String in shown:
 						assert_false(words.length() > 14 and text.contains(words), "%s, base %d, on the screen too: %s" % [planet, site, words])
@@ -280,6 +287,37 @@ func test_the_line_waits_for_a_film_a_race_and_another_line() -> void:
 	_quiet()
 	_settle()
 	assert_eq(_spoken, [BaseLines.said(planet, site, "bin", "")] as Array[String], "it comes when all is quiet")
+
+
+## The tip about hiring a Haul Bug shared its name with the "clear" line: where it was said, the base's own line
+## was never heard. Now the line comes first and the tip after it, each once.
+func test_a_crew_tip_does_not_use_up_the_base_line() -> void:
+	for planet: String in PLANETS:
+		_land(planet)
+		var site: int = _bases(planet)[2]
+		FarYard.mark_built(site, "bot_bay")
+		Research.grant("haul_rig")
+		for money: String in ["cubes", "parts"]:
+			GameState.currencies[money] = BigNum.from_float(1.0e18)
+		world.fleet = autofree(LocalFleet.new())
+		world.fleet.crew = autofree(SphereCrew.new())
+		world.fleet.crew.units.append({"type": "scoopie", "role": "clean", "hub": 17})
+		var line: String = BaseLines.said(planet, site, "clear", "")
+		_stand(site, "clear", true)
+		_spoken.clear()
+		_quiet()
+		_settle()
+		assert_eq(_spoken, [line] as Array[String], "%s: the base line first" % planet)
+		_quiet()
+		_settle()
+		assert_eq(_spoken.size(), 2, "%s: then the tip" % planet)
+		assert_string_contains(str(_spoken.back()), "Haul Bug")
+		GameState.from_dict(JSON.parse_string(JSON.stringify(GameState.to_dict())))
+		_quiet()
+		_settle()
+		assert_eq(_spoken.size(), 2, "%s: neither comes again after a load" % planet)
+		assert_eq(str(director.guide.task_again(card).get("text", "")), line, "asked for the task, he names the hexes")
+		world.free()
 
 
 ## In the language file, or in a file whose words go in there at the merge (docs/LOCALIZATION.md).

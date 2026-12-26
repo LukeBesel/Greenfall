@@ -797,16 +797,23 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 	match action:
 		"clean":
 			if int(job["need"]) > 1:
-				if d.has("_visit") and PlanetSteps.guided(hp.planet) and _can_pair_crew(ob.world, hp):
-					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the bin.")}
-				if town in ["gantry_works", "signal_heights", "fairground"] or (hp.planet != "verdance" and PlanetSteps.guided(hp.planet)):
+				# A base with a line of its own says that first. A crew tip comes after it, under its own name: under
+				# the shared one the tip used the line up, and it was never heard.
+				var said: Dictionary = GameState.flags.get("glim_guide", {})
+				var own := BaseLines.said(hp.planet, hp.site, "clear", "") != ""
+				var heard := said.has(cue_id) or said.has("base_line/%d/clean" % hp.site)
+				var tip_id := cue_id + "/crew" if own else cue_id
+				var tips := not own or (heard and not said.has(tip_id))
+				if tips and d.has("_visit") and PlanetSteps.guided(hp.planet) and _can_pair_crew(ob.world, hp):
+					return {"id": tip_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the bin.")}
+				if tips and (town in ["gantry_works", "signal_heights", "fairground"] or (hp.planet != "verdance" and PlanetSteps.guided(hp.planet))):
 					var tip := _fleet_tip(ob.world, hp, town)
 					# The recent hires can leave the wallet short. Give the
 					# crew a chance to sell while the clean marker stays up.
-					if tip.get("saving", false) and int(job.get("have", 0)) + 1 < int(job["need"]):
+					if not own and tip.get("saving", false) and int(job.get("have", 0)) + 1 < int(job["need"]):
 						return {}
 					if tip.has("text"):
-						tip["id"] = cue_id
+						tip["id"] = tip_id
 						return tip
 				match town:
 					"gantry_works":
@@ -821,8 +828,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 						# Other planets can ask for a cleanup before there is a Bot Bay.
 						var have := int(job.get("have", 0))
 						if PlanetSteps.guided(hp.planet) and have > 0 and have + 1 < int(job["need"]):
-							var said: Dictionary = GameState.flags.get("glim_guide", {})
-							if said.has(cue_id) and not said.has("wheel_haul"):
+							if heard and not said.has("wheel_haul"):
 								var cost := _haul_cost(ob.world, hp, hp.site)
 								if not cost.is_empty():
 									return {"id": "wheel_haul", "text": tr("For %s, a Bot Bay and Haul Bug can burn our bales here.") % Currencies.cost_text(cost)}
