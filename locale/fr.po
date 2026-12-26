@@ -17857,6 +17857,70 @@ msgstr "En plein dans la poubelle"
 msgid "Throw a piece of trash into a trash bin from 20 m away."
 msgstr "Lance un déchet dans une poubelle à 20 m de distance."
 
+#: data/achievements.json:achievements[yard_first].name
+msgid "After Work"
+msgstr "Après le travail"
+
+#: data/achievements.json:achievements[yard_first].desc
+msgid "Win a yard game."
+msgstr "Gagne un jeu dans la cour."
+
+#: data/achievements.json:achievements[yard_toss_master].name
+msgid "Moving Targets"
+msgstr "Cibles mobiles"
+
+#: data/achievements.json:achievements[yard_toss_master].desc
+msgid "Score at least 24 points in one round of Trash Toss."
+msgstr "Marque au moins 24 points en une partie de Lancer de déchets."
+
+#: data/achievements.json:achievements[yard_cans_master].name
+msgid "One Ball to Spare"
+msgstr "Une balle en réserve"
+
+#: data/achievements.json:achievements[yard_cans_master].desc
+msgid "Score at least 20 points in one round of Can Alley."
+msgstr "Marque au moins 20 points en une partie de l’Allée des boîtes."
+
+#: data/achievements.json:achievements[throw_arc].name
+msgid "A Good Arm"
+msgstr "Joli lancer"
+
+#: data/achievements.json:achievements[throw_arc].desc
+msgid "Throw a piece of trash at least 15 m."
+msgstr "Lance un déchet à au moins 15 m."
+
+#: data/achievements.json:achievements[throw_save_trip].name
+msgid "Saved a Trip"
+msgstr "Un trajet de moins"
+
+#: data/achievements.json:achievements[throw_save_trip].desc
+msgid "Throw trash into a bin from at least 6 m away."
+msgstr "Lance un déchet dans une poubelle à au moins 6 m de toi."
+
+#: data/achievements.json:achievements[lift_large].name
+msgid "Even the Fridge"
+msgstr "Même le frigo"
+
+#: data/achievements.json:achievements[lift_large].desc
+msgid "Raise Lift Strength to level 2."
+msgstr "Passe la Force de levage au niveau 2."
+
+#: data/achievements.json:achievements[race_first_win].name
+msgid "Across the Line"
+msgstr "Sur la ligne"
+
+#: data/achievements.json:achievements[race_first_win].desc
+msgid "Win your first race."
+msgstr "Gagne ta première course."
+
+#: data/achievements.json:achievements[race_flag_hunt].name
+msgid "There and Back"
+msgstr "Aller-retour"
+
+#: data/achievements.json:achievements[race_flag_hunt].desc
+msgid "Win Flag Hunt on Verdance."
+msgstr "Gagne la Chasse aux drapeaux sur Verdance."
+
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
 msgstr "Neuf bottes pour l'instant. Que des gauches."

@@ -17823,6 +17823,70 @@ msgstr "正中垃圾桶"
 msgid "Throw a piece of trash into a trash bin from 20 m away."
 msgstr "从 20 米外把一件垃圾扔进垃圾桶。"
 
+#: data/achievements.json:achievements[yard_first].name
+msgid "After Work"
+msgstr "收工以后"
+
+#: data/achievements.json:achievements[yard_first].desc
+msgid "Win a yard game."
+msgstr "赢一场场地小游戏。"
+
+#: data/achievements.json:achievements[yard_toss_master].name
+msgid "Moving Targets"
+msgstr "移动的目标"
+
+#: data/achievements.json:achievements[yard_toss_master].desc
+msgid "Score at least 24 points in one round of Trash Toss."
+msgstr "一轮扔垃圾至少拿到 24 分。"
+
+#: data/achievements.json:achievements[yard_cans_master].name
+msgid "One Ball to Spare"
+msgstr "还剩一球"
+
+#: data/achievements.json:achievements[yard_cans_master].desc
+msgid "Score at least 20 points in one round of Can Alley."
+msgstr "一轮打罐子至少拿到 20 分。"
+
+#: data/achievements.json:achievements[throw_arc].name
+msgid "A Good Arm"
+msgstr "好臂力"
+
+#: data/achievements.json:achievements[throw_arc].desc
+msgid "Throw a piece of trash at least 15 m."
+msgstr "把一件垃圾扔出至少 15 米。"
+
+#: data/achievements.json:achievements[throw_save_trip].name
+msgid "Saved a Trip"
+msgstr "少跑一趟"
+
+#: data/achievements.json:achievements[throw_save_trip].desc
+msgid "Throw trash into a bin from at least 6 m away."
+msgstr "从至少 6 米外把垃圾扔进垃圾桶。"
+
+#: data/achievements.json:achievements[lift_large].name
+msgid "Even the Fridge"
+msgstr "连冰箱也行"
+
+#: data/achievements.json:achievements[lift_large].desc
+msgid "Raise Lift Strength to level 2."
+msgstr "把举升力升到 2 级。"
+
+#: data/achievements.json:achievements[race_first_win].name
+msgid "Across the Line"
+msgstr "冲过终点"
+
+#: data/achievements.json:achievements[race_first_win].desc
+msgid "Win your first race."
+msgstr "第一次赢得比赛。"
+
+#: data/achievements.json:achievements[race_flag_hunt].name
+msgid "There and Back"
+msgstr "去去就回"
+
+#: data/achievements.json:achievements[race_flag_hunt].desc
+msgid "Win Flag Hunt on Verdance."
+msgstr "在 Verdance 赢得夺旗赛。"
+
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
 msgstr "到现在九只靴子了，全是左脚的。"
