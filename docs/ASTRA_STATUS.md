@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 16:56 UTC
+26 December 2026 · 17:01 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -19,7 +19,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 | G160 · arrival-lines | `team/astra-arrival-lines` · [f98d2d663](https://github.com/LukeBesel/Greenfall/commit/f98d2d6634a685817e1a9ab4cbc4374a25481d67) | UNFINISHED | — | 12 arrivals and 72 translations pushed in two commits. 66 bases read. Checked line lengths, CJK glyphs and all references. | Second read of four JSON diffs and translations. Add old/new table to draft. No import, GUT or live card checks. | None |
 | G161 · papers-read | `team/astra-papers-read` · [b6b367dcb](https://github.com/LukeBesel/Greenfall/commit/b6b367dcbaaa580a1dd0b5a0dd3622bc739c98b2) | UNFINISHED | — | 10 papers and 60 translations pushed in three commits. Shorter in all languages. IDs and line counts preserved. | Second read and draft. No Python, import, GUT or live documents checked. | None |
 | G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` · [6056cb4f6](https://github.com/LukeBesel/Greenfall/commit/6056cb4f67f060f4d2af684839caebce3c9e56c3) | UNFINISHED | — | Lever, five checks, coil, rack and 132 translations committed. Second reader found two cases requiring work. | Fix covered rack and pacing. Add tests for resuming after two checks, reload, kept rack, missing spot and unchanged flight. No Godot or Python run. | None |
-| A1 · Base walk at Lumi’s height and ranked art issues | `team/astra-base-walk` · [52e746c31](https://github.com/LukeBesel/Greenfall/commit/52e746c311824b68750a4187dab922761aa0d796) | blocked | — | Mapped all 66 hubs to site indices. Anvil corrections received. No new models on this branch. | Waiting for a shell and live images to rank 40 places. Live game required by the lead. | None |
+| A1 · Base walk at Lumi’s height and ranked art issues | `team/astra-base-walk` · [e4fc7e363](https://github.com/LukeBesel/Greenfall/commit/e4fc7e363ceccc32a57ae7e1dce5dd3727a3a045) | blocked | [#653](https://github.com/LukeBesel/Greenfall/pull/653) | Pushed 66 ordered sites and actual landmark names, including Anvil’s nonsequential site numbers. No game patches. | Not seen drawn. A studio with a runner can take the High/Low walk, pictures, ranking of 40 places and follow-up jobs. No Godot, tests or travel run. | Available for live capture. Do not merge the index as a completed audit. |
 
 ## Released without a patch
 
