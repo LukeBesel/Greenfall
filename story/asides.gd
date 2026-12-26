@@ -13,7 +13,7 @@ const GOALS: Array[String] = ["pct_17", "pct_21", "pct_25"]
 const TURN_S: float = 240.0
 const LOOK_MS: int = 2000
 
-static var _rime_leads: Dictionary = {}
+static var _leads_by_planet: Dictionary = {}
 
 var _text: String = ""
 var _at: int = -LOOK_MS
@@ -121,8 +121,8 @@ static func words(d: Dictionary) -> String:
 ## a landing or a finished job cannot leave the old suggestion on screen.
 static func _later(def: Dictionary, world: Node, planet: String, turn: int, fallback: Callable = Callable()) -> String:
 	var cleaning: bool = def.get("type") == "planet_pct"
-	var rime_visit: bool = planet == "rime" and def.get("_planet") == planet and not def.has("_goal")
-	if (not cleaning and not rime_visit) or def.has("_survey_stop") or def.has("_survey_point") \
+	var visit: bool = def.get("_planet") == planet and planet != "verdance" and not def.has("_goal")
+	if (not cleaning and not visit) or def.has("_survey_stop") or def.has("_survey_point") \
 			or def.has("_launch_work") or def.has("_visit") or def.has("_yard_clean") or def.has("trail"):
 		return ""
 	if Loader.active or world.get("building") == true or world.get("launching") == true \
@@ -154,8 +154,8 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int, fall
 		var play := favours.get("_play") as Node if favours != null else null
 		if play != null and play.call("carries"):
 			return ""
-	if rime_visit:
-		var lead := _rime_lead(def, world, frame, sites)
+	if visit:
+		var lead := "" if aboard else _local_lead(def, world, frame, sites, planet)
 		if lead != "" or not cleaning:
 			return lead
 	var titles: Array[String] = []
@@ -188,38 +188,45 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int, fall
 
 ## Read the actual card, even if Lumi woke a base early. Do not push a step,
 ## set a flag or aim the beam. A flight can stay on the card until he takes it.
-static func _rime_lead(def: Dictionary, world: Node, frame: HubFrame, sites: OrbitSites) -> String:
+static func _local_lead(def: Dictionary, world: Node, frame: HubFrame, sites: OrbitSites, planet: String) -> String:
 	var story := world.get("objectives") as Objectives
 	if story == null or story.step < 0 or story.step >= story.chain.size():
 		return ""
 	var current: Dictionary = story.chain[story.step]
 	var id := str(def.get("id", ""))
-	if id == "" or current.get("id") != id or current.has("trail") or def.has("_home_route"):
+	if id == "" or current.get("id") != id or current.has("trail") or def.has("_home_route") or def.has("_supply_upgrade"):
 		return ""
 	var here := frame.hub
-	if here < 0 or sites == null or sites.purpose == null or sites.purpose.planet != "rime" \
+	if here < 0 or sites == null or sites.purpose == null or sites.purpose.planet != planet \
 			or sites.purpose.site != here or sites.purpose.title_node() != null:
 		return ""
-	# The lake has two different visits. Index by step and verify the physical site.
-	if _rime_leads.is_empty():
-		for item: Dictionary in PlanetFiles.read("rime", "leads.json").get("leads", []):
+	# The same flight ID can occur on four different planets. At the lake
+	# the same site even has two visits. Hold the index by planet and step.
+	if not _leads_by_planet.has(planet):
+		var index := {}
+		for item: Dictionary in PlanetFiles.read(planet, "leads.json").get("leads", []):
 			for key: String in item["steps"]:
-				_rime_leads[key] = item
-	var row: Dictionary = _rime_leads.get(id, {})
+				index[key] = item
+		_leads_by_planet[planet] = index
+	var row: Dictionary = _leads_by_planet[planet].get(id, {})
 	if int(row.get("site", -1)) != here:
 		return ""
-	if not HubPlan.is_home("rime", here) and not HubPlan.woken(here):
+	if not HubPlan.is_home(planet, here) and not HubPlan.woken(here):
 		return ""
 	var titles: Array[String] = []
-	if row.has("find"):
+	if planet == "anvil" and row.has("machine"):
+		var prompt := _anvil_control(world, here, str(row["machine"]))
+		if prompt != "":
+			titles.append(prompt)
+	if titles.is_empty() and row.has("find"):
 		var finds := frame.node("Treasures") as Treasures
-		if finds != null and not finds.is_queued_for_deletion() and finds.planet == "rime" \
+		if finds != null and not finds.is_queued_for_deletion() and finds.planet == planet \
 				and finds.hub_index == here and finds.world == world:
 			_finds(finds, titles, row["find"])
 	elif row.has("race"):
 		if sites.sled == null or not sites.sled.mounted:
-			_races(world, "rime", here, false, titles, row["race"])
-	elif row.get("job") == "beds":
+			_races(world, planet, here, false, titles, row["race"])
+	elif planet == "rime" and row.get("job") == "beds":
 		var jobs := sites.purpose.jobs
 		if is_instance_valid(jobs) and jobs.get("_site") == here and jobs.get("_laying_out") == false:
 			var task: Dictionary = jobs.get("_step")
@@ -228,7 +235,42 @@ static func _rime_lead(def: Dictionary, world: Node, frame: HubFrame, sites: Orb
 				titles.append(str(TranslationServer.translate(task["diary"]["prompt"])))
 	if titles.is_empty():
 		return ""
-	return TranslationServer.translate("Optional: %s at %s") % [titles[0], HubPlan.hub_name("rime", here)]
+	return TranslationServer.translate("Optional: %s at %s") % [titles[0], HubPlan.hub_name(planet, here)]
+
+
+## Inspect the same handles used by machines_a and machines_b. Their state()
+## and kept() accessors create save entries, even for a player just passing by.
+static func _anvil_control(world: Node, site: int, key: String) -> String:
+	var fun := AnvilFun.of(world)
+	if not _up(fun) or fun.world != world or fun.site != site or key not in ["machines_a", "machines_b"]:
+		return ""
+	var part := fun.parts.get(key) as FunPart
+	if not _up(part) or part.fun != fun:
+		return ""
+	var saved: Variant = GameState.flags.get(AnvilFun.FLAG)
+	var book: Variant = saved.get(key) if saved is Dictionary else null
+	var entry: Variant = book.get(str(site)) if book is Dictionary else null
+	var row: Dictionary = AnvilFun.data(key).get("sites", {}).get(str(site), {})
+	if row.is_empty():
+		return ""
+	if key == "machines_a":
+		if part.get("_site") != site or part.get("busy") or not _up(part.get("_stand")):
+			return ""
+		if entry != null and entry != 0:
+			return ""
+	else:
+		var rig := part.get("rig") as Node3D
+		if not _up(rig) or rig.get("site") != site or rig.get("busy") or not _up(rig.get("stand")):
+			return ""
+		if entry is Dictionary and (entry.get("n", 0) != 0 or entry.has("paid")):
+			return ""
+		# The lever is accessible from the yard. The bell works only on deck.
+		if row.has("bell"):
+			for handle: Dictionary in rig.get("handles"):
+				var enabled: Callable = handle["enabled"]
+				if handle["prompt"] == "bell" and _up(handle["node"]) and enabled.is_valid() and enabled.call():
+					return TranslationServer.translate(row["bell"]["prompt"])
+	return TranslationServer.translate(row["prompt"])
 
 
 ## Distant prefabs unload between flights. Check the actual site plan and
