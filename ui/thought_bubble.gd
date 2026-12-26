@@ -143,6 +143,27 @@ static func corner(head: Vector2, box: Vector2, view: Vector2, p_who: String) ->
 	return at.clamp(Vector2(MARGIN, MARGIN), (view - box - Vector2(MARGIN, MARGIN)).max(Vector2(MARGIN, MARGIN)))
 
 
+## A pinned goal stays in the corner. If a bubble reaches it, try
+## the other side of the speaker first, then just below the card.
+static func beside_goal(head: Vector2, box: Vector2, view: Vector2, p_who: String, goal: Rect2) -> Vector2:
+	var at := corner(head, box, view, p_who)
+	if not goal.has_area() or not Rect2(at, box).intersects(goal):
+		return at
+	var other := corner(head, box, view, "lumi" if p_who == "juno" else "juno")
+	if not Rect2(other, box).intersects(goal):
+		return other
+	var below := Vector2(at.x, goal.end.y + 8.0)
+	if below.y + box.y <= view.y - MARGIN and not Rect2(below, box).has_point(head):
+		return below
+	# At large type the two panels can be taller than the whole view.
+	var left := Vector2(goal.position.x - 8.0 - box.x, at.y)
+	if Rect2(left, box).has_point(head):
+		left.y = head.y + 8.0
+	if left.x >= MARGIN and left.y + box.y <= view.y - MARGIN:
+		return left
+	return at
+
+
 func _place() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or not is_instance_valid(_of) or not _of.is_inside_tree():
@@ -154,7 +175,10 @@ func _place() -> void:
 	if not _glass.visible:
 		return
 	var head: Vector2 = cam.unproject_position(head3)
-	_glass.position = corner(head, _glass.size, _glass.get_viewport_rect().size, who).round()
+	var talk := get_parent() as Banter
+	var hud := talk.world.get("hud") as HUD if talk and talk.world else null
+	var goal := hud.corner_rect() if hud and hud.is_node_ready() else Rect2()
+	_glass.position = beside_goal(head, _glass.size, _glass.get_viewport_rect().size, who, goal).round()
 	var tip: Vector2 = (head - _glass.position).round()
 	if tip != _glass.tip:
 		_glass.tip = tip
