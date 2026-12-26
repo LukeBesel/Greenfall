@@ -250,11 +250,16 @@ Read `systems/homeward.gd` and `systems/homeward_director.gd` as you test these 
 
 #### Start the economy at zero
 
-A new later world gives **no money, Parts or robots**. Robots start at level 1 when
+Give a first landing **no money, Parts or robots**. Robots start at level 1 when
 built. Lumi keeps his own upgrades and research. The existing later planets use only
 `arrival.research_tier`, which grants research **below** that tier. Preserve the arrival
 flag and existing receipts. `systems/cradle_mode.gd` sets `own_parts` for new later
 worlds. Older worlds can share the legacy balance in `systems/campaign_parts.gd`.
+
+Test a profile with Heirlooms as well as a clean one. `CradleMode.prepare_new_world_state()`
+can apply kit money and queue robots before `Homeward.apply_arrival()` runs. Check the
+actual balances and the yard after the queued robots would have appeared. An empty
+arrival block alone cannot guarantee an empty yard.
 
 Set the local money display in `data/currencies.json` under `local` and check the icon
 with the owner of `ui/currency_icon.gd`. The key for balances and costs stays `cubes`
@@ -377,8 +382,9 @@ python3 tools/words/check.py tools/words/new/planet-six.json
 
 The first command prints missing entries. Fill the translation file before running the
 other two. Substitute your filename for `planet-six.json` and install `fonttools` for the
-check. Without an input path the checker reads no files. Require zero faults. Inspect the translated map, goal card and longest names
-at 1280×720 with large text and a controller.
+check. Without an input path the checker reads no files. Require zero faults.
+Inspect the translated map, goal card and longest names at 1280×720 with large text
+and a controller.
 
 ## 3. Lists that name the planets
 
