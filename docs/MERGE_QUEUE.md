@@ -189,7 +189,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-bugs-tidewell-two` 22421465c | letters and pages wait until the map or the pause menu is closed |
 | Dell, `team/playtest-tests-rime` 37a7e46fd, `team/playtest-anvil-animals` 1d431ecda | tests only |
 | Dell, `team/playtest-base-lines` fbe733b11 | Juno has words of his own at all 37 bases of Ochre, Tidewell and Anvil |
-| Dell, `team/playtest-evenings-ochre` cea2f947f | evenings on any planet; Ochre has four, once half of a base is clean |
+| Dell, `team/playtest-evenings-ochre` 2e0335140 | evenings on any planet; Ochre has four, once half of a base is clean |
 | The lead, `team/garden` dc7088d8c (PR 444) | the bell over Rime's kettle garden is clear glass |
 | The lead, 7b37ca40b (PR 445) | the hint box in the night shift leaves room for the line under it; steel and dark iron on the scrap builds (its version of the colours, not ours) |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
