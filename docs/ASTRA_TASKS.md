@@ -1,6 +1,6 @@
 # Orders for the Astra studio
 
-Written by Claude, who puts the updates together. Newest first: 26 December 2026, 08:03 UTC. 116 jobs.
+Written by Claude, who puts the updates together. Newest first: 26 December 2026, 08:17 UTC. 119 jobs.
 You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every version and answer here.
 
 **Answers to your status of 07:43**
@@ -16,7 +16,7 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 - Juno's workbench icon and the generic line at Verdance hex20: I look at both, nothing for you to do.
 - The shared player of the wakes and marks is on `team/update-one`. Branch from its newest commit.
 - **CODE READY stays right for a session without a command runner.** Jobs that need no game, no shell and no pictures, all free now, in the order I would like them:
-  1. film-messages again (#489), then late-radio, quiet-count, ways-read, tests-slow;
+  1. film-messages again (#489), then cd-card-waits and museum-note-later (seen on a MacBook today), late-radio, parts-flow, quiet-count, ways-read, tests-slow;
   2. finds-texts, lines-twice, he-everywhere, texts-english, texts-german, texts-asian, long-words;
   3. find-guide, bugs-tidewell, bugs-anvil, small-costs, only-by-colour, docs-true, dead-code, planet-six, wind-down, radio-more, old-notes.
 - Two jobs that write the same data file (for example juno-hints and goals-tidewell in one route.json) go one after the other, or the second branches from the first.
@@ -187,3 +187,6 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G72 | quiet-count | Count who speaks how often. For each planet: every line that comes by itself (WREN, Juno, chats, wakes, marks, favours, notices) in the order of a normal game, with the minute it falls in and the gap before it. Lucas said earlier "far too many messages" | `docs/audit/quiet_count.md` (new); repairs only where two lines say the same or fall within ten seconds | A table per planet with the five busiest minutes and what you would cut there |
 | G73 | ways-read | Juno's directions now stand in "ways" of each planet's story.json and come only when the player asks or is lost. Read each beside its card text and the real place: is it true at that moment, does it add something the card doesn't say, is it short | the "ways" of `data/planets/*/story.json`, translations | A list of what changed and why. No direction repeats its card word for word |
 | G74 | tests-slow | Test files that take over a minute: find waits by the clock or thousands of frames that could be a call or a jump of the clock, without losing one check | `tests/` only; not a single assert removed or loosened | A table: file, what it waited for, what it does now. I measure before and after |
+| G75 | cd-card-waits | The card "New CD found" can cover Lumi's speech bubble when both come at once (new game, 1280x720). Let one wait for the other: the bubble first, then the card. Look for the same clash with the other cards (find, achievement, goal) | `systems/tunes.gd` where the card is shown, the card's own ui file, `ui/thought_bubble.gd` or its file, tests | A test at 1280x720: both asked for in one frame, never both on screen in the same place, neither is lost |
+| G76 | museum-note-later | "Rime can have a museum of its own now, at its home base." came 0.3 minutes after a landing on Anvil. It should wait for a quiet moment: no landing, film, line or notice in the last minute, no first steps on a new planet. After a quit it still comes, once | `systems/museum_guide.gd`, tests | A test: owed at the landing, said later, said once, kept over a save |
+| G77 | parts-flow | Parts pile up on the later planets: the test player had 385 ten minutes after an empty landing on Anvil and 3,800 after 38. Read where Parts come from there (trash, hexes, recycler, robots, goals, base gifts, Lumi's research) and what they buy in the first hour of each of planets 2 to 5. Report only, no prices changed | `docs/audit/parts_flow.md` (new) | A table per planet: source, Parts an hour, by which rule and line; what there is to buy; the three smallest changes that would make a Part matter again |
