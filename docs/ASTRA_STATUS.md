@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 18:00 UTC
+26 December 2026 · 18:09 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A16 · junk-ochre | `team/astra-junk-ochre` · [2edf43684](https://github.com/LukeBesel/Greenfall/commit/2edf43684810cc1d3958f2c615da620e61f0c815) | UNFINISHED | — | Three of nine mining props with their editable generators, four authored grades and the globe selector. Verified packed geometry, contacts and unchanged pickup data. | Make the hard hat, axle, tooth, torn mineral sack, radiator and lamp, then the inspection sheets and import tests. Not seen drawn in Godot. Engine checks still pending. | None |
+| A16 · junk-ochre | `team/astra-junk-ochre` · [9635d2c37](https://github.com/LukeBesel/Greenfall/commit/9635d2c379138d77175c99699b7b94ed578923fd) | UNFINISHED | — | Nine Ochre pickups in 10 of 15 existing entries, 36 authored meshes, sources, shared shader, separate globe and flat catalogs. Rebuilt and seat-checked the geometry. | Pack and inspect close and Low proofs, add planet regression coverage, then request engine review. Not seen drawn in Godot. | None |
 | A18 · junk-rime | `team/astra-junk-rime` · [bc42fe6c8](https://github.com/LukeBesel/Greenfall/commit/bc42fe6c84f71710fb1f1508f1ae6bddb58d32c0) | CODE READY | [#659](https://github.com/LukeBesel/Greenfall/pull/659) | Nine pieces in four grades. V8 rebuild matched 1,121,240 bytes. Checked 36 meshes, closed geometry, contacts, overlapping faces, label support and old roll data. Reviewed close, Low and same-scale pairs. Second readers checked the source and tests. | Not seen drawn in Godot. Run import, test_rime_salvage, planet and pile suites, compare High and Low on both renderers, reload and revisit. No Node CLI. | None |
 | G161 · papers-read | `team/astra-papers-read` · [b6b367dcb](https://github.com/LukeBesel/Greenfall/commit/b6b367dcbaaa580a1dd0b5a0dd3622bc739c98b2) | CODE READY | [#658](https://github.com/LukeBesel/Greenfall/pull/658) | Ten body fields and 60 translations reviewed. Shorter in each locale. English 3,117 to 2,828 characters. Same line counts and IDs. | Not seen drawn. Run string tools and GUT, inspect all ten papers in the live reader, then check quit/load and travel. | None |
 | G160 · arrival-lines | `team/astra-arrival-lines` · [e7960629e](https://github.com/LukeBesel/Greenfall/commit/e7960629e76113091875f7bed3bb8b4a4d64d61a) | CODE READY | [#657](https://github.com/LukeBesel/Greenfall/pull/657) | 12 reason fields and 72 translations reviewed against the scene builders. Old/new table and source links in draft. No IDs changed. | Not seen drawn. Check string tools, GUT, arrival cards, Juno and lengths in seven languages on High/Low, reload and return. | None |
