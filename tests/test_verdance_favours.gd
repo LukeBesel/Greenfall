@@ -433,3 +433,15 @@ func test_no_space_for_the_window_box_still_leaves_the_note_at_tank_hill() -> vo
 	assert_eq(host._saved()["spots"], [5, 9, 13, 17])
 	_check_note(host)
 	host.free()
+
+
+func test_the_kite_tree_wears_leaves_and_not_bare_cards() -> void:
+	var tree: Node3D = autofree(preload("res://planet/planets/verdance/favours/keepsakes.gd").build("tree", {}))
+	var leaves := 0
+	for mi: MeshInstance3D in tree.find_children("*", "MeshInstance3D", true, false):
+		var mesh := mi.mesh as ArrayMesh
+		for i: int in (mesh.get_surface_count() if mesh else 0):
+			if mesh.surface_get_name(i) == "hedge_leaf":
+				leaves += 1
+				assert_eq(mi.get_active_material(i), FloraKit.material())
+	assert_gt(leaves, 0, "the tree has crowns")
