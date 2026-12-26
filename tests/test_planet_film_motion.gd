@@ -15,13 +15,13 @@ const Lamp := preload("res://planet/planets/anvil/light_scene.gd")
 const TRAVEL: Array[String] = ["foot boost", "sled cruise", "sled boost"]
 
 
-class HeldStick extends PlayerInput:
+class FilmHeldStick extends PlayerInput:
 	func get_world_move(_yaw: float) -> Vector3:
 		return Vector3.RIGHT if enabled else Vector3.ZERO
 
 
-class Rider extends CharacterBody3D:
-	var input := HeldStick.new()
+class FilmRider extends CharacterBody3D:
+	var input := FilmHeldStick.new()
 	var sphere_motor := SphereMotor.new(SphereSurface.new(600.0))
 	var cine_hold := false
 
@@ -56,15 +56,15 @@ class FilmCam extends Camera3D:
 	var distance := 6.0
 
 
-class Voice extends RefCounted:
+class FilmVoice extends RefCounted:
 	signal line_started(line: String, stage: int)
 
 
 class FilmWorld extends Node3D:
-	var patch := Rider.new()
+	var patch := FilmRider.new()
 	var cam := FilmCam.new()
 	var hud := CanvasLayer.new()
-	var wren := Voice.new()
+	var wren := FilmVoice.new()
 
 	func _ready() -> void:
 		add_child(patch)
@@ -76,7 +76,7 @@ class FilmWorld extends Node3D:
 		return true
 
 
-class Lighthouse extends Node3D:
+class FilmLighthouse extends Node3D:
 	var sky: Node
 
 	func light() -> Dictionary:
@@ -89,48 +89,48 @@ class Lighthouse extends Node3D:
 		return get_parent().get("patch")
 
 
-class Yard extends Node3D:
+class FilmYard extends Node3D:
 	var yard: Node3D
 	var trail: Node
 	var world: Node
 
 
-class Mast extends SignalTower:
+class FilmMast extends SignalTower:
 	func _ready() -> void:
 		pass
 
 
-class Harbour extends "res://planet/planets/tidewell/harbour_answer.gd":
+class FilmHarbour extends "res://planet/planets/tidewell/harbour_answer.gd":
 	func open() -> bool:
 		return true
 
 
-class LastNight extends "res://planet/planets/rime/tales/long_night.gd":
+class FilmLastNight extends "res://planet/planets/rime/tales/long_night.gd":
 	func _by_the_house() -> bool:
 		return true
 
 
-class Seed extends FirstSeed:
+class FilmSeed extends FirstSeed:
 	func _slot(_line: Array) -> float:
 		return 0.001
 
 
-class Wend extends "res://story/finish/verdance_finish.gd":
+class FilmWend extends "res://story/finish/verdance_finish.gd":
 	func _ready() -> void:
 		pass
 
 
-class Spring extends "res://story/finish/ochre_finish.gd":
+class FilmSpring extends "res://story/finish/ochre_finish.gd":
 	func _make_beds() -> void:
 		pass
 
 
-class Coast extends "res://planet/planets/tidewell/finish_film.gd":
+class FilmCoast extends "res://planet/planets/tidewell/finish_film.gd":
 	func _ready() -> void:
 		_d = data()
 
 
-class Aurora extends "res://planet/planets/rime/rime_finish.gd":
+class FilmAurora extends "res://planet/planets/rime/rime_finish.gd":
 	func _ready() -> void:
 		pass
 
@@ -144,7 +144,7 @@ class Aurora extends "res://planet/planets/rime/rime_finish.gd":
 		pass
 
 
-class Garden extends "res://planet/planets/anvil/finish_show.gd":
+class FilmAnvilShow extends "res://planet/planets/anvil/finish_show.gd":
 	func _ready() -> void:
 		pass
 
@@ -189,19 +189,19 @@ func _start(w: FilmWorld, where: String) -> Node:
 	var start := "_run"
 	match where:
 		"Wend":
-			scene = Wend.new()
+			scene = FilmWend.new()
 		"Spring":
-			scene = Spring.new()
+			scene = FilmSpring.new()
 		"Coast":
-			scene = Coast.new()
+			scene = FilmCoast.new()
 		"Aurora":
-			scene = Aurora.new()
+			scene = FilmAurora.new()
 			start = "_begin"
 		"Garden":
-			scene = Garden.new()
+			scene = FilmAnvilShow.new()
 		"Harbour":
-			var harbour := Harbour.new()
-			var mast := Mast.new()
+			var harbour := FilmHarbour.new()
+			var mast := FilmMast.new()
 			w.add_child(mast)
 			mast.position = w.patch.position
 			harbour._tower = mast
@@ -209,7 +209,7 @@ func _start(w: FilmWorld, where: String) -> Node:
 			start = "answer"
 		"Wind":
 			var wind := Wind.new()
-			var tower := Lighthouse.new()
+			var tower := FilmLighthouse.new()
 			w.add_child(tower)
 			wind.run = tower
 			scene = wind
@@ -233,7 +233,7 @@ func _start(w: FilmWorld, where: String) -> Node:
 			scene = tracks
 			start = "_look_inside"
 		"Glasshouse":
-			var night := LastNight.new()
+			var night := FilmLastNight.new()
 			var last := Ice.new()
 			w.add_child(last)
 			night._ices["last"] = last
@@ -249,7 +249,7 @@ func _start(w: FilmWorld, where: String) -> Node:
 			scene = Shift.new()
 			start = "_evening"
 		"Home Light":
-			var home := Yard.new()
+			var home := FilmYard.new()
 			w.add_child(home)
 			home.yard = home
 			home.trail = home
@@ -324,7 +324,7 @@ func test_anvil() -> void:
 func test_verdance_seed_gives_back_the_keys_for_planting() -> void:
 	for travel: String in TRAVEL:
 		var w := _approach(travel)
-		var seed := Seed.new()
+		var seed := FilmSeed.new()
 		seed.world = w
 		w.add_child(seed)
 		seed.set_process(false)
