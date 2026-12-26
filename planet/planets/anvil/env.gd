@@ -94,6 +94,17 @@ static func planet_entry() -> Dictionary:
 	return (e as Dictionary).duplicate(true) if e is Dictionary else {}
 
 
+## Use the foundry pieces on the globe. A flat district still needs
+## its vendor table, including unmodified landmark IDs.
+static func globe_junk() -> void:
+	var source: Dictionary = load_json(DATA_PATH).get("biome_set", {})
+	if not source.is_empty():
+		var table: Dictionary = load_json("res://planet/planets/anvil/salvage_biome.json")
+		var mix: Dictionary = preload("res://assets/junk/field/field_variants.gd").mix(source, table)
+		Economy.biome_sets[BIOME] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				mix, "res://assets/junk/field/anvil.glb")
+
+
 static func prepare_field(p_field: HexField, _kind: Dictionary = {}) -> void:
 	var lk: Dictionary = load_json(DATA_PATH)
 	Economy.biome_sets[BIOME] = lk.get("biome_set", {})
