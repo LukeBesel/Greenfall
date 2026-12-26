@@ -142,3 +142,32 @@ The letters link to individual files in **V** `data/planets/verdance/`, **O** `d
 Other `story.json` readers use individual lines in Ochre ([ochre_lamp_switch](../planet/planets/ochre/ochre_lamp_switch.gd#L143), [ochre_last_haul](../planet/planets/ochre/ochre_last_haul.gd#L596)) and Rime ([hall](../planet/planets/rime/tales/hall.gd#L885), [lake](../planet/planets/rime/tales/lake.gd#L1144), [long_night](../planet/planets/rime/tales/long_night.gd#L537), [tracks](../planet/planets/rime/tales/tracks.gd#L566)). The development [planet check](../planet/sites/planet_smoke.gd#L200) also reads `route.json`.
 
 **Forthcoming additions.** Ochre, Tidewell and Anvil have draft `leads.json` files. The planned `data/planets/rime/pulse_walk.json` supplies localized prompts and five ordered checks to `planet/planets/rime/jobs/pulse_walk.gd`. Keep the checks in job order. The `pulse_walk` job saves round progress separately from repairs.
+
+### `data/planets/anvil/fun/`
+
+[AnvilFun](../planet/planets/anvil/fun/anvil_fun.gd#L56) opens each part’s file by name. Keep the names used under `flags.anvil_fun` and existing site and spot keys. [Five parts](../planet/planets/anvil/fun/anvil_fun.gd#L16) run only in development with `--fun-play=NAME` or in previews and tests.
+
+| File | Reader | Use | Purpose and editing advice |
+| --- | --- | --- | --- |
+| [awards.json](../data/planets/anvil/fun/awards.json) | [awards](../planet/planets/anvil/fun/awards.gd#L28) | Live | Robot of the shift. Keep reason keys and winning records. |
+| [bowling.json](../data/planets/anvil/fun/bowling.json) | [bowling](../planet/planets/anvil/fun/bowling.gd#L34) | Live | Lanes. Keep site numbers, scores and one-time prizes. |
+| [clock.json](../data/planets/anvil/fun/clock.json) | [clock](../planet/planets/anvil/fun/clock.gd#L33) | Live | Punch card. Preserve base stamps and surprise order. |
+| [counter.json](../data/planets/anvil/fun/counter.json) | [counter](../planet/planets/anvil/fun/counter.gd#L151) | Live | Counting robot. Keep tally sheets in reading order. |
+| [machines_a.json](../data/planets/anvil/fun/machines_a.json) | [machines_a](../planet/planets/anvil/fun/machines_a.gd#L40) | Live | Machines. Keep site and rig node names, act order and first gifts. |
+| [machines_b.json](../data/planets/anvil/fun/machines_b.json) | [machines_b](../planet/planets/anvil/fun/machines_b.gd#L24) | Live | Machines. Keep site IDs, action order and first-use rewards. |
+| [events.json](../data/planets/anvil/fun/events.json) | [events](../planet/planets/anvil/fun/events.gd#L81) | Dev only | Keep event IDs, script names and resumable scene state. |
+| [finds.json](../data/planets/anvil/fun/finds.json) | [finds](../planet/planets/anvil/fun/finds.gd#L40) | Dev only | Keep lost property IDs, sites and rack positions. |
+| [gardens.json](../data/planets/anvil/fun/gardens.json) | [gardens](../planet/planets/anvil/fun/gardens.gd#L31) | Dev only | Keep garden numbers, sites and task order. |
+| [life.json](../data/planets/anvil/fun/life.json) | [life](../planet/planets/anvil/fun/life.gd#L41) | Dev only | Keep action keys and visit sequences. |
+| [spotless.json](../data/planets/anvil/fun/spotless.json) | [spotless](../planet/planets/anvil/fun/spotless.gd#L35) | Dev only | Keep base IDs and the one-time closing ceremony. |
+
+## Other folders
+
+| Folder | Files | Reader | Purpose and editing advice |
+| --- | --- | --- | --- |
+| `data/globe_skies/` | [anvil.json](../data/globe_skies/anvil.json), [ochre.json](../data/globe_skies/ochre.json), [rime.json](../data/globe_skies/rime.json), [tidewell.json](../data/globe_skies/tidewell.json), [verdance.json](../data/globe_skies/verdance.json) | [sky_director](../planet/sky_director.gd#L766) | Sky colours by planet. Preserve shader parameter names and types. |
+| `data/parcels/` | [anvil_ice.json](../data/parcels/anvil_ice.json), [ochre_trees.json](../data/parcels/ochre_trees.json), [rime_moss.json](../data/parcels/rime_moss.json), [tidewell_lens.json](../data/parcels/tidewell_lens.json) | [world_parcels](../story/world_parcels.gd#L68) | Deliveries. Match [the ID list](../story/world_parcels.gd#L21), file names and work scripts. Campaign progress is keyed by parcel ID. |
+| `data/race_courses/` | [anvil.json](../data/race_courses/anvil.json), [ochre.json](../data/race_courses/ochre.json), [rime.json](../data/race_courses/rime.json), [tidewell.json](../data/race_courses/tidewell.json), [verdance.json](../data/race_courses/verdance.json) | [races](../planet/races/races.gd#L105) | Placed routes. Only matching globe seeds and race IDs load. Preserve geometry for comparable records. |
+| `data/sounds/` | [an_light.json](../data/sounds/an_light.json), [an_train.json](../data/sounds/an_train.json), [core.json](../data/sounds/core.json), [ending.json](../data/sounds/ending.json), [tv.json](../data/sounds/tv.json), [tw_lost.json](../data/sounds/tw_lost.json), [tw_more.json](../data/sounds/tw_more.json), [ui.json](../data/sounds/ui.json), [weather.json](../data/sounds/weather.json) | [area_sounds](../audio/area_sounds.gd#L21) | Every JSON file contributes effects. Keep loop names, paths and gain settings consistent. Duplicate cue names overwrite earlier entries. |
+| `data/wakes/` | [_kinds.json](../data/wakes/_kinds.json), [anvil.json](../data/wakes/anvil.json), [ochre.json](../data/wakes/ochre.json), [rime.json](../data/wakes/rime.json), [tidewell.json](../data/wakes/tidewell.json) | [wake_moment](../planet/sites/wake/wake_moment.gd#L94) | Base openings. A site ID overrides its landmark kind in `_kinds.json`. Keep IDs and the order of acts. Verdance uses `street_wakes.json`. |
+| `data/weather/` | [anvil.json](../data/weather/anvil.json), [ochre.json](../data/weather/ochre.json), [rime.json](../data/weather/rime.json), [tidewell.json](../data/weather/tidewell.json), [verdance.json](../data/weather/verdance.json) | [planet_weather](../planet/weather/planet_weather.gd#L70) | Weather by planet. Preserve layer keys and spell IDs so a saved spell can resume. |
