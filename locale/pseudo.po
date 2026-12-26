@@ -990,7 +990,7 @@ msgstr "[%s   þļàý %s ~]"
 msgid "Game stopped"
 msgstr "[Ĝàmé šţôþþéð ~]"
 
-#: planet/games/yard_games.gd:322 planet/races/races.gd:576
+#: planet/games/yard_games.gd:322 planet/races/races.gd:580
 msgid "Try again at the board."
 msgstr "[Ţŕý àĝàîñ àţ ţĥé bôàŕð. ~~~~~]"
 
@@ -1026,7 +1026,7 @@ msgstr "[Ţĥé ĝôàļ îš %d þôîñţš. Ţŕý àĝàîñ? ~~~~~~~~~]"
 msgid "Your best score"
 msgstr "[Ýôûŕ béšţ šçôŕé ~~]"
 
-#: planet/games/yard_games.gd:390 planet/races/races.gd:832
+#: planet/games/yard_games.gd:390 planet/races/races.gd:837
 msgid "You won: %s"
 msgstr "[Ýôû ŵôñ: %s ~]"
 
@@ -7230,95 +7230,95 @@ msgstr "[%.1f š béĥîñð %s ~~~]"
 msgid "Flags %d / %d"
 msgstr "[Fļàĝš %d / %d ~~]"
 
-#: planet/races/races.gd:265
+#: planet/races/races.gd:267
 msgid "Course blocked. Hexes left to clean: %d"
 msgstr "[Çôûŕšé bļôçķéð. Ĥéxéš ļéƒţ ţô çļéàñ: %d ~~~~~~~~~~~]"
 
-#: planet/races/races.gd:267
+#: planet/races/races.gd:269
 msgid "Board the mail boat to race here."
 msgstr "[Bôàŕð ţĥé màîļ bôàţ ţô ŕàçé ĥéŕé. ~~~~~~~~~]"
 
-#: planet/races/races.gd:269
+#: planet/races/races.gd:271
 msgid "%s   race against the clock"
 msgstr "[%s   ŕàçé àĝàîñšţ ţĥé çļôçķ ~~~~~~]"
 
-#: planet/races/races.gd:270
+#: planet/races/races.gd:272
 msgid "%s   race %s"
 msgstr "[%s   ŕàçé %s ~]"
 
-#: planet/races/races.gd:293
+#: planet/races/races.gd:295
 msgid "CD: %s"
 msgstr "[ÇÐ: %s ~]"
 
-#: planet/races/races.gd:295 planet/races/races.gd:831 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:297 planet/races/races.gd:836 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "[+%d Þàŕţš ~]"
 
-#: planet/races/races.gd:384
+#: planet/races/races.gd:387
 msgid "Flags in any order"
 msgstr "[Fļàĝš îñ àñý ôŕðéŕ ~~~]"
 
-#: planet/races/races.gd:384
+#: planet/races/races.gd:387
 msgid "Against %s"
 msgstr "[Àĝàîñšţ %s ~]"
 
-#: planet/races/races.gd:385
+#: planet/races/races.gd:388
 msgid "Target time: %s"
 msgstr "[Ţàŕĝéţ ţîmé: %s ~~]"
 
-#: planet/races/races.gd:386
+#: planet/races/races.gd:389
 msgid "Your best: %s"
 msgstr "[Ýôûŕ béšţ: %s ~~]"
 
-#: planet/races/races.gd:386
+#: planet/races/races.gd:389
 msgid "Prize: %s"
 msgstr "[Þŕîžé: %s ~]"
 
-#: planet/races/races.gd:464
+#: planet/races/races.gd:468
 msgid "%s starts %d seconds after you."
 msgstr "[%s šţàŕţš %d šéçôñðš àƒţéŕ ýôû. ~~~~~~~~]"
 
-#: planet/races/races.gd:466
+#: planet/races/races.gd:470
 msgid "Get every flag in any order, then return to the start."
 msgstr "[Ĝéţ évéŕý ƒļàĝ îñ àñý ôŕðéŕ, ţĥéñ ŕéţûŕñ ţô ţĥé šţàŕţ. ~~~~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:522
+#: planet/races/races.gd:526
 msgid "Go!"
 msgstr "[Ĝô! ~]"
 
-#: planet/races/races.gd:570
+#: planet/races/races.gd:574
 msgid "Back to the course"
 msgstr "[Bàçķ ţô ţĥé çôûŕšé ~~~]"
 
-#: planet/races/races.gd:575
+#: planet/races/races.gd:579
 msgid "Race stopped"
 msgstr "[Ŕàçé šţôþþéð ~]"
 
-#: planet/races/races.gd:658
+#: planet/races/races.gd:662
 msgid "Loop back to the green light."
 msgstr "[Ļôôþ bàçķ ţô ţĥé ĝŕééñ ļîĝĥţ. ~~~~~~~]"
 
-#: planet/races/races.gd:709
+#: planet/races/races.gd:713
 msgid "All flags home! Margin: %.1f s"
 msgstr "[Àļļ ƒļàĝš ĥômé! Màŕĝîñ: %.1f š ~~~~~~~]"
 
-#: planet/races/races.gd:711
+#: planet/races/races.gd:715
 msgid "You won! %.1f s ahead of %s"
 msgstr "[Ýôû ŵôñ! %.1f š àĥéàð ôƒ %s ~~~~~~]"
 
-#: planet/races/races.gd:711
+#: planet/races/races.gd:715
 msgid "First across: %s by %.1f s"
 msgstr "[Fîŕšţ àçŕôšš: %s bý %.1f š ~~~~~~]"
 
-#: planet/races/races.gd:712
+#: planet/races/races.gd:716
 msgid "Your best time"
 msgstr "[Ýôûŕ béšţ ţîmé ~~]"
 
-#: planet/races/races.gd:746
+#: planet/races/races.gd:750
 msgid "Time's up. Race again?"
 msgstr "[Ţîmé'š ûþ. Ŕàçé àĝàîñ? ~~~~~]"
 
-#: planet/races/races.gd:746
+#: planet/races/races.gd:750
 msgid "First across: %s. Race again?"
 msgstr "[Fîŕšţ àçŕôšš: %s. Ŕàçé àĝàîñ? ~~~~~~~]"
 
@@ -30055,6 +30055,150 @@ msgstr "[Çļéàŕ ţĥé ƒàļļéñ ĥàļļ, ţĥéñ ŵàķé ţĥé Šmé
 #: data/planets.json:anvil.hubs[old_smelt].reason
 msgid "The roof fell in years ago. Its frame would hold up a garden."
 msgstr "[Ţĥé ŕôôƒ ƒéļļ îñ ýéàŕš àĝô. Îţš ƒŕàmé ŵôûļð ĥôļð ûþ à ĝàŕðéñ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_town.before.text
+msgid "A day off, and Scoopie picks a road race."
+msgstr "[À ðàý ôƒƒ, àñð Šçôôþîé þîçķš à ŕôàð ŕàçé. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_town.won.text
+msgid "Scoopie nodded. Quite a speech for him."
+msgstr "[Šçôôþîé ñôððéð. Qûîţé à šþééçĥ ƒôŕ ĥîm. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_town.retry.text
+msgid "I’d race him again. He knows all the best streets."
+msgstr "[Î’ð ŕàçé ĥîm àĝàîñ. Ĥé ķñôŵš àļļ ţĥé béšţ šţŕééţš. ~~~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_flags.before.text
+msgid "Ten flags. I’ve already picked my favourite."
+msgstr "[Ţéñ ƒļàĝš. Î’vé àļŕéàðý þîçķéð mý ƒàvôûŕîţé. ~~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_flags.won.text
+msgid "You even brought my favourite home."
+msgstr "[Ýôû évéñ bŕôûĝĥţ mý ƒàvôûŕîţé ĥômé. ~~~~~~~~~]"
+
+#: data/race_lines.json:vd_flags.retry.text
+msgid "Next time, my favourite first. Which one was it?"
+msgstr "[Ñéxţ ţîmé, mý ƒàvôûŕîţé ƒîŕšţ. Ŵĥîçĥ ôñé ŵàš îţ? ~~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_ring.before.text
+msgid "Who gave the Haul Bug a sled?"
+msgstr "[Ŵĥô ĝàvé ţĥé Ĥàûļ Bûĝ à šļéð? ~~~~~~~]"
+
+#: data/race_lines.json:vd_ring.won.text
+msgid "I bet the Haul Bug wants your sled now."
+msgstr "[Î béţ ţĥé Ĥàûļ Bûĝ ŵàñţš ýôûŕ šļéð ñôŵ. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:vd_ring.retry.text
+msgid "I’ll admit it. A sled suits him."
+msgstr "[Î’ļļ àðmîţ îţ. À šļéð šûîţš ĥîm. ~~~~~~~~]"
+
+#: data/race_lines.json:oc_slalom.before.text
+msgid "I tried counting the bends. I got dizzy."
+msgstr "[Î ţŕîéð çôûñţîñĝ ţĥé béñðš. Î ĝôţ ðîžžý. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:oc_slalom.won.text
+msgid "Lovely straight line. In little pieces."
+msgstr "[Ļôvéļý šţŕàîĝĥţ ļîñé. Îñ ļîţţļé þîéçéš. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:oc_slalom.retry.text
+msgid "I’ll lie down till the dunes stop spinning."
+msgstr "[Î’ļļ ļîé ðôŵñ ţîļļ ţĥé ðûñéš šţôþ šþîññîñĝ. ~~~~~~~~~~~~]"
+
+#: data/race_lines.json:oc_chase.before.text
+msgid "I can see the storm from here. I’ll watch for you."
+msgstr "[Î çàñ šéé ţĥé šţôŕm ƒŕôm ĥéŕé. Î’ļļ ŵàţçĥ ƒôŕ ýôû. ~~~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:oc_chase.won.text
+msgid "You found every gate in all that sand."
+msgstr "[Ýôû ƒôûñð évéŕý ĝàţé îñ àļļ ţĥàţ šàñð. ~~~~~~~~~~]"
+
+#: data/race_lines.json:oc_chase.retry.text
+msgid "I’m glad I can see you again through the sand."
+msgstr "[Î’m ĝļàð Î çàñ šéé ýôû àĝàîñ ţĥŕôûĝĥ ţĥé šàñð. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_arches.before.text
+msgid "A shower curtain? That hardly counts as a sail."
+msgstr "[À šĥôŵéŕ çûŕţàîñ? Ţĥàţ ĥàŕðļý çôûñţš àš à šàîļ. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_arches.won.text
+msgid "You’ve saved the honour of the mail boat."
+msgstr "[Ýôû’vé šàvéð ţĥé ĥôñôûŕ ôƒ ţĥé màîļ bôàţ. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_arches.retry.text
+msgid "I take it back. That curtain is a sail."
+msgstr "[Î ţàķé îţ bàçķ. Ţĥàţ çûŕţàîñ îš à šàîļ. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_flags.before.text
+msgid "I’ll count the lights on the water with you."
+msgstr "[Î’ļļ çôûñţ ţĥé ļîĝĥţš ôñ ţĥé ŵàţéŕ ŵîţĥ ýôû. ~~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_flags.won.text
+msgid "The tenth light went out. Then you came home."
+msgstr "[Ţĥé ţéñţĥ ļîĝĥţ ŵéñţ ôûţ. Ţĥéñ ýôû çàmé ĥômé. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_flags.retry.text
+msgid "I’ll keep watch over the bay. Take your time."
+msgstr "[Î’ļļ ķééþ ŵàţçĥ ôvéŕ ţĥé bàý. Ţàķé ýôûŕ ţîmé. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_grand.before.text
+msgid "Three drums and a piano. That’s most of a band."
+msgstr "[Ţĥŕéé ðŕûmš àñð à þîàñô. Ţĥàţ’š môšţ ôƒ à bàñð. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:tw_grand.won.text
+msgid "You set the tempo. I liked it."
+msgstr "[Ýôû šéţ ţĥé ţémþô. Î ļîķéð îţ. ~~~~~~~]"
+
+#: data/race_lines.json:tw_grand.retry.text
+msgid "I’ll ask the piano if it knows a slower tune."
+msgstr "[Î’ļļ àšķ ţĥé þîàñô îƒ îţ ķñôŵš à šļôŵéŕ ţûñé. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:rm_ice.before.text
+msgid "I asked the ice for a little more grip."
+msgstr "[Î àšķéð ţĥé îçé ƒôŕ à ļîţţļé môŕé ĝŕîþ. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:rm_ice.won.text
+msgid "I see you two came to an agreement."
+msgstr "[Î šéé ýôû ţŵô çàmé ţô àñ àĝŕééméñţ. ~~~~~~~~~]"
+
+#: data/race_lines.json:rm_ice.retry.text
+msgid "The ice is still thinking it over."
+msgstr "[Ţĥé îçé îš šţîļļ ţĥîñķîñĝ îţ ôvéŕ. ~~~~~~~~~]"
+
+#: data/race_lines.json:rm_flags.before.text
+msgid "Twelve flags in the snow. I can see every one."
+msgstr "[Ţŵéļvé ƒļàĝš îñ ţĥé šñôŵ. Î çàñ šéé évéŕý ôñé. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:rm_flags.won.text
+msgid "You brought a little colour back from the snow."
+msgstr "[Ýôû bŕôûĝĥţ à ļîţţļé çôļôûŕ bàçķ ƒŕôm ţĥé šñôŵ. ~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:rm_flags.retry.text
+msgid "Take a moment to warm up. I’m still here."
+msgstr "[Ţàķé à môméñţ ţô ŵàŕm ûþ. Î’m šţîļļ ĥéŕé. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:an_hunt.before.text
+msgid "Four seconds of peace and quiet. Luxury."
+msgstr "[Fôûŕ šéçôñðš ôƒ þéàçé àñð qûîéţ. Ļûxûŕý. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:an_hunt.won.text
+msgid "I’d put you in charge of the Night Express."
+msgstr "[Î’ð þûţ ýôû îñ çĥàŕĝé ôƒ ţĥé Ñîĝĥţ Éxþŕéšš. ~~~~~~~~~~~~]"
+
+#: data/race_lines.json:an_hunt.retry.text
+msgid "That Scrap Cutter takes the timetable seriously."
+msgstr "[Ţĥàţ Šçŕàþ Çûţţéŕ ţàķéš ţĥé ţîméţàbļé šéŕîôûšļý. ~~~~~~~~~~~~~~]"
+
+#: data/race_lines.json:an_shift.before.text
+msgid "Two laps? I hope we get a tea break."
+msgstr "[Ţŵô ļàþš? Î ĥôþé ŵé ĝéţ à ţéà bŕéàķ. ~~~~~~~~~~]"
+
+#: data/race_lines.json:an_shift.won.text
+msgid "Two shifts done. That’s two tea breaks."
+msgstr "[Ţŵô šĥîƒţš ðôñé. Ţĥàţ’š ţŵô ţéà bŕéàķš. ~~~~~~~~~~~]"
+
+#: data/race_lines.json:an_shift.retry.text
+msgid "I’m calling a tea break anyway."
+msgstr "[Î’m çàļļîñĝ à ţéà bŕéàķ àñýŵàý. ~~~~~~~~]"
 
 #: data/races.json:races[vd_town].name
 msgid "Town Dash"

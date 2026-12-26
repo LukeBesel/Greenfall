@@ -993,7 +993,7 @@ msgstr "%s   %sで遊ぶ"
 msgid "Game stopped"
 msgstr "ゲーム終了"
 
-#: planet/games/yard_games.gd:322 planet/races/races.gd:576
+#: planet/games/yard_games.gd:322 planet/races/races.gd:580
 msgid "Try again at the board."
 msgstr "看板に戻るとまた遊べるよ。"
 
@@ -1029,7 +1029,7 @@ msgstr "目標は%d点。もう一回？"
 msgid "Your best score"
 msgstr "自己ベスト"
 
-#: planet/games/yard_games.gd:390 planet/races/races.gd:832
+#: planet/games/yard_games.gd:390 planet/races/races.gd:837
 msgid "You won: %s"
 msgstr "獲得：%s"
 
@@ -7233,95 +7233,95 @@ msgstr "%.1f秒おくれ（%s）"
 msgid "Flags %d / %d"
 msgstr "旗 %d / %d"
 
-#: planet/races/races.gd:265
+#: planet/races/races.gd:267
 msgid "Course blocked. Hexes left to clean: %d"
 msgstr "コースのゴミを片づけよう。あと%dヘックス"
 
-#: planet/races/races.gd:267
+#: planet/races/races.gd:269
 msgid "Board the mail boat to race here."
 msgstr "郵便船に乗ってレースに出よう。"
 
-#: planet/races/races.gd:269
+#: planet/races/races.gd:271
 msgid "%s   race against the clock"
 msgstr "%s   タイムレース"
 
-#: planet/races/races.gd:270
+#: planet/races/races.gd:272
 msgid "%s   race %s"
 msgstr "%s   レース：対 %s"
 
-#: planet/races/races.gd:293
+#: planet/races/races.gd:295
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:295 planet/races/races.gd:831 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:297 planet/races/races.gd:836 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
-#: planet/races/races.gd:384
+#: planet/races/races.gd:387
 msgid "Flags in any order"
 msgstr "旗はどの順番でもOK"
 
-#: planet/races/races.gd:384
+#: planet/races/races.gd:387
 msgid "Against %s"
 msgstr "対 %s"
 
-#: planet/races/races.gd:385
+#: planet/races/races.gd:388
 msgid "Target time: %s"
 msgstr "目標タイム：%s"
 
-#: planet/races/races.gd:386
+#: planet/races/races.gd:389
 msgid "Your best: %s"
 msgstr "自己ベスト：%s"
 
-#: planet/races/races.gd:386
+#: planet/races/races.gd:389
 msgid "Prize: %s"
 msgstr "賞品：%s"
 
-#: planet/races/races.gd:464
+#: planet/races/races.gd:468
 msgid "%s starts %d seconds after you."
 msgstr "%sは%d秒後にスタート。"
 
-#: planet/races/races.gd:466
+#: planet/races/races.gd:470
 msgid "Get every flag in any order, then return to the start."
 msgstr "好きな順に旗を全部集めて、スタートに戻ろう。"
 
-#: planet/races/races.gd:522
+#: planet/races/races.gd:526
 msgid "Go!"
 msgstr "スタート！"
 
-#: planet/races/races.gd:570
+#: planet/races/races.gd:574
 msgid "Back to the course"
 msgstr "コースに戻って"
 
-#: planet/races/races.gd:575
+#: planet/races/races.gd:579
 msgid "Race stopped"
 msgstr "レース終了"
 
-#: planet/races/races.gd:658
+#: planet/races/races.gd:662
 msgid "Loop back to the green light."
 msgstr "緑の光まで戻って通り直そう。"
 
-#: planet/races/races.gd:709
+#: planet/races/races.gd:713
 msgid "All flags home! Margin: %.1f s"
 msgstr "旗を全部集めた！ タイム差：%.1f秒"
 
-#: planet/races/races.gd:711
+#: planet/races/races.gd:715
 msgid "You won! %.1f s ahead of %s"
 msgstr "勝ちました！%.1f秒差（%s）"
 
-#: planet/races/races.gd:711
+#: planet/races/races.gd:715
 msgid "First across: %s by %.1f s"
 msgstr "先にゴールしたのは%s。差は%.1f秒"
 
-#: planet/races/races.gd:712
+#: planet/races/races.gd:716
 msgid "Your best time"
 msgstr "自己ベスト"
 
-#: planet/races/races.gd:746
+#: planet/races/races.gd:750
 msgid "Time's up. Race again?"
 msgstr "時間切れ。もう一度走る？"
 
-#: planet/races/races.gd:746
+#: planet/races/races.gd:750
 msgid "First across: %s. Race again?"
 msgstr "%sがゴール。もう一度走る？"
 
@@ -30024,6 +30024,150 @@ msgstr "崩れた建物を片づけて、製錬所の骨組みを起こそう。
 #: data/planets.json:anvil.hubs[old_smelt].reason
 msgid "The roof fell in years ago. Its frame would hold up a garden."
 msgstr "屋根は何年も前に落ちた。骨組みは庭を支えられそうだ。"
+
+#: data/race_lines.json:vd_town.before.text
+msgid "A day off, and Scoopie picks a road race."
+msgstr "せっかくの休みに、Scoopieは街でレースか。"
+
+#: data/race_lines.json:vd_town.won.text
+msgid "Scoopie nodded. Quite a speech for him."
+msgstr "Scoopieがうなずいた。あれで長い演説のつもりだよ。"
+
+#: data/race_lines.json:vd_town.retry.text
+msgid "I’d race him again. He knows all the best streets."
+msgstr "ぼくならまた走るよ。あの子、いい道をよく知ってる。"
+
+#: data/race_lines.json:vd_flags.before.text
+msgid "Ten flags. I’ve already picked my favourite."
+msgstr "旗が十本。ぼくはもうお気に入りを決めたよ。"
+
+#: data/race_lines.json:vd_flags.won.text
+msgid "You even brought my favourite home."
+msgstr "ぼくのお気に入りも持って帰ってくれたんだ。"
+
+#: data/race_lines.json:vd_flags.retry.text
+msgid "Next time, my favourite first. Which one was it?"
+msgstr "今度はお気に入りからにしよう。どれだっけ？"
+
+#: data/race_lines.json:vd_ring.before.text
+msgid "Who gave the Haul Bug a sled?"
+msgstr "Haul Bugにそりを渡したのはだれ？"
+
+#: data/race_lines.json:vd_ring.won.text
+msgid "I bet the Haul Bug wants your sled now."
+msgstr "Haul Bug、今度はそっちのそりがほしいだろうね。"
+
+#: data/race_lines.json:vd_ring.retry.text
+msgid "I’ll admit it. A sled suits him."
+msgstr "認めるよ。あの子、そりが似合うね。"
+
+#: data/race_lines.json:oc_slalom.before.text
+msgid "I tried counting the bends. I got dizzy."
+msgstr "曲がり角を数えてたら、目が回ったよ。"
+
+#: data/race_lines.json:oc_slalom.won.text
+msgid "Lovely straight line. In little pieces."
+msgstr "きれいな直線だったよ。細切れだけど。"
+
+#: data/race_lines.json:oc_slalom.retry.text
+msgid "I’ll lie down till the dunes stop spinning."
+msgstr "砂丘が回るのが止まるまで、ぼくは横になってるよ。"
+
+#: data/race_lines.json:oc_chase.before.text
+msgid "I can see the storm from here. I’ll watch for you."
+msgstr "ここからも砂嵐が見える。きみを見守っているよ。"
+
+#: data/race_lines.json:oc_chase.won.text
+msgid "You found every gate in all that sand."
+msgstr "あの砂嵐の中で、きみは全部のゲートを見つけたね。"
+
+#: data/race_lines.json:oc_chase.retry.text
+msgid "I’m glad I can see you again through the sand."
+msgstr "砂の向こうにまたきみが見えて、ほっとしたよ。"
+
+#: data/race_lines.json:tw_arches.before.text
+msgid "A shower curtain? That hardly counts as a sail."
+msgstr "シャワーカーテン？ あれを帆って呼ぶの？"
+
+#: data/race_lines.json:tw_arches.won.text
+msgid "You’ve saved the honour of the mail boat."
+msgstr "郵便船の名誉を守ったね。"
+
+#: data/race_lines.json:tw_arches.retry.text
+msgid "I take it back. That curtain is a sail."
+msgstr "さっきのは取り消すよ。あのカーテンは立派な帆だ。"
+
+#: data/race_lines.json:tw_flags.before.text
+msgid "I’ll count the lights on the water with you."
+msgstr "水の上の光を、きみと一緒に数えるよ。"
+
+#: data/race_lines.json:tw_flags.won.text
+msgid "The tenth light went out. Then you came home."
+msgstr "十個目の光が消えて、きみが帰ってきた。"
+
+#: data/race_lines.json:tw_flags.retry.text
+msgid "I’ll keep watch over the bay. Take your time."
+msgstr "わたしが湾を見ているよ。ゆっくりでいい。"
+
+#: data/race_lines.json:tw_grand.before.text
+msgid "Three drums and a piano. That’s most of a band."
+msgstr "ドラム缶三つにピアノ。もう少しでバンドだね。"
+
+#: data/race_lines.json:tw_grand.won.text
+msgid "You set the tempo. I liked it."
+msgstr "きみが決めたテンポ、ぼくは好きだよ。"
+
+#: data/race_lines.json:tw_grand.retry.text
+msgid "I’ll ask the piano if it knows a slower tune."
+msgstr "もっとゆっくりの曲もあるか、ピアノに聞いてみるよ。"
+
+#: data/race_lines.json:rm_ice.before.text
+msgid "I asked the ice for a little more grip."
+msgstr "氷にもう少し滑らなくしてって頼んでみたよ。"
+
+#: data/race_lines.json:rm_ice.won.text
+msgid "I see you two came to an agreement."
+msgstr "どうやら氷と話がついたみたいだね。"
+
+#: data/race_lines.json:rm_ice.retry.text
+msgid "The ice is still thinking it over."
+msgstr "氷はまだ考え中だって。"
+
+#: data/race_lines.json:rm_flags.before.text
+msgid "Twelve flags in the snow. I can see every one."
+msgstr "雪の中に旗が十二本。一本ずつ、よく見える。"
+
+#: data/race_lines.json:rm_flags.won.text
+msgid "You brought a little colour back from the snow."
+msgstr "きみが雪の中から少し色を持ち帰ってくれたね。"
+
+#: data/race_lines.json:rm_flags.retry.text
+msgid "Take a moment to warm up. I’m still here."
+msgstr "少し温まるといい。わたしはここにいるよ。"
+
+#: data/race_lines.json:an_hunt.before.text
+msgid "Four seconds of peace and quiet. Luxury."
+msgstr "四秒も静かに過ごせる。ぜいたくだね。"
+
+#: data/race_lines.json:an_hunt.won.text
+msgid "I’d put you in charge of the Night Express."
+msgstr "ぼくならナイトエクスプレスの運転はきみに任せるよ。"
+
+#: data/race_lines.json:an_hunt.retry.text
+msgid "That Scrap Cutter takes the timetable seriously."
+msgstr "あのScrap Cutter、時刻表には厳しいね。"
+
+#: data/race_lines.json:an_shift.before.text
+msgid "Two laps? I hope we get a tea break."
+msgstr "二周？ お茶の時間もあるといいな。"
+
+#: data/race_lines.json:an_shift.won.text
+msgid "Two shifts done. That’s two tea breaks."
+msgstr "二回分働いたから、お茶も二回だね。"
+
+#: data/race_lines.json:an_shift.retry.text
+msgid "I’m calling a tea break anyway."
+msgstr "どっちにしても、ここでお茶にしよう。"
 
 #: data/races.json:races[vd_town].name
 msgid "Town Dash"

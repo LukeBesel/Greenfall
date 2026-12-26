@@ -993,7 +993,7 @@ msgstr "%s   jogar %s"
 msgid "Game stopped"
 msgstr "Fim da partida"
 
-#: planet/games/yard_games.gd:322 planet/races/races.gd:576
+#: planet/games/yard_games.gd:322 planet/races/races.gd:580
 msgid "Try again at the board."
 msgstr "Volte à placa para tentar de novo."
 
@@ -1029,7 +1029,7 @@ msgstr "Meta: %d pontos. Mais uma vez?"
 msgid "Your best score"
 msgstr "Sua melhor pontuação"
 
-#: planet/games/yard_games.gd:390 planet/races/races.gd:832
+#: planet/games/yard_games.gd:390 planet/races/races.gd:837
 msgid "You won: %s"
 msgstr "Você ganhou: %s"
 
@@ -7233,95 +7233,95 @@ msgstr "%.1f s atrás de %s"
 msgid "Flags %d / %d"
 msgstr "Bandeiras %d / %d"
 
-#: planet/races/races.gd:265
+#: planet/races/races.gd:267
 msgid "Course blocked. Hexes left to clean: %d"
 msgstr "Pista bloqueada. Hexágonos para limpar: %d"
 
-#: planet/races/races.gd:267
+#: planet/races/races.gd:269
 msgid "Board the mail boat to race here."
 msgstr "Suba no barco do correio para disputar a corrida."
 
-#: planet/races/races.gd:269
+#: planet/races/races.gd:271
 msgid "%s   race against the clock"
 msgstr "%s   corrida contra o relógio"
 
-#: planet/races/races.gd:270
+#: planet/races/races.gd:272
 msgid "%s   race %s"
 msgstr "%s   corrida contra %s"
 
-#: planet/races/races.gd:293
+#: planet/races/races.gd:295
 msgid "CD: %s"
 msgstr "CD: %s"
 
-#: planet/races/races.gd:295 planet/races/races.gd:831 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:297 planet/races/races.gd:836 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d peças"
 
-#: planet/races/races.gd:384
+#: planet/races/races.gd:387
 msgid "Flags in any order"
 msgstr "Bandeiras em qualquer ordem"
 
-#: planet/races/races.gd:384
+#: planet/races/races.gd:387
 msgid "Against %s"
 msgstr "Contra %s"
 
-#: planet/races/races.gd:385
+#: planet/races/races.gd:388
 msgid "Target time: %s"
 msgstr "Tempo-alvo: %s"
 
-#: planet/races/races.gd:386
+#: planet/races/races.gd:389
 msgid "Your best: %s"
 msgstr "Seu melhor tempo: %s"
 
-#: planet/races/races.gd:386
+#: planet/races/races.gd:389
 msgid "Prize: %s"
 msgstr "Prêmio: %s"
 
-#: planet/races/races.gd:464
+#: planet/races/races.gd:468
 msgid "%s starts %d seconds after you."
 msgstr "%s sai %d segundos depois de você."
 
-#: planet/races/races.gd:466
+#: planet/races/races.gd:470
 msgid "Get every flag in any order, then return to the start."
 msgstr "Pegue todas as bandeiras em qualquer ordem e volte à largada."
 
-#: planet/races/races.gd:522
+#: planet/races/races.gd:526
 msgid "Go!"
 msgstr "Já!"
 
-#: planet/races/races.gd:570
+#: planet/races/races.gd:574
 msgid "Back to the course"
 msgstr "Volte ao percurso"
 
-#: planet/races/races.gd:575
+#: planet/races/races.gd:579
 msgid "Race stopped"
 msgstr "Fim da corrida"
 
-#: planet/races/races.gd:658
+#: planet/races/races.gd:662
 msgid "Loop back to the green light."
 msgstr "Dê a volta e passe pela luz verde."
 
-#: planet/races/races.gd:709
+#: planet/races/races.gd:713
 msgid "All flags home! Margin: %.1f s"
 msgstr "Todas as bandeiras! Margem: %.1f s"
 
-#: planet/races/races.gd:711
+#: planet/races/races.gd:715
 msgid "You won! %.1f s ahead of %s"
 msgstr "Você venceu! %.1f s à frente de %s"
 
-#: planet/races/races.gd:711
+#: planet/races/races.gd:715
 msgid "First across: %s by %.1f s"
 msgstr "Primeiro lugar: %s por %.1f s"
 
-#: planet/races/races.gd:712
+#: planet/races/races.gd:716
 msgid "Your best time"
 msgstr "Seu melhor tempo"
 
-#: planet/races/races.gd:746
+#: planet/races/races.gd:750
 msgid "Time's up. Race again?"
 msgstr "O tempo acabou. Outra corrida?"
 
-#: planet/races/races.gd:746
+#: planet/races/races.gd:750
 msgid "First across: %s. Race again?"
 msgstr "Vitória de %s. Outra corrida?"
 
@@ -30058,6 +30058,150 @@ msgstr "Limpe o galpão caído e desperte a Estrutura da fundição."
 #: data/planets.json:anvil.hubs[old_smelt].reason
 msgid "The roof fell in years ago. Its frame would hold up a garden."
 msgstr "O telhado caiu há anos. A estrutura aguentaria um jardim."
+
+#: data/race_lines.json:vd_town.before.text
+msgid "A day off, and Scoopie picks a road race."
+msgstr "Um dia de folga e Scoopie resolve apostar corrida."
+
+#: data/race_lines.json:vd_town.won.text
+msgid "Scoopie nodded. Quite a speech for him."
+msgstr "Scoopie fez que sim com a cabeça. Pra ele, é um discurso."
+
+#: data/race_lines.json:vd_town.retry.text
+msgid "I’d race him again. He knows all the best streets."
+msgstr "Eu correria com ele de novo. Ele conhece as melhores ruas."
+
+#: data/race_lines.json:vd_flags.before.text
+msgid "Ten flags. I’ve already picked my favourite."
+msgstr "Dez bandeiras. Já escolhi a minha favorita."
+
+#: data/race_lines.json:vd_flags.won.text
+msgid "You even brought my favourite home."
+msgstr "Você trouxe até a minha bandeira favorita."
+
+#: data/race_lines.json:vd_flags.retry.text
+msgid "Next time, my favourite first. Which one was it?"
+msgstr "Da próxima vez, a minha favorita primeiro. Qual era mesmo?"
+
+#: data/race_lines.json:vd_ring.before.text
+msgid "Who gave the Haul Bug a sled?"
+msgstr "Quem deu um trenó pro Haul Bug?"
+
+#: data/race_lines.json:vd_ring.won.text
+msgid "I bet the Haul Bug wants your sled now."
+msgstr "Aposto que agora o Haul Bug quer o seu trenó."
+
+#: data/race_lines.json:vd_ring.retry.text
+msgid "I’ll admit it. A sled suits him."
+msgstr "Tenho que admitir. O trenó combina com ele."
+
+#: data/race_lines.json:oc_slalom.before.text
+msgid "I tried counting the bends. I got dizzy."
+msgstr "Tentei contar as curvas. Fiquei tonto."
+
+#: data/race_lines.json:oc_slalom.won.text
+msgid "Lovely straight line. In little pieces."
+msgstr "Uma bela reta. Em pedacinhos."
+
+#: data/race_lines.json:oc_slalom.retry.text
+msgid "I’ll lie down till the dunes stop spinning."
+msgstr "Vou me deitar até as dunas pararem de girar."
+
+#: data/race_lines.json:oc_chase.before.text
+msgid "I can see the storm from here. I’ll watch for you."
+msgstr "Daqui eu vejo a tempestade. Vou ficar de olho em você."
+
+#: data/race_lines.json:oc_chase.won.text
+msgid "You found every gate in all that sand."
+msgstr "Mesmo com tanta areia, você achou todos os portões."
+
+#: data/race_lines.json:oc_chase.retry.text
+msgid "I’m glad I can see you again through the sand."
+msgstr "Que bom poder ver você de novo no meio da areia."
+
+#: data/race_lines.json:tw_arches.before.text
+msgid "A shower curtain? That hardly counts as a sail."
+msgstr "Uma cortina de chuveiro? E chamam isso de vela?"
+
+#: data/race_lines.json:tw_arches.won.text
+msgid "You’ve saved the honour of the mail boat."
+msgstr "Você salvou a honra do barco do correio."
+
+#: data/race_lines.json:tw_arches.retry.text
+msgid "I take it back. That curtain is a sail."
+msgstr "Retiro o que eu disse. Essa cortina é uma vela."
+
+#: data/race_lines.json:tw_flags.before.text
+msgid "I’ll count the lights on the water with you."
+msgstr "Vou contar as luzes na água junto com você."
+
+#: data/race_lines.json:tw_flags.won.text
+msgid "The tenth light went out. Then you came home."
+msgstr "A décima luz se apagou. Aí você voltou pra casa."
+
+#: data/race_lines.json:tw_flags.retry.text
+msgid "I’ll keep watch over the bay. Take your time."
+msgstr "Vou ficar de olho na baía. Sem pressa."
+
+#: data/race_lines.json:tw_grand.before.text
+msgid "Three drums and a piano. That’s most of a band."
+msgstr "Três tambores e um piano. Já dá quase uma banda."
+
+#: data/race_lines.json:tw_grand.won.text
+msgid "You set the tempo. I liked it."
+msgstr "Você ditou o ritmo. Eu gostei."
+
+#: data/race_lines.json:tw_grand.retry.text
+msgid "I’ll ask the piano if it knows a slower tune."
+msgstr "Vou perguntar ao piano se ele sabe uma música mais lenta."
+
+#: data/race_lines.json:rm_ice.before.text
+msgid "I asked the ice for a little more grip."
+msgstr "Pedi pro gelo dar um pouco mais de aderência."
+
+#: data/race_lines.json:rm_ice.won.text
+msgid "I see you two came to an agreement."
+msgstr "Pelo visto, você e o gelo chegaram a um acordo."
+
+#: data/race_lines.json:rm_ice.retry.text
+msgid "The ice is still thinking it over."
+msgstr "O gelo ainda está pensando no assunto."
+
+#: data/race_lines.json:rm_flags.before.text
+msgid "Twelve flags in the snow. I can see every one."
+msgstr "Doze bandeiras na neve. Daqui eu vejo todas."
+
+#: data/race_lines.json:rm_flags.won.text
+msgid "You brought a little colour back from the snow."
+msgstr "Você trouxe um pouco de cor do meio da neve."
+
+#: data/race_lines.json:rm_flags.retry.text
+msgid "Take a moment to warm up. I’m still here."
+msgstr "Pare um pouco pra se aquecer. Ainda estou aqui."
+
+#: data/race_lines.json:an_hunt.before.text
+msgid "Four seconds of peace and quiet. Luxury."
+msgstr "Quatro segundos de sossego. Que luxo."
+
+#: data/race_lines.json:an_hunt.won.text
+msgid "I’d put you in charge of the Night Express."
+msgstr "Eu deixaria você no comando do Expresso noturno."
+
+#: data/race_lines.json:an_hunt.retry.text
+msgid "That Scrap Cutter takes the timetable seriously."
+msgstr "Esse Scrap Cutter leva os horários a sério."
+
+#: data/race_lines.json:an_shift.before.text
+msgid "Two laps? I hope we get a tea break."
+msgstr "Duas voltas? Tomara que tenha uma pausa pro chá."
+
+#: data/race_lines.json:an_shift.won.text
+msgid "Two shifts done. That’s two tea breaks."
+msgstr "Dois turnos cumpridos. São duas pausas pro chá."
+
+#: data/race_lines.json:an_shift.retry.text
+msgid "I’m calling a tea break anyway."
+msgstr "De todo jeito, declaro aberta a pausa pro chá."
 
 #: data/races.json:races[vd_town].name
 msgid "Town Dash"
