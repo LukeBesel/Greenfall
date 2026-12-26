@@ -31524,6 +31524,10 @@ msgstr "Quatre cents personnes travaillaient dans ce port. Il faudra faire avec 
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "Deux îlots ont maintenant leurs racines dans l'eau, Lumi. Plante-en un ici, et je crois qu'elles nettoieront le prochain hexagone pour toi."
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "Plante le premier et recule. Toute la forêt veut aider."
+
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
@@ -31642,10 +31646,6 @@ msgstr "Plante dans les hexagones marqués. Redresse le panneau tombé."
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "Plante sur les terrains dégagés. Puis coupe le filet près de la tortue."
-
-#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "Plante le premier et recule. Toute la forêt veut aider."
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."

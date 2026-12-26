@@ -31490,6 +31490,10 @@ msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
+
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
@@ -31608,10 +31612,6 @@ msgstr "在标记的六角格里种树，再扶起倒下的牌子。"
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "在清好的空地上种树，然后割开海龟旁的网。"
-
-#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."

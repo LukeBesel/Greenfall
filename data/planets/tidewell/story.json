@@ -78,7 +78,8 @@
     "tw_base3": "The pans can power more robots if you build the base up.",
     "tw_dredger_3": "Three Dredgers can work the deep channel between the islands.",
     "tw_crew15": "Four hundred people used to work this harbour. Fifteen robots and you will have to do.",
-    "tw_grove_3": "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+    "tw_grove_3": "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you.",
+    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help."
   },
   "ways": {
     "tw_salt": "Press {cube} to make a bale. Take it to the scale by the bin.",
@@ -120,7 +121,6 @@
     "tw_grove_1": "Plant in each marked hex. Then set up the deck chair.",
     "tw_grove_2": "Plant in the marked hexes. Stand the fallen sign up.",
     "tw_grove_4": "Plant on the cleared spots. Then cut the net by the turtle.",
-    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help.",
     "tw_grove_quay": "At North Quay, press {interact} on the landing to hang the hat.",
     "tw_lost_log": "At the Old Ferry Dock, use {interact} by the open book.",
     "tw_lost_1": "Go ashore at the lookout. Check the note beside the spyglass.",

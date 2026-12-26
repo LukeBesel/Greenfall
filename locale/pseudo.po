@@ -31521,6 +31521,10 @@ msgstr "[Fôûŕ ĥûñðŕéð þéôþļé ûšéð ţô ŵôŕķ ţĥîš ĥ�
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "[Ţŵô îšļéţš ĥàvé ţĥéîŕ ŕôôţš îñ ţĥé ŵàţéŕ ñôŵ, Ļûmî. Þļàñţ ôñé ĥéŕé, àñð Î ţĥîñķ ţĥéý ŵîļļ çļéàŕ ţĥé ñéxţ ĥéx ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "[Þļàñţ ţĥé ƒîŕšţ ôñé àñð šţéþ bàçķ. Ţĥé ŵĥôļé ƒôŕéšţ ŵàñţš ţô ĥéļþ. ~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
@@ -31639,10 +31643,6 @@ msgstr "[Þļàñţ îñ ţĥé màŕķéð ĥéxéš. Šţàñð ţĥé ƒàļ�
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "[Þļàñţ ôñ ţĥé çļéàŕéð šþôţš. Ţĥéñ çûţ ţĥé ñéţ bý ţĥé ţûŕţļé. ~~~~~~~~~~~~~~~~~~]"
-
-#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "[Þļàñţ ţĥé ƒîŕšţ ôñé àñð šţéþ bàçķ. Ţĥé ŵĥôļé ƒôŕéšţ ŵàñţš ţô ĥéļþ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."
