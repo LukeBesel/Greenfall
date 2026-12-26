@@ -3,6 +3,8 @@ extends GutTest
 ## No scene build or elapsed clock. Use the actual cards, placements, race gates and job records.
 
 const Asides := preload("res://story/asides.gd")
+const RimeJobs := preload("res://planet/planets/rime/jobs/rime_jobs.gd")
+const Beds := preload("res://planet/planets/rime/jobs/beds.gd")
 const TideFavours := preload("res://planet/planets/tidewell/fun_favours.gd")
 const RimeFavours := preload("res://planet/planets/rime/fun/favours.gd")
 const AnvilFavours := preload("res://planet/planets/anvil/fun/favours.gd")
@@ -805,3 +807,101 @@ func test_rime_invitation_does_not_move_the_next_flight() -> void:
 	HubPlan.state(2)["seen"] = true
 	assert_eq(story.flight_destination(card), "")
 	assert_eq(story.value_of(card), story.target_of(card))
+
+
+func test_rime_later_finds_use_the_site_in_the_save(site: int = use_parameters([5, 14, 15, 8])) -> void:
+	_visit("rime", site)
+	var ids := {5: "warm_drill_bit", 14: "cold_recorder", 15: "pipe_toast_rack", 8: "memo_spike"}
+	var d := Treasures.def(ids[site])
+	assert_eq(int(d["site"]), site)
+	var e := _place(d, Treasures.new())
+	var title := tr("Optional: %s at %s") % [tr(d["name"]), HubPlan.hub_name("rime", site)]
+	var rows: Array = PlanetFiles.read("rime", "leads.json")["leads"]
+	var hits := 0
+	for row: Dictionary in rows:
+		if row.get("find") != d["id"]:
+			continue
+		assert_eq(int(row["site"]), site)
+		for id: String in row["steps"]:
+			var card := _rime_card(id)
+			assert_false(card.has("trail"))
+			assert_eq(_aside.line(card, _world), title, id)
+			_world.field.hex_clean[1] = 0
+			assert_eq(_aside.line(card, _world), "")
+			_world.field.hex_clean[1] = 1
+			e["taken"] = true
+			assert_eq(_aside.line(card, _world), "")
+			e["taken"] = false
+			GameState.flags["treasures"] = [d["id"]]
+			GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+			_aside = Asides.new()
+			assert_eq(_aside.line(card, _world), "")
+			GameState.flags.erase("treasures")
+			hits += 1
+	assert_gt(hits, 0)
+
+
+func test_rime_diary_needs_the_finished_bench_on_this_visit() -> void:
+	_visit("rime", 6)
+	var card := _rime_card("rime_research8")
+	assert_eq(_aside.line(card, _world), "")
+	var jobs := RimeJobs.new()
+	jobs.set_process(false)
+	_world.add_child(jobs)
+	_purpose.jobs = jobs
+	jobs._site = 6
+	for step: Dictionary in HubPlan.chain("rime", 6):
+		if step.get("id") == "beds":
+			jobs._step = step
+			break
+	assert_false(jobs._step.is_empty())
+	var beds := Beds.new()
+	jobs.add_child(beds)
+	jobs.game = beds
+	beds.setup(jobs, _world, jobs._step)
+	assert_eq(_aside.line(card, _world), "", "bench missing")
+	beds._bench = _prop(beds)
+	jobs._laying_out = true
+	assert_eq(_aside.line(card, _world), "")
+	jobs._laying_out = false
+	var diary := tr(str(jobs._step["diary"]["prompt"]))
+	assert_string_contains(_aside.line(card, _world), diary)
+	assert_eq(_aside.line(_rime_card("rime_light_dawn"), _world), "")
+	var next := _rime_card("hub_fly_8")
+	assert_string_contains(_aside.line(next, _world), diary)
+	beds._bench.hide()
+	assert_eq(_aside.line(next, _world), "")
+	beds._bench.show()
+	jobs._site = -1
+	assert_eq(_aside.line(next, _world), "")
+
+
+func test_rime_flags_are_a_return_to_the_lake_and_need_a_clear_foot_course() -> void:
+	_visit("rime", 13)
+	var races := _board("rm_flags")
+	var card := _rime_card("rime_plow5")
+	HubPlan.state(3)["woken"] = true
+	assert_eq(_aside.line(card, _world), "", "Ferry Cut is the wrong shore")
+	_visit("rime", 3)
+	assert_eq(_aside.line(_rime_card("rime_lake_voice"), _world), "")
+	card = _rime_card("rime_plow5")
+	_world.field.hex_clean[1] = 0
+	assert_eq(_aside.line(card, _world), "", "one dirty hex")
+	_world.field.hex_clean[1] = 1
+	var course: Dictionary = races.defs[0]
+	course["_left"] = 1
+	assert_eq(_aside.line(card, _world), "", "board still blocked")
+	course["_left"] = 0
+	var title := tr("Optional: %s at %s") % [tr("Frost Flags"), HubPlan.hub_name("rime", 3)]
+	assert_eq(_aside.line(card, _world), title)
+	assert_false(GameState.flags.has("races"), "a look at the card does not create a result")
+	var next := _rime_card("hub_fly_10")
+	assert_eq(_aside.line(next, _world), title)
+	var board: Node3D = races._stands["rm_flags"]
+	board.hide()
+	assert_eq(_aside.line(next, _world), "")
+	board.show()
+	Races.saved("rm_flags")["won"] = true
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	_aside = Asides.new()
+	assert_eq(_aside.line(next, _world), "")
