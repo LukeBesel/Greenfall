@@ -284,7 +284,12 @@ func _blow(steps: float) -> void:
 
 ## What turns runs down, stands a moment and picks up again; the landmark lets off its last steam.
 func _run_down(i: int) -> void:
-	Vfx.burst("steam", fun.landmark(i)["top"], Color(1, 1, 1, 0.5), 2.0)
+	if not still_here(i):
+		return
+	var mark: Dictionary = fun.landmark(i)
+	if mark.is_empty():
+		return  # the closing continues without steam from a missing landmark
+	Vfx.burst("steam", mark["top"], Color(1, 1, 1, 0.5), 2.0)
 	for n: Node in fun.purpose.sm.prefab(i).find_children("*", "Node3D", true, false):
 		var rotor: AnvilRotor = n as AnvilRotor
 		if rotor == null:

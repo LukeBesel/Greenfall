@@ -44,6 +44,22 @@ func standing(i: int) -> bool:
 	return base != null and base.is_built
 
 
+## The director follows the current site on a poll. The yard can change before that poll.
+func still_here(i: int) -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and is_instance_valid(fun) and fun.site == i \
+		and is_instance_valid(fun.purpose) and fun.purpose.site == i and is_instance_valid(fun.purpose.sm)
+
+
+## A wake or an upgrade can rebuild the landmark during a search. Only leaving cancels it.
+func wait_for_landmark(i: int) -> Dictionary:
+	while still_here(i):
+		var mark: Dictionary = fun.landmark(i)
+		if not mark.is_empty():
+			return mark
+		await get_tree().process_frame
+	return {}
+
+
 ## Dev: shows the part at the base Lumi is at, as a player would meet it, and returns what failed.
 ## snap.call("name") saves a picture of what Lumi sees (headless: does nothing). Await it.
 func play_through(_i: int, _snap: Callable) -> Array[String]:

@@ -275,7 +275,7 @@ func _hang(i: int, behind: bool) -> void:
 	_hanging = true
 	var spot: Dictionary = await _find_place(i)
 	_hanging = false
-	if spot.is_empty() or fun.site != i or _map("up").has(str(i)) or not is_inside_tree():
+	if spot.is_empty() or not still_here(i) or _map("up").has(str(i)):
 		return
 	if behind and _in_view(spot["pos"]):
 		return
@@ -296,7 +296,8 @@ func _find_place(i: int) -> Dictionary:
 		if i == 0 or far_yard == null or far_yard.layouts.has(i) or fun.site != i:
 			break
 		await get_tree().create_timer(0.5).timeout
-	if fun.site != i:
+	var mark: Dictionary = await wait_for_landmark(i)
+	if mark.is_empty():
 		return {}
 	var pad: Vector3 = fun.pad(i)
 	var up: Vector3 = pad.normalized()
@@ -313,7 +314,7 @@ func _find_place(i: int) -> Dictionary:
 	for at: Vector3 in tries:
 		order[at] = at.distance_to(pad) + rng.randf() * 9.0
 	tries.sort_custom(func(p: Vector3, q: Vector3) -> bool: return order[p] < order[q])
-	var busy: Array = _busy(i)
+	var busy: Array = _busy(i, mark["pos"])
 	var reach: TargetReach = TargetReach.for_world(world, true)
 	for in_sight: bool in [true, false]:
 		for at: Vector3 in tries:
@@ -332,8 +333,8 @@ func _find_place(i: int) -> Dictionary:
 
 
 ## [[point, metres to keep off it]]: what Lumi uses at base i, and his other traces.
-func _busy(i: int) -> Array:
-	var out: Array = [[fun.landmark(i)["pos"], 12.5]]
+func _busy(i: int, foot: Vector3) -> Array:
+	var out: Array = [[foot, 12.5]]
 	for e: Dictionary in (world.get("interactables") as Interactables)._items:
 		if is_instance_valid(e["node"]) and (e["node"] as Node3D).is_inside_tree():
 			out.append([(e["node"] as Node3D).global_position, minf(float(e["r"]), 8.0) + CLEAR_M])

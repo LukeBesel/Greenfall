@@ -155,12 +155,15 @@ func _find(i: int, key: String, entry: Dictionary) -> Dictionary:
 	if yard != Vector3.ZERO:
 		spots[id] = [yard.x, yard.y, yard.z, fun.field().hex_at(yard)]
 		return await fun.find_spot(i, key)
+	var landmark: Dictionary = fun.landmark(i)
+	if landmark.is_empty():
+		return {}  # _fill retries once the yard stands again
 	var near: float = float(entry.get("near", 20.0))
 	var tries: Array[Dictionary] = []
 	for far: float in [38.0, 50.0, 50.0, 62.0, 62.0, 80.0, 80.0]:
 		var want: Dictionary = {"near": near, "far": far, "clean": true}
 		if entry.get("by", "") == "landmark" and tries.size() < 4:
-			want["by"] = fun.landmark(i)["pos"]
+			want["by"] = landmark["pos"]
 			want["by_m"] = float(entry.get("by_m", 45.0))
 		tries.append(want)
 	var reach: TargetReach = TargetReach.for_world(world, true)
@@ -191,9 +194,12 @@ func _find(i: int, key: String, entry: Dictionary) -> Dictionary:
 ## to clean, and those only start outside the yard. The place goes with its spots all the same, so
 ## that the other surprises keep clear of it.
 func _in_yard(i: int, key: String, wish_m: float) -> Vector3:
+	var landmark: Dictionary = fun.landmark(i)
+	if landmark.is_empty():
+		return Vector3.ZERO
 	var p: SitePrefab = fun.purpose.sm.prefab(i)
 	var pad: Vector3 = fun.pad(i)
-	var mark: Vector3 = fun.landmark(i)["pos"]
+	var mark: Vector3 = landmark["pos"]
 	var land: SphereField = fun.field()
 	var reach: TargetReach = TargetReach.for_world(world, true)
 	var taken: Array[Vector3] = fun._taken(i)
