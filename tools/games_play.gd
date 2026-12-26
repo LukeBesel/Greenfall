@@ -192,7 +192,7 @@ func _glide() -> void:
 		var from: Vector3 = lumi.global_position
 		Input.action_press("move_forward")
 		Input.action_press("jump")
-		await _seconds(0.2)
+		await _seconds(0.12)  # before the last 0.14 s of a hop: there a press is for the next one
 		if on:
 			Input.action_release("jump")
 			await _seconds(0.05)
@@ -203,8 +203,8 @@ func _glide() -> void:
 			air += 1.0 / 60.0
 		Input.action_release("jump")
 		Input.action_release("move_forward")
-		print("[game] a hop%s: %.2f s in the air, %.1f m, %.2f m high" % [" with a glide" if on else "", air + 0.2, Thrown.along(from, lumi.global_position), lumi.sphere_motor.hop_peak])
-		_say("a glide lasts longer" if on else "a hop is as it was", air > 0.7 if on else air < 0.5)
+		print("[game] a hop%s: %.2f s in the air, %.1f m, %.2f m high" % [" with a glide" if on else "", air + 0.12, Thrown.along(from, lumi.global_position), lumi.sphere_motor.hop_peak])
+		_say("a glide lasts longer" if on else "a hop is as it was", air > 0.7 if on else air < 0.6)
 		await _seconds(0.5)
 
 
