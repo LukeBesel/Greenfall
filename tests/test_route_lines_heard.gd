@@ -131,7 +131,12 @@ func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 			if d.get("radio", false):
 				if not lines.is_empty():
 					assert_ne(juno, Objectives.glyphs(tr(str(lines[0]))), label + " belongs to WREN")
-				if custom.has(id):
+				if Objectives.offers_survey_flight(d):
+					# The expanded Anvil survey asks for a specific flight. Here there is
+					# no live rocket or next stop, so only WREN's route line is due.
+					assert_eq(o.survey_stop(), -1, label)
+					assert_eq(juno, "", label + " waits for a destination")
+				elif custom.has(id):
 					assert_eq(juno, Objectives.glyphs(tr(str(custom[id]))), label + " also has a Juno cue")
 			else:
 				assert_ne(juno.strip_edges(), "", label + " has no speaker")
