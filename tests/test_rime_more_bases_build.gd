@@ -4,7 +4,7 @@ extends "res://tests/support/rime_pieces.gd"
 ## the base shows its own things, and nothing of a base is left once it is freed. Which hub gets which base,
 ## the yard and the landmarks: test_rime_bases.gd.
 
-const MOST: int = 900000   # triangles of a whole base, each member of a crowd counted
+const MOST: int = 300000   # triangles of a whole base, each member of a crowd counted
 const OVER: float = 0.35   # metres a foot may be over the snow in its middle: the ground is not level
 const TOUCH: float = 0.15  # metres between two things of which one carries the other
 
@@ -77,6 +77,36 @@ func test_all_that_is_solid_in_them_stands_on_something() -> void:
 		_seen.append("%s: %d solid boxes" % [hub_id, boxes.size()])
 		assert_eq(", ".join(floats), "", hub_id + ": solid things in the air")
 		s.free()
+
+
+## The heat pipe of the Pipe Bend runs over Lumi's head: its level runs are walls for the camera alone. Each of
+## them lies on a trestle (a solid foot either side of it) or meets one that does, seen from above: a riser or a
+## corner joins the two.
+func test_the_heat_pipe_lies_on_its_trestles() -> void:
+	var s: RimeHubSite = _raise("pipe_bend")
+	var feet := PackedVector2Array()
+	for b: AABB in _solids(s):
+		if absf(b.size.y - 2.0) < 0.01 and maxf(b.size.x, b.size.z) < 0.9:
+			feet.append(Vector2(b.get_center().x, b.get_center().z))
+	var runs: Array[Rect2] = []
+	var held: Array[bool] = []
+	for b: AABB in _shape_boxes(s, true):
+		var run := Rect2(b.position.x, b.position.z, b.size.x, b.size.z)
+		var under: int = 0
+		for f: Vector2 in feet:
+			if run.grow(0.7).has_point(f):
+				under += 1
+		runs.append(run)
+		held.append(under >= 2)
+	assert_gt(runs.size(), 5, "level runs of the pipe")
+	assert_true(held.has(true), "some of them lie on trestles")
+	for turn: int in runs.size():
+		for i: int in runs.size():
+			for k: int in runs.size():
+				held[i] = held[i] or (held[k] and runs[i].grow(0.1).intersects(runs[k]))
+	for i: int in runs.size():
+		assert_true(held[i], "the run of the pipe at %s is carried" % runs[i])
+	s.free()
 
 
 ## The floes that stop Lumi are hulls round their own points.

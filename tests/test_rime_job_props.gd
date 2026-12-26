@@ -210,7 +210,7 @@ func test_the_ice_sledges() -> void:
 			var b: KitMesh.Builder = Sledges.builder(951)
 			var shards: Array = []
 			Sledges.ridge(b, shards, base, Vector3.ZERO, r.z, int(r.z * 10.0))
-			return _under_one([KitMesh.instance(b, "repaired"), Sledges.ice(shards, base._ice_mat("clear"))]), -3.0)
+			return _under_one([KitMesh.instance(b, "repaired"), Sledges.ice(shards, base._ice_mat("clear"))]), -2.0)
 	var lamp: OmniLight3D = Sledges.dock_light()
 	assert_true(lamp.light_energy > 0.0 and lamp.omni_range > 0.0 and not lamp.shadow_enabled, "one plain light over the dock")
 	lamp.free()

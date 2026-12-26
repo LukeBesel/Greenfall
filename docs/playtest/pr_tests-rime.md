@@ -1,6 +1,6 @@
 Requested by Lucas
 
-NOT READY: no result of a run is in yet. It also needs a review.
+NOT READY: one test was repaired after its first run, and the new run is asked for but has no result yet. It also needs a review.
 
 ## What is new
 
@@ -14,16 +14,25 @@ Only new files:
 
 - `tests/support/rime_pieces.gd`: the questions the tests below share, on top of `tests/support/pieces.gd`.
 - `tests/test_rime_tale_props.gd`: `tales/hall_props.gd`, `lake_props.gd`, `night_props.gd`, `tracks_props.gd`.
-- `tests/test_rime_more_bases_build.gd`: the seven bases of `rime_more_bases.gd`, built as sites without a planet. All that is solid in them stands on the snow or on something that does; each state shows its own things.
+- `tests/test_rime_more_bases_build.gd`: the seven bases of `rime_more_bases.gd`, built as sites without a planet. All that is solid in them stands on the snow or on something that does; each state shows its own things; the heat pipe of the Pipe Bend lies on its trestles.
 - `tests/test_rime_job_props.gd`: `jobs/balloons_props.gd`, `baths_props.gd`, `fishing_props.gd`, `memos_props.gd`, `scales_props.gd`, `sledges_props.gd`, `snowcat_props.gd`, `soup_props.gd`. Also that jars, bowls and chalk marks have their places on their furniture.
 
 ## How it was tested
 
-Not run yet.
+First run, merged with three other branches (merge 6f32fbec2), headless on the Windows laptop:
+
+- `test_rime_tale_props`: 11 tests, 0 failed, 2 s.
+- `test_rime_job_props`: 10 tests, 0 failed, 2 s.
+- `test_rime_more_bases_build`: 3 tests, 1 failed, 16 s. It took eight boxes at the Pipe Bend for solid things in the air. They are the walls for the camera alone (`YardArt.view_wall`) round the level runs of the heat pipe, which lies on trestles above Lumi's head. They have no body and stop nobody, so this was a fault of the test and not of the base. The test now leaves such walls out, and a new one checks that each level run of the pipe is carried.
+
+After that run the limits of triangles and of depth were drawn closer to what was measured: the heaviest base has 198,979 triangles (limit 300,000), the finished ice hall 29,544 (limit 45,000).
+
+The newest `team/update-one` is merged in. All three files are asked for again on this state: no result yet.
 
 ## UNTESTED
 
-- UNTESTED: the tests themselves, until a run is in.
+- UNTESTED: the repaired test, the new test of the heat pipe and the closer limits, until the new run is in. So "passes twice in a row" is still open.
 - UNTESTED: how the pieces look. The tests read numbers, they draw nothing.
+- UNTESTED: where the members of a crowd stand (prints in the snow, lamps along the cable): without a window the engine does not keep their places.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)

@@ -9,7 +9,7 @@ const Lake := preload("res://planet/planets/rime/tales/lake_props.gd")
 const Night := preload("res://planet/planets/rime/tales/night_props.gd")
 const Tracks := preload("res://planet/planets/rime/tales/tracks_props.gd")
 
-const HALL_MOST: int = 160000   # the whole hall with its five lamps: the one big building of the tale
+const HALL_MOST: int = 45000   # the whole hall with its five lamps: the one big building of the tale
 const EDGE: float = 20.0        # metres from the middle of a field to its edge
 const NEAREST: float = EDGE - 2.5  # what lies round a field comes no nearer than this
 
@@ -28,7 +28,7 @@ func test_what_the_hall_is_built_with() -> void:
 		_piece("lamp %s" % filled, Hall.lamp.bind(filled), -0.1)
 	_piece("kerb", Hall.kerb.bind(Vector2(8.4, 7.2)), -0.2)
 	_piece("bell", Hall.bell, -0.1, THING, [func(n: Node3D) -> void: (n.get_node("Swing") as Node3D).rotation.x = 0.6])
-	_piece("sign", Hall.sign_board, -0.5)
+	_piece("sign", Hall.sign_board, -0.1)
 	_piece("supper table", Hall.table, -0.1)
 
 
@@ -57,14 +57,14 @@ func test_the_hall_glows_by_as_much_as_its_lamps() -> void:
 # --- the lake --------------------------------------------------------------------------------------
 
 func test_what_stands_on_the_lake() -> void:
-	_piece("skate rack", Lake.skate_rack, -0.6)
+	_piece("skate rack", Lake.skate_rack, -0.3)
 	_piece("skates", Lake.skates, HELD)
 	for on: bool in [false, true]:
-		_piece("pole %s" % on, Lake.pole.bind(on), -0.6)
-		_piece("ice hole %s" % on, Lake.hole.bind(on), -0.6)
-	_piece("lake bench", Lake.bench, -0.6)
+		_piece("pole %s" % on, Lake.pole.bind(on), -0.2)
+		_piece("ice hole %s" % on, Lake.hole.bind(on), -0.1)
+	_piece("lake bench", Lake.bench, -0.2)
 	for size: float in [0.6, 1.6, 2.8]:
-		_piece("snow heap %.1f" % size, Lake.heap.bind(size), -0.6)
+		_piece("snow heap %.1f" % size, Lake.heap.bind(size), -0.2)
 	var line := PackedVector2Array([Vector2(6, -2), Vector2(9, -1), Vector2(12, 1.5), Vector2(13, 4)])
 	_piece("pressure ridge", Lake.ridge.bind(line), -1.0)
 	var ridge: Node3D = autofree(Lake.ridge(line))
@@ -123,7 +123,7 @@ func test_the_prints_and_the_snow_they_are_in() -> void:
 	_piece("sledge runners", Tracks.runners.bind(way), -0.05, SMALL)
 	_piece("stick holes", Tracks.stick_holes.bind(way), HELD, SMALL)
 	var mask := ImageTexture.create_from_image(Image.create_empty(16, 16, false, Image.FORMAT_L8))
-	_piece("loose snow", Tracks.powder.bind(EDGE), HELD, THING, [Tracks.set_powder.bind(mask)] as Array[Callable])
+	_piece("loose snow", Tracks.powder.bind(EDGE), HELD, 30000, [Tracks.set_powder.bind(mask)] as Array[Callable])
 	assert_not_null((Tracks.snow() as ShaderMaterial).shader, "the packed snow of a field")
 	for empty: Node3D in [Tracks.runners(PackedVector2Array()), Tracks.prints([])]:
 		assert_eq(empty.get_child_count(), 0, "%s: nobody was here" % empty.name)
@@ -150,11 +150,11 @@ func test_what_stands_along_the_tracks() -> void:
 	assert_eq(Tracks.rack_slots().size(), 3, "a place for each pair")
 	for up: bool in [false, true]:
 		_piece("flag pole %s" % up, Tracks.flag_pole.bind(up), -0.5, THING, [Tracks.set_flag.bind(0.0), Tracks.set_flag.bind(0.5), Tracks.set_flag.bind(2.0)] as Array[Callable])
-		_piece("snow shelter %s" % up, Tracks.shelter.bind(up), -0.6, BIG, [Tracks.set_shelter_light.bind(1.0), Tracks.set_shelter_light.bind(0.0)] as Array[Callable])
+		_piece("snow shelter %s" % up, Tracks.shelter.bind(up), -0.1, BIG, [Tracks.set_shelter_light.bind(1.0), Tracks.set_shelter_light.bind(0.0)] as Array[Callable])
 		_piece("fiddle case %s" % up, Tracks.fiddle_case.bind(up), -0.05, THING, [Tracks.set_case.bind(0.0), Tracks.set_case.bind(0.5), Tracks.set_case.bind(1.0)] as Array[Callable])
 	for kind: String in ["mitten", "lid", "fort", "scarf", "mug", "sled"]:
 		_piece("find " + kind, Tracks.finds.bind(kind), -0.3)
-	_piece("hut", Tracks.hut, -0.6, BIG)
+	_piece("hut", Tracks.hut, -0.1, BIG)
 
 
 # --- round the edge of a field ----------------------------------------------------------------------

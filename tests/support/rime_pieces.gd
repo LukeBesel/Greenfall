@@ -4,9 +4,9 @@ extends "res://tests/support/pieces.gd"
 ## states and freed. An engine error on the way fails the test by itself.
 
 const HELD: float = INF      # for a piece that is held, hung up or moved by a shader: no foot to look at
-const SMALL: int = 8000      # triangles: what lies in a hand or on a table
-const THING: int = 30000     # what stands about
-const BIG: int = 80000       # a hut, a machine, all that lies round a field
+const SMALL: int = 3000      # triangles: what lies in a hand or on a table
+const THING: int = 16000     # what stands about
+const BIG: int = 24000       # a hut, a machine, all that lies round a field
 const FLOATS: float = 0.06   # a lowest point higher than this hangs in the air (marks lie up to 0.026 over the ice)
 const LIGHT_PARTS: Array[StringName] = [&"Glow", &"Bloom", &"Pool"]  # the shine of a lamp is no footing
 
@@ -84,12 +84,22 @@ static func _reach(root: Node3D) -> AABB:
 
 
 ## The boxes that stop Lumi. The pieces of the tales carry them as meta "solid", those of the jobs have bodies.
+## Walls for the camera alone (YardArt.view_wall) have no body and stop nobody.
 static func _solids(root: Node3D) -> Array[AABB]:
 	var out: Array[AABB] = []
 	for e: Array in root.get_meta("solid", []):
 		var size: Vector3 = e[1]
 		out.append((e[0] as Transform3D) * AABB(size * -0.5, size))
+	out.append_array(_shape_boxes(root, false))
+	return out
+
+
+## The boxes round all plain shapes under a piece: those of the bodies, or the walls for the camera alone.
+static func _shape_boxes(root: Node3D, for_camera: bool) -> Array[AABB]:
+	var out: Array[AABB] = []
 	for n: Node in root.find_children("*", "CollisionShape3D", true, false):
+		if n.is_in_group(&"view_wall") != for_camera:
+			continue
 		var shape: Shape3D = (n as CollisionShape3D).shape
 		var size := Vector3.ZERO
 		if shape is BoxShape3D:
