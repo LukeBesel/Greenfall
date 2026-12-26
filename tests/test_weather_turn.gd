@@ -4,7 +4,7 @@ extends GutTest
 
 class StillLumi extends Patch:
 	func _ready() -> void:
-		pass
+		add_child(dance)
 
 
 class StillJuno extends GlimBot:
@@ -235,3 +235,15 @@ func test_options_away_and_changing_skies_cannot_consume_the_line() -> void:
 	talk._play(1.0)
 	assert_true(talk.playing.is_empty())
 	assert_false(Banter.st().has("weather"))
+
+
+func test_camera_must_see_the_anchor_of_the_thought() -> void:
+	var cam := yard.get_viewport().get_camera_3d()
+	cam.position = Vector3(0, 0.6, 0)
+	cam.rotation.x = -PI * 0.5
+	assert_false(cam.is_position_behind(yard.patch.global_position))
+	_quiet()
+	assert_true(talk.playing.is_empty(), "the head is behind the camera")
+	cam.position.y = 3.0
+	_quiet()
+	assert_eq(talk.bubble.text(), tr("Dust."))

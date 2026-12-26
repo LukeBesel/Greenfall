@@ -323,7 +323,9 @@ func _weather_here(m: Dictionary) -> bool:
 	if not _live(speaker) or not speaker.is_visible_in_tree():
 		return false
 	var camera := speaker.get_viewport().get_camera_3d()
-	return camera != null and not camera.is_position_behind(speaker.global_position)
+	var height := ThoughtBubble.JUNO_HEAD_M if juno else ThoughtBubble.LUMI_HEAD_M
+	var anchor := speaker.global_position + speaker.global_basis.y.normalized() * height
+	return camera != null and not camera.is_position_behind(anchor)
 
 
 func _process(delta: float) -> void:
