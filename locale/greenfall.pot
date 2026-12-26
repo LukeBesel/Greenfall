@@ -35870,14 +35870,6 @@ msgstr ""
 msgid "Everything on Anvil is built from Ingots."
 msgstr ""
 
-#: data/planets/anvil/route.json:goals[anvil_g_cool].text
-msgid "Fit an Air Conditioner"
-msgstr ""
-
-#: data/planets/anvil/route.json:goals[anvil_g_cool].why
-msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
-msgstr ""
-
 #: data/planets/anvil/route.json:goals[anvil_g_hex5].why
 msgid "Start by the pad. There is a path in there somewhere."
 msgstr ""
@@ -36018,6 +36010,18 @@ msgstr ""
 msgid "A new base can build its own crew. Start with the Bot Bay."
 msgstr ""
 
+#: data/planets/anvil/route.json:goals[anvil_g_cool].text data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].short data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "The foundry has gone quiet. Put on a CD for the night shift."
+msgstr ""
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct25].text
 msgid "Clean Anvil to 25%"
 msgstr ""
@@ -36027,27 +36031,39 @@ msgid "At 25%, Anvil's forge heat can help Verdance grow again."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
-msgid "Robots press 500 bales"
+msgid "Upgrade Scoopie to Mk II"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_bots500].short
+msgid "Scoopie to Mk II"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].why
-msgid "The cutters are still pressing bales. Somebody has to keep count."
+msgid "Choose Models at the Bot Bay. One upgrade helps every Scoopie."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].text
-msgid "Clean 200 hexes"
+msgid "Place a garden decoration"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex200].short
+msgid "First decoration"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].why
-msgid "Clear the ground beside the ponds. Listen for toads after dark."
+msgid "The old rail stop could use a bench. Open Garden Mode on clean ground."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].text
-msgid "Earn 1,000,000 Ingots"
+msgid "Fit a robot part in the Locker"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn1m].short
+msgid "Fit a part"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "A million Ingots. The counting robot wants that in writing."
+msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
@@ -36059,23 +36075,27 @@ msgid "Blue sky over the works. The crane cabs have a view again."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].text
-msgid "Grow the crew to 20 robots"
+msgid "Upgrade the Haul Bug to Mk II"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].short
-msgid "20 robots"
+msgid "Haul Bug to Mk II"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].why
-msgid "Build at more than one Bot Bay. The whole crew counts."
+msgid "Choose Models at the Bot Bay to upgrade all your Haul Bugs at once."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].text
-msgid "Clean 300 hexes"
+msgid "Reach 6 charm at one base"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex300].short
+msgid "6 charm"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].why
-msgid "Trace the old rails through the scrap. Where do they lead?"
+msgid "Four benches give six points. Or try flower beds along the old tracks."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct50].text
@@ -36119,11 +36139,15 @@ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
-msgid "Clean 400 hexes"
+msgid "Photograph an animal"
+msgstr ""
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex400].short
+msgid "One animal photo"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].why
-msgid "The slag goats like a green hillside. They prefer it steep."
+msgid "Open Photo Mode with Juno. Look for a jackdaw near the foundry."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct80].text
@@ -40760,14 +40784,6 @@ msgstr ""
 
 #: data/planets/rime/route.json:goals[rime_pct30].why
 msgid "The first green shows through the white. The foxes have noticed."
-msgstr ""
-
-#: data/planets/rime/route.json:goals[rime_g_radio].text
-msgid "Play a song on the base radio"
-msgstr ""
-
-#: data/planets/rime/route.json:goals[rime_g_radio].short
-msgid "Play a song"
 msgstr ""
 
 #: data/planets/rime/route.json:goals[rime_g_radio].why

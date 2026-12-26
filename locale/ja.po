@@ -36641,14 +36641,6 @@ msgstr "10,000インゴット稼ぐ"
 msgid "Everything on Anvil is built from Ingots."
 msgstr "Anvilでは、何もかもインゴットで作る。"
 
-#: data/planets/anvil/route.json:goals[anvil_g_cool].text
-msgid "Fit an Air Conditioner"
-msgstr "エアコンを取り付ける"
-
-#: data/planets/anvil/route.json:goals[anvil_g_cool].why
-msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
-msgstr "Anvilの地面は熱い。エアコンがあれば、体が熱くならない。"
-
 #: data/planets/anvil/route.json:goals[anvil_g_hex5].why
 msgid "Start by the pad. There is a path in there somewhere."
 msgstr "着陸場のそばから始めよう。この下のどこかに道がある。"
@@ -36789,6 +36781,18 @@ msgstr "ロボットを10台作る"
 msgid "A new base can build its own crew. Start with the Bot Bay."
 msgstr "新しい基地でもクルーを作れる。まずはボットベイから。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_cool].text data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr "基地のラジオで曲を流す"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].short data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr "曲を流す"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "The foundry has gone quiet. Put on a CD for the night shift."
+msgstr "鋳物工場が静かになったね。夜勤のみんなにCDをかけよう。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct25].text
 msgid "Clean Anvil to 25%"
 msgstr "Anvilを25%まできれいにする"
@@ -36798,28 +36802,40 @@ msgid "At 25%, Anvil's forge heat can help Verdance grow again."
 msgstr "25%になれば、Anvilの炉の熱でVerdanceをよみがえらせる手助けができる。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
-msgid "Robots press 500 bales"
-msgstr "ロボットがベールを500個作る"
+msgid "Upgrade Scoopie to Mk II"
+msgstr "ScoopieをMk IIにアップグレードする"
+
+#: data/planets/anvil/route.json:goals[anvil_g_bots500].short
+msgid "Scoopie to Mk II"
+msgstr "ScoopieをMk IIに"
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].why
-msgid "The cutters are still pressing bales. Somebody has to keep count."
-msgstr "まだベールを作っている。誰かが数えないとね。"
+msgid "Choose Models at the Bot Bay. One upgrade helps every Scoopie."
+msgstr "ボットベイの「モデル」を選ぼう。一度ですべてのScoopieを強化できるよ。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].text
-msgid "Clean 200 hexes"
-msgstr "ヘックスを200個片づける"
+msgid "Place a garden decoration"
+msgstr "庭に飾りを置く"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex200].short
+msgid "First decoration"
+msgstr "最初の飾り"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].why
-msgid "Clear the ground beside the ponds. Listen for toads after dark."
-msgstr "池のそばを片づけよう。暗くなったらヒキガエルの声に耳をすませて。"
+msgid "The old rail stop could use a bench. Open Garden Mode on clean ground."
+msgstr "古い駅にベンチがあるといいね。きれいな地面でガーデンモードを開こう。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].text
-msgid "Earn 1,000,000 Ingots"
-msgstr "1,000,000インゴット稼ぐ"
+msgid "Fit a robot part in the Locker"
+msgstr "ロッカーでロボットにパーツをつける"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn1m].short
+msgid "Fit a part"
+msgstr "パーツをつける"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "A million Ingots. The counting robot wants that in writing."
-msgstr "インゴット100万個。計数ロボットが書面でほしいって。"
+msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+msgstr "ロッカーでクルーの旗をつけてみよう。遠くからでもScrap Cutterが見つかるよ。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
@@ -36830,24 +36846,28 @@ msgid "Blue sky over the works. The crane cabs have a view again."
 msgstr "工場の上に青空が見える。クレーンの運転室からの眺めも戻った。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].text
-msgid "Grow the crew to 20 robots"
-msgstr "クルーをロボット20台に増やす"
+msgid "Upgrade the Haul Bug to Mk II"
+msgstr "Haul BugをMk IIにアップグレードする"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].short
-msgid "20 robots"
-msgstr "ロボット20台"
+msgid "Haul Bug to Mk II"
+msgstr "Haul BugをMk IIに"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].why
-msgid "Build at more than one Bot Bay. The whole crew counts."
-msgstr "いくつかのボットベイで作ろう。クルー全員が数に入る。"
+msgid "Choose Models at the Bot Bay to upgrade all your Haul Bugs at once."
+msgstr "ボットベイで「モデル」を選ぶと、すべてのHaul Bugをまとめて強化できるよ。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].text
-msgid "Clean 300 hexes"
-msgstr "ヘックスを300個片づける"
+msgid "Reach 6 charm at one base"
+msgstr "1つの基地で魅力6に到達する"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex300].short
+msgid "6 charm"
+msgstr "魅力6"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].why
-msgid "Trace the old rails through the scrap. Where do they lead?"
-msgstr "鉄くずの中の古い線路をたどろう。どこに続くのかな。"
+msgid "Four benches give six points. Or try flower beds along the old tracks."
+msgstr "ベンチ4つで6ポイント。古い線路沿いに花壇を並べてもいいね。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct50].text
 msgid "Clean Anvil to 50%"
@@ -36890,12 +36910,16 @@ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
 msgstr "ボットベイの「モデル」を選ぼう。カッターはみんな同じ図面でできている。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
-msgid "Clean 400 hexes"
-msgstr "ヘックスを400個片づける"
+msgid "Photograph an animal"
+msgstr "動物を撮影する"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex400].short
+msgid "One animal photo"
+msgstr "動物の写真1枚"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].why
-msgid "The slag goats like a green hillside. They prefer it steep."
-msgstr "スラグヤギは緑の坂が好き。急なほどいい。"
+msgid "Open Photo Mode with Juno. Look for a jackdaw near the foundry."
+msgstr "Junoからフォトモードを開こう。鋳物工場の近くでコクマルガラスを探してみて。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct80].text
 msgid "Clean Anvil to 80%"
@@ -41544,14 +41568,6 @@ msgstr "Rimeを30%に"
 #: data/planets/rime/route.json:goals[rime_pct30].why
 msgid "The first green shows through the white. The foxes have noticed."
 msgstr "白の中から、最初の緑が顔を出した。キツネたちはもう気づいている。"
-
-#: data/planets/rime/route.json:goals[rime_g_radio].text
-msgid "Play a song on the base radio"
-msgstr "基地のラジオで曲を流す"
-
-#: data/planets/rime/route.json:goals[rime_g_radio].short
-msgid "Play a song"
-msgstr "曲を流す"
 
 #: data/planets/rime/route.json:goals[rime_g_radio].why
 msgid "It has been quiet here for so long. Music carries a long way over the ice."
@@ -47411,6 +47427,51 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Fit an Air Conditioner"
+#~ msgstr "エアコンを取り付ける"
+
+#~ msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
+#~ msgstr "Anvilの地面は熱い。エアコンがあれば、体が熱くならない。"
+
+#~ msgid "Robots press 500 bales"
+#~ msgstr "ロボットがベールを500個作る"
+
+#~ msgid "The cutters are still pressing bales. Somebody has to keep count."
+#~ msgstr "まだベールを作っている。誰かが数えないとね。"
+
+#~ msgid "Clean 200 hexes"
+#~ msgstr "ヘックスを200個片づける"
+
+#~ msgid "Clear the ground beside the ponds. Listen for toads after dark."
+#~ msgstr "池のそばを片づけよう。暗くなったらヒキガエルの声に耳をすませて。"
+
+#~ msgid "Earn 1,000,000 Ingots"
+#~ msgstr "1,000,000インゴット稼ぐ"
+
+#~ msgid "A million Ingots. The counting robot wants that in writing."
+#~ msgstr "インゴット100万個。計数ロボットが書面でほしいって。"
+
+#~ msgid "Grow the crew to 20 robots"
+#~ msgstr "クルーをロボット20台に増やす"
+
+#~ msgid "20 robots"
+#~ msgstr "ロボット20台"
+
+#~ msgid "Build at more than one Bot Bay. The whole crew counts."
+#~ msgstr "いくつかのボットベイで作ろう。クルー全員が数に入る。"
+
+#~ msgid "Clean 300 hexes"
+#~ msgstr "ヘックスを300個片づける"
+
+#~ msgid "Trace the old rails through the scrap. Where do they lead?"
+#~ msgstr "鉄くずの中の古い線路をたどろう。どこに続くのかな。"
+
+#~ msgid "Clean 400 hexes"
+#~ msgstr "ヘックスを400個片づける"
+
+#~ msgid "The slag goats like a green hillside. They prefer it steep."
+#~ msgstr "スラグヤギは緑の坂が好き。急なほどいい。"
 
 #~ msgid "There's a book on the seat in the cab."
 #~ msgstr "運転室の座席に、日誌が置いてある。"

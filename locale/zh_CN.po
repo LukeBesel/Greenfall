@@ -36641,14 +36641,6 @@ msgstr "赚到 10,000 铁锭"
 msgid "Everything on Anvil is built from Ingots."
 msgstr "Anvil 上的一切都是用铁锭建造的。"
 
-#: data/planets/anvil/route.json:goals[anvil_g_cool].text
-msgid "Fit an Air Conditioner"
-msgstr "装上空调"
-
-#: data/planets/anvil/route.json:goals[anvil_g_cool].why
-msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
-msgstr "Anvil 的地面很烫。空调能让你的外壳保持凉爽。"
-
 #: data/planets/anvil/route.json:goals[anvil_g_hex5].why
 msgid "Start by the pad. There is a path in there somewhere."
 msgstr "从着陆台旁边开始。这底下应该有条路。"
@@ -36789,6 +36781,18 @@ msgstr "建造 10 台机器人"
 msgid "A new base can build its own crew. Start with the Bot Bay."
 msgstr "新基地也能组建自己的队伍。先建机器人舱吧。"
 
+#: data/planets/anvil/route.json:goals[anvil_g_cool].text data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr "用基地收音机放一首歌"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].short data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr "放一首歌"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "The foundry has gone quiet. Put on a CD for the night shift."
+msgstr "铸造厂安静下来了。给上夜班的伙伴放张 CD 吧。"
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct25].text
 msgid "Clean Anvil to 25%"
 msgstr "把 Anvil 清理到 25%"
@@ -36798,28 +36802,40 @@ msgid "At 25%, Anvil's forge heat can help Verdance grow again."
 msgstr "达到 25% 时，Anvil 的熔炉热能可以帮 Verdance 继续恢复生机。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
-msgid "Robots press 500 bales"
-msgstr "机器人压出 500 个捆包"
+msgid "Upgrade Scoopie to Mk II"
+msgstr "把 Scoopie 升级到 Mk II"
+
+#: data/planets/anvil/route.json:goals[anvil_g_bots500].short
+msgid "Scoopie to Mk II"
+msgstr "Scoopie 升到 Mk II"
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].why
-msgid "The cutters are still pressing bales. Somebody has to keep count."
-msgstr "切割机还在压捆包。总得有人数一数。"
+msgid "Choose Models at the Bot Bay. One upgrade helps every Scoopie."
+msgstr "在机器人舱选择“型号”。升级一次，所有 Scoopie 都能受益。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].text
-msgid "Clean 200 hexes"
-msgstr "清理 200 个六角格"
+msgid "Place a garden decoration"
+msgstr "放置一件花园装饰"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex200].short
+msgid "First decoration"
+msgstr "第一件装饰"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].why
-msgid "Clear the ground beside the ponds. Listen for toads after dark."
-msgstr "清理池塘边的地面。天黑后，听听蟾蜍的叫声。"
+msgid "The old rail stop could use a bench. Open Garden Mode on clean ground."
+msgstr "老车站还缺张长椅。在清理过的地面上打开花园模式吧。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].text
-msgid "Earn 1,000,000 Ingots"
-msgstr "赚到 1,000,000 铁锭"
+msgid "Fit a robot part in the Locker"
+msgstr "在储物柜里给机器人装上零件"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn1m].short
+msgid "Fit a part"
+msgstr "装上零件"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "A million Ingots. The counting robot wants that in writing."
-msgstr "一百万块铁锭。计数机器人说，得白纸黑字写下来。"
+msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+msgstr "试试储物柜里的队伍旗帜。有了它，一眼就能认出Scrap Cutter。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
@@ -36830,24 +36846,28 @@ msgid "Blue sky over the works. The crane cabs have a view again."
 msgstr "工厂上空是蓝天。吊车驾驶室里又能看到风景了。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].text
-msgid "Grow the crew to 20 robots"
-msgstr "把队伍扩充到 20 台机器人"
+msgid "Upgrade the Haul Bug to Mk II"
+msgstr "把 Haul Bug 升级到 Mk II"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].short
-msgid "20 robots"
-msgstr "20 台机器人"
+msgid "Haul Bug to Mk II"
+msgstr "Haul Bug 升到 Mk II"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].why
-msgid "Build at more than one Bot Bay. The whole crew counts."
-msgstr "在几个机器人舱里制造机器人。全队都算。"
+msgid "Choose Models at the Bot Bay to upgrade all your Haul Bugs at once."
+msgstr "在机器人舱选择“型号”，就能一次升级所有 Haul Bug。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].text
-msgid "Clean 300 hexes"
-msgstr "清理 300 个六角格"
+msgid "Reach 6 charm at one base"
+msgstr "在一座基地达到 6 点魅力"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex300].short
+msgid "6 charm"
+msgstr "6 点魅力"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].why
-msgid "Trace the old rails through the scrap. Where do they lead?"
-msgstr "沿着废铁间的旧铁轨走走。它们通向哪里？"
+msgid "Four benches give six points. Or try flower beds along the old tracks."
+msgstr "四张长椅就有六点魅力。也可以沿着旧铁轨布置花坛。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct50].text
 msgid "Clean Anvil to 50%"
@@ -36890,12 +36910,16 @@ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
 msgstr "在机器人舱选择“型号”。所有切割机都用同一套图纸。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
-msgid "Clean 400 hexes"
-msgstr "清理 400 个六角格"
+msgid "Photograph an animal"
+msgstr "拍摄一只动物"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex400].short
+msgid "One animal photo"
+msgstr "一张动物照片"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].why
-msgid "The slag goats like a green hillside. They prefer it steep."
-msgstr "矿渣山羊喜欢绿油油的山坡。越陡越好。"
+msgid "Open Photo Mode with Juno. Look for a jackdaw near the foundry."
+msgstr "找 Juno 打开拍照模式。去铸造厂附近找找寒鸦吧。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct80].text
 msgid "Clean Anvil to 80%"
@@ -41544,14 +41568,6 @@ msgstr "Rime 到 30%"
 #: data/planets/rime/route.json:goals[rime_pct30].why
 msgid "The first green shows through the white. The foxes have noticed."
 msgstr "白色中露出了第一抹绿。狐狸们已经注意到了。"
-
-#: data/planets/rime/route.json:goals[rime_g_radio].text
-msgid "Play a song on the base radio"
-msgstr "用基地收音机放一首歌"
-
-#: data/planets/rime/route.json:goals[rime_g_radio].short
-msgid "Play a song"
-msgstr "放一首歌"
 
 #: data/planets/rime/route.json:goals[rime_g_radio].why
 msgid "It has been quiet here for so long. Music carries a long way over the ice."
@@ -47411,6 +47427,51 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Fit an Air Conditioner"
+#~ msgstr "装上空调"
+
+#~ msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
+#~ msgstr "Anvil 的地面很烫。空调能让你的外壳保持凉爽。"
+
+#~ msgid "Robots press 500 bales"
+#~ msgstr "机器人压出 500 个捆包"
+
+#~ msgid "The cutters are still pressing bales. Somebody has to keep count."
+#~ msgstr "切割机还在压捆包。总得有人数一数。"
+
+#~ msgid "Clean 200 hexes"
+#~ msgstr "清理 200 个六角格"
+
+#~ msgid "Clear the ground beside the ponds. Listen for toads after dark."
+#~ msgstr "清理池塘边的地面。天黑后，听听蟾蜍的叫声。"
+
+#~ msgid "Earn 1,000,000 Ingots"
+#~ msgstr "赚到 1,000,000 铁锭"
+
+#~ msgid "A million Ingots. The counting robot wants that in writing."
+#~ msgstr "一百万块铁锭。计数机器人说，得白纸黑字写下来。"
+
+#~ msgid "Grow the crew to 20 robots"
+#~ msgstr "把队伍扩充到 20 台机器人"
+
+#~ msgid "20 robots"
+#~ msgstr "20 台机器人"
+
+#~ msgid "Build at more than one Bot Bay. The whole crew counts."
+#~ msgstr "在几个机器人舱里制造机器人。全队都算。"
+
+#~ msgid "Clean 300 hexes"
+#~ msgstr "清理 300 个六角格"
+
+#~ msgid "Trace the old rails through the scrap. Where do they lead?"
+#~ msgstr "沿着废铁间的旧铁轨走走。它们通向哪里？"
+
+#~ msgid "Clean 400 hexes"
+#~ msgstr "清理 400 个六角格"
+
+#~ msgid "The slag goats like a green hillside. They prefer it steep."
+#~ msgstr "矿渣山羊喜欢绿油油的山坡。越陡越好。"
 
 #~ msgid "There's a book on the seat in the cab."
 #~ msgstr "驾驶室的座位上有个本子。"

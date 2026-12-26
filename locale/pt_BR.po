@@ -36675,14 +36675,6 @@ msgstr "Ganhe 10.000 Lingotes"
 msgid "Everything on Anvil is built from Ingots."
 msgstr "Em Anvil, tudo é construído com Lingotes."
 
-#: data/planets/anvil/route.json:goals[anvil_g_cool].text
-msgid "Fit an Air Conditioner"
-msgstr "Instale um Ar-condicionado"
-
-#: data/planets/anvil/route.json:goals[anvil_g_cool].why
-msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
-msgstr "O chão de Anvil é quente. Um ar-condicionado mantém sua carcaça fresca."
-
 #: data/planets/anvil/route.json:goals[anvil_g_hex5].why
 msgid "Start by the pad. There is a path in there somewhere."
 msgstr "Comece pela plataforma. Tem um caminho aí embaixo."
@@ -36823,6 +36815,18 @@ msgstr "Construa 10 robôs"
 msgid "A new base can build its own crew. Start with the Bot Bay."
 msgstr "Cada base nova pode montar sua equipe. Comece pela baia de robôs."
 
+#: data/planets/anvil/route.json:goals[anvil_g_cool].text data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr "Toque uma música no rádio da base"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].short data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr "Toque uma música"
+
+#: data/planets/anvil/route.json:goals[anvil_g_cool].why
+msgid "The foundry has gone quiet. Put on a CD for the night shift."
+msgstr "A fundição ficou em silêncio. Ponha um CD para o turno da noite."
+
 #: data/planets/anvil/route.json:goals[anvil_g_pct25].text
 msgid "Clean Anvil to 25%"
 msgstr "Limpe Anvil até 25%"
@@ -36832,28 +36836,40 @@ msgid "At 25%, Anvil's forge heat can help Verdance grow again."
 msgstr "Com 25%, o calor da forja de Anvil pode ajudar Verdance a crescer de novo."
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].text
-msgid "Robots press 500 bales"
-msgstr "Robôs prensam 500 fardos"
+msgid "Upgrade Scoopie to Mk II"
+msgstr "Melhore o Scoopie para Mk II"
+
+#: data/planets/anvil/route.json:goals[anvil_g_bots500].short
+msgid "Scoopie to Mk II"
+msgstr "Scoopie para Mk II"
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots500].why
-msgid "The cutters are still pressing bales. Somebody has to keep count."
-msgstr "Os cortadores ainda prensam fardos. Alguém precisa contar."
+msgid "Choose Models at the Bot Bay. One upgrade helps every Scoopie."
+msgstr "Escolha Modelos na Baia de robôs. Uma melhoria vale para todos os Scoopies."
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].text
-msgid "Clean 200 hexes"
-msgstr "Limpe 200 hexágonos"
+msgid "Place a garden decoration"
+msgstr "Coloque um enfeite de jardim"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex200].short
+msgid "First decoration"
+msgstr "Primeiro enfeite"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex200].why
-msgid "Clear the ground beside the ponds. Listen for toads after dark."
-msgstr "Limpe as margens dos lagos. Escute os sapos depois que escurecer."
+msgid "The old rail stop could use a bench. Open Garden Mode on clean ground."
+msgstr "Falta um banco na velha estação. Abra o modo jardim em terreno limpo."
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].text
-msgid "Earn 1,000,000 Ingots"
-msgstr "Ganhe 1.000.000 Lingotes"
+msgid "Fit a robot part in the Locker"
+msgstr "Instale uma peça de robô no armário"
+
+#: data/planets/anvil/route.json:goals[anvil_g_earn1m].short
+msgid "Fit a part"
+msgstr "Instale uma peça"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "A million Ingots. The counting robot wants that in writing."
-msgstr "Um milhão de lingotes. O robô contador quer isso por escrito."
+msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+msgstr "Experimente a bandeira da equipe no armário. Assim fica fácil achar um Scrap Cutter."
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
@@ -36864,24 +36880,28 @@ msgid "Blue sky over the works. The crane cabs have a view again."
 msgstr "Céu azul sobre a fábrica. As cabines dos guindastes têm vista de novo."
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].text
-msgid "Grow the crew to 20 robots"
-msgstr "Aumente a equipe para 20 robôs"
+msgid "Upgrade the Haul Bug to Mk II"
+msgstr "Melhore o Haul Bug para Mk II"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].short
-msgid "20 robots"
-msgstr "20 robôs"
+msgid "Haul Bug to Mk II"
+msgstr "Haul Bug para Mk II"
 
 #: data/planets/anvil/route.json:goals[anvil_g_crew20].why
-msgid "Build at more than one Bot Bay. The whole crew counts."
-msgstr "Construa em mais de uma baia de robôs. A equipe toda conta."
+msgid "Choose Models at the Bot Bay to upgrade all your Haul Bugs at once."
+msgstr "Escolha Modelos na Baia de robôs para melhorar todos os Haul Bugs de uma vez."
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].text
-msgid "Clean 300 hexes"
-msgstr "Limpe 300 hexágonos"
+msgid "Reach 6 charm at one base"
+msgstr "Alcance 6 de charme em uma base"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex300].short
+msgid "6 charm"
+msgstr "6 de charme"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex300].why
-msgid "Trace the old rails through the scrap. Where do they lead?"
-msgstr "Siga os velhos trilhos pela sucata. Aonde vão dar?"
+msgid "Four benches give six points. Or try flower beds along the old tracks."
+msgstr "Quatro bancos valem seis pontos. Ou faça canteiros ao longo dos velhos trilhos."
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct50].text
 msgid "Clean Anvil to 50%"
@@ -36924,12 +36944,16 @@ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
 msgstr "Escolha Modelos na baia de robôs. Os cortadores usam o mesmo projeto."
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
-msgid "Clean 400 hexes"
-msgstr "Limpe 400 hexágonos"
+msgid "Photograph an animal"
+msgstr "Fotografe um animal"
+
+#: data/planets/anvil/route.json:goals[anvil_g_hex400].short
+msgid "One animal photo"
+msgstr "Uma foto de animal"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].why
-msgid "The slag goats like a green hillside. They prefer it steep."
-msgstr "As cabras-da-escória gostam de encostas verdes. De preferência, bem íngremes."
+msgid "Open Photo Mode with Juno. Look for a jackdaw near the foundry."
+msgstr "Abra o modo foto com Juno. Procure uma gralha perto da fundição."
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct80].text
 msgid "Clean Anvil to 80%"
@@ -41578,14 +41602,6 @@ msgstr "Rime até 30%"
 #: data/planets/rime/route.json:goals[rime_pct30].why
 msgid "The first green shows through the white. The foxes have noticed."
 msgstr "O primeiro verde aparece no meio do branco. As raposas já perceberam."
-
-#: data/planets/rime/route.json:goals[rime_g_radio].text
-msgid "Play a song on the base radio"
-msgstr "Toque uma música no rádio da base"
-
-#: data/planets/rime/route.json:goals[rime_g_radio].short
-msgid "Play a song"
-msgstr "Toque uma música"
 
 #: data/planets/rime/route.json:goals[rime_g_radio].why
 msgid "It has been quiet here for so long. Music carries a long way over the ice."
@@ -47445,6 +47461,51 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Fit an Air Conditioner"
+#~ msgstr "Instale um Ar-condicionado"
+
+#~ msgid "Anvil's ground is hot. An Air Conditioner keeps your casing cool."
+#~ msgstr "O chão de Anvil é quente. Um ar-condicionado mantém sua carcaça fresca."
+
+#~ msgid "Robots press 500 bales"
+#~ msgstr "Robôs prensam 500 fardos"
+
+#~ msgid "The cutters are still pressing bales. Somebody has to keep count."
+#~ msgstr "Os cortadores ainda prensam fardos. Alguém precisa contar."
+
+#~ msgid "Clean 200 hexes"
+#~ msgstr "Limpe 200 hexágonos"
+
+#~ msgid "Clear the ground beside the ponds. Listen for toads after dark."
+#~ msgstr "Limpe as margens dos lagos. Escute os sapos depois que escurecer."
+
+#~ msgid "Earn 1,000,000 Ingots"
+#~ msgstr "Ganhe 1.000.000 Lingotes"
+
+#~ msgid "A million Ingots. The counting robot wants that in writing."
+#~ msgstr "Um milhão de lingotes. O robô contador quer isso por escrito."
+
+#~ msgid "Grow the crew to 20 robots"
+#~ msgstr "Aumente a equipe para 20 robôs"
+
+#~ msgid "20 robots"
+#~ msgstr "20 robôs"
+
+#~ msgid "Build at more than one Bot Bay. The whole crew counts."
+#~ msgstr "Construa em mais de uma baia de robôs. A equipe toda conta."
+
+#~ msgid "Clean 300 hexes"
+#~ msgstr "Limpe 300 hexágonos"
+
+#~ msgid "Trace the old rails through the scrap. Where do they lead?"
+#~ msgstr "Siga os velhos trilhos pela sucata. Aonde vão dar?"
+
+#~ msgid "Clean 400 hexes"
+#~ msgstr "Limpe 400 hexágonos"
+
+#~ msgid "The slag goats like a green hillside. They prefer it steep."
+#~ msgstr "As cabras-da-escória gostam de encostas verdes. De preferência, bem íngremes."
 
 #~ msgid "There's a book on the seat in the cab."
 #~ msgstr "Há um caderno no banco da cabine."
