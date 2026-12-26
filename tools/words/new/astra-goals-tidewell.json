@@ -231,13 +231,13 @@
     "pt_BR": "Tidewell até 90%",
     "zh_CN": "Tidewell 到 90%"
   },
-  "Past 75% you need the Cryo Beacon. Clean 25% of Rime to get it.": {
-    "de": "Über 75 % brauchst du das Kryo-Leuchtfeuer. Säubere dafür 25 % von Rime.",
-    "es": "Para pasar del 75% necesitas la Baliza criogénica. Limpia el 25% de Rime para conseguirla.",
-    "fr": "Au-delà de 75 %, il te faut la Balise cryo. Nettoie 25 % de Rime pour l'obtenir.",
-    "ja": "75%を超えるにはクライオビーコンが必要だよ。Rimeを25%きれいにして手に入れよう。",
-    "pt_BR": "Para passar de 75%, você precisa do Farol criogênico. Limpe 25% de Rime para obtê-lo.",
-    "zh_CN": "超过 75% 需要低温信标。把 Rime 清理到 25% 就能拿到。"
+  "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime.": {
+    "de": "Für mehr als 75 % Wiederherstellung auf Tidewell brauchst du das Kryo-Leuchtfeuer von Rime (25 %).",
+    "es": "Para restaurar más del 75% de Tidewell, consigue la Baliza criogénica al llegar al 25% en Rime.",
+    "fr": "Pour restaurer Tidewell au-delà de 75 %, obtiens la Balise cryo à 25 % sur Rime.",
+    "ja": "Tidewellの復元率を75%より上げるには、Rimeで25%に達してクライオビーコンを手に入れよう。",
+    "pt_BR": "Para restaurar mais de 75% de Tidewell, obtenha o Farol criogênico ao chegar a 25% em Rime.",
+    "zh_CN": "要让 Tidewell 的修复进度超过 75%，先在 Rime 达到 25%，拿到低温信标。"
   },
   "At low tide I can read the names on the hulls.": {
     "de": "Bei Ebbe kann ich die Namen auf den Schiffsrümpfen lesen.",
@@ -247,12 +247,12 @@
     "pt_BR": "Na maré baixa dá para ler os nomes nos cascos dos barcos.",
     "zh_CN": "退潮时，船身上的名字都能看清。"
   },
-  "The last 10% need the Heat Core. Clean 25% of Anvil to get it.": {
-    "de": "Für die letzten 10 % brauchst du den Hitzekern. Säubere dafür 25 % von Anvil.",
-    "es": "Para el último 10% necesitas el Núcleo térmico. Limpia el 25% de Anvil para conseguirlo.",
-    "fr": "Pour les derniers 10 %, il te faut le Cœur thermique. Nettoie 25 % d'Anvil pour l'obtenir.",
-    "ja": "最後の10%にはヒートコアが必要だよ。Anvilを25%きれいにして手に入れよう。",
-    "pt_BR": "Para os últimos 10%, você precisa do Núcleo térmico. Limpe 25% de Anvil para obtê-lo.",
-    "zh_CN": "最后 10% 需要热能核心。把 Anvil 清理到 25% 就能拿到。"
+  "To finish restoring Tidewell, get the Heat Core at 25% on Anvil.": {
+    "de": "Hol dir bei 25 % auf Anvil den Hitzekern, um Tidewell ganz wiederherzustellen.",
+    "es": "Para acabar de restaurar Tidewell, consigue el Núcleo térmico al llegar al 25% en Anvil.",
+    "fr": "Pour finir de restaurer Tidewell, obtiens le Cœur thermique à 25 % sur Anvil.",
+    "ja": "Tidewellの復元を終えるには、Anvilで25%に達してヒートコアを手に入れよう。",
+    "pt_BR": "Para terminar de restaurar Tidewell, obtenha o Núcleo térmico ao chegar a 25% em Anvil.",
+    "zh_CN": "要彻底修复 Tidewell，先在 Anvil 达到 25%，拿到热能核心。"
   }
 }

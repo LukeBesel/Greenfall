@@ -1260,8 +1260,8 @@
       "id": "tw_g_pct90",
       "text": "Clean 90% of Tidewell",
       "short": "Tidewell to 90%",
-      "desc": "Past 75% you need the Cryo Beacon. Clean 25% of Rime to get it.",
-      "why": "Past 75% you need the Cryo Beacon. Clean 25% of Rime to get it.",
+      "desc": "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime.",
+      "why": "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime.",
       "type": "planet_pct",
       "target": 0.9,
       "reward": {
@@ -1277,8 +1277,8 @@
       "id": "tw_sea100",
       "text": "Clean 100% of Tidewell",
       "short": "Tidewell to 100%",
-      "desc": "The last 10% need the Heat Core. Clean 25% of Anvil to get it.",
-      "why": "The last 10% need the Heat Core. Clean 25% of Anvil to get it.",
+      "desc": "To finish restoring Tidewell, get the Heat Core at 25% on Anvil.",
+      "why": "To finish restoring Tidewell, get the Heat Core at 25% on Anvil.",
       "type": "planet_pct",
       "target": 1.0,
       "reward": {
