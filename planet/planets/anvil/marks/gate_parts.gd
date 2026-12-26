@@ -157,3 +157,41 @@ static func wall_stub(b: KitMesh.Builder, out: float) -> void:
 ## A leafy bush: the kit's rosettes.
 static func bush(b: KitMesh.Builder, pos: Vector3, r: float) -> void:
 	KitProps.bush(b, KitMesh.xf(pos), r)
+
+
+# --- The glass from Blackglass Cut (glass_eye.gd, and in the gate) -------------------------------------------
+
+## The iron ring round a glass, r metres, facing +Z.
+static func eye_ring(b: KitMesh.Builder, r: float) -> void:
+	var rim := PackedVector3Array()
+	for i: int in 25:
+		rim.append(Vector3(cos(TAU * i / 24.0) * r, sin(TAU * i / 24.0) * r, 0.0))
+	b.tube(IRON, rim, r * 0.085, 7)
+
+
+## Green slag glass: its own material, so that it can be dull first.
+static func glass() -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.12, 0.62, 0.36)
+	m.roughness = 0.07
+	m.metallic_specular = 0.7
+	m.emission_enabled = true
+	m.emission = Color(0.1, 0.55, 0.3)
+	m.emission_energy_multiplier = 0.35
+	return m
+
+
+## A round glass, thicker in the middle, facing +Z and -Z.
+static func lens(under: Node3D, r: float, skin: Material) -> MeshInstance3D:
+	var ball_mesh := SphereMesh.new()
+	ball_mesh.radius = r
+	ball_mesh.height = r * 2.0
+	ball_mesh.radial_segments = 24
+	ball_mesh.rings = 10
+	var mi := MeshInstance3D.new()
+	mi.mesh = ball_mesh
+	mi.material_override = skin
+	mi.scale = Vector3(1.0, 1.0, 0.24)
+	mi.visibility_range_end = SEE_M
+	under.add_child(mi)
+	return mi
