@@ -123,6 +123,10 @@ func _build() -> void:
 	w.add_child(survey)
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)
+	survey.dived.connect(func() -> void:
+		var hub: JunoHub = JunoHub.of(w)
+		if hub:
+			hub.dive())
 	w.set("globe", survey)
 	BuildBudget.lap("layers survey")
 	await BuildBudget.check("layers survey")

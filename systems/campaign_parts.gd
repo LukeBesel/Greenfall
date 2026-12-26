@@ -1,10 +1,20 @@
 extends RefCounted
-## Each campaign world keeps its own local money. Parts belong to the
-## profile. A world checkpoint carries the same receipt so a crash between
+## Each campaign world keeps its own local money, and its own Parts if it was
+## landed on since 26 Dec 2026 (flag OWN: Lucas, "start from nothing on every
+## planet"). Worlds from before that share one purse in the profile, as they
+## did. A world of its own still writes the receipt, with the shared amount
+## untouched in it, because its revision also guards one-shot rewards and
+## drives. A world checkpoint carries the same receipt so a crash between
 ## writing the world and its profile can be recovered in either direction.
 ## Revisions, never the larger balance or elapsed time, decide what is newer.
 
 const KEY := "campaign_parts"
+const OWN := "own_parts"
+
+
+## Whether these flags belong to a world whose Parts stay its own.
+static func own(flags: Variant) -> bool:
+	return flags is Dictionary and bool((flags as Dictionary).get(OWN, false))
 
 
 static func campaign(w: Dictionary) -> bool:
@@ -100,7 +110,7 @@ static func recover(current: Dictionary) -> Dictionary:
 			continue
 		var saved := receipt(data)
 		if saved.is_empty():
-			if not data.has(KEY) and s not in best.get("slots", []):
+			if not data.has(KEY) and s not in best.get("slots", []) and not own(data.get("flags")):
 				# Keep only the balance as the next globe can be a large file.
 				var old := SaveManager.migrate(data)
 				var parts := BigNum.from_serialized(old.get("currencies", {}).get("parts"))
@@ -131,7 +141,7 @@ static func recover(current: Dictionary) -> Dictionary:
 ## its grant stays in memory, so a cancelled landing is safe to retry.
 static func restore(data: Dictionary = {}) -> void:
 	var wallet := recover(data)
-	if wallet.is_empty():
+	if wallet.is_empty() or own(GameState.flags):
 		return
 	var total := BigNum.from_serialized(wallet["amount"])
 	if data.is_empty() and SaveManager.slot not in wallet["slots"]:
@@ -149,6 +159,9 @@ static func _next(amount: BigNum, flags: Dictionary, held: Array) -> Dictionary:
 	var slots: Array = wallet.get("slots", [])
 	if SaveManager.slot not in slots:
 		slots.append(SaveManager.slot)
+	if own(flags):
+		return {"rev": int(wallet.get("rev", 0)) + 1, "amount": wallet.get("amount", BigNum.zero().serialize()),
+			"carry": float(wallet.get("carry", 0.0)), "slots": slots}
 	return {"rev": int(wallet.get("rev", 0)) + 1, "amount": amount.add_f(RobotParts.items_value(held)).serialize(),
 		"carry": _carry(flags), "slots": slots}
 

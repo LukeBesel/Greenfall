@@ -202,15 +202,19 @@ static func make_mat(env: AnvilEnv, key: String) -> Material:
 		"tyre":
 			return Mats.rubber(Color(0.09, 0.06, 0.05))
 		"ore":
-			# Tipped ore and coke: broken lumps (one plain colour read as poured chocolate up close).
-			var o := AssetLib.pbr_material("dry_ground_rocks", 1.5, Color(0.42, 0.3, 0.25), true)
-			o.metallic = 0.0
-			o.normal_scale = 1.6
+			# Tipped ore and coke: dark broken rock, its foot in the dust of the yard (a plain brown stone picture
+			# read as poured chocolate and ended on the ground in a hard line).
+			var o: ShaderMaterial = env._terrain_material(0.5)
+			o.set_shader_parameter("ember", 0.0)
+			o.set_shader_parameter("strata", 0.0)
 			return o
-		"rust_heap":  # a heap's own space is one unit wide: "rust" stretched its picture over the whole pile
-			var rh := AssetLib.pbr_material("dry_ground_rocks", 1.7, Color(0.82, 0.62, 0.45), true)
-			rh.metallic = 0.0
-			rh.normal_scale = 1.4
+		"rust_heap":  # rusted scrap and earth, nearer to the ground's own colour
+			var rh: ShaderMaterial = env._terrain_material(0.3)
+			var stone: Variant = rh.get_shader_parameter("rock_col")
+			if stone is Vector3:
+				rh.set_shader_parameter("rock_col", (stone as Vector3).lerp(Vector3(0.2, 0.15, 0.12), 0.65))
+			rh.set_shader_parameter("ember", 0.0)
+			rh.set_shader_parameter("strata", 0.25)
 			return rh
 		"white":
 			var w := StandardMaterial3D.new()

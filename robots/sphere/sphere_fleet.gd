@@ -11,6 +11,7 @@ signal hired_at(hub: int, role: String)
 ## Retire purchase guidance at payment. Crew counts change only on release.
 signal order_paid(hub: int, role: String)
 
+var _tip_in: float = FinderTip.EVERY_S
 var crew: SphereCrew
 
 const BAY_CLEAR_M := 1.4  # room for two of the widest workers
@@ -237,6 +238,11 @@ func release_order(bay: BotBay, rid: String) -> bool:
 func _process(_delta: float) -> void:
 	if crew and not Loader.active and not (world and world.get("launching") == true):
 		advance_orders(_delta)
+		_tip_in -= _delta
+		if _tip_in <= 0.0 and world:
+			_tip_in = FinderTip.EVERY_S if not FinderTip.told() else INF
+			if _tip_in < INF:
+				FinderTip.look(self, world)
 	if not GameState.parts.is_empty():
 		RobotParts.fold_items()  # as the flat Fleet; the [bots] table is the crew's
 

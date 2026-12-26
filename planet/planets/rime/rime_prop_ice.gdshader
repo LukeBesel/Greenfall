@@ -9,6 +9,7 @@ uniform vec3 ice_deep : source_color = vec3(0.07, 0.24, 0.46);
 uniform vec3 frost : source_color = vec3(0.9, 0.95, 1.0);
 uniform float snow_top = 0.6;
 uniform float rough_add = 0.0;     // frosted surfaces (round shapes glint less)
+uniform float pale = 0.0;          // frost: how much lighter than thick ice (site_local)
 uniform float glow = 0.0;          // faint inner light (night crevasse blue / restored warmth)
 uniform vec3 glow_col : source_color = vec3(0.3, 0.7, 1.0);
 
@@ -60,7 +61,7 @@ void fragment() {
 		// retain their tint under the wind-polished crust.
 		float grey = dot(col, vec3(0.21, 0.72, 0.07));
 		float shelter = smoothstep(-0.45, 0.65, n.y + (grain - 0.5) * 0.2);
-		col = mix(vec3(grey), col, 0.54) * (0.33 + 0.26 * shelter + 0.1 * top);
+		col = mix(vec3(grey), col, 0.54) * (0.33 + pale + 0.26 * shelter + 0.1 * top);
 	}
 	ALBEDO = col * (0.74 + 0.26 * grain + 0.16 * b);
 	ROUGHNESS = mix(0.19 + 0.18 * grain + rough_add + crack * 0.2, 0.78, top);

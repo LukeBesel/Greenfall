@@ -226,15 +226,17 @@ Still long: 41 to 54 has no purchase. It holds the bridge repair, the east bank 
 
 ## Five-world campaign
 
-Verdance opens its next route at 15% clean. Each later world's own share is `leave.pct` in `data/planets/<id>/homeward.json` (table at the top). Each exit beat grants its contribution once. Fully restored worlds also count on older profiles. Arrival supplies below are the configured starting allocations for a new world, in local money and Parts.
+Verdance opens its next route at 15% clean. Each later world's own share is `leave.pct` in `data/planets/<id>/homeward.json` (table at the top). Each exit beat grants its contribution once. Fully restored worlds also count on older profiles. A first landing starts from nothing (Lucas, 26 Dec 2026): no money, no Parts, no robots, robots at level 1. Lumi's own upgrades and the research stay.
 
-| World | Drive for arrival | Arrival supplies | Robots | Fuel + power | Running fuel / power |
-|---|---|---:|---:|---:|---:|
-| Verdance | Start | — | 0 | 2 + 2 | 2 / 2 |
-| Ochre | Mk V | 4,000 / 400 | 4 | 1 + 3 | 3 / 5 |
-| Tidewell | Mk V | 5,000 / 500 | 5 | 3 + 1 | 6 / 6 |
-| Rime | Mk VI | 10,000 / 1,000 | 7 | 3 + 1 | 9 / 7 |
-| Anvil | Mk VI | 15,000 / 1,500 | 10 | 1 + 3 | 10 / 10 |
+| World | Drive for arrival | Fuel + power | Running fuel / power |
+|---|---|---:|---:|
+| Verdance | Start | 2 + 2 | 2 / 2 |
+| Ochre | Mk V | 1 + 3 | 3 / 5 |
+| Tidewell | Mk V | 3 + 1 | 6 / 6 |
+| Rime | Mk VI | 3 + 1 | 9 / 7 |
+| Anvil | Mk VI | 1 + 3 | 10 / 10 |
+
+From nothing to the next planet, one test player each on 26 Dec 2026 (minutes of play after the landing; a person takes about 1.5 times as long): Tidewell 224, Rime 175 (168 with the old supplies). The first robot stands after 1.5 to 3.5 minutes. Parts never ran short.
 
 Anvil has no onward planet and no `leave` block. Its exit beat uses the fallback in `data/homeward.json` (`chart_at`, 50% clean). Confirm that the last gift points to remaining cleanup and that a save and reload never award a second gift.
 
