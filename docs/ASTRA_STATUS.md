@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:11 UTC
+26 December 2026 · 12:12 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -128,7 +128,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `704c57109` | Test per repair | None |
 | G124 · radio-hidden-words | `team/astra-radio-hidden-words` | claimed | — | None, starting at `375a65ce9` | Each line with its source and what shows instead | None |
 | G139 · evenings-others | `team/astra-evenings-others` | claimed | — | None, starting at `375a65ce9` | As tests/test_verdance_evenings.gd | None |
-| G132 · sign-hides-lumi | `team/astra-sign-hides-lumi` | claimed | — | None, starting at `704c57109` | Your camera-pads test, with the panel | None |
+| G132 · sign-hides-lumi | `team/astra-sign-hides-lumi` · [2ff35a49c](https://github.com/LukeBesel/Greenfall/commit/2ff35a49cfc32aefc1382f3dbef51ed3ff2b40c5) | CODE READY | [#576](https://github.com/LukeBesel/Greenfall/pull/576) | 160 L2 bearings modeled. Nine raw cuts at 5.6229 m, pad at 5.4323 m, zero projected cuts after snap. 56 calls and two readers. | Actual GUT run, live camera, both renderers, quit/load and return flight. | Keep the existing view_panel at 2848. The regression checks it without editing the lead’s file. |
 | G136 · test-speed | `team/astra-test-speed` | claimed | — | None, starting at `704c57109` | A table; then the five clearest cases as separate commits | None |
 | G140 · codex-tone | `team/astra-codex-tone` | claimed | — | None, starting at `704c57109` | Six languages; no fact changed | None |
 
