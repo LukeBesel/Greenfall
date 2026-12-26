@@ -7535,7 +7535,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Endormie : %d hexagones propres sur %d"
 
 #: planet/sites/hub_purpose.gd:611 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:530 ui/system_map.gd:946
+#: ui/globe_view.gd:908 ui/goals_page.gd:530 ui/system_map.gd:987
 msgid "%d of %d bases clean"
 msgstr "%d bases propres sur %d"
 
@@ -8384,7 +8384,7 @@ msgid "%s · Next job"
 msgstr "%s · Tâche suivante"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:735
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "%s %% propre"
@@ -9490,8 +9490,8 @@ msgstr "Construis la fusée du Retour"
 msgid "Return to Landing Yard on Verdance"
 msgstr "Retourne à la Cour d'atterrissage sur Verdance"
 
-#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:874
-#: ui/system_map.gd:889 data/goals.json:goals[home_launch].text
+#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:915
+#: ui/system_map.gd:930 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "Décolle vers la maison"
 
@@ -9691,7 +9691,7 @@ msgid "%s ready! Release it at the Bot Bay."
 msgstr "%s est prêt ! Fais-le sortir à la baie à robots."
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
-#: systems/glim/glim_guide.gd:790 ui/system_map.gd:948
+#: systems/glim/glim_guide.gd:790 ui/system_map.gd:989
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Prochain arrêt, %s. Choisis cette destination à la fusée."
 
@@ -12306,7 +12306,7 @@ msgid "Settings"
 msgstr "Paramètres"
 
 #: tools/title_walk.gd:281 ui/key_names.gd:14 ui/licenses_page.gd:49
-#: ui/profile_picker.gd:61 ui/settings_panel.gd:301 ui/system_map.gd:924
+#: ui/profile_picker.gd:61 ui/settings_panel.gd:301 ui/system_map.gd:965
 #: ui/world_picker.gd:55
 msgid "Back"
 msgstr "Retour"
@@ -12331,7 +12331,7 @@ msgstr "Garder « {preset} »"
 msgid "Use {preset}"
 msgstr "Utiliser « {preset} »"
 
-#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1044
+#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1085
 msgid "Build the drive"
 msgstr "Construis la propulsion"
 
@@ -12366,7 +12366,7 @@ msgstr "Voler"
 msgid "Play"
 msgstr "Jouer"
 
-#: tools/walk_travel.gd:1492 ui/system_map.gd:1082
+#: tools/walk_travel.gd:1492 ui/system_map.gd:1123
 msgid "Rocket not ready"
 msgstr "Fusée pas prête"
 
@@ -12679,7 +12679,7 @@ msgstr "%s  ·  %d hexagones  ·  %d vagues de l'arche  ·  %d curiosités"
 msgid "restored"
 msgstr "restauré"
 
-#: ui/ark_bridge.gd:240 ui/frontier_rockets.gd:40 ui/system_map.gd:1070
+#: ui/ark_bridge.gd:240 ui/frontier_rockets.gd:40 ui/system_map.gd:1111
 msgid "You are here"
 msgstr "Tu es ici"
 
@@ -12700,7 +12700,7 @@ msgid "The Cradle has to come home first."
 msgstr "Le Cradle doit d'abord rentrer à la maison."
 
 #: ui/ark_bridge.gd:292 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
-#: ui/rockets_panel.gd:152 ui/system_map.gd:883
+#: ui/rockets_panel.gd:152 ui/system_map.gd:924
 msgid "Launch"
 msgstr "Décoller"
 
@@ -14408,7 +14408,7 @@ msgstr "Vert"
 msgid "In progress"
 msgstr "En cours"
 
-#: ui/globe_view.gd:301 ui/globe_view.gd:312 ui/system_map.gd:826
+#: ui/globe_view.gd:301 ui/globe_view.gd:312 ui/system_map.gd:867
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "Restauré"
@@ -14483,7 +14483,7 @@ msgid_plural "%s hexes left"
 msgstr[0] "Encore %s hexagone"
 msgstr[1] "Encore %s hexagones"
 
-#: ui/globe_view.gd:882 ui/globe_view.gd:902 ui/system_map.gd:954
+#: ui/globe_view.gd:882 ui/globe_view.gd:902 ui/system_map.gd:995
 msgid "%s of %s hexes around the bases"
 msgstr "%s hexagones sur %s autour des bases"
 
@@ -14754,7 +14754,7 @@ msgid "Finish"
 msgstr "Terminer"
 
 #: ui/juno_hub.gd:109 ui/juno_hub.gd:586 ui/rocket_picker.gd:291
-#: ui/system_map.gd:931
+#: ui/system_map.gd:972
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmer"
 
@@ -16158,7 +16158,7 @@ msgstr "PARAMÈTRES"
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr "{ui_tab_prev}{ui_tab_next}  changer d'onglet     {ui_cancel}  retour"
 
-#: ui/settings_panel.gd:103 ui/system_map.gd:923
+#: ui/settings_panel.gd:103 ui/system_map.gd:964
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  retour"
 
@@ -16846,92 +16846,109 @@ msgstr "Dépôt"
 msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
 msgstr "Balles recyclées %d   ·   Déchets recyclés %s kg   ·   Pièces %s"
 
-#: ui/system_map.gd:723 ui/telescope_view.gd:697
+#: ui/system_map.gd:725 ui/telescope_view.gd:697
 msgid "%s restored"
 msgstr "%s restauré"
 
 #. %s is the planet being left.
-#: ui/system_map.gd:764
+#: ui/system_map.gd:766
 msgid "Your load stays on %s."
 msgstr "Ta cargaison reste sur %s."
 
-#: ui/system_map.gd:817
-msgid "In flight"
-msgstr "En vol"
+#. %s is the planet being left.
+#: ui/system_map.gd:786
+msgid "Your Parts stay on %s."
+msgstr "Tes pièces restent sur %s."
 
-#: ui/system_map.gd:820
-msgid "Lumi is here"
-msgstr "Lumi est ici"
+#: ui/system_map.gd:800
+msgid "This planet has its own Parts."
+msgstr "Cette planète a ses propres pièces."
 
-#: ui/system_map.gd:831
-msgid "You can fly straight back to Verdance."
-msgstr "Tu peux rentrer directement sur Verdance."
+#: ui/system_map.gd:801
+msgid "These planets share Parts."
+msgstr "Ces planètes partagent les pièces."
 
-#: ui/system_map.gd:831
-msgid "Ready to launch"
-msgstr "Prêt au décollage"
-
-#: ui/system_map.gd:838
+#: ui/system_map.gd:805
 msgid "New planets start with no Parts."
 msgstr "Sur une nouvelle planète, tu arrives sans pièces."
 
-#: ui/system_map.gd:854
+#: ui/system_map.gd:805
+msgid "You land with no Parts."
+msgstr "Tu atterris sans pièces."
+
+#: ui/system_map.gd:858
+msgid "In flight"
+msgstr "En vol"
+
+#: ui/system_map.gd:861
+msgid "Lumi is here"
+msgstr "Lumi est ici"
+
+#: ui/system_map.gd:872
+msgid "You can fly straight back to Verdance."
+msgstr "Tu peux rentrer directement sur Verdance."
+
+#: ui/system_map.gd:872
+msgid "Ready to launch"
+msgstr "Prêt au décollage"
+
+#: ui/system_map.gd:895
 msgid "clean"
 msgstr "propre"
 
-#: ui/system_map.gd:864 ui/system_map.gd:879
+#: ui/system_map.gd:905 ui/system_map.gd:920
 msgid "Choose a base"
 msgstr "Choisir une base"
 
-#: ui/system_map.gd:864
+#: ui/system_map.gd:905
 msgid "Fly from the launch pad"
 msgstr "Décolle depuis le pas de tir"
 
-#: ui/system_map.gd:869
+#: ui/system_map.gd:910
 msgid "Bases on this planet"
 msgstr "Bases sur cette planète"
 
-#: ui/system_map.gd:901
+#: ui/system_map.gd:942
 msgid "All planets: %d%% restored"
 msgstr "Toutes les planètes : restaurées à %d %%"
 
-#: ui/system_map.gd:902
+#: ui/system_map.gd:943
 msgid "Relics found: %d of %d"
 msgstr "Reliques trouvées : %d sur %d"
 
-#: ui/system_map.gd:904
+#: ui/system_map.gd:945
 msgid "%d Heirloom picks"
 msgstr "%d choix d'Héritage"
 
-#: ui/system_map.gd:919
+#: ui/system_map.gd:960
 msgid "{ui_left}{ui_right}  planet"
 msgstr "{ui_left}{ui_right}  planète"
 
-#: ui/system_map.gd:931
+#: ui/system_map.gd:972
 msgid "{ui_accept}  zoom"
 msgstr "{ui_accept}  zoomer"
 
-#: ui/system_map.gd:943
+#: ui/system_map.gd:984
 msgid "%d%% clean"
 msgstr "%d %% propre"
 
-#: ui/system_map.gd:952
+#: ui/system_map.gd:993
 msgid "%s: %s%% clean"
 msgstr "%s : %s %% propre"
 
-#: ui/system_map.gd:997
+#: ui/system_map.gd:1038
 msgid "The trip home"
 msgstr "Le voyage du retour"
 
-#: ui/system_map.gd:1000
+#: ui/system_map.gd:1041
 msgid "Fuel"
 msgstr "Carburant"
 
-#: ui/system_map.gd:1000
+#: ui/system_map.gd:1041
 msgid "Power"
 msgstr "Énergie"
 
-#: ui/system_map.gd:1072
+#: ui/system_map.gd:1113
 msgid "Not discovered yet"
 msgstr "Pas encore découvert"
 

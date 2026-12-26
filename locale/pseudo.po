@@ -7532,7 +7532,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
 #: planet/sites/hub_purpose.gd:611 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:530 ui/system_map.gd:946
+#: ui/globe_view.gd:908 ui/goals_page.gd:530 ui/system_map.gd:987
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
@@ -8381,7 +8381,7 @@ msgid "%s · Next job"
 msgstr "[%s · Ñéxţ ĵôb ~~]"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:735
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "[%s%% çļéàñ ~]"
@@ -9487,8 +9487,8 @@ msgstr "[Bûîļð ţĥé Ĥôméŵàŕð ŕôçķéţ ~~~~~~]"
 msgid "Return to Landing Yard on Verdance"
 msgstr "[Ŕéţûŕñ ţô Ļàñðîñĝ Ýàŕð ôñ Véŕðàñçé ~~~~~~~~~]"
 
-#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:874
-#: ui/system_map.gd:889 data/goals.json:goals[home_launch].text
+#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:915
+#: ui/system_map.gd:930 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "[Ļàûñçĥ ĥômé ~]"
 
@@ -9688,7 +9688,7 @@ msgid "%s ready! Release it at the Bot Bay."
 msgstr "[%s ŕéàðý! Ŕéļéàšé îţ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~]"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
-#: systems/glim/glim_guide.gd:790 ui/system_map.gd:948
+#: systems/glim/glim_guide.gd:790 ui/system_map.gd:989
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "[Ñéxţ šţôþ, %s. Þîçķ îţ àţ ţĥé ŕôçķéţ. ~~~~~~~~~~]"
 
@@ -12303,7 +12303,7 @@ msgid "Settings"
 msgstr "[Šéţţîñĝš ~]"
 
 #: tools/title_walk.gd:281 ui/key_names.gd:14 ui/licenses_page.gd:49
-#: ui/profile_picker.gd:61 ui/settings_panel.gd:301 ui/system_map.gd:924
+#: ui/profile_picker.gd:61 ui/settings_panel.gd:301 ui/system_map.gd:965
 #: ui/world_picker.gd:55
 msgid "Back"
 msgstr "[Bàçķ ~]"
@@ -12328,7 +12328,7 @@ msgstr "[Ķééþ {preset} ~~]"
 msgid "Use {preset}"
 msgstr "[Ûšé {preset} ~]"
 
-#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1044
+#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1085
 msgid "Build the drive"
 msgstr "[Bûîļð ţĥé ðŕîvé ~~]"
 
@@ -12363,7 +12363,7 @@ msgstr "[Fļý ~]"
 msgid "Play"
 msgstr "[Þļàý ~]"
 
-#: tools/walk_travel.gd:1492 ui/system_map.gd:1082
+#: tools/walk_travel.gd:1492 ui/system_map.gd:1123
 msgid "Rocket not ready"
 msgstr "[Ŕôçķéţ ñôţ ŕéàðý ~~~]"
 
@@ -12676,7 +12676,7 @@ msgstr "[%s  ·  %d ĥéxéš  ·  %d àŕķ ŵàvéš  ·  %d çûŕîôšîţ�
 msgid "restored"
 msgstr "[ŕéšţôŕéð ~]"
 
-#: ui/ark_bridge.gd:240 ui/frontier_rockets.gd:40 ui/system_map.gd:1070
+#: ui/ark_bridge.gd:240 ui/frontier_rockets.gd:40 ui/system_map.gd:1111
 msgid "You are here"
 msgstr "[Ýôû àŕé ĥéŕé ~]"
 
@@ -12697,7 +12697,7 @@ msgid "The Cradle has to come home first."
 msgstr "[Ţĥé Çŕàðļé ĥàš ţô çômé ĥômé ƒîŕšţ. ~~~~~~~~~]"
 
 #: ui/ark_bridge.gd:292 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
-#: ui/rockets_panel.gd:152 ui/system_map.gd:883
+#: ui/rockets_panel.gd:152 ui/system_map.gd:924
 msgid "Launch"
 msgstr "[Ļàûñçĥ ~]"
 
@@ -14405,7 +14405,7 @@ msgstr "[Ĝŕééñ ~]"
 msgid "In progress"
 msgstr "[Îñ þŕôĝŕéšš ~]"
 
-#: ui/globe_view.gd:301 ui/globe_view.gd:312 ui/system_map.gd:826
+#: ui/globe_view.gd:301 ui/globe_view.gd:312 ui/system_map.gd:867
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "[Ŕéšţôŕéð ~]"
@@ -14480,7 +14480,7 @@ msgid_plural "%s hexes left"
 msgstr[0] "[%s ĥéx ļéƒţ ~]"
 msgstr[1] "[%s ĥéxéš ļéƒţ ~~]"
 
-#: ui/globe_view.gd:882 ui/globe_view.gd:902 ui/system_map.gd:954
+#: ui/globe_view.gd:882 ui/globe_view.gd:902 ui/system_map.gd:995
 msgid "%s of %s hexes around the bases"
 msgstr "[%s ôƒ %s ĥéxéš àŕôûñð ţĥé bàšéš ~~~~~~~~]"
 
@@ -14751,7 +14751,7 @@ msgid "Finish"
 msgstr "[Fîñîšĥ ~]"
 
 #: ui/juno_hub.gd:109 ui/juno_hub.gd:586 ui/rocket_picker.gd:291
-#: ui/system_map.gd:931
+#: ui/system_map.gd:972
 msgid "{ui_accept}  confirm"
 msgstr "[{ui_accept}  çôñƒîŕm ~~~~]"
 
@@ -16155,7 +16155,7 @@ msgstr "[ŠÉŢŢÎÑĜŠ ~]"
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr "[{ui_tab_prev}{ui_tab_next}  šŵîţçĥ ţàbš     {ui_cancel}  bàçķ ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/settings_panel.gd:103 ui/system_map.gd:923
+#: ui/settings_panel.gd:103 ui/system_map.gd:964
 msgid "{ui_cancel}  back"
 msgstr "[{ui_cancel}  bàçķ ~~~]"
 
@@ -16843,92 +16843,109 @@ msgstr "[Ðéþôţ ~]"
 msgid "Bales recycled %d   ·   Trash recycled %s kg   ·   Parts %s"
 msgstr "[Bàļéš ŕéçýçļéð %d   ·   Ţŕàšĥ ŕéçýçļéð %s ķĝ   ·   Þàŕţš %s ~~~~~~~~~~~~~~~~~~]"
 
-#: ui/system_map.gd:723 ui/telescope_view.gd:697
+#: ui/system_map.gd:725 ui/telescope_view.gd:697
 msgid "%s restored"
 msgstr "[%s ŕéšţôŕéð ~]"
 
 #. %s is the planet being left.
-#: ui/system_map.gd:764
+#: ui/system_map.gd:766
 msgid "Your load stays on %s."
 msgstr "[Ýôûŕ ļôàð šţàýš ôñ %s. ~~~~~]"
 
-#: ui/system_map.gd:817
-msgid "In flight"
-msgstr "[Îñ ƒļîĝĥţ ~]"
+#. %s is the planet being left.
+#: ui/system_map.gd:786
+msgid "Your Parts stay on %s."
+msgstr "[Ýôûŕ Þàŕţš šţàý ôñ %s. ~~~~~]"
 
-#: ui/system_map.gd:820
-msgid "Lumi is here"
-msgstr "[Ļûmî îš ĥéŕé ~]"
+#: ui/system_map.gd:800
+msgid "This planet has its own Parts."
+msgstr "[Ţĥîš þļàñéţ ĥàš îţš ôŵñ Þàŕţš. ~~~~~~~]"
 
-#: ui/system_map.gd:831
-msgid "You can fly straight back to Verdance."
-msgstr "[Ýôû çàñ ƒļý šţŕàîĝĥţ bàçķ ţô Véŕðàñçé. ~~~~~~~~~~]"
+#: ui/system_map.gd:801
+msgid "These planets share Parts."
+msgstr "[Ţĥéšé þļàñéţš šĥàŕé Þàŕţš. ~~~~~~]"
 
-#: ui/system_map.gd:831
-msgid "Ready to launch"
-msgstr "[Ŕéàðý ţô ļàûñçĥ ~~]"
-
-#: ui/system_map.gd:838
+#: ui/system_map.gd:805
 msgid "New planets start with no Parts."
 msgstr "[Ñéŵ þļàñéţš šţàŕţ ŵîţĥ ñô Þàŕţš. ~~~~~~~~]"
 
-#: ui/system_map.gd:854
+#: ui/system_map.gd:805
+msgid "You land with no Parts."
+msgstr "[Ýôû ļàñð ŵîţĥ ñô Þàŕţš. ~~~~~]"
+
+#: ui/system_map.gd:858
+msgid "In flight"
+msgstr "[Îñ ƒļîĝĥţ ~]"
+
+#: ui/system_map.gd:861
+msgid "Lumi is here"
+msgstr "[Ļûmî îš ĥéŕé ~]"
+
+#: ui/system_map.gd:872
+msgid "You can fly straight back to Verdance."
+msgstr "[Ýôû çàñ ƒļý šţŕàîĝĥţ bàçķ ţô Véŕðàñçé. ~~~~~~~~~~]"
+
+#: ui/system_map.gd:872
+msgid "Ready to launch"
+msgstr "[Ŕéàðý ţô ļàûñçĥ ~~]"
+
+#: ui/system_map.gd:895
 msgid "clean"
 msgstr "[çļéàñ ~]"
 
-#: ui/system_map.gd:864 ui/system_map.gd:879
+#: ui/system_map.gd:905 ui/system_map.gd:920
 msgid "Choose a base"
 msgstr "[Çĥôôšé à bàšé ~~]"
 
-#: ui/system_map.gd:864
+#: ui/system_map.gd:905
 msgid "Fly from the launch pad"
 msgstr "[Fļý ƒŕôm ţĥé ļàûñçĥ þàð ~~~~~]"
 
-#: ui/system_map.gd:869
+#: ui/system_map.gd:910
 msgid "Bases on this planet"
 msgstr "[Bàšéš ôñ ţĥîš þļàñéţ ~~~~]"
 
-#: ui/system_map.gd:901
+#: ui/system_map.gd:942
 msgid "All planets: %d%% restored"
 msgstr "[Àļļ þļàñéţš: %d%% ŕéšţôŕéð ~~~~~~]"
 
-#: ui/system_map.gd:902
+#: ui/system_map.gd:943
 msgid "Relics found: %d of %d"
 msgstr "[Ŕéļîçš ƒôûñð: %d ôƒ %d ~~~~~]"
 
-#: ui/system_map.gd:904
+#: ui/system_map.gd:945
 msgid "%d Heirloom picks"
 msgstr "[%d Ĥéîŕļôôm þîçķš ~~~]"
 
-#: ui/system_map.gd:919
+#: ui/system_map.gd:960
 msgid "{ui_left}{ui_right}  planet"
 msgstr "[{ui_left}{ui_right}  þļàñéţ ~~~~~~]"
 
-#: ui/system_map.gd:931
+#: ui/system_map.gd:972
 msgid "{ui_accept}  zoom"
 msgstr "[{ui_accept}  žôôm ~~~]"
 
-#: ui/system_map.gd:943
+#: ui/system_map.gd:984
 msgid "%d%% clean"
 msgstr "[%d%% çļéàñ ~]"
 
-#: ui/system_map.gd:952
+#: ui/system_map.gd:993
 msgid "%s: %s%% clean"
 msgstr "[%s: %s%% çļéàñ ~~]"
 
-#: ui/system_map.gd:997
+#: ui/system_map.gd:1038
 msgid "The trip home"
 msgstr "[Ţĥé ţŕîþ ĥômé ~~]"
 
-#: ui/system_map.gd:1000
+#: ui/system_map.gd:1041
 msgid "Fuel"
 msgstr "[Fûéļ ~]"
 
-#: ui/system_map.gd:1000
+#: ui/system_map.gd:1041
 msgid "Power"
 msgstr "[Þôŵéŕ ~]"
 
-#: ui/system_map.gd:1072
+#: ui/system_map.gd:1113
 msgid "Not discovered yet"
 msgstr "[Ñôţ ðîšçôvéŕéð ýéţ ~~~]"
 

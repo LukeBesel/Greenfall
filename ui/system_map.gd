@@ -54,6 +54,7 @@ var travel: bool = false
 var on_here: Callable = Callable()
 var selected: int = 0
 var _rocket_choice := -1  # explicit selection for this world, independent of the survey map
+var _local_parts: Dictionary = {}  # Parked world flags only, for one opening of the map.
 var _root: Control
 var _svc: SubViewportContainer
 var _vp: SubViewport
@@ -135,6 +136,7 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 	if is_open:
 		return
 	is_open = true
+	_local_parts.clear()
 	travel = p_travel  # [v2map]
 	selected = clampi(Homeward.current_planet(), 0, Homeward.planets().size() - 1)
 	# Closing via a panel button can leave a zoom behind. Start from
@@ -764,6 +766,45 @@ func _cargo_note() -> String:
 	return tr("Your load stays on %s.") % Homeward.planet_name(origin)
 
 
+## A first stop never takes the departing balance. An older destination may
+## still share it. Both kinds of save have receipts, so use the actual flag.
+func _parts_note(k: int, ready: bool) -> String:
+	if _locked or OnePlanet.on() or k == Homeward.current_planet() or (travel and not ready):
+		return ""
+	if not Homeward.discovered(k) or not Homeward.planet_open(k):
+		return ""
+	var wi := Homeward.world_of(k)
+	if wi < 0:
+		if k <= 0 or (not ready and CradleMode.index_held(_pid_of(k))):
+			return ""
+		return _first_parts()
+	var origin := Homeward.current_planet()
+	if origin < 0:
+		return ""
+	if CradleMode.CampaignParts.own(GameState.flags):
+		# TRANSLATORS: %s is the planet being left.
+		return tr("Your Parts stay on %s.") % Homeward.planet_name(origin)
+	# Verdance never gets the flag. A first landing sets it on later planets only.
+	if k > 0:
+		var slot := int(CradleMode.worlds()[wi].get("slot", -1))
+		if not CradleMode.persist or slot < 0 or slot == CradleMode.LEGACY_CHALLENGE_SLOT:
+			return ""
+		if not _local_parts.has(slot):
+			if not SaveManager.has_save(slot):
+				return _first_parts()
+			var saved := SaveManager.read_world_head(SaveManager.slot_path(slot))
+			if saved.is_empty():
+				return _first_parts() if CradleMode.is_cut_landing(wi) else ""
+			_local_parts[slot] = CradleMode.CampaignParts.own(saved.get("flags"))
+		if _local_parts[slot]:
+			return tr("This planet has its own Parts.")
+	return tr("These planets share Parts.")
+
+
+func _first_parts() -> String:
+	return tr("New planets start with no Parts.") if travel else tr("You land with no Parts.")
+
+
 ## An earned keepsake on Verdance, even when looking back from another
 ## planet. Projected crew work and the next flight price are not awards.
 func _planet_heading(k: int) -> Control:
@@ -833,9 +874,9 @@ func _info_panel() -> PanelContainer:
 	else:
 		status = why
 	b.add_child(_wrap(status, 13 if tight else 15, status_col))
-	# The destination decides. Older worlds can still share a purse.
-	if travel and not _locked and k > 0 and why.is_empty() and Homeward.world_of(k) < 0:
-		b.add_child(_wrap(tr("New planets start with no Parts."), 13, UITheme.CREAM))
+	var parts_note := _parts_note(k, why.is_empty())
+	if not parts_note.is_empty():
+		b.add_child(_wrap(parts_note, 13, UITheme.CREAM))
 	if Homeward.discovered(k) and Homeward.planet_open(k):
 		var forecast := preload("res://systems/thermal_control.gd").forecast(_pid_of(k))
 		if forecast != "":
