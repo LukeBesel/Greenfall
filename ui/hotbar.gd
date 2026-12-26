@@ -53,6 +53,7 @@ var _xp_tick_t: float = 0.0
 var _lvl_t: float = 0.0  # level-up celebration time left
 var _lvl_text: String = ""
 var _reward: Array[Dictionary] = []
+var _paid: Dictionary = {}  # the amounts in _reward (LumiLevel.last_reward)
 var _lvl_num: int = 0
 var _core: float = -1.0
 var _core_t: float = 0.0
@@ -216,8 +217,16 @@ func _on_leveled(lv: int, reward_text: String) -> void:
 	_xp_tick = 0
 	_xp_tick_t = 0.0
 	_lvl_num = lv
+	var paid: Dictionary = lumi.last_reward.duplicate() if lumi else {}
+	if _lvl_t > 0.0 and _stands_aside():
+		# Several levels in one flight, or behind the map: one receipt for all of them.
+		for id: String in Currencies.IDS:
+			paid[id] = float(_paid.get(id, 0.0)) + float(paid.get(id, 0.0))
+		paid["extra"] = (str(_paid.get("extra", "")) + "  " + str(paid.get("extra", ""))).strip_edges()
+		reward_text = (_lvl_text + "  " + reward_text).strip_edges()
+	_paid = paid
 	_lvl_text = reward_text
-	_reward = reward_items(lumi.last_reward if lumi else {})
+	_reward = reward_items(paid)
 	_lvl_t = LVL_S
 	_shown_level = lv
 	_shown_xp = 0.0
@@ -273,7 +282,7 @@ func _process(delta: float) -> void:
 	_offered_fill = patch.compartment.reserved_fill() if _press_visible else -1.0
 	if _press_visible and is_inside_tree():
 		_verify_press_offer.call_deferred()
-	if _lvl_t > 0.0 and _restore_delay <= 0.0:
+	if _lvl_t > 0.0 and _restore_delay <= 0.0 and not _stands_aside():
 		var floor_s := 2.9 if DevHooks.has("lumi-levelup") else 0.0
 		_lvl_t = maxf(floor_s, _lvl_t - delta)
 	var st: Dictionary = LumiLevel.state()
@@ -300,6 +309,16 @@ func _process(delta: float) -> void:
 		_drawn = now
 		_drawn_s = 0.0
 		queue_redraw()
+
+
+## The dock is off the screen for now: the map, a flight or a film has hidden the HUD, or it steps
+## aside for a base's title or the Command view. This is the only place that says what a level paid,
+## so its few seconds wait. (Switched off in the Settings it is not coming back: they run out.)
+func _stands_aside() -> bool:
+	if not is_inside_tree():
+		return false
+	var hud := get_canvas_layer_node() as HUD
+	return (visible and not is_visible_in_tree()) or (hud != null and hud.all_held()) or SphereCommand.open_in(world)
 
 
 ## The bar is drawn again when something on it changes, not in every picture: its soft-edged lines are

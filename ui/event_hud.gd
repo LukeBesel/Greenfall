@@ -66,6 +66,8 @@ func _ready() -> void:
 	# At once and not in the next frame: a screen that stops the game left the banner behind it.
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void:
 		_screen_up = open
+		if open and _root:  # the pause menu stops _process in the same moment, which hides it otherwise
+			_root.visible = false
 		if open:
 			_root.visible = false)
 	_root = Control.new()

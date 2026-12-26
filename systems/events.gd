@@ -337,6 +337,13 @@ static func compass(p: Vector3) -> String:
 	return COMPASS[int(round(fposmod(a, 360.0) / 45.0)) % 8]
 
 
+## The way from one place to another as x east, z south: on the round planet of the ground at `here`,
+## the same north the heading tape shows (Waypoint._track_nav), not the world's own axes.
+static func bearing(here: Vector3, there: Vector3) -> Vector3:
+	var way := there - here
+	return SphereGrid.frame(here).inverse() * way if OrbitUp.on_globe() else way
+
+
 ## [i18n] Translated compass direction for messages ("%s of you").
 static func compass_label(p: Vector3) -> String:
 	# TRANSLATORS: compass directions fill "%s of you" ("north of you").
@@ -373,7 +380,7 @@ func start(id: String, force: bool = false) -> bool:
 	# zero and start a new event the moment the game opens. _finish sets it again from the end.
 	persist_state()["next_in"] = next_delay(rng.randf(), sched())
 	if active.get("pos") is Vector3:
-		arg = compass_label((active["pos"] as Vector3) - world.patch.global_position)
+		arg = compass_label(bearing(world.patch.global_position, active["pos"]))
 	if id == "robot_hiccup":
 		arg = str(active.get("robot_name", "A robot"))
 	# A passing shower has no action to take. Its timed growth bonus

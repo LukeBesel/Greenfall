@@ -30,6 +30,7 @@ var _banked_label: Label
 var _first: Control
 var _back: Button
 var _was_paused: bool = false
+var _hud_was: bool = true  # off while the rocket flies: the pause menu opens there too
 var _mouse_was: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 
 
@@ -57,6 +58,7 @@ func open_bridge() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if world and world.get("hud") != null:
+		_hud_was = world.hud.visible
 		world.hud.visible = false
 	EventBus.ui_modal_changed.emit(true)
 	GameState.inc_stat("ark_bridge_opened")
@@ -73,7 +75,7 @@ func close_bridge() -> void:
 	get_tree().paused = _was_paused
 	Input.mouse_mode = _mouse_was
 	if world and world.get("hud") != null:
-		world.hud.visible = true
+		world.hud.visible = _hud_was
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 	if world and world.has_method("_on_modal_closed"):
