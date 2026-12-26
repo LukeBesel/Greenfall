@@ -38,9 +38,9 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team, 25 December 20:45.** About 35 helpers work. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
+**The big team, 25 December 22:18.** No helper works now: Lucas closed the work for today, and the laptop does not start again by itself. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
 
-**Stopped for now, 25 December 22:01.** All helpers are stopped and their work is saved. 11 branches have a last commit that begins with "UNFINISHED, do not merge yet": please leave those until it is finished and reviewed. The 30 minutes by hand on `40a4e7d58` are **not done**: the game was started at 21:52 with an empty folder and closed again before play began, so there is no pass or fail. The laptop slept from 20:42 to 21:40. Still to run on `40a4e7d58`: the flight, one more load at Gantry Works, more quitting and forced ends, bales, two windows, frame rate.
+**Stopped for now, 25 December 22:01.** All helpers are stopped and their work is saved. 12 branches have a last commit that begins with "UNFINISHED, do not merge yet": please leave those until it is finished and reviewed. The 30 minutes by hand on `40a4e7d58` are **not done**: the game was started at 21:52 with an empty folder and closed again before play began, so there is no pass or fail. The laptop slept from 20:42 to 21:40. Still to run on `40a4e7d58`: the flight, one more load at Gantry Works, more quitting and forced ends, bales, two windows, frame rate.
 
 **`40a4e7d58` by script on the exported Windows build, Low: saving and loading are fine, no crash so far.** Its series began at 15:21, so by your rule it is finished first; then `7f9b4e9fe` (seen at 20:17), or whatever your list names by then, is built and tested. By hand: nothing yet, **the screen has been locked since at least 14:32.**
 
