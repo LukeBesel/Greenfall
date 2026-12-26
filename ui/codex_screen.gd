@@ -1145,7 +1145,7 @@ func _achievement_card(a: Dictionary) -> Button:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(bar)
 		var c: Dictionary = a.get("cond", {})
-		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.value_of(c)), _amount(c, float(c.get("target", 1)))], 14, UITheme.MUTED)
+		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.journey_value(c)), _amount(c, float(c.get("target", 1)))], 14, UITheme.MUTED)
 		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pl)
 	UITheme.juice(b)

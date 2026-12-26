@@ -195,7 +195,11 @@ static func kg_per_unit(type_id: String) -> float:
 
 ## Lifetime kg of junk removed (type "*" = all types).
 static func junk_kg(type_id: String = "*") -> float:
-	var d: Dictionary = GameState.stats.get("junk_removed", {})
+	return kg_of(GameState.stats.get("junk_removed", {}), type_id)
+
+
+## The same for one world's stats.junk_removed (junk type -> units).
+static func kg_of(d: Dictionary, type_id: String = "*") -> float:
 	var kg: float = 0.0
 	for t: String in d:
 		if type_id == "*" or t == type_id:

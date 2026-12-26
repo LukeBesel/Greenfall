@@ -207,6 +207,14 @@ func _set_ach(nm: String) -> void:
 
 ## Push current achievements from the save to Steam (old saves, offline unlocks, a cloud save from another PC).
 func sync_achievements() -> void:
+	_replay_achievements()
+	push_stats()
+
+
+## Without the numbers: a refused one is tried again on the title too, where GameState can still hold
+## the planet just left while another is picked. The sum would count that planet twice, and Steam
+## never goes down again. The next save sends the numbers.
+func _replay_achievements() -> void:
 	if not active:
 		return
 	var n: int = 0
@@ -225,15 +233,15 @@ func sync_achievements() -> void:
 		n += 1
 	if n > 0:
 		_store_soon()
-	push_stats()
 
 
-## Steam stat values for the current GameState ({api_name: int or float}).
+## Steam stat values ({api_name: int or float}), counted as the achievements in the Codex count them:
+## over the whole journey, but curiosities found, outposts repaired and Seed Ark waves only on the
+## current planet (Achievements.JOURNEY_STATS).
 func stat_values() -> Dictionary:
 	var out: Dictionary = {}
 	for s: Dictionary in _stats:
-		var v: Variant = GameState.stats.get(str(s["key"]), 0.0)
-		var f: float = (float(v) if (v is float or v is int) else 0.0) * float(s.get("scale", 1.0))
+		var f: float = Achievements.journey_value({"type": "stat", "key": str(s["key"])}) * float(s.get("scale", 1.0))
 		@warning_ignore("incompatible_ternary")
 		out[str(s["api"])] = int(floor(f)) if str(s.get("type", "INT")) == "INT" else f
 	return out
@@ -277,7 +285,7 @@ func store_now() -> void:
 		return
 	if _resync:
 		_resync = false
-		sync_achievements()  # queues the store again: this one carries the replay
+		_replay_achievements()  # queues the store again: this one carries the replay
 	var ok: Variant = api.call("storeStats")
 	if (ok is bool and not ok) or _resync:
 		_store_pending = true
