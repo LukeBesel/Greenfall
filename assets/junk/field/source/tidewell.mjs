@@ -410,6 +410,77 @@ function lineTub(m) {
     m.box([s*244,302,k*79],[46,62,20],ember);
 }
 
+function bowSection(m) {
+  // The first frames of a clinker-built skiff, split just aft of the
+  // foredeck. Strakes lap from the outside. The starboard gunwale is short.
+  const hull="p366877",rail="pddd2b4";
+  const wedge=(y,a,b,f,w)=>[[a,y,-f],[b,y,-w],[b,y,w],[a,y,f]];
+  if(m.far) {
+    m.loft([wedge(0,-236,289,17,134),wedge(105,-310,315,19,238),
+      wedge(282,-448,327,36,329),wedge(321,-469,339,39,334)],[red,hull,rail],oak);
+    m.box([61,321,0],[88,46,514],pine);
+    m.box([-305,346,0],[96,79,48],iron);
+    return;
+  }
+  m.loft([wedge(0,-224,291,28,157),wedge(47,-276,298,31,192),
+    wedge(86,-307,301,33,208)],[oak,red],ash);
+  // A plank interpolates from the stem to a different break on each row.
+  const strake=(s,y,a,b,f,w,h,dx,dz,t,color)=>{
+    const row=(u)=>{
+      const x=a+u*dx, z=s*(f+dz*u), end=s*(w+dz*u);
+      return [[x,y+u*h,z-t],[b,y+u*h,end-t],[b,y+u*h,end+t],[x,y+u*h,z+t]];
+    };
+    m.loft([row(0),row(1)],color,undefined,.32);
+  };
+  for(const s of pair) {
+    strake(s,43,-269,318,24,186,76,-57,32,23,red);
+    strake(s,105,-314,379,27,229,79,-55,37,21,hull);
+    strake(s,170,-368,s===1?228:308,31,s===1?247:269,77,-51,38,22,blue);
+    strake(s,234,-419,s===1?303:415,29,s===1?304:345,64,-39,28,20,hull);
+    strake(s,287,-455,s===1?287:367,33,s===1?319:354,39,-17,12,27,rail);
+  }
+  m.loft([wedge(295,-451,-84,39,171),wedge(324,-462,-82,42,175)],pine,wood);
+  m.beam([-232,31,0],[-477,349,0],66,56,oak);
+  m.box([-294,344,0],[68,46,39],iron);
+  m.box([-297,371,0],[132,21,47],steel);
+  if(m.low) {
+    m.box([94,233,12],[136,34,487],pine,0,[4,-2,0]);
+    for(const s of pair)m.beam([92,73,s*118],[92,291,s*244],44,41,pine);
+    return;
+  }
+  for (const s of pair) {
+    // Ribs, thwart brackets and a weather-beaten white sheer stripe.
+    m.beam([92,73,s*118],[92,291,s*244],44,41,pine);
+    m.beam([-123,74,s*71],[-123,299,s*164],42,37,oak);
+    m.beam([255,72,s*144],[244,209,s*267],48,38,ash);
+    strake(s,198,-367,178,72,s===1?269:266,16,-7,8,9,pale);
+  }
+  for (let i=-1;i<2;i++) {
+    m.box([142,88+i*3,86*i],[i===0?513:441,19,74],i===0?pine:wood,0,[0,-i*6,0]);
+  }
+  m.box([94,233,12],[136,34,487],pine,0,[4,-2,0]);
+  m.stamp([94,251,13],93,317,ink.wood,wood,[-86,-2,0]);
+  m.box([-156,322,0],[38,24,294],ash);
+  m.tube([[-316,347,-10],[-238,354,-43],[-180,362,-11],[-129,352,51],
+    [-42,313,69],[28,223,74]],17,4,rope);
+  if(!m.near)return;
+  m.box([319,145,232],[239,41,28],wood,0,[0,-22,6]);
+  m.box([263,226,-274],[213,25,34],ash,0,[0,16,17]);
+  m.box([372,123,57],[199,26,48],pine,0,[0,-23,8]);
+  m.tube([[-310,340,0],[-347,344,32],[-331,346,53],[-265,342,44],
+    [-241,351,16],[-256,356,-27],[-327,352,-32]],14,5,rope,true);
+  for(const s of pair) {
+    m.stamp([-156,335,124*s],21,21,ink.bolt,iron,top);
+    m.box([-12,284,s*211],[173,36,47],rail,0,[0,-s*21,0]);
+    m.stamp([-12,303,s*211],139,31,ink.caution,rail,[-90,-s*21,0]);
+    for (const x of [61,126]) {
+      const z=208*s;
+      m.drum([x,250-z*.07,z],9,25,6,steel,[4,0,0],iron);
+    }
+  }
+  m.box([-8,131,22],[51,46,171],blue,0,[17,-18,4]);
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
   tidewell_net_bundle: netBundle,
@@ -418,7 +489,8 @@ const parts={
   tidewell_mooring_line: mooringLine,
   tidewell_fish_box: fishBox,
   tidewell_skeg_prop: skegProp,
-  tidewell_line_tub: lineTub
+  tidewell_line_tub: lineTub,
+  tidewell_bow_section: bowSection
 };
 
 const pack = models(parts);

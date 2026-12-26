@@ -37,6 +37,10 @@
     {
       "field_model": "tidewell_fish_box",
       "field_lie": 0.14
+    },
+    {
+      "field_model": "tidewell_bow_section",
+      "field_lie": 0
     }
   ],
   "metal_jerrycan": [
