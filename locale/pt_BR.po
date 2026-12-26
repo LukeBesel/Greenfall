@@ -224,7 +224,7 @@ msgstr "Mapa"
 msgid "Lens view"
 msgstr "Visão de lente"
 
-#: autoload/Settings.gd:25 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:25 ui/extras_panel.gd:426 ui/fabricator_panel.gd:327
 #: ui/mouse_bar.gd:14
 msgid "Pause"
 msgstr "Pausa"
@@ -7463,8 +7463,8 @@ msgstr "Construa no local marcado: %s (%s)"
 msgid "Build a %s at the Bot Bay"
 msgstr "Construa na Baia de robôs: %s"
 
-#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
-#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:518
+#: ui/extras_panel.gd:545 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "Construa um robô na Baia de robôs"
 
@@ -13880,104 +13880,112 @@ msgstr "Álbum"
 msgid "Nursery"
 msgstr "Viveiro"
 
-#: ui/extras_panel.gd:86
+#: ui/extras_panel.gd:87
 msgid "KEEPSAKES"
 msgstr "LEMBRANÇAS"
 
-#: ui/extras_panel.gd:306 ui/globe_view.gd:313
+#: ui/extras_panel.gd:367
+msgid "Lumi takes the “Half clean” photo when the map reaches 50%."
+msgstr "Lumi tira a foto “Metade limpa” quando o mapa marca 50% de limpeza."
+
+#: ui/extras_panel.gd:368
+msgid "Bring %d%% of the land up to Thriving."
+msgstr "Faça %d%% do terreno atingir o nível “Próspero”."
+
+#: ui/extras_panel.gd:369 data/goals.json:goals[base_5].text
+msgid "Upgrade the base to level 5"
+msgstr "Melhore a base para o nível 5"
+
+#: ui/extras_panel.gd:370 ui/extras_panel.gd:478
+msgid "not yet"
+msgstr "ainda não"
+
+#: ui/extras_panel.gd:388 ui/globe_view.gd:313
 msgid "Bases"
 msgstr "Bases"
 
-#: ui/extras_panel.gd:308
+#: ui/extras_panel.gd:390
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi fotografa cada base ao chegar e tira novas fotos à medida que a limpeza avança."
 
-#: ui/extras_panel.gd:312
+#: ui/extras_panel.gd:394
 msgid "Before only"
 msgstr "Só antes"
 
-#: ui/extras_panel.gd:320
+#: ui/extras_panel.gd:402
 msgid "PHOTOS  ·  %d"
 msgstr "FOTOS  ·  %d"
 
-#: ui/extras_panel.gd:333 ui/juno_hub.gd:22
+#: ui/extras_panel.gd:415 ui/juno_hub.gd:22
 msgid "Photo"
 msgstr "Foto"
 
-#: ui/extras_panel.gd:343
+#: ui/extras_panel.gd:425
 msgid "Photos you take in photo mode show up here."
 msgstr "As fotos que você tira no modo foto aparecem aqui."
 
-#: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:426 ui/pause_menu.gd:121 ui/photo_panel.gd:56
 #: ui/settings_panel.gd:678
 msgid "Photo mode"
 msgstr "Modo foto"
 
-#: ui/extras_panel.gd:348
+#: ui/extras_panel.gd:430
 msgid "PHOTO MODE"
 msgstr "MODO FOTO"
 
-#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
+#: ui/extras_panel.gd:440 ui/extras_panel.gd:630
 msgid "No picture yet"
 msgstr "Ainda sem foto"
 
-#: ui/extras_panel.gd:362
+#: ui/extras_panel.gd:444
 msgid "No pictures yet."
 msgstr "Ainda sem fotos."
 
-#: ui/extras_panel.gd:373 data/planets/anvil/fun/awards.json:words.past.title
+#: ui/extras_panel.gd:455 data/planets/anvil/fun/awards.json:words.past.title
 msgid "BEFORE"
 msgstr "ANTES"
 
-#: ui/extras_panel.gd:388
+#: ui/extras_panel.gd:470
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "Esta foto sumiu. Você ainda pode tirar as suas no modo foto."
 
-#: ui/extras_panel.gd:396
-msgid "not yet"
-msgstr "ainda não"
-
-#: ui/extras_panel.gd:408
-msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "Lumi tira a segunda foto quando metade da área ao redor da base está limpa."
-
-#: ui/extras_panel.gd:425
+#: ui/extras_panel.gd:512
 msgid "RETIRE A ROBOT"
 msgstr "APOSENTAR UM ROBÔ"
 
-#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
+#: ui/extras_panel.gd:514 ui/extras_panel.gd:542
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "Aposentar devolve algumas peças, e o robô mantém o nome e a personalidade no viveiro."
 
-#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
+#: ui/extras_panel.gd:517 ui/extras_panel.gd:545
 msgid "No robots at this base."
 msgstr "Nenhum robô nesta base."
 
-#: ui/extras_panel.gd:450
+#: ui/extras_panel.gd:537
 msgid "The garden is waiting for its first caretaker"
 msgstr "O jardim espera seu primeiro cuidador"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:541
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "Robôs velhos ou Mk I-II podem se aposentar aqui e cuidar do jardim do viveiro."
 
-#: ui/extras_panel.gd:456
+#: ui/extras_panel.gd:543
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "Com cada cuidador, as plantas crescem %d%% mais rápido, até %d%%."
 
-#: ui/extras_panel.gd:470
+#: ui/extras_panel.gd:557
 msgid "CARETAKERS  ·  %d"
 msgstr "CUIDADORES  ·  %d"
 
-#: ui/extras_panel.gd:471
+#: ui/extras_panel.gd:558
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "Bônus do jardim: as plantas crescem %d%% mais rápido (até %d%%)."
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Press again to retire (+%d Parts)"
 msgstr "Aperte de novo para aposentar (+%d peças)"
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Retire  (+%d Parts)"
 msgstr "Aposentar  (+%d peças)"
 
@@ -23751,10 +23759,6 @@ msgstr "Melhore o foguete para Mk III"
 #: data/goals.json:goals[rocket_tier_3].short
 msgid "Rocket to Mk III"
 msgstr "Foguete para Mk III"
-
-#: data/goals.json:goals[base_5].text
-msgid "Upgrade the base to level 5"
-msgstr "Melhore a base para o nível 5"
 
 #: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:objectives[rime_base5].short
 msgid "Base to level 5"
@@ -49214,6 +49218,9 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "The \"after\" picture comes when the land round the base is half clean."
+#~ msgstr "Lumi tira a segunda foto quando metade da área ao redor da base está limpa."
 
 #~ msgid "Nights last twice as long, and bales pay 10% more."
 #~ msgstr "As noites duram o dobro, e os fardos rendem 10% a mais."

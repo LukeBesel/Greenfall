@@ -224,7 +224,7 @@ msgstr "地图"
 msgid "Lens view"
 msgstr "镜头视角"
 
-#: autoload/Settings.gd:25 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:25 ui/extras_panel.gd:426 ui/fabricator_panel.gd:327
 #: ui/mouse_bar.gd:14
 msgid "Pause"
 msgstr "暂停"
@@ -7462,8 +7462,8 @@ msgstr "在标记的位置建造：%s（%s）"
 msgid "Build a %s at the Bot Bay"
 msgstr "在机器人舱建造一台 %s"
 
-#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
-#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:518
+#: ui/extras_panel.gd:545 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "在机器人舱建造一台机器人"
 
@@ -13850,104 +13850,112 @@ msgstr "相册"
 msgid "Nursery"
 msgstr "苗圃"
 
-#: ui/extras_panel.gd:86
+#: ui/extras_panel.gd:87
 msgid "KEEPSAKES"
 msgstr "纪念品"
 
-#: ui/extras_panel.gd:306 ui/globe_view.gd:313
+#: ui/extras_panel.gd:367
+msgid "Lumi takes the “Half clean” photo when the map reaches 50%."
+msgstr "地图显示清理进度达到 50% 时，Lumi 会拍下“清理过半”的照片。"
+
+#: ui/extras_panel.gd:368
+msgid "Bring %d%% of the land up to Thriving."
+msgstr "让 %d%% 的陆地达到“繁茂”等级。"
+
+#: ui/extras_panel.gd:369 data/goals.json:goals[base_5].text
+msgid "Upgrade the base to level 5"
+msgstr "将基地升到 5 级"
+
+#: ui/extras_panel.gd:370 ui/extras_panel.gd:478
+msgid "not yet"
+msgstr "还没拍"
+
+#: ui/extras_panel.gd:388 ui/globe_view.gd:313
 msgid "Bases"
 msgstr "基地"
 
-#: ui/extras_panel.gd:308
+#: ui/extras_panel.gd:390
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi 抵达基地时会拍照，清理过程中还会再拍，方便前后对比。"
 
-#: ui/extras_panel.gd:312
+#: ui/extras_panel.gd:394
 msgid "Before only"
 msgstr "只有“之前”"
 
-#: ui/extras_panel.gd:320
+#: ui/extras_panel.gd:402
 msgid "PHOTOS  ·  %d"
 msgstr "照片  ·  %d"
 
-#: ui/extras_panel.gd:333 ui/juno_hub.gd:22
+#: ui/extras_panel.gd:415 ui/juno_hub.gd:22
 msgid "Photo"
 msgstr "照片"
 
-#: ui/extras_panel.gd:343
+#: ui/extras_panel.gd:425
 msgid "Photos you take in photo mode show up here."
 msgstr "在拍照模式中拍的照片会出现在这里。"
 
-#: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:426 ui/pause_menu.gd:121 ui/photo_panel.gd:56
 #: ui/settings_panel.gd:678
 msgid "Photo mode"
 msgstr "拍照模式"
 
-#: ui/extras_panel.gd:348
+#: ui/extras_panel.gd:430
 msgid "PHOTO MODE"
 msgstr "拍照模式"
 
-#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
+#: ui/extras_panel.gd:440 ui/extras_panel.gd:630
 msgid "No picture yet"
 msgstr "还没有照片"
 
-#: ui/extras_panel.gd:362
+#: ui/extras_panel.gd:444
 msgid "No pictures yet."
 msgstr "还没有照片。"
 
-#: ui/extras_panel.gd:373 data/planets/anvil/fun/awards.json:words.past.title
+#: ui/extras_panel.gd:455 data/planets/anvil/fun/awards.json:words.past.title
 msgid "BEFORE"
 msgstr "之前"
 
-#: ui/extras_panel.gd:388
+#: ui/extras_panel.gd:470
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "这张照片不见了。你仍然可以在拍照模式里自己拍。"
 
-#: ui/extras_panel.gd:396
-msgid "not yet"
-msgstr "还没拍"
-
-#: ui/extras_panel.gd:408
-msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "基地周围清理到一半时，Lumi 会再拍一张。"
-
-#: ui/extras_panel.gd:425
+#: ui/extras_panel.gd:512
 msgid "RETIRE A ROBOT"
 msgstr "让机器人退休"
 
-#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
+#: ui/extras_panel.gd:514 ui/extras_panel.gd:542
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "退休会返还一些零件，机器人会带着自己的名字和个性留在苗圃里。"
 
-#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
+#: ui/extras_panel.gd:517 ui/extras_panel.gd:545
 msgid "No robots at this base."
 msgstr "这座基地没有机器人。"
 
-#: ui/extras_panel.gd:450
+#: ui/extras_panel.gd:537
 msgid "The garden is waiting for its first caretaker"
 msgstr "花园正等待第一位园丁"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:541
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "老机器人或 Mk I-II 机器人可以在这里退休，照料苗圃花园。"
 
-#: ui/extras_panel.gd:456
+#: ui/extras_panel.gd:543
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "每位园丁让植物生长加快 %d%%，最多 %d%%。"
 
-#: ui/extras_panel.gd:470
+#: ui/extras_panel.gd:557
 msgid "CARETAKERS  ·  %d"
 msgstr "园丁  ·  %d"
 
-#: ui/extras_panel.gd:471
+#: ui/extras_panel.gd:558
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "花园加成：植物生长快 %d%%（最多 %d%%）。"
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Press again to retire (+%d Parts)"
 msgstr "再按一次确认退休（+%d 零件）"
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Retire  (+%d Parts)"
 msgstr "退休  （+%d 零件）"
 
@@ -23717,10 +23725,6 @@ msgstr "把火箭升级到 Mk III"
 #: data/goals.json:goals[rocket_tier_3].short
 msgid "Rocket to Mk III"
 msgstr "火箭升到 Mk III"
-
-#: data/goals.json:goals[base_5].text
-msgid "Upgrade the base to level 5"
-msgstr "将基地升到 5 级"
 
 #: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:objectives[rime_base5].short
 msgid "Base to level 5"
@@ -49180,6 +49184,9 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "The \"after\" picture comes when the land round the base is half clean."
+#~ msgstr "基地周围清理到一半时，Lumi 会再拍一张。"
 
 #~ msgid "Nights last twice as long, and bales pay 10% more."
 #~ msgstr "夜晚持续时间加倍，捆包收入多 10%。"

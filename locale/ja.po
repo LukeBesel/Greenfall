@@ -224,7 +224,7 @@ msgstr "マップ"
 msgid "Lens view"
 msgstr "レンズビュー"
 
-#: autoload/Settings.gd:25 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:25 ui/extras_panel.gd:426 ui/fabricator_panel.gd:327
 #: ui/mouse_bar.gd:14
 msgid "Pause"
 msgstr "ポーズ"
@@ -7462,8 +7462,8 @@ msgstr "印のある場所に建てよう：%s（%s）"
 msgid "Build a %s at the Bot Bay"
 msgstr "ボットベイで%sを作ろう"
 
-#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
-#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:518
+#: ui/extras_panel.gd:545 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "ボットベイでロボットを作ろう"
 
@@ -13850,104 +13850,112 @@ msgstr "アルバム"
 msgid "Nursery"
 msgstr "苗床"
 
-#: ui/extras_panel.gd:86
+#: ui/extras_panel.gd:87
 msgid "KEEPSAKES"
 msgstr "思い出の品"
 
-#: ui/extras_panel.gd:306 ui/globe_view.gd:313
+#: ui/extras_panel.gd:367
+msgid "Lumi takes the “Half clean” photo when the map reaches 50%."
+msgstr "マップの清掃率が50%になると、Lumiが「半分きれい」の写真を撮るよ。"
+
+#: ui/extras_panel.gd:368
+msgid "Bring %d%% of the land up to Thriving."
+msgstr "陸地の%d%%を「繁栄」にしよう。"
+
+#: ui/extras_panel.gd:369 data/goals.json:goals[base_5].text
+msgid "Upgrade the base to level 5"
+msgstr "基地をレベル5にする"
+
+#: ui/extras_panel.gd:370 ui/extras_panel.gd:478
+msgid "not yet"
+msgstr "まだ"
+
+#: ui/extras_panel.gd:388 ui/globe_view.gd:313
 msgid "Bases"
 msgstr "基地"
 
-#: ui/extras_panel.gd:308
+#: ui/extras_panel.gd:390
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumiは基地に着くと写真を撮り、掃除が進むたびに同じ場所を撮り直す。"
 
-#: ui/extras_panel.gd:312
+#: ui/extras_panel.gd:394
 msgid "Before only"
 msgstr "ビフォーのみ"
 
-#: ui/extras_panel.gd:320
+#: ui/extras_panel.gd:402
 msgid "PHOTOS  ·  %d"
 msgstr "写真  ·  %d"
 
-#: ui/extras_panel.gd:333 ui/juno_hub.gd:22
+#: ui/extras_panel.gd:415 ui/juno_hub.gd:22
 msgid "Photo"
 msgstr "写真"
 
-#: ui/extras_panel.gd:343
+#: ui/extras_panel.gd:425
 msgid "Photos you take in photo mode show up here."
 msgstr "フォトモードで撮った写真がここに並ぶ。"
 
-#: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:426 ui/pause_menu.gd:121 ui/photo_panel.gd:56
 #: ui/settings_panel.gd:678
 msgid "Photo mode"
 msgstr "フォトモード"
 
-#: ui/extras_panel.gd:348
+#: ui/extras_panel.gd:430
 msgid "PHOTO MODE"
 msgstr "フォトモード"
 
-#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
+#: ui/extras_panel.gd:440 ui/extras_panel.gd:630
 msgid "No picture yet"
 msgstr "まだ写真がない"
 
-#: ui/extras_panel.gd:362
+#: ui/extras_panel.gd:444
 msgid "No pictures yet."
 msgstr "まだ写真がない。"
 
-#: ui/extras_panel.gd:373 data/planets/anvil/fun/awards.json:words.past.title
+#: ui/extras_panel.gd:455 data/planets/anvil/fun/awards.json:words.past.title
 msgid "BEFORE"
 msgstr "ビフォー"
 
-#: ui/extras_panel.gd:388
+#: ui/extras_panel.gd:470
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "この写真は見つかりません。フォトモードで自分の写真を撮ることはできます。"
 
-#: ui/extras_panel.gd:396
-msgid "not yet"
-msgstr "まだ"
-
-#: ui/extras_panel.gd:408
-msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "基地の周りが半分きれいになると、最初の比較写真が届く。"
-
-#: ui/extras_panel.gd:425
+#: ui/extras_panel.gd:512
 msgid "RETIRE A ROBOT"
 msgstr "ロボットを引退させる"
 
-#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
+#: ui/extras_panel.gd:514 ui/extras_panel.gd:542
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "引退させるとパーツが少し戻る。ロボットは名前も性格もそのままに、苗床で暮らす。"
 
-#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
+#: ui/extras_panel.gd:517 ui/extras_panel.gd:545
 msgid "No robots at this base."
 msgstr "この基地にロボットはいない。"
 
-#: ui/extras_panel.gd:450
+#: ui/extras_panel.gd:537
 msgid "The garden is waiting for its first caretaker"
 msgstr "ガーデンは最初の世話係を待っている"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:541
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "古いロボットやMk I-IIのロボットはここで引退して、苗床ガーデンの世話をしてくれる。"
 
-#: ui/extras_panel.gd:456
+#: ui/extras_panel.gd:543
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "世話係1台につき植物の成長が%d%%速くなる（最大%d%%）。"
 
-#: ui/extras_panel.gd:470
+#: ui/extras_panel.gd:557
 msgid "CARETAKERS  ·  %d"
 msgstr "世話係  ·  %d"
 
-#: ui/extras_panel.gd:471
+#: ui/extras_panel.gd:558
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "ガーデンボーナス：植物の成長が%d%%速い（最大%d%%）。"
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Press again to retire (+%d Parts)"
 msgstr "もう一度押すと引退（パーツ +%d）"
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Retire  (+%d Parts)"
 msgstr "引退  （パーツ +%d）"
 
@@ -23717,10 +23725,6 @@ msgstr "ロケットをMk IIIに強化する"
 #: data/goals.json:goals[rocket_tier_3].short
 msgid "Rocket to Mk III"
 msgstr "ロケットをMk IIIに"
-
-#: data/goals.json:goals[base_5].text
-msgid "Upgrade the base to level 5"
-msgstr "基地をレベル5にする"
 
 #: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:objectives[rime_base5].short
 msgid "Base to level 5"
@@ -49180,6 +49184,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "The \"after\" picture comes when the land round the base is half clean."
+#~ msgstr "基地の周りが半分きれいになると、最初の比較写真が届く。"
 
 #~ msgid "Nights last twice as long, and bales pay 10% more."
 #~ msgstr "夜が2倍長く続き、ベールの稼ぎが10%増える。"

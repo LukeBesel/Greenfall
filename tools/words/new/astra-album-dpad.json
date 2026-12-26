@@ -1,0 +1,18 @@
+{
+  "Lumi takes the “Half clean” photo when the map reaches 50%.": {
+    "de": "Lumi nimmt das Foto „Halb aufgeräumt“ auf, wenn die Karte 50 % anzeigt.",
+    "es": "Lumi hace la foto «Medio limpio» cuando el mapa indica un 50% de limpieza.",
+    "fr": "Lumi prend la photo « À moitié propre » quand la carte indique 50 % de nettoyage.",
+    "ja": "マップの清掃率が50%になると、Lumiが「半分きれい」の写真を撮るよ。",
+    "pt_BR": "Lumi tira a foto “Metade limpa” quando o mapa marca 50% de limpeza.",
+    "zh_CN": "地图显示清理进度达到 50% 时，Lumi 会拍下“清理过半”的照片。"
+  },
+  "Bring %d%% of the land up to Thriving.": {
+    "de": "Bring %d %% der Landfläche auf die Stufe „Blühend“.",
+    "es": "Haz que el %d%% del terreno alcance el nivel «Próspero».",
+    "fr": "Fais passer %d %% des terres au niveau « Florissant ».",
+    "ja": "陸地の%d%%を「繁栄」にしよう。",
+    "pt_BR": "Faça %d%% do terreno atingir o nível “Próspero”.",
+    "zh_CN": "让 %d%% 的陆地达到“繁茂”等级。"
+  }
+}

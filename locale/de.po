@@ -224,7 +224,7 @@ msgstr "Karte"
 msgid "Lens view"
 msgstr "Linsenansicht"
 
-#: autoload/Settings.gd:25 ui/extras_panel.gd:344 ui/fabricator_panel.gd:327
+#: autoload/Settings.gd:25 ui/extras_panel.gd:426 ui/fabricator_panel.gd:327
 #: ui/mouse_bar.gd:14
 msgid "Pause"
 msgstr "Pause"
@@ -7463,8 +7463,8 @@ msgstr "Bau an der markierten Stelle: %s (%s)"
 msgid "Build a %s at the Bot Bay"
 msgstr "Bau in der Bot-Bucht: %s"
 
-#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
-#: ui/extras_panel.gd:458 ui/locker_panel.gd:310
+#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:518
+#: ui/extras_panel.gd:545 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "Bau einen Roboter in der Bot-Bucht"
 
@@ -13880,104 +13880,112 @@ msgstr "Album"
 msgid "Nursery"
 msgstr "Gärtnerei"
 
-#: ui/extras_panel.gd:86
+#: ui/extras_panel.gd:87
 msgid "KEEPSAKES"
 msgstr "ANDENKEN"
 
-#: ui/extras_panel.gd:306 ui/globe_view.gd:313
+#: ui/extras_panel.gd:367
+msgid "Lumi takes the “Half clean” photo when the map reaches 50%."
+msgstr "Lumi nimmt das Foto „Halb aufgeräumt“ auf, wenn die Karte 50 % anzeigt."
+
+#: ui/extras_panel.gd:368
+msgid "Bring %d%% of the land up to Thriving."
+msgstr "Bring %d %% der Landfläche auf die Stufe „Blühend“."
+
+#: ui/extras_panel.gd:369 data/goals.json:goals[base_5].text
+msgid "Upgrade the base to level 5"
+msgstr "Verbessere die Basis auf Stufe 5"
+
+#: ui/extras_panel.gd:370 ui/extras_panel.gd:478
+msgid "not yet"
+msgstr "noch nicht"
+
+#: ui/extras_panel.gd:388 ui/globe_view.gd:313
 msgid "Bases"
 msgstr "Basen"
 
-#: ui/extras_panel.gd:308
+#: ui/extras_panel.gd:390
 msgid "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."
 msgstr "Lumi macht bei der Ankunft ein Bild von jeder Basis und „Nachher“-Bilder, wenn sie sauber wird."
 
-#: ui/extras_panel.gd:312
+#: ui/extras_panel.gd:394
 msgid "Before only"
 msgstr "Nur vorher"
 
-#: ui/extras_panel.gd:320
+#: ui/extras_panel.gd:402
 msgid "PHOTOS  ·  %d"
 msgstr "FOTOS  ·  %d"
 
-#: ui/extras_panel.gd:333 ui/juno_hub.gd:22
+#: ui/extras_panel.gd:415 ui/juno_hub.gd:22
 msgid "Photo"
 msgstr "Foto"
 
-#: ui/extras_panel.gd:343
+#: ui/extras_panel.gd:425
 msgid "Photos you take in photo mode show up here."
 msgstr "Fotos aus dem Fotomodus erscheinen hier."
 
-#: ui/extras_panel.gd:344 ui/pause_menu.gd:121 ui/photo_panel.gd:56
+#: ui/extras_panel.gd:426 ui/pause_menu.gd:121 ui/photo_panel.gd:56
 #: ui/settings_panel.gd:678
 msgid "Photo mode"
 msgstr "Fotomodus"
 
-#: ui/extras_panel.gd:348
+#: ui/extras_panel.gd:430
 msgid "PHOTO MODE"
 msgstr "FOTOMODUS"
 
-#: ui/extras_panel.gd:358 ui/extras_panel.gd:543
+#: ui/extras_panel.gd:440 ui/extras_panel.gd:630
 msgid "No picture yet"
 msgstr "Noch kein Bild"
 
-#: ui/extras_panel.gd:362
+#: ui/extras_panel.gd:444
 msgid "No pictures yet."
 msgstr "Noch keine Bilder."
 
-#: ui/extras_panel.gd:373 data/planets/anvil/fun/awards.json:words.past.title
+#: ui/extras_panel.gd:455 data/planets/anvil/fun/awards.json:words.past.title
 msgid "BEFORE"
 msgstr "VORHER"
 
-#: ui/extras_panel.gd:388
+#: ui/extras_panel.gd:470
 msgid "This picture is missing. You can still take your own in photo mode."
 msgstr "Dieses Bild fehlt. Im Fotomodus kannst du selbst eins machen."
 
-#: ui/extras_panel.gd:396
-msgid "not yet"
-msgstr "noch nicht"
-
-#: ui/extras_panel.gd:408
-msgid "The \"after\" picture comes when the land round the base is half clean."
-msgstr "Das „Nachher“-Bild kommt, wenn das Land um die Basis halb aufgeräumt ist."
-
-#: ui/extras_panel.gd:425
+#: ui/extras_panel.gd:512
 msgid "RETIRE A ROBOT"
 msgstr "ROBOTER IN RENTE SCHICKEN"
 
-#: ui/extras_panel.gd:427 ui/extras_panel.gd:455
+#: ui/extras_panel.gd:514 ui/extras_panel.gd:542
 msgid "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery."
 msgstr "Geht ein Roboter in Rente, bekommst du Teile zurück. In der Gärtnerei behält er Namen und Charakter."
 
-#: ui/extras_panel.gd:430 ui/extras_panel.gd:458
+#: ui/extras_panel.gd:517 ui/extras_panel.gd:545
 msgid "No robots at this base."
 msgstr "Keine Roboter an dieser Basis."
 
-#: ui/extras_panel.gd:450
+#: ui/extras_panel.gd:537
 msgid "The garden is waiting for its first caretaker"
 msgstr "Der Garten wartet auf seinen ersten Gärtner"
 
-#: ui/extras_panel.gd:454
+#: ui/extras_panel.gd:541
 msgid "Old or Mk I-II robots can retire here and look after the nursery garden."
 msgstr "Ältere Roboter und Modelle der Stufen Mk I und II können hier in Rente gehen und gärtnern."
 
-#: ui/extras_panel.gd:456
+#: ui/extras_panel.gd:543
 msgid "Each caretaker makes plants grow %d%% faster, up to %d%%."
 msgstr "Mit jedem Gärtner wachsen Pflanzen %d %% schneller, bis zu %d %%."
 
-#: ui/extras_panel.gd:470
+#: ui/extras_panel.gd:557
 msgid "CARETAKERS  ·  %d"
 msgstr "GÄRTNER  ·  %d"
 
-#: ui/extras_panel.gd:471
+#: ui/extras_panel.gd:558
 msgid "Garden bonus: plants grow %d%% faster (up to %d%%)."
 msgstr "Gartenbonus: Pflanzen wachsen %d %% schneller (bis zu %d %%)."
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Press again to retire (+%d Parts)"
 msgstr "Nochmal drücken für die Rente (+%d Teile)"
 
-#: ui/extras_panel.gd:490
+#: ui/extras_panel.gd:577
 msgid "Retire  (+%d Parts)"
 msgstr "In Rente  (+%d Teile)"
 
@@ -23751,10 +23759,6 @@ msgstr "Rüste die Rakete auf Mk III auf"
 #: data/goals.json:goals[rocket_tier_3].short
 msgid "Rocket to Mk III"
 msgstr "Rakete auf Mk III"
-
-#: data/goals.json:goals[base_5].text
-msgid "Upgrade the base to level 5"
-msgstr "Verbessere die Basis auf Stufe 5"
 
 #: data/goals.json:goals[base_5].short data/planets/anvil/route.json:objectives[anvil_base5].short data/planets/rime/route.json:objectives[rime_base5].short
 msgid "Base to level 5"
@@ -49214,6 +49218,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "The \"after\" picture comes when the land round the base is half clean."
+#~ msgstr "Das „Nachher“-Bild kommt, wenn das Land um die Basis halb aufgeräumt ist."
 
 #~ msgid "Nights last twice as long, and bales pay 10% more."
 #~ msgstr "Die Nächte dauern doppelt so lang und Ballen bringen 10 % mehr ein."
