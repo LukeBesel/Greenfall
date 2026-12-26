@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:18 UTC
+26 December 2026 · 11:19 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -113,5 +113,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | X05 · codex-discoveries | `team/astra-codex-discoveries` | claimed | — | None, starting at `8801e7101` | Handle absent companion data, all encounter triggers, saved records, and revisit across planets without revealing unseen pages. | None |
 | G111 · timers-paused | `team/astra-timers-paused` | claimed | — | None, starting at `1edce2621` | Test per repair | None |
 | G114 · missing-tests | `team/astra-missing-tests` | claimed | — | None, starting at `1edce2621` | Each test fails when its rule is broken by hand (say which line you changed in your head) | None |
+| X06 · repair-prompts | `team/astra-repair-prompts` | claimed | — | None, starting at `bb76cdf78` | Check HUD._prompt_text using actual bindings, gamepad, changed key and focus loss. Check the one-time first hint resumes. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
