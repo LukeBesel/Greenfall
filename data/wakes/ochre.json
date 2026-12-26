@@ -2,19 +2,19 @@
   "fallen_wheel": {
     "line": "The {landmark} grinds slag into sand.",
     "acts": [{"do": "carousel", "when": 0.6, "rider": "", "bulb": "#badde3"}],
-    "look": {"back": 20, "up": 7, "side": 85, "aim": 0.43, "hold": 5.8},
+    "look": {"back": 20, "up": 24, "side": 85, "aim": 0.43, "hold": 5.8},
     "chat": [{"juno": "I can count the turns by that one dark bulb."}]
   },
   "spring_terraces": {
     "line": "Water flows from the {landmark}.",
     "acts": [{"do": "spray", "when": 0.5, "first": "bottle", "at": [1.5, 0, 12.5], "turn": 85, "far": 2.2}],
-    "look": {"back": 13, "up": 4, "side": -12, "aim": 0.2, "hold": 5.5},
+    "look": {"back": 13, "up": 14, "side": -12, "aim": 0.2, "hold": 5.5},
     "chat": [{"juno": "I'd forgotten how dark wet sand gets."}]
   },
   "bench_cut": {
     "line": "The {landmark} powers the depot.",
     "acts": [{"do": "bell", "when": 0.7, "rings": [0.95, 2.1, 4.2], "dust": "#dbac83"}],
-    "look": {"back": 29, "up": 7, "side": -10, "aim": 0.23, "hold": 4.5},
+    "look": {"back": 29, "up": 16, "side": -10, "aim": 0.23, "hold": 4.5},
     "chat": [{"juno": "Could they hear that bell at the bottom of the pit?"}]
   },
   "mirror_field": {

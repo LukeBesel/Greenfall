@@ -21,7 +21,7 @@
   "melt_works": {
     "line": "The shift whistle blows again at {base}.",
     "acts": [{"do": "horn", "when": 0.5, "coughs": 2, "beats": [0.34, 0.34, 0.8], "pitch": 0.88, "wide": 0.78}],
-    "look": {"side": -27, "back": 23, "up": 8, "aim": 0.73, "hold": 6.1},
+    "look": {"side": -27, "back": 23, "up": 11, "aim": 0.73, "hold": 6.1},
     "chat": [{"juno": "Even the hills remember the tune."}]
   },
   "the_borehole": {
@@ -75,13 +75,13 @@
   "cold_store": {
     "line": "The loading bell rings at the {base}.",
     "acts": [{"do": "bell", "when": 0.5, "rings": [0.7, 1.65, 4.2], "pitch": 1.12, "reach": 17}],
-    "look": {"side": 26, "back": 13, "up": 4, "aim": 0.15, "hold": 4.6},
+    "look": {"side": 26, "back": 13, "up": 8.8, "aim": 0.15, "hold": 4.6},
     "chat": [{"juno": "How many mice ordered all that cheese?"}]
   },
   "mess_hall": {
     "line": "The {landmark} sends hot water to the kitchen.",
     "acts": [{"do": "birds", "when": 0.65, "kind": "gull", "count": 7, "away": 0.3}],
-    "look": {"side": 34, "back": 19, "up": 6, "aim": 0.63, "hold": 6.4},
+    "look": {"side": 34, "back": 19, "up": 9.3, "aim": 0.63, "hold": 6.4},
     "chat": [{"juno": "Let's hope the gulls like herring soup."}]
   },
   "ice_road": {
@@ -90,7 +90,7 @@
       {"do": "lamps", "when": 0, "run": 1.4, "late": false},
       {"do": "wagon", "when": 1.8, "stands": [15, 2.56, -16.4], "yaw": 90, "ducks": 3}
     ],
-    "look": {"side": 28, "back": 15.5, "up": 5, "aim": 0.14, "hold": 8.1},
+    "look": {"side": 28, "back": 15.5, "up": 7.5, "aim": 0.14, "hold": 8.1},
     "chat": [{"juno": "I think those three want a lift to the baths."}]
   },
   "north_shaft": {
