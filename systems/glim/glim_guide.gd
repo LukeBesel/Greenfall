@@ -338,7 +338,7 @@ func _first_buy(ob: Objectives, d: Dictionary, said: Dictionary) -> Dictionary:
 		return {}
 	if funded and not said.has("tower") and HubBuilds.listed(ob.world, "signal_tower"):
 		# Share the route's speech key. A later card or Continue cannot repeat it.
-		var line := _planet_line(d) if tower else tr("We can afford the signal tower, Lumi. Look under Base at the workbench.")
+		var line := _planet_line(d) if tower else tr("We can buy a signal tower, Lumi. Look under Base at the workbench.")
 		return {"id": "tower", "text": line}
 	if tower and not funded and not Pace.baler_unlocked():
 		return {"id": "earn", "text": tr("Empty your chest at the bin to earn money for the tower.")}

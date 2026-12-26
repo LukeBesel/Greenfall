@@ -130,6 +130,8 @@ func _turn() -> Array[String]:
 		var line := _voice.tick(Voice.GAP_S + 1.0 if i == 0 else Voice.CHECK_S, _yard)
 		if not line.is_empty():
 			assert_eq(_bar.current_text(), Subtitles.chunks(line)[0])
+			if PlanetCfg.current == "rime" and _card.step == 0:
+				assert_lt(line.length(), 70, "Rime's first landing cue")
 			heard.append(line)
 	return heard
 
@@ -149,7 +151,7 @@ func test_travelling_baler_and_early_tower_once(planet: String = use_parameters(
 	Camp.set_bench_ok(true)
 	GameState.stats["hexes_cleaned"] = 1
 	GameState.currencies["cubes"] = BigNum.from_float(_price)
-	assert_eq(_turn(), [tr("We can afford the signal tower, Lumi. Look under Base at the workbench.")])
+	assert_eq(_turn(), [tr("We can buy a signal tower, Lumi. Look under Base at the workbench.")])
 	assert_eq(_card.step, 0, "the cleanup stays on the card")
 	_resume()
 	_card.step = 1
@@ -233,7 +235,7 @@ func test_bench_first_and_an_empty_landing_with_a_kit() -> void:
 	Camp.set_bench_ok(true)
 	assert_eq(_turn(), [tr("Build the trash bin first. Its scale takes your bales.")])
 	_camp.build_bin(false)
-	assert_eq(_turn(), [tr("We can afford the signal tower, Lumi. Look under Base at the workbench.")])
+	assert_eq(_turn(), [tr("We can buy a signal tower, Lumi. Look under Base at the workbench.")])
 	assert_false(GameState.flags.glim_guide.has(Voice.FIRST_BENCH))
 
 
