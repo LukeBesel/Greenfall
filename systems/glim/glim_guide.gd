@@ -711,20 +711,25 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		_:
 			if own != "":
 				cue["text"] = own
-			elif not d.has("_goal") and not d.has("_planet"):
+			elif not d.has("_goal") and not d.has("_planet") and not d.get("radio", false):
 				var lines := Objectives.step_lines(d)
 				if not lines.is_empty():
 					cue["text"] = Objectives.glyphs(tr(str(lines[0])))
 	return cue
 
 
-## Juno's own words for a step of the planet's route: "juno": {"<step id>": "..."} in
-## data/planets/<id>/story.json. "" when there are none.
+## Juno's custom line in story.json takes precedence. Otherwise use the route's own
+## words. Objectives._narrate leaves ordinary steps to Juno and gives WREN the
+## first line of a radio step. The guide waits for WREN before the follow-up.
 static func _planet_line(d: Dictionary) -> String:
 	if not d.has("_planet"):
 		return ""
-	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get("juno", {})
-	return Objectives.glyphs(TranslationServer.translate(str(lines[d["id"]]))) if lines.has(d.get("id", "")) else ""
+	var own: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get("juno", {})
+	if own.has(d.get("id", "")):
+		return Objectives.glyphs(TranslationServer.translate(str(own[d["id"]])))
+	var lines: Array = d.get("lines", [])
+	var index := 1 if d.get("radio", false) else 0
+	return Objectives.glyphs(TranslationServer.translate(str(lines[index]))) if index < lines.size() else ""
 
 
 ## Every wake raises sale prices (Ochre's pump and mirrors say so themselves). Show a useful local action
