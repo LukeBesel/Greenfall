@@ -59,7 +59,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | B20 | achievements | Achievements for planets 2 to 5 | reviewed and repaired (`59166766b`), tests asked again |
 | B21 | yard-decor | More to build in the yard | reviewed and repaired (`4b64385e2`), tests asked again |
 | B22 | ship-paints | More paints and trims for the ship | merged by the lead; the review goes on |
-| D1 | bugs-ochre | Ochre's chapters and jobs, read | merged by the lead, tests passed; the review goes on |
+| D1 | bugs-ochre | Ochre's chapters and jobs, read | merged by the lead, tests passed; three repairs on top (`3e9e0492d`), tests asked for |
 | D2, D3 | bugs-tidewell-one, bugs-tidewell-two | Tidewell's chapters, a to l and m to z, read | both merged by the lead, tests passed |
 | D4, D5 | bugs-rime-jobs, bugs-rime-rest | Rime's jobs; Rime's tales and the rest, read | both merged by the lead, tests passed; one small repair on top (`d7515092e`), tests asked for |
 | D6 | bugs-anvil | Anvil's chapters and machines, read | merged by the lead; one open question about an engine left far away |
@@ -76,6 +76,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | own | bugs-new-bodies | Bug hunt in what is new since `40a4e7d58`: sculpted animals, robots with a character, rocket paints, what is made ready before it is seen | running |
 | own | finds-ground | Every find on every planet stands on the ground and can be reached: a test, and repairs | running |
 | own | find-guide | The marker leads to the find that is asked for, not to any find of that base; WREN's lines at finds that start by walking up | running |
+| own | films-stand-still | Lumi slides on from a boost or the sled while a film plays, on Verdance, Tidewell, Rime and Anvil (Ochre is repaired) | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7`. All of them, and more of its hunts, are merged by the lead.
 Next: A6 to A9 (after A5), B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
