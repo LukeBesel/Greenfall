@@ -225,7 +225,7 @@ func _arrive_new_world() -> void:
 	# greet the landing; the generic "new world" bark would talk over them.
 	var speaker := world.get("wren") as Wren
 	if speaker and (Homeward.current_planet() <= 0 or StoryArc.arrive_lines(Homeward.current_planet()).is_empty()):
-		SceneCue.after(speaker, 5.0, speaker.say.bind("new_world", 1.0, true))
+		SceneCue.after(speaker, 5.0, speaker.say.bind("new_world", 1.0, true), world)
 
 
 ## A new world's look: its type (frost on an ice moon, sand on a desert world) and a wet sheen

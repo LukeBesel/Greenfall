@@ -3,6 +3,11 @@ extends GutTest
 
 const Log := preload("res://audio/sound_log.gd")
 
+class LoadingYard extends Node:
+	signal built
+	var building := true
+
+
 var _previous_log: Node
 
 
@@ -58,3 +63,24 @@ func test_leaving_a_prop_behind_cancels_its_sound_and_caption() -> void:
 	assert_false(probe._stats.has("ding"), "the microwave was left behind")
 	assert_false(probe._stats.has("blip"), "the numbered hopscotch cues were left behind")
 	eggs.free()
+
+
+func test_incoming_crew_report_waits_until_the_new_planet_is_built() -> void:
+	var yard := LoadingYard.new()
+	yard.process_mode = Node.PROCESS_MODE_DISABLED
+	add_child(yard)
+	var speaker := Node.new()
+	yard.add_child(speaker)
+	var heard: Array[String] = []
+	SceneCue.after(speaker, 0.0, func() -> void: heard.append("arrived"), yard)
+	await wait_process_frames(2)
+	assert_true(heard.is_empty())
+	yard.building = false
+	yard.process_mode = Node.PROCESS_MODE_INHERIT
+	yard.built.emit()
+	await wait_process_frames(2)
+	assert_eq(heard, ["arrived"] as Array[String])
+	yard.built.emit()
+	await wait_process_frames(2)
+	assert_eq(heard.size(), 1, "the arrival is not repeated")
+	yard.free()

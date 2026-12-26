@@ -256,7 +256,7 @@ func _visit_biome() -> void:
 	EventBus.toast.emit(tr("Wilderness: %s.") % nm, "story")
 	var speaker := world.get("wren") as Wren
 	if speaker:
-		SceneCue.after(speaker, 4.0, speaker.say.bind("biome_arrival", 1.0, true))
+		SceneCue.after(speaker, 4.0, speaker.say.bind("biome_arrival", 1.0, true), world)
 
 
 func _store_summary() -> void:

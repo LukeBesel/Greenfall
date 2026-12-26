@@ -6,11 +6,22 @@ extends RefCounted
 ## Use this only for presentation. Rewards and saved events need their own receipts.
 
 
-static func after(owner: Node, seconds: float, cue: Callable) -> void:
-	if not owner.is_inside_tree():
+static func after(owner: Node, seconds: float, cue: Callable, world: Node = null) -> void:
+	var watch: WeakRef = weakref(owner)
+	# The incoming slice is disabled too, sometimes for longer than the delay.
+	# Its built signal fires just after it starts processing (scenes/slice.gd).
+	if world and world.has_signal(&"built") and world.get("building") == true:
+		world.connect(&"built", _start.bind(watch, seconds, cue), CONNECT_ONE_SHOT)
+	else:
+		_start(watch, seconds, cue)
+
+
+static func _start(watch: WeakRef, seconds: float, cue: Callable) -> void:
+	var owner := watch.get_ref() as Node
+	if owner == null or not owner.is_inside_tree():
 		return
 	var timer := owner.get_tree().create_timer(seconds, false)
-	timer.timeout.connect(_deliver.bind(weakref(owner), cue))
+	timer.timeout.connect(_deliver.bind(watch, cue))
 
 
 static func _deliver(watch: WeakRef, cue: Callable) -> void:
