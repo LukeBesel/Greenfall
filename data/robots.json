@@ -3,10 +3,6 @@
   "cost_growth": 1.35,
   "parts_growth": 1.2,
   "_doc_arrival": "The best fleet upgrade levels earned for these starter robots travel forward on first arrival. Each destination caps levels per upgrade and leaves at least one level to buy locally. No robot types, Mk tiers or research unlocks travel this way.",
-  "arrival_upgrades": {
-    "robots": ["scoopie", "haulbug"],
-    "levels": {"ochre": 1, "tidewell": 2, "rime": 3, "anvil": 4}
-  },
   "types": [
     {
       "id": "scoopie",

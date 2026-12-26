@@ -16,6 +16,9 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color,
 		var currency := "cubes" if kind == "cube" else "parts"
 		CurrencyIcon.draw_token(ci, currency, c, r, Color(CurrencyIcon.tint(currency), col.a), w)
 		return
+	if CurrencyIcon.ART.has(kind):  # a planet's own money by its icon key (Currencies.local_icon)
+		CurrencyIcon.draw_art(ci, kind, c, r, col, w)
+		return
 	if kind in RESEARCH:
 		ResearchIcons.draw(ci, kind, c, r, col, w)
 		return

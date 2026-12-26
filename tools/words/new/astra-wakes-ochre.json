@@ -1,0 +1,114 @@
+{
+  "The {landmark} grinds slag into sand.": {
+    "de": "Das {landmark} mahlt Schlacke zu Sand.",
+    "es": "La {landmark} hace arena con la escoria.",
+    "fr": "La {landmark} réduit les scories en sable.",
+    "ja": "{landmark}が鉱さいをひいて砂にする。",
+    "pt_BR": "A {landmark} mói a escória até virar areia.",
+    "zh_CN": "{landmark}把矿渣磨成了沙子。"
+  },
+  "I can count the turns by that one dark bulb.": {
+    "de": "An der dunklen Glühbirne zähle ich die Runden.",
+    "es": "Con esa bombilla apagada puedo contar las vueltas.",
+    "fr": "Je compte les tours grâce à l'ampoule éteinte.",
+    "ja": "あの消えた電球を目印に、何周したか数えられるね。",
+    "pt_BR": "Com aquela lâmpada apagada dá pra contar as voltas.",
+    "zh_CN": "看着那盏不亮的灯，我就能数出转了几圈。"
+  },
+  "Water flows from the {landmark}.": {
+    "de": "Aus der {landmark} fließt Wasser.",
+    "es": "Brota agua de la {landmark}.",
+    "fr": "L'eau coule du {landmark}.",
+    "ja": "{landmark}から水が流れ出した。",
+    "pt_BR": "A água jorra da {landmark}.",
+    "zh_CN": "水从{landmark}流了出来。"
+  },
+  "I'd forgotten how dark wet sand gets.": {
+    "de": "Ich hatte vergessen, wie dunkel nasser Sand wird.",
+    "es": "Olvidé lo oscura que se pone la arena mojada.",
+    "fr": "J'avais oublié comme le sable mouillé fonce.",
+    "ja": "砂ってぬれるとこんなに黒くなるんだっけ。",
+    "pt_BR": "Tinha esquecido como a areia molhada fica escura.",
+    "zh_CN": "我都忘了沙子湿了会变得这么黑。"
+  },
+  "The {landmark} powers the depot.": {
+    "de": "Die {landmark} liefert dem Depot Strom.",
+    "es": "La {landmark} alimenta el depósito.",
+    "fr": "L'{landmark} alimente le dépôt.",
+    "ja": "{landmark}が運搬基地に電気を送る。",
+    "pt_BR": "A {landmark} alimenta o depósito.",
+    "zh_CN": "{landmark}开始给运输站供电了。"
+  },
+  "Could they hear that bell at the bottom of the pit?": {
+    "de": "Hat man die Glocke ganz unten in der Grube gehört?",
+    "es": "¿Se oiría esa campana en el fondo de la mina?",
+    "fr": "On entendait cette cloche tout au fond de la mine ?",
+    "ja": "採掘場の底まで、あの鐘の音が届いたのかな？",
+    "pt_BR": "Será que lá no fundo da mina ouviam esse sino?",
+    "zh_CN": "在矿坑最底下，也能听到这钟声吗？"
+  },
+  "The {landmark} draw power from both suns.": {
+    "de": "Die {landmark} nutzen das Licht beider Sonnen.",
+    "es": "Los {landmark} captan energía de ambos soles.",
+    "fr": "Les {landmark} captent l'énergie des deux soleils.",
+    "ja": "{landmark}が二つの太陽の光で発電する。",
+    "pt_BR": "Os {landmark} captam energia dos dois sóis.",
+    "zh_CN": "{landmark}用两颗太阳的光发电。"
+  },
+  "Think WREN saw that from up there?": {
+    "de": "Ob WREN das von da oben gesehen hat?",
+    "es": "¿Lo habrá visto WREN desde allí arriba?",
+    "fr": "Tu crois que WREN a vu ça de là-haut ?",
+    "ja": "上にいるWRENにも見えたかな？",
+    "pt_BR": "Será que o WREN viu lá de cima?",
+    "zh_CN": "WREN 在上面看见了吗？"
+  },
+  "{landmark} has fuel for the flight home.": {
+    "de": "Der {landmark} hat Treibstoff für den Heimflug.",
+    "es": "El {landmark} tiene combustible para volver a casa.",
+    "fr": "Le {landmark} a du carburant pour le retour.",
+    "ja": "{landmark}に帰りの燃料がある。",
+    "pt_BR": "O {landmark} tem combustível para a volta.",
+    "zh_CN": "{landmark} 里有返航的燃料。"
+  },
+  "I'd leave a light on for the lizard.": {
+    "de": "Ich würde der Eidechse ein Licht anlassen.",
+    "es": "Yo dejaría una luz para la lagartija.",
+    "fr": "Je laisserais une lampe allumée pour le lézard.",
+    "ja": "ぼくならトカゲに明かりを一つ残すよ。",
+    "pt_BR": "Eu deixaria uma luz acesa pro lagarto.",
+    "zh_CN": "要是我，就给蜥蜴留一盏灯。"
+  },
+  "The {landmark} calls the next shift.": {
+    "de": "Der {landmark} ruft die nächste Schicht.",
+    "es": "La {landmark} llama al relevo.",
+    "fr": "La {landmark} appelle la relève.",
+    "ja": "{landmark}が次の班を呼ぶ。",
+    "pt_BR": "A {landmark} chama o próximo turno.",
+    "zh_CN": "{landmark}吹响了换班的汽笛。"
+  },
+  "An echo would have hit the same note.": {
+    "de": "Ein Echo hätte denselben Ton getroffen.",
+    "es": "Un eco habría dado la misma nota.",
+    "fr": "Un écho aurait repris la même note.",
+    "ja": "こだまなら同じ高さの音が返ってくるはずだよ。",
+    "pt_BR": "Um eco teria repetido a mesma nota.",
+    "zh_CN": "要是回声，音高应该一样才对。"
+  },
+  "The {landmark} can see all eight bases.": {
+    "de": "Vom {landmark} aus sieht man alle acht Basen.",
+    "es": "Desde el {landmark} se ven las ocho bases.",
+    "fr": "Du {landmark}, on voit les huit bases.",
+    "ja": "{landmark}から八つの基地が全部見える。",
+    "pt_BR": "Do {landmark} dá para ver as oito bases.",
+    "zh_CN": "从{landmark}上能看到全部八座基地。"
+  },
+  "We'd be one dot on that map, you and me.": {
+    "de": "Auf der Karte wären wir beide ein einziger Punkt.",
+    "es": "En ese mapa, tú y yo seríamos un solo punto.",
+    "fr": "Sur cette carte, toi et moi, on ferait un seul point.",
+    "ja": "そのマップなら、ぼくら二人で点ひとつだね。",
+    "pt_BR": "Naquele mapa, eu e você seríamos um ponto só.",
+    "zh_CN": "在那张地图上，咱俩合起来才一个点。"
+  }
+}

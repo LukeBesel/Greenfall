@@ -521,7 +521,8 @@ func test_ochres_full_landing_bay_offers_one_affordable_level_for_the_existing_c
 	crew.set_process(false)
 	crew.planet_id = "ochre"
 	var fleet := _fleet_at(HOME)
-	Homeward.apply_kit(Homeward.arrival_kit(1))
+	# A save from before 26 Dec 2026, with the landing crew of then.
+	Homeward.apply_kit({"robots": ["scoopie", "scoopie", "haulbug", "scoopie"], "cubes": 4000, "parts": 400, "research_tier": 3})
 	for type: String in GameState.flags["late_start_robots"]:
 		crew.spawn(type, 0, HOME, HOME)
 	var yard := CrewBay.new()

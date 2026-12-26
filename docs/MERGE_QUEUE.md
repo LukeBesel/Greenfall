@@ -198,6 +198,20 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-fun-tidewell` 367205863, `-fun-anvil` a8c6edfba, `-visions-ochre` 4e1b850fb, `-anvil-small-two` b95465ef3 | repairs of the harbour band, the ball run, a vision and Anvil's lanes |
 | Dell, `team/playtest-docs-tidy` e0ece6bcd | the documents, tidied |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
+| PR 450, `team/lane-aim` | how to aim at Anvil's bowling and curling lanes is on the prompt |
+| Astra, `team/astra-wren-heard` efdce65ff (PR 448) | WREN's and Juno's route lines are spoken on every planet; six translations |
+| Astra, `team/astra-icons-missing` 544238899 (PR 449) | the heart, the scoop and other icons that showed a dot |
+| Astra, `team/astra-finds-ground` 6a1714156 (PR 451) | tests only: every find stands on the ground |
+| Astra, `team/astra-wakes-ochre` e5f27c78d, `-tidewell` ea44cd0e6, `-rime` da9f2d454, `-anvil` f134eff3a (PRs 453, 456, 454, 452) | each base wakes in its own way, with a sentence from Juno |
+| Astra, `team/astra-marks-tidewell` f9aa67d89 (PR 457) | Tidewell: something new at each cleaning mark |
+| PR 459, `team/lumi-squeeze` 51b3661ad | Lumi strains over a bale and is relieved when it is out |
+| The lead, `team/juno-zoom` 9dea202ed, then d010b1b00 (PR 462) | the map zooms in to the ground and on to Lumi; his mark and those of the bases are much smaller |
+| `team/bot-square` 4282c654e (PR 480) | the light under a robot no longer shows its square in thick air or on a picture |
+| `team/lumi-squeeze` 7d3d646af (PR 459, second part) | Lumi no longer jumps when the bale pops out; the face Lucas picked; four small sounds (Lucas has not heard them yet) |
+| `team/currency-planets` 03f2d89df (PR 482) | new pictures for Glass, Salt, Ice and Ingots |
+| (here) | every later planet starts from nothing: no money, Parts or robots. Planets landed on from now on have Parts of their own (`own_parts`); older saves keep the shared purse |
+| (here) | Juno mentions the Parts Finder once, when it can first be built (`robots/sphere/finder_tip.gd`) |
+| (here) | no patches that stand out in the ground: Anvil's heaps and sand (`KitMesh.own_dirt`), Ochre's paving, pools and Bench Cut's wall, Rime's snow heaps (`RimeHubSite.bank_snow`), Tidewell's ore holds, and a ragged edge between clean and dirty hexes |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 

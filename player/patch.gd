@@ -1415,6 +1415,11 @@ func _handle_cubing(delta: float) -> void:
 		# Ram down (0-0.5), ram up + hatch open (0.5-0.7), eject (0.68), hatch closes (0.8-1.0).
 		model.press(clampf(t / 0.5, 0.0, 1.0) if t < 0.55 else clampf(1.0 - (t - 0.55) / 0.2, 0.0, 1.0))
 		model.open_hatch(clampf((t - 0.5) / 0.15, 0.0, 1.0) if t < 0.8 else clampf(1.0 - (t - 0.8) / 0.2, 0.0, 1.0))
+		if not _cube_spawned:
+			model.bale_act.hold(t)
+		var voice: String = model.bale_act.cue()
+		if voice != "":
+			Audio.play(voice, 1.0, -4.0, 0.03)
 		if t > 0.3 and not _crunched:
 			_crunched = true
 			Audio.play("crunch", 0.85, -3.0)
@@ -1428,6 +1433,7 @@ func _handle_cubing(delta: float) -> void:
 				return
 			_cube_spawned = true
 			_spawn_cube()
+			model.bale_act.release()
 		if _cubing <= 0.0:
 			_ejected_bale = null
 			model.press(0.0)
@@ -1492,6 +1498,7 @@ func start_cube() -> void:
 	_ejected_bale = null
 	_crunched = false
 	model.shudder(CUBE_TIME * 0.45)
+	model.bale_act.begin()
 	Audio.play("hydraulic", 1.0, -4.0)
 	Audio.play("groan", 1.0, -8.0)
 	for vp: Vector3 in model.vent_points:
