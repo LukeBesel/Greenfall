@@ -8,6 +8,7 @@ extends EveningAct
 ## No lamps: what shines is painted bright. Small parts are merged into one mesh, only what moves by
 ## itself has its own. Reduced motion keeps everything in its place.
 
+const Clockwork := preload("res://planet/planets/ochre/closing_time.gd")
 const Props := preload("res://story/town_evening_props.gd")
 const BACK_Z: float = Props.BACK_Z
 
@@ -82,6 +83,11 @@ func trace(caption: String, colors: Array, robots: int) -> Node3D:
 	n.add_child(solid)
 	n.add_child(pic)
 	EggProps.collider(n, Vector3(1.1, 2.0, 0.3), Vector3(post.x, 1.0, post.z))
+	_dusk = Clockwork.new()
+	_dusk.build(kind())
+	if TownEvenings.peek(eve.hub_index).get("done", false):
+		_dusk.show_at(7.0, true)  # Continue with the finished sign, even without a party
+	n.add_child(_dusk)
 	return n
 
 
@@ -168,6 +174,8 @@ func tune() -> AudioStream:
 
 
 func begin() -> void:
+	if is_instance_valid(_dusk):
+		_dusk.show_at(0.0, Settings.reduced_motion)
 	var calm: bool = Settings.reduced_motion
 	match kind():
 		"kites":
@@ -201,6 +209,7 @@ func begin() -> void:
 
 
 func step(delta: float, t: float, dance: float) -> void:
+	super.step(delta, t, dance)
 	_clock += delta
 	match kind():
 		"kites":

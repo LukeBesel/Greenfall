@@ -2421,7 +2421,7 @@ msgid "Round it goes. The little gate stays shut."
 msgstr "Ele gira. O portãozinho continua fechado."
 
 #. "Load 42" is the lizard that lives under the truck, and here the title of a film.
-#: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
+#: planet/planets/ochre/evenings.gd:514 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
 #: data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Carga 42"
