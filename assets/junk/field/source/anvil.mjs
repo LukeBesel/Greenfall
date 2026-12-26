@@ -220,11 +220,56 @@ function slagCake(m) {
   }
 }
 
+function gearBlank(m) {
+  // A rejected gear partway through hobbing. A saw cut, three broken
+  // teeth and a streak of layout blue remain on the unfinished quadrant.
+  if(m.far) {
+    m.turn([0,0,0],[[0,231],[75,236],[76,105],[130,85]],8,[oxide,steel,iron],[],dark);
+    m.box([235,39,0],[91,63,147],steel);
+    return;
+  }
+  if(m.low){
+    m.turn([0,0,0],[[0,223],[78,227],[80,177],[63,145],[121,98],[125,53],[84,51]],
+      10,[rust,cut,iron,steel,edge,dark],[],coke);
+  }else{
+    m.turn([0,0,0],[[0,204],[14,231],[74,232],[84,219],[84,174],
+      [56,164],[49,148]],m.near?16:12,[burn,rust,iron,cut,slag,oxide],[],stain);
+    m.turn([0,38,0],[[0,119],[21,111],[33,88],[83,85],[95,78],[96,47],[38,45]],
+      m.near?10:8,[iron,steel,blue,steel,edge,dark],[],black);
+  }
+  // The cut teeth are trapezoids with a narrow crest. Preserve the
+  // missing section in the reduction so its profile stays asymmetric.
+  const count=m.low?10:16;
+  for(let i=0;i<count;i++){
+    if(i===1 || i===count-1 || i===count-2)continue;
+    m.at([0,0,0],[0,-360*i/count,0],()=>{
+      const b=i===0?247:275;
+      m.plate([0,43,0],[[210,-31],[b,-23],[b,24],[210,32]],62,
+        i===0?hot:i%5===0?steel:burn,top);
+    });
+  }
+  if(m.low)return;
+  for (const s of pair) {
+    m.box([s*121,55,8],[119,25,39],burn);
+    m.box([0,56,s*138],[36,28,102],oxide);
+  }
+  m.box([164,78,-103],[53,24,97],blue,0,[0,30,0]);
+  m.stamp([164,91,-103],39,81,ink.caution,chalk,[-90,30,0]);
+  if(!m.near)return;
+  for (const [x,z] of ring(4,(a,b)=>[(a+b)*95,(a-b)*95])){
+    m.drum([x,62,z],19,45,6,iron,[],cut);
+    m.stamp([x,85.5,z],22,22,ink.bolt,iron,top);
+  }
+  m.beam([190,87,68],[224,87,82],9,9,dark);
+  m.box([32,114,-39],[23,27,21],oxide,0,[0,-11,0]);
+}
+
 const parts={
   anvil_crucible: crucible,
   anvil_flask: castingFlask,
   anvil_lift_chain: liftChain,
-  anvil_slag_cake: slagCake
+  anvil_slag_cake: slagCake,
+  anvil_gear_blank: gearBlank
 };
 
 const pack = models(parts);

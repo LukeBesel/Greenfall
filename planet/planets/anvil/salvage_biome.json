@@ -20,5 +20,11 @@
       "field_model": "anvil_lift_chain",
       "field_lie": 0
     }
+  ],
+  "rusted_wheel_rim_02": [
+    {
+      "field_model": "anvil_gear_blank",
+      "field_lie": 0
+    }
   ]
 }
