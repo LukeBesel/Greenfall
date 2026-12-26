@@ -1,7 +1,8 @@
 class_name UIIcon
 extends Control
-## Simple vector icons drawn in code (no image assets needed). Kinds: cube, box, scoop, tread,
-## stack, press, speed, auto, magnet, fan, heater, lock, hex.
+## Simple vector icons drawn in code (no image assets needed). Kinds: cube, box, scoop, beam, tread
+## (the Hover Sled), jets, stack, press, speed, auto, magnet, fan, heater, lock, hex, and the
+## Fabricator's fab_line, fab_speed, fab_shuttle, fab_next. tests/test_icon_names.gd checks the names.
 
 @export var kind: String = "cube"
 @export var color: Color = Color(1.0, 0.85, 0.35)
@@ -38,6 +39,19 @@ func _draw() -> void:
 		"scoop":
 			draw_arc(c + Vector2(0, -r * 0.1), r * 0.6, 0.2, PI - 0.2, 16, color, r * 0.25)
 			draw_line(c + Vector2(-r * 0.7, -r * 0.6), c + Vector2(r * 0.7, -r * 0.6), color.lightened(0.3), r * 0.12)
+		"beam":  # the scoop's beam, as on its research card (ui/research_icons.gd)
+			draw_arc(c + Vector2(0, r * 0.2), r * 0.42, PI * 1.1, PI * 1.9, 16, color, r * 0.14)
+			for k: int in 3:
+				var ray := Vector2.from_angle(PI * (1.3 + k * 0.2)) * r
+				draw_line(c + Vector2(0, r * 0.12) + ray * 0.6, c + Vector2(0, r * 0.12) + ray * 0.84, color.lightened(0.3), r * 0.12)
+			draw_line(c + Vector2(-r * 0.45, r * 0.45), c + Vector2(r * 0.45, r * 0.45), color, r * 0.14)
+		"tread":  # the Hover Sled from the side: hull and nose, saddle, handlebar, two streams of air
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-r * 0.66, -r * 0.12), c + Vector2(r * 0.36, -r * 0.12), c + Vector2(r * 0.74, r * 0.08), c + Vector2(r * 0.52, r * 0.2), c + Vector2(-r * 0.66, r * 0.2)]), color)
+			draw_rect(Rect2(c + Vector2(-r * 0.46, -r * 0.3), Vector2(r * 0.44, r * 0.13)), color.lightened(0.3))
+			draw_polyline(PackedVector2Array([c + Vector2(r * 0.34, -r * 0.12), c + Vector2(r * 0.2, -r * 0.54), c + Vector2(r * 0.02, -r * 0.54)]), color, r * 0.12)
+			for k: int in 2:
+				var x: float = (k - 0.5) * r * 0.7 - r * 0.06
+				draw_colored_polygon(PackedVector2Array([c + Vector2(x - r * 0.16, r * 0.3), c + Vector2(x + r * 0.16, r * 0.3), c + Vector2(x, r * 0.66)]), color.lightened(0.3))
 		"jets":  # a hovering body on two streams of air
 			draw_rect(Rect2(c + Vector2(-r * 0.6, -r * 0.6), Vector2(r * 1.2, r * 0.45)), color)
 			for k: int in 2:

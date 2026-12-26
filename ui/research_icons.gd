@@ -2,7 +2,9 @@ class_name ResearchIcons
 extends RefCounted
 ## Little line icons for research nodes, codex entries and achievements, drawn in code.
 ## Kinds: beam, hopper, sort, magnet, tractor, chip, bot, gear, swarm, sprout, leaf, flower, tree,
-## drop, wave, pipe, data, belt, press, recycle, rocket, star, lock, check, book, map, trophy, junk.
+## drop, wave, pipe, data, belt, press, recycle, rocket, star, lock, check, book, map, trophy, junk,
+## heart, bolt, and the HUD's scoop, seed and cube. A name that is not here is drawn as a plain dot, so
+## tests/test_icon_names.gd holds every name the data and the scripts ask for against the names below.
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color, w: float = 2.0) -> void:
@@ -151,6 +153,20 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color,
 			ci.draw_rect(Rect2(c + Vector2(-r * 0.6, -r * 0.1), Vector2(r * 0.5, r * 0.6)), col, false, w)
 			ci.draw_circle(c + Vector2(r * 0.3, r * 0.25), r * 0.28, Color(col, 0.7))
 			ci.draw_line(c + Vector2(-r * 0.2, -r * 0.6), c + Vector2(r * 0.5, -r * 0.3), col, w * 1.4, true)
+		"scoop", "seed", "cube":  # the HUD's own pictures: the hotbar's scoop, the seed, the money cube
+			HudIcons.draw(ci, kind, c, r, col, w)
+		"heart":  # one outline, so a see-through colour shows no seam where the halves meet
+			var pts := PackedVector2Array()
+			for k: int in 13:
+				var a: float = lerpf(-2.573, 0.721, k / 12.0)
+				pts.append(c + Vector2(0.32 + cos(a) * 0.38, -0.22 + sin(a) * 0.38) * r)
+			pts.append(c + Vector2(0, r * 0.72))
+			for k: int in range(12, 0, -1):
+				var a: float = lerpf(-2.573, 0.721, k / 12.0)
+				pts.append(c + Vector2(-0.32 - cos(a) * 0.38, -0.22 + sin(a) * 0.38) * r)
+			ci.draw_colored_polygon(pts, col)
+		"bolt":
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(r * 0.21, -r * 0.85), c + Vector2(-r * 0.51, r * 0.13), c + Vector2(-r * 0.04, r * 0.13), c + Vector2(-r * 0.21, r * 0.85), c + Vector2(r * 0.51, -r * 0.17), c + Vector2(r * 0.04, -r * 0.17)]), col)
 		_:
 			ci.draw_circle(c, r * 0.4, col)
 
