@@ -156,7 +156,7 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int, fall
 		if play != null and play.call("carries"):
 			return ""
 	if visit:
-		var lead := "" if aboard else _local_lead(def, world, frame, sites, planet)
+		var lead := "" if aboard else _local_lead(def, world, frame, sites, planet, favours)
 		if lead != "" or not cleaning:
 			return lead
 	var titles: Array[String] = []
@@ -189,7 +189,7 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int, fall
 
 ## Read the actual card, even if Lumi woke a base early. Do not push a step,
 ## set a flag or aim the beam. A flight can stay on the card until he takes it.
-static func _local_lead(def: Dictionary, world: Node, frame: HubFrame, sites: OrbitSites, planet: String) -> String:
+static func _local_lead(def: Dictionary, world: Node, frame: HubFrame, sites: OrbitSites, planet: String, favours: Node = null) -> String:
 	var story := world.get("objectives") as Objectives
 	if story == null or story.step < 0 or story.step >= story.chain.size():
 		return ""
@@ -225,15 +225,21 @@ static func _local_lead(def: Dictionary, world: Node, frame: HubFrame, sites: Or
 		var title := CoastalLeads.title(row, world, frame, sites)
 		if title != "":
 			titles.append(title)
+	# What is there to do comes before what lies there to find.
+	for what: String in row.get("first", []):
+		if titles.is_empty():
+			var title := _old_tv(frame, here) if what == "tv" else _favour(world, frame, planet, favours)
+			if title != "":
+				titles.append(title)
 	if titles.is_empty() and row.has("find"):
 		var finds := frame.node("Treasures") as Treasures
 		if finds != null and not finds.is_queued_for_deletion() and finds.planet == planet \
 				and finds.hub_index == here and finds.world == world:
 			_finds(finds, titles, row["find"])
-	elif row.has("race"):
+	elif titles.is_empty() and row.has("race"):
 		if sites.sled == null or not sites.sled.mounted:
 			_races(world, planet, here, false, titles, row["race"])
-	elif planet == "rime" and row.get("job") == "beds":
+	elif titles.is_empty() and planet == "rime" and row.get("job") == "beds":
 		var jobs := sites.purpose.jobs
 		if is_instance_valid(jobs) and jobs.get("_site") == here and jobs.get("_laying_out") == false:
 			var task: Dictionary = jobs.get("_step")
@@ -243,6 +249,14 @@ static func _local_lead(def: Dictionary, world: Node, frame: HubFrame, sites: Or
 	if titles.is_empty():
 		return ""
 	return TranslationServer.translate("Optional: %s at %s") % [titles[0], HubPlan.hub_name(planet, here)]
+
+
+## The old TV of this base, while its film was never watched.
+static func _old_tv(frame: HubFrame, here: int) -> String:
+	var host := frame.node(VisionTvs.HOST_KEY) as VisionTvs
+	if host == null or host.is_queued_for_deletion() or host.hub_index != here or not _up(host.tv) or VisionTvs.is_found(host.vision_id):
+		return ""
+	return str(TranslationServer.translate("E   Tune in the old TV")).trim_prefix("E ").strip_edges()
 
 
 ## Inspect the same handles used by machines_a and machines_b. Their state()

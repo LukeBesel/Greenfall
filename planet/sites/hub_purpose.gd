@@ -296,6 +296,13 @@ func needs_supply_upgrade(i: int) -> bool:
 	return HubPlan.at_limit(planet) and not (i == FarYard.rocket_base(planet) and not Hub.rocket_built())
 
 
+## Lumi has landed, but the yard's machines and marked spots are still being put in place (up to a
+## minute on a slow computer): nothing here can be built yet.
+func yard_coming(i: int) -> bool:
+	var yard := FarYard.of(so.w) if so and so.w else null
+	return yard != null and i == site and i > 0 and yard.spot_point(i, FarYard.BIN) == null
+
+
 func step_text(i: int, d: Dictionary) -> String:
 	match str(d.get("do", "")):
 		"clean":
@@ -308,6 +315,8 @@ func step_text(i: int, d: Dictionary) -> String:
 			return tr("Repair an outpost here: %d / %d") % [int(d["have"]), int(d["need"])]
 		"build":
 			if str(d.get("id", "")) == FarYard.BIN:
+				if yard_coming(i):
+					return tr("This yard is still being set up. One moment.")
 				return tr("Build the trash bin on the marked spot.")
 			return tr("Build on the marked spot: %s (%s)") % [FarYard.title(str(d.get("id", "bench"))), Currencies.cost_text(FarYard.cost(planet, str(d.get("id", "bench"))))]
 		"robot":

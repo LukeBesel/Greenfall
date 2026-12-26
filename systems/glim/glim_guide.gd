@@ -871,6 +871,8 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 	if job.is_empty():
 		return {}
 	var action := str(job["do"])
+	if action == "build" and hp.yard_coming(hp.site):
+		return {}  # he sends nobody to a spot that is not there yet
 	var line := hp.step_text(hp.site, job)
 	var cue_id := "%s/%d/%s/%s" % [id, hp.site, action, str(job.get("id", job.get("need", 0)))]
 	var town := str(HubPlan.entry(hp.planet, hp.site).get("id", "")) if hp.planet == "verdance" else ""

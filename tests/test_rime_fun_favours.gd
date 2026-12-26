@@ -276,3 +276,29 @@ func test_every_saved_position_can_still_be_finished() -> void:
 			for prev: String in parents.get(win, []):
 				solved.append(prev)
 		assert_eq(wins.size(), seen.size(), key + " can be finished from every stop")
+
+
+## A long story with nothing beside it was dull: four notes hang out while the card still runs.
+func test_four_notes_come_before_the_story_ends() -> void:
+	var ids: Array = ["rime_ice", "rime_heater2", "rime_recycle", "rime_research8", "rime_telescope", "rime_hall_bell", "rime_exit"]
+	_world.objectives.chain = ids.map(func(id: String) -> Dictionary: return {"id": id})
+	var route := FileAccess.get_file_as_string("res://data/planets/rime/route.json")
+	for key: String in _piece.cfg["opens"]:
+		for id: String in _piece.cfg["opens"][key]:
+			assert_string_contains(route, "\"%s\"" % id, "a step of the card")
+	for step: int in ids.size():
+		_world.objectives.step = step
+		var open: Array = MOVES.keys().filter(func(key: String) -> bool: return _piece._open(key))
+		var want: Array = [[], ["brood"], ["brood", "lamps"], ["brood", "lamps", "beans"], ["brood", "lamps", "beans", "vanes"],
+			["brood", "beans", "vanes"], ["brood", "beans", "vanes"]][step]
+		assert_eq(open, want, ids[step])
+	_world.objectives.step = 2
+	_arrive("lamps")
+	for k: int in MOVES["lamps"]:
+		_press(k)
+	assert_true(_piece._done(), "and it can be finished then")
+	_world.objectives.step = 0
+	_piece._tend()
+	assert_eq(_piece._site, -1, "no note before its step")
+	_world.objectives.step = ids.size()
+	assert_eq(MOVES.keys().filter(func(key: String) -> bool: return _piece._open(key)).size(), 6, "all six after the story")

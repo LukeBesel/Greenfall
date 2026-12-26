@@ -36,8 +36,29 @@ func _after_story() -> bool:
 	return card != null and not card.chain.is_empty() and card.step >= card.chain.size()
 
 
+## Some notes hang out before the story is over (favours.json "opens": from this step, and up to that
+## one), so that there is something to do between two long chapters.
+func _open(key: String) -> bool:
+	if key == "" or _after_story():
+		return key != ""
+	var span: Array = (cfg.get("opens", {}) as Dictionary).get(key, [])
+	var card := world.get("objectives") as Objectives
+	if span.is_empty() or card == null or card.chain.is_empty():
+		return false
+	var from := _step_of(card, str(span[0]))
+	var to := _step_of(card, str(span[1])) if span.size() > 1 else card.chain.size()
+	return from >= 0 and card.step >= from and card.step < to
+
+
+static func _step_of(card: Objectives, id: String) -> int:
+	for i: int in card.chain.size():
+		if str((card.chain[i] as Dictionary).get("id", "")) == id:
+			return i
+	return -1
+
+
 func _available() -> bool:
-	if not is_same(GameState.flags, _owner_flags) or not _after_story() or quiet():
+	if not is_same(GameState.flags, _owner_flags) or quiet() or not (_after_story() or _open(_key if _site >= 0 else _at(site_near(float(cfg["visit_m"]))))):
 		return false
 	var player := lumi() as Patch
 	return (player == null or not player.cine_hold) and not Races.on_screen(world) and not Surprises.holds(world)
@@ -51,7 +72,7 @@ func _at(site: int) -> String:
 
 
 func _tend() -> void:
-	if not is_same(GameState.flags, _owner_flags) or not _after_story():
+	if not is_same(GameState.flags, _owner_flags) or not (_after_story() or (_open(_key) if _site >= 0 else cfg.has("opens"))):
 		if _site >= 0:
 			_leave()
 		return
@@ -71,7 +92,7 @@ func _tend() -> void:
 		_leave()
 	if _site < 0:
 		var fav := _at(site)
-		if fav == "" or not woken(site):
+		if fav == "" or not woken(site) or not _open(fav):
 			_point_to_next()
 			return
 		_key = fav
@@ -98,7 +119,7 @@ func _point_to_next() -> void:
 	_told["next"] = true
 	for key: String in cfg["sites"]:
 		var site := int(cfg["sites"][key])
-		if woken(site) and not bool(state.get(key, {}).get("done", false)):
+		if woken(site) and _open(key) and not bool(state.get(key, {}).get("done", false)):
 			say(tr("The crew at %s left a note on a red pennant.") % HubPlan.hub_name("rime", site), "hint")
 			return
 
