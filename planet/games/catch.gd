@@ -89,7 +89,6 @@ func _drop() -> void:
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	mat.albedo_color = Color(0.03, 0.07, 0.09, 0.62)
-	mat.disable_receive_shadows = true
 	mat.render_priority = 18
 	shade.material_override = mat
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

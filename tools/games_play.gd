@@ -9,11 +9,13 @@ extends Node
 ## `--game-away`: leaves in the middle of a game, by foot and by rocket, and comes back.
 ## `--game-glide`: hops and glides (what Beetle Bop unlocks).
 ## `--game-save` saves at the end; a second start without --fresh, with `--game-look`, prints what is kept.
+## `--game-audit` lists the shaders and vertex formats nothing makes ready before they are first drawn.
 ## `--game-film=DIR`: numbered pictures, every `--game-every=N` frames; `--game-shots=N`: no more than that.
 ## `[game] ok / FAIL` lines are its checks; it quits when done, 1 after a FAIL.
 
 const Thrown := preload("res://planet/games/thrown.gd")
 const Arm := preload("res://planet/games/throw_arm.gd")
+const Audit := preload("res://tools/scene_freezes/find_audit.gd")
 
 var world: Node
 var games: YardGames
@@ -25,6 +27,8 @@ var _film: bool = false
 var _frame: int = 0
 var _shot: int = 0
 var _last: int = -1
+var _known: Array = []
+var _unready: Dictionary = {}
 
 
 func _ready() -> void:
@@ -464,6 +468,8 @@ func _tap(action: String) -> void:
 
 
 func _process(_delta: float) -> void:
+	if games != null and DevHooks.has("game-audit") and Engine.get_process_frames() % 20 == 0:
+		_audit()
 	if not _film or DisplayServer.get_name() == "headless":
 		return
 	_frame += 1
@@ -473,6 +479,29 @@ func _process(_delta: float) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s/f%05d.jpg" % [DevHooks.get_s("game-film", "/tmp"), _shot], 0.92)
 		_shot += 1
+
+
+## `--game-audit`: which shaders and vertex formats of the game nothing makes ready before it is first drawn. They
+## belong in `later_shaders` and `later_layouts` of the planet's preload.json, or the game stops for a moment.
+func _audit() -> void:
+	if _known.is_empty():
+		_known = Audit.prepared()
+		for item: Variant in ShaderPreheat._of_planet(games.planet):
+			_known[0][Audit._name_of(item)] = true
+		var own: Dictionary = PlanetFiles.read(games.planet, "preload.json")
+		for item: Variant in own.get("later_shaders", []):
+			_known[0][Audit._name_of(item)] = true
+		for key: String in own.get("later_layouts", {}):
+			(_known[1].get_or_add(key, []) as Array).append_array(own["later_layouts"][key])
+	var now: Dictionary = {}
+	for g: Node in games.find_children("*", "GeometryInstance3D", true, false):
+		Audit._look(g, str(games.get_path_to(g)), _known[0], _known[1], now)
+	for key: String in now:
+		var fresh: Array = (now[key]["formats"] as Dictionary).keys().filter(func(f: String) -> bool: return not (_unready.get(key, []) as Array).has(f))
+		if _unready.has(key) and fresh.is_empty():
+			continue
+		(_unready.get_or_add(key, []) as Array).append_array(fresh)
+		print("[game] NOT READY: %s formats %s on %s" % [key, fresh, (now[key]["on"] as Dictionary).keys().slice(0, 4)])
 
 
 func _seconds(s: float) -> void:
