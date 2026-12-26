@@ -22051,7 +22051,7 @@ msgstr "Coloque uma decoração ({open_juno})"
 msgid "Unlock an Heirloom"
 msgstr "Libere uma relíquia"
 
-#: data/goals.json:goals[late_garden_10].text
+#: data/goals.json:goals[late_garden_10].text data/planets/tidewell/route.json:goals[tw_g_decor_10].text data/planets/tidewell/route.json:goals[tw_g_decor_10].short
 msgid "Place 10 decorations"
 msgstr "Coloque 10 decorações"
 
@@ -42021,22 +42021,6 @@ msgstr "Construa o propulsor Mk VI para Rime"
 msgid "The chart for Rime is in the dredger logs. The drive is yours to build when you want it."
 msgstr "O mapa de Rime está nos registros das dragas. Construa o propulsor quando quiser."
 
-#: data/planets/tidewell/route.json:goals[tw_sea20].text
-msgid "Clean 20% of Tidewell"
-msgstr "Limpe 20% de Tidewell"
-
-#: data/planets/tidewell/route.json:goals[tw_sea20].short
-msgid "Tidewell to 20%"
-msgstr "Tidewell até 20%"
-
-#: data/planets/tidewell/route.json:goals[tw_sea20].desc
-msgid "Clear marked hexes near any base. The crews you leave keep working."
-msgstr "Limpe hexágonos marcados perto de qualquer base. As equipes que você deixa continuam trabalhando."
-
-#: data/planets/tidewell/route.json:goals[tw_sea20].lines
-msgid "The mangrove roots are holding the mud, the way the radio said they would."
-msgstr "As raízes do mangue estão segurando a lama, como o rádio disse que fariam."
-
 #: data/planets/tidewell/route.json:goals[tw_pct30].text
 msgid "Clean 30% of Tidewell"
 msgstr "Limpe 30% de Tidewell"
@@ -42045,13 +42029,65 @@ msgstr "Limpe 30% de Tidewell"
 msgid "Tidewell to 30%"
 msgstr "Tidewell até 30%"
 
-#: data/planets/tidewell/route.json:goals[tw_pct30].desc
+#: data/planets/tidewell/route.json:goals[tw_pct30].desc data/planets/tidewell/route.json:goals[tw_pct30].why
 msgid "Clear marked hexes near any base. Robots at every base help too."
 msgstr "Limpe hexágonos marcados perto de qualquer base. Os robôs de todas as bases também ajudam."
 
 #: data/planets/tidewell/route.json:goals[tw_pct30].lines
 msgid "The grey is going out of the water. My old harbour charts match it again."
 msgstr "O cinza está sumindo da água. Ela voltou a combinar com as minhas velhas cartas do porto."
+
+#: data/planets/tidewell/route.json:goals[tw_g_base_5].text data/planets/tidewell/route.json:goals[tw_g_base_5].short
+msgid "Saltpan Landing to level 5"
+msgstr "Pouso das Salinas no nível 5"
+
+#: data/planets/tidewell/route.json:goals[tw_g_base_5].desc data/planets/tidewell/route.json:goals[tw_g_base_5].why
+msgid "Upgrade the base at the workbench to open Garden Mode."
+msgstr "Melhore a base na bancada para abrir o Modo jardim."
+
+#: data/planets/tidewell/route.json:goals[tw_g_base_5].lines
+msgid "They left a gap in the rail for a bench. I know just the place."
+msgstr "Deixaram um espaço junto à grade para um banco. Já sei onde fica."
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_4].text data/planets/tidewell/route.json:goals[tw_g_left_4].short
+msgid "Find 4 outer island keepsakes"
+msgstr "Ache 4 lembranças das ilhas"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_4].desc data/planets/tidewell/route.json:goals[tw_g_left_4].why
+msgid "Clear around bases from the Ore Barge onward. Ruth's three things count separately."
+msgstr "Limpe perto das bases a partir da Barcaça de Minério. As três coisas da Ruth contam à parte."
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_4].lines
+msgid "The post office is still one teapot short."
+msgstr "Ainda falta um bule nos correios."
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].text
+msgid "Clean 40% of Tidewell"
+msgstr "Limpe 40% de Tidewell"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].short
+msgid "Tidewell to 40%"
+msgstr "Tidewell até 40%"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].desc data/planets/tidewell/route.json:goals[tw_sea20].why
+msgid "Clear marked hexes near any base. The crews you leave keep working."
+msgstr "Limpe hexágonos marcados perto de qualquer base. As equipes que você deixa continuam trabalhando."
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].lines
+msgid "The mangrove roots are holding the mud, the way the radio said they would."
+msgstr "As raízes do mangue estão segurando a lama, como o rádio disse que fariam."
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredgers_6].text data/planets/tidewell/route.json:goals[tw_g_dredgers_6].short
+msgid "Run six Dredgers"
+msgstr "Tenha seis Dredgers trabalhando"
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredgers_6].desc data/planets/tidewell/route.json:goals[tw_g_dredgers_6].why
+msgid "Build Dredgers at the Bot Bay. Spread them across the islands."
+msgstr "Construa Dredgers na Baia de robôs. Distribua-os pelas ilhas."
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredgers_6].lines
+msgid "Two Dredgers met under the barge. Both backed up to let the other through."
+msgstr "Dois Dredgers se encontraram sob a barcaça. Os dois deram ré para o outro passar."
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].text
 msgid "Clean 50% of Tidewell"
@@ -42061,13 +42097,65 @@ msgstr "Limpe 50% de Tidewell"
 msgid "Tidewell to 50%"
 msgstr "Tidewell até 50%"
 
-#: data/planets/tidewell/route.json:goals[tw_sea50].desc
+#: data/planets/tidewell/route.json:goals[tw_sea50].desc data/planets/tidewell/route.json:goals[tw_sea50].why
 msgid "Keep a crew and a Dredger at every base."
 msgstr "Mantenha uma equipe e um Dredger em cada base."
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].lines
 msgid "Half of Tidewell, Lumi. There are fish under every pier now, and something bigger past the reef."
 msgstr "Metade de Tidewell, Lumi. Agora há peixes debaixo de cada píer, e algo maior depois do recife."
+
+#: data/planets/tidewell/route.json:goals[tw_g_decor_10].desc data/planets/tidewell/route.json:goals[tw_g_decor_10].why
+msgid "Open Garden Mode with Juno. Put a bench by the sea."
+msgstr "Abra o Modo jardim com Juno. Coloque um banco à beira-mar."
+
+#: data/planets/tidewell/route.json:goals[tw_g_decor_10].lines
+msgid "The next ferry is years late. Give the passengers a seat."
+msgstr "A próxima balsa já está anos atrasada. Dê um lugar para os passageiros se sentarem."
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].text
+msgid "Clean 60% of Tidewell"
+msgstr "Limpe 60% de Tidewell"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].short
+msgid "Tidewell to 60%"
+msgstr "Tidewell até 60%"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].desc data/planets/tidewell/route.json:goals[tw_g_pct60].why
+msgid "Send a Dredger to a base with water left to clear."
+msgstr "Mande um Dredger a uma base onde ainda haja água para limpar."
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].lines
+msgid "I can see the shadow of the ferry on the sand below."
+msgstr "Vejo a sombra da balsa na areia lá no fundo."
+
+#: data/planets/tidewell/route.json:goals[tw_g_crew_25].text data/planets/tidewell/route.json:goals[tw_g_crew_25].short
+msgid "Grow the crew to 25 robots"
+msgstr "Aumente a equipe para 25 robôs"
+
+#: data/planets/tidewell/route.json:goals[tw_g_crew_25].desc data/planets/tidewell/route.json:goals[tw_g_crew_25].why
+msgid "Build at any Bot Bay. Robots on every island count."
+msgstr "Construa em qualquer Baia de robôs. Os robôs de todas as ilhas contam."
+
+#: data/planets/tidewell/route.json:goals[tw_g_crew_25].lines
+msgid "Two per island, and one to take the mail."
+msgstr "Dois por ilha e mais um pra levar a correspondência."
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].text
+msgid "Clean 70% of Tidewell"
+msgstr "Limpe 70% de Tidewell"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].short
+msgid "Tidewell to 70%"
+msgstr "Tidewell até 70%"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].desc data/planets/tidewell/route.json:goals[tw_g_pct70].why
+msgid "Check the map for dirty hexes beyond the piers."
+msgstr "Veja no mapa quais hexágonos ainda estão sujos além dos cais."
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].lines
+msgid "The terns are back. I had to count the lights twice."
+msgstr "As andorinhas-do-mar voltaram. Tive que contar as luzes duas vezes."
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].text
 msgid "Clean 75% of Tidewell"
@@ -42077,13 +42165,41 @@ msgstr "Limpe 75% de Tidewell"
 msgid "Tidewell to 75%"
 msgstr "Tidewell até 75%"
 
-#: data/planets/tidewell/route.json:goals[tw_sea75].desc
+#: data/planets/tidewell/route.json:goals[tw_sea75].desc data/planets/tidewell/route.json:goals[tw_sea75].why
 msgid "Follow the marker to the trash that is left. Most of it is in deep water."
 msgstr "Siga o marcador até o lixo que sobrou. Quase tudo está em água funda."
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].lines
 msgid "Pim wrote that you could see a green sea from the hill. You can see it again."
 msgstr "Pim escreveu que da colina dava para ver um mar verde. Agora dá para ver de novo."
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_9].text data/planets/tidewell/route.json:goals[tw_g_left_9].short
+msgid "Find 9 outer island keepsakes"
+msgstr "Ache 9 lembranças das ilhas"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_9].desc data/planets/tidewell/route.json:goals[tw_g_left_9].why
+msgid "Clear near the bases from Coral Reach to Far Rig. Each island hides two keepsakes."
+msgstr "Limpe perto das bases do Canal dos Corais até a Plataforma Distante. Cada ilha esconde duas lembranças."
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_9].lines
+msgid "A ticket punch and half a tuba. What a trip that must have been."
+msgstr "Um furador de bilhetes e meia tuba. Que viagem deve ter sido!"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].text
+msgid "Clean 90% of Tidewell"
+msgstr "Limpe 90% de Tidewell"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].short
+msgid "Tidewell to 90%"
+msgstr "Tidewell até 90%"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].desc data/planets/tidewell/route.json:goals[tw_g_pct90].why
+msgid "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime."
+msgstr "Para restaurar mais de 75% de Tidewell, obtenha o Farol criogênico ao chegar a 25% em Rime."
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
+msgid "At low tide I can read the names on the hulls."
+msgstr "Na maré baixa dá para ler os nomes nos cascos dos barcos."
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text
 msgid "Clean 100% of Tidewell"
@@ -42093,9 +42209,9 @@ msgstr "Limpe 100% de Tidewell"
 msgid "Tidewell to 100%"
 msgstr "Tidewell até 100%"
 
-#: data/planets/tidewell/route.json:goals[tw_sea100].desc
-msgid "Clear every last hex. Then watch the tide come in."
-msgstr "Limpe até o último hexágono. Depois veja a maré subir."
+#: data/planets/tidewell/route.json:goals[tw_sea100].desc data/planets/tidewell/route.json:goals[tw_sea100].why
+msgid "To finish restoring Tidewell, get the Heat Core at 25% on Anvil."
+msgstr "Para terminar de restaurar Tidewell, obtenha o Núcleo térmico ao chegar a 25% em Anvil."
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
@@ -45371,6 +45487,15 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Clean 20% of Tidewell"
+#~ msgstr "Limpe 20% de Tidewell"
+
+#~ msgid "Tidewell to 20%"
+#~ msgstr "Tidewell até 20%"
+
+#~ msgid "Clear every last hex. Then watch the tide come in."
+#~ msgstr "Limpe até o último hexágono. Depois veja a maré subir."
 
 #~ msgid "I'll draw the light beside us on my map."
 #~ msgstr "Vou desenhar a luz do nosso lado no meu mapa."

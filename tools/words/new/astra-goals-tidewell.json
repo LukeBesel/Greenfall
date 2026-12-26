@@ -1,0 +1,258 @@
+{
+  "Saltpan Landing to level 5": {
+    "de": "Salinenlandeplatz auf Stufe 5",
+    "es": "Las Salinas al nivel 5",
+    "fr": "Aire des Salines au niveau 5",
+    "ja": "塩田の船着き場をレベル5に",
+    "pt_BR": "Pouso das Salinas no nível 5",
+    "zh_CN": "把盐田着陆场升到 5 级"
+  },
+  "Upgrade the base at the workbench to open Garden Mode.": {
+    "de": "Bau die Basis an der Werkbank aus, um den Gartenmodus zu öffnen.",
+    "es": "Mejora la base en el banco de trabajo para abrir el Modo jardín.",
+    "fr": "Améliore la base à l'établi pour ouvrir le Mode jardin.",
+    "ja": "作業台で基地を強化してガーデンモードを開こう。",
+    "pt_BR": "Melhore a base na bancada para abrir o Modo jardim.",
+    "zh_CN": "在工作台升级基地，开启花园模式。"
+  },
+  "They left a gap in the rail for a bench. I know just the place.": {
+    "de": "Im Geländer ist Platz für eine Bank. Ich weiß auch schon, wo.",
+    "es": "Dejaron un hueco junto a la barandilla para un banco. Sé justo dónde.",
+    "fr": "Ils ont laissé de la place pour un banc le long de la rambarde. Je sais où.",
+    "ja": "手すりの間にベンチの場所が空けてある。どこか分かるよ。",
+    "pt_BR": "Deixaram um espaço junto à grade para um banco. Já sei onde fica.",
+    "zh_CN": "他们在栏杆边留了个空位，正好放张长椅。我知道在哪儿。"
+  },
+  "Find 4 outer island keepsakes": {
+    "de": "Finde 4 Inselandenken",
+    "es": "Halla 4 recuerdos de las islas",
+    "fr": "Trouve 4 souvenirs au large",
+    "ja": "沖の島で思い出の品を4つ探す",
+    "pt_BR": "Ache 4 lembranças das ilhas",
+    "zh_CN": "在外岛找到 4 件纪念品"
+  },
+  "Clear around bases from the Ore Barge onward. Ruth's three things count separately.": {
+    "de": "Räum ab dem Erzkahn rund um die Basen auf. Ruths drei Sachen zählen extra.",
+    "es": "Limpia junto a las bases desde la Barcaza de Mineral. Las tres cosas de Ruth van aparte.",
+    "fr": "Déblaie près des bases à partir de la Péniche de Minerai. Les trois objets de Ruth comptent à part.",
+    "ja": "鉱石運搬船から先の基地の周りをきれいにしよう。ルースの品3つは別だよ。",
+    "pt_BR": "Limpe perto das bases a partir da Barcaça de Minério. As três coisas da Ruth contam à parte.",
+    "zh_CN": "从矿石驳船开始，清理沿途各个基地周围的地面。露丝的三件东西另算。"
+  },
+  "The post office is still one teapot short.": {
+    "de": "Der Post fehlt immer noch eine Teekanne.",
+    "es": "En correos aún echan de menos una tetera.",
+    "fr": "Il manque toujours une théière à la poste.",
+    "ja": "郵便局にはまだティーポットが一つ足りないね。",
+    "pt_BR": "Ainda falta um bule nos correios.",
+    "zh_CN": "邮局里还少一把茶壶。"
+  },
+  "Clean 40% of Tidewell": {
+    "de": "Säubere 40 % von Tidewell",
+    "es": "Limpia el 40% de Tidewell",
+    "fr": "Nettoie 40 % de Tidewell",
+    "ja": "Tidewellの40%をきれいにする",
+    "pt_BR": "Limpe 40% de Tidewell",
+    "zh_CN": "把 Tidewell 清理到 40%"
+  },
+  "Tidewell to 40%": {
+    "de": "Tidewell zu 40 %",
+    "es": "Tidewell al 40%",
+    "fr": "Tidewell à 40 %",
+    "ja": "Tidewellを40%に",
+    "pt_BR": "Tidewell até 40%",
+    "zh_CN": "Tidewell 到 40%"
+  },
+  "Run six Dredgers": {
+    "de": "Setz sechs Dredger ein",
+    "es": "Ten seis Dredgers en marcha",
+    "fr": "Fais travailler six Dredgers",
+    "ja": "Dredgerを6台動かす",
+    "pt_BR": "Tenha seis Dredgers trabalhando",
+    "zh_CN": "拥有 6 台 Dredger"
+  },
+  "Build Dredgers at the Bot Bay. Spread them across the islands.": {
+    "de": "Bau Dredger in der Bot-Bucht. Verteil sie auf die Inseln.",
+    "es": "Construye Dredgers en la Bahía de robots. Repártelos entre las islas.",
+    "fr": "Construis des Dredgers à la Baie à robots. Répartis-les entre les îles.",
+    "ja": "ボットベイでDredgerを作って、各島に配置しよう。",
+    "pt_BR": "Construa Dredgers na Baia de robôs. Distribua-os pelas ilhas.",
+    "zh_CN": "在机器人舱制造 Dredger，分派到各个岛上。"
+  },
+  "Two Dredgers met under the barge. Both backed up to let the other through.": {
+    "de": "Unter dem Kahn trafen sich zwei Dredger. Beide setzten zurück, um den anderen durchzulassen.",
+    "es": "Dos Dredgers se cruzaron bajo la barcaza. Los dos dieron marcha atrás para dejar pasar al otro.",
+    "fr": "Deux Dredgers se sont croisés sous la péniche. Chacun a reculé pour laisser passer l'autre.",
+    "ja": "船の下でDredgerが2台出会った。お互いに道をゆずって、2台とも下がったよ。",
+    "pt_BR": "Dois Dredgers se encontraram sob a barcaça. Os dois deram ré para o outro passar.",
+    "zh_CN": "两台 Dredger 在驳船底下碰了面。为了给对方让路，两台都倒退了。"
+  },
+  "Open Garden Mode with Juno. Put a bench by the sea.": {
+    "de": "Öffne mit Juno den Gartenmodus. Stell eine Bank ans Meer.",
+    "es": "Abre el Modo jardín con Juno. Pon un banco junto al mar.",
+    "fr": "Ouvre le Mode jardin avec Juno. Pose un banc au bord de la mer.",
+    "ja": "Junoとガーデンモードを開こう。海辺にベンチを置いてみて。",
+    "pt_BR": "Abra o Modo jardim com Juno. Coloque um banco à beira-mar.",
+    "zh_CN": "和 Juno 一起打开花园模式，在海边放张长椅。"
+  },
+  "The next ferry is years late. Give the passengers a seat.": {
+    "de": "Die nächste Fähre hat Jahre Verspätung. Geben wir den Fahrgästen einen Sitzplatz.",
+    "es": "El próximo ferry lleva años de retraso. Dales asiento a los pasajeros.",
+    "fr": "Le prochain ferry a des années de retard. Offre un siège aux passagers.",
+    "ja": "次の船は何年も遅れてる。お客さんに座ってもらおう。",
+    "pt_BR": "A próxima balsa já está anos atrasada. Dê um lugar para os passageiros se sentarem.",
+    "zh_CN": "下一班渡船已经晚了好几年。让乘客坐下等吧。"
+  },
+  "Clean 60% of Tidewell": {
+    "de": "Säubere 60 % von Tidewell",
+    "es": "Limpia el 60% de Tidewell",
+    "fr": "Nettoie 60 % de Tidewell",
+    "ja": "Tidewellの60%をきれいにする",
+    "pt_BR": "Limpe 60% de Tidewell",
+    "zh_CN": "把 Tidewell 清理到 60%"
+  },
+  "Tidewell to 60%": {
+    "de": "Tidewell zu 60 %",
+    "es": "Tidewell al 60%",
+    "fr": "Tidewell à 60 %",
+    "ja": "Tidewellを60%に",
+    "pt_BR": "Tidewell até 60%",
+    "zh_CN": "Tidewell 到 60%"
+  },
+  "Send a Dredger to a base with water left to clear.": {
+    "de": "Schick einen Dredger zu einer Basis mit verschmutztem Wasser.",
+    "es": "Manda un Dredger a una base donde quede agua por limpiar.",
+    "fr": "Envoie un Dredger à une base où il reste de l'eau à nettoyer.",
+    "ja": "まだ水が汚れている基地にDredgerを送ろう。",
+    "pt_BR": "Mande um Dredger a uma base onde ainda haja água para limpar.",
+    "zh_CN": "派一台 Dredger 去水域还没清干净的基地。"
+  },
+  "I can see the shadow of the ferry on the sand below.": {
+    "de": "Ich sehe den Schatten der Fähre unten auf dem Sand.",
+    "es": "Veo la sombra del ferry en la arena del fondo.",
+    "fr": "Je vois l'ombre du ferry sur le sable, tout au fond.",
+    "ja": "底の砂に渡し船の影が見えるよ。",
+    "pt_BR": "Vejo a sombra da balsa na areia lá no fundo.",
+    "zh_CN": "我能看见渡船的影子落在海底的沙子上。"
+  },
+  "Grow the crew to 25 robots": {
+    "de": "25 Roboter im Team",
+    "es": "Amplía el equipo a 25 robots",
+    "fr": "Porte l'équipe à 25 robots",
+    "ja": "クルーを25台に増やす",
+    "pt_BR": "Aumente a equipe para 25 robôs",
+    "zh_CN": "把队伍扩充到 25 台机器人"
+  },
+  "Build at any Bot Bay. Robots on every island count.": {
+    "de": "Bau in einer beliebigen Bot-Bucht. Die Roboter aller Inseln zählen.",
+    "es": "Construye en cualquier Bahía de robots. Cuentan los robots de todas las islas.",
+    "fr": "Construis dans la Baie à robots de ton choix. Les robots de toutes les îles comptent.",
+    "ja": "どのボットベイで作ってもいいよ。全部の島のロボットが数に入る。",
+    "pt_BR": "Construa em qualquer Baia de robôs. Os robôs de todas as ilhas contam.",
+    "zh_CN": "在任意机器人舱制造。所有岛上的机器人都算。"
+  },
+  "Two per island, and one to take the mail.": {
+    "de": "Zwei für jede Insel und einer für die Post.",
+    "es": "Dos por isla y uno para llevar el correo.",
+    "fr": "Deux par île et un pour le courrier.",
+    "ja": "島に2台ずつ、あと1台は郵便係だね。",
+    "pt_BR": "Dois por ilha e mais um pra levar a correspondência.",
+    "zh_CN": "每座岛两台，还剩一台送信。"
+  },
+  "Clean 70% of Tidewell": {
+    "de": "Säubere 70 % von Tidewell",
+    "es": "Limpia el 70% de Tidewell",
+    "fr": "Nettoie 70 % de Tidewell",
+    "ja": "Tidewellの70%をきれいにする",
+    "pt_BR": "Limpe 70% de Tidewell",
+    "zh_CN": "把 Tidewell 清理到 70%"
+  },
+  "Tidewell to 70%": {
+    "de": "Tidewell zu 70 %",
+    "es": "Tidewell al 70%",
+    "fr": "Tidewell à 70 %",
+    "ja": "Tidewellを70%に",
+    "pt_BR": "Tidewell até 70%",
+    "zh_CN": "Tidewell 到 70%"
+  },
+  "Check the map for dirty hexes beyond the piers.": {
+    "de": "Sieh auf der Karte nach schmutzigen Hexfeldern jenseits der Stege.",
+    "es": "Busca en el mapa hexágonos sucios más allá de los muelles.",
+    "fr": "Repère sur la carte les hexagones sales au-delà des quais.",
+    "ja": "地図で桟橋の先にある汚れたマスを探そう。",
+    "pt_BR": "Veja no mapa quais hexágonos ainda estão sujos além dos cais.",
+    "zh_CN": "在地图上找找码头外还没清理的六边格。"
+  },
+  "The terns are back. I had to count the lights twice.": {
+    "de": "Die Seeschwalben sind zurück. Ich musste die Lichter zweimal zählen.",
+    "es": "Han vuelto los charranes. Tuve que contar las luces dos veces.",
+    "fr": "Les sternes sont revenues. J'ai dû compter les lumières deux fois.",
+    "ja": "アジサシが帰ってきた。灯りを2回数えることになったよ。",
+    "pt_BR": "As andorinhas-do-mar voltaram. Tive que contar as luzes duas vezes.",
+    "zh_CN": "燕鸥回来了。害我把灯数了两遍。"
+  },
+  "Find 9 outer island keepsakes": {
+    "de": "Finde 9 Inselandenken",
+    "es": "Halla 9 recuerdos de las islas",
+    "fr": "Trouve 9 souvenirs au large",
+    "ja": "沖の島で思い出の品を9つ探す",
+    "pt_BR": "Ache 9 lembranças das ilhas",
+    "zh_CN": "在外岛找到 9 件纪念品"
+  },
+  "Clear near the bases from Coral Reach to Far Rig. Each island hides two keepsakes.": {
+    "de": "Räum von der Korallenbucht bis zur Fernen Plattform bei den Basen auf. Pro Insel gibt es zwei Andenken.",
+    "es": "Limpia junto a las bases del Canal de Coral a la Plataforma Lejana. Cada isla esconde dos recuerdos.",
+    "fr": "Déblaie près des bases de la Passe du Corail à la Plateforme du Large. Chaque île cache deux souvenirs.",
+    "ja": "サンゴの瀬から沖のリグまで、基地の周りをきれいにしよう。島ごとに2つずつあるよ。",
+    "pt_BR": "Limpe perto das bases do Canal dos Corais até a Plataforma Distante. Cada ilha esconde duas lembranças.",
+    "zh_CN": "从珊瑚水道到远海平台，清理各个基地的周边。每座岛都藏着两件纪念品。"
+  },
+  "A ticket punch and half a tuba. What a trip that must have been.": {
+    "de": "Eine Fahrkartenzange und eine halbe Tuba. Was für eine Fahrt das gewesen sein muss.",
+    "es": "Una perforadora de billetes y media tuba. Menudo viaje debió de ser.",
+    "fr": "Une pince à billets et la moitié d'un tuba. Ça a dû être un sacré voyage.",
+    "ja": "切符切りと半分のチューバ。どんな船旅だったんだろう。",
+    "pt_BR": "Um furador de bilhetes e meia tuba. Que viagem deve ter sido!",
+    "zh_CN": "一把检票钳，还有半个大号。那趟船上一定很热闹。"
+  },
+  "Clean 90% of Tidewell": {
+    "de": "Säubere 90 % von Tidewell",
+    "es": "Limpia el 90% de Tidewell",
+    "fr": "Nettoie 90 % de Tidewell",
+    "ja": "Tidewellの90%をきれいにする",
+    "pt_BR": "Limpe 90% de Tidewell",
+    "zh_CN": "把 Tidewell 清理到 90%"
+  },
+  "Tidewell to 90%": {
+    "de": "Tidewell zu 90 %",
+    "es": "Tidewell al 90%",
+    "fr": "Tidewell à 90 %",
+    "ja": "Tidewellを90%に",
+    "pt_BR": "Tidewell até 90%",
+    "zh_CN": "Tidewell 到 90%"
+  },
+  "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime.": {
+    "de": "Für mehr als 75 % Wiederherstellung auf Tidewell brauchst du das Kryo-Leuchtfeuer von Rime (25 %).",
+    "es": "Para restaurar más del 75% de Tidewell, consigue la Baliza criogénica al llegar al 25% en Rime.",
+    "fr": "Pour restaurer Tidewell au-delà de 75 %, obtiens la Balise cryo à 25 % sur Rime.",
+    "ja": "Tidewellの復元率を75%より上げるには、Rimeで25%に達してクライオビーコンを手に入れよう。",
+    "pt_BR": "Para restaurar mais de 75% de Tidewell, obtenha o Farol criogênico ao chegar a 25% em Rime.",
+    "zh_CN": "要让 Tidewell 的修复进度超过 75%，先在 Rime 达到 25%，拿到低温信标。"
+  },
+  "At low tide I can read the names on the hulls.": {
+    "de": "Bei Ebbe kann ich die Namen auf den Schiffsrümpfen lesen.",
+    "es": "Con la marea baja puedo leer los nombres en los cascos de los barcos.",
+    "fr": "À marée basse, je peux lire les noms sur les coques.",
+    "ja": "潮が引くと船の名前が読めるよ。",
+    "pt_BR": "Na maré baixa dá para ler os nomes nos cascos dos barcos.",
+    "zh_CN": "退潮时，船身上的名字都能看清。"
+  },
+  "To finish restoring Tidewell, get the Heat Core at 25% on Anvil.": {
+    "de": "Hol dir bei 25 % auf Anvil den Hitzekern, um Tidewell ganz wiederherzustellen.",
+    "es": "Para acabar de restaurar Tidewell, consigue el Núcleo térmico al llegar al 25% en Anvil.",
+    "fr": "Pour finir de restaurer Tidewell, obtiens le Cœur thermique à 25 % sur Anvil.",
+    "ja": "Tidewellの復元を終えるには、Anvilで25%に達してヒートコアを手に入れよう。",
+    "pt_BR": "Para terminar de restaurar Tidewell, obtenha o Núcleo térmico ao chegar a 25% em Anvil.",
+    "zh_CN": "要彻底修复 Tidewell，先在 Anvil 达到 25%，拿到热能核心。"
+  }
+}

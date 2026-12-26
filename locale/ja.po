@@ -22017,7 +22017,7 @@ msgstr "飾りを置く（{open_juno}）"
 msgid "Unlock an Heirloom"
 msgstr "家宝を解放する"
 
-#: data/goals.json:goals[late_garden_10].text
+#: data/goals.json:goals[late_garden_10].text data/planets/tidewell/route.json:goals[tw_g_decor_10].text data/planets/tidewell/route.json:goals[tw_g_decor_10].short
 msgid "Place 10 decorations"
 msgstr "飾りを10個置く"
 
@@ -41987,22 +41987,6 @@ msgstr "Rime行きのMk VIドライブを作る"
 msgid "The chart for Rime is in the dredger logs. The drive is yours to build when you want it."
 msgstr "Rimeへの星図は浚渫船の記録にあったよ。ドライブは好きなときに作ってね。"
 
-#: data/planets/tidewell/route.json:goals[tw_sea20].text
-msgid "Clean 20% of Tidewell"
-msgstr "Tidewellの20%をきれいにする"
-
-#: data/planets/tidewell/route.json:goals[tw_sea20].short
-msgid "Tidewell to 20%"
-msgstr "Tidewellを20%に"
-
-#: data/planets/tidewell/route.json:goals[tw_sea20].desc
-msgid "Clear marked hexes near any base. The crews you leave keep working."
-msgstr "どの基地の近くでも、印の付いたヘックスを片づけよう。残してきたクルーも働き続ける。"
-
-#: data/planets/tidewell/route.json:goals[tw_sea20].lines
-msgid "The mangrove roots are holding the mud, the way the radio said they would."
-msgstr "マングローブの根が泥を押さえている。無線が言っていたとおりだ。"
-
 #: data/planets/tidewell/route.json:goals[tw_pct30].text
 msgid "Clean 30% of Tidewell"
 msgstr "Tidewellの30%をきれいにする"
@@ -42011,13 +41995,65 @@ msgstr "Tidewellの30%をきれいにする"
 msgid "Tidewell to 30%"
 msgstr "Tidewellを30%に"
 
-#: data/planets/tidewell/route.json:goals[tw_pct30].desc
+#: data/planets/tidewell/route.json:goals[tw_pct30].desc data/planets/tidewell/route.json:goals[tw_pct30].why
 msgid "Clear marked hexes near any base. Robots at every base help too."
 msgstr "どの基地の近くでも、印の付いたヘックスを片づけよう。どの基地のロボットも手伝ってくれる。"
 
 #: data/planets/tidewell/route.json:goals[tw_pct30].lines
 msgid "The grey is going out of the water. My old harbour charts match it again."
 msgstr "水から灰色が消えていく。わたしの古い港の海図と、また同じになったよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_base_5].text data/planets/tidewell/route.json:goals[tw_g_base_5].short
+msgid "Saltpan Landing to level 5"
+msgstr "塩田の船着き場をレベル5に"
+
+#: data/planets/tidewell/route.json:goals[tw_g_base_5].desc data/planets/tidewell/route.json:goals[tw_g_base_5].why
+msgid "Upgrade the base at the workbench to open Garden Mode."
+msgstr "作業台で基地を強化してガーデンモードを開こう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_base_5].lines
+msgid "They left a gap in the rail for a bench. I know just the place."
+msgstr "手すりの間にベンチの場所が空けてある。どこか分かるよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_4].text data/planets/tidewell/route.json:goals[tw_g_left_4].short
+msgid "Find 4 outer island keepsakes"
+msgstr "沖の島で思い出の品を4つ探す"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_4].desc data/planets/tidewell/route.json:goals[tw_g_left_4].why
+msgid "Clear around bases from the Ore Barge onward. Ruth's three things count separately."
+msgstr "鉱石運搬船から先の基地の周りをきれいにしよう。ルースの品3つは別だよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_4].lines
+msgid "The post office is still one teapot short."
+msgstr "郵便局にはまだティーポットが一つ足りないね。"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].text
+msgid "Clean 40% of Tidewell"
+msgstr "Tidewellの40%をきれいにする"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].short
+msgid "Tidewell to 40%"
+msgstr "Tidewellを40%に"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].desc data/planets/tidewell/route.json:goals[tw_sea20].why
+msgid "Clear marked hexes near any base. The crews you leave keep working."
+msgstr "どの基地の近くでも、印の付いたヘックスを片づけよう。残してきたクルーも働き続ける。"
+
+#: data/planets/tidewell/route.json:goals[tw_sea20].lines
+msgid "The mangrove roots are holding the mud, the way the radio said they would."
+msgstr "マングローブの根が泥を押さえている。無線が言っていたとおりだ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredgers_6].text data/planets/tidewell/route.json:goals[tw_g_dredgers_6].short
+msgid "Run six Dredgers"
+msgstr "Dredgerを6台動かす"
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredgers_6].desc data/planets/tidewell/route.json:goals[tw_g_dredgers_6].why
+msgid "Build Dredgers at the Bot Bay. Spread them across the islands."
+msgstr "ボットベイでDredgerを作って、各島に配置しよう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredgers_6].lines
+msgid "Two Dredgers met under the barge. Both backed up to let the other through."
+msgstr "船の下でDredgerが2台出会った。お互いに道をゆずって、2台とも下がったよ。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].text
 msgid "Clean 50% of Tidewell"
@@ -42027,13 +42063,65 @@ msgstr "Tidewellの50%をきれいにする"
 msgid "Tidewell to 50%"
 msgstr "Tidewellを50%に"
 
-#: data/planets/tidewell/route.json:goals[tw_sea50].desc
+#: data/planets/tidewell/route.json:goals[tw_sea50].desc data/planets/tidewell/route.json:goals[tw_sea50].why
 msgid "Keep a crew and a Dredger at every base."
 msgstr "どの基地にもクルーとDredgerを置いておこう。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea50].lines
 msgid "Half of Tidewell, Lumi. There are fish under every pier now, and something bigger past the reef."
 msgstr "Tidewellの半分だよ、Lumi。今はどの桟橋の下にも魚がいる。サンゴ礁の向こうには、もっと大きい何かも。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_decor_10].desc data/planets/tidewell/route.json:goals[tw_g_decor_10].why
+msgid "Open Garden Mode with Juno. Put a bench by the sea."
+msgstr "Junoとガーデンモードを開こう。海辺にベンチを置いてみて。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_decor_10].lines
+msgid "The next ferry is years late. Give the passengers a seat."
+msgstr "次の船は何年も遅れてる。お客さんに座ってもらおう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].text
+msgid "Clean 60% of Tidewell"
+msgstr "Tidewellの60%をきれいにする"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].short
+msgid "Tidewell to 60%"
+msgstr "Tidewellを60%に"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].desc data/planets/tidewell/route.json:goals[tw_g_pct60].why
+msgid "Send a Dredger to a base with water left to clear."
+msgstr "まだ水が汚れている基地にDredgerを送ろう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct60].lines
+msgid "I can see the shadow of the ferry on the sand below."
+msgstr "底の砂に渡し船の影が見えるよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_crew_25].text data/planets/tidewell/route.json:goals[tw_g_crew_25].short
+msgid "Grow the crew to 25 robots"
+msgstr "クルーを25台に増やす"
+
+#: data/planets/tidewell/route.json:goals[tw_g_crew_25].desc data/planets/tidewell/route.json:goals[tw_g_crew_25].why
+msgid "Build at any Bot Bay. Robots on every island count."
+msgstr "どのボットベイで作ってもいいよ。全部の島のロボットが数に入る。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_crew_25].lines
+msgid "Two per island, and one to take the mail."
+msgstr "島に2台ずつ、あと1台は郵便係だね。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].text
+msgid "Clean 70% of Tidewell"
+msgstr "Tidewellの70%をきれいにする"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].short
+msgid "Tidewell to 70%"
+msgstr "Tidewellを70%に"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].desc data/planets/tidewell/route.json:goals[tw_g_pct70].why
+msgid "Check the map for dirty hexes beyond the piers."
+msgstr "地図で桟橋の先にある汚れたマスを探そう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct70].lines
+msgid "The terns are back. I had to count the lights twice."
+msgstr "アジサシが帰ってきた。灯りを2回数えることになったよ。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].text
 msgid "Clean 75% of Tidewell"
@@ -42043,13 +42131,41 @@ msgstr "Tidewellの75%をきれいにする"
 msgid "Tidewell to 75%"
 msgstr "Tidewellを75%に"
 
-#: data/planets/tidewell/route.json:goals[tw_sea75].desc
+#: data/planets/tidewell/route.json:goals[tw_sea75].desc data/planets/tidewell/route.json:goals[tw_sea75].why
 msgid "Follow the marker to the trash that is left. Most of it is in deep water."
 msgstr "マーカーをたどって、残ったゴミを片づけよう。ほとんどは深い水の中。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea75].lines
 msgid "Pim wrote that you could see a green sea from the hill. You can see it again."
 msgstr "丘から緑の海が見えたと、Pimは書いていた。今、また見えるよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_9].text data/planets/tidewell/route.json:goals[tw_g_left_9].short
+msgid "Find 9 outer island keepsakes"
+msgstr "沖の島で思い出の品を9つ探す"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_9].desc data/planets/tidewell/route.json:goals[tw_g_left_9].why
+msgid "Clear near the bases from Coral Reach to Far Rig. Each island hides two keepsakes."
+msgstr "サンゴの瀬から沖のリグまで、基地の周りをきれいにしよう。島ごとに2つずつあるよ。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_left_9].lines
+msgid "A ticket punch and half a tuba. What a trip that must have been."
+msgstr "切符切りと半分のチューバ。どんな船旅だったんだろう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].text
+msgid "Clean 90% of Tidewell"
+msgstr "Tidewellの90%をきれいにする"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].short
+msgid "Tidewell to 90%"
+msgstr "Tidewellを90%に"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].desc data/planets/tidewell/route.json:goals[tw_g_pct90].why
+msgid "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime."
+msgstr "Tidewellの復元率を75%より上げるには、Rimeで25%に達してクライオビーコンを手に入れよう。"
+
+#: data/planets/tidewell/route.json:goals[tw_g_pct90].lines
+msgid "At low tide I can read the names on the hulls."
+msgstr "潮が引くと船の名前が読めるよ。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].text
 msgid "Clean 100% of Tidewell"
@@ -42059,9 +42175,9 @@ msgstr "Tidewellの100%をきれいにする"
 msgid "Tidewell to 100%"
 msgstr "Tidewellを100%に"
 
-#: data/planets/tidewell/route.json:goals[tw_sea100].desc
-msgid "Clear every last hex. Then watch the tide come in."
-msgstr "最後のヘックスまで片づけよう。それから、潮が満ちるのを見よう。"
+#: data/planets/tidewell/route.json:goals[tw_sea100].desc data/planets/tidewell/route.json:goals[tw_sea100].why
+msgid "To finish restoring Tidewell, get the Heat Core at 25% on Anvil."
+msgstr "Tidewellの復元を終えるには、Anvilで25%に達してヒートコアを手に入れよう。"
 
 #: data/planets/tidewell/route.json:goals[tw_sea100].lines
 msgid "Nearly there. I want to see what this sea looks like with nothing left in it."
@@ -45337,6 +45453,15 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Clean 20% of Tidewell"
+#~ msgstr "Tidewellの20%をきれいにする"
+
+#~ msgid "Tidewell to 20%"
+#~ msgstr "Tidewellを20%に"
+
+#~ msgid "Clear every last hex. Then watch the tide come in."
+#~ msgstr "最後のヘックスまで片づけよう。それから、潮が満ちるのを見よう。"
 
 #~ msgid "I'll draw the light beside us on my map."
 #~ msgstr "マップのぼくらの横に灯りを描いておくね。"
