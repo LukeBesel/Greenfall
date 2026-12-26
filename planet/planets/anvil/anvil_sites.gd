@@ -520,6 +520,7 @@ static func lava_channel(kit: AnvilEnv, root: Node3D, pts: PackedVector3Array, w
 	mi.mesh = st.commit()
 	mi.material_override = lava
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_to_group("anvil_hot")  # animals keep off it (fauna/planets/anvil_life.gd)
 	root.add_child(mi)
 	banks.flush(root)
 
@@ -885,6 +886,8 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	pool.position = pool_c + Vector3(0, 0.1, 0)
 	pool.material_override = lava
 	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pool.set_meta("round", true)
+	pool.add_to_group("anvil_hot")
 	root.add_child(pool)
 	var sb := Batch.new()
 	for k: int in 9:

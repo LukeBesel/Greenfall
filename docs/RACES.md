@@ -27,7 +27,7 @@ without upgrades (25 Dec 2026):
 | Sandstorm Run (chased) | 40.1 s | 43 s |
 | Stone Arch Run (boat) | 59.8 s | 65 s |
 | Lost Buoys (boat) | 68.2 s | 80 s |
-| Grand Regatta (boat, stronger boost) | 111 to 135 s, 102.0 s with 1 Boost Cell, 98.2 s with 6 | 110 s |
+| Grand Regatta (boat, stronger boost) | 101.4 to 126 s, 95.6 s with 1 Boost Cell, 92.7 s with 6 | 101 s |
 | Ice Ring (sled) | 67.3 s, 63.0 s with sled 2 | 68 s |
 | Frost Flags | 82.3 s | 90 s |
 | Night Express (sled, chased) | 51.5 s | 53 s |
