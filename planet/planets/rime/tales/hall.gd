@@ -913,6 +913,7 @@ func _feast() -> void:
 	for m: ShaderMaterial in curtains:
 		(m.get_meta("node") as Node).queue_free()
 	await film.end()
+	await StoryScene.screen_free(self, world)  # Esc twice, and the pause menu is up by now
 	_busy = false
 	_guest_book()
 

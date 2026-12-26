@@ -24,10 +24,30 @@ class Card extends Objectives:
 		pass
 
 
+## The world's own screens (the map, the pause menu), and a paper that only remembers what it was given.
+class Screens extends Node:
+	var up: bool = false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
+class Paper extends DocumentView:
+	var shown: Array[Dictionary] = []
+
+	func show_doc(doc: Dictionary) -> void:
+		shown.append(doc)
+
+
 class World extends Node3D:
 	var patch: Node3D
 	var objectives: Objectives
 	var interactables: Interactables
+	var orbit: Screens
+	var doc_view: DocumentView
 
 
 var _old: Array
@@ -417,6 +437,32 @@ func test_the_lamps_the_table_and_the_book() -> void:
 	_load()
 	assert_not_null(hall._table, "the hall stays as it was left")
 	assert_eq(hall._table_words(), tr("read the guest book"))
+
+
+## Esc twice in the last scene: the second one opens the pause menu as the picture comes back, and the guest
+## book lay on top of it.
+func test_the_guest_book_waits_for_a_free_screen() -> void:
+	_open()
+	_to_board(8)
+	for i: int in Hall.LAMPS:
+		hall._light_lamp(i)
+	hall._tend()
+	var paper: Paper = autofree(Paper.new())
+	world.doc_view = paper
+	world.orbit = autofree(Screens.new())
+	var films := func() -> Array: return get_tree().get_nodes_in_group(StoryScene.FILMS)
+	hall._feast()
+	((films.call() as Array)[0] as Cine).skipped = true
+	await wait_until(func() -> bool: return hall.counted("rime_hall_feast") > 0, 5.0)
+	world.orbit.up = true
+	await wait_until(func() -> bool: return (films.call() as Array).is_empty(), 8.0)
+	await wait_process_frames(5)
+	assert_eq((films.call() as Array).size(), 0, "the film is over")
+	assert_eq(paper.shown.size(), 0, "no page on top of the menu")
+	world.orbit.up = false
+	await wait_until(func() -> bool: return paper.shown.size() == 1, 2.0)
+	assert_eq(paper.shown.size(), 1, "then the book lies open")
+	assert_false(hall._busy)
 
 
 # --- The card and the words -------------------------------------------------------------------------------

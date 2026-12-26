@@ -13,12 +13,32 @@ var _old: Array
 var _said: Array[String] = []
 
 
+## The world's own screens (the map, the pause menu), and a paper that only remembers what it was given.
+class Screens extends Node:
+	var up: bool = false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
+class Paper extends DocumentView:
+	var shown: Array[Dictionary] = []
+
+	func show_doc(doc: Dictionary) -> void:
+		shown.append(doc)
+
+
 ## The game round the band: only what it asks for.
 class World:
 	extends Node3D
 	var field: SphereField
 	var interactables := Interactables.new()
 	var patch := Node3D.new()
+	var orbit: Screens
+	var doc_view: DocumentView
 
 	func _init() -> void:
 		add_child(interactables)
@@ -391,6 +411,30 @@ func test_the_props_can_be_made() -> void:
 	for made: Node3D in [Props.stand(), Props.chair(), Props.gull(true), Props.bunting(PackedVector3Array([Vector3.ZERO, Vector3(1.5, 0, 0)]))]:
 		assert_not_null(made)
 		made.free()
+
+
+## The map's key just after E: the chair takes a second to turn, and its letter opened on top of the map.
+func test_the_letter_on_the_chair_waits_for_the_map_to_close() -> void:
+	var w := _island(4)
+	var band: Quay = await _band(w)
+	_clean(w, Band.peek()["stage"])
+	_find_all(w, band)
+	for n: int in 5:
+		_press(w, band._stand.global_position)
+	band.player.stop()
+	var paper: Paper = autofree(Paper.new())
+	w.doc_view = paper
+	w.orbit = autofree(Screens.new())
+	assert_true(_press(w, band._chair.global_position))
+	w.orbit.up = true
+	await wait_seconds(2.0)
+	assert_almost_eq(band._chair.rotation.y, PI, 0.001, "it is turned")
+	assert_eq(paper.shown.size(), 0, "no letter on top of the map")
+	w.orbit.up = false
+	await wait_until(func() -> bool: return paper.shown.size() == 1, 2.0)
+	assert_eq(paper.shown.size(), 1, "it comes after it")
+	assert_not_null(band._gull, "and so does the gull")
+	assert_false(band._turning)
 
 
 ## It stands beside the story: no card, no step and no share of the 100 % waits for it.

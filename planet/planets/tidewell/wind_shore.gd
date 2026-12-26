@@ -503,10 +503,10 @@ func _controls(on: bool) -> void:
 
 
 ## The map opens while Lumi is busy here, and it does not stop the game: his legs came back under it and
-## the letter lay on top. What is found is saved before this.
+## the letter lay on top. The same for Juno's pages and a flight. What is found is saved before this.
 func _screen_free() -> void:
-	while is_inside_tree() and (StoryScene.screen_over(run.world()) or StoryScene.busy(run.world())):
-		await get_tree().process_frame
+	while is_inside_tree() and (StoryScene.taken(run.world()) or run.mail._hopping()):
+		await StoryScene.frame(self)
 
 
 ## Each comes out of the sand in its own way.

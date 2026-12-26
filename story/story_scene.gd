@@ -72,6 +72,19 @@ static func juno_open(w: Node) -> bool:
 	return hub != null and hub.is_open
 
 
+## A menu, the map, one of Juno's pages or a film is up.
+static func taken(w: Node) -> bool:
+	return screen_over(w) or juno_open(w) or busy(w)
+
+
+## `await StoryScene.screen_free(self, world)` before a page that opens a while after the press, not on it.
+## The map or the pause menu may have come up meanwhile: the page lay on top, and putting it away let the
+## game run on under the menu.
+static func screen_free(n: Node, w: Node) -> void:
+	while n.is_inside_tree() and taken(w):
+		await frame(n)
+
+
 ## A press the world must not see behind a picture. Some come as actions.
 static func is_press(event: InputEvent) -> bool:
 	return (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventAction) and event.is_pressed()

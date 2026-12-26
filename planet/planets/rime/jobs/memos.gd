@@ -564,7 +564,7 @@ func _work_dial(key: float, delta: float) -> void:
 	elif _speed.x != 0.0:
 		(_desk["hand"] as Node3D).position = Props.strip_at(_channel())
 		(_desk["knob"] as Node3D).rotation.z = -_channel() * 0.12
-	_clear_s = _clear_s + delta if near >= 1.0 else 0.0
+	_clear_s = _clear_s + delta if near >= 1.0 and not StoryScene.taken(world) else 0.0  # no memo on top of the map
 	if _clear_s >= float(step["hold_s"]):
 		_clear_s = 0.0
 		_hear(best)
