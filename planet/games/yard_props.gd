@@ -151,8 +151,8 @@ static func bale(seed_: int) -> Node3D:
 	var b := _builder(6500 + seed_ % 6)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 91 + seed_ % 6
-	b.box("pad:#7d8687", BALE * 0.96, KitMesh.xf(Vector3.ZERO), 0.05)
-	var tints: Array = ["pad:#e8743b", "pad:#2f8f9d", "pad:#8a5a9e", "pad:#f1ead8", "pad:#c9a13b", "pad:#a9b3b7"]
+	b.box("pad:#565e60", BALE * 0.96, KitMesh.xf(Vector3.ZERO), 0.05)
+	var tints: Array = ["pad:#b5522a", "pad:#1f6673", "pad:#6a4479", "pad:#a89f88", "pad:#94742a", "pad:#6f787a"]
 	for i: int in 26:  # crushed pieces that show on its sides
 		var size := Vector3(rng.randf_range(0.16, 0.42), rng.randf_range(0.1, 0.24), BALE.z + rng.randf_range(-0.02, 0.03))
 		var at := Vector3(rng.randf_range(-0.5, 0.5) * (BALE.x - size.x), rng.randf_range(-0.5, 0.5) * (BALE.y - size.y), 0)

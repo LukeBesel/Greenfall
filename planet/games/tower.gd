@@ -105,7 +105,7 @@ func _swing(delta: float) -> void:
 	# The view: from behind the line, up with the tower.
 	var up: Vector3 = spot(0.0, AT_M).normalized()
 	var eye: Vector3 = spot(0.6, -VIEW_BACK_M) + up * maxf(2.6, _high - 0.2)
-	var at: Vector3 = spot(0.0, AT_M) + up * maxf(1.9, _high - 1.6)
+	var at: Vector3 = spot(0.0, AT_M) + up * maxf(1.6, _high - 2.7)
 	_view.global_transform = Transform3D(Basis.looking_at(at - eye, up), eye)
 
 
