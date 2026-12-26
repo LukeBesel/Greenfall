@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:34 UTC
+26 December 2026 · 12:37 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -135,5 +135,9 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G142 · aside-far-favour | `team/astra-aside-far-favour` | claimed | — | None, starting at `ad30057f6` | Test: a favour open at another base, none here | None |
 | G121 · place-chats-two | `team/astra-place-chats-two` | claimed | — | None, starting at `ad30057f6` | tests/test_place_chat_reader.gd stays green | None |
 | G133 · favour-rewards-seen | `team/astra-favour-rewards-seen` | claimed | — | None, starting at `ad30057f6` | A table of all favours | None |
+| G135 · missing-tests-two | `team/astra-missing-tests-two` | claimed | — | None, starting at `c388e5221` | Each test fails when its rule is broken: say how you checked that by reading | None |
+| G118 · wake-camera | `team/astra-wake-camera` | claimed | — | None, starting at `c388e5221` | A table with the clear distance; repairs in the data only | None |
+| G134 · favours-photo | `team/astra-favours-photo` | claimed | — | None, starting at `c388e5221` | Test: five planets, one finished each | None |
+| G125 · chapter-openers | `team/astra-chapter-openers` | claimed | — | None, starting at `c388e5221` | Six languages; route tests | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
