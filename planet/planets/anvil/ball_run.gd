@@ -752,7 +752,7 @@ func _finish() -> void:
 	_parade = 0.0
 	_painted = 0
 	var got: Array[String] = HubPlan.grant(GIFT, STATE)
-	EventBus.toast.emit(tr("All eight notes. The ball run plays its tune again.") + "  " + "  ".join(got), "reward")
+	EventBus.toast.emit(tr("All eight notes. The ball run plays its tune again.") + "  " + "  ".join(got), "goal")  # a "reward" line is never shown (Subtitles.CUT_KINDS)
 	Audio.play("fanfare", 1.0, -9.0)
 
 
