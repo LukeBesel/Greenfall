@@ -247,6 +247,17 @@ func test_every_mark_stands_plays_and_comes_back() -> void:
 		gut.p("%s: %.2f m above its base's zero" % [id, high])
 		assert_between(high, 0.3, 14.0, "%s: on a deck or a hill, not in the sea" % id)
 		assert_eq(_in_the_way(at), [], "%s: nothing stands there yet" % id)
+		if id == "tw_boot_slide":
+			# A base can be visible well before the director has room to play the moment.
+			# No extra boot may be counted and then lost when the first three launch.
+			CleanMarks.st()["top"] = mark.pct
+			CleanMarks.st()["wait"] = [id]
+			m._stand(mark)
+			assert_true(mark.standing)
+			assert_eq(use.prompt(at.origin), "")
+			use.try_use(at.origin)
+			assert_false(CleanMarks.state_of(id).has("sent"))
+			assert_eq(int(CleanMarks.state_of(id).get("used", 0)), 0)
 		if id == "tw_boot_home":
 			var post: CleanMark = m.marks["tw_boot_post"]
 			if not post.standing:

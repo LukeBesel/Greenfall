@@ -69,9 +69,10 @@ func _float_off(boot: Node3D) -> void:
 
 func play() -> void:
 	busy = true
-	state()["sent"] = FIRST
+	var total := sent()
+	state()["sent"] = total
 	for i: int in FIRST:
-		_count.text = str(i + 1)
+		_count.text = str(total - FIRST + i + 1)
 		await _launch()
 		await wait(0.5)
 	busy = false

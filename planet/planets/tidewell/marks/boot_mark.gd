@@ -90,7 +90,7 @@ func hang(n: Node3D, under: Node3D, xf: Transform3D = Transform3D.IDENTITY) -> N
 ## A small thing to do there, as often as one likes. state()["used"] counts.
 func toy(words: String, run: Callable, at: Vector3 = Vector3.ZERO) -> Node3D:
 	var go := func() -> void:
-		if busy:
+		if busy or not seen(id):
 			return
 		busy = true
 		state()["used"] = used() + 1
@@ -98,7 +98,7 @@ func toy(words: String, run: Callable, at: Vector3 = Vector3.ZERO) -> Node3D:
 		busy = false
 	# A callable reads the current binding, even if Lumi switched to mouse or pad here.
 	var prompt := func() -> String:
-		return "" if busy else words % Settings.glyph("interact")
+		return "" if busy or not seen(id) else words % Settings.glyph("interact")
 	return use_at(place.translated_local(at), prompt, go)
 
 
