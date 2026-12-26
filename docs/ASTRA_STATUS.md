@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:44 UTC
+26 December 2026 · 06:45 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -31,7 +31,7 @@
 | G50 · not-saved | `team/astra-not-saved` · [7a7f9b862](https://github.com/LukeBesel/Greenfall/commit/7a7f9b862c8b31e6de3b8a7aecdf954e43683e9e) | CODE READY | [#475](https://github.com/LukeBesel/Greenfall/pull/475) | Two readers checked eight options or unfinished actions and the separate old snapshot / Bay charge case against 50 source files. | No runner. Cold quit/load, planet switch, two-snapshot recovery, Godot import and graphics remain untested. | Claude owns saves. Start with Auto Collect and check the older-world Bot Bay receipt separately. |
 | G58 · juno-hints | `team/astra-juno-hints` · [941d565cf](https://github.com/LukeBesel/Greenfall/commit/941d565cfef5e3b74fd2006a95082aafadda7d40) | CODE READY | [#478](https://github.com/LukeBesel/Greenfall/pull/478) | Reviewed against sources, including G44's disc site and Rime corrections. 355 rows mapped, 188 missing prompts filled. 948 new and 114 reused localized values. Goal arrays unchanged. | No execution environment. Python words, Godot/GUT, real cue timing, text fit, quit/Continue, return and High/Low pictures overdue. | Consider Mk III override in GlimGuide. Retain #464 and #467 goal arrays when integrating. |
 | G51 · pause-safe | `team/astra-pause-safe` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each repair | None |
-| G52 · leaving-a-planet | `team/astra-leaving-a-planet` | claimed | — | None, starting at `2bfecae1e` | A list with file and line; a test for each repair | None |
+| G52 · leaving-a-planet | `team/astra-leaving-a-planet` · [ad64e0911](https://github.com/LukeBesel/Greenfall/commit/ad64e0911fb88178e47cad4f7760aaaf1ab2272c) | UNFINISHED | [#479](https://github.com/LukeBesel/Greenfall/pull/479) | Reviewed 201 source files for travel patterns. Data mirror 1/2/2 → 0/1/1 local, 2/3/3 global. Three regression tests written, helper calls checked. | Peer review of cues, import, GUT, live trip, quit/load and renderers. | None |
 | G44 · story-in-order | `team/astra-story-in-order` | claimed | — | None, starting at `2bfecae1e` | A list with file and line for each; plain mistakes repaired with translations | None |
 | G20 · favours-rime | `team/astra-favours-rime` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 | G19 · favours-tidewell | `team/astra-favours-tidewell` | claimed | — | None, starting at `2bfecae1e` | Each can be begun, left, saved in the middle and finished | None |
