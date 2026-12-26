@@ -106,7 +106,7 @@ On a copy of the Stack Works save, use `--walk-opening-drive=first --walk-openin
 
 At 116.8 minutes, 1,311 of 8,727 cells qualified. That leg included 14 new automatic orders and a 277.7-second wait while the reserve held. The 27th automatic worker arrived on the walk to the rocket. Lumi paid for Mk V at 117.2 minutes, visited Ochre for the first time and returned immediately. At 117.3 minutes the save had 1,333 qualifying cells and 43 workers. Their names, jobs, bases, slots, models and tiers matched at touchdown. The next prepaid Scoopie progressed from 33.33% at boarding to 41.11% once control returned. The line stayed on, and the reserve dropped back to 12,500 cubes and 300 Parts.
 
-The automated guide audit reported zero faults. The run used earned saves from separate processes and answered all 217 press cues on the final leg perfectly. Compare against the [active-time estimate](../PACING.md#estimated-active-minutes-to-leave-verdance) with a new player. The replay predates the Bot Bay preview and the new hiring directions. Check the optional second Scoopie prompt while the beam is pointing toward a dirty block. The text should name the Bot Bay and the Bay should select that hire.
+The automated guide audit reported zero faults. The run used earned saves from separate processes and answered all 217 press cues on the final leg perfectly. Compare against the [active-time estimate](../archive/PACING_2026-12-13.md#estimated-active-minutes-to-leave-verdance) with a new player. The replay predates the Bot Bay preview and the new hiring directions. Check the optional second Scoopie prompt while the beam is pointing toward a dirty block. The text should name the Bot Bay and the Bay should select that hire.
 
 Continuing with `--walk-opening-drive=return`, the crews reached 1,397 eligible blocks with nine personal sales still recorded. Juno named Bus Depot and Confirm selected it. At touchdown the line had produced two more workers, bringing the fleet to 45. A matching cleanup marker was 14 m from Lumi. The ground checks finished and the new save recorded 1,434 of 8,689 eligible blocks at 119.3 game minutes.
 
@@ -160,7 +160,7 @@ first cleanable block. The corrected run showed a fully visible marker
 
 ## The first survey on return
 
-Continue the [keyboard round trip](../PACING.md#one-priority-order-by-primary-click)
+Continue the [keyboard round trip](../archive/PACING_2026-12-13.md#one-priority-order-by-primary-click)
 with `--walk-opening-drive=return`, then use `yard` on a copy of that landing.
 For each further flight use `next`. These were headless 4× runs with a
 520 ms press response at 1440 × 900. Times below are game minutes.
@@ -426,7 +426,7 @@ minutes to 24 hours per stay at half rate. Closing the game earns nothing.
 
 ## A live ten-town survey from the Hill Tank
 
-Start with a copy of the paid [last side-town save](../PACING.md#finish-the-four-side-towns). Use the same profile and slot in a dedicated test directory. This run watches the regular crew, sales, yard keepers and Fabricator with Lumi standing at Tank Hill. It does not mark blocks, add money or grant tools.
+Start with a copy of the paid [last side-town save](../archive/PACING_2026-12-13.md#finish-the-four-side-towns). Use the same profile and slot in a dedicated test directory. This run watches the regular crew, sales, yard keepers and Fabricator with Lumi standing at Tank Hill. It does not mark blocks, add money or grant tools.
 
 ```sh
 godot --headless --path . --fixed-fps 30 --audio-driver Dummy --resolution 1280x720 -- \
@@ -572,7 +572,7 @@ Start from an earned copy after the sixth wake, with the upgraded Fabricator run
 godot --headless --fixed-fps 30 --path . -- --orbit --no-steam --no-intro --save-dir=qa_order --walk-opening --walk-opening-full --walk-opening-pad --walk-opening-rhythm --walk-opening-reaction-ms=320 --walk-opening-drive=first --walk-opening-fabricator --walk-opening-arms --walk-opening-priority --time-scale=1
 ```
 
-The 1× walk continued at 81.4 game minutes. The D-pad selected a Haul Bug ahead of the forecast Scoopie. The paid worker already in assembly finished first. The requested driver waited in SAVING for 145.9 game seconds. Assembly then charged 400 cubes and 40 Parts while keeping the Mk V budget available. Dibs-26 arrived at Garden Row in slot 26. The next automatic order was a Scoopie from the original mix of two cleaners to one driver. The 7% checkpoint still had Dibs-26 at Garden Row, carrying a bale. At 15%, Dibs-26 had hauled 47 bales. The line placed 14 paid orders during the drive leg and kept the drive funds available through every purchase. The [return save](../PACING.md#an-extra-driver-at-stack-works) kept the same worker, all six bases and the paid assembly.
+The 1× walk continued at 81.4 game minutes. The D-pad selected a Haul Bug ahead of the forecast Scoopie. The paid worker already in assembly finished first. The requested driver waited in SAVING for 145.9 game seconds. Assembly then charged 400 cubes and 40 Parts while keeping the Mk V budget available. Dibs-26 arrived at Garden Row in slot 26. The next automatic order was a Scoopie from the original mix of two cleaners to one driver. The 7% checkpoint still had Dibs-26 at Garden Row, carrying a bale. At 15%, Dibs-26 had hauled 47 bales. The line placed 14 paid orders during the drive leg and kept the drive funds available through every purchase. The [return save](../archive/PACING_2026-12-13.md#an-extra-driver-at-stack-works) kept the same worker, all six bases and the paid assembly.
 
 **Interrupted assembly.** A second, isolated Godot process loaded a copy of the same save at 6.61% progress on the prepaid driver. At 3× with no further input, wallet listeners saw no debit until the driver was delivered. The same named Haul Bug arrived at the same site and slot. The line spent 150 cubes and 30 Parts on the next Scoopie, preserving the drive reserve. The new Haul Bug had made a delivery after 159.5 game seconds from Continue. This checks simulation and persistence, independent of how fast a person plays.
 

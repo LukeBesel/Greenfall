@@ -1,0 +1,562 @@
+{
+ "Lean on a block of clear ice": {
+  "de": "Lehn dich an einen Block klares Eis",
+  "es": "Apóyate en un bloque de hielo claro",
+  "fr": "Appuie-toi sur un bloc de glace claire",
+  "ja": "透きとおった氷のかたまりにもたれる",
+  "pt_BR": "Encoste num bloco de gelo transparente",
+  "zh_CN": "靠在一块透明的冰上"
+ },
+ "Lean on the ice": {
+  "de": "Lehn dich ans Eis",
+  "es": "Apóyate en el hielo",
+  "fr": "Appuie-toi sur la glace",
+  "ja": "氷にもたれる",
+  "pt_BR": "Encoste no gelo",
+  "zh_CN": "靠在冰上"
+ },
+ "One stands by the trail at every base. Somebody's morning is still inside.": {
+  "de": "An jeder Basis steht einer am Weg. Darin steckt noch jemandes Morgen.",
+  "es": "Hay uno junto al sendero de cada base. Dentro sigue la mañana de alguien.",
+  "fr": "Il y en a un au bord du sentier de chaque base. Le matin de quelqu'un y est encore.",
+  "ja": "どの基地の道ばたにもひとつある。中には、誰かの朝がまだ残っている。",
+  "pt_BR": "Há um junto à trilha de cada base. A manhã de alguém ainda está lá dentro.",
+  "zh_CN": "每座基地的小路旁都有一块。里面还留着某个人的早晨。"
+ },
+ "Clean 15% of Rime": {
+  "de": "Säubere 15 % von Rime",
+  "es": "Limpia el 15% de Rime",
+  "fr": "Nettoie 15 % de Rime",
+  "ja": "Rimeの15%をきれいにする",
+  "pt_BR": "Limpe 15% de Rime",
+  "zh_CN": "把 Rime 清理到 15%"
+ },
+ "Rime to 15%": {
+  "de": "Rime zu 15 %",
+  "es": "Rime al 15%",
+  "fr": "Rime à 15 %",
+  "ja": "Rimeを15%に",
+  "pt_BR": "Rime até 15%",
+  "zh_CN": "Rime 到 15%"
+ },
+ "The snow has gone soft round the camps. You can hear it drip from the roofs.": {
+  "de": "Um die Lager herum ist der Schnee weich geworden. Man hört es von den Dächern tropfen.",
+  "es": "La nieve se ha ablandado alrededor de los campamentos. Se oye gotear de los tejados.",
+  "fr": "La neige a ramolli autour des camps. On l'entend goutter des toits.",
+  "ja": "キャンプのまわりの雪がやわらかくなった。屋根から落ちるしずくの音が聞こえる。",
+  "pt_BR": "A neve amoleceu em volta dos acampamentos. Dá para ouvir os telhados pingando.",
+  "zh_CN": "营地周围的雪变软了。能听见屋顶滴水的声音。"
+ },
+ "Straighten the Snowbot's scarf": {
+  "de": "Rück dem Schneebot den Schal zurecht",
+  "es": "Colócale la bufanda al Robonieve",
+  "fr": "Ajuste l'écharpe du Robot de neige",
+  "ja": "スノーボットのマフラーを直す",
+  "pt_BR": "Ajeite o cachecol do Robô de neve",
+  "zh_CN": "帮雪人机器人整理围巾"
+ },
+ "The Snowbot's scarf": {
+  "de": "Der Schal des Schneebots",
+  "es": "La bufanda del Robonieve",
+  "fr": "L'écharpe du Robot de neige",
+  "ja": "スノーボットのマフラー",
+  "pt_BR": "O cachecol do Robô de neve",
+  "zh_CN": "雪人机器人的围巾"
+ },
+ "Near Lantern Lake: a snowman with a robot inside. Or the other way round.": {
+  "de": "Beim Laternensee: ein Schneemann mit einem Roboter darin. Oder umgekehrt.",
+  "es": "Cerca del Lago de los Faroles: un muñeco de nieve con un robot dentro. O al revés.",
+  "fr": "Près du Lac des Lanternes : un bonhomme de neige avec un robot dedans. Ou l'inverse.",
+  "ja": "ランタン湖の近くに、中にロボットが入った雪だるまがいる。それとも逆かも。",
+  "pt_BR": "Perto do Lago das Lanternas: um boneco de neve com um robô dentro. Ou o contrário.",
+  "zh_CN": "灯笼湖附近有个雪人，里面藏着机器人。也可能正好反过来。"
+ },
+ "Eight roads open at once. Nobody has to wait behind the one in front.": {
+  "de": "Acht Wege gehen auf einmal auf. Niemand muss mehr hinter dem Vordermann warten.",
+  "es": "Ocho caminos abiertos a la vez. Nadie tiene que esperar detrás del de delante.",
+  "fr": "Huit routes ouvertes à la fois. Plus personne n'attend derrière celui de devant.",
+  "ja": "8本の道が一度に開く。前の1台を待たなくていい。",
+  "pt_BR": "Oito caminhos abertos de uma vez. Ninguém precisa esperar atrás do da frente.",
+  "zh_CN": "八条路同时打通。谁也不用跟在前面那台后头等。"
+ },
+ "Fetch six things the crew found": {
+  "de": "Hol sechs Dinge, die das Team fand",
+  "es": "Recoge seis cosas que halló el equipo",
+  "fr": "Récupère six trouvailles de l'équipe",
+  "ja": "クルーが見つけた物を6つ取りに行く",
+  "pt_BR": "Busque seis coisas que a equipe achou",
+  "zh_CN": "取回队伍发现的六件东西"
+ },
+ "Six crew finds": {
+  "de": "Sechs Funde des Teams",
+  "es": "Seis hallazgos del equipo",
+  "fr": "Six trouvailles d'équipe",
+  "ja": "クルーの発見 6つ",
+  "pt_BR": "Seis achados da equipe",
+  "zh_CN": "队伍的六件发现"
+ },
+ "A small orange flag stands by each one. They are very proud of the spoon.": {
+  "de": "Neben jedem steht eine kleine orange Fahne. Auf den Löffel sind sie sehr stolz.",
+  "es": "Hay una banderita naranja junto a cada una. Están muy orgullosos de la cuchara.",
+  "fr": "Un petit drapeau orange marque chacune. Ils sont très fiers de la cuillère.",
+  "ja": "それぞれのそばに小さなオレンジの旗が立っている。スプーンがいちばんの自慢らしい。",
+  "pt_BR": "Há uma bandeirinha laranja ao lado de cada uma. Eles têm muito orgulho da colher.",
+  "zh_CN": "每件东西旁边都插着一面橙色小旗。他们最得意的是那把勺子。"
+ },
+ "Clean 20% of Rime": {
+  "de": "Säubere 20 % von Rime",
+  "es": "Limpia el 20% de Rime",
+  "fr": "Nettoie 20 % de Rime",
+  "ja": "Rimeの20%をきれいにする",
+  "pt_BR": "Limpe 20% de Rime",
+  "zh_CN": "把 Rime 清理到 20%"
+ },
+ "Rime to 20%": {
+  "de": "Rime zu 20 %",
+  "es": "Rime al 20%",
+  "fr": "Rime à 20 %",
+  "ja": "Rimeを20%に",
+  "pt_BR": "Rime até 20%",
+  "zh_CN": "Rime 到 20%"
+ },
+ "A fifth of the moon. The old heat pipes tick again when the sun comes up.": {
+  "de": "Ein Fünftel des Mondes. Die alten Heizrohre ticken wieder, wenn die Sonne aufgeht.",
+  "es": "Una quinta parte de la luna. Los viejos tubos de calor crujen otra vez al salir el sol.",
+  "fr": "Un cinquième de la lune. Les vieux tuyaux cliquettent de nouveau au lever du soleil.",
+  "ja": "月の5分の1。日がのぼると、古い熱のパイプがまたコチコチ鳴る。",
+  "pt_BR": "Um quinto da lua. Os velhos canos de calor voltam a estalar quando o sol nasce.",
+  "zh_CN": "这颗卫星的五分之一。太阳升起时，旧热力管道又会滴答作响。"
+ },
+ "Photograph three kinds of animals": {
+  "de": "Fotografiere drei Tierarten",
+  "es": "Fotografía tres especies de animales",
+  "fr": "Photographie trois espèces d'animaux",
+  "ja": "3種類の動物を撮影する",
+  "pt_BR": "Fotografe três espécies de animais",
+  "zh_CN": "给三种动物拍照"
+ },
+ "Three animal photos": {
+  "de": "Drei Tierfotos",
+  "es": "Tres fotos de animales",
+  "fr": "Trois photos d'animaux",
+  "ja": "動物の写真 3種類",
+  "pt_BR": "Três fotos de animais",
+  "zh_CN": "三种动物的照片"
+ },
+ "Hares, foxes and penguins come to green ground. Photo Mode is with Juno.": {
+  "de": "Hasen, Füchse und Pinguine kommen auf grünen Boden. Den Fotomodus hat Juno.",
+  "es": "Liebres, zorros y pingüinos van al suelo verde. El modo foto lo tiene Juno.",
+  "fr": "Lièvres, renards et manchots viennent sur le sol vert. Juno a le mode photo.",
+  "ja": "緑の地面には、ウサギやキツネやペンギンがやって来る。フォトモードはJunoから。",
+  "pt_BR": "Lebres, raposas e pinguins vêm ao chão verde. O modo foto fica com o Juno.",
+  "zh_CN": "野兔、狐狸和企鹅会来到绿色的地面。拍照模式在 Juno 那里。"
+ },
+ "Wake one more base": {
+  "de": "Weck noch eine Basis",
+  "es": "Despierta una base más",
+  "fr": "Réveille encore une base",
+  "ja": "もうひとつ基地を目覚めさせる",
+  "pt_BR": "Acorde mais uma base",
+  "zh_CN": "再唤醒一座基地"
+ },
+ "One more base": {
+  "de": "Noch eine Basis",
+  "es": "Una base más",
+  "fr": "Encore une base",
+  "ja": "もうひとつの基地",
+  "pt_BR": "Mais uma base",
+  "zh_CN": "再来一座基地"
+ },
+ "Five are left on the rocket's list. The Mess Hall is the one with the soup.": {
+  "de": "Fünf stehen noch auf der Liste der Rakete. Die mit der Suppe ist die Kantine.",
+  "es": "Quedan cinco en la lista del cohete. El Comedor es la de la sopa.",
+  "fr": "Il en reste cinq sur la liste de la fusée. Celle avec la soupe, c'est le Réfectoire.",
+  "ja": "ロケットのリストには、あと5つ残っている。スープがあるのは食堂。",
+  "pt_BR": "Restam cinco na lista do foguete. A da sopa é o Refeitório.",
+  "zh_CN": "火箭的名单上还剩五座。有热汤的那座是食堂。"
+ },
+ "The first green shows through the white. The foxes have noticed.": {
+  "de": "Das erste Grün schaut durch das Weiß. Die Füchse haben es schon gemerkt.",
+  "es": "El primer verde asoma entre el blanco. Los zorros ya se han dado cuenta.",
+  "fr": "Le premier vert perce sous le blanc. Les renards l'ont remarqué.",
+  "ja": "白の中から、最初の緑が顔を出した。キツネたちはもう気づいている。",
+  "pt_BR": "O primeiro verde aparece no meio do branco. As raposas já perceberam.",
+  "zh_CN": "白色中露出了第一抹绿。狐狸们已经注意到了。"
+ },
+ "Play a song on the base radio": {
+  "de": "Spiel ein Lied im Basisradio",
+  "es": "Pon una canción en la radio de la base",
+  "fr": "Mets un morceau sur la radio de la base",
+  "ja": "基地のラジオで曲を流す",
+  "pt_BR": "Toque uma música no rádio da base",
+  "zh_CN": "用基地收音机放一首歌"
+ },
+ "Play a song": {
+  "de": "Spiel ein Lied",
+  "es": "Pon una canción",
+  "fr": "Mets un morceau",
+  "ja": "曲を流す",
+  "pt_BR": "Toque uma música",
+  "zh_CN": "放一首歌"
+ },
+ "It has been quiet here for so long. Music carries a long way over the ice.": {
+  "de": "Hier war es so lange still. Über das Eis trägt Musik sehr weit.",
+  "es": "Esto ha estado en silencio mucho tiempo. Sobre el hielo, la música llega lejos.",
+  "fr": "C'était silencieux depuis si longtemps. Sur la glace, la musique porte loin.",
+  "ja": "ここはずっと静かだった。氷の上では、音楽が遠くまで届く。",
+  "pt_BR": "Aqui ficou em silêncio por tanto tempo. Sobre o gelo, a música vai longe.",
+  "zh_CN": "这里安静了太久。在冰面上，音乐能传得很远。"
+ },
+ "Let 3,000 hexes grow lush": {
+  "de": "Lass 3.000 Hexfelder üppig werden",
+  "es": "Deja crecer 3.000 hexágonos frondosos",
+  "fr": "Laisse 3 000 hexagones devenir luxuriants",
+  "ja": "3,000ヘックスを「豊か」にする",
+  "pt_BR": "Deixe 3.000 hexágonos exuberantes",
+  "zh_CN": "让 3,000 个六角格变得茂盛"
+ },
+ "3,000 lush hexes": {
+  "de": "3.000 üppige Hexfelder",
+  "es": "3.000 hexágonos frondosos",
+  "fr": "3 000 hexagones luxuriants",
+  "ja": "豊かなヘックス 3,000個",
+  "pt_BR": "3.000 hexágonos exuberantes",
+  "zh_CN": "3,000 个茂盛六角格"
+ },
+ "Nobody has to plant them. Clean ground turns green by itself, even here.": {
+  "de": "Niemand muss sie bepflanzen. Sauberer Boden wird von selbst grün, sogar hier.",
+  "es": "Nadie tiene que plantarlos. El suelo limpio reverdece solo, incluso aquí.",
+  "fr": "Personne n'a à les planter. Un sol propre verdit tout seul, même ici.",
+  "ja": "誰も植えなくていい。きれいな地面は、ここでもひとりでに緑になる。",
+  "pt_BR": "Ninguém precisa plantar. O chão limpo fica verde sozinho, até aqui.",
+  "zh_CN": "不用谁去种。干净的地面会自己变绿，这里也一样。"
+ },
+ "Clean 40% of Rime": {
+  "de": "Säubere 40 % von Rime",
+  "es": "Limpia el 40% de Rime",
+  "fr": "Nettoie 40 % de Rime",
+  "ja": "Rimeの40%をきれいにする",
+  "pt_BR": "Limpe 40% de Rime",
+  "zh_CN": "把 Rime 清理到 40%"
+ },
+ "Rime to 40%": {
+  "de": "Rime zu 40 %",
+  "es": "Rime al 40%",
+  "fr": "Rime à 40 %",
+  "ja": "Rimeを40%に",
+  "pt_BR": "Rime até 40%",
+  "zh_CN": "Rime 到 40%"
+ },
+ "From the rocket you can see it now: a green belt that was not there.": {
+  "de": "Von der Rakete aus sieht man es jetzt: einen grünen Gürtel, den es nicht gab.",
+  "es": "Desde el cohete ya se ve: un cinturón verde que antes no estaba.",
+  "fr": "Depuis la fusée, ça se voit : une ceinture verte qui n'existait pas.",
+  "ja": "ロケットからもう見える。前にはなかった、緑の帯。",
+  "pt_BR": "Do foguete já dá para ver: um cinturão verde que não existia.",
+  "zh_CN": "现在从火箭上就能看到：一条从前没有的绿色地带。"
+ },
+ "Find six things people left behind": {
+  "de": "Finde sechs zurückgelassene Dinge",
+  "es": "Encuentra seis cosas olvidadas",
+  "fr": "Trouve six objets abandonnés",
+  "ja": "人々が残していった物を6つ見つける",
+  "pt_BR": "Encontre seis coisas deixadas para trás",
+  "zh_CN": "找到人们留下的六件东西"
+ },
+ "Things left behind": {
+  "de": "Zurückgelassene Dinge",
+  "es": "Cosas olvidadas",
+  "fr": "Objets abandonnés",
+  "ja": "残していった物",
+  "pt_BR": "Coisas deixadas para trás",
+  "zh_CN": "留下的东西"
+ },
+ "The later bases hide one each under the trash: a bell, a toast rack, a saw.": {
+  "de": "Jede spätere Basis hat eins unter dem Müll: Glocke, Toastständer, Säge.",
+  "es": "Cada base posterior esconde una bajo la basura: campanilla, tostador, sierra.",
+  "fr": "Les dernières bases en cachent un chacune sous les déchets : grelot, grille-pain, scie.",
+  "ja": "後の基地には、ゴミの下にひとつずつ隠れている。鈴、トースト立て、のこぎり。",
+  "pt_BR": "Cada base mais distante esconde uma debaixo do lixo: sininho, porta-torradas, serrote.",
+  "zh_CN": "后面的每座基地都在垃圾下藏着一件：铃铛、吐司架、锯子。"
+ },
+ "Upgrade the Frost Plow to Mk II": {
+  "de": "Rüste den Frost Plow auf Mk II auf",
+  "es": "Mejora el Frost Plow a Mk II",
+  "fr": "Améliore le Frost Plow en Mk II",
+  "ja": "Frost PlowをMk IIにアップグレードする",
+  "pt_BR": "Melhore o Frost Plow para Mk II",
+  "zh_CN": "把 Frost Plow 升级到 Mk II"
+ },
+ "Frost Plow to Mk II": {
+  "de": "Frost Plow auf Mk II",
+  "es": "Frost Plow a Mk II",
+  "fr": "Frost Plow en Mk II",
+  "ja": "Frost PlowをMk IIに",
+  "pt_BR": "Frost Plow para Mk II",
+  "zh_CN": "Frost Plow 升到 Mk II"
+ },
+ "Bot Bay, Models. One upgrade helps every Frost Plow.": {
+  "de": "Bot-Bucht, Modelle. Ein Upgrade hilft jedem Frost Plow.",
+  "es": "Bahía de robots, Modelos. Una mejora ayuda a todos los Frost Plows.",
+  "fr": "Baie à robots, Modèles. Une amélioration aide tous les Frost Plows.",
+  "ja": "ボットベイの「モデル」。一度の強化で、すべてのFrost Plowが良くなる。",
+  "pt_BR": "Baia de robôs, Modelos. Uma melhoria ajuda todos os Frost Plows.",
+  "zh_CN": "机器人舱，“型号”。升级一次，所有 Frost Plow 都受益。"
+ },
+ "Half of Rime. The crews have stopped asking when it gets warmer.": {
+  "de": "Halb Rime. Die Teams fragen nicht mehr, wann es wärmer wird.",
+  "es": "Medio Rime. Los equipos ya no preguntan cuándo hará más calor.",
+  "fr": "La moitié de Rime. Les équipes ne demandent plus quand il fera plus chaud.",
+  "ja": "Rimeの半分。「いつ暖かくなるの」と聞くクルーは、もういない。",
+  "pt_BR": "Metade de Rime. As equipes pararam de perguntar quando vai esquentar.",
+  "zh_CN": "Rime 的一半。队伍已经不再问什么时候会暖和了。"
+ },
+ "Put five things in a garden": {
+  "de": "Stell fünf Dinge in einen Garten",
+  "es": "Pon cinco cosas en un jardín",
+  "fr": "Pose cinq objets dans un jardin",
+  "ja": "庭に飾りを5つ置く",
+  "pt_BR": "Coloque cinco coisas num jardim",
+  "zh_CN": "在花园里放五件东西"
+ },
+ "Five garden things": {
+  "de": "Fünf Gartendinge",
+  "es": "Cinco cosas de jardín",
+  "fr": "Cinq objets de jardin",
+  "ja": "庭の飾り 5つ",
+  "pt_BR": "Cinco coisas de jardim",
+  "zh_CN": "五件花园摆设"
+ },
+ "Garden Mode is with Juno. A bench, a lamp, a planter: the frost won't mind.": {
+  "de": "Den Gartenmodus hat Juno. Bank, Lampe, Pflanzkübel: den Frost stört das nicht.",
+  "es": "El modo jardín lo tiene Juno. Banco, lámpara, macetero: a la helada le da igual.",
+  "fr": "Juno a le mode jardin. Un banc, une lampe, une jardinière : le gel s'en moque.",
+  "ja": "ガーデンモードはJunoから。ベンチ、ランプ、プランター。霜は気にしない。",
+  "pt_BR": "O modo jardim fica com o Juno. Banco, luminária, floreira: a geada não liga.",
+  "zh_CN": "花园模式在 Juno 那里。长椅、灯、花箱：霜冻不会介意的。"
+ },
+ "Study Cold-Hardy Plants": {
+  "de": "Erforsche „Kältefeste Pflanzen“",
+  "es": "Investiga Plantas resistentes al frío",
+  "fr": "Étudie les Plantes résistantes au froid",
+  "ja": "「寒さに強い植物」を研究する",
+  "pt_BR": "Pesquise Plantas resistentes ao frio",
+  "zh_CN": "研究“耐寒植物”"
+ },
+ "At the workbench, after Dune Fences. Ferns and mosses that like it cold.": {
+  "de": "An der Werkbank, nach „Dünenzäune“. Farne und Moose, die es gern kalt haben.",
+  "es": "En el banco de trabajo, tras Vallas de dunas. Helechos y musgos amigos del frío.",
+  "fr": "À l'établi, après les Clôtures de dunes. Des fougères et des mousses qui aiment le froid.",
+  "ja": "作業台で、「砂丘フェンス」の次に。寒いのが好きなシダとコケ。",
+  "pt_BR": "Na bancada, depois de Cercas de duna. Samambaias e musgos que gostam de frio.",
+  "zh_CN": "在工作台，排在“沙丘围栏”之后。喜欢寒冷的蕨类和苔藓。"
+ },
+ "Clean 60% of Rime": {
+  "de": "Säubere 60 % von Rime",
+  "es": "Limpia el 60% de Rime",
+  "fr": "Nettoie 60 % de Rime",
+  "ja": "Rimeの60%をきれいにする",
+  "pt_BR": "Limpe 60% de Rime",
+  "zh_CN": "把 Rime 清理到 60%"
+ },
+ "Rime to 60%": {
+  "de": "Rime zu 60 %",
+  "es": "Rime al 60%",
+  "fr": "Rime à 60 %",
+  "ja": "Rimeを60%に",
+  "pt_BR": "Rime até 60%",
+  "zh_CN": "Rime 到 60%"
+ },
+ "The pipes are warm to the touch again. The heat stays here this time.": {
+  "de": "Die Rohre fühlen sich wieder warm an. Diesmal bleibt die Wärme hier.",
+  "es": "Los tubos vuelven a estar tibios. Esta vez el calor se queda aquí.",
+  "fr": "Les tuyaux sont de nouveau tièdes. Cette fois, la chaleur reste ici.",
+  "ja": "パイプに触ると、またあたたかい。今度の熱は、ここに残る。",
+  "pt_BR": "Os canos estão mornos de novo. Desta vez o calor fica aqui.",
+  "zh_CN": "管道摸上去又是温的了。这一次，热量会留在这里。"
+ },
+ "Meet five kinds of animals": {
+  "de": "Triff fünf Tierarten",
+  "es": "Conoce cinco especies de animales",
+  "fr": "Rencontre cinq espèces d'animaux",
+  "ja": "5種類の動物に出会う",
+  "pt_BR": "Encontre cinco espécies de animais",
+  "zh_CN": "遇见五种动物"
+ },
+ "Five kinds of animals": {
+  "de": "Fünf Tierarten",
+  "es": "Cinco especies",
+  "fr": "Cinq espèces",
+  "ja": "動物 5種類",
+  "pt_BR": "Cinco espécies",
+  "zh_CN": "五种动物"
+ },
+ "They come where the ground is green. Reindeer come last. They like to be sure.": {
+  "de": "Sie kommen, wo der Boden grün ist. Rentiere zuletzt. Sie wollen sichergehen.",
+  "es": "Vienen donde el suelo está verde. Los renos, los últimos. Quieren estar seguros.",
+  "fr": "Ils viennent là où le sol est vert. Les rennes en dernier. Ils aiment être sûrs.",
+  "ja": "地面が緑になると、やって来る。最後に来るのはトナカイ。よく確かめたいらしい。",
+  "pt_BR": "Eles vêm onde o chão está verde. As renas por último. Gostam de ter certeza.",
+  "zh_CN": "哪里的地面绿了，它们就去哪里。驯鹿最后才来，它们喜欢先看个清楚。"
+ },
+ "See the low northern lights": {
+  "de": "Sieh dir das tiefe Nordlicht an",
+  "es": "Mira la aurora boreal baja",
+  "fr": "Observe l'aurore boréale basse",
+  "ja": "低いオーロラを見る",
+  "pt_BR": "Veja a aurora boreal baixa",
+  "zh_CN": "观看低空的极光"
+ },
+ "Northern lights": {
+  "de": "Nordlicht",
+  "es": "Aurora boreal",
+  "fr": "Aurore boréale",
+  "ja": "オーロラ",
+  "pt_BR": "Aurora boreal",
+  "zh_CN": "极光"
+ },
+ "They come on clear, dark nights. Even the robots stop and look up.": {
+  "de": "Es kommt in klaren, dunklen Nächten. Sogar die Roboter bleiben stehen und schauen hoch.",
+  "es": "Sale en las noches oscuras y despejadas. Hasta los robots se paran a mirar arriba.",
+  "fr": "Elle vient par les nuits noires sans nuages. Même les robots s'arrêtent pour la regarder.",
+  "ja": "晴れた暗い夜に現れる。ロボットたちも足を止めて見上げる。",
+  "pt_BR": "Ela vem nas noites escuras e limpas. Até os robôs param e olham para cima.",
+  "zh_CN": "它会在晴朗的黑夜出现。连机器人都会停下来抬头看。"
+ },
+ "Clean 70% of Rime": {
+  "de": "Säubere 70 % von Rime",
+  "es": "Limpia el 70% de Rime",
+  "fr": "Nettoie 70 % de Rime",
+  "ja": "Rimeの70%をきれいにする",
+  "pt_BR": "Limpe 70% de Rime",
+  "zh_CN": "把 Rime 清理到 70%"
+ },
+ "Rime to 70%": {
+  "de": "Rime zu 70 %",
+  "es": "Rime al 70%",
+  "fr": "Rime à 70 %",
+  "ja": "Rimeを70%に",
+  "pt_BR": "Rime até 70%",
+  "zh_CN": "Rime 到 70%"
+ },
+ "What is left lies between the bases. Follow the marker.": {
+  "de": "Was noch fehlt, liegt zwischen den Basen. Folge der Markierung.",
+  "es": "Lo que queda está entre las bases. Sigue el marcador.",
+  "fr": "Ce qui reste se trouve entre les bases. Suis le repère.",
+  "ja": "残りは基地と基地のあいだにある。マーカーをたどろう。",
+  "pt_BR": "O que falta está entre as bases. Siga o marcador.",
+  "zh_CN": "剩下的都在基地之间。跟着标记走。"
+ },
+ "Wake every base on Rime": {
+  "de": "Weck jede Basis auf Rime",
+  "es": "Despierta todas las bases de Rime",
+  "fr": "Réveille toutes les bases de Rime",
+  "ja": "Rimeの基地をすべて目覚めさせる",
+  "pt_BR": "Acorde todas as bases de Rime",
+  "zh_CN": "唤醒 Rime 的所有基地"
+ },
+ "Every base awake": {
+  "de": "Alle Basen wach",
+  "es": "Todas las bases",
+  "fr": "Toutes les bases",
+  "ja": "すべての基地",
+  "pt_BR": "Todas as bases",
+  "zh_CN": "所有基地"
+ },
+ "Sixteen in all. The last ones are small, far out and glad of a visit.": {
+  "de": "Sechzehn insgesamt. Die letzten sind klein, weit draußen und freuen sich über Besuch.",
+  "es": "Dieciséis en total. Las últimas son pequeñas, están lejos y agradecen la visita.",
+  "fr": "Seize en tout. Les dernières sont petites, loin de tout et contentes d'une visite.",
+  "ja": "全部で16。最後の基地は小さくて遠いけれど、訪ねるとよろこんでくれる。",
+  "pt_BR": "Dezesseis ao todo. As últimas são pequenas, ficam longe e gostam de visita.",
+  "zh_CN": "一共十六座。最后几座又小又远，很高兴有人来。"
+ },
+ "Clean 80% of Rime": {
+  "de": "Säubere 80 % von Rime",
+  "es": "Limpia el 80% de Rime",
+  "fr": "Nettoie 80 % de Rime",
+  "ja": "Rimeの80%をきれいにする",
+  "pt_BR": "Limpe 80% de Rime",
+  "zh_CN": "把 Rime 清理到 80%"
+ },
+ "Rime to 80%": {
+  "de": "Rime zu 80 %",
+  "es": "Rime al 80%",
+  "fr": "Rime à 80 %",
+  "ja": "Rimeを80%に",
+  "pt_BR": "Rime até 80%",
+  "zh_CN": "Rime 到 80%"
+ },
+ "Four fifths of the moon. At night the ice creaks. It is only stretching.": {
+  "de": "Vier Fünftel des Mondes. Nachts knarrt das Eis. Es streckt sich nur.",
+  "es": "Cuatro quintas partes de la luna. De noche cruje el hielo. Solo se está estirando.",
+  "fr": "Quatre cinquièmes de la lune. La nuit, la glace craque. Elle s'étire, c'est tout.",
+  "ja": "月の5分の4。夜になると氷がきしむ。のびをしているだけ。",
+  "pt_BR": "Quatro quintos da lua. À noite o gelo estala. Só está se espreguiçando.",
+  "zh_CN": "这颗卫星的五分之四。夜里冰会吱嘎作响，它只是在舒展身子。"
+ },
+ "Clean 90% of Rime": {
+  "de": "Säubere 90 % von Rime",
+  "es": "Limpia el 90% de Rime",
+  "fr": "Nettoie 90 % de Rime",
+  "ja": "Rimeの90%をきれいにする",
+  "pt_BR": "Limpe 90% de Rime",
+  "zh_CN": "把 Rime 清理到 90%"
+ },
+ "Rime to 90%": {
+  "de": "Rime zu 90 %",
+  "es": "Rime al 90%",
+  "fr": "Rime à 90 %",
+  "ja": "Rimeを90%に",
+  "pt_BR": "Rime até 90%",
+  "zh_CN": "Rime 到 90%"
+ },
+ "Past 80%, Rime needs the Heat Core. It is found on Anvil.": {
+  "de": "Über 80 % hinaus braucht Rime den Hitzekern. Den gibt es auf Anvil.",
+  "es": "Para pasar del 80%, Rime necesita el Núcleo térmico. Está en Anvil.",
+  "fr": "Au-delà de 80 %, Rime a besoin du Cœur thermique. Il se trouve sur Anvil.",
+  "ja": "80%から先へ進むには、ヒートコアがいる。Anvilで見つかる。",
+  "pt_BR": "Para passar de 80%, Rime precisa do Núcleo térmico. Ele fica em Anvil.",
+  "zh_CN": "超过 80% 之后，Rime 需要热能核心。它在 Anvil 上。"
+ },
+ "Study Heat Pumps": {
+  "de": "Erforsche „Wärmepumpen“",
+  "es": "Investiga Bombas de calor",
+  "fr": "Étudie les Pompes à chaleur",
+  "ja": "「ヒートポンプ」を研究する",
+  "pt_BR": "Pesquise Bombas de calor",
+  "zh_CN": "研究“热泵”"
+ },
+ "Rime's heat was sold once. This is how to bring it back, a little at a time.": {
+  "de": "Rimes Wärme wurde einst verkauft. So holen wir sie nach und nach zurück.",
+  "es": "El calor de Rime se vendió una vez. Así se recupera, poco a poco.",
+  "fr": "On a vendu la chaleur de Rime, autrefois. Voilà comment la ramener, peu à peu.",
+  "ja": "Rimeの熱は、昔売られてしまった。少しずつ取り戻すための方法。",
+  "pt_BR": "O calor de Rime foi vendido um dia. É assim que ele volta, aos poucos.",
+  "zh_CN": "Rime 的热量曾经被卖掉。这就是一点一点把它带回来的办法。"
+ },
+ "Clean all of Rime": {
+  "de": "Säubere ganz Rime",
+  "es": "Limpia todo Rime",
+  "fr": "Nettoie tout Rime",
+  "ja": "Rimeをすべてきれいにする",
+  "pt_BR": "Limpe Rime inteiro",
+  "zh_CN": "把 Rime 全部清理干净"
+ },
+ "Rime to 100%": {
+  "de": "Rime zu 100 %",
+  "es": "Rime al 100%",
+  "fr": "Rime à 100 %",
+  "ja": "Rimeを100%に",
+  "pt_BR": "Rime até 100%",
+  "zh_CN": "Rime 到 100%"
+ },
+ "The last of the ice. The whole crew wants to be there when it goes.": {
+  "de": "Das letzte Eis. Das ganze Team will dabei sein, wenn es verschwindet.",
+  "es": "El último hielo. Todo el equipo quiere estar ahí cuando se vaya.",
+  "fr": "La dernière glace. Toute l'équipe veut être là quand elle partira.",
+  "ja": "最後の氷。とけるところを、クルーのみんなが見たがっている。",
+  "pt_BR": "O último gelo. A equipe inteira quer estar lá quando ele for embora.",
+  "zh_CN": "最后的冰。整支队伍都想亲眼看着它消失。"
+ }
+}
