@@ -5,6 +5,46 @@
   "react_gap_s": 360,
   "quiet_s": 4.0,
   "retry_s": 90,
+  "_weather_note": "One thought or remark for the current spell, once per save. Kept out of the ordinary draw. Sandstorm Run owns race_storm and keeps it silent.",
+  "weather": {
+    "verdance": {
+      "dust_wind": {"lumi": "I just swept that particular bit of dust."},
+      "ground_mist": {"lumi": "Good thing I know where the ground is."},
+      "rain_breath": {"juno": "The ground just let out a long sigh."},
+      "seed_drift": {"lumi": "Nearly counted that seed twice."},
+      "night_mist": {"juno": "The fog left the lights on for us."}
+    },
+    "ochre": {
+      "sand_drift": {"lumi": "Sand in the sealed compartment. Again."},
+      "race_storm": {},
+      "gold_dust": {"juno": "Same dust. Much better lighting."},
+      "heat_still": {"lumi": "I can hear my fan thinking about it."},
+      "star_dust": {"juno": "A star just landed on my visor."},
+      "first_rain": {"lumi": "Rain. Today's date gets a star."},
+      "rain_scent": {"lumi": "I'd keep a jar of that smell."}
+    },
+    "tidewell": {
+      "sea_fog": {"juno": "I can see all the way to you."},
+      "rain_mist": {"lumi": "The rain's going back up."},
+      "sea_breeze": {"lumi": "Salt on both sides of the glass now."},
+      "silver_haze": {"juno": "Where did the sea end again?"},
+      "sea_glow": {"lumi": "Someone left the sea on."}
+    },
+    "rime": {
+      "ice_fog": {"lumi": "The fog's freezing to my face."},
+      "blowing_snow": {"juno": "I thought snow went down."},
+      "diamond_dust": {"lumi": "Six corners on that one."},
+      "diamond_dusk": {"juno": "All that sky in one bit of ice."},
+      "aurora_night": {"lumi": "I keep forgetting to blink."}
+    },
+    "anvil": {
+      "ash_fall": {"lumi": "One flake missed me."},
+      "ember_night": {"juno": "Fireflies would be a lot cooler."},
+      "ground_steam": {"lumi": "The floor's boiling the rain."},
+      "clear_wind": {"juno": "Seeds. I was expecting soot."},
+      "copper_dusk": {"lumi": "Even the air looks like copper."}
+    }
+  },
   "moments": [
     {"id": "nine_lefts", "when": ["juno"], "first": true, "beats": [{"lumi": "Nine boots so far. All left."}, {"juno": "So the right ones got away."}, {"lumi": "Good for them."}]},
     {"id": "cleaner", "when": ["juno", "plastic"], "first": true, "beats": [{"juno": "Someone threw away eleven bottles of cleaner."}, {"lumi": "Empty?"}, {"juno": "Full."}, {"lumi": "That explains a lot."}]},
