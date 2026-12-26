@@ -70,6 +70,16 @@ static func _own_meshes(root: Node3D) -> Array[WeakRef]:
 	return out
 
 
+## What has not gone, and how often something else holds it.
+static func _left(meshes: Array[WeakRef]) -> Array[String]:
+	var out: Array[String] = []
+	for w: WeakRef in meshes:
+		var m: Resource = w.get_ref()
+		if m != null:
+			out.append("%s, held %d times" % [m.get_class(), m.get_reference_count() - 1])
+	return out
+
+
 ## Frees a piece: none of its nodes and none of its own meshes may stay. loose: the loose nodes there were
 ## before it.
 func _goes(root: Node3D, loose: int) -> void:
@@ -81,7 +91,8 @@ func _goes(root: Node3D, loose: int) -> void:
 	assert_gt(meshes.size(), 0, nm + " has a mesh of its own")
 	root.free()
 	assert_eq(nodes.filter(func(id: int) -> bool: return is_instance_id_valid(id)).size(), 0, nm + ": no node is left")
-	assert_eq(meshes.filter(func(m: WeakRef) -> bool: return m.get_ref() != null).size(), 0, nm + ": no mesh is left")
+	var left: Array[String] = _left(meshes)
+	assert_eq(left.size(), 0, "%s: no mesh is left %s" % [nm, left])
 	assert_eq(_orphans(), loose, nm + ": no loose node is left")
 
 
@@ -319,6 +330,49 @@ func test_wound_clocks_all_say_the_same() -> void:
 	assert_engine_error_count(0)
 
 
+## The blades of grass under root.
+static func _blade_count(root: Node3D) -> int:
+	var out: int = 0
+	for n: Node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		out += (n as MultiMeshInstance3D).multimesh.instance_count
+	return out
+
+
+## A node with the game's laid grass on it, or with an empty MultiMesh that no code of the game has seen.
+static func _grass(laid: bool) -> Node3D:
+	var root := Node3D.new()
+	var grass: MultiMeshInstance3D = Water._blades(0) if laid else MultiMeshInstance3D.new()
+	if not laid:
+		grass.multimesh = MultiMesh.new()
+	root.add_child(grass)
+	return root
+
+
+## Laid grass whose blades are counted in the function that frees it: what is left while that still runs.
+func _left_when_counted_here() -> Array[String]:
+	var root: Node3D = _grass(true)
+	for n: Node in root.find_children("*", "MultiMeshInstance3D", true, false):
+		assert_eq((n as MultiMeshInstance3D).multimesh.instance_count, 90)
+	var held: Array[WeakRef] = _own_meshes(root)
+	root.free()
+	return _left(held)
+
+
+## Step by step, so that a failure says who holds the grass: the engine (the first), the game (the second) or
+## the counting (the third). The last way is only written down.
+func test_laid_grass_is_gone_once_freed() -> void:
+	for way: String in ["empty", "laid", "laid and counted"]:
+		var root: Node3D = _grass(way != "empty")
+		if way == "laid and counted":
+			assert_eq(_blade_count(root), 90, way)
+		var held: Array[WeakRef] = _own_meshes(root)
+		assert_eq(held.size(), 1, way + ": it has one mesh of its own")
+		root.free()
+		var left: Array[String] = _left(held)
+		assert_eq(left.size(), 0, "%s: gone once freed %s" % [way, left])
+	gut.p("laid, and counted where it is freed: left %s" % [_left_when_counted_here()])
+
+
 func test_what_lies_flat_goes_on_below_the_ground() -> void:
 	for kind: String in ["turf", "valves", "moorings"]:
 		for index: int in 3:
@@ -328,10 +382,7 @@ func test_what_lies_flat_goes_on_below_the_ground() -> void:
 				var root := Node3D.new()
 				var b: KitMesh.Builder = _builder(index)
 				Water.spot(root, b, kind, index, done)
-				var blades: Array[Node] = root.find_children("*", "MultiMeshInstance3D", true, false)
-				assert_eq(blades.size(), 1 if kind == "turf" and done else 0, kind + ": grass stands only on laid turf")
-				for n: Node in blades:
-					assert_eq((n as MultiMeshInstance3D).multimesh.instance_count, 90)
+				assert_eq(_blade_count(root), 90 if kind == "turf" and done else 0, kind + ": grass stands only on laid turf")
 				tris.append(b.tri_count())
 				_checked(root, loose, b, "%s%d%s" % [kind, index, "Done" if done else ""], -0.5, -0.25)
 			assert_ne(tris[0], tris[1], kind + " looks different when it is done")
