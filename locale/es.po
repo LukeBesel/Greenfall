@@ -211,7 +211,7 @@ msgstr "Abrir Juno"
 msgid "Goals"
 msgstr "Objetivos"
 
-#: autoload/Settings.gd:24 ui/globe_view.gd:232 ui/juno_hub.gd:21
+#: autoload/Settings.gd:24 ui/globe_view.gd:239 ui/juno_hub.gd:21
 #: ui/mouse_bar.gd:13
 msgid "Map"
 msgstr "Mapa"
@@ -843,13 +843,13 @@ msgstr "JUNTOS FLORECEMOS"
 msgid "LIGHT  WATER  LIFE"
 msgstr "LUZ  AGUA  VIDA"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Base %d"
 
-#: planet/orbit_layers.gd:362
+#: planet/orbit_layers.gd:366
 msgid "Press  {open_globe}  to see how much of the planet is clean"
 msgstr "Pulsa  {open_globe}  para ver cuánto del planeta está limpio"
 
@@ -2149,7 +2149,11 @@ msgstr ""
 "\n"
 "Noche 1307. Tren a medio formar. Me ordenan quedarme en la mesa y contar. Aún saco la locomotora y la traigo de vuelta, para que las ruedas sigan redondas. Para quien encuentre esto: tierra, agua, plantones, vidrio. Gracias."
 
-#: planet/planets/anvil/fun/bowling_lane.gd:773 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling.gd:24
+msgid "Move to aim, step back for power"
+msgstr "Muévete para apuntar, retrocede para más fuerza"
+
+#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:559
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -2161,8 +2165,8 @@ msgstr "{interact}  [k]/ Esc  [/k]cerrar"
 
 #: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:142
 #: tools/ui_audit_run.gd:496 ui/close_button.gd:40 ui/document_view.gd:58
-#: ui/document_view.gd:135 ui/globe_view.gd:378 ui/juno_hub.gd:542
-#: ui/juno_hub.gd:543 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
+#: ui/document_view.gd:135 ui/globe_view.gd:385 ui/juno_hub.gd:567
+#: ui/juno_hub.gd:568 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
 #: ui/profile_picker.gd:430 ui/rocket_picker.gd:104 ui/telescope_view.gd:393
 #: ui/tunes_picker.gd:352 ui/version_choice.gd:22
 msgid "Close"
@@ -5699,6 +5703,122 @@ msgstr "Grabado en la base: RUTH, LUZ DE LAS SALINAS. DEJADLA ENCENDIDA, POR FAV
 msgid "Ruth's lantern is home, and it is lit. You can see it from the water."
 msgstr "El farol de Ruth está en casa, y encendido. Se ve desde el agua."
 
+#: planet/planets/tidewell/marks/tw_boot_chart.gd:23
+msgid "%s   send both boots off"
+msgstr "%s   soltar las dos botas"
+
+#: planet/planets/tidewell/marks/tw_boot_crate.gd:24
+msgid "%s   knock on the crate"
+msgstr "%s   dar golpecitos en la caja"
+
+#: planet/planets/tidewell/marks/tw_boot_home.gd:26
+msgid "%s   watch the pair"
+msgstr "%s   mirar el par de botas"
+
+#: planet/planets/tidewell/marks/tw_boot_home.gd:67
+msgid "Two boots and a clean sea. There is no hurry."
+msgstr "Dos botas y un mar limpio. No hay prisa."
+
+#: planet/planets/tidewell/marks/tw_boot_mat.gd:23
+msgid "%s   try the boot on"
+msgstr "%s   probarte la bota"
+
+#: planet/planets/tidewell/marks/tw_boot_mat.gd:57
+msgid "Much too big. But there are two of them now!"
+msgstr "Demasiado grandes. ¡Pero ahora son dos!"
+
+#: planet/planets/tidewell/marks/tw_boot_mat.gd:59
+msgid "Much too big. And only one of them."
+msgstr "Demasiado grande. Y solo hay una."
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:21
+msgid "%s   look into the boots"
+msgstr "%s   mirar dentro de las botas"
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:71
+msgid "Straw, a white feather, and a very good view."
+msgstr "Paja, una pluma blanca y muy buenas vistas."
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:73
+msgid "Straw to the toe. Somebody likes it warm."
+msgstr "Paja hasta la punta. A alguien le gusta estar calentito."
+
+#: planet/planets/tidewell/marks/tw_boot_nests.gd:75
+msgid "Half a shell. Somebody has already moved out."
+msgstr "Medio cascarón. Alguien ya se ha mudado."
+
+#: planet/planets/tidewell/marks/tw_boot_post.gd:25
+msgid "%s   turn the boot"
+msgstr "%s   girar la bota"
+
+#: planet/planets/tidewell/marks/tw_boot_shelf.gd:17
+msgid "TAKE A PAIR, BRING A PAIR"
+msgstr "LLÉVATE UN PAR, TRAE UN PAR"
+
+#: planet/planets/tidewell/marks/tw_boot_shelf.gd:24
+msgid "%s   tidy the shelf"
+msgstr "%s   ordenar el estante"
+
+#: planet/planets/tidewell/marks/tw_boot_slide.gd:22
+msgid "%s   send a boot off"
+msgstr "%s   soltar una bota al mar"
+
+#: planet/planets/tidewell/marks/tw_boot_tree.gd:23
+msgid "%s   shake the boot tree"
+msgstr "%s   sacudir el árbol de botas"
+
+#: planet/planets/tidewell/marks/tw_boot_vane.gd:23
+msgid "%s   spin the boot"
+msgstr "%s   hacer girar la bota"
+
+#: planet/planets/tidewell/marks/tw_every_size.gd:26
+msgid "%s   try your size"
+msgstr "%s   probarte tu talla"
+
+#: planet/planets/tidewell/marks/tw_every_size.gd:65
+msgid "The second pair is your size. The last one fits nobody yet."
+msgstr "El segundo par es de tu talla. El último todavía no le vale a nadie."
+
+#: planet/planets/tidewell/marks/tw_first_pair.gd:22
+msgid "%s   click the heels"
+msgstr "%s   dar un taconazo"
+
+#: planet/planets/tidewell/marks/tw_left_pegs.gd:26
+msgid "%s   count the boots"
+msgstr "%s   contar las botas"
+
+#: planet/planets/tidewell/marks/tw_left_pegs.gd:67
+msgid "Five left ones and five right ones. Nobody has to hop home."
+msgstr "Cinco izquierdas y cinco derechas. Nadie tiene que volver a casa a la pata coja."
+
+#: planet/planets/tidewell/marks/tw_left_pegs.gd:69
+msgid "Left, left, left, left and left."
+msgstr "Izquierda, izquierda, izquierda, izquierda e izquierda."
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:21
+msgid "%s   look into the boot"
+msgstr "%s   mirar dentro de la bota"
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:65
+msgid "Rain so far: half a boot."
+msgstr "Lluvia hasta ahora: media bota."
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:67
+msgid "Rain so far: a third of a boot. Somebody was thirsty."
+msgstr "Lluvia hasta ahora: un tercio de bota. Alguien tenía sed."
+
+#: planet/planets/tidewell/marks/tw_rain_boot.gd:69
+msgid "Rain so far: one boot. There is a hole near the top, so it is never two."
+msgstr "Lluvia hasta ahora: una bota. Tiene un agujero arriba, así que nunca llegan a ser dos."
+
+#: planet/planets/tidewell/marks/tw_right_boots.gd:28
+msgid "%s   knock on the boards"
+msgstr "%s   dar golpecitos en las tablas"
+
+#: planet/planets/tidewell/marks/tw_right_boots.gd:80
+msgid "Right, right, right, and so on."
+msgstr "Derecha, derecha, derecha, y así todas."
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "Puerta %d / %d"
@@ -6021,7 +6141,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormida: %d de %d hexágonos limpios"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
+#: ui/globe_view.gd:903 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpias"
 
@@ -6085,7 +6205,7 @@ msgstr "PRÓXIMA PARADA"
 msgid "Upgrade the rocket first"
 msgstr "Primero mejora el cohete"
 
-#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:613 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:620 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "Lugar: %s"
 
@@ -6267,31 +6387,31 @@ msgstr "Las semillas necesitan tierra, no carretera ni plataforma. Prueba en los
 msgid "Seeds need soil, not road or the pad."
 msgstr "Las semillas necesitan tierra, no carretera ni plataforma."
 
-#: player/patch.gd:1446
+#: player/patch.gd:1452
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Tu cofre está vacío. Recoge antes algo de basura."
 
-#: player/patch.gd:1508 ui/objective_card.gd:874
+#: player/patch.gd:1515 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "PACA PERFECTA  %s"
 
-#: player/patch.gd:1510
+#: player/patch.gd:1517
 msgid "OVERSTUFFED  %s"
 msgstr "REPLETA  %s"
 
-#: player/patch.gd:1512
+#: player/patch.gd:1519
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1516 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1523 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "RACHA"
 
-#: player/patch.gd:1517 ui/lens_overlay.gd:72
+#: player/patch.gd:1524 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "PACA LISTA"
 
-#: player/patch.gd:1756
+#: player/patch.gd:1763
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -6453,7 +6573,7 @@ msgstr "Bloqueado · investigación %s"
 
 #: robots/fleet.gd:162 robots/fabricator/bot_fabricator.gd:1018 robots/fabricator/bot_fabricator.gd:1048
 #: robots/fabricator/bot_fabricator.gd:1087 robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136
-#: robots/sphere/sphere_fleet.gd:134 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
+#: robots/sphere/sphere_fleet.gd:135 tools/audit_fabricator.gd:492 tools/audit_fabricator.gd:502
 #: ui/bench_bots.gd:681 ui/bench_bots.gd:732 ui/fabricator_panel.gd:270
 #: ui/fabricator_panel.gd:441
 msgid "No room for more robots."
@@ -6470,7 +6590,7 @@ msgstr "Faltan piezas"
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: robots/fleet.gd:167 robots/fleet.gd:254 robots/water_net.gd:149
 #: systems/research.gd:261 systems/robot_builder.gd:365 systems/robot_builder.gd:417
-#: ui/bench_bots.gd:406 ui/globe_view.gd:771
+#: ui/bench_bots.gd:406 ui/globe_view.gd:778
 msgid "Not enough %s"
 msgstr "Necesitas más %s"
 
@@ -6873,13 +6993,13 @@ msgstr "%s · Enviar el robot más cercano"
 msgid "%s · Next job"
 msgstr "%s · Siguiente tarea"
 
-#: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:868 ui/globe_view.gd:879
-#: ui/globe_view.gd:889 ui/goals_page.gd:509 ui/system_map.gd:733
+#: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:875 ui/globe_view.gd:886
+#: ui/globe_view.gd:896 ui/goals_page.gd:509 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "%s%% limpio"
 
-#: robots/sphere/command_overlay.gd:512 ui/globe_view.gd:880
+#: robots/sphere/command_overlay.gd:512 ui/globe_view.gd:887
 msgid "%s of %s hexes"
 msgstr "%s de %s hexágonos"
 
@@ -6891,15 +7011,15 @@ msgstr "%s · Objetivo: %d%% limpio"
 msgid "Goal area"
 msgstr "Zona objetivo"
 
-#: robots/sphere/command_overlay.gd:714 ui/globe_view.gd:895 ui/goals_page.gd:256
+#: robots/sphere/command_overlay.gd:714 ui/globe_view.gd:902 ui/goals_page.gd:256
 msgid "Base areas"
 msgstr "Zonas de bases"
 
-#: robots/sphere/command_overlay.gd:740 ui/globe_view.gd:292
+#: robots/sphere/command_overlay.gd:740 ui/globe_view.gd:299
 msgid "Dirty"
 msgstr "Sucio"
 
-#: robots/sphere/command_overlay.gd:741 ui/globe_view.gd:282 ui/hud.gd:827
+#: robots/sphere/command_overlay.gd:741 ui/globe_view.gd:289 ui/hud.gd:827
 #: ui/settings_panel.gd:1356 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr "Limpio"
@@ -6912,15 +7032,15 @@ msgstr "Haz clic para cambiar su tarea."
 msgid "%s to change its job."
 msgstr "%s: cambiar su tarea."
 
-#: robots/sphere/command_overlay.gd:865
+#: robots/sphere/command_overlay.gd:873
 msgid "Help"
 msgstr "Ayuda"
 
-#: robots/sphere/command_overlay.gd:1089
+#: robots/sphere/command_overlay.gd:1097
 msgid "%s  ·  Set waypoint"
 msgstr "%s  ·  Marcar destino"
 
-#: robots/sphere/command_overlay.gd:1091
+#: robots/sphere/command_overlay.gd:1099
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr "%s  ·  Mueve el destino o vuelve a marcarlo para quitarlo"
 
@@ -7109,6 +7229,14 @@ msgid_plural "Your robots here cleaned %d hexes and earned %s."
 msgstr[0] "Tus robots de aquí han limpiado %d hexágono y ganado %s."
 msgstr[1] "Tus robots de aquí han limpiado %d hexágonos y ganado %s."
 
+#: robots/sphere/finder_tip.gd:29 robots/sphere/finder_tip.gd:37
+msgid "The Bot Bay can build a Parts Finder. It looks for Parts in the trash while you clean."
+msgstr "La Bahía de robots puede construir un Buscapiezas. Busca Piezas en la basura mientras tú limpias."
+
+#: robots/sphere/finder_tip.gd:38
+msgid "And I've been picking them up one by one."
+msgstr "Y yo recogiéndolas una a una."
+
 #: robots/sphere/sphere_command.gd:68
 msgid "Out of signal. Move closer or upgrade the Signal Tower."
 msgstr "Sin señal. Acércate o mejora la torre de señal."
@@ -7185,31 +7313,31 @@ msgstr "¡%s se ha atascado en la arena! Pulsa {open_juno}, elige Robots y ve a 
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "¡%s se ha atascado en el barro! Pulsa {open_juno}, elige Robots y ve a Ayuda."
 
-#: robots/sphere/sphere_fleet.gd:137
+#: robots/sphere/sphere_fleet.gd:138
 msgid "Your Parts Finder is already on duty."
 msgstr "Tu Buscapiezas ya está trabajando."
 
-#: robots/sphere/sphere_fleet.gd:140
+#: robots/sphere/sphere_fleet.gd:141
 msgid "A Parts Finder is already on order."
 msgstr "Ya has pedido un Buscapiezas."
 
-#: robots/sphere/sphere_fleet.gd:168
+#: robots/sphere/sphere_fleet.gd:169
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Listo en 1 min. Sigue limpiando mientras esperas."
 
-#: robots/sphere/sphere_fleet.gd:180 story/objectives.gd:1783
+#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
 msgid "%s ready! Release it at the Bot Bay."
 msgstr "¡%s listo! Ponlo en marcha en la Bahía de robots."
 
-#: robots/sphere/sphere_fleet.gd:311 systems/camp/machine_reveal.gd:53
+#: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
 msgstr "%s construido."
 
-#: robots/sphere/sphere_fleet.gd:314
+#: robots/sphere/sphere_fleet.gd:320
 msgid "Meet %s! Your first Scoopie is on cleanup duty."
 msgstr "¡Te presento a %s! Tu primer Scoopie ya está limpiando."
 
-#: robots/sphere/sphere_fleet.gd:316
+#: robots/sphere/sphere_fleet.gd:322
 msgid "%s %s is built. It starts cleaning."
 msgstr "%s %s está listo y empieza a limpiar."
 
@@ -7303,7 +7431,7 @@ msgstr "Seguir jugando: el primer distrito sigue abierto, con la base a nivel %d
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
-#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1117
+#: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1125
 #: ui/upgrade_card.gd:263
 msgid "%d min"
 msgstr "%d min"
@@ -7920,7 +8048,7 @@ msgid "Fly to %s"
 msgstr "Vuela a %s"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
-#: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:335
+#: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:342
 #: ui/locker_editors.gd:334 ui/locker_panel.gd:311 ui/upgrades_panel.gd:49
 #: data/camp.json:builds.shuttle.name
 msgid "Rocket"
@@ -8709,7 +8837,7 @@ msgstr "Oleada %d del Arca de Semillas plantada. Cuando haya suficientes flores 
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Oleada %d del Arca de Semillas plantada por todo Verdance. El Cradle suelta un regalo. Próxima oleada: %d flores."
 
-#: systems/bloom.gd:337 ui/bench_bots.gd:538 ui/globe_view.gd:232
+#: systems/bloom.gd:337 ui/bench_bots.gd:538 ui/globe_view.gd:239
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
@@ -10270,7 +10398,7 @@ msgid "Scan %d times with Juno"
 msgstr "Escanea %d veces con Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:534 ui/key_hints.gd:19 ui/key_hints.gd:22
+#: ui/juno_hub.gd:559 ui/key_hints.gd:19 ui/key_hints.gd:22
 #: ui/key_hints.gd:31 ui/locker_panel.gd:305 ui/mouse_bar.gd:13
 #: data/glim.json:name
 msgid "Juno"
@@ -11093,7 +11221,7 @@ msgstr "Siembra un mundo nuevo"
 msgid "The Cradle has to come home first."
 msgstr "Primero tiene que volver el Cradle."
 
-#: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:626
+#: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:633
 #: ui/rockets_panel.gd:152 ui/system_map.gd:880
 msgid "Launch"
 msgstr "Despegar"
@@ -11102,19 +11230,19 @@ msgstr "Despegar"
 msgid "%d seeds"
 msgstr "%d semillas"
 
-#: ui/ark_bridge.gd:312 ui/world_banner.gd:136
+#: ui/ark_bridge.gd:312
 msgid "robots waiting: %d"
 msgstr "robots esperando: %d"
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:140
+#: ui/ark_bridge.gd:314 ui/world_banner.gd:137
 msgid "research tier %d known"
 msgstr "rango de investigación %d conocido"
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:142
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:139
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "Equipo inicial: solo Lumi. Las herencias añaden más."
 
-#: ui/ark_bridge.gd:317 ui/world_banner.gd:143
+#: ui/ark_bridge.gd:317 ui/world_banner.gd:140
 msgid "Starting kit: %s"
 msgstr "Equipo inicial: %s"
 
@@ -11299,7 +11427,7 @@ msgstr "Tiempo restante para %s"
 msgid "You’ll need %s to refill the reserve."
 msgstr "Tras la mejora, faltarán %s para cubrir la reserva."
 
-#: ui/bench_bots.gd:779 ui/globe_view.gd:885 ui/goals_page.gd:255
+#: ui/bench_bots.gd:779 ui/globe_view.gd:892 ui/goals_page.gd:255
 msgid "This base"
 msgstr "Esta base"
 
@@ -12270,7 +12398,7 @@ msgstr "Vivero"
 msgid "KEEPSAKES"
 msgstr "RECUERDOS"
 
-#: ui/extras_panel.gd:306 ui/globe_view.gd:301
+#: ui/extras_panel.gd:306 ui/globe_view.gd:308
 msgid "Bases"
 msgstr "Bases"
 
@@ -12593,130 +12721,130 @@ msgstr "Adorno"
 msgid "Match Lumi"
 msgstr "Igual que Lumi"
 
-#: ui/globe_view.gd:282 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
+#: ui/globe_view.gd:289 data/codex.json:categories[junk].name data/hex_levels.json:auto_levels[0].name
 #: data/hex_levels.json:levels[0].name
 msgid "Trash"
 msgstr "Basura"
 
-#: ui/globe_view.gd:282
+#: ui/globe_view.gd:289
 msgid "Green"
 msgstr "Verde"
 
-#: ui/globe_view.gd:292
+#: ui/globe_view.gd:299
 msgid "In progress"
 msgstr "En curso"
 
-#: ui/globe_view.gd:292 ui/globe_view.gd:300 ui/system_map.gd:826
+#: ui/globe_view.gd:299 ui/globe_view.gd:307 ui/system_map.gd:826
 #: data/parts.json:rarities[restored].name
 msgid "Restored"
 msgstr "Restaurado"
 
-#: ui/globe_view.gd:298
+#: ui/globe_view.gd:305
 msgid "Not cleaned yet"
 msgstr "Aún sin limpiar"
 
-#: ui/globe_view.gd:298
+#: ui/globe_view.gd:305
 msgid "Cleaned"
 msgstr "Limpiado"
 
-#: ui/globe_view.gd:299
+#: ui/globe_view.gd:306
 msgid "Greening"
 msgstr "Reverdeciendo"
 
-#: ui/globe_view.gd:299 data/hex_levels.json:levels[2].name
+#: ui/globe_view.gd:306 data/hex_levels.json:levels[2].name
 msgid "Planted"
 msgstr "Plantado"
 
-#: ui/globe_view.gd:299 data/hex_levels.json:levels[3].name
+#: ui/globe_view.gd:306 data/hex_levels.json:levels[3].name
 msgid "Growing"
 msgstr "En crecimiento"
 
-#: ui/globe_view.gd:300
+#: ui/globe_view.gd:307
 msgid "Cities"
 msgstr "Ciudades"
 
-#: ui/globe_view.gd:320 ui/late_menu.gd:21
+#: ui/globe_view.gd:327 ui/late_menu.gd:21
 msgid "Solar system"
 msgstr "Sistema solar"
 
-#: ui/globe_view.gd:335
+#: ui/globe_view.gd:342
 msgid "Travel between bases"
 msgstr "Viajar entre bases"
 
-#: ui/globe_view.gd:360
+#: ui/globe_view.gd:367
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     {@dpad}  launch list     [/p]{open_globe}  close"
 msgstr "[k]Arrastra para girar   ·   Usa la rueda para el zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     {@dpad}  lista de vuelos     [/p]{open_globe}  cerrar"
 
-#: ui/globe_view.gd:372 ui/globe_view.gd:1461
+#: ui/globe_view.gd:379 ui/globe_view.gd:1495
 msgid "Find Lumi"
 msgstr "Buscar a Lumi"
 
-#: ui/globe_view.gd:623
+#: ui/globe_view.gd:630
 msgid "%d sectors away"
 msgstr "a %d sectores"
 
-#: ui/globe_view.gd:805
+#: ui/globe_view.gd:812
 msgid "%s HEXES CLEAN"
 msgstr "%s HEXÁGONOS LIMPIOS"
 
-#: ui/globe_view.gd:807
+#: ui/globe_view.gd:814
 msgid "Map made %s ago%s"
 msgstr "Mapa hecho hace %s%s"
 
-#: ui/globe_view.gd:807
+#: ui/globe_view.gd:814
 msgid "   ·   OUTDATED"
 msgstr "   ·   DESACTUALIZADO"
 
-#: ui/globe_view.gd:808
+#: ui/globe_view.gd:815
 msgid "New map      %s"
 msgstr "Mapa nuevo      %s"
 
-#: ui/globe_view.gd:830
+#: ui/globe_view.gd:837
 msgid "Land %d%% clean  ·  %s %d%% restored"
 msgstr "Suelo limpio %d%%  ·  %s restaurado al %d%%"
 
-#: ui/globe_view.gd:869 ui/globe_view.gd:1984
+#: ui/globe_view.gd:876 ui/globe_view.gd:2135
 msgid "%s hex left"
 msgid_plural "%s hexes left"
 msgstr[0] "Falta %s hexágono"
 msgstr[1] "Faltan %s hexágonos"
 
-#: ui/globe_view.gd:870 ui/globe_view.gd:890 ui/system_map.gd:951
+#: ui/globe_view.gd:877 ui/globe_view.gd:897 ui/system_map.gd:951
 msgid "%s of %s hexes around the bases"
 msgstr "%s de %s hexágonos alrededor de las bases"
 
-#: ui/globe_view.gd:921
+#: ui/globe_view.gd:928
 msgid "%s   %d%% CLEAN"
 msgstr "%s   %d%% LIMPIO"
 
-#: ui/globe_view.gd:1059
+#: ui/globe_view.gd:1067
 msgid "%d more base to find"
 msgid_plural "%d more bases to find"
 msgstr[0] "Falta %d base por encontrar"
 msgstr[1] "Faltan %d bases por encontrar"
 
-#: ui/globe_view.gd:1097
+#: ui/globe_view.gd:1105
 msgid "of the ground around your bases is clean"
 msgstr "del suelo alrededor de tus bases está limpio"
 
-#: ui/globe_view.gd:1099
+#: ui/globe_view.gd:1107
 msgid "of the planet is clean  ·  %s of %s land hexes"
 msgstr "del planeta está limpio  ·  %s de %s hexágonos de tierra"
 
-#: ui/globe_view.gd:1448
+#: ui/globe_view.gd:1482
 msgid "{@look}  turn the planet     {zoom_out}{zoom_in}  zoom"
 msgstr "{@look}  girar el planeta     {zoom_out}{zoom_in}  zoom"
 
-#: ui/globe_view.gd:1449
+#: ui/globe_view.gd:1483
 msgid "Drag to turn the planet. Scroll to zoom."
 msgstr "Arrastra para girar el planeta. Usa la rueda para el zoom."
 
-#: ui/globe_view.gd:1454 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
+#: ui/globe_view.gd:1488 ui/lens_overlay.gd:35 ui/lens_overlay.gd:65
 #: ui/tunes_picker.gd:393
 msgid "%s  close"
 msgstr "%s  cerrar"
 
-#: ui/globe_view.gd:1460
+#: ui/globe_view.gd:1494
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Arrastra para girar   ·   Usa la rueda para el zoom   ·   [/k][p]{@look}  girar     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  cerrar"
 
@@ -12927,7 +13055,7 @@ msgstr "Jardín"
 msgid "Show me the way"
 msgstr "Muéstrame el camino"
 
-#: ui/juno_hub.gd:23 ui/juno_hub.gd:389
+#: ui/juno_hub.gd:23 ui/juno_hub.gd:409
 msgid "Finish this for me"
 msgstr "Termina esto por mí"
 
@@ -12939,29 +13067,29 @@ msgstr "El camino"
 msgid "Finish"
 msgstr "Terminar"
 
-#: ui/juno_hub.gd:109 ui/juno_hub.gd:541 ui/rocket_picker.gd:291
+#: ui/juno_hub.gd:109 ui/juno_hub.gd:566 ui/rocket_picker.gd:291
 #: ui/system_map.gd:928
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  confirmar"
 
-#: ui/juno_hub.gd:369
+#: ui/juno_hub.gd:389
 msgid "Juno called the hover-sled."
 msgstr "Juno ha llamado al trineo flotante."
 
-#: ui/juno_hub.gd:389
+#: ui/juno_hub.gd:409
 msgid "It counts as done, and you keep every reward."
 msgstr "Cuenta como hecho y conservas todas las recompensas."
 
-#: ui/juno_hub.gd:390 data/parcels/anvil_ice.json:no data/parcels/ochre_trees.json:no
+#: ui/juno_hub.gd:410 data/parcels/anvil_ice.json:no data/parcels/ochre_trees.json:no
 #: data/parcels/rime_moss.json:no data/parcels/tidewell_lens.json:no
 msgid "Not now"
 msgstr "Ahora no"
 
-#: ui/juno_hub.gd:390
+#: ui/juno_hub.gd:410
 msgid "Finish it"
 msgstr "Terminarlo"
 
-#: ui/juno_hub.gd:404
+#: ui/juno_hub.gd:424
 msgid "There, that one is done. On to the next."
 msgstr "Listo, eso ya está hecho. Vamos a lo siguiente."
 
@@ -15464,7 +15592,7 @@ msgstr "Este ordenador"
 msgid "Steam Cloud"
 msgstr "Steam Cloud"
 
-#: ui/world_banner.gd:58 ui/world_banner.gd:150
+#: ui/world_banner.gd:58 ui/world_banner.gd:147
 msgid "PLANET %d OF %d"
 msgstr "PLANETA %d DE %d"
 
@@ -29909,6 +30037,34 @@ msgstr "Despeja un poco la zona junto a la plataforma, Lumi. Luego escucharemos.
 msgid "This radio only plays the harbour's old call. A tower would let WREN through."
 msgstr "Esta radio solo repite la vieja llamada del puerto. Con una torre, WREN podría hablarnos."
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger].lines
+msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
+msgstr "Un Dredger saca la basura del agua y deja las pacas en la orilla."
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_haulbug].lines
+msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
+msgstr "Antes las salinas tenían carros para esto. Un Haul Bug servirá muy bien."
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base3].lines
+msgid "The pans can power more robots if you build the base up."
+msgstr "Si amplías la base, las salinas podrán dar energía a más robots."
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
+msgid "Three Dredgers can work the deep channel between the islands."
+msgstr "Tres Dredgers pueden trabajar en el canal profundo entre las islas."
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
+msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
+msgstr "En este puerto trabajaban cuatrocientas personas. Tendremos que apañarnos con quince robots y contigo."
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "Dos islotes ya tienen las raíces en el agua, Lumi. Planta uno aquí y creo que te limpiarán el siguiente hexágono."
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "Planta el primero y da un paso atrás. Todo el bosque quiere ayudar."
+
 #: data/story_arc.json:planets.tidewell.answer
 msgid "Sent. Listen, the masts are passing it on, island to island: someone is here."
 msgstr "Enviado. Escucha, los mástiles lo van pasando de isla en isla: aquí hay alguien."
@@ -39892,6 +40048,126 @@ msgstr "Foto: Charrán"
 msgid "It hung in the air just long enough. The next picture is only water."
 msgstr "Se quedó suspendido el tiempo justo. La siguiente foto es solo agua."
 
+#: data/planets/tidewell/marks.json:marks[tw_boot_post].juno
+msgid "One wet boot. Up there, somebody may see it and come back for it."
+msgstr "Una bota mojada. Ahí arriba quizá alguien la vea y vuelva a por ella."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_post].call
+msgid "There is a boot on a post at Saltpan Landing now."
+msgstr "En el Embarcadero de las Salinas hay ahora una bota sobre un poste."
+
+#: data/planets/tidewell/marks.json:marks[tw_left_pegs].lumi
+msgid "Ten pegs, five boots. Every one of them is a left one."
+msgstr "Diez perchas, cinco botas. Todas son del pie izquierdo."
+
+#: data/planets/tidewell/marks.json:marks[tw_left_pegs].call
+msgid "The crew at North Quay has hung something up to dry."
+msgstr "El equipo del Muelle Norte ha puesto algo a secar."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_mat].juno
+msgid "There is room for a pair here. The sea only brought half of one."
+msgstr "Aquí cabe un par. El mar solo ha traído la mitad."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_mat].call
+msgid "There is a new bench at the Old Ferry Dock."
+msgstr "Hay un banco nuevo en el Viejo Embarcadero."
+
+#: data/planets/tidewell/marks.json:marks[tw_rain_boot].wren
+msgid "I have no rain gauge, so I use a boot. It is a left one. The rain does not mind."
+msgstr "No tengo pluviómetro, así que uso una bota. Es izquierda. A la lluvia le da igual."
+
+#: data/planets/tidewell/marks.json:marks[tw_rain_boot].call
+msgid "WREN measures the rain at the Ore Barge now. With a boot."
+msgstr "WREN mide ahora la lluvia en la Barcaza de Mineral. Con una bota."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_slide].lumi
+msgid "Where does the sea take a left boot? I painted three and let them go."
+msgstr "¿Adónde lleva el mar una bota izquierda? He pintado tres y las he soltado."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_slide].call
+msgid "There is a small slide at Coral Reach. It is not for robots."
+msgstr "Hay un tobogán pequeño en el Canal de Coral. No es para robots."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_chart].wren
+msgid "I watched the water, Lumi. A left boot drifts to the left, a right boot to the right. The sea is very tidy."
+msgstr "He observado el agua, Lumi. Una bota izquierda deriva a la izquierda, y una derecha, a la derecha. El mar es muy ordenado."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_chart].call
+msgid "WREN has drawn something for you at Bell Moorings."
+msgstr "WREN te ha dibujado algo en los Amarres de la Campana."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_vane].juno
+msgid "It shows where the wind goes. A weathercock with a heel."
+msgstr "Señala hacia dónde va el viento. Una veleta con tacón."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_vane].call
+msgid "Something is turning on top of Pim's Hill."
+msgstr "Algo da vueltas en lo alto de la Colina de Pim."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_crate].lumi
+msgid "Eight left boots, packed to go. Somebody on the far side must have the right ones."
+msgstr "Ocho botas izquierdas, listas para viajar. Alguien, al otro lado, tendrá las derechas."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_crate].call
+msgid "A crate is waiting at the Sunk Pier. It is full of boots."
+msgstr "Una caja espera en el Muelle Hundido. Está llena de botas."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_tree].juno
+msgid "The striped boots from Coral Reach! They all came ashore here."
+msgstr "¡Las botas de rayas del Canal de Coral! Todas han llegado a esta orilla."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_tree].call
+msgid "Something striped has come ashore at Kelp Shallows."
+msgstr "Algo a rayas ha llegado a los Bajíos de Algas."
+
+#: data/planets/tidewell/marks.json:marks[tw_right_boots].lumi
+msgid "Right boots. A whole wall of right boots! So this is where the sea takes them."
+msgstr "Botas derechas. ¡Una pared entera de botas derechas! Así que es aquí adonde las lleva el mar."
+
+#: data/planets/tidewell/marks.json:marks[tw_right_boots].call
+msgid "Something is floating beside Far Rig. It looks like a wall of boots."
+msgstr "Algo flota junto a la Plataforma Lejana. Parece una pared de botas."
+
+#: data/planets/tidewell/marks.json:marks[tw_first_pair].juno
+msgid "One yellow, one red. A pair is a pair."
+msgstr "Una amarilla, una roja. Un par es un par."
+
+#: data/planets/tidewell/marks.json:marks[tw_first_pair].call
+msgid "Something is tapping at the Sunk Pier. It sounds like heels."
+msgstr "Algo golpetea en el Muelle Hundido. Suena a tacones."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_nests].lumi
+msgid "A boot makes a good nest. Nobody in there asks if it is left or right."
+msgstr "Una bota es un buen nido. Ahí dentro nadie pregunta si es izquierda o derecha."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_nests].call
+msgid "There are three new front doors at Tern Rocks."
+msgstr "Hay tres puertas nuevas en las Rocas del Charrán."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_shelf].juno
+msgid "Take a pair, bring a pair. Nobody has to hop any more."
+msgstr "Llévate un par, trae un par. Ya nadie tiene que ir a la pata coja."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_shelf].call
+msgid "There is a new shelf at the Ore Barge. It is for everybody."
+msgstr "Hay un estante nuevo en la Barcaza de Mineral. Es para todos."
+
+#: data/planets/tidewell/marks.json:marks[tw_every_size].lumi
+msgid "One of these pairs is just my size. Pity that I hover."
+msgstr "Uno de estos pares es justo de mi talla. Lástima que yo flote."
+
+#: data/planets/tidewell/marks.json:marks[tw_every_size].call
+msgid "Big feet, small feet: there is something for all of them at Bell Moorings."
+msgstr "Pies grandes, pies pequeños: en los Amarres de la Campana hay algo para todos."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_home].juno
+msgid "The first boot, and its other half. The sea needed a while, that is all."
+msgstr "La primera bota y su otra mitad. El mar solo necesitaba un poco de tiempo."
+
+#: data/planets/tidewell/marks.json:marks[tw_boot_home].call
+msgid "The boot at Saltpan Landing is not alone any more."
+msgstr "La bota del Embarcadero de las Salinas ya no está sola."
+
 #: data/planets/tidewell/road_folk.json:folk.anchor.prompt
 msgid "E   Take the anchor along"
 msgstr "E   Llevar el ancla"
@@ -39992,10 +40268,6 @@ msgstr "Construye un Dredger"
 msgid "At the Bot Bay, build a Dredger to clear the seabed."
 msgstr "Construye un Dredger en la Bahía de robots para limpiar el fondo marino."
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger].lines
-msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
-msgstr "Un Dredger saca la basura del agua y deja las pacas en la orilla."
-
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].text
 msgid "Find a keepsake on Tidewell"
 msgstr "Encuentra un recuerdo en Tidewell"
@@ -40036,10 +40308,6 @@ msgstr "Una lata a la semana, dos si había tormenta. Esa lámpara siguió encen
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr "En la Bahía de robots. Lleva las pacas a la báscula para que no tengas que hacerlo tú."
 
-#: data/planets/tidewell/route.json:objectives[tw_haulbug].lines
-msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
-msgstr "Antes las salinas tenían carros para esto. Un Haul Bug servirá muy bien."
-
 #: data/planets/tidewell/route.json:objectives[tw_hex25].text
 msgid "Clean 25 hexes on Tidewell"
 msgstr "Limpia 25 hexágonos en Tidewell"
@@ -40055,10 +40323,6 @@ msgstr "Los mangles están vivos, Lumi. Solo son tan altos como tu lámpara."
 #: data/planets/tidewell/route.json:objectives[tw_base3].text
 msgid "Rebuild Saltpan Landing to level 3"
 msgstr "Reconstruye el Embarcadero de las Salinas al nivel 3"
-
-#: data/planets/tidewell/route.json:objectives[tw_base3].lines
-msgid "The pans can power more robots if you build the base up."
-msgstr "Si amplías la base, las salinas podrán dar energía a más robots."
 
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
@@ -40244,10 +40508,6 @@ msgstr "Tres Dredgers"
 msgid "A third Dredger at the Bot Bay. The deep water takes the longest."
 msgstr "Un tercer Dredger en la Bahía de robots. Las aguas profundas son lo que más tarda."
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
-msgid "Three Dredgers can work the deep channel between the islands."
-msgstr "Tres Dredgers pueden trabajar en el canal profundo entre las islas."
-
 #: data/planets/tidewell/route.json:objectives[tw_base4].text
 msgid "Rebuild Saltpan Landing to level 4"
 msgstr "Reconstruye el Embarcadero de las Salinas al nivel 4"
@@ -40287,10 +40547,6 @@ msgstr "Quince robots"
 #: data/planets/tidewell/route.json:objectives[tw_crew15].desc
 msgid "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on."
 msgstr "Construye robots en cualquier Bahía de robots. El equipo de cada base sigue trabajando cuando te vas."
-
-#: data/planets/tidewell/route.json:objectives[tw_crew15].lines
-msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
-msgstr "En este puerto trabajaban cuatrocientas personas. Tendremos que apañarnos con quince robots y contigo."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
 msgid "Clean 4% of Tidewell"
@@ -40648,10 +40904,6 @@ msgstr "Está muy cerca. Limpia el primer hexágono marcado y planta ahí. Luego
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "El siguiente está muy cerca. No llegó muy lejos de esas gaviotas."
 
-#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
-msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
-msgstr "Dos islotes ya tienen las raíces en el agua, Lumi. Planta uno aquí y creo que te limpiarán el siguiente hexágono."
-
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
 msgstr "Planta los mangles en el Islote de la Tortuga"
@@ -40683,10 +40935,6 @@ msgstr "El último, cerca del muelle. Limpia un hexágono marcado, planta y deja
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "Queda un islote. Desde aquí arriba veo seis estacas y un sombrero."
-
-#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "Planta el primero y da un paso atrás. Todo el bosque quiere ayudar."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
@@ -41955,6 +42203,422 @@ msgstr "Vidrio de Ochre. Quien esté ahí fuera ya puede encontrar el camino a c
 #: data/parcels/tidewell_lens.json:done
 msgid "The Pan Light shines over the water."
 msgstr "La Luz de las salinas brilla sobre el agua."
+
+#: data/wakes/anvil.json:coilworks.line
+msgid "The crane at {base} lifts its first coil."
+msgstr "La grúa del {base} levanta su primera bobina."
+
+#: data/wakes/anvil.json:coilworks.chat[0].juno
+msgid "All that work to put it right back where it was."
+msgstr "Tanto esfuerzo para dejarla justo donde estaba."
+
+#: data/wakes/anvil.json:furnace_row.line
+msgid "The canteen sign lights up at {base}."
+msgstr "Se enciende el letrero del comedor de la {base}."
+
+#: data/wakes/anvil.json:furnace_row.chat[0].juno
+msgid "I'll save you a seat by the window, Lumi."
+msgstr "Te guardo un sitio junto a la ventana, Lumi."
+
+#: data/wakes/anvil.json:tipple_junction.line
+msgid "The signals at {base} turn green one by one."
+msgstr "Los semáforos del {base} se ponen en verde uno tras otro."
+
+#: data/wakes/anvil.json:tipple_junction.chat[0].juno
+msgid "For a second I thought we'd hear a train."
+msgstr "Por un momento creí que íbamos a oír un tren."
+
+#: data/wakes/anvil.json:slagback.line
+msgid "The winch at {base} hauls a load out of the pit."
+msgstr "El torno de la {base} saca una carga del pozo."
+
+#: data/wakes/anvil.json:slagback.chat[0].juno
+msgid "One little jolt and down came years of dust."
+msgstr "Una sacudida y ha caído el polvo de tantos años."
+
+#: data/wakes/anvil.json:stillwater.line
+msgid "Water flows into the basin at {base} again."
+msgstr "Vuelve a correr el agua hacia el estanque de las {base}."
+
+#: data/wakes/anvil.json:stillwater.chat[0].juno
+msgid "There's the float. I thought it was stuck to the bottom."
+msgstr "Ahí está la boya. Creía que se había quedado pegada al fondo."
+
+#: data/wakes/anvil.json:barge_cut.line
+msgid "The ore chute at {base} opens again."
+msgstr "Vuelve a abrirse la tolva de mineral del {base}."
+
+#: data/wakes/anvil.json:barge_cut.chat[0].juno
+msgid "I'd have put a bigger tub under that."
+msgstr "Yo habría puesto un cubo más grande debajo."
+
+#: data/wakes/anvil.json:bucket_bend.line
+msgid "The big wheel at {base} dips into the canal."
+msgstr "La gran rueda del {base} roza el agua del canal."
+
+#: data/wakes/anvil.json:bucket_bend.chat[0].juno
+msgid "I was well out of the way. Still got wet."
+msgstr "Estaba bien lejos. Y aun así me he mojado."
+
+#: data/wakes/anvil.json:raincatch.line
+msgid "Rain spills from cup to cup at {base}."
+msgstr "En {base}, la lluvia pasa de taza en taza."
+
+#: data/wakes/anvil.json:raincatch.chat[0].juno
+msgid "That last splash in the barrel was my favourite."
+msgstr "Lo que más me ha gustado es el chapuzón final en el barril."
+
+#: data/wakes/anvil.json:kiln_street.line
+msgid "All three kilns at {base} are warm again."
+msgstr "Los tres hornos de la {base} vuelven a dar calor."
+
+#: data/wakes/anvil.json:kiln_street.chat[0].juno
+msgid "Lumi, do you remember how cold we were on Rime?"
+msgstr "Lumi, ¿te acuerdas del frío que pasamos en Rime?"
+
+#: data/wakes/anvil.json:switchback_yard.line
+msgid "An iron ball rolls down the tracks at {base}."
+msgstr "Una bola de hierro baja por las vías del {base}."
+
+#: data/wakes/anvil.json:switchback_yard.chat[0].juno
+msgid "I nearly cheered when it hit the bell."
+msgstr "Casi me pongo a aplaudir cuando ha dado en la campana."
+
+#: data/wakes/anvil.json:roundhouse_end.line
+msgid "The turntable at {base} swings the engine round."
+msgstr "La placa giratoria de {base} hace girar la locomotora."
+
+#: data/wakes/anvil.json:roundhouse_end.chat[0].juno
+msgid "Eight doors. Which one would you pick?"
+msgstr "Ocho puertas. ¿Cuál elegirías?"
+
+#: data/wakes/anvil.json:blackglass_cut.line
+msgid "A streak of light crosses the glass at {base}."
+msgstr "La luz recorre la pared de vidrio del {base}."
+
+#: data/wakes/anvil.json:blackglass_cut.chat[0].juno
+msgid "I could follow that light with my eyes shut."
+msgstr "Podría seguir esa luz con los ojos cerrados."
+
+#: data/wakes/anvil.json:pipe_orchard.line
+msgid "A fine mist falls from the pipes at {base}."
+msgstr "Una fina bruma cae de las tuberías del {base}."
+
+#: data/wakes/anvil.json:pipe_orchard.chat[0].juno
+msgid "I never saw a tree grow a rainbow before."
+msgstr "Nunca había visto un árbol que diera arcoíris."
+
+#: data/wakes/anvil.json:twin_flues.line
+msgid "Lights run along the bridge at {base}."
+msgstr "Las luces del puente de las {base} se encienden una tras otra."
+
+#: data/wakes/anvil.json:twin_flues.chat[0].juno
+msgid "You take the low note, Lumi. I'll take the high one."
+msgstr "Tú haz la nota grave, Lumi. Yo hago la aguda."
+
+#: data/wakes/anvil.json:ribbon_mill.line
+msgid "A ribbon of steel unrolls at {base}."
+msgstr "Una cinta de acero se desenrolla en el {base}."
+
+#: data/wakes/anvil.json:ribbon_mill.chat[0].juno
+msgid "I never knew steel could flutter like that."
+msgstr "No sabía que el acero pudiera ondear así."
+
+#: data/wakes/anvil.json:tallstack.line
+msgid "Light climbs the tower at {base}."
+msgstr "Una luz sube por la torre de la {base}."
+
+#: data/wakes/anvil.json:tallstack.chat[0].juno
+msgid "A letter! Do you think it's for us?"
+msgstr "¡Una carta! ¿Crees que será para nosotros?"
+
+#: data/wakes/anvil.json:lantern_court.line
+msgid "Paper lanterns drift above the roofs of {base}."
+msgstr "Farolillos de papel flotan sobre los tejados de la {base}."
+
+#: data/wakes/anvil.json:lantern_court.chat[0].juno
+msgid "I hope WREN can see these from up there."
+msgstr "Ojalá WREN pueda verlos desde ahí arriba."
+
+#: data/wakes/anvil.json:the_pour.line
+msgid "Three stoves at {base} let off steam."
+msgstr "{base} suelta tres bocanadas de vapor."
+
+#: data/wakes/anvil.json:the_pour.chat[0].juno
+msgid "Look, Lumi. A few coals are still glowing."
+msgstr "Mira, Lumi. Aún quedan unas brasas encendidas."
+
+#: data/wakes/anvil.json:old_smelt.line
+msgid "Vines climb the old steel frame at {base}."
+msgstr "Las enredaderas trepan por la vieja estructura de acero de la {base}."
+
+#: data/wakes/anvil.json:old_smelt.chat[0].juno
+msgid "I don't think they miss the roof."
+msgstr "No creo que echen de menos el techo."
+
+#: data/wakes/ochre.json:fallen_wheel.line
+msgid "The {landmark} grinds slag into sand."
+msgstr "La {landmark} hace arena con la escoria."
+
+#: data/wakes/ochre.json:fallen_wheel.chat[0].juno
+msgid "I can count the turns by that one dark bulb."
+msgstr "Con esa bombilla apagada puedo contar las vueltas."
+
+#: data/wakes/ochre.json:spring_terraces.line
+msgid "Water flows from the {landmark}."
+msgstr "Brota agua de la {landmark}."
+
+#: data/wakes/ochre.json:spring_terraces.chat[0].juno
+msgid "I'd forgotten how dark wet sand gets."
+msgstr "Olvidé lo oscura que se pone la arena mojada."
+
+#: data/wakes/ochre.json:bench_cut.line
+msgid "The {landmark} powers the depot."
+msgstr "La {landmark} alimenta el depósito."
+
+#: data/wakes/ochre.json:bench_cut.chat[0].juno
+msgid "Could they hear that bell at the bottom of the pit?"
+msgstr "¿Se oiría esa campana en el fondo de la mina?"
+
+#: data/wakes/ochre.json:mirror_field.line
+msgid "The {landmark} draw power from both suns."
+msgstr "Los {landmark} captan energía de ambos soles."
+
+#: data/wakes/ochre.json:mirror_field.chat[0].juno
+msgid "Think WREN saw that from up there?"
+msgstr "¿Lo habrá visto WREN desde allí arriba?"
+
+#: data/wakes/ochre.json:truck_stop.line
+msgid "{landmark} has fuel for the flight home."
+msgstr "El {landmark} tiene combustible para volver a casa."
+
+#: data/wakes/ochre.json:truck_stop.chat[0].juno
+msgid "I'd leave a light on for the lizard."
+msgstr "Yo dejaría una luz para la lagartija."
+
+#: data/wakes/ochre.json:slag_dunes.line
+msgid "The {landmark} calls the next shift."
+msgstr "La {landmark} llama al relevo."
+
+#: data/wakes/ochre.json:slag_dunes.chat[0].juno
+msgid "An echo would have hit the same note."
+msgstr "Un eco habría dado la misma nota."
+
+#: data/wakes/ochre.json:glass_flats.line
+msgid "The {landmark} can see all eight bases."
+msgstr "Desde el {landmark} se ven las ocho bases."
+
+#: data/wakes/ochre.json:glass_flats.chat[0].juno
+msgid "We'd be one dot on that map, you and me."
+msgstr "En ese mapa, tú y yo seríamos un solo punto."
+
+#: data/wakes/rime.json:thaw_springs.line
+msgid "Warm water runs from {base} to camp again."
+msgstr "Los {base} vuelven a dar agua caliente al campamento."
+
+#: data/wakes/rime.json:thaw_springs.chat[0].juno
+msgid "Who takes a bath in one sock?"
+msgstr "¿Quién se baña con un solo calcetín?"
+
+#: data/wakes/rime.json:derrick_nine.line
+msgid "The {landmark} can lift ice again."
+msgstr "La {landmark} vuelve a levantar hielo."
+
+#: data/wakes/rime.json:derrick_nine.chat[0].juno
+msgid "I bet the night shift fought over that armchair."
+msgstr "Seguro que los del turno de noche se peleaban por ese sillón."
+
+#: data/wakes/rime.json:lantern_lake.line
+msgid "The {landmark} lights the fishing huts again."
+msgstr "La {landmark} vuelve a iluminar las cabañas de pesca."
+
+#: data/wakes/rime.json:lantern_lake.chat[0].juno
+msgid "I keep expecting someone to wave from a window."
+msgstr "Sigo esperando que alguien salude desde una ventana."
+
+#: data/wakes/rime.json:melt_works.line
+msgid "The shift whistle blows again at {base}."
+msgstr "Suena la sirena del relevo en la {base}."
+
+#: data/wakes/rime.json:melt_works.chat[0].juno
+msgid "Even the hills remember the tune."
+msgstr "Hasta las colinas recuerdan la melodía."
+
+#: data/wakes/rime.json:the_borehole.line
+msgid "The lamps around the {landmark} come on."
+msgstr "Se encienden las luces alrededor del {landmark}."
+
+#: data/wakes/rime.json:the_borehole.chat[0].juno
+msgid "Now the little lamp down there has company."
+msgstr "Ahora la lucecita de ahí abajo tiene compañía."
+
+#: data/wakes/rime.json:glasshouse_ridge.line
+msgid "The robots plant a garden by the {landmark}."
+msgstr "Los robots plantan un jardín junto al {landmark}."
+
+#: data/wakes/rime.json:glasshouse_ridge.chat[0].juno
+msgid "We'll need a bigger coat this time."
+msgstr "Esta vez nos hará falta un abrigo más grande."
+
+#: data/wakes/rime.json:weather_hut.line
+msgid "The wind catches the flags on the {landmark}."
+msgstr "El viento agita las banderas del {landmark}."
+
+#: data/wakes/rime.json:weather_hut.chat[0].juno
+msgid "I think they want to go with the balloon."
+msgstr "Creo que quieren irse con el globo."
+
+#: data/wakes/rime.json:ferry_cut.line
+msgid "The {landmark} marks the open channel."
+msgstr "El {landmark} señala el canal abierto."
+
+#: data/wakes/rime.json:ferry_cut.chat[0].juno
+msgid "I'd buy a ticket just to hear the water."
+msgstr "Compraría un billete solo por oír el agua."
+
+#: data/wakes/rime.json:pipe_bend.line
+msgid "Laundry hangs above the warm pipes at {base}."
+msgstr "La ropa se seca al calor de los tubos del {base}."
+
+#: data/wakes/rime.json:pipe_bend.chat[0].juno
+msgid "That's where I'd hang a wet sock."
+msgstr "Ahí tendería yo un calcetín mojado."
+
+#: data/wakes/rime.json:relay_ridge.line
+msgid "The loudspeakers at {base} are back on."
+msgstr "Los altavoces de la {base} vuelven a funcionar."
+
+#: data/wakes/rime.json:relay_ridge.chat[0].juno
+msgid "To whoever left the tea, thank you."
+msgstr "Gracias a quien dejó el té."
+
+#: data/wakes/rime.json:snowcat_depot.line
+msgid "The {landmark} starts up on the ramp."
+msgstr "La {landmark} arranca en la rampa."
+
+#: data/wakes/rime.json:snowcat_depot.chat[0].juno
+msgid "I thought it was the door that squeaked."
+msgstr "Creía que chirriaba la puerta."
+
+#: data/wakes/rime.json:cold_store.line
+msgid "The loading bell rings at the {base}."
+msgstr "Suena la campana de carga en la {base}."
+
+#: data/wakes/rime.json:cold_store.chat[0].juno
+msgid "How many mice ordered all that cheese?"
+msgstr "¿Cuántos ratones han pedido todo ese queso?"
+
+#: data/wakes/rime.json:mess_hall.line
+msgid "The {landmark} sends hot water to the kitchen."
+msgstr "El {landmark} manda agua caliente a la cocina."
+
+#: data/wakes/rime.json:mess_hall.chat[0].juno
+msgid "Let's hope the gulls like herring soup."
+msgstr "Ojalá les guste la sopa de arenque a las gaviotas."
+
+#: data/wakes/rime.json:ice_road.line
+msgid "The {landmark} is back on duty."
+msgstr "La {landmark} vuelve al servicio."
+
+#: data/wakes/rime.json:ice_road.chat[0].juno
+msgid "I think those three want a lift to the baths."
+msgstr "Creo que esos tres quieren que los llevemos a los baños."
+
+#: data/wakes/rime.json:north_shaft.line
+msgid "The lights come on for the night shift at {base}."
+msgstr "Se encienden las luces del turno de noche en el {base}."
+
+#: data/wakes/rime.json:north_shaft.chat[0].juno
+msgid "Shall we sit on their bench for a bit?"
+msgstr "¿Nos sentamos un rato en su banco?"
+
+#: data/wakes/tidewell.json:north_quay.line
+msgid "The {landmark} waters the mangroves again."
+msgstr "La {landmark} vuelve a regar los mangles."
+
+#: data/wakes/tidewell.json:north_quay.chat[0].juno
+msgid "Somebody walked home with one wet foot."
+msgstr "Alguien volvió a casa con un pie mojado."
+
+#: data/wakes/tidewell.json:corran_rig.line
+msgid "The {landmark} now lifts silt off the reef."
+msgstr "La {landmark} retira el lodo del arrecife."
+
+#: data/wakes/tidewell.json:corran_rig.chat[0].juno
+msgid "That last gull nearly slept through it."
+msgstr "Esa última gaviota casi se lo pierde por dormilona."
+
+#: data/wakes/tidewell.json:ore_barge.line
+msgid "{base} has stopped leaking."
+msgstr "{base} ya no tiene fugas."
+
+#: data/wakes/tidewell.json:ore_barge.chat[0].juno
+msgid "Was that an echo or another boat?"
+msgstr "¿Ha sido el eco u otro barco?"
+
+#: data/wakes/tidewell.json:coral_reach.line
+msgid "The {landmark} calls the fish back."
+msgstr "La {landmark} hace volver a los peces."
+
+#: data/wakes/tidewell.json:coral_reach.chat[0].juno
+msgid "Can the fish hear us through all that water?"
+msgstr "¿Nos oirán los peces con tanta agua de por medio?"
+
+#: data/wakes/tidewell.json:bell_moorings.line
+msgid "The {landmark} guides boats through fog again."
+msgstr "La {landmark} vuelve a guiar barcos en la niebla."
+
+#: data/wakes/tidewell.json:bell_moorings.chat[0].juno
+msgid "I felt that last ring in my bolts."
+msgstr "Al final hasta me vibraron los tornillos."
+
+#: data/wakes/tidewell.json:pims_hill.line
+msgid "The {landmark} can water Grandad's tree."
+msgstr "La {landmark} ya riega el árbol del abuelo."
+
+#: data/wakes/tidewell.json:pims_hill.chat[0].juno
+msgid "We could put our reply in that bottle."
+msgstr "Podríamos meter la respuesta en esa botella."
+
+#: data/wakes/tidewell.json:ferry_dock.line
+msgid "The {landmark} is unloading freight again."
+msgstr "La {landmark} vuelve a descargar mercancías."
+
+#: data/wakes/tidewell.json:ferry_dock.chat[0].juno
+msgid "Did the ferry leave at one, Lumi?"
+msgstr "¿El ferri salía a la una, Lumi?"
+
+#: data/wakes/tidewell.json:kelp_shallows.line
+msgid "The {landmark} shows the way to the beds."
+msgstr "El {landmark} señala los cultivos."
+
+#: data/wakes/tidewell.json:kelp_shallows.chat[0].juno
+msgid "Looks like kelp grows in the wind, too."
+msgstr "Parece que las algas también crecen al viento."
+
+#: data/wakes/tidewell.json:tern_rocks.line
+msgid "The {landmark} marks the rocks at night."
+msgstr "La {landmark} señala las rocas de noche."
+
+#: data/wakes/tidewell.json:tern_rocks.chat[0].juno
+msgid "Six whole broods and hardly a peep."
+msgstr "Seis nidadas y apenas se oye un pío."
+
+#: data/wakes/tidewell.json:sunk_pier.line
+msgid "The cannery no longer drains into the bay."
+msgstr "La conservera ya no vierte nada en la bahía."
+
+#: data/wakes/tidewell.json:sunk_pier.chat[0].juno
+msgid "I bet the mouse on line two knows that whistle."
+msgstr "El ratón de la línea dos reconocerá ese pitido."
+
+#: data/wakes/tidewell.json:far_rig.line
+msgid "Robots now work in the outer shallows."
+msgstr "Ya hay robots trabajando en los bajíos más lejanos."
+
+#: data/wakes/tidewell.json:far_rig.chat[0].juno
+msgid "I want to draw the light beside us."
+msgstr "Quiero dibujar la luz que tenemos al lado."
 
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
@@ -43946,6 +44610,9 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "I'll draw the light beside us on my map."
+#~ msgstr "Voy a dibujar la luz a nuestro lado en mi mapa."
 
 #~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 #~ msgstr "Todas las bases están despiertas, Lumi. Ahora la nieve que hay entre ellas. Creo que la tripulación dejó algo debajo."

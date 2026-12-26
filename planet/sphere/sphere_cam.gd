@@ -57,7 +57,8 @@ var distance: float = 8.6
 var min_distance: float = 3.5
 var max_distance: float = 26.0
 var command_height: float = 70.0
-var min_command: float = 30.0
+var min_command: float = 9.0  # close enough to see Lumi and the robots at work (Lucas, 26 Dec; it was 30)
+var _command_h: float = 70.0  # where the camera is on its way to command_height
 var max_command: float = 1600.0  # Survey farther without increasing Juno’s signal.
 var command_tilt: float = 0.35  # radians off straight down, top of screen = frame forward
 var fov: float = 70.0
@@ -844,8 +845,14 @@ func _update_camera(delta: float) -> void:
 		_shelter_reach = INF
 	_hide_target(follow, p_follow.distance_to(tp + u * 0.6))
 	# Command pose: high above the local area looking down, screen-up = frame forward.
-	var p_cmd: Vector3 = _focus + fu * command_height * cos(command_tilt) + vf.z * command_height * sin(command_tilt)
-	var look_cmd: Vector3 = _focus - vf.z * command_height * 0.12
+	if view != "command" or delta <= 0.0 or _mode_t < 0.05:
+		_command_h = command_height
+	else:  # each step of the wheel was a jump: it glides, and the last of it never drags on
+		_command_h = lerpf(_command_h, command_height, 1.0 - exp(-10.0 * delta))
+		if absf(_command_h - command_height) < 0.002 * command_height:
+			_command_h = command_height
+	var p_cmd: Vector3 = _focus + fu * _command_h * cos(command_tilt) + vf.z * _command_h * sin(command_tilt)
+	var look_cmd: Vector3 = _focus - vf.z * _command_h * 0.12
 	var pos: Vector3 = p_follow.lerp(p_cmd, e)
 	var look_at_p: Vector3 = look_follow.lerp(look_cmd, e)
 	global_position = pos

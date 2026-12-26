@@ -893,6 +893,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 	var top_h: float = 8.5 if v.alt != 3 else 10.5
 	var prof: Array = [[9.0, 0.0], [10.5, 0.6], [11.6, top_h * 0.33], [15.2, top_h * 0.36], [16.4, top_h * 0.66], [19.8, top_h * 0.7], [21.2, top_h], [25.5, top_h * 1.02], [29.0, top_h * 0.55], [33.0, 0.4], [34.5, 0.0]]
 	var steps: Array[Callable] = []
+	root.set_meta("no_trash", {"at": c, "arc": deg_to_rad(QUARRY_ARC_DEG), "from": 10.0, "to": 33.5, "pool_at": c + Vector3(0, 0, -1.0), "pool": Vector2(9.0, 7.2)})
 	steps.append(func() -> void:
 		_ground(kit, root, stage, 222, Vector2(24, 20), Vector3(0, 0, 2))
 		_mark(root, WINCH_AT + Vector3(7.0, 0, 6.5), WINCH_AT + Vector3(0, 27.0, 0))
@@ -922,6 +923,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		pool.set_meta("round", true)
 		pool.add_to_group("anvil_hot")  # animals keep off it
+		AnvilSites.lava_bank(kit, pool, 7.0, 5.2, 221)
 		root.add_child(pool))
 	# The tipping rail: a trestle from the east up onto the top terrace, pot cars at its end, one
 	# tipped, its slag tongue frozen down the terrace faces.
@@ -995,7 +997,7 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		var sb := Batch.new()
 		var wall := root.get_node("Terraces") as MeshInstance3D
 		sb.add(slag_spill(wall.mesh, prof.size()), wall.transform, kit.slag_mat)
-		for k2: int in 5:
+		for k2: int in 4:  # a fifth lay against the foot of the wall and stood out from it, black and shiny
 			var a2: float = deg_to_rad(110.0 + k2 * 34.0)
 			sb.add(AnvilProps.slag_mesh(240 + k2), Transform3D(Basis(Vector3.UP, a2) * Basis.from_scale(Vector3(4.5, 2.2 + (k2 % 3), 3.5)), Vector3(cos(a2) * 34.0, -0.2, sin(a2) * 30.0 + 6.0)), kit.slag_mat if k2 % 2 == 0 else kit.mat("ridge"))
 		sb.flush(root))

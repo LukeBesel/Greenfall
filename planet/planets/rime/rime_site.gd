@@ -58,6 +58,7 @@ var _steam: Array[CPUParticles3D] = []
 var _decks: Array[Vector3] = []
 var _ice_bounds: Array[AABB] = []
 var ice_spots: Array[Vector3] = []  # x, z, half width of each lasting block of ice: animals walk round them
+var _banks: Dictionary = {}  # group -> SurfaceTool of snow heaped on the ground (bank_snow)
 var _ice_b: Dictionary = {}  # group -> PropBatch.Batch of glassy ice (custom material, not kit)
 ## Where snow and icicles have settled on things that always stand here: the builders say so, _make bakes it.
 var settled := Settled.Spots.new()
@@ -202,6 +203,7 @@ func _make(p_site: String, seed_v: int, r: float, yielding: bool = false) -> voi
 		await _next_part("rime:site")
 	await _set_ice(yielding)
 	_ice_bounds.clear()
+	_flush_banks()
 	for g: String in _ice_b:
 		if yielding and _unhurried:
 			await _next_part("")
@@ -473,7 +475,12 @@ func _ice_mat(key: String) -> ShaderMaterial:
 	if key == "clear":
 		s.set_shader_parameter("snow_top", 0.5)
 	if key == "frost":
+		# Rime frost is white: in the blue of thick ice the lumps in the windows looked like boulders.
 		s.set_shader_parameter("rough_add", 0.3)
+		s.set_shader_parameter("ice_deep", Color(0.7, 0.78, 0.86))
+		s.set_shader_parameter("ice_col", Color(0.86, 0.91, 0.96))
+		s.set_shader_parameter("snow_top", 0.9)
+		s.set_shader_parameter("pale", 0.28)
 	_mats["ice:" + key] = s
 	return s
 
@@ -882,6 +889,46 @@ func _room_for_debris(p: Vector3, radius: float) -> bool:
 
 func _ice_spot(bb: AABB) -> void:
 	ice_spots.append(Vector3(bb.get_center().x, bb.get_center().z, (bb.size.x + bb.size.z) * 0.21))
+
+
+## Snow heaped on the ground at xf (a _lumpy, half extents in its scale): drawn with the ground's own
+## material, and its foot takes the ground's light, so a heap grows out of the yard. A heap in the
+## kit's white snow stood on it as a pale patch with corners. Flushed with the ice (_flush_banks).
+func bank_snow(group: String, mesh: Mesh, xf: Transform3D) -> void:
+	if not _banks.has(group):
+		_banks[group] = SurfaceTool.new()
+		(_banks[group] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+	var st: SurfaceTool = _banks[group]
+	var arr: Array = mesh.surface_get_arrays(0)
+	var at: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var nor: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	var turn: Basis = xf.basis.inverse().transposed()
+	var pts := PackedVector3Array()
+	var over := PackedFloat32Array()
+	for v: Vector3 in at:
+		var q: Vector3 = xf * v
+		pts.append(q)
+		# The lower half of a lump lies in the ground: no need to ask how high that is there.
+		over.append(-1.0 if v.y < -0.3 else q.y - ground_y(q.x, q.z))
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX]
+	for t: int in range(0, idx.size(), 3):
+		if maxf(over[idx[t]], maxf(over[idx[t + 1]], over[idx[t + 2]])) < -0.02:
+			continue  # quite under the snow
+		for c: int in 3:
+			var i: int = idx[t + c]
+			st.set_normal(Vector3.UP.lerp((turn * nor[i]).normalized(), smoothstep(0.0, 0.3, over[i])).normalized())
+			st.set_color(Color(0.0, 0.8, 0.0, 0.0))
+			st.add_vertex(pts[i])
+
+
+func _flush_banks() -> void:
+	for g: String in _banks:
+		var mi := MeshInstance3D.new()
+		mi.name = "SnowBanks"
+		mi.mesh = (_banks[g] as SurfaceTool).commit()
+		mi.material_override = ground_mat
+		(_groups[g] as Node3D).add_child(mi)
+	_banks.clear()
 
 
 func _ice_add(group: String, mesh: Mesh, xf: Transform3D, mat: Material) -> void:
@@ -1354,7 +1401,7 @@ func _site_camp() -> void:
 			continue
 		p.y = ground_y(p.x, p.z) + 0.05
 		TideProps.box(ruin, p, Basis(), Vector3.ZERO, Vector3(_rng.randf_range(1.0, 2.2), 0.06, _rng.randf_range(0.6, 1.3)), TideProps.m(self, ["red", "steel", "orange"][k % 3]), Vector3(_rng.randf_range(-10, 10), _rng.randf() * 360.0, _rng.randf_range(-10, 10)), 0.02)
-		TideProps.add_mesh(a, TideProps.m(self, "snow"), _lumpy(k % 4, 0.35, 1.6), _lxf(p + Vector3(0.4, -0.1, 0.2), Vector3(0, _rng.randf() * 360.0, 0), Vector3(1.2, 0.35, 0.8)))
+		bank_snow("always", _lumpy(k % 4, 0.35, 1.6), _lxf(p + Vector3(0.4, -0.1, 0.2), Vector3(0, _rng.randf() * 360.0, 0), Vector3(1.2, 0.35, 0.8)))
 	TideProps.flush(self, a, "always")
 	TideProps.flush(self, ruin, "ruin")
 	TideProps.flush(self, grn, "green")

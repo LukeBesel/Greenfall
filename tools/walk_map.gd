@@ -173,8 +173,9 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	await _settle()
 	var want: float = GlobeView.ZOOM_HOME * pow(0.9, 3.0)
 	_check(absf(float(gv.view_state()["zoom"]) - want) < 0.01 and _cam_dist() < cam_d0 - 0.02, "three wheel notches up zoom in (%.2f, camera %.2f m -> %.2f m)" % [float(gv.view_state()["zoom"]), cam_d0, _cam_dist()])
-	for k: int in 40:
-		await _wheel(MOUSE_BUTTON_WHEEL_UP)
+	for k: int in 40:  # to the near end and no further: from there it goes down to the view from above
+		if float(gv.get("_zoom_to")) > GlobeView.ZOOM_MIN:
+			await _wheel(MOUSE_BUTTON_WHEEL_UP)
 	await _settle()
 	_check(is_equal_approx(float(gv.view_state()["zoom"]), GlobeView.ZOOM_MIN), "zooming in stops at the near limit (%.2f)" % float(gv.view_state()["zoom"]))
 	_check(_cam_clear(), "zoomed all the way in, the camera is not inside Lumi or the globe")
@@ -514,7 +515,7 @@ static func _cam_clear() -> bool:
 		return _cam_dist() > r * 1.2
 	var up: Vector3 = p.global_position.normalized()
 	var head: Vector3 = p.global_position + up * 0.9
-	return _cam_dist() > r * 1.5 and _cam().global_position.distance_to(head) > 0.9
+	return _cam_dist() > r * 1.15 and _cam().global_position.distance_to(head) > 0.9
 
 
 static func _near(a: Variant, b: Variant) -> bool:

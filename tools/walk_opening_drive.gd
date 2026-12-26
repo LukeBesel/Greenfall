@@ -1336,7 +1336,7 @@ static func _fly(destination: int, verify: bool, boarding: Dictionary) -> void:
 		if verify:
 			WalkOpening._check(watch.ascent_frames > 1 and watch.held_sales,
 				"no extra Verdance crew sales during %d ascent frames" % watch.ascent_frames)
-			_check_kit(departure, landed)
+			_check_landing(landed)
 		boarding.merge(_assembly_snapshot(departure))
 		_check_return_crew(at_pad, boarding, "boarding")
 	elif destination == 0:
@@ -1448,16 +1448,12 @@ static func _check_flight_orders(boarding: Dictionary, payments: Array[String]) 
 		actual, expected])
 
 
-static func _check_kit(departure: Dictionary, landed: Dictionary) -> void:
-	# Include anything the crew earned on the walk to the boarding ramp.
-	var wallet: Dictionary = departure.get("currencies", {})
-	var parts := BigNum.from_serialized(wallet.get("parts", [0, 0])).to_float()
-	var kit := Homeward.arrival_kit(1)
+static func _check_landing(landed: Dictionary) -> void:
 	var crew: Array = landed.get("robots", {}).get("robots", [])
 	var bench: bool = landed.get("hub_worlds", {}).get("0", {}).get("camp", {}).get("bench", false)
-	WalkOpening._check(bench and Camp.bench_ok() and crew.size() == kit.get("robots", []).size()
-		and is_equal_approx(GameState.get_currency("parts").to_float(), parts + float(kit.get("parts", 0))),
-		"the first Ochre checkpoint has its bench, arrival crew and the Parts balance plus one kit")
+	WalkOpening._check(bench and Camp.bench_ok() and crew.is_empty()
+		and GameState.get_currency("parts").to_float() < 1.0,
+		"the first Ochre checkpoint has its bench, no robots and no Parts")
 
 
 ## Board the earned rocket, walk out for a load and check the actual scale
