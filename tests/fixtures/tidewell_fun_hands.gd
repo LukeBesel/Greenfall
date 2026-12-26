@@ -41,9 +41,10 @@ func fly(site: int) -> bool:
 
 
 func _arrived(site: int) -> bool:
+	var hop: HubHop = purpose.sites.hop
 	var frame: HubFrame = purpose.so.hub_frame
 	var yard: SitePrefab = purpose.sm.prefab(site)
-	return purpose.site == site and not purpose.sites.hop.flying \
+	return purpose.site == site and not hop.flying and hop._veil == null \
 		and frame != null and frame.hub == site and not frame._switching \
 		and yard != null and yard.is_built and fun.get("_site") == site
 
