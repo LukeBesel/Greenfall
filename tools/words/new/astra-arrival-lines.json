@@ -9,33 +9,33 @@
  },
  "Glass lies in the sand. Raise the mast to survey all eight bases.": {
   "de": "Glas liegt im Sand. Richte den Mast auf, um alle acht Basen zu vermessen.",
-  "es": "Hay vidrio en la arena. Alza el mástil para medir las ocho bases.",
-  "fr": "Du verre dans le sable. Redresse le mât pour relever les huit bases.",
-  "ja": "砂の上にガラスが散らばってる。マストを立て直せば、八つの基地をすべて見渡せるよ。",
+  "es": "Hay vidrio en la arena. Alza el mástil y se verán las ocho bases.",
+  "fr": "Du verre dans le sable. Redresse le mât pour voir les huit bases.",
+  "ja": "砂の上にガラスが散ってる。マストを立てれば八つの基地が見渡せるよ。",
   "pt_BR": "Há vidro na areia. Erga o mastro para avistar as oito bases.",
   "zh_CN": "沙地上散落着玻璃。把测绘桅杆竖起来，就能看到全部八座基地。"
  },
- "That chain of buckets stripped the seabed. Wake the crane to lift silt.": {
-  "de": "Die Eimerkette hat den Meeresboden abgetragen. Weck den Kran für den Schlick.",
-  "es": "Esa cadena de cucharas arrasó el fondo marino. Despierta la grúa para sacar el lodo.",
+ "The bucket chain scraped the seabed. Wake the crane to lift silt.": {
+  "de": "Die Eimerkette schabte den Grund ab. Der Kran kann Schlick heben.",
+  "es": "Las cucharas rasparon el fondo. Despierta la grúa para sacar el lodo.",
   "fr": "Cette chaîne de godets a raclé le fond. Réveille la grue pour retirer la vase.",
   "ja": "あのバケットの列が海底を削ったんだ。クレーンを起こして泥をすくおう。",
-  "pt_BR": "A corrente de caçambas raspou o fundo do mar. Acorde o guindaste para tirar o lodo.",
-  "zh_CN": "那串挖斗刮光了海底。唤醒起重机，把淤泥清走吧。"
+  "pt_BR": "As caçambas rasparam o fundo. Acorde o guindaste para tirar o lodo.",
+  "zh_CN": "那排挖斗刮过海床。唤醒起重机，清走淤泥吧。"
  },
  "The ferry to the outer islands still has its ramp down.": {
   "de": "Bei der Fähre zu den äußeren Inseln ist die Rampe noch unten.",
   "es": "La rampa del ferri a las islas más lejanas sigue bajada.",
   "fr": "Le ferry des îles lointaines a encore sa rampe baissée.",
-  "ja": "遠くの島々へ渡るフェリーの乗り降り口が、今も下りたままだよ。",
+  "ja": "遠くの島々へ渡るフェリーは、まだスロープを下ろしたままだよ。",
   "pt_BR": "A rampa da balsa para as ilhas mais distantes continua abaixada.",
-  "zh_CN": "开往外围岛屿的渡船还放着跳板。"
+  "zh_CN": "开往外围岛屿的渡船还没收起跳板。"
  },
  "Four buoys mark Corran's last rig. The supply boat's still tied up.": {
   "de": "Vier Bojen um Corrans letzte Plattform. Das Versorgungsschiff liegt noch da.",
   "es": "Cuatro boyas rodean la última plataforma de Corran. La lancha sigue amarrada.",
-  "fr": "Quatre bouées entourent la dernière plateforme de Corran. Le bateau est encore amarré.",
-  "ja": "Corranが最後に建てたリグを四つのブイが囲んでる。補給船はまだつないだままだ。",
+  "fr": "Quatre bouées, un bateau amarré. La dernière plateforme de Corran.",
+  "ja": "Corranの最後のリグを囲む四つのブイ。補給船もまだつないである。",
   "pt_BR": "Quatro boias cercam a última plataforma de Corran. O barco segue amarrado.",
   "zh_CN": "四座浮标围着 Corran 最后一座平台。补给船还系在那里。"
  },
@@ -43,25 +43,25 @@
   "de": "Die Schüssel empfing jede Mitteilung der Mine. Gibt es noch Kopien?",
   "es": "Esa antena recibía todos los avisos de la mina. ¿Quedarán copias?",
   "fr": "Cette parabole captait chaque note de la mine. Reste-t-il des copies ?",
-  "ja": "あのパラボラアンテナで鉱山の通達を全部受けていたんだ。写しは残ってるかな？",
-  "pt_BR": "Aquela parabólica recebia cada memorando da mina. Será que restam cópias?",
+  "ja": "鉱山の通達は全部あのアンテナで受けていた。写しは残ってるかな？",
+  "pt_BR": "A parabólica recebia os memorandos da mina. Sobrou alguma cópia?",
   "zh_CN": "矿场的每份通知都由那面天线接收。还留着副本吗？"
  },
  "Those four loading bays once fed every crew on Rime.": {
-  "de": "Über diese vier Ladetore kam das Essen für alle Teams auf Rime.",
-  "es": "Por esos cuatro muelles de carga llegaba la comida de todas las cuadrillas de Rime.",
-  "fr": "Les repas de toutes les équipes de Rime passaient par ces quatre quais de chargement.",
+  "de": "Durch diese vier Tore kam das Essen für alle Teams auf Rime.",
+  "es": "De esos cuatro muelles salía la comida de todas las cuadrillas de Rime.",
+  "fr": "Les repas de toutes les équipes de Rime passaient par ces quatre quais.",
   "ja": "Rimeのみんなの食料は、あの四つの搬入口を通って届いたんだ。",
-  "pt_BR": "Por aquelas quatro docas de carga passava a comida de todas as equipes de Rime.",
+  "pt_BR": "A comida de todas as equipes de Rime passava por aquelas quatro docas.",
   "zh_CN": "Rime 各支队伍的口粮以前都从那四个装卸口运来。"
  },
  "Three sledges wait for their snowcat. Someone put it on a pedestal.": {
-  "de": "Drei Schlitten warten auf ihre Schneeraupe. Die hat jemand auf einen Sockel gestellt.",
+  "de": "Drei Schlitten warten. Ihre Schneeraupe steht auf einem Sockel.",
   "es": "Tres trineos esperan a la oruga de nieve. Alguien la puso en un pedestal.",
   "fr": "Trois traîneaux attendent leur chenillette. On l'a mise sur un piédestal.",
   "ja": "そりが三台、雪上車を待ってる。誰かが台座に載せちゃったよ。",
   "pt_BR": "Três trenós esperam pelo trator de neve. Alguém o pôs num pedestal.",
-  "zh_CN": "三架雪橇还在等雪地车。谁把车摆上了底座？"
+  "zh_CN": "三辆雪橇还在等雪地车。谁把车摆上了底座？"
  },
  "Three carts full of ice still stand on the rails by the second shaft.": {
   "de": "Am zweiten Schacht stehen noch drei Loren voll Eis auf den Schienen.",
@@ -89,8 +89,8 @@
  },
  "Fresh wheel tracks lead to the turntable. Who moved the engine?": {
   "de": "Frische Radspuren führen zur Drehscheibe. Wer hat die Lok bewegt?",
-  "es": "Hay huellas de ruedas recientes hasta la plataforma giratoria. ¿Quién movió la locomotora?",
-  "fr": "Des traces de roues fraîches mènent à la plaque tournante. Qui a bougé la locomotive ?",
+  "es": "Rodadas recientes hasta la plataforma giratoria. ¿Quién movió la locomotora?",
+  "fr": "Des traces toutes fraîches jusqu'à la plaque tournante. Qui a bougé la loco ?",
   "ja": "転車台まで新しい車輪の跡が続いてる。誰が機関車を動かしたんだろう？",
   "pt_BR": "Marcas recentes de rodas vão até o girador. Quem mexeu na locomotiva?",
   "zh_CN": "新鲜的车轮印一直通到转车台。谁挪动了机车？"
