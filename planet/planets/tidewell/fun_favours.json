@@ -1,0 +1,20 @@
+{
+	"_doc": "The islands' favours (fun_favours.gd). first_s, gap_s: play seconds from the end of the story to the first one asked over the radio, and between one ending and the next being asked. settle_s: on an island this long before anything is asked. quiet_s: an open favour nobody touched for so long is let go (its board keeps the note). board: metres from the pad. plays: site; near, far = metres from the pad to its place; room = level open ground round it; gift_s = seconds of the planet's income, parts.",
+	"first_s": 100,
+	"gap_s": 480,
+	"settle_s": 9,
+	"quiet_s": 1500,
+	"board": {"near": 15, "far": 75, "room": 1.6},
+	"plays": {
+		"bottles": {"site": 6, "near": 26, "far": 90, "room": 3.4, "gift_s": 60, "parts": 30},
+		"crab": {"site": 8, "near": 24, "far": 90, "room": 2.6, "gift_s": 60, "parts": 30,
+			"way_near_m": 48, "way_far_m": 85, "sees_m": 13.0, "shy_m": 2.6, "sees_deg": 62, "walk_ms": 1.0, "turn_s": 1.1},
+		"seamark": {"site": 3, "near": 26, "far": 95, "room": 4.6, "gift_s": 60, "parts": 30,
+			"lean_first": 1.3, "lean_last": 0.75, "lie_m": [6.0, 8.5]},
+		"sign": {"site": 1, "near": 24, "far": 90, "room": 4.4, "gift_s": 60, "parts": 30},
+		"pipe": {"site": 2, "near": 24, "far": 80, "room": 2.6, "gift_s": 60, "parts": 30},
+		"lantern": {"site": 7, "near": 26, "far": 95, "room": 4.2, "gift_s": 60, "parts": 30},
+		"terns": {"site": 9, "near": 26, "far": 100, "room": 3.0, "gift_s": 60, "parts": 30},
+		"phone": {"site": 11, "near": 26, "far": 100, "room": 2.6, "gift_s": 60, "parts": 30}
+	}
+}

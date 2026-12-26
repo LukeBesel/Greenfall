@@ -1,0 +1,922 @@
+{
+  "\"At the tone it will be four in the afternoon, on a Tuesday, eleven years ago. Please hold.\"": {
+    "de": "„Beim nächsten Ton ist es vier Uhr nachmittags, an einem Dienstag vor elf Jahren. Bitte bleiben Sie dran.“",
+    "es": "«Al oír la señal serán las cuatro de la tarde de un martes de hace once años. No cuelgue.»",
+    "fr": "« Au signal, il sera seize heures, un mardi d’il y a onze ans. Veuillez patienter. »",
+    "ja": "「合図の音で十一年前の火曜日、午後四時をお知らせします。そのままお待ちください」",
+    "pt_BR": "“Ao ouvir o sinal, serão quatro da tarde de uma terça-feira de onze anos atrás. Aguarde na linha.”",
+    "zh_CN": "“听到提示音时，将是十一年前一个星期二的下午四点。请稍候。”"
+  },
+  "\"Today the tide comes in, then goes out.\"": {
+    "de": "„Heute kommt die Flut und danach die Ebbe.“",
+    "es": "«Hoy subirá la marea y luego bajará.»",
+    "fr": "« Aujourd’hui, la marée monte, puis elle descend. »",
+    "ja": "「本日の潮は、満ちてから引きます」",
+    "pt_BR": "“Hoje a maré sobe e depois desce.”",
+    "zh_CN": "“今天的潮水先涨，后落。”"
+  },
+  "\"You have no new messages. You have one old one. It is a gull.\"": {
+    "de": "„Sie haben keine neuen Nachrichten. Sie haben eine alte. Es ist eine Möwe.“",
+    "es": "«No tiene mensajes nuevos. Tiene uno antiguo. Es una gaviota.»",
+    "fr": "« Vous n’avez aucun nouveau message. Vous en avez un ancien. C’est une mouette. »",
+    "ja": "「新しい伝言はありません。古い伝言が一件あります。カモメです」",
+    "pt_BR": "“Você não tem mensagens novas. Tem uma antiga. É uma gaivota.”",
+    "zh_CN": "“您没有新留言。有一条旧留言。是海鸥。”"
+  },
+  "\"Your call is important to us. We are out fishing.\"": {
+    "de": "„Ihr Anruf ist uns wichtig. Wir sind angeln.“",
+    "es": "«Su llamada es importante para nosotros. Nos hemos ido de pesca.»",
+    "fr": "« Votre appel est important pour nous. Nous sommes partis à la pêche. »",
+    "ja": "「大切なお電話をありがとうございます。ただいま釣りに出ています」",
+    "pt_BR": "“Sua ligação é importante para nós. Saímos para pescar.”",
+    "zh_CN": "“您的来电对我们很重要。我们钓鱼去了。”"
+  },
+  "%s needs a new sign. We left you the boat paint.": {
+    "de": "%s braucht ein neues Schild. Den Bootslack haben wir dir dagelassen.",
+    "es": "En %s hace falta un letrero nuevo. Te dejamos la pintura de barco.",
+    "fr": "Il faut un nouveau panneau à %s. On t’a laissé la peinture des bateaux.",
+    "ja": "%sに新しい看板がほしいんだ。船のペンキを置いておいたよ。",
+    "pt_BR": "%s precisa de uma placa nova. Deixamos a tinta de barco para você.",
+    "zh_CN": "%s需要一块新招牌。船漆给你留好了。"
+  },
+  "A DRAWING": {
+    "de": "EINE ZEICHNUNG",
+    "es": "UN DIBUJO",
+    "fr": "UN DESSIN",
+    "ja": "一枚の絵",
+    "pt_BR": "UM DESENHO",
+    "zh_CN": "一幅画"
+  },
+  "A FAVOUR": {
+    "de": "EIN GEFALLEN",
+    "es": "UN FAVOR",
+    "fr": "UN SERVICE",
+    "ja": "お願い",
+    "pt_BR": "UM FAVOR",
+    "zh_CN": "一个小忙"
+  },
+  "A birthday cake for somebody called Stern. No telephone.": {
+    "de": "Eine Geburtstagstorte für jemanden namens Stern. Kein Telefon.",
+    "es": "Una tarta de cumpleaños para alguien llamado Stern. Ni un teléfono.",
+    "fr": "Un gâteau d’anniversaire pour un certain Stern. Pas de téléphone.",
+    "ja": "スターンという人の誕生日ケーキ。電話はない。",
+    "pt_BR": "Um bolo de aniversário para alguém chamado Stern. Nada de telefone.",
+    "zh_CN": "一个生日蛋糕，送给叫斯特恩的人。没有电话。"
+  },
+  "A crab out for a walk": {
+    "de": "Eine Krabbe geht spazieren",
+    "es": "Un cangrejo de paseo",
+    "fr": "Un crabe en promenade",
+    "ja": "カニの散歩",
+    "pt_BR": "Um caranguejo a passeio",
+    "zh_CN": "散步的小螃蟹"
+  },
+  "A landmark for the boats": {
+    "de": "Eine Landmarke für die Boote",
+    "es": "Una señal para los barcos",
+    "fr": "Un repère pour les bateaux",
+    "ja": "船の目印",
+    "pt_BR": "Uma referência para os barcos",
+    "zh_CN": "船只的路标"
+  },
+  "A little crab at %s won’t walk home alone.": {
+    "de": "Bei %s traut sich eine kleine Krabbe nicht allein nach Hause.",
+    "es": "En %s hay un cangrejito que no quiere volver solo a casa.",
+    "fr": "À %s, un petit crabe ne veut pas rentrer seul.",
+    "ja": "%sの小さなカニが、一人じゃ家に帰れないんだ。",
+    "pt_BR": "Um caranguejinho em %s não quer voltar sozinho para casa.",
+    "zh_CN": "%s有只小螃蟹不肯独自回家。"
+  },
+  "A loaf of bread. It has gone to stone. No telephone.": {
+    "de": "Ein Laib Brot. Zu Stein geworden. Kein Telefon.",
+    "es": "Una hogaza de pan. Se ha vuelto de piedra. Ni un teléfono.",
+    "fr": "Une miche de pain. Elle s’est changée en pierre. Pas de téléphone.",
+    "ja": "パンが一つ。石になってる。電話はない。",
+    "pt_BR": "Um pão. Virou pedra. Nada de telefone.",
+    "zh_CN": "一条面包。已经变成石头了。没有电话。"
+  },
+  "A sail, folded very well. No telephone.": {
+    "de": "Ein sehr ordentlich gefaltetes Segel. Kein Telefon.",
+    "es": "Una vela muy bien doblada. Ni un teléfono.",
+    "fr": "Une voile très bien pliée. Pas de téléphone.",
+    "ja": "きれいにたたんだ帆が一枚。電話はない。",
+    "pt_BR": "Uma vela muito bem dobrada. Nada de telefone.",
+    "zh_CN": "一张叠得整整齐齐的帆。没有电话。"
+  },
+  "A sign that says LOCKER. No telephone.": {
+    "de": "Ein Schild mit der Aufschrift SPIND. Kein Telefon.",
+    "es": "Un cartel que dice TAQUILLA. Ni un teléfono.",
+    "fr": "Une pancarte qui dit CASIER. Pas de téléphone.",
+    "ja": "「ロッカー」と書いた札。電話はない。",
+    "pt_BR": "Uma placa que diz ARMÁRIO. Nada de telefone.",
+    "zh_CN": "一块写着“储物柜”的牌子。没有电话。"
+  },
+  "A small robot with very long arms, in ink and boat paint. Under it, in careful letters, a thank you.": {
+    "de": "Ein kleiner Roboter mit sehr langen Armen, mit Tinte und Bootslack gemalt. Darunter steht in Schönschrift ein Dankeschön.",
+    "es": "Un robot pequeño de brazos larguísimos, dibujado con tinta y pintura de barco. Debajo, con letra cuidada, pone «gracias».",
+    "fr": "Un petit robot aux très longs bras, à l’encre et à la peinture pour bateaux. Dessous, un « merci » écrit avec soin.",
+    "ja": "インクと船のペンキで描いた、腕の長い小さなロボット。下に丁寧な字で「ありがとう」。",
+    "pt_BR": "Um robô pequeno de braços compridos, desenhado com tinta de caneta e de barco. Embaixo, um «obrigado» em letra caprichada.",
+    "zh_CN": "一个用墨水和船漆画的小机器人，两条手臂很长。下面工工整整地写着“谢谢”。"
+  },
+  "All three are in the book. One has a very good opinion of your head.": {
+    "de": "Alle drei stehen im Buch. Eine hält sehr viel von deinem Kopf.",
+    "es": "Ya están los tres en el libro. Uno tiene muy buena opinión de tu cabeza.",
+    "fr": "Les trois sont dans le registre. L’une d’elles apprécie beaucoup ta tête.",
+    "ja": "三羽とも記録したよ。一羽は君の頭がずいぶん気に入ったみたいだね。",
+    "pt_BR": "As três estão no livro. Uma delas gostou muito da sua cabeça.",
+    "zh_CN": "三只都记在本子上了。有一只对你的脑袋评价很高。"
+  },
+  "An old phone is ringing at %s. We put it away in pieces.": {
+    "de": "Bei %s klingelt ein altes Telefon. Wir hatten es in Einzelteilen verstaut.",
+    "es": "En %s suena un teléfono viejo. Lo guardamos por piezas.",
+    "fr": "Un vieux téléphone sonne à %s. On l’avait rangé en pièces détachées.",
+    "ja": "%sで古い電話が鳴ってる。ばらばらにしてしまっておいたのに。",
+    "pt_BR": "Um telefone velho está tocando em %s. Guardamos as peças separadas.",
+    "zh_CN": "%s有部旧电话在响。我们明明把它拆开收好了。"
+  },
+  "An umbrella. It opens by itself. It was tired of waiting.": {
+    "de": "Ein Schirm. Er geht von selbst auf. Er war das Warten leid.",
+    "es": "Un paraguas. Se abre solo. Se cansó de esperar.",
+    "fr": "Un parapluie. Il s’ouvre tout seul. Il en avait assez d’attendre.",
+    "ja": "傘が一本。勝手に開いた。待ちくたびれたみたい。",
+    "pt_BR": "Um guarda-chuva. Abriu sozinho. Cansou de esperar.",
+    "zh_CN": "一把伞。自己打开了。它等烦了。"
+  },
+  "Another, smaller chest. It is locked. It doesn't ring.": {
+    "de": "Noch eine Kiste, eine kleinere. Sie ist zu und klingelt nicht.",
+    "es": "Otro cofre más pequeño. Está cerrado con llave. No suena.",
+    "fr": "Une autre malle, plus petite. Elle est fermée à clé. Elle ne sonne pas.",
+    "ja": "もう一つ、小さな箱だ。鍵がかかってる。音はしない。",
+    "pt_BR": "Outro baú, menor. Está trancado. Não toca.",
+    "zh_CN": "又一个小点的箱子。锁着。不会响。"
+  },
+  "Can you build a marker tall enough to see from the water at %s?": {
+    "de": "Kannst du bei %s eine Marke bauen, die vom Wasser aus zu sehen ist?",
+    "es": "¿Puedes hacer en %s una señal lo bastante alta para verla desde el agua?",
+    "fr": "À %s, peux-tu construire un repère assez haut pour qu’on le voie depuis la mer ?",
+    "ja": "%sに水の上からでも見える高い目印を作ってくれる？",
+    "pt_BR": "Pode montar em %s uma marca alta o bastante para ser vista do mar?",
+    "zh_CN": "能在%s搭个从水上也能看见的高标记吗？"
+  },
+  "Can you put the shadow show back together at %s?": {
+    "de": "Kannst du das Schattenspiel bei %s wieder zusammensetzen?",
+    "es": "¿Puedes recomponer el teatro de sombras de %s?",
+    "fr": "Peux-tu reconstituer le théâtre d’ombres à %s ?",
+    "ja": "%sの影絵を元に戻してくれる？",
+    "pt_BR": "Pode remontar o teatro de sombras em %s?",
+    "zh_CN": "能把%s的影子戏重新拼好吗？"
+  },
+  "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again.": {
+    "de": "Dreh die Kurbel. Jede Flasche antwortet der Reihe nach. Schwingt sie beim Ton des Horns mit, stimmt sie schon. Wasser macht den Ton tiefer. Leere eine volle Flasche aus, um neu anzufangen.",
+    "es": "Gira la manivela. Las botellas responden por turnos. Si una se balancea al sonar la bocina, déjala así. Añade agua para bajar la nota. Cuando se llene, vacíala para empezar de nuevo.",
+    "fr": "Tourne la manivelle. Chaque bouteille répond à son tour. Si elle se balance au son de la corne, laisse-la. Ajoute de l’eau pour un son plus grave. Vide une bouteille pleine pour recommencer.",
+    "ja": "汽笛を鳴らすと、ビンが順番に答える。汽笛に合わせて揺れたらそのままでいい。水を足すと音が低くなる。満杯になったら空にしてやり直せるよ。",
+    "pt_BR": "Gire a manivela. Cada garrafa responde na sua vez. Se balançar junto com a buzina, deixe como está. Ponha água para baixar o tom. Esvazie a garrafa cheia para recomeçar.",
+    "zh_CN": "摇响汽笛，瓶子会依次回应。跟着汽笛摇晃的瓶子就不用动了。加水能让音调变低。瓶子满了可以倒空重来。"
+  },
+  "Did you see that? A bottle swings along when the horn has its note.": {
+    "de": "Hast du das gesehen? Wenn das Horn ihren Ton trifft, schwingt die Flasche mit.",
+    "es": "¿Has visto? La botella se balancea cuando la bocina toca su nota.",
+    "fr": "Tu as vu ? Quand la corne joue sa note, la bouteille se balance.",
+    "ja": "見た？ 汽笛と音が合うとビンが揺れるよ。",
+    "pt_BR": "Viu só? A garrafa balança quando a buzina toca a nota dela.",
+    "zh_CN": "看见了吗？汽笛吹到相同的音时，瓶子就会跟着晃。"
+  },
+  "Eleven left gloves. No telephone.": {
+    "de": "Elf linke Handschuhe. Kein Telefon.",
+    "es": "Once guantes izquierdos. Ni un teléfono.",
+    "fr": "Onze gants gauches. Pas de téléphone.",
+    "ja": "左手の手袋が十一枚。電話はない。",
+    "pt_BR": "Onze luvas esquerdas. Nada de telefone.",
+    "zh_CN": "十一只左手手套。没有电话。"
+  },
+  "It can't see you there. It only looks where its face is.": {
+    "de": "Dort sieht sie dich nicht. Sie schaut nur geradeaus.",
+    "es": "Desde ahí no te ve. Solo mira al frente.",
+    "fr": "De là, il ne te voit pas. Il ne regarde que devant lui.",
+    "ja": "そこだと見えないよ。正面しか見てないんだ。",
+    "pt_BR": "Ele não vê você daí. Só olha para a frente.",
+    "zh_CN": "你站在那里它看不见。它只看正前方。"
+  },
+  "It leans to where the weights hang. Try the next one from the other side.": {
+    "de": "Der Stapel neigt sich zu den Gewichten. Versuch’s beim nächsten Stück von der anderen Seite.",
+    "es": "Se inclina hacia donde cuelgan las pesas. Prueba a poner lo siguiente desde el otro lado.",
+    "fr": "La pile penche du côté des poids. Essaie de poser le prochain objet de l’autre côté.",
+    "ja": "重りの方に傾いてるね。次は反対側から積んでみよう。",
+    "pt_BR": "A pilha pende para o lado dos pesos. Tente colocar a próxima peça pelo outro lado.",
+    "zh_CN": "它往挂着重物的方向歪。下一个试试从另一边放。"
+  },
+  "It likes the sardines. It doesn't like the walking.": {
+    "de": "Sie mag Sardinen. Herumlaufen mag sie weniger.",
+    "es": "Le gustan las sardinas. Que andes de un lado a otro, no tanto.",
+    "fr": "Elle aime les sardines. Elle aime moins quand tu marches.",
+    "ja": "イワシは好きみたい。歩かれるのは苦手だね。",
+    "pt_BR": "Ela gosta das sardinhas. Não gosta de ver você andando.",
+    "zh_CN": "它喜欢沙丁鱼。可它不喜欢你走来走去。"
+  },
+  "It was nearly down. Then you moved. I think that is the whole trick.": {
+    "de": "Sie war fast unten. Dann hast du dich bewegt. Ich glaube, das ist schon der ganze Trick.",
+    "es": "Casi había bajado. Entonces te moviste. Creo que ahí está el truco.",
+    "fr": "Elle avait presque atterri. Puis tu as bougé. Je crois que tout est là.",
+    "ja": "もう少しで降りそうだった。そこで君が動いた。それがコツみたいだね。",
+    "pt_BR": "Ela estava quase no chão. Aí você se mexeu. Acho que esse é o segredo.",
+    "zh_CN": "它差点就落下来了。然后你动了。我想窍门就在这儿。"
+  },
+  "It waves. I think it wants somebody to come close and wave back.": {
+    "de": "Sie winkt. Ich glaube, du sollst näher kommen und zurückwinken.",
+    "es": "Está saludando. Creo que quiere que te acerques y le devuelvas el saludo.",
+    "fr": "Il fait signe. Je crois qu’il veut qu’on s’approche pour lui rendre son salut.",
+    "ja": "手を振ってる。近くで振り返してほしいんだと思う。",
+    "pt_BR": "Ele está acenando. Acho que quer que você chegue perto e acene de volta.",
+    "zh_CN": "它在挥手。我猜它想让你走近点，也朝它挥挥手。"
+  },
+  "Look for the orange pennant. There’s a note by the landing pad.": {
+    "de": "Halte nach dem orangefarbenen Wimpel Ausschau. Am Landeplatz hängt ein Zettel.",
+    "es": "Busca el banderín naranja. Hay una nota junto a la plataforma de aterrizaje.",
+    "fr": "Cherche le fanion orange. Il y a un mot près de la plateforme d’atterrissage.",
+    "ja": "オレンジの旗を探して。着陸場のそばにメモがあるよ。",
+    "pt_BR": "Procure a bandeira laranja. Há um bilhete perto da plataforma de pouso.",
+    "zh_CN": "找找橙色的小旗。着陆台旁有张便条。"
+  },
+  "Nobody’s on the line": {
+    "de": "Niemand dran",
+    "es": "Nadie al otro lado",
+    "fr": "Personne au bout du fil",
+    "ja": "誰も出ない電話",
+    "pt_BR": "Ninguém na linha",
+    "zh_CN": "电话那头没人"
+  },
+  "Oh. I know this one. Don't tell me. You tell them.": {
+    "de": "Oh. Das weiß ich. Sag’s mir nicht. Sag’s ihnen.",
+    "es": "Ah. Esta me la sé. No me lo digas a mí. Díselo a ellos.",
+    "fr": "Oh. Je sais ce que c’est. Ne me dis rien. Dis-le aux autres.",
+    "ja": "あ、わかった。ぼくには言わないで。みんなに教えてあげて。",
+    "pt_BR": "Ah. Essa eu sei. Não me conte. Conte para eles.",
+    "zh_CN": "哦，我知道了。别告诉我，告诉他们。"
+  },
+  "One last leak": {
+    "de": "Ein letztes Leck",
+    "es": "Una última fuga",
+    "fr": "Une dernière fuite",
+    "ja": "最後の水漏れ",
+    "pt_BR": "Um último vazamento",
+    "zh_CN": "最后一处漏水"
+  },
+  "Only the bells of a telephone. The rest of it rings somewhere else. Without them, out of spite.": {
+    "de": "Nur die Glocken eines Telefons. Der Rest klingelt woanders weiter. Ohne sie. Aus Trotz.",
+    "es": "Solo las campanillas de un teléfono. El resto sigue sonando en otro sitio. Sin ellas, por llevar la contraria.",
+    "fr": "Juste les cloches d’un téléphone. Le reste sonne ailleurs. Sans elles, par esprit de contradiction.",
+    "ja": "電話のベルだけだ。残りは別の場所で鳴ってる。ベルなしで。意地だね。",
+    "pt_BR": "Só as campainhas de um telefone. O resto toca em outro lugar. Sem elas, por pura teimosia.",
+    "zh_CN": "只有电话的铃铛。剩下的部分在别处响。没了铃铛也要响，真倔。"
+  },
+  "Room for three pictures": {
+    "de": "Platz für drei Bilder",
+    "es": "Sitio para tres dibujos",
+    "fr": "De la place pour trois dessins",
+    "ja": "絵を三つ",
+    "pt_BR": "Espaço para três desenhos",
+    "zh_CN": "能画三幅画"
+  },
+  "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down.": {
+    "de": "Staple alle sechs Dinge auf den runden Sockel. Die Gewichte hängen jeweils zu dir. Geh um den Stapel herum, um ihn auszubalancieren. Du kannst das oberste Stück wieder abnehmen.",
+    "es": "Apila los seis objetos en la base redonda. El peso de cada uno cuelga de tu lado. Rodea la pila para equilibrarla. Puedes bajar el objeto de arriba.",
+    "fr": "Empile les six objets sur le socle rond. Chaque poids pend de ton côté. Fais le tour de la pile pour l’équilibrer. Tu peux retirer l’objet du dessus.",
+    "ja": "丸い台に六つ全部積んでね。重りはいつも君の側に下がる。周りを歩いてバランスを取ろう。一番上の物は下ろせるよ。",
+    "pt_BR": "Empilhe os seis objetos na base redonda. Cada peso fica pendurado do seu lado. Dê a volta na pilha para equilibrá-la. Pode tirar o objeto do topo.",
+    "zh_CN": "把六样东西都叠在圆底座上。每样东西的重物都朝你这边挂。绕到不同方向摆放，保持平衡。最上面的东西可以取下来。"
+  },
+  "Stand a few steps in front of the crab. It walks sideways while it can see you. Follow it to the pool. When it waves, step closer and wave back.": {
+    "de": "Stell dich ein paar Schritte vor die Krabbe. Solange sie dich sieht, läuft sie seitwärts. Begleite sie bis zum Becken. Wenn sie winkt, geh näher und wink zurück.",
+    "es": "Ponte unos pasos delante del cangrejo. Camina de lado mientras te ve. Síguelo hasta la poza. Cuando te salude, acércate y devuélvele el saludo.",
+    "fr": "Place-toi quelques pas devant le crabe. Il marche de côté tant qu’il te voit. Suis-le jusqu’au bassin. Quand il fait signe, approche et rends-lui son salut.",
+    "ja": "カニの正面に数歩離れて立とう。君が見える間は横に歩くよ。水場までついていって、手を振ったら近づいて振り返そう。",
+    "pt_BR": "Fique alguns passos à frente do caranguejo. Ele anda de lado enquanto vê você. Siga-o até o tanque. Quando ele acenar, chegue perto e acene de volta.",
+    "zh_CN": "在螃蟹正前方几步远的地方站好。看得见你时，它就会横着走。跟它走到水池。它挥手时，走近点，也朝它挥挥手。"
+  },
+  "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three.": {
+    "de": "Bleib in jedem Steinkreis still stehen. Zähl die Nieten am Pfosten. Bei einer reicht Ruhe. Bei zweien dreh dem Pfosten den Rücken zu. Bei dreien bring Sardinen mit.",
+    "es": "Quédate quieto dentro de cada círculo de piedras. Cuenta los remaches del poste. Con uno basta el silencio. Al de dos dale la espalda. Al de tres llévale sardinas.",
+    "fr": "Reste immobile dans chaque cercle de pierres. Compte les rivets du poteau. Un seul, il suffit de rester tranquille. Deux, tourne le dos au poteau. Trois, apporte des sardines.",
+    "ja": "石の輪の中でじっとして、柱の印を数えよう。一つならそのまま。二つなら柱に背中を向ける。三つならイワシを持ってきてね。",
+    "pt_BR": "Fique parado dentro de cada círculo de pedras. Conte os rebites do poste. Com um, basta ficar quieto. Com dois, vire as costas para o poste. Com três, leve sardinhas.",
+    "zh_CN": "站在每圈石头里别动。数数柱子上的铆钉。一颗就安静等着。两颗就背对柱子。三颗就带上沙丁鱼。"
+  },
+  "Start at the spray. Follow the dripping pipes at each fork. The valve is under an old tub. Lift it and turn the wheel.": {
+    "de": "Fang am Wasserstrahl an. Folge an jeder Abzweigung den tropfenden Rohren. Das Ventil ist unter einer alten Wanne. Heb sie an und dreh das Handrad.",
+    "es": "Empieza donde sale el chorro. En cada cruce, sigue los tubos que gotean. La válvula está bajo una tina vieja. Levántala y gira el volante.",
+    "fr": "Pars du jet d’eau. À chaque embranchement, suis les tuyaux qui gouttent. La vanne est sous une vieille bassine. Soulève-la et tourne la roue.",
+    "ja": "水が吹き出す所から出発。分かれ道では水のしたたる管をたどろう。古いたらいの下にバルブがある。たらいを持ち上げてハンドルを回してね。",
+    "pt_BR": "Comece no jato de água. Em cada bifurcação, siga os canos que pingam. A válvula fica debaixo de uma tina velha. Levante a tina e gire a roda.",
+    "zh_CN": "从喷水的地方出发。每到岔路就跟着滴水的管子走。阀门在一个旧盆下面。抬起盆，转动手轮。"
+  },
+  "Take a stencil from the rack, dip it in a pot and stamp the board. Fill all three spaces. Paint over anything you like. Put the stencil back and hang up the sign.": {
+    "de": "Nimm eine Schablone vom Gestell, tupfe sie in einen Topf und drucke das Motiv aufs Brett. Füll alle drei Felder. Du kannst sie übermalen. Leg die Schablone zurück und häng das Schild auf.",
+    "es": "Toma una plantilla del soporte, mójala en un bote y estampa la tabla. Llena los tres espacios. Puedes pintar encima. Devuelve la plantilla y cuelga el letrero.",
+    "fr": "Prends un pochoir sur le support, trempe-le dans un pot et imprime le motif sur la planche. Remplis les trois cases. Tu peux repeindre par-dessus. Repose le pochoir et accroche le panneau.",
+    "ja": "棚から型を取り、ペンキをつけて板に押そう。三か所全部に絵を入れてね。上から塗り直してもいいよ。型を戻したら看板を掛けよう。",
+    "pt_BR": "Pegue um molde no suporte, molhe no pote e estampe a tábua. Preencha os três espaços. Pode pintar por cima. Devolva o molde e pendure a placa.",
+    "zh_CN": "从架上拿个模板，蘸上漆，印在木板上。三个空位都要填满。想改就盖上重印。把模板放回去，再挂上招牌。"
+  },
+  "That is a sign. Put the stencil back and hang it up, or keep going. I would keep going.": {
+    "de": "Das nenne ich ein Schild. Leg die Schablone zurück und häng es auf. Oder mal weiter. Ich würde weitermalen.",
+    "es": "Eso sí que es un letrero. Devuelve la plantilla y cuélgalo. O sigue pintando. Yo seguiría.",
+    "fr": "Ça, c’est un panneau. Repose le pochoir et accroche-le. Ou continue à peindre. Moi, je continuerais.",
+    "ja": "いい看板だね。型を戻して看板を掛けよう。まだ塗ってもいいよ。ぼくなら続けるね。",
+    "pt_BR": "Isso sim é uma placa. Devolva o molde e pendure a placa. Ou continue pintando. Eu continuaria.",
+    "zh_CN": "这招牌真不错。把模板放回去，挂上招牌吧。也可以接着画。换我就接着画。"
+  },
+  "That one is shy. Turn your back and it might forget you are there.": {
+    "de": "Die ist scheu. Dreh ihr den Rücken zu, dann vergisst sie vielleicht, dass du da bist.",
+    "es": "Ese es tímido. Dale la espalda y quizá se olvide de que estás ahí.",
+    "fr": "Celle-là est timide. Tourne-lui le dos, elle oubliera peut-être ta présence.",
+    "ja": "あの子は恥ずかしがり屋だね。背中を向けたら君のことを忘れるかも。",
+    "pt_BR": "Essa é tímida. Vire de costas e talvez ela esqueça que você está aí.",
+    "zh_CN": "这只怕生。背对着它，也许它就忘了你在这儿。"
+  },
+  "That one was the lunch horn.": {
+    "de": "Das war die Mittagssirene.",
+    "es": "Esa era la bocina del almuerzo.",
+    "fr": "C’était la sirène du déjeuner.",
+    "ja": "お昼の合図だったね。",
+    "pt_BR": "Essa era a buzina do almoço.",
+    "zh_CN": "那是开饭的汽笛。"
+  },
+  "The boats can see your tower from out at sea. Nobody guessed what it was made of.": {
+    "de": "Vom Meer aus sehen die Boote deinen Turm. Niemand hat erraten, woraus er besteht.",
+    "es": "Desde el mar se ve tu torre. Nadie adivinó de qué estaba hecha.",
+    "fr": "Depuis le large, les bateaux voient ta tour. Personne n’a deviné de quoi elle était faite.",
+    "ja": "沖の船から君の塔が見えるよ。何でできてるか当てた人はいなかった。",
+    "pt_BR": "Os barcos conseguem ver sua torre lá do mar. Ninguém adivinhou do que ela era feita.",
+    "zh_CN": "海上的船都能看见你的塔了。谁也没猜到它是拿什么搭的。"
+  },
+  "The crab is home. It still waves at everyone who goes past.": {
+    "de": "Die Krabbe ist zu Hause. Sie winkt immer noch allen zu, die vorbeikommen.",
+    "es": "El cangrejo ya está en casa. Sigue saludando a todo el que pasa.",
+    "fr": "Le crabe est rentré. Il salue encore tous les passants.",
+    "ja": "カニは家に着いたよ。今も通る人みんなに手を振ってる。",
+    "pt_BR": "O caranguejo chegou em casa. Ainda acena para todo mundo que passa.",
+    "zh_CN": "螃蟹到家了。现在它还会朝每个路过的人挥手。"
+  },
+  "The crew's shower. One puff left. It was for you.": {
+    "de": "Die Mannschaftsdusche. Ein letzter Dampfstoß. Der war für dich.",
+    "es": "La ducha de la tripulación. Quedaba un soplo de vapor. Era para ti.",
+    "fr": "La douche de l’équipage. Il restait un nuage de vapeur. C’était pour toi.",
+    "ja": "乗組員のシャワーだ。最後の一吹きは君の分。",
+    "pt_BR": "O chuveiro da tripulação. Sobrou um sopro de vapor. Era para você.",
+    "zh_CN": "船员的淋浴。还剩最后一股蒸汽。留给你的。"
+  },
+  "The dial and the box. No receiver. So who is ringing?": {
+    "de": "Die Wählscheibe und das Gehäuse. Kein Hörer. Wer klingelt denn da?",
+    "es": "La rueda y la caja. Falta el auricular. Entonces, ¿quién llama?",
+    "fr": "Le cadran et le boîtier. Pas de combiné. Alors, qui appelle ?",
+    "ja": "ダイヤルと本体だ。受話器がない。じゃあ誰がかけてるの？",
+    "pt_BR": "O disco e a caixa. Nada de fone. Então quem está ligando?",
+    "zh_CN": "拨号盘和机身。没有听筒。那是谁在打电话？"
+  },
+  "The ferry robots look at the sail again. A teapot that blows? They don't think so.": {
+    "de": "Die Fährroboter schauen wieder aufs Segel. Eine Teekanne, die Wasser spuckt? Wohl kaum.",
+    "es": "Los robots del ferri vuelven a mirar la vela. ¿Una tetera que lanza chorros de agua? No lo creen.",
+    "fr": "Les robots du bac regardent encore la voile. Une théière qui souffle un jet d’eau ? Ils en doutent.",
+    "ja": "渡し船のロボットたちがまた帆を見る。潮を吹くティーポット？ 違うと思ってるみたい。",
+    "pt_BR": "Os robôs da balsa olham de novo para a vela. Um bule que solta jatos de água? Eles duvidam.",
+    "zh_CN": "渡船机器人又看了看帆。会喷水的茶壶？它们觉得不像。"
+  },
+  "The ferry robots look at the sail again. They have found many boots. This isn't one.": {
+    "de": "Die Fährroboter schauen wieder aufs Segel. Sie haben schon viele Stiefel gefunden. So sieht keiner aus.",
+    "es": "Los robots del ferri vuelven a mirar la vela. Han encontrado muchas botas. Eso no es una.",
+    "fr": "Les robots du bac regardent encore la voile. Ils ont trouvé bien des bottes. Ce n’en est pas une.",
+    "ja": "渡し船のロボットたちがまた帆を見る。長靴はたくさん拾ったけど、これは違う。",
+    "pt_BR": "Os robôs da balsa olham de novo para a vela. Já acharam muitas botas. Isso não é uma bota.",
+    "zh_CN": "渡船机器人又看了看帆。它们捡过很多靴子。这可不是。"
+  },
+  "The first bottle sounds too high to me.": {
+    "de": "Die erste Flasche klingt für mich zu hoch.",
+    "es": "La primera botella me suena demasiado aguda.",
+    "fr": "Je trouve que la première bouteille sonne trop aigu.",
+    "ja": "最初のビンは音が高すぎる気がする。",
+    "pt_BR": "Acho que o som da primeira garrafa está agudo demais.",
+    "zh_CN": "我觉得第一个瓶子的音太高了。"
+  },
+  "The first bottle sounds too low to me.": {
+    "de": "Die erste Flasche klingt für mich zu tief.",
+    "es": "La primera botella me suena demasiado grave.",
+    "fr": "Je trouve que la première bouteille sonne trop grave.",
+    "ja": "最初のビンは音が低すぎる気がする。",
+    "pt_BR": "Acho que o som da primeira garrafa está grave demais.",
+    "zh_CN": "我觉得第一个瓶子的音太低了。"
+  },
+  "The fourth bottle sounds too high to me.": {
+    "de": "Die vierte Flasche klingt für mich zu hoch.",
+    "es": "La cuarta botella me suena demasiado aguda.",
+    "fr": "Je trouve que la quatrième bouteille sonne trop aigu.",
+    "ja": "四つ目のビンは音が高すぎる気がする。",
+    "pt_BR": "Acho que o som da quarta garrafa está agudo demais.",
+    "zh_CN": "我觉得第四个瓶子的音太高了。"
+  },
+  "The fourth bottle sounds too low to me.": {
+    "de": "Die vierte Flasche klingt für mich zu tief.",
+    "es": "La cuarta botella me suena demasiado grave.",
+    "fr": "Je trouve que la quatrième bouteille sonne trop grave.",
+    "ja": "四つ目のビンは音が低すぎる気がする。",
+    "pt_BR": "Acho que o som da quarta garrafa está grave demais.",
+    "zh_CN": "我觉得第四个瓶子的音太低了。"
+  },
+  "The harbour call": {
+    "de": "Der Hafenruf",
+    "es": "La llamada del puerto",
+    "fr": "L’appel du port",
+    "ja": "港の合図",
+    "pt_BR": "O chamado do porto",
+    "zh_CN": "港口的呼唤"
+  },
+  "The last bottle sounds too high to me.": {
+    "de": "Die letzte Flasche klingt für mich zu hoch.",
+    "es": "La última botella me suena demasiado aguda.",
+    "fr": "Je trouve que la dernière bouteille sonne trop aigu.",
+    "ja": "最後のビンは音が高すぎる気がする。",
+    "pt_BR": "Acho que o som da última garrafa está agudo demais.",
+    "zh_CN": "我觉得最后一个瓶子的音太高了。"
+  },
+  "The last bottle sounds too low to me.": {
+    "de": "Die letzte Flasche klingt für mich zu tief.",
+    "es": "La última botella me suena demasiado grave.",
+    "fr": "Je trouve que la dernière bouteille sonne trop grave.",
+    "ja": "最後のビンは音が低すぎる気がする。",
+    "pt_BR": "Acho que o som da última garrafa está grave demais.",
+    "zh_CN": "我觉得最后一个瓶子的音太低了。"
+  },
+  "The leak has stopped. The birds have claimed the basin.": {
+    "de": "Das Leck ist dicht. Die Vögel haben das Becken übernommen.",
+    "es": "Ya no hay fuga. Los pájaros se han adueñado de la pila.",
+    "fr": "La fuite est réparée. Les oiseaux ont adopté le bassin.",
+    "ja": "水漏れは止まった。水場は鳥たちのものになったよ。",
+    "pt_BR": "O vazamento parou. Os pássaros tomaram conta da bacia.",
+    "zh_CN": "水不漏了。鸟儿们占了那个水盆。"
+  },
+  "The line is open again. We’re still waiting for somebody to call us back.": {
+    "de": "Die Leitung steht wieder. Jetzt warten wir auf einen Rückruf.",
+    "es": "La línea vuelve a funcionar. Aún esperamos que nos devuelvan la llamada.",
+    "fr": "La ligne est rétablie. On attend toujours qu’on nous rappelle.",
+    "ja": "電話はまたつながったよ。あとは誰かがかけ直してくれるのを待つだけ。",
+    "pt_BR": "A linha voltou. Ainda estamos esperando alguém ligar de volta.",
+    "zh_CN": "线路又通了。我们还在等人回电话。"
+  },
+  "The rain has put five bottles out of tune at %s. Can you match them to the old horn?": {
+    "de": "Bei %s hat der Regen fünf Flaschen verstimmt. Kannst du sie nach dem alten Horn stimmen?",
+    "es": "La lluvia desafinó cinco botellas en %s. ¿Puedes afinarlas con la vieja bocina?",
+    "fr": "À %s, la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?",
+    "ja": "%sで雨のせいでビン五本の音がずれた。古い汽笛の音に合わせてくれる？",
+    "pt_BR": "A chuva desafinou cinco garrafas em %s. Pode afiná-las pela velha buzina?",
+    "zh_CN": "%s有五个瓶子被雨淋跑了调。能把它们调得和老汽笛一样吗？"
+  },
+  "The receiver. That is all of it. The phone can go up on its post.": {
+    "de": "Der Hörer. Jetzt ist alles da. Das Telefon kann an den Pfosten.",
+    "es": "El auricular. Ya está todo. El teléfono puede volver al poste.",
+    "fr": "Le combiné. On a tout. Le téléphone peut retrouver son poteau.",
+    "ja": "受話器だ。これで全部そろった。電話を柱に戻せるよ。",
+    "pt_BR": "O fone. Pronto, temos tudo. Já dá para pôr o telefone no poste.",
+    "zh_CN": "听筒。全齐了。可以把电话装到柱子上了。"
+  },
+  "The second bottle sounds too high to me.": {
+    "de": "Die zweite Flasche klingt für mich zu hoch.",
+    "es": "La segunda botella me suena demasiado aguda.",
+    "fr": "Je trouve que la deuxième bouteille sonne trop aigu.",
+    "ja": "二つ目のビンは音が高すぎる気がする。",
+    "pt_BR": "Acho que o som da segunda garrafa está agudo demais.",
+    "zh_CN": "我觉得第二个瓶子的音太高了。"
+  },
+  "The second bottle sounds too low to me.": {
+    "de": "Die zweite Flasche klingt für mich zu tief.",
+    "es": "La segunda botella me suena demasiado grave.",
+    "fr": "Je trouve que la deuxième bouteille sonne trop grave.",
+    "ja": "二つ目のビンは音が低すぎる気がする。",
+    "pt_BR": "Acho que o som da segunda garrafa está grave demais.",
+    "zh_CN": "我觉得第二个瓶子的音太低了。"
+  },
+  "The shadow on the sail": {
+    "de": "Der Schatten auf dem Segel",
+    "es": "La sombra en la vela",
+    "fr": "L’ombre sur la voile",
+    "ja": "帆に映る影",
+    "pt_BR": "A sombra na vela",
+    "zh_CN": "帆上的影子"
+  },
+  "The sign is up. Now the boats slow down to look at it.": {
+    "de": "Das Schild hängt. Jetzt fahren die Boote langsamer, um es sich anzusehen.",
+    "es": "El letrero ya está colgado. Ahora los barcos reducen la marcha para verlo.",
+    "fr": "Le panneau est en place. Les bateaux ralentissent pour le regarder.",
+    "ja": "看板が掛かったよ。今は船が速度を落として見ていくんだ。",
+    "pt_BR": "A placa está no lugar. Agora os barcos diminuem a velocidade para olhar.",
+    "zh_CN": "招牌挂好了。现在船只都会慢下来看看它。"
+  },
+  "The third bottle sounds too high to me.": {
+    "de": "Die dritte Flasche klingt für mich zu hoch.",
+    "es": "La tercera botella me suena demasiado aguda.",
+    "fr": "Je trouve que la troisième bouteille sonne trop aigu.",
+    "ja": "三つ目のビンは音が高すぎる気がする。",
+    "pt_BR": "Acho que o som da terceira garrafa está agudo demais.",
+    "zh_CN": "我觉得第三个瓶子的音太高了。"
+  },
+  "The third bottle sounds too low to me.": {
+    "de": "Die dritte Flasche klingt für mich zu tief.",
+    "es": "La tercera botella me suena demasiado grave.",
+    "fr": "Je trouve que la troisième bouteille sonne trop grave.",
+    "ja": "三つ目のビンは音が低すぎる気がする。",
+    "pt_BR": "Acho que o som da terceira garrafa está grave demais.",
+    "zh_CN": "我觉得第三个瓶子的音太低了。"
+  },
+  "There’s a leak at %s. We can’t find the shutoff valve.": {
+    "de": "Bei %s ist ein Leck. Wir finden das Absperrventil nicht.",
+    "es": "Hay una fuga en %s. No encontramos la llave de paso.",
+    "fr": "Il y a une fuite à %s. On ne trouve pas la vanne d’arrêt.",
+    "ja": "%sで水漏れだ。水を止めるバルブが見つからない。",
+    "pt_BR": "Há um vazamento em %s. Não encontramos o registro.",
+    "zh_CN": "%s有个地方漏水。我们找不到总阀了。"
+  },
+  "This wheel isn't on anything. Somebody just liked wheels.": {
+    "de": "Dieses Rad ist nirgendwo angeschlossen. Da mochte wohl jemand Räder.",
+    "es": "Este volante no está conectado a nada. A alguien le gustaban los volantes.",
+    "fr": "Cette roue n’est reliée à rien. Quelqu’un aimait les roues, c’est tout.",
+    "ja": "このハンドル、どこにもつながってないよ。好きな人がいたんだね。",
+    "pt_BR": "Essa roda não está ligada a nada. Alguém só gostava de rodas.",
+    "zh_CN": "这个手轮什么也没接。有人就是喜欢手轮。"
+  },
+  "Three empty perches": {
+    "de": "Drei leere Sitzplätze",
+    "es": "Tres posaderos vacíos",
+    "fr": "Trois perchoirs vides",
+    "ja": "空っぽの止まり木が三本",
+    "pt_BR": "Três poleiros vazios",
+    "zh_CN": "三根空鸟架"
+  },
+  "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too.": {
+    "de": "Dreh die drei Tische und beobachte die Schatten auf dem Segel, bis sie ein Bild ergeben. Wähle die passende Karte. Das Bild darf auch spiegelverkehrt sein.",
+    "es": "Gira las tres mesas. Observa las sombras de la vela hasta que formen una imagen. Elige la tarjeta que coincida. La imagen también vale al revés.",
+    "fr": "Tourne les trois plateaux. Observe les ombres sur la voile jusqu’à ce qu’elles forment une image. Choisis la carte correspondante. L’image en miroir convient aussi.",
+    "ja": "三つの台を回して、帆に映る影が一つの絵になるようにしよう。同じ絵のカードを選んでね。左右が逆でも大丈夫。",
+    "pt_BR": "Gire as três mesas. Observe as sombras na vela até formarem uma imagem. Escolha a carta correspondente. A imagem também vale ao contrário.",
+    "zh_CN": "转动三个台子，看帆上的影子拼成一幅画。选出对应的卡片。画面左右相反也算。"
+  },
+  "Watch for a door that shakes when the phone rings. Open it. Find all three pieces, then answer the phone by the pennant.": {
+    "de": "Sieh nach, welche Tür beim Klingeln zittert. Mach sie auf. Finde alle drei Teile und nimm dann am Wimpel den Hörer ab.",
+    "es": "Fíjate en qué puerta tiembla al sonar el teléfono. Ábrela. Busca las tres piezas y descuelga el teléfono junto al banderín.",
+    "fr": "Repère la porte qui tremble quand le téléphone sonne. Ouvre-la. Trouve les trois pièces, puis décroche le téléphone près du fanion.",
+    "ja": "電話が鳴る時に震える扉を見つけて開けよう。三つの部品を集めたら、旗のそばで受話器を取ってね。",
+    "pt_BR": "Veja qual porta treme quando o telefone toca. Abra a porta. Encontre as três peças e atenda o telefone perto da bandeira.",
+    "zh_CN": "电话响时，看看哪扇门在晃。打开它。找齐三个零件，再到小旗旁接电话。"
+  },
+  "We got a full house for the show. Three robots and a gull.": {
+    "de": "Das Haus war ausverkauft. Drei Roboter und eine Möwe.",
+    "es": "Lleno total en la función. Tres robots y una gaviota.",
+    "fr": "On a joué à guichets fermés. Trois robots et une mouette.",
+    "ja": "満員だったよ。ロボット三台とカモメ一羽。",
+    "pt_BR": "A casa lotou. Três robôs e uma gaivota.",
+    "zh_CN": "演出满座了。三个机器人和一只海鸥。"
+  },
+  "We heard all five notes from the quay. The wind can take it from here.": {
+    "de": "Wir haben alle fünf Töne am Kai gehört. Den Rest übernimmt der Wind.",
+    "es": "Desde el muelle oímos las cinco notas. Ahora le toca al viento.",
+    "fr": "On a entendu les cinq notes depuis le quai. Le vent prend la relève.",
+    "ja": "岸壁まで五つの音が届いたよ。あとは風に任せよう。",
+    "pt_BR": "Ouvimos as cinco notas do cais. Agora é com o vento.",
+    "zh_CN": "在码头上，五个音我们都听见了。接下来就交给风吧。"
+  },
+  "We’re counting terns at %s. They keep counting us instead.": {
+    "de": "Wir zählen bei %s Seeschwalben. Bisher zählen sie nur uns.",
+    "es": "Estamos contando charranes en %s. Ellos se empeñan en contarnos a nosotros.",
+    "fr": "À %s, on compte les sternes. Elles s’obstinent à nous compter à leur tour.",
+    "ja": "%sでアジサシを数えてる。向こうもこっちを数えてるよ。",
+    "pt_BR": "Estamos contando andorinhas-do-mar em %s. Elas insistem em contar a gente.",
+    "zh_CN": "我们在%s数燕鸥。它们倒数起我们来了。"
+  },
+  "crank the horn": {
+    "de": "die Nebelhornkurbel drehen",
+    "es": "girar la manivela de la bocina",
+    "fr": "tourner la manivelle de la corne de brume",
+    "ja": "汽笛のハンドルを回す",
+    "pt_BR": "girar a manivela da buzina",
+    "zh_CN": "摇响汽笛"
+  },
+  "dab it in blue": {
+    "de": "in blaue Farbe tupfen",
+    "es": "mojar en azul",
+    "fr": "tremper dans le bleu",
+    "ja": "青いペンキをつける",
+    "pt_BR": "molhar na tinta azul",
+    "zh_CN": "蘸蓝漆"
+  },
+  "dab it in red": {
+    "de": "in rote Farbe tupfen",
+    "es": "mojar en rojo",
+    "fr": "tremper dans le rouge",
+    "ja": "赤いペンキをつける",
+    "pt_BR": "molhar na tinta vermelha",
+    "zh_CN": "蘸红漆"
+  },
+  "dab it in white": {
+    "de": "in weiße Farbe tupfen",
+    "es": "mojar en blanco",
+    "fr": "tremper dans le blanc",
+    "ja": "白いペンキをつける",
+    "pt_BR": "molhar na tinta branca",
+    "zh_CN": "蘸白漆"
+  },
+  "dab it in yellow": {
+    "de": "in gelbe Farbe tupfen",
+    "es": "mojar en amarillo",
+    "fr": "tremper dans le jaune",
+    "ja": "黄色いペンキをつける",
+    "pt_BR": "molhar na tinta amarela",
+    "zh_CN": "蘸黄漆"
+  },
+  "hang up the sign": {
+    "de": "das Schild aufhängen",
+    "es": "colgar el letrero",
+    "fr": "accrocher le panneau",
+    "ja": "看板を掛ける",
+    "pt_BR": "pendurar a placa",
+    "zh_CN": "挂起招牌"
+  },
+  "lift %s": {
+    "de": "%s anheben",
+    "es": "levantar %s",
+    "fr": "soulever %s",
+    "ja": "%sを持ち上げる",
+    "pt_BR": "levantar %s",
+    "zh_CN": "举起%s"
+  },
+  "lift the tub": {
+    "de": "die Wanne anheben",
+    "es": "levantar la tina",
+    "fr": "soulever la bassine",
+    "ja": "たらいを持ち上げる",
+    "pt_BR": "levantar a tina",
+    "zh_CN": "抬起大盆"
+  },
+  "look at the drawing": {
+    "de": "die Zeichnung ansehen",
+    "es": "mirar el dibujo",
+    "fr": "regarder le dessin",
+    "ja": "絵を見る",
+    "pt_BR": "olhar o desenho",
+    "zh_CN": "看图画"
+  },
+  "open the locker": {
+    "de": "den Spind öffnen",
+    "es": "abrir la taquilla",
+    "fr": "ouvrir le casier",
+    "ja": "ロッカーを開ける",
+    "pt_BR": "abrir o armário",
+    "zh_CN": "打开储物柜"
+  },
+  "open the oven": {
+    "de": "den Ofen öffnen",
+    "es": "abrir el horno",
+    "fr": "ouvrir le four",
+    "ja": "オーブンを開ける",
+    "pt_BR": "abrir o forno",
+    "zh_CN": "打开烤箱"
+  },
+  "open the sea chest": {
+    "de": "die Seekiste öffnen",
+    "es": "abrir el cofre marinero",
+    "fr": "ouvrir la malle de marin",
+    "ja": "船の箱を開ける",
+    "pt_BR": "abrir o baú de bordo",
+    "zh_CN": "打开船箱"
+  },
+  "pick up the phone": {
+    "de": "den Hörer abnehmen",
+    "es": "descolgar el teléfono",
+    "fr": "décrocher le téléphone",
+    "ja": "受話器を取る",
+    "pt_BR": "atender o telefone",
+    "zh_CN": "接电话"
+  },
+  "pour in a little water": {
+    "de": "etwas Wasser einfüllen",
+    "es": "añadir un poco de agua",
+    "fr": "verser un peu d’eau",
+    "ja": "少し水を注ぐ",
+    "pt_BR": "pôr um pouco de água",
+    "zh_CN": "倒入一点水"
+  },
+  "print %s here": {
+    "de": "%s hier aufdrucken",
+    "es": "estampar %s aquí",
+    "fr": "imprimer %s ici",
+    "ja": "ここに%sを押す",
+    "pt_BR": "estampar %s aqui",
+    "zh_CN": "在这里印上%s"
+  },
+  "put %s back": {
+    "de": "%s zurücklegen",
+    "es": "devolver %s",
+    "fr": "reposer %s",
+    "ja": "%sを戻す",
+    "pt_BR": "devolver %s",
+    "zh_CN": "放回%s"
+  },
+  "put %s on top, heavy end to you": {
+    "de": "%s obenauf legen, schwere Seite zu dir",
+    "es": "poner %s encima, con el lado pesado hacia ti",
+    "fr": "poser %s en haut, côté lourd vers toi",
+    "ja": "%sを重い方を手前にして積む",
+    "pt_BR": "pôr %s no topo, com o lado pesado para você",
+    "zh_CN": "把%s放在顶上，重的一头朝自己"
+  },
+  "put the sardines back": {
+    "de": "die Sardinen zurücklegen",
+    "es": "devolver las sardinas",
+    "fr": "reposer les sardines",
+    "ja": "イワシを戻す",
+    "pt_BR": "devolver as sardinhas",
+    "zh_CN": "放回沙丁鱼"
+  },
+  "say it is a boot": {
+    "de": "auf einen Stiefel tippen",
+    "es": "decir que es una bota",
+    "fr": "dire que c’est une botte",
+    "ja": "長靴と答える",
+    "pt_BR": "dizer que é uma bota",
+    "zh_CN": "回答是靴子"
+  },
+  "say it is a teapot": {
+    "de": "auf eine Teekanne tippen",
+    "es": "decir que es una tetera",
+    "fr": "dire que c’est une théière",
+    "ja": "ティーポットと答える",
+    "pt_BR": "dizer que é um bule",
+    "zh_CN": "回答是茶壶"
+  },
+  "say it is a whale": {
+    "de": "auf einen Wal tippen",
+    "es": "decir que es una ballena",
+    "fr": "dire que c’est une baleine",
+    "ja": "クジラと答える",
+    "pt_BR": "dizer que é uma baleia",
+    "zh_CN": "回答是鲸鱼"
+  },
+  "shut the valve": {
+    "de": "das Ventil schließen",
+    "es": "cerrar la válvula",
+    "fr": "fermer la vanne",
+    "ja": "バルブを閉める",
+    "pt_BR": "fechar a válvula",
+    "zh_CN": "关上阀门"
+  },
+  "take a tin of sardines": {
+    "de": "eine Dose Sardinen nehmen",
+    "es": "tomar una lata de sardinas",
+    "fr": "prendre une boîte de sardines",
+    "ja": "イワシの缶詰を取る",
+    "pt_BR": "pegar uma lata de sardinhas",
+    "zh_CN": "拿一罐沙丁鱼"
+  },
+  "take the stencil of %s": {
+    "de": "die Schablone für %s nehmen",
+    "es": "tomar la plantilla con %s",
+    "fr": "prendre le pochoir avec %s",
+    "ja": "%sの型を取る",
+    "pt_BR": "pegar o molde com %s",
+    "zh_CN": "拿起%s模板"
+  },
+  "take the top one down": {
+    "de": "das oberste Stück herunternehmen",
+    "es": "bajar lo de arriba",
+    "fr": "retirer l’objet du dessus",
+    "ja": "一番上の物を下ろす",
+    "pt_BR": "tirar o objeto do topo",
+    "zh_CN": "取下最上面的东西"
+  },
+  "the boat": {
+    "de": "das Boot",
+    "es": "el barco",
+    "fr": "le bateau",
+    "ja": "船",
+    "pt_BR": "o barco",
+    "zh_CN": "小船"
+  },
+  "the fridge": {
+    "de": "den Kühlschrank",
+    "es": "la nevera",
+    "fr": "le frigo",
+    "ja": "冷蔵庫",
+    "pt_BR": "a geladeira",
+    "zh_CN": "冰箱"
+  },
+  "the oil drum": {
+    "de": "das Ölfass",
+    "es": "el bidón de aceite",
+    "fr": "le baril d’huile",
+    "ja": "ドラム缶",
+    "pt_BR": "o tambor de óleo",
+    "zh_CN": "油桶"
+  },
+  "the television": {
+    "de": "den Fernseher",
+    "es": "el televisor",
+    "fr": "le téléviseur",
+    "ja": "テレビ",
+    "pt_BR": "a televisão",
+    "zh_CN": "电视机"
+  },
+  "the tern": {
+    "de": "die Seeschwalbe",
+    "es": "el charrán",
+    "fr": "la sterne",
+    "ja": "アジサシ",
+    "pt_BR": "a andorinha-do-mar",
+    "zh_CN": "燕鸥"
+  },
+  "the traffic cone": {
+    "de": "den Leitkegel",
+    "es": "el cono de tráfico",
+    "fr": "le cône de signalisation",
+    "ja": "カラーコーン",
+    "pt_BR": "o cone de trânsito",
+    "zh_CN": "路锥"
+  },
+  "the tyre": {
+    "de": "den Reifen",
+    "es": "el neumático",
+    "fr": "le pneu",
+    "ja": "タイヤ",
+    "pt_BR": "o pneu",
+    "zh_CN": "轮胎"
+  },
+  "the washing machine": {
+    "de": "die Waschmaschine",
+    "es": "la lavadora",
+    "fr": "la machine à laver",
+    "ja": "洗濯機",
+    "pt_BR": "a máquina de lavar",
+    "zh_CN": "洗衣机"
+  },
+  "the whale": {
+    "de": "den Wal",
+    "es": "la ballena",
+    "fr": "la baleine",
+    "ja": "クジラ",
+    "pt_BR": "a baleia",
+    "zh_CN": "鲸鱼"
+  },
+  "tip the bottle out": {
+    "de": "die Flasche ausleeren",
+    "es": "vaciar la botella",
+    "fr": "vider la bouteille",
+    "ja": "ビンを空にする",
+    "pt_BR": "esvaziar a garrafa",
+    "zh_CN": "倒空瓶子"
+  },
+  "turn the blue table (three studs)": {
+    "de": "den blauen Tisch drehen (drei Nieten)",
+    "es": "girar la mesa azul (tres remaches)",
+    "fr": "tourner le plateau bleu (trois rivets)",
+    "ja": "青い台を回す（目印は三つ）",
+    "pt_BR": "girar a mesa azul (três rebites)",
+    "zh_CN": "转动蓝台（三个铆钉）"
+  },
+  "turn the red table (one stud)": {
+    "de": "den roten Tisch drehen (eine Niete)",
+    "es": "girar la mesa roja (un remache)",
+    "fr": "tourner le plateau rouge (un rivet)",
+    "ja": "赤い台を回す（目印は一つ）",
+    "pt_BR": "girar a mesa vermelha (um rebite)",
+    "zh_CN": "转动红台（一个铆钉）"
+  },
+  "turn the wheel": {
+    "de": "das Handrad drehen",
+    "es": "girar el volante",
+    "fr": "tourner la roue",
+    "ja": "ハンドルを回す",
+    "pt_BR": "girar a roda",
+    "zh_CN": "转动手轮"
+  },
+  "turn the yellow table (two studs)": {
+    "de": "den gelben Tisch drehen (zwei Nieten)",
+    "es": "girar la mesa amarilla (dos remaches)",
+    "fr": "tourner le plateau jaune (deux rivets)",
+    "ja": "黄色い台を回す（目印は二つ）",
+    "pt_BR": "girar a mesa amarela (dois rebites)",
+    "zh_CN": "转动黄台（两个铆钉）"
+  },
+  "wave at the crab": {
+    "de": "der Krabbe zuwinken",
+    "es": "saludar al cangrejo",
+    "fr": "saluer le crabe",
+    "ja": "カニに手を振る",
+    "pt_BR": "acenar para o caranguejo",
+    "zh_CN": "向螃蟹挥手"
+  },
+  "wave back": {
+    "de": "zurückwinken",
+    "es": "devolver el saludo",
+    "fr": "rendre le salut",
+    "ja": "手を振り返す",
+    "pt_BR": "acenar de volta",
+    "zh_CN": "挥手回应"
+  }
+}
