@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:06 UTC
+26 December 2026 · 10:08 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -84,7 +84,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G86 · locked-tools-say | `team/astra-locked-tools-say` · [bf6030f42](https://github.com/LukeBesel/Greenfall/commit/bf6030f42defc4c7ac53628e7a72679f245fd0d3) | CODE READY | [#532](https://github.com/LukeBesel/Greenfall/pull/532) | 17 thresholds, 29 level cells, pin conditions, six languages and font widths checked. Independent read. Text only. | No Godot or Python. Run tool_levels, extraction, words and pin/bench wrap, load, travel and both presets. | None |
 | G87 · dots-explained | `team/astra-dots-explained` · [31556e4af](https://github.com/LukeBesel/Greenfall/commit/31556e4af07905accae29dac24679b610b46dac4) | CODE READY | [#533](https://github.com/LukeBesel/Greenfall/pull/533) | One description, six locales, 11 types, seven signs, four ranks and silent unlock checked. Second read. | No engine or extractor. Test signs, codex, crew, widths, silent unlock, load and travel on High/Low. | None |
 | G88 · dance-songs | `team/astra-dance-songs` · [b2bbb71a6](https://github.com/LukeBesel/Greenfall/commit/b2bbb71a6fa469e24c95be1bc5fe43e6fce1d2d1) | CODE READY | [#534](https://github.com/LukeBesel/Greenfall/pull/534) | 92 metadata joins, 13 artists, 8 styles, 278 coverage cases, API and UID checks. Second read. | No engine or playback. Run dance_songs, lumi_dance and tunes including discovery, load and return. | None |
-| G89 · pad-only | `team/astra-pad-only` | claimed | — | None, starting at `31e8c85eb` | Every action with its button, faults first | None |
+| G89 · pad-only | `team/astra-pad-only` · [d845b0f6a](https://github.com/LukeBesel/Greenfall/commit/d845b0f6af09baf3004973d0084c2c6c7ab4c1de) | CODE READY | [#537](https://github.com/LukeBesel/Greenfall/pull/537) | Mapped three games, 12 races, 20 favours and Locker. 16 bindings, 39 scripts, 60 prompt checks. Second read. | No pad/engine. Test slow boat A, throw, big UI Locker focus, swap, both presets, load and travel. | Race owner to confirm hidden dismount. Yard guide wording supplied in PR. |
 | G90 · calm-setting | `team/astra-calm-setting` | claimed | — | None, starting at `31e8c85eb` | A table; each repair with the switch the neighbours use | None |
 | G91 · empty-screens | `team/astra-empty-screens` · [688a51b48](https://github.com/LukeBesel/Greenfall/commit/688a51b48eeec179b708c47f8b79783f282c26b1) | CODE READY | [#536](https://github.com/LukeBesel/Greenfall/pull/536) | Checked five surfaces, first CD rules, empty and missing crew snapshots, 48 translations, markers, glyphs, font metrics and second read. | Needs Godot, Python extraction, UI suites and narrow High/Low screens, quit/load and return. | None |
 | G92 · sound-pairs | `team/astra-sound-pairs` | claimed | — | None, starting at `31e8c85eb` | Table: moment, sounds, file and line, proposal | None |
