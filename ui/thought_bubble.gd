@@ -116,7 +116,8 @@ func _restyle() -> void:
 	var tall: float = ceilf(rows * row) + float((rows - 1) * _label.get_theme_constant("line_spacing"))
 	var inner := Vector2(ceilf(box.x) + 2.0, tall)  # not read back: a set size is held at the label's old minimum
 	_label.size = inner
-	_name.visible = Settings.bubble_names
+	# CrewTalk.look_text already includes the robot's own name.
+	_name.visible = Settings.bubble_names and who in ["lumi", "juno"]
 	if _name.visible:
 		_name.text = name_of(who)
 		_name.add_theme_font_size_override("font_size", Subtitles.font_sizes()[0])

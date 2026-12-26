@@ -18,6 +18,9 @@ var _left: float = 0.0
 
 
 func tell(line: String, bot: SphereBot, lumi: Node3D) -> void:
+	if BotCharacter.story_busy(lumi):
+		_cut()
+		return
 	_left = HOLD_S
 	_lumi = lumi
 	if _on and _bot == bot and _label.text == line:
@@ -31,7 +34,7 @@ func tell(line: String, bot: SphereBot, lumi: Node3D) -> void:
 		_restyle()
 		_place()
 	else:
-		show_line(line, "juno", bot)
+		show_line(line, "robot", bot)
 
 
 func _restyle() -> void:
@@ -40,15 +43,25 @@ func _restyle() -> void:
 	_glass.light = BotBadge.AMBER
 
 
+## A film can start during HOLD_S or even after hide_line() has begun its fade.
+func _cut() -> void:
+	if _fade:
+		_fade.kill()
+		_fade = null
+		_glass.modulate.a = 0.0
+	_left = 0.0
+	_on = false
+	visible = false
+	set_process(false)
+
+
 func _process(delta: float) -> void:
+	if not is_instance_valid(_bot) or not is_instance_valid(_lumi) or BotCharacter.story_busy(_lumi):
+		_cut()
+		return
 	_left -= delta
 	if _left <= 0.0:
 		hide_line()
-	if not is_instance_valid(_bot):
-		visible = false
-		set_process(false)
-		_on = false
-		return
 	_place()
 
 

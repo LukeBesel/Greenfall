@@ -11,6 +11,8 @@ static var _t: SphereTerrain
 var _reduced: bool
 var _quality: int
 var _flags: Dictionary
+var _old_bar: Subtitles
+var _old_film: bool
 
 
 func before_all() -> void:
@@ -22,6 +24,8 @@ func before_each() -> void:
 	_reduced = Settings.reduced_motion
 	_quality = Settings.quality
 	_flags = GameState.flags
+	_old_bar = Subtitles.current
+	_old_film = Subtitles.film_holds_toasts
 	GameState.flags = {}
 	Settings.reduced_motion = false
 	Settings.quality = 2
@@ -32,6 +36,8 @@ func after_each() -> void:
 	Settings.reduced_motion = _reduced
 	Settings.quality = _quality
 	GameState.flags = _flags
+	Subtitles.current = _old_bar
+	Subtitles.film_holds_toasts = _old_film
 
 
 func _crew() -> SphereCrew:
@@ -305,6 +311,110 @@ func test_its_bubble_says_what_it_is_like_unless_it_needs_help() -> void:
 	assert_eq(BotCharacter.card(crew, u), CrewTalk.look_text(crew, u), "one that is stuck says only that")
 	crew.rescue = {}
 	orbit.crew = null
+
+
+func test_bubble_names_do_not_label_a_robot_as_juno() -> void:
+	var was := Settings.bubble_names
+	Settings.bubble_names = true
+	var crew := _crew()
+	var u := _hire(crew, "scoopie", "Nib-1")
+	var bubble: BotSpeech = add_child_autofree(BotSpeech.new())
+	bubble.tell(BotCharacter.card(crew, u), u["bot"], crew.focus)
+	assert_string_contains(bubble.text(), "Nib-1")
+	assert_false(bubble._name.visible)
+	assert_false(bubble._glass.thought)
+	var chat: ThoughtBubble = add_child_autofree(ThoughtBubble.new())
+	chat.show_line("Hello.", "juno", crew.focus)
+	assert_true(chat._name.visible)
+	assert_eq(chat._name.text, ThoughtBubble.name_of("juno"))
+	Settings.bubble_names = was
+
+
+func _subtitle_bar() -> Subtitles:
+	var bar: Subtitles = add_child_autofree(Subtitles.new())
+	bar.set_process(false)
+	return bar
+
+
+func test_a_story_line_or_film_clears_even_a_fading_robot_bubble() -> void:
+	var bar := _subtitle_bar()
+	var crew := _crew()
+	var bot: SphereBot = _hire(crew, "scoopie", "Nib-1")["bot"]
+	var other: SphereBot = _hire(crew, "haulbug", "Tack-2")["bot"]
+	var bubble: BotSpeech = add_child_autofree(BotSpeech.new())
+	bubble.tell("First.", bot, crew.focus)
+	assert_true(bubble.visible)
+	bar.queue_line("The lake is awake.", "wren")
+	bubble._process(0.01)  # before HOLD_S, even if Lumi has stopped asking
+	assert_false(bubble.visible)
+	assert_eq(bubble.text(), "")
+	bubble.tell("Second.", other, crew.focus)
+	assert_false(bubble.visible, "another robot cannot interrupt either")
+	assert_true(bar.is_busy("wren"))
+	bar.clear()
+	bubble.tell("Second.", other, crew.focus)
+	assert_eq(bubble.text(), "Second.")
+	bubble.hide_line()
+	var fade := bubble._fade
+	assert_true(bubble.visible, "still fading")
+	Subtitles.film_hold(true)
+	bubble._process(0.01)
+	assert_false(bubble.visible)
+	assert_false(fade.is_valid(), "no old callback can hide the next bubble")
+	bubble.tell("First.", bot, crew.focus)
+	assert_false(bubble.visible)
+	Subtitles.film_hold(false)
+	bubble.tell("First.", bot, crew.focus)
+	assert_eq(bubble.text(), "First.")
+	Subtitles.force_low(true)  # a scene with its own captions
+	bubble._process(0.01)
+	assert_false(bubble.visible)
+	Subtitles.force_low(false)
+
+
+func test_a_line_stops_a_habit_before_its_next_cue_on_every_planet() -> void:
+	var bar := _subtitle_bar()
+	for planet: String in PLANETS:
+		var crew := _crew()
+		crew.planet_id = planet
+		var u := _hire(crew, "scoopie", "Pip-1")
+		var c := _of(u)
+		var bot: SphereBot = u["bot"]
+		_step(u, 0.5)
+		assert_true(c.play("stack"), planet)
+		_step(u, 0.4)  # the stack would appear at 0.45 s, even during a normal fade
+		bar.queue_line("The lamps are on.", "wren")
+		_step(u, 0.1)
+		assert_eq(c.playing(), "", planet)
+		assert_null(crew.get_node_or_null("CharacterProps"), planet)
+		assert_eq(c.stage(bot), BotCharacter.OFF, planet)
+		assert_false(c.play("sway"), planet)
+		bar.clear()
+		assert_eq(c.stage(bot), BotCharacter.PARKED, planet)
+		assert_true(c.play("follow"), planet)
+		Subtitles.film_hold(true)
+		c._process(0.0)  # the camera turned away and the body skipped this frame
+		assert_eq(c.playing(), "", planet)
+		assert_eq(BotCharacter.on_stage, 0, planet)
+		assert_null(BotCharacter._walking, planet)
+		assert_false(c.play("sway"), planet)
+		Subtitles.film_hold(false)
+		assert_eq(c.stage(bot), BotCharacter.PARKED, planet)
+
+
+func test_a_story_notice_releases_the_naps_hold_on_the_eyes() -> void:
+	var bar := _subtitle_bar()
+	var u := _hire(_crew(), "scoopie", "Bolt-3")
+	var c := _of(u)
+	var rv := (u["bot"] as SphereBot).visual as RobotVisual
+	bar.queue_toast("Tank full.", "info")
+	assert_true(c.play("nap"), "ordinary notices are fine")
+	_step(u, 1.2)
+	assert_gt(float(rv.get_meta("face_lock", 0.0)), 0.0)
+	bar.queue_toast("The last light is on.", "story")
+	_step(u, 0.05)
+	assert_eq(c.playing(), "")
+	assert_eq(float(rv.get_meta("face_lock", 0.0)), 0.0)
 
 
 func test_a_delivery_ends_the_act_and_the_body_comes_home() -> void:
