@@ -840,7 +840,7 @@ msgstr "[ŢÔĜÉŢĤÉŔ ŴÉ BĻÔÔM ~~~]"
 msgid "LIGHT  WATER  LIFE"
 msgstr "[ĻÎĜĤŢ  ŴÀŢÉŔ  ĻÎFÉ ~~~]"
 
-#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:515 robots/sphere/command_overlay.gd:292
+#: planet/orbit_layers.gd:320 planet/sites/orbit_sites.gd:516 robots/sphere/command_overlay.gd:292
 #: robots/sphere/command_overlay.gd:373 story/treasures.gd:263 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
@@ -929,6 +929,82 @@ msgstr "E   [Ŕéþàîŕ ţĥé Ŵéñð Bŕîðĝé  (%s) ~~~~~~~]"
 #: planet/bellford/bellford.gd:606
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "[Ŵéñð Bŕîðĝé ôþéñ. Ýôûŕ çŕéŵ çàñ çŕôšš ñôŵ. ~~~~~~~~~~~~]"
+
+#: planet/games/free_throw.gd:139
+msgid "%.1f m"
+msgstr "[%.1f m ~]"
+
+#: planet/games/free_throw.gd:141
+msgid "%.1f m, your longest!"
+msgstr "[%.1f m, ýôûŕ ļôñĝéšţ! ~~~~]"
+
+#: planet/games/throw_game.gd:35
+msgid "Hold {drop}, look where it should go, let go"
+msgstr "[Ĥôļð {drop}, ļôôķ ŵĥéŕé îţ šĥôûļð ĝô, ļéţ ĝô ~~~~~~~~~~~~]"
+
+#: planet/games/throw_game.gd:45
+msgid "Throws left: %d"
+msgstr "[Ţĥŕôŵš ļéƒţ: %d ~~]"
+
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+msgid "Master: %d points"
+msgstr "[Màšţéŕ: %d þôîñţš ~~~]"
+
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+msgid "To win: %d points"
+msgstr "[Ţô ŵîñ: %d þôîñţš ~~~]"
+
+#: planet/games/yard_games.gd:248
+msgid "The Scoopies have set up a game: %s. Look for its board."
+msgstr "[Ţĥé Šçôôþîéš ĥàvé šéţ ûþ à ĝàmé: %s. Ļôôķ ƒôŕ îţš bôàŕð. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/games/yard_games.gd:261
+msgid "Your best: %d points"
+msgstr "[Ýôûŕ béšţ: %d þôîñţš ~~~~]"
+
+#: planet/games/yard_games.gd:267
+msgid "Put the bale down to play"
+msgstr "[Þûţ ţĥé bàļé ðôŵñ ţô þļàý ~~~~~~]"
+
+#: planet/games/yard_games.gd:268
+msgid "%s   play %s"
+msgstr "[%s   þļàý %s ~]"
+
+#: planet/games/yard_games.gd:314
+msgid "Game left"
+msgstr "[Ĝàmé ļéƒţ ~]"
+
+#: planet/games/yard_games.gd:315 planet/races/races.gd:576
+msgid "Come back to the board to try again"
+msgstr "[Çômé bàçķ ţô ţĥé bôàŕð ţô ţŕý àĝàîñ ~~~~~~~~~]"
+
+#: planet/games/yard_games.gd:340
+msgid "Unlocked: %s"
+msgstr "[Ûñļôçķéð: %s ~]"
+
+#: planet/games/yard_games.gd:342
+msgid "Master score!"
+msgstr "[Màšţéŕ šçôŕé! ~~]"
+
+#: planet/games/yard_games.gd:344
+msgid "Well played!"
+msgstr "[Ŵéļļ þļàýéð! ~]"
+
+#: planet/games/yard_games.gd:346
+msgid "%d points to win. One more try?"
+msgstr "[%d þôîñţš ţô ŵîñ. Ôñé môŕé ţŕý? ~~~~~~~~]"
+
+#: planet/games/yard_games.gd:347
+msgid "Your best score"
+msgstr "[Ýôûŕ béšţ šçôŕé ~~]"
+
+#: planet/games/yard_games.gd:375 planet/races/races.gd:828
+msgid "You won: %s"
+msgstr "[Ýôû ŵôñ: %s ~]"
+
+#: planet/games/yard_hud.gd:18
+msgid "%d points"
+msgstr "[%d þôîñţš ~]"
 
 #: planet/late/anvil/long_wire_root.gd:120
 msgid "E   Take the lift and ride the wire"
@@ -3845,15 +3921,15 @@ msgstr "[BÔŢŢĻÉ %d ÔF %d ~~]"
 msgid "%s   plant the mangrove"
 msgstr "[%s   þļàñţ ţĥé màñĝŕôvé ~~~~~]"
 
-#: planet/planets/tidewell/grove_run.gd:521
+#: planet/planets/tidewell/grove_run.gd:524
 msgid "%s   load the young mangroves"
 msgstr "[%s   ļôàð ţĥé ýôûñĝ màñĝŕôvéš ~~~~~~~]"
 
-#: planet/planets/tidewell/grove_run.gd:522
+#: planet/planets/tidewell/grove_run.gd:525
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "[%s   ĥàñĝ ûþ Mŕ. Ĥàððôŵ'š ĥàţ ~~~~~~~]"
 
-#: planet/planets/tidewell/grove_run.gd:533
+#: planet/planets/tidewell/grove_run.gd:536
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "[Mŕ. Ĥàððôŵ'š ĥàţ ĥàñĝš ôñ ţĥé qûàý. À ĝûļļ îš àļŕéàðý ļôôķîñĝ àţ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -5626,105 +5702,97 @@ msgstr "[%.1f š béĥîñð %s ~~~]"
 msgid "Flags %d / %d"
 msgstr "[Fļàĝš %d / %d ~~]"
 
-#: planet/races/races.gd:261
+#: planet/races/races.gd:265
 msgid "The course is still under trash. Hexes to clean: %d"
 msgstr "[Ţĥé çôûŕšé îš šţîļļ ûñðéŕ ţŕàšĥ. Ĥéxéš ţô çļéàñ: %d ~~~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:263
+#: planet/races/races.gd:267
 msgid "Come with the mail boat to race here"
 msgstr "[Çômé ŵîţĥ ţĥé màîļ bôàţ ţô ŕàçé ĥéŕé ~~~~~~~~~~]"
 
-#: planet/races/races.gd:265
+#: planet/races/races.gd:269
 msgid "%s   race against the clock"
 msgstr "[%s   ŕàçé àĝàîñšţ ţĥé çļôçķ ~~~~~~]"
 
-#: planet/races/races.gd:266
+#: planet/races/races.gd:270
 msgid "%s   race %s"
 msgstr "[%s   ŕàçé %s ~]"
 
-#: planet/races/races.gd:289
+#: planet/races/races.gd:293
 msgid "CD: %s"
 msgstr "[ÇÐ: %s ~]"
 
-#: planet/races/races.gd:291 planet/races/races.gd:824 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:295 planet/races/races.gd:828 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "[+%d Þàŕţš ~]"
 
-#: planet/races/races.gd:380
+#: planet/races/races.gd:384
 msgid "Flags in any order"
 msgstr "[Fļàĝš îñ àñý ôŕðéŕ ~~~]"
 
-#: planet/races/races.gd:380
+#: planet/races/races.gd:384
 msgid "Against %s"
 msgstr "[Àĝàîñšţ %s ~]"
 
-#: planet/races/races.gd:381
+#: planet/races/races.gd:385
 msgid "Time to beat: %s"
 msgstr "[Ţîmé ţô béàţ: %s ~~~]"
 
-#: planet/races/races.gd:382
+#: planet/races/races.gd:386
 msgid "Your best: %s"
 msgstr "[Ýôûŕ béšţ: %s ~~]"
 
-#: planet/races/races.gd:382
+#: planet/races/races.gd:386
 msgid "To win: %s"
 msgstr "[Ţô ŵîñ: %s ~]"
 
-#: planet/races/races.gd:460
+#: planet/races/races.gd:464
 msgid "%s sets off %d seconds after you. Stay ahead!"
 msgstr "[%s šéţš ôƒƒ %d šéçôñðš àƒţéŕ ýôû. Šţàý àĥéàð! ~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:462
+#: planet/races/races.gd:466
 msgid "Fetch all flags in any order, then back to the line"
 msgstr "[Féţçĥ àļļ ƒļàĝš îñ àñý ôŕðéŕ, ţĥéñ bàçķ ţô ţĥé ļîñé ~~~~~~~~~~~~~~~]"
 
-#: planet/races/races.gd:518
+#: planet/races/races.gd:522
 msgid "Go!"
 msgstr "[Ĝô! ~]"
 
-#: planet/races/races.gd:566
+#: planet/races/races.gd:570
 msgid "Back to the course"
 msgstr "[Bàçķ ţô ţĥé çôûŕšé ~~~]"
 
-#: planet/races/races.gd:571
+#: planet/races/races.gd:575
 msgid "Race left"
 msgstr "[Ŕàçé ļéƒţ ~]"
 
-#: planet/races/races.gd:572
-msgid "Come back to the board to try again"
-msgstr "[Çômé bàçķ ţô ţĥé bôàŕð ţô ţŕý àĝàîñ ~~~~~~~~~]"
-
-#: planet/races/races.gd:654
+#: planet/races/races.gd:658
 msgid "Missed the gate"
 msgstr "[Mîššéð ţĥé ĝàţé ~~]"
 
-#: planet/races/races.gd:705
+#: planet/races/races.gd:709
 msgid "All flags with %.1f s to spare!"
 msgstr "[Àļļ ƒļàĝš ŵîţĥ %.1f š ţô šþàŕé! ~~~~~~~~]"
 
-#: planet/races/races.gd:707
+#: planet/races/races.gd:711
 msgid "You won! %.1f s ahead of %s"
 msgstr "[Ýôû ŵôñ! %.1f š àĥéàð ôƒ %s ~~~~~~]"
 
-#: planet/races/races.gd:707
+#: planet/races/races.gd:711
 msgid "%s was %.1f s faster"
 msgstr "[%s ŵàš %.1f š ƒàšţéŕ ~~~~]"
 
-#: planet/races/races.gd:708
+#: planet/races/races.gd:712
 msgid "Your best time"
 msgstr "[Ýôûŕ béšţ ţîmé ~~]"
 
-#: planet/races/races.gd:740
+#: planet/races/races.gd:744
 msgid "The time is up. One more try?"
 msgstr "[Ţĥé ţîmé îš ûþ. Ôñé môŕé ţŕý? ~~~~~~~]"
 
-#: planet/races/races.gd:740
+#: planet/races/races.gd:744
 msgid "%s is home. One more try?"
 msgstr "[%s îš ĥômé. Ôñé môŕé ţŕý? ~~~~~~]"
-
-#: planet/races/races.gd:824
-msgid "You won: %s"
-msgstr "[Ýôû ŵôñ: %s ~]"
 
 #: planet/sites/far_yard.gd:169
 msgid "Trash bin"
@@ -5972,39 +6040,39 @@ msgstr "[%s · Bàšé àŕéàš · %s%% çļéàñ ~~~~~~~]"
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
-#: planet/sites/orbit_sites.gd:254
+#: planet/sites/orbit_sites.gd:255
 msgid "The rocket is in flight."
 msgstr "[Ţĥé ŕôçķéţ îš îñ ƒļîĝĥţ. ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:286 tools/walk_opening_garden.gd:830
+#: planet/sites/orbit_sites.gd:287 tools/walk_opening_garden.gd:830
 msgid "Bases awake: %d of %d"
 msgstr "[Bàšéš àŵàķé: %d ôƒ %d ~~~~]"
 
-#: planet/sites/orbit_sites.gd:289
+#: planet/sites/orbit_sites.gd:290
 msgid "You can fly even if you can't pay the full price."
 msgstr "[Ýôû çàñ ƒļý évéñ îƒ ýôû çàñ'ţ þàý ţĥé ƒûļļ þŕîçé. ~~~~~~~~~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:345
+#: planet/sites/orbit_sites.gd:346
 msgid "Rocket: wrecked. Wake the %s to repair it."
 msgstr "[Ŕôçķéţ: ŵŕéçķéð. Ŵàķé ţĥé %s ţô ŕéþàîŕ îţ. ~~~~~~~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:350
+#: planet/sites/orbit_sites.gd:351
 msgid "E   Rocket: choose where to fly"
 msgstr "E   [Ŕôçķéţ: çĥôôšé ŵĥéŕé ţô ƒļý ~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:438
+#: planet/sites/orbit_sites.gd:439
 msgid "HOME"
 msgstr "[ĤÔMÉ ~]"
 
-#: planet/sites/orbit_sites.gd:438 planet/sites/orbit_sites.gd:494 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:226
 msgid "NEXT STOP"
 msgstr "[ÑÉXŢ ŠŢÔÞ ~]"
 
-#: planet/sites/orbit_sites.gd:440 story/objectives.gd:1807
+#: planet/sites/orbit_sites.gd:441 story/objectives.gd:1807
 msgid "Upgrade the rocket first"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 
-#: planet/sites/orbit_sites.gd:514 ui/globe_view.gd:613 ui/rockets_panel.gd:136
+#: planet/sites/orbit_sites.gd:515 ui/globe_view.gd:613 ui/rockets_panel.gd:136
 msgid "%s site"
 msgstr "[%s šîţé ~]"
 
@@ -6126,75 +6194,75 @@ msgstr "[+1 ŠÉÉÐ ~]"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "[À ðŕý ôļð šééð, šţîļļ šéàļéð îñ îţš ĥûšķ. Ţŕàšĥ ĥîðéš šômé ôƒ ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:536
+#: player/patch.gd:537
 msgid "Lumi is back in the yard."
 msgstr "[Ļûmî îš bàçķ îñ ţĥé ýàŕð. ~~~~~~]"
 
-#: player/patch.gd:759
+#: player/patch.gd:760
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "[Ļûmî çàñ'ţ šŵîm. Ĥôvéŕ Ĵéţš àţ ţĥé ŵôŕķbéñçĥ ļéţ ĥîm ƒļôàţ ôvéŕ ļàķéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:985
+#: player/patch.gd:986
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "[Ĝéţ ţĥé šééð ţîñ ƒîŕšţ: ƒôļļôŵ ţĥé béàm ţô ţĥé ĝŕééñĥôûšé. ~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:986
+#: player/patch.gd:987
 msgid "No seeds yet. Keep cleaning."
 msgstr "[Ñô šééðš ýéţ. Ķééþ çļéàñîñĝ. ~~~~~~~]"
 
-#: player/patch.gd:1033 player/patch.gd:1061
+#: player/patch.gd:1034 player/patch.gd:1062
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "[Ôûţ ôƒ šééðš. Bļôômîñĝ þļàñţš ðŕôþ môŕé. ~~~~~~~~~~~]"
 
-#: player/patch.gd:1040
+#: player/patch.gd:1041
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "[Þļàñţ ƒîŕšţ: þŕéšš  {tool_plant}  ƒôŕ ţĥé šééð ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1044
+#: player/patch.gd:1045
 msgid "Watering can is empty. Refill at the base."
 msgstr "[Ŵàţéŕîñĝ çàñ îš émþţý. Ŕéƒîļļ àţ ţĥé bàšé. ~~~~~~~~~~~~]"
 
-#: player/patch.gd:1063
+#: player/patch.gd:1064
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "[Çļéàñ ţĥîš ĥéx ƒîŕšţ. Šééðš ñééð çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1065
+#: player/patch.gd:1066
 msgid "Something is growing here already. Try a free spot."
 msgstr "[Šôméţĥîñĝ îš ĝŕôŵîñĝ ĥéŕé àļŕéàðý. Ţŕý à ƒŕéé šþôţ. ~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1066
+#: player/patch.gd:1067
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. Ţŕý ţĥé ĝŕééñĥôûšé béðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1067
+#: player/patch.gd:1068
 msgid "Seeds need soil, not road or the pad."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. ~~~~~~~~~~]"
 
-#: player/patch.gd:1443
+#: player/patch.gd:1444
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "[Ýôûŕ çĥéšţ îš émþţý. Þîçķ ûþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1505 ui/objective_card.gd:874
+#: player/patch.gd:1506 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
 
-#: player/patch.gd:1507
+#: player/patch.gd:1508
 msgid "OVERSTUFFED  %s"
 msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 
-#: player/patch.gd:1509
+#: player/patch.gd:1510
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1513 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1514 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
-#: player/patch.gd:1514 ui/lens_overlay.gd:72
+#: player/patch.gd:1515 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1753
+#: player/patch.gd:1754
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 
@@ -7173,7 +7241,7 @@ msgstr "[Ýôûŕ bàšé ĥàš ĝŕôŵñ àš ƒàŕ àš ţĥé ðémô ĝô
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "[Îñ ţĥé ƒûļļ ĝàmé Ļûmî bûîļðš ţĥé bàšé ûþ ţô ļévéļ 5, ţûŕñš ŵĥôļé ðîšţŕîçţš ĝŕééñ, àñð ƒļîéš ŕôçķéţš ţô ţĥé ôţĥéŕ bàšéš àçŕôšš ţĥé þļàñéţ. Ýôûŕ ðémô þŕôĝŕéšš çàŕŕîéš ôvéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1162
+#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1165
 msgid "Hexes cleaned"
 msgstr "[Ĥéxéš çļéàñéð ~~]"
 
@@ -7182,11 +7250,11 @@ msgid "Bales made"
 msgstr "[Bàļéš màðé ~]"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:502 ui/codex_screen.gd:1178 ui/ending_stats.gd:46
+#: ui/bench_bots.gd:502 ui/codex_screen.gd:1181 ui/ending_stats.gd:46
 msgid "Robots built"
 msgstr "[Ŕôbôţš bûîļţ ~]"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1187 ui/ending_stats.gd:41
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1190 ui/ending_stats.gd:41
 msgid "Time played"
 msgstr "[Ţîmé þļàýéð ~]"
 
@@ -7202,7 +7270,7 @@ msgstr "[Ţîţļé šçŕééñ ~]"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "[Ķééþ þļàýîñĝ: ţĥé ƒîŕšţ ðîšţŕîçţ šţàýš ôþéñ, àţ bàšé ļévéļ %d. ~~~~~~~~~~~~~~~~~~~]"
 
-#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1268 ui/main_menu.gd:765
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1271 ui/main_menu.gd:765
 msgid "%dh %02dm"
 msgstr "[%dĥ %02dm ~]"
 
@@ -7801,7 +7869,7 @@ msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Š�
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:718
-#: ui/bench_lists.gd:374 ui/codex_screen.gd:1272 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:374 ui/codex_screen.gd:1275 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "[%dš ~]"
 
@@ -8519,7 +8587,7 @@ msgstr "[Ŕôbôţš ŵôŕķîñĝ ĥéŕé ~~~~]"
 msgid "Things found here"
 msgstr "[Ţĥîñĝš ƒôûñð ĥéŕé ~~~]"
 
-#: story/finish/look_back.gd:23 ui/codex_screen.gd:1173 ui/ending_stats.gd:47
+#: story/finish/look_back.gd:23 ui/codex_screen.gd:1176 ui/ending_stats.gd:47
 msgid "Plants grown"
 msgstr "[Þļàñţš ĝŕôŵñ ~]"
 
@@ -8568,19 +8636,19 @@ msgstr "[Ţĥé ñîĝĥţ ýôû ƒéļļ, ţĥéŕé ŵàš ôñé ļîĝĥţ 
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr "[Ţôñîĝĥţ Î ţŕîéð ţô çôûñţ ţĥém, Ļûmî. Î ļôšţ çôûñţ. ~~~~~~~~~~~~~~~]"
 
-#: systems/achievements.gd:313
+#: systems/achievements.gd:318
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "[%d àçĥîévéméñţš ûñļôçķéð. Šéé ţĥém îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/achievements.gd:320 ui/subtitles.gd:900
+#: systems/achievements.gd:325 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "[Àçĥîévéméñţ: %s. %s ~~~~]"
 
-#: systems/achievements.gd:327
+#: systems/achievements.gd:332
 msgid "Codex: %d new entries."
 msgstr "[Çôðéx: %d ñéŵ éñţŕîéš. ~~~~~]"
 
-#: systems/achievements.gd:330
+#: systems/achievements.gd:335
 msgid "Codex entry: %s"
 msgstr "[Çôðéx éñţŕý: %s ~~]"
 
@@ -10697,7 +10765,7 @@ msgid "Voices"
 msgstr "[Vôîçéš ~]"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
-#: ui/codex_screen.gd:1177 ui/juno_hub.gd:20 ui/locker_panel.gd:310
+#: ui/codex_screen.gd:1180 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "[Ŕôbôţš ~]"
@@ -11570,7 +11638,7 @@ msgstr "[Ýôûŕ ÇÐš (%d / %d): %s ~~~~~]"
 msgid "Codex"
 msgstr "[Çôðéx ~]"
 
-#: ui/codex_screen.gd:21 ui/codex_screen.gd:1195
+#: ui/codex_screen.gd:21 ui/codex_screen.gd:1198
 msgid "Achievements"
 msgstr "[Àçĥîévéméñţš ~]"
 
@@ -11709,7 +11777,7 @@ msgstr "[Ĥîñţ: ķééþ šçôôþîñĝ ŵîţĥôûţ šţôþþîñĝ û�
 msgid "Hint: turns up during %s."
 msgstr "[Ĥîñţ: ţûŕñš ûþ ðûŕîñĝ %s. ~~~~~~]"
 
-#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1090 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1091 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "[Ûñļôçķéð ~]"
 
@@ -11717,129 +11785,137 @@ msgstr "[Ûñļôçķéð ~]"
 msgid "Still to do"
 msgstr "[Šţîļļ ţô ðô ~]"
 
-#: ui/codex_screen.gd:1090
+#: ui/codex_screen.gd:1080
+msgid "Secret achievement"
+msgstr "[Šéçŕéţ àçĥîévéméñţ ~~~]"
+
+#: ui/codex_screen.gd:1084
+msgid "You will know it when you do it."
+msgstr "[Ýôû ŵîļļ ķñôŵ îţ ŵĥéñ ýôû ðô îţ. ~~~~~~~~]"
+
+#: ui/codex_screen.gd:1091
 msgid "Unlocked  ·  %s"
 msgstr "[Ûñļôçķéð  ·  %s ~~]"
 
-#: ui/codex_screen.gd:1159
+#: ui/codex_screen.gd:1162
 msgid "Total"
 msgstr "[Ţôţàļ ~]"
 
-#: ui/codex_screen.gd:1160
+#: ui/codex_screen.gd:1163
 msgid "Trash removed"
 msgstr "[Ţŕàšĥ ŕémôvéð ~~]"
 
-#: ui/codex_screen.gd:1161 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1164 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "[Çļéàñîñĝ ~]"
 
-#: ui/codex_screen.gd:1163 ui/ending_stats.gd:43
+#: ui/codex_screen.gd:1166 ui/ending_stats.gd:43
 msgid "Hexes restored"
 msgstr "[Ĥéxéš ŕéšţôŕéð ~~]"
 
-#: ui/codex_screen.gd:1164
+#: ui/codex_screen.gd:1167
 msgid "Bales pressed"
 msgstr "[Bàļéš þŕéššéð ~~]"
 
-#: ui/codex_screen.gd:1165
+#: ui/codex_screen.gd:1168
 msgid "Pure bales"
 msgstr "[Þûŕé bàļéš ~]"
 
-#: ui/codex_screen.gd:1166
+#: ui/codex_screen.gd:1169
 msgid "Perfect bales"
 msgstr "[Þéŕƒéçţ bàļéš ~~]"
 
-#: ui/codex_screen.gd:1167
+#: ui/codex_screen.gd:1170
 msgid "Lumpy bales"
 msgstr "[Ļûmþý bàļéš ~]"
 
-#: ui/codex_screen.gd:1168
+#: ui/codex_screen.gd:1171
 msgid "Bales burned"
 msgstr "[Bàļéš bûŕñéð ~]"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1170
+#: ui/codex_screen.gd:1173
 msgid "{money} earned"
 msgstr "[{money} éàŕñéð ~~]"
 
-#: ui/codex_screen.gd:1172
+#: ui/codex_screen.gd:1175
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "[Ĝŕôŵîñĝ ~]"
 
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1176
 msgid "Seeds planted"
 msgstr "[Šééðš þļàñţéð ~~]"
 
-#: ui/codex_screen.gd:1174
+#: ui/codex_screen.gd:1177
 msgid "Plants bloomed"
 msgstr "[Þļàñţš bļôôméð ~~]"
 
-#: ui/codex_screen.gd:1175
+#: ui/codex_screen.gd:1178
 msgid "Air filtered"
 msgstr "[Àîŕ ƒîļţéŕéð ~]"
 
-#: ui/codex_screen.gd:1179
+#: ui/codex_screen.gd:1182
 msgid "Bales by robots"
 msgstr "[Bàļéš bý ŕôbôţš ~~]"
 
-#: ui/codex_screen.gd:1180
+#: ui/codex_screen.gd:1183
 msgid "Parts found"
 msgstr "[Þàŕţš ƒôûñð ~]"
 
-#: ui/codex_screen.gd:1183
+#: ui/codex_screen.gd:1186
 msgid "Exploring"
 msgstr "[Éxþļôŕîñĝ ~]"
 
-#: ui/codex_screen.gd:1184
+#: ui/codex_screen.gd:1187
 msgid "Distance covered"
 msgstr "[Ðîšţàñçé çôvéŕéð ~~~]"
 
-#: ui/codex_screen.gd:1185
+#: ui/codex_screen.gd:1188
 msgid "Memory shards read"
 msgstr "[Mémôŕý šĥàŕðš ŕéàð ~~~]"
 
-#: ui/codex_screen.gd:1186
+#: ui/codex_screen.gd:1189
 msgid "Codex entries"
 msgstr "[Çôðéx éñţŕîéš ~~]"
 
-#: ui/codex_screen.gd:1190
+#: ui/codex_screen.gd:1193
 msgid "Progress"
 msgstr "[Þŕôĝŕéšš ~]"
 
-#: ui/codex_screen.gd:1191
+#: ui/codex_screen.gd:1194
 msgid "Upgrades bought"
 msgstr "[Ûþĝŕàðéš bôûĝĥţ ~~]"
 
-#: ui/codex_screen.gd:1192
+#: ui/codex_screen.gd:1195
 msgid "Field notes logged"
 msgstr "[Fîéļð ñôţéš ļôĝĝéð ~~~]"
 
-#: ui/codex_screen.gd:1193
+#: ui/codex_screen.gd:1196
 msgid "Projects known"
 msgstr "[Þŕôĵéçţš ķñôŵñ ~~]"
 
-#: ui/codex_screen.gd:1194
+#: ui/codex_screen.gd:1197
 msgid "Paid projects finished"
 msgstr "[Þàîð þŕôĵéçţš ƒîñîšĥéð ~~~~~]"
 
-#: ui/codex_screen.gd:1196
+#: ui/codex_screen.gd:1199
 msgid "Best base level"
 msgstr "[Béšţ bàšé ļévéļ ~~]"
 
-#: ui/codex_screen.gd:1256
+#: ui/codex_screen.gd:1259
 msgid "%s kg"
 msgstr "[%s ķĝ ~]"
 
-#: ui/codex_screen.gd:1257
+#: ui/codex_screen.gd:1260
 msgid "%.1f kg"
 msgstr "[%.1f ķĝ ~]"
 
-#: ui/codex_screen.gd:1261
+#: ui/codex_screen.gd:1264
 msgid "%.2f km"
 msgstr "[%.2f ķm ~]"
 
-#: ui/codex_screen.gd:1271
+#: ui/codex_screen.gd:1274
 msgid "%dm %02ds"
 msgstr "[%dm %02dš ~]"
 
@@ -16402,6 +16478,22 @@ msgstr "[Ţĥé Ŵĥôļé Ŵôŕķš ~~]"
 #: data/achievements.json:achievements[anvil_bases].desc
 msgid "Wake every base on Anvil."
 msgstr "[Ŵàķé évéŕý bàšé ôñ Àñvîļ. ~~~~~~]"
+
+#: data/achievements.json:achievements[throw_far].name
+msgid "Out of Here"
+msgstr "[Ôûţ ôƒ Ĥéŕé ~]"
+
+#: data/achievements.json:achievements[throw_far].desc
+msgid "Throw a piece of trash 40 m."
+msgstr "[Ţĥŕôŵ à þîéçé ôƒ ţŕàšĥ 40 m. ~~~~~~~]"
+
+#: data/achievements.json:achievements[throw_bin].name
+msgid "Nothing but Bin"
+msgstr "[Ñôţĥîñĝ bûţ Bîñ ~~]"
+
+#: data/achievements.json:achievements[throw_bin].desc
+msgid "Throw a piece of trash into a trash bin from 20 m away."
+msgstr "[Ţĥŕôŵ à þîéçé ôƒ ţŕàšĥ îñţô à ţŕàšĥ bîñ ƒŕôm 20 m àŵàý. ~~~~~~~~~~~~~~~~]"
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
@@ -30798,6 +30890,14 @@ msgstr "[Ŵîñ à ŕàçé ôñ Ŕîmé ~~~]"
 msgid "Win a race on Anvil"
 msgstr "[Ŵîñ à ŕàçé ôñ Àñvîļ ~~~~]"
 
+#: data/style_parts.json:options.head[bucket].name
+msgid "Bucket"
+msgstr "[Bûçķéţ ~]"
+
+#: data/style_parts.json:options.head[bucket].unlock.text
+msgid "Get the master score in Trash Toss"
+msgstr "[Ĝéţ ţĥé màšţéŕ šçôŕé îñ Ţŕàšĥ Ţôšš ~~~~~~~~~]"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "[Ŕéçýçļé ~]"
@@ -33018,6 +33118,22 @@ msgstr "[Ţĥàţ ĝàñţŕý šçŕàþþéð ţĥé mîñîñĝ ƒļééţ ŵ
 #: data/wren_lines.json:world_rust_world_restored
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "[À ŕûšţ ŵôŕļð, ĝŕééñ. Ţĥé ôļð çŕàñéš ĥàvé ƒļôŵéŕš àţ ţĥéîŕ ƒééţ. Ţĥé bôôķš àŕé çļôšéð, {name}. Ŵé bàļàñçéð ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/yard_games.json:games[toss].name
+msgid "Trash Toss"
+msgstr "[Ţŕàšĥ Ţôšš ~]"
+
+#: data/yard_games.json:games[toss].how
+msgid "Hit the moving Scoopies"
+msgstr "[Ĥîţ ţĥé môvîñĝ Šçôôþîéš ~~~~~]"
+
+#: data/yard_games.json:games[toss].unlock
+msgid "Throwing trash anywhere"
+msgstr "[Ţĥŕôŵîñĝ ţŕàšĥ àñýŵĥéŕé ~~~~~]"
+
+#: data/yard_games.json:games[toss].told
+msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
+msgstr "[Ûñļôçķéð: ĥôļð {drop} ţô àîm àñð ţĥŕôŵ ţŕàšĥ ƒŕôm ýôûŕ çĥéšţ, ŵĥéŕévéŕ ýôû àŕé. Ţĥé ţŕàšĥ bîñ ţàķéš îţ ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."
