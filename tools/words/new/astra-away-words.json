@@ -1,0 +1,18 @@
+{
+  "Your robots on %s earned %s. Open Juno and choose Goals.": {
+    "de": "Deine Roboter auf %s haben %s verdient. Öffne Juno und wähle „Ziele“.",
+    "es": "Tus robots en %s han ganado %s. Abre Juno y elige Objetivos.",
+    "fr": "Tes robots sur %s ont gagné %s. Ouvre Juno et choisis Objectifs.",
+    "ja": "%sでロボットが働いたよ。稼ぎは%s。Junoの「目標」を見よう。",
+    "pt_BR": "Seus robôs em %s ganharam %s. Abra o Juno e escolha Objetivos.",
+    "zh_CN": "%s 的机器人赚了 %s。打开 Juno，选“目标”。"
+  },
+  "Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals.": {
+    "de": "Deine Roboter auf %s haben %s verdient. Sie haben %s %% des Planeten gereinigt. Öffne Juno und wähle „Ziele“.",
+    "es": "Tus robots en %s han ganado %s. Han limpiado el %s%% del planeta. Abre Juno y elige Objetivos.",
+    "fr": "Tes robots sur %s ont gagné %s. Ils ont nettoyé %s %% de la planète. Ouvre Juno et choisis Objectifs.",
+    "ja": "%sでロボットが働いたよ。稼ぎは%s。星の%s%%を片づけたよ。Junoの「目標」を見よう。",
+    "pt_BR": "Seus robôs em %s ganharam %s. Limparam %s%% do planeta. Abra o Juno e escolha Objetivos.",
+    "zh_CN": "%s 的机器人赚了 %s。它们清理了星球的 %s%%。打开 Juno，选“目标”。"
+  }
+}
