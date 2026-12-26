@@ -16,8 +16,61 @@ func _ready() -> void:
 	super._ready()
 
 
-## Measure against the collision triangles, including the lowered beach and the site's
-## own floor. Repeating terrain.ground() alone would just reproduce the placement.
+## Every sample uses the same collision mask and excludes the find's whole collision
+## tree. A boot, an exhibit or a TV can have its own solid box above the actual floor.
+static func _floor(f: SphereField, space: PhysicsDirectSpaceState3D, up: Vector3, own: Array[RID]) -> Dictionary:
+	var g := f.terrain.ground(up)
+	var top := TargetReach.BRIDGE_M if Bellford.deck_at(g) else SiteReach.FLOOR_UP_M
+	var ray := PhysicsRayQueryParameters3D.create(g + up * top,
+			g - up * (f.terrain.water_drop + SiteReach.STEP_UP_M), PhysLayers.WORLD, own)
+	return space.intersect_ray(ray)
+
+
+## A rolling planet can put deep snow above the range of the placement ray.
+## As in TargetReach._roofed, a roof has an underside and space below it. A drift
+## shows only its back from underneath. Check for another surface below a real roof.
+static func _buried(space: PhysicsDirectSpaceState3D, p: Vector3, own: Array[RID]) -> bool:
+	var up := p.normalized()
+	var sky := p + up * TargetReach.SKY_M
+	var down := PhysicsRayQueryParameters3D.create(sky, p + up * 0.1, PhysLayers.WORLD, own)
+	if space.intersect_ray(down).is_empty():
+		return false
+	var above := PhysicsRayQueryParameters3D.create(p + up * 0.3, sky, PhysLayers.WORLD, own)
+	above.hit_back_faces = false
+	var underside := space.intersect_ray(above)
+	if underside.is_empty():
+		return true
+	var ceiling: Vector3 = underside["position"]
+	if (ceiling - p).dot(up) <= 1.9:
+		return true
+	down.from = ceiling - up * 0.05
+	return not space.intersect_ray(down).is_empty()
+
+
+## Check actual collision triangles at the four sides. Lumi can stand by an edge
+## if the other three sides are level. Ignore the item's box here too.
+static func _deck(f: SphereField, space: PhysicsDirectSpaceState3D, p: Vector3, own: Array[RID]) -> bool:
+	var up := p.normalized()
+	var g := f.terrain.ground(up)
+	var h := (p - g).dot(up)
+	if Bellford.deck_at(g):
+		var bridge: BellfordBridge = Bellford.inst.bridge
+		var local := bridge.to_local(g)
+		return absf(bridge.deck_h(local.x) - local.y - h) < 0.15
+	var frame := SphereGrid.frame(up)
+	var level := 0
+	for offset: Vector3 in [frame.x, frame.z, -frame.x, -frame.z]:
+		var d := (up * f.terrain.R + offset * TargetReach.DECK_M).normalized()
+		var hit := _floor(f, space, d, own)
+		if hit.is_empty() or (hit["collider"] as Node).is_in_group("ground"):
+			continue
+		var point: Vector3 = hit["position"]
+		if absf((point - f.terrain.ground(d)).dot(d) - h) < 0.15:
+			level += 1
+	return level >= 3
+
+
+## Measure the loaded face, including a lowered beach or a site's own floor.
 static func ground_fault(f: SphereField, item: Node3D) -> String:
 	var at := item.global_position
 	if not at.is_finite() or at.is_zero_approx():
@@ -26,27 +79,29 @@ static func ground_fault(f: SphereField, item: Node3D) -> String:
 	var g := f.terrain.ground(up)
 	var space := item.get_world_3d().direct_space_state
 	var own: Array[RID] = []
-	for body: StaticBody3D in item.find_children("*", "StaticBody3D", true, false):
+	if item is CollisionObject3D:
+		own.append((item as CollisionObject3D).get_rid())
+	for body: CollisionObject3D in item.find_children("*", "CollisionObject3D", true, false):
 		own.append(body.get_rid())
-	# The same ceiling as Lumi's placement ray. Never rest a find on its own box,
-	# on another prop or on a pile that disappears when this hex is cleaned.
-	var ray := PhysicsRayQueryParameters3D.create(g + up * SiteReach.FLOOR_UP_M,
-			g - up * (f.terrain.water_drop + SiteReach.STEP_UP_M), PhysLayers.WORLD, own)
-	var hit := space.intersect_ray(ray)
+	var hit := _floor(f, space, up, own)
 	if hit.is_empty():
 		return "no floor"
 	var p: Vector3 = hit["position"]
 	var gap := (at - p).dot(up)
 	if absf(gap) > CONTACT_M:
 		return "%.3f m %s the floor" % [absf(gap), "above" if gap > 0 else "under"]
-	if f.is_water(f.hex_at_exact(at)) and (p - g).dot(up) <= 0.0:
+	var height := (p - g).dot(up)
+	if f.is_water(f.hex_at_exact(at)) and height <= CONTACT_M and not Bellford.deck_at(g):
 		return "in water"
-	var reach := TargetReach.for_field(f, space, item)
-	if own.is_empty() and reach.buried(g, 0.0):
+	if TargetReach.rolling() and _buried(space, p, own):
 		return "under a drift or a deck"
-	if (p - g).dot(up) > SiteReach.STEP_UP_M and not (hit["collider"] as Node).is_in_group("ground"):
-		if reach.on_deck(g).distance_to(p) > CONTACT_M:
+	if height > SiteReach.STEP_UP_M and not (hit["collider"] as Node).is_in_group("ground"):
+		if not _deck(f, space, p, own):
 			return "a ledge without room for Lumi"
+		# The independent floor check above has a different purpose from the walk's
+		# test that the player can physically reach the item and use the prompt.
+		if TargetReach.for_field(f, space, item)._solid(up, null, height):
+			return "deck blocked above the floor"
 	return ""
 
 

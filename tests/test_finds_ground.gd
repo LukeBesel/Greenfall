@@ -48,7 +48,7 @@ func test_an_anchor_on_the_height_field_floats_above_a_sloping_bank() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	assert_string_contains(Walk.ground_fault(_field, n), "above")
-	assert_string_contains(Walk.ground_fault(_field, _item(2.3)), "above", "the roof cannot be a floor")
+	assert_true(Walk.ground_fault(_field, _item(2.3)).contains("above"), "the roof cannot be a floor")
 	n.global_position = _pad * Vector3(0, -0.16, 0)
 	assert_eq(Walk.ground_fault(_field, n), "", "ignores the roof, the junk and its own body")
 
@@ -59,6 +59,63 @@ func test_under_a_deck_is_not_on_it() -> void:
 	await get_tree().physics_frame
 	assert_string_contains(Walk.ground_fault(_field, _item(0.0)), "under")
 	assert_eq(Walk.ground_fault(_field, _item(0.8)), "")
+
+
+func test_a_finds_own_box_is_not_a_ledge_on_a_broad_deck() -> void:
+	_slab(0.8, 0.0, PhysLayers.WORLD)
+	var n := _item(0.8)
+	EggProps.collider(n, Vector3.ONE * 0.5, Vector3.UP * 0.25)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_eq(Walk.ground_fault(_field, n), "", "all deck samples exclude the find")
+	_slab(1.3, 0.0, PhysLayers.PROP, 0.6)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_string_contains(Walk.ground_fault(_field, n), "blocked")
+
+
+func test_water_rejects_the_bed_but_accepts_a_walkable_deck() -> void:
+	var n := _item(0.0)
+	var cell := _field.hex_at_exact(n.global_position)
+	var was: int = _field.hex_water[cell]
+	_field.hex_water[cell] = 1
+	_slab(0.0, 0.0, PhysLayers.WORLD).add_to_group("ground")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_eq(Walk.ground_fault(_field, n), "in water")
+	_slab(0.8, 0.0, PhysLayers.WORLD)
+	n.global_position = _pad * Vector3(0, 0.8, 0)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_eq(Walk.ground_fault(_field, n), "")
+	_field.hex_water[cell] = was
+
+
+func test_a_high_drift_is_detected_even_with_a_box_and_a_roof() -> void:
+	_slab(0.0, 0.0, PhysLayers.WORLD).add_to_group("ground")
+	_slab(5.0, 0.0, PhysLayers.WORLD)
+	var n := _item(0.0)
+	EggProps.collider(n, Vector3.ONE, Vector3.UP * 0.5)
+	var old_planet := PlanetCfg.current
+	PlanetCfg.use_planet("rime")
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_eq(Walk.ground_fault(_field, n), "", "headroom under a roof")
+	# A one-sided drift has no upward ray hit from below, unlike the roof.
+	var snow := StaticBody3D.new()
+	snow.collision_layer = PhysLayers.WORLD
+	var surface := PlaneMesh.new()
+	surface.size = Vector2(8.0, 8.0)
+	var shape := CollisionShape3D.new()
+	shape.shape = surface.create_trimesh_shape()
+	snow.add_child(shape)
+	add_child_autofree(snow)
+	snow.global_transform = _pad.translated_local(Vector3.UP * 2.6)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	var fault := Walk.ground_fault(_field, n)
+	PlanetCfg.use_planet(old_planet)
+	assert_string_contains(fault, "drift")
 
 
 func test_a_narrow_shelf_is_not_a_deck() -> void:
