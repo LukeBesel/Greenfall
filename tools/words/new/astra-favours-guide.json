@@ -1,0 +1,218 @@
+{
+ "Stand %d  ·  %s": {
+  "de": "Tisch %d  ·  %s",
+  "es": "Mesa %d  ·  %s",
+  "fr": "Table %d  ·  %s",
+  "ja": "台%d  ·  %s",
+  "pt_BR": "Mesa %d  ·  %s",
+  "zh_CN": "%d号台  ·  %s"
+ },
+ "Two ducklings": {
+  "de": "Zwei Entenküken",
+  "es": "Dos patitos",
+  "fr": "Deux canetons",
+  "ja": "2羽のアヒルのひな",
+  "pt_BR": "Dois patinhos",
+  "zh_CN": "两只小鸭"
+ },
+ "The ferry lamps": {
+  "de": "Die Fährlampen",
+  "es": "Los faroles del ferry",
+  "fr": "Les lampes du bac",
+  "ja": "渡し船のランプ",
+  "pt_BR": "As lanternas da balsa",
+  "zh_CN": "渡船的引路灯"
+ },
+ "Six pots of beans": {
+  "de": "Sechs Töpfe mit Bohnen",
+  "es": "Seis macetas con judías",
+  "fr": "Six pots de haricots",
+  "ja": "豆の植木鉢が6つ",
+  "pt_BR": "Seis vasos de feijão",
+  "zh_CN": "六盆豆苗"
+ },
+ "Flour under a leaky roof": {
+  "de": "Mehl unter dem undichten Dach",
+  "es": "Harina bajo un techo con goteras",
+  "fr": "De la farine sous un toit qui fuit",
+  "ja": "雨もりの下の小麦粉",
+  "pt_BR": "Farinha debaixo de uma goteira",
+  "zh_CN": "屋顶漏雨处的面粉"
+ },
+ "The night shift’s supper": {
+  "de": "Abendessen für die Nachtschicht",
+  "es": "La cena del turno de noche",
+  "fr": "Le repas de l’équipe de nuit",
+  "ja": "夜勤の晩ごはん",
+  "pt_BR": "O jantar do turno da noite",
+  "zh_CN": "夜班的晚餐"
+ },
+ "Three weather vanes": {
+  "de": "Drei Wetterfahnen",
+  "es": "Tres veletas",
+  "fr": "Trois girouettes",
+  "ja": "3つの風向計",
+  "pt_BR": "Três cata-ventos",
+  "zh_CN": "三个风向标"
+ },
+ "Nine paving stones": {
+  "de": "Neun Pflastersteine",
+  "es": "Nueve adoquines",
+  "fr": "Neuf pavés",
+  "ja": "道に敷く石が9個",
+  "pt_BR": "Nove pedras para o caminho",
+  "zh_CN": "九块铺路石"
+ },
+ "The keeper’s barges": {
+  "de": "Die Kähne des Schleusenwärters",
+  "es": "Las barcazas del encargado de la esclusa",
+  "fr": "Les péniches de l’éclusier",
+  "ja": "水門番のはしけ",
+  "pt_BR": "As barcaças do operador da eclusa",
+  "zh_CN": "守闸人的驳船"
+ },
+ "A vine cutting": {
+  "de": "Ein Steckling von der Ranke",
+  "es": "Un esqueje de enredadera",
+  "fr": "Une bouture de plante grimpante",
+  "ja": "水門の番人の模型船",
+  "pt_BR": "As barcaças do guarda da eclusa",
+  "zh_CN": "守闸人的模型船"
+ },
+ "The supper bell": {
+  "de": "Die Essensglocke",
+  "es": "La campana de la cena",
+  "fr": "La cloche du dîner",
+  "ja": "夕食の鐘",
+  "pt_BR": "O sino do jantar",
+  "zh_CN": "晚餐钟"
+ },
+ "Water for the kettle": {
+  "de": "Wasser für den Kessel",
+  "es": "Agua para la tetera",
+  "fr": "De l’eau pour la bouilloire",
+  "ja": "やかんの水",
+  "pt_BR": "Água para a chaleira",
+  "zh_CN": "烧水壶里的水"
+ },
+ "The two flues": {
+  "de": "Die beiden Rauchzüge",
+  "es": "Los dos conductos de humo",
+  "fr": "Les deux conduits de cheminée",
+  "ja": "2本の煙道",
+  "pt_BR": "Os dois dutos da chaminé",
+  "zh_CN": "两条烟道"
+ },
+ "Adjust a bottle that stays still when the horn sounds.": {
+  "de": "Stimme eine Flasche, die beim Ton des Horns still bleibt.",
+  "es": "Afina una botella que se quede quieta al sonar la bocina.",
+  "fr": "Accorde une bouteille qui ne bouge pas au son de la corne.",
+  "ja": "汽笛が鳴っても動かないビンの音を調整しよう。",
+  "pt_BR": "Afine uma garrafa que não se mexa quando a buzina tocar.",
+  "zh_CN": "找一个汽笛响时不动的瓶子，调一调它的音。"
+ },
+ "Lead the crab the rest of the way to the pool.": {
+  "de": "Führe die Krabbe das letzte Stück bis zum Becken.",
+  "es": "Guía al cangrejo hasta la poza por el último tramo.",
+  "fr": "Accompagne le crabe jusqu’au bassin pour la fin du trajet.",
+  "ja": "あと少し。カニを水たまりまで案内しよう。",
+  "pt_BR": "Guie o caranguejo pelo trecho final até a poça.",
+  "zh_CN": "陪螃蟹走完最后一段路，送它到水池边。"
+ },
+ "Stay in front of the crab. Wave back when it stops.": {
+  "de": "Bleib vor der Krabbe. Wink zurück, wenn sie anhält.",
+  "es": "Quédate delante del cangrejo. Devuélvele el saludo cuando se pare.",
+  "fr": "Reste devant le crabe. Quand il s’arrête, rends-lui son salut.",
+  "ja": "カニの前に立って、止まったら手を振り返そう。",
+  "pt_BR": "Fique à frente do caranguejo. Acene de volta quando ele parar.",
+  "zh_CN": "站在螃蟹前面。它停下来时，朝它挥手回应。"
+ },
+ "Let the tower settle.": {
+  "de": "Warte, bis der Turm nicht mehr wackelt.",
+  "es": "Espera a que la torre deje de tambalearse.",
+  "fr": "Attends que la tour cesse de vaciller.",
+  "ja": "塔の揺れが収まるのを待とう。",
+  "pt_BR": "Espere a torre parar de balançar.",
+  "zh_CN": "等塔身不再摇晃。"
+ },
+ "Balance another piece on the tower · %d/6": {
+  "de": "Balanciere das nächste Teil auf dem Turm aus · %d/6",
+  "es": "Coloca otra pieza en equilibrio sobre la torre · %d/6",
+  "fr": "Pose une autre pièce en équilibre sur la tour · %d/6",
+  "ja": "バランスをとって塔にもう一つ積もう・%d/6",
+  "pt_BR": "Equilibre outra peça na torre · %d/6",
+  "zh_CN": "在塔顶再叠一件东西，保持平衡 · %d/6"
+ },
+ "Dip a stencil and stamp an empty space · %d/3": {
+  "de": "Tauch eine Schablone in Farbe und bedrucke ein freies Feld · %d/3",
+  "es": "Moja una plantilla en pintura y estampa un hueco libre · %d/3",
+  "fr": "Trempe un pochoir dans la peinture et marque une case vide · %d/3",
+  "ja": "型にペンキをつけて、空いた所に絵を押そう・%d/3",
+  "pt_BR": "Mergulhe um molde na tinta e estampe um espaço vazio · %d/3",
+  "zh_CN": "把模板蘸上油漆，在空白处印上图案 · %d/3"
+ },
+ "Follow the dripping pipes and lift the tub.": {
+  "de": "Folge den tropfenden Rohren und heb den Zuber an.",
+  "es": "Sigue las tuberías que gotean y levanta la tina.",
+  "fr": "Suis les tuyaux qui gouttent et soulève le baquet.",
+  "ja": "水がしたたる管をたどって、おけを持ち上げよう。",
+  "pt_BR": "Siga os canos que pingam e levante a tina.",
+  "zh_CN": "沿着滴水的管子走，抬起木盆。"
+ },
+ "Choose the card that matches the shadow.": {
+  "de": "Wähle die Karte, die zum Schatten passt.",
+  "es": "Elige la tarjeta que coincida con la sombra.",
+  "fr": "Choisis la carte qui correspond à l’ombre.",
+  "ja": "影と同じ絵のカードを選ぼう。",
+  "pt_BR": "Escolha a carta que combina com a sombra.",
+  "zh_CN": "选出和影子相符的卡片。"
+ },
+ "Turn the tables until the shadows form a picture.": {
+  "de": "Dreh die Tische, bis die Schatten ein Bild ergeben.",
+  "es": "Gira las mesas hasta que las sombras formen una imagen.",
+  "fr": "Fais tourner les tables jusqu’à ce que les ombres forment une image.",
+  "ja": "影が一つの絵になるまで台を回そう。",
+  "pt_BR": "Gire as mesas até as sombras formarem uma imagem.",
+  "zh_CN": "转动台子，直到影子拼成一幅画。"
+ },
+ "Stand still at the post with one stud.": {
+  "de": "Bleib beim Pfosten mit einer Niete still stehen.",
+  "es": "Quédate sin moverte junto al poste de un solo remache.",
+  "fr": "Reste immobile près du poteau à un rivet.",
+  "ja": "印が一つの柱のそばでじっとしていよう。",
+  "pt_BR": "Fique sem se mexer junto ao poste com um rebite.",
+  "zh_CN": "在有一颗铆钉的柱子旁站着别动。"
+ },
+ "Turn your back to the post with two studs.": {
+  "de": "Kehr dem Pfosten mit zwei Nieten den Rücken zu.",
+  "es": "Dale la espalda al poste de dos remaches.",
+  "fr": "Tourne le dos au poteau à deux rivets.",
+  "ja": "印が二つの柱に背中を向けよう。",
+  "pt_BR": "Fique de costas para o poste com dois rebites.",
+  "zh_CN": "背对有两颗铆钉的柱子。"
+ },
+ "Take sardines to the post with three studs.": {
+  "de": "Bring Sardinen zum Pfosten mit drei Nieten.",
+  "es": "Lleva sardinas al poste de tres remaches.",
+  "fr": "Apporte des sardines au poteau à trois rivets.",
+  "ja": "印が三つの柱にイワシを持っていこう。",
+  "pt_BR": "Leve sardinhas ao poste com três rebites.",
+  "zh_CN": "把沙丁鱼带到有三颗铆钉的柱子旁。"
+ },
+ "Open a door that shakes when the phone rings · %d/3": {
+  "de": "Öffne eine Tür, die beim Klingeln des Telefons wackelt · %d/3",
+  "es": "Abre una puerta que tiemble al sonar el teléfono · %d/3",
+  "fr": "Ouvre une porte qui tremble quand le téléphone sonne · %d/3",
+  "ja": "電話が鳴ると揺れる扉を開けよう・%d/3",
+  "pt_BR": "Abra uma porta que trema quando o telefone tocar · %d/3",
+  "zh_CN": "电话响时，打开晃动的那扇门 · %d/3"
+ },
+ "Favours in progress": {
+  "de": "Offene Gefallen",
+  "es": "Favores en curso",
+  "fr": "Services en cours",
+  "ja": "引き受けたお願い",
+  "pt_BR": "Favores em andamento",
+  "zh_CN": "还没帮完的小忙"
+ }
+}
