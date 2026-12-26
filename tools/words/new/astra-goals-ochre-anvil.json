@@ -1,0 +1,370 @@
+{
+  "Upgrade the Sand Sifter to Mk II": {
+    "de": "Rüste den Sand Sifter auf Mk II auf",
+    "es": "Mejora el Sand Sifter a Mk II",
+    "fr": "Améliore le Sand Sifter en Mk II",
+    "ja": "Sand SifterをMk IIにアップグレードする",
+    "pt_BR": "Melhore o Sand Sifter para Mk II",
+    "zh_CN": "把 Sand Sifter 升级到 Mk II"
+  },
+  "Sand Sifter to Mk II": {
+    "de": "Sand Sifter auf Mk II",
+    "es": "Sand Sifter a Mk II",
+    "fr": "Sand Sifter en Mk II",
+    "ja": "Sand SifterをMk IIに",
+    "pt_BR": "Sand Sifter para Mk II",
+    "zh_CN": "Sand Sifter 升到 Mk II"
+  },
+  "Bot Bay, Models. One upgrade speeds up every Sand Sifter in the pit.": {
+    "de": "Bot-Bucht, Modelle. Das Upgrade macht alle Sand Sifter in der Grube schneller.",
+    "es": "Bahía de robots, Modelos. Una mejora acelera a todos los Sand Sifters.",
+    "fr": "Baie à robots, Modèles. Une amélioration accélère tous les Sand Sifters.",
+    "ja": "ボットベイの「モデル」。一度の強化で、鉱山のSand Sifterがみんな速くなる。",
+    "pt_BR": "Baia de robôs, Modelos. Uma melhoria acelera todos os Sand Sifters da mina.",
+    "zh_CN": "机器人舱的“型号”里，升级一次就能让矿坑里的所有 Sand Sifter 提速。"
+  },
+  "Study Dune Charts": {
+    "de": "Erforsche „Dünenkarten“",
+    "es": "Investiga Cartas de dunas",
+    "fr": "Étudie les Cartes des dunes",
+    "ja": "「砂丘の海図」を研究する",
+    "pt_BR": "Pesquise Mapas das dunas",
+    "zh_CN": "研究“沙丘航图”"
+  },
+  "At the workbench, after Rocket Cargo. Which way did that dune go?": {
+    "de": "An der Werkbank nach „Raketenfracht“. Wo ist denn die Düne hin?",
+    "es": "En el banco de trabajo, tras Carga del cohete. ¿Adónde se fue esa duna?",
+    "fr": "À l'établi, après Fret de fusée. Mais où est passée cette dune ?",
+    "ja": "作業台で「ロケット貨物」の次に。あの砂丘、どっちへ行ったのかな。",
+    "pt_BR": "Na bancada, depois de Carga de foguete. Para onde foi aquela duna?",
+    "zh_CN": "在工作台研究完“火箭货运”后就能开始。那座沙丘跑哪儿去了？"
+  },
+  "Place five garden decorations": {
+    "de": "Stelle fünf Gartendekorationen auf",
+    "es": "Coloca cinco adornos de jardín",
+    "fr": "Place cinq décorations de jardin",
+    "ja": "庭に飾りを5つ置く",
+    "pt_BR": "Coloque cinco enfeites de jardim",
+    "zh_CN": "放置五件花园装饰"
+  },
+  "Five decorations": {
+    "de": "Fünf Dekorationen",
+    "es": "Cinco adornos",
+    "fr": "Cinq décorations",
+    "ja": "庭の飾りを5つ",
+    "pt_BR": "Cinco enfeites",
+    "zh_CN": "五件装饰"
+  },
+  "Try five path stones in Garden Mode. A good long walk for a lizard.": {
+    "de": "Leg im Gartenmodus fünf Wegsteine. Ein weiter Spaziergang für eine Eidechse.",
+    "es": "Prueba con cinco losas en el modo jardín. Todo un paseo para una lagartija.",
+    "fr": "En mode jardin, pose cinq dalles. Une sacrée promenade pour un lézard.",
+    "ja": "ガーデンモードで小道の石を5つ並べてみよう。トカゲには長い散歩道だ。",
+    "pt_BR": "No modo jardim, ponha cinco pedras no caminho. Um belo passeio para um lagarto.",
+    "zh_CN": "试试在花园模式里铺五块路石。对蜥蜴来说，这段路可不短。"
+  },
+  "Fit a part to a robot": {
+    "de": "Montiere ein Teil am Roboter",
+    "es": "Ponle una pieza a un robot",
+    "fr": "Monte une pièce sur un robot",
+    "ja": "ロボットにパーツをつける",
+    "pt_BR": "Instale uma peça num robô",
+    "zh_CN": "给机器人装上一个零件"
+  },
+  "Fit a robot part": {
+    "de": "Roboterteil montieren",
+    "es": "Pon una pieza",
+    "fr": "Monte une pièce",
+    "ja": "パーツをつける",
+    "pt_BR": "Instale uma peça",
+    "zh_CN": "安装机器人零件"
+  },
+  "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand.": {
+    "de": "Probier die Team-Fahne im Spind. So ist ein Sand Sifter im Sand gut zu sehen.",
+    "es": "Prueba la Bandera del equipo. Así verás al Sand Sifter. Está en la taquilla.",
+    "fr": "Essaie le Drapeau d'équipe du casier. On voit mieux le Sand Sifter ainsi.",
+    "ja": "ロッカーで「クルーの旗」を試そう。砂の中でもSand Sifterがよく見える。",
+    "pt_BR": "Use a Bandeira da equipe do armário. Fica fácil ver o Sand Sifter na areia.",
+    "zh_CN": "试试储物柜里的“队伍旗帜”。有了它，在沙地上一眼就能找到 Sand Sifter。"
+  },
+  "Study Dew Catchers": {
+    "de": "Erforsche „Taufänger“",
+    "es": "Investiga Captadores de rocío",
+    "fr": "Étudie les Capteurs de rosée",
+    "ja": "「つゆ集め」を研究する",
+    "pt_BR": "Pesquise Coletores de orvalho",
+    "zh_CN": "研究“集露器”"
+  },
+  "At the workbench, after Clear Springs. Catch the dew before the suns get up.": {
+    "de": "An der Werkbank nach „Klare Quellen“. Fang den Tau vor dem ersten Sonnenstrahl.",
+    "es": "En el banco, tras Manantiales claros. Recoge el rocío antes del amanecer.",
+    "fr": "À l'établi, après Sources claires. Recueille la rosée avant l'aube.",
+    "ja": "作業台で「澄んだ泉」の次に。二つの太陽が昇る前につゆを集めよう。",
+    "pt_BR": "Na bancada, após Nascentes limpas. Colha o orvalho antes do amanhecer.",
+    "zh_CN": "先在工作台研究“清泉”。趁两个太阳还没升起，收集露水吧。"
+  },
+  "Start by the pad. There is a path in there somewhere.": {
+    "de": "Fang am Landeplatz an. Irgendwo da drunter ist ein Weg.",
+    "es": "Empieza por la plataforma. Por ahí debajo hay un camino.",
+    "fr": "Commence près de la plateforme. Il y a un chemin là-dessous.",
+    "ja": "着陸場のそばから始めよう。この下のどこかに道がある。",
+    "pt_BR": "Comece pela plataforma. Tem um caminho aí embaixo.",
+    "zh_CN": "从着陆台旁边开始。这底下应该有条路。"
+  },
+  "Try the workbench. Heavy scrap calls for a stronger lift.": {
+    "de": "Schau an der Werkbank nach. Schwerer Schrott braucht mehr Hebekraft.",
+    "es": "Mira en el banco. Esa chatarra exige más fuerza de elevación.",
+    "fr": "Va voir à l'établi. Il faut plus de force de levage pour cette ferraille.",
+    "ja": "作業台を見てみよう。重い鉄くずにはもっとリフト力がいる。",
+    "pt_BR": "Confira a bancada. Essa sucata pesada exige mais força de elevação.",
+    "zh_CN": "去工作台看看。搬这么重的废铁，得提升举升力。"
+  },
+  "A Scrap Cutter presses a bale right where it finds the metal.": {
+    "de": "Ein Scrap Cutter presst den Ballen gleich da, wo er das Metall findet.",
+    "es": "Un Scrap Cutter prensa la paca justo donde encuentra el metal.",
+    "fr": "Le Scrap Cutter presse sa balle là où il trouve le métal.",
+    "ja": "Scrap Cutterは金属を見つけたその場でベールにする。",
+    "pt_BR": "O Scrap Cutter prensa o fardo no mesmo lugar em que acha o metal.",
+    "zh_CN": "Scrap Cutter 在哪儿找到金属，就在哪儿把它压成捆包。"
+  },
+  "Clear a stretch beside the rails. See what grows between the sleepers.": {
+    "de": "Räume am Gleis auf. Was wächst da zwischen den Schwellen?",
+    "es": "Despeja un tramo junto a las vías. Mira qué crece entre las traviesas.",
+    "fr": "Dégage le bord de la voie. Regarde ce qui pousse entre les traverses.",
+    "ja": "線路の横を片づけよう。まくら木の間に何が生えるかな。",
+    "pt_BR": "Limpe um trecho junto aos trilhos. Veja o que cresce entre os dormentes.",
+    "zh_CN": "清理一段铁轨边的空地。看看枕木之间会长出什么。"
+  },
+  "Start a project at the workbench. You can leave it running.": {
+    "de": "Starte ein Projekt an der Werkbank. Es läuft ohne dich weiter.",
+    "es": "Inicia un proyecto en el banco de trabajo. Puedes dejarlo en marcha.",
+    "fr": "Lance un projet à l'établi. Tu peux le laisser tourner.",
+    "ja": "作業台で研究を始めよう。離れても研究は進むよ。",
+    "pt_BR": "Inicie um projeto na bancada. Pode deixar que ele continua sozinho.",
+    "zh_CN": "在工作台开始一项研究。就算离开，研究也会继续。"
+  },
+  "Take bales to the scale. There is room on the fire for one more.": {
+    "de": "Bring Ballen zur Waage. Einer passt noch ins Feuer.",
+    "es": "Lleva pacas a la báscula. En el fuego cabe una más.",
+    "fr": "Porte les balles à la balance. Il reste de la place sur le feu pour une de plus.",
+    "ja": "ベールをはかりに運ぼう。火にはもう一つ入りそうだ。",
+    "pt_BR": "Leve fardos à balança. Cabe mais um no fogo.",
+    "zh_CN": "把捆包运到秤上。炉子里还能再放一捆。"
+  },
+  "The crew earns Ingots too. Look for a Haul Bug on the way home.": {
+    "de": "Auch die Crew verdient Barren. Schau mal, ob ein Haul Bug auf dem Heimweg ist.",
+    "es": "El equipo también gana lingotes. Busca un Haul Bug de vuelta a la base.",
+    "fr": "L'équipe gagne aussi des lingots. Guette un Haul Bug qui rentre à la base.",
+    "ja": "クルーもインゴットを稼ぐ。帰り道のHaul Bugを探してみよう。",
+    "pt_BR": "A equipe também ganha lingotes. Procure um Haul Bug voltando para casa.",
+    "zh_CN": "队员们也能赚铁锭。找找正在回程的 Haul Bug。"
+  },
+  "Clear the ground by a lamp. The moths will find it.": {
+    "de": "Räume den Boden an einer Lampe frei. Die Motten finden sie schon.",
+    "es": "Limpia junto a un farol. Las polillas lo encontrarán.",
+    "fr": "Déblaye le sol près d'une lampe. Les papillons de nuit la trouveront.",
+    "ja": "ランプのそばをきれいにしよう。ガが見つけてくれるよ。",
+    "pt_BR": "Limpe o chão junto a uma lâmpada. As mariposas vão achar o caminho.",
+    "zh_CN": "清理一盏灯旁的地面。飞蛾会找过来的。"
+  },
+  "At the Bot Bay, give the cutters a Haul Bug to carry their bales.": {
+    "de": "Bau den Schneidern in der Bot-Bucht einen Haul Bug für ihre Ballen.",
+    "es": "En la bahía de robots, dales un Haul Bug a los cortadores para llevar las pacas.",
+    "fr": "À la baie à robots, offre aux découpeurs un Haul Bug pour leurs balles.",
+    "ja": "ボットベイで、ベールを運ぶHaul Bugを作ってあげよう。",
+    "pt_BR": "Na baia de robôs, dê aos cortadores um Haul Bug para levar os fardos.",
+    "zh_CN": "在机器人舱造一台 Haul Bug，帮切割机运捆包。"
+  },
+  "A Scrap Cutter takes a very short lunch break. One drop of oil.": {
+    "de": "Ein Scrap Cutter macht nur kurz Mittagspause. Ein Tropfen Öl reicht.",
+    "es": "Un Scrap Cutter para muy poco a comer. Una gota de aceite y listo.",
+    "fr": "Le Scrap Cutter prend une pause déjeuner très courte. Une goutte d'huile.",
+    "ja": "Scrap Cutterのお昼休みは短い。オイルを一滴。それだけ。",
+    "pt_BR": "O Scrap Cutter faz uma pausa bem curta para o almoço. Uma gota de óleo.",
+    "zh_CN": "Scrap Cutter 的午休很短。一滴机油就够了。"
+  },
+  "Clean a strip along the pipes. Give the grass a way in.": {
+    "de": "Räume einen Streifen an den Rohren frei. Mach dem Gras Platz.",
+    "es": "Despeja una franja junto a las tuberías. Deja paso a la hierba.",
+    "fr": "Dégage une bande le long des tuyaux. Laisse passer l'herbe.",
+    "ja": "パイプに沿って一列片づけよう。草の通り道になる。",
+    "pt_BR": "Limpe uma faixa junto aos canos. Abra caminho para a grama.",
+    "zh_CN": "沿着管道清出一条空地，给青草让路。"
+  },
+  "Buy upgrades at the workbench. Each level you buy here counts.": {
+    "de": "Kaufe Upgrades an der Werkbank. Jede hier gekaufte Stufe zählt.",
+    "es": "Compra mejoras en el banco de trabajo. Cuenta cada nivel que compres aquí.",
+    "fr": "Achète des améliorations à l'établi. Chaque niveau acheté ici compte.",
+    "ja": "作業台で強化しよう。ここで上げたレベルが一つずつ数に入る。",
+    "pt_BR": "Compre melhorias na bancada. Cada nível comprado aqui conta.",
+    "zh_CN": "在工作台购买升级。在这里买的每一级都算。"
+  },
+  "At the workbench, queue the next project while the first is running.": {
+    "de": "Reihe an der Werkbank das nächste Projekt ein, während das erste läuft.",
+    "es": "Pon el siguiente proyecto en cola en el banco mientras avanza el primero.",
+    "fr": "À l'établi, mets le prochain projet en attente pendant que le premier avance.",
+    "ja": "研究が進む間に、作業台で次の研究を予約しよう。",
+    "pt_BR": "Na bancada, ponha o próximo projeto na fila enquanto o primeiro avança.",
+    "zh_CN": "趁第一项研究还在进行，在工作台排好下一项。"
+  },
+  "Give the jackdaws some clear ground below their girders.": {
+    "de": "Gönn den Dohlen ein Stück freien Boden unter ihren Stahlträgern.",
+    "es": "Deja algo de suelo libre para las grajillas bajo las vigas.",
+    "fr": "Dégage un bout de terrain pour les choucas, sous leurs poutrelles.",
+    "ja": "鉄骨の下に、コクマルガラスのためにきれいな地面を残そう。",
+    "pt_BR": "Deixe um pouco de chão livre para as gralhas debaixo das vigas.",
+    "zh_CN": "把钢梁下的地面清理出来，留给寒鸦。"
+  },
+  "Bring your own bales to the scale. The crew keeps a separate tally.": {
+    "de": "Bring deine Ballen zur Waage. Die Crew zählt ihre eigenen.",
+    "es": "Lleva tus pacas a la báscula. El equipo lleva su propia cuenta.",
+    "fr": "Porte tes balles à la balance. L'équipe tient ses propres comptes.",
+    "ja": "自分のベールをはかりへ。クルーの分は別に数える。",
+    "pt_BR": "Leve seus fardos à balança. A equipe faz uma contagem à parte.",
+    "zh_CN": "把自己的捆包运到秤上。队员们的另算。"
+  },
+  "A new base can build its own crew. Start with the Bot Bay.": {
+    "de": "Jede neue Basis kann ihre Crew selbst bauen. Fang mit der Bot-Bucht an.",
+    "es": "Cada base nueva puede crear su equipo. Empieza por la bahía de robots.",
+    "fr": "Chaque base peut monter sa propre équipe. Commence par la baie à robots.",
+    "ja": "新しい基地でもクルーを作れる。まずはボットベイから。",
+    "pt_BR": "Cada base nova pode montar sua equipe. Comece pela baia de robôs.",
+    "zh_CN": "新基地也能组建自己的队伍。先建机器人舱吧。"
+  },
+  "The cutters are still pressing bales. Somebody has to keep count.": {
+    "de": "Die Schneider pressen noch Ballen. Irgendwer muss ja mitzählen.",
+    "es": "Los cortadores siguen prensando pacas. Alguien tiene que llevar la cuenta.",
+    "fr": "Les découpeurs pressent encore des balles. Il faut bien que quelqu'un compte.",
+    "ja": "まだベールを作っている。誰かが数えないとね。",
+    "pt_BR": "Os cortadores ainda prensam fardos. Alguém precisa contar.",
+    "zh_CN": "切割机还在压捆包。总得有人数一数。"
+  },
+  "Clear the ground beside the ponds. Listen for toads after dark.": {
+    "de": "Räume am Teich auf. Hör nach Einbruch der Dunkelheit auf die Kröten.",
+    "es": "Limpia junto a los estanques. Escucha a los sapos al anochecer.",
+    "fr": "Nettoie les bords des mares. À la nuit tombée, écoute les crapauds.",
+    "ja": "池のそばを片づけよう。暗くなったらヒキガエルの声に耳をすませて。",
+    "pt_BR": "Limpe as margens dos lagos. Escute os sapos depois que escurecer.",
+    "zh_CN": "清理池塘边的地面。天黑后，听听蟾蜍的叫声。"
+  },
+  "A million Ingots. The counting robot wants that in writing.": {
+    "de": "Eine Million Barren. Das hätte der Zählroboter gern schriftlich.",
+    "es": "Un millón de lingotes. El robot contador lo quiere por escrito.",
+    "fr": "Un million de lingots. Le robot compteur veut le voir par écrit.",
+    "ja": "インゴット100万個。計数ロボットが書面でほしいって。",
+    "pt_BR": "Um milhão de lingotes. O robô contador quer isso por escrito.",
+    "zh_CN": "一百万块铁锭。计数机器人说，得白纸黑字写下来。"
+  },
+  "Build at more than one Bot Bay. The whole crew counts.": {
+    "de": "Bau in mehreren Bot-Buchten. Die ganze Crew zählt.",
+    "es": "Construye en varias bahías de robots. Cuenta todo el equipo.",
+    "fr": "Construis dans plusieurs baies à robots. Toute l'équipe compte.",
+    "ja": "いくつかのボットベイで作ろう。クルー全員が数に入る。",
+    "pt_BR": "Construa em mais de uma baia de robôs. A equipe toda conta.",
+    "zh_CN": "在几个机器人舱里制造机器人。全队都算。"
+  },
+  "Trace the old rails through the scrap. Where do they lead?": {
+    "de": "Folge den alten Schienen durch den Schrott. Wo führen sie hin?",
+    "es": "Sigue las vías entre la chatarra. ¿Adónde llevan?",
+    "fr": "Suis les vieux rails parmi la ferraille. Où mènent-ils ?",
+    "ja": "鉄くずの中の古い線路をたどろう。どこに続くのかな。",
+    "pt_BR": "Siga os velhos trilhos pela sucata. Aonde vão dar?",
+    "zh_CN": "沿着废铁间的旧铁轨走走。它们通向哪里？"
+  },
+  "Find four things the workers left": {
+    "de": "Finde vier Dinge der Arbeiter",
+    "es": "Encuentra cuatro objetos de los obreros",
+    "fr": "Retrouve quatre objets des ouvriers",
+    "ja": "作業員が残した物を4つ見つける",
+    "pt_BR": "Ache quatro objetos dos operários",
+    "zh_CN": "找到工人留下的四件东西"
+  },
+  "Four lost things": {
+    "de": "Vier Fundsachen",
+    "es": "Cuatro objetos perdidos",
+    "fr": "Quatre objets perdus",
+    "ja": "落とし物を4つ",
+    "pt_BR": "Quatro objetos perdidos",
+    "zh_CN": "四件失物"
+  },
+  "One at each base from Tipple Junction on. Edwin's three are separate.": {
+    "de": "Ab dem Kippbahnhof liegt an jeder Basis eins. Edwins drei zählen extra.",
+    "es": "Uno por base desde el Cruce de Descarga. Los tres de Edwin van aparte.",
+    "fr": "Un par base dès la Gare de Déversement. Les trois d'Edwin sont à part.",
+    "ja": "荷下ろし分岐駅から先は各基地に一つずつ。エドウィンの三つは別だよ。",
+    "pt_BR": "Um por base desde o Entroncamento de Descarga. Os três de Edwin são à parte.",
+    "zh_CN": "从卸料枢纽起，每座基地各有一件。埃德温的三件另算。"
+  },
+  "Upgrade the Scrap Cutter to Mk III": {
+    "de": "Rüste den Scrap Cutter auf Mk III auf",
+    "es": "Mejora el Scrap Cutter a Mk III",
+    "fr": "Améliore le Scrap Cutter en Mk III",
+    "ja": "Scrap CutterをMk IIIにアップグレードする",
+    "pt_BR": "Melhore o Scrap Cutter para Mk III",
+    "zh_CN": "把 Scrap Cutter 升级到 Mk III"
+  },
+  "Scrap Cutter to Mk III": {
+    "de": "Scrap Cutter auf Mk III",
+    "es": "Scrap Cutter a Mk III",
+    "fr": "Scrap Cutter en Mk III",
+    "ja": "Scrap CutterをMk IIIに",
+    "pt_BR": "Scrap Cutter para Mk III",
+    "zh_CN": "Scrap Cutter 升到 Mk III"
+  },
+  "Choose Models at the Bot Bay. All the cutters share one set of plans.": {
+    "de": "Wähle Modelle in der Bot-Bucht. Für alle Schneider gilt derselbe Bauplan.",
+    "es": "Elige Modelos en la bahía de robots. Los cortadores comparten los planos.",
+    "fr": "Choisis Modèles à la baie à robots. Tous les découpeurs ont les mêmes plans.",
+    "ja": "ボットベイの「モデル」を選ぼう。カッターはみんな同じ図面でできている。",
+    "pt_BR": "Escolha Modelos na baia de robôs. Os cortadores usam o mesmo projeto.",
+    "zh_CN": "在机器人舱选择“型号”。所有切割机都用同一套图纸。"
+  },
+  "The slag goats like a green hillside. They prefer it steep.": {
+    "de": "Die Schlackenziegen mögen grüne Hänge. Am liebsten steile.",
+    "es": "A las cabras de escoria les gustan las laderas verdes. Mejor si son empinadas.",
+    "fr": "Les chèvres des scories aiment les pentes vertes. Surtout les plus raides.",
+    "ja": "スラグヤギは緑の坂が好き。急なほどいい。",
+    "pt_BR": "As cabras-da-escória gostam de encostas verdes. De preferência, bem íngremes.",
+    "zh_CN": "矿渣山羊喜欢绿油油的山坡。越陡越好。"
+  },
+  "Place three kinds of decoration": {
+    "de": "Stelle drei Arten von Deko auf",
+    "es": "Coloca tres tipos de adornos",
+    "fr": "Place trois sortes de décorations",
+    "ja": "飾りを3種類置く",
+    "pt_BR": "Coloque três tipos de enfeite",
+    "zh_CN": "放置三种不同的装饰"
+  },
+  "Three kinds of decor": {
+    "de": "Drei Dekoarten",
+    "es": "Tres tipos de adornos",
+    "fr": "Trois sortes de déco",
+    "ja": "飾りを3種類",
+    "pt_BR": "Três tipos de enfeite",
+    "zh_CN": "三种装饰"
+  },
+  "In Garden Mode, try a bench, a lamp and a flower bed. Call it garden 216.": {
+    "de": "Im Gartenmodus etwa Bank, Lampe und Blumenbeet. Das wäre Garten Nummer 216.",
+    "es": "Modo jardín. Prueba con un banco, un farol y un arriate. Será el jardín 216.",
+    "fr": "En mode jardin, essaie un banc, une lampe et un parterre. Voilà le jardin 216.",
+    "ja": "ガーデンモードでベンチ、ランプ、花だんを置いてみよう。216番目の庭だ。",
+    "pt_BR": "No modo jardim, tente um banco, uma luminária e um canteiro. É o jardim 216.",
+    "zh_CN": "在花园模式里试试长椅、灯和花坛吧。就叫它第 216 号花园。"
+  },
+  "Open Photo Mode with Juno. Try the lamps for moths and the grass for goats.": {
+    "de": "Öffne bei Juno den Fotomodus. Such an Lampen nach Motten, im Gras nach Ziegen.",
+    "es": "Abre el modo foto con Juno. Busca polillas en los faroles y cabras en la hierba.",
+    "fr": "Ouvre le mode photo avec Juno. Papillons près des lampes, chèvres dans l'herbe.",
+    "ja": "Junoからフォトモードを開こう。ガはランプのそば、ヤギは草の上を探してみて。",
+    "pt_BR": "Abra o modo foto com Juno. Procure mariposas nas lâmpadas e cabras na grama.",
+    "zh_CN": "找 Juno 打开拍照模式。去灯旁找飞蛾，去草地上找山羊。"
+  },
+  "Earn 30,000 Ingots": {
+    "de": "Verdiene 30.000 Barren",
+    "es": "Gana 30.000 lingotes",
+    "fr": "Gagne 30 000 lingots",
+    "ja": "30,000インゴット稼ぐ",
+    "pt_BR": "Ganhe 30.000 Lingotes",
+    "zh_CN": "赚到 30,000 铁锭"
+  }
+}
