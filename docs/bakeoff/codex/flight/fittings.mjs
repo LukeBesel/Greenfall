@@ -18,7 +18,7 @@ const zm=(p,r)=>[Math.cos(rad(r))*p[0]-Math.sin(rad(r))*p[1],Math.sin(rad(r))*p[
 function loft(part,mat,id,rings,wear=0){
   const n=rings[0].length,k=rings.length;
   if(n<3||k<2||rings.some(r=>r.length!==n))throw Error(id);
-  const pts=rings.flat().map(p=>p.map(x=>Math.round(x*100)/100));
+  const pts=rings.flat().map(p=>p.map(x=>Math.round(x*100)/100+0));
   const winding=dot3(cross3(vec(pts[1],pts[0]),vec(pts[2],pts[0])),vec(pts[n],pts[0]));
   if(!Number.isFinite(winding)||Math.abs(winding)<.001)throw Error("Degenerate "+id);
   const faces=[];
