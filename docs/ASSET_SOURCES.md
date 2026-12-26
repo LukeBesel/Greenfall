@@ -94,6 +94,8 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 
 art/signs/ghost_signs.png is drawn by [tools/make_ghost_signs.py](../tools/make_ghost_signs.py) for Greenfall: four made-up shops, lettered in Barlow (OFL, already in ui/fonts/barlow) and Lobster Two (OFL, already in addons/gut/fonts). art/flora/dead_twigs.png is drawn by [tools/make_dead_twigs.py](../tools/make_dead_twigs.py). No outside pictures and no AI-generated art.
 
+audio/sfx/lumi_push, lumi_heave, lumi_pop and lumi_phew (his voice while he presses a bale) are made from sine tones and noise by [tools/sounds/lumi_squeeze.py](../tools/sounds/lumi_squeeze.py) for Greenfall. No outside recordings and no AI-generated sound.
+
 ## December 23 · Planet sound beds
 
 The files in [audio/planets](../audio/planets/) are the wind, water, machinery, wildlife and ground sounds of Ochre, Tidewell, Rime and Anvil: mixes made for Greenfall by [tools/build_planet_sounds.py](../tools/build_planet_sounds.py), which names the recordings in each one. Where they play is data/sound.json (planets, ambience). Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/): free to sell, change and share, also as a raw file, with no credit owed. The licence was read on each page on 23 December 2026. The files are Freesound's high-quality previews (the originals need an account). Measured, not heard: nobody has listened to these in the cloud.

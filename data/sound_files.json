@@ -72,6 +72,26 @@
    "steam_2.wav",
    "steam_3.wav"
   ],
+  "lumi_push": [
+   "lumi_push_1.wav",
+   "lumi_push_2.wav",
+   "lumi_push_3.wav"
+  ],
+  "lumi_heave": [
+   "lumi_heave_1.wav",
+   "lumi_heave_2.wav",
+   "lumi_heave_3.wav"
+  ],
+  "lumi_pop": [
+   "lumi_pop_1.wav",
+   "lumi_pop_2.wav",
+   "lumi_pop_3.wav"
+  ],
+  "lumi_phew": [
+   "lumi_phew_1.wav",
+   "lumi_phew_2.wav",
+   "lumi_phew_3.wav"
+  ],
   "hydraulic": [
    "hydraulic_1.wav",
    "hydraulic_2.wav",
