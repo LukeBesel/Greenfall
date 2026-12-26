@@ -48,12 +48,12 @@ def _filters(k, level):
         top = 3.30 if level >= 11 else 3.10 if level >= 10 else 2.89 if stage >= 4 else 2.57
         k.cyl(.176, top - 2.30, (x, (top + 2.30) / 2, -.30), deck, bevel=0, seg=seg, keep=2)
         k.cyl(.19, .064, (x, top - .015, -.30), teal, bevel=0, seg=seg, keep=1)
-        k.cyl(.186, .052, (x, 2.369, -.30), iron, bevel=0, seg=9, keep=0)
+        k.cyl(.196, .052, (x, 2.369, -.30), iron, bevel=0, seg=9, keep=0)
         if stage >= 5:
             k.box((.44, .135, .162), (x - .27 * side, 2.737, -.30), teal, bevel=0, keep=2)
         if level >= 10:
             k.box((.175, .210, .046), (x, 2.591, -.133), "panel:263748", bevel=0, keep=1, fit=True)
         if level >= 11:
-            k.cyl(.186, .052, (x, 2.99, -.30), safety, bevel=0, seg=8, keep=0)
+            k.cyl(.196, .052, (x, 2.99, -.30), safety, bevel=0, seg=8, keep=0)
     if level >= 12:
         k.box((1.42, .137, .238), (-1.55, 3.322, -.30), teal, bevel=0, keep=2)
