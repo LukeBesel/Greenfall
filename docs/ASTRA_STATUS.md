@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:12 UTC
+26 December 2026 · 12:18 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -124,8 +124,8 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G112 · teardown-leaks | `team/astra-teardown-leaks` · [e36849eab](https://github.com/LukeBesel/Greenfall/commit/e36849eab1629629ad5bfbbed422a6c6aecb4d47) | CODE READY | [#572](https://github.com/LukeBesel/Greenfall/pull/572) | 924-script survey. Checked 480 request interleavings, 300 hull sets, 48 call contracts and the Godot loader source. Second read complete. | Import, six GUT cases, actual async reads, title and profile cycling, quit/load, travel and both renderers. | None |
 | G113 · random-same | `team/astra-random-same` · [d60144732](https://github.com/LukeBesel/Greenfall/commit/d60144732f7e34fd4c8818443e6295b2a902d6c9) | CODE READY | [#573](https://github.com/LukeBesel/Greenfall/pull/573) | Static API and second read. Modeled 3,000 worker seeds, 10,242 cell choices, 10,240 forecast draws and JSON precision. | Import, five new regressions plus wind, worker and haul suites. Actual save/load, travel, warning timing and High/Low. | None |
 | G126 · goal-order-late | `team/astra-goal-order-late` · [d38cd3aeb](https://github.com/LukeBesel/Greenfall/commit/d38cd3aeb8f5ddd7f1260361ece3bc4ebdf8584a) | CODE READY | [#574](https://github.com/LukeBesel/Greenfall/pull/574) | All 112 rows audited. Recomputed 40 marks, 34 intervening tasks, 15 consecutive cleanup steps and each maximum at 704c57109. Checked thresholds and linked code. | Actual late campaign, live card, elapsed play time and rendering. Report only. | Consider an explicit visibility rule for the six Anvil actions. A blanket pay_least bypass brings back the old production goals. |
-| G109 · focus-order | `team/astra-focus-order` | claimed | — | None, starting at `704c57109` | A table with file and line; tests for each repair | None |
-| G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `704c57109` | Test per repair | None |
+| G109 · focus-order | `team/astra-focus-order` | claimed | — | None, starting at `375a65ce9` | A table with file and line; tests for each repair | None |
+| G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `375a65ce9` | Test per repair | None |
 | G124 · radio-hidden-words | `team/astra-radio-hidden-words` | claimed | — | None, starting at `375a65ce9` | Each line with its source and what shows instead | None |
 | G139 · evenings-others | `team/astra-evenings-others` | claimed | — | None, starting at `375a65ce9` | As tests/test_verdance_evenings.gd | None |
 | G132 · sign-hides-lumi | `team/astra-sign-hides-lumi` · [2ff35a49c](https://github.com/LukeBesel/Greenfall/commit/2ff35a49cfc32aefc1382f3dbef51ed3ff2b40c5) | CODE READY | [#576](https://github.com/LukeBesel/Greenfall/pull/576) | 160 L2 bearings modeled. Nine raw cuts at 5.6229 m, pad at 5.4323 m, zero projected cuts after snap. 56 calls and two readers. | Actual GUT run, live camera, both renderers, quit/load and return flight. | Keep the existing view_panel at 2848. The regression checks it without editing the lead’s file. |
