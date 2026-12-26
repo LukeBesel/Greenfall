@@ -512,7 +512,9 @@ func _plain_cams(root: Node3D, id: String) -> Array:
 func _aim(cam: Camera3D, root: Node3D, c: Array, k: float) -> void:
 	var from: Vector3 = c[0]
 	var at: Vector3 = c[1]
-	var arm: Vector3 = (from - at).rotated(Vector3.UP, lerpf(-0.1, 0.1, k)) * lerpf(1.03, 0.97, k)
+	var arm := from - at
+	if not Settings.reduced_motion:
+		arm = arm.rotated(Vector3.UP, lerpf(-0.1, 0.1, k)) * lerpf(1.03, 0.97, k)
 	var p: Vector3 = root.global_transform * (at + arm)
 	var ground: Vector3 = _orbit().globe.terrain.ground(p.normalized())
 	if p.length() < ground.length() + 1.5:

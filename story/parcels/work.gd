@@ -187,9 +187,8 @@ func _last_look(a: Vector3, z: Vector3, look: Vector3) -> void:
 	var up: Vector3 = look.normalized()
 	var cam: Camera3D = film.cam  # the film lets go of it while the move still runs
 	cam.fov = 48.0
-	cam.look_at_from_position(a, look, up)
-	cam.create_tween().tween_method(func(k: float) -> void:
-		cam.look_at_from_position(a.lerp(z, k), look, up), 0.0, 1.0, 17.0).set_trans(Tween.TRANS_SINE)
+	Cine.camera_move(cam, func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(z, k), look, up), 17.0)
 	film.fade_to(0.0, 1.0)
 	await film.hold(1.4)
 	var wren := world.get("wren") as Wren

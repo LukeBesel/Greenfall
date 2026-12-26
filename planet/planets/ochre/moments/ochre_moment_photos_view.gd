@@ -62,18 +62,22 @@ func play(kind: String, eye: Transform3D, fov: float, text: String, lumi_at: Tra
 	var to_fov: float = screen_fov(fov, screen)
 	Audio.play("servo", 0.8, -10.0)
 	var sky: SkyDirector = world.get("sky_director") as SkyDirector
-	if sky != null and sky.daylight < DARK:  # nothing to see at night: the next morning, over black
+	var dark := sky != null and sky.daylight < DARK
+	if dark or Settings.reduced_motion:  # change lenses under the fade
 		film.fade_to(1.0, 0.6)
 		if not await film.hold(0.7):
-			_held = sky
-			_was_frozen = sky.frozen
-			sky.time_of_day = MORNING
-			sky.spin = sky.phase_for(MORNING, eye.origin)
-			sky.frozen = true
+			if dark:
+				_held = sky
+				_was_frozen = sky.frozen
+				sky.time_of_day = MORNING
+				sky.spin = sky.phase_for(MORNING, eye.origin)
+				sky.frozen = true
 			film.cam.global_transform = eye
 			film.cam.fov = to_fov
 			await film.hold(0.8)
 			film.fade_to(0.0, 0.8)
+			if not dark:
+				await film.hold(0.35)  # same 1.85 seconds as the daylight move
 	else:
 		film.cam.create_tween().tween_method(func(k: float) -> void:
 			film.cam.global_transform = from.interpolate_with(eye, k)
@@ -247,7 +251,12 @@ func _slide(k: float) -> void:
 	var l: Array = layout(screen)
 	var r: Rect2 = l[0]
 	var s: float = l[1]
-	r.position.y += k * (screen.y - r.position.y + BORDER * s)
+	if Settings.reduced_motion:
+		_mat.set_shader_parameter("old", 1.0 - k)
+		_mat.set_shader_parameter("paper", 1.0 - k)
+		words.modulate.a = 1.0 - k
+	else:
+		r.position.y += k * (screen.y - r.position.y + BORDER * s)
 	_mat.set_shader_parameter("screen", screen)
 	_mat.set_shader_parameter("area", Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
 	_mat.set_shader_parameter("border", BORDER * s)

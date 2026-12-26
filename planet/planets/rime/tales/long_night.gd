@@ -565,8 +565,7 @@ func _farewell() -> void:
 		_house_k = 1.0
 		Props.set_glasshouse(_house, 1.0)
 	var cam: Camera3D = film.cam  # the film forgets it a frame before it is freed
-	look_up(cam, it, 0.0)
-	cam.create_tween().tween_method(func(t: float) -> void: look_up(cam, it, t), 0.0, 1.0, 19.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	Cine.camera_move(cam, func(t: float) -> void: look_up(cam, it, t), 19.0)
 	await film.hold(0.5)
 	film.fade_to(0.0, 1.4)
 	await film.hold(2.2)

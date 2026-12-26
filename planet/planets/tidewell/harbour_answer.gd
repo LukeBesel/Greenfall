@@ -98,8 +98,9 @@ func _frame(cam: Camera3D, at: Vector3, up: Vector3, out: Vector3) -> void:
 	cam.fov = 60.0
 	cam.global_position = at - out * 19.0 + side * 5.0 + up * 5.5
 	cam.look_at(at + out * 40.0 + side * 9.0 + up * 5.0, up)
-	cam.create_tween().tween_property(cam, "global_position", cam.global_position + out * 3.0 + up * 0.8, 16.0) \
-		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	if not Settings.reduced_motion:
+		cam.create_tween().tween_property(cam, "global_position", cam.global_position + out * 3.0 + up * 0.8, 16.0) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
 func _show(film: Cine, from: Transform3D, up: Vector3, out: Vector3, lines: Array) -> void:
