@@ -1156,6 +1156,8 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var pp: Vector3 = world.patch.global_position
 	if hl:
 		for h: Variant in hl.levels:
+			if _visit_full.has(int(h)):
+				continue
 			var l: int = int(hl.levels[h])
 			if l >= need and OrbitUp.ground_dist(pp, world.field.hex_center(int(h))) <= VISIT_M and (best < 0 or l > best_l or (l == best_l and world.field.hex_center(int(h)).distance_to(pp) < world.field.hex_center(best).distance_to(pp))):
 				best = int(h)
@@ -1168,13 +1170,14 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 		var f: HexField = world.field
 		var near: float = INF
 		for h: int in OrbitUp.hexes(f, world.patch.global_position):  # [orbB]
-			if f.is_water(h) or f.hex_hub[h] != 0:
+			if f.is_water(h) or f.hex_hub[h] != 0 or _visit_full.has(h):
 				continue
 			var dd: float = f.hex_center(h).distance_to(pp)
 			if dd > 8.0 and dd < near and (f.is_clean(h) or near == INF):
 				near = dd
 				best = h
 	if best < 0:
+		_visit_full.clear()
 		return false
 	var animals: Array = cfg().get("animals", [])
 	var pick: Dictionary = {}
@@ -1188,8 +1191,15 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 		if str(a["id"]) == str(_resume.get("animal_id", "")):
 			pick = a
 	var c: Vector3 = world.field.hex_center(best)
-	var at: Vector3 = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.35)
-	at = _visit_point("pos", c, at)
+	var at: Vector3 = _visit_spot(best, 0.35)
+	if not _resume.is_empty():
+		at = _visit_point("pos", c, c if at == Vector3.INF else at)
+	elif at == Vector3.INF:  # a building fills that hex: on to the next best one
+		_visit_full[best] = true
+		if _visit_full.size() % VISIT_TRIES == 0:
+			return false  # enough for one frame: the next try goes on from here
+		return _start_wildlife(d, force)
+	_visit_full.clear()
 	var an: Node3D = EventProps.animal(str(pick.get("body", "fox")), Color.html(str(pick["color"])), Color.html(str(pick["glow"])))
 	add_child(an)
 	_keep(an)
@@ -1208,6 +1218,43 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	active["name"] = tr("Wildlife Visit: %s") % tr(str(pick["name"]))
 	world.interactables.register(an, 3.4, func() -> String: return tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
 	return true
+
+
+## Hexes with no room for a visitor, until one is found that has.
+var _visit_full: Dictionary = {}
+## How many full hexes one start looks at.
+const VISIT_TRIES: int = 8
+
+
+## In a building, or in a hall Lumi built (its floor counts as bare ground, not as a building).
+func _under_roof(ko: YardKeepOut, p: Vector3) -> bool:
+	return ko.in_building(p) or ko.bare_ground(p)
+
+
+## A random spot in the visitor's hex, within `share` of its size of the middle. On the globe a green
+## hex can have a house on it: then further out (it may fill the middle), never inside one, and none
+## on the straight way from `from`. Without such a spot the visitor stays at `from` (INF: no visit).
+func _visit_spot(hex: int, share: float, from: Vector3 = Vector3.INF) -> Vector3:
+	var c: Vector3 = world.field.hex_center(hex)
+	var size: float = world.field.hex_size
+	var f: SphereField = world.field as SphereField
+	if f == null:
+		return _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * size * share)
+	var ko: YardKeepOut = f.keep_out.get_object() as YardKeepOut if f.keep_out.is_valid() else null
+	var b: Basis = SphereGrid.frame(c.normalized())
+	for k: int in 24:
+		var at: Vector3 = _gp(c + b * Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * size * lerpf(share, 0.7, minf(k / 8.0, 1.0)))
+		if ko == null:
+			return at
+		# (One that stands in a building already, in an older save, may walk out of it.)
+		var a: Vector3 = at if from == Vector3.INF or _under_roof(ko, from) else from
+		var steps: int = maxi(ceili(a.distance_to(at) * 2.0), 1)
+		var free: bool = true
+		for i: int in steps + 1:
+			free = free and not _under_roof(ko, a.lerp(at, float(i) / steps))
+		if free:
+			return at
+	return from
 
 
 func _update_wildlife(delta: float) -> void:
@@ -1244,8 +1291,7 @@ func _update_wildlife(delta: float) -> void:
 		tail.rotation.y = sin(_anim_t * 3.0) * 0.4
 	if _tick_t > rng.randf_range(3.0, 6.0):
 		_tick_t = 0.0
-		var c: Vector3 = world.field.hex_center(int(active["hex"]))
-		active["goal"] = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.45)
+		active["goal"] = _visit_spot(int(active["hex"]), 0.45, an.global_position)
 	active["pos"] = an.global_position
 	active["progress"] = tr("%s, %d m away") % [str(active["animal_name"]), int(an.global_position.distance_to(world.patch.global_position))]
 	if float(active["left"]) <= 0.0:
@@ -1257,7 +1303,10 @@ func _animal_leave(an: Node3D) -> void:
 	_props.erase(an)
 	if world.get("interactables") != null:
 		world.interactables.unregister(an)
-	var away: Vector3 = an.global_position + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * 6.0
+	var off: Vector3 = Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * 6.0
+	if OrbitUp.on_globe():  # along the ground there, not up into the air or down into it
+		off = SphereGrid.frame(an.global_position.normalized()) * off
+	var away: Vector3 = _gp(an.global_position + off)
 	var tw := an.create_tween()
 	tw.tween_property(an, "global_position", away, 2.5)
 	tw.parallel().tween_property(an, "scale", Vector3.ONE * 0.01, 2.5).set_ease(Tween.EASE_IN)

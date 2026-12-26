@@ -68,6 +68,8 @@ var hex_r: float = 5.8
 var stats: Dictionary = {"growing": 0, "blocks": 0, "build_us_max": 0, "tufts": 0}
 
 var _own_ground: Array = []  # built bases with grows_at() (_on_site_built)
+var _field: SphereField  # its keep_out knows every building's ground (_buildings)
+var _added_seen: int = 0  # how many of YardKeepOut.added the plants have made room for
 var _grow: Dictionary = {}  # cell -> current green 0..1 (still growing)
 var _tick: float = 0.0
 var _per: int = 44  # grass spots per cell
@@ -192,6 +194,7 @@ func setup(p_world: Node, globe: OrbitPlanet) -> void:
 	cells = globe.cells
 	grid = globe.grid
 	terrain = globe.terrain
+	_field = globe.field
 	hex_r = float(grid.hex_metrics().get("corner_m", 5.8)) * 0.92
 	instant = DevHooks.has("life-grown")
 	_dev_k = clampf(DevHooks.get_f("life-green", 1.0), 0.0, 1.0)
@@ -345,6 +348,10 @@ const BUSH: String = "bush_a"
 const WOODS: Array[int] = [0, 1, 2]  # FloraKit.TREES: birch, oak, pine
 ## A tree's size by age (sapling, young, grown) as a share of the grown mesh, at the start and the end of that age.
 const TREE_SIZE: Array = [[0.16, 0.3], [0.42, 0.62], [0.78, 1.0]]
+## The widest oak's crown reaches this far (m), multiplied by the spot and age scales.
+const CROWN_M: float = 4.1
+## A tree beside a house, as a share of its full size.
+const SMALL_TREE: float = 0.5
 ## [regions] Which species, bushes and flowers an area grows comes from its community
 ## (FloraRegions); the old one fixed planet-wide tree mix is the "meadow" community's now.
 const YELLOW := Color(1.0, 0.82, 0.22)
@@ -434,8 +441,11 @@ func _process(delta: float) -> void:
 		step(_tick)
 		_tick = 0.0
 		_track()
-	if not _todo.is_empty():
-		_drain()
+	# One budget for both. No plants while buildings are still to be looked at: the next one may
+	# stand by the same cell, and its plants would be worked out twice.
+	var t0: int = Time.get_ticks_usec()
+	if _make_room(t0) and not _todo.is_empty():
+		_drain(t0)
 
 
 func _track() -> void:
@@ -497,9 +507,8 @@ func _give_back(ki: int, slots: PackedInt32Array, from: int) -> void:
 		free.append(slots[i])
 
 
-func _drain() -> void:
+func _drain(t0: int) -> void:
 	var ht: int = Hitch.t()
-	var t0: int = Time.get_ticks_usec()
 	for c: int in _todo.keys():
 		if not _write_block(c, t0 + BUDGET_US):
 			break  # stays in _todo; its search goes on next frame
@@ -580,6 +589,77 @@ func _spot_ok(c: int, p: Vector3, towns: Array, slots: PackedInt32Array, garden:
 	return true
 
 
+## Whether a town's own lots and paving decide at p (_spot_ok). The site flag reaches some 40 m
+## further, over the first houses of the outskirts.
+func _on_town_plan(p: Vector3, towns: Array) -> bool:
+	for t: Array in towns:
+		var loc: Vector3 = (t[1] as Transform3D) * p
+		if Vector2(loc.x, loc.z).length() <= (t[0] as VerdanceSite).town_r + 2.0:
+			return true
+	return false
+
+
+## Every building's ground on this globe (the junk keep-out), or null.
+func _buildings() -> YardKeepOut:
+	return _field.keep_out.get_object() as YardKeepOut if _field and _field.keep_out.is_valid() else null
+
+
+## Buildings that came after the plants round them (the land between the bases decided after a load,
+## a town built as Lumi comes near, a hall Lumi builds): the cells there choose their spots again.
+## False while some are left to look at (the budget counts from t0).
+func _make_room(t0: int) -> bool:
+	var ko: YardKeepOut = _buildings()
+	if ko == null or _lumi_cell < 0:
+		return true
+	var lumi: Vector3 = grid.centers[_lumi_cell] * terrain.R
+	var reach: float = (_far + 2) * hex_r * 2.0
+	while _added_seen < ko.added.size() and Time.get_ticks_usec() - t0 < BUDGET_US:
+		var a: Vector4 = ko.added[_added_seen]
+		_added_seen += 1
+		var at := Vector3(a.x, a.y, a.z)
+		if at.distance_to(lumi) > reach + a.w:
+			continue  # no plants stand that far out
+		for c: int in grid.cells_within(at, a.w + CROWN_M + hex_r):
+			if _cache.erase(c):
+				_todo[c] = true
+	return _added_seen >= ko.added.size()
+
+
+## Whether a building takes the spot at `d`. Past a town's own lots nothing else keeps plants out of
+## the houses. The keep-out's footprints reach FOOT_GROW_M past the walls: a trunk or a bush stays
+## outside, small plants may come up to the wall. (A hall's floor has no such edge.)
+func _in_building(ko: YardKeepOut, d: Vector3, cl: int) -> bool:
+	if ko.bare_ground(d):
+		return true
+	var inside: bool = ko.in_building(d)
+	if cl == C_TREE and not inside:
+		for q: Vector3 in _ring(d, YardKeepOut.FOOT_GROW_M):
+			if ko.bare_ground(q):
+				return true
+	elif cl > C_BUSH and inside:
+		for q: Vector3 in _ring(d, YardKeepOut.FOOT_GROW_M * 0.7):
+			if not ko.in_building(q):
+				return false
+	return inside
+
+
+## Whether a crown this wide (metres from its trunk at `d`) reaches into a house or a hall.
+func _crown_in_house(ko: YardKeepOut, d: Vector3, crown: float) -> bool:
+	for q: Vector3 in _ring(d, crown - YardKeepOut.FOOT_GROW_M):
+		if ko.in_house(q) or ko.bare_ground(q):
+			return true
+	return false
+
+
+## Eight directions r metres round d.
+func _ring(d: Vector3, r: float) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	var f: Basis = SphereGrid.frame(d)
+	for k: int in 8 if r > 0.0 else 0:
+		out.append(d + (f.x * cos(k * PI * 0.25) + f.z * sin(k * PI * 0.25)) * r / terrain.R)
+	return out
+
+
 ## Both approaches are outside the town pavement test. Leave room for a
 ## mature crown even before the repair, so a returning player can see the span.
 func _on_span(p: Vector3, cl: int, size: float, rr: float) -> bool:
@@ -587,8 +667,7 @@ func _on_span(p: Vector3, cl: int, size: float, rr: float) -> bool:
 	# The walkable deck extends half a metre past both ends of the mesh.
 	var margin := 0.6
 	if cl == C_TREE:
-		# The widest oak reaches 4.1 m, multiplied by the spot and age scales.
-		margin += 4.1 * size * (0.85 + 0.3 * rr)
+		margin += CROWN_M * size * (0.85 + 0.3 * rr)
 	elif cl == C_BUSH:
 		margin += 1.27 * size
 	var end := maxf(-q.x, q.x - _bridge.length)
@@ -677,6 +756,7 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 	var rng: RandomNumberGenerator = e["rng"]
 	var up: Vector3 = grid.centers[c]
 	var f: Basis = SphereGrid.frame(up)
+	var ko: YardKeepOut = _buildings()
 	var near_span := _bridge != null and _bridge.global_position.distance_squared_to(up * terrain.R) < pow(_bridge.length + BellfordBridge.APPROACH_M + 20.0, 2.0)
 	var xf: Array[Transform3D] = e["xf"]
 	var ms: PackedFloat32Array = e["m"]
@@ -725,11 +805,17 @@ func _make_cache(c: int, small: bool, deadline_us: int = 0x7FFFFFFFFFFFFFFF) -> 
 					break
 			if not clear:
 				continue
-		# Consume the original spot even when the crossing hides it. All
+		# Consume the original spot even when the crossing or a building hides it. All
 		# later plants then keep the same seeded positions and variants.
 		e["made"] = int(e["made"]) + 1
 		if near_span and _on_span(p, cl, size, rr):
 			continue
+		if ko and _in_building(ko, d, cl):
+			continue
+		# A house leaves next to no room for a full crown on its hex: a small tree stands beside it.
+		# (In a town the lots and the paving already hold the trees back.)
+		if ko and cl == C_TREE and not (in_town and _on_town_plan(p, towns)) and _crown_in_house(ko, d, CROWN_M * size * (0.85 + 0.3 * rr)):
+			size *= SMALL_TREE
 		var b: Basis = SphereGrid.frame(d).rotated(d, yaw).scaled(Vector3(size, size, size))
 		xf.append(Transform3D(b, p - d * 0.03))
 		ms.append(mask(p))

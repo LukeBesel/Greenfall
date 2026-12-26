@@ -550,6 +550,8 @@ func _compute_cell(c: int) -> Dictionary:
 
 static func _ko_blocks(ko: Dictionary, dir: Vector3) -> bool:
 	var p: Vector3 = (ko["inv"] as Transform3D) * (dir.normalized() * float(ko["r"]))
+	if p.y < -float(ko["r"]):
+		return false  # the other half of the globe (YardKeepOut.local)
 	var q := Vector2(p.x, p.z)
 	for r: Rect2 in ko["rects"]:
 		if r.has_point(q):
