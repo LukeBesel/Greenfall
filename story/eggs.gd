@@ -1050,9 +1050,13 @@ func _effect(e: Dictionary) -> void:
 		"camera":
 			var led: Node3D = anim.get_node_or_null("Led") if anim else null
 			if led:
-				var tw6 := led.create_tween().set_loops(2)
-				tw6.tween_property(led, "visible", false, 0.15)
-				tw6.tween_property(led, "visible", true, 0.15)
+				if Settings.calm_light():
+					_finish_move(led)
+					led.visible = true
+				else:
+					var tw6 := _anew(led).set_loops(2)
+					tw6.tween_property(led, "visible", false, 0.15)
+					tw6.tween_property(led, "visible", true, 0.15)
 			Audio.play("servo", 1.4, -8.0)
 		"clothesline", "fishing_net":
 			_wobble(anim, 0.12)
@@ -1241,10 +1245,17 @@ func _look_up() -> void:
 	cam.lens_view = true
 	var tw := create_tween()
 	_look_tw = tw
-	tw.tween_property(cam, "pitch", 0.5, 1.2).set_trans(Tween.TRANS_SINE)
-	tw.tween_interval(3.5)
-	tw.tween_property(cam, "pitch", p0, 1.0).set_trans(Tween.TRANS_SINE)
-	tw.tween_callback(func() -> void: cam.lens_view = was)
+	if Settings.reduced_motion:
+		cam.pitch = 0.5
+		tw.tween_interval(1.2 + 3.5 + 1.0)
+	else:
+		tw.tween_property(cam, "pitch", 0.5, 1.2).set_trans(Tween.TRANS_SINE)
+		tw.tween_interval(3.5)
+		tw.tween_property(cam, "pitch", p0, 1.0).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(cam):
+			cam.pitch = p0
+			cam.lens_view = was)
 
 
 ## [eggs2] Tunes the TV in: the last Old Town news broadcast, on its screen and in a close-up.
@@ -1293,9 +1304,16 @@ func _peek_stars(e: Dictionary) -> void:
 
 ## E pressed again while it still moves: the first movement ends at once. The second one took the place or the
 ## light it found half-way for the one to go back to: the snail rose a little with every press.
-static func _anew(n: Node3D) -> Tween:
+static func _finish_move(n: Node3D) -> void:
 	if n.has_meta(&"egg_move"):
-		(n.get_meta(&"egg_move") as Tween).custom_step(10.0)
+		var previous: Tween = n.get_meta(&"egg_move")
+		if previous.is_valid():
+			previous.custom_step(10.0)
+		n.remove_meta(&"egg_move")
+
+
+static func _anew(n: Node3D) -> Tween:
+	_finish_move(n)
 	var tw: Tween = n.create_tween()
 	n.set_meta(&"egg_move", tw)
 	return tw
@@ -1321,7 +1339,11 @@ func _squash(n: Node3D) -> void:
 func _wobble(n: Node3D, amt: float) -> void:
 	if n == null:
 		return
-	var tw := n.create_tween()
+	if Settings.reduced_motion:
+		_finish_move(n)
+		n.rotation.z = 0.0
+		return
+	var tw := _anew(n)
 	for k: int in 4:
 		tw.tween_property(n, "rotation:z", amt * (1.0 if k % 2 == 0 else -1.0), 0.06)
 	tw.tween_property(n, "rotation:z", 0.0, 0.08)
@@ -1330,6 +1352,9 @@ func _wobble(n: Node3D, amt: float) -> void:
 func _flash(n: Node3D, col: Color, energy: float) -> void:
 	var mi: MeshInstance3D = n as MeshInstance3D
 	if mi == null or not (mi.material_override is StandardMaterial3D):
+		return
+	if Settings.calm_light():
+		_finish_move(mi)
 		return
 	var tw: Tween = _anew(mi)
 	var m: StandardMaterial3D = (mi.material_override as StandardMaterial3D).duplicate()
