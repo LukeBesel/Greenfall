@@ -72,7 +72,7 @@ static func build(kind: String) -> Node3D:
 		"cog_sundial":
 			_prop(n, Vector3(0.76, 0.88, 0.76))
 		"shovel_heron":
-			_prop(n, Vector3(0.36, 1.6, 0.72), -0.02)
+			_prop(n, Vector3(0.36, 1.6, 0.84), 0.04)  # as far as its beak: a hop put the tip 15 cm into Lumi
 	return n
 
 
