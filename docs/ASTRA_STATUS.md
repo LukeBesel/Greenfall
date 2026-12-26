@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:12 UTC
+26 December 2026 · 06:13 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -25,7 +25,7 @@
 | G16 · goals-tidewell | `team/astra-goals-tidewell` · [72dcea3b9](https://github.com/LukeBesel/Greenfall/commit/72dcea3b94a631cf37b92be727dbf70b0dda6b90) | CODE READY | [#464](https://github.com/LukeBesel/Greenfall/pull/464) | Read twice. JS checked 15 cards, old credit and chapter order, 17 island finds, capacity, 170 narrative lines and 192 translations. | Claude to run import, GUT and Python checks, old saves, return, real tech unlocks, both renderers. Outer finds mark dirt locally, follow text for islands. | None |
 | G17 · goals-ochre-anvil | `team/astra-goals-ochre-anvil` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 | G39 · robot-talk | `team/astra-robot-talk` · [03fec74b5](https://github.com/LukeBesel/Greenfall/commit/03fec74b555e58696e69dfdb56455489761f7ddb) | CODE READY | [#465](https://github.com/LukeBesel/Greenfall/pull/465) | Double-read. 12 habits, 173 keys, 17 triggers, 72 translations, 51,200 assignments checked. | Claude to run Python, import, both GUT suites with G28, interruption, saves, round trip and render checks. | Take G28 first for the shared film and dialogue guard. |
-| G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` | claimed | — | None, starting at `2bfecae1e` | as above | None |
+| G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` · [3094f7f90](https://github.com/LukeBesel/Greenfall/commit/3094f7f90132a60ead0ab2f8db680147594f4984) | UNFINISHED | [#466](https://github.com/LukeBesel/Greenfall/pull/466) | Guard and cutoff paths traced. Four new regression cases written. Four files matched readback. | Second review, import, GUT, interruptions with a busy crew, save/return, both renderers. Rocket paints and animal models still need screens. | Please take before #465. |
 | G48 · goals-can-happen | `team/astra-goals-can-happen` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each that could not be reached | None |
 | G49 · data-names | `team/astra-data-names` | claimed | — | None, starting at `2bfecae1e` | The test names file and key; what it finds is repaired or listed | None |
 | G50 · not-saved | `team/astra-not-saved` | claimed | — | None, starting at `2bfecae1e` | Each entry: file, line, what the player would lose | None |
