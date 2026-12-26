@@ -4,11 +4,13 @@ import { pose } from "./light_table.mjs";
 import { add, sub, spin, mul, unit, each } from "./forge.mjs";
 
 export const bodies={
+  scrap_cutter:"planet_cutter",
   dredger:"planet_dredger",
   sand_sifter:"planet_sifter",
   frost_plow:"planet_plow"
 };
 const paintJobs={
+  scrap_cutter:{paint:[199,127,31],pale:[215,207,189],glow:[255,174,51],heat:[255,146,43],lamp:[255,209,139],patch:[131,99,77]},
   dredger:{paint:[41,107,92],pale:[215,204,178],hull:[41,107,92],bottom:[42,47,48],trim:[35,55,48],glow:[114,255,154]},
   sand_sifter:{paint:[64,97,140],pale:[230,219,199],glow:[141,169,255],heat:[255,194,127],dust:[182,145,93]},
   frost_plow:{paint:[158,51,38],pale:[204,196,178],glow:[255,135,53],heat:[255,115,39],tail:[235,63,33]}
@@ -84,6 +86,50 @@ export function draw(files,id,tier,grade,working=null){
           for(const s of [-1,1])frame([0,-length-.075,0],[0,0,s*34*open],[1,1,1],()=>{
             mount("jaw",[0,0,0],[0,s<0?180:0]);
           });
+        });
+      });
+    });
+  }
+  if(id==="scrap_cutter"){
+    const [a,b,e]=working||[60,-140,0];
+    const base=[-.3,.69,-.4],shoulder=[0,.2,.04],elbow=[0,0,-.6],spindle=[-.088,0,-.5];
+    const neck=[.25,.74,-.33],headPos=[0,.64*.38,0];
+    const toolTip=add(base,add(shoulder,spin(add(elbow,spin(spindle,[b])),[a])));
+    const d=sub(toolTip,add(neck,headPos)),weight=.35+.45*e;
+    const limited=(theta,lo,hi)=>Math.max(lo,Math.min(hi,theta*weight))*180/Math.PI;
+    const yaw=limited(Math.atan2(-d[0],-d[2]),-.75,.75);
+    const lean=limited(Math.atan2(d[1],Math.hypot(d[0],d[2])),-.45,.2);
+    function ram(x,y,len,r){
+      const axis=unit(sub(y,x));
+      tool("dark",p=>p.tube([x,add(x,mul(axis,len))],r,10,"slate"));
+      tool("steel",p=>p.tube([y,sub(y,mul(axis,len))],r*.5,8,"zinc"));
+    }
+    mount("bed");
+    mount("lamps",[0,0,0],[],[1,1,1],{glow:"lamp"});
+    if(junk)mount("patch");
+    else mount("bumper");
+    if(tier>=3)mount("trim");
+    if(hover)mount("skid");
+    else{
+      mount("tracks");
+      for(const s of [-1,1]){
+        mount("shoes",[s*.43,.36,0]);
+        mount("shoes",[s*.43,0,0],[180]);
+        for(const t of [-1,1])mount("drive",[s*.43,.18,t*Math.PI*.18],[0,s<0?180:0]);
+      }
+    }
+    frame(neck,[lean,yaw],[1,1,1],()=>cap(headPos,.64,.8,true));
+    frame(base,[],[1,1,1],()=>{
+      mount("turret");
+      if(!junk)mount("shield");
+      ram([0,-100,-100],add(mul(shoulder,1000),spin([0,-75,-340],[a])),300,42);
+      frame(shoulder,[a],[1,1,1],()=>{
+        mount("boom");
+        ram([0,160,-180],add(mul(elbow,1000),spin([0,-50,140],[b])),260,36);
+        frame(elbow,[b],[1,1,1],()=>{
+          mount("stick");
+          mount(junk?"bent":"guard",spindle,[junk?18:0],[1,1,1],{paint:junk?"patch":"pale"});
+          mount("saw",spindle);
         });
       });
     });
