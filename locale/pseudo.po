@@ -20212,8 +20212,8 @@ msgid "It can clean, haul, plant or water, whichever you pick. It does none of t
 msgstr "[Îţ çàñ çļéàñ, ĥàûļ, þļàñţ ôŕ ŵàţéŕ, ŵĥîçĥévéŕ ýôû þîçķ. Îţ ðôéš ñôñé ôƒ ţĥém qûîçķļý. Îţ ĥàš ñévéŕ ôñçé šàîð ţĥàţ šôméţĥîñĝ îšñ'ţ îţš ĵôb. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:robots.skimmer.hint
-msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr "[ŴŔÉÑ ƒîñðš ţĥé þļàñš àŕôûñð bàšé ļévéļ 3. Ţĥéñ bûîļð ôñé àţ ţĥé Bôţ Bàý. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay."
+msgstr "[Ôñçé ýôû ĥàvé ţĥé Ĥàûļ Bûĝ þļàñš, à ļévéļ 3 bàšé šķîþš ţĥé ŵàîţ. Bûîļð à Šķîmméŕ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -21568,8 +21568,8 @@ msgid "Medic cross, toolbox, and a case of spares for any robot in need."
 msgstr "[Méðîç çŕôšš, ţôôļbôx, àñð à çàšé ôƒ šþàŕéš ƒôŕ àñý ŕôbôţ îñ ñééð. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/designs.json:designs[patch].buff.text
-msgid "+6% robot work speed"
-msgstr "[+6% ŕôbôţ ŵôŕķ šþééð ~~~~]"
+msgid "Parts search, planting and watering 6% faster"
+msgstr "[Þàŕţš šéàŕçĥ, þļàñţîñĝ àñð ŵàţéŕîñĝ 6% fàšţéŕ ~~~~~~~~~~~~~]"
 
 #: data/designs.json:designs[patch].unlock.text
 msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"

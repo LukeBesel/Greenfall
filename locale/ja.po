@@ -20181,8 +20181,8 @@ msgid "It can clean, haul, plant or water, whichever you pick. It does none of t
 msgstr "そうじ、運搬、植え付け、水やり、どれでも頼める。どれも速くはない。「それは自分の仕事じゃない」と言ったことは一度もない。"
 
 #: data/codex.json:robots.skimmer.hint
-msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr "基地レベル3のころ、WRENが設計図を見つける。そうしたらボットベイで作ろう。"
+msgid "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay."
+msgstr "Haul Bugの設計図があれば、基地がレベル3になると待たずに済む。ボットベイでSkimmerを作ろう。"
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -21537,8 +21537,8 @@ msgid "Medic cross, toolbox, and a case of spares for any robot in need."
 msgstr "救護の十字マークに工具箱、困っているロボットのための予備パーツケース。"
 
 #: data/designs.json:designs[patch].buff.text
-msgid "+6% robot work speed"
-msgstr "ロボットの作業速度 +6%"
+msgid "Parts search, planting and watering 6% faster"
+msgstr "パーツ探し、植え付け、水やりの速度 +6%"
 
 #: data/designs.json:designs[patch].unlock.text
 msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
@@ -49032,6 +49032,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
+#~ msgstr "基地レベル3のころ、WRENが設計図を見つける。そうしたらボットベイで作ろう。"
+
+#~ msgid "+6% robot work speed"
+#~ msgstr "ロボットの作業速度 +6%"
 
 #~ msgid "Your robots kept working on %s while we were away. %s."
 #~ msgstr "わたしたちが留守の間も、ロボットたちは%sで働き続けていたよ。%s。"

@@ -20215,8 +20215,8 @@ msgid "It can clean, haul, plant or water, whichever you pick. It does none of t
 msgstr "Ele limpa, carrega, planta ou rega, o que você escolher. Não faz nada disso depressa. Nunca disse, nem uma vez, que alguma coisa não era trabalho dele."
 
 #: data/codex.json:robots.skimmer.hint
-msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr "O WREN acha os planos perto do nível 3 da base. Aí, construa um na Baia de robôs."
+msgid "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay."
+msgstr "Com os planos do Haul Bug e a base no nível 3, não precisa esperar. Construa um Skimmer na Baia de robôs."
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -21571,8 +21571,8 @@ msgid "Medic cross, toolbox, and a case of spares for any robot in need."
 msgstr "Cruz médica, caixa de ferramentas e uma maleta de peças para qualquer robô em apuros."
 
 #: data/designs.json:designs[patch].buff.text
-msgid "+6% robot work speed"
-msgstr "+6% de velocidade dos robôs"
+msgid "Parts search, planting and watering 6% faster"
+msgstr "Buscar Peças, plantar e regar 6% mais rápido"
 
 #: data/designs.json:designs[patch].unlock.text
 msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
@@ -49066,6 +49066,12 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
+#~ msgstr "O WREN acha os planos perto do nível 3 da base. Aí, construa um na Baia de robôs."
+
+#~ msgid "+6% robot work speed"
+#~ msgstr "+6% de velocidade dos robôs"
 
 #~ msgid "Your robots kept working on %s while we were away. %s."
 #~ msgstr "Seus robôs continuaram trabalhando em %s enquanto estávamos fora. %s."

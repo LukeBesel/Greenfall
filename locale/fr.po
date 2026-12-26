@@ -20215,8 +20215,8 @@ msgid "It can clean, haul, plant or water, whichever you pick. It does none of t
 msgstr "Il nettoie, transporte, plante ou arrose, comme tu veux. Rien de tout ça bien vite. Il n'a jamais dit une seule fois que ce n'était pas son travail."
 
 #: data/codex.json:robots.skimmer.hint
-msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr "WREN trouve les plans vers le niveau 3 de la base. Construis-en ensuite un à la baie à robots."
+msgid "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay."
+msgstr "Avec les plans du Haul Bug et une base de niveau 3, plus besoin d’attendre. Construis un Skimmer à la Baie à robots."
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -21571,8 +21571,8 @@ msgid "Medic cross, toolbox, and a case of spares for any robot in need."
 msgstr "Croix médicale, boîte à outils et des pièces de rechange pour tout robot en détresse."
 
 #: data/designs.json:designs[patch].buff.text
-msgid "+6% robot work speed"
-msgstr "+6 % de vitesse de travail des robots"
+msgid "Parts search, planting and watering 6% faster"
+msgstr "Recherche de Pièces, plantation et arrosage 6 % plus rapides"
 
 #: data/designs.json:designs[patch].unlock.text
 msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
@@ -49066,6 +49066,12 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
+#~ msgstr "WREN trouve les plans vers le niveau 3 de la base. Construis-en ensuite un à la baie à robots."
+
+#~ msgid "+6% robot work speed"
+#~ msgstr "+6 % de vitesse de travail des robots"
 
 #~ msgid "Your robots kept working on %s while we were away. %s."
 #~ msgstr "Tes robots ont continué à travailler sur %s pendant notre absence. %s."

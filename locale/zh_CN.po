@@ -20181,8 +20181,8 @@ msgid "It can clean, haul, plant or water, whichever you pick. It does none of t
 msgstr "清理、搬运、种植、浇水，你选哪样它就干哪样。哪样都不快。但它一次也没说过“这不归我管”。"
 
 #: data/codex.json:robots.skimmer.hint
-msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
-msgstr "基地 3 级左右，WREN 会找到图纸。然后到机器人舱造一台。"
+msgid "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay."
+msgstr "有了 Haul Bug 图纸，基地达到 3 级就不用再等了。去机器人舱造一台 Skimmer 吧。"
 
 #: data/codex.json:robots.skimmer.desc
 msgid "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."
@@ -21537,8 +21537,8 @@ msgid "Medic cross, toolbox, and a case of spares for any robot in need."
 msgstr "医疗十字、工具箱，还有一箱备用零件，随时帮助有需要的机器人。"
 
 #: data/designs.json:designs[patch].buff.text
-msgid "+6% robot work speed"
-msgstr "机器人工作速度 +6%"
+msgid "Parts search, planting and watering 6% faster"
+msgstr "搜寻零件、种植和浇水速度 +6%"
 
 #: data/designs.json:designs[patch].unlock.text
 msgid "Repair 3 outposts or upgrade one kind of robot to Mk III"
@@ -49032,6 +49032,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
+#~ msgstr "基地 3 级左右，WREN 会找到图纸。然后到机器人舱造一台。"
+
+#~ msgid "+6% robot work speed"
+#~ msgstr "机器人工作速度 +6%"
 
 #~ msgid "Your robots kept working on %s while we were away. %s."
 #~ msgstr "我们离开后，你的机器人一直在 %s 干活。%s。"

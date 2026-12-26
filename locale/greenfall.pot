@@ -19751,7 +19751,7 @@ msgid "It can clean, haul, plant or water, whichever you pick. It does none of t
 msgstr ""
 
 #: data/codex.json:robots.skimmer.hint
-msgid "WREN finds the plans around base level 3. Then build one at the Bot Bay."
+msgid "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay."
 msgstr ""
 
 #: data/codex.json:robots.skimmer.desc
@@ -21107,7 +21107,7 @@ msgid "Medic cross, toolbox, and a case of spares for any robot in need."
 msgstr ""
 
 #: data/designs.json:designs[patch].buff.text
-msgid "+6% robot work speed"
+msgid "Parts search, planting and watering 6% faster"
 msgstr ""
 
 #: data/designs.json:designs[patch].unlock.text
