@@ -340,6 +340,51 @@ func test_a_block_pushed_off_its_mark_is_taken_back_from_the_card() -> void:
 	assert_eq(hall.counted("rime_hall_5"), 0, "and nothing is left when all was taken back")
 
 
+func test_the_bell_and_restart_sign_only_take_a_press_they_can_use() -> void:
+	_open()
+	_to_board(2)
+	var bell: Vector3 = hall._ice.at(Hall.BELL)
+	var restart: Vector3 = hall._ice.at(Hall.SIGN)
+	hall.push(1, 1)
+	assert_true(hall._any_moves())
+	for spot: Vector3 in [bell, restart]:
+		assert_eq(world.interactables.prompt(spot), "", "no offer while a block slides")
+		assert_false(world.interactables.try_use(spot), "the moving board leaves the button free")
+	_run()
+	var pushed: Array = hall.state["at"].duplicate()
+	assert_ne(world.interactables.prompt(bell), "")
+	assert_true(world.interactables.try_use(restart))
+	assert_false(world.interactables.try_use(bell), "the restart is still moving the block")
+	_run()
+	assert_true(world.interactables.try_use(bell))
+	_run()
+	assert_eq(hall.state["at"], pushed, "the restart can still be taken back")
+
+
+func test_restart_keeps_a_bounded_save_and_undo_restores_the_card() -> void:
+	_open()
+	_to_board(2)
+	for m: Array in hall.boards[2]["way"].slice(0, -1):
+		hall.push(m[0], m[1])
+		_run()
+	assert_eq(hall.counted("rime_hall_3"), 1)
+	# Earlier tries alternated the first push and the sign.
+	var undo: Array = hall.state["undo"]
+	for i: int in Hall.UNDO_MAX - undo.size():
+		undo.push_front((undo[1] as Array).duplicate())
+	var pushed: Array = hall.state["at"].duplicate()
+	hall._again()
+	_run()
+	assert_eq(hall.counted("rime_hall_3"), 0)
+	assert_eq(hall.state["undo"].size(), Hall.UNDO_MAX)
+	_load()
+	assert_eq(hall.state["undo"].size(), Hall.UNDO_MAX, "the save keeps the last moves")
+	hall._ring()
+	_run()
+	assert_eq(hall.state["at"], pushed)
+	assert_eq(hall.counted("rime_hall_3"), 1, "the card shows the restored mark")
+
+
 func test_a_full_board_counts_once_and_the_hall_grows() -> void:
 	_open()
 	_to_board(2)
