@@ -659,9 +659,9 @@ func _answer(metal: String) -> void:
 func _answer_sound(metal: String) -> void:
 	match metal:
 		"copper":  # lamp after lamp, along the bridge
-			Audio.play("an_light_answer_ochre")
-		"glass":
 			Audio.play("an_light_answer_verdance")
+		"glass":
+			Audio.play("an_light_answer_ochre")
 		"bronze":
 			Audio.play("an_light_answer_tidewell")
 		"cold":
