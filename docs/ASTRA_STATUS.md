@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:23 UTC
+26 December 2026 · 09:24 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -76,5 +76,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G81 · nothing-as-bool | `team/astra-nothing-as-bool` | claimed | — | None, starting at `31e8c85eb` | Use `== true` or a default. A list in the PR, no change of meaning | None |
 | G82 · after-await | `team/astra-after-await` | claimed | — | None, starting at `31e8c85eb` | A list; the real ones repaired with the check that the neighbours use | None |
 | G78 · quiet-anvil | `team/astra-quiet-anvil` | claimed | — | None, starting at `31e8c85eb` | A table in the PR: step, WREN, Juno, moved or kept and why. tests/test_anvil_tale.gd and test_planet_guidance.gd read first | None |
+| G78T · anvil-guide-test | `team/astra-anvil-guide-test` | claimed | — | None, starting at `31e8c85eb` | Check reachability, brevity, unique ownership and at least one line per step before and after G78. Test only. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
