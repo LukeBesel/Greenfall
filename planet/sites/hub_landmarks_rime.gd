@@ -37,6 +37,8 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 	match site.site_id:
 		"hub_camp":
 			_camp(m)
+		"hub_springs":
+			_springs(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -65,3 +67,31 @@ static func _camp(m: Mount) -> void:
 	m.box(m.future, "lamp_cool", Vector3(1.23, 12.05, 0.163), Vector3(1.23, 0.065, 0.035))
 	m.pipe(m.frozen, "steel", Vector3(2.2, 12.05, 0), Vector3(2.06, 9.86, 0), 0.1)
 	m.box(m.frozen, "snow", Vector3(2.09, 10.66, 0), Vector3(0.38, 1.46, 0.53), Vector3(0, 0, -5))
+
+
+## Spring Tank. The insulated overflow and steam trap sit outside the drum.
+static func _springs(m: Mount) -> void:
+	m.pipe(m.fixed, "red", Vector3(-2.63, 7.74, 0), Vector3(-2.63, 12.83, 0), 0.31, 10)
+	m.pipe(m.fixed, "steel", Vector3(-2.63, 8.28, 0), Vector3(-2.63, 8.44, 0), 0.39, 10)
+	m.pipe(m.fixed, "steel", Vector3(-2.63, 10.68, 0), Vector3(-2.63, 10.84, 0), 0.39, 10)
+	m.pipe(m.fixed, "steel", Vector3(-2.63, 12.58, 0), Vector3(-2.63, 12.74, 0), 0.39, 10)
+	m.box(m.fixed, "navy", Vector3(-2.21, 10.21, 0), Vector3(1.22, 0.25, 0.53))
+	m.box(m.fixed, "navy", Vector3(-2.21, 8.62, 0), Vector3(1.22, 0.28, 0.64))
+	m.pipe(m.fixed, "cream", Vector3(-2.64, 12.55, 0), Vector3(-2.14, 13.28, 0), 0.31)
+	m.pipe(m.fixed, "cream", Vector3(-2.24, 13.15, 0), Vector3(-1.48, 13.15, 0), 0.31)
+	m.pipe(m.fixed, "steel", Vector3(-1.55, 13.22, 0), Vector3(-1.55, 11.77, 0), 0.26)
+	m.pipe(m.fixed, "navy", Vector3(2.49, 6.18, 0), Vector3(2.49, 7.59, 0), 0.28, 10)
+	m.pipe(m.fixed, "navy", Vector3(2.49, 6.3, 0), Vector3(1.84, 5.65, 0), 0.29)
+	m.pipe(m.fixed, "steel", Vector3(1.9, 5.73, 0), Vector3(0, 5.73, 0), 0.26)
+	m.box(m.fixed, "steel", Vector3(-2.59, 7.67, 0), Vector3(0.91, 0.23, 0.85))
+	m.pipe(m.fixed, "orange", Vector3(-2.72, 7.59, 0), Vector3(-1.26, 6.43, 0), 0.11)
+	m.box(m.fixed, "steel", Vector3(2.59, 7.67, 0), Vector3(0.91, 0.23, 0.85))
+	m.pipe(m.fixed, "orange", Vector3(2.72, 7.59, 0), Vector3(1.26, 6.43, 0), 0.11)
+	m.pipe(m.fixed, "navy", Vector3(-2.63, 9.36, 0.11), Vector3(-2.63, 9.36, 0.47), 0.49, 14)
+	m.pipe(m.fixed, "cream", Vector3(-2.63, 9.36, 0.45), Vector3(-2.63, 9.36, 0.53), 0.405, 14)
+	m.box(m.frozen, "dark", Vector3(-2.64, 9.32, 0.55), Vector3(0.27, 0.055, 0.042), Vector3(0, 0, 21))
+	m.box(m.frozen, "snow", Vector3(-2.27, 13.43, 0), Vector3(1.28, 0.21, 0.75), Vector3(0, 0, 6))
+	m.box(m.awake, "red", Vector3(-2.55, 9.46, 0.55), Vector3(0.34, 0.064, 0.04), Vector3(0, 0, 43))
+	m.pipe(m.awake, "lamp_warm", Vector3(-2.63, 11.24, 0), Vector3(-2.63, 11.72, 0), 0.33, 10)
+	m.box(m.future, "cream", Vector3(-2.62, 10.43, 0.22), Vector3(0.74, 0.66, 0.34))
+	m.box(m.future, "lamp_cool", Vector3(-2.62, 10.44, 0.4), Vector3(0.43, 0.09, 0.04))
