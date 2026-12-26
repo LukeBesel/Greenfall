@@ -67,6 +67,8 @@ key by key, lists and values replace. Every file is optional. Read them only thr
 | `odd_finds.json` | odd things in the trash Lumi scoops | 8 |
 | `base_lines.json` | what Juno says at each base | 8 |
 | `robots_character.json` | habits of its robots | 8 |
+| `marks.json` | what each "Clean N%" step puts into the world | 8 |
+| `road_folk.json` | two old things that want a lift | 8 |
 | `museum.json` | where its Museum stands | 8 |
 | `finish.json`, `finish_shots.json` | numbers of its film (Rime, Ochre) | 9 |
 | `preload.json` | what its first load needs | 10 |
@@ -203,6 +205,8 @@ All of this is optional, and no planet has every piece. Rime and Anvil have the 
 - **Treasures and CDs:** `planets.<id>` in `data/treasures.json` is the main person's set, `treasures.json` in the
   folder the later bases (`story/treasures.gd`).
 - **Finds:** `finds.json` (`story/crew_finds.gd`), `odd_finds.json` (`story/odd_finds.gd`, Ochre's is the model).
+- **Something new at each "Clean N%" step:** `marks.json` and a script for each mark (`docs/CLEAN_MARKS.md` "Add one").
+- **Two old things that want a lift:** `road_folk.json` (`docs/ADJUSTING.md` "What wants a lift on the later planets").
 - **Juno at each base:** `base_lines.json` (`systems/glim/base_lines.gd`).
 - **Its own robots:** `data/robots.json`, models in `robots/kinds/planet_robots.gd` (`docs/ROBOTS_LATER_PLANETS.md`). Habits:
   `robots_character.json` (`docs/ROBOT_CHARACTER.md`).
@@ -377,7 +381,7 @@ and add the new id first.
 | Story and card | `test_story_arc`, `test_story_lines_are_heard`, `test_story_reasons`, `test_chapters`, `test_goals`, `test_goal_audit`, `test_old_steps`, `test_planet_guidance`, `test_base_lines` |
 | Money and rocket | `test_planet_money`, `test_rocket_tiers`, `test_bughunt_planet_tower` |
 | Robots and being away | `test_robots_every_planet`, `test_planet_robots`, `test_bot_fabricator`, `test_sphere_crew`, `test_crew_ride`, `test_away_objectives`, `test_remote_progress`, `test_unattended_base` |
-| Things to find | `test_visions`, `test_vision_rewatch`, `test_treasures`, `test_crew_finds`, `test_find_everything`, `test_museum_hall`, `test_museum_route`, `test_late_works`, `test_races`, `test_world_parcels` |
+| Things to find | `test_visions`, `test_vision_rewatch`, `test_treasures`, `test_crew_finds`, `test_find_everything`, `test_clean_marks`, `test_museum_hall`, `test_museum_route`, `test_late_works`, `test_races`, `test_world_parcels` |
 | Films | `test_finish_ahead`, `test_film_rehearsal`, `test_look_back`, `test_homecoming` |
 | Speed and safety | `test_shader_preheat`, `test_no_mesh_reads_in_play`, `test_auto_lod`, `test_live_layers`, `test_every_test_loads` |
 | Words | `test_l10n`, `test_keys_in_text`, `test_wren_is_he` |
