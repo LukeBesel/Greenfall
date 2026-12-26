@@ -90,12 +90,20 @@ func _drop(y: Yard, value: int, offset: float = 0.0) -> JunkCube:
 
 ## One tick per frame is the original ordering. In a slow frame the sale must still
 ## happen on that very tick, before the following physics steps and the next drawing.
-func _sale_ticks(hz: int, fps: int) -> Array[int]:
+func _sale_ticks(hz: int, fps: int, globe: bool = false) -> Array[int]:
+	var radius := JunkCube.planet_radius
 	var y := _yard()
+	if globe:
+		JunkCube.planet_radius = 500.0
+		y.rotation.x = 0.42
+		y.position = y.basis.y * JunkCube.planet_radius
 	var b := y.belt
 	var scale_factor := y.depot.sell_factor()
+	var loads: Array[JunkCube] = []
 	for value: int in BATCH:
-		_drop(y, value)
+		loads.append(_drop(y, value))
+	var far: JunkCube = _drop(y, 128, 40.0) if globe else null
+	var cached: Array = []
 	var ticks: Array[int] = []
 	var receipts: Array[int] = []
 	var dt := 1.0 / hz
@@ -107,6 +115,12 @@ func _sale_ticks(hz: int, fps: int) -> Array[int]:
 			b._physics_process(dt)
 			var before := y.depot.cashed
 			y.depot._physics_process(dt)
+			if globe and tick == 1:
+				cached = y.depot._at_hand
+				assert_has(cached, loads[0])
+				assert_does_not_have(cached, far)
+			elif globe and tick == 2:
+				assert_true(is_same(cached, y.depot._at_hand), "the scale reused its nearby bales")
 			if y.depot.cashed != before:
 				ticks.append(tick)
 				var balance := GameState.get_currency("cubes").to_float()
@@ -124,14 +138,25 @@ func _sale_ticks(hz: int, fps: int) -> Array[int]:
 	if not ticks.is_empty():
 		assert_eq(ticks[0], ceili(turn * hz) + ceili((line.total - 0.001) * hz / b.speed()))
 	y.free()
+	JunkCube.planet_radius = radius
 	return ticks
 
 
-func test_same_sales_on_the_same_tick_at_every_frame_rate() -> void:
-	for hz: int in [TickRate.SLOW_HZ, TickRate.FULL_HZ]:
-		var reference := _sale_ticks(hz, hz)
-		for fps: int in [15, 30, 60]:
-			assert_eq(_sale_ticks(hz, fps), reference, "%d Hz / %d fps" % [hz, fps])
+func test_slow_physics_sells_on_the_same_ticks_at_15_30_and_60_fps() -> void:
+	var hz := TickRate.SLOW_HZ
+	var reference := _sale_ticks(hz, 60)
+	for fps: int in [30, 15]:
+		assert_eq(_sale_ticks(hz, fps), reference, "%d Hz / %d fps" % [hz, fps])
+	assert_eq(_sale_ticks(hz, 15, true), reference, "four ticks per frame on a tilted planet")
+
+
+func test_full_physics_and_an_eight_step_stress_case() -> void:
+	var hz := TickRate.FULL_HZ
+	var reference := _sale_ticks(hz, hz)
+	for fps: int in [60, 30]:
+		assert_eq(_sale_ticks(hz, fps), reference, "%d Hz / %d fps" % [hz, fps])
+	# Deliberately beyond TickRate.FULL_STEPS. Real 15 fps play uses slow physics above.
+	assert_eq(_sale_ticks(hz, 15), reference, "eight ticks without a drawing")
 
 
 func test_one_world_look_still_sees_movement_and_new_deliveries_between_ticks() -> void:
@@ -227,7 +252,7 @@ func test_a_disabled_pilot_keeps_cargo_and_a_departure_freezes_the_turntable() -
 	y.free()
 
 
-func test_full_recycler_holds_the_gap_and_accepts_one_when_one_slot_opens() -> void:
+func test_full_recycler_blocks_the_hopper_and_only_counts_a_retry_once() -> void:
 	var y := _yard()
 	var b := y.belt
 	y.machines._spawn_recycler()
@@ -238,24 +263,45 @@ func test_full_recycler_holds_the_gap_and_accepts_one_when_one_slot_opens() -> v
 	var front := JunkCube.create(BigNum.from_float(12.0), {})
 	var behind := JunkCube.create(BigNum.from_float(16.0), {})
 	b.restore_bale(front, {"belt_to": "recycler", "belt_m": line.total - 0.005})
-	b.restore_bale(behind, {"belt_to": "recycler", "belt_m": line.total - 1.3})
+	var tail := line.total - 1.3
+	b.restore_bale(behind, {"belt_to": "recycler", "belt_m": tail})
+	var gap: float = y.machines.def("conveyor")["gap"]
+	while tail > gap + behind.size:
+		tail -= gap + behind.size * 0.5
+		var extra := JunkCube.create(BigNum.from_float(4.0), {})
+		b.restore_bale(extra, {"belt_to": "recycler", "belt_m": tail})
+	var count := line.items.size()
+	y.machines.route_n = 2
+	y.machines.route_count = 1
+	var waiting := _drop(y, 32)
 	for frame: int in 10:
 		for step: int in 4:
 			b._physics_process(1.0 / 60.0)
 		b._process(1.0 / 15.0)
-	assert_eq(line.items.size(), 2)
+	assert_eq(line.items.size(), count)
+	assert_false(line.entry_free(gap))
+	assert_gt(b.looks, 1, "the blocked entrance was retried")
+	assert_eq(y.machines.route_count, 1)
+	assert_false(waiting.claimed or waiting.carried)
 	assert_eq(float(line.items[0].s), line.total)
-	var gap: float = y.machines.def("conveyor")["gap"]
 	assert_almost_eq(float(line.items[1].s), line.total - gap - behind.size * 0.5, 0.0001)
 	assert_true(GameState.get_currency("cubes").is_zero())
 	r.recycle(r.queue[0])
 	b._physics_process(1.0 / 60.0)
 	assert_eq(r.queue.size(), Recycler.MAX_QUEUE)
 	assert_eq(r.queue.back(), front)
-	assert_eq(line.items.size(), 1)
+	assert_eq(line.items.size(), count - 1)
 	assert_eq(line.items[0].cube, behind)
+	for frame: int in 60:
+		for step: int in 4:
+			b._physics_process(1.0 / 60.0)
+		b._process(1.0 / 15.0)
+	assert_eq(y.machines.route_count, 2, "one admission after the retries")
+	assert_eq(line.items.size(), count)
+	assert_eq(line.items[-1].cube, waiting)
+	assert_true(b.lines["depot"].items.is_empty())
 	assert_eq(float(GameState.stats.bales_recycled), 1.0)
-	assert_eq(b.held_dicts().size() + r.held_dicts().size(), Recycler.MAX_QUEUE + 1)
+	assert_eq(b.held_dicts().size() + r.held_dicts().size(), Recycler.MAX_QUEUE + count)
 	y.free()
 
 
