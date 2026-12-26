@@ -7,8 +7,11 @@ const HUB_KEYS: Array[String] = ["hubs_seen", "hubs_woken", "rocket_tier"]
 const HUB_PREFIXES: Array[String] = ["hub_fly_", "hub_wake_", "rocket_tier_"]
 ## Save keys older saves stand on: they stay, in this order.
 const LEGACY_STORY: Array[String] = ["tw_pad", "tw_salt", "tw_dredger", "tw_hex25", "tw_base3", "tw_crew10",
-	"tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"]
-const LEGACY_GOALS: Array[String] = ["tw_drive_6", "tw_dredger_3", "tw_sea20", "tw_pct30", "tw_sea50", "tw_sea75", "tw_sea100"]
+	"tw_pct10", "tw_dredger_3", "tw_pct15", "tw_pct20", "tw_pct25"]
+# The third Dredger is now in the story. The old sea20 key is now the 40% survey.
+# Preserve the drive and paid survey marks, without fixing the positions of side jobs.
+const LEGACY_GOALS: Array[String] = ["tw_drive_6", "tw_pct30", "tw_sea20", "tw_sea50",
+	"tw_g_pct60", "tw_g_pct70", "tw_sea75", "tw_g_pct90", "tw_sea100"]
 
 
 func _read(file: String) -> Dictionary:
@@ -48,9 +51,12 @@ func test_step_ids_are_unique_and_keep_the_save_keys() -> void:
 		assert_gt(story.find(id), at, "%s keeps its place" % id)
 		at = story.find(id)
 	var goals: Array = _steps(_route()["goals"]).map(func(d: Dictionary) -> String: return d["id"])
-	assert_eq(goals.front(), "tw_drive_6", "the drive for Rime is the first goal")
-	for id: String in LEGACY_GOALS:  # a step may move from the goals onto the story, never away
-		assert_true(goals.has(id) or story.has(id), id)
+	assert_eq(Chapters.goal_ids("tidewell"), goals, "the card reads every goal in file order")
+	assert_eq(goals.find("tw_drive_6"), 0, "the drive for Rime is the first goal")
+	at = -1
+	for id: String in LEGACY_GOALS:
+		assert_gt(goals.find(id), at, "%s keeps its place between the old milestones" % id)
+		at = goals.find(id)
 
 
 func test_every_step_has_card_text_and_a_known_type() -> void:
@@ -119,7 +125,11 @@ func test_island_tasks_fit_the_actual_yards_and_unlocks() -> void:
 	for item: Dictionary in Treasures.others("tidewell"):
 		assert_lt(int(item["site"]), _hubs().size(), str(item["id"]))
 		finds[item["id"]] = true
+	var first_find := int(g.get("tw_g_left_4", {}).get("target", 0))
+	assert_between(first_find, 1, int(g["tw_g_left_9"]["target"]) - 1, "the first keepsakes are a smaller job")
 	assert_gte(finds.size(), int(g["tw_g_left_9"]["target"]))
+	var fitting: Dictionary = g.get("tw_g_robot_part", {})
+	assert_eq(str(fitting.get("key", "")), "builder_parts_fitted", "the Locker job still counts fitted parts")
 	for lock: Array in Homeward.planet_def(Homeward.planet_index("tidewell"))["needs_tech"]:
 		var tech := Homeward.tech_def(str(lock[0]))
 		var card: Dictionary = g["tw_g_pct90" if float(lock[1]) < 0.9 else "tw_sea100"]

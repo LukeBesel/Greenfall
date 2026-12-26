@@ -131,13 +131,25 @@ func _yard() -> Yard:
 	return w
 
 
+func _goal_ids() -> Array[String]:
+	var ids: Array[String] = []
+	for d: Dictionary in Economy.read_json("res://data/goals.json")["goals"]:
+		var id := str(d["id"])
+		if not Homeward.goal_hidden(id):
+			ids.append(id)
+	return ids
+
+
 ## The card at goal `id`, every goal before it done, as a load makes it.
 func _at_goal(w: Yard, id: String) -> Objectives:
-	var gids: Array = (Economy.read_json("res://data/goals.json")["goals"] as Array).map(func(d: Dictionary) -> String: return str(d["id"]))
+	var gids := _goal_ids()
+	assert_has(gids, id)
 	GameState.flags["goals_done"] = gids.slice(0, gids.find(id))
 	GameState.flags["objective_step"] = (Economy.read_json("res://data/objectives.json")["objectives"] as Array).size()
 	GameState.flags["signal_tower"] = 2
-	return _load(w)
+	var o := _load(w)
+	assert_eq(w.goals.chain.map(func(d: Dictionary) -> String: return str(d["id"])), gids, "visible goals in file order")
+	return o
 
 
 func _load(w: Yard) -> Objectives:
@@ -160,7 +172,14 @@ func _queued(w: Yard) -> Array:
 	return w.wren._queue.map(func(l: Dictionary) -> String: return str(l["text"]))
 
 
-func _chapter_starts(done_goal: String, first_goal: String, id: String, done: String) -> void:
+func _chapter_starts(base_goal: String, first_goal: String, id: String, done: String) -> void:
+	# The base still precedes its flight. A side job between them can now close the chapter.
+	var ids := _goal_ids()
+	var flight := ids.find(first_goal)
+	if ids.find(base_goal) < 0 or flight <= ids.find(base_goal):
+		fail_test("%s must come before %s" % [base_goal, first_goal])
+		return
+	var done_goal := ids[flight - 1]
 	var w := _yard()
 	var o := _at_goal(w, done_goal)
 	assert_eq(str(o.current().get("id", "")), done_goal)
