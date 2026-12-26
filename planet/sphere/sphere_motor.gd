@@ -54,6 +54,10 @@ var jump_cut_speed: float = 0.0
 var coyote_s: float = 0.0
 var jump_buffer_s: float = 0.0
 var jump_hold: bool = true
+## Gliding (the yard game Beetle Bop unlocks it): a second press in the air, held, lets him sink at this speed
+## (m/s; 0 = he can't). It never lifts him, so it opens no place a hop does not reach.
+var glide_sink: float = 0.0
+var gliding: bool = false
 ## [v11jump] False = no hop starts (the caller's rules: pressing a bale, a film, the sled).
 var can_jump: bool = true
 ## [v11jump] True from a hop's take-off to its landing (not while falling off a ledge).
@@ -137,6 +141,7 @@ func place(body: CharacterBody3D, pos: Vector3, facing: Vector3, keep_height: bo
 	ground_normal = u
 	grounded = true
 	hopping = false
+	gliding = false
 	_climb = 0.0
 	_climb_t = 0.0
 	_jump_lock = 0.0
@@ -338,6 +343,9 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 		_buffer = maxf(jump_buffer_s, delta * 1.5)
 	if not can_jump:
 		_buffer = 0.0
+	if jump and glide_sink > 0.0 and can_jump and not grounded and _coyote <= 0.0:
+		gliding = true
+	gliding = gliding and jump_hold and can_jump and not grounded and glide_sink > 0.0
 	if grounded:
 		_coyote = coyote_s
 	var hop_now: bool = _buffer > 0.0 and can_jump and _jump_lock <= 0.0 and (grounded or _coyote > 0.0)
@@ -382,6 +390,9 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 		elif vv <= 0.0 and gravity_down > 0.0:
 			g_air = gravity_down
 		vv -= g_air * delta
+		if gliding:
+			_buffer = 0.0  # this press was for the glide
+			vv = maxf(vv, -glide_sink)
 		if altitude <= ride + 0.02 and vv <= 0.0 and _jump_lock <= 0.0:
 			grounded = true
 			hopping = false

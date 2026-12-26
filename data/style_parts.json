@@ -315,6 +315,19 @@
         }
       },
       {
+        "id": "feelers",
+        "name": "Beetle feelers",
+        "build": "hat_feelers",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_bop_master",
+            "target": 1
+          },
+          "text": "Get the master score in Beetle Bop"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

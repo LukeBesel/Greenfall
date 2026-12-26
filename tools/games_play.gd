@@ -4,6 +4,7 @@ extends Node
 ##       --orbit-planet=PLANET --no-intro --rocket-tier=9 --hop-skip --game=ID
 ## `--game-miss=M`: how badly the player aims (metres, default 0.5). `--game-runs=N`: so many games.
 ## `--game-free`: throws trash about with what the first game unlocks, into the bin too (its own checks).
+## `--game-glide`: hops and glides (what Beetle Bop unlocks).
 ## `--game-save` saves at the end; a second start without --fresh, with `--game-look`, prints what is kept.
 ## `--game-film=DIR`: numbered pictures, every `--game-every=N` frames; `--game-shots=N`: no more than that.
 ## `[game] ok / FAIL` lines are its checks; it quits when done, 1 after a FAIL.
@@ -81,6 +82,8 @@ func _go() -> void:
 		await _seconds(3.0)
 	if DevHooks.has("game-free"):
 		await _free()
+	if DevHooks.has("game-glide"):
+		await _glide()
 	if DevHooks.has("game-save"):
 		_say("saved", SaveManager.save_game())
 	_end()
@@ -137,6 +140,57 @@ func _play_cans() -> void:
 			await get_tree().physics_frame
 		Input.action_release("drop")
 		await _seconds(1.4)
+
+
+# --- Beetle Bop ---------------------------------------------------------------------------------------
+
+func _play_bop() -> void:
+	var slow: float = DevHooks.get_f("game-miss", 0.5)
+	var seen: Dictionary = {}
+	while games.game != null:
+		var to: Node3D = null
+		var most: float = 0.0
+		for p: Dictionary in games.game.get("_pipes"):
+			if p["in"] == null or not p["open"]:
+				seen.erase(p["node"])
+				continue
+			seen[p["node"]] = float(seen.get(p["node"], 0.0)) + 1.0 / 60.0
+			if not p["duck"] and float(seen[p["node"]]) > slow and float(p["t"]) > most:  # a player needs a moment to see it
+				most = p["t"]
+				to = p["node"]
+		if to != null:
+			var way: Vector3 = (to.global_position - lumi.global_position).slide(lumi.up())
+			cam.add_yaw((-cam.view_frame().z).slide(lumi.up()).signed_angle_to(way, lumi.up()) * 0.25)
+			Input.action_press("move_forward")
+		else:
+			Input.action_release("move_forward")
+		await get_tree().physics_frame
+	Input.action_release("move_forward")
+
+
+## Hops, glides and says how far each carries him.
+func _glide() -> void:
+	for on: bool in [false, true]:
+		lumi.place_on_sphere(games.spot(games.line_xf(games.defs[0]), 0.0, 0.0, 0.3), -games.line_xf(games.defs[0]).basis.z)
+		cam.reset_frame(-games.line_xf(games.defs[0]).basis.z)
+		await _seconds(0.6)
+		var from: Vector3 = lumi.global_position
+		Input.action_press("move_forward")
+		Input.action_press("jump")
+		await _seconds(0.2)
+		if on:
+			Input.action_release("jump")
+			await _seconds(0.05)
+			Input.action_press("jump")
+		var air: float = 0.0
+		while not lumi.sphere_motor.grounded and air < 6.0:
+			await get_tree().physics_frame
+			air += 1.0 / 60.0
+		Input.action_release("jump")
+		Input.action_release("move_forward")
+		print("[game] a hop%s: %.2f s in the air, %.1f m, %.2f m high" % [" with a glide" if on else "", air + 0.2, Thrown.along(from, lumi.global_position), lumi.sphere_motor.hop_peak])
+		_say("a glide lasts longer" if on else "a hop is as it was", air > 0.7 if on else air < 0.5)
+		await _seconds(0.5)
 
 
 ## Turns the view toward where the row's Scoopie will be; gives the seconds the piece flies.

@@ -44,6 +44,27 @@
 			"hat": "propeller",
 			"throws": 8,
 			"stacks": [{"x": 0.0, "m": 7.5}, {"x": -2.2, "m": 10.5}, {"x": 2.2, "m": 13.0}]
+		},
+		{
+			"id": "bop",
+			"planet": "ochre",
+			"site": 3,
+			"script": "bop",
+			"name": "Beetle Bop",
+			"how": "Bump the beetles, not the ducks",
+			"at": [12, -16],
+			"turn": 135,
+			"long_m": 12,
+			"wide_m": 10,
+			"pass": 10,
+			"master": 25,
+			"perk": "glide",
+			"unlock": "Gliding after a hop",
+			"told": "Unlocked: gliding. Hop, then press {jump} again in the air and hold it.",
+			"hat": "feelers",
+			"beetles": 30,
+			"up_s": [2.6, 0.95],
+			"gap_s": [1.5, 0.65]
 		}
 	]
 }

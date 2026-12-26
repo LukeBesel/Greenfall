@@ -113,3 +113,31 @@ static func tin(seed_: int) -> Node3D:
 	b.cyl(CLOTH[seed_ % 3], 0.1525, 0.22, KitMesh.xf(Vector3.ZERO), 0.003, 18)
 	b.cyl("pad:#f1ead8", 0.154, 0.06, KitMesh.xf(Vector3.ZERO), 0.002, 18)
 	return _done(root, b)
+
+
+## A wide old pipe out of the ground: solid, its mouth at PIPE_HIGH and dark inside.
+const PIPE_R: float = 0.62
+const PIPE_HIGH: float = 0.34
+
+static func pipe(seed_: int) -> Node3D:
+	var root := Node3D.new()
+	var b := _builder(6480 + seed_)
+	b.cyl("steel", PIPE_R, PIPE_HIGH, KitMesh.xf(Vector3(0, PIPE_HIGH * 0.5, 0)), 0.03, 28)
+	b.cyl("pad:#17130f", PIPE_R - 0.1, 0.02, KitMesh.xf(Vector3(0, PIPE_HIGH, 0)), 0.002, 24)
+	var ring := PackedVector3Array()
+	for i: int in 29:
+		ring.append(Vector3(cos(TAU * i / 28.0) * (PIPE_R - 0.03), PIPE_HIGH, sin(TAU * i / 28.0) * (PIPE_R - 0.03)))
+	b.tube(CLOTH[seed_ % 3], ring, 0.05, 8)
+	_done(root, b)
+	var body := StaticBody3D.new()
+	body.collision_layer = PhysLayers.PROP
+	body.collision_mask = 0
+	var c := CollisionShape3D.new()
+	var shape := CylinderShape3D.new()
+	shape.radius = PIPE_R
+	shape.height = PIPE_HIGH
+	c.shape = shape
+	c.position.y = PIPE_HIGH * 0.5
+	body.add_child(c)
+	root.add_child(body)
+	return root

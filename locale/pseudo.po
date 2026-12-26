@@ -930,6 +930,22 @@ msgstr "E   [Ŕéþàîŕ ţĥé Ŵéñð Bŕîðĝé  (%s) ~~~~~~~]"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "[Ŵéñð Bŕîðĝé ôþéñ. Ýôûŕ çŕéŵ çàñ çŕôšš ñôŵ. ~~~~~~~~~~~~]"
 
+#: planet/games/bop.gd:35
+msgid "Bump the beetles back into their pipes. Leave the ducks alone."
+msgstr "[Bûmþ ţĥé bééţļéš bàçķ îñţô ţĥéîŕ þîþéš. Ļéàvé ţĥé ðûçķš àļôñé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/games/bop.gd:45
+msgid "Beetles left: %d"
+msgstr "[Bééţļéš ļéƒţ: %d ~~~]"
+
+#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+msgid "Master: %d points"
+msgstr "[Màšţéŕ: %d þôîñţš ~~~]"
+
+#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+msgid "To win: %d points"
+msgstr "[Ţô ŵîñ: %d þôîñţš ~~~]"
+
 #: planet/games/cans.gd:148
 msgid "All tins down! %d balls left over"
 msgstr "[Àļļ ţîñš ðôŵñ! %d bàļļš ļéƒţ ôvéŕ ~~~~~~~~~]"
@@ -949,14 +965,6 @@ msgstr "[Ĥôļð {drop}, ļôôķ ŵĥéŕé îţ šĥôûļð ĝô, ļéţ ĝ�
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
 msgstr "[Ţĥŕôŵš ļéƒţ: %d ~~]"
-
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
-msgid "Master: %d points"
-msgstr "[Màšţéŕ: %d þôîñţš ~~~]"
-
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
-msgid "To win: %d points"
-msgstr "[Ţô ŵîñ: %d þôîñţš ~~~]"
 
 #: planet/games/yard_games.gd:248
 msgid "The Scoopies have set up a game: %s. Look for its board."
@@ -6198,75 +6206,75 @@ msgstr "[+1 ŠÉÉÐ ~]"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "[À ðŕý ôļð šééð, šţîļļ šéàļéð îñ îţš ĥûšķ. Ţŕàšĥ ĥîðéš šômé ôƒ ţĥéšé. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:537
+#: player/patch.gd:538
 msgid "Lumi is back in the yard."
 msgstr "[Ļûmî îš bàçķ îñ ţĥé ýàŕð. ~~~~~~]"
 
-#: player/patch.gd:760
+#: player/patch.gd:761
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "[Ļûmî çàñ'ţ šŵîm. Ĥôvéŕ Ĵéţš àţ ţĥé ŵôŕķbéñçĥ ļéţ ĥîm ƒļôàţ ôvéŕ ļàķéš. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:986
+#: player/patch.gd:988
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "[Ĝéţ ţĥé šééð ţîñ ƒîŕšţ: ƒôļļôŵ ţĥé béàm ţô ţĥé ĝŕééñĥôûšé. ~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:987
+#: player/patch.gd:989
 msgid "No seeds yet. Keep cleaning."
 msgstr "[Ñô šééðš ýéţ. Ķééþ çļéàñîñĝ. ~~~~~~~]"
 
-#: player/patch.gd:1034 player/patch.gd:1062
+#: player/patch.gd:1036 player/patch.gd:1064
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "[Ôûţ ôƒ šééðš. Bļôômîñĝ þļàñţš ðŕôþ môŕé. ~~~~~~~~~~~]"
 
-#: player/patch.gd:1041
+#: player/patch.gd:1043
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "[Þļàñţ ƒîŕšţ: þŕéšš  {tool_plant}  ƒôŕ ţĥé šééð ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1045
+#: player/patch.gd:1047
 msgid "Watering can is empty. Refill at the base."
 msgstr "[Ŵàţéŕîñĝ çàñ îš émþţý. Ŕéƒîļļ àţ ţĥé bàšé. ~~~~~~~~~~~~]"
 
-#: player/patch.gd:1064
+#: player/patch.gd:1066
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "[Çļéàñ ţĥîš ĥéx ƒîŕšţ. Šééðš ñééð çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1066
+#: player/patch.gd:1068
 msgid "Something is growing here already. Try a free spot."
 msgstr "[Šôméţĥîñĝ îš ĝŕôŵîñĝ ĥéŕé àļŕéàðý. Ţŕý à ƒŕéé šþôţ. ~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1067
+#: player/patch.gd:1069
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. Ţŕý ţĥé ĝŕééñĥôûšé béðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1068
+#: player/patch.gd:1070
 msgid "Seeds need soil, not road or the pad."
 msgstr "[Šééðš ñééð šôîļ, ñôţ ŕôàð ôŕ ţĥé þàð. ~~~~~~~~~~]"
 
-#: player/patch.gd:1444
+#: player/patch.gd:1446
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "[Ýôûŕ çĥéšţ îš émþţý. Þîçķ ûþ šômé ţŕàšĥ ƒîŕšţ. ~~~~~~~~~~~~~]"
 
-#: player/patch.gd:1506 ui/objective_card.gd:874
+#: player/patch.gd:1508 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "[ÞÉŔFÉÇŢ BÀĻÉ  %s ~~~]"
 
-#: player/patch.gd:1508
+#: player/patch.gd:1510
 msgid "OVERSTUFFED  %s"
 msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 
-#: player/patch.gd:1510
+#: player/patch.gd:1512
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1514 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1516 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
-#: player/patch.gd:1515 ui/lens_overlay.gd:72
+#: player/patch.gd:1517 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "[BÀĻÉ ŔÉÀÐÝ ~]"
 
-#: player/patch.gd:1754
+#: player/patch.gd:1756
 msgid "Found: %s"
 msgstr "[Fôûñð: %s ~]"
 
@@ -30910,6 +30918,14 @@ msgstr "[Þŕôþéļļéŕ çàþ ~~]"
 msgid "Get the master score in Can Alley"
 msgstr "[Ĝéţ ţĥé màšţéŕ šçôŕé îñ Çàñ Àļļéý ~~~~~~~~~]"
 
+#: data/style_parts.json:options.head[feelers].name
+msgid "Beetle feelers"
+msgstr "[Bééţļé ƒééļéŕš ~~]"
+
+#: data/style_parts.json:options.head[feelers].unlock.text
+msgid "Get the master score in Beetle Bop"
+msgstr "[Ĝéţ ţĥé màšţéŕ šçôŕé îñ Bééţļé Bôþ ~~~~~~~~~]"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "[Ŕéçýçļé ~]"
@@ -33162,6 +33178,22 @@ msgstr "[Šţŕôñĝ àŕm: ţĥŕôŵš ĝô ƒàŕţĥéŕ ~~~~~~~]"
 #: data/yard_games.json:games[cans].told
 msgid "Unlocked: a strong arm. Your throws go almost half as far again."
 msgstr "[Ûñļôçķéð: à šţŕôñĝ àŕm. Ýôûŕ ţĥŕôŵš ĝô àļmôšţ ĥàļƒ àš ƒàŕ àĝàîñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/yard_games.json:games[bop].name
+msgid "Beetle Bop"
+msgstr "[Bééţļé Bôþ ~]"
+
+#: data/yard_games.json:games[bop].how
+msgid "Bump the beetles, not the ducks"
+msgstr "[Bûmþ ţĥé bééţļéš, ñôţ ţĥé ðûçķš ~~~~~~~~]"
+
+#: data/yard_games.json:games[bop].unlock
+msgid "Gliding after a hop"
+msgstr "[Ĝļîðîñĝ àƒţéŕ à ĥôþ ~~~~]"
+
+#: data/yard_games.json:games[bop].told
+msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
+msgstr "[Ûñļôçķéð: ĝļîðîñĝ. Ĥôþ, ţĥéñ þŕéšš {jump} àĝàîñ îñ ţĥé àîŕ àñð ĥôļð îţ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

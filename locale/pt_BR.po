@@ -933,6 +933,22 @@ msgstr "E   Consertar a Ponte do Wend  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Ponte do Wend aberta. Sua equipe já pode atravessar."
 
+#: planet/games/bop.gd:35
+msgid "Bump the beetles back into their pipes. Leave the ducks alone."
+msgstr "Empurre os besouros de volta para os canos. Deixe os patos em paz."
+
+#: planet/games/bop.gd:45
+msgid "Beetles left: %d"
+msgstr "Besouros restantes: %d"
+
+#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+msgid "Master: %d points"
+msgstr "Mestre: %d pontos"
+
+#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+msgid "To win: %d points"
+msgstr "Para ganhar: %d pontos"
+
 #: planet/games/cans.gd:148
 msgid "All tins down! %d balls left over"
 msgstr "Todas as latas no chão! Sobraram %d bolas"
@@ -952,14 +968,6 @@ msgstr "Segure {drop}, olhe para onde deve ir e solte"
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
 msgstr "Arremessos restantes: %d"
-
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
-msgid "Master: %d points"
-msgstr "Mestre: %d pontos"
-
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
-msgid "To win: %d points"
-msgstr "Para ganhar: %d pontos"
 
 #: planet/games/yard_games.gd:248
 msgid "The Scoopies have set up a game: %s. Look for its board."
@@ -6201,75 +6209,75 @@ msgstr "+1 SEMENTE"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "Uma semente velha e seca, ainda fechada na casca. O lixo esconde algumas assim."
 
-#: player/patch.gd:537
+#: player/patch.gd:538
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de volta no pátio."
 
-#: player/patch.gd:760
+#: player/patch.gd:761
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi não sabe nadar. Com os Jatos de flutuação da bancada ele flutua sobre os lagos."
 
-#: player/patch.gd:986
+#: player/patch.gd:988
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Pegue a lata de sementes primeiro: siga o feixe até a estufa."
 
-#: player/patch.gd:987
+#: player/patch.gd:989
 msgid "No seeds yet. Keep cleaning."
 msgstr "Ainda sem sementes. Continue limpando."
 
-#: player/patch.gd:1034 player/patch.gd:1062
+#: player/patch.gd:1036 player/patch.gd:1064
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sem sementes. Plantas em flor dão mais."
 
-#: player/patch.gd:1041
+#: player/patch.gd:1043
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante primeiro: aperte  {tool_plant}  para a semente"
 
-#: player/patch.gd:1045
+#: player/patch.gd:1047
 msgid "Watering can is empty. Refill at the base."
 msgstr "O regador está vazio. Encha na base."
 
-#: player/patch.gd:1064
+#: player/patch.gd:1066
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpe este hexágono primeiro. Sementes precisam de chão limpo."
 
-#: player/patch.gd:1066
+#: player/patch.gd:1068
 msgid "Something is growing here already. Try a free spot."
 msgstr "Já tem algo crescendo aqui. Tente um lugar livre."
 
-#: player/patch.gd:1067
+#: player/patch.gd:1069
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma. Tente os canteiros da estufa."
 
-#: player/patch.gd:1068
+#: player/patch.gd:1070
 msgid "Seeds need soil, not road or the pad."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 
-#: player/patch.gd:1444
+#: player/patch.gd:1446
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1506 ui/objective_card.gd:874
+#: player/patch.gd:1508 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
-#: player/patch.gd:1508
+#: player/patch.gd:1510
 msgid "OVERSTUFFED  %s"
 msgstr "ABARROTADO  %s"
 
-#: player/patch.gd:1510
+#: player/patch.gd:1512
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1514 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1516 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: player/patch.gd:1515 ui/lens_overlay.gd:72
+#: player/patch.gd:1517 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1754
+#: player/patch.gd:1756
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 
@@ -30913,6 +30921,14 @@ msgstr "Boné com hélice"
 msgid "Get the master score in Can Alley"
 msgstr "Consiga a pontuação de mestre no Beco das Latas"
 
+#: data/style_parts.json:options.head[feelers].name
+msgid "Beetle feelers"
+msgstr "Antenas de besouro"
+
+#: data/style_parts.json:options.head[feelers].unlock.text
+msgid "Get the master score in Beetle Bop"
+msgstr "Consiga a pontuação de mestre no Bate-besouro"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Reciclagem"
@@ -33165,6 +33181,22 @@ msgstr "Braço forte: arremessos mais longos"
 #: data/yard_games.json:games[cans].told
 msgid "Unlocked: a strong arm. Your throws go almost half as far again."
 msgstr "Desbloqueado: um braço forte. Seus arremessos vão quase 50% mais longe."
+
+#: data/yard_games.json:games[bop].name
+msgid "Beetle Bop"
+msgstr "Bate-besouro"
+
+#: data/yard_games.json:games[bop].how
+msgid "Bump the beetles, not the ducks"
+msgstr "Acerte os besouros, não os patos"
+
+#: data/yard_games.json:games[bop].unlock
+msgid "Gliding after a hop"
+msgstr "Planar depois do pulo"
+
+#: data/yard_games.json:games[bop].told
+msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
+msgstr "Desbloqueado: planar. Pule, aperte {jump} de novo no ar e segure."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."
