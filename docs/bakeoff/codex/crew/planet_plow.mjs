@@ -114,10 +114,11 @@ function body(m){
   if(m.near){
     m.turn([0,475,-100],[[0,144],[23,144],[35,120],[60,120]],12,
       ["iron","zinc","tyre"]);
-    m.box([0,581,482],[378,111,13],"grip");
-    m.box([0,572,492],[197,56,13],"stripe");
-    m.drum([0,665,482],13,437,8,"slate",axle);
   }
+  // Keep the catch plate and its hazard band readable on the Low hopper.
+  m.box([0,581,482],[378,111,13],"grip");
+  m.box([0,572,492],[197,56,13],"stripe");
+  m.drum([0,665,482],13,437,m.near?8:5,"slate",axle);
 }
 
 function belt(m){
