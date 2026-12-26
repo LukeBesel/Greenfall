@@ -190,7 +190,7 @@ msgstr "Ballen pressen"
 msgid "Interact"
 msgstr "Interagieren"
 
-#: autoload/Settings.gd:22
+#: autoload/Settings.gd:22 ui/mouse_bar.gd:14
 msgid "Drop"
 msgstr "Ablegen"
 
@@ -2157,7 +2157,7 @@ msgstr ""
 msgid "Move to aim, step back for power"
 msgstr "Beweg dich zum Zielen, geh zurück für mehr Schwung"
 
-#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:559
+#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:562
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1375 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -2169,8 +2169,8 @@ msgstr "{interact}  [k]/ Esc  [/k]schließen"
 
 #: planet/planets/anvil/fun/clock_card.gd:105 story/star_peek.gd:84 story/tv_broadcast.gd:142
 #: tools/ui_audit_run.gd:496 ui/close_button.gd:40 ui/document_view.gd:58
-#: ui/document_view.gd:135 ui/globe_view.gd:390 ui/juno_hub.gd:567
-#: ui/juno_hub.gd:568 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
+#: ui/document_view.gd:135 ui/globe_view.gd:390 ui/juno_hub.gd:570
+#: ui/juno_hub.gd:571 ui/mouse_bar.gd:14 ui/photo_panel.gd:101
 #: ui/profile_picker.gd:430 ui/rocket_picker.gd:104 ui/telescope_view.gd:393
 #: ui/tunes_picker.gd:352 ui/version_choice.gd:22
 msgid "Close"
@@ -11806,7 +11806,7 @@ msgid "Scan %d times with Juno"
 msgstr "Scanne %d Mal mit Juno"
 
 #: systems/glim/glim.gd:23 ui/bench_lists.gd:19 ui/glim_bench.gd:13
-#: ui/juno_hub.gd:559 ui/key_hints.gd:19 ui/key_hints.gd:22
+#: ui/juno_hub.gd:562 ui/key_hints.gd:19 ui/key_hints.gd:22
 #: ui/key_hints.gd:31 ui/locker_panel.gd:305 ui/mouse_bar.gd:13
 #: data/glim.json:name
 msgid "Juno"
@@ -14379,7 +14379,7 @@ msgstr "Ziel erreicht  ·  %s%s"
 msgid "+%s seeds"
 msgstr "+%s Samen"
 
-#: ui/hotbar.gd:35
+#: ui/hotbar.gd:35 ui/mouse_bar.gd:14
 msgid "SCOOP"
 msgstr "SCHAUFEL"
 
@@ -14568,7 +14568,7 @@ msgstr "Der Weg"
 msgid "Finish"
 msgstr "Erledigen"
 
-#: ui/juno_hub.gd:109 ui/juno_hub.gd:566 ui/rocket_picker.gd:291
+#: ui/juno_hub.gd:109 ui/juno_hub.gd:569 ui/rocket_picker.gd:291
 #: ui/system_map.gd:931
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  bestätigen"
