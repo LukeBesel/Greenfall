@@ -38,9 +38,9 @@ Seen while playing, for you to decide:
 | Damaged saves (files cut, emptied, missing) | **not tested.** The refused save was my test's fault, not the game's: it switched off the loading picture too early. Repaired, runs on `b1e8dd474` |
 | Ten quits in a row, two windows, a bale before the first save, cut saves by the new table, flight to Tidewell, frame rate | **not tested**, they run on `b1e8dd474` |
 
-**The big team, 25 December 19:55.** About 35 helpers work. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
+**The big team, 25 December 20:45.** About 35 helpers work. Who does what: [PLAYTEST_CLAIMS.md](PLAYTEST_CLAIMS.md).
 
-**`40a4e7d58` by script on the exported Windows build, Low: saving and loading are fine, no crash so far.** Its series began at 15:21, so by your rule it is finished first; then `9ec6a87cb`, or whatever your list names by then, is built and tested. By hand: nothing yet, **the screen has been locked since at least 14:32.**
+**`40a4e7d58` by script on the exported Windows build, Low: saving and loading are fine, no crash so far.** Its series began at 15:21, so by your rule it is finished first; then `7f9b4e9fe` (seen at 20:17), or whatever your list names by then, is built and tested. By hand: nothing yet, **the screen has been locked since at least 14:32.**
 
 | What (`40a4e7d58`) | Result |
 |---|---|
@@ -51,14 +51,15 @@ Seen while playing, for you to decide:
 | Closing and forced ending at 13 moments (loading, workbench, bale, sled, robot, just after buying, Alt+F4, Task Manager, flight, film) | 13 of 13 load again. A normal close loses nothing; a forced end loses 3 to 7 seconds, 42 in one case, and what was bought in them |
 | Windows shuts down with the game open | loads again, but **closing still wrote no save**: 42 seconds of play and the last upgrade were gone |
 | Ended in the middle of saving, 20 times | 20 of 20 start with a whole save |
-| The save at Gantry Works that crashed `8d898c5f0` | 1 of 1 so far: open after 87 s, still running a minute later, closed normally |
-| Two windows of the game on one save; a bale before the first save | **not tested**: my own script failed while copying (path too long). Repaired, runs again |
+| The save at Gantry Works that crashed `8d898c5f0` | 2 of 2 so far: open after 87 s and 146 s, still running a minute later, closed normally. In the second one only 43 MB of memory were free at the worst moment |
+| Two windows of the game on one save | **not tested**: first my own script could not copy a long path, then my limit stopped it at 122 MB of free memory with 33 helpers beside it. It needs a quiet moment |
+| A bale before the first save | **not tested**: the same path fault in my script. Repaired, asked again |
 | 27 kinds of damage by table | 25 as the table expects; in the other two the game now loads a copy from its history where my old table expected "nothing to load". That is better, my table is out of date |
-| Flight to Tidewell, two more loads at Gantry Works, frame rate | not run yet |
+| Flight to Tidewell, one more load at Gantry Works, more quitting and forced ends, frame rate | not run yet |
 
 Times are not a measure of speed: many helpers worked beside it.
 
-**Ready to merge** (reviewed, tests passed on `6f32fbec2`, nobody has seen them drawn): `anvil-small` `6a6900879`, `tale-verdance` `127c4e338`, `fun-anvil` `a8c6edfba`, and `clean-marks`, `fun-tidewell` (newest commit of each branch). `docs-tidy` holds only papers; it clashes in `docs/ADJUSTING.md` and is being fitted.
+**Ready to merge** (reviewed, tests passed on `6f32fbec2`, nobody has seen them drawn): `anvil-small` `6a6900879`, `tale-verdance` `127c4e338`, `fun-anvil` `a8c6edfba`, `fun-tidewell` (newest commit). `docs-tidy` `e0ece6bcd` holds only papers and is fitted to `f58f42088`. You merged `clean-marks` and `marks-rime` already: `marks-rime` passed its 27 tests on `f58f42088`, its review goes on.
 
 **Tests of what you merged today, on `6f32fbec2`, all passed:** tale-ochre (260), next-step (193), fun-verdance (90), bugs-rime-rest (73), bugs-ochre (56), bugs-late (35), bugs-tidewell-two (19). **Two real failures in `road-folk`, which is merged too:** `test_road_lifts` ("a road runs over its hex", Ochre) and `test_planet_files` (`road_folk.json` is not in the list of known files). Whether your later commits repaired them is being checked; else a repair comes on top.
 
@@ -85,7 +86,30 @@ Times are not a measure of speed: many helpers worked beside it.
 - `story/objectives.gd` `_catch_up`, `_fold_front`, `_chapter_turn`: Ochre's story lines never come twice or in the wrong order, but some are skipped for good, in old saves past 60 % and in new games when crews clean while Lumi is away. Cure: keep the owed pages and tell them in order.
 - `story/objectives.gd:2119`: if level 4 is bought before base 4 wakes, "Four bases are awake" follows directly after the waking notice.
 
-**Handed in, waiting for review or tests:** `night-shift` `f2deb8c12` (Anvil's chapter "Night shift", seven steps before base 5; old saves are looked at first), `marks-rime` `bd1051fea` (17 lasting marks from 1 % to 100 % with one small story, the Kettle Cup), `base-lines` `a08f17785` (111 lines of Juno), `tale-tidewell` `9fb521627`, `tale-anvil` `e62e6b738`, `asset-sources` `0371e9804`. The reviews of the merged visions, treasures and repairs go on; what they find comes on top.
+**Handed in from 19:55 to 20:45.** Everything here was read by a second helper, except where it says "in review"; tests are asked for:
+
+| Branch | What changes |
+|---|---|
+| `bugs-tidewell-two` `22421465c`, on top of what you merged | a letter or page opened under the map, the robots page or a flight; on Rime the page after three last scenes could be closed into a game that runs behind the pause menu |
+| `bugs-ochre` `3e9e0492d`, on top | after quitting in Ochre's last scene, Continue began it unseen behind the loading picture; Lumi slid on from boost or sled in both films; firewood hung beside the ship |
+| `bugs-rime-rest` `d7515092e`, on top | trash could lie out of reach inside an ice block; one block never stood |
+| `bugs-fauna` `a441c8c08`, on top (G6), in review | sleeping animals keep room for their whole body; the arctic fox has a face again (its legs stay pale, that needs a new skin); no foam, reeds or lily pads in Rime's ice (the beige patch) |
+| `road-folk` `a660d6ab1`, on top | the friends keep off the race courses; both test failures should be cured (one by you), not proven yet |
+| `visions-ochre` `4e1b850fb`, on top | the small snail's head was inside the big one's tail |
+| `tidewell-treasures` `f37888711`, `anvil-animals` `1d431ecda`, on top | lighter models; no fault found on the new bodies |
+| `base-lines` `fbe733b11` | seven of the 111 lines said again what somebody had just said: written anew |
+| `achievements` `59166766b` | missing picture, and a wrong "0 / 16" away from the planet |
+| `evenings-ochre` `cea2f947f`, in review | four of Ochre's bases celebrate once when half clean: kites, mirror ball, film night, glass band. Shared part for all planets, guide `docs/EVENINGS.md` |
+| `goals-rime` `feae7422e`, in review | 26 small goals beside the story, there were 3 |
+| `marks-tidewell` `e37dbc9d8`, `marks-ochre` `c4aa3da58`, in review | something lasting at the "Clean N%" steps |
+| `tests-rime` `51b518e14`, `planet-six` `d3d740ec3`, in review | tests; a guide for whoever builds planet six |
+
+`night-shift`: 214 of 215 tests passed. In `test_the_whole_chapter_in_one_go` something is asked for that is not there (`Cannot call method 'get' on a null value`, twice); its reviewer looks for the cause.
+
+**New jobs since 19:55:** a wake-up of its own for every base on Ochre, Tidewell and Rime, sentences for Anvil (A6 to A9); evenings on Tidewell, Rime and Anvil (B11 to B13); faster play-throughs (A22); five old notes (D16); two bug hunts in what is new since `40a4e7d58`; and small jobs that grew out of today's finds (see the claims).
+
+**Seen by reading, not repaired:** goats have no lying-down action and sink to the belly when they sleep; the museum's goat photo probably shows a deer (`systems/museum_small.gd:155`); animals with the new skins are loaded when they first appear (`fauna/fauna_rig.gd:90`, `:152`), which may stop the picture for a moment; only 1 of Rime's 16 songs has a file; `fun.gd` names `docs/planets/RIME_FUN.md`, which does not exist.
+**Also waiting:** `tale-tidewell` `9fb521627`, `tale-anvil` `e62e6b738` (tests), `asset-sources` `0371e9804` (review).
 
 **Being looked at:** a reviewer counted 60 of WREN's 71 lines on Tidewell's route that seem never to be heard (`"radio": true` is missing). Job `wren-heard` checks it on all five planets.
 
