@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 17:31 UTC
+26 December 2026 · 17:43 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A18 · junk-rime | `team/astra-junk-rime` · [be5d50320](https://github.com/LukeBesel/Greenfall/commit/be5d50320a6ce3cebe9f10bc6410de4b4b4a70f5) | UNFINISHED | — | Source generator, fuel sledge, stove, snapped skis and 12 exported mesh nodes pushed. GLB checked byte for byte. Geometry previews inspected outside the engine. | Six designs, final art review, slot assignment, grounding and draw tests left. No Godot import, tests, High/Low or travel yet. | None |
+| A18 · junk-rime | `team/astra-junk-rime` · [d9957e0b4](https://github.com/LukeBesel/Greenfall/commit/d9957e0b467ccd358a0e680fcecf1e852a450ee9) | UNFINISHED | — | Nine ice-road pieces in the Rime mix, editable source and four authored grades each. Downloaded GLB matched the export. Geometry, contacts and budgets passed on 36 meshes. | Inspect close and distant views, add reproducible proofs and a Godot regression test. Not seen drawn in Godot. Import, both renderers, pile contact, save and return still need a live run. | None |
 | G161 · papers-read | `team/astra-papers-read` · [b6b367dcb](https://github.com/LukeBesel/Greenfall/commit/b6b367dcbaaa580a1dd0b5a0dd3622bc739c98b2) | CODE READY | [#658](https://github.com/LukeBesel/Greenfall/pull/658) | Ten body fields and 60 translations reviewed. Shorter in each locale. English 3,117 to 2,828 characters. Same line counts and IDs. | Not seen drawn. Run string tools and GUT, inspect all ten papers in the live reader, then check quit/load and travel. | None |
 | G160 · arrival-lines | `team/astra-arrival-lines` · [e7960629e](https://github.com/LukeBesel/Greenfall/commit/e7960629e76113091875f7bed3bb8b4a4d64d61a) | CODE READY | [#657](https://github.com/LukeBesel/Greenfall/pull/657) | 12 reason fields and 72 translations reviewed against the scene builders. Old/new table and source links in draft. No IDs changed. | Not seen drawn. Check string tools, GUT, arrival cards, Juno and lengths in seven languages on High/Low, reload and return. | None |
 | G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` · [063b433c1](https://github.com/LukeBesel/Greenfall/commit/063b433c14728128e7284d20681ec6e5d17127ff) | CODE READY | [#656](https://github.com/LukeBesel/Greenfall/pull/656) | Hook, five joint checks, coil, rack and 132 translations reviewed. Five regression tests written. Heat model about 99–134 s plus the walk back. Menu and covered-rack guards reviewed. | Not seen drawn. No Godot, GUT or Python. Check pacing and prompts on both renderers, quit/load after two joints, revisit, kept or buried rack and next flight. | Add pulse_walk.json to the G166 guide if both drafts land. |
