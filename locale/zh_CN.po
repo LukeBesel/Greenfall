@@ -7731,75 +7731,75 @@ msgstr "+1 种子"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "一颗干燥的老种子，还好好地封在壳里。垃圾里藏着一些这样的种子。"
 
-#: player/patch.gd:541
+#: player/patch.gd:555
 msgid "Lumi is back in the yard."
 msgstr "Lumi 回到了院子里。"
 
-#: player/patch.gd:768
+#: player/patch.gd:782
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi 不会游泳。在工作台装上悬浮喷口，他就能飘过湖面。"
 
-#: player/patch.gd:995
+#: player/patch.gd:1009
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "先去拿种子罐：跟着光束走到温室。"
 
-#: player/patch.gd:996
+#: player/patch.gd:1010
 msgid "No seeds yet. Keep cleaning."
 msgstr "还没有种子。继续清理吧。"
 
-#: player/patch.gd:1043 player/patch.gd:1071
+#: player/patch.gd:1057 player/patch.gd:1085
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "种子用完了。开花的植物会掉落更多。"
 
-#: player/patch.gd:1050
+#: player/patch.gd:1064
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "先播种：按  {tool_plant}  拿出种子"
 
-#: player/patch.gd:1054
+#: player/patch.gd:1068
 msgid "Watering can is empty. Refill at the base."
 msgstr "洒水壶空了。回基地加水。"
 
-#: player/patch.gd:1073
+#: player/patch.gd:1087
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "先把这个六角格清理干净。种子需要干净的土地。"
 
-#: player/patch.gd:1075
+#: player/patch.gd:1089
 msgid "Something is growing here already. Try a free spot."
 msgstr "这里已经长着东西了。换个空位试试。"
 
-#: player/patch.gd:1076
+#: player/patch.gd:1090
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "种子要种在泥土里，不能种在路上或平台上。试试温室的苗床。"
 
-#: player/patch.gd:1077
+#: player/patch.gd:1091
 msgid "Seeds need soil, not road or the pad."
 msgstr "种子要种在泥土里，不能种在路上或平台上。"
 
-#: player/patch.gd:1459
+#: player/patch.gd:1473
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "你的胸舱是空的。先去捡些垃圾。"
 
-#: player/patch.gd:1522 ui/objective_card.gd:883
+#: player/patch.gd:1536 ui/objective_card.gd:883
 msgid "PERFECT BALE  %s"
 msgstr "完美捆包  %s"
 
-#: player/patch.gd:1524
+#: player/patch.gd:1538
 msgid "OVERSTUFFED  %s"
 msgstr "塞爆了  %s"
 
-#: player/patch.gd:1526
+#: player/patch.gd:1540
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1530 ui/event_hud.gd:246 ui/event_hud.gd:425
+#: player/patch.gd:1544 ui/event_hud.gd:246 ui/event_hud.gd:425
 msgid "STREAK"
 msgstr "连击"
 
-#: player/patch.gd:1531 ui/lens_overlay.gd:72
+#: player/patch.gd:1545 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "捆包就绪"
 
-#: player/patch.gd:1786
+#: player/patch.gd:1800
 msgid "Found: %s"
 msgstr "找到：%s"
 

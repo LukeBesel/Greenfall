@@ -7733,75 +7733,75 @@ msgstr "+1 SEMENTE"
 msgid "A dry old seed, still sealed in its husk. Trash hides some of these."
 msgstr "Uma semente velha e seca, ainda fechada na casca. O lixo esconde algumas assim."
 
-#: player/patch.gd:541
+#: player/patch.gd:555
 msgid "Lumi is back in the yard."
 msgstr "Lumi está de volta no pátio."
 
-#: player/patch.gd:768
+#: player/patch.gd:782
 msgid "Lumi can't swim. Hover Jets at the workbench let him float over lakes."
 msgstr "Lumi não sabe nadar. Com os Jatos de flutuação da bancada ele flutua sobre os lagos."
 
-#: player/patch.gd:995
+#: player/patch.gd:1009
 msgid "Get the seed tin first: follow the beam to the greenhouse."
 msgstr "Pegue a lata de sementes primeiro: siga o feixe até a estufa."
 
-#: player/patch.gd:996
+#: player/patch.gd:1010
 msgid "No seeds yet. Keep cleaning."
 msgstr "Ainda sem sementes. Continue limpando."
 
-#: player/patch.gd:1043 player/patch.gd:1071
+#: player/patch.gd:1057 player/patch.gd:1085
 msgid "Out of seeds. Blooming plants drop more."
 msgstr "Sem sementes. Plantas em flor dão mais."
 
-#: player/patch.gd:1050
+#: player/patch.gd:1064
 msgid "Plant first: press  {tool_plant}  for the seed"
 msgstr "Plante primeiro: aperte  {tool_plant}  para a semente"
 
-#: player/patch.gd:1054
+#: player/patch.gd:1068
 msgid "Watering can is empty. Refill at the base."
 msgstr "O regador está vazio. Encha na base."
 
-#: player/patch.gd:1073
+#: player/patch.gd:1087
 msgid "Clean this hex first. Seeds need clean ground."
 msgstr "Limpe este hexágono primeiro. Sementes precisam de chão limpo."
 
-#: player/patch.gd:1075
+#: player/patch.gd:1089
 msgid "Something is growing here already. Try a free spot."
 msgstr "Já tem algo crescendo aqui. Tente um lugar livre."
 
-#: player/patch.gd:1076
+#: player/patch.gd:1090
 msgid "Seeds need soil, not road or the pad. Try the greenhouse beds."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma. Tente os canteiros da estufa."
 
-#: player/patch.gd:1077
+#: player/patch.gd:1091
 msgid "Seeds need soil, not road or the pad."
 msgstr "Sementes precisam de terra, não de rua nem da plataforma."
 
-#: player/patch.gd:1459
+#: player/patch.gd:1473
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Seu baú está vazio. Pegue um pouco de lixo primeiro."
 
-#: player/patch.gd:1522 ui/objective_card.gd:883
+#: player/patch.gd:1536 ui/objective_card.gd:883
 msgid "PERFECT BALE  %s"
 msgstr "FARDO PERFEITO  %s"
 
-#: player/patch.gd:1524
+#: player/patch.gd:1538
 msgid "OVERSTUFFED  %s"
 msgstr "ABARROTADO  %s"
 
-#: player/patch.gd:1526
+#: player/patch.gd:1540
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1530 ui/event_hud.gd:246 ui/event_hud.gd:425
+#: player/patch.gd:1544 ui/event_hud.gd:246 ui/event_hud.gd:425
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
-#: player/patch.gd:1531 ui/lens_overlay.gd:72
+#: player/patch.gd:1545 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "FARDO PRONTO"
 
-#: player/patch.gd:1786
+#: player/patch.gd:1800
 msgid "Found: %s"
 msgstr "Encontrado: %s"
 

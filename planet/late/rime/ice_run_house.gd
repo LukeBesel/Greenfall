@@ -29,6 +29,7 @@ const Z1: float = 20.9
 const EAVE: float = 33.5
 const RIDGE: float = 36.6
 const END := Vector3(-28.3, 1.0, 30.56)   # the middle of the landing deck
+const END_GATE: float = 8.2  # its gate's top: the board hangs over the camera that follows Lumi through, 3.7 m above the deck
 const END_SIZE := Vector2(5.4, 6.0)
 
 
@@ -484,15 +485,15 @@ static func landing(g: Geo, glow: Geo) -> void:
 	var gx: float = b.x + 0.35
 	for sz: float in [-2.55, 2.55]:
 		g.paint = ORANGE
-		g.beam(Vector3(gx, -2.0, END.z + sz), Vector3(gx, 5.6, END.z + sz), 0.34, 0.34)
-		g.beam(Vector3(gx, 4.0, END.z + sz), Vector3(gx, 5.2, END.z + sz * 0.55), 0.2, 0.2)
+		g.beam(Vector3(gx, -2.0, END.z + sz), Vector3(gx, END_GATE, END.z + sz), 0.34, 0.34)
+		g.beam(Vector3(gx, END_GATE - 1.6, END.z + sz), Vector3(gx, END_GATE - 0.4, END.z + sz * 0.55), 0.2, 0.2)
 		lantern(g, glow, Vector3(gx - 0.42, 4.3, END.z + sz), 0.3)
 		g.paint = ORANGE
 		g.beam(Vector3(gx, 5.0, END.z + sz), Vector3(gx - 0.55, 5.0, END.z + sz), 0.1, 0.12, Vector3.UP, true)
 	g.paint = ORANGE
-	g.beam(Vector3(gx, 5.35, END.z - 3.0), Vector3(gx, 5.35, END.z + 3.0), 0.36, 0.42)
+	g.beam(Vector3(gx, END_GATE - 0.25, END.z - 3.0), Vector3(gx, END_GATE - 0.25, END.z + 3.0), 0.36, 0.42)
 	g.paint = Color(0.8, 0.83, 0.86, 1.0)  # a chequered board, black and yellow as on the rigs
-	g.box(Vector3(0.14, 0.7, 4.2), Transform3D(Basis(), Vector3(gx, 4.72, END.z)))
+	g.box(Vector3(0.14, 0.7, 4.2), Transform3D(Basis(), Vector3(gx, END_GATE - 0.88, END.z)))
 
 
 # --- what stands solid ------------------------------------------------------------------------------------------
@@ -544,4 +545,4 @@ static func solid(k: Geo) -> void:
 	_wall_box(k, Vector3(a.x, END.y, a.z + 0.05), Vector3(END.x - 1.75, END.y, a.z + 0.05), 1.1)
 	_wall_box(k, Vector3(END.x + 1.75, END.y, a.z + 0.05), Vector3(a.x + END_SIZE.x, END.y, a.z + 0.05), 1.1)
 	for sz: float in [-2.55, 2.55]:
-		k.box(Vector3(0.4, 7.0, 0.4), Transform3D(Basis(), Vector3(a.x + END_SIZE.x + 0.35, 1.5, END.z + sz)))
+		k.box(Vector3(0.4, END_GATE + 2.0, 0.4), Transform3D(Basis(), Vector3(a.x + END_SIZE.x + 0.35, END_GATE * 0.5 - 1.0, END.z + sz)))

@@ -102,3 +102,22 @@ func test_on_a_crate_on_the_deck_he_is_left_alone() -> void:
 	await wait_physics_frames(3)
 	_push(30)
 	assert_eq(_lumi.rescues, 0)
+
+
+## Cinder Gate, 26 Dec 2026: the lift set him down 1.6 m off, his way led back in, 150 times over.
+func test_the_same_pocket_again_and_again_lifts_him_farther_off() -> void:
+	_walls()
+	await wait_physics_frames(3)
+	var home: Transform3D = _lumi.global_transform
+	var far: Array[float] = []
+	for k: int in 5:
+		_lumi.global_transform = home
+		_lumi.sphere_motor.grounded = true
+		_lumi._rescue()
+		far.append(_lumi.global_position.distance_to(home.origin))
+	assert_eq(_lumi.rescues, 5)
+	assert_lt(far[1], 6.0, "the first two times: the nearest open ground")
+	assert_gte(far[3], 8.0 - TOP, "then farther")
+	assert_gte(far[4], 12.0 - TOP, "and farther")
+	_lumi.global_transform = _fr * Transform3D(Basis.IDENTITY, Vector3(40, 0, 0))
+	assert_eq(_lumi._rescue_least(_lumi.global_position), 0.0, "another place starts afresh")

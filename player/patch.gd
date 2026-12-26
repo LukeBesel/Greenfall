@@ -236,6 +236,11 @@ var _shut_check: float = 0.0
 var _shut: bool = false
 var _shut_try: float = 0.0
 var rescues: int = 0
+## Lifted out of the same pocket again and again, he is walking straight back in: his way leads through
+## it. From the third time on he is set down farther off, so he comes at it from another side.
+const RESCUE_AGAIN_M: Array[float] = [0.0, 0.0, 4.0, 8.0, 12.0]
+var _rescued_at := Vector3.INF
+var _rescued_again: int = 0
 var _stalled_at := Vector3.INF
 var _stalled_for := 0.0
 var _hung_at := Vector3.INF
@@ -354,6 +359,14 @@ func _junk_node() -> Node:
 	return g.get("junk_view") as Node if g is Object else null
 
 
+## How far the lift out of the pocket at `from` must go at least.
+func _rescue_least(from: Vector3) -> float:
+	_rescued_again = _rescued_again + 1 if from.distance_to(_rescued_at) < 3.0 else 0
+	if _rescued_again == 0:
+		_rescued_at = from
+	return RESCUE_AGAIN_M[mini(_rescued_again, RESCUE_AGAIN_M.size() - 1)]
+
+
 func _rescue() -> void:
 	_shut = false
 	_shut_try = 0.0
@@ -365,11 +378,12 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
+	var least: float = _rescue_least(from)
 	# A closed room is walked over once: its other spots are then known without looking.
 	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
 	var feet: float = sphere.altitude(from) - sphere_motor.ride_height
 	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
-		if rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.buried(p, feet) or t.shut_in(p, soft, hover):
+		if p.distance_to(from) < least or rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.buried(p, feet) or t.shut_in(p, soft, hover):
 			return true
 		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
 			rooms.append(t.last_room)
