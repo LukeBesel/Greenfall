@@ -214,7 +214,7 @@ static func run_dev(so: SliceOrbit) -> void:
 	# [v11jump] On a busy machine the load outlasts the timer, and behind the loading screen the
 	# world's colliders are out of the physics space: the walk then "passed" an empty town (70674 m2
 	# free, 0 pieces). Wait for the world, then for the junk round the yard.
-	while so.hub_frame == null or bool(so.w.get("building")):
+	while so.hub_frame == null or so.w.get("building") == true:
 		await tree.process_frame
 	await tree.create_timer(4.0).timeout
 	var p: SitePrefab = sm.prefab(0)

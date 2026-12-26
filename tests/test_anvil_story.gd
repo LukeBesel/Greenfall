@@ -5,6 +5,7 @@ extends GutTest
 ## four ids the code names; the chapters cover the chain; Juno has a line for every step; the
 ## goals are sound. Text rules: money is Ingots, never cubes, and the word "dig" is not used.
 
+const GUIDE := preload("res://systems/glim/glim_guide.gd")
 const ROUTE: String = "res://data/planets/anvil/route.json"
 const DIR: String = "res://data/planets/anvil/"
 
@@ -111,7 +112,7 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
 	assert_eq(ids.back(), "anvil_light_on", "the story ends with a step of its own; the goals go on to 100%")
-	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
+	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after his tower")
 
 
 func test_every_main_base_is_flown_to_and_woken_in_order() -> void:
@@ -165,7 +166,11 @@ func test_survey_marks_are_ones_the_card_knows() -> void:
 		prior = float(d["target"])
 		assert_true(Objectives.yard_survey(d), "%s is a survey step the card knows" % d["id"])
 	assert_between(prior, 0.15, 0.2, "the story ends well before the planet is clean")
-	assert_eq(float(PlanetSteps.goals([], "anvil").back()["target"]), 1.0, "the last goal is the whole planet")
+	var surveys := PlanetSteps.goals([], "anvil").filter(func(g: Dictionary) -> bool: return g["type"] == "planet_pct")
+	if surveys.is_empty():
+		fail_test("the survey must continue after the story")
+		return
+	assert_eq(float(surveys.back()["target"]), 1.0, "the last survey covers the whole planet")
 
 
 func test_chapters_cover_the_chain() -> void:
@@ -174,10 +179,12 @@ func test_chapters_cover_the_chain() -> void:
 	assert_gte(list.size(), 5)
 	assert_eq(Chapters.list("anvil"), list, "the game reads Anvil's chapters from its own folder")
 	assert_eq(ids.find(str(list[0]["starts_at"])), 0, "the first chapter starts with the first step")
+	# The card's timeline: the story's steps, then the goals up to 100%.
+	var line: Array = ids + Chapters.goal_ids("anvil")
 	var last: int = -1
 	var names: Dictionary = {}
 	for ch: Dictionary in list:
-		var at: int = ids.find(str(ch["starts_at"]))
+		var at: int = line.find(str(ch["starts_at"]))
 		assert_gt(at, last, "chapter %s starts on the card, after the one before" % ch["id"])
 		last = at
 		assert_ne(str(ch.get("title", "")), "")
@@ -186,48 +193,80 @@ func test_chapters_cover_the_chain() -> void:
 		assert_false(names.has(ch["id"]) or names.has(ch["title"]), "chapter ids and titles are unique")
 		names[ch["id"]] = true
 		names[ch["title"]] = true
-	# No chapter runs longer than nine cards.
-	var starts: Array = list.map(func(ch: Dictionary) -> int: return ids.find(str(ch["starts_at"])))
+	# No chapter of the story runs longer than nine cards.
+	var starts: Array = list.map(func(ch: Dictionary) -> int: return ids.find(str(ch["starts_at"]))).filter(func(at: int) -> bool: return at >= 0)
 	starts.append(ids.size())
-	for i: int in list.size():
+	for i: int in starts.size() - 1:
 		assert_lte(int(starts[i + 1]) - int(starts[i]), 9, "chapter %s is not too long" % list[i]["id"])
 
 
 func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
-	assert_eq(n, 12)
+	var story: int = Chapters.list("anvil").filter(func(ch: Dictionary) -> bool: return ids.has(ch["starts_at"])).size()
+	assert_gte(story, 13, "the story's own chapters")
+	assert_gt(n, story, "the goals after the story have chapters too")
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
-	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
+	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), story - 1)
 	var prev: int = 0
 	for i: int in ids.size():
 		var c: int = Chapters.of_step(i, ids, "anvil")
 		assert_true(c == prev or c == prev + 1, "%s: chapters come one after another" % ids[i])
 		prev = c
-	# Every chapter starts at a step of this card, and its label is the card's small heading.
+	# Every chapter starts at a step or a goal of this card, and its label is the card's small heading.
 	for i: int in n:
 		assert_gt(Chapters.start_pos(Chapters.entry(i, "anvil"), ids), -1, "chapter %d starts on the card" % (i + 1))
 		assert_eq(Chapters.label(i, "anvil"), "Chapter %d · %s" % [i + 1, Chapters.entry(i, "anvil")["title"]])
-	# The goals come after the story: all of them belong to the last chapter.
+	# The goals come after the story, in chapters of their own, one after another to the last.
 	for g: Dictionary in PlanetSteps.goals([], "anvil"):
-		assert_eq(Chapters.of_goal(str(g["id"]), ids, "anvil"), n - 1, "%s is in the last chapter" % g["id"])
+		var c: int = Chapters.of_goal(str(g["id"]), ids, "anvil")
+		assert_true(c == prev or c == prev + 1, "%s: chapters come one after another" % g["id"])
+		assert_gte(c, story, "%s comes after the story" % g["id"])
+		prev = c
+	assert_eq(prev, n - 1, "the last goal is in the last chapter")
 
 
 func test_juno_has_a_line_for_every_step() -> void:
-	var juno: Dictionary = Economy.read_json(DIR + "story.json")["juno"]
-	for id: String in _ids():
-		if id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"):
-			continue  # he reads the live repair there (systems/glim/glim_guide.gd)
-		assert_ne(str(juno.get(id, "")), "", "Juno has a line for %s" % id)
-		assert_lt(str(juno.get(id, "")).length(), 70, "%s: Juno is brief" % id)
-	for id: String in juno:
-		assert_true(_ids().has(id), "%s is a step on the card" % id)
+	var story: Dictionary = Economy.read_json(DIR + "story.json")
+	var juno: Dictionary = story["juno"]
+	var ways: Dictionary = story["ways"]
+	var ids := _ids()
+	for channel: Dictionary in [juno, ways]:
+		for id: String in channel:
+			assert_true(ids.has(id), "%s is a step on the card" % id)
+	for step: Dictionary in _chain():
+		var id := str(step["id"])
+		if not juno.has(id) and not ways.has(id):
+			# Only live repairs and rocket upgrades can use generated guidance.
+			assert_true(id.begins_with("hub_wake_") or id.begins_with("rocket_tier_"), "No Juno line for %s" % id)
+			continue
+		assert_false(juno.has(id) and ways.has(id), "%s: choose one channel" % id)
+		var asked := ways.has(id)
+		var line: String = ways[id] if asked else juno[id]
+		assert_ne(line.strip_edges(), "", "Juno has a line for %s" % id)
+		assert_lt(line.length(), 70, "%s: Juno is brief" % id)
+		var spoken := Objectives.glyphs(tr(line))
+		assert_eq(GUIDE._planet_line(step), "" if asked else spoken, "%s: spontaneous" % id)
+		assert_eq(GUIDE._planet_line(step, "ways"), spoken if asked else "", "%s: when asked" % id)
 
 
 func test_goals_are_sound() -> void:
 	var goals: Array = Economy.read_json(ROUTE)["goals"]
 	assert_gte(goals.size(), 38)
-	assert_eq(PlanetSteps.goals([], "anvil").size(), goals.size(), "the game reads these goals on Anvil")
+	var ids := goals.map(func(g: Dictionary) -> String: return str(g["id"]))
+	var loaded := PlanetSteps.goals([], "anvil")
+	assert_eq(loaded.map(func(g: Dictionary) -> String: return str(g["id"])), ids, "the card reads every goal in file order")
+	assert_eq(Chapters.goal_ids("anvil"), ids, "chapters use the same timeline")
+	# A new job may sit between survey marks. An old save must still find each mark in order.
+	var previous := -1
+	for percent: int in [25, 35, 50, 65, 80, 90, 100]:
+		var mark := "anvil_g_pct%d" % percent
+		var at := ids.find(mark)
+		assert_gt(at, previous, mark)
+		if at >= 0:
+			assert_eq(str(goals[at]["type"]), "planet_pct", mark)
+			assert_almost_eq(float(goals[at]["target"]), percent / 100.0, 0.0001, mark)
+		previous = at
 	var seen: Dictionary = {}
 	var best: Dictionary = {}
 	for id: String in _ids():

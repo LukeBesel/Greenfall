@@ -166,10 +166,14 @@ static func dress(k: YardArt.Kit, m: MeshInstance3D) -> void:
 			for n: MeshInstance3D in [near, low, far]:
 				n.add_to_group(&"yard_sight_post")
 		return
+	var hung: Array[Node] = []
 	for i: int in rings.size():
 		# No Far mesh here: at distance the machine's own far mesh stands in for its sign.
 		var node := YardModels._part(m, SIGN_HW + (str(i + 1) if i > 0 else ""), SIGN_GLB, "Rim" if bool(rings[i][1]) else "RimBack", SIGN_NEAR_M)
 		node.transform = rings[i][0]
+		hung.append(node)
+	if k.lantern:  # the bin's lamp: when the camera lets the post pass, its picture's rings hung in the air alone
+		m.set_meta("sight_parts", hung)
 
 
 ## The parts of a stand and where they go (YardModels._join rows): `stand` is ["post", the sign's

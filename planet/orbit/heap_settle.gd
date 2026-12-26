@@ -33,6 +33,7 @@ const SINK_K: float = 0.1       # and this share of its own height more,
 const SINK_MAX_M: float = 0.14  # never more than this
 const HELD: float = 0.4         # this share of its underside has to lie on something
 const SMALL: int = 10           # a shape of fewer cells than this is a small thing
+const SMALL_SINK_M: float = 0.02  # and goes this much deeper: a map cell is half as wide as a can
 const MIDDLE: int = 30          # and of fewer than this a middling one:
 const HELD_MIDDLE: float = 0.6  # that much of its underside has to lie on something
 const UNDER_M: float = 0.03     # the most its lowest point goes under the ground
@@ -279,7 +280,9 @@ static func rest(p: TrashPiles.Pile, s: Shape, shift: int = 0) -> float:
 	for k: int in cells.size():
 		need[k] = hs[cells[k] + shift] - bot[k]
 	var y: float
+	var sink: float = SINK_M
 	if need.size() < SMALL:
+		sink += SMALL_SINK_M
 		# A small thing drops into the lowest place at it, the cells beside it too: a can does not
 		# stand on the edge of a box, it lies against it.
 		y = INF
@@ -299,7 +302,7 @@ static func rest(p: TrashPiles.Pile, s: Shape, shift: int = 0) -> float:
 	else:
 		need.sort()
 		y = need[int((need.size() - 1) * (1.0 - (HELD if need.size() >= MIDDLE else HELD_MIDDLE)))]
-	return maxf(y - minf(SINK_M + SINK_K * (s.high - s.low), minf(SINK_MAX_M, (s.high - s.low) * 0.5)), -s.low - UNDER_M)
+	return maxf(y - minf(sink + SINK_K * (s.high - s.low), minf(SINK_MAX_M, (s.high - s.low) * 0.5)), -s.low - UNDER_M)
 
 
 ## Shape `s` comes down on the heap's map: returns how high its origin comes to lie over the

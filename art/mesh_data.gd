@@ -7,14 +7,16 @@ extends RefCounted
 ##   MeshData.arrays(mesh, s)      in place of mesh.surface_get_arrays(s)
 ##   st.append_from(MeshData.source(mesh), s, xf)   SurfaceTool reads the mesh too
 ##   MeshData.of(arrays)           a mesh that is only ever merged: it never goes to the chip
-## In play only the simple shapes' models are kept, and a mesh made with ProcMesh carries its own
-## arrays (made). BuildBudget.end() lets go of everything else. Only for meshes that do not change once they are made.
+## In play only the simple shapes' models are kept, a rounded box carries its own arrays (made), and
+## a merged mesh does till the end of the frame (briefly). BuildBudget.end() lets go of everything
+## else. Only for meshes that do not change once they are made.
 
 const MADE := &"made_from"  # on a mesh made in play: its surface's arrays
 
 static var _kept: Dictionary = {}     # Mesh -> Array of its surfaces' arrays (null: not read yet)
 static var _sources: Dictionary = {}  # Mesh -> Source
 static var _shapes: Dictionary = {}   # simple shape -> its arrays
+static var _brief: Array[Mesh] = []   # made in this frame: they carry their arrays till it ends
 
 
 ## The caller's own copy.
@@ -59,16 +61,25 @@ static func note(mesh: Mesh, surfaces: Array) -> void:
 
 
 ## A mesh ProcMesh makes in play (a robot, a machine) carries its arrays itself, for the next merge.
-static func made(mesh: Mesh, surface: Array) -> void:
+## `box`: a rounded box. The robots hold theirs for the whole game, so one first made during a build is
+## merged again in play: it is marked (no arrays yet), and plain() fills it in then.
+static func made(mesh: Mesh, surface: Array, box: bool = false) -> void:
 	if BuildBudget.current == null:
 		mesh.set_meta(MADE, surface)
+	elif box:
+		mesh.set_meta(MADE, [])
 
 
 ## Like arrays(), for who needs only points, normals, colours and indices: what made() left has no
 ## tangents, which a mesh read back does.
 static func plain(mesh: Mesh, s: int) -> Array:
 	if s == 0 and mesh.has_meta(MADE):
-		return (mesh.get_meta(MADE) as Array).duplicate()
+		var own: Array = mesh.get_meta(MADE)
+		if own.is_empty() and BuildBudget.current == null and _main():
+			own = mesh.surface_get_arrays(0)  # once: most boxes of a build are never merged in play
+			mesh.set_meta(MADE, own)
+		if not own.is_empty():
+			return own.duplicate()
 	return arrays(mesh, s)
 
 
@@ -169,6 +180,23 @@ static func clear() -> void:
 	_kept.clear()
 	_sources.clear()
 	_shapes.clear()
+
+
+## As made(), but only till the end of the frame. A merged mesh is as a rule read once more, by the
+## robot's far stand-in (RobotFarProxy.build) right after; kept for good, each would be held twice.
+static func briefly(mesh: Mesh, surface: Array) -> void:
+	if BuildBudget.current != null or not _main():
+		return
+	mesh.set_meta(MADE, surface)
+	if _brief.is_empty():
+		_let_go.call_deferred()
+	_brief.append(mesh)
+
+
+static func _let_go() -> void:
+	for mesh: Mesh in _brief:
+		mesh.remove_meta(MADE)
+	_brief.clear()
 
 
 ## Stands in for a mesh where only its arrays are read.

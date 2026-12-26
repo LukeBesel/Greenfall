@@ -737,13 +737,10 @@ func _shot_hold(dt: float) -> float:
 func _input(event: InputEvent) -> void:
 	if _mode == "" or not event.is_pressed() or event.is_echo():
 		return
-	var skip: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")
+	var skip: bool = Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")
 	if event is InputEventKey:
 		var kc: Key = (event as InputEventKey).keycode
 		skip = skip or kc == KEY_SPACE or kc == KEY_ESCAPE
-	elif event is InputEventJoypadButton:
-		var bi: JoyButton = (event as InputEventJoypadButton).button_index
-		skip = skip or bi == JOY_BUTTON_B or bi == JOY_BUTTON_START
 	if not skip:
 		return
 	get_viewport().set_input_as_handled()
@@ -764,9 +761,17 @@ func _once(key: String, at: float, f: Callable) -> void:
 		f.call()
 
 
+## With Less flashing the screen only pales.
+const CALM_FLASH_A: float = 0.15
+
+
+static func flash_alpha(a: float, calm: bool) -> float:
+	return minf(a, CALM_FLASH_A) if calm else a
+
+
 func _flash(c: Color, a: float) -> void:
 	if _fade:
-		_fade.color = Color(c.r, c.g, c.b, a)
+		_fade.color = Color(c.r, c.g, c.b, flash_alpha(a, Settings.calm_light()))
 
 
 func _soft_tex() -> GradientTexture2D:
@@ -863,7 +868,8 @@ func _build_ui() -> void:
 	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_ui.add_child(_fade)
 	_hint = Label.new()
-	_hint.text = tr("Space / Esc  skip")
+	Settings.bind_text(_hint, func() -> String:
+		return tr("%s  skip") % Settings.glyph("ui_cancel") if Settings.last_input_pad else tr("Space / Esc  skip"))
 	_hint.add_theme_font_size_override("font_size", 15)
 	_hint.add_theme_color_override("font_color", Color(0.75, 0.9, 1.0))
 	_hint.anchor_left = 1.0
@@ -874,3 +880,4 @@ func _build_ui() -> void:
 	_hint.offset_right = -24.0
 	_hint.modulate.a = 0.0
 	_ui.add_child(_hint)
+	MouseClose.add(_ui, tr("Skip"), skip_sequence)

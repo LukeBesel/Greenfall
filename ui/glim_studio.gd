@@ -36,7 +36,7 @@ func present(bot: GlimBot) -> void:
 	_model.scale = Vector3.ONE * 2.86
 	_model.rotation.y = PI
 	set_model(_model)
-	_model.light.light_cull_mask = 0
+	LiveLayers.shine_on(_model.light, 0)
 	_model.light.shadow_enabled = false
 	reset_view()
 
@@ -78,14 +78,20 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## Let go in another window, or with this page gone: the engine keeps that release from scripts.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_VISIBILITY_CHANGED]:
+		_dragging = false
+
+
 func _process(delta: float) -> void:
 	if not _model or not _model.visible or not is_visible_in_tree():
 		return
-	var stick := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_axis("look_left", "look_right")
 	if absf(stick) > 0.2:
 		_manual = true
 		_angle += stick * delta * 2.4
-	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var triggers := Input.get_axis("photo_farther", "photo_closer")
 	if absf(triggers) > 0.15:
 		_zoom = clampf(_zoom + triggers * delta * 0.6, -0.16, 0.43)
 		_fit()

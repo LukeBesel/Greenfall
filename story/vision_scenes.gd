@@ -532,6 +532,9 @@ class Birds extends Stage:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://art/shaders/fauna.gdshader") as Shader
 		m.set_shader_parameter("coats", PackedVector3Array([Vector3(0.34, 0.3, 0.28), Vector3(0.28, 0.26, 0.26), Vector3(0.42, 0.37, 0.33), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1)]))
+		FaunaModels.dress(m, mesh)
+		m.set_shader_parameter("look_tint", Vector3(0.42, 0.38, 0.36))
+		m.set_shader_parameter("look_amt", 0.75)
 		var xfs: Array[Transform3D] = []
 		var cu := PackedColorArray()
 		for i: int in 17:
@@ -1111,7 +1114,7 @@ class Leaving extends Street:
 		# Up with the rocket, then slowly down to the street it left.
 		var down: float = smoothstep(7.0, 14.5, t)
 		if calm:
-			down = smoothstep(9.0, 11.0, t)
+			down = smoothstep(7.0, 17.0, t)
 		var look := Vector3(lerpf(-1.6, -0.3, u), lerpf(4.6 + 2.2 * smoothstep(1.0, 7.0, t), 0.75, down), -20.0)
 		view(Vector3(lerpf(1.3, 0.5, u), lerpf(1.7, 0.55, down), lerpf(4.0, 1.2, u)), look, lerpf(48.0, 50.0, down))
 		if _rocket == null or _puff_mat == null:

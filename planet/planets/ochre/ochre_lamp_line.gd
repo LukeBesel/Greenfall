@@ -3,7 +3,7 @@ extends Node3D
 ## Sam's lamp line, the second act of Ochre's story (docs/planets/OCHRE.md "The lamp line").
 ## A lamp stands every 40 m along the haul roads between the eight bases (OchreHinter.roads). They
 ## have been dark since the mine closed. Once all eight bases are awake, Lumi walks the roads and
-## each lamp wakes as he passes; every eighth one is under the trash until its hex is clean. The
+## each lamp wakes as he passes; every sixteenth one is under the trash until its hex is clean. The
 ## rocket meets him at the far end. With every road lit he throws the switch at the depot's signal
 ## tower (_switch): the whole line comes up, road by road, and every base gets a light of its own.
 ##
@@ -13,6 +13,7 @@ extends Node3D
 ## Saved: GameState.flags[LIT] = {road key: "0110..."}, one digit a lamp.
 ## Dev: --ochre-lamps=all|<n roads> lights that many roads at the start.
 
+const DRAWINGS: String = "drawings"  # a step to the late works' boards on the depot's pad
 const LIT: String = "ochre_lamps"
 const DONE: String = "ochre_line_lit"      # the switch was thrown
 const TOTAL: String = "ochre_lamps_lit"    # stat: lamps awake on the planet
@@ -21,7 +22,7 @@ const EVERY: int = 10          # road points (OchreHinter.SEG_M apart) from lamp
 const FIRST: int = 4
 const SIDE_M: float = OchreHinter.ROAD_W * 0.5 + 1.1
 const WAKE_M: float = 13.0
-const BURIED_EVERY: int = 8
+const BURIED_EVERY: int = 16
 const SEE_M: float = 420.0
 const REFILL_M: float = 50.0
 const GLOW_M: float = 2.6
@@ -253,7 +254,7 @@ func open() -> bool:
 
 ## Under the trash until its hex is clean.
 func buried(k: int) -> bool:
-	return (k - int(roads[_road[k]]["from"])) % BURIED_EVERY == BURIED_EVERY - 4 and land.cells.is_dirty(_hex[k])
+	return (k - int(roads[_road[k]]["from"])) % BURIED_EVERY == 4 and land.cells.is_dirty(_hex[k])
 
 
 func _wake_near(pos: Vector3) -> void:
@@ -404,7 +405,7 @@ func trail_site(def: Dictionary) -> int:
 	var sites: OrbitSites = OrbitSites.of(get_parent())
 	if sites == null or not sites.rocket_unlocked() or _to_base(pos, site) < 320.0:
 		return -1
-	var k: int = next_lamp(def) if str(def.get("trail")) != "switch" else -1
+	var k: int = next_lamp(def) if str(def.get("trail")) not in ["switch", DRAWINGS] else -1
 	if k >= 0 and _xf[k].origin.distance_to(pos) < 700.0:
 		return -1
 	return _start_base(def, site)
@@ -441,13 +442,16 @@ func trail_target(def: Dictionary) -> Variant:
 		return _haul.trail_target(def)
 	if str(def.get("trail")) == "switch":
 		return _switch.spot()
+	if str(def.get("trail")) == DRAWINGS:
+		var late: LateWorks = LateWorks.of(get_parent())
+		return late.first_board() if late != null else null
 	var k: int = next_lamp(def)
 	return _xf[k].origin if k >= 0 else null
 
 
 ## The hex to clean when the next lamp is under the trash and Lumi stands by it (-1: none).
 func trail_hex(def: Dictionary) -> int:
-	if str(def.get("trail")) in ["haul", "moment"]:
+	if str(def.get("trail")) in ["haul", "moment", DRAWINGS]:
 		return -1
 	var k: int = next_lamp(def)
 	return _hex[k] if k >= 0 and buried(k) and _xf[k].origin.distance_to(land.focus.global_position) < 20.0 else -1
@@ -458,6 +462,59 @@ func skip_hex(def: Dictionary) -> void:
 	var k: int = next_lamp(def)
 	if k >= 0:
 		_wake(k)
+
+
+# --- Finished for the player (PuzzleHelp) ----------------------------------------------------------
+
+## From anywhere: a road's lamps are all known here, near or far. The switch at the depot is one press
+## and a film, so it stays the player's own.
+func can_skip_step(def: Dictionary) -> bool:
+	if not ready_ or not open():
+		return false
+	match str(def.get("trail")):
+		"haul":
+			return _haul.can_skip_drive(def)
+		"lamp", "road":
+			return not _dark_ones(def).is_empty()
+	return false
+
+
+## As many lamps as the step asks for, on from the base it starts at. The trash over a buried one stays.
+func skip_step(def: Dictionary) -> void:
+	if not can_skip_step(def):
+		return
+	if str(def.get("trail")) == "haul":
+		_haul.skip_drive(def)
+		return
+	# One wake at the end counts, saves and shows them all: each one reads route.json and redraws the glow.
+	var dark: Array[int] = _dark_ones(def)
+	var need: int = clampi(int(def.get("target", 1)) - int(GameState.stats.get(def.get("key"), 0)), 1, dark.size())
+	for i: int in need - 1:
+		_lit[dark[i]] = 1
+	_wake(dark[need - 1])
+	_bring_rocket(_road[dark[need - 1]])
+
+
+func _is_met(def: Dictionary) -> bool:
+	return int(GameState.stats.get(def.get("key"), 0)) >= int(def.get("target", 1))
+
+
+## The dark lamps a step still asks about, in walking order from its base.
+func _dark_ones(def: Dictionary) -> Array[int]:
+	var out: Array[int] = []
+	if _is_met(def):
+		return out
+	var r: int = _road_of(def)
+	if r < 0:  # "light the first lamp": see next_lamp
+		if str(def.get("trail")) == "lamp" and not _lit.is_empty() and _lit[0] == 0:
+			out.append(0)
+		return out
+	for k: int in range(int(roads[r]["from"]), int(roads[r]["from"]) + int(roads[r]["n"])):
+		if _lit[k] == 0:
+			out.append(k)
+	if (roads[r]["ends"] as Vector2i).x != int(def.get("from", 0)):
+		out.reverse()
+	return out
 
 
 ## For the test player: whether E is wanted at the marker (tools/autoplay.gd).

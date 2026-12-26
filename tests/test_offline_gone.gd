@@ -72,6 +72,7 @@ func test_nothing_of_it_is_built() -> void:
 const CLOCK_READERS: Dictionary = {
 	"res://autoload/GameState.gd": "stamps the save (created / saved): shown on the title, Steam Cloud picks the newer file",
 	"res://autoload/SaveManager.gd": "a date in the import log",
+	"res://systems/save_history.gd": "how old a kept copy of a save is (shown when one is loaded)",
 	"res://systems/profile_slots.gd": "stamps a profile",
 	"res://systems/cradle_mode.gd": "stamps the profile and a world's last visit (shown)",
 	"res://systems/achievements.gd": "the date an achievement was unlocked (shown in the Codex)",
@@ -79,6 +80,7 @@ const CLOCK_READERS: Dictionary = {
 	"res://systems/extras/nursery.gd": "the date a robot retired",
 	"res://systems/pipeline_file.gd": "is the shader file on disk newer than the moment it was asked for",
 	"res://systems/remote_progress.gd": "the screenshot sample's 'last visit' stamp",
+	"res://systems/l10n_fmt.gd": "the time zone, for the date of a photo, an achievement and a save to recover",
 	"res://ui/main_menu.gd": "'last played' on the title screen",
 	"res://ui/photo_mode.gd": "a photo's file name",
 	"res://ui/telescope_view.gd": "'last visit N h ago' label",

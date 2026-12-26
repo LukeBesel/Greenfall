@@ -35,6 +35,7 @@ func _lose_profile() -> void:
 	for f: String in DirAccess.get_files_at(SaveManager.save_dir()):
 		if f.begins_with("profile."):
 			DirAccess.remove_absolute(SaveManager.save_dir().path_join(f))
+	SaveManager.remove_tree(SaveManager.save_dir().path_join("history"))  # its dated copies too
 	CradleMode.profile = {}
 	CradleMode.load_profile()
 

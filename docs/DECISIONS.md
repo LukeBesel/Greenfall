@@ -132,7 +132,7 @@ Format: **Decision** — reason. Items marked *(assumption)* are unverified unti
   sky, sky body, weathering overlay and landmark. The grade and weathering ease with the base level or
   field progress but never fully go (a restored Ice Moon is still an ice moon). Frontier districts keep
   their own grade and landmarks; the sky body and Long Nights carry over. Verdance gets no look at all.
-- **WREN is clear on new worlds**: she speaks over the ark's relay, so world-thread lines use signal
+- **WREN is clear on new worlds**: he speaks over the ark's relay, so world-thread lines use signal
   stage 2 from the first line instead of the campaign's glitched stage 0.
 - **Save profiles are folders** (`user://saves/p1..p3`): SaveManager.save_dir() is the active profile's
   folder, so CradleMode, slots and every system stay unchanged; the Steam Cloud names carry the profile

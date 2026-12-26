@@ -59,6 +59,13 @@ static func def(id: String) -> Dictionary:
 	return {}
 
 
+## How long an event runs. Easier puzzles leave more time for the ones that want something done; a
+## shower is only weather.
+static func time_of(d: Dictionary) -> float:
+	var s: float = float(d.get("duration_s", 120))
+	return s if str(d.get("id", "")) == "rain_shower" else PuzzleHelp.wider(s)
+
+
 static func sched() -> Dictionary:
 	return cfg().get("schedule", {})
 
@@ -217,7 +224,7 @@ func _paused() -> bool:
 	# the crew and the Bay stand still; a saved event keeps its time left and none starts.
 	if Loader.active:
 		return true
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return true
 	if StoryScene.busy(world):  # a story film: an event ran out unseen behind the ending
 		return true
@@ -226,7 +233,12 @@ func _paused() -> bool:
 	var sites := OrbitSites.of(world)
 	if sites and sites.hop and sites.hop.flying:
 		return true
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+	# The survey map, rocket list and goals hide the event too. They leave the
+	# world running for the crew, but not the time Lumi has to reach the event.
+	if world.has_method("any_screen_open"):
+		if bool(world.call("any_screen_open")):
+			return true
+	elif world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return true
 	var intro: Variant = world.get("intro")
 	return intro != null and (intro as Node).has_method("busy") and bool(intro.call("busy"))
@@ -263,6 +275,8 @@ func _process(delta: float) -> void:
 	if float(GameState.stats.get("hexes_cleaned", 0)) < float(sched().get("min_hexes", 2)) and not DevHooks.has("event-every"):
 		return
 	if _quiet_step() and not DevHooks.has("event-every"):  # [v8seed] no event over a teaching step (the first seed)
+		return
+	if Surprises.holds(world):  # one small surprise at a time (systems/marks/surprises.gd)
 		return
 	var st: Dictionary = persist_state()
 	st["next_in"] = float(st.get("next_in", 0.0)) - delta
@@ -323,6 +337,13 @@ static func compass(p: Vector3) -> String:
 	return COMPASS[int(round(fposmod(a, 360.0) / 45.0)) % 8]
 
 
+## The way from one place to another as x east, z south: on the round planet of the ground at `here`,
+## the same north the heading tape shows (Waypoint._track_nav), not the world's own axes.
+static func bearing(here: Vector3, there: Vector3) -> Vector3:
+	var way := there - here
+	return SphereGrid.frame(here).inverse() * way if OrbitUp.on_globe() else way
+
+
 ## [i18n] Translated compass direction for messages ("%s of you").
 static func compass_label(p: Vector3) -> String:
 	# TRANSLATORS: compass directions fill "%s of you" ("north of you").
@@ -341,7 +362,7 @@ func start(id: String, force: bool = false) -> bool:
 	if d.is_empty():
 		return false
 	active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
-		"left": float(d.get("duration_s", 120)), "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
+		"left": time_of(d), "dur": time_of(d), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),  # [v9d] the player's interact key, not a fixed E
 		"progress": "", "pos": null}
 	var ok: bool = false
 	var arg: String = ""
@@ -359,7 +380,7 @@ func start(id: String, force: bool = false) -> bool:
 	# zero and start a new event the moment the game opens. _finish sets it again from the end.
 	persist_state()["next_in"] = next_delay(rng.randf(), sched())
 	if active.get("pos") is Vector3:
-		arg = compass_label((active["pos"] as Vector3) - world.patch.global_position)
+		arg = compass_label(bearing(world.patch.global_position, active["pos"]))
 	if id == "robot_hiccup":
 		arg = str(active.get("robot_name", "A robot"))
 	# A passing shower has no action to take. Its timed growth bonus
@@ -382,6 +403,10 @@ func _finish(handled: bool, text: String = "") -> void:
 	if active.is_empty():
 		return
 	var id: String = str(active["id"])
+	# A timeout has no reward to float at the prop. Give its last position
+	# and the reason to the event card before the prop and marker go away.
+	if not handled and text != "" and is_instance_valid(hud):
+		hud.explain_end(active, text)
 	_clear_props()
 	active = {}
 	var st: Dictionary = persist_state()
@@ -397,7 +422,7 @@ func _finish(handled: bool, text: String = "") -> void:
 		GameState.inc_stat("ev_events_done")
 		if world.get("wren") != null:
 			world.wren.say("event_won", 0.4)
-	if text != "":
+	if handled and text != "":
 		EventBus.toast.emit(text, "reward")  # [v4calm] item 49: no payout summaries
 	print("[events] ended %s handled=%s  %s" % [id, str(handled), text])
 	event_ended.emit(id, handled)
@@ -416,12 +441,23 @@ func _saved_event() -> Dictionary:
 			out[k] = active[k]
 	for k: String in ["pos", "goal"]:
 		if active.get(k) is Vector3:
-			var p: Vector3 = active[k]
-			out[k] = [p.x, p.y, p.z]
+			_save_point(out, k)
 	return out
 
 
-## Every frame of a running event: the time left and the counts in the save follow the event.
+## Reuse the JSON arrays while a visitor is walking. GameState copies them when it saves.
+func _save_point(rec: Dictionary, key: String) -> void:
+	var p: Vector3 = active[key]
+	var xyz: Variant = rec.get(key)
+	if xyz is Array and (xyz as Array).size() == 3:
+		xyz[0] = p.x
+		xyz[1] = p.y
+		xyz[2] = p.z
+	else:
+		rec[key] = [p.x, p.y, p.z]
+
+
+## Every frame of a running event: keep the time, counts and the visitor's walk current.
 func _keep_saved() -> void:
 	if active.is_empty():
 		return
@@ -431,6 +467,9 @@ func _keep_saved() -> void:
 		st["active"] = _saved_event()
 		return
 	rec["left"] = float(active["left"])
+	if active["id"] == "wildlife_visit":
+		_save_point(rec, "pos")
+		_save_point(rec, "goal")
 	for k: String in ["took", "landed"]:
 		if active.has(k):
 			rec[k] = active[k]
@@ -439,7 +478,12 @@ func _keep_saved() -> void:
 static func _saved_v3(rec: Dictionary, key: String, fallback: Vector3) -> Vector3:
 	var a: Variant = rec.get(key)
 	if a is Array and (a as Array).size() == 3:
-		return Vector3(float(a[0]), float(a[1]), float(a[2]))
+		for coord: Variant in a:
+			if not (coord is float or coord is int):
+				return fallback
+		var p := Vector3(float(a[0]), float(a[1]), float(a[2]))
+		if p.is_finite():
+			return p
 	return fallback
 
 
@@ -468,7 +512,7 @@ func resume_saved() -> bool:
 	# enabled:false: supply_drop) or removed (rare_part_signal). It is dropped like one that cannot come back.
 	if not d.is_empty() and bool(d.get("enabled", true)) and left >= 2.0:
 		active = {"id": id, "name": tr(str(d.get("name", id))), "color": Color.html(str(d.get("color", "#ffffff"))),
-			"left": left, "dur": float(d.get("duration_s", 120)), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
+			"left": left, "dur": maxf(time_of(d), left), "hint": Tutorial.glyphs(tr(str(d.get("hud", "")))),
 			"progress": "", "pos": null}
 		_resume = saved
 		match id:
@@ -825,7 +869,7 @@ func _update_supply() -> void:
 		var got: String = _pay(def("supply_drop").get("reward", {}), pos, "supply_drop")
 		_finish(true, tr("Supply crate opened: %s") % got)
 	elif float(active["left"]) <= 0.0:
-		_finish(false, tr("The supply crate's beacon timed out and a drone hauled it back up. Another will come."))
+		_finish(false, tr("The beacon timed out. A drone took the crate back."))
 
 
 # --- Rain shower -------------------------------------------------------------------------------
@@ -942,7 +986,7 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 	marker.position = Vector3(0, 2.2, 0)
 	r.add_child(marker)
 	active["marker"] = marker
-	world.interactables.register(r, 2.8, tr("E   fix %s's hiccup") % r.robot_name, _fix_hiccup)
+	world.interactables.register(r, 2.8, func() -> String: return tr("E   fix %s's hiccup") % r.robot_name, _fix_hiccup)
 	return true
 
 
@@ -952,6 +996,7 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 ## body comes and goes with the distance.
 const HICCUP_NEAR_M: float = 12.0
 const HICCUP_FAR_M: float = 120.0
+const SIGN_TOP_M: float = 0.9  # the upper rim of its sign over the robot's head
 
 func _start_hiccup_round(crew: SphereCrew) -> bool:
 	if crew == null or not crew.hiccup.is_empty():
@@ -987,9 +1032,6 @@ func _start_hiccup_round(crew: SphereCrew) -> bool:
 	active["unit"] = it
 	active["anchor"] = anchor
 	active["robot_name"] = str(it["name"])
-	var marker: Node3D = EventProps.hiccup_marker(active["color"])
-	anchor.add_child(marker)
-	active["marker"] = marker
 	_place_hiccup()
 	world.interactables.register(anchor, 2.8, tr("E   fix %s's hiccup") % str(it["name"]), _fix_hiccup)
 	return true
@@ -1000,10 +1042,18 @@ func _place_hiccup() -> void:
 	var anchor: Node3D = active["anchor"]
 	var bot := (active["unit"] as Dictionary)["bot"] as SphereBot
 	var at: Vector3 = bot.global_position if bot else crew.surface.ground(crew.unit_dir(active["unit"]))
-	var top: float = BotBadge.top_of(bot.visual) + 0.75 if bot and bot.visual else 2.2
+	# The robot's own sign holds the "!" (BotSign). The event's diamond stands over it (EventHUD).
+	# On snow or sand the body and its sign are drawn higher than the globe's ground.
+	var top: float = BotBadge.top_of(bot.visual) + SIGN_TOP_M + _drawn_up(bot) if bot and bot.visual else 2.2
 	anchor.global_transform = Transform3D(SphereGrid.frame(at.normalized()), at)
-	(active["marker"] as Node3D).position = Vector3(0, top + sin(_anim_t * 3.0) * 0.08, 0)
 	active["pos"] = at
+	active["over_m"] = top
+
+
+## How far a robot is drawn over the globe's ground (RobotVisual.floor_up).
+static func _drawn_up(bot: SphereBot) -> float:
+	var rv: RobotVisual = bot.visual as RobotVisual
+	return rv.floor_up() if rv != null else 0.0
 
 
 func _update_hiccup_round(delta: float) -> void:
@@ -1013,9 +1063,6 @@ func _update_hiccup_round(delta: float) -> void:
 		return
 	_place_hiccup()
 	var at: Vector3 = active["pos"]
-	var ring: Node3D = (active["marker"] as Node3D).get_node_or_null("Ring")
-	if ring:
-		ring.rotate_y(delta * 2.0)
 	var m: float = at.distance_to(world.patch.global_position)
 	if m > SphereCrew.DEMOTE_M:  # Lumi left for another base: it gets over it by itself
 		_finish(false)
@@ -1027,12 +1074,10 @@ func _update_hiccup_round(delta: float) -> void:
 		if m < 40.0:
 			Audio.play("squeak", rng.randf_range(1.3, 1.6), -10.0)
 		if bot.visual and not Settings.reduced_motion:
-			var rest: float = bot.visual.position.y
-			if not active.has("rest"):
-				active["rest"] = rest
+			var rest: float = _drawn_up(bot)
 			var tw := bot.visual.create_tween()
-			tw.tween_property(bot.visual, "position:y", float(active["rest"]) + 0.18, 0.08)
-			tw.tween_property(bot.visual, "position:y", float(active["rest"]), 0.18).set_trans(Tween.TRANS_BOUNCE)
+			tw.tween_property(bot.visual, "position:y", rest + 0.18, 0.08)
+			tw.tween_property(bot.visual, "position:y", rest, 0.18).set_trans(Tween.TRANS_BOUNCE)
 	active["progress"] = tr("%s is %d m away") % [str(active["robot_name"]), int(m)]
 	if float(active["left"]) <= 0.0:
 		_finish(false, tr("%s shook off its hiccups on its own. It looks embarrassed.") % str(active["robot_name"]))
@@ -1098,6 +1143,16 @@ func _fix_hiccup() -> void:
 const VISIT_M: float = 120.0
 
 
+## Both ends of a walk belong near this hex. A missing or damaged goal means graze in place.
+func _visit_point(key: String, centre: Vector3, fallback: Vector3) -> Vector3:
+	var p := _saved_v3(_resume, key, fallback)
+	if p == fallback or (OrbitUp.on_globe() and p.is_zero_approx()):
+		return fallback
+	if OrbitUp.ground_dist(centre, p) > world.field.hex_size:
+		return fallback
+	return _gp(p)
+
+
 func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var hl: HexLevels = world.get("hex_levels") as HexLevels
 	var need: int = int(d.get("requires", {}).get("hex_level", 4))
@@ -1106,6 +1161,8 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var pp: Vector3 = world.patch.global_position
 	if hl:
 		for h: Variant in hl.levels:
+			if _visit_full.has(int(h)):
+				continue
 			var l: int = int(hl.levels[h])
 			if l >= need and OrbitUp.ground_dist(pp, world.field.hex_center(int(h))) <= VISIT_M and (best < 0 or l > best_l or (l == best_l and world.field.hex_center(int(h)).distance_to(pp) < world.field.hex_center(best).distance_to(pp))):
 				best = int(h)
@@ -1118,13 +1175,14 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 		var f: HexField = world.field
 		var near: float = INF
 		for h: int in OrbitUp.hexes(f, world.patch.global_position):  # [orbB]
-			if f.is_water(h) or f.hex_hub[h] != 0:
+			if f.is_water(h) or f.hex_hub[h] != 0 or _visit_full.has(h):
 				continue
 			var dd: float = f.hex_center(h).distance_to(pp)
 			if dd > 8.0 and dd < near and (f.is_clean(h) or near == INF):
 				near = dd
 				best = h
 	if best < 0:
+		_visit_full.clear()
 		return false
 	var animals: Array = cfg().get("animals", [])
 	var pick: Dictionary = {}
@@ -1138,9 +1196,15 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 		if str(a["id"]) == str(_resume.get("animal_id", "")):
 			pick = a
 	var c: Vector3 = world.field.hex_center(best)
-	var at: Vector3 = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.35)
-	if _resume.get("pos") is Array:  # [v15qa] where it stood
-		at = _gp(_saved_v3(_resume, "pos", at))
+	var at: Vector3 = _visit_spot(best, 0.35)
+	if not _resume.is_empty():
+		at = _visit_point("pos", c, c if at == Vector3.INF else at)
+	elif at == Vector3.INF:  # a building fills that hex: on to the next best one
+		_visit_full[best] = true
+		if _visit_full.size() % VISIT_TRIES == 0:
+			return false  # enough for one frame: the next try goes on from here
+		return _start_wildlife(d, force)
+	_visit_full.clear()
 	var an: Node3D = EventProps.animal(str(pick.get("body", "fox")), Color.html(str(pick["color"])), Color.html(str(pick["glow"])))
 	add_child(an)
 	_keep(an)
@@ -1155,10 +1219,47 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	active["animal_body"] = str(pick.get("body", "fox"))
 	active["hex"] = best
 	active["pos"] = at
-	active["goal"] = at
+	active["goal"] = _visit_point("goal", c, at)
 	active["name"] = tr("Wildlife Visit: %s") % tr(str(pick["name"]))
-	world.interactables.register(an, 3.4, tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
+	world.interactables.register(an, 3.4, func() -> String: return tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
 	return true
+
+
+## Hexes with no room for a visitor, until one is found that has.
+var _visit_full: Dictionary = {}
+## How many full hexes one start looks at.
+const VISIT_TRIES: int = 8
+
+
+## In a building, or in a hall Lumi built (its floor counts as bare ground, not as a building).
+func _under_roof(ko: YardKeepOut, p: Vector3) -> bool:
+	return ko.in_building(p) or ko.bare_ground(p)
+
+
+## A random spot in the visitor's hex, within `share` of its size of the middle. On the globe a green
+## hex can have a house on it: then further out (it may fill the middle), never inside one, and none
+## on the straight way from `from`. Without such a spot the visitor stays at `from` (INF: no visit).
+func _visit_spot(hex: int, share: float, from: Vector3 = Vector3.INF) -> Vector3:
+	var c: Vector3 = world.field.hex_center(hex)
+	var size: float = world.field.hex_size
+	var f: SphereField = world.field as SphereField
+	if f == null:
+		return _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * size * share)
+	var ko: YardKeepOut = f.keep_out.get_object() as YardKeepOut if f.keep_out.is_valid() else null
+	var b: Basis = SphereGrid.frame(c.normalized())
+	for k: int in 24:
+		var at: Vector3 = _gp(c + b * Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * size * lerpf(share, 0.7, minf(k / 8.0, 1.0)))
+		if ko == null:
+			return at
+		# (One that stands in a building already, in an older save, may walk out of it.)
+		var a: Vector3 = at if from == Vector3.INF or _under_roof(ko, from) else from
+		var steps: int = maxi(ceili(a.distance_to(at) * 2.0), 1)
+		var free: bool = true
+		for i: int in steps + 1:
+			free = free and not _under_roof(ko, a.lerp(at, float(i) / steps))
+		if free:
+			return at
+	return from
 
 
 func _update_wildlife(delta: float) -> void:
@@ -1195,8 +1296,7 @@ func _update_wildlife(delta: float) -> void:
 		tail.rotation.y = sin(_anim_t * 3.0) * 0.4
 	if _tick_t > rng.randf_range(3.0, 6.0):
 		_tick_t = 0.0
-		var c: Vector3 = world.field.hex_center(int(active["hex"]))
-		active["goal"] = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.45)
+		active["goal"] = _visit_spot(int(active["hex"]), 0.45, an.global_position)
 	active["pos"] = an.global_position
 	active["progress"] = tr("%s, %d m away") % [str(active["animal_name"]), int(an.global_position.distance_to(world.patch.global_position))]
 	if float(active["left"]) <= 0.0:
@@ -1208,7 +1308,10 @@ func _animal_leave(an: Node3D) -> void:
 	_props.erase(an)
 	if world.get("interactables") != null:
 		world.interactables.unregister(an)
-	var away: Vector3 = an.global_position + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * 6.0
+	var off: Vector3 = Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized() * 6.0
+	if OrbitUp.on_globe():  # along the ground there, not up into the air or down into it
+		off = SphereGrid.frame(an.global_position.normalized()) * off
+	var away: Vector3 = _gp(an.global_position + off)
 	var tw := an.create_tween()
 	tw.tween_property(an, "global_position", away, 2.5)
 	tw.parallel().tween_property(an, "scale", Vector3.ONE * 0.01, 2.5).set_ease(Tween.EASE_IN)

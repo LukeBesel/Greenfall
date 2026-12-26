@@ -1,0 +1,66 @@
+{
+ "Glide to where the shadow is and catch it in your basket": {
+  "de": "Schweb zum Schatten und fang es mit deinem Korb",
+  "es": "Ve hasta la sombra y atrápalo con tu cesta",
+  "fr": "Glisse jusqu’à l’ombre et attrape-le dans ton panier",
+  "ja": "かげの所へ動いて、かごで受けとめよう",
+  "pt_BR": "Vá até a sombra e pegue com o seu cesto",
+  "zh_CN": "移到影子下面，用篮子接住"
+ },
+ "Still to fall: %d": {
+  "de": "Noch oben: %d",
+  "es": "Faltan por caer: %d",
+  "fr": "Encore à tomber : %d",
+  "ja": "のこり：%d",
+  "pt_BR": "Ainda vão cair: %d",
+  "zh_CN": "还会掉下：%d"
+ },
+ "Gull Drop": {
+  "de": "Möwenregen",
+  "es": "Lluvia de gaviotas",
+  "fr": "Pluie de goélands",
+  "ja": "カモメの落とし物",
+  "pt_BR": "Chuva das gaivotas",
+  "zh_CN": "海鸥空投"
+ },
+ "Catch what the gulls let fall": {
+  "de": "Fang, was die Möwen fallen lassen",
+  "es": "Atrapa lo que sueltan las gaviotas",
+  "fr": "Attrape ce que lâchent les goélands",
+  "ja": "カモメが落とす物を受けとめよう",
+  "pt_BR": "Pegue o que as gaivotas deixam cair",
+  "zh_CN": "接住海鸥丢下的东西"
+ },
+ "Lucky hand: throws curve into the bin": {
+  "de": "Glückshand: Würfe biegen in die Mülltonne ab",
+  "es": "Mano con suerte: lo que lanzas se curva hacia el contenedor",
+  "fr": "Main chanceuse : tes lancers virent vers la poubelle",
+  "ja": "幸運の手：投げた物がゴミ箱へ曲がる",
+  "pt_BR": "Mão de sorte: arremessos fazem curva até a lixeira",
+  "zh_CN": "幸运之手：扔出的东西会拐进垃圾桶"
+ },
+ "Unlocked: a lucky hand. Trash you throw near a bin now curves in.": {
+  "de": "Freigeschaltet: eine Glückshand. Müll, den du nah an eine Mülltonne wirfst, biegt jetzt hinein.",
+  "es": "Desbloqueado: una mano con suerte. La basura que lanzas cerca de un contenedor ahora se curva y entra.",
+  "fr": "Débloqué : une main chanceuse. Les déchets lancés près d’une poubelle virent maintenant dedans.",
+  "ja": "解放：幸運の手。ゴミ箱の近くへ投げたごみが、曲がって入るようになった。",
+  "pt_BR": "Desbloqueado: uma mão de sorte. O lixo que você joga perto de uma lixeira agora faz curva e entra.",
+  "zh_CN": "已解锁：幸运之手。扔到垃圾桶附近的垃圾现在会拐进去。"
+ },
+ "Gull on top": {
+  "de": "Möwe obendrauf",
+  "es": "Gaviota en la cabeza",
+  "fr": "Goéland perché",
+  "ja": "頭の上のカモメ",
+  "pt_BR": "Gaivota na cabeça",
+  "zh_CN": "头顶海鸥"
+ },
+ "Get the master score in Gull Drop": {
+  "de": "Erreiche die Meisterpunktzahl im Möwenregen",
+  "es": "Consigue la puntuación de maestro en Lluvia de gaviotas",
+  "fr": "Atteins le score de maître à Pluie de goélands",
+  "ja": "カモメの落とし物で達人の点数をとる",
+  "pt_BR": "Consiga a pontuação de mestre na Chuva das gaivotas",
+  "zh_CN": "在“海鸥空投”中拿到大师分"
+ }
+}

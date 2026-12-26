@@ -31,6 +31,14 @@ static func found(id: String) -> bool:
 	return ids is Array and id in ids
 
 
+## A read drive stays in the CD list even if the player moved the pin.
+## Resolve the site the same way as the buried disc, including on older saves.
+static func clue_site(id: String) -> int:
+	if not found(id) or Tunes.is_found(id):
+		return -1
+	return Treasures.cd_site("verdance", id)
+
+
 static func remember(id: String, point: Vector3) -> bool:
 	if id.is_empty() or found(id) or Tunes.is_found(id) or not point.is_finite() or point == Vector3.ZERO:
 		return false
@@ -149,7 +157,7 @@ func _place(hub: int) -> void:
 		drive.add_to_group("film_hide")
 		drive.global_position = anchor + anchor.normalized() * 1.15
 		var ia := orbit.w.get("interactables") as Interactables
-		ia.register(drive, REACH, tr("E   Read USB drive"), _read, func() -> bool: return drive != null and drive.visible)
+		ia.register(drive, REACH, func() -> String: return tr("E   Read USB drive"), _read, func() -> bool: return drive != null and drive.visible)
 		return
 
 
@@ -166,7 +174,7 @@ func _read() -> void:
 			text += " " + tr("Follow Juno’s pin and clean the hex.")
 		else:
 			text += " " + tr("Your map pin stays put.")
-		EventBus.toast.emit(text, "reward")
+		EventBus.toast.emit(text, "story")  # "reward" is never shown (Subtitles.CUT_KINDS)
 		Audio.play("find", 1.1, -8.0)
 	_drop()
 

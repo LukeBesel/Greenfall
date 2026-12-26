@@ -1,11 +1,12 @@
 {
-  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi lands with the crew, tools and research of the planets before (data/homeward.json planets[2].arrival), so nothing is taught again. objectives: landing to the end of the story. Rime opens at the last step (tw_pct25: 25% clean, homeward.json leave), after the story; after base 9 comes the last mail (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; a leg's target is its spots in mail_run.json + 1), and the story ends with tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (she is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. goals: the card after the story: the Mk VI drive, optional bases (type flag, key hub_woken_<site>: a goal keyed hubs_woken would count as a shared hub step and fail planet_smoke), and 20% to 100%. The tw_pct IDs are permanent save keys from when the gate was 25%: tw_pct10, tw_pct15, tw_pct20 and tw_pct25 now stand for 5%, 9%, 12% and 15%; read target, never the id. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Three side bases (Pim's Hill, the Old Ferry Dock, Kelp Shallows), the third Dredger, base level 4 and a crew of fifteen sit on the story before 15% so the card has a new step about every ten minutes (23 Dec pace: about six hours to 15%). Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
+  "_doc": "[planet-tidewell] Tidewell's route: the card chain (story/planet_steps.gd own_chain). Lumi brings his tools and earlier research. He builds a new crew. Objectives: landing to the end of the story. The final step opens Rime (see leave.story and leave.pct in this planet's homeward.json); from base 6 on a chapter at sea stands between two bases and the next: the last mail in four parts (tw_mail_*, trail: mail, planet/planets/tidewell/mail_run.gd; its legs keep their order, a leg follows the base it sails to, a leg's target is its spots in mail_run.json + 1), then the song, the mangroves, the lost ferry and the storm, then tw_answer (planet/planets/tidewell/harbour_answer.gd; at: tower puts its marker on the signal tower). WREN's signal tower first (step id tower, shared with the other planets) (he is silent on a new planet until it stands, so the lines of the steps up to it are Juno's and live in story.json under juno), the Dredger, then the harbour radio from base to base. {\"hub\": k} is base k's generated steps (a rocket upgrade when the rocket cannot keep k bases, hub_fly_k, hub_wake_k); {\"hubs\": \"rest\"} the main-path bases left. After the story, goals cover the Mk VI drive, crew growth, keepsakes and cleanup. The tw_pct IDs are permanent save keys. Read target for each percentage. No planet_pct step in objectives may pass the leave gate (tests/test_hub_plan.gd). radio: true keeps a line with WREN once Juno is along. Step ids used once and gone, never to be used again: tw_pims_hill, tw_ferry_dock, tw_kelp_shallows, tw_tern_rocks, tw_sunk_pier, tw_far_rig (bases 7 to 12 of the main path now).",
   "objectives": [
     {
       "id": "tw_pad",
       "text": "Clean around the landing pad",
       "short": "Clean by the pad",
       "desc": "Clear three hexes by the pad so we can find the harbour radio.",
+      "hint": "Follow the marker. Pick up all the trash in each hex.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 3,
@@ -27,9 +28,11 @@
     },
     {
       "id": "tw_salt",
+      "radio": true,
       "text": "Burn three bales for Salt",
       "short": "Burn 3 bales",
       "desc": "Press trash into bales and carry them to the scale by the bin.",
+      "hint": "Press {cube} to make a bale. Take it to the scale by the bin.",
       "type": "stat",
       "key": "cubes_cashed",
       "target": 3,
@@ -42,7 +45,7 @@
       "text": "Build a Dredger",
       "short": "Build a Dredger",
       "desc": "At the Bot Bay, build a Dredger to clear the seabed.",
-      "hint": "At the workbench, choose Bot Bay under Base.",
+      "hint": "Use the Bot Bay. Build it under Base at the workbench if needed.",
       "type": "robot",
       "key": "dredger",
       "target": 1,
@@ -52,6 +55,7 @@
     },
     {
       "id": "tw_keepsake",
+      "radio": true,
       "text": "Find a keepsake on Tidewell",
       "short": "Find a keepsake",
       "desc": "Someone left their things behind here. The first is under the trash near Saltpan Landing.",
@@ -85,6 +89,7 @@
       "text": "Build a Haul Bug",
       "short": "Build a Haul Bug",
       "desc": "At the Bot Bay. It carries bales to the scale so you don't have to.",
+      "hint": "Choose the model at the Bot Bay. Return there to release it.",
       "type": "robot",
       "key": "haulbug",
       "target": 1,
@@ -94,9 +99,11 @@
     },
     {
       "id": "tw_hex25",
+      "radio": true,
       "text": "Clean 25 hexes on Tidewell",
       "short": "Clean 25 hexes",
       "desc": "Clear hexes near a base. Its crew carries on when you fly.",
+      "hint": "Clear the marked hex. Robots at every base help too.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 25,
@@ -109,6 +116,7 @@
       "text": "Rebuild Saltpan Landing to level 3",
       "short": "Base to level 3",
       "desc": "Workbench, Upgrades tab. A bigger base runs a bigger crew.",
+      "hint": "Open Upgrades at the workbench and raise the base level.",
       "type": "hub_level",
       "target": 3,
       "lines": [
@@ -120,6 +128,7 @@
       "text": "Boost the signal tower",
       "short": "Boost the tower",
       "desc": "Workbench, Upgrades tab. A stronger signal reaches the outer islands.",
+      "hint": "Choose the signal tower under Upgrades at the workbench.",
       "type": "tower",
       "target": 2,
       "radio": true,
@@ -149,9 +158,11 @@
       "text": "Grow the crew to ten robots",
       "short": "Ten robots",
       "desc": "Build more at any Bot Bay. Tidewell is big and mostly water.",
+      "hint": "Build a robot at the Bot Bay. Come back to release it.",
       "type": "robot",
       "key": "any",
       "target": 10,
+      "radio": true,
       "lines": [
         "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
       ]
@@ -161,6 +172,7 @@
       "text": "Finish three research projects",
       "short": "3 research projects",
       "desc": "Workbench, Research tab. Better tools and robots come out of it.",
+      "hint": "Open Research at the workbench. No tab? Add the desk in Upgrades.",
       "type": "stat",
       "key": "research_done",
       "target": 3,
@@ -174,6 +186,7 @@
       "text": "Clean 50 hexes on Tidewell",
       "short": "Clean 50 hexes",
       "desc": "Hexes your crews and Dredgers clear count too.",
+      "hint": "Clear marked hexes near any base. The crews you leave keep working.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 50,
@@ -190,7 +203,7 @@
       "text": "Find a CD on Tidewell",
       "short": "Find a CD",
       "desc": "Islanders kept music at every quay. The Ore Barge still has one on board.",
-      "hint": "CDs are hidden at North Quay and the Ore Barge.",
+      "hint": "Clear the marked hex on the Ore Barge to uncover the CD.",
       "type": "stat",
       "key": "cds_found",
       "target": 1,
@@ -204,6 +217,7 @@
       "text": "Run two Dredgers",
       "short": "Two Dredgers",
       "desc": "Build a second Dredger at the Bot Bay. Most of Tidewell is under water.",
+      "hint": "Choose the model at the Bot Bay. Return there to release it.",
       "type": "robot",
       "key": "dredger",
       "target": 2,
@@ -217,6 +231,7 @@
       "text": "Clean 100 hexes on Tidewell",
       "short": "Clean 100 hexes",
       "desc": "Work outward from any base. The Dredgers take the water, the crew takes the shore.",
+      "hint": "Clear the marked hex. Robots at every base help too.",
       "type": "stat",
       "key": "hexes_cleaned",
       "target": 100,
@@ -233,6 +248,7 @@
       "text": "Boost the signal tower to Mk III",
       "short": "Tower to Mk III",
       "desc": "Workbench, Upgrades tab. The outer islands are a long way over the water.",
+      "hint": "Choose the signal tower under Upgrades at the workbench.",
       "type": "tower",
       "target": 3,
       "radio": true,
@@ -242,9 +258,11 @@
     },
     {
       "id": "tw_pct10",
+      "radio": true,
       "text": "Clean 2% of Tidewell",
       "short": "Tidewell to 2%",
       "desc": "Clear the marked hex. Robots at every base help too.",
+      "hint": "Clear marked hexes near any base. Robots at every base help too.",
       "type": "planet_pct",
       "target": 0.02,
       "lines": [
@@ -255,6 +273,39 @@
       "hub": 6
     },
     {
+      "id": "tw_mail_boat",
+      "radio": true,
+      "text": "Get the old mail boat going",
+      "short": "The mail boat",
+      "desc": "It lies on the water off your first base. Follow the marker to it.",
+      "hint": "Press {interact} by the mail boat off Saltpan Landing.",
+      "type": "stat",
+      "key": "tw_mail_boat",
+      "target": 1,
+      "trail": "mail",
+      "part": "boat",
+      "lines": [
+        "There is an old mail boat off the landing, Lumi. Its sacks are still full."
+      ]
+    },
+    {
+      "id": "tw_mail_reef",
+      "radio": true,
+      "text": "Sail the mail to Coral Reach",
+      "short": "Mail to Coral Reach",
+      "desc": "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
+      "type": "stat",
+      "key": "tw_mail_leg_1",
+      "target": 8,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 0,
+      "lines": [
+        "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
+      ]
+    },
+    {
       "id": "tw_dredger_3",
       "text": "Run three Dredgers",
       "short": "Three Dredgers",
@@ -262,6 +313,7 @@
       "key": "dredger",
       "target": 3,
       "desc": "A third Dredger at the Bot Bay. The deep water takes the longest.",
+      "hint": "Choose the model at the Bot Bay. Return there to release it.",
       "lines": [
         "Three Dredgers can work the deep channel between the islands."
       ]
@@ -271,8 +323,10 @@
       "text": "Rebuild Saltpan Landing to level 4",
       "short": "Base to level 4",
       "desc": "Workbench, Upgrades tab. Level 4 opens more to build at the pans.",
+      "hint": "Open Upgrades at the workbench and raise the base level.",
       "type": "hub_level",
       "target": 4,
+      "radio": true,
       "lines": [
         "The salt works ran three shifts once. Build it up and it can run ours."
       ]
@@ -281,10 +335,28 @@
       "hub": 7
     },
     {
+      "id": "tw_mail_quay",
+      "radio": true,
+      "text": "Sail the mail to North Quay",
+      "short": "Mail to North Quay",
+      "desc": "Raise the bells. The lunch boxes in the water belong to Mr. Haddow.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
+      "type": "stat",
+      "key": "tw_mail_leg_2",
+      "target": 8,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 1,
+      "lines": [
+        "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
+      ]
+    },
+    {
       "id": "tw_crew15",
       "text": "Grow the crew to fifteen robots",
       "short": "Fifteen robots",
       "desc": "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on.",
+      "hint": "Build a robot at the Bot Bay. Come back to release it.",
       "type": "robot",
       "key": "any",
       "target": 15,
@@ -294,9 +366,11 @@
     },
     {
       "id": "tw_pct15",
+      "radio": true,
       "text": "Clean 4% of Tidewell",
       "short": "Tidewell to 4%",
       "desc": "Follow the marker to more trash. Each clean hex helps the reef.",
+      "hint": "Clean marked hexes near any base. Every crew helps.",
       "type": "planet_pct",
       "target": 0.04,
       "lines": [
@@ -307,10 +381,45 @@
       "hub": 8
     },
     {
+      "id": "tw_mail_ferry",
+      "radio": true,
+      "text": "Sail the mail to the Old Ferry Dock",
+      "short": "Mail to the ferry dock",
+      "desc": "Raise the bells and pull the old ferry seats out of the water.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
+      "type": "stat",
+      "key": "tw_mail_leg_3",
+      "target": 7,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 2,
+      "lines": [
+        "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
+      ]
+    },
+    {
+      "id": "tw_mail_barge",
+      "radio": true,
+      "text": "Sail the mail to the Ore Barge",
+      "short": "Mail to the Ore Barge",
+      "desc": "The longest stretch. Light the lamp buoys for the night shift.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
+      "type": "stat",
+      "key": "tw_mail_leg_4",
+      "target": 9,
+      "trail": "mail",
+      "part": "leg",
+      "leg": 3,
+      "lines": [
+        "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
+      ]
+    },
+    {
       "id": "tw_research8",
       "text": "Finish eight research projects",
       "short": "8 research projects",
       "desc": "Workbench, Research tab. Keep a project running while you fly.",
+      "hint": "Use Research at the workbench. Add the desk in Upgrades if needed.",
       "type": "stat",
       "key": "research_done",
       "target": 8,
@@ -321,9 +430,11 @@
     },
     {
       "id": "tw_pct20",
+      "radio": true,
       "text": "Clean 6% of Tidewell",
       "short": "Tidewell to 6%",
       "desc": "Keep clearing hexes near any base. The crews keep going while you follow the story.",
+      "hint": "Clear marked hexes near any base. The crews you leave keep working.",
       "type": "planet_pct",
       "target": 0.06,
       "lines": [
@@ -338,92 +449,22 @@
       "text": "Run four Dredgers",
       "short": "Four Dredgers",
       "desc": "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water.",
+      "hint": "Choose the model at the Bot Bay. Return there to release it.",
       "type": "robot",
       "key": "dredger",
       "target": 4,
+      "radio": true,
       "lines": [
         "The dredging schedule called the kelp beds overburden. I call them a nursery."
       ]
     },
     {
-      "id": "tw_mail_boat",
-      "text": "Get the old mail boat going",
-      "short": "The mail boat",
-      "desc": "It lies on the water off your first base. Follow the marker to it.",
-      "type": "stat",
-      "key": "tw_mail_boat",
-      "target": 1,
-      "trail": "mail",
-      "part": "boat",
-      "lines": [
-        "There is an old mail boat off the landing, Lumi. Its sacks are still full."
-      ]
-    },
-    {
-      "id": "tw_mail_reef",
-      "text": "Sail the mail to Coral Reach",
-      "short": "Mail to Coral Reach",
-      "desc": "Follow the cork floats. The boat clears trash as it goes. Raise the sunken bells.",
-      "type": "stat",
-      "key": "tw_mail_leg_1",
-      "target": 8,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 0,
-      "lines": [
-        "Seven letters nobody brought. The first is for Coral Reach. The old captain steered by the bells, so let's stand them up again."
-      ]
-    },
-    {
-      "id": "tw_mail_quay",
-      "text": "Sail the mail to North Quay",
-      "short": "Mail to North Quay",
-      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
-      "type": "stat",
-      "key": "tw_mail_leg_2",
-      "target": 8,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 1,
-      "lines": [
-        "Hear that? A bell, and another one answering. The next letter is a reply to a complaint."
-      ]
-    },
-    {
-      "id": "tw_mail_ferry",
-      "text": "Sail the mail to the Old Ferry Dock",
-      "short": "Mail to the ferry dock",
-      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
-      "type": "stat",
-      "key": "tw_mail_leg_3",
-      "target": 7,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 2,
-      "lines": [
-        "I would have liked Mr. Haddow. This one has the ferry's stamp on it, Lumi."
-      ]
-    },
-    {
-      "id": "tw_mail_barge",
-      "text": "Sail the mail to the Ore Barge",
-      "short": "Mail to the Ore Barge",
-      "desc": "The longest stretch. Raise the bells and pick up the lost sacks.",
-      "type": "stat",
-      "key": "tw_mail_leg_4",
-      "target": 9,
-      "trail": "mail",
-      "part": "leg",
-      "leg": 3,
-      "lines": [
-        "They took out the seats. So that is how everyone got away. On to the barge. The night shift is owed some mail."
-      ]
-    },
-    {
       "id": "tw_mail_hill",
+      "radio": true,
       "text": "Sail the mail to Pim's Hill",
       "short": "Mail to Pim's Hill",
-      "desc": "Follow the floats, raise the bells and pick up the lost sacks.",
+      "desc": "Raise the bells and catch the toy boats. They go round in circles.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
       "type": "stat",
       "key": "tw_mail_leg_5",
       "target": 6,
@@ -436,9 +477,11 @@
     },
     {
       "id": "tw_mail_bell",
+      "radio": true,
       "text": "Sail out to the big bell",
       "short": "Out to the big bell",
       "desc": "It stands out at sea, halfway home. Follow the floats.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
       "type": "stat",
       "key": "tw_mail_leg_6",
       "target": 4,
@@ -451,9 +494,11 @@
     },
     {
       "id": "tw_mail_home",
+      "radio": true,
       "text": "Bring the mail boat home",
       "short": "The last letter",
-      "desc": "Follow the floats back to your first base. One letter is left.",
+      "desc": "Collect the flags, right the bell and open the box at home.",
+      "hint": "Stay aboard. Press {interact} at each mark, then at the letter box.",
       "type": "stat",
       "key": "tw_mail_leg_7",
       "target": 4,
@@ -468,13 +513,12 @@
       "hub": 10
     },
     {
-      "hub": 11
-    },
-    {
       "id": "tw_song_boat",
+      "radio": true,
       "text": "Take the mail boat out",
       "short": "A song",
       "desc": "Something sings on the harbour radio, and it comes from under the water. The mail boat lies at your first base.",
+      "hint": "Take the wheel of the mail boat.",
       "type": "stat",
       "key": "tw_song_boat",
       "target": 1,
@@ -486,9 +530,11 @@
     },
     {
       "id": "tw_song_1",
+      "radio": true,
       "text": "Follow the song over the sea",
       "short": "Follow the song",
       "desc": "Sail and listen. The rings on the water come from the song's side.",
+      "hint": "Sail where the song grows louder. Read the page in the buoy.",
       "type": "stat",
       "key": "tw_song_1",
       "target": 1,
@@ -500,9 +546,11 @@
     },
     {
       "id": "tw_song_2",
+      "radio": true,
       "text": "Follow the song further out",
       "short": "Further out",
       "desc": "Sail and listen. The rings on the water come from the song's side.",
+      "hint": "Sail where the song grows louder. Read the page in the buoy.",
       "type": "stat",
       "key": "tw_song_2",
       "target": 1,
@@ -514,9 +562,11 @@
     },
     {
       "id": "tw_song_3",
+      "radio": true,
       "text": "Find out where the song ends",
       "short": "Where it ends",
       "desc": "Sail and listen. The rings on the water come from the song's side.",
+      "hint": "Sail where the song grows louder. Read the page in the buoy.",
       "type": "stat",
       "key": "tw_song_3",
       "target": 1,
@@ -528,9 +578,11 @@
     },
     {
       "id": "tw_song_free",
+      "radio": true,
       "text": "Cut the whale out of the nets",
       "short": "The nets",
       "desc": "Follow the floats. Bring the boat slowly alongside and cut the net.",
+      "hint": "Slow down beside the whale. Press {interact} when it surfaces.",
       "type": "stat",
       "key": "tw_song_free",
       "target": 4,
@@ -542,9 +594,11 @@
     },
     {
       "id": "tw_song_breath",
+      "radio": true,
       "text": "Keep the water clear while the whale breathes",
       "short": "Let it breathe",
       "desc": "Push the drifting trash away from the whale with the bow.",
+      "hint": "Trash is drifting toward the whale. Catch it with the bow.",
       "type": "stat",
       "key": "tw_song_breath",
       "target": 9,
@@ -556,9 +610,11 @@
     },
     {
       "id": "tw_song_feed",
+      "radio": true,
       "text": "Herd the fish together for the whale",
       "short": "A meal",
       "desc": "Sail round and round the shoal, so that the fish bunch up.",
+      "hint": "Circle the fish from outside the shoal. Leave the middle clear.",
       "type": "stat",
       "key": "tw_song_feed",
       "target": 2,
@@ -570,9 +626,11 @@
     },
     {
       "id": "tw_song_bells",
+      "radio": true,
       "text": "Lead the whale past the old bells",
       "short": "Lead the whale",
-      "desc": "Sail slowly ahead. It follows the boat.",
+      "desc": "Tie each bell's clapper. Sail slowly ahead of the whale.",
+      "hint": "The bell frightens it. Tie the clapper.",
       "type": "stat",
       "key": "tw_song_bells",
       "target": 4,
@@ -584,9 +642,11 @@
     },
     {
       "id": "tw_song_horn",
+      "radio": true,
       "text": "Answer the song with the boat's horn",
       "short": "Sing back",
       "desc": "Turn the bow to where the answer comes from and sound the horn.",
+      "hint": "Point the bow at the song. Press {interact} to sound the horn.",
       "type": "stat",
       "key": "tw_song_horn",
       "target": 3,
@@ -598,9 +658,11 @@
     },
     {
       "id": "tw_song_deep",
+      "radio": true,
       "text": "Bring the whale to deep water",
       "short": "Deep water",
       "desc": "The last stretch, out to deep water. It is right behind you.",
+      "hint": "Sail slowly ahead. It follows the boat.",
       "type": "stat",
       "key": "tw_song_deep",
       "target": 1,
@@ -612,9 +674,11 @@
     },
     {
       "id": "tw_song_log",
+      "radio": true,
       "text": "Take the whale log to North Quay",
       "short": "The whale log",
       "desc": "The school's box still hangs on the landing at North Quay. Follow the floats.",
+      "hint": "Put the log in the school's box on the North Quay landing.",
       "type": "stat",
       "key": "tw_song_log",
       "target": 1,
@@ -625,10 +689,15 @@
       ]
     },
     {
+      "hub": 11
+    },
+    {
       "id": "tw_grove_load",
+      "radio": true,
       "text": "Load the young mangroves at North Quay",
       "short": "Young mangroves",
       "desc": "A tray of them waits on the landing at North Quay. The mail boat comes along.",
+      "hint": "At North Quay, press {interact} by the tray on the landing.",
       "type": "stat",
       "key": "tw_grove_load",
       "target": 1,
@@ -640,9 +709,11 @@
     },
     {
       "id": "tw_grove_1",
+      "radio": true,
       "text": "Plant the mangroves on Chair Islet",
       "short": "Chair Islet",
       "desc": "Follow the floats and step ashore. Clear each marked hex, plant a mangrove there, and look at the deck chair.",
+      "hint": "Plant in each marked hex. Then set up the deck chair.",
       "type": "stat",
       "key": "tw_grove_1",
       "target": 5,
@@ -654,12 +725,14 @@
     },
     {
       "id": "tw_grove_2",
+      "radio": true,
       "text": "Plant the mangroves on Sign Islet",
       "short": "Sign Islet",
       "desc": "Sail on, clear the marked hexes and plant. Somebody left a sign there.",
+      "hint": "Plant in the marked hexes. Stand the fallen sign up.",
       "type": "stat",
       "key": "tw_grove_2",
-      "target": 5,
+      "target": 4,
       "trail": "mail",
       "part": "grove",
       "lines": [
@@ -668,26 +741,31 @@
     },
     {
       "id": "tw_grove_3",
+      "radio": true,
       "text": "Plant the mangroves on Kettle Islet",
       "short": "Kettle Islet",
-      "desc": "It lies close by. Clear the marked hexes, plant, and see to the stove.",
+      "desc": "It lies close by. Clear the first marked hex and plant there. Then see to the stove.",
+      "hint": "Plant where the roots clear the ground. Then light the stove.",
       "type": "stat",
       "key": "tw_grove_3",
-      "target": 6,
+      "target": 5,
       "trail": "mail",
       "part": "grove",
       "lines": [
-        "It is only a short way to the next one. He did not get far from those gulls."
+        "It is only a short way to the next one. He did not get far from those gulls.",
+        "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
       ]
     },
     {
       "id": "tw_grove_4",
+      "radio": true,
       "text": "Plant the mangroves on Turtle Islet",
       "short": "Turtle Islet",
-      "desc": "Sail on, clear the marked hexes and plant. Something is caught in a net there.",
+      "desc": "Sail on and plant, hex by hex. The roots clear the next one each time. Something is caught in a net there.",
+      "hint": "Plant on the cleared spots. Then cut the net by the turtle.",
       "type": "stat",
       "key": "tw_grove_4",
-      "target": 6,
+      "target": 4,
       "trail": "mail",
       "part": "grove",
       "lines": [
@@ -696,23 +774,28 @@
     },
     {
       "id": "tw_grove_5",
+      "radio": true,
       "text": "Plant the mangroves on Hat Islet",
       "short": "Hat Islet",
-      "desc": "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind.",
+      "desc": "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind.",
+      "hint": "Fill the cleared spots with trees. Pick up the hat on the islet.",
       "type": "stat",
       "key": "tw_grove_5",
       "target": 7,
       "trail": "mail",
       "part": "grove",
       "lines": [
-        "One islet left. From up here I can see six stakes and one hat."
+        "One islet left. From up here I can see six stakes and one hat.",
+        "Plant the first one and step back. The whole forest wants to help."
       ]
     },
     {
       "id": "tw_grove_quay",
+      "radio": true,
       "text": "Bring Mr. Haddow's hat back to North Quay",
       "short": "The hat",
       "desc": "It belongs on the landing at the quay, by the trees he planted.",
+      "hint": "At North Quay, press {interact} on the landing to hang the hat.",
       "type": "stat",
       "key": "tw_grove_quay",
       "target": 1,
@@ -723,10 +806,15 @@
       ]
     },
     {
+      "hub": 12
+    },
+    {
       "id": "tw_lost_log",
+      "radio": true,
       "text": "Read the ferry's log at the Old Ferry Dock",
       "short": "The ferry's log",
       "desc": "It lies open on the landing. The mail boat comes along.",
+      "hint": "At the Old Ferry Dock, use {interact} by the open book.",
       "type": "stat",
       "key": "tw_lost_log",
       "target": 1,
@@ -738,23 +826,27 @@
     },
     {
       "id": "tw_lost_1",
+      "radio": true,
       "text": "Take a bearing from Red Cape",
       "short": "Bearing: Red Cape",
       "desc": "Sail to the lookout and look through the spyglass. Find the sea mark its note describes.",
+      "hint": "Aim the spyglass at the striped pole with a ball on top.",
       "type": "stat",
       "key": "tw_lost_1",
       "target": 1,
       "trail": "mail",
       "part": "ferry",
       "lines": [
-        "Three people saw her lamp. If we know which way each of them was looking, we know where she was. The first lookout is on Red Cape."
+        "They saw her lamp from three lookouts. Let's take a bearing at each one, starting at Red Cape."
       ]
     },
     {
       "id": "tw_lost_2",
+      "radio": true,
       "text": "Take a bearing from Long Neck",
       "short": "Bearing: Long Neck",
       "desc": "The second lookout. Look for the two white posts out at sea.",
+      "hint": "Aim halfway between the two white posts, low over the water.",
       "type": "stat",
       "key": "tw_lost_2",
       "target": 1,
@@ -766,9 +858,11 @@
     },
     {
       "id": "tw_lost_3",
+      "radio": true,
       "text": "Take a bearing from Gull Head",
       "short": "Bearing: Gull Head",
       "desc": "The last lookout. This note counts in fingers, and the spyglass shows them.",
+      "hint": "Aim two finger widths left of the leaning mast.",
       "type": "stat",
       "key": "tw_lost_3",
       "target": 1,
@@ -780,9 +874,11 @@
     },
     {
       "id": "tw_lost_chart",
+      "radio": true,
       "text": "Mark the crossing on the sea chart",
       "short": "Mark the crossing",
       "desc": "The chart lies at the lookout on Gull Head. Mark the spot where the lines meet.",
+      "hint": "Open the chart at the last lookout. Pick where all three lines cross.",
       "type": "stat",
       "key": "tw_lost_chart",
       "target": 1,
@@ -794,9 +890,11 @@
     },
     {
       "id": "tw_lost_sound",
+      "radio": true,
       "text": "Find the wreck with the sounding line",
       "short": "The sounding line",
       "desc": "Sail into the ring of floats and stop. Lower the line in different places. The shallower, the closer.",
+      "hint": "Stop inside the floats. Press {interact} to check the depth.",
       "type": "stat",
       "key": "tw_lost_sound",
       "target": 1,
@@ -808,9 +906,11 @@
     },
     {
       "id": "tw_lost_raise",
+      "radio": true,
       "text": "Bring up what the Marigold left behind",
       "short": "The Marigold",
       "desc": "Stop over the wreck and look down through the water glass. Three things to lift with the hook.",
+      "hint": "Stop above the wreck. Press {interact} to look through the glass.",
       "type": "stat",
       "key": "tw_lost_raise",
       "target": 3,
@@ -822,9 +922,11 @@
     },
     {
       "id": "tw_lost_home",
+      "radio": true,
       "text": "Hang the Marigold's bell at the Old Ferry Dock",
       "short": "Hang up the bell",
-      "desc": "Bring the bell and the list home to the ferry's own landing.",
+      "desc": "Sail back to the Old Ferry Dock. Hang the ship's bell on its frame.",
+      "hint": "Press {interact} at the bell frame on the ferry landing.",
       "type": "stat",
       "key": "tw_lost_home",
       "target": 1,
@@ -835,16 +937,158 @@
       ]
     },
     {
-      "hub": 12
+      "hubs": "rest"
     },
     {
-      "hubs": "rest"
+      "id": "tw_wind_warn",
+      "radio": true,
+      "text": "Hear the storm warning at the Pan Light",
+      "short": "Storm warning",
+      "desc": "The radio plays a different call. The storm board stands at the foot of the light at your first base.",
+      "hint": "Press {interact} at the storm board below the Pan Light.",
+      "type": "stat",
+      "key": "tw_wind_warn",
+      "target": 1,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "The harbour radio has changed its song, Lumi. This one is short, and it repeats. I looked it up. It means: big wind."
+      ]
+    },
+    {
+      "id": "tw_wind_1",
+      "radio": true,
+      "text": "Make a first island ready for the storm",
+      "short": "The first island",
+      "desc": "Fly to the island you picked on the storm chart. Follow the marker and make everything fast.",
+      "hint": "Fly to the island on your storm chart. Check each marked spot.",
+      "type": "stat",
+      "key": "tw_wind_1",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "The storm is still far out, and it is in no hurry. You choose where to begin. The open islands feel it first."
+      ]
+    },
+    {
+      "id": "tw_wind_2",
+      "radio": true,
+      "text": "Make a second island ready",
+      "short": "The second island",
+      "desc": "The storm board at the Pan Light shows which islands are waiting. Any order will do.",
+      "hint": "The board at the Pan Light shows which islands still need work.",
+      "type": "stat",
+      "key": "tw_wind_2",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "One island ready. The wind has noticed us. It is only saying hello for now."
+      ]
+    },
+    {
+      "id": "tw_wind_3",
+      "radio": true,
+      "text": "Make a third island ready",
+      "short": "The third island",
+      "desc": "Fly to a waiting island. Follow the marker near its pad.",
+      "hint": "Fly to the island on your storm chart. Check each marked spot.",
+      "type": "stat",
+      "key": "tw_wind_3",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "I can see it from up here. It is very large and very slow, like a thought somebody is still having."
+      ]
+    },
+    {
+      "id": "tw_wind_4",
+      "radio": true,
+      "text": "Make a fourth island ready",
+      "short": "The fourth island",
+      "desc": "Fly to a waiting island. Follow the marker near its pad.",
+      "hint": "The board at the Pan Light shows which islands still need work.",
+      "type": "stat",
+      "key": "tw_wind_4",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "The gulls have all sat down. They always know. Two islands left."
+      ]
+    },
+    {
+      "id": "tw_wind_5",
+      "radio": true,
+      "text": "Make the last island ready",
+      "short": "The last island",
+      "desc": "Secure the last island, then fly back to the Pan Light.",
+      "hint": "Fly to the island on your storm chart. Check each marked spot.",
+      "type": "stat",
+      "key": "tw_wind_5",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "One left, Lumi. After that there is nothing more to do, and that is the hard part."
+      ]
+    },
+    {
+      "id": "tw_wind_watch",
+      "radio": true,
+      "text": "Sit out the storm at the Pan Light",
+      "short": "The night at the light",
+      "desc": "Light the lamp from the storm board at its foot. Everything you made fast will hold.",
+      "hint": "At the storm board, light the lamp. Turn its beam toward each cry.",
+      "type": "stat",
+      "key": "tw_wind_watch",
+      "target": 1,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why."
+      ]
+    },
+    {
+      "id": "tw_wind_shore",
+      "radio": true,
+      "text": "Look for what the sea washed up",
+      "short": "After the storm",
+      "desc": "The storm took nothing. It left a few things on the beach. Look where the gulls circle.",
+      "hint": "Walk the beach by your first base. Check under each flock of gulls.",
+      "type": "stat",
+      "key": "tw_wind_shore",
+      "target": 6,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "Good morning. Count the islands, Lumi. I did. They are all still there. The sea has brought something back, too."
+      ]
+    },
+    {
+      "id": "tw_wind_lamp",
+      "radio": true,
+      "text": "Hang Ruth's lantern at the Pan Light",
+      "short": "Ruth's lantern",
+      "desc": "It belongs on the hook of the storm board, at the foot of the light.",
+      "hint": "Press {interact} by the storm board to hang the lantern.",
+      "type": "stat",
+      "key": "tw_wind_lamp",
+      "target": 1,
+      "trail": "mail",
+      "part": "wind",
+      "lines": [
+        "So it was hers. It has been out there all this time. Take it home to the light, Lumi."
+      ]
     },
     {
       "id": "tw_answer",
       "text": "Answer the harbour radio from the signal tower",
       "short": "Answer the harbour radio",
       "desc": "The radio has been calling all this time. Go to the signal tower at your first base and reply.",
+      "hint": "Press {interact} at the signal tower at Saltpan Landing.",
       "type": "flag",
       "key": "tw_harbour_answered",
       "target": 1,
@@ -856,9 +1100,11 @@
     },
     {
       "id": "tw_pct25",
+      "radio": true,
       "text": "Clean 25% of Tidewell",
       "short": "Tidewell to 25%",
       "desc": "Clear the marked hexes. The harbour is answered, so then we can fly to Rime.",
+      "hint": "Clear marked hexes near any base. The crews you leave keep working.",
       "type": "planet_pct",
       "target": 0.25,
       "lines": [
@@ -882,33 +1128,135 @@
       ]
     },
     {
-      "id": "tw_sea20",
-      "text": "Clean 20% of Tidewell",
-      "short": "Tidewell to 20%",
-      "desc": "Clear marked hexes near any base. The crews you leave keep working.",
+      "id": "tw_pct30",
+      "text": "Clean 30% of Tidewell",
+      "short": "Tidewell to 30%",
+      "desc": "Clear marked hexes near any base. Robots at every base help too.",
+      "why": "Clear marked hexes near any base. Robots at every base help too.",
       "type": "planet_pct",
-      "target": 0.2,
+      "target": 0.3,
       "reward": {
-        "cubes": 30000,
+        "cubes": 3000000000,
+        "parts": 300
+      },
+      "pay_least": 50000,
+      "lines": [
+        "The grey is going out of the water. My old harbour charts match it again."
+      ]
+    },
+    {
+      "id": "tw_g_base_5",
+      "text": "Saltpan Landing to level 5",
+      "short": "Saltpan Landing to level 5",
+      "desc": "Upgrade the base at the workbench to open Garden Mode.",
+      "why": "Upgrade the base at the workbench to open Garden Mode.",
+      "type": "hub_level",
+      "target": 5,
+      "reward": {
+        "parts": 90
+      },
+      "lines": [
+        "They left a gap in the rail for a bench. I know just the place."
+      ]
+    },
+    {
+      "id": "tw_g_radio",
+      "text": "Play a song on the base radio",
+      "short": "Play a song on the base radio",
+      "desc": "The harbour towns loved to sing. Put a CD on by the water.",
+      "why": "The harbour towns loved to sing. Put a CD on by the water.",
+      "type": "stat",
+      "key": "radio_plays",
+      "target": 1,
+      "reward": {
+        "parts": 60
+      },
+      "lines": [
+        "A song over water. It carries as far as the next island."
+      ]
+    },
+    {
+      "id": "tw_g_left_4",
+      "text": "Find 4 outer island keepsakes",
+      "short": "Find 4 outer island keepsakes",
+      "desc": "Clear around bases from the Ore Barge onward. Ruth's three things count separately.",
+      "why": "Clear around bases from the Ore Barge onward. Ruth's three things count separately.",
+      "type": "stat",
+      "key": "others_found",
+      "target": 4,
+      "reward": {
+        "parts": 75
+      },
+      "lines": [
+        "The post office is still one teapot short."
+      ]
+    },
+    {
+      "id": "tw_g_animals_6",
+      "text": "Spot 6 kinds of animals",
+      "short": "Spot 6 kinds of animals",
+      "desc": "Gulls on the quay, crabs on the shore, the rest from the mail boat.",
+      "why": "Gulls on the quay, crabs on the shore, the rest from the mail boat.",
+      "type": "stat",
+      "key": "animals_spotted",
+      "target": 6,
+      "trail": "mail",
+      "reward": {
+        "parts": 75
+      },
+      "lines": [
+        "The gulls came back first. They always say so."
+      ]
+    },
+    {
+      "id": "tw_sea20",
+      "text": "Clean 40% of Tidewell",
+      "short": "Tidewell to 40%",
+      "desc": "Clear marked hexes near any base. The crews you leave keep working.",
+      "why": "Clear marked hexes near any base. The crews you leave keep working.",
+      "type": "planet_pct",
+      "target": 0.4,
+      "reward": {
+        "cubes": 4000000000,
         "parts": 150
       },
+      "pay_least": 75000,
       "lines": [
         "The mangrove roots are holding the mud, the way the radio said they would."
       ]
     },
     {
-      "id": "tw_pct30",
-      "text": "Clean 30% of Tidewell",
-      "short": "Tidewell to 30%",
-      "type": "planet_pct",
-      "target": 0.3,
+      "id": "tw_g_dredgers_6",
+      "text": "Run six Dredgers",
+      "short": "Run six Dredgers",
+      "desc": "Build Dredgers at the Bot Bay. Spread them across the islands.",
+      "why": "Build Dredgers at the Bot Bay. Spread them across the islands.",
+      "type": "robot",
+      "key": "dredger",
+      "target": 6,
       "reward": {
-        "cubes": 50000,
-        "parts": 300
+        "parts": 100
       },
-      "desc": "Clear marked hexes near any base. Robots at every base help too.",
       "lines": [
-        "The grey is going out of the water. My old harbour charts match it again."
+        "Two Dredgers met under the barge. Both backed up to let the other through."
+      ]
+    },
+    {
+      "id": "tw_g_catches_3",
+      "text": "Put 3 odd catches on the shelf",
+      "short": "Put 3 odd catches on the shelf",
+      "desc": "A Dredger holds up what it fished out. Take it with {interact}.",
+      "why": "A Dredger holds up what it fished out. Take it with {interact}.",
+      "type": "stat",
+      "key": "tw_catches",
+      "target": 3,
+      "trail": "mail",
+      "part": "nowhere",
+      "reward": {
+        "parts": 100
+      },
+      "lines": [
+        "A Dredger never keeps what it finds. It wants you to have it."
       ]
     },
     {
@@ -916,14 +1264,115 @@
       "text": "Clean 50% of Tidewell",
       "short": "Tidewell to 50%",
       "desc": "Keep a crew and a Dredger at every base.",
+      "why": "Keep a crew and a Dredger at every base.",
       "type": "planet_pct",
       "target": 0.5,
       "reward": {
-        "cubes": 80000,
+        "cubes": 5000000000,
         "parts": 300
       },
+      "pay_least": 100000,
       "lines": [
         "Half of Tidewell, Lumi. There are fish under every pier now, and something bigger past the reef."
+      ]
+    },
+    {
+      "id": "tw_g_decor_10",
+      "text": "Place 10 decorations",
+      "short": "Place 10 decorations",
+      "desc": "Open Garden Mode with Juno. Put a bench by the sea.",
+      "why": "Open Garden Mode with Juno. Put a bench by the sea.",
+      "type": "stat",
+      "key": "decor_placed",
+      "target": 10,
+      "reward": {
+        "parts": 50
+      },
+      "lines": [
+        "The next ferry is years late. Give the passengers a seat."
+      ]
+    },
+    {
+      "id": "tw_g_photos_4",
+      "text": "Photograph 4 kinds of animals",
+      "short": "Photograph 4 kinds of animals",
+      "desc": "Photo Mode is with Juno. The crabs only pose sideways.",
+      "why": "Photo Mode is with Juno. The crabs only pose sideways.",
+      "type": "stat",
+      "key": "animal_photos",
+      "target": 4,
+      "trail": "mail",
+      "reward": {
+        "parts": 80
+      },
+      "lines": [
+        "Send me one of a crab. I never saw one from here."
+      ]
+    },
+    {
+      "id": "tw_g_pct60",
+      "text": "Clean 60% of Tidewell",
+      "short": "Tidewell to 60%",
+      "desc": "Send a Dredger to a base with water left to clear.",
+      "why": "Send a Dredger to a base with water left to clear.",
+      "type": "planet_pct",
+      "target": 0.6,
+      "reward": {
+        "cubes": 6000000000,
+        "parts": 350
+      },
+      "pay_least": 120000,
+      "lines": [
+        "I can see the shadow of the ferry on the sand below."
+      ]
+    },
+    {
+      "id": "tw_g_crew_25",
+      "text": "Grow the crew to 25 robots",
+      "short": "Grow the crew to 25 robots",
+      "desc": "Build at any Bot Bay. Robots on every island count.",
+      "why": "Build at any Bot Bay. Robots on every island count.",
+      "type": "robot",
+      "key": "any",
+      "target": 25,
+      "reward": {
+        "parts": 150
+      },
+      "lines": [
+        "Two per island, and one to take the mail."
+      ]
+    },
+    {
+      "id": "tw_g_dredger_mk",
+      "text": "Upgrade the Dredger to Mk II",
+      "short": "Upgrade the Dredger to Mk II",
+      "desc": "Bot Bay, Models. One upgrade helps every Dredger on this sea.",
+      "why": "Bot Bay, Models. One upgrade helps every Dredger on this sea.",
+      "type": "tier",
+      "key": "dredger",
+      "target": 1,
+      "reward": {
+        "parts": 150
+      },
+      "lines": [
+        "One set of plans, and the whole fleet feels it."
+      ]
+    },
+    {
+      "id": "tw_g_pct70",
+      "text": "Clean 70% of Tidewell",
+      "short": "Tidewell to 70%",
+      "desc": "Check the map for dirty hexes beyond the piers.",
+      "why": "Check the map for dirty hexes beyond the piers.",
+      "type": "planet_pct",
+      "target": 0.7,
+      "reward": {
+        "cubes": 7000000000,
+        "parts": 350
+      },
+      "pay_least": 140000,
+      "lines": [
+        "The terns are back. I had to count the lights twice."
       ]
     },
     {
@@ -931,28 +1380,115 @@
       "text": "Clean 75% of Tidewell",
       "short": "Tidewell to 75%",
       "desc": "Follow the marker to the trash that is left. Most of it is in deep water.",
+      "why": "Follow the marker to the trash that is left. Most of it is in deep water.",
       "type": "planet_pct",
       "target": 0.75,
       "reward": {
-        "cubes": 120000,
+        "cubes": 8000000000,
         "parts": 400
       },
+      "pay_least": 150000,
+      "radio": true,
+      "radio_at": [
+        0.53,
+        0.61,
+        0.69
+      ],
       "lines": [
+        "Five little islands for the mangroves. They fit in one of my pictures now.",
+        "Have you seen a line of tern chicks, Lumi? The last one has to run.",
         "Pim wrote that you could see a green sea from the hill. You can see it again."
+      ]
+    },
+    {
+      "id": "tw_g_left_9",
+      "text": "Find 9 outer island keepsakes",
+      "short": "Find 9 outer island keepsakes",
+      "desc": "Clear near the bases from Coral Reach to Far Rig. Each island hides two keepsakes.",
+      "why": "Clear near the bases from Coral Reach to Far Rig. Each island hides two keepsakes.",
+      "type": "stat",
+      "key": "others_found",
+      "target": 9,
+      "reward": {
+        "parts": 125
+      },
+      "lines": [
+        "A ticket punch and half a tuba. What a trip that must have been."
+      ]
+    },
+    {
+      "id": "tw_g_catches_7",
+      "text": "Put 7 odd catches on the shelf",
+      "short": "Put 7 odd catches on the shelf",
+      "desc": "Stay near the Dredgers while they work. They look round for you.",
+      "why": "Stay near the Dredgers while they work. They look round for you.",
+      "type": "stat",
+      "key": "tw_catches",
+      "target": 7,
+      "trail": "mail",
+      "part": "nowhere",
+      "reward": {
+        "parts": 150
+      },
+      "lines": [
+        "That shelf is getting better than most museums."
+      ]
+    },
+    {
+      "id": "tw_g_pct90",
+      "text": "Clean 90% of Tidewell",
+      "short": "Tidewell to 90%",
+      "desc": "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime.",
+      "why": "To restore Tidewell past 75%, get the Cryo Beacon at 25% on Rime.",
+      "type": "planet_pct",
+      "target": 0.9,
+      "reward": {
+        "cubes": 10000000000,
+        "parts": 500
+      },
+      "pay_least": 200000,
+      "lines": [
+        "At low tide I can read the names on the hulls."
+      ]
+    },
+    {
+      "id": "tw_g_robot_part",
+      "text": "Fit a part to one of your robots",
+      "short": "Fit a part in the Locker",
+      "desc": "Choose Robots in the Locker. Try the Bobble Plant on a Dredger.",
+      "why": "Choose Robots in the Locker. Try the Bobble Plant on a Dredger.",
+      "type": "stat",
+      "key": "builder_parts_fitted",
+      "target": 1,
+      "reward": {
+        "parts": 120
+      },
+      "lines": [
+        "I'd tie that on. It's windy out there."
       ]
     },
     {
       "id": "tw_sea100",
       "text": "Clean 100% of Tidewell",
       "short": "Tidewell to 100%",
-      "desc": "Clear every last hex. Then watch the tide come in.",
+      "desc": "To finish restoring Tidewell, get the Heat Core at 25% on Anvil.",
+      "why": "To finish restoring Tidewell, get the Heat Core at 25% on Anvil.",
       "type": "planet_pct",
       "target": 1.0,
       "reward": {
-        "cubes": 200000,
+        "cubes": 12000000000,
         "parts": 600
       },
+      "pay_least": 400000,
+      "radio": true,
+      "radio_at": [
+        0.79,
+        0.87,
+        0.96
+      ],
       "lines": [
+        "Three lookouts for one ferry. They must have kept watch for days.",
+        "The nest boxes under the Tern Light are just the right size for a nap.",
         "Nearly there. I want to see what this sea looks like with nothing left in it."
       ]
     }

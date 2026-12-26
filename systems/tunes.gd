@@ -7,7 +7,7 @@ extends RefCounted
 ## - A song whose file is missing is skipped everywhere, so new MP3s can be dropped in by id.
 ## - Songs with unlock "start" are owned at once. CDs come from rubble, treasure or a curiosity.
 ##   Owned CDs live in GameState.flags.songs.found, in discovery order.
-## - The first CD starts the owned-song shuffle. Sunbaked travels with Lumi. Other CDs
+## - The first CD starts the owned-song shuffle. Its song travels with Lumi. Other CDs
 ##   play on the yard's CD player, or anywhere after Glim's Music upgrade.
 
 const PATH: String = "res://data/songs.json"
@@ -378,6 +378,10 @@ static func secret_source(id: String) -> String:
 			return TranslationServer.translate("The Last Jukebox")
 		"egg_lost_cat":
 			return TranslationServer.translate("Lost: Biscuit")
+		"race_oc_chase":
+			return TranslationServer.translate("Sandstorm Run")
+		"race_tw_grand":
+			return TranslationServer.translate("Grand Regatta")
 	return ""
 
 
@@ -386,7 +390,7 @@ static func secret_hint(id: String) -> String:
 		return ""
 	var flag := str(song(id)["secret"])
 	if secret_earned(id):
-		return TranslationServer.translate("To get this CD, first find Sunbaked by the landing pad.") if not first_cd_found() else ""
+		return TranslationServer.translate("To get this CD, first find %s by the landing pad.") % TranslationServer.translate(title(first_cd_id())) if not first_cd_found() else ""
 	match flag:
 		"jukebox_encore":
 			if bool(GameState.flags.get("egg_jukebox", false)):
@@ -397,6 +401,10 @@ static func secret_hint(id: String) -> String:
 			if posters >= 3:
 				return TranslationServer.translate("Find Biscuit and pet him.")
 			return TranslationServer.translate("Read the lost cat posters in Old Town (%d/3).") % posters
+		"race_oc_chase":
+			return TranslationServer.translate("Win the race Sandstorm Run on Ochre.")
+		"race_tw_grand":
+			return TranslationServer.translate("Win the race Grand Regatta on Tidewell.")
 	return ""
 
 
@@ -539,11 +547,12 @@ static func held() -> Array:
 	return st_["scratched"]
 
 
-## A permanent unlock (including another planet's library) frees up its old case slots.
+## A permanent unlock (including another planet's library) frees up its old case slots. So does a song that became
+## a prize since: an older save's scratched copy of it could never be played and kept its slot for good.
 static func _drop_owned_previews() -> void:
 	var case: Array = held()
 	for i: int in range(case.size() - 1, -1, -1):
-		if is_found(str(case[i])):
+		if is_found(str(case[i])) or is_secret(str(case[i])):
 			case.remove_at(i)
 
 
@@ -593,7 +602,7 @@ static func play_count(id: String) -> int:
 
 ## Muting either slider must not silently spend the only listen.
 static func scratch_muted() -> bool:
-	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.music_volume <= 0.0001 \
+	return not Audio.music_enabled or Settings.master_volume <= 0.0001 or Settings.songs_volume <= 0.0001 \
 		or no_sound_device(AudioServer.get_driver_name(), DisplayServer.get_name())
 
 
@@ -684,9 +693,18 @@ static func first_cd_cfg() -> Dictionary:
 	return v if v is Dictionary else {}
 
 
+## This save's first CD: the one Lumi found (flags.songs.first_id; none noted: a save from when it
+## was "old_song"), else the one waiting for him.
+static func first_cd_song() -> String:
+	var c: Dictionary = first_cd_cfg()
+	if bool(st().get("first_cd", false)):
+		return str(st().get("first_id", c.get("old_song", c.get("song", ""))))
+	return str(c.get("song", ""))
+
+
 ## The first CD's song ("" when there is none or its file is missing: then nothing is gated).
 static func first_cd_id() -> String:
-	var id: String = str(first_cd_cfg().get("song", ""))
+	var id: String = first_cd_song()
 	return id if id != "" and has_file(id) else ""
 
 
@@ -706,7 +724,7 @@ static func radio_open() -> bool:
 
 
 ## The CD left in the landing deck's radio ("" when its file is missing). It plays at that radio
-## before any CD is found and is never granted: the collection gets it when its own CD turns up.
+## before any CD is found. It is the main theme, which every collection holds from the start.
 static func radio_disc() -> String:
 	var id: String = str(cfg().get("radio_disc", ""))
 	return id if id != "" and has_file(id) else ""
@@ -726,10 +744,11 @@ static func find_first_cd() -> bool:
 	if id == "" or bool(st().get("first_cd", false)):
 		return false
 	st()["first_cd"] = true
+	st()["first_id"] = id
 	Once.take("toast_first_cd")
 	grant(id, true)
 	_first_disc_bonus()
-	print("[tunes] first CD found: %s" % id)
+	print("[tunes] first CD found at %.1f min: %s" % [float(GameState.stats.get("time_played", 0.0)) / 60.0, id])
 	var d: Node = director()
 	if d:
 		d.call("play_now", id)
@@ -738,7 +757,7 @@ static func find_first_cd() -> bool:
 
 
 ## One disc, two tracks. The extra track joins the shuffle without counting as
-## another pickup or interrupting Sunbaked. Apply it to existing collections too.
+## another pickup or interrupting the first song. Apply it to existing collections too.
 static func _first_disc_bonus() -> void:
 	var bonus := str(first_cd_cfg().get("bonus_track", ""))
 	if bonus.is_empty() or not first_cd_found() or is_secret(bonus) or not has_file(bonus):
@@ -908,6 +927,12 @@ static func glim_music() -> bool:
 
 static func director() -> Node:
 	return Audio.get_node_or_null("TunesDirector")
+
+
+## A song is really heard. One picked at the CD player goes on without a sound when Lumi is far from it.
+static func heard() -> bool:
+	var d: Node = director()
+	return now_playing() != "" and (str(d.get("context")) != "play" or bool(d.call("on_air")))
 
 
 ## The owned song audible now ("" in a gap, under the synth score, or when nothing plays).

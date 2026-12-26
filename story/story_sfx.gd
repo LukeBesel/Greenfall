@@ -30,6 +30,7 @@ static func ensure() -> void:
 	_reg("phone_ring", [_ring()])
 	_reg("arcade", [_arcade(0), _arcade(1)])
 	_reg("tv_static", [_static(rng)])
+	_reg("tine", [_tine()])
 
 
 static var _box: AudioStreamWAV
@@ -170,6 +171,15 @@ static func _static(rng: RandomNumberGenerator) -> PackedFloat32Array:
 	return b
 
 
+## One note of the music box (C5), for what only knows the start of the tune (story/odd_bales.gd).
+static func _tine() -> PackedFloat32Array:
+	var b := _buf(0.9)
+	for i: int in b.size():
+		var t: float = float(i) / RATE
+		b[i] = (sin(TAU * 523.25 * t) * exp(-t * 4.0) + 0.3 * sin(TAU * 1046.5 * t) * exp(-t * 7.0) + 0.12 * sin(TAU * 2825.0 * t) * exp(-t * 16.0)) * 0.24
+	return b
+
+
 ## Music box: plucked tines (fundamental + inharmonic partials), long decay, gentle tempo.
 static func _music_box() -> PackedFloat32Array:
 	var beat: float = 0.3
@@ -262,9 +272,10 @@ static func vision_bed(id: String) -> AudioStreamWAV:
 ## A recording of an old TV, looping, when there is one (data/sound_files.json): "tv_hiss" for its
 ## static, "tv_bed_<scene>" for a vision's background. Null: the made one plays.
 static func vision_recording(id: String) -> AudioStream:
-	if not Audio.has_sound(id):
+	var takes: Array = Audio.streams_of(id)
+	if takes.is_empty():
 		return null
-	var st: AudioStream = Audio.streams_of(id)[0]
+	var st: AudioStream = takes[0]
 	if st is AudioStreamOggVorbis:
 		(st as AudioStreamOggVorbis).loop = true
 	elif st is AudioStreamWAV:

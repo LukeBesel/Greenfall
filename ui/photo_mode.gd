@@ -116,7 +116,7 @@ func block_reason(from_menu: bool = false) -> String:
 		return "locked"  # [camp3] photo mode comes with Blink, the camera bot (a Build-tab build)
 	if world == null or world.get("patch") == null:
 		return "unavailable"
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return tr("Photo mode opens again after you land.")
 	var intro: Variant = world.get("intro")
 	if intro is Node and (intro as Node).has_method("busy") and bool((intro as Node).call("busy")):
@@ -130,7 +130,7 @@ func block_reason(from_menu: bool = false) -> String:
 		if get_tree().paused or (world.has_method("any_screen_open") and bool(world.call("any_screen_open"))):
 			return "modal"  # the map, the radio: one screen at a time
 		var cam: Variant = world.get("cam")
-		if cam is Object and not bool((cam as Object).get("input_enabled")):
+		if cam is Object and (cam as Object).get("input_enabled") != true:
 			return tr("Photo mode opens again after this scene.")
 	return ""
 
@@ -163,6 +163,10 @@ func open(_from_menu: bool = false) -> void:
 		add_child(_poser)
 		_poser.attach(model)
 		_snap["model_yaw"] = model.rotation.y
+		# The follow camera hides him when a wall presses it up against him, and so does the lens
+		# view. The game then stops, and he was missing from every photo.
+		_snap["model_shown"] = model.visible
+		model.visible = true
 	_build_view()
 	_build_ui()
 	_c_yaw = _t_yaw
@@ -193,6 +197,8 @@ func close() -> void:
 	var tree: SceneTree = get_tree()
 	tree.root.disable_3d = _snap.get("disable_3d", false)
 	if _poser:
+		if is_instance_valid(_poser.model):
+			_poser.model.visible = _snap.get("model_shown", true)  # the camera shows him again itself
 		_poser.restore()
 		_poser.queue_free()
 		_poser = null
@@ -215,7 +221,7 @@ func close() -> void:
 		_ui = null
 	_panel = null
 	tree.paused = _snap.get("paused", false)
-	Input.mouse_mode = _snap.get("mouse", Input.MOUSE_MODE_VISIBLE)
+	InputGuard.give_back(_snap.get("mouse", Input.MOUSE_MODE_VISIBLE))
 	if world and world.has_method("_on_modal_closed") and not tree.paused:
 		world.call("_on_modal_closed")
 	Audio.play("click", 0.9, -8.0)
@@ -293,6 +299,7 @@ func _base_size() -> Vector2i:
 
 
 func _build_view() -> void:
+	_dragging = false  # closed with the button still down: a closed photo mode does not hear its release
 	var root: Window = get_tree().root
 	_bg = CanvasLayer.new()
 	_bg.layer = -100
@@ -606,56 +613,43 @@ func _patch_yaw(patch: Node3D) -> float:
 	return atan2(z.x, z.z)
 
 
-func _pad() -> int:
-	var pads: Array[int] = Input.get_connected_joypads()
-	if Settings.last_pad_device in pads:
-		return Settings.last_pad_device
-	return pads[0] if not pads.is_empty() else -1
-
-
-func _axis(pad: int, a: JoyAxis) -> float:
-	if pad < 0:
+## Two opposite move controls as one number. The arrow keys, which walk the open panel, do not count.
+func _letters_axis(minus: String, plus: String) -> float:
+	var panel_open: bool = not (_panel == null or _panel.collapsed or _ui_hidden)
+	if panel_open and (Input.is_physical_key_pressed(KEY_LEFT) or Input.is_physical_key_pressed(KEY_RIGHT) \
+			or Input.is_physical_key_pressed(KEY_UP) or Input.is_physical_key_pressed(KEY_DOWN)):
 		return 0.0
-	var v: float = Input.get_joy_axis(pad, a)
-	return 0.0 if absf(v) < 0.15 else (v - signf(v) * 0.15) / 0.85
-
-
-func _key(k: Key) -> float:
-	return 1.0 if Input.is_physical_key_pressed(k) else 0.0
+	return Input.get_axis(minus, plus)
 
 
 func _poll_input(delta: float) -> void:
-	var pad: int = _pad()
+	if InputGuard.behind():
+		return  # a controller goes on sending behind another window
 	var free: bool = int(values["cam_mode"]) == 1
+	var on_pad: bool = Settings.last_input_pad
 	var panel_off: bool = _panel == null or _panel.collapsed or _ui_hidden
-	var fast: float = 2.5 if Input.is_physical_key_pressed(KEY_SHIFT) else 1.0
-	var inv: float = -1.0 if Settings.invert_y else 1.0
-	# Look / orbit: right stick always; left stick too when the panel isn't using it.
-	var look := Vector2(_axis(pad, JOY_AXIS_RIGHT_X), _axis(pad, JOY_AXIS_RIGHT_Y) * inv)
+	var fast: float = 2.5 if Input.is_action_pressed("photo_fast") else 1.0
+	var signs: Vector2 = SphereInput.look_signs() * Settings.stick_sensitivity
+	# Look / orbit: the look stick always; the move controls too when the panel isn't using them.
+	var look := Input.get_vector("look_left", "look_right", "look_up", "look_down") * signs
 	var move := Vector2.ZERO
-	if panel_off:
-		var ls := Vector2(_axis(pad, JOY_AXIS_LEFT_X), _axis(pad, JOY_AXIS_LEFT_Y))
+	if panel_off or not on_pad:  # a controller walks the open panel with these, a keyboard does not
+		var by := Vector2(_letters_axis("move_left", "move_right"), _letters_axis("move_forward", "move_back"))
 		if free:
-			move += ls
+			move += by
+		elif on_pad:
+			look += by * signs
 		else:
-			look += ls * Vector2(1.0, inv)
-	var kx: float = _key(KEY_D) - _key(KEY_A)
-	var ky: float = _key(KEY_S) - _key(KEY_W)
-	if free:
-		move += Vector2(kx, ky)
-	else:
-		look += Vector2(kx, -ky * 0.7)
+			look += Vector2(by.x, -by.y * 0.7)
 	_t_yaw -= look.x * 1.9 * delta
 	_t_pitch -= look.y * 1.3 * delta
-	var trig: float = _axis(pad, JOY_AXIS_TRIGGER_RIGHT) - _axis(pad, JOY_AXIS_TRIGGER_LEFT)
-	var up: float = _key(KEY_R) - _key(KEY_F)
-	var roll: float = _key(KEY_E) - _key(KEY_Q)
-	var zoom: float = _key(KEY_X) - _key(KEY_Z)
-	if pad >= 0:
-		zoom += (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_RIGHT_SHOULDER) else 0.0) - (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_LEFT_SHOULDER) else 0.0)
-		if panel_off:
-			up += (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_UP) else 0.0) - (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_DOWN) else 0.0)
-			roll += (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_RIGHT) else 0.0) - (1.0 if Input.is_joy_button_pressed(pad, JOY_BUTTON_DPAD_LEFT) else 0.0)
+	var trig: float = Input.get_axis("photo_farther", "photo_closer")
+	var zoom: float = Input.get_axis("photo_narrow", "photo_wide")
+	var up: float = 0.0
+	var roll: float = 0.0
+	if panel_off or not on_pad:
+		up = Input.get_axis("photo_down", "photo_up")
+		roll = Input.get_axis("photo_roll_left", "photo_roll_right")
 	var changed: Array[String] = []
 	if free:
 		var b := Basis(Vector3.UP, _t_yaw)
@@ -754,59 +748,51 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event is InputEventKey and (event as InputEventKey).pressed and not (event as InputEventKey).echo:
-		var k: Key = (event as InputEventKey).physical_keycode
-		if _ui_hidden and k != KEY_C:
+	var pad: bool = Settings.is_pad_event(event)
+	if not pad and not event is InputEventKey:
+		return
+	if _ui_hidden:  # any press brings the interface back, except the one that takes the photo
+		var pressed: bool = event.is_pressed() and not event.is_echo() and not event is InputEventJoypadMotion
+		if pressed and (pad or not Settings.just_pressed(event, "photo_take")):
 			_set_ui_hidden(false)
 			get_viewport().set_input_as_handled()
 			return
-		match k:
-			KEY_TAB:
-				_panel.set_collapsed(not _panel.collapsed)
-			KEY_H:
-				_set_ui_hidden(true)
-			KEY_C:
-				capture()
-			_:
-				if event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
-					close()
-				else:
-					return
-		get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
-		var b: JoyButton = (event as InputEventJoypadButton).button_index
-		if _ui_hidden:
-			_set_ui_hidden(false)
-			get_viewport().set_input_as_handled()
-			return
-		match b:
-			JOY_BUTTON_Y:
-				_panel.set_collapsed(not _panel.collapsed)
-			JOY_BUTTON_X:
-				capture()
-			JOY_BUTTON_BACK:
-				set_value("cam_mode", 1 - int(values["cam_mode"]))
-				_panel.refresh("cam_mode")
-			JOY_BUTTON_RIGHT_STICK:
-				reset_camera()
-			JOY_BUTTON_A:
-				if _panel.collapsed:
-					capture()
-				else:
-					return
-			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT:
-				if _panel.collapsed or b == JOY_BUTTON_LEFT_SHOULDER or b == JOY_BUTTON_RIGHT_SHOULDER:
-					pass  # polled in _poll_input
-				elif get_viewport().gui_get_focus_owner() == null:
-					_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
-				else:
-					return
-			_:
-				if event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
-					close()
-				else:
-					return
-		get_viewport().set_input_as_handled()
+	if Settings.just_pressed(event, "photo_panel"):
+		_panel.set_collapsed(not _panel.collapsed)
+	elif Settings.just_pressed(event, "photo_hide"):
+		_set_ui_hidden(true)
+	elif Settings.just_pressed(event, "photo_take"):
+		capture()
+	elif Settings.just_pressed(event, "photo_free"):
+		set_value("cam_mode", 1 - int(values["cam_mode"]))
+		_panel.refresh("cam_mode")
+	elif Settings.just_pressed(event, "photo_reset"):
+		reset_camera()
+	elif pad and _panel.collapsed and Settings.just_pressed(event, "ui_accept"):
+		capture()
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel") \
+			or (MenuNav.opener(event, "open_juno") and not Settings.PHOTO.any(func(a: String) -> bool: return event.is_action(a))):
+		close()  # (not from a button that also moves the camera, when the player put Juno on one)
+	elif pad and event.is_pressed() and not _panel.collapsed and get_viewport().gui_get_focus_owner() == null \
+			and ["ui_up", "ui_down", "ui_left", "ui_right"].any(func(a: String) -> bool: return event.is_action(a)):
+		_panel.focus_first()  # a drag with the mouse let it go: the D-pad was dead until Y twice
+	elif not (pad and _polled(event)):
+		return
+	get_viewport().set_input_as_handled()
+
+
+## A controller button _poll_input reads: the panel must not act on it too. With the panel open the
+## D-pad is the panel's.
+func _polled(event: InputEvent) -> bool:
+	if event is InputEventJoypadMotion or not event.is_pressed():
+		return false
+	for action: String in ["photo_narrow", "photo_wide", "photo_closer", "photo_farther"]:
+		if event.is_action(action):
+			return true
+	for action: String in ["photo_up", "photo_down", "photo_roll_left", "photo_roll_right"]:
+		if event.is_action(action):
+			return _panel.collapsed
+	return false
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -838,11 +824,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+## The button let go in another window: its release never comes here, and back in the game the camera
+## turned with every move of the mouse until a click.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_dragging = false
+
+
 ## [hud2] How far a mouse drag turns the photo camera (yaw, pitch in radians), read like the play
 ## camera's look (SphereInput.mouse_look): screen pixels, so a drag turns the same in a window, full
 ## screen and at any UI scale (event.relative shrinks as the interface scale grows).
 static func drag_turn(mm: InputEventMouseMotion) -> Vector2:
-	return SphereInput.mouse_look(mm, -1.0 if Settings.invert_y else 1.0) * Settings.mouse_sensitivity * 1.2
+	var signs: Vector2 = SphereInput.look_signs()
+	return SphereInput.mouse_look(mm, signs.y, signs.x) * Settings.mouse_sensitivity * 1.2
 
 
 func _set_ui_hidden(h: bool) -> void:
@@ -869,20 +863,20 @@ func camera() -> Camera3D:
 
 
 func capture() -> String:
-	if not is_open or _capturing or _sv == null:
+	if not is_open or _capturing or not is_instance_valid(_sv):
 		return ""
 	_capturing = true
+	var view: int = _sv.get_instance_id()
 	var mult: int = 2 if int(values["res"]) == 1 else 1
 	var base: Vector2i = _base_size()
 	if mult != 1:
 		_sv.size = base * mult
 		for i: int in 8:  # let TAA / reprojection settle at the new size
 			await _frame()
-			if not is_open:
+			if not _same_view(view):
 				return ""
 	await _frame()
-	if not is_open or _sv == null:
-		_capturing = false
+	if not _same_view(view):
 		return ""
 	var img: Image = null if DisplayServer.get_name() == "headless" else _sv.get_texture().get_image()
 	if mult != 1:
@@ -906,14 +900,26 @@ func capture() -> String:
 		img.save_png(dst.path_join(abs_path.get_file()))
 	print("[photo] saved %s (%dx%d)" % [abs_path, img.get_width(), img.get_height()])
 	Audio.play("click", 0.55, -4.0)
+	_shutter_flash()
+	toast(tr("Saved  %s  (%dx%d)") % [abs_path, img.get_width(), img.get_height()])
+	captured.emit(abs_path)
+	return abs_path
+
+
+func _shutter_flash() -> void:
+	if Settings.calm_light():
+		return
 	if _flash:
 		_flash.color.a = 0.18
 		create_tween().tween_property(_flash, "color:a", 0.0, 0.35)
 	if _panel:
 		_panel.flash_capture()
-	toast(tr("Saved  %s  (%dx%d)") % [abs_path, img.get_width(), img.get_height()])
-	captured.emit(abs_path)
-	return abs_path
+
+
+## A close and another open can happen within the same frame. The new shot owns its own lock.
+func _same_view(view: int) -> bool:
+	return is_open and is_instance_valid(_sv) and _sv.get_instance_id() == view \
+		and _sv.is_inside_tree() and not _sv.is_queued_for_deletion()
 
 
 func _frame() -> void:

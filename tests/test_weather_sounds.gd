@@ -212,3 +212,14 @@ func test_a_pause_holds_it_where_it_is() -> void:
 	assert_false((_players(ws)[0] as AudioStreamPlayer).stream_paused)
 	ws._process(0.25)
 	assert_gt(float(ws._voices[0]["cur"]), was)
+
+
+func test_a_spell_without_a_loop_of_its_own_borrows_one() -> void:
+	for spell: String in WeatherSounds.SAME_AS:
+		var loop: String = WeatherSounds.SAME_AS[spell]
+		assert_has(LOOPS, loop, spell)
+		assert_false(Audio.has_sound("weather_" + spell), spell + " has its own now: drop it from SAME_AS")
+	var ws := _start("anvil")
+	_weather.spell = "clear_wind"
+	_weather.strength = 1.0
+	assert_eq(ws.wanted(), {"weather_clean_wind": 1.0})

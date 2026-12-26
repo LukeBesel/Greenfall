@@ -30,6 +30,8 @@ static func hidden(list_key: String, id: String) -> bool:
 static func codex_hidden(key: String) -> bool:
 	if not on():
 		return false
+	if key.begins_with("animals:") and planet_closed(str(FaunaRules.def(key.trim_prefix("animals:")).get("planet", ""))):
+		return true  # an animal of a closed planet's own
 	var hide: Array = Homeward.closed_cfg().get("hide_codex", [])
 	return key in hide or key.get_slice(":", 0) in hide
 

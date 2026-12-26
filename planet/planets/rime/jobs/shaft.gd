@@ -77,7 +77,8 @@ func lay_out() -> void:
 	_o.global_transform = b.global_transform * Transform3D(Basis(Vector3.UP, atan2(way.x, way.z)), _middle(b))
 	make_room(_lever_at(), 3.2)
 	_build_hole()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_stand()
 	_warm = 1.0 if all_done() else 0.0
 	_show_warm()
@@ -361,14 +362,14 @@ func _let_go() -> void:
 	Audio.loop("ri_shaft_winch", 0.0)
 	if all_done():
 		rules.y = float(step["bottom"])  # it was left down there
+		_warm = 1.0  # also when the map cut the last ride short
 	_save()
 	_hold(false)
 	if is_instance_valid(_set):
 		_set.visible = false
 	if is_instance_valid(_dark):
 		_dark.color.a = 0.0
-	if is_inside_tree() and _mine(get_viewport().get_camera_3d()) and is_instance_valid(_was):
-		_was.make_current()
+	_give_view_back()
 	if is_instance_valid(_lever):
 		_lever.rotation.x = -0.5
 		_show_warm()
@@ -376,6 +377,13 @@ func _let_go() -> void:
 
 func _mine(c: Camera3D) -> bool:
 	return c != null and (c == _view or is_instance_valid(_set) and c == _set.cam)
+
+
+## Also after he has let go: the map or a film that opened over the shaft let go of the lamp, and when it closes it
+## gives the screen back to the view it found, the one down there. Nothing but black was left of the game.
+func _give_view_back() -> void:
+	if is_inside_tree() and _mine(get_viewport().get_camera_3d()) and is_instance_valid(_was):
+		_was.make_current()
 
 
 func _exit_tree() -> void:
@@ -395,6 +403,7 @@ func _reads() -> Array:
 
 func _process(delta: float) -> void:
 	if mode == AWAY or rules == null:
+		_give_view_back()
 		if _glow != null and _glow.visible:
 			_t += delta
 			if _t > 1.0:  # the base's own lamps take over once it is awake

@@ -103,8 +103,7 @@ func lay_out() -> void:
 	_root.global_transform = base().global_transform.orthonormalized()
 	_build_house()
 	_build_shaft()
-	await get_tree().process_frame
-	if not is_instance_valid(base()):
+	if not await _base_frame():
 		return
 	_build_loads()
 	for v: Vector2 in [SHELTER, Vector2(CAGE_X, LANDING_Z + 2.4), Vector2(TUB[0], TUB[1]), Vector2(CRATE[0], CRATE[1]), Vector2(BENCH[0], BENCH[1])]:
@@ -718,6 +717,9 @@ func _process(delta: float) -> void:
 
 ## Coming home to the base: the shaft bell says so, once.
 func _look_round() -> void:
+	if not is_instance_valid(base()):
+		_near = false  # the yard was put away before the job was: nothing here to hear or to hold
+		return
 	var d: float = lumi().global_position.distance_to(_root.to_global(_at(0.0, SHAFT_Z)))
 	_near = d < FAR_M
 	if d > FAR_M + 20.0:

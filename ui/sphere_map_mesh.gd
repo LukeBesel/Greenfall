@@ -17,7 +17,8 @@ static func snapshot(shell: SphereShell) -> Image:
 	return (shell.get("_img_a") as Image).duplicate() as Image
 
 
-## Survey colour of a big hex from its shares (colour-blind palette aware via UITheme).
+## Survey colour of a big hex from its shares (colour-blind palette aware via UITheme). Its alpha is
+## not drawn: it is the share that is not trash, for the hologram's hatch (hologram.gdshader).
 static func survey_color(s: Color) -> Color:
 	var junk: Color = UITheme.globe_state_color(PlanetData.State.JUNK, GlobeView.COLORS[PlanetData.State.JUNK])
 	var clean: Color = UITheme.globe_state_color(PlanetData.State.CLEAN, GlobeView.COLORS[PlanetData.State.CLEAN])
@@ -25,7 +26,10 @@ static func survey_color(s: Color) -> Color:
 	var water: Color = UITheme.globe_state_color(PlanetData.State.WATER, GlobeView.COLORS[PlanetData.State.WATER])
 	var land: float = maxf(s.r + s.g + s.b, 0.0001)
 	var c: Color = junk.darkened(0.25) * (s.r / land) + clean * (s.g / land) + green * (s.b / land)
-	return water.lerp(c, smoothstep(0.35, 0.65, 1.0 - s.a))
+	var dry: float = smoothstep(0.35, 0.65, 1.0 - s.a)
+	var out: Color = water.lerp(c, dry)
+	out.a = 1.0 - clampf(s.r / land, 0.0, 1.0) * dry
+	return out
 
 
 ## One flat-shaded polygon per big hex, shrunk a little so the grid reads, at radius `lift`.

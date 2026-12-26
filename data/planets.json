@@ -18,7 +18,7 @@
       "outposts": 0,
       "level_at": [0.2, 0.45, 0.75],
       "build": [],
-      "yard": {"bench": {"cubes": 150}, "locker": {"cubes": 600, "parts": 120}, "bot_bay": {"cubes": 450, "parts": 20}},
+      "yard": {"bench": {"cubes": 150}, "locker": {"cubes": 600, "parts": 120}, "bot_bay": {"cubes": 450, "parts": 20}, "sled_post": {"cubes": 800, "parts": 40}},
       "hop": {"spool_s": 2.0, "leg_s": 2.8, "land_s": 0.8, "leg_m": 260.0, "cruise_alt_m": 45.0, "fade_s": 0.6, "skip_after_s": 0.35, "approach_pitch": -0.16, "approach_dist_m": 20.0, "title_in_s": 0.5, "title_hold_s": 4.0, "title_out_s": 0.9, "arrive_sting": "motif"}
     }
   },
@@ -79,7 +79,7 @@
        "hint": "The old works. The Tall Stack shows from far away."},
       {"site": 5, "order": 7, "id": "bus_depot", "name": "Bus Depot", "town": "oldtown",
        "landmark": {"kind": "old_bus", "name": "Last Bus"},
-       "desc": "Relight the last bus. Its route still leads home.", "gift": {"parts": 250}},
+       "desc": "The last bus never left. Switch its lights back on.", "gift": {"parts": 250}},
       {"site": 1, "order": 8, "id": "crane_court", "name": "Crane Court", "town": "downtown",
        "landmark": {"kind": "tower_crane", "name": "Tower Crane"},
        "desc": "Restart the crane that built this skyline.", "gift": {"cubes": 20000}},

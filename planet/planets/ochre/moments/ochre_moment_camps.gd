@@ -249,7 +249,7 @@ func _finish(c: Dictionary) -> void:
 	var n: int = KINDS.size() - camps.size() + done.size()
 	did_part(n, (c["xf"] as Transform3D) * Vector3(0, 1.6, 0.5), tr("All five camps of B shift work again."))
 	if done.size() == 1:
-		say(tr("Somebody of B shift left that behind. It works again. There are more camps along the roads."))
+		say(tr("Someone on B shift left this here. It works again. Look for more camps along the roads."))
 	elif n == KINDS.size():
 		say(tr("Five camps, and each one looks lived in. B shift would like that."))
 	_lantern(c)
@@ -568,12 +568,16 @@ func _ready() -> void:
 	set_process(false)
 
 
-## Only while he carries wood: it rides on his head.
+## Only while he carries wood: it rides on his head. On the way into the rocket and out of it only his
+## model moves (HubHop._board_pose), his body stands beside the ship: the wood stayed there in the air.
 func _process(_delta: float) -> void:
 	for c: Dictionary in camps:
 		if c["kind"] == "kettle" and _carry >= 0 and c.has("root") and is_instance_valid(all.land.focus):
-			var f: Transform3D = all.land.focus.global_transform.orthonormalized()
-			(c["n"]["wood%d" % _carry] as Node3D).global_transform = f * Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3.ONE * 0.8), CARRY_AT)
+			var model: Node3D = all.land.focus.get("model") as Node3D
+			var f: Transform3D = (model if model != null else all.land.focus).global_transform.orthonormalized()
+			var log_: Node3D = c["n"]["wood%d" % _carry]
+			log_.global_transform = f * Transform3D(Basis(Vector3.UP, PI * 0.5).scaled(Vector3.ONE * 0.8), CARRY_AT)
+			log_.visible = all.land.focus.is_visible_in_tree()  # aboard the rocket he is hidden, what he carries too
 
 
 const CARRY_AT := Vector3(0, 1.25, -0.15)  # on top of his head, behind the antenna

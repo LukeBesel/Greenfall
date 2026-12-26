@@ -44,7 +44,7 @@ var _restored: bool = false
 func _total_time() -> float:
 	var t: float = 0.0
 	for l: Array in LINES:
-		t += float(l[1])
+		t += Subtitles.film_slot(tr(str(l[0])), float(l[1]))
 	return t
 
 
@@ -137,6 +137,7 @@ func play() -> void:
 	_set_bars(90.0)
 	Audio.play_turn("fanfare", 0.7, -8.0)  # [sound] takes its turn with the stingers
 	var patch: Node3D = world.patch
+	StoryScene.stand_still(world)
 	var c: Vector3 = patch.global_position
 	_fb = frame_at(world, c)  # [orbD]
 	var model: PatchModel = patch.get("model") as PatchModel
@@ -184,12 +185,14 @@ func play() -> void:
 				_seed_rain(8 if line_i == RAIN_AT[0] else 14)
 			if line_i == BEAM_AT:
 				_open_beam(c)
-			next_line += float(l[1])
+			next_line += Subtitles.film_slot(tr(str(l[0])), float(l[1]))
 			line_i += 1
 		var k: float = t / total
-		var yaw: float = _yaw0 + k * 1.6  # [orbE] _yaw0: 0.6 on the flat game
-		var cam_pos: Vector3 = c + _fb * (Vector3(sin(yaw), 0, cos(yaw)) * lerpf(5.5, 7.5, k) + Vector3(0, lerpf(0.8, 1.8, k), 0))
-		var look: Vector3 = (c + _fb.y * 1.0).lerp(_ark.global_position, clampf(0.62 - absf(k - 0.45) * 0.6, 0.25, 0.62))
+		var still: bool = Settings.reduced_motion  # one still place: the ark comes down into the picture
+		var ck: float = 0.5 if still else k
+		var yaw: float = _yaw0 + ck * 1.6  # [orbE] _yaw0: 0.6 on the flat game
+		var cam_pos: Vector3 = c + _fb * (Vector3(sin(yaw), 0, cos(yaw)) * lerpf(5.5, 7.5, ck) + Vector3(0, lerpf(0.8, 1.8, ck), 0))
+		var look: Vector3 = (c + _fb.y * 1.0).lerp(park if still else _ark.global_position, clampf(0.62 - absf(ck - 0.45) * 0.6, 0.25, 0.62))
 		if _fb != Basis():  # [orbE] globe sites (Ochre, Rime) stand around Lumi: keep the camera in front of them
 			cam_pos = _clear_of_sites(c + _fb.y * 0.9, cam_pos)
 		_cam.global_position = cam_pos
@@ -212,7 +215,7 @@ func play() -> void:
 			if line_i > BEAM_AT and not waved:
 				waved = true
 				model.set_happy(1.0)
-				model.flash()
+				if not Settings.calm_light(): model.flash()
 				Audio.play("chirp" if Audio.has_sound("chirp") else "blip", 1.4, -6.0)
 			if waved and line_i <= BEAM_AT + 2:
 				model.holding = fmod(t, 0.8) < 0.4

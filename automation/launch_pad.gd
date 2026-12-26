@@ -336,15 +336,28 @@ func lift_point() -> Vector3:
 	return lift.global_position
 
 
+static func beacon_on(t: float, alarm: bool) -> bool:
+	return fmod(t, 0.5 if alarm else 1.6) < (0.25 if alarm else 0.12)
+
+
+## A beacon's energy at second `t`. Calm: a slow swell, no blink.
+static func beacon_energy(t: float, alarm: bool, calm: bool) -> float:
+	if calm:
+		return (3.2 if alarm else 1.4) + 0.8 * sin(t * 1.6)
+	return 7.0 if beacon_on(t, alarm) else 0.4
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if construction:
 		return
 	if _spin_head:
 		_spin_head.rotate_y(delta * (5.0 if _alarm else 0.6))
-	var blink: bool = fmod(_t, 0.5 if _alarm else 1.6) < (0.25 if _alarm else 0.12)
+	var calm: bool = Settings.calm_light()
+	var blink: bool = calm or beacon_on(_t, _alarm)
+	var beacon: float = beacon_energy(_t, _alarm, calm)
 	for m: StandardMaterial3D in _beacons:
-		m.emission_energy_multiplier = 7.0 if blink else 0.4
+		m.emission_energy_multiplier = beacon
 	if _chase_mat:
 		_chase_mat.set_shader_parameter("speed", 1.6 if _alarm else 0.35)
 		_chase_mat.set_shader_parameter("col", Color(1.0, 0.45, 0.15) if _alarm and blink else ShipModel.GLOW)

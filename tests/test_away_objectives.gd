@@ -162,6 +162,7 @@ func test_legacy_spotless_depot_moves_on_but_unmeasured_or_wrong_region_does_not
 	obj.restore_away_hexes(_sm)
 	assert_eq(obj.progress()[1], "0 / 3")
 	_sm.cells.flags.fill(0)
+	_sm.cells.survey_revision += 1  # as every change through SphereCells
 	_sm.planet_id = "verdance"
 	obj.restore_away_hexes(_sm)
 	assert_eq(obj.progress()[1], "0 / 3")
@@ -205,7 +206,9 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	GameState.flags.signal_tower = 1
 	GameState.flags.bench_tier = 1
 	GameState.currencies = {}
-	var kit := Homeward.apply_kit(Homeward.arrival_kit(2))
+	# Tidewell as it is once Lumi has built his first crew.
+	var kit := {"robots": ["scoopie", "scoopie", "haulbug", "scoopie", "haulbug"], "cubes": 5000, "parts": 500, "research_tier": 3}
+	Homeward.apply_kit(kit)
 	var yard: Landing = autofree(Landing.new())
 	yard.fleet = autofree(SphereFleet.new())
 	yard.fleet.world = yard
@@ -224,13 +227,13 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	assert_eq(obj.step_target(obj.current()).pos, yard.bench_pos())
 	assert_eq(obj.step_price(), BenchTiers.next_cost())
 	var juno := preload("res://systems/glim/glim_guide.gd").new()
-	assert_eq(juno.task_cue(obj.current(), obj.step_target(obj.current()), obj).text, tr("At the workbench, choose Bot Bay under Base."))
+	assert_eq(juno.task_cue(obj.current(), obj.step_target(obj.current()), obj).text, tr("Use the Bot Bay. Build it under Base at the workbench if needed."))
 	assert_true(BenchTiers.buy(yard))
 	obj._catch_up()
 	assert_eq(obj.step, saved_step, "a Bay is not a Dredger")
 	assert_eq(obj.current().id, "tw_dredger")
 	assert_eq(obj.bench_row(), ["bots", "build_dredger"])
-	assert_true(yard.fleet.can_build("dredger"), "the starter crew leaves room for a water specialist")
+	assert_true(yard.fleet.can_build("dredger"), "the crew leaves room for a water specialist")
 	assert_eq(obj.step_price(), {"cubes": 1100.0, "parts": 80.0})
 	yard.fleet.crew.units.append({"type": "dredger", "role": "skim", "hub": 0})
 	obj._catch_up()

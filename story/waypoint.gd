@@ -226,8 +226,26 @@ var pulses: int = 0
 
 
 func pulse() -> void:
+	if quiet():
+		return
 	_pulse_t = PULSE_S
 	pulses += 1
+
+
+## The player just asked for the way (Objectives.show_way).
+func _asked() -> bool:
+	var ob := world.get("objectives") as Objectives if world else null
+	return ob != null and ob.way_shown()
+
+
+## The guide is off: the badge stays, without the swell and the arrow at the screen's edge.
+func quiet() -> bool:
+	return Settings.guide_level == Access.Guide.OFF and not _asked()
+
+
+## The badge and its distance stay up beside the compass strip.
+func badge_stays() -> bool:
+	return Settings.guide_level == Access.Guide.STRONG or _asked()
 
 
 const RECHECK_S: float = 2.0
@@ -309,14 +327,18 @@ func _process(delta: float) -> void:
 	var pt := anchor + OrbitUp.up(anchor) * Badge.LIFT_M
 	var metres := OrbitUp.ground_dist(p.global_position, anchor)
 	if OrbitUp.on_globe() and metres > 80.0:
-		pt = bearing_point(p.global_position, anchor)
+		var lane: Variant = lane_point(goal)
+		pt = bearing_point(p.global_position, lane if lane is Vector3 else anchor)
 	# The long-range strip owns this bearing. Keep Juno's world beam,
 	# then hand over to the exact interaction pin on approach.
-	if _up.has(_route):
+	var stays := badge_stays()
+	if _up.has(_route) and not stays:
 		_badge.clear()
 		return
 	var reserved := home_rect() if _home else Rect2()
-	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and not bench else 0.0, reserved)
+	_badge.track(get_viewport().get_camera_3d(), pt, bench, _alpha * arrive_curve(_arrive / ARRIVE_S), swell, world.get("hud") as HUD, metres if is_lead() and (not bench or stays) else 0.0, reserved)
+	if quiet():
+		arrow.hide()
 
 
 ## [opening-guide] The arrivals' soft curve: 0 before, 1 after, eased in and out between.
@@ -367,7 +389,7 @@ static func home_goal(target: Variant, home: Vector3) -> bool:
 func home_rect() -> Rect2:
 	if _up.has(_nav):
 		return Rect2()
-	return Rect2(_home.position - Vector2(68, 22), Vector2(136, 44)) if home_visible() else Rect2()
+	return Badge.strip_box(_home.position) if home_visible() else Rect2()
 
 
 func home_visible() -> bool:
@@ -394,6 +416,7 @@ func _track_home(orb: SliceOrbit, here: Vector3, hud: HUD) -> void:
 	if not at.is_finite():
 		return
 	_home.position = at
+	_home.scale = Vector2.ONE * ReadableUI.drawn()
 	_home_metres = metres
 	_home_label = Badge.distance_text(metres)
 	_put_up(_home, [at, _home_dir, _home_label])
@@ -408,7 +431,7 @@ func _draw_home() -> void:
 func route_rect() -> Rect2:
 	if _up.has(_nav):
 		return _nav.get_global_rect()
-	return Rect2(_route.position - _route_size * 0.5, _route_size) if _up.has(_route) else Rect2()
+	return Badge.strip_box(_route.position, _route_size) if _up.has(_route) else Rect2()
 
 
 const WalkRoute := preload("res://systems/glim/glim_route.gd")
@@ -422,7 +445,12 @@ var _walk_until := 0
 ## Match Juno's feet-level guidance between flashes. Keep the real pad
 ## for distance, arrival and map pins. Never divert a delivery onto the road.
 func walk_heading(here: Vector3, goal: Vector3) -> Vector3:
-	if not world or here.distance_to(goal) < 150.0:
+	if not world:
+		return goal
+	var lane: Variant = lane_point(goal)
+	if lane is Vector3:
+		return lane
+	if here.distance_to(goal) < 150.0:
 		return goal
 	var field := world.get("field") as SphereField
 	if not field or not field.terrain or field.terrain.service_clear_m <= 0.0:
@@ -444,6 +472,38 @@ func walk_heading(here: Vector3, goal: Vector3) -> Vector3:
 			_walk.space = get_world_3d().direct_space_state
 			_walk_aim = road_heading(_walk, here, pad, goal)
 	return _walk_aim
+
+
+var _lane_goal := Vector3.INF
+var _lane_aim: Variant = null
+var _lane_until := 0
+
+
+## Aboard Tidewell's mail boat the way follows the lane between the islands (MailRun.trail_way): the
+## point to steer for now. Null when the step has no such way, or the marker stands on something else.
+func lane_point(goal: Vector3) -> Variant:
+	var now := Time.get_ticks_msec()
+	if now < _lane_until and goal == _lane_goal:
+		return _lane_aim
+	_lane_goal = goal
+	_lane_until = now + 220
+	_lane_aim = null
+	var ob := world.get("objectives") as Objectives
+	if not ob or ob.waypoint != self:
+		return null
+	var task := ob.current()
+	if not task.has("trail"):
+		return null
+	var job: Node = PlanetSteps.trail(world)
+	if job == null or not job.has_method("trail_way"):
+		return null
+	var mark: Variant = job.call("trail_target", task)
+	if not mark is Vector3 or not points_to(mark):
+		return null
+	var way: Variant = job.call("trail_way", task)
+	if way is Vector3 and way != mark:
+		_lane_aim = way
+	return _lane_aim
 
 
 static func road_heading(route: WalkRoute, here: Vector3, pad: Vector3, goal: Vector3) -> Vector3:
@@ -492,6 +552,7 @@ func _track_route(here: Vector3, goal: Vector3, hud: HUD) -> void:
 	var title := _destination_name(goal)
 	_route_size = Badge.route_size(at, get_viewport().get_visible_rect(), avoid, _route.get_theme_default_font(), title)
 	_route.position = at
+	_route.scale = Vector2.ONE * ReadableUI.drawn()
 	_route_metres = metres
 	_route_label = Badge.distance_text(metres)
 	_put_up(_route, [at, _route_dir, _route_label, _route_title, _route_size])
@@ -528,7 +589,8 @@ func _track_nav(orb: SliceOrbit, here: Vector3, space: Rect2, has: bool, delta: 
 	if not cam:
 		return
 	_nav.position = space.position
-	_nav.size = space.size
+	_nav.scale = Vector2.ONE * ReadableUI.drawn()
+	_nav.size = space.size / _nav.scale
 	var north := -SphereGrid.frame(here).z
 	_nav.heading = -Badge.Navigator.angle(home_direction(here, north, cam.global_basis))
 	_nav.home = _home_label if _up.has(_home) else ""

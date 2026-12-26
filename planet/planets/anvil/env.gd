@@ -94,6 +94,17 @@ static func planet_entry() -> Dictionary:
 	return (e as Dictionary).duplicate(true) if e is Dictionary else {}
 
 
+## Use the foundry pieces on the globe. A flat district still needs
+## its vendor table, including unmodified landmark IDs.
+static func globe_junk() -> void:
+	var source: Dictionary = load_json(DATA_PATH).get("biome_set", {})
+	if not source.is_empty():
+		var table: Dictionary = load_json("res://planet/planets/anvil/salvage_biome.json")
+		var mix: Dictionary = preload("res://assets/junk/field/field_variants.gd").mix(source, table)
+		Economy.biome_sets[BIOME] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				mix, "res://assets/junk/field/anvil.glb")
+
+
 static func prepare_field(p_field: HexField, _kind: Dictionary = {}) -> void:
 	var lk: Dictionary = load_json(DATA_PATH)
 	Economy.biome_sets[BIOME] = lk.get("biome_set", {})
@@ -227,11 +238,26 @@ func set_level(l: int, animate: bool) -> void:
 		node.visible = want
 
 
+const HEAPS: Array[String] = ["ridge", "ore", "rust_heap"]
+var _heap_cover: float = 0.0
+
+
+## What has been tipped here greens over with the ground it lies on, 0 to 1.
+func cover_heaps(cover: float) -> void:
+	_heap_cover = cover * 0.8
+	slag_mat.set_shader_parameter("restore", _heap_cover)
+	for key: String in HEAPS:
+		if mats.has(key):
+			(mats[key] as ShaderMaterial).set_shader_parameter("restore", _heap_cover)
+
+
 func mat(key: String) -> Material:
 	if mats.has(key):
 		return mats[key]
 	var m: Material = AnvilProps.make_mat(self, key)
 	mats[key] = m
+	if key in HEAPS:
+		(m as ShaderMaterial).set_shader_parameter("restore", _heap_cover)
 	return m
 
 
@@ -582,8 +608,11 @@ func _terrain_material(slag: float) -> ShaderMaterial:
 	m.shader = preload("res://planet/planets/anvil/anvil_terrain.gdshader")
 	m.set_shader_parameter("tex_a", AssetLib.tex("sand_01", "diff"))
 	m.set_shader_parameter("nrm_a", AssetLib.tex("sand_01", "nor_gl"))
-	m.set_shader_parameter("tex_b", AssetLib.tex("dry_ground_rocks", "diff"))
-	m.set_shader_parameter("nrm_b", AssetLib.tex("dry_ground_rocks", "nor_gl"))
+	m.set_shader_parameter("tex_b", AssetLib.tex("brown_mud_dry", "diff"))
+	m.set_shader_parameter("nrm_b", AssetLib.tex("brown_mud_dry", "nor_gl"))
+	m.set_shader_parameter("tex_c", AssetLib.tex("rubble", "diff"))
+	m.set_shader_parameter("nrm_c", AssetLib.tex("rubble", "nor_gl"))
+	m.set_shader_parameter("nrm_d", AssetLib.tex("mud_cracked_dry_03", "nor_gl"))
 	m.set_shader_parameter("tex_g", AssetLib.tex("leafy_grass", "diff"))
 	var pal: Dictionary = entry.get("palette", {})
 	for k: String in ["dust", "rock", "band", "lichen", "redleaf", "green"]:
@@ -1017,7 +1046,7 @@ func _refresh() -> void:
 func _apply_restore() -> void:
 	var r: float = clampf(shown, 0.0, 1.0)
 	terrain_mat.set_shader_parameter("restore", r)
-	slag_mat.set_shader_parameter("restore", r * 0.8)
+	cover_heaps(r)
 	for i: int in _plants.size():
 		_plants[i].multimesh.visible_instance_count = int(float(_plant_n[i]) * _smooth(0.08, 0.85, r))
 	var sd: Node = world.get("sky_director")

@@ -49,9 +49,11 @@ func _late() -> LateWorks:
 
 
 func test_the_data_has_what_every_work_needs() -> void:
-	for planet: String in LateWorks._cfg.get("planets", {PLANET: {}}):
+	for planet: String in ["ochre", "tidewell", "rime", "anvil"]:
 		var ids: Array[String] = []
-		for d: Dictionary in LateWorks.defs(planet):
+		var works := LateWorks.defs(planet)
+		assert_false(works.is_empty(), planet + " has late works")
+		for d: Dictionary in works:
 			var id: String = d["id"]
 			assert_false(id in ids, "%s once" % id)
 			for key: String in ["name", "desc", "model", "pos", "size", "board", "sketch", "stages"]:
@@ -59,6 +61,7 @@ func test_the_data_has_what_every_work_needs() -> void:
 			assert_true(str(d["model"]).begins_with("res://planet/late/%s/" % planet), "%s: its own planet's model" % id)
 			assert_eq(int(d["base"]), 0)
 			var last := 0.0
+			assert_false((d["stages"] as Array).is_empty(), id + " has stages")
 			for s: Dictionary in d["stages"]:
 				for key: String in ["name", "desc", "caption"]:
 					assert_ne(str(s.get(key, "")), "", "%s: %s" % [id, key])
@@ -167,3 +170,21 @@ func test_no_story_picture_starts_in_the_middle_of_a_ride() -> void:
 	assert_true(await wait_until(func() -> bool: return not stage.ride.call("busy"), 5.0))
 	assert_false(StoryScene.busy(stage.w), "and the picture may start")
 	JunkCube.planet_radius = radius
+
+
+## The card leads to every drawing on the pad, one after the other, and is done when he stood before each.
+func test_the_card_leads_to_each_drawing() -> void:
+	_wake_all()
+	var late := _late()
+	assert_eq(LateWorks._unseen(), "night_sun")
+	late._saw("night_sun")
+	assert_false(GameState.flags.get(LateWorks.SEEN, false), "there is another one")
+	assert_eq(LateWorks._unseen(), "palm_house")
+	late._saw("palm_house")
+	assert_true(GameState.flags[LateWorks.SEEN])
+	assert_eq(LateWorks._unseen(), "")
+
+
+func test_the_prompt_says_the_price() -> void:
+	_wake_all()
+	assert_string_contains(_late()._prompt("night_sun"), "(%s)" % Currencies.cost_text(LateWorks.cost("night_sun")))

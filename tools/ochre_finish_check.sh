@@ -11,8 +11,8 @@
 cd "$(dirname "$0")/.."
 mkdir -p screenshots
 GD=${GODOT_WRAPPER:-godot}
-cases="nofilm:-1:-1 watch:-1:-1 start:0.2:-1 middle:17:-1 fade:38.4:-1 paused:-1:12"
-[ "$1" = "--quick" ] && cases="nofilm:-1:-1 watch:-1:-1 middle:17:-1"
+cases="nofilm:-1:-1 watch:-1:-1 start:0.2:-1 middle:22:-1 fade:48.4:-1 paused:-1:12"
+[ "$1" = "--quick" ] && cases="nofilm:-1:-1 watch:-1:-1 middle:22:-1"
 fail=0
 ref=""
 for c in $cases; do

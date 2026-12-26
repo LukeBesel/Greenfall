@@ -78,7 +78,7 @@ static func effect(eggs: Node, e: Dictionary) -> void:
 	match str(e["kind"]):
 		"sand_piano":
 			for k: int in 3:
-				eggs.get_tree().create_timer(0.35 * k, false).timeout.connect(func() -> void: Audio.play("ding", 0.55 + 0.07 * k * k, -6.0, 0.0))
+				SceneCue.after(n, 0.35 * k, func() -> void: Audio.play("ding", 0.55 + 0.07 * k * k, -6.0, 0.0))
 			Vfx.float_text(top, "♪", Color(1.0, 0.9, 0.6), 1.3, 1.2)
 			eggs.call("_wobble", anim, 0.03)
 			Vfx.burst("dust", n.global_position + Vector3(0, 0.3, 0.4), Color(0.85, 0.72, 0.52))
@@ -96,7 +96,7 @@ static func effect(eggs: Node, e: Dictionary) -> void:
 			Vfx.burst("big_sparkle", top + Vector3(0, 0.6, 0), Color(1.0, 0.85, 0.55))
 		"hopscotch":
 			for k: int in 3:
-				eggs.get_tree().create_timer(0.3 * k, false).timeout.connect(func() -> void:
+				SceneCue.after(n, 0.3 * k, func() -> void:
 					Audio.play_scale("blip", k * 2, -8.0)
 					Vfx.float_text(n.global_position + Vector3(0, 0.6, -0.9 + 0.8 * k), str(k + 1), Color(1.0, 1.0, 0.9), 1.0, 0.8))
 		"balloon":
@@ -118,7 +118,7 @@ static func effect(eggs: Node, e: Dictionary) -> void:
 			if anim:
 				var tw2 := anim.create_tween()
 				tw2.tween_property(anim, "rotation:y", anim.rotation.y + 0.35, 1.0).set_trans(Tween.TRANS_SINE)
-			eggs.get_tree().create_timer(1.1, false).timeout.connect(func() -> void:
+			SceneCue.after(n, 1.1, func() -> void:
 				Audio.play("beep", 0.5, -6.0)
 				Vfx.float_text(top + Vector3(0, 0.5, 0), "· · ·  — — —  · · ·", Color(0.6, 1.0, 0.85), 1.1, 1.4))
 

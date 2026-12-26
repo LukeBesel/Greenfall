@@ -64,14 +64,16 @@ static func has_binding(p_action: String, use_pad: bool) -> bool:
 static func spec_for(p_action: String, use_pad: bool) -> Dictionary:
 	match p_action:
 		"@move":
-			return {"shape": "stick", "text": "L", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
+			return {"shape": "stick", "text": "R" if Settings.swap_sticks else "L", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "key", "text": move_keys(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
+		"@bar":  # the action bar of "Play with the mouse only" (ui/mouse_bar.gd)
+			return PadGlyphs.badge(Settings._mouse(MOUSE_BUTTON_WHEEL_DOWN))
 		"@boost":
 			if not use_pad and double_tap() != "":
 				return {"shape": "key", "text": double_tap(), "color": UITheme.CREAM, "dir": Vector2.ZERO}
 			return spec_for("boost", use_pad)
 		"@look":
-			return {"shape": "stick", "text": "R", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
+			return {"shape": "stick", "text": "L" if Settings.swap_sticks else "R", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
 				else {"shape": "mouse", "button": "", "text": "", "color": UITheme.CREAM, "dir": Vector2.ZERO}
 		"@dpad":
 			return {"shape": "dpad", "text": "", "dir": Vector2.ZERO, "color": UITheme.CREAM} if use_pad \
@@ -92,7 +94,10 @@ static func double_tap() -> String:
 
 
 ## The four move keys as one cap ("WASD", "ZQSD" on AZERTY, a rebinding's own keys).
+## With the mouse alone it is the middle click, which walks and stops.
 static func move_keys() -> String:
+	if Settings.mouse_only and SphereInput.mouse_free(MOUSE_BUTTON_MIDDLE):
+		return Settings.event_label(Settings._mouse(MOUSE_BUTTON_MIDDLE))
 	var s: String = ""
 	for a: String in ["move_forward", "move_left", "move_back", "move_right"]:
 		var ev: InputEvent = Settings.binding(a, false)

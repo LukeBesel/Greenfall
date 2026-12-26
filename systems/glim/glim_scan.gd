@@ -4,6 +4,8 @@ extends Node3D
 ## still lying in them gets a small floating marker (one MultiMesh, per-instance colour) that
 ## pops in as the ring passes, bobs for a few seconds and fades. Pieces too big for Lumi's lift
 ## right now get an amber marker instead of cyan (see GlimScan.too_big).
+## With shapes beside colours (Settings.show_shapes) a too-heavy piece gets two wide flat caps, one over
+## the other, so it does not lean on amber alone.
 ## For early Parts shortfalls and metal requests, manual scans use purple diamonds.
 
 const MAX_MARKERS: int = 512
@@ -13,6 +15,9 @@ const COL_OK := Color(0.35, 0.95, 1.0)
 const COL_BIG := Color(1.0, 0.62, 0.22)
 const COL_METAL := Color(0.86, 0.32, 1.0)
 const GEM_HEIGHT := 0.22
+## The too-heavy mark with shapes on: the cone made wide and flat, twice, this far apart (metres).
+const HEAVY_FLAT := Vector3(2.1, 0.42, 2.1)
+const HEAVY_GAP: float = 0.15
 
 var field: HexField
 var world: Node
@@ -30,6 +35,7 @@ var _reach: float = 0.0
 var last_count: int = 0
 var last_big: int = 0
 var hold_for_shot: bool = false  # --glim-scan-hold
+var asked: bool = true  # the player asked for this pulse; false: Juno's own Auto-Scan
 
 const RING_SHADER := """
 shader_type spatial;
@@ -145,7 +151,7 @@ func pulse(origin: Vector3, hexes: Array[int], metal_kind: int = -1) -> int:
 		_big[i] = 1 if too_big(world, field, _pids[i]) else 0
 		last_big += _big[i]
 		_metal[i] = 1 if metal_kind >= 0 and _big[i] == 0 and field.piece_type[_pids[i]] == metal_kind else 0
-		instances += _metal[i]
+		instances += _metal[i] + _big[i]  # both can take two (a piece is never both)
 	if instances > _mm.instance_count:
 		_mm.instance_count = MAX_MARKERS * 2
 		_mm.visible_instance_count = 0
@@ -166,6 +172,13 @@ func pulse(origin: Vector3, hexes: Array[int], metal_kind: int = -1) -> int:
 
 func active() -> bool:
 	return _t >= 0.0
+
+
+## A scan the player asked for keeps Juno's guidance quiet until its marks fade. His own Auto-Scan
+## must not: at its last tier the next pulse starts the moment the one before it ends, so he never
+## spoke or pointed anywhere in a block with junk left.
+func holds_guide() -> bool:
+	return active() and asked
 
 
 ## A precise empty-chest press can aim past scrap at the side of the scoop.
@@ -201,6 +214,11 @@ static func marker_transform(p: Vector3, top: float, pid: int, age: float, t: fl
 	return Transform3D(axes, p + up * (top + bob))
 
 
+## The wide flat cap of the too-heavy mark, in the marker's own frame.
+static func heavy_pose(pose: Transform3D) -> Transform3D:
+	return Transform3D(pose.basis * Basis.from_scale(HEAVY_FLAT), pose.origin)
+
+
 func _process(delta: float) -> void:
 	if _t < 0.0:
 		return
@@ -215,6 +233,8 @@ func _process(delta: float) -> void:
 		_ring_mat.set_shader_parameter("width", 0.35)
 		_ring_mat.set_shader_parameter("fade", 1.0 - smoothstep(_reach * 0.75, _reach + 1.5, r))
 	var shown: int = 0
+	var shapes: bool = Settings.show_shapes()
+	var big_color: Color = FxPalette.shown(COL_BIG)
 	var metal_color := UITheme.OKABE_PURPLE if UITheme.colorblind() else COL_METAL
 	for i: int in _pids.size():
 		var pid: int = _pids[i]
@@ -228,7 +248,14 @@ func _process(delta: float) -> void:
 		var p: Vector3 = field.piece_pos[pid]
 		var top: float = 0.55 + clampf(field.visual_vol(pid), 0.0, 2.0) * 0.5  # [orbB] how big it looks
 		var pose := marker_transform(p, top, pid, age, _t, Settings.reduced_motion)
-		var c: Color = COL_BIG if _big[i] == 1 else COL_OK
+		var c: Color = big_color if _big[i] == 1 else COL_OK
+		if shapes and _big[i] == 1:
+			var twin: Transform3D = heavy_pose(pose)
+			twin.origin -= pose.basis.y * HEAVY_GAP  # the cone hangs tip down: this is up
+			_mm.set_instance_transform(shown, twin)
+			_mm.set_instance_color(shown, Color(c, a))
+			shown += 1
+			pose = heavy_pose(pose)
 		if _metal[i] == 1:
 			# Mirror the tipped cone across its base for a taller diamond.
 			# Its silhouette works without colour and follows the local up.

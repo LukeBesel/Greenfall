@@ -12,10 +12,10 @@
   120
  ],
  "_doc_gaps": "[main] Owner: songs then breaks, like Minecraft. [v10snd] Owner, 2026-11-15: 'could use a bit more music': the breaks are halved. gap_s: 3-7.5 min of only the world's own sounds between songs (was 6-15); first_gap_s: 1-2 min after loading a save. Shorter breaks: lower these numbers. A song never starts over a spoken line and never twice in a row.",
- "_doc_first_cd": "The first CD lies in the rubble by the starting pad. Finding it starts the music, opens the collection and lets Lumi replay Sunbaked anywhere. Other songs require the CD player or Juno’s Music upgrade. Both shuffles use owned songs with files. old_start keeps previously owned tracks for saves from before this rule.",
- "first_cd": {"song": "sunbaked", "bonus_track": "morning_shift", "planet": "verdance", "old_start": ["clean_sweep", "morning_shift", "sunbaked", "strip_mine_shuffle", "dune_caravan"]},
- "_doc_radio_disc": "The CD somebody left in the radio on the landing deck. It plays there from the first minute (Tunes.radio_disc_ready), before any CD is found. It is not in the collection: its own CD is still hidden at a base, and finding it is what lets it play anywhere and join the random songs.",
- "radio_disc": "old_town_at_rest",
+ "_doc_first_cd": "After after_s seconds of play (menus, pauses and the opening film do not count) the first CD lies under the next trash Lumi scoops at the start base. Finding it starts the music, opens the collection and lets Lumi replay its song anywhere. old_song: the first CD until 26 Dec 2026; a save that found it keeps it as its first one, in every other save it lies where the new first CD used to. Other songs require the CD player or Juno’s Music upgrade. Both shuffles use owned songs with files. old_start keeps previously owned tracks for saves from before this rule.",
+ "first_cd": {"song": "dune_caravan", "old_song": "sunbaked", "bonus_track": "morning_shift", "planet": "verdance", "after_s": 270, "old_start": ["clean_sweep", "morning_shift", "sunbaked", "strip_mine_shuffle", "dune_caravan"]},
+ "_doc_radio_disc": "The CD somebody left in the radio on the landing deck. It plays there from the first minute (Tunes.radio_disc_ready), before any CD is found. Until the first CD is found it is the only song and plays only near that radio.",
+ "radio_disc": "greenfall_main",
  "_doc_secret": "A CD with a secret names a saved curiosity flag. It joins the collection once that flag and the first CD are both present. It stays out of rubble, treasure assignments, scratched discs and the shuffle until earned.",
  "_doc_landing": "[v10snd] After the crash landing no song plays until the first CD is found (first_cd below; it replaced landing_gap_s, a fixed 9-12 min wait). A new song also waits while WREN or a story line is speaking (audio/tunes_director.gd).",
  "main_share": 0.6,
@@ -185,7 +185,7 @@
   {
    "id": "fall_of_lm1",
    "title": "The Fall of LM-1",
-   "sleeve": "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it.",
+   "sleeve": "Every night, while the Settlers slept, Lumi sang to the seedlings. The whole garden fit on one tray.",
    "artist": "farewell",
    "group": "story",
    "kind": "cinematic",
@@ -193,7 +193,7 @@
    "bpm": 90,
    "unlock": "cd",
    "found_on": "verdance",
-   "desc": "LM-1 was a shooting star. Every rooftop in Old Town went dark for eleven seconds so everyone could see it.",
+   "desc": "From the opening film, as WREN releases Lumi's pod high above Verdance.",
    "moments": [
     "title",
     "intro"
@@ -347,6 +347,7 @@
    "kind": "playlist",
    "bpm": 96,
    "unlock": "cd",
+   "secret": "race_oc_chase",
    "found_on": "ochre"
   },
   {
@@ -439,6 +440,7 @@
    "kind": "playlist",
    "bpm": 82,
    "unlock": "cd",
+   "secret": "race_tw_grand",
    "found_on": "tidewell"
   },
   {

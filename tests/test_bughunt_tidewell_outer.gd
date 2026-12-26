@@ -10,7 +10,7 @@ const Grove := preload("res://planet/planets/tidewell/grove_run.gd")
 ## A {"hubs": "rest"} before the mail took all three, and the {"hub": k} entries after it stood empty.
 func test_the_outer_islands_come_where_the_route_puts_them() -> void:
 	var ids: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
-	var order: Array = ["hub_wake_9", "tw_mail_boat", "tw_mail_home", "hub_fly_10", "hub_wake_10", "hub_fly_11", "hub_wake_11",
+	var order: Array = ["hub_wake_6", "tw_mail_boat", "hub_fly_7", "hub_wake_9", "tw_mail_home", "hub_fly_10", "hub_wake_10", "hub_fly_11", "hub_wake_11",
 		"tw_grove_load", "tw_grove_quay", "hub_fly_12", "hub_wake_12", "tw_answer"]
 	for i: int in range(1, order.size()):
 		assert_gt(ids.find(order[i]), ids.find(order[i - 1]), "%s after %s" % [order[i], order[i - 1]])

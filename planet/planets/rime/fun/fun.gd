@@ -4,7 +4,7 @@ extends Node3D
 ## Dev: --rime-fun=ID shows one piece in front of Lumi some seconds after the start.
 
 const DIR: String = "res://planet/planets/rime/fun/"
-const PIECES: Array[String] = ["snow_bots", "geysers", "sky_ice", "lights", "ice_blocks", "iced_bot", "ice_song"]
+const PIECES: Array[String] = ["snow_bots", "geysers", "sky_ice", "lights", "ice_blocks", "iced_bot", "ice_song", "favours"]
 
 ## The passing pieces come one at a time, some minutes of play apart, the one that was longest ago first.
 const FIRST_S: float = 240.0
@@ -54,12 +54,12 @@ func _process(delta: float) -> void:
 			return
 
 
-## The world's own events (systems/events.gd) and ours don't come together.
+## The world's own events (systems/events.gd), the marks (systems/marks/) and ours don't come together.
 func _other_event() -> bool:
 	for p: Node3D in pieces.values():
 		var world: Node = p.get("world")
 		var events: Variant = world.get("events") if world != null else null
-		return events is WorldEvents and not (events as WorldEvents).active.is_empty()
+		return events is WorldEvents and not (events as WorldEvents).active.is_empty() or Surprises.holds(world)
 	return false
 
 

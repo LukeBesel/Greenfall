@@ -4,9 +4,21 @@ extends GutTest
 
 
 func test_the_file_matches_the_models() -> void:
-	var made: Dictionary = load(FaunaModels.BAKED).get_meta("meshes")
-	assert_eq(made.keys(), Array(FaunaModels.IDS))
-	for id: String in FaunaModels.IDS:
+	_check(FaunaModels.BAKED, Array(FaunaModels.IDS))
+
+
+func test_each_planets_own_file_matches_its_models() -> void:
+	for pid: String in PlanetCfg.ids(true):
+		var ids: Array = FaunaModels.own_ids(pid)
+		if not ids.is_empty():
+			_check(FaunaModels.OWN_BAKED % pid, ids)
+	pass_test("every planet with models of its own was read")
+
+
+func _check(path: String, ids: Array) -> void:
+	var made: Dictionary = load(path).get_meta("meshes")
+	assert_eq(made.keys(), ids)
+	for id: String in ids:
 		var got: Mesh = made[id]
 		var want: Mesh = FaunaModels.build(id)
 		assert_eq(got.get_surface_count(), want.get_surface_count(), id)
@@ -18,6 +30,13 @@ func test_the_file_matches_the_models() -> void:
 		var b: Array = want.surface_get_arrays(0)
 		for k: int in Mesh.ARRAY_MAX:
 			assert_true(_same(a[k], b[k]), "%s: array %d" % [id, k])
+		for k: String in ["col", "nrm"]:  # without its painted skin an animal is drawn in the colours of its masks
+			assert_eq(_picture(got, k), _picture(want, k), "%s: its skin's picture %s" % [id, k])
+
+
+## The file of a sculpted animal's skin picture, as FaunaModels.skinned leaves it on the mesh ("" none).
+func _picture(m: Mesh, key: String) -> String:
+	return (m.get_meta(key) as Texture2D).resource_path if m.has_meta(key) else ""
 
 
 ## Equal, or apart by a rounding: another processor's sine differs in the last digit.

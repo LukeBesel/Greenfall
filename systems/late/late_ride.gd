@@ -113,6 +113,11 @@ func busy() -> bool:
 	return state != IDLE
 
 
+## Where Lumi gets on.
+func foot() -> Vector3:
+	return _foot_mark.global_position if _foot_mark != null else global_position
+
+
 func _enter_tree() -> void:
 	add_to_group(&"late_ride")
 	# After the world itself has written the save (parents come first in a group), Lumi's place is put right.
@@ -270,6 +275,7 @@ func start(from_top: bool = false) -> bool:
 	_fast = 0.0
 	_arm = 1.0
 	_skip = false
+	Subtitles.race_hold(true)  # small notices and her lines wait until he is down, as in a race
 	_show_hint(true)
 	_sound(true)
 	set_process(true)
@@ -737,6 +743,7 @@ func _release(place: bool, at_end: bool = false) -> void:
 	if is_in_group(StoryScene.FILMS):
 		remove_from_group(StoryScene.FILMS)
 	_skip = false
+	Subtitles.race_hold(false)
 	_show_hint(false)
 	_sound(false)
 	set_process_input(false)

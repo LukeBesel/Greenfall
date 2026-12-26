@@ -17,7 +17,9 @@ func _init() -> void:
 
 ## True while a screen that takes a while is being played: nobody should close it.
 func at_work() -> bool:
-	return _run_ != null and _run_.dive != null and _run_.dive.is_open
+	if _run_ == null:
+		return false
+	return (_run_.dive != null and _run_.dive.is_open) or (_run_.chart != null and _run_.chart.is_open)
 
 
 func _process(delta: float) -> void:

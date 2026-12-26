@@ -65,6 +65,7 @@ const CONTACT := Vector3(0.0, 0.03, -0.24)
 const PALL_S := 16.0  # the thick smoke over the wreck, before the ship's own thin column takes over
 const VEIL := Color(0.66, 0.8, 0.95)
 const NIGHT_VEIL := Color("253851")
+const FLOOR_WAIT_MS: int = 60000  # the loading picture waits no longer than this for a pad's floor
 const ORBIT_VEIL := Color("405a75")  # dusk at the edge of the atmosphere
 const SEAT_FOCUS := 0.67  # frame the pilot and the hull together from flare to canopy opening
 const STEP_OFF := Vector3(4.5, 0.0, 3.0)
@@ -121,6 +122,7 @@ func _show_skip_hint(on: bool) -> void:
 	if not on:
 		return
 	_skip_in = cfg("skip_after_s", SKIP_AFTER_S)
+	_skip_asked = false
 	_skip_hint = CanvasLayer.new()
 	_skip_hint.layer = COVER_LAYER + 1
 	add_child(_skip_hint)
@@ -133,6 +135,10 @@ func _show_skip_hint(on: bool) -> void:
 	l.offset_right = -24.0
 	l.offset_top = 18.0
 	_skip_hint.add_child(l)
+	MouseClose.add(_skip_hint, tr("Skip"), func() -> void: _skip_asked = true)
+
+
+var _skip_asked: bool = false  # the mouse's Skip button (ui/mouse_close.gd)
 
 
 func _notification(what: int) -> void:
@@ -150,7 +156,7 @@ func _process(delta: float) -> void:
 	if _skip_in > 0.0:
 		_skip_in -= delta
 		return
-	if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip"):
+	if _skip_asked or Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump") or Input.is_action_just_pressed("ui_accept") or DevHooks.has("hop-skip"):
 		_skipped = true
 		_show_skip_hint(false)
 
@@ -303,6 +309,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	await get_tree().process_frame
 	await get_tree().physics_frame
 	await _prepare_pad(sm, to_i, maxi(0, deadline - Time.get_ticks_msec()))
+	await get_tree().physics_frame  # what the player put there is only now where a look for a free side finds it
 	_warm_crash(false)
 	approaching.emit()
 	_end_destination()
@@ -422,6 +429,13 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	# Let streaming follow the ship during the approach.
 	lumi.global_position = ship.global_position
 	cam.reset_frame(axis.cross(dir_a))
+	# On a slow computer the floor of the pad took 17 to 20 s behind the plain veil. It is built behind the
+	# loading picture instead, where the same wait has something to look at.
+	var streamer := sm.globe.get("streamer") as SphereStreamer if sm.globe else null
+	if Loader.active and streamer:
+		Loader.hold(self)
+		await streamer.settle_landing(b0.origin, 0, FLOOR_WAIT_MS)
+		Loader.release(self)
 	# Shader warmup can outlast the entire approach. Keep the ship covered
 	# and the skip guard unspent until the last loading frame has faded.
 	await Loader.wait_done()
@@ -429,11 +443,15 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	# Even an immediate skip needs a walkable start pad on this globe.
 	_start_destination(tr(PlanetCfg.name_of(sm.planet_id)))
 	await _prepare_pad(sm, to_i, 0)
+	await get_tree().physics_frame  # (as in hop_with)
 	_end_destination()
 	approaching.emit()
 	_pad_basis = b0.basis.orthonormalized()
 	if not _skipped:
-		await _leg(dir_b, axis, a0, 0.0, false, terrain, lumi, b0.origin, cam, true)
+		# The base stands now, and what the player put there: with another side to climb out on, the view
+		# turns to it on the way down instead of at the touchdown.
+		var exit_yaw := _arrival_turn(sm, to_i, b0, axis, cam, terrain)
+		await _leg(dir_b, axis, a0, 0.0, false, terrain, lumi, b0.origin, cam, true, exit_yaw)
 	if _skipped:
 		await _fade(1.0)
 	_show_skip_hint(false)
@@ -493,6 +511,7 @@ func _board(at: Transform3D, lumi: Patch, cam: SphereCam, skip_ready: bool = tru
 	_focus = SphereCam.ChaseFocus.new()
 	_focus.name = "HopFocus"
 	add_child(_focus)
+	YardGames.leave(get_parent())  # a small game gives his view back first
 	_saved_cam = Vector3(cam.distance, cam.max_distance, cam.pitch)
 	cam.pitch = clampf(cam.pitch, -0.5, LAUNCH_PITCH)
 	_focus.global_position = at.origin + at.origin.normalized() * 2.0
@@ -500,6 +519,8 @@ func _board(at: Transform3D, lumi: Patch, cam: SphereCam, skip_ready: bool = tru
 	cam.max_distance = 40.0
 	lumi.visible = false
 	lumi.process_mode = Node.PROCESS_MODE_DISABLED
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()  # he does not walk or boost on after the flight
 	Hitch.mark("flight board", h)
 
 
@@ -520,11 +541,45 @@ func _step_side(sm: SiteManager, i: int, pad: Transform3D, cam: SphereCam, terra
 	var faces: Array[Vector3] = []
 	for off: Vector3 in [STEP_OFF, other]:
 		faces.append(_exit_heading(sm, i, terrain.ground((pad * off).normalized()), cam))
-	if clear_side(pad, faces[0], faces[1], cam.distance * cos(cam.pitch)) == STEP_OFF or not cam.is_inside_tree():
+	if not cam.is_inside_tree():
 		return STEP_OFF
 	# Something may stand there (a bin, a crate): then the usual side after all.
 	var up := pad.basis.y.normalized()
-	return other if cam._free_at(terrain.ground((pad * other).normalized()) + up * 1.0, 0.6, PhysLayers.PROP | cam.collide_mask) else STEP_OFF
+	if clear_side(pad, faces[0], faces[1], cam.distance * cos(cam.pitch)) != STEP_OFF \
+			and cam._free_at(terrain.ground((pad * other).normalized()) + up * 1.0, 0.6, PhysLayers.PROP | cam.collide_mask):
+		return other
+	return _free_side(pad, cam, terrain)
+
+
+## STEP_OFF, or if something tall stands there the first free place on another side, just as far out and
+## on the pad's own level. Garden Mode keeps only the ship's outline clear, so the player's own statue can
+## stand where he climbs out, and he stepped down inside it.
+func _free_side(pad: Transform3D, cam: SphereCam, terrain: SphereTerrain) -> Vector3:
+	if _step_free(pad, STEP_OFF, 0.45, cam, terrain):
+		return STEP_OFF
+	var level := _floor_over(terrain.ground(pad.origin.normalized()), cam)
+	for side: Vector3 in [Vector3(-1, 1, 1), Vector3(1, 1, -1), Vector3(-1, 1, -1)]:
+		var off := STEP_OFF * side
+		var h := _floor_over(terrain.ground((pad * off).normalized()), cam)
+		if absf(h - level) < 0.6 and _step_free(pad, off, 0.6, cam, terrain):
+			return off
+	return STEP_OFF
+
+
+## Whether nothing solid stands within `r` of his chest where he steps down at `off`.
+func _step_free(pad: Transform3D, off: Vector3, r: float, cam: SphereCam, terrain: SphereTerrain) -> bool:
+	var at := terrain.ground((pad * off).normalized())
+	return cam._free_at(at + at.normalized() * (_floor_over(at, cam) + 1.0), r, PhysLayers.SOLID)
+
+
+## How high the deck he is put on (SphereMotor._stand_on_floor) lies over the globe's ground at `at`.
+func _floor_over(at: Vector3, cam: SphereCam) -> float:
+	if not cam.is_inside_tree():
+		return 0.0
+	var up := at.normalized()
+	var hit := cam.get_world_3d().direct_space_state.intersect_ray(
+		PhysicsRayQueryParameters3D.create(at + up * SiteReach.FLOOR_UP_M, at, PhysLayers.WORLD))
+	return 0.0 if hit.is_empty() else ((hit["position"] as Vector3) - at).dot(up)
 
 
 ## STEP_OFF, or its mirror when only that side keeps the camera (`back` m behind him, looking along
@@ -562,13 +617,16 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	_touch_down(b, silent)
 	cam.distance = _saved_cam.x
 	cam.pitch = _saved_cam.z
-	if _skipped or silent:  # no approach chose the side
+	# No approach chose the side, or something has come to stand there since.
+	if _skipped or silent or not _step_free(b, _off, 0.45, cam, terrain):
 		_off = _step_side(sm, to_i, b, cam, terrain)
 	var step := terrain.ground((b * _off).normalized())
 	var face := _exit_heading(sm, to_i, step, cam)
 	lumi.process_mode = Node.PROCESS_MODE_INHERIT
 	lumi.visible = not silent
 	lumi.place_on_sphere(step, face)
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()
 	if _skipped and lumi.input is PlayerInput:
 		(lumi.input as PlayerInput).swallow()  # the last skip press belongs to the flight
 	if in_view and lumi.input is SphereInput:
@@ -670,6 +728,15 @@ static func _xf_to(root: Node3D, n: Node3D) -> Transform3D:
 	return xf
 
 
+## The hull without its wings, for the camera (YardArt.view_wall): it can see past a wing.
+static func _hull_box(shape: ConcavePolygonShape3D) -> AABB:
+	var box := AABB(Vector3(0, 0.8, 0), Vector3.ZERO)
+	for v: Vector3 in shape.get_faces():
+		if absf(v.x) < 0.8:
+			box = box.expand(v)
+	return box
+
+
 ## Turns the ship's body on or off. Returns true when this call turned it on.
 static func set_solid(s: ShipModel, on: bool) -> bool:
 	if s == null or not is_instance_valid(s):
@@ -678,6 +745,7 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 	if not on:
 		if body:
 			(body.get_child(0) as CollisionShape3D).disabled = true
+			(s.get_node("ViewWall") as Node3D).visible = false
 		return false
 	if body == null:
 		body = StaticBody3D.new()
@@ -689,6 +757,9 @@ static func set_solid(s: ShipModel, on: bool) -> bool:
 		cs.disabled = true
 		body.add_child(cs)
 		s.add_child(body)
+		var hull := _hull_box(cs.shape as ConcavePolygonShape3D)
+		YardArt.view_wall(s, hull.size, hull.get_center())
+	(s.get_node("ViewWall") as Node3D).visible = true
 	var cs2: CollisionShape3D = body.get_child(0)
 	if not cs2.disabled:
 		return false
@@ -1820,6 +1891,7 @@ func _release_radio() -> void:
 
 
 func _exit_tree() -> void:
+	Loader.release(self)
 	_release_radio()
 	_end_climb_out()
 

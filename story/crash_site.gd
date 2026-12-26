@@ -320,7 +320,7 @@ func _process(delta: float) -> void:
 	if _beacon:
 		var ph: float = fmod(_t, 0.7)
 		var on: bool = (ph < 0.08 or (ph > 0.16 and ph < 0.22)) if stage == 0 else fmod(_t, 2.2) < 0.15
-		_beacon.emission_energy_multiplier = 3.0 if on else 0.3
+		_beacon.emission_energy_multiplier = 1.0 if Settings.calm_light() else (3.0 if on else 0.3)
 	if stage != 0:
 		return
 	_spark_t -= delta

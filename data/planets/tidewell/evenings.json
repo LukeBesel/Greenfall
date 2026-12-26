@@ -1,0 +1,40 @@
+{
+  "_doc": "At half clean, four crews put on a little show. Each faces out to sea on the back of the 14 m landmark raft in TideSite._landmark_raft, clear of the kiosk and the ramp. at = [x, z, yaw in degrees] in site metres, tried in order. The frame and the last pose stay together. See docs/EVENINGS.md.",
+  "script": "res://planet/planets/tidewell/evenings.gd",
+  "party_at": 0.5,
+  "flags": ["#c75239", "#d9a349", "#ede1be", "#407e75", "#456581"],
+  "towns": {
+    "north_quay": {
+      "act": "crab",
+      "at": [[28.981, 5.796, 78.69], [28.924, 6.54, 78.69], [29.215, 5.088, 78.69]],
+      "call": "The crew at North Quay made a crab out of a fish tin. Look behind the pump.",
+      "prompt": "E   Wind up the crab",
+      "juno": "That's the gardeners' spare hat. I suppose he works here now.",
+      "caption": "North Quay. First day on the job."
+    },
+    "bell_moorings": {
+      "act": "octopus",
+      "at": [[4.19, 34.071, 7.595], [3.468, 34.258, 7.595], [4.935, 34.062, 7.595]],
+      "call": "A rope octopus is hanging behind the light at Bell Moorings. He wants to say hello.",
+      "prompt": "E   Pull the cord",
+      "juno": "Lumi, is it rude if I only wave back once?",
+      "caption": "Bell Moorings. Eight hellos."
+    },
+    "pims_hill": {
+      "act": "tree",
+      "at": [[3.484, 29.031, 6.843], [2.76, 29.209, 6.843], [4.229, 29.032, 6.843]],
+      "call": "Behind the pump on Pim's Hill, the crew has made Grandad's tree out of old boards.",
+      "prompt": "E   Unfold the tree",
+      "juno": "They made Pim's seat a little lower. Now both of them can sit in the shade.",
+      "caption": "Pim's Hill. Room for two."
+    },
+    "tern_rocks": {
+      "act": "terns",
+      "at": [[4.884, 33.978, 7.595], [4.162, 34.165, 7.595], [5.629, 33.97, 7.595]],
+      "call": "It's time to count the birds at Tern Rocks. The crew is behind the light.",
+      "prompt": "E   Count the wooden terns",
+      "juno": "Last time they counted one. I've been looking forward to saying two.",
+      "caption": "Tern Rocks. Six."
+    }
+  }
+}

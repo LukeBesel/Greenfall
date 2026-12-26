@@ -53,7 +53,7 @@ func set_state(_c: BaseCharacter, state: String, level: int) -> void:
 		var fixed: String = p[3]
 		KitMat.apply(mi, fixed if fixed != "" else state, level >= 2)
 		if p[4] >= 0:
-			mi.set_surface_override_material(p[4], FloraKit.material())
+			mi.set_surface_override_material(p[4], FloraKit.material_near_fade())
 
 
 ## Commits a batch's groups under c.
@@ -67,7 +67,7 @@ func flush(c: BaseCharacter, bt: Batch, label: String = "") -> void:
 		mi.name = "%s_%s" % [label, gname] if label != "" else gname
 		var leaves := (mi.mesh as ArrayMesh).surface_find_by_name("leaves" if gname == "alive" else "foliage")
 		if leaves >= 0:
-			mi.set_surface_override_material(leaves, FloraKit.material())
+			mi.set_surface_override_material(leaves, FloraKit.material_near_fade())  # crowns over the sidewalk open up before Lumi
 		_parts.append([mi, gd[0], gd[1], gd[2], leaves])
 	bt.builders.clear()
 
@@ -237,6 +237,7 @@ static func _shrub(b: KitMesh.Builder, t: Transform3D, r: float) -> void:
 func tree(c: BaseCharacter, bt: Batch, p: Vector2, h: float = 7.0) -> void:
 	var b: KitMesh.Builder = bt.g("all")
 	var t := Transform3D(_yaw(c.rng.randf() * TAU), Vector3(p.x, 0, p.y))
+	c.trees.append(p)
 	# The grate's continuous folded lip and radial slats share one surface.
 	var rim := PackedVector3Array([Vector3(0.75, 0, 0), Vector3(0.75, 0.04, 0), Vector3(0.73, 0.06, 1), Vector3(0.66, 0.06, 1), Vector3(0.65, 0.04, 0), Vector3(0.65, 0, 0)])
 	var square := t * Transform3D(_yaw(PI * 0.25).scaled(Vector3(sqrt(2.0), 1, sqrt(2.0))), Vector3.ZERO)

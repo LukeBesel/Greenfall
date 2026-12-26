@@ -248,7 +248,7 @@ func _quiet() -> bool:
 	var orb: Variant = world.get("orbit")
 	if orb is SliceOrbit and (orb as SliceOrbit).overlay_open() or StoryScene.juno_open(world):
 		return false
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return false
 	# Not during a rocket flight between bases: a beat's film took the camera with Lumi in the air,
 	# and he landed with his controls still held (all-bases walk, Stack Works -> Crane Court).
@@ -291,6 +291,7 @@ func _beat_memory() -> bool:
 	c.world = world
 	world.add_child(c)
 	c.begin()
+	StoryScene.stand_still(world)
 	var p: Vector3 = (world.patch as Node3D).global_position
 	var model: PatchModel = _model()
 	var up: Vector3 = WorldUp.at(world, p)  # [orbE] local up on a round planet
@@ -300,7 +301,7 @@ func _beat_memory() -> bool:
 	var side: Vector3 = front.cross(up).normalized()
 	c.cam.global_transform = Transform3D(Basis(), p + front * 2.6 + side * 0.9 + up * 1.2).looking_at(p + up * 0.8, up)
 	if model:
-		model.flash()
+		if not Settings.calm_light(): model.flash()
 		model.set_happy(1.0)
 	Audio.film_cue("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
@@ -324,10 +325,11 @@ func _beat_memory() -> bool:
 	lumi.position = Vector3(0.6, 0.15, 1.2)
 	lumi.rotation.y = 0.6
 	lumi.set_happy(1.0)
-	st.env.adjustment_saturation = 0.8
+	st.env.adjustment_saturation = 1.0
 	st.aim(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), 44.0)
 	await c.settle()
-	st.shot(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), g + Vector3(3.2, 1.6, 4.6), g + Vector3(0.4, 0.9, 1.0), 11.0, 44.0, 40.0)
+	if not Settings.reduced_motion:
+		st.shot(g + Vector3(5.5, 2.4, 7.5), g + Vector3(0.3, 1.0, 1.0), g + Vector3(3.2, 1.6, 4.6), g + Vector3(0.4, 0.9, 1.0), 11.0, 44.0, 40.0)
 	c.fade_to(0.0, 1.2)
 	c.caption(tr("A memory  ·  the garden deck of the Cradle"))
 	var t: float = 0.0
@@ -357,9 +359,9 @@ func _beat_glow() -> void:
 	var p: Vector3 = (world.patch as Node3D).global_position
 	if model:
 		var tw := model.create_tween()
-		tw.tween_property(model, "core_glow", 2.4, 0.5)
+		tw.tween_property(model, "core_glow", GLOW_BRIGHT if Settings.calm_light() else 2.4, 0.5)
 		tw.tween_property(model, "core_glow", GLOW_BRIGHT, 1.6)
-		model.flash()
+		if not Settings.calm_light(): model.flash()
 		model.set_happy(1.0)
 	var gu: Vector3 = WorldUp.at(world, p)  # [orbB] local up on a round planet
 	Vfx.burst("big_sparkle", p + gu * 1.0, Color(0.5, 1.0, 0.85), 1.2)
@@ -398,6 +400,7 @@ func _beat_ark_star() -> void:
 		sd.frozen = true
 		sd.time_of_day = 0.02
 	var patch: Node3D = world.patch
+	StoryScene.stand_still(world)  # the screen is black now
 	var p: Vector3 = patch.global_position
 	var model: PatchModel = _model()
 	# Low behind Lumi, looking up past it at the sky.

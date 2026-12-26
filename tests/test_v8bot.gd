@@ -721,9 +721,23 @@ func test_command_dispatch_uses_the_reticle_without_painting(device: String = us
 	assert_eq(cmd.dispatch_hint, "")
 
 
+## The stick's click may do something else in play: in Juno's view it still sends the robot.
+func test_a_button_reused_in_play_still_sends_from_the_command_view() -> void:
+	var fixture := _three_and_a_zone()
+	var crew: SphereCrew = fixture[0]
+	var goal: int = fixture[2]
+	var cmd := _painter(crew, goal)
+	crew.cells.set_state(goal, 0)
+	crew.cells.set_junk(goal, 1.0)
+	assert_true(bool(Settings.bind("jump", Settings._joy(JOY_BUTTON_RIGHT_STICK))["ok"]))
+	_pad_edge(cmd, JOY_BUTTON_RIGHT_STICK)
+	assert_true(crew._claimed.has(goal))
+	Settings.reset_bindings()
+
+
 func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	var style := Settings.glyph_style
-	var original := InputMap.action_get_events("lens_view")
+	var original := InputMap.action_get_events("cmd_send")
 	var cmd := _painter(_crew(), 100)
 	cmd.crew.units.append({"role": "water"})
 	cmd.using_pad = true
@@ -740,7 +754,7 @@ func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	assert_string_contains(hints[2], "X ·")
 	assert_string_contains(hints[2], "RS")
 	cmd.crew.units.pop_back()
-	Settings.set_binding("lens_view", Settings._joy(JOY_BUTTON_X))
+	Settings.set_binding("cmd_send", Settings._joy(JOY_BUTTON_X))
 	assert_null(SphereCommand.dispatch_binding(true), "erase still owns this button")
 	_pad_edge(cmd, JOY_BUTTON_A)
 	assert_true(cmd.zone_here())
@@ -748,12 +762,12 @@ func test_command_hints_follow_pad_family_and_live_dispatch_binding() -> void:
 	assert_false(cmd.zone_here())
 	cmd.using_pad = false
 	var key := Settings._key(KEY_I)
-	Settings.set_binding("lens_view", key)
+	Settings.set_binding("cmd_send", key)
 	assert_eq(Settings.event_label(SphereCommand.dispatch_binding(false)), Settings.event_label(key))
 	assert_false(" ".join(CommandOverlay.hint_lines(cmd)).contains(Settings.event_label(key) + " "), "only the few shown keys are ever named")
-	Settings.set_binding("lens_view", Settings._key(KEY_MINUS))
+	Settings.set_binding("cmd_send", Settings._key(KEY_MINUS))
 	assert_null(SphereCommand.dispatch_binding(false), "the robot count still owns minus")
-	Settings._set_events("lens_view", original)
+	Settings._set_events("cmd_send", original)
 	Settings.glyph_style = style
 
 

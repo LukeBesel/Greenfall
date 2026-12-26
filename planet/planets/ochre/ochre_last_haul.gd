@@ -29,6 +29,7 @@ const SNAG_EVERY: float = 210.0
 const SNAG_KINDS: Array[String] = ["stone", "gate", "stone", "crate"]
 const STOP_SHORT: float = 11.0                  # his nose is 6 m before his middle
 const USE_M: float = 3.4
+const CLEAR_M: float = 7.0                      # half his length, and a step
 const CAB := Vector3(-6.4, 0.0, -10.3)           # before OH-7's cab, in the truck stop's own frame (hubs.gd truck_stop)
 const OH7 := Vector3(-19.0, 0.0, -18.0)
 const OH7_YAW: float = -0.55
@@ -380,7 +381,7 @@ func _tend() -> void:
 	if use == null:
 		return
 	if _cab == null and str(def.get("part")) == "call" and _on_stop(CAB) != null:
-		_cab = _anchor(use, _on_stop(CAB), tr("%s   answer OH-7") % "E", _answer)
+		_cab = _anchor(use, _on_stop(CAB), func() -> String: return tr("%s   answer OH-7") % "E", _answer)
 	if truck != null:
 		_tend_snags(use)
 		_tend_fallen(use)
@@ -391,8 +392,8 @@ func _tend() -> void:
 					var side: float = -7.0 if i % 2 == 0 else 7.0
 					@warning_ignore("integer_division")
 					var xf: Transform3D = _beside(_leave_m[int(LOADS[part])], Vector2(side, -5.5 + 5.0 * (i / 2)))
-					var words: String = tr("%s   load the crate") if part == "load_glass" else tr("%s   load the plant")
-					var thing: Node3D = _anchor(use, xf, words % "E", _load_piece.bind(part, i))
+					var words := func() -> String: return (tr("%s   load the crate") if part == "load_glass" else tr("%s   load the plant")) % "E"
+					var thing: Node3D = _anchor(use, xf, words, _load_piece.bind(part, i))
 					thing.add_child(_piece("glass" if part == "load_glass" else "pot", i))
 					_things["%s:%d" % [part, i]] = thing
 	if str(def.get("part")) == "garden" and not str(_state["garden"]).contains("0") and _things.has("garden:5") and not over and not _busy:
@@ -401,7 +402,8 @@ func _tend() -> void:
 		_tend_garden(use, str(def.get("part")) == "garden")
 
 
-func _anchor(use: Interactables, xf: Transform3D, words: String, on_use: Callable) -> Node3D:
+## `words` is asked for each time it is shown: the thing outlives a change of the language.
+func _anchor(use: Interactables, xf: Transform3D, words: Callable, on_use: Callable) -> Node3D:
 	var n := Node3D.new()
 	add_child(n)
 	n.global_transform = xf
@@ -443,7 +445,8 @@ func _tend_snags(use: Interactables) -> void:
 				add_child(n)
 				n.global_transform = _frame_at(float(_snags[i]["m"]))
 			else:
-				n = _anchor(use, _frame_at(float(_snags[i]["m"])), (tr("%s   roll the stone aside") if stone else tr("%s   open the gate")) % "E", _clear_snag.bind(i))
+				var words := func() -> String: return (tr("%s   roll the stone aside") if stone else tr("%s   open the gate")) % "E"
+				n = _anchor(use, _frame_at(float(_snags[i]["m"])), words, _clear_snag.bind(i))
 			n.add_child(_stone(i) if stone else _gate())
 			_snag_nodes[i] = n
 			if cleared:
@@ -475,7 +478,7 @@ func _set_snag(i: int, k: float) -> void:
 
 func _tend_fallen(use: Interactables) -> void:
 	if float(_state["off"]) >= 0.0 and _fallen == null and truck != null:
-		_fallen = _anchor(use, _beside(float(_state["off"]), Vector2(1.6, 0.0)), tr("%s   put the crate back") % "E", _put_back)
+		_fallen = _anchor(use, _beside(float(_state["off"]), Vector2(1.6, 0.0)), func() -> String: return tr("%s   put the crate back") % "E", _put_back)
 		var box: Node3D = _piece("glass", 0)
 		box.rotation.y = 0.7
 		_fallen.add_child(box)
@@ -540,7 +543,7 @@ func _tend_garden(use: Interactables, asked: bool) -> void:
 			add_child(bed)
 			bed.global_transform = xf
 		else:
-			bed = _anchor(use, xf, tr("%s   plant it here") % "E", _plant.bind(i))
+			bed = _anchor(use, xf, func() -> String: return tr("%s   plant it here") % "E", _plant.bind(i))
 		bed.add_child(_bed(i))
 		(bed.get_child(0).get_node("Plant") as Node3D).scale = Vector3.ONE * (1.0 if planted else 0.001)
 		(bed.get_child(0).get_node("Plant") as Node3D).visible = planted
@@ -575,9 +578,13 @@ func _end_soon() -> void:
 
 
 ## Not under an open screen: behind the pause menu the scene played out unseen, and the film's end then
-## left the HUD hidden for good. Not away from the garden either.
+## left the HUD hidden for good. Nor under Juno's robots page, which any_screen_open() does not count.
+## Nor behind the loading screen: the world runs there already, and after a game closed in the scene its
+## beginning went by unseen. Not away from the garden either.
 func _may_film() -> bool:
 	var world: Node = line.get_parent()
+	if Loader.active or StoryScene.juno_open(world):
+		return false
 	var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
 	if orbit != null and (orbit.any_screen_open() or (orbit.sites != null and orbit.sites.hop != null and orbit.sites.hop.flying)):
 		return false
@@ -593,6 +600,7 @@ func _farewell() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)  # he may be on the run again since the last plant
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
@@ -631,7 +639,7 @@ func _farewell() -> void:
 	_busy = false
 
 
-## Low before the garden, OH-7 behind it, slowly drawing back.
+## Low before the garden, OH-7 behind it, slowly drawing back (Reduced motion: one still, half way).
 func _frame_garden(cam: Camera3D) -> void:
 	var f: Transform3D = _stop_frame()
 	var b := Basis(Vector3.UP, OH7_YAW)
@@ -640,6 +648,9 @@ func _frame_garden(cam: Camera3D) -> void:
 	var z: Vector3 = f * (OH7 + b * Vector3(38.0, 6.5, 15.0))
 	var at: Vector3 = f * (OH7 + b * Vector3(6.0, 4.0, 0.0))
 	cam.fov = 52.0
+	if Settings.reduced_motion:
+		cam.look_at_from_position(a.lerp(z, 0.5), at, up)
+		return
 	cam.look_at_from_position(a, at, up)
 	cam.create_tween().tween_method(func(k: float) -> void:
 		cam.look_at_from_position(a.lerp(z, k), at, up), 0.0, 1.0, 20.0).set_trans(Tween.TRANS_SINE)
@@ -768,6 +779,8 @@ func trail_site(def: Dictionary) -> int:
 
 ## Where to go, and whether E is wanted there.
 func _mark(def: Dictionary) -> Array:
+	if _path.is_empty() and str(def.get("part")) in ["load", "drive"]:
+		return [null, false]  # no such roads (_skip_roads): the card still shows each of these steps for a moment
 	match str(def.get("part")):
 		"call":
 			return [_cab.global_position, true] if is_instance_valid(_cab) else [_pad(5), false]
@@ -808,6 +821,43 @@ func trail_target(def: Dictionary) -> Variant:
 ## For the test player: whether E is wanted at the marker.
 func trail_press(def: Dictionary) -> bool:
 	return bool(_mark(def)[1])
+
+
+## For PuzzleHelp (by OchreLampLine). Only the drives: the call, the loading and the garden are a few
+## presses side by side, and the garden's film needs Lumi there.
+func can_skip_drive(def: Dictionary) -> bool:
+	return str(def.get("part")) == "drive" and open() and not _path.is_empty() and truck != null \
+		and _drive() < DRIVES.size() and DRIVES[_drive()] == str(def.get("key"))
+
+
+## OH-3 stands at the end of the drive, from wherever he and Lumi are: what lay on his road is out of
+## the way, a crate that fell is back on his bed, and the rocket goes ahead as it does past the middle.
+func skip_drive(def: Dictionary) -> void:
+	if not can_skip_drive(def):
+		return
+	var leg: int = _drive()
+	var goal: float = _stop_m[leg + 1]
+	for i: int in _snags.size():
+		if float(_snags[i]["m"]) > goal or (_state["done"] as Array).has(i):
+			continue
+		if _snag_nodes.has(i):
+			_clear_snag(i)
+		else:
+			(_state["done"] as Array).append(i)
+	if is_instance_valid(_fallen):
+		_drop(_fallen)
+		_fallen.queue_free()
+	_fallen = null
+	_state["off"] = -1.0
+	_speed = 0.0
+	if (_dir_at(goal) * line.land.terrain.R).distance_to(line.land.focus.global_position) < CLEAR_M:
+		goal -= STOP_SHORT + 2.0  # Lumi stands there: he halts before him, near enough to count (_count_drive)
+	_state["at"] = maxf(goal, float(_state["at"]))
+	truck.global_transform = _frame_at(float(_state["at"]))
+	_show_cargo()
+	_save()
+	_count_drive()
+	line.rocket_to(STOPS[leg + 1])
 
 
 ## Past the middle of a drive the rocket goes on to the base ahead.

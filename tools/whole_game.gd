@@ -4,7 +4,9 @@ extends RefCounted
 ##   --whole-game=play --autoplay --far-chain-max=1000000 --time-scale=8
 ##       the pacing bot (tools/autoplay.gd) plays the planet with what it earns. The run stops when the
 ##       next planet is open and its drive is owned or can be paid, or on the last planet when the
-##       Museum can be paid.
+##       Museum can be paid. With --whole-game-empty=1 the purse, the Parts and the robots of the save
+##       are taken away first: that is how a first landing starts since 26 December.
+##       --whole-game-minutes=N plays N minutes instead, past the next planet or the Museum.
 ##   --whole-game=fly
 ##       real input: quit and Continue, the rocket's list, the map, the drive, the launch. On the next
 ##       planet: its own money, crew, card and save. Then back to the planet left behind (crew, away pay,
@@ -15,6 +17,8 @@ extends RefCounted
 ##   --whole-game=visit --whole-game-to=0
 ##       flies to a planet Lumi has been to, by the map, and checks its crew and pay. STAGED with
 ##       --whole-game-away=SECONDS: that much more time away is counted before the flight.
+##   --whole-game=parcel --parcels [--parcel=ID] [--parcel-shots=/abs/dir] [--parcel-anew]
+##       a parcel between worlds from a save that has opened the way on (tools/parcels/play.gd).
 ##   --whole-game=clean [--whole-game-share=0.5]
 ##       STAGED: every hex that counts on this planet is handed over except one. Lumi clears that one with
 ##       the scoop key, then the planet's finish moment, quit and Continue. With a share, only that much
@@ -59,6 +63,8 @@ static func run_dev(so: SliceOrbit) -> void:
 			await _clean(so)
 		"home":
 			await _home(so)
+		"parcel":
+			await (load("res://tools/parcels/play.gd") as GDScript).call("run", so)
 		"visit":
 			await _visit(so, int(DevHooks.get_f("whole-game-to", 0.0)))
 		_:
@@ -97,9 +103,12 @@ static func _nav(k: int) -> int:
 static func _play(so: SliceOrbit) -> void:
 	var tree: SceneTree = so.w.get_tree()
 	await WalkPlanets._ready(so)
+	if DevHooks.has("whole-game-empty"):
+		_empty(so)
 	_say("start", so)
 	var here: int = Homeward.current_planet()
 	var opened: bool = false
+	var until: float = _played() + DevHooks.get_f("whole-game-minutes", 0.0) * 60.0
 	while true:
 		await tree.create_timer(1.0).timeout
 		if not is_instance_valid(so) or not is_instance_valid(so.w) or Homeward.current_planet() != here:
@@ -109,7 +118,10 @@ static func _play(so: SliceOrbit) -> void:
 		if so.sites.hop.flying or SaveManager.in_flight() or VerdanceEnding.playing:
 			continue
 		var to: int = _next()
-		if to > 0:
+		if DevHooks.has("whole-game-minutes"):
+			if _played() < until:
+				continue
+		elif to > 0:
 			if Homeward.departure_blocker(here) != "":
 				continue
 			if not opened:
@@ -125,6 +137,19 @@ static func _play(so: SliceOrbit) -> void:
 		print("%s PASS" % TAG)
 		tree.quit()
 		return
+
+
+static func _played() -> float:
+	return float(GameState.stats.get("time_played", 0.0))
+
+
+static func _empty(so: SliceOrbit) -> void:
+	for id: String in ["cubes", "parts"]:
+		GameState.spend(id, GameState.get_currency(id))
+	var crew: SphereCrew = WalkBases._crew(so)
+	var record: Dictionary = crew.to_dict()
+	record["robots"] = []
+	crew.from_dict(record)
 
 
 # --- Flying on --------------------------------------------------------------------------------
@@ -169,10 +194,10 @@ static func _fly(so: SliceOrbit) -> void:
 	WalkPlanets._check(Homeward.current_planet() == from and Currencies.local_name() == WalkPlanets.tr_(WalkPlanets.MONEY[from]), "back on %s with its own money" % Homeward.planet_name(from))
 	_same(WalkBases._staff(so), crew, "the crew left on %s" % Homeward.planet_name(from))
 	for i: int in 40:
-		if WalkPlanets._said("while we were away"):
+		if WalkPlanets._said("your robots on"):
 			break
 		await WalkPlanets._wait(tree, 0.5)
-	WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
+	WalkPlanets._check(WalkPlanets._said("your robots on"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("your robots on"))
 	WalkPlanets._check(_money() > left, "they earned money while Lumi was away (%.0f, was %.0f)" % [_money(), left])
 	WalkPlanets._check(Homeward.planet_clean(from) >= clean - 0.0001, "%s is no dirtier than it was (%.3f%%, was %.3f%%)" % [Homeward.planet_name(from), Homeward.planet_clean(from) * 100.0, clean * 100.0])
 	WalkPlanets._check(Museum.unlocked() and HubBuilds.listed(so.w, "museum"), "%s's Museum is on the workbench's list" % Homeward.planet_name(from))
@@ -220,7 +245,7 @@ static func _visit(so: SliceOrbit, to: int) -> void:
 	WalkPlanets._check(here >= crew and here <= crew + orders.size(), "%s: %d robots, %d in its save, the Fabricator began %d more" % [tn, here, crew, orders.size()])
 	WalkPlanets._check(Homeward.clean_share(to) >= clean - 0.0001, "%s: %.3f%% clean, %.3f%% on the map before" % [tn, Homeward.clean_share(to) * 100.0, clean * 100.0])
 	if away >= RemoteProgress.min_away_s() and clean < 1.0:  # robots on finished ground earn nothing, and nothing is said
-		WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
+		WalkPlanets._check(WalkPlanets._said("your robots on"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("your robots on"))
 	so = await _again(so)
 	if so != null:
 		_say("end", so)

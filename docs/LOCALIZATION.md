@@ -8,25 +8,29 @@ locale/
   greenfall.pot   template, generated (never edit)
   pseudo.po       pseudo-locale, generated (never edit)
   de.po fr.po es.po pt_BR.po zh_CN.po ja.po
-                  complete MACHINE DRAFTS (Nov 2026), not yet reviewed by native speakers
+                  player-facing languages, with draft status in each PO header
 ```
 
-All six languages are complete drafts written by an AI translator (3,842 strings each, Nov 2026;
-the second pass filled wildlife, Lumi designs and the late game; the third Glim, profiles, songs and world arcs). They are
-shown to players today (Settings > Gameplay > Language, and "System default" on a matching OS), so
-a review pass per language is the next step before a store release; see "Reviewing a machine
-draft" below.
+Settings offers a language picker under Basics and Gameplay. `Settings.LANGUAGES` supplies
+the choices to `ui/settings_panel.gd`. Use `python3 tools/l10n_status.py`
+after extraction for the current counts. Coverage measures whether text is present. Native
+review, tone and layout still need separate checks.
 
-The PO files are registered in `project.godot` under `internationalization/locale/translations`
-and are exported by the `locale/*.po` include filter in `export_presets.cfg`.
+`project.godot` sets the fallback to English. At startup `autoload/FirstPicture.gd` requests
+the likely language file. `Settings.apply_language()` calls `_load_translation()` for the
+selected locale, registering its PO with `TranslationServer` when needed. Headless runs load
+all available files in the language list so tests can switch freely. The export presets
+include `locale/*.po`. `PlanetWords.apply()` handles local wording from
+`data/planet_words.json` when the language or active planet changes.
 
 ## How strings get translated
 
 - **Code.** Player-facing strings in GDScript go through `tr("...")`, plurals through
   `tr_n("%d part", "%d parts", n) % n`. In `static func`s use `TranslationServer.translate("...")`
   (and `translate_plural`). `robots/robot.gd` uses a local `_t("...")` for its status line.
-- **Format strings, not concatenation.** `tr("Sold %s cubes") % x`, never `"Sold " + x + " cubes"`, so
-  a translation can move the number. Several values: `tr("%s fleet upgraded to %s.") % [a, b]`.
+- **Format complete sentences.** Translate before substitution so a number can move within
+  the sentence. For example, `tr("Clean %d hexes near %s.") % [need, town]`. Keep positional
+  arguments in the same order in every language.
 - **Data files.** `data/*.json` stay in English. The English text is the msgid and is passed through
   `tr()` where it is shown (`tr(str(def["name"]))`). Formatted data strings (`"Press %d metal bales"`,
   WREN lines with `{name}`) are translated *before* formatting: `tr(str(t["text"])) % n`,
@@ -38,28 +42,45 @@ and are exported by the `locale/*.po` include filter in `export_presets.cfg`.
 - **Const tables.** `const` arrays/dictionaries cannot call `tr()`. They are translated where they
   are shown, and marked for the extractor with a trailing `# l10n` comment (one line) or a
   `# l10n:begin` / `# l10n:end` block. Dictionary keys are never extracted (they are ids).
-- **Controls.** Labels and Buttons auto-translate a plain msgid in `.text`, so literal-only text
-  updates live when the language changes. Text built in code refreshes when its screen is rebuilt
-  (the Settings panel rebuilds itself on a language change).
+- **Controls.** Plain message IDs in labels and buttons follow the current language. On a
+  live switch `Settings.apply_language()` also calls `ui/relabel.gd` for already translated
+  control properties. Check open panels as well as rebuilt screens.
 - **Logic never compares translated text.** Where code used to test display text
   (`why.begins_with("Energy")`), it now compares against the translated prefix or the English
   source (`Robot.status_text()` stays English for logic; `status_label()` is the display copy).
 
 ## Extracting strings
 
-```
-python3 tools/extract_strings.py          # rebuild POT + pseudo.po, merge new msgids into *.po
-python3 tools/extract_strings.py --check  # CI: exit 1 if the POT is out of date
-python3 tools/extract_strings.py --missing > tools/words/new/<branch>.json  # what your branch has to translate
+For new player text, run `python3 tools/extract_strings.py --missing` at the repository
+root. It prints missing simple entries across the project, excluding contexts and plurals.
+Select the new lines for this branch. Redirecting into `tools/words/new/` would create or
+truncate a JSON file before the extractor reads that same directory.
+
+Save the completed entries as `tools/words/new/NAME.json` with a unique job name.
+Use the English text as the key and supply all six translations, following this shape.
+
+```json
+{"English": {"de": "", "es": "", "fr": "", "ja": "", "pt_BR": "", "zh_CN": ""}}
 ```
 
-A branch with new texts brings its translations in a file of its own, `tools/words/new/<branch>.json`
-(`{"English": {"de": "", "es": "", "fr": "", "ja": "", "pt_BR": "", "zh_CN": ""}}`), so branches never clash.
-`python3 tools/words/look_up.py "North Quay"` shows how a name was translated so far, and
-`python3 tools/words/check.py tools/words/new/<branch>.json` finds empty lines, lost `%s` and characters the
-game's fonts lack. Then run `python3 tools/extract_strings.py` once more: it fills the `.po` files.
+Replace the empty values before checking. `python3 tools/words/look_up.py "North Quay"`
+shows existing translations. Substitute your actual filename for `NAME.json` below.
 
-It scans:
+```sh
+python3 tools/words/check.py tools/words/new/NAME.json
+python3 tools/extract_strings.py
+python3 tools/extract_strings.py --check
+python3 tools/l10n_status.py --check
+```
+
+The first command requires FontTools. It checks each named file for six values, matching
+marks and missing Chinese or Japanese glyphs above U+2E7F. **Without file arguments it
+checks zero texts.** Check the count per file and the order of positional arguments.
+Extraction rewrites the POT and pseudo-locale and merges the real POs. The two final checks
+cover POT freshness and translation gaps respectively. For changes to existing translations,
+use the guarded edits described under “Polishing words” below.
+
+The extractor scans the following sources.
 
 - GDScript: `tr`, `atr`, `_t`, `tr_n`, `TranslationServer.translate(_plural)`, plus `# l10n`-marked
   lines and blocks. Scenes (`.tscn`): `text`, `tooltip_text`, `placeholder_text`, `title`.
@@ -68,11 +89,14 @@ It scans:
   `wren_lines.json`, the `wren` pools in `events.json`,
   and memory-shard `kind`s. Data-only files (`assets.json`, `steam.json`, tuning files) are skipped.
   When a new JSON file or field is player-facing, add it to `JSON_RULES`.
+  A planet's own files are read too: `data/planets/<id>/*.json` (`marks.json`, `odd_finds.json`, ...),
+  `data/planets/<id>/fun/`, `planet/planets/<id>/fun_*.json` and `data/wakes/`. The fields of `fun/` and
+  `data/wakes/` are in `FOLDER_RULES`. `python3 -m unittest discover -s tests -p test_extract_strings.py` checks it.
 
-Rerun it after any text change. Existing translations are kept, new msgids are added empty, and
-msgids that disappeared stay at the end of each `.po` as obsolete `#~` entries (Poedit and Weblate
-can drop them). Source references (`#: ui/hud.gd:289`, `#: data/goals.json:goals[hex_1].text`)
-tell translators where a string appears.
+Run the extractor after text changes. New word files fill empty entries. Existing translations
+survive unless a matching polish edit applies. Removed entries stay at the end of each
+`.po` as obsolete `#~` entries. Poedit and Weblate may drop them. Source references
+beginning with `#:` tell translators where a string appears.
 
 ### Context comments
 
@@ -92,7 +116,8 @@ For one English word with two meanings, use a context: `tr("Clean", "hex state")
 1. Create `locale/xx.po` with just a header (copy `locale/de.po`'s first lines; set `Language: xx`
    and the right `Plural-Forms`, e.g. `nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);` for Russian).
 2. Run `python3 tools/extract_strings.py`: every msgid is merged in, empty.
-3. Add `res://locale/xx.po` to `internationalization/locale/translations` in `project.godot`.
+3. Check that the PO path matches `res://locale/xx.po` and the export filter. Leave
+   registration to `Settings._load_translation()` so startup reads only the selected translation.
 4. Add `["xx", "Name in its own language"]` to `Settings.LANGUAGES` (`autoload/Settings.gd`).
 5. When the translation is complete, add `"xx"` to `Settings.SYSTEM_LOCALES` so "System default"
    picks it on a matching OS (`Settings.system_locale_for()` maps `de_AT` to `de`, `pt_PT` to
@@ -117,21 +142,19 @@ Rules for every translation:
   and `[b]`/`[color=...]`/`[k]`/`[p]` tags. The order of `%s` may not change in one string (GDScript
   formats by position); if a sentence needs a different order, ask for the string to be split.
   `tests/test_l10n.gd` fails when a translation drops or adds a placeholder.
-- Interaction prompts start with the key letter: keep the leading `E   ` (`E   read the sign`);
-  the HUD replaces it with the current key or button glyph.
+- For new action hints use `{interact}` where the reader resolves it with `Tutorial.glyphs()`
+  or its equivalent. The HUD also formats `%s` with `Settings.glyph("interact")`. If a legacy
+  source starts with `E   `, preserve that exact prefix. See `ui/hud.gd` and `tests/test_l10n.gd`.
 - Keep `\n` line breaks where the layout needs them; text may be about 35% longer than English
   (the pseudo-locale tests that), much longer will be clipped.
-- Place names (Old Town, Verdance, the districts) and robot names are proper nouns and are not in
-  the POT; "GREENFALL" (the logo) stays as is.
+- Keep the logo “GREENFALL”. Look up established names in the catalogue. Place names may
+  appear alone or in sentences.
 
 ## Reviewing a machine draft
 
-The six full translations were drafted by an AI translator in one pass, with this brief: cozy,
-warm, playful; Lumi is a small, brave seed-keeper robot; WREN is a dry, kind AI companion. The
-brief changed on 8 Dec 2026 (track G10, "Words: voice and glossary" below): calm and plain, no
-jokes; strings rewritten since then follow the new brief, older ones are being brought over. Lumi, LM-1, WREN, Cradle,
-Verdance, Greenfall and the robot model names (Scoopie, Haul Bug, Seedling, Drip, Skimmer,
-Multibot) were kept in Latin script.
+The early drafts used a playful brief. Use the current voice and glossary below for review.
+Keep instructions plain. Reserve dry humour for finds, letters, signs and small talk.
+Check names against the current catalogue and context.
 
 **Why the entries are not marked `#, fuzzy`.** Godot's PO loader skips fuzzy entries at runtime
 (checked on 4.7: a fuzzy entry comes back untranslated), and `tools/extract_strings.py` drops `#,`
@@ -146,12 +169,11 @@ Review workflow, per language:
    lines (`data/wren_lines.json`, `story/`), then codex, goals and achievements (`data/*.json`).
 3. Play with `--locale=xx` and the pseudo checks below; in particular watch buttons and HUD
    labels for overflow (German and French run long) and check the tone of WREN against the brief.
-4. Keep placeholders, the `E   ` prompt prefix, `[k]`/`[p]`/bbcode tags and `\n` breaks (rules
-   above). `tests/test_l10n.gd` checks placeholders, the prompt prefix, completeness and plurals.
-5. For `zh_CN` and `ja`, rebuild the font subsets after editing (`python3 tools/build_cjk_fonts.py`,
-   below); the test fails if a translation uses a character the font lacks.
-6. When a language is reviewed, edit its header comment to `Reviewed: <who>, <date>` (and drop
-   "MACHINE DRAFT"), and note it in docs/archive/ROADMAP.md.
+4. Preserve placeholders, legacy prompt prefixes, tags and `\n` breaks. Run `tests/test_l10n.gd`
+   for placeholder, prompt, early-game coverage, plural and glyph checks.
+5. For `zh_CN` and `ja`, rebuild the subsets if the new text needs missing glyphs.
+6. After a full review, update the PO header's review status and report the scope and date
+   in the current handoff.
 
 Known draft caveats a reviewer should look at:
 
@@ -169,8 +191,11 @@ Known draft caveats a reviewer should look at:
 
 ## Filling a content drop
 
-New content arrives in English and shows in English until translated; `tests/test_l10n.gd`
-(`test_full_translations_complete`) fails while any language misses a string. To fill it:
+Use the branch JSON workflow above for new simple entries. For a catalogue-wide pass or
+context and plural entries, use the keyed draft format below. `test_full_translations_complete`
+allows up to 5% missing entries during a content drop. `test_early_game_strings_translated`
+allows none for its source list. Use `python3 tools/l10n_status.py --check` for a strict
+whole-catalogue result.
 
 1. `python3 tools/extract_strings.py` (new msgids are merged in, empty).
 2. `python3 tools/l10n_status.py` prints coverage per language; `--export` writes
@@ -194,7 +219,7 @@ plain words a child can read. Rules for every string, in English and in every tr
 - Short and concrete. Say the one fact. No filler, no exclamation mark unless something
   really happened. Dry humour belongs in finds, letters, signs and small talk, never in instructions. Never say what the screen already shows, and never say a thing twice (a WREN
   line must not repeat its card).
-- **WREN** is the ark's mind: three hundred years awake, tired, kind. Short whole sentences to
+- **WREN** is "he" in every language, like Lumi and Juno (Lucas's rule; `tests/test_wren_is_he.gd`). The ark's mind: three hundred years awake, tired, kind. Short whole sentences to
   Lumi (informal address). He says what he sees from up there and what it means to him. He is
   not a mascot: no jokes about himself, no stammering dots (the subtitle's glitch shows the weak
   signal).
@@ -222,10 +247,13 @@ plain words a child can read. Rules for every string, in English and in every tr
   bale is sold.
 - **Merging two branches' translations.** On a `locale/*.po` conflict run `python3 tools/l10n_union.py`
   (our side, plus every translation only their side has), then the extractor.
-- **Polishing words.** `tools/words/polish/*.json` holds edits of English sentences and of
-  translations, each with the old and the new text; `python3 tools/polish_words.py` applies them.
-  An edit is made only where the old text still stands, so it is safe to run again after a merge.
-  `tools/extract_strings.py` also puts the translations from that folder in by itself.
+- **Polishing words.** Put corrections in a dedicated `tools/words/polish/NAME.json`.
+  Under `words`, group rows by language. Each row names the English `id`, optional `ctx`,
+  current translation `was` and replacement `now`. `python3 tools/polish_words.py --check`
+  checks the edits without writing. The extractor applies translation rows when the entry
+  is empty or matches `was`. Verify the resulting PO, since a different existing translation
+  is left alone. Running `python3 tools/polish_words.py` without flags also applies English
+  edits in source files and runs extraction.
 - **Rewording English.** Put `old ==> new` lines in a table and run `python3 tools/reword.py TABLE`
   (whole string literals only, in *.gd, *.tscn and data/*.json), then `tools/extract_strings.py`
   and fill the six languages as in "Filling a content drop". The old translations stay at the end
@@ -241,8 +269,9 @@ tags and the prompt `E` are left intact. It shows at a glance:
 - a missing `]` means the text was cut off (layout overflow),
 - `?` boxes mean the font lacks a glyph.
 
-Pick it in Settings > Gameplay > Language > Pseudo (test), or start with `--locale=pseudo`.
-An automated pass lists on-screen text that skipped translation:
+Start with `--locale=pseudo`. The picker normally hides the test language. It appears when
+that override is active or the saved language is already pseudo (`picker_languages()` in
+`ui/settings_panel.gd`). The automated pass below looks for text that skipped translation.
 
 ```
 godot --headless --path . -- --fresh --autoplay --locale=pseudo --l10n-audit --time-scale=4 --quit-after=200
@@ -254,24 +283,23 @@ Dev hook: `--locale=xx` forces any locale for one run (never saved). The setting
 
 ## Fonts
 
-- **UI font**: Godot's built-in default (`ThemeDB.fallback_font`, Open Sans SemiBold), used through
-  `UITheme.font()` and the title font. Covers Latin-1, Latin Extended-A/B (DE, FR, ES, PT, PL, CS,
-  TR ...), Greek and Cyrillic, checked in `tests/test_l10n.gd` and by hand. No CJK or Hangul of
-  its own.
-- **Mono font** (`HoloFrame.mono()`): `ui/fonts/AnonymousPro-*.ttf`. Covers Latin-1, Latin Extended-A, Greek
-  and Cyrillic; lacks `ẞ` and some Latin Extended-B / Additional letters; no CJK of its own.
+- **Interface.** `UITheme.font()` uses Barlow Regular. `UITheme.face()` also provides
+  Medium, SemiBold, Bold and two SemiCondensed weights in `ui/fonts/barlow/`.
+  `project.godot` sets Barlow Medium as the custom font. Check widths with the weight,
+  size, spacing and text scale the control actually uses.
+- **Technical labels.** `HoloFrame.mono()` loads `ui/fonts/AnonymousPro-Bold.ttf` and
+  falls back to a system monospace face if unavailable.
 - **CJK fallback**: `ui/fonts/cjk/NotoSansSC-Subset.otf` (1.6 MB) and `NotoSansJP-Subset.otf`
   (1.7 MB), Noto Sans CJK Regular (OFL 1.1, `ui/fonts/cjk/OFL_NotoSansCJK.txt`). `ui/cjk_fallback.gd`
-  (`CJKFallback.apply()`, called from `Settings.apply_language()`) adds both as `fallbacks` on the
-  UI font and the mono font; the one matching the locale goes first, so shared Han characters
+  (`CJKFallback.apply()`, called from `Settings.apply_language()`) adds both as `fallbacks` on
+  `ThemeDB.fallback_font` and `HoloFrame.mono()`. The locale's subset comes first so shared Han characters
   get Japanese or Simplified Chinese glyph shapes. Both are always attached, so the language
   picker shows 简体中文 and 日本語 in every locale.
 - **Rebuilding the subsets.** Each subset holds every character its `.po` uses plus a base set
   (kana, CJK punctuation, full-width forms, GB2312 level 1 for SC, JIS X 0208 level 1 for JP), so
-  most review edits need no rebuild. After editing `zh_CN.po` or `ja.po`:
-  `apt-get install -y --no-install-recommends fonts-noto-cjk` (once), then
-  `python3 tools/build_cjk_fonts.py`. `tests/test_l10n.gd` (`test_cjk_glyphs_render`) fails when a
-  character is missing.
+  most review edits need no rebuild. If the new text needs a missing glyph, install
+  FontTools and the `fonts-noto-cjk` package on Linux. Run `python3 tools/build_cjk_fonts.py`
+  and check `test_cjk_glyphs_render` in `tests/test_l10n.gd`.
 - **Korean** would need a third subset (index 1, Noto Sans CJK KR, in `tools/build_cjk_fonts.py`).
 - **Robot body stencils** (`player/designs/*`, `robots/robot_visual.gd`) use system monospace fonts
   for decals; they are art and stay English.
@@ -280,17 +308,16 @@ Dev hook: `--locale=xx` forces any locale for one run (never saved). The setting
 
 - World signage in 3D: shop signs and banners in `planet/street_dressing.gd`, robot body decals
   (`HAUL`, `SKM-1`, stencils). They read as part of the art.
-- Proper names: districts and the planet (`planet/planet_data.gd`), robot names (`robots/fleet.gd`).
+- Some proper names remain unchanged by design. Check individual entries before translating.
 - Developer-only text: logs, `tools/` reports, the Steam status line, store-art renderers.
 - The Licenses page parsed from `docs/CREDITS.md` (asset names and authors).
 
-## Steam store languages to aim for first
+## Language coverage for the store
 
-German, French, Spanish (Spain), Portuguese (Brazil), Simplified Chinese, Japanese, Korean,
-Russian, in roughly that order: DE/FR/ES/PT-BR reuse the current fonts; RU needs only Cyrillic
-(covered); ZH-CN/JA/KO need the CJK fallback above and a layout pass (shorter strings, but taller
-glyphs). Steam lists "Interface" and "Subtitles" support per language; Greenfall has no voice, so
-interface + subtitles is full support. Store pages, capsule text and the trailer are localized
-separately in Steamworks (see docs/steam/).
+Check the target interface and subtitle languages against `Settings.LANGUAGES`. For a new
+script, including Cyrillic, verify the full character set and the layout in each face before
+promising support. Korean needs an additional subset. Store material is localized separately
+(see `docs/steam/`).
 
-Locale codes: `de`, `fr`, `es`, `pt_BR`, `zh_CN`, `ja`, `ko`, `ru`.
+The existing translations use `de`, `fr`, `es`, `pt_BR`, `zh_CN` and `ja`.
+Korean (`ko`) and Russian (`ru`) are possible additions.

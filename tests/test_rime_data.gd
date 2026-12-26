@@ -289,6 +289,8 @@ func _do(d: Dictionary, fleet: FakeFleet) -> void:
 				if key == "hexes_cleaned":
 					for c: int in int(target):
 						(GameState.orbit["hexes_paid"] as Dictionary)[str(c)] = true
+		"flag":
+			GameState.flags[key] = true
 		"tower":
 			GameState.flags["signal_tower"] = int(target)
 		"upgrade":
@@ -370,8 +372,7 @@ func _card(chain: Array, crew: Dictionary) -> Objectives:
 func test_nothing_on_the_card_is_done_by_the_landing_kit() -> void:
 	var kit: Dictionary = _json("homeward.json").get("arrival", {})
 	var crew: Dictionary = {}
-	for id: String in kit.get("robots", []):
-		crew[id] = int(crew.get(id, 0)) + 1
+	assert_eq(kit.keys(), ["research_tier"], "nothing but what is known")
 	var chain: Array = _built()
 	GameState.flags["rocket_tier"] = 1
 	GameState.flags["songs"] = {"first_cd": true, "found": [], "scratched": []}
@@ -495,6 +496,9 @@ func test_old_saves_land_on_the_first_job_they_have_not_done() -> void:
 		_find("cds_found", 1)
 		_find("treasures_found", 3)
 		GameState.stats.merge({"research_done": 8, "bales_recycled": 20, "contracts_done": 3}, true)
+		for d: Dictionary in _built():
+			if d.get("trail") == "tracks":  # and the story chapter that comes in between
+				GameState.stats[d["key"]] = d["target"]
 		var crew: Dictionary = {"frost_plow": 3}
 		var obj: Objectives = _card(_built(), crew)
 		obj._follow_route()
@@ -531,7 +535,7 @@ func test_a_finished_old_step_is_not_reopened_by_its_new_target() -> void:
 func test_chapters_start_on_the_card_in_order_and_cover_it() -> void:
 	var ids: Array = _ids(_built())
 	var chapters: Array = _json("chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 7, 12, "seven to twelve chapters (three are the story chapters on the ice)")
+	assert_between(chapters.size(), 7, 14, "seven to fourteen chapters (four are the story chapters on the ice)")
 	var seen: Dictionary = {}
 	var said: Dictionary = {}
 	var at: int = -1
@@ -622,8 +626,8 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light"],
-				k + " is a key systems/story_arc.gd, story/planet_steps.gd or a chapter of planet/planets/rime/tales/ reads")
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light", "tracks", "juno", "ways"],
+				k + " is a key systems/story_arc.gd, story/planet_steps.gd, systems/glim/glim_guide.gd or a chapter of planet/planets/rime/tales/ reads")
 
 
 ## "steps": {"hub_wake_3": {"why": "..."}}: Rime's own line for a generated base step
@@ -671,11 +675,12 @@ func test_nothing_is_said_twice_across_the_files() -> void:
 		all.append(str(h["reason"]))
 		all.append(str(h["hint"]))
 	var st: Dictionary = _json("story.json")
-	for k: String in ["arrive", "leave", "light"]:
+	for k: String in ["arrive", "half", "leave", "light", "lake_voice", "hall", "tracks"]:
 		for l: Variant in st.get(k, []):
 			all.append(str(l))
 	for id: String in st.get("steps", {}):
 		all.append(str(st["steps"][id]["why"]))
+	all.append_array((st.get("juno", {}) as Dictionary).values())
 	for l: String in all:
 		assert_false(said.has(l), "said once: " + l)
 		said[l] = true
@@ -704,5 +709,9 @@ func test_the_game_reads_this_card_once_it_is_applied() -> void:
 	assert_eq(Chapters.label(0, PLANET), "Chapter 1 · The frozen camp")
 	var k: int = Homeward.planet_index(PLANET)
 	StoryArc._cfg = {}
-	assert_eq(StoryArc.arrive_lines(k).size(), (_json("story.json")["arrive"] as Array).size())
+	var opening := StoryArc._lines(k, "arrive")
+	assert_eq(opening.size(), (_json("story.json")["arrive"] as Array).size())
+	var welcome := StoryArc.arrive_lines(k)
+	assert_eq(welcome.slice(0, opening.size()), opening)
+	assert_eq(welcome.size(), opening.size() + 1, "WREN adds the local bale rate after the original welcome")
 	assert_eq(StoryArc._lines(k, "leave").size(), (_json("story.json")["leave"] as Array).size())

@@ -7,6 +7,7 @@ extends Node
 ##     back to the last control when a sub-panel closes;
 ##   - FocusRing (ui/focus_ring.gd): one calm amber hairline with an underline round the focused
 ##     control, shown while the keyboard or a pad drives the menus (never for the mouse);
+##   - the look stick scrolls the text or list on screen (credits, the Codex, the artists);
 ##   - TipPanel (ui/tooltip_panel.gd): one tooltip for the whole game, for the hovered control and,
 ##     on keys / pad, for the focused one.
 ## Installed once by UITheme.get_theme() (every screen asks for the theme), so no scene needs to
@@ -58,7 +59,60 @@ func _ready() -> void:
 		get_tree().root.theme = UITheme.silent_tooltip_theme()
 
 
+## Pixels a second with the look stick held all the way.
+const SCROLL_SPEED: float = 900.0
+var _scroll_for: Control  # the focused control _scroll was looked up for
+var _scroll: ScrollContainer
+var _scroll_rest: float = 0.0
+
+
+func _process(delta: float) -> void:
+	if not Settings.last_input_pad:
+		return
+	var push: float = Input.get_axis("look_up", "look_down")
+	if absf(push) < 0.1:
+		_scroll_for = null
+		return
+	var f: Control = nav.menu_focus()
+	if f == null or MenuNav._in_stick_screen(f):
+		return
+	if f != _scroll_for or not is_instance_valid(_scroll):
+		_scroll_for = f
+		_scroll = scroll_near(f)
+		_scroll_rest = 0.0
+	if _scroll == null or _scroll.has_meta("pad_scroll"):  # (PadScroll moves that one: it went twice as fast)
+		return
+	_scroll_rest += push * absf(push) * SCROLL_SPEED * delta
+	var whole: int = int(_scroll_rest)
+	_scroll_rest -= whole
+	_scroll.scroll_vertical += whole
+
+
+## What the look stick scrolls while `f` has the focus: text beside it that nothing else can move
+## (the Codex's page, the credits), else the list it stands in. Only on its own screen.
+static func scroll_near(f: Control) -> ScrollContainer:
+	var list: ScrollContainer = null
+	var n: Node = f
+	while n != null and not n is CanvasLayer and not n is Window:
+		if n is ScrollContainer and list == null and _scrolls(n as ScrollContainer):
+			list = n as ScrollContainer
+		for c: Node in n.find_children("*", "ScrollContainer", true, false):
+			if not c.is_ancestor_of(f) and _scrolls(c as ScrollContainer):
+				return c as ScrollContainer
+		if "is_open" in n:
+			break
+		n = n.get_parent()
+	return list
+
+
+static func _scrolls(sc: ScrollContainer) -> bool:
+	var bar: VScrollBar = sc.get_v_scroll_bar()
+	return sc.is_visible_in_tree() and bar.max_value > bar.page + 1.0
+
+
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_drop_engine_tip()
 	if event is InputEventMouseMotion:
 		if (event as InputEventMouseMotion).relative.length() >= 3.0:
 			pointer = true
@@ -74,6 +128,15 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventJoypadMotion:
 		if absf((event as InputEventJoypadMotion).axis_value) >= 0.5:
 			pointer = false
+
+
+## Godot closes its own tooltip popup with Esc / B and keeps that press for itself. The popup is drawn as
+## nothing here, so a page under a resting mouse needed two presses. It goes before Godot looks for it
+## (_input runs first). free(), not queue_free(): it has to be gone within this same event.
+func _drop_engine_tip() -> void:
+	for w: Window in get_viewport().get_embedded_subwindows():
+		if w is PopupPanel and w.theme_type_variation == &"TooltipPanel":
+			w.free()
 
 
 ## [focus] Is `c` part of a menu screen (not the HUD, not the world)? Menus live on CanvasLayers

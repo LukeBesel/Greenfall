@@ -1,0 +1,17 @@
+{
+  "_doc": "\"The street wakes up\": small one-time moments while the west bank of Bellford is cleaned (planet/bellford/street_wakes.gd, docs/ADJUSTING.md). at: due once this many west blocks are clean; the moment then waits for a freshly cleaned block near Lumi with a fitting spot in his view. The half (25) has its own find. line_s: when in the scene the line may come. Lines: Juno says his if he is there, else Lumi thinks his; alone: the traffic light with no Scoopie near.",
+  "open_s": 75,
+  "near_m": 32,
+  "reach_m": [4.0, 22.0],
+  "gap_s": 45,
+  "moments": [
+    {"id": "pigeons", "at": 6, "line_s": 6.2, "juno": "It gave me a button. I'm keeping it.", "lumi": "A button. For me?"},
+    {"id": "hydrant", "at": 12, "far_m": 16, "line_s": 4.6, "lumi": "Bless you."},
+    {"id": "light", "at": 18, "line_s": 4.2, "juno": "There hasn't been a car in years. He's still waiting.", "alone": {"lumi": "It's red. I suppose I wait."}},
+    {"id": "tune", "at": 31, "line_s": 8.6, "juno": "Nobody lives there. So who closed the curtain?", "lumi": "Nobody lives there. Do they?"},
+    {"id": "shutter", "at": 37, "line_s": 5.6, "lumi": "No need to be sorry."},
+    {"id": "cat", "at": 43, "far_m": 16, "line_s": 7.2, "juno": "That spot is taken, then.", "lumi": "That spot is taken, then."},
+    {"id": "washing", "at": 48, "line_s": 6.0, "lumi": "One odd sock. I may have the boot for it."}
+  ],
+  "sign": {"label": "SORRY", "text": "WE ARE OPEN"}
+}

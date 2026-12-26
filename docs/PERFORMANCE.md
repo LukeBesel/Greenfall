@@ -18,6 +18,14 @@ Targets, presets, how to measure, and what the draw-call pass changed.
 - **Open:** the graphics chip of an Intel MacBook can hang. No cause found yet.
 - When you count long frames, leave out the ones that save a picture: each costs about 350 ms.
 
+### The shadow filter calls (25 Dec 2026)
+
+`RenderingServer.directional_soft_shadow_filter_set_quality` and `positional_soft_shadow_filter_set_quality` clear
+every finished pipeline of the whole game in Godot 4.7.2, also when the value is the one already set. Each new
+environment, film set and hidden preheat view called them through `Settings.apply_render_quality`. They now go
+through `Settings._set_shadow_filters`, which calls only on a change: never call them directly. Rime's film at
+100% compiled 143 pipelines in its first pictures before, 11 after (Vulkan in software, `tools/film_start.tscn`).
+
 ## Triangles on Low (22 Dec 2026)
 
 M5, 1920x1080, Low, 3D at 67%, `--fresh --orbit --no-intro --quality=0 --tri-split=DIR`.
@@ -364,7 +372,7 @@ not cut per preset; the junk ring is the streamer's 70 m near ring on every pres
 
 ### Measured (headless, scoop walk with the Future Layer on 148 cells, 110 s; phase A globe scene)
 
-`godot --headless --path . -- --fresh --orbit --orbit-walk --orbit-scoop --orbit-future=10 [--orbit-hex=13.5 | --orbit-level=8] --quit-after=110`
+`godot --headless --path . -- --fresh --orbit --orbit-walk --orbit-scoop --orbit-future=10 --quit-after=110` (the flags that made other hex sizes for this table are gone)
 
 | Globe | Hexes | R | Ready (load) | Process ms avg (max) | Junk pieces drawn | Chunk tris (LOD 0/1 count) | Shell tris | Chunk build (worker) max | Chunk apply (main) max | Memory |
 |---|---|---|---|---|---|---|---|---|---|---|

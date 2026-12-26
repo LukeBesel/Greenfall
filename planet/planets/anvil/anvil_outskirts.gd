@@ -124,7 +124,7 @@ const OUT_PALETTE: Dictionary = {"main": "#5b4c44", "accent": "#8e3a2c", "pipe":
 const PALETTE: Dictionary = {"dust": [0.56, 0.2, 0.1], "soot": [0.06, 0.05, 0.045], "lichen": [0.44, 0.54, 0.3],
 	"redleaf": [0.62, 0.12, 0.1], "green": [0.3, 0.52, 0.2], "line": [1.0, 0.88, 0.7]}
 const RUSTS: Array[String] = ["paint:main", "paint:accent", "paint:pipe", "paint:pole", "paint:rail"]
-const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron", "sheet", "basalt", "cast", "soot"]
+const OWN_KEYS: Array[String] = ["ballast", "slag", "mud", "road", "lichen", "redleaf", "cloth", "iron", "sheet", "basalt", "crust", "cast", "soot"]
 const LAND_SHADER := preload("res://planet/planets/anvil/anvil_land.gdshader")
 const HUB_KEYS: Array[String] = ["brick", "roofing", "slate", "cobble", "water"]
 
@@ -306,9 +306,16 @@ static func built(piece: String, seed_v: int, restoration: float, far: bool = fa
 		bt.mesh.surface_set_material(s, mat(k, c.derelict, c.restored) if (k in OWN_KEYS or k in HUB_KEYS) else KitMat.for_key(k, c.st, c.restored, c.b.palette))
 	if c.restored and not c.b.lights.is_empty():
 		var l: Dictionary = c.b.lights[0]
-		bt.lights.append({"pos": l["pos"], "color": pal("line"), "range": 7.0, "energy": 1.1})
+		var reach: Vector2 = lamp_reach((l["pos"] as Vector3).y)
+		bt.lights.append({"pos": l["pos"], "color": pal("line"), "range": reach.x, "energy": reach.y})
 	_cache[key] = bt
 	return bt
+
+
+## Range (m) and energy of a lamp whose light hangs `height` m up. The light has to arrive on the ground:
+## 7 m at 1.1, right for a lamp over a door, left the road under a five metre post dark.
+static func lamp_reach(height: float) -> Vector2:
+	return Vector2(clampf(height * 2.5, 7.0, 13.0), clampf(height * height * 0.2, 1.1, 6.0))
 
 
 ## Whether that look's mesh is already made (built() would not have to build it).
@@ -384,6 +391,11 @@ static func mat(key: String, soot: bool, grown: bool = false) -> Material:
 		"basalt":
 			m = _land("quarry_wall", 0.3, Color(0.4, 0.4, 0.44) if soot else Color(0.5, 0.5, 0.54),
 				{"flat_faces": true, "part_var": 0.4, "streaks": 0.4, "foot_soot": 0.35, "dust_amt": ds, "moss_amt": mo * 1.2})
+		"crust":
+			# Basalt that has only just set: fine cracks still glow in it, less on mended land, none once restored.
+			m = _land("quarry_wall", 0.3, Color(0.4, 0.4, 0.44) if soot else Color(0.5, 0.5, 0.54),
+				{"flat_faces": true, "part_var": 0.4, "streaks": 0.4, "foot_soot": 0.35, "dust_amt": ds, "moss_amt": mo * 1.2,
+				"crack": 1.0, "crack_glow": 0.6 if soot else (0.0 if grown else 0.22)})
 		"cast":
 			m = _land("dirty_concrete", 0.3, Color(0.52, 0.48, 0.45) if soot else Color(0.72, 0.69, 0.65),
 				{"flat_faces": true, "part_var": 0.2, "streaks": st * 1.2, "foot_soot": fs, "dust_amt": ds, "moss_amt": mo})
@@ -1781,8 +1793,9 @@ static func rect_gap(a: Array, b: Array) -> float:
 	return best
 
 
-## An entry's footprint as rect_gap wants it. In plan space x = along, y = side; a yaw about +Y
-## turns the piece's +X towards -side... the footprint is symmetric, so only |yaw| matters.
+## In plan space +yaw turns along towards +side. The world transform turns it towards -side.
+## This mirrors the footprint, so angled corners can come closer than PLAN_GAP_M. Keep the original
+## sign here because changing which placements pass would rearrange existing seeded landscapes.
 static func entry_rect(e: Dictionary) -> Array:
 	return [Vector2(float(e["along"]), float(e["side"])), footprint(str(e["piece"])) * 0.5, float(e.get("yaw", 0.0))]
 

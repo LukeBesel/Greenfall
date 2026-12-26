@@ -209,7 +209,7 @@ static func bot_rows(fleet: Fleet, type_id: String) -> Array:
 			var cand: Dictionary = cur.duplicate()
 			cand[slot] = id
 			var it: Dictionary = {"id": "part_" + id, "cat": "parts", "icon": "star", "name": "%s: %s" % [RobotBuilder.slot_name(slot), _tr(str(p.get("name", id)))],
-				"desc": _tr(str(p.get("desc", ""))), "price": price, "table": [], "requires": "",
+				"desc": RobotBuilder.part_text(id, type_id), "price": price, "table": [], "requires": "",
 				"custom_id": "%s_%d_part_%s_%d" % [type_id, tier, id, cur.hash()], "wearable": owned, "purchase_sound": not owned,
 				"custom": func(_w: Node) -> Control: return LockerEditors._bot_preview(type_id, cand, tier)}
 			if worn:
@@ -282,7 +282,7 @@ static func ship_rows(world: Node) -> Array:
 		for it: Dictionary in ShipStyle.items(slot):
 			var id: String = str(it["id"])
 			if not ShipStyle.listed(slot, id):
-				continue  # tier-locked looks stay hidden
+				continue  # looks behind a rocket tier or a planet stay hidden
 			var unl: bool = ShipStyle.unlocked(slot, id)
 			var worn: bool = ShipStyle.worn(slot) == id
 			var price: Dictionary = ShipStyle.price(slot, id)
@@ -303,14 +303,15 @@ static func ship_rows(world: Node) -> Array:
 					if ok and world and world.has_method("refresh_rocket"):
 						world.refresh_rocket()
 					return ok})
-		if out.size() > first and out.size() - first < ShipStyle.items(slot).size():
-			out[first]["footer"] = _more_to_come
+		var more := ShipStyle.more_text(slot)
+		if out.size() > first and more != "":
+			out[first]["footer"] = _more_to_come.bind(more)
 	return out
 
 
 ## Under a list that keeps some looks back: how to get to them.
-static func _more_to_come() -> Control:
-	var l := Inst.text(_tr("A better rocket brings more looks."), 15, Inst.MUTED)
+static func _more_to_come(text: String) -> Control:
+	var l := Inst.text(text, 15, Inst.MUTED)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size.y = 34
 	l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM

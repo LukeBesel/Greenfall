@@ -34,9 +34,27 @@ static var _strap: ArrayMesh
 
 
 ## Bale colours from the dominant junk type (data/junk.json cube_color), like the flat bales.
-static func bale_info(units: float) -> Dictionary:
+static func crew_tint(b: Dictionary) -> String:
+	var dom := str(b.get("crew_tint", ""))
+	if Economy.junk_types.has(dom):
+		return dom
+	if b.has("info"):
+		dom = str(b["info"].get("dominant", ""))
+		if Economy.junk_types.has(dom):
+			return dom
+	# Older records have no swatch. Pick once from their own street and load.
+	return _tint(int(b["cell"]), float(b.get("units", 10.0)))
+
+
+static func _tint(cell: int, units: float) -> String:
 	var ids: Array = Economy.junk_ids
-	var dom: String = str(ids[randi() % ids.size()]) if not ids.is_empty() else "metal"
+	var pick := ("%d|%.3f" % [cell, units]).hash()
+	return str(ids[pick % ids.size()]) if not ids.is_empty() else "metal"
+
+
+static func bale_info(units: float, cell: int = 0, dom: String = "") -> Dictionary:
+	if not Economy.junk_types.has(dom):
+		dom = _tint(cell, units)
 	var base := Color.html(str(Economy.junk_types.get(dom, {}).get("cube_color", "#8a8378")))
 	return {"fill": clampf(units / 12.0, 0.4, 1.0), "dominant": dom,
 		"colors": [base, base.darkened(0.25), Color(0.5, 0.47, 0.43)]}
@@ -142,9 +160,17 @@ func _show_at_hand(fd: Vector3, live: Dictionary, close: Array[Array]) -> void:
 		_cubes[entry[1]] = _spawn_cube(live[entry[1]], entry[2])
 
 
+static func appearance_of(b: Dictionary) -> Dictionary:
+	if b.has("info"):
+		return b["info"]
+	var info := bale_info(float(b.get("units", 10.0)), int(b["cell"]), str(b.get("crew_tint", "")))
+	if not b.has("raw"):
+		b["info"] = info
+	return info
+
+
 func _spawn_cube(b: Dictionary, d: Vector3) -> JunkCube:
-	var c := JunkCube.create(BigNum.from_float(float(b.get("raw", b["value"]))),  # [v4bots] raw: an adopted bale of Lumi's
-			b.get("info", bale_info(float(b.get("units", 10.0)))))
+	var c := JunkCube.create(BigNum.from_float(float(b.get("raw", b["value"]))), appearance_of(b))
 	add_child(c)
 	var up: Vector3 = d
 	# Records store latitude and longitude. At the Wend the walking surface
@@ -232,14 +258,11 @@ static func dress_cargo(bot: SphereBot, count: int, manual: Dictionary = {}, app
 	if _cargo_mesh == null:
 		_cargo_mesh = JunkCube.bale_mesh()
 		_strap = JunkCube.strap_mesh()
-	# Keep the same random draw per stack change as the original display.
-	var fallback := bale_info(10.0)
-	var mat: Material = appearance if appearance else _cargo_material(fallback)
 	for k: int in range(before, n):
 		var mi := MeshInstance3D.new()
 		mi.mesh = _cargo_mesh
-		var key := str(count - 1 if k == n - 1 else k)
-		mi.material_override = _cargo_material(JunkCube.restored_info(manual[key])) if manual.has(key) else mat
+		var slot := count - 1 if k == n - 1 else k
+		mi.material_override = appearance if appearance else _cargo_material(cargo_info(manual.get(str(slot), {}), slot))
 		mi.scale = Vector3.ONE * 0.38
 		# [v10pace] two stacks side by side (a Haul Bug carries up to 6 and more with Longer Forks)
 		mi.position = Vector3((float(k % 2) - 0.5) * 0.4 if n > 1 else 0.0, 0.2 + floorf(k / 2.0) * 0.38, 0)
@@ -255,9 +278,16 @@ static func dress_cargo(bot: SphereBot, count: int, manual: Dictionary = {}, app
 	return holder
 
 
+## Keep Lumi's exact payload. A crew load carries only its colour and still
+## uses the usual ten-unit display and conveyor body.
+static func cargo_info(saved: Dictionary, slot: int) -> Dictionary:
+	if saved.is_empty() or saved.has("crew_tint"):
+		return bale_info(10.0, slot, str(saved.get("crew_tint", "")))
+	return JunkCube.restored_info(saved)
+
+
 static func _cargo_material(info: Dictionary) -> ShaderMaterial:
-	# Only a visual seed, so restoring cargo does not advance the simulation RNG.
-	return JunkCube.pressed_material(info, float(hash(info.get("colors", [])) % 10000) * 0.01)
+	return JunkCube.pressed_material(info)
 
 
 ## Direct scale sales already own the money. Send the existing display
@@ -340,7 +370,8 @@ func loose_at_yard(hub: int, enough: int = 0) -> int:
 ## [v4bots] Lumi's resting loose bales become crew bales (records + cubes under this node) while
 ## a Haul Bug is on the crew. dt: seconds since the last call (time lying still).
 func adopt_loose(dt: float) -> int:
-	if crew == null or crew.focus == null or not is_instance_valid(crew.focus) or not _has_hauler():
+	var haulers: Array[int] = _hauler_hubs() if crew != null and is_instance_valid(crew.focus) else []
+	if haulers.is_empty():
 		_rest.clear()
 		return 0
 	var root: Node = crew.world.get("_cubes_root") as Node if crew.world != null else null
@@ -365,9 +396,11 @@ func adopt_loose(dt: float) -> int:
 		var d: Vector3 = crew.surface.up_at(c.global_position)
 		# The first block at Garden Row can be farther from the Bay than
 		# the visible bales. Its crew still works there. Recheck distant
-		# leftovers once per rest interval, including after a later hire.
+		# leftovers once per rest interval, including after a later hire. After the first look
+		# each has its own moment: 240 bales looked at together were a small stop every 3 s.
 		var distant := fd.angle_to(d) * crew.surface.radius > NEAR_M
-		if distant and floori(before / ADOPT_REST_S) == floori(rest / ADOPT_REST_S):
+		var turn := float(key % 10) * 0.1 * ADOPT_REST_S
+		if distant and before >= ADOPT_REST_S and floori((before + turn) / ADOPT_REST_S) == floori((rest + turn) / ADOPT_REST_S):
 			continue
 		var hub := crew.nearest_hub(d)
 		if distant:
@@ -378,7 +411,7 @@ func adopt_loose(dt: float) -> int:
 		var scale: Node3D = depot if hub == crew.hub_cell else crew._yard_scale(hub)
 		if not keep_for_haulers(c, scale, rest):
 			continue
-		if not _a_hauler_can_fetch(d):
+		if not _a_hauler_can_fetch(d, haulers):
 			continue  # [g11] no Haul Bug of this base will ever come for it: it stays Lumi's
 		adopt(c)
 		seen.erase(key)
@@ -445,9 +478,10 @@ func adopt(c: JunkCube) -> int:
 
 ## A cleaning Multibot offers to carry Lumi's bales only between sweeps.
 ## Until it runs out of cleaning jobs, loose cubes still belong to Lumi.
+## "islands": what is left lies across water, so it has as little to do as on clean ground.
 static func available_to_haul(u: Dictionary) -> bool:
 	return u["role"] == "haul" or (u["type"] == "multibot" and u["role"] == "clean"
-		and u["mode"] == "idle" and u["idle"] == "zone clean")
+		and u["mode"] == "idle" and u["idle"] in ["zone clean", "islands"])
 
 
 ## [g11] True when some hauler would fetch a bale lying at `d`: one of a base in whose reach it
@@ -455,21 +489,15 @@ static func available_to_haul(u: Dictionary) -> bool:
 ## used to be enough: with two at home, every bale Lumi put down at a far base became the crew's
 ## and lay there for good (108 at two far bases by bot minute 38 of a soak, 240 by minute 100),
 ## and so did a bale pressed on a far shore of a lake.
-func _a_hauler_can_fetch(d: Vector3) -> bool:
+func _a_hauler_can_fetch(d: Vector3, haulers: Array[int] = _hauler_hubs()) -> bool:
 	var cell: int = crew.grid.cell_at(d)
-	var tried: Dictionary = {}
-	for u: Dictionary in crew.units:
-		if not available_to_haul(u) or tried.has(int(u["hub"])):
-			continue
-		var hub: int = int(u["hub"])
-		tried[hub] = true
-		if crew.can_haul(hub, cell):
-			return true
-	return false
+	return haulers.any(func(hub: int) -> bool: return crew.can_haul(hub, cell))
 
 
-func _has_hauler() -> bool:
+## The bases that have a hauler: asked once for all the bales of a look, not for each of them.
+func _hauler_hubs() -> Array[int]:
+	var out: Array[int] = []
 	for u: Dictionary in crew.units:
-		if available_to_haul(u):
-			return true
-	return false
+		if available_to_haul(u) and not int(u["hub"]) in out:
+			out.append(int(u["hub"]))
+	return out

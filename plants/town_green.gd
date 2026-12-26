@@ -729,6 +729,8 @@ static func materials() -> Array[ShaderMaterial]:
 		_cover_mat.set_shader_parameter("leaf_gain", 0.74)
 		_crown_mat = FloraKit.material().duplicate() as ShaderMaterial
 		_crown_mat.set_shader_parameter("near_fade", 3.4)
+		FloraKit.sways(_cover_mat)
+		FloraKit.sways(_crown_mat)
 	return [_cover_mat, _crown_mat]
 
 

@@ -1,0 +1,66 @@
+{
+  "The last job here was closing the glass over the seedlings.": {
+    "de": "Zum Schluss schlossen sie die Glasdeckel über den Setzlingen.",
+    "es": "Lo último era cerrar los cristales sobre las plantas jóvenes.",
+    "fr": "Le dernier geste était de refermer les vitres sur les semis.",
+    "ja": "最後の仕事は苗の上のガラスぶたを閉めることだった。",
+    "pt_BR": "O último trabalho era fechar as tampas de vidro sobre as mudas.",
+    "zh_CN": "收工前最后一件事，是给幼苗盖好玻璃。"
+  },
+  "Garden Row. Under glass.": {
+    "de": "Gartenzeile. Unter Glas.",
+    "es": "Calle de los Jardines. Bajo cristal.",
+    "fr": "Allée des Jardins. Sous verre.",
+    "ja": "ガーデン通り。ガラスの下で。",
+    "pt_BR": "Rua dos Jardins. Sob o vidro.",
+    "zh_CN": "花园街。玻璃下的幼苗。"
+  },
+  "They left one furnace warm. It took two days to light it.": {
+    "de": "Einen Ofen hielten sie warm. Das Anheizen dauerte zwei Tage.",
+    "es": "Dejaban un horno caliente. Tardaban dos días en encenderlo.",
+    "fr": "Ils gardaient un four au chaud. Il fallait deux jours pour l’allumer.",
+    "ja": "炉は一つだけ火を残したんだ。火入れに二日かかるから。",
+    "pt_BR": "Mantinham um forno quente. Levava dois dias para acender.",
+    "zh_CN": "他们总给一座炉子留着火。重新点着得花两天。"
+  },
+  "Stack Works. Warm till dawn.": {
+    "de": "Schlotwerk. Glut bis früh.",
+    "es": "Fábrica de la Chimenea. Quedan brasas.",
+    "fr": "Usine de la Cheminée. Feu couvert.",
+    "ja": "煙突工場。朝まで残る火。",
+    "pt_BR": "Fábrica da Chaminé. Brasas até cedo.",
+    "zh_CN": "烟囱工厂。炉火留到清晨。"
+  },
+  "When the needle reached the blue mark, they shut off the pump.": {
+    "de": "An der blauen Marke stellten sie die Pumpe ab.",
+    "es": "Al llegar la aguja a la marca azul, apagaban la bomba.",
+    "fr": "Quand l’aiguille atteignait le trait bleu, ils coupaient la pompe.",
+    "ja": "針が青い印まで来たら、ポンプを止めていたんだ。",
+    "pt_BR": "Quando o ponteiro chegava à marca azul, desligavam a bomba.",
+    "zh_CN": "指针一到蓝线，他们就关掉水泵。"
+  },
+  "Tank Hill. Full at dusk.": {
+    "de": "Tankhügel. Abends voll.",
+    "es": "Colina del Tanque. Lleno al anochecer.",
+    "fr": "Colline du Réservoir. Plein le soir.",
+    "ja": "タンクの丘。夕暮れに満水。",
+    "pt_BR": "Morro do Tanque. Cheio ao anoitecer.",
+    "zh_CN": "水罐山。黄昏时分，水满了。"
+  },
+  "The last boat waited for the light on the far bank.": {
+    "de": "Das letzte Boot wartete auf das Licht am anderen Ufer.",
+    "es": "La última barca esperaba la luz de la otra orilla.",
+    "fr": "Le dernier bateau attendait la lumière sur l’autre rive.",
+    "ja": "最終の渡し船は向こう岸に明かりがつくのを待っていた。",
+    "pt_BR": "O último barco esperava a luz da outra margem.",
+    "zh_CN": "末班渡船要等对岸亮起灯。"
+  },
+  "Lake Light. Last boat home.": {
+    "de": "Seelicht. Letztes Boot.",
+    "es": "Luz del Lago. Última barca.",
+    "fr": "Phare du Lac. Dernier bateau.",
+    "ja": "レイク・ライト。最後の帰り船。",
+    "pt_BR": "Luz do Lago. Último barco.",
+    "zh_CN": "湖畔灯塔。末班归船。"
+  }
+}

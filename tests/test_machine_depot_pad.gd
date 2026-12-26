@@ -102,15 +102,24 @@ func test_the_hand_turns_on_the_dials_centre_in_front_of_the_face() -> void:
 	var reach: float = maxf(hand.end.y, -hand.position.y)
 	var front: float = 0.0
 	var face_r: float = 0.0
+	var face_z: float = 0.0
 	for v: Vector3 in _mesh("ScalePost").get_faces():
 		var off := Vector2(v.x, v.y - YardArt.SCALE_DIAL_Y)
 		if off.length() < 0.3:
 			front = maxf(front, v.z)
 		if absf(v.z - 0.117) < 0.0015 and off.length() < 0.25:
 			face_r = maxf(face_r, off.length())
+			face_z = maxf(face_z, v.z)
 	assert_gt(face_r, reach + 0.02, "the face is wider than the hand is long")
 	assert_gt(front, 0.13 + hand.end.z, "the bezel stands in front of the hand")
-	assert_lt(0.117, 0.125, "the label hangs in front of the face")
+	var label: Label3D
+	for child: Node in d.get_children():
+		if child is Label3D and (child as Label3D).text == "kg":
+			label = child as Label3D
+	assert_not_null(label, "the scale shows its units")
+	if label:
+		assert_gt(label.position.z - post.position.z, face_z, "the label hangs in front of the face")
+		assert_lt(label.position.z, d._needle.position.z, "the hand crosses in front of the label")
 	# The post stays inside its solid's height, and the foot on the ground.
 	var box: AABB = _mesh("ScalePost").get_aabb()
 	assert_almost_eq(box.position.y, 0.0, 0.01)

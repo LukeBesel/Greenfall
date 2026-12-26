@@ -52,6 +52,23 @@ func _panel(fleet: Fleet = null) -> LockerPanel:
 	return p
 
 
+## The first Locker may stand at a far base. Its page said to build one, and the tab keys called a function on nothing.
+func test_a_locker_of_a_far_base_opens_and_the_tab_keys_do_no_harm() -> void:
+	GameState.world = {}
+	GameState.flags = {}
+	for paid: bool in [false, true]:
+		if paid:
+			FarYard.mark_built(9, "locker")
+		var cl := LockerPanel.open_overlay(null)
+		var lp := cl.find_children("*", "LockerPanel", true, false)[0] as LockerPanel
+		await wait_process_frames(3)
+		assert_eq(not lp._who_btns.is_empty(), paid, "the tabs are there once a Locker is paid for")
+		lp.next_tab(1)
+		lp.next_tab(-1)
+		cl.free()
+		get_tree().paused = false
+
+
 func test_five_positions_stay_put_and_locked_targets_never_open() -> void:
 	var p := _panel()
 	var ids: Array[String] = []

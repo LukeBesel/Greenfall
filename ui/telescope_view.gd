@@ -48,9 +48,9 @@ var _dist: float = 62.0
 var _focus := Vector3.ZERO
 var _focus_goal := Vector3.ZERO
 var _look_i: int = 0
+var _zoom: Tween
 var _spot_t: Dictionary = {}
 var _drag: bool = false
-var _zoom_tw: Tween
 
 
 func _ready() -> void:
@@ -98,8 +98,7 @@ func close_view() -> void:
 	if not is_open:
 		return
 	is_open = false
-	if _zoom_tw:
-		_zoom_tw.kill()  # B while it zooms to a world: the view it would show is gone
+	_stop_zoom()
 	_root.visible = false
 	for c: Node in _root.get_children():
 		c.queue_free()
@@ -195,6 +194,7 @@ func _build() -> void:
 		c.queue_free()
 	_planet_nodes.clear()
 	_spot_t.clear()
+	_drag = false  # closed with the button still down: its release never came (see _notification)
 	_gather()
 	var size: Vector2 = _root.get_viewport_rect().size
 	_vp = SubViewport.new()
@@ -262,6 +262,8 @@ func _build() -> void:
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD
 	col.add_child(_hint)
+	if not Settings.input_device_changed.is_connected(_say_how):
+		Settings.input_device_changed.connect(_say_how)
 	# At 720p with a large interface the five worlds and Close need
 	# two rows. Keep the readings above them within the lens margins.
 	_bar = HFlowContainer.new()
@@ -393,7 +395,7 @@ func _show_system() -> void:
 		_first = _bar.get_child(0) as Control
 	_left.text = tr("Two suns, one system.\nWorlds visited: %d") % nv
 	_right.text = ""
-	_hint.text = tr("Pick a world you've visited to watch its crew. The one you stand on can't see itself.") if nv > 0 else tr("No other world visited yet. Visit another world, then come back to watch its crew.")  # [v7play] the Ark Bridge isn't reachable on Verdance
+	_hint.text = tr("Pick a world you've visited to watch its crew. The one you stand on can't see itself.") if nv > 0 else tr("Visit another world, then come back here to watch its crew.")  # [v7play] the Ark Bridge isn't reachable on Verdance
 	if _first:
 		_first.call_deferred("grab_focus")
 
@@ -449,7 +451,7 @@ func _build_orrery() -> void:
 		var lab := Label3D.new()
 		lab.text = tr(str(en["name"])).to_upper()
 		lab.font_size = 56
-		lab.pixel_size = 0.032
+		lab.pixel_size = 0.032 * Settings.text_factor()
 		lab.outline_size = 12
 		lab.outline_modulate = Color(0.01, 0.03, 0.05, 0.8)
 		lab.no_depth_test = true
@@ -509,7 +511,7 @@ func _on_pick(i: int) -> void:
 	var en: Dictionary = entries[i]
 	if not bool(en["visited"]):
 		Audio.play("buzz", 1.2, -10.0)
-		_hint.text = tr("You stand on %s.") % tr(str(en["name"])) if bool(en["here"]) else tr("%s: no robots of yours there yet.") % tr(str(en["name"]))
+		_hint.text = tr("You stand on %s.") % tr(str(en["name"])) if bool(en["here"]) else tr("Land there first, then come back here to watch.")
 		return
 	_zoom_to(i)
 
@@ -539,14 +541,20 @@ func _zoom_to(i: int, instant: bool = false) -> void:
 	if instant:
 		_show_remote(i)
 		return
-	Audio.play("whoosh", 1.2, -10.0)
-	if _zoom_tw:
-		_zoom_tw.kill()
-	var tw := create_tween()
-	_zoom_tw = tw
-	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
-	tw.tween_callback(_show_remote.bind(i))
-	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)
+	Audio.play("whoosh", 1.2, -10.0, 0.04, "menu")
+	_stop_zoom()
+	_zoom = create_tween()
+	_zoom.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
+	_zoom.tween_callback(_show_remote.bind(i))
+	_zoom.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)
+
+
+## The fade to a picked world ends with the telescope, and with the next pick: it still built its
+## picture after closing, in a view that was gone, and two picks in a row built two.
+func _stop_zoom() -> void:
+	if _zoom:
+		_zoom.kill()
+	_zoom = null
 
 
 func _suns_for(planet_id: String, au: float) -> Dictionary:
@@ -571,6 +579,7 @@ func _suns_for(planet_id: String, au: float) -> Dictionary:
 
 func _show_remote(i: int) -> void:
 	mode = "remote"
+	picked = i  # the focus can move on to another world while the picture fades: the readings and the care package went there
 	_clear_scene()
 	_lens.set_shader_parameter("vignette", 0.6)
 	var en: Dictionary = entries[i]
@@ -626,7 +635,7 @@ func _show_remote(i: int) -> void:
 	_first = _button(tr("Look ▶"), func() -> void: _cycle_look(1), 120.0)
 	_care_btn = _button("", _on_care, 300.0)
 	_button(tr("Back to system"), _show_system, 170.0)
-	_hint.text = tr("Right stick or drag: turn and zoom.  Keep an animal in the circle to log it.")
+	_say_how()
 	_refresh_remote()
 	if DevHooks.has("scope-debug"):  # [away] what the remote view was built from
 		print("[scope] remote %s: globe=%s robots=%d share=%.4f pending=%s | %s" % [str(en["name"]), str(snap.get("globe", false)),
@@ -637,6 +646,16 @@ func _show_remote(i: int) -> void:
 		_look_i = int(DevHooks.get_f("scope-look", 1.0)) - 1
 		_cycle_look(1)
 		_focus = _focus_goal
+
+
+## How to turn the view, for the device in the player's hands.
+func _say_how(_pad: bool = false) -> void:
+	if not is_open or mode != "remote":
+		return
+	var how: String = tr("Drag to turn, wheel to zoom.")
+	if Settings.last_input_pad:
+		how = tr("Left stick: turn and zoom.") if Settings.swap_sticks else tr("Right stick: turn and zoom.")
+	_hint.text = how + "  " + tr("Keep an animal in the circle to log it.")
 
 
 func _front_point() -> Vector3:
@@ -702,7 +721,8 @@ static func _crew_info(en: Dictionary, snap: Dictionary, share: float, detailed:
 	var line: String = TranslationServer.translate("%s\nPlanet %d%% clean · %d robots\nLast visit %s")
 	if not snap.get("globe", false):
 		line = TranslationServer.translate("%s\nDistrict %d%% clean · %d robots\nLast visit %s")
-	return line.replace("%d%%", "%s%%") % [title, _percent_number(share, detailed, projected), robots, ago]
+	var at := line.find("%d")  # the share comes as text; some languages have a space before the sign
+	return (line.left(at) + "%s" + line.substr(at + 2)) % [title, _percent_number(share, detailed, projected), robots, ago]
 
 
 func _refresh_remote() -> void:
@@ -720,8 +740,16 @@ func _refresh_remote() -> void:
 		_left.text = _crew_info(en, snap, district.district_share(), true)
 	var bl: float = RemoteProgress.boost_left(w)
 	var boost_line: String = (tr("\nCARE PACKAGE  %d:%02d left") % [int(bl / 60.0), int(bl) % 60]) if bl > 0.0 else ""
-	# TRANSLATORS: the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-	_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s%s") % [Currencies.local_amount(cubes, Currencies.world_planet(w)), boost_line]  # [planets-money] that planet's own money
+	var workers: Variant = snap.get("robots")
+	var payout: Array = [Currencies.local_amount(cubes, Currencies.world_planet(w)), boost_line]
+	if not workers is Array:
+		_right.text = tr("No crew report is available for this planet.")
+	elif (workers as Array).is_empty():
+		# TRANSLATORS: The amount in the other planet's currency and an optional line.
+		_right.text = tr("Fly there and build a robot at the Bot Bay.\nWaiting for you: %s%s") % payout
+	else:
+		# TRANSLATORS: The amount in the other planet's currency and an optional line.
+		_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s%s") % payout
 	district.boost = float(RemoteProgress.care_cfg().get("boost_mult", 2.0)) if bl > 0.0 else 1.0
 	var why: String = RemoteProgress.care_block_reason(w, snap)
 	_care_btn.text = tr("Send a care package (%s)") % Currencies.local_amount(RemoteProgress.care_cost())  # [planets-money] paid here, in this planet's money
@@ -762,10 +790,10 @@ func _process(delta: float) -> void:
 	if not is_open or _cam == null:
 		return
 	_t += delta
-	var rx: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
-	var ry: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_Y)
+	var rx: float = Input.get_axis("look_left", "look_right")
+	var ry: float = Input.get_axis("look_up", "look_down")
 	if absf(rx) > 0.2:
-		_yaw -= rx * delta * 1.2
+		_yaw -= rx * delta * 1.2 * Settings.stick_sensitivity * SphereInput.look_signs().x
 	if absf(ry) > 0.2:
 		_dist += ry * delta * 30.0
 	if mode == "system":
@@ -852,6 +880,17 @@ func _draw_reticle() -> void:
 		_reticle.draw_line(Vector2(x, y - 3.0), Vector2(x, y + 3.0), Color(col.r, col.g, col.b, 0.35), 1.0, true)
 
 
+## How far a drag turns the view (radians), read as the walk's look is: in screen pixels, so the same
+## at any interface scale, with the mouse speed and Invert look X. DRAG_TURN at the default speed.
+const DRAG_TURN: float = 0.005
+const DEFAULT_SPEED: float = 0.0035
+
+
+static func drag_turn(mm: InputEventMouseMotion) -> float:
+	var signs: Vector2 = SphereInput.look_signs()
+	return SphereInput.mouse_look(mm, signs.y, signs.x).x * DRAG_TURN * Settings.mouse_sensitivity / DEFAULT_SPEED
+
+
 func _on_view_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseButton:
 		var mb: InputEventMouseButton = ev
@@ -862,13 +901,20 @@ func _on_view_input(ev: InputEvent) -> void:
 		elif mb.button_index == MOUSE_BUTTON_WHEEL_DOWN and mb.pressed:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
-		_yaw -= (ev as InputEventMouseMotion).relative.x * 0.005
+		_yaw -= drag_turn(ev as InputEventMouseMotion)
+
+
+## A button let go in another window: its release never comes here. The engine lets go for a control that
+## is hidden or whose window loses the focus, but keeps that event from scripts (Control._call_gui_input).
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_drag = false
 
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if not is_open:
 		return
-	if ev.is_action_pressed("ui_cancel") or ev.is_action_pressed("pause"):
+	if Settings.just_pressed(ev, "ui_cancel") or Settings.just_pressed(ev, "pause"):
 		get_viewport().set_input_as_handled()
 		if mode == "remote":
 			_show_system()

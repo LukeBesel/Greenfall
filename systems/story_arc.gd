@@ -313,7 +313,15 @@ static func _lines(k: int, key: String) -> Array[String]:
 
 
 static func arrive_lines(k: int) -> Array[String]:
-	return _lines(k, "arrive")
+	var lines := _lines(k, "arrive")
+	if lines.is_empty():
+		return lines
+	# Part of the existing once-per-planet welcome. A silent tower still
+	# owes the whole welcome. The scale shows the numbers, WREN only says why they are small.
+	var rate := Hub.own_bale() if k == Homeward.current_planet() else float(Hub.far_cfg(k).get("own_bale", 1.0))
+	if rate < 1.0:
+		lines.append(TranslationServer.translate("Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before."))
+	return lines
 
 
 ## Play the first departure line during the last cleanup stretch. If the

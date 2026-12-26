@@ -386,6 +386,57 @@ func test_tooltip_on_hover() -> void:
 	await _frames(2)
 
 
+## A page that goes back on Esc / B, as the workbench does.
+class Page extends Node:
+	var backs: int = 0
+	func _unhandled_input(event: InputEvent) -> void:
+		if event.is_action_pressed("ui_cancel"):
+			backs += 1
+			get_viewport().set_input_as_handled()
+
+
+## Godot's own tooltip popup on `c` (drawn as nothing), null when there is none.
+func _engine_tip(c: Control) -> PopupPanel:
+	for n: Node in c.get_children():
+		if n is PopupPanel:
+			return n as PopupPanel
+	return null
+
+
+func test_the_first_esc_goes_back_while_the_mouse_rests_on_a_dim_button() -> void:
+	var bs: Array[Button] = _buttons(1)
+	bs[0].disabled = true
+	bs[0].tooltip_text = "Need 12 more cubes."
+	var page := Page.new()
+	_layer.add_child(page)
+	await _frames(2)
+	var at: Vector2 = UIFeel.screen_rect(bs[0]).get_center()
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.physical_keycode = KEY_ESCAPE
+	var b := InputEventJoypadButton.new()
+	b.button_index = JOY_BUTTON_B
+	var backs: int = 0
+	for press: InputEvent in [b, esc]:
+		var mm := InputEventMouseMotion.new()
+		mm.position = at
+		mm.global_position = at
+		mm.relative = Vector2(5, 0)
+		get_viewport().push_input(mm, true)
+		var until: int = Time.get_ticks_msec() + 3000
+		while _engine_tip(bs[0]) == null and Time.get_ticks_msec() < until:
+			await get_tree().process_frame
+		assert_not_null(_engine_tip(bs[0]), "Godot's popup is up under the resting mouse")
+		for down: bool in [true, false]:
+			var e := press.duplicate() as InputEvent
+			e.set("pressed", down)
+			get_viewport().push_input(e, true)
+			await _frames(2)
+		backs += 1
+		assert_eq(page.backs, backs, "one press of %s goes back" % press.as_text())
+		assert_null(_engine_tip(bs[0]), "and the popup is gone")
+
+
 func test_list_detail_price_tag_and_dim_button_say_what_and_why() -> void:
 	var ready: Dictionary = {"id": "a", "name": "Scoop size", "state": "ready", "action": "Upgrade", "price": {"cubes": 40.0}}
 	var tip: PackedStringArray = ListDetail.tag_tip(ready).split("\n")

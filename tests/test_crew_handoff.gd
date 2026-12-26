@@ -521,7 +521,8 @@ func test_ochres_full_landing_bay_offers_one_affordable_level_for_the_existing_c
 	crew.set_process(false)
 	crew.planet_id = "ochre"
 	var fleet := _fleet_at(HOME)
-	Homeward.apply_kit(Homeward.arrival_kit(1))
+	# A save from before 26 Dec 2026, with the landing crew of then.
+	Homeward.apply_kit({"robots": ["scoopie", "scoopie", "haulbug", "scoopie"], "cubes": 4000, "parts": 400, "research_tier": 3})
 	for type: String in GameState.flags["late_start_robots"]:
 		crew.spawn(type, 0, HOME, HOME)
 	var yard := CrewBay.new()
@@ -1326,10 +1327,10 @@ func test_only_an_available_multibot_can_take_over_lumis_loose_bale_here() -> vo
 	crew.add_child(view)
 	view.crew = crew
 	var bot := crew.spawn("multibot", 0, HOME, HOME)
-	assert_false(view._has_hauler())
+	assert_true(view._hauler_hubs().is_empty())
 	crew.cells.junk.fill(0.0)
 	assert_false(crew._find_job(bot))
-	assert_true(view._has_hauler())
+	assert_false(view._hauler_hubs().is_empty())
 	assert_true(view._a_hauler_can_fetch(grid.centers[HOME]))
 	assert_false(view._a_hauler_can_fetch(grid.centers[AWAY]))
 	crew.cells.set_junk(HOME, 1.0)

@@ -81,6 +81,7 @@ static var _quit_skipped: bool = false  # the last _quit_and_continue could not 
 static var _next_so: SliceOrbit  # set by run_dev when the world is rebuilt after a Continue
 static var _full: bool = false
 static var _pad: bool = false
+static var _mouse: Node = null  # tools/walk_mouse.gd: plays with the mouse alone (hold, tap, aim)
 static var _harvest_keys := false
 static var _reloads: bool = true
 static var _ts: float = 1.0
@@ -543,13 +544,16 @@ static func _power() -> void:
 	await _wait(func() -> bool: return _p.compartment.pending <= 0.0, 3.0)
 	print("%s note: power: chest for the bin test %.1f / %.1f" % [TAG, _p.compartment.fill, _p.capacity()])
 	var bin0: Vector3 = _bin_side(4.5)
-	await _walk_to(func() -> Vector3: return bin0, func() -> bool: return _flat(_p.global_position - bin0).length() < 1.5, "near the bin")
+	# Counted from here: the way there may lead past the bin, and a line still up isn't drawn a second time.
 	var fl0: int = _float_idx()
 	_toasts.clear()
+	await _walk_to(func() -> Vector3: return bin0, func() -> bool: return _flat(_p.global_position - bin0).length() < 1.5, "near the bin")
+	var on_way: int = _floats_since(fl0).size()
 	Pace._hint_t = -5000  # the line waits 5 real seconds between showings: at 6x an earlier pass by the bin hid it
 	var f0: float = _p.compartment.fill
 	await _to_bin()
 	await _secs(1.5)
+	print("%s note: power: lines on the way to the bin %d, at it %d" % [TAG, on_way, _floats_since(fl0).size() - on_way])
 	_check(_p.compartment.fill >= f0 - 0.01, "power: the bin takes no loose junk after the Baler")
 	var said: String = ", ".join(_floats_since(fl0)) + " | " + ", ".join(_toasts)
 	_check(said.contains(TranslationServer.translate("The bin only takes bales now. Press [%s] to make one for the scale.") % Settings.bale_prompt()), "power: at the bin with loose junk, a line says to press a bale (%s)" % said)
@@ -1307,7 +1311,7 @@ static func _short(v: Variant) -> String:
 	return _yard(v) if v is Vector3 else str(v)
 
 
-## Quitting while WREN gives her first brief (before the card shows), then Continue.
+## Quitting while WREN gives his first brief (before the card shows), then Continue.
 static func _brief_reload() -> void:
 	if not _reloads or _ob.revealed:
 		return
@@ -1413,6 +1417,8 @@ static func _guide_check(label: String) -> void:
 	var want: Variant = _card_place()
 	if want is String:
 		return
+	if want is Vector3:
+		want = Bellford.bank_leg(_w, want)  # across the river the beam stands at the bridge first
 	var b: Variant = _beam()
 	var ok: bool = (want == null and b == null) or (want is Vector3 and b is Vector3 and (want as Vector3).distance_to(b) < 2.5)
 	var wp: Waypoint = _ob.waypoint
@@ -1666,6 +1672,8 @@ static func _town_route() -> bool:
 
 static func _scoop_piece(f: HexField, pid: int) -> void:
 	await _linger("piece")
+	if not is_instance_valid(_p):  # quit to the title meanwhile
+		return
 	if f.piece_alive[pid] != 1:  # a robot took it while he looked
 		return
 	var at: Vector3 = f.piece_pos[pid]
@@ -1679,7 +1687,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	var close_or_full := func() -> bool:
 		return _p.global_position.distance_to(at) < 1.3 or not _p.compartment.can_accept(_p.capacity())
 	await _walk_to(func() -> Vector3: return at, close_or_full, "a piece", 1.0, timeout, true)
-	if _answered:
+	if _answered or not is_instance_valid(_p):
 		return
 	if _cue_visible():
 		await _answer_cue()
@@ -1692,7 +1700,7 @@ static func _scoop_piece(f: HexField, pid: int) -> void:
 	_hold_action("scoop", true)
 	var t0: float = _gt()
 	while f.piece_alive[pid] == 1 and _gt() - t0 < 3.0 and _p.compartment.can_accept(_p.capacity()):
-		if await _watch_scoop(3):
+		if await _watch_scoop(3) or not is_instance_valid(_p):
 			return
 	_hold_action("scoop", false)
 	if f.piece_alive[pid] == 1 and _p.compartment.can_accept(_p.capacity()):
@@ -1814,7 +1822,10 @@ static func _open_bench() -> void:
 		return
 	for i: int in _p.carried.size():
 		await _tap("drop")
-	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench")
+	var bench: Vector3 = _w.call("bench_pos")
+	if Bellford.active() and Bellford.bridge_fixed() and Bellford.on_east(_p.global_position) != Bellford.on_east(bench):
+		await load("res://tools/walk_opening_garden.gd")._cross("east" if Bellford.on_east(bench) else "west")  # as the guide leads a player
+	await _walk_to(func() -> Vector3: return _w.call("bench_pos"), _bench_action, "the bench", 0.0, 40.0 + _flat(bench - _p.global_position).length() / 2.0)
 	for again: int in 3:  # a fast arrival slides past into the CD player's reach: look at the prompt once he stands still
 		await _secs(0.5)
 		if _bench_action():
@@ -1853,12 +1864,23 @@ static func _shown_prompt() -> String:
 	return pl.text if pl else str(_w.call("interact_prompt", _p))
 
 
+## A story scene waits for the menus and comes the moment one closes: watch it, as a player would.
+static func _story() -> void:
+	var t0 := _gt()
+	while StoryScene.busy(_w) and _gt() - t0 < 90.0:
+		await _tree.process_frame
+	if _gt() - t0 > 0.5:
+		print("%s a story scene played for %.1f game s" % [TAG, _gt() - t0])
+		await _secs(0.3)  # its last frame, and the controls are back
+
+
 static func _close_bench() -> void:
 	var scr: UpgradesScreen = _w.get("upgrades") as UpgradesScreen
 	if not scr.is_open:
 		return
 	await _tap("open_globe")  # Tab on the keyboard, Y on a pad
 	await _secs(0.6)
+	await _story()
 	_check(not scr.is_open and _input_on(), "bench: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
@@ -1939,6 +1961,7 @@ static func _close_bay(site: int = -1) -> void:
 		return
 	await _tap("open_globe")
 	await _secs(0.6)
+	await _story()
 	_check(not bay.is_open() and _input_on(), "Bot Bay: %s closes it and Lumi moves again" % Settings.glyph("open_globe"))
 
 
@@ -2137,6 +2160,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var tries: int = 0
 	var detour: Vector3 = Vector3.ZERO
 	var best_d: float = INF
+	var aimed: Vector3 = to.call()
 	var from_pos: Vector3 = _p.global_position
 	var path: Array[Vector3] = []
 	var plans: int = 0
@@ -2165,7 +2189,7 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 	var corner := Vector3.INF
 	_trail.clear()
 	var trail_t: float = 0.0
-	while not bool(arrived.call()):
+	while is_instance_valid(_p) and not bool(arrived.call()):
 		# A Bloom Core film can play midway through a scoop. It owns the
 		# controls, so it isn't time spent trying to get around an obstacle.
 		if _full and not _input_on():
@@ -2214,6 +2238,15 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 				await _linger("walk")
 				t0 += _gt() - stood
 		var tgt: Vector3 = to.call()
+		# A guide's next point is a new goal. Measured against the best distance to the last one he
+		# never got nearer, and swung left and right beside the Wend Bridge until his time was up.
+		if _flat(tgt - aimed).length() > 3.0:
+			best_d = INF
+			still = 0.0
+			tries = 0
+			detour = Vector3.ZERO
+			path.clear()
+		aimed = tgt
 		# The first search on a long trip ends before the yard loads.
 		# Plan again on open ground once the whole landing site fits.
 		if approach_pending and _flat(tgt - _p.global_position).length() < 44.0:
@@ -2281,6 +2314,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 		var x: float = dir.dot(fr.x)
 		var z: float = dir.dot(fr.z)
 		var n: float = maxf(absf(x), absf(z))
+		if _mouse:
+			_mouse.set("aim", dir)
 		if PadOnly.on:
 			PadOnly.stick(Vector2(x, z).normalized())
 		else:
@@ -2344,6 +2379,8 @@ static func _walk_to(to: Callable, arrived: Callable, what: String, stop_m: floa
 			side_dir = -side_dir
 			still = 0.0
 	_release_all()
+	if not is_instance_valid(_p):  # quit to the title on the way
+		return
 	await _frames(3)
 
 
@@ -2571,6 +2608,9 @@ static func _hold_action(action: String, down: bool) -> void:
 	if bool(_keys.get(action, false)) == down:
 		return
 	_keys[action] = down
+	if _mouse:
+		_mouse.call("hold", action, down)
+		return
 	if _pad and action.begins_with("move_"):  # one stick: both directions of an axis share it
 		var x: float = (1.0 if bool(_keys.get("move_right", false)) else 0.0) - (1.0 if bool(_keys.get("move_left", false)) else 0.0)
 		var y: float = (1.0 if bool(_keys.get("move_back", false)) else 0.0) - (1.0 if bool(_keys.get("move_forward", false)) else 0.0)
@@ -2598,6 +2638,9 @@ static func _release_all() -> void:
 static func _tap(action: String) -> void:
 	if action == "interact":
 		await _linger("use")
+	if _mouse:
+		await _mouse.call("tap", action)
+		return
 	if _come_back():
 		await _frames(6)  # the press that comes back does nothing in play: not this one
 	await _tree.physics_frame

@@ -4,6 +4,10 @@ shader_type spatial;
 // a hex is one texel write and its border wanders. World-space triplanar texturing (works at any
 // point of the sphere). Lifted from the orbit prototype's ground (planet/orbit/orbit_ground).
 
+#ifdef CB_PATTERN  // art/hatch.gd
+#include "res://art/shaders/cb_hatch.gdshaderinc"
+#endif
+
 uniform sampler2D state_tex : filter_nearest;
 uniform int state_w = 512;
 uniform sampler2D tex_dirt : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -95,6 +99,7 @@ varying vec3 wnrm;
 varying float wet;
 varying float in_town;
 varying vec3 region;  // frost, dust, marsh: how much of each
+varying float trashy;  // 1 on a cell that still has trash to clear, 0 on every other
 varying float verd;  // [v6life] how green a clean cell is (state_tex R on clean land; junk left on junk and water)
 
 void vertex() {
@@ -115,6 +120,7 @@ void vertex() {
 	float s_id = floor(st.g * 255.0 / 36.0 + 0.5);
 	bool junky = s_id < 0.5 || s_id > 4.5;
 	verd = junky ? 0.0 : st.r;
+	trashy = s_id < 0.5 ? 1.0 : 0.0;
 	st.r = junky ? st.r : 0.0;
 }
 
@@ -185,7 +191,10 @@ void fragment() {
 		float cover = smoothstep(0.0, 0.1, min(te.x, te.y)) * step(0.0, dot(wpos, trail_dir));
 		vec2 trail = texture(trail_tex, tuv).rg;
 		float swept = smoothstep(0.35, 0.6, trail.r + (n - 0.45) * 0.4);
-		float lying = step(0.004, junk) * step(state, 0.5) * (1.0 - swept);
+		// Where a cleared hex meets one full of trash the dirt runs out in ragged tongues. (Cut at a fixed
+		// value it followed the ground's triangles: a pale hexagon with ruler-straight sides.)
+		float fray = (vnoise3(wpos * 0.42 + 13.0) - 0.5) * 0.62 + (vnoise3(wpos * 1.7 + 2.0) - 0.5) * 0.3 + (n - 0.45) * 0.5;
+		float lying = smoothstep(0.4, 0.6, trashy + fray * 4.0 * trashy * (1.0 - trashy)) * step(0.004, junk / max(trashy, 0.05)) * (1.0 - swept);
 		// Surviving pieces still touch the swept ground.
 		contact = trail.g * cover * step(0.004, junk) * step(state, 0.5);
 		dirty = mix(dirty, lying, cover);
@@ -210,6 +219,8 @@ void fragment() {
 	// the reward reads at a glance; then moss in the cracks, then grass (verd, below).
 	dirt = mix(dirt, vec3(0.2, 0.18, 0.155) * tint_dirt, 0.3 * (1.0 - far_k));
 	dirt *= mix(vec3(0.72, 0.75, 0.8), vec3(1.26, 1.18, 1.06), land);
+	float grit_k = 0.0;
+	float ash_k = 0.0;
 	if (ground_drift.a + ground_stain.a > 0.0) {
 		// [anvil-look] World-space, so the patches cross cell borders and stay put. The drift noise
 		// is squeezed along the planet's axis: streaks run east-west, as a steady wind lays them.
@@ -221,8 +232,14 @@ void fragment() {
 		float dz = vnoise3(sp * 0.035) * 0.6 + vnoise3(sp * 0.11 + 7.0) * 0.4;
 		float drift_k = smoothstep(0.48, 0.74, dz + (n - 0.45) * 0.2 + (fray - 0.5) * 0.14) * mix(0.5, 1.0, fray) * ground_drift.a;
 		dirt = mix(dirt, ground_drift.rgb * (0.66 + 0.75 * n), drift_k);
+		grit_k = stain_k;
+		ash_k = drift_k;
 	}
 	vec3 clean = mix(tri(tex_clean, p, w), tri(tex_dirt, tpos * sc * 0.7, tw), 0.45) * vec3(0.33, 0.305, 0.285) * tint_clean * mix(0.88, 1.12, land);
+	// Swept, the same beds still show, faintly: dark grit where the stain lay, a pale dust where the ash drifted.
+	// Without them a swept yard was one flat colour from wall to wall.
+	clean = mix(clean, clean * vec3(0.4, 0.5, 0.58), grit_k * 0.8);
+	clean = mix(clean, mix(clean, ground_drift.rgb * (0.4 + 0.6 * n), 0.6), ash_k * 0.7);
 	vec3 grass = tri(tex_grass, p * 0.8, w) * vec3(0.85, 1.0, 0.8) * tint_grass;
 	// The old planted / growing / restored lawn (state 2-4) only where CellVerdure draws no green: on a
 	// self-greening hex it laid a hard-edged lawn over the whole cell the moment its first plant came up.
@@ -354,7 +371,7 @@ void fragment() {
 		float drift = TIME * 0.012;
 		float wpat = vnoise3(wpos * 0.017 + vec3(drift, drift * 0.4, -drift * 0.7)) * 0.65 + vnoise3(wpos * 0.055 + vec3(-drift * 1.6, 0.0, drift * 1.3)) * 0.35;
 		float rough = mix(1.0, mix(0.4, 1.5, smoothstep(0.32, 0.68, wpat)), far_m * c);
-		float slow = mix(1.0, 0.45, calm);
+		const float slow = 0.8;  // as river_surface.gdshaderinc: one pace for clean and dirty water
 		vec3 g = vec3(0.0);
 		float lost = 0.0;
 		// Keep the lookup tables local. GLES retains global array names on each shader compile.
@@ -568,6 +585,16 @@ void fragment() {
 	col *= mix(1.0, 0.7, damp);
 	col = mix(col, col * 0.4 + vec3(0.006), puddle);
 	col *= (1.0 - 0.59 * contact) * (1.0 - 0.17 * silt);
+#ifdef CB_PATTERN
+	if (cb_pattern > 0.0) {
+		// Dirty land carries a faint hatch, wider far off and there half as strong, or it looked like
+		// ploughed fields from the air; its mean shade is the ground's own.
+		float off = far_shell > 0.5 ? 1.0 : smoothstep(40.0, 110.0, length(VERTEX));
+		float lines = far_shell > 0.5 ? cb_hatch(wpos, up, 28.0)
+			: mix(cb_hatch(wpos, up, 1.6), cb_hatch(wpos, up, 14.0), off);
+		col *= 1.0 + cb_pattern * dirty * (1.0 - water) * (1.0 - ow) * mix(0.3, 0.15, off) * (1.0 - 2.0 * lines);
+	}
+#endif
 	col = mix(col, col * lod_color, lod_tint);
 	// Stones and grit near the camera catch the sun on one side: the texture's own light and dark taken as
 	// height, shaded here in the colour. (Turning NORMAL instead cost a third of the frame.) It fades

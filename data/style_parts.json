@@ -224,6 +224,149 @@
         }
       },
       {
+        "id": "captain",
+        "name": "Captain's cap",
+        "build": "hat_captain",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_tw_arches",
+            "target": 1
+          },
+          "text": "Win the Stone Arch Run on Tidewell"
+        }
+      },
+      {
+        "id": "goggles",
+        "name": "Racing goggles",
+        "build": "hat_goggles",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_oc_slalom",
+            "target": 1
+          },
+          "text": "Win a race on Ochre"
+        }
+      },
+      {
+        "id": "straw",
+        "name": "Straw hat",
+        "build": "hat_straw",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_vd_town",
+            "target": 1
+          },
+          "text": "Win a race on Verdance"
+        }
+      },
+      {
+        "id": "bobble",
+        "name": "Bobble hat",
+        "build": "hat_bobble",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_rm_ice",
+            "target": 1
+          },
+          "text": "Win a race on Rime"
+        }
+      },
+      {
+        "id": "hard",
+        "name": "Hard hat",
+        "build": "hat_hard",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "race_an_hunt",
+            "target": 1
+          },
+          "text": "Win a race on Anvil"
+        }
+      },
+      {
+        "id": "bucket",
+        "name": "Bucket",
+        "build": "hat_bucket",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_toss_master",
+            "target": 1
+          },
+          "text": "Get the master score in Trash Toss"
+        }
+      },
+      {
+        "id": "propeller",
+        "name": "Propeller cap",
+        "build": "hat_propeller",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_cans_master",
+            "target": 1
+          },
+          "text": "Get the master score in Can Alley"
+        }
+      },
+      {
+        "id": "feelers",
+        "name": "Beetle feelers",
+        "build": "hat_feelers",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_bop_master",
+            "target": 1
+          },
+          "text": "Get the master score in Beetle Bop"
+        }
+      },
+      {
+        "id": "gull",
+        "name": "Gull on top",
+        "build": "hat_gull",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_catch_master",
+            "target": 1
+          },
+          "text": "Get the master score in Gull Drop"
+        }
+      },
+      {
+        "id": "earmuffs",
+        "name": "Earmuffs",
+        "build": "hat_earmuffs",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_snow_master",
+            "target": 1
+          },
+          "text": "Get the master score in Snowball Fight"
+        }
+      },
+      {
+        "id": "bale",
+        "name": "Tiny bale",
+        "build": "hat_bale",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_tower_master",
+            "target": 1
+          },
+          "text": "Get the master score in Bale Tower"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

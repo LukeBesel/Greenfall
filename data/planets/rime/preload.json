@@ -1,4 +1,17 @@
 {
+  "scripts": [
+    "env.gd", "fun/bot_errand.gd", "fun/bot_ground.gd", "fun/favour_props.gd", "fun/favour_rules.gd", "fun/favour_words.gd", "fun/favours.gd",
+    "fun/fun.gd", "fun/geysers.gd", "fun/ice_block.gd", "fun/ice_blocks.gd", "fun/ice_moment.gd",
+    "fun/ice_moments_table.gd", "fun/ice_moments_yard.gd", "fun/ice_song.gd", "fun/iced_bot.gd", "fun/lights.gd", "fun/piece.gd", "fun/scrap_bits.gd", "fun/sky_finds.gd",
+    "fun/sky_ice.gd", "fun/snow_bots.gd", "fun/snow_look.gd", "jobs/rime_jobs.gd", "rime_bases.gd", "rime_land.gd", "rime_outskirts.gd", "rime_settled.gd", "rime_site.gd",
+    "rime_trails.gd", "tales/hall.gd", "tales/hall_board.gd", "tales/hall_props.gd", "tales/ice.gd", "tales/lake.gd", "tales/lake_lines.gd", "tales/lake_props.gd",
+    "tales/lake_skates.gd", "tales/long_night.gd", "tales/night_board.gd", "tales/night_props.gd", "tales/night_view.gd", "tales/tale.gd", "tales/tales.gd",
+    "tales/tracks.gd", "tales/tracks_field.gd", "tales/tracks_plan.gd", "tales/tracks_props.gd", "ice_suns_props.gd", "ice_suns.gd",
+    "marks/kettle_props.gd", "marks/kettle_mark.gd", "marks/kettle_one.gd", "marks/kettle_board.gd", "marks/kettle_sunk.gd", "marks/kettle_ramp.gd",
+    "marks/kettle_giant.gd", "marks/kettle_lights.gd", "marks/kettle_hats.gd", "marks/kettle_vane.gd", "marks/kettle_skates.gd", "marks/kettle_whistle.gd",
+    "marks/kettle_garden.gd", "marks/kettle_depth.gd", "marks/kettle_radio.gd", "marks/kettle_soup.gd", "marks/kettle_lane.gd", "marks/kettle_last.gd",
+    "marks/kettle_cup.gd"
+  ],
   "shaders": [
     "res://planet/planets/rime/fun/ice_block_shell.gdshader",
     "res://planet/planets/rime/fun/ice_shell.gdshader",
@@ -6,6 +19,21 @@
     "res://planet/planets/rime/fun/rime_low_lights.gdshader",
     "res://planet/planets/rime/fun/rime_sky_trail.gdshader",
     "res://planet/planets/rime/fun/song_ice.gdshader",
-    "res://planet/planets/rime/fun/vent_ground.gdshader"
+    "res://planet/planets/rime/fun/vent_ground.gdshader",
+    "res://planet/planets/rime/rime_breath.gdshader",
+    "res://planet/planets/rime/rime_settled.gdshader",
+    "res://planet/planets/rime/rime_trails.gdshader"
+  ],
+  "later_shaders": [
+    {"normal_enabled":true,"uv1_triplanar":true,"vertex_color_use_as_albedo":true}
+  ],
+  "film_shaders": [
+    "res://planet/planets/rime/rime_finish_ground.gdshader",
+    "res://planet/planets/rime/rime_finish_ice.gdshader",
+    "res://planet/planets/rime/rime_finish_water.gdshader",
+    "res://planet/planets/rime/rime_aurora.gdshader",
+    "res://planet/planets/rime/rime_lead.gdshader",
+    "res://planet/planets/rime/rime_pan.gdshader",
+    "res://story/finish/look_back.gdshader"
   ]
 }

@@ -8,6 +8,9 @@ uniform vec4 gauge_color : source_color = vec4(0.25, 0.886, 0.94, 1.0);
 uniform float fill : hint_range(0.0, 1.0) = 0.0;
 // Pickup, ram pressure, open hatch, core power.
 uniform vec4 action = vec4(0.0, 0.0, 0.0, 1.0);
+// Shapes beside colours: a notch where the Perfect band starts (0 = none), a slit when overfull.
+uniform float band_mark : hint_range(0.0, 1.0) = 0.0;
+uniform float over_mark : hint_range(0.0, 1.0) = 0.0;
 varying vec3 lens;
 
 void vertex() {
@@ -32,6 +35,13 @@ void fragment() {
 	float glow = 1.0 - 0.4 * abs(lens.y);
 	float stamp = smoothstep(0.0, 0.11, action.y - abs(lens.x - 0.5) * 1.6);
 	vec3 colour = mix(lamp.rgb * 0.16, gauge_color.rgb, full);
+	if (band_mark > 0.0) {
+		// Dark on a lit lamp, light on a dim one, so the mark is there before the load reaches it.
+		float notch = 1.0 - smoothstep(0.014, 0.014 + aa * 2.0, abs(lens.x - band_mark));
+		colour = mix(colour, mix(lamp.rgb * 0.9, vec3(0.0), full), notch);
+		float soft = clamp(fwidth(lens.y), 0.02, 0.5);
+		colour *= 1.0 - over_mark * (1.0 - smoothstep(0.24, 0.24 + soft, abs(lens.y)));
+	}
 	colour = mix(colour, lamp.rgb * 1.35, stamp);
 	colour += gauge_color.rgb * (action.x * 0.65 + action.z * 0.9);
 	vec3 light = mix(lamp.rgb, colour * glow * 1.22, lens.z);

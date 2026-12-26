@@ -50,6 +50,12 @@ func test_a_stuck_loader_starts_the_game_again_once() -> void:
 	assert_string_contains(FileAccess.get_file_as_string(PATH), "\"--no-first-picture\" in OS.get_cmdline_user_args()", "the second one goes the plain way")
 
 
+func test_a_closed_window_is_noticed_with_its_message() -> void:
+	assert_false(FirstPicture.window_gone(), "a headless run has no window to lose")
+	var code := FileAccess.get_file_as_string(PATH).replace("\r", "")
+	assert_true(code.contains("force_process_and_drop_events()\n\tif window_gone():"), "at once: the watch must not start the game again")
+
+
 func test_only_a_players_window_stops_at_once() -> void:
 	var none := PackedStringArray()
 	assert_true(FirstPicture.quick_exit("windows", none, none, false))
@@ -60,6 +66,15 @@ func test_only_a_players_window_stops_at_once() -> void:
 	assert_false(FirstPicture.quick_exit("windows", none, PackedStringArray(["--fresh"]), false))
 	assert_true(FirstPicture.quick_exit("windows", none, PackedStringArray(["--quick-exit"]), false))
 	assert_true(FirstPicture.quick_exit("macOS", none, PackedStringArray(["--quit-after=9"]), true), "an exported game")
+
+
+func test_a_window_too_tall_for_a_small_laptop_is_maximized() -> void:
+	# 1280x720 with the frame Windows 11 draws at 100 %, and the room its taskbar leaves.
+	assert_true(FirstPicture.too_big(Vector2i(1296, 759), Vector2i(1366, 720)), "a 1366x768 screen")
+	assert_false(FirstPicture.too_big(Vector2i(1296, 759), Vector2i(1920, 1032)), "a 1920x1080 screen keeps the window")
+	assert_false(FirstPicture.too_big(Vector2i(1296, 759), Vector2i.ZERO), "an unknown screen changes nothing")
+	var code := FileAccess.get_file_as_string(PATH).replace("\r", "")
+	assert_true(code.contains("\tfit_screen()\n\t_open()"), "before the first picture is drawn")
 
 
 func test_the_close_button_is_heard_after_the_save() -> void:

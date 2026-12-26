@@ -157,6 +157,8 @@ func _apply_repairs() -> void:
 		node.visible = roof != null
 		if roof and node.mesh != roof:
 			node.mesh = roof
+		for panel: CollisionShape3D in cap.later:
+			panel.visible = repaired
 	if _roofs and roofs_changed:
 		_join_caps()
 	for batch: FacadeBatch in touched:
@@ -486,6 +488,19 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			mi.visibility_range_end = DETAIL_RANGE
 			mi.visibility_range_end_margin = 20.0
 		add_child(mi)
+	# A broken front and its repair mostly have the same hoods: one panel for both. A hood that
+	# only the repair brings has its panel from then on.
+	var seen: Array[Vector3] = []
+	var later: Array[CollisionShape3D] = []
+	for ledge: Array in _detail.ledges:
+		var at: Transform3D = ledge[0]
+		if not seen.has(at.origin):
+			seen.append(at.origin)
+			var panel := StreetDressing.view_panel(self, at, ledge[1])
+			if ledge.size() > 2:
+				panel.visible = _done.has(key)
+				later.append(panel)
+	_detail.ledges.clear()
 	# Only a damaged block gets a removable cap. No overlapping copies of
 	# the walls, no new collision bodies, and no rubble hidden under repairs.
 	if not _detail.roof_damage.empty():
@@ -498,7 +513,7 @@ func _flush_block(key: Vector2i, roofline: bool) -> void:
 			cap.visibility_range_end = DETAIL_RANGE
 			cap.visibility_range_end_margin = 20.0
 		add_child(cap)
-		_caps[key] = {"node": cap, "broken": cap.mesh, "clean": null if _mended.empty() else _mended.mesh(c)}
+		_caps[key] = {"node": cap, "broken": cap.mesh, "clean": null if _mended.empty() else _mended.mesh(c), "later": later}
 		if LowMerge.wanted():
 			_caps[key].merge({"broken_g": _detail.roof_damage, "clean_g": _mended})
 	_detail.roof_damage = null
@@ -687,6 +702,8 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 				_rng.randi()
 				if not own:
 					_place(block, kit, wall.trim_prefix("wall_"), xf)
+					if f < 2 and not bd.get("ruined", false):
+						_note_front(kit, wall.trim_prefix("wall_"), xf, r)
 			elif opening != "" and not own:
 				_repair_piece(block, kit, wall.trim_prefix("wall_"), xf)
 			# Every cut bay has a full neighbour on its left. Copy that
@@ -756,7 +773,10 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	_detail.way_in = Vector2(ShopBay.DOOR_BAY, ShopBay.DOOR_BAY + 1) * BAY if shop else Vector2.ZERO
 	if ruin_from < floors and _detail.roof_damage != null:
 		_detail.kit_roof(_detail.roof_damage, _detail.roof_damage, r, face, mass_h, floors, kit == FAC, int(bd["seed"]), true)
+		var broken: int = _detail.ledges.size()
 		_detail.kit_roof(_mended, _mended, r, face, height, floors, kit == FAC, int(bd["seed"]), false, true)
+		for i: int in range(broken, _detail.ledges.size()):
+			(_detail.ledges[i] as Array).append(true)  # comes with the repair
 	else:
 		_detail.kit_roof(_body, _det, r, face, mass_h, floors, kit == FAC, int(bd["seed"]), ruin_from < floors)
 	# [art3] Ivy over most kit fronts (two cut-out cards; the growth is in the shader). Drawn from the
@@ -772,6 +792,7 @@ func _build_building(block: Vector2i, bd: Dictionary) -> void:
 	if kit == APT and floors >= 3 and _rng.randf() < 0.45:
 		var bay: int = _rng.randi_range(0, maxi(bays - 2, 0))
 		var o2: Vector2 = origin + along * (bay + 1.5) * BAY + face * 0.7
+		escapes.append(o2)
 		for f: int in range(1, floors):
 			_static.instance(AssetLib.lite(_fire_escape_mesh("modular_fire_escape_platform_middle"), 800), Transform3D(basis_, Vector3(o2.x, f * FLOOR_H, o2.y)))  # [deck]
 	# Collision for the whole building footprint.
@@ -956,6 +977,19 @@ func _mesh_prop(model: String, pos: Vector3, yaw: float, collide: bool, scl: flo
 	return true
 
 
+## Where the street's small moments can happen (planet/bellford/street_wakes.gd): the near whole houses'
+## doors and windows of the first two floors {xf (the bay's start, +z out), piece, mesh, house},
+## their fire escapes, and the hydrants (+z over the kerb).
+var fronts: Array[Dictionary] = []
+var escapes: Array[Vector2] = []
+var hydrants: Array[Transform3D] = []
+
+
+func _note_front(kit: String, piece: String, xf: Transform3D, house: Rect2) -> void:
+	if (_kit[kit] as Dictionary).has(piece):
+		fronts.append({"xf": xf, "piece": piece, "mesh": _kit[kit][piece], "house": house})
+
+
 ## [world3] Street lamp heads, [Transform3D, Color]: dead bulbs that StreetPower lights by hex.
 var lamp_bulbs: Array = []
 
@@ -1001,7 +1035,8 @@ func _build_street_props() -> void:
 							var head := Transform3D(Basis(Vector3.UP, lamp_yaw), foot + Vector3.UP * StreetLantern.HEAD_Y)
 							lamp_bulbs.append([head, Color(1.0, 0.64, 0.27)])
 			var q: Vector2 = c + Vector2(_rng.randf_range(-half + 5, half - 5), -walk_mid + 0.7)
-			_mesh_prop("fire_hydrant::fire_hydrant_aged", Vector3(q.x, _walk_h(), q.y), _rng.randf() * TAU, true)
+			if _mesh_prop("fire_hydrant::fire_hydrant_aged", Vector3(q.x, _walk_h(), q.y), _rng.randf() * TAU, true):
+				hydrants.append(Transform3D(Basis(Vector3.UP, PI), Vector3(q.x, _walk_h(), q.y)))
 			# Seat the cover in the running lane, clear of the painted centre line.
 			var m: Vector2 = c + Vector2(_rng.randf_range(-6, 6), half - 1.1)
 			_mesh_prop("water_manhole_cover", Vector3(m.x, 0.005, m.y), _rng.randf() * TAU, false)

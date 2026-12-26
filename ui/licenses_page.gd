@@ -6,6 +6,8 @@ extends Control
 
 signal closed
 
+var is_open: bool = true  # a screen of its own: the look stick leaves the list behind it alone (UIFeel.scroll_near)
+
 const FONT_LICENSES: Array[String] = ["res://ui/fonts/barlow/OFL_Barlow.txt", "res://ui/fonts/OFL_AnonymousPro.txt",
 	"res://ui/fonts/cjk/OFL_NotoSansCJK.txt"]
 
@@ -64,7 +66,8 @@ func _ready() -> void:
 ## The text scrolls itself for the keyboard only; this does it for a controller as well.
 func _process(delta: float) -> void:
 	if _text.has_focus():
-		_owed += Input.get_axis("ui_up", "ui_down") * SCROLL_SPEED * delta
+		var look: float = Input.get_axis("look_up", "look_down") if Settings.last_input_pad else 0.0
+		_owed += clampf(Input.get_axis("ui_up", "ui_down") + look, -1.0, 1.0) * SCROLL_SPEED * delta
 		if absf(_owed) >= 1.0:  # the bar moves in whole pixels
 			_text.get_v_scroll_bar().value += _owed
 			_owed = 0.0

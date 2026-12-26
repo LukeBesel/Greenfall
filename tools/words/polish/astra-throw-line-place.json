@@ -1,0 +1,192 @@
+{
+  "english": [
+    {
+      "old": "Throwing trash anywhere",
+      "new": "Throw trash from your chest",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too.",
+      "new": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Strong arm: throws go farther",
+      "new": "Throw farther after Trash Toss",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Unlocked: a strong arm. Your throws go almost half as far again.",
+      "new": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Gliding after a hop",
+      "new": "Hold Jump again to glide",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Unlocked: gliding. Hop, then press {jump} again in the air and hold it.",
+      "new": "Jump, then press {jump} again in the air and hold it to glide.",
+      "in": "data/yard_games.json"
+    }
+  ],
+  "words": {
+    "de": [
+      {
+        "id": "Throw trash from your chest",
+        "now": "Müll aus dem Brustfach werfen"
+      },
+      {
+        "id": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+        "now": "Halte mit freien Händen {drop} zum Zielen. Lass los, um Müll aus dem Brustfach zu werfen."
+      },
+      {
+        "id": "Throw farther after Trash Toss",
+        "now": "Mehr Wurfweite nach Müllwerfen"
+      },
+      {
+        "id": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+        "now": "Wenn du Müllwerfen gewonnen hast, fliegt der Müll aus deinem Brustfach jetzt weiter."
+      },
+      {
+        "id": "Hold Jump again to glide",
+        "now": "Zum Gleiten erneut „Springen“ halten"
+      },
+      {
+        "id": "Jump, then press {jump} again in the air and hold it to glide.",
+        "now": "Drücke nach dem Sprung in der Luft noch einmal {jump} und halte es zum Gleiten gedrückt."
+      }
+    ],
+    "es": [
+      {
+        "id": "Throw trash from your chest",
+        "now": "Lanza basura de tu cofre"
+      },
+      {
+        "id": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+        "now": "Con las manos libres, mantén {drop} para apuntar. Suelta para lanzar basura de tu cofre."
+      },
+      {
+        "id": "Throw farther after Trash Toss",
+        "now": "Más alcance tras Tiro de basura"
+      },
+      {
+        "id": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+        "now": "Si ya ganaste en Tiro de basura, ahora puedes lanzar más lejos la basura de tu cofre."
+      },
+      {
+        "id": "Hold Jump again to glide",
+        "now": "Mantén Saltar de nuevo para planear"
+      },
+      {
+        "id": "Jump, then press {jump} again in the air and hold it to glide.",
+        "now": "Salta y, ya en el aire, vuelve a pulsar {jump} y mantenlo para planear."
+      }
+    ],
+    "fr": [
+      {
+        "id": "Throw trash from your chest",
+        "now": "Lance les déchets de ton coffre"
+      },
+      {
+        "id": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+        "now": "Les mains libres, maintiens {drop} pour viser. Relâche pour lancer les déchets de ton coffre."
+      },
+      {
+        "id": "Throw farther after Trash Toss",
+        "now": "Plus de portée après Lancer de déchets"
+      },
+      {
+        "id": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+        "now": "Une fois le Lancer de déchets gagné, tu peux lancer plus loin les déchets de ton coffre."
+      },
+      {
+        "id": "Hold Jump again to glide",
+        "now": "Pour planer, maintiens encore Sauter"
+      },
+      {
+        "id": "Jump, then press {jump} again in the air and hold it to glide.",
+        "now": "Saute et, en l’air, maintiens de nouveau {jump} pour planer."
+      }
+    ],
+    "ja": [
+      {
+        "id": "Throw trash from your chest",
+        "now": "収納のゴミを投げる"
+      },
+      {
+        "id": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+        "now": "手が空いたら{drop}を押したままねらい、離すと収納のゴミを投げられるよ。"
+      },
+      {
+        "id": "Throw farther after Trash Toss",
+        "now": "ごみ投げに勝つと飛距離アップ"
+      },
+      {
+        "id": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+        "now": "「ごみ投げ」に勝つと、収納のゴミをもっと遠くまで投げられるよ。"
+      },
+      {
+        "id": "Hold Jump again to glide",
+        "now": "再びジャンプ長押しで滑空"
+      },
+      {
+        "id": "Jump, then press {jump} again in the air and hold it to glide.",
+        "now": "ジャンプして、空中でもう一度{jump}を押し続けると滑空できるよ。"
+      }
+    ],
+    "pt_BR": [
+      {
+        "id": "Throw trash from your chest",
+        "now": "Jogue lixo do seu baú"
+      },
+      {
+        "id": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+        "now": "Com as mãos livres, segure {drop} para mirar. Solte para jogar lixo do seu baú."
+      },
+      {
+        "id": "Throw farther after Trash Toss",
+        "now": "Mais alcance após Arremesso de Lixo"
+      },
+      {
+        "id": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+        "now": "Depois de vencer o Arremesso de Lixo, você pode jogar o lixo do baú mais longe."
+      },
+      {
+        "id": "Hold Jump again to glide",
+        "now": "Segure Pular de novo para planar"
+      },
+      {
+        "id": "Jump, then press {jump} again in the air and hold it to glide.",
+        "now": "Pule e, no ar, aperte {jump} de novo e segure para planar."
+      }
+    ],
+    "zh_CN": [
+      {
+        "id": "Throw trash from your chest",
+        "now": "扔出胸舱里的垃圾"
+      },
+      {
+        "id": "With empty hands, hold {drop} to aim. Let go to throw trash from your chest.",
+        "now": "空出双手，按住 {drop} 瞄准，松开就能扔出胸舱里的垃圾。"
+      },
+      {
+        "id": "Throw farther after Trash Toss",
+        "now": "赢得“扔垃圾”后扔得更远"
+      },
+      {
+        "id": "Once you've won Trash Toss, you can throw trash farther from your chest.",
+        "now": "赢得“扔垃圾”后，你就能把胸舱里的垃圾扔得更远。"
+      },
+      {
+        "id": "Hold Jump again to glide",
+        "now": "再次按住跳跃即可滑翔"
+      },
+      {
+        "id": "Jump, then press {jump} again in the air and hold it to glide.",
+        "now": "跳起后，在空中再次按住 {jump} 就能滑翔。"
+      }
+    ]
+  }
+}

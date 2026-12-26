@@ -281,6 +281,8 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 			var off := Vector3(rng.randf_range(-7.0, 7.0), -0.4, rng.randf_range(-4.0, 4.0))
 			var s: float = rng.randf_range(2.2, 3.6)
 			tb.add(OchreProps.boulder(8 + k % 3), Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(s * 1.6, s * 0.45, s)), Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)) * off), rock_mat(), SAND)
+	if not await OchreSites.breathe(site, "truck"):
+		return {}
 	OchreSites._avoid.append([Vector2(-19.0, -18.0), 15.0])
 	var b := KitMesh.Builder.new(8800 + stage, OchreSites.KIT_PALETTE, st)
 	var marks: SurfaceTool = OchreSites.marks_begin()
@@ -300,11 +302,21 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 	else:
 		KitProps.debris(b, KitMesh.xf(Vector3(6.0, 0, 6.0)), 10.0, 30)
 	OchreSites._avoid.append([Vector2(tk.x, tk.z), 7.0])
+	if not await OchreSites.breathe(site, "fuel tank"):
+		return {}
 	_fuel_island(site, b, tb, marks, f, stage)
+	if not await OchreSites.breathe(site, "fuel island"):
+		return {}
 	_diner(site, b, f * Vector3(14.0, 0, -10.2), STOP_YAW, stage)
+	if not await OchreSites.breathe(site, "diner"):
+		return {}
 	_tyre_stack(b, tb, Vector3(-28.5, 0, 4.5), stage)
 	_stop_tracks(marks, f, Transform3D(Basis(Vector3.UP, -0.55), Vector3(-19.0, 0, -18.0)), stage)
+	if not await OchreSites.breathe(site, "tyres"):
+		return {}
 	tb.flush(site, true, 900.0)
+	if not await OchreSites.breathe(site, "truck meshes"):
+		return {}
 	OchreSites.marks_commit(site, marks)
 	# Salvage crates and drums by the diner's back wall, bollards where the lane meets the yard.
 	KitProps.crate_stack(b, KitMesh.xf(OchreSites.on_sand(f * Vector3(21.5, 0, -11.5)), Vector3(0, 25, 0)), 5, st)
@@ -318,6 +330,8 @@ static func truck_stop(site: Node3D, stage: int, _restore: float, rng: RandomNum
 			KitProps.planter(b, KitMesh.xf(OchreSites.on_sand(Vector3(-4.0 + k * 3.0, 0, 18.0))), 2.2, st)
 	var sign_at := Vector3(30.0, 0, 8.0)
 	OchreLandmarks.sign_pylon(site, b, sign_at, atan2(-sign_at.x, -sign_at.z) + 0.5, stage)
+	if not await OchreSites.breathe(site, "sign"):
+		return {}
 	OchreSites._kit_commit(site, b, stage, "TruckStop")
 	var front: Vector3 = tk + Basis(Vector3.UP, deg_to_rad(30.0)) * Vector3(4.6, 0, 0)
 	return {"pos": front, "top": Vector3(-19.0, 0, -18.0) + Basis(Vector3.UP, -0.55) * Vector3(2.1, 13.4, 0.0)}
@@ -733,7 +747,9 @@ static func _depot_gate(site: Node3D, b: KitMesh.Builder, stage: int) -> void:
 			b.add("dark_steel", KitMesh.bolt(0.06, 0.05), board * KitMesh.xf(Vector3(sx * (bw * 0.5 - 0.22), sy, 0.11), Vector3(90, 0, 0)))
 	var title: String = TranslationServer.translate(str(HubPlan.entry("ochre", 0).get("name", "Old Haul Depot"))).to_upper()
 	var ink := Color(0.33, 0.1, 0.07) if not ruined else Color(0.34, 0.24, 0.19)
-	var th: float = minf(0.98, bw / maxf(title.length(), 8.0) * 1.55)
+	# Measured, not guessed from the number of letters: "VIEUX DÉPÔT DE TRANSPORT" ran over the end of the board.
+	var wide: float = UITheme.face("bold", 2).get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 96).x / 96.0
+	var th: float = minf(0.98, (bw - 1.1) / maxf(wide, 1.0))
 	OchreLandmarks.marking(site, title, board * Transform3D(Basis(), Vector3(0, -0.04, 0.12)), th, ink, 420.0)
 	OchreLandmarks.marking(site, title, board * Transform3D(Basis(Vector3.UP, PI), Vector3(0, -0.04, -0.12)), th, ink, 420.0)
 	if not ruined:
@@ -1024,20 +1040,36 @@ static func bench_wall(site: Node3D, stage: int, rng: RandomNumberGenerator) -> 
 			var rr: float = BENCH_R0 + float(p[0]) + wob * (1.0 if float(p[5]) > 0.5 else 0.3) + nz.get_noise_2d(a * 14.0, i * 3.7) * 0.25 * (1.0 - float(p[2]))
 			var y: float = float(p[1])
 			y = y * e if y > 0.0 else y
-			row.append([Vector3(cos(a) * rr, y, sin(a) * rr), Color(float(p[4]), float(p[2]), float(p[3]), float(p[5]) * (1.0 if e > 0.5 else 0.0)), Vector2(a * rr, rr * 2.4)])
+			row.append([Vector3(cos(a) * rr, y, sin(a) * rr), Color(float(p[4]), float(p[2]), float(p[3]), float(p[5]) * smoothstep(0.3, 0.8, e)), Vector2(a * rr, rr * 2.4)])
 		grid.append(row)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	st.set_smooth_group(-1)
+	# Normals run on along the wall and break only at its crests and feet. With one to each triangle the
+	# shader chose rock or gravel triangle by triangle, and the low ends and the back lay in straight-edged
+	# patches. Behind the top bench it is one round slope.
+	var lie: Array = []
+	for j: int in spokes:
+		var strip := PackedVector3Array()
+		for i: int in prof.size() - 1:
+			strip.append((grid[j + 1][i + 1][0] - grid[j][i][0]).cross(grid[j][i + 1][0] - grid[j + 1][i][0]))
+			if strip[i].y < 0.0:
+				strip[i] = -strip[i]
+		lie.append(strip)
+	var back: int = prof.size() - 4
 	for j: int in spokes:
 		for i: int in prof.size() - 1:
 			# Clockwise from outside: the wall's collision only stops Lumi on a face's front.
 			for q: Array in [[j, i], [j, i + 1], [j + 1, i], [j + 1, i], [j, i + 1], [j + 1, i + 1]]:
 				var v: Array = grid[q[0]][q[1]]
+				var up := Vector3.ZERO
+				for sj: int in range(maxi(int(q[0]) - 2, 0), mini(int(q[0]) + 2, spokes)):
+					up += lie[sj][i]
+					if i >= back or int(q[1]) > back:
+						up += lie[sj][clampi(2 * int(q[1]) - i - 1, 0, prof.size() - 2)]
+				st.set_normal(up.normalized())
 				st.set_color(v[1])
 				st.set_uv(v[2])
 				st.add_vertex(v[0])
-	st.generate_normals()
 	var mi := MeshInstance3D.new()
 	mi.name = "BenchWall"
 	mi.mesh = st.commit()
@@ -1178,8 +1210,13 @@ void fragment() {
 	vec3 nn = normalize(FRONT_FACING ? NORMAL : -NORMAL);
 	float f = pow(1.0 - clamp(dot(nn, normalize(VIEW)), 0.0, 1.0), 4.0);
 	c = mix(c, sky * 0.7, f * 0.42);
-	float d = dust * smoothstep(0.3, 0.7, vn(p * 0.45 + 7.0) * 0.7 + vn(p * 2.3) * 0.3);
-	ALBEDO = mix(c, sand, d);
+	// Blown sand: grains and a ragged edge, not soft pale clouds (Lumi stands right on it).
+	float near = 1.0 - smoothstep(14.0, 45.0, length(VERTEX));
+	float grit = vn(p * 5.3) * 0.45 + mix(0.5, vn(p * 17.0), near) * 0.33 + mix(0.5, vn(p * 47.0), near) * 0.22;
+	float lie = vn(p * 0.45 + 7.0) * 0.6 + vn(p * 2.3) * 0.22 + (grit - 0.5) * 0.7 + 0.09;
+	float d = dust * mix(0.25, 1.45, smoothstep(0.38, 0.62, lie));
+	d = clamp(d, 0.0, 0.92);
+	ALBEDO = mix(c, sand * (0.62 + 0.6 * grit), d);
 	ROUGHNESS = mix(mix(0.1, 0.19, n), 0.9, d);
 	SPECULAR = mix(0.6, 0.3, d);
 	NORMAL = nn;

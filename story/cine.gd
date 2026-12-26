@@ -30,6 +30,29 @@ var _holding_rewards := false
 var _pauser: StoryPause
 
 
+## Hold one frame of a camera move when motion is reduced. The film's
+## own clock still drives its actors, captions, pauses and skip points.
+static func camera_move(lens: Camera3D, pose: Callable, seconds: float) -> Tween:
+	if Settings.reduced_motion:
+		pose.call(1.0)
+		return null
+	pose.call(0.0)
+	var move := lens.create_tween()
+	move.tween_method(pose, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return move
+
+
+static func _bring_in(bar: ColorRect, top: bool) -> void:
+	var edge := "offset_bottom" if top else "offset_top"
+	var height := 70.0 if top else -70.0
+	if Settings.reduced_motion:
+		bar.set(edge, height)
+		bar.modulate.a = 0.0
+		bar.create_tween().tween_property(bar, "modulate:a", 1.0, 0.6)
+	else:
+		bar.create_tween().tween_property(bar, edge, height, 0.6)
+
+
 func begin() -> void:
 	running = true
 	add_to_group(StoryScene.FILMS)
@@ -54,7 +77,8 @@ func begin() -> void:
 	g.fill_to = Vector2(1.0, 1.0)
 	var grad := Gradient.new()
 	grad.set_color(0, Color(0.15, 0.1, 0.02, 0.0))
-	grad.set_color(1, Color(0.15, 0.1, 0.02, 0.85))
+	grad.set_color(1, Color(0.15, 0.1, 0.02, 0.6))
+	grad.add_point(0.5, Color(0.15, 0.1, 0.02, 0.0))  # the corners only: from the middle on it lay over all as a brown haze
 	g.gradient = grad
 	_vignette.texture = g
 	_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -69,8 +93,7 @@ func begin() -> void:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(bar)
 		_bars.append(bar)
-		var tw := bar.create_tween()
-		tw.tween_property(bar, "offset_bottom" if top else "offset_top", 70.0 if top else -70.0, 0.6)
+		_bring_in(bar, top)
 	_cap = UITheme.label("", 18, Color(0.92, 0.94, 0.96))
 	_cap.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_cap.grow_horizontal = Control.GROW_DIRECTION_BOTH
@@ -85,6 +108,7 @@ func begin() -> void:
 	skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	skip.offset_left = -260
 	skip.offset_top = 24
+	StoryPause.dress(skip, 0.45)
 	root.add_child(skip)
 	_fade = ColorRect.new()
 	_fade.color = Color(0, 0, 0, 0)
@@ -190,10 +214,15 @@ func hold(s: float) -> bool:
 	# so "skip" seemed to do nothing and was pressed again). The clock is the timer's: it runs behind
 	# the pause menu and stands still while the film is paused (StoryPause: Engine.time_scale 0).
 	var t: float = 0.0
-	while t < s and not skipped:
+	while (t < s or _line_late(t - s)) and not skipped:
 		await frame
 		t += get_process_delta_time()
 	return skipped
+
+
+## With "Subtitles stay" longer, the picture waits for the line that is up (20 s at most).
+func _line_late(over: float) -> bool:
+	return over < 20.0 and Subtitles.hold_now() > 1.0 and is_instance_valid(Subtitles.current) and Subtitles.current.is_busy()
 
 
 ## Fade out, hand everything back, fade in, free. With reveal off the screen stays black and the beat is not
@@ -206,7 +235,7 @@ func end(reveal: bool = true) -> void:
 	var subs: Subtitles = Subtitles.current
 	if subs and is_instance_valid(subs):
 		var waited: float = 0.0
-		while subs.is_busy() and waited < 25.0 and not skipped:
+		while subs.is_busy() and waited < 25.0 * Subtitles.hold_now() and not skipped:
 			await frame
 			waited += get_process_delta_time()
 		if skipped:
@@ -241,7 +270,7 @@ func _restore() -> void:
 	if cam and is_instance_valid(cam):
 		cam.queue_free()
 	cam = null
-	if world.get("hud") != null and not modal:
+	if world.get("hud") != null:  # also under an open menu: the HUD hides its own content until that closes (HUD._on_modal)
 		world.hud.visible = true
 	if world.get("music") != null:
 		world.music.set_cinematic(false)

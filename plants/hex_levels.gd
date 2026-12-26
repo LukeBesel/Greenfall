@@ -158,10 +158,66 @@ func step(dt: float) -> void:
 		_sample_all()
 
 
+## A finished hex has nothing left to sample: its level cannot rise, its water history is 100 % all
+## through and its plants stand. It rests, and only its place in the history moves on (_cursor).
+## A finished planet has 8,000 to 18,000 of them with 400,000 and more plants, and looking at every
+## plant once a second was one long frame a second. Garden.touched wakes a hex whose plants changed.
+var _rest: Dictionary = {}  # hex id -> _samples when it went to rest
+var _samples: int = 0
+var _live: Array = []  # the tracked hexes that do not rest, in the order of `levels`
+var _live_of: int = -1  # levels.size() when _live was made, -1: make it again
+var _counts: Dictionary = {}  # hex id -> _measure(), until its plants change
+
+
+func _wake(hid: int) -> void:
+	if not _rest.has(hid):
+		return
+	if _ring_i.has(hid):
+		_ring_i[hid] = _cursor(hid)
+	_rest.erase(hid)
+	_live_of = -1
+
+
+## The hex's next write index in its water history.
+func _cursor(hid: int) -> int:
+	var i := int(_ring_i[hid])
+	return (i + _samples - int(_rest[hid])) % _window if _rest.has(hid) else i
+
+
+## Nothing the next samples could change, while its plants stay as they are.
+func _finished(hid: int, m: Vector3i, g: Garden) -> bool:
+	var l := int(levels[hid])
+	if m.x == 0:  # a street: it goes no higher than one under its best neighbour
+		return not _ring_n.has(hid) and (l >= MAX_LEVEL or (l == MAX_LEVEL - 1 and int(g._soil_counts.get(hid, -1)) == 0))
+	return l >= MAX_LEVEL and m.y == m.x and int(_ring_n.get(hid, 0)) >= _window and int(_ring_sum[hid]) == 100 * _window
+
+
 func _sample_all() -> void:
 	_pay_stipend(float(cfg.get("sample_s", 1.0)))
-	for id: int in levels:
-		var m: Vector3i = _measure(id)
+	var g: Garden = world.get("garden") as Garden
+	var settled: bool = g != null and sparse and g.sparse and AutoGrow.on()  # plants never dry out and every change is told
+	if settled:
+		for id: int in g.touched:
+			_counts.erase(id)
+			_wake(id)
+		g.touched.clear()
+	elif not _rest.is_empty() or not _counts.is_empty():
+		_counts.clear()
+		for id: int in _rest.keys():
+			_wake(id)
+	if _live_of != levels.size():
+		_live_of = levels.size()
+		_live = levels.keys() if _rest.is_empty() else levels.keys().filter(func(id: int) -> bool: return not _rest.has(id))
+	_samples += 1
+	var went := false  # some go to rest
+	for id: int in _live:
+		var m: Vector3i
+		if settled and not g.touched.has(id) and _counts.has(id):
+			m = _counts[id]
+		else:
+			m = _measure(id)
+			if settled:
+				_counts[id] = m
 		# Clean ground that greens by itself is never thirsty, so the sustain window only counts
 		# the time a hex has been Blooming: Lush comes sustain_window_s after Blooming, as its
 		# own stage (it used to arrive in the same second: the window had filled while Grassy).
@@ -171,11 +227,17 @@ func _sample_all() -> void:
 			_clear_ring(id)
 		# Keep the real water history for mature blocks, too. Only the
 		# promotion check can stop once a block reaches its final level.
+		if settled and _finished(id, m, g):
+			_rest[id] = _samples
+			went = true
+			continue
 		if int(levels[id]) >= MAX_LEVEL:
 			continue
 		var target: int = _target_level(id, m)
 		if target > int(levels[id]):
 			_level_up(id, int(levels[id]), target)
+	if went and _live_of >= 0:
+		_live = _live.filter(func(id: int) -> bool: return not _rest.has(id))
 
 
 ## Garden stipend: Sustained and Thriving hexes pay a small steady trickle of cubes (bonus key
@@ -264,6 +326,7 @@ func _paved_level(hid: int) -> int:
 
 
 func _push(hid: int, v: int) -> void:
+	_wake(hid)
 	if not _ring.has(hid):
 		var b := PackedByteArray()
 		b.resize(_window)
@@ -299,6 +362,7 @@ func tended(hid: int, share: float) -> void:
 
 
 func _clear_ring(hid: int) -> void:
+	_wake(hid)
 	_ring.erase(hid)
 	_ring_i.erase(hid)
 	_ring_n.erase(hid)
@@ -387,25 +451,48 @@ func persist_save() -> void:
 
 
 func persist() -> Dictionary:
+	return encode.callv(persist_args(false))
+
+
+## What encode() needs. `own`: copies that later samples on this thread cannot reach.
+func persist_args(own: bool) -> Array:
+	var all: Array = [world.field.hex_count(), levels, _ring, _ring_i, _ring_n, _rest, _samples, _window]
+	return all.map(func(v: Variant) -> Variant: return (v as Dictionary).duplicate(true) if v is Dictionary else v) if own else all
+
+
+## The saved form, from plain data only (the save thread runs it too, plants/hex_save_job.gd).
+## A Thriving hex watered all through its window is written as ["", cursor, samples]: 560 characters
+## a hex, 10 MB of a finished Anvil's save. A game from before this leaves such a history out, and
+## the hex, at the top level already, simply fills a new one.
+static func encode(count: int, p_levels: Dictionary, ring: Dictionary, ring_i: Dictionary, ring_n: Dictionary, rest: Dictionary, samples_now: int, window: int) -> Dictionary:
 	var raw := PackedByteArray()
-	raw.resize(world.field.hex_count())
+	raw.resize(count)
 	raw.fill(0)
-	for id: int in levels:
-		raw[id] = int(levels[id])
+	for id: int in p_levels:
+		raw[id] = int(p_levels[id])
 	var rings: Dictionary = {}
 	# Mature cells often have identical histories. Encode each distinct buffer
 	# once for this save, keeping every cell's cursor and sample count independent.
 	var encoded: Dictionary = {}
-	for id: int in _ring:
-		var samples: PackedByteArray = _ring[id]
+	for id: int in ring:
+		var cursor := int(ring_i[id])
+		if rest.has(id):
+			cursor = (cursor + samples_now - int(rest[id])) % window
+		var samples: PackedByteArray = ring[id]
+		if raw[id] >= MAX_LEVEL and (rest.has(id) or (int(ring_n[id]) >= window and samples.count(100) == window)):
+			rings[str(id)] = ["", cursor, int(ring_n[id])]
+			continue
 		if not encoded.has(samples):
 			encoded[samples] = Marshalls.raw_to_base64(samples)
-		rings[str(id)] = [encoded[samples], int(_ring_i[id]), int(_ring_n[id])]
-	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "window": _window}
+		rings[str(id)] = [encoded[samples], cursor, int(ring_n[id])]
+	return {"levels": Marshalls.raw_to_base64(raw), "rings": rings, "window": window}
 
 
 func _load() -> void:
 	var d: Dictionary = GameState.world.get("hex_levels", {}) if not sparse else GameState.orbit.get("hex_levels", {})  # [orbB]
+	if d.has(GardenSaveJob.MARK):  # an autosave still writing: take its levels back first
+		SaveManager.finish_write()
+		d = GameState.orbit.get("hex_levels", {})
 	var raw: PackedByteArray = Marshalls.base64_to_raw(str(d.get("levels", ""))) if d.has("levels") else PackedByteArray()
 	if sparse and raw.size() == world.field.hex_count():  # [orbB] cleaned cells come back tracked
 		for id: int in raw.size():
@@ -436,7 +523,12 @@ func _load() -> void:
 	for k: Variant in rings:
 		var id: int = int(str(k))
 		var e: Array = rings[k]
-		var b: PackedByteArray = Marshalls.base64_to_raw(str(e[0]))
+		var b := PackedByteArray()
+		if str(e[0]) == "":  # watered all through (encode)
+			b.resize(_window)
+			b.fill(100)
+		else:
+			b = Marshalls.base64_to_raw(str(e[0]))
 		if b.size() != _window or not levels.has(id):
 			continue
 		_ring[id] = b

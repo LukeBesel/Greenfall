@@ -1,0 +1,130 @@
+{
+ "Truck Door Bench": {
+  "de": "Lkw-Tür-Bank",
+  "es": "Banco con puerta de camión",
+  "fr": "Banc à portière de camion",
+  "ja": "トラックドアのベンチ",
+  "pt_BR": "Banco com porta de caminhão",
+  "zh_CN": "卡车门长椅"
+ },
+ "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns.": {
+  "de": "Bretter auf zwei Radfelgen, dazu eine Lkw-Tür zum Anlehnen. Die Fensterkurbel dreht sich noch.",
+  "es": "Tablones sobre dos llantas, con la puerta de un camión para apoyar la espalda. La manivela de la ventanilla aún gira.",
+  "fr": "Des planches sur deux jantes, avec une portière de camion comme dossier. La manivelle de la vitre tourne encore.",
+  "ja": "2つのホイールに板をわたし、トラックのドアを背もたれにした。窓のハンドルは今も回る。",
+  "pt_BR": "Tábuas sobre dois aros de roda, com a porta de um caminhão como encosto. A manivela da janela ainda gira.",
+  "zh_CN": "两个轮圈上架着木板，卡车门当靠背。摇窗的把手还能转。"
+ },
+ "Hubcap Flowers": {
+  "de": "Radkappenblumen",
+  "es": "Flores de tapacubos",
+  "fr": "Fleurs en enjoliveurs",
+  "ja": "ホイールキャップの花",
+  "pt_BR": "Flores de calota",
+  "zh_CN": "车轮盖花"
+ },
+ "Three flowers made of hubcaps and cut tin. They never need water.": {
+  "de": "Drei Blumen aus Radkappen und geschnittenem Blech. Sie brauchen nie Wasser.",
+  "es": "Tres flores hechas de tapacubos y hojalata recortada. Nunca necesitan agua.",
+  "fr": "Trois fleurs faites d'enjoliveurs et de tôle découpée. Elles n'ont jamais besoin d'eau.",
+  "ja": "ホイールキャップと切ったブリキでできた3本の花。水やりはいらない。",
+  "pt_BR": "Três flores feitas de calotas e lata recortada. Nunca precisam de água.",
+  "zh_CN": "用车轮盖和剪开的铁皮做成的三朵花。永远不用浇水。"
+ },
+ "Spoon Wind Chime": {
+  "de": "Löffel-Windspiel",
+  "es": "Carillón de cucharas",
+  "fr": "Carillon de cuillères",
+  "ja": "スプーンの風鈴",
+  "pt_BR": "Sino dos ventos de colheres",
+  "zh_CN": "勺子风铃"
+ },
+ "Spoons and forks on wires between two old oars. They sway in the wind.": {
+  "de": "Löffel und Gabeln an Drähten zwischen zwei alten Rudern. Sie schaukeln im Wind.",
+  "es": "Cucharas y tenedores colgados de alambres entre dos remos viejos. Se mecen con el viento.",
+  "fr": "Des cuillères et des fourchettes sur des fils entre deux vieilles rames. Elles se balancent au vent.",
+  "ja": "古いオール2本の間に、スプーンとフォークを針金でつるした。風にゆれる。",
+  "pt_BR": "Colheres e garfos em arames entre dois remos velhos. Balançam ao vento.",
+  "zh_CN": "两支旧船桨之间用铁丝挂着勺子和叉子，随风轻轻摇摆。"
+ },
+ "Boat Flower Bed": {
+  "de": "Blumenboot",
+  "es": "Barca de flores",
+  "fr": "Barque fleurie",
+  "ja": "ボートの花壇",
+  "pt_BR": "Barco florido",
+  "zh_CN": "小船花坛"
+ },
+ "This old rowing boat has come ashore for good. Now it is full of flowers.": {
+  "de": "Dieses alte Ruderboot bleibt jetzt für immer an Land. Es ist voller Blumen.",
+  "es": "Esta vieja barca de remos se queda en tierra para siempre. Ahora está llena de flores.",
+  "fr": "Cette vieille barque reste à terre pour de bon. Maintenant, elle est pleine de fleurs.",
+  "ja": "もう海に出ない古い手こぎボート。今は花でいっぱい。",
+  "pt_BR": "Este velho barco a remo ficou em terra de vez. Agora está cheio de flores.",
+  "zh_CN": "这条旧划艇再也不下水了。现在里面开满了花。"
+ },
+ "Washing Drum Lantern": {
+  "de": "Waschtrommel-Laterne",
+  "es": "Farol de tambor de lavadora",
+  "fr": "Lanterne en tambour de machine",
+  "ja": "洗濯ドラムのランタン",
+  "pt_BR": "Lanterna de tambor de lavadora",
+  "zh_CN": "洗衣筒灯"
+ },
+ "The drum of a washing machine with a lamp inside. Warm light comes out of every hole.": {
+  "de": "Die Trommel einer Waschmaschine mit einer Lampe darin. Aus jedem Loch kommt warmes Licht.",
+  "es": "El tambor de una lavadora con una lámpara dentro. Sale luz cálida por cada agujero.",
+  "fr": "Le tambour d'une machine à laver avec une lampe dedans. Une lumière chaude sort de chaque trou.",
+  "ja": "洗濯機のドラムの中にランプを入れた。どの穴からも、あたたかい光がもれる。",
+  "pt_BR": "O tambor de uma lavadora com uma lâmpada dentro. Sai luz quentinha de cada furo.",
+  "zh_CN": "洗衣机的滚筒里放了一盏灯。每个小孔都透出温暖的光。"
+ },
+ "Kettle Bird House": {
+  "de": "Kessel-Vogelhaus",
+  "es": "Tetera para pájaros",
+  "fr": "Bouilloire à oiseaux",
+  "ja": "やかんの巣箱",
+  "pt_BR": "Chaleira para passarinhos",
+  "zh_CN": "水壶鸟屋"
+ },
+ "An enamel kettle with a round door in its side. A teaspoon is the doorstep.": {
+  "de": "Ein Emaillekessel mit einer runden Tür in der Seite. Ein Teelöffel ist die Türschwelle.",
+  "es": "Una tetera esmaltada con una puerta redonda en un lado. Una cucharilla hace de escalón.",
+  "fr": "Une bouilloire émaillée avec une porte ronde sur le côté. Une petite cuillère sert de seuil.",
+  "ja": "横に丸い入口をあけたホーローのやかん。小さなスプーンが入口の段になっている。",
+  "pt_BR": "Uma chaleira esmaltada com uma porta redonda do lado. Uma colher de chá serve de degrau.",
+  "zh_CN": "搪瓷水壶的侧面开了一扇圆门。一把茶匙当门前的台阶。"
+ },
+ "Cog Sundial": {
+  "de": "Zahnrad-Sonnenuhr",
+  "es": "Reloj de sol de engranaje",
+  "fr": "Cadran solaire en roue dentée",
+  "ja": "歯車の日時計",
+  "pt_BR": "Relógio de sol de engrenagem",
+  "zh_CN": "齿轮太阳钟"
+ },
+ "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day.": {
+  "de": "Ein großes Zahnrad auf einem Stück Schiene. Der Schatten eines Schienennagels wandert mit dem Tag darüber.",
+  "es": "Un gran engranaje sobre un trozo de raíl. La sombra de un clavo de vía lo recorre durante el día.",
+  "fr": "Une grande roue dentée sur un bout de rail. L'ombre d'un clou de voie en fait le tour au fil du jour.",
+  "ja": "レールの切れはしに大きな歯車をのせた。レールのくぎの影が、一日かけて動いていく。",
+  "pt_BR": "Uma grande engrenagem sobre um pedaço de trilho. A sombra de um prego de trilho anda por ela ao longo do dia.",
+  "zh_CN": "一截铁轨上放着一个大齿轮。道钉的影子随着时间在上面慢慢移动。"
+ },
+ "Scrap Heron": {
+  "de": "Schrottreiher",
+  "es": "Garza de chatarra",
+  "fr": "Héron de ferraille",
+  "ja": "くず鉄のサギ",
+  "pt_BR": "Garça de sucata",
+  "zh_CN": "废铁苍鹭"
+ },
+ "A heron made of shovel blades, with a spring for a neck. It stands very still.": {
+  "de": "Ein Reiher aus Schaufelblättern, mit einer Feder als Hals. Er steht ganz still.",
+  "es": "Una garza hecha de palas, con un muelle por cuello. Se queda muy quieta.",
+  "fr": "Un héron fait de lames de pelle, avec un ressort pour cou. Il ne bouge pas du tout.",
+  "ja": "シャベルの刃でできたサギ。首はバネ。じっと動かない。",
+  "pt_BR": "Uma garça feita de lâminas de pá, com uma mola no pescoço. Fica bem quietinha.",
+  "zh_CN": "用铁锹头做成的苍鹭，脖子是一根弹簧。它站着一动不动。"
+ }
+}

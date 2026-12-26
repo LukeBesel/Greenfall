@@ -241,7 +241,7 @@ func _input(event: InputEvent) -> void:
 	if _done:
 		get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_accept") or Settings.just_pressed(event, "interact"):
 		get_viewport().set_input_as_handled()
 		if _t >= READ_S:
 			close()

@@ -16,7 +16,10 @@ extends Node3D
 ##                has come down and its lines hang.
 ##   open desert  cairns, survey lines of stakes, a tripod, a lone wreck of a machine.
 ##   the rest     what stands tall and what lies by the road: rock spires, arches, headframes,
-##                draglines, ore bins, scrub and fallen stone (OchreHinterWide, planned last).
+##                draglines, ore bins, scrub and fallen stone (OchreHinterWide);
+##                cacti that flower on clean ground (OchreHinterCacti, planned last of all).
+##   the air      sand that runs over the roads in wind (OchreLandAir), the furrow Lumi leaves for
+##                a moment (OchreLandMarks), the cactus flowers (OchreLandBlooms).
 ## Everything is decided once, at setup, from the planet seed (the same world every load,
 ## nothing saved): a few thousand things filed by hex. Drawing: one MultiMesh per kind and look
 ## over the ring round Lumi (each kind to its own distance, OchreHinterProps.KINDS), refilled when
@@ -45,6 +48,7 @@ const WATER: int = 5
 const BUDGET_US: int = 2500
 const WRECK_CLEAR_M: float = 0.6   # a big junk wreck keeps this far off a solid thing
 const FAR_KEY: int = 4096         # added to a mesh key (kind * 2 + tidy) for the kind's far mesh
+const LOW_NO_SHADOW: Array[String] = ["cactus_pear", "tripod"]  # on Low: too slight for a pass of their own
 
 signal rebuilt
 signal keep_out_late(cells: PackedInt32Array)
@@ -170,8 +174,13 @@ func setup(p_grid: SphereGrid, p_terrain: SphereTerrain, p_cells: SphereCells, p
 	add_child(_body)
 	_warm = PackedStringArray(["marker", "shack_a", "tank", "pylon", "wire", "stores", "cairn", "stake", "sign", "fence", "shack_b", "shed",
 		"pylon~", "shack_a~", "tank~", "marker~", "stores~", "cairn~", "sign~", "fence~", "shack_b~", "shed~",
-		"scrub_a", "scrub_b", "stones", "rocks_a", "rocks_b", "spire_a~", "spire_b~", "butte~", "spire_c~", "spire_a", "spire_b", "butte"])  # "~": the kind's far mesh
+		"scrub_a", "scrub_b", "stones", "rocks_a", "rocks_b", "spire_a~", "spire_b~", "butte~", "spire_c~", "spire_a", "spire_b", "butte",
+		"cactus_tall", "cactus_pear", "cactus_tall~", "cactus_pear~"])  # "~": the kind's far mesh
 	_hidden = DevHooks.has("ochre-land-hide")
+	var blooms := OchreLandBlooms.make(self)
+	var air := OchreLandAir.make(self, blooms)
+	for part: Node in [blooms, air, OchreLandMarks.make(self, air)]:
+		add_child(part)
 	if DevHooks.has("ochre-land-sync") or DevHooks.has("ochre-land-goto") or DevHooks.has("ochre-land-tour"):
 		_budget = 1 << 30
 	if DevHooks.has("ochre-land-sync"):
@@ -194,6 +203,7 @@ func _plan() -> void:
 	_plan_stops()
 	_plan_scatter()
 	OchreHinterWide.plan(self)
+	OchreHinterCacti.plan(self)
 	stats["roads"] = roads.size()
 	stats["road_m"] = int(_seg_a.size() * SEG_M)
 	stats["items"] = _kr.size()
@@ -1271,7 +1281,7 @@ func _mmi(kind: int, tidy: bool, far: bool = false) -> MultiMeshInstance3D:
 	var mi := MultiMeshInstance3D.new()
 	mi.name = name_ + ("_tidy" if tidy else "_ruined") + ("_far" if far else "")
 	mi.multimesh = mm
-	var small: bool = far or name_ in ["marker", "stake", "wire", "wire_down", "boots", "scrub_a", "scrub_b", "stones"]  # a far thing's shadow is past the shadow distance anyway
+	var small: bool = far or name_ in ["marker", "stake", "wire", "wire_down", "boots", "scrub_a", "scrub_b", "stones"] or (Settings.quality <= 0 and name_ in LOW_NO_SHADOW)  # a far thing's shadow is past the shadow distance anyway
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if small else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	mi.set_meta("no_collide", true)
 	add_child(mi)

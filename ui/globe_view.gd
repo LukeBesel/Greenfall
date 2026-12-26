@@ -6,6 +6,8 @@ extends CanvasLayer
 ## (later: survey drone upgrades for periodic updates, then a live layer).
 
 signal closed
+## Zoomed in past the near end, over Lumi's part of the planet (ui/juno_hub.gd goes on from there).
+signal dived
 
 ## [v2map] Owner note 40: our own look, a warm seed-keeper's hologram. Restoration reads as junk
 ## grey turning to leaf green as hexes are cleaned and planted; water a deep teal.
@@ -28,6 +30,7 @@ var _shell_snap: Image
 var _survey_globe: SurveyGlobe
 var patch_cell_provider: Callable = func() -> int: return -1
 var is_open: bool = false
+var _blind: bool = false  # the palette the legend and the globe were painted with
 
 var _snapshot := PackedByteArray()
 var _snapshot_time: float = -1.0
@@ -50,7 +53,12 @@ var _zoom: float = 3.2
 ## cards and buttons on top of it keep their clicks), the ground under the cursor follows the
 ## cursor, a let-go globe coasts a little, the wheel / two-finger scroll / pinch zoom smoothly, and
 ## "Find Lumi" (button, key, double-click) turns back to where he stands.
-const ZOOM_MIN: float = 1.4
+## Lucas, 26 Dec: "I hardly could zoom in". 1.4 left the hand-held globe's camera a globe and a half
+## away. Now the ground fills the screen at the near end (about 450 m of Verdance from top to bottom),
+## and zooming on from there goes down to the live view from above (`dived`).
+const ZOOM_MIN: float = 1.1
+const ZOOM_NEAR: float = 2.0  # closer than this each step is a share of the height over the ground
+const DIVE_PUSH: float = 0.3  # how much further in (log of the zoom asked for) starts the way down
 const ZOOM_MAX: float = 6.0
 const ZOOM_HOME: float = 3.2
 const FULL_BACK: float = 1.15  # full screen, the camera stands this much further off, so the globe clears the plate
@@ -131,6 +139,8 @@ var _area_rows: VBoxContainer
 var _area_sig: String = ""
 var _legend: VBoxContainer
 var _legend_line: Control
+var _state_keys: Dictionary[String, TextureRect] = {}
+var _point_key := false
 var _bar_full: bool = false
 var _world_line: Control
 var _shown_bases: int = 0  # bases the card shows: a row each, or a lock each for the ones not found yet
@@ -174,6 +184,7 @@ func survey_progress() -> Dictionary:
 	var live: Dictionary = survey_fn.call() if survey_fn.is_valid() else {}
 	var pr := progress_of(areas + live.get("side_areas", []), live.get("counts", Vector2i(-1, -1)))
 	pr["rows"] = areas
+	pr["side_areas"] = live.get("side_areas", [])
 	pr["local"] = live.get("local", here_area(areas))
 	pr["destination"] = live.get("destination", "")
 	return pr
@@ -283,10 +294,16 @@ func _ready() -> void:
 		dot.custom_minimum_size = Vector2(12, 12)
 		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		dot.add_theme_stylebox_override("panel", UITheme.box(_legend_col(lg[0]), Color(0, 0, 0, 0), 0, 4, 0))
-		ground.add_child(_legend_entry(dot, lg[1]))
+		var entry := _legend_entry(dot, lg[1])
+		ground.add_child(entry)
+		if lg[0] == PlanetData.State.JUNK:
+			RoleMark.Swatch.on(entry)  # trash is hatched on the globe too
 	var states := _legend_row()
 	for key: Array in [["dirty", tr("Dirty")], ["progress", tr("In progress")], ["sprout", tr("Restored")]]:
-		states.add_child(_legend_entry(_glyph_rect(key[0], 16.0), key[1]))
+		var pic := _glyph_rect(key[0], 16.0)
+		_state_keys[key[0]] = pic
+		states.add_child(_legend_entry(pic, key[1]))
+	_sync_point_key(nearness(_zoom))
 	b1.add_child(_legend)
 	_rows = VBoxContainer.new()
 	_rows.add_theme_constant_override("separation", 4)
@@ -298,6 +315,10 @@ func _ready() -> void:
 		var r: HBoxContainer = UITheme.stat_row(k[1], k[2])
 		r.name = k[0]
 		_rows.add_child(r)
+		if k[0] == "junk":
+			RoleMark.Swatch.on(r)
+	_blind = UITheme.colorblind()
+	Settings.changed.connect(_follow_palette)
 	_age = UITheme.label("", 14, UITheme.MUTED)
 	b1.add_child(_age)
 	_ark = UITheme.label("", 14, MapGlyphs.LEAF)  # [bloom] Seed Ark / Verdance Bloom line
@@ -367,6 +388,7 @@ func _ready() -> void:
 	_holo_button(_find_btn)
 	_find_btn.pressed.connect(find_lumi)
 	_controls.add_child(_find_btn)
+	MouseClose.inline(_controls, tr("Close"), func() -> void: MouseClose.send(self, "open_globe"))
 	_top_plate = top
 	_left_card = left
 	left.minimum_size_changed.connect(_fit_survey)
@@ -534,7 +556,7 @@ func open_view() -> void:
 	_root.visible = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("whoosh", 0.7, -8.0, 0.04, "menu")
 	var ht: int = Hitch.t()
 	_set_handheld(holder != null and world_root != null)
 	if not _handheld:
@@ -655,7 +677,7 @@ func close_view() -> void:
 	_root.visible = false
 	_set_handheld(false)
 	_show_hud(true)
-	Audio.play("whoosh", 1.1, -12.0)  # the hologram folds away (opening had a sound, closing had none)
+	Audio.play("whoosh", 1.1, -12.0, 0.04, "menu")  # the hologram folds away (opening had a sound, closing had none)
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -918,6 +940,8 @@ func _refresh_progress() -> void:
 	var sig: String = TranslationServer.get_locale() + str(small)
 	for a: Dictionary in areas:
 		sig += "|%s:%s:%s:%s:%s" % [str(a.get("name", "")), _area_pct(a), str(a.get("kind", "")), str(a.get("here", false)), str(_area_done(a))]
+	for a: Dictionary in pr["side_areas"] + [here]:  # a side town has no row, only its picture on the globe: that stayed as first drawn
+		sig += "|%s:%s" % [str(a.get("name", "")), area_state(a)]
 	if sig == _area_sig:
 		return
 	_area_sig = sig
@@ -933,7 +957,7 @@ func _refresh_progress() -> void:
 			_area_rows.add_child(_area_row(a, small))
 	if hidden > 0:
 		_area_rows.add_child(_hidden_row(hidden))
-	if _pin:  # the globe shows the same states
+	if _marks:  # the globe shows the same states
 		_place_glyphs()
 
 
@@ -945,7 +969,7 @@ var left_fn: Callable = Callable()  # -> hexes left by site, in hub_dirs' order 
 var _spots: Array = []
 var _spot_marks: Node3D = null
 var _placed_left: Array = []
-const SPOT_PX: float = GLYPH_PX * 0.3
+const SPOT_PX: float = 0.00135
 
 
 func _place_spots() -> void:
@@ -962,7 +986,7 @@ func _place_spots() -> void:
 	_spot_marks.name = "LastSpots"
 	_pivot.add_child(_spot_marks)
 	for s: Dictionary in now:
-		var g: Sprite3D = MapGlyphs.sprite("spot", SPOT_PX)
+		var g: Sprite3D = MapGlyphs.sprite("spot", SPOT_PX, false)
 		g.offset = Vector2.ZERO
 		g.render_priority = 4  # over the base's own glyph
 		g.position = (s["dir"] as Vector3) * 1.006
@@ -1013,7 +1037,8 @@ static func state_glyph(state: String) -> String:
 
 static func _glyph_rect(kind: String, px: float) -> TextureRect:
 	var pic := TextureRect.new()
-	pic.texture = MapGlyphs.texture(kind)
+	pic.texture = LumiMark.face() if kind == "lumi" else MapGlyphs.texture(kind)
+	pic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	pic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	pic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	pic.custom_minimum_size = Vector2(px, px)
@@ -1132,6 +1157,7 @@ func _build_mesh() -> void:
 			col = col.lerp(Color(1.0, 0.85, 0.6), 0.3)
 		if st == PlanetData.State.JUNK:
 			col = col.darkened(0.25 * planet.junk[i])
+			col.a = 1.0 - clampf(planet.junk[i], 0.0, 1.0)  # not drawn: the hologram's hatch reads it
 		col = col.srgb_to_linear()
 		var c: Vector3 = g.centers[i] * (1.0 + (0.004 if st != PlanetData.State.WATER else -0.002))
 		var corners: PackedVector3Array = g.corners(i)
@@ -1206,6 +1232,12 @@ func _lat_long_mesh() -> ArrayMesh:
 	return m
 
 
+## The look stick on the map follows the look speed and both inverts. (Taking hold of the globe with
+## the mouse does not: it goes with the hand.)
+static func stick_turn(push: Vector2) -> Vector2:
+	return push * SphereInput.look_signs() * Settings.stick_sensitivity
+
+
 func _process(delta: float) -> void:
 	if not is_open:
 		if _survey_globe == null and shell and progress_mode():  # ready before the map is first opened
@@ -1216,19 +1248,21 @@ func _process(delta: float) -> void:
 	if _drag and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):  # let go outside the window
 		_end_drag()
 	# [deck] Right stick spins and tilts the globe; the shoulders zoom (held, not per event).
-	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	var look: Vector2 = stick_turn(Input.get_vector("look_left", "look_right", "look_up", "look_down"))
 	if look == Vector2.ZERO and not Settings.last_input_pad:  # [v10ui] keyboard: the move keys turn it
 		look = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if look != Vector2.ZERO and free:
-		_yaw += look.x * delta * 2.2
-		_pitch = clampf(_pitch + look.y * delta * 1.6, -PITCH_MAX, PITCH_MAX)
+	var here: bool = not InputGuard.behind()  # a controller goes on sending behind another window
+	if look != Vector2.ZERO and free and here:
+		var near: float = clampf(glyph_scale(_zoom, _handheld), 0.08, 1.0)  # close by, the same push covers the same share of the screen
+		_yaw += look.x * delta * 2.2 * near
+		_pitch = clampf(_pitch + look.y * delta * 1.6 * near, -PITCH_MAX, PITCH_MAX)
 		_spin = Vector2.ZERO
 		_homing = false
 		_turned()
-	if _pad_held("zoom_in"):
-		_zoom_to = maxf(ZOOM_MIN, _zoom_to * (1.0 - delta * 1.2))
-	elif _pad_held("zoom_out"):
-		_zoom_to = minf(ZOOM_MAX, _zoom_to * (1.0 + delta * 1.2))
+	if here and _pad_held("zoom_in"):
+		_zoom_by(1.0 - delta * 1.2)
+	elif here and _pad_held("zoom_out"):
+		_zoom_by(1.0 + delta * 1.2)
 	if _drag:  # [v10ui] what the hand is doing now is the speed the globe keeps when let go
 		_drag_still += delta
 		_spin = _spin.lerp(_drag_step / maxf(delta, 0.001), 0.5).limit_length(SPIN_MAX)
@@ -1304,7 +1338,7 @@ static func view_of(c: Vector3) -> Vector2:
 ## r = the globe's radius and d = the camera's distance from its middle (same units), fov in
 ## degrees (vertical), screen_h in the pixels the mouse is measured in.
 static func turn_per_px(r: float, d: float, fov: float, screen_h: float) -> float:
-	return clampf(maxf(d - r, 0.05) * tan(deg_to_rad(fov) * 0.5) / (maxf(r, 0.001) * maxf(screen_h, 1.0) * 0.5), 0.001, 0.03)
+	return clampf(maxf(d - r, 0.05) * tan(deg_to_rad(fov) * 0.5) / (maxf(r, 0.001) * maxf(screen_h, 1.0) * 0.5), 0.0001, 0.03)
 
 
 func _turn_per_px() -> float:
@@ -1391,8 +1425,33 @@ static func _wheel_step(mb: InputEventMouseButton) -> float:
 
 
 func _zoom_by(f: float) -> void:
-	_zoom_to = clampf(_zoom_to * f, ZOOM_MIN, ZOOM_MAX)
+	if f < 1.0 and _zoom_to <= ZOOM_MIN + 0.0001 and _zoom < ZOOM_MIN + 0.03:
+		_push -= log(f)
+		if _push > DIVE_PUSH and _over_lumi():
+			_push = 0.0
+			dived.emit()
+	else:
+		_push = 0.0
+	_zoom_to = clampf(zoom_step(_zoom_to, f), ZOOM_MIN, ZOOM_MAX)
 	_turned()
+
+
+var _push: float = 0.0  # zooming in asked for at the near end
+
+
+## The zoom after a step of the wheel, a scroll or a pinch (f under 1: closer). Near the ground a
+## share of the whole distance would be most of the height left, so it is a share of the height.
+static func zoom_step(zoom: float, f: float) -> float:
+	var ground: float = 1.0 / FULL_BACK
+	if zoom > ZOOM_NEAR or (f > 1.0 and zoom * f > ZOOM_NEAR):
+		return zoom * f
+	return ground + (zoom - ground) * pow(f, ZOOM_NEAR / (ZOOM_NEAR - ground))
+
+
+## Whether the hand-held globe's middle is near where Lumi stands (the game's own map: the one the
+## star map opens has the game stopped).
+func _over_lumi() -> bool:
+	return _handheld and not _flight_locked and absf(angle_difference(_yaw, _home_yaw)) * cos(_pitch) < 0.25 and absf(_pitch - _home_pitch) < 0.25
 
 
 func _end_drag() -> void:
@@ -1434,7 +1493,7 @@ func _sync_hint() -> void:
 	if travel_in_map:
 		return
 	# Among Juno's tabs his button closes it (on a controller the map has no button of its own).
-	var by := "{open_juno}" if JunoHub.inset > 0.0 else "{open_globe}"
+	var by := "{%s}" % MenuNav.close_key("open_juno" if JunoHub.inset > 0.0 else "open_globe")
 	var close_key := tr("%s  close") % by
 	if _first_hint.visible:
 		_hint.set_template(close_key)
@@ -1472,7 +1531,7 @@ func view_state() -> Dictionary:
 
 ## The map key shuts the map here, ahead of the buttons: Tab also moves the focus between them.
 func _input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed("open_globe"):
+	if is_open and MenuNav.opener(event, "open_globe"):
 		close_view()  # (a flight stays)
 		get_viewport().set_input_as_handled()
 
@@ -1480,17 +1539,17 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("lens_view"):
+	if Settings.just_pressed(event, "lens_view"):
 		find_lumi()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	elif Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		if _flight_locked or _fly_t >= 0.0:
 			get_viewport().set_input_as_handled()
 			return
 		close_view()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventKey and (event.is_action_pressed("zoom_in") or event.is_action_pressed("zoom_out")):
-		_zoom_by(0.9 if event.is_action_pressed("zoom_in") else 1.1)
+	elif event is InputEventKey and (Settings.just_pressed(event, "zoom_in") or Settings.just_pressed(event, "zoom_out")):
+		_zoom_by(0.9 if Settings.just_pressed(event, "zoom_in") else 1.1)
 		get_viewport().set_input_as_handled()
 	# (Controller spin / zoom: polled in _process.)
 
@@ -1503,9 +1562,10 @@ func _unhandled_input(event: InputEvent) -> void:
 const HAND_TURNS: Array[float] = [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
 const HAND_R: float = 0.46  # the hologram's radius, m ([v15qa] was 0.38: the globe is the subject of the view)
 const HAND_UP: float = 1.8  # its middle over Lumi's feet (the antenna's tip stays under it)
-const HAND_CAM_MIN: float = 0.9  # the camera never comes closer to the globe's middle than this
+const HAND_CAM_MIN: float = 0.55  # the camera never comes closer to the globe's middle than this
 const SHADE_R: float = 2.4  # m round the globe that keep their light
 const SHADE_A: float = 0.5  # (0.62 was heavy in the art overhaul's darker light)
+const NEAR_SOLID: float = 2.4  # from this zoom on the hologram turns solid
 const SHADE_COL := Color(0.03, 0.07, 0.08)
 var _shade: MeshInstance3D
 var _shade_mat: StandardMaterial3D
@@ -1517,8 +1577,20 @@ var _hand_turn_deg: float = 0.0  # what the last opening turned by (walks and lo
 func _hand_spots(fwd: Vector3, up: Vector3, zoom: float) -> Dictionary:
 	var center: Vector3 = holder.global_position + up * HAND_UP + fwd * 0.9 + fwd.cross(up).normalized() * 0.05
 	var right: Vector3 = fwd.cross(up).normalized()
-	var dist: float = remap(zoom, ZOOM_MIN, ZOOM_MAX, 1.0, 2.8)
+	var dist: float = hand_dist(zoom)
 	return {"center": center, "right": right, "dist": dist, "cam": center - fwd * dist + right * dist * 0.5 + up * dist * 0.22}
+
+
+## How far back the hand-held globe's camera stands, m: a straight line to 1.4, and from there down
+## to HAND_NEAR at the near end.
+const HAND_NEAR: float = 0.5
+const HAND_SLANT: float = 1.1376  # the camera's true distance for each metre back (_hand_spots)
+
+
+static func hand_dist(zoom: float) -> float:
+	if zoom >= 1.4:
+		return remap(zoom, 1.4, 6.0, 1.0, 2.8)
+	return remap(zoom, ZOOM_MIN, 1.4, HAND_NEAR, 1.0)
 
 
 ## Everything solid (ground, buildings, machines, props) in the way of the map's view when the
@@ -1698,8 +1770,10 @@ func _pick_hand_side() -> void:
 		return
 	_hand_turn_deg = best
 	_hand_fwd = fwd0.rotated(up, deg_to_rad(best))
-	if holder.has_method("place_on_sphere") and holder.get("sphere") != null:
-		holder.call("place_on_sphere", holder.global_position, _hand_fwd)  # Lumi faces his map
+	var motor := holder.get("sphere_motor") as SphereMotor
+	if motor and holder.get("sphere") != null:
+		motor.face(holder, _hand_fwd)  # Lumi faces his map, where he is: placing him anew put him on the ground under a raised floor
+		motor.hv = Vector3.ZERO  # coasting on, he turned back to the way he ran, off the map
 
 
 ## The camera's spot pulled in along its line from the globe so that it stands before the first
@@ -1722,7 +1796,7 @@ func _cam_before_wall(center: Vector3, cam: Vector3) -> Vector3:
 		free = minf(free, (mh["pos"] as Vector3).distance_to(center))
 	if free == INF:
 		return cam
-	return center + dir * clampf(free - 0.3, HAND_CAM_MIN, len_)
+	return center + dir * clampf(free - 0.3, minf(HAND_CAM_MIN, len_), len_)
 
 
 func _place_handheld(delta: float) -> void:
@@ -1758,6 +1832,8 @@ func _place_handheld(delta: float) -> void:
 	var ax: Vector3 = up.cross(to_cam).normalized()
 	_anchor.global_basis = Basis(ax, to_cam.cross(ax).normalized(), to_cam).scaled(_anchor.scale)
 	_shade.global_position = center
+	if _holo_mat:  # close by the globe fills the screen, and the street behind showed through the ground
+		_holo_mat.set_shader_parameter("alpha", lerpf(1.0, 0.97, smoothstep(1.4, NEAR_SOLID, _zoom)))
 	# Beam: from the claw to the globe's underside.
 	var bottom: Vector3 = center - up * r * 0.8
 	var axis: Vector3 = bottom - hand
@@ -1780,23 +1856,127 @@ func _show_carried(on: bool) -> void:
 		stack.visible = on
 
 
-var _pin: Sprite3D  # [v2map] the Lumi glyph
+var _here_dir := Vector3.ZERO  # where Lumi stands on the globe
+var _marks: Control  # Lumi's mark is drawn on the screen, over the globe and under the cards
 
 
-## [v2map] "You are here": a small Lumi glyph standing on his big hex (was a gold pin and orb).
+## [v2map] "You are here". Lucas, 26 Dec: zoomed in, "a robot icon super big was there". It was a
+## picture standing on the globe whose size stopped shrinking half way in; now ui/lumi_mark.gd.
 func _here_pin(dir: Vector3) -> void:
-	if _pin == null:
-		_pin = MapGlyphs.sprite("lumi", GLYPH_PX * 1.15)
-		_pin.name = "YouAreHere"
-		_pin.render_priority = 4  # [v5text] Lumi is drawn over the plume and the sprouts
-		_pivot.add_child(_pin)
+	if _marks == null:
+		_marks = Control.new()
+		_marks.name = "YouAreHere"
+		_marks.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_marks.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_marks.draw.connect(_draw_marks)
+		_root.add_child(_marks)
+		_root.move_child(_marks, _svc.get_index() + 1)
 		_marker.visible = false
 		_place_glyphs()
 	if not _pod_placed and Engine.get_process_frames() % 60 == 0:  # the start site may still be building
 		_place_glyphs()
-	var up: Vector3 = dir.normalized()
-	_pin.position = up * 1.006
-	_declutter(up)
+	_here_dir = dir.normalized()
+	_declutter(_here_dir)
+	_marks.queue_redraw()
+
+
+func _draw_marks() -> void:
+	var cam: Camera3D = _world_cam if _handheld and _world_cam else _cam
+	if _here_dir == Vector3.ZERO or cam == null:
+		return
+	var grow: float = ReadableUI.drawn()
+	if _glyphs:
+		for g: Node in _glyphs.get_children():
+			if g.get_meta(&"dot", 0.0) > 0.01:
+				_draw_dot(cam.unproject_position((g as Node3D).global_position), str(g.get_meta(&"state", "")), g.get_meta(&"dot"), grow)
+	_draw_names()
+	var at3: Vector3 = _pivot.to_global(_here_dir * 1.004)
+	if cam.is_position_behind(at3) or not _in_view(at3, cam):
+		return
+	var spot: Vector2 = cam.unproject_position(at3)
+	var toward := Vector2.ZERO
+	var motor: Object = holder.get("sphere_motor") as Object if is_instance_valid(holder) else null
+	if motor:
+		var ahead: Vector3 = (motor.get("fwd") as Vector3).slide(_here_dir).normalized()
+		toward = cam.unproject_position(_pivot.to_global((_here_dir + ahead * 0.02).normalized() * 1.004)) - spot
+	var near: float = nearness(_zoom)
+	if near < 1.0 and not Settings.reduced_motion:  # small as he is out here, a slow ring says where to look
+		var t: float = fposmod(Time.get_ticks_msec() / 2600.0, 1.0)
+		_marks.draw_arc(spot, (LumiMark.R_FAR + 16.0 * t) * grow, 0.0, TAU, 40, Color(HoloFrame.EDGE, 0.55 * (1.0 - t) * (1.0 - near)), 1.5 * grow, true)
+	LumiMark.draw(_marks, spot, toward, 1.0, grow, near)
+
+
+## Lucas, 26 Dec: "Thise icons even when zoomed out are way to big." With the whole globe in view
+## every place is a small point in the colour of its state; its icon comes as the player zooms in,
+## its name then too, or when it is pointed at.
+const POINT_AT_PX: float = 26.0  # round a place: pointing at it need not be exact
+const DOT_R: float = 3.2
+
+
+## 0 with the globe in view, 1 close by.
+static func nearness(zoom: float) -> float:
+	return 1.0 - smoothstep(1.5, 2.3, zoom)
+
+
+## A locked place is already hollow. The pod keeps the solid dot.
+static func _point_mark(state: String) -> Texture2D:
+	if Settings.show_shapes() and state in ["dirty", "progress", "sprout"]:
+		return MapGlyphs.texture("point_" + state)
+	return null
+
+
+## The key names the more visible of the two pictures during the zoom.
+func _sync_point_key(near: float) -> void:
+	var points := near < 0.5 and Settings.show_shapes()
+	if points == _point_key:
+		return
+	_point_key = points
+	for state: String in _state_keys:
+		_state_keys[state].texture = _point_mark(state) if points else MapGlyphs.texture(state)
+
+
+func _draw_dot(at: Vector2, state: String, alpha: float, grow: float) -> void:
+	var r: float = DOT_R * grow
+	_marks.draw_circle(at, r + 1.5 * grow, Color(0.0, 0.03, 0.05, 0.7 * alpha), true, -1.0, true)
+	var mark := _point_mark(state)
+	if mark:
+		_marks.draw_texture_rect(mark, Rect2(at - Vector2.ONE * r, Vector2.ONE * (2.0 * r)), false, Color(Color.WHITE, alpha))
+		return
+	match state:
+		"locked":
+			_marks.draw_arc(at, r - 0.6 * grow, 0.0, TAU, 20, Color(MapGlyphs.LOCKED, 0.9 * alpha), 1.2 * grow, true)
+		"sprout":
+			_marks.draw_circle(at, r, Color(MapGlyphs.LEAF, alpha), true, -1.0, true)
+		"progress":
+			_marks.draw_circle(at, r, Color(MapGlyphs.TEAL, alpha), true, -1.0, true)
+		"plume":
+			_marks.draw_circle(at, r, Color(MapGlyphs.EMBER, alpha), true, -1.0, true)
+		_:
+			_marks.draw_circle(at, r, Color(MapGlyphs.CREAM, alpha), true, -1.0, true)
+
+
+## The place the mouse is on, or with a controller the one nearest to the middle of the globe.
+func _pointed(cam: Camera3D) -> Sprite3D:
+	var grow: float = ReadableUI.drawn()
+	var at: Vector2 = _marks.get_local_mouse_position()
+	var reach: float = POINT_AT_PX * grow
+	if Settings.last_input_pad:
+		var middle: Vector3 = _pivot.global_position
+		at = cam.unproject_position(middle + (cam.global_position - middle).normalized() * _pivot.global_basis.x.length())
+		reach *= 2.0
+	elif _drag or _on_ui(at):
+		return null
+	var best: Sprite3D = null
+	for g: Node in _glyphs.get_children():
+		var sp := g as Sprite3D
+		if sp == _plume or not _in_view(sp.global_position, cam):
+			continue
+		var d: float = cam.unproject_position(sp.global_position).distance_to(at)
+		if d < reach:
+			reach = d
+			best = sp
+	return best
 
 
 ## [v5text] Lumi, the start hub's sprout and the pod's plume all stand on the start hub, and the
@@ -1804,17 +1984,19 @@ func _here_pin(dir: Vector3) -> void:
 ## screen at any zoom; a glyph steps aside (a whole glyph width, not half) only while it really
 ## shares its spot with another one; and zoomed far out the plume, the least important of the
 ## three, is hidden. Priority: Lumi, then hubs, then the pod.
-const PLUME_HIDE_ZOOM: float = 4.3
-const LUMI_SIDE_PX: float = -46.0  # Lumi's 1.15x glyph clears the sprout's left leaf
-const PLUME_SIDE_PX: float = 46.0
+const PLUME_HIDE_ZOOM: float = 1.9
+const PLUME_SIDE_PX: float = 66.0
+const ICON_K: float = 0.8  # the icons at their largest, close by
 
 
 ## Glyph size factor that keeps a glyph about as big on screen as at the default zoom (3.2). The
 ## hand-held hologram's camera moves less per zoom step (see _place_handheld) than the full-screen one.
 static func glyph_scale(zoom: float, handheld: bool = false) -> float:
+	# The size on screen goes with the way from the camera to the ground in front of it. No floor:
+	# with one (0.6) the marks grew over the whole globe as the player came closer.
 	if handheld:
-		return clampf(remap(zoom, 1.4, 6.0, 1.1, 3.0) / remap(3.2, 1.4, 6.0, 1.1, 3.0), 0.6, 1.5)
-	return clampf(zoom / 3.2, 0.55, 1.3)
+		return minf((hand_dist(zoom) * HAND_SLANT - HAND_R) / (hand_dist(ZOOM_HOME) * HAND_SLANT - HAND_R), 1.5)
+	return minf((zoom * FULL_BACK - 1.0) / (ZOOM_HOME * FULL_BACK - 1.0), 1.3)
 
 
 ## Whether two glyph anchors (unit directions) are close enough to cover each other at this scale.
@@ -1822,98 +2004,121 @@ static func glyphs_touch(a: Vector3, b: Vector3, scale: float) -> bool:
 	return a.angle_to(b) < MapGlyphs.SIZE * GLYPH_PX * scale * 0.8
 
 
-## The side nudges (px) and plume visibility for Lumi at `lumi`, hubs at `hubs`, the pod at `pod`
-## (Vector3.ZERO for none). Returns {lumi_px, plume_px, plume_visible}.
+## What stands where Lumi at `lumi`, hubs at `hubs` and the pod at `pod` (Vector3.ZERO for none) share
+## a spot: Lumi keeps the place, the hub under him gives way (its name stays), and the pod's plume
+## steps aside, or is hidden from further off. Returns {under: the hub under Lumi or -1, plume_px,
+## plume_visible}.
 static func glyph_layout(lumi: Vector3, hubs: Array, pod: Vector3, zoom: float, handheld: bool = false) -> Dictionary:
 	var sc: float = glyph_scale(zoom, handheld)
-	var lumi_near_hub: bool = false
+	var under: int = -1
 	var pod_near_hub: bool = false
-	for h: Vector3 in hubs:
-		lumi_near_hub = lumi_near_hub or (lumi != Vector3.ZERO and glyphs_touch(lumi, h.normalized(), sc))
-		pod_near_hub = pod_near_hub or (pod != Vector3.ZERO and glyphs_touch(pod, h.normalized(), sc))
-	var lumi_near_pod: bool = lumi != Vector3.ZERO and pod != Vector3.ZERO and glyphs_touch(lumi, pod, sc)
+	for i: int in hubs.size():
+		var h: Vector3 = (hubs[i] as Vector3).normalized()
+		if under < 0 and lumi != Vector3.ZERO and glyphs_touch(lumi, h, sc):
+			under = i
+		pod_near_hub = pod_near_hub or (pod != Vector3.ZERO and glyphs_touch(pod, h, sc))
+	var crowded: bool = pod_near_hub or (lumi != Vector3.ZERO and pod != Vector3.ZERO and glyphs_touch(lumi, pod, sc))
 	return {
-		"lumi_px": LUMI_SIDE_PX if lumi_near_hub or lumi_near_pod else 0.0,
-		"plume_px": PLUME_SIDE_PX if pod_near_hub or lumi_near_pod else 0.0,
-		"plume_visible": pod != Vector3.ZERO and (zoom <= PLUME_HIDE_ZOOM or not (pod_near_hub or lumi_near_pod)),
+		"under": under,
+		"plume_px": PLUME_SIDE_PX if crowded else 0.0,
+		"plume_visible": pod != Vector3.ZERO and (zoom <= PLUME_HIDE_ZOOM or not crowded),
 	}
 
 
 func _declutter(lumi_dir: Vector3) -> void:
-	var sc: float = glyph_scale(_zoom, _handheld) * (1.0 if _handheld else FULL_GLYPH)
+	if _glyphs == null:
+		return
+	var near: float = nearness(_zoom)
+	_sync_point_key(near)
+	var sc: float = glyph_scale(_zoom, _handheld) * (1.0 if _handheld else FULL_GLYPH) * ICON_K
 	var lay: Dictionary = glyph_layout(lumi_dir, _hub_dirs, _pod_dir, _zoom, _handheld)
-	_pin.pixel_size = GLYPH_PX * 1.15 * sc
-	_pin.offset = Vector2(float(lay["lumi_px"]), MapGlyphs.SIZE * 0.5)
-	# A billboard that stands beside its anchor reaches into the globe on the side toward the
-	# globe's middle, and the depth test cut it away (the plume never showed; sprouts lost a leaf).
-	# So glyphs skip the depth test, and the far side is hidden here instead.
+	# A billboard reaches into the globe on the side toward the globe's middle, and the depth test cut
+	# it away. So glyphs skip the depth test, and the far side is hidden here instead.
 	var cam: Camera3D = _world_cam if _handheld and _world_cam else _cam
-	var centre: Vector3 = _pivot.global_position
-	var to_cam: Vector3 = (cam.global_position - centre).normalized() if cam else Vector3.ZERO
-	_pin.no_depth_test = true
-	_pin.visible = faces_camera(_pin.global_position - centre, to_cam)
-	if _glyphs:
-		for g: Node in _glyphs.get_children():
-			var sp: Sprite3D = g as Sprite3D
-			sp.pixel_size = GLYPH_PX * sc
-			for l: Node in sp.get_children():  # [v10ui] a base's name keeps its size on screen too (tiny zoomed out, huge zoomed in)
-				if l is Label3D:
-					(l as Label3D).pixel_size = GLYPH_PX * sc
-			sp.no_depth_test = true
-			sp.visible = faces_camera(sp.global_position - centre, to_cam)
+	var pointed: Sprite3D = _pointed(cam) if cam and _marks else null
+	for i: int in _glyphs.get_child_count():
+		var sp: Sprite3D = _glyphs.get_child(i) as Sprite3D
+		sp.pixel_size = GLYPH_PX * sc
+		sp.no_depth_test = true
+		var seen: bool = cam == null or _in_view(sp.global_position, cam)
+		if sp == _plume:
+			sp.offset = Vector2(float(lay["plume_px"]), 34.0 if float(lay["plume_px"]) > 0.0 else 0.0)  # and up, clear of the name
+			seen = seen and bool(lay["plume_visible"])
+		var icon: bool = seen and i != int(lay["under"])
+		# The icon goes, its name may stay: the picture alone turns clear.
+		sp.visible = seen
+		sp.modulate.a = near if icon else 0.0
+		sp.set_meta(&"dot", 1.0 - near if icon else 0.0)
+		for l: Node in sp.get_children():
+			if l is Label3D:
+				l.set_meta(&"wanted", near > 0.35 or sp == pointed)
 	_declutter_names(cam, lumi_dir)
-	if _plume and is_instance_valid(_plume):
-		_plume.offset = Vector2(float(lay["plume_px"]), MapGlyphs.SIZE * 0.5)
-		_plume.visible = _plume.visible and bool(lay["plume_visible"])
+	if _spot_marks and is_instance_valid(_spot_marks):  # the dots on the last patches lie on the ground: larger closer by, up to a point
+		for g: Node in _spot_marks.get_children():
+			(g as Sprite3D).pixel_size = SPOT_PX * clampf(sqrt(glyph_scale(_zoom, _handheld)), 0.0, 1.0)
 
 
 ## [v15qa] Play-test: "Landing Yard" and "Garden Row" lay over each other. Names are placed in the
 ## order of their base's distance from Lumi; a name whose box on screen would touch one already
-## placed is not drawn (its sprout stays; turning or zooming the globe brings it out).
+## placed is not drawn (its mark stays; turning or zooming the globe brings it out). They are drawn on
+## the screen (_draw_names): a name standing on the globe was cut from a larger picture of itself.
 func _declutter_names(cam: Camera3D, lumi_dir: Vector3) -> void:
+	_names.clear()
 	if _glyphs == null or cam == null:
 		return
 	var order: Array = []
 	for g: Node in _glyphs.get_children():
 		var sp: Sprite3D = g as Sprite3D
 		for l: Node in sp.get_children():
-			if l is Label3D:
+			if l is Label3D and sp.visible and l.get_meta(&"wanted", true):
 				order.append([(sp.position.normalized() - lumi_dir).length() if lumi_dir != Vector3.ZERO else 0.0, sp, l])
 	order.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
-	var placed: Array[Rect2] = []
 	for e: Array in order:
-		var sp: Sprite3D = e[1]
-		var l: Label3D = e[2]
-		if not sp.visible:
-			l.visible = false
-			continue
-		var box: Rect2 = name_box(cam, sp.global_position, l)
+		var box: Rect2 = name_box(cam.unproject_position((e[1] as Sprite3D).global_position), (e[2] as Label3D).text)
 		var free: bool = true
-		for r: Rect2 in placed:
-			if r.intersects(box):
+		for n: Dictionary in _names:
+			if (n["box"] as Rect2).intersects(box):
 				free = false
-		l.visible = free
 		if free:
-			placed.append(box)
+			_names.append({"box": box, "text": (e[2] as Label3D).text})
 
 
-## The screen box of a base's name (a billboard Label3D under its sprout), a little padded.
-static func name_box(cam: Camera3D, at: Vector3, l: Label3D) -> Rect2:
-	var c: Vector2 = cam.unproject_position(at)
-	var px: float = (cam.unproject_position(at + cam.global_basis.x * l.pixel_size) - c).length()  # screen px per font px
-	var w: float = l.text.length() * l.font_size * 0.56 * px
-	var h: float = l.font_size * 1.25 * px
-	var mid: Vector2 = c + Vector2(l.offset.x, -l.offset.y) * px
-	return Rect2(mid - Vector2(w, h) * 0.5, Vector2(w, h)).grow(4.0)
+const NAME_PX: int = 14
+var _names: Array[Dictionary] = []  # what is written now: {box, text}
+
+
+## The screen box of a base's name, under its mark.
+static func name_box(at: Vector2, text: String) -> Rect2:
+	var fs: int = roundi(NAME_PX * ReadableUI.drawn())
+	var size: Vector2 = UITheme.face("semibold").get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, -1, fs)
+	return Rect2(at + Vector2(-size.x * 0.5, 15.0 * ReadableUI.drawn()), size).grow(3.0)
+
+
+func _draw_names() -> void:
+	var fs: int = roundi(NAME_PX * ReadableUI.drawn())
+	var font: Font = UITheme.face("semibold")
+	for n: Dictionary in _names:
+		var box: Rect2 = (n["box"] as Rect2).grow(-3.0)
+		var at: Vector2 = (box.position + Vector2(0, font.get_ascent(fs))).round()
+		_marks.draw_multiline_string_outline(font, at, n["text"], HORIZONTAL_ALIGNMENT_CENTER, box.size.x, fs, -1, 5, Color(0.02, 0.05, 0.06, 0.9))
+		_marks.draw_multiline_string(font, at, n["text"], HORIZONTAL_ALIGNMENT_CENTER, box.size.x, fs, -1, Color(1.0, 0.97, 0.88))
 
 
 ## Whether a glyph anchored at `from_centre` (from the globe's middle) is on the side the camera sees.
-static func faces_camera(from_centre: Vector3, to_cam: Vector3) -> bool:
-	return to_cam == Vector3.ZERO or from_centre.normalized().dot(to_cam) > 0.15
+## `rim`: the globe's radius over the camera's distance from its middle; close by, the edge of what
+## can be seen comes nearer.
+static func faces_camera(from_centre: Vector3, to_cam: Vector3, rim: float = 0.0) -> bool:
+	return to_cam == Vector3.ZERO or from_centre.normalized().dot(to_cam) > maxf(0.15, rim)
 
 
-## Glyph size on a unit globe (texture px -> units): about 0.29 tall, readable hand-held.
-const GLYPH_PX: float = 0.0045
+func _in_view(at: Vector3, cam: Camera3D) -> bool:
+	var centre: Vector3 = _pivot.global_position
+	var off: Vector3 = cam.global_position - centre
+	return faces_camera(at - centre, off.normalized(), _pivot.global_basis.x.length() / maxf(off.length(), 0.001))
+
+
+## Glyph size on a unit globe (texture px -> units): about 0.2 tall, readable hand-held.
+const GLYPH_PX: float = 0.0032  # (0.0045 until 26 Dec: each mark was a tenth of the screen high)
 ## [v2map] Directions (from the planet centre) of the hub sites and the crashed pod (set by
 ## planet/orbit_layers.gd); drawn as sprout and smoke-plume glyphs.
 var hub_dirs: Callable = Callable()
@@ -1951,24 +2156,16 @@ func _place_glyphs() -> void:
 			var label := str(_placed_names[hi]) if hi < _placed_names.size() else ""
 			var g: Sprite3D = MapGlyphs.sprite(state_glyph(_named_state(label)) if areas_fn.is_valid() else "sprout", GLYPH_PX)
 			g.position = d.normalized() * 1.006
+			g.offset = Vector2.ZERO
+			g.set_meta(&"state", state_glyph(_named_state(label)) if areas_fn.is_valid() else "sprout")
 			_glyphs.add_child(g)
 			if hi < _placed_names.size() and str(_placed_names[hi]) != "":  # [v6hubs] the hub's name under its sprout
-				var l := Label3D.new()
+				var l := Label3D.new()  # holds the name; _draw_names() writes it
+				l.visible = false
 				l.text = str(_placed_names[hi])
-				l.font_size = 30
-				l.outline_size = 14
-				l.modulate = Color(1.0, 0.97, 0.88)
-				l.outline_modulate = Color(0.02, 0.05, 0.06)
-				l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-				l.no_depth_test = true
-				l.pixel_size = GLYPH_PX * 1.0  # [v7look] was 0.55: about 8 px tall at 1280x720, unreadable
-				l.offset = Vector2(0, -62)
 				var left := int(_placed_left[hi]) if hi < _placed_left.size() else 0
 				if left > 0:
 					l.text += "\n" + tr_n("%s hex left", "%s hexes left", left) % _num(left)
-					l.offset.y = -82
-				l.render_priority = 3
-				l.outline_render_priority = 2  # the default (-1) drew the outline under the globe, so names had none
 				g.add_child(l)
 	if pod_dir.is_valid():
 		var pd: Vector3 = pod_dir.call()
@@ -1978,6 +2175,8 @@ func _place_glyphs() -> void:
 			_pod_dir = pd.normalized()
 			_plume = g
 			g.position = _pod_dir * 1.006
+			g.offset = Vector2.ZERO
+			g.set_meta(&"state", "plume")
 			_glyphs.add_child(g)
 
 
@@ -1994,5 +2193,27 @@ func focus_on(cell: int, at_once: bool = true) -> void:
 
 
 ## Legend / bar colour for a cell state (colour-blind palette aware).
+## The map has its own colour-blind palette: its legend and its globe take it as soon as it is picked.
+func _follow_palette() -> void:
+	_sync_point_key(nearness(_zoom))
+	if _blind == UITheme.colorblind():
+		return
+	_blind = UITheme.colorblind()
+	var states: Dictionary = {"junk": PlanetData.State.JUNK, "clean": PlanetData.State.CLEAN, "planted": PlanetData.State.PLANTED,
+		"growing": PlanetData.State.GROWING, "restored": PlanetData.State.RESTORED}
+	for row: Node in _rows.get_children():
+		if states.has(str(row.name)):
+			_paint_swatch(row, states[str(row.name)])
+	var short: Array[int] = [PlanetData.State.JUNK, PlanetData.State.CLEAN, PlanetData.State.RESTORED]
+	for i: int in short.size():
+		_paint_swatch(_legend.get_child(0).get_child(i), short[i], 4)  # the first row: the ground's colours
+	if is_open:
+		_build_mesh()
+
+
+func _paint_swatch(row: Node, state: int, corner: int = 6) -> void:
+	(row.get_child(0) as Panel).add_theme_stylebox_override("panel", UITheme.box(_legend_col(state), Color(0, 0, 0, 0), 0, corner, 0))
+
+
 func _legend_col(state: int) -> Color:
 	return UITheme.globe_state_color(state, COLORS.get(state, Color.WHITE))

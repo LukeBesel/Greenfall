@@ -1,0 +1,26 @@
+{
+  "The crew at %s cleared the most hexes, Lumi.": {
+    "de": "Das Team von %s hat die meisten Hexfelder geräumt, Lumi.",
+    "es": "El equipo de %s ha limpiado más hexágonos que nadie, Lumi.",
+    "fr": "C’est l’équipe de %s qui a nettoyé le plus d’hexagones, Lumi.",
+    "ja": "いちばん多くのヘックスを片づけたのは%sのクルーだよ、Lumi。",
+    "pt_BR": "A equipe de %s foi a que mais limpou hexágonos, Lumi.",
+    "zh_CN": "%s 的队伍清理的六角格最多，Lumi。"
+  },
+  "Lumi, your crew cleared one more hex.": {
+    "de": "Lumi, dein Team hat noch ein Hexfeld geräumt.",
+    "es": "Lumi, tu equipo ha limpiado un hexágono más.",
+    "fr": "Lumi, ton équipe a nettoyé un hexagone de plus.",
+    "ja": "Lumi、クルーがもう1ヘックス片づけたよ。",
+    "pt_BR": "Lumi, sua equipe limpou mais um hexágono.",
+    "zh_CN": "Lumi，你的队伍又清理了一个六角格。"
+  },
+  "Your crew cleared %d more hexes, Lumi.": {
+    "de": "Dein Team hat noch %d Hexfelder geräumt, Lumi.",
+    "es": "Tu equipo ha limpiado %d hexágonos más, Lumi.",
+    "fr": "Ton équipe a nettoyé %d hexagones de plus, Lumi.",
+    "ja": "クルーがさらに%dヘックス片づけたよ、Lumi。",
+    "pt_BR": "Sua equipe limpou mais %d hexágonos, Lumi.",
+    "zh_CN": "你的队伍又清理了 %d 个六角格，Lumi。"
+  }
+}

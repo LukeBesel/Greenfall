@@ -1,0 +1,562 @@
+{
+  "The middle key": {
+    "de": "Die mittlere Taste",
+    "es": "La tecla del medio",
+    "fr": "La touche du milieu",
+    "ja": "真ん中の鍵盤",
+    "pt_BR": "A tecla do meio",
+    "zh_CN": "中间的琴键"
+  },
+  "The dance hall piano has a stuck key. The woman who played it marked the key in green.": {
+    "de": "Am Klavier im Tanzsaal klemmt eine Taste. Die Pianistin hat sie grün markiert.",
+    "es": "Hay una tecla atascada en el piano del salón de baile. La pianista la marcó en verde.",
+    "fr": "Une touche du piano de la salle de bal est coincée. La pianiste l’a marquée en vert.",
+    "ja": "ダンスホールのピアノは、一つだけ鍵盤が戻らない。弾いていた人が緑の印をつけていた。",
+    "pt_BR": "Uma tecla do piano do salão de baile travou. A pianista marcou a tecla de verde.",
+    "zh_CN": "舞厅的钢琴上有一个键卡住了。以前弹琴的人用绿色做了记号。"
+  },
+  "The key springs back. Under it was a ticket for two on the Big Wheel.": {
+    "de": "Die Taste springt zurück. Darunter lag eine Karte für zwei fürs Riesenrad.",
+    "es": "La tecla vuelve a subir. Debajo había una entrada para dos a la noria.",
+    "fr": "La touche remonte. Dessous, il y avait un billet pour deux pour la grande roue.",
+    "ja": "鍵盤が元に戻るようになった。下には観覧車の二人分の券があった。",
+    "pt_BR": "A tecla volta a subir. Embaixo dela havia um ingresso para duas pessoas na roda-gigante.",
+    "zh_CN": "琴键弹回来了。底下有一张摩天轮的双人票。"
+  },
+  "open the piano lid": {
+    "de": "Klavierdeckel öffnen",
+    "es": "abrir la tapa del piano",
+    "fr": "ouvrir le couvercle du piano",
+    "ja": "ピアノのふたを開ける",
+    "pt_BR": "abrir a tampa do piano",
+    "zh_CN": "打开琴盖"
+  },
+  "take the padded hook": {
+    "de": "Gepolsterten Haken nehmen",
+    "es": "tomar el gancho acolchado",
+    "fr": "prendre le crochet rembourré",
+    "ja": "布を巻いたフックを取る",
+    "pt_BR": "pegar o gancho acolchoado",
+    "zh_CN": "拿起包布的小钩"
+  },
+  "lift the green key": {
+    "de": "Grüne Taste anheben",
+    "es": "levantar la tecla verde",
+    "fr": "soulever la touche verte",
+    "ja": "緑の鍵盤を持ち上げる",
+    "pt_BR": "erguer a tecla verde",
+    "zh_CN": "抬起绿色琴键"
+  },
+  "smooth the wooden slot": {
+    "de": "Holznut glätten",
+    "es": "alisar la ranura de madera",
+    "fr": "lisser la rainure du bois",
+    "ja": "木の溝をなめらかにする",
+    "pt_BR": "alisar o sulco na madeira",
+    "zh_CN": "磨平木槽"
+  },
+  "cut a strip of felt": {
+    "de": "Filzstreifen zuschneiden",
+    "es": "cortar una tira de fieltro",
+    "fr": "couper une bande de feutre",
+    "ja": "フェルトを細く切る",
+    "pt_BR": "cortar uma tira de feltro",
+    "zh_CN": "剪一条毛毡"
+  },
+  "fit the new lining": {
+    "de": "Neuen Filz einpassen",
+    "es": "ajustar el forro nuevo",
+    "fr": "poser la garniture neuve",
+    "ja": "新しい内張りをつける",
+    "pt_BR": "encaixar o forro novo",
+    "zh_CN": "装好新衬垫"
+  },
+  "hang the hook back up": {
+    "de": "Haken wieder aufhängen",
+    "es": "volver a colgar el gancho",
+    "fr": "raccrocher le crochet",
+    "ja": "フックを元の場所に掛ける",
+    "pt_BR": "pendurar o gancho de volta",
+    "zh_CN": "把钩子挂回去"
+  },
+  "press the mended key": {
+    "de": "Reparierte Taste drücken",
+    "es": "pulsar la tecla reparada",
+    "fr": "appuyer sur la touche réparée",
+    "ja": "直した鍵盤を押す",
+    "pt_BR": "apertar a tecla consertada",
+    "zh_CN": "按下修好的琴键"
+  },
+  "The first shift": {
+    "de": "Die erste Schicht",
+    "es": "El primer turno",
+    "fr": "La première équipe",
+    "ja": "最初の当番",
+    "pt_BR": "O primeiro turno",
+    "zh_CN": "第一个班次"
+  },
+  "A note inside the clock reads, “Last one out, stop the clock. First one back, wind it.”": {
+    "de": "In der Uhr steht: „Wer zuletzt geht, hält die Uhr an. Wer zuerst zurück ist, zieht sie auf.“",
+    "es": "Dentro del reloj hay una nota: «Que el último en salir pare el reloj. Que el primero en volver le dé cuerda».",
+    "fr": "Un mot dans l’horloge dit : « Le dernier à partir arrête l’horloge. Le premier de retour la remonte. »",
+    "ja": "時計の中にメモがある。「最後に出る人は時計を止めること。最初に戻る人はねじを巻くこと」",
+    "pt_BR": "Um bilhete dentro do relógio diz: “O último a sair para o relógio. O primeiro a voltar dá corda.”",
+    "zh_CN": "钟里有张字条：“最后走的人请把钟停下。最先回来的人记得上弦。”"
+  },
+  "The hands move. The minute scratched on the door was the end of the last shift.": {
+    "de": "Die Zeiger laufen. Die Zeit, die jemand in die Tür geritzt hat, war das Ende der letzten Schicht.",
+    "es": "Las agujas se mueven. La hora grabada en la puerta marcaba el final del último turno.",
+    "fr": "Les aiguilles tournent. L’heure gravée sur la porte marquait la fin du dernier service.",
+    "ja": "針が動き出した。扉に刻まれた時刻は、最後の仕事が終わった時間だ。",
+    "pt_BR": "Os ponteiros se movem. A hora riscada na porta marcava o fim do último turno.",
+    "zh_CN": "指针走了起来。门上刻着的时间正是最后一班收工的时候。"
+  },
+  "open the shift clock": {
+    "de": "Werksuhr öffnen",
+    "es": "abrir el reloj de turnos",
+    "fr": "ouvrir l’horloge de l’atelier",
+    "ja": "工場の時計を開ける",
+    "pt_BR": "abrir o relógio da fábrica",
+    "zh_CN": "打开工厂的钟"
+  },
+  "find the winding key": {
+    "de": "Aufziehschlüssel suchen",
+    "es": "buscar la llave de cuerda",
+    "fr": "chercher la clé de remontage",
+    "ja": "ねじ巻き用の鍵を探す",
+    "pt_BR": "achar a chave de dar corda",
+    "zh_CN": "寻找上弦的钥匙"
+  },
+  "fill the oilcan": {
+    "de": "Ölkännchen füllen",
+    "es": "llenar la aceitera",
+    "fr": "remplir la burette",
+    "ja": "油差しに油を入れる",
+    "pt_BR": "encher a almotolia",
+    "zh_CN": "给油壶加油"
+  },
+  "oil the stiff gear": {
+    "de": "Klemmendes Zahnrad ölen",
+    "es": "engrasar el engranaje atascado",
+    "fr": "huiler le rouage grippé",
+    "ja": "固い歯車に油を差す",
+    "pt_BR": "lubrificar a engrenagem presa",
+    "zh_CN": "给卡住的齿轮上油"
+  },
+  "check the whistle dial": {
+    "de": "Anzeige der Werksirene prüfen",
+    "es": "mirar el dial de la sirena",
+    "fr": "lire le cadran de la sirène",
+    "ja": "汽笛の目盛りを確かめる",
+    "pt_BR": "conferir o mostrador do apito",
+    "zh_CN": "查看汽笛表盘"
+  },
+  "set the clock hands": {
+    "de": "Zeiger stellen",
+    "es": "poner el reloj en hora",
+    "fr": "régler les aiguilles",
+    "ja": "時計の針を合わせる",
+    "pt_BR": "acertar os ponteiros",
+    "zh_CN": "拨准指针"
+  },
+  "return the oilcan": {
+    "de": "Ölkännchen zurückstellen",
+    "es": "devolver la aceitera",
+    "fr": "ranger la burette",
+    "ja": "油差しを戻す",
+    "pt_BR": "guardar a almotolia",
+    "zh_CN": "放回油壶"
+  },
+  "wind the shift clock": {
+    "de": "Werksuhr aufziehen",
+    "es": "dar cuerda al reloj de turnos",
+    "fr": "remonter l’horloge de l’atelier",
+    "ja": "工場の時計のねじを巻く",
+    "pt_BR": "dar corda no relógio da fábrica",
+    "zh_CN": "给工厂的钟上弦"
+  },
+  "The last bus": {
+    "de": "Der letzte Bus",
+    "es": "El último autobús",
+    "fr": "Le dernier bus",
+    "ja": "最終バス",
+    "pt_BR": "O último ônibus",
+    "zh_CN": "末班车"
+  },
+  "The rain washed the times off the board. The driver kept a copy of every run.": {
+    "de": "Der Regen hat die Zeiten von der Tafel gewaschen. Der Fahrer hob von jeder Fahrt eine Kopie auf.",
+    "es": "La lluvia borró las horas del tablero. El conductor guardaba una copia de cada viaje.",
+    "fr": "La pluie a effacé les horaires du panneau. Le chauffeur gardait une copie de chaque trajet.",
+    "ja": "雨で時刻表の文字が流れてしまった。運転手は全便の記録を残していた。",
+    "pt_BR": "A chuva apagou os horários do quadro. O motorista guardava uma cópia de cada viagem.",
+    "zh_CN": "雨水冲掉了车牌上的时刻。司机给每一班车都留了存根。"
+  },
+  "The last line is in pencil. “Wait for the light in the tower. I walk slowly.”": {
+    "de": "Die letzte Zeile ist mit Bleistift geschrieben. „Warte, bis das Licht im Turm angeht. Ich gehe langsam.“",
+    "es": "La última línea está a lápiz. «Espera a que se encienda la luz de la torre. Camino despacio».",
+    "fr": "La dernière ligne est au crayon. « Attendez que la tour s’allume. Je marche lentement. »",
+    "ja": "最後の一行は鉛筆書きだ。「塔に明かりがつくまで待ってください。歩くのが遅いので」",
+    "pt_BR": "A última linha está a lápis. “Espere a luz da torre acender. Eu ando devagar.”",
+    "zh_CN": "最后一行是用铅笔写的。“请等塔上的灯亮了再走。我走得慢。”"
+  },
+  "unclip the timetable": {
+    "de": "Fahrplan abnehmen",
+    "es": "descolgar el horario",
+    "fr": "détacher les horaires",
+    "ja": "時刻表を外す",
+    "pt_BR": "soltar a tabela de horários",
+    "zh_CN": "取下时刻表"
+  },
+  "open the driver's case": {
+    "de": "Fahrerkoffer öffnen",
+    "es": "abrir el maletín del conductor",
+    "fr": "ouvrir la mallette du chauffeur",
+    "ja": "運転手のかばんを開ける",
+    "pt_BR": "abrir a maleta do motorista",
+    "zh_CN": "打开司机的手提箱"
+  },
+  "pull out the noon tickets": {
+    "de": "Mittagsfahrkarten herausziehen",
+    "es": "sacar los billetes de mediodía",
+    "fr": "sortir les billets de midi",
+    "ja": "昼の便の切符を取り出す",
+    "pt_BR": "tirar os bilhetes do meio-dia",
+    "zh_CN": "抽出中午的车票"
+  },
+  "ink the ticket stamp": {
+    "de": "Fahrkartenstempel einfärben",
+    "es": "entintar el sello de billetes",
+    "fr": "encrer le tampon à billets",
+    "ja": "切符のはんこにインクをつける",
+    "pt_BR": "pôr tinta no carimbo",
+    "zh_CN": "给票章蘸上印油"
+  },
+  "unfold the last ticket": {
+    "de": "Letzte Fahrkarte aufklappen",
+    "es": "desdoblar el último billete",
+    "fr": "déplier le dernier billet",
+    "ja": "最後の切符を広げる",
+    "pt_BR": "desdobrar o último bilhete",
+    "zh_CN": "展开最后一张票"
+  },
+  "stamp the missing times": {
+    "de": "Fehlende Zeiten aufstempeln",
+    "es": "estampar las horas que faltan",
+    "fr": "tamponner les heures manquantes",
+    "ja": "消えた時刻を押し直す",
+    "pt_BR": "carimbar os horários que faltam",
+    "zh_CN": "盖上缺失的时刻"
+  },
+  "file the old tickets": {
+    "de": "Alte Fahrkarten ablegen",
+    "es": "archivar los billetes viejos",
+    "fr": "classer les vieux billets",
+    "ja": "古い切符を整理する",
+    "pt_BR": "arquivar os bilhetes antigos",
+    "zh_CN": "收好旧车票"
+  },
+  "clip up the timetable": {
+    "de": "Fahrplan festklemmen",
+    "es": "sujetar el horario con pinzas",
+    "fr": "rattacher les horaires",
+    "ja": "時刻表を留める",
+    "pt_BR": "prender a tabela de horários",
+    "zh_CN": "夹好时刻表"
+  },
+  "The kite in the branches": {
+    "de": "Der Drachen im Geäst",
+    "es": "La cometa en las ramas",
+    "fr": "Le cerf-volant dans les branches",
+    "ja": "枝に引っかかったたこ",
+    "pt_BR": "A pipa nos galhos",
+    "zh_CN": "树枝上的风筝"
+  },
+  "A kite is caught above the courtyard. Its string is still tied to a little wooden reel.": {
+    "de": "Über dem Hof hängt ein Drachen fest. Die Schnur ist noch an eine kleine Holzspule gebunden.",
+    "es": "Hay una cometa atrapada sobre el patio. El hilo sigue atado a un pequeño carrete de madera.",
+    "fr": "Un cerf-volant s’est pris au-dessus de la cour. Le fil tient encore à une petite bobine en bois.",
+    "ja": "中庭の上でたこが引っかかっている。糸はまだ小さな木の糸巻きに結ばれている。",
+    "pt_BR": "Uma pipa ficou presa sobre o pátio. A linha ainda está amarrada a um carretelzinho de madeira.",
+    "zh_CN": "有只风筝挂在院子上方，线还系在小小的木线轴上。"
+  },
+  "The kite clears the roof. There are three names sewn along its tail.": {
+    "de": "Der Drachen steigt übers Dach. In seinen Schwanz sind drei Namen gestickt.",
+    "es": "La cometa supera el tejado. Lleva tres nombres bordados a lo largo de la cola.",
+    "fr": "Le cerf-volant dépasse le toit. Trois noms sont brodés le long de sa queue.",
+    "ja": "たこが屋根を越えた。しっぽには三人の名前が縫い込まれている。",
+    "pt_BR": "A pipa passa do telhado. Há três nomes bordados ao longo da rabiola.",
+    "zh_CN": "风筝飞过了屋顶。尾巴上绣着三个人的名字。"
+  },
+  "untie the kite tail": {
+    "de": "Drachenschwanz losbinden",
+    "es": "desatar la cola de la cometa",
+    "fr": "dénouer la queue du cerf-volant",
+    "ja": "たこのしっぽをほどく",
+    "pt_BR": "desamarrar a rabiola",
+    "zh_CN": "解开风筝尾巴"
+  },
+  "let out some line": {
+    "de": "Schnur nachlassen",
+    "es": "soltar un poco de hilo",
+    "fr": "donner un peu de fil",
+    "ja": "糸を少し出す",
+    "pt_BR": "soltar um pouco de linha",
+    "zh_CN": "放一点线"
+  },
+  "take the forked pole": {
+    "de": "Astgabel nehmen",
+    "es": "tomar la vara en horquilla",
+    "fr": "prendre la perche fourchue",
+    "ja": "先の分かれた棒を取る",
+    "pt_BR": "pegar a vara com forquilha",
+    "zh_CN": "拿起带叉的长杆"
+  },
+  "ease the kite off the branch": {
+    "de": "Drachen vom Ast lösen",
+    "es": "soltar la cometa de la rama",
+    "fr": "dégager le cerf-volant de la branche",
+    "ja": "たこをそっと枝から外す",
+    "pt_BR": "soltar a pipa do galho",
+    "zh_CN": "轻轻把风筝从树枝上挑下来"
+  },
+  "sew the torn seam": {
+    "de": "Offene Naht zunähen",
+    "es": "coser la costura rota",
+    "fr": "recoudre la déchirure",
+    "ja": "ほつれた所を縫う",
+    "pt_BR": "refazer a costura rasgada",
+    "zh_CN": "缝上裂开的接缝"
+  },
+  "put back the pole": {
+    "de": "Astgabel zurücklegen",
+    "es": "devolver la vara",
+    "fr": "ranger la perche",
+    "ja": "棒を戻す",
+    "pt_BR": "devolver a vara",
+    "zh_CN": "放回长杆"
+  },
+  "wind in the slack": {
+    "de": "Lose Schnur einholen",
+    "es": "recoger el hilo sobrante",
+    "fr": "rembobiner le fil en trop",
+    "ja": "たるんだ糸を巻き取る",
+    "pt_BR": "recolher a linha frouxa",
+    "zh_CN": "收紧松开的线"
+  },
+  "let the kite catch the wind": {
+    "de": "Drachen in den Wind stellen",
+    "es": "dejar que el viento la eleve",
+    "fr": "laisser le vent prendre la toile",
+    "ja": "たこを風に乗せる",
+    "pt_BR": "deixar a pipa pegar o vento",
+    "zh_CN": "让风筝乘风飞起"
+  },
+  "The dry tap": {
+    "de": "Der trockene Hahn",
+    "es": "El grifo seco",
+    "fr": "Le robinet à sec",
+    "ja": "水の出ない蛇口",
+    "pt_BR": "A torneira seca",
+    "zh_CN": "干涸的水龙头"
+  },
+  "Each house on this hill used to water one window box. The last one is still here.": {
+    "de": "Früher goss jedes Haus am Hügel einen Blumenkasten. Der letzte ist noch da.",
+    "es": "En cada casa de la colina regaban una jardinera de ventana. Todavía queda una.",
+    "fr": "Chaque maison de la colline arrosait sa jardinière. Il en reste une à la fenêtre.",
+    "ja": "この丘の家は、一軒に一つずつ窓辺の花に水をやっていた。最後の一つがまだ残っている。",
+    "pt_BR": "Em cada casa da colina alguém regava uma floreira na janela. A última ainda está aqui.",
+    "zh_CN": "山坡上过去家家户户都浇一盆窗台上的花。最后一盆还在这里。"
+  },
+  "The tap closes without a drip. A dark line of damp soil spreads under the leaves.": {
+    "de": "Der Hahn ist dicht. Unter den Blättern breitet sich ein dunkler Streifen feuchter Erde aus.",
+    "es": "El grifo cierra sin gotear. Bajo las hojas se extiende una franja oscura de tierra húmeda.",
+    "fr": "Le robinet se ferme sans une goutte. Une ligne de terre humide se dessine sous les feuilles.",
+    "ja": "蛇口を閉めても一滴も漏れない。葉の下でぬれた土が黒い筋になって広がる。",
+    "pt_BR": "A torneira fecha sem pingar. Um traço escuro de terra úmida se espalha sob as folhas.",
+    "zh_CN": "关上水龙头，一滴水也没漏。叶子底下，湿土的深色痕迹渐渐铺开。"
+  },
+  "try the garden tap": {
+    "de": "Gartenhahn ausprobieren",
+    "es": "probar el grifo del jardín",
+    "fr": "essayer le robinet du jardin",
+    "ja": "庭の蛇口をひねる",
+    "pt_BR": "testar a torneira do jardim",
+    "zh_CN": "试试花园的水龙头"
+  },
+  "close the supply valve": {
+    "de": "Zulauf schließen",
+    "es": "cerrar la llave de paso",
+    "fr": "fermer la vanne d’arrivée",
+    "ja": "元栓を閉める",
+    "pt_BR": "fechar o registro",
+    "zh_CN": "关上进水阀"
+  },
+  "lift the cracked washer": {
+    "de": "Rissige Dichtung herausheben",
+    "es": "sacar la arandela agrietada",
+    "fr": "retirer le joint fendu",
+    "ja": "割れたパッキンを外す",
+    "pt_BR": "tirar a arruela rachada",
+    "zh_CN": "取下开裂的垫圈"
+  },
+  "match the washer size": {
+    "de": "Passende Dichtung suchen",
+    "es": "buscar una arandela igual",
+    "fr": "trouver un joint de même taille",
+    "ja": "同じ大きさのパッキンを探す",
+    "pt_BR": "procurar uma arruela do mesmo tamanho",
+    "zh_CN": "找一个同样大小的垫圈"
+  },
+  "fit the new washer": {
+    "de": "Neue Dichtung einsetzen",
+    "es": "colocar la arandela nueva",
+    "fr": "poser le joint neuf",
+    "ja": "新しいパッキンをつける",
+    "pt_BR": "encaixar a arruela nova",
+    "zh_CN": "装上新垫圈"
+  },
+  "open the supply valve": {
+    "de": "Zulauf öffnen",
+    "es": "abrir la llave de paso",
+    "fr": "ouvrir la vanne d’arrivée",
+    "ja": "元栓を開ける",
+    "pt_BR": "abrir o registro",
+    "zh_CN": "打开进水阀"
+  },
+  "take the watering can": {
+    "de": "Gießkanne nehmen",
+    "es": "tomar la regadera",
+    "fr": "prendre l’arrosoir",
+    "ja": "じょうろを取る",
+    "pt_BR": "pegar o regador",
+    "zh_CN": "拿起浇水壶"
+  },
+  "fill the can and close the tap": {
+    "de": "Kanne füllen und Hahn schließen",
+    "es": "llenarla y cerrar el grifo",
+    "fr": "le remplir et fermer le robinet",
+    "ja": "水をくんで蛇口を閉める",
+    "pt_BR": "encher o regador e fechar a torneira",
+    "zh_CN": "装满水，关上水龙头"
+  },
+  "water the window box": {
+    "de": "Blumenkasten gießen",
+    "es": "regar la jardinera",
+    "fr": "arroser la jardinière",
+    "ja": "窓辺の花に水をやる",
+    "pt_BR": "regar a floreira",
+    "zh_CN": "给窗台上的花浇水"
+  },
+  "The low roof": {
+    "de": "Das niedrige Dach",
+    "es": "El tejado bajo",
+    "fr": "Le toit bas",
+    "ja": "低い屋根",
+    "pt_BR": "O telhado baixo",
+    "zh_CN": "低低的屋顶"
+  },
+  "There is an empty bird box by the ferry landing. The roof came off in a gale.": {
+    "de": "Am Fähranleger steht ein leerer Nistkasten. Ein Sturm hat das Dach abgerissen.",
+    "es": "Hay una casita de pájaros vacía junto al embarcadero. Un vendaval se llevó el tejado.",
+    "fr": "Un nichoir vide se dresse près de l’embarcadère. Un coup de vent a emporté le toit.",
+    "ja": "渡し場のそばに空の巣箱がある。強い風で屋根が飛んでしまった。",
+    "pt_BR": "Há uma casinha de passarinho vazia junto à balsa. Um vendaval levou o telhado.",
+    "zh_CN": "渡口旁有个空鸟屋。一场大风掀掉了屋顶。"
+  },
+  "A feather has caught on the new roof. The entrance faces away from the wind.": {
+    "de": "Am neuen Dach hängt eine Feder. Der Eingang liegt im Windschatten.",
+    "es": "Una pluma se ha enganchado en el tejado nuevo. La entrada queda a resguardo del viento.",
+    "fr": "Une plume s’est accrochée au toit neuf. L’entrée est à l’abri du vent.",
+    "ja": "新しい屋根に羽が一枚引っかかった。入り口には風が当たらない。",
+    "pt_BR": "Uma pena ficou presa no telhado novo. A entrada fica protegida do vento.",
+    "zh_CN": "一根羽毛挂在了新屋顶上。门口正好背风。"
+  },
+  "measure the bird box": {
+    "de": "Nistkasten ausmessen",
+    "es": "medir la casita",
+    "fr": "mesurer le nichoir",
+    "ja": "巣箱の寸法を測る",
+    "pt_BR": "medir a casinha",
+    "zh_CN": "量一量鸟屋"
+  },
+  "trim a cedar offcut": {
+    "de": "Zedernholzrest kürzen",
+    "es": "recortar un retal de cedro",
+    "fr": "tailler une chute de cèdre",
+    "ja": "杉の端材を切る",
+    "pt_BR": "cortar uma sobra de cedro",
+    "zh_CN": "修整一块剩下的杉木"
+  },
+  "sort the short nails": {
+    "de": "Kurze Nägel sortieren",
+    "es": "separar los clavos cortos",
+    "fr": "trier les clous courts",
+    "ja": "短いくぎを選ぶ",
+    "pt_BR": "separar os pregos curtos",
+    "zh_CN": "挑出短钉"
+  },
+  "check the wind vane": {
+    "de": "Windfahne prüfen",
+    "es": "mirar la veleta",
+    "fr": "observer la girouette",
+    "ja": "風見を確かめる",
+    "pt_BR": "conferir o cata-vento",
+    "zh_CN": "查看风向标"
+  },
+  "drill two pilot holes": {
+    "de": "Zwei Löcher vorbohren",
+    "es": "taladrar dos agujeros guía",
+    "fr": "percer deux avant-trous",
+    "ja": "下穴を二つ開ける",
+    "pt_BR": "fazer dois furos guia",
+    "zh_CN": "钻两个引导孔"
+  },
+  "fasten the little hinge": {
+    "de": "Kleines Scharnier befestigen",
+    "es": "fijar la bisagra pequeña",
+    "fr": "fixer la petite charnière",
+    "ja": "小さなちょうつがいをつける",
+    "pt_BR": "prender a dobradiça pequena",
+    "zh_CN": "固定小合页"
+  },
+  "hang the sloping roof": {
+    "de": "Schräges Dach einhängen",
+    "es": "colgar el tejado inclinado",
+    "fr": "accrocher le toit en pente",
+    "ja": "傾いた屋根を取りつける",
+    "pt_BR": "pendurar o telhado inclinado",
+    "zh_CN": "挂上倾斜的屋顶"
+  },
+  "take the brass catch": {
+    "de": "Messingriegel nehmen",
+    "es": "tomar el pestillo de latón",
+    "fr": "prendre le loquet en laiton",
+    "ja": "真ちゅうの留め金を取る",
+    "pt_BR": "pegar o fecho de latão",
+    "zh_CN": "拿起黄铜搭扣"
+  },
+  "latch the bird box": {
+    "de": "Nistkasten verriegeln",
+    "es": "cerrar la casita con el pestillo",
+    "fr": "fermer le loquet du nichoir",
+    "ja": "巣箱の留め金をかける",
+    "pt_BR": "trancar a casinha",
+    "zh_CN": "扣好鸟屋"
+  },
+  "A note by the orange flag": {
+    "de": "Ein Zettel bei der orangefarbenen Fahne",
+    "es": "Una nota junto a la bandera naranja",
+    "fr": "Un mot près du drapeau orange",
+    "ja": "オレンジの旗のそばにメモ",
+    "pt_BR": "Um bilhete junto à bandeira laranja",
+    "zh_CN": "橙色小旗旁有张字条"
+  },
+  "read the repair note": {
+    "de": "Reparaturnotiz lesen",
+    "es": "leer la nota de reparación",
+    "fr": "lire la note de réparation",
+    "ja": "修理のメモを読む",
+    "pt_BR": "ler o bilhete do conserto",
+    "zh_CN": "阅读维修字条"
+  }
+}

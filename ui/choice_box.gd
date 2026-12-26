@@ -1,7 +1,7 @@
 class_name ChoiceBox
 extends CanvasLayer
 ## A short question over whatever is on screen (a film, the pause menu, the title), with a few
-## buttons. It answers once with `chosen` and frees itself. Esc / B picks the first button, so that
+## buttons. It answers once with `chosen` and frees itself. Esc / B / Pause picks the first button, so that
 ## one is always the safe answer. No key or stick reaches the screen behind it, and with `hold` the
 ## game stands still too; what was paused before stays paused after.
 
@@ -97,7 +97,8 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	# Pause as well: on Start, or on a key of the player's own, it did nothing while the question stood there.
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		get_viewport().set_input_as_handled()
 		answer(0)
 
@@ -114,7 +115,7 @@ func answer(i: int) -> void:
 	Audio.play("click", 1.0, -6.0)
 	if _hold:
 		get_tree().paused = _was_paused
-	Input.mouse_mode = _was_mouse
+	InputGuard.give_back(_was_mouse)
 	if is_instance_valid(_was_focus) and _was_focus.is_visible_in_tree():
 		_was_focus.grab_focus()
 	chosen.emit(i)

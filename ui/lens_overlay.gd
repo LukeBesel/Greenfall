@@ -60,7 +60,9 @@ func _draw_frame() -> void:
 
 
 func _process(_delta: float) -> void:
-	var on: bool = cam != null and bool(cam.get("lens_view"))  # [orbE]
+	# The robots' map can open out of the lens view. SphereCam then looks from above, and only this
+	# frame with its "close" stayed over the map.
+	var on: bool = cam != null and cam.get("lens_view") == true and cam.get("view") != "command"  # [orbE]
 	if on and not _root.visible:
 		_leave.set_template(tr("%s  close") % "{open_juno}")
 	_root.visible = on

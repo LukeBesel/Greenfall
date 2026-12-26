@@ -8,6 +8,8 @@ uniform float power = 0.0;
 // On a yard post the drum and the tiny relay lamp share a trim surface.
 // Its origin is the foot of the post. Street heads are separate instances.
 uniform float drum_center = 0.0;
+// 1 while the player asked for no flashing (Settings.calm_light).
+global uniform float calm_light;
 
 varying vec3 point;
 varying vec3 eye;
@@ -33,7 +35,7 @@ void vertex() {
 	float seed = float(INSTANCE_ID) * 0.6180339;
 	float rate = 1.1 + hash11(seed * 3.1) * 1.7;
 	float blink = step(0.997, hash11(floor(TIME * 9.0 + seed * 13.0) + seed * 7.77));
-	flame = drum_center > 0.0 ? power : power * (0.85 + 0.15 * sin(TIME * rate + seed * 29.0)) * (1.0 - 0.6 * blink);
+	flame = drum_center > 0.0 ? power : power * (0.85 + 0.15 * sin(TIME * rate + seed * 29.0)) * (1.0 - 0.6 * blink * (1.0 - calm_light));
 }
 
 void fragment() {

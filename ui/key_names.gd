@@ -14,6 +14,12 @@ const ACTION_NAMES: Dictionary = {
 	"ui_accept": "Confirm", "ui_cancel": "Back", "ui_tab_next": "Next tab", "ui_tab_prev": "Previous tab",
 	"buy_max": "Buy as many as you can", "pin_goal": "Pin goal",
 	"look_left": "Look left", "look_right": "Look right", "look_up": "Look up", "look_down": "Look down",
+	"juno_tab_next": "Juno: next tab", "juno_tab_prev": "Juno: previous tab",
+	"cmd_paint": "Mark ground", "cmd_erase": "Unmark ground", "cmd_send": "Send nearest robot", "cmd_next_role": "Next job",
+	"cmd_fewer": "Fewer robots", "cmd_more": "More robots", "cmd_pin": "Set waypoint", "cmd_job": "Change this robot's job",
+	"photo_take": "Take a photo", "photo_panel": "Hide or show the panel", "photo_hide": "Hide everything", "photo_free": "Free camera",
+	"photo_reset": "Camera back to Lumi", "photo_closer": "Closer", "photo_farther": "Farther away", "photo_up": "Camera up", "photo_down": "Camera down",
+	"photo_roll_left": "Tilt left", "photo_roll_right": "Tilt right", "photo_narrow": "Narrower view", "photo_wide": "Wider view", "photo_fast": "Move faster",
 }
 # l10n:end
 
@@ -29,10 +35,25 @@ static func code_of(k: InputEventKey) -> Key:
 static func layout_key(k: InputEventKey) -> Key:
 	if k.physical_keycode == KEY_NONE:
 		return k.keycode
-	if not DisplayServer.get_name() in LAYOUT_SERVERS:
+	var server := DisplayServer.get_name()
+	if not server in LAYOUT_SERVERS:
 		return k.physical_keycode
 	var lk: Key = DisplayServer.keyboard_get_keycode_from_physical(k.physical_keycode)
+	if server == "Windows":
+		lk = windows_key(k.physical_keycode, lk, DisplayServer.keyboard_get_label_from_physical(k.physical_keycode))
 	return lk if lk != KEY_NONE else k.physical_keycode
+
+
+## On Windows the engine's answer (`by_code`) is wrong for three kinds of keys: the keypad reads as the
+## arrow or editing key on the same spot (Num 8 was "Up"), a letter English does not have as the sign an
+## American keyboard has there (Ö was "`"), and [ as {. `printed` is the character the key types. Only Latin
+## letters: a Cyrillic or Arabic keyboard has the English ones on its keys too, and `by_code` finds those.
+static func windows_key(physical: Key, by_code: Key, printed: Key) -> Key:
+	if (physical & KEY_SPECIAL) != 0:
+		return physical  # no layout moves these
+	var latin: bool = printed > 127 and printed < 0x250
+	var brace: bool = by_code in [KEY_BRACELEFT, KEY_BRACERIGHT] and printed > KEY_SPACE and printed <= 127
+	return printed if latin or brace else by_code
 
 
 ## Short, player-facing name of a keyboard binding ("E", "Esc", "Space", "Num 4", "Return").

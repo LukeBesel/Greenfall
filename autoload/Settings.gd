@@ -3,6 +3,9 @@ extends Node
 
 const SETTINGS_PATH: String = "user://settings.cfg"
 
+## An input event with this device fits every connected controller (0 is only the first one).
+const ANY_PAD: int = -1
+
 signal changed
 ## Emitted when the last input switches between keyboard/mouse and a controller.
 signal input_device_changed(pad: bool)
@@ -32,6 +35,21 @@ const QUIET: Array[String] = ["drop", "tool_scoop", "tool_plant", "tool_water", 
 ## [v11jump] Pairs of gameplay actions that share a button on purpose (no conflict shown). A on a
 ## controller is "use" when there is something to use and the hop otherwise (Patch._use_takes_press).
 const SHARED_OK: Array = [["interact", "jump"]]
+## The other sets of actions a player can rebind (Controls > More controls), each used in its own
+## place: a button may do one thing in play and another in a menu, never two in the same set.
+const LOOK: Array[String] = ["look_up", "look_down", "look_left", "look_right"]
+const MENU: Array[String] = ["ui_accept", "ui_cancel", "ui_tab_next", "ui_tab_prev", "juno_tab_next", "juno_tab_prev", "buy_max", "pin_goal"]
+const COMMAND: Array[String] = ["cmd_paint", "cmd_erase", "cmd_send", "cmd_next_role", "cmd_fewer", "cmd_more", "cmd_pin", "cmd_job"]
+const PHOTO: Array[String] = ["photo_take", "photo_panel", "photo_hide", "photo_free", "photo_reset", "photo_closer", "photo_farther",
+	"photo_up", "photo_down", "photo_roll_left", "photo_roll_right", "photo_narrow", "photo_wide", "photo_fast"]
+## Actions of play and menus that also work inside those two views: nothing in the view may take their button.
+const ALSO_IN: Dictionary = {
+	"command": ["pause", "ui_cancel", "open_juno", "open_goals", "move_forward", "move_back", "move_left", "move_right", "zoom_in", "zoom_out"],
+	"photo": ["pause", "ui_cancel", "move_forward", "move_back", "move_left", "move_right", "look_up", "look_down", "look_left", "look_right"],
+}
+## A player without one of these is stuck: they change places, they are never left with nothing.
+const NEVER_EMPTY: Array[String] = ["move_forward", "move_back", "move_left", "move_right", "scoop", "cube", "interact", "jump", "open_juno",
+	"pause", "ui_accept", "ui_cancel", "cmd_paint", "cmd_erase", "photo_take"]
 # l10n:begin
 const JOY_NAMES: Dictionary = {
 	JOY_BUTTON_A: "A", JOY_BUTTON_B: "B", JOY_BUTTON_X: "X", JOY_BUTTON_Y: "Y",
@@ -98,6 +116,37 @@ var colorblind: bool:
 var last_input_pad: bool = false
 var reduced_motion: bool = false
 var hold_to_scoop: bool = true  # false = toggle
+# The accessibility options: what each one is for, its range and where it is saved are in
+# systems/access.gd (Access.FIELDS), its row in ui/access_rows.gd.
+var hud_scale: float = 1.0
+var subtitle_hold: float = 1.0
+var bubble_names: bool = false
+var sound_captions: bool = false
+var shape_cues: bool = false
+var reduce_flashing: bool = false
+var guide_level: int = Access.Guide.NORMAL
+var puzzle_help: int = Access.Puzzles.NORMAL
+var hold_to_boost: bool = true  # false = tap to start and stop
+var full_hop_on_tap: bool = false
+var swap_sticks: bool = false:
+	set(v):
+		if v != swap_sticks:
+			swap_sticks = v
+			_renew_defaults()
+var mouse_only: bool = false
+var invert_x: bool = false
+var look_y_scale: float = 1.0
+var look_deadzone: float = STICK_DEADZONE:
+	set(v):
+		look_deadzone = v
+		_apply_deadzones()
+var camera_follow: float = 1.0
+var boost_camera: float = 1.0
+var mono_audio: bool = false
+var mute_unfocused: bool = false
+var voice_volume: float = 0.9
+var robot_volume: float = 0.9
+var songs_volume: float = 0.55
 var master_volume: float = 0.9
 var sfx_volume: float = 0.9
 var music_volume: float = 0.55
@@ -160,16 +209,25 @@ const MIN_FONT_PX: int = 12
 var _defaults: Dictionary = {}
 ## action -> full event list, for actions the player has rebound.
 var _overrides: Dictionary = {}
+## "action:pad" / "action:key" -> true, for what the player emptied on purpose (Controls > Clear).
+var _cleared: Dictionary = {}
+## The engine's own keys for confirm and back, read once before anything changes them.
+var _engine_events: Dictionary = {}
+## How far each controller axis was pushed before the event being handled, and with it ("device:axis").
+var _axis_before: Dictionary = {}
+var _axis_now: Dictionary = {}
+var _axis_event: InputEventJoypadMotion
+var _axis_event_value: float = 0.0
 
 ## Only rows on the named page. Capture the initial values before loading
 ## preferences so data-driven volumes and the declared defaults stay in sync.
 const TAB_FIELDS := {
-	"Basics": ["master_volume", "music_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
+	"Basics": ["master_volume", "music_volume", "songs_volume", "jingle_volume", "ambience_volume", "fullscreen", "language"],
 	"Audio": ["master_volume", "music_volume", "sfx_volume", "jingle_volume", "ambience_volume", "ui_volume"],
 	"Graphics": ["fullscreen", "vsync", "render_scale"],
-	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "fov", "mouse_smoothing", "hold_to_scoop"],
-	"Gameplay": ["language", "hud_mode", "show_control_hints", "companion_chats"],
-	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "shake_intensity"],
+	"Controls": ["glyph_style", "mouse_sensitivity", "stick_sensitivity", "invert_y", "mouse_smoothing"],
+	"Gameplay": ["language", "hud_mode", "show_control_hints", "companion_chats", "fov", "shake_intensity"],
+	"Accessibility": ["text_scale", "ui_scale", "subtitles_enabled", "subtitle_size", "subtitle_backing", "colorblind_mode", "reduced_motion", "hold_to_scoop"],
 }
 var _initial: Dictionary = {}
 
@@ -184,9 +242,13 @@ func _ready() -> void:
 	sfx_volume = SoundCfg.volume_default("sfx", sfx_volume)
 	ui_volume = SoundCfg.volume_default("ui", ui_volume)
 	jingle_volume = SoundCfg.volume_default("jingles", jingle_volume)
+	for own: String in Access.FOLLOWS:
+		set(own, get(Access.FOLLOWS[own]))
 	for fields: Array in TAB_FIELDS.values():
 		for key: String in fields:
 			_initial[key] = get(key)
+	for key: String in Access.FIELDS:
+		_initial[key] = get(key)
 	load_settings()
 	_renew_renderer_override()
 	Input.joy_connection_changed.connect(_on_joy_connection)
@@ -205,15 +267,17 @@ func _ready() -> void:
 	changed.connect(apply_accessibility)  # [a11y] every settings change previews at once
 
 
-## [a11y] Dev hooks for this run only (never saved): --text-size=1.3, --colorblind=protan|deutan|
+## [a11y] Dev hooks for this run only (never saved): --text-size=1.3, --hud-size=1.5, --colorblind=protan|deutan|
 ## tritan (a bare --colorblind is deuteranopia, set by DevHooks), --reduced-motion,
-## --subtitle-size=0..3, --subtitle-backing=0..2.
+## --subtitle-size=0..3, --subtitle-backing=0..2, --subtitle-hold=1..2, --bubble-names, --sound-captions.
 func _a11y_arg(a: String) -> void:
 	var kv: PackedStringArray = a.trim_prefix("--").split("=", true, 1)
 	var v: String = kv[1] if kv.size() > 1 else ""
 	match kv[0]:
 		"text-size":
 			text_scale = clampf(float(v), 1.0, TEXT_SCALES[-1])
+		"hud-size":
+			hud_scale = clampf(float(v), Access.HUD_SCALES[0], Access.HUD_SCALES[-1])
 		"colorblind":
 			colorblind_mode = maxi(0, ["", "protan", "deutan", "tritan"].find(v.left(6))) if v != "" else ColorblindPalette.Mode.DEUTERANOPIA
 		"reduced-motion":
@@ -222,6 +286,12 @@ func _a11y_arg(a: String) -> void:
 			subtitle_size = clampi(int(v), 0, SubtitleSize.EXTRA_LARGE)
 		"subtitle-backing":
 			subtitle_backing = clampi(int(v), 0, SubtitleBacking.SOLID)
+		"subtitle-hold":
+			subtitle_hold = clampf(float(v), 1.0, 2.0)
+		"bubble-names":
+			bubble_names = true
+		"sound-captions":
+			sound_captions = true
 		_:
 			return
 	no_write = true
@@ -233,12 +303,37 @@ func text_factor() -> float:
 	return clampf(text_scale, 1.0, maxf(1.0, TEXT_TOTAL_MAX / maxf(ui_scale, 0.01)))
 
 
+## How much larger the HUD is drawn (Settings > HUD size), held so that with the interface scale and
+## the text size it stays within Access.HUD_TOTAL_MAX.
+func hud_factor() -> float:
+	return clampf(minf(hud_scale, Access.HUD_TOTAL_MAX / maxf(ui_scale, 0.01)) / text_factor(), 1.0, Access.HUD_TOTAL_MAX)
+
+
+## No flashes and no flicker: asked for alone, or as part of Reduced motion.
+func calm_light() -> bool:
+	return reduced_motion or reduce_flashing
+
+
+## Shapes and patterns beside colours: asked for alone, or as part of a colour-blind mode.
+func show_shapes() -> bool:
+	return shape_cues or colorblind_mode != 0
+
+
+## The global shader value `cb_pattern` as last set: 1 hatches trash on the ground and on the map
+## (art/shaders/cb_hatch.gdshaderinc). Kept here because reading a global back is slow.
+var ground_pattern: float = 0.0
+
+
 ## [a11y] Applies Text size and the colour-blind mode to everything on screen (cheap when unchanged).
 func apply_accessibility() -> void:
 	if not is_inside_tree():
 		return
 	ReadableUI.set_scale(text_factor(), get_tree())
 	ColorblindPalette.apply(get_tree())
+	# Shaders that flicker read this one (`global uniform float calm_light`): 1 = hold still.
+	RenderingServer.global_shader_parameter_set(&"calm_light", 1.0 if calm_light() else 0.0)
+	ground_pattern = 1.0 if show_shapes() else 0.0
+	RenderingServer.global_shader_parameter_set(&"cb_pattern", ground_pattern)
 
 
 ## [prompts] Which device the prompts follow: last real input wins, noise never flips it
@@ -263,6 +358,7 @@ func _on_window_input(event: InputEvent) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	_feel_axis(event)
 	var now: int = _device.feed(event, Time.get_ticks_msec() * 0.001, last_input_pad)
 	if _device.pad_device >= 0 and _device.pad_device != last_pad_device:
 		last_pad_device = _device.pad_device  # [deck]
@@ -271,6 +367,58 @@ func _input(event: InputEvent) -> void:
 	if now != InputDevice.NO_CHANGE:
 		last_input_pad = now == InputDevice.PAD
 		input_device_changed.emit(last_input_pad)
+
+
+## The slack a held trigger or stick has before it counts as let go (a finger is never quite still).
+const AXIS_SLACK: float = 0.1
+
+
+## Remembers how far an axis was pushed before this event. Asked again about the same event it
+## changes nothing, so it does not matter who sees the event first.
+func _feel_axis(event: InputEvent) -> void:
+	var m := event as InputEventJoypadMotion
+	if m == null or (m == _axis_event and m.axis_value == _axis_event_value):
+		return
+	var key := "%d:%d" % [m.device, m.axis]
+	var was: float = _axis_now.get(key, 0.0)
+	_axis_before[key] = was
+	var v: float = m.axis_value
+	if signf(v) == signf(was) and absf(v) < absf(was):
+		v = signf(v) * minf(absf(was), absf(v) + AXIS_SLACK)
+	_axis_now[key] = v
+	_axis_event = m
+	_axis_event_value = m.axis_value
+
+
+## Whether this event is on one of the Command view's own controls (pressed or let go).
+func is_order(event: InputEvent) -> bool:
+	return COMMAND.any(func(action: String) -> bool: return InputMap.has_action(action) and event.is_action(action))
+
+
+## The sticks and triggers being pushed now ("device:axis" -> true): Controls waits for them to be let go.
+func pushed_axes() -> Dictionary:
+	var out: Dictionary = {}
+	for key: String in _axis_now:
+		if absf(float(_axis_now[key])) > 0.3:
+			out[key] = true
+	return out
+
+
+## True for the one event that presses `action`. A trigger or a stick sends an event for every bit
+## of its travel, and event.is_action_pressed is true for all of them past the dead zone: ask this
+## for every action a player can rebind. A key held down (echo) never counts.
+func just_pressed(event: InputEvent, action: StringName) -> bool:
+	var m := event as InputEventJoypadMotion
+	_feel_axis(m)
+	if event == null or not InputMap.has_action(action) or not event.is_action_pressed(action):
+		return false
+	if m == null:
+		return true
+	var before := InputEventJoypadMotion.new()
+	before.device = m.device
+	before.axis = m.axis
+	before.axis_value = float(_axis_before.get("%d:%d" % [m.device, m.axis], 0.0))
+	return not before.is_action_pressed(action)
 
 
 ## [prompts] The controller in use went away and no other is connected: back to keyboard prompts.
@@ -295,11 +443,6 @@ func _mouse(button: MouseButton) -> InputEventMouseButton:
 	return e
 
 
-## A new event is for controller number 0 alone, and the map keeps that: with another pad, a wheel or
-## a virtual device on 0, the player's own (1 or more) only moved the focus and pressed nothing.
-const ANY_PAD: int = -1
-
-
 func _joy(button: JoyButton) -> InputEventJoypadButton:
 	var e := InputEventJoypadButton.new()
 	e.device = ANY_PAD
@@ -315,16 +458,55 @@ func _axis(axis: JoyAxis, value: float) -> InputEventJoypadMotion:
 	return e
 
 
+## The defaults again (Swap sticks changes them), with the player's own bindings put back on top.
+func _renew_defaults() -> void:
+	if _defaults.is_empty():
+		return
+	var own := _overrides.duplicate()
+	_overrides.clear()
+	_register_default_actions()
+	for action: String in own:
+		# A moved key keeps its action's whole list, the stick too: that one changes sides as well.
+		var evs: Array[InputEvent] = []
+		for ev: InputEvent in own[action]:
+			evs.append(_other_stick(ev))
+		_set_events(action, evs)
+	_quiet_keys_yield()
+	_keep_a_pause()
+
+
+## The same push on the other stick; anything else as it is.
+func _other_stick(ev: InputEvent) -> InputEvent:
+	var m := ev as InputEventJoypadMotion
+	if m == null:
+		return ev
+	match m.axis:
+		JOY_AXIS_LEFT_X: return _axis(JOY_AXIS_RIGHT_X, m.axis_value)
+		JOY_AXIS_LEFT_Y: return _axis(JOY_AXIS_RIGHT_Y, m.axis_value)
+		JOY_AXIS_RIGHT_X: return _axis(JOY_AXIS_LEFT_X, m.axis_value)
+		JOY_AXIS_RIGHT_Y: return _axis(JOY_AXIS_LEFT_Y, m.axis_value)
+	return ev
+
+
+func _apply_deadzones() -> void:
+	for action: String in _defaults:
+		InputMap.action_set_deadzone(action, _deadzone_for(action))
+
+
 func _register_default_actions() -> void:
+	var move_x: JoyAxis = JOY_AXIS_RIGHT_X if swap_sticks else JOY_AXIS_LEFT_X
+	var move_y: JoyAxis = JOY_AXIS_RIGHT_Y if swap_sticks else JOY_AXIS_LEFT_Y
+	var look_x: JoyAxis = JOY_AXIS_LEFT_X if swap_sticks else JOY_AXIS_RIGHT_X
+	var look_y: JoyAxis = JOY_AXIS_LEFT_Y if swap_sticks else JOY_AXIS_RIGHT_Y
 	_defaults = {
-		"move_forward": [_key(KEY_W), _key(KEY_UP), _axis(JOY_AXIS_LEFT_Y, -1.0)],
-		"move_back": [_key(KEY_S), _key(KEY_DOWN), _axis(JOY_AXIS_LEFT_Y, 1.0)],
-		"move_left": [_key(KEY_A), _key(KEY_LEFT), _axis(JOY_AXIS_LEFT_X, -1.0)],
-		"move_right": [_key(KEY_D), _key(KEY_RIGHT), _axis(JOY_AXIS_LEFT_X, 1.0)],
-		"look_left": [_axis(JOY_AXIS_RIGHT_X, -1.0)],
-		"look_right": [_axis(JOY_AXIS_RIGHT_X, 1.0)],
-		"look_up": [_axis(JOY_AXIS_RIGHT_Y, -1.0)],
-		"look_down": [_axis(JOY_AXIS_RIGHT_Y, 1.0)],
+		"move_forward": [_key(KEY_W), _key(KEY_UP), _axis(move_y, -1.0)],
+		"move_back": [_key(KEY_S), _key(KEY_DOWN), _axis(move_y, 1.0)],
+		"move_left": [_key(KEY_A), _key(KEY_LEFT), _axis(move_x, -1.0)],
+		"move_right": [_key(KEY_D), _key(KEY_RIGHT), _axis(move_x, 1.0)],
+		"look_left": [_axis(look_x, -1.0)],
+		"look_right": [_axis(look_x, 1.0)],
+		"look_up": [_axis(look_y, -1.0)],
+		"look_down": [_axis(look_y, 1.0)],
 		"scoop": [_mouse(MOUSE_BUTTON_LEFT), _key(KEY_X), _axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],  # [v11jump] the second key was Space (now the hop)
 		"cube": [_mouse(MOUSE_BUTTON_RIGHT), _key(KEY_C), _joy(JOY_BUTTON_X)],
 		"interact": [_key(KEY_E), _joy(JOY_BUTTON_A)],
@@ -342,11 +524,46 @@ func _register_default_actions() -> void:
 		"ui_tab_next": [_key(KEY_E), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
 		"ui_tab_prev": [_key(KEY_Q), _joy(JOY_BUTTON_LEFT_SHOULDER)],
 		"buy_max": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],
-		"pin_goal": [_key(KEY_G)],  # at the workbench: keep this price on screen (ui/bench_amount.gd); pad: X
+		"pin_goal": [_key(KEY_G), _joy(JOY_BUTTON_X)],  # at the workbench: keep this price on screen (ui/bench_amount.gd)
+		"juno_tab_next": [_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],  # Juno's tabs (ui/juno_hub.gd); the keyboard has 1 to 9
+		"juno_tab_prev": [_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
 		"glim_scan": [_key(KEY_F), _axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],  # [buddy] tap: hex scan
 		"boost": [_key(KEY_SHIFT), _joy(JOY_BUTTON_LEFT_STICK)],  # [orbD] hover-boost on the globe (x4), also the sled's boost
 		"jump": [_key(KEY_SPACE), _joy(JOY_BUTTON_A)],  # [v11jump] Lumi's hop; A is shared with "interact" (SHARED_OK)
+		# The Command view (robots/sphere/sphere_command.gd). On a keyboard the mouse paints, as do scoop's and cube's keys.
+		"cmd_paint": [_joy(JOY_BUTTON_A)],
+		"cmd_erase": [_joy(JOY_BUTTON_X)],
+		"cmd_send": [_key(KEY_V), _joy(JOY_BUTTON_RIGHT_STICK)],
+		"cmd_next_role": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],
+		"cmd_fewer": [_key(KEY_MINUS), _key(KEY_KP_SUBTRACT), _joy(JOY_BUTTON_DPAD_LEFT)],
+		"cmd_more": [_key(KEY_EQUAL), _key(KEY_KP_ADD), _joy(JOY_BUTTON_DPAD_RIGHT)],
+		"cmd_pin": [_key(KEY_R), _joy(JOY_BUTTON_DPAD_UP)],
+		"cmd_job": [_key(KEY_N), _joy(JOY_BUTTON_DPAD_DOWN)],
+		# Photo mode (ui/photo_mode.gd); it moves and looks with the move and look controls.
+		"photo_take": [_key(KEY_C), _joy(JOY_BUTTON_X)],
+		"photo_panel": [_key(KEY_TAB), _joy(JOY_BUTTON_Y)],
+		"photo_hide": [_key(KEY_H)],
+		"photo_free": [_joy(JOY_BUTTON_BACK)],
+		"photo_reset": [_joy(JOY_BUTTON_RIGHT_STICK)],
+		"photo_closer": [_axis(JOY_AXIS_TRIGGER_RIGHT, 1.0)],
+		"photo_farther": [_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)],
+		"photo_up": [_key(KEY_R), _joy(JOY_BUTTON_DPAD_UP)],
+		"photo_down": [_key(KEY_F), _joy(JOY_BUTTON_DPAD_DOWN)],
+		"photo_roll_left": [_key(KEY_Q), _joy(JOY_BUTTON_DPAD_LEFT)],
+		"photo_roll_right": [_key(KEY_E), _joy(JOY_BUTTON_DPAD_RIGHT)],
+		"photo_narrow": [_key(KEY_Z), _joy(JOY_BUTTON_LEFT_SHOULDER)],
+		"photo_wide": [_key(KEY_X), _joy(JOY_BUTTON_RIGHT_SHOULDER)],
+		"photo_fast": [_key(KEY_SHIFT)],
 	}
+	# [deck] Godot 4.7's built-in ui_accept / ui_cancel have no controller buttons: without these
+	# a pad can move focus but not press anything or back out (Steam Deck: A confirms, B backs).
+	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
+		if not _engine_events.has(pair[0]):
+			var own: Array = InputMap.action_get_events(pair[0]).duplicate()
+			if not own.any(func(e: InputEvent) -> bool: return same_event(e, _joy(pair[1]))):
+				own.append(_joy(pair[1]))
+			_engine_events[pair[0]] = own
+		_defaults[pair[0]] = _engine_events[pair[0]]
 	for action: String in _defaults:
 		if not InputMap.has_action(action):
 			InputMap.add_action(action, 0.25)
@@ -354,15 +571,12 @@ func _register_default_actions() -> void:
 		for ev: InputEvent in _defaults[action]:
 			InputMap.action_add_event(action, ev)
 		InputMap.action_set_deadzone(action, _deadzone_for(action))
-	# [deck] Godot 4.7's built-in ui_accept / ui_cancel have no controller buttons: without these
-	# a pad can move focus but not press anything or back out (Steam Deck: A confirms, B backs).
-	for pair: Array in [["ui_accept", JOY_BUTTON_A], ["ui_cancel", JOY_BUTTON_B]]:
-		var has_btn: bool = false
-		for ev: InputEvent in InputMap.action_get_events(pair[0]):
-			if ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == pair[1]:
-				has_btn = true
-		if not has_btn:
-			InputMap.action_add_event(pair[0], _joy(pair[1]))
+	# The menus are walked with the stick that walks Lumi.
+	for step: Array in [["ui_left", move_x, -1.0], ["ui_right", move_x, 1.0], ["ui_up", move_y, -1.0], ["ui_down", move_y, 1.0]]:
+		for ev: InputEvent in InputMap.action_get_events(step[0]):
+			if ev is InputEventJoypadMotion:
+				InputMap.action_erase_event(step[0], ev)
+		InputMap.action_add_event(step[0], _axis(step[1], step[2]))
 
 
 ## [input] Dead zones (Input.get_vector averages an axis pair's, radially). A stick rests a few
@@ -378,13 +592,17 @@ func _deadzone_for(action: String) -> float:
 	for ev: InputEvent in InputMap.action_get_events(action):
 		if ev is InputEventJoypadMotion and (ev as InputEventJoypadMotion).axis in [JOY_AXIS_TRIGGER_LEFT, JOY_AXIS_TRIGGER_RIGHT]:
 			return TRIGGER_DEADZONE
-	return STICK_DEADZONE
+	return look_deadzone if action.begins_with("look_") else STICK_DEADZONE
 
 
 ## [v7look] A dev or test run that overrides settings on the command line (--ui-scale, --locale,
 ## --quality, --ui-audit, ...) applies them for the run only: it never writes the player's settings
 ## file (DevHooks sets this). One audit's UI scale leaked into every later run on the machine.
 var no_write: bool = false
+
+
+## The disk refused the last write; SaveManager tries again after its next save.
+var unsaved: bool = false
 
 
 func save_settings() -> void:
@@ -412,6 +630,8 @@ func save_settings() -> void:
 			if not d.is_empty():
 				evs.append(d)
 		cfg.set_value("bindings", action, evs)
+	if not _cleared.is_empty():
+		cfg.set_value("controls", "cleared", _cleared.keys())
 	cfg.set_value("feel", "reduced_motion", reduced_motion)
 	cfg.set_value("controls", "hold_to_scoop", hold_to_scoop)
 	cfg.set_value("controls", "mouse_sensitivity", mouse_sensitivity)
@@ -438,26 +658,15 @@ func save_settings() -> void:
 	cfg.set_value("controls", "glyph_style", glyph_style)
 	cfg.set_value("controls", "stick_sensitivity", stick_sensitivity)
 	cfg.set_value("ui", "language", language)  # [l10n]
-	write_cfg(cfg, settings_path)
+	Access.save(cfg, self)
+	unsaved = not SafeCfg.save_cfg(cfg, settings_path)
 	changed.emit()
 
 
-## Writes a settings file beside the old one, reads it back, then puts it in its place. ConfigFile.save
-## empties the file before it writes: on a full disk, or when the game stopped there, every setting and
-## every key the player chose was gone at the next start. False keeps the file that was there.
-static func write_cfg(cfg: ConfigFile, path: String) -> bool:
-	var tmp := path + ".tmp"
-	if cfg.save(tmp) == OK and FileAccess.get_file_as_string(tmp) == cfg.encode_to_text() \
-			and DirAccess.rename_absolute(tmp, path) == OK:
-		return true
-	DirAccess.remove_absolute(tmp)
-	return false
-
-
 func load_settings() -> void:
-	var cfg := ConfigFile.new()
-	# A file cut off or damaged part way still gives what stands before the damage.
-	if cfg.load(settings_path) != OK and cfg.get_sections().is_empty():
+	var cfg := SafeCfg.load_cfg(settings_path)
+	if cfg == null:
+		cfg = ConfigFile.new()
 		auto_detect_display(cfg)  # [deck] first launch
 		return
 	number_format = clampi(int(_num(cfg, "display", "number_format", number_format)), 0, BigNum.Format.size() - 1)
@@ -479,6 +688,8 @@ func load_settings() -> void:
 		subtitle_backing = clampi(int(_num(cfg, "subtitles", "backing", SubtitleBacking.SOFT)), 0, SubtitleBacking.SOLID)
 	else:
 		subtitle_background = _flag(cfg, "subtitles", "background", false)
+	# Before the bindings: the file has them with the sticks already on their sides.
+	swap_sticks = _flag(cfg, "controls", "swap_sticks", false)
 	if cfg.has_section("bindings"):
 		for action: String in cfg.get_section_keys("bindings"):
 			if not _defaults.has(action):
@@ -492,7 +703,12 @@ func load_settings() -> void:
 						evs.append(ev)
 			if not evs.is_empty():
 				_set_events(action, evs)
-	_drop_space_from_old_scoop()
+	var emptied: Variant = cfg.get_value("controls", "cleared", [])
+	for mark: Variant in (emptied as Array) if emptied is Array else []:
+		var parts := str(mark).split(":")
+		if parts.size() == 2 and _defaults.has(parts[0]) and can_be_empty(parts[0]):
+			_empty(parts[0], parts[1] == "pad")
+	var write_back: bool = _drop_space_from_old_scoop()
 	_move_keys_to_juno(cfg)
 	_yield_map_keys()
 	# Before the unnamed keys give way: the player's own G stays where they put it, shown or not (as
@@ -500,9 +716,12 @@ func load_settings() -> void:
 	if not _overrides.has("open_goals") and find_conflict("open_goals", _key(KEY_G)) != "":
 		_set_events("open_goals", [] as Array[InputEvent])
 	_quiet_keys_yield()
+	_keep_a_pause()
+	_photo_gives_way()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
-	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
+	# Controls goes down to 0.001. Basics goes up to x2.3 of 0.0035.
+	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.00805)
 	invert_y = _flag(cfg, "controls", "invert_y", invert_y)
 	master_volume = clampf(_num(cfg, "audio", "master", master_volume), 0.0, 1.0)
 	sfx_volume = clampf(_num(cfg, "audio", "sfx", sfx_volume), 0.0, 1.0)
@@ -528,9 +747,12 @@ func load_settings() -> void:
 	quality_asked = _flag(cfg, "display", "quality_asked", false)
 	glyph_style = clampi(int(_num(cfg, "controls", "glyph_style", 0)), 0, 3)
 	stick_sensitivity = clampf(_num(cfg, "controls", "stick_sensitivity", 1.0), 0.5, 2.0)
+	Access.read(cfg, self)
 	language = str(cfg.get_value("ui", "language", ""))  # [l10n]
 	if not LANGUAGES.any(func(e: Array) -> bool: return e[0] == language):
 		language = ""  # a language this build does not have: the system's
+	if write_back:  # only now: written halfway through, the file lost every setting not read yet
+		save_settings()
 	auto_detect_display(cfg)
 
 
@@ -652,8 +874,10 @@ func set_binding(action: String, ev: InputEvent) -> void:
 			evs.append(old)
 	if not replaced:
 		evs.append(ev)
+	_cleared.erase(_slot(action, pad))
 	_set_events(action, evs)
 	_quiet_keys_yield()
+	_keep_a_pause()
 
 
 ## A key the player gave to something shown leaves the unnamed action that had it, and comes back
@@ -668,10 +892,205 @@ func _quiet_keys_yield() -> void:
 		var from: Array = had if own else _defaults[quiet]
 		var evs: Array[InputEvent] = []
 		for ev: InputEvent in from:
+			if not own and _cleared.has(_slot(quiet, is_pad_event(ev))):
+				continue
 			if find_conflict(quiet, ev) in ["", quiet] or find_conflict(quiet, ev) in QUIET:
 				evs.append(ev)
-		if evs.size() != had.size():
+		var moved: bool = evs.size() != had.size()
+		for i: int in mini(evs.size(), had.size()):
+			moved = moved or not same_event(evs[i], had[i])
+		if moved:
 			_set_events(quiet, evs)
+
+
+static func _slot(action: String, pad: bool) -> String:
+	return "%s:%s" % [action, "pad" if pad else "key"]
+
+
+## The set an action belongs to: only those can clash.
+func _set_of(action: String) -> Array[String]:
+	for list: Array[String] in [MENU, COMMAND, PHOTO]:
+		if action in list:
+			return list
+	var out: Array[String] = []
+	for e: Array in REBINDABLE:
+		out.append(str(e[0]))
+	out.append_array(LOOK)
+	return out
+
+
+func _shared(a: String, b: String) -> bool:
+	return SHARED_OK.has([a, b]) or SHARED_OK.has([b, a])
+
+
+func can_be_empty(action: String) -> bool:
+	return action not in NEVER_EMPTY
+
+
+func _bound(action: String, ev: InputEvent) -> bool:
+	return InputMap.has_action(action) and InputMap.action_get_events(action).any(func(o: InputEvent) -> bool: return same_event(o, ev))
+
+
+## `action` with `was` taken out and `now` in its place (null: nothing in its place).
+func _swap_event(action: String, was: InputEvent, now: InputEvent) -> void:
+	var evs: Array[InputEvent] = []
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if same_event(ev, was):
+			if now and not evs.any(func(e: InputEvent) -> bool: return same_event(e, now)):
+				evs.append(now)
+		elif now == null or not same_event(ev, now):
+			evs.append(ev)
+	_set_events(action, evs)
+
+
+## A binding the player chose in Settings. When something else has that key or button, the two change
+## places; if it only had it as a spare, it lets go of it. Hidden old keys (QUIET) give way as always.
+## The answer: {"ok", "others": the actions that changed too, "got": what they have now or null,
+## "why": when it is not possible, the action that is in the way}.
+func bind(action: String, ev: InputEvent) -> Dictionary:
+	var out := {"ok": true, "others": [] as Array[String], "got": null, "why": ""}
+	if ev == null or not InputMap.has_action(action):
+		out["ok"] = false
+		return out
+	var pad: bool = is_pad_event(ev)
+	var old := binding(action, pad)
+	if same_event(old, ev):
+		return out
+	for view: String in ALSO_IN:
+		if _set_of(action) == (COMMAND if view == "command" else PHOTO):
+			for held: String in ALSO_IN[view]:
+				if _bound(held, ev):
+					out["ok"] = false
+					out["why"] = held
+					return out
+	# Who has it now, and what each gets for it.
+	var gets: Dictionary = {}
+	for other: String in _set_of(action):
+		if other == action or _shared(action, other) or not _bound(other, ev):
+			continue
+		if other in QUIET and action not in QUIET:
+			continue
+		if other == "pause" and _is_start(ev) and _others_on_pad("pause", ev):
+			gets[other] = null
+			continue
+		if not same_event(binding(other, pad), ev):
+			gets[other] = null
+			continue
+		var give: InputEvent = old
+		# (Start stays with pause when pause moves: it is the way out that never goes away.)
+		if give and ((action == "pause" and _is_start(give)) or not _free_for(other, give, action)):
+			give = _spare(other, pad, ev)
+		if give == null and other in NEVER_EMPTY and InputMap.action_get_events(other).filter(func(o: InputEvent) -> bool: return is_pad_event(o) == pad).size() < 2:
+			out["ok"] = false
+			out["why"] = other
+			return out
+		gets[other] = give
+	for other: String in gets:
+		_swap_event(other, ev, gets[other])
+		(out["others"] as Array[String]).append(other)
+		if gets[other]:
+			out["got"] = gets[other]
+	if old == null:  # nothing to replace: the action had no key (or button) yet
+		_cleared.erase(_slot(action, pad))
+	set_binding(action, ev)
+	_views_give_way(action, old, ev)
+	for other: String in gets:
+		if gets[other]:
+			_views_give_way(other, ev, gets[other])
+	return out
+
+
+## Nothing but `leaving` (which is about to let go of it) has this in the set of `action`.
+func _free_for(action: String, ev: InputEvent, leaving: String = "") -> bool:
+	for other: String in _set_of(action):
+		if other != action and other != leaving and not _shared(action, other) and _bound(other, ev) and (other not in QUIET or action in QUIET):
+			return false
+	for held: String in ALSO_IN["command"] if action in COMMAND else (ALSO_IN["photo"] if action in PHOTO else []):
+		if held != leaving and _bound(held, ev):
+			return false
+	return true
+
+
+## A key or button nothing needs, for an action that has to have one.
+func _spare(action: String, pad: bool, taken: InputEvent) -> InputEvent:
+	var tries: Array[InputEvent] = []
+	if pad:
+		for button: JoyButton in [JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+			tries.append(_joy(button))
+	else:
+		for key: Key in [KEY_H, KEY_B, KEY_N, KEY_K, KEY_L, KEY_O, KEY_P, KEY_U, KEY_I, KEY_Y]:
+			tries.append(_key(key))
+	for ev: InputEvent in tries:
+		if not same_event(ev, taken) and _free_for(action, ev):
+			return ev
+	return null
+
+
+## Takes the key (or button) away from an action that can do without.
+func clear_binding(action: String, pad: bool) -> bool:
+	if not can_be_empty(action) or not InputMap.has_action(action):
+		return false
+	_empty(action, pad)
+	_quiet_keys_yield()
+	_keep_a_pause()
+	return true
+
+
+func _empty(action: String, pad: bool) -> void:
+	var evs: Array[InputEvent] = []
+	for ev: InputEvent in InputMap.action_get_events(action):
+		if is_pad_event(ev) != pad:
+			evs.append(ev)
+	_cleared[_slot(action, pad)] = true
+	_set_events(action, evs)
+
+
+## Back, pause and the rest also work in the Command view and in photo mode. One of them on a
+## button an order had: the order takes the button it left.
+func _views_give_way(action: String, old: InputEvent, ev: InputEvent) -> void:
+	for view: String in ALSO_IN:
+		if action not in ALSO_IN[view]:
+			continue
+		var list: Array[String] = COMMAND if view == "command" else PHOTO
+		for order: String in list:
+			if not _bound(order, ev):
+				continue
+			var fits: bool = old != null and _free_for(order, old)
+			_swap_event(order, ev, old if fits else _spare(order, is_pad_event(ev), ev))
+
+
+## Move and back keys from a file older than photo mode's own actions (E to walk also rolled the
+## camera): the photo control takes a free one.
+func _photo_gives_way() -> void:
+	for order: String in PHOTO:
+		for ev: InputEvent in InputMap.action_get_events(order):
+			if not (ALSO_IN["photo"] as Array).any(func(held: String) -> bool: return _bound(held, ev)):
+				continue
+			var give := _spare(order, is_pad_event(ev), ev)
+			if give != null or order not in NEVER_EMPTY:
+				_swap_event(order, ev, give)
+
+
+static func _is_start(ev: InputEvent) -> bool:
+	return ev is InputEventJoypadButton and (ev as InputEventJoypadButton).button_index == JOY_BUTTON_START
+
+
+func _others_on_pad(action: String, but: InputEvent) -> bool:
+	return InputMap.action_get_events(action).any(func(o: InputEvent) -> bool: return is_pad_event(o) and not same_event(o, but))
+
+
+## Start always pauses, beside whatever the player chose, until they give Start to something else.
+## (Only in the input map: it is not a choice of theirs, so it is not in the file.) With neither a
+## key nor a button left, pause has its own ones back.
+func _keep_a_pause() -> void:
+	var start := _joy(JOY_BUTTON_START)
+	var taken: bool = _set_of("pause").any(func(other: String) -> bool: return other != "pause" and _bound(other, start))
+	if not taken and not _bound("pause", start):
+		InputMap.action_add_event("pause", start)
+	elif taken and _bound("pause", start) and _others_on_pad("pause", start):
+		_swap_event("pause", start, null)
+	if binding("pause", false) == null and _free_for("pause", _key(KEY_ESCAPE)):
+		InputMap.action_add_event("pause", _key(KEY_ESCAPE))
 
 
 func _set_events(action: String, evs: Array[InputEvent]) -> void:
@@ -680,6 +1099,7 @@ func _set_events(action: String, evs: Array[InputEvent]) -> void:
 		if is_pad_event(ev):
 			ev.device = ANY_PAD  # a button picked in Controls, or read from the file
 		InputMap.action_add_event(action, ev)
+	InputMap.action_set_deadzone(action, _deadzone_for(action))  # a stick or a trigger may have come or gone
 	var same: bool = evs.size() == (_defaults[action] as Array).size()
 	if same:
 		for i: int in evs.size():
@@ -690,19 +1110,21 @@ func _set_events(action: String, evs: Array[InputEvent]) -> void:
 		_overrides.erase(action)
 	else:
 		_overrides[action] = evs
+	InputMap.action_set_deadzone(action, _deadzone_for(action))  # a trigger chosen in Controls kept the stick's
 
 
 ## [v11jump] Space was scoop's second key until the hop took it. The settings file keeps the whole
 ## list of a rebound action, so a player who rebound the scoop before that still had Space in it,
 ## and Space then scooped and hopped at once. Once on load: Space leaves a saved scoop binding (X,
 ## the new second key, takes its place when free) and the file is written back.
-func _drop_space_from_old_scoop() -> void:
+## True when it did.
+func _drop_space_from_old_scoop() -> bool:
 	if not _overrides.has("scoop") or not InputMap.has_action("jump"):
-		return
+		return false
 	var space := InputEventKey.new()
 	space.physical_keycode = KEY_SPACE
 	if not InputMap.action_has_event("jump", space):
-		return  # the player moved the hop off Space: Space may scoop again
+		return false  # the player moved the hop off Space: Space may scoop again
 	var evs: Array[InputEvent] = []
 	var had: bool = false
 	for ev: InputEvent in _overrides["scoop"]:
@@ -711,14 +1133,14 @@ func _drop_space_from_old_scoop() -> void:
 		else:
 			evs.append(ev)
 	if not had:
-		return
+		return false
 	var x := InputEventKey.new()
 	x.physical_keycode = KEY_X
 	if find_conflict("scoop", x) == "" and not evs.any(func(e: InputEvent) -> bool: return same_event(e, x)):
 		evs.append(x)
 	_set_events("scoop", evs)
 	print("[settings] Space left the saved scoop binding (it is the hop now)")
-	save_settings()
+	return true
 
 
 ## The map moved from M to Tab, and to Y on a controller. A player who gave either to something else
@@ -776,15 +1198,10 @@ func is_rebound(action: String) -> bool:
 	return _overrides.has(action)
 
 
-## Another play action that already uses an equivalent event, or "".
+## Another action of the same set (for "": a play action) that already uses an equivalent event, or "".
 func find_conflict(action: String, ev: InputEvent) -> String:
-	var others: Array[String] = []
-	for e: Array in REBINDABLE:
-		others.append(str(e[0]))
-	for other: String in others:
-		if other == action or not InputMap.has_action(other):
-			continue
-		if SHARED_OK.has([action, other]) or SHARED_OK.has([other, action]):
+	for other: String in _set_of(action):
+		if other == action or not InputMap.has_action(other) or _shared(action, other):
 			continue
 		for o: InputEvent in InputMap.action_get_events(other):
 			if same_event(o, ev):
@@ -795,8 +1212,7 @@ func find_conflict(action: String, ev: InputEvent) -> String:
 ## Every pair of rebindable actions sharing a binding: action -> [other actions].
 func conflicts() -> Dictionary:
 	var out: Dictionary = {}
-	for e: Array in REBINDABLE:
-		var a: String = e[0]
+	for a: String in _set_of("") + MENU + COMMAND + PHOTO:
 		if not InputMap.has_action(a):
 			continue
 		for ev: InputEvent in InputMap.action_get_events(a):
@@ -812,6 +1228,7 @@ func conflicts() -> Dictionary:
 ## Back to the shipped bindings (other settings untouched).
 func reset_bindings() -> void:
 	_overrides.clear()
+	_cleared.clear()
 	_register_default_actions()
 
 
@@ -820,7 +1237,7 @@ func reset_bindings() -> void:
 func reset_tab(tab: String) -> bool:
 	if not TAB_FIELDS.has(tab):
 		return false
-	for key: String in TAB_FIELDS[tab]:
+	for key: String in TAB_FIELDS[tab] + Access.fields_of(tab):
 		set(key, _initial[key])
 	if tab == "Basics":
 		var look := "stick_sensitivity" if last_input_pad else "mouse_sensitivity"
@@ -899,10 +1316,12 @@ static func event_from_dict(d: Dictionary) -> InputEvent:
 			return m
 		"joy":
 			var j := InputEventJoypadButton.new()
+			j.device = ANY_PAD
 			j.button_index = int(d.get("button", 0)) as JoyButton
 			return j
 		"axis":
 			var a := InputEventJoypadMotion.new()
+			a.device = ANY_PAD
 			a.axis = int(d.get("axis", 0)) as JoyAxis
 			a.axis_value = float(d.get("value", 1.0))
 			return a
@@ -937,8 +1356,13 @@ static func event_label(ev: InputEvent) -> String:
 
 
 ## The input a prompt names: the first one bound, so left and right click for the trash and the bale on
-## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad.
+## every computer (Lucas, 23 Dec). X and C stay as spares for a trackpad. With the mouse alone "use" is
+## a right click (SphereInput.mouse_event), unless the player gave that button to something else.
 func prompt_binding(action: String, pad: bool) -> InputEvent:
+	if mouse_only and not pad and action == "interact" and find_conflict("cube", _mouse(MOUSE_BUTTON_RIGHT)) == "":
+		return _mouse(MOUSE_BUTTON_RIGHT)
+	if mouse_only and not pad and action == "jump" and SphereInput.mouse_free(MOUSE_BUTTON_WHEEL_UP):
+		return _mouse(MOUSE_BUTTON_WHEEL_UP)
 	var ev := binding(action, pad)
 	return ev if ev != null else binding(action, not pad)
 
@@ -1057,6 +1481,7 @@ func apply_display() -> void:
 	var is_full: bool = cur == DisplayServer.WINDOW_MODE_FULLSCREEN or cur == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 	if is_full != fullscreen:
 		DisplayServer.window_set_mode(want)
+		FirstPicture.fit_screen()  # back in a window: on a small screen its title bar is out of reach again
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED if vsync else DisplayServer.VSYNC_DISABLED)
 
 
@@ -1093,9 +1518,10 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	env.ssr_enabled = q >= Quality.ULTRA
 	env.ssao_enabled = q >= Quality.MEDIUM
 	env.volumetric_fog_enabled = q >= Quality.MEDIUM
-	env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
+	if env.fog_mode == Environment.FOG_MODE_EXPONENTIAL:  # in depth fog (the title) this number is its strength, 0 to 1
+		env.fog_density = 0.0025 if env.volumetric_fog_enabled else 0.005
 	# Without GI the scene loses bounce light: lift ambient so Low still looks bright.
-	env.ambient_light_energy = 1.7
+	env.ambient_light_energy = 1.7 * float(env.get_meta("ambient_share", 1.0))
 	env.glow_enabled = q >= Quality.MEDIUM
 	if vp:
 		vp.use_taa = false  # needs motion vectors: a second, larger set of every shader (QualityUpscale)
@@ -1111,8 +1537,25 @@ func apply_render_quality(env: Environment, vp: Viewport) -> void:
 	# OpenGL shares Low's 2048 atlas. Filter the long shadows on the
 	# pavement without adding another cascade or a larger shadow map.
 	var sun_quality := RenderingServer.SHADOW_QUALITY_SOFT_LOW if renderer == "gl_compatibility" else sq
-	RenderingServer.directional_soft_shadow_filter_set_quality(sun_quality)
-	RenderingServer.positional_soft_shadow_filter_set_quality(sq)
+	_set_shadow_filters(sun_quality, sq)
+
+
+## Godot throws away every finished pipeline in the game when it is told a shadow filter, also when it is the
+## one already in use, and makes them all again as they are drawn: seconds of stutter on an old Mac. A film's
+## set, a hidden view for shaders and a new environment all come through here, so it is told of changes only.
+func _set_shadow_filters(sun: RenderingServer.ShadowQuality, others: RenderingServer.ShadowQuality) -> void:
+	if sun == _sun_filter and others == _light_filter:
+		return
+	filters_told += 1
+	_sun_filter = sun
+	_light_filter = others
+	RenderingServer.directional_soft_shadow_filter_set_quality(sun)
+	RenderingServer.positional_soft_shadow_filter_set_quality(others)
+
+
+var _sun_filter: int = -1  # what the renderer was told last
+var _light_filter: int = -1
+var filters_told: int = 0  # how often (tests)
 
 
 ## Sun shadow settings per quality tier.
@@ -1177,26 +1620,27 @@ const _WORKERS_KEY: String = "worker_pool/max_threads"
 
 
 func renderer_override() -> String:
-	var cfg := ConfigFile.new()
-	if cfg.load(RENDERER_OVERRIDE) != OK:
+	var cfg := SafeCfg.load_cfg(RENDERER_OVERRIDE)
+	if cfg == null:
 		return ""
 	return str(cfg.get_value("rendering", "renderer/rendering_method", ""))
 
 
 func set_renderer_override(method: String) -> void:
 	if method == "" or method == "forward_plus":
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(RENDERER_OVERRIDE))
+		SafeCfg.remove(RENDERER_OVERRIDE)
 		return
 	var cfg := ConfigFile.new()
 	cfg.set_value("rendering", "renderer/rendering_method", method)
 	cfg.set_value("threading", _WORKERS_KEY, maxi(LIGHT_WORKERS, OS.get_processor_count() * 2))
-	cfg.save(RENDERER_OVERRIDE)
+	SafeCfg.save_cfg(cfg, RENDERER_OVERRIDE)
 
 
 ## A player who chose Light before LIGHT_WORKERS existed gets it from the next launch on.
 func _renew_renderer_override() -> void:
+	# Or one whose file was cut off: the engine itself reads only the file under its own name.
 	var cfg := ConfigFile.new()
-	if cfg.load(RENDERER_OVERRIDE) == OK and not cfg.has_section_key("threading", _WORKERS_KEY):
+	if renderer_override() != "" and (cfg.load(RENDERER_OVERRIDE) != OK or not cfg.has_section_key("threading", _WORKERS_KEY)):
 		set_renderer_override(renderer_override())
 
 

@@ -80,7 +80,8 @@ func _ready() -> void:
 	_mat = ShaderMaterial.new()
 	_mat.shader = load("res://art/shaders/vision_crt.gdshader") as Shader
 	_mat.set_shader_parameter("snow", 1.0)
-	_mat.set_shader_parameter("calm", 1.0 if Settings.reduced_motion else 0.0)
+	_still_picture()
+	Settings.changed.connect(_still_picture)
 	_vp = SubViewport.new()
 	_vp.size = SIZE
 	_vp.own_world_3d = true
@@ -109,6 +110,7 @@ func _ready() -> void:
 	prompt.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	add_child(prompt)
 	_hint = prompt
+	MouseClose.add(self, tr("Skip"), close)
 	StorySfx.ensure()
 	StorySfx.prewarm_vision(str(_def.get("scene", "")))
 	Audio.hush_music("vision")
@@ -121,6 +123,10 @@ func _ready() -> void:
 
 
 var _cover: Control
+
+
+func _still_picture() -> void:
+	_mat.set_shader_parameter("calm", 1.0 if Settings.calm_light() else 0.0)
 
 
 func _exit_tree() -> void:
@@ -390,7 +396,7 @@ func _input(event: InputEvent) -> void:
 	if _t < 0.25 and phase == Phase.TUNE:
 		return  # the press that tuned it in
 	for a: String in ["interact", "ui_cancel"]:
-		if event.is_action_pressed(a):
+		if Settings.just_pressed(event, a):
 			get_viewport().set_input_as_handled()
 			close()
 			return

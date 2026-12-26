@@ -22,18 +22,41 @@ static func defs() -> Array:
 	return _defs
 
 
-## The Codex omits achievements for planets this release has not opened yet.
+## The Codex omits achievements for planets this release has not opened yet, and a planet's own ones
+## ("planet") until Lumi has been there: they tell what happens on it.
 static func shown_defs() -> Array:
 	var hide: Array = (Homeward.closed_cfg().get("hide_achievements", []) as Array).duplicate() if Homeward.next_closed() else []
 	hide.append_array(Homeward.later_cfg().get("achievements", []))  # [planets] nothing on the round world completes these yet
-	if hide.is_empty():
-		return defs()
 	var out: Array = []
 	for a: Dictionary in defs():
-		if str(a.get("id", "")) in hide:
+		var id: String = str(a.get("id", ""))
+		if id in hide:
+			continue
+		var planet: String = str(a.get("planet", ""))
+		if planet != "" and (OnePlanet.planet_closed(planet) or not (is_unlocked(id) or been_to(planet))):
 			continue
 		out.append(a)
 	return out
+
+
+## Lumi is on this planet ("rime") now.
+static func is_on(planet: String) -> bool:
+	return Homeward.current_planet() == Homeward.planet_index(planet)
+
+
+static func been_to(planet: String) -> bool:
+	return is_on(planet) or Homeward.world_of(Homeward.planet_index(planet)) >= 0
+
+
+## Steam knows a fixed list of names (docs/steam/achievements.csv), as many as it allows a new game.
+## The others ("steam": false) are the game's own.
+static func on_steam(a: Dictionary) -> bool:
+	return bool(a.get("steam", true))
+
+
+## One that nobody is told how to get until he has it (the longest throws, planet/games/free_throw.gd).
+static func secret(a: Dictionary) -> bool:
+	return bool(a.get("hidden", false)) and not is_unlocked(str(a["id"]))
 
 
 static func shown_unlocked_count() -> int:
@@ -96,9 +119,22 @@ static func curiosities(key: String) -> Array[String]:
 	return out
 
 
+## The animals photographed on any planet (fauna.gd record_photo puts each picture in the Collection).
+static func _animal_pictures() -> int:
+	var v: Variant = GameState.flags.get("trinkets")
+	return (v as Array).filter(func(id: Variant) -> bool: return str(id).begins_with("pic_")).size() if v is Array else 0
+
+
 ## Current value of an achievement condition (compare with cond.target).
 static func value_of(cond: Dictionary) -> float:
 	var key: String = str(cond.get("key", ""))
+	# The land and the Bloom of each planet are counted in its own world, all under the same names.
+	if cond.has("on") and not is_on(str(cond["on"])):
+		return 0.0
+	# A chapter an older save has passed by is filled in as done (tidewell/song_run.gd _skip), so that the
+	# card goes on. Only who played it has its notebook.
+	if cond.has("with") and not GameState.flags.has(str(cond["with"])):
+		return 0.0
 	match str(cond.get("type", "")):
 		"stat":
 			var v: Variant = GameState.stats.get(key, 0.0)
@@ -138,10 +174,62 @@ static func value_of(cond: Dictionary) -> float:
 			# The list is one world's, and each planet has one kind of ground: count the planets reached.
 			if key == "biomes_visited":
 				n = maxf(n, float(GameState.stats.get("planets_visited", 1.0)) - 1.0)
+			# Animals too are listed world by world; their Codex pages and pictures travel with Lumi.
+			elif key == "fauna_seen":
+				n = maxf(n, float(Codex.count("animals")))
+			elif key == "fauna_photos":
+				n = maxf(n, float(_animal_pictures()))
 			return n
+		"bases":  # awake on this planet, the first one included; every planet numbers its bases the same way
+			return 1.0 + float(HubPlan.woken_count(key)) if is_on(key) else 0.0
 		"curiosities":
 			return float(curiosities(key).filter(Codex.kept_curiosity).size())
 	return 0.0
+
+
+## Work every world's save counts from zero, although the player does it all in one journey. A stat
+## that is not here is kept for the journey already (finds, flights, planets) or asked of one place.
+const JOURNEY_STATS: Array[String] = ["hexes_cleaned", "hexes_restored", "cubes_made", "pure_cubes",
+	"perfect_cubes", "lumpy_cubes", "upgrades_bought", "robots_built", "plants_planted", "plants_bloomed", "distance_m",
+	"time_played", "parts_found", "air_filtered", "hubs_woken", "lumi_levels", "glim_scans", "cat_metres",
+	"decor_placed", "junk_removed", "cubes_earned_total"]
+
+
+## value_of() for the whole journey: "Press 1,000 bales" goes on from the last planet's count after a
+## flight. The other worlds' counts are in their profile records (persist_save), each one once.
+static func journey_value(cond: Dictionary) -> float:
+	var value := value_of(cond)
+	var key: String = str(cond.get("key", ""))
+	match str(cond.get("type", "")):
+		"stat":
+			if key in JOURNEY_STATS:
+				for c: Dictionary in _other_worlds():
+					value += float(c.get(key, 0.0))
+		"junk_kg":
+			for c: Dictionary in _other_worlds():
+				value += Codex.kg_of(c.get("junk_removed", {}), key if key != "" else "*")
+		"cubes_earned":
+			for c: Dictionary in _other_worlds():
+				value += BigNum.from_serialized(c.get("cubes_earned_total", [0.0, 0])).to_float()
+		"list":  # the Codex page and the picture of a species travel with Lumi
+			if key == "fauna_seen":
+				value = maxf(value, float(Codex.count("animals")))
+			elif key == "fauna_photos":
+				value = maxf(value, float(Collection.found_list().filter(func(id: Variant) -> bool: return str(id).begins_with("pic_")).size()))
+	return value
+
+
+static func _other_worlds() -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	if CradleMode.profile.is_empty():
+		return out  # Steam asks as it starts, before the profile is read (CradleMode.boot)
+	for i: int in CradleMode.worlds().size():
+		var w: Dictionary = CradleMode.worlds()[i]
+		# A profile from before the counts were kept has the few numbers of CradleMode.world_summary.
+		var c: Variant = w.get("counts", w.get("stats"))
+		if i != CradleMode.current_index() and c is Dictionary:
+			out.append(c)
+	return out
 
 
 static func progress(id: String) -> float:
@@ -151,12 +239,12 @@ static func progress(id: String) -> float:
 	if is_unlocked(id):
 		return 1.0
 	var c: Dictionary = a.get("cond", {})
-	return clampf(value_of(c) / maxf(float(c.get("target", 1.0)), 0.0001), 0.0, 1.0)
+	return clampf(journey_value(c) / maxf(float(c.get("target", 1.0)), 0.0001), 0.0, 1.0)
 
 
 static func met(a: Dictionary) -> bool:
 	var c: Dictionary = a.get("cond", {})
-	return value_of(c) >= float(c.get("target", 1.0)) - 0.000001
+	return journey_value(c) >= float(c.get("target", 1.0)) - 0.000001
 
 
 static func _award(a: Dictionary, stamp: float) -> bool:
@@ -207,12 +295,26 @@ static func check_all(now_unix: float = -1.0) -> Array[String]:
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	add_to_group("persist")
 	EventBus.achievement_unlocked.connect(_on_unlocked)
 	EventBus.hex_restored.connect(_on_hex_restored)  # [v9a] a method: a lambda using no member outlived the node (one more per world load)
 	EventBus.research_completed.connect(func(_id: String) -> void: _t = 1.0)
 	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _t = maxf(_t, 0.7))
 	Designs.dev_hooks(world)  # [skins] --design / --designs-all / --design-unlock
 	LumiStyle.dev_hooks(world)  # [style] --lumi-random / --lumi-set / --lumi-builder
+
+
+## Called before every save: this world's counts go into its profile record, where the achievements
+## read them from another planet (journey_value). The profile is written with the save.
+func persist_save() -> void:
+	var w := CradleMode.current_world()
+	if int(w.get("slot", -1)) != SaveManager.slot:
+		return
+	var counts: Dictionary = {}
+	for key: String in JOURNEY_STATS:
+		if GameState.stats.has(key):
+			counts[key] = GameState.stats[key]
+	w["counts"] = counts.duplicate(true)
 
 
 func _on_unlocked(id: String) -> void:

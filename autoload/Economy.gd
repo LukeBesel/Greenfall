@@ -8,6 +8,7 @@ var upgrade_defs: Dictionary = {}  # id -> Dictionary
 var upgrade_order: Array[String] = []
 var patch_base: Dictionary = {}
 var cube_rules: Dictionary = {}
+var loose_mult: float = 1.0  # what a loose load makes of its material (data/patch.json, dump)
 var planet: Dictionary = {}
 var landmarks: Array = []
 var landmark_scenery: PackedStringArray = PackedStringArray()  # data/junk.json: landmarks that stay on clean ground
@@ -54,6 +55,7 @@ func load_data() -> void:
 	var pd: Dictionary = read_json("res://data/patch.json")
 	patch_base = pd.get("stats", {})
 	cube_rules = pd.get("cube", {})
+	loose_mult = float((pd.get("dump", {}) as Dictionary).get("mult", 1.0))
 	planet = read_json("res://data/planet.json")
 	parts = read_json("res://data/parts.json")
 	robot_cfg = read_json("res://data/robots.json")
@@ -206,15 +208,45 @@ func _chart_lock(u: Dictionary, level: int) -> String:
 	return ""
 
 
+## The Lumi level that the next level of a tool waits for, 0 when nothing holds it ("lumi_levels" in
+## data/upgrades.json: from this tool level on, this Lumi level). The best level Lumi has reached on
+## any planet counts, and what is bought stays bought.
+func lumi_level_for(id: String, next_level: int) -> int:
+	var out: int = 0
+	for gate: Array in upgrade_defs[id].get("lumi_levels", []):
+		if next_level >= int(gate[0]):
+			out = maxi(out, int(gate[1]))
+	return out
+
+
+func _lumi_locked(id: String, next_level: int) -> bool:
+	var needed: int = lumi_level_for(id, next_level)
+	return needed > 0 and next_level <= upgrade_max(id) and LumiLevel.best() < needed
+
+
+## The tools (their names) with levels that open when Lumi reaches `lumi_level`.
+func opened_by(lumi_level: int) -> Array[String]:
+	var out: Array[String] = []
+	for id: String in upgrade_order:
+		for gate: Array in upgrade_defs[id].get("lumi_levels", []):
+			if int(gate[1]) == lumi_level and not is_maxed(id):
+				out.append(tr(str(upgrade_defs[id]["name"])))
+	return out
+
+
 ## The workbench counter and Buy Max can include only levels open on this route.
 func available_levels(id: String) -> int:
 	if _automation_locked(id):
 		return GameState.level_of(id)
 	var u: Dictionary = upgrade_defs[id]
 	var cap: int = upgrade_max(id)
+	var lv: int = GameState.level_of(id)
+	if u.has("lumi_levels"):
+		while lv < cap and not _lumi_locked(id, lv + 1):
+			lv += 1
+		return lv
 	if not u.has("chart_levels"):
 		return cap
-	var lv: int = GameState.level_of(id)
 	while lv < cap and _chart_lock(u, lv) == "":
 		lv += 1
 	return lv
@@ -244,6 +276,8 @@ func is_unlocked(id: String) -> bool:
 	if u.get("retired", false):
 		return false
 	if u.has("chart_levels") and _chart_lock(u, GameState.level_of(id)) != "":
+		return false
+	if _lumi_locked(id, GameState.level_of(id) + 1):
 		return false
 	# [camp] Machine upgrades (Belt Drive, Baler Hydraulics, Recycler Yield) need their machine
 	# built first: they used to sell with nothing in the yard to show for it.
@@ -277,6 +311,8 @@ func lock_reason(id: String) -> String:
 	for rid: String in req:
 		if GameState.level_of(rid) < int(req[rid]) and upgrade_defs.has(rid):
 			return tr("Needs %s Lv %d") % [tr(str(upgrade_defs[rid].get("name", rid))), int(req[rid])]
+	if _lumi_locked(id, GameState.level_of(id) + 1):
+		return tr("Reach Lumi Level %d") % lumi_level_for(id, GameState.level_of(id) + 1)
 	var rr: String = str(u.get("requires_research", ""))
 	if rr != "" and not Research.has(rr):
 		return tr("Needs research: %s") % tr(str(Research.def(rr).get("name", rr)))
@@ -311,6 +347,7 @@ func cost_for_n(id: String, n: int) -> BigNum:
 ## How many levels the player can buy right now, respecting max level.
 func max_affordable(id: String, budget: BigNum = null) -> int:
 	var money: BigNum = budget if budget != null else GameState.get_currency("cubes")
+	var purse := budget == null
 	var m: int = available_levels(id)
 	var room: int = 1000 if m < 0 else m - GameState.level_of(id)
 	var n: int = 0
@@ -318,7 +355,9 @@ func max_affordable(id: String, budget: BigNum = null) -> int:
 	var lv: int = GameState.level_of(id)
 	while n < room:
 		var c: BigNum = upgrade_cost(id, lv + n)
-		if not money.gte(spent.add(c)):
+		var bill := spent.add(c)
+		# The wallet's own rule: above 2.5e14 gte() waives a missing cube and the payment is then refused.
+		if not (GameState.can_afford("cubes", bill) if purse else money.gte(bill)):
 			break
 		spent = spent.add(c)
 		n += 1
@@ -398,6 +437,11 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 	var penalized := lumpy and vol > overfill_limit(capacity, float(band[1]))
 	if penalized:
 		mult *= float(cube_rules.get("lumpy_mult", 0.8))
+	# The Baler is the first thing a player saves up for. A load he presses never makes less than the
+	# same load thrown in loose, as before he had it. Machines and crews never threw loose loads.
+	var plain := graded and mult < base_mult * loose_mult
+	if plain:
+		mult = base_mult * loose_mult
 	var colors: Array[Color] = []
 	var sorted_types: Array = contents.keys()
 	sorted_types.sort_custom(func(a: String, b: String) -> bool: return float(contents[a]) > float(contents[b]))
@@ -406,7 +450,7 @@ func evaluate_cube(contents: Dictionary, capacity: float, value_mult: float = -1
 			colors.append(Color.html(str(junk_types.get(t, {}).get("cube_color", "#888888"))))
 	return {
 		"value": BigNum.from_float(base_value * mult),
-		"press_mult": mult / base_mult if base_mult > 0.0 else 1.0, "penalized": penalized,
+		"press_mult": 1.0 if plain or base_mult <= 0.0 else mult / base_mult, "penalized": penalized,
 		"pure": pure, "perfect": perfect, "lumpy": lumpy,
 		"dominant": dominant, "colors": colors, "volume": vol, "fill": fill,
 	}
@@ -429,7 +473,7 @@ func part_type(idx: int) -> Dictionary:
 
 
 ## A robot's effective stat: fleet upgrades x tier multiplier x part-rarity bonus.
-const _TIER_STATS: Array[String] = ["speed", "scoop_rate", "capacity", "efficiency"]  # [health] no per-call array
+const _TIER_STATS: Array[String] = ["speed", "scoop_rate", "work_rate", "capacity", "efficiency"]  # [health] no per-call array; work_rate: searching, planting, watering
 
 
 func robot_stat(type_id: String, stat_id: String, tier: int = 0, rarity_bonus: float = 0.0, levels: Variant = null) -> float:

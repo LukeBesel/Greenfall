@@ -18,10 +18,11 @@ const Block := preload("res://planet/planets/rime/fun/ice_block.gd")
 const PLACES := [["breakfast", 0], ["snowball", 0], ["alarm", 1], ["washing", 2], ["letterbox", 3], ["snowman", 4],
 	["chess", 5], ["radio", 6], ["paint", 7], ["skis", 8], ["cake", 9], ["swing", 10], ["hat", 11], ["bath", 12],
 	["cards", 13], ["deckchair", 14], ["football", 15]]
-const TALE_FLAGS := ["rime_light", "rime_lake", "rime_hall"]  # their sheets of ice are laid near bases too
+const TALE_FLAGS := ["rime_light", "rime_lake", "rime_hall", "rime_tracks"]  # their sheets of ice are laid near bases too
 
 const UP_M: float = 80.0      # nearer than this a block stands
 const DOWN_M: float = 95.0
+const TALE_M: float = 2.5     # room a block leaves beside a chapter's ice, at least
 const LEAN_S: float = 0.6     # he leans in, and off again
 const MELT_S: float = 7.5     # a whole block, leaning
 const BELLY_M: float = 0.30   # from his middle to the ice
@@ -92,11 +93,12 @@ func _tend() -> void:
 		var spot: Transform3D = _spots[what]
 		var m: float = spot.origin.distance_to(here)
 		if _blocks.has(what):
-			if m > DOWN_M:
+			if m > DOWN_M or (_at != what and _on_tale_ice(spot.origin, TALE_M)):  # or a chapter lays its ice right here
 				_take_down(what)
 		elif m < UP_M:
-			if _on_tale_ice(spot.origin, 2.5):  # a story chapter's ice was laid here since
+			if _on_tale_ice(spot.origin, TALE_M):  # a story chapter's ice was laid here since
 				_spots.erase(what)
+				_swept.erase(what)  # trash can lie at its next place too
 			else:
 				_put_up(what)
 				return
@@ -137,7 +139,7 @@ func _fits(dir: Vector3, r: float) -> bool:
 	for h: Vector3 in hubs:
 		if h.angle_to(dir) * terrain.R < 62.0:
 			return false
-	if not spot_free(at, r, false) or _on_tale_ice(at, r):
+	if not spot_free(at, r, false) or _on_tale_ice(at, maxf(r, TALE_M)):  # (no place that _tend() gives up again)
 		return false
 	if keep_out != null and keep_out.in_building(dir):
 		return false

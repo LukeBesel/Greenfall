@@ -84,7 +84,19 @@ textures/vram_compression/import_etc2_astc=true
 
 [shader_globals]
 
+lumi_sight={
+"type": "float",
+"value": 0.0
+}
+cb_pattern={
+"type": "float",
+"value": 0.0
+}
 site_inv={
 "type": "mat4",
 "value": Projection(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+}
+calm_light={
+"type": "float",
+"value": 0.0
 }

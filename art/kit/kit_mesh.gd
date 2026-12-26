@@ -20,7 +20,11 @@ const ARR_C: int = 2
 const ARR_UV: int = 3
 const ARR_I: int = 4
 
+## Shapes to build meshes from. Every size is its own entry and twelve bases hold some 60 MB of them, so
+## they are dropped (and made again when asked for) once they hold PRIM_VERTS vertices.
+const PRIM_VERTS: int = 600000
 static var _prims: Dictionary = {}
+static var _prim_verts: int = 0
 static var _meshes: Dictionary = {}
 static var stats: Dictionary = {"prim_hits": 0, "prim_builds": 0, "mesh_hits": 0, "mesh_builds": 0}
 
@@ -36,8 +40,13 @@ static func cached(key: String, build: Callable) -> Resource:
 	return r
 
 
+static func has_mesh(key: String) -> bool:
+	return _meshes.has(key)
+
+
 static func clear_cache() -> void:
 	_prims.clear()
+	_prim_verts = 0
 	_meshes.clear()
 
 
@@ -46,7 +55,11 @@ static func _prim(key: String, build: Callable) -> Array:
 		stats["prim_hits"] = int(stats["prim_hits"]) + 1
 		return _prims[key]
 	var a: Array = build.call()
+	if _prim_verts > PRIM_VERTS:
+		_prims.clear()
+		_prim_verts = 0
 	_prims[key] = a
+	_prim_verts += (a[0] as PackedVector3Array).size()
 	stats["prim_builds"] = int(stats["prim_builds"]) + 1
 	return a
 
@@ -234,17 +247,22 @@ class Builder:
 	func surface_count() -> int:
 		return order.size()
 
+	## The mesh before its versions for far away are made (generate_lods).
+	func importer() -> ImporterMesh:
+		var im := ImporterMesh.new()
+		for k: String in order:
+			var s2: Array = surf[k]
+			if (s2[4] as PackedInt32Array).is_empty():
+				continue
+			im.add_surface(Mesh.PRIMITIVE_TRIANGLES, _arrays(s2), [], {}, null, k,
+				Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+		return im
+
 	## lods: also generate automatic LODs (ImporterMesh) so distant copies draw far fewer
 	## triangles. Slower to build (cache the result); used by KitBuilding.
 	func commit(into: ArrayMesh = null, lods: bool = false) -> ArrayMesh:
 		if lods and into == null:
-			var im := ImporterMesh.new()
-			for k: String in order:
-				var s2: Array = surf[k]
-				if (s2[4] as PackedInt32Array).is_empty():
-					continue
-				im.add_surface(Mesh.PRIMITIVE_TRIANGLES, _arrays(s2), [], {}, null, k,
-					Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
+			var im: ImporterMesh = importer()
 			im.generate_lods(25.0, 60.0, [])
 			return im.get_mesh()
 		var m: ArrayMesh = into if into else ArrayMesh.new()
@@ -791,6 +809,18 @@ static func ground_patch(size: Vector2, state: String = "repaired", seed_: int =
 	ti.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(ti)
 	return root
+
+
+## The dirt between and round the kit's paving is a yellow sand, right for Verdance. On another planet it lay
+## as a pale patch with a hard edge round the yard and every building: there it takes `ground`, the site's own.
+static func own_dirt(root: Node, ground: Material) -> void:
+	for patch: Node in root.find_children("KitGroundPatch*", "Node3D", true, false):
+		var plates := patch.get_node_or_null("Plates") as MeshInstance3D
+		if plates == null or not plates.mesh is ArrayMesh:
+			continue
+		for i: int in plates.mesh.get_surface_count():
+			if (plates.mesh as ArrayMesh).surface_get_name(i) == "dirt":
+				plates.set_surface_override_material(i, ground)
 
 
 class _PatchData:

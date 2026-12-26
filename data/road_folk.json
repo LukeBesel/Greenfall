@@ -1,0 +1,18 @@
+{
+  "_doc": "Who Lumi meets on the walk from Landing Yard to Garden Row (planet/sites/road_folk.gd, docs/ADJUSTING.md 'The walk to the second base'). at: share of the way (0 = Landing Yard, 1 = Garden Row); side: metres from the middle of the road (+ or - = which verge; the asphalt ends at about 2.5 m, the clear strip at 6 m). say: one or more bubbles in the way of data/banter.json, once a game and only while play is free. The gnome's take is said when he comes along, home when he gets off at Garden Row. others: the second and third sign, front and back, one or two lines of capitals ({farther} = a distance).",
+  "place_m": 120.0,
+  "folk": {
+    "gnome": {"at": 0.16, "side": 3.3, "prompt": "E   Take the gnome along",
+      "take": [{"juno": "He's been waiting since before the roads closed."}, {"lumi": "Then he must be in a hurry."}],
+      "home": [{"juno": "The gnome says this is his stop."}, {"lumi": "He never said a word."}, {"juno": "He's shy."}]},
+    "scarecrow": {"at": 0.31, "side": -4.4,
+      "say": [{"juno": "It's supposed to scare the crows."}, {"lumi": "Does it know that?"}, {"juno": "Nobody has the heart to tell it."}]},
+    "phone": {"at": 0.44, "side": 4.4, "ring_m": 34.0, "ring_s": 2.4, "hush_m": 7.0, "again_m": 13.0,
+      "say": [{"lumi": "It's never for me."}]},
+    "trolley": {"at": 0.56, "side": -3.7, "roll_m": 40.0, "speed": 7.0},
+    "signs": {"at": 0.69, "side": 4.7, "gap_m": 2.7, "step_m": 0.55,
+      "others": [{"front": "MORE LIKE\n{farther}", "back": "ROUGHLY"}, {"front": "THIS SIGN\nIS NEW HERE", "back": "I ONLY JUST\nGOT HERE"}]},
+    "robot": {"at": 0.82, "side": 3.2, "speed": 0.42, "greet_m": 11.0, "away_speed": 0.05, "away_max_m": 70.0,
+      "say": [{"lumi": "I hope it packed a spare key."}]}
+  }
+}

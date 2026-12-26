@@ -55,6 +55,20 @@ static func can_refit() -> bool:
 
 ## "" if the next tier can be bought now, else the reason it can't.
 static func blocker() -> String:
+	var lock: String = lock_reason()
+	if lock != "":
+		return lock
+	var price: Dictionary = next_def().get("cost", {})
+	if not Hub.can_pay(price):
+		var need := Currencies.need_text(price, true)
+		if not need.is_empty():
+			return need
+		return TranslationServer.translate("Not enough %s or Parts") % Currencies.local_unit()  # [money] [planets-money]
+	return ""
+
+
+## What stands in the way of the next tier besides its price ("" = only the price is left).
+static func lock_reason() -> String:
 	var nd: Dictionary = next_def()
 	if nd.is_empty():
 		return TranslationServer.translate("Top tier")
@@ -63,11 +77,6 @@ static func blocker() -> String:
 	var rq: String = str(nd.get("requires_research", ""))
 	if rq != "" and not Research.has(rq):
 		return TranslationServer.translate("Needs the Rocket Cargo research")
-	if not Hub.can_pay(nd.get("cost", {})):
-		var need := Currencies.need_text(nd.cost, true)
-		if not need.is_empty():
-			return need
-		return TranslationServer.translate("Not enough %s or Parts") % Currencies.local_unit()  # [money] [planets-money]
 	return ""
 
 

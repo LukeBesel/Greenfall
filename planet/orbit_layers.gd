@@ -74,6 +74,7 @@ func _build() -> void:
 	w.set("sky_director", sky)
 	LocalAir.attach(w, g.grid, g.cells, sky)  # the haze follows the land round Lumi
 	Rainfall.attach(w, sky, g.streamer.material if g.streamer else null)  # showers under a thick deck where the air is clear
+	PlanetWeather.attach(w, sky)  # this planet's own spells: sand, sea fog, diamond dust, ash
 	# [v1yard] Glim, the light buddy, comes as on the flat game: GlimDirector finds him in the junk
 	# (5 min and 25 pieces in, or the first dusk) and keeps his body. Not at the start.
 	_sync_glim()
@@ -122,6 +123,10 @@ func _build() -> void:
 	w.add_child(survey)
 	EventBus.hex_cleaned.connect(_map_hint)
 	survey.closed.connect(so.on_modal_closed)
+	survey.dived.connect(func() -> void:
+		var hub: JunoHub = JunoHub.of(w)
+		if hub:
+			hub.dive())
 	w.set("globe", survey)
 	BuildBudget.lap("layers survey")
 	await BuildBudget.check("layers survey")
@@ -369,16 +374,17 @@ func open_survey() -> void:
 		return  # Garden Mode has the screen: Tab opened the map over it, and closing the map gave Lumi his legs back under the placer
 	if so.sites and so.sites.picker and so.sites.picker.is_open:  # [v2map] the rocket's list is up
 		return
+	if so.w.get("launching") == true or (so.sites and so.sites.hop and so.sites.hop.flying):
+		return  # the globe hangs at Lumi, who flies with the ship: a dot, or nothing
 	so.set_input(false)
 	GameState.flags["map_seen"] = true  # [v10pace] the card's "Look at the map" step (item 109; v10ui's map sets it too)
 	survey.open_view()
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("open_globe") and not survey.is_open:
+	if Settings.just_pressed(event, "open_globe") and not survey.is_open:
 		# In the Command view Tab and Y are the next job (robots/sphere/sphere_command.gd).
-		if so.cam.view == "command" and ((event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_TAB) \
-				or (event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index == JOY_BUTTON_Y)):
+		if so.cam.view == "command" and Settings.is_order(event):
 			return
 		open_survey()
 		get_viewport().set_input_as_handled()

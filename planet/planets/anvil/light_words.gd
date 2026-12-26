@@ -1,6 +1,6 @@
 extends RefCounted
 ## Every text of the home light (home_light.gd, light_scene.gd). English here; tr() where it is shown.
-## WREN speaks for all of them: nobody on the five planets is heard, only what she sees and a sound.
+## WREN speaks for all of them: nobody on the five planets is heard, only what he sees and a sound.
 
 # l10n:begin
 const PROMPTS: Dictionary = {
@@ -18,7 +18,7 @@ const ANSWERS: Dictionary = {
 	"copper": ["Bellford has lit every lamp on the bridge. It is noon there, Lumi.", "They say you should see it anyway."],
 	"glass": ["That was OH-7's horn. Once to say thank you, and once because he likes the horn."],
 	"bronze": ["Tidewell is ringing the harbour bell. They kept one back, just for this."],
-	"cold": ["Rime has no bell and no horn. They have put a lamp in every window instead.", "It looks warm down there. I never thought I would say that."],
+	"cold": ["Nothing rang on Rime. They have put a lamp in every window instead.", "It looks warm down there. I never thought I would say that."],
 	"steel": ["The window in the head office has gone dark, and nobody is counting.", "It's all right. He has only gone outside to look."],
 }
 const FILM: Dictionary = {

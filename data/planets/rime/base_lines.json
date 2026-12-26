@@ -26,7 +26,7 @@
   "wake": "The Headframe is ready to wake. I'll stay up here."
  },
  "6": {
-  "bin": "Glass everywhere, and most of it whole! The trash bin first.",
+  "bin": "Let's build a bin, Lumi. Those beds could grow beans again.",
   "clear": "Clear the hexes round the Ridge Tank. The domes want their water.",
   "wake": "The Ridge Tank can fill the domes again. Shall we?"
  },
@@ -41,7 +41,7 @@
   "wake": "The Relay Mast is ready. Say something nice when it wakes."
  },
  "9": {
-  "bin": "It's colder inside the Cold Store than out here. Trash bin first.",
+  "bin": "The Cold Store is full of crates. We'll need a bin of our own.",
   "clear": "Clear the hexes round the Store Stack. Somebody labelled everything.",
   "wake": "The Store Stack is ready. It keeps things cold. On this moon."
  },
@@ -56,7 +56,7 @@
   "wake": "The Road Snowcat is ready. It knows the way better than I do."
  },
  "12": {
-  "bin": "Another shaft. They really liked holes. Trash bin first.",
+  "bin": "Another shaft. I prefer a bin. At least I can see the bottom.",
   "clear": "Clear the hexes round the North Headframe. The wall has chalk on it.",
   "wake": "The North Headframe is ready. That's the last of the holes, I hope."
  },
@@ -66,12 +66,12 @@
   "wake": "Let's light the Ferry Lantern. The ferry's only a little late."
  },
  "14": {
-  "bin": "I can tell you today's weather: cold. Trash bin first.",
+  "bin": "I'll keep an eye on the weather while you build the bin.",
   "clear": "Clear the hexes round the Weather Mast. The wind helps a bit.",
   "wake": "The Weather Mast is ready. I think it will say cold."
  },
  "15": {
-  "bin": "The pipe turns left here. We don't. Trash bin first.",
+  "bin": "The heat pipe turns left. Stay here and build the bin, Lumi.",
   "clear": "Clear the hexes round the Pipe Derrick. Don't trip on the bend.",
   "wake": "The Pipe Derrick is ready to wake. Straight ahead, then stop."
  }

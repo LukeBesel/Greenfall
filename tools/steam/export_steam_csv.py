@@ -9,7 +9,8 @@ import os
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 later = json.load(open(os.path.join(ROOT, "data/homeward.json")))["later"]["achievements"]  # hidden in the game: not for Steam
-ach = [a for a in json.load(open(os.path.join(ROOT, "data/achievements.json")))["achievements"] if a["id"] not in later]
+ach = [a for a in json.load(open(os.path.join(ROOT, "data/achievements.json")))["achievements"]
+       if a["id"] not in later and a.get("steam", True)]  # "steam": false is the game's own
 cfg = json.load(open(os.path.join(ROOT, "data/steam.json")))
 stats = {s["key"]: s for s in cfg["stats"]}
 out_dir = os.path.join(ROOT, "docs/steam")

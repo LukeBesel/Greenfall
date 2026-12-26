@@ -37,24 +37,72 @@ static func finds_here(key: String) -> int:
 		"cds_found":
 			if not Tunes.first_cd_found():
 				return 1000  # the hidden CDs only show once Lumi owns the first one (Verdance's): never wait for them
-			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.found_on(str(id)) == p).size()
+			# The first CD can hold a song of another planet, but it was picked up at the Verdance pad.
+			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.where_found(str(id)) == p).size()
+		"crew_found":  # what the robots turned up while they cleaned (crew_finds.gd)
+			return Treasures.crew_tally(p).x
+		"others_found":  # what other people left at the later bases
+			return Treasures.others_tally(p).x
 	return -1
 
 
-## [tw-finds] Where the nearest keepsake or CD of this base still lies, for a card step that asks
-## for one: null when nothing is left here. The step waits for the find, so the beam shows it.
+## A card may count the whole set but name one object or one base. Look up the current
+## route id (Objectives._follow_route), never the translated label or a fixed step number.
+## CDs are assigned to bases at load time, one per base, according to the tracks present.
+const CARD_KEEPSAKES := {
+	"ochre_sam_1": "lunch_tin", "ochre_sam_2": "shift_tally", "ochre_sam_3": "dust_goggles",
+	"tw_keepsake": "keeper_log", "tw_keepsake2": "oil_can", "tw_keepsake3": "headset",
+	"rime_keepsake": "thermos",
+	"anvil_stamp": "approved_stamp", "anvil_roll": "adding_roll", "anvil_edwin": "name_plate",
+}
+const CARD_CD_BASES := {"tw_cd": "ore_barge", "rime_cd": "thaw_springs", "anvil_disc": "tipple_junction"}
+
+
+static func _reachable_find(p: String, d: Dictionary) -> bool:
+	var site := int(d.get("site", 0))
+	return not Treasures.is_kept(str(d["id"])) and (HubPlan.is_home(p, site) or HubPlan.woken(site) or HubPlan.seen(site))
+
+
+## The local beam and the rocket must agree. If the named find was collected early,
+## another member of the set can still finish the count. Keep that fallback for old
+## routes, missing tracks, inaccessible bases and cards asking for the whole set.
+static func _requested_find(key: String) -> Dictionary:
+	var ids: Array = GameState.flags.get("route_ids", [])
+	var step := int(GameState.flags.get("objective_step", 0))
+	if step < 0 or step >= ids.size():
+		return {}
+	var card := str(ids[step])
+	var p := planet()
+	if key == "treasures_found" and CARD_KEEPSAKES.has(card):
+		for d: Dictionary in Treasures.list(p):
+			if d["id"] == CARD_KEEPSAKES[card] and _reachable_find(p, d):
+				return d
+	elif key == "cds_found" and CARD_CD_BASES.has(card):
+		for d: Dictionary in Treasures.cds(p):
+			if HubPlan.entry(p, int(d["site"])).get("id") == CARD_CD_BASES[card] and _reachable_find(p, d):
+				return d
+	return {}
+
+
+## Where the requested find lies, or the nearest eligible one for a general request.
+## Return null for a different base so the card can point to the rocket.
 static func find_spot(world: Node, key: String) -> Variant:
 	var sites: OrbitSites = OrbitSites.of(world)
+	if sites == null or not is_instance_valid(sites.so) or not is_instance_valid(sites.so.hub_frame):
+		return null
 	var patch: Node3D = world.get("patch") as Node3D
-	if sites == null or patch == null or not is_instance_valid(sites.so.hub_frame):
+	if patch == null:
 		return null
 	var finds: Treasures = sites.so.hub_frame.node("Treasures") as Treasures
 	if finds == null:
 		return null
+	var requested := _requested_find(key)
 	var best: Variant = null
 	var best_d: float = INF
 	for e: Dictionary in finds.placed:
-		if (e["def"] as Dictionary).has("cd") != (key == "cds_found") or bool(e.get("taken", false)) \
+		if not requested.is_empty() and e["id"] != requested["id"]:
+			continue
+		if not leads_to(key, e["def"]) or bool(e.get("taken", false)) \
 				or not is_instance_valid(e["node"]) or Treasures.is_kept(str(e["id"])):
 			continue
 		var at: Vector3 = (e["node"] as Node3D).global_position
@@ -65,15 +113,25 @@ static func find_spot(world: Node, key: String) -> Variant:
 	return best
 
 
+## Whether a step that asks for `key` counts this find: "Find Sam's lunch tin" never leads to what
+## somebody else left at the same base.
+static func leads_to(key: String, def: Dictionary) -> bool:
+	if key == "cds_found" or def.has("cd"):
+		return key == "cds_found" and def.has("cd")
+	return Treasures.list(planet()).any(func(d: Dictionary) -> bool: return d["id"] == def["id"])
+
+
 ## The base where the next missing keepsake or CD of this planet lies, for a step that asks for one while
-## Lumi is somewhere else: the first in list order at a base she has been to. -1: none.
+## Lumi is somewhere else. Prefer the named find, then list order at a known base. -1: none.
 static func find_site(key: String) -> int:
+	var requested := _requested_find(key)
+	if not requested.is_empty():
+		return int(requested["site"])
 	var p := planet()
 	var all: Array = Treasures.cds(p) if key == "cds_found" else Treasures.list(p)
 	for d: Dictionary in all:
-		var site: int = int(d.get("site", 0))
-		if not Treasures.is_kept(str(d["id"])) and (HubPlan.is_home(p, site) or HubPlan.woken(site) or HubPlan.seen(site)):
-			return site
+		if _reachable_find(p, d):
+			return int(d.get("site", 0))
 	return -1
 
 

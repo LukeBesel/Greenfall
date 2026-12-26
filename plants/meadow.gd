@@ -140,6 +140,7 @@ func _material(kind: int, height: float, gm: ShaderMaterial) -> ShaderMaterial:
 	var far: float = [42.0, 55.0, 70.0, 85.0][clampi(Settings.quality, 0, 3)]
 	m.set_shader_parameter("fade_start", far * 0.6)
 	m.set_shader_parameter("fade_end", far)
+	FloraKit.sways(m)
 	return m
 
 

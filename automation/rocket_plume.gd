@@ -107,6 +107,11 @@ func _radial() -> GradientTexture2D:
 	return t
 
 
+## How much the flame's light beats at second `t` (1 = steady).
+static func flick(t: float, calm: bool) -> float:
+	return 1.0 if calm else 1.0 + 0.08 * sin(t * 53.0) + 0.06 * sin(t * 31.0 + 1.3)
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	_apply()
@@ -120,11 +125,11 @@ func _apply() -> void:
 	light.visible = on and use_light
 	if not on:
 		return
-	var flick: float = 1.0 + 0.08 * sin(_t * 53.0) + 0.06 * sin(_t * 31.0 + 1.3)
-	_outer_mat.set_shader_parameter("power", power * flick)
+	var k: float = flick(_t, Settings.calm_light())
+	_outer_mat.set_shader_parameter("power", power * k)
 	_outer_mat.set_shader_parameter("mid_color", SHELL_MID)
 	_outer_mat.set_shader_parameter("edge_color", SHELL_EDGE)
-	_core_mat.set_shader_parameter("power", minf(1.0, power * 1.1) * flick)
-	_flare.scale = Vector3.ONE * (0.6 + 0.6 * power) * flick
+	_core_mat.set_shader_parameter("power", minf(1.0, power * 1.1) * k)
+	_flare.scale = Vector3.ONE * (0.6 + 0.6 * power) * k
 	_flare_mat.albedo_color = Color(FLARE.r, FLARE.g, FLARE.b, clampf(power, 0.0, 1.0))
-	light.light_energy = 9.0 * power * flick
+	light.light_energy = 9.0 * power * k

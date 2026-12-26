@@ -321,6 +321,9 @@ static func scare_r(kind: String) -> float:
 ## Calm walking speeds (m/s), within the rigs' walk cycles (art/models/fauna/gaits.json) so feet
 ## do not slide.
 static func _speed(a: Fauna.Animal) -> float:
+	var own: Variant = FaunaRules.def(a.sp).get("pace")  # a slow one says so in its data
+	if own != null:
+		return float(own)
 	match a.kind:
 		"deer":
 			return 0.75

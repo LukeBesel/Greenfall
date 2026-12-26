@@ -24,8 +24,9 @@ func after_each() -> void:
 func _landmarks_laid() -> Array[String]:
 	var out: Array[String] = []
 	for pid: String in PLANETS:
-		var bs: Dictionary = PlanetLook.register_junk(pid)
-		for d: Dictionary in bs.get("landmarks", Economy.landmarks):
+		PlanetLook.register_junk(pid)
+		# As the globe does (orbit_planet.gd): by the biome's name. Ochre's loose junk comes from another set.
+		for d: Dictionary in Economy.landmarks_for(str(PlanetLook.junk(pid).get("biome", ""))):
 			out.append(str(d["id"]))
 	return out
 
@@ -61,7 +62,9 @@ func test_every_shown_entry_has_a_way_to_unlock() -> void:
 		if f.begins_with("fauna") and f.ends_with(".json"):
 			animals += FileAccess.get_file_as_string("res://data/" + f)
 	for pid: String in PLANETS:
-		animals += FileAccess.get_file_as_string("res://data/planets/%s/life.json" % pid) if FileAccess.file_exists("res://data/planets/%s/life.json" % pid) else ""
+		for f: String in ["life", "fauna"]:
+			var own: String = "res://data/planets/%s/%s.json" % [pid, f]
+			animals += FileAccess.get_file_as_string(own) if FileAccess.file_exists(own) else ""
 	var hidden: Array = Codex.cfg()["categories"].filter(func(c: Dictionary) -> bool: return bool(c.get("hide", false))).map(func(c: Dictionary) -> String: return str(c["id"]))
 	for e: Dictionary in Codex.shown():
 		var id: String = str(e["id"])

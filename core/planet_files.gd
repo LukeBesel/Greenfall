@@ -11,10 +11,15 @@ extends RefCounted
 ##   data/planets/<id>/visions.json   its old TVs and what they show (story/vision_tvs.gd)
 ##   data/planets/<id>/treasures.json what people left at its later bases (story/treasures.gd others)
 ##   data/planets/<id>/finds.json     what the robots turn up while they clean (story/crew_finds.gd)
+##   data/planets/<id>/odd_finds.json the odd things in its trash (story/odd_finds.gd)
 ##   data/planets/<id>/base_lines.json  what Juno says at each base (systems/glim/base_lines.gd)
+##   data/planets/<id>/evenings.json  the evenings its bases celebrate (story/town_evenings.gd, docs/EVENINGS.md)
+##   data/planets/<id>/fauna.json     its own animals (fauna/fauna_rules.gd)
+##   data/planets/<id>/road_folk.json two old things that want a lift (planet/sites/road_folk_lifts.gd)
 ##   data/planets/<id>/preload.json   {"models": [...], "shaders": [...], "materials": [...]}: what only
 ##                                    this planet's first load needs (planet/orbit_preload.gd,
-##                                    systems/shader_preheat.gd), as in the shared lists
+##                                    systems/shader_preheat.gd), as in the shared lists.
+##                                    "film_shaders": what its film at 100% draws, made shortly before
 ##
 ## The shared file still names every planet, which sets their order, and may keep a planet's whole
 ## block (Verdance's does). A planet's own file goes on top: dictionaries merge key by key, lists and

@@ -96,7 +96,7 @@ func show_bot(found: bool, tiny := false, slot := "", id := "") -> void:
 			bot.set_meta("display_model",true)
 			port.add_child(bot)
 			bot.light.shadow_enabled = false
-			bot.light.light_cull_mask = 0
+			LiveLayers.shine_on(bot.light, 0)
 		bot.apply_look()
 		if slot == "designs":
 			bot.preview_design(id)

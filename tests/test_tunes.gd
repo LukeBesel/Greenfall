@@ -89,8 +89,14 @@ func test_library_matches_the_prompt_list() -> void:
 	for id: String in ["greenfall_main", "fall_of_lm1", "clean_sweep", "morning_shift", "sunbaked", "dune_caravan", "strip_mine_shuffle"]:
 		assert_true(Tunes.has_file(id), "%s.mp3 is in the build" % id)
 	assert_between(Tunes.artists().size(), 6, 14, "a small recurring roster")
+	_all_files()  # Check the full catalogue independently of which tracks are installed.
 	for a: Dictionary in Tunes.artists():
-		assert_gt(Tunes.songs_by(str(a["id"])).size() + int(not Tunes.songs_by(str(a["id"])).is_empty()), -1)
+		var expected: Array[String] = []
+		for song: Dictionary in Tunes.songs():
+			if song["artist"] == a["id"]:
+				expected.append(song["id"])
+		assert_false(expected.is_empty(), "%s has a song" % a["id"])
+		assert_eq(Tunes.songs_by(str(a["id"])), expected, "%s's credits" % a["id"])
 		assert_ne(str(a.get("bio", "")), "", "%s has a bio" % a["id"])
 		assert_false(str(a["bio"]).to_lower().contains("suno"), "no Suno in the game")
 
@@ -212,6 +218,8 @@ func test_intact_cds_only_on_their_home_planet() -> void:
 	assert_false(Tunes.is_found("pocket_orbit"))
 	GameState.flags["jukebox_encore"] = true
 	GameState.flags["egg_lost_cat"] = true
+	GameState.flags["race_oc_chase"] = true  # the two CDs won in races (data/races.json)
+	GameState.flags["race_tw_grand"] = true
 	Tunes.collect_secret_cds(true)
 	assert_eq(Tunes.found().size(), Tunes.songs().size(), "every song unlocked for good")
 
@@ -294,6 +302,23 @@ func test_director_plays_title_and_intro_songs() -> void:
 	for i: int in 15:
 		d.tick(0.1)
 	assert_eq(d.current(), "", "faded out at the landing")
+	d.set_context("none")
+
+
+## The opening can be watched again while the first CD plays for the first time: the film's song faded out after 3 seconds.
+func test_the_opening_watched_again_keeps_its_song() -> void:
+	_all_files()
+	Tunes.grant("sunbaked", true)
+	var d: Node = Director.new()
+	d.manual = true
+	add_child_autofree(d)
+	d.set_context("play")
+	assert_true(d.play_now("sunbaked"))
+	d.tick(0.1)
+	d.intro_start()
+	for i: int in 40:
+		d.tick(0.1)
+	assert_eq(d.current(), "fall_of_lm1")
 	d.set_context("none")
 
 
@@ -401,3 +426,19 @@ func test_director_background_gaps_and_cd_player() -> void:
 	assert_eq(d.current(), "", "off: back to the quiet between songs")
 	assert_gt(d.gap_left, 0.0)
 	d.set_context("none")
+
+
+## Glass Dunes and Low Tide Lofi were CDs like any other before the races came.
+func test_an_older_save_keeps_the_songs_that_became_prizes() -> void:
+	_all_files()
+	GameState.stats["hexes_cleaned"] = 50.0
+	GameState.flags["songs"] = {"found": ["glass_dunes"], "first_cd": true, "scratched": ["low_tide_lofi", "sunbaked"]}
+	Tunes.adopt_old_save()
+	assert_true(Tunes.is_found("glass_dunes"), "found before: it stays, without a race won")
+	assert_true("glass_dunes" in Tunes.found())
+	assert_eq(Tunes.held(), ["sunbaked"], "a copy that cannot be played any more leaves its slot")
+	assert_false(Tunes.is_found("low_tide_lofi"))
+	assert_ne(Tunes.secret_hint("low_tide_lofi"), "", "and says how to win it")
+	GameState.flags["race_tw_grand"] = true
+	Tunes.collect_secret_cds(true)
+	assert_true(Tunes.is_found("low_tide_lofi"))

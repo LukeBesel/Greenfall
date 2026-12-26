@@ -283,7 +283,7 @@ static func _strings(g: Geo, glow: Geo, low: bool) -> void:
 		poles.append(Vector3(p.x, Track.ground(p.x, p.z) + 4.7, p.z))
 	for i: int in poles.size() - 1:
 		_string(g, glow, poles[i], poles[i + 1], 0.8, gap)
-	var gate := Vector3(House.END.x + House.END_SIZE.x * 0.5 + 0.35, 5.6, House.END.z)
+	var gate := Vector3(House.END.x + House.END_SIZE.x * 0.5 + 0.35, House.END_GATE, House.END.z)
 	_string(g, glow, poles[6], gate + Vector3(0, 0, 2.8), 0.6, gap)
 	for sx: float in [-1.0, 1.0]:
 		_string(g, glow, Vector3(Root.TOWER.x + sx * 4.1, House.EAVE - 0.7, House.Z0 - 0.2), Vector3(Root.TOWER.x + sx * 4.1, House.EAVE - 0.7, House.Z1 + 0.8), 0.25, gap * 0.8)

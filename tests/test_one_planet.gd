@@ -150,15 +150,15 @@ func test_cds_and_artists_of_closed_planets_are_not_listed() -> void:
 	Tunes.file_override = {"sunbaked": true, "strip_mine_shuffle": true, "dune_caravan": true, "clean_sweep": true, "tradewinds": true}
 	var listed: Array[String] = Tunes.listed()
 	assert_true("clean_sweep" in listed)
-	assert_true("sunbaked" in listed, "the first CD lies by the start pad on Verdance")
-	assert_eq(Tunes.where_found("sunbaked"), "verdance")
-	for id: String in ["strip_mine_shuffle", "dune_caravan", "tradewinds"]:
+	assert_true("dune_caravan" in listed, "the first CD lies by the start pad on Verdance")
+	assert_eq(Tunes.where_found("dune_caravan"), "verdance")
+	for id: String in ["strip_mine_shuffle", "sunbaked", "tradewinds"]:
 		assert_false(id in listed, "%s is found on a closed planet" % id)
 		assert_true(id in Tunes.available(), "it still plays")
 	for id: String in listed:
 		assert_false(OnePlanet.planet_closed(Tunes.where_found(id)), "%s: 'Found on' names an open planet" % id)
 		_clean("%s | %s | %s" % [Tunes.title(id), Tunes.credit(id), Tunes.toast_text(id)], "cd %s" % id)
-	assert_eq(Tunes.credit("sunbaked"), "by Two Suns Tango Orchestra")
+	assert_eq(Tunes.credit("dune_caravan"), "by Two Suns Tango Orchestra")
 	assert_eq(Tunes.credit("clean_sweep"), "by The Compactors, from Verdance")
 	for id: String in Tunes.scratch_candidates("verdance"):
 		assert_false(Tunes.cd_hidden(id), "no scratched CD of a song whose intact CD can't be found: %s" % id)
@@ -171,9 +171,9 @@ func test_cds_and_artists_of_closed_planets_are_not_listed() -> void:
 		_clean("%s | %s | %s" % [a["name"], a.get("genre", ""), a.get("bio", "")], "artist %s" % a["id"])
 		assert_gt(Tunes.listed_songs_by(str(a["id"])).size(), 0)
 	# An old save that owns a closed planet's CD keeps it, credited by name alone.
-	(GameState.flags["songs"]["found"] as Array).append("dune_caravan")
-	assert_true("dune_caravan" in Tunes.listed())
-	_clean(Tunes.credit("dune_caravan"), "an owned CD from a closed planet")
+	(GameState.flags["songs"]["found"] as Array).append("sunbaked")
+	assert_true("sunbaked" in Tunes.listed())
+	_clean(Tunes.credit("sunbaked"), "an owned CD from a closed planet")
 
 
 func test_achievements_shown_do_not_point_away() -> void:
@@ -206,48 +206,52 @@ func test_research_for_other_planets_is_not_listed() -> void:
 	Research.reload()
 
 
-func test_the_six_bases_give_signal_not_rocket_pieces() -> void:
-	pending("[missions] Lucas, 8 Dec: the bases hold the rocket's pieces (the failed-rocket story), not only signal; this one-planet text check is retired")
-	return
-	var n: int = 0
+func test_the_six_bases_hold_five_named_rocket_pieces() -> void:
+	var pieces := {9: "repair", 7: "plates", 8: "chart", 2: "cell", 4: "fuel"}
+	var receipts := {}
+	assert_eq(HubPlan.main_total("verdance"), 6)
 	for e: Dictionary in HubPlan.entries("verdance"):
-		var site: int = int(e["site"])
-		_clean("%s | %s | %s" % [e.get("desc", ""), e.get("hint", ""), HubPlan.reason("verdance", site)], "base %s" % e["id"], BASE_WORD_BANNED)
-		if e.has("piece"):
-			n += 1
-			assert_false((e["piece"] as Dictionary).has("name"), "%s: no rocket piece is named" % e["id"])
-	assert_eq(n, 5, "bases 2-6 are on the route")
-	var lines: Array[String] = HubPlan.wake("verdance", 9)
-	assert_true("Signal: 2 of 6 bases" in lines, str(lines))
-	for l: String in lines:
-		_clean(l, "wake line")
+		var site := int(e["site"])
+		if not pieces.has(site):
+			assert_false(e.has("piece"), str(e["id"]))
+			continue
+		var piece: Dictionary = e.get("piece", {})
+		assert_eq(str(piece.get("id", "")), str(pieces[site]), str(e["id"]))
+		assert_ne(str(piece.get("name", "")).strip_edges(), "", str(e["id"]))
+		assert_ne(str(piece.get("line", "")).strip_edges(), "", str(e["id"]))
+		receipts["rocket_piece_" + str(pieces[site])] = true
+	assert_eq(receipts.size(), 5)
+	assert_eq(HubPlan.rocket_fittings(receipts), PackedStringArray(["plates", "chart", "cell", "thrusters", "fuel"]))
 
 
 func test_card_reasons_and_story_steps_stay_on_verdance() -> void:
-	pending("[missions] Lucas, 8 Dec: the bases hold the rocket's pieces (the failed-rocket story), not only signal; this one-planet text check is retired")
-	return
-	var gr: Dictionary = Economy.read_json("res://data/story_reasons.json")["goal_reasons"]
-	for k: String in gr["by_id"]:
-		if Homeward.goal_hidden(k):
-			continue
-		_clean(str(gr["by_id"][k]), "reason %s" % k, BASE_WORD_BANNED)
-		assert_true(str(gr["by_id"][k]).split(" ").size() <= 12, "reason %s is one short line" % k)
-	for k: String in gr["by_prefix"]:
-		_clean(str(gr["by_prefix"][k]), "reason %s" % k, BASE_WORD_BANNED)
-	for o: Dictionary in Economy.read_json("res://data/objectives.json")["objectives"]:
+	var steps: Array = Economy.read_json("res://data/objectives.json")["objectives"]
+	assert_false(steps.is_empty())
+	for o: Dictionary in steps:
 		var all: String = "%s | %s | %s" % [o.get("text", ""), o.get("desc", ""), " ".join(o.get("lines", []))]
 		_clean(all, "step %s" % o["id"], (["seed vault"] as Array[String]) + BASE_WORD_BANNED)
 	var g := Goals.new()
 	autofree(g)
+	var previous := PlanetCfg.current
+	PlanetCfg.current = "verdance"
 	g.load_chain()
+	PlanetCfg.current = previous
+	var local: Array[String] = []
 	for d: Dictionary in g.chain:
-		if str(d["id"]).begins_with("hub_") or str(d["id"]).begins_with("rocket_tier_"):
-			_clean("%s | %s" % [d.get("text", ""), Objectives.goal_reason(d)], "goal %s" % d["id"], BASE_WORD_BANNED)
+		var id := str(d["id"])
+		assert_false(id in ["home_drive_5", "home_land_1"], id + " leads to a closed planet")
+		if id.begins_with("hub_") or id.begins_with("rocket_tier_"):
+			var reason := Objectives.goal_reason(d)
+			assert_ne(reason.strip_edges(), "", id)
+			_clean("%s | %s" % [d.get("text", ""), reason], "goal %s" % id, BASE_WORD_BANNED)
+			local.append(id)
+	assert_has(local, "hub_wake_6")
+	assert_has(local, "rocket_tier_3")
 
 
 func test_with_the_planets_open_everything_is_back() -> void:
 	GameState.flags = {"songs": {"found": [], "first_cd": false}}
-	Tunes.file_override = {"sunbaked": true, "strip_mine_shuffle": true, "tradewinds": true}
+	Tunes.file_override = {"dune_caravan": true, "strip_mine_shuffle": true, "tradewinds": true}
 	var closed: Array = [Codex.total(), Codex.categories().size(), Museum.exhibits().size(), Tunes.listed().size(),
 		Tunes.listed_artists().size(), Research.shown_ids().size(), Codex.curiosities().size(), Achievements.shown_defs().size()]
 	_open_planets()
@@ -262,10 +266,10 @@ func test_with_the_planets_open_everything_is_back() -> void:
 	assert_eq(Museum.exhibits().size(), (Museum.cfg()["exhibits"] as Array).size())
 	assert_eq(Tunes.listed(), Tunes.available())
 	assert_eq(Tunes.listed_artists().size(), Tunes.artists().size())
-	assert_eq(Tunes.where_found("sunbaked"), "verdance", "it lies by the start pad with the planets open too")
-	assert_eq(Tunes.credit("sunbaked"), "by Two Suns Tango Orchestra, from Ochre")
+	assert_eq(Tunes.where_found("dune_caravan"), "verdance", "it lies by the start pad with the planets open too")
+	assert_eq(Tunes.credit("dune_caravan"), "by Two Suns Tango Orchestra, from Ochre")
 	assert_eq(Research.shown_ids(), Research.ids())
-	assert_eq(Research.reason("observatory"), Research.reason("observatory"))
+	assert_eq(Research.reason("observatory"), "Needs Swarm Sync")
 	assert_eq(Codex.curiosities().size(), Codex.egg_defs().size())
 	assert_true("museum_complete" in Achievements.shown_defs().map(func(a: Dictionary) -> String: return str(a["id"])))
 	var open: Array = [Codex.total(), Codex.categories().size(), Museum.exhibits().size(), Tunes.listed().size(),

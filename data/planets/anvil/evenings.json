@@ -1,0 +1,41 @@
+{
+  "_doc": "Anvil at half clean (docs/EVENINGS.md). Four guests leave the middle open for Lumi. Each [x, z, yaw in degrees] is local to the yard. Try the apron between the machines first, then the level strip beyond the slag if the yard is full. TownEvenings checks loose rocks, obstructions and a way out before saving the spot.",
+  "script": "res://planet/planets/anvil/evenings.gd",
+  "party_at": 0.5,
+  "robots": [4, 4, 4, 4],
+  "flags": ["#f4ddab", "#f8b141", "#389e99", "#b94528", "#608cb4"],
+  "towns": {
+    "stillwater": {
+      "act": "catch", "hats": "lifebuoy",
+      "at": [[1.6, 7.2, -106], [0, 4.75, 160], [1, 6.25, -171], [-1, 6.25, 141], [0, 9.25, 180], [-54.2, -37.6, 55]],
+      "call": "The crew at Stillwater Towers put a line in basin two. Something's pulling.",
+      "prompt": "E   Reel it in",
+      "juno": "I know that fish. That's my soup spoon.",
+      "caption": "Basin two. First catch."
+    },
+    "raincatch": {
+      "act": "umbrellas",
+      "at": [[-1, 6.5, 141], [0, 7.25, 115], [-1.25, 8.5, 122], [0.5, 9.25, 168], [1, 7.25, -127], [11.3, -65, -10]],
+      "call": "The umbrella dance at Raincatch starts on your signal.",
+      "prompt": "E   Give the signal",
+      "juno": "One of them has it upside down. I think he's hoping for a drink.",
+      "caption": "Raincatch. One vote for rain."
+    },
+    "roundhouse_end": {
+      "act": "eggs", "hats": "helmet",
+      "at": [[1, 7.25, -127], [0.75, 8.75, 130], [1.25, 10, -178], [0, 8, -140], [-1.5, 9, 126], [-6.7, 65.7, 174]],
+      "call": "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?",
+      "prompt": "E   Flip the eggs",
+      "juno": "The recipe says to flip them. It doesn't say how high.",
+      "caption": "Two eggs. Both caught."
+    },
+    "pipe_orchard": {
+      "act": "bird", "hats": "flower",
+      "at": [[-2.25, 8.75, -159], [1.25, 4.75, -100], [1.25, 6, -168], [0.75, 8.25, -145], [-1.75, 8.5, -177], [64.3, -14.8, -77]],
+      "call": "The crew made a clockwork bird at Pipe Orchard. They saved the first turn of the key for you.",
+      "prompt": "E   Wind up the bird",
+      "juno": "He practised that bow all afternoon.",
+      "caption": "Pipe Orchard. Encore!"
+    }
+  }
+}

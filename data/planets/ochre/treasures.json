@@ -1,5 +1,5 @@
 {
-  "_doc": "What people left at Ochre's later bases, one thing at each of sites 3 to 7 (Sam's three at sites 0 to 2 are in data/treasures.json). Same fields as there; owner = whose it was, for the label. kind = the model (story/things/ochre.gd). Text is English data; tr() at display.",
+  "_doc": "What people left at Ochre's bases: one thing at each of sites 3 to 7, then one more at every site (Sam's three at sites 0 to 2 are in data/treasures.json). Same fields as there; owner = whose it was, for the label. kind = the model (story/things/ochre.gd, ochre_more.gd). near = [x, z] metres from the pad: the corner it is looked for in first. lumi or juno = what Lumi thinks or Juno says when it is picked up. New ones go at the end: the order is part of where a new game hides them. The spare bolt at site 1 uses trinkets_a.gd and appears after the story. Text is English data; tr() at display.",
   "treasures": [
     {
       "id": "peach_windmill",
@@ -55,6 +55,124 @@
       "name": "Rain Gauge",
       "note": "Eleven years of nothing, then four drops. I drew a line so they'd believe me.",
       "hint": "Under the trash at Sun-Glass Flats."
+    },
+    {
+      "id": "true_weight",
+      "site": 0,
+      "kind": "true_weight",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [4, -36],
+      "owner": "The weighbridge clerk",
+      "name": "True Weight",
+      "note": "Every morning I put this on the big scale first. In twenty years the two of them never argued.",
+      "juno": "It weighs exactly what it says on it. I find that restful.",
+      "hint": "Under the trash near Old Haul Depot."
+    },
+    {
+      "id": "seat_cushion",
+      "site": 1,
+      "kind": "seat_cushion",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [72, 0],
+      "owner": "The wheel's driver",
+      "name": "Digger Driver's Cushion",
+      "note": "Nineteen years on this cushion. The wheel dug and the cushion did the hard part.",
+      "lumi": "There are patches on the patches. Nobody would throw this away.",
+      "hint": "Under the trash at the Fallen Wheel."
+    },
+    {
+      "id": "patched_can",
+      "site": 2,
+      "kind": "patched_can",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [-34, 64],
+      "owner": "The dome's gardener",
+      "name": "Patched Watering Can",
+      "note": "I mended it three times. It still waters my left boot first, then the beans.",
+      "juno": "It has more patches than can. Somebody loved those beans.",
+      "hint": "Under the trash at Spring Terraces."
+    },
+    {
+      "id": "bench_shell",
+      "site": 3,
+      "kind": "bench_shell",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [20, -70],
+      "owner": "A drill hand",
+      "name": "Shell from the Pit Wall",
+      "note": "Came out of the rock forty metres down. So there was water here once. I ate my lunch at the beach.",
+      "lumi": "Water was here first. That is good to know.",
+      "hint": "Under the trash at Bench Cut."
+    },
+    {
+      "id": "two_sun_dial",
+      "site": 4,
+      "kind": "two_sun_dial",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [52, -58],
+      "owner": "The mirror fitter",
+      "name": "Sundial for Two Suns",
+      "note": "Two suns, two shadows, two times. When they lie on top of each other, it is lunch.",
+      "juno": "One shadow says noon. The other one would like to talk about it.",
+      "hint": "Under the trash at Mirror Field."
+    },
+    {
+      "id": "lizard_dish",
+      "site": 5,
+      "kind": "lizard_dish",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [-50, -48],
+      "owner": "A tanker driver",
+      "name": "Lizard's First Dish",
+      "note": "The small one under the bumper drank from this. Then it grew, and moved on to the washing up bowl.",
+      "juno": "Look, tiny claw marks on the rim. It was in a hurry to have breakfast.",
+      "hint": "Under the trash at Truck Stop OH-7."
+    },
+    {
+      "id": "pour_marbles",
+      "site": 6,
+      "kind": "pour_marbles",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [0, 70],
+      "owner": "A ladle hand",
+      "name": "Marbles from the Pour",
+      "note": "A few drops of every pour land round. I kept the best ones for my girls. They always count them.",
+      "lumi": "One for each time somebody thought of home.",
+      "hint": "Under the trash at Slag Dunes."
+    },
+    {
+      "id": "glass_boat",
+      "site": 7,
+      "kind": "glass_boat",
+      "reveal": "clean",
+      "max_m": 90.0,
+      "near": [-64, 31],
+      "owner": "A glass cutter",
+      "name": "Boat for a Glass Sea",
+      "note": "From the mast the flats look like water. So I built a boat, in case.",
+      "lumi": "It has never been wet. It still looks ready.",
+      "hint": "Under the trash at Sun-Glass Flats."
+    },
+    {
+      "id": "wheel_spare_bolt",
+      "site": 1,
+      "kind": "golden_bolt",
+      "after_story": true,
+      "reveal": "clean",
+      "max_m": 100.0,
+      "near": [42, 64],
+      "owner": "The little digger's builder",
+      "name": "Spare Digger Bolt",
+      "note": "Too small for the big digger. Too big for the little one. I've started drawing a third.",
+      "lumi": "I could drive the middle one.",
+      "hint": "After Ochre's story, look in the sand at the Fallen Wheel."
     }
   ]
 }

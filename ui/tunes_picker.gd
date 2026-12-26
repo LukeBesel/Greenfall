@@ -215,8 +215,6 @@ func _ready() -> void:
 		var dir := -1 if arrow == _page_left else 1
 		arrow.draw.connect(func() -> void:
 			arrow.draw_polyline(PackedVector2Array([Vector2(18-dir*4,44),Vector2(18+dir*4,54),Vector2(18-dir*4,64)]),TEXT,2.1,true))
-	_page_left.accessibility_name = tr("Previous")
-	_page_right.accessibility_name = tr("Next")
 	_root.visible = false
 	set_process(false)
 	if DevHooks.has("show-records"):
@@ -237,7 +235,6 @@ func _build_volume() -> void:
 	_volume.min_value = 0
 	_volume.max_value = 100
 	_volume.step = 1
-	_volume.accessibility_name = tr("Music volume")
 	_volume.add_theme_stylebox_override("slider",UITheme.box(Color(ICE,0.2),Color.TRANSPARENT,0,3,2))
 	for style in ["grabber_area","grabber_area_highlight"]:
 		_volume.add_theme_stylebox_override(style,UITheme.box(ICE,Color.TRANSPARENT,0,3,2))
@@ -253,7 +250,7 @@ func _build_volume() -> void:
 		dot.gradient.offsets = PackedFloat32Array([0,0.59,0.72,1])
 		dot.gradient.colors = PackedColorArray([Color.WHITE,Color.WHITE,ICE,Color(ICE,0)])
 	_volume.value_changed.connect(func(level: float) -> void:
-		Settings.music_volume = level/100.0
+		Settings.songs_volume = level/100.0
 		Audio.apply_volumes()
 		_level.text = "%d%%" % int(level)
 		_save_volume = true)
@@ -299,10 +296,10 @@ func _scroll_by(step: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and event.is_action_pressed(JunoHub.ACTION) and not event.is_echo():
+	if is_open and MenuNav.opener(event, JunoHub.ACTION) and not event.is_echo():
 		close()
 		get_viewport().set_input_as_handled()
-	elif is_open and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+	elif is_open and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 		if not _armed.is_empty():
 			_disarm()
 		else:
@@ -350,9 +347,15 @@ func open() -> void:
 	_count.position.x = 1059 if _hint.visible else 1108
 	_close_tip()
 	_hint.accessibility_name = tr("Close")
+	# With the other words here: set once when the game was built, they stayed in the language of that moment.
+	_page_left.accessibility_name = tr("Previous")
+	_page_right.accessibility_name = tr("Next")
+	_volume.accessibility_name = tr("Music volume")
+	_fits[0].text = tr("Forward")
+	_fits[1].text = tr("Backward")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
-	_volume.set_value_no_signal(roundf(Settings.music_volume*100))
-	_level.text = "%d%%" % roundi(Settings.music_volume*100)
+	_volume.set_value_no_signal(roundf(Settings.songs_volume*100))
+	_level.text = "%d%%" % roundi(Settings.songs_volume*100)
 	var modes := [tr("Random songs"), tr("Shuffle"), tr("Stop the music")]
 	for i in modes.size():
 		var command: Button = _modes.values()[i]
@@ -390,7 +393,8 @@ func open() -> void:
 
 
 func _close_tip() -> void:
-	_hint.tooltip_text = (tr("%s  close") if Settings.last_input_pad else tr("%s / Esc  close")) % Settings.glyph(JunoHub.ACTION)
+	_hint.tooltip_text = tr("%s  close") % Settings.glyph(MenuNav.close_key(JunoHub.ACTION)) if Settings.last_input_pad \
+		else tr("%s / Esc  close") % Settings.glyph(JunoHub.ACTION)
 
 
 func close() -> void:
@@ -402,9 +406,7 @@ func close() -> void:
 	_hero.sleep()
 	_clear_items()
 	set_process(false)
-	if _save_volume:
-		Settings.save_settings()
-		_save_volume = false
+	_flush_volume()
 	EventBus.ui_modal_changed.emit(false)
 	if world and world.has_method("_on_modal_closed"):
 		world._on_modal_closed()
@@ -416,7 +418,20 @@ func _restore_guide() -> void:
 	_shoulder = null
 
 
+## Keep dragging cheap. The window or the scene can close with Music still open.
+func _flush_volume() -> void:
+	if _save_volume:
+		_save_volume = false
+		Settings.save_settings()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_flush_volume()
+
+
 func _exit_tree() -> void:
+	_flush_volume()
 	_restore_guide()
 
 
@@ -501,7 +516,7 @@ func _choose(broken: bool) -> void:
 		_focus_later.call_deferred(focus)
 	else:
 		_empty.show()
-		_empty.text = tr("Find scratched CDs in the trash. Each has one play left.") if broken else tr("Find a CD")
+		_empty.text = tr("Find scratched CDs in the trash. Each has one play left.") if broken else tr("You find new CDs under the trash as you clean.")
 		_where.text = tr("A scratched CD breaks after one play.") if broken else ""
 		_where.add_theme_color_override("font_color",AMBER)
 		_heading.text = tr("Scratched").to_upper() if broken else tr("Collection").to_upper()
@@ -524,6 +539,9 @@ func _cell(item: Button, preview: Callable, choose: Callable) -> void:
 
 
 func _focus_later(b: Button) -> void:
+	# A case row can be pressed before its tab's deferred focus runs.
+	if not _armed.is_empty():
+		return
 	if is_open and is_instance_valid(b) and b.is_inside_tree() and b.is_visible_in_tree():
 		# A tap can arrive before the deferred initial focus. Keep the new
 		# selection so the cap editor and its field don't disappear on touch.
@@ -589,7 +607,7 @@ func _preview(id: String) -> void:
 		_where.text = tr("A scratched CD breaks after one play.")
 	elif blocked:
 		_where.text = ExtrasCdList.access_hint()
-	elif id == Tunes.radio_disc() and not Tunes.is_found(id):
+	elif id == Tunes.radio_disc() and not Tunes.radio_open():
 		_where.text = tr("Somebody left this CD in the radio.")
 	elif Tunes.is_secret(id):
 		_where.text = Tunes.secret_source(id)
@@ -774,7 +792,7 @@ func _build_styles() -> void:
 	_options.add_theme_constant_override("separation",8)
 	_look.add_child(_options)
 	for side in [false,true]:
-		var b := _button(990 if not side else 1103,353,109,39,tr("Backward") if side else tr("Forward"),_fit_cap.bind(side))
+		var b := _button(990 if not side else 1103,353,109,39,"",_fit_cap.bind(side))
 		_fits.append(b)
 
 

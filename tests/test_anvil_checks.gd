@@ -140,7 +140,10 @@ func test_an_optional_base_costs_a_few_minutes_of_income() -> void:
 	assert_between(float(a[7][1]), 16.0e6, 104.0e6, "base 9 costs one or two minutes of that")
 	for i: int in range(7, a.size()):
 		var step: float = float(a[i][1]) / float(a[i - 1][1])
-		if i > 7:
+		if i == 8:
+			# One big step: with a price of 110M here the wallet held 8 to 20 times each later price.
+			assert_between(step, 15.0, 25.0, "base 10 is where the late prices begin")
+		elif i > 8:
 			assert_between(step, growth, growth * 1.25, "base %d costs %.2f times base %d in Ingots" % [i + 2, step, i + 1])
 		assert_between(float(a[i][2]), 200.0, 400.0, "base %d asks for a few minutes of Parts" % (i + 2))
 

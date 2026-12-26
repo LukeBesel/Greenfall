@@ -24,6 +24,7 @@ var token: int = 0
 var shell: Dictionary = {}
 ## The hub dict the garden belongs to (GameState.world on the globe, at take()).
 var home: Dictionary = {}
+var key: String = "garden"
 ## The garden dict, set by build(); read on the main thread only after the task has completed.
 var result: Variant = null
 
@@ -81,15 +82,10 @@ func build() -> Dictionary:
 		raw.resize(sp.size())
 		for k: int in sp.size():
 			raw[k] = sp[k] + 1
-		out[str(_keys[i])] = [Marshalls.raw_to_base64(raw), Marshalls.raw_to_base64(_st.slice(start, stop)),
-			Marshalls.raw_to_base64(_wa.slice(start, stop).to_byte_array()),
-			Marshalls.raw_to_base64(_pr.slice(start, stop).to_byte_array())]
+		out[str(_keys[i])] = Garden.row(raw, _st.slice(start, stop), _wa.slice(start, stop), _pr.slice(start, stop))
 	for i: int in _saved_keys.size():  # planted cells this run never came near: keep them
 		var e: Array = _saved_vals[i]
-		var row: Array = [Marshalls.raw_to_base64(e[0]), Marshalls.raw_to_base64(e[1]), Marshalls.raw_to_base64((e[2] as PackedFloat32Array).to_byte_array())]
-		if e.size() > 3:
-			row.append(Marshalls.raw_to_base64((e[3] as PackedFloat32Array).to_byte_array()))
-		out[str(_saved_keys[i])] = row
+		out[str(_saved_keys[i])] = Garden.row(e[0], e[1], e[2], e[3] if e.size() > 3 else PackedFloat32Array())
 	var r: Dictionary = {"cells": out}
 	if _sowing != null:
 		r["sowing"] = _sowing
@@ -106,41 +102,41 @@ static func finish(d: Dictionary, jobs: Array) -> void:
 	for j: GardenSaveJob in jobs:
 		j.build()
 		by_token[j.token] = j
+	for at: Array in _places(d):
+		var gd: Variant = (at[0] as Dictionary).get(at[1])
+		if gd is Dictionary and (gd as Dictionary).has(MARK):
+			var j: GardenSaveJob = by_token.get(int(gd[MARK]))
+			if j != null:
+				at[0][at[1]] = j.result
+
+
+## Every [dictionary, key] of a save where a shell can stand: each hub's garden, the globe's hex levels.
+static func _places(d: Dictionary) -> Array:
 	var hubs: Array = []
 	if d.get("world") is Dictionary:
 		hubs.append(d["world"])
 	if d.get("districts") is Dictionary:
 		hubs.append_array((d["districts"] as Dictionary).values())
+	var out: Array = []
 	var o: Variant = d.get("orbit")
-	if o is Dictionary and (o as Dictionary).get("hub_worlds") is Dictionary:
-		hubs.append_array((o["hub_worlds"] as Dictionary).values())
+	if o is Dictionary:
+		if (o as Dictionary).get("hub_worlds") is Dictionary:
+			hubs.append_array((o["hub_worlds"] as Dictionary).values())
+		out.append([o, "hex_levels"])
 	for h: Variant in hubs:
-		if not h is Dictionary:
-			continue
-		var gd: Variant = (h as Dictionary).get("garden")
-		if gd is Dictionary and (gd as Dictionary).has(MARK):
-			var j: GardenSaveJob = by_token.get(int(gd[MARK]))
-			if j != null:
-				h["garden"] = j.result
+		if h is Dictionary:
+			out.append([h, "garden"])
+	return out
 
 
 ## [X015] write_dict's guard (SaveManager now writes with json_bytes, not one JSON text, so the
 ## guard looks where finish() splices instead of searching the text): true while any hub dict
 ## of d still holds a shell.
 static func holds_shell(d: Dictionary) -> bool:
-	var hubs: Array = []
-	if d.get("world") is Dictionary:
-		hubs.append(d["world"])
-	if d.get("districts") is Dictionary:
-		hubs.append_array((d["districts"] as Dictionary).values())
-	var o: Variant = d.get("orbit")
-	if o is Dictionary and (o as Dictionary).get("hub_worlds") is Dictionary:
-		hubs.append_array((o["hub_worlds"] as Dictionary).values())
-	for h: Variant in hubs:
-		if h is Dictionary:
-			var gd: Variant = (h as Dictionary).get("garden")
-			if gd is Dictionary and (gd as Dictionary).has(MARK):
-				return true
+	for at: Array in _places(d):
+		var gd: Variant = (at[0] as Dictionary).get(at[1])
+		if gd is Dictionary and (gd as Dictionary).has(MARK):
+			return true
 	return false
 
 
@@ -150,5 +146,5 @@ static func holds_shell(d: Dictionary) -> bool:
 func land() -> void:
 	if result == null:
 		build()
-	if is_same(home.get("garden"), shell):
-		home["garden"] = result
+	if is_same(home.get(key), shell):
+		home[key] = result

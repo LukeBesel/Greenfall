@@ -3,17 +3,13 @@
   "cost_growth": 1.35,
   "parts_growth": 1.2,
   "_doc_arrival": "The best fleet upgrade levels earned for these starter robots travel forward on first arrival. Each destination caps levels per upgrade and leaves at least one level to buy locally. No robot types, Mk tiers or research unlocks travel this way.",
-  "arrival_upgrades": {
-    "robots": ["scoopie", "haulbug"],
-    "levels": {"ochre": 1, "tidewell": 2, "rime": 3, "anvil": 4}
-  },
   "types": [
     {
       "id": "scoopie",
       "requires_research": "salvage_logic",
       "name": "Scoopie",
       "role": "clean",
-      "desc": "A small cleaner. It picks up the trash in a hex and leaves bales.",
+      "desc": "Picks up trash and makes bales. You can carry them to the scale.",
       "recipe": [
         "chassis",
         "locomotion",
@@ -76,7 +72,7 @@
       "requires_research": "haul_rig",
       "name": "Haul Bug",
       "role": "haul",
-      "desc": "A fork cart. It carries bales to the scale.",
+      "desc": "Carries the crew's bales to the scale. It can pick up yours from the ground, too.",
       "recipe": [
         "chassis",
         "locomotion",

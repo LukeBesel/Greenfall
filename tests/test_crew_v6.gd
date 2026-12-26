@@ -182,7 +182,7 @@ func test_every_state_has_a_short_line_and_a_reason() -> void:
 		assert_true(CrewTalk.IDLE_LINE.has(why), "idle reason '%s' has a line" % why)
 		assert_lt(str(CrewTalk.IDLE_LINE[why]).length(), 50, "and it is short")
 	for st: int in [CrewTalk.WORK, CrewTalk.MOVE, CrewTalk.CARRY, CrewTalk.IDLE, CrewTalk.HELP, CrewTalk.HELLO]:
-		assert_eq(BotBadge.look(st, "clean").size(), 3)
+		assert_eq(BotBadge.look(st, "clean").size(), 2)
 	assert_eq(str(BotBadge.look(CrewTalk.HELP, "clean")[1]), "!")
 	assert_ne(BotBadge.look(CrewTalk.WORK, "clean")[0], BotBadge.look(CrewTalk.WORK, "haul")[0], "jobs differ by colour")
 
@@ -1369,6 +1369,13 @@ func test_a_robot_with_the_hiccups_waits_for_lumi_and_then_works_again() -> void
 	assert_lt(crew.unit_dir(u).angle_to(at) * _g.radius_m, 0.5, "it stands still")
 	ev._process(0.1)
 	ev._update_active(0.1)
+	var rv: RobotVisual = (u["bot"] as SphereBot).visual as RobotVisual
+	if rv != null:  # on Rime the diamond stood in the "!": the snow lifts the robot and its sign
+		var flat: float = float(ev.active["over_m"]) - rv._floor_up
+		rv._floor_up = 0.4
+		ev._place_hiccup()
+		assert_almost_eq(float(ev.active["over_m"]), flat + 0.4, 0.001, "the diamond goes up with the snow")
+		rv._floor_up = 0.0
 	(w["lumi"] as Node3D).global_position = ev.active["pos"]
 	assert_false(world.interactables.nearest(ev.active["pos"]).is_empty(), "Lumi can help it there")
 	var parts: float = GameState.get_currency("parts").to_float()

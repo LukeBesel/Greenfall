@@ -115,7 +115,9 @@ var _wreck_smoke: CPUParticles3D
 static func _load() -> void:
 	if not _parts.is_empty():
 		return
-	var scene: PackedScene = load(MODEL_PATH)
+	# Not load(): while fetch() has it on a thread, that would wait without serving the renderer, which the
+	# thread may be waiting for (BuildBudget.files_in).
+	var scene: PackedScene = FileLine.take(MODEL_PATH)
 	if scene != null:
 		var inst: Node = scene.instantiate()
 		for n: Node in inst.find_children("*", "MeshInstance3D", true, false):
@@ -124,6 +126,16 @@ static func _load() -> void:
 		inst.free()
 	_pts = Economy.read_json(POINTS_PATH)
 	_subs = _pts.get("subs", {})
+
+
+## In play, before the first ship is built (RobotsAhead): its file is read on a thread of its own, not in
+## the ship's frame. A ship that is built meanwhile takes the file over (_load).
+static func fetch() -> void:
+	if not _parts.is_empty() or not FileLine.ask(MODEL_PATH):
+		return
+	while FileLine.busy(MODEL_PATH):
+		await (Engine.get_main_loop() as SceneTree).process_frame
+	_load()
 
 
 static func points() -> Dictionary:
@@ -800,7 +812,8 @@ func _process(delta: float) -> void:
 		_face.set_shader_parameter("blink", _blink_v)
 		_face.set_shader_parameter("energy", 1.6 + _wake * 1.4 + _charge * 3.0)
 	if _lamp:
-		_lamp.emission_energy_multiplier = 7.0 if fmod(_t, lerpf(2.6, 1.3, _wake)) < 0.12 else lerpf(0.5, 1.6, _wake)
+		var lit: bool = fmod(_t, lerpf(2.6, 1.3, _wake)) < 0.12 and not Settings.calm_light()
+		_lamp.emission_energy_multiplier = 7.0 if lit else lerpf(0.5, 1.6, _wake)
 	var pulse: float = lerpf(0.45, 1.0, _wake) + _charge * (1.0 + 0.6 * sin(_t * (8.0 + 20.0 * _charge)))
 	for m: StandardMaterial3D in _glow_mats:
 		m.emission_energy_multiplier = float(m.get_meta("base")) * pulse

@@ -32,7 +32,7 @@ static func clear_position(at: Vector2, frame: Rect2, panels: Array[Rect2]) -> V
 	var covered := false
 	for panel: Rect2 in panels:
 		if panel.has_area():
-			var area := panel.grow(EDGE_INSET)
+			var area := panel.grow(EDGE_INSET * ReadableUI.drawn())
 			blocked.append(area)
 			covered = covered or area.has_point(at)
 	if not covered:
@@ -71,7 +71,8 @@ func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: floa
 	if caption != _distance:
 		_distance = caption
 		queue_redraw()
-	var rect := get_viewport().get_visible_rect().grow(-EDGE_INSET)
+	var grow := ReadableUI.drawn()  # HUD size and Text size: the badge and its number grow as one
+	var rect := get_viewport().get_visible_rect().grow(-EDGE_INSET * grow)
 	var panels: Array[Rect2] = []
 	if hud:
 		panels = hud.guide_panels()
@@ -94,9 +95,9 @@ func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: floa
 		return
 	edge.hide()
 	if not _distance.is_empty():
-		rect = rect.grow(-14.0)
+		rect = rect.grow(-14.0 * grow)
 		for i in panels.size():
-			panels[i] = panels[i].grow(14.0)
+			panels[i] = panels[i].grow(14.0 * grow)
 		at = at.clamp(rect.position, rect.end)
 	at = clear_position(at, rect, panels)
 	if not at.is_finite():
@@ -105,7 +106,7 @@ func track(cam: Camera3D, point: Vector3, bench: bool, alpha: float, swell: floa
 	show()
 	position = at
 	modulate.a = alpha
-	scale = Vector2.ONE * (1.0 + 0.12 * swell)
+	scale = Vector2.ONE * (1.0 + 0.12 * swell) * grow
 	if bench != _bench:
 		_bench = bench
 		queue_redraw()
@@ -129,13 +130,14 @@ static func draw_distance(item: CanvasItem, font: Font, caption: String) -> void
 
 ## A hollow diamond distinguishes a side signal from the solid mission badge
 ## and the player's flag, even when they share a colour.
-static func draw_signal(item: CanvasItem, at: Vector2, tint: Color) -> void:
-	var rim := PackedVector2Array([at + Vector2.UP * 10, at + Vector2.RIGHT * 10,
-		at + Vector2.DOWN * 10, at + Vector2.LEFT * 10, at + Vector2.UP * 10])
+static func draw_signal(item: CanvasItem, at: Vector2, tint: Color, grow := 1.0) -> void:
+	var r := 10.0 * grow
+	var rim := PackedVector2Array([at + Vector2.UP * r, at + Vector2.RIGHT * r,
+		at + Vector2.DOWN * r, at + Vector2.LEFT * r, at + Vector2.UP * r])
 	item.draw_colored_polygon(rim.slice(0, 4), Color(INK, 0.78))
-	item.draw_polyline(rim, INK, 4.0, true)
-	item.draw_polyline(rim, tint, 1.8, true)
-	item.draw_circle(at, 2.5, tint, true, -1, true)
+	item.draw_polyline(rim, INK, 4.0 * grow, true)
+	item.draw_polyline(rim, tint, 1.8 * grow, true)
+	item.draw_circle(at, 2.5 * grow, tint, true, -1, true)
 
 
 static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void:
@@ -167,11 +169,14 @@ static func draw_badge(item: CanvasItem, bench: bool, stem: bool = true) -> void
 
 
 ## Use a free stretch of the top edge. The mission, wallet and events have priority.
+## The strip is drawn ReadableUI.drawn() times larger from its middle; the sizes below are at 1.
 static func home_slot(view: Rect2, avoid: Array[Rect2]) -> Vector2:
+	var grow := ReadableUI.drawn()
+	var side := view.size.x * 0.5 - 76.0 * grow
 	for y: float in [36.0, 82.0, 128.0]:
-		for shift: float in [0.0, -140.0, 140.0, -280.0, 280.0, 76.0 - view.size.x * 0.5, view.size.x * 0.5 - 76.0]:
-			var at := Vector2(view.get_center().x + shift, view.position.y + y)
-			var box := Rect2(at - Vector2(68, 22), Vector2(136, 44))
+		for shift: float in [0.0, -140.0 * grow, 140.0 * grow, -280.0 * grow, 280.0 * grow, -side, side]:
+			var at := Vector2(view.get_center().x + shift, view.position.y + y * grow)
+			var box := strip_box(at)
 			if not view.encloses(box):
 				continue
 			var clear := true
@@ -188,11 +193,17 @@ const COMPACT := Vector2(136, 44)
 const NAMED := Vector2(288, 44)
 
 
+## The strip's box on screen, centred on `at`.
+static func strip_box(at: Vector2, strip := COMPACT) -> Rect2:
+	var shown := strip * ReadableUI.drawn()
+	return Rect2(at - shown * 0.5, shown)
+
+
 ## Expand in place. A new event must never push a clear bearing off screen.
 static func route_size(at: Vector2, view: Rect2, avoid: Array[Rect2], font: Font, title: String) -> Vector2:
 	if title.is_empty() or font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x > 134:
 		return COMPACT
-	var box := Rect2(at - NAMED * 0.5, NAMED)
+	var box := strip_box(at, NAMED)
 	if not view.encloses(box):
 		return COMPACT
 	for panel: Rect2 in avoid:
@@ -256,14 +267,15 @@ class Navigator extends Control:
 	const RANGE_M := 55.0
 
 	static func slot(view: Rect2, avoid: Array[Rect2], with_pin := false) -> Rect2:
-		var depth := 106 if with_pin else 84
+		var grow := ReadableUI.drawn()  # the tape is drawn this much larger; its own size is the slot's divided by it
+		var depth := (106.0 if with_pin else 84.0) * grow
 		var middle := view.get_center().x
-		var half := minf(310.0, view.size.x * 0.31)
+		var half := minf(310.0 * grow, view.size.x * 0.31)
 		var top := view.position.y + 6.0
 		for panel: Rect2 in avoid:
 			if panel.has_area() and panel.end.y > top and panel.position.y < top + depth:
 				half = minf(half, maxf(panel.position.x - middle, middle - panel.end.x) - 8.0)
-		if half < 92 or view.size.y < depth + 6:
+		if half < 92.0 * grow or view.size.y < depth + 6:
 			return Rect2()
 		return Rect2(middle - half, top, half * 2, depth)
 
@@ -408,6 +420,8 @@ class Navigator extends Control:
 	func _draw_contacts(font: Font, occupied: Array[Rect2]) -> void:
 		var drawn := 0
 		var dots := Dots.new()
+		var shapes: bool = Settings.show_shapes()  # each job's own mark instead of a coloured dot
+		var marks: Array[Dictionary] = []
 		for group: Dictionary in groups():
 			var tint := BotBadge.role_color(group.role)
 			for shift: float in [0.0, 17.0, -17.0, 34.0, -34.0]:
@@ -430,8 +444,11 @@ class Navigator extends Control:
 				if not clear:
 					continue
 				var dot := Vector2(x, 7 if group.n > 1 else 10)
-				dots.add(dot, 6, DARK)
-				dots.add(dot, 4, Color(tint, 1.0 - group.distance * 0.45))
+				dots.add(dot, 7.0 if shapes else 6.0, DARK)
+				if shapes:
+					marks.append({"role": group.role, "at": dot, "tint": Color(tint, 1.0 - group.distance * 0.45)})
+				else:
+					dots.add(dot, 4, Color(tint, 1.0 - group.distance * 0.45))
 				if group.n > 1:
 					_text(font, str(group.n), x, 23, 12, tint)
 				occupied.append(bounds)
@@ -440,6 +457,8 @@ class Navigator extends Control:
 			if drawn == 10:
 				break
 		dots.draw(self)
+		for mark: Dictionary in marks:
+			RoleMark.draw(self, mark.role, mark.at, 5.0, mark.tint)
 
 	## Soft-edged dots in one draw call, in the order they were added.
 	class Dots:

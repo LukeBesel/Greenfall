@@ -135,6 +135,8 @@ var _stall_stage: int = 0
 var _last_frame_us: int = 0
 var _build_frames: int = -1
 var _build_still: int = 0
+var _build_still_ms: int = 0  # when the build last moved
+const BUILD_STILL_S: float = 15.0
 const SLOW_FRAME_US := 125000  # below eight frames a second
 var _slow_draws := 0
 var _covered_view: Viewport
@@ -311,7 +313,7 @@ func blocks_shortcut(event: InputEvent) -> bool:
 	if not active or not event.is_pressed():
 		return false
 	for action: StringName in COVERED_ACTIONS:
-		if InputMap.has_action(action) and event.is_action_pressed(action):
+		if InputMap.has_action(action) and Settings.just_pressed(event, action):
 			return true
 	return false
 
@@ -322,6 +324,9 @@ func _input(event: InputEvent) -> void:
 
 
 func _status_text(stage: int) -> String:
+	# On a flight during the very first session too: that one is for the new planet, not for the first start.
+	if stage == 1 and ShaderPreheat.first_visit and (not flight_destination.is_empty() or not ShaderPreheat.first_time):
+		return tr("First visit, takes longer")
 	if not flight_destination.is_empty():
 		match stage:
 			0: return tr("Engines steady")
@@ -428,8 +433,8 @@ func _process(delta: float) -> void:
 				if _max_cpu_us > 100000:
 					print("[loader] a %.0f ms (cpu) frame; last build yield: %s" % [_max_cpu_us / 1000.0, BuildBudget.last_at])
 			_last_cpu_us = cpu
-	var real: float = delta / maxf(Engine.time_scale, 0.0001)  # [intro2] pacing in real seconds
-	real = minf(real, 0.1)
+	var whole: float = delta / maxf(Engine.time_scale, 0.0001)  # [intro2] pacing in real seconds
+	var real: float = minf(whole, 0.1)
 	_t += real
 	if not _fading_out and _alpha < 1.0:
 		_alpha = minf(1.0, _alpha + real / FADE_IN_S)
@@ -443,6 +448,7 @@ func _process(delta: float) -> void:
 			var st: int = ResourceLoader.load_threaded_get_status(_path, prog)
 			if prog.size() > 0:
 				target = maxf(target, 0.04 + 0.14 * float(prog[0]))
+			target = maxf(target, waiting((Time.get_ticks_msec() - _shown_ms) / 1000.0))  # not _t: it counts 0.1 s for a frame of 8 s
 			if st == ResourceLoader.THREAD_LOAD_LOADED and _alpha >= 1.0:
 				_stage = 2
 				target = maxf(target, 0.18)
@@ -467,12 +473,14 @@ func _process(delta: float) -> void:
 			_build_t0 = Time.get_ticks_msec()
 			_build_frames = -1
 			_build_still = 0
+			_build_still_ms = Time.get_ticks_msec()
 			var err: int = tree.change_scene_to_packed(ps) if ps else ERR_CANT_OPEN
 			if err != OK:
 				_load_failed(err)
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
+				_status.text = _status_text(1)  # it learns now whether this is a first visit
 			elif _scene_changed and get_tree().current_scene != null:
 				BuildBudget.end()
 				_stage = 3
@@ -509,7 +517,7 @@ func _process(delta: float) -> void:
 					print("[loader] longest frame by main-thread CPU time: %.0f ms (stage %s); longest build slice %.0f ms at %s" % [_max_cpu_us / 1000.0, ["idle", "load", "pre-build", "warm-up", "fade", "switch", "build"][_cpu_stage], BuildBudget.longest_cpu_us / 1000.0, BuildBudget.longest_cpu_at])
 		4:
 			_fade_out(real, frame_us)
-	shown = progress_step(shown, target, real)
+	shown = progress_step(shown, target, whole)
 	_update_lumi(minf(real, ANIM_DT_MAX))
 	if _vignette:
 		_vignette.progress = shown
@@ -600,20 +608,22 @@ func _handover_capture(delta: float) -> void:
 
 
 ## [leftovers] The new scene is still building across frames (scenes/slice.gd `building`). A
-## build coroutine stopped by a script error would never finish: after 60 loader frames with
-## no build frame, carry on with what exists.
+## build coroutine stopped by a script error would never finish: after BUILD_STILL_S and 60 loader
+## frames with no build frame, carry on with what exists. Sixty frames alone are one second: a
+## builder that waited longer lost its cover, and the screen stayed black until the planet stood.
 func _still_building() -> bool:
 	var sc: Node = get_tree().current_scene
 	if BuildBudget.current == null or sc.get("building") != true:
 		return false
 	if BuildBudget.current.frames == _build_frames:
 		_build_still += 1
-		if _build_still > 60:
+		if _build_still > 60 and Time.get_ticks_msec() - _build_still_ms > BUILD_STILL_S * 1000.0:
 			push_error("[loader] the scene stopped building; showing it as it is")
 			return false
 	else:
 		_build_frames = BuildBudget.current.frames
 		_build_still = 0
+		_build_still_ms = Time.get_ticks_msec()
 	return true
 
 
@@ -625,6 +635,12 @@ func _headless() -> bool:
 # --- [opening] The picture: Verdance from orbit at golden hour --------------------------------
 ## The planet, sun, haze, stars and the green spreading with progress are one shader on _sky;
 ## this canvas draws the words and Lumi sorting the trash along the bar.
+
+## The bar's place `t` seconds into the wait for the scene file, which reports nothing until it is in: a
+## first flight stood at 4% for 100 s. Ever slower, and short of where the next stage begins (18%).
+static func waiting(t: float) -> float:
+	return 0.04 + 0.13 * (1.0 - exp(-t / 45.0))
+
 
 ## Never advance past the actual work or retreat when a stage changes.
 ## Limit the distance covered in one rendered frame after a long build slice.
@@ -717,7 +733,7 @@ func _draw_bar() -> void:
 	var ss := flight_text_size(small_font, st, 15.0 * k, bw)
 	var sw: float = small_font.get_string_size(st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss).x
 	c.draw_string(small_font, Vector2((sz.x - sw) * 0.5 + 1.5 * k, by + 31.0 * k), st, HORIZONTAL_ALIGNMENT_LEFT, -1, ss, Color(CREAM, 0.8))
-	if ShaderPreheat.first_time:
+	if ShaderPreheat.first_time and flight_destination.is_empty():
 		var first := tr("The first start takes longer. After that it is quick.")
 		var fs := flight_text_size(small_font, first, 15.0 * k, sz.x * 0.9)
 		var fw: float = small_font.get_string_size(first, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x

@@ -240,7 +240,8 @@ func test_badge_specs_per_device() -> void:
 	assert_eq(str(PromptGlyph.spec_for("@look", false)["shape"]), "mouse")
 	assert_eq(PromptGlyph.move_keys(), "WASD")
 	assert_eq(str(PromptGlyph.spec_for("open_juno", true)["shape"]), "view")
-	assert_false(PromptGlyph.has_binding("pin_goal", true), "no pad button")
+	assert_true(PromptGlyph.has_binding("pin_goal", true), "X pins a price at the workbench")
+	assert_false(PromptGlyph.has_binding("photo_hide", true), "no pad button")
 	assert_true(PromptGlyph.has_binding("pin_goal", false))
 	var up := InputEventKey.new()
 	up.physical_keycode = KEY_UP

@@ -2,7 +2,7 @@ extends Node3D
 ## [anvil-finish] Plays Anvil's finish moment (finish_scene.gd) on its own, without the game world.
 ##   gf render --path . res://planet/planets/anvil/finish_preview.tscn -- --no-intro --quality=1 [flags]
 ## Flags:
-##   --finish-shots=/abs/PREFIX --finish-at=2,7,12,17,23,29   one still per listed second
+##   --finish-shots=/abs/PREFIX --finish-at=3,9,14,20,26,31   one still per listed second
 ##                              (PREFIX_02.0.png ...), each set with seek(); then quits
 ##   --finish-frames=/abs/DIR [--finish-every=N]   plays it once and saves every Nth frame as
 ##                              DIR/f_SSSSSS.jpg (hundredths of a second, tools/intro_sheet.py's
@@ -10,6 +10,8 @@ extends Node3D
 ##                              the machine; then quits
 ##   --finish-from=S            start S seconds in (frames run); --finish-loop: play again at the end
 ##   --finish-no-cast / --finish-no-caption        without Lumi and Juno / without the line
+##   --finish-worlds=V,O,T,R    how green the other four worlds are, 0..1 (default: this save's own)
+##   --finish-build-times       prints how long each piece of the set takes to build
 ##   --finish-settle=N          frames to draw before each still (default 6)
 ##   --finish-cam="x,y,z,lx,ly,lz,fov;..."  look-dev: the stills are taken from these cameras
 ##                              (site metres, one per listed second) instead of the film's own
@@ -25,6 +27,12 @@ func _ready() -> void:
 	var opts: Dictionary = {"cast": not DevHooks.has("finish-no-cast"), "caption": not DevHooks.has("finish-no-caption")}
 	if DevHooks.has("time"):
 		opts["hour"] = DevHooks.get_f("time", 0.4)
+	if DevHooks.has("finish-worlds"):
+		var said: PackedFloat64Array = DevHooks.get_s("finish-worlds", "").split_floats(",")
+		var worlds: Dictionary = {}
+		for i: int in mini(said.size(), 4):
+			worlds[["verdance", "ochre", "tidewell", "rime"][i]] = said[i]
+		opts["worlds"] = worlds
 	_scene = AnvilFinish.build(self, opts)
 	_scene.cue.connect(func(id: String, at: float) -> void: print("[anvil-finish] cue %.1f %s" % [at, id]))
 	_scene.finished.connect(_on_finished)
@@ -47,7 +55,7 @@ func _stills() -> void:
 	_scene.camera.current = true
 	var cams: PackedStringArray = DevHooks.get_s("finish-cam", "").split(";", false)
 	var n: int = 0
-	for s: String in DevHooks.get_s("finish-at", "2,7,12,17,23,29").split(","):
+	for s: String in DevHooks.get_s("finish-at", "3,9,14,20,26,31,36,44.5").split(","):
 		var at: float = float(s)
 		_scene.seek(at)
 		for i: int in settle:
@@ -82,7 +90,7 @@ func _on_finished() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "ui_cancel"):
 		_scene.skip()
-	elif event.is_action_pressed("ui_accept"):
+	elif Settings.just_pressed(event, "ui_accept"):
 		_scene.play()

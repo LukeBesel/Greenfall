@@ -108,16 +108,15 @@ func _row(i: int) -> Button:
 	return b
 
 
-## "1:20 h · 140 hexes · restored" / "Not visited yet" (pure given the record).
+## Give the translator the subject of “restored”. Here it is a planet, on the Ark Bridge a world.
 static func status_line(w: Dictionary, i: int) -> String:
 	var st: Dictionary = w.get("stats", {})
 	if st.is_empty():
 		return TranslationServer.translate("Home world") if i == 0 else TranslationServer.translate("Not visited yet")
-	var parts: Array[String] = [ArkBridge._hours(float(st.get("time_played", 0.0))),
-		TranslationServer.translate("%d hexes") % int(st.get("hexes_cleaned", 0))]
+	var values := [ArkBridge._hours(float(st.get("time_played", 0.0))), int(st.get("hexes_cleaned", 0))]
 	if bool(w.get("finale", false)):
-		parts.append(TranslationServer.translate("restored"))
-	return "  ·  ".join(parts)
+		return TranslationServer.translate("%s  ·  Hexes cleared: %d  ·  Planet restored") % values
+	return TranslationServer.translate("%s  ·  Hexes cleared: %d") % values
 
 
 ## Dev (shots): n visited worlds in the in-memory profile, the first two restored.
@@ -164,6 +163,6 @@ func close_picker() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed("ui_cancel"):
+	if visible and Settings.just_pressed(event, "ui_cancel"):
 		close_picker()
 		get_viewport().set_input_as_handled()

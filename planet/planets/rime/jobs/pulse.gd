@@ -138,6 +138,8 @@ static func wheel_play(knocks: int) -> float:
 
 func plan() -> Array:
 	var lie: Array = await _find_lie()
+	if lie.is_empty():
+		return []
 	state()["run"] = lie
 	var out: Array = []
 	for k: int in int(step["count"]):
@@ -174,7 +176,8 @@ func _find_lie() -> Array:
 					if cost < INF:
 						found.append([cost + away * 0.12, at, TAU * turn / 24.0, side])
 					if tries % 60 == 0:
-						await get_tree().process_frame
+						if not await _base_frame():
+							return []
 		if found.size() > 14:
 			break
 	found.sort_custom(func(p: Array, q: Array) -> bool: return p[0] < q[0])
@@ -184,7 +187,8 @@ func _find_lie() -> Array:
 		if _clear(_lie_xf(out), lie[3]):
 			print("[rime-jobs] pulse: run laid %.0f m from the old pipe, %.1f rough, %d places" % [at.distance_to(from), lie[0], found.size()])
 			return out
-		await get_tree().process_frame
+		if not await _base_frame():
+			return []
 	push_warning("[rime-jobs] pulse: no open ground for the run (%d places)" % found.size())
 	var at: Vector3 = ground(from + out_way * 24.0)
 	return [at.x, at.y, at.z, 0.0, 1.0] if found.is_empty() else [found[0][1].x, found[0][1].y, found[0][1].z, found[0][2], found[0][3]]
@@ -259,16 +263,22 @@ func lay_out() -> void:
 	_mat = Props.frost_mat()
 	_side_mat = Props.frost_mat()
 	_ways()
+	var home: RimeHubSite = base()
 	await _rooms()
+	if not _same_base(home):
+		return
 	_build_near()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_far()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_levers()
 	_build_plug()
 	_build_flange()
 	_build_collar()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_gate()
 	_build_jacks()
 	_build_end()
@@ -284,6 +294,12 @@ func lay_out() -> void:
 	else:
 		_set_thaw(float(state().get("thaw", -10.0)))
 	_show_fault()
+	if not on_stage() and world.get("interactables") is Interactables:
+		var walk := preload("res://planet/planets/rime/jobs/pulse_walk.gd").new()
+		walk.name = "PulseWalk"
+		add_child(walk)
+		var stops := [_levers[0], _stand_lamp, _joint, _on.get_parent(), _gate_stand, _jack[0]]
+		walk.setup(self, stops, _bad, _end, _spot(_end), _mat)
 
 
 ## A template point in the new run's space, h over the snow.
@@ -340,7 +356,8 @@ func _rooms() -> void:
 			Vector2(28, 5), Vector2(28, 9), Vector2(28, 13), Vector2(28, 17), Vector2(28, 21), Vector2(27, 25), Vector2(23, 24), Vector2(19, 25), Vector2(16, 21), Vector2(20, 20),
 			Vector2(12.5, -4), Vector2(13, -8), Vector2(14, -11), HALF_AT]:
 		make_room(_far.to_global(_u(p.x, p.y)), 3.6)
-		await get_tree().process_frame
+		if not await _base_frame():
+			return
 	for p: Vector2 in [Vector2(-1.6, -13.4), Vector2(12, -15), Vector2(15, -15), Vector2(18, -15), Vector2(30, -18), Vector2(42, -21)]:
 		make_room(base_point(p.x, p.y), 3.2)
 
@@ -445,7 +462,13 @@ func _wall(p0: Vector3, p1: Vector3) -> void:
 	var flat := Vector3(d.x, 0, d.z).normalized()
 	var top: float = maxf(p0.y, p1.y) + Props.R
 	var low: float = minf(p0.y, p1.y) - 1.4
-	TideProps.solid_box(_far, Vector3((p0.x + p1.x) * 0.5, (top + low) * 0.5, (p0.z + p1.z) * 0.5), Basis(Vector3.UP.cross(flat), Vector3.UP, flat), Vector3.ZERO, Vector3(0.84, top - low, Vector2(d.x, d.z).length() + 0.3))
+	var body := TideProps.solid_box(_far, Vector3((p0.x + p1.x) * 0.5, (top + low) * 0.5, (p0.z + p1.z) * 0.5), Basis(Vector3.UP.cross(flat), Vector3.UP, flat), Vector3.ZERO, Vector3(0.84, top - low, Vector2(d.x, d.z).length() + 0.3))
+	# To the camera it is a little taller: it looks over the pipe down at him, not past its edge.
+	var view := Node3D.new()
+	_far.add_child(view)
+	view.transform = body.transform
+	var size: Vector3 = ((body.get_child(0) as CollisionShape3D).shape as BoxShape3D).size
+	YardArt.view_wall(view, size + Vector3(0, 0.4, 0), Vector3(0, 0.2, 0))
 
 
 # --- Levers and the pulse ------------------------------------------------------------------------------------

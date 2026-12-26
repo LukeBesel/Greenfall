@@ -19,6 +19,7 @@ extends Node
 signal guide_spoke(text: String)
 
 const GuideVoice := preload("res://systems/glim/glim_guide.gd")
+const GuideLight := preload("res://systems/glim/glim_projection.gd")
 ## [v4calm] Owner item 43: Glim is a little helper bot who followed Lumi and clung to the pod in the
 ## fall. Until he's repaired (the workbench Build entry "Repair Glim", data/camp.json builds.glim)
 ## he hangs on the crashed pod, dark (STUCK_NAME, a broken GlimBot on the pod). Buying the repair
@@ -47,6 +48,7 @@ var _pieces: int = 0
 var _music_t: float = 0.0
 var _moment: bool = false  # [v4calm] the repair moment is playing
 var _dev_repair_at: float = -1.0  # [v4calm] --glim-repair
+var _steps: MeshInstance3D  # the trail of ask_way() before Juno is up
 
 
 static func attach(slice: Node) -> GlimDirector:
@@ -161,7 +163,7 @@ func _spawn(reveal: bool) -> void:
 	if patch:
 		bot.snap_to_target()
 		preload("res://systems/glim/glim_spill.gd").new().setup(self)
-		preload("res://systems/glim/glim_projection.gd").new().setup(self)
+		GuideLight.new().setup(self)
 	if reveal and patch and not Settings.reduced_motion:
 		# Pops out of the junk just ahead of Lumi, then floats up to his shoulder.
 		var from: Vector3 = patch.global_position + (patch.global_basis * Vector3(0, 0.3, -1.1))
@@ -216,6 +218,19 @@ func _on_yard_built(id: String) -> void:
 	print("[glim] repair bought at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
+# Keep the repair with the player who bought it. The pod or Lumi can leave during a tween.
+func _repair_here(pilot: Variant, actor: Variant, planet: String, flags: Dictionary) -> bool:
+	return SiteReach._alive(self) and SiteReach._alive(world) and world.get("launching") != true \
+			and PlanetCfg.current == planet and is_same(GameState.flags, flags) \
+			and SiteReach._alive(pilot) and world.get("patch") == pilot \
+			and SiteReach._alive(actor) and world.is_ancestor_of(actor as Node)
+
+
+func _repair_chirp(pilot: Variant, actor: Variant, planet: String, flags: Dictionary) -> void:
+	if _repair_here(pilot, actor, planet, flags) and bot == actor:
+		Audio.play("speech", 2.15, -12.0)
+
+
 ## [v4calm] The repair moment: short and special. Sparks on the pod, he flickers awake, a happy
 ## chirp, then he floats over to Lumi's shoulder and introduces himself when the radio clears.
 func play_repair() -> void:
@@ -231,27 +246,31 @@ func play_repair() -> void:
 		_moment = false
 		find_now("repair")
 		return
+	var planet: String = PlanetCfg.current
+	var flags: Dictionary = GameState.flags
 	var at: Vector3 = stuck.global_position
 	var up: Vector3 = OrbitUp.up(at)
 	Vfx.burst("sparkle", at, Color(1.0, 0.7, 0.3), 0.9)
-	Audio.play("buzz", 1.8, -14.0)
+	Audio.play("buzz", 1.8, -14.0, 0.04, "spark")
 	await get_tree().create_timer(0.55).timeout
-	if not is_instance_valid(stuck):
+	if not _repair_here(patch, stuck, planet, flags):
 		_moment = false
 		return
 	Vfx.burst("sparkle", at + up * 0.1, Color(0.5, 0.95, 1.0), 1.0)
 	Audio.play("charge", 1.5, -12.0)
 	stuck.broken = false
 	stuck.wake = 0.0
-	var tw := stuck.create_tween()
-	tw.tween_property(stuck, "wake", 1.0, 1.1)
+	# A tween bound to the pod would never finish if it were freed, blocking the retry.
+	var tw := create_tween()
+	tw.tween_method(func(k: float) -> void:
+		if _repair_here(patch, stuck, planet, flags):
+			stuck.wake = k, 0.0, 1.0, 1.1)
 	await tw.finished
-	if not is_instance_valid(stuck):
+	if not _repair_here(patch, stuck, planet, flags):
 		_moment = false
 		return
 	Vfx.burst("big_sparkle", at, Color(0.5, 0.95, 1.0))
-	Audio.play("blip", 1.7, -12.0)  # a happy two-note chirp
-	get_tree().create_timer(0.13).timeout.connect(func() -> void: Audio.play("blip", 2.15, -12.0))
+	Audio.play("speech", 1.7, -12.0)  # a happy two-note chirp
 	at = stuck.global_position
 	var rot: Basis = stuck.global_basis
 	stuck.queue_free()
@@ -263,19 +282,22 @@ func play_repair() -> void:
 	bot.global_basis = rot
 	bot.scanning = 1.0
 	GameState.flags["glim_hello"] = true
+	GameState.inc_stat("glim_found")
+	var flying: GlimBot = bot
+	get_tree().create_timer(0.13).timeout.connect(_repair_chirp.bind(patch, flying, planet, flags))
 	# He floats up and over to Lumi's shoulder, then follows as usual.
-	var glide := bot.create_tween()
+	var glide := create_tween()
 	var from: Vector3 = at
 	glide.tween_method(func(k: float) -> void:
-		if bot and is_instance_valid(patch):
+		if _repair_here(patch, flying, planet, flags) and bot == flying:
 			var dest: Vector3 = patch.global_position + patch.global_basis.orthonormalized() * GlimBot.FOLLOW_OFFSET
 			var arc := Vector3.ZERO if Settings.reduced_motion else OrbitUp.up(dest) * sin(k * PI) * 1.2
 			bot.global_position = from.lerp(dest, k * k * (3.0 - 2.0 * k)) + arc, 0.0, 1.0, 1.6)
 	await glide.finished
-	if bot:
-		bot.target = patch
 	_moment = false
-	GameState.inc_stat("glim_found")
+	if not _repair_here(patch, flying, planet, flags) or bot != flying:
+		return
+	bot.target = patch
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -390,6 +412,13 @@ func _blocked() -> bool:
 	return bool(world.get("launching")) if world.get("launching") != null else false
 
 
+## A film, an old TV's picture, a map or a flight between bases has the screen: Juno's own pings
+## and the scan key wait. The ring ran through the picture and the whoosh played over it.
+func _picture_up() -> bool:
+	return StoryScene.busy(world) or SaveManager.in_flight() \
+			or (world.has_method("any_screen_open") and bool(world.call("any_screen_open")))
+
+
 ## The hexes a pulse covers: Lumi's own (ring 0) or the rings around it.
 static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 	var hexes: Array[int] = []
@@ -401,7 +430,7 @@ static func scan_hexes(f: HexField, pos: Vector3, ring: int) -> Array[int]:
 
 
 func parts_scan_ready(ob: Objectives) -> bool:
-	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.active() or _blocked():
+	if _cooldown > 0.0 or _moment or not bot or not scan or not scan.field or scan.holds_guide() or _blocked():
 		return false
 	var metal := ob.parts_metal()
 	if metal < 0 or world.get("bot") != null:
@@ -429,8 +458,10 @@ func do_scan(manual: bool = true) -> int:
 		elif ob:
 			metal = ob.parts_metal()
 	var n: int = scan.pulse(patch.global_position, hexes, metal)
+	scan.asked = manual
 	bot.scanning = 1.0
-	_cooldown = Glim.value("scan", "cooldown", 8.0)
+	if manual:  # Auto-Scan has a timer of its own: his ping must not refuse the player's press
+		_cooldown = Glim.value("scan", "cooldown", 8.0)
 	Audio.play("whoosh", 1.9, -14.0 if manual else -20.0)
 	if DevHooks.has("glim-scan"):
 		print("[glim] scan: %d hexes, %d pieces marked (%d too big), ring %d" % [hexes.size(), n, scan.last_big, ring])
@@ -445,7 +476,7 @@ func do_scan(manual: bool = true) -> int:
 
 
 func _guide_tick(delta: float) -> void:
-	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.active()):
+	if not is_instance_valid(bot) or _moment or (panel and panel.is_open) or (scan and scan.holds_guide()):
 		return
 	var line := guide.tick(delta, world)
 	if line != "":
@@ -459,6 +490,11 @@ func _process(delta: float) -> void:
 		return
 	if bot == null:
 		_spawn(false)
+	elif not _moment and bot.target == null and SiteReach._alive(bot) and SiteReach._alive(world):
+		# A replacement pilot can arrive after the repair glide has ended.
+		var pilot: Variant = world.get("patch")
+		if SiteReach._alive(pilot) and world.get("launching") != true:
+			bot.target = pilot as Node3D
 	if _first_flock:
 		_welcome_flock()
 	_guide_tick(delta)
@@ -471,7 +507,7 @@ func _process(delta: float) -> void:
 			_auto_t = 0.0
 			var f: HexField = scan.field
 			var patch: Node3D = world.get("patch") as Node3D
-			if f and patch:
+			if f and patch and not _picture_up():
 				var h: int = f.hex_at(patch.global_position)
 				if h >= 0 and not f.is_clean(h) and f.hex_hub[h] == 0:
 					do_scan(false)
@@ -484,6 +520,10 @@ func _process(delta: float) -> void:
 	if _music_t <= 0.0:  # [tunes] bob to found songs once Glim has the Music upgrade
 		_music_t = 0.25
 		bot.music_bpm = Glim.song_bpm() if Glim.has_music() and Glim.song_playing() != "" else 0.0
+		var dance := LumiDance.of(world)
+		if dance:  # Lumi dances: he bobs along on the same beat, also before the Music upgrade
+			bot.music_bpm = LumiDance.bpm_of(dance.song)
+			bot.sync_beat(dance.beat)
 		if DevHooks.has("glim-groove"):
 			bot.music_bpm = DevHooks.get_f("glim-groove", 100.0)
 	_mag_t += delta
@@ -493,7 +533,9 @@ func _process(delta: float) -> void:
 
 
 func _input_poll(_delta: float) -> void:
-	if world.get("bot") != null or _blocked():
+	if _hold == -1.0 and not Input.is_action_pressed("glim_scan"):
+		return  # nearly every frame: no key, nothing to look up
+	if world.get("bot") != null or InputGuard.behind() or _blocked() or _picture_up():
 		# A press that is still down when a menu shuts is spent: it must not scan on its release.
 		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return
@@ -513,6 +555,42 @@ func ask_scan() -> void:
 	else:
 		Audio.play("buzz", 1.6, -16.0)
 		Refuse.say(tr("Juno is still scanning. Try again in a moment."))  # [v9d] say why
+
+
+## "Show me the way" (Juno's bar): the goal card comes up again, the marker swells, the trail is longer
+## for a while, and Juno says the task, also when he has said it before. Before he is repaired the
+## same tab stands under Lumi's name and shows the way without a voice. An answer to a question, so it
+## comes with the guide switched off too.
+func ask_way() -> void:
+	var ob := world.get("objectives") as Objectives
+	if ob == null or ob.guide_off():
+		return
+	ob.show_way()
+	var hud := world.get("hud") as HUD
+	if hud:
+		hud.show_goal_card(Objectives.WAY_S)
+	if not Glim.is_found():
+		if not is_instance_valid(_steps) and world.get("patch") is Node3D:
+			var light := GuideLight.new()
+			light.setup(self)
+			_steps = light
+		return
+	if _moment:
+		return
+	var line := guide.say_again(world)
+	if line != "":
+		guide_spoke.emit(line)
+
+
+## Lost but busy (Objectives._lost_tick). False while Juno can't speak now.
+func say_lost() -> bool:
+	if not is_instance_valid(bot) or _moment or _blocked() or (scan and scan.active()):
+		return false
+	var line := guide.say_again(world, true)
+	if line == "":
+		return false
+	guide_spoke.emit(line)
+	return true
 
 
 ## [v4calm] Before the repair: the Build entry opens once the signal tower stands (the objective

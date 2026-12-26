@@ -2,9 +2,13 @@ extends RefCounted
 ## Juno speaks the next useful action when it has settled. The mission and
 ## its target stay with Objectives. Only spoken cues enter the local save.
 
+const WindDown := preload("res://systems/glim/wind_down.gd")
 const CHECK_S := 0.35
 const SETTLE_S := 1.0
 const GAP_S := 11.0
+const FIRST_BIN := "landing/bin"
+const FIRST_BENCH := "landing/bench"
+const AGAIN := "task_again"  # the bar's name for a task said again
 const DEPOT_WALK_M := 150.0  # further on, turning back is not worth it
 
 var _wait := 0.0
@@ -36,20 +40,21 @@ func tick(delta: float, world: Node) -> String:
 	if tutorial and not tutorial.done():
 		return ""
 	var cue := next_cue(ob)
+	var said: Dictionary = GameState.flags.get("glim_guide", {})
+	cue = WindDown.offer(ob, cue, said)
 	var id := str(cue.get("id", ""))
 	var topic := str(cue.get("topic", id))
 	if topic != _candidate:
 		_candidate = topic
 		_stable = 0.0
-	var said: Dictionary = GameState.flags.get("glim_guide", {})
 	if id.is_empty() or said.has(id) or said.has(topic) or str(cue.get("text", "")).strip_edges().is_empty():
 		return ""
 	_stable += CHECK_S
-	if _stable < SETTLE_S:
+	if _stable < float(cue.get("settle_s", SETTLE_S)):
 		return ""
 	# Leave the timed press to the player. Keep a settled cue ready for
 	# the first quiet moment, provided the action is still available.
-	if id in ["scan", "command_map", "hex3/scoopie", "wend_west/haul"]:
+	if cue.has("landing") or id in ["scan", "command_map", "hex3/scoopie", "wend_west/haul"]:
 		var pilot := ob._patch()
 		if pilot and (pilot._scoop_busy > 0.0 or pilot._cubing > 0.0 or pilot.compartment.pending > 0.0):
 			return ""
@@ -58,6 +63,9 @@ func tick(delta: float, world: Node) -> String:
 			return ""
 	var line := str(cue["text"])
 	bar.queue_line(line, "glim", id)
+	if id == FIRST_BIN:
+		# The reveal has its own live instructions for the load in hand.
+		TrashBin.events.built.connect(bar.dismiss_guide.bind(id), CONNECT_ONE_SHOT)
 	if id == "return_yard":
 		_invitation = cue
 		# A queued voice line may have waited behind a repair or WREN.
@@ -91,6 +99,60 @@ func tick(delta: float, world: Node) -> String:
 	return line
 
 
+## The task once more, also when it was said before: where the card sends Lumi first (the bin, the
+## scale), else Juno's own words for the step, else the card's. On a planet's route: the card's.
+func task_again(ob: Objectives) -> Dictionary:
+	if not ob.situation_target().is_empty():
+		return {"text": ob.situation}
+	var d := ob.current()
+	if d.is_empty() or (not d.has("_ending") and ob.value_of(d) >= ob.target_of(d)):
+		return {}
+	var target := ob.step_target(d)
+	if target.get("fly_home", false):
+		return {"text": tr("Let's fly back to the workbench at home.")}
+	var cue := task_cue(d, target, ob)
+	var card := Objectives.texts(d)
+	# On a planet's route his own line may tell a story (what the depot needs next, on Ochre). Who has
+	# lost the way needs the job. Without an id the story still comes by itself, once.
+	var way := _planet_line(d, "ways")
+	if way != "" and str(cue.get("text", "")).strip_edges() in ["", card[0].strip_edges()]:
+		return {"text": way}
+	var own := _planet_line(d)
+	if own != "" and str(cue.get("text", "")) == own and not PlanetSteps.is_hub_step(d) and not card[1].strip_edges().is_empty():
+		return {"text": card[1]}
+	if not str(cue.get("text", "")).strip_edges().is_empty():
+		return cue
+	return {"text": card[1] if not card[1].strip_edges().is_empty() else card[0]}
+
+
+## Says it on the bar and returns the line. `lost`: nobody asked, so it waits for a quiet bar ("" until
+## then) and names the way to ask.
+func say_again(world: Node, lost: bool = false) -> String:
+	var bar := Subtitles.current
+	var ob := world.get("objectives") as Objectives if world else null
+	if ob == null or not is_instance_valid(bar):
+		return ""
+	if lost:
+		var wren := world.get("wren") as Wren
+		if not bar.guide_ready() or ob._hold > 0.0 or ob.guide_off() or (wren and wren.queued() > 0):
+			return ""
+	var cue := task_again(ob)
+	var line := str(cue.get("text", "")).replace("\n", " ").strip_edges()
+	if line.is_empty():
+		return ""
+	if lost:
+		line = (line + " " + Objectives.ask_tip()).strip_edges()
+	bar.dismiss_guide(AGAIN)  # asked twice: the line starts over, it does not queue behind itself
+	bar.queue_line(line, "glim", AGAIN)
+	var said: Dictionary = GameState.flags.get("glim_guide", {})
+	for key: String in ["id", "topic"]:  # said now: the automatic cue need not follow
+		if cue.has(key):
+			said[str(cue[key])] = true
+	GameState.flags["glim_guide"] = said
+	_wait = GAP_S
+	return line
+
+
 ## A driver tip shares the clean-up goal's ID. Only retire it after
 ## the requested hire here, even while the Bot Bay has paused the bar.
 func _on_hire(hub: int, role: String, fleet: SphereFleet, yard: int, wanted: String, bar: Subtitles, id: String) -> void:
@@ -119,6 +181,12 @@ func next_cue(ob: Objectives) -> Dictionary:
 	if d.get("id") == "ochre_depot" and HomewardDirector.of(ob.world) and not Homeward.beat_done("ochre_arrive"):
 		return {}
 	var active := ob.situation_target()
+	var build := _first_buy(ob, d, said)
+	if not build.is_empty():
+		if not _standing_still(ob) or Settings.guide_level == Access.Guide.OFF:
+			return {}
+		build["landing"] = true
+		return build
 	if not active.is_empty() and active[0] is Vector3:
 		var rocket: Variant = ob.away_rocket()
 		if rocket is Vector3 and active[0] == rocket:
@@ -129,6 +197,8 @@ func next_cue(ob: Objectives) -> Dictionary:
 					return {}  # already asked for this delivery
 				return {"id": "scale", "text": tr("I'll lead you to the scale. Bring that bale!")}
 			"bin":
+				if not Pace.dump_allowed():
+					return {}  # The Baler may have arrived since the card's last poll.
 				return {"id": "bin", "text": tr("Full chest? Let's empty it at the bin.")}
 		return {}
 	var target := ob.step_target(d)
@@ -140,6 +210,11 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and ob.world.get("launching") != true and not d.has("_visit") \
 			and not str(d.get("id", "")).begins_with("hub_wake_") and target.get("to") != "rocket":
 		return {"id": "builder_start", "text": tr("Your builder is ready. Start it at the Bot Bay.")}
+	# Robots rest at finished bases and no new one can be bought: only a page of the Bot Bay spoke of the shuttle.
+	if not said.has("crew_shuttle"):
+		var builder := BotFabricator.of(ob.world)
+		if builder and builder.shuttle_tip():
+			return {"id": "crew_shuttle", "text": tr("Some robots have nothing left to do. Switch on the free Crew shuttle at the Bot Bay. It takes them where there is work.")}
 	if ob.return_invite_until_ms > Time.get_ticks_msec() and not said.has("return_yard") and d.has("_goal") \
 			and not Goals.is_return(str(d.get("id", ""))):
 		var town := _return_destination(ob.world)
@@ -227,6 +302,60 @@ func next_cue(ob: Objectives) -> Dictionary:
 			and not d.has("_visit") and d.get("key") != "hubs_woken" and _builder_ready(ob.world, price):
 		return {"id": "builder_plans", "text": tr("Want a robot that builds robots? Look under Base.")}
 	return task
+
+
+## The four later routes start with a local cleanup, then WREN's tower.
+## Both marked spots are free. Leave the card and its marker on the job.
+func _first_buy(ob: Objectives, d: Dictionary, said: Dictionary) -> Dictionary:
+	var tower := str(d.get("id", "")) == "tower"
+	if not tower and (ob.step != 0 or d.get("key") != "hexes_cleaned"):
+		return {}
+	var planet := PlanetSteps.planet()
+	if planet == "verdance" or d.get("_planet") != planet or SignalTower.tier() > 0:
+		return {}
+	var sites := OrbitSites.of(ob.world)
+	# Tidewell's landing can be between yards, with home still nearest.
+	if sites and sites.purpose and sites.purpose.hud_site() != 0:
+		return {}
+	if ob.situation_to == "home" or ob._depot_lift(d):
+		return {}
+	var bin := Camp.bin_ok()
+	var delivery: bool = ob.situation_to in ["bin", "depot"] or d.get("_bay_action") == "sell"
+	var price := SignalTower.next_cost()
+	var funded := not price.is_empty() and GameState.can_afford_all(price)
+	if not bin and (not said.has(FIRST_BIN) or delivery or (tower and not funded)):
+		var pilot := ob._patch()
+		var bale := not Pace.dump_allowed() or (pilot != null and not pilot.carried.is_empty())
+		return {"id": FIRST_BIN, "text": tr("Build the trash bin first. Its scale takes your bales.") if bale \
+			else tr("Let's build the trash bin, Lumi. You can empty your chest there.")}
+	if delivery:
+		return {}
+	if not Camp.bench_ok():
+		if (bin or tower) and (not said.has(FIRST_BENCH) or tower):
+			return {"id": FIRST_BENCH, "text": tr("Build the workbench on its marked spot first.")}
+		return {}
+	if ob.situation_to == "bench" and not tower:
+		return {}
+	if funded and not said.has("tower") and HubBuilds.listed(ob.world, "signal_tower"):
+		# Share the route's speech key. A later card or Continue cannot repeat it.
+		var line := _planet_line(d) if tower else tr("We can buy a signal tower, Lumi. Look under Base at the workbench.")
+		return {"id": "tower", "text": line}
+	if tower and not funded and not Pace.baler_unlocked():
+		return {"id": "earn", "text": tr("Empty your chest at the bin to earn money for the tower.")}
+	return {}
+
+
+func _standing_still(ob: Objectives) -> bool:
+	var pilot := ob._patch()
+	if not pilot or pilot.cine_hold or pilot.hands_busy or pilot._moving:
+		return false
+	if pilot.input is PlayerInput and not (pilot.input as PlayerInput).enabled:
+		return false
+	var camp := Camp.of(ob.world)
+	if camp and camp.repairing:
+		return false
+	var motor := pilot.sphere_motor
+	return motor.grounded and motor.hv.is_zero_approx() if motor else pilot.velocity.is_zero_approx()
 
 
 func _builder_ready(world: Node, price: Dictionary) -> bool:
@@ -345,6 +474,14 @@ func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dicti
 	if line.is_empty() or line == ObjectiveCard.title_of(d, true).strip_edges() \
 			or (d.has("short") and line == ObjectiveCard.title_of(d).strip_edges()):
 		return {}
+	# With Juno along, WREN takes the first story line. A second can be
+	# Juno's own hint. LateRadio takes every line paired with radio_at.
+	# Requests still go straight to task_cue, even before WREN has spoken.
+	if d.get("radio", false):
+		var lines := Objectives.step_lines(d)
+		for i: int in (lines.size() if d.has("radio_at") else mini(1, lines.size())):
+			if line == Objectives.glyphs(tr(str(lines[i]))).strip_edges():
+				return {}
 	return cue
 
 
@@ -662,11 +799,12 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 
 
 ## Juno's own words for a step of the planet's route: "juno": {"<step id>": "..."} in
-## data/planets/<id>/story.json. "" when there are none.
-static func _planet_line(d: Dictionary) -> String:
+## data/planets/<id>/story.json. "" when there are none. "ways" there are plain directions: he gives them
+## to a player who asks or is lost, never by himself (WREN has already spoken on that step).
+static func _planet_line(d: Dictionary, key: String = "juno") -> String:
 	if not d.has("_planet"):
 		return ""
-	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get("juno", {})
+	var lines: Dictionary = PlanetFiles.read(str(d["_planet"]), "story.json").get(key, {})
 	return Objectives.glyphs(TranslationServer.translate(str(lines[d["id"]]))) if lines.has(d.get("id", "")) else ""
 
 
@@ -733,6 +871,8 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 	if job.is_empty():
 		return {}
 	var action := str(job["do"])
+	if action == "build" and hp.yard_coming(hp.site):
+		return {}  # he sends nobody to a spot that is not there yet
 	var line := hp.step_text(hp.site, job)
 	var cue_id := "%s/%d/%s/%s" % [id, hp.site, action, str(job.get("id", job.get("need", 0)))]
 	var town := str(HubPlan.entry(hp.planet, hp.site).get("id", "")) if hp.planet == "verdance" else ""
@@ -740,16 +880,23 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 	match action:
 		"clean":
 			if int(job["need"]) > 1:
-				if d.has("_visit") and PlanetSteps.guided(hp.planet) and _can_pair_crew(ob.world, hp):
-					return {"id": cue_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the bin.")}
-				if town in ["gantry_works", "signal_heights", "fairground"] or (hp.planet != "verdance" and PlanetSteps.guided(hp.planet)):
+				# A base with a line of its own says that first. A crew tip comes after it, under its own name: under
+				# the shared one the tip used the line up, and it was never heard.
+				var said: Dictionary = GameState.flags.get("glim_guide", {})
+				var own := BaseLines.said(hp.planet, hp.site, "clear", "") != ""
+				var heard := said.has(cue_id) or said.has("base_line/%d/clean" % hp.site)
+				var tip_id := cue_id + "/crew" if own else cue_id
+				var tips := not own or (heard and not said.has(tip_id))
+				if tips and d.has("_visit") and PlanetSteps.guided(hp.planet) and _can_pair_crew(ob.world, hp):
+					return {"id": tip_id, "hire_role": "haul", "text": tr("Add a Haul Bug here to carry the crew’s bales to the bin.")}
+				if tips and (town in ["gantry_works", "signal_heights", "fairground"] or (hp.planet != "verdance" and PlanetSteps.guided(hp.planet))):
 					var tip := _fleet_tip(ob.world, hp, town)
 					# The recent hires can leave the wallet short. Give the
 					# crew a chance to sell while the clean marker stays up.
-					if tip.get("saving", false) and int(job.get("have", 0)) + 1 < int(job["need"]):
+					if not own and tip.get("saving", false) and int(job.get("have", 0)) + 1 < int(job["need"]):
 						return {}
 					if tip.has("text"):
-						tip["id"] = cue_id
+						tip["id"] = tip_id
 						return tip
 				match town:
 					"gantry_works":
@@ -764,8 +911,7 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 						# Other planets can ask for a cleanup before there is a Bot Bay.
 						var have := int(job.get("have", 0))
 						if PlanetSteps.guided(hp.planet) and have > 0 and have + 1 < int(job["need"]):
-							var said: Dictionary = GameState.flags.get("glim_guide", {})
-							if said.has(cue_id) and not said.has("wheel_haul"):
+							if heard and not said.has("wheel_haul"):
 								var cost := _haul_cost(ob.world, hp, hp.site)
 								if not cost.is_empty():
 									return {"id": "wheel_haul", "text": tr("For %s, a Bot Bay and Haul Bug can burn our bales here.") % Currencies.cost_text(cost)}
@@ -802,7 +948,12 @@ func town_cue(ob: Objectives, d: Dictionary) -> Dictionary:
 				line = tr("Wake the Windpump and every bale makes %s× as much!") % factor
 			else:
 				line = BaseLines.said(hp.planet, hp.site, "wake", tr("Time to wake the %s. Right this way!") % HubPlan.landmark_name(hp.planet, hp.site))
-	return {"id": cue_id, "text": line}
+	var cue := {"id": cue_id, "text": line}
+	# An early visit turns into the card's own step when the planet passes its next mark, and the cue gets a
+	# new id. What he says about this one base still comes once.
+	if BaseLines.owns(hp.planet, hp.site, line):
+		cue["topic"] = "base_line/%d/%s" % [hp.site, action]
+	return cue
 
 
 ## An optional yard only requires one worker. The Fabricator starts

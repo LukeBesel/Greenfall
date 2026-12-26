@@ -1,5 +1,5 @@
 {
- "_doc": "Achievements. cond.type: stat (GameState.stats[key] >= target), junk_kg (kg removed of junk type key, * = all), cubes_earned (lifetime cubes), flag (GameState.flags[key] truthy), research (count researched), research_id (key researched), codex (entries unlocked in category key, * = all), hub_level (best hub level), achievements (count unlocked), list (size of the Array in GameState.flags[key]). Checked about once a second; unlocks persist in GameState.flags.achievements.",
+ "_doc": "Achievements. cond.type: stat (GameState.stats[key] >= target), junk_kg (kg removed of junk type key, * = all), cubes_earned (lifetime cubes), flag (GameState.flags[key] truthy), research (count researched), research_id (key researched), codex (entries unlocked in category key, * = all), hub_level (best hub level), achievements (count unlocked), list (size of the Array in GameState.flags[key]; animals and their photos count on every planet), curiosities (found ones: key \"\" all, \"wild\", or a planet), bases (awake on the planet key, the first one included; only while Lumi is there). cond.on: a planet id, counts only there. cond.with: a flag that must exist too, the notebook of a chapter that an older save can skip (skipping fills its stats). planet: a planet's own achievement, listed once Lumi has been there. steam: false = the game's own, never sent to Steam (a new game may have 100 there, and they are taken). Checked about once a second; unlocks persist in GameState.flags.achievements.",
  "achievements": [
   {
    "id": "first_scoop",
@@ -320,7 +320,7 @@
   {
    "id": "robot_types",
    "name": "Whole Family",
-   "desc": "Build 5 different kinds of robot.",
+   "desc": "Build every kind of robot.",
    "icon": "swarm",
    "cond": {
     "type": "codex",
@@ -535,7 +535,7 @@
   {
    "id": "landmarks_all",
    "name": "Sightseer",
-   "desc": "Visit 9 different kinds of landmark.",
+   "desc": "Visit every kind of landmark.",
    "icon": "map",
    "cond": {
     "type": "codex",
@@ -660,7 +660,8 @@
    "cond": {
     "type": "flag",
     "target": 1,
-    "key": "bloom_first_meadow"
+    "key": "bloom_first_meadow",
+    "on": "verdance"
    }
   },
   {
@@ -682,7 +683,8 @@
    "cond": {
     "type": "flag",
     "target": 1,
-    "key": "bloom_verdance_bloom"
+    "key": "bloom_verdance_bloom",
+    "on": "verdance"
    }
   },
   {
@@ -693,7 +695,8 @@
    "cond": {
     "type": "flag",
     "target": 1,
-    "key": "bloom_evergreen"
+    "key": "bloom_evergreen",
+    "on": "verdance"
    }
   },
   {
@@ -897,7 +900,7 @@
   {
    "id": "late_heirloom_20",
    "name": "Treasured",
-   "desc": "Grow Heirlooms to 20 levels in all.",
+   "desc": "Reach a total of 20 Heirloom levels.",
    "icon": "trophy",
    "cond": {
     "type": "stat",
@@ -945,7 +948,7 @@
    "icon": "check",
    "cond": {
     "type": "stat",
-    "target": 10,
+    "target": 18,
     "key": "decor_kinds"
    }
   },
@@ -1086,6 +1089,29 @@
     {"id": "trail_hexes_restored_100", "name": "A Hundred Little Gardens", "desc": "Fully restore 100 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 100, "key": "hexes_restored"}},
     {"id": "trail_hexes_restored_1000", "name": "A Greener Horizon", "desc": "Fully restore 1,000 hexes.", "icon": "flower", "cond": {"type": "stat", "target": 1000, "key": "hexes_restored"}},
     {"id": "trail_rescue", "name": "A Helping Hand", "desc": "Free a stuck cleaner by walking up to it.", "icon": "heart", "cond": {"type": "stat", "target": 1, "key": "robots_rescued"}},
-    {"id": "trail_cat_walk", "name": "Four Paws on Tour", "desc": "Walk 1 km together with a pet.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}}
+    {"id": "trail_cat_walk", "name": "Four Paws on Tour", "desc": "Walk 1 km together with a pet.", "icon": "heart", "cond": {"type": "stat", "target": 1000, "key": "cat_metres"}},
+    {"id": "races_planet", "name": "Local Champion", "desc": "Win every race on one planet.", "icon": "trophy", "cond": {"type": "stat", "target": 1, "key": "races_all_here"}},
+    {"id": "ochre_lamp_line", "planet": "ochre", "steam": false, "name": "Leave the Lights On", "desc": "Switch on Sam's lamp line on Ochre.", "icon": "beam", "cond": {"type": "flag", "target": 1, "key": "ochre_line_lit"}},
+    {"id": "ochre_load_42", "planet": "ochre", "steam": false, "name": "Load 42", "desc": "Bring OH-7 his last load on Ochre: a whole garden.", "icon": "flower", "cond": {"type": "flag", "target": 1, "key": "ochre_load_42"}},
+    {"id": "ochre_photos", "planet": "ochre", "steam": false, "name": "Where Sam Stood", "desc": "Find all six places on Ochre where Sam took his pictures.", "icon": "map", "cond": {"type": "stat", "target": 6, "key": "ochre_m_photos"}},
+    {"id": "tidewell_whale", "planet": "tidewell", "steam": false, "name": "Safe Journey", "desc": "Bring the whale on Tidewell to deep water.", "icon": "wave", "cond": {"type": "stat", "target": 1, "key": "tw_song_deep", "with": "tw_song"}},
+    {"id": "tidewell_bell", "planet": "tidewell", "steam": false, "name": "Everyone Got Home", "desc": "Hang the Marigold's bell at the Old Ferry Dock on Tidewell.", "icon": "check", "cond": {"type": "stat", "target": 1, "key": "tw_lost_home", "with": "tw_lost"}},
+    {"id": "tidewell_storm", "planet": "tidewell", "steam": false, "name": "After the Storm", "desc": "Sit out the storm on Tidewell and hang up Ruth's lantern.", "icon": "beam", "cond": {"type": "stat", "target": 1, "key": "tw_wind_lamp", "with": "tw_wind"}},
+    {"id": "rime_hall", "planet": "rime", "steam": false, "name": "A Seat at the Table", "desc": "Build the midwinter hall on Rime and sit down at the long table.", "icon": "trophy", "cond": {"type": "stat", "target": 1, "key": "rime_hall_feast"}},
+    {"id": "rime_lake", "planet": "rime", "steam": false, "name": "What the Lake Says", "desc": "Skate the old lines on Rime, then listen to the lake.", "icon": "drop", "cond": {"type": "stat", "target": 1, "key": "rime_lake_voice"}},
+    {"id": "rime_bases", "planet": "rime", "steam": false, "name": "Warm Windows", "desc": "Wake every base on Rime.", "icon": "bot", "cond": {"type": "bases", "target": 16, "key": "rime"}},
+    {"id": "anvil_nine", "planet": "anvil", "steam": false, "name": "The Ninth Engine", "desc": "Drive the garden train on Anvil and read the driver's book.", "icon": "gear", "cond": {"type": "stat", "target": 1, "key": "anvil_nine_book"}},
+    {"id": "anvil_home_light", "planet": "anvil", "steam": false, "name": "The Way Home", "desc": "Cast the five rings on Anvil and light the home light.", "icon": "star", "cond": {"type": "stat", "target": 1, "key": "anvil_light_lit"}},
+    {"id": "anvil_bases", "planet": "anvil", "steam": false, "name": "The Whole Works", "desc": "Wake every base on Anvil.", "icon": "bot", "cond": {"type": "bases", "target": 20, "key": "anvil"}},
+    {"id": "throw_far", "hidden": true, "steam": false, "name": "Out of Here", "desc": "Throw a piece of trash 35 m.", "icon": "star", "cond": {"type": "stat", "target": 35, "key": "throw_far_m"}},
+    {"id": "throw_bin", "hidden": true, "steam": false, "name": "Nothing but Bin", "desc": "Throw a piece of trash into a trash bin from 20 m away.", "icon": "star", "cond": {"type": "stat", "target": 20, "key": "throw_bin_m"}},
+    {"id": "yard_first", "steam": false, "name": "After Work", "desc": "Win a yard game.", "icon": "trophy", "cond": {"type": "stat", "target": 1, "key": "yard_games_won"}},
+    {"id": "yard_toss_master", "hidden": true, "steam": false, "name": "Moving Targets", "desc": "Score at least 24 points in one round of Trash Toss.", "icon": "bot", "cond": {"type": "stat", "target": 1, "key": "game_toss_master"}},
+    {"id": "yard_cans_master", "hidden": true, "steam": false, "name": "One Ball to Spare", "desc": "Score at least 20 points in one round of Can Alley.", "icon": "junk", "cond": {"type": "stat", "target": 1, "key": "game_cans_master"}},
+    {"id": "throw_arc", "steam": false, "name": "A Good Arm", "desc": "Throw a piece of trash at least 15 m.", "icon": "wave", "cond": {"type": "stat", "target": 15, "key": "throw_far_m"}},
+    {"id": "throw_save_trip", "steam": false, "name": "Saved a Trip", "desc": "Throw trash into a bin from at least 6 m away.", "icon": "hopper", "cond": {"type": "stat", "target": 6, "key": "throw_bin_m"}},
+    {"id": "lift_large", "steam": false, "name": "Even the Fridge", "desc": "Raise Lift Strength to level 2.", "icon": "gear", "cond": {"type": "flag", "target": 1, "key": "has_lift_large"}},
+    {"id": "race_first_win", "steam": false, "name": "Across the Line", "desc": "Win your first race.", "icon": "check", "cond": {"type": "stat", "target": 1, "key": "races_won"}},
+    {"id": "race_flag_hunt", "hidden": true, "steam": false, "name": "There and Back", "desc": "Win Flag Hunt on Verdance.", "icon": "map", "cond": {"type": "stat", "target": 1, "key": "race_vd_flags"}}
  ]
 }

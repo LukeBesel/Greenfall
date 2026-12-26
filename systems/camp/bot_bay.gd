@@ -32,6 +32,8 @@ var key: String = HOME
 var screen: UpgradesScreen
 var _anchor: Node3D
 var _pad: MeshInstance3D
+var _shell: MeshInstance3D
+var _leaving: Dictionary = {}  # {n, bot, t}: one of the first three robots on its way out
 var _order_sign: Label3D
 var _busy_t: float = 0.0
 var _check_t: float = 0.0
@@ -115,9 +117,15 @@ func setup(p_world: Node, p_key: String = HOME) -> void:
 	var parts: Array[MeshInstance3D] = YardModels.bot_bay(self)
 	_pad = parts[1]
 	_chalk(parts[0])
+	_shell = parts[0]
 	YardArt.solid(self, Vector3(SIZE.x - 0.2, 2.6, 0.5), Vector3(0, 1.3, -0.95), "BayBack")
 	for s: float in [-1.0, 1.0]:
 		YardArt.solid(self, Vector3(0.4, 2.6, 1.9), Vector3(s * 1.3, 1.3, -0.2), "BaySide")
+	var shell: Array[MeshInstance3D] = [_shell]
+	var far := get_node_or_null("BayFar") as MeshInstance3D
+	if far:
+		shell.append(far)
+	YardArt.view_wall(self, Vector3(SIZE.x, 3.2, 2.56), Vector3(0, 1.6, -0.08), shell)
 	process_priority = 1  # after the robots have moved (_ride)
 	position = POS
 	_anchor = Node3D.new()
@@ -218,6 +226,8 @@ func _on_robot_built(_n: String) -> void:
 		return
 	flash_build()
 	var v: Variant = GameState.stats.get("robots_built", 0.0)
+	if (v is float or v is int) and int(v) <= 3 and not Settings.reduced_motion:
+		_leaving = {"n": int(v), "bot": null, "t": 0.0}
 	if (v is float or v is int) and float(v) <= 1.0:
 		screen.close_screen.call_deferred()
 
@@ -259,6 +269,58 @@ func flash_build() -> void:
 	YardArt.set_powered(_pad, true)
 
 
+## A robot is being put together in here.
+func is_building() -> bool:
+	var fleet := world.get("fleet") as SphereFleet if world and visible else null
+	return fleet != null and float((fleet.bay_orders().get(key, {}) as Dictionary).get("left", 0.0)) > 0.0
+
+
+## The shell jumps a little, as if hit from inside (only its looks), and stands still again.
+func knock(much: float) -> void:
+	if Settings.reduced_motion or _shell == null:
+		return
+	_shell.create_tween().tween_method(func(t: float) -> void:
+		_shell.position = Vector3(sin(t * 40.0) * 0.02, absf(sin(t * PI * 2.0)) * 0.015, 0) * much * (1.0 - t), 0.0, 1.0, 0.22)
+
+
+const LEAVE_S: float = 1.6  # after this it stops and looks round (SphereCrew._hello)
+
+
+## How robot number `n` built here holds itself `t` seconds into rolling out, on top of its drive: the
+## first looks left and right in the door, the second comes out backwards, the third's shoulder meets
+## the door frame. Looks only: where it drives is the crew's.
+static func leave_pose(n: int, t: float) -> Transform3D:
+	if t >= LEAVE_S:
+		return Transform3D.IDENTITY
+	match n:
+		1:
+			return Transform3D(Basis(Vector3.UP, sin(t / LEAVE_S * TAU) * 0.7), Vector3.ZERO)
+		2:
+			return Transform3D(Basis(Vector3.UP, PI * (1.0 - smoothstep(0.95, LEAVE_S, t))), Vector3.ZERO)
+		3:
+			var k: float = maxf(0.0, 1.0 - absf(t - 0.62) / 0.12) if t < 0.62 else maxf(0.0, 1.0 - (t - 0.62) / 0.5)
+			return Transform3D(Basis.from_euler(Vector3(0.12 * k, sin(t * 26.0) * 0.12 * k, 0.16 * k)), Vector3(0, 0, 0.12 * k))
+	return Transform3D.IDENTITY
+
+
+## `bot` (the first seen on the deck after the build) leaves its own way.
+func _leave(bot: SphereBot, delta: float) -> Transform3D:
+	if _leaving.is_empty() or (_leaving["bot"] != null and _leaving["bot"] != bot):
+		return Transform3D.IDENTITY
+	var was: float = _leaving["t"]
+	_leaving["bot"] = bot
+	if is_open():  # nobody moves under the Bay's screen
+		delta = 0.0
+	_leaving["t"] = was + delta
+	if _leaving["n"] == 3 and was < 0.62 and was + delta >= 0.62:
+		knock(1.3)
+		Audio.play_machine("clunk", self, 1.2, -10.0)
+	var pose := leave_pose(_leaving["n"], was + delta)
+	if was + delta >= LEAVE_S:
+		_leaving = {}
+	return pose
+
+
 func _refresh_order_sign() -> void:
 	var fleet := world.get("fleet") as SphereFleet if world else null
 	var order: Dictionary = fleet.bay_orders().get(key, {}) if fleet else {}
@@ -271,7 +333,7 @@ func _refresh_order_sign() -> void:
 		_order_sign.name = "Assembly"
 		_order_sign.font_size = 48
 		_order_sign.pixel_size = 0.004
-		_order_sign.outline_size = 12
+		_order_sign.outline_size = 22
 		_order_sign.outline_modulate = Color("#092130")
 		_order_sign.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		# Beside the roof badge, from whichever side it is read: across it neither could be read, and
@@ -299,21 +361,24 @@ func _process(delta: float) -> void:
 		_busy_t -= delta
 		if _busy_t <= 0.0:
 			YardArt.set_powered(_pad, false)
-	_ride()
+	_ride(delta)
 
 
 # --- Robots on the deck ------------------------------------------------------------------------------
 
 ## The crew drives on the planet's ground, and the bay's deck stands about 10 cm above it: a robot on
 ## the deck is drawn on top of it, each wheel coming down over the front edge as it gets there.
-func _ride() -> void:
+func _ride(delta: float = 0.0) -> void:
 	var fleet := world.get("fleet") as SphereFleet if visible and world else null
 	var cam: Camera3D = get_viewport().get_camera_3d() if fleet and fleet.crew and fleet.crew.swarm else null
 	var on: Dictionary = {}
 	if cam and cam.global_position.distance_squared_to(global_position) < RIDE_SEEN_M * RIDE_SEEN_M:
 		for bot: SphereBot in fleet.crew.swarm.bots:
-			if bot.visual and bot.global_position.distance_squared_to(global_position) < RIDE_M * RIDE_M:
+			var near: float = RIDE_M if _leaving.get("bot") != bot else RIDE_M * 2.0  # it turns the right way round first
+			if bot.visual and bot.global_position.distance_squared_to(global_position) < near * near:
 				var pose := deck_pose(bot.global_transform, WHEELS_HAUL if bot.visual.get("type_id") == "haulbug" else WHEELS)
+				if not _leaving.is_empty() and bot == _newest(fleet):
+					pose *= _leave(bot, delta)
 				bot.visual.transform = pose
 				if pose != Transform3D.IDENTITY:
 					on[bot] = true
@@ -325,6 +390,11 @@ func _ride() -> void:
 		if not on.has(bot) and is_instance_valid(bot) and (bot as SphereBot).visual:
 			(bot as SphereBot).visual.transform = Transform3D.IDENTITY
 	_riding = on
+
+
+func _newest(fleet: SphereFleet) -> SphereBot:
+	var bot: Variant = (fleet.crew.units[-1] as Dictionary).get("bot") if not fleet.crew.units.is_empty() else null
+	return bot as SphereBot if is_instance_valid(bot) else null
 
 
 ## How a robot whose body stands at `at` (world, on the ground) sits on the deck, in its own space.

@@ -1,0 +1,226 @@
+{
+ "You used to ask me what a lake sounds like. Listen.": {
+  "de": "Du hast mich früher gefragt, wie ein See klingt. Hör mal.",
+  "es": "Antes me preguntabas cómo suena un lago. Escucha.",
+  "fr": "Tu me demandais quel bruit fait un lac. Écoute.",
+  "ja": "きみはよく、湖はどんな音がするのと聞いたね。聞いて。",
+  "pt_BR": "Você me perguntava como soa um lago. Ouça.",
+  "zh_CN": "你以前总问我湖是什么声音。听。"
+ },
+ "There. That is what a lake sounds like.": {
+  "de": "Da. So klingt ein See.",
+  "es": "Ahí está. Así suena un lago.",
+  "fr": "Voilà. C'est le bruit que fait un lac.",
+  "ja": "ほら。これが湖の音だよ。",
+  "pt_BR": "Pronto. É assim que soa um lago.",
+  "zh_CN": "听。这就是湖的声音。"
+ },
+ "Someone asked us to keep them warm. They're more than fine.": {
+  "de": "Jemand hat uns gebeten, sie warm zu halten. Es geht ihnen mehr als gut.",
+  "es": "Alguien nos pidió que los mantuviéramos calientes. Están más que bien.",
+  "fr": "Quelqu'un nous a demandé de les garder au chaud. Ils vont plus que bien.",
+  "ja": "温めておいてと頼まれていたんだ。元気すぎるくらいだよ。",
+  "pt_BR": "Alguém pediu que a gente mantivesse as mudas aquecidas. Elas estão mais do que bem.",
+  "zh_CN": "有人托我们让它们保持温暖。它们好得不得了。"
+ },
+ "No hurry today. Take the long way home, past all five.": {
+  "de": "Heute haben wir keine Eile. Nimm den langen Weg nach Hause, an allen fünf vorbei.",
+  "es": "Hoy no hay prisa. Vuelve a casa por el camino largo, pasando por los cinco.",
+  "fr": "Rien ne presse aujourd'hui. Prends le chemin le plus long, en passant devant les cinq.",
+  "ja": "今日は急がなくていい。5つの星を全部見ながら、遠回りして帰ろう。",
+  "pt_BR": "Hoje não há pressa. Volte para casa pelo caminho mais longo, passando pelos cinco.",
+  "zh_CN": "今天不着急。绕远路回家吧，把五个世界都看一遍。"
+ },
+ "The towns have their lamps lit again.": {
+  "de": "In den Städten brennen wieder die Lampen.",
+  "es": "Los pueblos han vuelto a encender sus farolas.",
+  "fr": "Les villes ont rallumé leurs lampes.",
+  "ja": "町に、また明かりがともった。",
+  "pt_BR": "As cidades estão com as luzes acesas de novo.",
+  "zh_CN": "镇上的灯又亮起来了。"
+ },
+ "Ochre has a river. It runs all year now.": {
+  "de": "Ochre hat einen Fluss. Er fließt jetzt das ganze Jahr.",
+  "es": "Ochre tiene un río. Ahora corre todo el año.",
+  "fr": "Ochre a une rivière. Elle coule toute l'année, maintenant.",
+  "ja": "Ochreには川がある。今は一年中流れているよ。",
+  "pt_BR": "Ochre tem um rio. Agora ele corre o ano inteiro.",
+  "zh_CN": "Ochre有了一条河。现在它一年到头都在流。"
+ },
+ "Tidewell's harbours left a light on.": {
+  "de": "Die Häfen von Tidewell haben ein Licht angelassen.",
+  "es": "Los puertos de Tidewell han dejado una luz encendida.",
+  "fr": "Les ports de Tidewell ont laissé une lumière allumée.",
+  "ja": "Tidewellの港が、明かりをつけておいてくれた。",
+  "pt_BR": "Os portos de Tidewell deixaram uma luz acesa.",
+  "zh_CN": "Tidewell的港口给我们留了灯。"
+ },
+ "Rime is warm underneath. Look at its sky.": {
+  "de": "Unter dem Eis ist Rime warm. Sieh dir den Himmel an.",
+  "es": "Rime está caliente por debajo. Mira su cielo.",
+  "fr": "Sous la glace, Rime est chaude. Regarde son ciel.",
+  "ja": "Rimeは、氷の下があたたかい。空を見て。",
+  "pt_BR": "Rime está quente por baixo. Olhe o céu dela.",
+  "zh_CN": "Rime的冰下是暖的。看看它的天空。"
+ },
+ "And from Anvil you can see the stars.": {
+  "de": "Und von Anvil aus sieht man die Sterne.",
+  "es": "Y desde Anvil se ven las estrellas.",
+  "fr": "Et depuis Anvil, on voit les étoiles.",
+  "ja": "そしてAnvilからは、星が見える。",
+  "pt_BR": "E de Anvil dá para ver as estrelas.",
+  "zh_CN": "在Anvil，能看见星星了。"
+ },
+ "See the windows, {name}? The Settlers are waking up.": {
+  "de": "Siehst du die Fenster, {name}? Die Siedler wachen auf.",
+  "es": "¿Ves las ventanas, {name}? Los Colonos están despertando.",
+  "fr": "Tu vois les fenêtres, {name} ? Les Colons se réveillent.",
+  "ja": "窓が見える？{name}、入植者たちが目を覚ますよ。",
+  "pt_BR": "Está vendo as janelas, {name}? Os Colonos estão acordando.",
+  "zh_CN": "看到那些窗户了吗，{name}？定居者们正在醒来。"
+ },
+ "Nell can have her things back in the morning.": {
+  "de": "Morgen früh bekommt Nell ihre Sachen zurück.",
+  "es": "Por la mañana, Nell podrá recuperar sus cosas.",
+  "fr": "Demain matin, Nell pourra retrouver ses affaires.",
+  "ja": "朝になったら、ネルに持ち物を返してあげられるね。",
+  "pt_BR": "De manhã, a Nell vai poder pegar as coisas dela de volta.",
+  "zh_CN": "等到早上，Nell 就能拿回她的东西了。"
+ },
+ "You kept their things safe. They'll be glad.": {
+  "de": "Du hast auf ihre Sachen aufgepasst. Sie werden sich freuen.",
+  "es": "Has cuidado bien sus cosas. Se alegrarán.",
+  "fr": "Tu as gardé leurs affaires à l'abri. Ils seront contents.",
+  "ja": "みんなの持ち物を守ってくれたね。きっと喜ぶよ。",
+  "pt_BR": "Você guardou bem as coisas deles. Eles vão ficar contentes.",
+  "zh_CN": "你把他们的东西保管得很好。他们会高兴的。"
+ },
+ "A little of every world you mended.": {
+  "de": "Ein wenig von jeder Welt, die du geheilt hast.",
+  "es": "Un poco de cada mundo que has reparado.",
+  "fr": "Un peu de chaque monde que tu as réparé.",
+  "ja": "きみが直した星の、ひとつひとつのかけらだね。",
+  "pt_BR": "Um pouco de cada mundo que você consertou.",
+  "zh_CN": "你修好的每个世界，都在这里留下了一点。"
+ },
+ "Listen. Five crews checking in. Welcome home, {name}.": {
+  "de": "Hör mal. Fünf Teams melden sich. Willkommen daheim, {name}.",
+  "es": "Escucha. Cinco equipos al habla. Bienvenido a casa, {name}.",
+  "fr": "Écoute. Cinq équipes à l'appel. Bienvenue chez toi, {name}.",
+  "ja": "聞いて。5つのクルーから通信だよ。おかえり、{name}。",
+  "pt_BR": "Ouça. Cinco equipes na linha. Bem-vindo de volta, {name}.",
+  "zh_CN": "听，五支队伍都来报到了。欢迎回家，{name}。"
+ },
+ "The day you landed": {
+  "de": "Der Tag deiner Landung",
+  "es": "El día que aterrizaste",
+  "fr": "Le jour de ton arrivée",
+  "ja": "到着した日",
+  "pt_BR": "O dia em que você chegou",
+  "zh_CN": "你降落的那一天"
+ },
+ "Today": {
+  "de": "Heute",
+  "es": "Hoy",
+  "fr": "Aujourd'hui",
+  "ja": "今日",
+  "pt_BR": "Hoje",
+  "zh_CN": "今天"
+ },
+ "Bases awake": {
+  "de": "Wache Basen",
+  "es": "Bases despiertas",
+  "fr": "Bases réveillées",
+  "ja": "目を覚ました基地",
+  "pt_BR": "Bases acordadas",
+  "zh_CN": "已醒来的基地"
+ },
+ "Robots working here": {
+  "de": "Roboter im Einsatz",
+  "es": "Robots trabajando aquí",
+  "fr": "Robots au travail ici",
+  "ja": "ここで働くロボット",
+  "pt_BR": "Robôs trabalhando aqui",
+  "zh_CN": "在这里工作的机器人"
+ },
+ "Things found here": {
+  "de": "Funde hier",
+  "es": "Hallazgos aquí",
+  "fr": "Trouvailles ici",
+  "ja": "ここで見つけたもの",
+  "pt_BR": "Achados aqui",
+  "zh_CN": "在这里发现的物品"
+ },
+ "Time spent here": {
+  "de": "Zeit hier",
+  "es": "Tiempo aquí",
+  "fr": "Temps passé ici",
+  "ja": "ここで過ごした時間",
+  "pt_BR": "Tempo aqui",
+  "zh_CN": "在这里度过的时间"
+ },
+ "You picked up {kg} of trash yourself.": {
+  "de": "Du selbst hast {kg} Müll aufgesammelt.",
+  "es": "Tú mismo has recogido {kg} de basura.",
+  "fr": "Tu as ramassé toi-même {kg} de déchets.",
+  "ja": "自分で拾ったゴミは{kg}。",
+  "pt_BR": "Você mesmo recolheu {kg} de lixo.",
+  "zh_CN": "你亲手捡起了 {kg} 垃圾。"
+ },
+ "Your busiest robot was {name} ({kind}).": {
+  "de": "Dein fleißigster Roboter war {name} ({kind}).",
+  "es": "Tu robot más trabajador fue {name} ({kind}).",
+  "fr": "Ton robot le plus actif a été {name} ({kind}).",
+  "ja": "一番よく働いたロボットは{name}（{kind}）。",
+  "pt_BR": "Seu robô mais trabalhador foi {name} ({kind}).",
+  "zh_CN": "最忙的机器人是 {name}（{kind}）。"
+ },
+ "The first of {total} worlds is green again.": {
+  "de": "Die erste von {total} Welten ist wieder grün.",
+  "es": "El primero de {total} mundos vuelve a estar verde.",
+  "fr": "Le premier des {total} mondes a reverdi.",
+  "ja": "{total}つの星のうち、最初の星に緑が戻った。",
+  "pt_BR": "O primeiro de {total} mundos está verde de novo.",
+  "zh_CN": "{total} 个世界中的第一个重新变绿了。"
+ },
+ "{n} of {total} worlds are green again.": {
+  "de": "{n} von {total} Welten sind wieder grün.",
+  "es": "{n} de {total} mundos vuelven a estar verdes.",
+  "fr": "{n} mondes sur {total} ont reverdi.",
+  "ja": "{total}つの星のうち、{n}つに緑が戻った。",
+  "pt_BR": "{n} de {total} mundos estão verdes de novo.",
+  "zh_CN": "{total} 个世界中有 {n} 个重新变绿了。"
+ },
+ "All {total} worlds are green again.": {
+  "de": "Alle {total} Welten sind wieder grün.",
+  "es": "Los {total} mundos vuelven a estar verdes.",
+  "fr": "Les {total} mondes ont reverdi.",
+  "ja": "{total}つの星すべてに緑が戻った。",
+  "pt_BR": "Todos os {total} mundos estão verdes de novo.",
+  "zh_CN": "{total} 个世界全都重新变绿了。"
+ },
+ "See {planet} restored again": {
+  "de": "{planet}: die Heilung noch einmal ansehen",
+  "es": "Ver otra vez la restauración de {planet}",
+  "fr": "Revoir la renaissance de {planet}",
+  "ja": "{planet}の再生をもう一度見る",
+  "pt_BR": "Ver de novo a restauração de {planet}",
+  "zh_CN": "再看一遍 {planet} 的恢复"
+ },
+ "The night you fell, there was one light on this river.": {
+  "de": "In der Nacht, als du abgestürzt bist, brannte ein einziges Licht an diesem Fluss.",
+  "es": "La noche en que caíste, había una sola luz en este río.",
+  "fr": "La nuit de ta chute, il y avait une seule lumière sur cette rivière.",
+  "ja": "きみが落ちた夜、この川には明かりがひとつしかなかった。",
+  "pt_BR": "Na noite em que você caiu, havia uma única luz neste rio.",
+  "zh_CN": "你坠落的那一晚，这条河上只有一盏灯。"
+ },
+ "Tonight I tried to count them, Lumi. I lost count.": {
+  "de": "Heute Nacht wollte ich sie zählen, Lumi. Ich habe mich verzählt.",
+  "es": "Esta noche intenté contarlas, Lumi. Perdí la cuenta.",
+  "fr": "Ce soir, j'ai essayé de les compter, Lumi. J'ai perdu le compte.",
+  "ja": "今夜は数えてみたんだ、Lumi。途中でわからなくなったよ。",
+  "pt_BR": "Esta noite tentei contar todas, Lumi. Perdi a conta.",
+  "zh_CN": "今晚我想数一数有多少盏灯，Lumi。数着数着就乱了。"
+ }
+}

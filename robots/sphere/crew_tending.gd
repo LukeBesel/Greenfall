@@ -67,6 +67,24 @@ func wants(role: String, c: int) -> bool:
 	return lv >= 1 and lv <= int(num("plant_max_level", 2.0)) and _has_soil(c)
 
 
+## "plant", "water" or "" for a hex that just changed. Quick: no look at soil that nobody has seen yet.
+func may_want(c: int) -> String:
+	if not CellVerdure.is_land_clean(crew.cells.state[c]) or crew.cells.has_flag(c, SphereCells.F_HUB):
+		return ""
+	var k := steps(c)
+	if k >= DONE:
+		return ""
+	if k > 0:
+		return "plant" if k < PLANT_STEPS else "water"
+	var lv: int = crew.cells.level[c]
+	return "plant" if lv >= 1 and lv <= int(num("plant_max_level", 2.0)) and bool(_soil.get(c, true)) else ""
+
+
+## The last search had more unseen soil before it than it may look at: "nothing found" says little.
+func unsure() -> bool:
+	return _looks <= 0
+
+
 ## Painted ground: finished for this job, or never any work for it.
 func cell_done(role: String, c: int) -> bool:
 	if crew.cells.state[c] == 5:
@@ -170,7 +188,7 @@ func _step(u: Dictionary, role: String, c: int) -> void:
 	if seen and role == "plant":
 		var at := b.global_position - b.global_basis.z * 0.7
 		Vfx.burst("soil", at + b.dir * 0.05, Color(0.36, 0.27, 0.2), 0.5)
-		Audio.play_at("dig", at, 1.15, -16.0)
+		Audio.play_at("dig", at, 1.15, -16.0, 0.04, "robot")
 	if k + 1 != PLANT_STEPS and k + 1 != DONE:
 		return
 	var plant := role == "plant"

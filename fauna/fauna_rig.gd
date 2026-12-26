@@ -37,6 +37,25 @@ const CAT_COATS: Array[Dictionary] = [
 	{"base": Color(0.55, 0.42, 0.3), "stripe": Color(0.42, 0.3, 0.2), "stripe_amt": 0.2, "white_amt": 0.75, "iris": Color(0.72, 0.6, 0.22), "patch": Color(0.1, 0.085, 0.08), "patch_amt": 1.0},
 ]
 
+## The baked coats are muted, and in full daylight the fox and the deer looked nearly white. Times their
+## fur's own colour (linear): a red fox, a roe deer in its summer coat, and on Ochre a sandy fennec and a
+## tawny gazelle.
+const COAT_GAIN: Dictionary[String, Vector3] = {
+	"fox": Vector3(1.0, 0.62, 0.35),
+	"deer": Vector3(0.85, 0.65, 0.48),
+	"stag": Vector3(0.85, 0.65, 0.48),
+	"fennec": Vector3(0.8, 0.7, 0.56),
+	"gazelle": Vector3(0.95, 0.72, 0.5),
+}
+## The lids of the sculpted ones (sRGB): the fur round the eye.
+const LIDS: Dictionary[String, Color] = {
+	"fox": Color(0.52, 0.27, 0.12), "fennec": Color(0.66, 0.5, 0.33), "arctic_fox": Color(0.62, 0.62, 0.63), "deer": Color(0.38, 0.26, 0.17),
+	"stag": Color(0.38, 0.26, 0.17), "gazelle": Color(0.55, 0.4, 0.26), "reindeer": Color(0.32, 0.26, 0.21),
+	"anvil_goat": Color(0.15, 0.11, 0.08), "anvil_goat_kid": Color(0.28, 0.18, 0.11),
+}
+## The fennec's fur is lighter than the others' white bibs.
+const COAT_TOP: Dictionary[String, Vector2] = {"fennec": Vector2(0.6, 0.75)}
+
 static var _scenes: Dictionary = {}
 static var _mats: Dictionary = {}
 
@@ -55,14 +74,20 @@ var _restore_head := false
 
 
 static func available(p_id: String) -> bool:
-	return ResourceLoader.exists(DIR % p_id)
+	return ResourceLoader.exists(_file(p_id))
+
+
+## [skins] The body sculpted as one piece with a painted coat (art/models/fauna/sculpt/), where there is one.
+static func _file(p_id: String) -> String:
+	var s: String = DIR % (p_id + "_skin")
+	return s if ResourceLoader.exists(s) else DIR % p_id
 
 
 static func make(p_id: String) -> FaunaRig:
 	if not available(p_id):
 		return null
 	if not _scenes.has(p_id):
-		_scenes[p_id] = load(DIR % p_id)
+		_scenes[p_id] = load(_file(p_id))
 	var r := FaunaRig.new()
 	r.id = p_id
 	r.name = "Rig_" + p_id
@@ -71,6 +96,13 @@ static func make(p_id: String) -> FaunaRig:
 	r._wire(inst)
 	r._fit(inst, float(HEIGHT.get(p_id, 0.0)))
 	return r
+
+
+## A night scene may lift its animals out of the dark: k times the painted coat.
+func lift(k: float) -> void:
+	for m: Material in _own:
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter("skin_lift", k)
 
 
 ## Scales a vendor model to its real size and turns it to face -Z (head forward).
@@ -89,6 +121,15 @@ func _fit(inst: Node3D, height: float) -> void:
 		var hp: Vector3 = _rel(skel, inst) * skel.get_bone_global_rest(_head).origin
 		if hp.z > 0.0:
 			inst.rotation.y = PI
+
+
+## Its body at rest, round its own middle (metres, at size 1).
+func body() -> AABB:
+	var out := AABB()
+	for i: int in meshes.size():
+		var b: AABB = _rel(meshes[i], self) * meshes[i].mesh.get_aabb()
+		out = b if i == 0 else out.merge(b)
+	return out
 
 
 func _wire(root: Node) -> void:
@@ -116,6 +157,17 @@ func _wire(root: Node) -> void:
 			if mat is ShaderMaterial:
 				mat = (mat as ShaderMaterial).duplicate()
 				_own.append(mat)
+				if nm == "FurSkin":
+					(mat as ShaderMaterial).set_shader_parameter("skin_col", load("res://art/models/fauna/%s_skin_col.png" % id))
+					(mat as ShaderMaterial).set_shader_parameter("skin_nrm", load("res://art/models/fauna/%s_skin_nrm.png" % id))
+					(mat as ShaderMaterial).set_shader_parameter("coated", id == "cat")
+					if id == "cat":
+						(mat as ShaderMaterial).set_shader_parameter("skin_mask", load("res://art/models/fauna/cat_skin_col.png"))
+					(mat as ShaderMaterial).set_shader_parameter("lid", LIDS.get(id, Color(0.4, 0.3, 0.2)))
+				if nm == "FurBaked" and COAT_GAIN.has(id):
+					(mat as ShaderMaterial).set_shader_parameter("coat_gain", COAT_GAIN[id])
+					if COAT_TOP.has(id):
+						(mat as ShaderMaterial).set_shader_parameter("coat_top", COAT_TOP[id])
 			mi.set_surface_override_material(s, mat)
 		# Fur shells: a second instance of the skinned mesh with only the fur surfaces, seen near.
 		var fur_s: int = -1
@@ -166,10 +218,11 @@ static func _material(nm: String) -> Material:
 		return _mats[nm]
 	var m: Material
 	match nm:
-		"Fur", "FurBaked":
+		"Fur", "FurBaked", "FurSkin":
 			var f := ShaderMaterial.new()
 			f.shader = preload("res://art/shaders/fauna_fur.gdshader")
-			f.set_shader_parameter("baked", nm == "FurBaked")
+			f.set_shader_parameter("baked", nm != "Fur")
+			f.set_shader_parameter("skinned", nm == "FurSkin")
 			m = f
 		"Gloss":
 			var g := StandardMaterial3D.new()
@@ -245,9 +298,20 @@ func set_coat(c: Dictionary) -> void:
 		vals.sparkle = 0.24
 		vals.density = 735.0
 		vals.sheen = 0.105
+		vals.coat_white = Color(0.8, 0.77, 0.725)
+		vals.lid = (vals.coat_base as Color).darkened(0.12)
 	for m: ShaderMaterial in _own:
 		for k: String in vals:
 			m.set_shader_parameter(k, vals[k])
+
+
+## A planet's own colour for the species (FaunaRules.look).
+func set_look(lk: Dictionary) -> void:
+	if lk.is_empty():
+		return
+	for m: ShaderMaterial in _own:
+		m.set_shader_parameter("look_tint", FaunaRules.look_color(lk))
+		m.set_shader_parameter("look_amt", float(lk.get("amount", 0.7)))
 
 
 var _closed: float = -1.0

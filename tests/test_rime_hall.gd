@@ -24,10 +24,30 @@ class Card extends Objectives:
 		pass
 
 
+## The world's own screens (the map, the pause menu), and a paper that only remembers what it was given.
+class Screens extends Node:
+	var up: bool = false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
+class Paper extends DocumentView:
+	var shown: Array[Dictionary] = []
+
+	func show_doc(doc: Dictionary) -> void:
+		shown.append(doc)
+
+
 class World extends Node3D:
 	var patch: Node3D
 	var objectives: Objectives
 	var interactables: Interactables
+	var orbit: Screens
+	var doc_view: DocumentView
 
 
 var _old: Array
@@ -275,12 +295,103 @@ func test_undo_and_start_again() -> void:
 	assert_eq((hall.state["undo"] as Array).size(), 0)
 
 
+## It goes down for 0.7 s after it came to rest; the bell and the sign answer already.
+func test_a_block_called_back_while_it_sinks_stays_in_sight() -> void:
+	_open()
+	_to_board(4)
+	for m: Array in hall.boards[4]["way"].slice(0, 5):
+		hall.push(m[0], m[1])
+		for i: int in 80:
+			hall._live(0.05)
+			if not hall._any_moves():
+				break  # at once when it lies: the hole has only begun to take it
+		if (hall.state["at"] as Array).any(func(c: int) -> bool: return c < 0):
+			break
+	var i: int = (hall.state["at"] as Array).find_custom(func(c: int) -> bool: return c < 0)
+	assert_gt(i, -1, "one block lies in the hole")
+	hall._ring()
+	assert_true(int(hall.state["at"][i]) >= 0, "the bell takes it out")
+	await wait_seconds(1.0)
+	_run()
+	var node: Node3D = hall._blocks[i]["node"]
+	assert_true(node.visible, "it is on the board again, and not only to bump into")
+	assert_almost_eq(node.position.y, 0.0, 0.01)
+
+
+## The marks of the board that hold their block.
+func _covered() -> int:
+	return (hall._b["marks"] as Array).filter(func(m: Dictionary) -> bool: return Hall.Rules.filled(hall._b, hall.state["at"], m)).size()
+
+
+func test_a_block_pushed_off_its_mark_is_taken_back_from_the_card() -> void:
+	_open()
+	_to_board(4)
+	var seen: Array[int] = []
+	for m: Array in hall.boards[4]["way"].slice(0, -1):
+		hall.push(m[0], m[1])
+		_run()
+		seen.append(hall.counted("rime_hall_5"))
+		assert_eq(seen[-1], _covered())
+	assert_eq(seen.max(), 1, "never full before the last push")
+	hall._ring()
+	for i: int in 12:
+		hall._ring()
+		_run()
+	assert_eq(hall.counted("rime_hall_5"), 0, "and nothing is left when all was taken back")
+
+
+func test_the_bell_and_restart_sign_only_take_a_press_they_can_use() -> void:
+	_open()
+	_to_board(2)
+	var bell: Vector3 = hall._ice.at(Hall.BELL)
+	var restart: Vector3 = hall._ice.at(Hall.SIGN)
+	hall.push(1, 1)
+	assert_true(hall._any_moves())
+	for spot: Vector3 in [bell, restart]:
+		assert_eq(world.interactables.prompt(spot), "", "no offer while a block slides")
+		assert_false(world.interactables.try_use(spot), "the moving board leaves the button free")
+	_run()
+	var pushed: Array = hall.state["at"].duplicate()
+	assert_ne(world.interactables.prompt(bell), "")
+	assert_true(world.interactables.try_use(restart))
+	assert_false(world.interactables.try_use(bell), "the restart is still moving the block")
+	_run()
+	assert_true(world.interactables.try_use(bell))
+	_run()
+	assert_eq(hall.state["at"], pushed, "the restart can still be taken back")
+
+
+func test_restart_keeps_a_bounded_save_and_undo_restores_the_card() -> void:
+	_open()
+	_to_board(2)
+	for m: Array in hall.boards[2]["way"].slice(0, -1):
+		hall.push(m[0], m[1])
+		_run()
+	assert_eq(hall.counted("rime_hall_3"), 1)
+	# Earlier tries alternated the first push and the sign.
+	var undo: Array = hall.state["undo"]
+	for i: int in Hall.UNDO_MAX - undo.size():
+		undo.push_front((undo[1] as Array).duplicate())
+	var pushed: Array = hall.state["at"].duplicate()
+	hall._again()
+	_run()
+	assert_eq(hall.counted("rime_hall_3"), 0)
+	assert_eq(hall.state["undo"].size(), Hall.UNDO_MAX)
+	_load()
+	assert_eq(hall.state["undo"].size(), Hall.UNDO_MAX, "the save keeps the last moves")
+	hall._ring()
+	_run()
+	assert_eq(hall.state["at"], pushed)
+	assert_eq(hall.counted("rime_hall_3"), 1, "the card shows the restored mark")
+
+
 func test_a_full_board_counts_once_and_the_hall_grows() -> void:
 	_open()
 	_to_board(2)
 	assert_eq(hall._hall_stage, 2)
 	for m: Array in hall.boards[2]["way"]:
-		assert_eq(hall.counted("rime_hall_3"), 0)
+		assert_eq(hall.counted("rime_hall_3"), _covered(), "the card counts along")
+		assert_lt(hall.counted("rime_hall_3"), 2)
 		hall.push(m[0], m[1])
 		_run()
 	assert_eq(hall.counted("rime_hall_3"), 2)
@@ -371,6 +482,32 @@ func test_the_lamps_the_table_and_the_book() -> void:
 	_load()
 	assert_not_null(hall._table, "the hall stays as it was left")
 	assert_eq(hall._table_words(), tr("read the guest book"))
+
+
+## Esc twice in the last scene: the second one opens the pause menu as the picture comes back, and the guest
+## book lay on top of it.
+func test_the_guest_book_waits_for_a_free_screen() -> void:
+	_open()
+	_to_board(8)
+	for i: int in Hall.LAMPS:
+		hall._light_lamp(i)
+	hall._tend()
+	var paper: Paper = autofree(Paper.new())
+	world.doc_view = paper
+	world.orbit = autofree(Screens.new())
+	var films := func() -> Array: return get_tree().get_nodes_in_group(StoryScene.FILMS)
+	hall._feast()
+	((films.call() as Array)[0] as Cine).skipped = true
+	await wait_until(func() -> bool: return hall.counted("rime_hall_feast") > 0, 5.0)
+	world.orbit.up = true
+	await wait_until(func() -> bool: return (films.call() as Array).is_empty(), 8.0)
+	await wait_process_frames(5)
+	assert_eq((films.call() as Array).size(), 0, "the film is over")
+	assert_eq(paper.shown.size(), 0, "no page on top of the menu")
+	world.orbit.up = false
+	await wait_until(func() -> bool: return paper.shown.size() == 1, 2.0)
+	assert_eq(paper.shown.size(), 1, "then the book lies open")
+	assert_false(hall._busy)
 
 
 # --- The card and the words -------------------------------------------------------------------------------

@@ -7,12 +7,14 @@ extends CanvasLayer
 ##   Curiosities  every easter egg: a silhouette and a hint until found, then its story
 ##   Collection   keepsakes, trinkets and Museum progress
 ##   Artists      music and credits
+##   Said lately  the last lines anybody spoke (ui/said_lately.gd)
 ## What is found stands in front, with its name; what is still out there is one small dim shape each,
 ## which gives its hint. The chosen one is cyan and shows on the right.
 
 signal closed
 
 const OrbitEmblem := preload("res://ui/orbit_emblem.gd")
+const FavourMemories := preload("res://ui/favour_memories.gd")
 
 # l10n:begin
 const TABS: Array[Dictionary] = [
@@ -22,6 +24,7 @@ const TABS: Array[Dictionary] = [
 	{"id": "curiosities", "name": "Curiosities"},
 	{"id": "collection", "name": "Collection"},
 	{"id": "artists", "name": "Artists"},  # [tunes]
+	{"id": "said", "name": "Said lately"},
 ]
 # l10n:end
 ## The widest and tallest the book gets: on a large or ultra-wide screen it stays in the middle.
@@ -198,7 +201,7 @@ func open_screen(tab: String = "") -> void:
 	_build_tab()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	EventBus.ui_modal_changed.emit(true)
-	Audio.play("whoosh", 1.5, -14.0)
+	Audio.play("whoosh", 1.5, -14.0, 0.04, "menu")
 	if _tween:
 		_tween.kill()
 	_root.modulate.a = 0.0
@@ -239,12 +242,12 @@ func _set_tab(id: String) -> void:
 func _input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	if Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var i: int = 0
 		for k: int in TABS.size():
 			if TABS[k]["id"] == _tab:
 				i = k
-		var step: int = 1 if event.is_action_pressed("ui_tab_next") else TABS.size() - 1
+		var step: int = 1 if Settings.just_pressed(event, "ui_tab_next") else TABS.size() - 1
 		_set_tab(str(TABS[(i + step) % TABS.size()]["id"]))
 		get_viewport().set_input_as_handled()
 
@@ -252,7 +255,7 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("open_juno") or event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if MenuNav.opener(event, "open_juno") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_screen()
 		get_viewport().set_input_as_handled()
 
@@ -297,9 +300,10 @@ func _build_tab() -> void:
 			first = _build_collection()
 		"artists":
 			first = CodexArtists.build(self, _body)  # [tunes]
-	if first:
-		_focus_first = first
-		_focus_tab.call_deferred()
+		"said":
+			first = SaidLately.build(_body)
+	_focus_first = first if first else _tab_buttons[_tab]  # an empty page has nothing to stand on
+	_focus_tab.call_deferred()
 
 
 var _focus_first: Control
@@ -314,8 +318,17 @@ func _focus_tab() -> void:
 ## Focus taken before the page is laid out scrolled it to a wrong place: show the top, or as far
 ## down as the chosen thing needs.
 func _show_focus() -> void:
-	for i: int in 2:
-		await get_tree().process_frame
+	_in_frames(2, _bring_focus_into_view)
+
+
+## Connected and not awaited: a book closed and gone before then is simply forgotten.
+func _in_frames(n: int, then: Callable) -> void:
+	var step: Callable = then if n <= 1 else _in_frames.bind(n - 1, then)
+	if not get_tree().process_frame.is_connected(step):  # two tabs in one frame ask once
+		get_tree().process_frame.connect(step, CONNECT_ONE_SHOT)
+
+
+func _bring_focus_into_view() -> void:
 	if not is_open or not is_instance_valid(_focus_first) or not _focus_first.has_focus():
 		return
 	var n: Node = _focus_first.get_parent()
@@ -323,9 +336,15 @@ func _show_focus() -> void:
 		n = n.get_parent()
 	if n:
 		(n as ScrollContainer).scroll_vertical = 0
-		await get_tree().process_frame
-		if is_instance_valid(n) and is_instance_valid(_focus_first):
-			(n as ScrollContainer).ensure_control_visible(_focus_first)
+		_in_frames(1, _ensure_focus_seen)
+
+
+func _ensure_focus_seen() -> void:
+	var n: Node = _focus_first if is_instance_valid(_focus_first) else null
+	while n != null and not n is ScrollContainer:
+		n = n.get_parent()
+	if n:
+		(n as ScrollContainer).ensure_control_visible(_focus_first)
 
 
 func _scroll() -> ScrollContainer:
@@ -610,6 +629,11 @@ func _build_codex() -> Control:
 				first = b
 				chosen = e
 		shelves_done(rows, 150.0)
+	# Like the TV visions, these notes sit outside the discovery count.
+	var memory := _build_favours(list, wanted, FavourIndex.campaign())
+	if not memory.is_empty():
+		first = memory["button"]
+		chosen = memory["entry"]
 	var seen := _build_visions(list, wanted)
 	if not seen.is_empty():
 		first = seen["button"] if first == null or bool(seen["wanted"]) else first
@@ -645,6 +669,33 @@ func _build_codex() -> Control:
 		if pending != "":
 			GameState.flags["codex_lesson"] = ""
 	return first
+
+
+## The same list and detail pane as the other finds. Read the campaign
+## once while building this page. Focus, hover and presses reuse the rows.
+func _build_favours(list: VBoxContainer, wanted: String, finished: Array[Dictionary]) -> Dictionary:
+	var notes := FavourMemories.entries(finished)
+	if notes.is_empty():
+		return {}
+	var heading := UITheme.label(tr("Finished favours").to_upper(), 14, UITheme.CREAM)
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list.add_child(heading)
+	var pick: Dictionary = {}
+	var planet := ""
+	var flow: HFlowContainer = null
+	for e: Dictionary in notes:
+		if flow == null or e["planet"] != planet:
+			if flow != null:
+				_fit_tiles(flow, 150.0)
+			planet = str(e["planet"])
+			list.add_child(UITheme.label(Homeward.planet_name(Homeward.planet_index(planet)).to_upper(), 14, UITheme.MUTED))
+			flow = flow_in(list)
+		var b := _entry_button(e, "book")
+		flow.add_child(b)
+		if e["key"] == wanted:
+			pick = {"button": b, "entry": e}
+	_fit_tiles(flow, 150.0)
+	return pick
 
 
 # --- Visions: what the old TVs showed (story/vision_tvs.gd) ------------------------------------
@@ -701,6 +752,8 @@ func _build_visions(list: VBoxContainer, wanted: String) -> Dictionary:
 static func _is_got(e: Dictionary) -> bool:
 	if e.is_empty():
 		return false
+	if e["cat"] == "favours":
+		return true  # The index only returns completed work.
 	return VisionTvs.is_found(str(e["id"])) if e["cat"] == "visions" else Codex.is_unlocked(str(e["key"]))
 
 
@@ -764,7 +817,7 @@ func _show_entry(e: Dictionary) -> void:
 	_d_mark.visible = log_id == Homeward.ORBIT_LOG or log_id == Homeward.GREEN_LOG
 	for c: Node in _d_art.get_children():
 		c.queue_free()
-	var art := art_view(str(e["key"]), got) if not _d_mark.visible else null
+	var art := art_view(str(e["key"]), got) if not _d_mark.visible and e["cat"] != "favours" else null
 	if art:
 		_d_art.add_child(art)
 	_d_art.visible = art != null
@@ -781,6 +834,8 @@ func _show_entry(e: Dictionary) -> void:
 			cat_name = tr(str(cat["name"])).to_upper()
 	if vision:
 		cat_name = tr("Visions on old TVs").to_upper()
+	elif e["cat"] == "favours":
+		cat_name = Homeward.planet_name(Homeward.planet_index(str(e["planet"]))).to_upper()
 	_d_watch.visible = vision and got
 	_d_watch.set_meta("vision", str(e["id"]) if vision else "")
 	_d_cat.text = cat_name
@@ -963,7 +1018,7 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 		_c_text.text = tr("Hint: %s") % tr(Museum.hint(x)) if Museum.hint(x) != "" else ""
 	if planet != "all" and planet != "verdance" and not got and not Homeward.discovered(Homeward.planet_index(planet)):
 		_c_where.text = "? ? ?"
-		_c_text.text = tr("Keep exploring.")
+		_c_text.text = tr("Follow your goals to reach this planet.")
 	elif x.get("kind") == "treasure":
 		_c_where.text += "   ·   " + TreasureShelf.base_label(planet, int(x["site"]), str(x["id"]))
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
@@ -1014,7 +1069,7 @@ func _build_achievements() -> Control:
 	var got: Array = Achievements.shown_defs().filter(func(a: Dictionary) -> bool: return um.has(a["id"]))
 	var rest: Array = Achievements.shown_defs().filter(func(a: Dictionary) -> bool: return not um.has(a["id"]))
 	got.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(um[a["id"]]) > float(um[b["id"]]))
-	rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return Achievements.progress(str(a["id"])) > Achievements.progress(str(b["id"])))
+	rest.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return (-1.0 if Achievements.secret(a) else Achievements.progress(str(a["id"]))) > (-1.0 if Achievements.secret(b) else Achievements.progress(str(b["id"]))))  # the secret ones last
 	for part: Array in [[tr("Unlocked"), got], [tr("Still to do"), rest]]:
 		if (part[1] as Array).is_empty():
 			continue
@@ -1037,6 +1092,7 @@ func _build_achievements() -> Control:
 func _achievement_card(a: Dictionary) -> Button:
 	var id: String = str(a["id"])
 	var got: bool = Achievements.is_unlocked(id)
+	var secret: bool = Achievements.secret(a)
 	var b := Button.new()
 	b.custom_minimum_size = Vector2(0, 84)
 	b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1058,21 +1114,23 @@ func _achievement_card(a: Dictionary) -> Button:
 	vb.add_theme_constant_override("separation", 2)
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	hb.add_child(vb)
-	var n := UITheme.label(tr(str(a["name"])), 16, UITheme.CREAM)
+	var n := UITheme.label(tr("Secret achievement") if secret else tr(str(a["name"])), 16, UITheme.CREAM)
 	n.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	n.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(n)
-	var d := UITheme.label(tr(str(a.get("desc", ""))), 14, UITheme.MUTED)
+	var d := UITheme.label(tr("You will know it when you do it.") if secret else tr(str(a.get("desc", ""))), 14, UITheme.MUTED)
 	d.autowrap_mode = TextServer.AUTOWRAP_WORD
 	d.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.add_child(d)
 	if got:
 		var stamp: Variant = Achievements.unlocked_map()[id]
 		var dated: bool = (stamp is float or stamp is int) and float(stamp) > 86400.0  # [o181] an old world's plain true has no date
-		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(int(float(stamp))) if dated else tr("Unlocked"), 14, UITheme.ICE)
+		var l := UITheme.label(tr("Unlocked  ·  %s") % Time.get_date_string_from_unix_time(L10nFmt.local_unix(float(stamp))) if dated else tr("Unlocked"), 14, UITheme.ICE)
 		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(l)
-	else:
+	elif secret:
+		pass  # how far along would tell what it is
+	elif not a.has("planet") or Achievements.is_on(str(a["planet"])):  # a planet counts its own only while Lumi is there: no "0 / 16" from afar
 		var row := HBoxContainer.new()
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		vb.add_child(row)
@@ -1087,7 +1145,7 @@ func _achievement_card(a: Dictionary) -> Button:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(bar)
 		var c: Dictionary = a.get("cond", {})
-		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.value_of(c)), _amount(c, float(c.get("target", 1)))], 14, UITheme.MUTED)
+		var pl := UITheme.label("  %s / %s" % [_amount(c, Achievements.journey_value(c)), _amount(c, float(c.get("target", 1)))], 14, UITheme.MUTED)
 		pl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(pl)
 	UITheme.juice(b)
@@ -1215,6 +1273,8 @@ func _stat_card(parent: Control, title: String, rows: Array) -> Control:
 # --- Formatting ----------------------------------------------------------------------
 
 static func _int(v: Variant) -> String:
+	if absf(float(v)) >= 1.0e15:  # past whole numbers, and past int's end it read -9,223,372,036...
+		return Settings.fmt(BigNum.from_float(float(v)))
 	return _group(int(round(float(v))))
 
 
@@ -1253,10 +1313,8 @@ static func _time(s: float) -> String:
 
 
 static func _short(v: float) -> String:
-	if v >= 1.0e6:
-		return "%.1fM" % (v / 1.0e6)
-	if v >= 10000.0:
-		return "%.1fK" % (v / 1000.0)
+	if v >= 1000.0:
+		return Currencies.have_text(v)
 	if is_equal_approx(v, round(v)) or v >= 100.0:
 		return _group(int(round(v)))
 	return "%.1f" % v

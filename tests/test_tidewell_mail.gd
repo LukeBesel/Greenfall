@@ -6,6 +6,7 @@ extends GutTest
 const Run := preload("res://planet/planets/tidewell/mail_run.gd")
 const Lane := preload("res://planet/planets/tidewell/mail_lane.gd")
 const Words := preload("res://planet/planets/tidewell/mail_words.gd")
+const Props := preload("res://planet/planets/tidewell/mail_props.gd")
 const Lines := preload("res://planet/planets/tidewell/sea_lines.gd")
 
 var _old: Array
@@ -55,14 +56,67 @@ func test_the_card_asks_for_every_spot_and_the_letter_of_each_leg() -> void:
 	assert_eq(Words.letters().size(), run.legs(), "a letter for each stop")
 
 
-func test_no_postcard_comes_twice() -> void:
+func test_nothing_in_the_water_says_the_same_twice() -> void:
 	var run: Node3D = autofree(Run.new())
-	var sacks: int = 0
+	var count: Dictionary = {}
 	for leg: int in run.legs():
+		assert_eq((run.cfg["finds"][leg] as Array).size(), run.spots_of(leg), "leg %d" % leg)
 		for k: int in run.spots_of(leg):
-			sacks += 1 if run.is_sack(k) else 0
-	assert_gt(sacks, 5)
-	assert_lte(sacks, Words.postcards().size())
+			var kind: String = run.kind_of(leg, k)
+			assert_eq(run.nth_of(leg, k), int(count.get(kind, 0)))
+			count[kind] = int(count.get(kind, 0)) + 1
+	assert_gt(int(count["sack"]), 4)
+	assert_lte(int(count["sack"]), Words.postcards().size())
+	var prompts: Dictionary = {}
+	for kind: String in count:
+		prompts[Words.prompt(kind)] = true
+		if kind not in ["bell", "lamp", "sack"]:
+			assert_eq(Words.finds(kind).size(), int(count[kind]), kind)
+		if kind not in ["bell", "lamp"]:
+			assert_gt((autofree(Props.find(kind)) as Node3D).get_child_count(), 0, kind)
+	assert_eq(prompts.size(), count.size(), "each kind has its own words on the key")
+
+
+func test_every_leg_has_something_of_its_own() -> void:
+	var run: Node3D = autofree(Run.new())
+	var before: Array = []
+	for leg: int in run.legs():
+		var kinds: Array = run.cfg["finds"][leg]
+		assert_ne(kinds, before, "leg %d" % leg)
+		before = kinds
+
+
+## From the sixth base on a trip at sea stands between two bases, and a leg never sails to a base that
+## still sleeps.
+func test_bases_and_trips_at_sea_take_turns() -> void:
+	var steps: Array = PlanetSteps.objectives([], "tidewell")
+	var awake: Array = [0]
+	var sea: bool = false
+	var run: Node3D = autofree(Run.new())
+	for d: Dictionary in steps:
+		var id: String = str(d["id"])
+		if id.begins_with("hub_wake_"):
+			var nth: int = int(id.trim_prefix("hub_wake_"))
+			if nth > 6:
+				assert_true(sea, "a trip before base %d" % nth)
+			sea = false
+			awake.append(nth - 1)
+		if d.get("trail") == "mail":
+			sea = true
+			if d.get("part") == "leg" and int(run.cfg["stops"][int(d["leg"]) + 1]) >= 0:
+				assert_has(awake, int(run.cfg["stops"][int(d["leg"]) + 1]), id)
+
+
+## The last bases cost something that counts, and never more than the test player had by then
+## (docs/PACING.md).
+func test_late_bases_have_prices_that_grow_with_the_wallet() -> void:
+	var before: float = 0.0
+	for n: int in range(5, 11):
+		var cost: float = float(Hub.far_cost(n, 2)["cubes"])
+		assert_gt(cost, before * 2.0, "base %d" % (n + 2))
+		before = cost
+	assert_gt(float(Hub.far_cost(8, 2)["cubes"]), 5e8)
+	assert_lt(before, 2e10)
 
 
 func test_the_round_calls_only_at_bases_the_story_wakes() -> void:
@@ -169,12 +223,16 @@ class Sea extends Node3D:
 	var patch: Patch
 	var interactables: Interactables
 
+	func try_interact(p: Patch) -> void:
+		interactables.try_use(p.global_position)
 
-## He rode the sled up to the boat and got off: the next E put him on the sled again.
-func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
-	HoverSled.register_upgrade()
-	var upgrades: Dictionary = GameState.upgrades
-	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
+
+class BoatRace extends Races:
+	func _ready() -> void:
+		pass  # Keep the ride check without setting up race boards and a HUD.
+
+
+func _moored_mail() -> Run:
 	var w := Sea.new()
 	w.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child_autofree(w)
@@ -189,11 +247,64 @@ func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
 	w.patch.sphere_motor = SphereMotor.new()
 	w.patch.world = w
 	w.add_child(w.patch)
-	var run: Node3D = Run.new()
+	var run := Run.new()
 	run._world = w
-	run._state = {"at": [0.0, 1.0, 0.0], "look": [0.0, 0.0, -1.0]}
+	run.lane = _sea(false)
+	run._state = {"at": [0.0, 1.0, 0.0], "look": [0.0, 0.0, -1.0], "done": []}
 	w.add_child(run)
 	run._build_boat()
+	return run
+
+
+func test_a_slow_boat_ignores_interact_until_the_race_ends() -> void:
+	GameState.stats[Run.BOAT_STEP] = 1
+	var mail := _moored_mail()
+	var w := mail._world as Sea
+	var race := BoatRace.new()
+	race.name = "Races"
+	race.world = w
+	race.planet = "tidewell"
+	w.add_child(race)
+	var controls := FeelProbe.FeelInput.new()
+	var p := w.patch
+	p.input = controls
+	p.global_position = mail.boat.global_position
+	controls.interact = true
+	p._handle_interact()
+	assert_true(race._aboard(), "E takes the wheel")
+
+	var start := p.global_position
+	var way := Races.Way.new(PackedVector3Array([start.normalized(), Vector3.RIGHT]), w.orbit.globe.terrain.R)
+	race.run = {"ride": "boat", "m": 0.0, "lost": 0.0}
+	p.sphere_motor.hv = Vector3.RIGHT * 2.9
+	assert_eq(w.interactables.prompt(start), "")
+	controls.interact = true
+	p._handle_interact()
+	assert_true(race._aboard() and not race._still_on(way, p.global_position, 0.016, 1.0), "E cannot end the race")
+	assert_true(Races.running(w))
+	assert_eq(p.global_position, start)
+
+	race.run.clear()
+	p.sphere_motor.hv = Vector3.RIGHT * 3.0
+	assert_eq(w.interactables.prompt(start), "")
+	controls.interact = true
+	p._handle_interact()
+	assert_true(race._aboard(), "still too fast")
+	p.sphere_motor.hv = Vector3.RIGHT * 2.9
+	assert_ne(w.interactables.prompt(start), "")
+	controls.interact = true
+	p._handle_interact()
+	assert_false(race._aboard(), "E steps off after the race")
+	assert_false(p.has_meta("aboard"))
+
+
+## He rode the sled up to the boat and got off: the next E put him on the sled again.
+func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
+	HoverSled.register_upgrade()
+	var upgrades: Dictionary = GameState.upgrades
+	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
+	var run := _moored_mail()
+	var w := run._world as Sea
 	var e: Dictionary = w.interactables._items[0]
 	e["enabled"] = Callable()  # no rocket in this small world
 	var sled := HoverSled.new()

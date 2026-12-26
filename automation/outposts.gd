@@ -373,7 +373,7 @@ func repair_block(i: int) -> String:
 	if level_of(i) >= 1:
 		return tr("Already repaired.")
 	if items.size() > i and items[i].busy:
-		return "Building..."
+		return tr("Building.")
 	if clean_fraction(i) < clean_needed():
 		return tr("Clear the trash around it first (%d%% of %d%%).") % [int(clean_fraction(i) * 100.0), int(clean_needed() * 100.0)]
 	if not Hub.can_pay(repair_cost(i)):
@@ -390,7 +390,7 @@ func upgrade_block(i: int) -> String:
 	if lv >= max_level():
 		return tr("Fully upgraded.")
 	if items.size() > i and items[i].busy:
-		return "Building..."
+		return tr("Building.")
 	if not Hub.can_pay(upgrade_cost(i)):
 		return tr("Not enough %s or Parts.") % Currencies.local_unit()  # [money] [planets-money] the planet's money
 	return ""

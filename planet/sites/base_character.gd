@@ -38,6 +38,8 @@ var town_r: float = 116.0
 var rng := RandomNumberGenerator.new()
 ## Solid footprints this layer added (site-local): the junk keeps off them, the site reports them.
 var foot: Array[Rect2] = []
+## The street trees it planted (TownLook.tree): their crowns hide what hangs behind (planet/bellford/street_wakes.gd).
+var trees: Array[Vector2] = []
 var _builder: BaseLook
 var _body: StaticBody3D
 ## [arrival] Set by a builder to name its showpiece (site-local; y = the height to frame). INF: worked out.

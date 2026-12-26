@@ -1,0 +1,26 @@
+{
+ "Build every kind of robot.": {
+  "de": "Bau jede Roboterart.",
+  "es": "Construye todos los tipos de robot.",
+  "fr": "Construis chaque sorte de robot.",
+  "ja": "すべての種類のロボットを作る。",
+  "pt_BR": "Construa todos os tipos de robô.",
+  "zh_CN": "建造每一种机器人。"
+ },
+ "Visit every kind of landmark.": {
+  "de": "Besuch jede Art von Wahrzeichen.",
+  "es": "Visita todos los tipos de lugar de interés.",
+  "fr": "Visite chaque sorte de repère.",
+  "ja": "すべての種類のランドマークを訪れる。",
+  "pt_BR": "Visite todos os tipos de marco.",
+  "zh_CN": "参观每一种地标。"
+ },
+ "All three Settler parts fitted: +%d%% speed.": {
+  "de": "Alle drei Siedler-Teile montiert: +%d %% Tempo.",
+  "es": "Las tres piezas de los Colonos instaladas: +%d%% de velocidad.",
+  "fr": "Les trois pièces des Colons installées : +%d %% de vitesse.",
+  "ja": "入植者のパーツ3つをすべて装着：速度 +%d%%。",
+  "pt_BR": "As três peças dos Colonos instaladas: +%d%% de velocidade.",
+  "zh_CN": "三件定居者零件全部装上：速度 +%d%%。"
+ }
+}

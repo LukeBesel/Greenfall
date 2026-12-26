@@ -9,6 +9,7 @@ extends RefCounted
 const OUTSKIRTS_PATH := "res://planet/planets/rime/rime_outskirts.gd"
 const TALES_PATH := "res://planet/planets/rime/tales/tales.gd"
 const FUN_PATH := "res://planet/planets/rime/fun/fun.gd"
+const SUNS_PATH := "res://planet/planets/rime/ice_suns.gd"
 const FINISH_PATH := "res://planet/planets/rime/rime_finish.gd"
 
 
@@ -30,6 +31,10 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 		var fun: Node3D = (load(FUN_PATH) as GDScript).new()  # what is only for fun (fun/fun.gd)
 		fun.call("setup", ctx, land)
 		host.add_child(fun)
+		var suns: Node3D = (load(SUNS_PATH) as GDScript).new()  # five suns of ice outside the home camp (ice_suns.gd)
+		suns.call("setup", "ice_suns", ctx, land)
+		suns.set("world", host)
+		host.add_child(suns)
 	return land
 
 
@@ -38,6 +43,13 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 static func _restore_finish(host: Node, ctx: Dictionary) -> void:
 	if ResourceLoader.exists(FINISH_PATH) and GameState.flags.has("rime_lead"):
 		(load(FINISH_PATH) as GDScript).restore(host, ctx)
+
+
+## The film's set for systems/finish_ahead.gd, drawn unseen while the last hexes are cleaned.
+static func rehearsal(host: Node, _ctx: Dictionary) -> Node:
+	var n: Node = (load("res://planet/planets/rime/finish_rehearsal.gd") as GDScript).new()
+	host.add_child(n)
+	return n
 
 
 ## Called once at 100% when no screen is open. ctx: planet, index, lumi, site. Returns a node

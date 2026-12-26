@@ -133,7 +133,22 @@ func _too_late(i: int) -> bool:
 		from = 1.0 - Homeward.SHARE_EPS
 	elif k > 0 and str(g.get("key", "")) == "cubes_cashed":
 		from = NO_BALES_FROM
+	if k > 0 and _pays_nothing(g):
+		return value_of(i) < target_of(i)
 	return from <= 1.0 and value_of(i) < target_of(i) and Homeward.stored_pct(k) >= from
+
+
+## A planet's small goals come up after its story. By then "Burn 200 bales" could stand on the card for half an
+## hour, for a reward nobody would notice, right after the story's great moment: the card goes on to the next real
+## one. A goal that is reached all the same is still paid, without a word.
+const SMALL_CHANGE: float = 0.00001
+
+
+func _pays_nothing(g: Dictionary) -> bool:
+	var pay: float = float((g.get("reward", {}) as Dictionary).get("cubes", 0.0))
+	if pay <= 0.0 or g.has("trail") or g.get("type") == "planet_pct":
+		return false  # it pays in something else, or it is a stretch of the way to 100%
+	return pay < BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float() * SMALL_CHANGE
 
 
 func done_count() -> int:
@@ -308,8 +323,23 @@ func progress(i: int) -> float:
 	return clampf(value_of(i) / maxf(target_of(i), 0.0001), 0.0, 1.0)
 
 
+## With "pay_least" a late goal's money stays under a tenth of all that was earned on this planet (and never
+## under that number): who cleans far ahead of the bases must not get the rest of the planet for nothing.
+const PAY_SHARE: float = 0.1
+
+
 func reward_of(i: int) -> Dictionary:
-	return chain[i].get("reward", {})
+	var r: Dictionary = chain[i].get("reward", {})
+	if not chain[i].has("pay_least"):
+		return r
+	var earned: float = BigNum.from_serialized(GameState.stats.get("cubes_earned_total", [0.0, 0])).to_float()
+	var most: float = maxf(earned * PAY_SHARE, float(chain[i]["pay_least"]))
+	if most >= float(r.get("cubes", 0.0)):
+		return r
+	r = r.duplicate()
+	var step: float = pow(10.0, floorf(log(most) / log(10.0)) - 1.0)
+	r["cubes"] = floorf(most / step + 0.001) * step  # two digits: the card's number does not run
+	return r
 
 
 func _process(delta: float) -> void:

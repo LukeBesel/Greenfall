@@ -8,6 +8,10 @@ shader_type spatial;
 // oily slicks and turns deep blue as it is cleaned; a slow swell mottles it and breaks the sun's
 // sheen (rougher than before: a broad soft glint path, not a hard dot).
 
+#ifdef CB_PATTERN  // art/hatch.gd
+#include "res://art/shaders/cb_hatch.gdshaderinc"
+#endif
+
 uniform sampler2D shell_a : filter_nearest;
 uniform sampler2D shell_b : filter_nearest;
 uniform sampler2D shell_c : filter_nearest, hint_default_black;  // [water] R = water dirt
@@ -168,6 +172,11 @@ void fragment() {
 	// Land inside a hex that has none of its own (the rim of an all-water hex): shore ground.
 	ground = mix(sand_col * 0.9, ground, smoothstep(0.0, 0.12, 1.0 - water));
 	ground = mix(ground, sand_col, sand * 0.6);
+#ifdef CB_PATTERN
+	if (cb_pattern > 0.0) {
+		ground *= 1.0 + cb_pattern * (junk / land) * (0.16 - 0.32 * cb_hatch(wpos, normalize(wpos), 28.0));
+	}
+#endif
 	vec3 col = mix(ground, sea, wm);
 	col = mix(col, foam_col, foam * 0.55);
 

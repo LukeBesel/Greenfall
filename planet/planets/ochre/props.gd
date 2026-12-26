@@ -502,6 +502,7 @@ static func foliage_mat() -> ShaderMaterial:
 	return _cached_mat("foliage", func() -> Material:
 		var m := ShaderMaterial.new()
 		m.shader = preload("res://planet/planets/ochre/ochre_foliage.gdshader")
+		FloraKit.sways(m, "sway", 0.06)
 		return m) as ShaderMaterial
 
 

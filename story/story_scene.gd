@@ -24,13 +24,22 @@ static func busy(w: Node) -> bool:
 	var core: Node = w.get_node_or_null("CoreCharge")
 	if core == null and w.get("core_charge") is Node:
 		core = w.get("core_charge")
-	if core != null and bool(core.get("_busy")):
+	if core != null and core.get("_busy") == true:
 		return true
 	var seed_scene: Variant = w.get("first_seed")
 	if seed_scene is FirstSeed and bool((seed_scene as FirstSeed).get("_active")):
 		return true
 	var eggs: Variant = w.get("eggs")  # the last broadcast on the old set, and WREN's telescope
 	return is_instance_valid(eggs) and (is_instance_valid(eggs.get("_tv")) or is_instance_valid(eggs.get("_peek")))
+
+
+## Lumi stands still from now on. Without his controls he only brakes, and from the boost or the sled he slides 8 to
+## 100 m out of a shot that looks at the spot where he was.
+static func stand_still(w: Node) -> void:
+	var patch: Variant = w.get("patch") if is_instance_valid(w) else null
+	var motor: Variant = patch.get("sphere_motor") if is_instance_valid(patch) else null
+	if motor is SphereMotor:
+		(motor as SphereMotor).hv = Vector3.ZERO
 
 
 ## Lumi's controls and the camera, together. On the round world the camera is the orbit's: scenes
@@ -63,6 +72,19 @@ static func juno_open(w: Node) -> bool:
 	return hub != null and hub.is_open
 
 
+## A menu, the map, one of Juno's pages or a film is up.
+static func taken(w: Node) -> bool:
+	return screen_over(w) or juno_open(w) or busy(w)
+
+
+## `await StoryScene.screen_free(self, world)` before a page that opens a while after the press, not on it.
+## The map or the pause menu may have come up meanwhile: the page lay on top, and putting it away let the
+## game run on under the menu.
+static func screen_free(n: Node, w: Node) -> void:
+	while n.is_inside_tree() and taken(w):
+		await frame(n)
+
+
 ## A press the world must not see behind a picture. Some come as actions.
 static func is_press(event: InputEvent) -> bool:
 	return (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventAction) and event.is_pressed()
@@ -70,7 +92,7 @@ static func is_press(event: InputEvent) -> bool:
 
 ## Keeps presses from the world, but not a controller's Start: the pause menu opens over the picture.
 static func swallow(vp: Viewport, event: InputEvent) -> void:
-	if is_press(event) and not (event.is_action_pressed("pause") and not event.is_action_pressed("ui_cancel")):
+	if is_press(event) and not (Settings.just_pressed(event, "pause") and not Settings.just_pressed(event, "ui_cancel")):
 		vp.set_input_as_handled()
 
 

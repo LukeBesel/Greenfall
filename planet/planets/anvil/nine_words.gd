@@ -67,7 +67,7 @@ static func hint(id: String) -> String:
 
 ## A hint with the metres that are left.
 static func metres(text: String, m: float) -> String:
-	return _t("%s  %d m") % [text, roundi(m)]
+	return _t("%s  %d m") % [text, roundi(m)] if is_finite(m) else text  # INF: it is not on the way
 
 
 ## The key strip.
@@ -135,7 +135,7 @@ static func wren(id: String) -> String:
 		"garden_bell": return _t("Another bell. There must be one in every garden along this line.")
 		"downhill": return _t("A little downhill from here. Heavy trains take their time to stop, so give it some.")
 		"quarry": return _t("Five tracks, five gardens. He built himself a railway station for vegetables.")
-		"first_garden": return _t("One home. The bed was already dug. It was only waiting for the soil.")
+		"first_garden": return _t("One home. The bed was ready. It was only waiting for the soil.")
 		"last_garden": return _t("That was the last one. It is very quiet down there now. Nice quiet.")
 	return ""
 
@@ -146,7 +146,7 @@ static func closing() -> PackedStringArray:
 		_t("Look up, Lumi. The terraces."),
 		_t("They must have waited for the train to come in. Now they are all putting their lights on."),
 		_t("One line a night, for years. He never wrote down why. I think he didn't know it was kindness."),
-		_t("There are more pots than gardens on that list. So there are more gardens. Let's find them."),
+		_t("Three hundred pots, and only five gardens here. There must be more. Let's find them."),
 	])
 
 
@@ -157,7 +157,7 @@ static func letters() -> Dictionary:
 		"waybill": {"kind": "log", "header": _t("W A Y B I L L"), "title": _t("Night train, Engine Nine"),
 			"body": _t("Behind the engine, in this order:\n\n1. Soil\n2. Water\n3. Saplings\n4. Glass\n\nAt Kiln Street, add: pots.\n\nPurpose of journey: none entered.\nAuthorised by: none entered.\nWeight checked twice.")},
 		"order": {"kind": "receipt", "header": _t("K I L N   S T R E E T   P O T T E R S"), "title": _t("Order, three hundred pots"),
-			"body": _t("Three hundred flower pots, plain, with a hole in the bottom.\n\nPlease press a number into each one, starting at 1.\n\nWhat for: the customer would not say.\nPaid: in full, in very small coins, all counted.\n\nNote for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked.")},
+			"body": _t("Three hundred flower pots, plain, with a hole in the bottom.\n\nPlease press a number into each one, starting at 216.\n\nWhat for: the customer would not say.\nPaid: in full, in very small coins, all counted.\n\nNote for the night shift: leave them on the platform. He comes just after midnight. He does not like to be thanked.")},
 		"book": {"kind": "log", "header": _t("E N G I N E   N I N E"), "title": _t("The driver's book"),
-			"body": _t("Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n\nNight 2. Garden still dry. Brought more water. Report tomorrow.\n\nNight 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n\nNight 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n\nNight 900. Asked for the number of gardens. Said I was still counting. This is true.\n\nNight 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n\nNight 1,307. Train half made up. Told to stay at my desk and count. If someone finds this: soil, water, saplings, glass. They know what to do with it.")},
+			"body": _t("Night 1. One garden found at the quarry. To be reported. It looked dry. Brought water first.\n\nNight 2. Still dry. More water. Report tomorrow.\n\nNight 40. Four gardens. Brought soil. Engine not in the books, so the journey is not in the books.\n\nNight 212. Late by two minutes. Somebody had left a lamp on for me. Did not count the lamp.\n\nNight 900. Asked for the number of gardens. Said I was still counting. This is true.\n\nNight 1,306. Three hundred pots ordered. There will be more gardens than I have numbers for. Good.\n\nNight 1,307. Train half made up. Told to stay at my desk and count. I still roll the engine out and back, so the wheels stay round. For whoever finds this: soil, water, saplings, glass. Thank you.")},
 	}

@@ -1212,7 +1212,7 @@ static func _ending(so: SliceOrbit) -> void:
 	var hp: HubPurpose = os_.purpose
 	var p: Patch = w.get("patch") as Patch
 	var hd: HomewardDirector = HomewardDirector.of(w)
-	# WREN's lines from the walk's start: after the full flight the sixth wake is calm enough that she
+	# WREN's lines from the walk's start: after the full flight the sixth wake is calm enough that he
 	# calls Lumi home before this part begins (the short ending walk reaches it first).
 	var said: Array[String] = _wren
 	_check(Homeward.ends_here() and Homeward.ending_open(), "six stations awake: the ending is on offer")
@@ -1483,7 +1483,7 @@ static func _late(so: SliceOrbit) -> void:
 	await _wait(tree, 1.0)
 	_check(not sm_.is_open, "Esc closes the map")
 	print("%s   input %s, modal %s, paused %s" % [TAG, (p.input as PlayerInput).enabled, so.any_modal_open(), tree.paused])
-	# [planets] No "to be continued" card any more: Ochre is open, WREN says her lines and the card
+	# [planets] No "to be continued" card any more: Ochre is open, WREN says his lines and the card
 	# goes on to the flight (tools/walk_planets.gd flies there and back).
 	Engine.time_scale = 4.0
 	await tree.create_timer(30.0).timeout

@@ -3,6 +3,7 @@ extends GutTest
 ## the skates on Lumi's motor, and what a save keeps. The whole chapter is played by
 ## tools/rime_tale_preview.gd (--rime-tale=lake).
 
+const Ice := preload("res://planet/planets/rime/tales/ice.gd")
 const Lake := preload("res://planet/planets/rime/tales/lake.gd")
 const Lines := preload("res://planet/planets/rime/tales/lake_lines.gd")
 const Skates := preload("res://planet/planets/rime/tales/lake_skates.gd")
@@ -230,6 +231,9 @@ func test_the_right_line_ends_its_round_wherever_its_last_stretch_goes() -> void
 				if int(lake.state["round"]) != r + 1:
 					fail_test("round %d, stretch %d, back %s: the line is whole and the round did not end" % [r + 1, i, back])
 					return
+				if lake._under != "" and not lake._lines.has(lake._under):
+					fail_test("round %d, stretch %d, back %s: the line under him is gone, and it is read in the same tick" % [r + 1, i, back])
+					return
 	pass_test("every last stretch ends its round")
 
 
@@ -427,6 +431,28 @@ func test_a_save_between_two_holes_goes_on_from_the_last() -> void:
 	_join_all(1, 1)
 	assert_eq(int(lake.state["holes"]), 2)
 	assert_eq(int(GameState.stats["rime_lake_6"]), 9)
+
+
+## The big ice is put away when he is far off. His crack between the holes he has joined came back only with his
+## next glide, and it shows which hole was the last.
+func test_his_crack_lies_there_again_when_the_ice_is_laid_again() -> void:
+	_at("rime_lake_6")
+	var way := PackedVector2Array([Lake._hole(0, 0)])
+	way.append_array(Lines.way("big", Lake._hole(0, 0), Lake._hole(0, 1)))
+	_skate(Lines.even(way, 0.3))
+	lake._leave_ice()
+	for k: int in 2:
+		var it: Node3D = Ice.new()
+		lake.add_child(it)
+		lake._ices["big"] = it
+		lake._nodes["big"] = {"holes": {}, "gates": []}
+		lake._tend_holes()
+		assert_not_null(lake._glide_mesh, "laid for the %d. time: from hole to hole" % (k + 1))
+		if lake._glide_mesh != null:
+			assert_eq(lake._glide_mesh.get_parent(), it)
+		lake._undress("big")
+		lake._ices.erase("big")
+		it.free()
 
 
 func test_the_card_asks_for_what_there_is_and_its_words_fit() -> void:

@@ -57,6 +57,7 @@ var max_w: float = 0.0:
 ## "glyph" (part index), "price" (currency and amount), "text" or "reason" (words).
 var _lay: Dictionary = {"lines": [], "w": 0.0, "indent": 0.0}
 var _laid_limit: float = -1.0
+var _laid_px: int = 0
 
 
 static func make(p_px: int = 16, p_color: Color = UITheme.CREAM) -> WorldPrompt:
@@ -100,6 +101,7 @@ func _refresh_glyph() -> void:
 func _relayout() -> void:
 	var limit: float = avail_w()
 	_laid_limit = limit
+	_laid_px = draw_px()
 	_lay = lay_out(shown.get("parts", []), str(shown.get("reason", "")), _specs, _font(), draw_px(), limit)
 	if not shown.is_empty():
 		_hold_w = minf(maxf(_hold_w, content_width()), maxf(limit, content_width()))
@@ -117,7 +119,7 @@ func _font() -> Font:
 ## [hud2] The size the words and the badge are drawn at: every size here goes through it (the
 ## layout, the height, the draw), so a text-size rule only has to change this one place.
 func draw_px() -> int:
-	return px
+	return ReadableUI.px(px)
 
 
 ## One line's height: the words or the key badge, whichever is taller.
@@ -251,7 +253,7 @@ static func _fit_chars(s: String, f: Font, p_px: int, room: float) -> String:
 ## The key at the start of a prompt line: the interact glyph on either device, then 2+ spaces.
 static func lead_key(t: String) -> String:
 	for pad: bool in [false, true]:
-		var ev: InputEvent = Settings.binding("interact", pad)
+		var ev: InputEvent = Settings.prompt_binding("interact", pad)
 		if ev == null:
 			continue
 		var g: String = PadGlyphs.event_name(ev) if pad else Settings.event_label(ev)
@@ -378,7 +380,7 @@ func _process(delta: float) -> void:
 		_target_id = str(p["id"])
 		if _target_id != "" and _target_id == str(shown.get("id", "")):
 			_show(p)  # the same prompt: swap in place
-	if not shown.is_empty() and absf(avail_w() - _laid_limit) > 0.5:
+	if not shown.is_empty() and (absf(avail_w() - _laid_limit) > 0.5 or draw_px() != _laid_px):
 		_relayout()  # [hud2] the screen or the UI scale changed under it
 	var a0: float = _alpha
 	var b0: float = _box_w

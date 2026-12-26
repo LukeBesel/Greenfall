@@ -358,8 +358,8 @@ func test_square_lantern_keeps_the_line_hook_and_the_shared_canopy_surface() -> 
 	for level: int in [1, 2, 5, 1]:
 		town.set_state(c, VerdanceSite.kit_state(level), level)
 		assert_eq(mi.visible, level >= 2)
-		assert_same(mi.get_active_material(leaf), FloraKit.material())
-		assert_same(trunk.get_active_material(wood), FloraKit.material())
+		assert_same(mi.get_active_material(leaf), FloraKit.material_near_fade(), "the crown opens up between the camera and Lumi")
+		assert_same(trunk.get_active_material(wood), FloraKit.material_near_fade())
 		var panes := trunk.get_active_material(glass) as ShaderMaterial
 		assert_eq(panes.get_shader_parameter("powered"), 1.0 if level >= 2 else 0.0, "basket lamps follow the base")
 	var a := am.surface_get_arrays(leaf)
@@ -423,6 +423,7 @@ func test_shop_canopies_share_one_batch_and_leave_the_following_props_in_place()
 			var out := Vector3.FORWARD.rotated(Vector3.UP, PI * 0.5 * profile)
 			var al := out.cross(Vector3.UP)
 			d._deco = StreetDressing.Geo.new()
+			d._cur = d  # an awning's board for the camera hangs here
 			d._rng.seed = seed_v
 			d._awning(Vector3.ZERO, al, out, width, StreetDressing.AWNING[0], profile)
 			assert_eq(d._rng.state, rng.state, "the following dress and colliders keep their positions")

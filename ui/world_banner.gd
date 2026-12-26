@@ -4,14 +4,25 @@ extends CanvasLayer
 ## modifiers spelled out, and the Heirloom starting kit. Fades in, holds, fades out.
 
 const HOLD_S: float = 9.0
+const WIDE: float = 660.0
+const NARROW: float = 380.0
+const TOP: float = 70.0  # under the compass and its distance
+
+
+## Half its width and its top: with a large HUD it keeps under the compass and, as far as the words allow,
+## clear of the goal card.
+static func place(view_w: float) -> Vector2:
+	var goal: float = HudReadable.SAFE + (ChecklistCard.W + 24.0) * Settings.hud_factor()
+	var half: float = clampf(view_w * 0.5 - goal - 12.0, NARROW * 0.5, WIDE * 0.5)
+	return Vector2(half if ReadableUI.drawn() > 1.0 else WIDE * 0.5, TOP * ReadableUI.drawn())
 
 
 static func show_world(world: Node, w: Dictionary) -> WorldBanner:
-	# A new campaign world sets up while the loader still has the flight
-	# receipt. Leave the approach clear and use the pad's one arrival title.
+	# After a flight the pad's one arrival title says all of this too. Leave the approach clear: this
+	# card would lie over that title.
 	var k := Homeward.current_planet()
-	if k > 0 and Loader.active and not Loader.flight_destination.is_empty():
-		var sites := OrbitSites.of(world)
+	var sites := OrbitSites.of(world)
+	if k > 0 and ((sites and sites.flown_in) or (Loader.active and not Loader.flight_destination.is_empty())):
 		if sites and sites.purpose and sites.purpose.queue_planet_title(k, Loader.first_orbit):
 			return null
 	var b := WorldBanner.new()
@@ -33,9 +44,10 @@ func _build(w: Dictionary) -> void:
 	pc.anchor_left = 0.5
 	pc.anchor_right = 0.5
 	pc.anchor_top = 0.0
-	pc.offset_left = -330
-	pc.offset_right = 330
-	pc.offset_top = 70
+	var at: Vector2 = place(get_viewport().get_visible_rect().size.x)
+	pc.offset_left = -at.x
+	pc.offset_right = at.x
+	pc.offset_top = at.y
 	pc.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(pc)
 	var vb := VBoxContainer.new()
@@ -108,7 +120,7 @@ static func crew_text() -> String:
 
 
 ## [planets] The kit Lumi lands with: a campaign planet's arrival kit (data/homeward.json "arrival":
-## the planet's own money, Parts, the robots waiting, research known), else the Seed Mission's
+## the planet's own money, Parts, research known), else the Seed Mission's
 ## Heirloom kit.
 static func kit_text(k: int, compact: bool = false) -> String:
 	if k <= 0:
@@ -119,10 +131,7 @@ static func kit_text(k: int, compact: bool = false) -> String:
 		bits.append(L10nFmt.amount("cubes", float(a["cubes"]), false, str(Homeward.planet_def(k).get("id", ""))))
 	if float(a.get("parts", 0)) > 0.0:
 		bits.append(L10nFmt.amount("parts", float(a["parts"])))
-	var bots: Array = a.get("robots", [])
-	if not bots.is_empty():
-		bits.append(TranslationServer.translate("robots waiting: %d") % bots.size())
-	if compact and not bits.is_empty():
+	if compact:
 		return "   ·   ".join(bits)
 	if int(a.get("research_tier", 0)) > 0:
 		bits.append(TranslationServer.translate("research tier %d known") % int(a["research_tier"]))

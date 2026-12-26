@@ -61,7 +61,9 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 					step.call()
 			else:
 				push_warning("AnvilSites: unknown site " + site_id)
+	AnvilHeat.dress(kit, root, opts)  # molten slag: its light, embers, smoke and what grows back
 	_vary(root, site_id if look == "" else look, opts)
+	KitMesh.own_dirt(root, kit.terrain_mat)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
 	root.set_meta("site", site_id)
@@ -93,7 +95,9 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 		await BuildBudget.check("anvil:" + site_id)
 		if not is_instance_valid(root):
 			return null  # flown on before it stood
+	AnvilHeat.dress(kit, root, opts)  # molten slag: its light, embers, smoke and what grows back
 	_vary(root, site_id if look == "" else look, opts)
+	KitMesh.own_dirt(root, kit.terrain_mat)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
@@ -128,7 +132,7 @@ static func _apply_site_recovery(kit: AnvilEnv, stage: int, restoration: float) 
 	# Preserve exposed oxide on paths and the dark slag on steep faces.
 	var cover := eff(stage, restoration)
 	kit.terrain_mat.set_shader_parameter("restore", cover * 0.88)
-	kit.slag_mat.set_shader_parameter("restore", restoration * 0.8)
+	kit.cover_heaps(cover)  # with the ground and the walls: they turned red and green, and the heaps stayed black
 
 
 ## Restoration actually shown (a high base stage counts too: a rebuilt base is never grim).
@@ -214,6 +218,7 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 	mi.name = "Ground"
 	mi.mesh = st.commit()
 	mi.material_override = kit.terrain_mat
+	mi.set_meta("heights", surface)  # what is set down here later asks this, not the graphics card
 	root.add_child(mi)
 
 
@@ -253,6 +258,7 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 	root.remove_meta("planting_surface")
 	if restoration < 0.08:
 		return
+	kit.set_meta("planted", surface)  # AnvilHeat.dress plants the banks on it, and drops it
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
 	var nz := FastNoiseLite.new()
@@ -277,8 +283,9 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 		path_ribbon(kit, root, pts, 1.8, seed_v + p)
 	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
 	var clear: Rect2 = root.get_meta("keep_clear", Rect2())
+	var wet: Dictionary = AnvilHeat.cells(root)  # no meadow in the slag
 	var near_path := func(x: float, z: float, w: float) -> bool:
-		if (yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0) or _in_clear(clear, Vector3(x, 0, z), 0.5):
+		if (yard.is_finite() and yard.distance_to(Vector3(x, 0, z)) < 13.0) or AnvilHeat.on_slag(wet, x, z) or _in_clear(clear, Vector3(x, 0, z), 0.5):
 			return true
 		for pts: PackedVector3Array in paths:
 			for k: int in range(0, pts.size(), 1):
@@ -292,6 +299,7 @@ static func ground_cover(kit: AnvilEnv, root: Node3D, radius: float, keep_r: flo
 	var flower: ArrayMesh = Meadow._flower_mesh()
 	var gmat := ShaderMaterial.new()
 	gmat.shader = preload("res://planet/planets/anvil/anvil_grass.gdshader")
+	FloraKit.sways(gmat)
 	for kind: int in 2:
 		var want: int = grass_n if kind == 0 else flower_n
 		var xfs: Array[Transform3D] = []
@@ -423,6 +431,21 @@ static func path_ribbon(kit: AnvilEnv, root: Node3D, pts: PackedVector3Array, wi
 
 
 ## Junk everywhere (outside keep_r), rust/soot coated; restoration clears it piece by piece.
+## Nothing lies about inside a quarry's wall or on its melt. Junk set into the wall stuck out of it here and
+## there and looked as if it hung in the air. `off`: "at", "arc" (radians, open to +z), "from" and "to" (m from
+## "at": the wall), "pool" (its half axes) and "pool_at".
+static func _off_limits(off: Dictionary, p: Vector3) -> bool:
+	if off.is_empty():
+		return false
+	var d: Vector3 = p - Vector3(off["at"])
+	var r: float = Vector2(d.x, d.z).length()
+	if r > float(off["from"]) and r < float(off["to"]) and absf(atan2(d.x, -d.z)) < float(off["arc"]) * 0.5:
+		return true
+	var e: Vector3 = p - Vector3(off["pool_at"])
+	var half: Vector2 = off["pool"]
+	return Vector2(e.x / half.x, e.z / half.y).length() < 1.0
+
+
 static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, count: int, restoration: float, seed_v: int, y0: float = 0.0, prefix: String = "Trash_") -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_v
@@ -435,6 +458,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 	var per: int = int(float(count) / TRASH.size())
 	var yard: Vector3 = root.get_meta("yard_centre", Vector3.INF)
 	var clear: Rect2 = root.get_meta("keep_clear", Rect2())
+	var off: Dictionary = root.get_meta("no_trash", {})
 	for id: String in TRASH:
 		if not AssetLib.has_model(id):
 			continue
@@ -451,7 +475,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 			var p := Vector3(cos(a) * r, 0, sin(a) * r)
 			var tilt := Basis(Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)).normalized(), rng.randf_range(0.0, 1.4)) if rng.randf() < 0.55 else Basis()
 			var bs: Basis = Basis(Vector3.UP, rng.randf() * TAU) * tilt * Basis.from_scale(Vector3.ONE * rng.randf_range(1.1, 1.8))
-			if (yard.is_finite() and p.distance_to(yard) < 14.0) or _in_clear(clear, p, 1.0):
+			if (yard.is_finite() and p.distance_to(yard) < 14.0) or _in_clear(clear, p, 1.0) or _off_limits(off, p):
 				continue
 			p.y = -aabb.position.y * 0.6 - 0.05 + y0
 			mm.set_instance_transform(used, Transform3D(bs, p))
@@ -471,7 +495,7 @@ static func trash(kit: AnvilEnv, root: Node3D, radius: float, keep_r: float, cou
 		var r: float = rng.randf_range(keep_r + 4.0, radius * 0.85)
 		var w: float = rng.randf_range(2.0, 5.0)
 		var xf := Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.35, 0.6), w * 0.8)), Vector3(cos(a) * r, -0.15, sin(a) * r))
-		if (not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w) and not _in_clear(clear, xf.origin, w):
+		if (not yard.is_finite() or xf.origin.distance_to(yard) >= 12.0 + w) and not _in_clear(clear, xf.origin, w) and not _off_limits(off, xf.origin):
 			b.add(AnvilProps.slag_mesh(seed_v + k), xf, kit.mat("rust_heap") if k % 2 == 0 else kit.mat("ore"))
 	b.flush(root)
 
@@ -510,9 +534,12 @@ static func lava_channel(kit: AnvilEnv, root: Node3D, pts: PackedVector3Array, w
 	st.generate_normals()
 	var mi := MeshInstance3D.new()
 	mi.name = "LavaChannel"
+	mi.set_meta("line", pts)  # for AnvilHeat
+	mi.set_meta("width", width)
 	mi.mesh = st.commit()
 	mi.material_override = lava
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.add_to_group("anvil_hot")  # animals keep off it (fauna/planets/anvil_life.gd)
 	root.add_child(mi)
 	banks.flush(root)
 
@@ -537,6 +564,57 @@ static func lava_pool_mesh(rx: float, rz: float, seed_v: int) -> ArrayMesh:
 			st.add_index(idx)
 	st.generate_normals()
 	return st.commit()
+
+
+## The yard's own ground, pushed up round a pool: from under the melt over an uneven lip and down again,
+## in the ground's own material, so there is no edge where the two meet, open towards `inlet`, where a run comes in. Without it the melt ended in a line, like a sheet laid on the yard.
+static func lava_bank_mesh(rx: float, rz: float, seed_v: int, inlet := Vector3.ZERO) -> ArrayMesh:
+	var edge := FastNoiseLite.new()  # as lava_pool_mesh
+	edge.seed = seed_v
+	var nz := FastNoiseLite.new()
+	nz.seed = seed_v + 7
+	nz.frequency = 0.5
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	const N: int = 96
+	const R: int = 6
+	for k: int in N:
+		var a: float = TAU * float(k) / N
+		# The pool's own edge, whose corners are 48.
+		var f: float = float(k % 2) * 0.5
+		var a0: float = TAU * float(k / 2) / 48.0
+		var a1: float = TAU * float((k / 2 + 1) % 48) / 48.0
+		var e0: float = 1.0 + edge.get_noise_1d(a0 * 25.0) * 0.18
+		var e1: float = 1.0 + edge.get_noise_1d(a1 * 25.0) * 0.18
+		var rim := Vector3(cos(a0) * rx * e0, 0.0, sin(a0) * rz * e0).lerp(Vector3(cos(a1) * rx * e1, 0.0, sin(a1) * rz * e1), f)
+		var out := Vector3(cos(a), 0.0, sin(a))
+		var wide: float = 1.5 + nz.get_noise_2d(rim.x, rim.z) * 1.1
+		var high: float = 0.16 + absf(nz.get_noise_2d(rim.x + 40.0, rim.z)) * 0.4
+		if inlet != Vector3.ZERO:
+			high *= smoothstep(0.35, 0.7, out.angle_to(inlet))
+			if high < 0.12:
+				high = -0.3
+		var inner: float = 0.45 + nz.get_noise_2d(rim.x * 2.0, rim.z * 2.0 + 90.0) * 0.6
+		for row: Array in [[-inner - 0.25, -0.12], [-inner * 0.6, high * 0.55], [0.15, high], [wide * 0.4, high * 0.6], [wide * 0.8, high * 0.2], [wide * 1.7, -0.25]]:
+			var p: Vector3 = rim + out * float(row[0])
+			var bump: float = nz.get_noise_2d(p.x * 3.0, p.z * 3.0 + 20.0) * 0.16 if float(row[1]) > 0.0 else 0.0
+			st.add_vertex(p + Vector3(0.0, float(row[1]) + bump, 0.0))
+	for k: int in N:
+		for i: int in R - 1:
+			var a: int = k * R + i
+			var b: int = ((k + 1) % N) * R + i
+			for idx: int in [a, a + 1, b, a + 1, b + 1, b]:
+				st.add_index(idx)
+	st.generate_normals()
+	return st.commit()
+
+
+static func lava_bank(kit: AnvilEnv, pool: MeshInstance3D, rx: float, rz: float, seed_v: int, inlet := Vector3.ZERO) -> void:
+	var mi := MeshInstance3D.new()
+	mi.name = "Bank"
+	mi.mesh = lava_bank_mesh(rx, rz, seed_v, inlet)
+	mi.material_override = kit.terrain_mat
+	pool.add_child(mi)
 
 
 static func lava_material(heat: float) -> ShaderMaterial:
@@ -666,9 +744,11 @@ static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restora
 		var hb := _b(stage, 16, AnvilKit.LEDGER)
 		AnvilKit.hauler(hb, Transform3D(Basis(Vector3.UP, 2.1), Vector3(32, 0, 30)))
 		AnvilKit.node(hb, root, "Hauler", pw)
-		var sb := Batch.new()
-		sb.add(AnvilProps.slag_mesh(21), Transform3D(Basis(Vector3.UP, 1.2) * Basis.from_scale(Vector3(9.0, 4.8, 7.5)), Vector3(-34, -0.2, 14)), kit.slag_mat)
-		sb.flush(root))
+		if stage < 4:  # carted off for the greenhouse, which stands where it lay
+			# Clear of the office: in a gap between the two the camera had no room behind Lumi.
+			var sb := Batch.new()
+			sb.add(AnvilProps.slag_mesh(21), Transform3D(Basis(Vector3.UP, 1.2) * Basis.from_scale(Vector3(7.0, 4.4, 6.2)), Vector3(-36.5, -0.2, 16)), kit.slag_mat)
+			sb.flush(root))
 	steps.append(func() -> void:
 		if stage >= 4:
 			AnvilKit.building(root, "greenhouse", stage, 66, AnvilKit.HABITAT, Vector3(-38, 0, 14), 75.0, 1.0)
@@ -878,6 +958,9 @@ static func _lava_forge(kit: AnvilEnv, root: Node3D, stage: int, restoration: fl
 	pool.position = pool_c + Vector3(0, 0.1, 0)
 	pool.material_override = lava
 	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	pool.set_meta("round", true)
+	pool.add_to_group("anvil_hot")
+	lava_bank(kit, pool, 7.5, 6.0, 88, Vector3(-3, 0, -4).normalized())
 	root.add_child(pool)
 	var sb := Batch.new()
 	for k: int in 9:

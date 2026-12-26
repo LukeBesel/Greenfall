@@ -11,6 +11,7 @@ Sources:
     A `# TRANSLATORS: ...` comment on the line(s) just above a call becomes a translator note.
   * Scenes (.tscn): text / tooltip_text / placeholder_text / title properties.
   * data/*.json and data/planets/<id>/*.json: player-facing fields listed in JSON_RULES below.
+    Also data/wakes/, data/planets/<id>/fun/ and planet/planets/<id>/fun_*.json.
 
 Usage:  python3 tools/extract_strings.py [--check | --missing]
   --check    exit 1 if the POT on disk is out of date (for CI), write nothing.
@@ -19,6 +20,7 @@ Usage:  python3 tools/extract_strings.py [--check | --missing]
 """
 from __future__ import annotations
 
+import glob
 import json
 import os
 import re
@@ -48,20 +50,36 @@ COMMON_KEYS = {"name", "desc", "hint", "text", "text_1", "title", "body", "lore"
 JSON_RULES: dict[str, dict] = {
     "*": {"keys": COMMON_KEYS},
     "wren_lines.json": {"all_top": True},
+    # odd finds and bales (story/odd_finds.gd), Verdance's and a planet's own
+    "odd_finds.json": {"keys": COMMON_KEYS | {"line", "words", "lumi", "juno", "done"}},
+    "marks.json": {"keys": COMMON_KEYS | {"wren", "juno", "lumi", "call"}},  # what each "Clean N%" step adds (systems/marks/)
+    # A planet's small surprises, kept beside their scripts (planet/planets/<id>/fun_*.json). pools: lists at the top.
+    # The regatta's "boats" are proper names, painted on the boats: never translated.
+    "fun_*.json": {"keys": COMMON_KEYS | {"line", "lumi", "juno", "use", "use_again", "notes", "board", "radio", "empty", "read", "take",
+                                          "found", "ashore", "shelved", "prize_name", "prize_label", "trophy_after",
+                                          "start", "start_for", "again", "again_for"},
+                   "pools": {"acts", "invite", "finish", "found", "notes"}},
     "banter.json": {"keys": {"lumi", "juno"}},  # Lumi and Juno's small talk (story/banter.gd)
+    "street_wakes.json": {"keys": {"lumi", "juno", "label", "text"}},  # the street wakes up (planet/bellford/street_wakes.gd)
+    "road_folk.json": {"keys": {"lumi", "juno", "prompt", "front", "back"}},  # the folk by the road (planet/sites/road_folk.gd)
+    "ducks.json": {"keys": {"toast", "lumi", "juno"}},  # the duck convoy (story/duck_convoy.gd)
     "story_reasons.json": {"all_top": True},  # [v6story] goal reasons and the exit beat
     # [v7arc] the story spine: shown fields only (from / answers / question are builder notes)
     "story_arc.json": {"keys": {"reason", "arrive", "half", "leave", "meter", "home_line", "next", "gives_text",
                                 "gave_text", "full", "why", "answer", "answer_toast", "lamps", "load_42", "letter", "three_quarters", "finish", "finish_toast",
-                                "light", "lake_voice", "hall"}, "maps": {"juno"}},  # maps: {id: line}
+                                "light", "lake_voice", "hall", "tracks"}, "maps": {"juno", "ways"}},  # maps: {id: line}
     "shards.json": {"keys": COMMON_KEYS | {"kind"}},
     "events.json": {"keys": COMMON_KEYS, "pools": {"wren"}},
+    "town_evenings.json": {"keys": {"juno", "half", "caption", "prompt"}},  # the finished towns' parties
+    "evenings.json": {"keys": {"juno", "half", "caption", "prompt", "call"}},  # the same on a later planet (docs/EVENINGS.md)
     "style_parts.json": {"keys": COMMON_KEYS | {"group"}},  # the Locker's group headers
     "solar_system.json": {"keys": COMMON_KEYS, "skip_fields": {"star_a", "star_b"}},  # the suns' names are never shown
+    "yard_games.json": {"keys": {"name", "how", "unlock", "told"}},  # the yard games (planet/games/yard_games.gd)
+    "races.json": {"keys": {"name", "rival", "tip"}},  # races beside the story (planet/races/races.gd)
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
     "base_lines.json": {"keys": {"bin", "clear", "wake"}},  # Juno's own lines at each base (systems/glim/base_lines.gd)
     "finds.json": {"keys": COMMON_KEYS | {"note", "done"}},  # what the robots turn up (story/crew_finds.gd)
-    "treasures.json": {"keys": COMMON_KEYS | {"note", "done", "owner"}},  # [treasures] the finds' notes and the set letter
+    "treasures.json": {"keys": COMMON_KEYS | {"note", "done", "owner", "lumi", "juno"}},  # [treasures] the finds' notes, the set letter, a line about a find
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)
     "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "twist"}},  # [v7play] the release gate ("closed"); [end] the ending
     # sites is the prefab registry for SiteBuilders. Only hubs have the
@@ -71,6 +89,7 @@ JSON_RULES: dict[str, dict] = {
                                 "home_text", "lost_text", "way_text", "read_text", "board_title", "board", "set_text",
                                 "girder_text", "aside_text", "lens_clear", "lens_text", "door_text", "lever_text"}, "skip_fields": {"sites"}},
     "hall.json": {"keys": {"title", "body", "guest_book"}},  # Rime's midwinter hall: its notes (planet/planets/rime/tales/)
+    "tracks.json": {"keys": {"title", "body", "line"}},  # Rime's last tracks: WREN's word on boots and prints, and the note
     "route.json": {"keys": COMMON_KEYS | {"why"}},  # a planet's own steps and goals: "why" is the reason on the card
     "visions.json": {"keys": COMMON_KEYS | {"wren"}},  # the old TVs; wren: what WREN says after one
     "planet_words.json": {"pools": {"all", "ochre", "tidewell", "rime", "anvil"}},  # Verdance's sentence: the planet's
@@ -92,6 +111,11 @@ JSON_RULES: dict[str, dict] = {
 FOLDER_RULES = {
     # Parcels between worlds (story/world_parcels.gd): every text is shown but the ids and plain word lists.
     "parcels": {"all_top": True, "skip_fields": {"id", "to", "from", "offers", "packed", "marks"}},
+    # What a base does when it wakes (data/wakes/). Not COMMON_KEYS: "name" is a sound's there.
+    "wakes": {"keys": {"line", "says", "lumi", "juno", "text", "prompt"}},
+    # Small surprises with a folder of their own (data/planets/<id>/fun/). "unit" says how to count there.
+    "fun": {"keys": (COMMON_KEYS - {"unit"}) | {"line", "lumi", "juno", "note", "say", "found", "free", "free_robot",
+                                                "off", "stop", "taken", "rang"}},
 }
 PLANET_FILES = {"planets.json": "planet.json", "homeward.json": "homeward.json", "story_arc.json": "story.json"}
 # Strings that look like ids, colours, paths or speaker tags are never extracted from pools.
@@ -272,7 +296,8 @@ def merge_planet_files(data: dict, name: str) -> None:
 
 def scan_json(cat: Catalog, path: str) -> None:
     name = os.path.basename(path)
-    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) or JSON_RULES.get(name, JSON_RULES["*"])
+    rule = FOLDER_RULES.get(os.path.basename(os.path.dirname(path))) \
+        or JSON_RULES.get("fun_*.json" if name.startswith("fun_") else name, JSON_RULES["*"])
     if rule.get("skip"):
         return
     keys = rule.get("keys", COMMON_KEYS)
@@ -511,8 +536,24 @@ def build() -> Catalog:
         for f in sorted(os.listdir(folder)):
             if f.endswith(".json") and (folder == data_dir or f not in PLANET_FILES.values()):
                 scan_json(cat, os.path.join(folder, f))
-    scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", "hall.json"))
+    for f in ("hall.json", "tracks.json"):
+        scan_json(cat, os.path.join(ROOT, "planet", "planets", "rime", "tales", f))
+    # Last, so that the older texts keep their order in the template.
+    for pattern in ("data/planets/*/fun/*.json", "planet/planets/*/fun_*.json"):
+        for p in sorted(glob.glob(os.path.join(glob.escape(ROOT), *pattern.split("/")))):
+            if os.path.basename(p)[:-5] not in parked_parts():
+                scan_json(cat, p)
     return cat
+
+
+def parked_parts() -> set:
+    """Parts of Anvil's fun that are not in the game yet (PARKED in anvil_fun.gd): nobody reads their words."""
+    path = os.path.join(ROOT, "planet", "planets", "anvil", "fun", "anvil_fun.gd")
+    if not os.path.exists(path):
+        return set()
+    with open(path, encoding="utf-8") as f:
+        found = re.search(r"const PARKED: Array\[String\] = \[(.*?)\]", f.read())
+    return set(re.findall(r'"(\w+)"', found.group(1))) if found else set()
 
 
 POT_PREAMBLE = ("# Greenfall translation template. Generated by tools/extract_strings.py; do not edit by hand.\n"

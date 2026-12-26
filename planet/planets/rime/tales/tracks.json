@@ -1,0 +1,95 @@
+{
+  "_doc": "The fields of The last tracks (planet/planets/rime/tales/tracks.gd; how it is read: tracks_plan.gd), in metres: x to the right, z towards the side one comes in from. walkers: sole, size, stride and depth, also with a load. lines: who walked where; over: the lines it lies on where they cross; one: one foot only, beside the path (pushing a sledge); stands: both feet together [x, z, angle]. way: Inger's lines in order, or a path where the sledge carried her. flags: where lines leave the snow; line: what WREN says at a wrong one. powder: [x, z, radius] of loose snow. tests/test_rime_tracks.gd proves that the signs lead to one flag on every field.",
+  "walkers": {
+    "inger": {"sole": "bars", "size": 1.0, "stride": 1.35, "gauge": 0.42, "depth": 0.35, "load_stride": 0.9, "load_depth": 1.0, "drags": true},
+    "tall": {"sole": "bars", "size": 1.3, "stride": 2.15, "gauge": 0.5, "depth": 0.45, "load_stride": 1.6, "load_depth": 1.0},
+    "child": {"sole": "bars", "size": 0.62, "stride": 0.72, "gauge": 0.3, "depth": 0.25, "load_stride": 0.6, "load_depth": 0.6},
+    "marit": {"sole": "nails", "size": 1.1, "stride": 1.4, "gauge": 0.44, "depth": 0.4, "load_stride": 0.95, "load_depth": 1.0},
+    "ole": {"sole": "crescent", "size": 1.05, "stride": 1.1, "gauge": 0.44, "depth": 0.35, "load_stride": 0.9, "load_depth": 1.0, "stick": true},
+    "dog": {"sole": "paw", "size": 1.0, "stride": 0.62, "gauge": 0.26, "depth": 0.3, "load_stride": 0.62, "load_depth": 0.3}
+  },
+  "boots": [
+    {"who": "marit", "line": "MARIT, it says inside. Nails all over the sole. She did not like to slip."},
+    {"who": "inger", "line": "INGER, second pair. Square bars across the sole, like a ladder. Look for those."},
+    {"who": "ole", "line": "OLE. Worn smooth, with a half moon at the heel. And he walked with a stick."}
+  ],
+  "fields": [
+    {"r": 18, "way": [0],
+     "lines": [
+       {"who": "inger", "path": [[-3, 8.4], [0.5, 4], [5, -2], [1.5, -7], [-6, -8], [-14, -9.8]]},
+       {"who": "marit", "path": [[-4, 8.2], [-6, 2], [-5, -4.5], [-1, -10], [2.8, -16.6]]},
+       {"who": "ole", "path": [[-2.2, 8.6], [4.5, 5.5], [8, 0.5], [9.5, -4], [15.4, -7.2]]}],
+     "flags": [
+       {"at": [-14.2, -9.8], "right": true},
+       {"at": [2.8, -17], "find": "mitten", "line": "Nails all over. That is Marit, on her way to the pads like everyone else."},
+       {"at": [15.4, -7.4], "find": "lid", "line": "A half moon at the heel, and a stick beside it. That is Ole, not her."}],
+     "powder": []},
+    {"r": 19, "way": [0],
+     "lines": [
+       {"who": "inger", "path": [[0.5, 18.2], [-2, 12.5], [-7, 7], [-6, 0], [0.5, -2], [7, -2.5], [9.5, -8], [5.4, -17.6]], "stands": [[2.6, -0.6, -8]]},
+       {"who": "marit", "path": [[-17.5, 5], [-11, 3], [-3, 4], [2, 0], [-1, -8], [-10.4, -15]]},
+       {"who": "ole", "path": [[17.6, 6], [10, 5], [4, 8], [-1, 9.5], [1, 2.5], [9, 1], [15.6, -9.2]]}],
+     "flags": [
+       {"at": [5.2, -17.9], "right": true},
+       {"at": [-10.6, -15.2], "find": "mitten", "line": "Nailed soles. Somebody lost a mitten here and did not turn back for it."},
+       {"at": [15.8, -9.4], "find": "lid", "line": "Smooth soles and the lid of a thermos. Not her sole, so not her tea."}],
+     "powder": [[-4, 6, 6.5], [3, 5, 6.5], [-3, -3, 7], [6, -3, 7.5], [4, -11, 7], [-8, -11, 6.5], [12, -6, 6.5], [-11, 1, 5]],
+     "found": {"at": [2.6, -0.6], "line": "She stood still here, both feet together. I think she looked back at the lake."}},
+    {"r": 21, "way": [0],
+     "lines": [
+       {"who": "inger", "path": [[-1, 20.2], [-2.5, 12], [2, 5], [-1.5, -1], [4, -7], [12.2, -16.2]]},
+       {"who": "tall", "path": [[17.5, 10.5], [9, 6], [2, 0], [-5, -5], [-12.4, -16]]},
+       {"who": "child", "path": [[-17.5, 10.5], [-9, 7], [-3, 6.5], [0, 1], [5, 3.5], [9, -1.5], [19.4, -5.5]]},
+       {"who": "marit", "path": [[8, 18.8], [5, 9], [5, 0], [-2, -4], [-9, -1], [-19.6, -4.5]]},
+       {"who": "ole", "path": [[-10, 17.6], [-6, 9], [-1, 3.5], [-6, 0.8], [-12, 0.5], [-19.6, -2]]}],
+     "flags": [
+       {"at": [12.4, -16.5], "right": true},
+       {"at": [-12.5, -16.3], "find": "mitten", "line": "Her boots, but look at the steps. Somebody with much longer legs wore these."},
+       {"at": [19.7, -5.6], "find": "fort", "line": "Small feet, small steps, and a wall of snow. I think they were winning."},
+       {"at": [-20, -3.3], "find": "lid", "line": "Nails and a stick, side by side. Marit walked Ole to the pads. That is like her."}],
+     "powder": [[-1, 14.5, 3.5], [8.5, -11, 4]]},
+    {"r": 20, "load": true, "way": [0, 1, 2, 3], "box": [1.6, 4.2, 20],
+     "lines": [
+       {"who": "inger", "path": [[-0.5, 19.2], [1.5, 13], [-0.6, 8], [0.6, 5.4]]},
+       {"who": "inger", "path": [[0.2, 4], [-4, 1], [-9, -3], [-14.2, -11.8]]},
+       {"who": "inger", "path": [[-12.6, -13.2], [-6.6, -5.6], [-2.4, -1.6], [1.2, 2.6]]},
+       {"who": "inger", "load": true, "path": [[2.6, 3.4], [6.6, 0], [5.6, -7], [9.2, -16.8]]},
+       {"who": "marit", "load": true, "path": [[-19, 4], [-12, 6], [-5, 9.5], [4.5, 9], [10, 4], [18.4, -4.6]]}],
+     "flags": [
+       {"at": [9.3, -17.2], "right": true},
+       {"at": [-13.9, -13.2], "find": "mitten", "line": "Low prints, long steps, out and back. She only looked, with empty hands."},
+       {"at": [18.8, -4.8], "find": "mug", "line": "A load, yes. But those are nails. Marit carried something of her own."}],
+     "powder": [[1, 5, 4.5], [6.5, -6, 5], [-8, -5, 5], [11, 3, 4.5]]},
+    {"r": 22, "load": true, "way": [0, [[-4, 11.4], [-8, 5], [-5, -3], [3, -5], [9, -2.6]], 2],
+     "lines": [
+       {"who": "inger", "load": true, "path": [[0.5, 21.2], [2, 17], [-2, 13.6], [-4, 11.2]]},
+       {"who": "inger", "load": true, "one": 3.0, "path": [[-4.4, 10], [-8, 5], [-5, -3], [3, -5], [8, -3.2]]},
+       {"who": "inger", "load": true, "path": [[9.6, -3.4], [10.4, -7.6], [5, -13], [2.2, -20.8]]},
+       {"who": "marit", "path": [[9.8, -2.2], [14, 1.2], [20.8, 3.8]]},
+       {"who": "dog", "path": [[14, 16], [6, 8.5], [-1, 1.5], [-9, -7], [-13.4, -16.8]]}],
+     "runners": [
+       {"path": [[-4, 11.4], [-8, 5], [-5, -3], [3, -5], [9, -2.6], [14, 1.2], [20.8, 3.8]]},
+       {"path": [[14, 16], [6, 8.5], [-1, 1.5], [-9, -7], [-13.4, -16.8]]}],
+     "flags": [
+       {"at": [2.1, -21], "right": true},
+       {"at": [20.9, 3.8], "find": "sled", "line": "Nailed boots between the runners. Marit pulled the sledge home from here. Later on."},
+       {"at": [-13.2, -16.9], "find": "scarf", "line": "Paws between the runners. A dog pulled this one, and nobody pushed. Good dog."}],
+     "powder": [[9, -4, 5], [8, -10.5, 4.5], [-6, 1, 5]]},
+    {"r": 22, "load": true, "way": [0, 1],
+     "lines": [
+       {"who": "inger", "load": true, "path": [[0.5, 21.2], [4, 13], [4, 4], [-2, -2.5], [-10, -5.5], [-19.8, -5.9]]},
+       {"who": "inger", "load": true, "path": [[19.4, 8.2], [12, 9.6], [4, 8.5], [-5, 7.5], [-10, 1.5], [-7.5, -4.8], [-3, -11.5], [3, -14.5], [7.6, -19.6]], "over": [0]}],
+     "flags": [
+       {"at": [7.7, -19.8], "right": true},
+       {"at": [-20.2, -5.9], "find": "mitten", "line": "She went out here first. Where the lines cross, this one lies underneath."},
+       {"at": [19.7, 7.9], "find": "scarf", "line": "See the drag behind her left foot. It points out, so she was coming in here."}],
+     "powder": [[4, 9, 5.5], [-7, -3.5, 6], [-9, 4, 5], [-1, 2, 5], [0, -13, 5], [13, 9, 4]]}
+  ],
+  "shelter": {"r": 14, "at": [0, -6],
+     "lines": [
+       {"who": "inger", "load": true, "path": [[0.4, 13.2], [-1, 8], [0.2, 3], [0, -1.8]]},
+       {"who": "marit", "path": [[-12.8, 4], [-8, 4.6], [-3.6, 2.4], [-1.3, -1]]},
+       {"who": "inger", "path": [[1.6, 0.4], [4.8, 4.4], [9, 6.2], [12.3, 6]]},
+       {"who": "marit", "path": [[2.4, -0.2], [5.5, 3.5], [9.4, 5.2], [12.6, 5]]}],
+     "note": {"title": "To whoever finds this", "body": "One bag each, they said. A fiddle is not a bag.\n\nIt does not like warm ships. Here it is cold and dry, and it will keep. Three strings are enough.\n\nIf you play, please play it. If you do not, close the lid.\n\nMarit is standing outside. She says the shuttle will not wait, and that she will. So I am going.\n\nInger"}}
+}

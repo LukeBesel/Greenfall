@@ -1,0 +1,282 @@
+{
+ "%s   pick up the bait drum": {
+  "de": "%s   die Köderfass-Trommel aufheben",
+  "es": "%s   recoger el tambor de cebo",
+  "fr": "%s   ramasser le tambour à appâts",
+  "ja": "%s   たるの太鼓を拾う",
+  "pt_BR": "%s   pegar o tambor de isca",
+  "zh_CN": "%s   捡起木桶鼓"
+ },
+ "%s   pick up the half tuba": {
+  "de": "%s   die halbe Tuba aufheben",
+  "es": "%s   recoger la media tuba",
+  "fr": "%s   ramasser le demi-tuba",
+  "ja": "%s   半分のチューバを拾う",
+  "pt_BR": "%s   pegar a meia tuba",
+  "zh_CN": "%s   捡起半个大号"
+ },
+ "%s   pick up the plank piano": {
+  "de": "%s   das Plankenklavier aufheben",
+  "es": "%s   recoger el piano de tablas",
+  "fr": "%s   ramasser le piano en planches",
+  "ja": "%s   板のピアノを拾う",
+  "pt_BR": "%s   pegar o piano de tábuas",
+  "zh_CN": "%s   捡起木板琴"
+ },
+ "%s   pick up the bottle rack": {
+  "de": "%s   das Flaschengestell aufheben",
+  "es": "%s   recoger el juego de botellas",
+  "fr": "%s   ramasser le jeu de bouteilles",
+  "ja": "%s   びんの楽器を拾う",
+  "pt_BR": "%s   pegar o jogo de garrafas",
+  "zh_CN": "%s   捡起瓶子琴"
+ },
+ "%s   pick up the steel pan": {
+  "de": "%s   die Stahltrommel aufheben",
+  "es": "%s   recoger el tambor de acero",
+  "fr": "%s   ramasser le steel pan",
+  "ja": "%s   スチールパンを拾う",
+  "pt_BR": "%s   pegar o tambor de aço",
+  "zh_CN": "%s   捡起钢鼓"
+ },
+ "%s   hang up the bait drum": {
+  "de": "%s   die Köderfass-Trommel aufhängen",
+  "es": "%s   colgar el tambor de cebo",
+  "fr": "%s   accrocher le tambour à appâts",
+  "ja": "%s   たるの太鼓を掛ける",
+  "pt_BR": "%s   pendurar o tambor de isca",
+  "zh_CN": "%s   挂上木桶鼓"
+ },
+ "%s   hang up the half tuba": {
+  "de": "%s   die halbe Tuba aufhängen",
+  "es": "%s   colgar la media tuba",
+  "fr": "%s   accrocher le demi-tuba",
+  "ja": "%s   半分のチューバを掛ける",
+  "pt_BR": "%s   pendurar a meia tuba",
+  "zh_CN": "%s   挂上半个大号"
+ },
+ "%s   hang up the plank piano": {
+  "de": "%s   das Plankenklavier aufhängen",
+  "es": "%s   colgar el piano de tablas",
+  "fr": "%s   accrocher le piano en planches",
+  "ja": "%s   板のピアノを掛ける",
+  "pt_BR": "%s   pendurar o piano de tábuas",
+  "zh_CN": "%s   挂上木板琴"
+ },
+ "%s   hang up the bottle rack": {
+  "de": "%s   das Flaschengestell aufhängen",
+  "es": "%s   colgar el juego de botellas",
+  "fr": "%s   accrocher le jeu de bouteilles",
+  "ja": "%s   びんの楽器を掛ける",
+  "pt_BR": "%s   pendurar o jogo de garrafas",
+  "zh_CN": "%s   挂上瓶子琴"
+ },
+ "%s   hang up the steel pan": {
+  "de": "%s   die Stahltrommel aufhängen",
+  "es": "%s   colgar el tambor de acero",
+  "fr": "%s   accrocher le steel pan",
+  "ja": "%s   スチールパンを掛ける",
+  "pt_BR": "%s   pendurar o tambor de aço",
+  "zh_CN": "%s   挂上钢鼓"
+ },
+ "%s   read the band's notice": {
+  "de": "%s   den Aushang der Kapelle lesen",
+  "es": "%s   leer el aviso de la banda",
+  "fr": "%s   lire l'avis de l'orchestre",
+  "ja": "%s   楽団のお知らせを読む",
+  "pt_BR": "%s   ler o aviso da banda",
+  "zh_CN": "%s   看乐队的告示"
+ },
+ "%s   read the note on the chair": {
+  "de": "%s   den Zettel am Stuhl lesen",
+  "es": "%s   leer la nota de la tumbona",
+  "fr": "%s   lire le mot sur la chaise",
+  "ja": "%s   椅子の紙を読む",
+  "pt_BR": "%s   ler o bilhete da cadeira",
+  "zh_CN": "%s   看椅子上的字条"
+ },
+ "%s   turn the chair round": {
+  "de": "%s   den Stuhl umdrehen",
+  "es": "%s   dar la vuelta a la tumbona",
+  "fr": "%s   retourner la chaise",
+  "ja": "%s   椅子の向きを変える",
+  "pt_BR": "%s   virar a cadeira",
+  "zh_CN": "%s   把椅子转过来"
+ },
+ "%s   ask for Tuesday Practice": {
+  "de": "%s   „Dienstagsprobe“ wünschen",
+  "es": "%s   pedir «Ensayo de martes»",
+  "fr": "%s   demander « Répétition du mardi »",
+  "ja": "%s   「火曜の練習」をたのむ",
+  "pt_BR": "%s   pedir “Ensaio de Terça”",
+  "zh_CN": "%s   点一首《星期二排练》"
+ },
+ "%s   ask for the Low Water Waltz": {
+  "de": "%s   den „Niedrigwasserwalzer“ wünschen",
+  "es": "%s   pedir el «Vals de la marea baja»",
+  "fr": "%s   demander la « Valse de la marée basse »",
+  "ja": "%s   「引き潮のワルツ」をたのむ",
+  "pt_BR": "%s   pedir a “Valsa da Maré Baixa”",
+  "zh_CN": "%s   点一首《退潮圆舞曲》"
+ },
+ "%s   let the band rest": {
+  "de": "%s   die Kapelle ausruhen lassen",
+  "es": "%s   dejar descansar a la banda",
+  "fr": "%s   laisser l'orchestre se reposer",
+  "ja": "%s   楽団を休ませる",
+  "pt_BR": "%s   deixar a banda descansar",
+  "zh_CN": "%s   让乐队休息"
+ },
+ "Five empty hooks stick out of the trash, and a notice. Clear this hex to read it.": {
+  "de": "Fünf leere Haken ragen aus dem Müll, dazu ein Aushang. Mach dieses Hexfeld sauber, um ihn zu lesen.",
+  "es": "Cinco ganchos vacíos asoman entre la basura, y un aviso. Limpia este hexágono para leerlo.",
+  "fr": "Cinq crochets vides dépassent des déchets, avec un avis. Nettoie cet hexagone pour le lire.",
+  "ja": "ごみの中から、空っぽのフックが5つとお知らせがのぞいている。このヘックスを片づければ読めるよ。",
+  "pt_BR": "Cinco ganchos vazios saem do lixo, e um aviso. Limpe este hexágono para ler.",
+  "zh_CN": "垃圾里露出五个空挂钩，还有一张告示。清理这个六角格就能看了。"
+ },
+ "Five empty hooks and a notice. Somebody used to make music here.": {
+  "de": "Fünf leere Haken und ein Aushang. Hier hat einmal jemand Musik gemacht.",
+  "es": "Cinco ganchos vacíos y un aviso. Aquí alguien hacía música.",
+  "fr": "Cinq crochets vides et un avis. Quelqu'un faisait de la musique ici.",
+  "ja": "空っぽのフックが5つと、お知らせが1枚。ここで誰かが音楽をやっていたんだね。",
+  "pt_BR": "Cinco ganchos vazios e um aviso. Alguém fazia música aqui.",
+  "zh_CN": "五个空挂钩和一张告示。以前有人在这里演奏音乐。"
+ },
+ "A drum made from a bait barrel. It still smells of herring.": {
+  "de": "Eine Trommel aus einem Köderfass. Sie riecht noch nach Hering.",
+  "es": "Un tambor hecho con un barril de cebo. Todavía huele a arenque.",
+  "fr": "Un tambour fait d'un baril d'appâts. Il sent encore le hareng.",
+  "ja": "えさ用のたるで作った太鼓だ。まだニシンのにおいがする。",
+  "pt_BR": "Um tambor feito de um barril de isca. Ainda cheira a arenque.",
+  "zh_CN": "用装鱼饵的木桶做的鼓。闻起来还有股鲱鱼味。"
+ },
+ "So this is where the other half of the tuba went.": {
+  "de": "Hier ist also die andere Hälfte der Tuba geblieben.",
+  "es": "Así que aquí estaba la otra mitad de la tuba.",
+  "fr": "Voilà donc où était passée l'autre moitié du tuba.",
+  "ja": "チューバのもう半分は、ここにあったんだ。",
+  "pt_BR": "Então era aqui que estava a outra metade da tuba.",
+  "zh_CN": "原来大号的另一半在这里。"
+ },
+ "A piano made of six deck planks. One has a bite in it.": {
+  "de": "Ein Klavier aus sechs Decksplanken. In einer fehlt ein Bissen.",
+  "es": "Un piano hecho con seis tablas de cubierta. A una le falta un mordisco.",
+  "fr": "Un piano fait de six planches de pont. Il manque une bouchée à l'une d'elles.",
+  "ja": "甲板の板6枚で作ったピアノだ。1枚はかじられている。",
+  "pt_BR": "Um piano feito de seis tábuas de convés. Uma delas tem uma mordida.",
+  "zh_CN": "用六块甲板木板做的琴。有一块缺了一口。"
+ },
+ "Six bottles, each a little fuller than the last. Somebody tuned them by drinking.": {
+  "de": "Sechs Flaschen, jede ein wenig voller als die davor. Jemand hat sie durch Trinken gestimmt.",
+  "es": "Seis botellas, cada una un poco más llena que la anterior. Alguien las afinó bebiendo.",
+  "fr": "Six bouteilles, chacune un peu plus remplie que la précédente. Quelqu'un les a accordées en buvant.",
+  "ja": "びんが6本、となりへ行くほど少しずつ中身が多い。誰かが飲んで音を合わせたんだ。",
+  "pt_BR": "Seis garrafas, cada uma um pouco mais cheia que a anterior. Alguém as afinou bebendo.",
+  "zh_CN": "六个瓶子，一个比一个满一点。有人是靠喝来调音的。"
+ },
+ "The lid of an oil drum, hammered until it learned to sing.": {
+  "de": "Der Deckel eines Ölfasses, so lange gehämmert, bis er singen konnte.",
+  "es": "La tapa de un bidón de aceite, martillada hasta que aprendió a cantar.",
+  "fr": "Le couvercle d'un baril d'huile, martelé jusqu'à ce qu'il apprenne à chanter.",
+  "ja": "ドラム缶のふただ。歌えるようになるまで、たたいて作ってある。",
+  "pt_BR": "A tampa de um tambor de óleo, martelada até aprender a cantar.",
+  "zh_CN": "油桶的盖子，一直敲到它学会唱歌。"
+ },
+ "Instruments found: %d / %d": {
+  "de": "Instrumente gefunden: %d / %d",
+  "es": "Instrumentos encontrados: %d / %d",
+  "fr": "Instruments trouvés : %d / %d",
+  "ja": "見つけた楽器：%d / %d",
+  "pt_BR": "Instrumentos encontrados: %d / %d",
+  "zh_CN": "找到的乐器：%d / %d"
+ },
+ "There must be a hook for it somewhere on the shore.": {
+  "de": "Irgendwo am Ufer muss es einen Haken dafür geben.",
+  "es": "En algún lugar de la orilla tiene que haber un gancho para esto.",
+  "fr": "Il doit y avoir un crochet pour ça quelque part sur le rivage.",
+  "ja": "岸のどこかに、これを掛けるフックがあるはずだ。",
+  "pt_BR": "Deve haver um gancho para isto em algum lugar da margem.",
+  "zh_CN": "岸边一定有挂它的钩子。"
+ },
+ "Back in the band: %d / %d": {
+  "de": "Zurück in der Kapelle: %d / %d",
+  "es": "De vuelta en la banda: %d / %d",
+  "fr": "De retour dans l'orchestre : %d / %d",
+  "ja": "楽団にもどった楽器：%d / %d",
+  "pt_BR": "De volta à banda: %d / %d",
+  "zh_CN": "回到乐队的乐器：%d / %d"
+ },
+ "The harbour band is together again. Practice is on Tuesday. And on every other day.": {
+  "de": "Die Hafenkapelle ist wieder vollzählig. Probe ist am Dienstag. Und an allen anderen Tagen.",
+  "es": "La banda del puerto vuelve a estar completa. Hay ensayo el martes. Y todos los demás días.",
+  "fr": "L'orchestre du port est de nouveau au complet. Répétition le mardi. Et tous les autres jours.",
+  "ja": "港の楽団がまたそろった。練習は火曜日。そして、ほかの日も毎日。",
+  "pt_BR": "A banda do porto está completa de novo. Ensaio na terça. E em todos os outros dias.",
+  "zh_CN": "港口乐队又凑齐了。星期二排练。其他日子也排练。"
+ },
+ "Something rattled in the tuba: %s": {
+  "de": "In der Tuba hat etwas geklappert: %s",
+  "es": "Algo sonaba dentro de la tuba: %s",
+  "fr": "Quelque chose cliquetait dans le tuba : %s",
+  "ja": "チューバの中で何かがカラカラ鳴っていた：%s",
+  "pt_BR": "Algo chacoalhava dentro da tuba: %s",
+  "zh_CN": "大号里有东西在响：%s"
+ },
+ "The chair faces the music now. A gull has taken the seat.": {
+  "de": "Der Stuhl schaut jetzt zur Musik. Eine Möwe hat Platz genommen.",
+  "es": "La tumbona mira ahora hacia la música. Una gaviota ha ocupado el asiento.",
+  "fr": "La chaise est maintenant tournée vers la musique. Une mouette a pris la place.",
+  "ja": "椅子は音楽のほうを向いた。もうカモメが1羽すわっているよ。",
+  "pt_BR": "Agora a cadeira está virada para a música. Uma gaivota já ocupou o lugar.",
+  "zh_CN": "椅子现在朝着音乐了。一只海鸥已经坐了上去。"
+ },
+ "A   N O T I C E": {
+  "de": "A U S H A N G",
+  "es": "U N   A V I S O",
+  "fr": "U N   A V I S",
+  "ja": "お 知 ら せ",
+  "pt_BR": "U M   A V I S O",
+  "zh_CN": "告 示"
+ },
+ "The Harbour Band": {
+  "de": "Die Hafenkapelle",
+  "es": "La banda del puerto",
+  "fr": "L'orchestre du port",
+  "ja": "港の楽団",
+  "pt_BR": "A banda do porto",
+  "zh_CN": "港口乐队"
+ },
+ "Practice is on Tuesday, here on the beach.\n\nFive players, five hooks. We tied the pipes to the tide, so the band plays by itself for whoever has gone home for supper.\n\nBefore the ferry left, the wind took the instruments. We had no time to look. If you see a little flag in the trash, please look under it.\n\nUnder it, in pencil: Must you? A. Haddow\nUnder that, in ink: Yes.": {
+  "de": "Probe ist am Dienstag, hier am Strand.\n\nFünf Leute, fünf Haken. Wir haben die Rohre an die Gezeiten angeschlossen. So spielt die Kapelle von selbst weiter, wenn jemand zum Abendessen nach Hause gegangen ist.\n\nBevor die Fähre fuhr, hat der Wind die Instrumente mitgenommen. Zum Suchen blieb keine Zeit. Wer im Müll eine kleine Fahne sieht, schaut bitte darunter nach.\n\nDarunter, mit Bleistift: Muss das sein? A. Haddow\nUnd darunter, mit Tinte: Ja.",
+  "es": "Ensayo el martes, aquí en la playa.\n\nCinco músicos, cinco ganchos. Conectamos los tubos a la marea, así la banda toca sola por quien se haya ido a casa a cenar.\n\nAntes de que saliera el ferri, el viento se llevó los instrumentos. No hubo tiempo de buscarlos. Si ves una banderita entre la basura, mira debajo, por favor.\n\nDebajo, a lápiz: ¿Es necesario? A. Haddow\nY más abajo, con tinta: Sí.",
+  "fr": "Répétition le mardi, ici sur la plage.\n\nCinq musiciens, cinq crochets. Nous avons relié les tuyaux à la marée. Comme ça, l'orchestre joue tout seul pour ceux qui sont rentrés dîner.\n\nAvant le départ du ferry, le vent a emporté les instruments. Nous n'avons pas eu le temps de chercher. Si tu vois un petit drapeau dans les déchets, regarde dessous, s'il te plaît.\n\nDessous, au crayon : Est-ce vraiment nécessaire ? A. Haddow\nEt encore dessous, à l'encre : Oui.",
+  "ja": "練習は火曜日、この浜で。\n\n5人の奏者に、フックが5つ。管は潮につないであります。だから誰かが夕食に帰っても、楽団はひとりでに演奏を続けます。\n\nフェリーが出る前に、風が楽器を持っていってしまいました。さがす時間はありませんでした。ごみの中に小さな旗が見えたら、どうかその下を見てください。\n\nその下に、鉛筆で：どうしてもやるのですか。A・ハドウ\nさらにその下に、インクで：はい。",
+  "pt_BR": "Ensaio na terça, aqui na praia.\n\nCinco músicos, cinco ganchos. Ligamos os canos à maré, então a banda toca sozinha por quem já foi para casa jantar.\n\nAntes de a balsa partir, o vento levou os instrumentos. Não deu tempo de procurar. Se vir uma bandeirinha no lixo, por favor, olhe embaixo dela.\n\nEmbaixo, a lápis: Precisa mesmo? A. Haddow\nE mais embaixo, a tinta: Sim.",
+  "zh_CN": "星期二排练，就在这片海滩上。\n\n五个人，五个挂钩。我们把管子接到了潮水上，所以就算有人回家吃晚饭，乐队也会自己演奏。\n\n渡轮开走之前，风把乐器都刮跑了。我们没有时间去找。如果你在垃圾里看到一面小旗子，请看看它下面。\n\n下面用铅笔写着：非得这样吗？A. 哈多\n再下面用墨水写着：是的。"
+ },
+ "This chair looks the other way on purpose.\n\nA. Haddow, North Quay": {
+  "de": "Dieser Stuhl schaut mit Absicht in die andere Richtung.\n\nA. Haddow, Nordkai",
+  "es": "Esta tumbona mira hacia el otro lado a propósito.\n\nA. Haddow, Muelle Norte",
+  "fr": "Cette chaise regarde de l'autre côté exprès.\n\nA. Haddow, Quai Nord",
+  "ja": "この椅子は、わざと反対を向いています。\n\nA・ハドウ、北の岸壁",
+  "pt_BR": "Esta cadeira está virada para o outro lado de propósito.\n\nA. Haddow, Cais Norte",
+  "zh_CN": "这把椅子是故意朝着另一边的。\n\nA. 哈多，北码头"
+ },
+ "Pinned to the other side": {
+  "de": "An die andere Seite geheftet",
+  "es": "Prendido en el otro lado",
+  "fr": "Épinglé de l'autre côté",
+  "ja": "反対側に留めてあった紙",
+  "pt_BR": "Preso do outro lado",
+  "zh_CN": "别在另一面的字条"
+ },
+ "To the band,\n\nI have complained about you thirty-one times. I counted.\n\nOn Tuesdays I left my window open. That was for the fresh air.\n\nYou were always a little late in the third bar. Please do not change it.\n\nA. Haddow": {
+  "de": "An die Kapelle,\n\nich habe mich einunddreißig Mal über Sie beschwert. Ich habe mitgezählt.\n\nDienstags habe ich mein Fenster offen gelassen. Das war wegen der frischen Luft.\n\nIm dritten Takt waren Sie immer ein wenig zu spät. Bitte ändern Sie das nicht.\n\nA. Haddow",
+  "es": "A la banda:\n\nMe he quejado de ustedes treinta y una veces. Las he contado.\n\nLos martes dejaba la ventana abierta. Era por el aire fresco.\n\nSiempre iban un poco tarde en el tercer compás. Por favor, no lo cambien.\n\nA. Haddow",
+  "fr": "À l'orchestre,\n\nJe me suis plaint de vous trente et une fois. J'ai compté.\n\nLe mardi, je laissais ma fenêtre ouverte. C'était pour l'air frais.\n\nVous étiez toujours un peu en retard à la troisième mesure. N'y changez rien, je vous prie.\n\nA. Haddow",
+  "ja": "楽団のみなさま\n\nみなさまへの苦情は、31回出しました。数えていたのです。\n\n火曜日には窓を開けておきました。新しい空気を入れるためです。\n\n3小節目は、いつも少し遅れていました。どうか、そのままにしておいてください。\n\nA・ハドウ",
+  "pt_BR": "À banda,\n\nReclamei de vocês trinta e uma vezes. Eu contei.\n\nÀs terças eu deixava a janela aberta. Era por causa do ar fresco.\n\nVocês sempre atrasavam um pouco no terceiro compasso. Por favor, não mudem isso.\n\nA. Haddow",
+  "zh_CN": "致乐队：\n\n我投诉过你们三十一次。我数过。\n\n每到星期二，我都把窗户开着。那是为了通风。\n\n你们在第三小节总是慢一点点。请不要改。\n\nA. 哈多"
+ }
+}

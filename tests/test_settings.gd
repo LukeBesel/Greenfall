@@ -72,7 +72,7 @@ func test_reset_only_changes_the_selected_settings_page(tab: String = use_parame
 		assert_eq(Settings.render_scale, 0.5)
 	assert_eq(Settings.mouse_sensitivity, 0.0035 if tab in ["Basics", "Controls"] else 0.002)
 	assert_eq(Settings.stick_sensitivity, 1.0 if tab == "Controls" else 1.8)
-	assert_eq(Settings.hold_to_scoop, tab == "Controls")
+	assert_eq(Settings.hold_to_scoop, tab == "Accessibility")
 	assert_eq(Settings.is_rebound("interact"), tab != "Controls")
 	assert_eq(Settings.hud_mode, Settings.HudMode.MINIMAL if tab == "Gameplay" else Settings.HudMode.HIDDEN)
 	assert_eq(Settings.language, "" if tab in ["Basics", "Gameplay"] else "es")
@@ -82,7 +82,7 @@ func test_reset_only_changes_the_selected_settings_page(tab: String = use_parame
 	assert_eq(cfg.load(TEST_PATH), OK)
 	assert_eq(cfg.get_value("ui", "show_control_hints"), tab == "Gameplay")
 	assert_eq(cfg.has_section_key("bindings", "interact"), tab != "Controls")
-	assert_eq(cfg.get_value("controls", "hold_to_scoop"), tab == "Controls")
+	assert_eq(cfg.get_value("controls", "hold_to_scoop"), tab == "Accessibility")
 	for key: String in previous:
 		Settings.set(key, previous[key])
 	Settings.apply_display()

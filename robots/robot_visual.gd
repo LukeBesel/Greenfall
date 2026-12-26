@@ -57,6 +57,8 @@ var _fill_node: Node3D
 var _fill: float = 1.0
 var _salvage: WorkerLoad
 var _blink_phase: float = 0.0
+var worker_id: String = ""
+var _finish_rng := RandomNumberGenerator.new()
 var _seed: float = 0.0
 ## [planets] Body script of a later planet's robot (PlanetRobots.body), null for Verdance's crew.
 var _kind: Script = null
@@ -121,7 +123,10 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	_eye_mat = null
 	_beacon_mat = null
 	_field_mat = null
-	_seed = randf() * 10.0
+	# Wear and the cut of the deck belong to the named worker. Rebuilding its
+	# near model restarts only these draws, leaving the live gestures alone.
+	_finish_rng.seed = ("%s|%s" % [type_id, worker_id]).hash()
+	_seed = _finish_rng.randf() * 10.0
 	_blink_phase = randf() * 4.0
 	_body = Node3D.new()
 	add_child(_body)
@@ -135,6 +140,12 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 			_wpart(_head, type_id + "_headpatch", Vector3.ZERO, false)
 		if type_id == "skimmer":
 			_kind.call("fittings", self)
+		if not _has_pool():  # its Mk IV brings its own light
+			_lay_glow(Vector2(2.8, 3.0), Vector2.ZERO if floats else Vector2(1.4, 1.6))
+			_ground.visibility_range_end = FAR_M
+			for shade: Node in _ground.get_children():
+				(shade as MeshInstance3D).visibility_range_end = FAR_M
+			_tint_ground()
 	elif base_type == "skimmer":
 		_skim()
 	else:
@@ -346,7 +357,7 @@ func theme_paint(shell: Material, panels: Material, hull: Material = null) -> vo
 
 
 func _worn(c: Color, cov: float, rust: float, grime: float = 0.4, fade: float = 0.15) -> ShaderMaterial:
-	var m: ShaderMaterial = Mats.worn_paint(c, cov, rust, _seed + randf() * 5.0, grime)
+	var m: ShaderMaterial = Mats.worn_paint(c, cov, rust, _seed + _finish_rng.randf() * 5.0, grime)
 	m.set_shader_parameter("fade", fade)
 	return m
 
@@ -376,6 +387,7 @@ func _additive(c: Color) -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.disable_fog = true  # added light: thick air would light its whole shape
 	m.albedo_color = c
 	return m
 
@@ -613,6 +625,18 @@ const HAUL_FULL: int = 6
 static var _wparts: Dictionary = {}
 static var _lamp_mat: StandardMaterial3D
 static var _visor_mat: StandardMaterial3D
+
+
+## Headlights and tail lamps of every robot at once, 1 as they are (thick or dark air asks for more).
+## Nothing happens until the first robot has loaded its parts.
+static func light_lamps(k: float) -> bool:
+	if _lamp_mat == null:
+		return false
+	# Colours go in as sRGB: this gives k times the light.
+	_lamp_mat.albedo_color = Color.WHITE if k == 1.0 else Color(k, k, k).linear_to_srgb()
+	return true
+
+
 static var _glow_tex: GradientTexture2D
 static var _sun_dir := Vector3(-0.5, 0.6, 0.6)
 static var _sun_frame: int = -1000
@@ -926,18 +950,12 @@ static func _load_wparts() -> void:
 	_visor_mat = Mats.glass(Color(0.015, 0.02, 0.028, 1.0), 0.07)
 	_visor_mat.clearcoat_enabled = true
 	_visor_mat.clearcoat = 0.8
-	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.set_color(1, Color(0, 0, 0, 1))
-	g.add_point(0.3, Color(0.55, 0.55, 0.55, 1))
-	g.add_point(0.6, Color(0.16, 0.16, 0.16, 1))
-	_glow_tex = GradientTexture2D.new()
-	_glow_tex.gradient = g
-	_glow_tex.fill = GradientTexture2D.FILL_RADIAL
-	_glow_tex.fill_from = Vector2(0.5, 0.5)
-	_glow_tex.fill_to = Vector2(1.0, 0.5)
-	_glow_tex.width = 64
-	_glow_tex.height = 64
+	_glow_tex = pool_texture([[0.0, 1.0], [0.3, 0.55], [0.6, 0.16], [1.0, 0.0]])
+
+
+## Whether its own build laid a light on the ground.
+func _has_pool() -> bool:
+	return not find_children("*", "MeshInstance3D", true, false).filter(func(m: MeshInstance3D) -> bool: return m.mesh is PlaneMesh).is_empty()
 
 
 ## Triangles and draws of a worker body near and far (tests and the art report).
@@ -956,6 +974,39 @@ static func worker_cost(base_type: String, p_look: String) -> Dictionary:
 
 
 static var _shade_tx: GradientTexture2D
+
+
+## The picture of a light lying on the ground: white, and see-through towards the rim. `stops` are [place from
+## the middle to the edge, how bright the eye sees it]. It must fade by its alpha. Drawn as white fading to
+## black, its square was solid all the same: thick air lit it (Rime, 23 Dec 2026) and a picture with a clear
+## background showed it as a black square behind the robot. tests/test_robot_cards.gd, tools/bot_square.gd.
+static func pool_texture(stops: Array) -> GradientTexture2D:
+	var screen: bool = RenderingServer.get_current_rendering_method() == "gl_compatibility"
+	var g := Gradient.new()
+	var at := PackedFloat32Array()
+	var cols := PackedColorArray()
+	for k: int in 17:
+		var x := k / 16.0
+		var i := 0
+		while i < stops.size() - 2 and x > float(stops[i + 1][0]):
+			i += 1
+		var v := remap(x, stops[i][0], stops[i + 1][0], stops[i][1], stops[i + 1][1])
+		at.append(x)
+		# Alpha is no colour, so it is not decoded. OpenGL adds light in screen colours, where the decoded
+		# value left less than half the glow: 1.45 gives it the strength it always had (measured).
+		cols.append(Color(1, 1, 1, pow(v, 1.45) if screen else Color(v, v, v).srgb_to_linear().r))
+	g.offsets = at
+	g.colors = cols
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = 64
+	t.height = 64
+	return t
+
+
 static func _shade_tex() -> GradientTexture2D:
 	if _shade_tx == null:
 		var g := Gradient.new()
@@ -1315,17 +1366,25 @@ func _build_worker(base_type: String) -> void:
 	_far.visibility_range_begin = FAR_M
 	_far.visibility_range_begin_margin = 3.0
 	add_child(_far)
-	# The ring's light on the ground (the owner's world target: a robot's glow on the ground under it).
-	_ground = MeshInstance3D.new()
-	var q := PlaneMesh.new()
 	# [a1] Wider than the robot: under the chassis the glow is hidden from the play camera, so what
 	# reads is the spill round it (it was the robot's own footprint: nothing showed).
-	q.size = Vector2(2.9, 3.4) if base_type == "haulbug" else Vector2(2.8, 3.0)
+	_lay_glow(Vector2(2.9, 3.4) if base_type == "haulbug" else Vector2(2.8, 3.0), Vector2(1.5, 2.1) if base_type == "haulbug" else Vector2(1.4, 1.6))
+	_glance_t = randf_range(0.5, 3.0)
+	_tint_ground()
+
+
+## The robot's light on the ground (the owner's world target: a robot's glow on the ground under it; Lucas,
+## 26 Dec 2026: "The robots can and should have glow under them"), and the soft shade where it stands.
+func _lay_glow(size: Vector2, contact: Vector2) -> void:
+	_ground = MeshInstance3D.new()
+	var q := PlaneMesh.new()
+	q.size = size
 	_ground.mesh = q
 	_ground_mat = StandardMaterial3D.new()
 	_ground_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_ground_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_ground_mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	_ground_mat.disable_fog = true  # added light: with fog on it a thick air drew the whole square
 	_ground_mat.albedo_texture = _glow_tex
 	_ground_mat.disable_receive_shadows = true
 	_ground.material_override = _ground_mat
@@ -1333,11 +1392,13 @@ func _build_worker(base_type: String) -> void:
 	# Just under the ring, above the litter and slabs the robot stands among.
 	_ground.position = Vector3(0, 0.09, 0.05)
 	add_child(_ground)
+	if contact == Vector2.ZERO:  # afloat
+		return
 	# [a1] Contact: a soft dark patch under the chassis, on the same found floor as the glow, so a
 	# parked robot does not float at night or in shade (one draw; it rides under the glow plane).
 	var shade := MeshInstance3D.new()
 	var sq := PlaneMesh.new()
-	sq.size = Vector2(1.5, 2.1) if base_type == "haulbug" else Vector2(1.4, 1.6)
+	sq.size = contact
 	shade.mesh = sq
 	var sm := StandardMaterial3D.new()
 	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -1350,8 +1411,6 @@ func _build_worker(base_type: String) -> void:
 	shade.position = Vector3(0, -0.012, -0.05)
 	shade.name = "contact"
 	_ground.add_child(shade)
-	_glance_t = randf_range(0.5, 3.0)
-	_tint_ground()
 
 
 ## Bales on the Haul Bug's bed. The globe's crew hangs them as a "Cargo" node next to the visual,
@@ -1537,10 +1596,10 @@ func _aim_rams() -> void:
 
 
 func _tint_ground() -> void:
-	if _ring_mat == null or _ground_mat == null:
+	if _ground_mat == null or (_ring_mat == null and _worker):
 		return
-	var c: Color = _ring_mat.emission
-	var k: float = 0.62 + 0.14 * float(_ring_mat.get_meta("base"))
+	var c: Color = _ring_mat.emission if _worker else _theme.get("glow", WARM)
+	var k: float = 0.62 + 0.14 * float(_ring_mat.get_meta("base")) if _worker else 0.9
 	_ground_mat.albedo_color = Color(c.r * k, c.g * k, c.b * k, 1.0)
 	if _far_mat != null:
 		_far_mat.set_shader_parameter("glow", c)
@@ -1629,6 +1688,11 @@ func _site_floors(body: Node) -> Array:
 	return found
 
 
+## How far it is drawn over its own ground now (m).
+func floor_up() -> float:
+	return _floor_up
+
+
 ## How far the floor lies over the robot's own ground (m).
 func _floor_height() -> float:
 	var bot: SphereBot = get_parent() as SphereBot
@@ -1656,7 +1720,29 @@ func _floor_height() -> float:
 				var n: Vector3 = (bot.global_basis.inverse() * (mi.global_basis * (hit["normal"] as Vector3))).normalized()
 				n = n if n.y > 0.0 else -n
 				_floor_n = n if n.y > 0.7 else _floor_n
-	return up
+	return maxf(up, _deck_height(bot, at)) if not bot.hull.is_empty() else up
+
+
+## Steel decks, slabs and steps up to DECK_M high have a body and no name of their own: robots drove
+## through them up to the axles. The nose is asked too, so it climbs before it is at the edge.
+const DECK_M: float = 0.7
+static var _deck_ray: PhysicsRayQueryParameters3D
+
+
+func _deck_height(bot: SphereBot, at: Vector3) -> float:
+	if _deck_ray == null:
+		_deck_ray = PhysicsRayQueryParameters3D.new()
+		_deck_ray.collision_mask = PhysLayers.WORLD
+	var space := get_world_3d().direct_space_state
+	var out: float = 0.0
+	for ahead: float in [0.0, float(bot.hull[1])]:
+		var foot: Vector3 = at + bot.heading * ahead
+		_deck_ray.from = foot + bot.dir * (DECK_M + 0.05)
+		_deck_ray.to = foot
+		var hit: Dictionary = space.intersect_ray(_deck_ray)
+		if not hit.is_empty() and absf((hit["normal"] as Vector3).dot(bot.dir)) > 0.8:
+			out = maxf(out, ((hit["position"] as Vector3) - at).dot(bot.dir))
+	return out if out > 0.06 else 0.0
 
 
 ## A few times a second: near or far, the glow on the ground (the Locker can recolour the lights),
@@ -1672,20 +1758,8 @@ func _slow_tick() -> void:
 	var cam: Camera3D = get_viewport().get_camera_3d()
 	var away: bool = cam != null and cam.global_position.distance_squared_to(global_position) > (FAR_M + 2.0) * (FAR_M + 2.0)
 	_is_far = away or not full_body
-	# [a1] The glow lies on the floor that is really under the robot (a pad deck, a street slab):
-	# one ray down, a few times a second. It sat at a fixed 9 cm over the robot's origin, which on
-	# the globe is under the drawn ground almost everywhere, so it never showed there.
-	if _ground != null and not away:
-		var up: Vector3 = global_basis.y.normalized()
-		var q := PhysicsRayQueryParameters3D.create(global_position + up * 0.35, global_position - up * 1.5)
-		q.collide_with_areas = false
-		var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
-		var gy: float = 0.0
-		if not hit.is_empty():
-			gy = ((hit["position"] as Vector3) - global_position).dot(up)
-			if _floor_up > 0.0:
-				gy = maxf(gy, 0.0)  # it stands on the floor already
-		_ground.position.y = clampf(gy, -0.5, 0.3) + 0.04
+	if not away:
+		_seat_glow()
 	var f: int = Engine.get_process_frames()
 	if f - _sun_frame > 240:
 		_sun_frame = f
@@ -1696,6 +1770,24 @@ func _slow_tick() -> void:
 				break
 	for m: ShaderMaterial in _paint_mats:
 		m.set_shader_parameter("sun_dir", _sun_dir)
+
+
+## [a1] The glow lies on the floor that is really under the robot (a pad deck, a street slab):
+## one ray down, a few times a second. It sat at a fixed 9 cm over the robot's origin, which on
+## the globe is under the drawn ground almost everywhere, so it never showed there.
+func _seat_glow() -> void:
+	if _ground == null or floats:
+		return
+	var up: Vector3 = global_basis.y.normalized()
+	var q := PhysicsRayQueryParameters3D.create(global_position + up * 0.35, global_position - up * 1.5)
+	q.collide_with_areas = false
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(q)
+	var gy: float = 0.0
+	if not hit.is_empty():
+		gy = ((hit["position"] as Vector3) - global_position).dot(up)
+		if _floor_up > 0.0:
+			gy = maxf(gy, 0.0)  # it stands on the floor already
+	_ground.position.y = clampf(gy, -0.5, 0.3) + 0.04
 
 
 ## Scoop cycle: [until phase, boom angle, bucket tilt (body frame), body pitch]. Dip and tip the
@@ -1951,7 +2043,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		var blink: bool = cyc < 0.12 or (cyc > 0.3 and cyc < 0.4 and int(_blink_phase * 10.0) % 2 == 0)
 		_eye.scale.y = lerpf(_eye.scale.y, 0.1 if blink else lerpf(1.0, 0.42, _rest), clampf(delta * 30.0, 0.0, 1.0))
 		var e: float = float(_eye_mat.get_meta("base"))
-		var sputter: bool = look == "salvage" and fmod(_t * 1.7 + _blink_phase, 5.0) < 0.3 and sin(_t * 60.0) > 0.0
+		var sputter: bool = look == "salvage" and eye_sputters(_t, _blink_phase, 0.3, Settings.calm_light())
 		_eye_mat.emission_energy_multiplier = e * (0.3 if sputter else (1.2 if working else lerpf(1.0, 0.5, _rest)))
 	var pulse: float = 0.88 + 0.12 * sin(_t * 2.6 + _seed)
 	for m: StandardMaterial3D in _glow_mats:
@@ -1961,7 +2053,7 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 		# Working: a quick amber beat. Rolling or loaded: steady. Parked: a slow breath.
 		if working:
 			_status_mat.emission = AMBER
-			_status_mat.emission_energy_multiplier = 0.6 + 2.4 * (1.0 if fmod(_t, 0.5) < 0.25 else 0.0)
+			_status_mat.emission_energy_multiplier = work_light(_t, Settings.calm_light())
 		else:
 			_status_mat.emission = _ring_mat.emission
 			_status_mat.emission_energy_multiplier = 1.8 if speed > 0.15 or _load > 0 else (0.9 + 0.5 * sin(_t * 1.4 + _seed)) * lerpf(1.0, 0.45, _rest)
@@ -1970,9 +2062,27 @@ func _animate_worker(speed: float, working: bool, delta: float) -> void:
 				_status_mat.emission = AMBER
 				_status_mat.emission_energy_multiplier = 1.1 + 0.9 * sin(_t * 2.1)
 	if _beacon_mat != null:
-		_beacon_mat.emission_energy_multiplier = 0.8 + (2.4 if fmod(_t + _seed, 1.4) < 0.15 else 0.0)
+		_beacon_mat.emission_energy_multiplier = 0.8 + 2.4 * beacon_blink(_t + _seed, Settings.calm_light())
 	if _beam and _beam.visible:
-		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
+		_beam_core_mat.albedo_color.a = beam_core(_t, Settings.calm_light())
+
+
+# --- The lights that blink, at second `t` (`calm`: Less flashing, they hold) ---
+
+static func eye_sputters(t: float, phase: float, length: float, calm: bool) -> bool:
+	return not calm and fmod(t * 1.7 + phase, 5.0) < length and sin(t * 60.0) > 0.0
+
+
+static func work_light(t: float, calm: bool) -> float:
+	return 1.8 if calm else 0.6 + 2.4 * (1.0 if fmod(t, 0.5) < 0.25 else 0.0)
+
+
+static func beacon_blink(t: float, calm: bool) -> float:
+	return 0.35 if calm else (1.0 if fmod(t, 1.4) < 0.15 else 0.0)
+
+
+static func beam_core(t: float, calm: bool) -> float:
+	return 0.3 if calm else 0.3 + 0.1 * sin(t * 40.0)
 
 
 ## [quirks] Advances the worker's idle quirk (sets _qk_u: 0..1 while it plays, -1 otherwise).
@@ -2100,7 +2210,10 @@ func _skim() -> void:
 	var deck_y: float = 0.29 + lift
 	if look == "salvage":
 		for i: int in 5:
-			_mi(_body, ProcMesh.box(Vector3(0.84, 0.035, 0.12)), _wood(randf()), Vector3(randf_range(-0.02, 0.02), deck_y, -0.28 + i * 0.14), Vector3(0, randf_range(-3, 3), 0))
+			var plank := _wood(_finish_rng.randf())
+			var offset := _finish_rng.randf_range(-0.02, 0.02)
+			var yaw := _finish_rng.randf_range(-3.0, 3.0)
+			_mi(_body, ProcMesh.box(Vector3(0.84, 0.035, 0.12)), plank, Vector3(offset, deck_y, -0.28 + i * 0.14), Vector3(0, yaw, 0))
 		_mi(_body, ProcMesh.box(Vector3(0.04, 0.05, 0.7)), dark, Vector3(-0.2, deck_y - 0.04, 0))
 		_mi(_body, ProcMesh.box(Vector3(0.04, 0.05, 0.7)), dark, Vector3(0.2, deck_y - 0.04, 0))
 	else:
@@ -2291,6 +2404,13 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
 			PlanetRobots.feel(self, working, delta)
 		return
+	_lod_t -= delta
+	if _lod_t <= 0.0 and _ground != null and is_inside_tree():
+		_lod_t = 0.5
+		_tint_ground()
+		var cam: Camera3D = get_viewport().get_camera_3d()
+		if cam != null and cam.global_position.distance_squared_to(global_position) < FAR_M * FAR_M:
+			_seat_glow()
 	if not _wheels.is_empty() and is_inside_tree():
 		var f: Vector3 = -global_basis.z
 		turn_rate = 0.0
@@ -2348,7 +2468,7 @@ func animate(speed: float, working: bool, delta: float) -> void:
 		var e: float = float(_eye_mat.get_meta("base")) * lerpf(1.0, 0.5, _rest)
 		if look == "salvage":
 			# Loose wire: the old eye sputters now and then.
-			var sputter: bool = fmod(_t * 1.7 + _blink_phase, 5.0) < 0.35 and sin(_t * 60.0) > 0.0
+			var sputter: bool = eye_sputters(_t, _blink_phase, 0.35, Settings.calm_light())
 			_eye_mat.emission_energy_multiplier = e * (0.25 if sputter else 1.0)
 		else:
 			_eye_mat.emission_energy_multiplier = e * (1.15 if working else 1.0) * (0.92 + 0.08 * sin(_t * 5.0))
@@ -2380,8 +2500,8 @@ func animate(speed: float, working: bool, delta: float) -> void:
 	if _field_mat:
 		_field_mat.albedo_color.a = 0.07 + 0.03 * sin(_t * 4.0) + (0.05 if working else 0.0)
 	if _beam and _beam.visible:
-		_beam_core_mat.albedo_color.a = 0.3 + 0.1 * sin(_t * 40.0)
+		_beam_core_mat.albedo_color.a = beam_core(_t, Settings.calm_light())
 	if _beacon_mat:
-		_beacon_mat.emission_energy_multiplier = 1.0 + (2.0 if fmod(_t, 1.4) < 0.15 else 0.0)
+		_beacon_mat.emission_energy_multiplier = 1.0 + 2.0 * beacon_blink(_t, Settings.calm_light())
 	if has_meta("face_eyes"):  # [faces] the family face's eyes show how it feels
 		PlanetRobots.feel(self, working, delta)

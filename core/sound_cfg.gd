@@ -5,7 +5,7 @@ extends RefCounted
 ## score theme and ambience bed. See docs/ADJUSTING.md, "Music and sound".
 
 const PATH: String = "res://data/sound.json"
-const BUSES: Array[String] = ["Music", "Songs", "Ambience", "SFX", "UI", "Jingles"]
+const BUSES: Array[String] = ["Music", "Songs", "Ambience", "SFX", "Voices", "Robots", "UI", "Jingles", "Jukebox"]
 const OFF_DB: float = -80.0  # a sound_db trim this low mutes the sound
 
 static var _cfg: Dictionary = {}
@@ -37,9 +37,9 @@ static func bus_trim_db(bus: String) -> float:
 	return float(_d("bus_trim_db").get(bus, 0.0))
 
 
-## The bus a named sound plays on ("SFX" unless bus_of says otherwise).
-static func bus_of(sound: String) -> String:
-	return str(_d("bus_of").get(sound, "SFX"))
+## The bus a named sound plays on: its own line in bus_of, else its tag's in bus_of_tag, else "SFX".
+static func bus_of(sound: String, tag: String = "") -> String:
+	return str(_d("bus_of").get(sound, _d("bus_of_tag").get(tag, "SFX")))
 
 
 ## Trim of a sound in dB. With a tag (where it plays from: "scoop", "lumi"...), "tag:sound" wins

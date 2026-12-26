@@ -22,6 +22,10 @@ const FADE_AFTER_S: float = 6.0
 # The row's own minimum height is unreliable before its first layout.
 const TASK_H_WITH_LOCATION := 130.0
 const CONTEXT_HOLD_S: float = 3.0
+const NOTIFY_LIFT: int = 250
+## Over the safe margin: the prompt above the dock (168 px from the bottom), and key hints without room beside it.
+const PROMPT_OVER_DOCK: float = 144.0
+const HINTS_OVER_DOCK: float = 150.0
 const BASE_NAME_S: float = 5.0  # how long the base's name stands under Lumi after he comes home
 const CONTEXT_COLOR := Color(0.8, 0.82, 0.8)  # [onboard] brighter than UITheme.MUTED
 
@@ -78,6 +82,7 @@ var _prompt_mc: MarginContainer  # [v8bot] the interact prompt and hex readout (
 var _hints_mc: MarginContainer  # [v7look] lifted over the hotbar's readouts on narrow screens
 var _hold_corner_s: float = 0.0
 var _hold_all := false
+var _card_s: float = 0.0  # the goal card was asked for: it shows for this long with the HUD hidden too
 var _renewal := false
 var _bottom: Control
 var _scrims: Control
@@ -86,6 +91,10 @@ var _field_value: Label  # [hudpro] the base card's rows as name / value columns
 var _planet_value: Label
 var _relay_value: Label
 var _field_shown: float = 0.0  # the bar eases to _field_frac
+var _grow: float = 1.0  # HUD size: how much larger the corners, the prompt and the key hints are drawn
+var _drawn: float = 1.0  # the same for the dock, which is drawn whole (ReadableUI.drawn())
+var _goals_top: int = HudReadable.SAFE  # px from the top of the screen to the goal card
+var _hints_top: float = INF  # px from the top of the screen to the key hints
 
 
 func _ready() -> void:
@@ -173,6 +182,89 @@ func _check_cover() -> void:
 		EventBus.ui_modal_changed.emit(false)  # and the message bar and the event card with it
 
 
+## `c` is drawn larger from this point of its own box (0..1 each way): the corner of the screen it
+## stands in. UIAudit.rect_of counts a scale set this way (a button's focus swell is left out).
+static func grow_from(c: Control, at: Vector2) -> void:
+	c.set_meta(&"hud_scaled", true)
+	c.pivot_offset = c.size * at
+	c.resized.connect(func() -> void: c.pivot_offset = c.size * at)
+
+
+## Draws a corner `s` times larger. Its margins are inside it, so they are divided by the same.
+static func _size_corner(mc: MarginContainer, s: float, top: float = HudReadable.SAFE, bottom: float = HudReadable.SAFE) -> void:
+	mc.scale = Vector2.ONE * s
+	var px: Dictionary = {"margin_left": HudReadable.SAFE, "margin_right": HudReadable.SAFE, "margin_top": top, "margin_bottom": bottom}
+	for side: String in px:
+		var m: int = roundi(float(px[side]) / s)
+		if mc.get_theme_constant(side) != m:
+			mc.add_theme_constant_override(side, m)
+
+
+## HUD size, applied when it (or the text size or interface scale it is held against) changes.
+func _fit_scale() -> void:
+	var s: float = Settings.hud_factor()
+	var g: float = ReadableUI.drawn()
+	if s == _grow and g == _drawn:
+		return
+	_grow = s
+	_drawn = g
+	_size_corner(_top_left, s)
+	_size_corner(_top_right, s, _goals_top)
+	_size_corner(_notify.get_parent() as MarginContainer, s, HudReadable.SAFE, NOTIFY_LIFT * s)
+	_prompt_mc.scale = Vector2.ONE * s
+	_prompt_mc.add_theme_constant_override("margin_bottom", _prompt_rest() + int(round(_prompt_lift)))
+	hotbar.scale = Vector2.ONE * g
+	for scrim: Control in _scrims.get_children():
+		scrim.scale = Vector2.ONE * s
+
+
+## The prompt's place over the dock, in its own px.
+func _prompt_rest() -> int:
+	return roundi((HudReadable.SAFE + PROMPT_OVER_DOCK * _drawn) / _grow)
+
+
+## The room for the top-right cards above the key hints.
+func _corner_room() -> float:
+	return minf(_hints_top - 10.0, _safe.size.y - HudReadable.SAFE) - _goals_top
+
+
+## Large HUD: a tall stack (Juno's Goals page) is drawn only as large as fits above the key hints.
+func _fit_corner() -> void:
+	if _grow <= 1.0:
+		return
+	var tall: float = (_top_right.get_child(0) as Control).get_combined_minimum_size().y
+	var s: float = _grow
+	if tall * s > _corner_room():
+		s = maxf(1.0, floorf(_corner_room() / tall * 100.0) / 100.0)
+	_size_corner(_top_right, s, _goals_top)
+
+
+## Too tall even at its normal size (large text): the location card gives its place up.
+func _corner_full() -> bool:
+	if _drawn <= 1.0:
+		return false
+	var tall: float = goals.get_combined_minimum_size().y + _district_card.get_combined_minimum_size().y + 4.0
+	if _pinned.visible:
+		tall += _pinned.get_combined_minimum_size().y
+	return tall > _corner_room()
+
+
+## The key hints beside the dock (or just over it where there is no room): the pill is one row, and is
+## drawn no larger than the room there.
+func _fit_hints() -> void:
+	var vw: float = _safe.size.x
+	var hb_right: float = vw * 0.5 + Hotbar.band_half_w()  # the STREAK / hex readouts end about here
+	var room: float = vw - HudReadable.SAFE - hb_right - 8.0  # beside the hotbar's right readouts
+	_hints.cap_w = maxf(room / _grow, 90.0)  # one row: smaller, then key caps only, to fit (KeyHints.compact)
+	var s: float = clampf(room / maxf(_hints.size.x, 1.0), 1.0, _grow)
+	var lifted: bool = vw - HudReadable.SAFE - _hints.size.x * s < hb_right  # still too wide (a very narrow screen): over the band
+	if lifted:
+		s = _grow
+	var up: float = HudReadable.SAFE + (HINTS_OVER_DOCK * _drawn if lifted else 0.0)  # just over the hotbar band
+	_size_corner(_hints_mc, s, HudReadable.SAFE, up)
+	_hints_top = _safe.size.y - up - _hints.size.y * s if Settings.show_control_hints else INF
+
+
 func _margin(preset: Control.LayoutPreset, m: int = HudReadable.SAFE) -> MarginContainer:
 	var mc := MarginContainer.new()
 	mc.set_anchors_and_offsets_preset(preset)
@@ -187,6 +279,7 @@ func _margin(preset: Control.LayoutPreset, m: int = HudReadable.SAFE) -> MarginC
 		mc.grow_vertical = Control.GROW_DIRECTION_BOTH
 	for side: String in ["margin_left", "margin_right", "margin_top", "margin_bottom"]:
 		mc.add_theme_constant_override(side, m)
+	grow_from(mc, Vector2(mc.anchor_left, mc.anchor_top))
 	_safe.add_child(mc)
 	return mc
 
@@ -234,6 +327,7 @@ func _build_scrims() -> void:
 				tr_.offset_left = -sz.x * 0.5
 				tr_.offset_right = sz.x * 0.5
 				tr_.offset_top = -sz.y
+		grow_from(tr_, Vector2(tr_.anchor_left, tr_.anchor_top))
 		_scrims.add_child(tr_)
 
 
@@ -245,7 +339,8 @@ func _build_top_left() -> void:
 
 ## The goal card moves down by `px`, under Juno's tabs.
 func lower_goals(px: float) -> void:
-	_top_right.add_theme_constant_override("margin_top", maxi(HudReadable.SAFE, int(px)))
+	_goals_top = maxi(HudReadable.SAFE, int(px))
+	_size_corner(_top_right, _top_right.scale.x, _goals_top)
 
 
 func _build_top_right() -> void:
@@ -338,7 +433,8 @@ func _area_details(brief: bool) -> void:
 	_relay_label.get_parent().visible = details and _relay_label.visible
 	# Long directions use the location's space. Keep all of their text and
 	# allow the player to reveal the location by expanding goals.
-	_district_card.visible = not brief and (details or not goals.visible or goals.get_combined_minimum_size().y <= TASK_H_WITH_LOCATION)
+	_district_card.visible = not brief and (details or not goals.visible or goals.get_combined_minimum_size().y <= TASK_H_WITH_LOCATION) \
+		and not (details and _corner_full())
 
 
 func _build_bottom() -> void:
@@ -359,10 +455,12 @@ func _build_bottom() -> void:
 	hotbar.offset_top = -sz.y - Hotbar.BOTTOM_PAD
 	hotbar.offset_bottom = -Hotbar.BOTTOM_PAD  # [hudpro] its lowest line (the hopper) keeps the safe margin
 	_bottom.add_child(hotbar)
+	hotbar.set_meta(&"hud_scaled", true)
+	hotbar.pivot_offset = Vector2(sz.x * 0.5, sz.y - 6.0)  # the middle of its lowest line
 	# Prompt and contextual readout, just above the level bar.
 	var mc: MarginContainer = _margin(Control.PRESET_CENTER_BOTTOM, 0)
 	_prompt_mc = mc  # [v8bot]
-	mc.add_theme_constant_override("margin_bottom", 168)  # [v3clear] above the level bar (the hex line sat on it)
+	mc.add_theme_constant_override("margin_bottom", _prompt_rest())  # [v3clear] above the level bar (the hex line sat on it)
 	var vb := VBoxContainer.new()
 	vb.alignment = BoxContainer.ALIGNMENT_END
 	vb.add_theme_constant_override("separation", 2)
@@ -393,7 +491,7 @@ func _build_bottom() -> void:
 func _build_notify() -> void:
 	var mc: MarginContainer = _margin(Control.PRESET_BOTTOM_LEFT)
 	# [vqa] Sits above the hotbar / level-bar band (bottom 150 px), never beside it.
-	mc.add_theme_constant_override("margin_bottom", 250)  # [onboard] above WREN's subtitle band too: no overlap
+	mc.add_theme_constant_override("margin_bottom", NOTIFY_LIFT)  # [onboard] above WREN's subtitle band too: no overlap
 	_notify = NotifyStack.new()
 	mc.add_child(_notify)
 
@@ -413,6 +511,14 @@ func hold_corner(s: float, all: bool = false, renewed: bool = false) -> void:
 	_hold_corner_s = s  # the cards fade in 0.25 s, about as fast as the title fades in
 	_hold_all = all and s > 0.0
 	_renewal = _hold_all and renewed
+
+
+## "Show me the way": the goal card fades in again. With HUD: Hidden it stays for `s` seconds.
+func show_goal_card(s: float) -> void:
+	_card_s = s
+	_apply_mode()
+	if goals and goals.objective:
+		goals.objective.show_again()
 
 
 ## [g7] True while everything steps aside for a base's arrival title (the event banner asks).
@@ -475,10 +581,11 @@ func guide_panels() -> Array[Rect2]:
 
 
 func _apply_mode() -> void:
+	_fit_scale()
 	var hidden: bool = Settings.hud_mode == Settings.HudMode.HIDDEN
 	_top_left.visible = not hidden
 	_scrims.visible = not hidden
-	_top_right.visible = not hidden
+	_top_right.visible = not hidden or _card_s > 0.0
 	hotbar.visible = not hidden
 	_context.visible = not hidden
 
@@ -573,11 +680,12 @@ func _match_look() -> void:
 func _process(delta: float) -> void:
 	_check_cover()
 	_fit_safe()
+	_fit_scale()
 	_match_look()
 	_pinned.call("tick", delta)
 	_lift_laid = _prompt_lift  # [hud2] set last frame, laid out since: the prompt's rect shows it now
 	if _prompt is WorldPrompt:  # [hud2] a long prompt wraps inside the safe frame, never past it
-		(_prompt as WorldPrompt).max_w = maxf(WorldPrompt.MIN_COLUMN, _safe.size.x - 2.0 * HudReadable.SAFE)
+		(_prompt as WorldPrompt).max_w = maxf(WorldPrompt.MIN_COLUMN, (_safe.size.x - 2.0 * HudReadable.SAFE) / _grow)
 	var minimal: bool = Settings.hud_mode == Settings.HudMode.MINIMAL
 	var cc: Variant = world.get("core_charge") if world else null  # [story2] Bloom Core ring by the level bar
 	if cc is CoreCharge:
@@ -628,18 +736,16 @@ func _process(delta: float) -> void:
 	_district_card.modulate.a = move_toward(_district_card.modulate.a, dwant, delta * (3.0 if dwant > 0.0 else 0.6))
 	# [v7look] a big moment (a base's arrival title) has the screen: the top-right cards step aside
 	_hold_corner_s = maxf(_hold_corner_s - delta, 0.0)
+	if _card_s > 0.0:
+		_card_s -= delta
+		if _card_s <= 0.0:
+			_apply_mode()
 	# [v7look] On a narrow screen (960 wide, or UI 1.5) the key-hint pill ran over the hotbar's right
 	# readouts (STREAK, the hex count): it wraps to two rows beside them; only if even that is too
 	# wide does it sit just above the hotbar band.
 	if _hints_mc and _hints and hotbar:
-		var vw: float = _safe.size.x
-		var hb_right: float = vw * 0.5 + Hotbar.BAND_HALF_W  # the STREAK / hex readouts end about here
-		var room: float = vw - HudReadable.SAFE - hb_right - 8.0  # beside the hotbar's right readouts
-		_hints.cap_w = maxf(room, 90.0)  # one row: smaller, then key caps only, to fit (KeyHints.compact)
-		var lifted: bool = vw - HudReadable.SAFE - _hints.size.x < hb_right  # still too wide (a very narrow screen): over the band
-		var mb: int = HudReadable.SAFE + (150 if lifted else 0)  # just over the hotbar band
-		if _hints_mc.get_theme_constant("margin_bottom") != mb:
-			_hints_mc.add_theme_constant_override("margin_bottom", mb)
+		_fit_hints()
+		_fit_corner()
 	var orb: Variant = world.get("orbit") if world else null  # and the Command view, with its own card and hints
 	var in_cmd: bool = orb is SliceOrbit and (orb as SliceOrbit).cam != null and (orb as SliceOrbit).cam.view == "command"
 	_top_right.modulate.a = move_toward(_top_right.modulate.a, 0.0 if _hold_corner_s > 0.0 or in_cmd else 1.0, delta * 4.0)
@@ -785,7 +891,7 @@ func _update_context(delta: float, minimal: bool) -> void:
 		if _prompt.self_modulate.a <= 0.01:
 			_prompt_lift = want_lift
 			_home_fade = false
-	var under: int = 168 + int(round(_prompt_lift))
+	var under: int = _prompt_rest() + int(round(_prompt_lift))
 	if _prompt_mc.get_theme_constant("margin_bottom") != under:  # setting it lays the prompt out again
 		_prompt_mc.add_theme_constant_override("margin_bottom", under)
 	if not _home_fade:
@@ -860,7 +966,8 @@ func _refresh_prompt() -> void:
 		_prompt.text = _prompt_text(prompt_override if prompt_override != "" else _field_prompt(world, patch.prompt))
 		_prompt.bill = patch.prompt_bill if prompt_override == "" and not _prompt.text.is_empty() else {}
 		if hotbar:
-			hotbar.prompt_available = prompt_override == "" and (_prompt.text == "" or patch.prompt == "pick_up")
+			# The beetle tip gives its line up, as the empty one did, and so does a line that only tells something.
+			hotbar.prompt_available = prompt_override == "" and (_prompt.text == "" or patch.prompt in ["", "pick_up"] or patch.prompt.begins_with("~ "))
 
 
 func _on_hire(_name: String) -> void:
@@ -888,6 +995,10 @@ static func _field_prompt(yard: Node, kind: String) -> String:
 		# Keep the interaction itself live while the new crewmate waves.
 		if _bay_rollout(yard, kind):
 			return ""
+	if kind == "" and yard:  # nothing to use: a scrap beetle in reach. Not in Patch.prompt, which would take the jump button.
+		var sites := OrbitSites.of(yard)
+		var beetles: Node = sites.get_node_or_null("ScrapBeetles") if sites else null
+		return str(beetles.get("tip")) if beetles else ""
 	return kind
 
 

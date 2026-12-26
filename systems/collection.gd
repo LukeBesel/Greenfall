@@ -12,6 +12,9 @@ static var _defs: Array = []
 static func defs() -> Array:
 	if _defs.is_empty():
 		_defs = Economy.read_json(PATH).get("trinkets", [])
+		for d: Dictionary in FaunaRules.defs():  # a planet's own animals bring their photo with them
+			if d.has("photo"):
+				_defs.append({"id": "pic_" + str(d["id"]), "name": d["photo"]["name"], "source": "animal_photos", "desc": d["photo"]["desc"]})
 	return _defs
 
 

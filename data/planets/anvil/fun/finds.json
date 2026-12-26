@@ -1,0 +1,93 @@
+{
+  "_doc": "Odd things lost at Anvil's bases (planet/planets/anvil/fun/finds.gd). site: where; near, far: metres from the pad; after: laid out once this share of the base's land is clean (0..1), so that they keep coming; shift: the running story of the Red and Blue shifts, 1 to 10 (10 lies at Cinder Gate once the other nine are found); nella: one crane driver's three things; signs: what is written on it; shelf: its size on the rack; prompt, line, sound, pitch: what E does on the rack; beats: a short chat after its note. The order here is the order on the rack. Data stays English; tr() at display.",
+  "glint_m": 25,
+  "hold_s": 2.6,
+  "pick": {
+    "prompt": "see what this is"
+  },
+  "found": {
+    "line": "%s: %s"
+  },
+  "look": {
+    "prompt": "look at: %s"
+  },
+  "rack": {
+    "title": "LOST PROPERTY",
+    "near": 18,
+    "far": 44,
+    "farther": 75
+  },
+  "first": [
+    {
+      "juno": "There's a lost property rack at Cinder Gate."
+    },
+    {
+      "lumi": "Then it isn't lost any more."
+    }
+  ],
+  "ninth": [
+    {
+      "lumi": "Where did the two shifts meet?"
+    },
+    {
+      "juno": "At the gate. Cinder Gate."
+    }
+  ],
+  "nella": [
+    {
+      "lumi": "Nella again."
+    },
+    {
+      "juno": "She taught somebody to lift biscuits."
+    }
+  ],
+  "book": {
+    "prompt": "read the lost property book",
+    "header": "L O S T   P R O P E R T Y",
+    "title": "Handed in, not collected",
+    "body": "Still out there somewhere:\n\n%s",
+    "note": "Everything in this book has been handed in. Nobody has come for any of it.\n\nIt can stay as long as it likes.",
+    "desc": "%s: one thing",
+    "text": "%s: %s things",
+    "line": "The rest is at bases further down the line."
+  },
+  "last_page": {
+    "header": "T H E   S H I F T   B O O K",
+    "title": "Last page",
+    "body": "Pranks: Red 49, Blue 49. First to fifty buys the tea.\n\nLast day today. They let both shifts in at once, to empty the lockers. All these years we had four minutes a day together, here at the gate, one lot coming in and the other going home.\n\nNobody wanted to win. So nobody did number fifty.\n\nThe kettle's on. It's red.\n\nRed Shift\nBlue Shift\n\nP.S. The horn still quacks."
+  },
+  "finds": [
+    {"id": "kettle", "site": 1, "name": "Red kettle", "note": "Blue Shift's kettle. Somebody has painted it red. The note inside says it wasn't Red Shift. The note is in red paint.", "shift": 1, "signs": [{"text": "BLUE SHIFT"}], "shelf": 0.95, "sound": "steam_breath", "near": 26, "far": 70},
+    {"id": "lunchbox", "site": 3, "name": "Red's lunch box", "note": "Welded shut all the way round, very neatly. Scratched in the lid: \"Eat slower. Blue Shift.\"", "shift": 2, "signs": [{"text": "RED SHIFT"}], "shelf": 0.95, "near": 26, "far": 75},
+    {"id": "boots", "site": 5, "name": "Blue's boots", "note": "Two blue boots, filled with iron up to the ankles. The tag says: \"Now you'll know where you left them. Red Shift.\"", "shift": 3, "signs": [{"text": "BLUE"}], "shelf": 0.95, "near": 26, "far": 80},
+    {"id": "shovel", "site": 13, "name": "Folding shovel", "note": "Blue Shift put a hinge in Red's best shovel. It took them three nights to build, and it worked for one second.", "shift": 4, "shelf": 0.7, "near": 28, "far": 90},
+    {"id": "cake", "site": 12, "name": "Birthday cake", "note": "From Red Shift to Blue. It's fire brick under the icing. The candles were real, and somebody did blow them out.", "shift": 5, "signs": [{"text": "HAPPY BIRTHDAY BLUE"}], "shelf": 0.9, "near": 26, "far": 80, "beats": [{"juno": "There's a bite out of it."}, {"lumi": "Out of a brick?"}, {"juno": "A small one."}]},
+    {"id": "horn", "site": 10, "name": "Shift horn", "note": "Red Shift blew it at six every morning. One night Blue Shift put something inside. It never sounded angry again.", "shift": 6, "shelf": 0.85, "sound": "rubber_duck", "near": 26, "far": 90},
+    {"id": "tally", "site": 16, "name": "Score board", "note": "Pranks: forty-one each. Under the chalk, very small: \"No tricks tonight. Sam's mother is ill. We'll mind your furnace. Blue.\"", "shift": 7, "signs": [{"text": "RED"}, {"text": "BLUE"}], "shelf": 0.68, "near": 30, "far": 95},
+    {"id": "flask", "site": 14, "name": "Flask of soup", "note": "Red Shift left it out on the coldest night. The back of the tag says: \"We looked at it for an hour. It really was soup. Blue.\"", "shift": 8, "signs": [{"text": "NO TRICK"}], "shelf": 1.0, "near": 28, "far": 95},
+    {"id": "ribbon", "site": 15, "name": "Steel ribbon", "note": "A bow in rolled steel, thin as paper. The tag says: \"Our kettle came back blue. We painted it red again. It was better. Blue Shift.\"", "shift": 9, "shelf": 0.8, "near": 26, "far": 95},
+    {"id": "gloves", "site": 0, "name": "Two gloves", "note": "One red, one blue, wired together at the fingers. They hung here at the gate, where one shift came in and the other went home.", "shift": 10, "shelf": 0.72, "near": 20, "far": 60},
+    {"id": "doorframe", "site": 2, "name": "Piece of a door frame", "note": "Pencil marks for Nella at four, five and six. The last one is much higher: \"Nella, 29. First day on the crane.\"", "nella": 1, "signs": [{"text": "Nella, 4"}, {"text": "Nella, 5"}, {"text": "Nella, 6"}, {"text": "Nella, 29"}], "shelf": 0.6, "near": 26, "far": 75},
+    {"id": "cushion", "site": 6, "name": "Crane seat cushion", "note": "It comes from a crane driver's cab. Stitched by hand: \"Sit up straight, Nella.\" It's worn flat in the middle.", "nella": 2, "signs": [{"text": "Sit up straight, Nella."}], "shelf": 0.9, "near": 26, "far": 85},
+    {"id": "tincrane", "site": 19, "name": "Tin crane", "note": "Small enough for a kitchen table, and the hook works. Under the base: \"For my girl, from Nella. Lifts one biscuit.\"", "nella": 3, "shelf": 0.72, "near": 26, "far": 85},
+    {"id": "hat", "site": 0, "name": "Hard hat with lunch", "note": "Somebody put their lunch down in it for a minute. The sandwich has outlasted the company.", "shelf": 0.95, "near": 22, "far": 48, "beats": [{"juno": "Is it still good?"}, {"lumi": "It's a stone now."}, {"juno": "So, no."}]},
+    {"id": "board", "site": 0, "name": "Safety board", "note": "There was only ever the one number, and it's riveted on. The dent is from when it fell on somebody.", "signs": [{"text": "DAYS WITHOUT AN ACCIDENT"}, {"text": "0"}], "shelf": 0.62, "after": 0.45, "near": 30, "far": 110},
+    {"id": "trophy", "site": 1, "name": "Trophy", "note": "First prize for the quietest hammer. Won nine years running by somebody from Accounts.", "signs": [{"text": "QUIETEST HAMMER"}], "shelf": 0.8, "after": 0.5, "near": 35, "far": 110},
+    {"id": "spoon", "site": 2, "name": "Canteen spoon", "note": "Chained to a brick, so that nobody would take it. Somebody took both.", "shelf": 0.8, "after": 0.35, "near": 35, "far": 110},
+    {"id": "lamp", "site": 3, "name": "Signal lamp", "note": "Red for stop, green for go. The middle one is worn out from use.", "signs": [{"text": "STOP"}, {"text": "ASK HAROLD"}, {"text": "GO"}], "shelf": 0.65, "sound": "ding", "after": 0.55, "near": 35, "far": 110},
+    {"id": "hammer", "site": 4, "name": "Hammer, probably", "note": "It was labelled so that nobody would hit things with it. The label is badly dented.", "signs": [{"text": "NOT A HAMMER"}], "shelf": 0.72, "near": 26, "far": 80},
+    {"id": "jar", "site": 5, "name": "Jar of sea", "note": "Tap water, salt and a paper boat. A child at Stillwater had asked what the sea was like, and somebody did their best.", "signs": [{"text": "THE SEA"}], "shelf": 0.95, "after": 0.6, "near": 35, "far": 110},
+    {"id": "ring", "site": 6, "name": "Life ring", "note": "Cast iron. The order form only said that it had to be strong.", "signs": [{"text": "LIFE RING"}], "shelf": 0.72, "after": 0.65, "near": 35, "far": 110, "beats": [{"juno": "Would it float?"}, {"lumi": "Once."}]},
+    {"id": "umbrella", "site": 11, "name": "Umbrella", "note": "Riveted boiler plate. It has never once turned inside out. Its owner had one very strong arm.", "shelf": 0.72, "near": 28, "far": 95},
+    {"id": "teapot", "site": 12, "name": "Teapot", "note": "The potters had a cannon mould and wanted tea. It holds nineteen cups and pours them all at once.", "shelf": 0.78, "after": 0.7, "near": 35, "far": 110},
+    {"id": "cart", "site": 17, "name": "Wind-up ore cart", "note": "Built in somebody's lunch breaks, with a brake that works. The big ones never had one of those.", "shelf": 0.8, "near": 26, "far": 90, "prompt": "wind up the ore cart", "sound": "servo"},
+    {"id": "pipesax", "site": 18, "name": "Pipe saxophone", "note": "Three bends, a funnel and a tap. It plays one note. The plumber always said it was the right one.", "shelf": 0.72, "sound": "groan", "pitch": 1.7, "near": 28, "far": 95},
+    {"id": "bell", "site": 14, "name": "Bell", "note": "It has no tongue. It was made for the quiet room.", "shelf": 0.85, "after": 0.75, "near": 35, "far": 110, "prompt": "ring the bell", "line": "Nothing happens."},
+    {"id": "mask", "site": 15, "name": "Welder's mask", "note": "Somebody painted a smile on it. From the outside, the welder was always pleased to see you.", "shelf": 0.95, "after": 0.8, "near": 35, "far": 110},
+    {"id": "hooks", "site": 9, "name": "Row of coat hooks", "note": "Okoro, Finch, Marsh, Bell, and one that says 0001. That one has never held a coat. Somebody kept it polished.", "signs": [{"text": "OKORO"}, {"text": "FINCH"}, {"text": "MARSH"}, {"text": "BELL"}, {"text": "0001"}], "shelf": 0.72, "near": 28, "far": 95},
+    {"id": "poster", "site": 9, "name": "Safety poster", "note": "Everybody had to read it and sign it. Nobody has signed. Somebody has corrected the spelling.", "signs": [{"text": "HEVY THINGS FALL"}, {"text": "SIGNED"}], "shelf": 0.62, "after": 0.85, "near": 35, "far": 110},
+    {"id": "globe", "site": 7, "name": "Snow globe", "note": "A present from Rime, kept on top of a furnace. The snow has melted. It's a puddle with a house in it now.", "signs": [{"text": "RIME"}], "shelf": 0.9, "near": 28, "far": 95},
+    {"id": "sparks", "site": 7, "name": "Tin of spare sparks", "note": "\"Keep closed,\" it says. Somebody didn't. From the look of the lid, every spark was still in there.", "signs": [{"text": "SPARE SPARKS"}], "shelf": 0.85, "after": 0.88, "near": 35, "far": 110},
+    {"id": "mirror", "site": 8, "name": "Worker of the Month", "note": "There's no photograph in the frame. It's a mirror.", "signs": [{"text": "WORKER OF THE MONTH"}], "shelf": 0.62, "near": 26, "far": 95, "beats": [{"lumi": "Who is it?"}, {"juno": "It's you, Lumi."}]}
+  ]
+}

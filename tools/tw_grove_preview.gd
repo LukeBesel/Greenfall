@@ -12,6 +12,7 @@ extends "res://tools/tw_mail_preview.gd"
 
 const DEF: Dictionary = {"trail": "mail", "part": "grove"}
 var _grove: Node
+var _turtles: Array[int] = [0, 0]  # met on the way to Turtle Islet (sea_life.gd, "trek"): groups, pictures
 
 
 func _go() -> void:
@@ -64,7 +65,7 @@ func _go() -> void:
 		await _seconds(2.0)
 		_say("the hat hangs, %.1f min after the last islet" % ((_now() - at) / 60.0), true)
 		_say("he left the wheel by himself", not _run_.boat.aboard)
-		_say("the card goes on to the lost ferry (%s)" % card.current().get("id"), card.current().get("id") == "tw_lost_log")
+		_say("the card goes on to the next base (%s)" % card.current().get("id"), card.current().get("id") == "hub_fly_12")
 		var mark: Variant = card.waypoint_target()
 		_say("the marker shows the way home", mark is Vector3)
 		var before: int = _dirty(0)
@@ -140,6 +141,8 @@ func _step_on() -> bool:
 			if _run_.trail_hex(DEF) == hex:
 				_say("the hex stays dirty", false)
 				return false
+		if aboard:
+			await _look_at_turtles()
 		if left < best - 0.5:
 			best = left
 			still = _now()
@@ -184,6 +187,24 @@ func _step_on() -> bool:
 			return true
 		await get_tree().physics_frame
 	return true
+
+
+## Each group of turtles he catches up with on the long sail, and a picture when they are close.
+func _look_at_turtles() -> void:
+	var sea: Node = get_tree().get_first_node_in_group("sea_life")
+	if sea == null:
+		return
+	var met: int = (sea.get("_trek_met") as Array).size()
+	if met > _turtles[0]:
+		print("[tw-grove] turtles, group %d: %s in the sea, %.0f m left" % [met, sea.call("census").get("sea_turtle"), float(sea.get("_trek_way").length_m()) - float(sea.get("_trek_way").nearest_m(_lumi.global_position))])
+		_turtles[0] = met
+	if _turtles[1] < met and _pictures():
+		for o: Variant in sea.get("ones"):
+			var to: Vector3 = o.up * o.sea - _lumi.global_position
+			if o.what == "trek" and to.length() < 17.0 and to.dot(-_lumi.get_viewport().get_camera_3d().global_basis.z) > 9.0:
+				_turtles[1] = met
+				await _picture("turtles_%d" % met)
+				return
 
 
 ## A heap in the way: the hex in front of him is swept, as a player would.

@@ -3,7 +3,7 @@ extends Node3D
 ## [onboard] The Signal Tower: the only way WREN can reach Lumi (owner, playtest 2: "We should
 ## build a signal before it can talk to us again"). After her one last message in the crash she is
 ## silent until the broken mast in the yard is rebuilt (E). Each tier raises the relay signal
-## (25/50/75/100%), which makes WREN clearer (Wren.stage) and releases the lines she couldn't send
+## (25/50/75/100%), which makes WREN clearer (Wren.stage) and releases the lines he couldn't send
 ## (Wren backlog). A standing local mast can use the best relay in the campaign.
 ## Old saves get the tier matching the signal they had (restoration stages).
 
@@ -133,6 +133,8 @@ func _use() -> void:
 
 ## One tier up: rebuild the model, then WREN gets through (Wren.on_signal_raised).
 func raise() -> void:
+	# The first mast here, however strong the relay is that Lumi brought: WREN's welcome waits for it.
+	var first: bool = int(GameState.flags.get("signal_tower", 0)) == 0
 	GameState.flags["signal_tower"] = mini(tier() + 1, max_tier())
 	GameState.inc_stat("signal_tower_tiers")
 	_build()
@@ -140,10 +142,10 @@ func raise() -> void:
 	Audio.play("chime", 0.9, -4.0)
 	Audio.play("servo", 0.8, -8.0)
 	Vfx.burst("sparkle", global_position + global_basis.y.normalized() * (2.0 + tier() * 1.1), GLOW)  # [orbB] local up
-	EventBus.toast.emit(tr("Signal %d%%. WREN can reach you.") % signal_pct() if tier() == 1 else tr("Signal %d%%. WREN is clearer now.") % signal_pct(), "reward")  # [v4calm] cut: WREN's own line says it
+	EventBus.toast.emit(tr("Signal %d%%. WREN can reach you.") % signal_pct() if first else tr("Signal %d%%. WREN is clearer now.") % signal_pct(), "reward")  # [v4calm] cut: WREN's own line says it
 	var w: Variant = world.get("wren") if world else null
 	if w is Wren:
-		(w as Wren).on_signal_raised(tier())
+		(w as Wren).on_signal_raised(1 if first else tier())
 
 
 # --- Look -----------------------------------------------------------------------------------

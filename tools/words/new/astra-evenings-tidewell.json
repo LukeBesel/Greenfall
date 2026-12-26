@@ -1,0 +1,130 @@
+{
+ "The crew at North Quay made a crab out of a fish tin. Look behind the pump.": {
+  "de": "Die Roboter am Nordkai haben aus einer Fischdose eine Krabbe gebaut. Schau hinter der Pumpe nach.",
+  "es": "Los robots del Muelle Norte han hecho un cangrejo con una lata de pescado. Mira detrás de la bomba.",
+  "fr": "Au Quai Nord, les robots ont fait un crabe avec une boîte de sardines. Regarde derrière la pompe.",
+  "ja": "北の岸壁のロボットたちが魚の空き缶でカニを作ったよ。ポンプの裏を見て。",
+  "pt_BR": "Os robôs do Cais Norte fizeram um caranguejo com uma lata de sardinha. Olhe atrás da bomba.",
+  "zh_CN": "北码头的机器人用鱼罐头盒做了只螃蟹。去水泵后面看看吧。"
+ },
+ "E   Wind up the crab": {
+  "de": "E   Die Krabbe aufziehen",
+  "es": "E   Dar cuerda al cangrejo",
+  "fr": "E   Remonter le crabe",
+  "ja": "E   カニのぜんまいを巻く",
+  "pt_BR": "E   Dar corda no caranguejo",
+  "zh_CN": "E   给螃蟹上发条"
+ },
+ "That's the gardeners' spare hat. I suppose he works here now.": {
+  "de": "Das ist der Ersatzhut der Gärtner. Dann arbeitet er wohl jetzt hier.",
+  "es": "Ese es el sombrero de repuesto de los jardineros. Supongo que ahora trabaja aquí.",
+  "fr": "C'est le chapeau de rechange des jardiniers. Il travaille ici, alors.",
+  "ja": "あれは庭師さんたちの予備の帽子だよ。あのカニもここで働くのかな。",
+  "pt_BR": "É o chapéu reserva dos jardineiros. Acho que agora ele trabalha aqui.",
+  "zh_CN": "那是园丁们的备用帽子。看来它也来这儿上班了。"
+ },
+ "North Quay. First day on the job.": {
+  "de": "Nordkai. Erster Arbeitstag.",
+  "es": "Muelle Norte. Primer día de trabajo.",
+  "fr": "Quai Nord. Premier jour de travail.",
+  "ja": "北の岸壁。仕事初日。",
+  "pt_BR": "Cais Norte. Primeiro dia de trabalho.",
+  "zh_CN": "北码头。上班第一天。"
+ },
+ "A rope octopus is hanging behind the light at Bell Moorings. He wants to say hello.": {
+  "de": "Hinter dem Leuchtturm auf der Glockenreede hängt ein Krake aus Seil. Er will dich begrüßen.",
+  "es": "Detrás del faro de los Amarres de la Campana cuelga un pulpo de cuerda. Quiere saludarte.",
+  "fr": "Un poulpe en corde est suspendu derrière le phare aux Mouillages de la Cloche. Il veut te dire bonjour.",
+  "ja": "鐘の係留地の灯台の裏にロープで作ったタコがいるよ。ごあいさつしたいんだって。",
+  "pt_BR": "Tem um polvo de corda pendurado atrás do farol no Ancoradouro do Sino. Ele quer dar um oi.",
+  "zh_CN": "钟声锚地的灯塔后面挂着一只绳子编的章鱼。它想跟你打个招呼。"
+ },
+ "E   Pull the cord": {
+  "de": "E   An der Schnur ziehen",
+  "es": "E   Tirar del cordón",
+  "fr": "E   Tirer sur la ficelle",
+  "ja": "E   ひもを引く",
+  "pt_BR": "E   Puxar a cordinha",
+  "zh_CN": "E   拉绳子"
+ },
+ "Lumi, is it rude if I only wave back once?": {
+  "de": "Lumi, ist es unhöflich, wenn ich nur einmal zurückwinke?",
+  "es": "Lumi, ¿está mal si solo le devuelvo el saludo una vez?",
+  "fr": "Lumi, c'est malpoli si je lui fais un seul signe de la main ?",
+  "ja": "Lumi、ぼくが一度だけ手を振って返事したら失礼かな。",
+  "pt_BR": "Lumi, é falta de educação se eu só acenar de volta uma vez?",
+  "zh_CN": "Lumi，我只挥一次手，是不是有点没礼貌？"
+ },
+ "Bell Moorings. Eight hellos.": {
+  "de": "Glockenreede. Achtmal hallo.",
+  "es": "Amarres de la Campana. Ocho saludos.",
+  "fr": "Mouillages de la Cloche. Huit bonjours.",
+  "ja": "鐘の係留地。八回のごあいさつ。",
+  "pt_BR": "Ancoradouro do Sino. Oito acenos.",
+  "zh_CN": "钟声锚地。八声你好。"
+ },
+ "Behind the pump on Pim's Hill, the crew has made Grandad's tree out of old boards.": {
+  "de": "Hinter der Pumpe auf Pims Hügel haben die Roboter Opas Baum aus alten Brettern nachgebaut.",
+  "es": "Detrás de la bomba de la Colina de Pim, los robots han hecho el árbol del abuelo con tablas viejas.",
+  "fr": "Derrière la pompe de la Colline de Pim, les robots ont refait l'arbre de Papi avec de vieilles planches.",
+  "ja": "Pimの丘のポンプの裏で、ロボットたちが古い板でおじいちゃんの木を作ったよ。",
+  "pt_BR": "Atrás da bomba na Colina de Pim, os robôs fizeram a árvore do vovô com tábuas velhas.",
+  "zh_CN": "在皮姆的小山上，机器人用旧木板做了一棵和爷爷种的一样的树。就在水泵后面。"
+ },
+ "E   Unfold the tree": {
+  "de": "E   Den Baum aufklappen",
+  "es": "E   Desplegar el árbol",
+  "fr": "E   Déplier l'arbre",
+  "ja": "E   木を広げる",
+  "pt_BR": "E   Abrir a árvore",
+  "zh_CN": "E   展开小树"
+ },
+ "They made Pim's seat a little lower. Now both of them can sit in the shade.": {
+  "de": "Für Pim ist der Sitz etwas niedriger. Jetzt können beide im Schatten sitzen.",
+  "es": "Han hecho el asiento de Pim un poco más bajo. Ahora los dos pueden sentarse a la sombra.",
+  "fr": "Ils ont fait le siège de Pim un peu plus bas. Comme ça, ils peuvent s'asseoir tous les deux à l'ombre.",
+  "ja": "Pimの席は少し低くしてあるよ。これでふたりとも木陰に座れるね。",
+  "pt_BR": "Fizeram o assento do Pim um pouco mais baixo. Agora os dois podem se sentar na sombra.",
+  "zh_CN": "他们把皮姆的座位做矮了点。这样两个人都能坐在树荫下了。"
+ },
+ "Pim's Hill. Room for two.": {
+  "de": "Pims Hügel. Platz für zwei.",
+  "es": "Colina de Pim. Sitio para dos.",
+  "fr": "Colline de Pim. Deux places.",
+  "ja": "Pimの丘。ふたりの席。",
+  "pt_BR": "Colina de Pim. Lugar para dois.",
+  "zh_CN": "皮姆的小山。双人座。"
+ },
+ "It's time to count the birds at Tern Rocks. The crew is behind the light.": {
+  "de": "Am Seeschwalbenfelsen werden die Vögel gezählt. Die Roboter warten hinter dem Leuchtturm.",
+  "es": "Es hora de contar las aves en las Rocas del Charrán. Los robots están detrás del faro.",
+  "fr": "C'est l'heure de compter les oiseaux aux Rochers des Sternes. Les robots sont derrière le phare.",
+  "ja": "アジサシ岩で鳥を数える時間だよ。ロボットたちは灯台の裏にいるよ。",
+  "pt_BR": "Hora de contar as aves nos Rochedos das Andorinhas-do-mar. Os robôs estão atrás do farol.",
+  "zh_CN": "燕鸥礁该数鸟了。机器人都在灯塔后面。"
+ },
+ "E   Count the wooden terns": {
+  "de": "E   Holzvögel zählen",
+  "es": "E   Contar los charranes de madera",
+  "fr": "E   Compter les sternes en bois",
+  "ja": "E   木のアジサシを数える",
+  "pt_BR": "E   Contar as aves de madeira",
+  "zh_CN": "E   数一数木头燕鸥"
+ },
+ "Last time they counted one. I've been looking forward to saying two.": {
+  "de": "Beim letzten Mal war es nur eine. Ich hab mich so darauf gefreut, zwei zu sagen.",
+  "es": "La última vez solo contaron uno. Tenía tantas ganas de decir dos.",
+  "fr": "La dernière fois, ils n'en ont compté qu'une. J'avais hâte de dire deux.",
+  "ja": "前は一羽だけだったんだ。ぼく、二羽って言えるのをずっと楽しみにしてたよ。",
+  "pt_BR": "Da última vez só contaram uma. Eu estava louco para dizer duas.",
+  "zh_CN": "上次他们只数到一只。我一直盼着能说出两只。"
+ },
+ "Tern Rocks. Six.": {
+  "de": "Seeschwalbenfelsen. Sechs.",
+  "es": "Rocas del Charrán. Seis.",
+  "fr": "Rochers des Sternes. Six.",
+  "ja": "アジサシ岩。六羽。",
+  "pt_BR": "Rochedos das Andorinhas-do-mar. Seis.",
+  "zh_CN": "燕鸥礁。六只。"
+ }
+}

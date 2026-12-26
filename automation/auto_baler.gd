@@ -29,6 +29,7 @@ var _gate: Node3D
 var _mound: MeshInstance3D
 var _gauge: Node3D
 var _lamp_mat: StandardMaterial3D
+var _stop_mark: Label3D  # "!" over the lamp while the output is blocked, with shapes on
 var _ramp_rollers: Array[Node3D] = []
 var _pressed_fx: bool = false
 var _ejected: bool = false
@@ -303,9 +304,29 @@ func _update_visuals(_delta: float) -> void:
 		elif phase == "wait_output":
 			col = Color(1.0, 0.2, 0.12)
 			e = 1.5 + sin(_clock * 4.0)
+		col = FxPalette.shown(col)
+		_show_stop(phase == "wait_output" and Settings.show_shapes(), col)
 		_lamp_mat.emission = col
 		_lamp_mat.albedo_color = col.darkened(0.3)
 		_lamp_mat.emission_energy_multiplier = e
+
+
+func _show_stop(on: bool, col: Color) -> void:
+	if _stop_mark == null:
+		if not on:
+			return
+		_stop_mark = Label3D.new()
+		_stop_mark.name = "StopMark"
+		_stop_mark.text = "!"
+		_stop_mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_stop_mark.font_size = 96
+		_stop_mark.pixel_size = 0.006
+		_stop_mark.outline_size = 24
+		_stop_mark.outline_modulate = Color(0.05, 0.05, 0.06, 0.9)
+		_stop_mark.position = Vector3(-CHAMBER.x * 0.5 - 0.15, 3.4, 0.2)  # over the lamp (_build)
+		add_child(_stop_mark)
+	_stop_mark.visible = on
+	_stop_mark.modulate = col
 
 
 func to_dict() -> Dictionary:

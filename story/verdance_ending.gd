@@ -1,7 +1,7 @@
 class_name VerdanceEnding
 extends Node3D
 ## [g8film] The ending of this release: Verdance is awake, and the Cradle comes home to it.
-## The opening film ends on WREN losing Lumi ("I will find you"); this is her finding him. A short
+## The opening film ends on WREN losing Lumi ("I will find you"); this is WREN finding him. A short
 ## letterboxed film in the live world (the robots keep working behind it), five shots:
 ##   1. look    behind Lumi on the pad: WREN asks him to look up;
 ##   2. light   a long lens on the sky: one light among the stars is moving;
@@ -124,6 +124,7 @@ var _lines: Array[Array] = LINES
 var _title_at: float = TITLE_AT
 var _fade_at: float = FADE_AT
 var _total: float = TOTAL
+var _pace: float = 1.0  # over 1: the whole film runs slower (pace_for)
 var _stage: SpaceStage
 var _stage_layer: CanvasLayer
 var _globe: PlanetGlobe
@@ -201,7 +202,20 @@ static func resume(w: Node) -> VerdanceEnding:
 	return e
 
 
-## The onward cut's timeline: parts [id, start, end], lines [second, text, seconds], and when it
+## How much slower the film runs so that every line is read before the next one and before the fade
+## (`end`), when the player's lines stay longer (`stay` over 1). 1 as it was made.
+static func pace_for(lines: Array[Array], end: float, stay: float) -> float:
+	var pace: float = 1.0
+	if stay <= 1.0:
+		return pace
+	for i: int in lines.size():
+		var until: float = float(lines[i + 1][0]) if i + 1 < lines.size() else end
+		var need: float = Subtitles.total_time(TranslationServer.translate(str(lines[i][1])), stay)
+		pace = maxf(pace, need / maxf(until - float(lines[i][0]), 0.5))
+	return pace
+
+
+## [ending] The onward cut's timeline: parts [id, start, end], lines [second, text, seconds], and when it
 ## ends. Away from Landing Yard the two yard parts are left out.
 static func onward_cut(at_yard: bool) -> Dictionary:
 	var parts: Array[Array] = []
@@ -248,6 +262,7 @@ static func on_world_ready(w: Node) -> void:
 		park_ark(w, Vector3(float(at[0]), float(at[1]), float(at[2])))
 	EndingWatch.attach(w)
 	MuseumGuide.attach(w)
+	WorldParcels.attach(w)
 	LateWorks.attach(w)  # [late works] big things to buy late (systems/late/late_works.gd)
 	if ["ending-still", "ending-shots", "ending-stage", "ending-close"].any(DevHooks.has):
 		w.add_child((load("res://tools/ending_shots.gd") as GDScript).new())
@@ -315,6 +330,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	print("[ending] Verdance: %s" % ("onward" if onward else "the Cradle comes home"))
 	var patch: Node3D = world.get("patch") as Node3D
+	var motor: SphereMotor = patch.get("sphere_motor") as SphereMotor
+	if motor != null:
+		motor.hv = Vector3.ZERO  # every shot looks at this spot: from the boost or the sled he slid 8 to 100 m past it
 	_c = patch.global_position
 	_fb = BloomFinale.frame_at(world, _c)
 	if onward:
@@ -325,6 +343,7 @@ func _ready() -> void:
 		_total = cut["total"]
 		_title_at = _total - 5.8
 		_fade_at = _total - 1.9
+	_pace = pace_for(_lines, _fade_at, Subtitles.hold_now())
 	_build_screen()
 	if world.get("music") != null:
 		world.music.set_cinematic(true)
@@ -439,6 +458,7 @@ func _build_screen() -> void:
 	_hint.offset_right = -24
 	_hint.offset_top = 24
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	StoryPause.dress(_hint, 0.55)
 	_hint.visible = not _restored
 	_layer.add_child(_hint)
 	_pauser = StoryPause.new()
@@ -641,6 +661,8 @@ func _frame(t: float) -> void:
 	var t1: float = float(SHOTS[i + 1][1]) if i + 1 < SHOTS.size() else TOTAL
 	var u: float = clampf((t - float(s[1])) / maxf(0.01, t1 - float(s[1])), 0.0, 1.0)
 	var e: float = u * u * (3.0 - 2.0 * u)
+	if Settings.reduced_motion:
+		e = 0.5  # each shot from one place, as in the film for going on
 	var head: Vector3 = _c + _fb.y * 1.0
 	var pos: Vector3 = _clear(_c + _fb * (s[2] as Vector3).lerp(s[3] as Vector3, e))
 	var look: Vector3 = _look_point(s[4], head).lerp(_look_point(s[5], head), e)
@@ -659,6 +681,7 @@ func _frame(t: float) -> void:
 func _process(delta: float) -> void:
 	if _restored:
 		return
+	delta /= _pace
 	_t += delta
 	if not onward and _t >= ARK_SOUND_AT and _t - delta < ARK_SOUND_AT:
 		Audio.film_cue("ark_arrive", 1.0, -5.0)

@@ -1,31 +1,41 @@
 {
-  "_doc": "[tw-finish] Tidewell at 100%: the tide comes in clean and the reef lights up (planet/planets/tidewell/finish_film.gd). Seconds are film seconds; metres are from Lumi in the film's frame: x right, y up, -z out over the water. Shots: [id, start, camera from, camera to, look from, look to, fov from, fov to, keep clear of walls (1/0)].",
-  "total_s": 34.0,
-  "prep_frames": 4,
+  "_doc": "[tw-finish] Tidewell at 100%: the film (planet/planets/tidewell/finish_film.gd) and its set (finish_set.gd), a north quay of its own. Seconds are film seconds; metres are the set's: x right, y up (the sea is 0), -z out to sea. Shots: [id, start, camera from, camera to, look from, look to, fov from, fov to].",
+  "total_s": 46.5,
   "shots": [
-    ["lift", 0.0, [1.2, 1.3, 4.4], [2.4, 7.0, 9.0], [0.0, 1.2, -8.0], [0.0, 0.0, -20.0], 46.0, 50.0, 1],
-    ["tide", 6.0, [4.0, 12.5, 14.0], [1.5, 15.5, 18.0], [0.0, 0.0, -17.0], [0.0, 0.0, -12.0], 52.0, 50.0, 0],
-    ["reef", 15.0, [-5.0, 5.6, -5.0], [-2.5, 4.4, -9.0], [1.0, 0.0, -20.0], [2.5, 0.0, -24.0], 44.0, 42.0, 0],
-    ["lights", 22.5, [5.0, 2.0, -27.0], [3.6, 2.5, -31.0], [-1.5, 3.2, 0.0], [-1.5, 4.0, 0.0], 42.0, 40.0, 0],
-    ["watch", 28.5, [1.9, 3.7, 7.0], [1.5, 3.25, 6.0], [0.0, 0.6, -7.0], [0.0, 0.5, -10.0], 44.0, 41.0, 1]
+    ["before", 0.0, [2.0, 3.3, 11.6], [2.0, 3.3, 11.3], [0.4, 0.5, -20.0], [0.4, 0.5, -20.0], 50.0, 49.0],
+    ["tide", 6.4, [2.0, 3.3, 11.3], [2.0, 3.3, 11.0], [0.4, 0.5, -20.0], [0.4, 0.5, -20.0], 49.0, 48.0],
+    ["reef", 16.0, [4.6, 1.1, -21.5], [2.2, -4.5, -33.2], [1.0, -4.0, -37.0], [-1.5, -5.7, -46.0], 58.0, 54.0],
+    ["giants", 24.0, [-3.4, -5.3, -38.0], [-1.8, -5.0, -39.5], [2.5, -3.6, -50.0], [-1.0, -2.9, -52.0], 60.0, 58.0],
+    ["lights", 31.0, [9.0, 2.3, -52.0], [6.8, 3.4, -57.0], [17.0, 5.0, -120.0], [14.0, 5.4, -120.0], 47.0, 45.0],
+    ["watch", 39.0, [-4.2, 1.75, 2.4], [-3.6, 2.35, 5.6], [-3.2, 1.35, -14.0], [-1.6, 1.9, -20.0], 48.0, 48.0]
   ],
-  "shore": {"_doc": "Where Lumi stands on a yard, not over the water: how much of the way to the shore each shot moves out, [camera, look]. Shots not named stay with Lumi.", "tide": [1.0, 1.0], "reef": [1.0, 1.0], "lights": [0.7, 0.0]},
-  "sky": {"_doc": "The planet's hour through the film (0.5 noon; the sun is down at about 0.70 here and the night's aurora is up by 0.72): a low sun into dusk, so the lights have something to come on against. The clock goes back under the closing fade.", "hour_from": 0.682, "hour_to": 0.718},
-  "film": {"_doc": "The last grey film on the water: seconds it takes to settle on the sea as the picture opens.", "in_s": 1.4},
-  "tide": {"_doc": "The tide line starts lead_m past the edge of the water in view at from_s and reaches Lumi at reach_s; then it runs on through the rest of the base's water at past_mps.", "from_s": 6.6, "reach_s": 14.2, "lead_m": 10.0, "past_mps": 16.0, "line_out_s": 3.0},
-  "reef": {"_doc": "The reef's light spreads from ahead_m out in front of Lumi at mps, from at_s. After the film it stays linger_s and fades.", "at_s": 14.6, "ahead_m": 12.0, "mps": 9.0, "gain": 1.0, "gain_low": 0.9, "linger_s": 7.0},
-  "fish": {"_doc": "Schools (each up to 7 fish) cross the reef shot from at_s.", "at_s": 16.2, "in_s": 1.6, "schools": 4, "schools_low": 2, "mps": 1.15},
-  "bell": {"at_s": 22.9, "db": -7.0, "pitch": 0.94},
+  "dips": ["reef", "lights", "watch"],
+  "mood": {"_doc": "The hour, per shot: murk, clean day, dusk. The tide shot goes from the first to the second as the line comes in (clear_s).", "clear_s": [8.4, 14.6]},
+  "tide": {"_doc": "The tide line runs in from from_z at from_s and reaches the camera (reach_z) at reach_s.", "from_s": 6.6, "reach_s": 13.6, "from_z": -110.0, "reach_z": 13.0},
+  "grow": {"_doc": "The mangroves grow in the light behind the line: seconds.", "from_s": 10.4, "to_s": 15.8},
+  "wake": {"_doc": "The reef's colour spreads from `at` (x, z) at mps, from at_s.", "at_s": 18.0, "at": [2.0, -37.0], "mps": 5.2},
+  "schools": [
+    {"_doc": "from, to: the path's ends; at_s, for_s: when it is swum; n: fish; spread: the school's half size; size: a fish's length; coat: 0 silver blue, 1 yellow, 2 orange, 3 violet", "from": [9.0, -3.3, -38.0], "to": [-9.0, -3.9, -43.0], "at_s": 19.4, "for_s": 5.6, "n": 60, "spread": [2.6, 0.9, 1.7], "size": 0.30, "coat": 0},
+    {"from": [-6.0, -5.3, -40.0], "to": [6.0, -5.0, -39.0], "at_s": 19.0, "for_s": 7.0, "n": 14, "spread": [1.5, 0.45, 0.9], "size": 0.34, "coat": 1},
+    {"from": [1.0, -5.4, -36.6], "to": [-3.5, -5.5, -39.2], "at_s": 18.4, "for_s": 5.4, "n": 9, "spread": [0.8, 0.3, 0.6], "size": 0.22, "coat": 2},
+    {"from": [-9.0, -1.3, -46.0], "to": [12.0, -1.7, -49.0], "at_s": 22.8, "for_s": 10.0, "n": 80, "spread": [3.6, 1.1, 2.0], "size": 0.32, "coat": 0},
+    {"from": [2.8, -4.7, -42.6], "to": [-3.0, -4.6, -43.6], "at_s": 23.0, "for_s": 11.0, "n": 12, "spread": [1.2, 0.4, 0.7], "size": 0.32, "coat": 3},
+    {"from": [6.5, -0.55, 1.0], "to": [-1.5, -0.5, 3.2], "at_s": 12.6, "for_s": 5.5, "n": 14, "spread": [1.3, 0.12, 0.7], "size": 0.26, "coat": 1}
+  ],
+  "turtle": {"at_s": 24.0, "for_s": 8.0, "from": [3.4, -4.1, -42.0], "to": [-5.0, -3.3, -43.6], "size": 1.25},
+  "longback": {"at_s": 23.6, "for_s": 9.0, "from": [19.0, -3.6, -58.0], "to": [-13.0, -2.7, -50.5], "size": 1.7},
   "lights": {
-    "_doc": "Far lights on the horizon come on one after another from at_s, every_s apart (count on Medium and up, count_low on Low), each taking up_s. dist_m / height_m: how far from Lumi they stand and how high over the base's level (the globe falls away under them, so they sit just over the skyline). Every `house_every`th is a lighthouse (cooler, larger). base_*: one warm lamp over the base (High and Ultra only).",
-    "at_s": 23.3, "every_s": 0.24, "up_s": 1.1, "count": 22, "count_low": 10,
-    "dist_m": [215.0, 300.0], "height_m": [4.5, 10.0], "size_m": 9.0, "house_every": 4, "house_size_m": 14.0,
-    "warm": [1.0, 0.78, 0.46], "house": [0.86, 0.94, 1.0],
-    "base_at_s": 23.0, "base_up_s": 2.4, "base_energy": 0.9, "base_range_m": 34.0, "base_height_m": 5.5
+    "_doc": "Who answers, in this order: [x, y, z, second it comes on, kind (0 a town's lamps, 1 a lighthouse), size m]. The seconds follow the notes of tidewell_lamps (0, 0.9, 1.9, 3.0, 4.2 s after its cue). quay: the lamps on the north quay itself.",
+    "up_s": 0.9,
+    "warm": [1.0, 0.66, 0.30], "house": [1.0, 0.93, 0.76],
+    "far": [[34.0, 18.2, -140.0, 32.6, 1, 13.0], [26.0, 3.6, -128.0, 33.5, 0, 5.0], [41.0, 3.8, -127.0, 33.8, 0, 5.0], [18.0, 3.2, -133.0, 34.5, 0, 4.5],
+      [-24.0, 7.0, -262.0, 34.5, 0, 9.0], [-52.0, 21.0, -270.0, 35.6, 1, 15.0], [-40.0, 7.5, -262.0, 35.6, 0, 9.0], [84.0, 7.0, -250.0, 35.9, 0, 9.0], [100.0, 7.5, -255.0, 36.8, 0, 9.0], [-96.0, 7.0, -250.0, 36.8, 0, 9.0], [66.0, 6.5, -246.0, 37.1, 0, 8.0]],
+    "quay": [[-5.95, 2.75, -4.6], [-5.95, 2.75, -13.2], [-5.95, 2.75, -21.8]],
+    "beam_turn_deg_s": 16.0
   },
-  "sound": {"_doc": "cues: [second, sound] of the film's own recordings (data/sound_files.json). Where none of them is in the game, the older tide sound and the bell of the planet's ambience play instead.",
-    "cues": [[0.0, "tidewell_still"], [6.6, "tidewell_tide"], [14.6, "tidewell_reef"], [16.2, "tidewell_fish"], [22.9, "tidewell_bell"], [23.3, "tidewell_lamps"], [26.9, "tidewell_watch"]],
-    "tide_at_s": 7.4, "tide": ["whoosh", 0.55, -13.0], "reef_at_s": 15.0, "reef_sting": "first_sprout"},
-  "fade": {"out_s": 0.9, "in_s": 0.7},
-  "lumi": {"look_at_s": 2.4, "happy_from": 0.5, "happy_to": 1.0, "happy_s": [14.0, 22.0]}
+  "count": {"_doc": "How much is planted: [Medium and up, Low].", "coral": [560, 280], "grass": [240, 110], "kelp": [26, 14], "rock": [80, 50]},
+  "sound": {"_doc": "[second, sound] of the film's own recordings (data/sound_files.json), each matched to its picture: move one, move the other.",
+    "cues": [[0.0, "tidewell_still"], [6.6, "tidewell_tide"], [17.4, "tidewell_reef"], [19.2, "tidewell_fish"], [25.0, "tidewell_fish"], [32.0, "tidewell_bell"], [32.6, "tidewell_lamps"], [39.2, "tidewell_watch"]],
+    "sting_s": 18.0, "sting": "first_sprout"},
+  "fade": {"in_s": 1.0, "out_s": 0.9, "cut_s": 0.28}
 }

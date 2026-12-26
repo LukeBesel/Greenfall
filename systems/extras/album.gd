@@ -208,8 +208,12 @@ func _process(_delta: float) -> void:
 			return
 
 
+func _camera_live() -> bool:
+	return SiteReach._alive(self) and SiteReach._alive(world) and world.get("launching") != true
+
+
 func _can_shoot() -> bool:
-	if world == null or world.get("field") == null or bool(world.get("launching")):
+	if not _camera_live() or world.get("field") == null:
 		return false
 	var intro: Variant = world.get("intro")
 	if intro is Intro and (intro as Intro).busy():
@@ -254,6 +258,10 @@ func _thriving_share() -> float:
 				if wat[h] == 0 and hub[h] == 0:
 					_land_n += 1
 		land = _land_n
+		# Every hex ever cleaned stays in `levels`: counting 68,000 of them was a 145 ms frame each 3 s, all
+		# the way to a share that so few cannot reach, and on after the picture was taken.
+		if float(hl.levels.size()) < THRIVING_SHARE * float(land) or has_shot(GameState.current_hub, "thriving"):
+			return 0.0
 		for h: Variant in hl.levels:
 			var hi: int = int(h)
 			if int(hl.levels[h]) >= HexLevels.MAX_LEVEL and not f.is_water(hi) and f.hex_hub[hi] == 0:
@@ -276,16 +284,22 @@ func _hub_level() -> int:
 
 ## Takes one album picture of this district now (kind: "before" or a milestone).
 func capture(kind: String) -> void:
-	if _busy:
+	if _busy or not _camera_live():
 		return
 	_busy = true
+	var origin: Node = world
+	var planet: String = PlanetCfg.current
 	var hub: int = GameState.current_hub
-	var path: String = dir().path_join("h%d_%s.jpg" % [hub, kind])
-	DirAccess.make_dir_recursive_absolute(dir())
+	var flags: Dictionary = GameState.flags
+	var folder: String = dir()
 	var img: Image = await _render()
-	if img == null:
+	# Travel or Continue can change the album while the renderer reads back the picture.
+	if img == null or not _camera_live() or world != origin or GameState.current_hub != hub \
+			or PlanetCfg.current != planet or not is_same(GameState.flags, flags) or dir() != folder:
 		_busy = false
 		return
+	var path: String = folder.path_join("h%d_%s.jpg" % [hub, kind])
+	DirAccess.make_dir_recursive_absolute(folder)
 	var e: Dictionary = entry(hub)
 	e["name"] = str(world.get("district_name")) if world.get("district_name") != null else ""
 	e[kind] = path
@@ -303,7 +317,9 @@ static func camera_pose(site: Transform3D) -> Transform3D:
 
 ## Renders the album view once; returns the image (a generated placeholder without a renderer).
 func _render() -> Image:
-	if DisplayServer.get_name() == "headless" or not is_inside_tree():
+	if not _camera_live():
+		return null
+	if DisplayServer.get_name() == "headless":
 		var ph := Image.create(SHOT_SIZE.x / 8, SHOT_SIZE.y / 8, false, Image.FORMAT_RGB8)
 		ph.fill(Color(0.4, 0.5, 0.42) if GameState.current_hub % 2 == 0 else Color(0.5, 0.45, 0.4))
 		await get_tree().process_frame
@@ -312,7 +328,7 @@ func _render() -> Image:
 	# still for every shader of the game at once, while the main view waited its turn.
 	while Loader.active:
 		await get_tree().process_frame
-		if not is_inside_tree():
+		if not _camera_live():
 			return null
 	var vp := SubViewport.new()
 	vp.size = SHOT_SIZE
@@ -345,8 +361,11 @@ func _render() -> Image:
 	cam.current = true
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
-	var img: Image = await _read_back(vp)
-	vp.queue_free()
+	var img: Image
+	if _camera_live() and SiteReach._alive(vp):
+		img = await _read_back(vp)
+	if is_instance_valid(vp):
+		vp.queue_free()
 	return img
 
 
@@ -360,6 +379,8 @@ func _read_back(vp: SubViewport) -> Image:
 			if err == OK:
 				for i: int in 30:
 					await get_tree().process_frame
+					if not _camera_live() or not SiteReach._alive(vp):
+						return null
 					if not got.is_empty():
 						break
 				if not got.is_empty():
@@ -376,7 +397,9 @@ func _save_async(img: Image, path: String) -> void:
 	_tasks.append(WorkerThreadPool.add_task(func() -> void:
 		if img.get_format() != Image.FORMAT_RGB8:
 			img.convert(Image.FORMAT_RGB8)
-		img.save_jpg(abs_path, 0.82), true, "album picture"))
+		# Beside it first: a "before" picture cut off by a kill can never be taken again.
+		if img.save_jpg(abs_path + ".part", 0.82) == OK:
+			DirAccess.rename_absolute(abs_path + ".part", abs_path), true, "album picture"))
 
 
 func _reap() -> void:
@@ -410,7 +433,8 @@ func add_photo(src: String) -> Dictionary:
 			return
 		img.convert(Image.FORMAT_RGB8)
 		img.resize(THUMB_SIZE.x, THUMB_SIZE.y, Image.INTERPOLATE_BILINEAR)
-		img.save_jpg(dst_abs, 0.8), true, "album thumbnail"))
+		if img.save_jpg(dst_abs + ".part", 0.8) == OK:
+			DirAccess.rename_absolute(dst_abs + ".part", dst_abs), true, "album thumbnail"))
 	return rec
 
 

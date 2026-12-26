@@ -6,12 +6,17 @@ extends CanvasLayer
 ## the selected decoration shows where it would go (green = fits, red = it doesn't, with why).
 ##   Place: interact (E / A)      Rotate: cube (C / X)      Previous / next: mouse wheel, 2 / 3, D-pad left / right
 ##   Pick up (to move it) or remove: scoop (LMB, X / RT)      Leave: drop (Q / B) or pause
+## With the mouse alone (Settings.mouse_only) the pointer is the cursor: left click places, or picks up
+## what is there, the wheel changes the item, middle click turns it, right click leaves, and at the
+## edge of the screen the view moves on. A row of buttons has the same for a trackpad.
 ## A picked-up decoration is refunded and selected, so placing it again moves it for free.
 
 signal opened
 signal closed
 
 const CURSOR_SPEED: float = 6.5
+const EDGE: float = 0.06  # the share of the screen along each side where the pointer moves the view
+const POINT_MAX_M: float = 60.0  # no tile further than this from the camera (the pointer near the horizon)
 
 var world: Node
 var decor: Decor
@@ -24,6 +29,7 @@ var _cursor_pos := Vector3.ZERO
 var _ghost: Node3D
 var _ghost_type: String = ""
 var _tiles: MultiMeshInstance3D
+var _crosses: MultiMeshInstance3D  # a cross on each blocked tile, with shapes on
 var _ok_mat: StandardMaterial3D
 var _bad_mat: StandardMaterial3D
 var _tile_mat: StandardMaterial3D
@@ -33,12 +39,18 @@ var _name: Label
 var _info: Label
 var _reason: Label
 var _count: Label
+var _keys: HFlowContainer  # the keys, each with a word
+var _hint: Label  # with the mouse alone, instead of the keys
 var _charm: Label
 var _price: BenchKit.CostRow
 var _swipe: float = 0.0
 var _cam_target: Node3D
 var _cam_dist: float = 6.2
 var _cam_pitch: float = -0.3
+var _mouse_row: PanelContainer
+var _anchor := Vector3.ZERO  # what the camera looks at while the pointer picks the tile
+var _pointer_in: bool = true
+var _freed: bool = false  # play had the pointer captured
 
 
 func _ready() -> void:
@@ -51,6 +63,7 @@ func _ready() -> void:
 	_tile_mat.albedo_color = Color(0.7, 1.0, 0.75, 0.28)
 	_tile_mat.no_depth_test = false
 	_build_ui()
+	Settings.changed.connect(_refresh)
 
 
 static func _ghost_material(c: Color) -> StandardMaterial3D:
@@ -114,13 +127,37 @@ func _build_ui() -> void:
 	_reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(_reason)
 	# In the order they are needed: choose, turn, put down, take away, leave.
-	var keys := HFlowContainer.new()
-	keys.add_theme_constant_override("h_separation", 20)
-	keys.add_theme_constant_override("v_separation", 6)
-	vb.add_child(keys)
+	_keys = HFlowContainer.new()
+	_keys.add_theme_constant_override("h_separation", 20)
+	_keys.add_theme_constant_override("v_separation", 6)
+	vb.add_child(_keys)
 	for k: String in [tr("{@move}  move"), tr("[k]{kbd:@look} scroll to change item[/k][p]{tool_plant}{tool_water}  change item[/p]"), tr("{cube}  turn"),
 			tr("{interact}  place"), tr("{scoop}  pick up"), tr("{ui_cancel}  done")]:
-		keys.add_child(PromptLabel.new(k, 14, UITheme.CREAM))
+		_keys.add_child(PromptLabel.new(k, 14, UITheme.CREAM))
+	_hint = Inst.text(tr("Left click: place or pick up   Wheel: item   Middle click: rotate   Right click: done"), 14, UITheme.CREAM)
+	_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint.visible = false
+	vb.add_child(_hint)
+	_mouse_row = PanelContainer.new()
+	_mouse_row.add_theme_stylebox_override("panel", Inst.panel(12))
+	_mouse_row.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	_mouse_row.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	_mouse_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_mouse_row.offset_bottom = -24.0
+	_mouse_row.visible = false
+	_root.add_child(_mouse_row)
+	var hb := HBoxContainer.new()
+	hb.add_theme_constant_override("separation", Inst.GAP)
+	_mouse_row.add_child(hb)
+	for e: Array in [[tr("Previous"), _step.bind(-1)], [tr("Next"), _step.bind(1)], [tr("Rotate"), _turn], [tr("Done"), close]]:
+		var b := Button.new()
+		b.text = e[0]
+		b.custom_minimum_size = Vector2(148, 60)
+		b.focus_mode = Control.FOCUS_NONE
+		b.add_theme_font_size_override("font_size", 20)
+		Inst.secondary(b)
+		b.pressed.connect(e[1] as Callable)
+		hb.add_child(b)
 
 
 func type_id() -> String:
@@ -158,6 +195,7 @@ func open() -> bool:
 		var lf: Vector3 = decor.global_basis.inverse() * fwd
 		_cursor_pos = lp + Vector3(lf.x, 0, lf.z).normalized() * 3.0
 	_cursor_pos.y = 0.0
+	_anchor = _cursor_pos
 	if _cursor == null or not is_instance_valid(_cursor):
 		_cursor = Node3D.new()
 		_cursor.name = "GardenCursor"
@@ -189,12 +227,15 @@ func close() -> void:
 		return
 	is_open = false
 	_root.visible = false
+	_mouse_row.visible = false
 	if _ghost:
 		_ghost.queue_free()
 		_ghost = null
 		_ghost_type = ""
 	if _tiles:
 		_tiles.visible = false
+	if is_instance_valid(_crosses):
+		_crosses.visible = false
 	var cam: Object = _cam()
 	cam.set("lens_view", false)  # its key works on the camera, also in here: Juno's button then only ended the lens
 	cam.set("target", _cam_target if is_instance_valid(_cam_target) else world.patch)
@@ -204,6 +245,13 @@ func close() -> void:
 		(world.patch.input as PlayerInput).enabled = true
 	if world.get("hud") != null:
 		world.hud.visible = true
+	if _freed:
+		_freed = false
+		var so := world.get("orbit") as SliceOrbit
+		if so and so.crews:
+			so.crews.on_view(so)
+		else:
+			InputGuard.capture()
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 
@@ -212,7 +260,13 @@ func _process(delta: float) -> void:
 	if not is_open:
 		return
 	var v: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	if v.length() > 0.05:
+	if _by_pointer():
+		_follow_pointer(v, delta)
+		return
+	if _mouse_row.visible:  # a controller took over
+		_mouse_row.visible = false
+		_refresh()
+	if v.length() > 0.05 and not InputGuard.behind():  # a controller goes on sending behind another window
 		var w: Vector3 = Basis(Vector3.UP, _cam_yaw()) * Vector3(v.x, 0.0, v.y)
 		_cursor_pos += w.limit_length(1.0) * CURSOR_SPEED * delta
 		var lim: float = float(world.field.radius + 1) * world.field.hex_size * 1.75 if not _globe() else 150.0  # [orbB] the hub region
@@ -222,6 +276,111 @@ func _process(delta: float) -> void:
 	var cp: Vector3 = Decor.center_of(type_id(), cell, rot)
 	cp.y = decor.ground_y(cp) if _globe() else 0.0
 	_cursor.position = _cursor.position.lerp(cp + Vector3(0, 0.5, 0), minf(delta * 10.0, 1.0))
+
+
+# --- The mouse alone --------------------------------------------------------------------------
+
+func _by_pointer() -> bool:
+	return Settings.mouse_only and not Settings.last_input_pad
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_MOUSE_EXIT:
+		_pointer_in = false  # left the window over its edge: the view must not go on by itself
+	elif what == NOTIFICATION_WM_MOUSE_ENTER:
+		_pointer_in = true
+
+
+## The camera stays on `_anchor`, not on the tile: following the tile, the view would run away from
+## under the pointer.
+func _follow_pointer(v: Vector2, delta: float) -> void:
+	if not _mouse_row.visible:
+		_mouse_row.visible = true
+		_anchor = _cursor_pos
+		_refresh()
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		_freed = true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var at: Vector2 = get_viewport().get_mouse_position()
+	v = (v + _edge_push(at)).limit_length(1.0)
+	if v.length() > 0.05:
+		_anchor = _inside(_anchor + Basis(Vector3.UP, _cam_yaw()) * Vector3(v.x, 0.0, v.y) * CURSOR_SPEED * delta)
+	_point_at(at)
+	var look: Vector3 = _anchor
+	look.y = decor.ground_y(look) if _globe() else 0.0
+	_cursor.position = _cursor.position.lerp(look + Vector3(0, 0.5, 0), minf(delta * 10.0, 1.0))
+
+
+func _edge_push(at: Vector2) -> Vector2:
+	if not _pointer_in or _over_panel(at):
+		return Vector2.ZERO
+	var p: Vector2 = at / get_viewport().get_visible_rect().size
+	return Vector2(float(p.x > 1.0 - EDGE) - float(p.x < EDGE), float(p.y > 1.0 - EDGE) - float(p.y < EDGE))
+
+
+func _over_panel(at: Vector2) -> bool:
+	for c: Node in _root.get_children():
+		if c is Control and (c as Control).visible and (c as Control).get_global_rect().has_point(at):
+			return true
+	return false
+
+
+func _inside(p: Vector3) -> Vector3:
+	var lim: float = float(world.field.radius + 1) * world.field.hex_size * 1.75 if not _globe() else 150.0
+	return Vector3(clampf(p.x, -lim, lim), 0.0, clampf(p.z, -lim, lim))
+
+
+## The tile under a point of the screen becomes the cursor's.
+func _point_at(at: Vector2) -> void:
+	var cam3d: Camera3D = get_viewport().get_camera_3d()
+	if cam3d == null or _over_panel(at):
+		return
+	var inv: Transform3D = _space().global_transform.affine_inverse()
+	var from: Vector3 = inv * cam3d.project_ray_origin(at)
+	var dir: Vector3 = inv.basis * cam3d.project_ray_normal(at)
+	var hit := Vector3.ZERO
+	var y: float = 0.0
+	for i: int in 3:  # the ground is not flat: again at the height found there
+		if dir.y > -0.02 or from.y <= y:
+			return
+		hit = from + dir * ((y - from.y) / dir.y)
+		if hit.distance_to(from) > POINT_MAX_M:
+			return
+		y = decor.ground_y(hit) if _globe() else 0.0
+	_cursor_pos = _inside(hit)
+	_update_cell(false)
+
+
+func _click(mb: InputEventMouseButton) -> void:
+	if not mb.pressed:
+		return
+	match mb.button_index:
+		MOUSE_BUTTON_LEFT:
+			_point_at(mb.position)
+			if decor.item_at(cell) >= 0:
+				pick_up()
+			else:
+				try_place()
+		MOUSE_BUTTON_RIGHT:
+			close()
+		MOUSE_BUTTON_MIDDLE:
+			_turn()
+		MOUSE_BUTTON_WHEEL_UP:
+			_step(-1)
+		MOUSE_BUTTON_WHEEL_DOWN:
+			_step(1)
+
+
+func _step(by: int) -> void:
+	sel = wrapi(sel + by, 0, Decor.type_ids().size())
+	Audio.play("click", 1.0, -8.0)
+	_refresh()
+
+
+func _turn() -> void:
+	rot = (rot + 1) % 4
+	Audio.play("click", 1.3, -8.0)
+	_refresh()
 
 
 ## Moves the cursor to a cell directly (dev hooks, tests, the autoplay bot).
@@ -282,6 +441,8 @@ func _refresh() -> void:
 		_reason.text = why if why != "" else buy
 	_reason.visible = _reason.text != ""
 	_title.text = tr("Charm %.1f. Plants here grow %.1f%% faster.") % [decor.charm(), Decor.charm_bonus(decor.charm()) * 100.0]
+	_keys.visible = not _by_pointer()
+	_hint.visible = _by_pointer()
 
 
 func _draw_tiles(t: String, ok: bool) -> void:
@@ -309,6 +470,39 @@ func _draw_tiles(t: String, ok: bool) -> void:
 		if _globe():  # [orbB]
 			p.y = decor.ground_y(p)
 		_tiles.multimesh.set_instance_transform(i, Transform3D(decor.up_basis(p) if _globe() else Basis(), p + Vector3(0, 0.04, 0)))
+	_draw_crosses(not ok and Settings.show_shapes())
+
+
+## The same tiles again, each with a cross lying on it.
+func _draw_crosses(on: bool) -> void:
+	if not is_instance_valid(_crosses):
+		if not on:
+			return
+		_crosses = MultiMeshInstance3D.new()
+		_crosses.name = "GardenCrosses"
+		_crosses.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var bar := PlaneMesh.new()
+		bar.size = Vector2(1.05, 0.1) * Decor.grid()
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for turn: float in [PI * 0.25, -PI * 0.25]:
+			st.append_from(bar, 0, Transform3D(Basis(Vector3.UP, turn), Vector3(0, 0.02, 0)))
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = st.commit()
+		_crosses.multimesh = mm
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = UITheme.CREAM
+		_crosses.material_override = mat
+		_space().add_child(_crosses)
+	_crosses.visible = on
+	if not on:
+		return
+	var tiles: MultiMesh = _tiles.multimesh
+	_crosses.multimesh.instance_count = tiles.instance_count
+	for i: int in tiles.instance_count:
+		_crosses.multimesh.set_instance_transform(i, tiles.get_instance_transform(i))
 
 
 ## Place the selected decoration at the cursor. Returns true if it went down.
@@ -336,16 +530,10 @@ func pick_up() -> bool:
 	var it: Dictionary = decor.remove(i)
 	rot = int(it.get("r", 0))
 	select(str(it["t"]))
-	Audio.play("whoosh", 1.3, -8.0)
+	Audio.play("whoosh", 1.3, -8.0, 0.04, "menu")
 	EventBus.toast.emit(tr("Picked up: %s. Put it down somewhere else, or leave it in storage.") % tr(str(Decor.def(str(it["t"])).get("name", ""))), "hint")
 	_refresh()
 	return true
-
-
-func _step(by: int) -> void:
-	sel = wrapi(sel + by, 0, Decor.type_ids().size())
-	Audio.play("click", 1.0, -8.0)
-	_refresh()
 
 
 ## The wheel (two fingers on a trackpad) goes through the decorations, before the camera zooms on it.
@@ -368,22 +556,24 @@ func _input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
+	if event is InputEventMouseButton and _by_pointer():
+		_click(event as InputEventMouseButton)
+		get_viewport().set_input_as_handled()
+		return
 	var used: bool = true
-	if event.is_action_pressed("interact"):
+	if Settings.just_pressed(event, "interact"):
 		try_place()
-	elif event.is_action_pressed("cube"):
-		rot = (rot + 1) % 4
-		Audio.play("click", 1.3, -8.0)
-		_refresh()
-	elif event.is_action_pressed("tool_water"):
+	elif Settings.just_pressed(event, "cube"):
+		_turn()
+	elif Settings.just_pressed(event, "tool_water"):
 		_step(1)
-	elif event.is_action_pressed("tool_plant"):
+	elif Settings.just_pressed(event, "tool_plant"):
 		_step(-1)
-	elif event.is_action_pressed("scoop"):
+	elif Settings.just_pressed(event, "scoop"):
 		pick_up()
-	elif event.is_action_pressed("drop") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno") or event.is_action_pressed("ui_cancel"):
+	elif Settings.just_pressed(event, "drop") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "open_juno") or Settings.just_pressed(event, "ui_cancel"):
 		close()
-	elif event.is_action_pressed("open_globe") or event.is_action_pressed("tool_scoop"):
+	elif Settings.just_pressed(event, "open_globe") or Settings.just_pressed(event, "tool_scoop"):
 		pass  # swallowed while placing
 	else:
 		used = false
@@ -394,7 +584,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Something else has the screen or the camera: a rocket flight (leaving Garden Mode gave Lumi the
 ## keys back in the air), the map, the rocket's list.
 func _taken() -> bool:
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return true
 	var so := world.get("orbit") as SliceOrbit
 	if so == null:

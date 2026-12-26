@@ -65,6 +65,7 @@ var _line: GDScript
 
 func _init() -> void:
 	if DisplayServer.get_name() == "headless" or "--no-first-picture" in OS.get_cmdline_user_args():
+		fit_screen()
 		return
 	_t0 = Time.get_ticks_msec()
 	if RenderingServer.get_current_rendering_driver_name() == "vulkan":
@@ -74,6 +75,7 @@ func _init() -> void:
 	# Settings.apply_display() asks again later; by then it is already so.
 	if cfg.get_value("display", "fullscreen", false) is bool and cfg.get_value("display", "fullscreen", false):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	fit_screen()
 	_open()
 	_frame()
 	print("[first-picture] drawn %d ms after the engine started" % Time.get_ticks_msec())
@@ -107,6 +109,22 @@ func _init() -> void:
 	if watch.is_started():
 		watch.wait_to_finish()
 	print("[first-picture] scripts ready at %d ms, sounds and %d files at %d ms, longest gap between two pictures %d ms" % [scripts_ms, early.size(), Time.get_ticks_msec(), _longest])
+
+
+## On a small laptop screen (1366x768) the window and its title bar are taller than the room above the taskbar:
+## the title bar with the X lay above the screen, out of reach. Such a window is maximized. Only the size the
+## game starts with: a size asked for on the command line stays. Settings asks again after the full screen.
+static func fit_screen() -> void:
+	if DisplayServer.get_name() != "Windows" or DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_WINDOWED:
+		return
+	var usual := Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")), int(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	if DisplayServer.window_get_size() == usual and too_big(DisplayServer.window_get_size_with_decorations(), DisplayServer.screen_get_usable_rect().size):
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_MAXIMIZED)
+
+
+## An unknown room (0) says nothing.
+static func too_big(window: Vector2i, room: Vector2i) -> bool:
+	return room.x > 0 and room.y > 0 and (window.x > room.x or window.y > room.y)
 
 
 ## The loader thread's work.
@@ -234,6 +252,17 @@ func _frame() -> void:
 	_paint()
 	RenderingServer.force_draw(true)
 	DisplayServer.force_process_and_drop_events()
+	if window_gone():  # nothing of a game is loaded yet, so nothing is lost
+		print("[first-picture] the window was closed: ending")
+		OS.kill(OS.get_process_id())
+
+
+## While events are dropped, the X and Alt+F4 make Windows destroy the window, and the engine never hears of it.
+## The size with the frame is asked of Windows on the spot, and only a destroyed window has none: a minimized
+## one still has a frame (window_get_size() is zero there). A window the engine itself holds for minimized has
+## window_can_draw() false: its size comes from memory and may be zero, so it says nothing.
+static func window_gone() -> bool:
+	return DisplayServer.get_name() == "Windows" and DisplayServer.window_can_draw() and DisplayServer.window_get_size_with_decorations() == Vector2i.ZERO
 
 
 ## The same places and colours as LoadingScreen._draw_bar, so the hand-over is not seen.

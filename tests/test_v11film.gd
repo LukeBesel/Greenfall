@@ -66,7 +66,7 @@ func test_wren_is_the_only_voice_and_says_the_whole_chain() -> void:
 func test_the_story_text_agrees_with_the_film() -> void:
 	# The fall happens in the game's own time: the Homecoming no longer says it was 300 years ago.
 	var home: String = ""
-	for l: Array in Homecoming.VAULT_LINES:
+	for l: Array in Homecoming.TRAY_LINES + Homecoming.WINDOW_LINES:
 		home += " " + str(l[0])
 	assert_true(home.contains("climbed into a pod to save that tray"))
 	assert_string_contains(home, "children see their garden")

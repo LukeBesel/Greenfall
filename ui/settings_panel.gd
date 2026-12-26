@@ -14,12 +14,15 @@ signal speed_test_requested
 const TABS: Array[String] = ["Basics", "Audio", "Graphics", "Controls", "Gameplay", "Accessibility"]  # l10n
 const ROW_W: float = 300.0
 const BIND_W: float = 190.0
+const CLEAR_W: float = 64.0
 const ROW_H: float = 48.0  # every row, with or without a second line under it
 const HINT_PX: int = 14
 const LIST_H: float = 496.0  # the list at full height
 const EDGE: float = 18.0  # clear space kept above and below the panel
 ## Seconds a rebind capture waits before giving up (pad-only players have no Esc).
 const CAPTURE_TIMEOUT: float = 8.0
+## Held this long while a slot waits, the controller's Back button cancels; a tap binds it.
+const HOLD_TO_CANCEL: float = 1.0
 const UI_SCALES: Array[float] = [0.8, 0.9, 1.0, 1.1, 1.25, 1.4, 1.5]
 
 ## Darken whatever is behind the panel (off when the host already dims).
@@ -42,9 +45,19 @@ var _panel: PanelContainer
 ## action -> [keyboard Button, pad Button]
 var _bind_buttons: Dictionary = {}
 var _bind_warning: Label
+var _binding_marks := false
 var _capture_action: String = ""
 var _capture_pad: bool = false
 var _capture_t: float = 0.0
+## Sticks and triggers that were already pushed when the slot began to wait: they bind nothing until let go.
+var _capture_held: Dictionary = {}
+var _back_down: InputEventJoypadButton
+var _back_t: float = 0.0
+## "More controls": built when unfolded, gone when folded.
+var _fold: VBoxContainer
+var _fold_button: Button
+var _fold_open: bool = false
+var _bound_axis := Vector2i(-1, -1)  # controller and axis of a trigger or stick just bound, until it is let go
 ## [ui2] The full tabs (everything but Basics) show once "More settings" is pressed.
 var _more: bool = false
 var _tabs_hint: Control
@@ -165,6 +178,8 @@ func _ready() -> void:
 	visible = false
 	_fit()
 	get_viewport().size_changed.connect(_fit)
+	Settings.input_device_changed.connect(_on_device)
+	Settings.changed.connect(_sync_binding_marks)
 	_panel.minimum_size_changed.connect(_fit)  # wrapped text finds its height after the first layout
 
 
@@ -179,8 +194,7 @@ static func _tab_look(b: Button, on: bool) -> void:
 	b.set_meta("own_focus_ring", true)
 
 
-## [l10n] Rebuilds the pages after a language change so every row shows the new language, and
-## puts focus back on the language picker.
+## [l10n] Rebuilds the pages, so that every row shows the new language (and the new values).
 func _relocalize() -> void:
 	_end_capture()
 	_bind_buttons.clear()
@@ -192,10 +206,34 @@ func _relocalize() -> void:
 	for i: int in TABS.size():
 		_tab_buttons[i].text = tr(TABS[i]).to_upper()
 	_show_tab(_tab)
+
+
+## Another language was picked: the pages are new, and the focus is on the language row of this one again.
+## (It went to the first row with a button, the graphics on Basics: the next step changed those.)
+func _language_changed() -> void:
+	_relocalize()
+	var row := _language_button()
+	if row:
+		row.grab_focus()
+		if not get_tree().process_frame.is_connected(_show_language):  # the new rows have their places by then
+			get_tree().process_frame.connect(_show_language, CONNECT_ONE_SHOT)
+
+
+func _language_button() -> Button:
 	for c: Node in _pages[_tab].find_children("*", "Button", true, false):
-		if (c as Control).has_meta("row_ctl"):
-			(c as Control).grab_focus()
-			break
+		if c.has_meta("language"):
+			return c as Button
+	return null
+
+
+func _show_language() -> void:
+	var b := _language_button()
+	if b and b.has_focus():
+		_show_row(b.get_parent().get_parent() as Control)
+
+
+func _on_device(_pad: bool) -> void:
+	_sync_speeds()
 
 
 ## Keeps the panel inside the visible area at large UI scales.
@@ -224,9 +262,7 @@ func open_panel() -> void:
 	visible = true
 	if _tab == 0:
 		_set_more(false)  # [ui2] start simple; the full tabs stay open if you were in one
-	if _look_slider and not is_equal_approx(_look_slider.value, snappedf(_look_speed(), 0.1)):
-		_look_slider.set_value_no_signal(_look_speed())  # [g4pad] the stick's speed on a pad, the mouse's otherwise
-		(_look_slider.get_parent().get_child(1) as Label).text = "x%.1f" % _look_slider.value  # (no signal: opening Settings writes nothing)
+	_sync_speeds()  # [g4pad] the stick's speed on a pad, the mouse's otherwise
 	modulate.a = 0.0
 	_panel.scale = Vector2.ONE if Settings.reduced_motion else Vector2(0.97, 0.97)  # [a11y] a fade alone
 	_panel.pivot_offset = _panel.size * 0.5
@@ -300,15 +336,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
 	if _licenses != null:  # it is on top: only its own keys
-		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+		if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 			_licenses.close()
 			get_viewport().set_input_as_handled()
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_back_pressed()
 		get_viewport().set_input_as_handled()
-	elif _more and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
-		var step: int = 1 if event.is_action_pressed("ui_tab_next") else -1
+	elif _more and (Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev")):  # [v6screens] Basics alone has no tab row to switch
+		var step: int = 1 if Settings.just_pressed(event, "ui_tab_next") else -1
 		var i: int = wrapi(_tab + step, 0, TABS.size())
 		_tab_buttons[i].button_pressed = true
 		_tab_buttons[i].grab_focus()
@@ -354,13 +390,42 @@ static func picker_languages() -> Array:
 
 
 var _look_slider: HSlider
+## The same two speeds on the Controls page, which is not built again each time it is shown.
+var _mouse_slider: HSlider
+var _stick_slider: HSlider
 ## The renderer chosen when the game started (-1: not read yet): another choice waits for a restart.
 static var _renderer_at_start: int = -1
 
 
-## [g4pad] The look speed of the device in use, as the Basics row shows it (x0.5 .. x2.0).
+## [g4pad] The look speed of the device in use, as the Basics row shows it.
 static func _look_speed() -> float:
-	return clampf(Settings.stick_sensitivity if Settings.last_input_pad else Settings.mouse_sensitivity / 0.0035, 0.3, 2.3)
+	var span := _look_span()
+	return clampf(Settings.stick_sensitivity if Settings.last_input_pad else Settings.mouse_sensitivity / 0.0035, span.x, span.y)
+
+
+## The slowest and the fastest of that device, as on the Controls page.
+static func _look_span() -> Vector2:
+	return Vector2(0.5, 2.0) if Settings.last_input_pad else Vector2(0.3, 2.3)
+
+
+## The rows for the look speed show what is set now, for the device in use now. Nothing is saved.
+func _sync_speeds() -> void:
+	if is_instance_valid(_look_slider):
+		var span := _look_span()
+		_look_slider.set_block_signals(true)  # a new end of the range moves the value along
+		_look_slider.min_value = span.x
+		_look_slider.max_value = span.y
+		_look_slider.set_block_signals(false)
+		_show_value(_look_slider, _look_speed())
+	if is_instance_valid(_mouse_slider):
+		_show_value(_mouse_slider, Settings.mouse_sensitivity)
+	if is_instance_valid(_stick_slider):
+		_show_value(_stick_slider, Settings.stick_sensitivity)
+
+
+func _show_value(s: HSlider, v: float) -> void:
+	s.set_value_no_signal(v)
+	(s.get_parent().get_child(1) as Label).text = (s.get_meta("text") as Callable).call(s.value)
 
 
 ## [ui2] The few settings most players want, then a way to everything else.
@@ -369,32 +434,27 @@ func _build_basics(p: VBoxContainer) -> void:
 	_slider(p, tr("Overall volume"), Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
-	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, tr("Music and CD songs"), Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
+		Settings.songs_volume = v  # here Music is all of it, the title's song too; the Sound page has a slider for each
 		Audio.apply_volumes())
 	_mix_sliders(p, false)  # [v10snd] owner: reward sounds too loud, too much wind and birds: "add setting"
-	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality)
+	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, tr("Try Low if the game stutters."))
 	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
 		Settings.fullscreen = v
 		Settings.apply_display())
 	# [g4pad] One "Look speed" row for the device in the player's hands: the right stick on a
 	# controller, the mouse otherwise (a pad player saw "Mouse sensitivity" here). Both stay on the
-	# Controls tab. The row follows the device each time Settings opens.
-	_slider(p, tr("Look speed"), _look_speed(), 0.3, 2.3, 0.1,
+	# Controls tab. The row follows the device (_sync_speeds).
+	var span := _look_span()
+	_look_slider = _slider(p, tr("Look speed"), _look_speed(), span.x, span.y, 0.1,
 		func(v: float) -> String: return "x%.1f" % v,
 		func(v: float) -> void:
 			if Settings.last_input_pad:
 				Settings.stick_sensitivity = clampf(v, 0.5, 2.0)
 			else:
-				Settings.mouse_sensitivity = v * 0.0035)
-	_look_slider = p.get_child(p.get_child_count() - 1).find_children("*", "HSlider", true, false)[0] as HSlider
-	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
-	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
-	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
-	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
-		Settings.language = codes[i]
-		Settings.apply_language()
-		_relocalize.call_deferred())
+				Settings.mouse_sensitivity = v * 0.0035, tr("Turns the view faster or slower."))
+	_language_row(p)
 	var more := Button.new()
 	more.text = tr("More settings")
 	more.custom_minimum_size = Vector2(ROW_W, 36)
@@ -407,6 +467,18 @@ func _build_basics(p: VBoxContainer) -> void:
 	_row(p, tr("Everything else"), more, tr("Graphics, controls, subtitles and accessibility."))
 
 
+## The language picker, on Basics and on Gameplay.
+func _language_row(p: VBoxContainer) -> void:
+	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
+	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
+	var names: Array = langs.map(func(l: Array) -> String: return tr("System language") if str(l[0]) == "" else str(l[1]))
+	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
+		Settings.language = codes[i]
+		Settings.apply_language()
+		_language_changed.call_deferred())
+	p.get_child(-1).find_children("*", "Button", true, false)[0].set_meta("language", true)
+
+
 func _show_tab(i: int) -> void:
 	if i != _tab and _pages.size() == TABS.size() and i != 3:  # [ui2] fresh values (Basics shares rows with the other tabs); Controls keeps its capture state
 		for c: Node in _pages[i].get_children():
@@ -414,6 +486,7 @@ func _show_tab(i: int) -> void:
 			c.queue_free()
 		[_build_basics, _build_audio, _build_graphics, _build_controls, _build_gameplay, _build_access][i].call(_pages[i])
 	_tab = i
+	_sync_speeds()
 	_reset_prompt(false)
 	for p: int in _pages.size():
 		_pages[p].visible = p == i
@@ -462,7 +535,7 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 	_slider(p, tr("Reward sounds"), Settings.jingle_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.jingle_volume = v
 		Audio.apply_volumes()
-		Audio.play("chime", 1.0, -6.0), tr("The tunes and chimes when you finish or earn something.") if with_sfx else "")
+		Audio.play("chime", 1.0, -6.0), tr("Chimes for purchases and rewards.") if with_sfx else "")
 	_slider(p, tr("Wind and animals"), Settings.ambience_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.ambience_volume = v
 		Audio.apply_volumes()
@@ -473,25 +546,26 @@ func _build_audio(p: VBoxContainer) -> void:
 	_slider(p, tr("Overall volume"), Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes(), tr("Everything you hear."))
-	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, tr("Music"), Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
-		Audio.apply_volumes(), tr("The songs while you play and in films."))
+		Audio.apply_volumes(), tr("Background music and the jukebox."))
 	_mix_sliders(p, true)
 	_slider(p, tr("Interface"), Settings.ui_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # [v6sound]
 		Settings.ui_volume = v
 		Audio.apply_volumes()
 		Audio.play("click", 1.0, -6.0), tr("Clicks in menus like this one."))
+	AccessRows.audio(self, p)
 
 
 func _build_graphics(p: VBoxContainer) -> void:
 	_section(p, tr("Rendering"))
-	var hint: String = tr("Low runs fastest. Ultra looks best and needs a strong graphics card.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
-		else tr("The Light renderer always uses Low.")
+	var hint: String = tr("Low runs faster. Ultra needs a fast graphics card.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
+		else tr("This renderer uses Low for lighting and shadows.")
 	if Settings.quality_note != "":  # [deck] auto-detected preset
-		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
-			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
-		# Some translations end without the space of the English line.
-		hint = hint.strip_edges() + " " + tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
+		var hardware: String = (tr("Detected %s\n%s") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
+			else (tr("Selected manually\n%s") % Settings.quality_note)
+		# Keep renderer advice visible alongside the detected hardware.
+		hint = hardware + "\n" + hint
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, hint)  # [deck] a manual choice turns auto-detection off
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]
@@ -501,7 +575,7 @@ func _build_graphics(p: VBoxContainer) -> void:
 	var hint_l: Array[Label] = [null]
 	var say: Callable = func(i: int) -> void:
 		var waits: bool = i != _renderer_at_start
-		hint_l[0].text = tr("Restart the game to switch.") if waits else tr("Light can run better on an older computer.")
+		hint_l[0].text = tr("Restart the game to switch.") if waits else tr("Try Light on an older computer.")
 		hint_l[0].add_theme_color_override("font_color", UITheme.GOLD if waits else UITheme.MUTED)
 	hint_l[0] = _cycler(p, tr("Renderer"), [tr("Standard"), tr("Light")], cur_m, func(i: int) -> void:
 		Settings.set_renderer_override(methods[i])
@@ -514,26 +588,26 @@ func _build_graphics(p: VBoxContainer) -> void:
 			idx = k
 	_cycler(p, tr("Render scale"), ["50%", "67%", "75%", "85%", "100%"], idx, func(i: int) -> void:
 		Settings.render_scale = scales[i]
-		Settings.apply_display(), tr("Lower runs faster but blurs the 3D view. Menus stay sharp."))
+		Settings.apply_display(), tr("Lower for speed. Only the 3D view gets softer."))
 	_section(p, tr("Display"))
 	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
 		Settings.fullscreen = v
 		Settings.apply_display())
 	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
 		Settings.vsync = v
-		Settings.apply_display(), tr("Stops the picture from tearing when you look around."))
+		Settings.apply_display(), tr("Helps stop the picture tearing when you turn."))
 	if offer_speed_test:
 		var go := _value_button()
 		go.text = tr("Start the test")
 		go.pressed.connect(func() -> void: speed_test_requested.emit())
-		_row(p, tr("Speed test"), go, tr("Walks a short route by itself and shows how smoothly the game runs."))
+		_row(p, tr("Speed test"), go, tr("Lumi takes a short walk to test performance."))
 
 
 func _build_controls(p: VBoxContainer) -> void:
 	_section(p, tr("Keys and buttons"))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
-	var h0 := UITheme.label(tr("Pick a key or button to change it."), HINT_PX, UITheme.MUTED)
+	var h0 := UITheme.label(tr("Pick a key or button to edit."), HINT_PX, UITheme.MUTED)
 	h0.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(h0)
 	for t: String in [tr("KEYBOARD / MOUSE"), tr("CONTROLLER")]:
@@ -541,6 +615,9 @@ func _build_controls(p: VBoxContainer) -> void:
 		h.custom_minimum_size = Vector2(BIND_W, 0)
 		h.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		head.add_child(h)
+	var over_clear := Control.new()
+	over_clear.custom_minimum_size = Vector2(CLEAR_W, 0)
+	head.add_child(over_clear)
 	var hm := MarginContainer.new()
 	hm.add_theme_constant_override("margin_left", 6)
 	hm.add_theme_constant_override("margin_right", 8)
@@ -552,7 +629,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(_bind_warning)
 	var reset := _value_button()
-	reset.text = tr("Reset keys and buttons")
+	reset.text = tr("Reset bindings")
 	reset.pressed.connect(func() -> void:
 		_end_capture()
 		Settings.reset_bindings()
@@ -560,27 +637,52 @@ func _build_controls(p: VBoxContainer) -> void:
 		_refresh_bindings()
 		_say(tr("Every key and button is back to normal."), UITheme.ICE)
 		Audio.play("click", 0.9, -8.0))
-	_row(p, tr("Start again"), reset, tr("Puts every key and button back to normal."))
+	_row(p, tr("Key assignments"), reset, tr("Resets keyboard, mouse and controller bindings."))
 	_refresh_bindings()
-	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
+	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.glyph_style, func(i: int) -> void:  # [deck]
 		Settings.glyph_style = i
-		_refresh_bindings(), tr("Button icons. Automatic matches your controller."))
+		_refresh_bindings(), tr("Automatic matches your controller’s buttons."))
 	_section(p, tr("Camera"))
-	_slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
+	_mouse_slider = _slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
 		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
 		func(v: float) -> void: Settings.mouse_sensitivity = v)
-	_slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
+	_stick_slider = _slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
 		func(v: float) -> String: return "x%.1f" % v,
 		func(v: float) -> void: Settings.stick_sensitivity = v)
-	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
-	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
-		func(v: float) -> String: return "%d°" % roundi(v),
-		func(v: float) -> void: Settings.fov = v)
+	_toggle(p, tr("Reverse up and down"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
 	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
 		tr("Smoother mouse look, slight delay."))
-	_section(p, tr("Scooping"))
-	_cycler(p, tr("Scoop button"), [tr("Hold"), tr("Toggle")], 0 if Settings.hold_to_scoop else 1, func(i: int) -> void:
-		Settings.hold_to_scoop = i == 0)
+	AccessRows.camera(self, p)
+	_fold_button = _value_button()
+	_fold_button.pressed.connect(func() -> void:
+		_unfold(not _fold_open)
+		Audio.play("click", 1.0, -8.0))
+	_row(p, tr("More controls"), _fold_button, tr("Extra keys, menus, robot orders and photos."))
+	_fold = VBoxContainer.new()
+	_fold.add_theme_constant_override("separation", 4)
+	p.add_child(_fold)
+	_unfold(_fold_open)
+
+
+## The rest of the controls. Few keys are shown (Lucas, 23 Dec): these are named nowhere else.
+func _unfold(on: bool) -> void:
+	_end_capture()
+	_fold_open = on
+	_fold_button.text = tr("Hide") if on else tr("Show")
+	for c: Node in _fold.get_children():
+		_fold.remove_child(c)
+		c.queue_free()
+	for action: String in Settings.QUIET + Settings.LOOK + Settings.MENU + Settings.COMMAND + Settings.PHOTO:
+		_bind_buttons.erase(action)
+	if on:
+		for group: Array in [[tr("In play"), Settings.QUIET + Settings.LOOK], [tr("In menus"), Settings.MENU],
+				[tr("Robot orders"), Settings.COMMAND], [tr("Photo mode"), Settings.PHOTO]]:
+			_section(_fold, group[0])
+			for action: String in group[1]:
+				_binding_row(_fold, action, Settings.display_name(action))
+		_refresh_bindings()
+	if _back:  # not while the panel is being built: it links its rows itself
+		_link_focus()
 
 
 func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
@@ -594,6 +696,7 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	hb.add_theme_constant_override("separation", 12)
 	row.add_child(hb)
 	var l := UITheme.label(title, 17)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART  # a long name must not push the panel off a small screen
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(l)
@@ -613,16 +716,48 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	btns[0].set_meta("row_ctl", true)
 	btns[0].focus_neighbor_right = btns[0].get_path_to(btns[1])
 	btns[1].focus_neighbor_left = btns[1].get_path_to(btns[0])
+	if Settings.can_be_empty(action):
+		var clear := Button.new()
+		clear.text = tr("Clear", "remove a key")
+		clear.tooltip_text = tr("Clears this action's key and button.")
+		clear.custom_minimum_size = Vector2(CLEAR_W, 34)
+		Inst.tab(clear, false)
+		clear.add_theme_stylebox_override("focus", FocusRing.empty_box())
+		clear.set_meta("own_focus_ring", true)
+		clear.add_theme_font_size_override("font_size", 13)
+		clear.pressed.connect(clear_binding.bind(action))
+		clear.focus_entered.connect(func() -> void:
+			row.add_theme_stylebox_override("panel", lit)
+			_show_row.call_deferred(row))
+		clear.focus_exited.connect(func() -> void: row.add_theme_stylebox_override("panel", idle))
+		hb.add_child(clear)
+		btns[1].focus_neighbor_right = btns[1].get_path_to(clear)
+		clear.focus_neighbor_left = clear.get_path_to(btns[1])
+	else:
+		var gap := Control.new()
+		gap.custom_minimum_size = Vector2(CLEAR_W, 0)
+		hb.add_child(gap)
 	_bind_buttons[action] = btns
 
 
+## Controls keeps its rows while the player changes the look on Accessibility.
+func _sync_binding_marks() -> void:
+	if _binding_marks != Settings.show_shapes():
+		_refresh_bindings()
+
+
 func _refresh_bindings() -> void:
+	_binding_marks = Settings.show_shapes()
 	var conf: Dictionary = Settings.conflicts()
 	for action: String in _bind_buttons:
 		var btns: Array = _bind_buttons[action]
 		for k: int in 2:
 			var b: Button = btns[k]
 			var pad: bool = k == 1
+			# Start fresh even during capture. A previous underline must not stay when pressed.
+			Inst.tab(b, false)
+			b.add_theme_stylebox_override("focus", FocusRing.empty_box())
+			b.set_meta("own_focus_ring", true)
 			if action == _capture_action and pad == _capture_pad:
 				b.text = "%s  %d" % [tr("press a button…") if pad else tr("press a key…"), _capture_left()]
 				_ink(b, UITheme.GOLD)
@@ -630,9 +765,6 @@ func _refresh_bindings() -> void:
 				b.add_theme_stylebox_override("hover", b.get_theme_stylebox("normal"))
 				b.tooltip_text = ""
 				continue
-			Inst.tab(b, false)
-			b.add_theme_stylebox_override("focus", FocusRing.empty_box())
-			b.set_meta("own_focus_ring", true)
 			var ev: InputEvent = Settings.binding(action, pad)
 			b.text = _input_name(ev, pad)  # [deck]
 			# Alternatives (e.g. arrow keys next to WASD) in the tooltip.
@@ -646,8 +778,17 @@ func _refresh_bindings() -> void:
 				for o: InputEvent in InputMap.action_get_events(action):
 					if Settings.is_pad_event(o) == pad and Settings.find_conflict(action, o) == other:
 						clash = true
-			var col: Color = ColorblindPalette.DANGER if clash else (UITheme.CHOSEN_INK if _is_own(action, ev, pad) else UITheme.CREAM)
+			var own := _is_own(action, ev, pad)
+			var col: Color = ColorblindPalette.DANGER if clash else (UITheme.CHOSEN_INK if own else UITheme.CREAM)
 			_ink(b, col)
+			if _binding_marks and (own or clash):
+				# Inst.tab gives each button fresh boxes. Pressed shares hover.
+				for frame: String in ["normal", "hover"]:
+					var box := b.get_theme_stylebox(frame) as StyleBoxFlat
+					box.border_color = col
+					box.border_width_bottom = 3
+					if clash:
+						box.border_width_top = 3
 	if _bind_warning:
 		var lines: Array[String] = []
 		var seen: Dictionary = {}
@@ -707,8 +848,11 @@ func _begin_capture(action: String, pad: bool) -> void:
 	_capture_action = action
 	_capture_pad = pad
 	_capture_t = 0.0
+	_capture_held = Settings.pushed_axes()
+	_back_down = null
+	_back_t = 0.0
 	_refresh_bindings()
-	_say(tr("Press the controller button for %s. Wait to keep the old one.") % Settings.display_name(action) if pad \
+	_say(tr("Press the controller button for %s. Wait to keep the old one.") % Settings.display_name(action) + " " + tr("Hold %s to cancel.") % Settings.glyph("ui_cancel") if pad \
 		else tr("Press the key for %s. Esc keeps the old one.") % Settings.display_name(action), UITheme.GOLD)
 	Audio.play("click", 1.1, -8.0)
 
@@ -717,6 +861,7 @@ func _end_capture() -> void:
 	if _capture_action == "":
 		return
 	_capture_action = ""
+	_back_down = null
 	_refresh_bindings()
 	_say(tr("Nothing changed."))
 
@@ -726,18 +871,31 @@ func _process(delta: float) -> void:
 		return
 	var left: int = _capture_left()
 	_capture_t += delta
+	if _back_down:
+		_back_t += delta
 	if _capture_left() != left:
 		_refresh_bindings()
-	if _capture_t > CAPTURE_TIMEOUT:
+	if _capture_t > CAPTURE_TIMEOUT or _back_t >= HOLD_TO_CANCEL:
 		_end_capture()
 
 
 ## Rebind capture: grabs the next key / mouse button (keyboard slot) or pad button / stick /
-## trigger (controller slot) before the GUI sees it. Esc cancels.
+## trigger (controller slot) before the GUI sees it. Esc cancels, except on the rows it belongs to.
 func _input(event: InputEvent) -> void:
+	var jm := event as InputEventJoypadMotion
+	if jm != null and _bound_axis == Vector2i(jm.device, jm.axis):
+		if absf(jm.axis_value) >= Settings.TRIGGER_DEADZONE:
+			# The rest of the pull that was bound a moment ago: with Pause on it, it shut Settings.
+			get_viewport().set_input_as_handled()
+			return
+		_bound_axis = Vector2i(-1, -1)  # let go: this event goes on, so that nothing takes it for held
 	if _capture_action == "" or not is_open:
 		return
-	if event is InputEventKey and (event as InputEventKey).physical_keycode == KEY_ESCAPE:
+	if event is InputEventAction:  # a held stick repeating (MenuNav) would walk off the waiting slot
+		get_viewport().set_input_as_handled()
+		return
+	if event is InputEventKey and KeyNames.code_of(event as InputEventKey) == KEY_ESCAPE \
+			and (_capture_pad or _capture_action not in ["pause", "ui_cancel"]):
 		if event.is_pressed():
 			_end_capture()
 		get_viewport().set_input_as_handled()
@@ -746,15 +904,26 @@ func _input(event: InputEvent) -> void:
 		return
 	var got: InputEvent = null
 	if _capture_pad:
-		if event is InputEventJoypadButton and event.is_pressed():
-			var j := InputEventJoypadButton.new()
-			j.button_index = (event as InputEventJoypadButton).button_index
-			got = j
-		elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.6:
-			var m := InputEventJoypadMotion.new()
-			m.axis = (event as InputEventJoypadMotion).axis
-			m.axis_value = signf((event as InputEventJoypadMotion).axis_value)
-			got = m
+		if event is InputEventJoypadButton:
+			var button := event as InputEventJoypadButton
+			if _back_down:
+				# The Back button waits for its release: a tap binds it, a long press cancels.
+				if not button.pressed and button.button_index == _back_down.button_index:
+					got = Settings._joy(button.button_index)
+			elif button.pressed and button.is_action("ui_cancel"):
+				_back_down = button
+				_back_t = 0.0
+			elif button.pressed:
+				got = Settings._joy(button.button_index)
+		elif event is InputEventJoypadMotion:
+			var motion := event as InputEventJoypadMotion
+			var axis := "%d:%d" % [motion.device, motion.axis]
+			if absf(motion.axis_value) < 0.3:
+				_capture_held.erase(axis)
+				return  # the menus must see the stick come back too
+			elif absf(motion.axis_value) > 0.6 and not _capture_held.has(axis):
+				got = Settings._axis(motion.axis, signf(motion.axis_value))
+				_bound_axis = Vector2i(motion.device, motion.axis)
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
 			# row, tab or Back also does what it says (it was swallowed: the first click after a
@@ -774,22 +943,31 @@ func _input(event: InputEvent) -> void:
 			k.physical_keycode = src.physical_keycode if src.physical_keycode != KEY_NONE else src.keycode
 			got = k
 		elif event is InputEventMouseButton and event.is_pressed():
-			if _is_wheel(event as InputEventMouseButton):
+			if _is_wheel(event as InputEventMouseButton) and not (_capture_action in ["zoom_in", "zoom_out"] and _on_capture_slot()):
 				return  # scrolling the list while a slot waits: the wheel took E (or W) away, Reset alone gave it back
 			if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT and not _on_capture_slot():
 				_end_capture()  # a click on another slot or button does what it says: it bound the click (E gone, Scoop's button shared)
 				return
+			if _capture_action in Settings.COMMAND or _capture_action in Settings.PHOTO:
+				_end_capture()  # in those two views the mouse points and drags
+				get_viewport().set_input_as_handled()
+				return
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
+		elif event is InputEventJoypadButton and event.is_pressed():
+			# A controller has no key to give: its button calls the wait off, as a key does on a controller
+			# slot. (The rows start on the keyboard's column, and A there left the controller dead for 8 s.)
+			_end_capture()
 	if got == null:
-		if Settings.is_pad_event(event) != _capture_pad or event is InputEventKey:
+		if _capture_pad or Settings.is_pad_event(event) or event is InputEventKey:
 			get_viewport().set_input_as_handled()
 		return
 	get_viewport().set_input_as_handled()
 	var action: String = _capture_action
 	var btn: Button = _bind_buttons[action][1 if _capture_pad else 0]
 	_capture_action = ""
+	_back_down = null
 	apply_binding(action, got)
 	btn.grab_focus()
 
@@ -805,47 +983,72 @@ static func _is_wheel(mb: InputEventMouseButton) -> bool:
 	return mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_LEFT, MOUSE_BUTTON_WHEEL_RIGHT]
 
 
-## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows; any
-## clash with another gameplay action is shown as a warning.
+## Binds `ev` to `action` (primary binding of its kind), saves, and refreshes the rows. What had it
+## before takes the old one in exchange (Settings.bind), and the line at the bottom says so.
 func apply_binding(action: String, ev: InputEvent) -> void:
-	Settings.set_binding(action, ev)
+	var done: Dictionary = Settings.bind(action, ev)
 	Settings.save_settings()
 	_refresh_bindings()
+	_say_bound(action, ev, done)
+	Audio.play("click" if done["ok"] else "buzz", 1.2, -8.0)
+
+
+## The line at the bottom says what the new key did: where the old one went, or why it was not possible.
+func _say_bound(action: String, ev: InputEvent, done: Dictionary) -> void:
 	var key: String = _input_name(ev, Settings.is_pad_event(ev))
-	var other: String = Settings.find_conflict(action, ev)
-	if other != "":
-		_say(tr("%s does two things now: %s and %s. Change one of them.") % [key, Settings.display_name(action), Settings.display_name(other)], ColorblindPalette.DANGER)
-	else:
+	var why: String = done["why"]
+	if why != "":
+		if Settings._bound(why, ev) and why not in Settings._set_of(action):
+			_say(tr("%s is already %s there. Choose another one.") % [key, Settings.display_name(why)], ColorblindPalette.DANGER)
+		else:
+			_say(tr("%s would be left without a button. Give it another one first.") % Settings.display_name(why), ColorblindPalette.DANGER)
+		return
+	var others: String = ", ".join(PackedStringArray((done["others"] as Array).map(func(other: String) -> String: return Settings.display_name(other))))
+	if others == "":
 		_say(tr("%s: now on %s.") % [Settings.display_name(action), key], UITheme.ICE)
-	Audio.play("click", 1.2, -8.0)
+	elif done["got"]:
+		_say(tr("%s was used by %s, which is on %s now.") % [key, others, _input_name(done["got"], Settings.is_pad_event(done["got"]))], UITheme.ICE)
+	else:
+		_say(tr("%s is not used by %s any more.") % [key, others], UITheme.ICE)
+
+
+## Both the key and the button go; one of them alone is a matter of choosing the other again.
+func clear_binding(action: String) -> void:
+	_end_capture()
+	for pad: bool in [false, true]:
+		Settings.clear_binding(action, pad)
+	_reset_prompt(false)
+	Settings.save_settings()
+	_refresh_bindings()
+	Audio.play("click", 0.9, -8.0)
 
 
 func _build_gameplay(p: VBoxContainer) -> void:
 	# [l10n] Language picker: System default, English, sample languages, Pseudo (test).
 	_section(p, tr("Language"))
-	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
-	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
-	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
-	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
-		Settings.language = codes[i]
-		Settings.apply_language()
-		_relocalize.call_deferred())  # [v6screens] the hint named the test language, which players no longer see
-	# [a11y] Camera shake and Reduced motion moved to Accessibility > Motion.
+	_language_row(p)
+	# [a11y] Reduced motion is on Accessibility > Motion.
 	_section(p, tr("Interface"))
 	# [v6screens] No "Number format" (the HUD, the workbench and the map never used it) and no
 	# "Best-value tags" (the workbench lists have no upgrade cards to tag): options that did nothing.
 	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
 		Settings.show_control_hints = on, tr("The small list of keys in the corner while you play."))
 	_toggle(p, tr("Lumi and Juno's chats"), Settings.companion_chats, func(on: bool) -> void:
-		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
+		Settings.companion_chats = on, tr("Chat bubbles also need subtitles turned on."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
-		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
+		Settings.hud_mode = i, tr("Minimal fades extras. Hidden keeps prompts."))
+	_section(p, tr("Camera"))
+	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
+		func(v: float) -> String: return "%d°" % roundi(v),
+		func(v: float) -> void: Settings.fov = v, tr("Raise this to see more to either side."))
+	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
+		func(v: float) -> void: Settings.shake_intensity = v, tr("Lower this if camera shake makes you dizzy."))
 	_section(p, tr("About"))
 	var lic := _value_button()
 	lic.text = tr("Read")
 	lic.pressed.connect(open_licenses)
 	_licenses_btn = lic
-	_row(p, tr("Licenses"), lic, tr("Notices for the engine, fonts, models and textures."))
+	_row(p, tr("Licenses"), lic, tr("Engine, fonts, models and textures."))
 
 
 var _licenses_btn: Button
@@ -874,7 +1077,7 @@ func _build_access(p: VBoxContainer) -> void:
 		if absf(Settings.TEXT_SCALES[k] - Settings.text_scale) < 0.02:
 			tidx = k
 	_cycler(p, tr("Text size"), Settings.TEXT_SCALES.map(func(v: float) -> String: return "%d%%" % roundi(v * 100.0)), tidx, func(i: int) -> void:
-		Settings.text_scale = Settings.TEXT_SCALES[i], tr("Larger text everywhere: menus, HUD, cards and subtitles."))
+		Settings.text_scale = Settings.TEXT_SCALES[i], tr("Text and interface scale together up to 150%."))
 	var idx: int = 2
 	for k: int in UI_SCALES.size():
 		if absf(UI_SCALES[k] - Settings.ui_scale) < 0.02:
@@ -883,23 +1086,27 @@ func _build_access(p: VBoxContainer) -> void:
 	_cycler(p, tr("Interface scale"), names, idx, func(i: int) -> void:
 		Settings.ui_scale = UI_SCALES[i]
 		Settings.apply_ui_scale(), tr("Size of menus, HUD and subtitles."))
+	AccessRows.hud_size(self, p)
 	_section(p, tr("Subtitles"))
 	_toggle(p, tr("Subtitles"), Settings.subtitles_enabled, func(v: bool) -> void: Settings.subtitles_enabled = v,
-		tr("WREN's lines and story captions, with the speaker's name."))
+		tr("Shows WREN’s words and story captions. Chats need this too."))
 	_cycler(p, tr("Subtitle size"), [tr("Small"), tr("Medium"), tr("Large"), tr("Extra large")], Settings.subtitle_size, func(i: int) -> void:
 		Settings.subtitle_size = i)
 	_cycler(p, tr("Subtitle backing"), [tr("None"), tr("Soft"), tr("Solid")], Settings.subtitle_backing, func(i: int) -> void:
 		Settings.subtitle_backing = i, tr("The dark band behind subtitle text."))
 	p.add_child(SubtitleSample.new())
+	AccessRows.subtitles(self, p)
 	_section(p, tr("Colour"))
 	_cycler(p, tr("Colour-blind mode"), ColorblindPalette.MODE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.colorblind_mode, func(i: int) -> void:
-		Settings.colorblind_mode = i, tr("Changes the interface's red, green and amber to colours your eyes can tell apart."))
+		Settings.colorblind_mode = i, tr("Compare the colours in the sample below."))
 	p.add_child(ColourSample.new())
+	AccessRows.shapes(self, p)
 	_section(p, tr("Motion"))
 	_toggle(p, tr("Reduced motion"), Settings.reduced_motion, func(v: bool) -> void: Settings.reduced_motion = v,
-		tr("No screen flashes, shaking or flicker; a steadier camera."))
-	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
-		func(v: float) -> void: Settings.shake_intensity = v)
+		tr("Try this for motion sickness. It steadies the camera and reduces flashes."))
+	AccessRows.motion(self, p)
+	AccessRows.holding(self, p)
+	AccessRows.help(self, p)
 
 
 # --- Row widgets ----------------------------------------------------------------------
@@ -1005,12 +1212,12 @@ func _cycler(p: VBoxContainer, text: String, options: Array, index: int, cb: Cal
 		var click := e as InputEventMouseButton
 		if click and click.button_index == MOUSE_BUTTON_LEFT and not click.pressed:
 			by_click[0] = -1 if click.position.x < b.size.x / 3.0 else 1
-		elif MenuNav.pressed(e, &"ui_left"):
-			step.call(-1)
-			b.accept_event()
-		elif MenuNav.pressed(e, &"ui_right"):
-			step.call(1)
-			b.accept_event())
+		elif e.is_action_pressed("ui_left") or e.is_action_pressed("ui_right"):
+			if Settings.just_pressed(e, "ui_left"):
+				step.call(-1)
+			elif Settings.just_pressed(e, "ui_right"):
+				step.call(1)
+			b.accept_event())  # also the rest of a stick's push, or the focus walks off the row
 	return _row(p, text, b, hint)
 
 
@@ -1052,7 +1259,7 @@ func _toggle(p: VBoxContainer, text: String, value: bool, cb: Callable, hint: St
 	_row(p, text, b, hint)
 
 
-func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "") -> void:
+func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float, step: float, fmt: Callable, cb: Callable, hint: String = "") -> HSlider:
 	var hb := HBoxContainer.new()
 	hb.custom_minimum_size = Vector2(ROW_W, 36)
 	hb.add_theme_constant_override("separation", 10)
@@ -1076,7 +1283,9 @@ func _slider(p: VBoxContainer, text: String, value: float, lo: float, hi: float,
 		val.text = fmt.call(v)
 		cb.call(v)
 		Settings.save_settings())
+	s.set_meta("text", fmt)
 	_row(p, text, hb, hint, s)
+	return s
 
 
 # --- [v1menu] Quality preset changes, applied once the player stops cycling ----------------

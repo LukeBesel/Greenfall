@@ -40,6 +40,8 @@ uniform float crop_amt = 1.0;
 // planet's own dirt in ragged tongues, so the patch does not end in a line. 0 = no rim.
 uniform float rim_m = 0.0;
 uniform vec3 rim_tint = vec3(0.26, 0.34, 0.34);
+// On a mesh of the building kit, whose vertex colours mean something else: all of it is open ground.
+uniform bool open_ground = false;
 // Local frame for strata and slopes (a site placed on a globe passes its own up and origin).
 uniform vec3 local_up = vec3(0.0, 1.0, 0.0);
 uniform vec3 local_origin = vec3(0.0);
@@ -110,6 +112,11 @@ vec3 strata(vec3 w, float h) {
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	if (IN_SHADOW_PASS) {
+		// What casts the shadow lies a little inside: where a sun grazes a wall, whole flat faces stood in
+		// their own shadow, straight edged, beside lit ones (as on Anvil).
+		VERTEX -= NORMAL * 0.3 / max(length(MODEL_MATRIX[0].xyz), 0.01);
+	}
 }
 
 void fragment() {
@@ -129,17 +136,36 @@ void fragment() {
 	float flat_b = COLOR.g;
 	float across = COLOR.b;
 	float pit = COLOR.a;
+	if (open_ground) { lvl = 0.3; flat_b = 1.0; across = 0.5; pit = 0.0; }
 	float dist = length(CAMERA_POSITION_WORLD - wpos);
 	float n1 = fbm(p * 0.011);
 	float n2 = fbm(p * 0.07 + 11.0);
 	float n3 = fbm(p * 0.33 + 5.0);
 	// Rock: quarry wall, projected from the side it faces.
-	vec3 tw = pow(abs(n), vec3(4.0));
+	// The sides by the face as it truly lies: at a sharp edge the soft normal leans half way over, and a
+	// wall would take its texture from above and run down in streaks.
+	vec3 tw = pow(abs(normalize(cross(dFdx(lpos), dFdy(lpos)) + n * 1e-9)), vec3(6.0));
 	tw /= (tw.x + tw.y + tw.z);
 	vec3 rock = two_scale(tex_wall, lpos.zy, 0.07) * tw.x + two_scale(tex_wall, lpos.xy, 0.07) * tw.z + two_scale(tex_wall, p, 0.07) * tw.y;
-	float rl = dot(rock, vec3(0.33));
-	vec3 st = strata(lpos, lh);
-	vec3 wall_c = st * (0.55 + rl * 0.55);
+	// As it is seen: the desktop renderer hands pictures over linear, the compatibility one does not.
+	float rl = OUTPUT_IS_SRGB ? dot(rock, vec3(0.33)) : pow(dot(rock, vec3(0.33)), 1.0 / 2.2);
+	// Near the eye the same rock again, much finer: one stone face spans fourteen metres.
+	float near_k = (1.0 - smoothstep(12.0, 40.0, dist)) * smoothstep(0.2, 0.4, slope);
+	bool above = tw.y > max(tw.x, tw.z);
+	bool along_x = tw.x > tw.z;
+	vec2 side = above ? p : (along_x ? lpos.zy : lpos.xy);
+	vec3 lx = dFdx(lpos) * 0.41;
+	vec3 ly = dFdy(lpos) * 0.41;
+	vec2 side_x = above ? lx.xz : (along_x ? lx.zy : lx.xy);
+	vec2 side_y = above ? ly.xz : (along_x ? ly.zy : ly.xy);
+	if (near_k > 0.01) {
+		float fine = dot(textureGrad(tex_wall, side * 0.41, side_x, side_y).rgb, vec3(0.33));
+		fine = OUTPUT_IS_SRGB ? fine : pow(fine, 1.0 / 2.2);
+		rl *= mix(1.0, clamp(1.0 + (fine - 0.29) * 5.0, 0.45, 1.7), 0.85 * near_k);
+	}
+	// The stone's own light and dark, and beds whose edges break along it.
+	vec3 st = strata(lpos, lh + (rl - 0.29) * 3.0);
+	vec3 wall_c = st * clamp(0.59 + (rl - 0.29) * 2.2, 0.3, 1.0);
 	// Benches: red gravel and haul dust, ochre sand drifting against the toe.
 	vec3 grav = two_scale(tex_bench, p, 0.22);
 	vec3 bench_c = mix(grav * vec3(1.05, 0.78, 0.62), c_terra * (0.8 + 0.5 * dot(grav, vec3(0.33))), 0.55 + 0.3 * n2);
@@ -148,8 +174,8 @@ void fragment() {
 	float wallness = smoothstep(0.35, 0.6, slope + (n2 - 0.5) * 0.15);
 	vec3 alb = mix(bench_c, wall_c, wallness);
 	// Cheap occlusion: wall feet and the inner corner of each bench sit in shade.
-	float occ = pit > 0.5 ? (flat_b > 0.5 ? mix(1.0, 0.68, smoothstep(0.78, 1.0, across)) : mix(0.62, 1.0, smoothstep(0.0, 0.7, across))) : 1.0;
-	alb *= occ;
+	float occ = pit > 0.02 ? (flat_b > 0.5 ? mix(1.0, 0.68, smoothstep(0.78, 1.0, across)) : mix(0.62, 1.0, smoothstep(0.0, 0.7, across))) : 1.0;
+	alb *= mix(1.0, occ, smoothstep(0.02, 0.7, pit));
 	float rough = mix(0.93, 0.88, wallness);
 	// Plateau salt pans (flat ground beyond the rim) and the dried floor of the pit.
 	float flatness = 1.0 - smoothstep(0.05, 0.14, slope);
@@ -186,7 +212,7 @@ void fragment() {
 		rough = mix(rough, 0.17, glassy);  // (0.07 threw both suns back as one white blaze)
 	}
 	alb *= mix(vec3(1.0), ground_tint, flatness);
-	if (rim_m > 0.0 && UV2.x > 0.0) {
+	if (rim_m > 0.0 && UV2.x > 0.0 && !open_ground) {
 		float in_m = rim_m - UV2.x + (n3 - 0.47) * 9.0 + (n2 - 0.47) * 7.0;
 		float out_w = 1.0 - smoothstep(4.5, 10.5, in_m);
 		alb = mix(alb, grav * rim_tint, out_w);
@@ -251,11 +277,15 @@ void fragment() {
 	alb *= mix(0.78, 1.08, n1);
 	// Normal detail: rock on walls, gravel on benches (faded with distance).
 	float nk = 0.55 * (1.0 - smoothstep(50.0, 240.0, dist));
-	vec3 tn = (texture(nrm_wall, (tw.x > tw.z ? lpos.zy : lpos.xy) * 0.07).rgb * 2.0 - 1.0) * wallness
-		+ (texture(nrm_bench, p * 0.22).rgb * 2.0 - 1.0) * (1.0 - wallness);
-	vec3 t1 = normalize(cross(n, vec3(0.0, 0.0, 1.0)) + vec3(0.0001));
-	vec3 b1 = normalize(cross(t1, n));
-	vec3 wn = normalize(n + (t1 * tn.x + b1 * tn.y) * nk * (1.0 - wet) * (1.0 - glassy * 0.85));
+	vec2 wt = textureGrad(nrm_wall, side * 0.07, side_x * 0.171, side_y * 0.171).rg * 2.0 - 1.0;
+	if (near_k > 0.01) {
+		wt += (textureGrad(nrm_wall, side * 0.41, side_x, side_y).rg * 2.0 - 1.0) * 1.6 * near_k;
+	}
+	vec2 bt = texture(nrm_bench, p * 0.22).rg * 2.0 - 1.0;
+	// Each side's relief leans along that side's own two directions (v runs down the picture).
+	vec3 wall_n = above ? vec3(wt.x, 0.0, -wt.y) : (along_x ? vec3(0.0, -wt.y, wt.x) : vec3(wt.x, -wt.y, 0.0));
+	vec3 lean = mix(vec3(bt.x, 0.0, -bt.y), wall_n * 1.6, wallness);
+	vec3 wn = normalize(n + lean * nk * (1.0 - wet) * (1.0 - glassy * 0.85));
 	ALBEDO = alb;
 	NORMAL = normalize((VIEW_MATRIX * vec4(site * wn, 0.0)).xyz);
 	ROUGHNESS = rough;

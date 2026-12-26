@@ -8,13 +8,13 @@
   "answers": "Miners dug Ochre first. When the digging stopped paying, they left everything where it fell.",
   "question": "A radio on Tidewell is still calling for help. Is anyone there?",
   "half": [
-    "Lumi, listen to this truck log. He waited years for a job. Then a lizard moved in."
+    "I found OH-7's old log. Years without one order. Then he noticed the lizard under his bumper."
   ],
   "arrive": [
     "Two suns over Ochre. Enough light for a garden. You can fly back to Verdance from this pad."
   ],
   "leave": [
-    "That call for help is from Tidewell. You heard it before I did."
+    "The voice is on Tidewell, Lumi. It calls every hour, on the hour. Nobody has answered yet."
   ],
   "lamps": [
     "Here it comes.",
@@ -26,9 +26,63 @@
     "Signed for by one lizard.",
     "No more orders, OH-7. You can rest now. We'll leave the lights on."
   ],
+  "juno": {
+    "tower": "WREN can't hear us yet. The tower is in the workbench, under Base.",
+    "ochre_bay": "The miners left their robot workshop in its crate. Let's unpack it.",
+    "ochre_base2": "Put a roof on the old depot, Lumi. The crew will need the shade.",
+    "ochre_sifter": "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune.",
+    "hub_fly_3": "Fly to Spring Terraces. That dome is a lid on a spring.",
+    "ochre_base3": "There is water on Ochre now. The depot can grow with it.",
+    "ochre_sifters3": "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch.",
+    "ochre_base4": "The mirrors have light to spare. Give the depot a roof that makes power.",
+    "hub_fly_7": "Pick Slag Dunes at the rocket. Those hills came out of a furnace.",
+    "ochre_sifters5": "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up.",
+    "ochre_sifters8": "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road.",
+    "ochre_base5": "That is the high side lit. The long roads need more power than the depot has now."
+  },
+  "ways": {
+    "ochre_sam_1": "Clear the marked hex by the depot. Sam's tin will glint.",
+    "ochre_sam_2": "Sam left his shift tally at the Fallen Wheel. Clear its hex.",
+    "ochre_hex20": "The hexes your crew clears count too.",
+    "ochre_sam_3": "Clear the marked ground at Spring Terraces for Sam's goggles.",
+    "ochre_green": "Clean marked hexes near any base. Every crew helps.",
+    "ochre_seed": "Clear marked hexes near any base. Robots at every base help too.",
+    "ochre_power": "Clear marked hexes near any base. Robots at every base help too.",
+    "ochre_charge": "Clean marked hexes near any base. Every crew helps.",
+    "ochre_lamp_1": "Walk up to the dark lamp where the road leaves the depot.",
+    "ochre_road_glass": "Walk past each dark lamp. If it's buried, clear its hex.",
+    "ochre_camps_two": "At the marked camp, fix what B shift left. Its lantern will glow.",
+    "ochre_road_spring": "Follow the marker to the next dark lamp. Clear any trash there.",
+    "ochre_gates": "At Spring Terraces, shut gates to gardens that are already green.",
+    "ochre_road_slag": "Walk past each dark lamp. If it's buried, clear its hex.",
+    "ochre_bells": "Add sand. With empty hands, press {interact} again to blow a bell.",
+    "ochre_road_wheel": "Follow the marker to the next dark lamp. Clear any trash there.",
+    "ochre_camps": "Look for a camp with an unlit lantern. Follow the marker there.",
+    "ochre_road_bench": "Walk past each dark lamp. If it's buried, clear its hex.",
+    "ochre_organ": "Raise the three fallen pipes. Play them in the order they glow.",
+    "ochre_drawings": "Pause by each drawing on the depot pad. No need to build.",
+    "ochre_road_truck_half": "Follow the marker to the next dark lamp. Clear any trash there.",
+    "ochre_road_truck": "Walk past each dark lamp. If it's buried, clear its hex.",
+    "ochre_photos": "Open the tin by the diner at OH-7. The cameras are at other bases.",
+    "ochre_road_far_half": "Walk past each dark lamp. If it's buried, clear its hex.",
+    "ochre_road_far": "Follow the marker to the next dark lamp. Clear any trash there.",
+    "ochre_mirrors": "In Mirror Field, press {interact} to turn the mirror the beam hits.",
+    "ochre_road_last": "Follow the marker to the next dark lamp. Clear any trash there.",
+    "ochre_switch": "Back to the depot. The switch is on the signal tower.",
+    "ochre_haul_call": "Go to the cab of OH-7 at the truck stop to answer him.",
+    "ochre_load_glass": "At Slag Dunes, press {interact} by each crate beside OH-3.",
+    "ochre_haul_spring": "Stay near OH-3, clear of his wheels. Put fallen crates back.",
+    "ochre_load_green": "At Spring Terraces, press {interact} at each pot beside OH-3.",
+    "ochre_haul_flats": "Use {interact} at stones and gates ahead of OH-3. Stay close.",
+    "ochre_haul_mirror": "Stay near OH-3, clear of his wheels. Put fallen crates back.",
+    "ochre_haul_home": "Use {interact} at stones and gates ahead of OH-3. Stay close.",
+    "ochre_garden": "Follow the marker to each empty bed by OH-7 and plant there.",
+    "ochre_exit": "Clear marked hexes near any base. The crews you leave keep working.",
+    "rocket_tier_2": "More towns need supplies. Let's upgrade the rocket at the workbench."
+  },
   "steps": {
     "hub_wake_2": {
-      "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+      "why": "Clear the Bucket Wheel and wake it. It grinds slag into sand for Sand Sifters."
     },
     "hub_wake_3": {
       "why": "Open the Spring Dome. Let the water down onto the terraces."
@@ -37,10 +91,10 @@
       "why": "Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim."
     },
     "hub_wake_4": {
-      "why": "Wake the Wind Pump on the top bench. It is the first of our power for home."
+      "why": "Wake the Wind Pump on the top bench. B shift boiled their tea on its power."
     },
     "hub_wake_5": {
-      "why": "Turn the Sun Mirrors back to the suns. They make the rest of our power."
+      "why": "Turn the Sun Mirrors back to the suns. They have looked at the ground for years."
     },
     "rocket_tier_3": {
       "why": "Fit Mk III Halo at the workbench. Truck Stop OH-7 is a long way out."
@@ -58,7 +112,7 @@
       "why": "At the rocket, pick Sun-Glass Flats. The suns melted its sand to glass."
     },
     "hub_wake_8": {
-      "why": "Raise the Survey Mast. From the flats it can see all eight bases."
+      "why": "Raise the Survey Mast. The surveyor drew the whole mine from up there."
     }
   }
 }

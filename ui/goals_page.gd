@@ -6,6 +6,7 @@ extends CanvasLayer
 ## Steps still to come are counted, never named. The small card on the HUD is ui/objective_card.gd.
 ## The game waits behind it, as behind the Codex and Juno's upgrades: a radio line goes on afterwards.
 
+const FavourGuide := preload("res://ui/favour_guide.gd")
 const REFRESH_S: float = 0.4
 ## Finished steps listed where a planet has no chapters.
 const PAST: int = 8
@@ -32,6 +33,11 @@ var _progress: HBoxContainer
 var _bar: ProgressBar
 var _count: Label
 var _chips: HFlowContainer
+var _guide := FavourGuide.new()
+var _favours_panel: PanelContainer
+var _favours: VBoxContainer
+var _favours_head: Label
+var _shown_favours: Array[Dictionary] = []
 var _steps_name: Label
 var _steps: VBoxContainer
 var _base: VBoxContainer
@@ -109,6 +115,13 @@ func _ready() -> void:
 	_left = _column(1.55)
 	_right = _column(1.0)
 	_build_now()
+	var repairs := _box(_left)
+	_favours_panel = repairs.get_parent() as PanelContainer
+	_favours_panel.visible = false
+	_favours_head = _caption(repairs)
+	_favours = VBoxContainer.new()
+	_favours.add_theme_constant_override("separation", 10)
+	repairs.add_child(_favours)
 	var steps := _box(_left)
 	steps.get_parent().size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_steps_name = _caption(steps)
@@ -315,8 +328,33 @@ func refresh() -> void:
 	_t = 0.0
 	var story := hub.world.get("objectives") as Objectives
 	_show_now(story)
+	_show_favours()
 	_show_steps(story)
 	_show_state()
+
+
+## Above the chapter history so this stays visible even before the survey
+## map opens. No new focus target. The page already scrolls on keyboard and pad.
+func _show_favours() -> void:
+	var rows := _guide.rows(PlanetSteps.planet(), GameState.flags)
+	if is_same(rows, _shown_favours):
+		return
+	_shown_favours = rows
+	_favours_panel.visible = not rows.is_empty()
+	for old: Node in _favours.get_children():
+		_favours.remove_child(old)
+		old.queue_free()
+	_favours_head.text = tr("Favours in progress").to_upper()
+	for row: Dictionary in rows:
+		var line := VBoxContainer.new()
+		line.add_theme_constant_override("separation", 2)
+		_favours.add_child(line)
+		var title := _text(16, UITheme.CREAM, "semibold")
+		title.text = tr("%s  ·  %s") % [row["place"], row["title"]]
+		line.add_child(title)
+		var what := _text(16, UITheme.ICE)
+		what.text = row["action"]
+		line.add_child(what)
 
 
 func _show_now(story: Objectives) -> void:
@@ -334,8 +372,15 @@ func _show_now(story: Objectives) -> void:
 	_hint.text = ""
 	if def.is_empty():
 		_pic.set_kind("check" if small == "" else "star")
-		_title.text = small if small != "" else tr("Every goal here is done.")
-		_why.text = ""
+		if small != "":
+			_title.text = small
+			_why.text = ""
+		elif story == null or not story.revealed:
+			_title.text = tr("Follow the prompts on screen to get started.")
+			_why.text = ""
+		else:
+			_title.text = tr("Every goal here is done.")
+			_why.text = tr("Open the Codex to see what you've found.")
 	else:
 		var said := Objectives.texts(def)
 		_pic.set_kind(ObjectiveCard.picture_of(def))

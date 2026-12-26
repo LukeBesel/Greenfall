@@ -519,7 +519,7 @@ static func animate(v: RobotVisual, speed: float, working: bool, delta: float) -
 	hot.visible = cutting
 	if cutting:
 		hot.position = cut
-		var k: float = 0.9 if Settings.reduced_motion else 0.8 + 0.2 * sin(t * 23.0)
+		var k: float = 0.9 if Settings.calm_light() else 0.8 + 0.2 * sin(t * 23.0)
 		hot.scale = Vector3.ONE * k
 	var emit: float = float(sc["emit"]) + dt if cutting and not Settings.reduced_motion else 0.0
 	var sparks: Array = sc["sparks"]

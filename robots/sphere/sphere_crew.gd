@@ -24,6 +24,7 @@ signal reporting
 
 const BellfordRoute := preload("res://robots/sphere/bellford_route.gd")
 const Settlement := preload("res://systems/settlement.gd")  # [x018] one-shot Parts receipts
+const SaveNumbers := preload("res://core/save_numbers.gd")
 var crossing: BellfordRoute
 var _haul_bridge_open := false
 var _yard_drive := preload("res://robots/sphere/yard_drive.gd").new()
@@ -132,6 +133,13 @@ var _first_jobs := {}
 ## that hub. One deadline per job type. A clear yard also keeps its exact
 ## land IDs until the next sweep, so only local changes wake the island check.
 var _empty_work: Dictionary = {}
+## Far robots that found nothing several times in a row: hub -> {slot: unit}. They look less and less
+## often, and at once when something near their base becomes work (_wake). Late in a planet hundreds of
+## them looked every second, which was half of a slow computer's time.
+var _waiting: Dictionary = {}
+const LOOK_REST_S: float = 16.0  # the longest a robot or a base goes without a look
+const LOOK_REST_HAUL_S: float = 4.0  # bales are given back in many ways, so a driver looks more often
+const NO_WORK: Array[String] = ["zone clean", "nothing to plant", "nothing to water", "no lake junk", "no bales"]
 var _skim_hint: Dictionary = {}  # hub -> last floating pickup in a hiring preview
 var _home_blocks: Dictionary = {}
 var _home_retry := 0.0
@@ -150,6 +158,7 @@ var _report_done: bool = false
 var _names: int = 0
 var _near_n: int = 0
 var _near_list: Array[Dictionary] = []  # the robots with a body, in roster order (_promote, _demote)
+var _trade_at: float = 0.0  # when to look again whether a robot without a body is closer (_trade_bodies)
 var _far_groups: Array[Array] = []  # this round's far groups: the roster by slot % _far_k
 var _far_groups_n: int = 0
 ## Site buildings (SphereObstacles): key -> circles [[dir, radius_m], ...]; cells under them.
@@ -189,6 +198,11 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 	active = self  # [v3qa]
 	planet_id = p_planet
 	rings = SphereWork.rings_for(p_grid, p_planet)
+	if get_node_or_null("BotSolids") == null:
+		var solids := BotSolids.new()
+		solids.name = "BotSolids"
+		solids.crew = self
+		add_child(solids)
 	if visuals and bale_view == null:
 		bale_view = SphereBales.new()
 		bale_view.name = "Bales"
@@ -198,6 +212,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 	if cells != null and cells.cell_changed.is_connected(_work_changed):
 		cells.cell_changed.disconnect(_work_changed)
 	_empty_work.clear()
+	_waiting.clear()
 	_inside.clear()  # yard discs belong to one grid
 	_skim_hint.clear()
 	_surveys.clear()
@@ -217,6 +232,7 @@ func setup(p_grid: SphereGrid, p_cells: SphereCells, p_field: SphereField, p_sur
 ## Only inland Bellford has the two-bank assignment. Saved older layouts keep their region.
 func set_banks(shore_version: int, town: Bellford) -> void:
 	_empty_work.erase(hub_cell)
+	_wake(hub_cell)
 	_home_blocks.clear()
 	_home_retry = 0.0
 	if shore_version >= 5 and town != null and town.bridge != null:
@@ -233,7 +249,12 @@ var _smart: bool = false
 var _ground_for: String = "?"
 var _ground: float = 1.0
 var _late_for: String = "?"
-var _late_frame: int = -1
+## A heap a robot took a piece from is stacked again at once near Lumi. Further off it waits for the pieces
+## taken in the meantime, so three robots on one heap don't have it laid three times: hex -> when.
+const RESTACK_NEAR_M: float = 30.0
+const RESTACK_S: float = 0.5
+var _restack: Dictionary = {}
+var _late_until: int = 0
 var _late: float = 1.0
 var _late_seen: float = 1.0
 var _late_unseen: float = 1.0
@@ -267,10 +288,11 @@ func late_pace_of(u: Dictionary) -> float:
 
 
 func _read_late() -> void:
-	var frame := Engine.get_process_frames()
-	if _late_frame == frame and _late_for == planet_id:
+	# Twice a second: the share clean moves slowly, and every working robot asks each frame.
+	var now := Time.get_ticks_msec()
+	if _late_for == planet_id and now < _late_until:
 		return
-	_late_frame = frame
+	_late_until = now + 500
 	_late_for = planet_id
 	var clean := Homeward.stored_pct(Homeward.planet_index(planet_id))
 	_late = late_pace_at(planet_id, clean)
@@ -364,7 +386,7 @@ func spawn(type_id: String, tier: int, cell: int, hub: int = -1, p_name: String 
 	units.append(u)
 	_first_jobs[u.slot] = true
 	_assign_dirty = true  # [v8bot] a new robot may be one of a zone's nearest
-	if _focus_dist(d) < PROMOTE_M and near_count() < max_near:
+	if _room_for(_focus_dist(d)):
 		_promote(u)
 	return u
 
@@ -902,6 +924,11 @@ func _stop(u: Dictionary) -> void:
 		(u["rec"] as Dictionary)["path"] = []
 
 
+## A new order and a saved one use the same yard limits, including the route home for bales.
+func dispatch_reaches(job: String, hub: int, cell: int, survey: Dictionary) -> bool:
+	return _local_cell(hub, cell, region_m() + 60.0, survey) and (job != "clean" or can_haul(hub, cell))
+
+
 ## Preflight before releasing the current job, its progress or its claim.
 ## `manual` (the player's dispatch): a new stroke on its zone does not cancel it.
 func order(u: Dictionary, cell: int, manual: bool = true) -> void:
@@ -1201,7 +1228,7 @@ func transfer(u: Dictionary, hub: int) -> void:
 	rec["cell"] = grid.cell_at(at)
 	rec["goal"] = Vector3.ZERO
 	rec["path"] = []
-	if _focus_dist(at) < PROMOTE_M and near_count() < max_near:
+	if _room_for(_focus_dist(at)):
 		_promote(u)
 	greet(u)
 
@@ -1340,6 +1367,7 @@ func _survey_for(hub: int) -> Dictionary:
 		_surveys[hub] = survey
 		# A crew may have exhausted the smaller search just before waking.
 		_empty_work.erase(hub)
+		_wake(hub)
 		_islands.erase(hub)
 	return _surveys[hub]
 
@@ -1351,9 +1379,9 @@ func _local_cell(hub: int, c: int, lim: float, survey: Dictionary) -> bool:
 ## A new target or a released claim wakes the right yard immediately. A
 ## cleaner still working its hex cannot offer that hex to another robot.
 func _work_changed(c: int) -> void:
-	if _empty_work.is_empty() or _claimed.has(c):
+	if (_empty_work.is_empty() and _waiting.is_empty()) or _claimed.has(c):
 		return
-	var role := "clean" if cells.is_dirty(c) else ("skim" if water_dirty(c) else "")
+	var role := "clean" if cells.is_dirty(c) else ("skim" if water_dirty(c) else tending.may_want(c))
 	if role == "":
 		return
 	for hub: int in _empty_work:
@@ -1365,20 +1393,54 @@ func _work_changed(c: int) -> void:
 		var survey: Dictionary = _surveys.get(hub, {}) if role == "clean" else {}
 		if yard.has(role) and _local_cell(hub, c, float(yard["radius"]), survey):
 			yard.erase(role)
+			yard.erase(role + "_n")
+	for hub: int in _waiting.keys():
+		if _local_cell(hub, c, region_m(), _surveys.get(hub, {})):
+			_wake(hub)
+
+
+## Nothing to do again. A robot in sight looks once a second as ever, a far one after its third try in
+## vain waits longer each time.
+func _look_later(u: Dictionary) -> void:
+	u["rescan"] = 0.6 + randf() * 0.4
+	var tries: int = int(u.get("tries", 0)) + 1
+	u["tries"] = tries
+	if u["bot"] != null or tries <= 3 or not str(u["idle"]) in NO_WORK:
+		return
+	var most: float = LOOK_REST_HAUL_S if str(u["role"]) == "haul" else LOOK_REST_S
+	u["rescan"] = minf(pow(2.0, mini(tries, 8) - 3), most) * (0.8 + randf() * 0.4)
+	(_waiting.get_or_add(int(u["hub"]), {}) as Dictionary)[u.get("slot", 0)] = u
+
+
+## Something to do near this base: who waits there looks again within a second.
+func _wake(hub: int) -> void:
+	if not _waiting.has(hub):
+		return
+	for u: Dictionary in (_waiting[hub] as Dictionary).values():
+		u["rescan"] = minf(float(u["rescan"]), randf())
+		u["tries"] = 1
+	_waiting.erase(hub)
 
 
 func _rest_search(hub: int, role: String, lim: float) -> void:
 	# Stagger fallback checks for bulk terrain changes across far ticks.
 	# A temporarily unreachable target must get its usual retry first.
-	var until := _t + 2.0 + float(maxi(0, hubs.find(hub))) * far_every
-	for c: int in _skip:
+	# Each look in vain is followed by a longer rest: _work_changed ends it when something turns up.
+	var tries: int = int((_empty_work.get(hub, {}) as Dictionary).get(role + "_n", 0))
+	if role in CrewTending.ROLES and tending.unsure():
+		tries = 0
+	var until := _t + minf(2.0 * pow(2.0, mini(tries, 6)), LOOK_REST_S) + float(maxi(0, hubs.find(hub))) * far_every
+	for c: int in _skip.keys():
 		if float(_skip[c]) >= _t:
 			until = minf(until, float(_skip[c]))
+		else:
+			_skip.erase(c)  # over: it stayed for the rest of the session, one for every hex ever given up on
 	if not _empty_work.has(hub) or float(_empty_work[hub]["radius"]) != lim:
 		_empty_work[hub] = {"radius": lim}
 	if role == "clean":
 		_empty_work[hub].erase("clear_land")
 	_empty_work[hub][role] = until
+	_empty_work[hub][role + "_n"] = tries + 1
 
 
 ## At the usual retry, recheck the cells reached by the last complete
@@ -1405,6 +1467,8 @@ func _claim_in(from: int, hub: int, lim: float, role: String, who: String, zone:
 	var target := _free_target(from, hub, lim, role, zone, avoid, bank_goal, true)
 	if target >= 0 and role != "find":
 		_claimed[target] = who
+		if _empty_work.has(hub):
+			(_empty_work[hub] as Dictionary).erase(role + "_n")
 	if target >= 0 and role == "skim" and skim_band >= 0 and who != "" and zone.is_empty() and avoid.is_empty():
 		return _skim_near_base(from, hub, lim, who, target)
 	return target
@@ -1474,7 +1538,7 @@ func _free_target(from: int, hub: int, lim: float, role: String, zone: Dictionar
 	var survey := _survey_for(hub) if role == "clean" and lim == region_m() else {}
 	# Only a full, unrestricted sweep can answer for another robot.
 	# A broken bridge limits the search to the west bank.
-	var share := role in ["clean", "skim"] and zone.is_empty() and avoid.is_empty() and not bank_goal \
+	var share := (role in ["clean", "skim"] or (role in CrewTending.ROLES and tending.live())) and zone.is_empty() and avoid.is_empty() and not bank_goal \
 		and not closed and lim == region_m() and (hub == hub_cell or hubs.has(hub))
 	var repeatable := share and not home
 	var prefer_survey := assigning and share and not survey.is_empty()
@@ -2451,6 +2515,10 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
 # --- Loop -------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	# StoryPause freezes time without pausing the tree. A Haul Bug already
+	# at the scale can unload in _think() without taking another step.
+	if Engine.time_scale <= 0.0:
+		return
 	var ht: int = Hitch.t()
 	tick(delta)
 	_maybe_report()
@@ -2568,12 +2636,18 @@ var _stat_tick: bool = false
 func _stat(type_id: String, stat_id: String, tier: int) -> float:
 	if not _stat_tick:
 		return Economy.robot_stat(type_id, stat_id, tier)
-	var row: Dictionary = _stat_memo.get_or_add(stat_id, {})
-	var key: Variant = [type_id, tier]
-	var v: Variant = row.get(key)
+	# Robots of one tier share the lookup tables. A cache hit needs no
+	# temporary [type, tier] key or empty default dictionary.
+	if not _stat_memo.has(tier):
+		_stat_memo[tier] = {}
+	var stats: Dictionary = _stat_memo[tier]
+	if not stats.has(stat_id):
+		stats[stat_id] = {}
+	var row: Dictionary = stats[stat_id]
+	var v: Variant = row.get(type_id)
 	if v == null:
 		v = Economy.robot_stat(type_id, stat_id, tier)
-		row[key] = v
+		row[type_id] = v
 	return v
 
 
@@ -2617,16 +2691,21 @@ func _tick(delta: float) -> void:
 		_assign_t = _t + ASSIGN_EVERY_S
 		_assign_zones()
 	_refresh_swarm_obstacles(delta)
+	_trade_bodies(delta)
 	_far_turn(delta)
-	# A robot waiting for Lumi's help does nothing but come into view and leave it.
-	for w: Dictionary in [rescue, hiccup]:
-		if w.is_empty():
-			continue
-		var with_body: bool = w["bot"] != null
-		if not with_body and _focus_dist(unit_dir(w)) < PROMOTE_M and near_count() < max_near:
-			_promote(w)
-		elif with_body and _focus_dist(unit_dir(w)) > DEMOTE_M:
-			_demote(w)
+	if not _restack.is_empty():
+		_refresh_one_pile()
+	# Keep the pair snapshot when either job is active.
+	if not rescue.is_empty() or not hiccup.is_empty():
+		# A robot waiting for Lumi's help does nothing but come into view and leave it.
+		for w: Dictionary in [rescue, hiccup]:
+			if w.is_empty():
+				continue
+			var with_body: bool = w["bot"] != null
+			if not with_body and _room_for(_focus_dist(unit_dir(w))):
+				_promote(w)
+			elif with_body and _focus_dist(unit_dir(w)) > DEMOTE_M:
+				_demote(w)
 	# Near robots, in roster order. A frame only touches them and the far group whose turn it
 	# is: walking the whole roster every frame cost 2.6 ms with 3,000 robots.
 	for u: Dictionary in _near_list.duplicate():
@@ -2635,6 +2714,7 @@ func _tick(delta: float) -> void:
 		if _focus_dist(unit_dir(u)) > DEMOTE_M:
 			_demote(u)
 		else:
+			(u["bot"] as SphereBot).charge = Outposts.charge_mult(u["bot"], world, delta)
 			_think(u, delta)
 			_float(u, delta)
 			_update_centre(u)
@@ -2661,6 +2741,20 @@ func _tick(delta: float) -> void:
 	_enforce_budget()
 	if visuals and is_inside_tree():
 		_yard_drive.update(self)
+
+
+## One pile per frame, in the order it was requested. Finish iterating
+## before erasing the cell or letting the view queue more work.
+func _refresh_one_pile() -> void:
+	var due := -1
+	for cell: int in _restack:
+		if _t >= float(_restack[cell]):
+			due = cell
+			break
+	if due >= 0:
+		_restack.erase(due)
+		if junk_view != null:
+			junk_view.call("refresh_hex", due)
 
 
 ## [X005] Which far groups step this frame: _far_due groups from _far_first (0: none). A round of
@@ -2721,7 +2815,12 @@ var _coming: Dictionary = {}
 ## So one robot a frame gets its body; the others go on as far ones until their turn.
 func _next_body() -> void:
 	while not _coming.is_empty():
-		var key: Variant = _coming.keys()[0]
+		# A stale queue may drain in one frame. Copying all remaining
+		# keys for each discarded slot made that case quadratic.
+		var key: Variant = null
+		for slot: Variant in _coming:
+			key = slot
+			break
 		var u: Dictionary = _coming[key]
 		_coming.erase(key)
 		if u["bot"] == null and near_count() < max_near and _focus_dist(unit_dir(u)) < PROMOTE_M and _in_roster(u):
@@ -2749,6 +2848,68 @@ func _enforce_budget() -> void:
 		_demote(near[i])
 
 
+## How much closer (m) a robot must be to take a body over from another one. Without it two robots
+## at the same distance would trade for ever.
+const TRADE_M: float = 20.0
+const TRADE_EVERY_S: float = 1.0
+## While Lumi walks a robot nearer than this never gives its body up: it would vanish in plain sight.
+const TRADE_FAR_M: float = 80.0
+
+
+## Whether a robot `dist` m from Lumi gets a body. With every body taken the farthest robot gives
+## its own up for one clearly closer. They went to whoever came first and stayed there: in a crew
+## past max_near a robot just hired, or stuck and waiting for Lumi's help, could not be seen.
+## `least`: how far away (m) that farthest robot has to be.
+func _room_for(dist: float, least: float = 0.0) -> bool:
+	if dist >= PROMOTE_M:
+		return false
+	if near_count() < max_near:
+		return true
+	var far: Dictionary = {}
+	var most: float = maxf(dist + TRADE_M, least)
+	for u: Dictionary in _near_list:
+		if is_same(u, rescue) or is_same(u, hiccup) or str(u["mode"]) in ["hello", "passenger"]:
+			continue
+		var d: float = _focus_dist(unit_dir(u))
+		if d > most:
+			most = d
+			far = u
+	if far.is_empty():
+		return false
+	_demote(far)
+	return true
+
+
+## Lumi walks and robots drive, so with every body taken look now and then whether the closest
+## robot without one is closer than the farthest with one. One trade at a time (a body costs about
+## 2 ms); while there are more to make, the next look comes sooner.
+func _trade_bodies(delta: float) -> void:
+	if _t < _trade_at or _near_list.is_empty() or _near_n < max_near or _near_n >= units.size() \
+			or focus == null or not is_instance_valid(focus):
+		return
+	_trade_at = _t + TRADE_EVERY_S
+	var here: Vector3 = surface.up_at(focus.global_position)
+	var best: Dictionary = {}
+	var closest: float = cos(minf(PROMOTE_M / surface.radius, PI))
+	for u: Dictionary in units:
+		if u["bot"] != null or is_same(u, rescue) or is_same(u, hiccup):
+			continue
+		var d: float = here.dot((u["rec"] as Dictionary)["dir"])
+		if d > closest:
+			closest = d
+			best = u
+	if best.is_empty() or not _room_for(_focus_dist(unit_dir(best)), TRADE_FAR_M):
+		return
+	_trade_at = _t + 0.25
+	# The time since its last far step is still its own (_far_work_wait: up to 8 s). This frame's
+	# share comes with the near robots right after.
+	var dt: float = _t - delta - float(best.get("far_t", _t))
+	if dt > 0.0:
+		SphereCrewSim.advance(best["rec"], dt, surface.radius)
+		_think(best, dt)
+	_promote(best)
+
+
 func _focus_dist(d: Vector3) -> float:
 	if focus == null or not is_instance_valid(focus):
 		return INF
@@ -2765,9 +2926,15 @@ func _promote(u: Dictionary) -> void:
 	b.setup(surface, rec["dir"], rec.get("heading", Vector3.ZERO))
 	b.from_record(rec)
 	if visuals:
-		b.add_visual(str(u["type"]), str(Economy.robot_tiers[clampi(int(u["tier"]), 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")) if not Economy.robot_tiers.is_empty() else "salvage")
+		var look := "salvage"
+		if not Economy.robot_tiers.is_empty():
+			var tier := clampi(int(u["tier"]), 0, Economy.robot_tiers.size() - 1)
+			look = str(Economy.robot_tiers[tier].get("look", "salvage"))
+		b.add_visual(str(u["type"]), look, "%s/%d" % [u["name"], int(u["slot"])])
 	SphereRobotKinds.apply(b, str(u["type"]), int(u["tier"]))
 	dress(b, str(u["type"]), int(u["tier"]))
+	b.kind = str(u["type"])
+	b.hull = BotHull.size_of(b.kind)
 	b.swarm = swarm
 	if swarm:
 		swarm.add(b)
@@ -2775,12 +2942,17 @@ func _promote(u: Dictionary) -> void:
 		var bd := BotBadge.new()
 		bd.name = "Badge"
 		b.add_child(bd)
-		bd.setup(str(u["role"]), BotBadge.top_of(b.visual) + 0.22, int(u["tier"]))
+		bd.setup(str(u["role"]), BotBadge.top_of(b.visual) + 0.22, int(u["tier"]), str(u["type"]))
 		var lf := BotLife.new()  # how it carries itself: looks at Lumi, nods, rests (visual only)
 		lf.name = "Life"
 		b.add_child(lf)
 		lf.setup(self, u)
+		var ch := BotCharacter.new()  # its own habits and found thing (visual only)
+		ch.name = "Character"
+		b.add_child(ch)
+		ch.setup(self, u)
 	u["bot"] = b
+	u["rescan"] = minf(float(u["rescan"]), 1.0)  # in sight: it no longer waits long between two looks
 	_float(u, 0.0)
 	u.erase("spd0")
 	_near_n += 1
@@ -2870,6 +3042,8 @@ func _think(u: Dictionary, dt: float) -> void:
 			b.stop_m = 0.5
 	if b:
 		b.working = u["mode"] == "work"
+		if u["mode"] != "hello":  # called away in the middle of its look round it went on spinning
+			b.look_turn = 0.0
 		if u.has("spd0") and u["mode"] != "work":  # [g11] off the lane: its own speed again
 			b.speed = float(u["spd0"])
 			u.erase("spd0")
@@ -2914,7 +3088,7 @@ func _think(u: Dictionary, dt: float) -> void:
 						b.goal = b.path.pop_front()  # waypoints are cell centres: pass near, a bot may sit on one
 						u["wp_best"] = INF
 						u["wp_t"] = 0.0
-				if b != null and b.path.is_empty() and b.distance_to_goal() < ARRIVE_M:
+				if b != null and b.path.is_empty() and b.distance_to_goal() < ARRIVE_M + (0.0 if b.held_t < 0.25 else HELD_REACH_M):
 					_stop(u)
 				else:
 					_check_stall(u, dt)
@@ -2941,9 +3115,11 @@ func _think(u: Dictionary, dt: float) -> void:
 				return
 			if b != null:
 				_finds_left -= 1
-			if not _find_job(u):
+			if _find_job(u):
+				u["tries"] = 0
+			else:
 				u["log"]["idle_s"] = float(u["log"]["idle_s"]) + dt
-				u["rescan"] = 0.6 + randf() * 0.4
+				_look_later(u)
 
 
 func _find_job(u: Dictionary) -> bool:
@@ -3107,18 +3283,23 @@ func _arrive(u: Dictionary) -> void:
 				if bale_view == null or bale_view.take(id):
 					# Lumi's adopted bales already include the home bin's rate.
 					# Keep their bare prices in case a different scale takes them.
+					var slot := str((u["carry"] as Array).size())
 					if bales[bi].has("raw"):
 						var raw: Dictionary = u.get("manual_raw", {})
-						var slot := str((u["carry"] as Array).size())
 						raw[slot] = bales[bi]["raw"]
 						u["manual_raw"] = raw
-						if bales[bi].has("info"):  # a conveyor can put it back into the world
-							var details: Dictionary = u.get("manual_info", {})
+					# A conveyor can put it back into the world. Crew colours
+					# share the display data, never the manual price.
+					if not bales[bi].has("raw") or bales[bi].has("info"):
+						var details: Dictionary = u.get("manual_info", {})
+						if bales[bi].has("raw"):
 							details[slot] = JunkCube.saved_info(bales[bi]["info"])
-							u["manual_info"] = details
+						else:
+							details[slot] = {"crew_tint": SphereBales.crew_tint(bales[bi])}
+						u["manual_info"] = details
 					(u["carry"] as Array).append(float(bales[bi]["value"]))
 					if u["bot"]:
-						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, bales[bi].get("info", {}))
+						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, SphereBales.appearance_of(bales[bi]))
 				_unlist_bale(bales[bi])
 				bales.remove_at(bi)
 			u["bale"] = -1
@@ -3150,7 +3331,7 @@ func _arrive(u: Dictionary) -> void:
 			for k: int in spots.size():
 				var x := float(manual.get(str(k), cargo[k]))
 				var saved: Dictionary = u.get("manual_info", {}).get(str(k), {})
-				var info := JunkCube.restored_info(saved) if not saved.is_empty() else SphereBales.bale_info(10.0)
+				var info := SphereBales.cargo_info(saved, k)
 				var cube := JunkCube.create(BigNum.from_float(x), info)
 				cube.set_meta("crew_delivery", true)  # the scale shows the receipt when the belt actually delivers it
 				add_cube_fn.call(cube)
@@ -3299,6 +3480,7 @@ func _far_work_wait(u: Dictionary, c: int) -> void:
 ## animates while `working`) and takes it whole, at the same CrewRate.unit_rate as everywhere else
 ## (work time accrues while it drives, as in the flat game's rate: travel + pick).
 const REACH_M: float = 1.1
+const HELD_REACH_M: float = 2.6
 const PIECE_GIVEUP_S: float = 6.0
 
 
@@ -3348,7 +3530,8 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	u["acc"] = minf(float(u.get("acc", 0.0)) + _unit_rate(u) * dt, units * 2.0)
 	u["piece_t"] = float(u.get("piece_t", 0.0)) + dt
 	var at: Vector3 = u.get("reach_at", field.piece_pos[pid])
-	var near: bool = b.global_position.distance_to(at) <= REACH_M + 0.4
+	# A robot that a heap or a crate holds back reaches over it.
+	var near: bool = b.global_position.distance_to(at) <= REACH_M + (0.4 if b.held_t < 0.25 else HELD_REACH_M)
 	# [g11] One steady crawl along the lane: as fast as gets it to the next piece when the scoop is
 	# ready for it (it used to dash to each piece at full speed and stand there waiting).
 	if not u.has("spd0"):
@@ -3371,7 +3554,10 @@ func _work_pieces(u: Dictionary, c: int, dt: float) -> void:
 	if junk_view != null:
 		junk_view.call("hide_piece", pid)
 		if junk_view.has_method("refresh_hex"):
-			junk_view.call("refresh_hex", c)
+			if _focus_dist(unit_dir(u)) < RESTACK_NEAR_M:
+				junk_view.call("refresh_hex", c)
+			elif not _restack.has(c):
+				_restack[c] = _t + RESTACK_S
 	var left: float = 1.0 - field.removed_fraction(c) if field.hex_clean[c] == 0 else 0.0
 	SphereWork.write_cell(cells, field, c, left)
 	cell_worked.emit(c)
@@ -3534,10 +3720,21 @@ static func sweep_key(xy: Vector2, sw: Dictionary) -> float:
 func _next_piece(c: int, sw: Dictionary) -> int:
 	var best: int = -1
 	var bk: float = INF
+	# _hex_xy() and sweep_key() in one: asked for every piece of the hex each time one is taken, the calls and
+	# the hex's axes made anew for each were most of what a cleaner near Lumi cost.
+	var o: Vector3 = grid.centers[c]
+	var fr: Basis = SphereGrid.frame(o)
+	var ex: Vector3 = fr.x * float(sw["sx"])
+	var ez: Vector3 = fr.z * float(sw["sy"])
+	var mid: Vector3 = surface.center
+	var r: float = surface.radius
 	for pid: int in field.pieces_in(c):
 		if field.piece_alive[pid] == 0:
 			continue
-		var k: float = sweep_key(_hex_xy(c, field.piece_pos[pid]), sw)
+		var rel: Vector3 = (field.piece_pos[pid] - mid).normalized() - o
+		var lane: int = floori((rel.dot(ez) * r + 40.0) / LANE_M)
+		var x: float = rel.dot(ex) * r
+		var k: float = lane * 1000.0 + (x if lane % 2 == 0 else -x)
 		if k < bk:
 			bk = k
 			best = pid
@@ -3719,8 +3916,10 @@ func _drop_bale(u: Dictionary) -> void:
 		at = _shore_slot(grid.cell_at(d), hub)
 	elif cells.state[drop] == 5:
 		at = _shore_of(drop, hub)
-	bales.append({"id": _bale_seq, "cell": grid.cell_at(at), "dir": at, "value": value, "units": units_in, "claimed": "",
-		"info": SphereBales.bale_info(units_in)})
+	var cell := grid.cell_at(at)
+	bales.append({"id": _bale_seq, "cell": cell, "dir": at, "value": value, "units": units_in, "claimed": "",
+		"info": SphereBales.bale_info(units_in, cell)})
+	_wake(int(u["hub"]))
 	u["log"]["bales"] = float(u["log"]["bales"]) + 1.0
 	_hub_log(int(u["hub"]))["bales"] = float(_hub_log(int(u["hub"]))["bales"]) + 1.0  # [v6crew]
 	GameState.inc_stat("robot_bales")  # [v6pace] the goal "Robots press 20 bales": the flat Robot wrote it, crews never did
@@ -4479,22 +4678,30 @@ func print_report() -> void:
 ## Saved as directions on the planet (never flat x/z) plus the job state.
 func to_dict() -> Dictionary:
 	var list: Array = []
+	var rates: Dictionary = {}  # type -> {tier: [work rate, efficiency]}: worked out once, not for each of 3,000 robots
 	for u: Dictionary in units:
+		var by_tier: Dictionary = rates.get_or_add(u["type"], {})
+		if not by_tier.has(u["tier"]):
+			by_tier[u["tier"]] = [work_rate(u["type"], u["tier"]), Economy.robot_stat(u["type"], "efficiency", u["tier"])]
 		var rec: Dictionary = (u["bot"] as SphereBot).to_record() if u["bot"] != null else u["rec"]
 		var d: Vector3 = rec["dir"]
 		var h: Vector3 = rec.get("heading", Vector3.ZERO)
 		# Store each planet's effective rates for the telescope. Live robots
 		# recalculate them after loading the planet's own research.
 		list.append({"name": u["name"], "type": u["type"], "tier": u["tier"], "hub": u["hub"], "dir": [d.x, d.y, d.z],
-			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else work_rate(u["type"], u["tier"]),
-			"efficiency": Economy.robot_stat(u["type"], "efficiency", u["tier"]),
+			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else by_tier[u["tier"]][0],
+			"efficiency": by_tier[u["tier"]][1],
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
+		if u.has("ordered") and u["ordered"] == u["job"] and u["mode"] in ["go", "work"]:
+			list[-1]["ordered"] = u["ordered"]  # keep the player's target, rebuild the route on Continue
 		if u.has("water"):
 			list[-1]["water"] = u["water"]
 		if u.has("manual_raw"):
 			list[-1]["manual_raw"] = (u["manual_raw"] as Dictionary).duplicate()
-			if u.has("manual_info"):
-				list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
+		if u.has("manual_info"):
+			list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
+		if u.has("later_type"):
+			list[-1]["later_type"] = u["later_type"]
 	var bl: Array = []
 	for b: Dictionary in bales:
 		if bale_view != null and not bale_view.still_owned(int(b["id"])):
@@ -4505,6 +4712,8 @@ func to_dict() -> Dictionary:
 			bd_rec["raw"] = b["raw"]
 			if b.has("info"):
 				bd_rec["info"] = JunkCube.saved_info(b["info"])
+		elif b.has("info") or b.has("crew_tint"):  # it may have rolled into a different cell
+			bd_rec["crew_tint"] = SphereBales.crew_tint(b)
 		bl.append(bd_rec)
 	var zd: Dictionary = {}  # [v3qa] painted Command zones survive a reload
 	for r: Variant in zones:
@@ -4542,6 +4751,7 @@ func from_dict(d: Dictionary) -> void:
 	_claimed.clear()
 	_first_jobs.clear()
 	_empty_work.clear()
+	_waiting.clear()
 	_skim_hint.clear()
 	_left.clear()
 	var wl: Variant = d.get("work_left", {})
@@ -4550,13 +4760,26 @@ func from_dict(d: Dictionary) -> void:
 			var a: Variant = (wl as Dictionary)[k]
 			if str(k).is_valid_int() and int(k) >= 0 and int(k) < grid.cell_count() and a is Array and (a as Array).size() == 2:
 				_left[int(k)] = [float(a[0]), float(a[1])]
+	# One empty number in an older or damaged save must not cost every robot and bale after it.
+	var empty: int = SaveNumbers.fill(d.get("bales"))
+	var orders: Dictionary = {}
 	for r: Dictionary in d.get("robots", []):
+		var target: Variant = r.get("ordered")  # before fill: a null order must never become cell zero
+		empty += SaveNumbers.fill(r)
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
-		var rtype: String = str(r["type"]) if Economy.robots.has(str(r["type"])) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
+		if dir == Vector3.ZERO:
+			dir = grid.centers[clampi(int(r.get("hub", hub_cell)), 0, grid.cell_count() - 1)]
+		# [oldsaves] A type only a later build knows works as a Scoopie here and is itself again there.
+		var stype: String = str(r.get("later_type", r["type"]))
+		var rtype: String = stype if Economy.robots.has(stype) else "scoopie"  # [v13goals] a retired type (Seedling, Drip) cleans
 		var u: Dictionary = spawn(rtype, int(r.get("tier", 0)), grid.cell_at(dir), int(r.get("hub", hub_cell)),
 			str(r.get("name", "")), SphereRobotKinds.saved_role(r))
+		if not bool(r.get("placed", true)):  # [oldsaves] from a flat district (OrbitMigrate.crew)
+			dir = _free_spot(dir)
 		var hv: Array = r.get("heading", [0, 0, 0])
+		if rtype != stype:
+			u["later_type"] = stype
 		var rec: Dictionary = u["rec"]
 		rec["dir"] = dir
 		rec["heading"] = SphereMath.tangent_dir(Vector3(float(hv[0]), float(hv[1]), float(hv[2])), dir)
@@ -4569,12 +4792,17 @@ func from_dict(d: Dictionary) -> void:
 		u["carry"] = (r.get("carry", []) as Array).duplicate()
 		if r.get("manual_raw") is Dictionary and not (u["carry"] as Array).is_empty():
 			u["manual_raw"] = (r["manual_raw"] as Dictionary).duplicate()
-			if r.get("manual_info") is Dictionary:
-				u["manual_info"] = (r["manual_info"] as Dictionary).duplicate(true)
+		if r.get("manual_info") is Dictionary and not (u["carry"] as Array).is_empty():
+			u["manual_info"] = (r["manual_info"] as Dictionary).duplicate(true)
 		SphereBales.dress_cargo(u["bot"], (u["carry"] as Array).size(), u.get("manual_info", {}))
 		var lg: Dictionary = r.get("log", {})
 		for k: String in LOG_KEYS:
 			u["log"][k] = float(lg.get(k, 0.0))
+		if (target is int or target is float) and target >= 0 and target < grid.cell_count() and target == int(target):
+			if stype == rtype and r.get("role") == u["role"]:
+				orders[u["slot"]] = int(target)
+	if empty > 0:
+		push_warning("[save] %d empty numbers in the crew are read as 0" % empty)
 	for b: Dictionary in d.get("bales", []):
 		_bale_seq += 1
 		var dv: Array = b.get("dir", [])
@@ -4594,6 +4822,9 @@ func from_dict(d: Dictionary) -> void:
 				# Older adopted bales recorded the volume but no grade or material.
 				var volume := float(b["units"])
 				bales[-1]["info"] = JunkCube.restored_info({"volume": volume, "fill": clampf(volume / 12.0, 0.4, 1.0)})
+		else:
+			# Distant bales need only a swatch until a physical cube is built.
+			bales[-1]["crew_tint"] = SphereBales.crew_tint(b)
 	cashed = float(d.get("cashed", 0.0))
 	hub_log.clear()  # [v6crew]
 	var hld: Dictionary = d.get("hub_log", {})
@@ -4631,3 +4862,16 @@ func from_dict(d: Dictionary) -> void:
 		for c: Variant in finished:
 			if (c is int or c is float) and (zones.get("clean", {}) as Dictionary).has(int(c)):
 				_pending_area[int(c)] = true
+	# The roster and paint are complete. Recheck work and let order() take the claim only
+	# after it finds a fresh route from this worker's saved position.
+	for slot: int in orders:
+		var worker: Dictionary = units[slot]
+		var cell: int = orders[slot]
+		var job: String = worker["role"]
+		var hub: int = worker["hub"]
+		if hub < 0 or hub >= grid.cell_count() or job == "haul" or not (worker["carry"] as Array).is_empty():
+			continue
+		if not wants(job, cell) or is_claimed(cell):
+			continue
+		if dispatch_reaches(job, hub, cell, _survey_for(hub) if job == "clean" else {}):
+			order(worker, cell)

@@ -6,7 +6,7 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_never, cull_back, shadows_disabled;
 
 uniform float show = 1.0;
-uniform vec3 snow_col : source_color = vec3(0.82, 0.87, 0.94);
+uniform vec3 snow_col : source_color = vec3(0.68, 0.74, 0.82);
 uniform vec3 ice_col : source_color = vec3(0.42, 0.6, 0.72);
 
 float h21(vec2 p) {

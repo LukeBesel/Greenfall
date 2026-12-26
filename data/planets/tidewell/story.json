@@ -24,9 +24,9 @@
     "The water is clear down to the sand. The old boat lanes still show on the bottom."
   ],
   "finish": [
-    "Here comes the tide, Lumi. Nothing in it but water.",
+    "That was the tide, Lumi. Nothing in it but water.",
     "Look at the reef. Every light down there is something alive.",
-    "The harbour radio has stopped calling, Lumi. Someone came."
+    "Forty-one lights, Lumi. As many as in Ruth's book. I counted twice."
   ],
   "finish_toast": "Tidewell is clean. The tide comes in clear and the reef is lit.",
   "steps": {
@@ -49,7 +49,7 @@
       "why": "Wake the Hill Pump. From the top you can see the whole harbour."
     },
     "hub_wake_8": {
-      "why": "Wake the Ferry Crane so the raft can carry bales between islands."
+      "why": "Wake the Ferry Crane to get the old ferry dock working again."
     },
     "hub_wake_9": {
       "why": "Wake the Kelp Mast so the crews can find the old kelp beds."
@@ -62,11 +62,92 @@
     },
     "hub_wake_12": {
       "why": "Wake the Far Crane so the furthest shallows get a crew."
+    },
+    "rocket_tier_2": {
+      "why": "Fit Mk II Glide at the workbench to supply a fourth base."
+    },
+    "rocket_tier_3": {
+      "why": "Fit Mk III Halo at the workbench to supply every base."
     }
   },
   "juno": {
     "tw_pad": "Clear a little ground by the pad, Lumi. Then we listen.",
-    "tower": "This radio only plays the harbour's old call. A tower would let WREN through."
+    "tower": "This radio only plays the harbour's old call. A tower would let WREN through.",
+    "tw_dredger": "A Dredger lifts trash out of the water and leaves bales on the shore.",
+    "tw_haulbug": "The salt pans had carts for this once. A Haul Bug will do nicely.",
+    "tw_base3": "The pans can power more robots if you build the base up.",
+    "hub_fly_3": "Fly to Corran Rig. That crane owes the sea a favour.",
+    "hub_fly_5": "Set course for Coral Reach. Those nets are still fishing.",
+    "hub_fly_6": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
+    "tw_dredger_3": "Three Dredgers can work the deep channel between the islands.",
+    "tw_crew15": "Four hundred people used to work this harbour. Fifteen robots and you will have to do.",
+    "hub_fly_10": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+    "hub_fly_11": "Those cans came from somewhere. Let's fly to Sunk Pier.",
+    "tw_grove_3": "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you.",
+    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help.",
+    "hub_fly_12": "Set course for Far Rig. We'll put that light back together."
+  },
+  "ways": {
+    "tw_salt": "Press {cube} to make a bale. Take it to the scale by the bin.",
+    "tw_keepsake": "Clear the marked hex. Press {interact} at the glint.",
+    "tw_keepsake2": "Clear the marked hex at North Quay. Ruth kept her oil can there.",
+    "tw_hex25": "Clear the marked hex. Robots at every base help too.",
+    "tw_tower2": "At the workbench, look under Base in Upgrades for the tower.",
+    "tw_keepsake3": "Clear the marked hex at Corran Rig for Ruth's headset.",
+    "tw_research3": "Open Research at the workbench. No tab? Add the desk in Upgrades.",
+    "tw_hex50": "Clear marked hexes near any base. The crews you leave keep working.",
+    "tw_cd": "Clear the marked hex on the Ore Barge. Press {interact} by the CD.",
+    "tw_dredger2": "Build one at the Bot Bay on Tidewell.",
+    "tw_hex100": "Clear the marked hex. Robots at every base help too.",
+    "tw_tower3": "At the workbench, look under Base in Upgrades for the tower.",
+    "tw_pct10": "Clear marked hexes near any base. Robots at every base help too.",
+    "tw_mail_boat": "Press {interact} by the mail boat off Saltpan Landing.",
+    "tw_mail_reef": "Stay aboard. Press {interact} at each mark, then at the letter box.",
+    "tw_mail_quay": "Watch for lunch boxes between the bells on the way to North Quay.",
+    "tw_pct15": "Clean marked hexes near any base. Every crew helps.",
+    "tw_mail_ferry": "Pull in the floating seats before you post the letter at the dock.",
+    "tw_mail_barge": "Light the buoys and pull in the sacks on the way to the barge.",
+    "tw_research8": "At the workbench, open Research and queue your next project.",
+    "tw_pct20": "Clear marked hexes near any base. The crews you leave keep working.",
+    "tw_mail_hill": "Watch the toy boats circle. Wait for one to come alongside.",
+    "tw_mail_bell": "Two bells, then a mail sack. Stay aboard to open the box.",
+    "tw_mail_home": "One last stop. Open the box at the landing by your first base.",
+    "tw_song_boat": "Press {interact} by the mail boat off Saltpan Landing.",
+    "tw_song_1": "Sail where the song grows louder. Read the page in the buoy.",
+    "tw_song_2": "Turn the boat if the song grows quieter. Listen for the next buoy.",
+    "tw_song_3": "Follow the ripples. Check the last buoy for a page.",
+    "tw_song_free": "Slow down beside the whale. Press {interact} when it surfaces.",
+    "tw_song_breath": "Trash is drifting toward the whale. Catch it with the bow.",
+    "tw_song_feed": "Circle the fish from outside the shoal. Leave the middle clear.",
+    "tw_song_bells": "The bell frightens it. Tie the clapper.",
+    "tw_song_horn": "Point the bow at the song. Press {interact} to sound the horn.",
+    "tw_song_deep": "Sail slowly ahead. It follows the boat.",
+    "tw_song_log": "Put the log in the school's box on the North Quay landing.",
+    "tw_grove_load": "At North Quay, press {interact} by the tray on the landing.",
+    "tw_grove_1": "Plant in each marked hex. Then set up the deck chair.",
+    "tw_grove_2": "Plant in the marked hexes. Stand the fallen sign up.",
+    "tw_grove_4": "Plant on the cleared spots. Then cut the net by the turtle.",
+    "tw_grove_quay": "At North Quay, press {interact} on the landing to hang the hat.",
+    "tw_lost_log": "At the Old Ferry Dock, use {interact} by the open book.",
+    "tw_lost_1": "Go ashore at the lookout. Check the note beside the spyglass.",
+    "tw_lost_2": "Aim low, halfway between the two white posts.",
+    "tw_lost_3": "Count two finger widths left from the leaning mast.",
+    "tw_lost_chart": "Open the chart at the last lookout. Pick where all three lines cross.",
+    "tw_lost_sound": "Stop inside the floats. Press {interact} to check the depth.",
+    "tw_lost_raise": "Stop above the wreck. Press {interact} to look through the glass.",
+    "tw_lost_home": "Press {interact} at the bell frame on the ferry landing.",
+    "tw_wind_warn": "Press {interact} at the storm board below the Pan Light.",
+    "tw_wind_1": "Fly to the island on your storm chart. Check each marked spot.",
+    "tw_wind_2": "The board at the Pan Light shows which islands still need work.",
+    "tw_wind_3": "On the island you chose, look near the pad for each job.",
+    "tw_wind_4": "Choose another island at the storm board. Fly there by rocket.",
+    "tw_wind_5": "One island left. Follow the marker to the last repairs.",
+    "tw_wind_watch": "Turn left or right. Keep each group in the beam until it's safe.",
+    "tw_wind_shore": "Walk the beach by your first base. Check under each flock of gulls.",
+    "tw_wind_lamp": "Press {interact} by the storm board to hang the lantern.",
+    "tw_answer": "Press {interact} at the signal tower at Saltpan Landing.",
+    "tw_pct25": "Clear marked hexes near any base. The crews you leave keep working.",
+    "rocket_tier_2": "More towns need supplies. Let's upgrade the rocket at the workbench."
   },
   "answer": [
     "Sent. Listen, the masts are passing it on, island to island: someone is here.",

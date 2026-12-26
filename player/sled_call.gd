@@ -58,7 +58,7 @@ func reason(at: Vector3 = Vector3.INF) -> String:
 		return tr("You are riding it.")
 	if flying or _wait > 0.0:
 		return tr("The hover-sled is on its way.")
-	if sites.hop != null and sites.hop.flying or bool(sites.so.w.get("launching")) or lumi.cine_hold:
+	if sites.hop != null and sites.hop.flying or sites.so.w.get("launching") == true or lumi.cine_hold:
 		return tr("Not now.")
 	var want: Vector3 = lumi.global_position if at == Vector3.INF else at
 	if sled.global_position.distance_to(want) < float(cfg().get("min_m", 12.0)):
@@ -87,7 +87,7 @@ func _send(want: Vector3, fwd: Vector3) -> bool:
 	var spot: Vector3 = want
 	var reach: TargetReach = TargetReach.for_world(sites.so.w, true, lumi)
 	if reach != null:
-		spot = reach.open_spot(want)
+		spot = reach.set_down(want)  # Tidewell's bases: under the boards it was half hidden
 	else:
 		spot = sites.so.globe.terrain.ground(want.normalized())
 	var up: Vector3 = spot.normalized()
@@ -98,14 +98,44 @@ func _send(want: Vector3, fwd: Vector3) -> bool:
 	var away: Vector3 = sled.global_position - spot
 	away -= up * away.dot(up)
 	away = away.normalized() if away.length() > 0.5 else -f
-	var start: Vector3 = spot + away * float(cfg().get("from_m", 26.0)) + up * float(cfg().get("drop_m", 16.0))
-	_from = Transform3D(SphereMath.basis_from_up_fwd(up, -away), start)
+	_from = _way_in(spot, up, away)
 	_t = 0.0
 	flying = true
 	sled.global_transform = _from
 	sled.set_calling(true)
 	Audio.play("whoosh", 1.2, -10.0)
 	return true
+
+
+## Where it starts from: `away` when nothing solid stands on that line, else the next side round that is
+## clear. In a town it came straight through the houses. With no side clear it comes from right above,
+## under a roof from just below that.
+## Looked at from the sky down: a look that starts at the spot leaves out whatever it touches there, and
+## all the houses of a base are one body.
+const SIDES: Array[float] = [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 120.0, -120.0, 150.0, -150.0, 180.0]
+
+
+func _way_in(spot: Vector3, up: Vector3, away: Vector3) -> Transform3D:
+	var top: Vector3 = up * float(cfg().get("drop_m", 16.0))
+	var q := PhysicsShapeQueryParameters3D.new()
+	var ball := SphereShape3D.new()  # as wide as the sled
+	ball.radius = 0.6
+	q.shape = ball
+	q.collision_mask = PhysLayers.SOLID
+	var low: Vector3 = spot + up * 0.8
+	var space := sites.so.w.get_world_3d().direct_space_state
+	for deg: float in SIDES:
+		var side: Vector3 = away.rotated(up, deg_to_rad(deg))
+		var out: Vector3 = side * float(cfg().get("from_m", 26.0)) + top
+		q.transform = Transform3D(Basis.IDENTITY, low + out)
+		q.motion = -out
+		# The last metre and a half may touch what stands beside the spot.
+		if space.cast_motion(q)[0] >= 0.95 and space.intersect_shape(q, 1).is_empty():
+			return Transform3D(SphereMath.basis_from_up_fwd(up, -side), spot + out)
+	var roof := space.intersect_ray(PhysicsRayQueryParameters3D.create(low, low + top, PhysLayers.SOLID))
+	if not roof.is_empty():
+		top = up * maxf(((roof["position"] as Vector3) - spot).dot(up) - 1.2, 0.0)
+	return Transform3D(SphereMath.basis_from_up_fwd(up, -away), spot + top)
 
 
 ## Where the sled comes down while it is `flying` (a save keeps this, not the spot in the air).

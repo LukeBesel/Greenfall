@@ -171,7 +171,7 @@ func _walk(now: Dictionary) -> bool:
 		elif _now() - still > 90.0 or _now() - t0 > 300.0:
 			_say("stuck %.1f m from the marker (%s) at %s" % [left, now["text"], _lumi.global_position], false)
 			return false
-		elif _now() - maxf(still, looked) > 3.0:
+		elif _now() - maxf(still, looked) > (3.0 if tries < 6 else 15.0):  # later on: time to follow a long way round
 			looked = _now()
 			path.assign(WalkJourney._plan_path(OrbitSites.of(_world).so, _lumi, goal, 90))
 			tries += 1

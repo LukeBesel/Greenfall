@@ -36,6 +36,8 @@ static func draw(vp: SubViewport) -> void:
 	for id: String in kinds():
 		await _stand(vp, real, stand.bind(id))
 	await _scene(real)
+	if not Hub.rocket_built():
+		await ShipModel.fetch()
 	for make: Callable in machines():
 		await _stand(vp, real, make)
 	await _effects(real)
@@ -237,7 +239,7 @@ static func stand(id: String, tier: int = 0) -> Node3D:
 	body.build(id, str(Economy.robot_tiers[tier].get("look", "salvage")))
 	var badge := BotBadge.new()
 	root.add_child(badge)
-	badge.setup(SphereRobotKinds.role_of(id, ""), 1.2, tier)
+	badge.setup(SphereRobotKinds.role_of(id, ""), 1.2, tier, id)
 	badge.set_state(CrewTalk.IDLE)
 	return root
 
@@ -251,6 +253,8 @@ static func machines() -> Array[Callable]:
 	out.append(func() -> Node3D: return _idle(FabricatorModel.new()))
 	if SkyDirector.current_planet_id() == "verdance":
 		out.append(bridge)
+	if not Hub.rocket_built():
+		out.append(rocket)
 	return out
 
 
@@ -281,6 +285,17 @@ static func bridge() -> Node3D:
 	b.control_bay = Rect2(0.0, 0.0, 1.0, 1.0)
 	b.ready.connect(func() -> void: b.set_fixed(true, false))
 	return b
+
+
+## The rocket as it first stands on the launch pad (HubHop.park). Nothing of it is in the world before.
+static func rocket() -> Node3D:
+	var styled: bool = GameState.flags.has("ship_style")
+	var s := ShipModel.new()
+	s.ground_lights = false
+	s.refit(ShipTiers.look())
+	if not styled:  # asking ShipStyle for the colours makes the record: not in the save of a game without a rocket
+		GameState.flags.erase("ship_style")
+	return _idle(s)
 
 
 ## A pressed bale (JunkCube), as a mesh only.

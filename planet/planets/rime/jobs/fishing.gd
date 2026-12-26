@@ -93,12 +93,10 @@ func lay_out() -> void:
 	make_room(_lake.to_global(Vector3(22.0, 0, 3.0)), 14.5)
 	make_room(_lake.to_global(Vector3(SHELF.x, 0, SHELF.y)), 4.0)
 	_build_shelf()
-	await get_tree().process_frame
-	if not is_instance_valid(_lake):
+	if not await _base_frame() or not SiteReach._alive(_lake):
 		return
 	_build_holes()
-	await get_tree().process_frame
-	if not is_instance_valid(_lake):
+	if not await _base_frame() or not SiteReach._alive(_lake):
 		return
 	_build_rod()
 	_dress()

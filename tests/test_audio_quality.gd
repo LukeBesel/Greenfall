@@ -305,7 +305,7 @@ func test_reward_sounds_keep_quiet_while_the_ending_film_plays() -> void:
 	assert_true(Audio._turn_wait.is_empty(), "no stinger from the world")
 	Audio.music_sting("first_sprout")
 	assert_eq(str(Audio._turn_wait.get("event", "")), "first_sprout", "the film's own stinger plays")
-	assert_false(Audio.film_holds("blip"), "WREN's blips stay")
+	assert_false(Audio.film_holds("speech"), "WREN's blips stay")
 	assert_false(Audio.film_holds("clink"), "the world's work sounds stay")
 	VerdanceEnding.playing = false
 	_turns_reset()

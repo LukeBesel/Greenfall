@@ -120,9 +120,11 @@ func lay_out() -> void:
 	_build_board()
 	_build_bench()
 	_build_shelf()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_sources()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_table()
 	_build_hall()
 	_dress_pot()
@@ -241,7 +243,8 @@ func _build_shelf() -> void:
 		var jar: Node3D = Props.jar(Color(str(jars[k]["tint"])))
 		spot.add_child(jar)
 		_jars.append(jar)
-		_offer("jar", spot, 1.9, func() -> String: return tr("take the jar of %s") % tr(str(jars[k]["name"])), _use_jar.bind(str(jars[k]["id"])),
+		# TRANSLATORS: %s is a standalone ingredient, e.g. dill or dried raspberries. Avoid a preposition that would change its grammatical case.
+		_offer("jar", spot, 1.9, func() -> String: return tr("take this jar of %s") % tr(str(jars[k]["name"])), _use_jar.bind(str(jars[k]["id"])),
 			func() -> bool: return rules.s.get("read", false) and "jar" not in rules.pot() and rules.hand() != Rules.LOG and not _jar_is_out(str(jars[k]["id"])))
 	_at["note"].add_child(Props.note())
 	_offer("note", _at["note"], REACH["note"], func() -> String: return tr("read the note on the shelf"), _use_note)

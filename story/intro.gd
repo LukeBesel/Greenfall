@@ -402,7 +402,7 @@ func _drop_cover() -> void:
 		c.queue_free()
 
 
-## Every line the intro says, in order: [text, speaker] ("wren" = WREN; she is the film's only
+## Every line the intro says, in order: [text, speaker] ("wren" = WREN; he is the film's only
 ## voice), plus an optional "tail": the signal breaks up on the last words (heavy glitch on that
 ## span only). Kept in one place so tests can check the subtitle timing rule against all of them.
 ## [v11film] Rewritten (owner: "make sure the entire story makes full sense and is emotional and
@@ -473,7 +473,7 @@ static func line_time(key: String) -> float:
 	var text: String = str(l[0])
 	if l.size() > 2 and str(l[2]) == "tail":
 		text = glitch_tail(text)
-	return Subtitles.total_time(text)
+	return Subtitles.total_time(text, Subtitles.hold_now())
 
 
 ## The table's shots with their real times: "d" (the length, grown where the shot's lines need
@@ -1597,7 +1597,7 @@ func _run_omen(lt: float, _u: float, _delta: float) -> void:
 		var k: float = clampf(sw / 1.4, 0.0, 1.0)
 		lumi.look_toward(v + Vector3(lerpf(-5.0, 6.0, k), 3.6, -6.0))
 		# The streak's light: a hard warm sweep over the room.
-		var flash: float = exp(-pow((sw - 0.55) / 0.3, 2.0))
+		var flash: float = exp(-pow((sw - 0.55) / 0.3, 2.0)) * (0.3 if Settings.calm_light() else 1.0)
 		_stage.env.ambient_light_color = Color(0.3, 0.36, 0.42).lerp(Color(1.0, 0.72, 0.45), 0.8 * flash)
 		_stage.env.ambient_light_energy = 0.4 + 1.3 * flash
 
@@ -2979,7 +2979,8 @@ func _impact_fx() -> void:
 	column.emitting = true
 	var flash := MeshInstance3D.new()
 	flash.mesh = ProcMesh.sphere(1.0, 20, 12)
-	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8)
+	var bright: float = 0.5 if Settings.calm_light() else 1.0
+	var fm: ShaderMaterial = SpaceStage.glow_mat(Color(1.0, 0.78, 0.5), 1.5, 0.8 * bright)
 	flash.material_override = fm
 	flash.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(flash)
@@ -2988,7 +2989,7 @@ func _impact_fx() -> void:
 	flash.scale = Vector3.ONE * 0.8
 	var light := OmniLight3D.new()
 	light.light_color = Color(1.0, 0.72, 0.42)
-	light.light_energy = 6.0
+	light.light_energy = 6.0 * bright
 	light.omni_range = 22.0
 	flash.add_child(light)
 	var tw := flash.create_tween().set_parallel(true)
@@ -3103,6 +3104,7 @@ func _build_overlay() -> void:
 	_skip.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	_skip.offset_left = -260
 	_skip.offset_top = 24
+	StoryPause.dress(_skip, 0.45)
 	root.add_child(_skip)
 	_build_battery(root)
 

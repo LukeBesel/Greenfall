@@ -8,6 +8,7 @@ extends CanvasLayer
 const TABS: Array[String] = ["treasures", "radio", "album", "nursery"]
 const TAB_NAMES: Dictionary = {"treasures": "Treasures", "radio": "CD player", "album": "Album", "nursery": "Nursery"}  # l10n
 const VIEW_SIZE := Vector2(620, 349)
+const THUMBNAILS := 12
 
 var world: Node
 var is_open: bool = false
@@ -191,10 +192,76 @@ func _rebuild() -> void:
 		"radio": _build_radio()
 		"album": _build_album()
 		"nursery": _build_nursery()
-	if _first == null:  # a page with nothing to press: its own tab has the focus
-		_first = _tab_btns[tab] if _tab_row.visible else _close_btn
+	_wire_page()
 	_focus_current.call_deferred(_first)
 	_show_focus()
+
+
+## A scrolled list can sit beside a button below the visible part of the other column.
+## Link the rows in reading order once at page build, before either column scrolls.
+func _rows(column: int) -> Array[Array]:
+	var rows: Array[Array] = []
+	if column >= _body.get_child_count():
+		return rows
+	var last: Node
+	for c: Control in _body.get_child(column).find_children("*", "Control", true, false):
+		if not (c is Button or c == _slider) or c.focus_mode != Control.FOCUS_ALL or not c.is_visible_in_tree():
+			continue
+		var parent := c.get_parent()
+		var wide := 1
+		if parent is GridContainer:
+			wide = (parent as GridContainer).columns
+		elif parent is HFlowContainer:
+			wide = parent.get_child_count()  # Left and right follow a row even when it wraps.
+		if rows.is_empty() or parent != last or rows[-1].size() >= wide:
+			rows.append([])
+		rows[-1].append(c)
+		last = parent
+	return rows
+
+
+func _wire_rows(rows: Array[Array], back: Control, left: Control, right: Control) -> void:
+	for y: int in rows.size():
+		var row: Array = rows[y]
+		for x: int in row.size():
+			var c: Control = row[x]
+			var above: Control = back if y == 0 else rows[y - 1][mini(x, rows[y - 1].size() - 1)]
+			c.focus_neighbor_top = c.get_path_to(above)
+			if y + 1 < rows.size():
+				c.focus_neighbor_bottom = c.get_path_to(rows[y + 1][mini(x, rows[y + 1].size() - 1)])
+			if c == _slider:
+				continue  # Left and right adjust the picture.
+			if x > 0 or left:
+				c.focus_neighbor_left = c.get_path_to(row[x - 1] if x > 0 else left)
+			if x + 1 < row.size() or right:
+				c.focus_neighbor_right = c.get_path_to(row[x + 1] if x + 1 < row.size() else right)
+
+
+func _wire_page() -> void:
+	var back: Control = _tab_btns[tab] if _tab_row.visible else _close_btn
+	var left := _rows(0)
+	var right := _rows(1)
+	if _first == null:
+		var choices := left if not left.is_empty() else right
+		_first = back if choices.is_empty() else choices[0][0]
+	var down: Control = back if _tab_row.visible else _first
+	_close_btn.focus_neighbor_bottom = _close_btn.get_path_to(down) if down != _close_btn else NodePath()
+	var prior: Button
+	for b: Button in _tab_btns.values():
+		if not b.is_visible_in_tree():
+			continue
+		b.focus_neighbor_top = b.get_path_to(_close_btn)
+		b.focus_neighbor_bottom = b.get_path_to(_first) if b != _first else NodePath()
+		b.focus_neighbor_left = b.get_path_to(prior) if prior else NodePath()
+		b.focus_neighbor_right = NodePath()
+		if prior:
+			prior.focus_neighbor_right = prior.get_path_to(b)
+		prior = b
+	var home: Control = null
+	if not left.is_empty():
+		home = _first if _body.get_child(0).is_ancestor_of(_first) else left[0][0]
+	_wire_rows(left, back, null, right[0][0] if not right.is_empty() else null)
+	_wire_rows(right, back, home, null)
 
 
 ## A new page is focused before its rows have their places, and its list then scrolls to a wrong one.
@@ -295,14 +362,29 @@ func _build_radio() -> void:
 
 # --- Album -------------------------------------------------------------------------------
 
+func _milestone_hint(kind: String) -> String:
+	match kind:
+		"m50": return tr("Lumi takes the “Half clean” photo when the map reaches 50%.")
+		"thriving": return tr("Bring %d%% of the land up to Thriving.") % roundi(PhotoAlbum.THRIVING_SHARE * 100.0)
+		"base5": return tr("Upgrade the base to level 5")
+	return tr("not yet")
+
+
 func _build_album() -> void:
 	var hubs: Array[int] = PhotoAlbum.districts()
 	var photos: Array = PhotoAlbum.st()["photos"]
-	if _album_hub < 0 and _album_photo < 0:
+	var oldest := maxi(0, photos.size() - THUMBNAILS)
+	if _album_photo >= 0 and (_album_photo < oldest or _album_photo >= photos.size()):
+		_album_photo = photos.size() - 1  # The previous choice rolled out of the visible grid.
+	if _album_photo < 0 and not hubs.has(_album_hub):
+		_album_hub = -1
+		_album_kind = ""
 		if hubs.has(GameState.current_hub):
 			_album_hub = GameState.current_hub
 		elif not hubs.is_empty():
 			_album_hub = hubs[0]
+		elif not photos.is_empty():
+			_album_photo = photos.size() - 1  # No base portrait yet. Start on the newest thumbnail.
 	var left: VBoxContainer = _col(250, tr("Bases"))
 	if hubs.is_empty():
 		left.add_child(_wrap(tr("Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean."), 14, UITheme.MUTED))
@@ -323,7 +405,7 @@ func _build_album() -> void:
 	grid.add_theme_constant_override("h_separation", 6)
 	grid.add_theme_constant_override("v_separation", 6)
 	left.add_child(grid)
-	for i: int in range(photos.size() - 1, maxi(-1, photos.size() - 13), -1):
+	for i: int in range(photos.size() - 1, oldest - 1, -1):
 		var p: Dictionary = photos[i]
 		var tb := Button.new()
 		tb.custom_minimum_size = Vector2(108, 61)
@@ -356,7 +438,7 @@ func _build_album() -> void:
 		else:
 			tr_.free()
 			right.add_child(_wrap(tr("No picture yet"), 15, UITheme.MUTED))
-		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(int(float(p2.get("unix", 0.0))), true), 14, UITheme.MUTED))
+		right.add_child(UITheme.label(Time.get_datetime_string_from_unix_time(L10nFmt.local_unix(float(p2.get("unix", 0.0))), true), 14, UITheme.MUTED))
 		return
 	if _album_hub < 0:
 		right.add_child(_wrap(tr("No pictures yet."), 15, UITheme.MUTED))
@@ -395,17 +477,22 @@ func _build_album() -> void:
 		var has: bool = PhotoAlbum.has_shot(_album_hub, m)
 		mb.text = PhotoAlbum.milestone_name(m) if has else "%s  ·  %s" % [PhotoAlbum.milestone_name(m), tr("not yet")]
 		mb.disabled = not has
+		mb.focus_mode = Control.FOCUS_ALL
 		mb.custom_minimum_size = Vector2(0, 36)
 		mb.add_theme_font_size_override("font_size", 14)
 		if m == _album_kind:
 			_mark(mb)
-		var mm: String = m
-		mb.pressed.connect(func() -> void:
-			_album_kind = mm
-			_rebuild())
+		if has:
+			var mm: String = m
+			mb.pressed.connect(func() -> void:
+				_album_kind = mm
+				_rebuild())
+		else:
+			# MenuNav deliberately stops at a disabled control when it can explain the lock.
+			mb.tooltip_text = _milestone_hint(m)
 		row.add_child(mb)
 	if _album_kind == "":
-		right.add_child(_wrap(tr("The \"after\" picture comes when the land round the base is half clean."), 14, UITheme.MUTED))
+		right.add_child(_wrap(_milestone_hint("m50"), 14, UITheme.MUTED))
 
 
 # --- Nursery -----------------------------------------------------------------------------
@@ -509,13 +596,13 @@ func _nursery_crew(right: VBoxContainer, fl: Fleet) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		close_panel()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	elif Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var tabs: Array[String] = open_tabs()  # [qafix] only the tabs that are there
 		var i: int = maxi(tabs.find(tab), 0)
-		_set_tab(tabs[(i + (1 if event.is_action_pressed("ui_tab_next") else tabs.size() - 1)) % tabs.size()])
+		_set_tab(tabs[(i + (1 if Settings.just_pressed(event, "ui_tab_next") else tabs.size() - 1)) % tabs.size()])
 		get_viewport().set_input_as_handled()
 
 
@@ -540,7 +627,7 @@ class BeforeAfterView extends Control:
 				draw_texture_rect(after, r, false)
 				_tag(font, after_label, Vector2(size.x - 10.0, 22.0), true)
 				return
-			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, 16, UITheme.MUTED)
+			draw_string(font, Vector2(16, size.y * 0.5), TranslationServer.translate("No picture yet"), HORIZONTAL_ALIGNMENT_LEFT, -1, ReadableUI.px(16), UITheme.MUTED)
 			return
 		if after == null:
 			draw_texture_rect(before, r, false)
@@ -558,7 +645,8 @@ class BeforeAfterView extends Control:
 	func _tag(font: Font, text: String, at: Vector2, right: bool) -> void:
 		if text == "":
 			return
-		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
+		var px: int = ReadableUI.px(13)
+		var tw: float = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		var x: float = at.x - tw - 12.0 if right else at.x
-		draw_rect(Rect2(x, at.y - 15.0, tw + 12.0, 20.0), Color(0, 0, 0, 0.55))
-		draw_string(font, Vector2(x + 6.0, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color.WHITE)
+		draw_rect(Rect2(x, at.y - px - 3.0, tw + 12.0, px + 8.0), Color(0, 0, 0, 0.55))
+		draw_string(font, Vector2(x + 6.0, at.y), text, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color.WHITE)

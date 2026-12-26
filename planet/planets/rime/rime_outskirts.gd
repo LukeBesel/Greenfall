@@ -32,6 +32,7 @@ extends Node3D
 
 const SELF_PATH := "res://planet/planets/rime/rime_outskirts.gd"
 const Land := preload("res://planet/planets/rime/rime_land.gd")
+const Trails := preload("res://planet/planets/rime/rime_trails.gd")
 const ICE_SHADER := preload("res://planet/planets/rime/rime_outskirts_ice.gdshader")
 
 const VIEW_M: float = 520.0        # props and the open ice
@@ -143,6 +144,9 @@ static func build(host: Node3D, ctx: Dictionary) -> Node3D:
 	n.name = "RimeOutskirts"
 	host.add_child(n)
 	n.call("setup", ctx)
+	var trails := Trails.new()  # marks in the loose snow behind Lumi and the robots
+	trails.setup(ctx)
+	n.add_child(trails)
 	print("[rimeout] built: %d runs between %d bases" % [(n.get("_edges") as Array).size(), (n.get("hub_dirs") as Array).size()])
 	return n
 
@@ -1889,4 +1893,6 @@ func _colliders(pos: Vector3) -> void:
 					box.size = bx[1]
 					cs.shape = box
 					cs.transform = bx[0]
+					if int(e[0]) == K_RISER and box.size.x > 1.5:
+						cs.add_to_group(&"view_wall")  # the ground box and its pipe: right behind Lumi it filled the picture
 					_body.add_child(cs)

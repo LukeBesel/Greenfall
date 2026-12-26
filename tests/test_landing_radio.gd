@@ -62,15 +62,11 @@ func _yard(away: float = 0.0) -> Radio:
 	return r
 
 
-func test_the_disc_is_one_of_our_own_songs_and_is_not_the_first_cd() -> void:
+func test_the_disc_is_the_main_theme_and_not_the_first_cd() -> void:
 	var id := Tunes.radio_disc()
-	assert_ne(id, "")
+	assert_eq(id, Tunes.main_id())
 	assert_ne(id, Tunes.first_cd_id())
-	assert_false(Tunes.is_start(id))
-	assert_false(Tunes.is_secret(id))
-	var rights: String = FileAccess.get_file_as_string("res://audio/songs/README.md")
-	assert_true(id in rights, "its source is logged")
-	assert_eq(Tunes.path(id).get_extension(), "ogg", "not one of the seven free-plan songs, which are all mp3")
+	assert_true(Treasures.cd_hidden("verdance", "old_town_at_rest"), "Old Town at Rest still waits at a base")
 
 
 func test_a_new_game_plays_just_that_song_at_the_radio() -> void:
@@ -82,12 +78,12 @@ func test_a_new_game_plays_just_that_song_at_the_radio() -> void:
 	assert_false(YardBuilds.built("radio"))
 	assert_false(YardBuilds.listed("radio", 2), "nothing to buy")
 	assert_true(Tunes.radio_disc_ready())
-	assert_false(Tunes.can_play("greenfall_main"))
+	assert_false(Tunes.can_play("clean_sweep"))
 	assert_false(Tunes.can_play(Tunes.SHUFFLE))
 	r._open_player()
 	assert_eq(Radio.playing(), id)
 	assert_eq(Tunes.radio_mode(), id)
-	assert_false(Tunes.is_found(id), "playing it does not collect it")
+	assert_false(Tunes.radio_open(), "playing it does not open the collection")
 	assert_true(Radio.play(Tunes.OFF))
 	assert_eq(Radio.playing(), "", "stopping it leaves the first CD's music free to start")
 
@@ -125,14 +121,30 @@ func test_the_player_lists_only_the_disc_before_the_first_cd() -> void:
 	picker.close()
 
 
-func test_finding_its_own_cd_is_still_a_find() -> void:
+func test_a_save_that_played_the_old_disc_gets_the_new_one() -> void:
+	GameState.flags["radio"] = {"unlocked": [], "song": "old_town_at_rest"}
+	var r := _yard()
+	assert_eq(Radio.playing(), "")
+	assert_eq(Tunes.radio_mode(), "")
+	r._open_player()
+	assert_eq(Radio.playing(), Tunes.radio_disc())
+
+
+func test_a_found_old_town_at_rest_stays_on() -> void:
+	GameState.flags["songs"] = {"found": [Tunes.first_cd_id(), "old_town_at_rest"], "first_cd": true}
+	GameState.flags["radio"] = {"unlocked": [], "song": "old_town_at_rest"}
 	_yard()
-	var id := Tunes.radio_disc()
-	GameState.flags["songs"] = {"found": [Tunes.first_cd_id()], "first_cd": true}
-	assert_false(id in Tunes.shuffle_pool())
-	assert_false(Tunes.can_play_anywhere(id))
-	assert_true(Tunes.grant(id, true))
-	assert_true(id in Tunes.shuffle_pool())
+	assert_eq(Radio.playing(), "old_town_at_rest")
+
+
+func test_the_first_cd_waits_for_five_minutes_of_play() -> void:
+	var after := float(Tunes.first_cd_cfg()["after_s"])
+	assert_between(after, 240.0, 300.0)
+	assert_false(CdFinds.first_due())
+	Tunes.st()["first_s"] = after - 1.0
+	assert_false(CdFinds.first_due())
+	Tunes.st()["first_s"] = after
+	assert_true(CdFinds.first_due())
 
 
 func test_the_first_upgrade_moves_it_and_old_saves_get_it_moved() -> void:
@@ -163,6 +175,22 @@ func test_the_random_songs_take_over_once_lumi_is_far_away() -> void:
 	GameState.flags["songs"] = {"found": [Tunes.first_cd_id()], "first_cd": true}
 	_old_deck._drive_radio({"id": "", "t": 0.0, "len": 0.0}, true, 4.0)
 	assert_eq(Radio.playing(), "")
+
+
+## A song picked at the player goes on unheard when Lumi walks off, and it kept the rewards' little tunes silent as well.
+func test_a_song_out_of_earshot_leaves_the_rewards_their_tunes() -> void:
+	Audio._duck_until_us = 0
+	Audio._duck = 0.0
+	GameState.flags["songs"] = {"found": [Tunes.first_cd_id(), "morning_shift"], "first_cd": true}
+	var r := _yard()
+	assert_true(Radio.play("morning_shift"))
+	await wait_process_frames(5)
+	assert_eq(Tunes.now_playing(), "morning_shift")
+	assert_false(Audio.can_sting(), "beside the player the song has the music")
+	(r.world as Yard).patch.global_position += Vector3(60, 0, 0)
+	await wait_process_frames(5)
+	assert_eq(Tunes.now_playing(), "morning_shift", "it waits for him")
+	assert_true(Audio.can_sting(), "60 m away it can't be heard")
 
 
 func test_other_planets_still_buy_theirs() -> void:

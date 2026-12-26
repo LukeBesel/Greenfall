@@ -108,6 +108,8 @@ var _weeds: Dictionary = {} # model id -> Array[Transform3D]
 var _cracks: Array = []     # yard cracks, Array of PackedVector2Array (world xz)
 var terraces: Array[Dictionary] = []  # shops with a sign for food or drink: tables stand here once the block is clean
 var _shops: Array = []      # {pos, out, along, width, bd}
+var canopies: Array = []    # over the shops: {at: Vector3, along: Vector3, width} (planet/bellford/street_wakes.gd)
+var neon_at: Array[Vector3] = []
 var _facades: Array = []    # {a: Vector2, b: Vector2, face: Vector2, floors: int}
 var _neon_count: int = 0
 
@@ -799,7 +801,11 @@ func _awning(base: Vector3, al: Vector3, out: Vector3, width: float, col: Color,
 		return
 	width = minf(width, exposed)
 	stripes = maxi(4, int(width / 0.32))
+	canopies.append({"at": base, "along": al, "width": width})
 	var left := Vector3(base.x, 2.95, base.z) - al * width * 0.5
+	var reach := out * depth * (0.85 if style == Canopy.MARQUEE else 1.0) + Vector3.DOWN * (0.19 if style == Canopy.MARQUEE else drop)
+	view_panel(_cur, Transform3D(Basis(-al, al.cross(reach).normalized(), reach.normalized()), left + (al * width + reach) * 0.5),
+		Vector3(width, 0.1, reach.length()))
 	if style == Canopy.MARQUEE:
 		_marquee(left, al, out, width, depth * 0.85, col)
 		return
@@ -902,7 +908,7 @@ func _painted_sign(text: String, center: Vector3, _al: Vector3, out: Vector3, wi
 	_deco.box(xf.translated_local(Vector3(0, -h * 0.5, 0.01)), Vector3(width + 0.06, 0.05, 0.07), trim)
 	var l := Label3D.new()
 	l.text = text
-	l.font = UITheme.face("bold", 2)
+	l.font = UITheme.sign_face("bold", 2)
 	l.font_size = 72
 	l.outline_size = 0
 	var ink := l.font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size)
@@ -922,6 +928,7 @@ func _painted_sign(text: String, center: Vector3, _al: Vector3, out: Vector3, wi
 ## [world3] Each sign is its own node (tubes + backing) on the district's power: dead when you
 ## land, and `hang` ones dangle off one bracket until the power comes back (StreetPower).
 func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Color, state: float, frame: bool, hang: bool = false) -> void:
+	neon_at.append(center)
 	var up := Vector3.UP
 	var right: Vector3 = up.cross(out).normalized()  # reads left-to-right for someone facing the sign
 	var s: float = h / 6.0
@@ -976,6 +983,7 @@ func _neon_sign(text: String, center: Vector3, out: Vector3, h: float, col: Colo
 	back.mesh = _deco.mesh()
 	back.material_override = _deco_mat()
 	node.add_child(back)
+	view_panel(node, xf, Vector3(bw, bh, 0.2))
 	var nm := ShaderMaterial.new()
 	nm.shader = preload("res://art/shaders/neon.gdshader")
 	nm.set_shader_parameter("energy", 5.0)
@@ -1872,6 +1880,7 @@ func _flush() -> void:
 	await BuildBudget.check("dress:flush")
 	var fabric := ShaderMaterial.new()
 	fabric.shader = preload("res://art/shaders/fabric.gdshader")
+	FloraKit.sways(fabric, "sway", 0.09)
 	if not _pennants.is_empty():
 		_mm("Bunting", _pennant_mesh(), _pennants, fabric, true)
 	var cloth_meshes: Array = [_cloth_mesh(0), _cloth_mesh(1), _cloth_mesh(2)]
@@ -1903,6 +1912,7 @@ func _flush() -> void:
 		var flag_mat := ShaderMaterial.new()
 		flag_mat.shader = preload("res://art/shaders/fabric.gdshader")
 		flag_mat.set_shader_parameter("sway", 0.16)
+		FloraKit.sways(flag_mat, "sway", 0.16)
 		_mm("Flags", _flag_mesh(), _flags, flag_mat, true)
 	for id: String in _props:
 		var items3: Array = []
@@ -2216,6 +2226,7 @@ func _prop(id: String, xf: Transform3D) -> void:
 func _label(text: String, xf: Transform3D, font: int, pixel: float, col: Color, unshaded: bool = false) -> Label3D:
 	var l := Label3D.new()
 	l.text = text
+	l.font = UITheme.sign_face("medium")
 	l.font_size = font
 	l.pixel_size = pixel
 	l.outline_size = 0
@@ -2732,7 +2743,11 @@ func _build_ruin() -> void:
 		if i < 2:  # only along the back: a wire to a front pole would hang across the view
 			var tip: Vector3 = bp + dir * 5.2 + Vector3(0, 0.15, 0)
 			_dead_wire(stand_top, tip, 0.4)
-	_dead_wire(stand_top, Vector3(stand_top.x * 0.4, 0.02, stand_top.z * 0.5), 0.2)
+	var loose := Vector3(stand_top.x * 0.4, 0.02, stand_top.z * 0.5)
+	var bulbs := int(stand_top.distance_to(loose) / 0.6)  # as many wherever it hangs: what follows keeps its place
+	if kit_yard and not start_base:  # outward here too: over the pad it hung across the first view (Tank Hill)
+		loose = Vector3(stand_top.x * 1.2, 0.02, stand_top.z * 1.2)
+	_dead_wire(stand_top, loose, 0.2, bulbs)
 	# Junk drifted onto the slab: rubble, planks, toppled drums, crates on their sides, broken pallets.
 	var h: float = CityLayout.YARD_HALF - 0.6
 	var placed: int = 0
@@ -2792,13 +2807,13 @@ func _fallen_pole(base: Vector3, dir: Vector3, h: float) -> void:
 
 
 ## A dead festoon run: sagging wire, cold bulbs, one end on the ground.
-func _dead_wire(a: Vector3, b: Vector3, sag: float) -> void:
+func _dead_wire(a: Vector3, b: Vector3, sag: float, bulbs: int = -1) -> void:
 	var len_: float = a.distance_to(b)
 	var segs: int = maxi(6, int(len_ / 1.0))
 	var wire := Color(0.08, 0.08, 0.08, STEEL)
 	for i: int in segs:
 		_deco.rod(_catenary(a, b, sag, float(i) / segs), _catenary(a, b, sag, float(i + 1) / segs), 0.008, wire)
-	var n: int = int(len_ / 0.6)
+	var n: int = bulbs if bulbs >= 0 else int(len_ / 0.6)
 	for i: int in range(1, n):
 		if _rng.randf() < 0.3:
 			continue
@@ -2830,7 +2845,7 @@ func _build_name_sign(broken: bool) -> void:
 	if broken:  # [world2] the board hangs down to the ground
 		_solid_box(Transform3D(board_xf.basis.orthonormalized(), board_xf.origin), Vector3(4.8, 1.3, 0.2))
 	else:
-		_view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
+		view_panel(_cur, board_xf, Vector3(4.8, 1.3, 0.08))
 	var bg: Color = _sign_bg.lerp(Color(0.62, 0.6, 0.55), 0.45 if broken else 0.12)
 	# [v10ui] Owner, playtest 3: the board's face "looks blotchy". The painted-board class of the
 	# deco shader flakes down to the grime texture in hand-sized patches: on a dark 4.8 m face
@@ -2976,9 +2991,10 @@ func _solid_cyl(base: Vector3, r: float, h: float) -> void:
 
 ## A board up on posts: nothing to bump into, but it stood between the camera and Lumi and filled
 ## the view (he walks past behind the yard's name sign). The follow camera comes in front of these
-## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). Not under a
+## as it does for a bus stop's panels (SphereCam._shelter_limit reads the box alone). So too for a shop's
+## awning and neon sign: with a wall behind him the view tilts up over them. Not under a
 ## body, so no physics; under `parent`, so it is hidden with its hub layer.
-func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
+static func view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> CollisionShape3D:
 	var cs := CollisionShape3D.new()
 	cs.name = "ViewPanel"
 	var box := BoxShape3D.new()
@@ -2987,6 +3003,7 @@ func _view_panel(parent: Node3D, xf: Transform3D, size: Vector3) -> void:
 	cs.transform = xf
 	cs.add_to_group(&"shelter_panel")
 	parent.add_child(cs)
+	return cs
 
 
 ## Holographic name sign: a white projector pylon pair throwing the district name in cyan.
@@ -3034,7 +3051,7 @@ func _build_holo_sign() -> void:
 	panel.material_override = pm
 	panel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	holo.add_child(panel)
-	_view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
+	view_panel(holo, Transform3D(), Vector3(w, hh, 0.05))
 	var txt: String = district.to_upper()
 	var prev: Node3D = _cur
 	_cur = holo

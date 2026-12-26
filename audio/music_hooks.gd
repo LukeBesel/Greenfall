@@ -47,7 +47,7 @@ func _on_upgrade_bought(_id: String, _lvl: int) -> void:
 func _on_robot_built(_n: String) -> void:
 	Audio.music_activity(0.15)
 	Audio.music_sting("robot_built")  # the reward (Reward sounds slider; silent under a song)
-	Audio.play("robot_start", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
+	Audio.play("robot_hello", 1.0, -7.0)  # the robot itself: a latch and a two-note boot chirp
 
 
 ## The chest's fill changed: the full-chest buzz may speak again (it sounds once per full chest;

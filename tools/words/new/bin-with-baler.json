@@ -1,0 +1,10 @@
+{
+  "Trash bin built. Press [%s] for a bale and take it to the scale.": {
+    "de": "Mülltonne gebaut. Drück [%s] für einen Ballen und bring ihn zur Waage.",
+    "es": "Contenedor construido. Pulsa [%s] para hacer una paca y llévala a la báscula.",
+    "fr": "Poubelle construite. Appuie sur [%s] pour faire une balle, puis pose-la sur la balance.",
+    "ja": "ゴミ箱ができた。[%s]でベールを作って、はかりにのせよう。",
+    "pt_BR": "Lixeira construída. Aperte [%s] para fazer um fardo e leve-o à balança.",
+    "zh_CN": "垃圾桶建好了。按 [%s] 压一个捆包，放到磅秤上。"
+  }
+}

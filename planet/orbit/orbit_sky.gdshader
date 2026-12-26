@@ -143,7 +143,7 @@ vec3 high_air(vec3 d, float elev) {
 	float t = still_night ? 0.0 : cloud_t;
 	vec3 flat_dir = normalize(d-up_dir*elev+vec3(0.0001));
 	vec3 out_light = vec3(0.0);
-	if (solar_wind.x > 0.005) {
+	if (solar_wind.x > 0.005 && rime_on < 0.5) {  // Rime has its own curtains (sky_rime.gdshaderinc)
 		vec3 p = flat_dir*2.6 + vec3(cos(solar_wind.z),sin(solar_wind.z),0.12*sin(t*0.09));
 		float fold = vnoise(p) + 0.28*vnoise(p*3.3 + 0.18*sin(0.15*t));
 		float height = elev - (0.04+0.42*fold);
@@ -292,6 +292,9 @@ void sky() {
 			*(1.0-rain)*(0.48+0.52*night_seeing());
 	}
 	col = cloud_deck(col, d, e, c1, cm, vism, vis1, lift);
+	if (!AT_CUBEMAP_PASS) {
+		col = tide_rainbow(col, d, e, s1e);  // Tidewell, after rain
+	}
 #if CURRENT_RENDERER != RENDERER_COMPATIBILITY
 	// The harbour palette and cloud rims are painted for the display.
 	// Restore contrast under linear lighting. Preserve the fog seam,

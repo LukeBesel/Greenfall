@@ -9,6 +9,7 @@ extends Node
 ##   time per frame, crew tick, engine process and physics time, memory, then what the crew did
 ##   (tiles cleaned, cubes sold), then the real save (time, sizes) and a roster digest.
 ## Phase "reload" (same --save-dir, no --fresh): Continue loads that save; boot time and roster.
+## A finished planet: --bc-done=1, and other robots: --bc-mix=scoopie,haulbug,seedling,drip (one of each to every base in turn).
 ## Run with --fixed-fps 60 so every size sees the same game time per frame. tools/big_crews/run.sh.
 
 const MIX: Array = ["scoopie", "scoopie", "scoopie", "haulbug"]
@@ -174,13 +175,29 @@ func outcome() -> Dictionary:
 		"junk": snappedf(junk, 0.01), "hauled": snappedf(hauled, 0.01), "busy": busy, "near": live.near_count()}
 
 
+## --bc-done=1: every base awake, all ground clean and grown over. Nobody has any work left.
+func _finish_planet() -> void:
+	var plan: Dictionary = GameState.orbit.get_or_add("hub_plan", {})
+	for i: int in live.hubs.size():
+		(plan.get_or_add(str(i), {}) as Dictionary)["woken"] = true
+	for c: int in live.cells.state.size():
+		if live.cells.state[c] == 0 or live.cells.junk[c] > 0.0:
+			live.cells.set_junk(c, 0.0)
+		if live.cells.state[c] != 5:
+			live.cells.set_level(c, 5)
+	live.cells.flush()
+
+
 func _bench(n: int) -> void:
 	seed(int(arg("bc-seed", "251251")))
+	if arg("bc-done", "") != "":
+		_finish_planet()
+	var kinds: Array = arg("bc-mix", ",".join(MIX)).split(",", false)
 	var k := 0
 	while live.units.size() < n:
 		var hub: int = live.hubs[k % live.hubs.size()]
 		var around := live.grid.cells_around(hub, 2)
-		live.spawn(MIX[(k / live.hubs.size()) % MIX.size()], 0, around[(k + 1) % around.size()], hub, "BC-%04d" % k)
+		live.spawn(kinds[(k / live.hubs.size()) % kinds.size()], 0, around[(k + 1) % around.size()], hub, "BC-%04d" % k)
 		k += 1
 	if arg("bc-far-work", "") != "":  # A/B: 0.25 is the old step for far cleaners
 		live.set("far_work_every", float(arg("bc-far-work", "2")))

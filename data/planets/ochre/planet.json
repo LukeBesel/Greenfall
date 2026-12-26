@@ -90,11 +90,12 @@
       "rubble_tex": "rubble",
       "clean_tex": "terrain_red_01",
       "grass_tex": "sparse_grass",
+      "wetness": 0.05,
       "dirt": [1.12, 0.86, 0.66],
       "clean": [1.1, 0.92, 0.74],
       "grass": [1.0, 1.0, 0.7]
     },
-    "junk": {"biome": "dust_dunes", "tint": [0.86, 0.6, 0.38, 0.32], "density": 1.25}
+    "junk": {"biome": "dust_dunes", "pieces": "ochre_pit", "tint": [0.86, 0.6, 0.38, 0.32], "density": 1.25}
   },
   "hub_defaults": {
     "main_path": 8,
@@ -136,7 +137,7 @@
     {"site": 5, "order": 6, "id": "truck_stop", "prefab": "toppled_excavator", "variant": "truck", "name": "Truck Stop OH-7",
      "landmark": {"name": "Haul Truck OH-7"},
      "desc": "A haul truck parked here for years with a full fuel tank. A lizard lives under it.",
-     "reason": "We need the truck's fuel for our last flight home.",
+     "reason": "Sand has piled up round the tyres. OH-7 still has fuel for home.",
      "hint": "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard.",
      "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 2}, {"do": "wake"}],
      "gift": {"parts": 300, "flag": "ochre_truck_fuel"}},
@@ -150,7 +151,7 @@
     {"site": 7, "order": 8, "id": "glass_flats", "prefab": "oasis", "variant": "glass", "name": "Sun-Glass Flats",
      "landmark": {"name": "Survey Mast"},
      "desc": "Sand melted to glass by the two suns, round the miners' survey mast.",
-     "reason": "The survey mast saw the whole mine once. Raise it and it sees all eight bases.",
+     "reason": "Glass lies in the sand. Raise the mast to survey all eight bases.",
      "hint": "Sun-Glass Flats. Wake the survey mast by the big sheet of glass.",
      "chain": [{"do": "clean", "hexes": 6}, {"do": "build", "id": "bench"}, {"do": "build", "id": "bot_bay"}, {"do": "robot", "count": 1}, {"do": "outposts", "count": 2}, {"do": "wake"}],
      "gift": {"parts": 400}}

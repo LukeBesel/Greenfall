@@ -5,11 +5,14 @@ extends RefCounted
 ##   --fx-burst=/abs/dir [--fx-burst-only=scoop,bale,sell,hex,robot] [--fx-burst-every=3]
 ## plays each moment with real key events and saves every Nth frame as <seq>_NN.png:
 ##   scoop  Lumi walks into junk with the scoop held (pieces lift, fly in, the chest fills)
+##   --fx-burst-close films the bale press near him, round from his face to the side he looks back over.
+##   Headless with --audio-capture=DIR it saves no pictures but records the same moments' sound.
 ##   bale   a nearly full chest, the bale key: the press stroke and the bale coming out
 ##   sell   the bale picked up, carried and put on the scale
 ##   hex    a hex a few pieces short of clean: the last pieces go and the hex finishes
 ##   robot  a Scoopie working next to Lumi
 ##   guide  the one guide (beam, ring, arrows) seen from 40, 18 and 6 m (add --orbit-time=T for the hour)
+##   mood   the reaction --machine-mood=ID of the bin, scale, bench or Bot Bay (story/machine_moods.gd), Lumi 3 m before it
 ## tools/fx_sheet.py makes contact sheets of the folder. Prints [fx-burst] lines.
 
 const TAG: String = "[fx-burst]"
@@ -17,6 +20,8 @@ const TAG: String = "[fx-burst]"
 static var _dir: String = ""
 static var _every: int = 3
 static var _home := Vector3.ZERO  # where Lumi stood at the start (the open yard)
+static var _silent: bool = false  # headless with --audio-capture: the same moments for their sound, no pictures
+static var _cam: Camera3D         # --fx-burst-close
 static var _cell: int = -1        # the open junk hex the moments are played in
 
 
@@ -53,10 +58,12 @@ static func _cell_pos(c: int) -> Vector3:
 
 static func run_dev(so: SliceOrbit) -> void:
 	_dir = DevHooks.get_s("fx-burst", "")
-	if _dir == "" or DisplayServer.get_name() == "headless":
+	_silent = DisplayServer.get_name() == "headless"
+	if _dir == "" or (_silent and not DevHooks.has("audio-capture")):
 		print("%s needs a rendered run and a folder" % TAG)
 		return
 	DirAccess.make_dir_recursive_absolute(_dir)
+	RenderingServer.render_loop_enabled = false  # drawn only for its bursts: far quicker without a graphics card
 	_every = maxi(1, int(DevHooks.get_f("fx-burst-every", 3.0)))
 	WalkHome._bind(so)
 	await WalkHome.tree.create_timer(6.0).timeout
@@ -83,17 +90,56 @@ static func run_dev(so: SliceOrbit) -> void:
 			"robot": await _robot()
 			"guide": await _guide()
 			"hexline": await _hexline()
+			"mood": await _mood()
 	print("%s done" % TAG)
 	WalkHome.tree.quit(0)
 
 
+static func _mood() -> void:
+	var id: String = DevHooks.get_s("machine-mood", "burp")
+	var moods := MachineMoods.live
+	moods._dev_t = INF
+	var m: Node3D = WalkHome.w.get("depot") as Node3D
+	if id in ["gnome", "duck", "spanner"]:
+		m = moods._nearest("yard_bench", 200.0)
+	elif id in ["knock", "claw"]:
+		m = BotBay.of(WalkHome.w)
+	var at: Vector3 = (m as Depot).bin_world() if m is Depot else m.global_position
+	var front: Vector3 = (m.global_position - at).normalized() if m is Depot else m.global_basis.z.normalized()
+	var side: Vector3 = front.cross(at.normalized())
+	WalkHome._stand(at + front * 3.0 + side * 1.1, at + side * 1.1)  # beside it, so that he does not hide it
+	_snap()
+	await WalkHome.tree.create_timer(1.5).timeout
+	moods.react(id, m)
+	await _grab(id, int(DevHooks.get_f("fx-burst-frames", 50.0)))
+
+
 ## Saves `n` frames (every `_every`th rendered frame) as <name>_NN.png.
 static func _grab(name: String, n: int) -> void:
+	if _silent:
+		await WalkHome.tree.create_timer(n / 30.0).timeout
+		return
+	if DevHooks.has("fx-burst-close"):
+		_cam = Camera3D.new()
+		_cam.fov = 30.0
+		WalkHome.p.add_child(_cam)
+		_cam.current = true
+		(WalkHome.w.get("hud") as CanvasLayer).visible = false
+	RenderingServer.render_loop_enabled = true
 	for i: int in n:
+		if _cam:
+			for label: Node in WalkHome.tree.root.find_children("*", "Label3D", true, false):  # floating hints, not signs
+				if (label as Label3D).billboard != BaseMaterial3D.BILLBOARD_DISABLED:
+					(label as Label3D).visible = false
+			# In front of him, and round to the side he looks back over once the bale is out.
+			var yaw := lerpf(-0.2, 1.35, smoothstep(1.2, 1.9, i / 30.0))
+			_cam.transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.62, 0) + Basis(Vector3.UP, yaw) * Vector3(0, 0.45, -3.3))
+			_cam.transform = _cam.transform.looking_at(Vector3(0, 0.6, 0.1))
 		for k: int in _every:
 			await RenderingServer.frame_post_draw
 		var img: Image = WalkHome.tree.root.get_texture().get_image()
 		img.save_png("%s/%s_%02d.png" % [_dir, name, i])
+	RenderingServer.render_loop_enabled = false
 
 
 ## The junk hex nearest Lumi that still has liftable pieces; -1 if none.
@@ -181,7 +227,17 @@ static func _bale() -> void:
 	WalkHome._send("cube", true)
 	await WalkHome._frames(3)
 	WalkHome._send("cube", false)
-	await _grab("bale", 30)
+	print("%s bale: %.3f s into the press, %.3f s into the sound" % [TAG, Patch.CUBE_TIME - p._cubing, _sound_s()])
+	await _grab("bale", int(DevHooks.get_f("fx-burst-frames", 30.0)))
+
+
+## How far a --audio-capture recording has got.
+static func _sound_s() -> float:
+	for n: Node in Audio.get_children():
+		if n.has_method("_drain") and "_data" in n:
+			n.call("_drain")
+			return ((n.get("_data") as Dictionary)["master"] as PackedByteArray).size() / 4.0 / AudioServer.get_mix_rate()
+	return 0.0
 
 
 static func _sell() -> void:

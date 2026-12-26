@@ -1,0 +1,19 @@
+{
+  "_doc": "The big wind (wind_run.gd): a storm is coming. sites: the islands made ready, in no fixed order; open: how open to the wind an island lies, 0 sheltered to 2 wide open (the chart says so, and a gust comes more often there); work: what is done there, one after another (rope: tie a thing down, one unit each; shutters: latch them; flame: carry the flame from lamp to lamp; chair: bring Grandad's chair in). The units of an island add up to `units`, the target of its card step in route.json. near/far: metres from the pad between which the work is laid out, room: metres of free ground round it, gap: metres between two lamps. level: the storm's strength from the warning on and what every island made ready adds.",
+  "units": 6,
+  "sites": [
+    {"site": 1, "open": 1, "work": [{"do": "rope", "what": "boat", "n": 2}, {"do": "flame", "n": 4}]},
+    {"site": 3, "open": 2, "work": [{"do": "rope", "what": "hopper", "n": 2}, {"do": "shutters", "n": 4}]},
+    {"site": 5, "open": 2, "work": [{"do": "flame", "n": 6}]},
+    {"site": 6, "open": 1, "work": [{"do": "chair", "n": 1}, {"do": "shutters", "n": 5}]},
+    {"site": 7, "open": 0, "work": [{"do": "rope", "what": "freight", "n": 2}, {"do": "flame", "n": 2}, {"do": "shutters", "n": 2}]}
+  ],
+  "near": 22.0,
+  "far": 120.0,
+  "room": {"rope": 6.0, "shutters": 6.5, "chair": 5.0, "flame": 2.5},
+  "gap": 15.0,
+  "level": {"warn": 0.12, "each": 0.11},
+  "board_m": 5.5,
+  "home_m": 340.0,
+  "use_m": 2.8
+}

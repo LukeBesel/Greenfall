@@ -26,6 +26,7 @@ var graph: Object
 var dir := Vector3.UP
 var heading := Vector3.FORWARD
 var speed: float = 3.2
+var charge: float = 1.0  # on top of it, after a Recharge Pad (automation/outposts.gd charge_mult)
 var turn_rate: float = 3.5
 var body_radius: float = 0.7
 var hover: float = 0.0
@@ -55,6 +56,18 @@ var _dodge_t: float = 0.0
 var _wall_o := Vector3.ZERO
 var _wall_radius := 0.0
 var _wall_s: float = 0.0
+## Its drawn body (BotHull) and what it did with it: how long something has held it, and for how long still
+## it may pass through things because there was no way round.
+var kind: String = ""
+var hull: Array = []
+var held_t: float = 0.0
+var _held_at := Vector3.ZERO
+var was_held := false
+var free_t: float = 0.0
+var free_all := false  # through walls too
+var _freed_t: float = 0.0
+var moved_from := Vector3.ZERO
+var _lumi_near := false
 ## [v6crew] Turn on the spot at this rate (rad/s) while standing (a new robot looking around).
 var look_turn: float = 0.0
 
@@ -64,12 +77,14 @@ func setup(p_surface: SphereSurface, p_dir: Vector3, p_heading: Vector3 = Vector
 	dir = p_dir.normalized()
 	heading = SphereMath.tangent_dir(p_heading if p_heading != Vector3.ZERO else SphereMath.any_perpendicular(dir), dir)
 	_normal = surface.ground_normal(dir)
+	_asked_dir = Vector3.ZERO  # another surface may lie elsewhere under the same direction
 	_apply_transform(0.0)
 
 
 ## Builds a RobotVisual of `type_id` as the body (optional; tests run without visuals).
-func add_visual(type_id: String, look: String = "salvage") -> void:
+func add_visual(type_id: String, look: String = "salvage", worker_id: String = "") -> void:
 	var rv := RobotVisual.new()
+	rv.worker_id = worker_id
 	add_child(rv)
 	rv.build(type_id, look)
 	visual = rv
@@ -158,23 +173,34 @@ func step(delta: float) -> void:
 			if not path.is_empty() and d_m < 6.0:
 				aim = SphereMath.slerp_safe(goal, path[0], clampf(1.0 - d_m / 6.0, 0.0, 1.0) * 0.5)
 			desired = SphereSteer.seek(dir, aim, heading)
-			spd = speed * (SphereSteer.arrive(d_m, stop_m, 2.0) if path.is_empty() else 1.0)
+			spd = speed * charge * (SphereSteer.arrive(d_m, stop_m, 2.0) if path.is_empty() else 1.0)
 			if path.is_empty():
 				# The turning circle (speed / turn_rate) must fit in the gap left, or a fast robot (a
 				# Haul Bug with its speed upgrades) circles a goal beside it and never gets there.
 				spd = minf(spd, maxf(turn_rate * d_m * 0.5, 0.3))
+	var round_me: Array[SphereBot] = []
+	_lumi_near = false
 	if swarm:
-		var near: Array = swarm.neighbors(self, 8.0)
+		# [perf] Who is near is looked up once: their places for the spacing, themselves for the dodge.
+		round_me = swarm.neighbor_bots(self, 8.0)
+		var near: Array[Vector3] = []
+		for nb: SphereBot in round_me:
+			near.append(nb.dir)
 		var sep: Vector3 = SphereSteer.separation(dir, near, body_radius * 2.6, surface.radius)
 		# Other bots ahead are steered around like obstacles (both keep right on a head-on).
 		var obs: Array = swarm.obstacles_round(self, SphereSwarm.NEARBY_M) if avoid_static else []
+		if avoid_static and not swarm.heaps.is_empty() and has_goal():
+			obs = obs + _heaps_ahead()
 		# [orbC] Bots driving the same way (a convoy) only keep their spacing; dodging them made
 		# both weave side to side. Oncoming and parked bots are still steered round.
 		var bots: Array = []
-		for nb: SphereBot in swarm.neighbor_bots(self, 8.0):
+		for nb: SphereBot in round_me:
 			if nb.moving_speed > 0.3 and nb.heading.dot(heading) > 0.6:
 				continue
 			bots.append([nb.dir, body_radius])
+		_lumi_near = not hull.is_empty() and BotHull.meets_lumi(self)
+		if _lumi_near:
+			bots.append(swarm.lumi)
 		# [v6crew] Passing a robot or a prop: pick a side once and keep it for DODGE_HOLD_S, so a Haul
 		# Bug driving past a working Scoopie or a bin by the Depot doesn't swing left-right-left as
 		# the centres line up. Use one side for overlapping pieces of the same wall so their pushes
@@ -240,12 +266,17 @@ func step(delta: float) -> void:
 	# Slow down while turning hard so bots carve instead of sliding sideways.
 	var align: float = clampf(heading.dot(SphereMath.tangent_dir(desired, dir, heading)), 0.0, 1.0)
 	spd *= lerpf(0.35, 1.0, align)
+	if spd > 0.0 and _lumi_near:
+		spd *= _room_for_lumi()
 	moving_speed = lerpf(moving_speed, spd, SphereMath.damp(6.0, delta))
+	moved_from = dir
 	if moving_speed > 0.001:
 		var adv: Array = SphereMath.advance(dir, heading, moving_speed * delta / surface.radius)
 		dir = adv[0]
 		heading = SphereMath.tangent_dir(adv[1], dir, heading)
 		_keep_out()
+	if swarm != null and not hull.is_empty():
+		_keep_apart(round_me, delta)
 	if working and _target_cell >= 0 and graph:
 		var left: float = float(graph.call("junk_left", _target_cell)) - work_rate * delta
 		if SphereCells.clean_left(left):  # [v2feel] the shared clean rule: the last 5% sweeps away
@@ -267,17 +298,68 @@ func step(delta: float) -> void:
 func _follow_span(distance: float, delta: float) -> void:
 	if distance > 0.001:
 		heading = SphereMath.heading_to(dir, goal, heading)
-	moving_speed = speed
-	if distance <= speed * delta:
+	moving_speed = speed * charge
+	if distance <= moving_speed * delta:
 		dir = goal
 		goal = path.pop_front() if not path.is_empty() else Vector3.ZERO
 	else:
-		dir = SphereMath.advance(dir, heading, speed * delta / surface.radius)[0]
+		dir = SphereMath.advance(dir, heading, moving_speed * delta / surface.radius)[0]
 	heading = SphereMath.tangent_dir(heading, dir)
 	_desired_s = heading
 	_apply_transform(delta)
 	if visual and visual.has_method("animate"):
 		visual.call("animate", moving_speed, working, delta)
+
+
+## The trash heaps near it, but not the one its goal lies in (a piece to take, a bale at its foot).
+var _heaps: Array = []
+var _heaps_src: Array = []
+var _heaps_at := Vector3.ZERO
+var _heaps_goal := Vector3.ZERO
+
+
+func _heaps_ahead() -> Array:
+	if not is_same(_heaps_src, swarm.heaps) or goal != _heaps_goal or _heaps_at.distance_to(dir) * surface.radius > 4.0:
+		_heaps_src = swarm.heaps
+		_heaps_at = dir
+		_heaps_goal = goal
+		_heaps = []
+		for h: Array in _heaps_src:
+			var wide: float = float(h[1]) / surface.radius
+			if dir.distance_to(h[0]) < wide + 13.0 / surface.radius and goal.distance_to(h[0]) > wide + body_radius / surface.radius:
+				_heaps.append(h)
+	return _heaps
+
+
+## Slower the nearer Lumi stands before it, down to a standstill at arm's length.
+const BRAKE_M: float = 1.6
+
+
+func _room_for_lumi() -> float:
+	var to: Vector3 = SphereMath.tangent((swarm.lumi[0] as Vector3) - dir, dir) * surface.radius
+	var ahead: float = to.dot(heading)
+	if ahead <= 0.0 or (to - heading * ahead).length() > float(hull[0]) + float(swarm.lumi[1]):
+		return 1.0
+	return clampf((ahead - float(hull[1]) - float(swarm.lumi[1])) / BRAKE_M, 0.12, 1.0)
+
+
+## Its body stays out of solid things, the other robots and Lumi (BotHull). One that is held by a thing
+## for good, with somewhere to go, may pass it for a moment: the crew's routes know no single crate.
+func _keep_apart(round_me: Array[SphereBot], delta: float) -> void:
+	free_t = maxf(0.0, free_t - delta)
+	_freed_t = maxf(0.0, _freed_t - delta)
+	var held := BotHull.settle(self, round_me, _lumi_near, dir.distance_to(moved_from) * surface.radius, delta)
+	# Held: something touches it and it stays within half a metre.
+	if not has_goal() or _held_at.distance_to(dir) * surface.radius > 0.5:
+		_held_at = dir
+		held_t = 0.0
+	elif held:
+		held_t += delta
+		if held_t > BotHull.HELD_S and not working:  # at work it reaches over (SphereCrew.HELD_REACH_M)
+			free_all = _freed_t > 0.0
+			_freed_t = 0.0 if free_all else BotHull.HELD_S + BotHull.FREE_S + 1.5
+			held_t = 0.0
+			free_t = BotHull.FREE_S
 
 
 ## A robot never ends a step inside a building's circle. Steering only leans away from walls, and
@@ -326,15 +408,28 @@ func _on_arrived() -> void:
 		working = true
 
 
+## [perf] The ground under the spot this robot asked about last. Most of a crew cleans, loads or
+## waits on the spot, and asked for four heights of the same place in every frame. The planet's
+## ground never changes once it is built.
+var _asked_dir := Vector3.ZERO
+var _asked_fn: Callable
+var _asked_at := Vector3.ZERO
+var _asked_n := Vector3.UP
+
+
 func _apply_transform(delta: float) -> void:
 	if crossing != null and crossing.on_deck(dir):
 		_normal = dir
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(dir, heading), crossing.ground(dir) + dir * hover)
 		return
-	var n: Vector3 = surface.ground_normal(dir)
-	_normal = n if delta <= 0.0 else SphereMath.slerp_safe(_normal, n, SphereMath.damp(8.0, delta))
+	if dir != _asked_dir or surface.height_fn != _asked_fn:
+		_asked_dir = dir
+		_asked_fn = surface.height_fn
+		_asked_at = surface.ground(dir)
+		_asked_n = surface.normal_at(dir, _asked_at)
+	_normal = _asked_n if delta <= 0.0 else SphereMath.slerp_safe(_normal, _asked_n, SphereMath.damp(8.0, delta))
 	var up_v: Vector3 = SphereMath.slerp_safe(dir, _normal, tilt)
-	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), surface.ground(dir) + dir * hover)
+	global_transform = Transform3D(SphereMath.basis_from_up_fwd(up_v, heading), _asked_at + dir * hover)
 
 
 ## Compact state for far-away simulation (SphereCrewSim) or saving.

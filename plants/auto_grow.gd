@@ -73,23 +73,43 @@ static func clean_share(field: HexField, hid: int) -> float:
 	return float(clean) / float(land) if land > 0 else 0.0
 
 
+static func soil_fill() -> float:
+	return clampf(float(cfg().get("max_fill", 0.9)), 0.0, 1.0)
+
+
 ## One automatic step over the clean hexes `hexes` (ids): each may sprout one plant. Returns the
 ## number sown. `rng01` is a Callable() -> float in 0..1 (tests pass a fixed one).
-static func sow_step(garden: Garden, hexes: Array, dt: float, rng01: Callable = Callable()) -> int:
+## With a sparse schedule, gaps[i] counts resting turns before live hex i.
+static func sow_step(garden: Garden, hexes: Array, dt: float, rng01: Callable = Callable(), gaps: PackedInt32Array = PackedInt32Array()) -> int:
 	if garden == null or garden.world == null:
 		return 0
 	var field: HexField = garden.world.field
 	var sow_s: float = maxf(float(cfg().get("sow_s", 40.0)), 0.1)
-	var max_fill: float = clampf(float(cfg().get("max_fill", 0.9)), 0.0, 1.0)
+	var max_fill: float = soil_fill()
 	var n: int = 0
 	var research: float = maxf(Economy.stat("plant_growth"), 0.1)
-	for v: Variant in hexes:
-		var hid: int = int(v)
+	# A fully clean neighbourhood keeps its top speed until Garden sees a change there.
+	var top: float = (1.0 + float(cfg().get("neighbour_boost", 2.0))) * float(cfg().get("growth", 1.0))
+	var ringed: Dictionary = garden.ringed if garden.sparse and field is SphereField else {}
+	for i: int in hexes.size():
+		# A full cell still used one roll here. Keep the next plant's
+		# chance, slot and species on the same random draws as before.
+		if not gaps.is_empty():
+			for _unused: int in gaps[i]:
+				randf()
+		var hid := int(hexes[i])
 		if hid < 0 or hid >= field.hex_count() or not field.is_clean(hid) or field.is_water(hid) or field.hex_hub[hid] != 0:
 			continue
-		var r: float = rate(field, hid)
+		var r: float = top
+		if not ringed.has(hid):
+			r = rate(field, hid)
+			if r == top:
+				ringed[hid] = true
 		garden.auto_rate[hid] = r
 		var roll: float = float(rng01.call()) if rng01.is_valid() else randf()
+		if garden._full.has(hid):
+			garden._rest(hid, true)  # this turn was for the new rate only
+			continue
 		if roll >= dt * r * research / sow_s:
 			continue
 		if garden.sow_auto(hid, max_fill):

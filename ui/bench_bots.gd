@@ -372,6 +372,7 @@ static func _assembly_row(item: Dictionary, fleet: SphereFleet, bay: BotBay, rid
 		item.state = "busy"
 		item.tag = _tr("%ds") % left if left else model
 		item.action = ""
+		item.reason = item.desc
 		item.erase("act")
 
 
@@ -648,7 +649,7 @@ class Deliveries extends VBoxContainer:
 		_wire()
 
 	func _back(event: InputEvent, row: Delivery) -> void:
-		if is_instance_valid(_last_action) and (event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")):
+		if is_instance_valid(_last_action) and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 			row.accept_event()
 			_last_action.grab_focus()
 

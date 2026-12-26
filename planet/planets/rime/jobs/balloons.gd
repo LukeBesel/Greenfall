@@ -101,8 +101,7 @@ func plan() -> Array:
 					best = points
 					best_cost = cost
 			if not on_stage():
-				await get_tree().process_frame
-				if not is_inside_tree():
+				if not await _base_frame():
 					return []
 		if best.is_empty():
 			push_warning("[balloons] flight %d has no way" % k)
@@ -281,9 +280,12 @@ func _dress_ways() -> void:
 			var at: Vector3 = _on(line, float(stop[0]) * metres)
 			make_room(at, 5.0)
 			if str(stop[1]) == "look":
+				var foot: Vector3 = landmark_foot()
+				if foot == Vector3.ZERO:
+					return
 				_bench = Props.bench()
 				add_child(_bench)
-				_bench.global_transform = stand(at, landmark_foot())
+				_bench.global_transform = stand(at, foot)
 				_usable_at(_bench, Vector3(0, 0, 0.9), 2.4, "look", _look_out)
 			else:
 				var pole: Node3D = Props.pole(_poles.size())
@@ -305,8 +307,7 @@ func _sweep() -> void:
 		for i: int in range(0, line.size(), 2):
 			if line[i].distance_to(base().global_position) > 25.0:
 				make_room(line[i], 5.0 if i > line.size() - 10 else 3.4)
-				await get_tree().process_frame
-				if not is_inside_tree():
+				if not await _base_frame():
 					return
 
 
@@ -911,8 +912,11 @@ func _show_view(delta: float) -> void:
 	var cam: SphereCam = _cam()
 	if cam == null or _own_view:
 		return
+	var foot: Vector3 = landmark_foot()
+	if foot == Vector3.ZERO:
+		return
 	var up: Vector3 = lumi().global_position.normalized()
-	var want: Vector3 = (landmark_foot() - lumi().global_position).slide(up)
+	var want: Vector3 = (foot - lumi().global_position).slide(up)
 	cam.add_yaw((-cam.view_frame().z).slide(up).signed_angle_to(want, up) * minf(delta * 1.3, 1.0))
 
 

@@ -39,7 +39,7 @@
           "kind": "seed_tin",
           "reveal": "clean",
           "name": "Gran's Seed Tin",
-          "note": "Runner beans from Gran's garden. Plant them after it rains.",
+          "note": "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two.",
           "hint": "Under the trash somewhere in Garden Row."
         },
         {
@@ -57,7 +57,7 @@
           "kind": "hand_radio",
           "reveal": "clean",
           "name": "Hand Radio",
-          "note": "Channel 4 is ours. Say \"over\" when you stop talking.",
+          "note": "I told Dad all about school on channel 4. Then I remembered the orange button.",
           "hint": "Under the trash somewhere in Signal Heights."
         },
         {
@@ -89,7 +89,7 @@
       "cd_max_m": 90.0,
       "set": {
         "title": "Last shift",
-        "body": "We dug the first pit here. Then the second, then the ninth. They told us the mirrors would make enough glass for a city. Mostly they made money.\n\nIf anyone comes after us, the shift board is by the north ramp. Every tag on it went home. I checked.\n\nSam, B shift",
+        "body": "We dug nine pits. They said the mirrors would make enough glass for a city. Mostly they made money.\n\nPlease leave the shift board by the north ramp. Every tag came off it. I checked. I'd like to see it empty again.\n\nSam, B shift",
         "done": "Sam's things are on the shelf. His tag came home too."
       },
       "treasures": [
@@ -135,7 +135,7 @@
       "cd_max_m": 90.0,
       "set": {
         "title": "Leave the radio on",
-        "body": "The last boat went this morning. I said I'd stay a while and keep the radio going, so anyone looking for us knows where to come.\n\nWe planted mangroves along the north quay. They hold the mud when the tide comes in.\n\nIf you can hear this, the islands are still here.\n\nRuth, Tidewell Light",
+        "body": "The last boat left this morning. I stayed to tell anyone looking for us where to come.\n\nWe're growing mangroves on the north quay to hold the mud. I can hear the radio from there.\n\nIf I don't answer, call again. It takes a while to pull my boots free.\n\nRuth, Tidewell Light",
         "done": "Ruth's things are safe. Her radio is still calling."
       },
       "treasures": [
@@ -147,7 +147,7 @@
           "max_m": 48.0,
           "name": "Keeper's Log",
           "note": "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.",
-          "hint": "Under the trash near Tidewell's first base."
+          "hint": "Clear the trash at Saltpan Landing. Ruth left her log open."
         },
         {
           "id": "oil_can",
@@ -157,7 +157,7 @@
           "max_m": 60.0,
           "name": "Lamp Oil Can",
           "note": "The lamp takes a can a week. Two in a storm.",
-          "hint": "Under the trash at Tidewell's second base."
+          "hint": "Search under the trash at North Quay for a red oil can with a long spout."
         },
         {
           "id": "headset",
@@ -167,7 +167,7 @@
           "max_m": 60.0,
           "name": "Radio Headset",
           "note": "Channel 9, every hour on the hour. Somebody might be listening.",
-          "hint": "Under the trash at Tidewell's third base."
+          "hint": "Ruth listened on channel 9. Look for her headset under the trash at Corran Rig."
         }
       ]
     },
@@ -181,7 +181,7 @@
       "cd_max_m": 90.0,
       "set": {
         "title": "Where the heat went",
-        "body": "We drilled for the heat, piped it up and sent it off on the ships. Every year the lakes got colder. The office said that was expected.\n\nI kept the readings in the hut by the hot springs, in case somebody wants to know what it used to be like.\n\nTomas",
+        "body": "We piped heat up from the rock and shipped it out. Each year the lakes got colder. The office expected that.\n\nMy readings are in the hut by the hot springs. Please add today's temperature below mine. I left you a line.\n\nTomas",
         "done": "Tomas's things are on the shelf, with room for a mitten."
       },
       "treasures": [
@@ -227,7 +227,7 @@
       "cd_max_m": 90.0,
       "set": {
         "title": "To whoever cleans up",
-        "body": "I worked in Accounts for thirty-one years. I added up four worlds, and every year the numbers were good, so nobody asked what was under them.\n\nI'm asking now. I'm sorry it's late.\n\nThe counting robot downstairs doesn't know the company closed. Please tell him he can stop.\n\nEdwin Marsh",
+        "body": "I kept the books for four worlds. For thirty-one years I got the totals right. I never asked what went into them.\n\nThe counting robot downstairs is still at work. He doesn't know the company closed.\n\nPlease tell him he can stop. He'll want my signature.\n\nEdwin Marsh",
         "done": "Edwin's things are safe. The counting can stop."
       },
       "treasures": [
@@ -248,7 +248,7 @@
           "max_m": 90.0,
           "reveal": "clean",
           "name": "Adding Machine Roll",
-          "note": "Every world, added up. The total was always good.",
+          "note": "Four worlds, one neat line under the figures. It took me thirty-one years to look past it.",
           "hint": "Under the trash at Coilworks on Anvil."
         },
         {

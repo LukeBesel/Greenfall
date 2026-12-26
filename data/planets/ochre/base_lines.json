@@ -1,0 +1,38 @@
+{
+ "_doc": "What Juno says on the first visit to each base of Ochre, by site number: bin = nothing is built yet, clear = the hexes round the landmark, wake = the landmark can be woken (after the base's own job, if it has one). A missing one keeps the general line (systems/glim/base_lines.gd). English; tr() at display.",
+ "1": {
+  "bin": "The digger lay down for a rest and stayed. We start with the trash bin.",
+  "clear": "Clear the hexes round the Bucket Wheel. It hasn't turned since the last shift.",
+  "wake": "The Bucket Wheel is ready. Wake it, and then we both take a step back."
+ },
+ "2": {
+  "bin": "Somebody built a glass house for a spring. Let's build it a trash bin.",
+  "clear": "Clear the hexes round the Spring Dome. Water doesn't like climbing over trash.",
+  "wake": "The Spring Dome is ready. Ochre has been thirsty for a long time."
+ },
+ "3": {
+  "bin": "These steps were cut for diggers, not for us. Trash bin first, down here.",
+  "clear": "Clear the hexes round the Wind Pump. Hold on to the light pieces.",
+  "wake": "The Wind Pump is ready, and the wind never left. Let's introduce them."
+ },
+ "4": {
+  "bin": "All the mirrors are looking down. Let's give them a bin to look at.",
+  "clear": "Clear the hexes round the Sun Mirrors. They can't shine through all this.",
+  "wake": "The Sun Mirrors are ready. Two suns at once, so don't look straight in."
+ },
+ "5": {
+  "bin": "A truck, a diner and no customers. We'll open with a trash bin.",
+  "clear": "Clear the hexes round Haul Truck OH-7. There are very small tracks by his bumper.",
+  "wake": "Let's wake Haul Truck OH-7. That was a very long lunch break."
+ },
+ "6": {
+  "bin": "I'm covered in black sand already. Time for a trash bin.",
+  "clear": "Clear the hexes round the Smelter Stack. Its top is lying down here with us.",
+  "wake": "The Smelter Stack is ready. It only ever wanted to make glass."
+ },
+ "7": {
+  "bin": "Set the bin down gently, Lumi. We're standing on glass.",
+  "clear": "Clear the hexes round the Survey Mast. It has bent down to look at something.",
+  "wake": "The Survey Mast is ready. Time to stand up straight again."
+ }
+}

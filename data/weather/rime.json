@@ -1,0 +1,307 @@
+{
+ "_doc": "Rime's own weather (planet/weather/planet_weather.gd, docs/WEATHER.md). Dirty: cold fog banks and snow blown along the ground. Healed: ice crystals in still air by day, a wide aurora at night (planet/orbit/sky_rime.gdshaderinc rime_curtains).",
+ "first_rest": 55,
+ "rests": [
+  80,
+  190
+ ],
+ "layers": {
+  "banks": {
+   "kind": "veil",
+   "count": 40,
+   "box": [
+    38,
+    0.8,
+    38
+   ],
+   "card": [
+    27,
+    3.0
+   ],
+   "ribbon": 0,
+   "clear_m": 6,
+   "drift": [
+    0.5,
+    0,
+    0.2
+   ],
+   "alpha": 0.6,
+   "alpha_clean": 0.38,
+   "color": [
+    0.7,
+    0.83,
+    1.0
+   ],
+   "color_clean": [
+    0.82,
+    0.93,
+    1.08
+   ],
+   "glint": 0.3
+  },
+  "streamers": {
+   "kind": "veil",
+   "count": 40,
+   "box": [
+    30,
+    0.2,
+    30
+   ],
+   "card": [
+    15,
+    1.0
+   ],
+   "ribbon": 1,
+   "clear_m": 5,
+   "drift": [
+    4.2,
+    0,
+    0.9
+   ],
+   "alpha": 0.6,
+   "alpha_clean": 0.4,
+   "color": [
+    1.05,
+    1.1,
+    1.16
+   ],
+   "glint": 0.5,
+   "low_sun": [0.85, 0.6]
+  },
+  "grains": {
+   "kind": "drift",
+   "count": 850,
+   "box": [
+    11,
+    1.7,
+    11
+   ],
+   "size": 0.017,
+   "stretch": 0.01,
+   "sway": 0.18,
+   "drift": [
+    4.6,
+    -0.12,
+    0.9
+   ],
+   "alpha": 0.9,
+   "alpha_clean": 0.55,
+   "color": [
+    2.2,
+    2.3,
+    2.4
+   ],
+   "color_b": [
+    0.8,
+    0.92,
+    1.15
+   ],
+   "glint": 0.6
+  },
+  "crystals": {
+   "kind": "drift",
+   "count": 850,
+   "box": [
+    7,
+    3.2,
+    7
+   ],
+   "size": 0.034,
+   "sway": 0.35,
+   "sway_speed": 0.35,
+   "drift": [
+    0.1,
+    -0.07,
+    0.05
+   ],
+   "alpha": 1.0,
+   "color": [
+    2.6,
+    2.6,
+    2.5
+   ],
+   "color_b": [
+    0.8,
+    1.1,
+    1.7
+   ],
+   "glow": 1.0,
+   "glow_day": 1.0,
+   "glow_color": [
+    0.5,
+    0.5,
+    0.45
+   ],
+   "glint": 2.5
+  },
+  "frost": {
+   "kind": "drift",
+   "count": 260,
+   "box": [
+    8,
+    3.5,
+    8
+   ],
+   "size": 0.024,
+   "sway": 0.3,
+   "sway_speed": 0.3,
+   "drift": [
+    0.08,
+    -0.06,
+    0.03
+   ],
+   "alpha": 0.8,
+   "color": [
+    0.8,
+    1.0,
+    0.95
+   ],
+   "color_b": [
+    0.8,
+    0.85,
+    1.0
+   ],
+   "glow": 0.35,
+   "glow_color": [
+    0.5,
+    1.0,
+    0.8
+   ]
+  }
+ },
+ "spells": [
+  {
+   "id": "ice_fog",
+   "when": "any",
+   "weight": 3,
+   "weight_clean": 0.4,
+   "amount": 1.0,
+   "amount_clean": 0.6,
+   "lasts": [
+    120,
+    220
+   ],
+   "layers": {
+    "banks": 1.0
+   },
+   "air": {
+    "fog": [
+     0.72,
+     0.82,
+     0.92
+    ],
+    "fog_clean": [
+     0.8,
+     0.9,
+     1.0
+    ],
+    "fog_mix": 0.5,
+    "fog_mult": 2.0,
+    "fog_mult_clean": 1.25,
+    "sun": 0.85,
+    "sun_clean": 0.95
+   },
+   "wind": 0.7,
+   "lamps": 1.45
+  },
+  {
+   "id": "blowing_snow", "leaves": "snow",
+   "when": "any",
+   "weight": 2.5,
+   "weight_clean": 0.8,
+   "amount": 1.0,
+   "amount_clean": 0.6,
+   "lasts": [
+    110,
+    200
+   ],
+   "layers": {
+    "streamers": 1.0,
+    "grains": 1.0
+   },
+   "air": {
+    "fog": [
+     0.8,
+     0.88,
+     0.96
+    ],
+    "fog_mix": 0.35,
+    "fog_mult": 1.5,
+    "fog_mult_clean": 1.1,
+    "sun": 0.95
+   },
+   "wind": 1.4,
+   "lamps": 1.15
+  },
+  {
+   "id": "diamond_dust", "lovely": true,
+   "when": "day",
+   "weight": 0,
+   "weight_clean": 3,
+   "amount": 0.6,
+   "amount_clean": 1.0,
+   "lasts": [
+    150,
+    260
+   ],
+   "layers": {
+    "crystals": 1.0
+   },
+   "air": {
+    "sun": 1.03
+   },
+   "sky": {
+    "rime_halo": 0.75
+   },
+   "wind": 0.7
+  },
+  {
+   "id": "diamond_dusk", "lovely": true,
+   "when": "low_sun",
+   "weight": 0,
+   "weight_clean": 4,
+   "amount": 0.6,
+   "amount_clean": 1.0,
+   "lasts": [
+    140,
+    240
+   ],
+   "layers": {
+    "crystals": 1.0,
+    "banks": 0.4
+   },
+   "sky": {
+    "rime_halo": 0.5
+   },
+   "wind": 0.7
+  },
+  {
+   "id": "aurora_night", "lovely": true,
+   "when": "night",
+   "with_rain": true,
+   "weight": 0.6,
+   "weight_clean": 6,
+   "amount": 0.25,
+   "amount_clean": 1.0,
+   "lasts": [
+    200,
+    340
+   ],
+   "layers": {
+    "frost": 1.0
+   },
+   "air": {
+    "ambient": 1.1,
+    "ambient_tint": [
+     0.82,
+     1.07,
+     1.02
+    ]
+   },
+   "sky": {
+    "rime_aurora": 2.0
+   },
+   "wind": 0.8
+  }
+ ]
+}

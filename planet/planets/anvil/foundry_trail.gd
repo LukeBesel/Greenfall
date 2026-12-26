@@ -1,8 +1,9 @@
 extends Node3D
-## The work of Anvil's two late chapters on the card (route.json steps with "trail"): "rail" is Engine
-## Nine (engine_nine.gd), "cast" is the home light (home_light.gd). The game knows one node that
-## answers for such steps (story/planet_steps.gd, group "planet_trail"); this one hands each step on
-## to its chapter. Both chapters use the one seat (machine_seat.gd).
+## The work of Anvil's three played chapters on the card (route.json steps with "trail"): "night" is
+## Night shift (night_shift.gd), "rail" is Engine Nine (engine_nine.gd), "cast" is the home light
+## (home_light.gd). The game knows one node that answers for such steps (story/planet_steps.gd, group
+## "planet_trail"); this one hands each step on to its chapter. All of them use the one seat
+## (machine_seat.gd).
 ##
 ## A chapter is a Node3D with setup(trail) and, for the card and the test player, trail_site(def),
 ## trail_target(def), trail_press(def) as in planet_steps.gd, and trail_play(def, delta) -> bool:
@@ -11,6 +12,7 @@ extends Node3D
 const Seat := preload("res://planet/planets/anvil/machine_seat.gd")
 const CHAPTERS: Dictionary = {
 	"rail": "res://planet/planets/anvil/engine_nine.gd",
+	"night": "res://planet/planets/anvil/night_shift.gd",
 	"cast": "res://planet/planets/anvil/home_light.gd",
 }
 
@@ -78,6 +80,17 @@ func flight(site: int, pos: Vector3, near: float = 700.0) -> int:
 	if seat.taken() or sites == null or not sites.rocket_unlocked() or at.distance_to(pos) < near or at.distance_to(hub_pos(site)) < 320.0:
 		return -1
 	return site
+
+
+## Before a chapter's last film: `s` seconds, then as long as a screen or another story picture is up. The pause menu
+## and the map can be opened in those seconds, and the film ran out behind them, unseen. False: he is off with the
+## rocket by now, there is nothing to show.
+func stage_free(who: Node, s: float) -> bool:
+	await StoryScene.wait(who, s, false)
+	while StoryScene.screen_over(world) or StoryScene.juno_open(world) or StoryScene.busy(world):
+		await StoryScene.frame(who)
+	var sites: OrbitSites = OrbitSites.of(world)
+	return world.get("launching") != true and (sites == null or sites.hop == null or not sites.hop.flying)
 
 
 func _of(def: Dictionary) -> Node:

@@ -1,0 +1,50 @@
+{
+ "The slow crossing": {
+  "de": "Die langsame Überfahrt",
+  "es": "La travesía lenta",
+  "fr": "La lente traversée",
+  "ja": "ゆっくりとした渡り",
+  "pt_BR": "A travessia lenta",
+  "zh_CN": "缓缓的渡湖"
+ },
+ "Long before the ferry, something large and patient crossed this lake. It never left while anyone was still on the shore.": {
+  "de": "Lange vor der Fähre zog etwas Großes und Geduldiges über diesen See. Es brach nie auf, solange noch jemand am Ufer stand.",
+  "es": "Mucho antes del ferry, algo grande y paciente cruzaba este lago. Nunca partía mientras quedara alguien en la orilla.",
+  "fr": "Bien avant le ferry, quelque chose de grand et de patient traversait ce lac. Cela ne partait jamais tant qu’il restait quelqu’un sur la rive.",
+  "ja": "渡し船よりずっと昔、大きくて気の長い何かがこの湖を渡っていた。岸に誰かが残っているうちは、決して出発しなかった。",
+  "pt_BR": "Muito antes da balsa, algo grande e paciente atravessava este lago. Nunca partia enquanto ainda houvesse alguém na margem.",
+  "zh_CN": "早在渡船出现之前，就有个又大又有耐心的家伙横渡这片湖。只要岸上还有人，它就绝不离开。"
+ },
+ "It waited for the last one. That is how you run a ferry, {name}.": {
+  "de": "Es hat auf den Letzten gewartet. So betreibt man eine Fähre, {name}.",
+  "es": "Esperó hasta el último. Así se lleva un ferry, {name}.",
+  "fr": "Il a attendu le dernier. Voilà comment on tient un ferry, {name}.",
+  "ja": "最後のひとりまで待っていたね。渡し船とはそういうものだよ、{name}。",
+  "pt_BR": "Ele esperou até o último. É assim que se cuida de uma balsa, {name}.",
+  "zh_CN": "它一直等到最后一个。渡船就该这么开，{name}。"
+ },
+ "The green winter": {
+  "de": "Der grüne Winter",
+  "es": "El invierno verde",
+  "fr": "L’hiver vert",
+  "ja": "緑の冬",
+  "pt_BR": "O inverno verde",
+  "zh_CN": "绿色的冬天"
+ },
+ "Every night the keeper carried a lantern along the beds, so that the beans would take it for the sun. On the coldest night he went home without his coat.": {
+  "de": "Jede Nacht trug der Gärtner eine Laterne an den Beeten entlang, damit die Bohnen sie für die Sonne hielten. In der kältesten Nacht ging er ohne seinen Mantel heim.",
+  "es": "Cada noche el cuidador paseaba un farol junto a los bancales para que las judías lo tomaran por el sol. La noche más fría volvió a casa sin su abrigo.",
+  "fr": "Chaque nuit, le gardien promenait une lanterne le long des plates-bandes, pour que les haricots la prennent pour le soleil. La nuit la plus froide, il rentra chez lui sans son manteau.",
+  "ja": "世話係は毎晩、豆が太陽だと思うように、ランタンを持って苗床のそばを歩いた。いちばん寒い夜、彼はコートを着ずに家へ帰った。",
+  "pt_BR": "Toda noite o jardineiro levava uma lanterna pelos canteiros, para que os feijões a tomassem pelo sol. Na noite mais fria, voltou para casa sem o casaco.",
+  "zh_CN": "每天夜里，看守人都提着灯笼沿着苗床走，好让豆苗把它当成太阳。最冷的那一夜，他没穿外套就回家了。"
+ },
+ "One lantern and one coat. That was all the heating they had.": {
+  "de": "Eine Laterne und ein Mantel. Mehr Heizung hatten sie nicht.",
+  "es": "Un farol y un abrigo. No tenían más calefacción.",
+  "fr": "Une lanterne et un manteau. C’était tout leur chauffage.",
+  "ja": "ランタンひとつとコート一着。暖房はそれだけだったんだ。",
+  "pt_BR": "Uma lanterna e um casaco. Era todo o aquecimento que tinham.",
+  "zh_CN": "一盏灯笼，一件外套。他们取暖就靠这些。"
+ }
+}

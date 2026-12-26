@@ -1,0 +1,378 @@
+{
+  "Somewhere behind that beak is the sea.": {
+    "de": "Irgendwo hinter dem Schnabel ist das Meer.",
+    "es": "Detrás de ese pico, en alguna parte, está el mar.",
+    "fr": "Quelque part derrière ce bec, il y a la mer.",
+    "ja": "あのくちばしの向こうのどこかに、海がある。",
+    "pt_BR": "Em algum lugar atrás desse bico fica o mar.",
+    "zh_CN": "那张大嘴后面的某个地方就是大海。"
+  },
+  "A foot pump. Three good hops should do it.": {
+    "de": "Eine Fußpumpe. Drei kräftige Hüpfer müssten reichen.",
+    "es": "Una bomba de pedal. Con tres buenos saltos bastará.",
+    "fr": "Une pompe à pied. Trois bons sauts devraient suffire.",
+    "ja": "足踏みポンプだ。勢いよく三回跳べばいいかな。",
+    "pt_BR": "Uma bomba de pedal. Três bons pulos devem bastar.",
+    "zh_CN": "脚踏泵。用力跳三下应该就行。"
+  },
+  "The cage and the weight never get to talk.": {
+    "de": "Der Korb und das Gewicht kommen nie zum Plaudern.",
+    "es": "La jaula y el contrapeso nunca tienen tiempo de hablar.",
+    "fr": "La cage et le contrepoids n'ont jamais le temps de bavarder.",
+    "ja": "かごとおもりは、おしゃべりする暇もないね。",
+    "pt_BR": "A cabine e o contrapeso nunca têm tempo de conversar.",
+    "zh_CN": "吊笼和配重总是没空聊天。"
+  },
+  "They get a moment in the middle.": {
+    "de": "In der Mitte haben sie kurz Zeit.",
+    "es": "A mitad de camino tienen un ratito.",
+    "fr": "À mi-chemin, ils ont un petit moment.",
+    "ja": "真ん中でちょっとだけ話せるよ。",
+    "pt_BR": "No meio do caminho dá tempo de trocar uma palavra.",
+    "zh_CN": "在半路碰头时能聊上两句。"
+  },
+  "Soon they'll need another shelf for all that juice.": {
+    "de": "Bald brauchen sie noch ein Regal für den ganzen Saft.",
+    "es": "Pronto les hará falta otro estante para tanto zumo.",
+    "fr": "Il leur faudra bientôt une autre étagère pour tout ce jus.",
+    "ja": "こんなにジュースがあると、もうすぐ棚がもう一ついるね。",
+    "pt_BR": "Daqui a pouco vão precisar de outra prateleira para tanto suco.",
+    "zh_CN": "这么多罐子，很快就得再添个架子了。"
+  },
+  "One drawing on the pad shows a tree with glass leaves. Shall we build it?": {
+    "de": "Auf einer Zeichnung am Landeplatz ist ein Baum mit Blättern aus Glas. Bauen wir ihn?",
+    "es": "En un dibujo de la plataforma hay un árbol con hojas de cristal. ¿Lo construimos?",
+    "fr": "Un dessin sur l'aire montre un arbre aux feuilles de verre. On le construit ?",
+    "ja": "着陸パッドの絵に、ガラスの葉をつけた木があるよ。作ってみようか。",
+    "pt_BR": "Um dos desenhos na plataforma mostra uma árvore com folhas de vidro. Vamos construí-la?",
+    "zh_CN": "停机坪上有张图，画着一棵长着玻璃叶子的树。我们把它造出来好吗？"
+  },
+  "Lumi glides over the sea and lands by the yard, ready to fly again.": {
+    "de": "Lumi gleitet übers Meer und landet am Hof. Schon kann er wieder starten.",
+    "es": "Lumi planea sobre el mar y aterriza junto al patio, listo para volver a volar.",
+    "fr": "Lumi plane au-dessus de la mer et atterrit près de la cour, prêt à repartir.",
+    "ja": "Lumiは海の上を滑空して、広場のそばに着陸する。すぐにまた飛べるよ。",
+    "pt_BR": "Lumi plana sobre o mar e pousa junto ao pátio, pronto para voar de novo.",
+    "zh_CN": "Lumi 滑翔过海面，降落在院子旁，随时可以再飞一趟。"
+  },
+  "I can see the snow through the spokes, Lumi.": {
+    "de": "Zwischen den Speichen sehe ich den Schnee, Lumi.",
+    "es": "Veo la nieve entre los radios, Lumi.",
+    "fr": "Je vois la neige entre les rayons de la roue, Lumi.",
+    "ja": "Lumi、車輪のすき間から雪が見えるよ。",
+    "pt_BR": "Consigo ver a neve entre os raios da roda, Lumi.",
+    "zh_CN": "Lumi，透过轮子上的辐条，我能看到雪。"
+  },
+  "I wish the drill crew could see what their hot water grows.": {
+    "de": "Wenn die Bohrleute doch sehen könnten, was dank ihrem heißen Wasser wächst.",
+    "es": "Ojalá el equipo de perforación viera lo que crece gracias a su agua caliente.",
+    "fr": "Si seulement l'équipe de forage pouvait voir ce qui pousse grâce à son eau chaude.",
+    "ja": "掘削班のみんなにも、あのお湯で育った花を見せたいね。",
+    "pt_BR": "Queria que a equipe de perfuração visse o que cresce graças à água quente que encontrou.",
+    "zh_CN": "真想让钻探队看看，他们找到的热水养出了怎样的花。"
+  },
+  "A bobsled run on blue ice. The lift takes Lumi back up for another go.": {
+    "de": "Eine Bobbahn aus blauem Eis. Der Aufzug bringt Lumi für die nächste Fahrt wieder hinauf.",
+    "es": "Una pista de bobsleigh sobre hielo azul. El ascensor vuelve a subir a Lumi para otra bajada.",
+    "fr": "Une piste de bobsleigh en glace bleue. L'ascenseur ramène Lumi en haut pour une autre descente.",
+    "ja": "青い氷のボブスレーコース。リフトで上に戻れば、Lumiは何度でも滑れる。",
+    "pt_BR": "Uma pista de trenó no gelo azul. O elevador leva Lumi de volta ao alto para outra descida.",
+    "zh_CN": "蓝冰铺成的雪橇道。升降机把 Lumi 送回高处，再滑一趟。"
+  },
+  "A seat hangs from the hook. Lumi can ride the cable over the works again and again.": {
+    "de": "Am Haken hängt ein Sitz. Damit kann Lumi immer wieder am Seil über das Werk sausen.",
+    "es": "Del gancho cuelga un asiento. Lumi puede recorrer el cable sobre la fábrica una y otra vez.",
+    "fr": "Un siège pend au crochet. Lumi peut survoler l'usine en tyrolienne autant de fois qu'il veut.",
+    "ja": "フックに座席がついている。Lumiはワイヤーを伝って、何度でも工場の上を滑っていける。",
+    "pt_BR": "Um assento fica preso ao gancho. Lumi pode cruzar a fábrica por cima, de tirolesa, quantas vezes quiser.",
+    "zh_CN": "吊钩上挂着一把座椅。Lumi 可以坐着它沿缆索一次次滑过工厂上空。"
+  },
+  "The brake holds, Lumi. You can enjoy the view.": {
+    "de": "Die Bremse hält, Lumi. Genieß die Aussicht.",
+    "es": "El freno aguanta, Lumi. Disfruta de las vistas.",
+    "fr": "Le frein tient bon, Lumi. Profite de la vue.",
+    "ja": "Lumi、ブレーキはちゃんと利くよ。景色を楽しんでね。",
+    "pt_BR": "O freio aguenta, Lumi. Aproveite a vista.",
+    "zh_CN": "Lumi，刹车很稳。放心看风景吧。"
+  },
+  "A board at Drill Camp carries two names in chalk.": {
+    "de": "Im Bohrlager stehen zwei Namen in Kreide auf einer Tafel.",
+    "es": "En una pizarra del Campamento de perforación hay dos nombres escritos con tiza.",
+    "fr": "Au Camp de forage, deux noms sont écrits à la craie sur un tableau.",
+    "ja": "ドリルキャンプの板にチョークで名前が二つ書いてある。",
+    "pt_BR": "No Acampamento de perfuração, há dois nomes escritos a giz num quadro.",
+    "zh_CN": "钻探营地的一块黑板上用粉笔写着两个名字。"
+  },
+  "Planks lead up from the snow behind the yard at Derrick Nine.": {
+    "de": "Hinter dem Hof bei Bohrturm Neun führen Bretter aus dem Schnee nach oben.",
+    "es": "Detrás del patio de la Torre Nueve, unos tablones suben desde la nieve.",
+    "fr": "Derrière la cour de Derrick Neuf, des planches montent depuis la neige.",
+    "ja": "第九掘削塔の庭の裏で、雪の中から板が坂になって伸びている。",
+    "pt_BR": "Atrás do pátio da Torre Nove, umas tábuas formam uma subida na neve.",
+    "zh_CN": "九号钻塔的院子后面，几块木板从雪地向上延伸。"
+  },
+  "A huge copper spout sticks out of the snow at the Melt Works.": {
+    "de": "Am Schmelzwerk ragt eine riesige Kupfertülle aus dem Schnee.",
+    "es": "En la Planta de Deshielo asoma un enorme pico de cobre entre la nieve.",
+    "fr": "Un énorme bec en cuivre dépasse de la neige à l'Usine de Fonte.",
+    "ja": "融氷工場の雪から、大きな銅の注ぎ口が突き出ている。",
+    "pt_BR": "Um imenso bico de cobre sai da neve na Usina de Degelo.",
+    "zh_CN": "融冰厂的雪地里伸出一个大铜壶嘴。"
+  },
+  "Someone has been knitting at Drill Camp.": {
+    "de": "Im Bohrlager hat jemand gestrickt.",
+    "es": "Alguien ha estado tejiendo en el Campamento de perforación.",
+    "fr": "Quelqu'un a fait du tricot au Camp de forage.",
+    "ja": "ドリルキャンプで誰かが編み物をしていたらしい。",
+    "pt_BR": "Alguém andou fazendo tricô no Acampamento de perfuração.",
+    "zh_CN": "有人在钻探营地织过毛线。"
+  },
+  "A long strip of bare ice has appeared at Drill Camp.": {
+    "de": "Im Bohrlager liegt ein langer Streifen Eis frei.",
+    "es": "En el Campamento de perforación ha quedado al descubierto una larga franja de hielo.",
+    "fr": "Une longue bande de glace se découvre au Camp de forage.",
+    "ja": "ドリルキャンプの雪がどいて、長い氷の帯が現れた。",
+    "pt_BR": "Uma longa faixa de gelo ficou à mostra no Acampamento de perfuração.",
+    "zh_CN": "钻探营地露出了一条长长的冰面。"
+  },
+  "The Pan Light has lost its lens. Lightning turned sand to glass on Ochre. Could you bring back three pieces to light the way home?": {
+    "de": "Dem Salinenlicht fehlt die Linse. Auf Ochre haben Blitze Sand zu Glas geschmolzen. Holst du drei Stücke, damit das Licht wieder den Heimweg zeigt?",
+    "es": "La Luz de las salinas ha perdido la lente. En Ochre, los rayos convirtieron la arena en vidrio. ¿Puedes traer tres trozos para iluminar el camino a casa?",
+    "fr": "Le Feu des salines a perdu sa lentille. Sur Ochre, la foudre a changé le sable en verre. Tu peux en rapporter trois morceaux pour éclairer le chemin du retour ?",
+    "ja": "塩田の灯りのレンズがなくなった。Ochreには雷が砂を溶かしてできたガラスがある。帰り道を照らすために、三つ持ってきてくれる？",
+    "pt_BR": "A Luz das salinas perdeu a lente. Em Ochre, os raios transformaram a areia em vidro. Você pode trazer três pedaços para iluminar o caminho de casa?",
+    "zh_CN": "盐田灯的透镜不见了。在 Ochre，闪电把沙子熔成了玻璃。你能带回三块玻璃，照亮回家的路吗？"
+  },
+  "Small flags mark the glass around Old Haul Depot.": {
+    "de": "Kleine Fahnen zeigen dir das Glas rund ums Alte Frachtdepot.",
+    "es": "Unas banderitas señalan el vidrio cerca del Viejo Depósito de Carga.",
+    "fr": "De petits drapeaux indiquent où trouver le verre autour du Vieux dépôt de transport.",
+    "ja": "古い運搬基地の周りで、小さな旗がガラスの目印になっている。",
+    "pt_BR": "Bandeirinhas marcam o vidro ao redor do Velho depósito de carga.",
+    "zh_CN": "旧运输站周围有小旗标出玻璃的位置。"
+  },
+  "Nothing lives in the warm water under Thaw Springs. Shall we fly to Tidewell for some of the kelp and moss that grew back where you cleaned?": {
+    "de": "Im warmen Wasser unter den Tauquellen lebt noch nichts. Auf Tidewell wachsen wieder Tang und Moos, wo du aufgeräumt hast. Fliegen wir hin und holen etwas davon?",
+    "es": "No hay vida en el agua templada bajo los Manantiales del Deshielo. ¿Volamos a Tidewell a por las algas y el musgo que volvieron a crecer donde limpiaste?",
+    "fr": "Rien ne vit dans l'eau chaude sous les Sources du Dégel. On s'envole pour Tidewell chercher des algues et de la mousse là où tu as nettoyé le rivage ?",
+    "ja": "雪解けの泉の下の温かい水には、まだ何もすんでいない。Tidewellできみがきれいにした場所に、海藻とコケが戻ったね。飛んで取りに行こうか。",
+    "pt_BR": "Nada vive na água morna sob as Nascentes do Degelo. Vamos voar até Tidewell para buscar um pouco das algas e do musgo que voltaram a crescer onde você limpou?",
+    "zh_CN": "融雪泉下的温水里还没有生命。你在 Tidewell 清理过的地方又长出了海带和苔藓。我们飞去带些回来好吗？"
+  },
+  "Choose any three. Float out to the kelp or gather moss from the wet stones.": {
+    "de": "Such dir drei aus. Schwebe zum Tang hinaus oder sammle Moos von den nassen Steinen.",
+    "es": "Elige tres a tu gusto. Ve flotando hasta las algas o recoge musgo de las piedras mojadas.",
+    "fr": "Choisis-en trois. Flotte jusqu'aux algues ou ramasse de la mousse sur les pierres mouillées.",
+    "ja": "好きなものを三つ選ぼう。水の上を進んで海藻を取っても、ぬれた石からコケを取ってもいい。",
+    "pt_BR": "Escolha três à vontade. Flutue até as algas ou recolha musgo nas pedras molhadas.",
+    "zh_CN": "任选三份。可以漂过去采海带，也可以从湿石头上采苔藓。"
+  },
+  "Someone tends a row of flower pots at Slagback Quarry. The soil is dry and Anvil's water is too hot. Could you bring clean ice from Rime to start a cold spring?": {
+    "de": "Jemand pflegt eine Reihe Blumentöpfe in der Schlackengrube. Die Erde ist trocken und das Wasser auf Anvil zu heiß. Holst du sauberes Eis von Rime für eine kalte Quelle?",
+    "es": "Alguien cuida una fila de macetas en la Cantera de Escoria. La tierra está seca y el agua de Anvil está demasiado caliente. ¿Traes hielo limpio de Rime para crear un manantial frío?",
+    "fr": "Quelqu'un s'occupe d'une rangée de pots de fleurs à la Carrière de Scories. La terre est sèche et l'eau d'Anvil trop chaude. Tu peux rapporter de la glace pure de Rime pour créer une source froide ?",
+    "ja": "鉱さいの採石場に並ぶ植木鉢の世話をしている人がいる。土はからからで、Anvilの水は熱すぎる。冷たい泉を作るために、Rimeからきれいな氷を運んでくれる？",
+    "pt_BR": "Alguém cuida de uma fileira de vasos na Pedreira de Escória. A terra está seca e a água de Anvil é quente demais. Você pode trazer gelo limpo de Rime para criar uma nascente fria?",
+    "zh_CN": "有人在矿渣采石场照料着一排花盆。土都干了，Anvil 的水又太热。你能从 Rime 带些干净的冰回来，给花儿添一眼冷泉吗？"
+  },
+  "Your crew on Rime will help you pack three blocks for the flight.": {
+    "de": "Deine Crew auf Rime hilft dir, drei Blöcke für den Flug einzupacken.",
+    "es": "Tu equipo de Rime te ayudará a embalar tres bloques para el vuelo.",
+    "fr": "Ton équipe sur Rime t'aidera à emballer trois blocs pour le vol.",
+    "ja": "Rimeの仲間が、氷を三つ、飛行に備えて箱に詰めるのを手伝ってくれる。",
+    "pt_BR": "Sua equipe em Rime vai ajudar a embalar três blocos para o voo.",
+    "zh_CN": "你在 Rime 的队伍会帮你把三块冰装好，准备起飞。"
+  },
+  "Each block gets its own box lined with snow.": {
+    "de": "Jeder Block kommt in eine eigene, mit Schnee gepolsterte Kiste.",
+    "es": "Cada bloque va en su propia caja, sobre un lecho de nieve.",
+    "fr": "Chaque bloc a sa caisse garnie de neige.",
+    "ja": "雪を敷いた箱に氷を一つずつ入れよう。",
+    "pt_BR": "Cada bloco vai numa caixa forrada de neve, um por caixa.",
+    "zh_CN": "每块冰单独装一箱，箱底垫着雪。"
+  },
+  "Those towers are teacups for giants. Let's build a bin our size.": {
+    "de": "Die Türme sind Teetassen für Riesen. Bauen wir eine Mülltonne in unserer Größe.",
+    "es": "Esas torres son tazas para gigantes. Hagamos un contenedor de nuestro tamaño.",
+    "fr": "Ces tours sont des tasses pour géants. Construisons une poubelle à notre taille.",
+    "ja": "あの塔は巨人のティーカップだね。ゴミ箱はぼくらの大きさにしよう。",
+    "pt_BR": "Essas torres são xícaras de gigantes. Vamos fazer uma lixeira do nosso tamanho.",
+    "zh_CN": "那些塔是巨人的茶杯吧。我们造个适合自己用的垃圾桶。"
+  },
+  "That furnace never had a day off. Let's give the trash bin a turn.": {
+    "de": "Der Ofen hatte nie frei. Jetzt ist die Mülltonne dran.",
+    "es": "Ese horno nunca ha descansado. Ahora le toca al contenedor.",
+    "fr": "Ce four n'a jamais eu de congé. Au tour de la poubelle.",
+    "ja": "あの炉は一日も休んでないよ。今度はゴミ箱の出番だね。",
+    "pt_BR": "Aquele forno nunca teve folga. Agora é a vez da lixeira.",
+    "zh_CN": "那座炉子一天都没歇过。现在轮到垃圾桶上场了。"
+  },
+  "Let's get the bin built before the vines take over the yard.": {
+    "de": "Bauen wir die Mülltonne, bevor die Ranken den Hof überwuchern.",
+    "es": "Montemos el contenedor antes de que las enredaderas invadan el patio.",
+    "fr": "Construisons la poubelle avant que les plantes grimpantes envahissent la cour.",
+    "ja": "つるが広場を全部おおう前に、ゴミ箱を作ろう。",
+    "pt_BR": "Vamos montar a lixeira antes que as trepadeiras tomem conta do pátio.",
+    "zh_CN": "趁藤蔓还没爬满院子，先把垃圾桶造好吧。"
+  },
+  "You build the bin, Lumi. I'll count the funnels.": {
+    "de": "Bau du die Mülltonne, Lumi. Ich zähle die Trichter.",
+    "es": "Tú monta el contenedor, Lumi. Yo cuento los embudos.",
+    "fr": "Construis la poubelle, Lumi. Moi, je compte les entonnoirs.",
+    "ja": "Lumiはゴミ箱を作ってね。ぼくはじょうごを数えるよ。",
+    "pt_BR": "Lumi, você monta a lixeira. Eu conto os funis.",
+    "zh_CN": "Lumi，你来造垃圾桶，我来数漏斗。"
+  },
+  "Three ovens shaped like bottles. We still need a bin, Lumi.": {
+    "de": "Drei Öfen in Flaschenform. Eine Mülltonne fehlt uns noch, Lumi.",
+    "es": "Tres hornos con forma de botella. Aún nos falta un contenedor, Lumi.",
+    "fr": "Trois fours en forme de bouteille. Il nous manque encore une poubelle, Lumi.",
+    "ja": "びんの形の窯が三つあるよ。あとはゴミ箱がいるね、Lumi。",
+    "pt_BR": "Três fornos em forma de garrafa. Ainda falta uma lixeira, Lumi.",
+    "zh_CN": "三座瓶子形的窑。Lumi，我们还缺个垃圾桶。"
+  },
+  "A bend in the canal and a queue of barges. We need a bin here.": {
+    "de": "Eine Kanalkurve und lauter Kähne in einer Reihe. Hier brauchen wir eine Mülltonne.",
+    "es": "Una curva en el canal y una cola de barcazas. Aquí hace falta un contenedor.",
+    "fr": "Un coude du canal et des barges qui font la queue. Il nous faut une poubelle ici.",
+    "ja": "運河の曲がり角にはしけが並んでる。ここにはゴミ箱がいるね。",
+    "pt_BR": "Uma curva no canal e uma fila de barcaças. Aqui precisamos de uma lixeira.",
+    "zh_CN": "运河拐了个弯，驳船排起了队。这里得有个垃圾桶。"
+  },
+  "Let's give the Bucket Wheel room to turn. Those hexes need clearing.": {
+    "de": "Das Schaufelrad braucht Platz zum Drehen. Räumen wir die Hexfelder frei.",
+    "es": "Dejemos sitio para que gire la Rueda de cangilones. Hay que limpiar esos hexágonos.",
+    "fr": "La Roue à godets a besoin de place pour tourner. Dégageons ces hexagones.",
+    "ja": "バケットホイールが回れるように、あのヘックスを片づけよう。",
+    "pt_BR": "A Roda de caçambas precisa de espaço para girar. Vamos limpar esses hexágonos.",
+    "zh_CN": "给斗轮腾点转动的地方吧。那些六角格得清理干净。"
+  },
+  "Let's build a bin the two chimneys can share.": {
+    "de": "Die beiden Schornsteine können sich eine Mülltonne teilen. Bauen wir eine.",
+    "es": "Hagamos un contenedor para que lo compartan las dos chimeneas.",
+    "fr": "Construisons une poubelle pour les deux cheminées. Elles se la partageront.",
+    "ja": "二本の煙突が一緒に使えるゴミ箱を作ろう。",
+    "pt_BR": "Vamos fazer uma lixeira para as duas chaminés dividirem.",
+    "zh_CN": "造个垃圾桶，让两根烟囱一起用吧。"
+  },
+  "Steel ribbon everywhere. Let's build a bin before we unwrap anything.": {
+    "de": "Überall Stahlband. Bauen wir eine Mülltonne, bevor wir etwas auspacken.",
+    "es": "Lazos de acero por todas partes. Montemos un contenedor antes de desenvolver nada.",
+    "fr": "Des rubans d'acier partout. Une poubelle d'abord, on déballera après.",
+    "ja": "鋼のリボンだらけだね。包みを開ける前にゴミ箱を作ろう。",
+    "pt_BR": "Fitas de aço por todo lado. Vamos montar a lixeira antes de abrir os pacotes.",
+    "zh_CN": "到处都是钢带。拆包之前，先造个垃圾桶吧。"
+  },
+  "Look, another Lumi in the glass. Which of you will build the bin?": {
+    "de": "Schau, noch ein Lumi im Glas. Wer von euch baut die Mülltonne?",
+    "es": "Mira, otro Lumi en el cristal. ¿Cuál de los dos va a montar el contenedor?",
+    "fr": "Regarde, un autre Lumi dans la vitre. Lequel de vous va construire la poubelle ?",
+    "ja": "ほら、ガラスの中にもLumiがいるよ。ゴミ箱を作るのはどっち？",
+    "pt_BR": "Olha, outro Lumi no vidro. Qual dos dois vai montar a lixeira?",
+    "zh_CN": "看，玻璃里还有一个 Lumi。你们俩谁来造垃圾桶？"
+  },
+  "Eight engines left us quite a mess. I hope one bin will do.": {
+    "de": "Acht Loks haben hier ganz schön gewütet. Hoffentlich reicht eine Mülltonne.",
+    "es": "Ocho locomotoras nos han dejado un buen lío. Espero que baste con un contenedor.",
+    "fr": "Huit locos nous ont laissé un sacré bazar. J'espère qu'une poubelle suffira.",
+    "ja": "機関車八台が散らかしたんだね。ゴミ箱一つで足りるかな。",
+    "pt_BR": "Oito locomotivas deixaram uma bela bagunça. Tomara que uma lixeira dê conta.",
+    "zh_CN": "八台机车留下了这么一大摊。一个垃圾桶够用吗？"
+  },
+  "If those pipes grow apples, we'll need a very strong bin.": {
+    "de": "Wenn an den Rohren Äpfel wachsen, brauchen wir eine richtig stabile Mülltonne.",
+    "es": "Si en esos tubos crecen manzanas, necesitaremos un contenedor muy resistente.",
+    "fr": "Si ces tuyaux donnent des pommes, il nous faudra une poubelle très solide.",
+    "ja": "あのパイプにリンゴが実ったら、よっぽど丈夫なゴミ箱がいるね。",
+    "pt_BR": "Se esses canos derem maçãs, vamos precisar de uma lixeira bem resistente.",
+    "zh_CN": "那些管子要是能结苹果，我们就得造个特别结实的垃圾桶。"
+  },
+  "All the mirrors are looking down. Let's give them a bin to look at.": {
+    "de": "Alle Spiegel schauen nach unten. Bauen wir ihnen eine Mülltonne zum Anschauen.",
+    "es": "Todos los espejos miran al suelo. Pongamos un contenedor para que tengan algo que mirar.",
+    "fr": "Tous les miroirs regardent par terre. Donnons-leur une poubelle à admirer.",
+    "ja": "鏡がみんな下を向いてる。ゴミ箱を作って見せてあげよう。",
+    "pt_BR": "Os espelhos estão todos virados para baixo. Vamos dar a eles uma lixeira para admirar.",
+    "zh_CN": "镜子全都朝着地面。造个垃圾桶给它们看吧。"
+  },
+  "I'm covered in black sand already. Time for a trash bin.": {
+    "de": "Ich bin schon voller schwarzem Sand. Zeit für eine Mülltonne.",
+    "es": "Ya estoy cubierto de arena negra. Hace falta un contenedor.",
+    "fr": "Je suis déjà couvert de sable noir. Il est temps de construire une poubelle.",
+    "ja": "ぼくはもう黒い砂まみれだよ。ゴミ箱を作ろう。",
+    "pt_BR": "Já estou coberto de areia preta. Está na hora de montar uma lixeira.",
+    "zh_CN": "我已经沾了一身黑沙。该造个垃圾桶了。"
+  },
+  "Set the bin down gently, Lumi. We're standing on glass.": {
+    "de": "Stell die Mülltonne vorsichtig ab, Lumi. Wir stehen auf Glas.",
+    "es": "Coloca el contenedor con cuidado, Lumi. Estamos sobre vidrio.",
+    "fr": "Pose la poubelle tout doucement, Lumi. On est sur du verre.",
+    "ja": "Lumi、ゴミ箱はそっと置いてね。下はガラスだよ。",
+    "pt_BR": "Ponha a lixeira no chão com cuidado, Lumi. Estamos em cima de vidro.",
+    "zh_CN": "Lumi，轻轻放下垃圾桶。下面是玻璃。"
+  },
+  "Let's build a bin, Lumi. Those beds could grow beans again.": {
+    "de": "Bauen wir eine Mülltonne, Lumi. In den Beeten könnten wieder Bohnen wachsen.",
+    "es": "Montemos un contenedor, Lumi. En esos bancales podrían volver a crecer judías.",
+    "fr": "Construisons une poubelle, Lumi. On pourrait refaire pousser des haricots ici.",
+    "ja": "Lumi、ゴミ箱を作ろう。あの畑でまた豆が育つかもしれないよ。",
+    "pt_BR": "Vamos montar uma lixeira, Lumi. Nesses canteiros pode voltar a crescer feijão.",
+    "zh_CN": "Lumi，我们造个垃圾桶吧。那几块地里说不定又能长出豆子了。"
+  },
+  "The Cold Store is full of crates. We'll need a bin of our own.": {
+    "de": "Das Kühlhaus ist voller Kisten. Wir brauchen eine eigene Mülltonne.",
+    "es": "La Cámara Fría está llena de cajas. Nos hará falta un contenedor propio.",
+    "fr": "La Chambre Froide est pleine de caisses. Il nous faut une poubelle à nous.",
+    "ja": "冷蔵倉庫には箱がいっぱいだ。ぼくらにはゴミ箱がいるね。",
+    "pt_BR": "A Câmara Fria está cheia de caixas. Vamos precisar da nossa própria lixeira.",
+    "zh_CN": "冷库里堆满了箱子。我们还得有个自己的垃圾桶。"
+  },
+  "Another shaft. I prefer a bin. At least I can see the bottom.": {
+    "de": "Noch ein Schacht. Mir ist eine Mülltonne lieber. Da sehe ich wenigstens den Boden.",
+    "es": "Otro pozo. Prefiero un contenedor. Al menos le veo el fondo.",
+    "fr": "Encore un puits. Je préfère une poubelle. Au moins, j'en vois le fond.",
+    "ja": "また穴だ。ぼくはゴミ箱のほうがいいな。底が見えるからね。",
+    "pt_BR": "Outro poço. Prefiro uma lixeira. Pelo menos dá para ver o fundo.",
+    "zh_CN": "又一口竖井。我还是喜欢垃圾桶，起码看得见底。"
+  },
+  "I'll keep an eye on the weather while you build the bin.": {
+    "de": "Ich behalte das Wetter im Auge, während du die Mülltonne baust.",
+    "es": "Yo vigilo el tiempo mientras tú montas el contenedor.",
+    "fr": "Je surveille le ciel pendant que tu construis la poubelle.",
+    "ja": "きみがゴミ箱を作る間、ぼくは空を見てるね。",
+    "pt_BR": "Eu fico de olho no tempo enquanto você monta a lixeira.",
+    "zh_CN": "你造垃圾桶，我来看着天气。"
+  },
+  "The heat pipe turns left. Stay here and build the bin, Lumi.": {
+    "de": "Das Heizrohr biegt links ab. Bleib hier und bau die Mülltonne, Lumi.",
+    "es": "La tubería gira a la izquierda. Quédate aquí y monta el contenedor, Lumi.",
+    "fr": "Le tuyau de chauffage tourne à gauche. Reste ici pour construire la poubelle, Lumi.",
+    "ja": "暖房のパイプは左に曲がるよ。Lumi、ここでゴミ箱を作ろう。",
+    "pt_BR": "O cano de aquecimento vira à esquerda. Fique aqui e monte a lixeira, Lumi.",
+    "zh_CN": "暖气管向左拐了。Lumi，你留在这里造垃圾桶吧。"
+  },
+  "I can see half a barge. We'll need a whole bin.": {
+    "de": "Ich sehe einen halben Kahn. Wir brauchen eine ganze Mülltonne.",
+    "es": "Veo media barcaza. Nos hará falta un contenedor entero.",
+    "fr": "Je vois une moitié de barge. Il nous faudra une poubelle entière.",
+    "ja": "はしけは半分しか見えないね。ゴミ箱は丸ごと一ついるよ。",
+    "pt_BR": "Só vejo metade de uma barcaça. Vamos precisar de uma lixeira inteira.",
+    "zh_CN": "我只看见半条驳船。垃圾桶可得要一整个。"
+  },
+  "That coral should have some colour. A trash bin is a good start.": {
+    "de": "Die Korallen brauchen wieder Farbe. Eine Mülltonne ist ein guter Anfang.",
+    "es": "Ese coral debería tener color. Un contenedor es un buen comienzo.",
+    "fr": "Ce corail devrait avoir des couleurs. Une poubelle, c'est un bon début.",
+    "ja": "サンゴに色が戻るといいな。まずはゴミ箱からだね。",
+    "pt_BR": "Esse coral devia ter mais cor. Uma lixeira é um bom começo.",
+    "zh_CN": "珊瑚本该有颜色。先造个垃圾桶吧。"
+  },
+  "My map stops here. Let's build a bin so I have something to draw.": {
+    "de": "Hier hört meine Karte auf. Bauen wir eine Mülltonne, dann kann ich sie einzeichnen.",
+    "es": "Aquí acaba mi mapa. Montemos un contenedor y así tendré algo que dibujar.",
+    "fr": "Ma carte s'arrête ici. Construisons une poubelle, j'aurai quelque chose à dessiner.",
+    "ja": "ぼくのマップはここまでだよ。ゴミ箱を作ろう。そしたら描くものができる。",
+    "pt_BR": "Meu mapa acaba aqui. Vamos montar uma lixeira para eu ter o que desenhar.",
+    "zh_CN": "我的地图到这里就没了。造个垃圾桶吧，这样我就有东西画了。"
+  }
+}

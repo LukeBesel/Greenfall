@@ -1,5 +1,5 @@
 {
-  "_doc": "One thing somebody left at each of Tidewell's later bases (story/treasures.gd reads it after data/treasures.json, same entry shape). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd; owner = whose it was, as a label shows it. Text is English data; tr() at display.",
+  "_doc": "What somebody left at Tidewell's later bases: one thing at each of sites 3 to 11, then a second one at each of sites 4 to 11 (story/treasures.gd reads it after data/treasures.json, same entry shape; a new one goes to the end, so that the others stay where they are). Ruth's three lie at sites 0 to 2. kind = the model in story/things/tidewell.gd or tidewell_more.gd; owner = whose it was, as a label shows it. by = what it lies by (story/treasure_places.gd): shore or high; juno = what he says when Lumi picks it up. The lifeboat at site 10 uses trinkets_a.gd and appears after the story. Text is English data; tr() at display.",
   "treasures": [
     {
       "id": "borrowed_teapot",
@@ -99,6 +99,124 @@
       "name": "Rig in a Bottle",
       "note": "I built our rig first. There was room left, so I put in a boat coming to fetch us.",
       "hint": "Under the trash at Far Rig."
+    },
+    {
+      "id": "reef_slate",
+      "site": 4,
+      "kind": "reef_slate",
+      "reveal": "clean",
+      "by": "shore",
+      "max_m": 120.0,
+      "owner": "Ines, Coral Reach",
+      "name": "Reef Slate",
+      "note": "Spring count: white, white, white, one pink. I went back down to make sure. Still pink.",
+      "hint": "Under the trash by the water at Coral Reach.",
+      "juno": "One pink coral, counted twice. I would have gone back to look, too."
+    },
+    {
+      "id": "knot_board",
+      "site": 5,
+      "kind": "knot_board",
+      "reveal": "clean",
+      "by": "shore",
+      "max_m": 120.0,
+      "owner": "The mooring keeper, Bell Moorings",
+      "name": "Knot Board",
+      "note": "Bowline, reef knot, cleat hitch. The last one is my own. Nobody can undo it, and that includes me.",
+      "hint": "Under the trash by the water at Bell Moorings.",
+      "juno": "I can't undo the last one either, Lumi. It is a very good knot."
+    },
+    {
+      "id": "paper_spyglass",
+      "site": 6,
+      "kind": "paper_spyglass",
+      "reveal": "clean",
+      "by": "high",
+      "max_m": 140.0,
+      "owner": "Pim, Pim's Hill",
+      "name": "Cardboard Spyglass",
+      "note": "It only shows a small round bit of sea. Grandad says that's plenty to start with.",
+      "hint": "Under the trash on higher ground at Pim's Hill.",
+      "juno": "Grandad is right, Lumi. We started with a small round bit, too."
+    },
+    {
+      "id": "ticket_punch",
+      "site": 7,
+      "kind": "ticket_punch",
+      "reveal": "clean",
+      "by": "shore",
+      "max_m": 120.0,
+      "owner": "A ticket puncher, Old Ferry Dock",
+      "name": "Ticket Punch",
+      "note": "Every ticket got a hole like a fish. On the last day I punched hearts. Nobody threw theirs away.",
+      "hint": "Under the trash by the water at the Old Ferry Dock.",
+      "juno": "There is one ticket left with no hole in it. I think it is ours."
+    },
+    {
+      "id": "kelp_fiddle",
+      "site": 8,
+      "kind": "kelp_fiddle",
+      "reveal": "clean",
+      "by": "high",
+      "max_m": 140.0,
+      "owner": "A kelp cutter, Kelp Shallows",
+      "name": "Kelp Fiddle",
+      "note": "The strings are dried kelp. When it rains they go soft, and so do the songs.",
+      "hint": "Under the trash on higher ground at Kelp Shallows.",
+      "juno": "It plays one note, Lumi. It is a good one. Let's keep it dry."
+    },
+    {
+      "id": "tern_counter",
+      "site": 9,
+      "kind": "tern_counter",
+      "reveal": "clean",
+      "by": "high",
+      "max_m": 140.0,
+      "owner": "The tern counter, Tern Rocks",
+      "name": "Tally Counter",
+      "note": "I counted the terns every morning. The last count was one. I think it came to say goodbye.",
+      "hint": "Under the trash on higher ground at Tern Rocks.",
+      "juno": "One is not zero, Lumi. We can count up from one."
+    },
+    {
+      "id": "sea_air_can",
+      "site": 10,
+      "kind": "sea_air_can",
+      "reveal": "clean",
+      "by": "shore",
+      "max_m": 120.0,
+      "owner": "Line one, the Sunk Pier cannery",
+      "name": "Can of Sea Air",
+      "note": "The fish ran out before the cans did. This one is full of good sea air. Save it for someone.",
+      "hint": "Under the trash by the water at the Sunk Pier.",
+      "juno": "Keep it shut, Lumi. Soon there will be plenty outside."
+    },
+    {
+      "id": "rail_lantern",
+      "site": 11,
+      "kind": "rail_lantern",
+      "reveal": "clean",
+      "by": "high",
+      "max_m": 140.0,
+      "owner": "The cook, Far Rig",
+      "name": "Rail Lantern",
+      "note": "I hung it on the rail every night at seven. If a boat comes, say the soup is hot.",
+      "hint": "Under the trash on higher ground at Far Rig.",
+      "juno": "The soup is cold by now, Lumi. But somebody did come."
+    },
+    {
+      "id": "mouse_lifeboat",
+      "site": 10,
+      "kind": "paper_boat",
+      "after_story": true,
+      "reveal": "clean",
+      "by": "shore",
+      "max_m": 120.0,
+      "owner": "The cannery kitchen",
+      "name": "Mouse's Lifeboat",
+      "note": "The tide was up to line two. I folded my lunch ticket into a boat. The mouse went first.",
+      "hint": "After Tidewell's story, look by the water at Sunk Pier.",
+      "juno": "There was room for the mouse. What about the bed?"
     }
   ]
 }

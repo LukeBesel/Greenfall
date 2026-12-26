@@ -1,0 +1,130 @@
+{
+  "After Work": {
+    "de": "Feierabend",
+    "es": "Después del trabajo",
+    "fr": "Après le travail",
+    "ja": "仕事のあとで",
+    "pt_BR": "Depois do trabalho",
+    "zh_CN": "收工以后"
+  },
+  "Win a yard game.": {
+    "de": "Gewinne ein Spiel auf dem Hof.",
+    "es": "Gana un juego del patio.",
+    "fr": "Gagne un jeu dans la cour.",
+    "ja": "ヤードのゲームで勝つ。",
+    "pt_BR": "Vença um jogo no pátio.",
+    "zh_CN": "赢一场场地小游戏。"
+  },
+  "Moving Targets": {
+    "de": "Bewegliche Ziele",
+    "es": "Blancos móviles",
+    "fr": "Cibles mobiles",
+    "ja": "動く的",
+    "pt_BR": "Alvos móveis",
+    "zh_CN": "移动的目标"
+  },
+  "Score at least 24 points in one round of Trash Toss.": {
+    "de": "Hol in einer Runde Müllwerfen mindestens 24 Punkte.",
+    "es": "Consigue al menos 24 puntos en una partida de Tiro de basura.",
+    "fr": "Marque au moins 24 points en une partie de Lancer de déchets.",
+    "ja": "ごみ投げで一度に24点以上取る。",
+    "pt_BR": "Faça pelo menos 24 pontos numa rodada de Arremesso de Lixo.",
+    "zh_CN": "一轮扔垃圾至少拿到 24 分。"
+  },
+  "One Ball to Spare": {
+    "de": "Ein Ball übrig",
+    "es": "Sobra una bola",
+    "fr": "Une balle en réserve",
+    "ja": "まだ一球ある",
+    "pt_BR": "Sobrou uma bola",
+    "zh_CN": "还剩一球"
+  },
+  "Score at least 20 points in one round of Can Alley.": {
+    "de": "Hol in einer Runde Dosengasse mindestens 20 Punkte.",
+    "es": "Consigue al menos 20 puntos en una partida de Callejón de latas.",
+    "fr": "Marque au moins 20 points en une partie de l’Allée des boîtes.",
+    "ja": "缶たおしで一度に20点以上取る。",
+    "pt_BR": "Faça pelo menos 20 pontos numa rodada de Beco das Latas.",
+    "zh_CN": "一轮打罐子至少拿到 20 分。"
+  },
+  "A Good Arm": {
+    "de": "Guter Wurf",
+    "es": "Buen brazo",
+    "fr": "Joli lancer",
+    "ja": "いい肩してる",
+    "pt_BR": "Braço bom",
+    "zh_CN": "好臂力"
+  },
+  "Throw a piece of trash at least 15 m.": {
+    "de": "Wirf ein Stück Müll mindestens 15 m weit.",
+    "es": "Lanza un trozo de basura a 15 m o más.",
+    "fr": "Lance un déchet à au moins 15 m.",
+    "ja": "ごみを15 m以上投げる。",
+    "pt_BR": "Arremesse um pedaço de lixo a pelo menos 15 m.",
+    "zh_CN": "把一件垃圾扔出至少 15 米。"
+  },
+  "Saved a Trip": {
+    "de": "Ein Weg gespart",
+    "es": "Un viaje menos",
+    "fr": "Un trajet de moins",
+    "ja": "歩かずに済んだ",
+    "pt_BR": "Uma viagem a menos",
+    "zh_CN": "少跑一趟"
+  },
+  "Throw trash into a bin from at least 6 m away.": {
+    "de": "Wirf Müll aus mindestens 6 m Entfernung in eine Mülltonne.",
+    "es": "Mete basura en un contenedor desde 6 m o más.",
+    "fr": "Lance un déchet dans une poubelle à au moins 6 m de toi.",
+    "ja": "6 m以上離れたところからごみをゴミ箱に投げ入れる。",
+    "pt_BR": "Acerte a lixeira com um pedaço de lixo a pelo menos 6 m de distância.",
+    "zh_CN": "从至少 6 米外把垃圾扔进垃圾桶。"
+  },
+  "Even the Fridge": {
+    "de": "Sogar der Kühlschrank",
+    "es": "Hasta la nevera",
+    "fr": "Même le frigo",
+    "ja": "冷蔵庫だって",
+    "pt_BR": "Até a geladeira",
+    "zh_CN": "连冰箱也行"
+  },
+  "Raise Lift Strength to level 2.": {
+    "de": "Erhöhe die Hebekraft auf Stufe 2.",
+    "es": "Mejora la Fuerza de elevación al nivel 2.",
+    "fr": "Passe la Force de levage au niveau 2.",
+    "ja": "リフト力をレベル2に上げる。",
+    "pt_BR": "Aumente a Força de elevação para o nível 2.",
+    "zh_CN": "把举升力升到 2 级。"
+  },
+  "Across the Line": {
+    "de": "Über die Ziellinie",
+    "es": "Línea de meta",
+    "fr": "Sur la ligne",
+    "ja": "ゴール！",
+    "pt_BR": "Linha de chegada",
+    "zh_CN": "冲过终点"
+  },
+  "Win your first race.": {
+    "de": "Gewinne dein erstes Rennen.",
+    "es": "Gana tu primera carrera.",
+    "fr": "Gagne ta première course.",
+    "ja": "レースで初勝利する。",
+    "pt_BR": "Vença sua primeira corrida.",
+    "zh_CN": "第一次赢得比赛。"
+  },
+  "There and Back": {
+    "de": "Hin und zurück",
+    "es": "Ida y vuelta",
+    "fr": "Aller-retour",
+    "ja": "行って帰って",
+    "pt_BR": "Ida e volta",
+    "zh_CN": "去去就回"
+  },
+  "Win Flag Hunt on Verdance.": {
+    "de": "Gewinne die Fahnenjagd auf Verdance.",
+    "es": "Gana la Caza de banderas en Verdance.",
+    "fr": "Gagne la Chasse aux drapeaux sur Verdance.",
+    "ja": "Verdanceの旗あつめで勝つ。",
+    "pt_BR": "Vença a Caça às bandeiras em Verdance.",
+    "zh_CN": "在 Verdance 赢得夺旗赛。"
+  }
+}

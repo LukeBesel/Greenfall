@@ -107,6 +107,17 @@ static func prepare(kind_: Dictionary) -> void:
 	Economy.biome_sets[bid] = data().get("biome_set", {})
 
 
+## The district retains its original catalogue and raft rules. The globe
+## rolls the same mass and type with local salvage in each visual slot.
+static func globe_junk() -> void:
+	var source: Dictionary = data().get("biome_set", {})
+	if not source.is_empty():
+		var table: Dictionary = Economy.read_json(DIR + "salvage_biome.json")
+		var mix: Dictionary = preload("res://assets/junk/field/field_variants.gd").mix(source, table)
+		Economy.biome_sets["tidewell"] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				mix, "res://assets/junk/field/tidewell.glb")
+
+
 static func entry() -> Dictionary:
 	var e: Variant = PlanetFiles.planets().get("tidewell", {})
 	return e if e is Dictionary else {}
@@ -895,7 +906,7 @@ static func _tri(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, n: Vector3
 		st.add_vertex(v)
 
 
-func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material) -> void:
+func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material, sight: Node3D = null) -> void:
 	var top: Vector3 = p + Vector3(0, 1.6 * s, 0)
 	for k: int in 5:
 		var a: float = TAU * k / 5.0 + _rng.randf() * 0.5
@@ -903,10 +914,19 @@ func _mangrove(b: PropBatch.Batch, p: Vector3, s: float, trunk_m: Material) -> v
 		var knee: Vector3 = p.lerp(foot, 0.5) + Vector3(0, 0.9 * s, 0)
 		b.add(_twig(), PropBatch._beam_xf(foot, knee, 0.07 * s), trunk_m)
 		b.add(_twig(), PropBatch._beam_xf(knee, top, 0.08 * s), trunk_m)
+	var crown := AABB()
 	for k: int in 4:
 		var o := Vector3(_rng.randf_range(-1, 1), _rng.randf_range(0.2, 0.9), _rng.randf_range(-1, 1)) * s
 		var r: float = _rng.randf_range(0.9, 1.5) * s
-		b.add(_crown(k % 3), _lxf(top + o, Vector3(0, _rng.randf() * 360.0, 0), Vector3(r * 1.2, r * 0.7, r * 1.2)), _mat("crown"))
+		var leaves := _crown(k % 3)
+		var pose := _lxf(top + o, Vector3(0, _rng.randf() * 360.0, 0), Vector3(r * 1.2, r * 0.7, r * 1.2))
+		b.add(leaves, pose, _mat("crown"))
+		if sight:
+			var clump: AABB = pose * leaves.get_aabb()
+			crown = clump if k == 0 else crown.merge(clump)
+	if sight:
+		# Saltpan's seeded bushes can overhang the walk even when the root is clear.
+		StreetDressing.view_panel(sight, Transform3D(Basis(), crown.get_center()), crown.size)
 
 
 ## A clump of leaves about one metre across: sprigs of real leaves standing out of a dark heart, so a

@@ -2,6 +2,8 @@ extends MeshInstance3D
 ## Juno points out the next task in short gestures. A clear nearby target
 ## gets the cyan pointer. Longer walks get a fan of light and three steps.
 ## The lamp and the end of its beam share one world-space, depth-tested mesh.
+## With a strong guide, and for a while after "Show me the way", the trail is longer, steadier and in
+## Juno's cyan (_long). Asked for before Juno is up, the steps start at Lumi's feet without a lamp.
 
 const Route := preload("res://systems/glim/glim_route.gd")
 const Light := preload("res://art/shaders/glim_projection.gdshader")
@@ -10,13 +12,23 @@ const ARRIVAL_M := 2.7
 const SHOW_S := 2.65
 const REPEAT_S := 6.8
 const CHECK_S := 0.22
+const LONG_COUNT := 8
+const LONG_SHOW_S := 9.0
+const LONG_REPEAT_S := 10.5
+const QUADS := LONG_COUNT + 2  # the lamp, the cone and a long trail
+const LOOK := 20  # bytes a corner's colour and its two UVs take in the mesh
 
 var _director: GlimDirector
 var _bot: GlimBot
 var _world: Node
 var _objectives: Objectives
 var _route := Route.new()
-var _draw := ImmediateMesh.new()
+# One mesh for good, written over while the light is on. A new one each frame cost 64 to 259 ms now and
+# then on an Intel Mac.
+var _draw := ArrayMesh.new()
+var _spots := PackedVector3Array()
+var _looks := PackedByteArray()
+var _corner := 0
 var _goal: Variant
 var _hit: Variant
 var _marks: Array[Transform3D] = []
@@ -25,6 +37,7 @@ var _check := 0.0
 var _age := 0.0
 var _arrived := false
 var _turning := false
+var _long := false
 
 
 func setup(director: GlimDirector) -> void:
@@ -35,6 +48,19 @@ func setup(director: GlimDirector) -> void:
 	top_level = true
 	process_mode = Node.PROCESS_MODE_ALWAYS  # extinguish immediately in a paused menu
 	cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_spots.resize(QUADS * 6)
+	_looks.resize(QUADS * 6 * LOOK)
+	var blank := []
+	blank.resize(Mesh.ARRAY_MAX)
+	blank[Mesh.ARRAY_VERTEX] = _spots
+	var white := PackedColorArray()
+	white.resize(_spots.size())
+	blank[Mesh.ARRAY_COLOR] = white
+	var flat := PackedVector2Array()
+	flat.resize(_spots.size())
+	blank[Mesh.ARRAY_TEX_UV] = flat
+	blank[Mesh.ARRAY_TEX_UV2] = flat
+	_draw.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, blank, [], {}, Mesh.ARRAY_FLAG_USE_DYNAMIC_UPDATE)
 	mesh = _draw
 	var mat := ShaderMaterial.new()
 	mat.shader = Light
@@ -43,15 +69,46 @@ func setup(director: GlimDirector) -> void:
 	director.guide_spoke.connect(func(_line: String) -> void:
 		_check = 0.0
 		_age = 0.0)
-	_bot.add_child(self)
+	if _bot:
+		_bot.add_child(self)
+	else:
+		_world.add_child(self)
+
+
+func _lumi() -> Node3D:
+	return _bot.target if _bot else _world.get("patch") as Node3D
+
+
+func _lamp() -> Vector3:
+	return _bot.projection_origin() if _bot else _lumi().global_position
+
+
+func _show_s() -> float:
+	return LONG_SHOW_S if _long else SHOW_S
+
+
+## The guide's strength is read live, so a change in the settings starts a fresh gesture.
+func _match_level() -> void:
+	var long := Settings.guide_level == Access.Guide.STRONG or _objectives.way_shown()
+	if long == _long:
+		return
+	_long = long
+	_route.count = LONG_COUNT if long else Route.COUNT
+	_age = 0.0
+	_check = 0.0
+	_marks.clear()
 
 
 func _covered() -> bool:
-	if get_tree().paused or Loader.active or Settings.hud_mode == Settings.HudMode.HIDDEN:
+	if get_tree().paused or Loader.active or (Settings.hud_mode == Settings.HudMode.HIDDEN and not _long):
 		return true
-	if not _bot.target or not _bot.is_visible_in_tree() or _bot.broken or _bot.wake < 1.0 or _director._moment:
+	if (Settings.guide_level == Access.Guide.OFF or not _bot) and not _objectives.way_shown():
 		return true
-	if (_director.panel and _director.panel.is_open) or (_director.scan and _director.scan.active()):
+	if _bot and (not _bot.target or not _bot.is_visible_in_tree() or _bot.broken or _bot.wake < 1.0):
+		return true
+	if _director._moment or not _lumi():
+		return true
+	if (_director.panel and _director.panel.is_open) or (_director.scan and _director.scan.holds_guide()):
 		return true
 	var hud := _world.get("hud") as CanvasLayer
 	# The arrival title holds the objective longer than one whole gesture.
@@ -67,8 +124,8 @@ func _covered() -> bool:
 func _release() -> void:
 	if visible:
 		visible = false
-		_bot.aim_lens(null)
-		_draw.clear_surfaces()
+		if _bot:
+			_bot.aim_lens(null)
 
 
 func _reset() -> void:
@@ -94,7 +151,8 @@ func _set_goal(point: Vector3, at: Vector3) -> void:
 		_age = 0.0
 	elif not _arrived and dist <= ARRIVAL_M:
 		_arrived = true
-		_bot.celebrate()
+		if _bot:
+			_bot.celebrate()
 	_goal = point
 
 
@@ -104,7 +162,7 @@ func _sample(at: Vector3) -> void:
 		_reset()
 		return
 	_set_goal(destination, at)
-	if _arrived or _age >= SHOW_S:
+	if _arrived or _age >= _show_s():
 		return
 	_hit = null
 	var space := get_world_3d().direct_space_state
@@ -125,7 +183,7 @@ func _sample(at: Vector3) -> void:
 			_marks = _route.guide(at, destination, Vector3.ZERO, bend)
 			_anchor = at
 			return
-	if at.distance_to(destination) <= LASER_M and not _route.bale_in_first_step(at, destination):
+	if _bot and at.distance_to(destination) <= LASER_M and not _route.bale_in_first_step(at, destination):
 		var aim: Vector3 = destination + destination.normalized() * 0.27
 		var q := PhysicsRayQueryParameters3D.create(_bot.projection_origin(), aim, PhysLayers.SOLID)
 		var hit := space.intersect_ray(q)
@@ -148,7 +206,7 @@ func _sample(at: Vector3) -> void:
 	elif redraw:
 		# Cast from Juno's side of the path so the first step stays in
 		# view past Lumi. A narrow doorway can require the centre line.
-		var offset := (_bot.global_position - at).slide(at.normalized()).normalized() * 1.16
+		var offset := (_bot.global_position - at).slide(at.normalized()).normalized() * 1.16 if _bot else Vector3.ZERO
 		_marks = _route.guide(at, destination, offset)
 		_anchor = at
 
@@ -161,21 +219,25 @@ func _process(delta: float) -> void:
 		_route.setup(_world)
 		_objectives.changed.connect(func(_step: int) -> void: _check = 0.0)
 		_objectives.completed.connect(func(_step: int) -> void: _reset())
+	if not _bot and Glim.is_found():
+		queue_free()  # Juno is up: his own lamp has the job
+		return
+	_match_level()
 	if _covered():
 		_reset()
 		return
 	if not _turning:
 		_age += delta
-	if _age >= REPEAT_S:
+	if _age >= (LONG_REPEAT_S if _long else REPEAT_S):
 		_age = 0.0
 		_check = 0.0
 		_marks.clear()
-	var at := _bot.target.global_position
+	var at := _lumi().global_position
 	_check -= delta
 	if _check <= 0.0:
 		_sample(at)
 		_check = CHECK_S
-	if _arrived or _age >= SHOW_S or (_hit == null and _marks.is_empty()):
+	if _arrived or _age >= _show_s() or (_hit == null and _marks.is_empty()):
 		_turning = false
 		_release()
 		return
@@ -218,19 +280,20 @@ func _project(camera: Camera3D, at: Vector3) -> void:
 		# Give the player the full gesture once the route comes into view.
 		_age = 0.0
 		_turning = false
-	_bot.aim_lens(first)
+	if _bot:
+		_bot.aim_lens(first)
 	visible = true
-	global_position = _bot.projection_origin()
-	var alpha := smoothstep(0.0, 0.28, _age) * (1.0 - smoothstep(SHOW_S - 0.44, SHOW_S, _age))
+	global_position = _lamp()
+	var alpha := smoothstep(0.0, 0.28, _age) * (1.0 - smoothstep(_show_s() - 0.44, _show_s(), _age))
 	var still := Settings.reduced_motion
-	_draw.clear_surfaces()
-	_draw.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	_corner = 0
 	var side := (first - global_position).cross(camera.global_position - global_position).normalized()
 	if side.is_zero_approx():
 		side = camera.global_basis.x
 	var lamp_up := camera.global_basis.y * 0.135
 	var lamp_side := camera.global_basis.x * 0.135
-	_quad(global_position - lamp_up, global_position + lamp_up, lamp_side, lamp_side, 4, alpha, 1.0 if _hit == null else 0.0)
+	if _bot:
+		_quad(global_position - lamp_up, global_position + lamp_up, lamp_side, lamp_side, 4, alpha, 1.0 if _hit == null and not _long else 0.0)
 	if _hit != null:
 		var glint := -1.0 if still else fmod(_age * 0.92, 1.28)
 		_quad(global_position, first, side * 0.078, side * 0.13, 0, alpha, glint)
@@ -238,12 +301,13 @@ func _project(camera: Camera3D, at: Vector3) -> void:
 		var edge := camera.global_basis.x * 0.28
 		_quad(first - up, first + up, edge, edge, 3, alpha, glint)
 	else:
-		_quad(global_position, first, side * 0.027, side * 0.54, 1, alpha, -1.0 if still else _age)
+		if _bot:
+			_quad(global_position, first, side * 0.027, side * 0.54, 1, alpha, -1.0 if still else _age)
 		for i: int in _marks.size():
 			var step := _marks[i]
 			var half := -step.basis.z * 0.59
 			var edge := step.basis.x * 0.56
-			var pulse := 0.9 if still else 0.84 + 0.16 * cos(_age * 4.3 - i * 1.16)
+			var pulse := 0.9 if still or _long else 0.84 + 0.16 * cos(_age * 4.3 - i * 1.16)
 			# Light the ground in order out from the lamp. Follow the same
 			# clock as the cone even when a low frame rate skips a step.
 			if not still:
@@ -251,17 +315,35 @@ func _project(camera: Camera3D, at: Vector3) -> void:
 				pulse *= smoothstep(start, start + 0.14, _age)
 			var strength := alpha * pulse * smoothstep(0.45, 1.75, step.origin.distance_to(at))
 			_quad(step.origin - half, step.origin + half, edge, edge, 2, strength)
-	_draw.surface_end()
+	_write()
 
 
 func _quad(a: Vector3, b: Vector3, left: Vector3, right: Vector3, kind: int, alpha: float, phase: float = 0.0) -> void:
+	if _corner >= _spots.size():
+		return
 	# A cone is a trapezoid. Its lateral distance and width each interpolate
 	# linearly. Their ratio does not, so divide them per pixel in the shader.
 	var start_width := left.length() / right.length()
 	for uv: Vector2 in [Vector2(-1, 0), Vector2(1, 0), Vector2(1, 1), Vector2(-1, 0), Vector2(1, 1), Vector2(-1, 1)]:
 		var width := start_width if uv.y == 0.0 else 1.0
-		_draw.surface_set_color(Color(uv.y, 1.0, 1.0, alpha))
-		_draw.surface_set_uv(Vector2(uv.x * width, width))
-		_draw.surface_set_uv2(Vector2(kind, phase))
+		var at := _corner * LOOK
+		_looks.encode_u32(at, Color(uv.y, 0.0 if _long else 1.0, 1.0, alpha).to_abgr32())  # green: amber 1, Juno's cyan 0
+		_looks.encode_float(at + 4, uv.x * width)
+		_looks.encode_float(at + 8, width)
+		_looks.encode_float(at + 12, kind)
+		_looks.encode_float(at + 16, phase)
 		var corner := a + left * uv.x if uv.y == 0.0 else b + right * uv.x
-		_draw.surface_add_vertex(corner - global_position)
+		_spots[_corner] = corner - global_position
+		_corner += 1
+
+
+## The corners not in use all lie on the last one, where they cover nothing.
+func _write() -> void:
+	var box := AABB(_spots[0], Vector3.ZERO)
+	for i: int in _corner:
+		box = box.expand(_spots[i])
+	for i: int in range(_corner, _spots.size()):
+		_spots[i] = _spots[_corner - 1]
+	custom_aabb = box
+	_draw.surface_update_vertex_region(0, 0, _spots.to_byte_array())
+	_draw.surface_update_attribute_region(0, 0, _looks)

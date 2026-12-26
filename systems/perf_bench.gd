@@ -68,6 +68,7 @@ var _late: bool = false
 var _late_note: String = ""
 var _scale: float = 1.0
 var _stop: bool = false
+var _going: bool = false          # from the start until the card is closed
 var _sampling: bool = false
 var _step: String = ""
 var _frames: Dictionary = {}      # step -> PackedFloat32Array of frame times (ms)
@@ -93,11 +94,11 @@ var _card_open: bool = false
 static func blocked(tree: SceneTree) -> String:
 	var w: Node = tree.current_scene
 	var so: SliceOrbit = w.get("orbit") as SliceOrbit if w else null
-	if so == null or w.get("patch") == null or bool(w.get("building")) or Loader.busy():
+	if so == null or w.get("patch") == null or w.get("building") == true or Loader.busy():
 		return "The speed test starts in the game, once it has loaded."
 	if tree.paused or so.any_screen_open():
 		return "Close this screen first, then press F9 for the speed test."
-	if bool(w.get("launching")) or SaveManager.in_flight():
+	if w.get("launching") == true or SaveManager.in_flight():
 		return "The speed test waits until the flight is over."
 	var patch: Node3D = w.get("patch")
 	if so.globe == null or so.globe.site_manager == null or so.globe.site_manager.prefab(0) == null \
@@ -151,13 +152,16 @@ func _exit_tree() -> void:
 		_inst = null
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+## Before the game sees it: the world is built anew at the end of the test, so it stands behind this
+## node in the tree and was asked first. Esc opened the pause menu under the card.
+func _input(event: InputEvent) -> void:
+	if not (_card_open or _going):
+		return
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
+		get_viewport().set_input_as_handled()
 		if _card_open:
-			get_viewport().set_input_as_handled()
 			_close()
-		elif _sampling:
-			get_viewport().set_input_as_handled()
+		else:
 			_stop = true
 
 
@@ -438,7 +442,7 @@ static func _walk_diff(at: String, x: Variant, y: Variant) -> void:
 ## Save keys that are clocks (they tick between a load and the look at it).
 const CLOCKS: Array = [["stats", "time_played"], ["orbit", "day_t"], ["flags", "orbit_spin"], ["flags", "time_of_day"],
 	["flags", "sky_turns_verdance"], ["orbit", "keep_t"],
-	["flags", "banter", "t"], ["flags", "beetle_wait"]]  # the night sky's turns, the keepers' tick, the small talk's clock and the beetles' wait run on the same way
+	["flags", "banter", "t"], ["flags", "beetle_wait"], ["flags", "songs", "first_s"]]  # the night sky's turns, the keepers' tick, the small talk's clock, the beetles' wait and the first CD's run on the same way
 
 
 ## The heavy case, in memory only (the state was taken before): the start area clean and fully
@@ -535,6 +539,7 @@ func _run() -> void:
 	# 1. The state, as a save in memory; from here on nothing is written to disk: not the save
 	# (SaveManager), not the profile (the system's progress, worlds, relics: CradleMode), not Steam.
 	active = true
+	_going = true
 	var profile_writes: bool = CradleMode.persist
 	CradleMode.persist = false
 	var control: bool = DevHooks.has("bench-control")

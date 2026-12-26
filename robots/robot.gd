@@ -97,7 +97,7 @@ func set_job(j: String) -> void:
 		remove_meta("dump_to")
 	_busy = 0.8
 	Vfx.burst("sparkle", global_position + Vector3(0, 0.6, 0), Color(1.0, 0.8, 0.4), 0.5)
-	Audio.play("servo", 1.3, -10.0)
+	Audio.play("servo", 1.3, -10.0, 0.04, "robot")
 
 
 func rebuild_visual() -> void:
@@ -567,8 +567,8 @@ func _make_bale() -> void:
 	cube.global_position = global_position + global_transform.basis.z * 0.7 + Vector3(0, 0.5, 0)
 	cube.linear_velocity = global_transform.basis.z * 0.8
 	_busy = 0.9
-	Audio.play("crunch", 1.3, -12.0)
-	Audio.play("clunk", 1.2, -10.0)
+	Audio.play("crunch", 1.3, -12.0, 0.04, "robot")
+	Audio.play("clunk", 1.2, -10.0, 0.04, "robot")
 	GameState.inc_stat("robot_bales")
 	log_stats["bales"] = float(log_stats["bales"]) + 1.0
 
@@ -676,7 +676,7 @@ func _spray_at(g: Garden, at: Vector3, radius: float) -> void:
 	if Vector2(d.x, d.z).length() > 0.05:
 		rotation.y = atan2(-d.x, -d.z)
 	_busy = (0.6 + 0.08 * n) / maxf(stat("work_rate"), 0.3)
-	Audio.play("steam", 1.5, -16.0)
+	Audio.play("steam", 1.5, -16.0, 0.04, "robot")
 
 
 ## The thirstiest planted slot (zone first), skipping slots another waterer is heading for.
@@ -742,7 +742,7 @@ func _do_refill(delta: float, tank: float) -> Vector3:
 	if _refill_fx_t <= 0.0:
 		_refill_fx_t = 0.5
 		Vfx.burst("soil", to_global(visual.hopper_point) + Vector3(0, 0.15, 0), Color(0.55, 0.8, 1.0, 0.8), 0.25)
-		Audio.play("steam", 0.7, -20.0)
+		Audio.play("steam", 0.7, -20.0, 0.04, "robot")
 	if water >= tank - 0.01 or (got <= 0.0 and want > 0.0):
 		if water < tank * 0.3 and got <= 0.0:
 			_refill = {}  # that tank ran dry; try another point
@@ -919,7 +919,7 @@ func _think_haul(deliver_only: bool = false) -> Vector3:
 		carried.append(_target_bale)
 		_target_bale = null
 		_busy = 0.6
-		Audio.play("servo", 0.8, -14.0)
+		Audio.play("servo", 0.8, -14.0, 0.04, "robot")
 	return m2
 
 
@@ -936,7 +936,7 @@ func _haul_deliver() -> Vector3:
 		log_stats["hauled"] = float(log_stats["hauled"]) + carried.size()
 		carried.clear()
 		_busy = 0.5
-		Audio.play("clunk", 0.9, -10.0)
+		Audio.play("clunk", 0.9, -10.0, 0.04, "robot")
 	return m
 
 

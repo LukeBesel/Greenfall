@@ -1,8 +1,8 @@
 class_name LateWorks
 extends Node3D
 ## [late works] Big things to buy late on planets 2 to 5, in stages (docs/LATE_WORKS.md,
-## data/late_works.json): a landmark, a grand base upgrade and a ride for Lumi. Optional for good:
-## no goal, no share of the 100%, no income, no timer.
+## data/late_works.json): a landmark, a grand base upgrade and a ride for Lumi. Optional: no
+## share of the 100%, no income, no timer. Only Rime's card asks for one (planet/planets/rime/tales/wish.gd).
 ## They open once every base of the planet's story is awake. Each then has a drawing board on the
 ## home pad (E buys the first stage); later stages are bought at the work itself or, like the first,
 ## from the workbench (Upgrades, Base: rows()). A purchase is paid and saved first; then a short film
@@ -13,6 +13,10 @@ extends Node3D
 
 const PATH := "res://data/late_works.json"
 const FLAG := "late_works"
+const SEEN := "late_works_seen"    ## Lumi stood before every drawing on the pad, or built from it
+const SEEN_IDS := "late_works_seen_ids"  ## which of them so far
+const SEEN_M := 4.0
+const SEEN_LOOKS := 4                ## looks in a row (CHECK_S apart): running past the boards is not seeing them
 const OPEN := "late_works_open"    ## stays open once it was
 const TOLD := "late_works_told"
 const RIDE := "res://systems/late/late_ride.gd"
@@ -34,6 +38,7 @@ var _films: Array[Dictionary] = [] ## purchases not shown yet: {id, stage}
 var _t := 0.0
 var _calm := 0.0
 var _night := -1.0
+var _seen_looks: Dictionary = {}  ## id -> looks in a row with Lumi beside its board
 
 
 # --- Data and rules ---------------------------------------------------------------------------
@@ -131,6 +136,7 @@ func _setup() -> void:
 		works[id] = {"def": d, "frame": frame_at(d["pos"]), "root": null, "body": null, "stage": 0, "ride": null}
 		if stage(id) > 0:
 			_clear_ground(id, false)
+			_saw(id)
 	if ["walk-late-works", "late-works-shots", "late-works-probe", "late-works-beauty", "late-works-clip"].any(DevHooks.has):
 		var dev: Node = (load("res://tools/walk_late_works.gd") as GDScript).new()
 		dev.set("late", self)
@@ -184,7 +190,7 @@ func _process(delta: float) -> void:
 
 
 func _screen_free() -> bool:
-	return not bool(world.get("building")) and not Loader.busy() and not get_tree().paused and not _orbit().any_screen_open() \
+	return world.get("building") != true and not Loader.busy() and not get_tree().paused and not _orbit().any_screen_open() \
 		and not SaveManager.in_flight() and not StoryScene.busy(world)
 
 
@@ -207,6 +213,43 @@ func _look() -> void:
 		elif shown > 0 and away < NEAR_M and int(w["stage"]) != shown:
 			_stand(id, shown)
 		_board(id)
+		var by: bool = _boards.has(id) and lumi.global_position.distance_to((_boards[id] as Node3D).global_position) < SEEN_M
+		_seen_looks[id] = int(_seen_looks.get(id, 0)) + 1 if by else 0
+		if int(_seen_looks[id]) >= SEEN_LOOKS:
+			_saw(id)
+
+
+## Lumi knows this work's drawing. SEEN is set once none on the pad is left to look at.
+func _saw(id: String) -> void:
+	if GameState.flags.get(SEEN, false):
+		return
+	if not GameState.flags.get(SEEN_IDS) is Array:
+		GameState.flags[SEEN_IDS] = []
+	var ids: Array = GameState.flags[SEEN_IDS]
+	if not id in ids:
+		ids.append(id)
+	GameState.flags[SEEN] = _unseen() == ""
+
+
+## The first drawing on the pad he has not stood before ("" when there is none).
+static func _unseen() -> String:
+	var ids: Variant = GameState.flags.get(SEEN_IDS)
+	for d: Dictionary in defs():
+		var id: String = str(d["id"])
+		if stage(id) == 0 and offered(id) and not (ids is Array and id in ids):
+			return id
+	return ""
+
+
+## The drawing a card step leads to: one he has not looked at yet, else the first work that can be had
+## (null: none left, or not open yet).
+func first_board() -> Variant:
+	if _unseen() != "":
+		return desk(_unseen()).origin
+	for d: Dictionary in defs():
+		if offered(str(d["id"])):
+			return desk(str(d["id"])).origin
+	return null
 
 
 func _free(id: String) -> void:
@@ -301,7 +344,7 @@ func board(id: String) -> LateBoard:
 
 
 func _prompt(id: String) -> String:
-	return tr("E   build %s: %s") % [tr(str(def(id)["name"])), tr(str(next_stage(id).get("name", "")))]
+	return tr("E   build %s: %s") % [tr(str(def(id)["name"])), tr(str(next_stage(id).get("name", "")))] + "  (%s)" % Currencies.cost_text(cost(id))
 
 
 # --- Buying -----------------------------------------------------------------------------------
@@ -336,6 +379,7 @@ func buy(id: String) -> bool:
 		return false
 	var n: int = stage(id) + 1
 	state()[id] = n
+	_saw(id)
 	_films.append({"id": id, "stage": n})
 	_clear_ground(id, n == 1)
 	Audio.play("buy", 0.85, -4.0)
@@ -468,7 +512,9 @@ func _plain_cams(root: Node3D, id: String) -> Array:
 func _aim(cam: Camera3D, root: Node3D, c: Array, k: float) -> void:
 	var from: Vector3 = c[0]
 	var at: Vector3 = c[1]
-	var arm: Vector3 = (from - at).rotated(Vector3.UP, lerpf(-0.1, 0.1, k)) * lerpf(1.03, 0.97, k)
+	var arm := from - at
+	if not Settings.reduced_motion:
+		arm = arm.rotated(Vector3.UP, lerpf(-0.1, 0.1, k)) * lerpf(1.03, 0.97, k)
 	var p: Vector3 = root.global_transform * (at + arm)
 	var ground: Vector3 = _orbit().globe.terrain.ground(p.normalized())
 	if p.length() < ground.length() + 1.5:
@@ -479,15 +525,23 @@ func _aim(cam: Camera3D, root: Node3D, c: Array, k: float) -> void:
 ## Lumi stands inside what just became solid: out to its desk.
 func _step_clear(root: Node3D) -> void:
 	var lumi := world.get("patch") as Patch
-	if lumi == null or lumi.global_position.distance_to(root.global_position) > 60.0:
+	if not SiteReach._alive(lumi) or lumi.global_position.distance_to(root.global_position) > 60.0:
 		return
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	if not is_instance_valid(root) or not blocked(lumi.global_position):
+	var planet: String = PlanetCfg.current
+	for k: int in 2:
+		await get_tree().physics_frame
+		if not SiteReach._alive(self) or not SiteReach._alive(root) or not SiteReach._alive(world) \
+				or not SiteReach._alive(lumi) or world.get("patch") != lumi \
+				or world.get("launching") == true or PlanetCfg.current != planet:
+			return
+	if not blocked(lumi.global_position):
 		return
-	var id: String = str(root.name).trim_prefix("Late_")
-	var to: Transform3D = desk(id)
-	lumi.place_on_sphere(to * Vector3(0, 0.3, 2.0), -to.basis.z)
+	# (Not by its name: the stage before it still has that in the frame the new one comes.)
+	for id: String in works:
+		if works[id]["root"] == root:
+			var to: Transform3D = desk(id)
+			lumi.place_on_sphere(to * Vector3(0, 0.3, 2.0), -to.basis.z)
+			return
 
 
 ## Something solid of a work, not the ground, is where Lumi would stand at p.
@@ -512,8 +566,13 @@ func _tell() -> void:
 	_calm = _calm + CHECK_S if quiet else 0.0
 	if _calm < CALM_S:
 		return
+	var tide: Node = world.get_node_or_null("TideFun") if PlanetCfg.current == "tidewell" else null
+	if tide != null and not bool(tide.call("works_may_call")):
+		return  # still owed, including after a flight back to the home pad
 	GameState.flags[TOLD] = true
 	var said: Array[String] = []
 	for l: String in planet_cfg().get("lines", []):
 		said.append(tr(l))
+	if tide != null and not said.is_empty():
+		tide.call("space_invitations", said[0], true)
 	StoryArc.speak(world, said)

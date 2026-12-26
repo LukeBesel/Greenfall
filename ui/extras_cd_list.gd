@@ -3,6 +3,8 @@ extends RefCounted
 ## [tunes] The Keepsakes "CD player" tab (ui/extras_panel.gd): your CDs with the artist, locked
 ## ones with a lock and where they are found, a Shuffle row on top, and what is playing now.
 
+const UsbClues := preload("res://systems/usb_clues.gd")
+
 
 static func _t(s: String) -> String:
 	return TranslationServer.translate(s)
@@ -27,11 +29,14 @@ static func _col(body: Control, share: float, title: String) -> VBoxContainer:
 	return vb
 
 
-## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
+## A starter track can already be listed while the first CD is still buried.
 static func access_hint() -> String:
+	if not Tunes.first_cd_found():
+		return _t("Keep scooping trash in Landing Yard to find your first CD.")
 	return _t("Use the CD player at base or fit Juno’s Music upgrade.")
 
 
+## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
 static func _where(id: String) -> String:
 	var hint := Tunes.secret_hint(id)
 	if not hint.is_empty():
@@ -41,6 +46,14 @@ static func _where(id: String) -> String:
 	if site >= 0:
 		return _t("Hidden under the trash in %s") % TreasureShelf.base_label(pid, site, "cd:" + id)
 	return _t("Found on %s") % Tunes.planet_name(pid)
+
+
+## Give each name its own line so the row can still fit beside the lock.
+static func _locked_text(id: String) -> String:
+	var site := UsbClues.clue_site(id)
+	if site >= 0:
+		return "%s\n%s" % [_t(Tunes.title(id)), TreasureShelf.base_label("verdance", site, "cd:" + id)]
+	return "? ? ?\n%s" % _where(id)
 
 
 static func _wrap(text: String, size: int, col: Color) -> Label:
@@ -75,7 +88,8 @@ static func _row(parent: Control, text: String, icon: String, icon_col: Color, c
 	return b
 
 
-## `on_btn` gets every row (the panel focuses the first); `rebuild` redraws the tab.
+## The panel schedules one focus after rebuilding. Give it the selected
+## disc or Shuffle, so its deferred focus agrees with the marked row.
 static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callable) -> void:
 	var avail: Array[String] = Tunes.listed()  # [one planet] without the CDs of closed planets
 	var mode: String = Radio.playing()
@@ -91,8 +105,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			rebuild.call())
 	if mode == Tunes.SHUFFLE:
 		ExtrasPanel._mark(shuf)
-	on_btn.call(shuf)
-	var focus: Button = shuf if mode == Tunes.SHUFFLE else null
+	var focus: Button = shuf
 	for id: String in avail:
 		var ok: bool = Tunes.is_found(id)
 		var cur: bool = id == mode
@@ -101,7 +114,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		if ok:
 			txt = "%s%s\n%s" % ["▶  " if cur else "", _t(Tunes.title(id)), _t("by %s") % _t(Tunes.artist_name(id))]
 		else:
-			txt = "? ? ?\n%s" % _where(id)
+			txt = _locked_text(id)
 		var b: Button = _row(left, txt, "" if playable else "lock", Color(UITheme.MUTED, 0.7), func() -> void:
 			if not ok:
 				EventBus.toast.emit(_t("Not found yet: %s.") % _where(id), "hint")
@@ -115,8 +128,6 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 		b.add_theme_color_override("font_color", UITheme.CREAM if playable else UITheme.MUTED)
 		if cur:
 			ExtrasPanel._mark(b)
-		on_btn.call(b)
-		if cur:
 			focus = b
 	if not Tunes.held().is_empty():
 		left.add_child(UITheme.label(_t("CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d") % [Tunes.held().size(), Tunes.case_size()], 14, UITheme.MUTED))
@@ -125,9 +136,7 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 				Tunes.play_scratched(id)
 				rebuild.call())
 			sb.add_theme_color_override("font_color", UITheme.CREAM)
-			on_btn.call(sb)
-	if focus:
-		focus.call_deferred("grab_focus")
+	on_btn.call(focus)
 	var right: VBoxContainer = _col(body, 1.0, _t("NOW PLAYING"))
 	var disc := CollectIcon.new("disc", mode != "", CodexScreen.COLLECT_COLOR, 64.0)
 	disc.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
@@ -143,11 +152,10 @@ static func build(_panel: Node, body: Control, on_btn: Callable, rebuild: Callab
 			if str(Tunes.song(id).get("desc", "")) != "":
 				right.add_child(_wrap(_t(str(Tunes.song(id).get("desc", ""))), 15, UITheme.MUTED))
 			right.add_child(_wrap("%s  ·  %s" % [_t(str(a.get("genre", ""))), _t(str(a.get("bio", "")))], 14, UITheme.MUTED))
-		var off: Button = _row(right, _t("Turn off (back to the day's music)"), "", Color.WHITE, func() -> void:
+		_row(right, _t("Turn off (back to the day's music)"), "", Color.WHITE, func() -> void:
 			Radio.play("")
 			EventBus.toast.emit(_t("The CD player goes quiet. The day's music comes back."), "info")
 			rebuild.call(), 44)
-		on_btn.call(off)
 	else:
 		right.add_child(UITheme.label(_t("The day's music"), 22, UITheme.CREAM))
 		right.add_child(_wrap(_t("Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."), 15, UITheme.MUTED))

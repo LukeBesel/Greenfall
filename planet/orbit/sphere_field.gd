@@ -1206,6 +1206,8 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 		var r: float = sqrt(rng.randf()) * hex_size * 0.92
 		var a: float = rng.randf() * TAU
 		var d: Vector3 = into_cell(cell, (ctr + (f.x * cos(a) + f.z * sin(a)) * (r / grid.radius_m)).normalized())  # [v14qa]
+		if keep_out.is_valid() and bool(keep_out.call(d)):
+			d = _float_off(cell, d, k)
 		var fl: Array = FLOATERS[rng.randi() % FLOATERS.size()]
 		if fl[1] == "old_tyre" and (small_only.has(cell) or lift1_only.has(cell)):  # [v2feel] no heavy floaters at the start
 			fl = FLOATERS[0]
@@ -1232,6 +1234,23 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 	_mz_done = out
 	_lay_catch_up(cell, left)  # [opus O040]
 	return out
+
+
+## Another spot in its cell for a floater that came down where something stands in the water (YardKeepOut).
+## Its own dice: every other piece lies as it always did. With no free spot it stays: a lake has no other
+## ground to put it on, and a cell that lost its last piece here could never be cleaned.
+func _float_off(cell: int, d: Vector3, k: int) -> Vector3:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, cell, k, 6073])
+	var ctr: Vector3 = grid.centers[cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	for t: int in KEEP_OUT_TRIES * 2:
+		var r: float = sqrt(rng.randf()) * hex_size * 0.92
+		var a: float = rng.randf() * TAU
+		var to: Vector3 = into_cell(cell, (ctr + (f.x * cos(a) + f.z * sin(a)) * (r / grid.radius_m)).normalized())
+		if not bool(keep_out.call(to)):
+			return to
+	return d
 
 
 ## [opus O040] A cell laid across frames (materialize_step) reads as not made until its last piece,
@@ -1276,8 +1295,12 @@ func to_dict() -> Dictionary:
 ## come back there. Cells laid whole-cell gone or never touched are not written.
 func _taken_slots() -> Dictionary:
 	var out: Dictionary = {}
-	for c: int in hex_pieces.size():
-		if materialized[c] == 0 or hex_clean[c] == 1 or hex_water[c] == 1:
+	var c := -1
+	while true:  # only the made cells: walking all 655,000 of Anvil took 20 ms of every save
+		c = materialized.find(1, c + 1)
+		if c < 0:
+			break
+		if hex_clean[c] == 1 or hex_water[c] == 1:
 			continue
 		var ps: PackedInt32Array = hex_pieces[c]
 		if ps.is_empty():
@@ -1291,9 +1314,9 @@ func _taken_slots() -> Dictionary:
 				any = true
 		if any:
 			out[str(c)] = Marshalls.raw_to_base64(bits)
-	for c: Variant in _saved_taken:  # saved but not made this session: keep as loaded
-		if not out.has(str(c)) and materialized[int(c)] == 0 and cell_dirty(int(c)):
-			out[str(c)] = _saved_taken[c]
+	for k: Variant in _saved_taken:  # saved but not made this session: keep as loaded
+		if not out.has(str(k)) and materialized[int(k)] == 0 and cell_dirty(int(k)):
+			out[str(k)] = _saved_taken[k]
 	return out
 
 

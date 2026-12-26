@@ -1,9 +1,11 @@
 class_name OchreFinish
 extends Node
 ## [ochre-finish] Ochre's finish moment: the short film that plays when the planet reaches 100%
-## clean. The spring at Spring Terraces breaks through, runs down the benches of the pit as a thin
-## bright stream and pools on the pit floor; green follows the water, the wind pump turns, the
-## mirrors catch the suns once; then Ochre from the air, a blue thread across the ochre. No words.
+## clean. First the pit as it was found: dust, dead machines. The spring at Spring Terraces breaks
+## through, runs down the benches, fills a pool on every one of them and the pond on the pit's floor;
+## grass, flowers and palms follow the water, the player's robots at work among them, the wind pump
+## turns. Then sundown: Lumi and Juno on the rim, the first picture's view again with water on every
+## bench, and Sam's 332 lamps waking from the lamp beside him to every base on the horizon. No words.
 ## After it the game says its usual "Ochre is restored. System: N%." and files the letter.
 ##
 ##   OchreFinish.play(host, {"world": world}, done)
@@ -26,6 +28,7 @@ signal finished
 
 const SHOTS_PATH := "res://data/planets/ochre/finish_shots.json"
 const Synth := preload("res://audio/ambience_synth.gd")
+const STAGE_LAYER: int = 15  # over the world's own cards, under the menus (story/finish/verdance_finish.gd)
 const TAG := "[ochre-finish]"
 
 ## True while the film owns the screen.
@@ -44,6 +47,7 @@ var _total: float = 0.0
 var _t: float = 0.0  # film seconds (tools/intro_capture.gd reads it)
 var _over: bool = false
 var _shot_i: int = -1
+var _began_i: int = -1
 var _cues_done: Dictionary = {}
 var _beds: Dictionary = {}  # id -> AudioStreamPlayer
 var _fading_out: bool = false
@@ -110,6 +114,7 @@ func _run() -> void:
 	_cine.world = world
 	add_child(_cine)
 	_cine.begin()
+	StoryScene.stand_still(world)
 	if DevHooks.has("intro-frames"):  # dev: the film as a frame sequence
 		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.set("intro", self)
@@ -117,7 +122,7 @@ func _run() -> void:
 	var first_fade: float = float(_cfg.get("lead_in", 0.6))
 	_cine.fade_to(1.0, first_fade)
 	_layer = CanvasLayer.new()
-	_layer.layer = 2
+	_layer.layer = STAGE_LAYER
 	add_child(_layer)
 	_set = OchreFinishSet.new()
 	_set.cfg = _cfg
@@ -144,6 +149,8 @@ func _run() -> void:
 		var pause_at: float = DevHooks.get_f("ochre-finish-pause-at", -1.0)
 		if DevHooks.has("ochre-finish-stills"):
 			await _stills()
+		elif not DevHooks.has("intro-frames"):
+			await _warm()
 		_step(0.0)
 		while _t < _total and not _cine.skipped:
 			await _cine.frame
@@ -168,7 +175,7 @@ func _run() -> void:
 		# and only then is the set taken away: the world is never seen for a frame in between.
 		_veil_to(1.0, 0.2)
 		_cine.fade_to(1.0, 0.2)
-		await get_tree().create_timer(0.3, true, false, true).timeout
+		await StoryScene.wait(self, 0.3)
 	_close_set()
 	_cine.end()
 	await _cine.ended
@@ -217,6 +224,20 @@ func _stills() -> void:
 			await _cine.frame
 		get_viewport().get_texture().get_image().save_jpg("%s/still_%05d.jpg" % [dir, int(round(_t * 100.0))], 0.9)
 	_t = _total
+
+
+## Every shot drawn once behind the black, so nothing has to be made ready in the middle of the film.
+func _warm() -> void:
+	var from: float = _t
+	for s: Array in _shots:
+		if _cine.skipped:
+			break
+		_t = lerpf(float(s[0]), float(s[1]), 0.5)
+		_shot_i = _shots.find(s)  # no fade, no line in the log
+		_step(0.0, true)
+		await _cine.frame
+	_t = from
+	_shot_i = -1
 
 
 ## The film's own black over the set. One tween at a time: a new fade ends the one before it.
@@ -313,7 +334,7 @@ func _resolve(tracks: Dictionary) -> Dictionary:
 	return out
 
 
-func _step(dt: float) -> void:
+func _step(dt: float, silent: bool = false) -> void:
 	var i: int = 0
 	while i + 1 < _shots.size() and _t >= float(_shots[i][1]):
 		i += 1
@@ -337,6 +358,15 @@ func _step(dt: float) -> void:
 			_set.amounts[k] = track(_tracks[k], _t)
 	if Settings.reduced_motion:
 		_set.amounts["glint"] = 0.0
+	if i != _began_i:
+		_began_i = i
+		_set.show_found(bool(sh.get("found", false)))
+		_set.life.begin_shot(sh)
+	var hour: Variant = sh.get("look", "day")
+	if hour is Array:
+		_set.set_look(str(hour[0]), str(hour[1]), _ease(clampf((_t - t0) / dur, 0.0, 1.0), str(sh.get("look_ease", "inout"))))
+	else:
+		_set.set_look(str(hour), str(hour), 0.0)
 	_set.amounts["wide"] = float(sh.get("stream_wide", 1.0))
 	# The camera.
 	var c: Dictionary = sh.get("cam", {})
@@ -344,6 +374,8 @@ func _step(dt: float) -> void:
 	var anchor: String = str(c.get("anchor", "spring"))
 	var look_anchor: String = str(c.get("look_anchor", anchor))
 	var from: Vector3 = _v(c.get("from"), Vector3(0, 3, -12))
+	if Settings.reduced_motion:
+		k = 1.0  # the camera stands where the shot would have ended
 	var on_bench: bool = bool(c.get("on_bench", false))
 	var at: Vector3 = from.lerp(_v(c.get("to"), from), k)
 	var pos: Vector3 = _set.bench_point(anchor, at) if on_bench else _set.world_point(anchor, at)
@@ -352,8 +384,9 @@ func _step(dt: float) -> void:
 	var look: Vector3 = _set.bench_point(look_anchor, look_at) if on_bench else _set.world_point(look_anchor, look_at)
 	var fov: Array = c.get("fov", [45.0, 45.0])
 	_set.place_camera(pos, look, lerpf(float(fov[0]), float(fov[1]), k), float(sh.get("near", 0.2)))
-	_set.frame(_t, dt)
-	_sound()
+	_set.frame(_t, dt, _t - t0)
+	if not silent:
+		_sound()
 
 
 # --- Sound: the game's own sounds, nothing new --------------------------------------------------

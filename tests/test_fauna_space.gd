@@ -135,6 +135,43 @@ func test_live_fauna_refuses_overlapping_spots() -> void:
 	assert_gt(gap, FaunaSpace.radius_of("fox", "quad") + FaunaSpace.radius_of("deer", "deer") - 0.05, "pushed apart")
 
 
+## Out of town the globe curves away under the hub's frame: height counts from the ground there.
+func test_props_and_trees_far_from_the_hub() -> void:
+	var lamp := AABB(Vector3(99.2, -8.0, 0), Vector3(1.6, 5.4, 0.4))
+	assert_false(FaunaSpace.perch_sized(lamp), "below the frame's own ground")
+	assert_true(FaunaSpace.perch_sized(lamp, -8.0), "a lamp post on the ground there")
+	assert_true(FaunaSpace.prop_sized(lamp, -8.0))
+	var s := FaunaSpace.new()
+	var m: Mesh = FloraKit.mesh("tree_oak_2")
+	s._add_plant("tree_oak_2", AABB(Vector3(97, -8, -3), Vector3(5, 7, 5)), Transform3D(Basis(), Vector3(100, -8, 0)), m)
+	assert_between(s.perches.size(), 1, 3, "a tree has places to sit")
+	assert_true(s.blocked(Vector3(100, -8, 0), 0.2), "its trunk is in the way")
+	assert_false(s.blocked(Vector3(102, -8, 0), 0.2), "under its crown there is room")
+	for age: int in [1, 2]:
+		for sp: int in FloraKit.TREES.size():
+			var tm: Mesh = FloraKit.mesh(FloraKit.tree(sp, age, false))
+			var bs: Array[Vector4] = FaunaSpace.boughs(tm)
+			assert_gt(bs.size(), 0, "%s has a bough to sit on" % FloraKit.tree(sp, age, false))
+			for b: Vector4 in bs:
+				assert_lte(b.w, FaunaSpace.BOUGH_SWAY)
+	s._add_plant("fern", AABB(Vector3(0, 0, 0), Vector3(1, 0.6, 1)), Transform3D(), m)
+	assert_false(s.blocked(Vector3(0, 0, 0), 0.2), "ferns are walked through")
+
+
+func test_no_perch_inside_a_lamp() -> void:
+	var s := FaunaSpace.new()
+	s.perches = PackedVector3Array([Vector3(0, 4.6, 0), Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)])
+	s._tall = [AABB(Vector3(-0.1, 0, -0.1), Vector3(0.2, 4.6, 0.2)), AABB(Vector3(-0.3, 4.4, -0.3), Vector3(0.6, 0.8, 0.6))]
+	s._drop_covered()
+	assert_eq(s.perches, PackedVector3Array([Vector3(0, 5.2, 0), Vector3(9, 4.6, 0)]), "the pole's top is inside the lantern")
+
+
+func test_crowns_over_lamps() -> void:
+	assert_true(FaunaSpace.crown_sized(AABB(Vector3(-3, 0, -3), Vector3(6, 7, 6))), "a street tree")
+	assert_false(FaunaSpace.crown_sized(AABB(Vector3(-10, 0, -10), Vector3(20, 15, 20))), "a building")
+	assert_false(FaunaSpace.crown_sized(AABB(Vector3(-3, 8, -3), Vector3(6, 4, 6))), "a roof top")
+
+
 func test_songbird_perches() -> void:
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(-0.8, 0.1, -0.2), Vector3(1.6, 5.4, 0.4))), "a lamp post")
 	assert_true(FaunaSpace.perch_sized(AABB(Vector3(0, 9.0, 0), Vector3(3.0, 0.6, 0.5))), "a roof crown")
@@ -284,3 +321,137 @@ func test_walker_stops_in_front_of_a_post() -> void:
 		if fa._step(frog, 1.0, 0.05):
 			break
 	assert_gt(frog.pos.x, 2.0, "an animal inside a prop walks out")
+
+
+## Animals at the shore walked into parked cars and road barriers: longer than a prop, so not in the grid.
+func test_a_parked_car_is_in_the_way_as_it_stands() -> void:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	var car := MeshInstance3D.new()
+	var body := BoxMesh.new()
+	body.size = Vector3(1.9, 1.5, 4.8)
+	car.mesh = body
+	root.add_child(car)
+	car.global_transform = Transform3D(Basis(Vector3.UP, PI / 4.0), Vector3(20, 0.8, 20))
+	var wall := MeshInstance3D.new()
+	var shed := BoxMesh.new()
+	shed.size = Vector3(8, 3, 8)
+	wall.mesh = shed
+	root.add_child(wall)
+	wall.global_position = Vector3(-20, 1.5, -20)
+	var s := FaunaSpace.new()
+	assert_eq(s.scan(root), 1, "the car, not the house (that one has a collider)")
+	var along := Vector3(sin(PI / 4.0), 0, cos(PI / 4.0))
+	var across := Vector3(along.z, 0, -along.x)
+	for d: float in [-2.1, -1.0, 0.0, 1.0, 2.1]:
+		assert_true(s.blocked(car.position + along * d, 0.1), "%.1f m along it" % d)
+	assert_false(s.blocked(car.position + across * 1.8, 0.2), "beside it there is room")
+	assert_false(s.blocked(car.position + across * -1.8, 0.2))
+	assert_false(FaunaSpace.long_thing(Vector3(12, 0.2, 2.5), AABB(Vector3(-6, 0, -1), Vector3(12, 0.2, 2.5))), "a flat walkway")
+	assert_false(FaunaSpace.long_thing(Vector3(12, 0.5, 1), AABB(Vector3(-6, 3, -1), Vector3(12, 0.5, 1))), "a beam overhead")
+
+
+## In a town the cars of a block are one mesh; each has its own solid box.
+func test_a_car_of_a_town_block_is_known_by_its_solid_box() -> void:
+	var body := StaticBody3D.new()
+	add_child_autofree(body)
+	var car := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(1.8, 1.4, 4.4)
+	car.shape = box
+	body.add_child(car)
+	car.position = Vector3(30, 0.7, 30)
+	var s := FaunaSpace.new()
+	assert_eq(s.scan(body), 1)
+	assert_true(s.blocked(Vector3(30, 0, 31.9), 0.1))
+	assert_false(s.blocked(Vector3(31.8, 0, 30), 0.2))
+	body.collision_layer = PhysLayers.PROP << 3
+	assert_eq(FaunaSpace.new().scan(body), 0, "not solid for anyone here")
+
+
+## A row of lamps, each a pole and a lantern over it with `count` instances to a node. (Without a graphics card
+## Godot gives every instance's place as zero, so the nodes stand apart, not the instances.)
+func _lamps(count: int) -> Node3D:
+	var root := Node3D.new()
+	add_child_autofree(root)
+	for i: int in 10:
+		var pole: bool = i % 2 == 0
+		var box := BoxMesh.new()
+		box.size = Vector3(0.2, 4.6, 0.2) if pole else Vector3(0.6, 0.8, 0.6)
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = box
+		mm.instance_count = count
+		for k: int in count:
+			mm.set_instance_transform(k, Transform3D.IDENTITY)
+		var mmi := MultiMeshInstance3D.new()
+		mmi.name = "Lamp%d" % i
+		mmi.multimesh = mm
+		root.add_child(mmi)
+		mmi.global_position = Vector3((i / 2) * 3.0, 2.3 if pole else 4.8, 0)
+	return root
+
+
+func test_a_scan_in_steps_finds_what_one_scan_finds() -> void:
+	var root: Node3D = _lamps(300)
+	var whole := FaunaSpace.new()
+	whole.scan(root)
+	assert_eq(whole.perches.size(), 1500, "one perch to a lamp: the lantern's top")
+	var s := FaunaSpace.new()
+	s.scan_begin(root)
+	var steps: int = 1
+	while not s.scan_step(1) and steps < 5000:
+		steps += 1
+	assert_gt(steps, 300, "one node's instances and the boxes over the perches are both split up")
+	assert_lt(steps, 5000, "it ends")
+	assert_eq(s._n, whole._n)
+	assert_eq(s.cells, whole.cells)
+	assert_eq(s.by_node, whole.by_node)
+	assert_eq(s.perches, whole.perches)
+
+
+func test_a_node_freed_in_the_middle_of_its_instances() -> void:
+	var root: Node3D = _lamps(400)
+	var s := FaunaSpace.new()
+	s.scan_begin(root)
+	for i: int in 4:
+		assert_false(s.scan_step(1))
+	assert_not_null(s._many, "stopped inside a node")
+	(s._many as Node).free()
+	var steps: int = 0
+	while not s.scan_step(1) and steps < 5000:
+		steps += 1
+	assert_lt(steps, 5000, "the scan goes on with the next node")
+	assert_between(s.perches.size(), 1600, 2000, "the other four lamps, and what was found of the fifth")
+
+
+## The seats that ship with the game are the ones a mesh would give when it is read.
+func test_shipped_seats_are_the_meshes_own() -> void:
+	for species: int in FloraKit.TREES.size():
+		var m: Mesh = FloraKit.mesh(FloraKit.tree(species, 2, false))
+		var shipped: Variant = FaunaSpace._known_seat("boughs", m)
+		assert_not_null(shipped, "%s is in data/bird_seats.json (tools/bird_seats.py)" % FloraKit.TREES[species])
+		FaunaSpace._boughs.erase(m.get_rid().get_id())
+		var kept: Dictionary = FaunaSpace._seats
+		var with_file: Array[Vector4] = FaunaSpace.boughs(m)
+		FaunaSpace._boughs.erase(m.get_rid().get_id())
+		FaunaSpace._seats = {}
+		var read: Array[Vector4] = FaunaSpace.boughs(m)
+		FaunaSpace._seats = kept
+		assert_eq(with_file.size(), read.size())
+		for i: int in mini(with_file.size(), read.size()):
+			assert_almost_eq(with_file[i], read[i], Vector4.ONE * 0.001, "the same bough")
+
+
+func test_a_mesh_the_file_does_not_know_is_read() -> void:
+	var made: Array[ArrayMesh] = []
+	for h: float in [4.321, 4.4]:
+		var cyl := CylinderMesh.new()
+		cyl.height = h
+		var am := ArrayMesh.new()
+		am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, cyl.get_mesh_arrays())
+		made.append(am)
+		assert_null(FaunaSpace._known_seat("tops", am))
+		assert_almost_eq(FaunaSpace.top_point(am).y, h * 0.5, 0.001)
+		assert_almost_eq(FaunaSpace.top_point(cyl).y, h * 0.5, 0.001, "an engine's own shape needs no file")
+	assert_ne(FaunaSpace.shape_key(made[0]), FaunaSpace.shape_key(made[1]), "another size, another key")

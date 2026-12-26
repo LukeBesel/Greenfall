@@ -27,7 +27,7 @@ const POINT_AT: float = 0.7
 var world: Node
 var chain: Array = []
 var brief_lines: Array = []
-var wren_brief: Array = []  ## [v2guide] WREN's briefing once the tower carries her
+var wren_brief: Array = []  ## [v2guide] WREN's briefing once the tower carries him
 var step: int = 0
 var _river_id: String = ""
 var _west_scale := {}
@@ -68,6 +68,7 @@ func _ready() -> void:
 	wren_brief = (cfg.get("wren_brief", {}) as Dictionary).get("lines", [])  # [v2guide]
 	step = int(GameState.flags.get("objective_step", 0))
 	_saved_hex = int(GameState.flags.get("outlined_hex", -1))
+	_place_old_step()  # [oldsaves] before the migrations below, which then have nothing left to do
 	# [onboard2] Four early objectives (bin, Scoop Size, Compartment, Baler) were put in front: a save
 	# from before keeps its place in the chain; a save that never sold a bale starts at them.
 	if not GameState.flags.has("objectives_v2"):
@@ -112,25 +113,65 @@ func _ready() -> void:
 ## ids beside the step number, so its steps can be added, moved or dropped freely. When the route has
 ## changed since the save, the card goes back to the first step that is neither met nor done before
 ## (_catch_up, without rewards). A save from before the ids knows only what it has met.
+## [oldsaves] Verdance's list keeps its ids too: a later build can change it, and this one reads a save
+## of a later build, by the ids. Its saves from before that (no ids) stand where their number says.
 func _follow_route() -> void:
-	if not PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array:
-		return
+	var own: bool = PlanetSteps.own_chain(PlanetSteps.planet()).get("objectives") is Array
 	var ids: Array = chain.map(func(d: Dictionary) -> String: return str(d.get("id", "")))
 	var old: Array = GameState.flags.get("route_ids", [])
-	if old == ids:
+	# [oldsaves] The bases can change places without any step changing its id ("hub_wake_8" is another base then).
+	var sites: String = ",".join(HubPlan.entries(PlanetSteps.planet()).map(func(e: Dictionary) -> String: return str(int(e["site"]))))
+	if old == ids and str(GameState.flags.get("route_sites", "")) == sites:
+		return
+	GameState.flags["route_sites"] = sites
+	if old.is_empty() and not own:
+		GameState.flags["route_ids"] = ids
 		return
 	var passed: Array = GameState.flags.get("route_done", [])
 	for id: Variant in old.slice(0, step):
 		if id not in passed:
 			passed.append(id)
+	# A step that joined the route later ("joined") is not worth a way back: a save that has already done
+	# the next old step after it goes on from where it is.
+	for i: int in chain.size():
+		if not (chain[i] as Dictionary).get("joined", false) or ids[i] in passed:
+			continue
+		for j: int in range(i + 1, chain.size()):
+			if not (chain[j] as Dictionary).get("joined", false):
+				if ids[j] in passed:
+					passed.append(ids[i])
+				break
 	GameState.flags["route_done"] = passed
 	GameState.flags["route_ids"] = ids
 	step = 0
 
 
 ## A step the player finished before the route changed. It is not asked for twice.
+## [oldsaves] A base's own steps go by the base (awake or not), not by the number it had in the old order.
 func _done_before(def: Dictionary) -> bool:
+	if HubPlan.story_progress(def) >= 0:
+		return false
 	return str(def.get("id", "")) in (GameState.flags.get("route_done", []) as Array)
+
+
+## [oldsaves] A Verdance save from any older order of the story steps: its number is read against
+## every order of its time at once (story/old_orders.gd). Sets all the marks of the steps below.
+func _place_old_step() -> void:
+	var fl: Dictionary = GameState.flags
+	if not fl.has("objective_step") or OldOrders.of(fl).is_empty():
+		return
+	var ids: Array[String] = []
+	for d: Variant in chain:
+		ids.append(str((d as Dictionary).get("id", "")))
+	if not ids.has("shuttle"):
+		return  # another planet's own chain (_follow_route)
+	if fl.has("objectives_v2") or step > 0 or int(GameState.stats.get("cubes_cashed", 0)) > 0:
+		step = OldOrders.place(step, fl, ids)  # (one that never sold a bale starts at the first steps)
+	if step < ids.find("shuttle") and not Hub.rocket_built():
+		fl.erase("shuttle_plans")  # as _journey_steps: the lift coil is earned on the new route
+	for mark: String in ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey"]:
+		fl[mark] = true
+	fl["objective_step"] = step
 
 
 ## [v8bot] Owner: a Scoopie just goes and cleans on its own, so the story no longer asks the
@@ -312,7 +353,7 @@ func _brief_after(delay: float, heard := 0) -> void:
 	get_tree().create_timer(delay).timeout.connect(_play_brief.bind(heard))
 
 
-## WREN's plan, then the card. The card shows when her last line starts (or after a while).
+## WREN's plan, then the card. The card shows when his last line starts (or after a while).
 func _play_brief(heard := 0) -> void:
 	if revealed:
 		return
@@ -322,7 +363,7 @@ func _play_brief(heard := 0) -> void:
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	var last := tr("Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
 	var on_line := func(text: String, _st: int) -> void:
@@ -391,10 +432,13 @@ func _goal_index(fold_earned: bool = false) -> int:
 func position() -> int:
 	if _visiting_yard >= 0:
 		return ENDING_POS + 10 + _visiting_yard
+	if _trip_first():
+		return ENDING_POS + WorldParcels.CARD_POS
 	if not _home_route.is_empty():
 		return ENDING_POS + 1 + ["home_return", "home_drive_7", "home_last_seed", "home_launch", "return_yard"].find(_home_route["id"])
 	var g: Goals = goals()
-	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0)
+	return step + (g.done_count() if g else 0) + (ENDING_POS if _ending_now() else 0) + (MuseumGuide.CARD_POS if MuseumGuide.offer else 0) \
+		+ (WorldParcels.CARD_POS if WorldParcels.offer else 0)
 
 
 ## [end] The last step: the ending is on offer and WREN has called Lumi home (Homeward.ending_open,
@@ -668,6 +712,23 @@ static func ending_step() -> Dictionary:
 	return {"id": "ending_home", "type": "ending", "_ending": true, "text": str(hs.get("text", "")), "desc": str(hs.get("desc", ""))}
 
 
+## A story step that is also one of the planet's goals ("goal" in route.json) pays that goal as it ends.
+## The text of the reward, "" without one.
+func _pay_goal(id: String) -> String:
+	var g: Goals = goals()
+	if id == "" or g == null:
+		return ""
+	for i: int in g.chain.size():
+		if str(g.chain[i].get("id", "")) == id and not g.is_done(i):
+			var was: bool = g.quiet
+			var pays: Dictionary = g.reward_of(i)
+			g.quiet = true
+			g.complete(i)
+			g.quiet = was
+			return GoalsPanel.reward_text(pays, 1.0)
+	return ""
+
+
 ## Quietly completes every goal that already holds; "" or "  +N cubes" for the notice.
 func _fold_goals() -> String:
 	var g: Goals = goals()
@@ -697,11 +758,20 @@ func _driver_as_partner() -> bool:
 	return _partner_driver
 
 
+## A trip Lumi just said yes to (story/world_parcels.gd) goes before the way on to the next planet and the
+## land work of a finished one, never before the last way home.
+func _trip_first() -> bool:
+	return WorldParcels.offer and not _home_route.is_empty() \
+		and str(_home_route.get("id", "")) not in ["home_return", "home_drive_7", "home_last_seed", "home_launch"]
+
+
 ## The step on the card ({} when there is none: not revealed yet, or all done). A goal step is a
 ## copy of its goals.json entry with "_goal" (its index) and its reward as the why line.
 func current() -> Dictionary:
 	if not revealed:
 		return {}
+	if _trip_first():
+		return WorldParcels.step()
 	if not _home_route.is_empty():
 		var home := _survey_route.task(_home_route, world)
 		if home.has("_drill_option"):
@@ -715,6 +785,8 @@ func current() -> Dictionary:
 		return home
 	if _ending_now():  # [end]
 		return ending_step()
+	if WorldParcels.offer:  # a trip Lumi said yes to (story/world_parcels.gd)
+		return WorldParcels.step()
 	if MuseumGuide.offer:  # optional, and only for a while (systems/museum_guide.gd)
 		return MuseumGuide.step()
 	# A pilot can land before the next flight objective. Use the same
@@ -822,6 +894,8 @@ func current() -> Dictionary:
 	var g: Goals = goals()
 	var d: Dictionary = (g.chain[gi] as Dictionary).duplicate()
 	d["_goal"] = gi
+	if d.has("pay_least"):
+		d["reward"] = g.reward_of(gi)
 	# The last two Verdance bases are goals, but need the same live
 	# instructions for each machine and crew member as the first three.
 	var task := _far_step(d)
@@ -1546,6 +1620,8 @@ func flight_destination(def: Dictionary) -> String:
 	if offers_survey_flight(def):
 		var stop := survey_stop()
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop > 0 else ""
+	if WorldParcels.flight_site(def) >= 0:
+		return HubPlan.hub_name(PlanetSteps.planet(), WorldParcels.flight_site(def))
 	if def.has("trail"):
 		var stop := PlanetSteps.trail_site(world, def)
 		return HubPlan.hub_name(PlanetSteps.planet(), stop) if stop >= 0 else ""
@@ -1704,7 +1780,7 @@ func _order_card(def: Dictionary, order: Dictionary, site: String) -> Dictionary
 		waiting["desc"] = tr("Keep cleaning. Come back when your robot is ready.")
 	else:
 		waiting["text"] = tr("Release %s") % model
-		waiting["desc"] = tr("%s ready! Return to the Bot Bay to release it.") % model
+		waiting["desc"] = tr("%s ready! Release it at the Bot Bay.") % model
 	waiting["short"] = waiting["text"]
 	return waiting
 
@@ -1764,7 +1840,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 		# The beam can lead to the parked rocket instead. Say so.
 		if _back_point(def, os_) != os_.sm.pad_xf(target).origin:
 			return {"text": tr("Next stop, %s. Pick it at the rocket.") % town}
-		return {"text": tr("Back to %s") % town}
+		return {"text": (tr("Back to %s") if HubPlan.seen(target) else tr("Next stop, %s.")) % town}
 	if hp.site <= 0 or HubPlan.woken(hp.site):
 		return {}
 	var st: Dictionary = hp.current_step(hp.site)
@@ -1893,6 +1969,7 @@ func _on_parts_changed(id: String, balance: BigNum) -> void:
 func _process(delta: float) -> void:
 	if world == null:
 		return
+	way_left_s = maxf(0.0, way_left_s - delta)
 	_update_focus()
 	var gl: Goals = goals()
 	if gl and not gl.driven:
@@ -1904,7 +1981,7 @@ func _process(delta: float) -> void:
 		_t -= delta
 		if _t <= 0.0:
 			_t = REFRESH_S
-			waypoint.set_target(null if guide_off() else waypoint_target())
+			waypoint.set_target(null if guide_off() else marker_target())
 		return
 	_narrate()  # [v2guide]
 	_full_float_t = maxf(0.0, _full_float_t - delta)
@@ -1946,17 +2023,18 @@ func _refresh() -> void:
 		waypoint.set_target(null)
 		return
 	_nudge_tick(REFRESH_S, def)
+	_lost_tick(REFRESH_S, def)
 	_tip_tick(REFRESH_S, def)
 	var sf: String = str(def.get("sets_flag", ""))  # [v10pace] a step that opens something as it starts (the Shuttle build)
 	if sf != "" and _hold <= 0.0 and not GameState.flags.get(sf, false):
 		GameState.flags[sf] = true
 	situation = situation_hint(REFRESH_S)  # [v3clear]
 	if situation == "" and _stuck_on != "" and _stuck_on == str(def.get("id", "")):
-		situation = glyphs(tr(str(def.get("hint", ""))))
+		situation = stuck_hint(def)
 	_walk_beats(def)  # [journey]
 	if def.is_empty() or (_hold > 0.0 and not _keep_survey_hex(def)):
 		_set_hex(-1)
-	waypoint.set_target(null if guide_off() else waypoint_target())
+	waypoint.set_target(null if guide_off() else marker_target())
 	if def.is_empty() or _hold > 0.0:
 		return
 	if def.has("_ending"):  # [end] nothing to count or outline: the beam and the director do the rest
@@ -2021,6 +2099,10 @@ func complete() -> void:
 		print("[onboard] objective %s done at %.1f min" % [str(chain[i].get("id", "")), float(GameState.stats.get("time_played", 0.0)) / 60.0])
 	_hold = NEXT_DELAY_S
 	_set_hex(-1)
+	var paid: String = ""
+	for k: int in range(i, step):  # one that held already was passed on the way
+		if chain[k].has("goal") and value_of(chain[k]) >= target_of(chain[k]):
+			paid = _pay_goal(str(chain[k]["goal"]))
 	_fold_goals()  # [v1guide] goals that already hold ride along (paid, without a word)
 	if chain[i].get("id") == "power" and goals() != null:
 		press_bonus = goals().fold_first_perfect()
@@ -2043,6 +2125,11 @@ func complete() -> void:
 		var hud: Variant = world.get("hud") if world else null
 		if hud != null and (hud as Object).has_method("notify"):
 			hud.call("notify", turn, "goal")
+	elif paid != "":
+		last_notice = tr("Goal complete  ·  %s") % (task_title(chain[i]) + "    " + paid)
+		var bar: Variant = world.get("hud") if world else null
+		if bar != null and (bar as Object).has_method("notify"):
+			bar.call("notify", last_notice, "goal")
 	completed.emit(i)
 	clear_receipt = null
 	if not done() and is_inside_tree():
@@ -2152,6 +2239,9 @@ func _fold_front() -> bool:
 
 const NUDGE_S: float = 50.0
 const NUDGE_GAP_S: float = 120.0
+## With a strong guide (Settings.guide_level) it comes sooner.
+const NUDGE_STRONG_S: float = 30.0
+const NUDGE_STRONG_GAP_S: float = 60.0
 
 var nudges: int = 0
 var chimes: int = 0  ## finished steps that played their chime (tests)
@@ -2200,15 +2290,141 @@ func _nudge_tick(dt: float, def: Dictionary) -> void:
 	if _nudge_paused():
 		return
 	_nudge_t += dt
-	if _nudge_t >= NUDGE_S and _nudge_gap <= 0.0:
+	var strong := Settings.guide_level == Access.Guide.STRONG
+	if _nudge_t >= (NUDGE_STRONG_S if strong else NUDGE_S) and _nudge_gap <= 0.0:
 		_nudge_t = 0.0
-		_nudge_gap = NUDGE_GAP_S
+		_nudge_gap = NUDGE_STRONG_GAP_S if strong else NUDGE_GAP_S
 		nudges += 1
-		if def.has("_planet") and def.has("hint") and PlanetSteps.guided():
+		if strong or _has_route_hint(def):
 			_stuck_on = str(def.get("id", ""))
 		if waypoint:
 			waypoint.pulse()
 		nudged.emit()
+
+
+static func _has_route_hint(def: Dictionary) -> bool:
+	return def.has("_planet") and def.has("hint") and PlanetSteps.guided()
+
+
+## The line on the card once the player has stood still on a step: the step's own hint. A strong guide
+## has one for every step. (A hint that belongs to a wait or to a missing desk is on the card already,
+## and is wrong once that is over; dump3's is a reason, not a direction.)
+func stuck_hint(def: Dictionary) -> String:
+	if _has_route_hint(def):
+		return glyphs(tr(str(def["hint"])))
+	if Settings.guide_level != Access.Guide.STRONG:
+		return ""
+	if def.has("hint") and not def.has("wait_flag") and not def.has("needs_bench") and def.get("id") != "dump3":
+		return glyphs(tr(str(def["hint"])))
+	if marker_target() is Vector3:
+		return tr("Follow the amber marker.")
+	return ask_tip()
+
+
+## How to ask Juno, or "" while his button has no key.
+static func ask_tip() -> String:
+	var key := Settings.glyph("open_juno")
+	return "" if key == "—" else TranslationServer.translate("Press %s and choose Show me the way.") % key
+
+
+# --- Lost but busy ---------------------------------------------------------------------------------
+# The nudge above starts over with every piece of trash, so a player who cleans happily in the wrong
+# place never heard a word. This looks at the step alone: its place, its count, what its price still
+# needs, and whether Lumi has come nearer to the marker. When none of them has moved for LOST_S of
+# play, Juno says the task once more and names "Show me the way" (GlimDirector.say_lost).
+
+const LOST_S: float = 300.0
+const LOST_STRONG_S: float = 180.0
+const LOST_GAP_S: float = 600.0
+const LOST_LOOK_S: float = 1.0
+## Coming this much nearer to the marker counts as getting on.
+const LOST_NEARER_M: float = 3.0
+## Standing still for longer than this is not busy: the nudge above has that case.
+const LOST_IDLE_S: float = 20.0
+
+var lost_tips: int = 0
+var _lost_t: float = 0.0
+var _lost_gap: float = 0.0
+var _lost_look: float = 0.0
+var _lost_sig: String = ""
+var _lost_mark: Variant = null
+var _lost_near: float = INF
+var _lost_at := Vector3.INF
+var _lost_idle: float = 0.0
+
+
+## What counts as getting on with the step. Trash only does where any trash is the job.
+func lost_signature(def: Dictionary) -> String:
+	var pr: Array = progress(false, def)
+	var out := "%d|%s|%s|%.2f" % [position(), str(def.get("id", "")), str(pr[1]), float(pr[0])]
+	var price: Dictionary = Currencies.fold(step_price(def))
+	for id: String in Currencies.IDS:
+		var need := float(price.get(id, 0.0))
+		if need > 0.0:
+			out += "|%d" % floori(minf(GameState.get_currency(id).to_float(), need))
+	if _free_cleaning(def):
+		out += "|%d" % int(GameState.stats.get("junk_scooped", 0))
+	elif def.get("type") == "planet_pct" or def.has("_survey_cell") or def.has("bank") or def.has("_outpost") or def.has("_yard_clean"):
+		# A big hex can take longer than LOST_S, and the count only moves once it is clean.
+		var f := world.get("field") as HexField if world else null
+		if f and target_hex >= 0 and target_hex < f.hex_count():
+			out += "|%d:%d" % [target_hex, floori(f.removed_fraction(target_hex) * 20.0)]
+	return out
+
+
+static func _free_cleaning(def: Dictionary) -> bool:
+	if def.has("_survey_cell") or def.has("bank") or def.has("_outpost") or def.has("_yard_clean"):
+		return false
+	return str(def.get("key", "")) in ["hexes_cleaned", "junk_scooped"] or bool(def.get("hex", false))
+
+
+func _lost_tick(dt: float, def: Dictionary) -> void:
+	_lost_gap = maxf(0.0, _lost_gap - dt)
+	_lost_look += dt
+	if _lost_look < LOST_LOOK_S:
+		return
+	var passed := _lost_look
+	_lost_look = 0.0
+	if def.is_empty() or def.has("_ending") or Settings.guide_level == Access.Guide.OFF:
+		_lost_t = 0.0
+		return
+	# The restart checklist has its own directions, and a step without a place (a wait, "pet a cat") has no way to show.
+	var wait := str(def.get("wait_flag", ""))
+	var waits: bool = def.has("_research_active") or (wait != "" and not GameState.flags.get(wait, false))
+	if _checklist_active() or waits or str(step_target(def).get("to", "")) == "":
+		_lost_t = 0.0
+		return
+	if _nudge_paused() or ShuttleBuild.building or guide_off():
+		return
+	var p := _patch()
+	if p and p.is_inside_tree():
+		_lost_idle += passed
+		if not _lost_at.is_finite() or p.global_position.distance_to(_lost_at) > 1.0:
+			_lost_at = p.global_position
+			_lost_idle = 0.0
+		var mark: Variant = waypoint_target()
+		if mark is Vector3:
+			var left := OrbitUp.ground_dist(p.global_position, mark)
+			if not _lost_mark is Vector3 or (mark as Vector3).distance_to(_lost_mark) > LOST_NEARER_M:
+				_lost_near = left  # another place: measured from here
+			elif left < _lost_near - LOST_NEARER_M:
+				_lost_near = left
+				_lost_t = 0.0
+		_lost_mark = mark
+	var sig := lost_signature(def)
+	if sig != _lost_sig:
+		_lost_sig = sig
+		_lost_t = 0.0
+		return
+	if _lost_idle < LOST_IDLE_S:
+		_lost_t += passed
+	if _lost_t < (LOST_STRONG_S if Settings.guide_level == Access.Guide.STRONG else LOST_S) or _lost_gap > 0.0:
+		return
+	var juno := GlimDirector.of(world)
+	if juno and juno.say_lost():  # else the bar is busy, or Juno is not up yet: the next look asks again
+		_lost_t = 0.0
+		_lost_gap = LOST_GAP_S
+		lost_tips += 1
 
 
 # --- The target hex -----------------------------------------------------------------------------
@@ -2753,6 +2969,10 @@ func step_target(def: Dictionary) -> Dictionary:
 	var out: Dictionary = {"to": "", "row": []}
 	if def.is_empty():
 		return out
+	if def.has("_parcel") and is_instance_valid(WorldParcels.here):
+		var spot: Variant = WorldParcels.here.target()
+		if spot is Vector3:
+			return {"to": "place", "pos": spot, "row": []}
 	if def.has("_survey_point"):
 		return {"to": "place", "pos": _survey_route.leg(world, def["_survey_point"]), "row": []}
 	if def.has("_home_route"):
@@ -2801,9 +3021,11 @@ func step_target(def: Dictionary) -> Dictionary:
 			if def.get("id") == "home_drive_5":
 				out["to"] = "bench"  # an earned reward can cover the remaining bill
 		return _resolve(out)
+	if def.has("_depot_row"):  # "Before you go: build the Depot": the beam goes where the words send him
+		return _resolve({"to": "bench", "row": ["patch", "hub_level"]})
 	var arc: Variant = _arc_beam(def, key)  # [v7play] station and drive steps: the rocket or the landmark
 	if arc is Vector3:
-		return _resolve({"to": "place", "pos": arc, "row": ["patch", "hub_level"] if def.has("_depot_row") else []})
+		return _resolve({"to": "place", "pos": arc, "row": []})
 	if arc is String:  # saving up for it: out to the junk
 		return _resolve({"to": str(arc), "row": []})
 	if not def.has("_goal") and not def.has("_planet"):  # Verdance has individual step targets
@@ -3094,13 +3316,14 @@ func bench_row() -> Array:
 ## temporary stop to unload. A nearby outlined hex needs no distant beacon
 ## but is still a useful place for the little bot to point.
 func guide_target() -> Variant:
-	if guide_off() or not revealed or _hold > 0.0 or not Glim.is_found():
+	var asked := way_shown()  # before Juno is up, and during the restart checklist, only on request
+	if guide_off() or _hold > 0.0 or not (asked or (revealed and Glim.is_found())):
 		return null
 	if world.has_method("any_modal_open") and world.call("any_modal_open"):
 		return null
 	var tut := world.get("tutorial") as Tutorial
 	if tut and not tut.done():
-		return null
+		return waypoint_target() if asked else null
 	var def := current()
 	# Progress can reach the target before the card's next refresh.
 	if def.is_empty() or (not def.has("_ending") and value_of(def) >= target_of(def)):
@@ -3108,11 +3331,61 @@ func guide_target() -> Variant:
 	var dest: Variant = waypoint_target()
 	if dest is Vector3:
 		return dest
-	if _local_count_work(def):
+	var more := asked or Settings.guide_level == Access.Guide.STRONG
+	if _local_count_work(def) and not more:
 		return null
 	if target_hex >= 0 and step_target(def).get("to") == "hex" and world.get("field") is HexField and _hex_ok(target_hex):
-		return _local_sweep.point(world, target_hex)
-	return null
+		var spot: Variant = _local_sweep.point(world, target_hex)
+		if spot is Vector3 or not more:
+			return spot
+	return marker_target() if more else null
+
+
+## "Show me the way" (Juno's bar, GlimDirector.ask_way): for this long the trail is longer, the badge
+## stays beside the compass, and there is always somewhere to point.
+const WAY_S: float = 20.0
+var way_left_s: float = 0.0
+
+
+func way_shown() -> bool:
+	return way_left_s > 0.0
+
+
+func show_way() -> void:
+	show_now()
+	way_left_s = WAY_S
+	_t = 0.0  # the marker takes its place on the next frame
+	if waypoint:
+		waypoint.pulse()
+
+
+## Where the marker stands. waypoint_target(), and where that has no place: with a strong guide the
+## cleaning on the spot too, and after "Show me the way" also the nearest trash, then home.
+func marker_target() -> Variant:
+	var at: Variant = waypoint_target()
+	var asked := way_shown()
+	if at is Vector3 or not (asked or Settings.guide_level == Access.Guide.STRONG):
+		return at
+	if ShuttleBuild.building or _patch() == null:
+		return null
+	var tut := world.get("tutorial") as Tutorial
+	if tut and not tut.done():
+		return null
+	var def := current()
+	if not def.is_empty() and str(step_target(def).get("to", "")) == "hex":
+		var f := world.get("field") as HexField
+		if f and _beam_cell_active(f, target_hex):
+			return _bank_safe(f.hex_center(target_hex))
+		at = hex_beam()
+		if at == null:
+			at = trash_beam()
+		if at == null and f and Pace.liftable_near(f, _patch().global_position, EMPTY_R):
+			return null  # the work lies all round Lumi: home would lead away from it
+	if at == null and asked:
+		at = trash_beam()
+		if at == null:
+			at = home_pos()
+	return _bank_safe(at)
 
 
 ## Any tile counts on aggregate cleanup jobs. Don't redirect a player already
@@ -3367,7 +3640,7 @@ func _depot_pos() -> Variant:
 
 
 # --- [v2guide] WREN narrates the journey ----------------------------------------------------------
-# Owner 2026-11-08 playtest 2 #34: once the signal tower carries her, WREN says who she is and the
+# Owner 2026-11-08 playtest 2 #34: once the signal tower carries him, WREN says who he is and the
 # plan home (wren_brief), then gives one line (lines[0]) as each new story step starts. At most one
 # line per step (flags.wren_steps), nothing while a modal is open (Wren holds its queue then too),
 # and nothing before the tower (no backlog of step lines).
@@ -3430,7 +3703,7 @@ func _narrate() -> void:
 	var ls: Array = step_lines(def)
 	# [v13goals] a station step's why is on the card already: WREN does not read it out again (the wake was a burst)
 	# [clarity] The step waits for plans that come by themselves (the Haul Bug's): the card says
-	# "Keep cleaning. WREN is looking for Haul Bug plans." Her step line said "Build one at the
+	# "Keep cleaning. WREN is looking for Haul Bug plans." His step line said "Build one at the
 	# Bot Bay" in the same seconds, which can't be done yet. She says so when the plans arrive
 	# (systems/research.gd), once.
 	if (companion and not def.get("radio", false) and id not in ["tower2", "shuttle", "hub_fly_2"]) \
@@ -3663,14 +3936,32 @@ var _full_float_t: float = 0.0
 var full_floats: int = 0
 
 
-## The one "chest is full" text over Lumi's head. False when one is still up.
+## The one "chest is full" text over Lumi's head. False when one is still up, or the scoop's own
+## line about it (Pace.press_hint).
 func _float_full(p: Node3D, line: String) -> bool:
-	if _full_float_t > 0.0:
+	if _full_float_t > 0.0 or Pace.line_showing(Pace.press_line_at):
 		return false
 	_full_float_t = FULL_FLOAT_GAP_S
+	Pace.full_line_at = Time.get_ticks_msec()
 	full_floats += 1
 	Vfx.float_text(p.global_position + OrbitUp.up(p.global_position) * 2.0, line, Color(1.0, 0.86, 0.45), 0.55, 0.6)
 	return true
+
+
+## Whoever has pressed this many bales knows what a full chest wants: the words over Lumi came again every
+## few seconds for the whole game. The sound, the chest's own bar and the card still say it.
+const BALES_LEARNT: int = 12
+
+
+## The moment the chest fills: words over Lumi and a sound. press: the bale key empties it.
+func _full_cue(p: Node3D, line: String, press: bool) -> void:
+	if press and int(GameState.stats.get("cubes_made", 0)) >= BALES_LEARNT:
+		if _full_float_t > 0.0:
+			return
+		_full_float_t = FULL_FLOAT_GAP_S
+	elif not _float_full(p, line):
+		return
+	Audio.play("ding", 0.8, -8.0)
 
 
 # --- Dev ---------------------------------------------------------------------------------------
@@ -3860,10 +4151,29 @@ func _back_point(def: Dictionary, sites: OrbitSites) -> Variant:
 	if not sites.rocket_unlocked():
 		return pad
 	var ship: Variant = sites.purpose.goal_target("rocket")
-	var here := sites.purpose.site
-	if not (ship is Vector3) or here < 0 or here >= sites.sm.sites.size():
+	if not (ship is Vector3):
 		return ship
-	return pad if _walk_beats_ship(sites.sm.pad_xf(here).origin, pad, ship) else ship
+	return pad if _walk_beats_ship(_back_start(sites), pad, ship) else ship
+
+
+## Where that walk begins: the pad of the base Lumi stands in, else his own place out on the land.
+## The place is taken anew every BACK_STEP_M, so the way is not searched again at every step.
+const BACK_STEP_M := 150.0
+var _back_from := Vector3.ZERO
+
+
+func _back_start(sites: OrbitSites) -> Vector3:
+	var here := sites.purpose.site
+	if here >= 0 and here < sites.sm.sites.size():
+		_back_from = Vector3.ZERO
+		return sites.sm.pad_xf(here).origin
+	var lumi := _patch()
+	if lumi == null:
+		return _back_from
+	var at := lumi.global_position
+	if _back_from == Vector3.ZERO or _back_from.distance_to(at) > BACK_STEP_M:
+		_back_from = at
+	return _back_from
 
 
 func _walk_beats_ship(start: Vector3, pad: Vector3, ship: Vector3) -> bool:
@@ -4183,8 +4493,7 @@ func situation_hint(dt: float = 0.0) -> String:
 		else tr("Your chest is full. Bring it to the bin.")
 	if full and not _was_full:  # the moment it fills: say it over Lumi too, with a sound
 		_bale_nag_t = maxf(_bale_nag_t, 9.0)
-		if _float_full(p, full_line):
-			Audio.play("ding", 0.8, -8.0)
+		_full_cue(p, full_line, press)
 	_was_full = full
 	var far: bool = is_lost()
 	# A heavy scrap sighting beside the scale must not send a loaded
@@ -4462,9 +4771,14 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 ## [late] From the bridge to Garden Row nothing was bought for 8 to 15 minutes in every logged full
 ## game, with the Depot's price in the purse for much of it: its own step only comes three bases later. Once
 ## the bridge is open the card offers it while it can be paid, on the east bank and before the long
-## walk (the yard is on the way). The beam stays on the work, and the step ticks itself off later.
-const DEPOT_LINE := "Workbench, Upgrades tab. Build Landing Yard's Depot."
+## walk (the yard is on the way): before the walk the beam goes to the workbench, on the east bank it
+## stays on the cleaning. The step ticks itself off later.
+## Under "Clean the east bank" it is an extra, so it says what he can do and not where to click.
+const DEPOT_LINE := "At the workbench you can now build Landing Yard's Depot."  # l10n
+## Under the title "Walk to Garden Row" the line above read like another step's.
+const DEPOT_FIRST := "You can build Landing Yard's Depot at the workbench before you go."  # l10n
 const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
+const DEPOT_EAST_M: float = 450.0  # across the Wend: 260 m lies at the bridge's far end, where the words came and went
 
 func _depot_price() -> Dictionary:
 	var hub := world.get("hub") as Hub if world else null
@@ -4479,10 +4793,12 @@ func _depot_first(def: Dictionary) -> Dictionary:
 		return def
 	var pilot := world.get("patch") as Node3D
 	var bench: Variant = _bench_pos()
-	if pilot == null or not bench is Vector3 or pilot.global_position.distance_to(bench) > DEPOT_NEAR_M:
+	if pilot == null or not bench is Vector3:
+		return def
+	if pilot.global_position.distance_to(bench) > (DEPOT_EAST_M if Bellford.on_east(pilot.global_position) else DEPOT_NEAR_M):
 		return def
 	var out := def.duplicate()
-	out["desc"] = tr(DEPOT_LINE)
+	out["desc"] = tr(DEPOT_FIRST)
 	out["_depot_row"] = true
 	return out
 

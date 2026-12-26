@@ -16,15 +16,17 @@ extends Node3D
 
 const PICK_R: float = 1.7
 ## [v10snd] The first CD (owner: "the first song should play when you find a cd in the rubble close
-## by at the start"): it lies in the junk by the start pad from the first second of a new game,
-## in the nearest dirty hex to the trash bin that is at least FIRST_MIN_M away, on reachable ground
-## (TargetReach), hovering and glinting so it is seen over the junk. Coming within FIRST_PICK_R
-## (walking or scooping there) picks it up: Tunes.find_first_cd() plays its song at once and says
-## how to play CDs at will. Its hex is saved (flags.songs.pending) so it stays put over a reload.
+## by at the start"; 24 Dec: the radio has the main theme, "and then you find another song after like
+## 5 mins of playing"): after first_cd.after_s of play (flags.songs.first_s) the next trash Lumi scoops
+## by the start pad has it under it. It glints there for FIRST_LOOK_S, then flies to him, so nobody
+## walks past it: Tunes.find_first_cd() plays its song at once and says how to play CDs at will.
+## In a save from before 24 Dec it already lies in a hex (flags.songs.pending) and stays there: coming
+## within FIRST_PICK_R picks it up.
 const FIRST_KEY: String = "first:"
 const FIRST_PICK_R: float = 2.4
 const FIRST_MIN_M: float = 5.0
 const FIRST_RINGS: int = 5
+const FIRST_LOOK_S: float = 1.2
 const FIRST_DISC_UP: float = 0.4  # where its glint and sparkles sit over the spot
 const FIRST_RAY_H: float = 3.2  # a short pale shaft (was a 9 m gold beam: see _first_guide_free)
 const OFFSET := Vector3(-0.9, 0.04, 1.1)
@@ -37,6 +39,8 @@ var _t: float = 0.0
 var _spin: float = 0.0
 var _first_t: float = 0.0
 var _first_done: bool = false
+var _first_wait: bool = false  # the first CD has not turned up yet
+var _first_look: float = 0.0  # counts down while it glints, before it flies to Lumi
 var _looked: bool = false
 var _last_t: float = 5.0  # until the next look for CDs that nothing would turn up any more
 var _first_show: float = 0.0  # 0..1: the first CD's shaft (0 during the opening checklist)
@@ -46,6 +50,7 @@ func _ready() -> void:
 	name = "CdFinds"
 	DevHooks.seed_rng(rng, "cd_finds")
 	EventBus.hex_cleaned.connect(func(hid: int, _p: Vector3, _b: BigNum) -> void: on_hex_cleaned(hid))
+	EventBus.junk_scooped.connect(_on_scooped)
 	_restore.call_deferred()
 
 
@@ -242,50 +247,62 @@ func _place_first() -> void:
 		return
 	var key: String = FIRST_KEY + song
 	var hid: int = -1
+	for old: Variant in pending().keys():  # a save whose first CD lay out with another song
+		if str(old).begins_with(FIRST_KEY) and str(old) != key:
+			pending()[key] = pending()[old]
+			pending().erase(old)
 	var p: Variant = pending().get(key)
 	if p is Dictionary and int((p as Dictionary).get("hub", -1)) == 0:
 		hid = int((p as Dictionary).get("hex", -1))
 	if hid < 0 or hid >= world.field.hex_count():
-		hid = first_hex()
-	if hid < 0 or world.field.is_clean(hid):  # nowhere dirty to lie, or its hex came clean: given, never lost
-		pending().erase(key)
-		if Tunes.find_first_cd():
-			Audio.play("find_rare", 1.0, -6.0)  # [finds]
-			_show_card(Tunes.first_cd_text(song))
+		_first_wait = true
 		return
-	pending()[key] = {"hub": 0, "hex": hid, "planet": SolarSystem.current_id(), "first": true}
+	if world.field.is_clean(hid):  # its hex came clean: given, never lost
+		_give_first()
+		return
 	_show(key, hid, false)
 
 
-## The hex the first CD lies in: the nearest land hex to the trash bin that still has its junk, is
-## not part of the base or a lake, and whose CD spot is at least FIRST_MIN_M from the bin. -1 if none.
-func first_hex() -> int:
-	var f: HexField = world.field
-	var bin: Node3D = world.get("depot") as Node3D  # the trash bin: Lumi comes back to it all the time
-	var so: Node = world.get("orbit")
-	var globe: OrbitPlanet = so.get("globe") as OrbitPlanet if so != null else null
-	var cells: Variant = globe.grid.cells_around(globe.start_cell(), FIRST_RINGS) if globe != null else range(f.hex_count())
-	var from: Vector3 = bin.global_position if bin != null else (f.hex_center(globe.start_cell()) if globe != null else Vector3.ZERO)
-	var best: int = -1
-	var best_d: float = INF
-	var why: Array[int] = [0, 0, 0]
-	for c: int in cells:
-		if f.hex_hub[c] != 0 or f.is_water(c) or f.is_clean(c):
-			why[0] += 1
-			continue
-		var d: float = f.hex_center(c).distance_to(from)
-		if d >= best_d or d > 40.0:
-			why[1] += 1
-			continue
-		var at: Vector3 = spot(c)
-		if at.distance_to(from) < FIRST_MIN_M or at.distance_to(f.hex_center(c)) > 6.0:
-			why[2] += 1
-			continue
-		best = c
-		best_d = d
-	if best < 0:
-		print("[tunes] first CD: hex %d at %.1f m from the bin (%d cells: %d base / water / clean, %d farther or over 40 m, %d spot too near the bin or off its hex)" % [best, best_d, (cells as Variant).size(), why[0], why[1], why[2]])
-	return best
+func _give_first() -> void:
+	_first_wait = false
+	pending().erase(FIRST_KEY + Tunes.first_cd_id())
+	Tunes.st().erase("first_s")
+	if Tunes.find_first_cd():
+		Audio.play("find_rare", 1.0, -6.0)  # [finds]
+		_show_card(Tunes.first_cd_text(Tunes.first_cd_id()))
+
+
+## Lumi scooped a piece of trash: once its time has come, the first CD lay under it.
+func _on_scooped(_type_id: String, at: Vector3) -> void:
+	if not _first_wait or not first_due() or Tunes.first_cd_found() or not (world.field is SphereField) \
+			or GameState.current_hub != 0 or SolarSystem.current_id() != str(Tunes.first_cd_cfg().get("planet", "verdance")):
+		return
+	_first_wait = false
+	_first_look = FIRST_LOOK_S
+	var key: String = FIRST_KEY + Tunes.first_cd_id()
+	var hid: int = world.field.grid.cell_at(at)
+	pending()[key] = {"hub": 0, "hex": hid, "planet": SolarSystem.current_id(), "first": true}
+	Tunes.st().erase("first_s")
+	print("[tunes] the first CD turns up at %.1f min" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
+	_show(key, hid, true, _ahead(at))
+
+
+## On the ground just in front of Lumi, where he scoops; his own spot when something solid is there.
+func _ahead(at: Vector3) -> Vector3:
+	var patch: Patch = world.get("patch") as Patch
+	if patch == null:
+		return at
+	var g: Vector3 = TargetReach.for_world(world, true).open_spot((at + patch.forward() * 2.0).normalized())
+	return g if g.distance_to(at) < 4.0 else at
+
+
+## Seconds played while the first CD had not turned up yet (saved).
+static func first_s() -> float:
+	return float(Tunes.st().get("first_s", 0.0))
+
+
+static func first_due() -> bool:
+	return first_s() >= float(Tunes.first_cd_cfg().get("after_s", 0.0))
 
 
 ## [v10snd] The first CD is taken: it flies to Lumi in plain sight, then its song starts and a card
@@ -328,6 +345,7 @@ var _card_label: Label
 var _card_playing := false
 var _card_layer: CanvasLayer  # the card on screen, and its fade in, wait and fade out
 var _card_tween: Tween
+var _card_bubble: ThoughtBubble
 
 
 ## This card has its own layer. The subtitle bar can look empty while the
@@ -339,16 +357,43 @@ static func reading_first_card(slice: Node) -> bool:
 
 
 func _show_card(text: String) -> void:
-	_restore()  # CDs lying in old saves wait until Sunbaked has joined the collection.
+	if is_instance_valid(_waiting_card) or is_instance_valid(_card_layer):
+		return
+	_restore()  # CDs lying in old saves wait until the first one has joined the collection.
 	first_card_text = text
-	Tunes.st()["card_due"] = true  # saved until _reveal_card shows it: a save while it waits brings it back on Continue
+	Tunes.st()["card_due"] = true  # Continue can still owe it until the fade-in finishes.
 	var layer := CanvasLayer.new()
 	layer.name = "FirstCdCard"
 	layer.layer = 24
 	layer.hide()
 	add_child(layer)
 	_waiting_card = layer
+	# The CD can arrive first in the very same frame. Stop its tween
+	# as soon as a bubble opens, before either layer can be drawn.
+	var talk := world.get_node_or_null("Banter") as Banter if world else null
+	if talk and is_instance_valid(talk.bubble):
+		_card_bubble = talk.bubble
+		_card_bubble.visibility_changed.connect(_yield_card)
+		layer.tree_exiting.connect(_unwatch_bubble)
 	_reveal_card()
+
+
+func _unwatch_bubble() -> void:
+	if is_instance_valid(_card_bubble):
+		_card_bubble.visibility_changed.disconnect(_yield_card)
+	_card_bubble = null
+
+
+func _card_blocked() -> bool:
+	# Banter.at_once leaves chat_up false. The layer itself stays
+	# visible until the very end of the last line's fade.
+	if is_instance_valid(_card_bubble) and _card_bubble.visible:
+		return true
+	var bar := Subtitles.current
+	if Subtitles.scene_up() or (is_instance_valid(bar) and bar.is_busy()):
+		return true
+	# Finds and goal notices use this same corner on small screens.
+	return is_instance_valid(bar) and is_instance_valid(bar.pill()) and bar.pill().is_visible_in_tree()
 
 
 ## A scene can start while the card is up: it would lie over the faces in the shot. The card steps
@@ -356,7 +401,7 @@ func _show_card(text: String) -> void:
 func _yield_card() -> void:
 	if not is_instance_valid(_card_layer) or _card_tween == null or not _card_tween.is_valid():
 		return
-	var away := Subtitles.scene_up()
+	var away := _card_blocked()
 	if _card_layer.visible == not away:
 		return
 	_card_layer.visible = not away
@@ -367,13 +412,12 @@ func _yield_card() -> void:
 
 
 func _reveal_card() -> void:
-	# Let speech already on the bar finish. WREN's next line waits for
-	# the visible card, so never wait for her own queue here.
-	if Subtitles.scene_up() or (is_instance_valid(Subtitles.current) and Subtitles.current.is_busy()):
+	# The visible card holds new speech. Never wait on WREN's own queue.
+	if _card_blocked():
 		return
 	var layer := _waiting_card
 	_waiting_card = null
-	Tunes.st().erase("card_due")
+	var songs := Tunes.st()
 	layer.show()
 	var root := Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -415,6 +459,7 @@ func _reveal_card() -> void:
 	_card_layer = layer
 	_card_tween = tw
 	tw.tween_property(root, "modulate:a", 1.0, 0.3)
+	tw.tween_callback(func() -> void: songs.erase("card_due"))
 	tw.tween_interval(8.0)
 	tw.tween_property(root, "modulate:a", 0.0, 0.8)
 	tw.tween_callback(layer.queue_free)
@@ -451,14 +496,14 @@ func spot(hid: int, scratched: bool = false) -> Vector3:
 	return g + g.normalized() * off.y
 
 
-func _show(id: String, hid: int, fresh: bool) -> void:
+func _show(id: String, hid: int, fresh: bool, at: Vector3 = Vector3.INF) -> void:
 	if _discs.has(id):
 		return
 	var scratched: bool = id.begins_with("s:")
 	var node: Node3D = build_first_cd() if id.begins_with(FIRST_KEY) else build_cd(scratched)
 	node.add_to_group("film_hide")  # [v11film] not in the opening film (Intro hides the group)
 	add_child(node)
-	var pos: Vector3 = spot(hid, scratched)
+	var pos: Vector3 = at if at.is_finite() else spot(hid, scratched)
 	if id.begins_with(FIRST_KEY):  # on top of the junk of its hex, not under it
 		pos += (pos.normalized() if world.field is SphereField else Vector3.UP) * 0.3
 	node.global_position = pos
@@ -478,7 +523,11 @@ func _show(id: String, hid: int, fresh: bool) -> void:
 	if fresh:
 		Vfx.burst("sparkle", pos + Vector3(0, 0.3, 0), Color(0.75, 0.9, 1.0), 0.6)
 		Audio.play("detector", 1.25, -18.0)  # [v4calm] softer
-		EventBus.toast.emit(tr("A scratched CD lay under the trash.") if scratched else tr("An old CD lay under the trash."), "hint" if Once.take("toast_cd_rubble") else "reward")  # [v4calm] the first only
+		if id.begins_with(FIRST_KEY):
+			return  # its card says it all in a moment
+		var line := tr("A scratched CD lay under the trash.") if scratched else tr("An old CD lay under the trash.")
+		if not Subtitles.cut(line, "hint") and Once.take("toast_cd_rubble"):  # [v4calm] the first one the bar can show
+			EventBus.toast.emit(line, "hint")
 
 
 func _process(delta: float) -> void:
@@ -507,6 +556,7 @@ func _process(delta: float) -> void:
 	_t += delta
 	if _t < 0.12 or world == null:
 		return
+	var step: float = _t
 	_t = 0.0
 	# The song can start after WREN finishes or pause while the card is up.
 	if is_instance_valid(_card_label) and _card_playing != Tunes.first_cd_playing(Tunes.first_cd_id()):
@@ -532,6 +582,10 @@ func _process(delta: float) -> void:
 		return  # A scratched-disc decision must not open over Juno's settings, the map or the rocket's list.
 	if _waiting_card:
 		_reveal_card()
+	if _first_wait and not Tunes.first_cd_found():
+		Tunes.st()["first_s"] = first_s() + step
+		if first_s() >= 2.0 * float(Tunes.first_cd_cfg().get("after_s", 0.0)):  # no scoop here for as long again
+			_give_first()  # (an old save with the base all clean): given, never lost
 	_last_t -= 0.12
 	if _first_done and _last_t <= 0.0:
 		_last_t = 5.0
@@ -561,6 +615,11 @@ func _process(delta: float) -> void:
 			if _first_t > 2.5 and _first_guide_free():
 				_first_t = 0.0
 				Vfx.burst("sparkle", n.to_global(Vector3(0, FIRST_DISC_UP, 0)), Color(0.86, 0.93, 1.0), 0.5)
+		if first and _first_look > 0.0:
+			_first_look -= step
+			if _first_look <= 0.0:
+				_take_first(id)
+			continue
 		if distance < (FIRST_PICK_R if first else PICK_R):
 			_discs.erase(id)
 			Vfx.burst("sparkle", n.global_position + Vector3(0, 0.4, 0), Color(0.8, 0.95, 1.0), 0.8)

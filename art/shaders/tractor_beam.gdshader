@@ -12,7 +12,9 @@ uniform float beam_length = 1.0;
 uniform float ring_spacing = 0.17;  // metres between energy rings
 uniform float ring_speed = 2.6;     // metres per second, toward the emitter
 uniform float swirl = 1.0;          // 0 = plain rings (light version)
-uniform float flicker = 1.0;
+uniform float flicker = 0.33;       // it beats about 5 and 12 times a second, so it stays faint
+// 1 while the player asked for no flashing (Settings.calm_light).
+global uniform float calm_light;
 
 varying vec3 obj;
 
@@ -43,13 +45,15 @@ void fragment() {
 	float ndv = clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 	float fres = pow(1.0 - ndv, 1.6);
 	// Energy rings travelling up the beam (sharp leading edge, soft tail).
-	float ph = fract(dist / ring_spacing + TIME * ring_speed / ring_spacing);
+	// Less flashing: rings and swirl together pass one spot under three times a second (rings alone: 15 without it), and no flicker.
+	float run = TIME * mix(1.0, 0.09, calm_light);
+	float ph = fract(dist / ring_spacing + run * ring_speed / ring_spacing);
 	float rings = smoothstep(0.0, 0.12, ph) * smoothstep(0.55, 0.12, ph);
 	// Twisting noise swirl (two octaves) so the field looks alive.
-	vec2 nuv = vec2(ang * 6.0 + dist * 2.5 - TIME * 1.7, dist * 5.0 + TIME * 6.0);
+	vec2 nuv = vec2(ang * 6.0 + dist * 2.5 - run * 1.7, dist * 5.0 + run * 6.0);
 	float n = vnoise(nuv) * 0.65 + vnoise(nuv * 2.3 + 7.1) * 0.35;
 	float streaks = smoothstep(0.55, 0.95, n) * swirl;
-	float flick = mix(1.0, 0.82 + 0.18 * sin(TIME * 53.0) * sin(TIME * 21.0 + s * 9.0), flicker);
+	float flick = mix(1.0, 0.82 + 0.18 * sin(TIME * 53.0) * sin(TIME * 21.0 + s * 9.0), flicker * (1.0 - calm_light));
 	// Brighter, tighter near the emitter; fades in at the claw and out just past the target.
 	float ends = smoothstep(0.0, 0.07, s) * smoothstep(1.02, 0.82, s);
 	// Back faces get only a faint echo of the rings so the cone never reads as a zig-zag.

@@ -134,6 +134,10 @@ func _ready() -> void:
 		_loops = _early["loops"]
 		_rng.state = _early["rng"]
 	_load_recorded()
+	# The same takes under names of their own, so bus_of gives them their own slider. Not in
+	# _generate_all(): what that makes is shipped as a file (audio/made_sounds.gd).
+	_sounds["speech"] = _sounds["blip"]
+	_sounds["robot_hello"] = _sounds["robot_start"]
 	for i: int in 24:
 		var p := AudioStreamPlayer.new()
 		p.bus = "SFX"
@@ -191,7 +195,8 @@ func _exit_tree() -> void:
 func _setup_buses() -> void:
 	# [v6sound] One bus per slider: Music (and Songs, audio/tunes_director.gd), Ambience, SFX, UI.
 	# [v10snd] Jingles: the reward sounds (fanfare, chime, upgrade and level-up stingers), their own slider.
-	for bus_name: String in ["Music", "SFX", "Ambience", "UI", "Jingles"]:
+	# Voices, Robots and Jukebox stand beside the SFX bus they came from, with the same small room.
+	for bus_name: String in ["Music", "SFX", "Ambience", "UI", "Jingles", "Voices", "Robots", "Jukebox"]:
 		if AudioServer.get_bus_index(bus_name) == -1:
 			AudioServer.add_bus()
 			var idx: int = AudioServer.bus_count - 1
@@ -207,15 +212,21 @@ func _setup_buses() -> void:
 			mhp.cutoff_hz = hp_hz
 			mhp.resonance = 0.5
 			AudioServer.add_bus_effect(0, mhp)
+		# Mono sound (Settings.mono_audio): no difference left between the ears. Before the limiter,
+		# so that still has the last word. apply_volumes() turns it on.
+		var mono := AudioEffectStereoEnhance.new()
+		mono.pan_pullout = 0.0
+		AudioServer.add_bus_effect(0, mono)
 		var mlim := AudioEffectHardLimiter.new()
 		mlim.ceiling_db = -0.5
 		AudioServer.add_bus_effect(0, mlim)
-	var sfx: int = AudioServer.get_bus_index("SFX")
-	if AudioServer.get_bus_effect_count(sfx) == 0:
-		var rev := AudioEffectReverb.new()
-		rev.room_size = 0.25
-		rev.wet = 0.08
-		AudioServer.add_bus_effect(sfx, rev)
+	for bus_name: String in ["SFX", "Voices", "Robots", "Jukebox"]:
+		var sfx: int = AudioServer.get_bus_index(bus_name)
+		if AudioServer.get_bus_effect_count(sfx) == 0:
+			var rev := AudioEffectReverb.new()
+			rev.room_size = 0.25
+			rev.wet = 0.08
+			AudioServer.add_bus_effect(sfx, rev)
 	var jin: int = AudioServer.get_bus_index("Jingles")
 	if AudioServer.get_bus_effect_count(jin) == 0:  # the same small room as the SFX
 		var jrev := AudioEffectReverb.new()
@@ -247,17 +258,41 @@ func _setup_buses() -> void:
 
 func apply_volumes() -> void:
 	# [sound] A slider at 0 mutes its bus (linear_to_db(0) is -inf); the duck rides on top.
-	# [v6sound] Four sliders under Master, each with its own bus; trims and the duck are data/sound.json.
-	_set_bus_level(0, Settings.master_volume, 0.0)
+	# [v6sound] The sliders under Master, each with its own bus; trims and the duck are data/sound.json.
+	_set_bus_level(0, 0.0 if _in_background and Settings.mute_unfocused else Settings.master_volume, 0.0)
+	for i: int in AudioServer.get_bus_effect_count(0):
+		if AudioServer.get_bus_effect(0, i) is AudioEffectStereoEnhance and AudioServer.is_bus_effect_enabled(0, i) != Settings.mono_audio:
+			AudioServer.set_bus_effect_enabled(0, i, Settings.mono_audio)
 	_set_bus_level(AudioServer.get_bus_index("SFX"), Settings.sfx_volume, SoundCfg.bus_trim_db("SFX"))
+	_set_bus_level(AudioServer.get_bus_index("Voices"), Settings.voice_volume, SoundCfg.bus_trim_db("Voices"))
+	_set_bus_level(AudioServer.get_bus_index("Robots"), Settings.robot_volume, SoundCfg.bus_trim_db("Robots"))
 	_set_bus_level(AudioServer.get_bus_index("UI"), Settings.ui_volume, SoundCfg.bus_trim_db("UI"))
 	_set_bus_level(AudioServer.get_bus_index("Jingles"), Settings.jingle_volume, SoundCfg.bus_trim_db("Jingles"))
-	var music_level: float = 0.0 if _loading_music_muted else Settings.music_volume * (1.0 - _hush)
+	_set_bus_level(AudioServer.get_bus_index("Jukebox"), Settings.music_volume, SoundCfg.bus_trim_db("Jukebox"))
+	var music_open: float = 0.0 if _loading_music_muted else 1.0 - _hush
 	var music_duck_db: float = SoundCfg.duck("music_db", DUCK_MUSIC_DB) * _duck
-	for bus_name: String in ["Music", "Songs"]:
-		_set_bus_level(AudioServer.get_bus_index(bus_name), music_level, SoundCfg.bus_trim_db(bus_name) + music_duck_db)
+	_set_bus_level(AudioServer.get_bus_index("Music"), Settings.music_volume * music_open, SoundCfg.bus_trim_db("Music") + music_duck_db)
+	_set_bus_level(AudioServer.get_bus_index("Songs"), Settings.songs_volume * music_open, SoundCfg.bus_trim_db("Songs") + music_duck_db)
 	_set_bus_level(AudioServer.get_bus_index("Ambience"), Settings.ambience_volume,
 		SoundCfg.bus_trim_db("Ambience") + SoundCfg.duck("ambience_db", DUCK_AMB_DB) * _duck)
+
+
+## Another program's window is in front (Settings.mute_unfocused). Only the application's own focus
+## counts: a window's is also lost to the game's own menus and pop-ups.
+var _in_background: bool = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_set_background(true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_set_background(false)
+
+
+func _set_background(on: bool) -> void:
+	if _in_background != on:
+		_in_background = on
+		apply_volumes()
 
 
 func _set_bus_level(idx: int, linear: float, offset_db: float) -> void:
@@ -369,11 +404,42 @@ func _claim_player(p: AudioStreamPlayer, film: bool) -> void:
 	_film_players.erase(p)
 	if film:
 		_film_players[p] = null
+	var ending: Tween = _once_ends.get(p)
+	if ending:
+		ending.kill()
+	_once_ends.erase(p)
+
+
+## A recording that loops ("lake_lap") asked for as a single sound, a film's cue or a pump's stroke: by itself
+## it would never stop. It is heard once through and fades at its end.
+const ONCE_FADE_S: float = 1.5
+var _once_ends: Dictionary = {}  # player -> the Tween that ends its loop
+
+
+func _end_loop(p: AudioStreamPlayer) -> void:
+	var tw := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_STOP)  # the pause menu holds the sound as well
+	tw.tween_interval(maxf(0.1, p.stream.get_length() / p.pitch_scale - ONCE_FADE_S))
+	tw.tween_property(p, "volume_db", -60.0, ONCE_FADE_S)
+	tw.tween_callback(func() -> void:
+		p.stop()
+		_once_ends.erase(p))
+	_once_ends[p] = tw
+
+
+static func _runs_on(stream: AudioStream) -> bool:
+	if stream is AudioStreamWAV:
+		return (stream as AudioStreamWAV).loop_mode != AudioStreamWAV.LOOP_DISABLED
+	return stream is AudioStreamOggVorbis and (stream as AudioStreamOggVorbis).loop
+
+
+## Where the sound now playing comes from (play_at), for its caption. INF: no place.
+var _caption_at: Vector3 = Vector3.INF
 
 
 ## `tag` names where the sound comes from ("scoop", "lumi", "lights"...): data/sound.json can then
 ## trim, gap or mute "tag:sound" there without touching the same sound elsewhere.
 func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: float = 0.04, tag: String = "") -> void:
+	_sync_world_pause()  # a screen that has just stopped the game: what it plays now is its own, not held with the world
 	var key: String = sound if tag == "" else tag + ":" + sound
 	_fetch(sound)
 	var list: Array = _sounds.get(key, _sounds.get(sound, []))
@@ -433,8 +499,12 @@ func play(sound: String, pitch: float = 1.0, volume_db: float = 0.0, jitter: flo
 	p.stream = list[pick_take(key, list.size())]  # by tag: Lumi's own crunch must not make a robot's repeat itself
 	p.pitch_scale = maxf(0.05, pitch * (1.0 + _rng.randf_range(-jitter, jitter)))
 	p.volume_db = volume_db + trim + AreaSounds.gain_db(sound, tag)
-	p.bus = SoundCfg.bus_of(sound)  # UI sounds and animal calls have their own sliders
+	p.bus = SoundCfg.bus_of(sound, tag)  # UI sounds, voices, robots and animal calls have their own sliders
 	p.play()
+	if _runs_on(p.stream):
+		_end_loop(p)
+	if Settings.sound_captions:
+		SoundCaptions.heard(sound, tag, _caption_at)
 	if sound_log:
 		sound_log.call("played", key, p.bus, p.volume_db, p.stream.get_length() / p.pitch_scale, str(p.stream.get_instance_id()), p.pitch_scale)
 
@@ -498,7 +568,9 @@ func play_at(sound: String, at: Vector3, pitch: float = 1.0, volume_db: float = 
 	var d: float = listener_distance(at)
 	if far_m > 0.0 and d > far_m:
 		return
+	_caption_at = at
 	play(sound, pitch, volume_db - 20.0 * log(maxf(d, near_m) / near_m) / log(10.0), jitter, tag)
+	_caption_at = Vector3.INF
 
 
 ## A machine in the world (the bin, the auto baler, the recycler, a conveyor, an outpost): heard
@@ -666,7 +738,9 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 			rng.seed = 2323
 			_loops[sound] = _wav(AmbienceSynth.spray(rng), true)
 		if AreaSounds.is_loop(sound) and not _recorded_loops.has(sound):
-			_recorded_loops[sound] = streams_of(sound)[0]
+			var takes: Array = streams_of(sound)
+			if not takes.is_empty():
+				_recorded_loops[sound] = takes[0]
 		if not _loops.has(sound) and not _recorded_loops.has(sound):
 			return
 		p = AudioStreamPlayer.new()
@@ -720,15 +794,23 @@ func _load_recorded() -> void:
 		if not takes.is_empty():
 			_sounds[sound] = takes
 	for sound: String in data.get("loops", []):
-		for stream: AudioStream in _sounds[sound]:
-			if stream is AudioStreamOggVorbis:
-				(stream as AudioStreamOggVorbis).loop = true
-			elif stream is AudioStreamWAV:
-				var wav: AudioStreamWAV = stream
-				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-				wav.loop_begin = 0
-				wav.loop_end = int(wav.get_length() * wav.mix_rate)
-		_recorded_loops[sound] = _sounds[sound][0]
+		_register_recorded_loop(sound)
+
+
+## A failed import leaves a synthesized take in place, or none for a recording-only loop.
+func _register_recorded_loop(sound: String) -> void:
+	var takes: Array = _sounds.get(sound, [])
+	if takes.is_empty():
+		return
+	for stream: AudioStream in takes:
+		if stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = true
+		elif stream is AudioStreamWAV:
+			var wav: AudioStreamWAV = stream
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+	_recorded_loops[sound] = takes[0]
 
 
 func has_sound(sound: String) -> bool:
@@ -972,7 +1054,7 @@ func get_music_intensity() -> float:
 
 ## Whether the score can play a stinger now: not while a song has the music, nor in a hush.
 func can_sting() -> bool:
-	return not (is_music_hushed() or (_tunes_hush and Tunes.now_playing() != ""))
+	return not (is_music_hushed() or (_tunes_hush and Tunes.heard()))
 
 
 ## Short musical stinger built from the current chord: "upgrade", "hex_clean", "first_sprout",
@@ -1131,11 +1213,19 @@ func _turn_play(now_s: float) -> void:
 
 func _process(delta: float) -> void:
 	_sync_world_pause()  # [v8pause]
+	# A focus notice that never came must not leave the game silent.
+	if _in_background and DisplayServer.get_name() != "headless" and DisplayServer.window_is_focused():
+		_set_background(false)
 	var loading := Loader.busy()
 	if _loading_music_muted != loading:
 		_loading_music_muted = loading
 		apply_volumes()  # silence both the synth's existing tails and the CD player
+		# The world is left, or another one stands: what kept a loop up (the sled's motor, a boat's engine) is gone
+		# and can't switch it off. In a world that goes on it is asked for again in the next frame.
+		for p: AudioStreamPlayer in _loop_players.values():
+			p.stop()
 	if _world_paused:
+		game_t += delta  # a menu's sounds have their gaps too: with the clock still, each was heard only once
 		_music_last_us = Time.get_ticks_usec()
 		return
 	_turn_play(Time.get_ticks_msec() * 0.001)

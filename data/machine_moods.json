@@ -1,0 +1,16 @@
+{
+  "_doc": "How often the yard's machines show some character (story/machine_moods.gd). Only looks and small sounds: no price, pay or timing of any machine depends on it. *_gap: [least, most] of the thing counted between two reactions.",
+  "see_m": 16.0,
+  "wait_s": 20.0,
+  "loads_gap": [12, 20],
+  "glow_full": 0.97,
+  "glow_gap": 5,
+  "sales_gap": [8, 14],
+  "bow_gap_s": 90.0,
+  "visits_gap": [4, 7],
+  "knock_gap_s": [6.0, 10.0],
+  "claw_every": 3,
+  "pass_m": 5.0,
+  "pass_gap_s": [100.0, 200.0],
+  "volume_db": -9.0
+}

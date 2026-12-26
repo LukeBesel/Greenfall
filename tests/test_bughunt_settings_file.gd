@@ -43,6 +43,8 @@ func test_a_file_cut_off_part_way_gives_what_is_left_of_it() -> void:
 	var f := FileAccess.open(PATH, FileAccess.WRITE)
 	f.store_string(cut)
 	f.close()
+	if FileAccess.file_exists(PATH + SaveManager.BACKUP_EXT):  # a whole older copy would come first
+		DirAccess.remove_absolute(PATH + SaveManager.BACKUP_EXT)
 	Settings.fov = 70.0
 	Settings.master_volume = 1.0
 	Settings.load_settings()

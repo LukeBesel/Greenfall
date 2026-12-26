@@ -8,6 +8,8 @@ extends Node
 ## Options:
 ##   --ui-audit-sizes=1280x720,1920x1080   (default SIZES)
 ##   --ui-audit-scales=0.8,1,1.5           (default SCALES)
+##   --ui-audit-hud=1,1.5                  HUD sizes too (default: the one in use, so the run is no longer)
+##   --ui-audit-text=1,1.3                 Text sizes too (the same)
 ##   --ui-audit-locales=en,de,pseudo       (default LOCALES: the six languages, English, pseudo)
 ##   --ui-audit-screens=pause,settings     (default: all; names in SCREENS / TITLE_SCREENS)
 ##   --ui-audit-pad-only=NAME,...         the screen "pad": only these of the one-by-one visits (tools/pad_pass.gd)
@@ -110,6 +112,16 @@ func scales() -> Array[float]:
 	return SCALES if out.is_empty() else out
 
 
+## A list of sizes from a flag, else only the size in use.
+func _more_scales(flag: String, now: float) -> Array[float]:
+	var out: Array[float] = []
+	for p: Variant in _list(flag, []):
+		out.append(float(str(p)))
+	if out.is_empty():
+		out.append(now)
+	return out
+
+
 func _want(screen: String) -> bool:
 	return screen in _list("ui-audit-screens", SCREENS + TITLE_SCREENS)
 
@@ -119,19 +131,37 @@ func _set_locale(loc: String) -> void:
 	Settings.apply_language()
 
 
-## Calls `check(cfg)` at every size and interface scale (awaited).
+## Calls `check(cfg)` at every size and interface scale (awaited), and at every HUD and Text size asked for.
 func _each_size(name_: String, check: Callable) -> void:
 	var root: Window = get_tree().root
 	if DevHooks.has("ui-audit-flat") and not DevHooks.has("ui-audit-still"):
 		root.disable_3d = name_.get_slice("/", 0) not in ["hud", "arrival", "photo", "toasts"]
+	var hud0: float = Settings.hud_scale
+	var text0: float = Settings.text_scale
+	var huds: Array[float] = _more_scales("ui-audit-hud", hud0)
+	var texts: Array[float] = _more_scales("ui-audit-text", text0)
+	var asked: bool = huds.size() * texts.size() > 1 or huds[0] != hud0 or texts[0] != text0
 	for sz: Vector2i in sizes():
 		for sc: float in scales():
 			root.size = sz
 			Settings.ui_scale = sc
-			Settings.apply_ui_scale()
-			await _frames(3)
-			await check.call("%s %s %dx%d@%.2f" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc])
-			await _shot(name_, sz, sc)
+			for h: float in huds:
+				for t: float in texts:
+					Settings.hud_scale = h
+					Settings.text_scale = t
+					Settings.apply_ui_scale()
+					var more: String = ""
+					if asked:
+						more = "_hud%.2f_text%.2f" % [h, t]
+						Settings.changed.emit()
+						await _frames(12)  # the HUD's boxes settle at their new size
+					await _frames(3)
+					await check.call("%s %s %dx%d@%.2f%s" % [name_, TranslationServer.get_locale(), sz.x, sz.y, sc, more])
+					await _shot(name_ + more, sz, sc)
+	if asked:
+		Settings.hud_scale = hud0
+		Settings.text_scale = text0
+		Settings.changed.emit()
 
 
 ## --ui-audit-shots=/abs/dir (rendered run): a picture of every screen at every size and scale,
@@ -353,13 +383,14 @@ func _check_play(cfg: String, hud: Node, cam: SphereCam, patch: Node3D, subs: Su
 	if kh and kh.is_visible_in_tree() and kh.modulate.a > 0.05 and hb and hb.is_visible_in_tree():
 		var kr: Rect2 = UIAudit.rect_of(kh)
 		var slots: Rect2 = hb.get_global_rect().grow_side(SIDE_TOP, -14.0)
-		if kr.intersects(slots.grow_side(SIDE_LEFT, -90.0).grow_side(SIDE_RIGHT, -90.0)) and minf(kr.intersection(slots).size.x, kr.intersection(slots).size.y) >= UIAudit.OVERLAP_MIN:
+		var edge: float = -90.0 * ReadableUI.drawn()
+		if kr.intersects(slots.grow_side(SIDE_LEFT, edge).grow_side(SIDE_RIGHT, edge)) and minf(kr.intersection(slots).size.x, kr.intersection(slots).size.y) >= UIAudit.OVERLAP_MIN:
 			_report(cfg, "overlap", "key hints with the hotbar", "hints %s hotbar %s" % [_r(kr), _r(slots)])
 		var hm: Control = hud.get("_hints_mc") as Control
 		var giving: bool = float(hud.get("_hints_give")) < 0.95  # fading out (it takes 0.25 s)
 		if subs.pill().visible and (hm == null or hm.modulate.a > 0.1) and not giving:
 			_report(cfg, "covers", "key hints still up during a WREN line", "hints %s pill %s" % [_r(kr), _r(pill)])
-		if kr.size.y > 60.0:
+		if kr.size.y > 60.0 * ReadableUI.drawn():
 			_report(cfg, "offplace", "key hints wrap to more than one row", "hints %s" % _r(kr))
 		if kr.position.y < view.size.y * 0.55:
 			_report(cfg, "offplace", "key hints mid-screen", "hints %s view %dx%d" % [_r(kr), roundi(view.size.x), roundi(view.size.y)])
@@ -905,6 +936,7 @@ func _cards_pass(w: Node, hud: HUD) -> void:
 		hp.set_process(false)
 		(hp.get("_card_title") as Label).text = HubPlan.hub_name(hp.planet, 2).to_upper()
 		(hp.get("_card_body") as Label).text = tr("All %d bases are awake. Build the drive at the rocket.") % HubPlan.main_total(hp.planet)
+		(hp.get("_card_body") as Label).show()  # off while the card only names the base
 		card.show()
 		await _each_size("cards/base", func(cfg: String) -> void: _audit(cfg, "cards", [card], false))
 		card.hide()

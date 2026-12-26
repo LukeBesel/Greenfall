@@ -1,0 +1,15 @@
+{
+  "_doc": "Optional invitations while these cards are active at a woken base. Use the live control until its first turn, then a revealed keepsake. Bucket Bend points straight to the tooth. No chapter or flight waits for a lead.",
+  "leads": [
+    {"site": 13, "find": "wheel_tooth", "steps": ["hub_fly_9"]},
+    {"site": 11, "machine": "machines_a", "find": "rain_umbrella", "steps": ["anvil_trail", "anvil_base4", "hub_fly_10"]},
+    {"site": 10, "machine": "machines_a", "find": "wheel_chock", "steps": ["anvil_crew14", "hub_fly_12"]},
+    {"site": 17, "machine": "machines_b", "find": "egg_shovel", "steps": ["anvil_cutters6", "hub_fly_13"]},
+    {"site": 18, "machine": "machines_b", "find": "pipe_nest", "steps": ["anvil_hex150", "hub_fly_15"]},
+    {"site": 14, "machine": "machines_b", "find": "tin_phone", "steps": ["hub_fly_16"]},
+    {"site": 15, "machine": "machines_b", "find": "steel_bow", "steps": ["hub_fly_17"]},
+    {"site": 9, "machine": "machines_b", "find": "plumb_bob", "steps": ["anvil_tower3", "hub_fly_18"]},
+    {"site": 19, "machine": "machines_b", "find": "last_match", "steps": ["anvil_base5", "hub_fly_19"]},
+    {"site": 7, "machine": "machines_b", "find": "no_hands_clock", "steps": ["anvil_count"]}
+  ]
+}

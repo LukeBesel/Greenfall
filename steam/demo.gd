@@ -68,6 +68,13 @@ static func show_end_screen(kind: String = "auto") -> void:
 	tree.root.add_child(layer)
 
 
+## It lies over every scene, so whoever leaves the game takes it away.
+static func close_end_screen() -> void:
+	var layer := (Engine.get_main_loop() as SceneTree).root.get_node_or_null("DemoEndScreen")
+	if layer != null and layer.get_child_count() > 0:
+		layer.get_child(0).call("close")
+
+
 ## Text for the base panel when the demo cap is reached.
 static func base_cap_text() -> String:
 	return TranslationServer.translate("Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance.") % MAX_BASE_LEVEL

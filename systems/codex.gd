@@ -1,9 +1,10 @@
 class_name Codex
 extends RefCounted
-## Codex entries (data/codex.json): junk, plants, robots, memory shards and landmarks.
+## Codex entries (data/codex.json), listed and unlocked as Lumi finds them.
 ## Unlocked keys ("junk:metal") persist in GameState.flags["codex"] (an Array).
 
 const PATH: String = "res://data/codex.json"
+const Discoveries := preload("res://systems/codex_discoveries.gd")
 ## Landmarks count as found when Patch is this close (m).
 const LANDMARK_RANGE: float = 7.0
 
@@ -32,9 +33,10 @@ static func categories() -> Array:
 static func shown() -> Array[Dictionary]:
 	if not OnePlanet.on():
 		return entries()
+	var empty := _empty_categories()
 	var out: Array[Dictionary] = []
 	for e: Dictionary in entries():
-		if not OnePlanet.codex_hidden(str(e["key"])):
+		if e["cat"] not in empty and not OnePlanet.codex_hidden(str(e["key"])):
 			out.append(e)
 	return out
 
@@ -90,12 +92,18 @@ static func entries() -> Array[Dictionary]:
 	var an: Dictionary = c.get("animals", {})
 	for aid: String in an:
 		_add("animals", aid, TranslationServer.translate(str(an[aid].get("name", aid.capitalize()))), an[aid])
+	for d: Dictionary in FaunaRules.defs():  # a planet's own animals bring their page with them
+		if d.has("codex"):
+			_add("animals", str(d["id"]), TranslationServer.translate(str(d["name"])), d["codex"])
 	# [scope] Seen through the Telescope (ui/telescope_view.gd).
 	var si: Dictionary = c.get("sightings", {})
 	for sid: String in si:
 		_add("sightings", sid, TranslationServer.translate(str(si[sid].get("name", sid.capitalize()))), si[sid])
 	for relic: Dictionary in preload("res://systems/field_relics.gd").catalog():
 		_add("relics", relic.id, relic.name, relic)
+	var activities: Dictionary = c.get("activities", {})
+	for id: String in activities:
+		_add("activities", id, TranslationServer.translate(str(activities[id].get("name", id))), activities[id])
 	return _entries
 
 
@@ -134,12 +142,12 @@ static func unlock(key: String) -> bool:
 
 
 ## Keep one real, visible find until the player opens the book. Never point
-## at an incidental spawn landmark or an entry hidden by the current campaign.
+## at scenery or weather, or an entry hidden by the current campaign.
 static func introduce(found: Array[String]) -> String:
 	if GameState.flags.has("codex_lesson"):
 		return ""
 	for key: String in found:
-		if key.begins_with("landmarks:") or not is_unlocked(key) or OnePlanet.codex_hidden(key):
+		if key.begins_with("landmarks:") or key.begins_with("activities:") or not is_unlocked(key) or OnePlanet.codex_hidden(key):
 			continue
 		var item := entry(key)
 		if item.is_empty():
@@ -165,11 +173,14 @@ static func count(cat: String = "*") -> int:
 	return n
 
 
-## A category nothing unlocks (data/codex.json "hide") counts only once a save holds a page of it, as
-## the screen lists it.
-static func total(cat: String = "*") -> int:
-	var out: Array = categories().filter(func(c: Dictionary) -> bool: return bool(c.get("hide", false)) and count(str(c["id"])) == 0) \
+## A section marked "hide" joins the list and its totals on the first find.
+static func _empty_categories() -> Array:
+	return categories().filter(func(c: Dictionary) -> bool: return bool(c.get("hide", false)) and count(str(c["id"])) == 0) \
 		.map(func(c: Dictionary) -> String: return str(c["id"]))
+
+
+static func total(cat: String = "*") -> int:
+	var out: Array = [] if OnePlanet.on() else _empty_categories()
 	var n: int = 0
 	for e: Dictionary in shown():
 		if (cat == "*" or e["cat"] == cat) and not e["cat"] in out:
@@ -184,7 +195,11 @@ static func kg_per_unit(type_id: String) -> float:
 
 ## Lifetime kg of junk removed (type "*" = all types).
 static func junk_kg(type_id: String = "*") -> float:
-	var d: Dictionary = GameState.stats.get("junk_removed", {})
+	return kg_of(GameState.stats.get("junk_removed", {}), type_id)
+
+
+## The same for one world's stats.junk_removed (junk type -> units).
+static func kg_of(d: Dictionary, type_id: String = "*") -> float:
 	var kg: float = 0.0
 	for t: String in d:
 		if type_id == "*" or t == type_id:
@@ -210,6 +225,10 @@ static func scan(world: Node = null) -> Array[String]:
 	if Homeward.answered():  # a quit right after the answer, or a save older than these pages (story/cradle_answers.gd)
 		unlock("homeward:charter")
 		unlock("homeward:buried_worlds")
+	for id: String in cfg().get("activities", {}):
+		var key := "activities:" + id
+		if not is_unlocked(key) and Discoveries.seen(id, world) and unlock(key):
+			out.append(key)
 	if world == null:
 		return out
 	var fleet: Variant = world.get("fleet")
@@ -220,13 +239,19 @@ static func scan(world: Node = null) -> Array[String]:
 	var garden: Variant = world.get("garden")
 	if garden is Garden:
 		var g: Garden = garden
-		var seen: Dictionary = {}
-		for si: int in g.slot_species:
-			if si >= 0 and not seen.has(si) and si < g.species.size():
-				seen[si] = true
-				var key: String = "plants:" + str(g.species[si]["id"])
-				if unlock(key):
-					out.append(key)
+		# Once a second: only for plants not in the Codex yet, and never plant by plant in script (a
+		# finished planet has over 400,000). In the order they came up, as before.
+		var firsts: Array[int] = []
+		for si: int in g.species.size():
+			if not is_unlocked("plants:" + str(g.species[si]["id"])):
+				var at: int = g.slot_species.find(si)
+				if at >= 0:
+					firsts.append(at)
+		firsts.sort()
+		for at: int in firsts:
+			var key: String = "plants:" + str(g.species[g.slot_species[at]]["id"])
+			if unlock(key):
+				out.append(key)
 	var patch: Variant = world.get("patch")
 	var field: Variant = world.get("field")
 	if patch is Node3D and field is HexField:

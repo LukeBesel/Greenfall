@@ -107,7 +107,9 @@ func _ready() -> void:
 	if _from_black:
 		_hide_world()
 	_build_words()
-	_hint = UITheme.label(tr("Esc  Skip"), 13, UITheme.MUTED)
+	_hint = UITheme.label("", 13, UITheme.MUTED)
+	Settings.bind_text(_hint, func() -> String:
+		return tr("%s  Skip") % Settings.glyph("ui_cancel") if Settings.last_input_pad else tr("Esc  Skip"))
 	_hint.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	_hint.offset_left = -140
 	_hint.offset_top = -40

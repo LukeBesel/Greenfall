@@ -67,19 +67,20 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 	var cost: Dictionary = {"cubes": Economy.cost_for_n(id, n).to_float()}
 	# The local yard can gate the next purchase. Fully fitted equipment
 	# still works on arrival, even at a level-one bench.
-	var fitted: bool = d.get("travels", false) and Economy.is_maxed(id)
+	var maxed: bool = Economy.is_maxed(id)
+	var fitted: bool = d.get("travels", false) and maxed
 	var locked: bool = not fitted and not Economy.is_unlocked(id)
 	var now: float = Economy.stat_with_upgrade_level(id, lv)
 	var nxt: float = Economy.stat_with_upgrade_level(id, lv + n)
 	var it: Dictionary = {"id": id, "cat": cat, "icon": str(d.get("icon", "cube")), "icon_set": "ui", "name": _tr(str(d.get("name", id))),
-		"desc": upgrade_description(id, now if fitted else nxt), "lv": lv, "max": mx, "count": n, "price": cost, "_cost": cost.get("cubes", 0.0),
-		"state": "locked" if locked else ("done" if Economy.is_maxed(id) else _state(cost)),
+		"desc": upgrade_description(id, now if maxed else nxt), "lv": lv, "max": mx, "count": n, "price": cost, "_cost": cost.get("cubes", 0.0),
+		"state": "locked" if locked else ("done" if maxed else _state(cost)),
 		"table": [[_tr("Level"), "%d / %d" % [lv, mx] if mx > 0 else str(lv)], [_tr("Now"), "%s%s" % [_num(now), unit]],
 			[_tr("Next"), "%s%s" % [_num(nxt), unit]], [_tr("Cost"), _price_text(cost)]],
 		"requires": Economy.lock_reason(id) if locked else "",
 		"action": _tr("Buy level %d") % (lv + 1) if n == 1 else _tr("Buy %d levels") % n,
 		"act": func() -> bool: return Economy.buy_upgrade(id, n) > 0}
-	if n > 1:
+	if n > 1 and not maxed:
 		it.table[0][1] = "%d → %d" % [lv, lv + n] + (" / %d" % mx if mx > 0 else "")
 	# Show the same load on both sides. The hotbar already counts
 	# scrap in flight, including overfill and fractional capacity bonuses.
@@ -101,10 +102,13 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 		it["picture"] = ""  # Show the equipment's own icon.
 		if locked and lv > 0:
 			it["name"] = _tr("%s Lv %d") % [it["name"], lv]
-	if fitted:
-		it["table"] = it["table"].slice(0, 2)
+	if maxed and it["state"] == "done":  # nothing left to sell: no next level, no price
+		if fitted or str(d.get("robot", "")) == "":  # a robot's table is filled in by BenchBots._quote_fleet
+			it["table"] = it["table"].slice(0, 2)
 		it["action"] = ""
 		it["price"] = {}
+		it["reason"] = _tr("Fully upgraded.")
+	if fitted:
 		if id == "auto_collect":
 			var collecting := Pace.auto_collect()
 			it["table"][1][1] = _tr("On") if collecting else _tr("Off")
@@ -125,6 +129,12 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 			it["purchase_sound"] = false
 			# The row may be redrawn while an input is still buffered.
 			it["act"] = Pace.set_automatic_press.bind(not automatic)
+	elif it["state"] == "done":
+		# The last level is in: no next one to quote or to buy.
+		it["action"] = ""
+		it["price"] = {}
+		if cat != "fleet":  # the Bot Bay fills in its own values (BenchBots._quote_fleet)
+			it["table"] = it["table"].slice(0, 2)
 	return it
 
 
@@ -257,7 +267,7 @@ static func _base(world: Node) -> Array:
 			out.append({"id": "hub_level", "cat": "base", "icon": "house", "icon_set": "step", "name": "%s  ·  %s" % [TranslationServer.translate("Base level %d") % (hub.level + 1), _tr(str(nxt.get("name", "")))],
 				"desc": _tr(str(nxt.get("desc", ""))), "lv": hub.level, "max": (hub.data.get("levels", []) as Array).size(),
 				"price": cost, "state": _state(cost), "table": table, "requires": "",
-				"gain": [_tr("Bales sell for +%d%%") % roundi(hub.sell_mult() * 100.0), _tr("Bales sell for +%d%%") % roundi(next_scale * 100.0)],
+				"gain": [_tr("Bales make +%d%%") % roundi(hub.sell_mult() * 100.0), _tr("Bales make +%d%%") % roundi(next_scale * 100.0)],
 				"action": TranslationServer.translate("Build base level %d") % (hub.level + 1), "act": func() -> bool: return hub.upgrade()})
 	out.append_array(_trim(ahead))
 	out.append_array(LateWorks.rows(world))
@@ -315,12 +325,13 @@ static func _rocket(world: Node) -> Array:
 	var top: int = RocketsPanel.offer_limit()
 	if not nd.is_empty() and int(nd["tier"]) <= top:
 		var cost: Dictionary = nd.get("cost", {})
-		var why: String = RocketTiers.blocker()
+		var why: String = RocketTiers.lock_reason()
+		var short: bool = not GameState.can_afford_all(cost)
 		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "rocket", "icon_set": "step", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
 			"lv": RocketTiers.tier(), "max": top, "price": cost,
-			"state": "ready" if why == "" else ("short" if not GameState.can_afford_all(cost) else "locked"),
+			"state": "short" if short else ("ready" if why == "" else "locked"),
 			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), top]], [_tr("Cost"), _price_text(cost)]],
-			"requires": why if why != "" and GameState.can_afford_all(cost) else "", "action": _tr("Upgrade the rocket"),
+			"requires": why, "reason": why, "action": _tr("Upgrade the rocket"),
 			"act": func() -> bool:
 				var ok: bool = RocketsPanel.buy_offer(int(nd["tier"]))
 				if ok and world and world.has_method("refresh_rocket"):
@@ -516,9 +527,11 @@ static func research() -> Array:
 					if source > 0 and Homeward.world_of(source) >= 0:
 						it["requires"] += "  ·  " + Research.reason(id)
 			_:
-				var why: String = Research.reason(id)
+				var why: String = Research.lock_reason(id)
 				it["state"] = "ready" if Research.can_start(id) else ("short" if not GameState.can_afford("cubes", Research.cost(id)) else "locked")
-				it["requires"] = "" if it["state"] == "ready" or it["state"] == "short" else why
+				# Named while the price is still short too: nobody saves up for a project the base can't start.
+				it["requires"] = why
+				it["reason"] = why
 				it["action"] = _tr("Research") if Research.active().is_empty() else _tr("Queue")
 				it["act"] = func() -> bool: return Research.start(id)
 		out.append(it)

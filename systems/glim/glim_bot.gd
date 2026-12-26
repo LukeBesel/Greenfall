@@ -5,6 +5,8 @@ extends Node3D
 
 const SIZE: float = 0.17  # shell radius (Lumi is ~1.3 m tall)
 const FOLLOW_OFFSET := Vector3(0.67, 1.61, 0.22)  # clear of Lumi's shoulder and tall salvage
+const LENS_M: float = 1.4  # no nearer than this to the play camera: at 0.5 m he filled a corner of the picture
+const LEASH_M := 2.5  # as far as the camera itself may trail Lumi (SphereCam)
 const Wings := preload("res://systems/glim/glim_wings.gd")
 const HatArt := preload("res://systems/glim/glim_hats.gd")
 const Hull := preload("res://systems/glim/glim_armour.gd")
@@ -362,9 +364,32 @@ func snap_to_target() -> void:
 
 func _follow_point() -> Vector3:
 	if _sphere_up() != Vector3.ZERO:  # [orbE] round planet: beside his head in Lumi's own frame
-		return target.global_position + target.global_basis.orthonormalized() * FOLLOW_OFFSET
+		var at: Vector3 = target.global_position + target.global_basis.orthonormalized() * FOLLOW_OFFSET
+		return clear_of(at, _play_eye(), _sphere_up())
 	var b: Basis = Basis(Vector3.UP, target.global_rotation.y)
 	return target.global_position + b * FOLLOW_OFFSET
+
+
+## Where the play camera stands. Between walls it comes close to Lumi, and Juno hangs between them.
+## INF for every other camera, such as a scene's own or photo mode's, and while Lumi looks through his lens.
+func _play_eye() -> Vector3:
+	var w: Variant = target.get("world")
+	var orbit: Variant = (w as Object).get("orbit") if is_instance_valid(w) else null
+	var cam: Variant = (orbit as Object).get("cam") if is_instance_valid(orbit) else null
+	if not cam is SphereCam or (cam as SphereCam).lens_view or not is_instance_valid((cam as SphereCam).camera) or not (cam as SphereCam).camera.current:
+		return Vector3.INF
+	return (cam as SphereCam).camera.global_position
+
+
+## `at`, moved away from the eye along the ground until it is LENS_M off.
+static func clear_of(at: Vector3, eye: Vector3, up: Vector3) -> Vector3:
+	if not eye.is_finite() or at.distance_to(eye) >= LENS_M:
+		return at
+	var high: float = (at - eye).dot(up)
+	var flat: Vector3 = (at - eye).slide(up)
+	if flat.length() < 0.05:
+		return at
+	return eye + up * high + flat.normalized() * sqrt(LENS_M * LENS_M - high * high)
 
 
 ## [orbE] Local up when the target walks a round planet (Patch.sphere), else ZERO.
@@ -403,10 +428,11 @@ func _broken_pose() -> void:
 	var flash: bool = ph < 0.07 or (ph > 0.17 and ph < 0.27)
 	if _flare > 0.0:
 		flash = fmod(_t * 9.0, 1.0) < 0.45 or fmod(_t * 5.3, 1.0) < 0.2
-	if Settings.reduced_motion:
+	var calm: bool = Settings.calm_light()
+	if calm:
 		flash = false
 	var ember: float = 0.3 + (2.4 if flash else 0.0)
-	var flick: float = 0.3 if not Settings.reduced_motion and 0.0 < w and w < 0.7 and fmod(_t * 13.0, 1.0) >= 0.6 else 1.0
+	var flick: float = 0.3 if not calm and 0.0 < w and w < 0.7 and fmod(_t * 13.0, 1.0) >= 0.6 else 1.0
 	_core_mat.emission_energy_multiplier = lerpf(ember, 3.6, w) * flick
 	_display.set_shader_parameter("energy", lerpf(0.12 + (0.45 if flash else 0.0), 1.0, w))
 	_display.set_shader_parameter("open_eye", smoothstep(0.32, 0.82, w))
@@ -462,6 +488,9 @@ func _process(delta: float) -> void:
 			var decay := exp(-k * delta)
 			global_position = want + (drift * delta - to) * decay
 			_vel = (_vel - drift * k * delta) * decay
+			# The step trails by a fixed time, so at the hover-sled's speed he hung four to six
+			# metres back, between Lumi and the camera.
+			global_position = want + (global_position - want).limit_length(LEASH_M)
 		var su: Vector3 = _sphere_up()
 		if su != Vector3.ZERO:  # [orbE] stand on the local up, face with Lumi (yaw is then frame-local)
 			global_basis = target.global_basis.orthonormalized()
@@ -503,6 +532,11 @@ func _process(delta: float) -> void:
 	light.omni_range = lerpf(2.0, light_range, night) + flare * 2.0
 	light.light_energy = lerpf(0.25, light_energy, night) + flare
 	light.visible = light.light_energy > 0.05
+
+
+## Lumi's beat, so the two of them land together.
+func sync_beat(b: float) -> void:
+	_beat += fposmod(b - _beat + 0.5, 1.0) - 0.5
 
 
 func _pose(delta: float, hop: float, still: bool) -> void:

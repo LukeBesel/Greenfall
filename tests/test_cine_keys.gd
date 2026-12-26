@@ -20,7 +20,8 @@ func before_all() -> void:
 	_world = (load("res://scenes/slice.tscn") as PackedScene).instantiate()
 	add_child(_world)
 	var t0: int = Time.get_ticks_msec()
-	while (_world.get("orbit") == null or (_world.get("orbit") as SliceOrbit).layers == null or _world.get("codex") == null) and Time.get_ticks_msec() - t0 < 240000:
+	while (_world.get("orbit") == null or (_world.get("orbit") as SliceOrbit).layers == null or _world.get("codex") == null \
+			or _world.get("core_charge") == null or _world.get("building") == true) and Time.get_ticks_msec() - t0 < 240000:
 		await get_tree().process_frame
 	for k: int in 30:
 		await get_tree().physics_frame
@@ -74,10 +75,14 @@ func _settle() -> void:
 	if cx.is_open:
 		cx.close_screen()
 	var cc: CoreCharge = _world.get("core_charge")
+	# A standalone Cine has no CoreCharge owner. Both kinds stay in
+	# the film group through the fade, until their nodes leave the tree.
 	var t0: int = Time.get_ticks_msec()
-	while bool(cc.get("_busy")) and Time.get_ticks_msec() - t0 < 40000:
+	while cc._busy or get_tree().get_first_node_in_group(StoryScene.FILMS) != null:
+		if Time.get_ticks_msec() - t0 >= 40000:
+			fail_test("The film did not give the game back within 40 seconds")
+			return
 		await get_tree().process_frame
-	await _wait(1.2)
 
 
 func test_a_second_esc_while_a_beat_fades_out_leaves_the_hud() -> void:
@@ -93,13 +98,27 @@ func test_a_second_esc_while_a_beat_fades_out_leaves_the_hud() -> void:
 	await _tap("pause")  # Esc: skip
 	await _tap("pause")  # Esc again, as a child mashing the key does
 	assert_false(pm.is_open, "the second Esc does not open the pause menu behind the fade")
-	await _wait(6.5)  # longer than the beat's longest hold: the film has handed back by now
 	if pm.is_open:
 		pm.close_menu()
 	await _settle()
 	assert_true(hud.visible, "the HUD is back after the beat")
 	assert_true(input.enabled, "Lumi's controls are back")
 	assert_false(get_tree().paused, "the game runs")
+
+
+## The film looks at the spot where he was when it began. In the boost he slid 8 m past the camera.
+func test_lumi_stands_still_when_a_beat_begins() -> void:
+	await _settle()
+	var cc: CoreCharge = _world.get("core_charge")
+	var lumi: Patch = _world.get("patch") as Patch
+	var at: Vector3 = lumi.global_position
+	lumi.sphere_motor.hv = lumi.forward() * -18.4
+	cc.call("_play", 25)
+	await _wait(1.5)
+	assert_lt(lumi.global_position.distance_to(at), 0.5, "Lumi is where the film looks")
+	await _tap("pause")  # skip
+	await _settle()
+	assert_true((lumi.input as PlayerInput).enabled, "Lumi's controls are back")
 
 
 func test_the_codex_key_does_nothing_during_a_beat() -> void:
@@ -117,7 +136,6 @@ func test_the_codex_key_does_nothing_during_a_beat() -> void:
 	if so.layers.survey.is_open:
 		so.layers.survey.close_view()
 	await _tap("pause")  # skip
-	await _wait(2.5)
 	await _settle()
 	assert_true(hud.visible, "the HUD is back after the beat")
 	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls are back")
@@ -152,10 +170,35 @@ func test_a_film_made_by_an_early_node_owns_the_keys_too() -> void:
 	await _tap("pause")
 	assert_true(film.skipped, "Esc skips it")
 	film.end()
-	await _wait(1.6)
 	await _settle()
 	assert_true(input.enabled, "Lumi's controls are back")
 	owner_.queue_free()
+
+
+## A lost controller opens the pause menu over a film too. The film ended under it and kept the HUD.
+func test_a_film_that_ends_behind_the_pause_menu_gives_the_hud_back() -> void:
+	await _settle()
+	var hud: CanvasLayer = _world.get("hud")
+	var pm: PauseMenu = _world.get("pause_menu")
+	var film := Cine.new()
+	film.world = _world
+	_world.add_child(film)
+	film.begin()
+	await _wait(0.8)
+	assert_false(hud.visible, "the film hides the HUD")
+	Settings.pad_lost.emit()
+	assert_true(pm.is_open, "a lost controller opens the pause menu")
+	film.end()
+	var t0: int = Time.get_ticks_msec()
+	while is_instance_valid(film) and Time.get_ticks_msec() - t0 < 30000:
+		await get_tree().process_frame
+	assert_false(is_instance_valid(film), "the film is over")
+	assert_true(pm.is_open, "and the menu still up")
+	pm.close_menu()
+	await _wait(0.3)
+	assert_true(hud.visible, "the HUD is back")
+	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi's controls are back")
+	assert_false(get_tree().paused, "the game runs")
 
 
 func test_esc_still_opens_the_pause_menu_in_play() -> void:

@@ -1,0 +1,47 @@
+{
+  "_doc": "A pipe fitter’s optional breakfast round after Pipe Bend wakes. The five checks follow the same joints as pulse in planet.json. Their order is saved. The coil and the trip back to the rack do not change the repair.",
+  "prompt": "start the breakfast round",
+  "hint": "The fitters used to make a breakfast round.",
+  "text": "Toast by six, the fitters said. Follow the heat.",
+  "checks": [
+    {
+      "label": "Heat lamp",
+      "text": "One cold drop. Warm metal underneath."
+    },
+    {
+      "label": "Flange",
+      "text": "Six bolt heads. Six little circles clear of frost."
+    },
+    {
+      "label": "Collar",
+      "text": "Both halves are warm now."
+    },
+    {
+      "label": "Gate wheel",
+      "text": "Cold on the other side. The gate holds."
+    },
+    {
+      "label": "First jack",
+      "text": "Warm all the way across."
+    }
+  ],
+  "coil": {
+    "label": "Heating coil",
+    "text": "The heat made it. Back to the toast rack."
+  },
+  "stand": {
+    "label": "First lever",
+    "text": "The heat made it. Back to the first lever."
+  },
+  "finish": {
+    "prompt": "finish the breakfast round",
+    "text": "Six on the dot. Hot enough for toast."
+  },
+  "check": {
+    "prompt": "feel for warmth   %d / 5",
+    "hint": "Heat in the pipe   %d m to go"
+  },
+  "note": {
+    "prompt": "read the pipe fitter's note"
+  }
+}

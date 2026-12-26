@@ -84,7 +84,7 @@ func test_the_card_counts_every_stage_in_order() -> void:
 		assert_eq(int(d["target"]), int(Run.FULL[d["id"]]), d["id"])
 		assert_eq(d["trail"], "mail", d["id"])
 	var ids: Array = _route().map(func(d: Dictionary) -> String: return str(d.get("id", "")))
-	assert_eq(ids.find(Run.LOG_STEP), ids.find("tw_grove_quay") + 1, "it follows the walking forest")
+	assert_eq(ids.find(Run.LOG_STEP), ids.find("tw_grove_quay") + 2, "it follows the walking forest and one base")
 	assert_eq(ids.find(Run.HOME_STEP) - ids.find(Run.LOG_STEP), steps.size() - 1, "in one piece")
 
 
@@ -223,6 +223,28 @@ func _bell_film() -> Array:
 	var frame := Node3D.new()
 	world.add_child(frame)
 	return [world, Bell.open(world, frame), hud]
+
+
+## The dive stops the game, and a loop asked for in a pause never starts: he looked down into silence for minutes.
+func test_the_sea_is_heard_under_the_water_glass() -> void:
+	var dive: CanvasLayer = (load("res://planet/planets/tidewell/lost_dive.gd") as GDScript).new()
+	dive.open(self, [])
+	for i: int in 5:
+		await get_tree().process_frame
+	assert_eq(_seas(), 1, "one sea, and it is heard")
+	dive.free()
+	assert_false(get_tree().paused)
+	await get_tree().process_frame
+	assert_eq(_seas(), 0, "it stays down there")
+	get_tree().paused = false
+
+
+func _seas() -> int:
+	var n: int = 0
+	for p: Node in Audio.world_players(get_tree().root):
+		if p.get("stream") == Audio.streams_of("tw_lost_under")[0] and bool(p.get("playing")) and not bool(p.get("stream_paused")):
+			n += 1
+	return n
 
 
 func test_the_bell_film_keeps_the_controls_after_the_pause_menu() -> void:

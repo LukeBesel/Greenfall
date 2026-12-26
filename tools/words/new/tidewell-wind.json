@@ -1,0 +1,1114 @@
+{
+ "%s   listen to the storm warning": {
+  "de": "%s   die Sturmwarnung anhören",
+  "es": "%s   escuchar el aviso de tormenta",
+  "fr": "%s   écouter l'avis de tempête",
+  "ja": "%s   嵐の警報を聞く",
+  "pt_BR": "%s   ouvir o aviso de tempestade",
+  "zh_CN": "%s   听风暴警报"
+ },
+ "%s   look at the storm chart": {
+  "de": "%s   die Sturmkarte ansehen",
+  "es": "%s   mirar la carta de tormenta",
+  "fr": "%s   regarder la carte de tempête",
+  "ja": "%s   嵐の海図を見る",
+  "pt_BR": "%s   olhar o mapa da tempestade",
+  "zh_CN": "%s   查看风暴海图"
+ },
+ "%s   light the Pan Light and sit out the storm": {
+  "de": "%s   das Salinenlicht anzünden und den Sturm abwarten",
+  "es": "%s   encender la Luz de las salinas y esperar a que pase la tormenta",
+  "fr": "%s   allumer le Feu des salines et attendre la fin de la tempête",
+  "ja": "%s   塩田の灯りをともして、嵐が過ぎるのを待つ",
+  "pt_BR": "%s   acender a Luz das salinas e esperar a tempestade passar",
+  "zh_CN": "%s   点亮盐田灯，等风暴过去"
+ },
+ "%s   hang up Ruth's lantern": {
+  "de": "%s   Ruths Laterne aufhängen",
+  "es": "%s   colgar el farol de Ruth",
+  "fr": "%s   accrocher la lanterne de Ruth",
+  "ja": "%s   ルースのランタンを掛ける",
+  "pt_BR": "%s   pendurar a lanterna da Ruth",
+  "zh_CN": "%s   挂上露丝的提灯"
+ },
+ "All islands, all islands. Big wind coming in from the sea.\n\nTie down what is loose. Close what bangs. Bring in the chairs.\n\nThe Pan Light stays lit. Good night, and good luck.": {
+  "de": "An alle Inseln, an alle Inseln. Vom Meer kommt großer Wind.\n\nBindet fest, was lose ist. Schließt, was klappert. Holt die Stühle herein.\n\nDas Salinenlicht bleibt an. Gute Nacht und viel Glück.",
+  "es": "A todas las islas, a todas las islas. Viene un gran viento del mar.\n\nAtad lo que esté suelto. Cerrad lo que golpee. Meted las sillas.\n\nLa Luz de las salinas sigue encendida. Buenas noches y buena suerte.",
+  "fr": "À toutes les îles, à toutes les îles. Un grand vent arrive de la mer.\n\nAttachez ce qui bouge. Fermez ce qui claque. Rentrez les chaises.\n\nLe Feu des salines reste allumé. Bonne nuit et bonne chance.",
+  "ja": "全島へ、全島へ。海から大風が来ます。\n\n動くものは縛ること。鳴るものは閉めること。椅子は中へ入れること。\n\n塩田の灯りは消しません。おやすみなさい。幸運を。",
+  "pt_BR": "Todas as ilhas, todas as ilhas. Vem um grande vento do mar.\n\nAmarrem o que está solto. Fechem o que bate. Recolham as cadeiras.\n\nA Luz das salinas continua acesa. Boa noite e boa sorte.",
+  "zh_CN": "各岛注意，各岛注意。海上有大风要来。\n\n松的绑好。响的关好。椅子搬进屋。\n\n盐田灯会一直亮着。晚安，祝好运。"
+ },
+ "STORM BOARD": {
+  "de": "STURMTAFEL",
+  "es": "PANEL DE TORMENTA",
+  "fr": "TABLEAU DE TEMPÊTE",
+  "ja": "嵐の掲示板",
+  "pt_BR": "QUADRO DE TEMPESTADE",
+  "zh_CN": "风暴告示板"
+ },
+ "Storm": {
+  "de": "Sturm",
+  "es": "Tormenta",
+  "fr": "Tempête",
+  "ja": "嵐",
+  "pt_BR": "Tempestade",
+  "zh_CN": "风暴"
+ },
+ "Fair": {
+  "de": "Schön",
+  "es": "Bueno",
+  "fr": "Beau",
+  "ja": "晴れ",
+  "pt_BR": "Bom",
+  "zh_CN": "晴"
+ },
+ "%s   pick up Grandad's chair": {
+  "de": "%s   Opas Stuhl hochheben",
+  "es": "%s   levantar la silla del abuelo",
+  "fr": "%s   prendre la chaise de Papi",
+  "ja": "%s   おじいちゃんの椅子を持ち上げる",
+  "pt_BR": "%s   pegar a cadeira do vovô",
+  "zh_CN": "%s   搬起爷爷的椅子"
+ },
+ "%s   set the chair down out of the wind": {
+  "de": "%s   den Stuhl im Windschatten abstellen",
+  "es": "%s   dejar la silla a resguardo del viento",
+  "fr": "%s   poser la chaise à l'abri du vent",
+  "ja": "%s   風の当たらない所に椅子を置く",
+  "pt_BR": "%s   deixar a cadeira protegida do vento",
+  "zh_CN": "%s   把椅子放在避风处"
+ },
+ "two boats": {
+  "de": "zwei Boote",
+  "es": "dos barcas",
+  "fr": "deux bateaux",
+  "ja": "ボート2そう",
+  "pt_BR": "dois barcos",
+  "zh_CN": "两条船"
+ },
+ "two hoppers": {
+  "de": "zwei Trichter",
+  "es": "dos tolvas",
+  "fr": "deux trémies",
+  "ja": "ホッパー2台",
+  "pt_BR": "duas tremonhas",
+  "zh_CN": "两个料斗"
+ },
+ "two loads of freight": {
+  "de": "zwei Ladungen Fracht",
+  "es": "dos cargas de mercancía",
+  "fr": "deux lots de fret",
+  "ja": "貨物2山",
+  "pt_BR": "dois lotes de carga",
+  "zh_CN": "两堆货物"
+ },
+ "two lamps": {
+  "de": "zwei Lampen",
+  "es": "dos lámparas",
+  "fr": "deux lampes",
+  "ja": "ランプ2つ",
+  "pt_BR": "duas lâmpadas",
+  "zh_CN": "两盏灯"
+ },
+ "four lamps": {
+  "de": "vier Lampen",
+  "es": "cuatro lámparas",
+  "fr": "quatre lampes",
+  "ja": "ランプ4つ",
+  "pt_BR": "quatro lâmpadas",
+  "zh_CN": "四盏灯"
+ },
+ "six lamps": {
+  "de": "sechs Lampen",
+  "es": "seis lámparas",
+  "fr": "six lampes",
+  "ja": "ランプ6つ",
+  "pt_BR": "seis lâmpadas",
+  "zh_CN": "六盏灯"
+ },
+ "two shutters": {
+  "de": "zwei Fensterläden",
+  "es": "dos postigos",
+  "fr": "deux volets",
+  "ja": "よろい戸2枚",
+  "pt_BR": "duas venezianas",
+  "zh_CN": "两扇护窗"
+ },
+ "four shutters": {
+  "de": "vier Fensterläden",
+  "es": "cuatro postigos",
+  "fr": "quatre volets",
+  "ja": "よろい戸4枚",
+  "pt_BR": "quatro venezianas",
+  "zh_CN": "四扇护窗"
+ },
+ "five shutters": {
+  "de": "fünf Fensterläden",
+  "es": "cinco postigos",
+  "fr": "cinq volets",
+  "ja": "よろい戸5枚",
+  "pt_BR": "cinco venezianas",
+  "zh_CN": "五扇护窗"
+ },
+ "Grandad's chair": {
+  "de": "Opas Stuhl",
+  "es": "la silla del abuelo",
+  "fr": "la chaise de Papi",
+  "ja": "おじいちゃんの椅子",
+  "pt_BR": "a cadeira do vovô",
+  "zh_CN": "爷爷的椅子"
+ },
+ "Sheltered": {
+  "de": "Geschützt",
+  "es": "Resguardada",
+  "fr": "Abritée",
+  "ja": "風が当たりにくい",
+  "pt_BR": "Abrigada",
+  "zh_CN": "避风"
+ },
+ "Breezy": {
+  "de": "Windig",
+  "es": "Ventosa",
+  "fr": "Ventée",
+  "ja": "少し風が強い",
+  "pt_BR": "Ventosa",
+  "zh_CN": "有风"
+ },
+ "Wide open": {
+  "de": "Ganz offen",
+  "es": "Muy expuesta",
+  "fr": "Très exposée",
+  "ja": "吹きさらし",
+  "pt_BR": "Bem exposta",
+  "zh_CN": "毫无遮挡"
+ },
+ "STORM CHART": {
+  "de": "STURMKARTE",
+  "es": "CARTA DE TORMENTA",
+  "fr": "CARTE DE TEMPÊTE",
+  "ja": "嵐の海図",
+  "pt_BR": "MAPA DA TEMPESTADE",
+  "zh_CN": "风暴海图"
+ },
+ "Which island do we make ready next?": {
+  "de": "Welche Insel machen wir als Nächstes bereit?",
+  "es": "¿Qué isla preparamos ahora?",
+  "fr": "Quelle île préparer ensuite ?",
+  "ja": "次はどの島の備えをする？",
+  "pt_BR": "Qual ilha vamos preparar agora?",
+  "zh_CN": "接下来准备哪座岛？"
+ },
+ "Open islands are easier while the wind is still low.": {
+  "de": "Offene Inseln sind leichter, solange der Wind noch schwach ist.",
+  "es": "Las islas expuestas son más fáciles mientras el viento es flojo.",
+  "fr": "Les îles exposées sont plus faciles tant que le vent est faible.",
+  "ja": "吹きさらしの島は、風が弱いうちのほうが楽だよ。",
+  "pt_BR": "As ilhas expostas são mais fáceis enquanto o vento está fraco.",
+  "zh_CN": "趁风还小，先做没有遮挡的岛会更轻松。"
+ },
+ "{ui_accept}  choose     {ui_cancel}  close": {
+  "de": "{ui_accept}  wählen     {ui_cancel}  schließen",
+  "es": "{ui_accept}  elegir     {ui_cancel}  cerrar",
+  "fr": "{ui_accept}  choisir     {ui_cancel}  fermer",
+  "ja": "{ui_accept}  決定     {ui_cancel}  閉じる",
+  "pt_BR": "{ui_accept}  escolher     {ui_cancel}  fechar",
+  "zh_CN": "{ui_accept}  选择     {ui_cancel}  关闭"
+ },
+ "%d of %d ready": {
+  "de": "%d von %d bereit",
+  "es": "%d de %d listas",
+  "fr": "%d sur %d prêtes",
+  "ja": "%d / %d 準備完了",
+  "pt_BR": "%d de %d prontas",
+  "zh_CN": "已准备 %d / %d"
+ },
+ "%s   take a flame from the hearth": {
+  "de": "%s   eine Flamme vom Feuerkorb nehmen",
+  "es": "%s   tomar una llama del brasero",
+  "fr": "%s   prendre une flamme au brasero",
+  "ja": "%s   火かごから火をもらう",
+  "pt_BR": "%s   pegar fogo do braseiro",
+  "zh_CN": "%s   从火盆取火"
+ },
+ "%s   take a flame from the lamp": {
+  "de": "%s   eine Flamme von der Lampe nehmen",
+  "es": "%s   tomar una llama de la lámpara",
+  "fr": "%s   prendre une flamme à la lampe",
+  "ja": "%s   ランプから火をもらう",
+  "pt_BR": "%s   pegar fogo da lâmpada",
+  "zh_CN": "%s   从灯上取火"
+ },
+ "%s   light the storm lamp": {
+  "de": "%s   die Sturmlampe anzünden",
+  "es": "%s   encender la lámpara de tormenta",
+  "fr": "%s   allumer la lampe-tempête",
+  "ja": "%s   嵐のランプをともす",
+  "pt_BR": "%s   acender a lâmpada de tempestade",
+  "zh_CN": "%s   点亮风暴灯"
+ },
+ "A gust blows a bare flame out. Behind a windbreak the air is still. Wait there until it has passed.": {
+  "de": "Eine Böe bläst eine offene Flamme aus. Hinter einem Windschutz steht die Luft still. Warte dort, bis sie vorbei ist.",
+  "es": "Una ráfaga apaga una llama desnuda. Detrás de un cortavientos el aire está quieto. Espera allí hasta que pase.",
+  "fr": "Une rafale éteint une flamme nue. Derrière un brise-vent, l'air est calme. Attends là que ça passe.",
+  "ja": "突風が吹くと、むき出しの火は消えてしまう。風よけの後ろなら空気は静か。通り過ぎるまで、そこで待とう。",
+  "pt_BR": "Uma rajada apaga uma chama descoberta. Atrás de um quebra-vento o ar fica parado. Espere ali até passar.",
+  "zh_CN": "阵风会吹灭没有遮挡的火苗。挡风墙后面没有风。在那里等它过去。"
+ },
+ "%s   take the rope": {
+  "de": "%s   das Seil nehmen",
+  "es": "%s   coger la cuerda",
+  "fr": "%s   prendre la corde",
+  "ja": "%s   ロープを持つ",
+  "pt_BR": "%s   pegar a corda",
+  "zh_CN": "%s   拿起绳子"
+ },
+ "%s   pull it tight": {
+  "de": "%s   festziehen",
+  "es": "%s   tensarla",
+  "fr": "%s   bien serrer",
+  "ja": "%s   きつく締める",
+  "pt_BR": "%s   apertar bem",
+  "zh_CN": "%s   拉紧"
+ },
+ "%s   loop the rope round the peg": {
+  "de": "%s   das Seil um den Pflock legen",
+  "es": "%s   pasar la cuerda por la estaca",
+  "fr": "%s   passer la corde autour du piquet",
+  "ja": "%s   杭にロープを掛ける",
+  "pt_BR": "%s   passar a corda na estaca",
+  "zh_CN": "%s   把绳子绕在桩上"
+ },
+ "The rope goes from peg to peg, over the top. The red rag shows the next one.": {
+  "de": "Das Seil läuft von Pflock zu Pflock, obendrüber. Der rote Lappen zeigt den nächsten.",
+  "es": "La cuerda va de estaca en estaca, por encima. El trapo rojo señala la siguiente.",
+  "fr": "La corde va de piquet en piquet, par-dessus. Le chiffon rouge montre le suivant.",
+  "ja": "ロープは杭から杭へ、上を越えて渡す。赤い布が次の杭の目印。",
+  "pt_BR": "A corda vai de estaca em estaca, por cima. O pano vermelho mostra a próxima.",
+  "zh_CN": "绳子从一根桩拉到下一根，从上面越过去。红布条标着下一根。"
+ },
+ "Both boats are tied down. They have waited 300 years. One more night is nothing.": {
+  "de": "Beide Boote sind festgebunden. Sie haben 300 Jahre gewartet. Eine Nacht mehr macht nichts.",
+  "es": "Las dos barcas están atadas. Llevan 300 años esperando. Una noche más no es nada.",
+  "fr": "Les deux bateaux sont attachés. Ils attendent depuis 300 ans. Une nuit de plus, ce n'est rien.",
+  "ja": "ボートは2そうとも縛った。300年待ったんだ。もう一晩くらい何でもない。",
+  "pt_BR": "Os dois barcos estão amarrados. Esperaram 300 anos. Mais uma noite não é nada.",
+  "zh_CN": "两条船都绑好了。它们等了 300 年。再等一晚不算什么。"
+ },
+ "The boat sits still now. The wind will have to look elsewhere.": {
+  "de": "Das Boot liegt jetzt still. Der Wind muss sich etwas anderes suchen.",
+  "es": "La barca ya está quieta. El viento tendrá que buscar en otra parte.",
+  "fr": "Le bateau ne bouge plus. Le vent devra chercher ailleurs.",
+  "ja": "ボートはもう動かない。風にはよそを当たってもらおう。",
+  "pt_BR": "O barco está quieto agora. O vento vai ter que procurar em outro lugar.",
+  "zh_CN": "船不动了。风得去别处找乐子了。"
+ },
+ "Both hoppers are covered. Nothing here will fly.": {
+  "de": "Beide Trichter sind abgedeckt. Hier fliegt nichts mehr weg.",
+  "es": "Las dos tolvas están cubiertas. Aquí no volará nada.",
+  "fr": "Les deux trémies sont couvertes. Rien ne s'envolera d'ici.",
+  "ja": "ホッパーは2台とも覆った。もう何も飛ばない。",
+  "pt_BR": "As duas tremonhas estão cobertas. Nada vai voar daqui.",
+  "zh_CN": "两个料斗都盖好了。这里什么都飞不走。"
+ },
+ "The tarpaulin lies flat. The ore stays where it is.": {
+  "de": "Die Plane liegt glatt. Das Erz bleibt, wo es ist.",
+  "es": "La lona está lisa. El mineral se queda donde está.",
+  "fr": "La bâche est bien à plat. Le minerai reste où il est.",
+  "ja": "シートはぴんと張った。鉱石はそのまま。",
+  "pt_BR": "A lona está esticada. O minério fica onde está.",
+  "zh_CN": "防水布铺平了。矿石留在原地。"
+ },
+ "All the freight is tied down. The ferry people would have signed for it.": {
+  "de": "Die ganze Fracht ist festgebunden. Die Leute von der Fähre hätten dafür unterschrieben.",
+  "es": "Toda la mercancía está atada. La gente del ferri habría firmado el recibo.",
+  "fr": "Tout le fret est attaché. Les gens du ferry auraient signé le reçu.",
+  "ja": "貨物は全部縛った。渡し船の人たちも、受け取りにサインしてくれただろう。",
+  "pt_BR": "Toda a carga está amarrada. O pessoal da balsa teria assinado o recibo.",
+  "zh_CN": "货物全绑好了。渡船的人会签收的。"
+ },
+ "The crates stand still. Whatever is in them is safe.": {
+  "de": "Die Kisten stehen still. Was auch immer darin ist, es ist sicher.",
+  "es": "Las cajas están quietas. Haya lo que haya dentro, está a salvo.",
+  "fr": "Les caisses ne bougent plus. Ce qu'il y a dedans est à l'abri.",
+  "ja": "木箱はもう動かない。中身が何でも、これで安全。",
+  "pt_BR": "As caixas estão quietas. Seja lá o que tem dentro, está seguro.",
+  "zh_CN": "箱子不动了。不管里面是什么，都安全了。"
+ },
+ "%s   latch the shutter": {
+  "de": "%s   den Fensterladen verriegeln",
+  "es": "%s   echar el pestillo al postigo",
+  "fr": "%s   verrouiller le volet",
+  "ja": "%s   よろい戸に掛け金を掛ける",
+  "pt_BR": "%s   travar a veneziana",
+  "zh_CN": "%s   扣上护窗"
+ },
+ "The tide is over the flats. From up here it is all sea.": {
+  "de": "Die Flut steht über dem Watt. Von hier oben ist alles Meer.",
+  "es": "La marea cubre los bajíos. Desde aquí arriba todo es mar.",
+  "fr": "La marée couvre les bancs de sable. D'ici, tout est mer.",
+  "ja": "潮が浅瀬をおおっている。ここから見ると、全部が海だ。",
+  "pt_BR": "A maré cobriu os baixios. Daqui de cima, tudo é mar.",
+  "zh_CN": "潮水漫过了浅滩。从这上面看，到处都是海。"
+ },
+ "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen.": {
+  "de": "Wer jetzt noch draußen ist, wird nach diesem Licht suchen. Du drehst es, Lumi. Ich höre zu.",
+  "es": "Quien siga ahí fuera buscará esta luz. Tú la giras, Lumi. Yo escucho.",
+  "fr": "Ceux qui sont encore dehors chercheront ce feu. Tu le tournes, Lumi. Moi, j'écoute.",
+  "ja": "まだ外にいる誰かは、この灯りを探すはずだよ。きみが回して、Lumi。僕は耳をすませる。",
+  "pt_BR": "Quem ainda estiver lá fora vai procurar esta luz. Você a gira, Lumi. Eu escuto.",
+  "zh_CN": "还在外面的，都会找这盏灯。你来转，Lumi。我来听。"
+ },
+ "Still blowing. Somebody is still out there.": {
+  "de": "Es weht noch. Da draußen ist noch jemand.",
+  "es": "Sigue soplando. Todavía hay alguien ahí fuera.",
+  "fr": "Ça souffle encore. Il reste quelqu'un dehors.",
+  "ja": "まだ吹いてる。外にまだ誰かいるよ。",
+  "pt_BR": "Ainda está ventando. Ainda tem alguém lá fora.",
+  "zh_CN": "风还在刮。外面还有谁在。"
+ },
+ "Further left.": {
+  "de": "Weiter nach links.",
+  "es": "Más a la izquierda.",
+  "fr": "Plus à gauche.",
+  "ja": "もっと左。",
+  "pt_BR": "Mais para a esquerda.",
+  "zh_CN": "再往左。"
+ },
+ "Further right.": {
+  "de": "Weiter nach rechts.",
+  "es": "Más a la derecha.",
+  "fr": "Plus à droite.",
+  "ja": "もっと右。",
+  "pt_BR": "Mais para a direita.",
+  "zh_CN": "再往右。"
+ },
+ "You are nearly on them.": {
+  "de": "Du hast sie fast.",
+  "es": "Ya casi los tienes.",
+  "fr": "Tu y es presque.",
+  "ja": "もう少しで届くよ。",
+  "pt_BR": "Você está quase lá.",
+  "zh_CN": "就快照到了。"
+ },
+ "They are waiting for the light. There is no hurry.": {
+  "de": "Sie warten auf das Licht. Es eilt nicht.",
+  "es": "Están esperando la luz. No hay prisa.",
+  "fr": "Ils attendent la lumière. Rien ne presse.",
+  "ja": "みんな灯りを待ってる。急がなくていいよ。",
+  "pt_BR": "Eles estão esperando a luz. Não há pressa.",
+  "zh_CN": "它们在等灯光。不着急。"
+ },
+ "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\"": {
+  "de": "Ruths Logbuch: „Heute Abend die Lichter gezählt. Elf Boote, alle da. Ich habe zweimal gezählt, weil ich die Zahl mag.“",
+  "es": "Diario de Ruth: «Esta tarde he contado las luces. Once barcos, todos en casa. He contado dos veces porque me gusta el número».",
+  "fr": "Journal de Ruth : « Compté les lumières ce soir. Onze bateaux, tous rentrés. J'ai compté deux fois, parce que ce nombre me plaît. »",
+  "ja": "ルースの日誌：「今夜も灯りを数えた。船は11そう、全部帰った。2回数えた。この数が好きだから。」",
+  "pt_BR": "Diário da Ruth: “Contei as luzes esta noite. Onze barcos, todos de volta. Contei duas vezes, porque gosto do número.”",
+  "zh_CN": "露丝的日志：“今晚数了灯。十一条船，都回来了。我数了两遍，因为我喜欢这个数。”"
+ },
+ "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\"": {
+  "de": "Ruths Logbuch: „Schlimme Nacht. Um eins waren zehn da. Der elfte wollte erst seine Suppe aufessen.“",
+  "es": "Diario de Ruth: «Mala noche. Diez en casa a la una. El undécimo quería acabarse antes la sopa».",
+  "fr": "Journal de Ruth : « Mauvaise nuit. Dix rentrés à une heure. Le onzième voulait d'abord finir sa soupe. »",
+  "ja": "ルースの日誌：「ひどい夜。1時までに10そう。11そう目は、先にスープを飲み終えたかったそうだ。」",
+  "pt_BR": "Diário da Ruth: “Noite ruim. Dez de volta à uma hora. O décimo primeiro queria terminar a sopa antes.”",
+  "zh_CN": "露丝的日志：“糟糕的一夜。一点钟回来了十条。第十一条想先把汤喝完。”"
+ },
+ "Ruth's log: \"They ask why I sit up. I ask them who else would count.\"": {
+  "de": "Ruths Logbuch: „Sie fragen, warum ich wach bleibe. Ich frage sie, wer sonst zählen würde.“",
+  "es": "Diario de Ruth: «Me preguntan por qué me quedo en vela. Yo les pregunto quién contaría si no».",
+  "fr": "Journal de Ruth : « Ils me demandent pourquoi je veille. Je leur demande qui d'autre compterait. »",
+  "ja": "ルースの日誌：「なぜ起きているのかと聞かれる。ほかに誰が数えるのかと聞き返す。」",
+  "pt_BR": "Diário da Ruth: “Perguntam por que fico acordada. Eu pergunto quem mais contaria.”",
+  "zh_CN": "露丝的日志：“他们问我为什么不睡。我问他们，不然谁来数。”"
+ },
+ "Lower the light a moment. Look at the horizon.": {
+  "de": "Lass das Licht kurz sinken. Schau zum Horizont.",
+  "es": "Baja la luz un momento. Mira el horizonte.",
+  "fr": "Baisse la lumière un instant. Regarde l'horizon.",
+  "ja": "少し灯りを下げて。水平線を見てごらん。",
+  "pt_BR": "Baixe a luz um momento. Olhe para o horizonte.",
+  "zh_CN": "把灯放低一会儿。看看海平线。"
+ },
+ "Those are the islands you made ready. Every lamp is still burning.": {
+  "de": "Das sind die Inseln, die du bereit gemacht hast. Jede Lampe brennt noch.",
+  "es": "Son las islas que preparaste. Todas las lámparas siguen encendidas.",
+  "fr": "Ce sont les îles que tu as préparées. Toutes les lampes brûlent encore.",
+  "ja": "きみが備えをした島だよ。どのランプもまだ燃えてる。",
+  "pt_BR": "São as ilhas que você preparou. Todas as lâmpadas ainda estão acesas.",
+  "zh_CN": "那些是你准备好的岛。每盏灯都还亮着。"
+ },
+ "And one more. The Far Light is with us tonight.": {
+  "de": "Und noch eins. Das Ferne Licht ist heute Nacht bei uns.",
+  "es": "Y una más. La Luz lejana está con nosotros esta noche.",
+  "fr": "Et une de plus. Le Feu du large est avec nous cette nuit.",
+  "ja": "それから、もう1つ。今夜は沖の灯りも一緒だ。",
+  "pt_BR": "E mais uma. A Luz distante está conosco esta noite.",
+  "zh_CN": "还有一盏。今晚远海灯也陪着我们。"
+ },
+ "The wind is going round. That was the worst of it.": {
+  "de": "Der Wind dreht. Das war das Schlimmste.",
+  "es": "El viento está cambiando. Lo peor ya ha pasado.",
+  "fr": "Le vent tourne. Le pire est passé.",
+  "ja": "風向きが変わってきた。いちばんひどいところは過ぎたよ。",
+  "pt_BR": "O vento está virando. O pior já passou.",
+  "zh_CN": "风向在变。最糟的已经过去了。"
+ },
+ "Ruth's log: \"Morning. All in. I am going to bed.\"": {
+  "de": "Ruths Logbuch: „Morgen. Alle da. Ich gehe ins Bett.“",
+  "es": "Diario de Ruth: «Ya es de día. Todos en casa. Me voy a la cama».",
+  "fr": "Journal de Ruth : « Matin. Tous rentrés. Je vais me coucher. »",
+  "ja": "ルースの日誌：「朝。全員帰った。もう寝る。」",
+  "pt_BR": "Diário da Ruth: “Manhã. Todos de volta. Vou dormir.”",
+  "zh_CN": "露丝的日志：“早上。都回来了。我去睡了。”"
+ },
+ "Listen. Terns, somewhere to the left.": {
+  "de": "Hör mal. Seeschwalben, irgendwo links.",
+  "es": "Escucha. Charranes, por la izquierda.",
+  "fr": "Écoute. Des sternes, quelque part à gauche.",
+  "ja": "聞こえる？アジサシだ。左のほう。",
+  "pt_BR": "Escute. Andorinhas-do-mar, em algum lugar à esquerda.",
+  "zh_CN": "听。燕鸥，在左边什么地方。"
+ },
+ "Listen. Terns, somewhere to the right.": {
+  "de": "Hör mal. Seeschwalben, irgendwo rechts.",
+  "es": "Escucha. Charranes, por la derecha.",
+  "fr": "Écoute. Des sternes, quelque part à droite.",
+  "ja": "聞こえる？アジサシだ。右のほう。",
+  "pt_BR": "Escute. Andorinhas-do-mar, em algum lugar à direita.",
+  "zh_CN": "听。燕鸥，在右边什么地方。"
+ },
+ "Listen. Terns, straight ahead.": {
+  "de": "Hör mal. Seeschwalben, geradeaus.",
+  "es": "Escucha. Charranes, justo delante.",
+  "fr": "Écoute. Des sternes, droit devant.",
+  "ja": "聞こえる？アジサシだ。まっすぐ前。",
+  "pt_BR": "Escute. Andorinhas-do-mar, bem à frente.",
+  "zh_CN": "听。燕鸥，就在正前方。"
+ },
+ "They see it. Keep the light on them and they will follow it in.": {
+  "de": "Sie sehen es. Halt das Licht auf sie, dann folgen sie ihm herein.",
+  "es": "La ven. Mantén la luz sobre ellos y la seguirán hasta aquí.",
+  "fr": "Elles le voient. Garde la lumière sur elles et elles la suivront jusqu'ici.",
+  "ja": "気づいたよ。灯りを当てていれば、たどって帰ってくる。",
+  "pt_BR": "Elas viram. Mantenha a luz nelas e elas vão segui-la até aqui.",
+  "zh_CN": "它们看见了。一直照着，它们就会跟着光回来。"
+ },
+ "Eight terns on the railing. They do not look grateful. Terns never do.": {
+  "de": "Acht Seeschwalben auf dem Geländer. Dankbar sehen sie nicht aus. Das tun Seeschwalben nie.",
+  "es": "Ocho charranes en la barandilla. No parecen agradecidos. Los charranes nunca lo parecen.",
+  "fr": "Huit sternes sur la rambarde. Elles n'ont pas l'air reconnaissantes. Les sternes n'en ont jamais l'air.",
+  "ja": "手すりにアジサシが8羽。感謝している顔じゃない。アジサシはいつもそうだ。",
+  "pt_BR": "Oito andorinhas-do-mar no corrimão. Não parecem agradecidas. Elas nunca parecem.",
+  "zh_CN": "栏杆上有八只燕鸥。看不出感激的样子。燕鸥从来都这样。"
+ },
+ "A small lamp, far to the left. That is no star.": {
+  "de": "Eine kleine Lampe, weit links. Das ist kein Stern.",
+  "es": "Una lamparita, muy a la izquierda. Eso no es una estrella.",
+  "fr": "Une petite lampe, loin à gauche. Ce n'est pas une étoile.",
+  "ja": "小さな灯りが、ずっと左に。あれは星じゃない。",
+  "pt_BR": "Uma luzinha, bem à esquerda. Aquilo não é estrela.",
+  "zh_CN": "一盏小灯，在左边很远的地方。那不是星星。"
+ },
+ "A small lamp, far to the right. That is no star.": {
+  "de": "Eine kleine Lampe, weit rechts. Das ist kein Stern.",
+  "es": "Una lamparita, muy a la derecha. Eso no es una estrella.",
+  "fr": "Une petite lampe, loin à droite. Ce n'est pas une étoile.",
+  "ja": "小さな灯りが、ずっと右に。あれは星じゃない。",
+  "pt_BR": "Uma luzinha, bem à direita. Aquilo não é estrela.",
+  "zh_CN": "一盏小灯，在右边很远的地方。那不是星星。"
+ },
+ "A small lamp, straight ahead. That is no star.": {
+  "de": "Eine kleine Lampe, geradeaus. Das ist kein Stern.",
+  "es": "Una lamparita, justo delante. Eso no es una estrella.",
+  "fr": "Une petite lampe, droit devant. Ce n'est pas une étoile.",
+  "ja": "小さな灯りが、まっすぐ前に。あれは星じゃない。",
+  "pt_BR": "Uma luzinha, bem à frente. Aquilo não é estrela.",
+  "zh_CN": "一盏小灯，就在正前方。那不是星星。"
+ },
+ "Two Skimmers on a raft. They were told to be home by four.": {
+  "de": "Zwei Skimmer auf einem Floß. Sie sollten um vier zu Hause sein.",
+  "es": "Dos Skimmers en una balsa. Tenían que estar en casa a las cuatro.",
+  "fr": "Deux Skimmers sur un radeau. Ils devaient être rentrés à quatre heures.",
+  "ja": "いかだにSkimmerが2台。4時までに帰る約束だったのに。",
+  "pt_BR": "Dois Skimmers em uma jangada. Era para estarem em casa às quatro.",
+  "zh_CN": "木筏上有两台 Skimmer。说好四点前回家的。"
+ },
+ "The raft is in. Both of them say this was the plan.": {
+  "de": "Das Floß ist da. Beide sagen, das war so geplant.",
+  "es": "La balsa ha llegado. Los dos dicen que ese era el plan.",
+  "fr": "Le radeau est rentré. Tous les deux disent que c'était prévu.",
+  "ja": "いかだが着いたよ。2台とも、予定どおりだと言ってる。",
+  "pt_BR": "A jangada chegou. Os dois dizem que era esse o plano.",
+  "zh_CN": "木筏到了。它们俩都说，这是计划好的。"
+ },
+ "Something is breathing, to the left. Slow, and very large.": {
+  "de": "Da atmet etwas, links. Langsam und sehr groß.",
+  "es": "Algo respira, a la izquierda. Lento y muy grande.",
+  "fr": "Quelque chose respire, à gauche. Lent et très grand.",
+  "ja": "何かが息をしてる。左だ。ゆっくりで、とても大きい。",
+  "pt_BR": "Alguma coisa está respirando, à esquerda. Devagar, e muito grande.",
+  "zh_CN": "有什么在呼吸，在左边。很慢，也很大。"
+ },
+ "Something is breathing, to the right. Slow, and very large.": {
+  "de": "Da atmet etwas, rechts. Langsam und sehr groß.",
+  "es": "Algo respira, a la derecha. Lento y muy grande.",
+  "fr": "Quelque chose respire, à droite. Lent et très grand.",
+  "ja": "何かが息をしてる。右だ。ゆっくりで、とても大きい。",
+  "pt_BR": "Alguma coisa está respirando, à direita. Devagar, e muito grande.",
+  "zh_CN": "有什么在呼吸，在右边。很慢，也很大。"
+ },
+ "Something is breathing, straight ahead. Slow, and very large.": {
+  "de": "Da atmet etwas, geradeaus. Langsam und sehr groß.",
+  "es": "Algo respira, justo delante. Lento y muy grande.",
+  "fr": "Quelque chose respire, droit devant. Lent et très grand.",
+  "ja": "何かが息をしてる。まっすぐ前だ。ゆっくりで、とても大きい。",
+  "pt_BR": "Alguma coisa está respirando, bem à frente. Devagar, e muito grande.",
+  "zh_CN": "有什么在呼吸，就在正前方。很慢，也很大。"
+ },
+ "A mother and her calf. The calf follows the light, and she follows the calf.": {
+  "de": "Eine Mutter und ihr Kalb. Das Kalb folgt dem Licht, und sie folgt dem Kalb.",
+  "es": "Una madre y su cría. La cría sigue la luz y ella sigue a la cría.",
+  "fr": "Une mère et son petit. Le petit suit la lumière, et elle suit le petit.",
+  "ja": "お母さんと子どもだ。子どもは灯りを追って、お母さんは子どもを追ってる。",
+  "pt_BR": "Uma mãe e seu filhote. O filhote segue a luz, e ela segue o filhote.",
+  "zh_CN": "是鲸鱼妈妈和它的孩子。孩子跟着光，妈妈跟着孩子。"
+ },
+ "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock.": {
+  "de": "Sie ruhen sich hier aus, im Windschatten. Bram hat einmal gesagt, es sei ein Felsen. Es war kein Felsen.",
+  "es": "Descansarán aquí, a resguardo del viento. Bram dijo una vez que era una roca. No era una roca.",
+  "fr": "Ils vont se reposer ici, à l'abri du vent. Bram a dit un jour que c'était un rocher. Ce n'était pas un rocher.",
+  "ja": "ここなら風をよけて休める。ブラムは前に、岩だと言っていた。岩じゃなかった。",
+  "pt_BR": "Vão descansar aqui, longe do vento. O Bram disse uma vez que era uma pedra. Não era uma pedra.",
+  "zh_CN": "它们会在这里避风休息。布拉姆曾说那是块石头。那不是石头。"
+ },
+ "Wait. Very far out, to the left. Something is blinking.": {
+  "de": "Warte. Sehr weit draußen, links. Da blinkt etwas.",
+  "es": "Espera. Muy lejos, a la izquierda. Algo parpadea.",
+  "fr": "Attends. Très loin, à gauche. Quelque chose clignote.",
+  "ja": "待って。ずっと遠く、左のほう。何かが点滅してる。",
+  "pt_BR": "Espere. Muito longe, à esquerda. Alguma coisa está piscando.",
+  "zh_CN": "等等。很远的地方，在左边。有什么在闪。"
+ },
+ "Wait. Very far out, to the right. Something is blinking.": {
+  "de": "Warte. Sehr weit draußen, rechts. Da blinkt etwas.",
+  "es": "Espera. Muy lejos, a la derecha. Algo parpadea.",
+  "fr": "Attends. Très loin, à droite. Quelque chose clignote.",
+  "ja": "待って。ずっと遠く、右のほう。何かが点滅してる。",
+  "pt_BR": "Espere. Muito longe, à direita. Alguma coisa está piscando.",
+  "zh_CN": "等等。很远的地方，在右边。有什么在闪。"
+ },
+ "Wait. Very far out, straight ahead. Something is blinking.": {
+  "de": "Warte. Sehr weit draußen, geradeaus. Da blinkt etwas.",
+  "es": "Espera. Muy lejos, justo delante. Algo parpadea.",
+  "fr": "Attends. Très loin, droit devant. Quelque chose clignote.",
+  "ja": "待って。ずっと遠く、まっすぐ前。何かが点滅してる。",
+  "pt_BR": "Espere. Muito longe, bem à frente. Alguma coisa está piscando.",
+  "zh_CN": "等等。很远的地方，就在正前方。有什么在闪。"
+ },
+ "It answers us. Three short. That is the mail boat's lantern.": {
+  "de": "Es antwortet uns. Dreimal kurz. Das ist die Laterne vom Postboot.",
+  "es": "Nos responde. Tres destellos cortos. Es el farol del barco correo.",
+  "fr": "On nous répond. Trois éclats courts. C'est la lanterne du bateau postal.",
+  "ja": "返事をしてる。短く3回。郵便船のランタンだ。",
+  "pt_BR": "Está nos respondendo. Três piscadas curtas. É a lanterna do barco do correio.",
+  "zh_CN": "它在回应我们。三下短闪。那是邮船的提灯。"
+ },
+ "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it.": {
+  "de": "Es hat sich losgerissen, und niemand ist an Bord. Olgas Laterne antwortet diesem Licht immer noch. So hat es nach Hause gefunden.",
+  "es": "Se soltó de su amarra y no hay nadie a bordo. El farol de Olga todavía responde a esta luz. Gracias a ella ha vuelto a casa.",
+  "fr": "Il a rompu son amarre, et il n'y a personne à bord. La lanterne d'Olga répond encore à ce feu. C'est lui qui l'a ramené.",
+  "ja": "もやい綱がほどけて、誰も乗っていない。オルガのランタンは、今でもこの灯りに返事をするんだ。それで帰ってこられた。",
+  "pt_BR": "Ele se soltou da corda e não tem ninguém a bordo. A lanterna da Olga ainda responde a esta luz. Foi assim que ele voltou para casa.",
+  "zh_CN": "它的缆绳松了，船上没有人。奥尔加的提灯仍会回应这盏灯。它就是跟着灯光回家的。"
+ },
+ "Keep the light on them": {
+  "de": "Halt das Licht auf sie",
+  "es": "Mantén la luz sobre ellos",
+  "fr": "Garde la lumière sur eux",
+  "ja": "灯りを当て続けよう",
+  "pt_BR": "Mantenha a luz neles",
+  "zh_CN": "让灯光一直照着"
+ },
+ "turn the light": {
+  "de": "das Licht drehen",
+  "es": "girar la luz",
+  "fr": "tourner la lumière",
+  "ja": "灯りを回す",
+  "pt_BR": "girar a luz",
+  "zh_CN": "转动灯"
+ },
+ "%s   set the crate upright": {
+  "de": "%s   die Kiste aufrichten",
+  "es": "%s   enderezar la caja",
+  "fr": "%s   redresser la caisse",
+  "ja": "%s   木箱を起こす",
+  "pt_BR": "%s   endireitar a caixa",
+  "zh_CN": "%s   把箱子扶正"
+ },
+ "%s   pick up the toy boat": {
+  "de": "%s   das Spielzeugboot aufheben",
+  "es": "%s   recoger el barquito",
+  "fr": "%s   ramasser le petit bateau",
+  "ja": "%s   おもちゃの船を拾う",
+  "pt_BR": "%s   pegar o barquinho",
+  "zh_CN": "%s   捡起玩具船"
+ },
+ "%s   pull the boots out": {
+  "de": "%s   die Stiefel herausziehen",
+  "es": "%s   sacar las botas",
+  "fr": "%s   sortir les bottes",
+  "ja": "%s   長靴を引き抜く",
+  "pt_BR": "%s   puxar as botas",
+  "zh_CN": "%s   把靴子拔出来"
+ },
+ "%s   look under the cup": {
+  "de": "%s   unter die Tasse schauen",
+  "es": "%s   mirar debajo de la taza",
+  "fr": "%s   regarder sous la tasse",
+  "ja": "%s   カップの下を見る",
+  "pt_BR": "%s   olhar embaixo da xícara",
+  "zh_CN": "%s   看看杯子下面"
+ },
+ "%s   unwrap the packet": {
+  "de": "%s   das Päckchen auswickeln",
+  "es": "%s   abrir el paquete",
+  "fr": "%s   ouvrir le paquet",
+  "ja": "%s   包みを開ける",
+  "pt_BR": "%s   abrir o pacote",
+  "zh_CN": "%s   打开包裹"
+ },
+ "%s   lift the lantern out": {
+  "de": "%s   die Laterne herausheben",
+  "es": "%s   sacar el farol",
+  "fr": "%s   sortir la lanterne",
+  "ja": "%s   ランタンを取り出す",
+  "pt_BR": "%s   tirar a lanterna",
+  "zh_CN": "%s   取出提灯"
+ },
+ "F R E I G H T   N O T E": {
+  "de": "F R A C H T B R I E F",
+  "es": "N O T A   D E   C A R G A",
+  "fr": "B O N   D E   F R E T",
+  "ja": "貨 物 伝 票",
+  "pt_BR": "N O T A   D E   C A R G A",
+  "zh_CN": "货 运 单"
+ },
+ "One crate of tea": {
+  "de": "Eine Kiste Tee",
+  "es": "Una caja de té",
+  "fr": "Une caisse de thé",
+  "ja": "お茶 1箱",
+  "pt_BR": "Uma caixa de chá",
+  "zh_CN": "一箱茶叶"
+ },
+ "To: the night shift, Ore Barge\nFrom: Olga, mail boat\n\nYou still have my teapot. You may as well have something to put in it.\n\nKeep dry.": {
+  "de": "An: die Nachtschicht, Erzkahn\nVon: Olga, Postboot\n\nIhr habt immer noch meine Teekanne. Dann sollt ihr auch etwas haben, das hineinkommt.\n\nBleibt trocken.",
+  "es": "Para: el turno de noche, Barcaza de Mineral\nDe: Olga, barco correo\n\nTodavía tenéis mi tetera. Al menos tened algo que echarle.\n\nNo os mojéis.",
+  "fr": "À : l'équipe de nuit, Péniche de Minerai\nDe : Olga, bateau postal\n\nVous avez toujours ma théière. Autant avoir de quoi la remplir.\n\nRestez au sec.",
+  "ja": "宛先：鉱石運搬船 夜勤のみなさん\n差出人：郵便船 オルガ\n\n私のティーポット、まだそちらにありますね。それなら、中に入れるものも持っていてください。\n\nぬらさないように。",
+  "pt_BR": "Para: o turno da noite, Barcaça de Minério\nDe: Olga, barco do correio\n\nVocês ainda estão com o meu bule. Então é melhor terem algo para pôr nele.\n\nNão se molhem.",
+  "zh_CN": "收件：矿石驳船 夜班\n寄件：邮船 奥尔加\n\n我的茶壶还在你们那儿。那总得有点东西往里放。\n\n别弄湿了。"
+ },
+ "Rolled up in the bow": {
+  "de": "Im Bug zusammengerollt",
+  "es": "Enrollada en la proa",
+  "fr": "Roulée dans la proue",
+  "ja": "船首に巻いて入っていた紙",
+  "pt_BR": "Enrolada na proa",
+  "zh_CN": "卷好塞在船头"
+ },
+ "Dear sea,\n\nthis is my boat. Her name is Ruth, like the lady at the light. Aunt Tilde says we cannot take everything with us, so she is going on ahead.\n\nPlease be careful with her. The sail is our second best towel.\n\nIf somebody finds her, put her back in the water. She is not finished yet.\n\nPim": {
+  "de": "Liebes Meer,\n\ndas ist mein Boot. Es heißt Ruth, wie die Frau am Licht. Tante Tilde sagt, wir können nicht alles mitnehmen, also fährt es schon mal voraus.\n\nBitte sei vorsichtig mit ihm. Das Segel ist unser zweitbestes Handtuch.\n\nWenn es jemand findet: Setz es wieder ins Wasser. Es ist noch nicht fertig.\n\nPim",
+  "es": "Querido mar:\n\neste es mi barco. Se llama Ruth, como la señora de la luz. La tía Tilde dice que no podemos llevárnoslo todo, así que él va delante.\n\nTen cuidado con él, por favor. La vela es nuestra segunda mejor toalla.\n\nSi alguien lo encuentra, que lo devuelva al agua. Todavía no ha terminado.\n\nPim",
+  "fr": "Chère mer,\n\nvoici mon bateau. Il s'appelle Ruth, comme la dame du feu. Tante Tilde dit qu'on ne peut pas tout emporter, alors il part devant.\n\nFais bien attention à lui, s'il te plaît. La voile, c'est notre deuxième meilleure serviette.\n\nSi quelqu'un le trouve, remettez-le à l'eau. Il n'a pas encore fini.\n\nPim",
+  "ja": "海さんへ\n\nこれはわたしの船です。名前はルース。灯台の人と同じです。ティルデおばさんが、ぜんぶは持っていけないって言うから、この船は先に行きます。\n\nやさしくしてあげてください。帆は、うちで2番目にいいタオルです。\n\nだれかが見つけたら、海にもどしてあげてください。まだとちゅうなんです。\n\nPim",
+  "pt_BR": "Querido mar,\n\neste é o meu barco. O nome dele é Ruth, como a moça da luz. A tia Tilde diz que não dá para levar tudo, então ele vai na frente.\n\nTome cuidado com ele, por favor. A vela é a nossa segunda melhor toalha.\n\nSe alguém o encontrar, ponha de volta na água. Ele ainda não terminou.\n\nPim",
+  "zh_CN": "亲爱的大海：\n\n这是我的船。她叫露丝，和灯塔里的那位阿姨同名。蒂尔德阿姨说我们不能什么都带走，所以她先出发。\n\n请小心对她。船帆是我们家第二好的毛巾。\n\n如果有人找到她，请把她放回水里。她还没走完呢。\n\nPim"
+ },
+ "L O G   B O O K": {
+  "de": "L O G B U C H",
+  "es": "D I A R I O   D E   G U A R D I A",
+  "fr": "J O U R N A L   D E   B O R D",
+  "ja": "灯 台 日 誌",
+  "pt_BR": "D I Á R I O   D E   B O R D O",
+  "zh_CN": "灯 塔 日 志"
+ },
+ "Pan Light, the last pages": {
+  "de": "Salinenlicht, die letzten Seiten",
+  "es": "Luz de las salinas, las últimas páginas",
+  "fr": "Feu des salines, les dernières pages",
+  "ja": "塩田の灯り、最後のページ",
+  "pt_BR": "Luz das salinas, as últimas páginas",
+  "zh_CN": "盐田灯，最后几页"
+ },
+ "Monday. Forty-one lights across the water. I count them every evening. It is not in my orders.\n\nThursday. Nineteen. They are packing.\n\nFriday. Fog. The ferry did not get far. I talked to the small boats all night. By morning everybody had been counted twice.\n\nSaturday. One light. It is mine.\n\nFriday again. A very calm sea. Olga has come for me with the mail boat. She says nobody stays behind, and that this includes me.\n\nI have turned the lamp to face the harbour and left it lit. My own lantern goes on the last buoy, with this book. Whoever is home first can bring it in.\n\nRuth": {
+  "de": "Montag. Einundvierzig Lichter über dem Wasser. Ich zähle sie jeden Abend. In meinen Anweisungen steht das nicht.\n\nDonnerstag. Neunzehn. Sie packen.\n\nFreitag. Nebel. Die Fähre ist nicht weit gekommen. Ich habe die ganze Nacht mit den kleinen Booten gesprochen. Am Morgen waren alle zweimal gezählt.\n\nSamstag. Ein Licht. Es ist meins.\n\nWieder Freitag. Ganz ruhige See. Olga ist mit dem Postboot gekommen, um mich zu holen. Sie sagt, niemand bleibt zurück, und das gilt auch für mich.\n\nIch habe die Lampe zum Hafen gedreht und sie brennen lassen. Meine eigene Laterne kommt an die letzte Boje, zusammen mit diesem Buch. Wer zuerst wieder zu Hause ist, kann sie hereinholen.\n\nRuth",
+  "es": "Lunes. Cuarenta y una luces al otro lado del agua. Las cuento cada tarde. No está en mis órdenes.\n\nJueves. Diecinueve. Están haciendo las maletas.\n\nViernes. Niebla. El ferri no llegó lejos. Hablé con las barcas toda la noche. Por la mañana todos estaban contados dos veces.\n\nSábado. Una luz. Es la mía.\n\nViernes otra vez. El mar muy en calma. Olga ha venido a buscarme con el barco correo. Dice que nadie se queda atrás, y que eso me incluye a mí.\n\nHe girado la lámpara hacia el puerto y la he dejado encendida. Mi propio farol va en la última boya, con este libro. Quien vuelva primero a casa puede recogerlo.\n\nRuth",
+  "fr": "Lundi. Quarante et une lumières de l'autre côté de l'eau. Je les compte chaque soir. Ce n'est pas dans mes consignes.\n\nJeudi. Dix-neuf. Ils font leurs bagages.\n\nVendredi. Brouillard. Le ferry n'est pas allé loin. J'ai parlé aux petits bateaux toute la nuit. Au matin, tout le monde avait été compté deux fois.\n\nSamedi. Une lumière. C'est la mienne.\n\nVendredi encore. Mer très calme. Olga est venue me chercher avec le bateau postal. Elle dit que personne ne reste derrière, et que ça vaut aussi pour moi.\n\nJ'ai tourné la lampe vers le port et je l'ai laissée allumée. Ma propre lanterne va sur la dernière bouée, avec ce livre. Le premier qui rentre peut la rapporter.\n\nRuth",
+  "ja": "月曜。海の向こうに灯りが41。毎晩数えている。命令には書かれていない。\n\n木曜。19。みんな荷造りをしている。\n\n金曜。霧。渡し船は遠くまで行けなかった。ひと晩じゅう、小さな船たちと話した。朝には、全員を2回ずつ数え終えていた。\n\n土曜。灯りは1つ。私のだ。\n\nまた金曜。とても静かな海。オルガが郵便船で迎えに来た。誰も置いていかない、それにはあなたも入っている、と言う。\n\nランプを港に向けて、ともしたままにした。私のランタンは、この日誌と一緒に最後のブイに掛けておく。最初に帰ってきた人が、持って入ってくれればいい。\n\nルース",
+  "pt_BR": "Segunda. Quarenta e uma luzes do outro lado da água. Conto todas as noites. Não está nas minhas ordens.\n\nQuinta. Dezenove. Estão fazendo as malas.\n\nSexta. Neblina. A balsa não foi longe. Conversei com os barquinhos a noite toda. De manhã, todo mundo tinha sido contado duas vezes.\n\nSábado. Uma luz. É a minha.\n\nSexta de novo. Mar muito calmo. A Olga veio me buscar com o barco do correio. Ela diz que ninguém fica para trás, e que isso inclui a mim.\n\nVirei a lâmpada para o porto e a deixei acesa. A minha própria lanterna vai na última boia, com este livro. Quem voltar primeiro para casa pode trazê-la.\n\nRuth",
+  "zh_CN": "星期一。海对面有四十一盏灯。我每晚都数。命令里没写这一条。\n\n星期四。十九盏。他们在收拾行李。\n\n星期五。大雾。渡船没走多远。我和那些小船说了一整夜的话。到早上，每个人都数过两遍了。\n\n星期六。一盏灯。是我的。\n\n又是星期五。海面非常平静。奥尔加开着邮船来接我。她说谁都不会被留下，也包括我。\n\n我把灯转向港口，让它亮着。我自己的提灯挂在最后一个浮标上，和这本日志在一起。谁先回家，谁就把它带进来吧。\n\n露丝"
+ },
+ "Three hundred years at sea, and the tea is still dry.": {
+  "de": "Dreihundert Jahre auf See, und der Tee ist noch trocken.",
+  "es": "Trescientos años en el mar, y el té sigue seco.",
+  "fr": "Trois cents ans en mer, et le thé est encore sec.",
+  "ja": "海の上で300年。それでもお茶は乾いたまま。",
+  "pt_BR": "Trezentos anos no mar, e o chá ainda está seco.",
+  "zh_CN": "在海上漂了三百年，茶叶还是干的。"
+ },
+ "Pim's boat is on her way again.": {
+  "de": "Pims Boot ist wieder unterwegs.",
+  "es": "El barco de Pim vuelve a navegar.",
+  "fr": "Le bateau de Pim est reparti.",
+  "ja": "Pimの船が、また旅に出た。",
+  "pt_BR": "O barco do Pim está a caminho de novo.",
+  "zh_CN": "Pim 的船又上路了。"
+ },
+ "Two boots, both of them left. The right ones are still anyone's guess.": {
+  "de": "Zwei Stiefel, beides linke. Wo die rechten sind, weiß immer noch kein Mensch.",
+  "es": "Dos botas, las dos izquierdas. Las derechas, vete a saber.",
+  "fr": "Deux bottes, toutes les deux gauches. Les droites, toujours mystère.",
+  "ja": "長靴が2つ、どちらも左。右のほうは、今も誰にもわからない。",
+  "pt_BR": "Duas botas, as duas esquerdas. As direitas, só Deus sabe.",
+  "zh_CN": "两只靴子，都是左脚的。右脚的，还是谁也不知道。"
+ },
+ "Somebody was living in it. The cup stays. The tenant is going home.": {
+  "de": "Da hat jemand drin gewohnt. Die Tasse bleibt. Der Mieter geht nach Hause.",
+  "es": "Alguien vivía dentro. La taza se queda. El inquilino se va a casa.",
+  "fr": "Quelqu'un habitait dedans. La tasse reste. Le locataire rentre chez lui.",
+  "ja": "誰かが住んでいた。カップは残る。住人はおうちへ帰る。",
+  "pt_BR": "Alguém morava ali dentro. A xícara fica. O inquilino vai para casa.",
+  "zh_CN": "有谁住在里面。杯子留下。房客回家去了。"
+ },
+ "Ruth got home. One more thing is out there.": {
+  "de": "Ruth ist nach Hause gekommen. Da draußen liegt noch etwas.",
+  "es": "Ruth llegó a casa. Queda una cosa más ahí fuera.",
+  "fr": "Ruth est bien rentrée. Il reste une chose là-bas.",
+  "ja": "ルースは帰れたんだ。外には、あと1つ残ってる。",
+  "pt_BR": "A Ruth chegou em casa. Ainda tem mais uma coisa lá fora.",
+  "zh_CN": "露丝回家了。外面还有一样东西。"
+ },
+ "Scratched into its foot: RUTH, PAN LIGHT. PLEASE LEAVE IT ON.": {
+  "de": "In den Fuß geritzt: RUTH, SALINENLICHT. BITTE ANLASSEN.",
+  "es": "Grabado en la base: RUTH, LUZ DE LAS SALINAS. NO LA APAGUEN, POR FAVOR.",
+  "fr": "Gravé sur le pied : RUTH, FEU DES SALINES. LAISSEZ-LA ALLUMÉE, SVP.",
+  "ja": "台座に刻んである：「ルース 塩田の灯り。消さないでください。」",
+  "pt_BR": "Riscado na base: RUTH, LUZ DAS SALINAS. POR FAVOR, DEIXE ACESA.",
+  "zh_CN": "底座上刻着：露丝，盐田灯。请让它亮着。"
+ },
+ "Ruth's lantern is home, and it is lit. You can see it from the water.": {
+  "de": "Ruths Laterne ist zu Hause, und sie brennt. Man sieht sie vom Wasser aus.",
+  "es": "El farol de Ruth está en casa, y encendido. Se ve desde el agua.",
+  "fr": "La lanterne de Ruth est rentrée, et elle est allumée. On la voit depuis l'eau.",
+  "ja": "ルースのランタンが帰ってきて、灯りがついた。海の上からも見える。",
+  "pt_BR": "A lanterna da Ruth está em casa, e acesa. Dá para vê-la da água.",
+  "zh_CN": "露丝的提灯回家了，也点亮了。在海上就能看见。"
+ },
+ "The big wind": {
+  "de": "Der große Wind",
+  "es": "El gran viento",
+  "fr": "Le grand vent",
+  "ja": "大風",
+  "pt_BR": "O grande vento",
+  "zh_CN": "大风"
+ },
+ "There is weather coming. The islands have been through it before.": {
+  "de": "Da zieht Wetter auf. Die Inseln haben so etwas schon erlebt.",
+  "es": "Se acerca mal tiempo. Las islas ya han pasado por esto.",
+  "fr": "Le temps se gâte. Les îles en ont vu d'autres.",
+  "ja": "天気が荒れてくるよ。島にとっては、初めてのことじゃない。",
+  "pt_BR": "O tempo vai virar. As ilhas já passaram por isso antes.",
+  "zh_CN": "要变天了。这些岛以前也经历过。"
+ },
+ "The big wind has passed, and Ruth's lantern hangs at the Pan Light.": {
+  "de": "Der große Wind ist vorbei, und Ruths Laterne hängt am Salinenlicht.",
+  "es": "El gran viento ha pasado, y el farol de Ruth cuelga en la Luz de las salinas.",
+  "fr": "Le grand vent est passé, et la lanterne de Ruth est accrochée au Feu des salines.",
+  "ja": "大風は過ぎて、ルースのランタンが塩田の灯りに掛かっている。",
+  "pt_BR": "O grande vento passou, e a lanterna da Ruth está pendurada na Luz das salinas.",
+  "zh_CN": "大风过去了，露丝的提灯挂在盐田灯下。"
+ },
+ "Hear the storm warning at the Pan Light": {
+  "de": "Hör dir die Sturmwarnung am Salinenlicht an",
+  "es": "Escucha el aviso de tormenta en la Luz de las salinas",
+  "fr": "Écoute l'avis de tempête au Feu des salines",
+  "ja": "塩田の灯りで嵐の警報を聞こう",
+  "pt_BR": "Ouça o aviso de tempestade na Luz das salinas",
+  "zh_CN": "去盐田灯听风暴警报"
+ },
+ "Storm warning": {
+  "de": "Sturmwarnung",
+  "es": "Aviso de tormenta",
+  "fr": "Avis de tempête",
+  "ja": "嵐の警報",
+  "pt_BR": "Aviso de tempestade",
+  "zh_CN": "风暴警报"
+ },
+ "The radio plays a different call. The storm board stands at the foot of the light at your first base.": {
+  "de": "Das Radio spielt ein anderes Signal. Die Sturmtafel steht am Fuß des Lichts an deiner ersten Basis.",
+  "es": "La radio emite otra señal. El panel de tormenta está al pie de la luz, en tu primera base.",
+  "fr": "La radio joue un autre signal. Le tableau de tempête se trouve au pied du feu, à ta première base.",
+  "ja": "無線からいつもと違う合図が流れている。嵐の掲示板は、最初の拠点の灯りの足もとにあるよ。",
+  "pt_BR": "O rádio toca um sinal diferente. O quadro de tempestade fica ao pé da luz, na sua primeira base.",
+  "zh_CN": "电台在播另一种信号。风暴告示板在你第一座基地的灯脚下。"
+ },
+ "The harbour radio has changed its song, Lumi. This one is short, and it repeats. I looked it up. It means: big wind.": {
+  "de": "Der Hafenfunk spielt ein neues Lied, Lumi. Es ist kurz und wiederholt sich. Ich habe nachgesehen. Es bedeutet: großer Wind.",
+  "es": "La radio del puerto ha cambiado de canción, Lumi. Esta es corta y se repite. La he buscado. Significa: gran viento.",
+  "fr": "La radio du port a changé de chanson, Lumi. Celle-ci est courte et se répète. J'ai cherché. Elle veut dire : grand vent.",
+  "ja": "港の無線の曲が変わったよ、Lumi。今度のは短くて、くり返してる。調べてみた。意味は「大風」だ。",
+  "pt_BR": "O rádio do porto mudou de música, Lumi. Esta é curta e se repete. Eu pesquisei. Significa: grande vento.",
+  "zh_CN": "港口电台换歌了，Lumi。这首很短，一直重复。我查过了。意思是：大风。"
+ },
+ "Make a first island ready for the storm": {
+  "de": "Mach eine erste Insel bereit für den Sturm",
+  "es": "Prepara una primera isla para la tormenta",
+  "fr": "Prépare une première île pour la tempête",
+  "ja": "1つ目の島の嵐の備えをしよう",
+  "pt_BR": "Prepare uma primeira ilha para a tempestade",
+  "zh_CN": "为风暴准备好第一座岛"
+ },
+ "The first island": {
+  "de": "Die erste Insel",
+  "es": "La primera isla",
+  "fr": "La première île",
+  "ja": "1つ目の島",
+  "pt_BR": "A primeira ilha",
+  "zh_CN": "第一座岛"
+ },
+ "Fly to the island you picked on the storm chart. Follow the marker and make everything fast.": {
+  "de": "Flieg zu der Insel, die du auf der Sturmkarte gewählt hast. Folge der Markierung und mach alles fest.",
+  "es": "Vuela a la isla que elegiste en la carta de tormenta. Sigue el marcador y asegúralo todo.",
+  "fr": "Vole vers l'île choisie sur la carte de tempête. Suis le repère et attache tout.",
+  "ja": "嵐の海図で選んだ島へ飛ぼう。目印をたどって、全部しっかり固定しよう。",
+  "pt_BR": "Voe até a ilha que você escolheu no mapa da tempestade. Siga o marcador e prenda tudo.",
+  "zh_CN": "飞往你在风暴海图上选的岛。跟着标记走，把一切固定好。"
+ },
+ "The storm is still far out, and it is in no hurry. You choose where to begin. The open islands feel it first.": {
+  "de": "Der Sturm ist noch weit draußen und hat es nicht eilig. Du entscheidest, wo wir anfangen. Die offenen Inseln spüren ihn zuerst.",
+  "es": "La tormenta aún está lejos y no tiene prisa. Tú eliges por dónde empezar. Las islas expuestas la notan primero.",
+  "fr": "La tempête est encore loin, et rien ne la presse. À toi de choisir par où commencer. Les îles exposées la sentent en premier.",
+  "ja": "嵐はまだ遠くて、急いでもいない。どこから始めるかは、きみが決めて。吹きさらしの島が、最初に風を受ける。",
+  "pt_BR": "A tempestade ainda está longe e não tem pressa. Você escolhe por onde começar. As ilhas expostas sentem primeiro.",
+  "zh_CN": "风暴还很远，也不着急。从哪里开始由你决定。没有遮挡的岛最先感觉到它。"
+ },
+ "Make a second island ready": {
+  "de": "Mach eine zweite Insel bereit",
+  "es": "Prepara una segunda isla",
+  "fr": "Prépare une deuxième île",
+  "ja": "2つ目の島の備えをしよう",
+  "pt_BR": "Prepare uma segunda ilha",
+  "zh_CN": "准备好第二座岛"
+ },
+ "The second island": {
+  "de": "Die zweite Insel",
+  "es": "La segunda isla",
+  "fr": "La deuxième île",
+  "ja": "2つ目の島",
+  "pt_BR": "A segunda ilha",
+  "zh_CN": "第二座岛"
+ },
+ "The storm board at the Pan Light shows which islands are waiting. Any order will do.": {
+  "de": "Die Sturmtafel am Salinenlicht zeigt, welche Inseln noch warten. Die Reihenfolge ist egal.",
+  "es": "El panel de tormenta de la Luz de las salinas muestra qué islas esperan. El orden da igual.",
+  "fr": "Le tableau de tempête du Feu des salines montre les îles qui attendent. L'ordre n'a pas d'importance.",
+  "ja": "塩田の灯りの嵐の掲示板で、まだ待っている島がわかる。順番はどうでもいいよ。",
+  "pt_BR": "O quadro de tempestade na Luz das salinas mostra quais ilhas estão esperando. A ordem não importa.",
+  "zh_CN": "盐田灯的风暴告示板会显示哪些岛还在等。先后顺序都行。"
+ },
+ "One island ready. The wind has noticed us. It is only saying hello for now.": {
+  "de": "Eine Insel ist bereit. Der Wind hat uns bemerkt. Noch sagt er nur Hallo.",
+  "es": "Una isla lista. El viento se ha fijado en nosotros. De momento solo saluda.",
+  "fr": "Une île prête. Le vent nous a remarqués. Pour l'instant, il dit juste bonjour.",
+  "ja": "1つ目の島は準備できた。風がこっちに気づいたよ。今はまだ、あいさつだけ。",
+  "pt_BR": "Uma ilha pronta. O vento reparou em nós. Por enquanto, só está dizendo oi.",
+  "zh_CN": "一座岛准备好了。风注意到我们了。现在它只是打个招呼。"
+ },
+ "Make a third island ready": {
+  "de": "Mach eine dritte Insel bereit",
+  "es": "Prepara una tercera isla",
+  "fr": "Prépare une troisième île",
+  "ja": "3つ目の島の備えをしよう",
+  "pt_BR": "Prepare uma terceira ilha",
+  "zh_CN": "准备好第三座岛"
+ },
+ "The third island": {
+  "de": "Die dritte Insel",
+  "es": "La tercera isla",
+  "fr": "La troisième île",
+  "ja": "3つ目の島",
+  "pt_BR": "A terceira ilha",
+  "zh_CN": "第三座岛"
+ },
+ "Fly to the next island and make everything fast.": {
+  "de": "Flieg zur nächsten Insel und mach alles fest.",
+  "es": "Vuela a la siguiente isla y asegúralo todo.",
+  "fr": "Vole vers l'île suivante et attache tout.",
+  "ja": "次の島へ飛んで、全部しっかり固定しよう。",
+  "pt_BR": "Voe até a próxima ilha e prenda tudo.",
+  "zh_CN": "飞往下一座岛，把一切固定好。"
+ },
+ "I can see it from up here. It is very large and very slow, like a thought somebody is still having.": {
+  "de": "Ich kann ihn von hier oben sehen. Er ist sehr groß und sehr langsam, wie ein Gedanke, den jemand noch zu Ende denkt.",
+  "es": "La veo desde aquí arriba. Es muy grande y muy lenta, como un pensamiento que alguien aún no ha terminado.",
+  "fr": "Je la vois d'ici. Elle est très grande et très lente, comme une pensée que quelqu'un n'a pas fini d'avoir.",
+  "ja": "ここから見えるよ。とても大きくて、とてもゆっくりだ。誰かがまだ考えている途中の、考えごとみたいに。",
+  "pt_BR": "Dá para vê-la daqui de cima. É muito grande e muito lenta, como um pensamento que alguém ainda não terminou.",
+  "zh_CN": "我从这上面能看见它。很大，也很慢，像谁还没想完的一个念头。"
+ },
+ "Make a fourth island ready": {
+  "de": "Mach eine vierte Insel bereit",
+  "es": "Prepara una cuarta isla",
+  "fr": "Prépare une quatrième île",
+  "ja": "4つ目の島の備えをしよう",
+  "pt_BR": "Prepare uma quarta ilha",
+  "zh_CN": "准备好第四座岛"
+ },
+ "The fourth island": {
+  "de": "Die vierte Insel",
+  "es": "La cuarta isla",
+  "fr": "La quatrième île",
+  "ja": "4つ目の島",
+  "pt_BR": "A quarta ilha",
+  "zh_CN": "第四座岛"
+ },
+ "The gulls have all sat down. They always know. Two islands left.": {
+  "de": "Die Möwen haben sich alle hingesetzt. Sie wissen es immer. Noch zwei Inseln.",
+  "es": "Las gaviotas se han posado todas. Siempre lo saben. Quedan dos islas.",
+  "fr": "Les mouettes se sont toutes posées. Elles savent toujours. Encore deux îles.",
+  "ja": "カモメがみんな座りこんだ。いつもわかるんだ。あと2つ。",
+  "pt_BR": "As gaivotas se sentaram todas. Elas sempre sabem. Faltam duas ilhas.",
+  "zh_CN": "海鸥全都坐下了。它们总是知道。还剩两座岛。"
+ },
+ "Make the last island ready": {
+  "de": "Mach die letzte Insel bereit",
+  "es": "Prepara la última isla",
+  "fr": "Prépare la dernière île",
+  "ja": "最後の島の備えをしよう",
+  "pt_BR": "Prepare a última ilha",
+  "zh_CN": "准备好最后一座岛"
+ },
+ "The last island": {
+  "de": "Die letzte Insel",
+  "es": "La última isla",
+  "fr": "La dernière île",
+  "ja": "最後の島",
+  "pt_BR": "A última ilha",
+  "zh_CN": "最后一座岛"
+ },
+ "One more. Then go home to the Pan Light.": {
+  "de": "Noch eine. Dann nach Hause zum Salinenlicht.",
+  "es": "Una más. Luego, a casa, a la Luz de las salinas.",
+  "fr": "Encore une. Puis retour au Feu des salines.",
+  "ja": "あと1つ。それから塩田の灯りへ帰ろう。",
+  "pt_BR": "Mais uma. Depois, de volta à Luz das salinas.",
+  "zh_CN": "还有一座。然后回盐田灯。"
+ },
+ "One left, Lumi. After that there is nothing more to do, and that is the hard part.": {
+  "de": "Noch eine, Lumi. Danach gibt es nichts mehr zu tun, und das ist der schwere Teil.",
+  "es": "Queda una, Lumi. Después no habrá nada más que hacer, y esa es la parte difícil.",
+  "fr": "Il en reste une, Lumi. Après, il n'y a plus rien à faire, et c'est ça le plus dur.",
+  "ja": "あと1つだよ、Lumi。そのあとは、もうできることがない。そこがいちばん大変なんだ。",
+  "pt_BR": "Falta uma, Lumi. Depois não há mais nada a fazer, e essa é a parte difícil.",
+  "zh_CN": "还剩一座，Lumi。之后就没有什么可做的了，那才是最难的。"
+ },
+ "Sit out the storm at the Pan Light": {
+  "de": "Warte den Sturm am Salinenlicht ab",
+  "es": "Espera a que pase la tormenta en la Luz de las salinas",
+  "fr": "Attends la fin de la tempête au Feu des salines",
+  "ja": "塩田の灯りで嵐が過ぎるのを待とう",
+  "pt_BR": "Espere a tempestade passar na Luz das salinas",
+  "zh_CN": "在盐田灯等风暴过去"
+ },
+ "The night at the light": {
+  "de": "Die Nacht am Licht",
+  "es": "La noche en la luz",
+  "fr": "La nuit au feu",
+  "ja": "灯りのそばの夜",
+  "pt_BR": "A noite na luz",
+  "zh_CN": "灯下的一夜"
+ },
+ "Light the lamp from the storm board at its foot. Everything you made fast will hold.": {
+  "de": "Zünde die Lampe an der Sturmtafel am Fuß des Lichts an. Alles, was du festgemacht hast, wird halten.",
+  "es": "Enciende la lámpara desde el panel de tormenta, al pie de la luz. Todo lo que aseguraste aguantará.",
+  "fr": "Allume la lampe depuis le tableau de tempête, au pied du feu. Tout ce que tu as attaché tiendra.",
+  "ja": "灯りの足もとにある嵐の掲示板で、ランプをともそう。固定したものは、全部もちこたえる。",
+  "pt_BR": "Acenda a lâmpada pelo quadro de tempestade, ao pé da luz. Tudo o que você prendeu vai aguentar.",
+  "zh_CN": "在灯脚下的风暴告示板点亮灯。你固定好的一切都会撑住。"
+ },
+ "Everything is tied down. In Pim's letter Ruth stayed at the light. On nights like this one, I think I know why.": {
+  "de": "Alles ist festgebunden. In Pims Brief ist Ruth am Licht geblieben. In Nächten wie dieser glaube ich zu wissen, warum.",
+  "es": "Todo está atado. En la carta de Pim, Ruth se quedó en la luz. En noches como esta creo saber por qué.",
+  "fr": "Tout est attaché. Dans la lettre de Pim, Ruth est restée au feu. Les nuits comme celle-ci, je crois savoir pourquoi.",
+  "ja": "全部縛ったね。Pimの手紙では、ルースは灯台に残った。こんな夜には、その理由がわかる気がする。",
+  "pt_BR": "Está tudo amarrado. Na carta do Pim, a Ruth ficou na luz. Em noites como esta, acho que sei por quê.",
+  "zh_CN": "都绑好了。Pim 的信里说，露丝留在了灯塔。在这样的夜里，我想我知道为什么。"
+ },
+ "Look for what the sea washed up": {
+  "de": "Such, was das Meer angespült hat",
+  "es": "Busca lo que ha traído el mar",
+  "fr": "Cherche ce que la mer a rejeté",
+  "ja": "海が打ち上げたものを探そう",
+  "pt_BR": "Procure o que o mar trouxe",
+  "zh_CN": "找找海水冲上来的东西"
+ },
+ "After the storm": {
+  "de": "Nach dem Sturm",
+  "es": "Después de la tormenta",
+  "fr": "Après la tempête",
+  "ja": "嵐のあと",
+  "pt_BR": "Depois da tempestade",
+  "zh_CN": "风暴过后"
+ },
+ "The storm took nothing. It left a few things on the beach. Look where the gulls circle.": {
+  "de": "Der Sturm hat nichts mitgenommen. Er hat ein paar Dinge am Strand gelassen. Schau dort, wo die Möwen kreisen.",
+  "es": "La tormenta no se llevó nada. Dejó algunas cosas en la playa. Mira donde las gaviotas dan vueltas.",
+  "fr": "La tempête n'a rien pris. Elle a laissé quelques affaires sur la plage. Cherche là où les mouettes tournent.",
+  "ja": "嵐は何も持っていかなかった。浜にいくつか置いていったよ。カモメが輪をかいている所を見てみよう。",
+  "pt_BR": "A tempestade não levou nada. Deixou algumas coisas na praia. Olhe onde as gaivotas voam em círculos.",
+  "zh_CN": "风暴什么也没带走。它在海滩上留了几样东西。看看海鸥盘旋的地方。"
+ },
+ "Good morning. Count the islands, Lumi. I did. They are all still there. The sea has brought something back, too.": {
+  "de": "Guten Morgen. Zähl die Inseln, Lumi. Ich habe es getan. Sie sind alle noch da. Und das Meer hat etwas zurückgebracht.",
+  "es": "Buenos días. Cuenta las islas, Lumi. Yo ya lo hice. Siguen todas ahí. Y el mar ha devuelto algo.",
+  "fr": "Bonjour. Compte les îles, Lumi. Moi, je l'ai fait. Elles sont toutes là. Et la mer a rapporté quelque chose.",
+  "ja": "おはよう。島を数えてごらん、Lumi。僕は数えた。全部ちゃんとある。それに、海が何かを返してくれたよ。",
+  "pt_BR": "Bom dia. Conte as ilhas, Lumi. Eu contei. Estão todas lá. E o mar trouxe uma coisa de volta.",
+  "zh_CN": "早上好。数数那些岛，Lumi。我数过了。都还在。大海也还回来了一些东西。"
+ },
+ "Hang Ruth's lantern at the Pan Light": {
+  "de": "Häng Ruths Laterne am Salinenlicht auf",
+  "es": "Cuelga el farol de Ruth en la Luz de las salinas",
+  "fr": "Accroche la lanterne de Ruth au Feu des salines",
+  "ja": "ルースのランタンを塩田の灯りに掛けよう",
+  "pt_BR": "Pendure a lanterna da Ruth na Luz das salinas",
+  "zh_CN": "把露丝的提灯挂在盐田灯下"
+ },
+ "Ruth's lantern": {
+  "de": "Ruths Laterne",
+  "es": "El farol de Ruth",
+  "fr": "La lanterne de Ruth",
+  "ja": "ルースのランタン",
+  "pt_BR": "A lanterna da Ruth",
+  "zh_CN": "露丝的提灯"
+ },
+ "It belongs on the hook of the storm board, at the foot of the light.": {
+  "de": "Sie gehört an den Haken der Sturmtafel, am Fuß des Lichts.",
+  "es": "Su sitio es el gancho del panel de tormenta, al pie de la luz.",
+  "fr": "Sa place est au crochet du tableau de tempête, au pied du feu.",
+  "ja": "灯りの足もと、嵐の掲示板のフックが、このランタンの場所だよ。",
+  "pt_BR": "O lugar dela é no gancho do quadro de tempestade, ao pé da luz.",
+  "zh_CN": "它该挂在灯脚下风暴告示板的钩子上。"
+ },
+ "So it was hers. It has been out there all this time. Take it home to the light, Lumi.": {
+  "de": "Sie hat also ihr gehört. Die ganze Zeit war sie da draußen. Bring sie heim zum Licht, Lumi.",
+  "es": "Así que era suyo. Ha estado ahí fuera todo este tiempo. Llévalo a casa, a la luz, Lumi.",
+  "fr": "C'était donc la sienne. Elle était là-bas depuis tout ce temps. Ramène-la au feu, Lumi.",
+  "ja": "じゃあ、ルースのだったんだ。ずっと外にあったんだね。灯りのところへ連れて帰ってあげて、Lumi。",
+  "pt_BR": "Então era dela. Ficou lá fora esse tempo todo. Leve-a para casa, para a luz, Lumi.",
+  "zh_CN": "原来是她的。它一直都在外面。带它回到灯那里吧，Lumi。"
+ }
+}

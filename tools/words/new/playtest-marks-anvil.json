@@ -1,0 +1,442 @@
+{
+ "Two gateposts. So there was a gate at Cinder Gate. Where did it go?": {
+  "de": "Zwei Torpfosten. In Schlackentor gab es also wirklich ein Tor. Wo ist es hin?",
+  "fr": "Deux piliers. Il y avait donc un portail à la Porte des Cendres. Où est-il passé ?",
+  "es": "Dos pilares. En Puerta de Ceniza sí que había una verja. ¿Adónde fue a parar?",
+  "pt_BR": "Dois pilares. Então havia mesmo um portão em Portão das Cinzas. Para onde ele foi?",
+  "zh_CN": "两根门柱。原来煤渣门真的有过一扇门。它去哪儿了？",
+  "ja": "門柱が二本。シンダーゲートには、ほんとうに門があったんだね。どこへ行ったんだろう？"
+ },
+ "Something is sticking out of the cinders at Cinder Gate.": {
+  "de": "In Schlackentor ragt etwas aus der Schlacke.",
+  "fr": "Quelque chose dépasse des cendres à la Porte des Cendres.",
+  "es": "En Puerta de Ceniza asoma algo entre las cenizas.",
+  "pt_BR": "Tem algo saindo das cinzas em Portão das Cinzas.",
+  "zh_CN": "煤渣门的煤渣里露出了什么东西。",
+  "ja": "シンダーゲートの灰の中から、何かが頭を出しているよ。"
+ },
+ "Look how low that anvil is. Just right for you.": {
+  "de": "Der Amboss ist ja niedrig. Genau richtig für dich.",
+  "fr": "Tu as vu comme cette enclume est basse ? Juste à ta taille.",
+  "es": "Qué bajo es ese yunque. Justo a tu altura.",
+  "pt_BR": "Olha como essa bigorna é baixa. Do seu tamanho.",
+  "zh_CN": "这铁砧真矮。正好适合你。",
+  "ja": "あの金床、低いね。きみにぴったりだ。"
+ },
+ "Six bars, six different lengths. Hear how high the short one rings?": {
+  "de": "Sechs Stäbe, sechs Längen. Hörst du, wie hoch der kurze klingt?",
+  "fr": "Six barreaux, six longueurs. Tu entends le son aigu du plus court ?",
+  "es": "Seis barrotes de distinta longitud. ¿Oyes lo agudo que suena el más corto?",
+  "pt_BR": "Seis barras de tamanhos diferentes. Ouviu o som agudo da mais curta?",
+  "zh_CN": "六根铁条，长短各不相同。听，最短的那根音多高。",
+  "ja": "鉄の棒が六本。長さが全部ちがう。短いのは高い音がするね。"
+ },
+ "Someone saved six iron bars at Coilworks.": {
+  "de": "Im Walzwerk hat jemand sechs Eisenstäbe aufgehoben.",
+  "fr": "Quelqu'un a gardé six barreaux en fer au Laminoir.",
+  "es": "Alguien guardó seis barrotes de hierro en el Laminador.",
+  "pt_BR": "Alguém guardou seis barras de ferro na Laminadora.",
+  "zh_CN": "有人在轧钢厂留下了六根铁条。",
+  "ja": "圧延工場に、だれかが鉄の棒を六本取っておいたよ。"
+ },
+ "See the little tree on the vane? There's a gate under it.": {
+  "de": "Siehst du den Baum auf der Wetterfahne? Darunter ist ein Tor.",
+  "fr": "Tu vois le petit arbre sur la girouette ? Il y a un portail dessous.",
+  "es": "¿Ves el arbolito de la veleta? Debajo hay una verja.",
+  "pt_BR": "Viu a arvorezinha no cata-vento? Tem um portão debaixo dela.",
+  "zh_CN": "看到风向标上的小树了吗？树下有扇门。",
+  "ja": "風見の上の小さな木、見える？ 下に門があるよ。"
+ },
+ "The crew oiled the wind vane at Tipple Junction.": {
+  "de": "Die Roboter haben die Wetterfahne am Kippbahnhof geölt.",
+  "fr": "Les robots ont huilé la girouette à la Gare de Déversement.",
+  "es": "Los robots han engrasado la veleta del Cruce de Descarga.",
+  "pt_BR": "Os robôs passaram óleo no cata-vento do Entroncamento de Descarga.",
+  "zh_CN": "机器人给卸料枢纽的风向标上了油。",
+  "ja": "ロボットが荷下ろし分岐駅の風見に油を差したよ。"
+ },
+ "Two arrows. I thought we'd have to pick one.": {
+  "de": "Zwei Pfeile. Ich dachte schon, wir müssten uns entscheiden.",
+  "fr": "Deux flèches. Je croyais qu'il faudrait choisir.",
+  "es": "Dos flechas. Creía que tendríamos que elegir una.",
+  "pt_BR": "Duas setas. Achei que a gente ia ter que escolher uma.",
+  "zh_CN": "两个箭头。我还以为得选一个呢。",
+  "ja": "矢印が二つ。どっちか選ぶのかと思ったよ。"
+ },
+ "There's a signpost at Furnace Row.": {
+  "de": "In der Ofengasse steht ein Wegweiser.",
+  "fr": "Il y a un poteau indicateur Rue des Fourneaux.",
+  "es": "Hay un poste con señales en la Calle de los Hornos.",
+  "pt_BR": "Tem uma placa na Rua dos Fornos.",
+  "zh_CN": "熔炉街有个路标。",
+  "ja": "炉の通りに道しるべがあるよ。"
+ },
+ "A ship, a furnace and a garden gate. What are those two red dots?": {
+  "de": "Ein Schiff, ein Ofen und ein Gartentor. Was sind die zwei roten Punkte da?",
+  "fr": "Un vaisseau, un four et un portail de jardin. Et ces deux points rouges ?",
+  "es": "Una nave, un horno y una verja de jardín. ¿Y esos dos puntos rojos?",
+  "pt_BR": "Uma nave, um forno e um portão de jardim. E esses dois pontinhos vermelhos?",
+  "zh_CN": "一艘飞船，一座炉子，还有一扇花园门。那两个红点是什么？",
+  "ja": "宇宙船と炉と庭の門。あの赤い点が二つあるのは何だろう？"
+ },
+ "There's a picture under the soot on Kiln Street.": {
+  "de": "In der Ziegelgasse ist ein Bild unter dem Ruß.",
+  "fr": "Il y a une image sous la suie, Rue des Fours.",
+  "es": "Hay un dibujo bajo el hollín en la Calle del Tejar.",
+  "pt_BR": "Tem um desenho debaixo da fuligem na Rua das Olarias.",
+  "zh_CN": "窑炉街的烟灰下面藏着一幅画。",
+  "ja": "窯通りのすすの下に絵があるよ。"
+ },
+ "Someone patched the bellows with an old boot.": {
+  "de": "Den Blasebalg hat jemand mit einem alten Stiefel geflickt.",
+  "fr": "Quelqu'un a rapiécé le soufflet avec le cuir d'une vieille botte.",
+  "es": "Alguien remendó el fuelle con una bota vieja.",
+  "pt_BR": "Alguém remendou o fole com uma bota velha.",
+  "zh_CN": "有人用旧靴子的皮补了风箱。",
+  "ja": "古いブーツの革でふいごを直してあるよ。"
+ },
+ "The crew found a forge at Cinder Gate.": {
+  "de": "Die Roboter haben in Schlackentor eine Schmiede gefunden.",
+  "fr": "Les robots ont trouvé une forge à la Porte des Cendres.",
+  "es": "Los robots han encontrado una fragua en Puerta de Ceniza.",
+  "pt_BR": "Os robôs acharam uma forja em Portão das Cinzas.",
+  "zh_CN": "机器人在煤渣门找到了一座锻炉。",
+  "ja": "ロボットがシンダーゲートでかじ場を見つけたよ。"
+ },
+ "They cut each leaf from a strip of steel. Even the little ones.": {
+  "de": "Jedes Blatt ist aus Stahlband geschnitten. Sogar die winzigen.",
+  "fr": "Ils ont découpé chaque feuille dans une bande d'acier. Même les toutes petites.",
+  "es": "Recortaron cada hoja de una tira de acero. Incluso las más pequeñas.",
+  "pt_BR": "Cortaram cada folha de uma tira de aço. Até as pequenininhas.",
+  "zh_CN": "每片叶子都是用钢带剪的。连最小的也是。",
+  "ja": "葉っぱを一枚ずつ、帯鋼から切り出したんだ。こんな小さいのまで。"
+ },
+ "A tree at Ribbon Mill rattles in the wind.": {
+  "de": "Am Bandwalzwerk klappert ein Baum im Wind.",
+  "fr": "Au Laminoir du Ruban, un arbre cliquette dans le vent.",
+  "es": "Un árbol traquetea con el viento en el Laminador de Flejes.",
+  "pt_BR": "O vento faz uma árvore chacoalhar na Laminadora de Tiras.",
+  "zh_CN": "风一吹，带钢厂有棵树就响个不停。",
+  "ja": "帯鋼の圧延所の木が風でカラカラ鳴ってるよ。"
+ },
+ "Whoever raked this path walked backwards all the way.": {
+  "de": "Wer diesen Weg geharkt hat, ist die ganze Zeit rückwärts gegangen.",
+  "fr": "La personne qui a ratissé ce chemin l'a fait tout en marchant à reculons.",
+  "es": "Quien rastrilló este camino lo recorrió entero de espaldas.",
+  "pt_BR": "Quem passou o ancinho aqui andou de costas o caminho inteiro.",
+  "zh_CN": "把这条路耙平的人是一路倒着走的。",
+  "ja": "この道をならした人、ずっと後ろ向きに歩いたんだね。"
+ },
+ "All that green was hiding under the soot.": {
+  "de": "So viel Grün unter dem Ruß.",
+  "fr": "Tout ce vert était caché sous la suie.",
+  "es": "Todo ese verde estaba oculto bajo el hollín.",
+  "pt_BR": "Todo esse verde estava escondido debaixo da fuligem.",
+  "zh_CN": "这么一大片绿色，原来都藏在烟灰下面。",
+  "ja": "こんなにきれいな緑がすすの下に隠れてたんだ。"
+ },
+ "The crew polished a piece of glass at Blackglass Cut.": {
+  "de": "Die Roboter haben in der Schwarzglasgrube ein Stück Glas poliert.",
+  "fr": "Les robots ont poli un morceau de verre à la Tranchée de Verre Noir.",
+  "es": "Los robots han pulido un trozo de vidrio en el Tajo de Vidrio Negro.",
+  "pt_BR": "Os robôs poliram um pedaço de vidro no Corte do Vidro Negro.",
+  "zh_CN": "机器人在黑玻璃矿坑磨亮了一块玻璃。",
+  "ja": "ロボットが黒ガラスの切り通しでガラスを磨いたよ。"
+ },
+ "I know those bars. They've still got the twist in the middle.": {
+  "de": "Die Stäbe kenne ich. In der Mitte sind sie noch immer verdreht.",
+  "fr": "Je reconnais ces barreaux. Ils ont encore leur torsade au milieu.",
+  "es": "Conozco esos barrotes. Aún tienen esa vuelta en el centro.",
+  "pt_BR": "Conheço essas barras. Ainda têm aquela torção no meio.",
+  "zh_CN": "我认得这些铁条。中间那一截还是拧着的。",
+  "ja": "この鉄の棒、見覚えがある。真ん中のねじれもそのままだ。"
+ },
+ "The crew brought the bars to Cinder Gate.": {
+  "de": "Die Roboter haben die Stäbe nach Schlackentor gebracht.",
+  "fr": "Les robots ont apporté les barreaux à la Porte des Cendres.",
+  "es": "Los robots han llevado los barrotes a Puerta de Ceniza.",
+  "pt_BR": "Os robôs levaram as barras para Portão das Cinzas.",
+  "zh_CN": "机器人把铁条送到了煤渣门。",
+  "ja": "ロボットが鉄の棒をシンダーゲートに運んだよ。"
+ },
+ "The first order they filled on Anvil was for a garden gate.": {
+  "de": "Der erste Auftrag auf Anvil war ein Gartentor.",
+  "fr": "La toute première commande sur Anvil, c'était un portail de jardin.",
+  "es": "El primer encargo de Anvil fue una verja de jardín.",
+  "pt_BR": "A primeira encomenda de Anvil foi um portão de jardim.",
+  "zh_CN": "Anvil 接的第一笔订单，是做一扇花园门。",
+  "ja": "Anvilで最初に受けた注文は、庭の門だったんだ。"
+ },
+ "The crew found a brass plate at Cinder Gate.": {
+  "de": "Die Roboter haben in Schlackentor ein Messingschild gefunden.",
+  "fr": "Les robots ont trouvé une plaque en laiton à la Porte des Cendres.",
+  "es": "Los robots han encontrado una placa de latón en Puerta de Ceniza.",
+  "pt_BR": "Os robôs acharam uma placa de latão em Portão das Cinzas.",
+  "zh_CN": "机器人在煤渣门找到了一块黄铜牌。",
+  "ja": "ロボットがシンダーゲートで真ちゅうの札を見つけたよ。"
+ },
+ "Both halves fit. Leave it open, Lumi.": {
+  "de": "Beide Hälften passen. Lass es offen, Lumi.",
+  "fr": "Les deux battants vont ensemble. Laisse ouvert, Lumi.",
+  "es": "Las dos hojas encajan. Déjala abierta, Lumi.",
+  "pt_BR": "As duas folhas se encaixam. Deixa o portão aberto, Lumi.",
+  "zh_CN": "两扇门正好合上。就让它开着吧，Lumi。",
+  "ja": "両側がぴったり合うね。開けておこうよ、Lumi。"
+ },
+ "The last hinge is in place at Cinder Gate.": {
+  "de": "In Schlackentor sitzt das letzte Scharnier.",
+  "fr": "La dernière charnière est en place à la Porte des Cendres.",
+  "es": "Ya está puesta la última bisagra en Puerta de Ceniza.",
+  "pt_BR": "A última dobradiça já está no lugar em Portão das Cinzas.",
+  "zh_CN": "煤渣门最后一个合页也装好了。",
+  "ja": "シンダーゲートに最後のちょうつがいが付いたよ。"
+ },
+ "Those flowers smell like apples. Come a bit closer.": {
+  "de": "Die Blüten duften nach Äpfeln. Komm etwas näher.",
+  "fr": "Ces fleurs sentent la pomme. Approche un peu.",
+  "es": "Estas flores huelen a manzana. Acércate un poco.",
+  "pt_BR": "Essas flores têm cheiro de maçã. Chega mais perto.",
+  "zh_CN": "这些花有苹果的香味。再靠近点。",
+  "ja": "花からりんごの香りがする。もう少し近くに来て。"
+ },
+ "The apple tree at Cinder Gate has buds.": {
+  "de": "Der Apfelbaum in Schlackentor hat Knospen.",
+  "fr": "Le pommier bourgeonne à la Porte des Cendres.",
+  "es": "El manzano de Puerta de Ceniza tiene brotes.",
+  "pt_BR": "A macieira em Portão das Cinzas está cheia de botões.",
+  "zh_CN": "煤渣门的苹果树长花苞了。",
+  "ja": "シンダーゲートのりんごの木につぼみが付いたよ。"
+ },
+ "A bench for two. I'll take the end with the bell.": {
+  "de": "Eine Bank für zwei. Ich nehme die Seite mit der Glocke.",
+  "fr": "Un banc pour deux. Je prends le côté de la cloche.",
+  "es": "Un banco para dos. Me pido el lado de la campana.",
+  "pt_BR": "Um banco para dois. Eu fico do lado do sino.",
+  "zh_CN": "两个人坐的长椅。我坐有铃的那头。",
+  "ja": "二人掛けのベンチだ。ぼくは鐘のあるほうにするね。"
+ },
+ "Two baskets of apples. That's what they paid for the gate.": {
+  "de": "Zwei Körbe Äpfel. Damit haben sie das Tor bezahlt.",
+  "fr": "Deux paniers de pommes. C'est ce qu'ils ont donné pour le portail.",
+  "es": "Dos cestas de manzanas. Con eso pagaron la verja.",
+  "pt_BR": "Dois cestos de maçãs. Foi assim que pagaram pelo portão.",
+  "zh_CN": "两篮苹果。那扇门当年就是用这个付的账。",
+  "ja": "りんごが二かご。これがあの門の代金だったんだね。"
+ },
+ "The apples are ripe at Cinder Gate.": {
+  "de": "Die Äpfel in Schlackentor sind reif.",
+  "fr": "Les pommes sont mûres à la Porte des Cendres.",
+  "es": "Las manzanas de Puerta de Ceniza ya están maduras.",
+  "pt_BR": "As maçãs de Portão das Cinzas estão maduras.",
+  "zh_CN": "煤渣门的苹果熟了。",
+  "ja": "シンダーゲートのりんごが実ったよ。"
+ },
+ "%s   rake the path": {
+  "de": "%s   Weg harken",
+  "fr": "%s   ratisser le chemin",
+  "es": "%s   rastrillar el camino",
+  "pt_BR": "%s   passar o ancinho no caminho",
+  "zh_CN": "%s   耙平小路",
+  "ja": "%s   道をならす"
+ },
+ "One crooked line. I'll blame the rake.": {
+  "de": "Eine krumme Linie. Das war bestimmt die Harke.",
+  "fr": "Un trait de travers. On dira que c'est la faute du râteau.",
+  "es": "Una raya torcida. Le echaré la culpa al rastrillo.",
+  "pt_BR": "Uma linha torta. Vou pôr a culpa no ancinho.",
+  "zh_CN": "有一条线歪了。就怪耙子吧。",
+  "ja": "一本曲がった。くまでのせいにしよう。"
+ },
+ "%s   check the hinge": {
+  "de": "%s   Scharnier prüfen",
+  "fr": "%s   examiner la charnière",
+  "es": "%s   revisar la bisagra",
+  "pt_BR": "%s   ver a dobradiça",
+  "zh_CN": "%s   查看合页",
+  "ja": "%s   ちょうつがいを見る"
+ },
+ "There's fresh oil on the pin.": {
+  "de": "Am Bolzen ist frisches Öl.",
+  "fr": "Il y a de l'huile fraîche sur l'axe.",
+  "es": "El perno está recién engrasado.",
+  "pt_BR": "O pino acabou de ser lubrificado.",
+  "zh_CN": "销子上刚抹过油。",
+  "ja": "軸に油を差したばかりだ。"
+ },
+ "%s   spin the glass": {
+  "de": "%s   Glas drehen",
+  "fr": "%s   faire tourner le verre",
+  "es": "%s   girar el vidrio",
+  "pt_BR": "%s   girar o vidro",
+  "zh_CN": "%s   转动玻璃",
+  "ja": "%s   ガラスを回す"
+ },
+ "%s   pump the bellows": {
+  "de": "%s   Blasebalg drücken",
+  "fr": "%s   actionner le soufflet",
+  "es": "%s   darle al fuelle",
+  "pt_BR": "%s   acionar o fole",
+  "zh_CN": "%s   拉风箱",
+  "ja": "%s   ふいごを動かす"
+ },
+ "The garden": {
+  "de": "Der Garten",
+  "fr": "Le jardin",
+  "es": "El jardín",
+  "pt_BR": "O jardim",
+  "zh_CN": "花园",
+  "ja": "庭"
+ },
+ "%s   turn the arms": {
+  "de": "%s   Wegweiser drehen",
+  "fr": "%s   tourner les flèches",
+  "es": "%s   girar las flechas",
+  "pt_BR": "%s   girar as setas",
+  "zh_CN": "%s   转动箭头",
+  "ja": "%s   矢印を回す"
+ },
+ "Both point to Cinder Gate.": {
+  "de": "Beide zeigen nach Schlackentor.",
+  "fr": "Les deux indiquent la Porte des Cendres.",
+  "es": "Las dos apuntan a Puerta de Ceniza.",
+  "pt_BR": "As duas apontam para Portão das Cinzas.",
+  "zh_CN": "两个箭头都指向煤渣门。",
+  "ja": "どっちもシンダーゲートを指してる。"
+ },
+ "%s   tap the rack": {
+  "de": "%s   Gestell anschlagen",
+  "fr": "%s   tapoter le portique",
+  "es": "%s   dar un toque al soporte",
+  "pt_BR": "%s   dar um toque no suporte",
+  "zh_CN": "%s   敲敲架子",
+  "ja": "%s   台をたたく"
+ },
+ "The crew missed the sound of the bars. They hung up pipes instead.": {
+  "de": "Den Robotern fehlte der Klang der Stäbe. Jetzt hängen hier Rohre.",
+  "fr": "Le son des barreaux manquait aux robots. Ils ont suspendu des tuyaux à la place.",
+  "es": "Los robots echaban de menos el sonido de los barrotes. Han colgado tubos en su lugar.",
+  "pt_BR": "Os robôs sentiram falta do som das barras. Penduraram canos no lugar.",
+  "zh_CN": "机器人想念铁条的声音，就挂了些管子上去。",
+  "ja": "鉄の棒の音が恋しくて、ロボットたちが代わりにパイプを下げたよ。"
+ },
+ "%s   ring the anvil": {
+  "de": "%s   Amboss anschlagen",
+  "fr": "%s   frapper l'enclume",
+  "es": "%s   golpear el yunque",
+  "pt_BR": "%s   bater na bigorna",
+  "zh_CN": "%s   敲铁砧",
+  "ja": "%s   金床をたたく"
+ },
+ "%s   shake the tree": {
+  "de": "%s   Baum schütteln",
+  "fr": "%s   secouer l'arbre",
+  "es": "%s   sacudir el árbol",
+  "pt_BR": "%s   sacudir a árvore",
+  "zh_CN": "%s   摇摇树",
+  "ja": "%s   木をゆする"
+ },
+ "%s   look closer": {
+  "de": "%s   genauer hinsehen",
+  "fr": "%s   regarder de plus près",
+  "es": "%s   mirar de cerca",
+  "pt_BR": "%s   olhar de perto",
+  "zh_CN": "%s   仔细看看",
+  "ja": "%s   よく見る"
+ },
+ "Those red dots are baskets of apples.": {
+  "de": "Die roten Punkte sind Apfelkörbe.",
+  "fr": "Les points rouges sont des paniers de pommes.",
+  "es": "Los puntos rojos son cestas de manzanas.",
+  "pt_BR": "Os pontos vermelhos são cestos de maçãs.",
+  "zh_CN": "那两个红点是两篮苹果。",
+  "ja": "あの赤い点は、りんごのかごだ。"
+ },
+ "%s   give it a spin": {
+  "de": "%s   anschubsen",
+  "fr": "%s   faire tourner",
+  "es": "%s   darle una vuelta",
+  "pt_BR": "%s   dar um giro",
+  "zh_CN": "%s   转一转",
+  "ja": "%s   回してみる"
+ },
+ "Round it goes. The little gate stays shut.": {
+  "de": "Sie dreht sich. Das kleine Tor bleibt zu.",
+  "fr": "Ça tourne. Le petit portail reste fermé.",
+  "es": "Da vueltas. La verja sigue cerrada.",
+  "pt_BR": "Ele gira. O portãozinho continua fechado.",
+  "zh_CN": "转起来了。小门还是关着的。",
+  "ja": "くるくる回るね。小さな門は閉じたままだ。"
+ },
+ "%s   tap the gate": {
+  "de": "%s   ans Tor klopfen",
+  "fr": "%s   frapper au portail",
+  "es": "%s   tocar la verja",
+  "pt_BR": "%s   bater no portão",
+  "zh_CN": "%s   敲敲门",
+  "ja": "%s   門をたたく"
+ },
+ "%s   swing the gate": {
+  "de": "%s   Tor schwingen lassen",
+  "fr": "%s   balancer le portail",
+  "es": "%s   balancear la verja",
+  "pt_BR": "%s   balançar o portão",
+  "zh_CN": "%s   推推门",
+  "ja": "%s   門を揺らす"
+ },
+ "Order 1": {
+  "de": "Auftrag 1",
+  "fr": "Commande 1",
+  "es": "Encargo 1",
+  "pt_BR": "Encomenda 1",
+  "zh_CN": "一号订单",
+  "ja": "注文第一号"
+ },
+ "Garden gate": {
+  "de": "Gartentor",
+  "fr": "Portail de jardin",
+  "es": "Verja de jardín",
+  "pt_BR": "Portão de jardim",
+  "zh_CN": "花园门",
+  "ja": "庭の門"
+ },
+ "%s   read the receipt": {
+  "de": "%s   Quittung lesen",
+  "fr": "%s   lire le reçu",
+  "es": "%s   leer el recibo",
+  "pt_BR": "%s   ler o recibo",
+  "zh_CN": "%s   读收据",
+  "ja": "%s   領収書を読む"
+ },
+ "One garden gate. Paid in full with two baskets of apples.": {
+  "de": "Ein Gartentor. Vollständig bezahlt mit zwei Körben Äpfeln.",
+  "fr": "Un portail de jardin. Payé en totalité avec deux paniers de pommes.",
+  "es": "Una verja de jardín. Pagada en su totalidad con dos cestas de manzanas.",
+  "pt_BR": "Um portão de jardim. Pago integralmente com dois cestos de maçãs.",
+  "zh_CN": "花园门一扇。已收两篮苹果，款项结清。",
+  "ja": "庭の門、一つ。りんご二かごにて代金受領。"
+ },
+ "%s   brush the blossom": {
+  "de": "%s   Blüten streifen",
+  "fr": "%s   effleurer les fleurs",
+  "es": "%s   rozar las flores",
+  "pt_BR": "%s   tocar nas flores",
+  "zh_CN": "%s   轻拂花朵",
+  "ja": "%s   花にそっと触れる"
+ },
+ "%s   ring for tea": {
+  "de": "%s   zum Tee läuten",
+  "fr": "%s   sonner l'heure du thé",
+  "es": "%s   llamar a tomar el té",
+  "pt_BR": "%s   tocar o sino para o chá",
+  "zh_CN": "%s   摇铃请大家喝茶",
+  "ja": "%s   お茶の鐘を鳴らす"
+ },
+ "%s   pass the yellow apple": {
+  "de": "%s   gelben Apfel weitergeben",
+  "fr": "%s   passer la pomme jaune",
+  "es": "%s   pasar la manzana amarilla",
+  "pt_BR": "%s   passar a maçã amarela",
+  "zh_CN": "%s   递黄苹果",
+  "ja": "%s   黄色いりんごを渡す"
+ }
+}

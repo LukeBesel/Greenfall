@@ -1,0 +1,1042 @@
+{
+ "Clean ice for Anvil": {
+  "de": "Klares Eis für Anvil",
+  "es": "Hielo limpio para Anvil",
+  "fr": "De la glace pure pour Anvil",
+  "ja": "Anvilにきれいな氷を",
+  "pt_BR": "Gelo limpo para Anvil",
+  "zh_CN": "送往 Anvil 的净冰"
+ },
+ "Someone keeps a row of flower pots at Slagback Quarry. The plants are dry, and all the water on Anvil is hot. Clean ice from Rime would give them a cold spring. Fly back and fetch some?": {
+  "de": "Jemand pflegt in der Schlackengrube eine Reihe Blumentöpfe. Die Pflanzen sind trocken, und alles Wasser auf Anvil ist heiß. Klares Eis von Rime gäbe ihnen eine kalte Quelle. Zurückfliegen und welches holen?",
+  "es": "Alguien cuida una fila de macetas en la Cantera de Escoria. Las plantas están secas, y toda el agua de Anvil está caliente. Con hielo limpio de Rime tendrían un manantial frío. ¿Volamos de vuelta a por un poco?",
+  "fr": "Quelqu'un entretient une rangée de pots de fleurs à la Carrière de Scories. Les plantes ont soif, et toute l'eau d'Anvil est chaude. La glace pure de Rime leur donnerait une source froide. On retourne en chercher ?",
+  "ja": "鉱さいの採石場で、誰かが植木鉢を一列に並べて育てている。植物は乾いているのに、Anvilの水はどれも熱い。Rimeのきれいな氷があれば、冷たい泉ができる。取りに戻る？",
+  "pt_BR": "Alguém cuida de uma fileira de vasos na Pedreira de Escória. As plantas estão secas, e toda a água de Anvil é quente. Gelo limpo de Rime daria a elas uma nascente fria. Voar de volta e buscar um pouco?",
+  "zh_CN": "有人在矿渣采石场照料着一排花盆。植物都干了，而 Anvil 上的水全是热的。Rime 的净冰能给它们一眼冷泉。飞回去取一些吗？"
+ },
+ "Fetch the ice": {
+  "de": "Eis holen",
+  "es": "Ir a por el hielo",
+  "fr": "Aller chercher la glace",
+  "ja": "氷を取りに行く",
+  "pt_BR": "Buscar o gelo",
+  "zh_CN": "去取冰"
+ },
+ "Not now": {
+  "de": "Jetzt nicht",
+  "es": "Ahora no",
+  "fr": "Pas maintenant",
+  "ja": "今はやめておく",
+  "pt_BR": "Agora não",
+  "zh_CN": "现在不去"
+ },
+ "Your robots over there are already filling boxes with snow.": {
+  "de": "Deine Roboter dort füllen schon Kisten mit Schnee.",
+  "es": "Tus robots de allí ya están llenando cajas de nieve.",
+  "fr": "Là-bas, tes robots remplissent déjà des caisses de neige.",
+  "ja": "向こうのロボットたちは、もう箱に雪を詰めているよ。",
+  "pt_BR": "Seus robôs de lá já estão enchendo caixas de neve.",
+  "zh_CN": "你在那边的机器人已经在往箱子里装雪了。"
+ },
+ "They are packing the boxes with snow, Lumi. Ice travels well that way.": {
+  "de": "Sie packen Schnee in die Kisten, Lumi. So reist Eis gut.",
+  "es": "Están llenando las cajas de nieve, Lumi. Así el hielo viaja bien.",
+  "fr": "Ils garnissent les caisses de neige, Lumi. La glace voyage bien comme ça.",
+  "ja": "箱に雪を詰めているよ、Lumi。こうすれば氷は無事に運べる。",
+  "pt_BR": "Eles estão forrando as caixas com neve, Lumi. Assim o gelo viaja bem.",
+  "zh_CN": "他们在往箱子里装雪，Lumi。这样冰就能好好上路。"
+ },
+ "Knock on a block before you take it. Clear ice rings.": {
+  "de": "Klopf an einen Block, bevor du ihn nimmst. Klares Eis klingt.",
+  "es": "Golpea un bloque antes de cogerlo. El hielo claro suena.",
+  "fr": "Toque un bloc avant de le prendre. La glace claire tinte.",
+  "ja": "持っていく前に、氷をたたいてみて。透きとおった氷は、よく響く。",
+  "pt_BR": "Bata num bloco antes de pegá-lo. Gelo claro soa como um sino.",
+  "zh_CN": "拿之前先敲一敲。清透的冰会响。"
+ },
+ "Fetch clean ice from Rime": {
+  "de": "Hol klares Eis von Rime",
+  "es": "Trae hielo limpio de Rime",
+  "fr": "Va chercher de la glace pure sur Rime",
+  "ja": "Rimeからきれいな氷を取ってこよう",
+  "pt_BR": "Busque gelo limpo em Rime",
+  "zh_CN": "去 Rime 取净冰"
+ },
+ "Knock on the ice: %d of 3": {
+  "de": "Klopf ans Eis: %d von 3",
+  "es": "Golpea el hielo: %d de 3",
+  "fr": "Toque la glace : %d sur 3",
+  "ja": "氷をたたこう：%d / 3",
+  "pt_BR": "Bata no gelo: %d de 3",
+  "zh_CN": "敲敲冰块：%d / 3"
+ },
+ "Clear ice rings, cloudy ice sounds dull. Take the ones you like best.": {
+  "de": "Klares Eis klingt, trübes klingt dumpf. Nimm die, die dir am besten gefallen.",
+  "es": "El hielo claro suena; el turbio hace un ruido sordo. Coge los que más te gusten.",
+  "fr": "La glace claire tinte, la trouble sonne sourd. Prends celles que tu préfères.",
+  "ja": "透きとおった氷はよく響き、白い氷は鈍い音がする。好きなものを選ぼう。",
+  "pt_BR": "Gelo claro soa como um sino, gelo turvo soa abafado. Pegue os que mais gostar.",
+  "zh_CN": "清透的冰会响，浑浊的冰声音发闷。挑你最喜欢的。"
+ },
+ "take the block": {
+  "de": "den Block nehmen",
+  "es": "coger el bloque",
+  "fr": "prendre le bloc",
+  "ja": "氷を持つ",
+  "pt_BR": "pegar o bloco",
+  "zh_CN": "拿起冰块"
+ },
+ "take the block. It rings clear": {
+  "de": "den Block nehmen. Er klingt klar",
+  "es": "coger el bloque. Suena claro",
+  "fr": "prendre le bloc. Il tinte clair",
+  "ja": "氷を持つ。澄んだ音がする",
+  "pt_BR": "pegar o bloco. O som é claro",
+  "zh_CN": "拿起冰块。声音清亮"
+ },
+ "take the block. It sounds dull": {
+  "de": "den Block nehmen. Er klingt dumpf",
+  "es": "coger el bloque. Suena sordo",
+  "fr": "prendre le bloc. Il sonne sourd",
+  "ja": "氷を持つ。鈍い音がする",
+  "pt_BR": "pegar o bloco. O som é abafado",
+  "zh_CN": "拿起冰块。声音发闷"
+ },
+ "Bring the ice to the rocket": {
+  "de": "Bring das Eis zur Rakete",
+  "es": "Lleva el hielo al cohete",
+  "fr": "Apporte la glace à la fusée",
+  "ja": "氷をロケットへ運ぼう",
+  "pt_BR": "Leve o gelo ao foguete",
+  "zh_CN": "把冰搬到火箭旁"
+ },
+ "The robots keep a box of snow free for it.": {
+  "de": "Die Roboter halten eine Kiste mit Schnee dafür frei.",
+  "es": "Los robots le guardan una caja con nieve.",
+  "fr": "Les robots lui gardent une caisse de neige.",
+  "ja": "ロボットたちが、雪の箱をひとつ空けてくれている。",
+  "pt_BR": "Os robôs guardam uma caixa de neve para ele.",
+  "zh_CN": "机器人给它留了一个装雪的箱子。"
+ },
+ "set the ice in the snow": {
+  "de": "das Eis in den Schnee legen",
+  "es": "poner el hielo en la nieve",
+  "fr": "poser la glace dans la neige",
+  "ja": "氷を雪の中に置く",
+  "pt_BR": "colocar o gelo na neve",
+  "zh_CN": "把冰放进雪里"
+ },
+ "All packed in snow. It will still be ice when we get there.": {
+  "de": "Alles in Schnee gepackt. Es ist noch Eis, wenn wir ankommen.",
+  "es": "Todo envuelto en nieve. Seguirá siendo hielo cuando lleguemos.",
+  "fr": "Tout est emballé dans la neige. Ce sera encore de la glace à l'arrivée.",
+  "ja": "全部、雪で包んだよ。着いたときも、まだ氷のままだ。",
+  "pt_BR": "Tudo embalado na neve. Ainda será gelo quando chegarmos.",
+  "zh_CN": "全用雪包好了。到那儿时它还会是冰。"
+ },
+ "Bring the ice to Anvil": {
+  "de": "Bring das Eis nach Anvil",
+  "es": "Lleva el hielo a Anvil",
+  "fr": "Apporte la glace sur Anvil",
+  "ja": "氷をAnvilへ運ぼう",
+  "pt_BR": "Leve o gelo para Anvil",
+  "zh_CN": "把冰送到 Anvil"
+ },
+ "Three blocks of ice are in the hold, packed in snow.": {
+  "de": "Drei Eisblöcke liegen im Laderaum, in Schnee gepackt.",
+  "es": "Hay tres bloques de hielo en la bodega, envueltos en nieve.",
+  "fr": "Trois blocs de glace sont dans la soute, emballés dans la neige.",
+  "ja": "雪で包んだ氷が3つ、貨物室に入っている。",
+  "pt_BR": "Três blocos de gelo estão no porão, embalados na neve.",
+  "zh_CN": "货舱里有三块用雪包好的冰。"
+ },
+ "Bring the ice to Slagback Quarry": {
+  "de": "Bring das Eis zur Schlackengrube",
+  "es": "Lleva el hielo a la Cantera de Escoria",
+  "fr": "Apporte la glace à la Carrière de Scories",
+  "ja": "氷を鉱さいの採石場へ運ぼう",
+  "pt_BR": "Leve o gelo à Pedreira de Escória",
+  "zh_CN": "把冰送到矿渣采石场"
+ },
+ "The flower pots stand there, below a dry stone basin.": {
+  "de": "Dort stehen die Blumentöpfe, unter einem trockenen Steinbecken.",
+  "es": "Allí están las macetas, bajo una pila de piedra seca.",
+  "fr": "Les pots de fleurs sont là-bas, sous un bassin de pierre à sec.",
+  "ja": "植木鉢はそこにある。乾いた石の水盤の下だ。",
+  "pt_BR": "Os vasos ficam lá, abaixo de uma bacia de pedra seca.",
+  "zh_CN": "花盆就在那里，在一个干涸的石盆下面。"
+ },
+ "The three blocks froze together on the way. It's one big one now.": {
+  "de": "Die drei Blöcke sind unterwegs zusammengefroren. Jetzt ist es ein großer.",
+  "es": "Los tres bloques se congelaron juntos por el camino. Ahora es uno grande.",
+  "fr": "Les trois blocs ont gelé ensemble en route. Il n'y en a plus qu'un gros.",
+  "ja": "3つの氷は、途中でくっついてしまった。今は大きなひとつだ。",
+  "pt_BR": "Os três blocos congelaram juntos no caminho. Agora é um só, bem grande.",
+  "zh_CN": "三块冰在路上冻到了一起，现在是一大块了。"
+ },
+ "Someone swept a path to the basin. Push the ice along it, Lumi.": {
+  "de": "Jemand hat einen Weg zum Becken gefegt. Schieb das Eis dort entlang, Lumi.",
+  "es": "Alguien ha barrido un camino hasta la pila. Empuja el hielo por él, Lumi.",
+  "fr": "Quelqu'un a balayé un chemin jusqu'au bassin. Pousse la glace dessus, Lumi.",
+  "ja": "誰かが水盤までの道を掃いておいてくれた。その道で氷を押していこう、Lumi。",
+  "pt_BR": "Alguém varreu um caminho até a bacia. Empurre o gelo por ele, Lumi.",
+  "zh_CN": "有人扫出了一条通往石盆的路。沿着它推冰吧，Lumi。"
+ },
+ "Push the ice to the stone basin": {
+  "de": "Schieb das Eis zum Steinbecken",
+  "es": "Empuja el hielo hasta la pila de piedra",
+  "fr": "Pousse la glace jusqu'au bassin de pierre",
+  "ja": "氷を石の水盤まで押そう",
+  "pt_BR": "Empurre o gelo até a bacia de pedra",
+  "zh_CN": "把冰推到石盆"
+ },
+ "Walk against it and it slides. Press E beside it to bring it back to the middle of the path.": {
+  "de": "Lauf dagegen, dann rutscht es. Drück daneben E, um es zurück in die Mitte des Weges zu holen.",
+  "es": "Camina contra él y se desliza. Pulsa E a su lado para devolverlo al centro del camino.",
+  "fr": "Avance contre elle et elle glisse. Appuie sur E à côté pour la ramener au milieu du chemin.",
+  "ja": "歩いて押すと滑る。そばでEを押すと、道の真ん中に戻る。",
+  "pt_BR": "Ande contra ele e ele desliza. Aperte E ao lado para trazê-lo de volta ao meio do caminho.",
+  "zh_CN": "走过去顶着它，它就会滑动。在旁边按 E 可以把它移回路中间。"
+ },
+ "slide the ice back to the middle": {
+  "de": "das Eis zurück in die Mitte schieben",
+  "es": "devolver el hielo al centro",
+  "fr": "ramener la glace au milieu",
+  "ja": "氷を真ん中に戻す",
+  "pt_BR": "trazer o gelo de volta ao meio",
+  "zh_CN": "把冰滑回中间"
+ },
+ "Watch the water find the pots": {
+  "de": "Sieh zu, wie das Wasser die Töpfe findet",
+  "es": "Mira cómo el agua llega a las macetas",
+  "fr": "Regarde l'eau trouver les pots",
+  "ja": "水が植木鉢に届くのを見よう",
+  "pt_BR": "Veja a água encontrar os vasos",
+  "zh_CN": "看水流向花盆"
+ },
+ "It runs down the channel, from one pot to the next.": {
+  "de": "Es läuft die Rinne hinab, von einem Topf zum nächsten.",
+  "es": "Baja por el canal, de una maceta a la siguiente.",
+  "fr": "Elle descend la rigole, d'un pot à l'autre.",
+  "ja": "溝を流れて、鉢から鉢へと進んでいく。",
+  "pt_BR": "Ela desce pelo canal, de um vaso ao outro.",
+  "zh_CN": "它顺着水槽流下，从一个花盆流到下一个。"
+ },
+ "Cold water, on Anvil. All the way from Rime.": {
+  "de": "Kaltes Wasser, auf Anvil. Den ganzen Weg von Rime.",
+  "es": "Agua fría, en Anvil. Desde Rime.",
+  "fr": "De l'eau froide, sur Anvil. Venue de Rime.",
+  "ja": "Anvilに、冷たい水。はるばるRimeから来たんだ。",
+  "pt_BR": "Água fria, em Anvil. Vinda lá de Rime.",
+  "zh_CN": "Anvil 上有了冷水。远道从 Rime 而来。"
+ },
+ "Look at the end of the row, Lumi. That pot wasn't there before.": {
+  "de": "Schau ans Ende der Reihe, Lumi. Der Topf stand vorhin nicht da.",
+  "es": "Mira al final de la fila, Lumi. Esa maceta no estaba antes.",
+  "fr": "Regarde au bout de la rangée, Lumi. Ce pot n'y était pas avant.",
+  "ja": "列の端を見て、Lumi。あの鉢、さっきはなかったよ。",
+  "pt_BR": "Olhe o fim da fileira, Lumi. Aquele vaso não estava ali antes.",
+  "zh_CN": "看那排的尽头，Lumi。那个花盆之前不在那里。"
+ },
+ "It's empty, and the paint on its number is still wet. Someone wants to plant one more.": {
+  "de": "Er ist leer, und die Farbe der Nummer ist noch feucht. Jemand will noch etwas pflanzen.",
+  "es": "Está vacía, y la pintura del número sigue fresca. Alguien quiere plantar una más.",
+  "fr": "Il est vide, et la peinture de son numéro est encore fraîche. Quelqu'un veut en planter une de plus.",
+  "ja": "空っぽで、番号のペンキはまだ乾いていない。誰かが、もうひとつ植えたいんだ。",
+  "pt_BR": "Está vazio, e a tinta do número ainda está fresca. Alguém quer plantar mais uma.",
+  "zh_CN": "它是空的，编号的油漆还没干。有人还想再种一株。"
+ },
+ "A cold spring runs at Slagback Quarry.": {
+  "de": "In der Schlackengrube fließt eine kalte Quelle.",
+  "es": "Un manantial frío corre en la Cantera de Escoria.",
+  "fr": "Une source froide coule à la Carrière de Scories.",
+  "ja": "鉱さいの採石場に、冷たい泉が流れている。",
+  "pt_BR": "Uma nascente fria corre na Pedreira de Escória.",
+  "zh_CN": "矿渣采石场流淌着一眼冷泉。"
+ },
+ "Trees for Ochre": {
+  "de": "Bäume für Ochre",
+  "es": "Árboles para Ochre",
+  "fr": "Des arbres pour Ochre",
+  "ja": "Ochreに木を",
+  "pt_BR": "Árvores para Ochre",
+  "zh_CN": "送往 Ochre 的树"
+ },
+ "The wind at Bench Cut never stops, and nothing green can stand up in it. Young trees could. They grow on Verdance, where you cleaned. Fly back and fetch some?": {
+  "de": "Der Wind am Stufenschnitt hört nie auf, und nichts Grünes hält ihm stand. Junge Bäume könnten es. Sie wachsen auf Verdance, wo du sauber gemacht hast. Zurückfliegen und welche holen?",
+  "es": "El viento de Corte en Terrazas nunca para, y nada verde lo resiste. Unos árboles jóvenes podrían. Crecen en Verdance, donde limpiaste. ¿Volamos de vuelta a por unos cuantos?",
+  "fr": "Le vent de La Taille en gradins ne s'arrête jamais, et rien de vert n'y tient debout. De jeunes arbres, si. Ils poussent sur Verdance, là où tu as nettoyé. On retourne en chercher ?",
+  "ja": "ベンチカットの風はやむことがなく、緑は何ひとつ立っていられない。若い木なら耐えられる。Verdanceの、きみがきれいにした土地に育っている。取りに戻る？",
+  "pt_BR": "O vento em Corte em degraus nunca para, e nada verde resiste a ele. Árvores jovens resistiriam. Elas crescem em Verdance, onde você limpou. Voar de volta e buscar algumas?",
+  "zh_CN": "台阶采面的风从不停歇，没有绿色植物能站得住。小树可以。它们长在 Verdance 上你清理过的地方。飞回去取一些吗？"
+ },
+ "Fetch the trees": {
+  "de": "Bäume holen",
+  "es": "Ir a por los árboles",
+  "fr": "Aller chercher les arbres",
+  "ja": "木を取りに行く",
+  "pt_BR": "Buscar as árvores",
+  "zh_CN": "去取小树"
+ },
+ "Your robots over there are already looking for boxes.": {
+  "de": "Deine Roboter dort suchen schon Kisten.",
+  "es": "Tus robots de allí ya están buscando cajas.",
+  "fr": "Là-bas, tes robots cherchent déjà des caisses.",
+  "ja": "向こうのロボットたちは、もう箱を探しているよ。",
+  "pt_BR": "Seus robôs de lá já estão procurando caixas.",
+  "zh_CN": "你在那边的机器人已经在找箱子了。"
+ },
+ "They started packing before I asked them, Lumi.": {
+  "de": "Sie haben angefangen zu packen, bevor ich sie gefragt habe, Lumi.",
+  "es": "Empezaron a empaquetar antes de que se lo pidiera, Lumi.",
+  "fr": "Ils ont commencé à emballer avant que je le demande, Lumi.",
+  "ja": "頼む前から荷造りを始めていたよ、Lumi。",
+  "pt_BR": "Eles começaram a embalar antes de eu pedir, Lumi.",
+  "zh_CN": "我还没开口，他们就开始打包了，Lumi。"
+ },
+ "They left the best three for you to choose.": {
+  "de": "Die besten drei darfst du selbst aussuchen.",
+  "es": "Los tres mejores te los dejan elegir a ti.",
+  "fr": "Ils te laissent choisir les trois plus beaux.",
+  "ja": "いちばんいい3本は、きみが選べるように残してある。",
+  "pt_BR": "Deixaram as três melhores para você escolher.",
+  "zh_CN": "最好的三棵留给你来挑。"
+ },
+ "Fetch trees from Verdance": {
+  "de": "Hol Bäume von Verdance",
+  "es": "Trae árboles de Verdance",
+  "fr": "Va chercher des arbres sur Verdance",
+  "ja": "Verdanceから木を取ってこよう",
+  "pt_BR": "Busque árvores em Verdance",
+  "zh_CN": "去 Verdance 取小树"
+ },
+ "Choose young trees: %d of 3": {
+  "de": "Such junge Bäume aus: %d von 3",
+  "es": "Elige árboles jóvenes: %d de 3",
+  "fr": "Choisis de jeunes arbres : %d sur 3",
+  "ja": "若い木を選ぼう：%d / 3",
+  "pt_BR": "Escolha árvores jovens: %d de 3",
+  "zh_CN": "挑选小树：%d / 3"
+ },
+ "They came up by themselves, on ground you cleaned.": {
+  "de": "Sie sind von selbst gewachsen, auf Boden, den du gesäubert hast.",
+  "es": "Brotaron solos, en el suelo que limpiaste.",
+  "fr": "Ils ont poussé tout seuls, sur le sol que tu as nettoyé.",
+  "ja": "きみがきれいにした土地に、自然に生えてきた。",
+  "pt_BR": "Nasceram sozinhas, no chão que você limpou.",
+  "zh_CN": "它们是自己长出来的，就在你清理过的土地上。"
+ },
+ "lift out the young tree": {
+  "de": "den jungen Baum ausheben",
+  "es": "sacar el árbol joven",
+  "fr": "déterrer le jeune arbre",
+  "ja": "若い木を持ち上げる",
+  "pt_BR": "tirar a árvore jovem",
+  "zh_CN": "取出小树"
+ },
+ "Bring the tree to the rocket": {
+  "de": "Bring den Baum zur Rakete",
+  "es": "Lleva el árbol al cohete",
+  "fr": "Apporte l'arbre à la fusée",
+  "ja": "木をロケットへ運ぼう",
+  "pt_BR": "Leve a árvore ao foguete",
+  "zh_CN": "把小树搬到火箭旁"
+ },
+ "The robots keep a box free for it.": {
+  "de": "Die Roboter halten eine Kiste dafür frei.",
+  "es": "Los robots le guardan una caja.",
+  "fr": "Les robots lui gardent une caisse.",
+  "ja": "ロボットたちが、箱をひとつ空けてくれている。",
+  "pt_BR": "Os robôs guardam uma caixa para ela.",
+  "zh_CN": "机器人给它留了一个箱子。"
+ },
+ "put the tree in its box": {
+  "de": "den Baum in seine Kiste stellen",
+  "es": "poner el árbol en su caja",
+  "fr": "mettre l'arbre dans sa caisse",
+  "ja": "木を箱に入れる",
+  "pt_BR": "pôr a árvore na caixa",
+  "zh_CN": "把小树放进箱子"
+ },
+ "All aboard. Six little trees and a lot of soil.": {
+  "de": "Alle an Bord. Sechs kleine Bäume und viel Erde.",
+  "es": "Todos a bordo. Seis arbolitos y mucha tierra.",
+  "fr": "Tout le monde à bord. Six petits arbres et beaucoup de terre.",
+  "ja": "みんな乗ったよ。小さな木が6本と、土がたっぷり。",
+  "pt_BR": "Todos a bordo. Seis arvorezinhas e muita terra.",
+  "zh_CN": "全上船了。六棵小树，还有好多土。"
+ },
+ "Bring the trees to Ochre": {
+  "de": "Bring die Bäume nach Ochre",
+  "es": "Lleva los árboles a Ochre",
+  "fr": "Apporte les arbres sur Ochre",
+  "ja": "木をOchreへ運ぼう",
+  "pt_BR": "Leve as árvores para Ochre",
+  "zh_CN": "把小树送到 Ochre"
+ },
+ "Six young trees are in the hold.": {
+  "de": "Sechs junge Bäume sind im Laderaum.",
+  "es": "Hay seis árboles jóvenes en la bodega.",
+  "fr": "Six jeunes arbres sont dans la soute.",
+  "ja": "若い木が6本、貨物室に入っている。",
+  "pt_BR": "Seis árvores jovens estão no porão.",
+  "zh_CN": "货舱里有六棵小树。"
+ },
+ "Bring the trees to Bench Cut": {
+  "de": "Bring die Bäume zum Stufenschnitt",
+  "es": "Lleva los árboles a Corte en Terrazas",
+  "fr": "Apporte les arbres à La Taille en gradins",
+  "ja": "木をベンチカットへ運ぼう",
+  "pt_BR": "Leve as árvores a Corte em degraus",
+  "zh_CN": "把小树送到台阶采面"
+ },
+ "The wind comes over the top bench there.": {
+  "de": "Dort kommt der Wind über die oberste Stufe.",
+  "es": "Allí el viento llega por encima de la terraza más alta.",
+  "fr": "Là-bas, le vent passe par-dessus le gradin du haut.",
+  "ja": "そこでは、いちばん上の段を越えて風が吹いてくる。",
+  "pt_BR": "Lá o vento vem por cima do degrau mais alto.",
+  "zh_CN": "那里的风从最高的台阶上刮过来。"
+ },
+ "Plant a windbreak: %d of 6": {
+  "de": "Pflanz einen Windschutz: %d von 6",
+  "es": "Planta un cortavientos: %d de 6",
+  "fr": "Plante un brise-vent : %d sur 6",
+  "ja": "風よけの木を植えよう：%d / 6",
+  "pt_BR": "Plante um quebra-vento: %d de 6",
+  "zh_CN": "种一排防风树：%d / 6"
+ },
+ "Side by side across the wind. Each tree takes some of it away.": {
+  "de": "Nebeneinander, quer zum Wind. Jeder Baum nimmt ihm etwas Kraft.",
+  "es": "Uno junto a otro, de cara al viento. Cada árbol le quita un poco de fuerza.",
+  "fr": "Côte à côte, en travers du vent. Chaque arbre en retient un peu.",
+  "ja": "風をさえぎるように、横に並べて。1本ごとに風が弱くなる。",
+  "pt_BR": "Lado a lado, contra o vento. Cada árvore tira um pouco da força dele.",
+  "zh_CN": "并排迎着风种。每棵树都会挡掉一些风。"
+ },
+ "plant it here": {
+  "de": "hier einpflanzen",
+  "es": "plantarlo aquí",
+  "fr": "le planter ici",
+  "ja": "ここに植える",
+  "pt_BR": "plantar aqui",
+  "zh_CN": "种在这里"
+ },
+ "Listen, Lumi. The wind stopped.": {
+  "de": "Hör mal, Lumi. Der Wind hat aufgehört.",
+  "es": "Escucha, Lumi. El viento ha parado.",
+  "fr": "Écoute, Lumi. Le vent s'est arrêté.",
+  "ja": "聞いて、Lumi。風がやんだよ。",
+  "pt_BR": "Escute, Lumi. O vento parou.",
+  "zh_CN": "听，Lumi。风停了。"
+ },
+ "Trees from Verdance, on Ochre. They will be taller than you by spring.": {
+  "de": "Bäume von Verdance, auf Ochre. Im Frühling sind sie größer als du.",
+  "es": "Árboles de Verdance, en Ochre. En primavera serán más altos que tú.",
+  "fr": "Des arbres de Verdance, sur Ochre. Au printemps, ils seront plus grands que toi.",
+  "ja": "Verdanceの木が、Ochreに。春には、きみより背が高くなるよ。",
+  "pt_BR": "Árvores de Verdance, em Ochre. Na primavera estarão mais altas que você.",
+  "zh_CN": "Verdance 的树，长在 Ochre 上。到春天，它们会比你还高。"
+ },
+ "Something can grow behind them now.": {
+  "de": "Hinter ihnen kann jetzt etwas wachsen.",
+  "es": "Ahora algo puede crecer tras ellos.",
+  "fr": "Quelque chose peut pousser derrière eux, maintenant.",
+  "ja": "これからは、木の陰で何かが育つ。",
+  "pt_BR": "Agora algo pode crescer atrás delas.",
+  "zh_CN": "现在，它们身后可以长出别的东西了。"
+ },
+ "The windbreak stands.": {
+  "de": "Der Windschutz steht.",
+  "es": "El cortavientos está en pie.",
+  "fr": "Le brise-vent est debout.",
+  "ja": "風よけの木がそろった。",
+  "pt_BR": "O quebra-vento está de pé.",
+  "zh_CN": "防风树种好了。"
+ },
+ "Kelp and moss for Rime": {
+  "de": "Tang und Moos für Rime",
+  "es": "Algas y musgo para Rime",
+  "fr": "Des algues et de la mousse pour Rime",
+  "ja": "Rimeに海藻とコケを",
+  "pt_BR": "Algas e musgo para Rime",
+  "zh_CN": "送往 Rime 的海藻和苔藓"
+ },
+ "Warm water runs under Thaw Springs, but nothing lives in it. On Tidewell kelp and moss came back where you cleaned. They like warm water. Fly back and fetch some?": {
+  "de": "Unter den Tauquellen fließt warmes Wasser, aber nichts lebt darin. Auf Tidewell sind Tang und Moos zurückgekommen, wo du sauber gemacht hast. Sie mögen warmes Wasser. Zurückfliegen und welche holen?",
+  "es": "Bajo los Manantiales del Deshielo corre agua templada, pero nada vive en ella. En Tidewell, las algas y el musgo volvieron donde limpiaste. Les gusta el agua templada. ¿Volamos de vuelta a por unos pocos?",
+  "fr": "De l'eau chaude coule sous les Sources du Dégel, mais rien n'y vit. Sur Tidewell, les algues et la mousse sont revenues là où tu as nettoyé. Elles aiment l'eau chaude. On retourne en chercher ?",
+  "ja": "雪解けの泉の下には温かい水が流れているのに、何もすんでいない。Tidewellでは、きみがきれいにした場所に海藻とコケが戻ってきた。どちらも温かい水が好きだ。取りに戻る？",
+  "pt_BR": "Água morna corre sob as Nascentes do Degelo, mas nada vive nela. Em Tidewell, algas e musgo voltaram onde você limpou. Eles gostam de água morna. Voar de volta e buscar um pouco?",
+  "zh_CN": "融雪泉下面流着温水，却没有任何生命。在 Tidewell，你清理过的地方又长出了海藻和苔藓。它们喜欢温水。飞回去取一些吗？"
+ },
+ "Fetch kelp and moss": {
+  "de": "Tang und Moos holen",
+  "es": "Ir a por algas y musgo",
+  "fr": "Aller chercher algues et mousse",
+  "ja": "海藻とコケを取りに行く",
+  "pt_BR": "Buscar algas e musgo",
+  "zh_CN": "去取海藻和苔藓"
+ },
+ "Your robots at Saltpan Landing are filling tubs with sea water.": {
+  "de": "Deine Roboter am Salinenlandeplatz füllen Wannen mit Meerwasser.",
+  "es": "Tus robots del Embarcadero de las Salinas están llenando cubas de agua de mar.",
+  "fr": "À l'Aire des Salines, tes robots remplissent des bacs d'eau de mer.",
+  "ja": "塩田の船着き場のロボットたちが、おけに海水をくんでいるよ。",
+  "pt_BR": "Seus robôs em Pouso das Salinas estão enchendo tinas com água do mar.",
+  "zh_CN": "盐田着陆场的机器人正在往桶里装海水。"
+ },
+ "They filled the tubs with sea water, Lumi. Kelp must stay wet.": {
+  "de": "Sie haben die Wannen mit Meerwasser gefüllt, Lumi. Tang muss nass bleiben.",
+  "es": "Han llenado las cubas de agua de mar, Lumi. Las algas no deben secarse.",
+  "fr": "Ils ont rempli les bacs d'eau de mer, Lumi. Les algues doivent rester mouillées.",
+  "ja": "おけに海水を入れてくれたよ、Lumi。海藻は乾かしちゃいけないからね。",
+  "pt_BR": "Eles encheram as tinas com água do mar, Lumi. As algas têm que ficar molhadas.",
+  "zh_CN": "他们把桶装满了海水，Lumi。海藻得一直湿着。"
+ },
+ "Look along the shore. Kelp stands in the shallows, moss sits on the wet stones.": {
+  "de": "Such am Ufer. Tang steht im flachen Wasser, Moos sitzt auf den nassen Steinen.",
+  "es": "Busca por la orilla. Las algas están en el agua poco profunda y el musgo, en las piedras mojadas.",
+  "fr": "Cherche le long du rivage. Les algues sont dans l'eau peu profonde, la mousse sur les pierres mouillées.",
+  "ja": "岸辺を探してみて。海藻は浅瀬に、コケはぬれた石の上にあるよ。",
+  "pt_BR": "Procure pela margem. As algas ficam no raso, o musgo nas pedras molhadas.",
+  "zh_CN": "沿着岸边找找。海藻长在浅水里，苔藓长在湿石头上。"
+ },
+ "Fetch kelp and moss from Tidewell": {
+  "de": "Hol Tang und Moos von Tidewell",
+  "es": "Trae algas y musgo de Tidewell",
+  "fr": "Va chercher des algues et de la mousse sur Tidewell",
+  "ja": "Tidewellから海藻とコケを取ってこよう",
+  "pt_BR": "Busque algas e musgo em Tidewell",
+  "zh_CN": "去 Tidewell 取海藻和苔藓"
+ },
+ "Choose kelp and moss: %d of 3": {
+  "de": "Such Tang und Moos aus: %d von 3",
+  "es": "Elige algas y musgo: %d de 3",
+  "fr": "Choisis algues et mousse : %d sur 3",
+  "ja": "海藻とコケを選ぼう：%d / 3",
+  "pt_BR": "Escolha algas e musgo: %d de 3",
+  "zh_CN": "挑选海藻和苔藓：%d / 3"
+ },
+ "Kelp stands in shallow water by the shore. Moss sits on wet stones. You can float out to the kelp.": {
+  "de": "Tang steht im flachen Wasser am Ufer. Moos sitzt auf nassen Steinen. Zum Tang kannst du hinüberschweben.",
+  "es": "Las algas están en agua poco profunda, junto a la orilla. El musgo, en piedras mojadas. Puedes ir flotando hasta las algas.",
+  "fr": "Les algues sont dans l'eau peu profonde du rivage. La mousse est sur les pierres mouillées. Tu peux flotter jusqu'aux algues.",
+  "ja": "海藻は岸辺の浅瀬に、コケはぬれた石の上にある。海藻のところへは浮かんで行ける。",
+  "pt_BR": "As algas ficam no raso, perto da margem. O musgo fica em pedras molhadas. Você pode flutuar até as algas.",
+  "zh_CN": "海藻长在岸边的浅水里，苔藓长在湿石头上。你可以浮过去取海藻。"
+ },
+ "lift it out": {
+  "de": "herausheben",
+  "es": "sacarlo",
+  "fr": "le sortir",
+  "ja": "持ち上げる",
+  "pt_BR": "tirar",
+  "zh_CN": "取出来"
+ },
+ "Bring it to a tub by the rocket": {
+  "de": "Bring es zu einer Wanne bei der Rakete",
+  "es": "Llévalo a una cuba junto al cohete",
+  "fr": "Apporte-le dans un bac près de la fusée",
+  "ja": "ロケットのそばのおけへ運ぼう",
+  "pt_BR": "Leve até uma tina perto do foguete",
+  "zh_CN": "把它放到火箭旁的桶里"
+ },
+ "The tubs hold sea water, so it stays wet on the way.": {
+  "de": "In den Wannen ist Meerwasser, so bleibt es unterwegs nass.",
+  "es": "Las cubas tienen agua de mar, así no se seca por el camino.",
+  "fr": "Les bacs contiennent de l'eau de mer : rien ne sèche en route.",
+  "ja": "おけには海水が入っているから、途中で乾かない。",
+  "pt_BR": "As tinas têm água do mar, assim nada seca no caminho.",
+  "zh_CN": "桶里有海水，路上不会干。"
+ },
+ "put it in the water": {
+  "de": "ins Wasser setzen",
+  "es": "ponerlo en el agua",
+  "fr": "le mettre dans l'eau",
+  "ja": "水に入れる",
+  "pt_BR": "pôr na água",
+  "zh_CN": "放进水里"
+ },
+ "All six tubs are full. Let's not spill any.": {
+  "de": "Alle sechs Wannen sind voll. Bloß nichts verschütten.",
+  "es": "Las seis cubas están llenas. Que no se derrame nada.",
+  "fr": "Les six bacs sont pleins. N'en renversons pas.",
+  "ja": "おけは6つともいっぱいだ。こぼさないように行こう。",
+  "pt_BR": "As seis tinas estão cheias. Vamos sem derramar.",
+  "zh_CN": "六个桶都满了。可别洒出来。"
+ },
+ "Bring the kelp and moss to Rime": {
+  "de": "Bring Tang und Moos nach Rime",
+  "es": "Lleva las algas y el musgo a Rime",
+  "fr": "Apporte les algues et la mousse sur Rime",
+  "ja": "海藻とコケをRimeへ運ぼう",
+  "pt_BR": "Leve as algas e o musgo para Rime",
+  "zh_CN": "把海藻和苔藓送到 Rime"
+ },
+ "Six tubs of sea water are in the hold.": {
+  "de": "Sechs Wannen Meerwasser stehen im Laderaum.",
+  "es": "Hay seis cubas de agua de mar en la bodega.",
+  "fr": "Six bacs d'eau de mer sont dans la soute.",
+  "ja": "海水のおけが6つ、貨物室に入っている。",
+  "pt_BR": "Seis tinas de água do mar estão no porão.",
+  "zh_CN": "货舱里有六桶海水。"
+ },
+ "Bring the tubs to Thaw Springs": {
+  "de": "Bring die Wannen zu den Tauquellen",
+  "es": "Lleva las cubas a los Manantiales del Deshielo",
+  "fr": "Apporte les bacs aux Sources du Dégel",
+  "ja": "おけを雪解けの泉へ運ぼう",
+  "pt_BR": "Leve as tinas às Nascentes do Degelo",
+  "zh_CN": "把桶送到融雪泉"
+ },
+ "There is an old stone pool there, frozen over.": {
+  "de": "Dort ist ein altes Steinbecken, ganz zugefroren.",
+  "es": "Allí hay un viejo estanque de piedra, helado.",
+  "fr": "Il y a là un vieux bassin de pierre, pris par la glace.",
+  "ja": "そこには、凍りついた古い石の池がある。",
+  "pt_BR": "Lá há um velho tanque de pedra, congelado.",
+  "zh_CN": "那里有一个古老的石池，已经冻住了。"
+ },
+ "Let warm water into the frozen pool": {
+  "de": "Leite warmes Wasser ins gefrorene Becken",
+  "es": "Lleva agua templada al estanque helado",
+  "fr": "Amène l'eau chaude au bassin gelé",
+  "ja": "凍った池に温かい水を引こう",
+  "pt_BR": "Leve água morna ao tanque congelado",
+  "zh_CN": "把温水引进冰封的石池"
+ },
+ "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong.": {
+  "de": "Die Rohrstücke zeigen in die falsche Richtung. Jeder Druck auf E dreht eines um ein Viertel. Die Markierung zeigt, wo das Wasser falsch läuft.",
+  "es": "Los tramos de tubería apuntan mal. Cada pulsación de E gira uno un cuarto de vuelta. El marcador muestra dónde se desvía el agua.",
+  "fr": "Les morceaux de tuyau sont mal tournés. Chaque appui sur E en tourne un d'un quart. Le repère montre où l'eau se perd.",
+  "ja": "パイプの向きがばらばらだ。Eを押すたびに4分の1回転する。水がそれる場所は目印でわかる。",
+  "pt_BR": "Os pedaços de cano apontam para o lado errado. Cada toque em E gira um deles um quarto de volta. O marcador mostra onde a água se desvia.",
+  "zh_CN": "管子的方向不对。每按一次 E 就转四分之一圈。标记会显示水在哪里流错了。"
+ },
+ "turn the pipe": {
+  "de": "das Rohr drehen",
+  "es": "girar la tubería",
+  "fr": "tourner le tuyau",
+  "ja": "パイプを回す",
+  "pt_BR": "girar o cano",
+  "zh_CN": "转动管子"
+ },
+ "Watch the ice melt": {
+  "de": "Sieh zu, wie das Eis schmilzt",
+  "es": "Mira cómo se derrite el hielo",
+  "fr": "Regarde la glace fondre",
+  "ja": "氷が解けるのを見よう",
+  "pt_BR": "Veja o gelo derreter",
+  "zh_CN": "看冰融化"
+ },
+ "The warm water is in. It melts the ice from the pipe outward.": {
+  "de": "Das warme Wasser ist drin. Es schmilzt das Eis vom Rohr aus.",
+  "es": "El agua templada ya ha entrado. Derrite el hielo desde la tubería.",
+  "fr": "L'eau chaude est là. Elle fait fondre la glace à partir du tuyau.",
+  "ja": "温かい水が入った。パイプのところから氷が解けていく。",
+  "pt_BR": "A água morna entrou. Ela derrete o gelo a partir do cano.",
+  "zh_CN": "温水进来了，冰从管口开始向外融化。"
+ },
+ "Look at the steam, Lumi. The whole pool is warm.": {
+  "de": "Sieh dir den Dampf an, Lumi. Das ganze Becken ist warm.",
+  "es": "Mira el vapor, Lumi. Todo el estanque está templado.",
+  "fr": "Regarde la vapeur, Lumi. Tout le bassin est chaud.",
+  "ja": "湯気を見て、Lumi。池がすっかり温かくなった。",
+  "pt_BR": "Olhe o vapor, Lumi. O tanque inteiro está morno.",
+  "zh_CN": "看那蒸汽，Lumi。整个池子都暖了。"
+ },
+ "Now the kelp and the moss can have it.": {
+  "de": "Jetzt gehört es dem Tang und dem Moos.",
+  "es": "Ahora es para las algas y el musgo.",
+  "fr": "Maintenant, il est aux algues et à la mousse.",
+  "ja": "さあ、海藻とコケのすみかにしよう。",
+  "pt_BR": "Agora ele é das algas e do musgo.",
+  "zh_CN": "现在它归海藻和苔藓了。"
+ },
+ "Let the plants go into the pool": {
+  "de": "Lass die Pflanzen ins Becken",
+  "es": "Suelta las plantas en el estanque",
+  "fr": "Mets les plantes à l'eau",
+  "ja": "植物を池に放そう",
+  "pt_BR": "Solte as plantas no tanque",
+  "zh_CN": "把植物放进池子"
+ },
+ "Stand at the pool's edge and press E.": {
+  "de": "Stell dich an den Beckenrand und drück E.",
+  "es": "Ponte en el borde del estanque y pulsa E.",
+  "fr": "Mets-toi au bord du bassin et appuie sur E.",
+  "ja": "池のふちに立ってEを押そう。",
+  "pt_BR": "Fique na beira do tanque e aperte E.",
+  "zh_CN": "站到池边，按 E。"
+ },
+ "let the plants go": {
+  "de": "die Pflanzen freilassen",
+  "es": "soltar las plantas",
+  "fr": "libérer les plantes",
+  "ja": "植物を放す",
+  "pt_BR": "soltar as plantas",
+  "zh_CN": "放开植物"
+ },
+ "There they go. All the way across.": {
+  "de": "Da schwimmen sie. Bis ganz hinüber.",
+  "es": "Allá van. Hasta el otro lado.",
+  "fr": "Les voilà parties. Jusqu'à l'autre bord.",
+  "ja": "ほら、広がっていく。向こう岸まで。",
+  "pt_BR": "Lá vão elas. Até o outro lado.",
+  "zh_CN": "它们去了，一直铺到对岸。"
+ },
+ "Kelp from Tidewell, under a sky full of ice.": {
+  "de": "Tang von Tidewell, unter einem Himmel voller Eis.",
+  "es": "Algas de Tidewell, bajo un cielo lleno de hielo.",
+  "fr": "Des algues de Tidewell, sous un ciel plein de glace.",
+  "ja": "氷だらけの空の下に、Tidewellの海藻。",
+  "pt_BR": "Algas de Tidewell, sob um céu cheio de gelo.",
+  "zh_CN": "Tidewell 的海藻，长在满是冰的天空下。"
+ },
+ "This pool won't freeze again. Something lives in it now.": {
+  "de": "Dieses Becken friert nicht mehr zu. Jetzt lebt etwas darin.",
+  "es": "Este estanque no volverá a helarse. Ahora hay vida en él.",
+  "fr": "Ce bassin ne gèlera plus. Quelque chose y vit, maintenant.",
+  "ja": "この池は、もう凍らない。今は命がすんでいるから。",
+  "pt_BR": "Este tanque não vai congelar de novo. Agora algo vive nele.",
+  "zh_CN": "这池水不会再结冰了。现在里面有了生命。"
+ },
+ "The green pool stays warm.": {
+  "de": "Das grüne Becken bleibt warm.",
+  "es": "El estanque verde sigue templado.",
+  "fr": "Le bassin vert reste chaud.",
+  "ja": "緑の池は温かいままだ。",
+  "pt_BR": "O tanque verde continua morno.",
+  "zh_CN": "绿色的池子一直是暖的。"
+ },
+ "A lens for the Pan Light": {
+  "de": "Eine Linse für das Salinenlicht",
+  "es": "Una lente para la Luz de las salinas",
+  "fr": "Une lentille pour le Feu des salines",
+  "ja": "塩田の灯りにレンズを",
+  "pt_BR": "Uma lente para a Luz das salinas",
+  "zh_CN": "给盐田灯的透镜"
+ },
+ "The Pan Light still has its lamp, but its lens is gone, so the light goes nowhere. On Ochre, lightning melted the sand into glass. Fly back and fetch some?": {
+  "de": "Das Salinenlicht hat noch seine Lampe, aber die Linse fehlt, also reicht das Licht nirgendwohin. Auf Ochre haben Blitze den Sand zu Glas geschmolzen. Zurückfliegen und welches holen?",
+  "es": "La Luz de las salinas conserva su lámpara, pero le falta la lente, así que la luz no llega a ninguna parte. En Ochre, los rayos fundieron la arena en vidrio. ¿Volamos de vuelta a por un poco?",
+  "fr": "Le Feu des salines a encore sa lampe, mais plus sa lentille : sa lumière ne va nulle part. Sur Ochre, la foudre a fondu le sable en verre. On retourne en chercher ?",
+  "ja": "塩田の灯りにはまだランプがあるけれど、レンズがなくて、光がどこにも届かない。Ochreでは、雷が砂を溶かしてガラスにした。取りに戻る？",
+  "pt_BR": "A Luz das salinas ainda tem a lâmpada, mas a lente sumiu, e a luz não chega a lugar nenhum. Em Ochre, raios derreteram a areia em vidro. Voar de volta e buscar um pouco?",
+  "zh_CN": "盐田灯的灯还在，但透镜没了，光照不到任何地方。在 Ochre，闪电把沙子熔成了玻璃。飞回去取一些吗？"
+ },
+ "Fetch the glass": {
+  "de": "Glas holen",
+  "es": "Ir a por el vidrio",
+  "fr": "Aller chercher le verre",
+  "ja": "ガラスを取りに行く",
+  "pt_BR": "Buscar o vidro",
+  "zh_CN": "去取玻璃"
+ },
+ "Your robots over there are already packing straw.": {
+  "de": "Deine Roboter dort packen schon Stroh ein.",
+  "es": "Tus robots de allí ya están preparando paja.",
+  "fr": "Là-bas, tes robots emballent déjà de la paille.",
+  "ja": "向こうのロボットたちは、もうわらを詰めているよ。",
+  "pt_BR": "Seus robôs de lá já estão juntando palha.",
+  "zh_CN": "你在那边的机器人已经在装稻草了。"
+ },
+ "They have the boxes and the straw ready, Lumi. Now they need the glass.": {
+  "de": "Kisten und Stroh stehen bereit, Lumi. Jetzt fehlt nur noch das Glas.",
+  "es": "Ya tienen listas las cajas y la paja, Lumi. Ahora falta el vidrio.",
+  "fr": "Les caisses et la paille sont prêtes, Lumi. Il ne manque que le verre.",
+  "ja": "箱とわらの用意はできているよ、Lumi。あとはガラスだけだ。",
+  "pt_BR": "As caixas e a palha estão prontas, Lumi. Agora falta o vidro.",
+  "zh_CN": "箱子和稻草都准备好了，Lumi。就差玻璃了。"
+ },
+ "Hold each piece up to the light. A clear one throws a bright patch on the ground.": {
+  "de": "Halt jedes Stück ins Licht. Ein klares wirft einen hellen Fleck auf den Boden.",
+  "es": "Pon cada pieza a contraluz. Una clara proyecta una mancha brillante en el suelo.",
+  "fr": "Lève chaque morceau vers la lumière. Un morceau clair fait une tache brillante au sol.",
+  "ja": "ひとつずつ光にかざしてみて。透きとおったものは、地面に明るい光を落とす。",
+  "pt_BR": "Erga cada pedaço contra a luz. Um pedaço claro faz uma mancha brilhante no chão.",
+  "zh_CN": "把每一块都举到光下。清透的会在地上投下一片亮光。"
+ },
+ "Fetch glass from Ochre": {
+  "de": "Hol Glas von Ochre",
+  "es": "Trae vidrio de Ochre",
+  "fr": "Va chercher du verre sur Ochre",
+  "ja": "Ochreからガラスを取ってこよう",
+  "pt_BR": "Busque vidro em Ochre",
+  "zh_CN": "去 Ochre 取玻璃"
+ },
+ "Choose pieces of glass: %d of 3": {
+  "de": "Such Glasstücke aus: %d von 3",
+  "es": "Elige trozos de vidrio: %d de 3",
+  "fr": "Choisis des morceaux de verre : %d sur 3",
+  "ja": "ガラスを選ぼう：%d / 3",
+  "pt_BR": "Escolha pedaços de vidro: %d de 3",
+  "zh_CN": "挑选玻璃块：%d / 3"
+ },
+ "Lightning made them, and your cleaning uncovered them.": {
+  "de": "Blitze haben sie gemacht, und dein Aufräumen hat sie freigelegt.",
+  "es": "Los hicieron los rayos, y tu limpieza los sacó a la luz.",
+  "fr": "La foudre les a faits, et ton nettoyage les a dégagés.",
+  "ja": "雷がつくり、きみの掃除で姿を現した。",
+  "pt_BR": "Os raios os fizeram, e a sua limpeza os revelou.",
+  "zh_CN": "它们由闪电造就，因你的清理而露了出来。"
+ },
+ "hold the glass up to the light": {
+  "de": "das Glas ins Licht halten",
+  "es": "poner el vidrio a contraluz",
+  "fr": "lever le verre vers la lumière",
+  "ja": "ガラスを光にかざす",
+  "pt_BR": "erguer o vidro contra a luz",
+  "zh_CN": "把玻璃举到光下"
+ },
+ "Bring the glass to the rocket": {
+  "de": "Bring das Glas zur Rakete",
+  "es": "Lleva el vidrio al cohete",
+  "fr": "Apporte le verre à la fusée",
+  "ja": "ガラスをロケットへ運ぼう",
+  "pt_BR": "Leve o vidro ao foguete",
+  "zh_CN": "把玻璃搬到火箭旁"
+ },
+ "The robots keep a box of straw free for it.": {
+  "de": "Die Roboter halten eine Kiste mit Stroh dafür frei.",
+  "es": "Los robots le guardan una caja con paja.",
+  "fr": "Les robots lui gardent une caisse de paille.",
+  "ja": "ロボットたちが、わらの箱をひとつ空けてくれている。",
+  "pt_BR": "Os robôs guardam uma caixa de palha para ele.",
+  "zh_CN": "机器人给它留了一个铺着稻草的箱子。"
+ },
+ "Clear glass: there is a bright patch on the ground.": {
+  "de": "Klares Glas: Auf dem Boden ist ein heller Fleck.",
+  "es": "Vidrio claro: hay una mancha brillante en el suelo.",
+  "fr": "Verre clair : il y a une tache brillante au sol.",
+  "ja": "透きとおったガラスだ。地面に明るい光が落ちている。",
+  "pt_BR": "Vidro claro: há uma mancha brilhante no chão.",
+  "zh_CN": "清透的玻璃：地上有一片亮光。"
+ },
+ "This piece is cloudy": {
+  "de": "Dieses Stück ist trüb",
+  "es": "Este trozo está turbio",
+  "fr": "Ce morceau est trouble",
+  "ja": "このガラスはくもっている",
+  "pt_BR": "Este pedaço é turvo",
+  "zh_CN": "这块是浑浊的"
+ },
+ "Hardly any light comes through. Put it down with E, or bring it: it makes a softer light.": {
+  "de": "Es kommt kaum Licht durch. Leg es mit E ab oder nimm es mit: Es macht ein weicheres Licht.",
+  "es": "Apenas pasa luz. Déjalo con E o llévalo: da una luz más suave.",
+  "fr": "La lumière passe à peine. Pose-le avec E, ou emporte-le : il donne une lumière plus douce.",
+  "ja": "光がほとんど通らない。Eで置くか、そのまま運ぼう。やわらかい光になる。",
+  "pt_BR": "Quase não passa luz. Solte com E ou leve assim mesmo: ele dá uma luz mais suave.",
+  "zh_CN": "几乎不透光。按 E 放下，或者带上它：它的光更柔和。"
+ },
+ "put the glass down": {
+  "de": "das Glas ablegen",
+  "es": "dejar el vidrio",
+  "fr": "poser le verre",
+  "ja": "ガラスを置く",
+  "pt_BR": "soltar o vidro",
+  "zh_CN": "放下玻璃"
+ },
+ "lay the glass in the straw": {
+  "de": "das Glas ins Stroh legen",
+  "es": "poner el vidrio en la paja",
+  "fr": "coucher le verre dans la paille",
+  "ja": "ガラスをわらの中に置く",
+  "pt_BR": "deitar o vidro na palha",
+  "zh_CN": "把玻璃放进稻草里"
+ },
+ "All three are lying soft. The robots will polish them on the way, and they put in an old mirror as well.": {
+  "de": "Alle drei liegen weich. Die Roboter polieren sie unterwegs, und einen alten Spiegel haben sie auch dazugelegt.",
+  "es": "Los tres van bien mullidos. Los robots los pulirán por el camino, y también han metido un viejo espejo.",
+  "fr": "Les trois sont bien au doux. Les robots les poliront en route, et ils ont ajouté un vieux miroir.",
+  "ja": "3つともふかふかのわらの中だ。途中でロボットたちが磨いてくれる。古い鏡も入れてくれたよ。",
+  "pt_BR": "Os três estão bem acomodados. Os robôs vão poli-los no caminho, e também puseram um espelho velho.",
+  "zh_CN": "三块都软软地躺好了。机器人会在路上打磨它们，还放进了一面旧镜子。"
+ },
+ "Bring the glass to Tidewell": {
+  "de": "Bring das Glas nach Tidewell",
+  "es": "Lleva el vidrio a Tidewell",
+  "fr": "Apporte le verre sur Tidewell",
+  "ja": "ガラスをTidewellへ運ぼう",
+  "pt_BR": "Leve o vidro para Tidewell",
+  "zh_CN": "把玻璃送到 Tidewell"
+ },
+ "Three pieces of glass and a mirror are in the hold.": {
+  "de": "Drei Glasstücke und ein Spiegel sind im Laderaum.",
+  "es": "Hay tres trozos de vidrio y un espejo en la bodega.",
+  "fr": "Trois morceaux de verre et un miroir sont dans la soute.",
+  "ja": "ガラス3つと鏡が、貨物室に入っている。",
+  "pt_BR": "Três pedaços de vidro e um espelho estão no porão.",
+  "zh_CN": "货舱里有三块玻璃和一面镜子。"
+ },
+ "Bring the glass to Saltpan Landing": {
+  "de": "Bring das Glas zum Salinenlandeplatz",
+  "es": "Lleva el vidrio al Embarcadero de las Salinas",
+  "fr": "Apporte le verre à l'Aire des Salines",
+  "ja": "ガラスを塩田の船着き場へ運ぼう",
+  "pt_BR": "Leve o vidro a Pouso das Salinas",
+  "zh_CN": "把玻璃送到盐田着陆场"
+ },
+ "The Pan Light stands there, by the yard.": {
+  "de": "Dort steht das Salinenlicht, gleich beim Hof.",
+  "es": "Allí está la Luz de las salinas, junto al patio.",
+  "fr": "Le Feu des salines est là-bas, près de la cour.",
+  "ja": "塩田の灯りは、そこの作業場のそばに立っている。",
+  "pt_BR": "A Luz das salinas fica lá, perto do pátio.",
+  "zh_CN": "盐田灯就在那里，在场院旁边。"
+ },
+ "Take the glass out of the rocket": {
+  "de": "Hol das Glas aus der Rakete",
+  "es": "Saca el vidrio del cohete",
+  "fr": "Sors le verre de la fusée",
+  "ja": "ロケットからガラスを降ろそう",
+  "pt_BR": "Tire o vidro do foguete",
+  "zh_CN": "把玻璃从火箭里取出来"
+ },
+ "The box stands beside the landing pad.": {
+  "de": "Die Kiste steht neben dem Landeplatz.",
+  "es": "La caja está junto a la plataforma.",
+  "fr": "La caisse est à côté de l'aire d'atterrissage.",
+  "ja": "箱は着陸パッドの横にある。",
+  "pt_BR": "A caixa está ao lado da plataforma.",
+  "zh_CN": "箱子就在停机坪旁边。"
+ },
+ "take the box of glass": {
+  "de": "die Kiste mit dem Glas nehmen",
+  "es": "coger la caja de vidrio",
+  "fr": "prendre la caisse de verre",
+  "ja": "ガラスの箱を持つ",
+  "pt_BR": "pegar a caixa de vidro",
+  "zh_CN": "拿起装玻璃的箱子"
+ },
+ "Bring the glass to the Pan Light": {
+  "de": "Bring das Glas zum Salinenlicht",
+  "es": "Lleva el vidrio a la Luz de las salinas",
+  "fr": "Apporte le verre au Feu des salines",
+  "ja": "ガラスを塩田の灯りへ運ぼう",
+  "pt_BR": "Leve o vidro à Luz das salinas",
+  "zh_CN": "把玻璃送到盐田灯"
+ },
+ "It goes in the empty ring at the top.": {
+  "de": "Es gehört in den leeren Ring ganz oben.",
+  "es": "Va en el aro vacío de arriba.",
+  "fr": "Il va dans l'anneau vide, tout en haut.",
+  "ja": "てっぺんの空の輪にはめる。",
+  "pt_BR": "Vai no aro vazio lá no alto.",
+  "zh_CN": "它要装进顶上的空环里。"
+ },
+ "send the glass up": {
+  "de": "das Glas hinaufschicken",
+  "es": "subir el vidrio",
+  "fr": "envoyer le verre en haut",
+  "ja": "ガラスを上げる",
+  "pt_BR": "mandar o vidro para cima",
+  "zh_CN": "把玻璃送上去"
+ },
+ "It fits. And here comes the evening, just in time.": {
+  "de": "Es passt. Und da kommt der Abend, gerade rechtzeitig.",
+  "es": "Encaja. Y ahí llega la noche, justo a tiempo.",
+  "fr": "Il s'ajuste. Et voilà le soir, juste à temps.",
+  "ja": "ぴったりだ。ちょうど日が暮れてきた。",
+  "pt_BR": "Encaixou. E lá vem a noite, bem na hora.",
+  "zh_CN": "正合适。夜晚也来得正好。"
+ },
+ "The crank is behind the light, on the side of the water.": {
+  "de": "Die Kurbel ist hinter dem Licht, auf der Wasserseite.",
+  "es": "La manivela está detrás de la luz, del lado del agua.",
+  "fr": "La manivelle est derrière le feu, du côté de l'eau.",
+  "ja": "クランクは灯りの裏、水辺の側にあるよ。",
+  "pt_BR": "A manivela fica atrás da luz, do lado da água.",
+  "zh_CN": "曲柄在灯的后面，靠水的一侧。"
+ },
+ "Go to the crank behind the Pan Light": {
+  "de": "Geh zur Kurbel hinter dem Salinenlicht",
+  "es": "Ve a la manivela tras la Luz de las salinas",
+  "fr": "Va à la manivelle derrière le Feu des salines",
+  "ja": "塩田の灯りの裏のクランクへ行こう",
+  "pt_BR": "Vá até a manivela atrás da Luz das salinas",
+  "zh_CN": "去盐田灯后面的曲柄"
+ },
+ "It turns the lens.": {
+  "de": "Sie dreht die Linse.",
+  "es": "Hace girar la lente.",
+  "fr": "Elle fait tourner la lentille.",
+  "ja": "レンズを回すためのものだ。",
+  "pt_BR": "Ela gira a lente.",
+  "zh_CN": "它能转动透镜。"
+ },
+ "hold to turn the light": {
+  "de": "halten, um das Licht zu drehen",
+  "es": "mantener para girar la luz",
+  "fr": "maintenir pour tourner la lumière",
+  "ja": "長押しで光を回す",
+  "pt_BR": "segurar para girar a luz",
+  "zh_CN": "按住转动灯光"
+ },
+ "Shine the light on the buoy": {
+  "de": "Leuchte die Boje an",
+  "es": "Ilumina la boya",
+  "fr": "Éclaire la bouée",
+  "ja": "ブイを照らそう",
+  "pt_BR": "Ilumine a boia",
+  "zh_CN": "照亮浮标"
+ },
+ "Shine the light on the rock": {
+  "de": "Leuchte den Felsen an",
+  "es": "Ilumina la roca",
+  "fr": "Éclaire le rocher",
+  "ja": "岩を照らそう",
+  "pt_BR": "Ilumine a rocha",
+  "zh_CN": "照亮礁石"
+ },
+ "Shine the light on the old boat": {
+  "de": "Leuchte das alte Boot an",
+  "es": "Ilumina la vieja barca",
+  "fr": "Éclaire le vieux bateau",
+  "ja": "古いボートを照らそう",
+  "pt_BR": "Ilumine o velho barco",
+  "zh_CN": "照亮旧船"
+ },
+ "Walk round the crank, or hold E. Let the light rest there. %d of 3 have answered.": {
+  "de": "Geh um die Kurbel herum oder halt E. Lass das Licht dort ruhen. %d von 3 haben geantwortet.",
+  "es": "Camina alrededor de la manivela o mantén E. Deja la luz quieta allí. Han respondido %d de 3.",
+  "fr": "Tourne autour de la manivelle, ou maintiens E. Laisse la lumière s'y poser. %d sur 3 ont répondu.",
+  "ja": "クランクのまわりを歩くか、Eを長押し。光をそこで止めよう。応えたのは%d / 3。",
+  "pt_BR": "Ande em volta da manivela ou segure E. Deixe a luz parada ali. %d de 3 responderam.",
+  "zh_CN": "绕着曲柄走，或按住 E。让光停在那里。已有 %d / 3 回应。"
+ },
+ "Look at that, Lumi. They were all still there, waiting for a light.": {
+  "de": "Sieh dir das an, Lumi. Sie waren alle noch da und haben auf ein Licht gewartet.",
+  "es": "Mira eso, Lumi. Todos seguían ahí, esperando una luz.",
+  "fr": "Regarde ça, Lumi. Ils étaient tous encore là, à attendre une lumière.",
+  "ja": "見て、Lumi。みんなまだそこにいて、光を待っていたんだ。",
+  "pt_BR": "Olhe só, Lumi. Todos ainda estavam lá, esperando uma luz.",
+  "zh_CN": "你看，Lumi。它们都还在那儿，等着一束光。"
+ },
+ "It will go round by itself, every night.": {
+  "de": "Es dreht sich jetzt von selbst, jede Nacht.",
+  "es": "Girará sola, cada noche.",
+  "fr": "Elle tournera toute seule, chaque nuit.",
+  "ja": "これからは毎晩、ひとりでに回るよ。",
+  "pt_BR": "Ela vai girar sozinha, toda noite.",
+  "zh_CN": "它会自己转，每天晚上。"
+ },
+ "Glass from Ochre. Whoever is out there can find the way home now.": {
+  "de": "Glas von Ochre. Wer auch immer da draußen ist, findet jetzt nach Hause.",
+  "es": "Vidrio de Ochre. Quien esté ahí fuera ya puede encontrar el camino a casa.",
+  "fr": "Du verre d'Ochre. Ceux qui sont là-bas peuvent retrouver le chemin, maintenant.",
+  "ja": "Ochreのガラスだ。海の向こうの誰かも、もう帰り道がわかる。",
+  "pt_BR": "Vidro de Ochre. Quem estiver lá fora já pode achar o caminho de casa.",
+  "zh_CN": "Ochre 的玻璃。外面的人，现在能找到回家的路了。"
+ },
+ "The Pan Light shines over the water.": {
+  "de": "Das Salinenlicht scheint über das Wasser.",
+  "es": "La Luz de las salinas brilla sobre el agua.",
+  "fr": "Le Feu des salines brille sur l'eau.",
+  "ja": "塩田の灯りが水面を照らしている。",
+  "pt_BR": "A Luz das salinas brilha sobre a água.",
+  "zh_CN": "盐田灯照亮了水面。"
+ }
+}

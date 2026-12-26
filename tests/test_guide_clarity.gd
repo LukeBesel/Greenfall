@@ -555,6 +555,69 @@ func test_full_chest_text_floats_once() -> void:
 	assert_true(o._float_full(at, "Your chest is full."))
 
 
+func test_full_chest_words_stop_once_bales_are_known() -> void:
+	var o: Objectives = _objectives(_world(), [])
+	var at := Node3D.new()
+	add_child_autofree(at)
+	var was: Variant = GameState.stats.get("cubes_made", 0)
+	GameState.stats["cubes_made"] = Objectives.BALES_LEARNT - 1
+	o._full_cue(at, "Your chest is full.", true)
+	assert_eq(o.full_floats, 1)
+	GameState.stats["cubes_made"] = Objectives.BALES_LEARNT
+	o._full_float_t = 0.0
+	o._full_cue(at, "Your chest is full.", true)
+	assert_eq(o.full_floats, 1, "no more words")
+	assert_gt(o._full_float_t, 0.0, "the sound keeps its gap")
+	o._full_float_t = 0.0
+	o._full_cue(at, "Your chest is full. Bring it to the bin.", false)
+	assert_eq(o.full_floats, 2, "where the bale key does not help, the words stay")
+	GameState.stats["cubes_made"] = was
+
+
+## Lines floated since index `i0` of the pool.
+func _floated(i0: int) -> int:
+	return wrapi(Vfx._text_idx - i0, 0, Vfx._texts.size())
+
+
+func _line_gone() -> void:
+	var until: int = Time.get_ticks_msec() + int(Vfx.LINE_S * 1000.0) + 200
+	while Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+
+
+func test_full_chest_text_and_the_scoop_hint_take_turns() -> void:
+	var saved := GameState.upgrades
+	var hint_t := Pace._hint_t
+	GameState.upgrades = {Pace.UP_BALER: 1}
+	var w: World = _world()
+	var lumi := Lumi.new()
+	w.add_child(lumi)
+	w.patch = lumi
+	lumi.compartment.fill = lumi.capacity()
+	var o: Objectives = _objectives(w, [])
+	Pace._hint_t = -5000
+	assert_true(Pace.press_ready(lumi, null), "the scoop has its own line for a full chest")
+	var i0: int = Vfx._text_idx
+	o._bale_reminder(0.1)
+	var hinted: bool = Pace.press_hint(lumi, null)  # the same frame
+	assert_eq(_floated(i0), 1, "both true at once: one line over Lumi")
+	assert_eq(o.full_floats, 1)
+	assert_false(hinted)
+	await _line_gone()
+	assert_true(Pace.press_hint(lumi, null), "the scoop's hint comes once the line is gone")
+	assert_eq(_floated(i0), 2)
+	o._full_float_t = 0.0
+	o._bale_nag_t = 0.0
+	o._bale_reminder(0.1)
+	assert_eq(_floated(i0), 2, "the other way round: the reminder waits for the hint")
+	await _line_gone()
+	o._bale_nag_t = 0.0
+	o._bale_reminder(0.1)
+	assert_eq(_floated(i0), 3, "and comes back later")
+	Pace._hint_t = hint_t
+	GameState.upgrades = saved
+
+
 # --- A4: a far base's wake ---------------------------------------------------------------------------
 
 func test_wake_is_one_line_and_one_sound() -> void:
@@ -805,6 +868,40 @@ class Lumi extends Patch:
 		pass
 	func _physics_process(_d: float) -> void:
 		pass
+
+
+## The scripted player, 25 Dec 2026: a heavy piece on the way kept the bin silent for five seconds.
+func test_the_buzz_of_a_heavy_piece_does_not_hold_back_the_line_at_the_bin() -> void:
+	var saved := GameState.upgrades
+	var was: Array = [Pace._hint_t, Pace._buzz_t, Pace.heavy_at, Pace.heavy_need, Pace.heavy_hex, JunkCube.planet_radius]
+	GameState.upgrades = {Pace.UP_BALER: 1}
+	JunkCube.planet_radius = 0.0
+	var field := HexField.new(3, 3.2, 99)
+	field.generate(Economy.junk_ids.map(func(id: String) -> Variant: return Economy.junk_types[id]))
+	field.piece_size.resize(field.piece_count())
+	field.piece_size.fill(Pace.SIZE_LARGE)
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	lumi.position = Vector3(0, 10, 0)
+	lumi.compartment.fill = lumi.capacity() * 0.7
+	Pace._hint_t = -5000
+	Pace._buzz_t = -5000
+	Pace.heavy_hint(lumi, field, field.piece_pos[0] + Vector3(0, 0, 1), Vector3.FORWARD, 3.0, 3.0)
+	var buzzed: int = Pace._buzz_t
+	assert_gt(buzzed, -5000, "it is too heavy")
+	var i0: int = Vfx._text_idx
+	Pace.bin_refused_hint(lumi, lumi.global_position)
+	assert_eq(_floated(i0), 1, "the bin says at once what to do")
+	Pace._buzz_t = -5000
+	Pace.heavy_hint(lumi, field, field.piece_pos[0] + Vector3(0, 0, 1), Vector3.FORWARD, 3.0, 3.0)
+	assert_eq(Pace._buzz_t, -5000, "and no buzz right after a line")
+	GameState.upgrades = saved
+	Pace._hint_t = was[0]
+	Pace._buzz_t = was[1]
+	Pace.heavy_at = was[2]
+	Pace.heavy_need = was[3]
+	Pace.heavy_hex = was[4]
+	JunkCube.planet_radius = was[5]
 
 
 func test_new_stack_slot_is_optional_and_keeps_the_scale_marked() -> void:

@@ -1,0 +1,50 @@
+{
+  "Shore full. Take a bale to the scale.": {
+    "de": "Ufer voll. Trag einen Ballen zur Waage.",
+    "es": "Orilla llena. Lleva una paca a la báscula.",
+    "fr": "Rive pleine. Porte une balle à la balance.",
+    "ja": "岸がいっぱい。ベールを一つ、はかりに運んで。",
+    "pt_BR": "Margem cheia. Leve um fardo até a balança.",
+    "zh_CN": "岸边满了，搬一捆到磅秤上吧。"
+  },
+  "Hauler crew full. Take bales to the scale.": {
+    "de": "Alle Trägerplätze belegt. Trag Ballen zur Waage.",
+    "es": "Equipo de transporte al completo. Lleva pacas a la báscula.",
+    "fr": "Équipe de transport au complet. Porte des balles à la balance.",
+    "ja": "運搬係は満員。ベールをはかりに運んで。",
+    "pt_BR": "Equipe de transporte lotada. Leve fardos até a balança.",
+    "zh_CN": "搬运队已满，把捆包搬到磅秤上吧。"
+  },
+  "Let me unload first.": {
+    "de": "Lass mich erst abladen.",
+    "es": "Deja que descargue primero.",
+    "fr": "Laisse-moi d’abord décharger.",
+    "ja": "先に荷物を下ろすね。",
+    "pt_BR": "Deixe eu descarregar primeiro.",
+    "zh_CN": "等我先卸货。"
+  },
+  "Hiccups! Come close and press {interact}.": {
+    "de": "Schluckauf! Komm näher und drück {interact}.",
+    "es": "¡Tengo hipo! Acércate y pulsa {interact}.",
+    "fr": "J’ai le hoquet ! Approche et appuie sur {interact}.",
+    "ja": "しゃっくりが出るよ！近くで{interact}を押して。",
+    "pt_BR": "Estou com soluço! Chegue perto e aperte {interact}.",
+    "zh_CN": "我在打嗝！靠近我，按 {interact}。"
+  },
+  "No new trash to search here.": {
+    "de": "Hier gibt’s keinen neuen Müll zum Durchsuchen.",
+    "es": "Aquí ya no hay basura nueva que revisar.",
+    "fr": "Plus de nouveaux déchets à fouiller ici.",
+    "ja": "ここには新しく調べるゴミがないよ。",
+    "pt_BR": "Não há lixo novo para vasculhar aqui.",
+    "zh_CN": "这里没有新的垃圾可搜了。"
+  },
+  "Robot limit reached. Take bales to the scale.": {
+    "de": "Roboterlimit erreicht. Trag Ballen zur Waage.",
+    "es": "Límite de robots alcanzado. Lleva pacas a la báscula.",
+    "fr": "Limite de robots atteinte. Porte des balles à la balance.",
+    "ja": "ロボットは上限だよ。ベールをはかりに運んで。",
+    "pt_BR": "Limite de robôs atingido. Leve fardos até a balança.",
+    "zh_CN": "机器人数量已达上限，把捆包搬到磅秤上吧。"
+  }
+}

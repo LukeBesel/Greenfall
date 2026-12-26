@@ -225,9 +225,25 @@ static func trait_of(r: Robot) -> String:
 	return r.trait_id
 
 
-## Recompute a robot's stat multipliers from its build + trait (Robot.stat reads build_mods).
+## Recompute a robot's stat multipliers from its build + trait (Robot.stat reads build_mods). A set
+## its whole kind wears already counts in Economy.stat (Designs.set_mult): never twice.
 static func refresh_mods(r: Robot) -> void:
-	r.build_mods = concrete_mods(r.build, trait_of(r))
+	var t := trait_of(r)
+	r.build_mods = {} if has_set(RobotDesign.parts(r.type_id)) else concrete_mods(r.build, t)
+
+
+## A part's text on its Locker card. A Settler part also says what the whole set gives this kind of
+## robot: a Haul Bug drives and carries, none of the work stats is its own.
+static func part_text(id: String, type_id: String) -> String:
+	var p: Dictionary = part(id)
+	var out: String = TranslationServer.translate(str(p.get("desc", "")))
+	if not p.has("set") or Designs.looks_only():
+		return out
+	var stats: Dictionary = Economy.robots.get(type_id, {}).get("stats", {})
+	if (CONCRETE["work"] as Array).any(func(s: String) -> bool: return stats.has(s)):
+		return out + "\n" + TranslationServer.translate(str(cfg()["set_bonus"]["desc"]))
+	var faster: float = float(cfg()["set_bonus"]["mods"]["speed"]) - 1.0
+	return out + "\n" + TranslationServer.translate("All three Settler parts fitted: +%d%% speed.") % roundi(faster * 100.0)
 
 
 ## Called from Robot.rebuild_visual: fit the part meshes, the name tag and the personality node.
@@ -527,7 +543,7 @@ static func starter_looks() -> void:
 
 ## Found parts sometimes come with a Settler Fragment (much likelier on Vintage/Legendary finds).
 func _on_part_found(_t: int, r: int) -> void:
-	var ch: Array = cfg().get("salvage", {}).get("dig_fragment_chance", [0.02])
+	var ch: Array = cfg().get("salvage", {}).get("find_fragment_chance", [0.02])
 	if rng.randf() < float(ch[clampi(r, 0, ch.size() - 1)]):
 		add_fragments(1)
 		EventBus.toast.emit(tr("A Settler Fragment was tucked inside it: +%d Parts.") % int(FRAGMENT_PARTS), "hint")  # [money]

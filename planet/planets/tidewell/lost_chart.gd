@@ -214,7 +214,7 @@ func pin_at() -> Vector2:
 
 func _give_back() -> void:
 	HoloFrame.show_hud(_hidden_hud)
-	Input.mouse_mode = _was_mouse
+	InputGuard.give_back(_was_mouse)
 	if is_inside_tree():
 		get_tree().paused = _was_paused
 
@@ -259,7 +259,7 @@ func _input(event: InputEvent) -> void:
 		return
 	var click := event as InputEventMouseButton
 	var go: bool = event.is_action_pressed("interact") or (click != null and click.pressed and click.button_index == MOUSE_BUTTON_LEFT)
-	var leave: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause")
+	var leave: bool = event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or MouseClose.leaves(event)
 	if go or leave:
 		get_viewport().set_input_as_handled()
 		_pressed(go)
@@ -328,7 +328,7 @@ func _enter(state: int) -> void:
 			Sounds.play("chart_ruler", Audio.material_sound("wood"), 1.1, -16.0)
 		MARKING:
 			_hint.set_template(tr("{@move}[k]  or mouse[/k]   move the dividers        {interact}   mark the spot        {ui_cancel}   later"))
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			InputGuard.capture()
 		SETTLING:
 			_plate.visible = false
 			_hint.set_template("")

@@ -16,7 +16,7 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
   `--only=name`. New files need `--import`, with `compress/mode=0` in the `.import` of a WAV so the
   tests can read it. Sources and licences: [ASSET_SOURCES.md](ASSET_SOURCES.md).
 - `loops` names the ones that run on (WAV or OGG). `Audio.loop(name, level)` plays them: level 1 is the
-  level in the file, 0 stops it. Never `Audio.play()` one: it would not end.
+  level in the file, 0 stops it. `Audio.play()` plays one once through and fades it out.
 - Each replacement was levelled to the loudness of the sound it replaced (loudest 100 ms, A-weighted),
   so the trims in `data/sound.json` still hold. The film's hits are a few dB louder.
 - Only the film and the ships use `meteor_pass`, `air_out`, `ship_alarm`, `pod_door`, `reentry`, `pod_fall`,
@@ -51,7 +51,7 @@ player. See [DECISIONS.md](DECISIONS.md) for how the planet audio was designed.
   to sparse piano and fading at the landing. The title may shuffle the other recordings too.
 - **World and radio.** Clean Sweep and Morning Shift are Verdance tracks. Sunbaked, Dune Caravan
   and Strip Mine Shuffle are Ochre tracks available in the current shuffle. Finding the first
-  Sunbaked CD starts the world playlist. The background leaves space between songs. The radio can
+  CD, Dune Caravan, starts the world playlist. The background leaves space between songs. The radio can
   shuffle, repeat one song or stop. Selecting the song already playing preserves its position.
   A repeat fades at the seam without playing two copies together.
 - **Music direction.** The [existing Suno prompts](music/suno_prompts.json) specify plucky, bright
@@ -183,8 +183,8 @@ doubling; then a choir pad, a soft heartbeat kick and shaker; finally the melody
 
 ## Mix
 - Settings offers Master, Music, Sound effects, Wind and animals, Interface and Reward sounds.
-  Zero mutes the matching bus. Music controls both the procedural Music bus and recorded Songs
-  bus. The jukebox fades both music buses. Master has a small-speaker high-pass and a -0.5 dB
+  Zero mutes the matching bus. Voices (`speech`), Robots (tag `robot`) and CD songs (Songs) have buses and sliders of their own;
+  Mono sound is an effect on Master, Mute in the background mutes Master. The jukebox (own bus, Music slider) fades both music buses. Master has a small-speaker high-pass and a -0.5 dB
   limiter. Music has a mood-driven low-pass, reverb and a -1 dB limiter. SFX uses light reverb.
 - Music RMS (offline, before the bus): generative explore ~-26 dBFS; tracks -23.5 to -28 dBFS (calm
   Rime the quietest, Anvil's sub-heavy grooves the loudest). Ambience loops are levelled to -20 dBFS

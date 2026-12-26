@@ -199,8 +199,9 @@ static func side_inset(view: Vector2) -> float:
 	return floorf(maxf(0.0, (view.x - view.y * HudReadable.MAX_ASPECT) * 0.5))
 
 
-## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too).
-static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
+## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too). `bases`: the
+## other bases' rows if they are known already.
+static func card_lines(p_cmd: SphereCommand, available: float = INF, bases: Variant = null) -> Array:
 	var crew: SphereCrew = p_cmd.crew
 	var hub: int = p_cmd.view_hub()
 	var out: Array = [{"text": TranslationServer.translate("ROBOT COMMAND"), "col": UITheme.ICE, "size": 13}]
@@ -223,7 +224,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		if site >= 0:
 			var next: String = TranslationServer.translate("Build a robot at the Bot Bay") if BotBay.built(str(site)) else TranslationServer.translate("Build the Bot Bay")
 			out.append({"text": next, "col": UITheme.MUTED, "size": 16})
-		_append_dispatch(out, crew, hub, available)
+		_append_dispatch(out, crew, hub, available, bases)
 		return out
 	out.append({"text": TranslationServer.translate_plural("%d robot", "%d robots", n) % n, "col": UITheme.CREAM, "size": 20})
 	if str(sum.get("delivery", "")) != "":
@@ -239,7 +240,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 			needs_help = true
 			continue
 		var r: String = str(u["role"])
-		if r == "clean" and u["idle"] == "islands" and not CrewTalk.busy(u):
+		if r == "clean" and u["idle"] == "islands" and not CrewTalk.busy(u) and not crew.waits(u):
 			islands = true
 		if not by.has(r):
 			by[r] = [0, 0, 0]
@@ -264,7 +265,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		out.append({"text": CrewTalk.pile_line(crew, hub), "col": BotBadge.AMBER, "size": 16})
 	elif islands and int(by["clean"][0]) == 0:
 		out.append({"text": TranslationServer.translate(CrewTalk.IDLE_LINE["islands"]), "col": BotBadge.AMBER, "size": 16})
-	_append_dispatch(out, crew, hub, available)
+	_append_dispatch(out, crew, hub, available, bases)
 	return out
 
 
@@ -272,7 +273,7 @@ const HEAD_GAP := 6.0  ## air above a section of the card
 
 
 static func _row_height(row: Dictionary) -> float:
-	var fs := float(row["size"])
+	var fs := float(ReadableUI.px(int(row["size"])))
 	return fs + 9.0 + (HEAD_GAP if row.has("head") else 0.0) + (maxf(0.0, BTN_H - fs - 4.0) if row.has("count") else 0.0)
 
 
@@ -298,12 +299,12 @@ static func _dispatch(crew: SphereCrew) -> Array:
 	]
 
 
-static func _append_dispatch(out: Array, crew: SphereCrew, hub: int, available: float) -> void:
+static func _append_dispatch(out: Array, crew: SphereCrew, hub: int, available: float, known: Variant = null) -> void:
 	var room := available - 14.0
 	for row: Dictionary in out:
 		room -= _row_height(row)
 	var news := _dispatch(crew)
-	var bases := other_bases(crew, hub)
+	var bases: Array = other_bases(crew, hub) if known == null else known
 	var needed := 0.0
 	for row: Dictionary in news:
 		needed += _row_height(row)
@@ -344,6 +345,24 @@ static func count_lines(p_cmd: SphereCommand) -> Array:
 ## [v6crew] The other bases with robots, one short row each, so one glance shows the whole crew:
 ## a header and up to MAX_OTHER rows. Missing drivers first, then overloaded yards and large crews.
 const MAX_OTHER: int = 5
+
+
+## The rows as drawn, counted twice a second: each one reads every robot of the planet and all the
+## bales waiting at its base, and the card asked for all of them again for every frame.
+const OTHERS_EVERY_MS: int = 500
+var _others: Array = []
+var _others_hub: int = -1
+var _others_ms: int = -OTHERS_EVERY_MS
+
+
+func _others_now() -> Array:
+	var hub := cmd.view_hub()
+	var now := Time.get_ticks_msec()
+	if hub != _others_hub or now - _others_ms >= OTHERS_EVERY_MS:
+		_others_hub = hub
+		_others_ms = now
+		_others = other_bases(cmd.crew, hub)
+	return _others
 
 
 static func other_bases(crew: SphereCrew, here: int) -> Array:
@@ -403,6 +422,8 @@ static func marked_hints(p_cmd: SphereCommand, keys: Array[InputEvent]) -> Array
 		var action := TranslationServer.translate("Drag to a hex with work.")
 		if p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.rescue):
 			action = TranslationServer.translate("Release to mark my spot. Walk up to free me.")
+		elif p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.hiccup):
+			action = CrewTalk.line(p_cmd.crew, p_cmd.drag_worker)
 		elif p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
 			action = TranslationServer.translate("This robot is busy.")
 		elif p_cmd.beyond_signal:
@@ -413,7 +434,7 @@ static func marked_hints(p_cmd: SphereCommand, keys: Array[InputEvent]) -> Array
 	var how: String
 	if pad:
 		how = TranslationServer.translate("Hold %s to paint   Hold %s to erase   %s to go back") % [
-			_mark(keys, Settings._joy(JOY_BUTTON_A)), _mark(keys, Settings._joy(JOY_BUTTON_X)), _mark(keys, back_event(true))]
+			_mark(keys, Settings.binding("cmd_paint", true)), _mark(keys, Settings.binding("cmd_erase", true)), _mark(keys, back_event(true))]
 	else:  # only the mouse and the key that opened the view: no other key is ever named on screen
 		how = TranslationServer.translate("Click to select   ·   Right-click to undo   ·   Drag to pan   ·   %s to go back") % _mark(keys, back_event(false))
 	var controls := PackedStringArray()
@@ -427,13 +448,15 @@ static func marked_hints(p_cmd: SphereCommand, keys: Array[InputEvent]) -> Array
 			controls.append(TranslationServer.translate("Click %s to send the nearest robot") % label)
 		else:
 			controls.append(TranslationServer.translate("%s · Send nearest robot") % label)
-	if p_cmd.roles().size() > 1:
-		var next := _mark(keys, Settings._joy(JOY_BUTTON_Y) if pad else Settings._key(KEY_TAB))
+	var role_key := Settings.binding("cmd_next_role", pad)
+	if p_cmd.roles().size() > 1 and role_key:
+		var next := _mark(keys, role_key)
 		controls.append(TranslationServer.translate("%s · Next job") % next)
 	return [what, how, "   ".join(controls)]
 
 
 func _text(pos: Vector2, text: String, fs: int, col: Color, centred: bool = false) -> float:
+	fs = ReadableUI.px(fs)
 	var tw: Vector2 = _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 	var at: Vector2 = pos - Vector2(tw.x * 0.5, 0) if centred else pos
 	draw_string_outline(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.03, 0.03, 0.04, 0.85))
@@ -557,6 +580,7 @@ func _draw() -> void:
 			draw_arc(size * 0.5, maxf(0.1, radius - i * 6), 0, TAU, 96, Color(0.27, 0.94, 1.0, _opening * (0.65 - 0.2 * i)), 2.0 + i * 3, true)
 	# Painted zones, every job: filled hexes (the job being painted on top and brighter).
 	var drawn: int = 0
+	var shapes: bool = Settings.show_shapes()  # each job's own mark and hatch beside its colour
 	var view_planes := view_pyramid(cam, Rect2(Vector2(-80, -80), size + Vector2(160, 160)))
 	var order: Array = crew.zones.keys()
 	order.erase(cmd.role)
@@ -579,6 +603,8 @@ func _draw() -> void:
 				continue
 			drawn += 1
 			draw_colored_polygon(poly, Color(zc, 0.34 if sel else 0.16))
+			if shapes:
+				RoleMark.hatch_zone(self, poly, str(r), Color(zc, 0.7 if sel else 0.4))
 			poly.append(poly[0])
 			draw_polyline(poly, Color(zc, 0.9 if sel else 0.45), 2.0 if sel else 1.2, true)
 	var zcol: Color = ROLE_COL.get(cmd.role, Color.WHITE)
@@ -635,22 +661,32 @@ func _draw() -> void:
 		var worst: int = int(cl["worst"])
 		if int(cl["n"]) == 1:
 			draw_circle(pos, PIP_R + 2.5, Color(0, 0, 0, 0.7))
-			draw_circle(pos, PIP_R, BotBadge.GREY if worst == 1 else col)
+			if shapes and worst == 1:  # resting: the mark alone, no disc
+				RoleMark.draw(self, best, pos, PIP_R * 0.8, BotBadge.GREY)
+			elif shapes:
+				RoleMark.token(self, best, pos, PIP_R, col)
+			else:
+				draw_circle(pos, PIP_R, BotBadge.GREY if worst == 1 else col)
 			if worst == 0:
 				draw_arc(pos, PIP_R + 4.0, 0.0, TAU, 24, Color(col, 0.6), 1.6, true)
-			elif worst == 1:
+			elif worst == 1 and not shapes:
 				draw_circle(pos, PIP_R * 0.45, col)
 		else:
 			nclusters += 1
 			var r: float = clampf(8.0 + sqrt(float(cl["n"])) * 2.2, 9.0, 22.0)
+			var fs: int = ReadableUI.px(13 if r < 14.0 else 15)
+			r *= Settings.text_factor()
 			draw_circle(pos, r + 1.5, Color(0, 0, 0, 0.55))
 			draw_circle(pos, r, Color(col, 0.88))
 			var txt: String = str(int(cl["n"]))
-			var fs: int = 13 if r < 14.0 else 15
 			var tw: Vector2 = _font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
 			draw_string(_font, pos + Vector2(-tw.x * 0.5, fs * 0.36), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(0.05, 0.06, 0.07))
+			if shapes:  # the commonest job, on the cluster's shoulder
+				var shoulder: Vector2 = pos + Vector2(0.8, -0.8) * r
+				draw_circle(shoulder, 7.5, Color(0, 0, 0, 0.8))
+				RoleMark.draw(self, best, shoulder, 5.0, col)
 		if worst == 2:
-			var rr: float = PIP_R + 4.0 if int(cl["n"]) == 1 else 24.0
+			var rr: float = PIP_R + 4.0 if int(cl["n"]) == 1 else 24.0 * Settings.text_factor()
 			draw_arc(pos, rr, 0.0, TAU, 24, BotBadge.AMBER, 2.2, true)
 			_text(pos + Vector2(0, -rr - 3.0), "!", 18, BotBadge.AMBER, true)
 	stats = {"robots": pts.size(), "marks": groups.size(), "clusters": nclusters, "zone_hexes": drawn}
@@ -660,6 +696,10 @@ func _draw() -> void:
 		draw_line(cmd._map_origin, end, Color(col, 0.2), 6.0, true)
 		draw_dashed_line(cmd._map_origin, end, col, 2.0, 8.0, true, true)
 		draw_arc(end, 11, 0, TAU, 32, col, 2.0, true)
+		var slash := drop_slash(cmd.hover_cell, end)
+		if not slash.is_empty():
+			draw_line(slash[0], slash[1], RoleMark.INK, 4.0, true)
+			draw_line(slash[0], slash[1], col, 2.0, true)
 	# The card (left, under the cube counter) and the paint hints (top centre, clear of the HUD).
 	var hud := crew.world.get("hud") as HUD if is_instance_valid(crew.world) else null
 	var wallet := hud.top_left_rect() if hud else Rect2()
@@ -669,23 +709,27 @@ func _draw() -> void:
 	var left := wallet.end.x + 12.0
 	var room := size.x - side - left - 48.0
 	var face := _font
-	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_PX).x
-	var w1 := line_width(face, hints[1], keys, HINT_PX)
-	var w2 := line_width(face, hints[2], keys, HINT_PX)
-	if maxf(maxf(w0, w1), w2) > room:
+	var big := ReadableUI.px(TITLE_PX)
+	var small := ReadableUI.px(HINT_PX)
+	if _hint_width(face, hints, keys, big, small) > room:
 		face = UITheme.face("cond_semibold")
-		w0 = face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_PX).x
-		w1 = line_width(face, hints[1], keys, HINT_PX)
-		w2 = line_width(face, hints[2], keys, HINT_PX)
+		big = mini(big, maxi(TITLE_PX, ReadableUI.fit_px(face, str(hints[0]), TITLE_PX, room)))
+		while small > HINT_PX and maxf(line_width(face, hints[1], keys, small), line_width(face, hints[2], keys, small)) > room:
+			small -= 1
+	var w0 := face.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
+	var w1 := line_width(face, hints[1], keys, small)
+	var w2 := line_width(face, hints[2], keys, small)
 	var hint_width := maxf(maxf(w0, w1), w2)
+	var more := small - HINT_PX  # what larger text adds to each line
+	var more0 := big - TITLE_PX
 	var bw := hint_width + 36.0
 	var mid_x := maxf(size.x * 0.5, left + bw * 0.5)
 	var top := JunoHub.inset  # under Juno's tabs
-	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 90 if w2 > 0 else 64))
+	var hint_box := Rect2(Vector2(mid_x - bw * 0.5, 16 + top), Vector2(bw, 90 + more0 + 2 * more if w2 > 0 else 64 + more0 + more))
 	# Reserve both wallet rows so a Parts payment won't move the controls.
 	# Keep a strip below the card for hover text on narrow displays.
 	var origin := Vector2(22 + side, maxf(112.0, wallet.end.y + 8.0))
-	if JunoHub.inset > 0.0 and hint_box.position.x < origin.x + CARD_W:  # his tabs push the hints down to the card
+	if JunoHub.inset > 0.0 and hint_box.position.x < origin.x + CARD_W * Settings.text_factor():  # his tabs push the hints down to the card
 		origin.y = maxf(origin.y, hint_box.end.y + 8.0)
 	var progress: Array = []
 	if yard >= 0:
@@ -715,7 +759,7 @@ func _draw() -> void:
 	var available := size.y - origin.y - 96.0
 	for line: Dictionary in progress:
 		available -= _row_height(line)
-	var lines: Array = card_lines(cmd, available)
+	var lines: Array = card_lines(cmd, available, _others_now())
 	lines.append_array(progress)
 	var key := [
 		{"text": tr("Dirty"), "col": UITheme.ICE, "size": 14, "mark": Survey.DIRTY},
@@ -730,7 +774,7 @@ func _draw() -> void:
 	var cw: float = 0.0
 	var ch: float = 14.0
 	for l: Dictionary in lines:
-		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, int(l["size"])).x + (22.0 if l.has("dot") or l.has("mark") else 0.0) + (24.0 if l.has("job") and l.job != "haul" else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
+		cw = maxf(cw, _font.get_string_size(str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, ReadableUI.px(int(l["size"]))).x + (22.0 if l.has("dot") or l.has("mark") else 0.0) + (24.0 if l.has("job") and l.job != "haul" else 0.0) + (2.0 * BTN_W + 8.0 if l.has("count") else 0.0))
 		ch += _row_height(l)
 	var card := Rect2(origin, Vector2(cw + 32.0, ch))
 	_plate(card)
@@ -739,7 +783,7 @@ func _draw() -> void:
 	worker_rows.clear()
 	buttons.clear()  # [v8bot]
 	for l: Dictionary in lines:
-		var fs2: int = int(l["size"])
+		var fs2: int = ReadableUI.px(int(l["size"]))
 		y += fs2 + 2.0 + (HEAD_GAP if l.has("head") else 0.0)
 		var x: float = origin.x + 16.0
 		if l.has("count"):  # [v8bot] [-] Robots here: 2 of 3 [+]
@@ -760,6 +804,9 @@ func _draw() -> void:
 			if l.mark == Survey.DIRTY or l.mark == Survey.GOAL:
 				draw_circle(pt, 6.0, Color(l.col, 0.55), true, -1, true)
 			draw_arc(pt, 7, 0, TAU, 7, Color(l.col, 0.45 if l.mark == Survey.CLEAN else 1.0), 1.8, true)
+			var inset := goal_inset(l.mark)
+			if inset > 0.0:
+				draw_arc(pt, 7.0 * inset, 0, TAU, 7, RoleMark.INK, 1.8, true)
 			x += 22
 		if l.has("dot"):
 			if l.has("job") and l.job != "haul":
@@ -772,18 +819,25 @@ func _draw() -> void:
 				draw_polyline(PackedVector2Array([tip + Vector2(-5,-5), tip, tip + Vector2(-5,5)]), accent, 2.0, true)
 			if bool(l.get("sel", false)):
 				draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 9.0, Color(1, 1, 1, 0.9))
-			draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 6.5, l["dot"])
+			if shapes and l.has("job"):
+				RoleMark.token(self, str(l["job"]), Vector2(x + 6.0, y - fs2 * 0.33), 7.5, l["dot"])
+			else:
+				draw_circle(Vector2(x + 6.0, y - fs2 * 0.33), 6.5, l["dot"])
 			x += 22.0
 		draw_string(_font, Vector2(x, y), str(l["text"]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, l["col"])
 		y += 7.0
 	_plate(hint_box)
 	panels.append({"name": "hints", "rect": hint_box, "text_w": hint_width})
-	draw_circle(Vector2(mid_x - w0 * 0.5 - 4.0, 36 + top), 7.0, zcol)
-	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, TITLE_PX, UITheme.CREAM)
+	var dot := Vector2(mid_x - w0 * 0.5 - 4.0, 36 + more0 * 0.6 + top)
+	if shapes:
+		RoleMark.token(self, cmd.role, dot, 8.0, zcol)
+	else:
+		draw_circle(dot, 7.0, zcol)
+	draw_string(face, Vector2(mid_x - w0 * 0.5 + 10.0, 43 + more0 + top), str(hints[0]), HORIZONTAL_ALIGNMENT_LEFT, -1, big, UITheme.CREAM)
 	var quiet := Color(UITheme.CREAM, 0.86)
-	_draw_line_keys(Vector2(mid_x - w1 * 0.5, 68 + top), face, hints[1], keys, HINT_PX, quiet)
+	_draw_line_keys(Vector2(mid_x - w1 * 0.5, 68 + more0 + more + top), face, hints[1], keys, small, quiet)
 	if w2 > 0:
-		_draw_line_keys(Vector2(mid_x - w2 * 0.5, 94 + top), face, hints[2], keys, HINT_PX, quiet)
+		_draw_line_keys(Vector2(mid_x - w2 * 0.5, 94 + more0 + 2 * more + top), face, hints[2], keys, small, quiet)
 	# The robot under the cursor says what it is doing.
 	if cmd.drag_role == "" and cmd.drag_worker.is_empty() and not cmd.hover_unit.is_empty():
 		var hu: Dictionary = cmd.hover_unit
@@ -792,22 +846,28 @@ func _draw() -> void:
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
 			var job_keys: Array[InputEvent] = []
-			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
+			if not crew.waits(hu) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
 				line += "  ·  " + tr("Drag to a hex with work.")
-			if hu.type == "multibot" and not is_same(hu, crew.rescue):
+			if hu.type == "multibot" and CrewTalk.reassign_block(crew, hu) == "":
 				var job_key := SphereCommand.job_binding(cmd.using_pad)
 				if not cmd.centered():
 					line += "  ·  " + tr("Click to change its job.")
 				elif job_key and cmd.using_pad:
 					line += "  ·  " + tr("%s to change its job.") % _mark(job_keys, job_key)
-			var w: float = line_width(_font, line, job_keys, 16)
+			var px: int = ReadableUI.px(16)
+			var w: float = line_width(_font, line, job_keys, px)
 			var box := _look_rect(hs, w, size, card)
 			_plate(box)
 			panels.append({"name": "look", "rect": box, "text_w": w})
-			_draw_line_keys(box.position + Vector2(8, 19), _font, line, job_keys, 16, UITheme.CREAM)
+			_draw_line_keys(box.position + Vector2(8, 3 + px), _font, line, job_keys, px, UITheme.CREAM)
 
 	_draw_flag_controls()
 	_draw_navigation(cam, surf, crew)
+
+
+## How tall Lumi (1.4 m) stands on screen from here, in pixels, whichever way the camera tips.
+static func lumi_px(cam: Camera3D, at: Vector3, view_h: float) -> float:
+	return 1.4 / maxf(cam.global_position.distance_to(at) * tan(deg_to_rad(cam.fov) * 0.5) * 2.0, 0.01) * view_h
 
 
 func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
@@ -815,13 +875,17 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	if not is_instance_valid(pilot) or not is_instance_valid(crew.world):
 		return
 	var here := pilot.global_position
+	var grow := ReadableUI.drawn()  # the badges here are the HUD's own, at its size
 	var spot: Variant = screen_of(cam, surf, here)
 	if spot is Vector2 and Rect2(Vector2.ZERO, size).has_point(spot):
-		# White and cyan crosshair distinguishes Lumi from round worker pips.
-		draw_circle(spot, 11, Waypoint.Badge.INK, true, -1, true)
-		draw_arc(spot, 10, 0, TAU, 32, Color.CYAN, 2.0, true)
-		for axis: Vector2 in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
-			draw_line(spot + axis * 6, spot + axis * 14, Color.WHITE, 2.5, true)
+		# Lumi's own mark, as on the map. Close by it goes: there he is.
+		var ahead := Vector2.ZERO
+		var motor: Object = pilot.get("sphere_motor") as Object
+		if motor:
+			var before: Variant = screen_of(cam, surf, here + (motor.get("fwd") as Vector3))
+			if before is Vector2:
+				ahead = (before as Vector2) - (spot as Vector2)
+		LumiMark.draw(self, spot, ahead, LumiMark.fade(lumi_px(cam, here, size.y)), grow)
 
 	var avoid: Array[Rect2] = []
 	for panel: Dictionary in panels:
@@ -850,10 +914,10 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 		var slot := Waypoint.Badge.home_slot(Rect2(Vector2.ZERO, size), avoid)
 		var toward := Waypoint.home_direction(here, home, cam.global_basis)
 		if slot.is_finite() and not toward.is_zero_approx():
-			draw_set_transform(slot)
+			draw_set_transform(slot, 0.0, Vector2.ONE * grow)
 			Waypoint.Badge.draw_home(self, _font, Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, home)), toward)
 			draw_set_transform(Vector2.ZERO)
-			avoid.append(Rect2(slot - Vector2(68, 22), Vector2(136, 44)))
+			avoid.append(Waypoint.Badge.strip_box(slot))
 	if not target is Vector3:
 		return
 	var metres := OrbitUp.ground_dist(here, target)
@@ -883,7 +947,7 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	at = Waypoint.Badge.clear_position(at, frame, avoid)
 	if not at.is_finite():
 		return
-	draw_set_transform(at)
+	draw_set_transform(at, 0.0, Vector2.ONE * grow)
 	Waypoint.Badge.draw_badge(self, objectives.waypoint.station_marker(), false)
 	draw_set_transform(Vector2.ZERO)
 	var above := outside and direction.normalized().y > 0.55
@@ -892,17 +956,17 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	var caption := title + "  ·  " + distance
 	var label := Rect2()
 	if not title.is_empty():
-		var width := ceilf(_font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x) + 20
+		var width := ceilf(_font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, ReadableUI.px(16)).x) + 20
 		label = destination_box(at, above, width, size, avoid)
 	if label.has_area():
 		_plate(label)
-		draw_string(_font, label.position + Vector2(0, 19), caption, HORIZONTAL_ALIGNMENT_CENTER,
-				label.size.x, 16, Waypoint.Badge.GOLD)
+		draw_string(_font, label.position + Vector2(0, 3 + ReadableUI.px(16)), caption, HORIZONTAL_ALIGNMENT_CENTER,
+				label.size.x, ReadableUI.px(16), Waypoint.Badge.GOLD)
 	else:
-		draw_set_transform(at - Vector2(0, 58) if above else at)
+		draw_set_transform(at - Vector2(0, 58) * grow if above else at, 0.0, Vector2.ONE * grow)
 		Waypoint.Badge.draw_distance(self, _font, distance)
 	if outside:
-		draw_set_transform(at, direction.angle())
+		draw_set_transform(at, direction.angle(), Vector2.ONE * grow)
 		draw_colored_polygon(PackedVector2Array([Vector2(18,-6), Vector2(27,0), Vector2(18,6)]), Waypoint.Badge.GOLD)
 	draw_set_transform(Vector2.ZERO)
 
@@ -911,12 +975,12 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 ## If other UI blocks the label, preserve the compact distance instead.
 static func destination_box(at: Vector2, above: bool, width: float, viewport: Vector2, avoid: Array[Rect2]) -> Rect2:
 	var safe := Rect2(Vector2.ZERO, viewport).grow(-6.0)
-	if width > safe.size.x or width > 300.0:
+	if width > safe.size.x or width > 300.0 * Settings.text_factor():
 		return Rect2()
 	var x := clampf(at.x - width * 0.5, safe.position.x, safe.end.x - width)
 	# An edge arrow can extend 27 px. Try both sides before dropping the name.
 	for offset: float in ([-60.0, 32.0] if above else [32.0, -60.0]):
-		var box := Rect2(x, at.y + offset, width, 28.0)
+		var box := Rect2(x, at.y + offset * ReadableUI.drawn(), width, 12.0 + ReadableUI.px(16))
 		if not safe.encloses(box):
 			continue
 		var blocked := false
@@ -956,8 +1020,16 @@ func _draw_bearing(origin: Vector2, forward: Vector2, avoid: Array[Rect2]) -> vo
 		draw_polyline(points, Waypoint.Badge.GOLD, 2.0, true)
 
 
+static func _hint_width(f: Font, hints: Array, keys: Array[InputEvent], big: int, small: int) -> float:
+	var w := f.get_string_size(hints[0], HORIZONTAL_ALIGNMENT_LEFT, -1, big).x
+	for k: int in [1, 2]:
+		w = maxf(w, line_width(f, hints[k], keys, small))
+	return w
+
+
 static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Rect2) -> Rect2:
-	var box := Rect2(point + Vector2(6, -33), Vector2(width + 16, 28))
+	var tall := 12.0 + ReadableUI.px(16)
+	var box := Rect2(point + Vector2(6, -5.0 - tall), Vector2(width + 16, tall))
 	box.position.x = clampf(box.position.x, 4.0, maxf(4.0, viewport.x - box.size.x - 4.0))
 	box.position.y = clampf(box.position.y, card.position.y, maxf(card.position.y, viewport.y - box.size.y - 4.0))
 	if box.intersects(card.grow(6.0)):
@@ -968,8 +1040,47 @@ static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Re
 	return box
 
 
+## A barred circle when there is no cell in signal under the drag.
+## A plain circle still says nothing about whether a worker is free.
+static func drop_slash(cell: int, at: Vector2) -> PackedVector2Array:
+	if cell >= 0 or not Settings.show_shapes():
+		return PackedVector2Array()
+	var arm := Vector2(7.5, -7.5)
+	return PackedVector2Array([at - arm, at + arm])
+
+
 ## Survey state belongs to the ground, independent of missions and crew orders.
 enum Survey { HIDDEN, DIRTY, CLEAN, GOAL }
+
+
+## A second rim on the map and on the matching key. The clean mark
+## stays hollow and ordinary dirty land keeps its single rim.
+static func goal_inset(state: Survey) -> float:
+	return 0.5 if state == Survey.GOAL and Settings.show_shapes() else 0.0
+
+
+## _hex gives an open convex hull, sometimes five corners or fewer.
+## Collect edges in one batch, even with a whole district in view.
+static func _add_rim(lines: PackedVector2Array, poly: PackedVector2Array, inset: float) -> void:
+	if poly.size() < 3 or inset <= 0.0:
+		return
+	var mid := Vector2.ZERO
+	for p: Vector2 in poly:
+		mid += p
+	mid /= poly.size()
+	# At the widest zoom a whole hex can be three pixels across. Its
+	# inner rim reads as a single spot. Keep just its short diameter.
+	var other := poly[poly.size() >> 1]
+	if poly[0].distance_squared_to(other) < 12.0 * 12.0:
+		lines.append(mid.lerp(poly[0], 0.3))
+		lines.append(mid.lerp(other, 0.3))
+		return
+	var prev := mid.lerp(poly[-1], inset)
+	for p: Vector2 in poly:
+		var tip := mid.lerp(p, inset)
+		lines.append(prev)
+		lines.append(tip)
+		prev = tip
 
 
 static func survey_state(cells: SphereCells, c: int, goal: bool) -> Survey:
@@ -999,6 +1110,8 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: St
 		focus = cam.global_position.normalized()
 	var reach := cmd.cam.command_height * 2.5 + 42.0
 	var nearby := cmd.coverage.frame(focus, reach) if cmd.coverage else cmd.grid.cells_within(focus, reach)
+	var inset := goal_inset(Survey.GOAL)
+	var rims := PackedVector2Array()
 	for c: int in nearby:
 		var pt := surf.ground(cmd.grid.centers[c])
 		if cam.is_position_behind(pt):
@@ -1014,11 +1127,16 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: St
 			continue
 		var fill := Color(1.0, 0.73, 0.18, 0.21) if state == Survey.GOAL else Color(0.03, 0.85, 1.0, 0.23)
 		draw_colored_polygon(poly, fill)
+		if inset > 0.0 and state == Survey.GOAL:
+			_add_rim(rims, poly, inset)
 		poly.append(poly[0])
 		if state == Survey.GOAL:
 			draw_polyline(poly, Color(1.0, 0.78, 0.36, 0.85), 1.8, true)
 		else:
 			draw_polyline(poly, Color(0.32, 0.94, 1.0, 0.32), 1.1, true)
+	if not rims.is_empty():
+		draw_multiline(rims, RoleMark.INK, 2.8, true)
+		draw_multiline(rims, Color(1.0, 0.78, 0.36, 0.9), 1.2, true)
 
 
 ## Cyan rim stays behind pins and arrows. Home and story guidance work anywhere.
@@ -1053,10 +1171,11 @@ func _draw_flag_controls() -> void:
 	var label := tr("%s  ·  Set waypoint") % key
 	if Waypoint.personal_point() != Vector3.ZERO:
 		label = tr("%s  ·  Move waypoint or mark it again to clear") % key
-	var width := line_width(_font, label, keys, 15) + 28
+	var flag_px: int = ReadableUI.px(15)
+	var width := line_width(_font, label, keys, flag_px) + 28
 	var box := Rect2(Vector2(size.x - side_inset(size) - width - 20, size.y - 56), Vector2(width, 34))
 	_plate(box)
-	_draw_line_keys(box.position + Vector2(14, 22), _font, label, keys, 15, FLAG)
+	_draw_line_keys(box.position + Vector2(14, 7 + flag_px), _font, label, keys, flag_px, FLAG)
 	panels.append({"name": "flag", "rect": box, "text_w": width - 28})
 
 
@@ -1087,7 +1206,7 @@ func _draw_flag(cam: Camera3D, surf: SphereSurface, here: Vector3, spot: Variant
 		draw_colored_polygon(PackedVector2Array([centre + tip * 16 + side, centre + tip * 24, centre + tip * 16 - side]), FLAG)
 	var distance := Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, point))
 	var label := flag_label(_font, Waypoint.personal_label(), distance, at, size, avoid)
-	_text(at + Vector2(0, 35), label, 15, FLAG, true)
+	_text(at + Vector2(0, 20 + ReadableUI.px(15)), label, 15, FLAG, true)
 	avoid.append(Rect2(at - Vector2(55, 54), Vector2(110, 106)))
 
 
@@ -1096,9 +1215,9 @@ static func flag_label(font: Font, pet: String, distance: String, at: Vector2, v
 	if pet.is_empty():
 		return distance
 	var title := pet + "  " + distance
-	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x + 10
+	var width := font.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, ReadableUI.px(15)).x + 10
 	var box := Rect2(at.x-width*0.5, at.y+15, width, 28)
-	if width > 110 or not Rect2(Vector2.ZERO,viewport).encloses(box):
+	if width > 110 * Settings.text_factor() or not Rect2(Vector2.ZERO,viewport).encloses(box):
 		return distance
 	for panel in avoid:
 		if panel.intersects(box):
@@ -1120,10 +1239,11 @@ func _draw_event(cam: Camera3D, surf: SphereSurface, here: Vector3, target: Vect
 		return
 	if at.distance_to(projected) > 12:
 		draw_line(at, projected, Color(tint, 0.65), 1.5, true)
-	Waypoint.Badge.draw_signal(self, at, tint)
+	var grow := ReadableUI.drawn()
+	Waypoint.Badge.draw_signal(self, at, tint, grow)
 	if prefix != "":
 		dots.push_front({"pos": at, "unit": cmd.crew.rescue})
-	_text(at + Vector2(0, 26), prefix + Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, target)), 15, tint, true)
+	_text(at + Vector2(0, 26) * grow, prefix + Waypoint.Badge.distance_text(OrbitUp.ground_dist(here, target)), 15, tint, true)
 	avoid.append(Rect2(at - Vector2(38, 15), Vector2(76, 48)))
 
 

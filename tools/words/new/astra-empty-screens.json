@@ -1,0 +1,66 @@
+{
+  "Keep scooping trash in Landing Yard to find your first CD.": {
+    "de": "Sammle im Landehof Müll, bis du deine erste CD findest.",
+    "es": "Tu primer CD está bajo la basura del Patio de aterrizaje.",
+    "fr": "Ton premier CD est sous les déchets de la Cour d'atterrissage.",
+    "ja": "着陸ヤードのゴミから最初のCDを探そう。",
+    "pt_BR": "Recolha lixo no Pátio de pouso para achar seu primeiro CD.",
+    "zh_CN": "在降落场继续清理垃圾，就能找到第一张 CD。"
+  },
+  "Clear the trash near a base and look for a glint on the ground.": {
+    "de": "Räum den Müll an einer Basis weg und schau, wo es am Boden glitzert.",
+    "es": "Retira la basura cerca de una base y busca un destello en el suelo.",
+    "fr": "Ramasse les déchets près d'une base et cherche un reflet au sol.",
+    "ja": "基地の近くでゴミを片づけて、地面で光るものを探そう。",
+    "pt_BR": "Recolha o lixo perto de uma base e procure algo brilhando no chão.",
+    "zh_CN": "清理基地附近的垃圾，留意地上闪光的东西。"
+  },
+  "Follow your goals to reach this planet.": {
+    "de": "Folge deinen Zielen, um diesen Planeten zu erreichen.",
+    "es": "Sigue tus objetivos para llegar a este planeta.",
+    "fr": "Suis tes objectifs pour atteindre cette planète.",
+    "ja": "目標を進めて、この星を目指そう。",
+    "pt_BR": "Siga seus objetivos para chegar a este planeta.",
+    "zh_CN": "跟着目标走，就能到达这颗星球。"
+  },
+  "Follow the prompts on screen to get started.": {
+    "de": "Folge zuerst den Hinweisen auf dem Bildschirm.",
+    "es": "Para empezar, sigue las indicaciones en pantalla.",
+    "fr": "Pour commencer, suis les indications à l'écran.",
+    "ja": "まずは画面の案内に沿って進めよう。",
+    "pt_BR": "Para começar, siga as instruções na tela.",
+    "zh_CN": "先跟着屏幕上的提示操作。"
+  },
+  "Open the Codex to see what you've found.": {
+    "de": "Im Kodex kannst du deine Funde ansehen.",
+    "es": "Abre el Códice para ver tus hallazgos.",
+    "fr": "Ouvre le Codex pour revoir tes trouvailles.",
+    "ja": "見つけたものは図鑑で見られるよ。",
+    "pt_BR": "Abra o Códice para ver o que você encontrou.",
+    "zh_CN": "打开图鉴，看看你找到了什么。"
+  },
+  "Land there first, then come back here to watch.": {
+    "de": "Lande zuerst dort. Dann kannst du den Planeten von hier aus beobachten.",
+    "es": "Aterriza allí primero y vuelve para observar el planeta.",
+    "fr": "Atterris d'abord là-bas, puis reviens observer la planète d'ici.",
+    "ja": "先にその星に着陸しよう。戻ってきたらここから観察できるよ。",
+    "pt_BR": "Pouse lá primeiro e volte para observar o planeta daqui.",
+    "zh_CN": "先在那颗星球上着陆，再回来观察它。"
+  },
+  "Fly there and build a robot at the Bot Bay.\nWaiting for you: %s%s": {
+    "de": "Flieg dorthin und bau in der Bot-Bucht einen Roboter.\nWartet auf dich: %s%s",
+    "es": "Vuela allí y construye un robot en la Bahía de robots.\nTe esperan: %s%s",
+    "fr": "Rends-toi là-bas et construis un robot à la Baie à robots.\nEn attente : %s%s",
+    "ja": "その星に行って、ボットベイでロボットを作ろう。\n受け取り待ち：%s%s",
+    "pt_BR": "Vá até lá e construa um robô na Baia de robôs.\nEsperando por você: %s%s",
+    "zh_CN": "飞到那里，在机器人舱制造一台机器人。\n等你来拿：%s%s"
+  },
+  "No crew report is available for this planet.": {
+    "de": "Für diesen Planeten liegt kein Bericht der Crew vor.",
+    "es": "No hay ningún informe del equipo de este planeta.",
+    "fr": "Aucun rapport de l'équipe pour cette planète.",
+    "ja": "この星のクルーの報告はまだないよ。",
+    "pt_BR": "Não há relatório da equipe deste planeta.",
+    "zh_CN": "暂时没有这颗星球的队伍报告。"
+  }
+}

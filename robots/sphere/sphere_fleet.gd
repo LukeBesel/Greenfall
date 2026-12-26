@@ -11,6 +11,7 @@ signal hired_at(hub: int, role: String)
 ## Retire purchase guidance at payment. Crew counts change only on release.
 signal order_paid(hub: int, role: String)
 
+var _tip_in: float = FinderTip.EVERY_S
 var crew: SphereCrew
 
 const BAY_CLEAR_M := 1.4  # room for two of the widest workers
@@ -55,7 +56,7 @@ func _refresh_stat(stat: String) -> void:
 		if u.has("spd0"):
 			u["spd0"] = speed  # finish the current slow sweep before speeding up
 		elif u["bot"] != null:
-			(u["bot"] as SphereBot).speed = speed
+			crew._yard_drive.cruise(u, u["bot"], speed)
 
 
 const ASSEMBLY_SECONDS := 60.0
@@ -177,7 +178,7 @@ func advance_orders(delta: float) -> void:
 		if order.left < 1.0e-8:
 			order.left = 0.0
 		if order.left == 0.0:
-			EventBus.toast.emit(tr("%s ready! Return to the Bot Bay to release it.") % tr(str(Economy.robots[order.type].name)), "story")
+			EventBus.toast.emit(tr("%s is ready. Open the Bot Bay where you placed the order.") % tr(str(Economy.robots[order.type].name)), "story")
 
 
 ## Only a prepaid Bay order can take one extra spot when another hire
@@ -237,6 +238,11 @@ func release_order(bay: BotBay, rid: String) -> bool:
 func _process(_delta: float) -> void:
 	if crew and not Loader.active and not (world and world.get("launching") == true):
 		advance_orders(_delta)
+		_tip_in -= _delta
+		if _tip_in <= 0.0 and world:
+			_tip_in = FinderTip.EVERY_S if not FinderTip.told() else INF
+			if _tip_in < INF:
+				FinderTip.look(self, world)
 	if not GameState.parts.is_empty():
 		RobotParts.fold_items()  # as the flat Fleet; the [bots] table is the crew's
 
@@ -443,6 +449,7 @@ func upgrade_tier(type_id: String) -> bool:
 			var b: SphereBot = u["bot"]
 			if b != null:
 				SphereRobotKinds.apply(b, type_id, t)
+				crew._yard_drive.cruise(u, b, b.speed)
 				var rv: RobotVisual = b.visual as RobotVisual
 				if rv:
 					rv.build(type_id, str(Economy.robot_tiers[clampi(t, 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")))

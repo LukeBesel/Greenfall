@@ -140,3 +140,39 @@ func test_map_hint_waits_for_the_second_clean_hex() -> void:
 	ol.free()
 	GameState.flags = was_flags
 	GameState.stats = was_stats
+
+
+## Anvil's and Rime's late goals fit the wallet of the hour they are made for. A planet cleaned far ahead of
+## its bases must not get the rest for nothing.
+func test_a_late_goal_pays_no_more_than_a_tenth_of_what_was_earned() -> void:
+	var g: Goals = _make()
+	g.chain = [{"id": "x_pct25", "type": "planet_pct", "target": 0.25, "pay_least": 40000, "reward": {"cubes": 5.0e12, "parts": 200}}]
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(2.0e14).serialize()
+	assert_eq(float(g.reward_of(0)["cubes"]), 5.0e12, "at its hour: all of it")
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(1.234e10).serialize()
+	assert_almost_eq(float(g.reward_of(0)["cubes"]), 1.2e9, 1.0, "far too early: a tenth, on two digits")
+	assert_eq(int(g.reward_of(0)["parts"]), 200, "Parts stay")
+	GameState.stats["cubes_earned_total"] = [0.0, 0]
+	assert_almost_eq(float(g.reward_of(0)["cubes"]), 40000.0, 0.01, "never under what it always paid")
+	assert_eq(float(g.chain[0]["reward"]["cubes"]), 5.0e12, "the list itself is left alone")
+
+
+func test_the_late_goals_of_rime_and_anvil_grow() -> void:
+	for id: String in ["rime", "anvil"]:
+		var last: float = 0.0
+		var n: int = 0
+		for d: Dictionary in (JSON.parse_string(FileAccess.get_file_as_string("res://data/planets/%s/route.json" % id)) as Dictionary)["goals"]:
+			assert_eq(d.has("pay_least"), (d["reward"] as Dictionary).has("cubes"), str(d["id"]))
+			if d.has("pay_least"):
+				var cap := float(d["reward"]["cubes"])
+				assert_gt(float(d["pay_least"]), 0.0, str(d["id"]))
+				assert_gt(cap, float(d["pay_least"]), str(d["id"]))
+				# Anvil's small jobs can still pay during the story. Only its seven
+				# cleanup milestones follow the late price curve.
+				if id == "anvil" and d["type"] != "planet_pct":
+					assert_lte(cap, 80000.0, str(d["id"]))
+					continue
+				n += 1
+				assert_gt(cap, last, str(d["id"]))
+				last = cap
+		assert_eq(n, 15 if id == "rime" else 7, id)

@@ -380,7 +380,7 @@ class Kit:
 ## up a post needs about three times that to put the same light on the ground.
 ## The beat of a base coming alive when its workbench is fixed (the sound track times its cue to it):
 ## from the bench snapping upright, FIX_DARK_S of dark, then PowerFx.STUTTER (0.65 s: on 0.06, off
-## 0.12, dim 0.05, off 0.30, on 0.04, dim 0.08), steady light from 1.15 s.
+## 0.12, dim 0.05, off 0.30, then on), all of the base alight from 1.15 s.
 const FIX_DARK_S: float = 0.5
 static var events: YardLight = YardLight.new()
 
@@ -436,14 +436,22 @@ static func night_light(l: Light3D, energy: float) -> void:
 ## Sets every night light for the sun's direction (`to_sun`: unit vector toward the sun, world space).
 ## On the globe "up" at a light is away from the planet's centre. Cheap: a few dozen lights.
 static func drive_night_lights(tree: SceneTree, to_sun: Vector3) -> void:
+	_to_sun = to_sun
 	for n: Node in tree.get_nodes_in_group(NIGHT_GROUP):
 		var l: Light3D = n as Light3D
 		if l == null or not l.is_inside_tree() or not l.visible:
 			continue
-		var at: Vector3 = l.global_position
-		var up: Vector3 = at.normalized() if at.length() > 500.0 else Vector3.UP
-		var night: float = smoothstep(0.22, -0.04, to_sun.dot(up))
-		l.light_energy = float(l.get_meta("night_e", l.light_energy)) * lerpf(DAY_K, 1.0, night)
+		_drive_night_light(l, to_sun)
+
+
+static var _to_sun: Vector3 = Vector3.ZERO  # as last driven (zero: nothing drives the lights)
+
+
+static func _drive_night_light(l: Light3D, to_sun: Vector3) -> void:
+	var at: Vector3 = l.global_position
+	var up: Vector3 = at.normalized() if at.length() > 500.0 else Vector3.UP
+	var night: float = smoothstep(0.22, -0.04, to_sun.dot(up))
+	l.light_energy = float(l.get_meta("night_e", l.light_energy)) * lerpf(DAY_K, 1.0, night)
 
 
 # --- States ---------------------------------------------------------------------------------------
@@ -492,7 +500,8 @@ static func set_powered(root: Node, on: bool) -> void:
 
 
 ## The "it comes back on" moment for a Kit build (world3's stutter, planet/power_fx.gd): after
-## `delay` s a spark, a few stutters, then steady light.
+## `delay` s a spark, a few stutters (one fade when it is not its turn: PowerFx.may_stutter), then
+## steady light.
 ## quiet: no spark and no "clunk" of its own (the workbench's beat has one sound: Audio "bench_on").
 static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool = false) -> void:
 	if host == null or node == null:
@@ -506,6 +515,12 @@ static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool =
 		if node is Node3D and (node as Node3D).is_inside_tree():
 			Vfx.burst("sparkle", (node as Node3D).global_position + Vector3(0, 1.0, 0), Color(1.0, 0.85, 0.5), 0.4)
 		Audio.play("clunk", randf_range(1.6, 2.0), -14.0))
+	if not PowerFx.may_stutter(delay):
+		tw.tween_callback(func() -> void:
+			if is_instance_valid(node):
+				set_powered(node, true)
+				_fade_lights(node))
+		return
 	for s: Array in PowerFx.STUTTER:
 		var on: bool = float(s[0]) > 0.5
 		tw.tween_callback(func() -> void:
@@ -513,6 +528,20 @@ static func flicker_on(host: Node, node: Node, delay: float = 0.0, quiet: bool =
 				set_powered(node, on))
 		if float(s[1]) > 0.0:
 			tw.tween_interval(float(s[1]))
+
+
+## The lights under a lamp that was just switched on come up from dark (its glass is lit at once: the
+## Kit's lamps share their materials).
+static func _fade_lights(node: Node) -> void:
+	var list: Array[Node] = node.find_children("*", "Light3D", true, false)
+	if node is Light3D:
+		list.append(node)
+	for n: Node in list:
+		var l := n as Light3D
+		if l.visible and l.is_inside_tree() and l.has_meta("yard_light"):
+			if l.is_in_group(NIGHT_GROUP) and _to_sun != Vector3.ZERO:
+				_drive_night_light(l, _to_sun)  # a dark light kept its night energy: by day the fade overshot
+			l.create_tween().tween_property(l, "light_energy", l.light_energy, PowerFx.FADE_S).from(0.0)
 
 
 ## Re-paints every Kit mesh under `root` at a new wear (broken -> repaired): a new kit state.
@@ -541,6 +570,22 @@ static func solid(parent: Node3D, size: Vector3, pos: Vector3, nm: String = "Sol
 	sb.add_child(cs)
 	parent.add_child(sb)
 	return sb
+
+
+## The whole of a machine, for the follow camera alone: it treats the box as a wall (comes in front of
+## it, or climbs over it), so no roof or sign stands between it and Lumi. Without a body, so nothing
+## bumps into it and no query finds it; under the machine, so it counts once that is built.
+## `shell`: the meshes of one he can step into, open toward +Z. With him inside, the camera looks through
+## them from the other sides (SphereCam._see_into).
+static func view_wall(machine: Node3D, size: Vector3, pos: Vector3, shell: Array[MeshInstance3D] = []) -> void:
+	var cs := CollisionShape3D.new()
+	cs.name = "ViewWall"
+	cs.shape = PropColliders.box_shape(size)
+	cs.position = pos
+	cs.add_to_group(&"view_wall")
+	if not shell.is_empty():
+		cs.set_meta("shell", shell)
+	machine.add_child(cs)
 
 
 # --- The lean-to, workbench, yard lamp and generator ---------------------------------------------
@@ -824,6 +869,7 @@ static func dress_bench(bench: Node3D) -> void:
 	await YardModels.fetch(YardModels.BENCH)
 	var body: MeshInstance3D = bench.get_child(0)
 	body.set_meta("yard_bench", true)
+	body.add_to_group("yard_bench")
 	YardModels.bench_part(body, "Body")
 	# [art-bases] The Settlers' storm lantern stands on the bench top. Owner's rule: nothing works when
 	# you land, only what you fix or build. So it is dark while the bench is broken and comes on, with

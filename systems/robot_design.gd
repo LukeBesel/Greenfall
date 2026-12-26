@@ -93,7 +93,7 @@ static func _wear(fleet: Fleet, type_id: String, key: String, value: Variant) ->
 	var d: Dictionary = of(type_id).duplicate(true)
 	d[key] = value
 	_all()[type_id] = d
-	if key == "theme":
+	if key in ["theme", "parts"]:  # both can change the speed (a suit, the Settler set)
 		EventBus.crew_design_changed.emit(type_id + ".speed")
 	GameState.inc_stat("robot_designs_changed")
 	apply_type(fleet, type_id)

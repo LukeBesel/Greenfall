@@ -50,10 +50,12 @@ func setup() -> void:
 	if DevHooks.has("treasure-at") and not placed.is_empty():
 		_dev_go.call_deferred(DevHooks.get_s("treasure-at", ""))
 	_connect_crew()
+	if not letter(planet).is_empty():
+		_open_letter.call_deferred()  # all found, but the game was closed before the letter came
 
 
 func _exit_tree() -> void:
-	_release()
+	_disconnect_crew()
 
 
 ## The find that is due: the first one past its share that lies nowhere yet. {} when there is none, or
@@ -184,10 +186,11 @@ func _open_letter() -> void:
 	var key: String = "crew_finds_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	await get_tree().create_timer(4.0, false).timeout
-	var dv: DocumentView = world.get("doc_view") as DocumentView if is_instance_valid(world) else null
+	var dv: DocumentView = await _letter_reader(4.0)
+	if dv == null:
+		return
 	var doc: Dictionary = letter(planet)
-	if doc.is_empty() or dv == null:
+	if doc.is_empty() or bool(GameState.flags.get(key, false)):
 		return
 	GameState.flags[key] = true
 	var so: Node = world.get("orbit")
@@ -201,10 +204,19 @@ func _open_letter() -> void:
 
 func _connect_crew() -> void:
 	var c: SphereCrew = SphereCrew.active
-	if c == _crew_node or not is_instance_valid(c):
+	if c == _crew_node:
 		return
-	_crew_node = c
-	c.cell_cleaned.connect(_on_cell)
+	_disconnect_crew()
+	if is_instance_valid(c):
+		_crew_node = c
+		c.cell_cleaned.connect(_on_cell)
+
+
+func _disconnect_crew() -> void:
+	_release()  # _mine still needs the old crew to let its waiting robot go
+	if is_instance_valid(_crew_node) and _crew_node.cell_cleaned.is_connected(_on_cell):
+		_crew_node.cell_cleaned.disconnect(_on_cell)
+	_crew_node = null
 
 
 func _on_cell(cell: int) -> void:

@@ -65,7 +65,7 @@
       },
       "requires_flag": "first_sprout"
     },
-    "sled_post": {"_doc": "The call spot for the hover-sled (systems/camp/sled_post.gd), by the rocket pad where the sled parks. Offered once a sled is owned (flags.sled_owned). E there brings a sled left anywhere on the planet back (data/patch.json sled_call).", "name": "Sled Post", "desc": "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard.", "cost": {"cubes": 800, "parts": 40}, "requires_level": 1, "requires_bench": true, "requires_flag": "sled_owned", "hidden_until_unlocked": true},
+    "sled_post": {"_doc": "The call spot for the hover-sled (systems/camp/sled_post.gd), by the rocket pad where the sled parks. Offered once a sled is owned (flags.sled_owned). E there brings a sled left anywhere on the planet back (data/patch.json sled_call).", "name": "Sled Post", "desc": "Press the button by the rocket pad to call your hover-sled back to the yard.", "cost": {"cubes": 800, "parts": 40}, "requires_level": 1, "requires_bench": true, "requires_flag": "sled_owned", "hidden_until_unlocked": true},
     "bot_bay": {
       "_doc": "[v10pace] The Bot Bay machine (systems/camp/bot_bay.gd). Its name, text, price and conditions are the workbench tier that used to hold it: data/workbench.json tiers[1].",
       "name": "Bot Bay",
@@ -87,7 +87,7 @@
     },
     "glim": {
       "name": "Repair Juno",
-      "desc": "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way.",
+      "desc": "Juno lights the way. Ask him to scan the ground for trash you missed.",
       "cost": {"cubes": 80, "parts": 25},
       "requires_bench": true,
       "requires_flag": "glim_ready",

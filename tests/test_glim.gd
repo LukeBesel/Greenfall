@@ -293,3 +293,16 @@ func test_locker_edits_glim() -> void:
 	lp.set_editing("target:glim")
 	await wait_process_frames(2)  # the previous Lumi editor is freed at the end of the frame
 	assert_true(lp._editor is GlimPanel.GlimLooksEditor, "and his looks editor opens")
+
+
+## Third Mac, 25 Dec 2026: beside a Bot Bay the camera came close and Juno filled a corner of the picture.
+func test_he_keeps_clear_of_the_play_camera() -> void:
+	var up := Vector3(0.0, 1.0, 0.0)
+	var at := Vector3(0.4, 1.7, 0.3)
+	assert_eq(GlimBot.clear_of(at, Vector3(0.0, 2.0, 5.0), up), at, "far from the camera nothing changes")
+	assert_eq(GlimBot.clear_of(at, Vector3.INF, up), at, "nor under another camera")
+	var eye := Vector3(0.1, 1.9, 0.9)
+	var moved: Vector3 = GlimBot.clear_of(at, eye, up)
+	assert_almost_eq(moved.distance_to(eye), GlimBot.LENS_M, 0.001, "close by he moves out of its way")
+	assert_almost_eq(moved.y, at.y, 0.001, "at his own height")
+	assert_gt((moved - eye).slide(up).normalized().dot((at - eye).slide(up).normalized()), 0.999, "straight away from it")

@@ -14,6 +14,7 @@ signal line_out(text: String, stage: int)
 const CHATTER_MULT: float = 0.35
 const CHATTER_GAP_S: float = 150.0
 const BACKLOG_MAX: int = 6
+const RETURN_GAP_S := 8.0
 ## [v4calm] Owner item 49 ("far too many messages"): reward chatter and stat remarks are cut. These
 ## triggers never speak; story beats, goals and warnings still do.
 const MUTED: Array[String] = ["hex_clean", "perfect", "upgrade", "idle", "part_rare", "milestone", "streak_max", "egg_found", "bloom_milestone", "event_won"]
@@ -31,11 +32,17 @@ var _yard_sale_s := 0.0
 var _growth_s := 0.0
 var _garden_site := -1
 var _garden_s := 0.0
+var _return_s := 0.0
+var _since_start_s := -1.0  # from the first page through the last, negative between messages
+var _last_start := 0
+var _resting := false
 
 
 func _ready() -> void:
 	lines = Economy.read_json("res://data/wren_lines.json")
 	line_started.connect(_gate)  # [onboard]
+	if world:
+		add_child(PlanetNews.new())
 	var fleet := world.get("fleet") as SphereFleet if world else null
 	if fleet and fleet.crew:
 		fleet.crew.hub_bale_cashed.connect(_yard_sale.bind(fleet.crew.hub_cell))
@@ -317,13 +324,17 @@ static func fill(template: String, vars: Dictionary) -> String:
 func _bar_busy() -> bool:
 	# Boarding and story shots own the radio. Flight cues such as the
 	# failed climb go straight to Subtitles. Ordinary calls wait here.
-	if Subtitles.film_holds_toasts:
+	if Subtitles.film_holds_toasts or Subtitles.race_holds:
 		return true
 	var s: Subtitles = Subtitles.current
 	if CdFinds.reading_first_card(world):
 		return true
 	if not is_instance_valid(s):
 		return false
+	# The bar would insert speech ahead of the rest of a long notice.
+	# Give its remaining pages the same turn as its first one.
+	if _since_start_s >= 0.0 and s.needs_bar():
+		return true
 	return s.is_busy("wren") or s.is_busy("glim") \
 		or (not _queue.is_empty() and _queue[0].get("after_story", false) and s.is_busy("toast:story"))
 
@@ -338,7 +349,66 @@ func _room_for_moment() -> bool:
 		and is_instance_valid(Subtitles.current) and Subtitles.current.guide_ready()
 
 
+## One radio window after a film or a landing. WREN is here even before
+## his tower is up. The first slot belongs to the usual priority order.
+func after_scene() -> void:
+	_return_s = Subtitles.PACE_WINDOW_S
+
+
+func _space_messages(delta: float) -> void:
+	var bar := Subtitles.current
+	if not is_instance_valid(bar) or bar.world != world:
+		return
+	# Cine, the look back, old TVs and HubHop all reserve the bar.
+	# The first seed and the old finale just lower it with the HUD.
+	if Subtitles.film_holds_toasts or (Subtitles.scene_up() and StoryScene.busy(world)):
+		if _resting and bar.hushed():
+			bar.hush(0.0)  # the next film owns its cue times
+		_resting = false
+		_since_start_s = -1.0
+		_last_start = bar.starts_total
+		after_scene()
+		return
+	if _return_s <= 0.0:
+		return
+	if not bar.line_done.is_connected(_word_read):
+		bar.line_done.connect(_word_read)
+	# A landing title may already cover the first page. Record the
+	# start before waiting, and count only time on the visible bar.
+	var paused := not bar.visible or Loader.active or bar.hushed()
+	if _last_start != bar.starts_total:
+		_last_start = bar.starts_total
+		_since_start_s = 0.0
+	elif not paused and _since_start_s >= 0.0:
+		_since_start_s = _since_start_s + delta if bar.needs_bar() else -1.0
+	if paused:
+		return
+	_resting = false
+	# Drain a long welcome even at the longest subtitle setting.
+	if _return_s > delta or (_queue.is_empty() and not bar.needs_bar()):
+		_return_s = maxf(0.0, _return_s - delta)
+		if _return_s == 0.0:
+			_since_start_s = -1.0
+			bar.line_done.disconnect(_word_read)
+
+
+## Only after the final page. Pausing here keeps every waiting line in
+## priority order, with its receipt and the full time to read it.
+func _word_read(speaker: String) -> void:
+	var bar := Subtitles.current
+	if not is_instance_valid(bar) or bar.world != world or Subtitles.film_holds_toasts or Subtitles.scene_up():
+		return
+	if _since_start_s < 0.0 or not Subtitles.is_paced({"speaker": speaker}):
+		return
+	var remaining := RETURN_GAP_S - _since_start_s
+	_since_start_s = -1.0
+	if remaining > 0.0 and not bar.hushed():
+		_resting = true
+		bar.hush(remaining)
+
+
 func _process(delta: float) -> void:
+	_space_messages(delta)
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_chatter_t = maxf(0.0, _chatter_t - delta)
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
@@ -381,7 +451,7 @@ func _process(delta: float) -> void:
 			var cue: Callable = l.get("cue", Callable())
 			if cue.is_valid() and awake():
 				cue.call()
-			_cooldown = Subtitles.total_time(str(l["text"])) + 0.6  # [intro2] the line is fully read before the next
+			_cooldown = Subtitles.total_time(str(l["text"]), Subtitles.hold_now()) + 0.6  # [intro2] the line is fully read before the next
 	# Idle remark once per idle stretch.
 	if world and world.patch:
 		var idle: float = world.patch._idle_time

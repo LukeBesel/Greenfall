@@ -16,6 +16,8 @@ func before_all() -> void:
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"
 	GameState.new_game()
+	# The screen test starts with a completed set and the briefing behind Lumi.
+	GameState.flags["onboard_brief"] = true
 	_world = (load("res://scenes/slice.tscn") as PackedScene).instantiate()
 	add_child(_world)
 	var t0: int = Time.get_ticks_msec()
@@ -72,6 +74,7 @@ func _last_treasure() -> Treasures:
 
 
 func test_the_last_treasures_letter_waits_for_the_open_screen() -> void:
+	assert_true(bool(GameState.flags.get("onboard_brief", false)), "the briefing was already heard")
 	var t := _last_treasure()
 	assert_not_null(t)
 	if t == null:
@@ -106,6 +109,37 @@ func test_the_last_treasures_letter_waits_for_the_open_screen() -> void:
 
 
 ## Lumi still slides a little after the map key: the question about a disc under him paused the map.
+## The same for the last thing the robots turn up, which has a letter of its own (story/crew_finds.gd).
+func test_the_last_crew_finds_letter_waits_for_the_open_screen() -> void:
+	for d: Dictionary in Treasures.crew("rime"):
+		Treasures.keep(str(d["id"]))
+	GameState.flags.erase("crew_finds_set_rime")
+	assert_false(CrewFinds.letter("rime").is_empty(), "Rime's finds have a letter")
+	var finds := CrewFinds.new()
+	finds.world = _world
+	_world.add_child(finds)
+	finds.planet = "rime"
+	finds.set_process(false)
+	finds.call("_open_letter")
+	await _wait(0.3)
+	await _tap("open_globe")
+	await get_tree().create_timer(5.5).timeout  # game time like the letter's own four seconds, which slow frames stretch, but it goes on in a pause
+	assert_true(_so().layers.survey.is_open, "the map is open")
+	assert_false(_doc().is_open, "the letter does not open over the map")
+	assert_false(bool(GameState.flags.get("crew_finds_set_rime", false)), "and does not count as read")
+	if _doc().is_open:
+		await _tap("pause")
+	await _tap("pause")
+	assert_false(_so().layers.survey.is_open, "Esc shuts the map")
+	await get_tree().create_timer(2.0).timeout
+	assert_true(_doc().is_open, "and then the letter comes")
+	await _tap("interact")
+	assert_false(_doc().is_open or get_tree().paused, "E closes it")
+	assert_true((_world.get("patch") as Patch).input.enabled, "Lumi has the keys")
+	finds.queue_free()
+	await _wait(0.3)
+
+
 func test_a_scratched_disc_does_not_ask_over_the_map() -> void:
 	var finds: CdFinds = null
 	for n: Node in _world.find_children("*", "", true, false):

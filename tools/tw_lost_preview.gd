@@ -165,7 +165,7 @@ func _play() -> void:
 		await _seconds(1.0)
 	_say("the whole of it: %.1f min" % ((_now() - began) / 60.0), true)
 	_say("he left the wheel by himself", not _run_.boat.aboard)
-	_say("the card goes on (%s)" % _card_.current().get("id"), str(_card_.current().get("id")) == "hub_fly_12")
+	_say("the card goes on (%s)" % _card_.current().get("id"), str(_card_.current().get("id")) == "tw_wind_warn")  # the big wind follows
 	_say("the marker shows the way on", _card_.waypoint_target() is Vector3)
 	_say("the controls are his again", (_lumi.input as PlayerInput).enabled and not get_tree().paused)
 

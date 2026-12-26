@@ -11,6 +11,8 @@ static func setup(s: Node) -> void:
 	# it over reloads; here it is taken first so this snapshot does not depend on that.
 	if CdFinds.FIRST_KEY + Tunes.first_cd_id() in CdFinds.pending():
 		CdFinds.pending().erase(CdFinds.FIRST_KEY + Tunes.first_cd_id())
+	if not Tunes.first_cd_found():
+		Tunes.st().erase("first_s")
 		Tunes.find_first_cd()
 	GameState.stats["hexes_cleaned"] = maxf(float(GameState.stats.get("hexes_cleaned", 0.0)), 22.0)
 	Radio.note_planet("ochre", 3)

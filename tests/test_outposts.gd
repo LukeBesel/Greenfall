@@ -235,6 +235,21 @@ func test_upgrades_bigger_skip_then_recharge_pad() -> void:
 	assert_eq(int(GameState.stats.get("outpost_pads", 0)), 1)
 
 
+## E pressed again while the parts still drop in: the answer was English in every language.
+func test_a_second_press_during_the_build_answers_in_the_players_language() -> void:
+	var op: Outposts = _world().outposts
+	_rich()
+	op.repair(0, false, true)
+	op.items[0].busy = true
+	var before: String = TranslationServer.get_locale()
+	TranslationServer.set_locale("de")
+	var said: String = op.upgrade_block(0)
+	var want: String = TranslationServer.translate("Building.")
+	TranslationServer.set_locale(before)
+	assert_eq(said, want)
+	assert_ne(said, "Building.", "German has its own word")
+
+
 func test_upgrade_prompt_keeps_the_price_bale_rate_and_action_at_720p() -> void:
 	var w := _world()
 	var posts := w.outposts
@@ -394,6 +409,27 @@ func test_recharge_pad_speeds_up_robots() -> void:
 	assert_eq(Outposts.charge_mult(bot, w, 0.1), 1.0, "spent")
 
 
+## The pad's promise held only for the flat game's robots: the crews on the globe never asked it.
+func test_a_charged_crew_robot_drives_faster() -> void:
+	var way: Array[float] = []
+	for charge: float in [1.0, 1.4]:
+		var b := SphereBot.new()
+		b.surface = SphereSurface.new()
+		b.surface.radius = 500.0
+		b.avoid_static = false
+		add_child_autofree(b)
+		b.set_physics_process(false)
+		b.dir = Vector3.UP
+		b.heading = Vector3.FORWARD
+		b.speed = 3.0
+		b.charge = charge
+		b.goal = Vector3(0, 1, -0.2).normalized()
+		for i: int in 120:
+			b.step(1.0 / 60.0)
+		way.append(b.dir.angle_to(Vector3.UP) * 500.0)
+	assert_almost_eq(way[1] / way[0], 1.4, 0.05)
+
+
 func test_levels_persist_into_a_new_district_load() -> void:
 	var w: FakeWorld = _world()
 	w.outposts.repair(1, false, true)
@@ -417,3 +453,34 @@ func test_outpost_achievements_and_wren_lines_exist() -> void:
 	var lines: Dictionary = Economy.read_json("res://data/wren_lines.json")
 	assert_true(lines.has("outpost_repaired"))
 	assert_eq((lines["outpost_repaired"] as Array).size(), 3, "one pool per WREN stage")
+
+
+## The hut and the tipped skip are 2 m wide: the camera looked past them as past a post, with Lumi hidden.
+func test_the_camera_comes_in_front_of_the_wreck() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var panels := o.get_node("Ruin").find_children("*", "CollisionShape3D", true, false).filter(func(n: Node) -> bool: return n.is_in_group(&"shelter_panel"))
+	assert_eq(panels.size(), 3, "the hut, its fallen roof and the skip")
+	for y: float in [0.3, 0.9, 1.5]:
+		assert_true(panels.any(func(n: CollisionShape3D) -> bool:
+			var half := (n.shape as BoxShape3D).size * 0.5
+			return AABB(-half, half * 2.0).has_point(n.global_transform.affine_inverse() * (o.global_transform * (Outpost.KIOSK + Vector3(0, y, 0))))), "%.1f m up in the hut" % y)
+
+
+## The tipped skip's boxes stood over its floor, 0.6 m off: he walked half into it, and with his back
+## to it the camera stopped inside.
+func test_the_tipped_skip_is_solid_where_it_lies() -> void:
+	var o := Outpost.new()
+	add_child_autofree(o)
+	o.setup(2, 0, null)
+	var sk: Vector3 = Outpost._skip_size(1)
+	var lies := Transform3D(Basis.from_euler(Vector3(deg_to_rad(-84), deg_to_rad(14), 0)), Outpost._skip_pos(1) + Vector3(-0.2, sk.z * 0.5, -0.2))
+	var boxes := o.find_children("*", "CollisionShape3D", true, false).filter(func(n: CollisionShape3D) -> bool: return n.shape is BoxShape3D)
+	for solid: bool in [true, false]:
+		var mine := boxes.filter(func(n: CollisionShape3D) -> bool: return (n.get_parent() is CollisionObject3D) == solid)
+		for h: float in [0.12, 0.5, 0.88]:
+			var at: Vector3 = o.global_transform * (lies * Vector3(0, sk.y * h, 0))
+			assert_true(mine.any(func(n: CollisionShape3D) -> bool:
+				var half := (n.shape as BoxShape3D).size * 0.5
+				return AABB(-half, half * 2.0).has_point(n.global_transform.affine_inverse() * at)), "%s, %.2f of the way in" % ["solid" if solid else "seen by the camera", h])

@@ -1,0 +1,66 @@
+{
+ "Bump the beetles back into their pipes. Leave the ducks alone.": {
+  "de": "Stups die Käfer zurück in ihre Rohre. Lass die Enten in Ruhe.",
+  "es": "Empuja los escarabajos de vuelta a sus tubos. Deja en paz a los patos.",
+  "fr": "Pousse les scarabées dans leurs tuyaux. Laisse les canards tranquilles.",
+  "ja": "虫にぶつかってパイプにもどそう。アヒルはそっとしておくこと。",
+  "pt_BR": "Empurre os besouros de volta para os canos. Deixe os patos em paz.",
+  "zh_CN": "把甲虫撞回管子里。别碰鸭子。"
+ },
+ "Beetles left: %d": {
+  "de": "Käfer übrig: %d",
+  "es": "Escarabajos restantes: %d",
+  "fr": "Scarabées restants : %d",
+  "ja": "のこりの虫：%d",
+  "pt_BR": "Besouros restantes: %d",
+  "zh_CN": "剩余甲虫：%d"
+ },
+ "Beetle Bop": {
+  "de": "Käferstups",
+  "es": "Topa al escarabajo",
+  "fr": "Tape-scarabée",
+  "ja": "虫たたき",
+  "pt_BR": "Bate-besouro",
+  "zh_CN": "打甲虫"
+ },
+ "Bump the beetles, not the ducks": {
+  "de": "Stups die Käfer, nicht die Enten",
+  "es": "Dale a los escarabajos, no a los patos",
+  "fr": "Tape les scarabées, pas les canards",
+  "ja": "アヒルをよけて虫にぶつかろう",
+  "pt_BR": "Acerte os besouros, não os patos",
+  "zh_CN": "撞甲虫，别撞鸭子"
+ },
+ "Gliding after a hop": {
+  "de": "Gleiten nach dem Sprung",
+  "es": "Planear tras un salto",
+  "fr": "Planer après un saut",
+  "ja": "ジャンプのあとの滑空",
+  "pt_BR": "Planar depois do pulo",
+  "zh_CN": "跳起后滑翔"
+ },
+ "Unlocked: gliding. Hop, then press {jump} again in the air and hold it.": {
+  "de": "Freigeschaltet: Gleiten. Spring, drück {jump} in der Luft noch einmal und halte es.",
+  "es": "Desbloqueado: planear. Salta, pulsa {jump} otra vez en el aire y mantenlo.",
+  "fr": "Débloqué : planer. Saute, appuie encore sur {jump} en l’air et maintiens.",
+  "ja": "解放：滑空。ジャンプして、空中でもう一度{jump}を押しつづける。",
+  "pt_BR": "Desbloqueado: planar. Pule, aperte {jump} de novo no ar e segure.",
+  "zh_CN": "已解锁：滑翔。跳起后在空中再按一次 {jump} 并按住。"
+ },
+ "Beetle feelers": {
+  "de": "Käferfühler",
+  "es": "Antenas de escarabajo",
+  "fr": "Antennes de scarabée",
+  "ja": "虫の触角",
+  "pt_BR": "Antenas de besouro",
+  "zh_CN": "甲虫触角"
+ },
+ "Get the master score in Beetle Bop": {
+  "de": "Erreiche die Meisterpunktzahl im Käferstups",
+  "es": "Consigue la puntuación de maestro en Topa al escarabajo",
+  "fr": "Atteins le score de maître à Tape-scarabée",
+  "ja": "虫たたきで達人の点数をとる",
+  "pt_BR": "Consiga a pontuação de mestre no Bate-besouro",
+  "zh_CN": "在“打甲虫”中拿到大师分"
+ }
+}

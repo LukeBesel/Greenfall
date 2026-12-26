@@ -104,6 +104,15 @@ func _ready() -> void:
 		close_menu()
 		codex_requested.emit())
 	buttons.append(codex_btn)
+	# [look-back] A restored planet's film and look back, for as long as Lumi is on it.
+	var again_btn: Button = _button(vb, "", func() -> void:
+		close_menu()
+		var here: Node = get_parent()
+		get_tree().create_timer(0.25).timeout.connect(func() -> void:
+			if is_instance_valid(here):
+				LookBack.watch_again(here)))
+	again_btn.name = "AgainBtn"
+	buttons.append(again_btn)
 	var keeps: Button = _button(vb, tr("Keepsakes"), func() -> void:  # [extras] radio, album, nursery
 		close_menu()
 		ExtrasPanel.open_for(get_parent(), ""))
@@ -266,6 +275,8 @@ func _open_settings() -> void:
 ## A save that fails (a full disk) keeps the player here with the reason; a second press leaves anyway.
 func _quit_to_title() -> void:
 	SaveManager.save_game()
+	if SaveManager.ask_before_leaving():
+		return
 	if SaveManager.write_failed and not _save_failed:
 		_say_unsaved()
 		return
@@ -326,6 +337,10 @@ func open_menu() -> void:
 	var fb: Button = _menu.find_child("FilmBtn", true, false) as Button  # [v11film]
 	if fb:
 		fb.visible = Intro.rewatch_offered(get_parent())
+	var ab: Button = _menu.find_child("AgainBtn", true, false) as Button  # [look-back]
+	if ab:
+		ab.visible = LookBack.can_watch_again(get_parent())
+		ab.text = LookBack.again_text()
 	LateMenu.refresh(self)  # [late] show Garden Mode / Ark Bridge once they are open
 	_link_focus()
 	_fit()
@@ -447,7 +462,7 @@ func close_menu() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and not _settings.is_open and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and not _settings.is_open and (Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		close_menu()
 		get_viewport().set_input_as_handled()
 

@@ -3,14 +3,22 @@ render_mode cull_disabled, blend_mix, depth_draw_never;
 // [ochre-land] A haul road between Ochre's bases (OchreHinter): a strip of graded, compacted
 // ground with two tyre ruts, a crown of loose gravel between them and a windrow at each edge.
 // The edge thins out through gravel into the open ground (blended, so no line shows where the road
-// ends). Ruined: sand has drifted over it in tongues. Tidy (the ground round it cleaned): swept.
+// ends). Ruined: sand has drifted over it in tongues, and in wind it runs across in thin streams.
+// Tidy (the ground round it cleaned): swept.
 // Per instance (MultiMesh custom data): x = metres along the road at the strip's start,
 // y = the strip's length, z = 1 when tidy, w = a seed.
 uniform sampler2D bed_tex : source_color, filter_linear_mipmap, repeat_enable;
-uniform vec3 bed = vec3(0.2, 0.14, 0.115);
-uniform vec3 dust = vec3(0.255, 0.185, 0.15);
+uniform vec3 bed = vec3(0.255, 0.195, 0.165);
+uniform vec3 dust = vec3(0.325, 0.25, 0.21);
 uniform float half_width = 2.8;
+// Blown sand (OchreLandAir sends these a few times a second).
+uniform float blow = 0.0;                   // 0 still air .. 1 a sand drift
+uniform vec3 wind = vec3(1.0, 0.0, 0.0);    // where the air goes, in the world, unit length
+uniform float pace = 1.0;                   // slower with reduced motion
+uniform float fine_sand = 1.0;              // 0 on Low: one layer of threads
+uniform vec3 blown = vec3(0.37, 0.275, 0.215);
 
+varying float drive; // how squarely the wind crosses this strip, -1 .. 1
 varying vec2 road;   // metres across (0 at the middle), metres along
 varying float tidy;
 varying float seed;
@@ -42,6 +50,7 @@ void vertex() {
 	road = vec2(UV.x * half_width, INSTANCE_CUSTOM.x + UV.y * INSTANCE_CUSTOM.y);
 	tidy = INSTANCE_CUSTOM.z;
 	seed = INSTANCE_CUSTOM.w;
+	drive = dot(normalize(MODEL_MATRIX[0].xyz), wind);
 	// The far ground is a coarser mesh than the near one: lift the strip a little with distance
 	// so the road is never swallowed by it (seen from the air).
 	vec3 wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -54,7 +63,8 @@ void fragment() {
 	vec2 p = road;
 	float grit = vnoise(p * 7.0);
 	float fine = vnoise(p * 23.0);
-	float close = 1.0 - smoothstep(0.02, 0.1, length(fwidth(road)));
+	float fw = length(fwidth(road));
+	float close = 1.0 - smoothstep(0.02, 0.1, fw);
 	// How much road there is here: full in the middle, thinning out over the last metre through
 	// gravel and dust, so it never ends in a line. Ruined, sand lies over it in long low tongues.
 	float rag = vnoise(p * 0.45) * 0.5 + vnoise(p * 1.7) * 0.3 + grit * 0.2;
@@ -75,21 +85,40 @@ void fragment() {
 	float tread = 0.5 + 0.5 * sin(p.y * 9.0 + ax * 6.0);
 	col *= 1.0 - rut * mix(0.24, 0.32, tidy) * (0.86 + 0.14 * tread * close);
 	col *= 1.0 + lip * 0.12;
-	// Stones: pale chips, thick where no wheel goes.
+	// Stones: pale chips, thick where no wheel goes. Further off, and where the stone of this spot is too
+	// small to show, none of it is worked out: the picture is the same.
 	vec2 sp = p * 5.5;
 	vec2 id = floor(sp);
-	vec2 off = vec2(hash(id), hash(id + 17.0)) * 0.6 + 0.2;
 	float size = hash(id + 41.0);
-	vec2 to = fract(sp) - off;
-	float turn = hash(id + 29.0) * 6.283;
-	to = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * to;
-	float shape = length(to * vec2(1.0, 1.7)) + (vnoise(p * 31.0) - 0.5) * 0.12;
-	float where = smoothstep(0.35, 0.75, vnoise(p * 0.8 + 11.0)) * (1.0 - 0.8 * rut);  // washed together in patches
-	float stone = smoothstep(0.26 * size, 0.17 * size, shape) * step(0.92 - 0.5 * where, size) * close;
-	col *= 1.0 - 0.35 * smoothstep(0.34 * size, 0.2 * size, shape) * step(0.92 - 0.5 * where, size) * close;  // its own shade
-	col = mix(col, vec3(0.3, 0.215, 0.17) * (0.55 + 0.75 * hash(id + 5.0)), stone * 0.8);
+	if (close > 0.0 && size >= 0.42) {
+		vec2 off = vec2(hash(id), hash(id + 17.0)) * 0.6 + 0.2;
+		vec2 to = fract(sp) - off;
+		float turn = hash(id + 29.0) * 6.283;
+		to = mat2(vec2(cos(turn), sin(turn)), vec2(-sin(turn), cos(turn))) * to;
+		float shape = length(to * vec2(1.0, 1.7)) + (vnoise(p * 31.0) - 0.5) * 0.12;
+		float where = smoothstep(0.35, 0.75, vnoise(p * 0.8 + 11.0)) * (1.0 - 0.8 * rut);  // washed together in patches
+		float stone = smoothstep(0.26 * size, 0.17 * size, shape) * step(0.92 - 0.5 * where, size) * close;
+		col *= 1.0 - 0.35 * smoothstep(0.34 * size, 0.2 * size, shape) * step(0.92 - 0.5 * where, size) * close;  // its own shade
+		col = mix(col, vec3(0.3, 0.215, 0.17) * (0.55 + 0.75 * hash(id + 5.0)), stone * 0.8);
+	}
 	// Dust settles on what is not driven.
 	col = mix(col, dust * (0.7 + 0.5 * tex.r), mix(0.42, 0.12, tidy) * (0.3 + 0.7 * vnoise(p * 0.4)) * (1.0 - 0.6 * rut));
+	// Sand on the wind: thin streams cross the road, more of them in a gust. Where the wind blows along
+	// the road there are none, and a swept road has few.
+	float force = blow * smoothstep(0.12, 0.5, abs(drive)) * mix(1.0, 0.35, tidy);
+	if (force > 0.02 && fw < 0.16) {
+		float down = road.x * sign(drive);       // metres down the wind
+		float lane = road.y - down * 0.35;       // and across it: the streams run a little aslant
+		float run = down * 0.5 - TIME * 1.3 * pace;
+		float thread = vnoise(vec2(run, lane * 2.7));
+		if (fine_sand > 0.5) {
+			thread = thread * 0.65 + vnoise(vec2(run * 2.1 + 3.0, lane * 6.3)) * 0.35;
+		}
+		float gust = 0.72 + 0.28 * sin(lane * 0.05 - TIME * 0.3 * pace);
+		float stream = smoothstep(0.84 - 0.4 * force * gust, 0.97, thread) * smoothstep(0.16, 0.08, fw);
+		col = mix(col, blown * (0.85 + 0.3 * grit), stream * 0.75);
+		thick = max(thick, stream * 0.5 * smoothstep(1.0, 0.8, e));  // they run on over the thin edge
+	}
 	// Swept and with grass beside it the bare red shouts: greyer then, and greener towards the edge.
 	col = mix(col, vec3(dot(col, vec3(0.3, 0.5, 0.2))) * vec3(1.08, 0.98, 0.88), 0.45 * tidy);
 	col = mix(col, vec3(0.085, 0.1, 0.05), tidy * 0.6 * smoothstep(0.62, 0.95, e + (rag - 0.5) * 0.5));

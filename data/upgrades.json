@@ -7,7 +7,7 @@
       "name": "Baler",
       "tab": "patch",
       "icon": "press",
-      "desc": "Make bales anywhere. Press when the check appears for a 50% bonus at the scale.",
+      "desc": "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales.",
       "stat": "baler_unlocked",
       "mode": "add",
       "amount": 1.0,
@@ -37,14 +37,14 @@
       "name": "Chest Size",
       "tab": "patch",
       "icon": "box",
-      "desc": "A bigger chest. Fewer trips to the bin.",
+      "desc": "Hold more loose trash between trips to the bin.",
       "stat": "capacity",
       "mode": "add",
       "amount": 5.0,
       "unit": "",
       "base_cost": 35,
       "growth": 1.55,
-      "max_level": 25
+      "max_level": 25, "lumi_levels": [[16, 15], [21, 25]]
     },
     {
       "id": "scoop_width",
@@ -59,7 +59,7 @@
       "unit": " m",
       "base_cost": 55,
       "growth": 1.6,
-      "max_level": 20
+      "max_level": 20, "lumi_levels": [[11, 10], [16, 15]]
     },
     {
       "id": "tread_speed",
@@ -74,7 +74,7 @@
       "unit": " m/s",
       "base_cost": 60,
       "growth": 1.5,
-      "max_level": 20
+      "max_level": 20, "lumi_levels": [[11, 10], [16, 20]]
     },
     {
       "id": "boost_cell",
@@ -89,7 +89,7 @@
       "unit": " s",
       "base_cost": 75,
       "growth": 2.0,
-      "max_level": 6
+      "max_level": 6, "lumi_levels": [[4, 10], [5, 15], [6, 20]]
     },
     {
       "id": "carry_stack",
@@ -116,7 +116,7 @@
       "name": "Bale Pressure",
       "tab": "patch",
       "icon": "press",
-      "desc": "Bales you press after this are worth more.",
+      "desc": "Bales Lumi presses from now on are worth more.",
       "stat": "cube_value_mult",
       "mode": "mul_pct",
       "amount": 0.12,
@@ -124,7 +124,7 @@
       "first_cost": 10,
       "base_cost": 150,
       "growth": 1.65,
-      "max_level": 30,
+      "max_level": 30, "lumi_levels": [[11, 20], [21, 30]],
       "requires": {
         "baler": 1
       }
@@ -135,14 +135,14 @@
       "name": "Scoop Speed",
       "tab": "patch",
       "icon": "speed",
-      "desc": "Pick up trash faster.",
+      "desc": "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets.",
       "stat": "scoop_rate",
       "mode": "mul_pct",
       "amount": 0.4,
       "unit": "/s",
       "base_cost": 45,
       "growth": 1.6,
-      "max_level": 15
+      "max_level": 15, "lumi_levels": [[9, 10], [13, 15]]
     },
     {
       "id": "auto_compactor",
@@ -150,7 +150,7 @@
       "name": "Auto Bale",
       "tab": "patch",
       "icon": "auto",
-      "desc": "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes.",
+      "desc": "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself.",
       "stat": "auto_compactor",
       "mode": "add",
       "amount": 1.0,
@@ -194,7 +194,7 @@
       "base_cost": 1500,
       "first_cost": 750,
       "growth": 1.9,
-      "max_level": 6,
+      "max_level": 6, "lumi_levels": [[4, 20], [6, 25]],
       "requires": {
         "scoop_width": 3,
         "lift_strength": 2
@@ -253,7 +253,7 @@
       "name": "Recycler Yield",
       "tab": "hub",
       "icon": "auto",
-      "desc": "More Parts from every bale.",
+      "desc": "Get more Parts from bales you put through the Recycler.",
       "stat": "recycler_yield",
       "mode": "mul_pct",
       "amount": 0.15,
@@ -275,7 +275,7 @@
       "unit": " m",
       "base_cost": 180,
       "growth": 1.75,
-      "max_level": 10,
+      "max_level": 10, "lumi_levels": [[6, 15], [9, 25]],
       "requires": {
         "scoop_speed": 1
       }
@@ -320,7 +320,7 @@
       "name": "Hover Jets",
       "tab": "patch",
       "icon": "jets",
-      "desc": "Stronger jets. Lumi floats across lakes.",
+      "desc": "Lumi can hover over lakes. On Tidewell he can already do that without jets.",
       "stat": "hover_water",
       "mode": "add",
       "amount": 1.0,
@@ -354,7 +354,7 @@
       "name": "Heater",
       "tab": "patch",
       "icon": "heater",
-      "desc": "Slows cooling on icy worlds. The second level protects Lumi from the cold completely.",
+      "desc": "Slows cooling on icy worlds. At level 2, Lumi stays warm.",
       "stat": "heater",
       "mode": "add",
       "amount": 1.0,

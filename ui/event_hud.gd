@@ -24,6 +24,13 @@ var events: WorldEvents
 var _root: Control
 const SHOWER_NOTICE_S := 8.0
 var _shower_elapsed := 0.0
+## A visitor or a robot with the hiccups waits for minutes. After this long, only the name and time
+## stay on the card until Lumi is near or little time is left. The marker in the world stays.
+const TASK_NOTICE_S := 14.0
+const TASK_NEAR_M := 14.0
+const TASK_LAST_S := 20.0
+const OVER_PX := 16.0  # between a sign in the world and the diamond's middle
+var _task_elapsed := 0.0
 var _banner: PanelContainer
 var _b_icon: Control
 var _b_col: Color = UITheme.GOLD
@@ -46,6 +53,9 @@ var _s_pips: Array[ColorRect] = []
 var _flash: ColorRect
 var _rain: ColorRect
 var _shown_id: String = ""
+var _banner_fade: Tween
+var _reason_left := 0.0
+var _reason_at := Vector3.INF
 var _screen_up: bool = false
 var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
 var _t: float = 0.0
@@ -88,6 +98,26 @@ func _ready() -> void:
 		events.streak_tier_up.connect(func(_t2: int) -> void: _pulse = 1.0)
 
 
+## HUD size and Text size, applied when they change. The banner and the meter are Labels in boxes (HUD
+## size); the meter also keeps beside the dock, which is drawn larger by both.
+var _dock_grow: float = 1.0
+var _grow: float = 1.0
+
+
+func _fit_scale() -> void:
+	var s: float = Settings.hud_factor()
+	var g: float = ReadableUI.drawn()
+	if s == _grow and g == _dock_grow:
+		return
+	_grow = s
+	_dock_grow = g
+	_banner_box.scale = Vector2.ONE * s
+	_streak.scale = Vector2.ONE * s
+	_streak.offset_left = (Hotbar.LEVEL_W * 0.5 + 10.0) * g
+	_streak.offset_right = _streak.offset_left + STREAK_W * g / s
+	_fit_streak()
+
+
 func _build_banner() -> void:
 	# [hudpro] A card like the goal cards: diamond, name and time left on a caption line; what to
 	# do in body size; the live progress as a quiet caption under it (they ran together on one line).
@@ -97,6 +127,7 @@ func _build_banner() -> void:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_root.add_child(vb)
 	_banner_box = vb
+	HUD.grow_from(vb, Vector2.ZERO)
 	_banner = PanelContainer.new()
 	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_banner.custom_minimum_size = Vector2(BANNER_W, 0)
@@ -126,11 +157,13 @@ func _build_banner() -> void:
 	top.add_child(_b_icon)
 	_b_title = UITheme.label("", HudReadable.PX_CAPTION, UITheme.CREAM)
 	_b_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_b_title.clip_text = true
-	_b_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_b_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top.add_child(_b_title)
 	_b_time = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	_b_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(_b_time)
+	_b_time.theme_changed.connect(_reserve_clock)
+	_reserve_clock()
 	_b_hint = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_hint.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
 	_b_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -153,6 +186,14 @@ func _build_banner() -> void:
 	vb.add_child(_nudge)
 
 
+## Leave room for the warning before it appears. The HUD uses tabular digits,
+## so this covers every second, including the change from 0:20 to ! 0:20.
+func _reserve_clock() -> void:
+	var face := _b_time.get_theme_font("font")
+	var px := _b_time.get_theme_font_size("font_size")
+	_b_time.custom_minimum_size.x = ceilf(face.get_string_size("! 0:20", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
+
+
 ## Reserve the compass before placing transient cards. Using the previous
 ## frame's visible compass makes the two compete when a banner fades in.
 static func event_slot(view: Vector2, wallet: Rect2, goal: Rect2, width: float, pin: bool) -> Vector2:
@@ -170,7 +211,15 @@ static func event_slot(view: Vector2, wallet: Rect2, goal: Rect2, width: float, 
 func _place_banner() -> void:
 	var vs: Vector2 = _root.size
 	_banner_box.size = _banner_box.get_combined_minimum_size()
-	var w: float = _banner_box.size.x
+	if _reason_left > 0.0 and _reason_at.is_finite() and _banner_box.is_visible_in_tree():
+		var spot := _reason_spot(vs)
+		if spot.is_finite():
+			_banner_box.position = spot
+			return
+		# Once it leaves the view, keep it in the ordinary event slot.
+		# Turning back and forth should not make the words jump about.
+		_reason_at = Vector3.INF
+	var w: float = _banner_box.size.x * _grow
 	var x: float = floorf((vs.x - w) * 0.5)
 	var y: float = 16.0
 	var hud: Node = events.world.get("hud") if events and events.world else null
@@ -191,6 +240,36 @@ func _place_banner() -> void:
 	_banner_box.position = Vector2(x, y)
 
 
+## Replace the marker nearby. Keep text still in reduced motion, and use
+## the regular banner slot when there isn't clear space above the prop.
+func _reason_spot(view: Vector2) -> Vector2:
+	var cam := _root.get_viewport().get_camera_3d()
+	var w := events.world
+	var lumi := w.get("patch") as Node3D if w else null
+	if Settings.reduced_motion or not cam or not lumi or lumi.global_position.distance_to(_reason_at) > TASK_NEAR_M:
+		return Vector2.INF
+	var anchor := _reason_at + OrbitUp.up(_reason_at) * 2.2
+	if not cam.is_position_in_frustum(anchor):
+		return Vector2.INF
+	var avoid: Array[Rect2] = []
+	var hud := w.get("hud") as HUD
+	if hud:
+		avoid = hud.guide_panels()
+		avoid.erase(_banner.get_global_rect())  # we're moving the existing card
+	return reason_slot(view, cam.unproject_position(anchor), _banner_box.size * _grow, avoid)
+
+
+static func reason_slot(view: Vector2, point: Vector2, size: Vector2, avoid: Array[Rect2]) -> Vector2:
+	var box := Rect2((point - Vector2(size.x * 0.5, size.y + 8.0)).round(), size)
+	var room := Rect2(0.0, EDGE_INSET, view.x, view.y - EDGE_INSET - BAND_TOP)
+	if not room.grow(-HudReadable.SAFE).encloses(box) or box.grow(28.0).has_point(view * 0.5):
+		return Vector2.INF
+	for panel: Rect2 in avoid:
+		if panel.has_area() and box.grow(8.0).intersects(panel):
+			return Vector2.INF
+	return box.position
+
+
 func _build_streak() -> void:
 	# Keep the end of the bonus strip on the hopper baseline. The strip
 	# grows up from there only when the live chain has a value to show.
@@ -204,6 +283,7 @@ func _build_streak() -> void:
 	_streak.offset_bottom = -Hotbar.BOTTOM_PAD - 6.0
 	_streak.offset_top = _streak.offset_bottom - 30.0
 	_root.add_child(_streak)
+	HUD.grow_from(_streak, Vector2(0, 1))
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 4)
 	vb.alignment = BoxContainer.ALIGNMENT_END
@@ -285,6 +365,7 @@ func _process(delta: float) -> void:
 	if events == null:
 		return
 	_t += delta
+	_fit_scale()
 	# [g7] A base's arrival title is shown top centre, where the banner is: the banner waits out
 	# the title like the goal card and the hotbar do.
 	var hud: HUD = events.world.get("hud") as HUD if events.world else null
@@ -296,7 +377,7 @@ func _process(delta: float) -> void:
 	var clear := Settings.hud_mode != Settings.HudMode.HIDDEN and not Hotbar.radio_active() and (hud == null or hud.visible)
 	_banner_box.visible = clear
 	var dock := hud.hotbar if hud else null
-	var room := _root.size.x * 0.5 >= Hotbar.BAND_HALF_W + HudReadable.SAFE
+	var room := _root.size.x * 0.5 >= Hotbar.band_half_w() + HudReadable.SAFE
 	_streak.visible = clear and room and (not dock or (dock.is_visible_in_tree() and dock.modulate.a > 0.1 and not dock.celebrating()))
 	_update_banner(delta)
 	_update_streak(delta)
@@ -311,9 +392,52 @@ func _process(delta: float) -> void:
 var _marked: bool = false
 
 
+## The event is already over. Only the card survives, with no marker,
+## key prompt, countdown or reference to the old event's nodes.
+func explain_end(a: Dictionary, reason: String) -> void:
+	if _banner_fade and _banner_fade.is_valid():
+		_banner_fade.kill()
+	_shown_id = ""
+	_reason_left = maxf(6.0, Subtitles.total_time(reason, Subtitles.hold_now()))
+	_reason_at = a["pos"] if a.get("pos") is Vector3 else Vector3.INF
+	_nudge.modulate.a = 0.0
+	_nudge.text = ""
+	_b_col = a.get("color", UITheme.GOLD)
+	_b_icon.queue_redraw()
+	_b_title.text = str(a.get("name", "")).to_upper()
+	_b_time.text = ""
+	_b_time.hide()
+	_b_prog.text = ""
+	_b_prog.hide()
+	_b_hint.text = reason
+	# Without a line limit, a label that may be trimmed asks for no height at all: the card stood there
+	# with its name and no reason.
+	_b_hint.max_lines_visible = -1
+	_b_hint.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
+	_b_hint.show()
+	_banner.modulate.a = 1.0
+	_banner.show()
+
+
 func _update_banner(delta: float) -> void:
 	var a: Dictionary = events.active
+	if _reason_left > 0.0:
+		if a.is_empty():
+			if _banner_box.is_visible_in_tree():
+				_reason_left = maxf(0.0, _reason_left - delta)
+				_banner.modulate.a = minf(1.0, _reason_left / 0.4)
+			if _reason_left > 0.0:
+				return
+		_reason_left = 0.0
+		_reason_at = Vector3.INF
+		_b_hint.max_lines_visible = 2
+		_b_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		_banner.hide()
 	var shower := str(a.get("id", "")) == "rain_shower"
+	if _shown_id == "" or _shown_id != str(a.get("id", "")):
+		_task_elapsed = 0.0
+	elif _banner_box.is_visible_in_tree():
+		_task_elapsed += delta
 	if not shower:
 		_shower_elapsed = 0.0
 	elif _banner_box.is_visible_in_tree():
@@ -322,9 +446,11 @@ func _update_banner(delta: float) -> void:
 	var quiet := shower and _shower_elapsed >= SHOWER_NOTICE_S and Settings.hud_mode != Settings.HudMode.FULL
 	if a.is_empty() or quiet:
 		if _banner.visible and _shown_id != "":
-			var tw := create_tween()
-			tw.tween_property(_banner, "modulate:a", 0.0, 0.4)
-			tw.tween_callback(func() -> void: _banner.visible = _shown_id != "")
+			if _banner_fade and _banner_fade.is_valid():
+				_banner_fade.kill()
+			_banner_fade = create_tween()
+			_banner_fade.tween_property(_banner, "modulate:a", 0.0, 0.4)
+			_banner_fade.tween_callback(_banner.hide)
 		_shown_id = ""
 		var ready_n: int = Contracts.count_state("done")
 		if ready_n > _nudge_n:
@@ -341,23 +467,37 @@ func _update_banner(delta: float) -> void:
 	_b_col = a.get("color", UITheme.GOLD)
 	if _shown_id != str(a["id"]):
 		_shown_id = str(a["id"])
+		_b_time.show()
 		_banner.visible = true
 		_banner.modulate.a = 0.0
-		var tw := create_tween()
-		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
-		Audio.play("blip", 1.5, -10.0)
+		if _banner_fade and _banner_fade.is_valid():
+			_banner_fade.kill()
+		_banner_fade = create_tween()
+		_banner_fade.tween_property(_banner, "modulate:a", 1.0, 0.35)
+		Audio.play("blip", 1.5, -10.0, 0.04, "menu")
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
 	if shower:
 		_b_title.text = (tr("Rain  ·  %s× growth") % String.num(WorldEvents.RAIN_GROW, 1)).to_upper() if AutoGrow.on() else tr("Every plant is drinking").to_upper()
-	_b_hint.text = "" if shower else tr(str(a.get("hint", "")))
-	_b_hint.visible = _b_hint.text != ""
-	_b_prog.text = "" if shower else str(a.get("progress", ""))
-	_b_prog.visible = _b_prog.text != ""
 	var left: float = maxf(float(a.get("left", 0.0)), 0.0)
+	var short := not shower and _task_is_short(left)
+	_b_hint.text = "" if shower else tr(str(a.get("hint", "")))
+	_b_hint.visible = _b_hint.text != "" and not short
+	_b_prog.text = "" if shower else str(a.get("progress", ""))
+	_b_prog.visible = _b_prog.text != "" and not short
+	var urgent := left <= TASK_LAST_S
 	@warning_ignore("integer_division")
-	_b_time.text = "%d:%02d" % [int(left) / 60, int(left) % 60]
-	_ink(_b_time, UITheme.MUTED if left > 20.0 else Color(1.0, 0.55, 0.35))
+	var clock := "%d:%02d" % [int(left) / 60, int(left) % 60]
+	_b_time.text = ("! " if urgent and Settings.show_shapes() else "") + clock
+	_ink(_b_time, Color(1.0, 0.55, 0.35) if urgent else UITheme.MUTED)
+
+
+func _task_is_short(left: float) -> bool:
+	if _task_elapsed < TASK_NOTICE_S or left <= TASK_LAST_S or Settings.hud_mode == Settings.HudMode.FULL:
+		return false
+	var at: Variant = events.marker_pos()
+	var lumi: Node3D = events.world.get("patch") as Node3D if events.world else null
+	return not (at is Vector3 and lumi and lumi.global_position.distance_to(at as Vector3) < TASK_NEAR_M)
 
 
 ## A label's colour, set only when it changes: each setting measures, places and draws the label again.
@@ -405,20 +545,24 @@ func _draw_marker() -> void:
 		return
 	var w: Node = events.world
 	var col: Color = events.active.get("color", UITheme.GOLD)
-	var wp: Vector3 = (p as Vector3) + OrbitUp.up(p) * 2.2
+	var over: bool = events.active.has("over_m")  # it has a sign of its own: the diamond stands clear above that
+	var wp: Vector3 = (p as Vector3) + OrbitUp.up(p) * float(events.active.get("over_m", 2.2))
 	var vs: Vector2 = _marker.size
 	var behind: bool = cam.is_position_behind(wp)
 	var sp: Vector2 = cam.unproject_position(wp)
 	var dist: float = 0.0
 	if w and w.get("patch") != null:
 		dist = OrbitUp.ground_dist(w.patch.global_position, p)
+	var g: float = ReadableUI.drawn()
+	if over and not behind:
+		sp += Vector2.UP * OVER_PX * g
 	var avoid: Array[Rect2] = []
 	var hud := w.get("hud") as HUD if w else null
 	if hud:
 		avoid = hud.guide_panels()
 	var ob := w.get("objectives") as Objectives if w else null
 	if ob and ob.waypoint and ob.waypoint._badge and ob.waypoint._badge.visible:
-		avoid.append(Rect2(ob.waypoint._badge.position - Vector2(25, 22), Vector2(50, 64)))
+		avoid.append(Rect2(ob.waypoint._badge.position - Vector2(25, 22) * g, Vector2(50, 64) * g))
 	var m: float = 56.0
 	var on_screen: bool = not behind and sp.x > m and sp.x < vs.x - m and sp.y > m and sp.y < vs.y - m
 	if on_screen:
@@ -429,8 +573,8 @@ func _draw_marker() -> void:
 			return
 		if c.distance_to(sp) > 12.0:
 			_marker.draw_line(c, sp, Color(col, 0.65), 1.5, true)
-		Waypoint.Badge.draw_signal(_marker, c, col)
-		_dist_text(c + Vector2(0, 26), dist)
+		Waypoint.Badge.draw_signal(_marker, c, col, g)
+		_dist_text(c + Vector2(0, -16.0 if over else 26.0) * g, dist)
 		return
 	# Off screen: an arrow on the edge of the inset frame, beside the bottom-centre band (it sat on
 	# the hotbar, or under the subtitle line, when the event was behind Lumi).
@@ -445,31 +589,31 @@ func _draw_marker() -> void:
 	var half: Vector2 = area.size * 0.5
 	var k: float = minf(absf(half.x / dir.x) if absf(dir.x) > 0.0001 else INF, absf(half.y / dir.y) if absf(dir.y) > 0.0001 else INF)
 	var at: Vector2 = centre + dir * k
-	var side_x: float = Hotbar.BAND_HALF_W + 30.0
-	if at.y > vs.y - BAND_TOP and absf(at.x - vs.x * 0.5) < side_x:
-		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y)
+	var side_x: float = Hotbar.band_half_w() + 30.0
+	if at.y > vs.y - BAND_TOP * g and absf(at.x - vs.x * 0.5) < side_x:
+		at = Vector2(vs.x * 0.5 + (side_x if dir.x >= 0.0 else -side_x), vs.y - BAND_ARROW_Y * g)
 	# Room for the inward caption as well as the arrowhead.
 	for i: int in avoid.size():
 		if avoid[i].has_area():
-			avoid[i] = avoid[i].grow(20.0)
+			avoid[i] = avoid[i].grow(20.0 * g)
 	at = Waypoint.Badge.clear_position(at.clamp(area.position, area.end), area, avoid)
 	if not at.is_finite():
 		return
 	var perp := Vector2(-dir.y, dir.x)
-	var tip: Vector2 = at + dir * 12.0
-	var tri := PackedVector2Array([tip, at - dir * 3.0 + perp * 9.0, at - dir * 3.0 - perp * 9.0])
+	var tip: Vector2 = at + dir * 12.0 * g
+	var tri := PackedVector2Array([tip, at + (perp * 9.0 - dir * 3.0) * g, at - (perp * 9.0 + dir * 3.0) * g])
 	var sh := PackedVector2Array()
 	for q: Vector2 in tri:
 		sh.append(q + Vector2(0, 1.5))
 	_marker.draw_colored_polygon(sh, Color(0, 0, 0, 0.4))
 	_marker.draw_colored_polygon(tri, Color(col, 0.9))
-	_dist_text(at - dir * 24.0 + Vector2(0, 4.0), dist)
+	_dist_text(at + (Vector2(0, 4.0) - dir * 24.0) * g, dist)
 
 
 ## "12 m" centred on a point, in the HUD's caption size with its halo.
 func _dist_text(at: Vector2, dist: float) -> void:
 	var f: Font = HudReadable.font()
-	var px: int = HudReadable.PX_CAPTION
+	var px: int = roundi(HudReadable.PX_CAPTION * ReadableUI.drawn())
 	var t := Waypoint.Badge.distance_text(dist)
 	var w: float = f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 	var p := Vector2(at.x - w * 0.5, at.y)

@@ -13,6 +13,10 @@ static var _made: Dictionary = {}  # "type/look" -> ImageTexture, see-through un
 static var _worn: Dictionary = {}  # "type/look" -> the clothes() it shows, or is about to
 
 
+var _pending_key: String = ""
+var _pending_look: String = ""
+
+
 ## What a kind wears, as one line; "" = nothing, so the finished picture is right.
 static func clothes(type_id: String, look: String) -> String:
 	var design := RobotDesign.of(type_id)
@@ -57,14 +61,30 @@ static func _draw_robot(type_id: String, look: String, wears: String) -> void:
 			model.add_child(worn)
 	stage(vp, model)
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	vp._finish_picture(type_id + "/" + look, wears)
+
+
+## A static waiter can outlive the viewport at shutdown.
+func _finish_picture(key: String, wears: String) -> void:
+	_pending_key = key
+	_pending_look = wears
 	for i: int in 3:
-		await tree.process_frame
+		await StoryScene.frame(self)
+		if is_queued_for_deletion():
+			return
 	await RenderingServer.frame_post_draw
-	var key := type_id + "/" + look
-	if _worn[key] == wears:  # not dressed again meanwhile
-		var img := vp.get_texture().get_image()
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	if _worn.get(key) == wears:  # not dressed again meanwhile
+		var img := get_texture().get_image()
 		(_made[key] as ImageTexture).update(fit(img))
-	vp.queue_free()
+	_pending_key = ""
+	queue_free()
+
+
+func _exit_tree() -> void:
+	if _pending_key != "" and _worn.get(_pending_key) == _pending_look:
+		_worn.erase(_pending_key)  # the next request should try again
 
 
 ## The model as large as the picture allows, in its middle.

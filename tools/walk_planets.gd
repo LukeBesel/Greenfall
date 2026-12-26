@@ -241,11 +241,10 @@ static func _on_ochre(so: SliceOrbit) -> void:
 	var tree: SceneTree = w.get_tree()
 	_check(Homeward.current_planet() == 1, "landed on %s" % Homeward.planet_name(Homeward.current_planet()))
 	_check(Currencies.local_name() == tr_("Glass") and Currencies.short_name("cubes") == tr_("GLASS"), "Ochre's money is Glass ('%s')" % Currencies.local_name())
-	_check(GameState.get_currency("cubes").to_float() < 1.0e5, "Verdance's money stayed home (%.0f here, the arrival kit's)" % GameState.get_currency("cubes").to_float())
+	_check(GameState.get_currency("cubes").to_float() < 1.0e5, "Verdance's money stayed home (%.0f here)" % GameState.get_currency("cubes").to_float())
 	var fl: Variant = w.get("fleet")
 	var n: int = (fl as Fleet).robot_total() if fl is Fleet else 0
-	var kit: int = (Homeward.arrival_kit(1).get("robots", []) as Array).size()
-	_check(fl is SphereFleet and n >= kit, "the starter crew is in the globe crew (%d of %d)" % [n, kit])
+	_check(fl is SphereFleet and n == 0, "no robot works on Ochre before Lumi has built one (%d)" % n)
 	_check(_save_on_disk(0), "Verdance's save is on disk")
 	var ob: Objectives = w.get("objectives") as Objectives
 	_check(ob != null and ob.revealed and not ob.current().is_empty(), "the card has a step at once, no crash briefing ('%s')" % (ob.texts(ob.current())[0] if ob and not ob.current().is_empty() else ""))
@@ -428,13 +427,13 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 	_check(n == crew_home, "the crew left on Verdance is still there, none lost and none doubled (%d of %d)" % [n, crew_home])
 	_check(_save_on_disk(1), "Ochre's save is on disk")
 	for k: int in 20:
-		if _said("while we were away"):
+		if _said("your robots on"):
 			break
 		await _wait(tree, 0.5)
-	_check(_said("while we were away"), "one line says what the robots did: '%s'" % _quote("while we were away"))
+	_check(_said("your robots on"), "one line says what the robots did: '%s'" % _quote("your robots on"))
 	var lines: int = 0
 	for t: String in _toasts:
-		if "while we were away" in t.to_lower():
+		if "your robots on" in t.to_lower():
 			lines += 1
 	_check(lines == 1, "said once (%d)" % lines)
 	var so2: SliceOrbit = await _reload(so)
@@ -475,11 +474,10 @@ static func _land(so: SliceOrbit, k: int) -> void:
 	_check(Homeward.current_planet() == k, "landed on %s (%s)" % [pn, Homeward.planet_name(Homeward.current_planet())])
 	var want: String = tr_(MONEY[k]) if k < MONEY.size() else ""
 	_check(Currencies.local_name() == want, "%s's money is %s ('%s')" % [pn, want, Currencies.local_name()])
-	_check(GameState.get_currency("cubes").to_float() < 1.0e5, "%s starts on its own arrival money (%.0f)" % [pn, GameState.get_currency("cubes").to_float()])
+	_check(GameState.get_currency("cubes").to_float() < 1.0e5, "%s starts on its own money (%.0f)" % [pn, GameState.get_currency("cubes").to_float()])
 	var fl: Variant = w.get("fleet")
 	var n: int = (fl as Fleet).robot_total() if fl is Fleet else 0
-	var kit: int = (Homeward.arrival_kit(k).get("robots", []) as Array).size()
-	_check(fl is SphereFleet and n >= kit, "%s: the starter crew is in the globe crew (%d of %d)" % [pn, n, kit])
+	_check(fl is SphereFleet and n == 0, "%s: no robot works here before Lumi has built one (%d)" % [pn, n])
 	for j: int in k:
 		_check(_save_on_disk(j) and Homeward.clean_share(j) >= Homeward.leave_pct(j) - 0.0001,
 			"%s: %s's save is kept at %.0f%% or more (%.3f)" % [pn, Homeward.planet_name(j), Homeward.leave_pct(j) * 100.0, Homeward.clean_share(j)])
@@ -679,10 +677,20 @@ static func _reload(so: SliceOrbit) -> SliceOrbit:
 	_check(menu != null, "back at the title with Continue")
 	if menu == null:
 		return null
+	await Loader.wait_done()  # on a slow Mac the click was lost under the loading picture
 	await tree.create_timer(1.5).timeout
 	await _click(tree, menu.get("_continue") as Button)
 	DevHooks.args.erase("menu")
 	return await _next_world(tree, "Continue")
+
+
+## A question that holds the game (a parcel for another world): the safe answer, as Esc gives.
+static func _answer_box(tree: SceneTree) -> bool:
+	for box: Node in tree.root.get_children():
+		if box is ChoiceBox and not box.is_queued_for_deletion():
+			(box as ChoiceBox).answer(0)
+			return true
+	return false
 
 
 static func _open_rocket(so: SliceOrbit) -> void:
@@ -693,7 +701,16 @@ static func _open_rocket(so: SliceOrbit) -> void:
 		if p.prompt == os_.rocket_prompt():
 			break
 		_stand(so, p, xf * off, xf.origin)
+		# Put down at a base he was far from: it goes up over many frames, and its rocket answers when it stands.
+		for k: int in 120:
+			var base: SitePrefab = os_.sm.prefab(os_.rocket_site())
+			if base != null and base.is_built:
+				break
+			await so.w.get_tree().create_timer(0.25, true, false, true).timeout
+			_stand(so, p, xf * off, xf.origin)
 		await so.w.get_tree().create_timer(0.3, true, false, true).timeout
+		if _answer_box(so.w.get_tree()):
+			await _frames(so.w.get_tree(), 20)
 		if p.prompt == os_.rocket_prompt():  # what the screen says: a bale or a parked sled on this side has E
 			break
 	await _tap(so.w.get_tree(), "interact")

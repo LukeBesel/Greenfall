@@ -565,6 +565,8 @@ func open_screen() -> void:
 				_offered_crew_tool = true
 			if selected and intro:
 				intro.controls_seen()
+	elif solo == "" and _panel is ListDetail:
+		(_panel as ListDetail).to_top()  # it opened at the row used last, with the first ones out of sight
 	_dev_view()
 	_style_tabs()  # [onboard] the Requests tab appears once the board is open
 	_root.visible = true
@@ -586,26 +588,26 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	# Handled here (before GUI focus navigation) because Tab is also ui_focus_next.
-	if event.is_action_pressed("open_globe"):
+	if MenuNav.opener(event, "open_globe"):  # not a button that also walks the list
 		close_screen()
 		get_viewport().set_input_as_handled()
 		return
 	# A click on blank glass or a live list rebuild can leave nothing
 	# focused. Use the first direction to recover, without skipping a row.
 	if get_viewport().gui_get_focus_owner() == null and (
-		event.is_action_pressed("ui_down") or event.is_action_pressed("ui_up")
-		or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right")
+		Settings.just_pressed(event, "ui_down") or Settings.just_pressed(event, "ui_up")
+		or Settings.just_pressed(event, "ui_left") or Settings.just_pressed(event, "ui_right")
 	):
 		_focus_default()
 		get_viewport().set_input_as_handled()
 		return
-	if solo == "" and (event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev")):
+	if solo == "" and (Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev")):
 		var order: Array[String] = []
 		for t: Dictionary in TABS:
 			if str(t["id"]) == _tab or tab_visible(str(t["id"]), fleet.world if fleet else null):  # [ui2] skip hidden tabs
 				order.append(str(t["id"]))
 		var i: int = maxi(0, order.find(_tab))
-		_set_tab(order[(i + (1 if event.is_action_pressed("ui_tab_next") else order.size() - 1)) % order.size()])
+		_set_tab(order[(i + (1 if Settings.just_pressed(event, "ui_tab_next") else order.size() - 1)) % order.size()])
 		get_viewport().set_input_as_handled()
 
 
@@ -631,8 +633,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# E opened a machine's own screen, which has no tabs for it to turn: it closes it too (a controller's
 	# A is E as well, and presses the focused button).
-	var opener: bool = solo != "" and event.is_action_pressed("interact") and not event.is_action("ui_accept")
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or opener:
+	var opener: bool = solo != "" and Settings.just_pressed(event, "interact") and not event.is_action("ui_accept")
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel") or opener:
 		close_screen()
 		get_viewport().set_input_as_handled()
 

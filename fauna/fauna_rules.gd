@@ -23,6 +23,9 @@ const FULL_WINDOW: int = 19  # hexes within AREA_RINGS of open land
 
 static var _cfg: Dictionary = {}
 static var _by_id: Dictionary = {}
+static var _off: Dictionary = {}  # planet tag -> the species that never come there
+## Clean share of the planet Lumi is on ("min_planet" waits for it); 1 away from the globe and in tests.
+static var planet_clean: float = 1.0
 
 ## Kinds planned as one group per hex (one entry, n members), not n animals.
 const GROUP_KINDS: Array[String] = ["swarm", "school", "drift"]  # [wildlife] drift: driftbells
@@ -35,9 +38,59 @@ static func is_group(kind: String) -> bool:
 static func cfg() -> Dictionary:
 	if _cfg.is_empty():
 		_cfg = Economy.read_json(PATH)
+		_add_planets()
 		for d: Dictionary in _cfg.get("species", []):
 			_by_id[str(d["id"])] = d
 	return _cfg
+
+
+## Each planet's own animals (data/planets/<id>/fauna.json), on top of the shared file:
+##   regions / bases   its tags, as in "planets" there      not_here  species that never come to this planet
+##   looks             {species: {tint "#rrggbb", amount, model}}: a shared species in this planet's colours,
+##                     or in another model (Anvil's lizard)
+##   species           animals of its own, as in the shared list. More fields a species may have:
+##                     model (another's model), like (another's habits), rig (a skinned model), look,
+##                     life (fauna/fauna_life.gd), voice (a sound id), wet, girth, min_planet (the share
+##                     of the whole planet that must be clean), codex {hint, desc}, photo {name, desc}
+static func _add_planets() -> void:
+	var tags: Dictionary = _cfg.get_or_add("planets", {})
+	for pid: String in PlanetCfg.ids(true):
+		var own: Dictionary = PlanetFiles.read(pid, "fauna.json")
+		if own.is_empty():
+			continue
+		for d: Dictionary in own.get("species", []):
+			d["planet"] = pid  # its Codex page waits until that planet is open (OnePlanet)
+		(_cfg["species"] as Array).append_array(own.get("species", []))
+		own.erase("species")
+		PlanetCfg.deep_merge(tags.get_or_add(pid, {}) as Dictionary, own)
+		if own.has("not_here"):
+			_off[planet_tag(pid)] = own["not_here"]
+
+
+static func planet_tag(planet: String) -> String:
+	return "planet:" + planet
+
+
+## How a species is coloured on a planet: the planet's own look for it, else the species' own.
+static func look(id: String, planet: String) -> Dictionary:
+	var own: Dictionary = ((cfg().get("planets", {}) as Dictionary).get(planet, {}) as Dictionary).get("looks", {})
+	return own.get(id, def(id).get("look", {}))
+
+
+## The model a species wears on that planet instead of its own ("" its own): Anvil's lizard has markings.
+static func look_model(id: String, planet: String) -> String:
+	return str(look(id, planet).get("model", ""))
+
+
+static func look_color(lk: Dictionary) -> Vector3:
+	var c := Color.html(str(lk.get("tint", "#ffffff")))
+	return Vector3(c.r, c.g, c.b)
+
+
+## The skinned model a species wears ("" none). stag: every third deer is a buck.
+static func rig_of(id: String, stag: bool) -> String:
+	var r: String = str(def(id).get("rig", id if id in ["deer", "fox", "fennec", "arctic_fox"] else ""))
+	return "stag" if r == "deer" and stag else r
 
 
 static func defs() -> Array:
@@ -85,6 +138,9 @@ static func planet_regions(planet: String, hub: int) -> Array[String]:
 
 
 static func in_region(d: Dictionary, regs: Array) -> bool:
+	for t: Variant in regs:
+		if _off.has(t) and d["id"] in _off[t]:
+			return false
 	for r: Variant in d.get("regions", []):
 		if str(r) in regs:
 			return true
@@ -112,11 +168,11 @@ static func on_clean_night(d: Dictionary, ctx: Dictionary, regs: Array, night: b
 
 ## Does this hex suit the species at all (ignoring chance and caps)?
 static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> bool:
-	if not in_region(d, regs) or not time_ok(d, night):
+	if not in_region(d, regs) or not time_ok(d, night) or planet_clean < float(d.get("min_planet", 0.0)):
 		return false
 	var where: String = str(d.get("where", "land"))
-	if where == "district":
-		return false  # handled per district
+	if where in ["district", "own"]:
+		return false  # handled per district; "own": the planet's own code puts it somewhere (Tidewell's sea)
 	if on_clean_night(d, ctx, regs, night):
 		return true
 	var lv: Array = d.get("levels", [0, 5])
@@ -157,7 +213,7 @@ static func suits(d: Dictionary, ctx: Dictionary, regs: Array, night: bool) -> b
 		return false
 	if bool(d.get("junk", false)):
 		return not bool(ctx.get("clean", false)) and float(ctx.get("removed", 0.0)) < 0.92
-	if bool(d.get("edge", false)) and not bool(ctx.get("edge", false)):
+	if bool(d.get("edge", false)) and not bool(ctx.get("edge", false)) and not d.has("inland"):
 		return false
 	return true
 
@@ -171,7 +227,8 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 	r.seed = hash([district_seed, int(ctx.get("hex", 0)), str(d["id"])])
 	if on_clean_night(d, ctx, regs, night):
 		return 1 if r.randf() < float(d["clean_nights"]["chance"]) else 0
-	if r.randf() >= float(d.get("chance", 1.0)):
+	# "inland": the chance away from the edge, once there is no edge left near (a wholly restored land).
+	if r.randf() >= float(d.get("chance" if bool(ctx.get("edge", false)) or not d.has("inland") else "inland", 1.0)):
 		return 0
 	var ph: Array = d.get("per_hex", [1, 1])
 	var n: int = r.randi_range(int(ph[0]), int(ph[1]))
@@ -180,6 +237,16 @@ static func count_for(d: Dictionary, ctx: Dictionary, regs: Array, night: bool, 
 	if str(d.get("kind", "")) == "school":
 		n = int(round(float(n) * (0.7 + 0.3 * clampf(clarity, 0.0, 1.0)) + clampf(clarity, 0.0, 1.0) * 2.0))
 	return maxi(n, 0)
+
+
+## Young ones that come along with a group on this hex ("young" in its life data); the same every time.
+static func young_for(d: Dictionary, h: int, district_seed: int) -> int:
+	var y: Dictionary = (d.get("life", {}) as Dictionary).get("young", {})
+	if y.is_empty():
+		return 0
+	var r := RandomNumberGenerator.new()
+	r.seed = hash([district_seed, h, str(d["id"]), "young"])
+	return r.randi_range(int(y["n"][0]), int(y["n"][1])) if r.randf() < float(y.get("chance", 0.5)) else 0
 
 
 ## Share of the land in these contexts that is clean (base yards left out; 1 when there is none).
@@ -242,9 +309,12 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 				if strays >= int(d["clean_nights"]["cap"]):
 					continue
 				strays += n
+			var young: int = young_for(d, int(ctx["hex"]), district_seed)
 			out.append({"sp": sid, "hex": int(ctx["hex"]), "n": n})
+			if young > 0:
+				out[-1]["young"] = young
 			used += 1 if group else n
-			total += 1 if group else n
+			total += 1 if group else n + young
 	# District cap: drop the farthest entries first (swarms, schools and driftbells count once).
 	if total > max_total:
 		out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
@@ -252,7 +322,7 @@ static func plan(contexts: Array, regs: Array, night: bool, district_seed: int, 
 		var kept: Array = []
 		var acc: int = 0
 		for e: Dictionary in out:
-			var w: int = 1 if is_group(str(def(str(e["sp"])).get("kind", ""))) else int(e["n"])
+			var w: int = 1 if is_group(str(def(str(e["sp"])).get("kind", ""))) else int(e["n"]) + int(e.get("young", 0))
 			if acc + w > max_total:
 				continue
 			acc += w

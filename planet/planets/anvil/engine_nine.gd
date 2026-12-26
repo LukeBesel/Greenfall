@@ -45,6 +45,7 @@ const POINTS_NEAR_M: float = 110.0
 const LOADER_REST: float = 1.35   # the loader's arm out of the train's way
 const CATCH: float = 0.9          # brakes this hard by itself on a mark, once the keys are let go
 const PIPE_HALF: float = 3.4      # from the ring in its middle to the end that drags
+const YARD_M: float = 200.0       # a base's own tracks end within this of its middle
 const WARM := Color(1.0, 0.74, 0.42)
 
 ## The line, that also looks at the points the train itself stands across: with the engine still in a side
@@ -120,12 +121,14 @@ var _dirty: bool = true
 var _planned_for: String = ""
 var _stood: bool = true
 var _busy: bool = false           # a machine is at work, or the last scene
+var _on_duty: bool = false        # from the moment he sits down until _off_duty()
 var _side_down: bool = false      # A or D is still held from the last choice
 var _cut: int = -1                # the coupling chosen by hand in the sidings (-1: the one asked for)
 var _marked: Dictionary = {}       # the move the white mark was laid for
 var _eye: Node3D
 var _eye_k: float = 0.0           # 0 looks at the engine, 1 at the train's end
 var _view: String = ""
+var _view_tw: Tween               # on its way to another view
 var _fwd := Vector3.ZERO
 var _mark: Node3D
 var _arrows: MultiMeshInstance3D
@@ -240,8 +243,9 @@ func _lay_out() -> void:
 	line.add_gate("gate1", "main", _m("gate1"))
 	line.add_gate("gate2", "main", _m("gate2"))
 	line.add_gate("fence", "main", _m("yard_end"))
-	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)):
-		_stand_by_stats()  # (or a save from before 24 Dec with a wagon in front that nothing lets go of)
+	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)) \
+			or (past("deliver") and not line.wagons().is_empty()):
+		_stand_by_stats()  # (or a save from before 24 or 25 Dec with a wagon in front, or at the end, that nothing lets go of)
 	_settle_gates()
 	_build_train()
 	_build_guides()
@@ -563,6 +567,7 @@ func _climb() -> void:
 	_view = "drive"
 	var v: Array = cfg["camera"]["drive"]
 	seat.sit(engine, {"at": engine.get_node("Seat"), "look": _eye, "distance": float(v[0]), "pitch": float(v[1]), "fwd": _fwd})
+	_on_duty = true
 	_dirty = true
 	_cut = -1
 	_side_down = true
@@ -578,8 +583,13 @@ func _leave() -> void:
 
 
 func _off_duty() -> void:
+	_on_duty = false
+	if _view_tw != null:
+		_view_tw.kill()  # his own view is back already (machine_seat.gd stand())
 	_run_sound(0.0, false)
 	line.halt()
+	if part() == "water":
+		_rest_crane()
 	_mark.visible = false
 	_pin.visible = false
 	_arrows.multimesh.visible_instance_count = 0
@@ -599,7 +609,7 @@ func _cab_side() -> Vector3:
 
 func _hopping() -> bool:
 	var sites: OrbitSites = OrbitSites.of(world)
-	return bool(world.get("launching")) or (sites != null and sites.hop != null and sites.hop.flying)
+	return world.get("launching") == true or (sites != null and sites.hop != null and sites.hop.flying)
 
 
 # --- What comes next ----------------------------------------------------------------------------------
@@ -653,6 +663,8 @@ func _plan() -> void:
 			var tail: String = _tail()
 			if tail != ENGINE:
 				_moves = line.route_put({tail: GARDEN[tail]})
+				if not line.route_ok:  # Bring a train outside the shunting yard back within reach of the turntable.
+					_moves = line.route_for([], "main", _m("quarry"))
 	if _moves.is_empty() and not line.route_ok and OS.is_debug_build():  # never seen in play; a map changed under the tracks
 		print("[nine] %s: no way (%s), aim %s, trains %s, points %s" % [_planned_for, line.route_ok, _aim, line.to_state()["trains"], line.points])
 
@@ -769,7 +781,9 @@ func _drive(delta: float) -> void:
 		if absf(line.speed) < 0.12:
 			line.halt()
 			throttle = 0.0
-	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose()}, delta):
+	# Once all are delivered no key lets go of a wagon, so none couples: its garden stood bare after a load.
+	var soft: float = Line.COUPLE_V if not past("deliver") else -1.0
+	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose(), "couple": soft}, delta):
 		_on_event(ev)
 	if line.speed != 0.0:
 		_stood = false
@@ -790,9 +804,9 @@ func _drive(delta: float) -> void:
 	if _busy:
 		return
 	var act: String = _act()
-	if act == "water":
-		_fill(seat.held("interact"), delta)
-	elif seat.pressed("interact"):
+	if part() == "water":  # also when he drives off with E down: the crane has to stop then
+		_fill(act == "water" and seat.held("interact"), delta)
+	if act != "water" and seat.pressed("interact"):
 		_do(act)
 	if seat.taken() and seat.pressed("drop") and absf(line.speed) < 0.05:
 		_leave()
@@ -1000,6 +1014,9 @@ func _act() -> String:
 		"shunt":
 			if still and (str(_move().get("do", "")) == "uncouple" or (_cut >= 0 and _can_cut_anywhere())):
 				return "let_go"
+		"chain":
+			if _at_aim():
+				return "leave"  # also on E: Q may be the player's own key by now (Settings.QUIET)
 		"bay":
 			if _at_aim():
 				return "load"
@@ -1033,6 +1050,8 @@ func _do(act: String) -> void:
 	match act:
 		"let_go":
 			_let_go()
+		"leave":
+			_leave()
 		"load":
 			_load_pots(_bay())
 		"stray":
@@ -1127,15 +1146,22 @@ func _fill(on: bool, delta: float) -> void:
 		Audio.play("lake_lap", 1.2, -10.0)
 	if float(state["level"]) < 1.0:
 		return
-	if stream != null:
-		stream.visible = false
-	if spout != null:
-		spout.create_tween().tween_property(spout, "rotation:y", PI * 0.5, 1.4).set_trans(Tween.TRANS_SINE)
+	_rest_crane()
 	_count("water", 1)
 	_settle_gates()
 	Audio.play("ding", 0.8, -4.0)
 	EventBus.toast.emit(Words.toast("tank"), "reward")
 	_say("tank_done")
+
+
+## No more water, and the spout swings off the rails.
+func _rest_crane() -> void:
+	var spout: Node3D = land.thing("crane").get_node_or_null("Spout") as Node3D
+	if spout == null:
+		return
+	if spout.has_node("Stream"):
+		(spout.get_node("Stream") as Node3D).visible = false
+	spout.create_tween().tween_property(spout, "rotation:y", PI * 0.5, 1.4).set_trans(Tween.TRANS_SINE)
 
 
 func _deliver(kind: String) -> void:
@@ -1370,7 +1396,8 @@ func _place_eye(delta: float) -> void:
 	# So far behind the last wagon that the points and what he backs up to are in the picture.
 	var b: Vector3 = tail.global_transform * Vector3(0.0, 1.6, EYE_BACK_M if not _reversed(tail) else -EYE_BACK_M)
 	var back: bool = _view == "yard" and int((_moves[0] if not _moves.is_empty() else {}).get("dir", 1)) < 0
-	_eye_k = move_toward(_eye_k, 1.0 if back else 0.0, delta * 0.8)
+	var end: float = 1.0 if back else 0.0
+	_eye_k = end if Settings.reduced_motion else move_toward(_eye_k, end, delta * 0.8)
 	_eye.global_transform = Transform3D(engine.global_basis, a.lerp(b, smoothstep(0.0, 1.0, _eye_k)))
 
 
@@ -1385,19 +1412,36 @@ func _view_tick(delta: float) -> void:
 	if _fwd != Vector3.ZERO:
 		seat.turn_view(_fwd.slide(up).signed_angle_to(fwd.slide(up), up))
 	_fwd = fwd
-	_place_eye(delta)
 	var want: String = "drive"
 	if stage() in ["shunt", "fetch", "deliver"]:
 		want = "yard"
 	elif stage() in ["bay", "water", "chain", "pull"] and absf(_off_aim()) < 30.0:
 		want = "close"
-	if want != _view:
+	var still: bool = Settings.reduced_motion
+	var reframe: bool = want != _view or (still and _view_tw != null and _view_tw.is_running())
+	var previous_end: float = _eye_k
+	if still:
+		_view = want  # Cut to the right end of the train and its new lens together.
+	_place_eye(delta)
+	if not reframe and (not still or previous_end == _eye_k):
+		return
+	var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam
+	if reframe:
 		_view = want
 		var v: Array = cfg["camera"][want]
-		var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam as SphereCam
-		var tw: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-		tw.tween_property(cam, "distance", minf(float(v[0]), cam.max_distance), 1.2)
-		tw.tween_property(cam, "pitch", float(v[1]), 1.2)
+		if _view_tw != null:
+			_view_tw.kill()
+		var distance: float = minf(float(v[0]), cam.max_distance)
+		if still:
+			_view_tw = null
+			cam.distance = distance
+			cam.pitch = float(v[1])
+		else:
+			_view_tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+			_view_tw.tween_property(cam, "distance", distance, 1.2)
+			_view_tw.tween_property(cam, "pitch", float(v[1]), 1.2)
+	if still and cam.target == _eye:
+		cam.snap()
 
 
 ## The hint, the prompt, the strip, the white mark, the arrows over the points and the pin.
@@ -1417,12 +1461,14 @@ func _guide(move: Dictionary) -> void:
 		keys.append(["move_right", Words.key("table" if str(next["id"]) == "table" else "points")])
 	if act == "horn" and _bell_near() == "":
 		keys.append(["interact", Words.prompt("horn")])
-	if still:
+	if act == "leave":
+		keys.append(["interact", Words.key("leave")])
+	elif still:
 		keys.append(["drop", Words.key("leave")])
 	seat.set_keys(keys)
 	if _busy:
 		seat.say("")
-	elif act != "horn" or _bell_near() != "":
+	elif not act in ["horn", "leave"] or _bell_near() != "":  # "leave": the hint says why, the keys below say how
 		seat.say(Words.e(Words.prompt(act)))
 	else:
 		var text: String = _hint(move)
@@ -1616,11 +1662,13 @@ func _read_book() -> void:
 
 ## Dusk over the quarry: the lights of the gardens come on, one after another. The step is done when it ends.
 func _evening() -> void:
-	await get_tree().create_timer(0.5).timeout
+	if not await trail.call("stage_free", self, 0.5):
+		return  # the book lies there still
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
@@ -1659,9 +1707,8 @@ func _frame_gardens(cam: Camera3D, mid: Transform3D) -> void:
 	var z: Vector3 = mid.origin - out * 38.0 + up * 15.0
 	var at: Vector3 = mid.origin + out * 46.0 + up * 1.0
 	cam.fov = 54.0
-	cam.look_at_from_position(a, at, up)
-	cam.create_tween().tween_method(func(k: float) -> void:
-		cam.look_at_from_position(a.lerp(z, k), at, up), 0.0, 1.0, 26.0).set_trans(Tween.TRANS_SINE)
+	Cine.camera_move(cam, func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(z, k), at, up), 26.0)
 
 
 ## From the turntable to the middle garden.
@@ -1781,7 +1828,7 @@ func _tend() -> void:
 		if line.speed != 0.0:
 			_keep()
 		return
-	if _mark.visible or _pin.visible:  # the rocket took him out of the seat
+	if _on_duty:  # the rocket took him out of the seat
 		_off_duty()
 	_come_round()
 
@@ -1793,12 +1840,14 @@ func _places() -> Array:
 		"chain", "pull": return [[SITE_SHED, _m("yard_end") - 12.0]]
 		"signal": return [[SITE_SHED, _m("yard_end") - 12.0], [SITE_KILN, _m("gate1") - 10.0]]
 		"kiln": return [[SITE_KILN, _m("kiln") - 20.0]]
-		"fetch", "bay": return [[SITE_KILN, -1.0]]
+		"fetch", "bay": return [[SITE_KILN, _m("kiln")]]
 		"water": return [[SITE_KILN, _m("kiln") + 62.0]]
 		"stray":
 			if line.wagons(1).has(STRAY):
 				return [[SITE_QUARRY, _m("gate2") - 12.0]]
 			return [[SITE_KILN, _m("kiln") + 62.0], [SITE_QUARRY, _stray_m() - 14.0]]
+		"quarry": return [[SITE_QUARRY, _m("gate2") - 12.0]]
+		"deliver", "book": return [[SITE_QUARRY, _m("quarry")]]
 	return [[SITE_QUARRY, -1.0]]
 
 
@@ -1809,22 +1858,34 @@ func _come_round() -> void:
 		return
 	for place: Array in _places():
 		var hub: Vector3 = trail.call("hub_pos", int(place[0]))
-		if float(place[1]) >= 0.0 and hub.distance_to(lumi) < float(cfg["near_base_m"]) and move_train(float(place[1])):
+		if float(place[1]) >= 0.0 and hub.distance_to(lumi) < float(cfg["near_base_m"]):
+			if hub.distance_to(engine.global_position) > YARD_M:  # else it is there already, at the yard's far end
+				move_train(float(place[1]))
 			return
 
 
-## Shifts the whole train along the main line. False when part of it stands on another track.
+## Return the coupled train to the main line, even from a siding or across points. The coal wagon can
+## stand in front of the engine. Leave other rows, the points and the gates where they were.
 func move_train(engine_m: float) -> bool:
-	var by: float = engine_m - float(line.vehicle(ENGINE)["m"])
-	for id: String in line.train_of(ENGINE):
-		if str(line.vehicle(id)["track"]) != "main":
-			return false
+	if not is_finite(engine_m) or line.train_of(ENGINE).is_empty():
+		return false
+	var nose: float = engine_m + float(line.vehicle(ENGINE)["len"]) * 0.5
+	for id: String in line.wagons(1):
+		nose += float(line.vehicle(id)["len"])
+	if nose > line.length("main") or nose < line.train_length():
+		return false
 	var d: Dictionary = line.to_state()
 	for row: Array in d["trains"]:
-		if row.any(func(v: Dictionary) -> bool: return str(v["id"]) == ENGINE):
-			for v: Dictionary in row:
-				v["m"] = float(v["m"]) + by
-	line.from_state(d)
+		if not row.any(func(v: Dictionary) -> bool: return str(v["id"]) == ENGINE):
+			continue
+		for v: Dictionary in row:
+			v["track"] = "main"
+			v["m"] = nose - float(v["len"]) * 0.5
+			v["rev"] = v["flip"]  # The engine faces increasing metres on the main line.
+			nose -= float(v["len"])
+		break
+	if not line.from_state(d):
+		return false
 	if stage() == "pull":  # the chain is let go of; it is hooked on again
 		(state["done"] as Array).erase("hooked")
 		_chain.visible = false

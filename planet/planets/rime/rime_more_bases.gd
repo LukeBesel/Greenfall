@@ -97,6 +97,11 @@ static func _snow(s: RimeHubSite, b: KitMesh.Builder, p: Vector3, scl: Vector3, 
 	TideProps.add_mesh(b, M("snow"), s._lumpy(k % 5, 0.3, 1.4), Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(scl), p))
 
 
+## The same lump lying on the ground, in the ground's own snow.
+static func _bank(s: RimeHubSite, group: String, p: Vector3, scl: Vector3, k: int = 0, yaw: float = 0.0) -> void:
+	s.bank_snow(group, s._lumpy(k % 5, 0.3, 1.4), Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(scl), p))
+
+
 ## A sawn block of clear ice.
 static func _block(s: RimeHubSite, group: String, xf: Transform3D, size: Vector3, key: String = "clear") -> void:
 	s._ice_add(group, _unit(s, "box"), Transform3D(xf.basis * Basis.from_scale(size), xf.origin), s._ice_mat(key))
@@ -334,7 +339,7 @@ static func _coldstore(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g
 	R._sledge(s, a, -14.0, 12.2, 0.9, 4.2, "")
 	R._drums(s, a, r, -18.5, 12.5, 4, "teal")
 	# Ruin: a drift half way up the hall's west end, a split pallet of blocks on the yard's edge.
-	_snow(s, r, o + Vector3(-w * 0.5 - 0.5, 0.6, 0.5), Vector3(2.6, 1.6, 3.8), 1)
+	_bank(s, "ruin", o + Vector3(-w * 0.5 - 0.5, 0.6, 0.5), Vector3(2.6, 1.6, 3.8), 1)
 	for k: int in 5:
 		var q: Vector3 = R.G(s, 10.5 + (k % 3) * 0.9, -13.6 + (k / 3) * 0.8)
 		_block(s, "ruin", Transform3D(Basis.from_euler(Vector3(s._rng.randf_range(-0.5, 0.5), s._rng.randf() * TAU, s._rng.randf_range(-0.4, 0.4))), q + Vector3(0, 0.22, 0)), Vector3(0.94, 0.56, 0.6), "ice")
@@ -505,7 +510,7 @@ static func _mess(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var pt: Vector3 = R.G(s, -12.5 - k * 2.6, 13.5 + k * 1.2)
 		var pbs := Basis(Vector3.UP, 0.5 + k * 0.5)
 		_table(a, pt, pbs, Vector3.ZERO, 2.2, "timber")
-		_snow(s, r, pt + Vector3(0, 0.82, 0), Vector3(1.0, 0.12, 0.45), k, 0.5 + k * 0.5)
+		s.settled.table(pt, pbs, Vector3.ZERO, 2.2)
 		TideProps.solid_box(s._groups["always"], pt, pbs, Vector3(0, 0.4, 0), Vector3(2.2, 0.8, 1.7))
 		R.foot(s, pt, 1.6)
 	# West: the fuel store and the woodpile, a hand sledge.
@@ -543,7 +548,7 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 			a.box(M("#8d9aa3"), Vector3(4.15, 0.03, 0.55), xf.translated_local(Vector3(0, 0.06, sd * 1.1)), 0.0)
 			var bk: Vector3 = R.G(s, x + 2.0 + s._rng.randf_range(-0.6, 0.6), rz + sd * (4.2 + s._rng.randf_range(-0.2, 0.4)))
 			if absf(bk.x) > 5.5 or sd < 0.0:
-				_snow(s, a, bk + Vector3(0, -0.1, 0), Vector3(2.6, s._rng.randf_range(0.5, 0.9), 1.1), k)
+				_bank(s, "always", bk + Vector3(0, -0.1, 0), Vector3(2.6, s._rng.randf_range(0.5, 0.9), 1.1), k)
 		if k % 2 == 0:
 			for sd: float in [-1.0, 1.0]:
 				var lean := Vector3(s._rng.randf_range(-0.25, 0.25), 0, s._rng.randf_range(-0.2, 0.2))
@@ -552,7 +557,7 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		R.foot(s, R.G(s, -24.0 + k * 16.0, rz), 9.0)
 	# Ruin: drifts lying across the road.
 	for k: int in 5:
-		_snow(s, r, R.G(s, -26.0 + k * 11.0, rz + (k % 2) * 1.4 - 0.7) + Vector3(0, -0.15, 0), Vector3(3.2, 0.5, 2.2), k, k * 0.7)
+		_bank(s, "ruin", R.G(s, -26.0 + k * 11.0, rz + (k % 2) * 1.4 - 0.7) + Vector3(0, -0.15, 0), Vector3(3.2, 0.5, 2.2), k, k * 0.7)
 	# The fuel island and its canopy, between the road and the yard.
 	var fi: Vector3 = R.G(s, -1.0, -16.2)
 	TideProps.box(a, fi, bs, Vector3(0, 0.05, 0), Vector3(8.4, 0.5, 2.2), M("concrete"), Vector3.ZERO, 0.06)
@@ -593,7 +598,7 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	_icicles(s, "ruin", fi + Vector3(-5.8, cy, 2.84), fi + Vector3(5.8, cy, 2.84), 18, 0.4, 1.7)
 	_icicles(s, "ruin", fi + Vector3(-5.84, cy, -2.6), fi + Vector3(-5.84, cy, 2.6), 8, 0.4, 1.3)
 	TideProps.box(r, fi, bs, Vector3(4.2, cy - 0.5, 2.9), Vector3(3.0, 0.4, 0.06), M("red"), Vector3(0, 0, -24.0), 0.02)
-	_snow(s, r, fi + Vector3(2.2, 0.2, 0.9), Vector3(1.6, 0.6, 1.0), 3)
+	_bank(s, "ruin", fi + Vector3(2.2, 0.2, 0.9), Vector3(1.6, 0.6, 1.0), 3)
 	TideProps.box(f, fi, bs, Vector3(0, cy - 0.02, 2.82), Vector3(11.6, 0.05, 0.05), M("lamp_cool"), Vector3.ZERO, 0.0)
 	TideProps.solid_box(s._groups["always"], fi, bs, Vector3(0, 1.1, 0), Vector3(8.4, 2.2, 1.6))
 	R.foot(s, fi, 6.6)
@@ -609,7 +614,7 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		var t0: Vector3 = R.G(s, sx + 2.6, rz - 0.2) + Vector3(0, 0.45, 0)
 		var t1: Vector3 = R.G(s, sx + 3.9, rz - 0.2) + Vector3(0, 0.55, 0)
 		a.rod(M("steel"), t0, t1, 0.05, 5)
-		_snow(s, r, R.G(s, sx - 0.5, rz + 1.2) + Vector3(0, 0.1, 0), Vector3(2.2, 0.55, 0.8), k)
+		_bank(s, "ruin", R.G(s, sx - 0.5, rz + 1.2) + Vector3(0, 0.1, 0), Vector3(2.2, 0.55, 0.8), k)
 	# The Road Snowcat: the last cat that ran the ice road, lifted onto a steel plinth as the
 	# halt's sign, the road beacon's banded mast standing over her with the round sign and lamp.
 	var cp: Vector3 = R.G(s, 15.0, -16.4)
@@ -699,6 +704,7 @@ static func _halt(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		TideProps.box(a, tb, tbs, Vector3(0, 1.95 - k * 0.24, 0.05), Vector3(1.7, 0.08, 0.01), M("cream"), Vector3.ZERO, 0.0)
 	TideProps.box(a, tb, tbs, Vector3(0, 2.3, 0.2), Vector3(2.4, 0.06, 0.6), M("timber"), Vector3(12.0, 0, 0), 0.01)
 	_table(a, R.G(s, 14.2, 14.0), Basis(Vector3.UP, 0.3), Vector3.ZERO, 2.2)
+	s.settled.table(R.G(s, 14.2, 14.0), Basis(Vector3.UP, 0.3), Vector3.ZERO, 2.2)
 	TideProps.solid_box(s._groups["always"], R.G(s, 14.2, 14.0), Basis(Vector3.UP, 0.3), Vector3(0, 0.4, 0), Vector3(2.2, 0.8, 1.7))
 	R.foot(s, tb, 1.4)
 	R.foot(s, R.G(s, 14.2, 14.0), 1.6)
@@ -817,8 +823,8 @@ static func _shaft(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 	# Ruin: the roof sheets fallen in and drifted over.
 	for k: int in 4:
 		TideProps.box(r, wd, bs, Vector3(-2.0 + k * 1.5, 1.3 + (k % 2) * 0.9, 0.6 + (k % 3) * 0.7), Vector3(1.6, 0.05, 2.8), M("#7a8388" if k % 2 else "#6e5a4a"), Vector3(-38.0 + k * 14.0, k * 23.0, 18.0 - k * 11.0), 0.01)
-	_snow(s, r, wd + Vector3(1.6, 0.6, 1.9), Vector3(2.4, 0.8, 1.5), 1)
-	_snow(s, r, wd + Vector3(-2.2, 0.5, -0.6), Vector3(1.6, 0.9, 1.9), 3)
+	_bank(s, "ruin", wd + Vector3(1.6, 0.6, 1.9), Vector3(2.4, 0.8, 1.5), 1)
+	_bank(s, "ruin", wd + Vector3(-2.2, 0.5, -0.6), Vector3(1.6, 0.9, 1.9), 3)
 	_icicles(s, "ruin", wd + Vector3(-0.2, 2.7, -1.0), wd + Vector3(-0.2, 2.7, 1.0), 6, 0.3, 1.0)
 	# Restored: a new lean-to roof on fresh posts over the winder, a lamp under it.
 	for sd: float in [-1.0, 1.0]:
@@ -925,7 +931,7 @@ static func _ferry(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Ki
 		if absf(q.z - lc.z) < 3.4 and q.x < lc.x:
 			continue  # the slipway comes in here
 		var sc: float = s._rng.randf_range(0.6, 1.3)
-		TideProps.add_mesh(a, M("snow"), s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(q + Vector3(0, -0.15, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 2.0, sc * 0.4, sc)))
+		s.bank_snow("always", s._lumpy(k % 5, 0.35, 1.6), TidewellEnv._lxf(q + Vector3(0, -0.15, 0), Vector3(0, s._rng.randf() * 360.0, 0), Vector3(sc * 2.0, sc * 0.4, sc)))
 	var y: float = lc.y + SURFACE
 	# The cut: 22 m of channel from the slip out across the lake.
 	var x0: float = 15.4
@@ -1263,7 +1269,7 @@ static func _weather(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: 
 	var fl: Vector3 = fc + Vector3(0.6, 0, 2.9)
 	fl.y = s.ground_y(fl.x, fl.z)
 	_screen(s, r, fl + Vector3(0, 0.45, 0), Basis(Vector3.UP, 0.6) * Basis(Vector3.BACK, deg_to_rad(84.0)), false, false)
-	_snow(s, r, fl + Vector3(0.9, 0.1, 0.2), Vector3(1.2, 0.4, 0.9), 2)
+	_bank(s, "ruin", fl + Vector3(0.9, 0.1, 0.2), Vector3(1.2, 0.4, 0.9), 2)
 	# Rain gauge, snow stake, sunshine recorder, a small mast of its own.
 	var rg: Vector3 = fc + Vector3(-3.2, 0, 1.2)
 	rg.y = s.ground_y(rg.x, rg.z)
@@ -1445,6 +1451,12 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 		for k: int in range(1, n + 1):
 			var q: Vector3 = p0.lerp(p1, float(k) / (n + 1))
 			TideProps.pipe(a, Vector3.ZERO, bs, q - dir * 0.05, q + dir * 0.05, rad + 0.035, M("steel"), 16)
+		# Nobody walks into it, but the camera did: it filled the picture from under the run.
+		if absf(dir.y) < 0.1:
+			var run := Node3D.new()
+			s._groups["always"].add_child(run)
+			run.transform = Transform3D(Basis(Vector3.UP.cross(dir), Vector3.UP, dir), p0.lerp(p1, 0.5))
+			YardArt.view_wall(run, Vector3(rad * 2.0, rad * 2.0, ln), Vector3.ZERO)
 		# Snow lying along the top of the level runs.
 		if absf(dir.y) < 0.1 and ln > 3.0:
 			_snow(s, a, p0.lerp(p1, 0.5) + Vector3(0, rad - 0.02, 0), Vector3(ln * 0.42 if absf(dir.x) > 0.5 else 0.5, 0.16, 0.5 if absf(dir.x) > 0.5 else ln * 0.42), i)
@@ -1566,8 +1578,8 @@ static func _bend(s: RimeHubSite, a: KitMesh.Builder, r: KitMesh.Builder, g: Kit
 	R.foot(s, R.G(s, 15.0, -19.0), 5.0)
 	R.foot(s, R.G(s, -8.0, -34.6), 3.0)
 	# Snow banked over both ends where the main goes under.
-	_snow(s, a, R.G(s, -8.0, -43.0) + Vector3(0, 0.2, 0), Vector3(2.6, 1.3, 2.2), 1)
-	_snow(s, a, R.G(s, 40.0, -21.0) + Vector3(0, 0.2, 0), Vector3(2.2, 1.3, 2.6), 3)
+	_bank(s, "always", R.G(s, -8.0, -43.0) + Vector3(0, 0.2, 0), Vector3(2.6, 1.3, 2.2), 1)
+	_bank(s, "always", R.G(s, 40.0, -21.0) + Vector3(0, 0.2, 0), Vector3(2.2, 1.3, 2.6), 3)
 	# East: the fitters' cabin and the spare sections. West: the jacket store, a pipe sledge, drums.
 	R._cab(s, a, g, f, 18.0, 4.6, -PI * 0.5, Vector3(6.4, 2.7, 3.4), "#c9772e")
 	_pile(s, a, R.G(s, 15.6, 11.8), 0.25, 3, rad, 4.6, "#b7c1c7", "#b7c1c7")

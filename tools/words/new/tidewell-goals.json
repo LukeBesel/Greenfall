@@ -1,0 +1,138 @@
+{
+ "The harbour towns loved to sing. Put a CD on by the water.": {
+  "de": "Die Hafenstädte haben gern gesungen. Leg am Wasser eine CD auf.",
+  "es": "A las ciudades del puerto les encantaba cantar. Pon un CD junto al agua.",
+  "fr": "Les villes du port aimaient chanter. Mets un CD au bord de l'eau.",
+  "ja": "港町の人たちは歌が大好きだった。水辺でCDをかけよう。",
+  "pt_BR": "As cidades do porto adoravam cantar. Ponha um CD à beira da água.",
+  "zh_CN": "港口的小镇都爱唱歌。在水边放一张 CD 吧。"
+ },
+ "A song over water. It carries as far as the next island.": {
+  "de": "Ein Lied übers Wasser. Man hört es bis zur nächsten Insel.",
+  "es": "Una canción sobre el agua. Se oye hasta la isla de al lado.",
+  "fr": "Une chanson sur l'eau. On l'entend jusqu'à l'île voisine.",
+  "ja": "水の上を渡る歌。となりの島まで聞こえるよ。",
+  "pt_BR": "Uma música sobre a água. Dá para ouvir até a ilha vizinha.",
+  "zh_CN": "歌声飘过水面，连旁边的岛都听得见。"
+ },
+ "Spot 6 kinds of animals": {
+  "de": "Entdecke 6 Tierarten",
+  "es": "Descubre 6 especies de animales",
+  "fr": "Repère 6 espèces d'animaux",
+  "ja": "6種類の動物を見つける",
+  "pt_BR": "Aviste 6 espécies de animais",
+  "zh_CN": "发现 6 种动物"
+ },
+ "Gulls on the quay, crabs on the shore, the rest from the mail boat.": {
+  "de": "Möwen am Kai, Krabben am Ufer, den Rest siehst du vom Postboot aus.",
+  "es": "Gaviotas en el muelle, cangrejos en la orilla y el resto desde el barco correo.",
+  "fr": "Mouettes sur le quai, crabes sur la rive, le reste depuis le bateau postal.",
+  "ja": "岸壁にはカモメ、浜にはカニ。ほかは郵便船から見える。",
+  "pt_BR": "Gaivotas no cais, caranguejos na margem e o resto a partir do barco do correio.",
+  "zh_CN": "码头上有海鸥，岸边有螃蟹，其余的要坐邮船去看。"
+ },
+ "The gulls came back first. They always say so.": {
+  "de": "Die Möwen waren zuerst wieder da. Das sagen sie auch ständig.",
+  "es": "Las gaviotas volvieron primero. No paran de decirlo.",
+  "fr": "Les mouettes sont revenues les premières. Elles le répètent sans arrêt.",
+  "ja": "最初に戻ってきたのはカモメ。いつもそう言い張ってる。",
+  "pt_BR": "As gaivotas voltaram primeiro. Elas vivem dizendo isso.",
+  "zh_CN": "海鸥是最先回来的。它们老是这么说。"
+ },
+ "Put 3 odd catches on the shelf": {
+  "de": "Stell 3 seltsame Fänge ins Regal",
+  "es": "Pon 3 capturas raras en el estante",
+  "fr": "Mets 3 prises insolites sur l'étagère",
+  "ja": "へんてこな獲物を3つ棚に並べる",
+  "pt_BR": "Ponha 3 pescas estranhas na estante",
+  "zh_CN": "把 3 件奇怪的渔获放上架子"
+ },
+ "A Dredger holds up what it fished out. Take it with {interact}.": {
+  "de": "Ein Dredger hält hoch, was er gefischt hat. Nimm es mit {interact}.",
+  "es": "Un Dredger levanta lo que ha pescado. Cógelo con {interact}.",
+  "fr": "Un Dredger brandit ce qu'il a pêché. Prends-le avec {interact}.",
+  "ja": "Dredgerが釣り上げた物を掲げる。{interact}で受け取ろう。",
+  "pt_BR": "Um Dredger ergue o que pescou. Pegue com {interact}.",
+  "zh_CN": "Dredger 会举起它捞到的东西。按 {interact} 接过来。"
+ },
+ "A Dredger never keeps what it finds. It wants you to have it.": {
+  "de": "Ein Dredger behält nie, was er findet. Du sollst es haben.",
+  "es": "Un Dredger nunca se queda lo que encuentra. Quiere que lo tengas tú.",
+  "fr": "Un Dredger ne garde jamais ce qu'il trouve. Il veut que ce soit pour toi.",
+  "ja": "Dredgerは見つけた物を手元に置かない。君にもらってほしいんだ。",
+  "pt_BR": "Um Dredger nunca fica com o que encontra. Quer que seja seu.",
+  "zh_CN": "Dredger 从不留下找到的东西。它想送给你。"
+ },
+ "Photograph 4 kinds of animals": {
+  "de": "Fotografiere 4 Tierarten",
+  "es": "Fotografía 4 especies de animales",
+  "fr": "Photographie 4 espèces d'animaux",
+  "ja": "4種類の動物を撮影する",
+  "pt_BR": "Fotografe 4 espécies de animais",
+  "zh_CN": "给 4 种动物拍照"
+ },
+ "Photo Mode is with Juno. The crabs only pose sideways.": {
+  "de": "Den Fotomodus hat Juno. Die Krabben posieren nur seitwärts.",
+  "es": "El modo foto lo tiene Juno. Los cangrejos solo posan de lado.",
+  "fr": "Juno a le mode photo. Les crabes ne posent que de côté.",
+  "ja": "フォトモードはJunoから。カニは横向きでしかポーズしない。",
+  "pt_BR": "O modo foto fica com o Juno. Os caranguejos só posam de lado.",
+  "zh_CN": "拍照模式在 Juno 那里。螃蟹只肯侧着摆姿势。"
+ },
+ "Send me one of a crab. I never saw one from here.": {
+  "de": "Schick mir eins von einer Krabbe. Von hier aus habe ich nie eine gesehen.",
+  "es": "Mándame una de un cangrejo. Desde aquí nunca he visto ninguno.",
+  "fr": "Envoie-moi celle d'un crabe. D'ici, je n'en ai jamais vu.",
+  "ja": "カニの写真を1枚送って。ここからは見たことがないんだ。",
+  "pt_BR": "Me mande uma de um caranguejo. Daqui eu nunca vi nenhum.",
+  "zh_CN": "给我发一张螃蟹的吧。我在这里从没见过。"
+ },
+ "Upgrade the Dredger to Mk II": {
+  "de": "Rüste den Dredger auf Mk II auf",
+  "es": "Mejora el Dredger a Mk II",
+  "fr": "Améliore le Dredger en Mk II",
+  "ja": "DredgerをMk IIにアップグレードする",
+  "pt_BR": "Melhore o Dredger para Mk II",
+  "zh_CN": "把 Dredger 升级到 Mk II"
+ },
+ "Bot Bay, Models. One upgrade helps every Dredger on this sea.": {
+  "de": "Bot-Bucht, Modelle. Ein Upgrade hilft jedem Dredger auf diesem Meer.",
+  "es": "Bahía de robots, Modelos. Una mejora ayuda a todos los Dredgers de este mar.",
+  "fr": "Baie à robots, Modèles. Une amélioration aide tous les Dredgers de cette mer.",
+  "ja": "ボットベイの「モデル」。一度の強化で、この海のすべてのDredgerが良くなる。",
+  "pt_BR": "Baia de robôs, Modelos. Uma melhoria ajuda todos os Dredgers deste mar.",
+  "zh_CN": "机器人舱，“型号”。升级一次，这片海上所有 Dredger 都受益。"
+ },
+ "One set of plans, and the whole fleet feels it.": {
+  "de": "Ein Satz Pläne, und die ganze Flotte merkt es.",
+  "es": "Un solo juego de planos y toda la flota lo nota.",
+  "fr": "Un seul jeu de plans, et toute la flotte le sent.",
+  "ja": "設計図ひとそろいで、船団みんなが元気になる。",
+  "pt_BR": "Um só jogo de projetos, e a frota toda sente.",
+  "zh_CN": "一套图纸，整支船队都能感觉到。"
+ },
+ "Put 7 odd catches on the shelf": {
+  "de": "Stell 7 seltsame Fänge ins Regal",
+  "es": "Pon 7 capturas raras en el estante",
+  "fr": "Mets 7 prises insolites sur l'étagère",
+  "ja": "へんてこな獲物を7つ棚に並べる",
+  "pt_BR": "Ponha 7 pescas estranhas na estante",
+  "zh_CN": "把 7 件奇怪的渔获放上架子"
+ },
+ "Stay near the Dredgers while they work. They look round for you.": {
+  "de": "Bleib bei den Dredgern, wenn sie arbeiten. Sie schauen sich nach dir um.",
+  "es": "Quédate cerca de los Dredgers mientras trabajan. Te buscan con la mirada.",
+  "fr": "Reste près des Dredgers quand ils travaillent. Ils te cherchent des yeux.",
+  "ja": "作業中のDredgerの近くにいよう。君を探して見回すよ。",
+  "pt_BR": "Fique perto dos Dredgers enquanto trabalham. Eles procuram você com os olhos.",
+  "zh_CN": "Dredger 干活时待在附近。它们会四处找你。"
+ },
+ "That shelf is getting better than most museums.": {
+  "de": "Das Regal wird langsam besser als die meisten Museen.",
+  "es": "Ese estante ya supera a la mayoría de los museos.",
+  "fr": "Cette étagère vaut bientôt mieux que la plupart des musées.",
+  "ja": "あの棚、もうたいていの博物館よりすてきだね。",
+  "pt_BR": "Essa estante já está melhor que a maioria dos museus.",
+  "zh_CN": "那个架子快比大多数博物馆都精彩了。"
+ }
+}

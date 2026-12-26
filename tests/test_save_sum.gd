@@ -120,6 +120,8 @@ func test_a_changed_profile_loads_the_one_before_it() -> void:
 	_changed(CradleMode.profile_path(), CradleMode.to_dict())
 	assert_eq(float(CradleMode.read_profile_copy(CradleMode.profile_path())["starseeds"]), 7.0)
 	_changed(CradleMode.profile_path() + SaveManager.BACKUP_EXT, CradleMode.to_dict())
+	assert_lt(float(CradleMode.read_profile_copy(CradleMode.profile_path())["starseeds"]), 9.0, "a dated copy comes before a damaged file")
+	SaveManager.remove_tree(SaveManager.save_dir().path_join("history"))
 	assert_eq(float(CradleMode.read_profile_copy(CradleMode.profile_path())["starseeds"]), 999.0, "better than losing every planet")
 
 

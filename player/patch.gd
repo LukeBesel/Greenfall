@@ -51,9 +51,12 @@ var _moving: bool = false
 var _idle_time: float = 0.0
 ## [idle] Settle, attention, fidgets, drowse and waking while he stands still (player/lumi_idle.gd).
 var idle_life := LumiIdle.new()
+## Left alone with a song playing, he dances to it (player/lumi_dance.gd).
+var dance := LumiDance.new()
 ## [v9intro] A cinematic is acting with Lumi (story/intro.gd): no idle fidgets, no dozing off, and
 ## the model's eyes and gaze are left to the film (they were overridden every frame).
 var cine_hold: bool = false
+var hands_busy: bool = false  # he aims a throw (planet/games/throw_arm.gd): the scoop waits
 var _stack_root: Node3D
 var _stack_sway := Vector2.ZERO
 var _stack_sway_v := Vector2.ZERO
@@ -84,6 +87,7 @@ var scoop_crawl: float = 0.55
 const SCOOP_NEAR_M: float = 1.0
 var _scoop_near: bool = false
 var _scoop_look: float = 0.0
+const GLIDE_SINK: float = 0.55   # how slowly he sinks while he glides, m/s (planet/games/, Beetle Bop)
 var _hop_fx: Dictionary = {}  # [v11jump] data/patch.json "jump" (puff, dust and sound levels)
 var water: float = 0.0
 var _plant_t: float = 0.0
@@ -93,7 +97,7 @@ var _water_t: float = 0.0
 func _ready() -> void:
 	add_to_group("patch")
 	collision_layer = 2
-	collision_mask = 1 | 4 | PhysLayers.PROP  # [world2] props are solid
+	collision_mask = 1 | 4 | PhysLayers.PROP | PhysLayers.ROBOT  # [world2] props are solid; robots: BotSolids
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(1.1, 1.2, 1.0)
@@ -105,6 +109,7 @@ func _ready() -> void:
 	model = PatchModel.new()
 	model.name = "Model"
 	add_child(model)
+	add_child(dance)
 	EventBus.upgrade_bought.connect(_refresh_chest_size)
 	EventBus.upgrade_bought.connect(func(_id: String, _level: int) -> void: _forget_stats())
 	pickup_fx = PickupFx.new()
@@ -231,6 +236,11 @@ var _shut_check: float = 0.0
 var _shut: bool = false
 var _shut_try: float = 0.0
 var rescues: int = 0
+## Lifted out of the same pocket again and again, he is walking straight back in: his way leads through
+## it. From the third time on he is set down farther off, so he comes at it from another side.
+const RESCUE_AGAIN_M: Array[float] = [0.0, 0.0, 4.0, 8.0, 12.0]
+var _rescued_at := Vector3.INF
+var _rescued_again: int = 0
 var _stalled_at := Vector3.INF
 var _stalled_for := 0.0
 var _hung_at := Vector3.INF
@@ -313,11 +323,14 @@ func _pocket_watch(delta: float, trying: bool, wish: Vector3 = Vector3.ZERO) -> 
 			_shut_try = 0.0
 
 
-## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out.
+## Standing on the ground (not on a crate, a bale, the sled or in a film) with no walking way out. A
+## base's own deck or plateau is ground too: a pocket up there held him for good.
 ## `close`: with his own round body and quarter steps, asked only when the quick look says shut.
 func _is_shut(close: bool = false) -> bool:
 	var m: SphereMotor = sphere_motor
-	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > 0.45 or not can_hop():
+	# (There shut_in() starts from the floor under him and knows a step down as a way out.)
+	var high: float = 0.45 if PlanetCfg.uses_towns(PlanetCfg.current_or("verdance")) else TargetReach.SURFACE_M
+	if not m.grounded or cine_hold or m._perch > 0.0 or sphere.altitude(global_position) - m.ride_height > high or not can_hop():
 		return false
 	var t: TargetReach = TargetReach.for_world(world, true, self)
 	if t == null:
@@ -346,6 +359,14 @@ func _junk_node() -> Node:
 	return g.get("junk_view") as Node if g is Object else null
 
 
+## How far the lift out of the pocket at `from` must go at least.
+func _rescue_least(from: Vector3) -> float:
+	_rescued_again = _rescued_again + 1 if from.distance_to(_rescued_at) < 3.0 else 0
+	if _rescued_again == 0:
+		_rescued_at = from
+	return RESCUE_AGAIN_M[mini(_rescued_again, RESCUE_AGAIN_M.size() - 1)]
+
+
 func _rescue() -> void:
 	_shut = false
 	_shut_try = 0.0
@@ -357,8 +378,17 @@ func _rescue() -> void:
 	var soft: Node = _junk_node()
 	var hover: bool = can_hover_water()
 	var from: Vector3 = global_position
-	var room: Dictionary = t.last_room if t.indoors(from, soft, hover) else {}
-	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool: return t.in_room(room, p) or t.shut_in(p, soft, hover))
+	var least: float = _rescue_least(from)
+	# A closed room is walked over once: its other spots are then known without looking.
+	var rooms: Array[Dictionary] = [t.last_room if t.indoors(from, soft, hover) else {}]
+	var feet: float = sphere.altitude(from) - sphere_motor.ride_height
+	var to: Vector3 = t.open_spot(from, func(p: Vector3) -> bool:
+		if p.distance_to(from) < least or rooms.any(func(r: Dictionary) -> bool: return t.in_room(r, p)) or t.buried(p, feet) or t.shut_in(p, soft, hover):
+			return true
+		if not rooms[0].is_empty() and t.shut_in(p, soft, hover, TargetReach.ROOM_M, TargetReach.ROOM_STEP_M, TargetReach.ROOM_STEPS):
+			rooms.append(t.last_room)
+			return true
+		return false)
 	if to.distance_to(from) < 0.6:
 		return  # nowhere better was found
 	Vfx.burst("puff", from + up() * 0.1, Color(0.78, 0.95, 1.0, 0.6), 1.5)
@@ -391,13 +421,17 @@ func can_hop() -> bool:
 
 ## [v11jump] A press that is both "use" and "hop" (A on a controller): use wins when there is
 ## something to use: a prompt on screen, a bale in hand to put down, or anything _handle_interact
-## would act on this frame (a bale in reach), even before the prompt shows it.
+## would act on this frame (a bale in reach), even before the prompt shows it. A line that only tells
+## something ("~ ": what a robot is doing) is nothing to use, and a press that hopped uses nothing.
 func _use_takes_press() -> bool:
 	return input.interact_pressed() and has_use_target()
 
 
+var _hop_frame: int = -1  # the physics frame whose press became a hop
+
+
 func has_use_target() -> bool:
-	if prompt != "" or not carried.is_empty():
+	if (prompt != "" and not prompt.begins_with("~ ")) or not carried.is_empty():
 		return true
 	return nearest_loose_cube() != null and carried.size() < carry_cap()
 
@@ -481,7 +515,7 @@ func _show_chest(cap: float) -> void:
 
 
 func carry_cap() -> int:
-	return int(round(stat("carry_stack")))
+	return int(round(stat("carry_stack"))) + int(YardGames.perk("carry"))  # the yard game Bale Tower
 
 
 var _boost_k: float = 0.0
@@ -539,6 +573,10 @@ func _tick(delta: float) -> void:
 func can_hover_water() -> bool:
 	if stat("hover_water") >= 1.0 or (world != null and world.has_meta("hover_water")):
 		return true
+	return riding_sled()
+
+
+func riding_sled() -> bool:
 	var sled: HoverSled = get_node_or_null("HoverSled") as HoverSled
 	return sled != null and sled.mounted
 
@@ -831,7 +869,11 @@ func _move(delta: float) -> void:
 			sphere_motor.clear_jump()  # a menu or a film took the keys: no remembered press fires later
 		var jump: bool = input.has_method("jump_pressed") and bool(input.call("jump_pressed"))  # read every tick (a latched source forgets it here)
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
+		if jump:
+			_hop_frame = Engine.get_physics_frames()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
+		sphere_motor.glide_sink = GLIDE_SINK if YardGames.perk("glide") else 0.0
+		sphere_motor.wind = WindStorm.push(self, wish, speed, input.scoop_held())
 		sphere_motor.step(self, wish, delta, boost, jump)
 		_boost_sound(boost and wish.length_squared() > 0.01, delta)
 		_aim_scoop(delta, wish)
@@ -991,9 +1033,9 @@ func _handle_tools(delta: float) -> void:
 	if _water_cap < 0.0:
 		_water_cap = float(Economy.read_json("res://data/plants.json").get("water_tank", 30))
 	# Refill at the hub's water barrel (anywhere in the yard).
-	if at_water_refill():
-		if water < _water_cap:
-			water = minf(_water_cap, water + delta * 8.0)
+	# [perf] A full can does not ask where he is: the hex and the workbench were looked up in every tick.
+	if water < _water_cap and at_water_refill():
+		water = minf(_water_cap, water + delta * 8.0)
 	elif water < _water_cap and world and not cine_hold and input.get("enabled") != false:
 		var local_sky := world.get("sky_director") as SkyDirector
 		if local_sky and local_sky.rain > 0.0:
@@ -1071,7 +1113,7 @@ func forward() -> Vector3:
 
 ## The front scoop is free as soon as the bale clears the rear hatch.
 func _scoop_ready() -> bool:
-	return not cine_hold and _ram_released()
+	return not cine_hold and not hands_busy and _ram_released()
 
 
 func _handle_scoop(delta: float) -> void:
@@ -1193,7 +1235,7 @@ func _handle_scoop(delta: float) -> void:
 			Audio.play("ding", 1.0, -6.0, 0.04, "band")  # muted by default, the bale itself rewards
 			# Releasing and pressing again skips the delay. Automation never waits.
 			if compartment.can_accept(cap):
-				_scoop_timer = maxf(_scoop_timer, float(Economy.cube_rules.get("perfect_window_s", 0.74)))
+				_scoop_timer = maxf(_scoop_timer, PuzzleHelp.wider(float(Economy.cube_rules.get("perfect_window_s", 0.74))))
 				_tap_skips = true
 		_scoop_busy = _scoop_timer + 0.2  # [g9] he works the trash in reach before he moves on
 
@@ -1339,6 +1381,11 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_ENABLED and not _held_bites.is_empty():
 		# HubHop re-enables Lumi just before placing him on the ramp.
 		_deliver_held_bites.call_deferred()
+	elif what in [NOTIFICATION_PAUSED, NOTIFICATION_DISABLED, NOTIFICATION_EXIT_TREE]:
+		# His ticks fade the boost's rush, and there are none in a machine's seat, on a late ride or once the world is left.
+		if what != NOTIFICATION_PAUSED:
+			_boost_k = 0.0
+		Audio.loop("boost_loop", 0.0)
 
 
 func _deliver_held_bites() -> void:
@@ -1394,6 +1441,11 @@ func _handle_cubing(delta: float) -> void:
 		# Ram down (0-0.5), ram up + hatch open (0.5-0.7), eject (0.68), hatch closes (0.8-1.0).
 		model.press(clampf(t / 0.5, 0.0, 1.0) if t < 0.55 else clampf(1.0 - (t - 0.55) / 0.2, 0.0, 1.0))
 		model.open_hatch(clampf((t - 0.5) / 0.15, 0.0, 1.0) if t < 0.8 else clampf(1.0 - (t - 0.8) / 0.2, 0.0, 1.0))
+		if not _cube_spawned:
+			model.bale_act.hold(t)
+		var voice: String = model.bale_act.cue()
+		if voice != "":
+			Audio.play(voice, 1.0, -4.0, 0.03)
 		if t > 0.3 and not _crunched:
 			_crunched = true
 			Audio.play("crunch", 0.85, -3.0)
@@ -1407,6 +1459,7 @@ func _handle_cubing(delta: float) -> void:
 				return
 			_cube_spawned = true
 			_spawn_cube()
+			model.bale_act.release()
 		if _cubing <= 0.0:
 			_ejected_bale = null
 			model.press(0.0)
@@ -1471,6 +1524,7 @@ func start_cube() -> void:
 	_ejected_bale = null
 	_crunched = false
 	model.shudder(CUBE_TIME * 0.45)
+	model.bale_act.begin()
 	Audio.play("hydraulic", 1.0, -4.0)
 	Audio.play("groan", 1.0, -8.0)
 	for vp: Vector3 in model.vent_points:
@@ -1482,12 +1536,12 @@ func start_cube() -> void:
 func press_grade(info: Dictionary) -> String:
 	var streak := float(info.get("streak_bonus", 0.0))
 	var factor := float(info.get("press_mult", 1.0)) * (1.0 + streak)
-	var number := "×" + String.num(factor, 3)
+	var number := "×" + String.num(factor, 3) if factor != 1.0 else ""
 	var grade := number
 	if info.get("perfect", false):
 		grade = tr("PERFECT BALE  %s") % number
 	elif info.get("penalized", false):
-		grade = tr("OVERSTUFFED  %s") % number
+		grade = (tr("OVERSTUFFED  %s") % number).strip_edges()  # it makes what a loose load does: no number
 	if info.get("pure", false):
 		return tr("PURE  %s") % grade
 	if grade != number:
@@ -1508,8 +1562,11 @@ func _spawn_cube() -> void:
 		info = world.events.apply_bale_bonus(info)  # [events] streak tier
 	model.set_fill(0.0, [0.9, 1.0])
 	EventBus.compartment_changed.emit(0.0, cap)
+	var first_odd: bool = OddBales.mark(info)  # now and then one is odd; it weighs and sells the same
 	var cube: JunkCube = JunkCube.create(info["value"], info)
 	world.add_cube(cube)
+	if cube.odd:
+		cube.odd.fresh(first_odd)
 	_ejected_bale = cube
 	_full_feedback_sent = false
 	cube.global_position = to_global(model.back_hatch_point + Vector3(0, 0.05, 0.3))
@@ -1607,6 +1664,20 @@ func _at_bay_controls() -> bool:
 	return task.has("_scoopie_offer") or task.has("_haul_offer")
 
 
+## A bale beside the Bot Bay's console, with empty hands: it goes first when Lumi looks at it, or when it is
+## nearer than the console and not behind him. One lying on the console never does.
+func _beats_bay(bale: JunkCube) -> bool:
+	if not carried.is_empty() or not _at_bay_controls():
+		return false
+	var item := (world.get("interactables") as Interactables).nearest(global_position)
+	var bay := ((item["node"] as Node3D).global_position - global_position).slide(up())
+	var to := (bale.global_position - global_position).slide(up())
+	if to.distance_to(bay) < 0.6:
+		return false
+	var ahead := forward().slide(up()).normalized().dot(to.normalized())
+	return ahead > 0.7 or (to.length() < bay.length() and ahead > -0.2)
+
+
 ## The spots where E is the station's, whatever Lumi carries or has at his feet.
 func _at_controls() -> bool:
 	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
@@ -1621,7 +1692,10 @@ func _at_build_spot() -> bool:
 	if ia.at_build(global_position, up()):
 		return true
 	var so := world.get("orbit") as SliceOrbit
-	return so != null and so.at_bench_spot() and ia.nearest(global_position).is_empty()
+	if so == null or not so.at_bench_spot():
+		return false
+	# A line to read leaves E to the bench (SliceOrbit.try_interact).
+	return ia.nearest(global_position).is_empty() or ia.prompt(global_position).begins_with("~ ")
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.
@@ -1636,6 +1710,8 @@ func pickup_target() -> JunkCube:
 			return _ejected_bale
 		return null
 	var loose := nearest_loose_cube()
+	if loose and _beats_bay(loose):
+		return loose
 	return null if loose and (_bench_first(loose) or _at_controls()) else loose
 
 
@@ -1663,7 +1739,7 @@ func _handle_interact() -> void:
 		elif not carried.is_empty() and _carry_prompt().is_empty():
 			if not has_meta("aboard"):  # at a boat's wheel E is the boat's, also while it has no use for it
 				place_top_cube()
-		elif world and world.has_method("try_interact"):
+		elif world and world.has_method("try_interact") and _hop_frame != Engine.get_physics_frames():
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
 		place_top_cube()
@@ -1690,7 +1766,7 @@ static func scoop_part_chance(type_id: String) -> float:
 	chance *= Designs.mult("junk_part_chance")
 	if Codex.is_unlocked("relics:echo"):
 		chance *= 1.2
-	return clampf(chance, 0.0, 1.0)
+	return clampf(chance * RobotParts.scoop_share(), 0.0, 1.0)
 
 
 func _maybe_salvage_part(type_id: String) -> void:
@@ -1849,21 +1925,88 @@ func place_top_cube() -> void:
 		c.squish(0.18))
 
 
+## Where a bale of this size goes when he puts it down: 1.25 m ahead or on the bale that lies there.
+## With a wall, a fence or a machine in the way it goes to the first free spot nearer to him or round
+## him (the flat world had JunkCube.free_spot for this); walled in all round, ahead after all, on top
+## of what stands there.
+func _put_down_spot(size: float) -> Vector3:
+	var front: Vector3 = _stand() + forward() * 1.25
+	var ahead: Vector3 = _on_top_of(front, size, 2.5)
+	if _from_above(front).get("collider") is JunkCube:
+		return ahead
+	# Steps of 0.4: twice as wide, none of them led along a gap between two houses he looked into askew.
+	for turn: float in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0, 2.4, -2.4, 2.8, -2.8, PI]:
+		for m: float in [1.25, 0.95]:
+			var dest: Vector3 = _on_top_of(_stand() + forward().rotated(up(), turn) * m, size)
+			if _bale_fits(dest, size):
+				return dest
+	return ahead
+
+
+## Where Lumi stands, or the sled under him: riding he is 0.55 m higher, and what he can reach over
+## must not grow with that.
+func _stand() -> Vector3:
+	return global_position - up() * (sphere_motor.ride_height if sphere_motor else 0.0)
+
+
+## The bale or the heap at `front`, up to 2.5 m over Lumi's feet.
+func _from_above(front: Vector3) -> Dictionary:
+	var u: Vector3 = sphere.up_at(front)
+	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+		front + u * 2.5, front - u, PhysLayers.CUBE | PhysLayers.MOUND))
+
+
+## The middle of a bale that rests on what lies at `front`: a bale, a heap, the ground, or a thing no
+## higher than `top_m` (a plate, a bench). Never a roof over it.
+func _on_top_of(front: Vector3, size: float, top_m: float = 1.0) -> Vector3:
+	var u: Vector3 = sphere.up_at(front)
+	var rest: float = size * 0.5 + 0.02
+	var above: Dictionary = _from_above(front)
+	if above.get("collider") is JunkCube:
+		var cp: Vector3 = (above["collider"] as JunkCube).global_position
+		return cp + u * (((above["position"] as Vector3) - cp).dot(u) + rest)
+	var low: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+		front + u * top_m, front - u, PhysLayers.SOLID))
+	var h: float = (sphere.ground(u) - front).dot(u)
+	if not low.is_empty():
+		h = ((low["position"] as Vector3) - front).dot(u)
+	if not above.is_empty():
+		h = maxf(h, ((above["position"] as Vector3) - front).dot(u))
+	return front + u * (h + rest)
+
+
+## Whether Lumi can reach over to `dest` and a bale has room there.
+func _bale_fits(dest: Vector3, size: float) -> bool:
+	var u: Vector3 = up()
+	var spot: Vector3 = dest + u * size * 0.25  # the upper half: a slope or a kerb under it is no wall
+	var h: float = (spot - _stand()).dot(u)
+	var over: Vector3 = spot + u * maxf(0.0, 0.6 - h)
+	var from: Vector3 = _stand() + u * maxf(0.6, h)
+	var to: Vector3 = over + (over - from).normalized() * size * 0.475
+	var facing := Basis.looking_at(to - from, u)
+	return not _blocked(Vector3(size * 0.95, size * 0.5, from.distance_to(to)), Transform3D(facing, (from + to) * 0.5)) \
+		and not _blocked(Vector3(size * 0.95, size * 0.5, size * 0.95), Transform3D(facing, spot))
+
+
+## Something solid in this box. The ground is not meant, nor trash: bales rest on heaps.
+func _blocked(box: Vector3, at: Transform3D) -> bool:
+	var q := PhysicsShapeQueryParameters3D.new()
+	var shape := BoxShape3D.new()
+	shape.size = box
+	q.shape = shape
+	q.transform = at
+	q.collision_mask = PhysLayers.SOLID
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 16):
+		var co := hit["collider"] as CollisionObject3D
+		if co != null and (co.collision_layer & PhysLayers.MOUND) == 0 and not SphereStreamer.is_ground(co):
+			return true
+	return false
+
+
 ## [orbit] place_top_cube on a round planet: everything along the local up.
 func _place_cube_sphere(c: JunkCube) -> void:
-	var front: Vector3 = global_position + forward() * 1.25
-	var u: Vector3 = sphere.up_at(front)
-	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var q := PhysicsRayQueryParameters3D.create(front + u * 2.5, front - u * 1.0, 1 | 4 | PhysLayers.MOUND)
-	var hit: Dictionary = space.intersect_ray(q)
-	var base: Vector3 = sphere.ground(u)
-	if not hit.is_empty():
-		var hp: Vector3 = hit["position"]
-		base = front + u * (hp - front).dot(u)
-		if hit["collider"] is JunkCube:
-			var cp: Vector3 = (hit["collider"] as JunkCube).global_position
-			base = cp + u * (hp - cp).dot(u)
-	var dest: Vector3 = base + u * (c.size * 0.5 + 0.02)
+	var dest: Vector3 = _put_down_spot(c.size)
+	var u: Vector3 = sphere.up_at(dest)
 	var start: Vector3 = c.global_position
 	var rest_basis: Basis = global_basis.orthonormalized()
 	c.set_meta(DROP_POSE, Transform3D(rest_basis, dest))
@@ -2068,6 +2211,12 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 			_look_pid = world.field.find_scoop_target(scoop_origin(), forward(), stat("scoop_reach") + 2.0, stat("scoop_width") + 1.5)
 		if _look_pid >= 0:
 			look = world.field.piece_pos[_look_pid]
+	# The parked sled reads E before he does (HoverSled._unhandled_input), also over a bale or with one
+	# in his hands. The screen said "pick up" then, and E rode the sled.
+	var sites := OrbitSites.of(world)
+	var ride: String = sites.interact_prompt() if sites else ""
+	if ride != "":
+		prompt = ride
 	if world and world.has_method("interact_prompt") and prompt == "":
 		if keep:
 			prompt_bill.merge(_answer_bill)
@@ -2084,6 +2233,7 @@ func _update_hints(delta: float, keep: bool = false) -> void:
 	if model.holding:  # [v10ui] the map in his hands: the player is turning it, not away (a snore's "z" floated over the globe)
 		_idle_time = 0.0
 	_idle_time = idle_life.tick_patch(self, delta, _idle_time)  # [idle] the clock stops while he is busy
+	_idle_time = dance.tick_patch(self, delta, _idle_time)
 	model.sleeping = _idle_time > 45.0
 	if idle_life.started != "" and idle_life.fidget_count == 1 and _idle_time < 20.0:  # [v4calm] item 50: one soft beep per idle stretch
 		Audio.play("beep", 0.9, -20.0)

@@ -213,6 +213,27 @@ func test_unreadable_destination_cannot_steal_the_departure_slot() -> void:
 	assert_false(GameState.stats.has("planet_flights"))
 
 
+## The Ark Bridge stayed on the screen with the game stopped, and Esc, B and Back did nothing.
+func test_the_ark_bridge_closes_when_the_planet_cannot_be_read() -> void:
+	Homeward.make_planet_world(1)
+	CradleMode.profile["current"] = 1
+	CradleMode.apply_current()
+	_save(SaveManager.slot_path(0) + ".tmp", {})
+	var was_enabled: bool = SaveManager.enabled
+	SaveManager.enabled = false  # there is no world here to save
+	var bridge := ArkBridge.new()
+	add_child_autofree(bridge)
+	bridge.open_bridge()
+	assert_true(get_tree().paused and bridge.is_open)
+	bridge._travel(0)
+	assert_false(get_tree().paused, "the game goes on")
+	assert_false(bridge._root.visible, "and the screen is gone")
+	assert_false(bridge.is_open)
+	assert_eq(CradleMode.current_index(), 1, "Lumi is where he was")
+	get_tree().paused = false
+	SaveManager.enabled = was_enabled
+
+
 func test_interrupted_first_landing_continues_from_latest_saved_planet() -> void:
 	Homeward.make_planet_world(1)
 	Homeward.make_planet_world(2)

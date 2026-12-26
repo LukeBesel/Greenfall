@@ -12,7 +12,7 @@
     ["Clear now. As if you were still up here in the dome."]
   ],
   "robot_built": [
-    ["One of the old cleaners, working again. I had stopped hoping to see that.", "A robot at work down there. I am going to watch it for a while."],
+    ["A new cleaner, built today. I had stopped hoping to see that.", "A robot at work down there. I am going to watch it for a while."],
     ["{robot} is working. The first new robot on Verdance in three hundred years.", "A new robot. The old ones sounded just like that."],
     ["{robot} is at work. I have it on the crew list.", "The Settlers could tell their little robots apart by ear."]
   ],
@@ -36,6 +36,9 @@
     ["A rubber duck on a hydrant. Somebody put it there to make people smile. It still works."],
     ["The duck is still on its hydrant. It has sat through every storm I logged."]
   ],
+  "duck_convoy": [
+    ["A container was lost at the old port, Lumi. I had it down as missing. I can mark it found."]
+  ],
   "egg_jukebox": [
     ["Music. I know that song."],
     ["The jukebox. It plays when someone works nearby. The diner cook put it on every night at closing."],
@@ -54,7 +57,7 @@
   "egg_time_capsule": [
     ["A letter for later. It is later now."],
     ["Class 4B. They thought the robots would be done by now. We are late. We are coming."],
-    ["They wanted gardens on every roof. Let's give them that."]
+    ["They wanted gardens on every roof. We have started with the ground."]
   ],
   "egg_arcade": [
     ["An old game machine. I know this one."],
@@ -102,7 +105,7 @@
     ["The sky was empty until that morning. Think of that."]
   ],
   "vision_town": [
-    ["That street is still there. You have driven down it."],
+    ["That street is still there. You have been down it."],
     ["They were happy here. I want you to know that too."],
     ["Somebody should hang those lamps again one day."]
   ],
@@ -124,10 +127,10 @@
   "egg_bench_bots": [
     ["They are still waiting."],
     ["Two of the old cleaners, stopped in the middle of lunch. Nobody told them to stand up."],
-    ["When the Greenfall comes, I will try to wake them."]
+    ["You left them a flower, {name}. It was the best part of a long lunch."]
   ],
   "egg_microwave": [
-    ["Three beeps."],
+    ["Three beeps. It has been trying to tell somebody for a long time."],
     ["Popcorn. Somebody put the bag in and never got round to pressing start."],
     ["It beeps as if to say 'nearly done'. Nearly, yes."]
   ],
@@ -147,8 +150,8 @@
     ["If that tower ever falls, I will be sorry."]
   ],
   "egg_odd_sock": [
-    ["One sock."],
-    ["One sock. The Settlers never found the other one either."],
+    ["One sock is a start."],
+    ["The Settlers never found the other one either. They did look."],
     ["Keep it. I will look for the other one from here."]
   ],
   "egg_gold_cube": [
@@ -162,7 +165,7 @@
     ["The next one says 'green, everywhere'. This once, I think it is right."]
   ],
   "egg_potato": [
-    ["A very large potato."],
+    ["I did not know they could grow that big."],
     ["Best in Show. I would have voted for it too."],
     ["Three hundred years late, it finally has its ribbon."]
   ],
@@ -172,17 +175,17 @@
     ["They said 'nice work'. To us. We are not alone, {name}."]
   ],
   "egg_builders_notes": [
-    ["Notes. From the builders."],
+    ["Somebody wrote down how all of this was made."],
     ["'Do not fix the rust.' I agree with the builders."],
     ["'The snail stays.' That is the best line in the notes."]
   ],
   "egg_scarecrow": [
-    ["A guard in the field."],
+    ["An old robot in a hat, still on duty."],
     ["A scarecrow robot, still at its post. Its arms must be very tired."],
     ["No crows, and it still kept its hat on for work."]
   ],
   "egg_fishing_net": [
-    ["A good catch."],
+    ["That net held on for a very long time. Now it can rest."],
     ["The fishers hung that net to dry. Every knot in it still holds."],
     ["The buoy is loose now. It can go back to work."]
   ],
@@ -194,7 +197,7 @@
   "egg_cairn": [
     ["Stones, stacked. A path."],
     ["Every walker added a stone. Now you have added one too."],
-    ["A cairn means someone was here, and you are on the right way."]
+    ["Someone left these stones to show the way, Lumi."]
   ],
   "egg_campfire": [
     ["Warm. That reads as warm."],
@@ -243,7 +246,7 @@
   ],
   "frontier_frozen_port": [
     ["...cold... ice on the lens..."],
-    ["The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly.", "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."],
+    ["The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster.", "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."],
     ["The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn roots."]
   ],
   "frontier_sunken_city": [
@@ -263,12 +266,12 @@
   ],
   "sandstorm_over": [
     ["...quiet... again..."],
-    ["Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean.", "There. The wind gave some of it back. Once it greens, it won't next time."],
+    ["Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean.", "There. The wind gave some of it back. Once it greens, it won't next time."],
     ["Storm over. Every Sustained hex out there is a wall now. Good walls."]
   ],
   "thaw_first": [
     ["...melting... good..."],
-    ["There, the ice let go. The junk underneath is just junk again. Scoop away.", "First hex thawed. A heater keeps warming the hexes around it, too."],
+    ["There, the ice let go. The trash underneath is just trash again. Pick it up.", "First hex thawed. A heater keeps warming the hexes around it, too."],
     ["Thawed. Real ground under there. I had it marked on my charts as ice."]
   ],
   "greenhouse_built": [
@@ -311,14 +314,14 @@
     ["Your core's low. Clean some ground, Lumi. Anything that greens. Green light is green light."],
     ["Running a little dim. A few clean hexes will fix that."]
   ],
-  "egg_sand_piano": [["Music? Out there?"], ["A piano in the desert. I have questions, and nobody left to ask."], ["It is out of tune, but so evenly that it sounds meant."]],
+  "egg_sand_piano": [["Music? Out there?"], ["A piano in the desert. I have questions, and nobody left to ask."], ["Every note is off by the same amount. I think they meant it."]],
   "egg_snow_bot": [["Someone dressed it for the cold."], ["They built snowmen around the old loaders for luck. I think it worked, a bit. It's still standing."], ["Every winter, a new scarf. Somebody here could really knit."]],
   "egg_bottle_message": [["A letter, and the ink is dry."], ["Somebody stayed to remember where the streets were. We should plant where the bakery was."], ["Red lever goes down, not up. Noted. Thank you, R."]],
   "egg_welcome_home": [["...welcome... home..."], ["They kept repainting it. Three hundred years of 'welcome home' for a ship that hadn't come yet."], ["We came, though. Tell them we came."]],
   "egg_crossword": [["A puzzle. One word to go."], ["Five letters, what grows back if you let it. You got it on the first try."], ["The last clue was the easy one. I think they left it for you."]],
   "egg_hopscotch": [["...hop... hop..."], ["One, two, three... I'm counting the hover bowl as a foot. Don't tell anyone."], ["Square seven still has the pebble on it. Somebody was winning."]],
   "egg_balloon": [["Up it goes."], ["It is heading for the Cradle. I will watch for a red balloon."], ["Tied to that post since the evacuation. It earned the trip."]],
-  "egg_mailbox": [["A letter. It is for you."], ["'Please don't scoop the cat.' Excellent advice. Still valid."], ["The blue door, the flower box, the tomato that counts as a flower. Let's find it."]],
+  "egg_mailbox": [["A letter. It is for you."], ["'Please don't scoop the cat.' Excellent advice. Still valid."], ["The tomato that counts as a flower. I hope somebody watered it."]],
   "egg_bonsai": [["...small... old... patient..."], ["A millimetre a year, by my sums. It took its time. Good for it."], ["It looks like it's been expecting you. Trees are like that."]],
   "egg_listening_dish": [["A signal. Very faint."], ["That tone. That's the Cradle's beacon. Somebody out here kept listening the whole time."], ["'They said they'd call.' We did. Late, but we did."]],
   "egg_older_pod": [["A pod. Older than yours."], ["SK-0. A seed-keeper before you. My files never mentioned another one."], ["'Start by the water.' Good advice, from someone who knew."]],
@@ -327,8 +330,8 @@
   "new_world": [["New ground. The same trash."], ["A new world. You're better at this than you were the first time. So am I."], ["Nothing has grown here in centuries. Start anywhere you like. It all needs doing."]],
   "garden_place": [["That looks good there."], ["A place to stop. The Settlers would like that."], ["It looks like a place people would come back to."]],
   "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["The miners took what they wanted here and left the rest. The rest is ours."]],
-  "home_half": [["...signal... old one..."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
-  "home_restored": [["Green. All of it."], ["The whole planet, Lumi. I went over the map for one grey hex and found none."], ["Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"]],
+  "home_half": [["There is an old message here, Lumi. Faint, but still there."], ["I picked up an old message on the radio. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
+  "home_restored": [["Green. All of it."], ["The whole planet, Lumi. I went over the map for one grey hex and found none."], ["Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."]],
   "home_rocket": [["...big... very big..."], ["That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."], ["The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."]],
   "home_last_seed": [["The last seed is in. I kept the light on for you, Lumi. Come home."]],
   "world_ice_moon_arrival": [

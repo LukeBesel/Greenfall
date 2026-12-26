@@ -169,7 +169,7 @@ func _exit_tree() -> void:
 	_restore_shoulder()
 
 
-func _rebuild() -> void:
+func _rebuild(bought: String = "") -> void:
 	_foot.visible = not _under_bar()
 	# Don't send a controller to a dead end before Juno is found or outside a live game.
 	_gear.visible = _settings_player() != null and not _under_bar()
@@ -198,6 +198,11 @@ func _rebuild() -> void:
 		button.focus_neighbor_bottom = button.get_path_to(stops[i + 1]) if i + 1 < stops.size() else NodePath(".")
 	if _first == null and not stops.is_empty():
 		_first = stops[0] as Button
+	# A purchase keeps the focus on its own row. It jumped to the first row that could be paid, and a
+	# second press of A or Enter bought that upgrade as well.
+	for stop: Node in stops:
+		if bought != "" and stop.name == "Buy_" + bought:
+			_first = stop as Button
 	if _first:
 		_first.call_deferred("grab_focus")
 	_fit.call_deferred()
@@ -281,7 +286,7 @@ func _track_row(t: Dictionary) -> Control:
 					director.refresh()
 				if _hero.visible and _hero.bot:
 					_hero.bot.celebrate()
-				_rebuild())
+				_rebuild(id))
 		if ok and _first == null:
 			_first = b
 	# [hud2] A button that can't be pressed says why (the tip's last line, in soft red), so it is a
@@ -313,7 +318,7 @@ func _open_settings() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_open:
 		return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel") or event.is_action_pressed(JunoHub.ACTION):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel") or MenuNav.opener(event, JunoHub.ACTION):
 		close_panel()
 		get_viewport().set_input_as_handled()
 
@@ -435,6 +440,7 @@ class GlimLooksEditor extends HBoxContainer:
 		_initial.text_changed.connect(_try_initial)
 		_initial.text_submitted.connect(func(_text: String) -> void: _save_initial())
 		_monogram.add_child(_initial)
+		LetterGrid.attach(_initial)
 		_apply_letter = Button.new()
 		_apply_letter.text = tr("Apply")
 		_apply_letter.disabled = true

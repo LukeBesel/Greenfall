@@ -236,11 +236,13 @@ func show_set(id: String) -> void:
 			env.ambient_light_energy = 0.4
 		"garden":
 			env.background_energy_multiplier = 0.6
-			env.ambient_light_color = Color(0.6, 0.55, 0.45)
-			env.ambient_light_energy = 0.8
-			sun.light_energy = 2.0
-			sun.light_color = Color(1.0, 0.86, 0.66)
-			sun.rotation_degrees = Vector3(-38, 30, 0)
+			# A bright morning: a warm, low sun from the side and the dome's own daylight. (It was the picture
+			# of a dark evening, with the memory's brown edge over it.)
+			env.ambient_light_color = Color(0.86, 0.88, 0.84)
+			env.ambient_light_energy = 1.3
+			sun.light_energy = 3.0
+			sun.light_color = Color(1.0, 0.88, 0.7)
+			sun.rotation_degrees = Vector3(-34, 82, 0)
 
 
 ## [g9film] The sun's light travels along `dir` (world space); the planet's air glows on the side
@@ -815,7 +817,7 @@ func _update_vault(_delta: float) -> void:
 	var pw: float = clampf(vault_power, 0.0, 1.0)
 	var fl: float = pw
 	if _alarm > 0.05:
-		fl = pw * (0.55 + (0.45 if fmod(_t * 7.0 + sin(_t * 31.0), 1.0) > 0.35 else 0.0))
+		fl = pw * alarm_flicker(_t, Settings.calm_light())
 	for i: int in _vault_lamps.size():
 		_vault_lamps[i].light_energy = [0.7, 0.6, 0.6, 1.6][mini(i, 3)] * fl
 	for m: StandardMaterial3D in _vault_lamp_mats:
@@ -825,6 +827,11 @@ func _update_vault(_delta: float) -> void:
 	_grow_light.light_energy = 1.75 * lerpf(0.45, 1.0, pw)
 	var swing: float = 0.02 * sin(_t * 0.8) + w * (0.32 + 0.1 * sin(_t * 6.0))
 	_grow_pendant.basis = Basis(axis, swing)  # its foot goes the way the air goes
+
+
+## The vault's lamps while the alarm is on (share of their light). Calm: a steady, lower light.
+static func alarm_flicker(t: float, calm: bool) -> float:
+	return 0.8 if calm else 0.55 + (0.45 if fmod(t * 7.0 + sin(t * 31.0), 1.0) > 0.35 else 0.0)
 
 
 ## A small white tray of seedlings: dark soil and a dozen young plants, each a thin stem with two
@@ -1036,8 +1043,13 @@ func _build_garden() -> void:
 	dome.flip_faces = true
 	var dm := Mats.glass(Color(0.6, 0.85, 0.95, 0.12), 0.02)
 	dm.cull_mode = BaseMaterial3D.CULL_DISABLED
+	dm.emission_enabled = true  # daylight in the glass: black space behind it made the deck a night
+	dm.emission = Color(0.62, 0.74, 0.76)
+	dm.emission_energy_multiplier = 2.6
 	dm.disable_receive_shadows = true  # the trees' shadows stood on the glass as black discs
-	var dmi := _mesh(root, dome, dm, Vector3.ZERO)
+	# Its flat underside lies below the deck: level with the lawn, the lawn flickered in the glass's colour.
+	var dmi := _mesh(root, dome, dm, Vector3(0, -0.8, 0))
+	dmi.name = "Dome"
 	dmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var rib_m := StandardMaterial3D.new()
 	rib_m.albedo_color = Color(0.9, 0.9, 0.88)
@@ -1290,11 +1302,29 @@ static func _meteor_rock() -> Mesh:
 	return _rock_mesh
 
 
+const CALM_BLAST_GAP_S: float = 1.0
+var _lit_at: float = -INF
+
+
 ## A hit: a short, hard flash and a light pulse, with sparks (and, with `chunks`, a few dark bits of
 ## hull). [g9film] It was a white ball swelling to five times its size, an orange bloom, a ring racing
 ## outward and a spray of white boxes: a glow blob. Now the flash is over in a quarter second, and
 ## what lasts is what the hit leaves behind (the wound: Intro._ark_wounds).
+## With Less flashing it has half the light, and hits close together (CALM_BLAST_GAP_S) share one flash.
 func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35), chunks: bool = true) -> void:
+	var calm: bool = Settings.calm_light()
+	if not calm or _t - _lit_at >= CALM_BLAST_GAP_S:
+		_lit_at = _t
+		_blast_light(pos, scale_k, col, 0.5 if calm else 1.0)
+	# Small hits throw short, thin sparks. From full size up they stay one metre streaks.
+	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k, Vector3.ZERO, minf(scale_k, 1.0))
+	if chunks:
+		debris(pos, 5, 5.0 * scale_k, 0.5 * scale_k)
+	shake = maxf(shake, 0.4 * scale_k)
+
+
+## The flash of a hit; `k_light`: how much of its light.
+func _blast_light(pos: Vector3, scale_k: float, col: Color, k_light: float) -> void:
 	var holder: Node3D = _sets[_set] if _sets.has(_set) else _sets["space"]
 	var n := Node3D.new()
 	holder.add_child(n)
@@ -1304,7 +1334,7 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 		var ball := MeshInstance3D.new()
 		ball.mesh = ProcMesh.sphere(1.0, 16, 10)
 		var c: Color = Color(1.0, 0.97, 0.92) if k == 0 else col
-		var m: ShaderMaterial = glow_mat(c, 2.0 if k == 0 else 3.0, 3.0 if k == 0 else 1.1)
+		var m: ShaderMaterial = glow_mat(c, 2.0 if k == 0 else 3.0, (3.0 if k == 0 else 1.1) * k_light)
 		ball.material_override = m
 		ball.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		ball.scale = Vector3.ONE * (1.2 if k == 0 else 0.8) * scale_k
@@ -1315,17 +1345,12 @@ func blast(pos: Vector3, scale_k: float = 1.0, col: Color = Color(1.0, 0.7, 0.35
 		tw.tween_property(m, "shader_parameter/strength", 0.0, life).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	var light := OmniLight3D.new()
 	light.light_color = col
-	light.light_energy = 10.0
+	light.light_energy = 10.0 * k_light
 	light.omni_range = 22.0 * scale_k
 	n.add_child(light)
 	tw.tween_property(light, "light_energy", 0.0, 0.5).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
 	tw.chain().tween_interval(0.3)
 	tw.chain().tween_callback(n.queue_free)
-	# Small hits throw short, thin sparks. From full size up they stay one metre streaks.
-	sparks(pos, int(16 * clampf(scale_k, 0.5, 2.0)), 14.0 * scale_k, Vector3.ZERO, minf(scale_k, 1.0))
-	if chunks:
-		debris(pos, 5, 5.0 * scale_k, 0.5 * scale_k)
-	shake = maxf(shake, 0.4 * scale_k)
 
 
 ## Something gentle happens here (the seedlings are home): a soft glow that swells and fades over
@@ -1409,7 +1434,7 @@ func wound(pos: Vector3, k: float) -> void:
 		_wound_glow.material_override = glow_mat(Color(1.0, 0.56, 0.24), 2.4, 1.0)
 		_wound_glow.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_wound_light.add_child(_wound_glow)
-	var fl: float = 1.0 + 0.22 * sin(_t * 7.0) + 0.12 * sin(_t * 17.3 + 1.0)
+	var fl: float = 1.0 if Settings.calm_light() else 1.0 + 0.22 * sin(_t * 7.0) + 0.12 * sin(_t * 17.3 + 1.0)
 	_wound_light.visible = true
 	_wound_light.global_position = pos + Vector3(0, 0.6, 0)
 	_wound_light.light_energy = k * 2.2 * fl
@@ -1601,6 +1626,11 @@ static func shake_offset(t: float, amount: float) -> Vector3:
 	return Vector3(sin(t * 23.0) + sin(t * 37.3 + 1.3) * 0.6, sin(t * 29.1 + 0.7) + sin(t * 41.7) * 0.6, sin(t * 19.7 + 2.1)) * amount
 
 
+## How much of a hit's shake reaches the film's camera: Camera shake, and none with Reduced motion.
+static func shake_share() -> float:
+	return 0.0 if Settings.reduced_motion else Settings.shake_intensity
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _dur > 0.0:
@@ -1610,7 +1640,7 @@ func _process(delta: float) -> void:
 		cam.global_transform = _from.interpolate_with(_to, e)
 		cam.fov = lerpf(_fov_from, _fov_to, e)
 	if shake > 0.0:
-		var o: Vector3 = shake_offset(_t, shake)
+		var o: Vector3 = shake_offset(_t, shake * shake_share())
 		cam.global_position += o * 0.12
 		cam.rotate_object_local(Vector3(0, 0, 1), o.z * 0.006)
 		shake = maxf(0.0, shake - delta * 0.8)

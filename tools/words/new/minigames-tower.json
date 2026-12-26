@@ -1,0 +1,74 @@
+{
+ "Press {interact} to let the bale go": {
+  "de": "Drück {interact}, um den Ballen fallen zu lassen",
+  "es": "Pulsa {interact} para soltar la paca",
+  "fr": "Appuie sur {interact} pour lâcher la balle",
+  "ja": "{interact}でベールを落とす",
+  "pt_BR": "Aperte {interact} para soltar o fardo",
+  "zh_CN": "按 {interact} 放下捆包"
+ },
+ "May still fall: %d": {
+  "de": "Dürfen noch fallen: %d",
+  "es": "Aún pueden caer: %d",
+  "fr": "Peuvent encore tomber : %d",
+  "ja": "あと%d回落としてもOK",
+  "pt_BR": "Ainda podem cair: %d",
+  "zh_CN": "还能掉：%d"
+ },
+ "The tower is done!": {
+  "de": "Der Turm steht!",
+  "es": "¡La torre está lista!",
+  "fr": "La tour est finie !",
+  "ja": "タワー完成！",
+  "pt_BR": "A torre está pronta!",
+  "zh_CN": "塔搭好了！"
+ },
+ "Bale Tower": {
+  "de": "Ballenturm",
+  "es": "Torre de pacas",
+  "fr": "Tour de balles",
+  "ja": "ベールタワー",
+  "pt_BR": "Torre de fardos",
+  "zh_CN": "捆包塔"
+ },
+ "Stack the bales, one on the other": {
+  "de": "Staple die Ballen aufeinander",
+  "es": "Apila las pacas una sobre otra",
+  "fr": "Empile les balles l’une sur l’autre",
+  "ja": "ベールをつみ上げよう",
+  "pt_BR": "Empilhe os fardos um sobre o outro",
+  "zh_CN": "把捆包一个个摞起来"
+ },
+ "Steady hands: carry one more bale": {
+  "de": "Ruhige Hände: Trag einen Ballen mehr",
+  "es": "Pulso firme: lleva una paca más",
+  "fr": "Mains sûres : porte une balle de plus",
+  "ja": "しっかりした手：もう1個はこべる",
+  "pt_BR": "Mãos firmes: leve mais um fardo",
+  "zh_CN": "稳稳的手：多搬一个"
+ },
+ "Unlocked: steady hands. You can carry one more bale, on every planet.": {
+  "de": "Freigeschaltet: ruhige Hände. Du kannst einen Ballen mehr tragen, auf jedem Planeten.",
+  "es": "Desbloqueado: pulso firme. Puedes llevar una paca más, en todos los planetas.",
+  "fr": "Débloqué : mains sûres. Tu peux porter une balle de plus, sur chaque planète.",
+  "ja": "解放：しっかりした手。どの惑星でも、もう1個多くはこべる。",
+  "pt_BR": "Desbloqueado: mãos firmes. Você pode levar mais um fardo, em todos os planetas.",
+  "zh_CN": "已解锁：稳稳的手。在每颗星球上都能多搬一个。"
+ },
+ "Tiny bale": {
+  "de": "Kleiner Ballen",
+  "es": "Paca diminuta",
+  "fr": "Mini-balle",
+  "ja": "ミニベール",
+  "pt_BR": "Fardo minúsculo",
+  "zh_CN": "迷你捆包"
+ },
+ "Get the master score in Bale Tower": {
+  "de": "Erreiche die Meisterpunktzahl im Ballenturm",
+  "es": "Consigue la puntuación de maestro en Torre de pacas",
+  "fr": "Atteins le score de maître à la Tour de balles",
+  "ja": "ベールタワーで達人の点数をとる",
+  "pt_BR": "Consiga a pontuação de mestre na Torre de fardos",
+  "zh_CN": "在“捆包塔”中拿到大师分"
+ }
+}

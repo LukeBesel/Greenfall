@@ -25,6 +25,7 @@ var _prev: Array
 var _world: Yard
 var _grid: SphereGrid
 var _far: int
+var _path: PackedInt32Array
 var _site: OrbitSites
 var _field: SphereField
 var _ob: Objectives
@@ -35,6 +36,7 @@ func before_all() -> void:
 	_grid.generate(5)
 	_grid.radius_m = SphereGrid.radius_for(5, 10.0)
 	_far = _grid.cell_at(-_grid.centers[HOME])
+	_path = SpherePath.astar_grid(_grid, HOME, _far)
 
 
 func before_each() -> void:
@@ -84,7 +86,7 @@ func after_each() -> void:
 	GameState.from_dict(_prev[0])
 
 
-func _prepare(dirty: Array[int], planet: String = "verdance") -> void:
+func _prepare(dirty: Array[int], planet: String = "verdance", extra_site: int = -1) -> void:
 	var g: OrbitPlanet = autofree(OrbitPlanet.new())
 	_world.orbit.globe = g
 	g.grid = _grid
@@ -93,7 +95,10 @@ func _prepare(dirty: Array[int], planet: String = "verdance") -> void:
 	g.cells.junk.fill(0.0)
 	for c: int in dirty:
 		g.cells.set_junk(c, 1.0)
-	for h: int in [HOME, _far]:
+	var pads: Array[int] = [HOME, _far]
+	if extra_site >= 0:
+		pads.append(extra_site)
+	for h: int in pads:
 		var p := g.terrain.ground(_grid.centers[h])
 		g.sites.append({"cell": h, "transform": Transform3D(SphereGrid.frame(p.normalized()), p)})
 		g.cells.flags[h] |= SphereCells.F_HUB
@@ -388,6 +393,85 @@ func test_last_local_block_outside_the_beam_search_still_has_a_route() -> void:
 	_field.cells.set_junk(edge, 0.0)
 	assert_null(_ob.guide_target(), "the remaining unsurveyed block has no effect")
 	assert_null(_ob.waypoint_target())
+
+
+## Walk away from a landing until the location line changes to a clean town.
+## All three remaining blocks are in the yard behind Lumi, past the pickup scan.
+func test_last_three_blocks_across_the_yard_boundary(planet: String = use_parameters(["verdance", "ochre", "tidewell", "rime", "anvil"])) -> void:
+	var foot := _path[floori(_path.size() * 0.5) - 2]
+	var dirty: Array[int] = [_path[-19], _path[-18], _path[-17]]
+	PlanetCfg.current = planet
+	HubPlan.active_planet = planet
+	_prepare(dirty, planet)
+	_field.terrain.set_noise(0.0, 0.01, 0.0, 0.01)
+	_park(1)
+	_world.patch.global_position = _field.hex_center(foot)
+	_site.purpose.site = -1
+	_site.sm.nearest = 0
+	_site.rocket_spot.visible = false
+	_ob._home_route = {}
+	var g: Goals = autofree(Goals.new())
+	g.world = _world
+	_world.goals = g
+	if planet == "verdance":
+		g.chain = [{"id": "verdance_return_100", "type": "planet_pct", "target": 1.0, "text": "Clean Verdance to 100%"}]
+	else:
+		g.chain = PlanetSteps.goals([], planet).filter(func(d: Dictionary) -> bool:
+			return d.get("type") == "planet_pct" and d.get("target") == 1.0)
+	assert_eq(g.chain.size(), 1, planet)
+	_ob._set_survey(_ob.current())
+	_ob.situation = _ob.situation_hint(Objectives.EMPTY_S)
+	assert_eq(_ob.situation_kind, "scoop", "the card has reached its empty-ground hint")
+	assert_false(_ob.situation.is_empty())
+	var counts := _site.sm.live_counts()
+	assert_eq(counts.y - counts.x, 3)
+	var nearby := _grid.cells_around(foot, Objectives.HEX_FAR_RINGS)
+	var beam: Waypoint = autofree(Waypoint.new())
+	beam.world = _world
+	var reach := TargetReach.for_world(_world)
+	for h: int in dirty:
+		assert_false(nearby.has(h))
+		assert_eq(_ob.current().get("_survey_cell"), h, planet)
+		assert_false(_ob.current().has("_survey_stop"), "no flight to the yard holding the ship")
+		var point := _field.hex_center(h)
+		assert_eq(_ob.guide_target(), point)
+		beam.set_target(_ob.marker_target())
+		assert_true(beam.wants())
+		assert_true(beam.points_to(point))
+		assert_eq(reach.reach(point), "", "open ground with an exit")
+		assert_eq(_field.materialized[h], 0, "do not stream pieces just for the beam")
+		_field.cells.set_junk(h, 0.0)  # the crew got there first
+	beam.set_target(_ob.marker_target())
+	assert_false(beam.wants(), "no stale block or flight after the final clear")
+	assert_null(_ob.guide_target())
+
+
+func test_final_walk_skips_an_island_and_rechecks_an_unlock_without_a_cleanup() -> void:
+	var island := _path[15]
+	var land := _path[18]
+	_prepare([island, land])
+	for h: int in _grid.neighbors(island):
+		_field.cells.set_state(h, 5)
+		_field.hex_water[h] = 1
+	_field.locked[land] = true
+	assert_null(_ob.waypoint_target())
+	_field.unlock(land)
+	assert_eq(_ob.waypoint_target(), _field.hex_center(land))
+	_world.patch.world = _world
+	_world.set_meta("hover_water", true)
+	assert_eq(_ob.waypoint_target(), _field.hex_center(island), "the hover makes the nearer block reachable")
+
+
+func test_last_flight_uses_the_nearer_dirty_yard_even_when_home_heads_the_list() -> void:
+	var extra := _path[32]
+	var nearer := _path[33]
+	_prepare([_path[1], nearer], "verdance", extra)
+	_park(1)
+	assert_eq(_site.destinations()[0].site, 0)
+	assert_eq(_ob.current().get("_survey_stop"), _site.site_name(2))
+	assert_eq(_ob.waypoint_target(), _site.rocket_spot.global_position)
+	_park(2)
+	assert_eq(_ob.waypoint_target(), _field.hex_center(nearer))
 
 
 func test_last_optional_yard_has_a_named_rocket_marker_and_a_destination_on_the_map() -> void:

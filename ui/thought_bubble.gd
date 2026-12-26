@@ -16,6 +16,7 @@ var who: String = "lumi"
 var _of: Node3D
 var _glass: Glass
 var _label: Label
+var _name: Label  # who it is (Settings.bubble_names)
 var _on: bool = false
 var _fade: Tween
 
@@ -32,6 +33,12 @@ func _ready() -> void:
 	_label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_label.set_meta(&"a11y_text_fixed", true)  # sized here, like the message bar
 	_glass.add_child(_label)
+	_name = UITheme.label("", 12, Color.WHITE)
+	_name.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_name.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	_name.set_meta(&"a11y_text_fixed", true)
+	_name.add_theme_font_override("font", UITheme.face("bold", 2))
+	_glass.add_child(_name)
 	visible = false
 	set_process(false)
 
@@ -62,6 +69,13 @@ func text() -> String:
 
 func rect() -> Rect2:
 	return _glass.get_global_rect()
+
+
+## The name over a bubble: Juno's as on the message bar, Lumi's as the player named him.
+static func name_of(p_who: String) -> String:
+	if p_who == "juno":
+		return TranslationServer.translate(Subtitles.SPEAKERS["glim"]["tag"])
+	return str(GameState.flags.get("patch_name", "Lumi"))
 
 
 func _fade_to(a: float) -> void:
@@ -100,8 +114,20 @@ func _restyle() -> void:
 	var rows: int = maxi(1, roundi(box.y / single))
 	var row: float = maxf(face.get_height(px), _label.get_line_height())
 	var tall: float = ceilf(rows * row) + float((rows - 1) * _label.get_theme_constant("line_spacing"))
-	_label.size = Vector2(ceilf(box.x) + 2.0, tall)
-	_glass.size = Vector2(ceilf(box.x) + 2.0, tall) + Glass.PAD * 2.0
+	var inner := Vector2(ceilf(box.x) + 2.0, tall)  # not read back: a set size is held at the label's old minimum
+	_label.size = inner
+	# CrewTalk.look_text already includes the robot's own name.
+	_name.visible = Settings.bubble_names and who in ["lumi", "juno"]
+	if _name.visible:
+		_name.text = name_of(who)
+		_name.add_theme_font_size_override("font_size", Subtitles.font_sizes()[0])
+		_name.add_theme_color_override("font_color", _glass.light)
+		Subtitles.style_text(_name, level)
+		_name.position = Glass.PAD
+		_name.size = _name.get_minimum_size()
+		_label.position.y += _name.size.y
+		inner = Vector2(maxf(inner.x, _name.size.x), inner.y + _name.size.y)
+	_glass.size = inner + Glass.PAD * 2.0
 
 
 func _process(_delta: float) -> void:
@@ -118,6 +144,27 @@ static func corner(head: Vector2, box: Vector2, view: Vector2, p_who: String) ->
 	return at.clamp(Vector2(MARGIN, MARGIN), (view - box - Vector2(MARGIN, MARGIN)).max(Vector2(MARGIN, MARGIN)))
 
 
+## A pinned goal stays in the corner. If a bubble reaches it, try
+## the other side of the speaker first, then just below the card.
+static func beside_goal(head: Vector2, box: Vector2, view: Vector2, p_who: String, goal: Rect2) -> Vector2:
+	var at := corner(head, box, view, p_who)
+	if not goal.has_area() or not Rect2(at, box).intersects(goal):
+		return at
+	var other := corner(head, box, view, "lumi" if p_who == "juno" else "juno")
+	if not Rect2(other, box).intersects(goal):
+		return other
+	var below := Vector2(at.x, goal.end.y + 8.0)
+	if below.y + box.y <= view.y - MARGIN and not Rect2(below, box).has_point(head):
+		return below
+	# At large type the two panels can be taller than the whole view.
+	var left := Vector2(goal.position.x - 8.0 - box.x, at.y)
+	if Rect2(left, box).has_point(head):
+		left.y = head.y + 8.0
+	if left.x >= MARGIN and left.y + box.y <= view.y - MARGIN:
+		return left
+	return at
+
+
 func _place() -> void:
 	var cam := get_viewport().get_camera_3d()
 	if cam == null or not is_instance_valid(_of) or not _of.is_inside_tree():
@@ -129,7 +176,10 @@ func _place() -> void:
 	if not _glass.visible:
 		return
 	var head: Vector2 = cam.unproject_position(head3)
-	_glass.position = corner(head, _glass.size, _glass.get_viewport_rect().size, who).round()
+	var talk := get_parent() as Banter
+	var hud := talk.world.get("hud") as HUD if talk and talk.world else null
+	var goal := hud.corner_rect() if hud and hud.is_node_ready() else Rect2()
+	_glass.position = beside_goal(head, _glass.size, _glass.get_viewport_rect().size, who, goal).round()
 	var tip: Vector2 = (head - _glass.position).round()
 	if tip != _glass.tip:
 		_glass.tip = tip

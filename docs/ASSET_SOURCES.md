@@ -3,6 +3,12 @@ See data/assets.json and docs/CREDITS.md for the existing manifest. Audit licens
 
 docs/reference/world_target.jpg and lumi_concept.png are exact copies of art/concept assets matching Lucas's two-panel reference. Internal visual guides only. No new third-party runtime assets.
 
+## Planet salvage libraries
+
+The geometry, paint, LODs and proof-sheet tools in `assets/junk/field/` are original Greenfall work. Each GLB has its editable design at `source/<planet>.mjs` and the shared workshop functions in `source/field_kit.mjs`. There is no intermediate Blender file. The in-game material is the project's `art/shaders/salvage_models.gdshader` with the original transfers in `art/salvage_decals.gd` and two existing [Poly Haven Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02) maps (diffuse and ARM, CC0). No new external files.
+
+From that source folder, `node rime.mjs` rebuilds the nine pieces of Rime survey equipment. Then `node rime_review.mjs` checks the packed meshes and draws the close and reduced sheets. Use Node 22.2 or later. The before-and-after pairs use the existing CC0 Poly Haven source meshes in `art/vendor/polyhaven/models/`, listed by folder in `source/rime_review.mjs`. Each pair shares its angle, scale and clay finish. These are offline geometry proofs. The imported materials and pile placement need a separate Godot check.
+
 ## December 11 · hidden records
 
 Harbor Lights and Pocket Orbit are original instrumental game tracks composed for this build. [The score and synthesizer](../tools/compose_bonus.py) generate the notes, drums, room reflections and mixes locally. There are no third-party samples. The masters in [audio/songs](../audio/songs/) are stereo Ogg Vorbis at 44.1 kHz. The other seven tracks have separate licensing constraints recorded in [the song inventory](../audio/songs/README.md). Commercial clearance for those recordings remains outstanding.
@@ -90,9 +96,14 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 ## Currency icons
 
 `assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
+
+`glass.png`, `salt.png`, `ice.png` and `ingots.png` in the same folder are Greenfall's own renders, modelled and lit in code by [tools/render_currency.py](../tools/render_currency.py) (Blender). No outside models, textures or pictures, and no AI image generation.
+
 ## December 23 · Painted adverts and dead shrubs
 
 art/signs/ghost_signs.png is drawn by [tools/make_ghost_signs.py](../tools/make_ghost_signs.py) for Greenfall: four made-up shops, lettered in Barlow (OFL, already in ui/fonts/barlow) and Lobster Two (OFL, already in addons/gut/fonts). art/flora/dead_twigs.png is drawn by [tools/make_dead_twigs.py](../tools/make_dead_twigs.py). No outside pictures and no AI-generated art.
+
+audio/sfx/lumi_push, lumi_heave, lumi_pop and lumi_phew (his voice while he presses a bale) are made from sine tones and noise by [tools/sounds/lumi_squeeze.py](../tools/sounds/lumi_squeeze.py) for Greenfall. No outside recordings and no AI-generated sound.
 
 ## December 23 · Planet sound beds
 
@@ -210,6 +221,10 @@ Tidewell's finish film (the tide comes in clean) plays seven more from the same 
 | burbujas_bubbles.wav | JavierSerrat | https://freesound.org/people/JavierSerrat/sounds/464187/ |
 | S29-19 Bell buoy.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675693/ |
 | Kalimba (C-note) | foochie_foochie | https://freesound.org/people/foochie_foochie/sounds/331047/ |
+
+## December 25 · Anvil's animals
+
+The kestrel, jackdaw, chimney bat, lantern moth, cinder hare and slag goat with its kid (art/models/fauna/) are original work, sculpted and painted by our own scripts (art/models/fauna/sculpt/anvil.py, cervids.py, and reptiles.py for the lizard in rust and slag); the goat's bones and movements come from build_anvil_goat.py in Blender. No outside or AI-generated files. They have no voices of their own yet; the toad croaks with the frog's sound.
 
 ## December 23 · Rime's story chapters
 

@@ -214,16 +214,21 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## Let go in another window, or with this page gone: the engine keeps that release from scripts.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_VISIBILITY_CHANGED]:
+		_drag = false
+
+
 func _process(delta: float) -> void:
 	if model == null:
 		return
 	# Right stick turns, triggers zoom (the builder's left stick moves focus).
-	var rx: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var rx: float = Input.get_axis("look_left", "look_right")
 	if absf(rx) > 0.2:
 		_take()
 		_yaw += rx * delta * 2.6
-		_idle = 0.0
-	var zt: float = Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var zt: float = Input.get_axis("photo_farther", "photo_closer")  # the triggers, or what the player chose for the camera
 	if absf(zt) > 0.15:
 		_take()
 		set_zoom(zoom + zt * delta * 1.2)

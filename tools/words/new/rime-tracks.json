@@ -1,0 +1,570 @@
+{
+ "look at the soles": {
+  "de": "die Sohlen ansehen",
+  "es": "mirar las suelas",
+  "fr": "regarder les semelles",
+  "ja": "靴底を見る",
+  "pt_BR": "olhar as solas",
+  "zh_CN": "看鞋底"
+ },
+ "look again": {
+  "de": "noch einmal ansehen",
+  "es": "mirar otra vez",
+  "fr": "regarder encore",
+  "ja": "もう一度見る",
+  "pt_BR": "olhar de novo",
+  "zh_CN": "再看一遍"
+ },
+ "she left this way": {
+  "de": "hier ist sie hinausgegangen",
+  "es": "se fue por aquí",
+  "fr": "elle est partie par ici",
+  "ja": "ここから出ていった",
+  "pt_BR": "ela saiu por aqui",
+  "zh_CN": "她是从这里走的"
+ },
+ "read her note": {
+  "de": "ihren Zettel lesen",
+  "es": "leer su nota",
+  "fr": "lire son mot",
+  "ja": "彼女のメモを読む",
+  "pt_BR": "ler o bilhete dela",
+  "zh_CN": "读她的便条"
+ },
+ "look inside": {
+  "de": "hineinschauen",
+  "es": "mirar dentro",
+  "fr": "regarder à l'intérieur",
+  "ja": "中をのぞく",
+  "pt_BR": "olhar lá dentro",
+  "zh_CN": "看看里面"
+ },
+ "A NOTE IN THE FIDDLE CASE": {
+  "de": "EIN ZETTEL IM GEIGENKASTEN",
+  "es": "UNA NOTA EN EL ESTUCHE DEL VIOLÍN",
+  "fr": "UN MOT DANS L'ÉTUI DU VIOLON",
+  "ja": "フィドルケースの中のメモ",
+  "pt_BR": "UM BILHETE NO ESTOJO DA RABECA",
+  "zh_CN": "琴盒里的便条"
+ },
+ "She put it where it is cold and dry, so that the wood would keep. It kept.": {
+  "de": "Sie hat sie dorthin gebracht, wo es kalt und trocken ist, damit das Holz hält. Es hat gehalten.",
+  "es": "Lo dejó donde hace frío y está seco, para que la madera aguantara. Aguantó.",
+  "fr": "Elle l'a mis au froid et au sec, pour que le bois se conserve. Il s'est conservé.",
+  "ja": "木が傷まないように、寒くて乾いた場所に置いたんだ。ちゃんと残っていたよ。",
+  "pt_BR": "Ela a deixou onde é frio e seco, para a madeira durar. E durou.",
+  "zh_CN": "她把琴放在又冷又干的地方，好让木头不坏。它真的没坏。"
+ },
+ "Look at the snow outside. Two lines go back to the pads. Nailed boots, right beside hers.": {
+  "de": "Sieh dir draußen den Schnee an. Zwei Spuren führen zurück zu den Landeplätzen. Genagelte Stiefel, gleich neben ihren.",
+  "es": "Mira la nieve de fuera. Dos rastros vuelven a las plataformas. Botas con clavos, justo al lado de las suyas.",
+  "fr": "Regarde la neige dehors. Deux pistes retournent aux aires de lancement. Des bottes cloutées, juste à côté des siennes.",
+  "ja": "外の雪を見てごらん。発着場へ戻る足跡が二筋ある。鋲を打った靴が、彼女のすぐ隣に。",
+  "pt_BR": "Olhe a neve lá fora. Duas trilhas voltam para as plataformas. Botas com pregos, bem ao lado das dela.",
+  "zh_CN": "看看外面的雪。有两行脚印回到了起落台。钉靴的脚印，就在她的旁边。"
+ },
+ "So Marit came to fetch her. Good. I have wondered about that for a very long time.": {
+  "de": "Marit hat sie also abgeholt. Gut. Das habe ich mich sehr lange gefragt.",
+  "es": "Así que Marit vino a buscarla. Bien. Llevaba muchísimo tiempo preguntándomelo.",
+  "fr": "Marit est donc venue la chercher. Bien. Je me le demandais depuis très longtemps.",
+  "ja": "マーリットが迎えに来たんだね。よかった。ずっと長いこと気になっていたんだ。",
+  "pt_BR": "Então Marit veio buscá-la. Que bom. Faz muito tempo que eu me perguntava isso.",
+  "zh_CN": "原来是玛丽特来接她了。那就好。这件事我惦记了很久很久。"
+ },
+ "The last tracks": {
+  "de": "Die letzten Spuren",
+  "es": "Las últimas huellas",
+  "fr": "Les dernières traces",
+  "ja": "最後の足跡",
+  "pt_BR": "As últimas pegadas",
+  "zh_CN": "最后的脚印"
+ },
+ "One of them walked the wrong way, Lumi. I want to know why.": {
+  "de": "Einer von ihnen ist in die falsche Richtung gegangen, Lumi. Ich will wissen, warum.",
+  "es": "Alguien se fue en dirección contraria, Lumi. Quiero saber por qué.",
+  "fr": "Quelqu'un est parti dans le mauvais sens, Lumi. Je veux savoir pourquoi.",
+  "ja": "一人だけ、逆の方向へ歩いた人がいるんだ、Lumi。わけを知りたい。",
+  "pt_BR": "Alguém andou para o lado errado, Lumi. Quero saber por quê.",
+  "zh_CN": "他们当中有个人走反了方向，Lumi。我想知道为什么。"
+ },
+ "Inger's fiddle is safe in the cold, and she did not go home alone.": {
+  "de": "Ingers Geige liegt sicher in der Kälte, und sie ging nicht allein nach Hause.",
+  "es": "El violín de Inger está a salvo en el frío, y ella no volvió sola a casa.",
+  "fr": "Le violon d'Inger est à l'abri dans le froid, et elle n'est pas rentrée seule.",
+  "ja": "インゲルのフィドルは寒さの中で無事だった。そして彼女は一人で帰ったのではなかった。",
+  "pt_BR": "A rabeca de Inger está segura no frio, e ela não voltou para casa sozinha.",
+  "zh_CN": "英厄的小提琴在寒冷中安然无恙，她也不是一个人回家的。"
+ },
+ "Look at the boots by the lake hut": {
+  "de": "Sieh dir die Stiefel am See an",
+  "es": "Mira las botas junto a la cabaña",
+  "fr": "Regarde les bottes près du lac",
+  "ja": "湖の小屋のそばの靴を見る",
+  "pt_BR": "Veja as botas na cabana do lago",
+  "zh_CN": "看看湖边小屋旁的靴子"
+ },
+ "Look at the boots": {
+  "de": "Sieh dir die Stiefel an",
+  "es": "Mira las botas",
+  "fr": "Regarde les bottes",
+  "ja": "靴を見る",
+  "pt_BR": "Veja as botas",
+  "zh_CN": "看看靴子"
+ },
+ "Three pairs, soles up, with names in them. Press {interact} at each.": {
+  "de": "Drei Paar, Sohlen nach oben, mit Namen darin. Drück an jedem {interact}.",
+  "es": "Tres pares, suelas arriba, con nombres dentro. Pulsa {interact} en cada uno.",
+  "fr": "Trois paires, semelles en l'air, avec des noms. Appuie sur {interact} à chacune.",
+  "ja": "3足、靴底が上向きで、中に名前がある。それぞれのそばで{interact}を押そう。",
+  "pt_BR": "Três pares, solas para cima, com nomes dentro. Aperte {interact} em cada um.",
+  "zh_CN": "三双靴子，鞋底朝上，里面写着名字。在每双旁按 {interact}。"
+ },
+ "The boots stand on a rack beside the hut at Lantern Lake. Find Inger's.": {
+  "de": "Die Stiefel stehen auf einem Gestell neben der Hütte am Laternensee. Such die von Inger.",
+  "es": "Las botas están en un estante junto a la cabaña del Lago de los Faroles. Busca las de Inger.",
+  "fr": "Les bottes sont sur un support près de la cabane du Lac des Lanternes. Trouve celles d'Inger.",
+  "ja": "靴はランタン湖の小屋のそばの棚にある。インゲルの靴を見つけよう。",
+  "pt_BR": "As botas estão num suporte ao lado da cabana no Lago das Lanternas. Ache as de Inger.",
+  "zh_CN": "靴子放在灯笼湖小屋旁的架子上。找出英厄的那双。"
+ },
+ "On the last day they all walked to the pads. One line of tracks goes the other way.": {
+  "de": "Am letzten Tag gingen alle zu den Landeplätzen. Eine Spur führt in die andere Richtung.",
+  "es": "El último día todos caminaron hacia las plataformas. Un rastro va en dirección contraria.",
+  "fr": "Le dernier jour, tous ont marché vers les aires de lancement. Une piste va dans l'autre sens.",
+  "ja": "最後の日、みんな発着場へ歩いていった。一筋だけ、反対へ向かう足跡がある。",
+  "pt_BR": "No último dia, todos andaram até as plataformas. Uma trilha vai para o outro lado.",
+  "zh_CN": "最后那天，大家都朝起落台走去。只有一行脚印走向另一边。"
+ },
+ "Find where Inger's tracks go": {
+  "de": "Finde heraus, wohin Inger ging",
+  "es": "Averigua adónde fue Inger",
+  "fr": "Trouve où est allée Inger",
+  "ja": "インゲルの足跡の行き先を探す",
+  "pt_BR": "Descubra aonde Inger foi",
+  "zh_CN": "找出英厄的脚印通向哪里"
+ },
+ "Find Inger's tracks": {
+  "de": "Finde Ingers Spur",
+  "es": "Busca las huellas de Inger",
+  "fr": "Trouve la piste d'Inger",
+  "ja": "インゲルの足跡を探す",
+  "pt_BR": "Ache a trilha de Inger",
+  "zh_CN": "找英厄的脚印"
+ },
+ "Follow her line and press {interact} at the flag where it leaves.": {
+  "de": "Folge ihrer Spur und drück {interact} an der Fahne, wo sie hinausführt.",
+  "es": "Sigue su rastro y pulsa {interact} en la bandera por donde sale.",
+  "fr": "Suis sa piste et appuie sur {interact} au drapeau par où elle sort.",
+  "ja": "彼女の足跡をたどり、出ていく所の旗で{interact}を押そう。",
+  "pt_BR": "Siga a trilha dela e aperte {interact} na bandeira por onde ela sai.",
+  "zh_CN": "沿着她的脚印走，在脚印离开处的旗子旁按 {interact}。"
+ },
+ "Square bars across the sole, like a ladder. The same as her boots.": {
+  "de": "Eckige Querstege auf der Sohle, wie eine Leiter. Genau wie an ihren Stiefeln.",
+  "es": "Barras rectas a lo ancho de la suela, como una escalera. Igual que sus botas.",
+  "fr": "Des barres droites en travers de la semelle, comme une échelle. Comme ses bottes.",
+  "ja": "靴底にはしごのような四角い横棒。彼女の靴と同じだ。",
+  "pt_BR": "Barras retas atravessando a sola, como uma escada. Iguais às botas dela.",
+  "zh_CN": "鞋底有一道道方形横条，像梯子。和她的靴子一样。"
+ },
+ "The snow they trod on turned to ice. The wind took the rest, so the tracks stand up.": {
+  "de": "Der Schnee unter ihren Füßen wurde zu Eis. Den Rest nahm der Wind, darum stehen die Spuren hoch.",
+  "es": "La nieve que pisaron se volvió hielo. El viento se llevó el resto, por eso las huellas sobresalen.",
+  "fr": "La neige sous leurs pas est devenue glace. Le vent a pris le reste, alors les traces dépassent.",
+  "ja": "踏まれた雪は氷になった。残りは風がさらっていったから、足跡が浮き出ているんだ。",
+  "pt_BR": "A neve que eles pisaram virou gelo. O vento levou o resto, por isso as pegadas ficaram em relevo.",
+  "zh_CN": "他们踩过的雪结成了冰。其余的被风吹走了，所以脚印是凸起来的。"
+ },
+ "Follow her under the loose snow": {
+  "de": "Folge ihr unter dem losen Schnee",
+  "es": "Síguela bajo la nieve suelta",
+  "fr": "Suis-la sous la neige légère",
+  "ja": "ゆるい雪の下の足跡を追う",
+  "pt_BR": "Siga a trilha sob a neve solta",
+  "zh_CN": "在松雪下追踪她"
+ },
+ "Under the loose snow": {
+  "de": "Unter dem losen Schnee",
+  "es": "Bajo la nieve suelta",
+  "fr": "Sous la neige légère",
+  "ja": "ゆるい雪の下",
+  "pt_BR": "Sob a neve solta",
+  "zh_CN": "松雪之下"
+ },
+ "Go over the loose snow and it blows aside. Her line runs below.": {
+  "de": "Schweb über den losen Schnee, dann weht er weg. Darunter läuft ihre Spur.",
+  "es": "Pasa sobre la nieve suelta y se apartará. Su rastro sigue debajo.",
+  "fr": "Passe sur la neige légère, elle s'écarte. Sa piste est dessous.",
+  "ja": "ゆるい雪の上を通ると、雪が吹き払われる。足跡はその下に続いている。",
+  "pt_BR": "Passe sobre a neve solta e ela se afasta. A trilha segue por baixo.",
+  "zh_CN": "从松雪上经过，雪就会被吹开。她的脚印就在下面。"
+ },
+ "Start where her line comes in. Clear the snow along it, a little at a time.": {
+  "de": "Fang dort an, wo ihre Spur hereinkommt. Leg sie Stück für Stück frei.",
+  "es": "Empieza por donde entra su rastro. Despeja la nieve poco a poco.",
+  "fr": "Commence là où sa piste arrive. Dégage la neige peu à peu.",
+  "ja": "足跡が入ってくる所から始めよう。それに沿って、少しずつ雪を払おう。",
+  "pt_BR": "Comece por onde a trilha entra. Tire a neve aos poucos.",
+  "zh_CN": "从她的脚印进来的地方开始，沿着它一点一点把雪吹开。"
+ },
+ "It has snowed on this one. Go gently, Lumi. She has waited a long while already.": {
+  "de": "Hier hat es draufgeschneit. Ganz sachte, Lumi. Sie wartet schon so lange.",
+  "es": "Sobre este ha nevado. Con cuidado, Lumi. Ella ya lleva mucho tiempo esperando.",
+  "fr": "Il a neigé sur celle-ci. Doucement, Lumi. Elle attend depuis longtemps déjà.",
+  "ja": "ここは雪が積もってしまったね。そっとね、Lumi。彼女はもう長いこと待っているんだ。",
+  "pt_BR": "Nevou em cima desta. Com calma, Lumi. Ela já esperou bastante.",
+  "zh_CN": "这里落过雪了。轻一点，Lumi。她已经等了很久。"
+ },
+ "Pick her out of the crowd": {
+  "de": "Finde sie in der Menge",
+  "es": "Distínguela entre la multitud",
+  "fr": "Repère-la dans la foule",
+  "ja": "大勢の中から彼女を見分ける",
+  "pt_BR": "Encontre-a na multidão",
+  "zh_CN": "从人群中认出她"
+ },
+ "Her line in a crowd": {
+  "de": "Ihre Spur in der Menge",
+  "es": "Su rastro entre muchos",
+  "fr": "Sa piste dans la foule",
+  "ja": "大勢の中の足跡",
+  "pt_BR": "A trilha na multidão",
+  "zh_CN": "人群中的脚印"
+ },
+ "Three of them wore the same soles. Compare the size and the steps.": {
+  "de": "Drei von ihnen hatten die gleichen Sohlen. Vergleich Größe und Schritte.",
+  "es": "Tres llevaban las mismas suelas. Compara el tamaño y los pasos.",
+  "fr": "Trois d'entre eux avaient les mêmes semelles. Compare la taille et les pas.",
+  "ja": "同じ靴底の人が3人いた。大きさと歩幅を比べよう。",
+  "pt_BR": "Três deles usavam a mesma sola. Compare o tamanho e os passos.",
+  "zh_CN": "有三个人的鞋底一样。比一比大小和步子。"
+ },
+ "Look at her prints where the marker is, then find the same size and step.": {
+  "de": "Sieh dir ihre Abdrücke bei der Markierung an und such dann gleiche Größe und Schritte.",
+  "es": "Mira sus huellas junto al marcador y busca el mismo tamaño y paso.",
+  "fr": "Regarde ses empreintes près du repère, puis cherche la même taille et le même pas.",
+  "ja": "マーカーのそばの足跡を見て、同じ大きさと歩幅のものを探そう。",
+  "pt_BR": "Olhe as pegadas dela junto ao marcador e procure o mesmo tamanho e passo.",
+  "zh_CN": "先看标记处她的脚印，再找大小和步子都一样的。"
+ },
+ "Half the winder house had those boots. They did not all have her legs.": {
+  "de": "Das halbe Fördermaschinenhaus hatte solche Stiefel. Aber nicht alle hatten ihre Beine.",
+  "es": "Media sala del cabrestante tenía esas botas. No todos tenían sus piernas.",
+  "fr": "La moitié de la salle du treuil avait ces bottes. Ils n'avaient pas tous ses jambes.",
+  "ja": "巻き上げ機の小屋の半分はあの靴だった。でも、足の長さまで同じではないよ。",
+  "pt_BR": "Metade da casa do guincho tinha essas botas. Nem todos tinham as pernas dela.",
+  "zh_CN": "绞车房有一半人穿这种靴子。可不是人人都有她那样的腿。"
+ },
+ "Follow the line with the load": {
+  "de": "Folge der Spur mit der Last",
+  "es": "Sigue el rastro con la carga",
+  "fr": "Suis la piste chargée",
+  "ja": "荷物を持った足跡を追う",
+  "pt_BR": "Siga a trilha com a carga",
+  "zh_CN": "跟着负重的脚印走"
+ },
+ "The line with the load": {
+  "de": "Die Spur mit der Last",
+  "es": "El rastro con la carga",
+  "fr": "La piste chargée",
+  "ja": "荷物を持った足跡",
+  "pt_BR": "A trilha com a carga",
+  "zh_CN": "负重的脚印"
+ },
+ "A load presses the snow hard. Those prints stand higher and closer.": {
+  "de": "Eine Last drückt den Schnee fest. Solche Abdrücke sind höher und enger.",
+  "es": "La carga aprieta la nieve. Esas huellas son más altas y están más juntas.",
+  "fr": "Une charge tasse la neige. Ces empreintes sont plus hautes et plus serrées.",
+  "ja": "荷物は雪を固く踏みしめる。その足跡は高く、間隔がせまい。",
+  "pt_BR": "A carga aperta a neve. Essas pegadas são mais altas e mais juntas.",
+  "zh_CN": "负重会把雪压实。那样的脚印更高，也更密。"
+ },
+ "She picked up a box in the middle. Look at the lines that go out from there.": {
+  "de": "In der Mitte hat sie eine Kiste aufgehoben. Sieh dir die Spuren an, die von dort wegführen.",
+  "es": "En el centro recogió una caja. Mira los rastros que salen de ahí.",
+  "fr": "Elle a pris une caisse au milieu. Regarde les pistes qui partent de là.",
+  "ja": "彼女は真ん中で箱を持ち上げた。そこから出ていく足跡を見よう。",
+  "pt_BR": "Ela pegou uma caixa no meio. Olhe as trilhas que saem dali.",
+  "zh_CN": "她在中间抱起了一个箱子。看看从那里出去的脚印。"
+ },
+ "There is the mark of a box here. With it in her arms, she began to drag one foot.": {
+  "de": "Hier ist der Abdruck einer Kiste. Mit ihr im Arm zog sie einen Fuß nach.",
+  "es": "Aquí hay la marca de una caja. Con ella en brazos, empezó a arrastrar un pie.",
+  "fr": "Il y a la marque d'une caisse ici. Avec elle dans les bras, elle s'est mise à traîner un pied.",
+  "ja": "ここに箱の跡がある。それを抱えてから、片足を引きずるようになったんだね。",
+  "pt_BR": "Aqui tem a marca de uma caixa. Com ela nos braços, começou a arrastar um pé.",
+  "zh_CN": "这里有箱子的印子。抱起它以后，她开始拖着一只脚走。"
+ },
+ "Find where she left the sledge": {
+  "de": "Finde, wo sie vom Schlitten stieg",
+  "es": "Busca dónde dejó el trineo",
+  "fr": "Trouve où elle a quitté la luge",
+  "ja": "そりを降りた所を探す",
+  "pt_BR": "Ache onde ela deixou o trenó",
+  "zh_CN": "找到她下雪橇的地方"
+ },
+ "Off the sledge again": {
+  "de": "Wieder vom Schlitten",
+  "es": "Bajar del trineo",
+  "fr": "Descente de luge",
+  "ja": "そりを降りて",
+  "pt_BR": "Fora do trenó",
+  "zh_CN": "下了雪橇"
+ },
+ "Her prints end between two runners. Find where they begin again.": {
+  "de": "Ihre Spur endet zwischen zwei Kufen. Finde, wo sie wieder anfängt.",
+  "es": "Sus huellas acaban entre dos patines. Busca dónde empiezan de nuevo.",
+  "fr": "Ses empreintes s'arrêtent entre deux patins. Trouve où elles reprennent.",
+  "ja": "足跡は2本のそりの跡の間で途切れる。また始まる所を探そう。",
+  "pt_BR": "As pegadas acabam entre dois patins. Ache onde recomeçam.",
+  "zh_CN": "她的脚印在两道滑板印之间断了。找到重新开始的地方。"
+ },
+ "One foot pushed beside the runners. Where that ends, look for her prints.": {
+  "de": "Neben den Kufen stieß ein Fuß ab. Wo das aufhört, such ihre Abdrücke.",
+  "es": "Un pie empujaba junto a los patines. Donde eso acaba, busca sus huellas.",
+  "fr": "Un pied poussait à côté des patins. Là où ça s'arrête, cherche ses empreintes.",
+  "ja": "そりの跡の横を片足で蹴っている。それが終わる所で彼女の足跡を探そう。",
+  "pt_BR": "Um pé empurrava ao lado dos patins. Onde isso acaba, procure as pegadas dela.",
+  "zh_CN": "滑板印旁有一只脚在蹬。蹬到哪里为止，就在哪里找她的脚印。"
+ },
+ "Now there are runners, and one foot pushing. I hope she enjoyed that part.": {
+  "de": "Jetzt sind da Kufen und ein Fuß, der anschiebt. Ich hoffe, das hat ihr Spaß gemacht.",
+  "es": "Ahora hay patines, y un pie que empuja. Espero que disfrutara de esa parte.",
+  "fr": "Maintenant, il y a des patins, et un pied qui pousse. J'espère que ce bout-là lui a plu.",
+  "ja": "今度はそりの跡と、蹴っている片足。ここは楽しんでくれていたらいいな。",
+  "pt_BR": "Agora há patins, e um pé empurrando. Espero que ela tenha gostado dessa parte.",
+  "zh_CN": "现在有了滑板印，还有一只脚在蹬。希望这一段她玩得开心。"
+ },
+ "Find her way out of the storm": {
+  "de": "Finde ihren Weg aus dem Sturm",
+  "es": "Busca cómo salió de la tormenta",
+  "fr": "Trouve comment elle a quitté la tempête",
+  "ja": "嵐から抜けた道を探す",
+  "pt_BR": "Ache como ela saiu da tempestade",
+  "zh_CN": "找出她走出风暴的路"
+ },
+ "Out of the storm": {
+  "de": "Aus dem Sturm",
+  "es": "Fuera de la tormenta",
+  "fr": "Hors de la tempête",
+  "ja": "嵐を抜けて",
+  "pt_BR": "Fora da tempestade",
+  "zh_CN": "走出风暴"
+ },
+ "Where two lines cross, the print on top is the newer one.": {
+  "de": "Wo sich zwei Spuren kreuzen, ist der obere Abdruck der neuere.",
+  "es": "Donde se cruzan dos rastros, la huella de encima es la más nueva.",
+  "fr": "Là où deux pistes se croisent, l'empreinte du dessus est la plus récente.",
+  "ja": "二筋が交わる所では、上にある足跡のほうが新しい。",
+  "pt_BR": "Onde duas trilhas se cruzam, a pegada de cima é a mais nova.",
+  "zh_CN": "两行脚印交叉的地方，压在上面的更新。"
+ },
+ "With the box she drags her left toe. The drag lies behind her foot, not before it.": {
+  "de": "Mit der Kiste schleift ihre linke Fußspitze. Die Schleifspur liegt hinter dem Fuß, nicht davor.",
+  "es": "Con la caja arrastra la punta del pie izquierdo. La marca queda detrás del pie, no delante.",
+  "fr": "Avec la caisse, elle traîne la pointe du pied gauche. La trace est derrière le pied, pas devant.",
+  "ja": "箱を持つと左のつま先を引きずる。引きずった跡は足の前ではなく後ろに残る。",
+  "pt_BR": "Com a caixa, ela arrasta a ponta do pé esquerdo. A marca fica atrás do pé, não na frente.",
+  "zh_CN": "抱着箱子时她会拖着左脚尖。拖痕在脚的后面，不在前面。"
+ },
+ "The wind turned her round. She left this snow twice. Only the last time counts.": {
+  "de": "Der Wind hat sie im Kreis geführt. Sie ging hier zweimal hinaus. Nur das letzte Mal zählt.",
+  "es": "El viento la hizo dar la vuelta. Salió de esta nieve dos veces. Solo cuenta la última.",
+  "fr": "Le vent l'a fait tourner en rond. Elle a quitté cette neige deux fois. Seule la dernière compte.",
+  "ja": "風で方向を見失ったんだ。彼女はこの雪原を二度出ている。大事なのは最後の一度だけだよ。",
+  "pt_BR": "O vento fez ela andar em círculo. Ela saiu desta neve duas vezes. Só a última conta.",
+  "zh_CN": "风让她兜了一圈。这片雪地她离开过两次。只有最后一次才算。"
+ },
+ "Look into the snow shelter": {
+  "de": "Schau in den Schneeunterschlupf",
+  "es": "Mira dentro del refugio de nieve",
+  "fr": "Regarde dans l'abri de neige",
+  "ja": "雪の避難所をのぞく",
+  "pt_BR": "Olhe dentro do abrigo de neve",
+  "zh_CN": "看看雪屋里面"
+ },
+ "The snow shelter": {
+  "de": "Der Schneeunterschlupf",
+  "es": "El refugio de nieve",
+  "fr": "L'abri de neige",
+  "ja": "雪の避難所",
+  "pt_BR": "O abrigo de neve",
+  "zh_CN": "雪屋"
+ },
+ "It stands at the end of her line.": {
+  "de": "Er steht am Ende ihrer Spur.",
+  "es": "Está al final de su rastro.",
+  "fr": "Il se trouve au bout de sa piste.",
+  "ja": "彼女の足跡の終わりにある。",
+  "pt_BR": "Fica no fim da trilha dela.",
+  "zh_CN": "它就在她脚印的尽头。"
+ },
+ "Press {interact} at the door of the shelter.": {
+  "de": "Drück {interact} am Eingang des Unterschlupfs.",
+  "es": "Pulsa {interact} en la entrada del refugio.",
+  "fr": "Appuie sur {interact} à l'entrée de l'abri.",
+  "ja": "避難所の入口で{interact}を押そう。",
+  "pt_BR": "Aperte {interact} na entrada do abrigo.",
+  "zh_CN": "在雪屋门口按 {interact}。"
+ },
+ "There is something ahead, low and round. Somebody built that with care.": {
+  "de": "Da vorn ist etwas, niedrig und rund. Das hat jemand mit Sorgfalt gebaut.",
+  "es": "Hay algo ahí delante, bajo y redondo. Alguien lo construyó con cuidado.",
+  "fr": "Il y a quelque chose devant, bas et rond. Quelqu'un a construit ça avec soin.",
+  "ja": "前に何かあるね。低くて丸いもの。誰かがていねいに作ったんだ。",
+  "pt_BR": "Tem algo ali na frente, baixo e redondo. Alguém construiu aquilo com cuidado.",
+  "zh_CN": "前面有个东西，又矮又圆。是有人用心搭起来的。"
+ },
+ "MARIT, it says inside. Nails all over the sole. She did not like to slip.": {
+  "de": "MARIT steht innen. Die ganze Sohle voller Nägel. Sie rutschte nicht gern aus.",
+  "es": "Dentro pone MARIT. Clavos por toda la suela. No le gustaba resbalar.",
+  "fr": "MARIT, c'est écrit dedans. Des clous sur toute la semelle. Elle n'aimait pas glisser.",
+  "ja": "中に「マーリット」と書いてある。靴底は鋲だらけ。滑るのが嫌いだったんだね。",
+  "pt_BR": "MARIT, está escrito dentro. Pregos na sola inteira. Ela não gostava de escorregar.",
+  "zh_CN": "里面写着“玛丽特”。鞋底满是钉子。她不喜欢滑倒。"
+ },
+ "INGER, second pair. Square bars across the sole, like a ladder. Look for those.": {
+  "de": "INGER, zweites Paar. Eckige Querstege auf der Sohle, wie eine Leiter. Nach denen suchen wir.",
+  "es": "INGER, segundo par. Barras rectas en la suela, como una escalera. Busca esas.",
+  "fr": "INGER, deuxième paire. Des barres droites sur la semelle, comme une échelle. Cherche celles-là.",
+  "ja": "「インゲル、二足目」。靴底にはしごのような四角い横棒。これを探そう。",
+  "pt_BR": "INGER, segundo par. Barras retas na sola, como uma escada. Procure essas.",
+  "zh_CN": "“英厄，第二双”。鞋底是方形横条，像梯子。就找这种。"
+ },
+ "OLE. Worn smooth, with a half moon at the heel. And he walked with a stick.": {
+  "de": "OLE. Glatt gelaufen, mit einem Halbmond am Absatz. Und er ging am Stock.",
+  "es": "OLE. Gastadas y lisas, con una media luna en el tacón. Y caminaba con bastón.",
+  "fr": "OLE. Usées, lisses, avec une demi-lune au talon. Et il marchait avec un bâton.",
+  "ja": "「オーレ」。すり減ってなめらか、かかとに半月の形。それに、杖をついて歩いていた。",
+  "pt_BR": "OLE. Gastas e lisas, com uma meia-lua no salto. E ele andava com uma bengala.",
+  "zh_CN": "“奥勒”。磨得很光滑，鞋跟有个半月形。而且他拄着手杖走路。"
+ },
+ "Nails all over. That is Marit, on her way to the pads like everyone else.": {
+  "de": "Überall Nägel. Das ist Marit, auf dem Weg zu den Landeplätzen wie alle anderen.",
+  "es": "Clavos por todas partes. Es Marit, camino de las plataformas como todos los demás.",
+  "fr": "Des clous partout. C'est Marit, en route vers les aires de lancement comme tout le monde.",
+  "ja": "鋲だらけだ。これはマーリット。みんなと同じように発着場へ向かったんだね。",
+  "pt_BR": "Pregos por toda parte. É Marit, a caminho das plataformas como todo mundo.",
+  "zh_CN": "满是钉子。这是玛丽特，和大家一样往起落台走。"
+ },
+ "A half moon at the heel, and a stick beside it. That is Ole, not her.": {
+  "de": "Ein Halbmond am Absatz und ein Stock daneben. Das ist Ole, nicht sie.",
+  "es": "Una media luna en el tacón y un bastón al lado. Es Ole, no ella.",
+  "fr": "Une demi-lune au talon, et un bâton à côté. C'est Ole, pas elle.",
+  "ja": "かかとに半月、その横に杖の跡。これはオーレだ。彼女ではないね。",
+  "pt_BR": "Uma meia-lua no salto e uma bengala ao lado. É Ole, não ela.",
+  "zh_CN": "鞋跟有半月，旁边还有手杖印。这是奥勒，不是她。"
+ },
+ "Nailed soles. Somebody lost a mitten here and did not turn back for it.": {
+  "de": "Genagelte Sohlen. Hier hat jemand einen Fäustling verloren und ist nicht umgekehrt.",
+  "es": "Suelas con clavos. Alguien perdió aquí una manopla y no volvió a por ella.",
+  "fr": "Semelles cloutées. Quelqu'un a perdu une moufle ici et n'est pas revenu la chercher.",
+  "ja": "鋲を打った靴底。誰かがここで手袋を片方落として、取りに戻らなかったんだね。",
+  "pt_BR": "Solas com pregos. Alguém perdeu uma luva aqui e não voltou para buscar.",
+  "zh_CN": "钉子鞋底。有人在这里掉了一只手套，没有回头来捡。"
+ },
+ "Smooth soles and the lid of a thermos. Not her sole, so not her tea.": {
+  "de": "Glatte Sohlen und der Deckel einer Thermoskanne. Nicht ihre Sohle, also nicht ihr Tee.",
+  "es": "Suelas lisas y la tapa de un termo. No es su suela, así que no es su té.",
+  "fr": "Semelles lisses et un couvercle de thermos. Pas sa semelle, donc pas son thé.",
+  "ja": "なめらかな靴底と、水筒のふた。彼女の靴ではないから、彼女のお茶でもないね。",
+  "pt_BR": "Solas lisas e a tampa de uma garrafa térmica. Não é a sola dela, então não é o chá dela.",
+  "zh_CN": "光滑的鞋底，还有一个保温瓶盖。不是她的鞋底，那也不是她的茶。"
+ },
+ "She stood still here, both feet together. I think she looked back at the lake.": {
+  "de": "Hier blieb sie stehen, beide Füße nebeneinander. Ich glaube, sie hat zum See zurückgeschaut.",
+  "es": "Aquí se detuvo, con los dos pies juntos. Creo que miró atrás, hacia el lago.",
+  "fr": "Elle s'est arrêtée ici, les deux pieds joints. Je crois qu'elle a regardé le lac derrière elle.",
+  "ja": "ここで立ち止まったんだ、両足をそろえて。湖を振り返ったんだと思う。",
+  "pt_BR": "Ela parou aqui, com os dois pés juntos. Acho que olhou para o lago, lá atrás.",
+  "zh_CN": "她在这里停下了，双脚并拢。我想她是回头看了看湖。"
+ },
+ "Her boots, but look at the steps. Somebody with much longer legs wore these.": {
+  "de": "Ihre Stiefel, aber sieh dir die Schritte an. Die trug jemand mit viel längeren Beinen.",
+  "es": "Sus botas, pero mira los pasos. Estas las llevaba alguien con las piernas mucho más largas.",
+  "fr": "Ses bottes, mais regarde les pas. Quelqu'un aux jambes bien plus longues portait celles-ci.",
+  "ja": "同じ靴だけれど、歩幅を見て。ずっと足の長い人が履いていたんだ。",
+  "pt_BR": "As botas são iguais, mas olhe os passos. Quem usava estas tinha pernas bem mais compridas.",
+  "zh_CN": "靴子一样，可是看看步子。穿这双的人腿要长得多。"
+ },
+ "Small feet, small steps, and a wall of snow. I think they were winning.": {
+  "de": "Kleine Füße, kleine Schritte und eine Mauer aus Schnee. Ich glaube, sie waren am Gewinnen.",
+  "es": "Pies pequeños, pasos pequeños y un muro de nieve. Creo que iban ganando.",
+  "fr": "Petits pieds, petits pas, et un mur de neige. Je crois qu'ils étaient en train de gagner.",
+  "ja": "小さな足、小さな歩幅、それに雪の壁。きっと勝っていたんだと思うよ。",
+  "pt_BR": "Pés pequenos, passos pequenos e um muro de neve. Acho que estavam ganhando.",
+  "zh_CN": "小小的脚，小小的步子，还有一堵雪墙。我猜他们快赢了。"
+ },
+ "Nails and a stick, side by side. Marit walked Ole to the pads. That is like her.": {
+  "de": "Nägel und ein Stock, Seite an Seite. Marit hat Ole zu den Landeplätzen gebracht. Das passt zu ihr.",
+  "es": "Clavos y un bastón, lado a lado. Marit acompañó a Ole a las plataformas. Muy propio de ella.",
+  "fr": "Des clous et un bâton, côte à côte. Marit a accompagné Ole aux aires de lancement. C'est bien elle.",
+  "ja": "鋲と杖が並んでいる。マーリットがオーレを発着場まで送ったんだ。彼女らしいね。",
+  "pt_BR": "Pregos e uma bengala, lado a lado. Marit acompanhou Ole até as plataformas. É bem a cara dela.",
+  "zh_CN": "钉印和手杖印并排着。玛丽特陪奥勒走到了起落台。这很像她。"
+ },
+ "Low prints, long steps, out and back. She only looked, with empty hands.": {
+  "de": "Flache Abdrücke, lange Schritte, hin und zurück. Sie hat nur nachgesehen, mit leeren Händen.",
+  "es": "Huellas bajas, pasos largos, ida y vuelta. Solo fue a mirar, con las manos vacías.",
+  "fr": "Empreintes basses, grands pas, aller et retour. Elle est juste allée voir, les mains vides.",
+  "ja": "低い足跡、広い歩幅、行って戻っている。手ぶらで見に行っただけだね。",
+  "pt_BR": "Pegadas baixas, passos longos, ida e volta. Ela só foi olhar, de mãos vazias.",
+  "zh_CN": "脚印低，步子大，去了又回。她只是空着手去看了看。"
+ },
+ "A load, yes. But those are nails. Marit carried something of her own.": {
+  "de": "Eine Last, ja. Aber das sind Nägel. Marit trug etwas Eigenes.",
+  "es": "Una carga, sí. Pero son clavos. Marit llevaba algo suyo.",
+  "fr": "Une charge, oui. Mais ce sont des clous. Marit portait quelque chose à elle.",
+  "ja": "荷物は持っているね。でもこれは鋲だ。マーリットが自分の物を運んだんだよ。",
+  "pt_BR": "Uma carga, sim. Mas são pregos. Marit levava alguma coisa dela.",
+  "zh_CN": "是负着重。可这是钉印。玛丽特搬的是她自己的东西。"
+ },
+ "Nailed boots between the runners. Marit pulled the sledge home from here. Later on.": {
+  "de": "Genagelte Stiefel zwischen den Kufen. Marit hat den Schlitten von hier nach Hause gezogen. Später.",
+  "es": "Botas con clavos entre los patines. Marit tiró del trineo de vuelta desde aquí. Más tarde.",
+  "fr": "Des bottes cloutées entre les patins. Marit a ramené la luge d'ici. Plus tard.",
+  "ja": "そりの跡の間に鋲の靴。ここからマーリットがそりを引いて帰ったんだ。もっと後にね。",
+  "pt_BR": "Botas com pregos entre os patins. Marit puxou o trenó de volta daqui. Mais tarde.",
+  "zh_CN": "滑板印之间是钉靴。玛丽特从这里把雪橇拉了回去。那是后来的事。"
+ },
+ "Paws between the runners. A dog pulled this one, and nobody pushed. Good dog.": {
+  "de": "Pfoten zwischen den Kufen. Den hier zog ein Hund, und niemand schob. Braver Hund.",
+  "es": "Patas entre los patines. De este tiraba un perro, y nadie empujaba. Buen perro.",
+  "fr": "Des pattes entre les patins. Un chien tirait celle-ci, et personne ne poussait. Bon chien.",
+  "ja": "そりの跡の間に肉球。これは犬が引いて、誰も押していない。いい犬だね。",
+  "pt_BR": "Patas entre os patins. Um cachorro puxava este, e ninguém empurrava. Bom cachorro.",
+  "zh_CN": "滑板印之间是爪印。这架是狗拉的，没人推。好狗。"
+ },
+ "She went out here first. Where the lines cross, this one lies underneath.": {
+  "de": "Hier ging sie zuerst hinaus. Wo sich die Spuren kreuzen, liegt diese hier unten.",
+  "es": "Por aquí salió la primera vez. Donde se cruzan los rastros, este queda debajo.",
+  "fr": "Elle est d'abord sortie par ici. Là où les pistes se croisent, celle-ci est dessous.",
+  "ja": "最初はここから出たんだ。交わる所では、こちらが下になっている。",
+  "pt_BR": "Ela saiu por aqui primeiro. Onde as trilhas se cruzam, esta fica por baixo.",
+  "zh_CN": "她第一次是从这里出去的。在交叉的地方，这一行压在下面。"
+ },
+ "See the drag behind her left foot. It points out, so she was coming in here.": {
+  "de": "Siehst du die Schleifspur hinter dem linken Fuß? Sie zeigt nach draußen, also kam sie hier herein.",
+  "es": "Mira la marca detrás de su pie izquierdo. Apunta hacia fuera, así que aquí estaba entrando.",
+  "fr": "Regarde la trace derrière son pied gauche. Elle pointe vers l'extérieur, donc elle arrivait par ici.",
+  "ja": "左足の後ろの引きずった跡を見て。外を向いているから、ここからは入ってきたんだ。",
+  "pt_BR": "Veja a marca atrás do pé esquerdo. Ela aponta para fora, então aqui ela estava entrando.",
+  "zh_CN": "看她左脚后面的拖痕。它朝着外面，所以她是从这里进来的。"
+ },
+ "To whoever finds this": {
+  "de": "An alle, die das hier finden",
+  "es": "A quien encuentre esto",
+  "fr": "À qui trouvera ceci",
+  "ja": "これを見つけた人へ",
+  "pt_BR": "Para quem encontrar isto",
+  "zh_CN": "致发现它的人"
+ },
+ "One bag each, they said. A fiddle is not a bag.\n\nIt does not like warm ships. Here it is cold and dry, and it will keep. Three strings are enough.\n\nIf you play, please play it. If you do not, close the lid.\n\nMarit is standing outside. She says the shuttle will not wait, and that she will. So I am going.\n\nInger": {
+  "de": "Eine Tasche pro Person, hieß es. Eine Geige ist keine Tasche.\n\nWarme Schiffe mag sie nicht. Hier ist es kalt und trocken, hier hält sie sich. Drei Saiten sind genug.\n\nWenn du spielst, dann spiel bitte auf ihr. Wenn nicht, mach den Deckel zu.\n\nMarit steht draußen. Sie sagt, das Shuttle wartet nicht, aber sie wartet. Also gehe ich.\n\nInger",
+  "es": "Una bolsa por persona, dijeron. Un violín no es una bolsa.\n\nNo le gustan las naves calientes. Aquí hace frío y está seco, y aguantará. Con tres cuerdas basta.\n\nSi tocas, tócalo, por favor. Si no, cierra la tapa.\n\nMarit está fuera. Dice que la lanzadera no va a esperar, y que ella sí. Así que me voy.\n\nInger",
+  "fr": "Un sac par personne, ont-ils dit. Un violon n'est pas un sac.\n\nIl n'aime pas les vaisseaux chauds. Ici, il fait froid et sec, il se conservera. Trois cordes suffisent.\n\nSi tu joues, joues-en, s'il te plaît. Sinon, referme le couvercle.\n\nMarit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n\nInger",
+  "ja": "荷物は一人一つまで、と言われた。フィドルは荷物ではない。\n\nこの子は暖かい船が苦手だ。ここは寒くて乾いているから、きっともつ。弦は3本あれば足りる。\n\n弾ける人なら、どうか弾いてほしい。弾かないなら、ふたを閉めておいて。\n\nマーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n\nインゲル",
+  "pt_BR": "Uma bolsa por pessoa, disseram. Uma rabeca não é uma bolsa.\n\nEla não gosta de naves quentes. Aqui é frio e seco, e ela vai durar. Três cordas bastam.\n\nSe você toca, toque, por favor. Se não, feche a tampa.\n\nMarit está lá fora. Diz que a nave não vai esperar, e que ela vai. Então eu vou.\n\nInger",
+  "zh_CN": "他们说，每人只能带一个包。小提琴不是包。\n\n它不喜欢暖和的飞船。这里又冷又干，它能保存下来。三根弦就够了。\n\n如果你会拉琴，请拉一拉它。如果不会，就把盖子合上。\n\n玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n\n英厄"
+ }
+}

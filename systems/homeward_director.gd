@@ -10,6 +10,7 @@ extends Node
 ##   --open=system            open the solar-system map
 ##   --planet-start=ochre     start fresh on a campaign planet by ID (CradleMode.boot)
 ##   --planet-restore[=S]     fast-forward: this planet restored S seconds in (default 3)
+##   --look-back[=S]          this planet's look back (story/finish/look_back.gd) S seconds in (default 3)
 ##   --system-done            every planet restored, all relics, Mk VI drive (the ending is next)
 ##   --drive=N                set the interplanetary drive tier (5, 6, 7)
 ##   --cradle-answered        skip "The Cradle Answers" (as if it had played)
@@ -41,11 +42,17 @@ var _queue: Array[String] = []
 var _busy: bool = false
 ## [planet-hooks] The planet whose finish moment is playing (-1: none), and the longest it may take.
 var _finishing: int = -1
+var _moment: Node
 const FINISH_MAX_S: float = 60.0
+const FILM_READY_PCT: float = 0.95  # the shaders and the unseen set take an old Mac up to 2.5 minutes
+## The planet whose look back is up (-1: none).
+var _looking: int = -1
 var finish_max_s: float = FINISH_MAX_S  # tests shorten it
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
+var _letters: Array[Dictionary] = []
+var _letter_age := 0.0
 var _welcoming := ""
 var _arrival_notice := ""
 var tbc: ToBeContinued  # [end] the end card (ui/to_be_continued.gd)
@@ -173,6 +180,9 @@ func _dev_hooks() -> void:
 			if k >= 0:
 				(Homeward.state()["pct"] as Dictionary)[_pid()] = 0.999
 				_on_restored(Homeward.store_current(1.0)))
+	if DevHooks.has("look-back"):
+		get_tree().create_timer(DevHooks.get_f("look-back", 3.0), false).timeout.connect(func() -> void:
+			LookBack.play(world, Homeward.current_planet()))
 	if DevHooks.has("cradle-answers"):
 		get_tree().create_timer(DevHooks.get_f("cradle-answers", 3.0), false).timeout.connect(func() -> void:
 			var c := CradleAnswers.new()
@@ -282,6 +292,8 @@ func _check_departure() -> void:
 
 
 func _process(delta: float) -> void:
+	if not _letters.is_empty():
+		_turn_letter(delta)
 	_check_departure()
 	_t += delta
 	if _t < CHECK_S:
@@ -293,6 +305,14 @@ func _process(delta: float) -> void:
 		return
 	_mark_leave_story(Homeward.current_planet())
 	record_survey(Homeward.measure_current())
+	if _film_near(Homeward.current_planet()) and not ShaderPreheat.film_begun(_pid()):
+		ShaderPreheat.film(_pid())
+
+
+## Nearly clean, and its film has not played: time to get it ready.
+func _film_near(k: int) -> bool:
+	return k >= 0 and not Loader.active and Homeward.stored_pct(k) >= FILM_READY_PCT and not Homeward.ends_here() \
+		and not Homeward.beat_done(_finish_seen(k)) and ShaderPreheat.film_pending(_pid(k))
 
 
 ## The card has come to the step this planet's way onward belongs to (Homeward.leave_story_told).
@@ -319,11 +339,15 @@ func record_survey(share: float) -> void:
 	var limit := FreePlay.limit_line(Homeward.current_planet())  # [last-tenth] the count has stopped: say why
 	if limit != "":
 		EventBus.toast.emit(limit, "story")
+	var looks := ShipStyle.opened_line(Homeward.current_planet(), before, now)
+	if looks != "":
+		EventBus.toast.emit(looks, "story")
 	if Audio.has_method("set_restoration"):
 		Audio.call("set_restoration", now)
 	var chart: float = float(Homeward.cfg().get("chart_at", 0.5))
 	if Homeward.current_planet() > 0 and before < chart and now >= chart:
 		_queue.append("half")
+		Homeward.mark_beat(_half_due(Homeward.current_planet()))  # the survey is saved already: owed until it is told
 	# [v6story] The exit beat: the way onward has just opened (whatever the gate is).
 	# [v7arc] Any planet (data/story_arc.json): its fuel and power go into the home meters here.
 	var k: int = Homeward.current_planet()
@@ -500,6 +524,56 @@ func _restore_records() -> void:
 	if Homeward.current_planet() == 0 and Homeward.restored(0) and Homeward.beat_done(Homeward.GREEN_LOG) \
 			and not Homeward.beat_done(Homeward.GREEN_SHOWN) and "restored:0" not in _queue:
 		_queue.append("restored:0")
+	_owed_words(here)
+
+
+## What WREN still owes after a quit: the halfway reply of this planet, and exit lines cut short.
+## The beats themselves are in the profile the moment they happen, so nothing else brings them back.
+func _owed_words(here: int) -> void:
+	if Homeward.beat_done(Homecoming.CREDITS_DUE) and "credits" not in _queue:
+		_queue.push_front("credits")
+	if here > 0 and Homeward.beat_done(_half_due(here)) and "half" not in _queue:
+		_queue.append("half")
+	if here > 0 and Homeward.beat_done(_late_due(here)) and "late" not in _queue:
+		_queue.append("late")
+	for k: int in Homeward.planets().size():
+		if not Homeward.beat_done(_exit_due(k)) or "words:%d" % k in _queue:
+			continue
+		if k + 1 < Homeward.planets().size() and Homeward.world_of(k + 1) >= 0:
+			_told(_exit_due(k))  # flown on already: old news
+		else:
+			_queue.append("words:%d" % k)
+
+
+## Profile beats: planet k passed its halfway mark and WREN has not answered yet; he has not
+## finished the lines of planet k's exit beat.
+func _half_due(k: int) -> String:
+	return "%s_half_due" % _pid(k)
+
+
+func _late_due(k: int) -> String:
+	return "%s_late_due" % _pid(k)
+
+
+func _exit_due(k: int) -> String:
+	return "%s_voice_due" % StoryArc.exit_beat(k)
+
+
+func _told(due: String) -> void:
+	if Homeward.beat_done(due):
+		(Homeward.state()["beats"] as Array).erase(due)
+		Homeward.save()
+
+
+## StoryArc.speak, and `due` is settled when she comes to the last line.
+func _speak_owed(lines: Array[String], due: String) -> void:
+	var wr := world.get("wren") as Wren
+	if wr == null or lines.is_empty():
+		StoryArc.speak(world, lines)
+		_told(due)
+		return
+	for i: int in lines.size():
+		wr.speak(lines[i], wr.stage(), true, Callable(), _told.bind(due) if i == lines.size() - 1 else Callable())
 
 
 ## [O140] Profile beat: planet k (k > 0) reached 100% and its restored moment has not played yet.
@@ -556,16 +630,28 @@ func _pump() -> void:
 	_busy = true
 	if b == "half":
 		_doc_beat("%s_half" % _pid(), "home_half")
+	elif b == "credits":  # closed while they rolled
+		await Homecoming.roll_credits(world)
+	elif b.begins_with("words:"):
+		_exit_words(int(b.get_slice(":", 1)))
 	elif b == "late":
-		Homeward.mark_beat("%s_late" % _pid())
 		var why: Array[String] = [tr("The loose trash is gone. What's left lies deeper, so every robot needs longer now. Each new robot still helps.")]
-		StoryArc.speak(world, why)
+		if not Homeward.beat_done(_late_due(Homeward.current_planet())):
+			(Homeward.state()["beats"] as Array).append(_late_due(Homeward.current_planet()))
+		Homeward.mark_beat("%s_late" % _pid())
+		_speak_owed(why, _late_due(Homeward.current_planet()))
 	elif b == "exit":  # [v6story]
 		_exit_beat(Homeward.current_planet())
 	elif b.begins_with("exit:"):  # [O063] an owed exit from another planet
 		_exit_beat(int(b.get_slice(":", 1)))
 	elif b.begins_with("restored:"):
 		var k: int = int(b.get_slice(":", 1))
+		if k == Homeward.current_planet() and _film_near(k):  # what is missing is made with the game in view, not behind the film's black
+			await ShaderPreheat.film(_pid(k))
+			if not is_instance_valid(world) or not _quiet():
+				_queue.push_front(b)
+				_busy = false
+				return
 		if _play_finish(k):
 			return  # the rest of the moment follows it
 		_restored_beat(k)
@@ -576,10 +662,16 @@ func _pump() -> void:
 ## WREN says the planet's leave toast (v6pace), then how far home is, the planet's leave lines and
 ## the reason to fly on (data/story_arc.json), each once. The meters are a toast only when her lines are off.
 func _exit_beat(k: int) -> void:
+	if not Homeward.beat_done(_exit_due(k)):
+		(Homeward.state()["beats"] as Array).append(_exit_due(k))  # saved with the beat itself
 	Homeward.mark_beat(StoryArc.exit_beat(k))
+	_exit_words(k)
+
+
+func _exit_words(k: int) -> void:
 	_leave_line(k)  # [v6pace]
 	var m: Vector2i = StoryArc.meter()
-	StoryArc.speak(world, StoryArc.exit_lines(k, m))
+	_speak_owed(StoryArc.exit_lines(k, m), _exit_due(k))
 	if world.get("wren") == null or not Settings.subtitles_enabled:  # else WREN has just said these numbers
 		EventBus.toast.emit(StoryArc.format_meter(m), "story")
 	print("[arc] %s exit: %s" % [_pid(k), StoryArc.format_meter(m)])
@@ -593,8 +685,9 @@ func _codex_notice(doc: Dictionary) -> String:
 
 
 ## Shows a planet document (data/homeward.json docs) once per profile.
-func _doc_beat(key: String, wren_key: String) -> void:
-	if Homeward.beat_done(key):
+func _doc_beat(key: String, wren_key: String, report: Array[String] = []) -> void:
+	var again: bool = wren_key == "home_half" and Homeward.beat_done(_half_due(Homeward.current_planet()))
+	if Homeward.beat_done(key) and not again:
 		return
 	Homeward.mark_beat(key)
 	var doc: Dictionary = (Homeward.cfg().get("docs", {}) as Dictionary).get(key, {})
@@ -606,26 +699,58 @@ func _doc_beat(key: String, wren_key: String) -> void:
 		reply = StoryArc._lines(Homeward.current_planet(), "half")
 	if not reply.is_empty():
 		PatchModel.sing_at(world)
-		StoryArc.speak(world, reply)
+		_speak_owed(reply, _half_due(Homeward.current_planet()))
 	elif world.get("wren") != null and wren_key != "":  # [v7arc] "" when the story arc spoke already
 		world.wren.say(wren_key, 1.0, true)
+		if again:
+			_told(_half_due(Homeward.current_planet()))
 	# Let the pilot choose when to read. An automatic pause here cut into
 	# WREN's directions back to the ship seconds after touchdown.
 	if not doc.is_empty() and (key.ends_with("_arrive") or not reply.is_empty()):
 		var notice := _codex_notice(doc)
+		var radio := world.get("wren") as Wren
 		if key == "ochre_arrive" and _welcoming == "ochre":
 			_arrival_notice = notice
+		elif key.ends_with("_arrive") and radio and radio.heard() and radio.queued() > 0 and is_instance_valid(Subtitles.current):
+			# Let WREN's directions reach the bar before the optional Codex notice.
+			radio.line_out.connect(func(_line: String, _stage: int) -> void: EventBus.toast.emit(notice, "story"), CONNECT_ONE_SHOT)
 		else:
 			EventBus.toast.emit(notice, "story")
 		return
 	if not doc.is_empty() and world.get("doc_view") != null and DisplayServer.get_name() != "headless":
-		_opening_letter = true
-		get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
-			_opening_letter = false
-			if _quiet():
-				world.doc_view.show_doc(doc))
+		_queue_letter(doc)
 	if not doc.is_empty():
-		EventBus.toast.emit(tr("Intercepted: %s") % tr(str(doc.get("title", ""))), "story")
+		var note := tr("Intercepted: %s") % tr(str(doc.get("title", "")))
+		if report.is_empty():
+			EventBus.toast.emit(note, "story")
+		else:
+			report.append(note)  # follows the restoration and relic
+
+
+## The paper pauses the game. The old three-second timer opened it over
+## WREN's first line, or discarded it if the player had opened the map.
+## The Codex already has the letter. Only showing the page waits here.
+func _queue_letter(doc: Dictionary) -> void:
+	_letters.append(doc)
+	_opening_letter = true
+
+
+func _turn_letter(delta: float) -> void:
+	if _letters.is_empty() or delta <= 0.0:
+		return
+	_letter_age += delta
+	if _letter_age < 3.0 or not _quiet():
+		return
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and bar.world == world and (Subtitles.chat_up or not bar.story_toast_ready()):
+		return
+	var radio := world.get("wren") as Wren
+	if radio and radio.heard() and radio.queued() > 0:
+		return
+	var doc: Dictionary = _letters.pop_front()
+	_opening_letter = not _letters.is_empty()
+	_letter_age = 0.0
+	world.doc_view.show_doc(doc)
 
 
 func _schedule_arrival(k: int) -> void:
@@ -665,6 +790,8 @@ func _arrival_beat(k: int) -> void:
 		if not (Homeward.beat_done("%s_arrive" % pid) if k > 0 else Homeward.beat_done(ARRIVAL_DUE[pid])):
 			PatchModel.sing_at(world)
 		var wr := world.get("wren") as Wren
+		if wr:
+			wr.after_scene()  # includes the welcome owed until the signal tower stands
 		if k > 0 and wr and not wr.awake():
 			pass  # silent on a new planet until its signal tower stands: signal_up says them then
 		elif ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
@@ -685,7 +812,7 @@ func _arrival_beat(k: int) -> void:
 		_doc_beat(arrival, "" if not arc.is_empty() else "home_arrive")
 
 
-## This planet's signal tower stands: WREN's welcome, if she still owes it (Wren.on_signal_raised).
+## This planet's signal tower stands: WREN's welcome, if he still owes it (Wren.on_signal_raised).
 func signal_up() -> void:
 	var k := Homeward.current_planet()
 	if k > 0 and Homeward.beat_done("%s_arrive" % _pid(k)):
@@ -803,8 +930,11 @@ func _renewal_cheer() -> void:
 ## letter. False when it has none. The moment stays owed until those are given, so a quit in the
 ## middle plays it again.
 func _play_finish(k: int) -> bool:
-	if k <= 0 or k != Homeward.current_planet() or Homeward.ends_here():
+	if k < 0 or k != Homeward.current_planet() or Homeward.ends_here() or Homeward.beat_done(_finish_seen(k)):
 		return false
+	if k == 0 and Homeward.beat_done(Homeward.GREEN_SHOWN):  # an older save: its moment was given before there was a film
+		return false
+	FinishAhead.stop()
 	var sites := OrbitSites.of(world)
 	var show: Node = PlanetHooks.run(_pid(k), "finish", world, {"planet": _pid(k), "index": k, "lumi": world.get("patch"),
 		"site": sites.sm.nearest if sites and sites.sm else 0})
@@ -812,18 +942,52 @@ func _play_finish(k: int) -> bool:
 		return false
 	print("[home] planet %d %s finish moment" % [k, _pid(k)])
 	_finishing = k
+	_moment = show
 	if show.has_signal("finished"):
 		show.connect("finished", _finish_over.bind(k), CONNECT_ONE_SHOT)
 	else:
 		push_error("The finish moment of %s has no signal finished" % _pid(k))
-	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_over.bind(k))
+	get_tree().create_timer(finish_max_s, false).timeout.connect(_finish_late.bind(k))
 	return true
 
 
+## The time limit is for a moment that never says it is over. A film that still has the screen plays to its
+## end, and one that waits for its turn (behind the open map) still gets it: Rime's waits up to 18 s for WREN
+## before it begins, and the look back then broke into its last shot.
+func _finish_late(k: int) -> void:
+	var waits: bool = is_instance_valid(_moment) and _moment.has_method("waits") and _moment.call("waits")
+	if _finishing == k and (waits or StoryScene.busy(world)):
+		get_tree().create_timer(1.0, false).timeout.connect(_finish_late.bind(k))
+		return
+	_finish_over(k)
+
+
+## Profile beat: this planet's film and look back have played through or were skipped. Verdance's title
+## can be put off after them (_renewal_visible), and must not bring the film with it again.
+func _finish_seen(k: int) -> String:
+	return "%s_finish_seen" % _pid(k)
+
+
+## The film is over: the planet as it was and as it is, with what this save did there
+## (story/finish/look_back.gd), then the toast, relic and letter.
 func _finish_over(k: int) -> void:
 	if _finishing != k:
 		return
 	_finishing = -1
+	var back: Node = LookBack.play(world, k)
+	if back == null:
+		_moment_over(k)
+		return
+	_looking = k
+	back.connect("finished", _moment_over.bind(k), CONNECT_ONE_SHOT)
+
+
+func _moment_over(k: int) -> void:
+	_looking = -1
+	var radio := world.get("wren") as Wren
+	if radio:
+		radio.after_scene()  # the look back pauses the world while it holds the radio
+	Homeward.mark_beat(_finish_seen(k))
 	_restored_beat(k)
 	_busy = false
 
@@ -876,8 +1040,21 @@ func _restored_beat(k: int) -> void:
 				beat.tween_interval(OrbitEmblem.LEAF_FULL_S - OrbitEmblem.LEAF_OPEN_S)
 				beat.tween_callback(_renewal_visible.bind(title))
 				return
-	EventBus.toast.emit(line, "story")
-	_finish_restoration(k, renewed)
+	# Record the restoration now, even on an immediate quit. Let the
+	# queued voice take the first slot before either notice can start.
+	var report: Array[String] = [line]
+	var radio := world.get("wren") as Wren
+	var before := radio.queued() if radio else 0
+	_finish_restoration(k, renewed, report)
+	if radio and radio.heard() and radio.queued() > before and is_instance_valid(Subtitles.current):
+		radio.line_out.connect(_post_restoration.bind(report).unbind(2), CONNECT_ONE_SHOT)
+	else:
+		_post_restoration(report)
+
+
+func _post_restoration(report: Array[String]) -> void:
+	for notice: String in report:
+		EventBus.toast.emit(notice, "story")
 
 
 func _renewal_visible(title: Control) -> void:
@@ -890,7 +1067,7 @@ func _renewal_visible(title: Control) -> void:
 		_finish_restoration(0, true)
 
 
-func _finish_restoration(k: int, renewed: bool) -> void:
+func _finish_restoration(k: int, renewed: bool, report: Array[String] = []) -> void:
 	if renewed:
 		if not Homeward.all_restored() and not Homeward.beat_done(RENEWAL_VOICE_DUE):
 			# Save the unheard line with the title. Delivery waits for a working local mast.
@@ -902,7 +1079,7 @@ func _finish_restoration(k: int, renewed: bool) -> void:
 		# A single report for the fifth world. The card follows the pilot
 		# through the trip back, the ship purchase and planting the seed.
 		(Homeward.state()["beats"] as Array).erase(_restored_due(k))
-		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored")
+		_doc_beat("%s_restored" % str(d["id"]), "" if Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE) else "home_restored", report)
 		Homeward.save()
 
 

@@ -169,7 +169,8 @@ func lay_out() -> void:
 		_root.add_child(mark)
 		mark.position = foot + Vector3(_arm(side), 0.2, 0.2)
 		_pan_mark[side] = mark
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	var rack_foot: Vector3 = _floor(RACK_AT.x, RACK_AT.y)
 	_pan_mark[RACK] = _put(Props.rack(goods.size()), rack_foot)
 	TideProps.solid_box(_root, foot, Basis(), Vector3(-Props.ARM, 0.5, 0), Vector3(Props.PAN.x + 0.1, 1.0, Props.PAN.y + 0.1))
@@ -181,10 +182,12 @@ func lay_out() -> void:
 		var id: String = g["id"]
 		_goods[id] = _put(Props.good(id), Vector3.ZERO)
 		_seat(id, int(state()["at"][id]))
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	for k: int in DOORS.size():
 		_make_sledge(k)
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_make_list()
 	_hall = _put(Props.hall_light(21.0), Vector3(-1.0, 5.15, -16.0))
 	if all_done():
@@ -333,6 +336,7 @@ func lift(id: String) -> void:
 	var good: Node3D = _goods[id]
 	good.reparent(lumi(), false)
 	good.position = Vector3(0, CARRY_UP_M, 0)
+	LoadOffLens.watch(good)
 	good.rotation = Vector3.ZERO
 	_rest = 0.0
 	sound("ri_scales_lift", "pop", 0.8, -7.0)

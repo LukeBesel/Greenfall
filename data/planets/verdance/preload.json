@@ -1,0 +1,28 @@
+{
+  "scripts": [
+    "marks/salvage.gd",
+    "marks/seat_garden.gd",
+    "marks/vg_yard_kettle.gd",
+    "marks/vg_row_tray.gd",
+    "marks/vg_gantry_cog.gd",
+    "marks/vg_heights_coil.gd",
+    "marks/vg_fair_cup.gd",
+    "marks/vg_stack_chimney.gd",
+    "marks/vg_depot_fares.gd",
+    "marks/vg_court_pail.gd",
+    "marks/vg_hill_spout.gd",
+    "marks/vg_lake_lamp.gd",
+    "marks/vg_yard_teacup.gd",
+    "marks/vg_row_shower.gd",
+    "marks/vg_gantry_spool.gd",
+    "marks/vg_lake_bucket.gd",
+    "marks/vg_heights_receiver.gd",
+    "marks/vg_fair_badge.gd",
+    "marks/vg_stack_mould.gd",
+    "marks/vg_depot_bell.gd",
+    "marks/vg_court_tea.gd",
+    "marks/vg_hill_pipe.gd",
+    "marks/vg_lake_pay.gd",
+    "marks/vg_yard_place.gd"
+  ]
+}

@@ -14,6 +14,8 @@ uniform float diamonds = 0.0;      // 0 = no shock diamonds (outer shell), 1 = f
 uniform float scroll = 7.0;
 uniform float opacity = 1.0;
 uniform float seed = 0.0;
+// 1 while the player asked for no flashing (Settings.calm_light).
+global uniform float calm_light;
 
 float h21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
@@ -30,7 +32,7 @@ float n2(vec2 p) {
 
 void fragment() {
 	float v = UV.y;
-	float t = TIME * scroll;
+	float t = TIME * scroll * mix(1.0, 0.2, calm_light);
 	// Turbulence: two octaves of noise wrapping around the cone (u) and streaming down it (v).
 	vec2 q = vec2(UV.x * 10.0 + seed, v * 6.0 - t);
 	float n = n2(q) * 0.6 + n2(q * 2.3 + 11.0) * 0.4;

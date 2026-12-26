@@ -1,6 +1,6 @@
 extends RefCounted
-## What the last mail says (mail_run.gd): the seven letters, in the order of the round, and the
-## postcards from the sacks. The harbour's people wrote them the week they left.
+## What the last mail says (mail_run.gd): the seven letters, in the order of the round, the postcards
+## from the sacks and the other things in the water. The harbour's people wrote them the week they left.
 
 
 static func _t(text: String) -> String:
@@ -34,3 +34,49 @@ static func postcards() -> PackedStringArray:
 		_t("\"Tell the lighthouse I said good night.\""),
 		_t("\"If you find this, write back. I have all the time in the world.\""),
 	])
+
+
+## The key's words at a thing in the lane.
+static func prompt(kind: String) -> String:
+	match kind:
+		"sack":
+			return _t("%s   haul the sack aboard")
+		"lunch":
+			return _t("%s   fish out the lunch box")
+		"seat":
+			return _t("%s   pull the seat aboard")
+		"toy":
+			return _t("%s   pick up the toy boat")
+		"flags":
+			return _t("%s   haul in the flags")
+		"lamp":
+			return _t("%s   light the lamp buoy")
+	return _t("%s   raise the bell buoy")
+
+
+## What Lumi finds besides the post, in the order of the round.
+static func finds(kind: String) -> PackedStringArray:
+	match kind:
+		"lunch":
+			return PackedStringArray([
+				_t("A lunch box with Mr. Haddow's name on it. Something with a beak has opened it."),
+				_t("Another lunch box. The note inside says: \"For the gulls. Don't tell the harbour office.\""),
+			])
+		"seat":
+			return PackedStringArray([
+				_t("A seat from the ferry. Somebody scratched \"best view\" into the back."),
+				_t("Another ferry seat. The cushion was knitted by hand."),
+				_t("A third seat. That made room for six more people."),
+			])
+		"toy":
+			return PackedStringArray([
+				_t("A toy boat with a paper sail. On its side it says: Pim the First."),
+				_t("Another toy boat: Pim the Faster. It has a bigger sail."),
+				_t("The third toy boat: Pim the Unsinkable. It has been mended twice."),
+			])
+		"flags":
+			return PackedStringArray([
+				_t("A string of flags. It goes from the mast to the bow."),
+				_t("The other string of flags. Now she looks like a boat that somebody is waiting for."),
+			])
+	return PackedStringArray()

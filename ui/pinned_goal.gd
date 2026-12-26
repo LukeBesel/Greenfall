@@ -149,7 +149,8 @@ func tick(delta: float) -> void:
 		_bar.queue_redraw()
 	var locked: bool = _row.get("state") == "locked"
 	var ready: bool = not locked and now >= 1.0
-	_name.text = str(_row.get("name", ""))
+	var need := str(_row.get("requires", "")) if locked and _row.get("cat", "") == "lumi" else ""
+	_name.text = str(_row.get("name", "")) + ("\n" + need if not need.is_empty() else "")
 	_cost.visible = not locked and not ready
 	_cost.set_cost(price)
 	_state.visible = locked or ready

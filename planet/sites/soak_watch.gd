@@ -62,7 +62,8 @@ func digest() -> String:
 			dirty += 1
 	var sm: SiteManager = g.site_manager
 	var dep: Variant = so.w.get("depot")
-	var cashed: int = int((dep as Object).get("cashed")) if dep else -1
+	var sales: Variant = (dep as Object).get("cashed") if dep is Object else null
+	var cashed: int = int(sales) if sales != null else -1
 	return ("cashed=%d " % cashed) + _extras() + "planet=%s cubes=%s parts=%s seeds=%s cleaned=%d/%d dirty_cells=%d planet%%=%.2f hub_lv=%s upgrades=%d lumi=%s" % [
 		g.planet_id, cubes, parts, seeds, f.cleaned_count, f.junk_hex_count, dirty, (sm.planet_fraction() * 100.0) if sm else -1.0,
 		str(Array(sm.levels)) if sm else "-", GameState.upgrades.size(), _fmt(g.to_dirh(lp)) if lp != Vector3.ZERO else "-"]
@@ -89,7 +90,7 @@ func _extras() -> String:
 		for c: Node in (root as Node).get_children():
 			if c is Node3D:
 				var lp: Vector3 = inv * (c as Node3D).global_position
-				at.append("(%.0f,%.0f%s)" % [lp.x, lp.z, " carried" if bool(c.get("carried")) else ""])
+				at.append("(%.0f,%.0f%s)" % [lp.x, lp.z, " carried" if c.get("carried") == true else ""])
 		print("[soak] bales at %s" % " ".join(at))
 	var ob: Variant = w.get("objectives")
 	var step: String = str((ob as Objectives).current().get("id", "-")) if ob is Objectives else "-"
@@ -185,7 +186,7 @@ func _check() -> void:
 		var comp: Compartment = p.compartment
 		var dep: Variant = so.w.get("depot")
 		print("[soak] dbg fill=%.2f pending=%.2f cubing=%.2f carried=%d dump_allowed=%s baler=%s depot_patch_ok=%s depot_bare=%s d_depot=%.1f task=%s" % [
-			comp.fill, comp.pending, float(p.get("_cubing")), p.carried.size(), Pace.dump_allowed(), Pace.baler_unlocked(),
+			comp.fill, comp.pending, p._cubing, p.carried.size(), Pace.dump_allowed(), Pace.baler_unlocked(),
 			dep != null and (dep as Object).get("patch") == p, (dep as Object).get("bare") if dep else "-", (dep as Node3D).global_position.distance_to(p.global_position) if dep else -1.0,
 			str((so.w.get("bot") as Object).get("_task")) if so.w.get("bot") else "-"])
 	if DevHooks.has("soak-debug"):

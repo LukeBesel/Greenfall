@@ -21,7 +21,14 @@
       "requires": {"hex_level": 4, "flag": "photo_taught"},
       "toast": "A visitor %s of you. Come close quietly and press {interact} for a photo.",
       "hud": "Find the visitor and press {interact} for a photo",
-      "reward": {"income_s": 60, "trinket_chance": 1.0}}
+      "reward": {"income_s": 60, "trinket_chance": 1.0}},
+    {"id": "ochre_shade", "_own": "Ochre's own six (planet/planets/ochre/fun/ochre_fun_events.gd starts them). enabled is false because WorldEvents must not pick them, on Ochre or anywhere. No name, no notice, no reward. near_m: metres from Lumi, least and most. clear_m: free ground round it. daylight: needs both suns.",
+      "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 44, "near_m": [0, 0.5], "clear_m": 0, "daylight": true},
+    {"id": "ochre_siren", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [6.5, 11], "clear_m": 2, "daylight": false},
+    {"id": "ochre_wheel", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [5, 8], "clear_m": 0, "daylight": false},
+    {"id": "ochre_whistle", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 28, "near_m": [6.5, 13], "clear_m": 1.1, "daylight": false, "requires": {"robots": 2}},
+    {"id": "ochre_kite", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [3.8, 7], "clear_m": 1.5, "daylight": true},
+    {"id": "ochre_light", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [4, 8], "clear_m": 0, "daylight": true}
   ],
   "animals": [
     {"id": "glowtail_fox", "name": "Glowtail Fox", "body": "fox", "color": "#d9773a", "glow": "#5fe6ff"},
@@ -105,7 +112,7 @@
     {"id": "pic_lizard", "name": "Photo: Sand Lizard", "source": "animal_photos", "desc": "Then Lumi's shadow touched the rock, and it was only a photo of a rock."},
     {"id": "pic_fennec", "name": "Photo: Fennec Fox", "source": "animal_photos", "desc": "It heard the camera click before Lumi had pressed anything."},
     {"id": "pic_seal", "name": "Photo: Harbour Seal", "source": "animal_photos", "desc": "Lumi waited an hour for it to do something. This is it doing something."},
-    {"id": "pic_gull", "name": "Photo: Herring Gull", "source": "animal_photos", "desc": "It flew over twice to see if the camera was food."},
+    {"id": "pic_gull", "name": "Photo: Herring Gull", "source": "animal_photos", "desc": "Somewhere behind that beak is the sea."},
     {"id": "pic_arctic_fox", "name": "Photo: Arctic Fox", "source": "animal_photos", "desc": "It snowed all morning. Without the nose, Lumi would have missed it."},
     {"id": "pic_heron", "name": "Photo: Grey Heron", "source": "animal_photos", "desc": "It stood still for forty minutes and moved when Lumi blinked."},
     {"id": "pic_turtle", "name": "Photo: Pond Turtle", "source": "animal_photos", "desc": "It came up, looked at Lumi and swam on down the street."},

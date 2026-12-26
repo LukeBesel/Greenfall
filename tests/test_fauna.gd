@@ -35,7 +35,7 @@ func test_city_cats_and_birds_need_clean_ground() -> void:
 	assert_true(FaunaRules.suits(cat, _ctx(1), ["city"], false))
 	assert_true(FaunaRules.suits(cat, _ctx(-1, {"hub": true, "clean": true, "near_level": 1, "area": 0.5}), ["city"], false), "cats like the base yard")
 	assert_false(FaunaRules.suits(cat, _ctx(1), ["wild"], false), "stray cats are a city thing")
-	assert_false(FaunaRules.suits(FaunaRules.def("pigeon"), _ctx(1), ["city"], true), "pigeons roost at night")
+	assert_true(FaunaRules.suits(FaunaRules.def("pigeon"), _ctx(1), ["city"], true), "pigeons stay at night, asleep on a perch (FaunaLife roost)")
 
 
 func test_rats_live_in_junk_and_leave_as_it_is_cleaned() -> void:
@@ -59,7 +59,12 @@ func test_green_levels_bring_their_animals() -> void:
 	assert_true(FaunaRules.suits(FaunaRules.def("rabbit"), _ctx(3), regs, false), "rabbits at Growing")
 	var deer: Dictionary = FaunaRules.def("deer")
 	assert_false(FaunaRules.suits(deer, _ctx(3, {"edge": true}), regs, false))
-	assert_false(FaunaRules.suits(deer, _ctx(4, {"edge": false}), regs, false), "deer keep to the edges")
+	var inner: int = 0
+	var rim: int = 0
+	for h: int in 400:
+		inner += 1 if FaunaRules.count_for(deer, _ctx(4, {"edge": false, "hex": h}), regs, false, 5) > 0 else 0
+		rim += 1 if FaunaRules.count_for(deer, _ctx(4, {"edge": true, "hex": h}), regs, false, 5) > 0 else 0
+	assert_between(inner, 1, rim / 3, "deer keep to the edges, a few live inland (\"inland\")")
 	assert_true(FaunaRules.suits(deer, _ctx(4, {"edge": true}), regs, false))
 	assert_true(FaunaRules.suits(FaunaRules.def("fox"), _ctx(4), regs, false))
 	assert_true(FaunaRules.suits(FaunaRules.def("bee"), _ctx(4), regs, false))

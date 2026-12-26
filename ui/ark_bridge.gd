@@ -28,7 +28,9 @@ var _heir_box: VBoxContainer
 var _seeds_label: Label
 var _banked_label: Label
 var _first: Control
+var _back: Button
 var _was_paused: bool = false
+var _hud_was: bool = true  # off while the rocket flies: the pause menu opens there too
 var _mouse_was: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 
 
@@ -56,12 +58,13 @@ func open_bridge() -> void:
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if world and world.get("hud") != null:
+		_hud_was = world.hud.visible
 		world.hud.visible = false
 	EventBus.ui_modal_changed.emit(true)
 	GameState.inc_stat("ark_bridge_opened")
 	if _first:
 		_first.call_deferred("grab_focus")
-	Audio.play("whoosh", 0.8, -8.0)
+	Audio.play("whoosh", 0.8, -8.0, 0.04, "menu")
 
 
 func close_bridge() -> void:
@@ -70,9 +73,9 @@ func close_bridge() -> void:
 	is_open = false
 	_root.visible = false
 	get_tree().paused = _was_paused
-	Input.mouse_mode = _mouse_was
+	InputGuard.give_back(_mouse_was)
 	if world and world.get("hud") != null:
-		world.hud.visible = true
+		world.hud.visible = _hud_was
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 	if world and world.has_method("_on_modal_closed"):
@@ -118,7 +121,7 @@ func _rebuild(gain: int = 0) -> void:
 	_seeds_label = UITheme.label(tr("Restoration %d") % int(CradleMode.profile.get("starseeds_total", 0.0)), 20, UITheme.CREAM)  # [money] a score, not a currency
 	_seeds_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	seeds.add_child(_seeds_label)
-	_banked_label = UITheme.label(tr("+%d banked from %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 14, UITheme.GREEN if gain > 0 else UITheme.MUTED)
+	_banked_label = UITheme.label(tr("+%d earned on %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 14, UITheme.GREEN if gain > 0 else UITheme.MUTED)
 	_banked_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_banked_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_banked_label.custom_minimum_size.x = 300
@@ -189,6 +192,7 @@ func _rebuild(gain: int = 0) -> void:
 	back.pressed.connect(close_bridge)
 	UITheme.juice(back, 1.02)
 	foot.add_child(back)
+	_back = back
 	_link(_worlds_box, back)
 	_link(_heir_box, back)
 	if _first == null:
@@ -227,9 +231,13 @@ func _world_row(i: int) -> Control:
 	var st: Dictionary = w.get("stats", {})
 	var line: String = tr("Not visited yet")
 	if not st.is_empty():
-		line = tr("%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities") % [_hours(float(st.get("time_played", 0.0))), int(st.get("hexes_cleaned", 0)), int(st.get("ark_waves", 0)), int(st.get("eggs", 0))]
+		# These three counts vary independently. Each can be one, even after a finale.
+		var values := [_hours(float(st.get("time_played", 0.0))), int(st.get("hexes_cleaned", 0)),
+				int(st.get("ark_waves", 0)), int(st.get("eggs", 0))]
 		if bool(w.get("finale", false)):
-			line += "  ·  " + tr("restored")
+			line = tr("%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d  ·  World restored") % values
+		else:
+			line = tr("%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d") % values
 	var stl := UITheme.label(line, 14, UITheme.MUTED)
 	stl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(stl)
@@ -307,7 +315,8 @@ static func _kit_text(kit: Dictionary) -> String:
 	if cubes > 0.0:
 		bits.append(L10nFmt.amount("cubes", cubes))
 	if float(kit["seeds"]) > 0.0:
-		bits.append(TranslationServer.translate("%d seeds") % int(kit["seeds"]))
+		var seeds := int(kit["seeds"])
+		bits.append(TranslationServer.translate_plural("%s seed", "%s seeds", seeds) % str(seeds))
 	if not (kit["robots"] as Array).is_empty():
 		bits.append(TranslationServer.translate("robots waiting: %d") % (kit["robots"] as Array).size())
 	if int(kit["research_tier"]) > 0:
@@ -355,7 +364,7 @@ func _heirloom_row(h: Dictionary) -> Control:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		Inst.secondary(b)
 		# [home] a planet pick takes a level; otherwise [money] it unlocks along the milestone track
-		b.text = tr("Take  (%d picks)") % Homeward.picks()
+		b.text = tr("Take  (%d left)") % Homeward.picks()
 		b.pressed.connect(func() -> void:
 			if CradleMode.buy(id):
 				Audio.play("buy", 1.0, -4.0)
@@ -377,13 +386,24 @@ func _refocus_heirloom(id: String) -> void:
 
 ## Deferred from _refocus_heirloom as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
 func _focus_heirloom_row(i: int) -> void:
-	if _heir_box and i < _heir_box.get_child_count():
-		for b: Node in _heir_box.get_child(i).find_children("*", "Button", true, false):
-			if not (b as Button).disabled:
-				(b as Button).grab_focus()
-				return
-		if _first:
-			_first.grab_focus()
+	if not is_open or not is_instance_valid(_heir_box):
+		return
+	# A full row loses its button. Keep the nearest remaining pick, with
+	# the next row winning a tie. Never put the next press on Travel.
+	var nearest: Button = _back
+	var best := _heir_box.get_child_count()
+	for row: int in _heir_box.get_child_count():
+		var gap := absi(row - i)
+		if gap > best:
+			continue
+		for child: Node in _heir_box.get_child(row).find_children("*", "Button", true, false):
+			var button := child as Button
+			if not button.disabled and button.is_visible_in_tree():
+				nearest = button
+				best = gap
+				break
+	if is_instance_valid(nearest) and nearest.is_visible_in_tree():
+		nearest.grab_focus()
 
 
 static func _hours(s: float) -> String:
@@ -394,7 +414,9 @@ static func _hours(s: float) -> String:
 func _travel(i: int) -> void:
 	is_open = false
 	EventBus.ui_modal_changed.emit(false)
-	CradleMode.switch_world(i, get_tree())
+	if not CradleMode.switch_world(i, get_tree()):  # its save cannot be read: Lumi stays here, and the game goes on
+		is_open = true
+		close_bridge()
 
 
 func _launch_new() -> void:
@@ -404,7 +426,7 @@ func _launch_new() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_open and (event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel")):
+	if is_open and (Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel")):
 		close_bridge()
 		get_viewport().set_input_as_handled()
 

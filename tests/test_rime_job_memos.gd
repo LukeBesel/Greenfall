@@ -88,6 +88,47 @@ func test_words_come_clear_and_never_go_back() -> void:
 	assert_gt(before, 8)
 
 
+class Screens extends Node:
+	var orbit: Screens
+	var up: bool = false
+
+	func any_screen_open() -> bool:
+		return up
+
+
+## The receiver without its desk: the dial stands on the first channel.
+class Dial extends "res://planet/planets/rime/jobs/memos.gd":
+	var kept: Dictionary = {}
+	var clear: Array[int] = []
+
+	func state() -> Dictionary:
+		return kept
+
+	func _dress_desk() -> void:
+		pass
+
+	func _hear(i: int) -> void:
+		clear.append(i)
+
+
+func test_no_memo_comes_in_over_the_map() -> void:
+	var w: Screens = autofree(Screens.new())
+	w.orbit = w
+	var dial: Dial = autofree(Dial.new())
+	dial.world = w
+	dial.step = _step
+	dial._air = [0] as Array[int]
+	dial.kept["channel"] = float(_signals()[0]["channel"])
+	w.up = true
+	for k: int in 20:
+		dial._work_dial(0.0, 0.1)
+	assert_eq(dial.clear.size(), 0, "its page would lie on top of the map")
+	w.up = false
+	for k: int in 8:
+		dial._work_dial(0.0, 0.1)
+	assert_eq(dial.clear, [0] as Array[int], "it is read when the map is shut")
+
+
 func test_lines_fit_the_screen() -> void:
 	for s: Dictionary in _signals():
 		var halves: bool = int(s.get("memo", -1)) == 3

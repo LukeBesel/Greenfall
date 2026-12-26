@@ -54,6 +54,7 @@ var travel: bool = false
 var on_here: Callable = Callable()
 var selected: int = 0
 var _rocket_choice := -1  # explicit selection for this world, independent of the survey map
+var _local_parts: Dictionary = {}  # Parked world flags only, for one opening of the map.
 var _root: Control
 var _svc: SubViewportContainer
 var _vp: SubViewport
@@ -135,6 +136,7 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 	if is_open:
 		return
 	is_open = true
+	_local_parts.clear()
 	travel = p_travel  # [v2map]
 	selected = clampi(Homeward.current_planet(), 0, Homeward.planets().size() - 1)
 	# Closing via a panel button can leave a zoom behind. Start from
@@ -168,7 +170,7 @@ func open_map(from_planet: bool = false, p_travel: bool = false) -> void:
 	if world and world.get("hud") != null:
 		world.hud.visible = false
 	Codex.unlock("homeward:binary_suns")
-	Audio.play("whoosh", 0.7, -8.0)
+	Audio.play("whoosh", 0.7, -8.0, 0.04, "menu")
 
 
 func _rocket_destination(here: int) -> int:
@@ -179,7 +181,7 @@ func _rocket_destination(here: int) -> int:
 	var ob := world.get("objectives") as Objectives if world else null
 	if ob:
 		var port := int(ob.current().get("_onward", -1))
-		if port == here + 1 and launch_blocker(world, port).is_empty():
+		if (port == here + 1 or port >= 0 and ob.current().has("_parcel")) and launch_blocker(world, port).is_empty():
 			return port
 	# Follow the tool named on Verdance's objective card. The Mk VI
 	# purchase lives on its destination even before we can launch.
@@ -761,7 +763,46 @@ func _cargo_note() -> String:
 	if origin < 0:
 		return ""
 	# TRANSLATORS: %s is the planet being left.
-	return tr("Your load stays on %s. Parts travel with you.") % Homeward.planet_name(origin)
+	return tr("Your load stays on %s.") % Homeward.planet_name(origin)
+
+
+## A first stop never takes the departing balance. An older destination may
+## still share it. Both kinds of save have receipts, so use the actual flag.
+func _parts_note(k: int, ready: bool) -> String:
+	if _locked or OnePlanet.on() or k == Homeward.current_planet() or (travel and not ready):
+		return ""
+	if not Homeward.discovered(k) or not Homeward.planet_open(k):
+		return ""
+	var wi := Homeward.world_of(k)
+	if wi < 0:
+		if k <= 0 or (not ready and CradleMode.index_held(_pid_of(k))):
+			return ""
+		return _first_parts()
+	var origin := Homeward.current_planet()
+	if origin < 0:
+		return ""
+	if CradleMode.CampaignParts.own(GameState.flags):
+		# TRANSLATORS: %s is the planet being left.
+		return tr("Your Parts stay on %s.") % Homeward.planet_name(origin)
+	# Verdance never gets the flag. A first landing sets it on later planets only.
+	if k > 0:
+		var slot := int(CradleMode.worlds()[wi].get("slot", -1))
+		if not CradleMode.persist or slot < 0 or slot == CradleMode.LEGACY_CHALLENGE_SLOT:
+			return ""
+		if not _local_parts.has(slot):
+			if not SaveManager.has_save(slot):
+				return _first_parts()
+			var saved := SaveManager.read_world_head(SaveManager.slot_path(slot))
+			if saved.is_empty():
+				return _first_parts() if CradleMode.is_cut_landing(wi) else ""
+			_local_parts[slot] = CradleMode.CampaignParts.own(saved.get("flags"))
+		if _local_parts[slot]:
+			return tr("This planet has its own Parts.")
+	return tr("These planets share Parts.")
+
+
+func _first_parts() -> String:
+	return tr("New planets start with no Parts.") if travel else tr("You land with no Parts.")
 
 
 ## An earned keepsake on Verdance, even when looking back from another
@@ -833,6 +874,9 @@ func _info_panel() -> PanelContainer:
 	else:
 		status = why
 	b.add_child(_wrap(status, 13 if tight else 15, status_col))
+	var parts_note := _parts_note(k, why.is_empty())
+	if not parts_note.is_empty():
+		b.add_child(_wrap(parts_note, 13, UITheme.CREAM))
 	if Homeward.discovered(k) and Homeward.planet_open(k):
 		var forecast := preload("res://systems/thermal_control.gd").forecast(_pid_of(k))
 		if forecast != "":
@@ -898,7 +942,7 @@ func _info_panel() -> PanelContainer:
 	var foot: String = tr("All planets: %d%% restored") % int(floor(Homeward.system_pct() * 100.0 + 0.0001))
 	foot += ("  ·  " if tight else "\n") + tr("Relics found: %d of %d") % [Homeward.relics().size(), Homeward.planets().size() - 1]
 	if Homeward.picks() > 0:
-		foot += "  ·  " + tr("%d Heirloom picks") % Homeward.picks()
+		foot += "  ·  " + tr("Heirloom picks: %d") % Homeward.picks()
 	if not (tight and travel):  # on a low screen the flight and its price come first
 		b.add_child(_wrap(foot, 13, UITheme.MUTED))
 	if not _locked:
@@ -918,6 +962,7 @@ func _controls() -> HFlowContainer:
 	_sync_accept_hint()
 	row.add_child(_accept_hint)
 	row.add_child(PromptLabel.new(tr("{ui_cancel}  back"), 13, ink))
+	MouseClose.inline(row, tr("Back"), func() -> void: MouseClose.send(self, "ui_cancel"))
 	return row
 
 
@@ -993,11 +1038,14 @@ func _home_meter(b: VBoxContainer) -> void:
 	b.add_child(UITheme.label(tr("The trip home"), 15, UITheme.CREAM))
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
-	for part: Array in [[tr("Fuel"), m.x, n.x], [tr("Power"), m.y, n.y]]:
+	for part: Array in [[tr("Fuel"), m.x, n.x, "fuel"], [tr("Power"), m.y, n.y, "power"]]:
 		var col := VBoxContainer.new()
 		col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_theme_constant_override("separation", 2)
 		var head := HBoxContainer.new()
+		head.add_theme_constant_override("separation", 6)
+		if Settings.show_shapes():
+			head.add_child(RoleMark.Icon.new(str(part[3]), UITheme.CREAM))
 		var name_ := UITheme.label(str(part[0]), 13, UITheme.MUTED)
 		name_.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		head.add_child(name_)
@@ -1084,7 +1132,7 @@ func _select(k: int, zoom: bool = false) -> void:
 	if k != selected:
 		selected = k
 		_rebuild_cards()
-		Audio.play("blip", 1.2, -12.0)
+		Audio.play("blip", 1.2, -12.0, 0.04, "menu")
 	if not _locked and (zoom or (_zoom_planet >= 0 and k != _zoom_planet)):
 		_zoom_to(k)
 
@@ -1120,8 +1168,9 @@ func _hand_to_globe() -> void:
 		g.focus_on(world.planet_cell_at(world.patch.global_position))
 	g.closed.connect(func() -> void:
 		g.holder = holder
-		if world and is_instance_valid(world) and not bool(world.get("launching")):
-			open_map(true), CONNECT_ONE_SHOT)
+		if not is_instance_valid(world) or world.get("launching") == true:
+			return
+		open_map(true), CONNECT_ONE_SHOT)
 
 
 # --- Frame -------------------------------------------------------------------------------------
@@ -1201,7 +1250,7 @@ func _input(event: InputEvent) -> void:
 		_cycle(-1)
 	elif MenuNav.pressed(event, &"ui_right"):
 		_cycle(1)
-	elif event.is_action_pressed("ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
+	elif Settings.just_pressed(event, "ui_accept") and _zoom_planet < 0 and not (event is InputEventMouseButton):
 		_select(selected, true)
 	else:
 		return
@@ -1209,7 +1258,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_open or _locked:
+	if not is_open or _locked or _handing_over:
 		return
 	var mb := event as InputEventMouseButton
 	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
@@ -1218,7 +1267,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_select(k, true)
 			get_viewport().set_input_as_handled()
 			return
-	if event.is_action_pressed("pause") or event.is_action_pressed("ui_cancel"):
+	if Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "ui_cancel"):
 		if _zoom_planet >= 0 and not OnePlanet.on():
 			_unzoom()
 		else:

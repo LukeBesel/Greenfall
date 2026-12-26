@@ -36,7 +36,7 @@ static func refresh(menu: Node) -> void:
 	a.visible = (CradleMode.unlocked() or Homeward.answered()) and not Homeward.ends_here()  # [home] Heirloom picks
 	var hs: Button = menu.find_child("HomeSystem", true, false) as Button
 	if hs:
-		hs.visible = Homeward.system_open() and Homeward.current_planet() >= 0  # [pace2]
+		hs.visible = Homeward.system_open() and Homeward.current_planet() >= 0 and not _in_flight(menu.get_parent())  # [pace2]
 	var vb: Node = g.get_parent()
 	var list: Array[Button] = []
 	for c: Node in vb.get_children():
@@ -46,3 +46,12 @@ static func refresh(menu: Node) -> void:
 		var b: Button = list[i]
 		b.focus_neighbor_top = b.get_path_to(list[wrapi(i - 1, 0, list.size())])
 		b.focus_neighbor_bottom = b.get_path_to(list[wrapi(i + 1, 0, list.size())])
+
+
+## The solar system gives the HUD and the keys back when it closes, and leads on to the globe and to
+## Juno's pages: none of that in the air.
+static func _in_flight(world: Node) -> bool:
+	if world == null:
+		return false
+	var so := world.get("orbit") as SliceOrbit
+	return world.get("launching") == true or (so != null and so.sites != null and so.sites.hop != null and so.sites.hop.flying)

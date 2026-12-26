@@ -10,6 +10,17 @@ const HOPPER_W: float = LEVEL_W - 104.0
 const READOUT_W := 100.0  # 7 px clearance to both the tool and the outer edge
 const BOTTOM_PAD: float = 18.0
 const BAND_HALF_W: float = LEVEL_W * 0.5 + 150.0  # includes streak and clearance
+
+
+## The two widths above as the dock is on screen (HUD size, Text size): what stands beside it asks these.
+static func level_w() -> float:
+	return LEVEL_W * ReadableUI.drawn()
+
+
+static func band_half_w() -> float:
+	return BAND_HALF_W * ReadableUI.drawn()
+
+
 const PANEL := Color(0.018, 0.058, 0.093, 0.90)
 const EDGE := Color(0.55, 0.88, 1.0, 0.42)
 const HOLD_ZOOM_S: float = 0.3
@@ -42,6 +53,7 @@ var _xp_tick_t: float = 0.0
 var _lvl_t: float = 0.0  # level-up celebration time left
 var _lvl_text: String = ""
 var _reward: Array[Dictionary] = []
+var _paid: Dictionary = {}  # the amounts in _reward (LumiLevel.last_reward)
 var _lvl_num: int = 0
 var _core: float = -1.0
 var _core_t: float = 0.0
@@ -154,22 +166,22 @@ func _input(event: InputEvent) -> void:
 			return
 		if mb.button_index != MOUSE_BUTTON_WHEEL_UP and mb.button_index != MOUSE_BUTTON_WHEEL_DOWN:
 			return
-		if not _can_take_input():
+		if Settings.mouse_only or not _can_take_input():  # there the wheel hops and opens the bar, which has the tools
 			return
 		cycle(1 if mb.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
 		get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton:
-		var jb: InputEventJoypadButton = event
-		if jb.button_index != JOY_BUTTON_LEFT_SHOULDER and jb.button_index != JOY_BUTTON_RIGHT_SHOULDER:
+	elif Settings.is_pad_event(event):  # the zoom buttons (LB and RB, or what the player chose)
+		var act: String = "zoom_out" if event.is_action("zoom_out") else "zoom_in"
+		if not event.is_action(act):
 			return
-		var dir: int = -1 if jb.button_index == JOY_BUTTON_LEFT_SHOULDER else 1
-		if jb.pressed:
+		var dir: int = -1 if act == "zoom_out" else 1
+		if Settings.just_pressed(event, act):
 			if not _can_take_input():
 				return
 			_bumper = dir
 			_bumper_t = 0.0
 			get_viewport().set_input_as_handled()
-		elif _bumper == dir:
+		elif _bumper == dir and event.is_action_released(act):
 			# A tap cycles; a hold was a zoom.
 			if _bumper_t < HOLD_ZOOM_S:
 				cycle(dir)
@@ -205,8 +217,16 @@ func _on_leveled(lv: int, reward_text: String) -> void:
 	_xp_tick = 0
 	_xp_tick_t = 0.0
 	_lvl_num = lv
+	var paid: Dictionary = lumi.last_reward.duplicate() if lumi else {}
+	if _lvl_t > 0.0 and _stands_aside():
+		# Several levels in one flight, or behind the map: one receipt for all of them.
+		for id: String in Currencies.IDS:
+			paid[id] = float(_paid.get(id, 0.0)) + float(paid.get(id, 0.0))
+		paid["extra"] = (str(_paid.get("extra", "")) + "  " + str(paid.get("extra", ""))).strip_edges()
+		reward_text = (_lvl_text + "  " + reward_text).strip_edges()
+	_paid = paid
 	_lvl_text = reward_text
-	_reward = reward_items(lumi.last_reward if lumi else {})
+	_reward = reward_items(paid)
 	_lvl_t = LVL_S
 	_shown_level = lv
 	_shown_xp = 0.0
@@ -262,7 +282,7 @@ func _process(delta: float) -> void:
 	_offered_fill = patch.compartment.reserved_fill() if _press_visible else -1.0
 	if _press_visible and is_inside_tree():
 		_verify_press_offer.call_deferred()
-	if _lvl_t > 0.0 and _restore_delay <= 0.0:
+	if _lvl_t > 0.0 and _restore_delay <= 0.0 and not _stands_aside():
 		var floor_s := 2.9 if DevHooks.has("lumi-levelup") else 0.0
 		_lvl_t = maxf(floor_s, _lvl_t - delta)
 	var st: Dictionary = LumiLevel.state()
@@ -291,6 +311,16 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+## The dock is off the screen for now: the map, a flight or a film has hidden the HUD, or it steps
+## aside for a base's title or the Command view. This is the only place that says what a level paid,
+## so its few seconds wait. (Switched off in the Settings it is not coming back: they run out.)
+func _stands_aside() -> bool:
+	if not is_inside_tree():
+		return false
+	var hud := get_canvas_layer_node() as HUD
+	return (visible and not is_visible_in_tree()) or (hud != null and hud.all_held()) or SphereCommand.open_in(world)
+
+
 ## The bar is drawn again when something on it changes, not in every picture: its soft-edged lines are
 ## the most work of the whole HUD. REDRAW_S catches what _draws() does not list (settings, language).
 const REDRAW_S: float = 0.25
@@ -301,7 +331,7 @@ var _drawn_s: float = 0.0
 ## Everything the bar shows. A running clock in it (a flash, the press check) redraws every picture.
 func _draws() -> Array:
 	var out: Array = [size, radio_active(), _sel_anim.duplicate(), _hopper, _hopper_capacity, _hopper_flash, _core, _core_t,
-		_shown_level, snappedf(_shown_xp, 0.001), _xp_tick, _lvl_t, _tool_name_t > 0.0, ground_status, ground_clean, _using_prompt]
+		_shown_level, snappedf(_shown_xp, 0.001), _xp_tick, _lvl_t, _tool_name_t > 0.0, ground_status, ground_clean, _using_prompt, Settings.show_shapes()]
 	if patch:
 		var thermo = patch.thermal
 		var boost: BoostCharge = patch.boost_charge
@@ -493,9 +523,11 @@ func _beside_music(plate: Rect2) -> Rect2:
 	if not hud or not hud.now_playing.is_visible_in_tree():
 		return plate
 	# The dock and the player are siblings inside the same safe area.
-	var deck := hud.now_playing.get_rect()
-	deck.position -= position
-	return beside_player(plate, deck, get_parent_control().size.x - position.x - HudReadable.SAFE)
+	# The dock may be drawn larger, so bring the player into the dock's own pixels.
+	var here := get_transform().affine_inverse()
+	var player := hud.now_playing
+	var deck := here * Rect2(player.position, player.size * player.scale)
+	return beside_player(plate, deck, (here * Vector2(get_parent_control().size.x - HudReadable.SAFE, 0.0)).x)
 
 
 ## Read what was paid before the next grant, even if Juno is still talking.
@@ -604,8 +636,10 @@ func _draw_slots(cx: float, y: float) -> void:
 			_text(Vector2(r.end.x - 6.0, r.end.y - (9.0 if i == 2 else 6.0)), cnt, HudReadable.PX_CAPTION, ccol, HORIZONTAL_ALIGNMENT_RIGHT)
 	# Bumper glyphs on a pad.
 	if pad and multi:
-		_pill(Vector2(x0 - 22.0, y + SLOT * 0.5), "LB")
-		_pill(Vector2(x0 + rw + 22.0, y + SLOT * 0.5), "RB")
+		for side: Array in [["zoom_out", x0 - 22.0], ["zoom_in", x0 + rw + 22.0]]:
+			var turn: InputEvent = Settings.binding(side[0], true)
+			if turn:
+				_pill(Vector2(side[1], y + SLOT * 0.5), PadGlyphs.event_name(turn))
 
 
 func _pill(c: Vector2, s: String) -> void:
@@ -806,7 +840,7 @@ func _draw_press_cue(canvas: Control, center: Vector2, left: float) -> void:
 			pos.x += width
 	# Letting go freezes the load. Only a running scoop has a next bite.
 	if not Settings.reduced_motion and patch._scoop_timer > 0.0 and patch.compartment.can_accept(patch.capacity()):
-		var window := float(Economy.cube_rules.get("perfect_window_s", 0.74))
+		var window := PuzzleHelp.wider(float(Economy.cube_rules.get("perfect_window_s", 0.74)))
 		var fraction := clampf(patch._scoop_timer / maxf(window, 0.001), 0.0, 1.0)
 		canvas.draw_arc(center, 10.5, -PI * 0.5, -PI * 0.5 + TAU * fraction, 32, Color.WHITE, 2.0, true)
 
@@ -845,3 +879,5 @@ func _draw_hopper(cx: float, y: float) -> void:
 	if patch:
 		var text_ink: Color = _hopper_color() if scoring else Color.WHITE
 		_text(Vector2(cx + LEVEL_W * 0.5 - 18.0, y + 6.0), count, HudReadable.PX_BODY, text_ink, HORIZONTAL_ALIGNMENT_RIGHT, false)
+		if Settings.show_shapes() and _hopper_color() == pal["over"]:  # overfull, said without the red
+			_text(Vector2(cx + LEVEL_W * 0.5 - 18.0 - count_w - 2.0, y + 6.0), "!", HudReadable.PX_BODY, pal["over"], HORIZONTAL_ALIGNMENT_RIGHT, false)

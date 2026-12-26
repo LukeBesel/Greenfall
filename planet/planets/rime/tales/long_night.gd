@@ -130,8 +130,8 @@ func _tend() -> void:
 		GameState.stats[key_of(k)] = mini(view_now.lit.size(), (boards[k]["beds"] as Array).size() - 1)
 		if view_now.still() and Rules.solved(boards[k], board_state(k)):
 			_win(k)
-	if str(step().get("id")) == DAWN and int(state["dawn"]) > 0 and _door != null and not _busy:
-		_farewell()  # the game was closed during the last scene
+	if str(step().get("id")) == DAWN and int(state["dawn"]) > 0 and not _busy and _by_the_house():
+		_farewell()  # the game was closed during the last scene, or he flew off before it
 	var held: int = _held()
 	if held >= 0 and _was_near:
 		var home: Variant = _spot(boards[k]["ice"], Vector2.ZERO)
@@ -520,19 +520,36 @@ func _last_lamp() -> void:
 	_farewell()
 
 
+## The map, the rocket's list, a menu, a flight or the loading screen. Begun over the map, the film kept the
+## map's camera as the one to give back, and Lumi's view stood still afterwards.
+func _screen_taken() -> bool:
+	var home: HomewardDirector = HomewardDirector.of(world)
+	return home != null and not home._quiet()
+
+
+func _by_the_house() -> bool:
+	return _door != null and _door.global_position.distance_to(lumi().global_position) < LOST_M
+
+
 ## The garden under the aurora. The step is counted when it ends, so a game closed in it shows it again.
 func _farewell() -> void:
 	_busy = true
 	var lines: Array = PlanetFiles.read("rime", "story.json").get("light", [])
+	await StoryScene.wait(self, 1.8)
+	while _screen_taken():
+		await StoryScene.frame(self)
+	if not _by_the_house():
+		_busy = false  # he took the rocket meanwhile: it comes when he is back (_tend)
+		return
+	var it: Ice = standing(boards[-1]["ice"])
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
-	await get_tree().create_timer(1.8).timeout
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
-	var it: Ice = standing(boards[-1]["ice"])
 	var sky: SkyDirector = world.get("sky_director") as SkyDirector
 	var was: Array = []
 	if sky != null:
@@ -549,8 +566,7 @@ func _farewell() -> void:
 		_house_k = 1.0
 		Props.set_glasshouse(_house, 1.0)
 	var cam: Camera3D = film.cam  # the film forgets it a frame before it is freed
-	look_up(cam, it, 0.0)
-	cam.create_tween().tween_method(func(t: float) -> void: look_up(cam, it, t), 0.0, 1.0, 19.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	Cine.camera_move(cam, func(t: float) -> void: look_up(cam, it, t), 19.0)
 	await film.hold(0.5)
 	film.fade_to(0.0, 1.4)
 	await film.hold(2.2)
@@ -567,6 +583,7 @@ func _farewell() -> void:
 		_night = false
 	Audio.play("fanfare", 1.0, -10.0)
 	await film.end()
+	await StoryScene.screen_free(self, world)  # Esc twice, and the pause menu is up by now
 	_busy = false
 	var page: Array = pages()[-1]
 	read(tr("T O M A S ' S   N O T E B O O K"), page[0], page[1])

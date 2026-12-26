@@ -41,6 +41,31 @@ func _defs() -> Dictionary:
 	return out
 
 
+## E pressed twice in a row: the snail stayed a little higher each time, and a screen stayed bright in the
+## colour of its flash.
+func test_a_second_press_leaves_nothing_moved_or_bright() -> void:
+	var eggs: EasterEggs = autofree(EasterEggs.new())
+	var snail: Node3D = add_child_autofree(Node3D.new())
+	eggs._hop(snail)
+	await wait_seconds(0.12)
+	assert_gt(snail.position.y, 0.02, "it hops")
+	eggs._hop(snail)
+	await wait_seconds(0.7)
+	assert_almost_eq(snail.position.y, 0.0, 0.001, "and comes down where it was")
+	var screen: MeshInstance3D = add_child_autofree(MeshInstance3D.new())
+	var glass := StandardMaterial3D.new()
+	glass.emission = Color(0.0, 0.0, 1.0)
+	glass.emission_energy_multiplier = 0.5
+	screen.material_override = glass
+	eggs._flash(screen, Color(1.0, 0.0, 0.0), 4.0)
+	await wait_seconds(0.4)
+	eggs._flash(screen, Color(1.0, 0.0, 0.0), 4.0)
+	await wait_seconds(2.6)
+	var now: StandardMaterial3D = screen.material_override
+	assert_eq(now.emission, Color(0.0, 0.0, 1.0), "its own colour again")
+	assert_almost_eq(now.emission_energy_multiplier, 0.5, 0.001)
+
+
 func test_gnomes_are_collectible_pickups() -> void:
 	var g: Dictionary = _defs()["gnomes"]
 	assert_true(bool(g.get("collect", false)))
@@ -77,8 +102,18 @@ func test_gnome_bed_shows_collected_and_salutes() -> void:
 	EggCollect.add("gnomes", 1)
 	d.pop_in(1)
 	assert_true(d.figures[1].visible)
-	d.salute(d.global_position + Vector3(0, 0, 3))
-	assert_true(true, "salute runs without errors")
+	var target := Vector3(2, 0, 3)
+	var hidden := d.figures[2].rotation
+	var before := get_tree().get_processed_tweens()
+	d.salute(d.to_global(target))
+	for tw: Tween in get_tree().get_processed_tweens():
+		if tw not in before:
+			tw.custom_step(2.0)  # Finish the staggered turns without waiting in real time.
+	for i: int in [0, 1, 4]:
+		var figure := d.figures[i]
+		var to := target - figure.position
+		assert_almost_eq(figure.rotation.y, atan2(to.x, to.z), 0.001, "figure %d faces Lumi" % i)
+	assert_eq(d.figures[2].rotation, hidden, "an empty slot does not salute")
 
 
 func test_no_base_display_for_collectibles() -> void:
@@ -281,7 +316,9 @@ func test_tv_broadcast_plays_through_and_can_close() -> void:
 	var done: Array = [false]
 	b.finished.connect(func() -> void: done[0] = true)
 	for k: int in 3:
-		b._process(TvBroadcast.FRAME_S)
+		var line := tr(TvBroadcast.caption(k))
+		b._process(maxf(TvBroadcast.FRAME_S, Subtitles.total_time(line, Settings.subtitle_hold)))
+		assert_eq(b.frame, k + 1)
 	assert_eq(b.frame, 3)
 	b.picture.queue_redraw()
 	await wait_process_frames(2)

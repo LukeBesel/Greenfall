@@ -1056,32 +1056,37 @@ func _input(event: InputEvent) -> void:
 		return
 	if not standalone:
 		# Hosted: the Locker owns Esc and LB / RB; only the pad shortcuts are ours.
-		if event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
-			var jb2: InputEventJoypadButton = event
-			if jb2.button_index == JOY_BUTTON_Y:
-				_randomize()
-				get_viewport().set_input_as_handled()
-			elif jb2.button_index == JOY_BUTTON_X:
-				_preview.demo_beam()
-				get_viewport().set_input_as_handled()
+		_shortcut(event)
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause"):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause"):
 		_done()
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("open_globe"):
+	elif MenuNav.opener(event, "open_globe"):
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("ui_tab_next") or event.is_action_pressed("ui_tab_prev"):
+	elif Settings.just_pressed(event, "ui_tab_next") or Settings.just_pressed(event, "ui_tab_prev"):
 		var i: int = maxi(0, _order.find(_slot))
 		var n: int = _order.size()
-		var nxt: String = _order[(i + (1 if event.is_action_pressed("ui_tab_next") else n - 1)) % n]
+		var nxt: String = _order[(i + (1 if Settings.just_pressed(event, "ui_tab_next") else n - 1)) % n]
 		_select(nxt, false)
 		(_side_btns[nxt] as Button).grab_focus()
 		get_viewport().set_input_as_handled()
-	elif event is InputEventJoypadButton and (event as InputEventJoypadButton).pressed:
-		var jb: InputEventJoypadButton = event
-		if jb.button_index == JOY_BUTTON_Y:
-			_randomize()
-			get_viewport().set_input_as_handled()
-		elif jb.button_index == JOY_BUTTON_X:
-			_preview.demo_beam()
-			get_viewport().set_input_as_handled()
+	else:
+		_shortcut(event)
+
+
+## Y and X are quick ways to two buttons of the footer. A player who made one of them Confirm, Back
+## or a tab button (Settings > More controls) keeps that, and has the buttons.
+func _shortcut(event: InputEvent) -> void:
+	var jb := event as InputEventJoypadButton
+	if jb == null or not jb.pressed:
+		return
+	for action: String in ["ui_accept", "ui_cancel", "ui_tab_next", "ui_tab_prev", "pause"]:
+		if jb.is_action(action):
+			return
+	if jb.button_index == JOY_BUTTON_Y:
+		_randomize()
+	elif jb.button_index == JOY_BUTTON_X:
+		_preview.demo_beam()
+	else:
+		return
+	get_viewport().set_input_as_handled()

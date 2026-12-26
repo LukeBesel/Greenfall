@@ -1,8 +1,51 @@
 {
- "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/).",
+  "scripts": [
+    "env.gd", "fun.gd", "fun_chess.gd", "fun_chess_props.gd", "fun_chess_words.gd", "fun_part.gd",
+    "fun_favours_words.gd", "fun_favours_props.gd", "fun_favours_play.gd", "fun_favours.gd",
+    "fun_regatta_props.gd", "grove_props.gd", "grove_run.gd", "grove_words.gd",
+    "harbour_answer.gd", "island_job_props.gd", "island_jobs.gd", "lost_bell.gd", "lost_chart.gd", "lost_chart_card.gd", "lost_dive.gd", "lost_props.gd", "lost_run.gd",
+    "lost_scope.gd", "lost_sounds.gd", "lost_words.gd", "lost_wreck.gd", "mail_boat.gd", "mail_lane.gd", "mail_props.gd", "mail_run.gd", "mail_words.gd", "outer_props.gd",
+    "outskirts_coast.gd", "outskirts_field.gd", "outskirts_meshes.gd", "outskirts_plan.gd", "outskirts_rocks.gd", "sea_guide.gd", "sea_looks.gd", "sea_life.gd", "sea_lines.gd", "sea_way.gd",
+    "site_ground_probe.gd", "site_variants.gd", "sites.gd", "song_props.gd", "song_run.gd", "song_words.gd", "tide_band.gd", "tide_band_player.gd", "tide_band_props.gd",
+    "tide_band_words.gd", "tide_hover.gd", "tide_props.gd", "whale.gd", "wind_board_props.gd", "wind_chart.gd", "wind_chart_sea.gd", "wind_run.gd", "wind_shore.gd",
+    "wind_shore_props.gd", "wind_words.gd",
+    "marks/boot_props.gd", "marks/boot_mark.gd", "marks/tw_boot_post.gd", "marks/tw_left_pegs.gd", "marks/tw_boot_mat.gd", "marks/tw_rain_boot.gd", "marks/tw_boot_slide.gd",
+    "marks/tw_boot_chart.gd", "marks/tw_boot_vane.gd", "marks/tw_boot_crate.gd", "marks/tw_boot_tree.gd", "marks/tw_right_boots.gd", "marks/tw_first_pair.gd",
+    "marks/tw_boot_nests.gd", "marks/tw_boot_shelf.gd", "marks/tw_every_size.gd", "marks/tw_boot_home.gd"
+  ],
+ "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
  "shaders": [
-  "res://planet/planets/tidewell/finish_tide.gdshader",
+  "res://planet/planets/tidewell/finish_sea.gdshader",
+  "res://planet/planets/tidewell/finish_under.gdshader",
+  "res://planet/planets/tidewell/finish_bed.gdshader",
+  "res://planet/planets/tidewell/finish_life.gdshader",
+  "res://planet/planets/tidewell/finish_beast.gdshader",
+  "res://planet/planets/tidewell/finish_shaft.gdshader",
+  "res://planet/planets/tidewell/finish_beam.gdshader",
   "res://planet/planets/tidewell/finish_glint.gdshader",
-  "res://planet/planets/tidewell/outskirts_track.gdshader"
- ]
+  "res://planet/planets/tidewell/outskirts_track.gdshader", "res://planet/planets/tidewell/fun_regatta_wake.gdshader"
+ ],
+  "later_shaders": [
+    "res://planet/planets/tidewell/sea_foam.gdshader",
+    "res://planet/planets/tidewell/sea_lamps.gdshader",
+    "res://art/shaders/fauna_sea.gdshader",
+    "res://art/shaders/fauna.gdshader",
+    "res://planet/planets/tidewell/whale_skin.gdshader",
+    "res://planet/planets/tidewell/whale_net.gdshader",
+    "res://planet/planets/tidewell/whale_shadow.gdshader",
+    "res://planet/planets/tidewell/whale_foam.gdshader"
+  ],
+  "later_layouts": {
+    "res://planet/planets/tidewell/sea_foam.gdshader": ["39"],
+    "res://planet/planets/tidewell/sea_lamps.gdshader": ["1"],
+    "res://art/shaders/fauna_sea.gdshader": ["7f0df"],
+    "res://art/shaders/fauna.gdshader": ["7f0df"],
+    "res://planet/planets/tidewell/whale_skin.gdshader": ["f05f"],
+    "res://planet/planets/tidewell/whale_net.gdshader": ["f05f"],
+    "res://planet/planets/tidewell/whale_shadow.gdshader": ["f05f"]
+  },
+  "film_shaders": [
+    "res://planet/planets/tidewell/finish_sky.gdshader",
+    "res://story/finish/look_back.gdshader"
+  ]
 }

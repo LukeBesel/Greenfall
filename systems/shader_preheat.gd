@@ -21,6 +21,7 @@ const OUT_OF_SIGHT := Vector3(3000.0, 0.0, 0.0)
 const MAX_MS: int = 45000  # then the game goes on loading, and what is missing stops it where it is used
 const SETTLE_MS: int = 20000
 const LATER_S: float = 8.0
+const FILM_MS: int = 20000  # the longest the film at 100% is held back for its shaders
 const COLD_SHARE: float = 0.6  # of the build's progress bar on a first launch
 ## Settings that never change the shader Godot writes for a material.
 const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scene", "stencil_reference",
@@ -29,6 +30,9 @@ const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scen
 ## True while the shaders compile for the first time (minutes on a slow machine): the loading
 ## screen may say so.
 static var first_time: bool = false
+## True while a planet is made ready that this computer has not drawn before. An old Intel Mac stands
+## still for up to 13 s at a time then, so the loading screen's own line of text says that it takes longer.
+static var first_visit: bool = false
 ## Kept for good: a shader and its pipelines go with their last user, and some of these are first
 ## used long after the start (an animal, a robot).
 static var _held: Array[Resource] = []
@@ -59,11 +63,15 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
+	first_visit = false
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
+	first_visit = p_planet != "" and not FileAccess.file_exists(_visited(p_planet))
 	if _ready:
-		await _next_planet()
+		if _planet not in _planets_done:
+			_share = 0.0
+			await _counted(_next_planet)
 		return
 	_go = true
 	# Metal keeps its own cache of finished pipelines. With Vulkan's cache gone, not waiting here moved
@@ -87,6 +95,26 @@ static func finish() -> void:
 	release()
 	if _go and not _ready and BuildBudget.active():
 		await _wait(func() -> bool: return _ready)
+	if first_visit and BuildBudget.active():  # not when the player quit meanwhile
+		var note := FileAccess.open(_visited(_planet), FileAccess.WRITE)
+		if note:
+			note.close()
+	first_visit = false
+
+
+## The note that this computer has drawn a planet. It lies with the shaders, so that it goes with them.
+static func _visited(id: String) -> String:
+	return "%s/visited_%s_%s" % [CACHE, id, RenderingServer.get_current_rendering_method()]
+
+
+## Waits for `work` as part of the build, MAX_MS at most. Its frames count as the build's: without them
+## the loading screen took the build for dead after a second and left, and the screen stayed black.
+static func _counted(work: Callable) -> void:
+	var over: Array[bool] = [false]
+	(func() -> void:
+		await work.call()
+		over[0] = true).call()
+	await _wait(func() -> bool: return over[0])
 
 
 static func _wait(done: Callable) -> void:
@@ -137,6 +165,7 @@ static func _work() -> void:
 	_ready = true
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # a mesh put in it still compiles; nothing of it is drawn in play
 	await _tree().create_timer(LATER_S, true, false, true).timeout
+	await _later_of(_planet, vp)
 	for item: Variant in _listed("later_"):
 		while BuildBudget.active():  # a load comes first
 			await _tree().process_frame
@@ -152,8 +181,10 @@ static func _work() -> void:
 
 
 ## First the shaders (the main thread waits on one as soon as something is made with it), then their
-## pipelines, BATCH at a time.
-static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0) -> void:
+## pipelines, BATCH at a time. `gentle`: a single mesh at a time. It takes longer, but on a flight the travel
+## picture is in view: four shaders with all their meshes at once held it for 1.1 to 1.5 s, four times over
+## (second MacBook, Rime to Anvil, 25 Dec 2026).
+static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0, gentle: bool = false) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var made: Array[Resource] = []
 	var forms: Dictionary = {}  # what was made -> its vertex layouts
@@ -170,15 +201,30 @@ static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layou
 	for i: int in range(0, made.size(), BATCH):
 		for r: Resource in made.slice(i, i + BATCH):
 			var m: Material = _material_of(r)
+			var begun: int = Time.get_ticks_msec()
 			_place(vp, m, OUT_OF_SIGHT)
 			for layout: String in forms[r]:
+				if gentle:
+					await _tree().process_frame
+					await _next_turn()
 				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
+			if gentle:
+				await _tree().process_frame
+				await _next_turn()
+				if DevHooks.has("load-report") and Time.get_ticks_msec() - begun > 300:
+					print("[preheat] %d ms: %s" % [Time.get_ticks_msec() - begun, _name_of(r)])
 		await _tree().process_frame
 		await _next_turn()
 		_share = lerpf(from, to, minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size()))
 	await _settled()
 	if DevHooks.has("load-report") and items.size() > 1:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
+
+
+static func _name_of(r: Resource) -> String:
+	if r.resource_path != "":
+		return r.resource_path
+	return (r as Shader).code.left(80).replace("\n", " ") if r is Shader else str(settings_of(r as BaseMaterial3D))
 
 
 ## The lake shader of a preset (planet/sites/sphere_water.gd).
@@ -224,12 +270,71 @@ static func _next_planet() -> void:
 	if _planet in _planets_done:
 		return
 	_planets_done.append(_planet)
-	var items: Array = _of_planet(_planet)
-	if items.is_empty():
+	var id: String = _planet
+	var items: Array = _of_planet(id)
+	if items.is_empty() and not PlanetFiles.read(id, "preload.json").has("later_shaders"):
 		return
 	var vp: SubViewport = await _hidden_view(_tree().root)
-	await _compile(vp, items)
+	await _compile(vp, items, _layouts(), 0.0, 1.0, true)
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+	await _tree().create_timer(LATER_S, true, false, true).timeout
+	await _later_of(id, vp)
 	vp.queue_free()
+
+
+## What planet `id` first shows some way into its play (animals, weather): "later_shaders" and
+## "later_layouts" of its preload.json, made while the game is in view, one at a time. The sea turtles'
+## stopped a boat race for 5.7 s (third MacBook, 25 Dec 2026).
+static func _later_of(id: String, vp: SubViewport) -> void:
+	var own: Dictionary = PlanetFiles.read(id, "preload.json")
+	for item: Variant in own.get("later_shaders", []):
+		while BuildBudget.active():  # a load comes first
+			await _tree().process_frame
+		await _compile(vp, [item], own.get("later_layouts", {}))
+
+
+## The film at 100% of planet `id`: its shaders ("film_shaders" of its preload.json; Verdance's are in
+## "later_shaders") are made while the game is in view. Made by the film itself they held its black for
+## half a minute. One at a time, as everything made in play. Waits until they are ready, FILM_MS at most;
+## can be called again, to wait for what an earlier call began.
+static func film(id: String) -> void:
+	if not film_pending(id):
+		return
+	if not film_begun(id):
+		_make_film(id)
+	var from: int = Time.get_ticks_msec()
+	while not _films[id] and Time.get_ticks_msec() - from < FILM_MS:
+		await _tree().process_frame
+
+
+static func _make_film(id: String) -> void:
+	_films[id] = false
+	var t0: int = Time.get_ticks_msec()
+	var vp: SubViewport = await _hidden_view(_tree().root)
+	for item: Variant in _of_film(id):
+		while BuildBudget.active():  # a load comes first
+			await _tree().process_frame
+		FinishAhead.at = str(item)
+		await _compile(vp, [item])
+	vp.queue_free()
+	print("[preheat] the film of %s: shaders ready in %d ms" % [id, Time.get_ticks_msec() - t0])
+	await FinishAhead.run(id)
+	_films[id] = true
+
+
+static var _films: Dictionary = {}  # planet -> all made
+
+
+static func film_begun(id: String) -> bool:
+	return _films.has(id)
+
+
+static func film_pending(id: String) -> bool:
+	return not bool(_films.get(id, false)) and not DevHooks.has("no-preheat") and DisplayServer.get_name() != "headless" and not _of_film(id).is_empty()
+
+
+static func _of_film(id: String) -> Array:
+	return PlanetFiles.read(id, "preload.json").get("film_shaders", [])
 
 
 static func _is_first() -> bool:
@@ -319,11 +424,14 @@ static func box_of(format: int) -> ArrayMesh:
 	var weights := PackedFloat32Array()
 	weights.resize(n * 4)
 	a[Mesh.ARRAY_WEIGHTS] = weights
-	a[Mesh.ARRAY_CUSTOM0] = weights  # four floats to a corner: the only custom data drawn (systems/museum_hall.gd)
+	a[Mesh.ARRAY_CUSTOM0] = weights  # four floats to a corner: the only kind drawn (systems/museum_hall.gd)
+	a[Mesh.ARRAY_CUSTOM1] = weights  # the animals' second joint (fauna/fauna_mesh.gd)
 	for i: int in Mesh.ARRAY_MAX:
 		if not format & (1 << i):
 			a[i] = null
 	var custom: int = Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT if a[Mesh.ARRAY_CUSTOM0] != null else 0
+	if a[Mesh.ARRAY_CUSTOM1] != null:
+		custom |= Mesh.ARRAY_CUSTOM_RGBA_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM1_SHIFT
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a, [], {}, custom | format & Mesh.ARRAY_FLAG_COMPRESS_ATTRIBUTES)
 	return mesh
@@ -367,6 +475,24 @@ static func _material_of(r: Resource) -> Material:
 		(m as ShaderMaterial).shader = r
 	_held.append(m)
 	return m
+
+
+## Keeps the shader of `m`, and with it every pipeline made for it, without its textures.
+static func hold(m: Material) -> void:
+	var key: String = ""
+	if m is ShaderMaterial and (m as ShaderMaterial).shader != null:
+		key = str((m as ShaderMaterial).shader.get_rid().get_id())
+		if not _kept.has(key):
+			_held.append((m as ShaderMaterial).shader)
+	elif m is BaseMaterial3D:
+		var kind: Dictionary = settings_of(m)
+		key = JSON.stringify(kind, "", true)
+		if not _kept.has(key):
+			_held.append(_start(kind))
+	_kept[key] = true
+
+
+static var _kept: Dictionary = {}  # what hold() has: a shader's id or a material's settings
 
 
 static func _unpack() -> void:

@@ -280,7 +280,7 @@ func _go(p: Patch, target: Vector3, stop_dist: float = 0.3) -> float:
 
 ## Walks at a far base: no nearer for four seconds means a wall in between (Slagback's terraces), so
 ## look round for the way as on the walk to the second base. ZERO while the straight line will do.
-const FAR_TASKS: Array[String] = ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower"]
+const FAR_TASKS: Array[String] = ["far_walk", "far_build", "far_robot", "far_job", "outpost", "landmark", "tower", "wend_repair"]
 var _round_path: Array[Vector3] = []
 var _round_to: Vector3 = Vector3.ZERO
 var _round_best: float = INF
@@ -869,8 +869,6 @@ func _pace_bought(id: String, lv: int) -> void:
 			_mark("lift_%d_s" % lv)
 			_skip_hex.clear()  # heavy pieces are fair game now
 			_ignore_piece.clear()
-		"signal_finder":
-			_mark("signal_finder_s")
 		"hover_jets":  # [v4bots]
 			_mark("hover_jets_s")
 		"auto_compactor":
@@ -1257,11 +1255,7 @@ var _card_seen: String = ""
 
 
 ## [v6pace] The pacing log: one `[card]` line each time the objective card moves to a new step.
-func _log_card() -> void:
-	var ob: Objectives = world.get("objectives") as Objectives
-	if ob == null:
-		return
-	var d: Dictionary = ob.current()
+func _log_card(d: Dictionary) -> void:
 	var id: String = str(d.get("id", ""))
 	if id == _card_seen or id == "":
 		return
@@ -1319,6 +1313,35 @@ func _side_stop(ob: Objectives, os_: OrbitSites) -> int:
 	return -1
 
 
+## Follow the west-bank beam around the river. Its next waypoint need not be
+## the controls, so only press where the player would get the repair prompt.
+func _repair_wend(p: Patch, os_: OrbitSites, card: Dictionary) -> bool:
+	if not Bellford.crossing_due() or Bellford.bridge_fixed():
+		return false
+	var town := Bellford.inst
+	if town.so != os_.so or town.so.w != world or not town._registered or not town._can_repair():
+		return false  # short of Parts: leave the normal gathering round in charge
+	var anchor := town.bridge.repair_anchor
+	if not is_instance_valid(anchor) or not anchor.is_inside_tree():
+		return false
+	if p._cubing > 0.0 or p.cine_hold:
+		return true
+	_set_task("wend_repair")
+	_focus_hex = -1
+	_target_piece = -1
+	if Bellford.at_repair_controls(p):
+		_escape_t = 0.0
+		if _cooldown <= 0.0:
+			_interact = true
+			_cooldown = 1.0
+		return true
+	var target: Variant = town.crossing_target(card, p.global_position).get("pos")
+	if not target is Vector3:
+		return false
+	_trail_go(p, os_, target, 0.4)
+	return true
+
+
 ## [v6pace] The arc's steps past the base levels, as the card asks for them: the rocket hop to a
 ## second hub (and back: the bot's yard is the start hub), the planet's drive, the launch onward.
 ## Returns true while the bot should stand still (in flight, or looking round the far hub).
@@ -1326,7 +1349,7 @@ func _arc(p: Patch) -> bool:
 	var os_: OrbitSites = OrbitSites.of(world)
 	if os_ == null or os_.sm == null or _exit_done:
 		return _exit_done
-	if os_.hop.flying or bool(world.get("launching")):
+	if os_.hop.flying or world.get("launching") == true:
 		return true
 	if not _far_picked_up and os_.purpose != null:  # a save made at a far base: carry on with that base
 		_far_wait += _dt
@@ -1339,6 +1362,9 @@ func _arc(p: Patch) -> bool:
 			print("[arc] %.1f min  carries on at site %d" % [_now() / 60.0, here])
 	var ob: Objectives = world.get("objectives") as Objectives
 	var d: Dictionary = ob.current() if ob else {}
+	if _hop_state == 0 and d.get("id") == "wend_repair":
+		_bench_trip = false
+		return _repair_wend(p, os_, d)
 	if _hop_state == 0 and _do_job(p, os_, d):
 		return true
 	match _hop_state:
@@ -1695,7 +1721,9 @@ func _arc(p: Patch) -> bool:
 
 
 func _manage(p: Patch) -> void:
-	_log_card()
+	var ob := world.get("objectives") as Objectives
+	var card: Dictionary = ob.current() if ob else {}
+	_log_card(card)
 	_paint_zones()
 	_campaign(p)
 	if world.get("hub") != null and int(world.hub.level) != _hub_level_seen:
@@ -1705,6 +1733,9 @@ func _manage(p: Patch) -> void:
 		_event("base", {"level": _hub_level_seen})
 	if Homeward.beat_done(StoryArc.exit_beat(0)):  # [v7play] --stop-at=exit_beat_s: just after the exit beat
 		_mark("exit_beat_s")
+	# The base can spend the last Parts on an upgrade before the walk starts.
+	if card.get("id") == "wend_repair":
+		return
 	var want: Dictionary = _shopping_list()
 	if not _at_base(p):
 		# Head back when something worth the walk is affordable.
@@ -1720,7 +1751,7 @@ func _manage(p: Patch) -> void:
 
 ## [beat] The whole-game layer: frontier chores and rocket trips (tools/autoplay_campaign.gd).
 func _campaign(_p: Patch) -> void:
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return
 	var kid: String = AutoplayCampaign.frontier_kid(world)
 	if kid != "":
@@ -1853,6 +1884,8 @@ func _card_trip() -> bool:
 func _card_at_home() -> bool:
 	match _card_type():
 		"robot":
+			if _card_key() == "any":  # any robot will do: the Bay's own choice of a machine comes from the crew round
+				return not _home_order().is_empty()
 			return not _home_order().is_empty() or (world.fleet != null and world.fleet.build_block_reason(_card_key()) == "")
 		"build":
 			return _card_trip()
@@ -1885,7 +1918,7 @@ func _release_ready() -> void:
 
 ## The last planet's Museum: once it costs ten minutes' income or less, a person who wants it buys nothing else.
 func _saving_for_museum() -> bool:
-	if not DevHooks.has("whole-game") or Homeward.current_planet() != Homeward.planets().size() - 1 or not Museum.unlocked() or Museum.built():
+	if not DevHooks.has("whole-game") or DevHooks.has("whole-game-minutes") or Homeward.current_planet() != Homeward.planets().size() - 1 or not Museum.unlocked() or Museum.built():
 		return false
 	var short: float = float(Museum.cost().get("cubes", 0.0)) - GameState.get_currency("cubes").to_float()
 	return short <= GameState.income_rate() * 600.0
@@ -2237,7 +2270,8 @@ func _do_job(p: Patch, os_: OrbitSites, d: Dictionary) -> bool:
 			return true
 		if _job_hex_t - _dt < JOB_HEX_S:
 			print("[bot] %.1f min  gave up on hex %d of the job after %.0f s (clean %.2f)" % [_now() / 60.0, hex, JOB_HEX_S, world.field.removed_fraction(hex)])
-			job.call("skip_hex", d)
+			if job.has_method("skip_hex"):
+				job.call("skip_hex", d)
 	if job.has_method("trail_play") and bool(job.call("trail_play", d, _dt)):  # at the controls of one of Anvil's machines
 		_set_task("trail")
 		return true
@@ -2691,7 +2725,7 @@ func _goal_research() -> String:
 
 
 const CLEANING_UPGRADES: Array[String] = ["compartment_size", "scoop_width", "carry_stack", "compactor_pressure", "scoop_speed",
-	"auto_compactor", "magnet_arm", "detector_range", "belt_speed", "baler_speed", "recycler_yield", "laser_reach", "multi_lock"]
+	"auto_compactor", "magnet_arm", "belt_speed", "baler_speed", "recycler_yield", "laser_reach", "multi_lock"]
 
 
 func _useful_upgrade(id: String) -> bool:

@@ -32,6 +32,8 @@ var keep_r: float = 24.0   # no furniture this close to the yard centre (its mac
 var goal_r: float = 40.0   # no wrecks this close (the first hexes)
 var state: String = "broken"
 var obstacles: Array[Vector2] = []  # lamps, hydrants, boxes CityView put on the sidewalks
+var lights: Array[Dictionary] = []  # traffic lights {xf: the pole, -z over the junction, heads} (planet/bellford/street_wakes.gd)
+var benches: Array[Transform3D] = []  # the whole ones, +z to the road
 var bollards: Array[Vector2] = []  # regrowth only, to preserve seeded parking and furniture
 var prop_rects: Array[Rect2] = []   # junk keep-out (site-local)
 var counts: Dictionary = {}
@@ -78,6 +80,7 @@ func set_state(st: String) -> void:
 	for mi: MeshInstance3D in _meshes:
 		if is_instance_valid(mi) and not mi.has_meta("wreck"):
 			KitMat.apply(mi, state, false)
+			KitMat.open_up(mi)
 	for slats: MultiMesh in _slats.values():
 		slats.mesh.surface_set_material(0, KitMat.for_key("paint", state, false))
 
@@ -336,6 +339,8 @@ func _bench(p: Vector2, o: Vector2, reserve_only: bool = false) -> void:
 		b.box("paint:#2c2e31", Vector3(0.05, 0.45, 0.45), xf * KitMesh.xf(Vector3(sx, 0.225, -0.08)), 0.01)
 		b.box("paint:#2c2e31", Vector3(0.05, 0.42, 0.05), xf * KitMesh.xf(Vector3(sx, 0.62, -0.3), Vector3(-12, 0, 0)), 0.01)
 	_collide(xf, Vector3(1.8, 0.85, 0.5))
+	if not broken:
+		benches.append(xf)
 	_count("benches")
 
 
@@ -596,6 +601,7 @@ func _traffic_light(p: Vector2, ic: Vector2) -> void:
 	b.box("paint:#474b50", Vector3(0.16, 0.16, 0.21), xf * KitMesh.xf(joint), 0.02)
 	b.box("paint:#474b50", Vector3(0.19, 0.09, 0.21), hanging.translated_local(Vector3.UP * 0.49), 0.015)
 	b.rod("paint:#2c2e31", xf * Vector3(0, 3.79, 0), xf * Vector3(0, 4.44, -1.15), 0.04, 8)
+	lights.append({"xf": xf, "heads": [hanging, lower]})
 	for hx: Transform3D in [hanging, lower]:
 		b.box("paint:#2a2c30", Vector3(0.36, 0.95, 0.3), hx, 0.03)
 		var lens: Array[String] = ["trim:red", "trim:#ffb020", "trim:green"]
@@ -1048,6 +1054,8 @@ func _flush() -> void:
 			mi.name = ("Furniture_%d_%d" if pass_i == 0 else "Boats_%d_%d") % [c.x, c.y]
 			mi.mesh = b.commit()
 			KitMat.apply(mi, "broken" if pass_i == 1 else state, false)
+			if pass_i == 0:
+				KitMat.open_up(mi)  # a signal post at a corner stood right in front of Lumi
 			mi.visibility_range_end = 230.0 if pass_i == 0 else 330.0
 			mi.visibility_range_end_margin = 20.0
 			if pass_i == 0:

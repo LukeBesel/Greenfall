@@ -1,0 +1,18 @@
+{
+ "Level %d! The workbench can take these further: %s": {
+  "de": "Stufe %d! Die Werkbank kann jetzt mehr aus dir herausholen: %s",
+  "es": "¡Nivel %d! El banco de trabajo ya puede mejorar más: %s",
+  "fr": "Niveau %d ! L'établi peut maintenant pousser plus loin : %s",
+  "ja": "レベル%d！作業台でさらに強化できるよ：%s",
+  "pt_BR": "Nível %d! A bancada já pode melhorar mais: %s",
+  "zh_CN": "等级 %d！工作台现在可以继续升级：%s"
+ },
+ "Needs level %d": {
+  "de": "Benötigt Stufe %d",
+  "es": "Necesita el nivel %d",
+  "fr": "Niveau %d requis",
+  "ja": "レベル%dが必要",
+  "pt_BR": "Requer nível %d",
+  "zh_CN": "需要等级 %d"
+ }
+}

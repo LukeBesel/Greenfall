@@ -101,8 +101,12 @@ func patch_ground(up: Vector3) -> Variant:
 
 
 ## No trash and no props are laid on this ground. `half`: metres to each side of xf's middle. From plan() only.
+## Trash round the depot is laid before the land is planned: what lies there already moves off.
 func keep_free(key: String, xf: Transform3D, half: Vector2) -> void:
 	all.land.keep_out.add_world("ochre_moment_%s_%s" % [id, key], [[xf, Rect2(-half, half * 2.0)]], true)
+	var sites: OrbitSites = OrbitSites.of(all.world)
+	if sites != null and sites.sm != null:
+		sites.sweep_ground(xf.origin, half.length() + 12.0)
 
 
 # --- Tools: what the save keeps --------------------------------------------------------------------

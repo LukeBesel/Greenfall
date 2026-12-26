@@ -109,3 +109,69 @@ func test_what_stands_by_the_pod_is_ready_before_play() -> void:
 	for shader: String in ["fauna_fur", "fauna_eye"]:
 		assert_true(first.any(func(k: String) -> bool: return k.ends_with(shader + ".gdshader")), shader)
 	assert_true(first.has(JSON.stringify({"emission_enabled": true, "transparency": 1}, "", true)), "the ferry's things")
+
+
+## A shader the film at 100% makes by itself holds its first picture back behind a black screen (half a
+## minute on the third MacBook, Ochre).
+func test_every_film_at_the_end_has_its_shaders_made_before_it() -> void:
+	var where: Dictionary = {"ochre": ["res://story/finish/", "ochre_finish_"], "tidewell": ["res://planet/planets/tidewell/", "finish_"],
+		"rime": ["res://planet/planets/rime/", "rime_finish_"], "anvil": ["res://planet/planets/anvil/", "finish_"],
+		"verdance": ["res://story/finish/", "verdance_finish_"]}
+	var shared: Array = ShaderPreheat._listed("") + ShaderPreheat._listed("later_")
+	for id: String in where:
+		var ready: Array = shared + PlanetFiles.read(id, "preload.json").get("shaders", []) + ShaderPreheat._of_film(id)
+		var n: int = 0
+		for f: String in DirAccess.get_files_at(where[id][0]):
+			if f.begins_with(where[id][1]) and f.ends_with(".gdshader"):
+				n += 1
+				assert_true(ready.has(where[id][0] + f), "%s: %s" % [id, f])
+		assert_gt(n, 2, id)
+
+
+## The first sea turtle stopped a boat race for 5.7 s (third MacBook, 25 Dec 2026).
+func test_what_a_planet_shows_later_is_made_in_play() -> void:
+	for id: String in ["ochre", "tidewell", "rime", "anvil"]:
+		var own: Dictionary = PlanetFiles.read(id, "preload.json")
+		var later: Array = own.get("later_shaders", [])
+		for f: Variant in later:  # a shader's file, or a plain material's settings
+			assert_true(f is Dictionary or ResourceLoader.exists(f), str(f))
+			assert_does_not_have(own.get("shaders", []) as Array, f, "not behind the loading screen as well")
+		for key: String in own.get("later_layouts", {}):
+			assert_has(later, key)
+			for text: String in own["later_layouts"][key]:
+				assert_eq("%x" % (ShaderPreheat.box_of(text.hex_to_int()).surface_get_format(0) & 0x7ffffffff), text, key)
+	assert_has(PlanetFiles.read("tidewell", "preload.json")["later_shaders"] as Array, "res://art/shaders/fauna_sea.gdshader")
+
+
+func test_a_first_visit_is_said_in_the_line_that_changes_anyway() -> void:
+	var was: Array = [ShaderPreheat.first_time, ShaderPreheat.first_visit, TranslationServer.get_locale()]
+	ShaderPreheat.first_time = false
+	ShaderPreheat.first_visit = false
+	var plain: String = Loader._status_text(1)
+	ShaderPreheat.first_visit = true
+	assert_string_contains(Loader._status_text(1), "First visit")
+	assert_false(Loader._status_text(2).contains("First visit"))
+	var face: Font = UITheme.face("cond", 3)
+	for locale: String in ["en", "de", "es", "fr", "ja", "pt_BR", "zh_CN"]:
+		TranslationServer.set_locale(locale)
+		var line: String = Loader.status_line(Loader._status_text(1), 0.99, false).to_upper()
+		assert_eq(Loader.flight_text_size(face, line, 16.0, 1280.0 * (Loader.Flight.CAPTION_END - 0.09)), 16, "%s keeps its size: %s" % [locale, line])
+		assert_eq(Loader.flight_text_size(face, line, 15.0, minf(Loader.BAR_W, 1170.0)), 15, "%s on the plain screen: %s" % [locale, line])
+	TranslationServer.set_locale(was[2])
+	ShaderPreheat.first_time = true  # the first start of all has its own words already
+	assert_eq(Loader._status_text(1), plain)
+	var to: String = Loader.flight_destination
+	Loader.flight_destination = "Anvil"  # but a flight in that same session is a first visit all the same
+	assert_string_contains(Loader._status_text(1), "First visit")
+	Loader.flight_destination = to
+	ShaderPreheat.first_time = was[0]
+	ShaderPreheat.first_visit = was[1]
+
+
+## The animals' own mesh format is made ready in the background: with the plain box alone the first animals to
+## come into view held the picture for 0.75 s once (third MacBook, 25 Dec 2026).
+func test_the_animals_mesh_format_is_ready_before_they_come() -> void:
+	var ready: Array = ShaderPreheat._layouts("later_layouts").get("res://art/shaders/fauna.gdshader", [])
+	for id: String in ["rabbit", "gull_fly", "deer", "duck"]:
+		var format: int = int(RenderingServer.mesh_get_surface(FaunaModels.mesh(id).get_rid(), 0)["format"]) & 0xffffffff
+		assert_has(ready, "%x" % format, id)

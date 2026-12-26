@@ -1,0 +1,87 @@
+{
+	"_doc": "Town evenings (story/town_evenings.gd): when a Verdance town's land is all clean its crew waits by the landmark with a small party, once per town; at half clean a washing line goes up by the pad. towns: by hub id (data/planets.json). layout: arc | queue | ring. table: what stands on the crate table, extra: the town's own prop, hats: what the robots wear, line: what hangs on the washing line, gnome: which gnome came (0-4). dusk: what moves above the bunting when the crew gathers. juno, half, caption, prompt are shown. docs/ADJUSTING.md, 'Town evenings'.",
+	"half_at": 0.5,
+	"cubes": 300,
+	"robots": [4, 5, 6, 6],
+	"dance_s": 10.0,
+	"see_m": 70.0,
+	"use_m": 4.2,
+	"music_db": -7.0,
+	"flags": ["#c9503f", "#e3b04b", "#f1e6cf", "#5f8f5b", "#4f86a6"],
+	"towns": {
+		"landing_yard": {
+			"layout": "arc", "table": "battery_cake", "extra": "banner", "hats": "cone", "line": "sock", "gnome": 0,
+			"prompt": "E   Join the party",
+			"juno": "They hung the welcome sign themselves. Nobody tell them.",
+			"half": "Half of Landing Yard is clean, and somebody did the washing. It's one sock.",
+			"caption": "Landing Yard. The sign is fine."
+		},
+		"garden_row": {
+			"dusk": "frames",
+			"layout": "arc", "table": "turnip", "extra": "", "hats": "flower", "line": "glove", "gnome": 1,
+			"prompt": "E   Join the party",
+			"juno": "The turnip won first prize. It was the only one that entered.",
+			"half": "Half of Garden Row is clean. The gardening gloves are out to dry.",
+			"caption": "Garden Row. First prize, turnip."
+		},
+		"gantry_works": {
+			"layout": "arc", "table": "cupcake", "extra": "hoist", "hats": "cone", "line": "overalls", "gnome": 2,
+			"prompt": "E   Join the party",
+			"juno": "One cupcake, one crane, six safety checks.",
+			"half": "Overalls on the line at Gantry Works. Nobody here has legs.",
+			"caption": "Gantry Works. The cupcake landed safely."
+		},
+		"signal_heights": {
+			"layout": "ring", "table": "bolts", "extra": "radio", "hats": "", "line": "scarf", "gnome": 3,
+			"prompt": "E   Listen in",
+			"juno": "One radio for everybody. They like the bit between the songs.",
+			"half": "That scarf is a signal. It says half done. Or it says soup.",
+			"caption": "Signal Heights. Shh."
+		},
+		"fairground": {
+			"layout": "arc", "table": "bolts", "extra": "ducks", "hats": "cone", "line": "towel", "gnome": 4,
+			"prompt": "E   Join the party",
+			"juno": "Everybody won a duck. The ducks won too.",
+			"half": "Half the Fairground is clean. The striped towel is half of a tent.",
+			"caption": "Fairground. Everyone's a winner."
+		},
+		"stack_works": {
+			"dusk": "shutters",
+			"layout": "arc", "table": "bale_cake", "extra": "", "hats": "cone", "line": "vest", "gnome": 0,
+			"prompt": "E   Join the party",
+			"juno": "The cake is a bale with a candle. They saved you the corner.",
+			"half": "White washing at Stack Works, and it stayed white. That's new.",
+			"caption": "Stack Works. Nobody finished their slice."
+		},
+		"bus_depot": {
+			"layout": "queue", "table": "bolts", "extra": "bus_stop", "hats": "", "line": "timetable", "gnome": 1,
+			"prompt": "E   Join the queue",
+			"juno": "There is no bus. Please don't tell them, they're having a lovely time.",
+			"half": "Half the depot is clean. They washed the timetable. It's still wrong.",
+			"caption": "Bus Depot. Next one's ours."
+		},
+		"crane_court": {
+			"layout": "arc", "table": "tower_cake", "extra": "", "hats": "helmet", "line": "sock", "gnome": 2,
+			"prompt": "E   Join the party",
+			"juno": "They kept adding floors to the cake. Stand on this side of it.",
+			"half": "Crane Court is half clean. The other sock is still up the crane.",
+			"caption": "Crane Court. Cake, nine floors."
+		},
+		"tank_hill": {
+			"dusk": "gauge",
+			"layout": "arc", "table": "glasses", "extra": "", "hats": "cone", "line": "towel", "gnome": 3,
+			"prompt": "E   Taste the water",
+			"juno": "It's a tasting. All five are water. The third one is their favourite.",
+			"half": "Tank Hill is half clean and very well rinsed.",
+			"caption": "Tank Hill. A good year for water."
+		},
+		"lake_light": {
+			"dusk": "ferry",
+			"layout": "arc", "table": "buoy_cake", "extra": "", "hats": "lifebuoy", "line": "trunks", "gnome": 4,
+			"prompt": "E   Join the party",
+			"juno": "Nobody here can swim, so everybody came prepared.",
+			"half": "Swimming trunks on the line at Lake Light. I haven't asked whose.",
+			"caption": "Lake Light. No one got wet."
+		}
+	}
+}

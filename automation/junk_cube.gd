@@ -21,10 +21,13 @@ var claimed: bool = false:  # being sucked into a depot
 	set(v):
 		claimed = v
 		_stir()
+		if v:
+			_wake_touching()
 ## [orbit] Radius of the round planet the cubes live on (0 = a flat district). Gravity there is
 ## radial (a point-gravity Area3D set up by the planet scene).
 static var planet_radius: float = 0.0
 
+var odd: OddBales  # what is odd about it (story/odd_bales.gd), or null; only looks and sounds
 var _visual: MeshInstance3D
 var _mat: ShaderMaterial
 var _shape: CollisionShape3D
@@ -44,7 +47,7 @@ static func create(p_value: BigNum, p_info: Dictionary) -> JunkCube:
 	return c
 
 
-static func pressed_material(contents: Dictionary, pattern: float) -> ShaderMaterial:
+static func pressed_material(contents: Dictionary, pattern: float = -1.0) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://art/shaders/cube.gdshader")
 	var cols: Array = contents.get("colors", [])
@@ -68,6 +71,13 @@ static func pressed_material(contents: Dictionary, pattern: float) -> ShaderMate
 	mat.set_shader_parameter("perfect", 1.0 if contents.get("perfect", false) else 0.0)
 	if jt.has("flecks"):
 		mat.set_shader_parameter("fleck", Color.html(str(jt["flecks"])))
+	if pattern < 0.0:
+		# The same grain on the ground and on a fork. Use the same precision
+		# as saved_info(), including when the colours were mixed by Lumi.
+		var palette := dom
+		for tint: Color in cols:
+			palette += tint.to_html()
+		pattern = float(palette.hash() % 10000) * 0.01
 	mat.set_shader_parameter("seed", pattern)
 	mat.set_shader_parameter("detail_nrm", AssetLib.tex("rubble", "nor_gl"))
 	return mat
@@ -100,7 +110,7 @@ func _ready() -> void:
 		_mesh = bale_mesh()  # [world2] chunky pressed block (was a smooth rounded box)
 	_visual = MeshInstance3D.new()
 	_visual.mesh = _mesh
-	_mat = pressed_material(info, randf() * 100.0)
+	_mat = pressed_material(info)
 	_visual.material_override = _mat
 	_visual.scale = Vector3.ONE * size
 	if info.get("lumpy", false):
@@ -128,6 +138,8 @@ func _ready() -> void:
 		if not sleeping:
 			_stir())
 	_spawn_time = Time.get_ticks_msec() / 1000.0
+	if info.has("odd"):
+		OddBales.dress(self)
 
 
 func _physics_process(delta: float) -> void:
@@ -257,23 +269,26 @@ func _park_tick() -> void:
 
 func _park(keep_place: bool) -> void:
 	parked = true
+	var flying: bool = linear_velocity.length() > 1.5
 	freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 	freeze = true
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	if not keep_place:
-		seat()
+		seat(flying)
 
 
 ## Puts a bale that is under the ground, or falling with nothing under it, on the ground at its own
 ## latitude and longitude. One that rests on something (a stack, a slab) is left as it lies.
-func seat() -> void:
+## `flying`: it was on its way through the air when it was put to sleep (a ship taking off had knocked
+## it up): it hung there until somebody came back.
+func seat(flying: bool = false) -> void:
 	if not ground_fn.is_valid():
 		return
 	var up: Vector3 = global_position.normalized()
 	var g: Vector3 = ground_fn.call(up)
 	var h: float = global_position.length() - g.length()
-	if h < size * 0.4 or (h > size * 0.6 and linear_velocity.dot(up) < -1.5):
+	if h < size * 0.4 or (h > size * 0.6 and (flying or linear_velocity.dot(up) < -1.5)):
 		global_position = g + up * size * 0.55
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
@@ -345,7 +360,7 @@ static func free_spot(space: PhysicsDirectSpaceState3D, from: Vector3, fwd: Vect
 
 ## Unit block. Keep the folds in face space so the contents stay put as
 ## the bale turns or squashes. The eight steps land on all three straps.
-static func bale_mesh() -> ArrayMesh:
+static func bale_mesh(corner: float = 0.056) -> ArrayMesh:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	const N := 8
@@ -360,7 +375,7 @@ static func bale_mesh() -> ArrayMesh:
 				var p := normal * 0.5 + u * (uv.x - 0.5) + v * (uv.y - 0.5)
 				st.set_uv(uv)
 				st.set_uv2(Vector2(face, 0))
-				st.add_vertex(_bale_point(p))
+				st.add_vertex(_bale_point(p, corner))
 				if i > 0 and j > 0:
 					var c := face * (N + 1) * (N + 1) + j * (N + 1) + i
 					for idx: int in [c - N - 2, c - N - 1, c, c - N - 2, c, c - 1]:
@@ -370,14 +385,14 @@ static func bale_mesh() -> ArrayMesh:
 	return st.commit()
 
 
-static func _bale_point(p: Vector3) -> Vector3:
+static func _bale_point(p: Vector3, corner: float = 0.056) -> Vector3:
 	# Slightly crushed corners, compressed directly below the bands.
-	var core := p.clampf(-0.444, 0.444)
+	var core := p.clampf(corner - 0.5, 0.5 - corner)
 	var roll := (p - core).normalized()
 	var free := smoothstep(0.0, 0.1, minf(absf(absf(p.x) - 0.25), absf(p.z)))
 	var dent := fposmod(sin(p.dot(Vector3(12.9898, 78.233, 37.719))) * 43758.5453, 1.0)
 	var relief := (0.003 + 0.016 * (dent - 0.22)) * free if p.y > -0.499 else 0.0
-	return core + roll * (0.056 + relief)
+	return core + roll * (corner + relief)
 
 
 ## Each galvanised band folds over the compressed corners. A narrow worn
@@ -435,9 +450,29 @@ func set_carried(on: bool) -> void:
 	freeze = on
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	_shape.disabled = on
-	if not on:
+	if on:
+		_wake_touching()
+	else:
 		sleeping = false
 		_unstick_frames = 2  # [world2] put down inside a slab or a heap: lift it out
+	if odd:
+		odd.handled(on)
+
+
+## This bale is being taken away: the ones asleep on it wake and fall. The physics engine leaves them
+## hanging in the air, and E takes the lowest bale of a stack first. Only those that lie higher: the
+## ones beside it, in a big heap of bales, have nothing to fall from.
+func _wake_touching() -> void:
+	if not is_inside_tree():
+		return
+	var up: Vector3 = global_position.normalized() if planet_radius > 0.0 else Vector3.UP
+	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
+		var c := n as JunkCube
+		if c != null and c != self and c.sleeping and not c.freeze \
+				and c.global_position.distance_to(global_position) < size + c.size \
+				and (c.global_position - global_position).dot(up) > size * 0.25:
+			c.sleeping = false
+			c._stir()
 
 
 func to_dict() -> Dictionary:
@@ -459,11 +494,14 @@ static func saved_info(source: Dictionary) -> Dictionary:
 	var cols: Array = []
 	for c: Color in source.get("colors", []):
 		cols.append(c.to_html())
-	return {
+	var out: Dictionary = {
 		"pure": source.get("pure", false), "perfect": source.get("perfect", false),
 		"lumpy": source.get("lumpy", false), "fill": source.get("fill", 1.0), "colors": cols,
 		"dominant": str(source.get("dominant", "")), "volume": float(source.get("volume", 0.0)),
 	}
+	if source.has("odd"):  # a few of Lumi's own (story/odd_bales.gd)
+		out["odd"] = str(source["odd"])
+	return out
 
 
 static func restored_info(d: Dictionary) -> Dictionary:
@@ -478,6 +516,8 @@ static func restored_info(d: Dictionary) -> Dictionary:
 	# Only when saved: pre-fix saves fall back to fill * 12 in the recycler (0.0 would pay nothing).
 	if d.has("volume") and float(d["volume"]) > 0.0:
 		info_d["volume"] = float(d["volume"])
+	if d.has("odd"):
+		info_d["odd"] = str(d["odd"])
 	return info_d
 
 

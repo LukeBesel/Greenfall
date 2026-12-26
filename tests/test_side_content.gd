@@ -110,8 +110,8 @@ func test_no_skimmer_is_asked_for_once_the_planet_is_clean() -> void:
 
 
 func test_the_list_fits_steam_and_old_saves_keep_what_they_earned() -> void:
-	var shown: Array = Achievements.shown_defs()
-	assert_lte(shown.size(), 100, "Steam's limit for a new game")
+	var sent: Array = Achievements.shown_defs().filter(Achievements.on_steam)
+	assert_lte(sent.size(), 100, "Steam's limit for a new game")
 	var was: int = Achievements.unlocked_count()
 	GameState.flags["achievements"] = {"biome_1": 5.0, "hub_2": 6.0}
 	assert_true(Achievements.is_unlocked("biome_1"), "a retired one stays in the save")
@@ -140,7 +140,7 @@ func test_rats_come_out_at_night_in_a_clean_town() -> void:
 func test_anvil_has_its_own_animals() -> void:
 	var tags: Array = FaunaRules.planet_regions("anvil", 0)
 	var ids: Array = FaunaRules.defs().filter(func(d: Dictionary) -> bool: return FaunaRules.in_region(d, tags)).map(func(d: Dictionary) -> String: return str(d["id"]))
-	assert_eq(ids, ["pigeon", "lizard"])
+	assert_eq(ids, ["pigeon", "lizard", "jackdaw", "lantern_moth", "works_bat", "slag_toad", "anvil_hare", "kestrel", "anvil_goat"])
 
 
 func test_the_ark_bridge_offers_no_new_world_yet() -> void:

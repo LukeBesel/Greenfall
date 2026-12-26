@@ -495,11 +495,12 @@ func _process(delta: float) -> void:
 	_t += delta
 	# One slow breath for the light and the glass: never a flash.
 	var k: float = 0.72 + 0.2 * sin(_t * 1.3) * sin(_t * 0.47 + 1.0) + 0.08 * sin(_t * 3.1)
-	if Settings.reduced_motion:
+	var calm: bool = Settings.calm_light()
+	if calm:
 		k = 0.75
 	_light.light_energy = 1.5 * k
 	_snow.emission_energy_multiplier = 1.7 * k
-	var frame: int = int(_t * (4.0 if Settings.reduced_motion else 18.0))
+	var frame: int = int(_t * (4.0 if calm else 18.0))
 	_snow.uv1_offset = Vector3(fposmod(frame * 0.377, 1.0), fposmod(frame * 0.619, 1.0), 0)
 	_take_warm()
 

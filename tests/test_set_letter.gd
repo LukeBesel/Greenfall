@@ -19,6 +19,9 @@ func before_all() -> void:
 	for k: String in ["fresh", "orbit", "no-intro"]:
 		DevHooks.args[k] = "1"
 	GameState.new_game()
+	# These map and travel cases start after WREN's opening instructions.
+	# test_letter_over_line.gd covers both directions while a line is due.
+	GameState.flags["onboard_brief"] = true
 	_world = (load("res://scenes/slice.tscn") as PackedScene).instantiate()
 	add_child(_world)
 	var t0: int = Time.get_ticks_msec()
@@ -80,6 +83,7 @@ func after_each() -> void:
 
 
 func test_the_letter_opens_in_play() -> void:
+	assert_true(bool(GameState.flags.get("onboard_brief", false)), "the briefing was already heard")
 	_treasures()._open_set_letter()
 	assert_true(await _until_open(8.0), "the letter opens")
 	assert_true(bool(GameState.flags.get(KEY, false)), "and is noted then")

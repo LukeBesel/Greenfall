@@ -33,6 +33,7 @@ const HINT_S: float = 90.0
 const AGAIN_MAX: int = 3
 const LAMPS: int = 5
 const NIGHT: float = 0.02              # the hour of the last scene
+const LOW_EXTRA: float = 0.45  # m
 const KINDS: Array[String] = ["block", "long", "long", "key"]
 
 var cfg: Dictionary = {}
@@ -127,8 +128,8 @@ func _dress(ice_: Ice, _name: String) -> void:
 	_ice = ice_
 	_put(Props.dress(RADIUS, 11), Vector2.ZERO)
 	_bell = _put(Props.bell(), BELL, PI * 0.5)
-	usable(_bell, 2.7, _bell_words, _ring, func() -> bool: return not _busy and (board_now() < 0 or (_playing() and not (state["undo"] as Array).is_empty())))
-	usable(_put(Props.sign_board(), SIGN, PI * 0.5), 2.5, tr("start this board again"), _again, func() -> bool: return _playing() and state["at"] != _b["start"])
+	usable(_bell, 2.7, _bell_words, _ring, _can_ring)
+	usable(_put(Props.sign_board(), SIGN, PI * 0.5), 2.5, tr("start this board again"), _again, _can_restart)
 	_crate = _put(_crate_node(), CRATE, -0.5)
 	usable(_crate, 2.6, tr("read the note"), _read_note, func() -> bool: return _note() >= 0 and not _busy)
 	_hand = Node3D.new()
@@ -181,6 +182,12 @@ func _solid(n: Node3D, body: PhysicsBody3D) -> PhysicsBody3D:
 		box.size = s[1]
 		shape.shape = box
 		shape.transform = s[0]
+		# The camera climbs over a block or a wall right behind Lumi (they hid him while he pushed). To it a
+		# block is a little taller than it is: past its edge only his head showed.
+		if box.size.y >= 1.0 and box.size.y < 1.5 and shape.position.y < 1.0:
+			YardArt.view_wall(n, box.size + Vector3(0, LOW_EXTRA, 0), shape.position + Vector3(0, LOW_EXTRA * 0.5, 0))
+		elif box.size.y >= 1.0 and maxf(box.size.x, box.size.z) >= 0.6:
+			shape.add_to_group(&"view_wall")
 		body.add_child(shape)
 	n.add_child(body)
 	return body
@@ -339,16 +346,28 @@ func _refresh() -> void:
 		var on: bool = int(bl["cell"]) >= 0 and not bool(bl["back"])
 		for s: Node in (bl["body"] as Node).get_children():
 			(s as CollisionShape3D).set_deferred("disabled", not on)
+	var set_down: int = 0
 	for k: int in _marks.size():
 		var full: bool = Rules.filled(_b, lies, _b["marks"][k])
+		set_down += int(full)
 		(_marks[k][0] as Node3D).visible = not full
 		(_marks[k][1] as Node3D).visible = full
+	_tell(set_down)
 	for c: int in _holes:
 		var full: bool = lies.has(-1 - c)
 		(_holes[c][0] as Node3D).visible = not full
 		(_holes[c][1] as Node3D).visible = full
 		for s: Node in (_holes[c][2] as Node).get_children():
 			(s as CollisionShape3D).set_deferred("disabled", full)
+
+
+## The card counts the marks that are covered now, and takes one back when its block is pushed on. Only
+## _finish() counts a board as full: the next one is laid after that.
+func _tell(set_down: int) -> void:
+	var n: int = state["board"]
+	if _busy or n != board_now():
+		return
+	GameState.stats[key_of(n)] = mini(set_down, (_b["marks"] as Array).size() - 1)
 
 
 static func _moves(bl: Dictionary) -> bool:
@@ -422,6 +441,7 @@ func _rests(i: int) -> void:
 	if int(bl["cell"]) < 0:
 		_snd("ice_stop", "thud", 0.7, -5.0)
 		var tw: Tween = node.create_tween()
+		bl["sink"] = tw
 		tw.tween_property(node, "position:y", -1.22, 0.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		tw.tween_callback(func() -> void: node.visible = false)
 		Vfx.burst("dust", node.global_position + node.global_basis.y * 0.3, Color(0.85, 0.93, 1.0, 0.6), 0.9)
@@ -510,9 +530,7 @@ func push(i: int, dir: int) -> void:
 		_nudge(i, dir)
 		return
 	var left: int = (_known[str(at)] as Array).size() if _known.get(str(at)) is Array else -1
-	(state["undo"] as Array).append(at.duplicate())
-	if (state["undo"] as Array).size() > UNDO_MAX:
-		(state["undo"] as Array).pop_front()
+	_remember_board()
 	at[i] = to
 	var helps: bool = left > 0 and _known.get(str(at)) is Array and (_known[str(at)] as Array).size() < left
 	_since = 0.0 if helps else minf(_since, HINT_S - 30.0)
@@ -536,24 +554,42 @@ func _nudge(i: int, dir: int) -> void:
 		tw.tween_property(ice_, "position", Vector3.ZERO, 0.16)
 
 
+## A restart is a move too. Keep the same limit when a save already has a long history.
+func _remember_board() -> void:
+	var undo: Array = state["undo"]
+	undo.append((state["at"] as Array).duplicate())
+	if undo.size() > UNDO_MAX:
+		state["undo"] = undo.slice(-UNDO_MAX)
+
+
+func _can_ring() -> bool:
+	return not _busy and (board_now() < 0 or (_playing() and not _any_moves() and not (state["undo"] as Array).is_empty()))
+
+
+func _can_restart() -> bool:
+	return _playing() and not _any_moves() and state["at"] != _b["start"]
+
+
 func _bell_words() -> String:
 	return tr("ring the camp bell") if board_now() < 0 else tr("take back the last push")
 
 
 func _ring() -> void:
+	if not _can_ring():
+		return
 	_sway()
 	_snd("camp_bell", "chime", 1.0 if board_now() < 0 else 1.12, -4.0)
 	if board_now() < 0:
 		count("rime_hall_bell", 1)
-	elif _playing() and not _any_moves() and not (state["undo"] as Array).is_empty():
+	else:
 		_back_to((state["undo"] as Array).pop_back())
 
 
 ## The blocks lie as when the board was laid. The bell can take this back too.
 func _again() -> void:
-	if not _playing() or _any_moves() or state["at"] == _b["start"]:
+	if not _can_restart():
 		return
-	(state["undo"] as Array).append((state["at"] as Array).duplicate())
+	_remember_board()
 	state["again"] = int(state["again"]) + 1
 	_snd("ice_push", "clank", 0.8, -7.0)
 	_back_to((_b["start"] as Array).duplicate())
@@ -566,6 +602,9 @@ func _back_to(at: Array) -> void:
 	for i: int in at.size():
 		var node: Node3D = _blocks[i]["node"]
 		if int(_blocks[i]["cell"]) < 0 and at[i] >= 0:
+			var sink: Tween = _blocks[i].get("sink") as Tween
+			if sink != null:
+				sink.kill()  # still going down: at its end it would hide the block that is back on the board
 			node.visible = true
 			node.position.y = 0.0
 		if _blocks[i]["cell"] != at[i]:
@@ -848,6 +887,7 @@ func _feast() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
@@ -890,6 +930,7 @@ func _feast() -> void:
 	for m: ShaderMaterial in curtains:
 		(m.get_meta("node") as Node).queue_free()
 	await film.end()
+	await StoryScene.screen_free(self, world)  # Esc twice, and the pause menu is up by now
 	_busy = false
 	_guest_book()
 
@@ -900,8 +941,7 @@ func _shot(cam: Camera3D, eye: Array, look: Array, seconds: float, fov: float) -
 	var go := func(k: float) -> void:
 		cam.look_at_from_position(_hall_at((eye[0] as Vector3).lerp(eye[1], k)), _hall_at((look[0] as Vector3).lerp(look[1], k)), up)
 	cam.fov = fov
-	go.call(0.0)
-	cam.create_tween().tween_method(go, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	Cine.camera_move(cam, go, seconds)
 
 
 ## Two curtains high behind the hall, dark until the film lights them.

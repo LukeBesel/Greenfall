@@ -1,0 +1,278 @@
+{
+  "words": {
+    "de": [
+      {
+        "id": "Nuts and Bolts Draughts",
+        "was": "Dame mit Schrauben und Muttern",
+        "now": "Dame mit Schrauben"
+      },
+      {
+        "id": "Shell from the Pit Wall",
+        "was": "Muschel aus der Grubenwand",
+        "now": "Muschel im Fels"
+      },
+      {
+        "id": "Sundial for Two Suns",
+        "was": "Sonnenuhr für zwei Sonnen",
+        "now": "Doppelsonnenuhr"
+      },
+      {
+        "id": "Engine's Hot Water Bottle",
+        "was": "Wärmflasche für den Motor",
+        "now": "Motorwärmflasche"
+      },
+      {
+        "id": "Peach Tin Windmill",
+        "was": "Windrad aus Pfirsichdosen",
+        "now": "Windrad aus Dosen"
+      },
+      {
+        "id": "Warmest Hands Cup",
+        "was": "Pokal der wärmsten Hände",
+        "now": "Warme-Hände-Pokal"
+      },
+      {
+        "id": "Boat for a Glass Sea",
+        "was": "Boot für ein Meer aus Glas",
+        "now": "Boot fürs Glasmeer"
+      },
+      {
+        "id": "Lizard's First Dish",
+        "was": "Erster Napf der Eidechse",
+        "now": "Erster Echsennapf"
+      },
+      {
+        "id": "Upside-Down Umbrella",
+        "was": "Verkehrter Regenschirm",
+        "now": "Schirm kopfüber"
+      },
+      {
+        "id": "Digger Driver's Cushion",
+        "was": "Sitzkissen vom Bagger",
+        "now": "Baggerfahrerkissen"
+      },
+      {
+        "id": "Pipe Toast Rack",
+        "was": "Toastständer aus Rohr",
+        "now": "Toasthalter am Rohr"
+      },
+      {
+        "id": "Sunbaked",
+        "was": "Sonnendurchglüht",
+        "now": "Sonnenglut"
+      },
+      {
+        "id": "For Whoever Comes Next",
+        "was": "Für alle, die nach uns kommen",
+        "now": "Für die Nächsten"
+      },
+      {
+        "id": "Off the Beaten Path",
+        "was": "Abseits ausgetretener Pfade",
+        "now": "Abseits der Wege"
+      },
+      {
+        "id": "A Friend in Old Town",
+        "was": "Eine Freundin in der Altstadt",
+        "now": "Freundin in der Altstadt"
+      },
+      {
+        "id": "Roundhouse End",
+        "was": "Endstation Lokschuppen",
+        "now": "Endhalt Lokschuppen"
+      },
+      {
+        "id": "Roundhouse End is the end of the line.",
+        "was": "Die Endstation Lokschuppen ist das Ende der Strecke.",
+        "now": "Am Endhalt Lokschuppen endet die Strecke."
+      },
+      {
+        "id": "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?",
+        "was": "An der Endstation Lokschuppen gibt's Frühstück zum Abendessen. Zwei Blecheier, zwei Schaufeln. Kochst du?",
+        "now": "Am Endhalt Lokschuppen gibt's Frühstück zum Abendessen. Zwei Blecheier, zwei Schaufeln. Kochst du?"
+      },
+      {
+        "id": "It stands in the shed past Roundhouse End. Follow the marker.",
+        "was": "Sie steht im Schuppen hinter Endstation Lokschuppen. Folge der Markierung.",
+        "now": "Sie steht im Schuppen hinter dem Endhalt Lokschuppen. Folge der Markierung."
+      },
+      {
+        "id": "An engine stoker, Roundhouse End",
+        "was": "Ein Lokheizer, Endstation Lokschuppen",
+        "now": "Ein Lokheizer, Endhalt Lokschuppen"
+      },
+      {
+        "id": "Under the trash at Roundhouse End.",
+        "was": "Unter dem Müll an der Endstation Lokschuppen.",
+        "now": "Unter dem Müll am Endhalt Lokschuppen."
+      },
+      {
+        "id": "Roundhouse End. The end of the line. Turn round and it's the start.",
+        "was": "Endstation Lokschuppen. Hier endet die Strecke. Dreh dich um, und sie fängt an.",
+        "now": "Endhalt Lokschuppen. Hier endet die Strecke. Dreh dich um, und sie fängt an."
+      }
+    ],
+    "fr": [
+      {
+        "id": "Adding Machine Roll",
+        "was": "Rouleau de machine à calculer",
+        "now": "Rouleau de calcul"
+      },
+      {
+        "id": "Ice Tongs in Sleeves",
+        "was": "Pince à glace habillée de laine",
+        "now": "Pince à glace en pull"
+      },
+      {
+        "id": "Boat for a Glass Sea",
+        "was": "Bateau pour une mer de verre",
+        "now": "Canot du verrier"
+      },
+      {
+        "id": "Peach Tin Windmill",
+        "was": "Éolienne en boîtes de pêches",
+        "now": "Éolienne en fer-blanc"
+      },
+      {
+        "id": "Nuts and Bolts Draughts",
+        "was": "Dames en écrous et boulons",
+        "now": "Dames en boulons"
+      },
+      {
+        "id": "Lizard's First Dish",
+        "was": "Première écuelle du lézard",
+        "now": "Écuelle du lézard"
+      },
+      {
+        "id": "Gran's Seed Tin",
+        "was": "Boîte de graines de Mamie",
+        "now": "Boîte de Mamie"
+      },
+      {
+        "id": "Warmest Hands Cup",
+        "was": "Coupe des mains chaudes",
+        "now": "Prix Mains chaudes"
+      },
+      {
+        "id": "Sundial for Two Suns",
+        "was": "Cadran pour deux soleils",
+        "now": "Cadran à deux soleils"
+      },
+      {
+        "id": "Dust Goggles",
+        "was": "Lunettes anti-poussière",
+        "now": "Lunettes de mineur"
+      },
+      {
+        "id": "Order Bell",
+        "was": "Sonnette de commande",
+        "now": "Cloche de cuisine"
+      },
+      {
+        "id": "Digger Driver's Cushion",
+        "was": "Coussin de l'excavatrice",
+        "now": "Coussin de cabine"
+      },
+      {
+        "id": "Rail Lantern",
+        "was": "Lanterne du bastingage",
+        "now": "Lanterne de bord"
+      },
+      {
+        "id": "Pocket Thermometer",
+        "was": "Thermomètre de poche",
+        "now": "Mini-thermomètre"
+      },
+      {
+        "id": "Rig in a Bottle",
+        "was": "Plateforme en bouteille",
+        "now": "Plateforme en fiole"
+      },
+      {
+        "id": "Breakfast Shovel",
+        "was": "Pelle du petit déjeuner",
+        "now": "Pelle du petit-déj"
+      },
+      {
+        "id": "Dune Caravan",
+        "was": "Caravane des dunes",
+        "now": "Caravane de sable"
+      },
+      {
+        "id": "Sprout Step",
+        "was": "Le pas de la pousse",
+        "now": "Pas de la pousse"
+      },
+      {
+        "id": "For Whoever Comes Next",
+        "was": "Pour ceux qui viendront après",
+        "now": "Pour les suivants"
+      },
+      {
+        "id": "Clear as Day",
+        "was": "Clair comme de l'eau de roche",
+        "now": "Clair comme le jour"
+      },
+      {
+        "id": "Everyone Got Home",
+        "was": "Tout le monde est bien rentré",
+        "now": "Tous bien rentrés"
+      },
+      {
+        "id": "Million-Cube Planet",
+        "was": "Planète à un million de cubes",
+        "now": "Planète millionnaire"
+      },
+      {
+        "id": "Postcards From Verdance",
+        "was": "Cartes postales de Verdance",
+        "now": "Cartes de Verdance"
+      },
+      {
+        "id": "A Friend in Old Town",
+        "was": "Une amie dans la Vieille Ville",
+        "now": "Une amie en Vieille Ville"
+      },
+      {
+        "id": "Ice Road Halt",
+        "was": "Halte de la Route de Glace",
+        "now": "Halte de la route gelée"
+      },
+      {
+        "id": "Old Haul Depot",
+        "was": "Vieux dépôt de transport",
+        "now": "Vieux dépôt de fret"
+      },
+      {
+        "id": "His dust goggles are under the trash at Spring Terraces.",
+        "was": "Ses lunettes anti-poussière sont sous les déchets, aux Terrasses de la source.",
+        "now": "Ses lunettes de mineur sont sous les déchets, aux Terrasses de la source."
+      },
+      {
+        "id": "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut.",
+        "was": "Halte de la Route de Glace. Réveille la Chenillette de la route. Il reste des pièces dans l'abri.",
+        "now": "Halte de la route gelée. Réveille la Chenillette de la route. Il reste des pièces dans l'abri."
+      },
+      {
+        "id": "A driver, Ice Road Halt",
+        "was": "Un chauffeur, Halte de la Route de Glace",
+        "now": "Un chauffeur, Halte de la route gelée"
+      },
+      {
+        "id": "Under the trash at Ice Road Halt.",
+        "was": "Sous les déchets à la Halte de la Route de Glace.",
+        "now": "Sous les déchets à la Halte de la route gelée."
+      },
+      {
+        "id": "Under the trash near Old Haul Depot.",
+        "was": "Sous les déchets près du Vieux dépôt de transport.",
+        "now": "Sous les déchets près du Vieux dépôt de fret."
+      },
+      {
+        "id": "Small flags mark the glass around Old Haul Depot.",
+        "was": "De petits drapeaux indiquent où trouver le verre autour du Vieux dépôt de transport.",
+        "now": "De petits drapeaux indiquent où trouver le verre autour du Vieux dépôt de fret."
+      }
+    ]
+  }
+}

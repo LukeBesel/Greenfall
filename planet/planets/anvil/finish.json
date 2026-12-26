@@ -1,0 +1,41 @@
+{
+ "_doc": "What stands in Anvil's finish film and when it moves (finish_scene.gd and its helpers finish_air.gd, finish_garden.gd, finish_sky.gd). Metres and film seconds. Places marked [ahead, side] are seen from the first and last shot's camera: metres straight ahead of it, metres to its right. The shots themselves and the sound cues are tables in finish_scene.gd.",
+ "stacks": {
+  "_doc": "[ahead, side, height, radius, the second its fire goes out]. The first `near` ones are full models with a gallery and a ladder, the rest one plain mesh. The furnace's own chimney goes first, at chimney_out.",
+  "near": 3,
+  "chimney_out": 17.0,
+  "list": [
+   [128, -64, 46, 3.4, 17.3], [152, 57, 50, 3.6, 17.7], [196, -34, 45, 3.2, 18.1],
+   [225, 108, 50, 3.4, 18.4], [255, 24, 48, 3.2, 18.6], [290, -128, 52, 3.6, 18.9],
+   [330, -72, 50, 3.4, 19.2], [365, 66, 54, 3.6, 19.4], [420, -22, 52, 3.4, 19.7],
+   [470, 160, 58, 3.8, 19.9], [500, -190, 58, 3.8, 20.1], [570, 48, 58, 3.6, 20.4],
+   [640, -92, 62, 3.8, 20.6], [730, 12, 64, 3.8, 20.9], [800, 130, 66, 4.0, 21.1], [860, -210, 66, 4.0, 21.3]
+  ]
+ },
+ "tips": {"_doc": "Old slag tips on the plain: [ahead, side, half-width].", "list": [[176, -8, 17], [214, -78, 24], [238, 62, 20], [300, -50, 30], [322, 26, 24], [345, 110, 34], [400, -100, 36], [430, 50, 38], [520, -40, 44], [560, 110, 48], [140, 96, 16], [150, -110, 18]]},
+ "smoke": {"puffs_chimney": 30, "puffs_near": 26, "puffs_far": 17, "low_share": 0.6, "size_near": 1.25, "size_far": 1.7},
+ "embers": {"count": 240, "low": 100, "out": [11.0, 17.0]},
+ "lid": {"open": [23.4, 32.6], "rip_at": [-1.35, -1.5], "rip_dir": [0.72, -0.69]},
+ "sky": {
+  "_doc": "hour: the set's time of day (0.5 noon, 0.75 sunset) in the film, and after the last shot's evening has fallen (evening: from, to second).",
+  "hour": 0.7, "hour_evening": 0.783, "evening": [38.6, 43.6], "clears": [21.5, 27.0]
+ },
+ "worlds": {
+  "_doc": "The other four planets, as this save has them. dir = [degrees right of the last shot's middle, degrees up], size = degrees across the ball. They come up as the evening falls (show).",
+  "show": [39.4, 43.4], "early": 0.0, "bright": 1.35,
+  "list": [
+   {"id": "verdance", "dir": [-9.5, 18.8], "size": 5.4},
+   {"id": "ochre", "dir": [-21.0, 14.0], "size": 2.6},
+   {"id": "tidewell", "dir": [14.5, 14.8], "size": 3.4},
+   {"id": "rime", "dir": [25.5, 19.0], "size": 2.4}
+  ]
+ },
+ "birds": {"_doc": "Two skeins of white cranes: [from second, to second, from (site), to (site), birds].", "scale": 2.0,
+  "flocks": [[24.0, 31.0, [-66, 48, 6], [-40, 62, -72], 7], [37.0, 47.0, [-62, 25, -32], [58, 36, -52], 9]]},
+ "turbines": {"_doc": "[ahead, side, scale]. They stand still until the smoke is gone; wind = the seconds in which they gather speed.", "wind": [24.0, 32.0], "list": [[165, -100, 2.0], [205, 82, 2.1], [285, -20, 2.2], [310, 130, 2.3], [390, -150, 2.4]]},
+ "garden": {
+  "green": [19.5, 38.0], "vines": [24.0, 41.0], "water": [31.5, 37.4], "pool": [36.6, 41.0],
+  "pots_first": 212, "pots": 4,
+  "trees": [[1.5, 29.5], [-5.5, 33.0], [22.5, 17.5], [27.5, 9.0], [-15.5, 11.0], [29.0, 26.5], [-10.0, 24.5]]
+ }
+}

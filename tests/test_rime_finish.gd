@@ -35,12 +35,77 @@ func _play(ctx: Dictionary = {}) -> Node:
 func test_numbers_are_in_data_and_sane() -> void:
 	var c: Dictionary = RimeFinish.config()
 	assert_false(c.is_empty(), "data/planets/rime/finish.json loads")
-	var total: float = float(c.get("total_s", 0.0))
-	assert_between(total, 25.0, 40.0, "the moment is 25-40 s")
-	for key: String in ["crack_to_s", "open_to_s", "glow_to_s", "aurora_to_s", "line_2_s"]:
-		assert_lt(float(c.get(key, 99.0)), total, "%s is inside the moment" % key)
-	assert_lt(float(c.get("line_1_s", 0.0)), float(c.get("line_2_s", 0.0)), "WREN's lines in order")
-	assert_eq(RimeFinish.LINES.size(), 2, "two WREN lines at most")
+	var total: float = 0.0
+	for sh: Dictionary in c.get("shots", []):
+		total += float(sh["dur"])
+	assert_between(total, 30.0, 49.0, "the film is at most 50 s, its first fade included")
+	assert_lte(RimeFinish.LINES.size(), 3)
+	var last: float = -9.0
+	for n: int in RimeFinish.LINES.size():
+		var at: float = float(c.get("line_%d_s" % (n + 1), 99.0))
+		assert_gt(at, last + 4.0, "WREN's lines in order, with time to read")
+		assert_lt(at, total - 4.0)
+		last = at
+	for k: String in c["tracks"]:
+		for key: Array in c["tracks"][k]:
+			assert_lte(float(key[0]), total, "track %s ends inside the film" % k)
+	for e: Array in c["sounds"]:
+		assert_lt(float(e[0]), total)
+
+
+func test_before_and_after_are_one_camera_and_two_worlds() -> void:
+	var c: Dictionary = RimeFinish.config()
+	var shots: Array = c["shots"]
+	var first: Dictionary = shots[0]
+	var last: Dictionary = shots[shots.size() - 1]
+	assert_false(bool(first["after"]))
+	assert_true(bool(last["after"]))
+	assert_eq(first["cam"]["to"], last["cam"]["from"], "the last picture starts where the first one stood")
+	assert_eq(first["cam"]["look_to"], last["cam"]["look"])
+	for k: String in ["wake", "clear", "front", "open", "life", "aurora"]:
+		assert_eq(RimeFinish.track(c["tracks"][k], float(first["dur"])), 0.0, "%s: nothing has changed in the first picture" % k)
+		assert_gt(RimeFinish.track(c["tracks"][k], 48.0), 0.9, "%s: all of it has in the last" % k)
+
+
+func _wait_for(n: Node, prop: String, s: float = 40.0) -> void:
+	var t0: int = Time.get_ticks_msec()
+	while is_instance_valid(n) and not bool(n.get(prop)) and Time.get_ticks_msec() - t0 < s * 1000.0:
+		await get_tree().process_frame
+
+
+func test_it_plays_through_every_shot_and_hands_back() -> void:
+	var n: Node = _play()
+	await _wait_for(n, "_rolling")
+	assert_true(bool(n.get("_rolling")), "the set was built and the film runs")
+	assert_true(get_viewport().disable_3d, "the world is not drawn behind the set")
+	var film: Node = n.get("_set")
+	assert_not_null(film)
+	var at: float = 0.0
+	for sh: Dictionary in RimeFinish.config()["shots"]:
+		n.set("_t", at + float(sh["dur"]) * 0.5)
+		await wait_physics_frames(3)
+		assert_eq(bool(film.get("after")), bool(sh["after"]), "%s: the base's state" % sh["id"])
+		at += float(sh["dur"])
+	n.set("_t", at - 0.05)
+	await wait_seconds(2.5)
+	assert_eq(_count, 1, "finished came exactly once")
+	assert_false(get_viewport().disable_3d, "the world is drawn again")
+	assert_eq(get_viewport().get_camera_3d(), _cam)
+	assert_null(n.get("_set"), "the set is gone")
+	assert_true((n as Node3D).visible, "the open water is in the world")
+	assert_not_null(n.get_node_or_null("Lead"))
+	n.free()
+
+
+func test_freed_while_the_set_is_shown() -> void:
+	var n: Node = _play()
+	await _wait_for(n, "_rolling")
+	n.free()
+	await wait_physics_frames(2)
+	assert_false(get_viewport().disable_3d, "the world is drawn again")
+	assert_eq(get_viewport().get_camera_3d(), _cam)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0)
+	assert_eq(_count, 0)
 
 
 func test_hook_returns_a_node_with_finished() -> void:
@@ -285,6 +350,44 @@ func test_it_waits_for_an_arrival_card_to_clear() -> void:
 	assert_eq(_count, 0)
 
 
+class MapWorld extends Node3D:
+	var launching := false
+	var orbit: SliceOrbit
+
+
+class MapOrbit extends SliceOrbit:
+	var over := true
+
+	func overlay_open() -> bool:
+		return over
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
+## M or the rocket's list while the film waits for WREN's lines: it began over the map, took the map's camera
+## for Lumi's, and gave that back at the end.
+func test_it_never_begins_over_the_open_map() -> void:
+	var world: MapWorld = add_child_autofree(MapWorld.new())
+	world.orbit = autofree(MapOrbit.new())
+	var story := HomewardDirector.new()
+	story.name = "HomewardDirector"
+	story.world = world
+	story.set_process(false)
+	world.add_child(story)
+	var n: Node = RimeHooks.finish(world, {})
+	await wait_seconds(0.3)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "no film over the open map")
+	n.set("_hold_t", 17.9)  # as long as it waits for a line
+	await wait_seconds(0.5)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "however long the map is open")
+	assert_eq(get_viewport().get_camera_3d(), _cam)
+	(world.orbit as MapOrbit).over = false
+	await wait_seconds(1.3)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 1, "it starts once the map is closed")
+	n.free()
+
+
 func _tone() -> AudioStreamWAV:
 	var w := AudioStreamWAV.new()
 	w.format = AudioStreamWAV.FORMAT_16_BITS
@@ -304,9 +407,10 @@ func test_recorded_sounds_are_used_when_there_and_not_needed_when_not() -> void:
 	# A build without them: the stand-ins, no lapping player, nothing breaks.
 	var n: Node = _play()
 	await wait_seconds(0.2)
+	await _wait_for(n, "_rolling")
 	n.set("_t", 20.0)
 	await wait_seconds(0.2)
-	assert_true((n.get("_cues") as Dictionary).has("shimmer"), "the cues ran")
+	assert_true((n.get("_cues") as Dictionary).has("lap"), "the cues ran")
 	assert_null(n.get_node_or_null("Lap"), "no lapping without its recording")
 	n.free()
 	# With them (stubs): the lapping has its own player on the Ambience bus and is stopped with the node.
@@ -314,8 +418,8 @@ func test_recorded_sounds_are_used_when_there_and_not_needed_when_not() -> void:
 	for nm: String in names:
 		Audio.override(nm, [lap if nm == "lake_lap" else _tone()])
 	n = _play()
-	await wait_seconds(0.2)
-	n.set("_t", 12.5)
+	await _wait_for(n, "_rolling")
+	n.set("_t", 40.0)
 	await wait_seconds(0.3)
 	var player: AudioStreamPlayer = n.get_node_or_null("Lap")
 	assert_not_null(player, "the lapping comes in with the water")
@@ -323,52 +427,10 @@ func test_recorded_sounds_are_used_when_there_and_not_needed_when_not() -> void:
 		assert_eq(player.stream, lap)
 		assert_eq(str(player.bus), "Ambience")
 		assert_lt(player.volume_db, -16.0, "it fades in")
-	for id: String in ["groan", "crack", "creak", "lap", "steam"]:
-		assert_true((n.get("_cues") as Dictionary).has(id), "cue %s ran" % id)
+	for e: Array in RimeFinish.config()["sounds"]:
+		assert_true((n.get("_cues") as Dictionary).has("%s@%s" % [str(e[1]), str(e[0])]), "cue %s ran" % str(e[1]))
 	n.free()
 	for nm: String in names:
 		Audio._sounds.erase(nm)
 		if had.has(nm):
 			Audio.override(nm, had[nm])
-
-
-func test_the_day_dims_for_the_aurora_and_comes_back_exactly() -> void:
-	var sky_sh := Shader.new()
-	sky_sh.code = "shader_type sky;\nuniform float day = 1.0;\nvoid sky() { COLOR = vec3(day); }\n"
-	var sky_mat := ShaderMaterial.new()
-	sky_mat.shader = sky_sh
-	sky_mat.set_shader_parameter("day", 1.0)
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = Sky.new()
-	env.sky.sky_material = sky_mat
-	env.ambient_light_energy = 0.9
-	var we := WorldEnvironment.new()
-	we.environment = env
-	_world.add_child(we)
-	var sun := DirectionalLight3D.new()
-	sun.light_energy = 2.0
-	_world.add_child(sun)
-	var n: Node = _play()
-	await wait_seconds(0.2)
-	assert_almost_eq(sun.light_energy, 2.0, 0.001, "nothing changes before the aurora's part")
-	n.set("_t", 20.0)
-	await wait_seconds(0.2)
-	assert_lt(sun.light_energy, 1.2, "the sun goes toward dusk")
-	assert_lt(float(sky_mat.get_shader_parameter("day")), 0.5, "and the sky with it")
-	assert_lt(env.ambient_light_energy, 0.8)
-	sun.light_energy = 1.5  # its owner writes a new value: the dusk is laid over that one
-	await wait_seconds(0.1)
-	assert_lt(sun.light_energy, 0.9)
-	n.free()  # cut off midway: everything is back as its owner left it
-	assert_almost_eq(sun.light_energy, 1.5, 0.001)
-	assert_almost_eq(float(sky_mat.get_shader_parameter("day")), 1.0, 0.0001)
-	assert_almost_eq(env.ambient_light_energy, 0.9, 0.001)
-	# At night nothing is touched.
-	sky_mat.set_shader_parameter("day", 0.0)
-	n = _play()
-	await wait_seconds(0.2)
-	n.set("_t", 20.0)
-	await wait_seconds(0.2)
-	assert_almost_eq(sun.light_energy, 1.5, 0.001, "no dusk at night")
-	n.free()

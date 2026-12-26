@@ -62,14 +62,20 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## Let go in another window, or with this page gone: the engine keeps that release from scripts.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_VISIBILITY_CHANGED]:
+		_dragging = false
+
+
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		return
-	var stick := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_RIGHT_X)
+	var stick := Input.get_axis("look_left", "look_right")
 	if absf(stick) > 0.2:
 		_pivot.rotation.y += stick * delta * 2.4
 		_still = 0.0
-	var triggers := Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_RIGHT) - Input.get_joy_axis(Settings.last_pad_device, JOY_AXIS_TRIGGER_LEFT)
+	var triggers := Input.get_axis("photo_farther", "photo_closer")  # the triggers, or what the player chose for the camera
 	if absf(triggers) > 0.15:
 		_zoom = clampf(_zoom + triggers * delta, 0.0, 1.0)
 		_fit()

@@ -12,6 +12,7 @@ const RING: int = 72
 const NEAR_M: float = 72.0      # nearest and furthest from a base's middle
 const FAR_M: float = 250.0
 const APART_M: float = 12.0
+const CLEAR_M: float = 3.0       # past the crest: no trash and no wild plants
 
 var radius: float = 20.0
 var sheet: MeshInstance3D       # its material: rime_pool.gdshader with lake_ice
@@ -87,6 +88,8 @@ func lay(tale: Node3D, dir: Vector3, r_m: float) -> void:
 	_make_sheet()
 	_make_bank()
 	_sweep(dir)
+	_clear_plants()
+	add_to_group("rime_sheet")  # no marks in the snow on it (rime_trails.gd)
 
 
 ## A place on the ice in the world.
@@ -102,6 +105,24 @@ func on(p: Vector3) -> Vector2:
 
 func holds(p: Vector3, margin: float = 0.0) -> bool:
 	return on(p).length() < radius - margin and absf((global_transform.affine_inverse() * p).y) < 4.0
+
+
+## Wild plants keep off the ice and its bank (CellVerdure.keep_ground asks): the ground under it counts
+## as clean once it is swept, and grass, bushes and pines grew up through the sheet.
+func grows_at(p: Vector3) -> bool:
+	return absf(p.y) > 40.0 or Vector2(p.x, p.z).length() > radius + BANK_M + CLEAR_M
+
+
+## A saved ice can be laid while the world still goes up, before it has its plants: asked again then.
+func _clear_plants(tries: int = 20) -> void:
+	var world: Variant = _tale.get("world") if is_instance_valid(_tale) else null
+	if not is_instance_valid(world):
+		return
+	var cv := (world as Node).get_node_or_null("CellVerdure") as CellVerdure
+	if cv != null:
+		cv.keep_ground(self, global_position, radius + BANK_M + CLEAR_M)
+	elif tries > 0 and is_inside_tree():
+		get_tree().create_timer(1.5).timeout.connect(_clear_plants.bind(tries - 1))
 
 
 func _make_sheet() -> void:
@@ -212,22 +233,27 @@ static func snow() -> StandardMaterial3D:
 
 
 ## No trash under the ice or on its bank, now and later; the scattered spires there go.
-func _sweep(dir: Vector3) -> void:
-	if _tale.swept.has(name):  # laid before in this game, taken up while Lumi was away
+func _sweep(_dir: Vector3) -> void:
+	sweep_disc(_tale, name, global_transform, radius + BANK_M + CLEAR_M)
+
+
+## The same for any round piece of ground, `r` metres wide from its middle; `key` names it, so that it is
+## swept once in a game (an ice is laid again whenever Lumi comes back).
+static func sweep_disc(tale: Node3D, key: String, place: Transform3D, r: float) -> void:
+	if tale.swept.has(key):
 		return
-	_tale.swept[name] = true
-	var r: float = radius + BANK_M + 3.0
-	_tale.land.call("clear_disc", dir, r + 2.0)
-	var globe: OrbitPlanet = _tale.world.get("orbit").get("globe") as OrbitPlanet if _tale.world.get("orbit") != null else null
-	if globe == null or _tale.keep_out == null or globe.field == null:
+	tale.swept[key] = true
+	var world: Node = tale.world
+	tale.land.call("clear_disc", place.origin.normalized(), r + 2.0)
+	var globe: OrbitPlanet = world.get("orbit").get("globe") as OrbitPlanet if world.get("orbit") != null else null
+	if globe == null or tale.keep_out == null or globe.field == null:
 		return
 	# Three turned squares make a disc near enough; the bank's outside keeps its trash.
-	var box := Transform3D(global_basis, global_position)
 	for k: int in 3:
-		_tale.keep_out.add_clear_box(box.rotated_local(Vector3.UP, TAU * k / 12.0), Vector2.ONE * r * 0.86, true)
-	globe.field.bare = _tale.keep_out.bare_ground
-	for c: int in globe.field.clear_piles_near(global_position, r):
+		tale.keep_out.add_clear_box(place.rotated_local(Vector3.UP, TAU * k / 12.0), Vector2.ONE * r * 0.86, true)
+	globe.field.bare = tale.keep_out.bare_ground
+	for c: int in globe.field.clear_piles_near(place.origin, r):
 		globe.junk_view.piles_changed(c)
-	var sites: OrbitSites = OrbitSites.of(_tale.world)
+	var sites: OrbitSites = OrbitSites.of(world)
 	if sites != null:
-		sites.sweep_ground(global_position, r + 2.0)
+		sites.sweep_ground(place.origin, r + 2.0)

@@ -25,6 +25,7 @@ var _profiles_btn: Button  # [worlds2] save profiles, then worlds (ui/profile_pi
 var _picker: ProfilePicker  # [worlds2]
 var _leaving: bool = false
 var _save: Dictionary = {}
+var _damage: String = ""  # [ss-damage] a damaged save, said above Continue (SaveManager.title_damage)
 ## Intro fade start (wall clock: the first frames can be very slow while shaders compile, and
 ## engine delta is clamped then, so a tween could still be dark seconds later).
 var _intro_ms: int = -1
@@ -41,21 +42,29 @@ func _ready() -> void:
 		(load("res://tools/walk_pad_title.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("walk-controller"):  # every screen on a controller alone (tools/walk_controller.gd)
 		(load("res://tools/walk_controller.gd") as GDScript).call("attach", get_tree())
+	if DevHooks.has("walk-mouse"):  # from the title with the mouse alone (tools/walk_mouse.gd)
+		(load("res://tools/walk_mouse.gd") as GDScript).call("attach", get_tree())
 	if DevHooks.has("pad-only"):  # a whole run on a controller, from the title on (tools/pad_only.gd)
 		(load("res://tools/pad_only.gd") as GDScript).call("title", self)
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the title screen (tools/ui_audit_run.gd)
 		DevHooks.tool("ui_audit_run").attach_title(get_tree())
+	SaidLately.lines.clear()
 	# Nothing to save on the title screen: keep the autosave timer and focus-loss saves from
 	# overwriting the player's slot with the blank in-memory state.
 	SaveManager.enabled = false
+	SaveManager.rejoin()
+	if CradleMode.persist:
+		SaveManager.restore_profiles()
 	DesignToast.clear()
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if not DevHooks.has("menu-nosave"):  # [v7look] dev: the title as on a first launch
 		_save = CradleMode.read_continue_save()
+		_damage = SaveManager.title_damage()  # [ss-damage]
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
+	InputGuard.install()  # behind another window a controller presses nothing here either
 	building = true
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
 	await ShaderPreheat.title()
@@ -155,9 +164,9 @@ func _build_stage() -> void:
 	we.environment = env
 	add_child(we)
 	env.set_meta("no_sdfgi", true)  # SDFGI made the first launch build a second, larger set of every shader: 67 s more
-	Settings.apply_render_quality(env, get_viewport())
 	env.fog_density = 1.0
-	env.ambient_light_energy *= 0.8
+	env.set_meta("ambient_share", 0.8)  # kept when the preset is applied again (Settings, on the title)
+	Settings.apply_render_quality(env, get_viewport())
 
 	# Low golden sun behind the robot (in view: warm rim and a glowing horizon), plus a cool fill
 	# from the camera side so the face and paint still read.
@@ -435,6 +444,16 @@ func _build_ui() -> void:
 	col.add_child(spacer)
 	_fit_refs["spacer"] = spacer
 
+	if _damage != "":
+		var hurt := UITheme.label(_damage, 16, UITheme.GOLD)
+		hurt.name = "Damage"
+		hurt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hurt.custom_minimum_size = Vector2(520, 0)
+		hurt.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		col.add_child(hurt)
+		var under := Control.new()
+		under.custom_minimum_size = Vector2(0, 12)
+		col.add_child(under)
 	_menu_box = VBoxContainer.new()
 	_menu_box.add_theme_constant_override("separation", 10)
 	_menu_box.custom_minimum_size = Vector2(340, 0)
@@ -778,7 +797,12 @@ func _save_summary_variants() -> Array[String]:
 # --- Actions --------------------------------------------------------------------------
 
 func _on_continue() -> void:
+	if CradleMode.refresh_profile():
+		_save = CradleMode.read_continue_save()
 	if _save.is_empty():
+		if CradleMode.set_aside_cut_landing(0) and CradleMode.select_world(0):
+			_go(true)  # the first save of a new game was cut off: that game starts again
+			return
 		_open_profiles()
 		return
 	_go(true)

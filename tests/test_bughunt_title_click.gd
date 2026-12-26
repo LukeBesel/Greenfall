@@ -23,6 +23,8 @@ func before_each() -> void:
 func after_each() -> void:
 	Loader.release(self)
 	_title.free()  # its fade stops with it: no game is loaded
+	Tunes.set_context("none")  # the title's song too, or the tests after this one hear it
+	Tunes.stop()
 	await Loader.wait_done()
 	DevHooks.args = _args
 	SaveManager.enabled = _enabled

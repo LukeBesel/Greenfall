@@ -15,6 +15,8 @@ const GLINT_PERIOD_S: float = 5.5
 const LIFT_S: float = 0.8
 ## Drawn a little bigger than the models so they read from the play camera.
 const WORLD_SCALE: float = 1.35
+const CORNER_M: float = 22.0  # so close to its "near" a find is looked for first (a hex is 10 m)
+const REMARK_TRIES: int = 40  # twice a second
 
 static var _cfg: Dictionary = {}
 static var _others: Dictionary = {}
@@ -163,11 +165,18 @@ static func cds(pid: String) -> Array[Dictionary]:
 	var sites: Array = planet_cfg(pid).get("cd_sites", [])
 	if sites.is_empty():
 		return out
-	var first: String = str(Tunes.cfg().get("first_cd", {}).get("song", ""))
+	var first: String = Tunes.first_cd_song()
+	var swap: String = str(Tunes.first_cd_cfg().get("old_song", ""))  # takes the base the first CD left empty
+	if swap == first or Tunes.found_on(swap) != Tunes.found_on(first) or not Tunes.has_file(swap):
+		swap = ""
 	var bonus: String = str(Tunes.cfg().get("first_cd", {}).get("bonus_track", ""))  # owned with the first CD: no base of its own
 	var i: int = 0
 	for s: Dictionary in Tunes.songs():
 		var sid: String = str(s["id"])
+		if swap != "" and sid in [first, swap]:
+			if sid == swap:
+				continue
+			sid = swap
 		if s.has("secret") or str(s.get("unlock", "cd")) != "cd" or Tunes.found_on(sid) != pid or sid == first or sid == bonus or not Tunes.has_file(sid):
 			continue
 		out.append({"id": "cd:" + sid, "cd": sid, "kind": "cd", "reveal": "clean", "site": int(sites[i]),
@@ -201,14 +210,27 @@ static func is_kept(id: String) -> bool:
 
 # --- In the world --------------------------------------------------------------------------
 
+## Keep the index of every earlier spot, including CDs. _plan uses that
+## index in its seed and keeps later finds off the earlier ground.
+func _site_plan(entries: Array) -> Array[Dictionary]:
+	var here: Array[Dictionary] = []
+	var later: Array[Dictionary] = []
+	for d: Dictionary in entries:
+		if int(d.get("site", -1)) != hub_index:
+			continue
+		if d.get("after_story", false):
+			later.append(d)
+		else:
+			here.append(d)
+	here.append_array(later)
+	return here
+
+
 func setup() -> void:
 	planet = _planet_id()
 	if hub_index == 0 and world and (Museum.built() or DevHooks.has("museum-built")):
 		Museum.attach.call_deferred(world)
-	var here: Array[Dictionary] = []  # every find of this base, kept or not: the plan must not move
-	for d: Dictionary in all(planet) + cds(planet):
-		if int(d.get("site", -1)) == hub_index:
-			here.append(d)
+	var here := _site_plan(all(planet) + cds(planet))  # include kept and unrevealed finds
 	if world and set_done(planet):
 		_open_set_letter.call_deferred()  # still owed: Lumi flew off, or the game closed, before it opened
 	if here.is_empty() or world == null or not (world.field is SphereField):
@@ -221,6 +243,10 @@ func setup() -> void:
 			avoid.append(to_local(so.call("yard_point", nm)))
 	var min_r: float = float(cfg().get("min_spawn_m", 22.0))
 	var spots: Dictionary = GameState.flags.get("treasure_spots", {}) if GameState.flags.get("treasure_spots") is Dictionary else {}
+	for d: Dictionary in here:  # a find that is new to this save keeps off the spots it already has
+		var had: Dictionary = _saved_spot(spots, str(d["id"]))
+		if not had.is_empty():
+			avoid.append(had["pos"] as Vector3)
 	for k: int in here.size():
 		var d: Dictionary = here[k]
 		var id: String = str(d["id"])
@@ -303,13 +329,17 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 	var id: String = str(d["id"])
 	var defs: Dictionary = {id: {"min_spawn_dist": min_r}}
 	var seed_v: int = f.seed_value + 4421 + hub_index * 53 + k * 7
+	if d.has("by"):  # by the shore, on the heights
+		var own: Dictionary = TreasurePlaces.plan(self, f, d, frame_cells, avoid, min_r, seed_v)
+		if not own.is_empty():
+			return own
 	if str(d.get("reveal", "open")) == "clean":
-		var max_m: float = float(d.get("max_m", 0.0))  # near the yard: found while the first hexes get cleaned
-		# Where the yard and the shore leave no spot that near, a little farther out each time.
-		for m: float in ([max_m, max_m * 1.4, max_m * 2.0, max_m * 2.8, 0.0] if max_m > 0.0 else [0.0]):
+		for ring: Array in _rings(d):
+			var mid: Vector3 = ring[0]
+			var m: float = ring[1]
 			var dirty := PackedInt32Array()
 			for c: int in frame_cells:
-				if not f.is_clean(c) and (m <= 0.0 or to_local(f.hex_center(c)).length() < m):
+				if not f.is_clean(c) and (m <= 0.0 or to_local(f.hex_center(c)).distance_to(mid) < m):
 					dirty.append(c)
 			if dirty.size() > 0:
 				var pl: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, dirty, [id], defs, avoid, seed_v)
@@ -317,6 +347,19 @@ func _plan(f: SphereField, d: Dictionary, avoid: Array[Vector3], min_r: float, k
 					return pl[0]
 	var pl2: Array[Dictionary] = EasterEggs.plan_spots_cells(self, f, frame_cells, [id], defs, avoid, seed_v)
 	return pl2[0] if not pl2.is_empty() else {}
+
+
+## Where a find under the trash is looked for, one after the other: [the middle, metres round it] (0: anywhere here).
+static func _rings(d: Dictionary) -> Array:
+	var out: Array = []
+	if d.has("near"):  # the corner of the base it belongs to: [x, z] in metres from the pad
+		var at := Vector3(float(d["near"][0]), 0.0, float(d["near"][1]))
+		out = [[at, CORNER_M], [at, CORNER_M * 1.8]]
+	var max_m: float = float(d.get("max_m", 0.0))  # near the yard: found while the first hexes get cleaned
+	# Where the yard and the shore leave no spot that near, a little farther out each time.
+	for m: float in ([max_m, max_m * 1.4, max_m * 2.0, max_m * 2.8, 0.0] if max_m > 0.0 else [0.0]):
+		out.append([Vector3.ZERO, m])
+	return out
 
 
 func _planet_id() -> String:
@@ -353,6 +396,12 @@ func _prompt(e: Dictionary) -> String:
 
 
 func _shown(e: Dictionary) -> bool:
+	if e["def"].get("after_story", false):
+		# The local chain ends before the return cards and optional goals.
+		# Those can stay open even when every hex on the planet is clean.
+		var story: Objectives = world.get("objectives") as Objectives if is_instance_valid(world) else null
+		if not is_instance_valid(story) or story.world != world or story.chain.is_empty() or story.step < story.chain.size():
+			return false
 	if e["def"].has("cd") and not Tunes.first_cd_found():
 		return false
 	if str(e["def"].get("reveal", "open")) != "clean":
@@ -507,6 +556,27 @@ func _kept(e: Dictionary) -> void:
 	EventBus.toast.emit(tr("New for your Collection: %s. See it in the Codex ({open_juno}).") % tr(str(d.get("name", id))), "story")
 	if set_done(planet) and d in list(planet):
 		_open_set_letter.call_deferred()
+	_remark(d)
+
+
+## What Lumi thinks or Juno says about it ("lumi" or "juno" in the data), as small talk (story/banter.gd):
+## once the message bar is free and nobody else is speaking. Left out when that takes too long.
+func _remark(d: Dictionary) -> void:
+	var who: String = "juno" if d.has("juno") else "lumi"
+	if not d.has(who) or not is_instance_valid(world):
+		return
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
+	for k: int in REMARK_TRIES:
+		await StoryScene.wait(self, 0.5, false)
+		if not _same_find(host, flags, pid):
+			return
+		var talk := world.get_node_or_null("Banter") as Banter
+		if talk == null or (who == "juno" and not talk.tag("juno")):
+			return
+		if talk.aside({"id": "treasure_" + str(d["id"]), "beats": [{who: str(d[who])}]}):
+			return
 
 
 func _kept_cd(song_id: String) -> void:
@@ -531,26 +601,66 @@ func _open_set_letter() -> void:
 	var key: String = "treasures_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	await StoryScene.wait(self, 2.5, false)
-	# Never over a flight, a story film or a screen that leaves the game running (the map, the
-	# rocket's list).
-	while not _letter_turn():
-		await StoryScene.wait(self, 0.5, false)
+	var dv: DocumentView = await _letter_reader(2.5)
+	if dv == null:
+		return
 	var doc: Dictionary = set_doc(planet)
-	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
-	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):
+	if doc.is_empty() or bool(GameState.flags.get(key, false)):
 		return
 	GameState.flags[key] = true
 	var so: Node = world.get("orbit")
 	if so and so.has_method("set_input"):
 		so.call("set_input", false)
 	_sfx("find_rare", 1.0, -6.0, "", 1.0, 0.0)  # [sound] the whole set: the Greenfall motif, once
-	(dv as DocumentView).show_doc(doc)
+	dv.show_doc(doc)
 
 
+func _same_find(host: int, flags: Dictionary, pid: String) -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and is_instance_valid(world) \
+		and world.get_instance_id() == host and world.is_inside_tree() and not world.is_queued_for_deletion() \
+		and is_same(GameState.flags, flags) and PlanetCfg.current == pid
+
+
+## A missed letter is still owed on the next visit. Check the reader before polling the screen, too.
+func _letter_reader(delay: float) -> DocumentView:
+	if not is_inside_tree() or not is_instance_valid(world):
+		return null
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
+	# A spread load can yield between the hub hosts and the document view.
+	if world.get("doc_view") == null and world.get("building") == true and world.has_signal("built"):
+		await Signal(world, &"built")
+		if not _same_find(host, flags, pid):
+			return null
+	if not is_instance_valid(world.get("doc_view")):
+		return null
+	var dv := world.get("doc_view") as DocumentView
+	await StoryScene.wait(self, delay, false)
+	while _same_find(host, flags, pid) and is_instance_valid(dv) and world.get("doc_view") == dv:
+		if not dv.is_inside_tree() or dv.is_queued_for_deletion():
+			return null
+		if not dv.is_open and _letter_turn():
+			return dv
+		await StoryScene.wait(self, 0.5, false)
+	return null
+
+
+## Continue can restore both a set letter and a crew letter. Keep each
+## owed through the last page, including a warning or a line still with WREN.
 func _letter_turn() -> bool:
 	var home: HomewardDirector = HomewardDirector.of(world)
-	return home == null or home._quiet()
+	if home and not home._quiet():  # flight, film or another screen
+		return false
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and bar.world == world and (Subtitles.chat_up or bar.needs_bar()):
+		return false
+	# A short aside has a bubble but does not reserve the radio.
+	var talk := world.get_node_or_null("Banter") as Banter
+	if talk and not talk.playing.is_empty():
+		return false
+	var radio := world.get("wren") as Wren
+	return radio == null or not radio.heard() or radio.queued() == 0
 
 
 func _dev_frame(patch: Node3D, at: Vector3) -> void:

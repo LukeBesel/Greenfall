@@ -8,7 +8,8 @@ extends Node
 ## The game world is not drawn behind it but keeps running (robots work on). Nothing is saved or
 ## changed: the director marks the moment as given when `finished` arrives, so a quit in the
 ## middle plays it again on the next load.
-##   fade to black 0.4 s -> the set is built under the black -> fade in 0.9 s -> 30 s film ->
+##   fade to black 0.4 s -> the set is built under the black, a piece a frame, and each shot is
+##   drawn there once so that no cut waits for a shader -> fade in 0.9 s -> 45 s film ->
 ##   the last picture holds while the line is up -> fade to black 0.6 s -> the game fades back in.
 ## `finished` is emitted once, when the game has its screen and controls back (or when the world
 ## is left: then nobody is listening any more).
@@ -18,7 +19,7 @@ signal finished
 const FADE_IN_S: float = 0.9
 const FADE_OUT_S: float = 0.6
 ## The last picture stays this long after the film's end at most, while the line is still up.
-const HOLD_MAX_S: float = 4.0
+const HOLD_MAX_S: float = 1.6
 ## Over everything the world itself puts up (HUD 5, a base's title card 6, tooltips 12, the planet's
 ## arrival card 14: ui/world_banner.gd), under the menus (18 and up), the letterbox (40) and the
 ## subtitle line (45). The film stood on 2, and a card that was up stayed on top of it.
@@ -73,11 +74,22 @@ func _run() -> void:
 	_cine.world = world
 	add_child(_cine)
 	_cine.begin()
+	StoryScene.stand_still(world)
 	_cine.fade_to(1.0, 0.35)
 	if not await _cine.hold(0.4):
 		_open()
-		for i: int in 3:  # the set's first pictures are drawn under the black
+		while not film.stands and not _cine.skipped:
 			await _cine.frame
+		_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		# The set's first pictures, one of every shot, are drawn under the black.
+		# The last evening's lamps too: they come on late in its shot.
+		var at: Array = AnvilFinish.SHOTS.map(func(s: Array) -> float: return float(s[1]) + 2.0)
+		for t: float in at + [AnvilFinish.DURATION, float(at[0])]:
+			if _cine.skipped:
+				break
+			film.seek(t)
+			await _cine.frame
+	if not _cine.skipped:
 		film.line.connect(_on_line)
 		film.cue.connect(_on_cue)
 		film.play()
@@ -87,12 +99,12 @@ func _run() -> void:
 		if not _cine.skipped:
 			var subs: Subtitles = Subtitles.current
 			var held: float = 0.0
-			while held < HOLD_MAX_S and not _cine.skipped and is_instance_valid(subs) and subs.is_busy():
+			while held < HOLD_MAX_S * Subtitles.hold_now() and not _cine.skipped and is_instance_valid(subs) and subs.is_busy():
 				await _cine.frame
 				held += get_process_delta_time()
 		_cine.fade_to(1.0, FADE_OUT_S)
-		await get_tree().create_timer(FADE_OUT_S + 0.05).timeout
-		_close()
+		await StoryScene.wait(self, FADE_OUT_S + 0.05)
+	_close()  # also when it was skipped while the set was still being built
 	Audio.end_duck(self)
 	await _cine.end()  # hands the camera, HUD and controls back and fades the game in
 	_cine = null
@@ -112,7 +124,7 @@ func _open() -> void:
 	_layer.add_child(box)
 	_vp = SubViewport.new()
 	_vp.world_3d = World3D.new()
-	_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until the set stands (_run)
 	_vp.handle_input_locally = false
 	_vp.gui_disable_input = true
 	_vp.scaling_3d_scale = get_viewport().scaling_3d_scale
@@ -120,7 +132,8 @@ func _open() -> void:
 	var set_root := Node3D.new()
 	set_root.name = "FinishSet"
 	_vp.add_child(set_root)
-	film = AnvilFinish.build(set_root, {"caption": false})
+	film = AnvilFinish.build(set_root, {"caption": false, "in_pieces": true})
+	film.raise()
 	get_viewport().disable_3d = true  # the world behind is not drawn (it keeps running)
 
 

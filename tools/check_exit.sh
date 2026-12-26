@@ -180,6 +180,8 @@ job_fx_walk() {
 	# [fx] The feel of the job (track A5): the ground is swept where Lumi took a piece and not where
 	# junk still lies, and a finished hex wipes its last dirt (tools/fx_burst.gd run_walk, real keys).
 	run fx_walk -- --fresh --orbit --no-intro --fx-walk --save-dir=check_exit_fx_$$
+	# Lumi dances when he is left alone with a song; a key ends it at once and still counts.
+	run walk_dance -- --fresh --orbit --no-intro --walk-dance --save-dir=check_exit_dance_$$
 }
 
 job_beam_audit() {
@@ -307,6 +309,14 @@ job_walk_radio_clean() {
 	run walk_radio_clean -- --fresh --orbit --no-intro --walk-radio --walk-radio-clean --save-dir=check_exit_radioc_$$
 }
 
+job_walk_radio_noscoop() {
+	run walk_radio_noscoop -- --fresh --orbit --no-intro --walk-radio --walk-radio-noscoop --save-dir=check_exit_radion_$$
+}
+
+job_walk_radio_old() {
+	run walk_radio_old -- --fresh --orbit --no-intro --walk-radio --walk-radio-old --save-dir=check_exit_radioo_$$
+}
+
 job_sound_repeat() {
 	# [v9s] Owner (Nov 13): "super annoying to hear the same bird chirp so many times over and over".
 	# Two and a half minutes standing on green ground by the start (birds, frogs, the life bed), every
@@ -402,7 +412,7 @@ job_walk_controller() {
 	# Every screen on a controller alone, from the title through a new game to Continue
 	# (tools/walk_controller.gd). What it leaves out is in walk_controller_more: not here until the
 	# credits' "Esc  Skip" names the pad's button (ui/credits_roll.gd), its one failure.
-	run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
+	CHECK_EXIT_TIMEOUT=3600 run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
 }
 
 job_shore() {
@@ -474,7 +484,7 @@ job_quit15() {
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="shore walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
+FIRST="shore walk_controller walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }

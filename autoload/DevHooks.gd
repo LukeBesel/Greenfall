@@ -6,6 +6,8 @@ extends Node
 ##   --nosave           don't write saves (but load if present)
 ##   --shot-after-load  count shot delay in gameplay seconds from the end of loading, exit after last shot
 ##   --shot=PATH        save a viewport PNG (res:// or relative to project) after --shot-delay seconds
+##   --shots-drawn-only with it: draw nothing but the half second before each shot (a computer without a
+##                      graphics card needs seconds for a frame, and the game stood nearly still between them)
 ##   --shots=N          take N screenshots spaced by --shot-every seconds (suffix _0, _1, ...)
 ##   --quit-after=S     quit after S seconds (game time)
 ##   --no-subs          [v7look] WREN's subtitles off (close-up shots)
@@ -37,7 +39,7 @@ extends Node
 ##   [eggs2] Museum: --museum (unlocked), --museum-here (build site in this district), --museum-built, --museum-sample
 ##                      (a partly filled collection), --spawn-museum (--museum-dist/--museum-side/--museum-yaw)
 ##   --event=ID         [events] force a world event (supply_drop, rain_shower, robot_hiccup,
-##                      wildlife_visit, rare_part_signal) --event-at=S wall-clock seconds after start (default 3);
+##                      wildlife_visit) --event-at=S wall-clock seconds after start (default 3);
 ##                      --event-land drops the supply crate from just above the junk, slowly (screenshots)
 ##   --event-look[=M]   with --event: put Patch M m from the event, facing it (screenshots)
 ##   --event-every=S    next random event in S seconds (ignores the min-hexes gate)
@@ -48,7 +50,7 @@ extends Node
 ##   --pad-audit        [deck] open every screen pad-only and check focus reachability + B to close
 ##   --scene-stats[=S]  [deck] print a geometry census (tools/scene_stats.gd) after S s (headless ok)
 ##   --tex-census[=S]   [mem] print a texture and memory census (tools/tex_census.gd) after S s (rendered for VRAM)
-##   --objective=N --objective-clean=F --near-part --hints-full --requests-unlocked --detector-on --signal-tower=N  [onboard] story objectives (shots)
+##   --objective=N --objective-clean=F --hints-full --requests-unlocked --signal-tower=N  [onboard] story objectives (shots)
 ##   --tab=contracts    with --open=upgrades: the Requests board and its reward track [money] (--contracts-sample fills it)
 ##   [hud] --lumi-level=N start at Lumi Level N; --lumi-xp=N grant N XP; --lumi-levelup=S level up S s after start
 ##         (holds the level-up moment for screenshots); --tool=plant|water; --hud-pad (pad glyphs);
@@ -137,6 +139,8 @@ func _ready() -> void:
 		add_child(load("res://tools/quality_switch_probe.gd").new())
 	if has("pause-audio-probe"):  # [v8pause] what still sounds in the pause menu (tools/pause_audio_probe.gd)
 		add_child(load("res://tools/pause_audio_probe.gd").new())
+	if has("parts-log"):
+		add_child(DevHooks.tool("parts_log").new())
 	if has("pad-audit"):  # [deck] controller-only screen audit (tools/pad_audit.gd)
 		add_child(DevHooks.tool("pad_audit").new())
 	if has("no-hud"):  # [steam] store/trailer shots without HUD, toasts and subtitles
@@ -230,6 +234,8 @@ func _process(delta: float) -> void:
 			if scene and scene.get("patch") != null and not scene.get("building"):
 				_play_seconds += delta
 		var clock := _play_seconds if after_load else _elapsed
+		if after_load and clock > 0.0 and has("shots-drawn-only"):
+			RenderingServer.render_loop_enabled = clock >= delay + every * _shots_taken - 0.5
 		if _shots_taken < count and clock >= delay + every * _shots_taken and (not after_load or clock > 0.0):
 			_take_shot(count)
 			if after_load and _shots_taken == count:

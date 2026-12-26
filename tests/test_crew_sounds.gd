@@ -60,6 +60,23 @@ func test_each_robot_action_is_heard() -> void:
 	assert_eq(_snd.counts, {"scoop": 1, "press": 1, "load": 1, "tip": 1, "hello": 1}, "nothing changed: nothing more")
 
 
+func test_a_robot_far_away_costs_nothing_and_comes_into_view_quietly() -> void:
+	var near: Dictionary = _unit("Bolt-0", true)
+	var far: Dictionary = _unit("Bolt-1", false)
+	_snd.poll()
+	assert_eq(_snd._seen.keys(), ["Bolt-0"], "only robots with a body are compared")
+	far["hopper"] = 5.0
+	far["bot"] = near["bot"]
+	_snd.poll()
+	assert_eq(_snd.counts, {}, "what it did out of sight is not played when it drives into view")
+	far["hopper"] = 6.0
+	_snd.poll()
+	assert_eq(int(_snd.counts.get("scoop", 0)), 1)
+	far["bot"] = null
+	_snd.poll()
+	assert_eq(_snd._seen.keys(), ["Bolt-0"], "and out of view it is forgotten")
+
+
 ## A busy crew takes a piece every second or two. Heard every time (or on a fixed shortest gap)
 ## it is a metronome; the crew's clock waits a random 4-11 s after each tick.
 func test_a_busy_crew_is_a_sparse_irregular_patter() -> void:

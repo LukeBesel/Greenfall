@@ -710,18 +710,22 @@ static func arrive(crews: OrbitCrews) -> Dictionary:
 	return res
 
 
-## [away] The one line on landing after a stay elsewhere that paid something (a toast, never also
-## WREN): how much of the planet the robots cleaned (the HUD's planet %) and what they earned.
+## [away] One receipt for a paid landing. Juno's Goals page is also on the controller,
+## where the separate Goals key has no default binding. WREN may add a detail later.
 static func arrival_text(res: Dictionary, planet: String = "") -> String:
 	var pay: float = float(res.get("cubes", 0.0)) + float(res.get("waiting_value", 0.0))
+	if not is_finite(pay) or pay < 1.0:
+		return ""  # Same threshold as the landing toast in SliceOrbit.
 	if planet == "":
 		planet = TranslationServer.translate(str(Economy.planet.get("name", "Verdance")))
-	var money: String = Currencies.local_amount(pay, "", true)  # "+320 glass"
-	var pct: float = float(res.get("pct_gain", 0.0)) * 100.0
-	if pct < 0.05:
-		return TranslationServer.translate("Your robots kept working on %s while we were away. %s.") % [planet, money]
-	var pct_s: String = str(roundi(pct)) if pct >= 1.0 else "%.1f" % pct
-	return TranslationServer.translate("Your robots cleaned %s%% of %s while we were away. %s.") % [pct_s, planet, money]
+	# The post-trade, eased payment, including bales with no hauler. Keep the HUD's rounding.
+	var money := Currencies.local_amount(Currencies.display_balance(pay))
+	var pct := float(res.get("pct_gain", 0.0)) * 100.0
+	if not is_finite(pct) or pct < 0.05:
+		return TranslationServer.translate("Your robots on %s earned %s. Open Juno and choose Goals.") % [planet, money]
+	# The change in the HUD's land count. Never round part of the planet up to 100%.
+	var pct_s := str(floorf(pct * 100.0 + 1e-8) / 100.0).trim_suffix(".0")
+	return TranslationServer.translate("Your robots on %s earned %s. They cleaned %s%% of the planet. Open Juno and choose Goals.") % [planet, money, pct_s]
 
 
 # --- Care package ------------------------------------------------------------------------------

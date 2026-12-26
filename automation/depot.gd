@@ -27,6 +27,10 @@ var _scale_post: Node3D  # [yard]
 var _mouth_y: float = 0.0  # [v3clear] the bin body's mouth height (follows seat_bin)
 var _needle: MeshInstance3D
 var _needle_t: float = 0.0
+var _heft: float = 1.0  # how far the last bale swings the hand
+var _needle_held: bool = false  # MachineMoods has the hand
+var _head: Array = []  # [node, its place]: the post, the dial's label and the hand
+var _plate: Node3D
 var _t: float = 0.0
 ## False until the player has built the bin and its scale (Camp.build_bin at home, FarYard.build at a
 ## far base): only the marked spot shows, and nothing is weighed or emptied here.
@@ -45,7 +49,7 @@ func _ready() -> void:
 func _build() -> void:
 	# A steel scrap skip on a platform weigh scale. Bales dropped on the scale plate are tipped
 	# into the skip and weighed; the dial swings and the payout is logged.
-	DepotPadModel.plate(self, PAD_RADIUS)  # tread plate, drain, hazard border, bumpers, the green deposit border
+	_plate = DepotPadModel.plate(self, PAD_RADIUS)  # tread plate, drain, hazard border, bumpers, the green deposit border
 	_chute = Node3D.new()
 	_chute.position = Vector3(0, 0, -2.7)
 	add_child(_chute)
@@ -78,6 +82,7 @@ func _build() -> void:
 	for far: Node in _scale_post.find_children("*Far", "MeshInstance3D", true, false) + _needle.find_children("*Far", "MeshInstance3D", true, false):
 		hung.append(far)
 	_scale_post.set_meta("sight_parts", hung)
+	_head = [[_scale_post, post_at], [face, face.position], [_needle, _needle.position]]
 	# [world3] A dead bulb (nothing works when you land) until the generator is built (Hub tab).
 	YardBuilds.events.built.connect(func(id: String) -> void:
 		if id == "generator" and is_inside_tree():
@@ -183,12 +188,13 @@ func _seat_spot() -> void:
 
 func _physics_process(delta: float) -> void:
 	# Continue restores deliveries before the loading screen has faded.
-	if Loader.active or (world and world.get("launching") == true):
+	# StoryPause still gives the scale ticks. Taking a bale pays immediately.
+	if Engine.time_scale <= 0.0 or Loader.active or (world and world.get("launching") == true):
 		return
 	_t += delta
 	_needle_t = maxf(0.0, _needle_t - delta * 0.8)
-	if _needle:
-		_needle.rotation.z = -_needle_t * 2.4 + sin(_t * 23.0) * 0.02 * _needle_t
+	if _needle and not _needle_held:
+		_needle.rotation.z = -_needle_t * 2.4 * _heft + sin(_t * 23.0) * 0.02 * _needle_t
 	_combo_timer -= delta
 	if _combo_timer <= 0.0:
 		_combo = 0
@@ -203,16 +209,48 @@ func _physics_process(delta: float) -> void:
 			if _chest_wait <= 0.0:
 				_chest_wait = CHEST_EVERY_S
 	# Ground deliveries still run while the pilot is away.
-	# [grow] Every bale in the world is looked at each tick, and most lie nowhere near this scale: one
-	# distance rules those out before pad_contains turns the point into the pad's frame.
+	# [grow] Most bales lie nowhere near this scale: one distance rules those out before pad_contains
+	# turns the point into the pad's frame.
 	var at: Vector3 = global_position
 	var reach2: float = _reach_sq()
-	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
-		var c: JunkCube = n
+	for v: Variant in _bales_at_hand(delta):
+		if not is_instance_valid(v) or not (v as Node).is_inside_tree():
+			continue
+		var c: JunkCube = v
 		if c.global_position.distance_squared_to(at) > reach2 or c.carried or c.claimed:
 			continue
 		if pad_contains(c.global_position) and (JunkCube.planet_radius > 0.0 or c.global_position.y < INTAKE_HEIGHT):
 			_swallow(c)
+
+
+## [perf] Every scale of every base looked at every bale in the world in each physics tick, two to
+## five times a frame, and an hour of play leaves a hundred and more lying about. Only those within
+## AT_HAND_M matter until the next look: a bale would need 40 m/s to come from farther away. A bale
+## that is made, sold or taken off the map changes the count, and then all are looked at at once.
+const LOOK_EVERY_S: float = 0.2
+const AT_HAND_M: float = 8.0
+var _at_hand: Array = []
+var _at_hand_n: int = -1
+var _look_t: float = 0.0
+
+
+func _bales_at_hand(delta: float) -> Array:
+	var tree := get_tree()
+	if _reach_sq() == INF:  # a flat district: its own height rule, and few bales
+		return tree.get_nodes_in_group("junk_cube")
+	_look_t -= delta
+	var n: int = tree.get_node_count_in_group("junk_cube")
+	if _look_t > 0.0 and n == _at_hand_n:
+		return _at_hand
+	_look_t = LOOK_EVERY_S
+	_at_hand_n = n
+	_at_hand = []
+	var at: Vector3 = global_position
+	var far2: float = pow(sqrt(_reach_sq()) + AT_HAND_M, 2.0)
+	for c: Node in tree.get_nodes_in_group("junk_cube"):
+		if (c as JunkCube).global_position.distance_squared_to(at) <= far2:
+			_at_hand.append(c)
+	return _at_hand
 
 
 ## Emptying the chest looks for the bin and asks about its rules: not in every one of 120 ticks a second.
@@ -235,6 +273,7 @@ func _feed_player(d: Vector3, chest: bool = true) -> void:
 		if bin:
 			Pace.try_dump(patch, bin.global_position, Pace.BIN_RADIUS, bin)
 		else:
+			var full: float = (patch as Patch).compartment.fill / maxf((patch as Patch).capacity(), 0.001) if patch is Patch else 0.0
 			var paid: float = Pace.try_dump(patch, global_position, pad_radius, null, mouth_world())
 			# [v9a] Goal audit: the beam for "empty your chest" stands on the bin's body, 3.3 m off the
 			# scale's centre; standing at the bin did nothing (the reach was only the scale plate).
@@ -244,6 +283,7 @@ func _feed_player(d: Vector3, chest: bool = true) -> void:
 					Pace.bin_refused_hint(patch, bin_world())
 			if paid > 0.0 and _fire:
 				get_tree().create_timer(LOOSE_FALL_S, false).timeout.connect(_fire.burn)
+				MachineMoods.tell("load", self, {"full": full})
 
 
 func _swallow(cube: JunkCube) -> void:
@@ -307,6 +347,7 @@ func _cash(cube: JunkCube) -> void:
 	v = v.mul_f(sell_factor())
 	var delivered := cube.has_meta("crew_delivery")
 	if delivered:
+		cube.set_meta("crew_sold", true)
 		v = BigNum.from_float(Currencies.crew_pay(v.to_float()))
 		# Lumi may already be at another yard when the belt arrives.
 		var fleet := world.get("fleet") as SphereFleet if world else null
@@ -328,6 +369,12 @@ func _cash(cube: JunkCube) -> void:
 func _finish_intake(cube: JunkCube) -> void:
 	Audio.play_machine("clunk", self, 0.8, -4.0)
 	_needle_t = 1.0
+	_heft = clampf(0.55 + 0.5 * float(cube.info.get("fill", 0.9)), 0.65, 1.1)
+	if _plate and not Settings.reduced_motion:  # the plate gives under the weight
+		var sink := _plate.create_tween()
+		sink.tween_property(_plate, "position:y", -0.045 * _heft, 0.07)
+		sink.tween_property(_plate, "position:y", 0.0, 0.5).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	MachineMoods.tell("bale", self, {"perfect": bool(cube.info.get("perfect", false)), "crew": bool(cube.get_meta("crew_sold", false))})
 	if _fire:
 		_fire.burn()
 	if _ram and not Settings.reduced_motion:  # [camp] the compactor presses each bale
@@ -335,6 +382,39 @@ func _finish_intake(cube: JunkCube) -> void:
 		tw.tween_property(_ram, "position:y", 1.35, 0.08)
 		tw.tween_property(_ram, "position:y", 1.95, 0.3).set_trans(Tween.TRANS_SINE)
 	cube.queue_free()
+
+
+# --- Looks that story/machine_moods.gd moves (never a collider) ------------------------------------
+
+## Everything drawn of the bin (null at a field scale).
+func bin_art() -> Node3D:
+	return _fire.get_parent() as Node3D if _fire else null
+
+
+func has_head() -> bool:
+	return not _head.is_empty()
+
+
+## The scale's head turned about the post's foot: x nods to the plate, y looks aside.
+func lean_head(euler: Vector3) -> void:
+	var b := Basis.from_euler(euler)
+	for h: Array in _head:
+		var n: Node3D = h[0]
+		var at: Vector3 = h[1]
+		var foot: Vector3 = _head[0][1]
+		n.transform = Transform3D(b * Basis(Vector3.BACK, n.rotation.z) if n == _needle else b, foot + b * (at - foot))
+
+
+## The hand at `angle`, whatever is on the scale, until free_needle().
+func hold_needle(angle: float) -> void:
+	_needle_held = true
+	if _needle:
+		_needle.rotation.z = angle
+
+
+func free_needle() -> void:
+	_needle_held = false
+	_needle_t = 0.0
 
 
 # --- [camp] The bin's body by level (data/trash_bin.json) ---------------------------------------

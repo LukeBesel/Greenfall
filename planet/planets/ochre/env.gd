@@ -53,11 +53,17 @@ var _poll: float = 0.0
 var _rng := RandomNumberGenerator.new()
 
 
+## Shader floats are 32-bit: after a day in one sitting water and leaves moved in jerks. Starts again
+## each hour, as the engine's own TIME does.
+static func shader_seconds(t: float) -> float:
+	return fposmod(t, 3600.0)
+
+
 # --- Entry points --------------------------------------------------------------------------------
 
 ## Before the district's field is generated: the procedural junk models and the junk biome set.
 static func prepare(k: Dictionary) -> void:
-	globe_junk()
+	_register_pit_meshes()
 	var biome: String = str(k.get("junk_biome", "ochre_pit"))
 	var set_path: String = DIR + "junk_biome.json"
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(set_path))
@@ -67,11 +73,22 @@ static func prepare(k: Dictionary) -> void:
 
 ## [planet-looks] Ochre's procedural junk models (ochre_*, OchreProps) as AssetLib models, so the
 ## globe's junk (PlanetLook.register_junk) and the flat field draw them. Main thread.
-static func globe_junk() -> void:
+static func _register_pit_meshes() -> void:
 	var meshes: Dictionary = OchreProps.junk_meshes()
 	for id: String in meshes:
 		AssetLib._meshes[id] = meshes[id]
 		AssetLib._aabbs[id] = (meshes[id] as Mesh).get_aabb()
+
+
+## Resolve the globe mix anew after visiting the flat district. Its original
+## mesh IDs stay intact, as do the volume and roll order of every slot.
+static func globe_junk() -> void:
+	_register_pit_meshes()
+	var source: Dictionary = Economy.read_json(DIR + "junk_biome.json")
+	if not source.is_empty():
+		var biome := str(PlanetEnvs.entry("ochre").get("junk_biome", "ochre_pit"))
+		Economy.biome_sets[biome] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				source, "res://assets/junk/field/ochre.glb")
 
 
 ## PlanetEnvs contract (planet/planets/planet_envs.gd): the dev hook's district, a wild hub that is
@@ -359,7 +376,7 @@ func _grade(_delta: float) -> void:
 	# Shader clocks and night.
 	for m: ShaderMaterial in [_terrain_mat, _water_mat, _shimmer_mat, _fall_mat, OchreProps.foliage_mat()]:
 		if m:
-			m.set_shader_parameter("time_s", _t)
+			m.set_shader_parameter("time_s", shader_seconds(_t))
 	if _terrain_mat:
 		_terrain_mat.set_shader_parameter("night", night)
 	for sm: ShaderMaterial in _sail_mats:

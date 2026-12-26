@@ -1,11 +1,12 @@
 # Rime's story chapters with a play of their own
 
-Three chapters of about 20 minutes each for a person, on ice laid near a base. Code:
+Four chapters of about 20 minutes each for a person, on ice laid near a base. Code:
 `planet/planets/rime/tales/`. Each is a kind of play that belongs to ice, cold and aurora, not more
 cleaning and not waiting.
 
 | Chapter | Trail | Script | Base | Comes after |
 |---|---|---|---|---|
+| The last tracks | `tracks` | `tracks.gd` | Lantern Lake (site 3) | `{"hub": 4}` |
 | The long night | `light` | `long_night.gd` | Glasshouse Ridge (site 6) | `{"hub": 7}` |
 | What a lake sounds like | `lake` | `lake.gd` | Ferry Cut (site 13), Lantern Lake (site 3) | `{"hub": 9}` |
 | The midwinter hall | `hall` | `hall.gd` | Lantern Lake (site 3) | `rime_base5` |

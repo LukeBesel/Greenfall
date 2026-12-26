@@ -24,7 +24,7 @@ var _next_scan := 0
 func _usable(field: SphereField, h: int) -> bool:
 	if _route == Route.PARTS and GameState.orbit.get("hexes_paid", {}).has(str(h)):
 		return false
-	if field.materialized[h] == 0 or _whole:
+	if field.materialized[h] == 0:
 		return true
 	if h == _block and _checked_left == field.hex_left[h]:
 		return true
@@ -55,15 +55,107 @@ func _closest(sm: SiteManager, i: int, field: SphereField, at: Vector3, outside 
 	return nearest
 
 
+## The HUD follows the nearest town, even on a walk with the rocket left behind.
+## Keep the final survey's small set of dirty blocks across those changes. Scan
+## the map's yard regions once per survey revision, never the full globe.
+var _remaining: Array[Vector2i] = []  # (cell, yard), retaining both approaches to shared cells
+var _from := -1
+var _locks := -1
+var _hover := false
+var _retry_at := 0
+const WALK_EXPANSIONS := 768  # bounded like the short walks in Juno’s guide, with room for a whole yard
+
+
+func _index_remaining(sm: SiteManager) -> void:
+	_remaining.clear()
+	var all_regions := sm.all_regions_count()
+	for i: int in sm.regions.size():
+		var count := sm.region_counts(i)
+		if count.x == count.y:
+			continue
+		for h: int in sm.regions[i]:
+			if sm.cells.is_dirty(h) and sm.counts_for_pct(h, all_regions):
+				_remaining.append(Vector2i(h, i))
+
+
+## Walk from Lumi or from the arrival pad. Tidewell's hover and the repaired
+## bridge can cross water. The waypoint still places the beam on open ground.
+func _can_walk(field: SphereField, start: int, goal: int) -> bool:
+	if _hover:
+		return true
+	var land := func(h: int) -> bool:
+		return not field.is_water(h) or Bellford.deck_at(field.hex_center(h))
+	# Search out from the target so a marooned block fails at its own shore.
+	return not SpherePath.astar_grid(field.grid, goal, start, land, WALK_EXPANSIONS).is_empty()
+
+
+## Compare actual work across yards. The rocket menu always puts Home first.
+func _last_block(sites: OrbitSites, field: SphereField, at: Vector3) -> void:
+	var sm := sites.sm
+	var choices: Array[Vector2] = []  # (squared chord distance, index into _remaining)
+	var centers := sm.grid.centers
+	for k: int in _remaining.size():
+		var h := _remaining[k].x
+		if not field.locked.has(h) and field.hex_hub[h] == 0 and not field.is_water(h):
+			choices.append(Vector2(at.distance_squared_to(centers[h]), k))
+	choices.sort()
+	var flights := {}
+	var can_fly := _ship >= 0 and not OrbitSites.grounded()
+	var checked := false
+	for rank: Vector2 in choices:
+		var pair := _remaining[int(rank.y)]
+		var h := pair.x
+		var i := pair.y
+		if i != _here and i != _ship:
+			if not checked and can_fly:
+				for row: Dictionary in sites.destinations():
+					if not row.has("locked"):
+						flights[int(row.site)] = true
+				checked = true
+			if can_fly and not flights.has(i):
+				continue
+		# Within the streamed area walk straight to the block. Farther out,
+		# prefer the rocket. If the work is where we left it, walk back to a
+		# known town instead of offering a flight to the pad holding the ship.
+		var walk := i == _here or sm.grid.distance_m(_from, h) <= SiteManager.FREE_R
+		if not walk and not flights.has(i) and (i == 0 or HubPlan.seen(i) or HubPlan.woken(i)):
+			walk = true
+		if walk and _can_walk(field, _from, h):
+			_block = h
+			return
+		if i != _here and flights.has(i) and _can_walk(field, int(sm.sites[i].cell), h):
+			_block = h
+			_stop = i
+			return
+
+
 ## The HUD, Juno and the map can all ask during the same tick. A crew can
 ## finish the last block at any time, including before a return landing.
-func _choose(sites: OrbitSites, field: SphereField, at: Vector3, route: Route) -> void:
+func _choose(sites: OrbitSites, field: SphereField, p: Patch, route: Route) -> void:
+	var at := p.global_position.normalized()
 	var sm := sites.sm
 	var here := sites.purpose.hud_site()
 	var ship := sites.rocket_site() if sites.rocket_unlocked() else -1
 	var tier := RocketTiers.tier()
 	var lift := Pace.lift_class()
-	if _cells_id == sm.cells.get_instance_id() and _here == here and _ship == ship and _tier == tier and _lift == lift and _route == route:
+	var same := _cells_id == sm.cells.get_instance_id() and _here == here and _ship == ship and _tier == tier
+	if _whole:
+		var origin := sm.grid.cell_at(at)
+		var hover := p.can_hover_water()
+		var now := Time.get_ticks_msec()
+		var changed := _cells_id != sm.cells.get_instance_id() or _revision != sm.cells.survey_revision
+		if same and not changed and _from == origin and _locks == field.locked.size() and _hover == hover:
+			if _block >= 0 and _stop < 0 and not field.locked.has(_block):
+				return
+			if now < _retry_at and (_block < 0 or not field.locked.has(_block)):
+				return  # share menu lookups, but a flight can open without another cleanup
+		if changed:
+			_index_remaining(sm)
+		_from = origin
+		_hover = hover
+		_locks = field.locked.size()
+		_retry_at = now + 1000
+	elif same and _lift == lift and _route == route:
 		var valid: bool = _block >= 0 and sm.cells.is_dirty(_block) and not field.locked.has(_block) and _usable(field, _block)
 		if _revision == sm.cells.survey_revision and (_block < 0 or valid):
 			if valid and field.materialized[_block] == 1:
@@ -81,6 +173,10 @@ func _choose(sites: OrbitSites, field: SphereField, at: Vector3, route: Route) -
 	_lift = lift
 	_checked_left = -1.0
 	_stop = -1
+	if _whole:
+		_block = -1
+		_last_block(sites, field, at)
+		return
 	_block = _closest(sm, here, field, at)
 	if _block >= 0:
 		return
@@ -196,7 +292,7 @@ func task(d: Dictionary, world: Node) -> Dictionary:
 		var counts := sites.sm.live_counts()
 		if counts.x >= ceili(float(d.target) * counts.y - 1e-9):
 			return out
-	_choose(sites, field, p.global_position.normalized(), route)
+	_choose(sites, field, p, route)
 	if route == Route.SELL and (_stop >= 0 or _block < 0):
 		var sale: Variant = _sale_here(world, p)
 		if sale is Vector3 or not p.carried.is_empty() or p.prompt == "pick_up" or _stop < 0:

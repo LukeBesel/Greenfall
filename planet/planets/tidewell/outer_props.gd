@@ -3,6 +3,9 @@ extends RefCounted
 ## boxes, the cannery's board and valves, the little crane and the five pieces of the Far Light.
 ## y = 0 is the ground, +Z the front.
 
+const Watch := preload("res://planet/planets/tidewell/wind_watch_props.gd")
+const TERN_SIZE: float = 2.2
+const CHICK_SIZE: float = 4.2
 const TIMBER := "paint:#8f6a47"
 const TIMBER_DARK := "paint:#664a33"
 const CREAM := "paint:#f1e8d2"
@@ -75,44 +78,35 @@ static func _spike(to: Node3D, at: Vector3, r: float, length: float, color: Colo
 
 # --- Terns ---------------------------------------------------------------------------------------
 
-## A ball of speckled down on two short legs. The first child is what waddles.
+## A tern chick, all speckled down. The first child is what waddles.
 static func chick() -> Node3D:
 	var root := Node3D.new()
-	var body := Node3D.new()
-	root.add_child(body)
-	var down := Color(0.86, 0.79, 0.64)
-	_ball(body, Vector3(0, 0.23, -0.02), Vector3(0.32, 0.3, 0.38), down)
-	_ball(body, Vector3(0, 0.42, 0.12), Vector3(0.22, 0.21, 0.22), down)
-	for spot: Vector3 in [Vector3(0.07, 0.36, -0.08), Vector3(-0.08, 0.35, -0.03), Vector3(0.01, 0.33, -0.17), Vector3(0.0, 0.52, 0.09)]:
-		_ball(body, spot, Vector3(0.09, 0.05, 0.1), Color(0.42, 0.35, 0.27))
-	for side: float in [-1.0, 1.0]:
-		_ball(body, Vector3(side * 0.085, 0.45, 0.185), Vector3.ONE * 0.045, Color(0.05, 0.05, 0.06))
-		_ball(body, Vector3(side * 0.16, 0.24, -0.03), Vector3(0.07, 0.16, 0.24), down.darkened(0.1))
-		_spike(body, Vector3(side * 0.07, 0.05, 0.02), 0.02, 0.12, Color(0.9, 0.42, 0.2), Vector3.ZERO)
-		_ball(body, Vector3(side * 0.07, 0.01, 0.05), Vector3(0.08, 0.02, 0.12), Color(0.9, 0.42, 0.2))
-	_spike(body, Vector3(0, 0.41, 0.27), 0.035, 0.12, Color(0.93, 0.45, 0.2), Vector3(PI * 0.5, 0, 0))
+	var body := MeshInstance3D.new()
+	body.mesh = FaunaModels.mesh("tern_chick")
+	body.material_override = FaunaModels.still(body.mesh)
+	body.visibility_range_end = 160.0
+	var body_at := Node3D.new()
+	root.add_child(body_at)
+	body_at.add_child(body)
+	body.transform = Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * CHICK_SIZE), Vector3.ZERO)
 	return root
 
 
-## A grown tern: white, grey on top, black cap, red bill, a forked tail. "WingL" and "WingR" beat.
+## A grown tern, big enough to be seen from the shore: "Fly" beats its wings (Watch.pose), "Sit" rests.
 static func tern() -> Node3D:
 	var root := Node3D.new()
-	var body := Node3D.new()
-	root.add_child(body)
-	const FAR: float = 320.0
-	_ball(body, Vector3(0, 0.0, 0), Vector3(0.26, 0.24, 0.78), Color(0.95, 0.95, 0.94), Vector3.ZERO, FAR)
-	_ball(body, Vector3(0, 0.09, 0.36), Vector3(0.2, 0.19, 0.24), Color(0.96, 0.96, 0.95), Vector3.ZERO, FAR)
-	_ball(body, Vector3(0, 0.135, 0.35), Vector3(0.19, 0.14, 0.25), Color(0.08, 0.08, 0.1), Vector3.ZERO, FAR)
-	_spike(body, Vector3(0, 0.08, 0.55), 0.035, 0.22, Color(0.85, 0.2, 0.12), Vector3(PI * 0.5, 0, 0), FAR)
-	for side: float in [-1.0, 1.0]:
-		_spike(body, Vector3(side * 0.06, 0.02, -0.55), 0.06, 0.5, Color(0.93, 0.93, 0.93), Vector3(-PI * 0.5, side * 0.14, 0), FAR)
-		var wing := Node3D.new()
-		wing.name = "WingL" if side < 0.0 else "WingR"
-		wing.position = Vector3(side * 0.08, 0.06, 0.08)
-		body.add_child(wing)
-		_ball(wing, Vector3(side * 0.34, 0, 0), Vector3(0.7, 0.035, 0.26), Color(0.78, 0.81, 0.84), Vector3(0, side * -0.15, 0), FAR)
-		_ball(wing, Vector3(side * 0.86, 0, -0.12), Vector3(0.64, 0.03, 0.15), Color(0.72, 0.75, 0.79), Vector3(0, side * 0.35, 0), FAR)
+	for sits: bool in [false, true]:
+		var bird: MultiMeshInstance3D = Watch.herd(Watch.tern(not sits), 1)
+		bird.name = "Sit" if sits else "Fly"
+		bird.visible = not sits
+		bird.visibility_range_end = 320.0
+		root.add_child(bird)
+		Watch.pose(bird, 0, tern_at(sits), 0.0, 0.0)
 	return root
+
+
+static func tern_at(sits: bool) -> Transform3D:
+	return Transform3D(Basis(Vector3.UP, PI).scaled(Vector3.ONE * TERN_SIZE), Vector3(0, -0.1 if sits else 0.0, 0))
 
 
 ## Where the parent of brood k sits: on the roof of its box.
@@ -151,6 +145,10 @@ static func nests(boxes: int, home: Array, chicks: int) -> Node3D:
 				sits.rotation.y = (j - 1) * 0.35
 				sits.scale = Vector3.ONE * 0.85
 				root.add_child(sits)
+	# He goes round them, and they don't come between him and the camera.
+	var row := Vector3(half * 2.0 + 0.2, BOX_Y + 0.95, 1.1)
+	YardArt.solid(root, row, Vector3(0, row.y * 0.5, 0), "NestSolid")
+	YardArt.view_wall(root, row + Vector3(0, 0.35, 0), Vector3(0, row.y * 0.5 + 0.17, 0))  # with the birds on top
 	return _done(root, b)
 
 

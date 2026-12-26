@@ -1,17 +1,18 @@
 class_name BotBadge
 extends Node3D
-## [v6crew] The small state light over a globe robot, so you can read a crew at a glance:
-## a lamp in the robot's role colour (the Command view's legend colours) that pulses while it
-## works, glows steady while it carries or travels, turns grey with a "z" when it has nothing to
-## do and amber with a "!" when it needs the player (out of seeds, zone done, bales piling up).
-## A new robot's lamp flashes white while it says hello. Drips spray water while they water.
-## Hidden past FAR_M so hundreds of robots stay cheap.
+## [v6crew] The small sign over a globe robot, so you can read a crew at a glance: a glass dot (BotSign) in the
+## colour of its type (the Command view's legend colours), which becomes a "!" when it needs the player (out of
+## seeds, zone done, bales piling up); BotSpeech says what is wrong once Lumi is near. It never flashes.
+## Drips spray water while they water. Hidden past FAR_M so hundreds of robots stay cheap.
+## With shapes beside colours (Settings.show_shapes) the dot is the job's own mark on a dark plate
+## (RoleMark), which holds still, with the "!" over it.
 ## Rank: a robot's Mk tier shows as a row of gold diamonds under the lamp (facing the camera) (Mk II two, Mk III
 ## three, Mk IV four; Mk I none), on top of the tier's own model look, so growth reads from afar.
 
 const FAR_M: float = 70.0
 const GREY := Color(0.62, 0.63, 0.66)
 const AMBER := Color(1.0, 0.62, 0.12)
+const ANY := Color(0.86, 0.88, 0.96)  # a Multibot, whatever its job is just now
 const ROLE_COL: Dictionary = {
 	"find": Color("#cf89ff"),
 	"clean": Color(1.0, 0.72, 0.3), "haul": Color(0.45, 0.72, 1.0), "plant": Color(0.55, 0.9, 0.5),
@@ -20,38 +21,36 @@ const ROLE_COL: Dictionary = {
 
 var state: int = -1
 var role: String = "clean"
-var _lamp: MeshInstance3D
-var _mat: StandardMaterial3D
+var type_job: String = "clean"  # its type's own job: the dot's colour and shape
+var _lamp: BotSign
 var _glyph: Label3D
+var _mark: Sprite3D  # the job's mark in the lamp's place, only with shapes on
 var _spray: CPUParticles3D
-var _t: float = 0.0
 var tier: int = 0
 var _ranks: Node3D
-static var _mesh: SphereMesh
 static var _pip_tex: ImageTexture
 const RANK_GAP: float = 0.17  # [v7look] metres between pips in the row
 const PIP_PX: float = 0.0048  # [v7look] a 32 px diamond is about 15 cm
+const LAMP_UP: float = 0.10  ## the dot over its place, clear of the pips
+const MARK_M: float = 0.32  ## the mark's plate across
+const MARK_UP: float = 0.1  ## and how far it stands over the lamp's place, clear of the pips
+const GLYPH_UP_MARK: float = 0.53  ## the "!" over a mark, clear of it
 
 
 static func role_color(p_role: String) -> Color:
-	return ROLE_COL.get(p_role, ROLE_COL["clean"])
+	return ANY if p_role == "any" else ROLE_COL.get(p_role, ROLE_COL["clean"])
 
 
-## Lamp colour and glyph for a state (CrewTalk's enum): [colour, glyph, pulse Hz].
-static func look(p_state: int, p_role: String) -> Array:
-	var c: Color = role_color(p_role)
-	match p_state:
-		CrewTalk.WORK:
-			return [c, "", 2.2]
-		CrewTalk.CARRY:
-			return [c, "", 0.0]
-		CrewTalk.MOVE:
-			return [c.darkened(0.35), "", 0.0]
-		CrewTalk.HELP:
-			return [AMBER, "!", 1.2]
-		CrewTalk.HELLO:
-			return [Color(1, 1, 1), "", 5.0]
-	return [GREY, "z", 0.0]
+## The job a type of robot is made for: "any" for a Multibot.
+static func job_of(type_id: String, p_role: String) -> String:
+	return str(Economy.robots.get(type_id, {}).get("role", p_role))
+
+
+## The dot's colour and glyph for a state (CrewTalk's enum). The colour is the type's own unless it needs help.
+static func look(p_state: int, p_job: String) -> Array:
+	if p_state == CrewTalk.HELP:
+		return [BotSign.PROBLEM, "!"]
+	return [role_color(p_job), ""]
 
 
 ## Height of the top of a robot's model above its origin (the lamp sits just over it).
@@ -82,22 +81,13 @@ static func pips_for(p_tier: int) -> int:
 	return 0 if p_tier <= 0 else p_tier + 1
 
 
-func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
+func setup(p_role: String, height: float = 1.2, p_tier: int = 0, type_id: String = "") -> void:
 	role = p_role
+	type_job = job_of(type_id, p_role)
 	position = Vector3(0, height, 0)
-	if _mesh == null:
-		_mesh = SphereMesh.new()
-		_mesh.radius = 0.11  # [v7look] was 0.085
-		_mesh.height = 0.22
-		_mesh.radial_segments = 10
-		_mesh.rings = 5
-	_mat = StandardMaterial3D.new()
-	_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_lamp = MeshInstance3D.new()
-	_lamp.mesh = _mesh
-	_lamp.material_override = _mat
-	_lamp.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_lamp = BotSign.new()
 	_lamp.visibility_range_end = FAR_M
+	_lamp.position.y = LAMP_UP
 	add_child(_lamp)
 	_glyph = Label3D.new()
 	_glyph.billboard = BaseMaterial3D.BILLBOARD_ENABLED
@@ -105,12 +95,13 @@ func setup(p_role: String, height: float = 1.2, p_tier: int = 0) -> void:
 	_glyph.pixel_size = 0.0045
 	_glyph.outline_size = 24
 	_glyph.outline_modulate = Color(0.05, 0.05, 0.06, 0.9)
-	_glyph.position = Vector3(0, 0.3, 0)
-	_glyph.visibility_range_end = FAR_M * 0.6
+	_glyph.position = Vector3(0, GLYPH_UP_MARK, 0)
+	_glyph.visibility_range_end = FAR_M  # keep the ! as far as the mark it belongs to
 	_glyph.visible = false
 	add_child(_glyph)
 	set_state(CrewTalk.IDLE)
 	set_tier(p_tier)
+	Settings.changed.connect(_sync_look)
 
 
 ## [v6crew] The rank pips for a Mk tier (rebuilt on an upgrade).
@@ -162,20 +153,41 @@ func set_state(p_state: int) -> void:
 	if p_state == state:
 		return
 	state = p_state
-	var lk: Array = look(state, role)
-	_mat.albedo_color = lk[0]
+	_sync_look()
+
+
+## The dot in the player's own colours, or the job's mark in its place.
+func _sync_look() -> void:
+	var lk: Array = look(state, type_job)
+	var c: Color = FxPalette.shown(lk[0])
+	_lamp.show_as(type_job, state, c)
+	_glyph.modulate = c
+	var shapes: bool = Settings.show_shapes()
+	_lamp.visible = not shapes
 	_glyph.text = str(lk[1])
-	_glyph.modulate = lk[0]
-	_glyph.visible = str(lk[1]) != ""
-	_lamp.scale = Vector3.ONE
+	_glyph.visible = shapes and str(lk[1]) != ""  # the dot holds its own "!"
+	if shapes and _mark == null:
+		_mark = Sprite3D.new()
+		_mark.name = "Mark"
+		_mark.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		_mark.pixel_size = MARK_M / RoleMark.TEX_PX
+		_mark.shaded = false
+		_mark.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+		_mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_mark.visibility_range_end = FAR_M
+		_mark.position = Vector3(0, MARK_UP, 0)
+		add_child(_mark)
+	if _mark != null:
+		_mark.visible = shapes
+	if shapes:
+		_mark.texture = RoleMark.texture(type_job)
+		_mark.modulate = c
 
 
-## Another job for the same robot: the lamp takes its colour.
+## Another job for the same robot. Its dot stays: that says what type it is.
 func set_role(p_role: String) -> void:
 	role = p_role
-	var now := state
-	state = -1
-	set_state(now)
+	_sync_look()
 
 
 ## Water spray at `at` (local to the robot) while `on`: a Drip watering.
@@ -208,17 +220,12 @@ func set_spray(on: bool, at: Vector3 = Vector3.ZERO) -> void:
 
 
 func _process(delta: float) -> void:
-	_t += delta
-	var hz: float = float(look(state, role)[2])
-	if hz > 0.0:
-		var k: float = 0.5 + 0.5 * sin(_t * TAU * hz)
-		_lamp.scale = Vector3.ONE * lerpf(0.75, 1.3, k)
-		if state == CrewTalk.HELLO:
-			_mat.albedo_color = Color(1, 1, 1).lerp(role_color(role), k)
-	if _glyph.visible:
-		_glyph.position.y = 0.3 + 0.04 * sin(_t * 2.0)
+	var cam: Camera3D = get_viewport().get_camera_3d()
+	if cam and global_position.distance_squared_to(cam.global_position) > FAR_M * FAR_M:
+		return
+	if _lamp.visible:
+		_lamp.step(delta)
 	if _ranks != null:  # [v7look] the row faces the camera, turning about the robot's up
-		var cam: Camera3D = get_viewport().get_camera_3d()
 		if cam:
 			var up: Vector3 = global_basis.y.normalized()
 			var to: Vector3 = cam.global_position - _ranks.global_position

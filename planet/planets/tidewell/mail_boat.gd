@@ -15,6 +15,7 @@ var aboard: bool = false
 var running: bool = false: set = _set_running
 var plants: bool = false: set = _set_plants   # young mangroves aboard in place of the sacks (grove_run.gd)
 var nets: int = -1: set = _set_nets   # the mail is out: no sacks, so many cut nets on deck instead (song_run.gd)
+var flags: int = 0: set = _set_flags   # strings of flags on the mast (the last leg of the mail)
 var _saved: Dictionary = {}
 var _model: Node3D
 var _good := Vector3.ZERO
@@ -38,7 +39,7 @@ func _set_running(on: bool) -> void:
 	running = on
 	if _model != null:
 		_model.queue_free()
-	_model = Props.boat(on, plants, nets)
+	_model = Props.boat(on, plants, nets, flags)
 	add_child(_model)
 	_model.rotation.y = PI
 
@@ -54,6 +55,13 @@ func _set_nets(n: int) -> void:
 	if n == nets:
 		return
 	nets = n
+	_build_again()
+
+
+func _set_flags(n: int) -> void:
+	if n == flags:
+		return
+	flags = n
 	_build_again()
 
 
@@ -109,6 +117,21 @@ func board() -> void:
 	_was = Vector3.ZERO
 	aboard = true
 	Audio.play("tw_mail_board")
+
+
+## With Lumi at the wheel: both to another place on the sea, looking along `fwd`, the view behind them.
+func carry(to: Vector3, fwd: Vector3) -> void:
+	if not aboard:
+		return
+	var up: Vector3 = to.normalized()
+	var look: Vector3 = fwd.slide(up).normalized()
+	lumi.place_on_sphere(to - look * STERN_M, look)
+	_good = lumi.global_position
+	_was = Vector3.ZERO
+	_push = 0.0
+	var cam: SphereCam = world.get("orbit").get("cam") as SphereCam
+	if cam != null:
+		cam.reset_frame(look)
 
 
 ## Lumi steps off onto the water beside the boat, which stays where it is.
@@ -232,7 +255,9 @@ func _plough(delta: float) -> void:
 		return
 	_push = 0.7
 	orbit.get("crews").call("work_cell", best, 0.0)
+	Research.unpaid_hex = Races.running(world)  # a race clears its way, but it is no way to earn
 	orbit.call("on_hex_clean", best, true)
+	Research.unpaid_hex = false
 	var at: Vector3 = grid.centers[best] * p.length()
 	Vfx.burst("puff", at, Color(0.9, 0.97, 1.0, 0.7), 1.6)
 	Audio.play("tw_mail_push")

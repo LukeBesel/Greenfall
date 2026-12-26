@@ -1,0 +1,34 @@
+{
+ "Up for a favour? Wake %s.": {
+  "de": "Lust zu helfen? Weck die Basis %s.",
+  "es": "¿Un favor, Lumi? Despierta la base %s.",
+  "fr": "Un coup de main ? Réveille la base %s.",
+  "ja": "手を貸そうか？%sを目覚めさせよう。",
+  "pt_BR": "Que tal um favor? Acorde a base %s.",
+  "zh_CN": "想帮个忙吗？唤醒%s吧。"
+ },
+ "Up for a favour? Wake %s and %s.": {
+  "de": "Lust zu helfen? Weck die Basen %s und %s.",
+  "es": "¿Un favor? Despierta las bases %s y %s.",
+  "fr": "On aide ? Réveille les bases %s et %s.",
+  "ja": "手を貸そうか？%sと%sを目覚めさせよう。",
+  "pt_BR": "Quer ajudar? Acorde as bases %s e %s.",
+  "zh_CN": "想帮个忙吗？唤醒%s和%s吧。"
+ },
+ "Up for a favour? Wake %s and %s. %s too.": {
+  "de": "Lust zu helfen? Weck die Basen %s und %s. Weck auch die Basis %s.",
+  "es": "¿Un favor? Despierta las bases %s y %s. También la base %s.",
+  "fr": "On aide ? Réveille les bases %s et %s. Et la base %s aussi.",
+  "ja": "手を貸そうか？%sと%sを目覚めさせよう。%sもね。",
+  "pt_BR": "Quer ajudar? Acorde as bases %s e %s. E a base %s também.",
+  "zh_CN": "想帮个忙吗？唤醒%s和%s吧。还有%s。"
+ },
+ "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too.": {
+  "de": "Lust zu helfen? Weck die Basen %s und %s. Weck auch die Basen %s und %s.",
+  "es": "¿Un favor? Despierta las bases %s y %s. También las bases %s y %s.",
+  "fr": "On aide ? Réveille les bases %s et %s. Réveille aussi les bases %s et %s.",
+  "ja": "手を貸そうか？%sと%sを目覚めさせよう。%sと%sもね。",
+  "pt_BR": "Quer ajudar? Acorde as bases %s e %s. Acorde também as bases %s e %s.",
+  "zh_CN": "想帮个忙吗？唤醒%s和%s吧。还有%s和%s。"
+ }
+}

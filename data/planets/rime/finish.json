@@ -1,74 +1,852 @@
 {
-  "_doc": "[rime-finish] Rime's moment at 100% clean (planet/planets/rime/rime_finish.gd): the ice opens and the aurora wakes. Seconds are film seconds from the start. length_m / width_m: the lead of open water (width is the widest half width). start_m: how far from Lumi the crack begins when no base is near. camp_near_m: with a base's middle within this of Lumi the lead lies across the open ice just outside its yard, camp_ring_m from the middle. crack_*: the hairline runs out. open_*: the water opens. glow_*: warm light from below. lights_*: warm patches under the ice round the camp, nearest first (only on the lead's own ice and up to lights_camp_m toward the camp, never on bare ground). aurora_*: the curtains swell. line_*_s: WREN's two lines (only with her tower up). *_after: what stays once the moment is over. cam_k*_s: when the camera reaches its second, third and last place. crack_head_m: how far the hairline has already run when the picture opens. glow_gain: brightness of the warm shapes deep under the water. aurora_near_m / aurora_far_m: afterwards the curtains show in full within near of the water and are gone by far. rim_h_m: height of the unseen rim that keeps Lumi off the open water. camp_rings_m: at a base, how far from its middle the lead may lie, tried in this order (the first few are just outside the camp's own drifts, where the ice is level). level_tol_m: the ground under the water and its ice walls may differ by this much; level_min_m: where no line is level for the whole length the lead is the longest level stretch, never shorter than this. pan_m / pan_end_m: the sheet of lake ice the lead opens in reaches this far past the water's sides and ends (0 = none); pan_in_s: it comes in over the film's first seconds. cam_clear_m: nothing may stand this close in front of the camera. wait_calm_s / wait_max_s: the moment waits until no arrival card, title, menu or WREN line has been up for calm seconds, at most max. snd_*: the recorded sounds (film seconds, dB); crack plays at crack_from_s, the shimmer snd_shimmer_after_s after aurora_from_s; the lapping is heard in full within snd_lap_near_m of the water and not at all past snd_lap_far_m. dusk_*: by day the light goes toward dusk between dusk_from_s and dusk_to_s so the aurora shows (shares taken off the sky's day amount, the ambient light and the suns), and comes back under the closing fade. aurora_bands: r distance m, az radians off the last shot's direction, span radians half width, h0/h1 hem and top height m, k brightness, at where in the swell (0..0.5) this curtain starts.",
-  "total_s": 36.0,
-  "length_m": 34.0,
-  "width_m": 2.5,
-  "start_m": 5.0,
-  "camp_ring_m": 29.0,
-  "camp_rings_m": [47.0, 51.0, 55.0, 43.0, 29.0],
-  "level_tol_m": 0.3,
-  "level_min_m": 18.0,
-  "cam_clear_m": 6.0,
-  "pan_m": 8.0,
-  "pan_end_m": 6.0,
-  "pan_in_s": 1.6,
-  "wait_calm_s": 0.8,
-  "wait_max_s": 18.0,
-  "camp_near_m": 75.0,
-  "side_cracks": 7,
-  "cam_in_s": 3.0,
-  "cam_k1_s": 10.0,
-  "cam_k2_s": 19.0,
-  "cam_k3_s": 30.0,
-  "crack_head_m": 6.0,
-  "crack_from_s": 2.0,
-  "crack_to_s": 11.0,
-  "open_from_s": 6.0,
-  "open_to_s": 16.0,
-  "glow_from_s": 9.0,
-  "glow_to_s": 20.0,
-  "snd_groan_s": 1.6,
-  "snd_groan_db": -15.0,
-  "snd_groan_2_s": 6.0,
-  "snd_groan_2_db": -20.0,
-  "snd_crack_db": -3.0,
-  "snd_lap_s": 12.0,
-  "snd_lap_fade_s": 4.0,
-  "snd_lap_db": -16.0,
-  "snd_lap_near_m": 14.0,
-  "snd_lap_far_m": 55.0,
-  "snd_steam_s": 12.5,
-  "snd_steam_db": -20.0,
-  "snd_shimmer_after_s": 4.0,
-  "snd_shimmer_db": -16.0,
-  "dusk_from_s": 9.0,
-  "dusk_to_s": 18.0,
-  "dusk_sky": 0.8,
-  "dusk_ambient": 0.4,
-  "dusk_sun": 0.6,
-  "glow_after": 0.8,
-  "glow_gain": 0.34,
-  "lamp_energy": 0.9,
-  "under_ice_lights": 14,
-  "lights_reach_m": 58.0,
-  "lights_camp_m": 34.0,
-  "lights_from_s": 11.0,
-  "lights_over_s": 9.0,
-  "steam": 44,
-  "steam_low": 28,
-  "aurora_from_s": 13.0,
-  "aurora_to_s": 31.0,
-  "aurora_strength": 1.0,
-  "aurora_after": 0.6,
-  "aurora_near_m": 160.0,
-  "aurora_far_m": 420.0,
-  "rim_h_m": 1.6,
-  "line_1_s": 13.0,
-  "line_2_s": 23.0,
-  "aurora_bands": [
-    {"r": 520.0, "az": -0.1, "span": 1.3, "h0": 110.0, "h1": 400.0, "k": 1.0, "at": 0.0},
-    {"r": 640.0, "az": 0.5, "span": 1.1, "h0": 180.0, "h1": 520.0, "k": 0.8, "at": 0.18},
-    {"r": 430.0, "az": -0.75, "span": 0.9, "h0": 140.0, "h1": 380.0, "k": 0.7, "at": 0.34},
-    {"r": 760.0, "az": 0.1, "span": 1.7, "h0": 270.0, "h1": 700.0, "k": 0.5, "at": 0.5}
+ "_doc": "[rime-finish] Rime's moment at 100% clean: the lake wakes (planet/planets/rime/rime_finish.gd, its set rime_finish_set.gd). shots: the film, one after another; dur s, after = the base restored, fade_in / fade_out through black, cam from/to and look/look_to in metres of its anchor (lake: x right, y up from the water, z toward the first camera; shore: x along the bank, z up it; house: x along the glasshouse), fov start and end. The last shot's camera starts where the first one's ended: keep it so. tracks: [film second, value(, linear)] for wake (dead light .. clear night), clear (snow off the ice), front (metres the cracks have run), open (plates apart), glow (warm light below), steam, life (plants), aurora, seedlings, seal, fox. sounds: [second, recording, dB, stand-in, pitch, dB]. line_N_s: WREN's lines (only with his tower up). fade_in_s: the world to black, while the set is built. set: the place itself in metres; plates / plate_small / plate_large the ice; trees [mesh, shore degree, metres up the bank, size]; lamps [x, y, z in the base, range, energy, size and strength of the shine]; look.dead / look.awake the two lights. After the film, in the world: length_m / width_m the pool (width is the widest half width); start_m how far from Lumi it begins when no base is near; camp_near_m: with a base's middle this near it lies outside its yard, camp_rings_m from the middle, tried in this order; level_tol_m / level_min_m how level its ground must be and how short it may get; pan_m / pan_end_m the sheet of ice round it; cam_clear_m nothing this close before the places it is seen from; shore_plants / shore_trees what grows on its banks; glow_after, glow_gain, lamp_energy, under_ice_lights its warm light; aurora_after and aurora_near_m / aurora_far_m the curtains that stay; rim_h_m the unseen rim; snd_lap_* its lapping; wait_calm_s / wait_max_s the film waits until no card, title, menu or WREN line has been up for calm seconds, at most max.",
+ "length_m": 34.0,
+ "width_m": 2.5,
+ "start_m": 5.0,
+ "camp_ring_m": 29.0,
+ "camp_rings_m": [
+  47.0,
+  51.0,
+  55.0,
+  43.0,
+  29.0
+ ],
+ "level_tol_m": 0.3,
+ "level_min_m": 18.0,
+ "cam_clear_m": 6.0,
+ "pan_m": 8.0,
+ "pan_end_m": 6.0,
+ "wait_calm_s": 0.8,
+ "wait_max_s": 18.0,
+ "camp_near_m": 75.0,
+ "snd_lap_s": 17.0,
+ "snd_lap_fade_s": 4.0,
+ "snd_lap_db": -16.0,
+ "snd_lap_near_m": 14.0,
+ "snd_lap_far_m": 55.0,
+ "glow_after": 0.8,
+ "glow_gain": 0.34,
+ "lamp_energy": 0.9,
+ "under_ice_lights": 14,
+ "lights_reach_m": 58.0,
+ "lights_camp_m": 34.0,
+ "steam": 44,
+ "steam_low": 28,
+ "aurora_strength": 1.0,
+ "aurora_after": 0.6,
+ "aurora_near_m": 160.0,
+ "aurora_far_m": 420.0,
+ "rim_h_m": 1.6,
+ "line_1_s": 1.8,
+ "line_2_s": 17.5,
+ "aurora_bands": [
+  {
+   "r": 520.0,
+   "az": -0.1,
+   "span": 1.3,
+   "h0": 110.0,
+   "h1": 400.0,
+   "k": 1.0,
+   "at": 0.0
+  },
+  {
+   "r": 640.0,
+   "az": 0.5,
+   "span": 1.1,
+   "h0": 180.0,
+   "h1": 520.0,
+   "k": 0.8,
+   "at": 0.18
+  },
+  {
+   "r": 430.0,
+   "az": -0.75,
+   "span": 0.9,
+   "h0": 140.0,
+   "h1": 380.0,
+   "k": 0.7,
+   "at": 0.34
+  },
+  {
+   "r": 760.0,
+   "az": 0.1,
+   "span": 1.7,
+   "h0": 270.0,
+   "h1": 700.0,
+   "k": 0.5,
+   "at": 0.5
+  }
+ ],
+ "fade_in_s": 0.7,
+ "shots": [
+  {
+   "id": "before",
+   "dur": 7.5,
+   "fade_in": 1.2,
+   "after": false,
+   "cam": {
+    "from": [
+     3.0,
+     6.2,
+     41.5
+    ],
+    "to": [
+     2.4,
+     6.0,
+     40.0
+    ],
+    "look": [
+     0,
+     5.2,
+     -40
+    ],
+    "look_to": [
+     0,
+     5.2,
+     -40
+    ],
+    "fov": [
+     46,
+     46
+    ],
+    "ease": "linear"
+   }
+  },
+  {
+   "id": "crack",
+   "dur": 8.0,
+   "after": false,
+   "cam": {
+    "from": [
+     4.6,
+     1.15,
+     19.5
+    ],
+    "to": [
+     3.4,
+     1.5,
+     17.5
+    ],
+    "look": [
+     1.0,
+     -0.6,
+     4
+    ],
+    "look_to": [
+     0.5,
+     0.3,
+     -6
+    ],
+    "fov": [
+     48,
+     50
+    ]
+   }
+  },
+  {
+   "id": "open",
+   "dur": 8.0,
+   "after": false,
+   "cam": {
+    "from": [
+     -13,
+     7.5,
+     20
+    ],
+    "to": [
+     -17,
+     12.0,
+     23
+    ],
+    "look": [
+     2,
+     0,
+     -2
+    ],
+    "look_to": [
+     3,
+     0,
+     -8
+    ],
+    "fov": [
+     50,
+     52
+    ]
+   }
+  },
+  {
+   "id": "shore",
+   "dur": 7.0,
+   "after": true,
+   "cam": {
+    "anchor": "shore",
+    "from": [
+     -3.4,
+     0.75,
+     2.6
+    ],
+    "to": [
+     -2.4,
+     1.05,
+     3.6
+    ],
+    "look": [
+     2.0,
+     0.25,
+     -1.5
+    ],
+    "look_to": [
+     3.0,
+     0.6,
+     -4
+    ],
+    "fov": [
+     44,
+     46
+    ]
+   }
+  },
+  {
+   "id": "house",
+   "dur": 7.0,
+   "fade_in": 0.4,
+   "after": true,
+   "cam": {
+    "anchor": "house",
+    "from": [
+     -1.75,
+     1.72,
+     0.28
+    ],
+    "to": [
+     -0.4,
+     2.0,
+     0.1
+    ],
+    "look": [
+     -3.4,
+     1.5,
+     0
+    ],
+    "look_to": [
+     -3.4,
+     1.95,
+     0
+    ],
+    "fov": [
+     40,
+     54
+    ]
+   }
+  },
+  {
+   "id": "wide",
+   "dur": 10.5,
+   "fade_in": 0.5,
+   "after": true,
+   "cam": {
+    "from": [
+     2.4,
+     6.0,
+     40.0
+    ],
+    "to": [
+     3.4,
+     7.4,
+     44.5
+    ],
+    "look": [
+     0,
+     5.2,
+     -40
+    ],
+    "look_to": [
+     0,
+     7.2,
+     -40
+    ],
+    "fov": [
+     46,
+     50
+    ]
+   }
+  }
+ ],
+ "tracks": {
+  "wake": [
+   [
+    7.5,
+    0.0
+   ],
+   [
+    15,
+    0.6
+   ],
+   [
+    23,
+    1.0
+   ]
+  ],
+  "clear": [
+   [
+    8.0,
+    0.0
+   ],
+   [
+    13.5,
+    1.0
+   ]
+  ],
+  "front": [
+   [
+    9.0,
+    0.0
+   ],
+   [
+    15.5,
+    48.0,
+    "linear"
+   ],
+   [
+    20,
+    90.0,
+    "linear"
+   ]
+  ],
+  "open": [
+   [
+    14.8,
+    0.0
+   ],
+   [
+    15.5,
+    0.05
+   ],
+   [
+    24.0,
+    1.0
+   ]
+  ],
+  "glow": [
+   [
+    10.0,
+    0.0
+   ],
+   [
+    20.0,
+    1.0
+   ]
+  ],
+  "steam": [
+   [
+    17.0,
+    0.0
+   ],
+   [
+    17.1,
+    1.0
+   ]
+  ],
+  "life": [
+   [
+    23.0,
+    0.0
+   ],
+   [
+    23.5,
+    0.15
+   ],
+   [
+    30.0,
+    1.0
+   ]
+  ],
+  "aurora": [
+   [
+    14.0,
+    0.0
+   ],
+   [
+    20.0,
+    0.4
+   ],
+   [
+    33,
+    0.65
+   ],
+   [
+    42,
+    1.0
+   ]
+  ],
+  "seedlings": [
+   [
+    30.8,
+    0.0
+   ],
+   [
+    35.8,
+    1.0
+   ]
+  ],
+  "seal": [
+   [
+    25.0,
+    0.0
+   ],
+   [
+    26.5,
+    1.0
+   ],
+   [
+    30.6,
+    1.0
+   ],
+   [
+    31.5,
+    0.0
+   ],
+   [
+    39.5,
+    0.0
+   ],
+   [
+    41.0,
+    1.0
+   ]
+  ],
+  "fox": [
+   [
+    23.5,
+    0.0
+   ],
+   [
+    23.51,
+    0.02
+   ],
+   [
+    28.4,
+    1.0,
+    "linear"
+   ]
   ]
+ },
+ "sounds": [
+  [
+   5.2,
+   "ice_groan",
+   -15.0,
+   "groan",
+   0.5,
+   -15.0
+  ],
+  [
+   9.4,
+   "ice_crack",
+   -3.0,
+   "",
+   1.0,
+   0.0
+  ],
+  [
+   13.6,
+   "ice_groan",
+   -18.0,
+   "groan",
+   0.62,
+   -20.0
+  ],
+  [
+   17.5,
+   "steam_breath",
+   -20.0,
+   "steam",
+   0.6,
+   -20.0
+  ],
+  [
+   37.8,
+   "aurora_shimmer",
+   -16.0,
+   "sparkle",
+   0.7,
+   -16.0
+  ]
+ ],
+ "line_3_s": 32.5,
+ "set": {
+  "seed": 5,
+  "lake_rx": 36.0,
+  "lake_rz": 23.0,
+  "base_at": [
+   -4,
+   0,
+   -56
+  ],
+  "base_y": 1.5,
+  "base_yaw_deg": 180.0,
+  "base_seed": 41,
+  "ice_seed": 23,
+  "plates": 230,
+  "plate_small": 1.7,
+  "plate_large": 5.6,
+  "ice_top": 0.07,
+  "ice_thick": 0.34,
+  "rim_ice": 5.0,
+  "rim_keep": 0.4,
+  "floes_keep": 0.07,
+  "crack_x": 2.0,
+  "crack_z": 24.0,
+  "mirror_share": 0.6,
+  "mirror_share_low": 0.4,
+  "mirror_gain": 1.25,
+  "steam": 56,
+  "steam_low": 30,
+  "steam_alpha": 0.4,
+  "steam_col": [
+   0.5,
+   0.62,
+   0.68
+  ],
+  "giant_dir": [
+   -0.62,
+   0.3,
+   -0.72
+  ],
+  "giant_r": 0.085,
+  "moon_dir": [
+   -0.55,
+   0.5,
+   0.35
+  ],
+  "aurora_light": 0.22,
+  "aurora_strength": 1.0,
+  "aurora_speed": 2.0,
+  "moss_m": 7.5,
+  "plants": 1300,
+  "plants_low": 700,
+  "life_seed": 12,
+  "shore_deg": 38.0,
+  "trees": [
+   [
+    "tree_pine_1",
+    14,
+    7,
+    0.8
+   ],
+   [
+    "tree_pine_0",
+    22,
+    5,
+    1.0
+   ],
+   [
+    "tree_pine_2",
+    8,
+    10,
+    0.6
+   ],
+   [
+    "tree_birch_1",
+    63,
+    7,
+    0.6
+   ],
+   [
+    "tree_pine_1",
+    150,
+    6,
+    0.8
+   ],
+   [
+    "tree_pine_2",
+    158,
+    9,
+    0.6
+   ],
+   [
+    "tree_pine_0",
+    145,
+    4,
+    1.0
+   ],
+   [
+    "tree_birch_1",
+    168,
+    6,
+    0.7
+   ],
+   [
+    "tree_pine_1",
+    -20,
+    6,
+    0.8
+   ],
+   [
+    "tree_pine_2",
+    -160,
+    7,
+    0.7
+   ],
+   [
+    "tree_pine_1",
+    -150,
+    6,
+    0.7
+   ],
+   [
+    "tree_birch_1",
+    -35,
+    5,
+    0.7
+   ]
+  ],
+  "pair_deg": 103.0,
+  "pair_d": 4.0,
+  "fox_from_deg": 32.0,
+  "fox_to_deg": 39.5,
+  "fox_d": 1.5,
+  "fox_size": 1.25,
+  "seal_at": [
+   7,
+   0,
+   10
+  ],
+  "seal_yaw_deg": 200.0,
+  "seal_y": -0.2,
+  "seal_size": 1.2,
+  "bundle_at": [
+   -3.4,
+   0.5,
+   0.0
+  ],
+  "bundle_yaw_deg": 90.0,
+  "house_lamp": 0.75,
+  "seedlings": [
+   [
+    "fern",
+    0.0,
+    -0.05,
+    0.3,
+    0.1
+   ],
+   [
+    "flower_daisy",
+    0.08,
+    0.06,
+    0.5,
+    0.35
+   ],
+   [
+    "flower_daisy",
+    -0.09,
+    0.04,
+    0.42,
+    0.45
+   ],
+   [
+    "weed",
+    -0.06,
+    -0.08,
+    0.3,
+    0.2
+   ],
+   [
+    "weed",
+    0.1,
+    -0.06,
+    0.3,
+    0.0
+   ],
+   [
+    "tree_birch_0",
+    0.0,
+    0.0,
+    0.35,
+    0.3
+   ]
+  ],
+  "look": {
+   "dead": {
+    "day": 0.4,
+    "haze": 1.6,
+    "horizon": [
+     0.42,
+     0.44,
+     0.47
+    ],
+    "zenith": [
+     0.2,
+     0.215,
+     0.235
+    ],
+    "stars": 0.0,
+    "giant_fade": 0.85,
+    "ambient_col": [
+     0.62,
+     0.65,
+     0.7
+    ],
+    "ambient": 0.62,
+    "fog_col": [
+     0.36,
+     0.38,
+     0.41
+    ],
+    "fog": 0.0045,
+    "exposure": 1.4,
+    "saturation": 0.55,
+    "contrast": 1.0,
+    "moon_col": [
+     0.8,
+     0.84,
+     0.9
+    ],
+    "moon": 0.35
+   },
+   "awake": {
+    "day": 0.0,
+    "haze": 0.15,
+    "horizon": [
+     0.05,
+     0.115,
+     0.19
+    ],
+    "zenith": [
+     0.007,
+     0.017,
+     0.052
+    ],
+    "stars": 1.0,
+    "giant_fade": 0.25,
+    "ambient_col": [
+     0.32,
+     0.42,
+     0.62
+    ],
+    "ambient": 0.2,
+    "fog_col": [
+     0.03,
+     0.07,
+     0.12
+    ],
+    "fog": 0.0012,
+    "exposure": 1.2,
+    "saturation": 1.05,
+    "contrast": 1.05,
+    "moon_col": [
+     0.72,
+     0.8,
+     1.0
+    ],
+    "moon": 0.24
+   }
+  },
+  "aurora_bands": [
+   {
+    "r": 520.0,
+    "az": 0.05,
+    "span": 1.0,
+    "h0": 48.0,
+    "h1": 330.0,
+    "k": 1.0,
+    "at": 0.0
+   },
+   {
+    "r": 660.0,
+    "az": -0.45,
+    "span": 0.9,
+    "h0": 170.0,
+    "h1": 520.0,
+    "k": 0.8,
+    "at": 0.18
+   },
+   {
+    "r": 440.0,
+    "az": 0.6,
+    "span": 0.8,
+    "h0": 90.0,
+    "h1": 380.0,
+    "k": 0.7,
+    "at": 0.34
+   },
+   {
+    "r": 760.0,
+    "az": -0.05,
+    "span": 1.5,
+    "h0": 260.0,
+    "h1": 700.0,
+    "k": 0.5,
+    "at": 0.5
+   }
+  ],
+  "plant_gain": 1.9,
+  "lamps": [
+   [
+    -16,
+    3.5,
+    -9,
+    15,
+    6.0,
+    11,
+    0.6
+   ],
+   [
+    3,
+    2.6,
+    -20,
+    11,
+    5.0,
+    7,
+    0.55
+   ],
+   [
+    -3,
+    2.6,
+    -20,
+    9,
+    1.0
+   ],
+   [
+    8,
+    2.6,
+    -20,
+    9,
+    3.5,
+    5,
+    0.25
+   ],
+   [
+    -6,
+    3.0,
+    -25,
+    16,
+    3.0
+   ],
+   [
+    14,
+    3,
+    12,
+    12,
+    2,
+    5,
+    0.25
+   ],
+   [
+    17,
+    2.5,
+    -9,
+    10,
+    3,
+    4,
+    0.3
+   ]
+  ],
+  "seal_deg": 32.0,
+  "seal_d": -5.0,
+  "pair_light": 0.9
+ },
+ "shore_plants": 170,
+ "shore_plants_low": 90,
+ "shore_trees": 7
 }

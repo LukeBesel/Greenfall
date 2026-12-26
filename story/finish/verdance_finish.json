@@ -1,0 +1,27 @@
+{
+  "_doc": "Verdance's film at 100% (story/finish/verdance_finish.gd). Metres are the set's own: x across the Wend (0 = middle, minus = Lumi's bank), y up from the water, -z downstream to the sunset. shots: from/to = camera, look_from/look_to = what it looks at, via = the bend of a curved move, 'end' = the film's length, music_from = the second the planet's music comes back up. 'found' and 'now' are the same camera on purpose: keep them equal. turn = the second the dead river gives way to the living one, dissolve_s how long that takes. waves: [second, metres out from Lumi] for green, windows and lamps. hour: [second, local time], 0.75 = sunset. dim: [second, share of the sky light on the houses], so the windows carry the picture. glow: [second, strength of the lit windows].",
+  "end": 42.0,
+  "turn": 9.5,
+  "music_from": 30.0,
+  "dissolve_s": 3.2,
+  "shots": [
+    {"id": "one_light", "at": 0.0, "from": [-13.2, 0.75, 6.6], "to": [-13.9, 1.0, 7.8], "look_from": [-18.0, 0.35, -1.0], "look_to": [-17.2, 0.5, -1.6], "fov": [34.0, 38.0], "lumi": ""},
+    {"id": "found", "at": 5.0, "from": [-22.6, 4.3, 13.5], "to": [-22.6, 4.3, 13.5], "look_from": [-1.0, 3.3, -46.0], "look_to": [-1.0, 3.3, -46.0], "fov": [56.0, 56.0], "lumi": ""},
+    {"id": "now", "at": 9.5, "from": [-22.6, 4.3, 13.5], "to": [-22.6, 4.3, 13.5], "look_from": [-1.0, 3.3, -46.0], "look_to": [-1.0, 3.3, -46.0], "fov": [56.0, 56.0], "lumi": "bank"},
+    {"id": "upside_down", "at": 23.5, "from": [-9.0, 1.6, -8.0], "to": [-8.2, 1.6, -11.0], "look_from": [15.0, -1.6, -34.0], "look_to": [15.6, 0.6, -36.0], "fov": [46.0, 46.0], "lumi": "bank"},
+    {"id": "whole_city", "at": 30.0, "from": [0.8, 3.95, -59.5], "via": [0.6, 25.0, -60.0], "to": [1.5, 6.0, -23.0], "look_from": [0.0, 3.2, -70.0], "look_to": [2.5, 7.0, -130.0], "fov": [46.0, 62.0], "settle_s": 11.4, "lumi": "bridge"}
+  ],
+  "lines": [[1.4, 0], [34.0, 1]],
+  "waves": {
+    "green": [[9.5, 0.0], [13.5, 90.0], [16.0, 560.0]],
+    "windows": [[13.2, 0.0], [17.5, 55.0], [22.5, 190.0], [30.0, 330.0], [37.5, 640.0]],
+    "lamps": [[12.8, 0.0], [17.0, 62.0], [22.5, 230.0], [30.0, 520.0]]
+  },
+  "hour": [[0.0, 0.786], [9.49, 0.786], [9.5, 0.77], [23.5, 0.785], [42.0, 0.79]],
+  "dim": [[0.0, 1.0], [9.5, 1.0], [23.5, 0.5], [42.0, 0.5]],
+  "glow": [[0.0, 1.0], [13.0, 1.0], [23.5, 1.2], [42.0, 1.3]],
+  "lit": {"front": 0.86, "back": 0.6, "wave_m": 46.0},
+  "grey": {"_doc": "the picture before: colour and light taken off it, cloud put on", "saturation": 0.62, "brightness": 1.0, "clouds": 0.95, "fog": 2.2},
+  "lumi": {"bank": [-19.3, 1.4], "bridge": [-0.2, -64.2]},
+  "cues": [[0.3, "lake_lap", 0.8, -9.0], [10.0, "anvil_birds", 1.0, -12.0], [13.2, "tidewell_lamps", 1.0, -9.0], [23.7, "lake_lap", 1.0, -10.0], [30.2, "sting:motif", 1.0, 0.0]]
+}

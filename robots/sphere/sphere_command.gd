@@ -15,10 +15,9 @@ signal cell_picked(cell: int)
 
 ## [v6crew] Jobs a zone can be painted for (Haul Bugs follow the bales, so they have none).
 const ROLES: Array[String] = ["clean", "plant", "water", "skim"]
-const COMMAND_KEYS := [KEY_TAB, KEY_MINUS, KEY_KP_SUBTRACT, KEY_EQUAL, KEY_PLUS, KEY_KP_ADD, KEY_ESCAPE]
 
-const SignalNetwork := preload("res://systems/fable/f056/signal_network.gd")
-const SignalMask := preload("res://systems/fable/f051/signal_mask.gd")
+const SignalNetwork := preload("res://robots/sphere/signal_network.gd")
+const SignalMask := preload("res://robots/sphere/signal_mask.gd")
 var coverage: SignalMask
 var signal_edges := PackedVector3Array()
 var _network: SignalNetwork
@@ -303,13 +302,10 @@ func _aim_point(vp: Viewport) -> Vector2:
 	return vp.get_visible_rect().size * 0.5 if centered() else vp.get_mouse_position()
 
 
-## The lens only operates in Follow. Reuse its binding here unless
-## it has been remapped onto one of Command's fixed controls.
+## The key or button that sends the nearest robot (cmd_send), unless another control of this view has it too.
 static func dispatch_binding(pad: bool) -> InputEvent:
-	var ev := Settings.binding("lens_view", pad)
-	if ev is InputEventJoypadButton and ev.button_index in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]:
-		return null
-	if ev is InputEventKey and KeyNames.code_of(ev) in COMMAND_KEYS:
+	var ev := Settings.binding("cmd_send", pad)
+	if ev == null or Settings.find_conflict("cmd_send", ev) != "":
 		return null
 	if ev is InputEventMouseButton and ev.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_MIDDLE]:
 		return null
@@ -322,7 +318,7 @@ static func paint_binding(action: String) -> InputEventKey:
 	if action not in ["scoop", "cube"] or not InputMap.has_action(action):
 		return null
 	for ev: InputEvent in InputMap.action_get_events(action):
-		if ev is InputEventKey and KeyNames.code_of(ev) not in COMMAND_KEYS and Settings.find_conflict(action, ev).is_empty():
+		if ev is InputEventKey and not Settings.is_order(ev) and Settings.find_conflict(action, ev).is_empty():
 			return ev
 	return null
 
@@ -356,7 +352,7 @@ func _process(_delta: float) -> void:
 		if not on and cam:
 			cam.recenter_command()
 	var ready_to_paint := on and input_enabled and cam.input_enabled
-	if ready_to_paint and InputMap.has_action("move_left"):
+	if ready_to_paint and not InputGuard.behind() and InputMap.has_action("move_left"):  # a controller goes on sending behind another window
 		cam.pan_command(Input.get_vector("move_left", "move_right", "move_forward", "move_back"), _delta)
 	if not ready_to_paint or cam.camera == null:
 		_pointer_delta = Vector2.ZERO
@@ -473,14 +469,27 @@ func pin_control(pad: bool) -> InputEvent:
 
 ## Juno's flag has no effect on worker orders. Leave a rebound control alone.
 static func pin_binding(pad: bool) -> InputEvent:
-	if pad:
-		var up := Settings._joy(JOY_BUTTON_DPAD_UP)
-		return up if Settings.find_conflict("tool_scoop", up).is_empty() else null
-	for key: Key in [KEY_R, KEY_T, KEY_Y, KEY_O, KEY_L]:
+	return _order_binding("cmd_pin", pad, [KEY_T, KEY_Y, KEY_O, KEY_L])
+
+
+## A control of this view. A shipped key that the player gave to something in play is passed over
+## for the next free one; one they chose here is theirs.
+static func _order_binding(action: String, pad: bool, spare: Array[Key]) -> InputEvent:
+	var own := Settings.binding(action, pad)
+	if pad or own == null or Settings.is_rebound(action) or Settings.find_conflict("", own).is_empty():
+		return own
+	for key: Key in spare:
 		var ev := Settings._key(key)
-		if Settings.find_conflict("", ev).is_empty():
+		if Settings.find_conflict("", ev).is_empty() and not Settings.is_order(ev):
 			return ev
 	return null
+
+
+## The press that uses `binding`. `action` is asked for a controller (a trigger counts once).
+static func _uses(event: InputEvent, action: String, binding: InputEvent) -> bool:
+	if Settings.is_pad_event(event):
+		return Settings.just_pressed(event, action)
+	return binding != null and Settings.same_event(event, binding)
 
 
 func pin_cell() -> int:
@@ -516,7 +525,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not input_enabled or not is_active() or not cam.input_enabled:
 		cancel_stroke()
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") or event.is_action_pressed("open_juno"):
+	if Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause") or Settings.just_pressed(event, "open_juno"):
 		cancel_stroke()
 		return  # The world handles closing Command or opening Pause.
 	if event is InputEventKey:
@@ -530,10 +539,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		# be a tool binding itself. Always process stroke releases above.
 		if (event.ctrl_pressed or event.meta_pressed or event.alt_pressed) and KeyNames.code_of(event) not in [KEY_CTRL, KEY_META, KEY_ALT]:
 			return
-	if (event is InputEventKey or event is InputEventJoypadButton) and event.pressed:
-		var pad := event is InputEventJoypadButton
-		var key := pin_control(pad)
-		if key and Settings.same_event(event, key):
+	var pad := Settings.is_pad_event(event)
+	if event is InputEventKey or pad:
+		if _uses(event, "cmd_pin", pin_control(pad)):
 			if not cam.camera or not is_inside_tree():
 				return
 			get_viewport().set_input_as_handled()
@@ -547,8 +555,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if centered() or not _over_controls(aim):
 				_set_pin(pick_cell(cam.camera, aim, surface, grid))
 			return
-		var job_key := job_binding(pad)
-		if not hover_unit.is_empty() and job_key and Settings.same_event(event, job_key) and not _map_pressed and _paint == 0 and _pad_paint == 0:
+		if not hover_unit.is_empty() and _uses(event, "cmd_job", job_binding(pad)) and not _map_pressed and _paint == 0 and _pad_paint == 0:
 			get_viewport().set_input_as_handled()
 			next_job(hover_unit)
 			return
@@ -593,7 +600,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventMouseButton and not event.pressed and (using_pad or _paint_key != KEY_NONE):
 		return
-	var send := event.is_action_pressed("lens_view")
+	var send := Settings.just_pressed(event, "cmd_send")
 	if event is InputEventJoypadButton or (event is InputEventJoypadMotion and (send or absf(event.axis_value) > 0.4)):
 		using_pad = true  # [v3qa]
 		_pointer_delta = Vector2.ZERO
@@ -614,15 +621,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_keyboard_aim = false
 		_pad_paint = 0
 	elif event is InputEventKey:
-		if using_pad or (_paint == 0 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")
-				or event.is_action_pressed("move_forward") or event.is_action_pressed("move_back"))):
+		if using_pad or (_paint == 0 and (Settings.just_pressed(event, "move_left") or Settings.just_pressed(event, "move_right")
+				or Settings.just_pressed(event, "move_forward") or Settings.just_pressed(event, "move_back"))):
 			_keyboard_aim = true
 			_pointer_delta = Vector2.ZERO
 		using_pad = false
 		_pad_paint = 0
 	if send and dispatch_binding(using_pad):
-		if event is InputEventJoypadMotion and not Input.is_action_just_pressed_by_event("lens_view", event):
-			return
 		cancel_stroke()
 		if is_inside_tree():
 			get_viewport().set_input_as_handled()
@@ -635,46 +640,44 @@ func _unhandled_input(event: InputEvent) -> void:
 			if in_signal(cell):
 				cell_picked.emit(cell)
 		return
-	if event is InputEventJoypadButton:  # [v3qa] A paint, X erase, Y next role
-		var jb: InputEventJoypadButton = event
+	if pad and Settings.is_order(event):  # [v3qa] A paint, X erase, Y next role
 		# Y and Tab also open the workbench in Follow. A also interacts.
-		if jb.button_index in [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_A, JOY_BUTTON_X, JOY_BUTTON_Y] and is_inside_tree():
+		if is_inside_tree():
 			get_viewport().set_input_as_handled()
-		match jb.button_index:
-			JOY_BUTTON_DPAD_LEFT:  # [v8bot] how many robots come
-				if jb.pressed:
-					change_count(-1)
-			JOY_BUTTON_DPAD_RIGHT:
-				if jb.pressed:
-					change_count(1)
-			JOY_BUTTON_A:
-				_pad_paint = 1 if jb.pressed else (0 if _pad_paint == 1 else _pad_paint)
-			JOY_BUTTON_X:
-				_pad_paint = -1 if jb.pressed else (0 if _pad_paint == -1 else _pad_paint)
-			JOY_BUTTON_Y:
-				if jb.pressed:
-					next_role()
-		if jb.pressed and jb.button_index in [JOY_BUTTON_A, JOY_BUTTON_X] and crew and cam.camera:
-			var center := cam.get_viewport().get_visible_rect().size * 0.5
-			_brush(pick_cell(cam.camera, center, surface, grid), _pad_paint)
+		if Settings.just_pressed(event, "cmd_fewer"):  # [v8bot] how many robots come
+			change_count(-1)
+		elif Settings.just_pressed(event, "cmd_more"):
+			change_count(1)
+		elif Settings.just_pressed(event, "cmd_next_role"):
+			next_role()
+		for stroke: Array in [["cmd_paint", 1], ["cmd_erase", -1]]:
+			if Settings.just_pressed(event, stroke[0]):
+				_pad_paint = stroke[1]
+				if crew and cam.camera:
+					_brush(pick_cell(cam.camera, cam.get_viewport().get_visible_rect().size * 0.5, surface, grid), _pad_paint)
+			elif event.is_action_released(stroke[0]) and _pad_paint == int(stroke[1]):
+				_pad_paint = 0
 		return
 	if event is InputEventKey:  # [v8bot]
 		var kc: Key = (event as InputEventKey).keycode
-		if kc == KEY_NONE:
-			kc = (event as InputEventKey).physical_keycode
-		if kc == KEY_TAB:
+		if Settings.just_pressed(event, "cmd_next_role"):
 			if is_inside_tree():
 				get_viewport().set_input_as_handled()
 			next_role()
 			return
-		if kc in [KEY_MINUS, KEY_KP_SUBTRACT]:
+		# Also the keys that print - and + on the player's own keyboard, until they choose others.
+		if Settings.just_pressed(event, "cmd_fewer") or (kc in [KEY_MINUS, KEY_KP_SUBTRACT] and not Settings.is_rebound("cmd_fewer")):
 			change_count(-1)
 			return
-		if kc in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD]:
+		if Settings.just_pressed(event, "cmd_more") or (kc in [KEY_EQUAL, KEY_PLUS, KEY_KP_ADD] and not Settings.is_rebound("cmd_more")):
 			change_count(1)
 			return
+		for own: Array in [["cmd_paint", "scoop"], ["cmd_erase", "cube"]]:  # a key of their own for it (none is shipped)
+			if Settings.just_pressed(event, own[0]):
+				_key_stroke(event, own[1])
+				return
 		for action: String in ["scoop", "cube"]:
-			if event.is_action_pressed(action) and Settings.same_event(event, paint_binding(action)):
+			if Settings.just_pressed(event, action) and Settings.same_event(event, paint_binding(action)):
 				_key_stroke(event, action)
 				return
 	if event is InputEventMouseButton:
@@ -728,7 +731,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dispatch(c)
 		if in_signal(c):
 			cell_picked.emit(c)
-	elif event.is_action_pressed("interact"):
+	elif Settings.just_pressed(event, "interact"):
 		cancel_stroke()
 		cam.recenter_command()
 
@@ -738,6 +741,11 @@ func next_job(u: Dictionary) -> void:
 	if not worker_visible(u):
 		_count_refused(signal_hint())
 		return
+	if crew.waits(u) or u.type == "multibot":
+		var hold := CrewTalk.reassign_block(crew, u)
+		if hold != "":
+			_count_refused(hold)
+			return
 	var jobs := SphereRobotKinds.JOBS
 	var fleet := crew.world.get("fleet") as Fleet if is_instance_valid(crew.world) else null
 	var why := ""
@@ -766,14 +774,7 @@ func next_job(u: Dictionary) -> void:
 
 ## Pad and keys: the robot under the cursor changes jobs. Leaves a rebound control alone.
 static func job_binding(pad: bool) -> InputEvent:
-	if pad:
-		var down := Settings._joy(JOY_BUTTON_DPAD_DOWN)
-		return down if Settings.find_conflict("tool_scoop", down).is_empty() else null
-	for key: Key in [KEY_N, KEY_J, KEY_K, KEY_U]:
-		var ev := Settings._key(key)
-		if Settings.find_conflict("", ev).is_empty() and not Settings.same_event(ev, pin_binding(false)):
-			return ev
-	return null
+	return _order_binding("cmd_job", pad, [KEY_J, KEY_K, KEY_U])
 
 
 ## Reuse the instruction line so orders never queue over story dialogue.
@@ -784,6 +785,9 @@ func _dispatch(cell: int, chosen: Dictionary = {}, row_job: String = "") -> void
 			return
 		if not worker_visible(chosen):
 			_count_refused(signal_hint())
+			return
+		if crew.waits(chosen):
+			_count_refused(CrewTalk.line(crew, chosen))
 			return
 		if chosen.role == "haul" or chosen.mode not in ["go", "work", "idle"]:
 			_count_refused(tr("This robot is busy."))
@@ -858,7 +862,8 @@ func _send_closest(job: String, hub: int, workers: Array[Dictionary], area: Dict
 	var distance := SphereCrew.NO_ZONE_ROUTE_M
 	var survey := crew._survey_for(hub) if job == "clean" else {}
 	for u: Dictionary in workers:
-		if is_same(u, crew.rescue) or u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
+		# A robot that waits for Lumi takes no order. As the nearest one it stopped the search for the others.
+		if crew.waits(u) or u.role != job or u.mode not in ["go", "work", "idle"] or not worker_visible(u):
 			continue
 		if keep_assigned and area.has(int(u.job)):
 			continue
@@ -868,9 +873,7 @@ func _send_closest(job: String, hub: int, workers: Array[Dictionary], area: Dict
 				continue
 			if grid.distance_m(here, cell) >= distance:
 				continue
-			if not crew._local_cell(hub, cell, crew.region_m() + 60.0, survey):
-				continue
-			if job == "clean" and not crew.can_haul(hub, cell):
+			if not crew.dispatch_reaches(job, hub, cell, survey):
 				continue
 			var d := crew.zone_dist_m(u, {cell: true})
 			if d < distance:

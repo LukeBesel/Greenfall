@@ -7,8 +7,11 @@ const HUB_KEYS: Array[String] = ["hubs_seen", "hubs_woken", "rocket_tier"]
 const HUB_PREFIXES: Array[String] = ["hub_fly_", "hub_wake_", "rocket_tier_"]
 ## Save keys older saves stand on: they stay, in this order.
 const LEGACY_STORY: Array[String] = ["tw_pad", "tw_salt", "tw_dredger", "tw_hex25", "tw_base3", "tw_crew10",
-	"tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"]
-const LEGACY_GOALS: Array[String] = ["tw_drive_6", "tw_dredger_3", "tw_pct30"]
+	"tw_pct10", "tw_dredger_3", "tw_pct15", "tw_pct20", "tw_pct25"]
+# The third Dredger is now in the story. The old sea20 key is now the 40% survey.
+# Preserve the drive and paid survey marks, without fixing the positions of side jobs.
+const LEGACY_GOALS: Array[String] = ["tw_drive_6", "tw_pct30", "tw_sea20", "tw_sea50",
+	"tw_g_pct60", "tw_g_pct70", "tw_sea75", "tw_g_pct90", "tw_sea100"]
 
 
 func _read(file: String) -> Dictionary:
@@ -48,13 +51,16 @@ func test_step_ids_are_unique_and_keep_the_save_keys() -> void:
 		assert_gt(story.find(id), at, "%s keeps its place" % id)
 		at = story.find(id)
 	var goals: Array = _steps(_route()["goals"]).map(func(d: Dictionary) -> String: return d["id"])
-	assert_eq(goals.front(), "tw_drive_6", "the drive for Rime is the first goal")
-	for id: String in LEGACY_GOALS:  # a step may move from the goals onto the story, never away
-		assert_true(goals.has(id) or story.has(id), id)
+	assert_eq(Chapters.goal_ids("tidewell"), goals, "the card reads every goal in file order")
+	assert_eq(goals.find("tw_drive_6"), 0, "the drive for Rime is the first goal")
+	at = -1
+	for id: String in LEGACY_GOALS:
+		assert_gt(goals.find(id), at, "%s keeps its place between the old milestones" % id)
+		at = goals.find(id)
 
 
 func test_every_step_has_card_text_and_a_known_type() -> void:
-	var types: Array[String] = ["stat", "robot", "hub_level", "tower", "planet_pct", "flag"]
+	var types: Array[String] = ["stat", "robot", "hub_level", "tower", "planet_pct", "flag", "tier"]
 	for d: Dictionary in _all_steps():
 		for k: String in ["text", "short", "type", "target"]:
 			assert_true(d.has(k), "%s has %s" % [d["id"], k])
@@ -90,8 +96,6 @@ func test_percent_targets_rise_and_the_story_stops_at_the_gate() -> void:
 		if d["type"] != "planet_pct":
 			continue
 		var t: float = float(d["target"])
-		if str(d["id"]) == "tw_sea20":
-			prior = 0.0  # below the gate: it already holds when the goals begin and is paid quietly
 		assert_gt(t, prior, "%s moves forward" % d["id"])
 		prior = t
 		var label: String = "%d%%" % roundi(t * 100.0)
@@ -101,6 +105,48 @@ func test_percent_targets_rise_and_the_story_stops_at_the_gate() -> void:
 			story_last = t
 	assert_almost_eq(story_last, Homeward.leave_pct(2), 0.0001, "the story ends where Rime opens")
 	assert_almost_eq(prior, 1.0, 0.0001, "the goals go on to a clean planet")
+
+
+func test_island_tasks_fit_the_actual_yards_and_unlocks() -> void:
+	var g: Dictionary = {}
+	for d: Dictionary in _steps(_route()["goals"]):
+		g[d["id"]] = d
+	var level := int(g["tw_g_base_5"]["target"])
+	var levels: Array = Economy.read_json("res://data/hub.json")["levels"]
+	assert_true(levels.any(func(d: Dictionary) -> bool: return int(d["level"]) == level))
+	assert_gte(level, int(Economy.read_json("res://data/decor.json")["unlock_hub_level"]))
+	var cap := Fleet.crew_cap_at(level)
+	assert_lte(int(g["tw_g_dredgers_6"]["target"]), cap)
+	var crew := int(g["tw_g_crew_25"]["target"])
+	assert_lte(crew, 3 * cap, "Dredgers, Scoopies and Haul Bugs alone suffice")
+	var cells := GlobeSpec.cells_for(int(GlobeSpec.of("tidewell")["frequency"]))
+	assert_lte(crew, BotFabricator.cap_for_cells(cells))
+	var finds: Dictionary = {}
+	for item: Dictionary in Treasures.others("tidewell"):
+		assert_lt(int(item["site"]), _hubs().size(), str(item["id"]))
+		finds[item["id"]] = true
+	var first_find := int(g.get("tw_g_left_4", {}).get("target", 0))
+	assert_between(first_find, 1, int(g["tw_g_left_9"]["target"]) - 1, "the first keepsakes are a smaller job")
+	assert_gte(finds.size(), int(g["tw_g_left_9"]["target"]))
+	var things: Array = Economy.read_json("res://planet/planets/tidewell/fun_catch.json")["things"]
+	assert_between(int(g["tw_g_catches_3"]["target"]), 1, int(g["tw_g_catches_7"]["target"]) - 1)
+	assert_lte(int(g["tw_g_catches_7"]["target"]), things.size(), "the sea holds as many")
+	var animals: Array = Economy.read_json("res://data/planets/tidewell/fauna.json")["species"]
+	var easy: int = animals.filter(func(d: Dictionary) -> bool: return d["where"] != "own" and float(d.get("min_planet", 0.0)) <= 0.4).size()
+	assert_lte(int(g["tw_g_animals_6"]["target"]), easy, "land and shore have as many by 40%")
+	assert_lte(int(g["tw_g_photos_4"]["target"]), easy)
+	assert_lt(int(g["tw_g_dredger_mk"]["target"]), Economy.robot_tiers.size())
+	var run: Node = autofree(load("res://planet/planets/tidewell/mail_run.gd").new())
+	assert_null(run.call("trail_target", g["tw_g_catches_3"]), "a robot hauls it up wherever Lumi is: no marker")
+	assert_eq(run.call("trail_site", g["tw_g_catches_3"]), -1)
+	var fitting: Dictionary = g.get("tw_g_robot_part", {})
+	assert_eq(str(fitting.get("key", "")), "builder_parts_fitted", "the Locker job still counts fitted parts")
+	for lock: Array in Homeward.planet_def(Homeward.planet_index("tidewell"))["needs_tech"]:
+		var tech := Homeward.tech_def(str(lock[0]))
+		var card: Dictionary = g["tw_g_pct90" if float(lock[1]) < 0.9 else "tw_sea100"]
+		assert_string_contains(str(card["why"]), str(tech["name"]))
+		assert_string_contains(str(card["why"]), str(tech["planet"]).capitalize())
+		assert_string_contains(str(card["why"]), "%d%%" % roundi(100.0 * float(tech["at"])))
 
 
 func test_route_is_as_long_as_verdances() -> void:
@@ -141,7 +187,7 @@ func test_optional_bases_each_have_a_step() -> void:
 
 func test_chapters_start_at_real_steps_in_route_order() -> void:
 	var chapters: Array = _read(DIR + "chapters.json").get("chapters", [])
-	assert_between(chapters.size(), 5, 18)
+	assert_between(chapters.size(), 5, 20)
 	var timeline: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
 	timeline.append_array(_steps(_route()["goals"]).map(func(d: Dictionary) -> String: return str(d["id"])))
 	var own: Array = _all_steps().map(func(d: Dictionary) -> String: return str(d["id"]))

@@ -15,7 +15,7 @@ const LINES: Array[Array] = [
 	# [v10pace] Five short lines (was eight, 44 s of lore): critic 15, 16 WREN lines in 3 minutes round the seed.
 	["Wait. Hold it up to the light.", 3.5],
 	["A seed tin! The Settlers left it here, long ago.", 4.5],
-	["Nothing grows here on its own any more. Somebody has to plant it.", 5.0],
+	["Grass comes back in the sunlight. Somebody has to plant this seed.", 5.0],
 	["That somebody is you, Lumi. You kept our garden alive.", 4.5],
 	["Find clean ground. Plant the seed. Then water it.", 5.0],
 ]
@@ -225,8 +225,12 @@ func take_tin() -> void:
 func _total_time() -> float:
 	var t: float = 0.0
 	for l: Array in LINES:
-		t += float(l[1])
+		t += _slot(l)
 	return t
+
+
+func _slot(l: Array) -> float:
+	return Subtitles.film_slot(tr(str(l[0])), float(l[1]))
 
 
 func _cinematic() -> void:
@@ -236,6 +240,7 @@ func _cinematic() -> void:
 	var hud: CanvasLayer = world.hud
 	hud.visible = false
 	cam.set("input_enabled", false)
+	StoryScene.stand_still(world)
 	if world.patch.input is PlayerInput:
 		(world.patch.input as PlayerInput).enabled = false
 	for i: int in _bars.size():
@@ -262,7 +267,7 @@ func _cinematic() -> void:
 		cam.set("pitch", lerpf(-0.18, -0.42, v)), 0.0, 1.0, total)
 	for l: Array in LINES:
 		world.wren.line_started.emit(str(l[0]), 1)
-		await StoryScene.wait(self, float(l[1]))
+		await StoryScene.wait(self, _slot(l))
 	for i: int in _bars.size():
 		var r: ColorRect = _bars[i]
 		var tw := create_tween()
@@ -307,9 +312,24 @@ func _sprout_moment(pos: Vector3) -> void:
 	Vfx.burst("big_sparkle", pos + OrbitUp.up(pos) * 0.3, Color(0.7, 1.0, 0.6))
 	Audio.play("chime", 0.7, -2.0)
 	Audio.play("fanfare", 0.8, -6.0)
-	world.wren.line_started.emit(tr("...It's green. Lumi, it's actually green."), 1)
+	_sprout_lines()
+
+
+## Unlike the seed tin film, play continues here. A new save resumes from its own sprout.
+func _sprout_lines() -> void:
+	var speaker: Wren = world.wren
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
+	speaker.line_started.emit(tr("...It's green. Lumi, it's actually green."), 1)
 	await StoryScene.wait(self, 4.5)
-	world.wren.line_started.emit(tr("Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."), 1)
+	if not is_inside_tree() or is_queued_for_deletion() or not is_same(GameState.flags, flags) or PlanetCfg.current != pid:
+		return
+	if not is_instance_valid(world) or world.get_instance_id() != host or not world.is_inside_tree() or world.is_queued_for_deletion():
+		return
+	if not is_instance_valid(speaker) or speaker != world.wren or not speaker.is_inside_tree() or speaker.is_queued_for_deletion():
+		return
+	speaker.line_started.emit(tr("Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."), 1)
 	_card = ""  # [v7play]
 	EventBus.tutorial_changed.emit("")
 	GameState.flags["first_sprout"] = true

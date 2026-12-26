@@ -10,11 +10,12 @@
     {"id": "animals", "name": "Animals", "icon": "leaf"},
     {"id": "frontiers", "name": "Frontiers", "icon": "map", "hide": true},
     {"id": "homeward", "name": "Homeward", "icon": "map"},
-    {"id": "sightings", "name": "Sightings", "icon": "star"}
+    {"id": "sightings", "name": "Sightings", "icon": "star"},
+    {"id": "activities", "name": "Around Town", "icon": "map", "hide": true}
   ],
   "junk": {
     "metal": {"kg_per_unit": 2.4, "hint": "Rusty, clanky, everywhere.", "desc": "Food cans, paint tins and wheel rims. All of it was built to last, and it did. The soup didn't."},
-    "plastic": {"kg_per_unit": 0.6, "hint": "Bright colours that never faded.", "desc": "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."},
+    "plastic": {"kg_per_unit": 0.6, "hint": "Bright colours that never faded.", "desc": "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."},
     "glass": {"kg_per_unit": 1.8, "hint": "Look for bottles and jugs in the trash.", "desc": "Jugs and wine bottles, a few still corked. Lumi holds each one up to the light before it goes in the chest. It slows the work down a little."},
     "rubber": {"kg_per_unit": 1.5, "hint": "Look for old tyres and boots in the trash.", "desc": "Tyres, boots and one very patient rubber duck. Old tyres hold rainwater, and that breeds mosquitoes. Clearing them helps frogs."},
     "electronics": {"kg_per_unit": 1.2, "hint": "The rarest kind of trash. Look for old laptops and TVs.", "desc": "Laptops, radios and televisions with nothing left to say. Inside are useful Parts. Lumi keeps the good ones for new robots."},
@@ -22,13 +23,13 @@
   },
   "plants": {
     "grass": {"name": "Meadow Grass", "hint": "Grows by itself on clean ground.", "desc": "The first thing to come back, always. Its roots knit the loose dust together so other plants have something to hold on to."},
-    "grass2": {"name": "Tufted Grass", "hint": "Keep cleaning: it comes up by itself.", "desc": "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."},
+    "grass2": {"name": "Tufted Grass", "hint": "Keep cleaning: it comes up by itself.", "desc": "Meadow grass has a slightly scruffier cousin. It grows in clumps. Little beetles like to make a home in the gaps."},
     "celandine": {"name": "Celandine", "hint": "A small yellow flower. It comes up by itself on clean ground.", "desc": "Glossy yellow petals that open in the sun and close when clouds pass. Bees find it before they find anything else."},
-    "gazania": {"name": "Gazania", "hint": "A striped flower. It comes up by itself on clean ground.", "desc": "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."},
+    "gazania": {"name": "Gazania", "hint": "A striped flower. It comes up by itself on clean ground.", "desc": "Poor soil won't stop it. The moment the sun comes out, the striped petals open."},
     "heliophila": {"name": "Heliophila", "hint": "A small blue flower. It comes up by itself on clean ground.", "desc": "Small blue flowers that turn to follow the sun. There are two suns here, so by evening half of them are facing the wrong way."},
-    "dandelion": {"name": "Dandelion", "hint": "First yellow, then a white puff. It comes up by itself on clean ground.", "desc": "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."},
+    "dandelion": {"name": "Dandelion", "hint": "First yellow, then a white puff. It comes up by itself on clean ground.", "desc": "One tiny white parachute, one seed dangling underneath. A single gust can send the whole lot flying."},
     "fern": {"name": "Fern", "hint": "Rarer than the flowers. Keep cleaning and one will come up.", "desc": "Fronds that unroll like slow fireworks. Ferns are very old. They have come back from worse than this."},
-    "shrub": {"name": "Shrub", "hint": "Rare and slow. Clean a lot of ground, then give it time.", "desc": "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."},
+    "shrub": {"name": "Shrub", "hint": "Rare and slow. Clean a lot of ground, then give it time.", "desc": "A low bush with enough branches to hide a nest. The birds usually spot it first."},
     "nettle": {"name": "Nettle", "hint": "Needs Hardy Nettles research.", "desc": "It stings. Caterpillars eat it anyway and seem pleased. Lumi has no skin and can't see what the fuss is about."},
     "mint": {"name": "Wild Mint", "hint": "Needs Wild Mint research.", "desc": "Crush a leaf and the whole hex smells fresh. Mint spreads quickly. Nobody minds."},
     "hedge": {"name": "Hedgerow", "hint": "Needs Hedgerows research.", "desc": "A thick green wall, full of small rustlings. A wren moved into the first one. WREN has asked twice if it can sing."},
@@ -42,16 +43,16 @@
     "marsh_mint": {"name": "Marsh Mint", "hint": "Comes up by itself on clean ground by the sea, far from Verdance.", "desc": "Mint that doesn't mind wet feet. When the tide goes out, the whole shore smells of toothpaste."}
   },
   "robots": {
-    "scoopie": {"hint": "Build one at the Bot Bay.", "desc": "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."},
-    "haulbug": {"hint": "Build one at the Bot Bay.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."},
+    "scoopie": {"hint": "Build one at the Bot Bay.", "desc": "One little cleaner, one scoop arm. You know it's found a good pile of trash when the humming starts."},
+    "haulbug": {"hint": "Build one at the Bot Bay.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n\nThe colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\nThe gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."},
     "finder": {"hint": "Build one at the Bot Bay. One is all you need.", "desc": "Its violet sensor spots useful Parts in the trash. It searches each dirty hex once and leaves the rest for your cleaners."},
     "seedling": {"hint": "Research the Seedling Blueprint, then build one at the Bot Bay.", "desc": "A patient planter. It sets sprouts one by one and pats the soil down after each."},
     "drip": {"hint": "Research the Drip Blueprint, then build one at the Bot Bay.", "desc": "A small water tank on wheels. It follows the planters and sprays until the flowers open."},
     "multibot": {"hint": "Research the Multibot Blueprint, then build one at the Bot Bay.", "desc": "It can clean, haul, plant or water, whichever you pick. It does none of them quickly. It has never once said that something isn't its job."},
-    "skimmer": {"hint": "WREN finds the plans around base level 3. Then build one at the Bot Bay.", "desc": "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
+    "skimmer": {"hint": "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay.", "desc": "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
     "frost_plow": {"hint": "Build one at the Bot Bay on Rime.", "desc": "A low, wide plow on two rubber tracks. Its warm blade thaws trash out of the ice. The ground behind it stays warm for a while, so in the evenings it tends to have company."},
-    "sand_sifter": {"hint": "Build one at the Bot Bay on Ochre.", "desc": "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."},
-    "dredger": {"hint": "Build one at the Bot Bay on Tidewell.", "desc": "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."},
+    "sand_sifter": {"hint": "Build one at the Bot Bay on Ochre.", "desc": "Four fat, soft tyres carry a drum that turns and turns. The sand falls through. The trash stays for the ride."},
+    "dredger": {"hint": "Build one at the Bot Bay on Tidewell.", "desc": "A little crane rides on a flat float. Its grab dips into the sea and closes on the trash. A bit of the sea comes up too, then drips back in."},
     "scrap_cutter": {"hint": "Build one at the Bot Bay on Anvil.", "desc": "A heavy robot on tracks with a round saw on its arm. It cuts big scrap down to bale size. You will hear it before you see it."}
   },
   "shards": {
@@ -76,7 +77,7 @@
     "dead_tree_trunk": {"name": "Old Tree Trunk", "hint": "A bare old trunk, out between the bases.", "desc": "The tree gave up the year the air went bad. The beetles moved in that autumn, and they have been very happy with it."},
     "old_drill_press": {"name": "Drill Press", "hint": "By the old mines, far from Verdance.", "desc": "A workshop drill with no workshop. The walls went, then the roof. The drill was bolted to the floor, so it stayed for the rest of its shift."},
     "old_military_compressor": {"name": "Field Compressor", "hint": "By the old mines, far from Verdance.", "desc": "A wheeled air compressor, its gauges frozen at 'enough'. It pumped up the tyres of a whole fleet of cleanup carts once."},
-    "tree_stump_01": {"name": "Tree Stump", "hint": "A sawn-off tree stump, out between the bases.", "desc": "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."},
+    "tree_stump_01": {"name": "Tree Stump", "hint": "A sawn-off tree stump, out between the bases.", "desc": "Count the rings. This tree was here before the town. Moss hides the last few."},
     "ocean_buoy": {"name": "Washed-up Buoy", "hint": "By the sea, far from Verdance.", "desc": "A channel buoy that drifted inland on a storm tide and never found its way back. Its lamp still blinks, once an hour, out of habit."},
     "wooden_crate_02": {"name": "Cargo Crate", "hint": "By the sea, far from Verdance.", "desc": "The label says forty mugs, for the island school. It's empty, so perhaps they got them."},
     "barrel_03": {"name": "Sand-Blasted Drum", "hint": "On the dry planets, far from Verdance.", "desc": "The wind has thrown grit at this drum for three hundred years. The paint is long gone, and it shines like a new spoon."},
@@ -85,7 +86,7 @@
     "small_lpg_tank": {"name": "Gas Bottle", "hint": "Out on the ice, far from Verdance.", "desc": "It ran one small heater in a drillers' hut. Whoever was up first had to light it, so everyone got very good at pretending to be asleep."},
     "portable_generator": {"name": "Field Generator", "hint": "Out on the ice, far from Verdance.", "desc": "It kept the lights on in the drill camp. The manual says to switch it off before you leave, and somebody did."},
     "utility_box_01": {"name": "Launch Utility Box", "hint": "A metal box with a door, out between the bases.", "desc": "A junction box for the launch field's lights. Someone wrote GOOD LUCK on the door in marker pen, three hundred years ago."},
-    "concrete_road_barrier_02": {"name": "Blast Barrier", "hint": "An old crowd barrier, out between the bases.", "desc": "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."}
+    "concrete_road_barrier_02": {"name": "Blast Barrier", "hint": "An old crowd barrier, out between the bases.", "desc": "Their job was to keep the crowd back from the pad. The crowd left a long time ago. The barriers are still on duty."}
   },
   "frontiers": {
     "dust_flats": {"name": "Dust Flats", "hint": "Research Dune Charts and fly there.", "desc": "Old salt flats where a solar farm once powered half a continent. Sandstorms roll in every few minutes and bury cleaned ground again; Lush hexes shelter their neighbours. The well is dry: green comes slowly here."},
@@ -103,23 +104,23 @@
     "pigeon": {"name": "Pigeon", "hint": "Where: Clean pavement in the city, by day.", "desc": "Pigeons will live anywhere people once dropped crumbs. They peck between the cracks, bob their heads as they walk and burst into the air all at once if you fly through them."},
     "sparrow": {"name": "Sparrow", "hint": "Where: Clean ground, city or wild, by day.", "desc": "Small, brown and bossy. Sparrows were the first birds to come back to swept streets, chirping from kerb to kerb."},
     "rat": {"name": "Rat", "hint": "Where: Piled-up trash, and clean towns at night.", "desc": "Rats live in the gaps between the piles. They are only tenants: clean a hex and they pack up and move to the next heap."},
-    "rabbit": {"name": "Rabbit", "hint": "Where: Blooming hexes, or greener.", "desc": "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."},
+    "rabbit": {"name": "Rabbit", "hint": "Where: Blooming hexes, or greener.", "desc": "A little green to nibble and the rabbits are back. Hop, hop, stop. If Lumi comes at them too fast, off they go in zigzags."},
     "deer": {"name": "Roe Deer", "hint": "Where: The edges of Lush ground.", "desc": "Shy grazers that keep to the edge of the green, where they can see what's coming. Approach slowly; rush them and they bound away in long, graceful leaps."},
     "fox": {"name": "Red Fox", "hint": "Where: Lush and Thriving hexes.", "desc": "A fox trots along the hedges, nose down, tail out. It watches Lumi with polite interest and keeps its distance."},
-    "bee": {"name": "Honeybee", "hint": "Where: Flowers on Lush hexes, by day.", "desc": "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."},
-    "songbird": {"name": "Robin", "hint": "Where: Thriving hexes, by day.", "desc": "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."},
+    "bee": {"name": "Honeybee", "hint": "Where: Flowers on Lush hexes, by day.", "desc": "A flower bed in full bloom hums quietly to itself. The bees came back with the flowers."},
+    "songbird": {"name": "Robin", "hint": "Where: Thriving hexes, by day.", "desc": "You hear the song long before you see the robin. Once you do, you wonder where such a little bird keeps it all."},
     "firefly": {"name": "Firefly", "hint": "Where: Thriving hexes, at night.", "desc": "Tiny green lanterns over the grass after dark. They only come where the ground is fully alive."},
     "fish": {"name": "Lake Fish", "hint": "Where: Clean lakes.", "desc": "Once the water clears you can see them: small silver schools turning together over the sand. Come too close and they scatter."},
-    "duck": {"name": "Mallard", "hint": "Where: Clean lakes beside green shores.", "desc": "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."},
-    "frog": {"name": "Green Frog", "hint": "Where: Lake shores once they're green.", "desc": "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."},
-    "lizard": {"name": "Sand Lizard", "hint": "Where: Clean desert or foundry ground, by day.", "desc": "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."},
+    "duck": {"name": "Mallard", "hint": "Where: Clean lakes beside green shores.", "desc": "All a duck asks for is a clean lake with a green shore. Give it that and it paddles about, feeds with its tail in the air and complains loudly about everything."},
+    "frog": {"name": "Green Frog", "hint": "Where: Lake shores once they're green.", "desc": "In the evening the frogs sit and sing at the water's edge. Come too close and the last note is a plop."},
+    "lizard": {"name": "Sand Lizard", "hint": "Where: Clean desert or foundry ground, by day.", "desc": "A lizard basks on a sunny patch of swept ground. A shadow passes over it. Now it's just a patch of ground."},
     "fennec": {"name": "Fennec Fox", "hint": "Where: Green ground on the desert world.", "desc": "A tiny desert fox with enormous ears. It hears Lumi's hover fans long before it sees him."},
     "seal": {"name": "Harbour Seal", "hint": "Where: Clean shores on the ice moon, and clean sea shores.", "desc": "Seals haul out on the shore once it's clean, rest with their tails in the air, and flop back if you get close."},
     "gull": {"name": "Herring Gull", "hint": "Where: Clean coasts and harbours, by day.", "desc": "Loud, white and opportunistic. Gulls wheel over the water and land wherever there's a clean bit of shore."},
-    "arctic_fox": {"name": "Arctic Fox", "hint": "Where: Green ground on the ice moon.", "desc": "White as the snow it hunts on. It shows up when the first green does, curious about the change."},
+    "arctic_fox": {"name": "Arctic Fox", "hint": "Where: Green ground on the ice moon.", "desc": "White on white when it hunts in the snow. The first patch of green brings the fox over for a closer look."},
     "heron": {"name": "Grey Heron", "hint": "Where: Clean shores at Stack Works and on the ocean world.", "desc": "Herons stand perfectly still at the water's edge, then strike. They lift off slowly on huge grey wings when disturbed."},
-    "turtle": {"name": "Pond Turtle", "hint": "Where: Clean water on the ocean world.", "desc": "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."},
-    "crane": {"name": "Cradle Crane", "hint": "Where: Over the green ground at Stack Works, by day.", "desc": "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."},
+    "turtle": {"name": "Pond Turtle", "hint": "Where: Clean water on the ocean world.", "desc": "Look between the posts. A little nose breaks the surface, then two eyes."},
+    "crane": {"name": "Cradle Crane", "hint": "Where: Over the green ground at Stack Works, by day.", "desc": "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to."},
     "glasswing": {"name": "Glasswing", "hint": "Where: High over Lush and Thriving hexes, by day.", "desc": "Glasswings are Verdance's own, and they only come back where the land below is green again. They circle in pairs, high and slow, and hardly ever flap. With the sun behind them, their long wings shine like thin glass."},
     "mossback": {"name": "Mossback", "hint": "Where: Blooming hexes or greener, city or wild.", "desc": "A small, slow grazer with a shell on its back and real moss growing on top. Nobody knows where mossbacks hid all those years, but they come back as soon as the grass does. Come too close and one tucks in tight, moss and all."},
     "skipper": {"name": "Sand Skipper", "hint": "Where: Clean shores, by day.", "desc": "Tiny six-legged scuttlers that live where the sand meets the water. A skipper runs in quick bursts, stops dead, then runs again. Listen closely and a busy shore patters like light rain."},
@@ -135,5 +136,12 @@
   "_sightings_doc": "[scope] Seen through the Telescope (ui/telescope_view.gd).",
   "sightings": {
     "first_light": {"name": "First Light", "hint": "Build a Telescope and look through it.", "desc": "The first look across the system from your own observatory. Two suns, a handful of worlds, and somewhere down there, your crews still at work."}
+  },
+  "activities": {
+    "yard_games": {"name": "Yard Games", "hint": "Look for a painted board on clean ground.", "desc": "The Scoopies set up Trash Toss. They also volunteered to be the targets."},
+    "races": {"name": "Races", "hint": "Come close to a starting line.", "desc": "Race a robot through the gates. In a flag hunt, take the flags in any order and get back to the start before time runs out."},
+    "weather": {"name": "Changing Weather", "hint": "Watch what the wind brings.", "desc": "As Verdance turns green, the wind carries fewer scraps. Some days it brings seeds."},
+    "evenings": {"name": "Town Evenings", "hint": "Visit the crew after a good clean-up.", "desc": "The crew puts up bunting and waits for Lumi. After the party, the photo stays up. So does the bunting."},
+    "favours": {"name": "Small Favours", "hint": "See who could use a hand.", "desc": "The crew has a few small jobs for Lumi. Only time for half a job? The other half will keep."}
   }
 }

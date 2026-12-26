@@ -141,6 +141,11 @@ func test_streak_leaves_the_screen_with_the_hopper_but_keeps_its_bonus() -> void
 	GameState.upgrades = upgrades
 
 
+class NearWorld extends Node:
+	var patch: Node3D
+	var hud: Node
+
+
 class DockYard extends Node:
 	var hud: HUD
 
@@ -256,6 +261,37 @@ func test_growth_shower_is_one_timed_line_with_a_clear_view_afterward() -> void:
 	assert_eq(ev._shower_elapsed, 0.0)
 	Settings.hud_mode = saved
 	AutoGrow.force = previous
+
+
+func test_a_waiting_robot_leaves_one_line_until_lumi_is_near() -> void:
+	var saved: int = Settings.hud_mode
+	Settings.hud_mode = Settings.HudMode.MINIMAL
+	var world := NearWorld.new()
+	add_child_autofree(world)
+	world.patch = Node3D.new()
+	world.add_child(world.patch)
+	var ev := EventHUD.new()
+	add_child_autofree(ev)
+	ev.set_process(false)
+	ev.events = autofree(WorldEvents.new())
+	ev.events.world = world
+	ev.events.active = {"id": "robot_hiccup", "name": "Robot Hiccup", "hint": "Help", "progress": "60 m", "left": 290.0, "pos": Vector3(60, 0, 0)}
+	ev._update_banner(0.5)
+	ev._update_banner(EventHUD.TASK_NOTICE_S - 1.0)
+	assert_true(ev._b_hint.visible, "first it says what to do")
+	ev._update_banner(1.5)
+	assert_false(ev._b_hint.visible or ev._b_prog.visible, "then one line")
+	assert_eq(ev._shown_id, "robot_hiccup", "the name and the time stay")
+	world.patch.position = Vector3(55, 0, 0)
+	ev._update_banner(0.1)
+	assert_true(ev._b_hint.visible and ev._b_prog.visible, "near the robot")
+	world.patch.position = Vector3.ZERO
+	ev._update_banner(0.1)
+	assert_false(ev._b_hint.visible)
+	ev.events.active["left"] = EventHUD.TASK_LAST_S
+	ev._update_banner(0.1)
+	assert_true(ev._b_hint.visible, "little time left")
+	Settings.hud_mode = saved
 
 
 func test_long_level_gifts_clear_the_player_at_large_interface_scales() -> void:

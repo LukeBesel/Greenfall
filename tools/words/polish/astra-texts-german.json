@@ -1,0 +1,941 @@
+{
+  "english": [],
+  "words": {
+    "de": [
+      {
+        "id": "Clean hexes near your base to reach the bridge controls.",
+        "was": "Säubere Hexfelder nahe deiner Basis, um zur Brückensteuerung zu kommen.",
+        "now": "Räum die Hexfelder bei der Basis bis zur Brückensteuerung frei."
+      },
+      {
+        "id": "A painted sign, stuck in the trash. Clean this hex and it comes free.",
+        "was": "Ein bemaltes Schild, es steckt im Müll fest. Säubere dieses Hexfeld, dann kommt es frei.",
+        "now": "Ein bemaltes Schild steckt im Müll fest. Räum dieses Hexfeld frei, dann löst es sich."
+      },
+      {
+        "id": "The course is still under trash. Hexes to clean: %d",
+        "was": "Die Strecke liegt noch unter Müll. Felder zu reinigen: %d",
+        "now": "Die Strecke liegt noch unter Müll. Räum noch %d Hexfelder frei."
+      },
+      {
+        "id": "A zone needs at least one robot. Erase the paint to send none.",
+        "was": "Eine Zone braucht mindestens einen Roboter. Entferne die Markierung, um keinen zu schicken.",
+        "now": "Jede Zone braucht mindestens einen Roboter. Soll keiner hin, lösch die Markierung."
+      },
+      {
+        "id": "%s has one job. A Multibot can change jobs.",
+        "was": "%s hat eine Aufgabe. Ein Multibot kann sie wechseln.",
+        "now": "%s hat eine feste Aufgabe. Ein Multibot kann wechseln."
+      },
+      {
+        "id": "Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance.",
+        "was": "Basisstufe %d ist das Ende der Demo. Im vollen Spiel geht es bis Stufe 5, dann starten Raketen zum Rest von Verdance.",
+        "now": "Die Demo geht bis Basisstufe %d. In der Vollversion erreichst du Stufe 5 und fliegst mit der Rakete zu den anderen Basen."
+      },
+      {
+        "id": "The launch pad is waiting, but the rest of Verdance is in the full game.",
+        "was": "Die Startrampe wartet, aber der Rest von Verdance ist im vollen Spiel.",
+        "now": "Die Startrampe wartet. In der Vollversion kannst du ganz Verdance erkunden."
+      },
+      {
+        "id": "Your base has grown as far as the demo goes.",
+        "was": "Deine Basis ist so weit gewachsen, wie die Demo reicht.",
+        "now": "Deine Basis hat die höchste Stufe der Demo erreicht."
+      },
+      {
+        "id": "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over.",
+        "was": "Im vollen Spiel baut Lumi die Basis bis Stufe 5 aus, lässt ganze Bezirke ergrünen und fliegt mit Raketen zu den anderen Basen des Planeten. Dein Demo-Fortschritt wird übernommen.",
+        "now": "In der Vollversion baut Lumi die Basis bis Stufe 5 aus, macht ganze Bezirke wieder grün und fliegt zu den anderen Basen. Dein Fortschritt aus der Demo bleibt erhalten."
+      },
+      {
+        "id": "Keep playing: the first district stays open, at base level %d.",
+        "was": "Weiterspielen: Der erste Bezirk bleibt offen, auf Basisstufe %d.",
+        "now": "Du kannst im ersten Bezirk auf Basisstufe %d weiterspielen."
+      },
+      {
+        "id": "Every patch you clean down there turns into a bed like these. You are bringing the garden back.",
+        "was": "Jedes Stück, das du da unten säuberst, wird zu einem Beet wie diesen. Du bringst den Garten zurück.",
+        "now": "Überall, wo du da unten aufräumst, entsteht so ein Beet. Du holst den Garten zurück."
+      },
+      {
+        "id": "Clear this bank for rocket parts. I'll light the way.",
+        "was": "Säubere dieses Ufer für Raketenteile. Ich leuchte dir den Weg.",
+        "now": "Räum das Ufer frei für Raketenteile. Ich leuchte dir."
+      },
+      {
+        "id": "Building resumes automatically when the reserve is safe.",
+        "was": "Sobald die Reserve reicht, geht der Bau automatisch weiter.",
+        "now": "Sobald genug für die Reserve übrig bleibt, geht der Bau weiter."
+      },
+      {
+        "id": "No jobs for this mix. Building resumes when a job opens.",
+        "was": "Keine Arbeit für diese Mischung. Der Bau startet bei Bedarf wieder.",
+        "now": "Keine Arbeit für diese Auswahl. Bei Bedarf geht der Bau weiter."
+      },
+      {
+        "id": "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else.",
+        "was": "Mittelklick geht, Rechtsklick benutzt, Rad hoch springt, Rad runter öffnet eine Leiste mit allem anderen.",
+        "now": "Mittelklick zum Gehen, Rechtsklick zum Benutzen. Rad hoch zum Springen, runter für alle anderen Aktionen."
+      },
+      {
+        "id": "Strong keeps the way to the next goal in view and speaks up sooner when you are lost.",
+        "was": "Stark zeigt den Weg zum nächsten Ziel immer an und meldet sich früher, wenn du nicht weiterweißt.",
+        "now": "Mit „Stark“ siehst du immer den Weg zum nächsten Ziel und bekommst früher Hilfe, wenn du feststeckst."
+      },
+      {
+        "id": "Skipping is in Juno's tabs. You keep every reward.",
+        "was": "Überspringen kannst du in Junos Tabs. Du behältst jede Belohnung.",
+        "now": "In Junos Tabs kannst du Rätsel überspringen. Du behältst alles."
+      },
+      {
+        "id": "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode.",
+        "was": "Roboter, Scans und die Karte zeigen ihre Bedeutung auch durch Formen. Mit einem Farbenblind-Modus immer an.",
+        "now": "Formen helfen dir, Roboter, Scans und Karte zu lesen. Im Modus für Farbsehschwäche immer aktiv."
+      },
+      {
+        "id": "The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed.",
+        "was": "Der Müll hier ist zäher, deshalb schafft dieser Roboter nur %d %% Tempo. Der %s ist dafür gebaut und arbeitet mit vollem Tempo.",
+        "now": "Bei diesem Müll schafft der Roboter nur %d %% seines Tempos. Der %s ist dafür gebaut und arbeitet so schnell wie sonst."
+      },
+      {
+        "id": "Up to %d grabs per scoop, even on one big piece.",
+        "was": "Bis zu %d Griffe auf einmal, auch am selben großen Teil.",
+        "now": "Bis zu %d Griffe pro Zug, auch am selben großen Teil."
+      },
+      {
+        "id": "No robots yet. Build one at the Bot Bay, then style it here.",
+        "was": "Noch keine Roboter. Bau einen in der Bot-Bucht, dann gestalte ihn hier.",
+        "now": "Noch keine Roboter. Bau einen in der Bot-Bucht und gestalte ihn hier."
+      },
+      {
+        "id": "Nothing to fit: the crew already has these parts, or you have too few.",
+        "was": "Nichts zu montieren: Das Team hat diese Teile schon, oder du hast zu wenige.",
+        "now": "Die Teile sind schon eingebaut oder reichen nicht fürs ganze Team."
+      },
+      {
+        "id": "Each dim shape is something still out there. Choose one for a hint.",
+        "was": "Jede dunkle Form ist etwas, das noch da draußen ist. Wähl eine für einen Tipp.",
+        "now": "Hinter jedem Umriss steckt ein Fund. Wähl ihn für einen Tipp."
+      },
+      {
+        "id": "Hint: Curio Capsules, on the Requests reward track at the workbench.",
+        "was": "Tipp: Kuriositätenkapseln, auf der Belohnungsleiste der Aufträge an der Werkbank.",
+        "now": "Tipp: Such die Kuriositätenkapseln auf der Auftragsleiste an der Werkbank."
+      },
+      {
+        "id": "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery.",
+        "was": "Für die Rente gibt es ein paar Teile zurück. Name und Persönlichkeit behält der Roboter in der Gärtnerei.",
+        "now": "Geht ein Roboter in Rente, bekommst du Teile zurück. In der Gärtnerei behält er Namen und Charakter."
+      },
+      {
+        "id": "Old or Mk I-II robots can retire here and look after the nursery garden.",
+        "was": "Alte Roboter und solche mit Mk I-II können hier in Rente gehen und sich um die Gärtnerei kümmern.",
+        "now": "Ältere Roboter und Modelle der Stufen Mk I und II können hier in Rente gehen und gärtnern."
+      },
+      {
+        "id": "Opens the Locker: style Lumi and your robots",
+        "was": "Öffnet den Spind: gestalte Lumi und deine Roboter",
+        "now": "Im Spind gestaltest du Lumi und deine Roboter"
+      },
+      {
+        "id": "Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.",
+        "was": "Such etwa %d m vom Landehof an der Straße zur Gartenzeile. Gib ein Leckerli, um Freundschaft zu schließen.",
+        "now": "Such etwa %d m vom Landehof entfernt an der Straße zur Gartenzeile. Ein Leckerli macht euch zu Freunden."
+      },
+      {
+        "id": "%d built  ·  full: a higher base level gives more spots",
+        "was": "%d gebaut  ·  voll: eine höhere Basisstufe gibt mehr Plätze",
+        "now": "%d · Basis voll. Ausbauen"
+      },
+      {
+        "id": "Rockets to the rest of Verdance are in the full game. The demo stays in the first district.",
+        "was": "Raketen zum Rest von Verdance gibt es im vollen Spiel. Die Demo bleibt im ersten Bezirk.",
+        "now": "In der Demo bleibst du im ersten Bezirk. In der Vollversion fliegst du per Rakete weiter."
+      },
+      {
+        "id": "The tunes and chimes when you finish or earn something.",
+        "was": "Die Melodien und Klänge, wenn du etwas schaffst oder verdienst.",
+        "now": "Melodien und Töne für erledigte Aufgaben und Belohnungen."
+      },
+      {
+        "id": "Lower runs faster but blurs the 3D view. Menus stay sharp.",
+        "was": "Niedriger läuft schneller, macht die 3D-Ansicht aber unscharf. Menüs bleiben scharf.",
+        "now": "Kleinere Werte machen das Spiel flüssiger. Nur die 3D-Ansicht wird unschärfer."
+      },
+      {
+        "id": "Walks a short route by itself and shows how smoothly the game runs.",
+        "was": "Geht von selbst eine kurze Strecke und zeigt, wie flüssig das Spiel läuft.",
+        "now": "Lumi geht von selbst ein Stück, damit du siehst, wie flüssig das Spiel läuft."
+      },
+      {
+        "id": "Press the controller button for %s. Wait to keep the old one.",
+        "was": "Drück den Controller-Knopf für %s. Warte, um den alten zu behalten.",
+        "now": "Drück die Taste am Controller für %s. Warte, um die alte zu behalten."
+      },
+      {
+        "id": "Press the key for %s. Esc keeps the old one.",
+        "was": "Drück die Taste für %s. Esc behält die alte.",
+        "now": "Taste für %s wählen. Esc ändert nichts."
+      },
+      {
+        "id": "No screen flashes, shaking or flicker; a steadier camera.",
+        "was": "Kein Aufblitzen, Wackeln oder Flackern; eine ruhigere Kamera.",
+        "now": "Ruhigere Kamera ohne Blitzen, Wackeln oder Flackern."
+      },
+      {
+        "id": "Pick a world you've visited to watch its crew. The one you stand on can't see itself.",
+        "was": "Wähl eine besuchte Welt, um ihrem Team zuzusehen. Die, auf der du stehst, sieht sich nicht selbst.",
+        "now": "Schau dem Team auf einer anderen Welt zu. Du kannst jede wählen, die du schon besucht hast."
+      },
+      {
+        "id": "Find scratched CDs in the trash. Each has one play left.",
+        "was": "Such im Müll nach zerkratzten CDs. Jede spielt nur noch ein Mal.",
+        "now": "Such im Müll nach zerkratzten CDs. Jede läuft nur noch einmal."
+      },
+      {
+        "id": "A card in crayon. 'See first: my robot, Helper.'",
+        "was": "Eine Karte, mit Wachsmalstift geschrieben. „Zuerst sehen: meinen Roboter Helfer.“",
+        "now": "Eine Karte in Wachsmalkreide. „Zuerst sehen: meinen Roboter Helfer.“"
+      },
+      {
+        "id": "Clean around our bases, Lumi. At {pct} we can fit the Orbital drive.",
+        "was": "Säubere die Gegend um unsere Basen, Lumi. Bei {pct} können wir den Orbitalantrieb montieren.",
+        "now": "Räum rund um unsere Basen auf, Lumi. Bei {pct} können wir den Orbitalantrieb einbauen."
+      },
+      {
+        "id": "The tips of its spines glow amber at dusk. It ate a beetle on camera. Sorry.",
+        "was": "Die Spitzen seiner Stacheln leuchten in der Dämmerung bernsteinfarben. Er hat vor der Kamera einen Käfer gefressen. Tut uns leid.",
+        "now": "Im Abendlicht glühen seine Stachelspitzen wie Bernstein. Er hat vor der Kamera einen Käfer gefressen. Tut uns leid."
+      },
+      {
+        "id": "Clear the marked hex to reach the next slag gate.",
+        "was": "Mach das markierte Hexfeld sauber, um an den nächsten Schlackenschieber zu kommen.",
+        "now": "Räum das markierte Hexfeld frei, um zum nächsten Schlackenschieber zu gelangen."
+      },
+      {
+        "id": "Each world gives fuel and power for the trip home. Visit and clean all five.",
+        "was": "Jede Welt gibt Treibstoff und Energie für den Heimflug. Besuch und säubere alle fünf.",
+        "now": "Besuch alle fünf Welten und räum dort auf. Jede liefert Treibstoff und Energie für den Heimflug."
+      },
+      {
+        "id": "Fuel and power are full. Let's finish cleaning every world before we leave.",
+        "was": "Treibstoff und Energie reichen. Räumen wir vor dem Abflug noch alle Welten vollständig auf.",
+        "now": "Treibstoff und Energie reichen. Räumen wir vor dem Abflug noch alle fünf Welten auf."
+      },
+      {
+        "id": "Clear the hexes round the Corran Rig pad. It lies close by.",
+        "was": "Säubere die Hexfelder rund um den Landeplatz auf Corrans Plattform. Sie liegen ganz in der Nähe.",
+        "now": "Räum die Hexfelder am Landeplatz auf Corrans Plattform frei. Dort liegen die Kopfhörer."
+      },
+      {
+        "id": "They knew they would never see them grown. You have, {name}.",
+        "was": "Sie wussten, dass sie sie nie groß sehen würden. Du hast sie gesehen, {name}.",
+        "now": "Sie wussten, so groß würden sie die Bäume nie sehen. Du schon, {name}."
+      },
+      {
+        "id": "The crane at {base} lifts its first coil.",
+        "was": "Der Kran von {base} hebt die erste Stahlrolle.",
+        "now": "Im {base} hebt der Kran die erste Stahlrolle."
+      },
+      {
+        "id": "The canteen sign lights up at {base}.",
+        "was": "In {base} leuchtet das Kantinenschild wieder.",
+        "now": "In der {base} strahlt das Kantinenschild wieder."
+      },
+      {
+        "id": "The signals at {base} turn green one by one.",
+        "was": "Die Signale in {base} schalten eins nach dem anderen auf Grün.",
+        "now": "Am {base} springt ein Signal nach dem anderen auf Grün."
+      },
+      {
+        "id": "The winch at {base} hauls a load out of the pit.",
+        "was": "Die Winde von {base} zieht eine Ladung aus der Grube.",
+        "now": "In der {base} zieht die Winde eine Ladung nach oben."
+      },
+      {
+        "id": "Water flows into the basin at {base} again.",
+        "was": "In {base} fließt wieder Wasser ins Becken.",
+        "now": "Das Becken der {base} füllt sich wieder mit Wasser."
+      },
+      {
+        "id": "The ore chute at {base} opens again.",
+        "was": "Die Erzschütte von {base} öffnet sich wieder.",
+        "now": "Am {base} öffnet sich die Erzschütte wieder."
+      },
+      {
+        "id": "The big wheel at {base} dips into the canal.",
+        "was": "In {base} taucht das große Rad ins Wasser.",
+        "now": "An der {base} taucht das große Rad in den Kanal."
+      },
+      {
+        "id": "Rain spills from cup to cup at {base}.",
+        "was": "In {base} fließt Regenwasser von Becher zu Becher.",
+        "now": "Im {base} läuft Regenwasser von Becher zu Becher."
+      },
+      {
+        "id": "All three kilns at {base} are warm again.",
+        "was": "Alle drei Öfen in {base} sind wieder warm.",
+        "now": "In der {base} sind alle drei Öfen wieder warm."
+      },
+      {
+        "id": "An iron ball rolls down the tracks at {base}.",
+        "was": "Eine Eisenkugel rollt in {base} die Gleise hinab.",
+        "now": "Am {base} rollt eine Eisenkugel die Gleise hinab."
+      },
+      {
+        "id": "The turntable at {base} swings the engine round.",
+        "was": "Die Drehscheibe in {base} dreht die Lok.",
+        "now": "An der {base} wendet die Drehscheibe die Lok."
+      },
+      {
+        "id": "A streak of light crosses the glass at {base}.",
+        "was": "Ein Lichtstreif wandert über das Glas von {base}.",
+        "now": "Ein Lichtstreifen wandert über das Glas in der {base}."
+      },
+      {
+        "id": "A fine mist falls from the pipes at {base}.",
+        "was": "Feiner Nebel sinkt aus den Rohren von {base} herab.",
+        "now": "Im {base} sinkt feiner Nebel aus den Rohren."
+      },
+      {
+        "id": "Lights run along the bridge at {base}.",
+        "was": "Auf der Brücke bei {base} geht ein Licht nach dem anderen an.",
+        "now": "Ein Licht nach dem anderen erhellt die Brücke der {base}."
+      },
+      {
+        "id": "A ribbon of steel unrolls at {base}.",
+        "was": "In {base} rollt sich ein Band aus Stahl ab.",
+        "now": "Im {base} rollt sich ein Stahlband ab."
+      },
+      {
+        "id": "Light climbs the tower at {base}.",
+        "was": "Ein Licht wandert am Turm von {base} nach oben.",
+        "now": "Am {base} wandert ein Licht den Turm hinauf."
+      },
+      {
+        "id": "Paper lanterns drift above the roofs of {base}.",
+        "was": "Papierlaternen steigen über die Dächer von {base}.",
+        "now": "Über den Dächern am {base} schweben Papierlaternen."
+      },
+      {
+        "id": "Three stoves at {base} let off steam.",
+        "was": "{base} lässt dreimal Dampf ab.",
+        "now": "In der Anlage „{base}“ lassen drei Öfen Dampf ab."
+      },
+      {
+        "id": "Vines climb the old steel frame at {base}.",
+        "was": "In {base} ranken sich Pflanzen am Stahlgerüst empor.",
+        "now": "In „{base}“ ranken sich Pflanzen am alten Stahlgerüst."
+      },
+      {
+        "id": "The shift whistle blows again at {base}.",
+        "was": "Im {base} pfeift es wieder zum Schichtwechsel.",
+        "now": "Im {base} ertönt wieder die Schichtpfeife."
+      }
+    ],
+    "es": [
+      {
+        "id": "The course is still under trash. Hexes to clean: %d",
+        "was": "El recorrido sigue bajo la basura. Casillas por limpiar: %d",
+        "now": "La basura cubre el circuito. Hexágonos por limpiar: %d"
+      },
+      {
+        "id": "A zone needs at least one robot. Erase the paint to send none.",
+        "was": "Una zona necesita al menos un robot. Borra la pintura para no enviar ninguno.",
+        "now": "Cada zona necesita al menos un robot. Si no quieres enviar ninguno, bórrala."
+      },
+      {
+        "id": "Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance.",
+        "was": "El nivel de base %d es el tope de la demo. El juego completo llega hasta el nivel 5 y luego lanza cohetes al resto de Verdance.",
+        "now": "En la demo puedes mejorar la base hasta el nivel %d. En el juego completo llegas al nivel 5 y vuelas en cohete al resto de Verdance."
+      },
+      {
+        "id": "The launch pad is waiting, but the rest of Verdance is in the full game.",
+        "was": "La plataforma de lanzamiento espera, pero el resto de Verdance está en el juego completo.",
+        "now": "La plataforma te espera. En el juego completo podrás explorar todo Verdance."
+      },
+      {
+        "id": "Your base has grown as far as the demo goes.",
+        "was": "Tu base ha crecido hasta donde llega la demo.",
+        "now": "Tu base ha alcanzado el nivel máximo de la demo."
+      },
+      {
+        "id": "Keep playing: the first district stays open, at base level %d.",
+        "was": "Seguir jugando: el primer distrito sigue abierto, con la base a nivel %d.",
+        "now": "Puedes seguir jugando en el primer distrito con la base en el nivel %d."
+      },
+      {
+        "id": "Building resumes automatically when the reserve is safe.",
+        "was": "La construcción se reanuda sola cuando hay fondos de sobra.",
+        "now": "La producción se reanuda cuando puedas pagar sin tocar la reserva."
+      },
+      {
+        "id": "No jobs for this mix. Building resumes when a job opens.",
+        "was": "Sin tareas para esta mezcla. La producción se reanudará cuando haya trabajo.",
+        "now": "No hay trabajo para estos modelos. En cuanto lo haya, se reanuda el montaje."
+      },
+      {
+        "id": "The Fabricator charges for each new robot as soon as work starts.",
+        "was": "El Fabricador cobra cada robot al empezar a construirlo.",
+        "now": "El Fabricador cobra cada robot al iniciar el montaje."
+      },
+      {
+        "id": "No need to hold the button for the highest jump.",
+        "was": "No hace falta mantener el botón para el salto más alto.",
+        "now": "Un toque basta para saltar lo más alto posible."
+      },
+      {
+        "id": "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else.",
+        "was": "El clic central camina, el clic derecho usa, la rueda arriba salta y la rueda abajo abre una barra con todo lo demás.",
+        "now": "Clic central para andar, derecho para usar. Rueda arriba para saltar y abajo para ver las demás acciones."
+      },
+      {
+        "id": "Strong keeps the way to the next goal in view and speaks up sooner when you are lost.",
+        "was": "Fuerte mantiene a la vista el camino al próximo objetivo y avisa antes cuando te pierdes.",
+        "now": "Con «Fuerte» siempre ves el camino a tu objetivo y recibes ayuda antes si te pierdes."
+      },
+      {
+        "id": "Skipping is in Juno's tabs. You keep every reward.",
+        "was": "La opción de saltar está en las pestañas de Juno. Conservas todas las recompensas.",
+        "now": "En las pestañas de Juno puedes saltarte acertijos sin perder recompensas."
+      },
+      {
+        "id": "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode.",
+        "was": "Los robots, los escaneos y el mapa también muestran con formas lo que indican. Siempre activo con un modo daltónico.",
+        "now": "Los robots, los escaneos y el mapa usan formas además de colores. Siempre activo en modo daltónico."
+      },
+      {
+        "id": "Starting kit: just Lumi. Heirlooms add to it.",
+        "was": "Equipo inicial: solo Lumi. Las herencias añaden más.",
+        "now": "Empiezas con Lumi y las herencias que elijas."
+      },
+      {
+        "id": "The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed.",
+        "was": "La basura de aquí es más dura, así que limpia al %d%% de velocidad. El %s está hecho para ella y trabaja a pleno rendimiento.",
+        "now": "Con esta basura, el robot trabaja al %d%% de su velocidad normal. El %s está diseñado para recogerla sin perder velocidad."
+      },
+      {
+        "id": "The trash left here lies deeper, so every robot works slower now.",
+        "was": "La basura que queda está más honda, así que ahora todos los robots trabajan más despacio.",
+        "now": "La basura que queda está más enterrada. Ahora todos los robots tardan más en recogerla."
+      },
+      {
+        "id": "Check every %ds for a spare robot to move for free. Paid work ends first. New orders wait.",
+        "was": "Busca cada %d s un robot libre para trasladarlo gratis. Antes se termina el trabajo pagado. Los pedidos nuevos esperan.",
+        "now": "Cada %d s busca un robot libre para trasladarlo gratis. Primero termina los pedidos pagados. Los nuevos esperan."
+      },
+      {
+        "id": "Hold more trash and stop less often to press bales.",
+        "was": "Guarda más basura y para menos veces a prensar pacas.",
+        "now": "Lleva más basura y detente menos a prensar pacas."
+      },
+      {
+        "id": "Press by hand for Perfect bonuses. Switch back here for automatic bales.",
+        "was": "Prensa a mano para ganar el bonus de paca perfecta. Vuelve aquí para activar el modo automático.",
+        "now": "Prensa a mano para ganar más por las pacas perfectas. Aquí puedes volver al modo automático."
+      },
+      {
+        "id": "Nothing to fit: the crew already has these parts, or you have too few.",
+        "was": "Nada que instalar: el equipo ya tiene estas piezas o a ti te faltan.",
+        "now": "Las piezas ya están instaladas o no alcanzan para todo el equipo."
+      },
+      {
+        "id": "Each dim shape is something still out there. Choose one for a hint.",
+        "was": "Cada silueta tenue es algo que aún está ahí fuera. Elige una para ver una pista.",
+        "now": "Cada silueta oculta algo que te queda por encontrar. Elige una para ver una pista."
+      },
+      {
+        "id": "Hint: Curio Capsules, on the Requests reward track at the workbench.",
+        "was": "Pista: Cápsulas de curiosidades, entre las recompensas de los Encargos del banco de trabajo.",
+        "now": "Pista: mira los premios de Encargos en el banco de trabajo. Hay Cápsulas de curiosidades."
+      },
+      {
+        "id": "The CD player goes quiet. The day's music comes back.",
+        "was": "El reproductor se calla. Vuelve la música del día.",
+        "now": "El CD deja de sonar. Vuelve la música del día."
+      },
+      {
+        "id": "The music comes from the CD player, so it's softer far away from it.",
+        "was": "La música sale del reproductor de CD, así que lejos suena más bajo.",
+        "now": "Al alejarte del reproductor de CD, la música suena más bajo."
+      },
+      {
+        "id": "Lumi takes a picture of each base on arrival, and \"after\" pictures as it gets clean.",
+        "was": "Lumi saca una foto de cada base al llegar, y fotos de «después» a medida que queda limpia.",
+        "now": "Lumi fotografía cada base al llegar y hace fotos del «después» a medida que la limpias."
+      },
+      {
+        "id": "The \"after\" picture comes when the land round the base is half clean.",
+        "was": "La foto de «después» llega cuando la tierra alrededor de la base está medio limpia.",
+        "now": "La foto del «después» aparece al limpiar la mitad del terreno que rodea la base."
+      },
+      {
+        "id": "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery.",
+        "was": "Jubilarlo devuelve unas piezas, y el robot conserva su nombre y su personalidad en el vivero.",
+        "now": "Al jubilar a un robot recuperas piezas. En el vivero conserva su nombre y su personalidad."
+      },
+      {
+        "id": "Old or Mk I-II robots can retire here and look after the nursery garden.",
+        "was": "Los robots viejos o Mk I-II pueden jubilarse aquí y cuidar el jardín del vivero.",
+        "now": "Los robots viejos y los Mk I y II pueden jubilarse y cuidar el jardín del vivero."
+      },
+      {
+        "id": "Garden bonus: plants grow %d%% faster (up to %d%%).",
+        "was": "Bonus del jardín: las plantas crecen un %d%% más rápido (hasta un %d%%).",
+        "now": "En el jardín, las plantas crecen un %d%% más rápido (hasta un %d%%)."
+      },
+      {
+        "id": "You pay for each robot when work starts. Set a model to 0 to skip it.",
+        "was": "Pagas cada robot al empezar su montaje. Pon un modelo a 0 para omitirlo.",
+        "now": "Pagas al empezar el montaje. Pon un modelo a 0 para no fabricarlo."
+      },
+      {
+        "id": "Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.",
+        "was": "Busca a unos %d m del Patio de aterrizaje, por el camino de la Calle de los Jardines. Dale un premio para hacerte su amigo.",
+        "now": "Busca a unos %d m del Patio de aterrizaje, camino de la Calle de los Jardines. Dale un premio para ganarte su amistad."
+      },
+      {
+        "id": "How weathered the paint looks: fresh from the ark, or three hundred years of dust.",
+        "was": "Lo gastada que se ve la pintura: recién salida del arca o trescientos años de polvo.",
+        "now": "Pintura recién salida del arca o cubierta de trescientos años de polvo."
+      },
+      {
+        "id": "A custom look can use the bonus of any design you have unlocked.",
+        "was": "Un aspecto propio puede usar el bonus de cualquier diseño desbloqueado.",
+        "now": "Tu aspecto puede usar la ventaja de cualquier diseño desbloqueado."
+      },
+      {
+        "id": "Each profile has its own progress. Settings are shared.",
+        "was": "Cada perfil tiene su propio progreso. Los ajustes son compartidos.",
+        "now": "Cada perfil guarda su progreso. Todos comparten los ajustes."
+      },
+      {
+        "id": "Tier: a higher tier makes every robot of this kind work faster.",
+        "was": "Rango: un rango más alto hace que cada robot de este tipo trabaje más rápido.",
+        "now": "Al subir de rango, todos los robots de este tipo trabajan más rápido."
+      },
+      {
+        "id": "%d built  ·  full: a higher base level gives more spots",
+        "was": "%d construidos  ·  lleno: un nivel de base más alto da más plazas",
+        "now": "%d · Sin sitio. Amplía la base"
+      },
+      {
+        "id": "Rockets to the rest of Verdance are in the full game. The demo stays in the first district.",
+        "was": "Los cohetes al resto de Verdance están en el juego completo. La demo se queda en el primer distrito.",
+        "now": "En la versión completa vuelas en cohete al resto de Verdance. La demo solo incluye el primer distrito."
+      },
+      {
+        "id": "The tunes and chimes when you finish or earn something.",
+        "was": "Las melodías y campanillas al terminar o ganar algo.",
+        "now": "Melodías y avisos de tareas cumplidas y premios."
+      },
+      {
+        "id": "Low runs fastest. Ultra looks best and needs a strong graphics card.",
+        "was": "Bajo es lo más rápido. Ultra se ve mejor y necesita una tarjeta gráfica potente.",
+        "now": "«Bajo» da más fluidez. «Ultra» se ve mejor y exige una gráfica potente."
+      },
+      {
+        "id": "Lower runs faster but blurs the 3D view. Menus stay sharp.",
+        "was": "Más baja va más rápido, pero la vista 3D se ve borrosa. Los menús siguen nítidos.",
+        "now": "Si la bajas, el juego va más fluido. Solo se pierde nitidez en 3D."
+      },
+      {
+        "id": "Walks a short route by itself and shows how smoothly the game runs.",
+        "was": "Hace un recorrido corto por sí sola y muestra con qué fluidez va el juego.",
+        "now": "Lumi hace un recorrido corto para que veas con qué fluidez va el juego."
+      },
+      {
+        "id": "Button icons. Automatic matches your controller.",
+        "was": "Iconos de los botones. Automático se adapta a tu mando.",
+        "now": "Iconos de botones. «Automático» usa los de tu mando."
+      },
+      {
+        "id": "Press the controller button for %s. Wait to keep the old one.",
+        "was": "Pulsa el botón del mando para: %s. Espera para dejar el de antes.",
+        "now": "Pulsa el botón del mando para %s o espera para conservar el actual."
+      },
+      {
+        "id": "Press the key for %s. Esc keeps the old one.",
+        "was": "Pulsa la tecla para: %s. Esc deja la de antes.",
+        "now": "Elige tecla para %s. Esc cancela el cambio."
+      },
+      {
+        "id": "%s would be left without a button. Give it another one first.",
+        "was": "%s se quedaría sin botón. Asígnale otro primero.",
+        "now": "%s se quedaría sin botón. Asígnale otro antes."
+      },
+      {
+        "id": "No screen flashes, shaking or flicker; a steadier camera.",
+        "was": "Sin destellos, sacudidas ni parpadeos; una cámara más estable.",
+        "now": "Cámara más estable, sin destellos, sacudidas ni parpadeos."
+      },
+      {
+        "id": "Pick a world you've visited to watch its crew. The one you stand on can't see itself.",
+        "was": "Elige un mundo que hayas visitado para ver a su equipo. El mundo en el que estás no puede verse a sí mismo.",
+        "now": "Elige otro mundo que ya hayas visitado para ver a su equipo en acción."
+      },
+      {
+        "id": "Find scratched CDs in the trash. Each has one play left.",
+        "was": "Busca CD rayados entre la basura. A cada uno le queda una escucha.",
+        "now": "Busca CD rayados en la basura. Solo puedes oírlos una vez."
+      },
+      {
+        "id": "Wood slats on cast feet. Cats like to sleep on it.",
+        "was": "Listones de madera sobre patas de hierro fundido. A los gatos les encanta dormir en él.",
+        "now": "Banco de madera con patas de hierro fundido. A los gatos les encanta dormir aquí."
+      },
+      {
+        "id": "Look for mint lights along the Garden Row road.",
+        "was": "Busca luces de color verde menta a lo largo del camino a la Calle de los Jardines.",
+        "now": "Busca luces verde menta camino de la Calle de los Jardines."
+      },
+      {
+        "id": "No lift. The crash broke your lift coil. Verdance has a spare at Garden Row.",
+        "was": "Sin elevación. El choque rompió tu bobina de elevación. Hay una de repuesto en la Calle de los Jardines, en Verdance.",
+        "now": "No podemos despegar. El golpe rompió la bobina de elevación. En la Calle de los Jardines de Verdance hay otra."
+      },
+      {
+        "id": "Wake the Windpump for a lift coil. Build your rocket here.",
+        "was": "Despierta la Bomba de viento para conseguir una bobina de elevación. Construye aquí tu cohete.",
+        "now": "Despierta la Bomba de viento para conseguir la bobina de elevación. Monta aquí el cohete."
+      },
+      {
+        "id": "Where the miners turned ice into rocket fuel. Wake it for Parts.",
+        "was": "Aquí los mineros hacían combustible de cohete con hielo. Despierta la planta para conseguir piezas.",
+        "now": "Aquí los mineros convertían hielo en combustible para cohetes. Despierta la planta y recibe piezas."
+      },
+      {
+        "id": "Ferry Cut. Wake the Ferry Lantern. One day the ferry can cross again.",
+        "was": "Canal del Transbordador. Despierta el Farol del transbordador. Algún día el transbordador podrá volver a cruzar.",
+        "now": "Canal del Transbordador. Despierta el Farol del transbordador. Algún día volverá a cruzar."
+      },
+      {
+        "id": "Wake the Windpump at Garden Row for a spare lift coil.",
+        "was": "Despierta la Bomba de viento de la Calle de los Jardines para obtener una bobina de elevación.",
+        "now": "La Bomba de viento de la Calle de los Jardines tiene una bobina de repuesto. Despiértala."
+      },
+      {
+        "id": "Clear the hexes round the Corran Rig pad. It lies close by.",
+        "was": "Limpia los hexágonos alrededor de la pista de la Plataforma de Corran. Están muy cerca.",
+        "now": "En la Plataforma de Corran, limpia los hexágonos junto a la pista. Están cerca."
+      },
+      {
+        "id": "They knew they would never see them grown. You have, {name}.",
+        "was": "Sabían que nunca los verían crecidos. Tú sí los has visto, {name}.",
+        "now": "Sabían que nunca llegarían a ver los manglares tan grandes. Tú sí, {name}."
+      },
+      {
+        "id": "Three stoves at {base} let off steam.",
+        "was": "{base} suelta tres bocanadas de vapor.",
+        "now": "Tres hornos de {base} sueltan vapor."
+      },
+      {
+        "id": "The shift whistle blows again at {base}.",
+        "was": "Suena la sirena del relevo en la {base}.",
+        "now": "Vuelve a sonar la sirena del relevo en la {base}."
+      }
+    ],
+    "fr": [
+      {
+        "id": "The course is still under trash. Hexes to clean: %d",
+        "was": "Le parcours est encore sous les déchets. Cases à nettoyer : %d",
+        "now": "Les déchets couvrent la piste. Hexagones à nettoyer : %d"
+      },
+      {
+        "id": "A zone needs at least one robot. Erase the paint to send none.",
+        "was": "Il faut au moins un robot par zone. Efface la zone pour n'en envoyer aucun.",
+        "now": "Chaque zone doit avoir au moins un robot. Si tu n'en veux aucun, efface la zone."
+      },
+      {
+        "id": "Base level %d is the top of the demo. The full game goes all the way to level 5, then launches rockets to the rest of Verdance.",
+        "was": "La démo s'arrête à la base niveau %d. Le jeu complet va jusqu'au niveau 5, puis envoie des fusées vers le reste de Verdance.",
+        "now": "Dans la démo, ta base peut atteindre le niveau %d. Dans le jeu complet, tu passes au niveau 5 et tu explores Verdance en fusée."
+      },
+      {
+        "id": "The launch pad is waiting, but the rest of Verdance is in the full game.",
+        "was": "Le pas de tir attend, mais le reste de Verdance est dans le jeu complet.",
+        "now": "Le pas de tir t'attend. Dans le jeu complet, tu peux explorer tout Verdance."
+      },
+      {
+        "id": "Keep playing: the first district stays open, at base level %d.",
+        "was": "Continuer : le premier quartier reste ouvert, base au niveau %d.",
+        "now": "Tu peux continuer à jouer dans le premier quartier avec ta base au niveau %d."
+      },
+      {
+        "id": "Building resumes automatically when the reserve is safe.",
+        "was": "La construction reprend dès que la réserve est assurée.",
+        "now": "La fabrication reprend dès que tu peux payer sans puiser dans la réserve."
+      },
+      {
+        "id": "No jobs for this mix. Building resumes when a job opens.",
+        "was": "Aucune tâche pour cette répartition. La construction reprendra dès qu'une tâche se libère.",
+        "now": "Aucun travail pour ces modèles. La fabrication reprendra dès qu'il y en aura."
+      },
+      {
+        "id": "The Fabricator charges for each new robot as soon as work starts.",
+        "was": "La fabrication de chaque robot est facturée dès le début du montage.",
+        "now": "Tu paies chaque robot dès le début du montage."
+      },
+      {
+        "id": "No need to hold the button for the highest jump.",
+        "was": "Pas besoin de maintenir le bouton pour sauter le plus haut.",
+        "now": "Une seule pression suffit pour sauter le plus haut possible."
+      },
+      {
+        "id": "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else.",
+        "was": "Clic milieu pour marcher, clic droit pour utiliser, molette haut pour sauter, molette bas pour ouvrir une barre avec tout le reste.",
+        "now": "Clic du milieu pour marcher, clic droit pour agir. Molette vers le haut pour sauter, vers le bas pour voir les autres actions."
+      },
+      {
+        "id": "Strong keeps the way to the next goal in view and speaks up sooner when you are lost.",
+        "was": "Fort garde le chemin du prochain objectif à l'écran et t'aide plus tôt quand tu es perdu.",
+        "now": "Avec « Fort », le chemin reste visible et tu reçois de l'aide plus tôt si tu te perds."
+      },
+      {
+        "id": "Skipping is in Juno's tabs. You keep every reward.",
+        "was": "Tu peux les passer dans les onglets de Juno. Tu gardes toutes les récompenses.",
+        "now": "Passe les énigmes dans les onglets de Juno sans perdre tes récompenses."
+      },
+      {
+        "id": "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode.",
+        "was": "Les robots, les scans et la carte utilisent aussi des formes pour se faire comprendre. Toujours activé avec un mode daltonien.",
+        "now": "Des formes servent aussi de repères sur les robots, les scans et la carte. Toujours actif en mode daltonien."
+      },
+      {
+        "id": "Starting kit: just Lumi. Heirlooms add to it.",
+        "was": "Kit de départ : juste Lumi. Les héritages le complètent.",
+        "now": "Au départ, tu as Lumi et les héritages que tu choisis."
+      },
+      {
+        "id": "The trash here is tougher, so it cleans at %d%% speed. The %s is built for it and works at full speed.",
+        "was": "Les déchets sont plus coriaces ici, alors il nettoie à %d %% de sa vitesse. Le %s est fait pour ça et travaille à pleine vitesse.",
+        "now": "Ces déchets ralentissent ce robot. Il travaille à %d %% de sa vitesse normale. Le %s garde toute sa vitesse."
+      },
+      {
+        "id": "The trash left here lies deeper, so every robot works slower now.",
+        "was": "Les déchets qui restent sont plus profonds, alors chaque robot travaille plus lentement.",
+        "now": "Le reste des déchets est enfoui plus profondément. Tous les robots ralentissent."
+      },
+      {
+        "id": "Check every %ds for a spare robot to move for free. Paid work ends first. New orders wait.",
+        "was": "Toutes les %d s, cherche un robot libre à transférer gratuitement. Les travaux payés se terminent, les commandes attendent.",
+        "now": "La navette cherche un robot libre toutes les %d s. Transfert gratuit après les commandes payées. Les nouvelles attendent."
+      },
+      {
+        "id": "Nothing to fit: the crew already has these parts, or you have too few.",
+        "was": "Rien à installer : l'équipe a déjà ces pièces, ou il t'en manque.",
+        "now": "Ces pièces sont déjà montées ou il en manque pour l'équipe."
+      },
+      {
+        "id": "Each dim shape is something still out there. Choose one for a hint.",
+        "was": "Chaque forme sombre est une chose encore à trouver. Choisis-en une pour un indice.",
+        "now": "Chaque silhouette cache une découverte. Choisis-en une pour avoir un indice."
+      },
+      {
+        "id": "There is room for a Museum at this planet's home base.",
+        "was": "Il y a de la place pour un Musée à la base principale de cette planète.",
+        "now": "La base principale de cette planète a de la place pour un musée."
+      },
+      {
+        "id": "Hint: Curio Capsules, on the Requests reward track at the workbench.",
+        "was": "Indice : les Capsules à curiosités, parmi les récompenses des demandes à l'établi.",
+        "now": "Indice : à l'établi, les Demandes offrent des Capsules à curiosités en récompense."
+      },
+      {
+        "id": "Hint: keep scooping without stopping until the streak meter is full.",
+        "was": "Indice : continue de ramasser sans t'arrêter jusqu'à remplir la jauge de série.",
+        "now": "Indice : ramasse les déchets sans pause pour remplir la jauge de série."
+      },
+      {
+        "id": "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back.",
+        "was": "Tes CD passent de temps en temps pendant que tu travailles, avec du calme entre deux. Choisis-en un ici, ou Aléatoire, pour les enchaîner.",
+        "now": "Tes CD passent de temps en temps pendant le travail, avec des pauses. Pour les enchaîner, choisis un CD ici ou « Aléatoire »."
+      },
+      {
+        "id": "The music comes from the CD player, so it's softer far away from it.",
+        "was": "La musique vient du lecteur CD : de loin, elle est plus douce.",
+        "now": "Plus tu t'éloignes du lecteur CD, moins tu entends la musique."
+      },
+      {
+        "id": "The \"after\" picture comes when the land round the base is half clean.",
+        "was": "La photo « après » vient quand les terres autour de la base sont à moitié propres.",
+        "now": "La photo « après » apparaît une fois la moitié des alentours de la base nettoyée."
+      },
+      {
+        "id": "Retiring gives a few Parts back, and the robot keeps its name and personality in the nursery.",
+        "was": "La retraite rend quelques pièces, et le robot garde son nom et sa personnalité à la pépinière.",
+        "now": "Un robot à la retraite te rend des pièces. Il garde son nom et son caractère à la pépinière."
+      },
+      {
+        "id": "Old or Mk I-II robots can retire here and look after the nursery garden.",
+        "was": "Les vieux robots et les Mk I-II peuvent prendre leur retraite ici et s'occuper du jardin de la pépinière.",
+        "now": "Les robots âgés et les Mk I et II peuvent prendre leur retraite ici et jardiner à la pépinière."
+      },
+      {
+        "id": "New orders are on hold. Switch off the shuttle to build again.",
+        "was": "Les nouvelles commandes attendent. Coupe la navette pour reprendre la fabrication.",
+        "now": "Les commandes attendent. Désactive la navette pour relancer la fabrication."
+      },
+      {
+        "id": "You pay for each robot when work starts. Set a model to 0 to skip it.",
+        "was": "Tu paies chaque robot au début du montage. Mets un modèle à 0 pour l'ignorer.",
+        "now": "Tu paies au début du montage. Mets un modèle à 0 pour ne plus le fabriquer."
+      },
+      {
+        "id": "Look about %d m from Landing Yard along the Garden Row road. Give a treat to make friends.",
+        "was": "Cherche à environ %d m de la Cour d'atterrissage, le long de la route de l'Allée des Jardins. Offre une friandise pour devenir amis.",
+        "now": "Cherche sur la route de l'Allée des Jardins, à environ %d m de la Cour d'atterrissage. Offre une friandise pour te faire un ami."
+      },
+      {
+        "id": "How weathered the paint looks: fresh from the ark, or three hundred years of dust.",
+        "was": "L'usure de la peinture : tout juste sortie de l'arche, ou trois cents ans de poussière.",
+        "now": "Peinture neuve au départ de l'arche ou couverte de trois siècles de poussière."
+      },
+      {
+        "id": "Optional 9/10 · Carry one bale to the scale. Haul Bugs don’t count.",
+        "was": "Facultatif 9/10 · Porte une balle à la balance. Les Haul Bugs ne comptent pas.",
+        "now": "Facultatif 9/10 · Apporte une balle à la balance. Pas celles des Haul Bugs."
+      },
+      {
+        "id": "Each profile has its own progress. Settings are shared.",
+        "was": "Chaque profil a sa propre progression. Les paramètres sont partagés.",
+        "now": "Chaque profil garde sa progression. Les réglages sont communs à tous."
+      },
+      {
+        "id": "Tier: a higher tier makes every robot of this kind work faster.",
+        "was": "Rang : un rang plus élevé fait travailler plus vite chaque robot de ce type.",
+        "now": "Plus le rang est élevé, plus les robots de ce type travaillent vite."
+      },
+      {
+        "id": "%d built  ·  full: a higher base level gives more spots",
+        "was": "%d construits  ·  complet : un niveau de base plus haut donne plus de places",
+        "now": "%d · Base pleine. Agrandis-la"
+      },
+      {
+        "id": "An idle robot you bring will work at the new base.",
+        "was": "Le robot que tu emmènes travaillera à la nouvelle base.",
+        "now": "Emmène un robot libre, il travaillera à la nouvelle base."
+      },
+      {
+        "id": "Rockets to the rest of Verdance are in the full game. The demo stays in the first district.",
+        "was": "Les fusées vers le reste de Verdance sont dans le jeu complet. La démo reste dans le premier quartier.",
+        "now": "Dans le jeu complet, tu explores le reste de Verdance en fusée. La démo se limite au premier quartier."
+      },
+      {
+        "id": "%s by %s: it will only play once, then break. Play now?",
+        "was": "%s par %s : il ne jouera qu'une fois, puis il cassera. L'écouter maintenant ?",
+        "now": "%s par %s. Le CD se brisera après une écoute. L'écouter maintenant ?"
+      },
+      {
+        "id": "The tunes and chimes when you finish or earn something.",
+        "was": "Les airs et carillons quand tu termines ou gagnes quelque chose.",
+        "now": "Mélodies et carillons de fin de tâche ou de récompense."
+      },
+      {
+        "id": "Low runs fastest. Ultra looks best and needs a strong graphics card.",
+        "was": "Bas est le plus rapide. Ultra est le plus beau et demande une carte graphique puissante.",
+        "now": "« Bas » est plus fluide. « Ultra » embellit le jeu et exige une bonne carte graphique."
+      },
+      {
+        "id": "Lower runs faster but blurs the 3D view. Menus stay sharp.",
+        "was": "Plus bas, le jeu est plus rapide mais la vue 3D est plus floue. Les menus restent nets.",
+        "now": "Réduis l'échelle pour gagner en fluidité. Seule la 3D perd en netteté."
+      },
+      {
+        "id": "Walks a short route by itself and shows how smoothly the game runs.",
+        "was": "Parcourt seul un court trajet et montre si le jeu est fluide.",
+        "now": "Lumi marche tout seul pour tester la fluidité du jeu."
+      },
+      {
+        "id": "Button icons. Automatic matches your controller.",
+        "was": "Icônes des boutons. Automatique s'adapte à ta manette.",
+        "now": "Icônes des boutons. « Automatique » détecte ta manette."
+      },
+      {
+        "id": "Press the controller button for %s. Wait to keep the old one.",
+        "was": "Appuie sur le bouton de manette pour « %s ». Attends pour garder l'ancien.",
+        "now": "Appuie sur le bouton choisi pour « %s » ou attends pour garder l'actuel."
+      },
+      {
+        "id": "Press the key for %s. Esc keeps the old one.",
+        "was": "Appuie sur la touche pour %s. Échap garde l'ancienne.",
+        "now": "Touche pour %s. Échap pour garder l'actuelle."
+      },
+      {
+        "id": "%s would be left without a button. Give it another one first.",
+        "was": "« %s » n'aurait plus de bouton. Donne-lui-en d'abord un autre.",
+        "now": "« %s » n'aurait plus de bouton. Attribue-lui d'abord un autre."
+      },
+      {
+        "id": "WREN's lines and story captions, with the speaker's name.",
+        "was": "Les répliques de WREN et les textes de l'histoire, avec le nom de qui parle.",
+        "now": "Les répliques de WREN et les sous-titres du récit indiquent qui parle."
+      },
+      {
+        "id": "No screen flashes, shaking or flicker; a steadier camera.",
+        "was": "Pas de flashs, de tremblements ni de scintillements ; une caméra plus stable.",
+        "now": "Une caméra plus stable, sans flashs, secousses ni scintillements."
+      },
+      {
+        "id": "Pick a world you've visited to watch its crew. The one you stand on can't see itself.",
+        "was": "Choisis un monde visité pour regarder son équipe. Celui où tu te trouves ne peut pas se voir.",
+        "now": "Choisis un autre monde déjà visité pour observer son équipe."
+      },
+      {
+        "id": "Find scratched CDs in the trash. Each has one play left.",
+        "was": "Cherche des CD rayés dans les déchets. Il reste une écoute à chacun.",
+        "now": "Cherche des CD rayés dans les déchets. Une seule écoute par CD."
+      },
+      {
+        "id": "Nothing new to build yet. More opens as the base grows.",
+        "was": "Rien de nouveau à construire pour l'instant. D'autres projets s'ouvriront quand la base grandira.",
+        "now": "Rien à construire pour l'instant. Agrandis la base pour débloquer la suite."
+      },
+      {
+        "id": "Lumi untangles the net. Out drops one boot, one bottle and a very surprised crab shell. The buoy bobs free.",
+        "was": "Lumi démêle le filet. En tombent une botte, une bouteille et une carapace de crabe très surprise. La bouée se libère.",
+        "now": "Lumi démêle le filet. Il en tombe une botte, une bouteille et une carapace de crabe très surprise. La bouée est libre."
+      },
+      {
+        "id": "The spots on Juno's wings match the lantern glow.",
+        "was": "Les taches sur les ailes de Juno sont de la même couleur que la lueur de sa lanterne.",
+        "now": "Les taches sur les ailes de Juno ont la couleur de sa lanterne."
+      },
+      {
+        "id": "No lift. The crash broke your lift coil. Verdance has a spare at Garden Row.",
+        "was": "Impossible de décoller. Le choc a cassé ta bobine de sustentation. Il y en a une de rechange dans l'Allée des Jardins sur Verdance.",
+        "now": "Décollage impossible. Le choc a cassé ta bobine de sustentation. L'Allée des Jardins, sur Verdance, en a une de rechange."
+      },
+      {
+        "id": "Wake the Windpump for a lift coil. Build your rocket here.",
+        "was": "Réveille l'éolienne de pompage pour obtenir une bobine de sustentation. Construis ta fusée ici.",
+        "now": "Réveille l'éolienne de pompage pour avoir une bobine de sustentation. Monte ta fusée ici."
+      },
+      {
+        "id": "Where the miners turned ice into rocket fuel. Wake it for Parts.",
+        "was": "Ici, les mineurs changeaient la glace en carburant pour fusées. Réveille l'usine pour obtenir des pièces.",
+        "now": "Les mineurs y faisaient du carburant pour fusées avec la glace. Réveille l'usine pour des pièces."
+      },
+      {
+        "id": "Squat cooling towers over still basins, a brick pump house.",
+        "was": "Des tours de refroidissement trapues sur des bassins calmes et une station de pompage en brique.",
+        "now": "Des tours de refroidissement basses, des bassins calmes et une station de pompage en briques."
+      },
+      {
+        "id": "Clear the hexes round the Corran Rig pad. It lies close by.",
+        "was": "Nettoie les hexagones autour de l'aire de la Plateforme de Corran. Il est tout près.",
+        "now": "Nettoie les hexagones près de la piste de la Plateforme de Corran. Il est là."
+      },
+      {
+        "id": "They knew they would never see them grown. You have, {name}.",
+        "was": "Ils savaient qu'ils ne les verraient jamais grands. Toi, tu les as vus, {name}.",
+        "now": "Ils savaient qu'ils ne verraient pas ces arbres si grands. Toi si, {name}."
+      },
+      {
+        "id": "Three stoves at {base} let off steam.",
+        "was": "{base} lâche trois bouffées de vapeur.",
+        "now": "À {base}, trois poêles dégagent de la vapeur."
+      }
+    ]
+  }
+}

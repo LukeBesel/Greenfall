@@ -18,14 +18,37 @@ var _shut: Dictionary = {}     # cells with something solid in the way
 var _state: PackedByteArray    # copies: the search runs beside the game
 var _flags: PackedByteArray
 var _found := PackedInt32Array()
+var _planet: String
+var _save_flags: Dictionary
 
 
 func setup(p_grid: SphereGrid, p_cells: SphereCells, p_radius: float) -> void:
 	grid = p_grid
 	cells = p_cells
 	radius = p_radius
+	_planet = PlanetCfg.current
+	_save_flags = GameState.flags
 	_state = cells.state.duplicate()
 	_flags = cells.flags.duplicate()
+
+
+# A search can outlive the sea it started on. Only the main thread asks about nodes.
+func _same_sea() -> bool:
+	if _planet != PlanetCfg.current or not is_same(_save_flags, GameState.flags):
+		return false
+	if solids.is_null():
+		return true
+	if not solids.is_valid():
+		return false
+	var field: Object = solids.get_object()
+	return not field is Node or SiteReach._alive(field)
+
+
+func here(run: Variant) -> bool:
+	if not SiteReach._alive(run) or not _same_sea():
+		return false
+	var world: Node = run.get_parent()
+	return SiteReach._alive(world) and world.get("launching") != true
 
 
 func open(c: int) -> bool:
@@ -81,20 +104,24 @@ func find(a: int, b: int, tree: SceneTree) -> PackedInt32Array:
 		while not WorkerThreadPool.is_task_completed(task):
 			await tree.process_frame
 		WorkerThreadPool.wait_for_task_completion(task)
+		if not _same_sea():
+			return PackedInt32Array()
 		lane = _found
 		if lane.is_empty() or not await _shut_solids(lane, a, b, tree):
 			break
-	return lane
+	return lane if _same_sea() else PackedInt32Array()
 
 
 func _shut_solids(lane: PackedInt32Array, a: int, b: int, tree: SceneTree) -> bool:
-	if not solids.is_valid():
+	if solids.is_null() or not _same_sea():
 		return false
 	var more: bool = false
 	var t0: int = Time.get_ticks_usec()
 	for i: int in range(0, lane.size(), 2):
 		if Time.get_ticks_usec() - t0 > LOOK_USEC:
 			await tree.process_frame
+			if solids.is_null() or not _same_sea():
+				return false
 			t0 = Time.get_ticks_usec()
 		for s: Array in solids.call(grid.centers[lane[i]], 45.0):
 			for c: int in lane.slice(maxi(i - 2, 0), i + 3):

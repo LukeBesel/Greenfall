@@ -86,6 +86,7 @@ func _ready() -> void:
 		ovp.disable_3d = true
 	var obb: BuildBudget = BuildBudget.current
 	await orbit.build(self)
+	SaveManager.build_over()  # [ss-damage] a build a script error cut short is never saved
 	if building:
 		if obb and DevHooks.has("load-report"):
 			print("[slice] globe build spread over %d frames, longest slice %.0f ms (%s)" % [obb.frames, obb.longest_us / 1000.0, obb.longest_at])
@@ -159,6 +160,8 @@ func salvage_materials(type_id: String, vol: float) -> void:
 	if m.is_empty():
 		return
 	var got: float = vol * float(m.get("per_unit", 0.1))
+	if str(m["id"]) == "parts":
+		got *= RobotParts.scoop_share()
 	GameState.add_currency(str(m["id"]), BigNum.from_float(got))
 	if orbit:
 		GameState.inc_stat("parts_salvaged", got)

@@ -51,6 +51,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.flags.erase("rime_fun_ice_blocks")
 	GameState.flags.erase("rime_hall")
+	GameState.flags.erase("rime_tracks")
 	_world.free()
 	_world = null
 
@@ -74,6 +75,7 @@ func _open(p_state: Dictionary = {}, bare: bool = false) -> void:
 ## The real land, called settled at once (its meshes are not wanted here).
 class Settled extends Node3D:
 	var land: Node3D
+	var cleared: Array[Vector3] = []
 	var _edges: Array:
 		get:
 			return land.get("_edges")
@@ -83,6 +85,7 @@ class Settled extends Node3D:
 	func is_settled() -> bool:
 		return true
 	func clear_disc(d: Vector3, r: float) -> void:
+		cleared.append(d)
 		land.call("clear_disc", d, r)
 	func line_near(d: Vector3, r: float) -> bool:
 		return land.call("line_near", d, r)
@@ -333,6 +336,59 @@ func test_it_makes_way_for_a_story_chapters_ice() -> void:
 		_piece.call("_tend")
 	var after: Transform3D = _piece.get("_spots")["breakfast"]
 	assert_gt(after.origin.distance_to(before.origin), 20.0, "it stands somewhere else")
+
+
+## The last tracks lays seven fields round base 3, up to 22 m wide from their middle, beside the same trail.
+func test_a_standing_one_makes_way_for_a_field_of_the_last_tracks() -> void:
+	_open()
+	var before: Vector3 = _go_to("letterbox").global_position
+	var d: Vector3 = before.normalized()
+	GameState.flags["rime_tracks"] = {"ice": {"f2": [d.x, d.y, d.z, 21.0]}}
+	for k: int in 8:
+		_piece.call("_tend")
+	for b: Node3D in (_piece.get("_blocks") as Dictionary).values():
+		assert_gt(b.global_position.distance_to(before), 21.0, "no block of ice stands in the field")
+	var after: Variant = (_piece.get("_spots") as Dictionary).get("letterbox")
+	assert_true(after is Transform3D, "it has another place")
+	if after is Transform3D:
+		assert_gt((after as Transform3D).origin.distance_to(before), 21.0)
+
+
+## Most scenes are smaller than the room _tend() asks for beside a chapter's ice. In the ring between the two a
+## place was found and given up again for ever, and the block never stood.
+func test_a_place_just_beside_a_chapters_ice_is_not_found_again_and_again() -> void:
+	_open()
+	for k: int in 6:
+		_piece.call("_tend")
+	var before: Transform3D = _piece.get("_spots")["breakfast"]
+	var half: Vector3 = _piece.call("_size_of", "breakfast")
+	var r: float = Vector2(half.x, half.z).length() + 0.4
+	assert_lt(r, Blocks.TALE_M, "a small scene")
+	var off: float = 20.0 + 5.0 + (r + Blocks.TALE_M) * 0.5
+	var d: Vector3 = before.origin.normalized().rotated(before.basis.x.normalized(), off / _terrain.R)
+	GameState.flags["rime_hall"] = {"ice": {"floor": [d.x, d.y, d.z, 20.0]}}
+	_world.patch.global_position = before.origin
+	for k: int in 12:
+		_piece.call("_tend")
+	var after: Variant = (_piece.get("_spots") as Dictionary).get("breakfast")
+	assert_true(after is Transform3D, "it has a place and keeps it")
+	if after is Transform3D:
+		assert_gt(((after as Transform3D).origin.normalized() * _terrain.R).distance_to(d * _terrain.R), 25.0 + Blocks.TALE_M, "clear of the ice")
+
+
+func test_no_trash_stays_inside_one_that_got_another_place() -> void:
+	_open()
+	var before: Vector3 = _go_to("letterbox").global_position
+	var d: Vector3 = before.normalized()
+	GameState.flags["rime_tracks"] = {"ice": {"f2": [d.x, d.y, d.z, 21.0]}}
+	for k: int in 8:
+		_piece.call("_tend")
+	var b: Node3D = _go_to("letterbox")
+	if b == null:
+		return
+	var at: Vector3 = b.global_position.normalized()
+	assert_gt(b.global_position.distance_to(before), 21.0, "it stands somewhere else")
+	assert_true((_piece.get("land") as Settled).cleared.any(func(c: Vector3) -> bool: return c.distance_to(at) * _terrain.R < 0.5), "the ground under it was cleared there too")
 
 
 func test_nothing_is_left_behind() -> void:

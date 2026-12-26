@@ -147,16 +147,21 @@ static func photo(id: String, have: bool) -> MuseumHall.Baked:
 		box.call(Vector3(0.4, 0.09, 0.024), Vector3(0, 0.095, 0.001), Color(0.24, 0.25, 0.17))
 		var who: Array = VISITORS.get(id.trim_prefix("photo_"), [id.trim_prefix("pic_"), Color.WHITE])
 		var species: String = str(who[0])
-		var m: Mesh = FaunaModels.mesh(species + "_fly" if species in FLYERS else species)
+		var ink: Color = who[1]
+		var lk: Dictionary = FaunaRules.look(species, "")
+		if not lk.is_empty():
+			ink = Color.WHITE.lerp(Color.html(str(lk["tint"])), float(lk.get("amount", 0.7)))
+		var flies: bool = species in FLYERS or not FaunaModels.has(species)
+		var m: Mesh = FaunaModels.painted(FaunaModels.mesh(species + "_fly" if flies else species))
 		# Side on, a little towards the camera. A flyer is seen from above instead.
-		var turn := Basis.from_euler(Vector3(deg_to_rad(62.0), 0, 0) if species in FLYERS else Vector3(0, deg_to_rad(68.0 if n % 2 == 0 else -68.0), 0))
+		var turn := Basis.from_euler(Vector3(deg_to_rad(62.0), 0, 0) if flies else Vector3(0, deg_to_rad(68.0 if n % 2 == 0 else -68.0), 0))
 		var bb: AABB = Transform3D(turn, Vector3.ZERO) * m.get_aabb()
 		var s: float = minf(0.34 / maxf(bb.size.x, 0.01), 0.25 / maxf(bb.size.y, 0.01))
 		var c: Vector3 = bb.get_center()
-		var y: float = 0.2 - c.y * s if species in FLYERS else 0.075 - bb.position.y * s
+		var y: float = 0.2 - c.y * s if flies else 0.075 - bb.position.y * s
 		var flat := Transform3D(Basis.from_scale(Vector3(s, s, 0.012 / maxf(bb.size.z, 0.01))) * turn, Vector3(-c.x * s, y, 0.02 - c.z * 0.012 / maxf(bb.size.z, 0.01)))
 		for i: int in m.get_surface_count():
-			MuseumHall.add_to(sets, MATTE, MuseumHall._arrays(m, i), flat, who[1], true, true)
+			MuseumHall.add_to(sets, MATTE, MuseumHall._arrays(m, i), flat, ink, true, true)
 	_made[key] = MuseumHall.finish(sets)
 	return _made[key]
 

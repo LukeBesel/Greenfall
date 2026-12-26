@@ -7,6 +7,9 @@ uniform vec4 gauge_color : source_color = vec4(0.25, 0.886, 0.94, 1.0);
 uniform float fill : hint_range(0.0, 1.0) = 0.0;
 uniform float pulse : hint_range(0.0, 1.0) = 0.0;
 uniform float power = 1.0;
+// Shapes beside colours: a notch where the Perfect band starts (0 = none), a slit when overfull.
+uniform float band_mark : hint_range(0.0, 1.0) = 0.0;
+uniform float over_mark : hint_range(0.0, 1.0) = 0.0;
 
 varying vec2 panel;
 varying float front;
@@ -25,6 +28,12 @@ void fragment() {
 	float edge = mix(-0.74, 0.74, fill);
 	float bar = strip * max(0.0, smoothstep(-0.74 - aa.x, -0.74 + aa.x, p.x)
 		- smoothstep(edge - aa.x, edge + aa.x, p.x));
+	if (band_mark > 0.0) {
+		float notch = 1.0 - smoothstep(0.03, 0.03 + aa.x, abs(p.x - mix(-0.74, 0.74, band_mark)));
+		notch *= 1.0 - smoothstep(0.26 - aa.y, 0.26 + aa.y, abs(p.y + 0.52));
+		bar = mix(bar, 1.0 - bar, notch);
+		bar *= 1.0 - over_mark * (1.0 - smoothstep(0.04, 0.04 + aa.y, abs(p.y + 0.52)));
+	}
 	float glow = exp(-dot(p, p) * 4.2) * (0.06 + pulse * 1.1);
 	// A soft diagonal highlight from the sky moves with the viewing angle as the door opens.
 	float band = p.y + 0.5 * p.x - 0.62 + dot(NORMAL, VIEW) * 0.38;

@@ -10,6 +10,7 @@ const DEFAULTS: Dictionary = {
 	"trigger_press": 0.3, "trigger_release": 0.15, "interact_buffer_s": 0.15,
 	"scoop_tap_s": 0.3, "settle_s": 0.06, "focus_click_s": 0.15,
 	"sprint_tap_s": 0.3, "sprint_first_tap_s": 0.22,
+	"boost_idle_s": 0.3, "full_hop_s": 0.5, "wheel_rest_s": 0.25, "swipe_min": 3.0,
 }
 
 static var _cfg: Dictionary = {}

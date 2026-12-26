@@ -1,0 +1,72 @@
+{
+	"_doc": "Ochre's own robot characters, laid over data/robot_character.json (docs/ROBOT_CHARACTER.md).",
+	"traits": {
+		"two_suns": {
+			"weight": 3,
+			"text": "Can't decide which sun to look at.",
+			"habits": [{"act": "two_suns", "when": "idle", "every": [18, 40]}, {"act": "two_suns", "when": "work", "every": [35, 75]}]
+		},
+		"heaps": {
+			"weight": 3,
+			"text": "Builds the neatest sandcastles on Ochre.",
+			"models": ["sand_sifter"],
+			"habits": [{"act": "heap_twice", "when": "work", "every": [40, 85]}, {"act": "heap_twice", "when": "idle", "every": [45, 90]}],
+			"without": ["heap"]
+		},
+		"grit": {
+			"weight": 2,
+			"text": "Hates sand. Works in sand.",
+			"habits": [{"act": "shake_sand", "when": "work", "every": [16, 36]}, {"act": "shake_sand", "when": "idle", "every": [14, 30]}]
+		},
+		"sun_naps": {
+			"weight": 2,
+			"text": "Takes one nap per sun.",
+			"habits": [{"act": "sun_naps", "when": "idle", "every": [24, 54], "still": true}]
+		},
+		"familiar_grain": {
+			"weight": 3,
+			"text": "Knows one grain of sand by name.",
+			"models": ["sand_sifter"],
+			"habits": [{"act": "familiar_grain", "when": "work", "every": [31, 68], "still": true}, {"act": "familiar_grain", "when": "idle", "every": [42, 82], "still": true}]
+		},
+		"lizard_crossing": {
+			"weight": 2,
+			"text": "Checks both ways for lizards.",
+			"not_models": ["skimmer", "dredger"],
+			"habits": [{"act": "lizard_crossing", "when": "road", "every": [28, 64], "still": true}, {"act": "lizard_crossing", "when": "idle", "every": [57, 110], "still": true}]
+		}
+	},
+	"acts": {
+		"sun_naps": {
+			"s": 2.3,
+			"look": "sky",
+			"ch": {
+				"look": [[0, 0], [0.25, 0.65], [0.5, 0], [1, 0], [1.25, 0.65], [1.5, 0]],
+				"head_turn": [[0, 0], [0.3, 16], [0.9, 16], [1.28, -24], [1.9, -24], [2.3, 0]],
+				"head_nod": [[0, 0], [0.25, 0], [0.6, -19], [0.9, -19], [1.2, 0], [1.3, 0], [1.65, -19], [1.97, -19], [2.3, 0]]
+			},
+			"cues": [[0.37, "face", "sleepy", 0.63], [1.43, "face", "sleepy", 0.62]]
+		},
+		"familiar_grain": {
+			"s": 2.2,
+			"look": "ground",
+			"ch": {
+				"look": [[0, 0], [0.32, 0.85], [1.78, 0.85], [2.2, 0]],
+				"head_turn": [[0, 0], [0.35, 14], [0.88, -12], [1.74, -12], [2.15, 0]],
+				"head_tilt": [[0, 0], [0.67, 0], [0.93, 13], [1.2, 13], [1.45, 0]],
+				"head_nod": [[0, 0], [1.22, 0], [1.42, -11], [1.65, 0]]
+			},
+			"cues": [[0.95, "face", "happy", 1]]
+		},
+		"lizard_crossing": {
+			"s": 2.1,
+			"look": "ground",
+			"ch": {
+				"look": [[0, 0], [0.4, 0.8], [1.78, 0.8], [2.1, 0]],
+				"head_turn": [[0, 0], [0.4, 37], [0.7, 37], [1.2, -40], [1.55, -40], [1.9, 0]],
+				"head_tilt": [[0, 0], [1.12, 0], [1.38, -10], [1.7, 0]]
+			}
+		}
+	},
+	"keepsakes": {"spoon": {"weight": 4}, "key": {"weight": 3}}
+}

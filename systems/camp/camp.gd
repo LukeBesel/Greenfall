@@ -299,10 +299,10 @@ func repair_bench() -> void:
 		set_bench_ok(true)
 		repairing = false
 		if p_in is PlayerInput:
-			(p_in as PlayerInput).enabled = true
+			(p_in as PlayerInput).enabled = not SphereCommand.open_in(world)  # the robots' map, opened meanwhile, has the move keys; closing it gives them back
 		if not fresh:
 			GameState.inc_stat("bench_repaired")
-		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Press %s at it to buy upgrades.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
+		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Earn cubes at the bin, then press %s here to upgrade.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
 
 
 ## Instant repair, and the trash bin with it (autoplay, tests).
@@ -418,7 +418,8 @@ func _apply_builds() -> void:
 ## Whether the slice's own ruin pass would show this bit (hub level 2+, or Old Town).
 func _was_shown(k: String) -> bool:
 	var hub: Hub = world.get("hub") as Hub
-	var ruined: bool = (hub.level if hub else 1) <= 1 and int(world.get("hub_index")) != 0
+	var index: Variant = world.get("hub_index")
+	var ruined: bool = (hub.level if hub else 1) <= 1 and index != null and int(index) != 0
 	return not (ruined and k in ["side", "lamp", "bulb", "street_light"])
 
 
@@ -517,10 +518,31 @@ func build_bin(animate: bool = true) -> void:
 	var so: SliceOrbit = world.get("orbit") as SliceOrbit if world else null
 	if so and is_instance_valid(so.crews) and so.globe and so.globe.site_manager:  # robots go round the bay's lamp post now
 		so.crews.refresh_site(so.globe.site_manager.prefab(0))
-	if animate:  # a bin built beside a full Lumi empties his chest at once: then there is nothing to explain
+	if animate:
 		await get_tree().create_timer(BIN_TELL_S, false).timeout
-		if is_inside_tree() and int(GameState.stats.get("junk_dumps", 0)) == 0:
-			EventBus.toast.emit(tr("Trash bin built. Walk up to it to empty your chest."), "info")
+		if is_inside_tree() and not is_queued_for_deletion():
+			var message := _bin_instruction()
+			if message != "":
+				EventBus.toast.emit(message, "info")
+
+
+## During the two-second reveal Lumi can already press, pick up or
+## deliver a bale. Ignore deliveries at unrelated outposts.
+func _bin_instruction() -> String:
+	if not is_instance_valid(world) or int(GameState.stats.get("junk_dumps", 0)) > 0:
+		return ""
+	var depot := world.get("depot") as Depot
+	if depot and depot.cashed > 0:
+		return ""
+	var pilot := world.get("patch") as Patch
+	if pilot and pilot.carried.is_empty() and pilot.prompt == "pick_up":
+		return Tutorial.glyphs(tr("Pick up with {interact}. Carry the bale to the scale."))
+	var handling := pilot != null and (not pilot.carried.is_empty() or pilot._cubing > 0.0)
+	if not handling and Pace.dump_allowed():
+		return tr("Trash bin built. Walk up to it to empty your chest.")
+	if handling or Pace.automatic_press():
+		return tr("Trash bin built. Take bales to the scale.")
+	return tr("Trash bin built. Press [%s] for a bale and take it to the scale.") % Settings.bale_prompt()
 
 
 func hub_level() -> int:

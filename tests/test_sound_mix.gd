@@ -11,7 +11,8 @@ func before_each() -> void:
 	Audio._duck_until_us = 0
 	Audio._duck = 0.0
 	Audio.apply_volumes()
-	_vol = [Settings.master_volume, Settings.music_volume, Settings.ambience_volume, Settings.sfx_volume, Settings.ui_volume, Settings.jingle_volume]
+	_vol = [Settings.master_volume, Settings.music_volume, Settings.ambience_volume, Settings.sfx_volume, Settings.ui_volume, Settings.jingle_volume,
+		Settings.voice_volume, Settings.robot_volume, Settings.songs_volume]
 
 
 func after_each() -> void:
@@ -21,6 +22,9 @@ func after_each() -> void:
 	Settings.sfx_volume = _vol[3]
 	Settings.ui_volume = _vol[4]
 	Settings.jingle_volume = _vol[5]
+	Settings.voice_volume = _vol[6]
+	Settings.robot_volume = _vol[7]
+	Settings.songs_volume = _vol[8]
 	Audio.apply_volumes()
 	SoundCfg._cfg = {}
 	Audio.set_planet_theme("verdance")
@@ -31,7 +35,7 @@ func test_every_group_has_a_bus_and_a_slider() -> void:
 		var idx: int = AudioServer.get_bus_index(bus)
 		assert_gt(idx, 0, "%s bus exists" % bus)
 		assert_eq(str(AudioServer.get_bus_send(idx)), "Master", "%s goes straight to Master (its own slider)" % bus)
-	var sliders: Dictionary = {"Music": "music_volume", "Songs": "music_volume", "Ambience": "ambience_volume", "SFX": "sfx_volume", "UI": "ui_volume", "Jingles": "jingle_volume"}
+	var sliders: Dictionary = {"Music": "music_volume", "Songs": "songs_volume", "Voices": "voice_volume", "Robots": "robot_volume", "Jukebox": "music_volume", "Ambience": "ambience_volume", "SFX": "sfx_volume", "UI": "ui_volume", "Jingles": "jingle_volume"}
 	for bus: String in sliders:
 		var idx: int = AudioServer.get_bus_index(bus)
 		Settings.set(str(sliders[bus]), 0.0)
@@ -71,6 +75,8 @@ func _player_of(sound: String) -> AudioStreamPlayer:
 
 
 func test_sounds_play_on_the_bus_the_data_names() -> void:
+	for p: AudioStreamPlayer in Audio._players:
+		p.stop()  # a sound left from the test before takes a player, and _player_of then looks at the wrong one
 	Audio._last_play.clear()  # a test just before may have clicked too
 	Audio.play("click")
 	assert_eq(str(_player_of("click").bus), "UI", "menu clicks follow the Interface slider")

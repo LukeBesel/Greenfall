@@ -1,0 +1,263 @@
+{
+ "_doc": "Ochre's own weather (planet/weather/planet_weather.gd, docs/WEATHER.md). Dirty: sand streams low over the ground. Healed: gold motes with a low sun, still noons, fine pale dust under clear stars. It never rains here, except once: first_rain and rain_scent are never picked (weight 0), planet/weather/ochre_first_rain.gd starts them. race_storm comes only with the race Sandstorm Run (PlanetWeather.lend).",
+ "extra": "res://planet/weather/ochre_first_rain.gd",
+ "first_rain": {
+  "clarity": 0.85,
+  "from_hour": 0.36,
+  "to_hour": 0.62,
+  "calm_s": 30,
+  "rain_s": 90,
+  "mist_s": 150,
+  "amount": 0.6,
+  "event_gap_s": 150
+ },
+ "first_rest": 60,
+ "rests": [80, 200],
+ "layers": {
+  "sand": {
+   "kind": "drift",
+   "count": 900,
+   "box": [9, 1.8, 9],
+   "size": 0.015,
+   "stretch": 0.02,
+   "sway": 0.25,
+   "drift": [6.5, -0.1, 1.2],
+   "alpha": 0.95,
+   "alpha_clean": 0.6,
+   "color": [0.62, 0.36, 0.18],
+   "color_b": [1.3, 0.86, 0.58],
+   "glint": 1.2
+  },
+  "ribbons": {
+   "kind": "veil",
+   "count": 40,
+   "box": [34, 0.3, 34],
+   "card": [14, 1.0],
+   "ribbon": 1.0,
+   "clear_m": 5,
+   "drift": [5.5, 0, 1.0],
+   "alpha": 0.85,
+   "alpha_clean": 0.45,
+   "color": [1.42, 0.84, 0.56],
+   "glint": 0.6,
+   "low_sun": [0.5, 0.6]
+  },
+  "gale": {
+   "kind": "drift",
+   "count": 800,
+   "box": [15, 4.5, 15],
+   "size": 0.028,
+   "stretch": 0.045,
+   "sway": 0.4,
+   "drift": [13.0, -0.2, 3.0],
+   "alpha": 0.85,
+   "color": [0.95, 0.6, 0.34],
+   "color_b": [1.6, 1.15, 0.8],
+   "glint": 1.0
+  },
+  "dust": {
+   "kind": "veil",
+   "count": 70,
+   "box": [40, 1.8, 40],
+   "card": [20, 4.5],
+   "ribbon": 0.55,
+   "clear_m": 8,
+   "drift": [9.0, 0, 2.0],
+   "alpha": 0.8,
+   "color": [1.38, 0.84, 0.52],
+   "glint": 0.5
+  },
+  "gold": {
+   "kind": "drift",
+   "count": 700,
+   "box": [8, 3, 8],
+   "size": 0.046,
+   "sway": 0.5,
+   "sway_speed": 0.4,
+   "drift": [0.35, 0.03, 0.12],
+   "alpha": 1.0,
+   "color": [1.2, 0.62, 0.28],
+   "color_b": [1.5, 0.9, 0.55],
+   "glint": 1.3
+  },
+  "still": {
+   "kind": "drift",
+   "count": 300,
+   "box": [8, 3, 8],
+   "size": 0.038,
+   "sway": 0.35,
+   "sway_speed": 0.25,
+   "drift": [0.06, 0.05, 0.02],
+   "alpha": 0.9,
+   "color": [1.3, 1.15, 0.9],
+   "color_b": [1.6, 1.4, 1.2]
+  },
+  "stars": {
+   "kind": "drift",
+   "count": 700,
+   "box": [8, 3.2, 8],
+   "size": 0.036,
+   "sway": 0.4,
+   "sway_speed": 0.3,
+   "drift": [0.18, -0.03, 0.08],
+   "alpha": 0.75,
+   "color": [0.8, 0.84, 1.0],
+   "color_b": [1.0, 0.92, 0.84],
+   "glow": 1.6,
+   "glow_color": [0.72, 0.76, 0.95]
+  },
+  "mist": {
+   "kind": "veil",
+   "count": 40,
+   "box": [32, 0.3, 32],
+   "card": [14, 1.5],
+   "ribbon": 0.0,
+   "clear_m": 5,
+   "rise": 0.9,
+   "drift": [0.35, 0, 0.12],
+   "alpha": 1.0,
+   "color": [1.25, 1.1, 1.0],
+   "glint": 0.5
+  }
+ },
+ "spells": [
+  {
+   "id": "sand_drift", "leaves": "sand",
+   "when": "any",
+   "weight": 3,
+   "weight_clean": 0.5,
+   "amount": 1.0,
+   "amount_clean": 0.65,
+   "lasts": [80, 140],
+   "storm": {"push": 0.26, "dust": 0.5, "calm": [240, 420]},
+   "layers": {
+    "sand": 1.0,
+    "ribbons": 1.0
+   },
+   "air": {
+    "fog": [0.86, 0.62, 0.4],
+    "fog_mix": 0.5,
+    "fog_mult": 1.8,
+    "fog_mult_clean": 1.2,
+    "sun": 0.9
+   },
+   "wind": 1.4,
+   "lamps": 1.3
+  },
+  {
+   "id": "race_storm", "leaves": "sand",
+   "when": "any",
+   "weight": 0,
+   "amount": 1.0,
+   "lasts": [60, 60],
+   "layers": {
+    "sand": 1.0,
+    "ribbons": 1.0,
+    "gale": 1.0,
+    "dust": 1.0
+   },
+   "air": {
+    "fog": [0.9, 0.6, 0.37],
+    "fog_mix": 0.7,
+    "fog_mult": 2.2,
+    "sun": 0.8
+   },
+   "wind": 1.5,
+   "lamps": 1.5
+  },
+  {
+   "id": "gold_dust", "lovely": true,
+   "when": "low_sun",
+   "sun_height": [0.02, 0.45],
+   "weight": 1,
+   "weight_clean": 6,
+   "amount": 0.7,
+   "amount_clean": 1.0,
+   "lasts": [150, 260],
+   "layers": {
+    "gold": 1.0
+   },
+   "air": {
+    "fog": [1.0, 0.66, 0.42],
+    "fog_mix": 0.3,
+    "fog_mult": 1.15
+   },
+   "wind": 0.85
+  },
+  {
+   "id": "heat_still",
+   "when": "day",
+   "weight": 1.2,
+   "weight_clean": 1.6,
+   "amount": 0.8,
+   "amount_clean": 1.0,
+   "lasts": [120, 220],
+   "layers": {
+    "still": 1.0
+   },
+   "air": {
+    "fog": [1.0, 0.84, 0.64],
+    "fog_mix": 0.25,
+    "fog_mult": 1.1,
+    "fog_mult_clean": 0.9
+   },
+   "sky": {
+    "ochre_shimmer": 2.4
+   },
+   "wind": 0.7
+  },
+  {
+   "id": "star_dust", "lovely": true,
+   "when": "night",
+   "weight": 0,
+   "weight_clean": 4,
+   "amount": 0.4,
+   "amount_clean": 1.0,
+   "lasts": [180, 300],
+   "layers": {
+    "stars": 1.0
+   },
+   "air": {
+    "fog_mult": 0.8
+   },
+   "sky": {
+    "ochre_night": 3.0
+   },
+   "wind": 0.8
+  },
+  {
+   "id": "first_rain", "leaves": "wet", "lovely": true,
+   "when": "day",
+   "weight": 0,
+   "with_rain": true,
+   "amount": 1.0,
+   "lasts": [90, 90],
+   "layers": {},
+   "air": {
+    "fog": [1.0, 0.85, 0.7],
+    "fog_mix": 0.6,
+    "fog_mult": 0.6,
+    "sun": 1.25
+   },
+   "wind": 0.8
+  },
+  {
+   "id": "rain_scent",
+   "when": "any",
+   "weight": 0,
+   "with_rain": true,
+   "amount": 1.0,
+   "lasts": [150, 150],
+   "layers": {
+    "mist": 1.0,
+    "still": 0.4
+   },
+   "air": {
+    "fog": [1.0, 0.86, 0.74],
+    "fog_mix": 0.35,
+    "fog_mult": 0.75
+   },
+   "wind": 0.7
+  }
+ ]
+}

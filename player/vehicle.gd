@@ -28,7 +28,7 @@ const GLOW := Color(0.3, 0.88, 1.0)
 var lumi: Patch
 var tier: int = 1
 var mounted: bool = false
-var _got_off: bool = false  # until Lumi has walked out of REACH
+var _got_off: bool = false  # until Lumi has walked out of REACH, or has had a screen open
 var _saved: Dictionary = {}
 var _model: Node3D
 var _mesh: MeshInstance3D
@@ -78,9 +78,16 @@ func _ready() -> void:
 	EventBus.cube_made.connect(_on_cube_made)
 
 
+## _ride() keeps the motor up frame by frame. When the game stops under it (the pages after a film play on, so
+## nothing else holds it) or the world is left, the motor stops too. _ride() starts it again.
+func _notification(what: int) -> void:
+	if mounted and (what == NOTIFICATION_PAUSED or what == NOTIFICATION_EXIT_TREE):
+		Audio.loop("sled_loop", 0.0)
+
+
 func _process(delta: float) -> void:
 	_t += delta
-	if _got_off and lumi and is_inside_tree() and global_position.distance_to(lumi.global_position) > REACH:
+	if _got_off and lumi and is_inside_tree() and (global_position.distance_to(lumi.global_position) > REACH and (lumi.sphere_motor == null or lumi.sphere_motor.grounded) or _screen_open()):
 		_got_off = false
 	_own_t -= delta
 	if _own_t <= 0.0:  # [v1yard] no vehicle at the start: the parked sled shows once it is bought
@@ -145,25 +152,35 @@ func _set_lit(on: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if lumi == null or not event.is_action_pressed("interact"):
+	if lumi == null or not Settings.just_pressed(event, "interact"):
 		return
 	if lumi.input is PlayerInput and not (lumi.input as PlayerInput).enabled:
 		return  # a screen has the keys (the map leaves the game running): E there threw Lumi off the sled
+	if use():
+		get_viewport().set_input_as_handled()
+
+
+## What E does to the sled: gets him off, or on when it is his to ride. False: E is not the sled's.
+func use() -> bool:
 	if mounted:
 		dismount()
 	elif takes_e():
 		mount()
 	else:
-		return
-	get_viewport().set_input_as_handled()
+		return false
 	if lumi.input is PlayerInput:  # Lumi reads E (and A, the hop) from the device: the same press picked up a bale
 		(lumi.input as PlayerInput).swallow()
+	return true
 
 
 ## [O224] A town that streams in (or grows) where the sled was parked can bury it in a building, out
-## of E's reach. While Lumi is near, a parked sled inside a solid moves to the nearest open ground.
+## of E's reach. While Lumi is near, a parked sled inside a solid moves to the nearest open ground, and
+## one with nothing under it comes down.
 func _unbury() -> void:
 	if lumi == null or lumi.world == null or not is_inside_tree() or global_position.distance_to(lumi.global_position) > 60.0:
+		return
+	var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
+	if t == null:
 		return
 	var q := PhysicsShapeQueryParameters3D.new()
 	var box := BoxShape3D.new()
@@ -171,17 +188,48 @@ func _unbury() -> void:
 	q.shape = box
 	q.collision_mask = PhysLayers.SOLID
 	var u: Vector3 = global_position.normalized()
-	q.transform = Transform3D(global_basis, global_position + u * 0.5)
+	# A site's own ground (Rime's drifts) is not in the group "ground": there the box clears a slope.
+	q.transform = Transform3D(global_basis, global_position + u * (0.9 if TargetReach.rolling() else 0.5))
 	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 4):
 		var co: Object = hit.get("collider")
 		if co is Node and (co as Node).is_in_group("ground"):
 			continue
-		var t: TargetReach = TargetReach.for_world(lumi.world, true, lumi)
-		if t == null:
-			return
-		var to: Vector3 = t.open_spot(global_position)
+		# Only its nose or tail touches something (a fence, a wall): it stays where he left it. The look for
+		# a spot is half as long as the sled, so it hopped on towards him, again and again.
+		var up_m: float = (global_position - t.terrain.ground(u)).dot(u) + (0.2 if TargetReach.rolling() else 0.0)
+		if t.why_ground(u) != "building" and not t._solid(u, null, up_m):
+			break
+		var to: Vector3 = _dug_out(t, u)
 		global_transform = Transform3D(SphereMath.basis_from_up_fwd(to.normalized(), -global_basis.z), to)
 		return
+	# Left in mid-air in an older save, or the trash under it is gone: down to what is under it.
+	if lumi.sphere != null:
+		var low: Vector3 = _under(global_position + u * 0.3)
+		if (global_position - low).dot(u) > 0.3 and global_position.distance_to(lumi.global_position) < 40.0 and _base_stands():
+			global_position = low
+
+
+## Whether what the sled is parked on has been built: the base, or the pieces between the bases (Tidewell's
+## causeways and piers), which have colliders near Lumi only. After Continue its deck may still be missing.
+func _base_stands() -> bool:
+	var os_: OrbitSites = OrbitSites.of(lumi.world)
+	if os_ == null or os_.sm == null or os_.so == null or os_.so.globe == null:
+		return true
+	var i: int = os_.so.globe.site_at(global_position)
+	if i >= 0:
+		return os_.sm.prefab(i) != null and os_.sm.prefab(i).is_built
+	var between: Node3D = os_.outskirts if is_instance_valid(os_.outskirts) else os_.hinterland
+	return not is_instance_valid(between) or not between.has_method("is_settled") or bool(between.call("is_settled"))
+
+
+## The nearest open ground, looked for from Lumi's side while he is in reach: the first free spot round
+## the sled lay as often as not behind it, up to 5 m from him, once he had got off on a low heap.
+func _dug_out(t: TargetReach, u: Vector3) -> Vector3:
+	var him: Vector3 = lumi.global_position
+	if him.distance_to(global_position) > REACH:
+		return t.set_down(global_position)
+	var to: Vector3 = t.set_down(him + (global_position - him).slide(u).limit_length(1.2))
+	return to if (to - him).slide(u).length() < REACH - 0.4 else t.set_down(him)
 
 
 ## Prompt for the HUD when Lumi is near the parked sled ("" otherwise).
@@ -192,19 +240,51 @@ func prompt() -> String:
 ## E belongs to the parked sled: the prompt and the key both ask here, so they can't disagree. Parked
 ## by the rocket, E rode the sled while the screen offered the rocket's list, and nobody could fly.
 func takes_e() -> bool:
+	if lumi != null and lumi.process_mode == Node.PROCESS_MODE_DISABLED:
+		return false  # he is in the rocket: the E that skips the flight took a sled parked by the pad along
 	if lumi == null or mounted or _calling or lumi.has_meta("aboard") or owned_tier() <= 0 or global_position.distance_to(lumi.global_position) > REACH:
 		return false  # [v1yard] not there until it is bought
-	return not _bale_first() and not _rocket_first()  # [O081] Patch's "pick up" prompt has E
+	return not _bale_first() and not _rocket_first() and not _bench_first()  # [O081] Patch's "pick up" prompt has E
 
 
-## The rocket in reach (OrbitSites marks it "over_sled"). The nearer of the two has E, except right
-## after getting off: whoever rides up to the rocket wants to fly. A few steps away the sled is back.
-func _rocket_first() -> bool:
+## The rocket's entry when it is what E would use here (OrbitSites marks it "over_sled"), else {}. A job's own
+## spot counts like the rocket (Interactables.mark_build, `free`): ridden up to the crane on Tidewell, E put
+## him back on the sled instead of working the lever. A job can stay registered when it has nothing to
+## do (an empty oven, a magnet waiting for its ball). Then Lumi can ride on.
+func _rocket() -> Dictionary:
 	var ia := lumi.world.get("interactables") as Interactables if lumi.world else null
 	var e := ia.nearest(lumi.global_position) if ia else {}
-	if not e.get("over_sled", false):
+	return e if e.get("over_sled", false) or (e.get("free", false) and Interactables.wants_e(e)) else {}
+
+
+## The rocket in reach. The nearer of the two has E, except right after getting off: whoever rides up
+## to the rocket wants to fly. A few steps away the sled is back.
+func _rocket_first() -> bool:
+	var e := _rocket()
+	if e.is_empty():
 		return false
 	return _got_off or (e["node"] as Node3D).global_position.distance_to(lumi.global_position) < global_position.distance_to(lumi.global_position)
+
+
+## The workbench right after a ride: whoever rides up to it wants to open it. The screen offered it
+## while he rode, the first E got him off and every E after that put him back on the sled. Once a screen
+## has been open E is the sled's again, so he can ride on. (Any screen: beside the radio, which has E
+## before the bench does, he could neither open the bench nor ride. But not by the rocket: its own list
+## is a screen too, and E went to the sled after a look at it.)
+func _bench_first() -> bool:
+	return _got_off and _at_bench()
+
+
+func _at_bench() -> bool:
+	return lumi.world != null and lumi.world.has_method("near_bench") and bool(lumi.world.call("near_bench"))
+
+
+## The mouse player's bar is no such screen: its Use is his E, and he opens it for every press.
+func _screen_open() -> bool:
+	if lumi.world == null or not lumi.world.has_method("any_screen_open") or not _rocket().is_empty():
+		return false
+	var bar := MouseBar.of(lumi.world)
+	return (bar == null or not bar.is_open) and bool(lumi.world.call("any_screen_open"))
 
 
 ## [O081] A bale Lumi pressed while riding keeps E once he is off: getting off to collect it
@@ -248,6 +328,7 @@ func mount() -> void:
 	lumi.add_child(self)
 	transform = Transform3D.IDENTITY
 	mounted = true
+	_stop_toggles()
 	_prev_fwd = Vector3.ZERO
 	Audio.play("whoosh", 1.4, -8.0)
 	mounted_changed.emit(true)
@@ -264,8 +345,11 @@ func dismount() -> void:
 	m.decel = float(_saved.get("decel", 22.0))
 	m.turn_rate = float(_saved.get("turn", 9.0))
 	m.ride_height = float(_saved.get("ride", 0.0))
-	var up: Vector3 = lumi.up()
-	var at: Vector3 = lumi.global_position - up * RIDE_LIFT
+	# The ride's speed stays with the sled: kept, it threw him 20 m on from a boost at level 1 and over
+	# 50 m at level 3, past the spot chosen above and far out of reach of the sled. Walking pace was still
+	# too much from a boost's height: 3.4 m from it on one of six rides in the start town.
+	m.hv = Vector3.ZERO
+	var at: Vector3 = _under(lumi.global_position)
 	var root: Node = lumi.get_parent()
 	lumi.remove_child(self)
 	root.add_child(self)
@@ -274,10 +358,39 @@ func dismount() -> void:
 	_model.rotation = Vector3.ZERO
 	lumi.global_position += step
 	mounted = false
+	_stop_toggles()
 	_got_off = true
 	Audio.loop("sled_loop", 0.0)
 	Audio.play("whoosh", 1.1, -12.0)
 	mounted_changed.emit(false)
+
+
+## A walk or a boost switched on (not held) ends as he gets on or off: the speed is another one.
+func _stop_toggles() -> void:
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()
+
+
+## Where the sled is left: on the ground, deck or roof under it, however high it was. On the boost's
+## lift, over a crest or off a ledge it stayed parked in the air, now and then out of E's reach. Trash
+## does not count: it goes as he cleans and would leave the sled in the air (_unbury moves it aside).
+func _under(p: Vector3, with_trash: bool = false) -> Vector3:
+	var u: Vector3 = lumi.up()
+	if not lumi.is_inside_tree() or lumi.sphere == null:
+		return p - u * RIDE_LIFT
+	var gnd: Vector3 = p - u * lumi.sphere.altitude(p)
+	var skip: Array[RID] = [lumi.get_rid()]
+	var junk: Node = lumi._junk_node() if lumi.world else null  # its wrecks (a stove, a tank) are on PROP only
+	for i: int in 8:
+		var hit := lumi.get_world_3d().direct_space_state.intersect_ray(
+			PhysicsRayQueryParameters3D.create(p, gnd, lumi.sphere_motor.ray_mask, skip))
+		if hit.is_empty():
+			break
+		var on := hit["collider"] as CollisionObject3D
+		if with_trash or on == null or on.collision_layer & PhysLayers.MOUND == 0 and not (junk and junk.is_ancestor_of(on)):
+			return hit["position"]
+		skip.append(hit["rid"])
+	return gnd
 
 
 ## [O088] Where he steps off: 1.6 m to his right as before, else left, back, forward (then the
@@ -296,15 +409,34 @@ func _clear_step() -> Vector3:
 		return b.x * 1.6
 	var space := lumi.get_world_3d().direct_space_state
 	var u: Vector3 = lumi.up()
-	var deck: Vector3 = lumi.global_position - u * lumi.sphere_motor.ride_height
+	var deck: Vector3 = _under(lumi.global_position, true)
+	# In the air every spot was too deep below him, and he came down on top of the sled.
+	var aloft: bool = (lumi.global_position - deck).dot(u) > lumi.sphere_motor.ride_height + STEP_DROP
 	var wet: bool = lumi._water_at(lumi.global_position)
 	var hover: bool = lumi.stat("hover_water") >= 1.0 or (lumi.world != null and lumi.world.has_meta("hover_water"))
+	for d: Vector3 in _steps(b, u):
+		if _step_fits(space, u, deck, d, wet or hover) and not (aloft and lumi.test_move(lumi.global_transform, d)):
+			return d
+	return Vector3.ZERO
+
+
+## The spots to try, in order. Beside the rocket or the workbench: the nearest to it first, and none
+## out of its reach. A step away from it (always to the right first) gave E back to the sled, so he got
+## on and off and never opened what he rode up to.
+func _steps(b: Basis, u: Vector3) -> Array:
+	var all: Array = []
 	for r: float in STEP_RANGES:
 		for o: Vector2 in STEP_OFFSETS:
-			var d: Vector3 = (b.x * o.x + b.z * o.y) * r
-			if _step_fits(space, u, deck, d, wet or hover):
-				return d
-	return Vector3.ZERO
+			all.append((b.x * o.x + b.z * o.y) * r)
+	var e := _rocket()
+	if e.is_empty() and not _at_bench():
+		return all
+	var goal: Vector3 = lumi.world.call("bench_pos") if e.is_empty() else (e["node"] as Node3D).global_position
+	var far: float = SliceOrbit.BENCH_RANGE if e.is_empty() else float(e["r"])
+	var to: Vector3 = (goal - lumi.global_position).slide(u)
+	all = all.filter(func(d: Vector3) -> bool: return d.distance_to(to) < far - 0.2)
+	all.sort_custom(func(p: Vector3, q: Vector3) -> bool: return p.distance_squared_to(to) < q.distance_squared_to(to))
+	return all
 
 
 func _step_fits(space: PhysicsDirectSpaceState3D, u: Vector3, deck: Vector3, d: Vector3, wet_ok: bool) -> bool:

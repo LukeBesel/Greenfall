@@ -13,11 +13,14 @@ var _pos0: Vector3
 var _scale0: float
 var _planet0: String
 var _mood0: String
+var _profile0: Dictionary
 
 
 func before_all() -> void:
 	_args = DevHooks.args.duplicate()
 	_was_enabled = SaveManager.enabled
+	_profile0 = CradleMode.profile
+	CradleMode.profile = CradleMode.default_profile()
 	_scale0 = Engine.time_scale
 	_planet0 = PlanetCfg.current
 	_mood0 = Audio.get_music_mood()
@@ -56,6 +59,7 @@ func after_all() -> void:
 	get_tree().paused = false
 	get_viewport().disable_3d = false
 	DevHooks.args = _args
+	CradleMode.profile = _profile0  # its beats say the way onward is open: the next test's world would play the film
 	SaveManager.enabled = _was_enabled
 	GameState.new_game()
 	PlanetCfg.current = _planet0
@@ -177,26 +181,31 @@ func _through_the_rest(pad: bool = false) -> Array[String]:
 	var saw: Array[String] = []
 	var t0: int = Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t0 < 60000:
-		if _stats() != null and not _stats()._done:
+		# Key guards advance on the screens' own clocks. A real-time
+		# sleep can expire before the first frame of a slow transition.
+		var numbers := _stats()
+		var roll := _credits()
+		var card := _card()
+		if numbers != null and not numbers._done:
 			if not ("stats" in saw):
 				saw.append("stats")
 				assert_true(get_tree().paused, "the game stands still under the numbers")
-				await _secs(0.8)
-			await _key("ui_accept", pad)
-		elif _credits() != null:
+			if numbers._t >= EndingStats.READ_S:
+				await _key("ui_accept", pad)
+		elif roll != null:
 			if not ("credits" in saw):
 				saw.append("credits")
-				await _secs(0.6)
-			await _key("ui_cancel", pad)
-		elif _card() != null:
+			if not roll._done and roll._t >= 0.6:  # CreditsRoll._input
+				await _key("ui_cancel", pad)
+		elif card != null:
 			if not ("next" in saw):
 				saw.append("next")
-				await _secs(0.8)
-			await _key("ui_cancel", pad)
+			if card._t >= 0.5:  # ToBeContinued._answer
+				await _key("ui_cancel", pad)
 		elif _film() == null and not VerdanceEnding.playing:
-			break
-		await _secs(0.2)
-	await _secs(0.5)
+			return saw
+		await get_tree().process_frame
+	fail_test("The ending still owns the world after 60 seconds. Saw %s" % str(saw))
 	return saw
 
 
@@ -419,6 +428,25 @@ func test_4b_on_the_sled() -> void:
 	sled.dismount()
 	await _secs(0.3)
 	assert_false(sled.mounted, "he can get off")
+	WalkHome._stand(_pos0, _so().bench_position())
+	await _secs(0.3)
+
+
+## The film looks at the spot where he was when it began. He came home at full speed and slid out of it.
+func test_4b2_at_full_speed() -> void:
+	if _base.is_empty():
+		_base = _state()
+	await _reset()
+	WalkHome._stand(_pos0, _so().bench_position())
+	await _secs(0.3)
+	_lumi().sphere_motor.hv = _lumi().forward() * -18.4  # the boost, away from the bench
+	var f: VerdanceEnding = VerdanceEnding.play(_world)
+	assert_not_null(f)
+	if f == null:
+		return
+	await _secs(1.5)
+	assert_lt(_lumi().global_position.distance_to(f._c), 0.5, "Lumi is where the film looks")
+	await _finish_film("full speed")
 	WalkHome._stand(_pos0, _so().bench_position())
 	await _secs(0.3)
 

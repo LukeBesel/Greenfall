@@ -1,0 +1,375 @@
+{
+  "words": {
+    "de": [
+      {
+        "id": "Greenfall (Main Theme)",
+        "was": "Greenfall (Main Theme)",
+        "now": "Greenfall (Thema)"
+      },
+      {
+        "id": "What Was Taken",
+        "was": "Was genommen wurde",
+        "now": "Was man uns nahm"
+      },
+      {
+        "id": "Small Robot, Big Sky",
+        "was": "Kleiner Roboter, großer Himmel",
+        "now": "Kleiner Bot im Blau"
+      },
+      {
+        "id": "Pocket Full of Bolts",
+        "was": "Die Taschen voller Bolzen",
+        "now": "Tasche voll Bolzen"
+      },
+      {
+        "id": "Cardboard Kingdom",
+        "was": "Pappkarton-Königreich",
+        "now": "Reich aus Pappe"
+      },
+      {
+        "id": "Streetlight Memory",
+        "was": "Laternenerinnerung",
+        "now": "Laterne von einst"
+      },
+      {
+        "id": "The Last Bus Stop",
+        "was": "Die letzte Haltestelle",
+        "now": "Letzte Haltestelle"
+      },
+      {
+        "id": "Mirage Market",
+        "was": "Fata-Morgana-Markt",
+        "now": "Markt im Flimmern"
+      },
+      {
+        "id": "Bones of the Excavator",
+        "was": "Die Knochen des Baggers",
+        "now": "Baggerskelett"
+      },
+      {
+        "id": "First Rain on Ochre",
+        "was": "Erster Regen auf Ochre",
+        "now": "Ochre, erster Regen"
+      },
+      {
+        "id": "Lighthouse Ghost",
+        "was": "Der Leuchtturmgeist",
+        "now": "Leuchtturmgeist"
+      },
+      {
+        "id": "Coral Comeback",
+        "was": "Comeback der Korallen",
+        "now": "Korallen-Comeback"
+      },
+      {
+        "id": "Penguin Bot Waddle",
+        "was": "Pinguinbot-Watscheln",
+        "now": "Pinguinbot wackelt"
+      },
+      {
+        "id": "The Long Way Home",
+        "was": "Der lange Weg nach Hause",
+        "now": "Der lange Heimweg"
+      },
+      {
+        "id": "Hot Spring Hangout",
+        "was": "Thermalquellen-Treff",
+        "now": "Treff an der Therme"
+      },
+      {
+        "id": "Spring Under Ice",
+        "was": "Quelle unter dem Eis",
+        "now": "Quelle unterm Eis"
+      },
+      {
+        "id": "Molten Groove",
+        "was": "Geschmolzener Groove",
+        "now": "Glut und Groove"
+      },
+      {
+        "id": "Lava Lamp Lounge",
+        "was": "Lavalampen-Lounge",
+        "now": "Lavalampen-Bar"
+      },
+      {
+        "id": "The Clerk's Regret",
+        "was": "Die Reue des Sachbearbeiters",
+        "now": "Reue im Kontor"
+      },
+      {
+        "id": "Furnace Heartbeat",
+        "was": "Herzschlag des Ofens",
+        "now": "Der Puls des Ofens"
+      },
+      {
+        "id": "Shadows in the Smelter",
+        "was": "Schatten in der Schmelze",
+        "now": "Schatten beim Guss"
+      },
+      {
+        "id": "Held item",
+        "was": "In der Hand",
+        "now": "Hand"
+      }
+    ],
+    "fr": [
+      {
+        "id": "Queue",
+        "was": "Mettre en file",
+        "now": "Planifier"
+      },
+      {
+        "id": "Baseball Cap",
+        "was": "Casquette de baseball",
+        "now": "Casquette"
+      },
+      {
+        "id": "Message in a Bottle",
+        "was": "Message dans une bouteille",
+        "now": "Bouteille à la mer"
+      },
+      {
+        "id": "Greenfall (Main Theme)",
+        "was": "Greenfall (Main Theme)",
+        "now": "Greenfall (Thème)"
+      },
+      {
+        "id": "Small Robot, Big Sky",
+        "was": "Petit robot, grand ciel",
+        "now": "Petit bot, grand ciel"
+      },
+      {
+        "id": "Pocket Full of Bolts",
+        "was": "Plein les poches de boulons",
+        "now": "Boulons en poche"
+      },
+      {
+        "id": "Tin Can Parade",
+        "was": "La parade des boîtes de conserve",
+        "now": "Défilé de conserves"
+      },
+      {
+        "id": "Cardboard Kingdom",
+        "was": "Le royaume de carton",
+        "now": "Royaume en carton"
+      },
+      {
+        "id": "Streetlight Memory",
+        "was": "Souvenir de réverbère",
+        "now": "Réverbère d’antan"
+      },
+      {
+        "id": "The Last Bus Stop",
+        "was": "Le dernier arrêt de bus",
+        "now": "Dernier arrêt de bus"
+      },
+      {
+        "id": "Something in the Alley",
+        "was": "Quelque chose dans la ruelle",
+        "now": "Ombre dans la ruelle"
+      },
+      {
+        "id": "Letters in the Pit",
+        "was": "Lettres dans la fosse",
+        "now": "Lettres de la fosse"
+      },
+      {
+        "id": "Sandstorm Warning",
+        "was": "Alerte tempête de sable",
+        "now": "Vent de sable !"
+      },
+      {
+        "id": "Bones of the Excavator",
+        "was": "Les os de l'excavatrice",
+        "now": "Os d’excavatrice"
+      },
+      {
+        "id": "First Rain on Ochre",
+        "was": "Première pluie sur Ochre",
+        "now": "1re pluie sur Ochre"
+      },
+      {
+        "id": "Pier Pressure",
+        "was": "Pression sur le ponton",
+        "now": "Quai sous tension"
+      },
+      {
+        "id": "Lighthouse Ghost",
+        "was": "Le fantôme du phare",
+        "now": "Fantôme du phare"
+      },
+      {
+        "id": "Penguin Bot Waddle",
+        "was": "Dandinement du pingouin-bot",
+        "now": "Le pas du manchot"
+      },
+      {
+        "id": "Ice Rink Lights",
+        "was": "Lumières de la patinoire",
+        "now": "Lumières sur glace"
+      },
+      {
+        "id": "The Long Way Home",
+        "was": "Le long chemin du retour",
+        "now": "Le long retour"
+      },
+      {
+        "id": "Hot Spring Hangout",
+        "was": "Détente à la source chaude",
+        "now": "Pause aux thermes"
+      },
+      {
+        "id": "Forge Stomp",
+        "was": "Martèlement de forge",
+        "now": "Marteaux de forge"
+      },
+      {
+        "id": "Lava Lamp Lounge",
+        "was": "Lounge lampe à lave",
+        "now": "Lave en lumière"
+      },
+      {
+        "id": "The Clerk's Regret",
+        "was": "Les regrets du gratte-papier",
+        "now": "Regret du commis"
+      },
+      {
+        "id": "Furnace Heartbeat",
+        "was": "Le cœur battant du fourneau",
+        "now": "Le pouls du four"
+      },
+      {
+        "id": "Shadows in the Smelter",
+        "was": "Ombres dans la fonderie",
+        "now": "Ombres de fonderie"
+      },
+      {
+        "id": "Held item",
+        "was": "Objet tenu",
+        "now": "En main"
+      },
+      {
+        "id": "Spare gear",
+        "was": "Engrenage de rechange",
+        "now": "Pignon de secours"
+      }
+    ],
+    "pt_BR": [
+      {
+        "id": "Message in a Bottle",
+        "was": "Mensagem numa garrafa",
+        "now": "Bilhete na garrafa"
+      },
+      {
+        "id": "Foundry Heart",
+        "was": "Coração da fundição",
+        "now": "Pulso da fundição"
+      },
+      {
+        "id": "Greenfall (Main Theme)",
+        "was": "Greenfall (Main Theme)",
+        "now": "Greenfall (Tema)"
+      },
+      {
+        "id": "Drone Sweep",
+        "was": "Varredura de drones",
+        "now": "Drones em ronda"
+      },
+      {
+        "id": "Small Robot, Big Sky",
+        "was": "Robô pequeno, céu grande",
+        "now": "Robô, céu sem fim"
+      },
+      {
+        "id": "Dumpster Disco",
+        "was": "Discoteca da caçamba",
+        "now": "Disco na caçamba"
+      },
+      {
+        "id": "Pocket Full of Bolts",
+        "was": "Bolso cheio de parafusos",
+        "now": "Parafusos no bolso"
+      },
+      {
+        "id": "Streetlight Memory",
+        "was": "Memórias de um poste",
+        "now": "Memória do poste"
+      },
+      {
+        "id": "The Last Bus Stop",
+        "was": "O último ponto de ônibus",
+        "now": "Último ponto"
+      },
+      {
+        "id": "Heatwave Hustle",
+        "was": "Correria na onda de calor",
+        "now": "Correria no calor"
+      },
+      {
+        "id": "Mirage Market",
+        "was": "Mercado da miragem",
+        "now": "Feira da miragem"
+      },
+      {
+        "id": "Sandstorm Warning",
+        "was": "Alerta de tempestade de areia",
+        "now": "Vendaval de areia!"
+      },
+      {
+        "id": "Bones of the Excavator",
+        "was": "Os ossos da escavadeira",
+        "now": "Escavadeira fóssil"
+      },
+      {
+        "id": "First Rain on Ochre",
+        "was": "Primeira chuva em Ochre",
+        "now": "1ª chuva em Ochre"
+      },
+      {
+        "id": "Crab Shuffle",
+        "was": "O shuffle do caranguejo",
+        "now": "Caranguejo dança"
+      },
+      {
+        "id": "Penguin Bot Waddle",
+        "was": "Gingado do robô pinguim",
+        "now": "Ginga do pinguim"
+      },
+      {
+        "id": "Ice Rink Lights",
+        "was": "Luzes da pista de gelo",
+        "now": "Luzes no gelo"
+      },
+      {
+        "id": "The Long Way Home",
+        "was": "O longo caminho para casa",
+        "now": "A longa volta"
+      },
+      {
+        "id": "Lava Lamp Lounge",
+        "was": "Lounge da lâmpada de lava",
+        "now": "Lounge à luz de lava"
+      },
+      {
+        "id": "The Clerk's Regret",
+        "was": "O arrependimento do escriturário",
+        "now": "O pesar do escrivão"
+      },
+      {
+        "id": "Shadows in the Smelter",
+        "was": "Sombras na fundição",
+        "now": "Sombra na fundição"
+      },
+      {
+        "id": "Held item",
+        "was": "Na mão",
+        "now": "Mão"
+      },
+      {
+        "id": "Moss patches",
+        "was": "Manchas de musgo",
+        "now": "Pintas de musgo"
+      }
+    ]
+  }
+}

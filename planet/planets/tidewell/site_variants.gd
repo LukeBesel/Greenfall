@@ -310,11 +310,15 @@ static func _name_board(site: TideSite) -> void:
 	var t := Transform3D(Basis(Vector3.UP, yaw), at)
 	var foot: float = -1.2 if not pad.has("rocket_pad") else 0.0
 	for sd: float in [-1.0, 1.0]:
+		var post := Vector3(sd * (w * 0.5 + 0.12), (2.75 + foot) * 0.5, 0)
+		StreetDressing.view_panel(site._groups["always"], t.translated_local(post), Vector3(0.17, 2.75 - foot, 0.17))
 		a.rod("wood:" + TideProps.TIMBER2, t * Vector3(sd * (w * 0.5 + 0.12), foot, 0), t * Vector3(sd * (w * 0.5 + 0.12), 2.75, 0), 0.085, 8)
 		a.add("steel", KitMesh.bevel_cylinder(0.11, 0.05, 0.015, 8), t * Transform3D(Basis(), Vector3(sd * (w * 0.5 + 0.12), 2.75, 0)))
 	a.box("wood:" + TideProps.TIMBER2, Vector3(w + 0.16, 0.86, 0.07), t * KitMesh.xf(Vector3(0, 2.1, 0)), 0.02)
 	a.box("paint:" + paint, Vector3(w, 0.7, 0.1), t * KitMesh.xf(Vector3(0, 2.1, 0)), 0.02)
 	a.box("wood:" + TideProps.TIMBER2, Vector3(w + 0.5, 0.06, 0.34), t * KitMesh.xf(Vector3(0, 2.62, 0), Vector3(0, 0, 0)), 0.015)  # a little rain cap
+	# The berth board crosses the view from the other step-off, especially on the stilt yards.
+	StreetDressing.view_panel(site._groups["always"], t.translated_local(Vector3(0, 2.18, 0)), Vector3(w + 0.5, 1.05, 0.34))
 	if foot < 0.0:
 		a.rod("wood:" + TideProps.TIMBER2, t * Vector3(-w * 0.5 - 0.12, 0.5, 0), t * Vector3(w * 0.5 + 0.12, 1.3, 0), 0.05, 6)
 	grn.add("trim:warm", KitMesh.bevel_cylinder(0.05, w * 0.7, 0.01, 6), t * Transform3D(Basis(Vector3.FORWARD, PI * 0.5), Vector3(-w * 0.35, 2.56, 0.12)))
@@ -990,6 +994,12 @@ static func _rocks(site: TideSite) -> void:
 		var h: float = sk[3]
 		site._decks.append(Vector3(c.x, c.z, r * 1.25))
 		TideProps.solid_cyl(site._groups["always"], c, Basis(), Vector3(0, -1.0, 0), Vector3(0, h * 0.8, 0), r * 0.86)
+		# The stone is wider and higher than that body: the camera keeps clear of all of it.
+		var mass := Node3D.new()
+		mass.name = "SkerryView%d" % si
+		mass.position = c
+		site._groups["always"].add_child(mass)
+		YardArt.view_wall(mass, Vector3(r * 1.7, h * 1.2, r * 1.55), Vector3(0, h * 0.6, 0))
 		# A wet skirt at the waterline, the main stack, two shoulders, a pale cap.
 		nat.add(site._lumpy(si % 5, 0.3, 1.8), TidewellEnv._lxf(c + Vector3(0, -0.25, 0), Vector3(0, si * 70.0, 0), Vector3(r * 1.12, 0.75, r * 0.98)), wet)
 		nat.add(site._lumpy((si + 1) % 5, 0.42, 1.7), TidewellEnv._lxf(c + Vector3(0, h * 0.34, 0), Vector3(4, si * 40.0, -3), Vector3(r * 0.82, h * 0.72, r * 0.74)), rock)

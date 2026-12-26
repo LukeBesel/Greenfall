@@ -8,8 +8,13 @@ class Yard extends Node3D:
 
 
 class LoudGuide extends MuseumGuide:
+	var at_home: bool = true
+
 	func quiet() -> bool:
 		return true
+
+	func home() -> bool:
+		return at_home
 
 
 var _kept: Array
@@ -108,7 +113,7 @@ func test_every_trinket_has_its_own_model() -> void:
 		var id: String = str(t["id"])
 		if MuseumSmall.is_photo(id):
 			var animal: String = id.trim_prefix("pic_")
-			assert_true(MuseumSmall.VISITORS.has(id.trim_prefix("photo_")) or animal in FaunaModels.IDS or animal + "_fly" in FaunaModels.IDS, "%s shows a real animal" % id)
+			assert_true(MuseumSmall.VISITORS.has(id.trim_prefix("photo_")) or FaunaModels.has(animal) or FaunaModels.has(animal + "_fly"), "%s shows a real animal" % id)
 		else:
 			assert_has(MuseumSmall.SHAPES, id)
 
@@ -267,6 +272,43 @@ func test_the_card_never_takes_the_money_for_the_way_on() -> void:
 	for id: String in Museum.cost():
 		GameState.currencies[id] = BigNum.from_float(float(Museum.cost()[id]) + float(Homeward.next_drive()["cost"][id]))
 	assert_true(MuseumGuide.affordable())
+
+
+## Cleaning along the yard's edge changed the goal card 30 times in 12 minutes (second Mac, 25 Dec 2026).
+func test_the_card_does_not_change_with_every_step_over_the_yards_edge() -> void:
+	DevHooks.args["museum-planet"] = "verdance"
+	GameState.flags[MuseumGuide.TOLD] = true
+	GameState.flags[VerdanceEnding.STEP] = VerdanceEnding.STEPS[-1]
+	Homeward.state()["answered"] = true
+	_been_to("ochre")
+	var g: LoudGuide = autofree(LoudGuide.new())
+	_pay_for_all()
+	assert_true(MuseumGuide.due())
+	g.at_home = false
+	g.tick(1.0)
+	assert_false(MuseumGuide.offer, "never first offered away from home")
+	for i: int in 60:
+		g.at_home = i % 20 < 5  # in for 5 s, out for 15
+		g.tick(1.0)
+		assert_true(MuseumGuide.offer, "second %d" % i)
+	assert_almost_eq(float(GameState.flags[MuseumGuide.SHOWN]), 60.0, 0.01, "every second counts once")
+	g.at_home = false
+	for i: int in int(MuseumGuide.STAY_S):
+		g.tick(1.0)
+	assert_false(MuseumGuide.offer, "gone for good after a while away")
+	g.at_home = true
+	g.tick(1.0)
+	assert_true(MuseumGuide.offer)
+	GameState.flags["museum_built"] = true
+	g.tick(1.0)
+	assert_false(MuseumGuide.offer, "at once when it stands")
+
+
+func _pay_for_all() -> void:
+	for id: String in Museum.cost():
+		GameState.currencies[id] = BigNum.from_float(1.0e12)
+	for id: String in Homeward.next_drive().get("cost", {}):
+		GameState.currencies[id] = BigNum.from_float(1.0e12)
 
 
 func test_lines_and_card_fit() -> void:

@@ -197,6 +197,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 	var slow_why: Dictionary = {}
 	print("%s   walking: %.0f m to Garden Row as the crow flies" % [TAG, start_m])
 	while hp_site(os_) != site:
+		await WalkOpening._close_cd_prompt()  # a scratched CD on the way asks its question and pauses the game
 		if ob.waypoint and ob.waypoint.home_visible():
 			saw_home = true
 		var dt: float = 3.0 / float(Engine.physics_ticks_per_second) * scale
@@ -213,8 +214,12 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 		var boosting := false
 		while not path.is_empty() and _flat(p, path[0] - p.global_position).length() < 0.7:
 			path.pop_front()
+		# From the east bank the beam stands at the bridge first.
+		var bridging := beam.distance_to(pad) > 30.0 and beam.distance_to(Bellford.bank_leg(so.w, pad)) < 30.0
 		if not path.is_empty():
 			tgt = path[0]
+		elif bridging:
+			tgt = beam
 		elif follow_compass and ob.waypoint:
 			# Exercise the turn displayed to players, including the approach to the road.
 			tgt = ob.waypoint.walk_heading(p.global_position, beam)
@@ -230,7 +235,7 @@ static func walk_there(so: SliceOrbit, probe_chest: bool = true) -> Dictionary:
 			if along.dot(beam - p.global_position) > 0.0:
 				tgt = centre + along * 9.0
 				boosting = use_boost and side <= 0.0 and so.globe.terrain.on_service_road(p.global_position)
-		if beam.distance_to(pad) > 30.0:
+		if beam.distance_to(pad) > 30.0 and not bridging:
 			back += 1
 			if back == 1:
 				_check(false, "the beam left Garden Row on the walk: it stands %.0f m from its pad (situation '%s')" % [tgt.distance_to(pad), ob.situation])

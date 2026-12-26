@@ -10,6 +10,8 @@ extends Node3D
 ## - carry: "bring" takes every spot's thing to the dock by the landmark, one at a time; "plant"
 ##   fetches cuttings at the dock, `load` at a time, and sets one at each spot.
 ## The card's marker and Juno follow focus(). Looks: island_job_props.gd.
+## Settings > Puzzles: easier puts a ring round the next spot of a job in_order; skip_step() does the rest
+## of the job (docs/PUZZLE_HELP.md).
 
 const Props := preload("res://planet/planets/tidewell/island_job_props.gd")
 ## Jobs with a play of their own (a step's "play"; outer_play.gd).
@@ -24,6 +26,7 @@ const DOCK_M: float = 6.0  # from the landmark toward the pad; a step's "dock" r
 const DECK_UP_M: float = 1.6  # a deck higher than this is a roof
 const CARRY_UP_M: float = 1.2
 const ROOM_M: float = 3.5  # free of heaps round a lamp or the dock
+const RING_M: float = 1.8
 
 var planet: String = "tidewell"  # whose bases these are (planet/planets/anvil/foundry_jobs.gd)
 var props: GDScript = Props
@@ -37,6 +40,9 @@ var _load: Node3D
 var _play: Node3D
 var _wait: float = 0.0
 var _laying_out: bool = false
+var _ring: Node3D  # round spot _ringed, with easier puzzles
+var _ringed: int = -1
+var _skipping: bool = false
 
 
 func _init() -> void:
@@ -60,6 +66,22 @@ func _process(delta: float) -> void:
 		_step = _step_of(_site, planet)
 	if not _step.is_empty() and _nodes.is_empty() and _play == null and _purpose.sm.prefab(_site) != null and not _purpose.landmark(_site).is_empty():
 		_arrive()
+	_tend_ring()
+
+
+## The card's marker may be away or stand somewhere else (a full chest): this one stays on the next spot.
+func _tend_ring() -> void:
+	var k: int = _next_spot() if PuzzleHelp.easier() and _step.get("in_order", false) and not _nodes.is_empty() and _is_due() else -1
+	if k == _ringed:
+		return
+	if is_instance_valid(_ring):
+		_ring.queue_free()
+	_ring = null
+	_ringed = k
+	if k >= 0:
+		_ring = EventProps.zone_ring(RING_M, HubPurpose.GOLD)
+		add_child(_ring)
+		_ring.global_transform = _nodes[k].global_transform
 
 
 static func _step_of(site: int, of: String = "tidewell") -> Dictionary:
@@ -79,6 +101,8 @@ func _state() -> Dictionary:
 func _is_done(k: int) -> bool:
 	if HubPlan.woken(_site):
 		return true
+	if _step.is_empty():
+		return false  # just flown off: what stood there is asked once more before it goes
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("done", []):
 		if int(v) == k:  # a loaded save has them as floats
 			return true
@@ -86,6 +110,8 @@ func _is_done(k: int) -> bool:
 
 
 func _is_loaded(k: int) -> bool:
+	if _step.is_empty():
+		return false
 	for v: Variant in HubPlan.job_peek(_site, str(_step["id"])).get("load", []):
 		if int(v) == k:
 			return true
@@ -131,6 +157,12 @@ func _arrive() -> void:
 			return  # flown on before it was done: laid out on the next visit
 		_state()["spots"] = found
 		print("[tw-jobs] %s: %d of %d spots" % [_step["id"], found.size(), int(_step["count"])])
+		# A wake or an upgrade can rebuild this same yard during plan(). Keep the saved spots
+		# and let the next poll start the play or the dock once its landmark stands again.
+		if _purpose.landmark(site).is_empty():
+			_leave()
+			_laying_out = false
+			return
 	if play != null:
 		if is_instance_valid(play):
 			play.call("lay_out")
@@ -152,6 +184,11 @@ func _arrive() -> void:
 			_laying_out = false
 			return
 	if _step.has("carry"):
+		while _purpose.landmark(site).is_empty():  # its yard can still be going up
+			await get_tree().process_frame
+			if _purpose == null or _purpose.site != site:
+				_laying_out = false
+				return
 		_dock = Node3D.new()
 		_dock.name = "Dock"
 		add_child(_dock)
@@ -465,6 +502,39 @@ func count_done(k: int) -> void:
 		EventBus.toast.emit(tr(str(_step["done"])), "story")
 
 
+# --- Finished for the player (PuzzleHelp) --------------------------------------------------------
+
+## Only at the base itself: its spots stand there and nowhere else.
+func can_skip_step(_def: Dictionary) -> bool:
+	return is_instance_valid(_purpose) and _site == _purpose.site and not _step.is_empty() and not _nodes.is_empty() and _is_due()
+
+
+func skip_text(_def: Dictionary) -> String:
+	return Objectives._count_tail.sub(_counted(str(_step["text"])), "")
+
+
+## Every spot left is finished as with E. Trash over a spot stays, to be cleaned and paid as ever.
+func skip_step(def: Dictionary) -> void:
+	if not can_skip_step(def):
+		return
+	if _step.has("carry"):
+		_state()["load"] = []
+		_dress_load()
+	var unread: PackedStringArray = []
+	_skipping = true
+	for k: int in _nodes.size():
+		if _is_done(k):
+			continue
+		if _step.has("pages") and k < (_step["pages"] as Array).size():
+			unread.append(tr(str(_step["pages"][k])))
+		_finish(k)
+	_skipping = false
+	if is_instance_valid(_dock):
+		_dress_dock()
+	if not unread.is_empty():
+		_show_letter(tr("The pages, in order"), "\n\n".join(unread))
+
+
 ## What is seen and heard as spot k is finished.
 func _done_with(k: int) -> void:
 	match str(_step["id"]):
@@ -474,7 +544,8 @@ func _done_with(k: int) -> void:
 		"lamps":
 			Audio.play("ding", 0.7 + 0.05 * (_state()["done"] as Array).size(), -4.0)
 		"pages":
-			_read_page(k)
+			if not _skipping:  # skip_step shows them all on one sheet
+				_read_page(k)
 		"freight":
 			Audio.play("tw_mail_haul_in")
 		"kelp":
@@ -495,14 +566,19 @@ func _lift_net(net: Node3D) -> void:
 
 func _read_page(k: int) -> void:
 	var pages: Array = _step["pages"]
+	if k < pages.size():
+		_show_letter(tr(str(_step["page_title"])) % [k + 1, _nodes.size()], tr(str(pages[k])))
+
+
+func _show_letter(title: String, body: String) -> void:
 	var viewer: DocumentView = get_parent().get("doc_view") as DocumentView
-	if viewer == null or k >= pages.size():
+	if viewer == null:
 		return
 	var orbit: Node = get_parent().get("orbit") as Node
 	if orbit != null and orbit.has_method("set_input"):
 		orbit.call("set_input", false)
 	Audio.play("tw_mail_page")
-	viewer.show_doc({"kind": "letter", "header": "A   L E T T E R", "title": tr(str(_step["page_title"])) % [k + 1, _nodes.size()], "body": tr(str(pages[k]))})
+	viewer.show_doc({"kind": "letter", "header": "A   L E T T E R", "title": title, "body": body})
 
 
 # --- Looks --------------------------------------------------------------------------------------
@@ -533,3 +609,4 @@ func _dress_load() -> void:
 	_load = props.load_of(str(_step["id"]), _load_size())
 	lumi.add_child(_load)
 	_load.position = Vector3(0, CARRY_UP_M, 0)
+	LoadOffLens.watch(_load)

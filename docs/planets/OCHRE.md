@@ -55,9 +55,9 @@ Two data facts found on the way (both in shared files, neither changes the pace)
 
 - The density the game uses is **1.25** (`data/planets.json` `ochre.look.junk.density`). The 1.6 in
   `data/planet_looks.json` is overridden by it, and `ochre.pieces_mult` 1.6 is not read on the globe.
-- The same `look.junk` block sets `biome` to `dust_dunes`, so the globe draws the shared Dust Dunes
-  junk set. `planet/planets/ochre/junk_biome.json` (drill bits, ore sacks, crates, tailings) is not
-  used on the globe today. The log line says so: `[planet-looks] ochre junk: set dust_dunes`.
+- The same `look.junk` block sets `biome` to `dust_dunes` (animals, big wrecks and goals go by that name) and
+  since 26 December `pieces` to `ochre_pit`: the loose junk on the globe is Ochre's own mining junk
+  (`planet/planets/ochre/junk_biome.json`, meshes in `assets/junk/field/ochre.glb`).
 
 ### With all eight bases in the story (23 December, later)
 
@@ -293,47 +293,51 @@ Planet 2, the desert strip-mine world. Each worker's piece has its own section h
 
 ## Finish moment
 
-When Ochre reaches 100% clean, a short film plays before the usual "Ochre is restored. System: N%." line and the letter: **the spring breaks through and runs across the pit**. 39 seconds, no words, no new characters, calm. Space or A pauses it, Esc or B skips it.
+When Ochre reaches 100% clean, a film plays before the look back, the "Ochre is restored. System: N%." line and the letter: **the pit as it was, the spring breaking through, and the pit as an oasis at sundown with every lamp of Sam's line awake**. 49 seconds, no words, no new characters, calm. Space or A pauses it, Esc or B skips it.
 
 What the player sees:
 
 | # | Shot (`id`) | Seconds | What happens |
 |---|---|---|---|
-| 1 | `dome` | 0 to 5.5 | Spring Terraces, the Spring Dome behind the dry pool bed. The bed darkens from the middle out and beads with water. Lumi and Juno stand by the wall, watching. |
-| 2 | `well` | 5.5 to 11.5 | Low over the pool. Water wells up, fills it and leaves through the gap in the terrace walls. The gardens begin to green. |
-| 3 | `rim` | 11.5 to 17 | From the air just off the first bench, the rim against the sky: the water is at the lip as the shot opens, falls as a narrow tongue that thickens into a sheet, wets the rock to both sides, raises a little spray at the foot and runs on along the bench. |
-| 4 | `benches` | 17 to 22 | Close, from below and to one side, the camera sinking with the water: it comes down three benches, fall by fall, the two suns glinting on the level runs. |
-| 5 | `pond` | 22 to 27.5 | The pit floor. The stream is already coming down the last two steps; the old pond clears in the first second (`pond_clear`) and goes on filling, the two suns on it. |
-| 6 | `green` | 27.5 to 33 | The wide bench. Green follows the water's edge, the wind pump begins to turn, the mirrors of Mirror Field catch the suns once, one soft glint running along the rows (drawn larger with distance so it reads from the pump). |
-| 7 | `air` | 33 to 39 | Ochre's pit from the air: a blue thread from the spring on the rim to the pond. Fade to black, then the game's own report. |
+| 1 | `found` | 0 to 3.6 | Before. The whole pit from above the far rim, dry and pale under blowing dust, a puddle of sludge at the bottom, the mine's dead machines on the wide bench. |
+| 2 | `still` | 3.6 to 6.2 | Before. The wide bench: the broken wind pump, fallen mirrors, a dead haul truck, the giant digger with its boom down. |
+| 3 | `dome` | 6.2 to 10.4 | Spring Terraces. The dry pool bed darkens from the middle out and beads with water. Lumi and Juno watch. |
+| 4 | `well` | 10.4 to 14.8 | Low over the pool: water wells up, fills it and leaves through the gap in the terrace walls. |
+| 5 | `rim` | 14.8 to 19.2 | The water falls over the rim, a narrow tongue that thickens into a sheet. |
+| 6 | `benches` | 19.2 to 24.2 | Down the benches fall by fall; on each one a pool fills to both sides, and green comes up behind it. |
+| 7 | `pond` | 24.2 to 29 | The pit floor, low over the pond as it clears and fills, reeds, flowers and herons at its edge. |
+| 8 | `green` | 29 to 36 | After, from the same place as shot 2: grass, flowers and palms follow the stream, the player's robots plant and water, the digger stands repaired, the pump turns, the mirrors catch the suns, cranes fly over. |
+| 9 | `sundown` | 36 to 49 | Lumi and Juno on the rim as the suns go down. The lamp beside him wakes. The camera rises to the very view of shot 1: water on every bench, and the light runs round the rim, down the haul roads and out over the plain until all 332 lamps and all eight bases are lit. Fade to black. |
 
 ### Where it lives
 
 | File | What it is |
 |---|---|
-| `data/planets/ochre/finish_shots.json` | Every number: shots, cameras, what happens when (`tracks`), sounds, the set's layout and light. The `_doc` at its top explains each field. |
-| `story/finish/ochre_finish.gd` | The film (`OchreFinish`). `OchreFinish.play(host, {"world": world}, done)` adds it under `host` and calls `done` when the game has the screen back. Built on `story/cine.gd` (black bars, pause, skip, hand-back of camera, HUD and controls). |
-| `story/finish/ochre_finish_set.gd` | The set (`OchreFinishSet`): a pit of its own in its own 3D world, shown under the bars. Built from Ochre's kit: `OchrePit`, the planet's terrain material, the `oasis` prefab, Bench Cut's wind pump, Mirror Field's mirrors, the game's Lumi and Juno. |
-| `story/finish/ochre_finish_*.gdshader` | The stream (a fall starts thin and thickens, `full`), its banks (damp, wider and darker down a wall, then green), the spray at each fall's foot, the darkening pool bed, the mirrors' glint. |
+| `data/planets/ochre/finish_shots.json` | Every number: shots, cameras, the hours (`light`), what happens when (`tracks`), sounds, what grows and stands on the set. The `_doc` fields explain each one. |
+| `story/finish/ochre_finish.gd` | The film (`OchreFinish`). `OchreFinish.play(host, {"world": world}, done)` adds it under `host` and calls `done` when the game has the screen back. Built on `story/cine.gd` (black bars, pause, skip, hand-back of camera, HUD and controls). Every shot is drawn once behind the black before the first is shown. |
+| `story/finish/ochre_finish_set.gd` | The set (`OchreFinishSet`): a pit of its own in its own 3D world, shown under the bars: ground, water, sky, Spring Terraces, wind pump, mirrors. The ground is worked out on worker threads, the rest built a piece a frame under black. |
+| `story/finish/ochre_finish_life.gd` | Plants, rocks, machines, robots, birds, Lumi and Juno, the lamp line and the bases' lights (`OchreFinishLife`). |
+| `story/finish/ochre_finish_*.gdshader` | `ground` (rock in beds, scree, gravel, damp, grass), `water` (pool, pond and the benches' pools, mirrors the film's own sky), `stream` (falls and level runs), `plant` (grows in the shader), `spray`, `wet` (the dark pool bed), `dust`, `glint`. `ochre_finish_lib.gdshaderinc`: the pools' outline, shared by ground and water. |
 | `tools/ochre_finish_preview.tscn` | Plays the film without the globe. |
 | `tools/ochre_finish_stills.sh`, `tools/ochre_finish_render.sh`, `tools/ochre_finish_check.sh` | Pictures of single moments, the whole film as a contact sheet, and the "same world" check. |
-| `tests/test_ochre_finish.gd` | The shot table is whole; a skipped film hands the screen back. |
+| `tests/test_ochre_finish.gd` | The shot table is whole, before and after share a view; played through, skipped, freed midway or while it is built, the film hands the screen back. |
 
-The film is not in the game world. It writes nothing to the save and moves nothing in the world, so watching it, skipping it at any moment or closing the game in the middle leaves the same world. It is not stored as "seen": if the game is closed during the film, the report after it is still owed, so the film should play again on the next load (not tried).
+The film is not in the game world. It writes nothing to the save and moves nothing in the world, so watching it, skipping it at any moment or closing the game in the middle leaves the same world. The film always shows all 332 lamps lit; it does not look at how many the player has woken in the world, and it wakes none there.
 
 ### Changing it
 
-- **Timing, cameras, what happens when:** edit `data/planets/ochre/finish_shots.json`. A camera position is `[x, y, z]` in metres from a named place: x is to the right when looking down the stream, y is up, z is back up the slope. How far the water has come (`tracks.front`) is in metres along the stream or a place name (`crest`, `bench_top+40`). The film prints the real lengths when it starts: `[ochre-finish] set built: stream 439 m (crest 43, bench 242-393, pond 431)`.
+- **Timing, cameras, what happens when:** edit `data/planets/ochre/finish_shots.json`. A camera position is `[x, y, z]` in metres from a named place: x is to the right when looking down the stream, y is up, z is back up the slope. How far the water has come (`tracks.front`) is in metres along the stream or a place name (`crest`, `bench_top+40`). The film prints the real lengths when it starts: `[ochre-finish] set built: stream 434 m (crest 42, bench 239-389, pond 427)`.
+- **Before and after:** `found` ends and `sundown` ends on the same camera, `still` and `green` share theirs. Change both or neither (the test looks).
+- **The hour and the air:** `light`. `day` holds every number; `spring`, `found`, `gold` and `dusk` only what differs. At sundown the still water passes from the low gold sky to the high blue one (`mirror_*`), which is what makes it read as water from across the pit. A shot's `look` may be `[from, to]`.
 - **Sound:** recorded takes from the planets' sound set (`ochre_seep`, `ochre_well`, `ochre_fall`, `ochre_stream`, `ochre_pond`, `ochre_pump`, `ochre_glint`, `ochre_swell`) over the planet's own warm wind; `beds` are loops, `sfx` are single sounds by name. Not yet judged by ear.
-- **The falls:** the set finds every fall of the stream itself and prints where they land (`[ochre-finish] 11 falls: 65, 88, 110 ...`, metres along the stream); the `front` track uses those numbers to put the water at a lip when a shot opens. `place.fall_half` is the sheet's half width, `spray_wide` / `spray_high` the spray card.
-- **Mirror Field from the air:** the field is hidden when the camera is further than `mirrors.seen_m` (its lamp burnt a white patch into the air shot).
-- **Look of the set:** `place` (where the spring stands, the channel, the plants) and `light` (the suns, haze, exposure) in the same file.
+- **The falls:** the set finds every fall of the stream itself and prints where they land (`[ochre-finish] 11 falls: 65, 88, 110 ...`, metres along the stream); the `front` track uses those numbers to put the water at a lip when a shot opens.
+- **Reduced motion:** the camera stands still where each shot would have ended.
 
 ### Seeing it
 
 One picture at chosen seconds (about two minutes, through the render lock):
 
-    tools/ochre_finish_stills.sh 4.5,9,15,20,26,31,37
+    tools/ochre_finish_stills.sh 2,5,9,13,17,22,27,33,39,47
 
 The whole film as a contact sheet (one picture a second; 10 to 15 minutes on the shared box; `5` instead of `10` gives two a second on two sheets):
 
@@ -350,7 +354,7 @@ In the real game:
 
 `--all-tech` is needed on a fresh Ochre: without the later planets' tools the planet stops at 75% and `--planet-restore` does nothing.
 
-Dev flags: `--ochre-finish-at=S` starts S seconds in, `--ochre-finish-skip-at=S` presses Esc at S, `--ochre-finish-pause-at=S` presses Space at S and again 30 frames later, `--ochre-finish-state` prints what the film could have disturbed before and after (`same world: true`), `--no-finish-film` (read by the hook) goes straight to the report. `--intro-frames=DIR --intro-every=K` saves the film as pictures, as for the opening film.
+Dev flags: `--ochre-finish-at=S` starts S seconds in, `--ochre-finish-skip-at=S` presses Esc at S, `--ochre-finish-pause-at=S` presses Space at S and again 30 frames later, `--ochre-finish-state` prints what the film could have disturbed before and after (`same world: true`). `--intro-frames=DIR --intro-every=K` saves the film as pictures, as for the opening film.
 
 The check that the world is the same however the film ends:
 
@@ -383,8 +387,11 @@ Six small places to play at once the next planet is open, never needed for the s
 
 Play or show one: `--fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket
 --ochre-moment=<id>` (more flags at the top of `tools/ochre_moment_preview.gd`). Saved in
-`GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. The card asks for each once, between the
-cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`).
+`GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. They open once all eight bases are awake.
+All six are steps between the lamp roads (`ochre_camps_two`, `ochre_gates`, `ochre_bells`, `ochre_camps`, `ochre_organ`,
+`ochre_photos`, `ochre_mirrors`), so never more than two stretches of road follow each other; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
+past them, between the cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`). `ochre_drawings` leads
+to the boards of the late works (docs/LATE_WORKS.md): looking is enough.
 
 ## Guided play
 
@@ -393,7 +400,7 @@ them. A base's fly and wake steps are never goals in route.json: the shared game
 check fails on hub goals in a planet's own goal chain). Their reasons are in story.json under `steps`.
 
 Ochre's card from the landing to 100%. The data is `data/planets/ochre/route.json` (the steps and goals),
-`data/planets/ochre/chapters.json`, `story.json` and `hubs_text.json` (chapters, reasons, base
+`data/planets/ochre/chapters.json`, `story.json` and `planet.json` `hubs` (chapters, reasons, base
 text; they reach the game through the shared files `data/chapters.json`,
 `data/story_reasons.json` and `data/planets.json`). `tests/test_ochre_route.gd` checks all of it.
 To change a line, edit it in those files; ids are save keys and must not be renamed.
@@ -445,7 +452,7 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 10 | 3. A depot of our own | `ochre_hex20` | Clean 20 hexes on Ochre | the outlined hex | Follow the marker. Your Sand Sifter's hexes count too. | The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest. |
 | 11 | 4. Water under glass | `hub_fly_3` | Fly to the next base (Spring Terraces) | the rocket | There is water under that dome. Water means green, even here. | (the why) |
 | 12 | 4. Water under glass | `hub_wake_3` | Wake base 3 of 8 | the base's own jobs, then its Spring Dome | Open the Spring Dome. The first green on Ochre starts at the water. | (the why) |
-| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash at Spring Terraces. | Sam ate his lunch up here, in the shade. I think he left his goggles. |
+| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash at Spring Terraces. | Sam took his breaks up here, in the shade. I think he left his goggles. |
 | 14 | 4. Water under glass | `ochre_green` | Clean 1% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
 | 15 | 4. Water under glass | `ochre_base3` | Rebuild the depot to level 3 | workbench, Upgrades tab | Workbench, Upgrades tab. The spring can water a real depot. | There is water on Ochre now. The depot can grow with it. |
 | 16 | 5. Wind and mirrors | `rocket_tier_2` | Upgrade the rocket to Mk II | workbench, rocket row | Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim. | (the why) |
@@ -470,7 +477,7 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 35 | 8. The lamp line | `ochre_road_glass` | Light the road to Sun-Glass Flats | the next dark lamp, or the rocket | Lamps wake as you pass. A buried one needs its hex clean. | It still works! Walk the road and the rest will wake. The rocket will meet you at the far end. |
 | 36 | 8. The lamp line | `ochre_road_spring` | Light the road to Spring Terraces | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Follow the marker. | Sam wrote inside the last lid. The Flats. Goggles on, even at night. |
 | 37 | 8. The lamp line | `ochre_sifters8` | Run 8 Sand Sifters | the Bot Bay | At the Bot Bay. The next road runs through the dunes. | The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead. |
-| 38 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | The Sifters are out on the dune road. Let's follow them. |
+| 38 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | For the dune road he wrote: if the dust comes, stay by a lamp. One of us will come. |
 | 39 | 8. The lamp line | `ochre_road_wheel` | Light the road to the Fallen Wheel | the next dark lamp, or the rocket | It starts at Slag Dunes. The rocket meets you there. | The smelter. Warm your hands, then keep walking. He knew every lamp by heart. |
 | 40 | 8. The lamp line | `ochre_road_bench` | Light the road to Bench Cut | the next dark lamp, or the rocket | It starts at Slag Dunes and climbs to the pit's rim. | Sam brought all of B shift down this road in the big storm. He counted them twice. |
 | 41 | 9. The road home | `ochre_base5` | Rebuild the depot to level 5 | workbench, Upgrades tab | Workbench, Upgrades tab. The long roads need its power. | That is the high side lit. The long roads need more power than the depot has now. |
@@ -497,7 +504,7 @@ Planet-% steps show the engine's own title on the card ("Clean 5% of base areas"
 After the last base the card asks for a different kind of work: walking. Sam Okafor kept a line of lamps
 along the haul roads so that nobody got lost in the dust, and the mine closed before he had finished it. A lamp
 stands every 40 m beside each of the eight roads (332 in all). A lamp wakes when Lumi comes within 13 m; every
-eighth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
+sixteenth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
 the base ahead. Each lit road stays lit, and shows from the air. When all eight are lit, the switch at the
 depot's signal tower plays a 25 s film: the evening falls, the light runs out along the roads from the depot,
 and every base answers with a light that stays.
@@ -554,36 +561,53 @@ Chapter 11 starts at a goal.
 
 | # | Goal id | On the card | Done when | Why (card) | Reward |
 |---|---|---|---|---|---|
-| 1 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 60,000 Glass, 100 Parts |
-| 2 | `ochre_side_mirrors` | Light Sam's old sun line | 4 of its parts done | At Mirror Field. Turn the hand mirrors and lead the sunbeam on. | 70,000 Glass, 100 Parts |
-| 3 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 80,000 Glass, 150 Parts |
-| 4 | `ochre_side_gates` | Water the six dry gardens | 6 of its parts done | At Spring Terraces. Raise and lower the gates to share the water. | 90,000 Glass, 150 Parts |
-| 5 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 100,000 Glass, 150 Parts |
-| 6 | `ochre_side_organ` | Bring back the wind organ | 7 of its parts done | At Bench Cut. Put up the pipes, then play back what you hear. | 110,000 Glass, 150 Parts |
-| 7 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 120,000 Glass, 150 Parts |
-| 8 | `ochre_side_camps` | Wake B shift's five camps | 5 of its parts done | Along the haul roads. Each camp has one thing you can bring back. | 130,000 Glass, 150 Parts |
-| 9 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 150,000 Glass, 200 Parts |
-| 10 | `ochre_side_bells` | Hang six glass bells | 6 of its parts done | At Slag Dunes. Scoop coloured sand, blow a bell and hang it. | 160,000 Glass, 200 Parts |
-| 11 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 180,000 Glass, 200 Parts |
-| 12 | `ochre_side_photos` | Find where Sam took his pictures | 6 of its parts done | His tin box is at Truck Stop OH-7, next to the diner. | 190,000 Glass, 200 Parts |
-| 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
-| 14 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 250,000 Glass, 300 Parts |
-| 15 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 250,000 Glass, 200 Parts |
-| 16 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 300,000 Glass, 200 Parts |
-| 17 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 300,000 Glass, 200 Parts |
-| 18 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 350,000 Glass, 200 Parts |
-| 19 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 400,000 Glass, 300 Parts |
-| 20 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 400,000 Glass, 300 Parts |
-| 21 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 450,000 Glass, 300 Parts |
-| 22 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 500,000 Glass, 400 Parts |
-| 23 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 500,000 Glass, 400 Parts |
-| 24 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 1,000,000 Glass, 500 Parts |
+| 1 | `ochre_pct_20` | Clean 20% of Ochre | 20% of base areas clean | One fifth of the pit. The crews keep cleaning while you are away. | 20 million Glass, 100 Parts |
+| 2 | `ochre_side_mirrors` | Light Sam's old sun line | 4 of its parts done | At Mirror Field. Turn the hand mirrors and lead the sunbeam on. | 50 million Glass, 100 Parts |
+| 3 | `ochre_pct_25` | Clean 25% of Ochre | 25% of base areas clean | At 25% the miners' Deep Drill is ours. Verdance needs it. | 30 million Glass, 150 Parts |
+| 4 | `ochre_side_gates` | Water the six dry gardens | 6 of its parts done | At Spring Terraces. Raise and lower the gates to share the water. | 30 million Glass, 150 Parts |
+| 5 | `ochre_pct_30` | Clean 30% of Ochre | 30% of base areas clean | The dust is thinner now. You can see the far rim of the pit. | 30 million Glass, 150 Parts |
+| 6 | `ochre_side_organ` | Bring back the wind organ | 7 of its parts done | At Bench Cut. Put up the pipes, then play back what you hear. | 40 million Glass, 150 Parts |
+| 7 | `ochre_pct_35` | Clean 35% of Ochre | 35% of base areas clean | Grass is holding on the pit's first step. It is the hardest one. | 30 million Glass, 150 Parts |
+| 8 | `ochre_side_camps` | Wake B shift's five camps | 5 of its parts done | Along the haul roads. Each camp has one thing you can bring back. | 60 million Glass, 150 Parts |
+| 9 | `ochre_pct_40` | Clean 40% of Ochre | 40% of base areas clean | Eight crews at work. Ochre has not been this busy since the mine. | 40 million Glass, 200 Parts |
+| 10 | `ochre_side_bells` | Hang six glass bells | 6 of its parts done | At Slag Dunes. Scoop coloured sand, blow a bell and hang it. | 70 million Glass, 200 Parts |
+| 11 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 40 million Glass, 200 Parts |
+| 12 | `ochre_side_photos` | Find where Sam took his pictures | 6 of its parts done | His tin box is at Truck Stop OH-7, next to the diner. | 80 million Glass, 200 Parts |
+| 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000,000 Glass |
+| 14 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 60 million Glass, 300 Parts |
+| 15 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 50 million Glass, 200 Parts |
+| 16 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 50 million Glass, 200 Parts |
+| 17 | `ochre_pct_65` | Clean 65% of Ochre | 65% of base areas clean | The ramps are clear, top to bottom. You can walk the whole pit. | 50 million Glass, 200 Parts |
+| 18 | `ochre_pct_70` | Clean 70% of Ochre | 70% of base areas clean | The wind carries seed now, not dust. Follow the marker. | 60 million Glass, 200 Parts |
+| 19 | `ochre_pct_75` | Clean 75% of Ochre | 75% of base areas clean | Three quarters. The last of it lies deeper than these tools reach. | 80 million Glass, 300 Parts |
+| 20 | `ochre_pct_80` | Clean 80% of Ochre | 80% of base areas clean | Past 75%, Ochre needs the Tide Pump. It is found on Tidewell. | 70 million Glass, 300 Parts |
+| 21 | `ochre_pct_85` | Clean 85% of Ochre | 85% of base areas clean | The pump lifts the spring to the dry benches. Clean where it runs. | 70 million Glass, 300 Parts |
+| 22 | `ochre_pct_90` | Clean 90% of Ochre | 90% of base areas clean | Nine tenths. Only the baked ground round the smelter is left. | 80 million Glass, 400 Parts |
+| 23 | `ochre_pct_95` | Clean 95% of Ochre | 95% of base areas clean | Past 90%, Ochre needs the Heat Core. It is found on Anvil. | 80 million Glass, 400 Parts |
+| 24 | `ochre_pct_100` | Clean all of Ochre | 100% of base areas clean | The last ground. Then the spring breaks through and runs across the pit. | 150 million Glass, 500 Parts |
 
 Sam's three things are steps of the story, each asked for at the base where it lies: the lunch tin near
 the depot before the first flight, the tally at the Fallen Wheel and the goggles at Spring Terraces right
 after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A find step points at the find,
 or at the rocket while Lumi is at another base. The CD stays a
 goal: hidden CDs only show once Lumi owns Verdance's first one.
+
+Thirteen more things lie at the bases, left by other people (`data/planets/ochre/treasures.json`); no step asks for
+them. Five came first, at sites 3 to 7, then one more to every base, each looked for first in the corner it belongs to:
+
+| Base | Thing | Whose |
+|---|---|---|
+| Old Haul Depot | True Weight | the weighbridge clerk's |
+| The Fallen Wheel | Digger Driver's Cushion | the wheel's driver's |
+| Spring Terraces | Patched Watering Can | the dome's gardener's |
+| Bench Cut | Shell from the Pit Wall | a drill hand's |
+| Mirror Field | Sundial for Two Suns | the mirror fitter's |
+| Truck Stop OH-7 | Lizard's First Dish | a tanker driver's |
+| Slag Dunes | Marbles from the Pour | a ladle hand's |
+| Sun-Glass Flats | Boat for a Glass Sea | a glass cutter's |
+
+`tests/test_ochre_treasures.gd` lays them on the real planet and walks to each. If a side moment, a sign or a camp takes
+new ground near a base, run it.
 
 ### Not in the chain yet (needs shared code)
 
@@ -592,3 +616,12 @@ goal: hidden CDs only show once Lumi owns Verdance's first one.
   cannot complete would hold every goal after it.
 - The home depot's Locker and CD Player have no step: a `build` step works in the engine, but
   both need depot level 2 and the card has no way to say so.
+
+## Small surprises
+
+`planet/planets/ochre/fun/` (from the laptop's `team/playtest-roads-ochre`). None is needed for the story or 100%, none pays, none has a clock the player can lose to. One at a time, never over a race, a film or somebody talking (`OchreFun`, `Surprises.GROUP`).
+
+- **Along Sam's eight lamp roads**, 69 things at about every fourth lamp (`ochre_fun_roads_plan.gd` has places and words): each road has a running idea with a payoff at its end, and six have one bigger thing on the way.
+- **Six small events** near Lumi, about one in ten minutes (`ochre_fun_events.gd`): a second shadow, a blasting notice, a truck wheel, the shift clock, a kite, a patch of light. Their numbers are in `data/events.json`, `enabled: false` because `WorldEvents` must not pick them.
+- **Machines that answer** (`ochre_fun_machines.gd`): 16 short answers to what Lumi does beside them.
+- Saved: `GameState.flags["ochre_fun"]`. Look at one: `--ochre-fun=roads:look,sign0` or `events:kite` or `machines` (tools/ochre_fun_preview.gd), without all of them `--no-ochre-fun`. New texts: `tools/words/new/roads-ochre.json`.

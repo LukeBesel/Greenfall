@@ -240,7 +240,20 @@ static func ferry_found() -> Array[String]:
 
 static func is_full(x: Dictionary) -> bool:
 	var p: Vector2i = progress(x)
-	return p.x >= p.y
+	if p.x >= p.y:
+		return true
+	if str(x.get("kind", "")) != THINGS:
+		return false
+	# An awarded hall stays complete when a new return visit adds a slot.
+	# Its plate still gives the real count. No new find is granted for free.
+	var pid := str(x["planet"])
+	if not (GameState.flags.get("museum_complete", false) or GameState.flags.get("museum_" + pid, false)):
+		return false
+	var kept := Treasures.found_ids()
+	for d: Dictionary in Treasures.others(pid):
+		if not d.get("after_story", false) and str(d["id"]) not in kept:
+			return false
+	return true
 
 
 ## How many exhibits are full, of the whole collection or of `list`.
@@ -453,6 +466,10 @@ func build_from_hub() -> bool:
 		return false
 	GameState.flags["museum_built"] = true
 	GameState.inc_stat("museum_built")
+	var orbit := world.get("orbit") as SliceOrbit if world else null
+	var garden: Decor = orbit.hub_frame.node("Decor") as Decor if orbit and orbit.hub_frame else null
+	if garden and garden.hub_index == 0:  # its ground was free for Garden Mode until now
+		garden.make_room(ground())
 	_build_hall(true)
 	Audio.play("buy", 0.85, -2.0)
 	EventBus.toast.emit(tr("The Museum is built. Everything Lumi found has a place now."), "story")
@@ -1011,11 +1028,16 @@ static func case_slots(kind: String, w: float, d: float, scope: String = "") -> 
 			_shelve(out, ids.filter(func(id: String) -> bool: return not MuseumSmall.is_photo(id)), w, d, 1.0)
 			# The photos hang on the back wall, either side of the records.
 			var photos: Array = ids.filter(MuseumSmall.is_photo)
+			# Four to a row while there is room; the more there are, the smaller they hang.
+			var small: float = 1.0
+			while int(2.33 / (0.58 * small)) * int((MuseumHall.WALL_H - 1.2) / (0.46 * small)) * 2 < photos.size():
+				small -= 0.02
+			var cols: int = int(2.33 / (0.58 * small))
 			for i: int in photos.size():
 				var side: float = -1.0 if i % 2 == 0 else 1.0
 				var k: int = int(i / 2.0)
-				var at := Vector3(side * (5.05 + (k % 4) * 0.58), 1.32 + int(k / 4.0) * 0.46, -d + MuseumHall.WALL_T + 0.02)
-				out.append({"id": photos[i], "at": Transform3D(Basis(), at), "room": Vector3.ZERO})
+				var at := Vector3(side * (4.76 + (k % cols + 0.5) * 0.58 * small), 1.09 + (int(k / float(cols)) + 0.5) * 0.46 * small, -d + MuseumHall.WALL_T + 0.02)
+				out.append({"id": photos[i], "at": Transform3D(Basis.from_scale(Vector3.ONE * small), at), "room": Vector3.ZERO})
 		"cds":
 			var ids: Array[String] = cd_ids(scope)
 			var lines: int = clampi(ceili(ids.size() / 16.0), 1 if ids.size() <= 6 else 2, 4)

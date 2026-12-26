@@ -16,4 +16,5 @@ func test_every_save_takes_its_place() -> void:
 		assert_true(SaveManager.write_dict(PATH, {"version": 1, "n": n}), "save %d is reported as written" % n)
 		assert_false(FileAccess.file_exists(PATH + ".tmp"), "save %d: no temporary file is left" % n)
 		assert_eq(int(SaveManager.read_dict(PATH).get("n", 0)), n, "save %d is the one on disk" % n)
-	assert_eq(int(SaveManager.read_dict(PATH + SaveManager.BACKUP_EXT).get("n", 0)), 2, "the save before it is the backup")
+	assert_eq(int(SaveManager.read_dict(PATH + SaveManager.BACKUP_EXT).get("n", 0)), 1,
+			"saves seconds apart keep the older backup (SaveManager.spare_kept)")

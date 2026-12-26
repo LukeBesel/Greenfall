@@ -1,6 +1,6 @@
 extends Node
 ## Dev: plays one of Anvil's two late chapters without playing up to it (docs/planets/ANVIL_CHAPTERS.md).
-## Added to the world by `--anvil-chapter=rail|cast` (planet/planets/anvil/hooks.gd). It sets the card
+## Added to the world by `--anvil-chapter=rail|cast|night` (planet/planets/anvil/hooks.gd). It sets the card
 ## to the chapter's first step, sets Lumi down where the marker stands instead of walking him there,
 ## presses E, and lets the chapter's own test player work the machines (trail_play).
 ##   godot --headless --path . -- --fresh --save-dir=ch_rail --planet-start=anvil \
@@ -64,6 +64,9 @@ func _go() -> void:
 			return _end()
 	_say("played to the end in %.1f min" % ((_clock - total) / 60.0), true)
 	await _seconds(4.0)
+	while StoryScene.busy(_world):  # the home light's own film
+		await get_tree().physics_frame
+		await _picture("film")
 	_say("Lumi stands free at the end", not bool(_trail.get("seat").call("taken")) or last != str(mine[mine.size() - 1]))
 	_end()
 
@@ -100,7 +103,8 @@ func _play_step() -> bool:
 			continue
 		if not is_instance_valid(_lumi) or get_tree().paused or bool(_world.call("any_screen_open")):
 			continue
-		var to: Variant = _trail.call("trail_target", def)
+		var asked: Node = _trail if not DevHooks.has("chapter-shots") else (_trail.get("chapters") as Dictionary)[str(def["trail"])]
+		var to: Variant = asked.call("trail_target", def)  # the trail itself shows the rocket when it is far
 		if not to is Vector3:
 			continue
 		var site: int = int(_trail.call("trail_site", def))

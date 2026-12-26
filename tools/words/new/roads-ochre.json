@@ -1,0 +1,1570 @@
+{
+ "%s   help it up": {
+  "de": "%s   ihm aufhelfen",
+  "es": "%s   ayudarla a subir",
+  "fr": "%s   l’aider à remonter",
+  "ja": "%s   起こしてあげる",
+  "pt_BR": "%s   ajudar a subir",
+  "zh_CN": "%s   帮它起来"
+ },
+ "Somebody painted both suns on it.": {
+  "de": "Da hat jemand beide Sonnen draufgemalt.",
+  "es": "Alguien le pintó los dos soles.",
+  "fr": "Quelqu’un a peint les deux soleils dessus.",
+  "ja": "誰かが太陽をふたつとも描いたんだね。",
+  "pt_BR": "Alguém pintou os dois sóis nela.",
+  "zh_CN": "有人把两个太阳都画上去了。"
+ },
+ "It wants to go back up.": {
+  "de": "Es will wieder nach oben.",
+  "es": "Quiere volver a subir.",
+  "fr": "Elle veut repartir là-haut.",
+  "ja": "また空に戻りたいみたい。",
+  "pt_BR": "Ela quer voltar lá para cima.",
+  "zh_CN": "它想回到天上去。"
+ },
+ "You again.": {
+  "de": "Du schon wieder.",
+  "es": "Tú otra vez.",
+  "fr": "Encore toi.",
+  "ja": "また君か。",
+  "pt_BR": "Você de novo.",
+  "zh_CN": "又是你。"
+ },
+ "Look at it go.": {
+  "de": "Schau, wie es fliegt.",
+  "es": "Mira cómo vuela.",
+  "fr": "Regarde-la filer.",
+  "ja": "ほら、飛んでいくよ。",
+  "pt_BR": "Olha só como ela voa.",
+  "zh_CN": "看它飞得多好。"
+ },
+ "Say hello up there.": {
+  "de": "Grüß mir den Himmel.",
+  "es": "Saluda allá arriba.",
+  "fr": "Dis bonjour là-haut.",
+  "ja": "上のみんなによろしくね。",
+  "pt_BR": "Manda um oi lá em cima.",
+  "zh_CN": "替我们向天上问好。"
+ },
+ "Warm.": {
+  "de": "Warm.",
+  "es": "Calentito.",
+  "fr": "C’est chaud.",
+  "ja": "あったかい。",
+  "pt_BR": "Quentinho.",
+  "zh_CN": "暖和。"
+ },
+ "It crossed half a desert to sit on you.": {
+  "de": "Es ist durch die halbe Wüste gekommen, um auf dir zu sitzen.",
+  "es": "Cruzó medio desierto para posarse en ti.",
+  "fr": "Elle a traversé la moitié du désert pour se poser sur toi.",
+  "ja": "君の上に座るために、砂漠を半分越えてきたんだよ。",
+  "pt_BR": "Ela atravessou meio deserto para pousar em você.",
+  "zh_CN": "它穿过半片沙漠，就为了落在你身上。"
+ },
+ "Hold still. I think it likes you.": {
+  "de": "Halt still. Ich glaube, es mag dich.",
+  "es": "No te muevas. Creo que le gustas.",
+  "fr": "Ne bouge pas. Je crois qu’elle t’aime bien.",
+  "ja": "じっとしてて。君のことが好きみたい。",
+  "pt_BR": "Fica parado. Acho que ela gosta de você.",
+  "zh_CN": "别动。我觉得它喜欢你。"
+ },
+ "Somewhere a mirror needs a new bolt.": {
+  "de": "Irgendwo braucht ein Spiegel eine neue Schraube.",
+  "es": "En algún sitio, un espejo necesita un tornillo nuevo.",
+  "fr": "Quelque part, un miroir a besoin d’un nouveau boulon.",
+  "ja": "どこかの鏡に、新しいボルトがいるね。",
+  "pt_BR": "Em algum lugar, um espelho precisa de um parafuso novo.",
+  "zh_CN": "什么地方有面镜子该换螺栓了。"
+ },
+ "No hurry.": {
+  "de": "Keine Eile.",
+  "es": "No hay prisa.",
+  "fr": "Rien ne presse.",
+  "ja": "急がなくていいよ。",
+  "pt_BR": "Sem pressa.",
+  "zh_CN": "不着急。"
+ },
+ "Lumi. Your other shadow is waving at you.": {
+  "de": "Lumi. Dein anderer Schatten winkt dir zu.",
+  "es": "Lumi. Tu otra sombra te está saludando.",
+  "fr": "Lumi. Ton autre ombre te fait signe.",
+  "ja": "Lumi。もうひとつの影が手を振ってるよ。",
+  "pt_BR": "Lumi. A sua outra sombra está acenando para você.",
+  "zh_CN": "Lumi，你的另一个影子在朝你挥手。"
+ },
+ "Do I wave back?": {
+  "de": "Soll ich zurückwinken?",
+  "es": "¿Le devuelvo el saludo?",
+  "fr": "Je lui réponds ?",
+  "ja": "振り返したほうがいい？",
+  "pt_BR": "Eu aceno de volta?",
+  "zh_CN": "我要挥回去吗？"
+ },
+ "Two suns, two shadows. One of them is always late.": {
+  "de": "Zwei Sonnen, zwei Schatten. Einer kommt immer zu spät.",
+  "es": "Dos soles, dos sombras. Una siempre llega tarde.",
+  "fr": "Deux soleils, deux ombres. Il y en a toujours une en retard.",
+  "ja": "太陽がふたつで、影もふたつ。片方はいつも遅刻するんだ。",
+  "pt_BR": "Dois sóis, duas sombras. Uma delas sempre se atrasa.",
+  "zh_CN": "两个太阳，两个影子。其中一个总是迟到。"
+ },
+ "The second one has better manners than me.": {
+  "de": "Der zweite hat bessere Manieren als ich.",
+  "es": "La segunda tiene mejores modales que yo.",
+  "fr": "La deuxième est plus polie que moi.",
+  "ja": "二番目の影は、ぼくより礼儀正しい。",
+  "pt_BR": "A segunda tem modos melhores que os meus.",
+  "zh_CN": "第二个影子比我有礼貌。"
+ },
+ "%s   push the plunger": {
+  "de": "%s   Zündhebel drücken",
+  "es": "%s   empujar el detonador",
+  "fr": "%s   pousser le détonateur",
+  "ja": "%s   起爆レバーを押す",
+  "pt_BR": "%s   empurrar o detonador",
+  "zh_CN": "%s   按下起爆杆"
+ },
+ "HOLD": {
+  "de": "HALT",
+  "es": "ALTO",
+  "fr": "STOP",
+  "ja": "待て",
+  "pt_BR": "PARE",
+  "zh_CN": "等等"
+ },
+ "Blasting notice. We should stand behind something.": {
+  "de": "Sprengwarnung. Wir sollten uns hinter etwas stellen.",
+  "es": "Aviso de voladura. Deberíamos ponernos detrás de algo.",
+  "fr": "Avis de tir de mine. On devrait se mettre derrière quelque chose.",
+  "ja": "発破の予告だ。何かのうしろに隠れよう。",
+  "pt_BR": "Aviso de detonação. É melhor ficarmos atrás de alguma coisa.",
+  "zh_CN": "爆破通告。我们该躲到什么东西后面。"
+ },
+ "I am the something.": {
+  "de": "Ich bin das Etwas.",
+  "es": "Yo soy ese algo.",
+  "fr": "Le quelque chose, c’est moi.",
+  "ja": "ぼくがその「何か」だよ。",
+  "pt_BR": "Eu sou a alguma coisa.",
+  "zh_CN": "我就是那个“什么东西”。"
+ },
+ "Last time it was very small.": {
+  "de": "Letztes Mal war es sehr klein.",
+  "es": "La última vez fue muy pequeña.",
+  "fr": "La dernière fois, c’était tout petit.",
+  "ja": "前のは、とても小さかったよ。",
+  "pt_BR": "Da última vez foi bem pequena.",
+  "zh_CN": "上次的动静很小。"
+ },
+ "That is what they want you to think.": {
+  "de": "Das sollst du ja glauben.",
+  "es": "Eso es lo que quieren que creas.",
+  "fr": "C’est ce qu’ils veulent te faire croire.",
+  "ja": "そう思わせるのが、向こうの作戦なんだ。",
+  "pt_BR": "É isso que eles querem que você pense.",
+  "zh_CN": "他们就是想让你这么以为。"
+ },
+ "Was that all of it?": {
+  "de": "War das schon alles?",
+  "es": "¿Eso fue todo?",
+  "fr": "C’était tout ?",
+  "ja": "今ので全部？",
+  "pt_BR": "Era só isso?",
+  "zh_CN": "就这样？"
+ },
+ "The pebble moved.": {
+  "de": "Der Kiesel hat sich bewegt.",
+  "es": "La piedrecita se movió.",
+  "fr": "Le caillou a bougé.",
+  "ja": "小石が動いた。",
+  "pt_BR": "A pedrinha se mexeu.",
+  "zh_CN": "小石子动了。"
+ },
+ "Somebody filled in a form for that.": {
+  "de": "Dafür hat jemand ein Formular ausgefüllt.",
+  "es": "Alguien rellenó un formulario para eso.",
+  "fr": "Quelqu’un a rempli un formulaire pour ça.",
+  "ja": "誰かがこのために書類を書いたんだね。",
+  "pt_BR": "Alguém preencheu um formulário para isso.",
+  "zh_CN": "为了这个，还有人填过一张表。"
+ },
+ "Good work, everyone.": {
+  "de": "Gute Arbeit, alle miteinander.",
+  "es": "Buen trabajo, equipo.",
+  "fr": "Beau travail, tout le monde.",
+  "ja": "みんな、おつかれさま。",
+  "pt_BR": "Bom trabalho, pessoal.",
+  "zh_CN": "大家辛苦了。"
+ },
+ "Somewhere a truck is missing a wheel.": {
+  "de": "Irgendwo fehlt einem Laster ein Rad.",
+  "es": "En algún sitio, a un camión le falta una rueda.",
+  "fr": "Quelque part, il manque une roue à un camion.",
+  "ja": "どこかに、タイヤをなくしたトラックがいるね。",
+  "pt_BR": "Em algum lugar, falta uma roda a um caminhão.",
+  "zh_CN": "什么地方有辆卡车少了个轮子。"
+ },
+ "Somewhere a wheel is missing a truck.": {
+  "de": "Irgendwo fehlt einem Rad ein Laster.",
+  "es": "En algún sitio, a una rueda le falta un camión.",
+  "fr": "Quelque part, il manque un camion à une roue.",
+  "ja": "どこかに、トラックをなくしたタイヤがいるね。",
+  "pt_BR": "Em algum lugar, falta um caminhão a uma roda.",
+  "zh_CN": "什么地方有个轮子少了辆卡车。"
+ },
+ "There are two of them now.": {
+  "de": "Jetzt sind es zwei.",
+  "es": "Ahora son dos.",
+  "fr": "Elles sont deux, maintenant.",
+  "ja": "ふたつに増えた。",
+  "pt_BR": "Agora são duas.",
+  "zh_CN": "现在有两个了。"
+ },
+ "Nobody is driving it.": {
+  "de": "Da sitzt niemand am Steuer.",
+  "es": "No la conduce nadie.",
+  "fr": "Personne ne la conduit.",
+  "ja": "誰も運転してないよ。",
+  "pt_BR": "Ninguém está dirigindo.",
+  "zh_CN": "没人在开它。"
+ },
+ "It drives better than most.": {
+  "de": "Es fährt besser als die meisten.",
+  "es": "Conduce mejor que la mayoría.",
+  "fr": "Elle conduit mieux que la plupart.",
+  "ja": "たいていの人より運転がうまい。",
+  "pt_BR": "Ela dirige melhor que muita gente.",
+  "zh_CN": "它开得比大多数人都好。"
+ },
+ "It stopped for you. Say thank you.": {
+  "de": "Es hat für dich angehalten. Sag Danke.",
+  "es": "Se ha parado por ti. Dale las gracias.",
+  "fr": "Elle s’est arrêtée pour toi. Dis merci.",
+  "ja": "君のために止まってくれたよ。お礼を言って。",
+  "pt_BR": "Ela parou para você. Diga obrigado.",
+  "zh_CN": "它为你停下了。说声谢谢。"
+ },
+ "After you.": {
+  "de": "Nach dir.",
+  "es": "Tú primero.",
+  "fr": "Après toi.",
+  "ja": "お先にどうぞ。",
+  "pt_BR": "Você primeiro.",
+  "zh_CN": "你先请。"
+ },
+ "It says after you.": {
+  "de": "Es sagt: nach dir.",
+  "es": "Dice que tú primero.",
+  "fr": "Elle dit : après toi.",
+  "ja": "向こうも「お先に」だって。",
+  "pt_BR": "Ela diz que é você primeiro.",
+  "zh_CN": "它说你先请。"
+ },
+ "SHIFT B": {
+  "de": "SCHICHT B",
+  "es": "TURNO B",
+  "fr": "ÉQUIPE B",
+  "ja": "B班",
+  "pt_BR": "TURNO B",
+  "zh_CN": "B 班"
+ },
+ "TEA": {
+  "de": "TEE",
+  "es": "TÉ",
+  "fr": "THÉ",
+  "ja": "お茶",
+  "pt_BR": "CHÁ",
+  "zh_CN": "茶歇"
+ },
+ "Lunch. None of us eat.": {
+  "de": "Mittagessen. Von uns isst keiner.",
+  "es": "El almuerzo. Ninguno de nosotros come.",
+  "fr": "Le déjeuner. Aucun de nous ne mange.",
+  "ja": "お昼だ。ぼくらは誰も食べないけど。",
+  "pt_BR": "Almoço. Nenhum de nós come.",
+  "zh_CN": "午饭。可我们谁都不吃饭。"
+ },
+ "They still like to be asked.": {
+  "de": "Gefragt werden sie trotzdem gern.",
+  "es": "Aun así, les gusta que los inviten.",
+  "fr": "Ils aiment quand même qu’on leur propose.",
+  "ja": "それでも、誘われるとうれしいんだよ。",
+  "pt_BR": "Mesmo assim, eles gostam de ser convidados.",
+  "zh_CN": "就算这样，被邀请还是会高兴。"
+ },
+ "Shift B went home a long time ago. Nobody told the clock.": {
+  "de": "Schicht B ist längst nach Hause gegangen. Der Uhr hat es keiner gesagt.",
+  "es": "El turno B se fue a casa hace mucho. Nadie avisó al reloj.",
+  "fr": "L’équipe B est rentrée depuis longtemps. Personne n’a prévenu l’horloge.",
+  "ja": "B班はずっと前に帰ったよ。時計には誰も教えなかったんだね。",
+  "pt_BR": "O turno B foi para casa há muito tempo. Ninguém avisou o relógio.",
+  "zh_CN": "B 班早就回家了。没人告诉这座钟。"
+ },
+ "What do they do when it says tea?": {
+  "de": "Was machen sie, wenn da Tee steht?",
+  "es": "¿Qué hacen cuando pone té?",
+  "fr": "Ils font quoi quand ça dit thé ?",
+  "ja": "「お茶」って出たら、みんな何をするの？",
+  "pt_BR": "O que eles fazem quando diz chá?",
+  "zh_CN": "钟上写着茶歇的时候，他们干什么？"
+ },
+ "This.": {
+  "de": "Das hier.",
+  "es": "Esto.",
+  "fr": "Ça.",
+  "ja": "これ。",
+  "pt_BR": "Isto.",
+  "zh_CN": "就这样。"
+ },
+ "Excuse him.": {
+  "de": "Entschuldige ihn.",
+  "es": "Discúlpalo.",
+  "fr": "Excuse-le.",
+  "ja": "失礼したね。",
+  "pt_BR": "Desculpe o modo dele.",
+  "zh_CN": "别见怪。"
+ },
+ "He ate that too fast.": {
+  "de": "Das hat er zu schnell gegessen.",
+  "es": "Se lo ha comido demasiado rápido.",
+  "fr": "Il a mangé ça trop vite.",
+  "ja": "急いで食べすぎたんだ。",
+  "pt_BR": "Ele comeu rápido demais.",
+  "zh_CN": "他吃得太急了。"
+ },
+ "I have nothing with me.": {
+  "de": "Ich habe nichts dabei.",
+  "es": "No llevo nada encima.",
+  "fr": "Je n’ai rien sur moi.",
+  "ja": "何も持ってないよ。",
+  "pt_BR": "Não tenho nada comigo.",
+  "zh_CN": "我身上什么都没带。"
+ },
+ "It is looking at your lunch tin.": {
+  "de": "Sie schaut auf deine Brotdose.",
+  "es": "Está mirando tu fiambrera.",
+  "fr": "Elle regarde ta gamelle.",
+  "ja": "君の弁当箱を見てるよ。",
+  "pt_BR": "Ela está de olho na sua marmita.",
+  "zh_CN": "它在看你的饭盒。"
+ },
+ "It has been counting.": {
+  "de": "Sie hat mitgezählt.",
+  "es": "Ha llevado la cuenta.",
+  "fr": "Il a tenu le compte.",
+  "ja": "数えてくれてたんだね。",
+  "pt_BR": "Ela estava contando.",
+  "zh_CN": "它一直在数。"
+ },
+ "So have I.": {
+  "de": "Ich auch.",
+  "es": "Yo también.",
+  "fr": "Moi aussi.",
+  "ja": "ぼくも数えてた。",
+  "pt_BR": "Eu também.",
+  "zh_CN": "我也在数。"
+ },
+ "I was not that dusty.": {
+  "de": "So staubig war ich gar nicht.",
+  "es": "No tenía tanto polvo.",
+  "fr": "Je n’étais pas si poussiéreux.",
+  "ja": "そんなにほこりっぽくなかったよ。",
+  "pt_BR": "Eu não estava tão empoeirado.",
+  "zh_CN": "我没那么脏。"
+ },
+ "You were a little.": {
+  "de": "Ein bisschen schon.",
+  "es": "Un poco sí.",
+  "fr": "Un peu, si.",
+  "ja": "ちょっとはね。",
+  "pt_BR": "Um pouquinho, estava.",
+  "zh_CN": "有一点。"
+ },
+ "Occupied.": {
+  "de": "Besetzt.",
+  "es": "Ocupado.",
+  "fr": "Occupé.",
+  "ja": "使用中だって。",
+  "pt_BR": "Ocupado.",
+  "zh_CN": "里面有人。"
+ },
+ "Something in there knows we are here.": {
+  "de": "Da drin weiß etwas, dass wir hier sind.",
+  "es": "Algo ahí dentro sabe que estamos aquí.",
+  "fr": "Là-dedans, quelque chose sait qu’on est là.",
+  "ja": "中の何かが、ぼくらに気づいてる。",
+  "pt_BR": "Alguma coisa aí dentro sabe que estamos aqui.",
+  "zh_CN": "里面有什么东西知道我们来了。"
+ },
+ "Soon.": {
+  "de": "Bald.",
+  "es": "Pronto.",
+  "fr": "Bientôt.",
+  "ja": "もうすぐだよ。",
+  "pt_BR": "Em breve.",
+  "zh_CN": "快了。"
+ },
+ "Your share.": {
+  "de": "Dein Anteil.",
+  "es": "Tu parte.",
+  "fr": "Ta part.",
+  "ja": "君の取り分だよ。",
+  "pt_BR": "A sua parte.",
+  "zh_CN": "你的那一份。"
+ },
+ "It stopped. It saw you.": {
+  "de": "Es ist stehen geblieben. Es hat dich gesehen.",
+  "es": "Se ha parado. Te ha visto.",
+  "fr": "Elle s’est arrêtée. Elle t’a vu.",
+  "ja": "止まった。君に気づいたんだ。",
+  "pt_BR": "Ela parou. Ela viu você.",
+  "zh_CN": "它停了。它看见你了。"
+ },
+ "There is no wind today, Lumi. That was for you.": {
+  "de": "Heute geht kein Wind, Lumi. Das galt dir.",
+  "es": "Hoy no hay viento, Lumi. Eso era para ti.",
+  "fr": "Il n’y a pas de vent aujourd’hui, Lumi. C’était pour toi.",
+  "ja": "今日は風がないよ、Lumi。今のは君へのあいさつだ。",
+  "pt_BR": "Hoje não tem vento, Lumi. Isso foi para você.",
+  "zh_CN": "今天没有风，Lumi。那是在跟你打招呼。"
+ },
+ "They are all looking at me.": {
+  "de": "Die schauen mich alle an.",
+  "es": "Todos me miran.",
+  "fr": "Ils me regardent tous.",
+  "ja": "みんながぼくを見てる。",
+  "pt_BR": "Estão todos olhando para mim.",
+  "zh_CN": "它们都在看我。"
+ },
+ "Stand up straight.": {
+  "de": "Steh gerade.",
+  "es": "Ponte derecho.",
+  "fr": "Tiens-toi droit.",
+  "ja": "背すじをのばして。",
+  "pt_BR": "Fique bem reto.",
+  "zh_CN": "站直了。"
+ },
+ "He knows your treads by now.": {
+  "de": "Er kennt deine Ketten inzwischen.",
+  "es": "Ya reconoce tus orugas.",
+  "fr": "Il reconnaît tes chenilles, maintenant.",
+  "ja": "もう君のキャタピラの音を覚えてるんだ。",
+  "pt_BR": "Ele já conhece as suas esteiras.",
+  "zh_CN": "他已经认得你的履带声了。"
+ },
+ "Sorry. Go back to sleep.": {
+  "de": "Entschuldige. Schlaf weiter.",
+  "es": "Perdón. Sigue durmiendo.",
+  "fr": "Pardon. Rendors-toi.",
+  "ja": "ごめん。また寝てていいよ。",
+  "pt_BR": "Desculpa. Pode voltar a dormir.",
+  "zh_CN": "对不起，接着睡吧。"
+ },
+ "Look up.": {
+  "de": "Schau nach oben.",
+  "es": "Mira arriba.",
+  "fr": "Regarde en haut.",
+  "ja": "上を見て。",
+  "pt_BR": "Olhe para cima.",
+  "zh_CN": "抬头看。"
+ },
+ "Two.": {
+  "de": "Zwei.",
+  "es": "Dos.",
+  "fr": "Deux.",
+  "ja": "ふたつ。",
+  "pt_BR": "Dois.",
+  "zh_CN": "两个。"
+ },
+ "The mast has you on its list. You are between a hill and a hill.": {
+  "de": "Der Mast führt dich auf seiner Liste. Du stehst zwischen Hügel und Hügel.",
+  "es": "El mástil te tiene en su lista. Estás entre una colina y otra colina.",
+  "fr": "Le mât t’a mis sur sa liste. Tu es entre une colline et une colline.",
+  "ja": "マストの一覧に君が載ってるよ。丘と丘のあいだにね。",
+  "pt_BR": "O mastro pôs você na lista dele. Você está entre um morro e outro morro.",
+  "zh_CN": "测量杆把你记进了名单。你排在一座山丘和另一座山丘中间。"
+ },
+ "%s   put the coin in": {
+  "de": "%s   Münze einwerfen",
+  "es": "%s   meter la moneda",
+  "fr": "%s   mettre la pièce",
+  "ja": "%s   コインを入れる",
+  "pt_BR": "%s   pôr a moeda",
+  "zh_CN": "%s   投币"
+ },
+ "It kept the light on for you.": {
+  "de": "Er hat für dich das Licht angelassen.",
+  "es": "Te dejó la luz encendida.",
+  "fr": "Il a laissé la lumière allumée pour toi.",
+  "ja": "君のために明かりをつけておいたんだね。",
+  "pt_BR": "Ela deixou a luz acesa para você.",
+  "zh_CN": "它一直为你亮着灯。"
+ },
+ "I don't even drink.": {
+  "de": "Ich trinke doch gar nichts.",
+  "es": "Si yo ni bebo.",
+  "fr": "Je ne bois même pas.",
+  "ja": "ぼく、飲めないんだけど。",
+  "pt_BR": "Eu nem bebo.",
+  "zh_CN": "我根本不喝东西。"
+ },
+ "%s   help one side": {
+  "de": "%s   einer Seite helfen",
+  "es": "%s   ayudar a un lado",
+  "fr": "%s   aider un des camps",
+  "ja": "%s   片方を手伝う",
+  "pt_BR": "%s   ajudar um dos lados",
+  "zh_CN": "%s   帮其中一方"
+ },
+ "GAME IN PROGRESS\nDON'T HELP": {
+  "de": "SPIEL LÄUFT\nNICHT HELFEN",
+  "es": "PARTIDA EN CURSO\nNO AYUDES",
+  "fr": "PARTIE EN COURS\nN’AIDEZ PAS",
+  "ja": "対局中\n手伝い無用",
+  "pt_BR": "JOGO EM ANDAMENTO\nNÃO AJUDE",
+  "zh_CN": "对局进行中\n请勿帮忙"
+ },
+ "WE SAID\nDON'T HELP": {
+  "de": "WIR SAGTEN DOCH\nNICHT HELFEN",
+  "es": "HEMOS DICHO\nQUE NO AYUDES",
+  "fr": "ON A DIT\nN’AIDEZ PAS",
+  "ja": "言ったよね\n手伝い無用",
+  "pt_BR": "A GENTE DISSE\nNÃO AJUDE",
+  "zh_CN": "说过了\n请勿帮忙"
+ },
+ "Did that one just move?": {
+  "de": "Hat die sich gerade bewegt?",
+  "es": "¿Esa se acaba de mover?",
+  "fr": "Celle-là vient de bouger ?",
+  "ja": "今、あれ動かなかった？",
+  "pt_BR": "Aquela ali se mexeu?",
+  "zh_CN": "刚才那个是不是动了？"
+ },
+ "I was looking at you.": {
+  "de": "Ich hab gerade dich angesehen.",
+  "es": "Yo te estaba mirando a ti.",
+  "fr": "C’est toi que je regardais.",
+  "ja": "ぼくは君を見てたよ。",
+  "pt_BR": "Eu estava olhando para você.",
+  "zh_CN": "我刚才在看你呢。"
+ },
+ "ONE AT A TIME\nTHAT MEANS YOU": {
+  "de": "EINER NACH DEM ANDEREN\nAUCH DU",
+  "es": "DE UNO EN UNO\nTÚ TAMBIÉN",
+  "fr": "UN À LA FOIS\nTOI AUSSI",
+  "ja": "ひとりずつ\n君もだよ",
+  "pt_BR": "UM DE CADA VEZ\nVOCÊ TAMBÉM",
+  "zh_CN": "一个一个来\n说的就是你"
+ },
+ "TONNES": {
+  "de": "TONNEN",
+  "es": "TONELADAS",
+  "fr": "TONNES",
+  "ja": "トン",
+  "pt_BR": "TONELADAS",
+  "zh_CN": "吨"
+ },
+ "HOLD STILL": {
+  "de": "STILLHALTEN",
+  "es": "NO TE MUEVAS",
+  "fr": "NE BOUGE PLUS",
+  "ja": "動かないで",
+  "pt_BR": "FIQUE PARADO",
+  "zh_CN": "别动"
+ },
+ "Forty-one tonnes.": {
+  "de": "Einundvierzig Tonnen.",
+  "es": "Cuarenta y una toneladas.",
+  "fr": "Quarante et une tonnes.",
+  "ja": "41トンだって。",
+  "pt_BR": "Quarenta e uma toneladas.",
+  "zh_CN": "四十一吨。"
+ },
+ "I had a big lunch hex.": {
+  "de": "Mein Mittags-Hexfeld war groß.",
+  "es": "Es que almorcé un hexágono grande.",
+  "fr": "J’ai déjeuné d’un gros hexagone.",
+  "ja": "お昼のヘックスが大きかったんだ。",
+  "pt_BR": "O hexágono do almoço foi grande.",
+  "zh_CN": "午饭那个六角格有点大。"
+ },
+ "I float.": {
+  "de": "Ich schwebe.",
+  "es": "Yo floto.",
+  "fr": "Moi, je flotte.",
+  "ja": "ぼくは浮いてるからね。",
+  "pt_BR": "Eu flutuo.",
+  "zh_CN": "我是飘着的。"
+ },
+ "BACK IN\nFIVE MINUTES\nB SHIFT": {
+  "de": "GLEICH ZURÜCK\nFÜNF MINUTEN\nB-SCHICHT",
+  "es": "VOLVEMOS EN\nCINCO MINUTOS\nTURNO B",
+  "fr": "DE RETOUR DANS\nCINQ MINUTES\nÉQUIPE B",
+  "ja": "すぐ戻る\n5分だけ\nB班",
+  "pt_BR": "VOLTAMOS EM\nCINCO MINUTOS\nTURNO B",
+  "zh_CN": "离开一会儿\n五分钟就回\nB 班"
+ },
+ "%s   close it, sand gets in": {
+  "de": "%s   zumachen, es kommt Sand rein",
+  "es": "%s   cerrarla, que entra arena",
+  "fr": "%s   la fermer, le sable entre",
+  "ja": "%s   砂が入るから閉める",
+  "pt_BR": "%s   fechar, está entrando areia",
+  "zh_CN": "%s   关上门，沙子要进来了"
+ },
+ "%s   knock": {
+  "de": "%s   anklopfen",
+  "es": "%s   llamar a la puerta",
+  "fr": "%s   frapper",
+  "ja": "%s   ノックする",
+  "pt_BR": "%s   bater à porta",
+  "zh_CN": "%s   敲门"
+ },
+ "%s   open the door": {
+  "de": "%s   Tür öffnen",
+  "es": "%s   abrir la puerta",
+  "fr": "%s   ouvrir la porte",
+  "ja": "%s   ドアを開ける",
+  "pt_BR": "%s   abrir a porta",
+  "zh_CN": "%s   开门"
+ },
+ "There's no house.": {
+  "de": "Da ist gar kein Haus.",
+  "es": "No hay ninguna casa.",
+  "fr": "Il n’y a pas de maison.",
+  "ja": "家はないのにね。",
+  "pt_BR": "Não tem casa nenhuma.",
+  "zh_CN": "可是没有房子。"
+ },
+ "Somebody's in, though.": {
+  "de": "Aber es ist jemand da.",
+  "es": "Pero hay alguien dentro.",
+  "fr": "Mais il y a quelqu’un.",
+  "ja": "でも、誰かいるよ。",
+  "pt_BR": "Mas tem alguém em casa.",
+  "zh_CN": "不过里面有人。"
+ },
+ "Just missed them.": {
+  "de": "Knapp verpasst.",
+  "es": "Se acaban de ir.",
+  "fr": "On les a ratés de peu.",
+  "ja": "ちょうど入れちがいだ。",
+  "pt_BR": "Acabaram de sair.",
+  "zh_CN": "刚好错过他们。"
+ },
+ "TO THE TRUCK STOP\nONE: ON OUR WAY\nTWO: PUT COFFEE ON": {
+  "de": "AN DEN RASTPLATZ\nEINMAL: WIR KOMMEN\nZWEIMAL: KAFFEE AUFSETZEN",
+  "es": "A LA PARADA\nUNO: VAMOS PARA ALLÁ\nDOS: PON CAFÉ",
+  "fr": "AU RELAIS\nUN : ON ARRIVE\nDEUX : FAITES DU CAFÉ",
+  "ja": "休憩所へ\n1回：今から行く\n2回：コーヒーよろしく",
+  "pt_BR": "PARA A PARADA\nUM: ESTAMOS INDO\nDOIS: PASSE UM CAFÉ",
+  "zh_CN": "致卡车驿站\n一声：我们来了\n两声：请煮咖啡"
+ },
+ "%s   pull the chain": {
+  "de": "%s   an der Kette ziehen",
+  "es": "%s   tirar de la cadena",
+  "fr": "%s   tirer la chaîne",
+  "ja": "%s   鎖を引く",
+  "pt_BR": "%s   puxar a corrente",
+  "zh_CN": "%s   拉链子"
+ },
+ "I didn't touch it.": {
+  "de": "Ich hab nichts angefasst.",
+  "es": "Yo no la he tocado.",
+  "fr": "Je n’ai rien touché.",
+  "ja": "ぼくは触ってないよ。",
+  "pt_BR": "Eu não encostei nela.",
+  "zh_CN": "我可没碰它。"
+ },
+ "Someone answered.": {
+  "de": "Da hat jemand geantwortet.",
+  "es": "Alguien ha contestado.",
+  "fr": "Quelqu’un a répondu.",
+  "ja": "誰かが返事をした。",
+  "pt_BR": "Alguém respondeu.",
+  "zh_CN": "有人回应了。"
+ },
+ "He knows that horn.": {
+  "de": "Die Hupe kennt er.",
+  "es": "Conoce esa bocina.",
+  "fr": "Il connaît ce klaxon.",
+  "ja": "あのホーンを知ってるんだ。",
+  "pt_BR": "Ele conhece essa buzina.",
+  "zh_CN": "他认得这个喇叭。"
+ },
+ "Two. He wants coffee.": {
+  "de": "Zweimal. Er will Kaffee.",
+  "es": "Dos. Quiere café.",
+  "fr": "Deux. Il veut du café.",
+  "ja": "2回。コーヒーがほしいんだ。",
+  "pt_BR": "Dois. Ele quer café.",
+  "zh_CN": "两声。他想要咖啡。"
+ },
+ "Three isn't on the sign.": {
+  "de": "Dreimal steht nicht auf dem Schild.",
+  "es": "El tres no está en el cartel.",
+  "fr": "Trois, ce n’est pas sur le panneau.",
+  "ja": "3回は看板に書いてないよ。",
+  "pt_BR": "Três não está na placa.",
+  "zh_CN": "牌子上可没写三声。"
+ },
+ "I think that one's hello.": {
+  "de": "Ich glaube, das heißt Hallo.",
+  "es": "Creo que ese es hola.",
+  "fr": "Je crois que ça veut dire bonjour.",
+  "ja": "それはきっと「こんにちは」だよ。",
+  "pt_BR": "Acho que esse é oi.",
+  "zh_CN": "我想那是“你好”。"
+ },
+ "One left.": {
+  "de": "Einer steht noch.",
+  "es": "Queda uno.",
+  "fr": "Il en reste une.",
+  "ja": "あと1本。",
+  "pt_BR": "Falta um.",
+  "zh_CN": "还剩一个。"
+ },
+ "It's proud. Leave it.": {
+  "de": "Der ist stolz. Lass ihn.",
+  "es": "Es orgulloso. Déjalo.",
+  "fr": "Elle est fière. Laisse-la.",
+  "ja": "誇り高いんだ。そっとしておこう。",
+  "pt_BR": "Ele é orgulhoso. Deixa ele.",
+  "zh_CN": "它很骄傲，由它去吧。"
+ },
+ "THE FLATS: 25 LAMPS\nS. OKAFOR": {
+  "de": "ZUR EBENE: 25 LAMPEN\nS. OKAFOR",
+  "es": "LA LLANURA: 25 LÁMPARAS\nS. OKAFOR",
+  "fr": "LA PLAINE : 25 LAMPES\nS. OKAFOR",
+  "ja": "平原まで：ランプ25本\nS. オカフォー",
+  "pt_BR": "PLANÍCIE: 25 LÂMPADAS\nS. OKAFOR",
+  "zh_CN": "平原：25 盏灯\nS. 奥卡福"
+ },
+ "24. NIGHT SHIFT": {
+  "de": "24. NACHTSCHICHT",
+  "es": "24. TURNO DE NOCHE",
+  "fr": "24. ÉQUIPE DE NUIT",
+  "ja": "24本。夜勤より",
+  "pt_BR": "24. TURNO DA NOITE",
+  "zh_CN": "24 盏。夜班"
+ },
+ "22 FROM HERE\nCOUNT THEM": {
+  "de": "VON HIER NOCH 22\nZÄHLT NACH",
+  "es": "22 DESDE AQUÍ\nCONTADLAS",
+  "fr": "22 À PARTIR D’ICI\nCOMPTEZ-LES",
+  "ja": "ここから22本\n数えてみろ",
+  "pt_BR": "22 A PARTIR DAQUI\nPODEM CONTAR",
+  "zh_CN": "从这里起 22 盏\n自己数"
+ },
+ "WE DID. 21": {
+  "de": "HABEN WIR. 21",
+  "es": "YA LO HICIMOS. 21",
+  "fr": "C’EST FAIT. 21",
+  "ja": "数えた。21本",
+  "pt_BR": "CONTAMOS. 21",
+  "zh_CN": "数了。21 盏"
+ },
+ "YOU COUNT\nIN THE DARK": {
+  "de": "IHR ZÄHLT\nIM DUNKELN",
+  "es": "CONTÁIS\nA OSCURAS",
+  "fr": "VOUS COMPTEZ\nDANS LE NOIR",
+  "ja": "君たちは\n暗闇で数えてる",
+  "pt_BR": "VOCÊS CONTAM\nNO ESCURO",
+  "zh_CN": "你们是\n摸黑数的"
+ },
+ "THEY ARE LAMPS, SAM": {
+  "de": "ES SIND LAMPEN, SAM",
+  "es": "SON LÁMPARAS, SAM",
+  "fr": "CE SONT DES LAMPES, SAM",
+  "ja": "ランプだぞ、サム",
+  "pt_BR": "SÃO LÂMPADAS, SAM",
+  "zh_CN": "那是灯啊，萨姆"
+ },
+ "15. I TOUCHED\nEVERY ONE": {
+  "de": "15. ICH HABE\nJEDE ANGEFASST",
+  "es": "15. LAS TOQUÉ\nTODAS",
+  "fr": "15. JE LES AI\nTOUTES TOUCHÉES",
+  "ja": "15本。全部\n手で触った",
+  "pt_BR": "15. ENCOSTEI\nEM TODAS",
+  "zh_CN": "15 盏。每一盏\n我都摸过"
+ },
+ "SO THAT WAS YOU. WET PAINT": {
+  "de": "DU WARST DAS ALSO. FRISCHE FARBE",
+  "es": "ASÍ QUE FUISTE TÚ. PINTURA FRESCA",
+  "fr": "C’ÉTAIT DONC TOI. PEINTURE FRAÎCHE",
+  "ja": "犯人は君か。ペンキ塗りたて",
+  "pt_BR": "ENTÃO FOI VOCÊ. TINTA FRESCA",
+  "zh_CN": "原来是你。油漆未干"
+ },
+ "SIGNS ARE FOR\nDIRECTIONS ONLY": {
+  "de": "SCHILDER SIND NUR\nFÜR WEGWEISUNG DA",
+  "es": "LOS CARTELES SON SOLO\nPARA INDICAR",
+  "fr": "LES PANNEAUX SERVENT\nÀ INDIQUER LA ROUTE",
+  "ja": "看板は\n道案内専用",
+  "pt_BR": "PLACAS SÃO SÓ PARA\nINDICAR O CAMINHO",
+  "zh_CN": "路牌\n只准用来指路"
+ },
+ "STRAIGHT ON": {
+  "de": "GERADEAUS",
+  "es": "TODO RECTO",
+  "fr": "TOUT DROIT",
+  "ja": "まっすぐ進め",
+  "pt_BR": "SIGA EM FRENTE",
+  "zh_CN": "一直往前"
+ },
+ "8. BRING\nA WITNESS": {
+  "de": "8. BRINGT\nEINEN ZEUGEN MIT",
+  "es": "8. TRAED\nUN TESTIGO",
+  "fr": "8. AMENEZ\nUN TÉMOIN",
+  "ja": "8本。証人を\n連れてこい",
+  "pt_BR": "8. TRAGAM\nUMA TESTEMUNHA",
+  "zh_CN": "8 盏。带个\n证人来"
+ },
+ "7. HE SAYS 7 TOO": {
+  "de": "7. ER SAGT AUCH 7",
+  "es": "7. ÉL TAMBIÉN DICE 7",
+  "fr": "7. IL DIT 7 AUSSI",
+  "ja": "7本。証人も7本だと",
+  "pt_BR": "7. ELE TAMBÉM DISSE 7",
+  "zh_CN": "7 盏。他也说 7"
+ },
+ "4. AND WHO HAS\nMY LADDER?": {
+  "de": "4. UND WER HAT\nMEINE LEITER?",
+  "es": "4. ¿Y QUIÉN TIENE\nMI ESCALERA?",
+  "fr": "4. ET QUI A PRIS\nMON ÉCHELLE ?",
+  "ja": "4本。で、はしごは\n誰が持ってる？",
+  "pt_BR": "4. E QUEM PEGOU\nMINHA ESCADA?",
+  "zh_CN": "4 盏。还有，谁拿了\n我的梯子？"
+ },
+ "YOU GET IT BACK AT 3": {
+  "de": "KRIEGST DU BEI 3 ZURÜCK",
+  "es": "TE LA DEVOLVEMOS EN EL 3",
+  "fr": "ON TE LA REND À 3",
+  "ja": "3本になったら返す",
+  "pt_BR": "DEVOLVEMOS NO 3",
+  "zh_CN": "数到 3 就还你"
+ },
+ "1. LOOK AHEAD\nTHAT ONE": {
+  "de": "1. SCHAUT NACH VORN\nDIE DA",
+  "es": "1. MIRAD ADELANTE\nESA",
+  "fr": "1. REGARDEZ DEVANT\nCELLE-LÀ",
+  "ja": "1本。前を見ろ\nあれだ",
+  "pt_BR": "1. OLHEM À FRENTE\nAQUELA",
+  "zh_CN": "1 盏。看前面\n就是那盏"
+ },
+ "OH. WE LEFT OUT THE ONE\nWE WERE STANDING UNDER": {
+  "de": "OH. DIE ÜBER UNS HABEN WIR\nNICHT MITGEZÄHLT",
+  "es": "AH. NO CONTAMOS LA QUE\nTENÍAMOS ENCIMA",
+  "fr": "AH. ON A OUBLIÉ CELLE\nAU-DESSUS DE NOUS",
+  "ja": "ああ。自分たちの真上のを\n数え忘れてた",
+  "pt_BR": "AH. ESQUECEMOS A QUE ESTAVA\nEM CIMA DE NÓS",
+  "zh_CN": "哦。我们漏数了\n头顶上那盏"
+ },
+ "NEXT ONE WORKS\nHONEST": {
+  "de": "DER NÄCHSTE GEHT\nEHRLICH",
+  "es": "EL PRÓXIMO FUNCIONA\nDE VERDAD",
+  "fr": "LE PROCHAIN MARCHE\nPROMIS",
+  "ja": "次のは出る\n本当だって",
+  "pt_BR": "A PRÓXIMA FUNCIONA\nJURO",
+  "zh_CN": "下一个能用\n真的"
+ },
+ "TOLD YOU": {
+  "de": "SAG ICH DOCH",
+  "es": "OS LO DIJE",
+  "fr": "JE L’AVAIS DIT",
+  "ja": "言ったとおり",
+  "pt_BR": "EU AVISEI",
+  "zh_CN": "早说了吧"
+ },
+ "NEXT ONE WORKS": {
+  "de": "DER NÄCHSTE GEHT",
+  "es": "EL PRÓXIMO FUNCIONA",
+  "fr": "LE PROCHAIN MARCHE",
+  "ja": "次のは出る",
+  "pt_BR": "A PRÓXIMA FUNCIONA",
+  "zh_CN": "下一个能用"
+ },
+ "B SHIFT\nALL HERE": {
+  "de": "B-SCHICHT\nALLE DA",
+  "es": "TURNO B\nTODOS AQUÍ",
+  "fr": "ÉQUIPE B\nTOUS LÀ",
+  "ja": "B班\n全員いる",
+  "pt_BR": "TURNO B\nTODOS AQUI",
+  "zh_CN": "B 班\n都到齐了"
+ },
+ "COUNT AGAIN": {
+  "de": "NOCH MAL ZÄHLEN",
+  "es": "CONTAR OTRA VEZ",
+  "fr": "RECOMPTER",
+  "ja": "数えなおし",
+  "pt_BR": "CONTAR DE NOVO",
+  "zh_CN": "再数一遍"
+ },
+ "BETTER": {
+  "de": "BESSER",
+  "es": "MEJOR",
+  "fr": "MIEUX",
+  "ja": "よくなった",
+  "pt_BR": "MELHOROU",
+  "zh_CN": "好多了"
+ },
+ "WHO MOVED?": {
+  "de": "WER HAT SICH BEWEGT?",
+  "es": "¿QUIÉN SE HA MOVIDO?",
+  "fr": "QUI A BOUGÉ ?",
+  "ja": "動いたのは誰だ？",
+  "pt_BR": "QUEM SE MEXEU?",
+  "zh_CN": "谁动了？"
+ },
+ "NOBODY MOVED": {
+  "de": "KEINER HAT SICH BEWEGT",
+  "es": "NADIE SE HA MOVIDO",
+  "fr": "PERSONNE N’A BOUGÉ",
+  "ja": "誰も動いてない",
+  "pt_BR": "NINGUÉM SE MEXEU",
+  "zh_CN": "没人动"
+ },
+ "IT IS VERY\nSMALL": {
+  "de": "ES IST SEHR\nKLEIN",
+  "es": "ES MUY\nPEQUEÑO",
+  "fr": "IL EST TRÈS\nPETIT",
+  "ja": "とても\n小さい",
+  "pt_BR": "É MUITO\nPEQUENO",
+  "zh_CN": "它非常\n小"
+ },
+ "FINE\nIT COUNTS": {
+  "de": "NA GUT\nES ZÄHLT",
+  "es": "VALE\nCUENTA",
+  "fr": "BON\nIL COMPTE",
+  "ja": "わかった\nそれも1名だ",
+  "pt_BR": "TUDO BEM\nELE CONTA",
+  "zh_CN": "好吧\n它也算"
+ },
+ "BENCH CUT\nEVERYONE IN": {
+  "de": "STUFENSCHNITT\nALLE DRIN",
+  "es": "CORTE EN TERRAZAS\nTODOS DENTRO",
+  "fr": "LA TAILLE EN GRADINS\nTOUT LE MONDE EST LÀ",
+  "ja": "ベンチカット\n全員到着",
+  "pt_BR": "CORTE EM DEGRAUS\nTODOS CHEGARAM",
+  "zh_CN": "台阶采面\n全员到齐"
+ },
+ "VERSE 1\nROLL STEADY": {
+  "de": "STROPHE 1\nRUHIG ROLLEN",
+  "es": "ESTROFA 1\nRUEDA CON CALMA",
+  "fr": "COUPLET 1\nROULEZ TRANQUILLE",
+  "ja": "1番\n一定の速さで",
+  "pt_BR": "VERSO 1\nVÁ COM CALMA",
+  "zh_CN": "第一段\n稳稳地开"
+ },
+ "VERSE 2\nWITH FEELING": {
+  "de": "STROPHE 2\nMIT GEFÜHL",
+  "es": "ESTROFA 2\nCON SENTIMIENTO",
+  "fr": "COUPLET 2\nAVEC ÉMOTION",
+  "ja": "2番\n気持ちをこめて",
+  "pt_BR": "VERSO 2\nCOM EMOÇÃO",
+  "zh_CN": "第二段\n带点感情"
+ },
+ "CHORUS\nEVERYONE": {
+  "de": "REFRAIN\nALLE",
+  "es": "ESTRIBILLO\nTODOS",
+  "fr": "REFRAIN\nTOUS ENSEMBLE",
+  "ja": "サビ\nみんなで",
+  "pt_BR": "REFRÃO\nTODO MUNDO",
+  "zh_CN": "副歌\n一起来"
+ },
+ "VERSE 3\nNOT YOU, SAM": {
+  "de": "STROPHE 3\nDU NICHT, SAM",
+  "es": "ESTROFA 3\nTÚ NO, SAM",
+  "fr": "COUPLET 3\nPAS TOI, SAM",
+  "ja": "3番\nサムは休み",
+  "pt_BR": "VERSO 3\nVOCÊ NÃO, SAM",
+  "zh_CN": "第三段\n萨姆别唱"
+ },
+ "VERSE 4\nWORDS LOST": {
+  "de": "STROPHE 4\nTEXT VERLOREN",
+  "es": "ESTROFA 4\nLETRA PERDIDA",
+  "fr": "COUPLET 4\nPAROLES PERDUES",
+  "ja": "4番\n歌詞は紛失",
+  "pt_BR": "VERSO 4\nLETRA PERDIDA",
+  "zh_CN": "第四段\n歌词丢了"
+ },
+ "WHISTLED": {
+  "de": "GEPFIFFEN",
+  "es": "SILBANDO",
+  "fr": "SIFFLÉ",
+  "ja": "口笛で",
+  "pt_BR": "ASSOBIADO",
+  "zh_CN": "吹口哨"
+ },
+ "CHORUS\nTHE WHOLE TRUCK": {
+  "de": "REFRAIN\nDER GANZE LASTER",
+  "es": "ESTRIBILLO\nTODO EL CAMIÓN",
+  "fr": "REFRAIN\nTOUT LE CAMION",
+  "ja": "サビ\nトラック全員で",
+  "pt_BR": "REFRÃO\nO CAMINHÃO TODO",
+  "zh_CN": "副歌\n全车一起"
+ },
+ "BRIDGE\n(NO BRIDGE)": {
+  "de": "ÜBERLEITUNG\n(ENTFÄLLT)",
+  "es": "PUENTE\n(SIN PUENTE)",
+  "fr": "PONT\n(PAS DE PONT)",
+  "ja": "ブリッジ\n（橋はない）",
+  "pt_BR": "PONTE\n(NÃO TEM PONTE)",
+  "zh_CN": "过桥段\n（没有桥）"
+ },
+ "LAST LINE\nOH-7 HAS THE LAST NOTE": {
+  "de": "LETZTE ZEILE\nDEN LETZTEN TON HAT OH-7",
+  "es": "ÚLTIMO VERSO\nOH-7 TIENE LA ÚLTIMA NOTA",
+  "fr": "DERNIÈRE LIGNE\nOH-7 A LA DERNIÈRE NOTE",
+  "ja": "最後の行\n最後の音はOH-7に",
+  "pt_BR": "ÚLTIMA LINHA\nA ÚLTIMA NOTA É DO OH-7",
+  "zh_CN": "最后一句\n最后一个音归 OH-7"
+ },
+ "DAY 1\nRAIN: 0\nREADY THOUGH": {
+  "de": "TAG 1\nREGEN: 0\nABER BEREIT",
+  "es": "DÍA 1\nLLUVIA: 0\nPERO LISTO",
+  "fr": "JOUR 1\nPLUIE : 0\nMAIS PRÊT",
+  "ja": "1日目\n雨：0\n準備は万全",
+  "pt_BR": "DIA 1\nCHUVA: 0\nMAS PRONTO",
+  "zh_CN": "第 1 天\n降雨：0\n不过准备好了"
+ },
+ "DAY 90\nRAIN: 0": {
+  "de": "TAG 90\nREGEN: 0",
+  "es": "DÍA 90\nLLUVIA: 0",
+  "fr": "JOUR 90\nPLUIE : 0",
+  "ja": "90日目\n雨：0",
+  "pt_BR": "DIA 90\nCHUVA: 0",
+  "zh_CN": "第 90 天\n降雨：0"
+ },
+ "DAY 140\nA CLOUD\nIT LEFT": {
+  "de": "TAG 140\nEINE WOLKE\nWIEDER WEG",
+  "es": "DÍA 140\nUNA NUBE\nSE FUE",
+  "fr": "JOUR 140\nUN NUAGE\nREPARTI",
+  "ja": "140日目\n雲がひとつ\n帰った",
+  "pt_BR": "DIA 140\nUMA NUVEM\nFOI EMBORA",
+  "zh_CN": "第 140 天\n来了朵云\n又走了"
+ },
+ "DAY 200\nRAIN: 0\nCOOK LAUGHED": {
+  "de": "TAG 200\nREGEN: 0\nDER KOCH HAT GELACHT",
+  "es": "DÍA 200\nLLUVIA: 0\nEL COCINERO SE RIO",
+  "fr": "JOUR 200\nPLUIE : 0\nLE CUISTOT A RI",
+  "ja": "200日目\n雨：0\nコックに笑われた",
+  "pt_BR": "DIA 200\nCHUVA: 0\nO COZINHEIRO RIU",
+  "zh_CN": "第 200 天\n降雨：0\n厨师笑我"
+ },
+ "DAY 201\nCOOK BROUGHT\nHIS OWN": {
+  "de": "TAG 201\nDER KOCH BRACHTE\nSEINEN EIGENEN MIT",
+  "es": "DÍA 201\nEL COCINERO TRAJO\nEL SUYO",
+  "fr": "JOUR 201\nLE CUISTOT A APPORTÉ\nLE SIEN",
+  "ja": "201日目\nコックが自分のを\n持ってきた",
+  "pt_BR": "DIA 201\nO COZINHEIRO TROUXE\nO DELE",
+  "zh_CN": "第 201 天\n厨师带来了\n他自己的"
+ },
+ "DAY 365\nRAIN: 0\nCAKE: 1": {
+  "de": "TAG 365\nREGEN: 0\nKUCHEN: 1",
+  "es": "DÍA 365\nLLUVIA: 0\nPASTEL: 1",
+  "fr": "JOUR 365\nPLUIE : 0\nGÂTEAU : 1",
+  "ja": "365日目\n雨：0\nケーキ：1",
+  "pt_BR": "DIA 365\nCHUVA: 0\nBOLO: 1",
+  "zh_CN": "第 365 天\n降雨：0\n蛋糕：1"
+ },
+ "DAY 400\nIT RAINED!\n(ONE BOLT)": {
+  "de": "TAG 400\nES HAT GEREGNET!\n(EINE SCHRAUBE)",
+  "es": "DÍA 400\n¡HA LLOVIDO!\n(UN TORNILLO)",
+  "fr": "JOUR 400\nIL A PLU !\n(UN BOULON)",
+  "ja": "400日目\n降った！\n（ボルト1本）",
+  "pt_BR": "DIA 400\nCHOVEU!\n(UM PARAFUSO)",
+  "zh_CN": "第 400 天\n下雨了！\n（一颗螺栓）"
+ },
+ "DAY 512\nI NO LONGER\nLOOK UP": {
+  "de": "TAG 512\nICH SCHAUE NICHT\nMEHR HOCH",
+  "es": "DÍA 512\nYA NO MIRO\nARRIBA",
+  "fr": "JOUR 512\nJE NE REGARDE\nPLUS EN L’AIR",
+  "ja": "512日目\nもう空は\n見ない",
+  "pt_BR": "DIA 512\nJÁ NÃO OLHO\nPARA CIMA",
+  "zh_CN": "第 512 天\n我已经不再\n抬头看了"
+ },
+ "DAY 513\nRAIN: 4 MM\nI WAS ASLEEP": {
+  "de": "TAG 513\nREGEN: 4 MM\nICH HABE GESCHLAFEN",
+  "es": "DÍA 513\nLLUVIA: 4 MM\nESTABA DORMIDO",
+  "fr": "JOUR 513\nPLUIE : 4 MM\nJE DORMAIS",
+  "ja": "513日目\n雨：4 mm\n寝ていた",
+  "pt_BR": "DIA 513\nCHUVA: 4 MM\nEU ESTAVA DORMINDO",
+  "zh_CN": "第 513 天\n降雨：4 毫米\n我睡着了"
+ },
+ "COIN PLEASE\nTAKE YOUR TIME": {
+  "de": "MÜNZE BITTE\nKEINE EILE",
+  "es": "UNA MONEDA\nSIN PRISA",
+  "fr": "UNE PIÈCE SVP\nPRENDS TON TEMPS",
+  "ja": "コインをどうぞ\nごゆっくり",
+  "pt_BR": "MOEDA, POR FAVOR\nSEM PRESSA",
+  "zh_CN": "请投币\n慢慢来"
+ },
+ "THANK YOU": {
+  "de": "DANKE",
+  "es": "GRACIAS",
+  "fr": "MERCI",
+  "ja": "ありがとう",
+  "pt_BR": "OBRIGADO",
+  "zh_CN": "谢谢"
+ },
+ "THE STRING\nAGAIN. FINE": {
+  "de": "WIEDER DIE\nSCHNUR. NA GUT",
+  "es": "OTRA VEZ\nEL HILO. VALE",
+  "fr": "ENCORE LA\nFICELLE. BON",
+  "ja": "またひも付き\nまあいいか",
+  "pt_BR": "O BARBANTE\nDE NOVO. TÁ BOM",
+  "zh_CN": "又是那根\n绳子。行吧"
+ },
+ "SOLD OUT OF\nCOLD. HAVE WARM": {
+  "de": "KALT IST AUS\nES GIBT WARM",
+  "es": "FRÍO AGOTADO\nHAY TEMPLADO",
+  "fr": "PLUS DE FROID\nIL RESTE DU TIÈDE",
+  "ja": "冷たいのは売切\nぬるいのをどうぞ",
+  "pt_BR": "GELADO ACABOU\nTEM MORNO",
+  "zh_CN": "冰的卖完了\n有温的"
+ },
+ "THIS ONE IS\nFROM ME": {
+  "de": "DIE GEHT\nAUF MICH",
+  "es": "ESTA LA\nINVITO YO",
+  "fr": "CELLE-LÀ,\nJE L’OFFRE",
+  "ja": "これは\n私のおごり",
+  "pt_BR": "ESTA É POR\nMINHA CONTA",
+  "zh_CN": "这罐\n我请客"
+ },
+ "LAST CAN\nI SAY THAT\nEVERY TIME": {
+  "de": "LETZTE DOSE\nDAS SAG ICH\nJEDES MAL",
+  "es": "ÚLTIMA LATA\nLO DIGO\nSIEMPRE",
+  "fr": "DERNIÈRE CANETTE\nJE DIS ÇA\nCHAQUE FOIS",
+  "ja": "最後の1本\n毎回そう\n言ってます",
+  "pt_BR": "ÚLTIMA LATA\nEU DIGO ISSO\nTODA VEZ",
+  "zh_CN": "最后一罐\n这话我\n每次都说"
+ },
+ "SEE YOU\nNEXT SHIFT": {
+  "de": "BIS ZUR\nNÄCHSTEN SCHICHT",
+  "es": "HASTA EL\nPRÓXIMO TURNO",
+  "fr": "À LA\nPROCHAINE",
+  "ja": "また次の\n当番で",
+  "pt_BR": "ATÉ O\nPRÓXIMO TURNO",
+  "zh_CN": "下一班\n再见"
+ },
+ "41 TONNES\nEMPTY THE TRUCK": {
+  "de": "41 TONNEN\nLASTER LEEREN",
+  "es": "41 TONELADAS\nVACÍA EL CAMIÓN",
+  "fr": "41 TONNES\nVIDEZ LE CAMION",
+  "ja": "41トン\n荷を降ろして",
+  "pt_BR": "41 TONELADAS\nESVAZIE O CAMINHÃO",
+  "zh_CN": "41 吨\n请先卸车"
+ },
+ "0. STAND STILL": {
+  "de": "0. STILL STEHEN",
+  "es": "0. QUIETO",
+  "fr": "0. NE BOUGE PAS",
+  "ja": "0。じっとして",
+  "pt_BR": "0. FIQUE PARADO",
+  "zh_CN": "0。站好别动"
+ },
+ "3 BAGS\nOF CEMENT": {
+  "de": "3 SÄCKE\nZEMENT",
+  "es": "3 SACOS\nDE CEMENTO",
+  "fr": "3 SACS\nDE CIMENT",
+  "ja": "セメント\n3袋ぶん",
+  "pt_BR": "3 SACOS\nDE CIMENTO",
+  "zh_CN": "3 袋\n水泥"
+ },
+ "SAME AS SAM": {
+  "de": "SO VIEL WIE SAM",
+  "es": "IGUAL QUE SAM",
+  "fr": "PAREIL QUE SAM",
+  "ja": "サムと同じ",
+  "pt_BR": "IGUAL AO SAM",
+  "zh_CN": "和萨姆一样重"
+ },
+ "TOO HEAVY\nLEAVE THE LANTERN": {
+  "de": "ZU SCHWER\nLASS DIE LATERNE HIER",
+  "es": "DEMASIADO PESO\nDEJA EL FAROL",
+  "fr": "TROP LOURD\nLAISSE LA LANTERNE",
+  "ja": "重すぎ\nランタンは置いていけ",
+  "pt_BR": "PESADO DEMAIS\nDEIXE O LAMPIÃO",
+  "zh_CN": "太重了\n把提灯留下"
+ },
+ "1 LUMP. NO ORE": {
+  "de": "1 BROCKEN. KEIN ERZ",
+  "es": "1 TROZO. SIN MINERAL",
+  "fr": "1 BLOC. PAS DE MINERAI",
+  "ja": "かたまり1個。鉱石なし",
+  "pt_BR": "1 PEDAÇO. SEM MINÉRIO",
+  "zh_CN": "1 块。不含矿石"
+ },
+ "SAM 9\nCOOK 9\nOH-7 10\n(DID NOT STOP)": {
+  "de": "SAM 9\nKOCH 9\nOH-7 10\n(HIELT NICHT AN)",
+  "es": "SAM 9\nCOCINERO 9\nOH-7 10\n(NO FRENÓ)",
+  "fr": "SAM 9\nCUISTOT 9\nOH-7 10\n(SANS S’ARRÊTER)",
+  "ja": "サム 9\nコック 9\nOH-7 10\n（止まらず通過）",
+  "pt_BR": "SAM 9\nCOZINHEIRO 9\nOH-7 10\n(NÃO PAROU)",
+  "zh_CN": "萨姆 9\n厨师 9\nOH-7 10\n（没刹住车）"
+ },
+ "YOU 10\nTHE LAST ONE\nFELL LATE\nCOUNTS": {
+  "de": "DU 10\nDER LETZTE\nFIEL SPÄT\nZÄHLT",
+  "es": "TÚ 10\nEL ÚLTIMO\nCAYÓ TARDE\nCUENTA",
+  "fr": "TOI 10\nLA DERNIÈRE\nEST TOMBÉE TARD\nÇA COMPTE",
+  "ja": "君 10\n最後の1本は\n遅れて倒れた\n有効",
+  "pt_BR": "VOCÊ 10\nO ÚLTIMO\nCAIU TARDE\nVALE",
+  "zh_CN": "你 10\n最后一个\n倒得晚\n也算"
+ },
+ "SAM 9\nCOOK 9\nYOU %d": {
+  "de": "SAM 9\nKOCH 9\nDU %d",
+  "es": "SAM 9\nCOCINERO 9\nTÚ %d",
+  "fr": "SAM 9\nCUISTOT 9\nTOI %d",
+  "ja": "サム 9\nコック 9\n君 %d",
+  "pt_BR": "SAM 9\nCOZINHEIRO 9\nVOCÊ %d",
+  "zh_CN": "萨姆 9\n厨师 9\n你 %d"
+ },
+ "%s   sign it too": {
+  "de": "%s   auch unterschreiben",
+  "es": "%s   firmar también",
+  "fr": "%s   signer aussi",
+  "ja": "%s   自分もサインする",
+  "pt_BR": "%s   assinar também",
+  "zh_CN": "%s   也签个名"
+ },
+ "That's your signature?": {
+  "de": "Das ist deine Unterschrift?",
+  "es": "¿Esa es tu firma?",
+  "fr": "C’est ta signature, ça ?",
+  "ja": "それが君のサイン？",
+  "pt_BR": "Essa é a sua assinatura?",
+  "zh_CN": "这就是你的签名？"
+ },
+ "I stayed inside the lines.": {
+  "de": "Ich bin nicht über den Rand gekommen.",
+  "es": "No me he salido de las líneas.",
+  "fr": "Je n’ai pas dépassé.",
+  "ja": "はみ出さなかったよ。",
+  "pt_BR": "Não passei das linhas.",
+  "zh_CN": "我没画出格。"
+ },
+ "%s   turn the tap": {
+  "de": "%s   Hahn aufdrehen",
+  "es": "%s   abrir el grifo",
+  "fr": "%s   ouvrir le robinet",
+  "ja": "%s   蛇口をひねる",
+  "pt_BR": "%s   abrir a torneira",
+  "zh_CN": "%s   拧开水龙头"
+ },
+ "It's thinking about it.": {
+  "de": "Er denkt darüber nach.",
+  "es": "Se lo está pensando.",
+  "fr": "Il y réfléchit.",
+  "ja": "考え中みたい。",
+  "pt_BR": "Ela está pensando no assunto.",
+  "zh_CN": "它在考虑。"
+ },
+ "That was a drop.": {
+  "de": "Das war ein Tropfen.",
+  "es": "Eso fue una gota.",
+  "fr": "C’était une goutte.",
+  "ja": "今の、一滴だよ。",
+  "pt_BR": "Isso foi uma gota.",
+  "zh_CN": "那是一滴水。"
+ },
+ "Write it down.": {
+  "de": "Schreib das auf.",
+  "es": "Apúntalo.",
+  "fr": "Note-le.",
+  "ja": "記録しておいて。",
+  "pt_BR": "Anota aí.",
+  "zh_CN": "记下来。"
+ },
+ "How long was he in there?": {
+  "de": "Wie lange war er da drin?",
+  "es": "¿Cuánto tiempo llevaba ahí dentro?",
+  "fr": "Il était là-dedans depuis quand ?",
+  "ja": "どれくらい中にいたんだろう。",
+  "pt_BR": "Há quanto tempo ele estava lá dentro?",
+  "zh_CN": "他在里面待了多久？"
+ },
+ "Don't ask him now.": {
+  "de": "Frag ihn jetzt lieber nicht.",
+  "es": "No le preguntes ahora.",
+  "fr": "Ne lui demande pas maintenant.",
+  "ja": "今は聞かないであげて。",
+  "pt_BR": "Não pergunte agora.",
+  "zh_CN": "现在别问他。"
+ },
+ "Every bottle, Sam.": {
+  "de": "Jede Flasche, Sam.",
+  "es": "Todas las botellas, Sam.",
+  "fr": "Toutes les bouteilles, Sam.",
+  "ja": "全部のボトルに入れたよ、サム。",
+  "pt_BR": "Todas as garrafas, Sam.",
+  "zh_CN": "每个瓶子都满了，萨姆。"
+ },
+ "%s   fill the last place": {
+  "de": "%s   den letzten Platz füllen",
+  "es": "%s   ocupar el último sitio",
+  "fr": "%s   remplir la dernière place",
+  "ja": "%s   最後のひとつをうめる",
+  "pt_BR": "%s   preencher o último lugar",
+  "zh_CN": "%s   补上最后一个位置"
+ },
+ "They turn with the wind.": {
+  "de": "Sie drehen sich mit dem Wind.",
+  "es": "Giran con el viento.",
+  "fr": "Ils tournent avec le vent.",
+  "ja": "風で回ってるんだよ。",
+  "pt_BR": "Eles giram com o vento.",
+  "zh_CN": "它们随风转动。"
+ },
+ "There's no wind.": {
+  "de": "Es weht kein Wind.",
+  "es": "No hay viento.",
+  "fr": "Il n’y a pas de vent.",
+  "ja": "風なんて吹いてないよ。",
+  "pt_BR": "Não tem vento.",
+  "zh_CN": "没有风啊。"
+ },
+ "B shift. All of them.": {
+  "de": "Die B-Schicht. Vollzählig.",
+  "es": "El turno B. Al completo.",
+  "fr": "L’équipe B. Au complet.",
+  "ja": "B班だ。全員そろった。",
+  "pt_BR": "O turno B. Todo mundo.",
+  "zh_CN": "B 班，一个不少。"
+ },
+ "One of them is a saucepan.": {
+  "de": "Einer davon ist ein Kochtopf.",
+  "es": "Uno de ellos es un cazo.",
+  "fr": "Il y en a un, c’est une casserole.",
+  "ja": "ひとつは鍋だけどね。",
+  "pt_BR": "Um deles é uma panela.",
+  "zh_CN": "其中一顶是汤锅。"
+ },
+ "GLOVES FOUND: 31\nALL LEFT": {
+  "de": "HANDSCHUHE GEFUNDEN: 31\nALLES LINKE",
+  "es": "GUANTES HALLADOS: 31\nTODOS IZQUIERDOS",
+  "fr": "GANTS TROUVÉS : 31\nTOUS GAUCHES",
+  "ja": "手袋の落とし物：31\n全部左手",
+  "pt_BR": "LUVAS ACHADAS: 31\nTODAS ESQUERDAS",
+  "zh_CN": "捡到手套：31 只\n全是左手的"
+ },
+ "%s   high five": {
+  "de": "%s   abklatschen",
+  "es": "%s   chocar los cinco",
+  "fr": "%s   taper dans la main",
+  "ja": "%s   ハイタッチする",
+  "pt_BR": "%s   bater a mão",
+  "zh_CN": "%s   击个掌"
+ },
+ "Even the glove got lost.": {
+  "de": "Sogar der Handschuh hat sich verirrt.",
+  "es": "Hasta el guante se perdió.",
+  "fr": "Même le gant s’est perdu.",
+  "ja": "手袋まで道に迷ったんだね。",
+  "pt_BR": "Até a luva se perdeu.",
+  "zh_CN": "连手套都迷路了。"
+ },
+ "I only drove here.": {
+  "de": "Ich bin nur hergefahren.",
+  "es": "Yo solo he venido rodando.",
+  "fr": "Je n’ai fait que rouler jusqu’ici.",
+  "ja": "ここまで走ってきただけなのに。",
+  "pt_BR": "Eu só vim até aqui.",
+  "zh_CN": "我只是开过来而已。"
+ },
+ "Firm.": {
+  "de": "Fester Händedruck.",
+  "es": "Firme.",
+  "fr": "Ferme.",
+  "ja": "力強いね。",
+  "pt_BR": "Firme.",
+  "zh_CN": "真有劲。"
+ },
+ "LATE": {
+  "de": "ZU SPÄT",
+  "es": "TARDE",
+  "fr": "EN RETARD",
+  "ja": "遅刻",
+  "pt_BR": "ATRASADO",
+  "zh_CN": "迟到"
+ },
+ "How small?": {
+  "de": "Wie klein?",
+  "es": "¿Cómo de pequeño?",
+  "fr": "Petit comment ?",
+  "ja": "どれくらい小さいの？",
+  "pt_BR": "Pequeno quanto?",
+  "zh_CN": "有多小？"
+ },
+ "He doesn't say. He sounds fond of it.": {
+  "de": "Das schreibt er nicht. Er scheint es zu mögen.",
+  "es": "No lo dice. Parece que le tiene cariño.",
+  "fr": "Il ne le dit pas. Il a l’air de l’aimer bien.",
+  "ja": "書いてない。でも、かわいがってたみたい。",
+  "pt_BR": "Ele não diz. Parece que gostava dele.",
+  "zh_CN": "他没写。听起来他挺喜欢它。"
+ },
+ "Only by a few years.": {
+  "de": "Nur ein paar Jahre.",
+  "es": "Solo unos años.",
+  "fr": "De quelques années seulement.",
+  "ja": "ほんの数年だけね。",
+  "pt_BR": "Só alguns anos.",
+  "zh_CN": "也就晚了几年。"
+ },
+ "Sam's note. Definitely Sam's.": {
+  "de": "Sams Ton. Ganz sicher Sams.",
+  "es": "La nota de Sam. Seguro que es la de Sam.",
+  "fr": "La note de Sam. C’est bien celle de Sam.",
+  "ja": "サムの音だ。まちがいなくサムのだ。",
+  "pt_BR": "A nota do Sam. Com certeza é a do Sam.",
+  "zh_CN": "这是萨姆的音。肯定是萨姆的。"
+ },
+ "He knew the last note.": {
+  "de": "Er kannte den letzten Ton.",
+  "es": "Se sabía la última nota.",
+  "fr": "Il connaissait la dernière note.",
+  "ja": "最後の音を知ってたんだ。",
+  "pt_BR": "Ele sabia a última nota.",
+  "zh_CN": "他知道最后一个音。"
+ },
+ "He's been holding it for years.": {
+  "de": "Den hält er schon seit Jahren.",
+  "es": "Lleva años guardándola.",
+  "fr": "Il la garde depuis des années.",
+  "ja": "何年もとっておいたんだよ。",
+  "pt_BR": "Ele guardou essa nota por anos.",
+  "zh_CN": "他憋了好多年了。"
+ },
+ "%s   pull for rain": {
+  "de": "%s   für Regen ziehen",
+  "es": "%s   tirar para que llueva",
+  "fr": "%s   tirer pour la pluie",
+  "ja": "%s   引いて雨を降らせる",
+  "pt_BR": "%s   puxar para chover",
+  "zh_CN": "%s   拉一下求雨"
+ },
+ "It's very sunny, though.": {
+  "de": "Es ist aber sehr sonnig.",
+  "es": "Pues hace mucho sol.",
+  "fr": "Il fait très beau, pourtant.",
+  "ja": "すごくいい天気だけどね。",
+  "pt_BR": "Mas está fazendo muito sol.",
+  "zh_CN": "可是太阳这么大。"
+ },
+ "That's how you know it's ready.": {
+  "de": "Daran sieht man, dass er bereit ist.",
+  "es": "Así se sabe que está listo.",
+  "fr": "C’est comme ça qu’on sait qu’il est prêt.",
+  "ja": "だから準備万全ってわかるんだ。",
+  "pt_BR": "É assim que se sabe que está pronto.",
+  "zh_CN": "这才说明它准备好了。"
+ },
+ "Four millimetres. At least.": {
+  "de": "Vier Millimeter. Mindestens.",
+  "es": "Cuatro milímetros. Por lo menos.",
+  "fr": "Quatre millimètres. Au moins.",
+  "ja": "4ミリはあったね。少なくとも。",
+  "pt_BR": "Quatro milímetros. Pelo menos.",
+  "zh_CN": "四毫米，至少。"
+ },
+ "THIS ROAD WASN'T FINISHED.\nIF IT IS NOW, THAT WAS YOU.\nTHANKS. THE KETTLE IS IN\nTHE TRUCK.   S. OKAFOR": {
+  "de": "DIESE STRASSE WAR NICHT FERTIG.\nIST SIE ES JETZT, WARST DU DAS.\nDANKE. DER KESSEL STEHT\nIM LASTER.   S. OKAFOR",
+  "es": "ESTE CAMINO QUEDÓ SIN ACABAR.\nSI YA LO ESTÁ, FUISTE TÚ.\nGRACIAS. LA TETERA ESTÁ EN\nEL CAMIÓN.   S. OKAFOR",
+  "fr": "CETTE ROUTE N’ÉTAIT PAS FINIE.\nSI ELLE L’EST, C’EST GRÂCE À TOI.\nMERCI. LA BOUILLOIRE EST\nDANS LE CAMION.   S. OKAFOR",
+  "ja": "この道は未完成だった。\n完成していたら、君のおかげだ。\nありがとう。やかんは\nトラックの中。   S. オカフォー",
+  "pt_BR": "ESTA ESTRADA NÃO FICOU PRONTA.\nSE AGORA ESTÁ, FOI VOCÊ.\nOBRIGADO. A CHALEIRA ESTÁ\nNO CAMINHÃO.   S. OKAFOR",
+  "zh_CN": "这条路当时没修完。\n要是现在修好了，那就是你干的。\n谢谢。水壶在\n卡车里。   S. 奥卡福"
+ },
+ "%s   pull the sheet off": {
+  "de": "%s   das Tuch abziehen",
+  "es": "%s   quitar la lona",
+  "fr": "%s   retirer la bâche",
+  "ja": "%s   シートをはがす",
+  "pt_BR": "%s   tirar a lona",
+  "zh_CN": "%s   揭开盖布"
+ },
+ "text to follow": {
+  "de": "Text folgt",
+  "es": "el texto, más adelante",
+  "fr": "texte à venir",
+  "ja": "文は後ほど",
+  "pt_BR": "texto em breve",
+  "zh_CN": "文字待补"
+ },
+ "%s   paint something": {
+  "de": "%s   etwas malen",
+  "es": "%s   pintar algo",
+  "fr": "%s   peindre quelque chose",
+  "ja": "%s   何か描く",
+  "pt_BR": "%s   pintar alguma coisa",
+  "zh_CN": "%s   画点什么"
+ },
+ "He never got this far.": {
+  "de": "So weit ist er nie gekommen.",
+  "es": "Nunca llegó hasta aquí.",
+  "fr": "Il n’est jamais arrivé jusqu’ici.",
+  "ja": "ここまでは来られなかったんだね。",
+  "pt_BR": "Ele nunca chegou até aqui.",
+  "zh_CN": "他没能走到这里。"
+ },
+ "He left the brush, though.": {
+  "de": "Aber den Pinsel hat er dagelassen.",
+  "es": "Pero dejó la brocha.",
+  "fr": "Mais il a laissé le pinceau.",
+  "ja": "でも、筆は置いていってくれた。",
+  "pt_BR": "Mas deixou o pincel.",
+  "zh_CN": "不过他留下了刷子。"
+ },
+ "Is that a map?": {
+  "de": "Ist das eine Karte?",
+  "es": "¿Eso es un mapa?",
+  "fr": "C’est une carte ?",
+  "ja": "それ、地図？",
+  "pt_BR": "Isso é um mapa?",
+  "zh_CN": "那是地图吗？"
+ },
+ "It's a boot.": {
+  "de": "Das ist ein Stiefel.",
+  "es": "Es una bota.",
+  "fr": "C’est une botte.",
+  "ja": "長靴だよ。",
+  "pt_BR": "É uma bota.",
+  "zh_CN": "是只靴子。"
+ },
+ "It's a very good boot.": {
+  "de": "Es ist ein sehr guter Stiefel.",
+  "es": "Es una bota muy buena.",
+  "fr": "C’est une très belle botte.",
+  "ja": "とてもいい長靴だね。",
+  "pt_BR": "É uma bota muito boa.",
+  "zh_CN": "是只很棒的靴子。"
+ },
+ "I'm bigger than that.": {
+  "de": "So klein bin ich nicht.",
+  "es": "Soy más grande que eso.",
+  "fr": "Je suis plus grand que ça.",
+  "ja": "ぼくはもっと大きいよ。",
+  "pt_BR": "Eu sou maior que isso.",
+  "zh_CN": "我比那大。"
+ },
+ "It's to scale.": {
+  "de": "Das ist maßstabsgetreu.",
+  "es": "Está a escala.",
+  "fr": "C’est à l’échelle.",
+  "ja": "縮尺どおりだよ。",
+  "pt_BR": "Está em escala.",
+  "zh_CN": "这是按比例画的。"
+ },
+ "He knew somebody would.": {
+  "de": "Er wusste, dass es jemand tun würde.",
+  "es": "Sabía que alguien lo haría.",
+  "fr": "Il savait que quelqu’un le ferait.",
+  "ja": "誰かがやってくれるって、わかってたんだ。",
+  "pt_BR": "Ele sabia que alguém faria isso.",
+  "zh_CN": "他早知道会有人来做的。"
+ }
+}

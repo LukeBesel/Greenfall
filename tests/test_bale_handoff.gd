@@ -592,6 +592,30 @@ func test_bot_bay_keeps_partial_and_full_stacks_while_the_rim_and_drop_still_wor
 	assert_eq(bay.used, 2)
 
 
+## A MacBook's play, 26 Dec 2026: a bale pressed right beside the Bay could not be picked up, E opened the Bay.
+func test_a_bale_beside_the_bot_bay_goes_first_when_he_looks_at_it_or_it_is_nearer() -> void:
+	yard.interactables = Interactables.new()
+	yard.add_child(yard.interactables)
+	var bay := BayProbe.new()
+	yard.add_child(bay)
+	bay.setup(yard)
+	bay.place(Transform3D(Basis.IDENTITY, Vector3(0, 0, -2)))
+	bay.visible = true
+	var bale := JunkCube.create(BigNum.from_float(10.0), {})
+	yard.add_cube(bale)
+	player.position = bay.stand_point()
+	var ahead := player.forward()
+	bale.position = player.position + ahead * 1.1
+	assert_same(player.pickup_target(), bale, "he looks at it")
+	bale.position = player.position - ahead * 1.1
+	assert_null(player.pickup_target(), "behind him: the console")
+	player.position = bay.stand_point() + ahead.cross(Vector3.UP) * 0.9
+	bale.position = player.position + ahead.cross(Vector3.UP) * 0.5
+	assert_same(player.pickup_target(), bale, "nearer than the console")
+	bale.position = bay.stand_point()
+	assert_null(player.pickup_target(), "on the console: the Bay")
+
+
 func test_optional_hire_works_through_a_pile_with_the_beam_still_on_the_street(job: String = use_parameters(["hex3", "hex10"])) -> void:
 	yard.interactables = Interactables.new()
 	yard.add_child(yard.interactables)
@@ -997,7 +1021,7 @@ func test_press_shows_grade_and_leaves_the_money_receipt_to_the_sale() -> void:
 	assert_string_contains(player.press_grade(sorted), "×2")
 	assert_string_contains(player.press_grade(perfect), "×1.5")
 	assert_string_contains(player.press_grade(both), "×3")
-	assert_string_contains(player.press_grade(stuffed), "×0.8")
+	assert_eq(player.press_grade(stuffed), "OVERSTUFFED", "no bonus, no loss against a loose load")
 	both["streak_bonus"] = 0.15
 	assert_string_contains(player.press_grade(both), "×3.45")
 	plain["streak_bonus"] = 0.06

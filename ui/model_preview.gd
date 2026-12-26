@@ -19,7 +19,12 @@ static func turn_hint() -> Label:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	Settings.bind_text(l, func() -> String:
-		return TranslationServer.translate("Right stick to turn  ·  Triggers to zoom") if Settings.last_input_pad else TranslationServer.translate("Drag to turn  ·  Wheel to zoom"))
+		if not Settings.last_input_pad:
+			return TranslationServer.translate("Drag to turn  ·  Wheel to zoom")
+		if not Settings.swap_sticks and not Settings.is_rebound("photo_closer") and not Settings.is_rebound("photo_farther"):
+			return TranslationServer.translate("Right stick to turn  ·  Triggers to zoom")
+		var how: String = TranslationServer.translate("Left stick to turn  ·  %s and %s to zoom") if Settings.swap_sticks else TranslationServer.translate("Right stick to turn  ·  %s and %s to zoom")
+		return how % [Settings.glyph("photo_farther"), Settings.glyph("photo_closer")])
 	return l
 
 

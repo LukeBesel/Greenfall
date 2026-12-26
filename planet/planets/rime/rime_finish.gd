@@ -1,54 +1,59 @@
 extends Node3D
-## [rime-finish] Rime's own moment at 100% clean: the ice opens and the northern lights wake.
+## [rime-finish] Rime's own moment at 100% clean: the lake wakes.
 ## WREN's promise on landing was "You used to ask me what a lake sounds like. Let's wake this one
-## up so you can hear it." So, beside Lumi: a crack runs calmly out across the ice, opens into a
-## lead of dark water that steams a little, warm light comes up from below it and from under the
-## ice round the camp, and the aurora swells into slow green-violet curtains overhead.
-## A letterboxed beat (story/cine.gd: Space pauses, Esc skips, HUD and controls always come back),
-## 36 s. Numbers: data/planets/rime/finish.json.
+## up so you can hear it." The film keeps it: the dead grey lake with its dark base; the ice turns
+## clear and a long crack runs through it; the plates drift apart over deep water; moss, snow
+## flowers, a fox and a seal; inside the glasshouse the seedlings somebody left wrapped in a coat
+## (data/homeward.json rime_half, rime_restored); then the first picture again, awake: the lit
+## base, the aurora and both of them in the water.
+## The film is shot on a set of its own (rime_finish_set.gd) under a letterbox (story/cine.gd: Space
+## pauses, Esc skips, HUD and controls always come back). Shots, tracks and numbers:
+## data/planets/rime/finish.json.
 ##   RimeFinish.play(world, ctx) -> Node   ctx: planet, index, lumi, site (all optional)
 ##   ctx.site is the nearest base's index (systems/homeward_director.gd _play_finish) or, in the
 ##   preview, the site's node.
 ## The returned node emits `finished` exactly once (also when skipped), never before play() has
-## returned. It never pauses the tree, may be freed at any moment, and stays afterwards as the
-## opened water and a fainter aurora (a second play() replaces it). Where the water opened is
-## kept in the world's save (GameState.flags["rime_lead"], relative to that base), and
-## RimeFinish.restore(world) lays it again on a later load (hooks.gd calls it when the globe is
-## built). A low unseen rim (PhysLayers.PROP) keeps Lumi off the open water.
-## The water is one level stretch: the line is chosen where the ground under the whole lead is
-## level (at a base: the open ice just outside the camp's own drifts), the lead is shortened to the
+## returned. It never pauses the tree, may be freed at any moment, and stays afterwards as a
+## thawed pool beside the base with plants on its banks, and a fainter aurora (a second play()
+## replaces it). Where the pool lies is kept in the world's save (GameState.flags["rime_lead"],
+## relative to that base), and RimeFinish.restore(world) lays it again on a later load (hooks.gd
+## calls it when the globe is built; saves from before the film had its set load the same). A low
+## unseen rim (PhysLayers.PROP) keeps Lumi off the water.
+## The water is one level stretch: the line is chosen where the ground under the whole pool is
+## level (at a base: the open ice just outside the camp's own drifts), it is shortened to the
 ## longest level stretch where it must be, and lead_check() measures it. The moment never starts
 ## while an arrival card, a title, a menu or a line of WREN's is up: it waits (wait_max_s at most).
-## By day the light goes gently toward dusk for the aurora and comes back exactly (_dusk_step).
-## Sounds: the recordings of draft PR 204 (ice_groan, ice_crack, lake_lap, steam_breath,
-## aurora_shimmer) when Audio has them, today's stand-ins when not; the lapping stays by the water.
 ## Preview: planet/planets/rime/finish_preview.tscn. In the game, the real path:
 ##   -- --fresh --orbit-planet=rime --planet-start=rime --no-intro --all-tech --planet-restore=S
 ##   --rime-finish-dress (dev: the base lit and WREN's tower up, as at a real 100%)
 ##   --rime-finish-skip=S / --rime-finish-pause=S (dev: Esc / Space S film seconds in)
+##   --rime-finish-stills=3,9.5 --rime-finish-out=/abs/DIR (dev: single pictures, then it ends)
 ##   --rime-finish-look (dev: after a load, Lumi by the restored water, looking across it)
-##   --rime-finish-probe[=quit] (dev, headless is fine: after the film prints PASS / FAIL lines:
-##   is the lead one stretch of water, and does the rim stop Lumi, driven with real key presses
-##   from both sides, and let her walk away; add --orbit-hop=K --hop-skip for base K)
+##   --rime-finish-probe[=quit] (dev, headless is fine unless --rime-finish-out=DIR asks for DIR/world.png: after the film prints PASS / FAIL lines:
+##   is the water one stretch, and does the rim stop Lumi, driven with real key presses from both
+##   sides, and let him walk away; add --orbit-hop=K --hop-skip for base K)
 
 signal finished
 
 const GROUP: StringName = &"rime_finish"
+const STAGE_LAYER: int = 15  # over the world's own cards, under the menus (story/finish/verdance_finish.gd)
 const SAVE_KEY := "rime_lead"
 const CFG_PATH := "res://data/planets/rime/finish.json"
 const LEAD_SHADER := preload("res://planet/planets/rime/rime_lead.gdshader")
 const AURORA_SHADER := preload("res://planet/planets/rime/rime_aurora.gdshader")
+const SET_SCRIPT := preload("res://planet/planets/rime/rime_finish_set.gd")
 const PAN_SHADER := preload("res://planet/planets/rime/rime_pan.gdshader")
 
-## Where the camera stands during the beat (x to the camera's side, y up, z along the crack from
-## its start): the same places as _camera()'s keys, checked when the crack's line is chosen.
+## Places the water should be seen from (x to the open side, y up, z along it from its start), checked
+## when its line is chosen: from the bank on the side away from the base.
 ## y is the height over the ground under the camera, so a drift lifts it and never hides the view.
 const CAM_SPOTS: Array[Vector3] = [Vector3(3.5, 2.2, -7.0), Vector3(6.0, 3.0, -2.0), Vector3(13.0, 5.5, 9.0), Vector3(19.0, 5.5, 11.0)]
 
 # l10n:begin
 const LINES: Array[String] = [
-	"There. Hear that, Lumi? That is what a lake sounds like.",
-	"And look up. The sky came out to listen.",
+	"You used to ask me what a lake sounds like. Listen.",
+	"There. That is what a lake sounds like.",
+	"Someone asked us to keep them warm. They're more than fine.",
 ]
 # l10n:end
 
@@ -72,13 +77,9 @@ var _aurora_mats: Array[ShaderMaterial] = []
 var _glow_mat: ShaderMaterial
 var _steam: CPUParticles3D
 var _lamp: OmniLight3D
-var _cam_from := Transform3D()
-var _cam_fov_from: float = 50.0
-var _said: int = 0
 var _cues: Dictionary = {}
 var _ending: bool = false
 var _slow: float = 0.0
-var _arm: float = 1.0  # the camera's spring arm, 1 = where it wants to be
 ## Set by restore(): no film, the rest state at once from the saved place.
 var saved: Dictionary = {}
 var _site_i: int = -1
@@ -87,22 +88,22 @@ var _waiting: bool = false  # restore: until the base's ground is there
 var _near: float = 1.0  # after the film: how much of the aurora shows from where Lumi is
 var _near_acc: float = 0.0
 var _dev_keys: Dictionary = {}
-var _cam_pts: Array[Vector3] = []  # CAM_SPOTS in the crack's frame, on their ground
 var _s0: float = 0.0  # how far along the chosen line the lead begins (the wander keeps its phase)
 var _gy: PackedFloat32Array = PackedFloat32Array()  # the ground's own height under each path point
 var _apron: PackedFloat32Array = PackedFloat32Array()  # ground height at the ribbon's two outer edges, per point
 var _holding: bool = false  # play(): waiting for an arrival card or a WREN line to clear
 var _hold_t: float = 0.0
 var _calm_t: float = 0.0
-var _tip: CPUParticles3D  # a breath of snow dust at the crack's running tip
-var _chips: CPUParticles3D
 var _lap: AudioStreamPlayer  # the open water's quiet lapping (after the film too)
 var _lap_k: float = 0.0
-var _dusk: float = 0.0  # 0..1, by day: the light goes toward dusk for the aurora
-var _dusk_set: Array = []  # [object, property or "shader:param", base value, value we wrote]
-var _dusk_lights: Array[DirectionalLight3D] = []
 var _pan_mat: ShaderMaterial
 var _settled: bool = false  # the rest state is laid (under the closing fade)
+var _set: SubViewportContainer  # the film's set (rime_finish_set.gd), while it is open
+var _layer: CanvasLayer
+var _veil: ColorRect  # the film's own black, over the set
+var _took_3d: bool = false  # the world is not drawn behind the set
+var _rolling: bool = false
+var _shot_i: int = -1
 var _fade_t: float = 0.0
 
 
@@ -153,7 +154,6 @@ func _f(key: String, fallback: float) -> float:
 
 
 func _ready() -> void:
-	process_priority = 900  # after the sky's own day code: the dusk is laid over what it wrote
 	_cfg = config()
 	_len = _f("length_m", 34.0)
 	if not saved.is_empty():
@@ -168,19 +168,35 @@ func _ready() -> void:
 		print("[rime-finish] waits for the screen to clear")
 
 
+## For the director's time limit: it has not begun yet.
+func waits() -> bool:
+	return _holding
+
+
+## A menu, the map, the rocket's list, a flight or another film. The film never begins over one of these,
+## however long that takes: over the map it kept the map's camera as the one to give back at the end.
+func _screen_taken() -> bool:
+	if not is_instance_valid(world):
+		return false
+	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
+		return true
+	var home: HomewardDirector = HomewardDirector.of(world)
+	return home != null and not home._quiet()
+
+
 ## Nothing else has the screen: no arrival card or title, no line of WREN's on the bar or
-## waiting, no menu. (The caller, HomewardDirector._quiet, already waits for screens, films,
-## flights and saves; cards and lines are not on its list.)
+## waiting, no menu or map. (The caller asks HomewardDirector._quiet too, but Lumi can open
+## the map while the film waits for a card or a line.)
 func _clear_to_start() -> bool:
 	if not is_instance_valid(world):
 		return true
+	if _screen_taken():
+		return false
 	for c: Node in world.get_children():
 		if c is WorldBanner and not c.is_queued_for_deletion():
 			return false
 	var os_: OrbitSites = OrbitSites.of(world)
 	if os_ and os_.purpose and os_.purpose.title_node() != null:
-		return false
-	if world.has_method("any_modal_open") and bool(world.call("any_modal_open")):
 		return false
 	var subs: Subtitles = Subtitles.current
 	if is_instance_valid(subs) and subs.is_inside_tree() and subs.is_busy():
@@ -199,26 +215,26 @@ func _begin() -> void:
 	var t0: int = Time.get_ticks_usec()
 	_place()
 	_build_all()
-	_build_tip()
-	_apply(0.0)
+	visible = false  # the world keeps its secret until the film is over
 	_cine = Cine.new()
 	_cine.world = world
 	add_child(_cine)
 	_cine.begin()
-	if _cine.cam:
-		_cine.cam.far = 2400.0
-		_cam_from = _cine.cam.global_transform
-		_cam_fov_from = _cine.cam.fov
+	StoryScene.stand_still(world)
 	if DevHooks.has("intro-frames"):  # dev: the moment as a frame sequence (tools/intro_capture.gd)
 		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self
 		add_child(cap)
+	_open_set()
 	print("[rime-finish] begins (%.0f s, lead %.0f m, laid in %.1f ms%s)" % [_total(), _len, (Time.get_ticks_usec() - t0) / 1000.0,
 		", after %.1f s wait" % _hold_t if _hold_t > 0.0 else ""])
 
 
 func _total() -> float:
-	return _f("total_s", 34.0)
+	var s: float = 0.0
+	for sh: Dictionary in _cfg.get("shots", []):
+		s += float(sh.get("dur", 0.0))
+	return s
 
 
 func _build_all() -> void:
@@ -227,21 +243,41 @@ func _build_all() -> void:
 	_build_glows()
 	_build_steam()
 	_build_aurora()
+	_build_shore()
 	_clear_plants()
 
 
 ## Wild plants keep off the water and its ice (CellVerdure asks its own-ground nodes): grass stood in the
 ## open lead. The cells near it choose their spots again.
 func grows_at(p: Vector3) -> bool:
-	if p.z < -5.0 or p.z > _len + 5.0:
+	# The far side of the globe can have the same x and z.
+	if absf(p.y) > 40.0 or p.z < -5.0 or p.z > _len + 5.0:
 		return true
 	return absf(p.x - _path_at(clampf(p.z, 0.0, _len)).x) > _reach(clampf(p.z, 0.0, _len)) + _f("pan_m", 8.0) * 0.6
 
 
+## The water can return before the plants. In slice_orbit the node enters the world before setup
+## gives it a name, so watch for its type until it arrives.
 func _clear_plants() -> void:
-	var cv := world.get_node_or_null("CellVerdure") as CellVerdure if is_instance_valid(world) else null
-	if cv and _path.size() >= 2:
-		cv.keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
+	if not is_instance_valid(world) or _path.size() < 2:
+		return
+	var cv := world.get_node_or_null("CellVerdure") as CellVerdure
+	if cv:
+		_keep_bare(cv)
+	elif not DevHooks.has("life-off") and not world.child_entered_tree.is_connected(_keep_bare):
+		world.child_entered_tree.connect(_keep_bare)
+
+
+func _keep_bare(plants: Node) -> void:
+	if not plants is CellVerdure:
+		return
+	_stop_waiting_for_plants()
+	(plants as CellVerdure).keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
+
+
+func _stop_waiting_for_plants() -> void:
+	if is_instance_valid(world) and world.child_entered_tree.is_connected(_keep_bare):
+		world.child_entered_tree.disconnect(_keep_bare)
 
 
 func _sm() -> SiteManager:
@@ -298,7 +334,7 @@ func _restore_step() -> void:
 	_side = -1.0 if float(saved.get("side", 1.0)) < 0.0 else 1.0
 	_build_all()
 	_build_rim()
-	_apply(_t)
+	_rest()
 	_lap_start()
 	print("[rime-finish] restored at base %d" % i)
 	if DevHooks.has("rime-finish-look"):  # dev: Lumi by the restored water, looking across it at the camp
@@ -709,12 +745,6 @@ func _place() -> void:
 	_side = -1.0 if votes < 0.0 else 1.0
 	if float(best[3]) != 0.0:
 		_side = float(best[3])  # x points at the camp, so the camera stands on the far side
-	# The camera's places, each lifted by the ground under it.
-	for cp: Vector3 in CAM_SPOTS:
-		var flat := Vector3(cp.x * _side, 0.0, cp.z)
-		var hg: Array = _ground(_o + _fb * flat, up)
-		var gy: float = ((hg[0] as Vector3) - _o).dot(up) if hg[1] else 0.0
-		_cam_pts.append(Vector3(flat.x, maxf(gy, level) + cp.y, cp.z))
 
 
 func _sees(from: Vector3, to: Vector3) -> bool:
@@ -752,27 +782,6 @@ func _half_width(s: float) -> float:
 
 
 # --- Pieces -------------------------------------------------------------------------------------
-
-func _ribbon(st: SurfaceTool, pts: PackedVector3Array, s0: float, widths: PackedFloat32Array, cover: float) -> void:
-	const COLS := 8
-	var lift: float = 0.06
-	for i: int in pts.size() - 1:
-		for j: int in COLS:
-			var quad: Array = []
-			for c: Array in [[0, 0], [1, 0], [1, 1], [0, 1]]:
-				var ii: int = i + int(c[1])
-				var p: Vector3 = pts[ii]
-				var fwd: Vector3 = (pts[mini(ii + 1, pts.size() - 1)] - pts[maxi(ii - 1, 0)])
-				var right: Vector3 = Vector3.UP.cross(fwd).normalized()
-				var across: float = (float(j + int(c[0])) / COLS * 2.0 - 1.0) * (widths[ii] * 1.35 + cover)
-				var seg: float = p.distance_to(pts[0]) if s0 > 0.0 else p.z
-				quad.append([p + right * across + Vector3(0, lift, 0), Vector2(across, s0 + seg), Vector2(widths[ii], seg)])
-			for idx: int in [0, 1, 2, 0, 2, 3]:
-				st.set_normal(Vector3.UP)
-				st.set_uv(quad[idx][1])
-				st.set_uv2(quad[idx][2])
-				st.add_vertex(quad[idx][0])
-
 
 ## The sheet of lake ice the lead opens in: packed snow over ice, on the ground round the whole
 ## lead with a ragged shore (rime_pan.gdshader). The ground beside a camp may be earth, grass or
@@ -876,39 +885,11 @@ func _build_lead() -> void:
 	for i: int in _path.size():
 		widths.append(_half_width(float(i)))
 	_lead_ribbon(st, widths)
-	# Side cracks: hairlines that leave the main one at a slant and die out.
-	var rng := RandomNumberGenerator.new()
-	rng.seed = 7741
-	var n_side: int = int(_f("side_cracks", 7.0))
-	for b: int in n_side:
-		var s: float = lerpf(2.0, _len - 3.0, (b + rng.randf() * 0.6) / n_side)
-		var sgn: float = 1.0 if b % 2 == 0 else -1.0
-		var ang: float = sgn * rng.randf_range(0.5, 1.1)
-		var dir0 := Vector3(sin(ang), 0, cos(ang))
-		# From the water's edge, not its middle (a hairline across open water).
-		var from: Vector3 = _path_at(s) + dir0 * ((_half_width(s) * 1.5 + 0.9) / maxf(absf(dir0.x), 0.3))
-		var hg0: Array = _ground(_o + _fb * from, _fb.y)
-		from.y = minf(((hg0[0] as Vector3) - _o).dot(_fb.y), _path_at(s).y) if hg0[1] else _path_at(s).y
-		var pts := PackedVector3Array()
-		var w0 := PackedFloat32Array()
-		var ln: float = rng.randf_range(3.0, 7.5)
-		var dir := Vector3(sin(ang), 0, cos(ang))
-		var p: Vector3 = from
-		for k: int in int(ln) + 1:
-			pts.append(p)
-			w0.append(0.0)
-			dir = dir.rotated(Vector3.UP, rng.randf_range(-0.35, 0.35))
-			var nxt: Vector3 = p + dir
-			var hg: Array = _ground(_o + _fb * nxt, _fb.y)
-			if hg[1]:
-				var ny: float = ((hg[0] as Vector3) - _o).dot(_fb.y)
-				if absf(ny - p.y) < 0.4:
-					nxt.y = ny
-			p = nxt
-		_ribbon(st, pts, s + 0.5, w0, 0.45)
 	_lead_mat = ShaderMaterial.new()
 	_lead_mat.shader = LEAD_SHADER
 	_lead_mat.render_priority = 2
+	_lead_mat.set_shader_parameter("up_world", _fb.y)
+	_lead_mat.set_shader_parameter("along_world", _fb.z)
 	var mi := MeshInstance3D.new()
 	mi.name = "Lead"
 	mi.mesh = st.commit()
@@ -1051,6 +1032,61 @@ func _build_steam() -> void:
 	_steam = st
 
 
+## What came back with the water: moss, grass, snow flowers and a few small trees along its banks,
+## from the game's own plant kit. The same after every load (one seed), on the ground as it lies.
+func _build_shore() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 3107
+	var spots: Dictionary = {}
+	var n: int = int(_f("shore_plants_low" if Settings.quality <= 0 else "shore_plants", 160.0))
+	var trees: int = int(_f("shore_trees", 7.0))
+	for i: int in n + trees:
+		var tree: bool = i >= n
+		var s: float = rng.randf_range(1.0, _len - 1.0)
+		var sgn: float = 1.0 if rng.randf() < 0.5 else -1.0
+		var out: float = _half_width(s) * 1.25 + (rng.randf_range(2.6, 5.5) if tree else 0.35 + pow(rng.randf(), 1.8) * 4.2)
+		var c: Vector3 = _path_at(s)
+		var q := Vector3(c.x + sgn * out, c.y, s)
+		var hg: Array = _ground(_o + _fb * q, _fb.y)
+		if not hg[1]:
+			continue
+		q.y = ((hg[0] as Vector3) - _o).dot(_fb.y)
+		if absf(q.y - c.y) > 0.9:  # a bank, a wall
+			continue
+		var pick: float = rng.randf()
+		var nm: String = "moss" if pick < 0.3 else ("grass_a" if pick < 0.45 else ("grass_b" if pick < 0.62 else ("flower_daisy" if pick < 0.86 else "flower_aster")))
+		var size: float = rng.randf_range(0.3, 0.55)
+		if tree:
+			nm = "tree_pine_0" if i % 3 == 0 else ("tree_pine_1" if i % 3 == 1 else "tree_birch_1")
+			size = rng.randf_range(0.6, 0.9) * (1.2 if nm.ends_with("0") else 0.55)
+		if not spots.has(nm):
+			spots[nm] = []
+		(spots[nm] as Array).append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * size), q - Vector3(0, 0.02, 0)))
+	for nm: String in spots:
+		var mesh: Mesh = FloraKit.mesh(nm)
+		if mesh == null:
+			continue
+		var list: Array = spots[nm]
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = true
+		mm.mesh = mesh
+		mm.instance_count = list.size()
+		for i: int in list.size():
+			mm.set_instance_transform(i, list[i])
+			var tint: Color = Color(0.62, 0.7, 1.0) if nm == "flower_aster" else Color(0.97, 0.98, 1.0)
+			tint.a = fposmod(float(i) * 0.37, 0.98)
+			mm.set_instance_custom_data(i, tint)
+		var mi := MultiMeshInstance3D.new()
+		mi.name = "Shore_" + nm
+		mi.multimesh = mm
+		mi.material_override = FloraKit.material_near_fade() if nm.begins_with("tree") else FloraKit.material()
+		mi.visibility_range_end = 120.0
+		if not nm.begins_with("tree"):
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+
+
 ## Three curtains across the sky the crack points at, far off and high.
 func _build_aurora() -> void:
 	var bands: Array = _cfg.get("aurora_bands", [
@@ -1101,102 +1137,7 @@ func _build_aurora() -> void:
 		add_child(mi)
 		_aurora_mats.append(mat)
 
-# --- The crack's tip, the sounds, the dusk ----------------------------------------------------------
-
-func _gy_at(s: float) -> float:
-	if _gy.is_empty():
-		return _path_at(s).y
-	var k: float = clampf(s, 0.0, float(_gy.size() - 1))
-	var i: int = mini(int(k), _gy.size() - 2)
-	return lerpf(_gy[i], _gy[i + 1], k - float(i))
-
-
-## What travels with the crack's running tip: a low breath of snow dust and a few chips of ice
-## that hop and lie down again. Small and calm; they stay where they fell.
-func _build_tip() -> void:
-	var dust := CPUParticles3D.new()
-	dust.name = "TipDust"
-	dust.amount = 14
-	dust.lifetime = 2.2
-	dust.local_coords = false
-	dust.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	dust.emission_sphere_radius = 0.22
-	dust.direction = Vector3.UP
-	dust.spread = 70.0
-	dust.gravity = Vector3.ZERO
-	dust.initial_velocity_min = 0.15
-	dust.initial_velocity_max = 0.5
-	dust.damping_min = 0.25
-	dust.damping_max = 0.5
-	dust.scale_amount_min = 0.45
-	dust.scale_amount_max = 1.0
-	dust.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var q := QuadMesh.new()
-	q.size = Vector2.ONE
-	# Lit like the snow it is (its normal is the ground's up), so it is never a dark or a
-	# glowing puff against the ice, by day or by night.
-	var sh := Shader.new()
-	sh.code = """shader_type spatial;
-render_mode blend_mix, depth_draw_never, cull_disabled, shadows_disabled, specular_disabled;
-uniform vec3 up_world = vec3(0.0, 1.0, 0.0);
-void vertex() {
-	mat4 mv = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]);
-	MODELVIEW_MATRIX = mv * mat4(vec4(length(MODEL_MATRIX[0].xyz), 0.0, 0.0, 0.0), vec4(0.0, length(MODEL_MATRIX[1].xyz), 0.0, 0.0), vec4(0.0, 0.0, length(MODEL_MATRIX[2].xyz), 0.0), vec4(0.0, 0.0, 0.0, 1.0));
-	MODELVIEW_NORMAL_MATRIX = mat3(MODELVIEW_MATRIX);
-}
-void fragment() {
-	float r = length(UV - 0.5) * 2.0;
-	ALBEDO = vec3(0.9, 0.93, 0.97);
-	ROUGHNESS = 1.0;
-	NORMAL = normalize((VIEW_MATRIX * vec4(up_world, 0.0)).xyz);
-	ALPHA = COLOR.a * pow(clamp(1.0 - r, 0.0, 1.0), 1.5) * 0.3;
-}"""
-	var m := ShaderMaterial.new()
-	m.shader = sh
-	m.set_shader_parameter("up_world", _fb.y)
-	q.material = m
-	dust.mesh = q
-	var fade := Gradient.new()
-	fade.offsets = PackedFloat32Array([0.0, 0.2, 1.0])
-	fade.colors = PackedColorArray([Color(1, 1, 1, 0), Color.WHITE, Color(1, 1, 1, 0)])
-	dust.color_ramp = fade
-	var grow := Curve.new()
-	grow.add_point(Vector2(0, 0.4))
-	grow.add_point(Vector2(1, 1.0))
-	dust.scale_amount_curve = grow
-	dust.emitting = false
-	add_child(dust)
-	_tip = dust
-	var chips := CPUParticles3D.new()
-	chips.name = "TipChips"
-	chips.amount = 9
-	chips.lifetime = 0.9
-	chips.local_coords = false
-	chips.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	chips.emission_sphere_radius = 0.1
-	chips.direction = Vector3.UP
-	chips.spread = 55.0
-	chips.gravity = _fb.y * -5.5  # world space: down is the crack's own down on the globe
-	chips.initial_velocity_min = 0.9
-	chips.initial_velocity_max = 1.7
-	chips.angular_velocity_min = -220.0
-	chips.angular_velocity_max = 220.0
-	chips.scale_amount_min = 0.6
-	chips.scale_amount_max = 1.5
-	chips.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	var box := BoxMesh.new()
-	box.size = Vector3(0.07, 0.025, 0.05)
-	var cm := StandardMaterial3D.new()
-	cm.albedo_color = Color(0.86, 0.93, 0.98)
-	cm.roughness = 0.35
-	cm.particles_anim_h_frames = 1
-	box.material = cm
-	chips.mesh = box
-	chips.particle_flag_rotate_y = true
-	chips.emitting = false
-	add_child(chips)
-	_chips = chips
-
+# --- Sounds ---------------------------------------------------------------------------------------
 
 ## A recorded sound of the moment (draft PR 204), or today's stand-in on a build without it.
 func _snd(rec: String, db: float, old: String, old_pitch: float, old_db: float, jitter: float = 0.04) -> void:
@@ -1252,195 +1193,169 @@ func _lap_step(delta: float) -> void:
 	_lap.volume_db = _f("snd_lap_db", -16.0) + linear_to_db(_lap_k)
 
 
-func _dusk_env() -> Environment:
-	var w3d: World3D = get_world_3d()
-	var env: Environment = w3d.environment if w3d else null
-	var cam: Camera3D = get_viewport().get_camera_3d()
-	if cam and cam.environment:
-		env = cam.environment
-	return env
-
-
-static func _dusk_read(obj: Object, prop: String) -> float:
-	if prop.begins_with("shader:"):
-		var v: Variant = (obj as ShaderMaterial).get_shader_parameter(prop.substr(7))
-		return float(v) if (v is float or v is int) else 1.0
-	return float(obj.get(prop))
-
-
-static func _dusk_put(obj: Object, prop: String, v: float) -> void:
-	if prop.begins_with("shader:"):
-		(obj as ShaderMaterial).set_shader_parameter(prop.substr(7), v)
-	else:
-		obj.set(prop, v)
-
-
-## The value its owner last gave this property: what is there now, unless that is still what we
-## wrote ourselves a frame ago.
-func _dusk_base(obj: Object, prop: String) -> float:
-	var cur: float = _dusk_read(obj, prop)
-	for e: Array in _dusk_set:
-		if e[0] == obj and e[1] == prop:
-			if absf(cur - float(e[3])) <= 0.0002 * maxf(1.0, absf(cur)):
-				return float(e[2])
-			e[2] = cur
-			return cur
-	_dusk_set.append([obj, prop, cur, cur])
-	return cur
-
-
-func _dusk_write(obj: Object, prop: String, scale: float) -> void:
-	var base: float = _dusk_base(obj, prop)
-	var v: float = base * scale
-	_dusk_put(obj, prop, v)
-	for e: Array in _dusk_set:
-		if e[0] == obj and e[1] == prop:
-			e[3] = _dusk_read(obj, prop)
-
-
-## By day the curtains would be lost in a bright sky: for the aurora's part of the film the day
-## goes gently toward dusk (the sky's own day amount, the suns, the ambient light), and comes back
-## exactly. Laid each frame over what the sky's owner wrote; nothing is changed at night.
-func _dusk_step(amount: float) -> void:
-	var env: Environment = _dusk_env()
-	var sky: ShaderMaterial = null
-	if env and env.sky and env.sky.sky_material is ShaderMaterial:
-		sky = env.sky.sky_material
-		if sky.get_shader_parameter("day") == null:
-			sky = null
-	var day: float = clampf(_dusk_base(sky, "shader:day"), 0.0, 1.0) if sky else 0.0
-	if sky == null and is_instance_valid(world) and world.get("daylight") != null:
-		day = clampf(float(world.get("daylight")), 0.0, 1.0)
-	_dusk = clampf(amount, 0.0, 1.0) * day
-	if _dusk <= 0.0005 and _dusk_set.size() <= 1:
-		return
-	if _dusk_lights.is_empty() and is_instance_valid(world):
-		for n: Node in world.find_children("*", "DirectionalLight3D", true, false):
-			_dusk_lights.append(n as DirectionalLight3D)
-	if sky:
-		_dusk_write(sky, "shader:day", 1.0 - _f("dusk_sky", 0.8) * _dusk)
-	if env:
-		_dusk_write(env, "ambient_light_energy", 1.0 - _f("dusk_ambient", 0.4) * _dusk)
-	for l: DirectionalLight3D in _dusk_lights:
-		if is_instance_valid(l):
-			_dusk_write(l, "light_energy", 1.0 - _f("dusk_sun", 0.6) * _dusk)
-
-
-## Everything the dusk touched, back as its owner left it.
-func _dusk_restore() -> void:
-	for e: Array in _dusk_set:
-		if is_instance_valid(e[0]):
-			var cur: float = _dusk_read(e[0], str(e[1]))
-			if absf(cur - float(e[3])) <= 0.0002 * maxf(1.0, absf(cur)):
-				_dusk_put(e[0], str(e[1]), float(e[2]))
-	_dusk_set.clear()
-	_dusk = 0.0
-
-
 func _exit_tree() -> void:
-	_dusk_restore()
+	_stop_waiting_for_plants()
+	_close_set()  # freed or left midway: the world is drawn again
 	if _lap and is_instance_valid(_lap):
 		_lap.stop()
 
 
+# --- The film -------------------------------------------------------------------------------------
 
-# --- The beat -------------------------------------------------------------------------------------
-
-static func _ease(t: float, a: float, b: float) -> float:
-	return smoothstep(a, b, t)
-
-
-## Everything the picture shows at film second t. After the film (`settled`), the calm rest state.
-func _apply(t: float) -> void:
-	var crack_s: float = _f("crack_from_s", 2.0)
-	var crack_e: float = _f("crack_to_s", 11.0)
-	var front: float = lerpf(_f("crack_head_m", 0.0), _len + 2.0, _ease(t, crack_s, crack_e) * 0.5 + 0.5 * clampf((t - crack_s) / (crack_e - crack_s), 0.0, 1.0))
-	var open: float = _ease(t, _f("open_from_s", 6.5), _f("open_to_s", 17.0))
-	var glow: float = _ease(t, _f("glow_from_s", 9.0), _f("glow_to_s", 19.0))
-	var lights: float = clampf((t - _f("lights_from_s", 13.0)) / _f("lights_over_s", 9.0), 0.0, 1.0) * 1.3
-	var aur: float = _ease(t, _f("aurora_from_s", 16.0), _f("aurora_to_s", 29.0))
-	if done:
-		front = _len + 2.0
-		open = 1.0
-		glow = _f("glow_after", 0.7)
-		lights = 1.3
-		aur = _f("aurora_after", 0.55) * _near
+## The opened water and the wider aurora as they stay in the world.
+func _rest() -> void:
 	if _lead_mat:
-		_lead_mat.set_shader_parameter("front", front)
-		_lead_mat.set_shader_parameter("open", open)
-		_lead_mat.set_shader_parameter("glow", glow)
-		_lead_mat.set_shader_parameter("t_slow", _slow)
-	if _pan_mat:
-		_pan_mat.set_shader_parameter("show", 1.0 if done else _ease(t, 0.0, _f("pan_in_s", 1.6)))
-	if _glow_mat:
-		_glow_mat.set_shader_parameter("wake", lights)
-	if _lamp:
-		_lamp.light_energy = glow * _f("lamp_energy", 1.6)
-	if _steam:
-		_steam.emitting = open > 0.35
-	if _tip:
-		var running: bool = not done and t > crack_s and front > 0.5 and front < _len - 0.3
-		var tp: Vector3 = _path_at(front)
-		tp.y = _gy_at(front) + 0.1
-		_tip.position = tp
-		_chips.position = tp
-		_tip.emitting = running
-		_chips.emitting = running
-	if _lead_mat:
+		_lead_mat.set_shader_parameter("glow", _f("glow_after", 0.7))
 		_lead_mat.set_shader_parameter("glow_gain", _f("glow_gain", 0.26))
+		_lead_mat.set_shader_parameter("t_slow", _slow)
+		_lead_mat.set_shader_parameter("aurora", _f("aurora_after", 0.55) * _near)
+	if _glow_mat:
+		_glow_mat.set_shader_parameter("wake", 1.3)
+	if _lamp:
+		_lamp.light_energy = _f("glow_after", 0.7) * _f("lamp_energy", 1.6)
+	if _steam:
+		_steam.emitting = true
 	for m: ShaderMaterial in _aurora_mats:
-		# One curtain after another: each has its own place in the swell.
-		var at: float = float(m.get_meta("at", 0.0))
-		var own: float = smoothstep(at, at + 0.5, aur) if not done else aur
-		m.set_shader_parameter("strength", own * float(m.get_meta("k", 1.0)) * _f("aurora_strength", 1.0))
+		m.set_shader_parameter("strength", _f("aurora_after", 0.55) * _near * float(m.get_meta("k", 1.0)) * _f("aurora_strength", 1.0))
 		m.set_shader_parameter("t_slow", _slow)
 
 
-## The camera: one unbroken slow move. From the play camera to a low look along the crack past
-## Lumi, out to the side and up as the water opens, then a tilt to the sky.
-func _camera(t: float) -> void:
-	if _cine == null or not is_instance_valid(_cine) or _cine.cam == null or not is_instance_valid(_cine.cam):
+## A track's value at film second t: [[second, value], ...], eased between the keys.
+static func track(keys: Variant, t: float) -> float:
+	if not (keys is Array) or (keys as Array).is_empty():
+		return 0.0
+	var list: Array = keys
+	if t <= float(list[0][0]):
+		return float(list[0][1])
+	for i: int in range(1, list.size()):
+		if t <= float(list[i][0]):
+			var a: Array = list[i - 1]
+			var b: Array = list[i]
+			var k: float = clampf((t - float(a[0])) / maxf(float(b[0]) - float(a[0]), 0.0001), 0.0, 1.0)
+			if b.size() < 3 or str(b[2]) != "linear":
+				k = smoothstep(0.0, 1.0, k)
+			return lerpf(float(a[1]), float(b[1]), k)
+	return float(list[list.size() - 1][1])
+
+
+## Goes to black, builds the film's set behind it, then shows it instead of the world.
+func _open_set() -> void:
+	var fade: float = _f("fade_in_s", 0.7)
+	_cine.fade_to(1.0, fade)
+	_layer = CanvasLayer.new()
+	_layer.layer = STAGE_LAYER
+	add_child(_layer)
+	_set = SET_SCRIPT.new()
+	_set.cfg = _cfg
+	_set.visible = false
+	_layer.add_child(_set)
+	_veil = ColorRect.new()
+	_veil.color = Color(0, 0, 0, 0)
+	_veil.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_layer.add_child(_veil)
+	var waited: float = 0.0
+	while is_instance_valid(_cine) and not _cine.skipped and (waited < fade + 0.05 or not _set.built):
+		await _cine.frame
+		waited += get_process_delta_time()
+	if not is_instance_valid(_cine) or _cine.skipped:
 		return
-	var sx: float = _side
-	var mid_z: float = _len * 0.5
-	var keys: Array = [
-		[0.0, _cam_pts[0], Vector3(-sx * 2.0, 0.3, 10.0), 50.0],
-		[_f("cam_k1_s", 10.0), _cam_pts[1], Vector3(-sx * 1.0, 0.2, 14.0), 50.0],
-		# Across the water, the camp behind it.
-		[_f("cam_k2_s", 19.0), _cam_pts[2], Vector3(-sx * 10.0, 0.5, mid_z + 2.0), 54.0],
-		# Up: the water at the foot of the picture, the camp's lamps, the sky over them.
-		[_f("cam_k3_s", 30.0), _cam_pts[3], Vector3(-sx * 14.0, _cam_pts[3].y + 3.2, mid_z + 3.0), 62.0],
-		[_total(), _cam_pts[3] + Vector3(sx * 0.4, 0.0, -0.3), Vector3(-sx * 14.0, _cam_pts[3].y + 3.8, mid_z + 3.0), 62.0],
-	]
-	if Settings.reduced_motion:  # one still place; only the look rises
-		for k: Array in keys:
-			k[1] = _cam_pts[3]
-	var pos: Vector3 = keys[0][1]
-	var look: Vector3 = keys[0][2]
-	var fov: float = keys[0][3]
-	for i: int in keys.size() - 1:
-		var a: Array = keys[i]
-		var b: Array = keys[i + 1]
-		if t >= float(a[0]):
-			var k: float = smoothstep(0.0, 1.0, clampf((t - float(a[0])) / (float(b[0]) - float(a[0])), 0.0, 1.0))
-			pos = (a[1] as Vector3).lerp(b[1], k)
-			look = (a[2] as Vector3).lerp(b[2], k)
-			fov = lerpf(a[3], b[3], k)
-	var eye: Vector3 = _o + _fb * pos
-	# A spring arm from the water: the camera stops short of a wall between it and the lead.
-	var anchor: Vector3 = _o + _fb * (_path_at(clampf(pos.z + 6.0, 1.0, _len - 1.0)) + Vector3(0, 1.4, 0))
-	var blocked: float = _first_hit(anchor, eye)
-	if blocked < INF:
-		_arm = minf(_arm, maxf(2.0, blocked - 0.5) / maxf(anchor.distance_to(eye), 0.01))
-	else:
-		_arm = minf(1.0, _arm + get_process_delta_time() * 0.15)
-	eye = anchor.lerp(eye, _arm)
-	var want := Transform3D(Basis(), eye).looking_at(_o + _fb * look, _fb.y)
-	# The first seconds ease over from wherever the play camera was.
-	var k_in: float = smoothstep(0.0, 1.0, clampf(t / _f("cam_in_s", 3.0), 0.0, 1.0))
-	var cam: Camera3D = _cine.cam
-	cam.global_transform = _cam_from.interpolate_with(want, k_in)
-	cam.fov = lerpf(_cam_fov_from, fov, k_in)
+	get_viewport().disable_3d = true
+	_took_3d = true
+	_set.visible = true
+	_veil.color.a = 1.0
+	# Everything the film will show is drawn once under the black, the restored base and the plants
+	# too: what the graphics chip meets for the first time makes a frame slow.
+	for sh: Dictionary in _cfg.get("shots", []):
+		_t = _start_of(sh) + float(sh["dur"]) * 0.8
+		_frame(0.0)
+		_veil.color.a = 1.0
+		await _cine.frame
+		if not is_instance_valid(_cine) or _cine.skipped:
+			return
+	_t = 0.0
+	_frame(0.0)
+	for i: int in 2:
+		await _cine.frame
+	if DevHooks.has("rime-finish-stills"):
+		await _stills()
+	_cine.fade_to(0.0, 0.05)  # the set's own black is up: the helper's can go
+	_rolling = true
+
+
+func _start_of(shot: Dictionary) -> float:
+	var at: float = 0.0
+	for sh: Dictionary in _cfg.get("shots", []):
+		if sh == shot:
+			break
+		at += float(sh["dur"])
+	return at
+
+
+func _close_set() -> void:
+	if _took_3d:
+		_took_3d = false
+		if is_inside_tree():
+			get_viewport().disable_3d = false
+	if is_instance_valid(_layer):
+		_layer.queue_free()
+	_layer = null
+	_set = null
+
+
+## Everything the picture shows at film second _t.
+func _frame(dt: float) -> void:
+	var shots: Array = _cfg.get("shots", [])
+	var t0: float = 0.0
+	var i: int = 0
+	while i < shots.size() - 1 and _t >= t0 + float(shots[i]["dur"]):
+		t0 += float(shots[i]["dur"])
+		i += 1
+	var sh: Dictionary = shots[i]
+	var dur: float = float(sh["dur"])
+	if i != _shot_i:
+		_shot_i = i
+		_set.set_after(bool(sh.get("after", false)))
+	var tracks: Dictionary = _cfg.get("tracks", {})
+	for k: String in _set.amounts:
+		_set.amounts[k] = track(tracks.get(k), _t)
+	# Cuts are soft: a short dip through black where a shot asks for one.
+	var u: float = _t - t0
+	var fi: float = float(sh.get("fade_in", 0.0))
+	var fo: float = float(sh.get("fade_out", 0.0))
+	var black: float = 0.0
+	if fi > 0.0:
+		black = maxf(black, 1.0 - smoothstep(0.0, fi, u))
+	if fo > 0.0:
+		black = maxf(black, smoothstep(dur - fo, dur, u))
+	_veil.color.a = black
+	var c: Dictionary = sh.get("cam", {})
+	var k: float = clampf(u / dur, 0.0, 1.0)
+	k = k if str(c.get("ease", "")) == "linear" else smoothstep(0.0, 1.0, k)
+	if Settings.reduced_motion:
+		k = 1.0  # a still picture for every shot
+	var place: Transform3D = _set.anchors.get(str(c.get("anchor", "lake")), Transform3D.IDENTITY)
+	var from: Vector3 = SET_SCRIPT.v3(c.get("from"))
+	var look: Vector3 = SET_SCRIPT.v3(c.get("look"))
+	var fov: Array = c.get("fov", [45.0, 45.0])
+	_set.place_camera(place * from.lerp(SET_SCRIPT.v3(c.get("to"), from), k), place * look.lerp(SET_SCRIPT.v3(c.get("look_to"), look), k), lerpf(float(fov[0]), float(fov[1]), k))
+	_set.frame(_t, dt)
+
+
+## Dev (--rime-finish-stills=3,9.5,14 --rime-finish-out=/abs/DIR): one picture at each of those film
+## seconds, then the film ends. For judging a shot without rendering the whole film.
+func _stills() -> void:
+	var dir: String = DevHooks.get_s("rime-finish-out", "/tmp/rime_stills")
+	DirAccess.make_dir_recursive_absolute(dir)
+	for part: String in DevHooks.get_s("rime-finish-stills", "").split(",", false):
+		_t = clampf(float(part), 0.0, _total() - 0.01)
+		_cine.fade_to(0.0, 0.01)
+		_set.amounts["steam"] = 1.0
+		for k: int in int(DevHooks.get_f("rime-finish-settle", 5.0)):
+			_frame(get_process_delta_time())
+			await _cine.frame
+		get_viewport().get_texture().get_image().save_jpg("%s/still_%05d.jpg" % [dir, int(round(_t * 100.0))], 0.92)
+	_t = _total()
 
 
 func _cue(id: String, at: float, fn: Callable) -> void:
@@ -1450,11 +1365,10 @@ func _cue(id: String, at: float, fn: Callable) -> void:
 
 
 func _say(n: int) -> void:
-	# WREN speaks only where her tower stands (story/wren.gd awake()).
+	# WREN speaks only where his tower stands (story/wren.gd awake()).
 	var wv: Variant = world.get("wren") if is_instance_valid(world) else null
 	if wv is Wren and (wv as Wren).awake() and is_instance_valid(_cine) and _cine.running:
 		_cine.wren(tr(LINES[n]), (wv as Wren).stage())  # a film's line goes straight to the bar
-	_said = n + 1
 
 
 func _soft_rumble() -> void:
@@ -1472,6 +1386,9 @@ func _process(delta: float) -> void:
 			_restore_step()
 		return
 	if _holding:
+		if _screen_taken():
+			_calm_t = 0.0
+			return
 		_hold_t += delta
 		_calm_t = _calm_t + delta if _clear_to_start() else 0.0
 		if _calm_t >= _f("wait_calm_s", 0.8) or _hold_t >= _f("wait_max_s", 18.0):
@@ -1487,43 +1404,35 @@ func _process(delta: float) -> void:
 			_near = 1.0 - smoothstep(_f("aurora_near_m", 160.0), _f("aurora_far_m", 420.0), d)
 			visible = _near > 0.0
 		if visible:
-			_apply(_t)
+			_rest()
 		return
-	_lap_step(delta)
+	var skipped: bool = is_instance_valid(_cine) and _cine.skipped
 	if _ending:
-		_apply(_t)
-		if not _settled:
-			# The film's last line may still be on the bar: the picture holds, dusk and all,
-			# until the closing fade has gone to black. Then it becomes its rest state, so a
-			# skip leaves the same world.
-			_dusk_step(_ease(_t, _f("dusk_from_s", 9.0), _f("dusk_to_s", 18.0)))
-			if not is_instance_valid(_cine) or not _cine.running:
-				_fade_t += get_process_delta_time()
-				if _fade_t >= 0.38:
+		if _took_3d and _set:
+			_frame(delta)  # the last picture lives on while WREN's last line is still on the bar
+			if skipped or not is_instance_valid(_cine) or not _cine.running:
+				_fade_t += delta
+				_veil.color.a = maxf(_veil.color.a, clampf(_fade_t / 0.3, 0.0, 1.0))
+				if _fade_t >= 0.34:  # under the closing black: the world again, with its open water
 					_settle()
 		return
-	_t += delta
-	_apply(_t)
-	_camera(_t)
-	_dusk_step(_ease(_t, _f("dusk_from_s", 9.0), _f("dusk_to_s", 18.0)))
-	var rec: bool = Audio.has_sound("ice_groan")
-	var crack_at: float = _f("crack_from_s", 2.0)
-	_cue("groan", _f("snd_groan_s", 1.6) if rec else maxf(crack_at - 0.4, 0.3), func() -> void:
-		_snd("ice_groan", _f("snd_groan_db", -15.0), "groan", 0.5, -15.0)
-		_soft_rumble())
-	_cue("crack", crack_at, func() -> void: _snd("ice_crack", _f("snd_crack_db", -3.0), "", 1.0, 0.0, 0.0))
-	_cue("creak", _f("snd_groan_2_s", 6.0) if rec else 5.0, func() -> void:
-		_snd("ice_groan", _f("snd_groan_2_db", -20.0), "groan", 0.62, -20.0))
+	if not _rolling:
+		if skipped:
+			_wrap_up(true)
+		return
+	_t = minf(_t + delta, _total())
+	_frame(delta)
+	_lap_step(delta)
+	for e: Array in _cfg.get("sounds", []):  # [second, recording, dB, stand-in, its pitch, its dB]
+		_cue("%s@%s" % [str(e[1]), str(e[0])], float(e[0]), func() -> void:
+			_snd(str(e[1]), float(e[2]), str(e[3]), float(e[4]), float(e[5]))
+			if str(e[1]) == "ice_crack":
+				_soft_rumble())
 	_cue("lap", _f("snd_lap_s", 12.0), _lap_start)
-	_cue("steam", _f("snd_steam_s", 12.5) if Audio.has_sound("steam_breath") else _f("open_from_s", 5.0) + 5.0, func() -> void:
-		_snd("steam_breath", _f("snd_steam_db", -20.0), "steam", 0.6, -20.0))
-	_cue("line0", _f("line_1_s", 14.0), _say.bind(0))
-	_cue("shimmer", _f("aurora_from_s", 16.0) + _f("snd_shimmer_after_s", 4.0), func() -> void:
-		_snd("aurora_shimmer", _f("snd_shimmer_db", -16.0), "sparkle", 0.7, -16.0, 0.0))
-	_cue("line1", _f("line_2_s", 23.5), _say.bind(1))
+	for n: int in LINES.size():
+		_cue("line%d" % n, _f("line_%d_s" % (n + 1), 999.0), _say.bind(n))
 	_dev_key("rime-finish-skip", "ui_cancel")
 	_dev_key("rime-finish-pause", "ui_accept")
-	var skipped: bool = is_instance_valid(_cine) and _cine.skipped
 	if _t >= _total() or skipped:
 		_wrap_up(skipped)
 
@@ -1560,24 +1469,23 @@ func _wrap_up(skipped: bool) -> void:
 		_finish()
 
 
+## The set goes, the world is back, with its open water laid. A skip leaves the same world.
 func _settle() -> void:
 	if _settled:
 		return
 	_settled = true
 	_t = _total()
-	_apply(_t)
+	_close_set()
+	visible = true
+	_rest()
 	_build_rim()
-	_dusk_restore()  # under the fade: the day is back when the picture is
 
 
 func _finish() -> void:
 	if done:
 		return
 	done = true
-	_t = _total()
-	_apply(_t)
-	_build_rim()
-	_dusk_restore()
+	_settle()
 	_lap_start()
 	_remember()
 	print("[rime-finish] finished")
@@ -1598,6 +1506,19 @@ func _probe() -> void:
 		return
 	var p: Patch = lumi
 	await get_tree().create_timer(2.5).timeout
+	var doc: Node = world.get("doc_view") if is_instance_valid(world) else null
+	for i: int in 24:  # the note for 100% opens about now: close it, as a player would
+		if doc and bool(doc.get("is_open")):
+			doc.call("close_doc")
+			await get_tree().create_timer(1.0).timeout
+			break
+		await get_tree().create_timer(0.5).timeout
+	if DevHooks.has("rime-finish-out"):  # a picture of the water as it stays, over Lumi's shoulder
+		var pm: Vector3 = _path_at(_len * 0.5)
+		p.place_on_sphere(_o + _fb * Vector3(pm.x + _side * (_half_width(_len * 0.5) + 9.0), pm.y + 0.5, _len * 0.5), _fb * Vector3(-_side, 0, 0))
+		await get_tree().create_timer(4.0).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(DevHooks.get_s("rime-finish-out", "/tmp") + "/world.png")
 	var s_mid: float = _len * 0.45
 	var c: Vector3 = _path_at(s_mid)
 	var hw: float = _half_width(s_mid)

@@ -133,7 +133,7 @@ func current_text() -> String:
 		if not Settings.last_input_pad and " " in keys:
 			keys = Settings.glyph("move_forward")
 		return tr("Reach the workbench") + "  [color=#ffb347]%s[/color]" % keys
-	if step_id() == "scoop" and not Settings.hold_to_scoop:
+	if step_id() == "scoop" and (not Settings.hold_to_scoop or Settings.mouse_only):
 		return glyphs_bb(tr("Tap to start or stop scooping  {scoop}"))
 	if step_id() == "dump" and _bin_waits():
 		return glyphs_bb(tr("Build the trash bin  {interact}"))
@@ -290,6 +290,19 @@ func skip() -> void:
 		return
 	step = STEPS.size() - 1
 	_advance()
+
+
+## For PuzzleHelp. Building the bridge or a base costs money and is no puzzle: only this list is offered.
+func can_skip_step(_def: Dictionary) -> bool:
+	return not done()
+
+
+func skip_step(_def: Dictionary) -> void:
+	skip()
+
+
+func skip_text(_def: Dictionary) -> String:
+	return tr("Skip tutorial")
 
 
 func _chest_full() -> bool:

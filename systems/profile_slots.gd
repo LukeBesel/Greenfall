@@ -38,7 +38,7 @@ static func summary_from(prof: Dictionary, save: Dictionary, n: int) -> Dictiona
 	var money: Dictionary = save.get("currencies", {})
 	out["cubes"] = BigNum.from_serialized(money["cubes"]).to_float() if money.has("cubes") else 0.0
 	out["parts"] = BigNum.from_serialized(money["parts"]).to_float() if money.has("parts") else float((save.get("parts", []) as Array).size())
-	if not ws.is_empty() and ws[cur] is Dictionary and CradleMode.CampaignParts.campaign(ws[cur]):
+	if not ws.is_empty() and ws[cur] is Dictionary and CradleMode.CampaignParts.campaign(ws[cur]) and not CradleMode.CampaignParts.own(flags):
 		var wallet := CradleMode.CampaignParts.receipt(prof)
 		var checkpoint := CradleMode.CampaignParts.receipt(save)
 		if int(checkpoint.get("rev", 0)) > int(wallet.get("rev", 0)):
@@ -106,6 +106,7 @@ static func summary(n: int) -> Dictionary:
 	if save.is_empty() and (FileAccess.file_exists(sp) or FileAccess.file_exists(sp + ".tmp")):
 		card["empty"] = false
 		card["unreadable"] = true
+		card["starts_again"] = CradleMode.cut_landing_in(prof, 0, SaveManager.profile_dir(n))
 	return card
 
 
@@ -180,3 +181,15 @@ static func date_text(unix: float) -> String:
 			TranslationServer.translate("Oct"), TranslationServer.translate("Nov"), TranslationServer.translate("Dec")]:
 		months.append(m)
 	return "%d %s %02d:%02d" % [dt["day"], months[int(dt["month"]) - 1], dt["hour"], dt["minute"]]
+
+
+## A save set aside, or a side copy, still lies in profile n: a new game there would erase it.
+static func has_kept(n: int) -> bool:
+	var dir: String = SaveManager.profile_dir(n)
+	if not DirAccess.dir_exists_absolute(dir):  # as in played(): listing a missing folder logs an error
+		return false
+	for nm: String in DirAccess.get_files_at(dir):
+		var low: String = nm.to_lower()
+		if low.begins_with("slot_") and (".save.broken" in low or ".save.v" in low or ".save.other" in low):
+			return true
+	return false

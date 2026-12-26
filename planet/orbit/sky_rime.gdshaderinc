@@ -120,6 +120,67 @@ vec3 rime_giant(vec3 sd, vec3 sun_s, float dayk, vec3 sky_c, out float cover) {
 	return front * cover;
 }
 
+// Smooth noise along a circle of `n` cells: no seam behind the viewer.
+float rime_ring_noise(float x, float n, float row) {
+	float i = floor(x);
+	float f = x - i;
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(hash3(vec3(mod(i, n), row, 0.5)), hash3(vec3(mod(i + 1.0, n), row, 0.5)), f);
+}
+
+// The aurora: up to three tall curtains standing round the sky, each a wavy wall seen from below.
+// `az` is the bearing from the pole, `e` the sine of the height. A wall is brighter where it turns
+// edge-on (that is what draws the folds); rays stand in it and lean together overhead. The far
+// curtain is there every clear night; the nearer two come in as rime_aurora climbs past 1.
+// Every speed is a whole number of turns in cloud_t's wrap (10,752 s), so nothing ever jumps.
+vec3 rime_curtains(float az, float e) {
+	float w = still_night ? 0.0 : cloud_t * TAU / 10752.0;
+	float up = max(e, 0.0) / sqrt(max(1.0 - e * e, 0.0025));  // tangent of the height
+	float wide = smoothstep(0.9, 2.0, rime_aurora);
+	float turn = az / TAU + 0.5;
+	vec3 sum = vec3(0.0);
+	for (int i = 0; i < 3; i++) {
+		float fi = float(i);
+		float on = i == 0 ? 1.0 : smoothstep(0.25 * fi - 0.25, 0.25 * fi + 0.45, wide);
+		if (on < 0.002) {
+			continue;
+		}
+		// How far off the wall stands at this bearing (in heights of its hem), and its slope.
+		float p1 = 2.0 * az + 31.0 * w + fi * 2.1;
+		float p2 = 5.0 * az - 47.0 * w + fi * 4.3 + 0.9;
+		float p3 = 13.0 * az + 71.0 * w + fi * 1.7 + 1.6 * sin(3.0 * az - 23.0 * w + fi);
+		float wave = 0.24 * sin(p1) + 0.17 * sin(p2) + 0.055 * sin(p3);
+		float slope = 0.48 * cos(p1) + 0.85 * cos(p2) + 0.72 * cos(p3);
+		float dist = (i == 0 ? 9.5 : (i == 1 ? 3.6 : 1.5)) * (1.0 + wave);
+		float alt = up * dist - 1.0;  // 0 at the hem
+		if (alt < -0.35) {
+			continue;
+		}
+		float fold = 0.55 + 0.75 * min(abs(slope), 1.6);
+		// Rays: two sets drifting slowly through each other, finer in the far wall.
+		float n1 = i == 0 ? 150.0 : 108.0;
+		float n2 = i == 0 ? 330.0 : 290.0;
+		float bend = wave * 5.0;
+		float broad = rime_ring_noise(turn * 17.0 + bend * 0.3 + w / TAU * 17.0 * 9.0, 17.0, fi + 3.0);
+		float r1 = rime_ring_noise(turn * n1 + bend - w / TAU * n1 * 7.0, n1, fi + 11.0);
+		float r2 = rime_ring_noise(turn * n2 + bend * 2.0 + w / TAU * n2 * 5.0, n2, fi + 23.0);
+		float ray = 0.16 + 1.1 * r1 * r1 + 0.9 * r2 * r1;
+		ray = mix(ray, 0.8, smoothstep(0.75, 0.97, e));  // overhead they melt into one glow
+		float tall = (i == 0 ? 2.6 : 1.3) * (0.55 + 0.9 * r1) * (0.7 + 0.6 * broad);
+		float body = smoothstep(-0.16, 0.12, alt) * exp(-max(alt, 0.0) / tall);
+		// Gaps: the curtain fades out and comes back along its length.
+		float part = i == 0 ? smoothstep(0.05, 0.5, broad) : smoothstep(0.2, 0.7, broad);
+		// A quiet night keeps to the pole; a strong one goes all the way round.
+		float reach = mix(smoothstep(-0.45, 0.6, cos(az)), 1.0, wide * 0.75);
+		vec3 c = mix(rime_aurora_lo, rime_aurora_hi, smoothstep(0.2, 1.5, alt / (0.6 + 0.5 * tall)));
+		sum += c * body * ray * fold * part * reach * on * (i == 2 ? 0.45 : 0.8);
+	}
+	// The glow they leave in the thin air.
+	float glow = exp(-abs(up - 0.22) * 3.2) * smoothstep(-0.7, 0.9, cos(az));
+	sum += mix(rime_aurora_lo, rime_aurora_hi, 0.25) * glow * 0.1;
+	return sum * smoothstep(-0.01, 0.05, e) * rime_aurora * 0.27;
+}
+
 vec3 rime_extras(vec3 col, vec3 d, float e, float c1, float s1e, inout float occl, bool cube) {
 	if (rime_on < 0.5) {
 		return col;
@@ -189,32 +250,22 @@ vec3 rime_extras(vec3 col, vec3 d, float e, float c1, float s1e, inout float occ
 		float nl = length(nth);
 		nth = nl > 1e-3 ? nth / nl : vec3(0.0, 0.0, 1.0);
 		nth *= up_dir.y < 0.0 ? -1.0 : 1.0;  // the nearer pole
-		vec3 est = cross(up_dir, nth);
-		float az = atan(dot(dh, est), dot(dh, nth));  // 0 toward the pole
-		float t = still_night ? 0.0 : cloud_t;
-		float pole_w = smoothstep(-0.35, 0.55, cos(az));
-		// The ribbon's lower edge wanders along the horizon and drifts slowly; the curtain is
-		// brightest at that edge and fades upward into violet (calm: slow folds, soft rays).
-		float base = 0.06 + 0.04 * sin(az * 1.7 + t * 0.017) + 0.05 * (vnoise(vec3(az * 2.6, t * 0.011, 1.7)) - 0.5);
-		float hgt = e - base;
-		float curtain = vnoise(vec3(az * 4.5 + t * 0.022, t * 0.009, 4.1)) * 0.7 + vnoise(vec3(az * 13.0 - t * 0.015, t * 0.014, 9.3)) * 0.3;
-		float rays = 0.8 + 0.2 * sin(az * 64.0 + curtain * 11.0);
-		float prof = smoothstep(0.0, 0.035, hgt) * (exp(-max(hgt, 0.0) * 5.5) * 0.75 + exp(-max(hgt, 0.0) * 1.8) * 0.25);
-		float mask = smoothstep(0.36, 0.78, curtain) * prof * rays * pole_w;
-		// A soft green glow along the low sky under the curtains.
-		mask += 0.1 * exp(-max(hgt + 0.03, 0.0) * 8.0) * pole_w * smoothstep(0.25, 0.7, curtain + 0.15);
-		vec3 ac = mix(rime_aurora_lo, rime_aurora_hi, smoothstep(0.05, 0.38, hgt));
+		float az = atan(dot(dh, cross(up_dir, nth)), dot(dh, nth));  // 0 toward the pole
 		float fogged = 1.0 - 0.55 * rime_fog_amt;
-		col += ac * mask * rime_aurora * night_k * fogged * (cube ? 0.35 : 1.0) * 0.32;
+		col += rime_curtains(az, e) * night_k * fogged * (cube ? 0.6 : 1.0);
 	}
 	// --- The 22-degree halo and sundogs (ice crystals in the air, in front of everything) -------
 	if (rime_halo > 0.001 && !cube) {
 		float a1 = 2.0 * asin(clamp(length(d - sun1_dir) * 0.5, 0.0, 1.0));
 		float vis1 = smoothstep(-0.02, 0.04, s1e) * clear_k * (1.0 - rain * 0.8);
-		float q1 = (a1 - 0.384) / 0.009;
-		float q2 = (a1 - 0.40) / 0.03;
+		float q1 = (a1 - 0.388) / 0.015;
+		float q2 = (a1 - 0.40) / 0.05;
 		float ring = exp(-q1 * q1) + 0.4 * exp(-q2 * q2) * step(0.384, a1);
-		vec3 hc = mix(vec3(1.0, 0.6, 0.42), vec3(0.8, 0.88, 1.0), smoothstep(0.378, 0.405, a1));
+		// Broken arcs, not a drawn ring: bright over the sun and at its sides, faint between and below.
+		float qh = clamp((e - s1e) / 0.39, -1.0, 1.0);
+		float arcs = 2.0 * qh * qh - 1.0;
+		ring *= mix(0.22, 1.0, arcs * arcs) * mix(0.55, 1.0, smoothstep(-0.5, 0.3, qh));
+		vec3 hc = mix(vec3(1.0, 0.84, 0.78), vec3(0.78, 0.88, 1.0), smoothstep(0.37, 0.4, a1));
 		// Sundogs: bright where the ring meets the sun's height, with the sun low.
 		float qe = (e - s1e) / 0.025;
 		float qa = (a1 - 0.392) / 0.016;

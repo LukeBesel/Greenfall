@@ -15,7 +15,8 @@ func after_each() -> void:
 
 
 func test_key_list_on_a_pad_leaves_out_what_has_no_button() -> void:
-	assert_false(PromptGlyph.has_binding("pin_goal", true), "the workbench pin has no pad button of its own")
+	assert_false(PromptGlyph.has_binding("photo_hide", true), "photo mode's H has no pad button of its own")
+	assert_true(PromptGlyph.has_binding("pin_goal", true), "X pins a price at the workbench")
 	assert_true(PromptGlyph.has_binding("open_juno", true))
 	assert_true(PromptGlyph.has_binding("interact", true))
 	assert_true(PromptGlyph.has_binding("pin_goal", false), "on the keyboard every action is listed")

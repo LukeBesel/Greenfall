@@ -107,14 +107,18 @@ func poll() -> void:
 	var off: int = _rng.randi_range(0, units.size() - 1) if units.size() > 1 else 0
 	for k: int in units.size():
 		var u: Dictionary = units[(k + off) % units.size()]
+		var bot: Node3D = u.get("bot") as Node3D
+		if bot == null or not bot.is_inside_tree():  # working far away as numbers only: all but 48 of a big crew
+			if not _seen.is_empty():
+				_seen.erase(str(u["name"]))
+			continue
 		var id: String = str(u["name"])
 		var now: Dictionary = {"hopper": float(u["hopper"]), "carry": (u["carry"] as Array).size(),
 			"bales": float((u["log"] as Dictionary).get("bales", 0.0)), "mode": str(u["mode"])}
 		var was: Dictionary = _seen.get(id, {})
 		_seen[id] = now
-		var bot: Node3D = u.get("bot") as Node3D
-		if was.is_empty() or bot == null or not bot.is_inside_tree():
-			continue  # first sight, or working far away as numbers only
+		if was.is_empty():
+			continue  # first sight
 		var at: Vector3 = bot.global_position
 		var kind: String = str(u.get("type", ""))
 		if float(now["bales"]) > float(was["bales"]):

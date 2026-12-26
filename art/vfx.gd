@@ -40,7 +40,7 @@ func _ready() -> void:
 		l.fixed_size = false
 		l.pixel_size = 0.006
 		l.font_size = 48
-		l.outline_size = 8
+		l.outline_size = OUTLINE_PX
 		l.outline_modulate = Color(0.05, 0.05, 0.06, 0.7)
 		l.visible = false
 		l.render_priority = 10
@@ -228,6 +228,8 @@ func _make(kind: String) -> CPUParticles3D:
 	return p
 
 
+## The share of a burst's bits that fly with Reduced motion (applied here, once for every caller).
+const STILL_SHARE: float = 0.4
 ## [h4] A puff born on the ground was cut in half by it, a hard flat edge under every scoop: it starts
 ## about its own radius higher.
 const LIFTED := {"dust": 0.2, "puff": 0.1}
@@ -262,6 +264,8 @@ func burst(kind: String, pos: Vector3, color: Color = Color.WHITE, amount_scale:
 		p.global_position = pos + u * float(LIFTED[kind])
 	p.gravity = bz * (p.get_meta("g", p.gravity) as Vector3)
 	p.color = color
+	if Settings.reduced_motion:
+		amount_scale *= STILL_SHARE
 	p.amount = maxi(1, int(_base_amount(kind) * amount_scale * Settings.particle_scale()))  # [deck] fewer on Low
 	p.restart()
 	p.emitting = true
@@ -281,6 +285,12 @@ func _base_amount(kind: String) -> int:
 	return 10
 
 
+## The dark edge round floating words, in the label's own 48 px letters. It was 8, a hair at 720p: yellow words
+## over a littered street could not be read. A sentence, small and longer, gets a wider one.
+const OUTLINE_PX: int = 14
+const LINE_OUTLINE_PX: int = 24
+
+
 ## Floating text that drifts up and fades. size ~1 normal, 2 for big events.
 func float_text(pos: Vector3, text: String, color: Color = Color.WHITE, size: float = 1.0, rise: float = 1.4) -> void:
 	# [v9d] One floating line per spot: the same words already up are not drawn again, and another
@@ -291,8 +301,8 @@ func float_text(pos: Vector3, text: String, color: Color = Color.WHITE, size: fl
 			continue
 		if o.text == text and o.global_position.distance_to(pos) < 4.0:
 			return
-		if o.global_position.distance_to(pos + OrbitUp.up(pos) * lift) < 0.55 * maxf(size, o.scale.x):
-			lift += 0.55 * maxf(size, o.scale.x)
+		if o.global_position.distance_to(pos + OrbitUp.up(pos) * lift) < 0.55 * Settings.text_factor() * maxf(size, o.scale.x):
+			lift += 0.55 * Settings.text_factor() * maxf(size, o.scale.x)
 	pos += OrbitUp.up(pos) * lift
 	var l: Label3D = _texts[_text_idx]
 	_text_idx = (_text_idx + 1) % _texts.size()
@@ -305,7 +315,10 @@ func float_text(pos: Vector3, text: String, color: Color = Color.WHITE, size: fl
 	pos = _clear_of_hud(pos, rise)
 	l.global_position = pos
 	l.scale = Vector3.ONE * size
+	l.pixel_size = 0.006 * Settings.text_factor()
 	var steady: bool = _hold_on_screen(l, pos, size)
+	l.outline_size = LINE_OUTLINE_PX if steady else OUTLINE_PX
+	l.outline_modulate.a = 1.0 if steady else 0.85
 	l.modulate.a = 0.0
 	l.visible = true
 	var tw: Tween = create_tween()
@@ -344,8 +357,9 @@ func _hold_on_screen(l: Label3D, pos: Vector3, size: float) -> bool:
 	if not steady:
 		return false
 	var view: Vector2 = get_viewport().get_visible_rect().size
-	l.scale = Vector3.ONE * LINE_EM * 2.0 * tan(deg_to_rad(cam.fov) * 0.5) / (l.font_size * l.pixel_size)
-	var half: float = minf(wide, LINE_WRAP_PX) * 0.5 * LINE_EM * view.y / l.font_size + 24.0
+	var em: float = LINE_EM * Settings.text_factor()  # [a11y] Text size
+	l.scale = Vector3.ONE * em * 2.0 * tan(deg_to_rad(cam.fov) * 0.5) / (l.font_size * l.pixel_size)
+	var half: float = minf(wide, LINE_WRAP_PX) * 0.5 * em * view.y / l.font_size + 24.0
 	var at: Vector2 = cam.unproject_position(pos)
 	at.x = clampf(at.x, minf(half, view.x * 0.5), maxf(view.x - half, view.x * 0.5))
 	# The gold marker often floats just there: the words go under it.
@@ -353,9 +367,35 @@ func _hold_on_screen(l: Label3D, pos: Vector3, size: float) -> bool:
 		var b := n as Control
 		if b.is_visible_in_tree() and absf(b.position.x - at.x) < half + 20.0 and absf(b.position.y - at.y) < view.y * 0.06:
 			at.y = b.position.y + view.y * 0.075
+	at.y = _free_line(l, at, half, view, em)
 	l.set_meta("line_at", at / view)
+	l.set_meta("line_half", half)
 	_place_line(0.0, l)
 	return true
+
+
+## The height for a sentence on the screen, clear of the ones already there. "Your chest is full" and
+## "Nothing here fits" start 10 cm apart in the world: they were printed on each other.
+func _free_line(l: Label3D, want: Vector2, half: float, view: Vector2, em: float) -> float:
+	var y := want.y
+	var tall := view.y
+	for step: int in _texts.size():
+		var hit := false
+		for o: Label3D in _texts:
+			if o == l or not o.visible or not o.fixed_size or not o.has_meta("line_half"):
+				continue
+			var at: Vector2 = o.get_meta("line_at")
+			if absf(at.x * view.x - want.x) >= half + float(o.get_meta("line_half")):
+				continue  # side by side
+			var rows: float = 2.0 if o.autowrap_mode != TextServer.AUTOWRAP_OFF or l.autowrap_mode != TextServer.AUTOWRAP_OFF else 1.0
+			# The older one has risen by up to LINE_RISE since: room for that as well.
+			var room: float = tall * (em * 1.35 * rows + LINE_RISE)
+			if absf(at.y * tall - y) < room - 0.5:
+				y = at.y * tall + room
+				hit = true
+		if not hit:
+			break
+	return y
 
 
 ## Runs only while a sentence shows (its own tween calls it).
@@ -546,7 +586,7 @@ func heavy_mark(pos: Vector3, radius: float, need: int) -> void:
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		m.no_depth_test = true
 		m.render_priority = 8
-		m.albedo_color = Color(HEAVY_COL, 0.9)
+		m.albedo_color = Color(FxPalette.shown(HEAVY_COL), 0.9)
 		t.material = m
 		_heavy_ring.mesh = t
 		heavy_node.add_child(_heavy_ring)
@@ -557,7 +597,7 @@ func heavy_mark(pos: Vector3, radius: float, need: int) -> void:
 		_heavy_label.font_size = 44
 		_heavy_label.outline_size = 10
 		_heavy_label.outline_modulate = Color(0.05, 0.03, 0.02, 0.85)
-		_heavy_label.modulate = HEAVY_COL.lightened(0.25)
+		_heavy_label.modulate = FxPalette.shown(HEAVY_COL).lightened(0.25)
 		_heavy_label.render_priority = 10
 		_heavy_label.outline_render_priority = 9
 		heavy_node.add_child(_heavy_label)
@@ -568,6 +608,7 @@ func heavy_mark(pos: Vector3, radius: float, need: int) -> void:
 		_heavy_ring.quaternion = Quaternion(SphereGrid.frame(pos.normalized()))
 	_heavy_ring.scale = Vector3(radius, 0.04, radius)
 	_heavy_label.global_position = pos + up * (radius + 0.9)
+	_heavy_label.pixel_size = 0.006 * Settings.text_factor()
 	_heavy_label.text = TranslationServer.translate("Needs Lift %d") % need
 	heavy_node.visible = true
 	_heavy_left = HEAVY_HOLD_S
@@ -578,6 +619,7 @@ func _process(delta: float) -> void:
 		return
 	_heavy_left -= delta
 	var pulse: float = 0.7 + 0.3 * sin(Time.get_ticks_msec() * 0.008)
-	(_heavy_ring.mesh as TorusMesh).material.set("albedo_color", Color(HEAVY_COL, 0.9 * pulse))
+	(_heavy_ring.mesh as TorusMesh).material.set("albedo_color", Color(FxPalette.shown(HEAVY_COL), 0.9 * pulse))
+	_heavy_label.modulate = FxPalette.shown(HEAVY_COL).lightened(0.25)  # follows the colour-blind mode
 	if _heavy_left <= 0.0:
 		heavy_node.visible = false

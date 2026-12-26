@@ -83,6 +83,10 @@ static func kind_cfg(kind: String, planet: String) -> Dictionary:
 		var p: Dictionary = (ps as Dictionary)[planet]
 		if p.get(kind) is Dictionary:
 			out.merge(p[kind] as Dictionary, true)
+	# Tidewell shares several default palettes. Keep its additions out of
+	# the other planets’ cached meshes even at the same kind and seed.
+	if planet == "tidewell":
+		out["_tidewell"] = true
 	return out
 
 
@@ -192,6 +196,8 @@ static func _geometry(kind: String, state: String, seed_: int, c: Dictionary) ->
 			_lighthouse(b, d, state, c)
 	_kiosk(b, _x(d.kiosk), state)
 	d.solids.append([d.kiosk + Vector3(0, 0.7, -0.1), Vector3(1.1, 1.4, 0.7)])
+	if bool(c.get("_tidewell", false)):
+		preload("res://planet/sites/hub_landmarks_tidewell.gd").raft(b, kind, seed_, state)
 	return [b, d]
 
 

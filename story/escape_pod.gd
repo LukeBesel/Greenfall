@@ -1150,26 +1150,33 @@ static func _cabin_stage(pod: Node3D, stage: int) -> void:
 
 
 ## Per-frame life: stuttering seams and glyph, flickering wires and a swaying cable while damaged;
-## strobing fin lamps when patched; a slow hover pulse and lamp chase once restored.
+## strobing fin lamps when patched; a slow hover pulse and lamp chase once restored. With Less
+## flashing every one of those lights holds steady (the cable still sways).
 static func animate(pod: Node3D, t: float, delta: float) -> void:
 	var kit: Dictionary = pod.get_meta("kit", {})
 	if kit.is_empty():
 		return
 	var stage: int = int(pod.get_meta("condition", 2))
 	var lamps: Array = pod.get_meta("fin_lamps", [])
+	var calm: bool = Settings.calm_light()
 	match stage:
 		0:
 			var seam: StandardMaterial3D = pod.get_meta("seam")
 			var glyph: StandardMaterial3D = pod.get_meta("glyph")
 			var g: float = float(pod.get_meta("glitch_t", 0.0)) - delta
-			if g <= 0.0:
+			if calm:
+				g = 0.0
+				seam.emission = CYAN
+				seam.emission_energy_multiplier = 0.6
+				glyph.emission_energy_multiplier = 0.9
+			elif g <= 0.0:
 				g = randf_range(0.04, 0.12) if randf() < 0.55 else randf_range(0.5, 1.8)
 				var bad: bool = randf() < 0.5
 				seam.emission_energy_multiplier = randf_range(0.0, 0.3) if bad else 1.2
 				seam.emission = CYAN.lerp(Color(1.0, 0.3, 0.3), 0.6) if bad and randf() < 0.3 else CYAN
 				glyph.emission_energy_multiplier = randf_range(0.0, 0.6) if bad else 1.6
 			pod.set_meta("glitch_t", g)
-			var w: float = maxf(0.0, 0.6 + 0.4 * sin(t * 37.0) * sin(t * 13.0))
+			var w: float = wire_glow(t, calm)
 			(kit["wires_m"] as StandardMaterial3D).emission_energy_multiplier = 1.0 + 2.5 * w
 			var wl: OmniLight3D = kit["wire_light"]
 			wl.light_energy = maxf(wl.light_energy - delta * 6.0, 0.3 + 0.5 * w)
@@ -1179,17 +1186,33 @@ static func animate(pod: Node3D, t: float, delta: float) -> void:
 			var cab: Dictionary = pod.get_meta("cabin", {})  # [v7pod] the cabin's alarm blinks
 			if not cab.is_empty():
 				var al: StandardMaterial3D = (cab["alarm"] as MeshInstance3D).material_override
-				al.emission_energy_multiplier = 3.0 if fmod(t, 1.3) < 0.3 else 0.0
+				al.emission_energy_multiplier = alarm_glow(t, calm)
 		1:
 			for i: int in lamps.size():
-				var ph: float = fmod(t * 1.3 + i * 0.33, 1.0)
-				(lamps[i] as StandardMaterial3D).emission_energy_multiplier = 4.0 if ph < 0.05 or (ph > 0.1 and ph < 0.15) else 0.25
+				(lamps[i] as StandardMaterial3D).emission_energy_multiplier = fin_strobe(t, i, calm)
 		_:
 			var hover: StandardMaterial3D = (pod.get_node("HoverGlow") as MeshInstance3D).material_override
 			hover.albedo_color.a = 0.4 + 0.08 * sin(t * 2.1)
 			(pod.get_node("HoverLight") as OmniLight3D).light_energy = 0.8 + 0.2 * sin(t * 2.1)
 			for i: int in lamps.size():
-				(lamps[i] as StandardMaterial3D).emission_energy_multiplier = 3.2 if fmod(t * 0.7 + i * 0.33, 1.0) < 0.14 else 1.2
+				(lamps[i] as StandardMaterial3D).emission_energy_multiplier = fin_chase(t, i, calm)
+
+
+static func wire_glow(t: float, calm: bool) -> float:
+	return 0.6 if calm else maxf(0.0, 0.6 + 0.4 * sin(t * 37.0) * sin(t * 13.0))
+
+
+static func alarm_glow(t: float, calm: bool) -> float:
+	return 1.6 if calm else (3.0 if fmod(t, 1.3) < 0.3 else 0.0)
+
+
+static func fin_strobe(t: float, i: int, calm: bool) -> float:
+	var ph: float = fmod(t * 1.3 + i * 0.33, 1.0)
+	return 0.9 if calm else (4.0 if ph < 0.05 or (ph > 0.1 and ph < 0.15) else 0.25)
+
+
+static func fin_chase(t: float, i: int, calm: bool) -> float:
+	return 1.5 if calm else (3.2 if fmod(t * 0.7 + i * 0.33, 1.0) < 0.14 else 1.2)
 
 
 ## A spark from the torn panel: kicks the wire light, returns where to burst.
@@ -1197,7 +1220,8 @@ static func spark(pod: Node3D) -> Vector3:
 	var kit: Dictionary = pod.get_meta("kit", {})
 	if kit.is_empty():
 		return pod.global_position + Vector3(0, 1.2, 0)
-	(kit["wire_light"] as OmniLight3D).light_energy = 2.4
+	if not Settings.calm_light():
+		(kit["wire_light"] as OmniLight3D).light_energy = 2.4
 	return (kit["wire_light"] as Node3D).global_position
 
 

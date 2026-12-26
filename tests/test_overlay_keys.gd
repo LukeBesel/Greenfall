@@ -197,6 +197,33 @@ func test_the_map_juno_and_the_goals_lead_straight_to_each_other() -> void:
 	await get_tree().process_frame
 
 
+## The base map opened from the star map gives the star map back when it closes. G closed it too, and the
+## star map lay under the goals and then stood there without a pointer.
+func test_the_goals_key_leaves_the_star_maps_base_map_alone() -> void:
+	await _close_all()
+	var so: SliceOrbit = _so()
+	var m: SystemMap = so.layers.system_map
+	if m == null:
+		pass_test("no star map on this globe")
+		return
+	so.set_input(false)
+	m.open_map()
+	await _wait(0.5)
+	m.call("_hand_to_globe")
+	await _wait(1.2)
+	assert_true(so.layers.survey.is_open and get_tree().paused, "the base map of the star map is up")
+	await _tap("open_goals")
+	assert_false(_hub().is_open, "G opens nothing over it")
+	assert_true(so.layers.survey.is_open, "and it stays")
+	assert_false(m.is_open)
+	so.layers.survey.close_view()
+	await _wait(0.5)
+	if m.is_open:
+		m.close_map()
+	get_tree().paused = false
+	await _close_all()
+
+
 func test_the_lens_and_a_scan_start_from_juno() -> void:
 	await _close_all()
 	var flags := GameState.flags.duplicate(true)
@@ -239,6 +266,40 @@ func test_esc_closes_every_page_and_the_tabs_with_it() -> void:
 	await get_tree().process_frame
 
 
+## The Dell, 25 Dec 2026: "F9 or Esc closes this", but Esc opened the pause menu underneath and the
+## speed test's card stayed on top.
+func test_esc_closes_only_the_speed_test() -> void:
+	await _close_all()
+	var menu := _world.get("pause_menu") as PauseMenu
+	for step: String in ["card", "running", "between two parts"]:
+		var test := PerfBench.new()
+		test.process_mode = Node.PROCESS_MODE_ALWAYS
+		test._tree = get_tree()
+		get_tree().root.add_child(test)
+		get_tree().root.move_child(test, 0)  # the test builds the world anew: it stands before it then
+		if step == "card":
+			test._show_card({"seconds": 60.0, "fps": 60.0, "low1_fps": 50.0, "longest_ms": 20.0, "draw_calls_avg": 1, "draw_calls_max": 2, "video_mem_mb": 1,
+				"texture_mem_mb": 1, "quality": "Low", "window": "1x1", "render_scale": 1.0, "renderer": "r", "driver": "d", "gpu": "g", "steps": {}, "seconds_real": 1.0}, "")
+		else:
+			test._going = true
+			test._sampling = step == "running"
+		await _tap("pause")
+		assert_false(menu.is_open, "%s: the pause menu stays shut" % step)
+		if step == "card":
+			assert_false(is_instance_valid(test) and not test.is_queued_for_deletion(), "Esc closes the card")
+		else:
+			assert_true(test._stop, "%s: Esc stops the test" % step)
+		if menu.is_open:
+			menu.close_menu()
+		if is_instance_valid(test):
+			test.queue_free()
+		await get_tree().process_frame
+	await _tap("pause")
+	assert_true(menu.is_open, "with no speed test up it opens as always")
+	menu.close_menu()
+	await _close_all()
+
+
 func test_numbers_and_triggers_change_the_page() -> void:
 	await _close_all()
 	var flags := GameState.flags.duplicate(true)
@@ -270,7 +331,9 @@ func test_numbers_and_triggers_change_the_page() -> void:
 	await get_tree().process_frame
 	assert_true((_world.get_node("SphereCommand") as SphereCommand).overlay.visible)
 	hub.step(-1)
-	assert_eq([hub.page, hub._pick], ["robots", "lens"], "round the end: a tab that starts something is only marked")
+	assert_eq([hub.page, hub._pick], ["robots", "way"], "round the end: a tab that starts something is only marked")
+	hub.step(-1)
+	assert_eq([hub.page, hub._pick], ["robots", "lens"])
 	hub.step(-1)
 	hub.step(-1)
 	assert_eq([hub.page, hub._pick], ["map", ""], "and the page before those")
@@ -301,7 +364,7 @@ func test_before_juno_the_button_has_the_goals_the_codex_and_the_map() -> void:
 	GameState.flags.erase("glim_found")
 	GameState.stats["robots_built"] = 0
 	if not Glim.is_found():
-		assert_eq(_hub().pages(), ["goals", "codex", "map", "lens"] as Array[String])
+		assert_eq(_hub().pages(), ["goals", "codex", "map", "lens", "way"] as Array[String])
 		_hub().open("map")
 		assert_string_contains(_hub()._title.text, tr("Lumi").to_upper())
 		_hub().close()
@@ -317,7 +380,8 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 	var hub_level: Variant = GameState.world.get("hub_level", 1)
 	GameState.world["hub_level"] = 5
 	var hub := _hub()
-	assert_eq(hub.pages().size(), JunoHub.PAGES.size() - 1, "every tab but the sled's")
+	var away: Array = JunoHub.PAGES.map(func(p: Array) -> String: return str(p[0])).filter(func(id: String) -> bool: return id not in hub.pages())
+	assert_eq(away, ["vehicle", "finish"], "every tab but the sled's and the one for skipping puzzles")
 	var pad := Settings.last_input_pad
 	var language := TranslationServer.get_locale()
 	hub.open("map")
@@ -327,6 +391,7 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 			Settings.last_input_pad = on_pad
 			hub._refresh()
 			hub._tabs["vehicle"].visible = true
+			hub._tabs["finish"].visible = true
 			hub._fit(853.0 - 24.0)
 			await get_tree().process_frame
 			assert_lte(hub._bar.get_combined_minimum_size().x, 853.0 - 24.0, "%s, UI scale 1.5" % code)
@@ -337,6 +402,27 @@ func test_the_tabs_fit_every_window_and_language() -> void:
 	hub.close()
 	GameState.flags = flags
 	await get_tree().process_frame
+
+
+func test_the_map_stays_shut_in_a_flight() -> void:
+	await _close_all()
+	var so: SliceOrbit = _so()
+	if so.sites == null or so.sites.hop == null:
+		pass_test("no rocket on this globe")
+		return
+	so.sites.hop.flying = true
+	so.layers.open_survey()
+	assert_false(so.layers.survey.is_open, "no map while the ship flies")
+	so.sites.hop.flying = false
+	await _close_all()
+	_world.set("launching", true)
+	so.layers.open_survey()
+	assert_false(so.layers.survey.is_open, "nor at the launch home")
+	_world.set("launching", false)
+	await _close_all()
+	so.layers.open_survey()
+	assert_true(so.layers.survey.is_open, "on the ground it opens")
+	await _close_all()
 
 
 func test_junos_button_does_nothing_under_the_rocket_list() -> void:
@@ -515,6 +601,24 @@ func test_first_cleanup_returns_to_the_same_assignment_after_reading_the_find() 
 
 ## Lucas, 23 Dec: "boost like sprint for minecraft ... double tap w", with the real key and Lumi's
 ## own motor. Small steps nudged one after the other at the bench must not set it off.
+## The old radio lifts the view to the sky for 5.7 s. E again in that time left the lens view on for good.
+func test_a_second_look_at_the_sky_gives_the_view_back() -> void:
+	await _close_all()
+	var cam: SphereCam = _so().cam
+	var eggs: EasterEggs = _world.get("eggs") as EasterEggs
+	assert_not_null(eggs, "the home base has its curiosities")
+	if eggs == null:
+		return
+	cam.lens_view = false
+	eggs.call("_look_up")
+	await get_tree().create_timer(1.5).timeout
+	assert_true(cam.lens_view, "the view is up")
+	eggs.call("_look_up")
+	await get_tree().create_timer(6.5).timeout
+	assert_false(cam.lens_view, "and the player has his own view back")
+	cam.lens_view = false
+
+
 func test_double_tap_w_boosts_and_small_steps_do_not() -> void:
 	await _close_all()
 	var pilot: Patch = _world.get("patch")

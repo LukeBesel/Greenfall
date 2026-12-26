@@ -194,16 +194,18 @@ func _wealth(words: String, planet: String) -> Control:
 		var gap := Control.new()
 		gap.custom_minimum_size.x = 6
 		hb.add_child(gap)
-		if i == 1 or planet == Currencies.VERDANCE:
-			var icon := CurrencyIcon.new("cubes" if i == 0 else "parts", 16.0)
-			icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			hb.add_child(icon)
+		var icon := CurrencyIcon.new("cubes" if i == 0 else "parts", 16.0)
+		icon.planet = planet
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		hb.add_child(icon)
 		hb.add_child(Inst.text(parts[at + i], 15, UITheme.MUTED))
 	return hb
 
 
 ## Two summary lines for a slot (pure): play time, worlds, current world; district and Bloom %.
 static func summary_text(s: Dictionary) -> Array[String]:
+	if s.get("starts_again", false):  # as the title says it (SaveManager.title_damage)
+		return [TranslationServer.translate("The first save of this game was cut short. The game will start from the beginning."), ""]
 	if s.get("unreadable", false):
 		return [TranslationServer.translate("Couldn’t read this save. Your files are unchanged."), ""]
 	if bool(s.get("empty", true)):
@@ -273,6 +275,7 @@ func _grab(b: Variant) -> void:
 
 func _use(n: int) -> void:
 	if n == SaveManager.profile_slot:
+		CradleMode.refresh_profile()
 		return  # already loaded (CradleBoot)
 	_changed = true
 	SaveManager.set_profile(n)
@@ -307,12 +310,12 @@ func _continue_world(i: int) -> void:
 
 func _new(n: int, empty: bool) -> void:
 	var start := _ask_name.bind(n)
-	if empty:
+	if empty and not ProfileSlots.has_kept(n):
 		start.call()
 		return
 	_confirm(tr("Start over in %s?") % ProfileSlots.summary(n)["name"],
 		tr("Everything in this profile will be erased. The other profiles stay as they are."),
-		tr("Erase and start"), start, Vector2i(n - 1, 1), true)
+		tr("Erase and start"), start, Vector2i(n - 1, 0 if empty else 1), true)
 
 
 ## No slot changes until the player commits. Empty input keeps the existing
@@ -324,6 +327,7 @@ static func _limit_name(entry: LineEdit) -> void:
 			var caret := entry.caret_column
 			entry.text = ProfileSlots.clean_name(value)
 			entry.caret_column = mini(caret, entry.text.length()))
+	LetterGrid.attach(entry)  # letters to pick when a controller is in use
 
 
 func _ask_name(n: int) -> void:
@@ -342,8 +346,10 @@ func _ask_name(n: int) -> void:
 	var launch := func() -> void:
 		if _dialog != prompt:
 			return
+		var was := SaveManager.profile_slot
 		_use(n)
 		if not start_new_game(entry.text):
+			_use(was)  # nothing was written: the title goes on showing the game that was there
 			error.show()
 			entry.edit()
 			return
@@ -405,7 +411,7 @@ func _recover(n: int) -> void:
 	for c: Dictionary in _recoverable():
 		var k := Homeward.planet_index(str(c["planet"]))
 		var f: Dictionary = c["facts"]
-		var when := Time.get_datetime_string_from_unix_time(int(f.get("saved_unix", 0.0)), true)
+		var when := Time.get_datetime_string_from_unix_time(L10nFmt.local_unix(float(f.get("saved_unix", 0.0))), true)
 		var text := tr("%s · saved %s · played %s") % [Homeward.planet_name(k), when, ProfileSlots.hours(float(f.get("time_played", 0.0)))]
 		if c["status"] == "tie":
 			text += "  " + tr("(another save claims this planet too)")
@@ -495,7 +501,7 @@ func _field(entry: LineEdit, back_to: Vector2i) -> void:
 	entry.custom_minimum_size = Vector2(0, 46)
 	entry.add_theme_font_size_override("font_size", 18)
 	entry.gui_input.connect(func(event: InputEvent) -> void:
-		if event.is_action_pressed("ui_cancel"):
+		if Settings.just_pressed(event, "ui_cancel"):
 			entry.accept_event()
 			_close_dialog()
 			_focus(back_to))
@@ -566,7 +572,7 @@ func _hold_page(held: bool) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or not event.is_action_pressed("ui_cancel"):
+	if not visible or not Settings.just_pressed(event, "ui_cancel"):
 		return
 	if _worlds and is_instance_valid(_worlds) and _worlds.visible:
 		return  # the world list handles its own cancel

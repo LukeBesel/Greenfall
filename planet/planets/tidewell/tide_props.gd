@@ -169,6 +169,44 @@ static func _g(env: Node, g: String) -> Node3D:
 
 # --- Ore barge --------------------------------------------------------------------------------------
 
+## Ore as it was tipped into a hopper: three soft cones that run into each other and out to the
+## coaming all round. (Three lumps stood in it before, with corners and straight shadows.)
+static func _ore_heap(tops: Array[Vector2], phase: float) -> Array:
+	const NX := 32
+	const NZ := 22
+	const HALF := Vector2(3.85, 2.65)
+	var points := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	var height := func(x: float, z: float) -> float:
+		var h: float = 0.0
+		for j: int in tops.size():
+			var peak: float = 1.05 + 0.3 * sin(phase * 2.0 + j * 2.4)
+			var d: float = (Vector2(x, z) - tops[j]).length()
+			h += pow(maxf(0.0, peak - sqrt(d * d + 0.12) * 0.52), 3.0)
+		h = pow(h, 1.0 / 3.0)
+		h += 0.05 * sin(x * 3.1 + phase) * sin(z * 3.7 + phase * 1.3) + 0.025 * sin(x * 7.3 + z * 5.9)
+		var rim: float = minf(HALF.x - absf(x), HALF.y - absf(z))
+		return lerpf(-0.12, h, smoothstep(0.0, 0.7, rim))
+	for row: int in NZ + 1:
+		for col: int in NX + 1:
+			var x: float = lerpf(-HALF.x, HALF.x, float(col) / NX)
+			var z: float = lerpf(-HALF.y, HALF.y, float(row) / NZ)
+			points.append(Vector3(x, height.call(x, z), z))
+			uvs.append(Vector2(x, z) * 0.5)
+			if row and col:
+				var d: int = points.size() - 1
+				var a: int = d - NX - 2
+				indices.append_array([a, a + 1, d, a, d, d - 1])
+	var normals := PackedVector3Array()
+	for q: Vector3 in points:
+		normals.append(Vector3(height.call(q.x - 0.1, q.z) - height.call(q.x + 0.1, q.z), 0.2, height.call(q.x, q.z - 0.1) - height.call(q.x, q.z + 0.1)).normalized())
+	var colors := PackedColorArray()
+	colors.resize(points.size())
+	colors.fill(Color.WHITE)
+	return [points, normals, colors, uvs, indices]
+
+
 ## The Ledger's half-sunk ore barge (about 52 x 12 m) at local p: settled by the stern with a roll,
 ## hoppers with slid hatch lids, a funnelled wheelhouse aft, a lattice conveyor boom, forecastle
 ## windlass and anchor chain, a lost container alongside. Restored: lit bridge and lamps, string
@@ -212,8 +250,10 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 		box(a, o, bs, Vector3(0, y + 0.45, hz), Vector3(8.6, 1.0, 6.2), m(env, "ledger"))
 		striped_edge(a, o, bs, Vector3(0, y + 0.97, hz), Vector3(8.7, 0.08, 6.3), 0.32, m(env, "hazard"))
 		box(a, o, bs, Vector3(0, y + 0.7, hz), Vector3(7.6, 0.4, 5.2), m(env, "dark"))
+		var tops: Array[Vector2] = []
 		for j: int in 3:
-			add_mesh(ruin, m(env, "ore"), env.call("_lumpy", j + k, 0.4, 2.2), Transform3D(bs * Basis.from_scale(Vector3(2.4, 0.9, 1.8)), o + bs * Vector3(-2.2 + j * 2.2, y + 0.9, hz + rng.randf_range(-1, 1))))
+			tops.append(Vector2(-2.2 + j * 2.2, rng.randf_range(-1, 1)))
+		ruin.add(m(env, "ore"), _ore_heap(tops, k * 1.7), Transform3D(bs, o + bs * Vector3(0, y + 0.9, hz)))
 		var lid_x: float = [0.0, 3.5, -2.0, 6.0][k]
 		var tilt: Vector3 = [Vector3(0, 0, 0), Vector3(0, 0, -9), Vector3(4, 8, 0), Vector3(0, 12, -24)][k]
 		var lid_y: float = y + 1.25 + absf(tilt.z) * 0.04
@@ -234,6 +274,12 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	var ax: Vector3 = (b1 - b0).normalized()
 	var side: Vector3 = ax.cross(Vector3.UP).normalized() * 0.8
 	var up: Vector3 = side.cross(ax).normalized() * 1.1
+	# The barge lists. Follow its rolled frame up the turret and along the truss.
+	if env is TideSite:
+		var rails := Basis(side.normalized(), up.normalized(), -ax)
+		var mid := b0.lerp(b1, 0.5) + up * 0.28
+		StreetDressing.view_panel(always, Transform3D(bs, o + bs * (tb + Vector3.UP * 0.85)), Vector3(3.5, 1.7, 3.5))
+		StreetDressing.view_panel(always, Transform3D(bs * rails, o + bs * mid), Vector3(2.0, 1.95, b0.distance_to(b1) + 0.9))
 	for c: Vector3 in [side, -side, up]:
 		pipe(a, o, bs, b0 + c, b1 + c * 0.7, 0.13, m(env, "ledger"), 8)
 	var nseg: int = 9
@@ -250,9 +296,18 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 		pipe(a, o, bs, p1 + side * s1, p1 - side * s1, 0.05, m(env, "ledger"), 6)
 	box(a, o, bs, b0.lerp(b1, 0.5) - up * 0.15, Vector3(1.3, 0.12, b0.distance_to(b1)), m(env, "dark"), Vector3(-rad_to_deg(asin(ax.y)), rad_to_deg(atan2(ax.x, ax.z)), 0))
 	pipe(a, o, bs, b1 + side * 0.8, b1 - side * 0.8, 0.45, m(env, "steel"), 14)
-	box(a, o, bs, b1 + ax * 0.6 + up * 0.2, Vector3(2.0, 1.6, 1.6), m(env, "ledger"), Vector3(0, rad_to_deg(atan2(ax.x, ax.z)), 0))
-	pipe(a, o, bs, tb + Vector3(1.2, 1.6, 0), b0.lerp(b1, 0.55) - up * 0.3, 0.16, m(env, "steel"), 10)  # luffing ram
-	pipe(a, o, bs, tb + Vector3(1.2, 1.6, 0), b0.lerp(b1, 0.28) - up * 0.3, 0.26, m(env, "ledger"), 10)
+	var head_pos := b1 + ax * 0.6 + up * 0.2
+	var turn := atan2(ax.x, ax.z)
+	box(a, o, bs, head_pos, Vector3(2.0, 1.6, 1.6), m(env, "ledger"), Vector3(0, rad_to_deg(turn), 0))
+	if env is TideSite:
+		StreetDressing.view_panel(always, Transform3D(bs * Basis(Vector3.UP, turn), o + bs * head_pos), Vector3(2.0, 1.6, 1.6))
+	var ram := tb + Vector3(1.2, 1.6, 0)
+	var ram_end := b0.lerp(b1, 0.55) - up * 0.3
+	pipe(a, o, bs, ram, ram_end, 0.16, m(env, "steel"), 10)
+	pipe(a, o, bs, ram, b0.lerp(b1, 0.28) - up * 0.3, 0.26, m(env, "ledger"), 10)
+	if env is TideSite:
+		var piston := Transform3D(bs * Basis.looking_at(ram_end - ram), o + bs * ram.lerp(ram_end, 0.5))
+		StreetDressing.view_panel(always, piston, Vector3(0.54, 0.54, ram.distance_to(ram_end)))
 	# Wheelhouse aft: two tiers, a window band, bridge wings, a funnel with the emblem, a mast.
 	var wz: float = -19.5
 	var wy: float = deck.call(wz)
@@ -364,6 +419,9 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 	box(fut, o, bs, Vector3(0, wy + 5.76, wz + 0.4), Vector3(11.32, 0.15, 5.32), m(env, "white"))
 	for sd: float in [-1.0, 1.0]:
 		box(fut, o, bs, Vector3(sd * W * 0.51, D + 0.32, -6.0), Vector3(0.05, 0.05, 36.0), m(env, "lamp_cool"), Vector3.ZERO, 0.01)
+	if env is TideSite:
+		(load("res://planet/sites/hub_landmarks_tidewell.gd") as GDScript).call("native_fit",
+				str((env as TideSite).hub.get("id", "")), Transform3D(bs, o + bs * Vector3(0, wy, fz)), a, ruin, grn, fut)
 	flush(env, a, "always")
 	flush(env, ruin, "ruin")
 	flush(env, grn, "green")
@@ -541,6 +599,9 @@ static func rig(env: Node, p: Vector3, yaw: float, number: int = 7) -> void:
 		box(fut, o, bs, Vector3(-1.0 + (k % 2) * 6.4, top + 5.3, 8.6 + (k / 2) * 0.1), Vector3(5.6, 0.08, 2.2), m(env, "solar"), Vector3(-8, 0, 0))
 	# Ruin: drifting debris under the legs, a toppled container on the deck.
 	container(ruin, o, bs, Vector3(-9.0, top + 1.0, 6.0), Vector3(6.0, 2.5, 2.4), m(env, "teal"), Vector3(0, 40, 86), 0.3)
+	if env is TideSite:
+		(load("res://planet/sites/hub_landmarks_tidewell.gd") as GDScript).call("native_fit",
+				str((env as TideSite).hub.get("id", "")), Transform3D(bs, o + bs * cc), a, ruin, grn, fut)
 	flush(env, a, "always")
 	flush(env, grn, "green")
 	flush(env, fut, "future")
@@ -654,7 +715,12 @@ static func shack(env: Node, a: KitMesh.Builder, grn: KitMesh.Builder, fut: KitM
 	var rl: float = (hz + 0.5) / cos(deg_to_rad(pitch))
 	var rise: float = tan(deg_to_rad(pitch)) * (hz + 0.5)
 	for sd: float in [-1.0, 1.0]:
-		box(a, o, bs, Vector3(0, size.y + 0.2 + rise * 0.5, sd * (hz + 0.5) * 0.5), Vector3(size.x + 0.9, 0.18, rl), m(env, "red"), Vector3(sd * pitch, 0, 0), 0.06)
+		var slope := Vector3(0, size.y + 0.2 + rise * 0.5, sd * (hz + 0.5) * 0.5)
+		box(a, o, bs, slope, Vector3(size.x + 0.9, 0.18, rl), m(env, "red"), Vector3(sd * pitch, 0, 0), 0.06)
+		# The walking box stops below the ridge and inside both eaves.
+		if env is TideSite and (env as TideSite).site_id == "hub_raft":
+			var roof := Transform3D(bs * Basis(Vector3.RIGHT, deg_to_rad(sd * pitch)), o + bs * slope)
+			StreetDressing.view_panel(_g(env, "always"), roof, Vector3(size.x + 1.0, 0.36, rl + 0.18))
 		for k: int in int(size.x / 0.6) + 1:
 			box(a, o, bs, Vector3(-hx - 0.3 + k * 0.6, size.y + 0.31 + rise * 0.5, sd * (hz + 0.5) * 0.5), Vector3(0.07, 0.08, rl), m(env, "red"), Vector3(sd * pitch, 0, 0), 0.02)
 		pipe(a, o, bs, Vector3(-hx - 0.4, size.y + 0.12, sd * (hz + 0.55)), Vector3(hx + 0.4, size.y + 0.12, sd * (hz + 0.55)), 0.08, m(env, "steel"), 8)
@@ -897,6 +963,9 @@ static func raft(env: Node) -> void:
 		tops.append(foot + Vector3(0, 6.9 if k == 0 else 5.9, 0))
 		pipe(fut, o, bs, foot, tops[k], 0.1, m(env, "white"), 12)
 	shade_sail(fut, o, bs, tops)
+	if env is TideSite:
+		(load("res://planet/sites/hub_landmarks_tidewell.gd") as GDScript).call("native_fit",
+				str((env as TideSite).hub.get("id", "")), Transform3D(bs, o + bs * cc), a, ruin, grn, fut)
 	flush(env, a, "always")
 	flush(env, ruin, "ruin")
 	flush(env, grn, "green")

@@ -25,6 +25,7 @@ const BIN_RADIUS: float = 2.2
 
 static var _model_vol: Dictionary = {}
 static var _hint_t: int = 0
+static var _buzz_t: int = -4000  # the heavy piece's buzz: it waits for a line, but it has none itself and holds none back
 ## [v3clear] When a scoop last met a piece too heavy to lift (ms; the objective card says so).
 static var heavy_at: int = 0
 
@@ -40,18 +41,19 @@ static func baler_unlocked() -> bool:
 ## A fitted press is always available. Switching to hand pressing restores
 ## the Perfect cue and pause without removing or rebuying the upgrade.
 const HAND_PRESS := "hand_press"
+const MANUAL_COLLECT := "manual_collect"  # Auto Collect switched off: scoop by hand
 
 
 static func auto_collect() -> bool:
-	return GameState.level_of("auto_collect") > 0 and not CradleMode.profile.get("manual_collect", false)
+	return GameState.level_of("auto_collect") > 0 and not CradleMode.profile.get(MANUAL_COLLECT, false)
 
 
 static func set_auto_collect(enabled: bool) -> bool:
 	if GameState.level_of("auto_collect") < 1 or auto_collect() == enabled:
 		return false
-	CradleMode.profile["manual_collect"] = not enabled
+	CradleMode.profile[MANUAL_COLLECT] = not enabled
 	if CradleMode.persist and not CradleMode.save_profile():
-		CradleMode.profile["manual_collect"] = enabled
+		CradleMode.profile[MANUAL_COLLECT] = enabled
 		return false
 	return true
 
@@ -212,9 +214,9 @@ static func heavy_hint(patch: Node3D, field: HexField, origin: Vector3, forward:
 	heavy_hex = stuck
 	heavy_at = Time.get_ticks_msec()  # [v3clear]
 	var now: int = Time.get_ticks_msec()
-	if now - _hint_t < 4000:
+	if now - maxi(_buzz_t, _hint_t) < 4000:
 		return
-	_hint_t = now
+	_buzz_t = now
 	heavy_at = now  # [v3clear]
 	# [v9d] No floating sentence: the piece's own label ("Needs Lift 2") and the card's hint say it once.
 	Audio.play("buzz", 0.8, -12.0)
@@ -269,11 +271,17 @@ const PRESS_SOON: float = 0.5
 const PRESS_LOOK_M: float = 6.0
 
 
+## A chest without a press timer has no press in progress.
+static func _pressing(patch: Node3D) -> bool:
+	var left: Variant = patch.get("_cubing")
+	return left != null and float(left) > 0.0
+
+
 static func press_ready(patch: Node3D, field: HexField) -> bool:
 	var comp: Compartment = patch.get("compartment")
 	if comp == null or comp.is_empty() or comp.pending > 0.0 or not baler_unlocked():
 		return false
-	if float(patch.get("_cubing")) > 0.0:
+	if _pressing(patch):
 		return false
 	var r: float = comp.ratio(float(patch.call("capacity")))
 	if r >= PRESS_AT:
@@ -294,12 +302,24 @@ static func liftable_near(field: HexField, at: Vector3, r: float) -> bool:
 	return false
 
 
+## When a line about the full chest last floated over Lumi (ms): "Nothing here fits" (press_hint) and
+## "Your chest is full" (Objectives._float_full). Both came up in the same frame, printed on each other:
+## each now waits until the other one has left the screen.
+static var press_line_at: int = -10000
+static var full_line_at: int = -10000
+
+
+static func line_showing(at: int) -> bool:
+	return Time.get_ticks_msec() - at < int(Vfx.LINE_S * 1000.0)
+
+
 ## The prompt for that state: shown (at most every few seconds) when the scoop finds nothing.
 static func press_hint(patch: Node3D, field: HexField) -> bool:
 	var now: int = Time.get_ticks_msec()
-	if now - _hint_t < 4000 or not press_ready(patch, field):
+	if now - _hint_t < 4000 or line_showing(full_line_at) or not press_ready(patch, field):
 		return false
 	_hint_t = now
+	press_line_at = now
 	Vfx.float_text(patch.global_position + patch.call("up") * 1.9, TranslationServer.translate("Nothing here fits. Press [%s] to make a bale.") % Settings.bale_prompt(), Color(0.85, 1.0, 0.7), 0.4, 0.8)
 	Audio.play("ding", 1.2, -12.0)
 	return true
@@ -369,7 +389,7 @@ static func _finish_dump(paid: float, full: float = 1.0) -> float:
 ## shows the payout at `at`. Returns cubes paid (0 if nothing happened).
 static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) -> float:
 	var comp: Compartment = patch.get("compartment")
-	if comp == null or comp.is_empty() or comp.pending > 0.0 or float(patch.get("_cubing")) > 0.0:
+	if comp == null or comp.is_empty() or comp.pending > 0.0 or _pressing(patch):
 		return 0.0
 	var vol: float = comp.fill
 	var contents: Dictionary = comp.take_all()

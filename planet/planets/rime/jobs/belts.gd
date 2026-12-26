@@ -66,8 +66,9 @@ var _ways: Array = [  # which way a point's arrow turns for 0 and for 1
 
 
 func plan() -> Array:
+	var home: RimeHubSite = base()
 	var at: Array = await find_pitch(float(step.get("room", 11.5)), 34.0, 95.0)
-	if at.is_empty():
+	if at.is_empty() and _same_base(home):
 		at = await find_pitch(9.0, 25.0, 110.0)
 	if at.is_empty():
 		return []
@@ -86,7 +87,8 @@ func lay_out() -> void:
 	_bend = Build.J1.distance_to(Build.LINES[0][1])
 	_read_state()
 	_place()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_dress()
 	_make_moving()
 	_fill_chute()

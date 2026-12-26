@@ -159,7 +159,7 @@ func update(crew: SphereCrew) -> void:
 		_job.start = bot.dir
 		_job.end = end
 		_job.radius = crew.surface.radius
-		_job.body = bot.body_radius
+		_job.body = _body_of(bot)
 		_job.look = maxf(1.5, bot.speed * 0.5)
 		# Include every circle that can touch the search box plus steering room.
 		var mid := bot.dir.slerp(end, 0.5).normalized()
@@ -213,10 +213,14 @@ func _find_pinned(crew: SphereCrew) -> bool:
 		from = way.pop_front()
 		search.end = from
 	search.rest = way
-	search.body = pinned.body_radius
+	search.body = _body_of(pinned)
 	search.look = 1.5
 	var mid := pinned.dir.slerp(search.end, 0.5).normalized()
 	search.circles = crew.swarm.obstacles_near(mid, pinned.dir.angle_to(search.end) * search.radius * 0.5 + WAY_OUT_WIDE_M + 20.0).duplicate(true)
+	# The trash heaps it steers round, too, but not one its way ends in.
+	for heap: Array in crew.swarm.heaps:
+		if search.end.distance_to(heap[0]) * search.radius > float(heap[1]) + search.body:
+			search.circles.append(heap)
 	_job = search
 	_owner = pinned.get_instance_id()
 	_task = WorkerThreadPool.add_task(_job.run, false, "Way out")
@@ -227,6 +231,9 @@ func _find_pinned(crew: SphereCrew) -> bool:
 func _same_way(bot: SphereBot) -> bool:
 	var to: Vector3 = _job.end if _job.rest.is_empty() else _job.rest[-1]
 	return _destination(bot) == to
+
+
+const ONWARD_M := 0.5  # guide() steers this far along the line
 
 
 ## On the way out the walls no longer push it (the plan keeps clear of them), it drives slowly and it
@@ -257,9 +264,28 @@ static func guide(unit: Dictionary, bot: SphereBot, dt: float) -> void:
 			best = p
 			unit["way_at"] = k
 	off = sqrt(off) * bot.surface.radius
-	if off > 0.02 and off < 3.0:
+	if off > 0.02 and off < 3.0 and bot.held_t < 0.3:  # not into the thing that holds it
+		# Back to the line a little further on: straight back to it, a robot cutting a tight bend round a
+		# heap was drawn out as fast as it drove in, and stood there.
+		var on: int = unit["way_at"]
+		var ahead := ONWARD_M / bot.surface.radius
+		while on < line.size() - 1 and ahead > 0.0:
+			var leg: Vector3 = (line[on + 1] as Vector3) - best
+			best += leg.limit_length(ahead)
+			ahead -= leg.length()
+			on += 1
+		off = best.distance_to(bot.dir) * bot.surface.radius
 		bot.dir = bot.dir.lerp(best, minf(1.0, bot.speed * dt / off)).normalized()
 		bot.heading = SphereMath.tangent_dir(bot.heading, bot.dir)
+
+
+## Its new speed after an upgrade. On the way out it still takes the bends carefully and has the new
+## speed afterwards: leave() used to put the old one back.
+static func cruise(unit: Dictionary, bot: SphereBot, speed: float) -> void:
+	if unit.has("way_speed"):
+		unit["way_speed"] = speed
+		speed = minf(speed, CAREFUL_M_S)
+	bot.speed = speed
 
 
 static func leave(unit: Dictionary, bot: SphereBot) -> void:
@@ -269,6 +295,11 @@ static func leave(unit: Dictionary, bot: SphereBot) -> void:
 	unit.erase("way_out")
 	unit.erase("way_line")
 	unit.erase("way_at")
+
+
+## Half the width of the robot as drawn, and a hand's breadth.
+static func _body_of(bot: SphereBot) -> float:
+	return bot.body_radius if bot.hull.is_empty() else maxf(bot.body_radius, float(bot.hull[0]) + 0.1)
 
 
 func _bridge(crew: SphereCrew, bot: SphereBot) -> bool:
@@ -285,7 +316,7 @@ func _bridge(crew: SphereCrew, bot: SphereBot) -> bool:
 
 
 func _safe(crew: SphereCrew, bot: SphereBot) -> bool:
-	if bot.dir.angle_to(_job.start) * _job.radius > 0.75 or bot.body_radius != _job.body or _bridge(crew, bot):
+	if bot.dir.angle_to(_job.start) * _job.radius > 0.75 or _body_of(bot) != _job.body or _bridge(crew, bot):
 		return false
 	var hint := crew.grid.cell_at(bot.dir)
 	var prev := bot.dir

@@ -15,6 +15,7 @@ var sm: SiteManager
 var sled: HoverSled
 var hop: HubHop
 var arriving_from_orbit := false
+var flown_in: bool = false  # this world began with a flight: the pad's title says it all (WorldBanner)
 
 
 static func attach(p_so: SliceOrbit) -> OrbitSites:
@@ -63,11 +64,19 @@ func _setup() -> void:
 	_wire_survey.call_deferred()
 	_build_stations()
 	_build_litter()
+	BuildBudget.lap("sites: litter")
 	_build_hinterland()  # [v3city]
 	_build_outskirts()  # [planet-hooks]
+	BuildBudget.lap("sites: outskirts")
 	_build_water()
 	Bellford.attach(so)  # [bellford] the Wend's banks and bridge (a globe with the river only)
 	VisionTvs.attach(so)  # [visions] the rare old TVs that show the planet's past
+	Races.attach(so)  # races for fun, on foot, by sled and by boat (planet/races/)
+	YardGames.attach(so)  # small games to replay, each with something to unlock (planet/games/)
+	if DevHooks.has("race"):  # dev: drives one race (tools/race_play.gd)
+		so.w.add_child((load("res://tools/race_play.gd") as GDScript).new())
+	if DevHooks.has("race-bake"):  # dev: lays the races' courses out (tools/race_bake.gd)
+		so.w.add_child((load("res://tools/race_bake.gd") as GDScript).new())
 	if DevHooks.has("base-tour"):  # dev: every base side by side (tools/base_tour.gd)
 		DevHooks.tool("base_tour").run.call_deferred(self)
 	if DevHooks.has("fh-tour"):  # [first-hour] dev: the first hour's looks from one load (tools/first_hour_tour.gd)
@@ -100,6 +109,8 @@ func _setup() -> void:
 		(load("res://tools/explore.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("save-storm"):  # [g4] dev: no save may drop live state (tools/save_storm.gd)
 		(load("res://tools/save_storm.gd") as GDScript).call("run_dev", so)
+	if DevHooks.has("save-anywhere"):  # dev: a save at any moment gives everything back (tools/save_anywhere/)
+		(load("res://tools/save_anywhere/save_anywhere.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-pad"):  # [g4pad] dev: the opening on a controller alone (tools/walk_pad.gd)
 		(load("res://tools/walk_pad.gd") as GDScript).call("run_dev", so)
 	if DevHooks.has("walk-travel"):  # [v9c] dev: the travel steps played with real input (tools/walk_travel.gd)
@@ -162,6 +173,10 @@ func _setup() -> void:
 		DevHooks.tool("fx_burst").run_dev(so)
 	if DevHooks.has("fx-outline-probe"):  # [fx] dev: where the goal hex's outline is drawn (tools/fx_burst.gd)
 		DevHooks.tool("fx_burst").run_outline_probe(so)
+	if DevHooks.has("walk-dance"):  # [dance] dev: Lumi dances when left alone, a key ends it (tools/walk_dance.gd)
+		DevHooks.tool("walk_dance").run_dev(so)
+	if DevHooks.has("dance-film"):  # [dance] rendered: his dances from the play camera
+		DevHooks.tool("walk_dance").run_film(so)
 	if DevHooks.has("fx-walk"):  # [fx] dev: the clean trail and the hex's wipe with real keys (tools/fx_burst.gd)
 		DevHooks.tool("fx_burst").run_walk(so)
 	if DevHooks.has("art-guard"):  # [artguard] dev: what new art can break (tools/art_guard.gd, tools/art_guard.sh)
@@ -173,13 +188,17 @@ func _setup() -> void:
 	if DevHooks.has("planet-smoke"):  # [v7planet] dev: any planet boots, walks, hops, wakes, saves (planet/sites/planet_smoke.gd)
 		PlanetSmoke.run_dev(so)
 	if prepare_arrival():
+		flown_in = true
 		_arrive.call_deferred()
 	if DevHooks.has("orbit-home"):  # dev: --orbit-home, the Homeward launch (drive Mk VII + last seed given)
 		Homeward.state()["drive"] = maxi(Homeward.drive(), 7)
 		GameState.flags["home_last_seed"] = true
 		get_tree().create_timer(2.0).timeout.connect(func() -> void: HomewardDirector.launch_home(so.w))
 	if DevHooks.has("orbit-planet-hop"):  # dev: --orbit-planet-hop=K, the interplanet rocket to planet K
-		get_tree().create_timer(2.0).timeout.connect(func() -> void: launch_planet(Homeward.PLANET_BASE - int(DevHooks.get_f("orbit-planet-hop", 1.0))))
+		get_tree().create_timer(2.0).timeout.connect(func() -> void:
+			await Loader.wait_done()  # a slow build outlasts the two seconds
+			await get_tree().create_timer(2.0).timeout
+			launch_planet(Homeward.PLANET_BASE - int(DevHooks.get_f("orbit-planet-hop", 1.0))))
 
 
 ## The destination must own the ship before the first possible checkpoint,
@@ -237,7 +256,7 @@ func _wire_survey() -> void:
 	picker.name = "RocketPicker"
 	so.w.add_child(picker)
 	picker.entries_fn = _picker_destinations
-	picker.blocker_fn = func() -> String: return tr("The rocket is in flight.") if hop.flying or bool(so.w.get("launching")) else ""
+	picker.blocker_fn = func() -> String: return tr("The rocket is in flight.") if hop.flying or so.w.get("launching") == true else ""
 	picker.planets_open = func() -> bool: return Homeward.system_open()
 	picker.open_planets = _open_planets
 	picker.home_ready = func() -> bool: return HomewardDirector.home_ready(so.w)
@@ -606,7 +625,7 @@ func _step_out_of_ship(ship: ShipModel, pad: Transform3D) -> void:
 	var box: bool = absf(local.x) < 1.3 and local.z > -3.2 and local.z < 3.2  # in the hull's own footprint
 	if not inside and not box:
 		return
-	var step: Vector3 = pad * Vector3(4.5, 0, 3.0)
+	var step: Vector3 = pad * hop._free_side(pad, so.cam, so.globe.terrain)
 	var north: Vector3 = -SphereGrid.frame(step.normalized()).z
 	lumi.place_on_sphere(so.globe.terrain.ground(step.normalized()), north)
 	print("[rocket] Lumi stood in the parked rocket: put beside it")
@@ -671,6 +690,7 @@ func _process(delta: float) -> void:
 func _begin_launch() -> bool:
 	if grounded():
 		return false
+	SaveManager._fail_quiet_until = 0  # a refused launch always says why
 	if not SaveManager.save_game() and CradleMode.persist:
 		return false
 	so.w.set("launching", true)
@@ -693,7 +713,7 @@ func launch_planet(target: int) -> bool:
 	var k: int = Homeward.PLANET_BASE - target
 	if k < 0 or k >= Homeward.planets().size() or k == Homeward.current_planet():
 		return false
-	if sm == null or hop.flying or bool(so.w.get("launching")) or not Homeward.first_launch_allowed(k):
+	if sm == null or hop.flying or so.w.get("launching") == true or not Homeward.first_launch_allowed(k):
 		return false
 	EndingWatch.leaving()  # before the pad save: nothing is written once the rocket is off
 	if not _begin_launch():
@@ -723,7 +743,7 @@ func launch_planet(target: int) -> bool:
 ## Prepare free play under the veil as the ship leaves the planet. No landing
 ## thud, controller rumble or climb-out should play over the ascent to the Cradle.
 func launch_home() -> bool:
-	if sm == null or hop.flying or Homecoming.playing or bool(so.w.get("launching")):
+	if sm == null or hop.flying or Homecoming.playing or so.w.get("launching") == true:
 		return false
 	# Preserve the manual last seed if the player quits during takeoff.
 	if not _begin_launch():
@@ -745,7 +765,7 @@ func launch_home() -> bool:
 func _arrive() -> void:
 	# OrbitSites attaches before the saved position, drive and camera
 	# are restored. Resolve those first, including a return to Verdance.
-	if bool(so.w.get("building")):
+	if so.w.get("building") == true:
 		await so.w.built
 	arriving_from_orbit = true
 	var ok: bool = await hop.arrive_with(sm, so.w.get("patch"), so.cam, so.globe.terrain, 0)
@@ -1014,7 +1034,7 @@ static func _pay_fare(fare: float) -> float:
 
 ## Rocket hop to hub i from the nearest one.
 func hop_to(i: int, passenger: Dictionary = {}) -> bool:
-	if sm == null or hop.flying or bool(so.w.get("launching")) or grounded():
+	if sm == null or hop.flying or so.w.get("launching") == true or grounded():
 		return false
 	var from_i: int = sm.nearest if sm.nearest >= 0 else 0
 	var to_i: int = clampi(i, 0, sm.sites.size() - 1)
@@ -1128,7 +1148,7 @@ func unstrand() -> bool:
 	if n <= 0:
 		return false
 	if sled != null and HoverSled.owned_tier() > 0:
-		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * HoverSled.RIDE_LIFT)
+		sled.global_transform = Transform3D(patch.global_basis, patch.global_position - patch.up() * patch.sphere_motor.ride_height)  # he is on foot here
 		print("[unstrand] Lumi on %d cells of land cut off by water: the sled is parked under him (%d us)" % [n, unstrand_us])
 	else:
 		var p: SitePrefab = sm.prefab(0)

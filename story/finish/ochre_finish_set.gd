@@ -5,26 +5,28 @@ extends SubViewportContainer
 ## the game world, so the film cannot change it; free the node and everything is gone.
 ##
 ## What stands on it, all from Ochre's own kit:
-##   the pit            OchrePit (planet/planets/ochre/pit.gd) with the planet's terrain material;
+##   the pit            OchrePit (planet/planets/ochre/pit.gd) with a rock and ground of the film's own;
 ##   Spring Terraces    OchreSites "oasis" on a levelled pad on the rim, its gate turned to the pit;
 ##   the stream         a channel cut from the spring pool down the nine benches, across the wide
 ##                      bench and down to the pond on the pit floor, and the water that runs in it;
+##   the benches' pools long shallow basins on every bench, filled from the stream outward, with
+##                      small falls between them;
 ##   the wide bench     Bench Cut's wind pump beside the stream, Mirror Field's mirrors behind it;
-##   Lumi and Juno      the game's own models, standing by the pool.
+##   everything living, the machines and Sam's lamp line: story/finish/ochre_finish_life.gd.
 ## The numbers are in data/planets/ochre/finish_shots.json ("place"). The terrain is sampled on a
 ## worker thread; `built` turns true when the set can be shown.
 ##
 ## The director moves the film with: frame(t, dt) once a drawn frame, the `amounts` (damp, pool,
-## front, green_front, terraces, green, pond, pump, glint), and place_camera(). All lengths along the stream
+## front, green_front, pools, terraces, pond, pump, glint, wave, dust), and place_camera(). All lengths along the stream
 ## are metres from the pool's edge; `marks` names the places (crest, bench_top, bench_foot, pond).
 
-const TERRAIN := preload("res://planet/planets/ochre/ochre_terrain.gdshader")
-const WATER := preload("res://planet/planets/ochre/ochre_water.gdshader")
+const GROUND := preload("res://story/finish/ochre_finish_ground.gdshader")
+const WATER := preload("res://story/finish/ochre_finish_water.gdshader")
 const SKY := preload("res://planet/planets/ochre/ochre_sky.gdshader")
 const STREAM := preload("res://story/finish/ochre_finish_stream.gdshader")
-const VERGE := preload("res://story/finish/ochre_finish_verge.gdshader")
 const WET := preload("res://story/finish/ochre_finish_wet.gdshader")
 const GLINT := preload("res://story/finish/ochre_finish_glint.gdshader")
+const BASIN: float = 0.6  # how deep the benches' pools are dug, metres
 const SPRAY := preload("res://story/finish/ochre_finish_spray.gdshader")
 ## The gap in the terrace walls the water leaves by (OchreSites.TERRACE_PATHS, fortieths of a turn).
 const GATE_LANE: int = 12
@@ -41,7 +43,7 @@ var anchors: Dictionary = {}
 var marks: Dictionary = {}
 var length: float = 0.0
 ## What the director sets each frame (0..1 unless noted).
-var amounts: Dictionary = {"damp": 0.0, "pool": 0.0, "front": 0.0, "green_front": 0.0, "terraces": 0.0, "green": 0.0, "pond": 0.0, "pond_clear": -1.0, "pump": 0.0, "glint": 0.0, "wide": 1.0}
+var amounts: Dictionary = {"damp": 0.0, "pool": 0.0, "front": 0.0, "green_front": 0.0, "pools": -100.0, "terraces": 0.0, "pond": 0.0, "pond_clear": -1.0, "pump": 0.0, "glint": 0.0, "wave": -1.0, "dust": 0.0, "wide": 1.0}
 
 var _th0: float = 1.9
 var _sq0: float = 1.0
@@ -66,12 +68,18 @@ var _ch_depth: float = 0.3
 var _ch_fill: float = 0.18
 var _meander: float = 2.4
 var _task: int = -1
+var _offs := PackedFloat32Array()
+var _rows: Array = []
+var _leaving: bool = false  # the film is going: the sampling stops at once
+var _steps: Array[Callable] = []  # what is still to be built, one a frame
 var _made: Dictionary = {}
 var _t: float = 0.0
 
 var _terrain_mat: ShaderMaterial
 var _stream_mat: ShaderMaterial
-var _verge_mat: ShaderMaterial
+var _rill_mat: ShaderMaterial
+var _pools_mat: ShaderMaterial
+var _waters: Array[ShaderMaterial] = []
 var _wet_mat: ShaderMaterial
 var _glint_mat: ShaderMaterial
 var _spray_mat: ShaderMaterial
@@ -85,7 +93,15 @@ var _pond_mat: ShaderMaterial
 var _pond_y: float = 0.0
 var _pump: HubLandmarkNode
 var _pump_angle: float = 0.0
-var _plants: Array = []  # [MultiMesh, Array of [Transform3D, metres]]
+var _pump_old: Node3D
+var _mirrors_old: Node3D
+var life: OchreFinishLife
+var _env: Environment
+var _sky_mat: ShaderMaterial
+var _sun: DirectionalLight3D
+var _sun_b: DirectionalLight3D
+var _look_key: String = ""
+var _found: bool = false  # the pit as it was found (before) or as it is now
 var _site: Node3D
 var _rings := PackedFloat32Array()  # the ground mesh's rings (pit radius), inside out
 
@@ -96,8 +112,11 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vp = SubViewport.new()
 	vp.world_3d = World3D.new()
-	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	vp.msaa_3d = Viewport.MSAA_2X
+	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED  # until it is built: drawn unseen, every step of the building was a slow frame
+	# No antialiasing of its own kind: in play every pipeline would be made again (story/space_stage.gd).
+	if Settings.quality >= Settings.Quality.HIGH:
+		vp.scaling_3d_scale = 1.4
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if RenderingServer.get_current_rendering_method() != "gl_compatibility" else Viewport.SCREEN_SPACE_AA_DISABLED
 	vp.handle_input_locally = false
 	vp.gui_disable_input = true
 	add_child(vp)
@@ -105,9 +124,13 @@ func _ready() -> void:
 	_light()
 	cam = Camera3D.new()
 	cam.near = 0.2
-	cam.far = 4000.0
+	cam.far = 9000.0
 	vp.add_child(cam)
 	cam.current = true
+	life = OchreFinishLife.new()
+	life.name = "Life"
+	life.set_ = self
+	vp.add_child(life)
 	_task = WorkerThreadPool.add_task(_sample_ground, true, "Ochre finish set")
 
 
@@ -115,7 +138,12 @@ func _process(_delta: float) -> void:
 	if _task >= 0 and WorkerThreadPool.is_task_completed(_task):
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
-		_dress()
+		_plan_steps()
+	elif not _steps.is_empty():
+		(_steps.pop_front() as Callable).call()
+		if not _steps.is_empty():
+			return
+		vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		built = true
 		print("[ochre-finish] set built: stream %.0f m (crest %.0f, bench %.0f-%.0f, pond %.0f)" % [length,
 			float(marks.get("crest", 0.0)), float(marks.get("bench_top", 0.0)), float(marks.get("bench_foot", 0.0)), float(marks.get("pond", 0.0))])
@@ -123,6 +151,7 @@ func _process(_delta: float) -> void:
 
 func _exit_tree() -> void:
 	# A task left unwaited holds this script past the end of the game (see StorySfx.finish_pending).
+	_leaving = true
 	if _task >= 0:
 		WorkerThreadPool.wait_for_task_completion(_task)
 		_task = -1
@@ -136,6 +165,7 @@ func _p(key: String, fallback: float) -> float:
 
 func _layout() -> void:
 	pit = OchrePit.new(int(_p("pit_seed", 7.0)))
+	pit.n5.frequency = 0.0  # every bench lies level, so water can lie on it
 	_th0 = _p("angle", 1.9)
 	_sq0 = OchrePit.squash(_th0)
 	_site_rho = OchrePit.RIM_RHO + _p("site_out", 62.0)
@@ -176,8 +206,20 @@ func _layout() -> void:
 	_rings = PackedFloat32Array()
 	var far: float = _p("far", 1500.0)
 	for r: float in pit.rings():
-		if r <= far:
+		if r <= minf(far, OchrePit.R_OUT - 1.0):
 			_rings.append(r)
+	# More rings on the walls (the beds' ledges) and on out to the horizon.
+	for k: int in OchrePit.N_UP:
+		for u: float in [0.06, 0.21, 0.4, 0.6, 0.79, 0.94]:
+			_rings.append(OchrePit.FIELD_OUT + OchrePit.STEP_P * k + OchrePit.WALL_W * u)
+	for u: float in [0.06, 0.21, 0.4, 0.6, 0.79, 0.94]:
+		_rings.append(OchrePit.FLOOR_R + 3.5 * u)
+		_rings.append(OchrePit.FIELD_IN - 3.5 + 3.5 * u)
+	var out_r: float = OchrePit.R_OUT
+	while out_r < far:
+		_rings.append(out_r)
+		out_r *= 1.09
+	_rings.sort()
 	var ring_pts: Array[Vector3] = []
 	for r: float in _rings:
 		ring_pts.append(_water_point(r))
@@ -207,6 +249,10 @@ func _layout() -> void:
 	anchors["spring"] = Transform3D(_frame_b, site_at)
 	anchors["crest"] = Transform3D(_frame_b, Vector3(_crest.x, _pad_y, _crest.y))
 	anchors["pit"] = Transform3D(_frame_b, Vector3(OchrePit.CENTER.x, 0.0, OchrePit.CENTER.y))
+	# Across the pit from the spring, on the rim.
+	var lo_rho: float = OchrePit.RIM_RHO + _p("lookout_out", 5.0)
+	var lo_at: Vector2 = pit.world_at(_th0 + PI, lo_rho)
+	anchors["lookout"] = Transform3D(_frame_b, Vector3(lo_at.x, float(pit.sample(_th0 + PI, lo_rho)[0]), lo_at.y))
 	anchors["pond"] = Transform3D(_frame_b, Vector3(OchrePit.CENTER.x, OchrePit.FLOOR_Y, OchrePit.CENTER.y))
 	for k: String in (cfg.get("anchors", {}) as Dictionary).keys():
 		if not k.begins_with("_"):
@@ -285,12 +331,33 @@ func ground(th: float, rho: float) -> Array:
 	var s: Array = pit.sample(th, rho)
 	var w: Vector2 = pit.world_at(th, rho)
 	var y: float = _padded(float(s[0]), w, rho)
+	if rho > OchrePit.FIELD_OUT and rho < OchrePit.RIM_RHO:
+		y = _worked(y, th, rho, s)
 	var lat: float = 999.0
 	if rho <= _rho_a + 2.0 and rho >= _rho_b:
 		lat = angle_difference(path_th(rho), th) * rho * OchrePit.squash(th)
 		if absf(lat) < _ch_out:
 			y = minf(y, lerpf(_bed(rho) - _carve(w.distance_to(_site_c)), y, smoothstep(_ch_in, _ch_out, absf(lat))))
 	return [y, s[1], s[2], s[3], s[4] if rho < OchrePit.RIM_RHO + 2.0 else 0.0, lat]
+
+
+## The benches as the film needs them: a shallow basin along each, and beds that stand out of the walls.
+func _worked(y: float, th: float, rho: float, s: Array) -> float:
+	var k: int = int((rho - OchrePit.FIELD_OUT) / OchrePit.STEP_P)
+	if float(s[2]) > 0.5:
+		var top: float = OchrePit.STEP_H * (k + 1)
+		var a: float = s[3]
+		var m: float = (1.0 - smoothstep(1.3, 2.0, absf(y - top)))
+		y = lerpf(y, minf(y, top + 0.02), m * (1.0 - smoothstep(0.3, 0.5, a)))  # no berm: the pools stand level with the crest
+		m *= smoothstep(0.07, 0.16, a) * (1.0 - smoothstep(0.76, 0.86, a))
+		return lerpf(y, top - BASIN, m)
+	var w: Vector2 = pit.world_at(th, rho)  # by place, not by angle: there is no seam where the circle closes
+	var lift: float = y + _nz.get_noise_2d(w.x * 0.35, w.y * 0.35) * 1.6
+	var bed: float = 2.3
+	var f: float = fposmod(lift / bed, 1.0)
+	var ledge: float = (smoothstep(0.25, 0.85, f) - f) * bed
+	var e: float = float(s[3])
+	return y + ledge * 0.75 * smoothstep(0.0, 0.15, e) * smoothstep(1.0, 0.85, e) + _nz.get_noise_3d(w.x * 2.2, y * 1.5, w.y * 2.2) * 0.5
 
 
 ## Height at a point given in an anchor's own metres (x right of the stream, z up the slope).
@@ -319,54 +386,66 @@ func _spokes() -> PackedFloat32Array:
 	return out
 
 
+## One spoke of the ground, from the pit's middle out to the horizon.
+func _sample_row(j: int) -> void:
+	if _leaving:
+		return
+	var th: float = _th0 + _offs[j]
+	var sq: float = OchrePit.squash(th)
+	var nr: int = _rings.size()
+	var last: bool = j == _offs.size() - 1
+	var v := PackedVector3Array()
+	var c := PackedColorArray()
+	var uv := PackedVector2Array()
+	var uv2 := PackedVector2Array()
+	var idx := PackedInt32Array()
+	var lv_div: float = float(OchrePit.LEVELS - 1)
+	var ab: Vector2 = _crest - _site_c
+	for i: int in nr:
+		var rho: float = _rings[i]
+		var g: Array = ground(th, rho)
+		var w: Vector2 = pit.world_at(th, rho)
+		v.append(Vector3(w.x, g[0], w.y))
+		c.append(Color(float(g[1]) / lv_div, g[2], g[3], g[4]))
+		uv.append(Vector2(th * rho * sq, rho))
+		var away: float = absf(float(g[5]))
+		if away > 900.0:
+			away = absf(_offs[j]) * rho * sq
+		if rho > OchrePit.RIM_RHO + 1.0:  # on the plateau: from the channel, or from the base's own ground
+			away = w.distance_to(_site_c + ab * clampf((w - _site_c).dot(ab) / ab.length_squared(), 0.0, 1.0))
+		uv2.append(Vector2(away, metres_at(minf(rho, _rho_a))))
+		if not last and i < nr - 1:
+			var a: int = j * nr + i
+			idx.append_array(PackedInt32Array([a, a + 1, a + nr, a + nr, a + 1, a + nr + 1]))
+	_rows[j] = [v, c, uv, uv2, idx]
+
+
 func _sample_ground() -> void:
 	var t0: int = Time.get_ticks_msec()
-	var offs: PackedFloat32Array = _spokes()
-	var rs: PackedFloat32Array = _rings
-	var nr: int = rs.size()
-	var ns: int = offs.size()
-	var lv_div: float = float(OchrePit.LEVELS - 1)
+	_offs = _spokes()
+	var nr: int = _rings.size()
+	var ns: int = _offs.size()
+	# A row of ground is worked out by itself, so every core can take some of them.
+	_rows.resize(ns)
+	var crew: int = WorkerThreadPool.add_group_task(_sample_row, ns, -1, true, "Ochre finish ground")
+	WorkerThreadPool.wait_for_group_task_completion(crew)
+	if _leaving:
+		return
+	var arr: Array = []
+	arr.resize(Mesh.ARRAY_MAX)
+	var parts: Array = [PackedVector3Array(), PackedColorArray(), PackedVector2Array(), PackedVector2Array(), PackedInt32Array()]
+	for row: Array in _rows:
+		for k: int in parts.size():
+			parts[k].append_array(row[k])
+	_rows.clear()
+	arr[Mesh.ARRAY_VERTEX] = parts[0]
+	arr[Mesh.ARRAY_COLOR] = parts[1]
+	arr[Mesh.ARRAY_TEX_UV] = parts[2]
+	arr[Mesh.ARRAY_TEX_UV2] = parts[3]
+	arr[Mesh.ARRAY_INDEX] = parts[4]
 	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var vs := SurfaceTool.new()
-	vs.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var verge_w: float = _p("verge_width", 13.0)
-	var v_idx := PackedInt32Array()
-	v_idx.resize(ns * nr)
-	v_idx.fill(-1)
-	var v_n: int = 0
-	var pos := PackedVector3Array()
-	pos.resize(ns * nr)
-	var site_edge: float = _site_rho - 33.0 / _sq0
-	for j: int in ns:
-		var th: float = _th0 + offs[j]
-		var sq: float = OchrePit.squash(th)
-		for i: int in nr:
-			var rho: float = rs[i]
-			var g: Array = ground(th, rho)
-			var w: Vector2 = pit.world_at(th, rho)
-			var p := Vector3(w.x, g[0], w.y)
-			pos[j * nr + i] = p
-			st.set_color(Color(float(g[1]) / lv_div, g[2], g[3], g[4]))
-			st.set_uv(Vector2(th * rho * sq, rho))
-			st.add_vertex(p)
-			if absf(float(g[5])) < verge_w and rho < site_edge and rho > _rho_b:
-				v_idx[j * nr + i] = v_n
-				v_n += 1
-				vs.set_color(Color(g[2], 0.0, 0.0, 1.0))
-				vs.set_uv(Vector2(float(g[5]), metres_at(rho)))
-				vs.add_vertex(p)
-	for j: int in ns - 1:
-		for i: int in nr - 1:
-			var a: int = j * nr + i
-			var b: int = (j + 1) * nr + i
-			for idx: int in [a, a + 1, b, b, a + 1, b + 1]:
-				st.add_index(idx)
-			if v_idx[a] >= 0 and v_idx[a + 1] >= 0 and v_idx[b] >= 0 and v_idx[b + 1] >= 0:
-				for idx: int in [a, a + 1, b, b, a + 1, b + 1]:
-					vs.add_index(v_idx[idx])
+	st.create_from_arrays(arr, Mesh.PRIMITIVE_TRIANGLES)
 	st.generate_normals()
-	vs.generate_normals()
 	# The water: a ribbon in the channel. COLOR: steepness, and the ribbon's sideways direction.
 	var ws := SurfaceTool.new()
 	ws.begin(Mesh.PRIMITIVE_TRIANGLES)
@@ -405,27 +484,133 @@ func _sample_ground() -> void:
 	for i: int in n - 1:
 		for idx: int in [i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3]:
 			ws.add_index(idx)
-	# Plants along the banks, on level ground only: [kind, transform, metres].
+	var t1: int = Time.get_ticks_msec()
+	life.plan()
+	var t2: int = Time.get_ticks_msec()
+	_made = {"terrain": st.commit_to_arrays(), "water": ws.commit_to_arrays(), "pools": _sample_pools(), "rills": _sample_rills(), "mesas": _sample_mesas(), "feet": feet,
+		"ms": Time.get_ticks_msec() - t0, "part": "ground %d, life %d" % [t1 - t0, t2 - t1], "verts": ns * nr}
+
+
+## Table mountains on the plain, so the horizon has a shape. Same rock as the pit.
+func _sample_mesas() -> Array:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rng := RandomNumberGenerator.new()
-	rng.seed = int(_p("pit_seed", 7.0)) * 31 + 5
-	var plants: Array = []
-	var m: float = float(marks["crest"]) + 3.0
-	var gap: float = _p("plant_gap", 2.6)
-	while m < float(marks["pond"]) - 2.0:
-		m += gap * rng.randf_range(0.6, 1.5)
-		var f: float = clampf(m / maxf(length, 1.0), 0.0, 1.0)
-		var at: Vector3 = point_at(m)
-		var off: float = rng.randf_range(2.6, 6.5) * (1.0 if rng.randf() < 0.5 else -1.0)
-		var xz := Vector2(at.x, at.z) + _right * off
-		var pc: Vector2 = pit.polar_of(xz.x, xz.y)
-		var g: Array = ground(pc.x, pc.y)
-		if float(g[2]) < 0.5 or float(g[3]) < 0.22 or float(g[3]) > 0.8:
-			continue  # walls, crests and wall feet stay rock
-		var kind: int = 3 if (f > 0.5 and rng.randf() < 0.22) else rng.randi_range(0, 2)
-		var sc: float = rng.randf_range(0.8, 1.35) * (0.85 if kind == 3 else 1.0)
-		plants.append([kind, Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3.ONE * sc), Vector3(xz.x, float(g[0]) - 0.04, xz.y)), m + absf(off) * 1.5])
-	_made = {"terrain": st.commit_to_arrays(), "verge": vs.commit_to_arrays() if v_n > 0 else [], "water": ws.commit_to_arrays(), "plants": plants, "feet": feet,
-		"ms": Time.get_ticks_msec() - t0, "verts": ns * nr}
+	rng.seed = int(_p("pit_seed", 7.0)) + 60
+	var at: int = 0
+	for k: int in int(_p("mesas", 16.0)):
+		var side: float = lerpf(-1.05, 1.05, (k + rng.randf()) / _p("mesas", 16.0))
+		var far_m: float = rng.randf_range(1900.0, 4700.0)
+		var dir2: Vector2 = Vector2(-_in.x, -_in.y).rotated(side)
+		var c: Vector2 = OchrePit.CENTER + dir2 * far_m
+		var r: float = rng.randf_range(90.0, 330.0)
+		var h: float = rng.randf_range(60.0, 170.0)
+		var base: float = OchrePit.RIM_Y - 6.0
+		var n: int = 28
+		var prof: Array = [[1.75, 0.0], [1.35, 0.24], [1.1, 0.46], [1.03, 0.5], [1.0, 0.72], [0.95, 0.76], [0.93, 1.0], [0.85, 1.03], [0.0, 1.05]]
+		for ring: Array in prof:
+			for i: int in n + 1:
+				var a: float = TAU * (i % n) / n
+				var wob: float = 1.0 + 0.3 * _nz.get_noise_2d(cos(a) * 34.0 + k * 90.0, sin(a) * 34.0) + 0.1 * _nz.get_noise_2d(cos(a) * 160.0 + k * 90.0, sin(a) * 160.0)
+				var q: Vector2 = c + Vector2(cos(a), sin(a) * 0.7) * r * float(ring[0]) * wob
+				st.set_color(Color(1.0, 0.0, 0.5, 0.0))
+				st.set_uv(Vector2(TAU * i / n * r, 5000.0))
+				st.set_uv2(Vector2(9999.0, 0.0))
+				st.add_vertex(Vector3(q.x, base + h * float(ring[1]), q.y))
+		for j: int in prof.size() - 1:
+			for i: int in n:
+				var a0: int = at + j * (n + 1) + i
+				var b0: int = a0 + n + 1
+				for idx: int in [a0, a0 + 1, b0, b0, a0 + 1, b0 + 1]:
+					st.add_index(idx)
+		at += prof.size() * (n + 1)
+	st.generate_normals()
+	return st.commit_to_arrays()
+
+
+## The benches' pools: one flat strip a bench, all the way round; the shader draws the banks.
+func _sample_pools() -> Array:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var at: int = 0
+	var cross: Array[float] = [0.04, 0.35, 0.62, 0.92]
+	for k: int in OchrePit.N_UP:
+		var r0: float = OchrePit.FIELD_OUT + OchrePit.STEP_P * k + OchrePit.WALL_W
+		var width: float = OchrePit.STEP_P - OchrePit.WALL_W
+		var mid: float = OchrePit.FIELD_OUT + OchrePit.STEP_P * k + 11.0
+		var n: int = ceili(TAU * mid / 5.0)
+		for i: int in n + 1:
+			var off: float = lerpf(-PI, PI, float(i) / n)
+			var th: float = _th0 + off
+			var sq: float = OchrePit.squash(th)
+			var fit: float = 1.0
+			for e: float in [0.25, 0.7]:
+				fit = minf(fit, 1.0 - smoothstep(0.35, 0.8, absf(float(ground(th, r0 + width * e)[0]) - OchrePit.STEP_H * (k + 1) + BASIN)))
+			for e: float in cross:
+				var w: Vector2 = pit.world_at(th, r0 + width * e)
+				st.set_color(Color(fit, 0, 0))
+				st.set_uv(Vector2(th * mid * sq, e))
+				st.set_uv2(Vector2(absf(off) * mid * sq, float(k)))
+				st.set_normal(Vector3.UP)
+				st.add_vertex(Vector3(w.x, OchrePit.STEP_H * (k + 1) - _p("pool_down", 0.1), w.y))
+			if i < n:
+				for c: int in cross.size() - 1:
+					var a: int = at + i * cross.size() + c
+					var b: int = a + cross.size()
+					for idx: int in [a, a + 1, b, b, a + 1, b + 1]:
+						st.add_index(idx)
+		at += (n + 1) * cross.size()
+	return st.commit_to_arrays()
+
+
+## Small falls from bench to bench, away from the stream: the pools running over.
+func _sample_rills() -> Array:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(_p("pit_seed", 7.0)) * 17 + 3
+	var at: int = 0
+	var each: int = int(_p("rills", 3.0))
+	for k: int in OchrePit.N_UP:
+		for i: int in each * 2:
+			var sgn: float = 1.0 if i % 2 == 0 else -1.0
+			# One above the other, a little out of line: each reads as a stream of its own.
+			var off: float = sgn * lerpf(0.16, 1.3, (floorf(i / 2.0) + (0.35 if sgn > 0.0 else 0.7)) / each) + rng.randf_range(-0.012, 0.012)
+			var th: float = _th0 + off
+			var foot: float = OchrePit.FIELD_OUT + OchrePit.STEP_P * k
+			var sq: float = OchrePit.squash(th)
+			if absf(float(ground(th, foot + OchrePit.WALL_W + 5.0)[0]) - OchrePit.STEP_H * (k + 1) + BASIN) > 0.5:
+				continue
+			var hw: float = rng.randf_range(0.8, 1.4)
+			var from_m: float = absf(off) * (foot + 11.0) * sq + 2.5 * k + 14.0
+			var along: float = 0.0
+			var prev := Vector3.ZERO
+			var dir2 := Vector2(cos(th), sin(th))
+			var side := Vector3(-dir2.y, 0.0, dir2.x)
+			var pts: Array[Vector3] = []
+			for j: int in 13:
+				var rho: float = lerpf(foot + OchrePit.WALL_W + 2.6, foot - 1.6, j / 12.0)
+				var w: Vector2 = pit.world_at(th, rho)
+				var y: float = float(ground(th, rho)[0]) + 0.22
+				if j > 0:
+					y = minf(y, pts[j - 1].y)
+				pts.append(Vector3(w.x, minf(y, OchrePit.STEP_H * (k + 1) - 0.02), w.y))
+			for j: int in pts.size():
+				if j > 0:
+					along += pts[j].distance_to(prev)
+				prev = pts[j]
+				var steep: float = 0.0 if j < 2 or j > 11 else 1.0
+				for e: float in [-1.0, 1.0]:
+					st.set_color(Color(steep, side.x * 0.5 + 0.5, side.z * 0.5 + 0.5, 1.0))
+					st.set_uv(Vector2(e * 0.5 + 0.5, from_m + along))
+					st.set_uv2(Vector2(hw, 0.0))
+					st.set_normal(Vector3(-dir2.x, 0.6, -dir2.y).normalized())
+					st.add_vertex(pts[j] + side * e * hw)
+				if j < pts.size() - 1:
+					for idx: int in [at, at + 2, at + 1, at + 1, at + 2, at + 3]:
+						st.add_index(idx)
+				at += 2
+	return st.commit_to_arrays()
 
 
 # --- Building (main thread) --------------------------------------------------------------------
@@ -439,69 +624,118 @@ func _v3(c: Color) -> Vector3:
 
 
 func _light() -> void:
-	var kind: Dictionary = PlanetEnvs.entry("ochre")
-	var look: Dictionary = cfg.get("light", {})
-	var elev: float = deg_to_rad(float(look.get("sun_elev_deg", 34.0)))
-	var azim: float = deg_to_rad(float(look.get("sun_azim_deg", 40.0)))
+	_env = Environment.new()
+	_env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	_sky_mat = ShaderMaterial.new()
+	_sky_mat.shader = SKY
+	sky.sky_material = _sky_mat
+	sky.process_mode = Sky.PROCESS_MODE_REALTIME  # the sundown moves
+	sky.radiance_size = Sky.RADIANCE_SIZE_256
+	_env.sky = sky
+	_env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	_env.tonemap_mode = Environment.TONE_MAPPER_AGX
+	_env.glow_enabled = true
+	_env.glow_intensity = 0.35
+	_env.glow_hdr_threshold = 1.25
+	_env.fog_enabled = true
+	_env.fog_sky_affect = 0.0
+	_env.adjustment_enabled = true
+	_env.set_meta("own_look", true)  # the quality preset leaves it alone (Settings.apply_quality_to_tree)
+	var we := WorldEnvironment.new()
+	we.environment = _env
+	vp.add_child(we)
+	_sun = DirectionalLight3D.new()
+	_sun.shadow_enabled = true
+	_sun.shadow_bias = 0.08
+	_sun.shadow_normal_bias = 2.0
+	vp.add_child(_sun)
+	_sun_b = DirectionalLight3D.new()
+	_sun_b.shadow_enabled = false
+	vp.add_child(_sun_b)
+	set_look("day", "day", 0.0)
+
+
+static func _mix(a: Variant, b: Variant, k: float) -> Variant:
+	if a is Array and b is Array:
+		var out: Array = []
+		for i: int in (a as Array).size():
+			out.append(lerpf(float(a[i]), float(b[i]), k))
+		return out
+	return lerpf(float(a), float(b), k)
+
+
+## The hour and the air: a look of finish_shots.json "light", or `k` of the way from one to another.
+func set_look(from: String, to: String, k: float) -> void:
+	var key: String = "%s>%s@%.4f" % [from, to, k]
+	if key == _look_key:
+		return
+	_look_key = key
+	var all: Dictionary = cfg.get("light", {})
+	var look: Dictionary = {}
+	var base: Dictionary = all.get("day", {})
+	for id: String in base:
+		look[id] = _mix((all.get(from, base) as Dictionary).get(id, base[id]), (all.get(to, base) as Dictionary).get(id, base[id]), k)
+	var elev: float = deg_to_rad(float(look["sun_elev_deg"]))
+	var azim: float = deg_to_rad(float(look["sun_azim_deg"]))
 	# The azimuth turns from "behind the spring" (0) round the pit, so shots can be planned in the film's frame.
 	var a: Vector3 = (_frame_b * Vector3(sin(azim) * cos(elev), sin(elev), cos(azim) * cos(elev))).normalized()
 	var suns: Dictionary = SolarSystem.suns_for("ochre", a)
-	var b: Vector3 = (suns["b"]["dir"] as Vector3).normalized()
-	var sk: Dictionary = kind.get("sky", {})
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	var sky := Sky.new()
-	var sm := ShaderMaterial.new()
-	sm.shader = SKY
-	sm.set_shader_parameter("sun_a_dir", a)
-	sm.set_shader_parameter("sun_b_dir", b)
-	sm.set_shader_parameter("sun_a_col", _v3(suns["a"]["color"]))
-	sm.set_shader_parameter("sun_b_col", _v3(suns["b"]["color"]))
-	sm.set_shader_parameter("sun_a_size", float(suns["a"]["size"]) * OchreEnv.SUN_DEG)
-	sm.set_shader_parameter("sun_b_size", float(suns["b"]["size"]) * OchreEnv.SUN_DEG)
-	sm.set_shader_parameter("horizon", _v3(_col(sk.get("horizon_restored"), Color(1.0, 0.78, 0.48))))
-	sm.set_shader_parameter("zenith", _v3(_col(sk.get("zenith_restored"), Color(0.2, 0.45, 0.9))))
-	sm.set_shader_parameter("haze", _v3(_col(sk.get("haze"), Color(0.98, 0.6, 0.3))))
-	sm.set_shader_parameter("halo", float(sk.get("halo", 0.35)))
-	sm.set_shader_parameter("dust", float(look.get("dust", 0.14)))
-	sm.set_shader_parameter("energy", float(sk.get("energy", 0.75)))
-	sm.set_shader_parameter("clouds", float(look.get("clouds", 0.35)))
-	sky.sky_material = sm
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.ambient_light_energy = float(look.get("ambient", 0.9))
-	env.tonemap_mode = Environment.TONE_MAPPER_AGX
-	env.tonemap_exposure = float(look.get("exposure", 1.0))
-	env.glow_enabled = true
-	env.glow_intensity = 0.35
-	env.glow_hdr_threshold = 1.25
-	env.fog_enabled = true
-	env.fog_density = float(look.get("fog", 0.00022))
-	env.fog_light_color = _col(look.get("fog_color"), Color(0.95, 0.74, 0.52))
-	env.fog_sky_affect = 0.0
-	env.adjustment_enabled = true
-	env.adjustment_saturation = float(look.get("saturation", 1.25))
-	env.adjustment_contrast = float(look.get("contrast", 1.1))
-	env.set_meta("own_look", true)  # the quality preset leaves it alone (Settings.apply_quality_to_tree)
-	var we := WorldEnvironment.new()
-	we.environment = env
-	vp.add_child(we)
-	var sun_cfg: Dictionary = kind.get("sun", {})
-	var sun := DirectionalLight3D.new()
-	sun.look_at_from_position(Vector3.ZERO, -a, Vector3.UP)
-	sun.light_color = _col(sun_cfg.get("color"), Color(1.0, 0.94, 0.8))
-	sun.light_energy = float(look.get("sun_energy", 3.0))
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = float(look.get("shadow_far", 700.0))
-	sun.shadow_bias = 0.08
-	sun.shadow_normal_bias = 2.0
-	vp.add_child(sun)
-	var sun_b := DirectionalLight3D.new()
-	sun_b.look_at_from_position(Vector3.ZERO, -b, Vector3.UP)
-	sun_b.light_color = _col(sun_cfg.get("b_color"), Color(1.0, 0.6, 0.36))
-	sun_b.light_energy = float(look.get("sun_b_energy", 0.8))
-	sun_b.shadow_enabled = false
-	vp.add_child(sun_b)
+	# The companion keeps its place beside the first sun, on the side the pictures have room for it.
+	var az_b: float = azim + deg_to_rad(float(look["sun_b_side_deg"]))
+	var el_b: float = elev + deg_to_rad(float(look["sun_b_up_deg"]))
+	var b: Vector3 = (_frame_b * Vector3(sin(az_b) * cos(el_b), sin(el_b), cos(az_b) * cos(el_b))).normalized()
+	var low: Color = _col(look["horizon"], Color.WHITE)
+	var high: Color = _col(look["zenith"], Color.WHITE)
+	var energy: float = float(look["sky_energy"])
+	for e: Array in [["sun_a_dir", a], ["sun_b_dir", b], ["sun_a_col", _v3(suns["a"]["color"])], ["sun_b_col", _v3(suns["b"]["color"])],
+			["sun_a_size", float(suns["a"]["size"]) * OchreEnv.SUN_DEG], ["sun_b_size", float(suns["b"]["size"]) * OchreEnv.SUN_DEG],
+			["horizon", _v3(low)], ["zenith", _v3(high)], ["haze", _v3(_col(look["haze"], Color.WHITE))], ["halo", float(look["halo"])],
+			["dust", float(look["dust"])], ["energy", energy], ["clouds", float(look["clouds"])], ["disc_a", float(look["disc"])],
+			["night_zenith", _v3(_col(look["night_high"], Color.BLACK))], ["night_horizon", _v3(_col(look["night_low"], Color.BLACK))]]:
+		_sky_mat.set_shader_parameter(e[0], e[1])
+	_env.ambient_light_energy = float(look["ambient"])
+	_env.ambient_light_sky_contribution = float(look["sky_share"])
+	_env.ambient_light_color = _col(look["ambient_color"], Color.WHITE)
+	_env.tonemap_exposure = float(look["exposure"])
+	_env.fog_density = float(look["fog"])
+	_env.fog_light_color = _col(look["fog_color"], Color.WHITE)
+	_env.adjustment_saturation = float(look["saturation"])
+	_env.adjustment_contrast = float(look["contrast"])
+	# The light comes in a little higher than the disc stands, or the pit's own walls would shade all of it.
+	var lit: float = deg_to_rad(float(look["light_elev_deg"]))
+	_sun.look_at_from_position(Vector3.ZERO, -(_frame_b * Vector3(sin(azim) * cos(lit), sin(lit), cos(azim) * cos(lit))), Vector3.UP)
+	_sun.light_color = _col(look["sun_color"], Color.WHITE)
+	_sun.light_energy = float(look["sun_energy"])
+	_sun.visible = _sun.light_energy > 0.01
+	_sun.directional_shadow_max_distance = float(look["shadow_far"])
+	_sun_b.look_at_from_position(Vector3.ZERO, -b, Vector3.UP)
+	_sun_b.light_color = _col(look["sun_b_color"], Color.WHITE)
+	_sun_b.light_energy = float(look["sun_b_energy"])
+	_sun_b.visible = _sun_b.light_energy > 0.01
+	var m_low: Color = _col(look["mirror_low"], Color.WHITE)
+	var m_high: Color = _col(look["mirror_high"], Color.WHITE)
+	for m: ShaderMaterial in _waters:
+		m.set_shader_parameter("sky_low", _v3(m_low))
+		m.set_shader_parameter("sky_high", _v3(m_high))
+		m.set_shader_parameter("wall_col", _v3(_col(look["mirror_wall"], Color.BLACK)))
+		m.set_shader_parameter("turn", float(look["mirror_turn"]))
+		m.set_shader_parameter("gloss", float(look["mirror_gloss"]))
+		m.set_shader_parameter("sun_a", a)
+		m.set_shader_parameter("sun_b", b)
+		m.set_shader_parameter("sun_a_col", _v3(_sun.light_color) * minf(_sun.light_energy, 1.0) * float(look["glitter"]))
+		m.set_shader_parameter("sun_b_col", _v3(_sun_b.light_color) * minf(_sun_b.light_energy * 1.6, 1.0) * float(look["glitter"]))
+	for m: ShaderMaterial in [_stream_mat, _rill_mat]:
+		if m:
+			m.set_shader_parameter("light", float(look["daylight"]))
+			m.set_shader_parameter("sky_shine", m_low * float(look["stream_shine"]))
+	if _pools_mat:
+		_pools_mat.set_shader_parameter("wall_up", float(look["bench_wall_up"]))
+		_pools_mat.set_shader_parameter("mirror", float(look["bench_mirror"]))
+	if _spray_mat:
+		_spray_mat.set_shader_parameter("tint", Color(0.93, 0.96, 1.0).lerp(m_low, 1.0 - float(look["daylight"])))
+	if life:
+		life.set_dark(1.0 - float(look["daylight"]))
 
 
 func _mesh(arrays: Array) -> ArrayMesh:
@@ -522,26 +756,50 @@ func _add(mesh: Mesh, mat: Material, name_: String, shadows: bool = false) -> Me
 	return mi
 
 
-func _dress() -> void:
+## What is built on the main thread, one piece a frame while the screen is black.
+func _plan_steps() -> void:
 	var stage: int = int(_p("stage", 3.0))
-	_terrain_mat = OchreSites.terrain_mat(0.0, stage)
-	_terrain_mat.set_shader_parameter("pan_amt", _p("salt_pans", 0.35))
+	_steps = [_build_ground, _build_water, _build_pond, _build_site.bind(stage), _build_pump.bind(stage), _build_mirrors.bind(stage, false), _build_mirrors.bind(1, true)]
+	_steps.append_array(life.steps())
+	_steps.append(_build_last)
+
+
+func _build_ground() -> void:
+	_terrain_mat = ShaderMaterial.new()
+	_terrain_mat.shader = GROUND
+	for e: Array in [["tex_rock", "quarry_wall", "diff"], ["nrm_rock", "quarry_wall", "nor_gl"], ["tex_gravel", "red_laterite_soil_stones", "diff"],
+			["nrm_gravel", "red_laterite_soil_stones", "nor_gl"], ["tex_sand", "sand_01", "diff"], ["tex_crack", "mud_cracked_dry_03", "diff"], ["tex_grass", "leafy_grass", "diff"]]:
+		_terrain_mat.set_shader_parameter(e[0], AssetLib.tex(e[1], e[2]))
 	_add(_mesh(_made["terrain"]), _terrain_mat, "Pit", true)
-	_verge_mat = ShaderMaterial.new()
-	_verge_mat.shader = VERGE
-	_verge_mat.set_shader_parameter("tex_leaf", AssetLib.tex("leafy_grass", "diff"))
-	if not (_made["verge"] as Array).is_empty():
-		_add(_mesh(_made["verge"]), _verge_mat, "Verge")
+	_add(_mesh(_made["mesas"]), _terrain_mat, "Mesas")
+
+
+func _build_water() -> void:
 	_stream_mat = ShaderMaterial.new()
 	_stream_mat.shader = STREAM
-	_stream_mat.render_priority = 2  # over the banks' damp and green
+	_stream_mat.render_priority = 2
 	_add(_mesh(_made["water"]), _stream_mat, "Stream")
+	_stream_mat.set_shader_parameter("end_m", float(marks["pond"]) - 3.0)
+	_rill_mat = _stream_mat.duplicate()
+	_rill_mat.set_shader_parameter("end_m", 1.0e6)
+	_rill_mat.set_shader_parameter("body_amount", _p("rill_amount", 0.5))
+	_add(_mesh(_made["rills"]), _rill_mat, "Rills")
+	_pools_mat = _water_mat(2)
+	_pools_mat.render_priority = 1
+	_add(_mesh(_made["pools"]), _pools_mat, "Pools")
 	_build_spray(_made["feet"])
-	_build_pond()
-	_build_site(stage)
-	_build_bench(stage)
-	_build_plants(_made["plants"])
-	print("[ochre-finish] ground sampled in %d ms (%d points)" % [int(_made["ms"]), int(_made["verts"])])
+
+
+func _water_mat(kind: int) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	m.shader = WATER
+	m.set_shader_parameter("kind", kind)
+	_waters.append(m)
+	return m
+
+
+func _build_last() -> void:
+	print("[ochre-finish] ground sampled in %d ms (%d points; %s)" % [int(_made["ms"]), int(_made["verts"]), str(_made["part"])])
 	_made = {}
 	if DevHooks.has("ochre-finish-mark"):  # dev: a tall red pole on the stream, that many metres along it
 		var pole := MeshInstance3D.new()
@@ -556,10 +814,22 @@ func _dress() -> void:
 		pole.material_override = red
 		pole.position = point_at(DevHooks.get_f("ochre-finish-mark", 110.0)) + Vector3(0, 15, 0)
 		vp.add_child(pole)
-	for k: String in ["dome", "lumi", "pump", "mirrors", "crest", "pit", "pond", "falls", "bench"]:
+	for k: String in ["dome", "pump", "mirrors", "crest", "pit", "pond", "falls", "bench", "lookout"]:
 		if anchors.has(k):
 			print("[ochre-finish] %s is at %s from the spring" % [k, str(((anchors["spring"] as Transform3D).affine_inverse() * (anchors[k] as Transform3D).origin).snappedf(0.1))])
+	_look_key = ""
+	show_found(false)
 	_apply()
+
+
+## The pit as it was found: the dead machines, the broken pump and mirrors; or as it is now.
+func show_found(found: bool) -> void:
+	_found = found
+	_pump.visible = not found
+	_pump_old.visible = found
+	_mirrors.visible = not found
+	_mirrors_old.visible = found
+	life.show_found(found)
 
 
 ## A little spray where each fall lands: one soft card per foot, shown once the water is there.
@@ -592,11 +862,8 @@ func _build_spray(feet: Array) -> void:
 
 ## The pond on the pit floor: sludge and low at first; the film fills and clears it.
 func _build_pond() -> void:
-	_pond_mat = ShaderMaterial.new()
-	_pond_mat.shader = WATER
-	var oa: Color = OchreSites._pal("oasis", Color(0.1, 0.55, 0.54))
-	_pond_mat.set_shader_parameter("oasis_deep", _v3(oa) * 0.45)
-	_pond_mat.set_shader_parameter("oasis_shallow", _v3(oa.lightened(0.3)))
+	_pond_mat = _water_mat(1)
+	_pond_mat.set_shader_parameter("wall_up", _p("pond_wall_up", 0.34))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var n: int = 72
@@ -626,7 +893,9 @@ func _build_site(stage: int) -> void:
 	for ch: Node in _site.get_children():
 		if ch is MeshInstance3D and (ch as MeshInstance3D).mesh is CylinderMesh and (ch as MeshInstance3D).material_override is ShaderMaterial:
 			_pool = ch
-			_pool_mat = _pool.material_override
+			_pool_mat = _water_mat(0)
+			_pool_mat.set_shader_parameter("wall_up", 0.05)
+			_pool.material_override = _pool_mat
 			break
 	anchors["dome"] = Transform3D(_frame_b, holder.transform * Vector3(-27.0, 0.0, 13.0))
 	# The patch that darkens before the water shows.
@@ -641,46 +910,45 @@ func _build_site(stage: int) -> void:
 	wet.position = Vector3(0, 0.035, 0)
 	wet.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_site.add_child(wet)
-	# Lumi and Juno by the pool, watching it (the game's own models, standing as they stand).
+	# Where Lumi and Juno stand to watch it (OchreFinishLife puts them there).
 	var who: Dictionary = cfg.get("watchers", {})
-	if bool(who.get("show", true)):
-		var a: float = lane + deg_to_rad(float(who.get("lane_deg", 34.0)))
-		var r: float = float(who.get("r", 13.0))
-		var lumi := PatchModel.new()
-		lumi.name = "Lumi"
-		var at := Vector3(cos(a) * r, 0.02, sin(a) * r)
-		_site.add_child(lumi)
-		lumi.transform = Transform3D(Basis.looking_at(Vector3(-at.x, 0.0, -at.z), Vector3.UP), at)  # he faces -Z: the pool
-		anchors["lumi"] = Transform3D(_frame_b, holder.transform * at)
-		var juno := GlimBot.new()
-		juno.name = "Juno"
-		juno.target = lumi
-		juno.set_meta("display_model", true)
-		_site.add_child(juno)
-		juno.set_light(2.5, 0.4)
-		juno.snap_to_target()
+	var a: float = lane + deg_to_rad(float(who.get("lane_deg", 34.0)))
+	var r: float = float(who.get("r", 13.0))
+	var seat: Vector3 = holder.transform * Vector3(cos(a) * r, 0.02, sin(a) * r)
+	anchors["lumi"] = Transform3D(_frame_b, seat)
 
 
-## The wide bench: the wind pump by the stream, the mirror field behind it.
-func _build_bench(stage: int) -> void:
+## The wind pump by the stream: turning now, and the broken one that stood there before.
+func _build_pump(stage: int) -> void:
 	var pc: Dictionary = cfg.get("pump", {})
 	var at: Vector3 = point_at(float(pc.get("at", float(marks["bench_top"]) + 40.0)))
 	var xz := Vector2(at.x, at.z) + _right * float(pc.get("side", 9.0))
-	_pump = HubLandmarks.create("windpump", stage, int(pc.get("seed", 4107)), "ochre")
-	_pump.transform = Transform3D(_frame_b * Basis(Vector3.UP, deg_to_rad(float(pc.get("yaw_deg", 0.0)))), Vector3(xz.x, ground_at(xz) - 0.05, xz.y))
-	vp.add_child(_pump)
-	_pump.set_process(false)  # the film turns the wheel itself: still until the water comes
+	for lvl: int in [stage, 1]:
+		var n: HubLandmarkNode = HubLandmarks.create("windpump", lvl, int(pc.get("seed", 4107)), "ochre")
+		n.transform = Transform3D(_frame_b * Basis(Vector3.UP, deg_to_rad(float(pc.get("yaw_deg", 0.0)))), Vector3(xz.x, ground_at(xz) - 0.05, xz.y))
+		vp.add_child(n)
+		n.set_process(false)  # the film turns the wheel itself: still until the water comes
+		if lvl == stage:
+			_pump = n
+		else:
+			_pump_old = n
 	anchors["pump"] = Transform3D(_frame_b, _pump.position)
+
+
+func _build_mirrors(stage: int, old: bool) -> void:
 	var mc: Dictionary = cfg.get("mirrors", {})
 	var m_at: Vector3 = point_at(float(mc.get("at", float(marks["bench_top"]) + 70.0)))
 	var mxz := Vector2(m_at.x, m_at.z) + _right * float(mc.get("side", -62.0))
 	var holder := Node3D.new()
-	holder.name = "MirrorField"
+	holder.name = "MirrorFieldFound" if old else "MirrorField"
 	holder.transform = Transform3D(_frame_b * Basis(Vector3.UP, deg_to_rad(float(mc.get("yaw_deg", 0.0)))), Vector3(mxz.x, ground_at(mxz) - 0.02, mxz.y))
 	vp.add_child(holder)
 	var b := KitMesh.Builder.new(4100 + stage, OchreSites.KIT_PALETTE, OchreSites.kit_state(stage))
 	var lm: Dictionary = OchreHubs.mirror_field(holder, b, stage)
 	OchreSites._kit_commit(holder, b, stage, "Mirrors")
+	if old:
+		_mirrors_old = holder
+		return
 	anchors["mirrors"] = Transform3D(_frame_b, holder.position)
 	# One soft glint per mirror, in the order the light runs along the rows (OchreHubs.mirror_field).
 	var tower: Vector3 = (lm.get("pos", Vector3(17, 0, -10)) as Vector3) - Vector3(-3.0, 0, 6.0)
@@ -716,31 +984,10 @@ func _build_bench(stage: int) -> void:
 	holder.add_child(mmi)
 
 
-func _build_plants(list: Array) -> void:
-	var meshes: Array[Mesh] = [OchreProps.aloe(3), OchreProps.agave(5), OchreProps.barrel_cactus(), OchreProps.palm(2)]
-	for k: int in meshes.size():
-		var mine: Array = []
-		for e: Array in list:
-			if int(e[0]) == k:
-				mine.append([e[1], e[2]])
-		if mine.is_empty():
-			continue
-		var mm := MultiMesh.new()
-		mm.transform_format = MultiMesh.TRANSFORM_3D
-		mm.mesh = meshes[k]
-		mm.instance_count = mine.size()
-		var mmi := MultiMeshInstance3D.new()
-		mmi.name = "BankPlants%d" % k
-		mmi.multimesh = mm
-		mmi.extra_cull_margin = 4000.0
-		vp.add_child(mmi)
-		_plants.append([mm, mine])
-
-
 # --- Running -----------------------------------------------------------------------------------
 
-## One film frame: t is the film's second, dt the step (0 while the film is paused).
-func frame(t: float, dt: float) -> void:
+## One film frame: t is the film's second, dt the step (0 while the film is paused), into = seconds into the shot.
+func frame(t: float, dt: float, into: float) -> void:
 	_t = t
 	if not built:
 		return
@@ -749,23 +996,29 @@ func frame(t: float, dt: float) -> void:
 		_pump_angle = fposmod(_pump_angle + _pump.data.spin_speed * turn * dt, TAU)
 		_pump.set("_angle", _pump_angle)
 		_pump.call("_pose")
+	life.frame(t, dt, into)
 	_apply()
 
 
 func _apply() -> void:
 	var front: float = float(amounts["front"])
 	var green_front: float = float(amounts["green_front"])
-	var green: float = float(amounts["green"])
-	_terrain_mat.set_shader_parameter("restore", green * _p("green_reach", 0.5))
-	_terrain_mat.set_shader_parameter("time_s", _t)
+	var pools: float = float(amounts["pools"])
+	_terrain_mat.set_shader_parameter("front", front)
+	_terrain_mat.set_shader_parameter("green_front", green_front)
+	_terrain_mat.set_shader_parameter("pools", pools)
+	_terrain_mat.set_shader_parameter("dry", 1.0 if _found else 0.12)
+	_pools_mat.set_shader_parameter("pools", pools)
+	_rill_mat.set_shader_parameter("front", pools)
+	_rill_mat.set_shader_parameter("time_s", _t)
+	_rill_mat.set_shader_parameter("wide", float(amounts["wide"]))
+	for m: ShaderMaterial in _waters:
+		m.set_shader_parameter("time_s", _t)
 	_stream_mat.set_shader_parameter("front", front)
 	_stream_mat.set_shader_parameter("time_s", _t)
 	_stream_mat.set_shader_parameter("wide", float(amounts["wide"]))
 	_spray_mat.set_shader_parameter("front", front)
 	_spray_mat.set_shader_parameter("time_s", _t)
-	_verge_mat.set_shader_parameter("front", front)
-	_verge_mat.set_shader_parameter("green_front", green_front)
-	_verge_mat.set_shader_parameter("time_s", _t)
 	_wet_mat.set_shader_parameter("grow", float(amounts["damp"]))
 	_wet_mat.set_shader_parameter("pool", float(amounts["pool"]))
 	if _site_ground:
@@ -778,23 +1031,14 @@ func _apply() -> void:
 		_pool.scale = Vector3(lerpf(0.16, 1.0, e), 1.0, lerpf(0.16, 1.0, e))
 		_pool.position.y = lerpf(-0.03, 0.05, e)
 		_pool_mat.set_shader_parameter("clean", lerpf(0.55, 1.0, e))
-		_pool_mat.set_shader_parameter("time_s", _t)
+		_pool_mat.set_shader_parameter("still", e)
 	var pond: float = float(amounts["pond"])
 	_pond.position.y = _pond_y - _p("pond_low", 1.5) * (1.0 - pond)
 	var clear: float = float(amounts["pond_clear"])
 	_pond_mat.set_shader_parameter("clean", clear if clear >= 0.0 else pond)
-	_pond_mat.set_shader_parameter("time_s", _t)
 	_glint_mat.set_shader_parameter("sweep", float(amounts["glint"]))
 	if _mirrors:
-		_mirrors.visible = cam.global_position.distance_to(_mirrors.global_position) < _mirrors_seen_m
-	for e: Array in _plants:
-		var mm: MultiMesh = e[0]
-		var list: Array = e[1]
-		for i: int in list.size():
-			var grown: float = clampf((green_front - float(list[i][1])) / _p("plant_grow_m", 26.0), 0.0, 1.0)
-			var s: float = 1.0 - pow(1.0 - grown, 3.0)
-			var xf: Transform3D = list[i][0]
-			mm.set_instance_transform(i, Transform3D(xf.basis * maxf(s, 0.001), xf.origin))
+		_mirrors.visible = not _found and cam.global_position.distance_to(_mirrors.global_position) < _mirrors_seen_m
 
 
 ## Puts the camera: `pos` and `look` are world points.

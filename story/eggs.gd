@@ -70,9 +70,7 @@ func setup() -> void:
 	_build_stars()
 	_migrate_collected()  # [eggs2]
 	Museum.attach.call_deferred(world)  # [eggs2] the late Museum build (Cradle Returns, after the Cradle answers)
-	EventBus.junk_scooped.connect(_on_scooped)
-	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _refresh_visibility())
-	_refresh_visibility()
+	_watch_field()
 	if DevHooks.has("spawn-egg"):
 		_dev_spawn.call_deferred(DevHooks.get_s("spawn-egg", "duck"))
 
@@ -153,9 +151,7 @@ func _setup_globe(data: Dictionary) -> void:
 	if "stars" in ids:
 		_build_stars()
 	_migrate_collected()
-	EventBus.junk_scooped.connect(_on_scooped)
-	EventBus.hex_cleaned.connect(func(_h: int, _p: Vector3, _b: BigNum) -> void: _refresh_visibility())
-	_refresh_visibility()
+	_watch_field()
 
 
 ## The hub frame shares the town's coordinates. Move only a machine on
@@ -517,9 +513,16 @@ func _spawn(p: Dictionary) -> void:
 		var head: Node3D = node.get_node_or_null("Anim")
 		if head:
 			head.rotation.z = atan2(to.y, Vector2(to.x, to.z).length()) * 0.6
-	var prompt: String = tr(str(d.get("final_prompt", ""))) if bool(p["final"]) else tr(str(d.get("prompt", "")))
+	var prompt: String = str(d.get("final_prompt" if bool(p["final"]) else "prompt", ""))
 	if prompt != "" and world.get("interactables") != null:
-		world.interactables.register(node, float(d.get("use_range", 2.6)), prompt, _use.bind(e))
+		# Translated when it is shown: an egg stands here the whole visit, and the language can change.
+		world.interactables.register(node, float(d.get("use_range", 2.6)), func() -> String: return tr(prompt), _use.bind(e))
+
+
+static func _pin_ribbon(potato: Node3D) -> void:
+	var ribbon: Node3D = potato.get_node_or_null("Anim/Ribbon")
+	if ribbon:
+		ribbon.visible = true
 
 
 ## Found eggs keep the change Patch made: the sock is gone, the fire is lit, the stone is on top.
@@ -530,6 +533,8 @@ static func _show_found_state(node: Node3D, kind: String) -> void:
 			var prize: Node3D = node.get_node_or_null("Anim/Prize")
 			if prize:
 				prize.visible = false
+		"potato":
+			_pin_ribbon(node)
 		"cairn":
 			var top: Node3D = node.get_node_or_null("Anim/Top")
 			if top:
@@ -545,6 +550,22 @@ static func _show_found_state(node: Node3D, kind: String) -> void:
 			var b: Node3D = node.get_node_or_null("Bolt")
 			if b:
 				b.visible = true
+
+
+## The old hub leaves the tree before its replacement is built, but the
+## queued node still exists when a robot can finish a hex in this frame.
+func _watch_field() -> void:
+	if not is_inside_tree() or is_queued_for_deletion():
+		return
+	if not EventBus.junk_scooped.is_connected(_on_scooped):
+		EventBus.junk_scooped.connect(_on_scooped)
+	if not EventBus.hex_cleaned.is_connected(_on_cleaned):
+		EventBus.hex_cleaned.connect(_on_cleaned)
+	_refresh_visibility()
+
+
+func _on_cleaned(_cell: int, _point: Vector3, _bonus: BigNum) -> void:
+	_refresh_visibility()
 
 
 func _refresh_visibility() -> void:
@@ -778,6 +799,8 @@ func _on_scooped(_type_id: String, pos: Vector3) -> void:
 		if str(e["def"].get("trigger", "")) != "scoop_near":
 			continue
 		var n: Node3D = e["node"]
+		if not is_instance_valid(n) or not n.is_inside_tree():  # its base was put away: no place to measure to
+			continue
 		if n.global_position.distance_to(pos) > float(e["def"].get("range", 6.0)):
 			continue
 		var id: String = e["id"]
@@ -891,14 +914,14 @@ func _use(e: Dictionary) -> void:
 			if kind == "poster":
 				var posters: Array = d.get("posters", [])
 				var doc: Dictionary = (posters[int(e["part"]) % posters.size()] as Dictionary).duplicate() if not posters.is_empty() else {}
-				doc["header"] = "A   P O S T E R   ·   %d  O F  %d" % [int(e["part"]) + 1, int(d.get("parts", 3))]
+				doc["header"] = tr("A   P O S T E R   ·   %d  O F  %d") % [int(e["part"]) + 1, int(d.get("parts", 3))]
 				_mark_part(e)
 				if world.get("doc_view") != null and not doc.is_empty():
 					world.doc_view.show_doc(doc)
 				return
 	if d.has("doc") and world.get("doc_view") != null:
 		var doc2: Dictionary = (d["doc"] as Dictionary).duplicate()
-		doc2["header"] = "T I M E   C A P S U L E   ·   L E T T E R" if kind == "time_capsule" else "A   C L I P B O A R D   ·   N O T E S"
+		doc2["header"] = tr("T I M E   C A P S U L E   ·   L E T T E R") if kind == "time_capsule" else tr("A   C L I P B O A R D   ·   N O T E S")
 		_effect(e)
 		found(id)
 		world.doc_view.show_doc(doc2)
@@ -976,7 +999,7 @@ func _effect(e: Dictionary) -> void:
 			Audio.play("arcade", 1.0, -4.0)
 			_flash(n.get_node_or_null("Screen"), Color(0.4, 1.0, 0.7), 3.0)
 			Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("NEW CHALLENGER!"), Color(0.5, 1.0, 0.7), 1.2, 1.0)
-			get_tree().create_timer(2.2, false).timeout.connect(func() -> void:
+			SceneCue.after(n, 2.2, func() -> void:
 				Audio.play("arcade", 0.6, -6.0)
 				Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("GAME OVER  ·  SCORE 12"), Color(1.0, 0.6, 0.4), 1.1, 1.0))
 		"cat_shell":
@@ -1018,7 +1041,7 @@ func _effect(e: Dictionary) -> void:
 			Audio.play("chime", 1.3, -10.0)
 		"microwave":
 			for k: int in 3:
-				get_tree().create_timer(0.35 * k, false).timeout.connect(func() -> void: Audio.play("ding", 1.6, -6.0, 0.0))
+				SceneCue.after(n, 0.35 * k, func() -> void: Audio.play("ding", 1.6, -6.0, 0.0))
 			_flash(n.get_node_or_null("Screen"), Color(0.3, 1.0, 0.4), 4.0)
 		"wet_floor":
 			_wobble(anim, 0.1)
@@ -1028,9 +1051,13 @@ func _effect(e: Dictionary) -> void:
 		"camera":
 			var led: Node3D = anim.get_node_or_null("Led") if anim else null
 			if led:
-				var tw6 := led.create_tween().set_loops(2)
-				tw6.tween_property(led, "visible", false, 0.15)
-				tw6.tween_property(led, "visible", true, 0.15)
+				if Settings.calm_light():
+					_finish_move(led)
+					led.visible = true
+				else:
+					var tw6 := _anew(led).set_loops(2)
+					tw6.tween_property(led, "visible", false, 0.15)
+					tw6.tween_property(led, "visible", true, 0.15)
 			Audio.play("servo", 1.4, -8.0)
 		"clothesline", "fishing_net":
 			_wobble(anim, 0.12)
@@ -1054,6 +1081,7 @@ func _effect(e: Dictionary) -> void:
 			var fc: Array[String] = [tr("CONFETTI"), tr("LIGHT JAZZ"), tr("99% DUCKS"), tr("SUNNY (INDOORS)"), tr("FOG OF NOODLES")]
 			Vfx.float_text(top + OrbitUp.up(top) * 1.4, tr("FORECAST: %s") % fc[randi() % fc.size()], Color(0.7, 0.9, 1.0), 1.1, 1.4)
 		"potato":
+			_pin_ribbon(n)
 			_squash(anim)
 			Audio.play("dig", 1.4, -6.0)
 			Vfx.float_text(top, tr("1ST PLACE"), Color(0.4, 0.7, 1.0), 1.2, 1.0)
@@ -1126,7 +1154,7 @@ func _play_jukebox() -> void:
 	if _jukebox_player == null:
 		_jukebox_player = AudioStreamPlayer3D.new()
 		_jukebox_player.finished.connect(_stop_jukebox.bind(false))  # [eggs2]
-		_jukebox_player.bus = "SFX"
+		_jukebox_player.bus = "Jukebox"  # follows the Music slider, but not the hush it asks for
 		_jukebox_player.unit_size = 6.0
 		_jukebox_player.max_distance = 45.0
 		_jukebox_player.volume_db = 2.0
@@ -1177,6 +1205,10 @@ func _finish_placement() -> void:
 
 
 func _exit_tree() -> void:
+	if EventBus.junk_scooped.is_connected(_on_scooped):
+		EventBus.junk_scooped.disconnect(_on_scooped)
+	if EventBus.hex_cleaned.is_connected(_on_cleaned):
+		EventBus.hex_cleaned.disconnect(_on_cleaned)
 	# Leaving during a spawn must not keep the next loader waiting at idle().
 	_finish_placement()
 	Audio.unhush_music("jukebox")  # [eggs2] never leave the score hushed after a district change
@@ -1198,7 +1230,12 @@ func _dispense_can(n: Node3D) -> void:
 		_flash(sign_, Color(1.0, 0.3, 0.2), 2.0)
 
 
+var _look_tw: Tween  # the look at the sky, while it lasts
+
+
 func _look_up() -> void:
+	if _look_tw != null and _look_tw.is_valid():
+		return  # a second one would take this one's lens view for the player's own, and leave it on
 	var so: SliceOrbit = world.get("orbit") as SliceOrbit  # [v6flat] the globe's camera (this read the flat rig: null on the globe)
 	var cam: SphereCam = so.cam if so else null
 	if cam == null:
@@ -1208,10 +1245,18 @@ func _look_up() -> void:
 	# Lens view allows looking up; peek at the constellation for a few seconds.
 	cam.lens_view = true
 	var tw := create_tween()
-	tw.tween_property(cam, "pitch", 0.5, 1.2).set_trans(Tween.TRANS_SINE)
-	tw.tween_interval(3.5)
-	tw.tween_property(cam, "pitch", p0, 1.0).set_trans(Tween.TRANS_SINE)
-	tw.tween_callback(func() -> void: cam.lens_view = was)
+	_look_tw = tw
+	if Settings.reduced_motion:
+		cam.pitch = 0.5
+		tw.tween_interval(1.2 + 3.5 + 1.0)
+	else:
+		tw.tween_property(cam, "pitch", 0.5, 1.2).set_trans(Tween.TRANS_SINE)
+		tw.tween_interval(3.5)
+		tw.tween_property(cam, "pitch", p0, 1.0).set_trans(Tween.TRANS_SINE)
+	tw.tween_callback(func() -> void:
+		if is_instance_valid(cam):
+			cam.pitch = p0
+			cam.lens_view = was)
 
 
 ## [eggs2] Tunes the TV in: the last Old Town news broadcast, on its screen and in a close-up.
@@ -1258,11 +1303,28 @@ func _peek_stars(e: Dictionary) -> void:
 	peek.start()
 
 
+## E pressed again while it still moves: the first movement ends at once. The second one took the place or the
+## light it found half-way for the one to go back to: the snail rose a little with every press.
+static func _finish_move(n: Node3D) -> void:
+	if n.has_meta(&"egg_move"):
+		var previous: Tween = n.get_meta(&"egg_move")
+		if previous.is_valid():
+			previous.custom_step(10.0)
+		n.remove_meta(&"egg_move")
+
+
+static func _anew(n: Node3D) -> Tween:
+	_finish_move(n)
+	var tw: Tween = n.create_tween()
+	n.set_meta(&"egg_move", tw)
+	return tw
+
+
 func _hop(n: Node3D) -> void:
 	if n == null:
 		return
+	var tw: Tween = _anew(n)
 	var y0: float = n.position.y
-	var tw := n.create_tween()
 	tw.tween_property(n, "position:y", y0 + 0.18, 0.15).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_property(n, "position:y", y0, 0.2).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
 
@@ -1278,7 +1340,11 @@ func _squash(n: Node3D) -> void:
 func _wobble(n: Node3D, amt: float) -> void:
 	if n == null:
 		return
-	var tw := n.create_tween()
+	if Settings.reduced_motion:
+		_finish_move(n)
+		n.rotation.z = 0.0
+		return
+	var tw := _anew(n)
 	for k: int in 4:
 		tw.tween_property(n, "rotation:z", amt * (1.0 if k % 2 == 0 else -1.0), 0.06)
 	tw.tween_property(n, "rotation:z", 0.0, 0.08)
@@ -1288,12 +1354,15 @@ func _flash(n: Node3D, col: Color, energy: float) -> void:
 	var mi: MeshInstance3D = n as MeshInstance3D
 	if mi == null or not (mi.material_override is StandardMaterial3D):
 		return
+	if Settings.calm_light():
+		_finish_move(mi)
+		return
+	var tw: Tween = _anew(mi)
 	var m: StandardMaterial3D = (mi.material_override as StandardMaterial3D).duplicate()
 	mi.material_override = m
 	var e0: float = m.emission_energy_multiplier
 	var c0: Color = m.emission
 	m.emission = col
-	var tw := mi.create_tween()
 	tw.tween_property(m, "emission_energy_multiplier", energy, 0.1)
 	tw.tween_interval(1.4)
 	tw.tween_property(m, "emission_energy_multiplier", e0, 0.6)
@@ -1367,11 +1436,11 @@ func found(id: String) -> void:
 	EventBus.easter_egg_found.emit(id)
 	if not nearby and world and world.get("wren") != null:
 		var w: Wren = world.wren
-		get_tree().create_timer(2.5, false).timeout.connect(func() -> void:
+		SceneCue.after(w, 2.5, func() -> void:
 			if w.lines.has("egg_" + id):
 				w.say("egg_" + id, 1.0, true)
 			else:
 				w.say("egg_found", 1.0, true))
 	if first and Codex.curiosities_found() == Codex.curiosities_total():
-		get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
+		SceneCue.after(self, 6.0, func() -> void:
 			EventBus.toast.emit(tr("Every curiosity on the list is found."), "story"))

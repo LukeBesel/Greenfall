@@ -1,0 +1,18 @@
+{
+ "Optional: %s at %s": {
+  "de": "Optional: %s bei %s",
+  "es": "Opcional: %s en %s",
+  "fr": "En option : %s à %s",
+  "ja": "お好みで：%s（%s）",
+  "pt_BR": "Opcional: %s em %s",
+  "zh_CN": "可选：%s（%s）"
+ },
+ "Optional: clear the ground for %s at %s. Hexes left: %d": {
+  "de": "Optional: Räum den Platz für %s bei %s frei. Noch %d Felder",
+  "es": "Opcional: despeja el terreno para %s en %s. Hexágonos restantes: %d",
+  "fr": "En option : dégage le terrain pour %s à %s. Hexagones restants : %d",
+  "ja": "お好みで：%s（%s）の場所を片づける。残り%dマス",
+  "pt_BR": "Opcional: limpe o terreno para %s em %s. Hexágonos restantes: %d",
+  "zh_CN": "可选：为%s（%s）清理场地。剩余格数：%d"
+ }
+}

@@ -92,6 +92,18 @@ func burn() -> void:
 	Vfx.burst("dust", rim + up * 0.3, Color(0.16, 0.14, 0.13, 0.38), 0.5)
 
 
+## Well fed: two slow swells of the glow, no sparks.
+func purr() -> void:
+	if not is_inside_tree():
+		return
+	var tw := create_tween()
+	for i: int in 2:
+		tw.tween_callback(func() -> void:
+			_fed = 0.45
+			set_process(true))
+		tw.tween_interval(1.25)
+
+
 func _process(delta: float) -> void:
 	_puff_t = maxf(0.0, _puff_t - delta)
 	if _fed > 0.0:
@@ -141,6 +153,11 @@ func power_up(lumi: Node3D = null, delay: float = 0.0) -> void:
 		Audio.play_machine("whoosh", self, 0.55, -8.0)
 		burn())
 	_power_tw.tween_method(_set_power, 0.0, 1.0, KINDLE_S).set_trans(Tween.TRANS_SINE)
+
+
+## Lumi is still charging it, or the fire is still coming up.
+func is_kindling() -> bool:
+	return _power_tw != null and _power_tw.is_running()
 
 
 func _exit_tree() -> void:  # flown off or upgraded again halfway: never left cold

@@ -2,7 +2,9 @@ extends Node3D
 ## The walking forest: after the last mail the mail boat gets a second use. A tray of young mangroves
 ## waits on North Quay's landing. Lumi sails them to five islets that no crew can reach, clears a
 ## hex for each, plants it, and finds what Mr. Haddow left there on his flight from the noise. Once
-## an islet is planted its trees grow up and their roots keep it and the sea round it clean.
+## an islet is planted its trees grow up and their roots keep it and the sea round it clean. From the
+## third islet on they also help on the next one: a mangrove he plants clears the next marked hexes
+## (grove_run.json "roots"), on the last islet all of them.
 ##
 ## The boat, its lanes and the quay's landing are the mail round's (mail_run.gd, which passes the
 ## card's questions on: route.json "trail": "mail", "part": "grove"). Numbers: grove_run.json.
@@ -21,6 +23,7 @@ const LOAD_STEP: String = "tw_grove_load"
 const QUAY_STEP: String = "tw_grove_quay"
 const ANSWERED: String = "tw_harbour_answered"
 const POLL_S: float = 0.3
+const ROOTS_S: float = 0.7       # between two hexes the roots clear for him
 const LOST_M: float = 180.0      # so far off its way the boat gets a new one
 
 var cfg: Dictionary = {}
@@ -132,10 +135,10 @@ func _done(i: int, k: int) -> bool:
 
 func _count(i: int) -> void:
 	var n: int = 0
-	for k: int in spots_of(i):
+	for k: int in _spots(i).size():
 		n += 1 if _done(i, k) else 0
-	# An islet with less room than planned asks for less.
-	GameState.stats[key_of(i)] = n + spots_of(i) - (_spots(i) as Array).size()
+	# An islet with less room than planned asks for less, one laid out in an older save for all it has.
+	GameState.stats[key_of(i)] = maxi(n + spots_of(i) - (_spots(i) as Array).size(), 0)
 	GameState.flags[STATE] = _state
 
 
@@ -350,9 +353,11 @@ func _put(id: String, i: int, k: int) -> void:
 	_dress(n, i, k)
 	if _done(i, k):
 		return
-	var words: String = tr("%s   plant the mangrove") if k < _spots(i).size() - 1 else str(Words.of(_find(i))["do"])
+	var plant: bool = k < _spots(i).size() - 1
+	# Asked for each time it is shown: the spot outlives a change of the language.
+	var words := func() -> String: return (tr("%s   plant the mangrove") if plant else str(Words.of(_find(i))["do"])) % "E"
 	var use: Interactables = get_parent().get("interactables") as Interactables
-	use.mark_build(use.register(n, float(cfg["use_m"]), words % "E", _use.bind(i, k),
+	use.mark_build(use.register(n, float(cfg["use_m"]), words, _use.bind(i, k),
 		func() -> bool: return not mail.boat.aboard and _clean(i, k) and i == islet_now()), true)  # E before a bale lying there
 
 
@@ -394,8 +399,56 @@ func _use(i: int, k: int) -> void:
 	else:
 		Audio.play("tw_grove_plant")
 		_rise(n, 0.2, 0.7)
+		_help(i, k)
 	if islet_now() > i:
 		_grow_up(i)
+
+
+## The marked hexes still to clear, the nearest to spot k first, each next to the one before it.
+func _ahead(i: int, k: int) -> Array[int]:
+	var left: Array[int] = []
+	for o: int in _spots(i).size():
+		if not _done(i, o) and not _clean(i, o):
+			left.append(o)
+	var out: Array[int] = []
+	var at: Vector3 = _spot_dir(i, k)
+	while not left.is_empty():
+		var best: int = left[0]
+		for o: int in left:
+			if _spot_dir(i, o).distance_squared_to(at) < _spot_dir(i, best).distance_squared_to(at):
+				best = o
+		left.erase(best)
+		out.append(best)
+		at = _spot_dir(i, best)
+	return out
+
+
+func _spot_dir(i: int, k: int) -> Vector3:
+	var v: Array = _spots(i)[k]
+	return Vector3(v[0], v[1], v[2]).normalized()
+
+
+## The roots run on from the mangrove he just planted and clear the next marked hexes for him.
+func _help(i: int, k: int) -> void:
+	var most: int = int(cfg["islets"][i].get("roots", 0))
+	if most <= 0 or _full():
+		return
+	var ahead: Array = _ahead(i, k).slice(0, most)
+	if ahead.is_empty():
+		return  # nothing left to clear
+	var t: Tween = create_tween()
+	for o: int in ahead:
+		t.tween_interval(ROOTS_S)
+		t.tween_callback(_clear_spot.bind(i, o))
+
+
+func _clear_spot(i: int, k: int) -> void:
+	if _clean(i, k):
+		return
+	_wash(_spot_hex(i, k))
+	var at: Vector3 = _spot_at(i, k)
+	Vfx.burst("soil", at + at.normalized() * 0.3, FxPalette.dust(0.4), 1.2)
+	Audio.play_at("tw_grove_plant", at, 0.8, -4.0)
 
 
 func _rise(n: Node3D, from: float, time: float) -> void:
@@ -496,8 +549,7 @@ func _dress_boat() -> void:
 ## The roots of a planted islet hold back what the sea brings: one hex at a time it comes clean,
 ## first the islet's own, then the water round it.
 func _roots() -> void:
-	var here: int = Homeward.current_planet()
-	if Homeward.clean_share(here) >= Homeward.cap_for(here) - Homeward.SHARE_EPS:
+	if _full():
 		return
 	var cells: SphereCells = mail.lane.cells
 	for i: int in mini(islet_now(), count()):
@@ -509,6 +561,12 @@ func _roots() -> void:
 				if mail.lane.open(n) and cells.junk[n] > SphereCells.CLEAN_LEFT:
 					_wash(n)
 					return
+
+
+## The planet is as clean as anything but Lumi may make it.
+func _full() -> bool:
+	var here: int = Homeward.current_planet()
+	return Homeward.clean_share(here) >= Homeward.cap_for(here) - Homeward.SHARE_EPS
 
 
 func _wash(c: int) -> void:

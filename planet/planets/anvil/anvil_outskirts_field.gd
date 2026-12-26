@@ -16,6 +16,9 @@ extends Node3D
 ## every direction, out to ROUND_M. A round is a Link too, `around` its base (ia = ib), after all the
 ## ways in the list; what it wants yields to every way's pieces.
 ##
+## Ground that belongs to a story chapter (ctx "free": [[frame, half size], ..], night_shift.gd) gets no
+## piece but the lines themselves (AnvilOutskirts.LINE), which ran there before.
+##
 ## When: the ways out of the base Lumi is at are worked out while the planet loads. The rest of
 ## the globe follows a little each frame (15% of the frame, at least PLAN_US), the nearest first:
 ## about ten seconds of play. A way is also finished at once when the junk field is about to lay a
@@ -114,6 +117,7 @@ var stats: Dictionary = {"links": 0, "links_done": 0, "pieces": 0, "dropped": 0,
 ## Dev: >= 0 shows every piece as if this share of its land was clean.
 var force_rest: float = -1.0
 
+var _free: Array[Piece] = []  # a story chapter's ground, as footprints
 var _used: Dictionary = {}  # cell -> true: under or beside a footprint (no junk mounds there)
 var _late := PackedInt32Array()
 var _mm: Dictionary = {}    # look key -> MultiMeshInstance3D
@@ -145,6 +149,12 @@ func setup(ctx: Dictionary) -> void:
 			if (s["dir"] as Vector3).dot(h2) > 0.9999999:
 				r = float(s["flat"]) + float(s["blend"])
 		hub_r.append(r)
+	for f: Array in ctx.get("free", []):
+		var g := Piece.new()
+		g.xf = f[0]
+		g.size = (f[1] as Vector2) * 2.0
+		g.reach = g.size.length() * 0.5
+		_free.append(g)
 	for pr: Vector2i in AnvilOutskirts.links(hub_dirs, 2, terrain.R):
 		var l := Link.new()
 		l.ia = pr.x
@@ -205,13 +215,21 @@ func setup(ctx: Dictionary) -> void:
 ## frame.
 func prewarm() -> void:
 	var t0: int = Time.get_ticks_msec()
+	for piece: Callable in prewarm_pieces():
+		piece.call()
+	stats["prewarm_ms"] = Time.get_ticks_msec() - t0
+
+
+## One call for each look: hooks.gd ahead() does them a few a frame, and prewarm() finds them made.
+static func prewarm_pieces() -> Array[Callable]:
+	var out: Array[Callable] = []
 	for piece: String in AnvilOutskirts.PIECES:
 		var big: bool = piece in AnvilLandmarks.PIECES
 		for v: int in AnvilLandmarks.VARIANTS if big else AnvilOutskirts.VARIANTS:
-			AnvilOutskirts.built(piece, v, 0.0, true)
+			out.append(func() -> void: AnvilOutskirts.built(piece, v, 0.0, true))
 			if v < 2 or not piece in TWO_VARIANTS:
-				AnvilOutskirts.built(piece, v, 0.0, false)
-	stats["prewarm_ms"] = Time.get_ticks_msec() - t0
+				out.append(func() -> void: AnvilOutskirts.built(piece, v, 0.0, false))
+	return out
 
 
 ## The far copy of most pieces is the same whatever the variant (fewer draws); these differ too
@@ -339,7 +357,17 @@ func _stand(l: Link, e: Dictionary) -> Piece:
 		p.seed_v %= AnvilLandmarks.VARIANTS
 	p.slot = int(e.get("slot", -1))
 	p.xf = Transform3D(Basis(bx, by, bz), up * (terrain.R + h0 + maxf(hi - GROUND_OVER_M, 0.0)))
-	return p
+	return null if _on_free_ground(p) else p
+
+
+## A story chapter needs this ground (_free). The lines run on: they were there before it.
+func _on_free_ground(p: Piece) -> bool:
+	if AnvilOutskirts.LINE.has(p.piece):
+		return false
+	for g: Piece in _free:
+		if p.xf.origin.distance_to(g.xf.origin) < p.reach + g.reach + AnvilOutskirts.PLAN_GAP_M and gap(p, g) < AnvilOutskirts.PLAN_GAP_M:
+			return true
+	return false
 
 
 static func _bin(p: Vector3) -> Vector3i:
@@ -766,15 +794,18 @@ func _colliders(pos: Vector3) -> void:
 			continue
 		if k >= _lamps.size():
 			var o := OmniLight3D.new()
-			o.shadow_enabled = false
+			YardArt.night_light(o, 0.0)  # follows the sun with the yard's lamps, no shadow
+			o.distance_fade_begin = 50.0
+			o.distance_fade_length = 20.0
 			add_child(o)
 			_lamps.append(o)
 		var l: Dictionary = lamps[k][2]
 		_lamps[k].position = lamps[k][1]
 		_lamps[k].light_color = l.get("color", Color(1.0, 0.8, 0.55))
 		_lamps[k].omni_range = float(l.get("range", 7.0))
-		_lamps[k].light_energy = float(l.get("energy", 1.1))
+		_lamps[k].set_meta("night_e", float(l.get("energy", 1.1)))
 		_lamps[k].visible = true
+		YardArt._drive_night_light(_lamps[k], YardArt._to_sun)  # at once: it may have come from another piece
 
 
 ## Dev: where a spot on way `link` is, `along` metres from its first base and `side` to the right.

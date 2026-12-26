@@ -1,6 +1,6 @@
 extends Node
-## Does the shader preparation (data/shader_preheat.json) know everything a find or a cosmetic can bring on
-## screen? What it doesn't know stops the game the first time it is seen (a hat's cloth: 5.6 s on the second
+## Does the shader preparation (data/shader_preheat.json) know everything a find, a cosmetic or the rocket can
+## bring on screen? What it doesn't know stops the game the first time it is seen (a hat's cloth: 5.6 s on the second
 ## MacBook, 23 Dec 2026). This builds every one of them, and lists each shader or set of material settings that
 ## nothing prepares, and each kind of vertices it is drawn with that a plain box doesn't stand for. 20 s:
 ##   godot --headless --path . res://tools/scene_freezes/find_audit.tscn
@@ -20,17 +20,25 @@ const READS: Dictionary = {
 func _ready() -> void:
 	await get_tree().process_frame
 	var found: Dictionary = missing(self)
-	for key: String in found:
-		print("[finds] %s%s: %s" % ["" if found[key]["listed"] else "NOT LISTED ", key, ", ".join((found[key]["on"] as Dictionary).keys().slice(0, 6))])
-		if not (found[key]["formats"] as Dictionary).is_empty():
-			print("[finds]     vertex formats: %s" % ", ".join((found[key]["formats"] as Dictionary).keys()))
+	for line: String in lines(found):
+		print("[finds] " + line)
 	print("[finds] %d finds and cosmetics, %d shaders or vertex formats not prepared" % [everything(self).size(), found.size()])
 	if "--write" in OS.get_cmdline_user_args():
 		write(found)
 	get_tree().quit(0 if found.is_empty() else 1)
 
 
-## name -> what builds it: every find, keepsake, hat, look and cosmetic of the game.
+## What missing() found, in words: also what tests/test_finds_ready.gd shows.
+static func lines(found: Dictionary) -> PackedStringArray:
+	var out := PackedStringArray()
+	for key: String in found:
+		out.append("%s%s: %s" % ["" if found[key]["listed"] else "NOT LISTED ", key, ", ".join((found[key]["on"] as Dictionary).keys().slice(0, 6))])
+		if not (found[key]["formats"] as Dictionary).is_empty():
+			out.append("    vertex formats: %s" % ", ".join((found[key]["formats"] as Dictionary).keys()))
+	return out
+
+
+## name -> what builds it: every find, keepsake, hat, look and cosmetic of the game, and the rocket.
 static func everything(host: Node) -> Dictionary:
 	var out: Dictionary = {}
 	for h: Dictionary in Glim.looks("hats"):
@@ -51,6 +59,10 @@ static func everything(host: Node) -> Dictionary:
 	out["scratched CD"] = CdFinds.build_cd.bind(true)
 	out["first CD"] = CdFinds.build_first_cd
 	out["old television"] = VisionTvs.build_tv
+	for d: Dictionary in OddFinds.cfg()["finds"]:
+		out["odd find " + str(d["id"])] = OddProps.build.bind(str(d["id"]))
+	for id: String in ["crate", "mat", "gnome_hat", "teddy_arm"]:
+		out["odd " + id] = OddProps.build.bind(id)
 	for s: Dictionary in Contracts.shop():
 		if str(s.get("kind", "")) == "livery":
 			out["robot extra " + str(s["id"])] = Liveries.build.bind(str(s["id"]))
@@ -62,6 +74,13 @@ static func everything(host: Node) -> Dictionary:
 	for slot: String in ["designs", "hats", "shells", "glows", "tops"]:
 		for l: Dictionary in Glim.looks(slot):
 			out["Juno %s %s" % [slot, l["id"]]] = _juno.bind(slot, str(l["id"]), host)
+	out["rocket, new"] = _rocket.bind(1, ShipModel.COND_SOUND, [], host)
+	out["rocket, crashed"] = _rocket.bind(1, ShipModel.COND_WRECK, [], host)
+	out["rocket, patched"] = _rocket.bind(1, ShipModel.COND_PATCHED, [], host)  # held by straps
+	out["rocket, mended"] = _rocket.bind(1, ShipModel.COND_PATCHED, ShipModel.PIECES, host)
+	for look: int in range(1, ShipTiers.MAX_LOOK + 1):
+		out["rocket Mk %d" % look] = _rocket.bind(look, ShipModel.COND_SOUND, ShipModel.PIECES, host)
+	out["rocket smoke and dust"] = _flight.bind(host)
 	return out
 
 
@@ -87,16 +106,25 @@ static func _juno(slot: String, id: String, host: Node) -> Node3D:
 	return b
 
 
+static func _rocket(look: int, condition: int, pieces: Array, host: Node) -> Node3D:
+	var s := ShipModel.new()
+	host.add_child(s)
+	s.set_look(look, PackedStringArray(pieces), condition)
+	return s
+
+
+## What the first flight throws up: the dust of the engines, the smoke, sparks and rubble of the crash.
+static func _flight(host: Node) -> Node3D:
+	var hop := HubHop.new()
+	host.add_child(hop)
+	hop._need_fx()
+	hop._build_crash()
+	return hop
+
+
 ## key of the list -> {"listed", "formats" (hex, not prepared), "on" (names)}, for what is not prepared.
 static func missing(host: Node) -> Dictionary:
-	var listed: Dictionary = {}
-	for part: String in ["", "later_"]:
-		for item: Variant in ShaderPreheat._listed(part):
-			listed[_name_of(item)] = true
-	var layouts: Dictionary = ShaderPreheat._layouts().duplicate(true)
-	var late: Dictionary = ShaderPreheat._layouts("later_layouts")
-	for key: String in late:
-		(layouts.get_or_add(key, []) as Array).append_array(late[key])
+	var ready: Array = prepared()
 	var out: Dictionary = {}
 	var all: Dictionary = everything(host)
 	for what: String in all:
@@ -105,9 +133,22 @@ static func missing(host: Node) -> Dictionary:
 			continue
 		for g: Node in [n] + n.find_children("*", "GeometryInstance3D", true, false):
 			if g is GeometryInstance3D:
-				_look(g, what, listed, layouts, out)
+				_look(g, what, ready[0], ready[1], out)
 		n.free()
 	return out
+
+
+## What the shared list makes ready: [names of shaders and materials, name -> vertex formats].
+static func prepared() -> Array:
+	var listed: Dictionary = {}
+	for part: String in ["", "later_"]:
+		for item: Variant in ShaderPreheat._listed(part):
+			listed[_name_of(item)] = true
+	var layouts: Dictionary = ShaderPreheat._layouts().duplicate(true)
+	var late: Dictionary = ShaderPreheat._layouts("later_layouts")
+	for key: String in late:
+		(layouts.get_or_add(key, []) as Array).append_array(late[key])
+	return [listed, layouts]
 
 
 static func _name_of(item: Variant) -> String:

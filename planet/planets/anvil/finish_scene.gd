@@ -1,32 +1,40 @@
 class_name AnvilFinish
 extends Node3D
-## [anvil-finish] Anvil's finish moment: the last furnace goes out and the sky clears. Thirty calm
-## seconds at The Pour (AnvilSites "lava_forge", the restored set), five shots, no shake, no flash:
-##   1. pour   from down the channel: a bright stream falls from the furnace mouth and the last
-##             pour runs toward us (a hot core, a soft glow on the ground and the air beside it);
-##   2. cool   over the pool, looking back: the pour crusts over from orange to dark and lichen,
-##             red-leaf and the first green come up along the channel;
-##   3. sky    low under the chimney: the last smoke drifts off and the brown lid of smog thins to
-##             the planet's clean sky, blue with white cloud and a low warm sun;
-##   4. ingot  close: the foundry's last metal, a bronze ring with a seed struck into it, in its
-##             sand mould (Lumi and Juno beside it, their own models and idle motion, untouched);
-##   5. wide   high and held: The Pour green under a clear evening sky, and one line.
+## [anvil-finish] Anvil's finish: the last furnace in the system goes out. Forty-five calm seconds at
+## The Pour (AnvilSites "lava_forge", the restored set), eight shots, no shake, no flash:
+##   1. before  high over the works: black smoke from every stack to the horizon under a shut lid of
+##              smoke, red light, embers, soot, dry ground;
+##   2. pour    from down the channel: the last pour leaves the furnace;
+##   3. cool    over the pool, looking back: it crusts over and goes dark;
+##   4. stacks  over the furnace, down the rows of stacks: they go quiet one after another to the horizon;
+##   5. sky     low under the chimney: the lid tears open and the sun and a real sky stand behind it;
+##   6. ingot   close: the foundry's last metal, a ring with a seed struck into it, in its mould;
+##   7. garden  clean water comes down the old channel past the counting robot's numbered pots
+##              (data/homeward.json anvil_half: "Unauthorised gardens. 214 counts."); the last pot in
+##              the row has no number: he stopped counting. He himself is never seen;
+##   8. wide    the first shot's camera again: green on the slag, creeper on the stacks, turbines
+##              turning, and Anvil's first starry evening with the other four worlds in it, as
+##              green as this save has them. One line.
 ## It is a set of its own (its own site, sky, suns and camera, on a globe of Anvil's size so the
-## game's round-planet sky can light it): nothing in the game world is read or changed, no save
-## flag, no sound. It is not the game's ending and shows nothing of it. In play it is shown by
+## game's round-planet sky can light it): nothing in the game world is read or changed but how far
+## the other planets have come (Homeward.stored_pct), no save flag, no sound. In play it is shown by
 ## finish_show.gd (AnvilFinish.hook, at the end of this file).
+## Its parts: finish_air.gd (stacks, smoke, lid, embers), finish_garden.gd (plants, creeper, pots,
+## turbines), finish_sky.gd (the four worlds, cranes); what stands where and when it moves: finish.json.
 ##
 ## Interface (for the frame that shows it, finish_show.gd):
 ##   var scene := AnvilFinish.build(parent, opts)   # adds the set under `parent` (a Node3D in the
 ##                                                  # tree; in play: inside a SubViewport with its
 ##                                                  # own World3D, as story/space_stage.gd does)
+##   scene.raise() / scene.stands   with opts "in_pieces": builds the set a piece a frame; build()
+##                           without it does all of it at once (preview, tests)
 ##   scene.play()            starts from 0 and takes the camera
 ##   scene.finished          signal: the last frame is up (played through or skipped); the set
 ##                           holds that picture until the caller fades out and frees it
 ##   scene.skip()            jumps to the last frame and emits `finished` (once)
-##   scene.duration_s        30.0
-##   scene.seek(seconds)     sets the whole picture for that second (stills, tests); smoke and
-##                           haze are particles and only exact in a run played from 0
+##   scene.duration_s        45.0
+##   scene.seek(seconds)     sets the whole picture for that second (stills, tests); only the thin
+##                           dust haze is particles and exact only in a run played from 0
 ##   scene.cue(id, at_s)     signal at each sound cue (CUES): the sound thread hooks these
 ##   scene.line(text)        signal when the closing line is due (already through tr())
 ##   scene.camera            the film's Camera3D
@@ -37,53 +45,59 @@ extends Node3D
 ##   "caption" true   draw the closing line itself (a CanvasLayer in this viewport); false when the
 ##                    frame draws it from the `line` signal
 ##   "cast"    true   Lumi and Juno stand by the ingot
-##   "hour"    0.715  the set's time of day (0.5 = noon, 0.75 = sunset)
+##   "hour"           the set's time of day before the last shot's evening (0.5 = noon, 0.75 = sunset)
+##   "worlds"  {}     {planet id: 0..1} instead of this save's own (preview)
+##   "in_pieces" false   see raise()
+##   "rehearsal" false   finish_rehearsal.gd: the other worlds' pictures wait for its views to be drawn
 ## Skipping, pausing, letterbox, fade and music belong to the frame (finish_show.gd). On Low the
-## set has about half the plants and smoke; nothing in it needs screen glow. Preview and stills:
-## finish_preview.tscn (finish_preview.gd).
+## set has about half the plants and smoke; nothing in it needs screen glow. With Settings.reduced_motion
+## the camera stands still in each shot. Preview and stills: finish_preview.tscn (finish_preview.gd).
 
 signal finished
 signal cue(id: String, at_s: float)
 signal line(text: String)
 
-const DURATION: float = 30.0
+const DURATION: float = 45.0
 const SITE: String = "lava_forge"
 
 # l10n:begin
 const LINE: String = "The last furnace is out. The sky over Anvil clears."
 # l10n:end
-const LINE_AT: float = 26.0
+const LINE_AT: float = 40.6
 const LINE_FADE_S: float = 1.2
 
 ## The shots: [id, start second, camera from, camera to, look from, look to, fov from, fov to],
 ## in the site's own metres (furnace at -6, -18; the channel runs to the pool at 18, 30). Every
 ## move is slow and eased (_camera): it starts and comes to rest gently inside its shot.
-## The sky shot stands inside the ladle crane, so none of its legs is between it and the chimney.
+## The first and the last shot end on the same camera: before and after are one picture.
 const SHOTS: Array[Array] = [
-	["pour", 0.0, Vector3(3.2, 1.25, 3.4), Vector3(4.0, 1.7, 5.0), Vector3(-4.6, 2.3, -9.0), Vector3(-4.2, 2.2, -8.4), 52.0, 50.0],
-	["cool", 8.0, Vector3(27.0, 8.6, 39.0), Vector3(25.4, 9.6, 40.6), Vector3(11.0, 0.8, 12.0), Vector3(10.0, 1.0, 10.0), 46.0, 46.0],
-	["sky", 14.5, Vector3(19.5, 1.4, -3.6), Vector3(18.6, 1.4, -4.8), Vector3(-6.0, 15.0, -18.0), Vector3(-6.0, 18.2, -18.0), 68.0, 66.0],
-	["ingot", 20.5, Vector3(8.55, 1.5, 24.3), Vector3(8.8, 1.75, 23.3), Vector3(9.6, 0.75, 20.5), Vector3(9.45, 0.55, 20.8), 36.0, 32.0],
-	["wide", 25.0, Vector3(32.2, 12.8, 54.2), Vector3(33.0, 13.6, 55.6), Vector3(1.0, 8.6, -4.0), Vector3(1.0, 9.2, -4.0), 50.0, 50.0],
+	["before", 0.0, Vector3(33.0, 14.4, 55.6), Vector3(33.0, 13.6, 55.6), Vector3(1.0, 13.4, -4.0), Vector3(1.0, 13.4, -4.0), 50.0, 50.0],
+	["pour", 5.5, Vector3(3.2, 1.25, 3.4), Vector3(4.0, 1.7, 5.0), Vector3(-4.6, 2.3, -9.0), Vector3(-4.2, 2.2, -8.4), 52.0, 50.0],
+	["cool", 11.5, Vector3(27.0, 8.6, 39.0), Vector3(25.4, 9.6, 40.6), Vector3(11.0, 0.8, 12.0), Vector3(10.0, 1.0, 10.0), 46.0, 46.0],
+	["stacks", 16.5, Vector3(-9.0, 27.0, -46.0), Vector3(-10.4, 28.6, -48.4), Vector3(-104.0, 43.0, -223.0), Vector3(-104.0, 45.0, -223.0), 44.0, 42.0],
+	["sky", 22.5, Vector3(19.5, 1.4, -3.6), Vector3(18.6, 1.4, -4.8), Vector3(-9.0, 14.0, -21.0), Vector3(-9.0, 17.0, -21.0), 72.0, 70.0],
+	["ingot", 28.5, Vector3(8.75, 1.32, 23.35), Vector3(8.95, 1.2, 22.72), Vector3(9.55, 0.66, 20.6), Vector3(9.42, 0.53, 20.9), 38.0, 34.0],
+	["garden", 33.0, Vector3(6.2, 1.5, 15.6), Vector3(6.6, 1.35, 14.6), Vector3(13.3, 0.85, 8.1), Vector3(13.1, 0.8, 7.9), 48.0, 46.0],
+	["wide", 38.0, Vector3(32.0, 13.0, 54.0), Vector3(33.0, 13.6, 55.6), Vector3(1.0, 12.4, -4.0), Vector3(1.0, 13.4, -4.0), 50.0, 50.0],
 ]
 ## The last shot's drift comes to rest this many seconds after it starts, then holds.
-const WIDE_SETTLE_S: float = 3.4
+const WIDE_SETTLE_S: float = 4.5
 ## How far the sun's shadows reach in each shot (m): short and crisp on the ingot, long on the wide.
-const SHADOW_M: Array[float] = [70.0, 120.0, 150.0, 26.0, 240.0]
+const SHADOW_M: Array[float] = [200.0, 70.0, 120.0, 240.0, 150.0, 20.0, 50.0, 240.0]
 
 ## Sound cue points, for the sound thread: [second, id, what is on screen]. Emitted through `cue`.
 const CUES: Array[Array] = [
-	[0.0, "furnace_bed", "the furnace's low roar and the channel's hiss, already running"],
-	[0.8, "pour_start", "the tap opens: a bright stream falls into the channel and the last pour starts down it"],
-	[5.6, "tap_close", "the stream thins and stops, the furnace mouth dims; the roar starts to fall away"],
-	[8.0, "pour_pool", "cut to the pool: the pour reaches it, a soft quench"],
-	[10.0, "cooling", "the channel crusts over from the tap end: slow ticks of cooling metal, the roar gone by 12 s"],
-	[11.0, "first_green", "lichen, red-leaf and the first green shoots come up along the channel: a light, small rustle"],
-	[14.5, "last_smoke", "low under the chimney: its last smoke drifts off downwind (gone by 20 s): wind, open air"],
-	[16.5, "sky_clears", "the brown lid thins to blue with white clouds and a low warm sun: the air opens up"],
-	[20.5, "ingot", "close on the ring ingot in its mould, the seed stamp catching the sun: one soft metal ring-out"],
-	[25.0, "wide", "the held wide shot, The Pour green under a clear evening sky: the planet's own theme, quiet"],
-	[26.0, "line", "the closing line comes up"],
+	[0.0, "furnace_bed", "the works before: the furnace's low roar and the channel's hiss, already running"],
+	[6.3, "pour_start", "the tap opens: a bright stream falls into the channel and the last pour starts down it"],
+	[10.6, "tap_close", "the stream thins and stops, the furnace mouth dims; the roar starts to fall away"],
+	[11.8, "pour_pool", "over the pool: the pour reaches it, a soft quench"],
+	[13.2, "cooling", "the channel crusts over from the tap end: slow ticks of cooling metal, the roar gone"],
+	[17.0, "last_smoke", "the furnace's chimney goes quiet, then stack after stack to the horizon: wind, open air"],
+	[24.6, "sky_clears", "the lid of smoke tears open on blue sky, white cloud and a low warm sun; the first cranes"],
+	[28.5, "ingot", "close on the ring ingot in its mould, the seed stamp catching the sun: one soft metal ring-out"],
+	[33.0, "first_green", "water comes down the old channel past the numbered pots in flower: a light, small rustle"],
+	[38.0, "wide", "the first shot's camera again, everything grown: the planet's own theme, quiet"],
+	[40.6, "line", "the first starry evening with the other four worlds in it; the closing line comes up"],
 ]
 
 ## Where things stand, in site metres.
@@ -95,37 +109,49 @@ const LUMI_AT := Vector3(10.75, 0.0, 19.3)
 ## where the close shot's camera comes to rest.
 const MOULD_YAW: float = -0.6435
 const STAMP_FACES := Vector3(8.8, 0.0, 23.3)
-## The site's ground cover before the film greens it (the built set's own value comes back by the end).
-const BARE_COVER: float = 0.22
 ## How far out from the channel the green has spread by the end (m).
 const GREEN_REACH_M: float = 125.0
+const CFG_PATH: String = "res://planet/planets/anvil/finish.json"
+const AIR := preload("res://planet/planets/anvil/finish_air.gd")
+const GARDEN := preload("res://planet/planets/anvil/finish_garden.gd")
+const SKY := preload("res://planet/planets/anvil/finish_sky.gd")
 ## Nothing grows this close to the channel's middle (the melt and its slag banks).
 const CHANNEL_CLEAR_M: float = 2.4
 ## The site's own ground reaches this far; the film's first growth goes on past it (the wide shot).
 const SITE_R: float = 44.0
 const GROWTH_R: float = 100.0
 ## The set stands on Anvil's own globe for its sky (planet/sky_director.gd's round sky, the same
-## shader and data/globe_skies/anvil.json as in play): this far north, at this hour (0.75 = sunset),
+## shader and data/globe_skies/anvil.json as in play): this far north, at finish.json's hour,
 ## with the low sun standing in this direction from the site (x, z).
 const SITE_LAT_DEG: float = 15.0
-const HOUR: float = 0.715
-const SUN_FROM := Vector2(-0.98, -0.2)
+const SUN_FROM := Vector2(-0.9, -0.44)
 ## Cloud cover under the smog lid and in the cleared sky.
 const CLOUDS_FROM: float = 0.5
-const CLOUDS_TO: float = 0.34
+const CLOUDS_TO: float = 0.4
+const CLOUDS_EVENING: float = 0.12
+## The ground's own colours before the smoke is gone, under its soot.
+const SOOTED: float = 0.5
 
 var duration_s: float = DURATION
 var playing: bool = false
 var done: bool = false
 var t: float = 0.0
 var camera: Camera3D
+## The whole set stands (at once with build(), piece by piece with raise()).
+var stands: bool = false
+var cfg: Dictionary = {}
+var opts: Dictionary = {}
+var low: bool = false
+var air: AIR
+var garden: GARDEN
+var sky: SKY
 
 var _env: Environment
 var _sun: DirectionalLight3D
 var sky_director: SkyDirector
 
-var _opts: Dictionary = {}
-var _low: bool = false
+var _steps: Array[Callable] = []
+var _hour: float = 0.7
 var _kit: AnvilEnv
 var _site: Node3D
 var _site_root: Node3D
@@ -147,13 +173,12 @@ var _head_light: OmniLight3D
 var _pool_light: OmniLight3D
 var _wisps: CPUParticles3D
 var _wisp_mat: StandardMaterial3D
+var _ground_cols: Dictionary = {}  # the ground's own dust, rock and band colours
 var _cover_to: float = 0.88
 var _grass: Array[ShaderMaterial] = []
 var _plants: Array[Dictionary] = []  # {mm, xf: Array[Transform3D], d: PackedFloat32Array, last: float}
 var _line_pts: PackedVector2Array = PackedVector2Array()
 var _line_cum: PackedFloat32Array = PackedFloat32Array()
-var _smoke: CPUParticles3D
-var _smoke_mat: ShaderMaterial
 var _haze: CPUParticles3D
 var _haze_mat: StandardMaterial3D
 var _ring: MeshInstance3D
@@ -180,10 +205,10 @@ class Stand extends Node3D:
 
 
 ## Builds the set under `parent` and returns it (see the interface above).
-static func build(parent: Node3D, opts: Dictionary = {}) -> AnvilFinish:
+static func build(parent: Node3D, p_opts: Dictionary = {}) -> AnvilFinish:
 	var s := AnvilFinish.new()
 	s.name = "AnvilFinish"
-	s._opts = opts
+	s.opts = p_opts
 	parent.add_child(s)
 	return s
 
@@ -197,6 +222,18 @@ static func shot_at(at: float) -> int:
 	return i
 
 
+## The shot called `id` (index into SHOTS).
+static func shot_named(id: String) -> int:
+	for k: int in SHOTS.size():
+		if str(SHOTS[k][0]) == id:
+			return k
+	return 0
+
+
+static func shot_start(i: int) -> float:
+	return float(SHOTS[i][1])
+
+
 static func _ss(a: float, b: float, x: float) -> float:
 	return smoothstep(a, b, x)
 
@@ -207,9 +244,9 @@ func play() -> void:
 	_cue_i = 0
 	_line_sent = false
 	playing = true
-	if camera and bool(_opts.get("camera", true)):
+	if camera and bool(opts.get("camera", true)):
 		camera.current = true
-	for p: CPUParticles3D in [_smoke, _haze, _wisps]:
+	for p: CPUParticles3D in [_haze, _wisps]:
 		if p:
 			p.restart()
 	seek(0.0)
@@ -224,7 +261,7 @@ func skip() -> void:
 ## The whole picture for second `at`. Does not start or stop anything.
 func seek(at: float) -> void:
 	t = clampf(at, 0.0, DURATION)
-	if is_inside_tree() and _site != null:
+	if is_inside_tree() and stands:
 		_apply()
 
 
@@ -240,32 +277,141 @@ func _end() -> void:
 
 func _ready() -> void:
 	process_priority = 10  # after the cast
-	_low = Settings.quality <= 0
-	_site_root = Node3D.new()
-	_site_root.name = "Site"
-	add_child(_site_root)
-	_site = AnvilSites.build(_site_root, SITE, 5, 1.0)
-	_kit = _site_root.get_node("AnvilKit") as AnvilEnv
+	low = Settings.quality <= 0
+	cfg = AnvilEnv.load_json(CFG_PATH)
+	_hour = float(opts.get("hour", (cfg["sky"] as Dictionary)["hour"]))
 	camera = Camera3D.new()
 	camera.name = "FinishCamera"
 	camera.far = 5000.0
 	camera.near = 0.1
 	add_child(camera)
-	if bool(_opts.get("stage", true)):
-		_build_stage()
-	_hook_site()
-	_build_melt()
-	_build_air()
-	_build_ingot()
-	_build_growth()
-	if bool(_opts.get("cast", true)):
-		_build_cast()
-	if bool(_opts.get("caption", true)):
-		_build_caption()
-	_apply()
+	_site_root = Node3D.new()
+	_site_root.name = "Site"
+	add_child(_site_root)
+	_steps = [_build_site]
+	if bool(opts.get("stage", true)):
+		_steps.append(_build_stage)
+	_steps.append_array([_hook_site, _build_melt, _build_haze, _build_ingot, _build_growth, _build_parts])
+	if bool(opts.get("cast", true)):
+		_steps.append(_build_cast)
+	if bool(opts.get("caption", true)):
+		_steps.append(_build_caption)
+	if not bool(opts.get("in_pieces", false)):
+		while not _steps.is_empty():
+			_step()
+
+
+## With opts "in_pieces": builds the set, one piece a frame, under the caller's black. `stands` says
+## when it is all there. Goes on by itself; a set freed in the middle just stops.
+func raise() -> void:
+	while not _steps.is_empty():
+		_step()
+		await get_tree().process_frame
+
+
+func _step() -> void:
+	var was: int = Time.get_ticks_usec()
+	var step: Callable = _steps.pop_front()
+	step.call()
+	if DevHooks.has("finish-build-times"):
+		print("[anvil-finish] built %s in %.0f ms" % [step.get_method(), (Time.get_ticks_usec() - was) * 0.001])
+	if _steps.is_empty():
+		stands = true
+		_apply()
+
+
+func _build_site() -> void:
+	_site = AnvilSites.build(_site_root, SITE, 5, 1.0)
+	_kit = _site_root.get_node("AnvilKit") as AnvilEnv
+
+
+## The film's three helpers bring their own pieces, each a step of its own.
+func _build_parts() -> void:
+	air = AIR.new(self)
+	garden = GARDEN.new(self)
+	sky = SKY.new(self)
+	var more: Array[Callable] = air.steps()
+	more.append_array(garden.steps())
+	more.append_array(sky.steps())
+	more.append_array(_steps)
+	_steps = more
+
+
+# --- For the helpers ----------------------------------------------------------------------------
+
+func site() -> Node3D:
+	return _site
+
+
+## The ground point `m` metres straight ahead of the first and last shot's camera and `side` metres
+## to its right, `y` up (site metres).
+func ahead(m: float, side: float, y: float = 0.0) -> Vector3:
+	var s: Array = SHOTS[SHOTS.size() - 1]
+	var eye: Vector3 = s[3]
+	var f: Vector3 = (s[5] as Vector3) - eye
+	f = Vector3(f.x, 0.0, f.z).normalized()
+	var at: Vector3 = eye + f * m + Vector3(-f.z, 0.0, f.x) * side
+	return Vector3(at.x, y, at.z)
+
+
+## A direction in the sky (site axes): degrees right of the last shot's middle, degrees up.
+func toward(right_deg: float, up_deg: float) -> Vector3:
+	var f: Vector3 = (ahead(1.0, 0.0) - ahead(0.0, 0.0)).rotated(Vector3.UP, -deg_to_rad(right_deg))
+	return (f * cos(deg_to_rad(up_deg)) + Vector3.UP * sin(deg_to_rad(up_deg))).normalized()
+
+
+func line_at(m: float) -> Vector3:
+	return _line_at(m)
+
+
+func line_dist(p: Vector2) -> float:
+	return _line_dist(p)
+
+
+func pool_at() -> Vector3:
+	return _pool_at
+
+
+## Places nothing may grow: the mould, Lumi, the row of pots and the close shots' own cameras.
+func keep_clear(at: Vector3) -> bool:
+	var p := Vector2(at.x, at.z)
+	if p.distance_to(Vector2(MOULD_AT.x, MOULD_AT.z)) < 1.9 or p.distance_to(Vector2(LUMI_AT.x, LUMI_AT.z)) < 1.3:
+		return true
+	for k: int in 6:
+		var pot: Vector3 = garden.pot_at(k)
+		# Nor right in front of a pot, where it would hide the number.
+		var foot := Vector2(pot.x, pot.z)
+		var eye: Vector3 = SHOTS[shot_named("garden")][3]
+		var front: Vector2 = foot + (Vector2(eye.x, eye.z) - foot).limit_length(3.2)
+		if p.distance_to(Geometry2D.get_closest_point_to_segment(p, foot, front)) < 0.75:
+			return true
+	for i: int in [1, 4, 5, 6]:
+		if p.distance_to(Vector2((SHOTS[i][3] as Vector3).x, (SHOTS[i][3] as Vector3).z)) < 1.6 or p.distance_to(Vector2((SHOTS[i][2] as Vector3).x, (SHOTS[i][2] as Vector3).z)) < 1.6:
+			return true
+	return false
+
+
+## Plants whose transforms the film grows as the green reaches them (d = metres it has to come).
+func grow_by_reach(mm: MultiMesh, xf: Array[Transform3D], d: PackedFloat32Array) -> void:
+	_plants.append({"mm": mm, "xf": xf, "d": d, "last": -1.0})
+
+
+## The colour far things sink into this second.
+func air_colour() -> Color:
+	return _env.fog_light_color if _env else Color(0.5, 0.4, 0.34)
+
+
+func sun_in_view() -> Vector3:
+	return camera.global_basis.inverse() * _sun.global_basis.z if _sun else Vector3(-0.5, 0.6, 0.4)
+
+
+func sun_in_site() -> Vector3:
+	return _site.global_basis.inverse() * _sun.global_basis.z if _sun else Vector3(-0.8, 0.3, -0.5)
 
 
 func _process(delta: float) -> void:
+	if sky:
+		sky.settle()
 	if not playing:
 		return
 	t = minf(t + delta, DURATION)
@@ -289,7 +435,7 @@ func _process(delta: float) -> void:
 ## on a globe of Anvil's size for it, turned so the evening sun stands where the shots want it.
 func _build_stage() -> void:
 	var radius: float = GlobeSize.radius_m("anvil")
-	var hour: float = float(_opts.get("hour", HOUR))
+	var hour: float = _hour
 	var up: Vector3 = Basis(Vector3.RIGHT, deg_to_rad(SITE_LAT_DEG - 90.0)) * Vector3.UP
 	var s1: Vector3 = SkyDirector.sphere_sun_dir(SkyDirector.spin_for_local_time(hour, up))
 	var toward: Vector3 = s1 - up * s1.dot(up)
@@ -299,12 +445,12 @@ func _build_stage() -> void:
 	_site_root.transform = Transform3D(Basis(toward * from.x + across * from.y, up, toward * from.y - across * from.x), up * radius)
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
-	var sky := Sky.new()
+	var dome := Sky.new()
 	_sky_mat = ShaderMaterial.new()
 	_sky_mat.shader = load("res://planet/orbit/orbit_sky.gdshader")
-	sky.sky_material = _sky_mat
-	sky.process_mode = Sky.PROCESS_MODE_REALTIME
-	env.sky = sky
+	dome.sky_material = _sky_mat
+	dome.process_mode = Sky.PROCESS_MODE_REALTIME
+	env.sky = dome
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
 	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_AGX
@@ -327,7 +473,7 @@ func _build_stage() -> void:
 	_sun.shadow_enabled = true
 	_sun.light_angular_distance = 0.6
 	add_child(_sun)
-	Settings.apply_render_quality(env, get_viewport())  # Low and software GL: no glow, SSAO or volumetric fog
+	Settings.apply_render_quality(env, null)  # Low and software GL: no glow, SSAO or volumetric fog
 	Settings.apply_sun_quality(_sun)
 	sky_director = SkyDirector.new()
 	sky_director.name = "FinishSky"
@@ -357,24 +503,45 @@ func _build_stage() -> void:
 	pm.size = Vector2(7000, 7000)
 	back.mesh = pm
 	back.position.y = -0.22
-	# The plain beyond the site takes the same ground, and greens over with it (_apply).
-	_far_mat = _kit.terrain_mat.duplicate() as ShaderMaterial
+	# The plain beyond the site takes the same colours, and greens over a little behind it (_apply).
+	_far_mat = ShaderMaterial.new()
+	_far_mat.shader = preload("res://planet/planets/anvil/finish_plain.gdshader")
 	back.material_override = _far_mat
 	_site_root.add_child(back)
-	# Far ground: a few low rises on the plain, so the horizon is land and not a ruled line.
+	# Far ground: low rises on the plain and two ranges of old slag hills behind them, so the horizon
+	# is land in layers and not a ruled line.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4107
-	for k: int in 9:
+	var heaps: Array[ArrayMesh] = []
+	for k: int in 5:
+		heaps.append(AnvilProps.slag_mesh(900 + k))
+	for k: int in 34:
 		var hill := MeshInstance3D.new()
 		hill.name = "FarRise%d" % k
-		hill.mesh = AnvilProps.slag_mesh(900 + k)
+		hill.mesh = heaps[k % heaps.size()]
 		var a: float = TAU * (k + rng.randf() * 0.6) / 9.0
-		var r: float = rng.randf_range(330.0, 620.0)
+		var r: float = rng.randf_range(360.0, 640.0)
 		var w: float = rng.randf_range(90.0, 170.0)
-		hill.transform = Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * rng.randf_range(0.1, 0.17), w * 0.7)), Vector3(cos(a) * r, -3.0, sin(a) * r))
+		var up_k: float = rng.randf_range(0.1, 0.17)
+		if k >= 9:
+			a = TAU * (k - 9 + rng.randf() * 0.7) / 25.0
+			r = rng.randf_range(1000.0, 1700.0)
+			w = rng.randf_range(230.0, 420.0)
+			up_k = rng.randf_range(0.16, 0.3)
+		hill.transform = Transform3D(Basis(Vector3.UP, rng.randf() * TAU) * Basis.from_scale(Vector3(w, w * up_k, w * 0.7)), Vector3(cos(a) * r, -3.0, sin(a) * r))
 		hill.material_override = _far_mat
 		hill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_site_root.add_child(hill)
+	# Old slag tips between the stacks, so the plain is not empty.
+	for p: Array in cfg["tips"]["list"]:
+		var tip := MeshInstance3D.new()
+		tip.name = "Tip"
+		tip.mesh = heaps[int(p[0]) % heaps.size()]
+		var tw: float = p[2]
+		tip.transform = Transform3D(Basis(Vector3.UP, tw) * Basis.from_scale(Vector3(tw, tw * 0.3, tw * 0.7)), ahead(p[0], p[1], -0.6))
+		tip.material_override = _far_mat
+		tip.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		_site_root.add_child(tip)
 
 
 ## The parts of the built site the film moves: the channel, the pool, the tap, the ground cover
@@ -414,6 +581,8 @@ func _hook_site() -> void:
 		tap.material_override = _tap
 		_tap_at = tap.position
 	_cover_to = float(_kit.terrain_mat.get_shader_parameter("restore"))
+	for key: String in ["dust_col", "rock_col", "band_col"]:
+		_ground_cols[key] = _as_v3(_kit.terrain_mat.get_shader_parameter(key))
 	for n: Node in _site.get_children():
 		var mmi: MultiMeshInstance3D = n as MultiMeshInstance3D
 		if mmi == null or mmi.multimesh == null or not String(mmi.name).begins_with("Plants_"):
@@ -542,7 +711,7 @@ func _build_melt() -> void:
 	# screen, which differs between the renderers: this is the calm, safe stand-in.)
 	_wisps = CPUParticles3D.new()
 	_wisps.name = "HeatRise"
-	_wisps.amount = 10 if _low else 18
+	_wisps.amount = 10 if low else 18
 	_wisps.lifetime = 5.0
 	_wisps.preprocess = 5.0
 	_wisps.local_coords = false
@@ -666,45 +835,12 @@ func _strip_mesh(half_w: float, y: float) -> ArrayMesh:
 	return st.commit()
 
 
-## The chimney's smoke and the rust haze drifting through the site (both thin out and stop).
-func _build_air() -> void:
-	var frame: Basis = _site_root.global_basis
-	_smoke = CPUParticles3D.new()
-	_smoke.name = "LastSmoke"
-	_smoke.amount = 26 if _low else 44
-	_smoke.lifetime = 11.0
-	_smoke.preprocess = 11.0
-	_smoke.local_coords = false
-	_smoke.fixed_fps = 0
-	var q := QuadMesh.new()
-	q.size = Vector2(1, 1)
-	_smoke_mat = ShaderMaterial.new()
-	_smoke_mat.shader = preload("res://planet/planets/anvil/finish_smoke.gdshader")
-	q.material = _smoke_mat
-	_smoke.mesh = q
-	_smoke.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
-	_smoke.emission_sphere_radius = 0.8
-	_smoke.direction = Vector3(0.55, 1.0, 0.36)
-	_smoke.spread = 7.0
-	_smoke.initial_velocity_min = 1.5
-	_smoke.initial_velocity_max = 2.1
-	_smoke.gravity = frame * Vector3(0.42, 0.02, 0.28)  # the site's wind
-	_smoke.angle_min = -180.0
-	_smoke.angle_max = 180.0
-	var sc := Curve.new()
-	sc.add_point(Vector2(0, 0.22))
-	sc.add_point(Vector2(0.35, 0.7))
-	sc.add_point(Vector2(1, 1.0))
-	_smoke.scale_amount_curve = sc
-	_smoke.scale_amount_min = 8.0
-	_smoke.scale_amount_max = 12.5
-	_smoke.color_ramp = _kit._fade_ramp(0.56)
-	_smoke.position = CHIMNEY_TOP
-	_site.add_child(_smoke)
+## The rust haze drifting through the site (it thins out and stops; the smoke is finish_air.gd's).
+func _build_haze() -> void:
 	var dust: Color = AnvilEnv.col((_kit.entry.get("palette", {}) as Dictionary).get("dust"), Color(0.78, 0.4, 0.24))
 	_haze = CPUParticles3D.new()
 	_haze.name = "RustHaze"
-	_haze.amount = 8 if _low else 14
+	_haze.amount = 8 if low else 14
 	_haze.lifetime = 16.0
 	_haze.preprocess = 16.0
 	_haze.local_coords = false
@@ -744,9 +880,9 @@ func _build_ingot() -> void:
 	iron.set_shader_parameter("rough", 0.66)
 	iron.set_shader_parameter("metal_k", 0.35)
 	var worn := StandardMaterial3D.new()  # edges handled a thousand times
-	worn.albedo_color = Color(0.42, 0.36, 0.32)
+	worn.albedo_color = Color(0.17, 0.135, 0.115)
 	worn.metallic = 0.6
-	worn.roughness = 0.46
+	worn.roughness = 0.52
 	var flask := MeshInstance3D.new()
 	flask.name = "Flask"
 	flask.mesh = _frame_mesh(0.86, 0.74, 0.34)
@@ -814,6 +950,7 @@ func _build_ingot() -> void:
 		root.add_child(lug)
 	_ring_mat = ShaderMaterial.new()
 	_ring_mat.shader = preload("res://planet/planets/anvil/finish_ingot.gdshader")
+	_ring_mat.set_shader_parameter("top_y", 0.15)
 	_ring_mat.set_shader_parameter("metal", Color(0.82, 0.63, 0.44))  # data/museum.json's colour for the relic
 	var to_cam: Vector3 = (STAMP_FACES - MOULD_AT).rotated(Vector3.UP, -MOULD_YAW)
 	var phi: float = atan2(to_cam.x, to_cam.z)
@@ -821,7 +958,7 @@ func _build_ingot() -> void:
 	_ring_mat.set_shader_parameter("stamp_turn", -phi)
 	_ring = MeshInstance3D.new()
 	_ring.name = "Ring"
-	_ring.mesh = _ring_mesh(0.2, 0.54, 0.13, 0.02, 64)
+	_ring.mesh = _ring_mesh(0.21, 0.54, 0.15, 0.05, 128)
 	_ring.material_override = _ring_mat
 	_ring.position.y = 0.215  # its top a finger above the sand
 	root.add_child(_ring)
@@ -860,7 +997,16 @@ static func _frame_mesh(outer: float, inner: float, h: float) -> ArrayMesh:
 
 ## A flat-topped band: inner and outer radius, height, bevel, sides. Base at y 0.
 static func _ring_mesh(r_in: float, r_out: float, h: float, bev: float, sides: int) -> ArrayMesh:
-	var prof: Array[Vector2] = [Vector2(r_in, 0.0), Vector2(r_in, h - bev), Vector2(r_in + bev, h), Vector2(r_out - bev, h), Vector2(r_out, h - bev), Vector2(r_out, 0.0)]
+	# Rounded shoulders: a quarter turn in six steps each, so light runs round the band and does not
+	# stop at an edge.
+	var prof: Array[Vector2] = [Vector2(r_in, 0.0)]
+	for q: int in 7:
+		var a: float = PI * 0.5 * q / 6.0
+		prof.append(Vector2(r_in + bev * (1.0 - cos(a)), h - bev + bev * sin(a)))
+	for q: int in 7:
+		var a: float = PI * 0.5 * q / 6.0
+		prof.append(Vector2(r_out - bev + bev * sin(a), h - bev + bev * cos(a)))
+	prof.append(Vector2(r_out, 0.0))
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for s: int in sides:
@@ -876,11 +1022,26 @@ static func _ring_mesh(r_in: float, r_out: float, h: float, bev: float, sides: i
 			# Face normal from the profile (pointing out of the band), smooth round the ring.
 			var e: Vector2 = (p1 - p0).normalized()
 			var n2 := Vector2(-e.y, e.x)
-			var n0 := Vector3(cos(a0) * n2.x, n2.y, sin(a0) * n2.x)
-			var n1 := Vector3(cos(a1) * n2.x, n2.y, sin(a1) * n2.x)
-			_tri(st, v00, v10, v11, n0, n0, n1)
-			_tri(st, v00, v11, v01, n0, n1, n1)
+			# Smooth over the shoulders, where the next piece of the profile goes on turning.
+			var na: Vector2 = _turned(prof, k, n2)
+			var nb: Vector2 = _turned(prof, k + 1, n2)
+			var n00 := Vector3(cos(a0) * na.x, na.y, sin(a0) * na.x)
+			var n01 := Vector3(cos(a1) * na.x, na.y, sin(a1) * na.x)
+			var n10 := Vector3(cos(a0) * nb.x, nb.y, sin(a0) * nb.x)
+			var n11 := Vector3(cos(a1) * nb.x, nb.y, sin(a1) * nb.x)
+			_tri(st, v00, v10, v11, n00, n10, n11)
+			_tri(st, v00, v11, v01, n00, n11, n01)
 	return st.commit()
+
+
+## The profile's normal at point `i`: the mean of the pieces that meet there.
+static func _turned(prof: Array[Vector2], i: int, own: Vector2) -> Vector2:
+	var sum := Vector2.ZERO
+	for k: int in [i - 1, i]:
+		if k >= 0 and k < prof.size() - 1:
+			var e: Vector2 = (prof[k + 1] - prof[k]).normalized()
+			sum += Vector2(-e.y, e.x)
+	return sum.normalized() if sum.length() > 0.01 else own
 
 
 ## One triangle, wound so that it faces along its normals (Godot's front faces are clockwise).
@@ -989,7 +1150,7 @@ func _build_growth() -> void:
 				if open.has(key + Vector2i(dx, dz)):
 					return float(open[key + Vector2i(dx, dz)])
 		return NAN
-	var scale_n: float = 0.5 if _low else 1.0
+	var scale_n: float = 0.5 if low else 1.0
 	# [name, mesh, kind, early, count, by channel share, scale min, scale max, colours, drift (noise gate)]
 	var layers: Array[Array] = [
 		["Growth_lichen", _lichen_mesh(), 2, 16.0, 1500, 0.1, 0.22, 1.0, [lichen * 0.85, lichen.lerp(Color(0.56, 0.58, 0.48), 0.6), lichen.lerp(Color(0.6, 0.5, 0.24), 0.55)], -1.0],
@@ -1099,20 +1260,24 @@ func _build_caption() -> void:
 
 func _apply() -> void:
 	# The pour: its head runs the channel, the cooling follows from the tap end.
-	var head: float = lerpf(-3.0, _pour_len + 6.0, _ss(0.8, 8.4, t) * 0.35 + clampf((t - 0.8) / 7.6, 0.0, 1.0) * 0.65)
-	var tail: float = lerpf(-20.0, _pour_len + 22.0, _ss(6.5, 17.5, t))
+	var head: float = lerpf(-3.0, _pour_len + 6.0, _ss(6.3, 12.2, t) * 0.35 + clampf((t - 6.3) / 5.6, 0.0, 1.0) * 0.65)
+	var tail: float = lerpf(-20.0, _pour_len + 22.0, _ss(10.8, 18.2, t))
 	_pour.set_shader_parameter("head", head)
 	_pour.set_shader_parameter("tail", tail)
-	_pour.set_shader_parameter("seam", 1.0 - _ss(13.0, 25.0, t))
+	_pour.set_shader_parameter("seam", 1.0 - _ss(14.5, 27.0, t))
 	_pour.set_shader_parameter("clock", t)
 	_strip.set_shader_parameter("head", head)
 	_strip.set_shader_parameter("tail", tail)
-	var pool_heat: float = lerpf(0.06, 0.78, _ss(7.6, 10.0, t)) * lerpf(1.0, 0.05, _ss(11.0, 21.5, t))
+	var pool_heat: float = lerpf(0.06, 0.78, _ss(11.3, 13.0, t)) * lerpf(1.0, 0.05, _ss(13.4, 20.0, t))
 	_pool.set_shader_parameter("pool_heat", pool_heat)
-	_pool.set_shader_parameter("seam", 1.0 - _ss(16.0, 25.0, t))
+	_pool.set_shader_parameter("seam", 1.0 - _ss(16.0, 27.0, t))
 	_pool.set_shader_parameter("clock", t)
-	var fire: float = 1.0 - _ss(5.6, 10.5, t)  # the furnace itself
-	var running: float = _ss(0.7, 1.5, t) * (1.0 - _ss(5.2, 6.6, t))  # the stream from the tap
+	# And water comes down it, in the end.
+	var g: Dictionary = cfg["garden"]
+	_pour.set_shader_parameter("water_head", lerpf(-6.0, _pour_len + 8.0, clampf((t - float(g["water"][0])) / (float(g["water"][1]) - float(g["water"][0])), 0.0, 1.0)))
+	_pool.set_shader_parameter("water", _ss(float(g["pool"][0]), float(g["pool"][1]), t))
+	var fire: float = 1.0 - _ss(10.4, 15.5, t)  # the furnace itself
+	var running: float = _ss(6.2, 7.0, t) * (1.0 - _ss(10.0, 11.3, t))  # the stream from the tap
 	_tap.set_shader_parameter("heat", 0.1 + 0.9 * fire)
 	_tap.set_shader_parameter("clock", t)
 	_stream.visible = running > 0.03
@@ -1123,7 +1288,7 @@ func _apply() -> void:
 	_tap_light.light_energy = 3.0 * fire * breath
 	_tap_light.visible = fire > 0.01
 	_halo_set(_tap_halo, 0.5 * fire * breath)
-	var head_on: float = _ss(0.8, 1.6, t) * (1.0 - _ss(7.4, 8.6, t))
+	var head_on: float = _ss(6.3, 7.1, t) * (1.0 - _ss(11.2, 12.4, t))
 	var head_at: Vector3 = _line_at(clampf(head - 3.0, 0.0, _pour_len))
 	_head_halo.position = head_at + Vector3(0.0, 0.5, 0.0)
 	_halo_set(_head_halo, 0.42 * head_on * breath)
@@ -1134,22 +1299,26 @@ func _apply() -> void:
 	_halo_set(_pool_halo, 0.32 * pool_glow)
 	_pool_light.light_energy = 2.6 * pool_glow
 	_pool_light.visible = pool_glow > 0.01
-	_wisps.emitting = playing and t < 9.0
-	_wisps.visible = t < 14.0
+	_wisps.emitting = playing and t < 12.0
+	_wisps.visible = t < 16.5
 	_wisp_mat.albedo_color.a = fire
-	# Green: lichen, red-leaf and the first shoots, then the meadow, out from the channel.
-	var green: float = _ss(9.0, 24.0, t)
-	_kit.terrain_mat.set_shader_parameter("restore", lerpf(BARE_COVER, _cover_to, _ss(8.0, 24.5, t)))
+	# Green: a little lichen while it cools, then, once there is light, the meadow out from the channel.
+	var from: float = g["green"][0]
+	var to: float = g["green"][1]
+	var green: float = _ss(from, to, t)
+	_kit.terrain_mat.set_shader_parameter("restore", _cover_to * _ss(from - 6.0, to, t))
+	_kit.cover_heaps(_cover_to * _ss(from - 6.0, to, t))
 	var reach: float = GREEN_REACH_M * green
 	if _far_mat:  # the plain: rust to moss and olive, a little behind the site
-		var far: float = _ss(13.0, 25.0, t)
+		var far: float = _ss(from + 2.0, to + 1.0, t)
 		var src: ShaderMaterial = _kit.terrain_mat
-		_far_mat.set_shader_parameter("restore", src.get_shader_parameter("restore"))
-		_far_mat.set_shader_parameter("site_inv", src.get_shader_parameter("site_inv"))
-		_far_mat.set_shader_parameter("site_shift", src.get_shader_parameter("site_shift"))
+		_far_mat.set_shader_parameter("green", far)
+		_far_mat.set_shader_parameter("to_site", _site.global_transform.affine_inverse())
 		for key: String in ["dust_col", "rock_col", "band_col"]:
-			var c: Vector3 = _as_v3(src.get_shader_parameter(key))
-			_far_mat.set_shader_parameter(key, c.lerp(Vector3(0.3, 0.37, 0.19), far * (0.78 if key == "dust_col" else 0.45)))
+			var c: Vector3 = (_ground_cols[key] as Vector3) * lerpf(SOOTED, 1.0, _ss(18.0, 30.0, t))
+			src.set_shader_parameter(key, c)
+			if key != "band_col":
+				_far_mat.set_shader_parameter(key, c)
 	var inv: Transform3D = _site.global_transform.affine_inverse() if _site.is_inside_tree() else Transform3D.IDENTITY
 	for gm: ShaderMaterial in _grass:
 		gm.set_shader_parameter("reach", reach)
@@ -1165,38 +1334,42 @@ func _apply() -> void:
 		for i: int in xf.size():
 			var k: float = maxf(_ss(d[i], d[i] + 9.0, reach), 0.001)
 			mm.set_instance_transform(i, Transform3D(xf[i].basis * k, xf[i].origin))
-	# The ingot: poured with the pool, red at first, a warm bronze by the time the camera comes to it.
-	var cast: float = _ss(8.6, 10.2, t)
+	# The ingot: poured with the pool, red at first; the last of its glow leaves it while we look.
+	var cast: float = _ss(12.0, 13.4, t)
 	_ring.visible = cast > 0.0
 	_ring.scale = Vector3(1.0, maxf(cast, 0.02), 1.0)
-	var glow: float = 1.0 - _ss(11.0, 22.6, t)
+	var glow: float = lerpf(1.0, 0.42, _ss(14.0, 27.0, t)) * (1.0 - _ss(28.7, 31.2, t))
 	_ring_mat.set_shader_parameter("heat", glow * cast)
 	_sand_mat.set_shader_parameter("warm", glow * cast)
 	_ring_light.light_energy = 1.6 * glow * glow * cast
 	_ring_light.visible = _ring_light.light_energy > 0.01
-	_ingot_key.light_energy = 2.4 if shot_at(t) == 3 else 0.0
+	_ingot_key.light_energy = 2.4 * _ss(28.6, 31.0, t) if shot_at(t) == shot_named("ingot") else 0.0
 	_ingot_key.visible = _ingot_key.light_energy > 0.0
 	_camera()
-	# The air: smoke stops with the fire, the haze thins, the sky clears.
-	var clear: float = _ss(9.5, 21.5, t)
-	_smoke.emitting = playing and t < 16.2
-	_smoke.visible = t < 22.0
-	_smoke_mat.set_shader_parameter("fade", 1.0 - _ss(16.5, 21.0, t))
-	_haze.emitting = playing and t < 13.0
-	_haze.visible = t < 21.0
-	_haze_mat.albedo_color.a = 1.0 - _ss(9.0, 19.5, t)
-	_air(clear)
+	_haze.emitting = playing and t < 17.0
+	_haze.visible = t < 26.0
+	_haze_mat.albedo_color.a = 1.0 - _ss(16.0, 25.0, t)
+	var c2: Array = (cfg["sky"] as Dictionary)["clears"]
+	_air(_ss(float(c2[0]), float(c2[1]), t))
+	if air:
+		air.apply(t)
+		garden.apply(t)
+		sky.apply(t)
 	if _label:
 		_label.modulate.a = _ss(LINE_AT, LINE_AT + LINE_FADE_S, t)
 
 
-## The sky, fog and light for sky restore r (0 the smog lid .. 1 the planet's clean evening sky).
+## The sky, fog and light for sky restore r (0 the smog lid .. 1 the planet's clean evening sky). The
+## smoke lid (finish_air.gd) hangs in front of it: what it hides is ready when it tears.
 func _air(r: float) -> void:
 	if sky_director == null:
 		return
+	var sk: Dictionary = cfg["sky"]
+	var dusk: float = _ss(float(sk["evening"][0]), float(sk["evening"][1]), t)
+	sky_director.spin = SkyDirector.spin_for_local_time(lerpf(_hour, float(sk["hour_evening"]), dusk), _site_root.global_basis.y)
 	sky_director.haze = 1.0 - r
 	sky_director.clarity = r
-	sky_director.clouds = lerpf(CLOUDS_FROM, CLOUDS_TO, r)
+	sky_director.clouds = lerpf(lerpf(CLOUDS_FROM, CLOUDS_TO, r), CLOUDS_EVENING, dusk)
 	sky_director._cloud_t = 900.0 + t * 1.5
 	var had_hour: bool = GameState.flags.has("time_of_day")
 	var hour_was: Variant = GameState.flags.get("time_of_day")
@@ -1205,16 +1378,20 @@ func _air(r: float) -> void:
 		GameState.flags["time_of_day"] = hour_was
 	else:
 		GameState.flags.erase("time_of_day")
-	# The film's own air before it clears: the rust haze hangs thicker over the works.
-	var thick: float = 1.0 - _ss(0.0, 0.85, r)
-	_env.fog_density *= lerpf(1.0, 3.2, thick)
-	_sun.directional_shadow_max_distance = SHADOW_M[shot_at(t)] * (0.6 if _low else 1.0)
-	# The smoke is lit by the sun it drifts under.
-	var sun_view: Vector3 = camera.global_basis.inverse() * _sun.global_basis.z
-	_smoke_mat.set_shader_parameter("sun_view", sun_view)
-	var warm: Color = _sun.light_color
-	_smoke_mat.set_shader_parameter("lit_col", Color(0.34, 0.28, 0.24).lerp(Color(0.86 * warm.r, 0.78 * warm.g, 0.74 * warm.b), 0.35 + 0.65 * r))
-	_smoke_mat.set_shader_parameter("shade_col", Color(0.11, 0.09, 0.085).lerp(Color(0.24, 0.24, 0.29), r))
+	_sky_mat.set_shader_parameter("solar_wind", Vector3.ZERO)  # no aurora over the four worlds
+	# Under the lid: little sun gets through, and the air is thick and red-brown.
+	var under: float = 1.0 - (air.opened(t) if air else r)
+	_sun.light_energy *= lerpf(1.0, 0.34, under)
+	if sky_director.companion:
+		sky_director.companion.light_energy *= lerpf(1.0, 0.25, under)
+	_env.ambient_light_energy *= lerpf(1.0, 0.95, under)
+	if shot_at(t) == shot_named("sky"):  # low under the furnace, against the light: its near side stays readable
+		_env.ambient_light_energy *= 1.45
+	_env.fog_density *= lerpf(1.0, 1.5, under)
+	_env.fog_light_color = _env.fog_light_color.lerp(Color(0.37, 0.2, 0.125), under * 0.85)
+	_env.ambient_light_energy *= lerpf(1.0, 1.25, dusk)  # the first evening stays readable: it is the last picture
+	_sky_mat.set_shader_parameter("fog_col", _env.fog_light_color)
+	_sun.directional_shadow_max_distance = SHADOW_M[shot_at(t)] * (0.6 if low else 1.0)
 
 
 static func _as_v3(v: Variant) -> Vector3:
@@ -1238,6 +1415,8 @@ func _camera() -> void:
 	if i == SHOTS.size() - 1:  # the last shot eases to rest and holds
 		var u: float = clampf((t - start) / WIDE_SETTLE_S, 0.0, 1.0)
 		k = 1.0 - (1.0 - u) * (1.0 - u)
+	if Settings.reduced_motion:
+		k = 1.0
 	view((s[2] as Vector3).lerp(s[3], k), (s[4] as Vector3).lerp(s[5], k), lerpf(float(s[6]), float(s[7]), k))
 
 

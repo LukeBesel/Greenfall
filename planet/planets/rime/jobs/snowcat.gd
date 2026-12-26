@@ -669,7 +669,7 @@ func _physics_process(delta: float) -> void:
 	if not aboard:
 		return
 	var who: Patch = lumi() as Patch
-	if who != null and (bool(world.get("launching")) or not who.can_process() or OrbitSites.of(world).hop.flying):
+	if who != null and (world.get("launching") == true or not who.can_process() or OrbitSites.of(world).hop.flying):
 		leave(true)
 		return
 	cat.drive(_wish(who, delta), delta)

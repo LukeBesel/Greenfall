@@ -66,11 +66,6 @@ const LARGE_VOL: float = 2.5
 static func size_class(base_vol: float) -> int:
 	return SIZE_LARGE if base_vol >= LARGE_VOL else (SIZE_MEDIUM if base_vol >= 1.5 else SIZE_SMALL)
 var layout: CityLayout
-## Robot parts lying in the field. Nothing buries them any more (no digging); saves still carry them.
-var part_pos := PackedVector3Array()
-var part_type := PackedInt32Array()
-var part_rarity := PackedInt32Array()
-var part_found := PackedByteArray()
 ## Big immovable wrecks (cars, barriers...) for M1: {model, pos, yaw}. Mega-junk cleanup comes later.
 var landmarks: Array[Dictionary] = []
 ## Wilderness biome (PlanetData.BIOMES name) and its junk set (data/junk.json "biomes"); empty in cities.
@@ -662,7 +657,6 @@ func to_dict() -> Dictionary:
 		"seed": seed_value, "radius": radius, "natural_borders": natural_borders, "junk_gen": junk_gen,
 		"alive": Marshalls.raw_to_base64(piece_alive),
 		"clean": Marshalls.raw_to_base64(hex_clean),
-		"parts_found": Marshalls.raw_to_base64(part_found) if not part_found.is_empty() else "",
 	}
 
 
@@ -676,9 +670,6 @@ func apply_dict(d: Dictionary) -> bool:
 		return false
 	piece_alive = alive
 	hex_clean = clean
-	var pf: PackedByteArray = Marshalls.base64_to_raw(str(d.get("parts_found", "")))
-	if pf.size() == part_found.size():
-		part_found = pf
 	cleaned_count = 0
 	for id: int in hex_count():
 		hex_left[id] = 0.0

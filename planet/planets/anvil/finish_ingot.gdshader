@@ -8,9 +8,10 @@ render_mode diffuse_burley, specular_schlick_ggx;
 uniform vec3 metal : source_color = vec3(0.82, 0.63, 0.44);
 uniform float heat = 0.0;
 uniform vec2 stamp_at = vec2(0.0, 0.37);   // the seed's middle on the ring's top (x, z)
-uniform float stamp_len = 0.34;
-uniform float stamp_wid = 0.17;
+uniform float stamp_len = 0.3;
+uniform float stamp_wid = 0.16;
 uniform float stamp_turn = 0.0;            // radians
+uniform float fan_turn = 0.9;               // radians: where the light stands on the turned top
 uniform float top_y = 0.13;
 
 varying vec3 lp;
@@ -71,20 +72,35 @@ void fragment() {
 	const float SUNK = 0.014;
 	vec3 bump = normalize(vec3(dx * SUNK / e, 1.0, dz * SUNK / e));
 	// A light as-cast grain everywhere.
-	vec3 grain = vec3(vn(lp.xz * 90.0) - 0.5, 0.0, vn(lp.xz * 90.0 + 40.0) - 0.5) * 0.07;
+	vec3 grain = vec3(vn(lp.xz * 90.0) - 0.5, 0.0, vn(lp.xz * 90.0 + 40.0) - 0.5) * 0.035;
 	vec3 n2 = normalize(mix(n_obj, bump, top) + grain);
 	NORMAL = normalize((VIEW_MATRIX * vec4(mat3(MODEL_MATRIX) * n2, 0.0)).xyz);
-	vec3 alb = metal * vec3(0.98, 0.84, 0.66) * (0.9 + 0.16 * cast_n);
-	// The hollow holds the dark of the casting; its line and the ring's edges are rubbed bright.
-	alb = mix(alb, metal * vec3(0.2, 0.15, 0.12), d * 0.9);
-	// Its rim, where the punch pushed the metal up, is bright.
+	// Rubbed bronze: warm gold where it is polished, a redder brown where the casting's skin is left.
+	vec3 gold = metal * vec3(1.2, 1.0, 0.5);
+	vec3 skin = metal * vec3(0.74, 0.5, 0.34);
+	float shoulder = (1.0 - smoothstep(0.9, 0.995, n_obj.y)) * smoothstep(0.02, 0.35, n_obj.y);
+	float worn = clamp(0.62 + 0.55 * (cast_n - 0.5) + shoulder * 0.5, 0.0, 1.0);
+	worn = mix(worn, 0.86 + 0.12 * (cast_n - 0.5), top);  // turned smooth
+	vec3 alb = mix(skin, gold, worn);
+	// A fine line struck round the band inside each shoulder, as on a coin.
+	float r = length(lp.xz);
+	float line = (1.0 - smoothstep(0.002, 0.005, abs(r - 0.262))) + (1.0 - smoothstep(0.002, 0.005, abs(r - 0.482)));
+	line = clamp(line, 0.0, 1.0) * top;
+	alb = mix(alb, skin * 0.35, line * 0.8);
+	// The hollow holds the dark of the casting; its rim, where the punch pushed the metal up, is bright.
+	alb = mix(alb, metal * vec3(0.3, 0.2, 0.12), d * 0.85);
 	float rim = smoothstep(0.0, 0.25, d) * (1.0 - smoothstep(0.25, 0.7, d));
-	alb = mix(alb, metal * 1.15, rim * 0.6);
-	float edge = 1.0 - smoothstep(0.2, 0.9, abs(n_obj.y)) * (1.0 - smoothstep(0.0, 1.0, abs(n_obj.y)));
+	alb = mix(alb, gold * 1.1, rim * 0.7);
 	ALBEDO = alb;
-	METALLIC = mix(0.78, 0.3, d);
-	ROUGHNESS = clamp(mix(0.36, 0.5, cast_n) + d * 0.35 - rim * 0.12 - (1.0 - top) * 0.06 * edge, 0.15, 1.0);
+	METALLIC = mix(mix(0.92, 0.82, top), 0.45, max(d, line * 0.5));
+	ROUGHNESS = clamp(mix(0.44, 0.24, worn) + d * 0.3 - rim * 0.1, 0.12, 1.0);
 	SPECULAR = 0.5;
 	float temp = heat * (0.62 + 0.3 * cast_n - 0.25 * d);
-	EMISSION = ramp(temp) * 1.5;
+	// The top was turned smooth: the light stands on it in two soft fans, as on any lathed metal, and
+	// each fine groove takes it a little differently.
+	float th = atan(lp.z, lp.x);
+	float fan = pow(abs(cos(th - fan_turn)), 12.0) + 0.45 * pow(abs(cos(th - fan_turn - 1.15)), 16.0);
+	float groove = 0.8 + 0.4 * vn(vec2(r * 420.0, 3.0));
+	vec3 sheen = vec3(1.0, 0.7, 0.3) * fan * groove * top * (1.0 - d) * (1.0 - line) * (1.0 - smoothstep(0.0, 0.5, heat));
+	EMISSION = ramp(temp) * 1.5 + sheen * 0.62 + gold * rim * 0.25 * (1.0 - heat);
 }

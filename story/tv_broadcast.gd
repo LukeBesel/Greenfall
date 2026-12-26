@@ -41,6 +41,21 @@ var _layer: CanvasLayer
 var _caption: Label
 var _old_mat: Material
 var _done: bool = false
+var _bar: Subtitles  # the message bar carries the captions while it plays (subtitles on)
+var _lent: bool = false  # not asked of _bar: a freed one equals null, and the low place would stay on
+var _waiting: Array[Dictionary] = []
+var _frame_s: float = FRAME_S
+var _frame_elapsed: float = 0.0
+
+
+## How often the snow changes (times a second), and how far a speck is from mid grey: slow and pale
+## with Less flashing, as on the old sets in the ruins (story/vision_tvs.gd).
+static func snow_rate(calm: bool) -> float:
+	return 4.0 if calm else 30.0
+
+
+static func snow_grey(g: float, calm: bool) -> float:
+	return lerpf(0.3, 0.5, g) if calm else g
 
 
 static func caption(i: int) -> String:
@@ -71,6 +86,12 @@ func start() -> void:
 		screen.material_override = m
 	_build_overlay(tex)
 	_lock(true)
+	if Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
+		_bar = Subtitles.current
+		_lent = true
+		_waiting = _bar.lend()
+		Subtitles.force_low(true)
+		_caption.visible = false  # said once
 	frame = maxi(_hold, 0)
 	_static_t = STATIC_S
 	_update_caption()
@@ -117,11 +138,33 @@ func _build_overlay(tex: Texture2D) -> void:
 	vb.add_child(_caption)
 	var hint := PromptLabel.new(tr("{interact}  [k]/ Esc  [/k]turn it off"), 13, Color(0.6, 0.58, 0.52))
 	vb.add_child(hint)
+	MouseClose.add(_layer, tr("Close"), close)
 
 
 func _update_caption() -> void:
+	var line := tr(caption(frame))
+	# Each card has its own slot. This caption also appears on the set
+	# when there is no subtitle bar. Keep the full read, fades and gap.
+	_frame_elapsed = 0.0
+	_frame_s = maxf(FRAME_S, Subtitles.total_time(line, Settings.subtitle_hold))
 	if _caption:
-		_caption.text = tr(caption(frame))
+		_caption.text = line
+	if is_instance_valid(_bar):
+		_bar.keep_speech(_waiting, "tv")
+		_bar.show_now(line, "tv")
+
+
+func _release_bar() -> void:
+	if not _lent:
+		return
+	_lent = false
+	Subtitles.force_low(false)
+	if is_instance_valid(_bar):
+		_bar.keep_speech(_waiting, "tv")
+		_bar.give_back(_waiting)
+	else:
+		Subtitles.film_hold(false)
+	_bar = null
 
 
 func close() -> void:
@@ -131,6 +174,7 @@ func close() -> void:
 	if is_instance_valid(screen):
 		screen.material_override = _old_mat
 	_lock(false)
+	_release_bar()
 	finished.emit()
 	queue_free()
 
@@ -141,12 +185,13 @@ func _exit_tree() -> void:
 		if is_instance_valid(screen):
 			screen.material_override = _old_mat
 		_lock(false)
+		_release_bar()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if StoryScene.screen_over(world):
 		return
-	if _t > 0.5 and (event.is_action_pressed("interact") or event.is_action_pressed("ui_cancel")):
+	if _t > 0.5 and (Settings.just_pressed(event, "interact") or Settings.just_pressed(event, "ui_cancel")):
 		get_viewport().set_input_as_handled()
 		close()
 	else:
@@ -159,6 +204,7 @@ func _process(delta: float) -> void:
 	if StoryScene.screen_over(world):
 		return
 	_t += delta
+	_frame_elapsed += delta
 	_lock(true)  # a pause menu closed over it gave the controls back
 	var now: int = Time.get_ticks_msec()
 	_static_t = maxf(0.0, _static_t - ((now - _last_ms) / 1000.0 if _last_ms > 0 else delta))
@@ -168,8 +214,11 @@ func _process(delta: float) -> void:
 		want = _hold
 	elif _wall_step > 0.0:
 		want = mini(int((Time.get_ticks_msec() - _wall0) / 1000.0 / _wall_step), FRAMES.size() - 1)
-	elif _t >= FRAME_S * (frame + 1):
-		want = frame + 1
+	elif _frame_elapsed >= _frame_s:
+		# A hush or a slow draw may leave the actual line on screen longer.
+		# Start the next card fresh, even if this one ran far over time.
+		if not is_instance_valid(_bar) or not _bar.is_busy("tv"):
+			want = frame + 1
 	if want != frame:
 		if want >= FRAMES.size():
 			close()
@@ -179,6 +228,15 @@ func _process(delta: float) -> void:
 		_update_caption()
 		Audio.play("tv_static", randf_range(0.9, 1.2), -12.0)
 	picture.queue_redraw()
+
+
+## The drawings were timed against six consecutive 3.6 s shots. Extra
+## reading time holds the last pose without advancing the next shot.
+func _picture_time() -> float:
+	if _hold >= 0 or _wall_step > 0.0:
+		return _t
+	var pose := FRAME_S * 0.5 if Settings.reduced_motion else minf(_frame_elapsed, FRAME_S)
+	return frame * FRAME_S + pose
 
 
 func _lock(on: bool) -> void:
@@ -196,7 +254,7 @@ class _Picture extends Control:
 	func _draw() -> void:
 		if tv == null:
 			return
-		var t: float = tv._t
+		var t: float = tv._picture_time()
 		var kind: String = str(TvBroadcast.FRAMES[tv.frame]["kind"])
 		if kind == "static" or tv._static_t > 0.0:
 			_snow(1.0)
@@ -214,7 +272,7 @@ class _Picture extends Control:
 		# Scanlines and a light glitch band now and then (the caption stays readable).
 		for y: int in range(0, 240, 3):
 			draw_rect(Rect2(0, y, 320, 1), Color(0, 0, 0, 0.12))
-		if fmod(t, 2.3) < 0.12:
+		if fmod(t, 2.3) < 0.12 and not Settings.calm_light():
 			var gy: float = fmod(t * 97.0, 170.0)
 			draw_rect(Rect2(0, gy, 320, 6), Color(1, 1, 1, 0.12))
 		_snow(0.12)
@@ -283,11 +341,12 @@ class _Picture extends Control:
 		draw_string(f, Vector2(center.x - w * 0.5, center.y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, sz, col)
 
 	func _snow(amount: float) -> void:
-		rng.seed = int(tv._t * 30.0) * 7919 + 13
+		var calm: bool = Settings.calm_light()
+		rng.seed = int(tv._t * TvBroadcast.snow_rate(calm)) * 7919 + 13
 		if amount >= 1.0:
 			draw_rect(Rect2(0, 0, 320, 240), Color(0.2, 0.2, 0.22))
 		for k: int in int(900 * amount):
-			var g: float = rng.randf()
+			var g: float = TvBroadcast.snow_grey(rng.randf(), calm)
 			draw_rect(Rect2(rng.randf() * 320.0, rng.randf() * 240.0, rng.randf_range(1, 3), 1), Color(g, g, g, 0.8 if amount >= 1.0 else 0.35))
 
 	# --- frames ---
@@ -324,7 +383,7 @@ class _Picture extends Control:
 			draw_line(Vector2(cx - 18, y + 26), Vector2(cx - 26, y + 70), Color(0.2, 0.2, 0.22), 3.0)
 			draw_line(Vector2(cx + 18, y + 26), Vector2(cx + 26, y + 70), Color(0.2, 0.2, 0.22), 3.0)
 			draw_colored_polygon(PackedVector2Array([Vector2(cx - 6, y + 26), Vector2(cx + 6, y + 26), Vector2(cx, y + 62)]), Color(0.35, 0.33, 0.3))
-			draw_circle(Vector2(cx, y + 12), 3.0, Color(1.0, 0.2, 0.15) if fmod(t + k * 0.3, 1.0) < 0.6 else Color(0.5, 0.1, 0.08))
+			draw_circle(Vector2(cx, y + 12), 3.0, Color(1.0, 0.2, 0.15) if fmod(t + k * 0.3, 1.0) < 0.6 or Settings.calm_light() else Color(0.5, 0.1, 0.08))
 			draw_line(Vector2(cx, 0), Vector2(cx, y - 10), Color(0.15, 0.15, 0.17), 1.0)
 		_text(tr("BREAKING"), Vector2(160, 186), 12, Color(1.0, 0.85, 0.3))
 

@@ -62,6 +62,13 @@ func unregister(anchor: Node3D) -> void:
 			_items.remove_at(i)
 
 
+## Whether something to use with E stands within `metres` of a place, usable at the moment or not.
+func crowds(pos: Vector3, metres: float) -> bool:
+	return _items.any(func(e: Dictionary) -> bool:
+		var n: Variant = e["node"]
+		return is_instance_valid(n) and (n as Node3D).is_inside_tree() and (n as Node3D).global_position.distance_to(pos) < metres)
+
+
 func count() -> int:
 	return _items.size()
 
@@ -70,7 +77,7 @@ func count() -> int:
 func nearest(pos: Vector3) -> Dictionary:
 	var best: Dictionary = {}
 	var best_d: float = INF
-	var best_low: bool = true
+	var best_rank: int = 3
 	for i: int in range(_items.size() - 1, -1, -1):
 		var e: Dictionary = _items[i]
 		var nv: Variant = e["node"]
@@ -90,13 +97,19 @@ func nearest(pos: Vector3) -> Dictionary:
 		var en: Callable = e["enabled"]  # after the distance: some of them count a whole base's hexes
 		if en.is_valid() and not bool(en.call()):
 			continue
+		var words := _entry_prompt(e)
+		# Nothing on the screen, so no E either (the trash bin with no upgrade to buy). A marked build keeps
+		# its spot while it says nothing for a moment (a crane with its load in the air): no bale gets E there.
+		if words == "" and not bool(e.get("build", false)):
+			continue
 		# An entry marked "low" (an animal to pet) never takes E from a thing of the job in reach:
 		# a cat sitting by the rocket had the prompt and the key, and the rocket's list did not open.
-		var low: bool = bool(e.get("low", false))
-		if best.is_empty() or (best_low and not low) or (low == best_low and d < best_d):
+		# A line to read ("~ ") has nothing to use and comes last. Distance counts only within a rank.
+		var rank: int = 2 if words.begins_with("~ ") else (1 if bool(e.get("low", false)) else 0)
+		if rank < best_rank or (rank == best_rank and d < best_d):
 			best_d = d
 			best = e
-			best_low = low
+			best_rank = rank
 	return best
 
 
@@ -109,8 +122,18 @@ func prompt(pos: Vector3, bill: Dictionary = {}) -> String:
 		return ""
 	if e.has("price"):
 		bill.merge(e.price.call())
+	return _entry_prompt(e)
+
+
+static func _entry_prompt(e: Dictionary) -> String:
 	var p: Variant = e["prompt"]
 	return str((p as Callable).call()) if p is Callable else str(p)
+
+
+## A job may keep its spot even when the prompt disappears or only shows a note (HUD._prompt_text).
+static func wants_e(e: Dictionary) -> bool:
+	var line := _entry_prompt(e)
+	return not line.is_empty() and not line.begins_with("~ ")
 
 
 ## Uses the nearest entry; returns true if something was used.

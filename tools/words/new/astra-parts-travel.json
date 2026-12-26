@@ -1,0 +1,34 @@
+{
+  "You land with no Parts.": {
+    "de": "Du landest ohne Teile.",
+    "es": "Aterrizas sin piezas.",
+    "fr": "Tu atterris sans pièces.",
+    "ja": "パーツはゼロからだよ。",
+    "pt_BR": "Você pousa sem peças.",
+    "zh_CN": "登陆时没有零件。"
+  },
+  "These planets share Parts.": {
+    "de": "Ein Teilevorrat für beide Planeten.",
+    "es": "Estos planetas comparten las piezas.",
+    "fr": "Ces planètes partagent les pièces.",
+    "ja": "この二つの星ではパーツが共通だよ。",
+    "pt_BR": "Os dois planetas usam as mesmas peças.",
+    "zh_CN": "这两颗星球共用零件。"
+  },
+  "This planet has its own Parts.": {
+    "de": "Dieser Planet hat eigene Teile.",
+    "es": "Este planeta tiene sus propias piezas.",
+    "fr": "Cette planète a ses propres pièces.",
+    "ja": "パーツはこの星専用だよ。",
+    "pt_BR": "Este planeta tem suas próprias peças.",
+    "zh_CN": "这颗星球的零件单独计算。"
+  },
+  "Your Parts stay on %s.": {
+    "de": "Deine Teile bleiben auf %s.",
+    "es": "Tus piezas se quedan en %s.",
+    "fr": "Tes pièces restent sur %s.",
+    "ja": "パーツは%sに残るよ。",
+    "pt_BR": "Suas peças ficam em %s.",
+    "zh_CN": "你的零件留在%s。"
+  }
+}

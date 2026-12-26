@@ -51,13 +51,16 @@ var _page: int = 0
 # --- Where things stand -------------------------------------------------------------------------------
 
 func plan() -> Array:
+	var home: RimeHubSite = base()
 	var found: Array = []
 	for k: int in 3:
 		var spot: Array = []
 		for apart: float in [40.0, 22.0, 6.0]:
 			var keep: Array = found.map(func(s: Array) -> Array: return s + [apart])
 			spot = await find_pitch(3.0, float(step["near"]), float(step["far"]), keep)
-			if not is_inside_tree() or not spot.is_empty():
+			if not _same_base(home):
+				return []
+			if not spot.is_empty():
 				break
 		if spot.is_empty():
 			return []
@@ -72,20 +75,23 @@ func plan() -> Array:
 
 func lay_out() -> void:
 	set_process(false)
-	if not state().get("dishes") is Array or base() == null:
+	var home: RimeHubSite = base()
+	if not state().get("dishes") is Array or home == null:
 		return
 	_count_signals()
 	_eye = Node3D.new()
 	add_child(_eye)
 	_put_receiver()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_put_sky_dish()
 	for k: int in 3:
-		await get_tree().process_frame
-		if not is_inside_tree() or base() == null:
+		if not await _base_frame():
 			return
 		_put_dish(k)
 		await _put_cable(k)
+		if not _same_base(home):
+			return
 	_dress()
 
 
@@ -150,7 +156,7 @@ func _put_cable(k: int) -> void:
 				lamps.append(Transform3D(Basis(), on + Vector3(0, 0.72, 0)))
 				make_room(home.to_global(on), 1.0)
 		await get_tree().process_frame
-		if not is_inside_tree() or not is_instance_valid(home):
+		if not _same_base(home):
 			return
 	path.append(to + Vector3(0, 0.05, 0))
 	var holder := Node3D.new()
@@ -474,6 +480,8 @@ func _leave() -> void:
 		cam.target = body
 		for key: String in ["distance", "collide_mask", "prop_mask", "pitch"]:
 			cam.set(key, _was[key])
+		if Settings.reduced_motion and body.is_inside_tree() and cam.is_inside_tree() and is_inside_tree():
+			cam.snap()
 	_was = {}
 
 
@@ -502,7 +510,7 @@ func _process(delta: float) -> void:
 		return
 	if not on_stage():
 		var at: Vector3 = _seat.global_position if _held >= DIAL else _grips[_held].global_position
-		if bool(world.get("launching")) or lumi().global_position.distance_to(at) > LET_GO_M:
+		if world.get("launching") == true or lumi().global_position.distance_to(at) > LET_GO_M:
 			return _leave()
 	if _held < DIAL:
 		_work_dish(_held, _keys(), delta)
@@ -564,7 +572,7 @@ func _work_dial(key: float, delta: float) -> void:
 	elif _speed.x != 0.0:
 		(_desk["hand"] as Node3D).position = Props.strip_at(_channel())
 		(_desk["knob"] as Node3D).rotation.z = -_channel() * 0.12
-	_clear_s = _clear_s + delta if near >= 1.0 else 0.0
+	_clear_s = _clear_s + delta if near >= 1.0 and not StoryScene.taken(world) else 0.0  # no memo on top of the map
 	if _clear_s >= float(step["hold_s"]):
 		_clear_s = 0.0
 		_hear(best)
@@ -649,9 +657,18 @@ func _turn_to_sky() -> void:
 	var go: Tween = create_tween()
 	go.tween_method(_set_sky, 0.0, 1.0, secs).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_delay(0.8)
 	var up: Vector3 = (_desk["root"] as Node3D).to_global(Vector3(0, 3.4, -3.0))
-	go.parallel().tween_property(_eye, "global_position", up, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	if not on_stage() and not _was.is_empty():
-		go.parallel().tween_property(_cam(), "distance", 11.0, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# Keep the dish, lamp and return on their own clock even when the view cuts.
+	var cam: SphereCam = _cam() if not on_stage() and not _was.is_empty() else null
+	if Settings.reduced_motion:
+		_eye.global_position = up
+		if cam:
+			cam.distance = 11.0
+			if cam.target == _eye:
+				cam.snap()
+	else:
+		go.parallel().tween_property(_eye, "global_position", up, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		if cam:
+			go.parallel().tween_property(cam, "distance", 11.0, secs * 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	go.tween_callback(func() -> void: sound("ri_memos_lamp", "chime", 0.7, -14.0))
 	go.tween_interval(1.2)
 	go.tween_callback(_leave)

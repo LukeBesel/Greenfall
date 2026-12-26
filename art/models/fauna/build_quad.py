@@ -295,7 +295,7 @@ def spec_deer(buck):
 		"Walk": {"kind": "walk", "T": 1.04, "S": 0.62, "duty": 0.62, "lift": 0.075, "bob": 0.012, "sway": 0.008, "flexF": 70, "flexH": 40, "nod": 5},
 		"Gallop": {"kind": "bound", "T": 0.46, "S": 2.4, "duty": 0.3, "lift": 0.16, "bob": 0.11, "flexF": 110, "flexH": 60},
 	}
-	s["extra"] = ["Idle", "Eating"]
+	s["extra"] = ["Idle", "Eating", "Rest"]
 	return s
 
 
@@ -383,7 +383,7 @@ def spec_fox():
 		"Walk": {"kind": "trot", "T": 0.6, "S": 0.5, "duty": 0.52, "lift": 0.04, "bob": 0.008, "sway": 0.003, "flexF": 70, "flexH": 50},
 		"Gallop": {"kind": "bound", "T": 0.4, "S": 1.5, "duty": 0.32, "lift": 0.09, "bob": 0.05, "flexF": 100, "flexH": 60},
 	}
-	s["extra"] = ["Idle", "Eating", "Sit"]
+	s["extra"] = ["Idle", "Eating", "Sit", "Curl"]
 	return s
 
 
@@ -495,7 +495,7 @@ def build(s):
 
 	if PREVIEW:
 		preview(s, body, parts, arm, rig)
-	out = os.path.join(HERE, "%s.glb" % s["id"])
+	out = os.path.join(opt.get("out", HERE), "%s.glb" % s["id"])
 	fb.export(out)
 	print("[quad] exported %s: %d tris, parts %d" % (out, sum(len(p.vertices) - 2 for p in body.data.polygons), len(parts)))
 	return speeds
@@ -785,6 +785,44 @@ def animate(rig, s):
 					"ear.L": (0, 0, 12), "ear.R": (0, 0, -12), "tail0": (-20, 0, 0), "tail3": (15, 0, 0), "tail4": (20, 0, 12 * math.sin(t * math.tau * 2))}, t=t))
 			rig.done()
 
+	if "Rest" in s["extra"]:
+		# Lying on the chest with the legs folded under, as deer do: "Rest" head up and looking about,
+		# "Sleep" the neck laid back along the flank. (fauna/fauna_life.gd sleep; it plays these by name.)
+		n = 180
+		fold = planted(rig, {
+			"fL": (V(0.03, -0.1, 0.012), -104.0, -86.0), "fR": (V(-0.024, -0.07, 0.012), -104.0, -86.0),
+			"hL": (V(0.075, 0.26, 0.014), 50.0, 80.0), "hR": (V(-0.05, 0.31, 0.014), 50.0, 80.0)})
+		for name in ("Rest", "Sleep"):
+			rig.action(name, n)
+			for f in range(1, n + 2, 6):
+				t = (f - 1) / float(n)
+				br = math.sin(t * math.tau * 2)
+				rot = {"hips": (3.0, 5.0, 0), "spine": (-1.0, 0, 0)}
+				if name == "Rest":
+					look = 26.0 * sstep(0.2, 0.3, t) * (1 - sstep(0.55, 0.66, t))
+					ear = 24.0 * sstep(0.4, 0.42, t) * (1 - sstep(0.45, 0.48, t))
+					rot.update({"chest": (0.7 * br, -4.0, 0), "neck": (-6 + 0.8 * br, 0, look * 0.5), "head": (4 - 0.8 * br, 0, look * 0.6), "ear.L": (0, 0, ear), "ear.R": (0, 0, -ear * 0.4)})
+				else:
+					rot.update({"chest": (0.7 * br, -4.0, 12), "neck": (-52 + 0.8 * br, 0, 112), "head": (-20, 0, 50), "ear.L": (-24, 0, 10), "ear.R": (-24, 0, -10)})
+				rig.key(f, {"rot": rot, "hips": V(0, 0, -0.408 + 0.003 * br), "feet": fold})
+			rig.done()
+
+	if "Curl" in s["extra"]:
+		# A sleeping fox: curled on the ground, nose under the brush.
+		k = hgt / 0.185
+		n = 150
+		rig.action("Sleep", n)
+		for f in range(1, n + 2, 6):
+			t = (f - 1) / float(n)
+			br = math.sin(t * math.tau * 2)
+			rot = {"hips": (3, 0, 14), "spine": (0, 0, -9), "chest": (-4 + 1.0 * br, 0, -17), "neck": (-66, 0, -84), "head": (10, 0, -62),
+				"tail0": (-14, 0, 82), "tail1": (0, 0, 52), "tail2": (4, 0, 34), "tail3": (8, 0, 24), "tail4": (10, 0, 16), "ear.L": (-16, 0, 8), "ear.R": (-16, 0, -8)}
+			feet = planted(rig, {
+				"hL": (V(0.016 * k, 0.05 * k, 0.004), 0.0, 74.0), "hR": (V(0.0, 0.05 * k, 0.004), 0.0, 74.0),
+				"fL": (V(0.02 * k, 0.0, 0.006), -20.0, -84.0), "fR": (V(0.02 * k, 0.0, 0.006), -20.0, -84.0)})
+			rig.key(f, {"rot": rot, "hips": V(0, 0, (-0.141 + 0.0015 * br) * k), "feet": feet})
+		rig.done()
+
 	if cat:
 		# Sleep: lying on the chest, legs folded under, chin on the forepaws, tail round the side.
 		k = hgt / 0.185
@@ -853,9 +891,16 @@ def preview(s, body, parts, arm, rig):
 		act = bpy.data.actions[an]
 		arm.animation_data.action = act
 		n = int(act.frame_range[1])
-		frames = [1] if an in ("Sit", "Sleep", "Idle", "Pet") else [1, 1 + n // 4, 1 + n // 2, 1 + (3 * n) // 4]
+		frames = [1] if an in ("Sit", "Sleep", "Rest", "Idle", "Pet") else [1, 1 + n // 4, 1 + n // 2, 1 + (3 * n) // 4]
 		for fi, fr in enumerate(frames):
 			bpy.context.scene.frame_set(fr)
+			if an in ("Rest", "Sleep"):  # lying down: from the other side and from above too, on the ground
+				if not bpy.data.objects.get("Ground"):
+					bpy.ops.mesh.primitive_plane_add(size=6)
+					bpy.context.object.name = "Ground"
+				low = V(0, ctr.y, ctr.z * 0.4)
+				fb.preview(os.path.join(PREVIEW, "%s_%s_b.png" % (s["id"], an.lower())), low + V(-size * 1.7, size * 0.7, size * 0.7), low, res=(480, 360), samples=10)
+				fb.preview(os.path.join(PREVIEW, "%s_%s_c.png" % (s["id"], an.lower())), low + V(size * 0.9, size * 0.9, size * 1.5), low, res=(480, 360), samples=10)
 			fb.preview(os.path.join(PREVIEW, "%s_%s_%d.png" % (s["id"], an.lower(), fi)), ctr + V(size * 1.9, size * 0.5, size * 0.35), ctr, res=(480, 360), samples=10)
 	arm.animation_data.action = bpy.data.actions["Idle"]
 	bpy.context.scene.frame_set(1)
@@ -868,7 +913,7 @@ def preview(s, body, parts, arm, rig):
 		o.data.color_attributes.active_color = o.data.color_attributes["Col"]
 		o.data.color_attributes.render_color_index = 0
 	bpy.data.materials.remove(pv)
-	for o in ("PrevCam", "PrevSun"):
+	for o in ("PrevCam", "PrevSun", "Ground"):
 		if bpy.data.objects.get(o):
 			bpy.data.objects.remove(bpy.data.objects[o])
 

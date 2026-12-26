@@ -364,6 +364,8 @@ func _mark_line(key: String) -> void:
 
 
 func _drop_line(key: String) -> void:
+	if key == _under:
+		_under = ""  # this very tick still asks for the line under him (_physics_process)
 	_lines.erase(key)
 	(state["cut"] as Dictionary).erase(key)
 	if _marks.has(key):
@@ -399,6 +401,8 @@ func _tend_holes() -> void:
 	for k: int in ways.size():
 		if not holes.has("way%d" % k):
 			holes["way%d" % k] = [_own_line(it, _unpack(ways[k])), true]
+	if _glide_mesh == null and not (state["way"] as Array).is_empty():  # the ice was laid again
+		_draw_glide(true)
 
 
 ## A line of his own, cracked all along.
@@ -1142,6 +1146,7 @@ func _voice() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
@@ -1217,9 +1222,8 @@ func _frame(cam: Camera3D, bench: Node3D, shot: int) -> void:
 			z = f * Vector3(-3.0, 17.0, -16.0)
 			look = f * Vector3(0.0, 0.0, 24.0)
 	cam.fov = 52.0
-	cam.look_at_from_position(a, look, up)
-	cam.create_tween().tween_method(func(k: float) -> void:
-		cam.look_at_from_position(a.lerp(z, k), look, up), 0.0, 1.0, 11.0).set_trans(Tween.TRANS_SINE)
+	Cine.camera_move(cam, func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(z, k), look, up), 11.0)
 
 
 # --- Pictures ---------------------------------------------------------------------------------------

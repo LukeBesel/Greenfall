@@ -178,11 +178,11 @@ func _gathered() -> bool:
 	return true
 
 
-static func file() -> String:
-	for f: String in DirAccess.get_files_at(DIR) if DirAccess.dir_exists_absolute(DIR) else PackedStringArray():
-		if f.begins_with("pipelines.") and f.ends_with(".cache"):
-			return DIR.path_join(f)
-	return ""
+## The file of the graphics chip and renderer in use: each pair has its own, named as the engine does it
+## (RenderingDevice). A laptop with two chips has two, and only one of them is read at the start.
+static func file(method: String = RenderingServer.get_current_rendering_method(), chip: String = RenderingServer.get_video_adapter_name()) -> String:
+	var path: String = DIR.path_join("pipelines.%s.%s.cache" % [method, chip.validate_filename().replace(" ", "_").to_lower()])
+	return path if FileAccess.file_exists(path) else ""
 
 
 static func whole(path: String) -> bool:

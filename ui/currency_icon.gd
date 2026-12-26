@@ -1,22 +1,33 @@
 class_name CurrencyIcon
 extends Control
 ## A single mark from a 14px price to a sale flying into the wallet.
-## The smaller text changes colour for affordability. The cube and the gear are
-## the artwork Lucas chose (assets/currency/README.md) and keep their own colours,
-## even on a selected row. The other planets' money is drawn by HudIcons.
+## The smaller text changes colour for affordability. Every planet's money and the
+## gear are artwork (assets/currency/README.md) and keep their own colours, even on
+## a selected row.
 
 const CUBE: Texture2D = preload("res://assets/currency/cube.png")
 const PARTS: Texture2D = preload("res://assets/currency/parts.png")
+const GLASS: Texture2D = preload("res://assets/currency/glass.png")
+const SALT: Texture2D = preload("res://assets/currency/salt.png")
+const ICE: Texture2D = preload("res://assets/currency/ice.png")
+const INGOTS: Texture2D = preload("res://assets/currency/ingots.png")
 ## Dark metal goes black at price size. Below LIFT_FULL px of radius the art gets
 ## the whole lift, above LIFT_NONE none, so the large picture stays as painted.
 const LIFT_FULL := 13.0
 const LIFT_NONE := 32.0
-const CUBE_LIFT := Color(1.7, 2.05, 2.35)
-const PARTS_LIFT := Color(1.6, 1.4, 1.35)
-const CUBE_GLOW := Color("2acfff")
-const PARTS_GLOW := Color("ff3b1f")
+## Icon key (data/currencies.json "icon") -> its picture, the lift and the light behind it.
+const ART: Dictionary = {
+	"cube": {"tex": CUBE, "lift": Color(1.7, 2.05, 2.35), "glow": Color("2acfff")},
+	"part": {"tex": PARTS, "lift": Color(1.6, 1.4, 1.35), "glow": Color("ff3b1f")},
+	"glass": {"tex": GLASS, "lift": Color(1.25, 1.25, 1.2), "glow": Color("ff9a35")},
+	"salt": {"tex": SALT, "lift": Color(1.2, 1.2, 1.2), "glow": Color("cfe6f2")},
+	"ice": {"tex": ICE, "lift": Color(1.35, 1.35, 1.35), "glow": Color("5fb4ff")},
+	"ingot": {"tex": INGOTS, "lift": Color(1.6, 1.5, 1.42), "glow": Color("ff8a50")},
+}
 
 var currency: String = "cubes"
+## Whose money "cubes" is here. "" = the planet Lumi is on; a save slot names its own.
+var planet: String = ""
 var color: Color = UITheme.CREAM
 var line_w: float = 1.4
 static var _bloom: GradientTexture2D
@@ -37,19 +48,22 @@ static func tint(cur: String) -> Color:
 
 
 static func draw_token(canvas: CanvasItem, currency_id: String, center: Vector2, radius: float, tint_color: Color, line_width: float = 1.5) -> void:
-	var key := Currencies.icon(currency_id)
-	if key != "cube" and key != "part":
+	draw_art(canvas, Currencies.icon(currency_id), center, radius, tint_color, line_width)
+
+
+## The same by icon key ("cube", "part", "glass", "salt", "ice", "ingot").
+static func draw_art(canvas: CanvasItem, key: String, center: Vector2, radius: float, tint_color: Color, line_width: float = 1.5) -> void:
+	if not ART.has(key):
 		HudIcons.draw(canvas, key, center, radius, tint_color, line_width)
 		return
-	var cube := key == "cube"
+	var art: Dictionary = ART[key]
 	var alpha := tint_color.a
 	var small := 1.0 - smoothstep(LIFT_FULL, LIFT_NONE, radius)
-	var glow := CUBE_GLOW if cube else PARTS_GLOW
 	var halo := Vector2.ONE * radius * 1.5
-	canvas.draw_texture_rect(_glow_texture(), Rect2(center - halo, halo * 2.0), false, Color(glow, alpha * lerpf(0.5, 0.6, small)))
-	var lift := Color.WHITE.lerp(CUBE_LIFT if cube else PARTS_LIFT, small)
+	canvas.draw_texture_rect(_glow_texture(), Rect2(center - halo, halo * 2.0), false, Color(art["glow"] as Color, alpha * lerpf(0.5, 0.6, small)))
+	var lift := Color.WHITE.lerp(art["lift"] as Color, small)
 	var extent := Vector2.ONE * radius
-	canvas.draw_texture_rect(CUBE if cube else PARTS, Rect2(center - extent, extent * 2.0), false, Color(lift, alpha))
+	canvas.draw_texture_rect(art["tex"] as Texture2D, Rect2(center - extent, extent * 2.0), false, Color(lift, alpha))
 
 
 ## A soft light behind the metal that keeps its outline off a dark panel. Its middle
@@ -79,5 +93,6 @@ static func gain_sparks(canvas: CanvasItem, center: Vector2, radius: float, amou
 
 func _draw() -> void:
 	var radius := minf(size.x, size.y) * 0.46
-	draw_token(self, currency, size * 0.5, radius * (1.0 + gain * 0.2), color, line_w)
+	var key := Currencies.local_icon(planet) if planet != "" and currency == Currencies.CUBES else Currencies.icon(currency)
+	draw_art(self, key, size * 0.5, radius * (1.0 + gain * 0.2), color, line_w)
 	gain_sparks(self, size * 0.5, radius, gain, color.lerp(Color.WHITE, 0.35))

@@ -1,0 +1,34 @@
+{
+  "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before.": {
+    "de": "Schrott ist hier billig, Lumi. Es liegt so viel davon herum. Deine Ballen bringen weniger ein als bisher.",
+    "es": "Aquí la chatarra es barata, Lumi. Hay muchísima. Tus pacas no valdrán lo que valían antes.",
+    "fr": "La ferraille ne vaut pas cher ici, Lumi. Il y en a tellement. Tes balles rapporteront moins qu’avant.",
+    "ja": "ここではスクラップが安いんだ、Lumi。山ほどあるからね。ベールは前ほど高く売れないよ。",
+    "pt_BR": "Sucata é barata por aqui, Lumi. Tem demais. Seus fardos não vão render o que rendiam antes.",
+    "zh_CN": "这里的废料很便宜，Lumi，到处都是。你的捆包卖不到以前的价钱了。"
+  },
+  "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too.": {
+    "de": "Lumi verdient mehr mit seinen Ballen. Bis er die Ballenpresse hat, bringt auch loser Müll mehr ein.",
+    "es": "Lumi gana más por sus pacas. Hasta que consiga la Empacadora, también gana más por la basura suelta.",
+    "fr": "Les balles de Lumi rapportent plus. Avant d’avoir la Presse à balles, il gagne aussi plus pour les déchets en vrac.",
+    "ja": "Lumiのベールの稼ぎが増える。ベーラーを手に入れるまでは、ばらのゴミの稼ぎも増える。",
+    "pt_BR": "Lumi ganha mais pelos fardos dele. Antes de obter a Enfardadeira, ele também ganha mais pelo lixo solto.",
+    "zh_CN": "Lumi 自己压的捆包能卖更多钱。拿到打包机之前，散装垃圾也能卖更多钱。"
+  },
+  "Nights last twice as long. Your local bale price gets a 10% bonus.": {
+    "de": "Die Nächte dauern doppelt so lang. Du bekommst 10 % Aufschlag auf den örtlichen Ballenpreis.",
+    "es": "Las noches duran el doble. Tus pacas reciben un 10% extra sobre el precio local.",
+    "fr": "Les nuits durent deux fois plus longtemps. Tes balles bénéficient d’un bonus de 10 % sur le prix local.",
+    "ja": "夜の長さが2倍になる。自分のベールは現地の価格に10%のボーナスがつく。",
+    "pt_BR": "As noites duram o dobro. Seus fardos recebem um bônus de 10% sobre o preço local.",
+    "zh_CN": "夜晚时长翻倍。你的捆包在当地价格的基础上加价 10%。"
+  },
+  "Dense trash slows scooping by 10%. Your local bale price gets a 20% bonus.": {
+    "de": "Dichter Müll macht das Schaufeln 10 % langsamer. Du bekommst 20 % Aufschlag auf den örtlichen Ballenpreis.",
+    "es": "La basura densa se recoge un 10% más despacio. Tus pacas reciben un 20% extra sobre el precio local.",
+    "fr": "Les déchets denses ralentissent le ramassage de 10 %. Tes balles bénéficient d’un bonus de 20 % sur le prix local.",
+    "ja": "ぎっしり詰まったゴミですくうのが10%遅くなる。自分のベールは現地の価格に20%のボーナスがつく。",
+    "pt_BR": "O lixo denso reduz a velocidade de coleta em 10%. Seus fardos recebem um bônus de 20% sobre o preço local.",
+    "zh_CN": "密实的垃圾让铲取速度降低 10%。你的捆包在当地价格的基础上加价 20%。"
+  }
+}
