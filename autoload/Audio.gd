@@ -738,7 +738,9 @@ func loop(sound: String, level: float, pitch: float = 1.0) -> void:
 			rng.seed = 2323
 			_loops[sound] = _wav(AmbienceSynth.spray(rng), true)
 		if AreaSounds.is_loop(sound) and not _recorded_loops.has(sound):
-			_recorded_loops[sound] = streams_of(sound)[0]
+			var takes: Array = streams_of(sound)
+			if not takes.is_empty():
+				_recorded_loops[sound] = takes[0]
 		if not _loops.has(sound) and not _recorded_loops.has(sound):
 			return
 		p = AudioStreamPlayer.new()
@@ -792,15 +794,23 @@ func _load_recorded() -> void:
 		if not takes.is_empty():
 			_sounds[sound] = takes
 	for sound: String in data.get("loops", []):
-		for stream: AudioStream in _sounds[sound]:
-			if stream is AudioStreamOggVorbis:
-				(stream as AudioStreamOggVorbis).loop = true
-			elif stream is AudioStreamWAV:
-				var wav: AudioStreamWAV = stream
-				wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-				wav.loop_begin = 0
-				wav.loop_end = int(wav.get_length() * wav.mix_rate)
-		_recorded_loops[sound] = _sounds[sound][0]
+		_register_recorded_loop(sound)
+
+
+## A failed import leaves a synthesized take in place, or none for a recording-only loop.
+func _register_recorded_loop(sound: String) -> void:
+	var takes: Array = _sounds.get(sound, [])
+	if takes.is_empty():
+		return
+	for stream: AudioStream in takes:
+		if stream is AudioStreamOggVorbis:
+			(stream as AudioStreamOggVorbis).loop = true
+		elif stream is AudioStreamWAV:
+			var wav: AudioStreamWAV = stream
+			wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			wav.loop_begin = 0
+			wav.loop_end = int(wav.get_length() * wav.mix_rate)
+	_recorded_loops[sound] = takes[0]
 
 
 func has_sound(sound: String) -> bool:

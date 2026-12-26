@@ -272,9 +272,10 @@ static func vision_bed(id: String) -> AudioStreamWAV:
 ## A recording of an old TV, looping, when there is one (data/sound_files.json): "tv_hiss" for its
 ## static, "tv_bed_<scene>" for a vision's background. Null: the made one plays.
 static func vision_recording(id: String) -> AudioStream:
-	if not Audio.has_sound(id):
+	var takes: Array = Audio.streams_of(id)
+	if takes.is_empty():
 		return null
-	var st: AudioStream = Audio.streams_of(id)[0]
+	var st: AudioStream = takes[0]
 	if st is AudioStreamOggVorbis:
 		(st as AudioStreamOggVorbis).loop = true
 	elif st is AudioStreamWAV:
