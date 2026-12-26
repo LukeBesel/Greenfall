@@ -26,12 +26,24 @@ function dome(m,key,angles){
     if(t===0)return glass
       ? [rim[0]/.92,(rim[1]+15)/.76,(rim[2]+200)/.62]
       : [rim[0],rim[1]/.8,rim[2]/.86];
+    // Elliptical optical bed. Both sets of eyelids pivot on the same two
+    // tangent planes at 22 degrees. Roll the edges back into the gasket,
+    // keeping a continuous glass surface even under the high and low lids.
+    if(glass&&m.mid){
+      const p=Math.sin(t*Math.PI/180)*1.48;
+      const field=a=>Math.sign(a)*Math.abs(a)**.79;
+      const x1=field(x)*354*p;
+      const y1=field(y)*169*p+6;
+      const z1=t===8?-529:-557+Math.hypot(.404*x1,20)+3*(y1/150)**2;
+      const lip=t===.75||t===.76;
+      const x2=lip?rim[0]*.81+x*.19*356:x1;
+      const y2=lip?rim[1]*.81+y*.19*171:y1;
+      const z2=lip?rim[2]*.52+(-550+Math.hypot(.404*x2,20))*.48:z1;
+      return [x2/.92,(y2+15)/.608,(z2+200)/.62];
+    }
     const a=t>1?t*Math.PI/180:glass?edgeT*t:Math.acos(-rim[2]/430)*t+1.73*(1-t);
     const r=500*Math.sin(a);
-    // The optical window bulges slightly under the lenses. Leave the
-    // mounting ring fixed and keep clearance for the moving eyelids.
-    const bulge=glass?(25+28*y+(m.low?7:0))*Math.sin(a*2)**2:0;
-    const z=-500*Math.cos(a)-bulge;
+    const z=-500*Math.cos(a);
     return [r*x,r*y,z];
   }));
   for(let j=1;j<rows.length;j++)for(let i=0;i<n;i++){
@@ -55,7 +67,7 @@ export const parts={
     dome(m,"paint",m.near?[170,145,122,99,.52,0]:m.low?[166,132,100,.53,0]:[150,95,0]);
   },
   lens(m){
-    dome(m,"glass",m.near?[0,.76,42,23,8]:m.low?[0,.75,40,15]:[0,35]);
+    dome(m,"glass",m.near?[0,.76,42,23,8]:m.low?[0,.75,42,8]:[0,35]);
   },
   ears(m){
     for(const s of [-1,1]){
