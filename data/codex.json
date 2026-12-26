@@ -43,7 +43,7 @@
   },
   "robots": {
     "scoopie": {"hint": "Build one at the Bot Bay.", "desc": "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."},
-    "haulbug": {"hint": "Build one at the Bot Bay.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."},
+    "haulbug": {"hint": "Build one at the Bot Bay.", "desc": "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n\nThe colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\nThe gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."},
     "finder": {"hint": "Build one at the Bot Bay. One is all you need.", "desc": "Its violet sensor spots useful Parts in the trash. It searches each dirty hex once and leaves the rest for your cleaners."},
     "seedling": {"hint": "Research the Seedling Blueprint, then build one at the Bot Bay.", "desc": "A patient planter. It sets sprouts one by one and pats the soil down after each."},
     "drip": {"hint": "Research the Drip Blueprint, then build one at the Bot Bay.", "desc": "A small water tank on wheels. It follows the planters and sprays until the flowers open."},

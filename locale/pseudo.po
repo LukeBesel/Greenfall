@@ -19282,8 +19282,16 @@ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It h
 msgstr "[À šmàļļ, éàŕñéšţ çļéàñéŕ ŵîţĥ ôñé šçôôþ àŕm àñð à ļôţ ôƒ éñţĥûšîàšm. Îţ ĥûmš ŵĥéñ îţ ƒîñðš à ĝôôð þîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:robots.haulbug.desc
-msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
-msgstr "[À ƒôŕķ çàŕţ ţĥàţ ñévéŕ çômþļàîñš. Îţ çàŕŕîéš ļôôšé bàļéš ţô ţĥé šçàļé àñð þàŕķš îţšéļƒ ñéàţļý àƒţéŕŵàŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid ""
+"A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n"
+"\n"
+"The colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\n"
+"The gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."
+msgstr ""
+"[À ƒôŕķ çàŕţ ţĥàţ ñévéŕ çômþļàîñš. Îţ çàŕŕîéš ļôôšé bàļéš ţô ţĥé šçàļé àñð þàŕķš îţšéļƒ ñéàţļý àƒţéŕŵàŕðš.\n"
+"\n"
+"Ţĥé çôļôûŕ àñð šĥàþé ôƒ ţĥé ðôţ àbôvé à ŕôbôţ ţéļļ ýôû îţš ţýþé. Àñ éxçļàmàţîôñ màŕķ (!) méàñš îţ ñééðš ĥéļþ. Šţàñð béšîðé îţ ţô šéé ŵĥý.\n"
+"Ţĥé ĝôļð ðîàmôñðš béļôŵ šĥôŵ îţš ŕàñķ. Mķ Î ĥàš ñôñé, Mķ ÎÎ ĥàš ţŵô, Mķ ÎÎÎ ţĥŕéé àñð Mķ ÎV ƒôûŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:robots.finder.hint
 msgid "Build one at the Bot Bay. One is all you need."

@@ -19251,8 +19251,16 @@ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It h
 msgstr "一台小小的、认真的清洁机器人，有一只铲臂和满满的热情。找到一大堆垃圾时，它会哼起歌来。"
 
 #: data/codex.json:robots.haulbug.desc
-msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
-msgstr "一台从不抱怨的叉车。它把散落的捆包运到磅秤，然后整整齐齐地停好。"
+msgid ""
+"A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n"
+"\n"
+"The colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\n"
+"The gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."
+msgstr ""
+"一台从不抱怨的叉车。它把散落的捆包运到磅秤，然后整整齐齐地停好。\n"
+"\n"
+"看机器人头顶灯光的颜色和形状，就能认出它的类型。出现“!”表示它需要帮助。停在它身边就能知道原因。\n"
+"灯下的金色菱形表示等级。Mk I 没有菱形，Mk II 有 2 个，Mk III 有 3 个，Mk IV 有 4 个。"
 
 #: data/codex.json:robots.finder.hint
 msgid "Build one at the Bot Bay. One is all you need."
@@ -47486,6 +47494,9 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
+#~ msgstr "一台从不抱怨的叉车。它把散落的捆包运到磅秤，然后整整齐齐地停好。"
 
 #~ msgid "Needs level %d"
 #~ msgstr "需要等级 %d"

@@ -19285,8 +19285,16 @@ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It h
 msgstr "Ein kleiner, eifriger Putzer mit einem Schaufelarm und jeder Menge Begeisterung. Er summt, wenn er einen guten Haufen findet."
 
 #: data/codex.json:robots.haulbug.desc
-msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
-msgstr "Ein Gabelwagen, der sich nie beschwert. Er bringt lose Ballen zur Waage und parkt danach ordentlich ein."
+msgid ""
+"A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n"
+"\n"
+"The colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\n"
+"The gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."
+msgstr ""
+"Ein Gabelwagen, der sich nie beschwert. Er bringt lose Ballen zur Waage und parkt danach ordentlich ein.\n"
+"\n"
+"Farbe und Form des Leuchtpunkts über einem Roboter verraten seinen Typ. Ein Ausrufezeichen (!) heißt, dass er Hilfe braucht. Bleib neben ihm stehen, dann erfährst du, warum.\n"
+"Die goldenen Rauten darunter zeigen seinen Rang. Mk I hat keine, Mk II zwei, Mk III drei und Mk IV vier."
 
 #: data/codex.json:robots.finder.hint
 msgid "Build one at the Bot Bay. One is all you need."
@@ -47520,6 +47528,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
+#~ msgstr "Ein Gabelwagen, der sich nie beschwert. Er bringt lose Ballen zur Waage und parkt danach ordentlich ein."
 
 #~ msgid "Needs level %d"
 #~ msgstr "Benötigt Stufe %d"

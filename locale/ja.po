@@ -19251,8 +19251,16 @@ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It h
 msgstr "スコップアームひとつと、たっぷりのやる気を持った小さくまじめな清掃ロボット。いい山を見つけるとハミングする。"
 
 #: data/codex.json:robots.haulbug.desc
-msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
-msgstr "決して文句を言わないフォークカート。置いてあるベールをはかりへ運び、そのあときちんと駐車する。"
+msgid ""
+"A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n"
+"\n"
+"The colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\n"
+"The gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."
+msgstr ""
+"決して文句を言わないフォークカート。置いてあるベールをはかりへ運び、そのあときちんと駐車する。\n"
+"\n"
+"ロボットの頭上の光は、色と形で種類を表す。「!」は助けを求める合図。そばで立ち止まると、何に困っているかわかる。\n"
+"光の下の金色のひし形はランクの印。Mk Iにはなく、Mk IIは2個、Mk IIIは3個、Mk IVは4個。"
 
 #: data/codex.json:robots.finder.hint
 msgid "Build one at the Bot Bay. One is all you need."
@@ -47486,6 +47494,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
+#~ msgstr "決して文句を言わないフォークカート。置いてあるベールをはかりへ運び、そのあときちんと駐車する。"
 
 #~ msgid "Needs level %d"
 #~ msgstr "レベル%dが必要"

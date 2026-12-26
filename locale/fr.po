@@ -19285,8 +19285,16 @@ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It h
 msgstr "Un petit nettoyeur appliqué, avec un bras-pelle et beaucoup d'enthousiasme. Il fredonne quand il trouve un bon tas."
 
 #: data/codex.json:robots.haulbug.desc
-msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
-msgstr "Un chariot à fourches qui ne se plaint jamais. Il porte les balles à la balance et se gare bien proprement ensuite."
+msgid ""
+"A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards.\n"
+"\n"
+"The colour and shape of the dot above a robot tell you its type. An exclamation mark (!) means it needs help. Stand beside it to see why.\n"
+"The gold diamonds below show its rank. Mk I has none, Mk II has two, Mk III three and Mk IV four."
+msgstr ""
+"Un chariot à fourches qui ne se plaint jamais. Il porte les balles à la balance et se gare bien proprement ensuite.\n"
+"\n"
+"La couleur et la forme du voyant au-dessus du robot indiquent son type. Un « ! » signifie qu’il a besoin d’aide. Arrête-toi à côté de lui pour savoir pourquoi.\n"
+"Les losanges dorés sous le voyant indiquent son rang. Le Mk I n’en a aucun, le Mk II en a deux, le Mk III trois et le Mk IV quatre."
 
 #: data/codex.json:robots.finder.hint
 msgid "Build one at the Bot Bay. One is all you need."
@@ -47520,6 +47528,9 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
+#~ msgstr "Un chariot à fourches qui ne se plaint jamais. Il porte les balles à la balance et se gare bien proprement ensuite."
 
 #~ msgid "Needs level %d"
 #~ msgstr "Niveau %d requis"
