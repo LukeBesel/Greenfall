@@ -1,22 +1,22 @@
 // Greenfall field salvage. All workshop dimensions are in millimetres.
 // Run a planet's .mjs with Node to rebuild its GLB. No packages or DCC required.
 // LODs are hand-built. A foot, a cutout or a runner can matter more than a rivet.
-const add = (a,b) => a.map((x,k) => x+b[k]);
-const sub = (a,b) => a.map((x,k) => x-b[k]);
-const mul = (a,k) => a.map(x => x*k);
-const dot = (a,b) => a.reduce((s,n,k) => s+n*b[k],0);
-const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x];
-const unit = a => {
+export const add = (a,b) => a.map((x,k) => x+b[k]);
+export const sub = (a,b) => a.map((x,k) => x-b[k]);
+export const mul = (a,k) => a.map(x => x*k);
+export const dot = (a,b) => a.reduce((s,n,k) => s+n*b[k],0);
+export const cross = ([a,b,c],[x,y,z]) => [b*z-c*y,c*x-a*z,a*y-b*x];
+export const unit = a => {
   const d = Math.hypot(...a);
   if (d < 1e-7) throw Error("Zero length edge");
   return mul(a,1/d);
 };
-const up = [0,1,0];
+export const up = [0,1,0];
 const rad = Math.PI/180;
 const angle = (i,n) => 2*Math.PI*i/n;
-const each = (n,f) => Array.from({length:n},(_,i) => f(i));
-const ring = (n,f) => each(n,i => f(Math.cos(angle(i,n)),Math.sin(angle(i,n)),i));
-function spin([x,y,z],[a=0,b=0,c=0]=[]) {
+export const each = (n,f) => Array.from({length:n},(_,i) => f(i));
+export const ring = (n,f) => each(n,i => f(Math.cos(angle(i,n)),Math.sin(angle(i,n)),i));
+export function spin([x,y,z],[a=0,b=0,c=0]=[]) {
   for (const r of [a,b,c]) {
     const co=Math.cos(r*rad), si=Math.sin(r*rad);
     [x,y,z]=[y*co-z*si,y*si+z*co,x];

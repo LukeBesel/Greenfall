@@ -1,24 +1,24 @@
 {
-  "_doc": "[planet-rime] Rime's wilderness junk set (same shape as data/junk.json biomes): core-mining leftovers frozen into the ice. field_model selects an ice-road prop on the globe. The district uses the original id. Same slots, weights, volumes and lie probabilities.",
+  "_doc": "[planet-rime] Rime's wilderness junk set (same shape as data/junk.json biomes): core-mining leftovers frozen into the ice. field_model selects an ice-road prop on the globe. The district uses the original id. Same slots, weights, volumes and lift. field_lie is the tip-over chance for this prop only.",
   "name": "Rime",
   "swap": 0.45,
   "models": {
     "metal": [
-      {"id": "small_lpg_tank", "field_model": "rime_camp_stove", "vol": 2.0, "w": 1.0, "lie": 0.85},
-      {"id": "metal_toolbox", "field_model": "rime_snow_chains", "vol": 1.0, "w": 1.2, "lie": 0.4},
-      {"id": "propane_tank", "field_model": "rime_ice_auger", "vol": 2.0, "w": 0.8, "lie": 0.8},
-      {"id": "barrel_03", "field_model": "rime_fuel_sledge", "vol": 2.4, "w": 1.0, "lie": 0.7}
+      {"id": "small_lpg_tank", "field_model": "rime_camp_stove", "field_lie": 0.43, "vol": 2.0, "w": 1.0, "lie": 0.85},
+      {"id": "metal_toolbox", "field_model": "rime_snow_chains", "field_lie": 0.08, "vol": 1.0, "w": 1.2, "lie": 0.4},
+      {"id": "propane_tank", "field_model": "rime_ice_auger", "field_lie": 0.30, "vol": 2.0, "w": 0.8, "lie": 0.8},
+      {"id": "barrel_03", "field_model": "rime_fuel_sledge", "field_lie": 0.00, "vol": 2.4, "w": 1.0, "lie": 0.7}
     ],
     "plastic": [
-      {"id": "industrial_pastic_container", "field_model": "rime_drift_shovel", "vol": 2.4, "w": 1.0, "lie": 0.3},
-      {"id": "plastic_crate_01", "field_model": "rime_core_rack", "vol": 2.0, "w": 1.0, "lie": 0.3}
+      {"id": "industrial_pastic_container", "field_model": "rime_drift_shovel", "field_lie": 0.00, "vol": 2.4, "w": 1.0, "lie": 0.3},
+      {"id": "plastic_crate_01", "field_model": "rime_core_rack", "field_lie": 0.08, "vol": 2.0, "w": 1.0, "lie": 0.3}
     ],
     "electronics": [
       {"id": "portable_generator", "field_model": "rime_fan_heater", "vol": 2.2, "w": 1.0, "lie": 0.2},
       {"id": "circuit_board", "vol": 0.4, "w": 1.0, "lie": 0.9}
     ],
     "paper": [
-      {"id": "cement_bag", "field_model": "rime_broken_skis", "vol": 1.2, "w": 1.0, "lie": 0.9},
+      {"id": "cement_bag", "field_model": "rime_broken_skis", "field_lie": 0.00, "vol": 1.2, "w": 1.0, "lie": 0.9},
       {"id": "wooden_crate_02", "field_model": "rime_frozen_crate", "vol": 2.0, "w": 0.8, "lie": 0.2}
     ]
   },

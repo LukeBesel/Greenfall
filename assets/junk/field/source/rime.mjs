@@ -1,5 +1,5 @@
 import { writeFileSync } from "node:fs";
-import { fieldGLB, ink, models } from "./field_kit.mjs";
+import { each, fieldGLB, ink, models, ring, spin } from "./field_kit.mjs";
 
 // Rime, Pipe Bend to Relay Ridge. Wreckage of the survey trains.
 // Dimensions are local to each design. All models use the salvage palette
@@ -20,7 +20,7 @@ function fuelSledge(m) {
       continue;
     }
     m.plate([0,0,z],[[-486,20],[-453,0],[361,0],[379,31],[-486,36]],52,steel);
-    m.plate([0,0,z],[[349,20],[366,0],[front,side<0?128:79],[front-10,side<0?157:102]],52,red);
+    m.plate([0,0,z],[[349,20],[366,0],[front,side<0?128:79],[front-10,side<0?157:102]],56,red);
     m.plate([0,0,z],[[-366,23],[282,22],[349,104],[-393,104]],26,red);
     if (m.mid) {
       m.box([-12,17,z+side*26],[622,10,5],zinc);
@@ -113,7 +113,7 @@ function skis(m) {
     m.at([x,long?0:13,s*72],[0,long?-4:3,0],()=>{
       // Broken grain changes the end of the short ski in every reduction.
       m.plate([0,0,0],[[-477,2],[long?340:202,2],[long?363:188,31],[-423,34],[-477,22]],91,ply);
-      if(long) m.plate([0,0,0],[[326,23],[340,2],[466,87],[483,121],[448,121]],91,color);
+      if(long) m.plate([0,0,0],[[326,23],[340,2],[466,87],[483,121],[448,121]],95,color);
       if(m.far) {
         m.box([-84,64,0],[267,78,103],iron);
         return;
@@ -175,7 +175,10 @@ function snowChains(m) {
       if(m.near) {
         // Opposing cleats doubled on the side facing the snow.
         if(i%4===0) m.box([257,83,2],[24,25,56],i%3?steel:rust,0,[13,0,0]);
-        if(!crooked) m.stamp([194,179,4],29,34,ink.bolt,steel,top);
+        if(i%4===0) {
+          m.box([194,174,4],[33,18,38],steel);
+          m.stamp([194,184,4],29,34,ink.bolt,steel,top);
+        }
       }
     });
   }
@@ -249,7 +252,7 @@ function frozenCrate(m) {
     m.box([0,18,0],[594,36,439],ply);
     m.box([0,363,0],[579,42,426],raw);
     m.box([-90,395,27],[388,55,309],salt);
-    for(const s of pair) m.box([s*185,191,0],[38,382,452],iron);
+    for(const s of pair) m.box([s*185,193,0],[38,378,452],iron);
     return;
   }
   for(const s of pair) {
@@ -423,7 +426,7 @@ function heater(m) {
   m.drum([0,279,180],51,71,7,tin,face,iron);
   if(m.low) {
     m.box([0,279,191],[274,36,33],steel,0,[0,0,35]);
-    m.box([0,279,191],[38,289,33],steel,0,[0,0,35]);
+    m.box([0,279,191],[38,289,39],steel,0,[0,0,35]);
     m.box([0,466,0],[91,42,285],iron);
     m.box([-217,173,-46],[101,141,192],navy);
     return;

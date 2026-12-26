@@ -47,7 +47,7 @@ static func _register(parts: Dictionary, id: String) -> bool:
 
 
 ## Preserve the flat field's vendor catalogue. The globe receives a copy
-## with just the selected visual IDs replaced. No new rolls or extra pieces.
+## with its own poses and visual IDs. No new rolls or extra pieces.
 static func for_globe(source: Dictionary, path: String) -> Dictionary:
 	var parts := _library(path)
 	var result := source.duplicate(true)
@@ -63,4 +63,8 @@ static func for_globe(source: Dictionary, path: String) -> Dictionary:
 					ready[id] = _register(parts, id)
 				if ready[id]:
 					row["id"] = id
+					# A shovel already resting on its blade must not stand on end
+					# as often as the upright fuel can that used to fill its slot.
+					if row.has("field_lie"):
+						row["lie"] = row["field_lie"]
 	return result
