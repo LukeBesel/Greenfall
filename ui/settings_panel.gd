@@ -57,6 +57,7 @@ var _back_t: float = 0.0
 var _fold: VBoxContainer
 var _fold_button: Button
 var _fold_open: bool = false
+var _bound_axis := Vector2i(-1, -1)  # controller and axis of a trigger or stick just bound, until it is let go
 ## [ui2] The full tabs (everything but Basics) show once "More settings" is pressed.
 var _more: bool = false
 var _tabs_hint: Control
@@ -881,6 +882,13 @@ func _process(delta: float) -> void:
 ## Rebind capture: grabs the next key / mouse button (keyboard slot) or pad button / stick /
 ## trigger (controller slot) before the GUI sees it. Esc cancels, except on the rows it belongs to.
 func _input(event: InputEvent) -> void:
+	var jm := event as InputEventJoypadMotion
+	if jm != null and _bound_axis == Vector2i(jm.device, jm.axis):
+		if absf(jm.axis_value) >= Settings.TRIGGER_DEADZONE:
+			# The rest of the pull that was bound a moment ago: with Pause on it, it shut Settings.
+			get_viewport().set_input_as_handled()
+			return
+		_bound_axis = Vector2i(-1, -1)  # let go: this event goes on, so that nothing takes it for held
 	if _capture_action == "" or not is_open:
 		return
 	if event is InputEventAction:  # a held stick repeating (MenuNav) would walk off the waiting slot
@@ -915,6 +923,7 @@ func _input(event: InputEvent) -> void:
 				return  # the menus must see the stick come back too
 			elif absf(motion.axis_value) > 0.6 and not _capture_held.has(axis):
 				got = Settings._axis(motion.axis, signf(motion.axis_value))
+				_bound_axis = Vector2i(motion.device, motion.axis)
 		elif (event is InputEventKey or event is InputEventMouseButton) and event.is_pressed():
 			# keyboard / mouse while waiting for a pad button: cancel. A left click on another slot,
 			# row, tab or Back also does what it says (it was swallowed: the first click after a
@@ -946,6 +955,10 @@ func _input(event: InputEvent) -> void:
 			var mb := InputEventMouseButton.new()
 			mb.button_index = (event as InputEventMouseButton).button_index
 			got = mb
+		elif event is InputEventJoypadButton and event.is_pressed():
+			# A controller has no key to give: its button calls the wait off, as a key does on a controller
+			# slot. (The rows start on the keyboard's column, and A there left the controller dead for 8 s.)
+			_end_capture()
 	if got == null:
 		if _capture_pad or Settings.is_pad_event(event) or event is InputEventKey:
 			get_viewport().set_input_as_handled()

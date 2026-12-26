@@ -1110,6 +1110,7 @@ func _set_events(action: String, evs: Array[InputEvent]) -> void:
 		_overrides.erase(action)
 	else:
 		_overrides[action] = evs
+	InputMap.action_set_deadzone(action, _deadzone_for(action))  # a trigger chosen in Controls kept the stick's
 
 
 ## [v11jump] Space was scoop's second key until the hop took it. The settings file keeps the whole
