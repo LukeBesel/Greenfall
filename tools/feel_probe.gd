@@ -51,6 +51,8 @@ extends Node
 ##                                  FAIL (exit 1 with --feel-quit) on any tick in the water without Hover Jets,
 ##                                  and on a push that does not move him though the shore rule lets him go
 ##                                  and nothing solid is in the way (`[shore]` lines).
+##                                  --feel-part=K/N: the K-th of N runs that together make the whole check: the
+##                                  pushes shared out by shore point, the boost runs and wanders in the first.
 ## --feel-quit quits when the timeline ends.
 
 class FeelInput:
@@ -1969,7 +1971,17 @@ func _shore() -> void:
 	if DevHooks.has("feel-debug"):  # one push, tick by tick: --feel-debug=x,z,degrees
 		var want: PackedStringArray = DevHooks.get_s("feel-debug", "").split(",")
 		pts = pts.filter(func(q: Array) -> bool: return int(q[0]) == int(want[0]) and int(q[1]) == int(want[1]))
-	for q: Array in pts:
+	var part: PackedStringArray = DevHooks.get_s("feel-part", "1/1").split("/")
+	if part.size() != 2 or int(part[0]) < 1 or int(part[0]) > int(part[1]):
+		print("[shore] FAIL --feel-part=%s is not a part like 1/2" % DevHooks.get_s("feel-part", ""))
+		get_tree().quit(1)
+		return
+	var push_pts: Array = []
+	for i: int in pts.size():
+		if i % int(part[1]) == int(part[0]) - 1:
+			push_pts.append(pts[i])
+	var run_pts: Array = pts if int(part[0]) == 1 else []
+	for q: Array in push_pts:
 		var here: Vector3 = at.call(float(q[0]), float(q[1]))
 		for h: int in n_head:
 			var d2 := Vector2(cos(h * TAU / n_head), sin(h * TAU / n_head))
@@ -2010,7 +2022,7 @@ func _shore() -> void:
 	# go, then each heading for 0.8 s from wherever that left him, judged as tools/walk_opening.gd does.
 	var along_n: int = 0
 	if not DevHooks.has("feel-no-along"):
-		for q: Array in pts:
+		for q: Array in push_pts:
 			var tw0: Vector2 = q[2]
 			for h: int in 8:
 				var here2: Vector3 = at.call(float(q[0]), float(q[1]))
@@ -2050,7 +2062,7 @@ func _shore() -> void:
 					lines.append("[shore] DEAD along the edge at (%.1f, %.1f) (pressed into the shore from (%.0f, %.0f)), pushed %d degrees for 0.8 s: moved %.3f m though the shore rule lets him go (clamp %.2f)" % [lp0.x, lp0.z, q[0], q[1], h * 45, went3, cl3])
 	# A run at the water on the boost, from 7 m inland where the way is clear.
 	var runs: int = 0
-	for q: Array in pts:
+	for q: Array in run_pts:
 		var tw: Vector2 = q[2]
 		var a := Vector2(float(q[0]), float(q[1])) - tw * 7.0
 		# (the line's water test looks 1.5 m to each side: stop it short of the shore point)
@@ -2077,7 +2089,7 @@ func _shore() -> void:
 	rng.seed = int(DevHooks.get_f("feel-seed", 7.0))
 	var wanders: int = 0
 	var k_pt: int = 0
-	for q: Array in pts:
+	for q: Array in run_pts:
 		k_pt += 1
 		if k_pt % 4 != 0:
 			continue

@@ -3,11 +3,16 @@
 #   tools/check_exit.sh          every step below
 #   tools/check_exit.sh --quick  also a 15 s plain run (catches shutdown crashes outside the round trip)
 #   tools/check_exit.sh --only=walk_map,hex_audit   just these jobs (names: --list; or CHECK_EXIT_ONLY=...)
+#   tools/check_exit.sh --part=2/3   the second of three machines: every job is in exactly one part, and the
+#                                parts take about as long (seconds in tools/check_exit_seconds.tsv); with --list: its names
 # [perf] The steps are independent processes (each builds its own globe, each has its own save
 # folder), so they run side by side: CHECK_EXIT_JOBS at a time (default: one per core, and no more
 # than the free memory allows at 3.5 GB a run; CHECK_EXIT_JOBS=1 is the old one-after-another run).
 # Steps that read an earlier step's save stay in one job, in their order. Every step runs, with the
 # same arguments and the same pass rule as before; one FAIL makes the exit code 1.
+# The walks play at --fixed-fps 60: every frame is 1/60 s of game time however long it took, so a walk
+# goes as fast as the computer can play it, and a busy computer gives it no long frames. A check that
+# needs the real clock (sounds, the menus on a controller) sets REAL_CLOCK=1; CHECK_EXIT_REAL_CLOCK=1 does it for all.
 # Logs go to screenshots/check_exit_*.log; each job's lines: screenshots/check_exit_job_*.log;
 # how long each job took: screenshots/check_exit_times.tsv
 # (docs/PERFORMANCE.md "Test time").
@@ -20,12 +25,13 @@ fail=0
 # runs (checked: no Xvfb left, /tmp and disk flat), so the suspect is the box's own agent starved of
 # CPU. Not proven; this costs nothing. LP_NUM_THREADS is Mesa llvmpipe's thread count.
 renice -n 10 -p $$ >/dev/null 2>&1 || true
-QUICK=""; ONLY="${CHECK_EXIT_ONLY:+,$CHECK_EXIT_ONLY,}"; LIST=""
+QUICK=""; ONLY="${CHECK_EXIT_ONLY:+,$CHECK_EXIT_ONLY,}"; LIST=""; PART=""
 for a in "$@"; do
 	case "$a" in
 		--quick) QUICK=1 ;;
 		--only=*) ONLY=",${a#--only=}," ;;
 		--list) LIST=1 ;;
+		--part=*) PART="${a#--part=}" ;;
 	esac
 done
 if [ -z "$CHECK_EXIT_JOBS" ]; then
@@ -39,6 +45,9 @@ fi
 run() {
 	local name="$1"; shift
 	local log="screenshots/check_exit_${name}.log"
+	if [ -z "$REAL_CLOCK" ] && [ -z "$CHECK_EXIT_REAL_CLOCK" ]; then
+		case " $* " in *" --fixed-fps "*) ;; *) set -- --fixed-fps 60 "$@" ;; esac
+	fi
 	timeout -k 30 "${CHECK_EXIT_TIMEOUT:-1800}" godot --headless --path . "$@" >"$log" 2>&1  # [v10quit] a hang fails, not blocks CI
 	local code=$?
 	if [ "$code" -eq 124 ] || [ "$code" -eq 137 ]; then
@@ -48,6 +57,11 @@ run() {
 	elif [ "$code" -ne 0 ]; then
 		echo "[check_exit] FAIL $name: exit code $code (134 = crash at quit; see $log)"
 		grep -m60 -E "FAIL|SCRIPT ERROR|pause-watch\]|walk-opening\] stuck|walk-home\] debug" "$log"  # [main] show the failing checks in CI logs ([v9a] and what held Lumi)
+		fail=1
+	elif [ -z "$ENDS_ON_CLOCK" ] && grep -q "^\[DevHooks\] quitting after" "$log"; then
+		# --quit-after ends the game with code 0: a walk it cuts off has not finished, so it has not passed.
+		echo "[check_exit] FAIL $name: cut off by --quit-after before it was done (see $log). Log tail:"
+		grep -v "^\[orbit-perf\]" "$log" | tail -n 15
 		fail=1
 	elif grep -q "SCRIPT ERROR" "$log"; then
 		echo "[check_exit] FAIL $name: SCRIPT ERROR in $log"
@@ -96,17 +110,20 @@ job_hex_audit() {
 	run hex_audit -- --fresh --orbit --no-intro --hex-audit --hex-audit-quit
 }
 
-job_old_planting() {
+old_planting_from() {
 	# [v13goals] Planting is gone (owner, 26 Nov: the player only cleans): a save from the planting game
 	# (seeds, a planted and watered garden, Seedling and Drip robots, the seed step) loads and plays on.
-	if tools/check_old_planting_save.sh >screenshots/check_exit_old_planting.log 2>&1; then
-		echo "[check_exit] PASS old_planting (a save from the planting game loads and plays on)"
+	local log="screenshots/check_exit_old_planting_v$1.log"
+	if tools/check_old_planting_save.sh "$1" >"$log" 2>&1; then
+		echo "[check_exit] PASS old_planting_v$1 (a version $1 save from the planting game loads and plays on)"
 	else
-		echo "[check_exit] FAIL old_planting: see screenshots/check_exit_old_planting.log"
-		tail -n 20 screenshots/check_exit_old_planting.log
+		echo "[check_exit] FAIL old_planting_v$1: see $log"
+		tail -n 20 "$log"
 		fail=1
 	fi
 }
+job_old_planting_v5() { old_planting_from 5; }
+job_old_planting_v6() { old_planting_from 6; }
 
 job_intro() {
 	# [v9intro] The opening film leaves the same world watched or skipped (just before the crash).
@@ -201,15 +218,16 @@ job_walk_goals() {
 	run walk_goals -- --fresh --orbit --no-intro --walk-goals --save-dir=check_exit_goals_$$
 }
 
-job_walk_landing() {
+walk_landing_on() {
 	# Each later planet landed on with nothing standing: the bin and the workbench are built by hand
 	# from an empty wallet, and both are still there after Continue (tools/walk_landing.gd).
-	local pl
-	for pl in ochre tidewell rime anvil; do
-		run walk_landing_$pl -- --fresh --orbit --no-intro --planet-start=$pl --walk-landing --save-dir=check_exit_landing_${pl}_$$
-		run walk_landing_${pl}_reload -- --orbit --no-intro --walk-landing=reload --save-dir=check_exit_landing_${pl}_$$
-	done
+	run walk_landing_$1 -- --fresh --orbit --no-intro --planet-start=$1 --walk-landing --save-dir=check_exit_landing_$1_$$
+	run walk_landing_$1_reload -- --orbit --no-intro --walk-landing=reload --save-dir=check_exit_landing_$1_$$
 }
+job_walk_landing_ochre() { walk_landing_on ochre; }
+job_walk_landing_tidewell() { walk_landing_on tidewell; }
+job_walk_landing_rime() { walk_landing_on rime; }
+job_walk_landing_anvil() { walk_landing_on anvil; }
 
 job_late_works() {
 	# Ochre's late works (docs/LATE_WORKS.md): every purchase, a restart, another planet and back, the slide.
@@ -219,10 +237,14 @@ job_late_works() {
 	run late_works_trip -- --orbit --no-intro --open-planets --walk-late-works=trip --save-dir=check_exit_late_$$
 	run late_works_ride -- $start --walk-late-works=ride --time-scale=2 --save-dir=check_exit_late_ride_$$
 }
-job_walk_museum() {
+
+job_walk_museum_verdance() {
 	# From the next planet reached to a plaque in the built Museum: Verdance's, then the last planet's (tools/walk_museum.gd).
 	run walk_museum -- --fresh --orbit --no-intro --open-planets --walk-museum --museum-guide --save-dir=check_exit_museum_$$
 	run walk_museum_reload -- --orbit --no-intro --open-planets --walk-museum=reload --museum-guide --save-dir=check_exit_museum_$$
+}
+
+job_walk_museum_last() {
 	run walk_museum_last -- --fresh --orbit --no-intro --open-planets --orbit-planet=anvil --walk-museum --museum-guide --save-dir=check_exit_museum_last_$$
 }
 
@@ -320,7 +342,8 @@ job_sound_repeat() {
 	# Two and a half minutes standing on green ground by the start (birds, frogs, the life bed), every
 	# sound logged; tools/check_audio.py --repeat fails on a sound that repeats more than its category
 	# allows (plays a minute, the same take back to back, metronome spacing; docs/ADJUSTING.md).
-	run sound_repeat -- --fresh --orbit --no-intro --life-sound --life-clean=6,5 --life-grown --sound-log=res://screenshots/check_exit_sound.txt --quit-after=150
+	# Bird calls keep their distance in real seconds.
+	REAL_CLOCK=1 ENDS_ON_CLOCK=1 run sound_repeat -- --fresh --orbit --no-intro --life-sound --life-clean=6,5 --life-grown --sound-log=res://screenshots/check_exit_sound.txt --quit-after=150
 	if python3 tools/check_audio.py --repeat screenshots/check_exit_sound.txt --skip 30 >screenshots/check_exit_sound_repeat.log 2>&1; then
 		echo "[check_exit] PASS sound_repeat ($(grep -c . screenshots/check_exit_sound.txt) plays)"
 	else
@@ -410,17 +433,20 @@ job_walk_controller() {
 	# Every screen on a controller alone, from the title through a new game to Continue
 	# (tools/walk_controller.gd). What it leaves out is in walk_controller_more: not here until the
 	# credits' "Esc  Skip" names the pad's button (ui/credits_roll.gd), its one failure.
-	CHECK_EXIT_TIMEOUT=3600 run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
+	# The menus count a held button and a second press in real seconds.
+	REAL_CLOCK=1 CHECK_EXIT_TIMEOUT=3600 run walk_controller -- --menu --intro --walk-controller --save-dir=check_exit_ctl_$$
 }
 
-job_shore() {
+shore_part() {
 	# [g9] Lumi cannot get into a lake without Hover Jets, from any point of the start town's shores
 	# at any heading, walking, on the boost or wandering along the edge, and no push on the edge is
 	# dead (tools/feel_probe.gd --feel=shore; the full sweep is the same line without step/headings).
 	# ~24 min on a 4-core box under load and over 30 on a slow CI runner (killed at 1800 s): its own
 	# limit, and it starts in the first wave (FIRST) so it never sets the run's end.
-	CHECK_EXIT_TIMEOUT=3600 run shore --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-quit
+	CHECK_EXIT_TIMEOUT=3600 run shore_$1 --fixed-fps 60 -- --fresh --orbit --no-intro --feel=shore --feel-step=6 --feel-headings=8 --feel-push-s=0.4 --feel-r=240 --feel-part=$1/2 --feel-quit
 }
+job_shore_1() { shore_part 1; }  # half the shore's pushes, all the boost runs and wanders
+job_shore_2() { shore_part 2; }  # the other half of the pushes
 
 job_guide() {
 	# [guide] Owner (8 Dec): "It should guide you easily through the game". A new game played for a quarter
@@ -476,13 +502,13 @@ job_home_rocket_save() {
 }
 
 job_quit15() {
-	run quit15 -- --fresh --quit-after=15
+	ENDS_ON_CLOCK=1 run quit15 -- --fresh --quit-after=15
 }
 
 # A new step: add `job_NAME() { run NAME -- ...; }` above; nothing else. Every job_ function runs.
 # FIRST lists the long ones (times of 8 Dec, docs/PERFORMANCE.md "Test time"): they start first, so
 # no long walk is left waiting at the end behind short steps. The rest follow in the file's order.
-FIRST="shore walk_controller walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
+FIRST="shore_1 shore_2 walk_controller walk_travel walk_opening guide planet_music hex_audit_hubs walk_home walk_screens walk_opening_spots walk_travel_save clock_save old_ledger sound_repeat walk_travel_back"
 ORDER=""
 for n in $FIRST; do
 	declare -F "job_$n" >/dev/null || { echo "[check_exit] FAIL: FIRST names $n, but there is no job_$n (tools/check_exit.sh)"; exit 1; }
@@ -492,8 +518,13 @@ for n in $(declare -F | awk '{print $3}' | sed -n 's/^job_//p' | while read -r j
 	[ "$n" = "quit15" ] && [ -z "$QUICK" ] && continue
 	case " $ORDER " in *" $n "*) ;; *) ORDER="$ORDER $n" ;; esac
 done
-if [ -n "$LIST" ]; then echo $ORDER; exit 0; fi
 if [ -n "$ONLY" ]; then
+	# A name with several parts means them all: --only=shore is shore_1 and shore_2.
+	for n in $(echo "$ONLY" | tr ',' ' '); do
+		declare -F "job_$n" >/dev/null && continue
+		for m in $ORDER; do case "$m" in "${n}_"*) ONLY="${ONLY/,$n,/,$m,$n,}" ;; esac; done
+		case "$ONLY" in *",${n}_"*) ONLY="${ONLY/,$n,/,}" ;; esac
+	done
 	sel=""
 	for n in $ORDER; do case "$ONLY" in *",$n,"*) sel="$sel $n" ;; esac; done
 	for n in $(echo "$ONLY" | tr ',' ' '); do
@@ -501,6 +532,20 @@ if [ -n "$ONLY" ]; then
 	done
 	ORDER="$sel"
 fi
+if [ -n "$PART" ]; then
+	# The longest job left goes to the part with the least work so far. A job without a time counts as 120 s.
+	if ! [[ "$PART" =~ ^([1-9][0-9]*)/([1-9][0-9]*)$ ]] || [ "${BASH_REMATCH[1]}" -gt "${BASH_REMATCH[2]}" ]; then
+		echo "[check_exit] FAIL: --part=$PART is not a part like 2/3"; exit 1
+	fi
+	sel=$(for n in $ORDER; do
+			awk -F'\t' -v n="$n" '$1 == n {s = $2} END {printf "%d\t%s\n", (s == "" ? 120 : s), n}' tools/check_exit_seconds.tsv
+		done | sort -t"$(printf '\t')" -k1,1nr -k2,2 | awk -F'\t' -v me="${BASH_REMATCH[1]}" -v parts="${BASH_REMATCH[2]}" '
+			{ b = 1; for (i = 2; i <= parts; i++) if (sum[i] + 0 < sum[b] + 0) b = i; sum[b] += $1; if (b == me) printf " %s ", $2 }')
+	order=""
+	for n in $ORDER; do case "$sel" in *" $n "*) order="$order $n" ;; esac; done
+	ORDER="$order"
+fi
+if [ -n "$LIST" ]; then echo $ORDER; exit 0; fi
 
 # One run at a time in a checkout: a second one would wipe the first one's results (it did: every
 # job of a finishing run read "did not finish").
