@@ -385,7 +385,7 @@ func build(p_world: Node3D) -> void:
 	if DevHooks.has("load-report"):  # [orbE] where the build time goes
 		print("[orbit-load] %s streamer=%s chunks=%d cells/chunk=%d" % [JSON.stringify(g.stats), JSON.stringify(g.streamer.stats), g.grid.chunk_count(), g.grid.cell_count() / maxi(g.grid.chunk_count(), 1)])
 	SaveManager.build_done()  # [ss-damage]
-	if not bool(w.get("building")):  # [orbE] behind the loader, slice.gd emits once it has re-enabled the world
+	if w.get("building") != true:  # [orbE] behind the loader, slice.gd emits once it has re-enabled the world
 		w.emit_signal("built")
 	if DevHooks.has("ui-audit"):  # [v6screens] layout audit of the 2D screens (tools/ui_audit_run.gd)
 		DevHooks.tool("ui_audit_run").attach(self)
@@ -1649,7 +1649,7 @@ func persist_save() -> void:
 ## quit in flight loaded him in the air between two bases, a long walk from any pad. A save in flight
 ## puts him back by the rocket on the pad he flew from, where it waits after the load.
 func _lumi_save_pos(patch: Patch) -> Vector3:
-	if sites and sites.sm and sites.hop and (sites.hop.flying or bool(w.get("launching"))):
+	if sites and sites.sm and sites.hop and (sites.hop.flying or w.get("launching") == true):
 		var at: Vector3 = sites.sm.pad_xf(sites.rocket_site()) * Vector3(4.5, 0, 3.0)
 		return globe.terrain.ground(at.normalized())
 	return patch.global_position

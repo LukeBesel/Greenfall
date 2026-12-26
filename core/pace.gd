@@ -271,11 +271,17 @@ const PRESS_SOON: float = 0.5
 const PRESS_LOOK_M: float = 6.0
 
 
+## A chest without a press timer has no press in progress.
+static func _pressing(patch: Node3D) -> bool:
+	var left: Variant = patch.get("_cubing")
+	return left != null and float(left) > 0.0
+
+
 static func press_ready(patch: Node3D, field: HexField) -> bool:
 	var comp: Compartment = patch.get("compartment")
 	if comp == null or comp.is_empty() or comp.pending > 0.0 or not baler_unlocked():
 		return false
-	if float(patch.get("_cubing")) > 0.0:
+	if _pressing(patch):
 		return false
 	var r: float = comp.ratio(float(patch.call("capacity")))
 	if r >= PRESS_AT:
@@ -383,7 +389,7 @@ static func _finish_dump(paid: float, full: float = 1.0) -> float:
 ## shows the payout at `at`. Returns cubes paid (0 if nothing happened).
 static func dump_compartment(patch: Node3D, at: Vector3, into: Object = null) -> float:
 	var comp: Compartment = patch.get("compartment")
-	if comp == null or comp.is_empty() or comp.pending > 0.0 or float(patch.get("_cubing")) > 0.0:
+	if comp == null or comp.is_empty() or comp.pending > 0.0 or _pressing(patch):
 		return 0.0
 	var vol: float = comp.fill
 	var contents: Dictionary = comp.take_all()

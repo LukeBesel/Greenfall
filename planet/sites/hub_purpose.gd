@@ -751,7 +751,7 @@ func _refresh() -> void:
 	# this same line and count, Objectives._far_step) or on the flight this line names, the station's
 	# card stays away. When the objective card is about something else, this one is the base's name,
 	# and its job once Lumi is at work here.
-	_card.visible = card_text != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and (elsewhere or not guided) and not StoryScene.busy(so.w) and not Races.on_screen(so.w)  # no card over a film; the name first, then the step
+	_card.visible = card_text != "" and so.w.get("launching") != true and not (_title != null and is_instance_valid(_title)) and (elsewhere or not guided) and not StoryScene.busy(so.w) and not Races.on_screen(so.w)  # no card over a film; the name first, then the step
 	if _card.visible:
 		_card.offset_top = CARD_TOP * ReadableUI.drawn()  # under the compass, however large that is drawn
 		_card_title.text = title.to_upper()

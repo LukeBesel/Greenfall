@@ -27,7 +27,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	var w: Node = get_parent()
-	if bool(w.get("building")) or Loader.busy():
+	if w.get("building") == true or Loader.busy():
 		return
 	_ready_t += delta
 	if _ready_t < SETTLE_S:

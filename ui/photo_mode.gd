@@ -116,7 +116,7 @@ func block_reason(from_menu: bool = false) -> String:
 		return "locked"  # [camp3] photo mode comes with Blink, the camera bot (a Build-tab build)
 	if world == null or world.get("patch") == null:
 		return "unavailable"
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return tr("Photo mode opens again after you land.")
 	var intro: Variant = world.get("intro")
 	if intro is Node and (intro as Node).has_method("busy") and bool((intro as Node).call("busy")):
@@ -130,7 +130,7 @@ func block_reason(from_menu: bool = false) -> String:
 		if get_tree().paused or (world.has_method("any_screen_open") and bool(world.call("any_screen_open"))):
 			return "modal"  # the map, the radio: one screen at a time
 		var cam: Variant = world.get("cam")
-		if cam is Object and not bool((cam as Object).get("input_enabled")):
+		if cam is Object and (cam as Object).get("input_enabled") != true:
 			return tr("Photo mode opens again after this scene.")
 	return ""
 

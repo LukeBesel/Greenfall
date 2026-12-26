@@ -71,7 +71,7 @@ static func plant_and_fly(so: SliceOrbit, bed: Node3D) -> bool:
 	WalkTravel._stand(so, p, bed.to_global(Vector3(0, 0, 1.7)), bed.global_position)
 	await WalkTravel._wait_input(tree, p)
 	await WalkTravel._tap(tree, "interact")
-	if not _check(tree, HomewardDirector.home_ready(w) and (bed.get_node("Sprout") as Node3D).visible and not bool(w.get("launching")), "first interaction plants and stays on the ground"):
+	if not _check(tree, HomewardDirector.home_ready(w) and (bed.get_node("Sprout") as Node3D).visible and w.get("launching") != true, "first interaction plants and stays on the ground"):
 		return false
 	await WalkTravel._wait(tree, 0.5)
 	await WalkTravel._tap(tree, "interact")
@@ -124,7 +124,7 @@ static func plant_and_fly(so: SliceOrbit, bed: Node3D) -> bool:
 		if not is_instance_valid(roll):
 			break
 		await WalkTravel._wait(tree, 0.25)
-	if not _check(tree, not tree.paused and not Homecoming.playing and not bool(w.get("launching")) and not HomewardDirector.home_ready(w), "credits skipped and launch closed"):
+	if not _check(tree, not tree.paused and not Homecoming.playing and w.get("launching") != true and not HomewardDirector.home_ready(w), "credits skipped and launch closed"):
 		return false
 	if not _check(tree, p.is_visible_in_tree() and p.is_physics_processing() and (p.input as PlayerInput).enabled and so.cam.input_enabled and w.hud.visible, "player, camera and HUD restored"):
 		return false

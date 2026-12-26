@@ -768,7 +768,7 @@ static func _new_world(tree: SceneTree, what: String) -> SliceOrbit:
 		return null
 	var so2: SliceOrbit = WalkTravel._reborn
 	for k: int in 600:
-		if not bool(so2.w.get("building")) and so2.w.get("objectives") != null and so2.sites != null and not so2.sites.hop.flying and not bool(so2.w.get("launching")):
+		if so2.w.get("building") != true and so2.w.get("objectives") != null and so2.sites != null and not so2.sites.hop.flying and so2.w.get("launching") != true:
 			break
 		await tree.create_timer(0.5).timeout
 	await tree.create_timer(6.0).timeout

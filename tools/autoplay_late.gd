@@ -31,7 +31,7 @@ static func mark(key: String) -> void:
 
 ## One step (about once a second). Returns an event line or "".
 static func step(world: Node) -> String:
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return ""
 	var d: LateDirector = LateDirector.of(world)
 	if d == null:

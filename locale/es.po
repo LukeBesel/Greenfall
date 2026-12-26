@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Requiere base de nivel %d o la investigación: %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:551 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -627,15 +627,15 @@ msgstr "Este hexágono necesita Fuerza de elevación %d para terminarse. Mejóra
 msgid "Too heavy: this needs Lift %d. Upgrade at the workbench."
 msgstr "Pesa demasiado: necesita Fuerza de elevación %d. Mejórala en el banco de trabajo."
 
-#: core/pace.gd:317
+#: core/pace.gd:323
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "Nada de esto cabe. Pulsa [%s] para hacer una paca."
 
-#: core/pace.gd:330
+#: core/pace.gd:336
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Aún no hay empacadora. Lleva tu cofre al contenedor."
 
-#: core/pace.gd:423 tools/walk_opening.gd:559
+#: core/pace.gd:429 tools/walk_opening.gd:559
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "El contenedor ya solo acepta pacas. Pulsa [%s] para hacer una y llévala a la báscula."
 
@@ -5217,7 +5217,7 @@ msgstr "Los cinco islotes están plantados. A partir de ahora, las raíces los m
 msgid "%s   answer the harbour radio"
 msgstr "%s   responder a la radio del puerto"
 
-#: planet/planets/tidewell/island_jobs.gd:524
+#: planet/planets/tidewell/island_jobs.gd:529
 msgid "The pages, in order"
 msgstr "Las páginas, en orden"
 
@@ -7072,7 +7072,7 @@ msgstr "Bahía de robots"
 msgid "Sled Post"
 msgstr "Poste del trineo"
 
-#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:501
+#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:502
 msgid "E   Build the trash bin"
 msgstr "E   Construir el contenedor"
 
@@ -11348,19 +11348,19 @@ msgstr "E   Construir el banco de trabajo"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "¡Banco de trabajo construido! Pulsa %s junto a él para comprar mejoras."
 
-#: systems/camp/camp.gd:523
+#: systems/camp/camp.gd:524
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Contenedor construido. Acércate para vaciar tu cofre."
 
-#: systems/camp/camp.gd:534
+#: systems/camp/camp.gd:535
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Nv %d): mejorado al máximo"
 
-#: systems/camp/camp.gd:540
+#: systems/camp/camp.gd:541
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Nv %d): mejorar a %s por %s"
 
-#: systems/camp/camp.gd:546
+#: systems/camp/camp.gd:547
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "Contenedor mejorado: %s. Aquí las pacas rinden al %d%%."
 

@@ -584,7 +584,7 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Something else has the screen or the camera: a rocket flight (leaving Garden Mode gave Lumi the
 ## keys back in the air), the map, the rocket's list.
 func _taken() -> bool:
-	if bool(world.get("launching")):
+	if world.get("launching") == true:
 		return true
 	var so := world.get("orbit") as SliceOrbit
 	if so == null:

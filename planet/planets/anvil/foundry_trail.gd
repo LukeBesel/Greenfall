@@ -90,7 +90,7 @@ func stage_free(who: Node, s: float) -> bool:
 	while StoryScene.screen_over(world) or StoryScene.juno_open(world) or StoryScene.busy(world):
 		await StoryScene.frame(who)
 	var sites: OrbitSites = OrbitSites.of(world)
-	return not bool(world.get("launching")) and (sites == null or sites.hop == null or not sites.hop.flying)
+	return world.get("launching") != true and (sites == null or sites.hop == null or not sites.hop.flying)
 
 
 func _of(def: Dictionary) -> Node:

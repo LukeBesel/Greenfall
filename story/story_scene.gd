@@ -24,7 +24,7 @@ static func busy(w: Node) -> bool:
 	var core: Node = w.get_node_or_null("CoreCharge")
 	if core == null and w.get("core_charge") is Node:
 		core = w.get("core_charge")
-	if core != null and bool(core.get("_busy")):
+	if core != null and core.get("_busy") == true:
 		return true
 	var seed_scene: Variant = w.get("first_seed")
 	if seed_scene is FirstSeed and bool((seed_scene as FirstSeed).get("_active")):

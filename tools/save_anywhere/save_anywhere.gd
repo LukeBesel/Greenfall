@@ -43,7 +43,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 
 
 static func ready() -> bool:
-	return is_instance_valid(so) and is_instance_valid(so.w) and so.is_inside_tree() and not bool(so.w.get("building")) \
+	return is_instance_valid(so) and is_instance_valid(so.w) and so.is_inside_tree() and so.w.get("building") != true \
 		and not Loader.active and so.sites != null and so.w.get("objectives") != null
 
 
@@ -122,7 +122,7 @@ static func moments() -> Dictionary:
 	var p: Patch = w.get("patch") as Patch
 	if so.sites.hop.flying:
 		out["flight"] = true
-	if bool(w.get("launching")):
+	if w.get("launching") == true:
 		out["launch"] = true
 	if StoryScene.busy(w):
 		out["film"] = true
@@ -204,7 +204,7 @@ static func _check_one(name: String) -> bool:
 	var note: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.root_dir().path_join(NOTE)))
 	if _file.is_empty():
 		_file = SaveManager.read_dict(SaveManager.slot_path())
-	if bool(so.w.get("building")):
+	if so.w.get("building") == true:
 		await so.w.built
 	tree().call_group("persist", "persist_save")
 	var again: Dictionary = JSON.parse_string(JSON.stringify(GameState.to_dict()))

@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Benötigt Basisstufe %d oder Forschung: %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:551 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -627,15 +627,15 @@ msgstr "Für den Rest dieses Hexfelds brauchst du Hebekraft %d. Verbessere sie a
 msgid "Too heavy: this needs Lift %d. Upgrade at the workbench."
 msgstr "Zu schwer: Das braucht Hebekraft %d. Verbessere sie an der Werkbank."
 
-#: core/pace.gd:317
+#: core/pace.gd:323
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "Hier passt nichts mehr rein. Drück [%s] für einen Ballen."
 
-#: core/pace.gd:330
+#: core/pace.gd:336
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "Noch keine Ballenpresse. Bring dein Brustfach zur Tonne."
 
-#: core/pace.gd:423 tools/walk_opening.gd:559
+#: core/pace.gd:429 tools/walk_opening.gd:559
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "Die Tonne nimmt jetzt nur noch Ballen. Drück [%s] und press einen für die Waage."
 
@@ -5217,7 +5217,7 @@ msgstr "Alle fünf kleinen Inseln sind bepflanzt. Ab jetzt halten die Wurzeln si
 msgid "%s   answer the harbour radio"
 msgstr "%s   dem Hafenfunk antworten"
 
-#: planet/planets/tidewell/island_jobs.gd:524
+#: planet/planets/tidewell/island_jobs.gd:529
 msgid "The pages, in order"
 msgstr "Die Seiten, der Reihe nach"
 
@@ -7072,7 +7072,7 @@ msgstr "Bot-Bucht"
 msgid "Sled Post"
 msgstr "Schlittenposten"
 
-#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:501
+#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:502
 msgid "E   Build the trash bin"
 msgstr "E   Mülltonne bauen"
 
@@ -11348,19 +11348,19 @@ msgstr "E   Werkbank bauen"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "Werkbank gebaut! Drück dort %s, um Upgrades zu kaufen."
 
-#: systems/camp/camp.gd:523
+#: systems/camp/camp.gd:524
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Mülltonne gebaut. Geh hin, um dein Brustfach zu leeren."
 
-#: systems/camp/camp.gd:534
+#: systems/camp/camp.gd:535
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Stufe %d): voll ausgebaut"
 
-#: systems/camp/camp.gd:540
+#: systems/camp/camp.gd:541
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Stufe %d): Ausbau zu %s für %s"
 
-#: systems/camp/camp.gd:546
+#: systems/camp/camp.gd:547
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "Mülltonne verbessert: %s. Ballen bringen hier %d %%."
 

@@ -27,7 +27,7 @@ static func step(world: Node) -> String:
 	if Homeward.done():
 		AutoplayLate.mark("homecoming_s")
 		return "" if not (BloomFinale.playing or Homecoming.playing) else "ending"
-	if bool(world.get("launching")) or Homecoming.playing or CradleAnswers.playing or BloomFinale.playing:
+	if world.get("launching") == true or Homecoming.playing or CradleAnswers.playing or BloomFinale.playing:
 		return "wait"
 	var d: HomewardDirector = HomewardDirector.of(world)
 	if d == null or (d.map and d.map.is_open):

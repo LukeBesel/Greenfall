@@ -590,7 +590,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d ôŕ ŕéšéàŕçĥ: %s. ~~~~~~~~~~~]"
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:551 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -624,15 +624,15 @@ msgstr "[Ţĥîš ĥéx ñééðš Ļîƒţ %d ţô ƒîñîšĥ. Ûþĝŕàðé
 msgid "Too heavy: this needs Lift %d. Upgrade at the workbench."
 msgstr "[Ţôô ĥéàvý: ţĥîš ñééðš Ļîƒţ %d. Ûþĝŕàðé àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~]"
 
-#: core/pace.gd:317
+#: core/pace.gd:323
 msgid "Nothing here fits. Press [%s] to make a bale."
 msgstr "[Ñôţĥîñĝ ĥéŕé ƒîţš. Þŕéšš [%s] ţô màķé à bàļé. ~~~~~~~~~~~~~]"
 
-#: core/pace.gd:330
+#: core/pace.gd:336
 msgid "No Baler yet. Bring your chest to the bin."
 msgstr "[Ñô Bàļéŕ ýéţ. Bŕîñĝ ýôûŕ çĥéšţ ţô ţĥé bîñ. ~~~~~~~~~~~~]"
 
-#: core/pace.gd:423 tools/walk_opening.gd:559
+#: core/pace.gd:429 tools/walk_opening.gd:559
 msgid "The bin only takes bales now. Press [%s] to make one for the scale."
 msgstr "[Ţĥé bîñ ôñļý ţàķéš bàļéš ñôŵ. Þŕéšš [%s] ţô màķé ôñé ƒôŕ ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~]"
 
@@ -5214,7 +5214,7 @@ msgstr "[Àļļ ƒîvé îšļéţš àŕé þļàñţéð. Ţĥé ŕôôţš ķ
 msgid "%s   answer the harbour radio"
 msgstr "[%s   àñšŵéŕ ţĥé ĥàŕbôûŕ ŕàðîô ~~~~~~~]"
 
-#: planet/planets/tidewell/island_jobs.gd:524
+#: planet/planets/tidewell/island_jobs.gd:529
 msgid "The pages, in order"
 msgstr "[Ţĥé þàĝéš, îñ ôŕðéŕ ~~~~]"
 
@@ -7069,7 +7069,7 @@ msgstr "[Bôţ Bàý ~]"
 msgid "Sled Post"
 msgstr "[Šļéð Þôšţ ~]"
 
-#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:501
+#: planet/sites/far_yard.gd:638 systems/camp/camp.gd:502
 msgid "E   Build the trash bin"
 msgstr "E   [Bûîļð ţĥé ţŕàšĥ bîñ ~~~~]"
 
@@ -11345,19 +11345,19 @@ msgstr "E   [Bûîļð ţĥé ŵôŕķbéñçĥ ~~~~]"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ bûîļţ! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
-#: systems/camp/camp.gd:523
+#: systems/camp/camp.gd:524
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "[Ţŕàšĥ bîñ bûîļţ. Ŵàļķ ûþ ţô îţ ţô émþţý ýôûŕ çĥéšţ. ~~~~~~~~~~~~~~~]"
 
-#: systems/camp/camp.gd:534
+#: systems/camp/camp.gd:535
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   [%s (Ļv %d): ƒûļļý ûþĝŕàðéð ~~~~~~]"
 
-#: systems/camp/camp.gd:540
+#: systems/camp/camp.gd:541
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   [%s (Ļv %d): ûþĝŕàðé ţô %s ƒôŕ %s ~~~~~~~~]"
 
-#: systems/camp/camp.gd:546
+#: systems/camp/camp.gd:547
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "[Ţŕàšĥ bîñ ûþĝŕàðéð: %s. Bàļéš àŕé ŵôŕţĥ %d%% ĥéŕé. ~~~~~~~~~~~~~~~]"
 

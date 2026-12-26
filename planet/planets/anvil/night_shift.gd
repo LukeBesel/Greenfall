@@ -1720,7 +1720,7 @@ func _clear_heaps(cell: int, field: SphereField, view: SphereJunkView) -> void:
 
 func _hopping() -> bool:
 	var sites: OrbitSites = OrbitSites.of(world)
-	return bool(world.get("launching")) or (sites != null and sites.hop != null and sites.hop.flying)
+	return world.get("launching") == true or (sites != null and sites.hop != null and sites.hop.flying)
 
 
 func _tend() -> void:

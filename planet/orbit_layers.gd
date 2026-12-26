@@ -374,7 +374,7 @@ func open_survey() -> void:
 		return  # Garden Mode has the screen: Tab opened the map over it, and closing the map gave Lumi his legs back under the placer
 	if so.sites and so.sites.picker and so.sites.picker.is_open:  # [v2map] the rocket's list is up
 		return
-	if bool(so.w.get("launching")) or (so.sites and so.sites.hop and so.sites.hop.flying):
+	if so.w.get("launching") == true or (so.sites and so.sites.hop and so.sites.hop.flying):
 		return  # the globe hangs at Lumi, who flies with the ship: a dot, or nothing
 	so.set_input(false)
 	GameState.flags["map_seen"] = true  # [v10pace] the card's "Look at the map" step (item 109; v10ui's map sets it too)

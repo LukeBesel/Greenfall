@@ -94,11 +94,11 @@ var _card_open: bool = false
 static func blocked(tree: SceneTree) -> String:
 	var w: Node = tree.current_scene
 	var so: SliceOrbit = w.get("orbit") as SliceOrbit if w else null
-	if so == null or w.get("patch") == null or bool(w.get("building")) or Loader.busy():
+	if so == null or w.get("patch") == null or w.get("building") == true or Loader.busy():
 		return "The speed test starts in the game, once it has loaded."
 	if tree.paused or so.any_screen_open():
 		return "Close this screen first, then press F9 for the speed test."
-	if bool(w.get("launching")) or SaveManager.in_flight():
+	if w.get("launching") == true or SaveManager.in_flight():
 		return "The speed test waits until the flight is over."
 	var patch: Node3D = w.get("patch")
 	if so.globe == null or so.globe.site_manager == null or so.globe.site_manager.prefab(0) == null \
