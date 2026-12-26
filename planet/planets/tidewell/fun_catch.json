@@ -1,5 +1,5 @@
 {
-  "_doc": "Odd catches (fun_catch.gd). things: in shelf order, each with its place there; label is what the card says. in_s: seconds of play between two catches (first_s: before the first). proud_s: how long the robot keeps a thing for Lumi before it lets it float ashore. from_m, to_m: how far off a robot may be to have one. talks: Lumi and Juno about the sea, told in place of an ordinary moment when one is due (story/banter.gd keeps the time); when: Banter's tags, plus \"told\" (the harbour radio is answered). Same writing rules as data/banter.json.",
+  "_doc": "Odd catches (fun_catch.gd). things: in shelf order, each with its place there; label is what the card says. in_s: seconds of play between two catches (first_s: before the first). proud_s: how long the robot keeps a thing for Lumi before it lets it float ashore. from_m, to_m: how far off a robot may be to have one. line: said once a visit about one that lies on the shore. talks: Lumi and Juno about the sea, told in place of an ordinary moment when one is due (story/banter.gd keeps the time); when: Banter's tags, plus \"told\" (the harbour radio is answered). Same writing rules as data/banter.json.",
   "first_s": 200,
   "in_s": [360, 600],
   "proud_s": 110,
@@ -33,6 +33,7 @@
     "Something came up %s of you that isn't trash. The robot would like you to see it."
   ],
   "ashore": "The robot has let its catch float ashore. It will wait there for you.",
+  "line": "An odd catch is still lying on the shore, %s of you.",
   "first": [{"juno": "That robot has caught something."}, {"lumi": "Is it trash?"}, {"juno": "It says no. Look how it's standing."}],
   "shelved": "%s: on the shelf at Saltpan Landing.",
   "prize_name": "First prize, shelves",

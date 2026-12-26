@@ -1,7 +1,8 @@
 extends "res://planet/planets/tidewell/fun_part.gd"
 ## Odd catches. Every six to ten minutes a water robot near Lumi hauls something odd out of the sea,
 ## stands still, holds it up and looks round for him. E takes it, and it goes on a shelf at Saltpan
-## Landing. If he doesn't come, the thing floats ashore and waits there.
+## Landing. If he doesn't come, the thing floats ashore and waits there. Out of the way of the mail boat,
+## a race or a storm it goes ashore at once.
 ##
 ## The crew knows nothing of it: only the robot's body stands still, for a few seconds at a time and
 ## never long enough to count as stuck; between two stops it works on with the thing on its head.
@@ -11,7 +12,9 @@ extends "res://planet/planets/tidewell/fun_part.gd"
 ## Also here: Lumi and Juno's talks about the sea (_sea_talk).
 ## Texts and numbers: fun_catch.json. Looks: fun_catch_props.gd.
 
+const IN_THE_GAME: bool = true
 const Props := preload("res://planet/planets/tidewell/fun_catch_props.gd")
+const Sea := preload("res://planet/planets/tidewell/fun_drift_sea.gd")
 const Dredger := preload("res://robots/kinds/dredger.gd")
 const PATH: String = "res://planet/planets/tidewell/fun_catch.json"
 const KINDS: Array[String] = ["dredger", "skimmer"]
@@ -32,6 +35,9 @@ const FLOAT_M_S: float = 1.7
 const FLOAT_MOST_S: float = 24.0
 const SHORE_CELLS: int = 260     # so many cells round a robot are searched for a shore
 const TRIES_AFTER_S: float = 12.0
+const CLEAR_M: float = 6.0       # from anything else with E, a catch on the shore
+const HINT_S: float = 40.0
+const ISLAND_M: float = 190.0    # and so near the pad that Lumi is on this island when he gets there
 ## The crane with a catch in it: [luff deg, slew deg, cable m, open 0..1], in the water and up.
 const POSE_LOW: Array = [40.0, 8.0, 0.86, 0.0]
 const POSE_HIGH: Array = [74.0, 0.0, 0.1, 0.0]
@@ -53,6 +59,9 @@ var _held: float = 0.0           # since it was hauled up
 var _from := Transform3D.IDENTITY
 var _up_m: float = 1.0           # the robot's own height
 var _to := Vector3.ZERO          # its place on the shore
+var _told: bool = true           # they have pointed it out to him
+var _hint_in: float = HINT_S     # until he is told of one that lies on the shore here; INF: he knows
+var _sea: Sea
 var _looking: bool = false       # a search for a robot and a shore is running
 var _retry: float = 0.0
 var _here: int = -99
@@ -119,6 +128,8 @@ func _left_over() -> Array[String]:
 
 func came(at: int) -> void:
 	_here = at
+	_hint_in = HINT_S
+	_sea = Sea.new(fun.field)
 	_retry = 0.0
 	for w: Dictionary in waits():
 		if int(w["site"]) == at:
@@ -156,14 +167,28 @@ func poll(dt: float) -> void:
 		return
 	if _here == 0:
 		_tend_shelf()
-	if phase != NONE or _looking or not _wait_here(_here).is_empty() or _left_over().is_empty() or not fun.at_ease():
+	if phase != NONE and Sea.storm(fun):
+		_put_ashore()
+	if phase in [STOP, CARRY] and not _told and fun.may_speak():
+		_point_out()
+	if not rests.is_empty():
+		_hint_in -= dt
+		if _hint_in <= 0.0 and fun.may_speak():
+			_hint_in = INF
+			fun.note(tr(str(cfg["line"])) % _compass((rests.values()[0] as Node3D).global_position))
+	if phase != NONE or _looking or not _wait_here(_here).is_empty() or _left_over().is_empty() or not fun.may_begin():
 		return
 	var left_s: float = float(mine().get("in", cfg["first_s"])) - dt
 	mine()["in"] = maxf(left_s, 0.0)
 	_retry -= dt
-	if left_s <= 0.0 and _retry <= 0.0 and not fun.aboard() and fun.may_speak():
+	if left_s <= 0.0 and _retry <= 0.0 and not fun.aboard() and fun.may_speak() and not Sea.storm(fun):
 		_retry = TRIES_AFTER_S
 		_look_for_one()
+
+
+## Only while the thing comes up and is put on the head: from then on it just waits for him.
+func on_now() -> bool:
+	return phase in [HAUL, HEAD]
 
 
 # --- A robot and a shore ------------------------------------------------------------------------
@@ -180,13 +205,19 @@ func _fisher() -> Dictionary:
 			continue
 		var b: SphereBot = u["bot"]
 		var away: float = fun.near_m(b.global_position)
-		if away < float(cfg["from_m"]) or away > best_m or b.visual == null:
+		if away < float(cfg["from_m"]) or away > best_m or b.visual == null or _plays(b):
 			continue
 		var c: int = fun.field.grid.cell_at_exact(b.dir)
 		if fun.field.is_water(c) or fun.by_water(c):
 			best = u
 			best_m = away
 	return best
+
+
+## It is in the middle of one of its habits (BotCharacter): not now.
+static func _plays(b: SphereBot) -> bool:
+	var own: BotCharacter = b.get_node_or_null("Character") as BotCharacter
+	return own != null and own.playing() != ""
 
 
 func _look_for_one() -> void:
@@ -197,16 +228,17 @@ func _look_for_one() -> void:
 	var here: int = _here
 	var shore: Vector3 = await _shore_by((u["bot"] as SphereBot).dir)
 	_looking = false
-	if shore == Vector3.ZERO or here != _here or not is_instance_valid(u["bot"]) or not fun.may_speak():
+	if shore == Vector3.ZERO or here != _here or not is_instance_valid(u["bot"]) or _plays(u["bot"]) or fun.aboard() or not fun.may_speak():
 		return
 	begin(u, shore)
 
 
-## The nearest shore to a direction that Lumi can walk to; ZERO when there is none close by.
+## The nearest free shore to a direction that Lumi can walk to; ZERO when there is none close by.
 func _shore_by(dir: Vector3) -> Vector3:
 	var grid: SphereGrid = fun.field.grid
 	var cells: SphereCells = fun.purpose.sm.cells
 	var reach: TargetReach = TargetReach.for_world(fun.world, true)
+	var shut: Array = Sea.kept_free(fun)
 	var line: Array[int] = [grid.cell_at_exact(dir)]
 	var seen: Dictionary = {line[0]: true}
 	var at: int = 0
@@ -216,17 +248,27 @@ func _shore_by(dir: Vector3) -> Vector3:
 		at += 1
 		if not fun.field.is_water(c) and cells.state[c] != 5 and not cells.has_flag(c, SphereCells.F_HUB) and fun.field.hex_hub[c] == 0 and fun.by_water(c):
 			var p: Vector3 = fun.in_hex(c, true)
-			tests += 1
-			await get_tree().process_frame  # each reach test floods the ground round it
-			if not is_instance_valid(fun.field):
-				return Vector3.ZERO
-			if reach.reach(p) == "":
-				return p
+			if _is_free(p, shut):
+				tests += 1
+				await get_tree().process_frame  # each reach test floods the ground round it
+				if not is_instance_valid(fun.field):
+					return Vector3.ZERO
+				if reach.reach(p) == "":
+					return p
 		for n: int in grid.neighbors(c):
 			if not seen.has(n):
 				seen[n] = true
 				line.append(n)
 	return Vector3.ZERO
+
+
+## Nothing else with E stands there, no chapter wants the place, and it is still this island.
+func _is_free(p: Vector3, shut: Array) -> bool:
+	if _here >= 0 and fun.pad(_here).distance_to(p) > ISLAND_M:
+		return false
+	if (fun.world.get("interactables") as Interactables).crowds(p, CLEAR_M):
+		return false
+	return not shut.any(func(s: Array) -> bool: return (s[0] as Vector3).angle_to(p.normalized()) * p.length() < float(s[1]))
 
 
 # --- The catch ----------------------------------------------------------------------------------
@@ -245,17 +287,27 @@ func begin(u: Dictionary, shore: Vector3) -> void:
 	add_child(item)
 	fun.usable(item, TAKE_M, func() -> String: return tr(str(_things[_id]["take"])), _take.bind(_id), func() -> bool: return phase != HAUL)
 	_held = 0.0
+	_told = false
 	_enter(HAUL)
-	_badge(false)
+	_itself(false)
 	set_process(true)
-	var n: int = int(mine().get("seen", 0))
-	mine()["seen"] = n + 1
-	if n > 0 or not fun.chat("first_catch", cfg["first"]):
-		var here: Basis = SphereGrid.frame(fun.lumi.global_position)
-		var way: Vector3 = here.inverse() * (bot.global_position - fun.lumi.global_position)
-		fun.note(tr(str(cfg["found"][n % (cfg["found"] as Array).size()])) % WorldEvents.compass_label(way))
 	Audio.play_at("servo", bot.global_position, 0.8, 4.0)
 	Audio.play_at("tw_fun_haul" if Audio.has_sound("tw_fun_haul") else "sweep", bot.global_position, 0.7, -4.0)
+
+
+## Once it holds the thing up: Lumi and Juno see it the first time, later a line says where to look.
+func _point_out() -> void:
+	_told = true
+	var n: int = int(mine().get("seen", 0))
+	mine()["seen"] = n + 1
+	if n == 0 and Glim.is_found() and fun.chat("first_catch", cfg["first"]):
+		return
+	fun.note(tr(str(cfg["found"][n % (cfg["found"] as Array).size()])) % _compass(bot.global_position))
+
+
+## "north", as Lumi sees it from where he is.
+func _compass(at: Vector3) -> String:
+	return WorldEvents.compass_label(SphereGrid.frame(fun.lumi.global_position).inverse() * (at - fun.lumi.global_position))
 
 
 ## Where the top of its head is. The badge's own measure counts the aerial and the crane.
@@ -295,13 +347,21 @@ func _let_go() -> void:
 	if is_instance_valid(bot):
 		bot.set_process(true)
 	if phase != CARRY:
-		_badge(true)
+		_itself(true)
 
 
-## Its state light hangs where the catch is: hidden meanwhile.
-func _badge(on: bool) -> void:
-	if is_instance_valid(bot) and bot.has_node("Badge"):
+## The robot as it always is. Not while it has a catch: its state light hangs where that is, some wear a
+## small thing on the head (BotCharacter), and nobody does a trick with a tuba up there.
+func _itself(on: bool) -> void:
+	if not is_instance_valid(bot):
+		return
+	if bot.has_node("Badge"):
 		(bot.get_node("Badge") as Node3D).visible = on
+	var own: BotCharacter = bot.get_node_or_null("Character") as BotCharacter
+	if own != null:
+		own.set_process(on)
+		if is_instance_valid(own._worn):
+			own._worn.visible = on
 
 
 func _process(delta: float) -> void:
@@ -315,6 +375,9 @@ func _process(delta: float) -> void:
 		return
 	if phase < OVERBOARD:
 		_held += delta
+	elif Races.running(fun.world) or Sea.in_the_way(fun.lumi.global_position, Sea.sailing(fun), item.global_position):
+		_put_ashore()  # nothing floats before a boat
+		return
 	match phase:
 		HAUL:
 			_stand_still(delta)
@@ -341,7 +404,7 @@ func _process(delta: float) -> void:
 		CARRY:
 			item.global_transform = _on_head()
 			var due: bool = fun.near_m(bot.global_position) < NEAR_M or _t > LONELY_S
-			if _held > float(cfg["proud_s"]) and fun.near_m(bot.global_position) > NEAR_M:
+			if _held > float(cfg["proud_s"]) and fun.near_m(bot.global_position) > NEAR_M and fun.at_ease():
 				_enter(OVERBOARD)
 				fun.note(tr(str(cfg["ashore"])))
 			elif _t > GAP_S and due and float(_unit.get("stall_t", 0.0)) < 1.0:
@@ -416,7 +479,7 @@ func _on_head() -> Transform3D:
 
 func _afloat(dir: Vector3) -> Transform3D:
 	var c: int = fun.field.grid.cell_at_exact(dir)
-	var at: Vector3 = fun.sea_top(dir) - dir * 0.12 if fun.field.is_water(c) else fun.field.terrain.ground(dir)
+	var at: Vector3 = _sea.top(dir) - dir * 0.12 if fun.field.is_water(c) else fun.field.terrain.ground(dir)
 	at += dir * sin(_t * 1.9) * 0.05
 	var frame: Basis = SphereGrid.frame(dir).rotated(dir, _t * 0.35)
 	frame = frame.rotated(frame.x.normalized(), 0.25 + sin(_t * 1.5) * 0.12)
@@ -429,6 +492,7 @@ func _rest_xf(at: Vector3) -> Transform3D:
 
 
 func _put_ashore() -> void:
+	_hint_in = INF if phase >= OVERBOARD else 0.0  # over the side: he has been told
 	_drop_item()
 	phase = NONE
 	_let_go()
@@ -514,7 +578,7 @@ func _raise_shelf() -> void:
 			_write_card(_order[k])
 		_reader = Node3D.new()
 		shelf.add_child(_reader)
-		fun.usable(_reader, 2.6, _read_words, _read, func() -> bool: return _read_at != "")
+		fun.usable(_reader, 2.6, _read_words, _read, func() -> bool: return _read_at != "", func() -> bool: return false)  # a bale keeps E
 		if full():
 			_award()
 	var whose: Node3D = shelf
@@ -675,7 +739,7 @@ func _sea_talk() -> void:
 		return
 	var s: Dictionary = Banter.st()
 	var next: float = float(s["next"])
-	if int(s["heard"]) == 0 or float(s["t"]) < next - 0.8 or talk._quiet < float(Banter.cfg().get("quiet_s", 4.0)) - 0.8 or not fun.at_ease():
+	if int(s["heard"]) == 0 or float(s["t"]) < next - 0.8 or talk._quiet < float(Banter.cfg().get("quiet_s", 4.0)) - 0.8 or not fun.may_begin() or not talk.play_free():
 		return
 	if _talk_for == next:
 		return
