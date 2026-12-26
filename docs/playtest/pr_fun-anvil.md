@@ -1,6 +1,15 @@
 Requested by Lucas
 
-NEEDS A REVIEW. The tests pass. Nobody has seen it in the drawn game yet.
+**READY.** 43 tests passed, none failed, on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet.
+
+Reviewed by a second helper, by reading. The ball run itself is in `team/update-one` already; this is a small repair on top of it. Its tests are asked for, no result yet. Nobody has seen it in the drawn game yet.
+
+## What the review repaired
+
+- **The lost ball could take the use key from the base's own job.** The ball lay in the middle of a hex 15 to 46 m from the run, and so do the canteen's chairs, up to 65 m from the pad. With both in one hex, E on the chair only said "Something round and heavy lies under this trash" until that hex was clean, though the card asks for the chair. Now the ball lies at least 66 m from the base's middle and pad, which also keeps it out of the rocks at the base's edge, and it gives way to anything else in reach (`"low"`, as animals do). The second part also helps a save where the ball lies on such a spot already.
+- **After Continue the run could be put on top of a chair or of Edwin's nameplate.** It looked only at what stood there at that moment, and these come back a little later. Now it also reads their places from the save.
+
+Three new tests in `tests/test_anvil_ball_run.gd`, one for each of the three changes.
 
 ## What is new
 
@@ -45,6 +54,7 @@ After that run only words changed: four Japanese lines (WREN is "he", and the se
 
 ## UNTESTED
 
+- **The review's repair**, until its test run is through
 - **On the real planet.** The tests give the run its place and the ball its hex by hand. The code that finds the ground at the real Furnace Row, clears the hexes there and picks the ball's hex from the base's land has never run as a whole.
 - How it looks: size, colours, the way the ball rolls, whether the run is seen from the base, the lamps in the evening
 - How it sounds: the tune, its level, and whether it gets tiresome when the ball goes by itself (after every 14 seconds of rest)

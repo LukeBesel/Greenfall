@@ -63,6 +63,13 @@ static func running(p_world: Node) -> bool:
 	return g != null and g.game != null
 
 
+## Ends a game that is on, without a result.
+static func leave(p_world: Node) -> void:
+	var g: YardGames = of(p_world)
+	if g != null and g.game != null:
+		g._leave()
+
+
 static func on_screen(p_world: Node) -> bool:
 	var g: YardGames = of(p_world)
 	return g != null and (g.game != null or g._result_t > 0.0)

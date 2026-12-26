@@ -1,6 +1,6 @@
 Requested by Lucas
 
-# Anvil: small things for the quiet stretches, second half (A17)
+# Anvil: the two lanes, first part of the second half (A17)
 
 Not READY yet: the tests have no result, needs a review, and somebody has to look at it in the drawn game.
 It stands on `team/playtest-anvil-small` (the first half), which must be merged first or with it.
@@ -18,6 +18,9 @@ aim, strength and a score.
 
 None of it is a step of the route, nothing has a clock running, nothing can be failed. A lane pays 34 Parts in all, once
 each: the first strike 6, the three old scores 5, 8 and 15.
+
+Still switched off, as before: `gardens`, `life`, `spotless`, `finds`, `events`. What each needs before it can go in
+stands in `docs/planets/ANVIL_FUN.md`.
 
 ## What changed
 

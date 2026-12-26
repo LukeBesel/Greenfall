@@ -4,7 +4,7 @@
 
 Builds named `Greenfall-mac-<commit>.zip` or `Greenfall-windows-<commit>.zip` (some in parts): joining, the first start, saves, logs and test options are in [BUILDS.md](BUILDS.md).
 
-Use the ZIP shared with the playtest. The `codex/planet-one` branch does not publish the rolling GitHub release. The updater for that release can replace your private build with an older version.
+Use the ZIP shared with the playtest, not a download from the GitHub releases page: that one can be older.
 
 ### On Mac
 
@@ -19,16 +19,20 @@ Use the ZIP shared with the playtest. The `codex/planet-one` branch does not pub
 
 **First flight.** Wake all six main bases, finish the repairs and clean 15% of Verdance. Save 1,200,000 cubes and 300 Parts. Press **E** at the rocket. With the drive ready to buy, **Return** opens **Other planets**. Confirm Ochre to zoom in, then choose **Build the drive**. **Launch** is a separate action. To return immediately, use the rocket on Ochre and choose Verdance.
 
-### On Windows or Linux
+### On Windows
 
-Extract the whole `Greenfall-windows-<commit>.zip` folder. Keep `Greenfall.pck` beside the programs. On Windows open `Greenfall.exe`. On Linux run `chmod +x Greenfall.x86_64 && ./Greenfall.x86_64` in the extracted folder.
+Extract the whole `Greenfall-windows-<commit>.zip` folder. Keep `Greenfall.pck` beside the program and open `Greenfall.exe`. The first start takes a while: [BUILDS.md](BUILDS.md).
+
+### On Linux
+
+The shared zips hold no Linux program. Run the game in Godot (next part).
 
 ## Run the latest branch in Godot
 
 1. Install the [standard build of Godot 4.7.2](https://godotengine.org/download/archive/4.7.2-stable/).
 2. To check out the source in a new directory, run
    ```bash
-   git clone --branch codex/planet-one --single-branch https://github.com/LukeBesel/Greenfall.git
+   git clone --branch team/lead --single-branch https://github.com/LukeBesel/Greenfall.git
    ```
 3. Open Godot, click **Import**, pick `Greenfall/project.godot`. The first import takes a few minutes because all the textures get processed.
 4. Press **F5** (or the ▶ button, top right) to play.
@@ -66,12 +70,12 @@ Press **J** and choose **Robots** to open Juno’s map. Drag the ground to look 
 - Press **R** to set or move your waypoint. **Shift+R** clears it. Press **J** to return to Lumi. Follow the displayed keys if you changed your controls.
 - **Controller** — Open Juno with Back / Select and turn to Robots with the triggers; the same button or B closes it. Pan with the left stick. Hold A to select or X to erase. Use Y to change jobs and click the right stick to send a robot. D-pad up sets your waypoint. These are Xbox defaults.
 
-On Mac, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **M** and check that your view of the yard stayed at the same distance.
+On Mac, try panning with WASD and then sliding one finger slowly across the trackpad. The target should move from the center to the pointer. If you assign keyboard shortcuts to Zoom in and Zoom out in Settings, try them with the map open. Close the map with **Tab** and check that your view of the yard stayed at the same distance.
 
 ## Good things to try in a first session
 
 - During the intro, **Space** pauses or resumes and **Esc** skips. Clean your first hex, press a bale, and sell it on the scale.
-- Buy an upgrade at the workbench in the shack.
+- Buy an upgrade at the workbench.
 - Hire a Scoopie and a Haul Bug at the Bot Bay, then press **J** and choose **Robots**. Pick the cleaners and drag over hexes to send them there.
 - Open the map with **Tab**. Look for the two banks of the Wend and the next yard. Take the service road to Garden Row and hold **Shift** to boost once the road opens up. Your crew keeps selling bales while you travel.
 - At the rocket, press **E** to open the flight list. Use the arrow keys to select a stop, then **Return** on Mac or **Enter** on PC to confirm. You can also click **Fly**. On Mac, when Verdance needs the Deep Drill, **Return** opens the planet map. Choose **Bases on this planet** if you want a local flight.
@@ -90,4 +94,4 @@ Saves live in Godot's user folder:
 
 ## Reporting issues
 
-Note what you were doing and take a screenshot. Then tell Claude, or add it to `docs/archive/ROADMAP.md`.
+Note what you were doing and take a screenshot. Then tell Claude.

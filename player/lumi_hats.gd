@@ -3,6 +3,7 @@ extends RefCounted
 ## Head slot. Each sits on "head_top", looking along -Z like he does; y 0 is the top of his head.
 
 const SIZE: float = 1.2
+const TIN: String = "pad:#a9b3b7"
 const NAVY := "pad:#24405e"
 const CREAM := "pad:#f1e8d2"
 const STRAW := "wood:#d8b56a"
@@ -118,15 +119,15 @@ static func _hard(b: KitMesh.Builder) -> void:
 ## A tin pail upside down, a little askew, its handle hanging over the brow.
 static func _bucket(b: KitMesh.Builder) -> void:
 	var tilt := KitMesh.xf(Vector3(0, -0.045, 0.0), Vector3(-4, 0, 7))
-	_turned(b, "steel", [Vector2(0.196, -0.012), Vector2(0.206, -0.004), Vector2(0.206, 0.008), Vector2(0.192, 0.012), Vector2(0.158, 0.2), Vector2(0.152, 0.212), Vector2(0.14, 0.212), Vector2(0.138, 0.2), Vector2(0.0, 0.198)], tilt, 32)
+	_turned(b, TIN, [Vector2(0.196, -0.012), Vector2(0.206, -0.004), Vector2(0.206, 0.008), Vector2(0.192, 0.012), Vector2(0.158, 0.2), Vector2(0.152, 0.212), Vector2(0.14, 0.212), Vector2(0.138, 0.2), Vector2(0.0, 0.198)], tilt, 32)
 	_turned(b, "pad:#2f8f9d", [Vector2(0.186, 0.052), Vector2(0.1885, 0.054), Vector2(0.1775, 0.112), Vector2(0.175, 0.114)], tilt, 32)
 	var bow := PackedVector3Array()
 	for i: int in 15:
 		var a: float = PI * i / 14.0
 		bow.append(tilt * Vector3(cos(a) * 0.206, 0.012 - sin(a) * 0.012, -sin(a) * 0.232))
-	b.tube("steel", bow, 0.0065, 6)
+	b.tube(TIN, bow, 0.0065, 6)
 	for s: float in [-1.0, 1.0]:
-		b.cyl("steel", 0.02, 0.014, tilt * KitMesh.xf(Vector3(s * 0.2, 0.014, 0), Vector3(0, 0, 90)), 0.004, 10)
+		b.cyl(TIN, 0.02, 0.014, tilt * KitMesh.xf(Vector3(s * 0.195, 0.014, 0), Vector3(0, 0, -90 * s)), 0.004, 10)
 
 
 ## A striped cap with a small propeller on top.
