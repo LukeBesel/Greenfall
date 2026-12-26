@@ -5231,7 +5231,7 @@ msgid "%d of %d ready"
 msgstr "[%d ôƒ %d ŕéàðý ~~]"
 
 #: planet/planets/tidewell/wind_chart.gd:231 planet/planets/tidewell/wind_chart.gd:262 ui/bench_bots.gd:365
-#: ui/bench_bots.gd:368 ui/loading_screen.gd:338
+#: ui/bench_bots.gd:368 ui/loading_screen.gd:339
 msgid "Ready"
 msgstr "[Ŕéàðý ~]"
 
@@ -7049,15 +7049,15 @@ msgstr "[Ñô ƒŕéé ŕôbôţ çàñ ŕéàçĥ ţĥàţ ŵôŕķ. Ţŕý à 
 msgid "Robots heading there or working: %d"
 msgstr "[Ŕôbôţš ĥéàðîñĝ ţĥéŕé ôŕ ŵôŕķîñĝ: %d ~~~~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2533
+#: robots/sphere/sphere_crew.gd:2577
 msgid "%s is free! Back to work."
 msgstr "[%s îš ƒŕéé! Bàçķ ţô ŵôŕķ. ~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2555
+#: robots/sphere/sphere_crew.gd:2599
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "[%s îš šţûçķ îñ šàñð! Þŕéšš {open_juno}, çĥôôšé Ŕôbôţš àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_crew.gd:2555
+#: robots/sphere/sphere_crew.gd:2599
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "[%s îš šţûçķ îñ mûð! Þŕéšš {open_juno}, çĥôôšé Ŕôbôţš àñð ŵàļķ ţô Ĥéļþ. ~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -7122,7 +7122,7 @@ msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
-#: scenes/story_preview.gd:156 ui/loading_screen.gd:336
+#: scenes/story_preview.gd:156 ui/loading_screen.gd:337
 msgid "Setting the scene"
 msgstr "[Šéţţîñĝ ţĥé šçéñé ~~~]"
 
@@ -13216,35 +13216,35 @@ msgstr "[Þîçķ ûþ ţŕàšĥ ţô éàŕñ môŕé. ~~~~~~]"
 msgid "You still need %s. %s"
 msgstr "[Ýôû šţîļļ ñééð %s. %s ~~~~]"
 
-#: ui/loading_screen.gd:328
+#: ui/loading_screen.gd:329
 msgid "First visit, takes longer"
 msgstr "[Fîŕšţ vîšîţ, ţàķéš ļôñĝéŕ ~~~~~~]"
 
-#: ui/loading_screen.gd:331
+#: ui/loading_screen.gd:332
 msgid "Engines steady"
 msgstr "[Éñĝîñéš šţéàðý ~~]"
 
-#: ui/loading_screen.gd:332
+#: ui/loading_screen.gd:333
 msgid "In transit"
 msgstr "[Îñ ţŕàñšîţ ~]"
 
-#: ui/loading_screen.gd:333
+#: ui/loading_screen.gd:334
 msgid "Approaching the landing pad"
 msgstr "[Àþþŕôàçĥîñĝ ţĥé ļàñðîñĝ þàð ~~~~~~]"
 
-#: ui/loading_screen.gd:335
+#: ui/loading_screen.gd:336
 msgid "Loading"
 msgstr "[Ļôàðîñĝ ~]"
 
-#: ui/loading_screen.gd:337
+#: ui/loading_screen.gd:338
 msgid "Warming up"
 msgstr "[Ŵàŕmîñĝ ûþ ~]"
 
-#: ui/loading_screen.gd:736
+#: ui/loading_screen.gd:737
 msgid "The first start takes longer. After that it is quick."
 msgstr "[Ţĥé ƒîŕšţ šţàŕţ ţàķéš ļôñĝéŕ. Àƒţéŕ ţĥàţ îţ îš qûîçķ. ~~~~~~~~~~~~~~~~]"
 
-#: ui/loading_screen.gd:765 data/homeward.json:docs.verdance_first_orbit.title
+#: ui/loading_screen.gd:766 data/homeward.json:docs.verdance_first_orbit.title
 msgid "First orbit"
 msgstr "[Fîŕšţ ôŕbîţ ~]"
 
