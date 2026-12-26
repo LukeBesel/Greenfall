@@ -218,6 +218,19 @@ func _on_yard_built(id: String) -> void:
 	print("[glim] repair bought at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
+# Keep the repair with the player who bought it. The pod or Lumi can leave during a tween.
+func _repair_here(pilot: Variant, actor: Variant, planet: String, flags: Dictionary) -> bool:
+	return SiteReach._alive(self) and SiteReach._alive(world) and world.get("launching") != true \
+			and PlanetCfg.current == planet and is_same(GameState.flags, flags) \
+			and SiteReach._alive(pilot) and world.get("patch") == pilot \
+			and SiteReach._alive(actor) and world.is_ancestor_of(actor as Node)
+
+
+func _repair_chirp(pilot: Variant, actor: Variant, planet: String, flags: Dictionary) -> void:
+	if _repair_here(pilot, actor, planet, flags) and bot == actor:
+		Audio.play("speech", 2.15, -12.0)
+
+
 ## [v4calm] The repair moment: short and special. Sparks on the pod, he flickers awake, a happy
 ## chirp, then he floats over to Lumi's shoulder and introduces himself when the radio clears.
 func play_repair() -> void:
@@ -233,27 +246,31 @@ func play_repair() -> void:
 		_moment = false
 		find_now("repair")
 		return
+	var planet: String = PlanetCfg.current
+	var flags: Dictionary = GameState.flags
 	var at: Vector3 = stuck.global_position
 	var up: Vector3 = OrbitUp.up(at)
 	Vfx.burst("sparkle", at, Color(1.0, 0.7, 0.3), 0.9)
 	Audio.play("buzz", 1.8, -14.0, 0.04, "spark")
 	await get_tree().create_timer(0.55).timeout
-	if not is_instance_valid(stuck):
+	if not _repair_here(patch, stuck, planet, flags):
 		_moment = false
 		return
 	Vfx.burst("sparkle", at + up * 0.1, Color(0.5, 0.95, 1.0), 1.0)
 	Audio.play("charge", 1.5, -12.0)
 	stuck.broken = false
 	stuck.wake = 0.0
-	var tw := stuck.create_tween()
-	tw.tween_property(stuck, "wake", 1.0, 1.1)
+	# A tween bound to the pod would never finish if it were freed, blocking the retry.
+	var tw := create_tween()
+	tw.tween_method(func(k: float) -> void:
+		if _repair_here(patch, stuck, planet, flags):
+			stuck.wake = k, 0.0, 1.0, 1.1)
 	await tw.finished
-	if not is_instance_valid(stuck):
+	if not _repair_here(patch, stuck, planet, flags):
 		_moment = false
 		return
 	Vfx.burst("big_sparkle", at, Color(0.5, 0.95, 1.0))
 	Audio.play("speech", 1.7, -12.0)  # a happy two-note chirp
-	get_tree().create_timer(0.13).timeout.connect(func() -> void: Audio.play("speech", 2.15, -12.0))
 	at = stuck.global_position
 	var rot: Basis = stuck.global_basis
 	stuck.queue_free()
@@ -265,19 +282,22 @@ func play_repair() -> void:
 	bot.global_basis = rot
 	bot.scanning = 1.0
 	GameState.flags["glim_hello"] = true
+	GameState.inc_stat("glim_found")
+	var flying: GlimBot = bot
+	get_tree().create_timer(0.13).timeout.connect(_repair_chirp.bind(patch, flying, planet, flags))
 	# He floats up and over to Lumi's shoulder, then follows as usual.
-	var glide := bot.create_tween()
+	var glide := create_tween()
 	var from: Vector3 = at
 	glide.tween_method(func(k: float) -> void:
-		if bot and is_instance_valid(patch):
+		if _repair_here(patch, flying, planet, flags) and bot == flying:
 			var dest: Vector3 = patch.global_position + patch.global_basis.orthonormalized() * GlimBot.FOLLOW_OFFSET
 			var arc := Vector3.ZERO if Settings.reduced_motion else OrbitUp.up(dest) * sin(k * PI) * 1.2
 			bot.global_position = from.lerp(dest, k * k * (3.0 - 2.0 * k)) + arc, 0.0, 1.0, 1.6)
 	await glide.finished
-	if bot:
-		bot.target = patch
 	_moment = false
-	GameState.inc_stat("glim_found")
+	if not _repair_here(patch, flying, planet, flags) or bot != flying:
+		return
+	bot.target = patch
 	print("[glim] repaired at %.1f min played" % (float(GameState.stats.get("time_played", 0.0)) / 60.0))
 
 
@@ -461,6 +481,11 @@ func _process(delta: float) -> void:
 		return
 	if bot == null:
 		_spawn(false)
+	elif not _moment and bot.target == null and SiteReach._alive(bot) and SiteReach._alive(world):
+		# A replacement pilot can arrive after the repair glide has ended.
+		var pilot: Variant = world.get("patch")
+		if SiteReach._alive(pilot) and world.get("launching") != true:
+			bot.target = pilot as Node3D
 	if _first_flock:
 		_welcome_flock()
 	_guide_tick(delta)

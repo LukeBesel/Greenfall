@@ -14,12 +14,14 @@ extends Node3D
 var jobs: Node  # rime_jobs.gd, or the picture stage
 var world: Node
 var step: Dictionary
+var _job_planet: String
 
 
 func setup(from: Node, p_world: Node, of: Dictionary) -> void:
 	jobs = from
 	world = p_world
 	step = of
+	_job_planet = PlanetCfg.current
 
 
 # --- For the job ------------------------------------------------------------------------------------
@@ -121,6 +123,27 @@ func base() -> RimeHubSite:
 	return jobs.call("_base") if jobs.has_method("_base") else _base_in(jobs.get("_purpose").sm.prefab(jobs.get("_site")))
 
 
+# A yard can be rebuilt while this job is looking for snow or putting down props.
+# Keep the original base. A new base at the same site needs a fresh layout.
+func _same_base(home: Variant) -> bool:
+	if _job_planet != PlanetCfg.current or not SiteReach._alive(self) or not SiteReach._alive(home) \
+			or not SiteReach._alive(jobs) or not SiteReach._alive(world):
+		return false
+	if jobs.has_method("_base"):  # picture stage
+		return base() == home
+	var purpose := jobs.get("_purpose") as HubPurpose
+	if not is_instance_valid(purpose) or not SiteReach._alive(purpose.sm) or purpose.site != jobs.get("_site"):
+		return false
+	var p: SitePrefab = purpose.sm.prefab(purpose.site)
+	return SiteReach._alive(p) and p.is_built and _base_in(p) == home
+
+
+func _base_frame() -> bool:
+	var home: RimeHubSite = base()
+	await get_tree().process_frame
+	return _same_base(home)
+
+
 static func _base_in(n: Node) -> RimeHubSite:
 	if n == null or n is RimeHubSite:
 		return n as RimeHubSite
@@ -140,8 +163,15 @@ func pad() -> Vector3:
 	return jobs.call("_pad") if jobs.has_method("_pad") else jobs.get("_purpose").sm.pad_xf(jobs.get("_site")).origin
 
 
+## The centre of the planet means the landmark isn't up. No surface point is there.
 func landmark_foot() -> Vector3:
-	return jobs.call("_foot") if jobs.has_method("_foot") else jobs.get("_purpose").landmark(jobs.get("_site"))["pos"]
+	if jobs.has_method("_foot"):
+		return jobs.call("_foot")
+	var purpose := jobs.get("_purpose") as HubPurpose
+	if not is_instance_valid(purpose) or not is_instance_valid(purpose.sm) or purpose.site != jobs.get("_site"):
+		return Vector3.ZERO
+	var mark: Dictionary = purpose.landmark(purpose.site)
+	return mark.get("pos", Vector3.ZERO)
 
 
 func _terrain() -> SphereTerrain:
@@ -213,7 +243,8 @@ func find_pitch(radius: float, near: float = 30.0, far: float = 95.0, not_near: 
 			best_cost = cost
 			var g0: Vector3 = field.terrain.ground(at.normalized())
 			best = [g0.x, g0.y, g0.z, c]
-		await get_tree().process_frame
+		if not await _base_frame():
+			return []
 	if best.is_empty():
 		push_warning("[rime-jobs] %s: no pitch of %.0f m" % [step["id"], radius])
 	return best

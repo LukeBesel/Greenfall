@@ -52,12 +52,17 @@ var _enough: float = 0.0
 
 ## Two stands out along the road on each side of the base, each with room to roll in.
 func plan() -> Array:
+	var home: RimeHubSite = base()
 	var out: Array = []
 	for want: Array in step["places"]:
 		var ideal: Vector3 = ground(base().to_global(Vector3(want[0], 0.0, want[1])))
 		var best: Array = [ideal.x, ideal.y, ideal.z, 0] if on_stage() else await _open_place(ideal, out)
+		if not _same_base(home):
+			return []
 		if best.is_empty():
 			best = await find_pitch(9.0, 48.0, 130.0, out.map(func(s: Array) -> Array: return [s[0], s[1], s[2], s[3], 12.0]))
+			if not _same_base(home):
+				return []
 		if best.is_empty():
 			best = [ideal.x, ideal.y, ideal.z, 0]
 		out.append(best)
@@ -109,13 +114,15 @@ func _open_place(ideal: Vector3, taken: Array) -> Array:
 		if cost < least and reach.reach(at) == "":
 			least = cost
 			best = [at.x, at.y, at.z, int(pair[1])]
-		await get_tree().process_frame
+		if not await _base_frame():
+			return []
 	return best
 
 
 func lay_out() -> void:
 	set_physics_process(false)
 	process_physics_priority = 5  # after Lumi has moved
+	var home: RimeHubSite = base()
 	var many: Array = step["stands"]
 	for k: int in mini(many.size(), spots().size()):
 		var s := Stand.new()
@@ -130,12 +137,15 @@ func lay_out() -> void:
 		s.untidy.append(-1)
 		make_room(at, 13.0)
 		await _read_ground(s)
-		if not is_inside_tree():
+		if not _same_base(home):
 			return
 		_build(s)
 		_stands.append(s)
-		await get_tree().process_frame
+		if not await _base_frame():
+			return
 	await _road()
+	if not _same_base(home):
+		return
 	_light = OmniLight3D.new()
 	_light.light_color = KitMat.GLOW["warm"]
 	_light.omni_range = 9.0
@@ -157,7 +167,8 @@ func _read_ground(s: Stand) -> void:
 			var g: Vector3 = _land(s.root.to_global(Vector3(flat.x, 0, flat.y)), up)
 			s.snow.heights[j * Snow.N + i] = (s.back * g).y
 		if j % 6 == 5:
-			await get_tree().process_frame
+			if not await _base_frame():
+				return
 
 
 func _land(at: Vector3, up: Vector3) -> Vector3:
@@ -266,8 +277,7 @@ func _road() -> void:
 				rows.append(row)
 				if rows.size() % 4 == 0:
 					make_room(row[2], 2.8)
-			await get_tree().process_frame
-			if not is_inside_tree():
+			if not await _base_frame():
 				return
 		var mi := MeshInstance3D.new()
 		mi.name = "Road"

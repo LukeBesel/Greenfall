@@ -232,16 +232,23 @@ func _on_built(i: int, p: SitePrefab) -> void:
 func _let_lumi_out(p: SitePrefab) -> void:
 	if not is_inside_tree() or not is_instance_valid(focus_node):
 		return
+	var lumi := focus_node as Patch
 	for k: int in 3:  # its colliders are in the physics space a frame later
 		await get_tree().physics_frame
-		if not is_inside_tree():
+		if not _still_here(lumi, p):
 			return
-	var lumi: Patch = focus_node as Patch if is_instance_valid(focus_node) else null
-	while lumi != null and lumi.cine_hold:  # not in the middle of a scene
+	while lumi.cine_hold:  # not in the middle of a scene
 		await get_tree().process_frame
-		lumi = focus_node as Patch if is_inside_tree() and is_instance_valid(focus_node) else null
-	if lumi != null and is_instance_valid(p) and lumi.global_position.distance_to(p.global_position) < p.size_m:
+		if not _still_here(lumi, p):
+			return
+	if lumi.global_position.distance_to(p.global_position) < p.size_m:
 		lumi.step_out_of_buildings()
+
+
+# The hub and Lumi can both be replaced while the new colliders settle.
+func _still_here(lumi: Variant, p: Variant) -> bool:
+	return SiteReach._alive(self) and SiteReach._alive(lumi) and focus_node == lumi \
+			and SiteReach._alive(p) and prefabs.has(p)
 
 
 ## Probe offsets inside a 10 m cell: the centre and six points 4 m out.
@@ -254,7 +261,7 @@ const SOLID_ABOVE_M: float = 1.0
 ## cell; a cell under something solid more than SOLID_ABOVE_M above the pad goes clean, so globe
 ## junk never sits inside a building. Returns the cells cleared.
 func _probe_footprints(i: int, p: SitePrefab) -> int:
-	if cells == null or not SiteReach._alive(p) or prefab(i) != p:
+	if cells == null or not SiteReach._alive(self) or not SiteReach._alive(p) or prefab(i) != p:
 		return 0
 	# Behind the loading screen the world is disabled, which takes every body out of physics: a far base
 	# was searched without its buildings after Continue and its yard was set out elsewhere, and the
@@ -265,8 +272,9 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 		held = _hold_bodies(p)
 	for k: int in 1 if held.is_empty() else 2:  # the signal comes before the step that takes them in
 		await get_tree().physics_frame
-	if not SiteReach._alive(p) or prefab(i) != p:
-		return 0
+		if not SiteReach._alive(self) or not SiteReach._alive(p) or prefab(i) != p:
+			_let_bodies_go(held)
+			return 0
 	var n: int = probe_cells(i, p)
 	if i == 0:  # the home yard keeps the layout it has always had: its search below runs as before
 		_let_bodies_go(held)
@@ -281,9 +289,9 @@ func _probe_footprints(i: int, p: SitePrefab) -> int:
 	if i > 0 and not PlanetCfg.uses_towns(planet_id):
 		walk = SiteReach.LandingWalk.new()
 	var moved: PackedStringArray = await SiteReach.fix_anchors(p, terrain, walk)  # [orbE] yields
-	if not is_inside_tree() or not SiteReach._alive(p) or prefab(i) != p:
-		return n  # the site (or the world) went away while the audit was spread over frames
 	_let_bodies_go(held)
+	if not SiteReach._alive(self) or not SiteReach._alive(p) or prefab(i) != p:
+		return n  # the site (or the world) went away while the audit was spread over frames
 	if DevHooks.has("load-report"):
 		print("[sites] hub %d reach fix: %d ms over %d frames" % [i, Time.get_ticks_msec() - tf, SiteReach.frames_yielded - f0])
 	print("[sites] %s hub %d (%s): %d junk cells under its buildings cleared%s" % [planet_id, i, p.site_id, n,
@@ -357,7 +365,7 @@ func _reprobe(i: int, p: SitePrefab) -> void:
 	if cells == null or not is_inside_tree():
 		return
 	await get_tree().physics_frame
-	if is_instance_valid(p) and p.is_inside_tree() and prefabs[i] == p:
+	if SiteReach._alive(self) and SiteReach._alive(p) and prefab(i) == p and cells != null:
 		probe_cells(i, p)
 
 
@@ -625,7 +633,8 @@ func _attach_power(i: int, p: SitePrefab) -> void:
 			break
 		await get_tree().process_frame
 		# A player can leave the town, or the whole planet, during setup.
-		if not is_instance_valid(w) or not is_instance_valid(p) or p.is_queued_for_deletion():
+		if not SiteReach._alive(self) or not SiteReach._alive(w) or not SiteReach._alive(globe) \
+				or globe.get_parent() != w or not SiteReach._alive(p) or prefab(i) != p:
 			return
 	var hl: Variant = w.get("hex_levels")
 	if not (hl is HexLevels) or p.content == null or not is_instance_valid(p.content):

@@ -14,6 +14,7 @@ var mail: Node3D                 # mail_run.gd
 var every_m: float = 45.0
 var _way: SeaWay
 var _to: int = -1                # the cell the way leads to
+var _wanted: int = -1            # the latest request, even while a different lane is being found
 var _looking: bool = false
 var _looked_ms: int = -AGAIN_MS
 var _floats: MultiMeshInstance3D
@@ -23,6 +24,7 @@ var _floats: MultiMeshInstance3D
 func lead(to: Vector3) -> void:
 	visible = true
 	var end: int = mail.lane.grid.cell_at_exact(to)
+	_wanted = end
 	var p: Vector3 = mail.boat.lumi.global_position
 	var again: bool = _way == null and Time.get_ticks_msec() - _looked_ms > AGAIN_MS
 	if not _looking and (_to != end or again or (_way != null and _way.off_m(p) > LOST_M)):
@@ -30,6 +32,7 @@ func lead(to: Vector3) -> void:
 
 
 func clear() -> void:
+	_wanted = -1
 	visible = false
 
 
@@ -48,6 +51,8 @@ func _look(end: int, p: Vector3) -> void:
 	var lane: RefCounted = mail.lane
 	var cells: PackedInt32Array = await lane.find(lane.grid.cell_at_exact(p), end, get_tree())
 	_looking = false
+	if not SiteReach._alive(self) or not lane.here(mail) or mail.lane != lane or not visible or _wanted != end:
+		return
 	_looked_ms = Time.get_ticks_msec()
 	_to = end
 	_way = SeaWay.new(lane.grid, Array(cells), lane.radius) if cells.size() > 1 else null

@@ -51,13 +51,16 @@ var _page: int = 0
 # --- Where things stand -------------------------------------------------------------------------------
 
 func plan() -> Array:
+	var home: RimeHubSite = base()
 	var found: Array = []
 	for k: int in 3:
 		var spot: Array = []
 		for apart: float in [40.0, 22.0, 6.0]:
 			var keep: Array = found.map(func(s: Array) -> Array: return s + [apart])
 			spot = await find_pitch(3.0, float(step["near"]), float(step["far"]), keep)
-			if not is_inside_tree() or not spot.is_empty():
+			if not _same_base(home):
+				return []
+			if not spot.is_empty():
 				break
 		if spot.is_empty():
 			return []
@@ -72,20 +75,23 @@ func plan() -> Array:
 
 func lay_out() -> void:
 	set_process(false)
-	if not state().get("dishes") is Array or base() == null:
+	var home: RimeHubSite = base()
+	if not state().get("dishes") is Array or home == null:
 		return
 	_count_signals()
 	_eye = Node3D.new()
 	add_child(_eye)
 	_put_receiver()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_put_sky_dish()
 	for k: int in 3:
-		await get_tree().process_frame
-		if not is_inside_tree() or base() == null:
+		if not await _base_frame():
 			return
 		_put_dish(k)
 		await _put_cable(k)
+		if not _same_base(home):
+			return
 	_dress()
 
 
@@ -150,7 +156,7 @@ func _put_cable(k: int) -> void:
 				lamps.append(Transform3D(Basis(), on + Vector3(0, 0.72, 0)))
 				make_room(home.to_global(on), 1.0)
 		await get_tree().process_frame
-		if not is_inside_tree() or not is_instance_valid(home):
+		if not _same_base(home):
 			return
 	path.append(to + Vector3(0, 0.05, 0))
 	var holder := Node3D.new()
@@ -502,7 +508,7 @@ func _process(delta: float) -> void:
 		return
 	if not on_stage():
 		var at: Vector3 = _seat.global_position if _held >= DIAL else _grips[_held].global_position
-		if bool(world.get("launching")) or lumi().global_position.distance_to(at) > LET_GO_M:
+		if world.get("launching") == true or lumi().global_position.distance_to(at) > LET_GO_M:
 			return _leave()
 	if _held < DIAL:
 		_work_dish(_held, _keys(), delta)

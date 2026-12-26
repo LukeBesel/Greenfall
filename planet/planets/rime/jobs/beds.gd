@@ -53,14 +53,16 @@ func lay_out() -> void:
 	make_room(base_point(Build.BENCH.x, Build.BENCH.z), 2.8)
 	_moves = Build.row(base(), _root)
 	Build.lamp_light(_root)
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_coat = _corner("CoatSpot", Build.COAT, deg_to_rad(-20.0))
 	Build.coat(_coat)
 	_bench = _corner("BenchSpot", Build.BENCH, deg_to_rad(-52.0))
 	Build.bench(_bench)
 	var sign_: Node3D = _corner("SignSpot", Build.SIGN, deg_to_rad(14.0))
 	_sign_snow = Build.sign_board(sign_, PackedStringArray((step["sign"]["lines"] as Array).map(func(t: String) -> String: return tr(t))))
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	usable(_bench, REACH_M, str(step["diary"]["prompt"]), _read, func() -> bool: return due() or all_done())
 	usable(_coat, REACH_M, _coat_words, _use_coat, func() -> bool: return due() and not all_done() and _coat_words() != "")
 	for b: int in 5:

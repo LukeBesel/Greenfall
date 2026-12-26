@@ -120,9 +120,11 @@ func lay_out() -> void:
 	_build_board()
 	_build_bench()
 	_build_shelf()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_sources()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_table()
 	_build_hall()
 	_dress_pot()

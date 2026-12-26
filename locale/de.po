@@ -3481,123 +3481,123 @@ msgstr "die Hähne loslassen"
 msgid "take hold of the taps"
 msgstr "die Hähne anfassen"
 
-#: planet/planets/rime/jobs/memos.gd:288
+#: planet/planets/rime/jobs/memos.gd:294
 msgid "TURN %03d   TILT %02d"
 msgstr "DREHUNG %03d   NEIGUNG %02d"
 
-#: planet/planets/rime/jobs/memos.gd:315
+#: planet/planets/rime/jobs/memos.gd:321
 msgid "RELAY RIDGE"
 msgstr "FUNKKAMM"
 
-#: planet/planets/rime/jobs/memos.gd:318
+#: planet/planets/rime/jobs/memos.gd:324
 msgid "CHANNEL %d"
 msgstr "KANAL %d"
 
-#: planet/planets/rime/jobs/soup.gd:210
+#: planet/planets/rime/jobs/soup.gd:212
 msgid "take a log"
 msgstr "ein Holzscheit nehmen"
 
-#: planet/planets/rime/jobs/soup.gd:210
+#: planet/planets/rime/jobs/soup.gd:212
 msgid "put the log back"
 msgstr "das Holzscheit zurücklegen"
 
-#: planet/planets/rime/jobs/soup.gd:218
+#: planet/planets/rime/jobs/soup.gd:220
 msgid "read the cook's board"
 msgstr "die Tafel des Kochs lesen"
 
-#: planet/planets/rime/jobs/soup.gd:244
+#: planet/planets/rime/jobs/soup.gd:246
 msgid "take the jar of %s"
 msgstr "das Glas mit %s nehmen"
 
-#: planet/planets/rime/jobs/soup.gd:247
+#: planet/planets/rime/jobs/soup.gd:249
 msgid "read the note on the shelf"
 msgstr "den Zettel am Regal lesen"
 
-#: planet/planets/rime/jobs/soup.gd:427
+#: planet/planets/rime/jobs/soup.gd:429
 msgid "sweep the snow off the table"
 msgstr "den Schnee vom Tisch fegen"
 
-#: planet/planets/rime/jobs/soup.gd:427
+#: planet/planets/rime/jobs/soup.gd:429
 msgid "read what is scratched in the table"
 msgstr "lesen, was in den Tisch geritzt ist"
 
-#: planet/planets/rime/jobs/soup.gd:431 data/planets/anvil/fun/machines_a.json:sites.2.prompt
+#: planet/planets/rime/jobs/soup.gd:433 data/planets/anvil/fun/machines_a.json:sites.2.prompt
 msgid "ring the dinner bell"
 msgstr "die Essensglocke läuten"
 
-#: planet/planets/rime/jobs/soup.gd:710
+#: planet/planets/rime/jobs/soup.gd:712
 msgid "hands full"
 msgstr "Hände voll"
 
-#: planet/planets/rime/jobs/soup.gd:714
+#: planet/planets/rime/jobs/soup.gd:716
 msgid "open the glass"
 msgstr "das Glasdach öffnen"
 
-#: planet/planets/rime/jobs/soup.gd:714
+#: planet/planets/rime/jobs/soup.gd:716
 msgid "pull a carrot"
 msgstr "eine Karotte ziehen"
 
-#: planet/planets/rime/jobs/soup.gd:716
+#: planet/planets/rime/jobs/soup.gd:718
 msgid "push the frozen onions"
 msgstr "die gefrorenen Zwiebeln anstoßen"
 
-#: planet/planets/rime/jobs/soup.gd:718
+#: planet/planets/rime/jobs/soup.gd:720
 msgid "work the pump"
 msgstr "pumpen"
 
-#: planet/planets/rime/jobs/soup.gd:718
+#: planet/planets/rime/jobs/soup.gd:720
 msgid "take the pail"
 msgstr "den Eimer nehmen"
 
-#: planet/planets/rime/jobs/soup.gd:720
+#: planet/planets/rime/jobs/soup.gd:722
 msgid "hit the crack"
 msgstr "auf den Riss schlagen"
 
-#: planet/planets/rime/jobs/soup.gd:720 data/parcels/anvil_ice.json:knock_prompt
+#: planet/planets/rime/jobs/soup.gd:722 data/parcels/anvil_ice.json:knock_prompt
 msgid "knock on the ice"
 msgstr "ans Eis klopfen"
 
-#: planet/planets/rime/jobs/soup.gd:722
+#: planet/planets/rime/jobs/soup.gd:724
 msgid "open the smokehouse"
 msgstr "die Räucherkammer öffnen"
 
-#: planet/planets/rime/jobs/soup.gd:722
+#: planet/planets/rime/jobs/soup.gd:724
 msgid "take the herring"
 msgstr "den Hering nehmen"
 
-#: planet/planets/rime/jobs/soup.gd:729
+#: planet/planets/rime/jobs/soup.gd:731
 msgid "One thing at a time. There is room on the bench by the stove."
 msgstr "Eins nach dem anderen. Auf der Bank am Ofen ist noch Platz."
 
-#: planet/planets/rime/jobs/soup.gd:930
+#: planet/planets/rime/jobs/soup.gd:932
 msgid "put it on the bench"
 msgstr "auf die Bank stellen"
 
-#: planet/planets/rime/jobs/soup.gd:931
+#: planet/planets/rime/jobs/soup.gd:933
 msgid "take %s"
 msgstr "%s nehmen"
 
-#: planet/planets/rime/jobs/soup.gd:963
+#: planet/planets/rime/jobs/soup.gd:965
 msgid "put the log in the stove"
 msgstr "das Holzscheit in den Ofen legen"
 
-#: planet/planets/rime/jobs/soup.gd:965
+#: planet/planets/rime/jobs/soup.gd:967
 msgid "stir"
 msgstr "umrühren"
 
-#: planet/planets/rime/jobs/soup.gd:967
+#: planet/planets/rime/jobs/soup.gd:969
 msgid "look at the cold stove"
 msgstr "den kalten Ofen ansehen"
 
-#: planet/planets/rime/jobs/soup.gd:969
+#: planet/planets/rime/jobs/soup.gd:971
 msgid "add a pinch from the jar"
 msgstr "eine Prise aus dem Glas dazugeben"
 
-#: planet/planets/rime/jobs/soup.gd:970
+#: planet/planets/rime/jobs/soup.gd:972
 msgid "put %s in the pot"
 msgstr "%s in den Topf geben"
 
-#: planet/planets/rime/jobs/soup.gd:982
+#: planet/planets/rime/jobs/soup.gd:984
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "Erst umrühren, sagt die Tafel. Auf der Bank am Ofen ist Platz."
 
@@ -5536,27 +5536,27 @@ msgstr ""
 "\n"
 "Alle von Bord. Zweimal gezählt. Sie haben uns direkt zum großen Schiff gebracht. Gönnt der alten Dame ihre Ruhe."
 
-#: planet/planets/tidewell/mail_run.gd:387
+#: planet/planets/tidewell/mail_run.gd:398
 msgid "%s   step off"
 msgstr "%s   aussteigen"
 
-#: planet/planets/tidewell/mail_run.gd:388
+#: planet/planets/tidewell/mail_run.gd:399
 msgid "%s   get the mail boat going"
 msgstr "%s   das Postboot in Gang bringen"
 
-#: planet/planets/tidewell/mail_run.gd:388
+#: planet/planets/tidewell/mail_run.gd:399
 msgid "%s   take the wheel"
 msgstr "%s   das Steuer übernehmen"
 
-#: planet/planets/tidewell/mail_run.gd:527
+#: planet/planets/tidewell/mail_run.gd:538
 msgid "%s   open the letter box"
 msgstr "%s   den Briefkasten öffnen"
 
-#: planet/planets/tidewell/mail_run.gd:527
+#: planet/planets/tidewell/mail_run.gd:538
 msgid "%s   post the letter"
 msgstr "%s   den Brief einwerfen"
 
-#: planet/planets/tidewell/mail_run.gd:603
+#: planet/planets/tidewell/mail_run.gd:614
 msgid "A postcard: %s"
 msgstr "Eine Postkarte: %s"
 
@@ -5850,213 +5850,213 @@ msgstr "Alle zur selben kleinen Insel."
 msgid "Then somebody there needs them. Or us."
 msgstr "Dann braucht sie dort jemand. Oder uns."
 
-#: planet/planets/tidewell/song_run.gd:452
+#: planet/planets/tidewell/song_run.gd:468
 msgid "%s   read the page in the buoy"
 msgstr "%s   die Seite in der Boje lesen"
 
-#: planet/planets/tidewell/song_run.gd:458
+#: planet/planets/tidewell/song_run.gd:474
 msgid "%s   tie the clapper of the bell"
 msgstr "%s   den Klöppel der Glocke festbinden"
 
-#: planet/planets/tidewell/song_run.gd:479
+#: planet/planets/tidewell/song_run.gd:495
 msgid "%s   put the whale log in the box"
 msgstr "%s   das Waltagebuch in den Kasten legen"
 
-#: planet/planets/tidewell/song_run.gd:547
+#: planet/planets/tidewell/song_run.gd:564
 msgid "Something dark, bigger than the boat. It breathed, and now it is gone."
 msgstr "Etwas Dunkles, größer als das Boot. Es hat geatmet, und jetzt ist es weg."
 
-#: planet/planets/tidewell/song_run.gd:548
+#: planet/planets/tidewell/song_run.gd:565
 msgid "There it is again. It pulls something behind it."
 msgstr "Da ist er wieder. Er zieht etwas hinter sich her."
 
-#: planet/planets/tidewell/song_run.gd:548
+#: planet/planets/tidewell/song_run.gd:565
 msgid "It is tired. It hardly comes up any more."
 msgstr "Er ist müde. Er taucht kaum noch auf."
 
-#: planet/planets/tidewell/song_run.gd:628 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_boat].hint
+#: planet/planets/tidewell/song_run.gd:645 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_boat].hint
 msgid "Take the wheel of the mail boat."
 msgstr "Geh ans Steuer des Postboots."
 
-#: planet/planets/tidewell/song_run.gd:631
+#: planet/planets/tidewell/song_run.gd:648
 msgid "An old buoy from the school. There is a page in it."
 msgstr "Eine alte Boje von der Schule. Darin steckt eine Seite."
 
-#: planet/planets/tidewell/song_run.gd:633
+#: planet/planets/tidewell/song_run.gd:650
 msgid "It has to be over there. Follow the marker."
 msgstr "Es muss da drüben sein. Folge der Markierung."
 
-#: planet/planets/tidewell/song_run.gd:635
+#: planet/planets/tidewell/song_run.gd:652
 msgid "Very loud now. It is right here somewhere."
 msgstr "Jetzt ganz laut. Es muss hier irgendwo sein."
 
-#: planet/planets/tidewell/song_run.gd:637
+#: planet/planets/tidewell/song_run.gd:654
 msgid "The song is getting louder."
 msgstr "Das Lied wird lauter."
 
-#: planet/planets/tidewell/song_run.gd:638
+#: planet/planets/tidewell/song_run.gd:655
 msgid "The song is getting quieter. Turn the boat."
 msgstr "Das Lied wird leiser. Dreh das Boot."
 
-#: planet/planets/tidewell/song_run.gd:639 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
+#: planet/planets/tidewell/song_run.gd:656 data/planets/tidewell/route.json:objectives[tw_song_1].desc data/planets/tidewell/route.json:objectives[tw_song_2].desc
 #: data/planets/tidewell/route.json:objectives[tw_song_3].desc
 msgid "Sail and listen. The rings on the water come from the song's side."
 msgstr "Fahr und lausche. Die Ringe auf dem Wasser kommen von da, wo das Lied ist."
 
-#: planet/planets/tidewell/song_run.gd:642
+#: planet/planets/tidewell/song_run.gd:659
 msgid "It is afraid of the boat. Wait until it comes up again, then go slowly."
 msgstr "Er hat Angst vor dem Boot. Warte, bis er wieder auftaucht, und fahr dann langsam."
 
-#: planet/planets/tidewell/song_run.gd:644
+#: planet/planets/tidewell/song_run.gd:661
 msgid "It is dragging the nets. Stay beside it."
 msgstr "Er schleppt die Netze weiter. Bleib neben ihm."
 
-#: planet/planets/tidewell/song_run.gd:645
+#: planet/planets/tidewell/song_run.gd:662
 msgid "Bring the boat slowly alongside and cut the net."
 msgstr "Fahr mit dem Boot langsam längsseits und schneide das Netz durch."
 
-#: planet/planets/tidewell/song_run.gd:648
+#: planet/planets/tidewell/song_run.gd:665
 msgid "It lies there all alone. Go back to it."
 msgstr "Er liegt dort ganz allein. Fahr zu ihm zurück."
 
-#: planet/planets/tidewell/song_run.gd:650
+#: planet/planets/tidewell/song_run.gd:667
 msgid "It breathes. Stay close."
 msgstr "Er atmet. Bleib nah bei ihm."
 
-#: planet/planets/tidewell/song_run.gd:651 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_breath].hint
+#: planet/planets/tidewell/song_run.gd:668 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_breath].hint
 msgid "Trash is drifting toward the whale. Catch it with the bow."
 msgstr "Müll treibt auf den Wal zu. Fang ihn mit dem Bug ab."
 
-#: planet/planets/tidewell/song_run.gd:654
+#: planet/planets/tidewell/song_run.gd:671
 msgid "Look at the water."
 msgstr "Sieh dir das Wasser an."
 
-#: planet/planets/tidewell/song_run.gd:656
+#: planet/planets/tidewell/song_run.gd:673
 msgid "Fish! Sail to the shoal and go round it."
 msgstr "Fische! Fahr zum Schwarm und dann um ihn herum."
 
-#: planet/planets/tidewell/song_run.gd:657
+#: planet/planets/tidewell/song_run.gd:674
 msgid "Sail round and round the fish, so that they bunch up."
 msgstr "Fahr immer wieder um die Fische herum, damit sie sich zusammendrängen."
 
-#: planet/planets/tidewell/song_run.gd:660
+#: planet/planets/tidewell/song_run.gd:677
 msgid "It can't hear where you are. Go back to it."
 msgstr "Er hört nicht, wo du bist. Fahr zu ihm zurück."
 
-#: planet/planets/tidewell/song_run.gd:662
+#: planet/planets/tidewell/song_run.gd:679
 msgid "It won't swim through trash. Clear the way with the bow."
 msgstr "Durch Müll schwimmt er nicht. Mach den Weg mit dem Bug frei."
 
-#: planet/planets/tidewell/song_run.gd:665 planet/planets/tidewell/song_run.gd:673 data/story_arc.json:planets.tidewell.ways
+#: planet/planets/tidewell/song_run.gd:682 planet/planets/tidewell/song_run.gd:690 data/story_arc.json:planets.tidewell.ways
 #: data/planets/tidewell/route.json:objectives[tw_song_deep].hint
 msgid "Sail slowly ahead. It follows the boat."
 msgstr "Fahr langsam voraus. Er folgt dem Boot."
 
-#: planet/planets/tidewell/song_run.gd:667 planet/planets/tidewell/song_run.gd:675
+#: planet/planets/tidewell/song_run.gd:684 planet/planets/tidewell/song_run.gd:692
 msgid "Listen."
 msgstr "Lausche."
 
-#: planet/planets/tidewell/song_run.gd:669
+#: planet/planets/tidewell/song_run.gd:686
 msgid "That is where it calls from. Sound the horn."
 msgstr "Von dort kommt der Ruf. Lass das Horn ertönen."
 
-#: planet/planets/tidewell/song_run.gd:670
+#: planet/planets/tidewell/song_run.gd:687
 msgid "It has to be over there. Point the bow at the marker."
 msgstr "Es muss dort drüben sein. Richte den Bug auf die Markierung."
 
-#: planet/planets/tidewell/song_run.gd:670
+#: planet/planets/tidewell/song_run.gd:687
 msgid "Something calls back. Turn the bow until the dial is full."
 msgstr "Etwas ruft zurück. Dreh den Bug, bis die Anzeige voll ist."
 
-#: planet/planets/tidewell/song_run.gd:672 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_bells].hint
+#: planet/planets/tidewell/song_run.gd:689 data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_song_bells].hint
 msgid "The bell frightens it. Tie the clapper."
 msgstr "Die Glocke macht ihm Angst. Bind den Klöppel fest."
 
-#: planet/planets/tidewell/song_run.gd:675 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
+#: planet/planets/tidewell/song_run.gd:692 data/planets/tidewell/route.json:objectives[tw_song_deep].desc
 msgid "The last stretch, out to deep water. It is right behind you."
 msgstr "Das letzte Stück, hinaus ins tiefe Wasser. Er ist direkt hinter dir."
 
-#: planet/planets/tidewell/song_run.gd:739
+#: planet/planets/tidewell/song_run.gd:756
 msgid "Too fast. It hides under the water when the boat rushes at it."
 msgstr "Zu schnell. Er versteckt sich unter Wasser, wenn das Boot auf ihn zurast."
 
-#: planet/planets/tidewell/song_run.gd:797
+#: planet/planets/tidewell/song_run.gd:814
 msgid "Wait until it comes up."
 msgstr "Warte, bis er auftaucht."
 
-#: planet/planets/tidewell/song_run.gd:799
+#: planet/planets/tidewell/song_run.gd:816
 msgid "Stay beside it."
 msgstr "Bleib neben ihm."
 
-#: planet/planets/tidewell/song_run.gd:800
+#: planet/planets/tidewell/song_run.gd:817
 msgid "%s   cut the net"
 msgstr "%s   das Netz durchschneiden"
 
-#: planet/planets/tidewell/song_run.gd:800
+#: planet/planets/tidewell/song_run.gd:817
 msgid "Slowly."
 msgstr "Langsam."
 
-#: planet/planets/tidewell/song_run.gd:825
+#: planet/planets/tidewell/song_run.gd:842
 msgid "The last net is off. It could swim anywhere now, but it stays by the boat."
 msgstr "Das letzte Netz ist ab. Er könnte jetzt überallhin schwimmen, aber er bleibt beim Boot."
 
-#: planet/planets/tidewell/song_run.gd:900
+#: planet/planets/tidewell/song_run.gd:917
 msgid "The last bell is quiet. Listen to how still it is now."
 msgstr "Die letzte Glocke schweigt. Hör mal, wie still es jetzt ist."
 
-#: planet/planets/tidewell/song_run.gd:952
+#: planet/planets/tidewell/song_run.gd:969
 msgid "It ducks away from the trash. Catch the next one before it gets there."
 msgstr "Er taucht vor dem Müll weg. Fang den nächsten ab, bevor er ankommt."
 
-#: planet/planets/tidewell/song_run.gd:971
+#: planet/planets/tidewell/song_run.gd:988
 msgid "Its breath gets slower. More trash comes in with the current."
 msgstr "Sein Atem wird ruhiger. Die Strömung bringt noch mehr Müll."
 
-#: planet/planets/tidewell/song_run.gd:971
+#: planet/planets/tidewell/song_run.gd:988
 msgid "Nearly there. It has opened its eye and looks at the boat."
 msgstr "Fast geschafft. Er hat ein Auge geöffnet und sieht das Boot an."
 
-#: planet/planets/tidewell/song_run.gd:998
+#: planet/planets/tidewell/song_run.gd:1015
 msgid "It takes one long breath and lifts its head. It is ready to go."
 msgstr "Er holt einmal tief Luft und hebt den Kopf. Er ist bereit."
 
-#: planet/planets/tidewell/song_run.gd:1036
+#: planet/planets/tidewell/song_run.gd:1053
 msgid "Not through them. Go round them, a little further out."
 msgstr "Nicht mitten hindurch. Fahr außen herum, mit etwas mehr Abstand."
 
-#: planet/planets/tidewell/song_run.gd:1077
+#: planet/planets/tidewell/song_run.gd:1094
 msgid "A whole mouthful. There is another shoal further on."
 msgstr "Ein ganzes Maul voll. Weiter vorn ist noch ein Schwarm."
 
-#: planet/planets/tidewell/song_run.gd:1077
+#: planet/planets/tidewell/song_run.gd:1094
 msgid "That was good. It swims like a different whale now."
 msgstr "Das tat gut. Er schwimmt wie ein ganz anderer Wal."
 
-#: planet/planets/tidewell/song_run.gd:1116
+#: planet/planets/tidewell/song_run.gd:1133
 msgid "%s   sound the horn"
 msgstr "%s   das Horn ertönen lassen"
 
-#: planet/planets/tidewell/song_run.gd:1116
+#: planet/planets/tidewell/song_run.gd:1133
 msgid "Turn the bow to the song."
 msgstr "Dreh den Bug zum Gesang."
 
-#: planet/planets/tidewell/song_run.gd:1171
+#: planet/planets/tidewell/song_run.gd:1190
 msgid "It heard you. It is still far away."
 msgstr "Er hat dich gehört. Er ist noch weit weg."
 
-#: planet/planets/tidewell/song_run.gd:1171
+#: planet/planets/tidewell/song_run.gd:1190
 msgid "It has moved. It is much nearer now."
 msgstr "Er hat sich bewegt. Er ist jetzt viel näher."
 
-#: planet/planets/tidewell/song_run.gd:1171
+#: planet/planets/tidewell/song_run.gd:1190
 msgid "It is coming. Our whale can hardly wait."
 msgstr "Er kommt. Unser Wal kann es kaum erwarten."
 
-#: planet/planets/tidewell/song_run.gd:1331
+#: planet/planets/tidewell/song_run.gd:1353
 msgid "The small one turns round. The others are calling it."
 msgstr "Der Kleine kehrt um. Die anderen rufen ihn."
 
-#: planet/planets/tidewell/song_run.gd:1409
+#: planet/planets/tidewell/song_run.gd:1431
 msgid "There they are. They know the boat now."
 msgstr "Da sind sie. Sie kennen das Boot jetzt."
 
@@ -11428,7 +11428,7 @@ msgstr "Blühend"
 msgid "Base level 5"
 msgstr "Basis Stufe 5"
 
-#: systems/extras/album.gd:300
+#: systems/extras/album.gd:310
 msgid "Album: an \"after\" picture of %s (%s)."
 msgstr "Album: ein „Nachher“-Bild von %s (%s)."
 
@@ -11531,23 +11531,23 @@ msgstr "Finde den kleinen Laternenroboter im Müll"
 msgid "Repair Juno at the workbench"
 msgstr "Repariere Juno an der Werkbank"
 
-#: systems/glim/glim_director.gd:303
+#: systems/glim/glim_director.gd:323
 msgid "A small lantern robot wakes in the trash beside you. This is Juno. He lights the way at night."
 msgstr "Ein kleiner Laternenroboter wacht neben dir im Müll auf. Das ist Juno. Er leuchtet dir nachts den Weg."
 
-#: systems/glim/glim_director.gd:305
+#: systems/glim/glim_director.gd:325
 msgid "Something in the trash blinks at you. This is Juno, a small lantern robot. He lights the way at night."
 msgstr "Etwas im Müll blinkt dich an. Das ist Juno, ein kleiner Laternenroboter. Er leuchtet dir nachts den Weg."
 
-#: systems/glim/glim_director.gd:443
+#: systems/glim/glim_director.gd:463
 msgid "Nothing left here."
 msgstr "Hier ist nichts mehr."
 
-#: systems/glim/glim_director.gd:445
+#: systems/glim/glim_director.gd:465
 msgid "Only big pieces left."
 msgstr "Nur noch große Brocken."
 
-#: systems/glim/glim_director.gd:521
+#: systems/glim/glim_director.gd:546
 msgid "Juno is still scanning. Try again in a moment."
 msgstr "Juno scannt noch. Versuch es gleich noch mal."
 
