@@ -2,7 +2,12 @@
   "scripts": [
     "anvil_land_kit.gd", "anvil_props.gd", "anvil_outskirts.gd", "anvil_outskirts_field.gd", "anvil_landmarks.gd", "anvil_heat.gd", "anvil_hubs.gd", "anvil_kit.gd",
     "anvil_rotor.gd", "anvil_sites.gd", "ball_run.gd", "ball_run_props.gd", "ball_run_ride.gd", "ball_run_track.gd", "env.gd", "foundry_job_props.gd",
-    "foundry_job_props_row.gd", "foundry_job_props_water.gd", "foundry_jobs.gd", "foundry_trail.gd", "machine_seat.gd", "reclaimer.gd"
+    "foundry_job_props_row.gd", "foundry_job_props_water.gd", "foundry_jobs.gd", "foundry_trail.gd", "machine_seat.gd", "reclaimer.gd",
+    "marks/gate_parts.gd", "marks/gate_mark.gd", "marks/gateposts.gd", "marks/small_anvil.gd",
+    "marks/six_bars.gd", "marks/wind_vane.gd", "marks/signpost.gd", "marks/tile_picture.gd",
+    "marks/hearth.gd", "marks/steel_leaves.gd", "marks/cinder_path.gd", "marks/glass_eye.gd",
+    "marks/first_wing.gd", "marks/first_job.gd", "marks/second_wing.gd", "marks/apple_tree.gd",
+    "marks/garden_seat.gd", "marks/apple_pay.gd"
   ],
  "_doc": "What only Anvil's first load needs (core/planet_files.gd).",
  "models": [
