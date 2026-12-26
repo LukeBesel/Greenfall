@@ -33876,16 +33876,16 @@ msgid "Landing Yard. The sign is fine."
 msgstr "着陸ヤード。横断幕は問題なし。"
 
 #: data/town_evenings.json:towns.garden_row.juno
-msgid "The turnip won first prize. It was the only one that entered."
-msgstr "カブが一等賞。出場したのはこれだけ。"
+msgid "The last job here was closing the glass over the seedlings."
+msgstr "最後の仕事は苗の上のガラスぶたを閉めることだった。"
 
 #: data/town_evenings.json:towns.garden_row.half
 msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
 msgstr "ガーデン通りの半分がきれいになった。園芸用の手袋を干してある。"
 
 #: data/town_evenings.json:towns.garden_row.caption
-msgid "Garden Row. First prize, turnip."
-msgstr "ガーデン通り。一等賞、カブ。"
+msgid "Garden Row. Under glass."
+msgstr "ガーデン通り。ガラスの下で。"
 
 #: data/town_evenings.json:towns.gantry_works.juno
 msgid "One cupcake, one crane, six safety checks."
@@ -33928,16 +33928,16 @@ msgid "Fairground. Everyone's a winner."
 msgstr "遊園地。全員当たり。"
 
 #: data/town_evenings.json:towns.stack_works.juno
-msgid "The cake is a bale with a candle. They saved you the corner."
-msgstr "ケーキはろうそくを立てたベール。角のところを取っておいてくれた。"
+msgid "They left one furnace warm. It took two days to light it."
+msgstr "炉は一つだけ火を残したんだ。火入れに二日かかるから。"
 
 #: data/town_evenings.json:towns.stack_works.half
 msgid "White washing at Stack Works, and it stayed white. That's new."
 msgstr "煙突工場に白い洗濯物。しかも白いまま。はじめてだ。"
 
 #: data/town_evenings.json:towns.stack_works.caption
-msgid "Stack Works. Nobody finished their slice."
-msgstr "煙突工場。誰も食べきれなかった。"
+msgid "Stack Works. Warm till dawn."
+msgstr "煙突工場。朝まで残る火。"
 
 #: data/town_evenings.json:towns.bus_depot.prompt
 msgid "E   Join the queue"
@@ -33972,28 +33972,28 @@ msgid "E   Taste the water"
 msgstr "E   水を味わう"
 
 #: data/town_evenings.json:towns.tank_hill.juno
-msgid "It's a tasting. All five are water. The third one is their favourite."
-msgstr "試飲会だって。五つとも水。三番目がお気に入り。"
+msgid "When the needle reached the blue mark, they shut off the pump."
+msgstr "針が青い印まで来たら、ポンプを止めていたんだ。"
 
 #: data/town_evenings.json:towns.tank_hill.half
 msgid "Tank Hill is half clean and very well rinsed."
 msgstr "タンクの丘は半分きれいで、すすぎはばっちり。"
 
 #: data/town_evenings.json:towns.tank_hill.caption
-msgid "Tank Hill. A good year for water."
-msgstr "タンクの丘。今年の水は当たり年。"
+msgid "Tank Hill. Full at dusk."
+msgstr "タンクの丘。夕暮れに満水。"
 
 #: data/town_evenings.json:towns.lake_light.juno
-msgid "Nobody here can swim, so everybody came prepared."
-msgstr "ここでは誰も泳げないから、みんな準備してきた。"
+msgid "The last boat waited for the light on the far bank."
+msgstr "最終の渡し船は向こう岸に明かりがつくのを待っていた。"
 
 #: data/town_evenings.json:towns.lake_light.half
 msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
 msgstr "レイク・ライトに海水パンツが干してある。誰のかは聞いていない。"
 
 #: data/town_evenings.json:towns.lake_light.caption
-msgid "Lake Light. No one got wet."
-msgstr "レイク・ライト。誰もぬれなかった。"
+msgid "Lake Light. Last boat home."
+msgstr "レイク・ライト。最後の帰り船。"
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"
@@ -48455,6 +48455,30 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "The turnip won first prize. It was the only one that entered."
+#~ msgstr "カブが一等賞。出場したのはこれだけ。"
+
+#~ msgid "Garden Row. First prize, turnip."
+#~ msgstr "ガーデン通り。一等賞、カブ。"
+
+#~ msgid "The cake is a bale with a candle. They saved you the corner."
+#~ msgstr "ケーキはろうそくを立てたベール。角のところを取っておいてくれた。"
+
+#~ msgid "Stack Works. Nobody finished their slice."
+#~ msgstr "煙突工場。誰も食べきれなかった。"
+
+#~ msgid "It's a tasting. All five are water. The third one is their favourite."
+#~ msgstr "試飲会だって。五つとも水。三番目がお気に入り。"
+
+#~ msgid "Tank Hill. A good year for water."
+#~ msgstr "タンクの丘。今年の水は当たり年。"
+
+#~ msgid "Nobody here can swim, so everybody came prepared."
+#~ msgstr "ここでは誰も泳げないから、みんな準備してきた。"
+
+#~ msgid "Lake Light. No one got wet."
+#~ msgstr "レイク・ライト。誰もぬれなかった。"
 
 #~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
 #~ msgstr "ここではもう、何も自然には育たない。誰かが植えなきゃ。"

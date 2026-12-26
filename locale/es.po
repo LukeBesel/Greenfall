@@ -33910,16 +33910,16 @@ msgid "Landing Yard. The sign is fine."
 msgstr "Patio de aterrizaje. El cartel está bien."
 
 #: data/town_evenings.json:towns.garden_row.juno
-msgid "The turnip won first prize. It was the only one that entered."
-msgstr "El nabo ganó el primer premio. Era el único que se presentó."
+msgid "The last job here was closing the glass over the seedlings."
+msgstr "Lo último era cerrar los cristales sobre las plantas jóvenes."
 
 #: data/town_evenings.json:towns.garden_row.half
 msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
 msgstr "Media Calle de los Jardines está limpia. Los guantes de jardín se están secando."
 
 #: data/town_evenings.json:towns.garden_row.caption
-msgid "Garden Row. First prize, turnip."
-msgstr "Calle de los Jardines. Primer premio: nabo."
+msgid "Garden Row. Under glass."
+msgstr "Calle de los Jardines. Bajo cristal."
 
 #: data/town_evenings.json:towns.gantry_works.juno
 msgid "One cupcake, one crane, six safety checks."
@@ -33962,16 +33962,16 @@ msgid "Fairground. Everyone's a winner."
 msgstr "Feria. Aquí ganan todos."
 
 #: data/town_evenings.json:towns.stack_works.juno
-msgid "The cake is a bale with a candle. They saved you the corner."
-msgstr "El pastel es una paca con una vela. Te han guardado la esquina."
+msgid "They left one furnace warm. It took two days to light it."
+msgstr "Dejaban un horno caliente. Tardaban dos días en encenderlo."
 
 #: data/town_evenings.json:towns.stack_works.half
 msgid "White washing at Stack Works, and it stayed white. That's new."
 msgstr "Ropa blanca en la Fábrica de la Chimenea, y sigue blanca. Eso es nuevo."
 
 #: data/town_evenings.json:towns.stack_works.caption
-msgid "Stack Works. Nobody finished their slice."
-msgstr "Fábrica de la Chimenea. Nadie se terminó su trozo."
+msgid "Stack Works. Warm till dawn."
+msgstr "Fábrica de la Chimenea. Quedan brasas."
 
 #: data/town_evenings.json:towns.bus_depot.prompt
 msgid "E   Join the queue"
@@ -34006,28 +34006,28 @@ msgid "E   Taste the water"
 msgstr "E   Probar el agua"
 
 #: data/town_evenings.json:towns.tank_hill.juno
-msgid "It's a tasting. All five are water. The third one is their favourite."
-msgstr "Es una cata. Los cinco vasos son de agua. El tercero es su favorito."
+msgid "When the needle reached the blue mark, they shut off the pump."
+msgstr "Al llegar la aguja a la marca azul, apagaban la bomba."
 
 #: data/town_evenings.json:towns.tank_hill.half
 msgid "Tank Hill is half clean and very well rinsed."
 msgstr "La Colina del Tanque está medio limpia y muy bien aclarada."
 
 #: data/town_evenings.json:towns.tank_hill.caption
-msgid "Tank Hill. A good year for water."
-msgstr "Colina del Tanque. Buena cosecha de agua."
+msgid "Tank Hill. Full at dusk."
+msgstr "Colina del Tanque. Lleno al anochecer."
 
 #: data/town_evenings.json:towns.lake_light.juno
-msgid "Nobody here can swim, so everybody came prepared."
-msgstr "Aquí nadie sabe nadar, así que todos han venido preparados."
+msgid "The last boat waited for the light on the far bank."
+msgstr "La última barca esperaba la luz de la otra orilla."
 
 #: data/town_evenings.json:towns.lake_light.half
 msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
 msgstr "Hay un bañador tendido en Luz del Lago. No he preguntado de quién es."
 
 #: data/town_evenings.json:towns.lake_light.caption
-msgid "Lake Light. No one got wet."
-msgstr "Luz del Lago. Nadie se mojó."
+msgid "Lake Light. Last boat home."
+msgstr "Luz del Lago. Última barca."
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"
@@ -48489,6 +48489,30 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "The turnip won first prize. It was the only one that entered."
+#~ msgstr "El nabo ganó el primer premio. Era el único que se presentó."
+
+#~ msgid "Garden Row. First prize, turnip."
+#~ msgstr "Calle de los Jardines. Primer premio: nabo."
+
+#~ msgid "The cake is a bale with a candle. They saved you the corner."
+#~ msgstr "El pastel es una paca con una vela. Te han guardado la esquina."
+
+#~ msgid "Stack Works. Nobody finished their slice."
+#~ msgstr "Fábrica de la Chimenea. Nadie se terminó su trozo."
+
+#~ msgid "It's a tasting. All five are water. The third one is their favourite."
+#~ msgstr "Es una cata. Los cinco vasos son de agua. El tercero es su favorito."
+
+#~ msgid "Tank Hill. A good year for water."
+#~ msgstr "Colina del Tanque. Buena cosecha de agua."
+
+#~ msgid "Nobody here can swim, so everybody came prepared."
+#~ msgstr "Aquí nadie sabe nadar, así que todos han venido preparados."
+
+#~ msgid "Lake Light. No one got wet."
+#~ msgstr "Luz del Lago. Nadie se mojó."
 
 #~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
 #~ msgstr "Aquí ya nada crece solo. Alguien tiene que plantarlas."

@@ -33876,16 +33876,16 @@ msgid "Landing Yard. The sign is fine."
 msgstr "降落场。横幅没问题。"
 
 #: data/town_evenings.json:towns.garden_row.juno
-msgid "The turnip won first prize. It was the only one that entered."
-msgstr "萝卜得了一等奖。参赛的只有它。"
+msgid "The last job here was closing the glass over the seedlings."
+msgstr "收工前最后一件事，是给幼苗盖好玻璃。"
 
 #: data/town_evenings.json:towns.garden_row.half
 msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
 msgstr "花园街干净了一半。园艺手套正晾着呢。"
 
 #: data/town_evenings.json:towns.garden_row.caption
-msgid "Garden Row. First prize, turnip."
-msgstr "花园街。一等奖：萝卜。"
+msgid "Garden Row. Under glass."
+msgstr "花园街。玻璃下的幼苗。"
 
 #: data/town_evenings.json:towns.gantry_works.juno
 msgid "One cupcake, one crane, six safety checks."
@@ -33928,16 +33928,16 @@ msgid "Fairground. Everyone's a winner."
 msgstr "游乐场。人人有奖。"
 
 #: data/town_evenings.json:towns.stack_works.juno
-msgid "The cake is a bale with a candle. They saved you the corner."
-msgstr "蛋糕是插着蜡烛的捆包。他们给你留了边角那块。"
+msgid "They left one furnace warm. It took two days to light it."
+msgstr "他们总给一座炉子留着火。重新点着得花两天。"
 
 #: data/town_evenings.json:towns.stack_works.half
 msgid "White washing at Stack Works, and it stayed white. That's new."
 msgstr "烟囱工厂晾了白衣服，而且一直是白的。真新鲜。"
 
 #: data/town_evenings.json:towns.stack_works.caption
-msgid "Stack Works. Nobody finished their slice."
-msgstr "烟囱工厂。谁也没吃完自己那块。"
+msgid "Stack Works. Warm till dawn."
+msgstr "烟囱工厂。炉火留到清晨。"
 
 #: data/town_evenings.json:towns.bus_depot.prompt
 msgid "E   Join the queue"
@@ -33972,28 +33972,28 @@ msgid "E   Taste the water"
 msgstr "E   品尝水"
 
 #: data/town_evenings.json:towns.tank_hill.juno
-msgid "It's a tasting. All five are water. The third one is their favourite."
-msgstr "这是品鉴会。五杯都是水。他们最喜欢第三杯。"
+msgid "When the needle reached the blue mark, they shut off the pump."
+msgstr "指针一到蓝线，他们就关掉水泵。"
 
 #: data/town_evenings.json:towns.tank_hill.half
 msgid "Tank Hill is half clean and very well rinsed."
 msgstr "水罐山干净了一半，而且冲洗得很彻底。"
 
 #: data/town_evenings.json:towns.tank_hill.caption
-msgid "Tank Hill. A good year for water."
-msgstr "水罐山。今年的水不错。"
+msgid "Tank Hill. Full at dusk."
+msgstr "水罐山。黄昏时分，水满了。"
 
 #: data/town_evenings.json:towns.lake_light.juno
-msgid "Nobody here can swim, so everybody came prepared."
-msgstr "这里谁也不会游泳，所以大家都做好了准备。"
+msgid "The last boat waited for the light on the far bank."
+msgstr "末班渡船要等对岸亮起灯。"
 
 #: data/town_evenings.json:towns.lake_light.half
 msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
 msgstr "湖畔灯塔晾着一条泳裤。我没问是谁的。"
 
 #: data/town_evenings.json:towns.lake_light.caption
-msgid "Lake Light. No one got wet."
-msgstr "湖畔灯塔。谁也没弄湿。"
+msgid "Lake Light. Last boat home."
+msgstr "湖畔灯塔。末班归船。"
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"
@@ -48455,6 +48455,30 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "The turnip won first prize. It was the only one that entered."
+#~ msgstr "萝卜得了一等奖。参赛的只有它。"
+
+#~ msgid "Garden Row. First prize, turnip."
+#~ msgstr "花园街。一等奖：萝卜。"
+
+#~ msgid "The cake is a bale with a candle. They saved you the corner."
+#~ msgstr "蛋糕是插着蜡烛的捆包。他们给你留了边角那块。"
+
+#~ msgid "Stack Works. Nobody finished their slice."
+#~ msgstr "烟囱工厂。谁也没吃完自己那块。"
+
+#~ msgid "It's a tasting. All five are water. The third one is their favourite."
+#~ msgstr "这是品鉴会。五杯都是水。他们最喜欢第三杯。"
+
+#~ msgid "Tank Hill. A good year for water."
+#~ msgstr "水罐山。今年的水不错。"
+
+#~ msgid "Nobody here can swim, so everybody came prepared."
+#~ msgstr "这里谁也不会游泳，所以大家都做好了准备。"
+
+#~ msgid "Lake Light. No one got wet."
+#~ msgstr "湖畔灯塔。谁也没弄湿。"
 
 #~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
 #~ msgstr "这里再也不会自己长出东西了。得有人把它种下去。"

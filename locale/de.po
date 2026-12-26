@@ -33910,16 +33910,16 @@ msgid "Landing Yard. The sign is fine."
 msgstr "Landehof. Das Schild hängt gut."
 
 #: data/town_evenings.json:towns.garden_row.juno
-msgid "The turnip won first prize. It was the only one that entered."
-msgstr "Die Rübe hat den ersten Preis gewonnen. Sie war die einzige Teilnehmerin."
+msgid "The last job here was closing the glass over the seedlings."
+msgstr "Zum Schluss schlossen sie die Glasdeckel über den Setzlingen."
 
 #: data/town_evenings.json:towns.garden_row.half
 msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
 msgstr "Die halbe Gartenzeile ist sauber. Die Gartenhandschuhe hängen zum Trocknen."
 
 #: data/town_evenings.json:towns.garden_row.caption
-msgid "Garden Row. First prize, turnip."
-msgstr "Gartenzeile. Erster Preis: Rübe."
+msgid "Garden Row. Under glass."
+msgstr "Gartenzeile. Unter Glas."
 
 #: data/town_evenings.json:towns.gantry_works.juno
 msgid "One cupcake, one crane, six safety checks."
@@ -33962,16 +33962,16 @@ msgid "Fairground. Everyone's a winner."
 msgstr "Rummelplatz. Alle haben gewonnen."
 
 #: data/town_evenings.json:towns.stack_works.juno
-msgid "The cake is a bale with a candle. They saved you the corner."
-msgstr "Der Kuchen ist ein Ballen mit Kerze. Das Eckstück ist für dich."
+msgid "They left one furnace warm. It took two days to light it."
+msgstr "Einen Ofen hielten sie warm. Das Anheizen dauerte zwei Tage."
 
 #: data/town_evenings.json:towns.stack_works.half
 msgid "White washing at Stack Works, and it stayed white. That's new."
 msgstr "Weiße Wäsche im Schlotwerk, und sie ist weiß geblieben. Das ist neu."
 
 #: data/town_evenings.json:towns.stack_works.caption
-msgid "Stack Works. Nobody finished their slice."
-msgstr "Schlotwerk. Niemand hat aufgegessen."
+msgid "Stack Works. Warm till dawn."
+msgstr "Schlotwerk. Glut bis früh."
 
 #: data/town_evenings.json:towns.bus_depot.prompt
 msgid "E   Join the queue"
@@ -34006,28 +34006,28 @@ msgid "E   Taste the water"
 msgstr "E   Wasser probieren"
 
 #: data/town_evenings.json:towns.tank_hill.juno
-msgid "It's a tasting. All five are water. The third one is their favourite."
-msgstr "Eine Verkostung. Alle fünf sind Wasser. Das dritte mögen sie am liebsten."
+msgid "When the needle reached the blue mark, they shut off the pump."
+msgstr "An der blauen Marke stellten sie die Pumpe ab."
 
 #: data/town_evenings.json:towns.tank_hill.half
 msgid "Tank Hill is half clean and very well rinsed."
 msgstr "Der Tankhügel ist halb sauber und sehr gut gespült."
 
 #: data/town_evenings.json:towns.tank_hill.caption
-msgid "Tank Hill. A good year for water."
-msgstr "Tankhügel. Ein guter Jahrgang Wasser."
+msgid "Tank Hill. Full at dusk."
+msgstr "Tankhügel. Abends voll."
 
 #: data/town_evenings.json:towns.lake_light.juno
-msgid "Nobody here can swim, so everybody came prepared."
-msgstr "Hier kann keiner schwimmen, also sind alle gut vorbereitet."
+msgid "The last boat waited for the light on the far bank."
+msgstr "Das letzte Boot wartete auf das Licht am anderen Ufer."
 
 #: data/town_evenings.json:towns.lake_light.half
 msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
 msgstr "In Seelicht hängt eine Badehose auf der Leine. Ich habe nicht gefragt, wem sie gehört."
 
 #: data/town_evenings.json:towns.lake_light.caption
-msgid "Lake Light. No one got wet."
-msgstr "Seelicht. Niemand wurde nass."
+msgid "Lake Light. Last boat home."
+msgstr "Seelicht. Letztes Boot."
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"
@@ -48489,6 +48489,30 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "The turnip won first prize. It was the only one that entered."
+#~ msgstr "Die Rübe hat den ersten Preis gewonnen. Sie war die einzige Teilnehmerin."
+
+#~ msgid "Garden Row. First prize, turnip."
+#~ msgstr "Gartenzeile. Erster Preis: Rübe."
+
+#~ msgid "The cake is a bale with a candle. They saved you the corner."
+#~ msgstr "Der Kuchen ist ein Ballen mit Kerze. Das Eckstück ist für dich."
+
+#~ msgid "Stack Works. Nobody finished their slice."
+#~ msgstr "Schlotwerk. Niemand hat aufgegessen."
+
+#~ msgid "It's a tasting. All five are water. The third one is their favourite."
+#~ msgstr "Eine Verkostung. Alle fünf sind Wasser. Das dritte mögen sie am liebsten."
+
+#~ msgid "Tank Hill. A good year for water."
+#~ msgstr "Tankhügel. Ein guter Jahrgang Wasser."
+
+#~ msgid "Nobody here can swim, so everybody came prepared."
+#~ msgstr "Hier kann keiner schwimmen, also sind alle gut vorbereitet."
+
+#~ msgid "Lake Light. No one got wet."
+#~ msgstr "Seelicht. Niemand wurde nass."
 
 #~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
 #~ msgstr "Hier wächst nichts mehr von allein. Jemand muss die Samen einpflanzen."

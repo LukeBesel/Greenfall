@@ -6,6 +6,9 @@ extends RefCounted
 ## that extends this one and answers differently; what it leaves out stays as here. docs/EVENINGS.md
 ## Everything is in the evening's own frame: x across, z towards the pad, y = 0 on the ground.
 
+const Dusk := preload("res://planet/planets/verdance/evenings.gd")
+
+var _dusk: Dusk
 var eve: TownEvenings  # the evening itself: party, trace, robots, planet, hub_index
 var def: Dictionary    # its base's entry in the planet's file
 
@@ -35,7 +38,12 @@ func in_trace(at: Vector2) -> bool:
 
 ## What is only up while they wait. It has a child "Flash", where the camera goes off.
 func party() -> Node3D:
-	return TownEveningProps.party(def)
+	var n := TownEveningProps.party(def)
+	if def.has("dusk") and eve.planet == "verdance":
+		_dusk = Dusk.new()
+		_dusk.build(str(def["dusk"]))
+		n.add_child(_dusk)
+	return n
 
 
 ## Where E is pressed.
@@ -67,9 +75,12 @@ func tune() -> AudioStream:
 ## E was pressed: it begins.
 func begin() -> void:
 	eve._petals()
+	if is_instance_valid(_dusk):
+		_dusk.show_at(0.0, Settings.reduced_motion)
 
 
 ## Every frame while Lumi is near, after the robots have been moved. t: seconds since E (-1: they wait, or it
 ## is over), dance: 0..1, how much they are dancing.
 func step(_delta: float, _t: float, _dance: float) -> void:
-	pass
+	if is_instance_valid(_dusk):
+		_dusk.show_at(_t, Settings.reduced_motion)

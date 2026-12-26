@@ -1,5 +1,5 @@
 {
-	"_doc": "Town evenings (story/town_evenings.gd): when a Verdance town's land is all clean its crew waits by the landmark with a small party, once per town; at half clean a washing line goes up by the pad. towns: by hub id (data/planets.json). layout: arc | queue | ring. table: what stands on the crate table, extra: the town's own prop, hats: what the robots wear, line: what hangs on the washing line, gnome: which gnome came (0-4). juno, half, caption, prompt are shown. docs/ADJUSTING.md, 'Town evenings'.",
+	"_doc": "Town evenings (story/town_evenings.gd): when a Verdance town's land is all clean its crew waits by the landmark with a small party, once per town; at half clean a washing line goes up by the pad. towns: by hub id (data/planets.json). layout: arc | queue | ring. table: what stands on the crate table, extra: the town's own prop, hats: what the robots wear, line: what hangs on the washing line, gnome: which gnome came (0-4). dusk: what moves above the bunting when the crew gathers. juno, half, caption, prompt are shown. docs/ADJUSTING.md, 'Town evenings'.",
 	"half_at": 0.5,
 	"cubes": 300,
 	"robots": [4, 5, 6, 6],
@@ -17,11 +17,12 @@
 			"caption": "Landing Yard. The sign is fine."
 		},
 		"garden_row": {
+			"dusk": "frames",
 			"layout": "arc", "table": "turnip", "extra": "", "hats": "flower", "line": "glove", "gnome": 1,
 			"prompt": "E   Join the party",
-			"juno": "The turnip won first prize. It was the only one that entered.",
+			"juno": "The last job here was closing the glass over the seedlings.",
 			"half": "Half of Garden Row is clean. The gardening gloves are out to dry.",
-			"caption": "Garden Row. First prize, turnip."
+			"caption": "Garden Row. Under glass."
 		},
 		"gantry_works": {
 			"layout": "arc", "table": "cupcake", "extra": "hoist", "hats": "cone", "line": "overalls", "gnome": 2,
@@ -45,11 +46,12 @@
 			"caption": "Fairground. Everyone's a winner."
 		},
 		"stack_works": {
+			"dusk": "shutters",
 			"layout": "arc", "table": "bale_cake", "extra": "", "hats": "cone", "line": "vest", "gnome": 0,
 			"prompt": "E   Join the party",
-			"juno": "The cake is a bale with a candle. They saved you the corner.",
+			"juno": "They left one furnace warm. It took two days to light it.",
 			"half": "White washing at Stack Works, and it stayed white. That's new.",
-			"caption": "Stack Works. Nobody finished their slice."
+			"caption": "Stack Works. Warm till dawn."
 		},
 		"bus_depot": {
 			"layout": "queue", "table": "bolts", "extra": "bus_stop", "hats": "", "line": "timetable", "gnome": 1,
@@ -66,18 +68,20 @@
 			"caption": "Crane Court. Cake, nine floors."
 		},
 		"tank_hill": {
+			"dusk": "gauge",
 			"layout": "arc", "table": "glasses", "extra": "", "hats": "cone", "line": "towel", "gnome": 3,
 			"prompt": "E   Taste the water",
-			"juno": "It's a tasting. All five are water. The third one is their favourite.",
+			"juno": "When the needle reached the blue mark, they shut off the pump.",
 			"half": "Tank Hill is half clean and very well rinsed.",
-			"caption": "Tank Hill. A good year for water."
+			"caption": "Tank Hill. Full at dusk."
 		},
 		"lake_light": {
+			"dusk": "ferry",
 			"layout": "arc", "table": "buoy_cake", "extra": "", "hats": "lifebuoy", "line": "trunks", "gnome": 4,
 			"prompt": "E   Join the party",
-			"juno": "Nobody here can swim, so everybody came prepared.",
+			"juno": "The last boat waited for the light on the far bank.",
 			"half": "Swimming trunks on the line at Lake Light. I haven't asked whose.",
-			"caption": "Lake Light. No one got wet."
+			"caption": "Lake Light. Last boat home."
 		}
 	}
 }
