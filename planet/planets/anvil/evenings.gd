@@ -334,7 +334,7 @@ func _pipe(n: Node3D, p: Array) -> void:
 	Props._rod(key, Vector3(0, 0, -0.16), Vector3.ZERO, 0.043, SILVER)
 	for s: float in [-1.0, 1.0]:
 		Props._p(key, ProcMesh.torus(0.093, 0.14, 8 if low else 14, 4 if low else 6), Vector3(s * 0.13, 0, 0), SILVER, Vector3(90, 0, 0))
-		Props._rod(p, Vector3(s * 0.13, 1.41, RIG_Z), Vector3(s * 0.13, 1.66, RIG_Z), IRON)
+		Props._rod(p, Vector3(s * 0.13, 1.41, RIG_Z), Vector3(s * 0.13, 1.66, RIG_Z), 0.028, IRON)
 	_piece(n, "Key", key, Vector3(0, 0.78, RIG_Z + 0.5))
 	var bird: Array = []
 	Props._p(bird, ProcMesh.sphere(0.31, 10 if low else 14, 5 if low else 8), Vector3(0, 0.27, 0), ENAMEL, Vector3.ZERO, Vector3(1.0, 1.1, 0.97))
