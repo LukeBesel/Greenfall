@@ -941,13 +941,13 @@ msgstr "虫にぶつかってパイプにもどそう。アヒルはそっとし
 msgid "Beetles left: %d"
 msgstr "のこりの虫：%d"
 
-#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
-#: planet/games/yard_games.gd:262
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "達人：%d点"
 
-#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
-#: planet/games/yard_games.gd:258
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "勝つには：%d点"
 
@@ -963,13 +963,21 @@ msgstr "かげの所へ動いて、かごで受けとめよう"
 msgid "Still to fall: %d"
 msgstr "のこり：%d"
 
-#: planet/games/free_throw.gd:173
+#: planet/games/free_throw.gd:187
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:175
+#: planet/games/free_throw.gd:189
 msgid "%.1f m, your longest!"
 msgstr "%.1f m、自己最長！"
+
+#: planet/games/snow.gd:41
+msgid "Hold {drop}, look, let go. Step aside when one comes back!"
+msgstr "{drop}を押したまま、ねらって、はなす。投げ返されたらよけよう！"
+
+#: planet/games/snow.gd:46
+msgid "Still to come: %d"
+msgstr "あと%d回"
 
 #: planet/games/throw_game.gd:35
 msgid "Hold {drop}, look where it should go, let go"
@@ -30913,6 +30921,14 @@ msgstr "頭の上のカモメ"
 msgid "Get the master score in Gull Drop"
 msgstr "カモメの落とし物で達人の点数をとる"
 
+#: data/style_parts.json:options.head[earmuffs].name
+msgid "Earmuffs"
+msgstr "耳当て"
+
+#: data/style_parts.json:options.head[earmuffs].unlock.text
+msgid "Get the master score in Snowball Fight"
+msgstr "雪合戦で達人の点数をとる"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "リサイクル"
@@ -33164,7 +33180,7 @@ msgstr "強い腕：もっと遠くへ投げられる"
 
 #: data/yard_games.json:games[cans].told
 msgid "Unlocked: a strong arm. Your throws go almost half as far again."
-msgstr "解除：強い腕。投げたものが今までの約1.5倍近く飛ぶ。"
+msgstr "解放：強い腕。投げたものが今までの約1.5倍近く飛ぶ。"
 
 #: data/yard_games.json:games[bop].name
 msgid "Beetle Bop"
@@ -33180,7 +33196,7 @@ msgstr "ジャンプのあとの滑空"
 
 #: data/yard_games.json:games[bop].told
 msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
-msgstr "解除：滑空。ジャンプして、空中でもう一度{jump}を押しつづける。"
+msgstr "解放：滑空。ジャンプして、空中でもう一度{jump}を押しつづける。"
 
 #: data/yard_games.json:games[catch].name
 msgid "Gull Drop"
@@ -33192,11 +33208,27 @@ msgstr "カモメが落とす物を受けとめよう"
 
 #: data/yard_games.json:games[catch].unlock
 msgid "Lucky hand: throws curve into the bin"
-msgstr "幸運の手：投げた物がごみ箱へ曲がる"
+msgstr "幸運の手：投げた物がゴミ箱へ曲がる"
 
 #: data/yard_games.json:games[catch].told
 msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
-msgstr "解除：幸運の手。ごみ箱の近くへ投げたごみが、曲がって入るようになった。"
+msgstr "解放：幸運の手。ゴミ箱の近くへ投げたごみが、曲がって入るようになった。"
+
+#: data/yard_games.json:games[snow].name
+msgid "Snowball Fight"
+msgstr "雪合戦"
+
+#: data/yard_games.json:games[snow].how
+msgid "Hit the Frost Plows, dodge theirs"
+msgstr "Frost Plowに当てて、よけよう"
+
+#: data/yard_games.json:games[snow].unlock
+msgid "Snowballs anywhere on Rime"
+msgstr "Rimeのどこでも雪玉"
+
+#: data/yard_games.json:games[snow].told
+msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
+msgstr "解放：雪玉。Rimeで、収納が空のときに{drop}を押しつづけると投げられる。"
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

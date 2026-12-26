@@ -941,13 +941,13 @@ msgstr "Stups die Käfer zurück in ihre Rohre. Lass die Enten in Ruhe."
 msgid "Beetles left: %d"
 msgstr "Käfer übrig: %d"
 
-#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
-#: planet/games/yard_games.gd:262
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "Meister: %d Punkte"
 
-#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
-#: planet/games/yard_games.gd:258
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "Zum Gewinnen: %d Punkte"
 
@@ -963,13 +963,21 @@ msgstr "Schweb zum Schatten und fang es mit deinem Korb"
 msgid "Still to fall: %d"
 msgstr "Noch oben: %d"
 
-#: planet/games/free_throw.gd:173
+#: planet/games/free_throw.gd:187
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:175
+#: planet/games/free_throw.gd:189
 msgid "%.1f m, your longest!"
 msgstr "%.1f m, dein weitester Wurf!"
+
+#: planet/games/snow.gd:41
+msgid "Hold {drop}, look, let go. Step aside when one comes back!"
+msgstr "Halte {drop}, ziel, lass los. Weich aus, wenn einer zurückkommt!"
+
+#: planet/games/snow.gd:46
+msgid "Still to come: %d"
+msgstr "Kommen noch: %d"
 
 #: planet/games/throw_game.gd:35
 msgid "Hold {drop}, look where it should go, let go"
@@ -30947,6 +30955,14 @@ msgstr "Möwe obendrauf"
 msgid "Get the master score in Gull Drop"
 msgstr "Erreiche die Meisterpunktzahl im Möwenregen"
 
+#: data/style_parts.json:options.head[earmuffs].name
+msgid "Earmuffs"
+msgstr "Ohrenschützer"
+
+#: data/style_parts.json:options.head[earmuffs].unlock.text
+msgid "Get the master score in Snowball Fight"
+msgstr "Erreiche die Meisterpunktzahl in der Schneeballschlacht"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Recycling"
@@ -33226,11 +33242,27 @@ msgstr "Fang, was die Möwen fallen lassen"
 
 #: data/yard_games.json:games[catch].unlock
 msgid "Lucky hand: throws curve into the bin"
-msgstr "Glückshand: Würfe biegen in die Tonne ab"
+msgstr "Glückshand: Würfe biegen in die Mülltonne ab"
 
 #: data/yard_games.json:games[catch].told
 msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
-msgstr "Freigeschaltet: eine Glückshand. Müll, den du nah an eine Tonne wirfst, biegt jetzt hinein."
+msgstr "Freigeschaltet: eine Glückshand. Müll, den du nah an eine Mülltonne wirfst, biegt jetzt hinein."
+
+#: data/yard_games.json:games[snow].name
+msgid "Snowball Fight"
+msgstr "Schneeballschlacht"
+
+#: data/yard_games.json:games[snow].how
+msgid "Hit the Frost Plows, dodge theirs"
+msgstr "Triff die Frost Plows, weich aus"
+
+#: data/yard_games.json:games[snow].unlock
+msgid "Snowballs anywhere on Rime"
+msgstr "Schneebälle überall auf Rime"
+
+#: data/yard_games.json:games[snow].told
+msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
+msgstr "Freigeschaltet: Schneebälle. Halte auf Rime {drop} mit leerem Brustfach, um einen zu werfen."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

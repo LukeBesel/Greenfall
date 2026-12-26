@@ -86,6 +86,29 @@
 			"drops": 30,
 			"gap_s": [1.7, 0.95],
 			"fall_s": [2.1, 1.35]
+		},
+		{
+			"id": "snow",
+			"planet": "rime",
+			"site": 8,
+			"script": "snow",
+			"name": "Snowball Fight",
+			"how": "Hit the Frost Plows, dodge theirs",
+			"at": [0, 44],
+			"turn": 225,
+			"long_m": 16,
+			"wide_m": 12,
+			"pass": 8,
+			"master": 25,
+			"perk": "snow",
+			"unlock": "Snowballs anywhere on Rime",
+			"told": "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one.",
+			"hat": "earmuffs",
+			"throws": 999,
+			"plows": 24,
+			"up_s": [4.2, 2.6],
+			"gap_s": [1.9, 1.15],
+			"walls": [{"x": -4.4, "m": 9.0, "points": 1}, {"x": -1.5, "m": 12.0, "points": 2}, {"x": 1.5, "m": 9.0, "points": 1}, {"x": 4.4, "m": 12.0, "points": 2}]
 		}
 	]
 }

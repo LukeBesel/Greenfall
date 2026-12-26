@@ -941,13 +941,13 @@ msgstr "把甲虫撞回管子里。别碰鸭子。"
 msgid "Beetles left: %d"
 msgstr "剩余甲虫：%d"
 
-#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
-#: planet/games/yard_games.gd:262
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "大师：%d 分"
 
-#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
-#: planet/games/yard_games.gd:258
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "获胜需要：%d 分"
 
@@ -963,13 +963,21 @@ msgstr "移到影子下面，用篮子接住"
 msgid "Still to fall: %d"
 msgstr "还会掉下：%d"
 
-#: planet/games/free_throw.gd:173
+#: planet/games/free_throw.gd:187
 msgid "%.1f m"
 msgstr "%.1f 米"
 
-#: planet/games/free_throw.gd:175
+#: planet/games/free_throw.gd:189
 msgid "%.1f m, your longest!"
 msgstr "%.1f 米，你的最远纪录！"
+
+#: planet/games/snow.gd:41
+msgid "Hold {drop}, look, let go. Step aside when one comes back!"
+msgstr "按住 {drop}，瞄准，松开。有雪球飞回来就躲开！"
+
+#: planet/games/snow.gd:46
+msgid "Still to come: %d"
+msgstr "还会出现：%d"
 
 #: planet/games/throw_game.gd:35
 msgid "Hold {drop}, look where it should go, let go"
@@ -30913,6 +30921,14 @@ msgstr "头顶海鸥"
 msgid "Get the master score in Gull Drop"
 msgstr "在“海鸥空投”中拿到大师分"
 
+#: data/style_parts.json:options.head[earmuffs].name
+msgid "Earmuffs"
+msgstr "耳罩"
+
+#: data/style_parts.json:options.head[earmuffs].unlock.text
+msgid "Get the master score in Snowball Fight"
+msgstr "在“打雪仗”中拿到大师分"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "回收"
@@ -33197,6 +33213,22 @@ msgstr "幸运之手：扔出的东西会拐进垃圾桶"
 #: data/yard_games.json:games[catch].told
 msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
 msgstr "已解锁：幸运之手。扔到垃圾桶附近的垃圾现在会拐进去。"
+
+#: data/yard_games.json:games[snow].name
+msgid "Snowball Fight"
+msgstr "打雪仗"
+
+#: data/yard_games.json:games[snow].how
+msgid "Hit the Frost Plows, dodge theirs"
+msgstr "打中 Frost Plow，躲开雪球"
+
+#: data/yard_games.json:games[snow].unlock
+msgid "Snowballs anywhere on Rime"
+msgstr "在 Rime 随处扔雪球"
+
+#: data/yard_games.json:games[snow].told
+msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
+msgstr "已解锁：雪球。在 Rime 上，胸舱空着时按住 {drop} 即可扔出。"
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

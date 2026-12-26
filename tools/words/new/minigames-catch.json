@@ -32,18 +32,18 @@
   "zh_CN": "接住海鸥丢下的东西"
  },
  "Lucky hand: throws curve into the bin": {
-  "de": "Glückshand: Würfe biegen in die Tonne ab",
-  "es": "Mano con suerte: lo que lanzas se curva hacia el cubo",
+  "de": "Glückshand: Würfe biegen in die Mülltonne ab",
+  "es": "Mano con suerte: lo que lanzas se curva hacia el contenedor",
   "fr": "Main chanceuse : tes lancers virent vers la poubelle",
-  "ja": "幸運の手：投げた物がごみ箱へ曲がる",
+  "ja": "幸運の手：投げた物がゴミ箱へ曲がる",
   "pt_BR": "Mão de sorte: arremessos fazem curva até a lixeira",
   "zh_CN": "幸运之手：扔出的东西会拐进垃圾桶"
  },
  "Unlocked: a lucky hand. Trash you throw near a bin now curves in.": {
-  "de": "Freigeschaltet: eine Glückshand. Müll, den du nah an eine Tonne wirfst, biegt jetzt hinein.",
-  "es": "Desbloqueado: una mano con suerte. La basura que lanzas cerca de un cubo ahora se curva y entra.",
+  "de": "Freigeschaltet: eine Glückshand. Müll, den du nah an eine Mülltonne wirfst, biegt jetzt hinein.",
+  "es": "Desbloqueado: una mano con suerte. La basura que lanzas cerca de un contenedor ahora se curva y entra.",
   "fr": "Débloqué : une main chanceuse. Les déchets lancés près d’une poubelle virent maintenant dedans.",
-  "ja": "解除：幸運の手。ごみ箱の近くへ投げたごみが、曲がって入るようになった。",
+  "ja": "解放：幸運の手。ゴミ箱の近くへ投げたごみが、曲がって入るようになった。",
   "pt_BR": "Desbloqueado: uma mão de sorte. O lixo que você joga perto de uma lixeira agora faz curva e entra.",
   "zh_CN": "已解锁：幸运之手。扔到垃圾桶附近的垃圾现在会拐进去。"
  },

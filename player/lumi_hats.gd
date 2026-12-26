@@ -31,6 +31,7 @@ static func build(kind: String) -> Node3D:
 		"hat_propeller": _propeller(b)
 		"hat_feelers": _feelers(b)
 		"hat_gull": _gull(b)
+		"hat_earmuffs": _earmuffs(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -180,3 +181,15 @@ static func _gull(b: KitMesh.Builder) -> void:
 		b.rod(grey, Vector3(s * 0.066, 0.125, -0.05), Vector3(s * 0.034, 0.12, 0.19), 0.03, 8)
 		b.cyl("pad:#17130f", 0.009, 0.008, KitMesh.xf(Vector3(s * 0.046, 0.218, -0.122), Vector3(0, 0, 90)), 0.003, 8)
 		b.rod(YELLOW, Vector3(s * 0.028, 0.05, 0.0), Vector3(s * 0.034, -0.01, -0.004), 0.007, 6)
+
+
+## Two warm muffs on a band.
+static func _earmuffs(b: KitMesh.Builder) -> void:
+	var band := PackedVector3Array()
+	for i: int in 21:
+		var a: float = PI * i / 20.0
+		band.append(Vector3(cos(a) * 0.212, -0.1 + sin(a) * 0.125, 0.0))
+	b.tube(RED, band, 0.016, 8)
+	for s: float in [-1.0, 1.0]:
+		var side := KitMesh.xf(Vector3(s * 0.212, -0.115, 0.0), Vector3(0, 0, -90.0 * s))
+		_turned(b, "pad:#f1ede2", [Vector2(0.0, -0.035), Vector2(0.05, -0.03), Vector2(0.074, 0.0), Vector2(0.05, 0.036), Vector2(0.0, 0.046)], side, 20)

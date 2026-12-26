@@ -7,6 +7,7 @@ extends Node3D
 
 const Thrown := preload("res://planet/games/thrown.gd")
 const Arm := preload("res://planet/games/throw_arm.gd")
+const Snow := preload("res://planet/games/snow_props.gd")
 const STRONG: float = 1.2        # of the speed: 1.44 times as far
 const AGAIN_S: float = 0.4
 const LIE_S: float = 0.7         # so long it lies there before it comes back
@@ -36,14 +37,20 @@ func setup(p_lumi: Patch, cam: SphereCam) -> void:
 
 
 func open() -> bool:
-	return YardGames.perk("throw") or DevHooks.has("throw-open")
+	return YardGames.perk("throw") or snow() or DevHooks.has("throw-open")
+
+
+## Snowball Fight: on Rime an empty chest is no reason not to throw. A snowball is worth nothing, bursts where it
+## lands and is not a throw for the records, which are for trash.
+func snow() -> bool:
+	return games.planet == "rime" and lumi.compartment.is_empty() and YardGames.perk("snow")
 
 
 ## Whether he may begin to aim now.
 func may() -> bool:
 	return open() and _again <= 0.0 and games.game == null and _carried == 0 and lumi.carried.is_empty() \
 		and lumi.input is PlayerInput and lumi.input.enabled and lumi.can_process() and not lumi.cine_hold \
-		and lumi._cubing <= 0.0 and not lumi.has_meta("aboard") and not lumi.compartment.is_empty() \
+		and lumi._cubing <= 0.0 and not lumi.has_meta("aboard") and (not lumi.compartment.is_empty() or snow()) \
 		and (games.so.cam as SphereCam).view == "follow" and not Races.running(games.world)
 
 
@@ -88,6 +95,8 @@ static func power() -> float:
 
 ## A piece of what he has in his chest: any kind, one he could hold.
 func _pick() -> Thrown:
+	if snow():
+		return Snow.ball(self, games.so.globe.terrain.ground)
 	var kinds: Array = lumi.compartment.contents.keys().filter(func(t: String) -> bool: return float(lumi.compartment.contents[t]) > 0.05)
 	if kinds.is_empty():
 		return null
@@ -127,7 +136,7 @@ func _fly(p: Thrown, delta: float) -> void:
 	if YardGames.perk("curve"):
 		_bend(p, delta)
 	var knocked: bool = p.step(delta)
-	var bin: Depot = _bin_at(a, p.global_position)
+	var bin: Depot = _bin_at(a, p.global_position) if not p.has_meta("snow") else null
 	if bin != null:
 		_into(bin, p)
 		return
@@ -137,6 +146,11 @@ func _fly(p: Thrown, delta: float) -> void:
 		if bot is CollisionObject3D and (bot as CollisionObject3D).collision_layer & PhysLayers.ROBOT:
 			for v: Node in bot.find_children("*", "RobotVisual", true, false):
 				(v as RobotVisual).nod(1.2)
+	if p.has_meta("snow"):
+		if knocked or p.still:
+			_air.erase(p)
+			Snow.burst(p)
+		return
 	if p.landed_at != Vector3.INF and not p.has_meta("told"):
 		p.set_meta("told", true)
 		_measure("far", Thrown.along(p.thrown_at, p.landed_at), p.landed_at)

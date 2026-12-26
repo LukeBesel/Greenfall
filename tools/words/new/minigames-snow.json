@@ -1,0 +1,66 @@
+{
+ "Hold {drop}, look, let go. Step aside when one comes back!": {
+  "de": "Halte {drop}, ziel, lass los. Weich aus, wenn einer zurückkommt!",
+  "es": "Mantén {drop}, apunta y suelta. ¡Hazte a un lado si te devuelven una!",
+  "fr": "Maintiens {drop}, vise, relâche. Écarte-toi quand une boule revient !",
+  "ja": "{drop}を押したまま、ねらって、はなす。投げ返されたらよけよう！",
+  "pt_BR": "Segure {drop}, mire e solte. Saia da frente quando uma voltar!",
+  "zh_CN": "按住 {drop}，瞄准，松开。有雪球飞回来就躲开！"
+ },
+ "Still to come: %d": {
+  "de": "Kommen noch: %d",
+  "es": "Faltan: %d",
+  "fr": "Encore à venir : %d",
+  "ja": "あと%d回",
+  "pt_BR": "Ainda faltam: %d",
+  "zh_CN": "还会出现：%d"
+ },
+ "Snowball Fight": {
+  "de": "Schneeballschlacht",
+  "es": "Guerra de bolas de nieve",
+  "fr": "Bataille de boules de neige",
+  "ja": "雪合戦",
+  "pt_BR": "Guerra de bolas de neve",
+  "zh_CN": "打雪仗"
+ },
+ "Hit the Frost Plows, dodge theirs": {
+  "de": "Triff die Frost Plows, weich aus",
+  "es": "Dale a los Frost Plows y esquiva",
+  "fr": "Touche les Frost Plows, esquive",
+  "ja": "Frost Plowに当てて、よけよう",
+  "pt_BR": "Acerte os Frost Plows, desvie",
+  "zh_CN": "打中 Frost Plow，躲开雪球"
+ },
+ "Snowballs anywhere on Rime": {
+  "de": "Schneebälle überall auf Rime",
+  "es": "Bolas de nieve en todo Rime",
+  "fr": "Boules de neige partout sur Rime",
+  "ja": "Rimeのどこでも雪玉",
+  "pt_BR": "Bolas de neve em qualquer lugar de Rime",
+  "zh_CN": "在 Rime 随处扔雪球"
+ },
+ "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one.": {
+  "de": "Freigeschaltet: Schneebälle. Halte auf Rime {drop} mit leerem Brustfach, um einen zu werfen.",
+  "es": "Desbloqueado: bolas de nieve. En Rime, mantén {drop} con el cofre vacío para lanzar una.",
+  "fr": "Débloqué : boules de neige. Sur Rime, maintiens {drop} avec le coffre vide pour en lancer une.",
+  "ja": "解放：雪玉。Rimeで、収納が空のときに{drop}を押しつづけると投げられる。",
+  "pt_BR": "Desbloqueado: bolas de neve. Em Rime, segure {drop} com o baú vazio para jogar uma.",
+  "zh_CN": "已解锁：雪球。在 Rime 上，胸舱空着时按住 {drop} 即可扔出。"
+ },
+ "Earmuffs": {
+  "de": "Ohrenschützer",
+  "es": "Orejeras",
+  "fr": "Cache-oreilles",
+  "ja": "耳当て",
+  "pt_BR": "Protetores de orelha",
+  "zh_CN": "耳罩"
+ },
+ "Get the master score in Snowball Fight": {
+  "de": "Erreiche die Meisterpunktzahl in der Schneeballschlacht",
+  "es": "Consigue la puntuación de maestro en Guerra de bolas de nieve",
+  "fr": "Atteins le score de maître à la Bataille de boules de neige",
+  "ja": "雪合戦で達人の点数をとる",
+  "pt_BR": "Consiga a pontuação de mestre na Guerra de bolas de neve",
+  "zh_CN": "在“打雪仗”中拿到大师分"
+ }
+}
