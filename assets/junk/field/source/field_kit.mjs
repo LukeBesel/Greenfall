@@ -83,7 +83,7 @@ export class Piece {
     }
   }
   // One band per pair of outlines. Bands can be stepped, dented or tapered.
-  loft(rows,keys,cap,wear=0.16) {
+  loft(rows,keys,cap,wear=0.16,rounded=false) {
     const n=rows[0].length;
     if (!rows.every(row=>row.length===n)) throw Error("Mismatched rims");
     const color=i=>Array.isArray(keys)?keys[i]:keys;
@@ -91,7 +91,15 @@ export class Piece {
       const a=rows[j-1], b=rows[j];
       for (let i=0;i<n;i++) {
         const k=(i+1)%n;
-        this.face([a[i],b[i],b[k],a[k]],color(j-1),Array.isArray(wear)?wear[j-1]:wear);
+        const pts=[a[i],b[i],b[k],a[k]];
+        let normals=null;
+        if (rounded) {
+          // One normal per radial direction. Preserve hard lips and axial steps.
+          const dy=b[i][1]-a[i][1];
+          const dr=Math.hypot(b[i][0],b[i][2])-Math.hypot(a[i][0],a[i][2]);
+          normals=pts.map(([x,,z])=>[dy*x/Math.hypot(x,z),-dr,dy*z/Math.hypot(x,z)]);
+        }
+        this.face(pts,color(j-1),Array.isArray(wear)?wear[j-1]:wear,null,normals);
       }
     }
     if (cap!==false) {
@@ -116,7 +124,7 @@ export class Piece {
   }
   // Turn a sealed profile. For a barrel rim, include its recessed lid as the last ring.
   turn(center,profile,sides,keys,rot=[],cap=null,wear=0.22) {
-    this.at(center,rot,()=>this.loft(profile.map(([h,r])=>ring(sides,(x,z)=>[x*r,h,z*r])),keys,cap,wear));
+    this.at(center,rot,()=>this.loft(profile.map(([h,r])=>ring(sides,(x,z)=>[x*r,h,z*r])),keys,cap,wear,sides>6));
   }
   drum(center,r,h,sides,key,rot=[],cap=null) {
     this.turn(center,[[-h/2,r],[h/2,r]],sides,key,rot,cap);

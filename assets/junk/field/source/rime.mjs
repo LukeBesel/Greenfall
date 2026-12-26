@@ -151,10 +151,96 @@ function skis(m) {
   if(m.mid) m.box([-260,67,11],[43,14,62],brass);
 }
 
+function snowChains(m) {
+  // A punctured wheel. The broken chain has pulled up off its shoulder.
+  // An ice plug fills the hub. Leave a dark, distinctly recessed rim.
+  if(m.far) {
+    m.turn([0,0,0],[[0,253],[164,253],[164,146],[136,128]],8,[tyre,soot,steel],[],salt);
+    m.box([0,163,0],[528,18,43],tin,0,[0,35,0]);
+    m.plate([0,166,0],[[-25,-6],[25,-6],[0,18]],529,rust,[0,35,0]);
+    return;
+  }
+  const n=m.choose(8,8,10,12);
+  m.turn([0,0,0],m.mid?[[0,225],[20,252],[138,252],[164,222],[164,143],[151,122],[103,111]]:
+    [[0,252],[150,252],[162,143],[118,117]],n,
+    m.mid?[soot,tyre,soot,tyre,steel,iron]:[tyre,soot,iron],[],salt);
+  const links=m.choose(4,5,7,9);
+  for(let i=0;i<links;i++) {
+    const a=i*360/links;
+    m.at([0,0,0],[0,a,0],()=>{
+      const crooked=i===1&&m.mid;
+      const path=m.mid?[[247,16,-12],[260,39,6],[261,134,-5],[224,169,7],
+        crooked?[149,217,28]:[141,170,0]]:[[239,24,0],[261,151,0],[164,173,0]];
+      m.tube(path,m.mid?11:15,3,i%4?tin:rust);
+      if(m.near) {
+        // Opposing cleats doubled on the side facing the snow.
+        if(i%2===0) m.box([257,83,2],[24,25,56],i%3?steel:rust,0,[13,0,0]);
+        if(!crooked) m.stamp([194,179,4],29,34,ink.bolt,steel,top);
+      }
+    });
+  }
+  m.tube(ring(m.mid?12:7,(x,z)=>[145*x,170,145*z]),m.mid?10:14,3,steel,true);
+  if(m.mid) {
+    m.turn([7,97,-14],[[0,95],[39,87],[48,55]],7,[salt,ice]);
+    m.box([-42,171,0],[226,17,29],red,0,[4,-63,0]);
+    m.box([33,171,0],[205,19,27],red,0,[0,61,0]);
+    m.drum([0,172,20],31,29,6,brass);
+  }
+  if(m.near) {
+    m.tube([[56,169,-119],[114,179,-48],[170,195,18],[195,214,47]],11,4,brass);
+    m.box([111,173,94],[47,37,55],red,8,[0,39,0]);
+    m.stamp([114,193,94],27,29,ink.bolt,white,top);
+  }
+}
+
+function auger(m) {
+  // An auger torn from a drill train, snapped through the last flight.
+  // Square coupling, short length of hose and a punched brass service tab.
+  m.at([0,143,0],[0,0,-90],()=>{
+    m.turn([0,0,0],m.mid?[[-449,37],[-420,58],[244,58],[255,78],[365,78],[394,60],[452,60]]:
+      [[-443,49],[452,57]],m.choose(4,6,8,8),
+      m.mid?[tin,iron,rust,red,steel,iron]:iron);
+    if(m.far) {
+      for(const y of [-300,-40,217]) m.drum([0,y,0],148,41,5,red,[0,0,23]);
+      m.box([0,348,0],[164,194,148],steel);
+      return;
+    }
+    const n=m.choose(7,13,26,31);
+    // Each cross section moves upwards and around the central mandrel.
+    const flight=each(n+1,i=>{
+      const t=i/n, a=360*(0.17+t*2.38), h=-417+625*t;
+      const radius=(i===n?96:(i===n-1?116:144))+(m.near?Math.sin(t*29)*4:0);
+      return [[44,h-14,0],[radius-5,h-7,0],[radius,h+9,0],[44,h+14,0]].map(p=>spin(p,[0,a,0]));
+    });
+    m.loft(flight,each(n,i=>i>=n-2?rust:(i%7===2?red:ember)),tin,0.55);
+    m.drum([0,355,0],94,37,m.choose(5,6,8,9),steel);
+    if(!m.mid) return;
+    m.drum([0,446,0],63,16,7,zinc,[],soot);
+    m.drum([0,457,0],38,18,6,iron,[],tyre);
+    for(let a=0;a<360;a+=120) {
+      m.at([0,0,0],[0,a,0],()=>{
+        m.box([80,308,0],[26,101,42],zinc,0);
+        m.plate([0,-434,0],[[21,9],[60,-64],[111,-59],[54,25]],39,steel,[0,11,-8]);
+        if(m.near) {
+          m.drum([95,307,0],12,18,6,brass,axle);
+          m.stamp([94,281,0],32,17,ink.caution,white,[0,90,0]);
+        }
+      });
+    }
+    if(m.near) {
+      m.tube([[-34,418,30],[-101,443,32],[-152,429,43],[-171,353,37],[-109,291,21],[-71,276,13]],12,5,tyre);
+      m.box([-117,434,38],[48,29,29],ochre,5,[0,3,13]);
+      m.drum([0,247,0],85,21,10,brass);
+    }
+  });
+}
+
 const parts={
   rime_fuel_sledge: fuelSledge,
   rime_camp_stove: potStove,
-  rime_broken_skis: skis
+  rime_broken_skis: skis,
+  rime_snow_chains: snowChains,
+  rime_ice_auger: auger
 };
 
 const pack = models(parts);
