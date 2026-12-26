@@ -2530,6 +2530,174 @@ msgstr "%s   ほこりを洗い流す"
 msgid "%s   open the tap"
 msgstr "%s   蛇口を開ける"
 
+#: planet/planets/ochre/favours/favour_words.gd:7
+msgid "The tea break"
+msgstr "お茶の時間"
+
+#: planet/planets/ochre/favours/favour_words.gd:8
+msgid "A shelter from the sand"
+msgstr "砂よけの屋根"
+
+#: planet/planets/ochre/favours/favour_words.gd:9
+msgid "Glasses for two suns"
+msgstr "二つの太陽とサングラス"
+
+#: planet/planets/ochre/favours/favour_words.gd:10
+msgid "A spare for OH-7"
+msgstr "OH-7の予備タイヤ"
+
+#: planet/planets/ochre/favours/favour_words.gd:11
+msgid "The smelter’s buttons"
+msgstr "ガラス職人のボタン"
+
+#: planet/planets/ochre/favours/favour_words.gd:12
+msgid "The last sheet of glass"
+msgstr "最後の板ガラス"
+
+#: planet/planets/ochre/favours/favour_words.gd:18
+msgid "Sand in all nine mugs again. Fill the can at the spring. One can rinses three mugs."
+msgstr "またマグカップ9個に砂が入ったよ。泉で水をくんでね。水差し1杯で3個洗えるよ。"
+
+#: planet/planets/ochre/favours/favour_words.gd:19
+msgid "The wind took our lunch shelter. Put three sandbags on each foot, one bag at a time."
+msgstr "昼休みの屋根が風で飛んだよ。砂袋を1袋ずつ運んで、脚に3袋ずつ置いてね。"
+
+#: planet/planets/ochre/favours/favour_words.gd:20
+msgid "Four drivers need dark glasses. Pair the front lenses with the same number of notches."
+msgstr "運転手4人にサングラスを作ろう。手前のレンズを、切り込みの数が同じもの同士で組にしてね。"
+
+#: planet/planets/ochre/favours/favour_words.gd:21
+msgid "Give each nut one turn, then go round again. Always do opposite nuts in pairs. 1 and 3, 2 and 4."
+msgstr "ナットを一つずつ1回転させて、もう1周。1と3、2と4のように向かい合う順でね。"
+
+#: planet/planets/ochre/favours/favour_words.gd:22
+msgid "Press a mould in the sand. Add one shard, fire and cool. Use two shards next time, then three."
+msgstr "砂に型をつけ、ガラスのかけらを1個入れて、焼いて冷ます。次は2個、その次は3個だよ。"
+
+#: planet/planets/ochre/favours/favour_words.gd:23
+msgid "Tie the glass to the truck. Join every pair of pegs once. Pull the last peg again to undo."
+msgstr "板ガラスをトラックに固定しよう。全てのくいの組を1回ずつ結んでね。最後のくいをもう一度引くと戻せるよ。"
+
+#: planet/planets/ochre/favours/favour_words.gd:29
+msgid "Nine clean mugs. We saved you the one with the bent handle."
+msgstr "9個ともきれいだ。取っ手の曲がったのを君に取っておいたよ。"
+
+#: planet/planets/ochre/favours/favour_words.gd:30
+msgid "At last we can eat a sandwich without the crunch."
+msgstr "やっと砂がじゃりじゃりしないサンドイッチが食べられるよ。"
+
+#: planet/planets/ochre/favours/favour_words.gd:31
+msgid "We can see the road again. And that little lizard in the middle of it."
+msgstr "道がまた見えるよ。真ん中にいる小さなトカゲまでね。"
+
+#: planet/planets/ochre/favours/favour_words.gd:32
+msgid "The spare is ready. Now we just need a jack the size of a house."
+msgstr "予備タイヤは用意できた。あとは家ほど大きなジャッキがいるね。"
+
+#: planet/planets/ochre/favours/favour_words.gd:33
+msgid "Three glass buttons. My old coat will see another winter."
+msgstr "ガラスのボタンが三つ。古いコートで、もうひと冬過ごせそうだ。"
+
+#: planet/planets/ochre/favours/favour_words.gd:34
+msgid "The diner gets a window at last. Save me a seat beside it."
+msgstr "食堂にやっと窓がつくよ。窓際の席を取っておいてね。"
+
+#: planet/planets/ochre/favours/favour_words.gd:42
+msgid "fill the can"
+msgstr "水をくむ"
+
+#: planet/planets/ochre/favours/favour_words.gd:42
+msgid "fetch water from 1"
+msgstr "1番で水をくむ"
+
+#: planet/planets/ochre/favours/favour_words.gd:44
+msgid "rinses left in the can · %d"
+msgstr "残りの水であと%d個洗える"
+
+#: planet/planets/ochre/favours/favour_words.gd:45
+msgid "rinse a mug · %d left here"
+msgstr "マグカップを洗う・ここはあと%d個"
+
+#: planet/planets/ochre/favours/favour_words.gd:47
+msgid "set down a sandbag · %d here"
+msgstr "砂袋を置く・今は%d袋"
+
+#: planet/planets/ochre/favours/favour_words.gd:47
+msgid "lift a sandbag · %d here"
+msgstr "砂袋を取る・今は%d袋"
+
+#: planet/planets/ochre/favours/favour_words.gd:51
+msgid "put the lens back"
+msgstr "レンズを戻す"
+
+#: planet/planets/ochre/favours/favour_words.gd:53
+msgid "choose a lens · notches %d"
+msgstr "レンズを選ぶ・切り込み%d個"
+
+#: planet/planets/ochre/favours/favour_words.gd:54
+msgid "pair lenses · %d and %d"
+msgstr "レンズを組にする・%d個と%d個"
+
+#: planet/planets/ochre/favours/favour_words.gd:57
+msgid "opposite nut · %d"
+msgstr "向かいのナットは%d番"
+
+#: planet/planets/ochre/favours/favour_words.gd:59
+msgid "finish this round first"
+msgstr "まず今の周を終えよう"
+
+#: planet/planets/ochre/favours/favour_words.gd:60
+msgid "turn nut %d"
+msgstr "%d番のナットを回す"
+
+#: planet/planets/ochre/favours/favour_words.gd:60
+msgid "tighten nut %d"
+msgstr "%d番のナットを締める"
+
+#: planet/planets/ochre/favours/favour_words.gd:63
+msgid "press a sand mould"
+msgstr "砂に型をつける"
+
+#: planet/planets/ochre/favours/favour_words.gd:64
+msgid "add glass · %d/%d shards"
+msgstr "ガラスを入れる・%d/%d個"
+
+#: planet/planets/ochre/favours/favour_words.gd:65
+msgid "fire button %d"
+msgstr "%d番のボタンを焼く"
+
+#: planet/planets/ochre/favours/favour_words.gd:66
+msgid "cool button %d"
+msgstr "%d番のボタンを冷ます"
+
+#: planet/planets/ochre/favours/favour_words.gd:70
+msgid "undo the last tie"
+msgstr "最後の結び目をほどく"
+
+#: planet/planets/ochre/favours/favour_words.gd:70
+msgid "the rope starts here"
+msgstr "ロープの始まり"
+
+#: planet/planets/ochre/favours/favour_words.gd:72
+msgid "already tied · %d and %d"
+msgstr "%d番と%d番は結んである"
+
+#: planet/planets/ochre/favours/favour_words.gd:73
+msgid "tie %d to %d · %d/10"
+msgstr "%d番と%d番を結ぶ・%d/10"
+
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
+msgid "%d m %s"
+msgstr "%d m、%s"
+
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr "お礼のメモを読む"
+
+#: planet/planets/ochre/favours/favours.gd:256 planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr "仲間のメモを読む"
+
 #: planet/planets/ochre/marks/big_bench.gd:34
 msgid "P. NAIR"
 msgstr "P. NAIR"
@@ -3288,14 +3456,6 @@ msgstr "仲間からのメモだ。赤い三角旗を探してね。"
 #: planet/planets/rime/fun/favours.gd:102
 msgid "The crew at %s left a note on a red pennant."
 msgstr "%sの仲間が赤い三角旗にメモを残したよ。"
-
-#: planet/planets/rime/fun/favours.gd:256
-msgid "read the thank-you note"
-msgstr "お礼のメモを読む"
-
-#: planet/planets/rime/fun/favours.gd:258
-msgid "read the crew's note"
-msgstr "仲間のメモを読む"
 
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
@@ -6944,10 +7104,6 @@ msgstr "オレンジの旗のそばにメモ"
 #: planet/planets/verdance/favours/favours.gd:247
 msgid "read the repair note"
 msgstr "修理のメモを読む"
-
-#: planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
-msgid "%d m %s"
-msgstr "%d m、%s"
 
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"

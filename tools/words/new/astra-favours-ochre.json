@@ -1,0 +1,314 @@
+{
+ "The tea break": {
+  "de": "Teepause",
+  "es": "La hora del té",
+  "fr": "La pause thé",
+  "ja": "お茶の時間",
+  "pt_BR": "Hora do chá",
+  "zh_CN": "喝茶时间"
+ },
+ "A shelter from the sand": {
+  "de": "Schutz vor dem Sand",
+  "es": "Un refugio contra la arena",
+  "fr": "Un abri contre le sable",
+  "ja": "砂よけの屋根",
+  "pt_BR": "Um abrigo contra a areia",
+  "zh_CN": "挡沙棚"
+ },
+ "Glasses for two suns": {
+  "de": "Brillen für zwei Sonnen",
+  "es": "Gafas para dos soles",
+  "fr": "Des lunettes pour deux soleils",
+  "ja": "二つの太陽とサングラス",
+  "pt_BR": "Óculos para dois sóis",
+  "zh_CN": "两轮太阳下的墨镜"
+ },
+ "A spare for OH-7": {
+  "de": "Ein Ersatzrad für OH-7",
+  "es": "Una rueda de repuesto para OH-7",
+  "fr": "Une roue de secours pour OH-7",
+  "ja": "OH-7の予備タイヤ",
+  "pt_BR": "Um estepe para o OH-7",
+  "zh_CN": "OH-7 的备用轮胎"
+ },
+ "The smelter’s buttons": {
+  "de": "Die Knöpfe des Schmelzers",
+  "es": "Los botones del fundidor",
+  "fr": "Les boutons du fondeur",
+  "ja": "ガラス職人のボタン",
+  "pt_BR": "Os botões do fundidor",
+  "zh_CN": "熔炉工的纽扣"
+ },
+ "The last sheet of glass": {
+  "de": "Die letzte Glasscheibe",
+  "es": "La última lámina de vidrio",
+  "fr": "La dernière vitre",
+  "ja": "最後の板ガラス",
+  "pt_BR": "A última chapa de vidro",
+  "zh_CN": "最后一块玻璃"
+ },
+ "Sand in all nine mugs again. Fill the can at the spring. One can rinses three mugs.": {
+  "de": "Schon wieder Sand in allen neun Bechern. Füll die Kanne an der Quelle. Eine Kanne reicht für drei Becher.",
+  "es": "Otra vez hay arena en las nueve tazas. Llena la jarra en el manantial. Da para enjuagar tres tazas.",
+  "fr": "Encore du sable dans les neuf tasses. Remplis la cruche à la source. Une cruche suffit pour en rincer trois.",
+  "ja": "またマグカップ9個に砂が入ったよ。泉で水をくんでね。水差し1杯で3個洗えるよ。",
+  "pt_BR": "As nove canecas estão cheias de areia de novo. Encha a jarra na fonte. Uma jarra dá para enxaguar três canecas.",
+  "zh_CN": "九个杯子里又全是沙子了。去泉边打水吧，一壶水能洗三个杯子。"
+ },
+ "The wind took our lunch shelter. Put three sandbags on each foot, one bag at a time.": {
+  "de": "Der Wind hat unser Pausendach fortgerissen. Leg auf jeden Fuß drei Sandsäcke, einen nach dem anderen.",
+  "es": "El viento se llevó el toldo del comedor. Pon tres sacos de arena en cada pie, de uno en uno.",
+  "fr": "Le vent a emporté notre abri de pique-nique. Pose trois sacs de sable sur chaque pied, un à la fois.",
+  "ja": "昼休みの屋根が風で飛んだよ。砂袋を1袋ずつ運んで、脚に3袋ずつ置いてね。",
+  "pt_BR": "O vento levou a cobertura do refeitório. Ponha três sacos de areia em cada pé, um de cada vez.",
+  "zh_CN": "风把我们吃午饭的棚子吹跑了。每根柱子下压三个沙袋，一次搬一个。"
+ },
+ "Four drivers need dark glasses. Pair the front lenses with the same number of notches.": {
+  "de": "Vier Fahrer brauchen Sonnenbrillen. Paare die vorderen Gläser mit gleich vielen Kerben.",
+  "es": "Cuatro conductores necesitan gafas de sol. Empareja las lentes de delante que tengan el mismo número de muescas.",
+  "fr": "Il faut des lunettes de soleil pour quatre chauffeurs. Associe les verres de devant qui ont autant d’encoches.",
+  "ja": "運転手4人にサングラスを作ろう。手前のレンズを、切り込みの数が同じもの同士で組にしてね。",
+  "pt_BR": "Quatro motoristas precisam de óculos escuros. Forme pares com as lentes da frente que têm o mesmo número de entalhes.",
+  "zh_CN": "四位司机需要墨镜。把前排缺口数相同的镜片配成对。"
+ },
+ "Give each nut one turn, then go round again. Always do opposite nuts in pairs. 1 and 3, 2 and 4.": {
+  "de": "Dreh jede Mutter einmal, dann noch einmal rundherum. Immer zwei gegenüberliegende nacheinander, 1 und 3, 2 und 4.",
+  "es": "Gira cada tuerca una vuelta y repite la ronda. Hazlo por pares opuestos, 1 y 3, 2 y 4.",
+  "fr": "Fais faire un tour à chaque écrou, puis recommence. Serre toujours les écrous opposés par paires, 1 et 3, 2 et 4.",
+  "ja": "ナットを一つずつ1回転させて、もう1周。1と3、2と4のように向かい合う順でね。",
+  "pt_BR": "Dê uma volta em cada porca e repita a rodada. Aperte sempre os pares opostos, 1 e 3, 2 e 4.",
+  "zh_CN": "每颗螺母转一圈，再来一轮。每次拧对面的两颗，1 和 3 一对，2 和 4 一对。"
+ },
+ "Press a mould in the sand. Add one shard, fire and cool. Use two shards next time, then three.": {
+  "de": "Drück eine Form in den Sand. Leg einen Splitter hinein, brenne ihn und lass ihn abkühlen. Dann zwei, dann drei.",
+  "es": "Haz un molde en la arena. Añade un trozo de vidrio, hornéalo y enfríalo. Luego usa dos trozos y después tres.",
+  "fr": "Creuse un moule dans le sable. Mets un éclat de verre, cuis-le et laisse refroidir. Puis fais pareil avec deux éclats, puis trois.",
+  "ja": "砂に型をつけ、ガラスのかけらを1個入れて、焼いて冷ます。次は2個、その次は3個だよ。",
+  "pt_BR": "Faça um molde na areia. Ponha um caco de vidro, leve ao forno e deixe esfriar. Depois use dois cacos e, por fim, três.",
+  "zh_CN": "在沙里压出模子，放一块碎玻璃，烧好后冷却。下一颗用两块，再下一颗用三块。"
+ },
+ "Tie the glass to the truck. Join every pair of pegs once. Pull the last peg again to undo.": {
+  "de": "Sichere die Scheibe am Laster. Verbinde jedes Paar Haken einmal. Zieh zum Lösen noch mal am letzten Haken.",
+  "es": "Sujeta el vidrio al camión. Une cada par de clavijas una vez. Vuelve a tirar de la última para deshacer.",
+  "fr": "Fixe la vitre au camion. Relie chaque paire de chevilles une fois. Tire à nouveau sur la dernière pour défaire le lien.",
+  "ja": "板ガラスをトラックに固定しよう。全てのくいの組を1回ずつ結んでね。最後のくいをもう一度引くと戻せるよ。",
+  "pt_BR": "Prenda o vidro no caminhão. Una cada par de pinos uma vez. Puxe o último de novo para desfazer o laço.",
+  "zh_CN": "把玻璃绑在卡车上。每两个木桩之间连一次。再拉一下最后的木桩就能撤回上一步。"
+ },
+ "Nine clean mugs. We saved you the one with the bent handle.": {
+  "de": "Neun saubere Becher. Den mit dem verbogenen Henkel haben wir dir aufgehoben.",
+  "es": "Nueve tazas limpias. Te guardamos la del asa torcida.",
+  "fr": "Neuf tasses propres. On t’a gardé celle qui a l’anse tordue.",
+  "ja": "9個ともきれいだ。取っ手の曲がったのを君に取っておいたよ。",
+  "pt_BR": "Nove canecas limpas. Guardamos a da alça torta para você.",
+  "zh_CN": "九个杯子都干净了。把手弯了的那个给你留着呢。"
+ },
+ "At last we can eat a sandwich without the crunch.": {
+  "de": "Endlich knirscht es beim Essen nicht mehr zwischen den Zähnen.",
+  "es": "Por fin podemos comer un bocadillo sin que nos cruja la arena entre los dientes.",
+  "fr": "Enfin un sandwich qui ne craque plus sous la dent.",
+  "ja": "やっと砂がじゃりじゃりしないサンドイッチが食べられるよ。",
+  "pt_BR": "Finalmente dá para comer um sanduíche sem sentir a areia nos dentes.",
+  "zh_CN": "终于能吃上不带沙子的三明治了。"
+ },
+ "We can see the road again. And that little lizard in the middle of it.": {
+  "de": "Wir sehen die Straße wieder. Und die kleine Eidechse mittendrin.",
+  "es": "Volvemos a ver la carretera. Y a esa lagartija que hay en medio.",
+  "fr": "On revoit la route. Et le petit lézard en plein milieu.",
+  "ja": "道がまた見えるよ。真ん中にいる小さなトカゲまでね。",
+  "pt_BR": "Já dá para ver a estrada. E a lagartixa bem no meio dela.",
+  "zh_CN": "又能看清路了。连路中间那只小蜥蜴都看得见。"
+ },
+ "The spare is ready. Now we just need a jack the size of a house.": {
+  "de": "Das Ersatzrad ist fertig. Jetzt fehlt nur ein Wagenheber so groß wie ein Haus.",
+  "es": "Ya tenemos la rueda de repuesto. Ahora falta un gato del tamaño de una casa.",
+  "fr": "La roue de secours est prête. Il ne manque plus qu’un cric grand comme une maison.",
+  "ja": "予備タイヤは用意できた。あとは家ほど大きなジャッキがいるね。",
+  "pt_BR": "O estepe está pronto. Agora só falta um macaco do tamanho de uma casa.",
+  "zh_CN": "备胎准备好了。现在就差一个房子那么大的千斤顶。"
+ },
+ "Three glass buttons. My old coat will see another winter.": {
+  "de": "Drei Glasknöpfe. Mein alter Mantel hält noch einen Winter.",
+  "es": "Tres botones de vidrio. Mi viejo abrigo aguantará otro invierno.",
+  "fr": "Trois boutons de verre. Mon vieux manteau tiendra un hiver de plus.",
+  "ja": "ガラスのボタンが三つ。古いコートで、もうひと冬過ごせそうだ。",
+  "pt_BR": "Três botões de vidro. Meu velho casaco vai durar mais um inverno.",
+  "zh_CN": "三颗玻璃纽扣。我的旧外套又能陪我过一个冬天了。"
+ },
+ "The diner gets a window at last. Save me a seat beside it.": {
+  "de": "Endlich bekommt der Imbiss ein Fenster. Halt mir einen Platz daneben frei.",
+  "es": "Por fin habrá una ventana en la cafetería. Guárdame un sitio al lado.",
+  "fr": "Le resto aura enfin sa fenêtre. Garde-moi une place à côté.",
+  "ja": "食堂にやっと窓がつくよ。窓際の席を取っておいてね。",
+  "pt_BR": "A lanchonete enfim vai ter uma janela. Guarde um lugar para mim ao lado dela.",
+  "zh_CN": "小餐馆终于要有窗户了。给我留个靠窗的座位吧。"
+ },
+ "fill the can": {
+  "de": "Kanne füllen",
+  "es": "llenar la jarra",
+  "fr": "remplir la cruche",
+  "ja": "水をくむ",
+  "pt_BR": "encher a jarra",
+  "zh_CN": "打满一壶水"
+ },
+ "fetch water from 1": {
+  "de": "Wasser bei 1 holen",
+  "es": "traer agua del 1",
+  "fr": "chercher de l’eau au 1",
+  "ja": "1番で水をくむ",
+  "pt_BR": "buscar água no 1",
+  "zh_CN": "去 1 号处打水"
+ },
+ "rinses left in the can · %d": {
+  "de": "Spülgänge übrig · %d",
+  "es": "enjuagues que quedan · %d",
+  "fr": "rinçages restants · %d",
+  "ja": "残りの水であと%d個洗える",
+  "pt_BR": "enxágues restantes · %d",
+  "zh_CN": "壶里的水还能洗 %d 个"
+ },
+ "rinse a mug · %d left here": {
+  "de": "Becher spülen · noch %d hier",
+  "es": "enjuagar una taza · aquí quedan %d",
+  "fr": "rincer une tasse · reste ici %d",
+  "ja": "マグカップを洗う・ここはあと%d個",
+  "pt_BR": "enxaguar uma caneca · restam %d aqui",
+  "zh_CN": "洗杯子·这里还剩 %d 个"
+ },
+ "set down a sandbag · %d here": {
+  "de": "Sandsack ablegen · %d hier",
+  "es": "dejar un saco · aquí hay %d",
+  "fr": "poser un sac de sable · %d ici",
+  "ja": "砂袋を置く・今は%d袋",
+  "pt_BR": "deixar um saco de areia · %d aqui",
+  "zh_CN": "放下沙袋·这里有 %d 个"
+ },
+ "lift a sandbag · %d here": {
+  "de": "Sandsack nehmen · %d hier",
+  "es": "tomar un saco · aquí hay %d",
+  "fr": "prendre un sac de sable · %d ici",
+  "ja": "砂袋を取る・今は%d袋",
+  "pt_BR": "pegar um saco de areia · %d aqui",
+  "zh_CN": "拿起沙袋·这里有 %d 个"
+ },
+ "put the lens back": {
+  "de": "Glas zurücklegen",
+  "es": "devolver la lente",
+  "fr": "reposer le verre",
+  "ja": "レンズを戻す",
+  "pt_BR": "devolver a lente",
+  "zh_CN": "放回镜片"
+ },
+ "choose a lens · notches %d": {
+  "de": "Glas wählen · Kerben %d",
+  "es": "elegir lente · muescas %d",
+  "fr": "choisir un verre · encoches %d",
+  "ja": "レンズを選ぶ・切り込み%d個",
+  "pt_BR": "escolher lente · entalhes %d",
+  "zh_CN": "选择镜片·%d 个缺口"
+ },
+ "pair lenses · %d and %d": {
+  "de": "Gläser paaren · %d und %d",
+  "es": "emparejar lentes · %d y %d",
+  "fr": "associer les verres · %d et %d",
+  "ja": "レンズを組にする・%d個と%d個",
+  "pt_BR": "juntar lentes · %d e %d",
+  "zh_CN": "配对镜片·%d 和 %d"
+ },
+ "opposite nut · %d": {
+  "de": "Mutter gegenüber · %d",
+  "es": "tuerca opuesta · %d",
+  "fr": "écrou opposé · %d",
+  "ja": "向かいのナットは%d番",
+  "pt_BR": "porca oposta · %d",
+  "zh_CN": "对面的螺母是 %d 号"
+ },
+ "finish this round first": {
+  "de": "erst die Runde beenden",
+  "es": "termina la ronda primero",
+  "fr": "finis d’abord ce tour",
+  "ja": "まず今の周を終えよう",
+  "pt_BR": "termine a rodada primeiro",
+  "zh_CN": "先完成这一轮"
+ },
+ "turn nut %d": {
+  "de": "Mutter %d drehen",
+  "es": "girar la tuerca %d",
+  "fr": "tourner l’écrou %d",
+  "ja": "%d番のナットを回す",
+  "pt_BR": "girar a porca %d",
+  "zh_CN": "转动 %d 号螺母"
+ },
+ "tighten nut %d": {
+  "de": "Mutter %d festziehen",
+  "es": "apretar la tuerca %d",
+  "fr": "serrer l’écrou %d",
+  "ja": "%d番のナットを締める",
+  "pt_BR": "apertar a porca %d",
+  "zh_CN": "拧紧 %d 号螺母"
+ },
+ "press a sand mould": {
+  "de": "Sandform drücken",
+  "es": "hacer un molde de arena",
+  "fr": "former un moule de sable",
+  "ja": "砂に型をつける",
+  "pt_BR": "fazer um molde de areia",
+  "zh_CN": "压出沙模"
+ },
+ "add glass · %d/%d shards": {
+  "de": "Glas zugeben · %d/%d Splitter",
+  "es": "añadir vidrio · %d/%d trozos",
+  "fr": "ajouter du verre · %d/%d éclats",
+  "ja": "ガラスを入れる・%d/%d個",
+  "pt_BR": "adicionar vidro · %d/%d cacos",
+  "zh_CN": "放入碎玻璃·%d/%d 块"
+ },
+ "fire button %d": {
+  "de": "Knopf %d brennen",
+  "es": "hornear el botón %d",
+  "fr": "cuire le bouton %d",
+  "ja": "%d番のボタンを焼く",
+  "pt_BR": "assar o botão %d",
+  "zh_CN": "烧制第 %d 颗纽扣"
+ },
+ "cool button %d": {
+  "de": "Knopf %d abkühlen",
+  "es": "enfriar el botón %d",
+  "fr": "refroidir le bouton %d",
+  "ja": "%d番のボタンを冷ます",
+  "pt_BR": "esfriar o botão %d",
+  "zh_CN": "冷却第 %d 颗纽扣"
+ },
+ "undo the last tie": {
+  "de": "letzte Bindung lösen",
+  "es": "deshacer la última atadura",
+  "fr": "défaire le dernier lien",
+  "ja": "最後の結び目をほどく",
+  "pt_BR": "desfazer o último laço",
+  "zh_CN": "解开上一个结"
+ },
+ "the rope starts here": {
+  "de": "hier beginnt das Seil",
+  "es": "aquí empieza la cuerda",
+  "fr": "la corde commence ici",
+  "ja": "ロープの始まり",
+  "pt_BR": "a corda começa aqui",
+  "zh_CN": "绳子从这里开始"
+ },
+ "already tied · %d and %d": {
+  "de": "schon verbunden · %d und %d",
+  "es": "ya unidas · %d y %d",
+  "fr": "déjà reliées · %d et %d",
+  "ja": "%d番と%d番は結んである",
+  "pt_BR": "já unidos · %d e %d",
+  "zh_CN": "%d 和 %d 已经连好"
+ },
+ "tie %d to %d · %d/10": {
+  "de": "%d mit %d verbinden · %d/10",
+  "es": "unir %d con %d · %d/10",
+  "fr": "relier %d à %d · %d/10",
+  "ja": "%d番と%d番を結ぶ・%d/10",
+  "pt_BR": "unir %d a %d · %d/10",
+  "zh_CN": "连接 %d 和 %d·%d/10"
+ }
+}

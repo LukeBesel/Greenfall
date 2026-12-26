@@ -2530,6 +2530,174 @@ msgstr "%s   lavar a poeira"
 msgid "%s   open the tap"
 msgstr "%s   abrir a torneira"
 
+#: planet/planets/ochre/favours/favour_words.gd:7
+msgid "The tea break"
+msgstr "Hora do chá"
+
+#: planet/planets/ochre/favours/favour_words.gd:8
+msgid "A shelter from the sand"
+msgstr "Um abrigo contra a areia"
+
+#: planet/planets/ochre/favours/favour_words.gd:9
+msgid "Glasses for two suns"
+msgstr "Óculos para dois sóis"
+
+#: planet/planets/ochre/favours/favour_words.gd:10
+msgid "A spare for OH-7"
+msgstr "Um estepe para o OH-7"
+
+#: planet/planets/ochre/favours/favour_words.gd:11
+msgid "The smelter’s buttons"
+msgstr "Os botões do fundidor"
+
+#: planet/planets/ochre/favours/favour_words.gd:12
+msgid "The last sheet of glass"
+msgstr "A última chapa de vidro"
+
+#: planet/planets/ochre/favours/favour_words.gd:18
+msgid "Sand in all nine mugs again. Fill the can at the spring. One can rinses three mugs."
+msgstr "As nove canecas estão cheias de areia de novo. Encha a jarra na fonte. Uma jarra dá para enxaguar três canecas."
+
+#: planet/planets/ochre/favours/favour_words.gd:19
+msgid "The wind took our lunch shelter. Put three sandbags on each foot, one bag at a time."
+msgstr "O vento levou a cobertura do refeitório. Ponha três sacos de areia em cada pé, um de cada vez."
+
+#: planet/planets/ochre/favours/favour_words.gd:20
+msgid "Four drivers need dark glasses. Pair the front lenses with the same number of notches."
+msgstr "Quatro motoristas precisam de óculos escuros. Forme pares com as lentes da frente que têm o mesmo número de entalhes."
+
+#: planet/planets/ochre/favours/favour_words.gd:21
+msgid "Give each nut one turn, then go round again. Always do opposite nuts in pairs. 1 and 3, 2 and 4."
+msgstr "Dê uma volta em cada porca e repita a rodada. Aperte sempre os pares opostos, 1 e 3, 2 e 4."
+
+#: planet/planets/ochre/favours/favour_words.gd:22
+msgid "Press a mould in the sand. Add one shard, fire and cool. Use two shards next time, then three."
+msgstr "Faça um molde na areia. Ponha um caco de vidro, leve ao forno e deixe esfriar. Depois use dois cacos e, por fim, três."
+
+#: planet/planets/ochre/favours/favour_words.gd:23
+msgid "Tie the glass to the truck. Join every pair of pegs once. Pull the last peg again to undo."
+msgstr "Prenda o vidro no caminhão. Una cada par de pinos uma vez. Puxe o último de novo para desfazer o laço."
+
+#: planet/planets/ochre/favours/favour_words.gd:29
+msgid "Nine clean mugs. We saved you the one with the bent handle."
+msgstr "Nove canecas limpas. Guardamos a da alça torta para você."
+
+#: planet/planets/ochre/favours/favour_words.gd:30
+msgid "At last we can eat a sandwich without the crunch."
+msgstr "Finalmente dá para comer um sanduíche sem sentir a areia nos dentes."
+
+#: planet/planets/ochre/favours/favour_words.gd:31
+msgid "We can see the road again. And that little lizard in the middle of it."
+msgstr "Já dá para ver a estrada. E a lagartixa bem no meio dela."
+
+#: planet/planets/ochre/favours/favour_words.gd:32
+msgid "The spare is ready. Now we just need a jack the size of a house."
+msgstr "O estepe está pronto. Agora só falta um macaco do tamanho de uma casa."
+
+#: planet/planets/ochre/favours/favour_words.gd:33
+msgid "Three glass buttons. My old coat will see another winter."
+msgstr "Três botões de vidro. Meu velho casaco vai durar mais um inverno."
+
+#: planet/planets/ochre/favours/favour_words.gd:34
+msgid "The diner gets a window at last. Save me a seat beside it."
+msgstr "A lanchonete enfim vai ter uma janela. Guarde um lugar para mim ao lado dela."
+
+#: planet/planets/ochre/favours/favour_words.gd:42
+msgid "fill the can"
+msgstr "encher a jarra"
+
+#: planet/planets/ochre/favours/favour_words.gd:42
+msgid "fetch water from 1"
+msgstr "buscar água no 1"
+
+#: planet/planets/ochre/favours/favour_words.gd:44
+msgid "rinses left in the can · %d"
+msgstr "enxágues restantes · %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:45
+msgid "rinse a mug · %d left here"
+msgstr "enxaguar uma caneca · restam %d aqui"
+
+#: planet/planets/ochre/favours/favour_words.gd:47
+msgid "set down a sandbag · %d here"
+msgstr "deixar um saco de areia · %d aqui"
+
+#: planet/planets/ochre/favours/favour_words.gd:47
+msgid "lift a sandbag · %d here"
+msgstr "pegar um saco de areia · %d aqui"
+
+#: planet/planets/ochre/favours/favour_words.gd:51
+msgid "put the lens back"
+msgstr "devolver a lente"
+
+#: planet/planets/ochre/favours/favour_words.gd:53
+msgid "choose a lens · notches %d"
+msgstr "escolher lente · entalhes %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:54
+msgid "pair lenses · %d and %d"
+msgstr "juntar lentes · %d e %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:57
+msgid "opposite nut · %d"
+msgstr "porca oposta · %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:59
+msgid "finish this round first"
+msgstr "termine a rodada primeiro"
+
+#: planet/planets/ochre/favours/favour_words.gd:60
+msgid "turn nut %d"
+msgstr "girar a porca %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:60
+msgid "tighten nut %d"
+msgstr "apertar a porca %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:63
+msgid "press a sand mould"
+msgstr "fazer um molde de areia"
+
+#: planet/planets/ochre/favours/favour_words.gd:64
+msgid "add glass · %d/%d shards"
+msgstr "adicionar vidro · %d/%d cacos"
+
+#: planet/planets/ochre/favours/favour_words.gd:65
+msgid "fire button %d"
+msgstr "assar o botão %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:66
+msgid "cool button %d"
+msgstr "esfriar o botão %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:70
+msgid "undo the last tie"
+msgstr "desfazer o último laço"
+
+#: planet/planets/ochre/favours/favour_words.gd:70
+msgid "the rope starts here"
+msgstr "a corda começa aqui"
+
+#: planet/planets/ochre/favours/favour_words.gd:72
+msgid "already tied · %d and %d"
+msgstr "já unidos · %d e %d"
+
+#: planet/planets/ochre/favours/favour_words.gd:73
+msgid "tie %d to %d · %d/10"
+msgstr "unir %d a %d · %d/10"
+
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
+msgid "%d m %s"
+msgstr "%d m %s"
+
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr "ler o bilhete de agradecimento"
+
+#: planet/planets/ochre/favours/favours.gd:256 planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr "ler o bilhete da equipe"
+
 #: planet/planets/ochre/marks/big_bench.gd:34
 msgid "P. NAIR"
 msgstr "P. NAIR"
@@ -3288,14 +3456,6 @@ msgstr "Um bilhete da equipe. Procure a bandeira vermelha."
 #: planet/planets/rime/fun/favours.gd:102
 msgid "The crew at %s left a note on a red pennant."
 msgstr "A equipe de %s deixou um bilhete numa bandeira vermelha."
-
-#: planet/planets/rime/fun/favours.gd:256
-msgid "read the thank-you note"
-msgstr "ler o bilhete de agradecimento"
-
-#: planet/planets/rime/fun/favours.gd:258
-msgid "read the crew's note"
-msgstr "ler o bilhete da equipe"
 
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
@@ -6944,10 +7104,6 @@ msgstr "Um bilhete junto à bandeira laranja"
 #: planet/planets/verdance/favours/favours.gd:247
 msgid "read the repair note"
 msgstr "ler o bilhete do conserto"
-
-#: planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
-msgid "%d m %s"
-msgstr "%d m %s"
 
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
