@@ -30724,8 +30724,8 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "イラクサがきれいな地面にひとりでに生える。チクチクするけれど、土は喜ぶ。"
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
-msgstr "VerdanceとTidewellのきれいな地面に野生のミントが芽を出すようになる。"
+msgid "Wild mint can sprout on clean ground where the weather is mild."
+msgstr "気候が穏やかな場所では、きれいな地面に野生のミントが芽を出すようになる。"
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
@@ -30740,8 +30740,8 @@ msgid "Hedgerows"
 msgstr "生け垣"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
-msgstr "小さな生け垣が育つようになる。生け垣が育たないRimeでも、きれいな地面が早く緑になる。"
+msgid "Little hedges take root. Clean ground greens faster, even where it's too cold for hedges."
+msgstr "小さな生け垣が育つようになる。寒すぎて生け垣が育たない場所でも、きれいな地面が早く緑になる。"
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -49322,6 +49322,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+#~ msgstr "VerdanceとTidewellのきれいな地面に野生のミントが芽を出すようになる。"
+
+#~ msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+#~ msgstr "小さな生け垣が育つようになる。生け垣が育たないRimeでも、きれいな地面が早く緑になる。"
 
 #~ msgid "take the jar of %s"
 #~ msgstr "%sのびんを取る"

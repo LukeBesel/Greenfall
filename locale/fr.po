@@ -30758,8 +30758,8 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "Les orties poussent toutes seules sur le sol propre. Elles piquent, mais la terre les aime bien."
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
-msgstr "Sur Verdance et Tidewell, la menthe sauvage peut pousser sur un sol propre."
+msgid "Wild mint can sprout on clean ground where the weather is mild."
+msgstr "Là où le climat est doux, la menthe sauvage peut pousser sur un sol propre."
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
@@ -30774,8 +30774,8 @@ msgid "Hedgerows"
 msgstr "Haies"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
-msgstr "Des haies prennent racine. Le sol propre verdit plus vite, même sur Rime où les haies ne poussent pas."
+msgid "Little hedges take root. Clean ground greens faster, even where it's too cold for hedges."
+msgstr "Des haies prennent racine. Le sol propre verdit plus vite, même là où il fait trop froid pour les haies."
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -49356,6 +49356,12 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+#~ msgstr "Sur Verdance et Tidewell, la menthe sauvage peut pousser sur un sol propre."
+
+#~ msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+#~ msgstr "Des haies prennent racine. Le sol propre verdit plus vite, même sur Rime où les haies ne poussent pas."
 
 #~ msgid "take the jar of %s"
 #~ msgstr "prendre le bocal de %s"

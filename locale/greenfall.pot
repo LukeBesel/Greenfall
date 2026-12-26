@@ -30040,7 +30040,7 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr ""
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+msgid "Wild mint can sprout on clean ground where the weather is mild."
 msgstr ""
 
 #: data/research.json:nodes[pollinator_survey].name
@@ -30056,7 +30056,7 @@ msgid "Hedgerows"
 msgstr ""
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+msgid "Little hedges take root. Clean ground greens faster, even where it's too cold for hedges."
 msgstr ""
 
 #: data/research.json:nodes[evergreens].name

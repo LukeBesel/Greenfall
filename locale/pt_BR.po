@@ -30758,8 +30758,8 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "As urtigas brotam sozinhas no chão limpo. Elas pinicam, mas o solo gosta delas."
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
-msgstr "Em Verdance e Tidewell, a hortelã silvestre pode brotar em solo limpo."
+msgid "Wild mint can sprout on clean ground where the weather is mild."
+msgstr "Onde o clima é ameno, a hortelã silvestre pode brotar em solo limpo."
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
@@ -30774,8 +30774,8 @@ msgid "Hedgerows"
 msgstr "Cercas vivas"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
-msgstr "Surgem pequenas cercas vivas. O solo limpo fica verde mais rápido até em Rime, onde elas não crescem."
+msgid "Little hedges take root. Clean ground greens faster, even where it's too cold for hedges."
+msgstr "Surgem pequenas cercas vivas. O solo limpo fica verde mais rápido, até onde é frio demais para elas."
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -49356,6 +49356,12 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+#~ msgstr "Em Verdance e Tidewell, a hortelã silvestre pode brotar em solo limpo."
+
+#~ msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+#~ msgstr "Surgem pequenas cercas vivas. O solo limpo fica verde mais rápido até em Rime, onde elas não crescem."
 
 #~ msgid "take the jar of %s"
 #~ msgstr "pegar o pote de %s"

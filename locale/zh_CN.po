@@ -30724,8 +30724,8 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "荨麻会在干净的土地上自己长出来。它们扎人，但土壤喜欢它们。"
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
-msgstr "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
+msgid "Wild mint can sprout on clean ground where the weather is mild."
+msgstr "在气候温和的地方，干净的地面上能长出野薄荷。"
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
@@ -30740,8 +30740,8 @@ msgid "Hedgerows"
 msgstr "树篱"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
-msgstr "小树篱开始生根。干净的土地会更快变绿，就连长不出树篱的 Rime 也一样。"
+msgid "Little hedges take root. Clean ground greens faster, even where it's too cold for hedges."
+msgstr "小树篱开始生根。干净的土地会更快变绿，就连冷得长不出树篱的地方也一样。"
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -49322,6 +49322,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+#~ msgstr "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
+
+#~ msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+#~ msgstr "小树篱开始生根。干净的土地会更快变绿，就连长不出树篱的 Rime 也一样。"
 
 #~ msgid "take the jar of %s"
 #~ msgstr "拿起一罐%s"

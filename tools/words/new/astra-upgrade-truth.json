@@ -87,14 +87,6 @@
     "pt_BR": "Construa um Seedling para plantar em solo limpo. Os Scoopies também recolhem lixo mais rápido.",
     "zh_CN": "可以制造 Seedling 在干净的地面上种植。Scoopie 收垃圾的速度也会提高。"
   },
-  "Wild mint can sprout on clean ground on Verdance and Tidewell.": {
-    "de": "Auf Verdance und Tidewell kann wilde Minze auf sauberem Boden sprießen.",
-    "es": "En Verdance y Tidewell puede brotar menta silvestre en el suelo limpio.",
-    "fr": "Sur Verdance et Tidewell, la menthe sauvage peut pousser sur un sol propre.",
-    "ja": "VerdanceとTidewellのきれいな地面に野生のミントが芽を出すようになる。",
-    "pt_BR": "Em Verdance e Tidewell, a hortelã silvestre pode brotar em solo limpo.",
-    "zh_CN": "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
-  },
   "Clean ground greens much faster and field notes pay more.": {
     "de": "Sauberer Boden wird viel schneller grün und Feldnotizen bringen mehr ein.",
     "es": "El suelo limpio reverdece mucho antes y las notas de campo valen más.",
@@ -102,14 +94,6 @@
     "ja": "きれいな地面がぐんと早く緑になり、調査メモの報酬も増える。",
     "pt_BR": "O solo limpo fica verde bem mais rápido e as anotações de campo rendem mais.",
     "zh_CN": "干净的土地会更快变绿，野外笔记也更值钱。"
-  },
-  "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow.": {
-    "de": "Kleine Hecken wachsen an. Sauberer Boden wird schneller grün, selbst auf Rime, wo keine Hecken wachsen.",
-    "es": "Brotan pequeños setos. El suelo limpio reverdece antes incluso en Rime, donde no crecen setos.",
-    "fr": "Des haies prennent racine. Le sol propre verdit plus vite, même sur Rime où les haies ne poussent pas.",
-    "ja": "小さな生け垣が育つようになる。生け垣が育たないRimeでも、きれいな地面が早く緑になる。",
-    "pt_BR": "Surgem pequenas cercas vivas. O solo limpo fica verde mais rápido até em Rime, onde elas não crescem.",
-    "zh_CN": "小树篱开始生根。干净的土地会更快变绿，就连长不出树篱的 Rime 也一样。"
   },
   "Lake water clears a little. Plants grow faster, even far from shore.": {
     "de": "Das Seewasser wird etwas klarer. Pflanzen wachsen auch weit vom Ufer schneller.",
@@ -166,5 +150,21 @@
     "ja": "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりでベールを燃やそう。",
     "pt_BR": "Comprima o lixo em fardos. Aperte quando a marca aparecer para ganhar um bônus. A balança ao lado da lixeira queima os fardos.",
     "zh_CN": "把垃圾压成捆包。出现对勾时按下可得奖励。垃圾桶旁的磅秤会烧掉捆包。"
+  },
+  "Wild mint can sprout on clean ground where the weather is mild.": {
+    "de": "Wo das Wetter mild ist, kann wilde Minze auf sauberem Boden sprießen.",
+    "es": "Donde el clima es suave, puede brotar menta silvestre en el suelo limpio.",
+    "fr": "Là où le climat est doux, la menthe sauvage peut pousser sur un sol propre.",
+    "ja": "気候が穏やかな場所では、きれいな地面に野生のミントが芽を出すようになる。",
+    "pt_BR": "Onde o clima é ameno, a hortelã silvestre pode brotar em solo limpo.",
+    "zh_CN": "在气候温和的地方，干净的地面上能长出野薄荷。"
+  },
+  "Little hedges take root. Clean ground greens faster, even where it's too cold for hedges.": {
+    "de": "Kleine Hecken wachsen an. Sauberer Boden wird schneller grün, selbst wo es für Hecken zu kalt ist.",
+    "es": "Brotan pequeños setos. El suelo limpio reverdece antes, incluso donde hace demasiado frío para los setos.",
+    "fr": "Des haies prennent racine. Le sol propre verdit plus vite, même là où il fait trop froid pour les haies.",
+    "ja": "小さな生け垣が育つようになる。寒すぎて生け垣が育たない場所でも、きれいな地面が早く緑になる。",
+    "pt_BR": "Surgem pequenas cercas vivas. O solo limpo fica verde mais rápido, até onde é frio demais para elas.",
+    "zh_CN": "小树篱开始生根。干净的土地会更快变绿，就连冷得长不出树篱的地方也一样。"
   }
 }
