@@ -181,6 +181,12 @@ func has_collision(chunk: int) -> bool:
 	return _chunks.has(chunk) and (_chunks[chunk] as Dictionary)["body"] != null
 
 
+## The collider of a piece of ground. Its place does not tell: the houses and fences between the
+## bases hang on one body at the planet's centre too.
+static func is_ground(body: Node) -> bool:
+	return body.get_parent() != null and body.get_parent().get_parent() is SphereStreamer
+
+
 ## The pilot needs ground detail here before the approach becomes visible.
 ## No active pad while taking off or after handing the ring back to Lumi.
 func landing_cells() -> PackedInt32Array:

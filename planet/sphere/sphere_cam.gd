@@ -570,7 +570,7 @@ func _update_camera(delta: float) -> void:
 	_since_look = minf(_since_look + delta, 1000.0)
 	if chasing:
 		_look_pending = Vector2.ZERO  # no smoothed mouse motion left from boarding
-	if input_enabled and not chasing:
+	if input_enabled and not chasing and not InputGuard.behind():  # a controller goes on sending behind another window
 		var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down") if InputMap.has_action("look_left") else Vector2.ZERO
 		if look != Vector2.ZERO:
 			_looked()

@@ -352,7 +352,7 @@ func _process(_delta: float) -> void:
 		if not on and cam:
 			cam.recenter_command()
 	var ready_to_paint := on and input_enabled and cam.input_enabled
-	if ready_to_paint and InputMap.has_action("move_left"):
+	if ready_to_paint and not InputGuard.behind() and InputMap.has_action("move_left"):  # a controller goes on sending behind another window
 		cam.pan_command(Input.get_vector("move_left", "move_right", "move_forward", "move_back"), _delta)
 	if not ready_to_paint or cam.camera == null:
 		_pointer_delta = Vector2.ZERO

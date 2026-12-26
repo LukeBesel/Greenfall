@@ -1925,53 +1925,88 @@ func place_top_cube() -> void:
 		c.squish(0.18))
 
 
-const DROP_M: float = 1.25
-const DROP_LEAST_M: float = 0.7  # nearer than this the bale would stand in him
-const DROP_LOOK_M: float = 1.4   # over a belt, a bale, a bench or a fence: those he sets it down on or over
-const DROP_LOOK_R: float = 0.25
+## Where a bale of this size goes when he puts it down: 1.25 m ahead or on the bale that lies there.
+## With a wall, a fence or a machine in the way it goes to the first free spot nearer to him or round
+## him (the flat world had JunkCube.free_spot for this); walled in all round, ahead after all, on top
+## of what stands there.
+func _put_down_spot(size: float) -> Vector3:
+	var front: Vector3 = _stand() + forward() * 1.25
+	var ahead: Vector3 = _on_top_of(front, size, 2.5)
+	if _from_above(front).get("collider") is JunkCube:
+		return ahead
+	# Steps of 0.4: twice as wide, none of them led along a gap between two houses he looked into askew.
+	for turn: float in [0.0, 0.4, -0.4, 0.8, -0.8, 1.2, -1.2, 1.6, -1.6, 2.0, -2.0, 2.4, -2.4, 2.8, -2.8, PI]:
+		for m: float in [1.25, 0.95]:
+			var dest: Vector3 = _on_top_of(_stand() + forward().rotated(up(), turn) * m, size)
+			if _bale_fits(dest, size):
+				return dest
+	return ahead
 
 
-## Where a bale goes down, from where he stands: DROP_M ahead, or nearer if a wall is there, or beside or
-## behind him when he stands right at it. It went through the wall and lay in the house, where he could
-## leave it and no robot could fetch it.
-func _drop_way(size: float) -> Vector3:
+## Where Lumi stands, or the sled under him: riding he is 0.55 m higher, and what he can reach over
+## must not grow with that.
+func _stand() -> Vector3:
+	return global_position - up() * sphere_motor.ride_height
+
+
+## The bale or the heap at `front`, up to 2.5 m over Lumi's feet.
+func _from_above(front: Vector3) -> Dictionary:
+	var u: Vector3 = sphere.up_at(front)
+	return get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+		front + u * 2.5, front - u, PhysLayers.CUBE | PhysLayers.MOUND))
+
+
+## The middle of a bale that rests on what lies at `front`: a bale, a heap, the ground, or a thing no
+## higher than `top_m` (a plate, a bench). Never a roof over it.
+func _on_top_of(front: Vector3, size: float, top_m: float = 1.0) -> Vector3:
+	var u: Vector3 = sphere.up_at(front)
+	var rest: float = size * 0.5 + 0.02
+	var above: Dictionary = _from_above(front)
+	if above.get("collider") is JunkCube:
+		var cp: Vector3 = (above["collider"] as JunkCube).global_position
+		return cp + u * (((above["position"] as Vector3) - cp).dot(u) + rest)
+	var low: Dictionary = get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(
+		front + u * top_m, front - u, PhysLayers.SOLID))
+	var h: float = (sphere.ground(u) - front).dot(u)
+	if not low.is_empty():
+		h = ((low["position"] as Vector3) - front).dot(u)
+	if not above.is_empty():
+		h = maxf(h, ((above["position"] as Vector3) - front).dot(u))
+	return front + u * (h + rest)
+
+
+## Whether Lumi can reach over to `dest` and a bale has room there.
+func _bale_fits(dest: Vector3, size: float) -> bool:
+	var u: Vector3 = up()
+	var spot: Vector3 = dest + u * size * 0.25  # the upper half: a slope or a kerb under it is no wall
+	var h: float = (spot - _stand()).dot(u)
+	var over: Vector3 = spot + u * maxf(0.0, 0.6 - h)
+	var from: Vector3 = _stand() + u * maxf(0.6, h)
+	var to: Vector3 = over + (over - from).normalized() * size * 0.475
+	var facing := Basis.looking_at(to - from, u)
+	return not _blocked(Vector3(size * 0.95, size * 0.5, from.distance_to(to)), Transform3D(facing, (from + to) * 0.5)) \
+		and not _blocked(Vector3(size * 0.95, size * 0.5, size * 0.95), Transform3D(facing, spot))
+
+
+## Something solid in this box. The ground is not meant, nor trash: bales rest on heaps.
+func _blocked(box: Vector3, at: Transform3D) -> bool:
 	var q := PhysicsShapeQueryParameters3D.new()
-	var ball := SphereShape3D.new()
-	ball.radius = DROP_LOOK_R
-	q.shape = ball
+	var shape := BoxShape3D.new()
+	shape.size = box
+	q.shape = shape
+	q.transform = at
 	q.collision_mask = PhysLayers.SOLID
-	q.exclude = [get_rid()]
-	q.transform = Transform3D(Basis.IDENTITY, global_position + up() * DROP_LOOK_M)
-	var most: float = DROP_M + size * 0.5 - DROP_LOOK_R
-	var best := forward() * DROP_LEAST_M
-	var room: float = 0.0
-	for way: Vector3 in [forward(), global_basis.x, -global_basis.x, -forward()]:
-		q.motion = way * most
-		var r: PackedFloat32Array = get_world_3d().direct_space_state.cast_motion(q)
-		var free: float = DROP_M if r.is_empty() or r[0] >= 1.0 else most * r[0] + DROP_LOOK_R - size * 0.5
-		if free >= DROP_LEAST_M:
-			return way * free
-		if free > room:
-			room = free
-			best = way * free
-	return best
+	for hit: Dictionary in get_world_3d().direct_space_state.intersect_shape(q, 16):
+		var co := hit["collider"] as CollisionObject3D
+		if co != null and (co.collision_layer & PhysLayers.MOUND) == 0 and not SphereStreamer.is_ground(co):
+			return true
+	return false
 
 
 ## [orbit] place_top_cube on a round planet: everything along the local up.
 func _place_cube_sphere(c: JunkCube) -> void:
-	var front: Vector3 = global_position + _drop_way(c.size)
-	var u: Vector3 = sphere.up_at(front)
-	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var q := PhysicsRayQueryParameters3D.create(front + u * 2.5, front - u * 1.0, 1 | 4 | PhysLayers.MOUND)
-	var hit: Dictionary = space.intersect_ray(q)
-	var base: Vector3 = sphere.ground(u)
-	if not hit.is_empty():
-		var hp: Vector3 = hit["position"]
-		base = front + u * (hp - front).dot(u)
-		if hit["collider"] is JunkCube:
-			var cp: Vector3 = (hit["collider"] as JunkCube).global_position
-			base = cp + u * (hp - cp).dot(u)
-	var dest: Vector3 = base + u * (c.size * 0.5 + 0.02)
+	var dest: Vector3 = _put_down_spot(c.size)
+	var u: Vector3 = sphere.up_at(dest)
 	var start: Vector3 = c.global_position
 	var rest_basis: Basis = global_basis.orthonormalized()
 	c.set_meta(DROP_POSE, Transform3D(rest_basis, dest))

@@ -622,6 +622,8 @@ func _letters_axis(minus: String, plus: String) -> float:
 
 
 func _poll_input(delta: float) -> void:
+	if InputGuard.behind():
+		return  # a controller goes on sending behind another window
 	var free: bool = int(values["cam_mode"]) == 1
 	var on_pad: bool = Settings.last_input_pad
 	var panel_off: bool = _panel == null or _panel.collapsed or _ui_hidden

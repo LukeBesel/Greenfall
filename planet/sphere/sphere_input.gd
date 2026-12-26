@@ -158,23 +158,38 @@ func _forward_key_down() -> bool:
 func _update_sprint(delta: float) -> void:
 	var down: bool = enabled and not keys_withheld() and (_forward_key_down() if sprint_key.is_null() else bool(sprint_key.call()))
 	_fwd_since += delta
+	# On a slow computer a whole tap, or the gap between the two presses, can begin and end between
+	# two ticks. The key then reads as it did before; only the press itself is reported.
+	if down == _fwd_down and _fresh() and InputMap.has_action("move_forward") and Input.is_action_just_pressed("move_forward"):
+		if down:
+			_fwd_let_go()
+		else:
+			_fwd_pressed()
 	if down and not _fwd_down:
-		var c: Dictionary = InputFeel.cfg()
-		_sprint = _fwd_tapped and _fwd_since <= float(c.get("sprint_tap_s", 0.3))
-		if _sprint and not Settings.hold_to_boost:
-			_set_boost(true)  # the same toggle as the boost button's
-		_fwd_since = 0.0
-		_fwd_held = 0.0
-		_fwd_tapped = false
+		_fwd_pressed()
 	elif down:
 		_fwd_held += delta
 	elif _fwd_down:
-		_fwd_tapped = not _sprint and _fwd_held <= float(InputFeel.cfg().get("sprint_first_tap_s", 0.22))
-		_sprint = false
-	_fwd_down = down
+		_fwd_let_go()
 	if not enabled:
 		_sprint = false
 		_fwd_tapped = false
+
+
+func _fwd_pressed() -> void:
+	_sprint = _fwd_tapped and _fwd_since <= float(InputFeel.cfg().get("sprint_tap_s", 0.3))
+	if _sprint and not Settings.hold_to_boost:
+		_set_boost(true)  # the same toggle as the boost button's
+	_fwd_since = 0.0
+	_fwd_held = 0.0
+	_fwd_tapped = false
+	_fwd_down = true
+
+
+func _fwd_let_go() -> void:
+	_fwd_tapped = not _sprint and _fwd_held <= float(InputFeel.cfg().get("sprint_first_tap_s", 0.22))
+	_sprint = false
+	_fwd_down = false
 
 
 ## Tests: stands in for the forward key (a Callable that returns whether it is down).

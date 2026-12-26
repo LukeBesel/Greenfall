@@ -21,6 +21,8 @@ var claimed: bool = false:  # being sucked into a depot
 	set(v):
 		claimed = v
 		_stir()
+		if v:
+			_wake_touching()
 ## [orbit] Radius of the round planet the cubes live on (0 = a flat district). Gravity there is
 ## radial (a point-gravity Area3D set up by the planet scene).
 static var planet_radius: float = 0.0
@@ -448,11 +450,29 @@ func set_carried(on: bool) -> void:
 	freeze = on
 	freeze_mode = RigidBody3D.FREEZE_MODE_KINEMATIC
 	_shape.disabled = on
-	if not on:
+	if on:
+		_wake_touching()
+	else:
 		sleeping = false
 		_unstick_frames = 2  # [world2] put down inside a slab or a heap: lift it out
 	if odd:
 		odd.handled(on)
+
+
+## This bale is being taken away: the ones asleep on it wake and fall. The physics engine leaves them
+## hanging in the air, and E takes the lowest bale of a stack first. Only those that lie higher: the
+## ones beside it, in a big heap of bales, have nothing to fall from.
+func _wake_touching() -> void:
+	if not is_inside_tree():
+		return
+	var up: Vector3 = global_position.normalized() if planet_radius > 0.0 else Vector3.UP
+	for n: Node in get_tree().get_nodes_in_group("junk_cube"):
+		var c := n as JunkCube
+		if c != null and c != self and c.sleeping and not c.freeze \
+				and c.global_position.distance_to(global_position) < size + c.size \
+				and (c.global_position - global_position).dot(up) > size * 0.25:
+			c.sleeping = false
+			c._stir()
 
 
 func to_dict() -> Dictionary:

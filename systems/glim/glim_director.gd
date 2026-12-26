@@ -535,7 +535,7 @@ func _process(delta: float) -> void:
 func _input_poll(_delta: float) -> void:
 	if _hold == -1.0 and not Input.is_action_pressed("glim_scan"):
 		return  # nearly every frame: no key, nothing to look up
-	if world.get("bot") != null or _blocked() or _picture_up():
+	if world.get("bot") != null or InputGuard.behind() or _blocked() or _picture_up():
 		# A press that is still down when a menu shuts is spent: it must not scan on its release.
 		_hold = -2.0 if Input.is_action_pressed("glim_scan") else -1.0
 		return

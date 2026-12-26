@@ -64,6 +64,7 @@ func _ready() -> void:
 	if DevHooks.has("menu-long-save"):  # [v8ui] the longest Continue line (ui audit, title shots)
 		_save = long_save()
 	Tunes.setup_title(_save)  # [tunes] a random song (the synth score if there are no files)
+	InputGuard.install()  # behind another window a controller presses nothing here either
 	building = true
 	process_mode = Node.PROCESS_MODE_DISABLED  # nothing to move or press yet
 	await ShaderPreheat.title()
