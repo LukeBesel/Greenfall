@@ -55,7 +55,8 @@ var coyote_s: float = 0.0
 var jump_buffer_s: float = 0.0
 var jump_hold: bool = true
 ## Gliding (the yard game Beetle Bop unlocks it): a second press in the air, held, lets him sink at this speed
-## (m/s; 0 = he can't). It never lifts him, so it opens no place a hop does not reach.
+## (m/s; 0 = he can't). Just before he lands the press is for the next hop, as without it.
+## It never lifts him, so it opens no place a hop does not reach.
 var glide_sink: float = 0.0
 var gliding: bool = false
 ## [v11jump] False = no hop starts (the caller's rules: pressing a bale, a film, the sled).
@@ -344,7 +345,9 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 	if not can_jump:
 		_buffer = 0.0
 	if jump and glide_sink > 0.0 and can_jump and not grounded and _coyote <= 0.0:
-		gliding = true
+		gliding = not _lands_soon(altitude - ride)
+		if gliding:
+			_buffer = 0.0  # this press was for the glide
 	gliding = gliding and jump_hold and can_jump and not grounded and glide_sink > 0.0
 	if grounded:
 		_coyote = coyote_s
@@ -391,7 +394,6 @@ func _step(body: CharacterBody3D, wish: Vector3, delta: float, boost: bool, jump
 			g_air = gravity_down
 		vv -= g_air * delta
 		if gliding:
-			_buffer = 0.0  # this press was for the glide
 			vv = maxf(vv, -glide_sink)
 		if altitude <= ride + 0.02 and vv <= 0.0 and _jump_lock <= 0.0:
 			grounded = true
@@ -568,6 +570,12 @@ func _onto_junk(body: CharacterBody3D, col: KinematicCollision3D, u: Vector3, n_
 	_climb = maxf(_climb, top + _under + 0.03)
 	_climb_t = 0.35
 	return true
+
+
+## Does he come down `high` metres before a press now is forgotten (jump_buffer_s)?
+func _lands_soon(high: float) -> bool:
+	var g: float = gravity_down if gravity_down > 0.0 else gravity
+	return vv <= 0.0 and high <= -vv * jump_buffer_s + 0.5 * g * jump_buffer_s * jump_buffer_s
 
 
 ## [v11jump] Two walls a hop must not get him past, tested with a copy of his shape set lower down:
