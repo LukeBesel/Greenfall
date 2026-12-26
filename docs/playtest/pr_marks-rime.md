@@ -3,7 +3,7 @@ Requested by Lucas
 # Rime: something new at each "Clean N%" step (the Kettle Cup)
 
 **Needs a review. Not READY: the tests are asked for and have no result yet, and nobody has looked at a picture of it.**
-**Needs `team/playtest-clean-marks` first** (the shared director of all marks). It is merged into this branch at 62c07dfcb.
+It stands on the shared part of the marks (`team/playtest-clean-marks`), which is in `team/update-one` since f58f42088; that version is merged into this branch, so nothing else has to come first.
 
 **What is new**
 Rime's crews had a winter game: they filled kettles with tea, let them freeze and slid them over the ice at a target, base against base. The last match was never finished. Each of 17 steps frees one more piece of that story from the snow. Every piece stays for good, stands beside a ploughed way out of its base (three stand in the way itself), and does something with the use key.
@@ -37,7 +37,8 @@ Nothing is timed, counted against the player or paid. There are no new character
 - Saves: only what the shared part already keeps (`clean_marks`). An older save that is past a step finds its piece standing.
 
 **How it was tested**
-- Asked for, no result yet: `test_rime_marks` (all 17 on the real Rime: planned, played, used twice, saved, loaded, standing again) and `test_clean_marks`.
+- Asked for, no result yet: `test_rime_marks` (all 17 on the real Rime: planned, played, used twice, saved, loaded, standing again), `test_clean_marks`, `test_planet_files` and `test_rime_hall`.
+- Read, not run: the count of "marks" on the hall's card (c3eb7170f) is about the painted fields of its sliding blocks and lives in `stats` as `rime_hall_1` to `_8`; these marks live in `clean_marks`. The two share no key and no text. The new last chapter keeps clear too: its drawings stand within 18 m of Drill Camp's middle, the marks from 22 m on, and the Ice Run lies beside the way they stand on.
 - A small script compared the words with the scripts: every text has six translations with the same placeholders, and every letter in them is already used in the older texts.
 
 **UNTESTED**
