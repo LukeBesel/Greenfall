@@ -120,12 +120,14 @@ var _dirty: bool = true
 var _planned_for: String = ""
 var _stood: bool = true
 var _busy: bool = false           # a machine is at work, or the last scene
+var _on_duty: bool = false        # from the moment he sits down until _off_duty()
 var _side_down: bool = false      # A or D is still held from the last choice
 var _cut: int = -1                # the coupling chosen by hand in the sidings (-1: the one asked for)
 var _marked: Dictionary = {}       # the move the white mark was laid for
 var _eye: Node3D
 var _eye_k: float = 0.0           # 0 looks at the engine, 1 at the train's end
 var _view: String = ""
+var _view_tw: Tween               # on its way to another view
 var _fwd := Vector3.ZERO
 var _mark: Node3D
 var _arrows: MultiMeshInstance3D
@@ -240,8 +242,9 @@ func _lay_out() -> void:
 	line.add_gate("gate1", "main", _m("gate1"))
 	line.add_gate("gate2", "main", _m("gate2"))
 	line.add_gate("fence", "main", _m("yard_end"))
-	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)):
-		_stand_by_stats()  # (or a save from before 24 Dec with a wagon in front that nothing lets go of)
+	if not line.from_state(state.get("line", {})) or line.wagons(1).any(func(id: String) -> bool: return not _nose().has(id)) \
+			or (past("deliver") and not line.wagons().is_empty()):
+		_stand_by_stats()  # (or a save from before 24 or 25 Dec with a wagon in front, or at the end, that nothing lets go of)
 	_settle_gates()
 	_build_train()
 	_build_guides()
@@ -563,6 +566,7 @@ func _climb() -> void:
 	_view = "drive"
 	var v: Array = cfg["camera"]["drive"]
 	seat.sit(engine, {"at": engine.get_node("Seat"), "look": _eye, "distance": float(v[0]), "pitch": float(v[1]), "fwd": _fwd})
+	_on_duty = true
 	_dirty = true
 	_cut = -1
 	_side_down = true
@@ -578,8 +582,13 @@ func _leave() -> void:
 
 
 func _off_duty() -> void:
+	_on_duty = false
+	if _view_tw != null:
+		_view_tw.kill()  # his own view is back already (machine_seat.gd stand())
 	_run_sound(0.0, false)
 	line.halt()
+	if part() == "water":
+		_rest_crane()
 	_mark.visible = false
 	_pin.visible = false
 	_arrows.multimesh.visible_instance_count = 0
@@ -769,7 +778,9 @@ func _drive(delta: float) -> void:
 		if absf(line.speed) < 0.12:
 			line.halt()
 			throttle = 0.0
-	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose()}, delta):
+	# Once all are delivered no key lets go of a wagon, so none couples: its garden stood bare after a load.
+	var soft: float = Line.COUPLE_V if not past("deliver") else -1.0
+	for ev: Dictionary in line.step(throttle, {"max": _top(), "nose": _nose(), "couple": soft}, delta):
 		_on_event(ev)
 	if line.speed != 0.0:
 		_stood = false
@@ -790,9 +801,9 @@ func _drive(delta: float) -> void:
 	if _busy:
 		return
 	var act: String = _act()
-	if act == "water":
-		_fill(seat.held("interact"), delta)
-	elif seat.pressed("interact"):
+	if part() == "water":  # also when he drives off with E down: the crane has to stop then
+		_fill(act == "water" and seat.held("interact"), delta)
+	if act != "water" and seat.pressed("interact"):
 		_do(act)
 	if seat.taken() and seat.pressed("drop") and absf(line.speed) < 0.05:
 		_leave()
@@ -1132,15 +1143,22 @@ func _fill(on: bool, delta: float) -> void:
 		Audio.play("lake_lap", 1.2, -10.0)
 	if float(state["level"]) < 1.0:
 		return
-	if stream != null:
-		stream.visible = false
-	if spout != null:
-		spout.create_tween().tween_property(spout, "rotation:y", PI * 0.5, 1.4).set_trans(Tween.TRANS_SINE)
+	_rest_crane()
 	_count("water", 1)
 	_settle_gates()
 	Audio.play("ding", 0.8, -4.0)
 	EventBus.toast.emit(Words.toast("tank"), "reward")
 	_say("tank_done")
+
+
+## No more water, and the spout swings off the rails.
+func _rest_crane() -> void:
+	var spout: Node3D = land.thing("crane").get_node_or_null("Spout") as Node3D
+	if spout == null:
+		return
+	if spout.has_node("Stream"):
+		(spout.get_node("Stream") as Node3D).visible = false
+	spout.create_tween().tween_property(spout, "rotation:y", PI * 0.5, 1.4).set_trans(Tween.TRANS_SINE)
 
 
 func _deliver(kind: String) -> void:
@@ -1400,9 +1418,11 @@ func _view_tick(delta: float) -> void:
 		_view = want
 		var v: Array = cfg["camera"][want]
 		var cam: SphereCam = (world.get("orbit") as SliceOrbit).cam as SphereCam
-		var tw: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-		tw.tween_property(cam, "distance", minf(float(v[0]), cam.max_distance), 1.2)
-		tw.tween_property(cam, "pitch", float(v[1]), 1.2)
+		if _view_tw != null:
+			_view_tw.kill()
+		_view_tw = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+		_view_tw.tween_property(cam, "distance", minf(float(v[0]), cam.max_distance), 1.2)
+		_view_tw.tween_property(cam, "pitch", float(v[1]), 1.2)
 
 
 ## The hint, the prompt, the strip, the white mark, the arrows over the points and the pin.
@@ -1623,7 +1643,8 @@ func _read_book() -> void:
 
 ## Dusk over the quarry: the lights of the gardens come on, one after another. The step is done when it ends.
 func _evening() -> void:
-	await get_tree().create_timer(0.5).timeout
+	if not await trail.call("stage_free", self, 0.5):
+		return  # the book lies there still
 	var film := Cine.new()
 	film.world = world
 	add_child(film)
@@ -1788,7 +1809,7 @@ func _tend() -> void:
 		if line.speed != 0.0:
 			_keep()
 		return
-	if _mark.visible or _pin.visible:  # the rocket took him out of the seat
+	if _on_duty:  # the rocket took him out of the seat
 		_off_duty()
 	_come_round()
 

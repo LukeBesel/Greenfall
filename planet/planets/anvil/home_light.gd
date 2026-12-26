@@ -48,6 +48,7 @@ const LENS_M: float = 1.0                        # the lamp's lens over its foot
 const USE_M: float = 3.0
 const POLL_S: float = 0.4
 const SHOW_M: float = 900.0                      # further off only the light itself is drawn
+const SAT_M: float = 60.0                        # saved at a machine, he is within this of the yard's middle
 const LIP_M: float = 0.06                        # the slab stands this much over the highest ground
 const HEX_M: float = 6.0                         # a hex whose middle is this near is under the yard too
 
@@ -69,6 +70,7 @@ var _covers: Array[Node3D] = []
 var _begun: String = ""                          # the job its machine has now
 var _lift: Node3D                                # the finished ring, or the lamp, for the crane's hook
 var _ring_k := PackedFloat32Array([0, 0, 0, 0, 0])
+var _ring_tw: Dictionary = {}                    # ring -> the tween it warms or fades by
 var _light: Node3D
 var _lamp: Node3D
 var _lamp_light: OmniLight3D
@@ -82,6 +84,7 @@ var _white: float = 0.0
 func setup(p_trail: Trail) -> void:
 	name = "HomeLight"
 	trail = p_trail
+	trail.seat.left.connect(_on_left)
 	cfg = JSON.parse_string(FileAccess.get_file_as_string(CONFIG))
 	props = load(PROPS)
 	_state = GameState.flags.get(STATE, {})
@@ -269,8 +272,15 @@ func _build() -> void:
 		if bool(_state.get("open", false)):
 			_lid(1.0)
 	_prepare()
-	if bool(_state.get("sat", false)):
-		_state["sat"] = false
+	_beside_the_machine()
+
+
+## Saved at a machine: he stands beside it now. Not when he is far off, as a save from before 25 December 2026 may
+## have it: the rocket had taken him out of the seat, and coming back within SHOW_M he was pulled to the yard.
+func _beside_the_machine() -> void:
+	var sat: bool = bool(_state.get("sat", false))
+	_state["sat"] = false
+	if sat and (trail.world.get("patch") as Node3D).global_position.distance_to(yard.global_position) < SAT_M:
 		_step_off(_job_kind())
 
 
@@ -499,7 +509,10 @@ func _throw_switch() -> void:
 	busy = true
 	Audio.play("an_train_lever")
 	mast.create_tween().tween_method(func(k: float) -> void: props.call("set_switch", mast, k), 0.0, 1.0, 0.45).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await get_tree().create_timer(0.9).timeout
+	if not await trail.stage_free(self, 0.9):
+		props.call("set_switch", mast, 0.0)  # it waits for him
+		busy = false
+		return
 	var film: Node = (load(FILM) as GDScript).new()
 	add_child(film)
 	await film.call("play", self)
@@ -590,6 +603,11 @@ func _step_off(kind: String) -> void:
 	_keep()
 
 
+## He is out of the seat, whoever took him: the rocket does so without a word to the machine.
+func _on_left() -> void:
+	_state["sat"] = false
+
+
 ## The machine is done: it counts at once, Lumi stays a moment to see it.
 func _on_finished() -> void:
 	if busy:
@@ -622,7 +640,8 @@ func _on_finished() -> void:
 		GameState.stats["anvil_light_r%d" % (ring + 1)] = then
 	Audio.play("chime", 0.8 + 0.06 * maxi(then, 1), -8.0)
 	await get_tree().create_timer(float(cfg["after_s"])).timeout
-	_step_off(kind)
+	if trail.seat.taken():  # the last metre goes by itself: he may have stepped off already and walked away
+		_step_off(kind)
 	busy = false
 
 
@@ -671,10 +690,13 @@ static func _adding(colour: Color) -> StandardMaterial3D:
 
 ## Ring `i` glows in its own colour, 0 to 1, over `s` seconds.
 func glow_ring(i: int, k: float, s: float) -> void:
+	if _ring_tw.has(i):
+		(_ring_tw[i] as Tween).kill()  # the film was skipped: that ring went on to full and stayed brighter than the rest
 	if s <= 0.0:
 		_set_ring(k, i)
 		return
-	create_tween().tween_method(_set_ring.bind(i), _ring_k[i], k, s).set_trans(Tween.TRANS_SINE)
+	_ring_tw[i] = create_tween()
+	(_ring_tw[i] as Tween).tween_method(_set_ring.bind(i), _ring_k[i], k, s).set_trans(Tween.TRANS_SINE)
 
 
 func _set_ring(k: float, i: int) -> void:

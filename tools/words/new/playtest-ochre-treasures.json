@@ -1,0 +1,258 @@
+{
+ "The weighbridge clerk": {
+  "de": "Die Schreibkraft an der Fahrzeugwaage",
+  "es": "Quien llevaba la báscula de camiones",
+  "fr": "Le commis du pont-bascule",
+  "ja": "トラック計量台の係",
+  "pt_BR": "Quem cuidava da balança de caminhões",
+  "zh_CN": "地磅记录员"
+ },
+ "True Weight": {
+  "de": "Eichgewicht",
+  "es": "Pesa exacta",
+  "fr": "Poids étalon",
+  "ja": "正しい分銅",
+  "pt_BR": "Peso exato",
+  "zh_CN": "标准砝码"
+ },
+ "Every morning I put this on the big scale first. In twenty years the two of them never argued.": {
+  "de": "Jeden Morgen kam das hier zuerst auf die große Waage. In zwanzig Jahren haben sich die beiden nie gestritten.",
+  "es": "Cada mañana ponía esto primero en la báscula grande. En veinte años nunca discutieron.",
+  "fr": "Chaque matin, je posais d'abord ceci sur la grande balance. En vingt ans, ils ne se sont jamais disputés.",
+  "ja": "毎朝、まずこれを大きなはかりにのせた。二十年間、この二つがもめたことは一度もない。",
+  "pt_BR": "Toda manhã eu punha isto primeiro na balança grande. Em vinte anos, os dois nunca discutiram.",
+  "zh_CN": "每天早上，我先把它放上大秤。二十年了，它们俩从没吵过架。"
+ },
+ "It weighs exactly what it says on it. I find that restful.": {
+  "de": "Es wiegt genau das, was draufsteht. Das finde ich beruhigend.",
+  "es": "Pesa justo lo que pone. Me resulta relajante.",
+  "fr": "Il pèse exactement ce qui est écrit dessus. Je trouve ça reposant.",
+  "ja": "書いてあるとおりの重さだ。そういうの、ほっとするな。",
+  "pt_BR": "Pesa exatamente o que está escrito. Acho isso relaxante.",
+  "zh_CN": "上面写多重，它就有多重。真让人安心。"
+ },
+ "The wheel's driver": {
+  "de": "Wer das Schaufelrad fuhr",
+  "es": "Quien manejaba la gran rueda",
+  "fr": "Le conducteur de la grande roue",
+  "ja": "大車輪の運転手",
+  "pt_BR": "Quem operava a grande roda",
+  "zh_CN": "开巨轮的司机"
+ },
+ "Digger Driver's Cushion": {
+  "de": "Sitzkissen vom Bagger",
+  "es": "Cojín de la excavadora",
+  "fr": "Coussin de l'excavatrice",
+  "ja": "掘削機のざぶとん",
+  "pt_BR": "Almofada da escavadeira",
+  "zh_CN": "挖掘机司机的坐垫"
+ },
+ "Nineteen years on this cushion. The wheel dug and the cushion did the hard part.": {
+  "de": "Neunzehn Jahre auf diesem Kissen. Das Rad hat gegraben, und das Kissen hatte die schwere Arbeit.",
+  "es": "Diecinueve años en este cojín. La rueda cavaba y el cojín hacía lo difícil.",
+  "fr": "Dix-neuf ans sur ce coussin. La roue creusait et le coussin faisait le plus dur.",
+  "ja": "このざぶとんに十九年。掘ったのは車輪、大変だったのはざぶとんのほう。",
+  "pt_BR": "Dezenove anos nesta almofada. A roda cavava e a almofada fazia a parte difícil.",
+  "zh_CN": "在这个坐垫上坐了十九年。轮子负责挖，坐垫负责最难的那部分。"
+ },
+ "There are patches on the patches. Nobody would throw this away.": {
+  "de": "Da sind Flicken auf den Flicken. So etwas wirft niemand weg.",
+  "es": "Hay remiendos sobre los remiendos. Nadie tiraría esto.",
+  "fr": "Il y a des pièces sur les pièces. Personne ne jetterait ça.",
+  "ja": "つぎはぎの上に、またつぎはぎ。こんなの、だれも捨てないよね。",
+  "pt_BR": "Tem remendo em cima de remendo. Ninguém jogaria isto fora.",
+  "zh_CN": "补丁上面还有补丁。谁舍得把它扔掉呢。"
+ },
+ "The dome's gardener": {
+  "de": "Wer in der Kuppel gärtnerte",
+  "es": "Quien cuidaba el jardín de la cúpula",
+  "fr": "Le jardinier du dôme",
+  "ja": "ドームの庭師",
+  "pt_BR": "Quem cuidava do jardim da cúpula",
+  "zh_CN": "穹顶里的园丁"
+ },
+ "Patched Watering Can": {
+  "de": "Geflickte Gießkanne",
+  "es": "Regadera remendada",
+  "fr": "Arrosoir rapiécé",
+  "ja": "つぎはぎのじょうろ",
+  "pt_BR": "Regador remendado",
+  "zh_CN": "打补丁的喷壶"
+ },
+ "I mended it three times. It still waters my left boot first, then the beans.": {
+  "de": "Dreimal habe ich sie geflickt. Sie gießt immer noch zuerst meinen linken Stiefel, dann die Bohnen.",
+  "es": "La arreglé tres veces. Sigue regando primero mi bota izquierda y después las judías.",
+  "fr": "Je l'ai réparé trois fois. Il arrose toujours ma botte gauche d'abord, puis les haricots.",
+  "ja": "三回も直した。それでも、まず左の長靴、それから豆に水をやるんだ。",
+  "pt_BR": "Consertei três vezes. Ele ainda rega primeiro minha bota esquerda, depois o feijão.",
+  "zh_CN": "我补过它三次。它还是先浇我的左靴子，再浇豆子。"
+ },
+ "It has more patches than can. Somebody loved those beans.": {
+  "de": "Da ist mehr Flicken als Kanne. Jemand hatte diese Bohnen sehr lieb.",
+  "es": "Tiene más remiendos que regadera. Alguien quería mucho a esas judías.",
+  "fr": "Il y a plus de pièces que d'arrosoir. Quelqu'un aimait beaucoup ces haricots.",
+  "ja": "じょうろより、つぎはぎのほうが多いね。豆がとても好きだったんだな。",
+  "pt_BR": "Tem mais remendo do que regador. Alguém amava muito esse feijão.",
+  "zh_CN": "补丁比壶还多。有人真的很爱那些豆子。"
+ },
+ "A drill hand": {
+  "de": "Jemand vom Bohrtrupp",
+  "es": "Alguien del equipo de perforación",
+  "fr": "Un ouvrier du forage",
+  "ja": "ドリルの作業員",
+  "pt_BR": "Alguém da equipe de perfuração",
+  "zh_CN": "一名钻工"
+ },
+ "Shell from the Pit Wall": {
+  "de": "Muschel aus der Grubenwand",
+  "es": "Concha de la pared de la mina",
+  "fr": "Coquillage de la paroi",
+  "ja": "採掘場の壁の貝がら",
+  "pt_BR": "Concha da parede da mina",
+  "zh_CN": "矿坑岩壁里的贝壳"
+ },
+ "Came out of the rock forty metres down. So there was water here once. I ate my lunch at the beach.": {
+  "de": "Kam aus dem Fels, vierzig Meter tief. Hier war also mal Wasser. Ich habe mein Mittagessen am Strand gegessen.",
+  "es": "Salió de la roca, a cuarenta metros de hondo. Así que aquí hubo agua. Comí mi almuerzo en la playa.",
+  "fr": "Il est sorti de la roche, à quarante mètres de fond. Il y a donc eu de l'eau ici. J'ai déjeuné à la plage.",
+  "ja": "地下四十メートルの岩から出てきた。昔、ここには水があったんだ。今日の昼は浜辺で食べたことになる。",
+  "pt_BR": "Saiu da rocha, a quarenta metros de fundo. Então já houve água aqui. Almocei na praia.",
+  "zh_CN": "从四十米深的岩石里挖出来的。原来这里曾经有水。我的午饭是在海滩上吃的。"
+ },
+ "Water was here first. That is good to know.": {
+  "de": "Das Wasser war zuerst da. Gut zu wissen.",
+  "es": "El agua estuvo aquí primero. Es bueno saberlo.",
+  "fr": "L'eau était là la première. C'est bon à savoir.",
+  "ja": "ここには、水が最初にいたんだ。知ってよかった。",
+  "pt_BR": "A água chegou aqui primeiro. É bom saber disso.",
+  "zh_CN": "最先来到这里的是水。知道这个真好。"
+ },
+ "The mirror fitter": {
+  "de": "Wer die Spiegel einbaute",
+  "es": "Quien montaba los espejos",
+  "fr": "Le monteur de miroirs",
+  "ja": "鏡の取り付け係",
+  "pt_BR": "Quem montava os espelhos",
+  "zh_CN": "装镜子的人"
+ },
+ "Sundial for Two Suns": {
+  "de": "Sonnenuhr für zwei Sonnen",
+  "es": "Reloj para dos soles",
+  "fr": "Cadran pour deux soleils",
+  "ja": "ふたつの太陽の日時計",
+  "pt_BR": "Relógio para dois sóis",
+  "zh_CN": "两颗太阳的日晷"
+ },
+ "Two suns, two shadows, two times. When they lie on top of each other, it is lunch.": {
+  "de": "Zwei Sonnen, zwei Schatten, zwei Uhrzeiten. Wenn sie übereinander liegen, ist Mittag.",
+  "es": "Dos soles, dos sombras, dos horas. Cuando caen una sobre otra, toca comer.",
+  "fr": "Deux soleils, deux ombres, deux heures. Quand elles se superposent, on mange.",
+  "ja": "太陽がふたつ、影もふたつ、時刻もふたつ。ぴったり重なったら、お昼ごはん。",
+  "pt_BR": "Dois sóis, duas sombras, duas horas. Quando uma cai em cima da outra, é hora do almoço.",
+  "zh_CN": "两颗太阳，两道影子，两个时间。影子叠在一起，就该吃午饭了。"
+ },
+ "One shadow says noon. The other one would like to talk about it.": {
+  "de": "Der eine Schatten sagt Mittag. Der andere möchte darüber reden.",
+  "es": "Una sombra dice que es mediodía. La otra quiere hablarlo.",
+  "fr": "Une ombre dit midi. L'autre aimerait en discuter.",
+  "ja": "片方の影は正午だって。もう片方は、ちょっと話しあいたいみたい。",
+  "pt_BR": "Uma sombra diz meio-dia. A outra gostaria de conversar sobre isso.",
+  "zh_CN": "一道影子说是正午。另一道说，这事还可以商量。"
+ },
+ "A tanker driver": {
+  "de": "Jemand aus einem Tanklaster",
+  "es": "Alguien de un camión cisterna",
+  "fr": "Un chauffeur de camion-citerne",
+  "ja": "タンクローリーの運転手",
+  "pt_BR": "Alguém de um caminhão-tanque",
+  "zh_CN": "一名油罐车司机"
+ },
+ "Lizard's First Dish": {
+  "de": "Erster Napf der Eidechse",
+  "es": "Primer plato de la lagartija",
+  "fr": "Première écuelle du lézard",
+  "ja": "トカゲの最初のお皿",
+  "pt_BR": "Primeiro pratinho do lagarto",
+  "zh_CN": "蜥蜴的第一个碟子"
+ },
+ "The small one under the bumper drank from this. Then it grew, and moved on to the washing up bowl.": {
+  "de": "Die Kleine unter der Stoßstange hat hieraus getrunken. Dann ist sie gewachsen und auf die Spülschüssel umgestiegen.",
+  "es": "La pequeña de debajo del parachoques bebía de aquí. Luego creció y se pasó al barreño de fregar.",
+  "fr": "Le petit sous le pare-chocs buvait dedans. Puis il a grandi, et il est passé à la bassine à vaisselle.",
+  "ja": "バンパーの下のちびさんは、これで水を飲んでいた。そのうち大きくなって、洗いおけに引っこした。",
+  "pt_BR": "O pequeno debaixo do para-choque bebia daqui. Depois cresceu e passou para a bacia de lavar louça.",
+  "zh_CN": "保险杠下面的小家伙以前用它喝水。后来长大了，就改用洗碗盆了。"
+ },
+ "Look, tiny claw marks on the rim. It was in a hurry to have breakfast.": {
+  "de": "Schau, winzige Krallenspuren am Rand. Da hatte es jemand eilig mit dem Frühstück.",
+  "es": "Mira, marcas de garras diminutas en el borde. Tenía prisa por desayunar.",
+  "fr": "Regarde, de toutes petites griffures sur le bord. Il était pressé de prendre son petit déjeuner.",
+  "ja": "見て、ふちに小さなつめのあと。朝ごはんが待ちきれなかったんだね。",
+  "pt_BR": "Olha, marcas de garrinhas na borda. Ele estava com pressa de tomar café da manhã.",
+  "zh_CN": "看，边上有小小的爪印。它急着吃早饭呢。"
+ },
+ "A ladle hand": {
+  "de": "Jemand von der Gießpfanne",
+  "es": "Alguien del cucharón de colada",
+  "fr": "Un ouvrier de la coulée",
+  "ja": "取りべの作業員",
+  "pt_BR": "Alguém da panela de fundição",
+  "zh_CN": "一名浇包工"
+ },
+ "Marbles from the Pour": {
+  "de": "Murmeln vom Abguss",
+  "es": "Canicas de la colada",
+  "fr": "Billes de la coulée",
+  "ja": "鋳こみのビー玉",
+  "pt_BR": "Bolinhas da fundição",
+  "zh_CN": "浇铸弹珠"
+ },
+ "A few drops of every pour land round. I kept the best ones for my girls. They always count them.": {
+  "de": "Bei jedem Guss landen ein paar Tropfen rund. Die schönsten habe ich für meine Mädchen aufgehoben. Sie zählen immer nach.",
+  "es": "En cada colada, unas gotas caen redondas. Guardé las mejores para mis niñas. Siempre las cuentan.",
+  "fr": "À chaque coulée, quelques gouttes tombent toutes rondes. J'ai gardé les plus belles pour mes filles. Elles les comptent toujours.",
+  "ja": "流しこむたび、丸く落ちるしずくがある。いちばんきれいなのは娘たちにとっておいた。あの子たち、いつも数えるんだ。",
+  "pt_BR": "Em cada fundição, algumas gotas caem redondas. Guardei as melhores para as minhas meninas. Elas sempre contam.",
+  "zh_CN": "每次浇铸，总有几滴落成圆的。最好看的我都留给女儿们。她们每次都要数一数。"
+ },
+ "One for each time somebody thought of home.": {
+  "de": "Eine für jedes Mal, wenn jemand an zu Hause gedacht hat.",
+  "es": "Una por cada vez que alguien pensó en su casa.",
+  "fr": "Une pour chaque fois que quelqu'un a pensé à la maison.",
+  "ja": "だれかがおうちを思い出すたびに、ひとつ。",
+  "pt_BR": "Uma para cada vez que alguém pensou em casa.",
+  "zh_CN": "每想家一次，就有一颗。"
+ },
+ "A glass cutter": {
+  "de": "Jemand aus der Glasschneiderei",
+  "es": "Alguien que cortaba vidrio",
+  "fr": "Un tailleur de verre",
+  "ja": "ガラス切りの職人",
+  "pt_BR": "Alguém que cortava vidro",
+  "zh_CN": "一名切玻璃的工人"
+ },
+ "Boat for a Glass Sea": {
+  "de": "Boot für ein Meer aus Glas",
+  "es": "Barco para un mar de vidrio",
+  "fr": "Bateau pour une mer de verre",
+  "ja": "ガラスの海の船",
+  "pt_BR": "Barco para um mar de vidro",
+  "zh_CN": "玻璃海上的小船"
+ },
+ "From the mast the flats look like water. So I built a boat, in case.": {
+  "de": "Vom Mast aus sieht die Ebene wie Wasser aus. Also habe ich ein Boot gebaut, für alle Fälle.",
+  "es": "Desde el mástil, la llanura parece agua. Así que hice un barco, por si acaso.",
+  "fr": "Du haut du mât, la plaine ressemble à de l'eau. Alors j'ai construit un bateau, au cas où.",
+  "ja": "マストから見ると、平原が水みたいだ。だから船を作った。もしものためにね。",
+  "pt_BR": "Do mastro, a planície parece água. Então fiz um barco, por via das dúvidas.",
+  "zh_CN": "从桅杆上看，平原就像水面。所以我造了一条船，以防万一。"
+ },
+ "It has never been wet. It still looks ready.": {
+  "de": "Es war noch nie nass. Es sieht trotzdem bereit aus.",
+  "es": "Nunca se ha mojado. Aun así, parece listo.",
+  "fr": "Il n'a jamais été mouillé. Il a quand même l'air prêt.",
+  "ja": "一度もぬれたことがないのに、いつでも出発できそうだね。",
+  "pt_BR": "Nunca se molhou. Mesmo assim, parece pronto.",
+  "zh_CN": "它从没沾过水，看上去却随时可以出发。"
+ }
+}

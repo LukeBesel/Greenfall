@@ -1,4 +1,4 @@
-"""Roe deer and roebuck, gazelle and reindeer, each sculpted on the skeleton of its own older model (its
+"""Roe deer and roebuck, gazelle, reindeer and Anvil's slag goat with its kid, each sculpted on the skeleton of its own older model (its
 joints and gaits). Antlers and horns are part of the skin and go with the head."""
 import numpy as np
 
@@ -11,7 +11,13 @@ DEER = dict(hips=(0.665, 0.31), chest=(0.645, -0.2), neck=(0.66, -0.34), head=(0
 	F=[(0.085, 0.56, -0.33), (0.082, 0.445, -0.262), (0.076, 0.245, -0.29), (0.076, 0.062, -0.287), (0.076, 0.004, -0.318)],
 	B=[(0.08, 0.63, 0.3), (0.088, 0.465, 0.215), (0.078, 0.305, 0.372), (0.078, 0.066, 0.348), (0.078, 0.004, 0.316)],
 	T=[(0.672, 0.425), (0.655, 0.462), (0.622, 0.476)], tr=(0.016, 0.017, 0.006))
+GOAT = dict(hips=(0.585, 0.28), chest=(0.58, -0.17), neck=(0.595, -0.27), head=(0.74, -0.40), ear=(0.036, 0.800, -0.412),
+	F=[(0.09, 0.5, -0.27), (0.092, 0.39, -0.205), (0.088, 0.205, -0.232), (0.088, 0.056, -0.228), (0.088, 0.004, -0.256)],
+	B=[(0.085, 0.545, 0.27), (0.095, 0.4, 0.19), (0.086, 0.262, 0.335), (0.086, 0.06, 0.314), (0.086, 0.004, 0.285)],
+	T=[(0.605, 0.385), (0.635, 0.418), (0.668, 0.428)])
 KIND = {
+	"anvil_goat": dict(GOAT, tr=(0.024, 0.026, 0.010), s=0.96, hs=1.10, lg=1.42, u=0.014, tuck=-0.012, ear_l=0.112, ear_w=0.025, mz=1.0, tris=7600, voxel=0.0036),
+	"anvil_goat_kid": dict(GOAT, tr=(0.018, 0.019, 0.008), s=0.84, hs=1.10, lg=1.50, u=0.002, tuck=0.004, ear_l=0.128, ear_w=0.029, mz=0.80, tris=5200, voxel=0.0036),
 	"deer": dict(DEER, s=1.0, hs=1.0, lg=1.0, u=0.0, tuck=0.0, ear_l=0.128, ear_w=0.034, mz=1.0, tris=7200, voxel=0.0036),
 	"stag": dict(DEER, s=1.0, hs=1.03, lg=1.05, u=0.004, tuck=0.0, ear_l=0.122, ear_w=0.033, mz=1.0, tris=8200, voxel=0.0034),
 	"gazelle": dict(hips=(0.578, 0.245), chest=(0.564, -0.16), neck=(0.578, -0.27), head=(0.785, -0.385), ear=(0.03, 0.85, -0.41),
@@ -33,6 +39,9 @@ def cervid(sid):
 	(hy, hz), (cy, cz), (ny, nz), (HY, HZ) = K["hips"], K["chest"], K["neck"], K["head"]
 	F, B = K["F"], K["B"]
 	rein = sid == "reindeer"
+	goat, kid = sid.startswith("anvil_goat"), sid == "anvil_goat_kid"
+	shag = rein or (goat and not kid)     # a winter coat hangs off it
+	ear_d = (0.95, 0.62, 0.42) if rein else (1.0, 0.10, 0.22) if goat else (0.52, 1.0, 0.42)
 	hd = lambda x, y, z: (x * hs, HY + y * hs, HZ + z * hs)
 	mid = (hz + cz) * 0.5
 	tk = K["tuck"]
@@ -58,6 +67,12 @@ def cervid(sid):
 			Ell((0, ny + 0.030, nz - 0.110), (0.050, 0.115, 0.055), (-40, 0, 0), S.BODY, 0.05),
 			Ell((0, ny - 0.150, nz + 0.030), (0.045, 0.060, 0.070), (-20, 0, 0), S.BODY, 0.05),
 		]
+	if shag and goat:   # the mane down the throat, a fringe under the ribs, the beard
+		sh += [
+			Ell((0, 0.505, -0.330), (0.058, 0.130, 0.070), (-24, 0, 0), S.BODY, 0.05),
+			Tube([(0, 0.415, -0.215), (0, 0.405, 0.0), (0, 0.430, 0.170)], [0.060, 0.066, 0.052], k=0.05, flat=(1.05, 0.8)),
+			Tube([hd(0, -0.006, -0.150), hd(0.002, -0.060, -0.140), hd(-0.002, -0.128, -0.122)], [0.0185, 0.0205, 0.0035], k=0.010, part=S.HEAD, flat=(0.85, 1.1), n=6, tag="beard"),
+		]
 	nose = hd(0, 0.0055, -0.090 - 0.1175 * mz)
 	sh.append(Ell(nose, (0.0142 * hs, 0.0118 * hs, 0.0090 * hs), (-22, 0, 0), S.HEAD, 0.006 * hs))
 	eye_at = (0.0305, 0.0500, -0.0860)
@@ -79,6 +94,12 @@ def cervid(sid):
 			y0, z0 = HY + 0.064, HZ - 0.050
 			return [Tube(X((0.0155, y0, z0), (0.0215, y0 + 0.075, z0 + 0.030), (0.0390, y0 + 0.155, z0 + 0.075), (0.0440, y0 + 0.215, z0 + 0.082), (0.0330, y0 + 0.262, z0 + 0.058)),
 				[0.0112, 0.0102, 0.0080, 0.0056, 0.0022], k=0.003, n=7, **kw)]
+		if goat:
+			y0, z0 = HY + 0.070 * hs, HZ - 0.040
+			if kid:
+				return [Tube(X((0.019, y0, z0), (0.023, y0 + 0.030, z0 + 0.012), (0.026, y0 + 0.052, z0 + 0.030)), [0.0110, 0.0085, 0.0028], k=0.004, n=4, **kw)]
+			return [Tube(X((0.019, y0, z0), (0.033, y0 + 0.095, z0 + 0.016), (0.053, y0 + 0.172, z0 + 0.080), (0.081, y0 + 0.186, z0 + 0.176), (0.109, y0 + 0.140, z0 + 0.256)),
+				[0.0225, 0.0200, 0.0160, 0.0108, 0.0032], k=0.005, n=9, flat=(0.78, 1.15), **kw)]
 		if rein:
 			y0, z0 = HY + 0.085, HZ - 0.058
 			t = lambda q, r, k=0.007: Tube(X(*q), r, k=k, n=5, **kw)
@@ -98,7 +119,7 @@ def cervid(sid):
 
 	def side(x):
 		m = lambda p: np.array([p[0] * x, p[1], p[2]])
-		d = norm(np.array([(0.95 if rein else 0.52) * x, 1.0 if not rein else 0.62, 0.42]))
+		d = norm(np.array([ear_d[0] * x, ear_d[1], ear_d[2]]))
 		up = np.array([0.62 * x, 0.0, -1.0])
 		up = norm(up - d * up.dot(d))
 		e0 = m(ear0)
@@ -156,7 +177,7 @@ def cervid(sid):
 		hrn = np.zeros(len(p))
 		if sid != "deer":
 			hd_ = np.minimum(f.tag_d(p, "horn1"), f.tag_d(p, "horn-1"))
-			hrn = sstep(0.0022, 0.0006, hd_) * sstep(HY + 0.066 * hs, HY + 0.078 * hs, y)
+			hrn = sstep(0.0022, 0.0006, hd_) * sstep(HY + (0.060 if goat else 0.066) * hs, HY + (0.070 if goat else 0.078) * hs, y)
 			ear = ear * (1 - hrn)
 			inn = inn * (1 - hrn)
 		tail = sstep(0.004, 0.0, f.tag_d(p, "tail")) * sstep(K["T"][0][1] + 0.002, K["T"][0][1] + 0.022, z)
@@ -225,6 +246,24 @@ def cervid(sid):
 			face = mix(face, white, sstep(0.0210, 0.0165, np.linalg.norm(np.stack([hx - 0.034, hY - 0.050, (hZ + 0.086) * 0.72], -1), axis=1)) * 0.9)
 			face = mix(face, (0.12, 0.085, 0.07), sstep(0.90, 0.98, ml) * sstep(-0.004, 0.004, hY))
 			earc, rim, lin = (0.51, 0.37, 0.235), (0.16, 0.10, 0.07), (0.70, 0.62, 0.54)
+		elif goat:
+			dark, pale = ((0.300, 0.190, 0.118), (0.455, 0.335, 0.225)) if kid else ((0.170, 0.118, 0.086), (0.480, 0.415, 0.325))
+			split = sstep(0.11, -0.09, z + (blot - 0.5) * 0.34 + wob * 2.4 - (y - 0.5) * 0.30)     # dark in front, pale behind
+			base = mix(fill(p, pale), np.array(pale) * 0.80, sstep(0.4, 0.75, blot) * 0.6)
+			base = mix(base, dark, split)
+			base = mix(base, np.array(dark) * 0.85, sstep(0.024, 0.012, ax) * sstep(0.3, 0.8, up) * body * (1 - neck))   # the eel stripe
+			base = mix(base, (0.36, 0.315, 0.26), under * 0.6)
+			front = sstep(0.35, -0.35, n[:, 2])
+			base = mix(base, mix(fill(p, (0.43, 0.38, 0.31)), (0.125, 0.098, 0.082), front), legs)
+			base = mix(base, (0.46, 0.41, 0.34), sstep(1.02, 0.86, rump + wob * 2) * body * 0.7)
+			base = mix(base, np.array(dark) * 0.9, tail * sstep(0.3, 0.8, up))
+			face = mix(fill(p, np.array(dark) * 1.05), np.array(dark) * 0.8, sstep(0.3, 0.8, up) * 0.6)
+			streak = sstep(0.0075, 0.0035, np.abs(hY - (0.055 - np.clip(mzl + 0.01, 0, 1) * 0.30))) * sstep(-0.02, 0.0, mzl) * sstep(0.95, 0.75, ml)
+			face = mix(face, (0.46, 0.40, 0.32), streak * 0.85)                    # a pale line past each eye
+			face = mix(face, (0.47, 0.41, 0.34), sstep(0.62, 0.86, ml + wob))      # and a pale muzzle
+			if shag:
+				face = mix(face, (0.22, 0.17, 0.13), sstep(0.003, 0.0, f.tag_d(p, "beard")) * sstep(HY - 0.012 * hs, HY - 0.026 * hs, y))
+			earc, rim, lin = tuple(np.array(dark) * 1.15), tuple(np.array(dark) * 0.7), (0.47, 0.38, 0.31)
 		else:
 			cream = (0.555, 0.52, 0.465)
 			base = fill(p, (0.300, 0.245, 0.200))
@@ -247,18 +286,18 @@ def cervid(sid):
 			earc, rim, lin = (0.36, 0.30, 0.25), (0.30, 0.25, 0.21), (0.55, 0.50, 0.44)
 		tip = mix(base, face, head * (1 - ear))
 		tip = mix(tip, earc, ear * (1 - inn))
-		edge = ear * sstep(0.42, 0.98, np.einsum("ij,ij->i", np.stack([ax, y, z], -1) - ear0, norm(np.array([0.95 if rein else 0.52, 1.0 if not rein else 0.62, 0.42]))[None].repeat(len(p), 0)) / el)
+		edge = ear * sstep(0.42, 0.98, np.einsum("ij,ij->i", np.stack([ax, y, z], -1) - ear0, norm(np.array(ear_d))[None].repeat(len(p), 0)) / el)
 		tip = mix(tip, rim, edge * (1 - inn) * 0.75)
 		tuft = 0.5 + 0.5 * sstep(0.35, 0.65, S.flow_hair(f, p, n, flow, 0.03, 0.0032, 21))
 		tip = mix(tip, np.array(lin)[None] * (0.50 + 0.50 * tuft)[:, None], inn)
 		und = tip * 0.74
-		long_ = (neck * sstep(0.3, -0.5, n[:, 2]) if rein else 0 * one) * (1 - head)
+		long_ = (neck * sstep(0.3, -0.5, n[:, 2]) if rein else body * np.maximum(sstep(0.70, 0.35, rib + wob), neck) if shag else 0 * one) * (1 - head)
 		short = np.clip(head * 0.9 + legs + ear + hrn, 0, 1)
-		sc = 1.35 if rein else 1.0
+		sc = 1.35 if rein else 1.6 if shag else 1.0
 		a, ha = coat(c, flow, 0.034 * sc, 0.0021 * sc, tip, und, 0.8)
 		b, hb = coat(c, flow, 0.014, 0.0018, tip, mix(und, tip, 0.5), 0.7)
 		rgb, h = mix(a, b, short), ha * (1 - short) + hb * short
-		if rein:
+		if shag:
 			d, hd2 = coat(c, flow, 0.075, 0.0060, tip * 1.04, tip * 0.66, 1.4)
 			rgb, h = mix(rgb, d, long_), h * (1 - long_) + hd2 * long_
 		rgb = rgb * (0.89 + 0.22 * fbm(p, 18, 8))[:, None]
@@ -280,7 +319,7 @@ def cervid(sid):
 		rgb = mix(rgb, np.array((0.085, 0.070, 0.062))[None] * (0.8 + 0.5 * grain)[:, None], hf)
 		h = h * (1 - nz1) * (1 - hf) - 0.0010 * mouth + 0.0004 * hf * grain
 		if sid != "deer":
-			hgt = np.clip((y - HY - 0.075 * hs) / {"stag": 0.225, "gazelle": 0.262, "reindeer": 0.60}[sid], 0, 1)
+			hgt = np.clip((y - HY - 0.075 * hs) / {"stag": 0.225, "gazelle": 0.262, "reindeer": 0.60}.get(sid, 0.2), 0, 1)
 			ridge = S.flow_hair(f, p, n, np.stack([0.2 * p[:, 0], one, 0.2 * one], -1), 0.05, 0.0034, 77)
 			if sid == "gazelle":
 				w = (y - HY) * 0.93 + (z - HZ) * 0.35
@@ -288,6 +327,12 @@ def cervid(sid):
 				on = sstep(0.80, 0.62, hgt)
 				hc = mix(fill(p, (0.150, 0.105, 0.080)), (0.060, 0.042, 0.035), (1 - sstep(0.25, 0.75, ring)) * on)
 				hh_ = 0.0016 * sstep(0.2, 0.8, ring) * on
+			elif goat:   # ridged round, lighter to the tip
+				turn = np.arctan2(z - (HZ + 0.10), y - (HY + 0.02)) * 0.17
+				ring = 0.5 + 0.5 * np.cos((turn + 0.0025 * noise(p, 60, 9)) * 2 * np.pi / (0.0150 if not kid else 0.0075))
+				hc = mix(fill(p, (0.165, 0.130, 0.105)), (0.330, 0.280, 0.225), np.clip((z - HZ + 0.04) / 0.29, 0, 1) * 0.8)
+				hc = hc * (0.62 + 0.5 * sstep(0.1, 0.7, ring))[:, None] * (0.85 + 0.25 * ridge)[:, None]
+				hh_ = 0.0022 * sstep(0.1, 0.8, ring) + 0.0005 * ridge
 			else:
 				hc = mix(fill(p, (0.250, 0.175, 0.120) if sid == "stag" else (0.265, 0.205, 0.155)), (0.60, 0.53, 0.43), sstep(0.35, 1.0, hgt + (noise(p, 40, 4) - 0.5) * 0.3) * 0.75)
 				pearl = sstep(0.60, 0.72, noise(p, 260, 6)) * sstep(0.45, 0.1, hgt) if sid == "stag" else 0
@@ -300,12 +345,16 @@ def cervid(sid):
 	def eye(c):
 		v = c["u"]
 		a = -v[:, 2]
+		if goat:   # a yellow eye with its slit lying down
+			rgb = mix(fill(v, (0.44, 0.31, 0.10)), (0.25, 0.16, 0.05), sstep(0.88, 0.62, a))
+			rgb = mix(rgb, (0.012, 0.010, 0.010), sstep(1.12, 0.92, np.hypot(v[:, 0] / 0.52, v[:, 1] / 0.20)) * (a > 0))
+			return mix(rgb, (0.03, 0.022, 0.02), sstep(0.62, 0.48, a))
 		rgb = mix(fill(v, (0.115, 0.060, 0.032)), (0.05, 0.028, 0.018), sstep(0.88, 0.66, a))
 		rgb = mix(rgb, (0.012, 0.010, 0.010), sstep(0.62, 0.48, np.hypot(v[:, 0] * 0.8, v[:, 1] * 1.6)) * (a > 0))
 		return mix(rgb, (0.03, 0.022, 0.02), sstep(0.60, 0.45, a))
 	eyes = [{"c": hd(eye_at[0] * x, eye_at[1], eye_at[2]), "r": (0.0118 * hs,) * 3, "turn": (3, -66 * x, 0), "part": S.HEAD, "segs": 14, "rings": 9} for x in (1, -1)]
 	rig = {"deer": "deer", "stag": "stag"}.get(sid, sid)
-	acts = {"deer": ["Eating", "Gallop", "Idle", "Rest", "Sleep", "Walk"], "gazelle": ["Eating", "Gallop", "Idle", "Rest", "Walk"], "reindeer": ["Eating", "Gallop", "Idle", "Lie", "Walk"]}
+	acts = {"deer": ["Eating", "Gallop", "Idle", "Rest", "Sleep", "Walk"], "gazelle": ["Eating", "Gallop", "Idle", "Rest", "Walk"], "reindeer": ["Eating", "Gallop", "Idle", "Lie", "Walk"], "anvil_goat": ["Eating", "Gallop", "Idle", "Walk"], "anvil_goat_kid": ["Eating", "Gallop", "Idle", "Walk"]}
 	bind = [("ear1", "ear.L", 0.02), ("ear-1", "ear.R", 0.02)]
 	if sid != "deer":
 		bind += [("horn1", "head", 0.012), ("horn-1", "head", 0.012)]

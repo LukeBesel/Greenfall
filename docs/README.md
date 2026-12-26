@@ -20,6 +20,7 @@ Everything in this folder is current unless a note says otherwise. Older plans, 
 | How fast does it run? | [PERFORMANCE.md](PERFORMANCE.md) |
 | What is the story? | [STORY_ARC.md](STORY_ARC.md), [STORY_VERDANCE.md](STORY_VERDANCE.md) |
 | How is the start city built? | [BELLFORD.md](BELLFORD.md) |
+| How do I put something new in the world at a "Clean N%" step? | [CLEAN_MARKS.md](CLEAN_MARKS.md) |
 | How do I add a planet or its robots? | [NEW_PLANET.md](NEW_PLANET.md), [ROBOTS_LATER_PLANETS.md](ROBOTS_LATER_PLANETS.md) |
 | What does a base do when it wakes? | [WAKES.md](WAKES.md) |
 | How do I give robots habits, traits, found things? | [ROBOT_CHARACTER.md](ROBOT_CHARACTER.md) |

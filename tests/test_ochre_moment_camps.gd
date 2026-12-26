@@ -175,6 +175,19 @@ func test_one_bundle_of_wood_at_a_time_and_it_goes_back_when_he_leaves() -> void
 	assert_eq((c["uses"] as Array).size(), 3)
 
 
+func test_the_wood_is_hidden_with_him_aboard_the_rocket() -> void:
+	_five(m)
+	var c: Dictionary = _at("kettle")
+	_play("kettle", 1)
+	var wood: Node3D = c["n"]["wood%d" % m._carry]
+	lumi.visible = false
+	m._process(0.0)
+	assert_false(wood.visible, "it does not hang over the empty pad")
+	lumi.visible = true
+	m._process(0.0)
+	assert_true(wood.visible)
+
+
 func test_a_save_in_the_middle_comes_back() -> void:
 	_five(m)
 	_play("kettle", 2)

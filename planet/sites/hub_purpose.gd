@@ -759,6 +759,16 @@ func _refresh() -> void:
 		_card_body.visible = body != ""
 		keep_readable(_card_title)
 		keep_readable(_card_body)
+		_fit_body()
+
+
+## A long job in large letters takes a second line: at Text size 130% it ran under the goal card beside it.
+func _fit_body() -> void:
+	var half := (_card.get_parent() as Control).size.x * 0.5 - HudReadable.SAFE - ObjectiveCard.W * Settings.hud_factor() - TITLE_GAP
+	var room := 2.0 * clampf(half, WorldBanner.NARROW * 0.5, WorldBanner.WIDE * 0.5) - _card.get_theme_stylebox("panel").get_minimum_size().x
+	var line := _card_body.get_theme_font("font").get_string_size(_card_body.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, _card_body.get_theme_font_size("font_size")).x
+	_card_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if line > room else TextServer.AUTOWRAP_OFF
+	_card_body.custom_minimum_size.x = room if line > room else 0.0
 
 
 ## [base-card] The card is see-through, and a mast or a ladder behind it ran through its thin letters.
@@ -828,8 +838,8 @@ func _card_says_it() -> bool:
 ## Lumi has begun here (begun()): from there on the base's list is what he is doing.
 func goal_elsewhere() -> bool:
 	var ob: Objectives = _objectives()
-	if ob == null:
-		return false
+	if ob == null or Settings.hud_mode == Settings.HudMode.HIDDEN:
+		return false  # HUD "Hidden" takes the goal card off the screen: this card is the only order then, as before
 	var def: Dictionary = ob.current()
 	if def.is_empty():  # no goal yet: the restart checklist may stand in its place
 		var tut := so.w.get("tutorial") as Tutorial
