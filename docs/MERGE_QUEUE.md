@@ -280,6 +280,16 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-favour-hosts` e1784d53f (PR 556) | the hooks for repairs on Verdance and Ochre |
 | `team/astra-favours-verdance` c700b7134 (PR 557) | six small repairs at Verdance's later bases |
 | `team/astra-codex-new` f9182b8ed (PR 558) | five codex pages for games, races, weather, evenings and small jobs. Nothing opens them yet |
+| `team/astra-number-words` dbb9b6f2c (PR 559) | compact balances round down and prices round up, everywhere |
+| `team/astra-repair-prompts` 325751d8e (PR 560) | the repairs on Verdance show the key or button in use |
+| `team/astra-codex-discoveries` 83c1c6007 (PR 561) | the Around Town pages open at the first encounter |
+| `team/astra-favours-ochre` 31abea8af (PR 562) | six small jobs at Ochre's later bases |
+| `team/astra-timers-paused` 4a5c2c4ed (PR 563) | talk, asides and the storm sign wait while the window is away |
+| `team/astra-evenings-verdance` 8b25a62e6 (PR 564) | four small closing-time scenes over the bunting. Juno's four old lines and the photo captions stay, they belong to what stands on the table |
+| `team/astra-colour-blind` 183e4ecee (PR 565) | shapes beside colours on badges and the command map |
+| `team/astra-favours-count` e1148dc83 (PR 566) | one read-only list of finished favours on all planets |
+| `team/astra-favours-guide` 34cb5522b (PR 567) | the Goals page shows a favour that is half done, with its next step |
+| `team/astra-tidewell-camera` 298c1fe67 (PR 568) | nothing hides Lumi at Saltpan Landing, North Quay and the Ore Barge |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

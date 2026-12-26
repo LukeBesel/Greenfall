@@ -33130,7 +33130,7 @@ msgid "Landing Yard. The sign is fine."
 msgstr ""
 
 #: data/town_evenings.json:towns.garden_row.juno
-msgid "The last job here was closing the glass over the seedlings."
+msgid "The turnip won first prize. It was the only one that entered."
 msgstr ""
 
 #: data/town_evenings.json:towns.garden_row.half
@@ -33138,7 +33138,7 @@ msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
 msgstr ""
 
 #: data/town_evenings.json:towns.garden_row.caption
-msgid "Garden Row. Under glass."
+msgid "Garden Row. First prize, turnip."
 msgstr ""
 
 #: data/town_evenings.json:towns.gantry_works.juno
@@ -33182,7 +33182,7 @@ msgid "Fairground. Everyone's a winner."
 msgstr ""
 
 #: data/town_evenings.json:towns.stack_works.juno
-msgid "They left one furnace warm. It took two days to light it."
+msgid "The cake is a bale with a candle. They saved you the corner."
 msgstr ""
 
 #: data/town_evenings.json:towns.stack_works.half
@@ -33190,7 +33190,7 @@ msgid "White washing at Stack Works, and it stayed white. That's new."
 msgstr ""
 
 #: data/town_evenings.json:towns.stack_works.caption
-msgid "Stack Works. Warm till dawn."
+msgid "Stack Works. Nobody finished their slice."
 msgstr ""
 
 #: data/town_evenings.json:towns.bus_depot.prompt
@@ -33226,7 +33226,7 @@ msgid "E   Taste the water"
 msgstr ""
 
 #: data/town_evenings.json:towns.tank_hill.juno
-msgid "When the needle reached the blue mark, they shut off the pump."
+msgid "It's a tasting. All five are water. The third one is their favourite."
 msgstr ""
 
 #: data/town_evenings.json:towns.tank_hill.half
@@ -33234,11 +33234,11 @@ msgid "Tank Hill is half clean and very well rinsed."
 msgstr ""
 
 #: data/town_evenings.json:towns.tank_hill.caption
-msgid "Tank Hill. Full at dusk."
+msgid "Tank Hill. A good year for water."
 msgstr ""
 
 #: data/town_evenings.json:towns.lake_light.juno
-msgid "The last boat waited for the light on the far bank."
+msgid "Nobody here can swim, so everybody came prepared."
 msgstr ""
 
 #: data/town_evenings.json:towns.lake_light.half
@@ -33246,7 +33246,7 @@ msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
 msgstr ""
 
 #: data/town_evenings.json:towns.lake_light.caption
-msgid "Lake Light. Last boat home."
+msgid "Lake Light. No one got wet."
 msgstr ""
 
 #: data/trash_bin.json:levels[0].name

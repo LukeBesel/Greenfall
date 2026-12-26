@@ -20,9 +20,9 @@
 			"dusk": "frames",
 			"layout": "arc", "table": "turnip", "extra": "", "hats": "flower", "line": "glove", "gnome": 1,
 			"prompt": "E   Join the party",
-			"juno": "The last job here was closing the glass over the seedlings.",
+			"juno": "The turnip won first prize. It was the only one that entered.",
 			"half": "Half of Garden Row is clean. The gardening gloves are out to dry.",
-			"caption": "Garden Row. Under glass."
+			"caption": "Garden Row. First prize, turnip."
 		},
 		"gantry_works": {
 			"layout": "arc", "table": "cupcake", "extra": "hoist", "hats": "cone", "line": "overalls", "gnome": 2,
@@ -49,9 +49,9 @@
 			"dusk": "shutters",
 			"layout": "arc", "table": "bale_cake", "extra": "", "hats": "cone", "line": "vest", "gnome": 0,
 			"prompt": "E   Join the party",
-			"juno": "They left one furnace warm. It took two days to light it.",
+			"juno": "The cake is a bale with a candle. They saved you the corner.",
 			"half": "White washing at Stack Works, and it stayed white. That's new.",
-			"caption": "Stack Works. Warm till dawn."
+			"caption": "Stack Works. Nobody finished their slice."
 		},
 		"bus_depot": {
 			"layout": "queue", "table": "bolts", "extra": "bus_stop", "hats": "", "line": "timetable", "gnome": 1,
@@ -71,17 +71,17 @@
 			"dusk": "gauge",
 			"layout": "arc", "table": "glasses", "extra": "", "hats": "cone", "line": "towel", "gnome": 3,
 			"prompt": "E   Taste the water",
-			"juno": "When the needle reached the blue mark, they shut off the pump.",
+			"juno": "It's a tasting. All five are water. The third one is their favourite.",
 			"half": "Tank Hill is half clean and very well rinsed.",
-			"caption": "Tank Hill. Full at dusk."
+			"caption": "Tank Hill. A good year for water."
 		},
 		"lake_light": {
 			"dusk": "ferry",
 			"layout": "arc", "table": "buoy_cake", "extra": "", "hats": "lifebuoy", "line": "trunks", "gnome": 4,
 			"prompt": "E   Join the party",
-			"juno": "The last boat waited for the light on the far bank.",
+			"juno": "Nobody here can swim, so everybody came prepared.",
 			"half": "Swimming trunks on the line at Lake Light. I haven't asked whose.",
-			"caption": "Lake Light. Last boat home."
+			"caption": "Lake Light. No one got wet."
 		}
 	}
 }

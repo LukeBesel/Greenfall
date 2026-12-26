@@ -33907,16 +33907,16 @@ msgid "Landing Yard. The sign is fine."
 msgstr "[Ļàñðîñĝ Ýàŕð. Ţĥé šîĝñ îš ƒîñé. ~~~~~~~~]"
 
 #: data/town_evenings.json:towns.garden_row.juno
-msgid "The last job here was closing the glass over the seedlings."
-msgstr "[Ţĥé ļàšţ ĵôb ĥéŕé ŵàš çļôšîñĝ ţĥé ĝļàšš ôvéŕ ţĥé šééðļîñĝš. ~~~~~~~~~~~~~~~~~~]"
+msgid "The turnip won first prize. It was the only one that entered."
+msgstr "[Ţĥé ţûŕñîþ ŵôñ ƒîŕšţ þŕîžé. Îţ ŵàš ţĥé ôñļý ôñé ţĥàţ éñţéŕéð. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.garden_row.half
 msgid "Half of Garden Row is clean. The gardening gloves are out to dry."
 msgstr "[Ĥàļƒ ôƒ Ĝàŕðéñ Ŕôŵ îš çļéàñ. Ţĥé ĝàŕðéñîñĝ ĝļôvéš àŕé ôûţ ţô ðŕý. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.garden_row.caption
-msgid "Garden Row. Under glass."
-msgstr "[Ĝàŕðéñ Ŕôŵ. Ûñðéŕ ĝļàšš. ~~~~~]"
+msgid "Garden Row. First prize, turnip."
+msgstr "[Ĝàŕðéñ Ŕôŵ. Fîŕšţ þŕîžé, ţûŕñîþ. ~~~~~~~~]"
 
 #: data/town_evenings.json:towns.gantry_works.juno
 msgid "One cupcake, one crane, six safety checks."
@@ -33959,16 +33959,16 @@ msgid "Fairground. Everyone's a winner."
 msgstr "[Fàîŕĝŕôûñð. Évéŕýôñé'š à ŵîññéŕ. ~~~~~~~~]"
 
 #: data/town_evenings.json:towns.stack_works.juno
-msgid "They left one furnace warm. It took two days to light it."
-msgstr "[Ţĥéý ļéƒţ ôñé ƒûŕñàçé ŵàŕm. Îţ ţôôķ ţŵô ðàýš ţô ļîĝĥţ îţ. ~~~~~~~~~~~~~~~~~]"
+msgid "The cake is a bale with a candle. They saved you the corner."
+msgstr "[Ţĥé çàķé îš à bàļé ŵîţĥ à çàñðļé. Ţĥéý šàvéð ýôû ţĥé çôŕñéŕ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.stack_works.half
 msgid "White washing at Stack Works, and it stayed white. That's new."
 msgstr "[Ŵĥîţé ŵàšĥîñĝ àţ Šţàçķ Ŵôŕķš, àñð îţ šţàýéð ŵĥîţé. Ţĥàţ'š ñéŵ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.stack_works.caption
-msgid "Stack Works. Warm till dawn."
-msgstr "[Šţàçķ Ŵôŕķš. Ŵàŕm ţîļļ ðàŵñ. ~~~~~~~]"
+msgid "Stack Works. Nobody finished their slice."
+msgstr "[Šţàçķ Ŵôŕķš. Ñôbôðý ƒîñîšĥéð ţĥéîŕ šļîçé. ~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.bus_depot.prompt
 msgid "E   Join the queue"
@@ -34003,28 +34003,28 @@ msgid "E   Taste the water"
 msgstr "E   [Ţàšţé ţĥé ŵàţéŕ ~~]"
 
 #: data/town_evenings.json:towns.tank_hill.juno
-msgid "When the needle reached the blue mark, they shut off the pump."
-msgstr "[Ŵĥéñ ţĥé ñééðļé ŕéàçĥéð ţĥé bļûé màŕķ, ţĥéý šĥûţ ôƒƒ ţĥé þûmþ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "It's a tasting. All five are water. The third one is their favourite."
+msgstr "[Îţ'š à ţàšţîñĝ. Àļļ ƒîvé àŕé ŵàţéŕ. Ţĥé ţĥîŕð ôñé îš ţĥéîŕ ƒàvôûŕîţé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.tank_hill.half
 msgid "Tank Hill is half clean and very well rinsed."
 msgstr "[Ţàñķ Ĥîļļ îš ĥàļƒ çļéàñ àñð véŕý ŵéļļ ŕîñšéð. ~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.tank_hill.caption
-msgid "Tank Hill. Full at dusk."
-msgstr "[Ţàñķ Ĥîļļ. Fûļļ àţ ðûšķ. ~~~~~]"
+msgid "Tank Hill. A good year for water."
+msgstr "[Ţàñķ Ĥîļļ. À ĝôôð ýéàŕ ƒôŕ ŵàţéŕ. ~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.lake_light.juno
-msgid "The last boat waited for the light on the far bank."
-msgstr "[Ţĥé ļàšţ bôàţ ŵàîţéð ƒôŕ ţĥé ļîĝĥţ ôñ ţĥé ƒàŕ bàñķ. ~~~~~~~~~~~~~~~]"
+msgid "Nobody here can swim, so everybody came prepared."
+msgstr "[Ñôbôðý ĥéŕé çàñ šŵîm, šô évéŕýbôðý çàmé þŕéþàŕéð. ~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.lake_light.half
 msgid "Swimming trunks on the line at Lake Light. I haven't asked whose."
 msgstr "[Šŵîmmîñĝ ţŕûñķš ôñ ţĥé ļîñé àţ Ļàķé Ļîĝĥţ. Î ĥàvéñ'ţ àšķéð ŵĥôšé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/town_evenings.json:towns.lake_light.caption
-msgid "Lake Light. Last boat home."
-msgstr "[Ļàķé Ļîĝĥţ. Ļàšţ bôàţ ĥômé. ~~~~~~]"
+msgid "Lake Light. No one got wet."
+msgstr "[Ļàķé Ļîĝĥţ. Ñô ôñé ĝôţ ŵéţ. ~~~~~~]"
 
 #: data/trash_bin.json:levels[0].name
 msgid "Core Incinerator"
