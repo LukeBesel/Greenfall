@@ -91,5 +91,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G59 · wind-down | `team/astra-wind-down` | claimed | — | None, starting at `31e8c85eb` | One line each, true for a save with everything done too | None |
 | G60 · radio-more | `team/astra-radio-more` | claimed | — | None, starting at `31e8c85eb` | Never during a film, a race or a job; six translations | None |
 | G27 · bugs-rime-end | `team/astra-bugs-rime-end` | claimed | — | None, starting at `31e8c85eb` | as above | None |
+| X01 · parts-travel | `team/astra-parts-travel` | claimed | — | None, starting at `31e8c85eb` | Parts travel claim at ui/system_map.gd:764. Check local and legacy wallets, no save or icon edits, six languages and regression. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
