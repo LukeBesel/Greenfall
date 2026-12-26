@@ -38,6 +38,10 @@ static func finds_here(key: String) -> int:
 			if not Tunes.first_cd_found():
 				return 1000  # the hidden CDs only show once Lumi owns the first one (Verdance's): never wait for them
 			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.found_on(str(id)) == p).size()
+		"crew_found":  # what the robots turned up while they cleaned (crew_finds.gd)
+			return Treasures.crew_tally(p).x
+		"others_found":  # what other people left at the later bases
+			return Treasures.others_tally(p).x
 	return -1
 
 

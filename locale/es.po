@@ -8239,7 +8239,7 @@ msgstr "Ya vas por la mitad, Lumi. Todavía te oigo."
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:143
+#: story/planet_steps.gd:147
 msgid "Wake base %d of %d"
 msgstr "Despierta la base %d de %d"
 
@@ -28001,7 +28001,7 @@ msgstr "Lanza térmica"
 msgid "Optional study of heated beams. Needed for Heat Pumps."
 msgstr "Estudio opcional de los rayos térmicos. Se requiere para las Bombas de calor."
 
-#: data/research.json:nodes[heat_pumps].name
+#: data/research.json:nodes[heat_pumps].name data/planets/rime/route.json:goals[rime_g_pumps].short
 msgid "Heat Pumps"
 msgstr "Bombas de calor"
 
@@ -28017,7 +28017,7 @@ msgstr "Vallas de dunas"
 msgid "Optional study of windbreaks. Needed for Cold-Hardy Plants."
 msgstr "Estudio opcional de los cortavientos. Se requiere para las Plantas resistentes al frío."
 
-#: data/research.json:nodes[cold_hardy_seeds].name
+#: data/research.json:nodes[cold_hardy_seeds].name data/planets/rime/route.json:goals[rime_g_plants].short
 msgid "Cold-Hardy Plants"
 msgstr "Plantas resistentes al frío"
 
@@ -38544,6 +38544,42 @@ msgstr "Despeja los hexágonos marcados. Después podremos volar a Anvil."
 msgid "The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."
 msgstr "Las cúpulas se empañan otra vez, Lumi. Y mira la factura de la calefacción. Anvil compró calor para una ciudad entera."
 
+#: data/planets/rime/route.json:goals[rime_g_ice].text
+msgid "Lean on a block of clear ice"
+msgstr "Apóyate en un bloque de hielo claro"
+
+#: data/planets/rime/route.json:goals[rime_g_ice].short
+msgid "Lean on the ice"
+msgstr "Apóyate en el hielo"
+
+#: data/planets/rime/route.json:goals[rime_g_ice].why
+msgid "One stands by the trail at every base. Somebody's morning is still inside."
+msgstr "Hay uno junto al sendero de cada base. Dentro sigue la mañana de alguien."
+
+#: data/planets/rime/route.json:goals[rime_pct15].text
+msgid "Clean 15% of Rime"
+msgstr "Limpia el 15% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct15].short
+msgid "Rime to 15%"
+msgstr "Rime al 15%"
+
+#: data/planets/rime/route.json:goals[rime_pct15].why
+msgid "The snow has gone soft round the camps. You can hear it drip from the roofs."
+msgstr "La nieve se ha ablandado alrededor de los campamentos. Se oye gotear de los tejados."
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].text
+msgid "Straighten the Snowbot's scarf"
+msgstr "Colócale la bufanda al Robonieve"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].short
+msgid "The Snowbot's scarf"
+msgstr "La bufanda del Robonieve"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].why
+msgid "Near Lantern Lake: a snowman with a robot inside. Or the other way round."
+msgstr "Cerca del Lago de los Faroles: un muñeco de nieve con un robot dentro. O al revés."
+
 #: data/planets/rime/route.json:goals[rime_plow_3].text
 msgid "Run eight Frost Plows"
 msgstr "Ten ocho Frost Plows en marcha"
@@ -38551,6 +38587,58 @@ msgstr "Ten ocho Frost Plows en marcha"
 #: data/planets/rime/route.json:goals[rime_plow_3].short
 msgid "Eight Frost Plows"
 msgstr "Ocho Frost Plows"
+
+#: data/planets/rime/route.json:goals[rime_plow_3].why
+msgid "Eight roads open at once. Nobody has to wait behind the one in front."
+msgstr "Ocho caminos abiertos a la vez. Nadie tiene que esperar detrás del de delante."
+
+#: data/planets/rime/route.json:goals[rime_g_crew].text
+msgid "Fetch six things the crew found"
+msgstr "Recoge seis cosas que halló el equipo"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].short
+msgid "Six crew finds"
+msgstr "Seis hallazgos del equipo"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].why
+msgid "A small orange flag stands by each one. They are very proud of the spoon."
+msgstr "Hay una banderita naranja junto a cada una. Están muy orgullosos de la cuchara."
+
+#: data/planets/rime/route.json:goals[rime_pct20].text
+msgid "Clean 20% of Rime"
+msgstr "Limpia el 20% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct20].short
+msgid "Rime to 20%"
+msgstr "Rime al 20%"
+
+#: data/planets/rime/route.json:goals[rime_pct20].why
+msgid "A fifth of the moon. The old heat pipes tick again when the sun comes up."
+msgstr "Una quinta parte de la luna. Los viejos tubos de calor crujen otra vez al salir el sol."
+
+#: data/planets/rime/route.json:goals[rime_g_photo].text
+msgid "Photograph three kinds of animals"
+msgstr "Fotografía tres especies de animales"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].short
+msgid "Three animal photos"
+msgstr "Tres fotos de animales"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].why
+msgid "Hares, foxes and penguins come to green ground. Photo Mode is with Juno."
+msgstr "Liebres, zorros y pingüinos van al suelo verde. El modo foto lo tiene Juno."
+
+#: data/planets/rime/route.json:goals[rime_g_base].text
+msgid "Wake one more base"
+msgstr "Despierta una base más"
+
+#: data/planets/rime/route.json:goals[rime_g_base].short
+msgid "One more base"
+msgstr "Una base más"
+
+#: data/planets/rime/route.json:goals[rime_g_base].why
+msgid "Five are left on the rocket's list. The Mess Hall is the one with the soup."
+msgstr "Quedan cinco en la lista del cohete. El Comedor es la de la sopa."
 
 #: data/planets/rime/route.json:goals[rime_pct30].text
 msgid "Clean 30% of Rime"
@@ -38560,6 +38648,70 @@ msgstr "Limpia el 30% de Rime"
 msgid "Rime to 30%"
 msgstr "Rime al 30%"
 
+#: data/planets/rime/route.json:goals[rime_pct30].why
+msgid "The first green shows through the white. The foxes have noticed."
+msgstr "El primer verde asoma entre el blanco. Los zorros ya se han dado cuenta."
+
+#: data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr "Pon una canción en la radio de la base"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr "Pon una canción"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].why
+msgid "It has been quiet here for so long. Music carries a long way over the ice."
+msgstr "Esto ha estado en silencio mucho tiempo. Sobre el hielo, la música llega lejos."
+
+#: data/planets/rime/route.json:goals[rime_g_lush].text
+msgid "Let 3,000 hexes grow lush"
+msgstr "Deja crecer 3.000 hexágonos frondosos"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].short
+msgid "3,000 lush hexes"
+msgstr "3.000 hexágonos frondosos"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].why
+msgid "Nobody has to plant them. Clean ground turns green by itself, even here."
+msgstr "Nadie tiene que plantarlos. El suelo limpio reverdece solo, incluso aquí."
+
+#: data/planets/rime/route.json:goals[rime_pct40].text
+msgid "Clean 40% of Rime"
+msgstr "Limpia el 40% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct40].short
+msgid "Rime to 40%"
+msgstr "Rime al 40%"
+
+#: data/planets/rime/route.json:goals[rime_pct40].why
+msgid "From the rocket you can see it now: a green belt that was not there."
+msgstr "Desde el cohete ya se ve: un cinturón verde que antes no estaba."
+
+#: data/planets/rime/route.json:goals[rime_g_left].text
+msgid "Find six things people left behind"
+msgstr "Encuentra seis cosas olvidadas"
+
+#: data/planets/rime/route.json:goals[rime_g_left].short
+msgid "Things left behind"
+msgstr "Cosas olvidadas"
+
+#: data/planets/rime/route.json:goals[rime_g_left].why
+msgid "The later bases hide one each under the trash: a bell, a toast rack, a saw."
+msgstr "Cada base posterior esconde una bajo la basura: campanilla, tostador, sierra."
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].text
+msgid "Upgrade the Frost Plow to Mk II"
+msgstr "Mejora el Frost Plow a Mk II"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].short
+msgid "Frost Plow to Mk II"
+msgstr "Frost Plow a Mk II"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Frost Plow."
+msgstr "Bahía de robots, Modelos. Una mejora ayuda a todos los Frost Plows."
+
 #: data/planets/rime/route.json:goals[rime_pct50].text
 msgid "Clean 50% of Rime"
 msgstr "Limpia el 50% de Rime"
@@ -38567,6 +38719,134 @@ msgstr "Limpia el 50% de Rime"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "Rime al 50%"
+
+#: data/planets/rime/route.json:goals[rime_pct50].why
+msgid "Half of Rime. The crews have stopped asking when it gets warmer."
+msgstr "Medio Rime. Los equipos ya no preguntan cuándo hará más calor."
+
+#: data/planets/rime/route.json:goals[rime_g_garden].text
+msgid "Put five things in a garden"
+msgstr "Pon cinco cosas en un jardín"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].short
+msgid "Five garden things"
+msgstr "Cinco cosas de jardín"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].why
+msgid "Garden Mode is with Juno. A bench, a lamp, a planter: the frost won't mind."
+msgstr "El modo jardín lo tiene Juno. Banco, lámpara, macetero: a la helada le da igual."
+
+#: data/planets/rime/route.json:goals[rime_g_plants].text
+msgid "Study Cold-Hardy Plants"
+msgstr "Investiga Plantas resistentes al frío"
+
+#: data/planets/rime/route.json:goals[rime_g_plants].why
+msgid "At the workbench, after Dune Fences. Ferns and mosses that like it cold."
+msgstr "En el banco de trabajo, tras Vallas de dunas. Helechos y musgos amigos del frío."
+
+#: data/planets/rime/route.json:goals[rime_pct60].text
+msgid "Clean 60% of Rime"
+msgstr "Limpia el 60% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct60].short
+msgid "Rime to 60%"
+msgstr "Rime al 60%"
+
+#: data/planets/rime/route.json:goals[rime_pct60].why
+msgid "The pipes are warm to the touch again. The heat stays here this time."
+msgstr "Los tubos vuelven a estar tibios. Esta vez el calor se queda aquí."
+
+#: data/planets/rime/route.json:goals[rime_g_animals].text
+msgid "Meet five kinds of animals"
+msgstr "Conoce cinco especies de animales"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].short
+msgid "Five kinds of animals"
+msgstr "Cinco especies"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].why
+msgid "They come where the ground is green. Reindeer come last. They like to be sure."
+msgstr "Vienen donde el suelo está verde. Los renos, los últimos. Quieren estar seguros."
+
+#: data/planets/rime/route.json:goals[rime_g_lights].text
+msgid "See the low northern lights"
+msgstr "Mira la aurora boreal baja"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].short
+msgid "Northern lights"
+msgstr "Aurora boreal"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].why
+msgid "They come on clear, dark nights. Even the robots stop and look up."
+msgstr "Sale en las noches oscuras y despejadas. Hasta los robots se paran a mirar arriba."
+
+#: data/planets/rime/route.json:goals[rime_pct70].text
+msgid "Clean 70% of Rime"
+msgstr "Limpia el 70% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct70].short
+msgid "Rime to 70%"
+msgstr "Rime al 70%"
+
+#: data/planets/rime/route.json:goals[rime_pct70].why
+msgid "What is left lies between the bases. Follow the marker."
+msgstr "Lo que queda está entre las bases. Sigue el marcador."
+
+#: data/planets/rime/route.json:goals[rime_g_bases].text
+msgid "Wake every base on Rime"
+msgstr "Despierta todas las bases de Rime"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].short
+msgid "Every base awake"
+msgstr "Todas las bases"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].why
+msgid "Sixteen in all. The last ones are small, far out and glad of a visit."
+msgstr "Dieciséis en total. Las últimas son pequeñas, están lejos y agradecen la visita."
+
+#: data/planets/rime/route.json:goals[rime_pct80].text
+msgid "Clean 80% of Rime"
+msgstr "Limpia el 80% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct80].short
+msgid "Rime to 80%"
+msgstr "Rime al 80%"
+
+#: data/planets/rime/route.json:goals[rime_pct80].why
+msgid "Four fifths of the moon. At night the ice creaks. It is only stretching."
+msgstr "Cuatro quintas partes de la luna. De noche cruje el hielo. Solo se está estirando."
+
+#: data/planets/rime/route.json:goals[rime_pct90].text
+msgid "Clean 90% of Rime"
+msgstr "Limpia el 90% de Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct90].short
+msgid "Rime to 90%"
+msgstr "Rime al 90%"
+
+#: data/planets/rime/route.json:goals[rime_pct90].why
+msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
+msgstr "Para pasar del 80%, Rime necesita el Núcleo térmico. Está en Anvil."
+
+#: data/planets/rime/route.json:goals[rime_g_pumps].text
+msgid "Study Heat Pumps"
+msgstr "Investiga Bombas de calor"
+
+#: data/planets/rime/route.json:goals[rime_g_pumps].why
+msgid "Rime's heat was sold once. This is how to bring it back, a little at a time."
+msgstr "El calor de Rime se vendió una vez. Así se recupera, poco a poco."
+
+#: data/planets/rime/route.json:goals[rime_pct100].text
+msgid "Clean all of Rime"
+msgstr "Limpia todo Rime"
+
+#: data/planets/rime/route.json:goals[rime_pct100].short
+msgid "Rime to 100%"
+msgstr "Rime al 100%"
+
+#: data/planets/rime/route.json:goals[rime_pct100].why
+msgid "The last of the ice. The whole crew wants to be there when it goes."
+msgstr "El último hielo. Todo el equipo quiere estar ahí cuando se vaya."
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
 msgid "The fisher, Lantern Lake"
@@ -44312,9 +44592,6 @@ msgstr "Entonces me pondré bien derecho."
 
 #~ msgid "No one has retired yet. Old or Mk I-II robots can retire here and look after the nursery garden."
 #~ msgstr "Nadie se ha jubilado todavía. Los robots viejos o Mk I-II pueden jubilarse aquí y cuidar el jardín del vivero."
-
-#~ msgid "Clean 15% of Rime"
-#~ msgstr "Limpia el 15% de Rime"
 
 #~ msgid "Five plows could have that channel open by summer. I should check if Rime has one."
 #~ msgstr "Cinco Plows abrirían ese canal antes del verano. Debería comprobar si Rime tiene verano."

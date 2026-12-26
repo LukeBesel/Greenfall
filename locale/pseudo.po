@@ -8236,7 +8236,7 @@ msgstr "[Ĥàļƒŵàý, Ļûmî. Î çàñ šţîļļ ĥéàŕ ýôû. ~~~~~~~~
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
-#: story/planet_steps.gd:143
+#: story/planet_steps.gd:147
 msgid "Wake base %d of %d"
 msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 
@@ -27998,7 +27998,7 @@ msgstr "[Ţĥéŕmàļ Ļàñçé ~~]"
 msgid "Optional study of heated beams. Needed for Heat Pumps."
 msgstr "[Ôþţîôñàļ šţûðý ôƒ ĥéàţéð béàmš. Ñééðéð ƒôŕ Ĥéàţ Þûmþš. ~~~~~~~~~~~~~~~~]"
 
-#: data/research.json:nodes[heat_pumps].name
+#: data/research.json:nodes[heat_pumps].name data/planets/rime/route.json:goals[rime_g_pumps].short
 msgid "Heat Pumps"
 msgstr "[Ĥéàţ Þûmþš ~]"
 
@@ -28014,7 +28014,7 @@ msgstr "[Ðûñé Féñçéš ~]"
 msgid "Optional study of windbreaks. Needed for Cold-Hardy Plants."
 msgstr "[Ôþţîôñàļ šţûðý ôƒ ŵîñðbŕéàķš. Ñééðéð ƒôŕ Çôļð-Ĥàŕðý Þļàñţš. ~~~~~~~~~~~~~~~~~~]"
 
-#: data/research.json:nodes[cold_hardy_seeds].name
+#: data/research.json:nodes[cold_hardy_seeds].name data/planets/rime/route.json:goals[rime_g_plants].short
 msgid "Cold-Hardy Plants"
 msgstr "[Çôļð-Ĥàŕðý Þļàñţš ~~~]"
 
@@ -38541,6 +38541,42 @@ msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Ţĥéñ ŵé çàñ ƒļý ţ
 msgid "The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."
 msgstr "[Ţĥé ðôméš àŕé ƒôĝĝîñĝ ûþ àĝàîñ, Ļûmî. Àñð ļôôķ àţ ţĥé ĥéàţ bîļļ. Àñvîļ bôûĝĥţ éñôûĝĥ ƒôŕ à ŵĥôļé çîţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/rime/route.json:goals[rime_g_ice].text
+msgid "Lean on a block of clear ice"
+msgstr "[Ļéàñ ôñ à bļôçķ ôƒ çļéàŕ îçé ~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_ice].short
+msgid "Lean on the ice"
+msgstr "[Ļéàñ ôñ ţĥé îçé ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_ice].why
+msgid "One stands by the trail at every base. Somebody's morning is still inside."
+msgstr "[Ôñé šţàñðš bý ţĥé ţŕàîļ àţ évéŕý bàšé. Šômébôðý'š môŕñîñĝ îš šţîļļ îñšîðé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct15].text
+msgid "Clean 15% of Rime"
+msgstr "[Çļéàñ 15% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct15].short
+msgid "Rime to 15%"
+msgstr "[Ŕîmé ţô 15% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct15].why
+msgid "The snow has gone soft round the camps. You can hear it drip from the roofs."
+msgstr "[Ţĥé šñôŵ ĥàš ĝôñé šôƒţ ŕôûñð ţĥé çàmþš. Ýôû çàñ ĥéàŕ îţ ðŕîþ ƒŕôm ţĥé ŕôôƒš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].text
+msgid "Straighten the Snowbot's scarf"
+msgstr "[Šţŕàîĝĥţéñ ţĥé Šñôŵbôţ'š šçàŕƒ ~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].short
+msgid "The Snowbot's scarf"
+msgstr "[Ţĥé Šñôŵbôţ'š šçàŕƒ ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].why
+msgid "Near Lantern Lake: a snowman with a robot inside. Or the other way round."
+msgstr "[Ñéàŕ Ļàñţéŕñ Ļàķé: à šñôŵmàñ ŵîţĥ à ŕôbôţ îñšîðé. Ôŕ ţĥé ôţĥéŕ ŵàý ŕôûñð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/route.json:goals[rime_plow_3].text
 msgid "Run eight Frost Plows"
 msgstr "[Ŕûñ éîĝĥţ Fŕôšţ Þļôŵš ~~~~]"
@@ -38548,6 +38584,58 @@ msgstr "[Ŕûñ éîĝĥţ Fŕôšţ Þļôŵš ~~~~]"
 #: data/planets/rime/route.json:goals[rime_plow_3].short
 msgid "Eight Frost Plows"
 msgstr "[Éîĝĥţ Fŕôšţ Þļôŵš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_plow_3].why
+msgid "Eight roads open at once. Nobody has to wait behind the one in front."
+msgstr "[Éîĝĥţ ŕôàðš ôþéñ àţ ôñçé. Ñôbôðý ĥàš ţô ŵàîţ béĥîñð ţĥé ôñé îñ ƒŕôñţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].text
+msgid "Fetch six things the crew found"
+msgstr "[Féţçĥ šîx ţĥîñĝš ţĥé çŕéŵ ƒôûñð ~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].short
+msgid "Six crew finds"
+msgstr "[Šîx çŕéŵ ƒîñðš ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].why
+msgid "A small orange flag stands by each one. They are very proud of the spoon."
+msgstr "[À šmàļļ ôŕàñĝé ƒļàĝ šţàñðš bý éàçĥ ôñé. Ţĥéý àŕé véŕý þŕôûð ôƒ ţĥé šþôôñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct20].text
+msgid "Clean 20% of Rime"
+msgstr "[Çļéàñ 20% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct20].short
+msgid "Rime to 20%"
+msgstr "[Ŕîmé ţô 20% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct20].why
+msgid "A fifth of the moon. The old heat pipes tick again when the sun comes up."
+msgstr "[À ƒîƒţĥ ôƒ ţĥé môôñ. Ţĥé ôļð ĥéàţ þîþéš ţîçķ àĝàîñ ŵĥéñ ţĥé šûñ çôméš ûþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].text
+msgid "Photograph three kinds of animals"
+msgstr "[Þĥôţôĝŕàþĥ ţĥŕéé ķîñðš ôƒ àñîmàļš ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].short
+msgid "Three animal photos"
+msgstr "[Ţĥŕéé àñîmàļ þĥôţôš ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].why
+msgid "Hares, foxes and penguins come to green ground. Photo Mode is with Juno."
+msgstr "[Ĥàŕéš, ƒôxéš àñð þéñĝûîñš çômé ţô ĝŕééñ ĝŕôûñð. Þĥôţô Môðé îš ŵîţĥ Ĵûñô. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_base].text
+msgid "Wake one more base"
+msgstr "[Ŵàķé ôñé môŕé bàšé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_base].short
+msgid "One more base"
+msgstr "[Ôñé môŕé bàšé ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_base].why
+msgid "Five are left on the rocket's list. The Mess Hall is the one with the soup."
+msgstr "[Fîvé àŕé ļéƒţ ôñ ţĥé ŕôçķéţ'š ļîšţ. Ţĥé Méšš Ĥàļļ îš ţĥé ôñé ŵîţĥ ţĥé šôûþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:goals[rime_pct30].text
 msgid "Clean 30% of Rime"
@@ -38557,6 +38645,70 @@ msgstr "[Çļéàñ 30% oƒ Ŕîmé ~~~]"
 msgid "Rime to 30%"
 msgstr "[Ŕîmé ţô 30% ~]"
 
+#: data/planets/rime/route.json:goals[rime_pct30].why
+msgid "The first green shows through the white. The foxes have noticed."
+msgstr "[Ţĥé ƒîŕšţ ĝŕééñ šĥôŵš ţĥŕôûĝĥ ţĥé ŵĥîţé. Ţĥé ƒôxéš ĥàvé ñôţîçéð. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr "[Þļàý à šôñĝ ôñ ţĥé bàšé ŕàðîô ~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr "[Þļàý à šôñĝ ~]"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].why
+msgid "It has been quiet here for so long. Music carries a long way over the ice."
+msgstr "[Îţ ĥàš bééñ qûîéţ ĥéŕé ƒôŕ šô ļôñĝ. Mûšîç çàŕŕîéš à ļôñĝ ŵàý ôvéŕ ţĥé îçé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].text
+msgid "Let 3,000 hexes grow lush"
+msgstr "[Ļéţ 3,000 ĥéxéš ĝŕôŵ ļûšĥ ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].short
+msgid "3,000 lush hexes"
+msgstr "[3,000 ļûšĥ ĥéxéš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].why
+msgid "Nobody has to plant them. Clean ground turns green by itself, even here."
+msgstr "[Ñôbôðý ĥàš ţô þļàñţ ţĥém. Çļéàñ ĝŕôûñð ţûŕñš ĝŕééñ bý îţšéļƒ, évéñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct40].text
+msgid "Clean 40% of Rime"
+msgstr "[Çļéàñ 40% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct40].short
+msgid "Rime to 40%"
+msgstr "[Ŕîmé ţô 40% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct40].why
+msgid "From the rocket you can see it now: a green belt that was not there."
+msgstr "[Fŕôm ţĥé ŕôçķéţ ýôû çàñ šéé îţ ñôŵ: à ĝŕééñ béļţ ţĥàţ ŵàš ñôţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_left].text
+msgid "Find six things people left behind"
+msgstr "[Fîñð šîx ţĥîñĝš þéôþļé ļéƒţ béĥîñð ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_left].short
+msgid "Things left behind"
+msgstr "[Ţĥîñĝš ļéƒţ béĥîñð ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_left].why
+msgid "The later bases hide one each under the trash: a bell, a toast rack, a saw."
+msgstr "[Ţĥé ļàţéŕ bàšéš ĥîðé ôñé éàçĥ ûñðéŕ ţĥé ţŕàšĥ: à béļļ, à ţôàšţ ŕàçķ, à šàŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].text
+msgid "Upgrade the Frost Plow to Mk II"
+msgstr "[Ûþĝŕàðé ţĥé Fŕôšţ Þļôŵ ţô Mķ ÎÎ ~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].short
+msgid "Frost Plow to Mk II"
+msgstr "[Fŕôšţ Þļôŵ ţô Mķ ÎÎ ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Frost Plow."
+msgstr "[Bôţ Bàý, Môðéļš. Ôñé ûþĝŕàðé ĥéļþš évéŕý Fŕôšţ Þļôŵ. ~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/route.json:goals[rime_pct50].text
 msgid "Clean 50% of Rime"
 msgstr "[Çļéàñ 50% oƒ Ŕîmé ~~~]"
@@ -38564,6 +38716,134 @@ msgstr "[Çļéàñ 50% oƒ Ŕîmé ~~~]"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "[Ŕîmé ţô 50% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct50].why
+msgid "Half of Rime. The crews have stopped asking when it gets warmer."
+msgstr "[Ĥàļƒ ôƒ Ŕîmé. Ţĥé çŕéŵš ĥàvé šţôþþéð àšķîñĝ ŵĥéñ îţ ĝéţš ŵàŕméŕ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].text
+msgid "Put five things in a garden"
+msgstr "[Þûţ ƒîvé ţĥîñĝš îñ à ĝàŕðéñ ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].short
+msgid "Five garden things"
+msgstr "[Fîvé ĝàŕðéñ ţĥîñĝš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].why
+msgid "Garden Mode is with Juno. A bench, a lamp, a planter: the frost won't mind."
+msgstr "[Ĝàŕðéñ Môðé îš ŵîţĥ Ĵûñô. À béñçĥ, à ļàmþ, à þļàñţéŕ: ţĥé ƒŕôšţ ŵôñ'ţ mîñð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plants].text
+msgid "Study Cold-Hardy Plants"
+msgstr "[Šţûðý Çôļð-Ĥàŕðý Þļàñţš ~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plants].why
+msgid "At the workbench, after Dune Fences. Ferns and mosses that like it cold."
+msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, àƒţéŕ Ðûñé Féñçéš. Féŕñš àñð môššéš ţĥàţ ļîķé îţ çôļð. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct60].text
+msgid "Clean 60% of Rime"
+msgstr "[Çļéàñ 60% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct60].short
+msgid "Rime to 60%"
+msgstr "[Ŕîmé ţô 60% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct60].why
+msgid "The pipes are warm to the touch again. The heat stays here this time."
+msgstr "[Ţĥé þîþéš àŕé ŵàŕm ţô ţĥé ţôûçĥ àĝàîñ. Ţĥé ĥéàţ šţàýš ĥéŕé ţĥîš ţîmé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].text
+msgid "Meet five kinds of animals"
+msgstr "[Mééţ ƒîvé ķîñðš ôƒ àñîmàļš ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].short
+msgid "Five kinds of animals"
+msgstr "[Fîvé ķîñðš ôƒ àñîmàļš ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].why
+msgid "They come where the ground is green. Reindeer come last. They like to be sure."
+msgstr "[Ţĥéý çômé ŵĥéŕé ţĥé ĝŕôûñð îš ĝŕééñ. Ŕéîñðééŕ çômé ļàšţ. Ţĥéý ļîķé ţô bé šûŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].text
+msgid "See the low northern lights"
+msgstr "[Šéé ţĥé ļôŵ ñôŕţĥéŕñ ļîĝĥţš ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].short
+msgid "Northern lights"
+msgstr "[Ñôŕţĥéŕñ ļîĝĥţš ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].why
+msgid "They come on clear, dark nights. Even the robots stop and look up."
+msgstr "[Ţĥéý çômé ôñ çļéàŕ, ðàŕķ ñîĝĥţš. Évéñ ţĥé ŕôbôţš šţôþ àñð ļôôķ ûþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct70].text
+msgid "Clean 70% of Rime"
+msgstr "[Çļéàñ 70% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct70].short
+msgid "Rime to 70%"
+msgstr "[Ŕîmé ţô 70% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct70].why
+msgid "What is left lies between the bases. Follow the marker."
+msgstr "[Ŵĥàţ îš ļéƒţ ļîéš béţŵééñ ţĥé bàšéš. Fôļļôŵ ţĥé màŕķéŕ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].text
+msgid "Wake every base on Rime"
+msgstr "[Ŵàķé évéŕý bàšé ôñ Ŕîmé ~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].short
+msgid "Every base awake"
+msgstr "[Évéŕý bàšé àŵàķé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].why
+msgid "Sixteen in all. The last ones are small, far out and glad of a visit."
+msgstr "[Šîxţééñ îñ àļļ. Ţĥé ļàšţ ôñéš àŕé šmàļļ, ƒàŕ ôûţ àñð ĝļàð ôƒ à vîšîţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct80].text
+msgid "Clean 80% of Rime"
+msgstr "[Çļéàñ 80% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct80].short
+msgid "Rime to 80%"
+msgstr "[Ŕîmé ţô 80% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct80].why
+msgid "Four fifths of the moon. At night the ice creaks. It is only stretching."
+msgstr "[Fôûŕ ƒîƒţĥš ôƒ ţĥé môôñ. Àţ ñîĝĥţ ţĥé îçé çŕéàķš. Îţ îš ôñļý šţŕéţçĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct90].text
+msgid "Clean 90% of Rime"
+msgstr "[Çļéàñ 90% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct90].short
+msgid "Rime to 90%"
+msgstr "[Ŕîmé ţô 90% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct90].why
+msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
+msgstr "[Þàšţ 80%, Ŕîmé ñééðš ţĥé Ĥéàţ Çôŕé. Îţ îš ƒôûñð ôñ Àñvîļ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_pumps].text
+msgid "Study Heat Pumps"
+msgstr "[Šţûðý Ĥéàţ Þûmþš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_pumps].why
+msgid "Rime's heat was sold once. This is how to bring it back, a little at a time."
+msgstr "[Ŕîmé'š ĥéàţ ŵàš šôļð ôñçé. Ţĥîš îš ĥôŵ ţô bŕîñĝ îţ bàçķ, à ļîţţļé àţ à ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct100].text
+msgid "Clean all of Rime"
+msgstr "[Çļéàñ àļļ ôƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct100].short
+msgid "Rime to 100%"
+msgstr "[Ŕîmé ţô 100% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct100].why
+msgid "The last of the ice. The whole crew wants to be there when it goes."
+msgstr "[Ţĥé ļàšţ ôƒ ţĥé îçé. Ţĥé ŵĥôļé çŕéŵ ŵàñţš ţô bé ţĥéŕé ŵĥéñ îţ ĝôéš. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
 msgid "The fisher, Lantern Lake"
