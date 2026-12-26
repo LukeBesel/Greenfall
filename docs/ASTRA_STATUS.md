@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:49 UTC
+26 December 2026 · 10:50 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -106,5 +106,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G99 · favours-ochre | `team/astra-favours-ochre` | claimed | — | None, starting at `81bc541b9` | as favours-verdance | None |
 | G106 · save-migration-tests | `team/astra-save-migration-tests` | claimed | — | None, starting at `81bc541b9` | One test per step; propose, don't edit, what you find | None |
 | G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `81bc541b9` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
+| X03 · place-chat-reader | `team/astra-place-chat-reader` | claimed | — | None, starting at `81bc541b9` | Match physical landmarks on all worlds. Check departure, save, one-time delivery, stale tags and earlier chat pools. Run after G110. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
