@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 20:44 UTC
+26 December 2026 · 20:47 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A21 · robots-planets | `team/astra-robots-planets` · [a6e2cb8e0](https://github.com/LukeBesel/Greenfall/commit/a6e2cb8e002ce6da137570aa068f5e074505be99) | UNFINISHED | — | All five rigs, joint-local GLBs, shared helmet, generators, still Low Locker selection, GUT regression and Mk III hardware on GitHub. Keeper, Sifter, Cutter and crane fit corrections checked on meshes. First pass of all 20 looks inspected in V8. | Refresh remaining full-size sheets, document and open draft. Godot import, GUT, game rendering, quit/load and travel unrun here. | Please check stopping and immediately restarting a Dredger near the top of its swing. The existing cable easing can still carry a jaw across the turret in simulated rapid restarts. Timings and behavior unchanged. |
+| A21 · robots-planets | `team/astra-robots-planets` · [38164ba9c](https://github.com/LukeBesel/Greenfall/commit/38164ba9cb42bd5f4b8c293cef85783b1ec74707) | CODE READY | [#665](https://github.com/LukeBesel/Greenfall/pull/665) | Five rigs and shared helmet, 4 levels, 6 sheets and generators. Verified 3,203,720 GLB bytes, 126 High/Low pairs and 61 Far sections, eye and motion checks, separate reviews. New GUT coverage for cold Low previews and mesh swaps. | Godot import and GUT, actual frame cost, game High and Low, cold Mk I Locker and crowd, quit/load, travel and return. Studio sheets inspected. Not seen drawn in Godot here. | Please check stopping and immediately restarting a Dredger near the top of its swing. The existing cable easing can still carry a jaw across the turret in simulated rapid restarts. Timings and behavior unchanged. |
 
 ## Released without a patch
 
