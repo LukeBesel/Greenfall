@@ -206,6 +206,14 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Astra, `team/astra-marks-tidewell` f9aa67d89 (PR 457) | Tidewell: something new at each cleaning mark |
 | PR 459, `team/lumi-squeeze` 51b3661ad | Lumi strains over a bale and is relieved when it is out |
 | The lead, `team/juno-zoom` 9dea202ed, then d010b1b00 (PR 462) | the map zooms in to the ground and on to Lumi; his mark and those of the bases are much smaller |
+| Astra, `team/astra-marks-ochre` a8c33ead7 (PR 455) | Ochre: something new at each cleaning mark. Five of the 21 stood in the way of the base or the Museum and were moved |
+| Astra, `team/astra-marks-anvil` 2360a8cb3 (PR 458) | the same for Anvil |
+| Astra, `team/astra-evenings-tidewell` 89e7fd863, `-rime` 96c5c1c0b, `-anvil` e548eb48c (PRs 460, 461, 463) | four bases on each planet have an evening of their own at half clean |
+| Astra, `team/astra-bugs-new-bodies` 3094f7f90 (PR 466) | robots neither talk nor act during a film or a story line |
+| Astra, `team/astra-robot-talk` 03fec74b5 (PR 465) | twelve small habits of robots on planets 2 to 5 |
+| Astra, `team/astra-goals-tidewell` 72dcea3b9 (PR 464) | Tidewell: goals up to 100% |
+| `team/minigames-toss` 6781c1145, `team/minigames-cans` 10c71713 (PRs 446, 468) | Trash Toss and Can Alley |
+| `team/first-cd-dune` ec932d6bc (PR 477) | Dune Caravan is the first CD |
 | (here) | every later planet starts from nothing: no money, Parts or robots. Planets landed on from now on have Parts of their own (`own_parts`); older saves keep the shared purse |
 | (here) | Juno mentions the Parts Finder once, when it can first be built (`robots/sphere/finder_tip.gd`) |
 | (here) | no patches that stand out in the ground: Anvil's heaps and sand (`KitMesh.own_dirt`), Ochre's paving, pools and Bench Cut's wall, Rime's snow heaps (`RimeHubSite.bank_snow`), Tidewell's ore holds, and a ragged edge between clean and dirty hexes |
