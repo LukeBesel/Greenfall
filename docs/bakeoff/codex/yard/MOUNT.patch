@@ -1,0 +1,152 @@
+diff --git a/systems/camp/yard_models.gd b/systems/camp/yard_models.gd
+--- a/systems/camp/yard_models.gd
++++ b/systems/camp/yard_models.gd
+@@ -13,5 +13,11 @@
+ const CHARGER: String = "res://assets/yard/charger.glb"
+ const SIGNAL: String = "res://assets/yard/signal.glb"
+-const LOCKER: String = "res://assets/yard/locker.glb"
++const LOCKER: String = "res://assets/yard/locker.glb"
++const BENCH_KITS: String = "res://assets/yard/bench_levels.glb"
++const REFITS: Dictionary = {
++	"res://assets/yard/conveyor.glb": ["Pad", "belt_speed", 10],
++	"res://assets/yard/baler.glb": ["Body", "baler_speed", 10],
++	"res://assets/yard/recycler.glb": ["Body", "recycler_yield", 12],
++}
+ const PATHS: Array[String] = [BENCH, BAY, BIN, CHARGER, SIGNAL, LOCKER, "res://assets/yard/shelter.glb",
+ 	"res://assets/yard/baler.glb", "res://assets/yard/conveyor.glb", "res://assets/yard/conveyor_belt.glb", "res://assets/yard/recycler.glb", "res://assets/yard/fabricator.glb",
+@@ -59,6 +65,12 @@
+ ## parts back from the graphics card, which would hold up the frame an upgrade is bought in.
+ static func join_ahead() -> void:
+-	for path: String in [BIN, CHARGER, SIGNAL]:
+-		await fetch(path)
++	for path: String in [BIN, CHARGER, SIGNAL, BENCH, BENCH_KITS]:
++		await fetch(path)
++	for original: String in REFITS:
++		await fetch(original.get_basename() + "_levels.glb")
++		await BuildBudget.check("yard refits")
++	for part: String in ["Desk", "Requests"]:
++		_far_bench(true, part)
++		await BuildBudget.check("yard bench")
+ 	var low: bool = _on_low()
+ 	for l: int in range(TrashBin.level(), 6):
+@@ -180,5 +192,5 @@
+ 	var tools: Dictionary = {}  # Material -> SurfaceTool
+ 	for r: Array in rows:
+-		var m: Mesh = mesh(path, r[0])
++		var m: Mesh = mesh(str(r[2]) if r.size() > 2 else path, r[0])
+ 		for s: int in m.get_surface_count():
+ 			var mat: Material = m.surface_get_material(s)
+@@ -210,5 +222,40 @@
+ 		f.set_meta("yard_lamps", true)
+ 		show_lamps(f)
+-	return node
++	if REFITS.has(path):
++		var spec: Array = REFITS[path]
++		if part == str(spec[0]):
++			node.set_meta("yard_stock", path)
++			node.add_to_group("yard_refit_" + str(spec[1]))
++			_refit(node, GameState.level_of(str(spec[1])))
++			if not EventBus.upgrade_bought.is_connected(_refit_bought):
++				EventBus.upgrade_bought.connect(_refit_bought)
++	return node
++
++
++static func _refit_bought(id: String, level: int) -> void:
++	if id not in ["belt_speed", "baler_speed", "recycler_yield"]:
++		return
++	var tree := Engine.get_main_loop() as SceneTree
++	for n: Node in tree.get_nodes_in_group("yard_refit_" + id):
++		_refit(n as MeshInstance3D, level)
++
++
++static func _refit(node: MeshInstance3D, level: int) -> void:
++	var stock: String = str(node.get_meta("yard_stock"))
++	var spec: Array = REFITS[stock]
++	var step: int = clampi(level, 0, int(spec[2]))
++	var path: String = stock if step == 0 else stock.get_basename() + "_levels.glb"
++	var part: String = str(spec[0]) + ("" if step == 0 else "L%02d" % step)
++	var data: Array = node.get_meta("yard_lod")
++	if data[0] == path and data[1] == part:
++		return
++	node.set_meta("yard_lod", [path, part, data[2]])
++	_show_lod(node, _on_low())
++	var far := node.get_node_or_null(str(spec[0]) + "Far") as MeshInstance3D
++	if far:
++		far.mesh = mesh(path, part + "Far")
++		for s: int in far.mesh.get_surface_count():
++			far.set_surface_override_material(s, null)
++		show_lamps(far)
+
+
+@@ -251,5 +298,5 @@
+
+ static func bench_far(body: MeshInstance3D) -> void:
+-	_far(body, "BenchFar", _far_bench(true), BENCH_NEAR_M)
++	_far(body, "BenchFar", _far_bench(true, _bench_kit()), BENCH_NEAR_M)
+ 	_far_bench(false)  # made now, so the repair itself builds nothing
+
+@@ -261,9 +308,30 @@
+ 	if worn and mesh(BENCH, part + "Worn"):
+ 		part += "Worn"
+-	node.mesh = _lod_mesh(_on_low(), BENCH, part)
+-
+-
+-## The whole bench as one far mesh, each part where it ends up in that state.
+-static func _far_bench(ok: bool) -> Mesh:
++	if part == "Upper" and not worn:
++		var kit: String = _bench_kit()
++		if kit != "":
++			node.mesh = _lod_mesh(_on_low(), BENCH_KITS, kit)
++			return
++	node.mesh = _lod_mesh(_on_low(), BENCH, part)
++
++
++static func _bench_kit() -> String:
++	var t: int = int(GameState.flags["bench_tier"]) if GameState.flags.has("bench_tier") else BenchTiers.legacy_tier()
++	return "Requests" if t >= 4 else ("Desk" if t == 3 else "")
++
++
++static func refresh_benches() -> void:
++	var tree := Engine.get_main_loop() as SceneTree
++	for body: Node in tree.get_nodes_in_group("yard_bench"):
++		if not bool(body.get_meta("bench_upright", false)):
++			continue
++		var upper := body.get_node_or_null("Upper") as MeshInstance3D
++		if upper:
++			show_state(upper)
++		bench_far_state(body, true)
++
++
++## The whole bench as one far mesh, each part where it ends up in that state.
++static func _far_bench(ok: bool, kit: String = "") -> Mesh:
+ 	var end: String = "Far" if ok else "WornFar"
+ 	var rows: Array = [["Body" + end, Transform3D.IDENTITY], ["Upper" + end, UPPER_FIXED if ok else UPPER_BROKEN],
+@@ -271,5 +339,8 @@
+ 	if not ok:
+ 		rows.append(["ScrapsFar", Transform3D.IDENTITY])
+-	return _join("bench " + end, BENCH, rows)
++	if ok and kit != "":
++		rows[1] = [kit + end, UPPER_FIXED, BENCH_KITS]
++		return _join("bench " + kit + end, BENCH, rows)
++	return _join("bench " + end, BENCH, rows)
+
+
+@@ -277,5 +348,5 @@
+ 	var far := body.get_node_or_null("BenchFar") as MeshInstance3D
+ 	if far:
+-		far.mesh = _far_bench(ok)
++		far.mesh = _far_bench(ok, _bench_kit() if ok else "")
+
+
+diff --git a/ui/bench_tiers.gd b/ui/bench_tiers.gd
+--- a/ui/bench_tiers.gd
++++ b/ui/bench_tiers.gd
+@@ -127,5 +127,7 @@
+ 	var t: int = tier() + 1
+ 	GameState.flags["bench_tier"] = t
+-	GameState.inc_stat("bench_tiers")
++	GameState.inc_stat("bench_tiers")
++	if t >= 3:
++		YardModels.refresh_benches()
+ 	for rid: Variant in def(t).get("grants_research", []):  # the Bot Bay brings Salvage Logic: robots right away
+ 		Research.grant(str(rid))
