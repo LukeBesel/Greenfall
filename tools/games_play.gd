@@ -4,6 +4,9 @@ extends Node
 ##       --orbit-planet=PLANET --no-intro --rocket-tier=9 --hop-skip --game=ID
 ## `--game-miss=M`: how badly the player aims (metres, default 0.5). `--game-runs=N`: so many games.
 ## `--game-free`: throws trash about with what the first game unlocks, into the bin too (its own checks).
+## `--game-level=N`: the base is woken and has this level, as in a real game.
+## `--game-perks`: throws a little beside a bin with and without the lucky hand, and snowballs on Rime.
+## `--game-away`: leaves in the middle of a game, by foot and by rocket, and comes back.
 ## `--game-glide`: hops and glides (what Beetle Bop unlocks).
 ## `--game-save` saves at the end; a second start without --fresh, with `--game-look`, prints what is kept.
 ## `--game-film=DIR`: numbered pictures, every `--game-every=N` frames; `--game-shots=N`: no more than that.
@@ -42,7 +45,7 @@ func _go() -> void:
 	var id: String = DevHooks.get_s("game", "")
 	if DevHooks.has("game-look"):
 		print("[game] SAVED %s: %s, won %s, thrown %s, stats %s, hats %s" % [id, YardGames.saved(id), GameState.flags.get("games_won", []), GameState.flags.get("throw_best", {}), GameState.stats.get("throw_far_m", 0), GameState.flags.get("style_earned", [])])
-		_say("throwing is still unlocked", YardGames.perk("throw"))
+		_say("what it unlocks is still there", YardGames.perk(str(games.def_of(id).get("perk", ""))))
 		return _end()
 	var def: Dictionary = games.def_of(id)
 	if def.is_empty():
@@ -51,6 +54,10 @@ func _go() -> void:
 	if int(def["site"]) > 0:
 		_say("flown to site %d" % int(def["site"]), await OrbitSites.of(world).hop_to(int(def["site"])))
 		await _seconds(6.0)
+	if DevHooks.has("game-level"):  # the base as it is when the board goes up: woken
+		HubPlan.state(int(def["site"]))["woken"] = true
+		so.globe.site_manager.set_level(int(def["site"]), int(DevHooks.get_f("game-level", 2.0)))
+		await _seconds(4.0)
 	print("[game] its ground: %d hexes, %d under trash" % [games.cells(def).size(), games.trash_left(def)])
 	for c: int in games.cells(def):
 		(world.get("field") as SphereField).force_clean(c)
@@ -82,6 +89,10 @@ func _go() -> void:
 		await _seconds(3.0)
 	if DevHooks.has("game-free"):
 		await _free()
+	if DevHooks.has("game-perks"):
+		await _perks()
+	if DevHooks.has("game-away"):
+		await _away(id)
 	if DevHooks.has("game-glide"):
 		await _glide()
 	if DevHooks.has("game-save"):
@@ -298,6 +309,74 @@ static func _lob(m: float, high: float) -> float:
 	var v2: float = Arm.SPEED * Arm.SPEED
 	var root: float = v2 * v2 - Thrown.GRAVITY * (Thrown.GRAVITY * m * m + 2.0 * high * v2)
 	return minf(PI * 0.25 if root < 0.0 else _rise_for(m, high), Arm.UP_AT_TOP)
+
+
+## The lucky hand bends a throw that would miss the bin; on Rime an empty chest gives snowballs.
+func _perks() -> void:
+	var chest: Compartment = lumi.compartment
+	var depot: Depot = world.get("depot") as Depot
+	if games.planet != "rime" and depot != null:
+		if not depot.standing:
+			depot.set_standing(true)
+		var mouth: Vector3 = depot.mouth_world()
+		var way: Vector3 = lumi.global_position.slide(mouth.normalized()).normalized()
+		var beside: Vector3 = mouth + way.cross(mouth.normalized()) * 2.4
+		for lucky: bool in [false, true]:
+			GameState.flags["games_won"] = ["toss", "catch"] if lucky else ["toss"]
+			chest.from_dict({"contents": {"metal": 3.0}, "fill": 3.0})
+			var stand: Vector3 = (mouth + way * 11.0).normalized()
+			lumi.place_on_sphere(so.globe.terrain.ground(stand) + stand * 0.4, -way)
+			cam.reset_frame(-way)
+			await _seconds(0.6)
+			Input.action_press("drop")
+			for k: int in 50:
+				var from: Vector3 = lumi.global_position + lumi.up() * 1.15
+				_look(beside, _lob(Thrown.along(from, beside), (beside - from).dot(lumi.up())), 0.2)
+				await get_tree().physics_frame
+			Input.action_release("drop")
+			await _seconds(4.0)
+			_say("2.4 m beside the bin, lucky hand %s: %.2f left the chest" % [lucky, 3.0 - chest.fill], (chest.fill < 2.99) == lucky)
+	if games.planet == "rime":
+		for won: bool in [false, true]:
+			GameState.flags["games_won"] = ["snow"] if won else []
+			chest.from_dict({"contents": {}, "fill": 0.0})
+			await _seconds(0.5)
+			Input.action_press("drop")
+			await _seconds(0.5)
+			_say("an empty chest %s a snowball" % ("gives" if won else "gives no"), games.free.arm.aiming == won)
+			Input.action_release("drop")
+			await _seconds(4.0)
+			_say("it burst, the chest is empty, no record", games.free._air.is_empty() and chest.fill == 0.0 and YardGames.throw_best("far") == 0.0)
+
+
+## Out of a game on foot and by rocket: hands, view and board as they should be.
+func _away(id: String) -> void:
+	var def: Dictionary = games.def_of(id)
+	var sites: OrbitSites = OrbitSites.of(world)
+	var view: Camera3D = get_viewport().get_camera_3d()
+	var far: float = cam.distance
+	for by_rocket: bool in [false, true]:
+		games.start(id)
+		await _seconds(1.0)
+		if by_rocket:
+			_say("the rocket leaves in the middle of a game", await sites.hop_to(int(def["site"]) + 1))
+			await _seconds(4.0)
+		else:
+			lumi.place_on_sphere(games.spot(games.line_xf(def), 0.0, -24.0, 0.4), games.line_xf(def).basis.z)
+			await _seconds(1.0)
+		print("[game] game %s, busy hands %s, same view %s, distance %.2f was %.2f" % [games.game, lumi.hands_busy, get_viewport().get_camera_3d() == view, cam.distance, far])
+		_say("the game is left", games.game == null and not lumi.hands_busy and get_viewport().get_camera_3d() == view and is_equal_approx(cam.distance, far))
+	_say("its board is gone from here", games._boards.is_empty())
+	_say("back again", await sites.hop_to(int(def["site"])))
+	await _seconds(5.0)
+	var board: Transform3D = games.board_xf(def)
+	lumi.place_on_sphere(board.origin + board.basis.z * 1.8 + board.origin.normalized() * 0.4, -board.basis.z)
+	await _seconds(1.5)
+	_say("the board stands again", games._boards.has(id))
+	games.start(id)
+	await _seconds(0.5)
+	_say("and plays", games.game != null)
+	games.call("_leave")
 
 
 # --- What every game needs ----------------------------------------------------------------------------

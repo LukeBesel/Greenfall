@@ -16,6 +16,7 @@ func _ready() -> void:
 
 func _go() -> void:
 	world = get_parent()
+	RenderingServer.render_loop_enabled = not DevHooks.has("lane-map")
 	while Loader.busy() or OrbitSites.of(world) == null or OrbitSites.of(world).purpose == null:
 		await get_tree().process_frame
 	await get_tree().create_timer(3.0).timeout
@@ -27,6 +28,9 @@ func _go() -> void:
 			await get_tree().process_frame
 		await get_tree().create_timer(6.0).timeout
 	var f: Transform3D = so.globe.site_manager.sites[site]["transform"]
+	if DevHooks.has("lane-map"):
+		await _map(so, f, site)
+		return
 	var reach: TargetReach = TargetReach.for_world(world, true)
 	var field: SphereField = world.get("field")
 	var races: Races = world.get_node("Races")
@@ -73,19 +77,54 @@ func _go() -> void:
 			break
 		var cells: Dictionary = {}
 		var near: float = INF
+		var low: float = INF
 		for a: float in range(0, int(long) + 1, 2):
 			for s: float in [-wide * 0.5, 0.0, wide * 0.5]:
 				var p: Vector2 = d["at"] + d["on"] * (a - 3.0) + d["side"] * s
 				var up: Vector3 = _up(f, p.x, p.y)
 				cells[so.globe.grid.cell_at(up)] = true
+				low = minf(low, so.globe.terrain.ground(up).length() - f.origin.length())
 				for id: String in races._ways:
 					var way: RefCounted = races._ways[id]
 					near = minf(near, way.at(way.nearest_m(up)).angle_to(up) * way.radius)
 		var trash: Array = cells.keys().map(func(c: int) -> String: return "%s%d" % ["" if field.counts_hex(c) else "x", int(field.hex_left[c]) if "hex_left" in field else int(field.hex_clean[c] == 0)])
-		print("[lane] at %s turn %d: %.0f m from the pad, uneven %.2f m, %d hexes, trash %s, race %.0f m" % [d["at"], d["turn"], d["m"], d["rough"], cells.size(), trash, near])
+		print("[lane] at %s turn %d: %.0f m from the pad, uneven %.2f m, %d hexes, trash %s, race %.0f m, lowest %.1f m from the pad's height, water %s" % [d["at"], d["turn"], d["m"], d["rough"], cells.size(), trash, near, low, cells.keys().any(func(c: int) -> bool: return field.is_water(c))])
 	print("[lane] done, %d places" % found.size())
 	get_tree().quit()
 
 
 func _up(f: Transform3D, x: float, z: float) -> Vector3:
 	return (f * Vector3(x, 0, z)).normalized()
+
+
+## The base from straight above, 80 m across, with a post every 10 m: heaps and drifts without a body show here.
+## `--lane-map=FILE.png` (drawn run). Up in the picture is -z, right is +x.
+func _map(so: SliceOrbit, f: Transform3D, site: int) -> void:
+	HubPlan.state(site)["woken"] = true
+	so.globe.site_manager.set_level(site, 2)
+	for x: int in range(-40, 41, 10):
+		for z: int in range(-40, 41, 10):
+			var l := Label3D.new()
+			l.text = "%d,%d" % [x, z]
+			l.font_size = 64
+			l.pixel_size = 0.022
+			l.no_depth_test = true
+			world.add_child(l)
+			var up: Vector3 = _up(f, x, z)
+			l.global_transform = Transform3D(f.basis.orthonormalized() * Basis(Vector3.RIGHT, -PI * 0.5), so.globe.terrain.ground(up) + up * 3.0)
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 84.0
+	cam.far = 400.0
+	world.add_child(cam)
+	cam.global_transform = Transform3D(f.basis.orthonormalized() * Basis(Vector3.RIGHT, -PI * 0.5), f.origin + f.origin.normalized() * 90.0)
+	(world.get("hud") as CanvasLayer).visible = false
+	await get_tree().create_timer(6.0).timeout
+	RenderingServer.render_loop_enabled = true
+	cam.make_current()
+	for k: int in 6:
+		await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(DevHooks.get_s("lane-map", "/tmp/lane_map.png"))
+	print("[lane] map saved")
+	get_tree().quit()

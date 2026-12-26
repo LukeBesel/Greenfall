@@ -15,7 +15,7 @@ One page, so that a new panel matches the others. The code is `ui/ui_theme.gd` (
 | Any other button | the theme's Button, or `Inst.secondary()` |
 | Progress | cyan or green for clean; amber only for "do this now" |
 | Money | `CurrencyIcon` (grey and blue cube, red glowing gear) |
-| Keys | `PromptGlyph` / `KeyLabel` badges, never "[E]" in plain text |
+| Keys | `PromptGlyph` badges (`ui/prompt_glyph.gd`), never "[E]" in plain text |
 
 - Text is never under 13 at interface scale 1 (labels in capitals: 12). Body 15 to 17, row names 16 to 18, screen name 19 to 24.
 - Spacing in steps of 4: 8 between rows, 12 inside a box, 16 to 20 inside a panel, 24 to the screen edge.

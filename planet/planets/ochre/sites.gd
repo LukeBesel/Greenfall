@@ -137,8 +137,12 @@ static func _make(id: String, root: Node3D, stage: int, restoration: float, opts
 	_flats.assign(FLATS.get("start" if start else "%s:%s" % [id, variant], FLATS.get(id, [])))
 	_cordon = id == "toppled_excavator" and variant != "truck"
 	ground_look(tmat, id, variant, st, r)
+	var party: Rect2 = evening_ground(hub)
 	if start:
 		site.set_meta("keep_clear", Museum.ground("ochre"))  # built later: no boulder or crate on its floor
+	elif party.has_area():
+		site.set_meta("keep_clear", party)
+		_flats.append(Vector3(party.get_center().x, party.get_center().y, 6.5))
 	var lm: Dictionary = {}
 	match id:
 		"hub_base":
@@ -177,6 +181,14 @@ static func _make(id: String, root: Node3D, stage: int, restoration: float, opts
 	if not lm.is_empty():
 		site.set_meta("landmark", lm)  # [planet-ochre] HubPurpose.landmark(): {pos (the wake console), top (the beacon)}
 	return site
+
+
+## Where a base celebrates once half of its land is clean (evenings.json, the first place in "at"): level, and
+## nothing strewn on it. No area for a base without an evening.
+static func evening_ground(hub: Dictionary) -> Rect2:
+	var towns: Dictionary = TownEvenings.cfg("ochre").get("towns", {})
+	var at: Array = (towns.get(str(hub.get("id", "")), {}) as Dictionary).get("at", [])
+	return Rect2(float(at[0][0]) - 5.8, float(at[0][1]) - 5.8, 11.6, 11.6) if not at.is_empty() else Rect2()
 
 
 ## Each base's own ground, so two bases built from one prefab do not share a floor: Bench Cut

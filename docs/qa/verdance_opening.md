@@ -274,7 +274,7 @@ what it's doing. Command view still shows the selected worker’s status.
 
 ### Two optional hires
 
-Use the [fresh opening settings](../PACING.md#a-choice-after-two-sales) without a sale tool. Add `--walk-opening-crew --walk-opening-assist --walk-opening-early-haul --walk-opening-early-partner` with subtitles enabled. The script watches Juno’s visible caption before walking to the Bot Bay for each optional hire. Leave off `--walk-opening-early-partner` to keep clearing until the three-block goal is complete. Both routes use the normal wallet, plans and crew capacity.
+Use the [fresh opening settings](../archive/PACING_2026-12-13.md#a-choice-after-two-sales) without a sale tool. Add `--walk-opening-crew --walk-opening-assist --walk-opening-early-haul --walk-opening-early-partner` with subtitles enabled. The script watches Juno’s visible caption before walking to the Bot Bay for each optional hire. Leave off `--walk-opening-early-partner` to keep clearing until the three-block goal is complete. Both routes use the normal wallet, plans and crew capacity.
 
 On a controller, press a bale as the second Scoopie becomes affordable. Check that Juno waits until the press is over, then makes one offer. Ignore it and check that the street stays marked and the Parts lesson can still play. If you accept, look for the Scoopie price button on entry and the same street after closing the Bay. The third clear should go straight to the ten-block goal. In each goal the partial fill should move during the sweep while the numeric count holds steady.
 
@@ -282,7 +282,7 @@ See the [two compact cards](../archive/VISUAL_AUDIT.md#december-13--first-crew-p
 
 Repeat the [press handoff](../../tests/test_bale_handoff.gd) with a load in the Perfect band and a piece in flight. Let go of Scoop and watch for the button. Press Scoop again near litter. A pickup can now happen immediately, so the old button should disappear. The check still reports the actual grade. A continuous hold keeps the existing countdown. The grade boundaries, pickup interval and reaction setting are unchanged.
 
-After the prompt fix, the deferred route reached the Workshop at 16.7 minutes and hit all 95 answered cues. It still made five overfull bales. Continue from a copy with `--walk-opening-garden --walk-opening-garden-tools` in place of the crew options. The [second leg](../PACING.md#from-a-delayed-hire-to-a-second-crew) hit 236 of 236 cues through the Windpump.
+After the prompt fix, the deferred route reached the Workshop at 16.7 minutes and hit all 95 answered cues. It still made five overfull bales. Continue from a copy with `--walk-opening-garden --walk-opening-garden-tools` in place of the crew options. The [second leg](../archive/PACING_2026-12-13.md#from-a-delayed-hire-to-a-second-crew) hit 236 of 236 cues through the Windpump.
 
 ### Earning the bridge repair
 
@@ -471,7 +471,7 @@ The earlier assisted replay took a detour at ten clean blocks. At 1,110.5 game s
 
 In the new replay the first Scoopie arrived at 6.5 game minutes and the second at 10.8. Juno offered the driver at 663.2 game seconds with four blocks clear, seven waiting bales, 754 cubes and 41 Parts. The first delivery paid 35.22 cubes. The script detected the sale 8.4 game seconds after the Bay interaction. Lumi bought Scoop Size I and Chest Size II. The next stretch included 15 home deliveries. At block ten the only recorded next step was the Workshop. The run finished at 17.2 game minutes, with 96 of 96 answered prompts hitting Perfect and zero guide faults. The walker took alternate paths around obstacles. The two runs used different loot and routes, so the time difference does not measure the impact of the fix.
 
-Repeat the [two-sale route](../PACING.md#a-choice-after-two-sales) with Bale Pressure and add `--walk-opening-crew --walk-opening-assist --walk-opening-early-haul --walk-opening-haul-tools`. This uses 4× game time and scripted movement. It does not measure how long a player takes to understand the Bay or notice a first sale.
+Repeat the [two-sale route](../archive/PACING_2026-12-13.md#a-choice-after-two-sales) with Bale Pressure and add `--walk-opening-crew --walk-opening-assist --walk-opening-early-haul --walk-opening-haul-tools`. This uses 4× game time and scripted movement. It does not measure how long a player takes to understand the Bay or notice a first sale.
 
 In a December 13 replay, Juno spoke just five game seconds after the
 second Scoopie rolled out. Both workers were moving and neither had logged
@@ -517,7 +517,7 @@ Buying Chest Size immediately got the Baler at 1.6 minutes in runs 19 and 20. Bu
 
 ## Live check after the change
 
-[Controller 22](../PACING.md#reading-the-press-cue) repeated the timed Chest Size route with a fresh save on 12 December 2026. Three Perfect bales brought the wallet to 104 cubes at power, including exactly one 40-cube receipt. The tower left 54 cubes. Five further sales paid for Juno and left one cube and 37 Parts.
+[Controller 22](../archive/PACING_2026-12-13.md#reading-the-press-cue) repeated the timed Chest Size route with a fresh save on 12 December 2026. Three Perfect bales brought the wallet to 104 cubes at power, including exactly one 40-cube receipt. The tower left 54 cubes. Five further sales paid for Juno and left one cube and 37 Parts.
 
 Juno came on at 3.4 minutes, one sale earlier than the estimate for Controller 20. The first marked block was 41% clear compared with 59% before. Finishing it took 1.3 minutes instead of 1.0. By the first hire at 5.0 minutes Lumi had pressed 21 bales and sold eight, leaving 13 unpaid. The earlier receipt is the only change priced into the historical comparison above. The fresh run also had more Parts and a slightly different junk mix.
 
@@ -561,7 +561,7 @@ The regular projection still falls inside the 210–300 minute goal. The longest
 
 The short scenarios use 20 m trips, 80% boost, two seconds of handling per load, one minute for setup, 90% active work, early local haulers and affordable fleet tips. The short Chest projection puts the first hire at 6.4 minutes, 1.4 minutes slower than Controller 22. It needs 35 loads and 19 deposits where the actual walk needed 30 and 17.
 
-On the [full normal-speed route](../PACING.md#normal-speed-input-walk--december-1112-central) the final count was 8,726 eligible blocks. Using that total and the short Speed scenario gives both banks at 47.3 minutes and Garden Row at 57.7, close to 48.4 and 58.8 observed. It puts the Haul Bug at 13.3 minutes, 7.2 minutes too early, and the drive at 152.2, 17.8 minutes late. The walk dug up Parts, did extra manual cleanup and eventually upgraded Scoopies to Mk IV. The projection stops at Mk II. The normal-speed route was earned over several builds before the early Perfect reward.
+On the [full normal-speed route](../archive/PACING_2026-12-13.md#normal-speed-input-walk--december-1112-central) the final count was 8,726 eligible blocks. Using that total and the short Speed scenario gives both banks at 47.3 minutes and Garden Row at 57.7, close to 48.4 and 58.8 observed. It puts the Haul Bug at 13.3 minutes, 7.2 minutes too early, and the drive at 152.2, 17.8 minutes late. The walk dug up Parts, did extra manual cleanup and eventually upgraded Scoopies to Mk IV. The projection stops at Mk II. The normal-speed route was earned over several builds before the early Perfect reward.
 
 ## From the Haul Bug to the Workshop
 

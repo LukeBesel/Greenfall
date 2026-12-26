@@ -167,4 +167,4 @@ func test_the_late_goals_of_rime_and_anvil_grow() -> void:
 				assert_gt(float(d["reward"]["cubes"]), last, str(d["id"]))
 				assert_gt(float(d["reward"]["cubes"]), float(d["pay_least"]), str(d["id"]))
 				last = float(d["reward"]["cubes"])
-		assert_eq(n, 2 if id == "rime" else 7, id)
+		assert_eq(n, 15 if id == "rime" else 7, id)

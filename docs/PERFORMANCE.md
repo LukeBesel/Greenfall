@@ -372,7 +372,7 @@ not cut per preset; the junk ring is the streamer's 70 m near ring on every pres
 
 ### Measured (headless, scoop walk with the Future Layer on 148 cells, 110 s; phase A globe scene)
 
-`godot --headless --path . -- --fresh --orbit --orbit-walk --orbit-scoop --orbit-future=10 [--orbit-hex=13.5 | --orbit-level=8] --quit-after=110`
+`godot --headless --path . -- --fresh --orbit --orbit-walk --orbit-scoop --orbit-future=10 --quit-after=110` (the flags that made other hex sizes for this table are gone)
 
 | Globe | Hexes | R | Ready (load) | Process ms avg (max) | Junk pieces drawn | Chunk tris (LOD 0/1 count) | Shell tris | Chunk build (worker) max | Chunk apply (main) max | Memory |
 |---|---|---|---|---|---|---|---|---|---|---|

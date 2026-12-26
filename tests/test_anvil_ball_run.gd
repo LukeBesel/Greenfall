@@ -29,7 +29,7 @@ func before_all() -> void:
 
 
 func before_each() -> void:
-	_old = [GameState.flags, GameState.stats, GameState.currencies, JunkCube.planet_radius]
+	_old = [GameState.flags, GameState.stats, GameState.currencies, JunkCube.planet_radius, GameState.orbit]
 	GameState.flags = {}
 	GameState.stats = {}
 	GameState.currencies = GameState.currencies.duplicate()
@@ -49,6 +49,7 @@ func after_each() -> void:
 	GameState.stats = _old[1]
 	GameState.currencies = _old[2]
 	JunkCube.planet_radius = _old[3]
+	GameState.orbit = _old[4]
 
 
 # --- Tools -------------------------------------------------------------------------------------------
@@ -326,6 +327,40 @@ func test_the_lost_ball_lies_near_under_trash_where_lumi_can_go() -> void:
 	assert_eq(BallRun.hexes_for_ball(world.field, region, from, PackedVector3Array()).size(), hexes.size(), "an old save with all clean has a place too")
 
 
+## The base's rocks and the canteen's chairs lie within 65 m. A chair and the ball in one hex lie on one spot.
+func test_the_lost_ball_lies_outside_the_base() -> void:
+	var from: Vector3 = _ground().origin
+	var any: Array[int] = BallRun.hexes_for_ball(world.field, _all_cells(), from, PackedVector3Array())
+	var out: Array[int] = BallRun.hexes_for_ball(world.field, _all_cells(), from, PackedVector3Array(), PackedVector3Array([_pad.origin]))
+	assert_between(out.size(), 5, any.size() - 1, "some are left out, and enough are left")
+	for c: int in out:
+		assert_gt(_terrain.ground(_grid.centers[c]).distance_to(_pad.origin), BallRun.BASE_M)
+	var jobs: int = 0
+	for step: Dictionary in HubPlan.chain("anvil", BallRun.SITE):
+		if step["do"] == "job":
+			jobs += 1
+			assert_lt(float(step["far"]), BallRun.BASE_M, "the base's own job ends before the ball's land begins")
+	assert_eq(jobs, 1)
+
+
+## After Continue the run may look for its ground before the chairs and Edwin's things stand there again.
+func test_it_keeps_off_what_only_the_save_knows() -> void:
+	var first: Vector3 = _ground().origin
+	var plate: Vector3 = _pad.affine_inverse() * (first + _pad.basis.x * 3.0)
+	GameState.orbit = {"hub_plan": {"2": {"jobs": {"chairs": {"spots": [[first.x, first.y, first.z, 5.0]]}}}}}
+	GameState.flags["treasure_spots"] = {"name_plate": {"hub": 2.0, "hex": 1.0, "pos": [plate.x, plate.y, plate.z], "yaw": 0.0}}
+	var spots: PackedVector3Array = BallRun.saved_spots(_pad)
+	assert_eq(spots.size(), 2, "a chair and the nameplate")
+	assert_lt(spots[0].distance_to(first), 0.01)
+	assert_lt(spots[1].distance_to(first + _pad.basis.x * 3.0), 0.01, "a find is saved in the base's own frame")
+	var ground: Transform3D = BallRun.pick_ground(_pad, _terrain, _grid, world.field.cells, spots)["xf"]
+	for p: Vector3 in spots:
+		var q: Vector3 = ground.affine_inverse() * p
+		assert_true(absf(q.x) > Track.HALF.x or absf(q.z) > Track.HALF.y, "not on top of it")
+	GameState.flags["treasures"] = ["name_plate"]
+	assert_eq(BallRun.saved_spots(_pad).size(), 1, "what Lumi has already is not in the way")
+
+
 # --- Played from start to end --------------------------------------------------------------------------------
 
 func test_the_ball_is_found_by_cleaning() -> void:
@@ -347,6 +382,27 @@ func test_the_ball_is_found_by_cleaning() -> void:
 	_press()
 	assert_true(run.ball_is("home"))
 	assert_null(run._hand)
+
+
+## The ball under its trash only tells what it is. A chair of the base's job on the same spot must keep E.
+func test_the_ball_never_takes_the_key_from_the_bases_work() -> void:
+	_first_time()
+	var chair := Node3D.new()
+	world.add_child(chair)
+	chair.global_position = run.spot_at()
+	var due: Array[bool] = [true]
+	world.interactables.register(chair, 2.6, "E   chair", func() -> void: due[0] = false, func() -> bool: return due[0])
+	_stand(run.place() * Vector3(0.0, 0.0, BallRun.CLEAR_M + 40.0))
+	run._look()
+	_come()  # the ball is registered anew, after the chair
+	_stand(run.spot_at())
+	assert_eq(_words(), "E   chair")
+	_press()
+	assert_false(due[0], "the chair was picked up")
+	assert_true(_words().begins_with("~ "))
+	_clean_spot()
+	_press()
+	assert_true(run.ball_is("held"))
 
 
 func test_played_to_the_end_and_paid_once() -> void:
