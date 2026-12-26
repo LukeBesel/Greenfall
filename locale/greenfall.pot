@@ -31274,6 +31274,10 @@ msgstr ""
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr ""
 
+#: data/story_arc.json:planets.ochre.juno
+msgid "Fly to Spring Terraces. That dome is a lid on a spring."
+msgstr ""
+
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
 msgstr ""
@@ -31284,6 +31288,10 @@ msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
+msgstr ""
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
@@ -31560,6 +31568,18 @@ msgstr ""
 msgid "The pans can power more robots if you build the base up."
 msgstr ""
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Fly to Corran Rig. That crane owes the sea a favour."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Coral Reach. Those nets are still fishing."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Pick Bell Moorings at the rocket. You fly. I'll listen."
+msgstr ""
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr ""
@@ -31568,12 +31588,24 @@ msgstr ""
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr ""
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Tern Rocks, Lumi. Fly us in. The chicks need a path home."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Those cans came from somewhere. Let's fly to Sunk Pier."
+msgstr ""
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Far Rig. We'll put that light back together."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
@@ -31909,7 +31941,7 @@ msgid "Every order came in over this mast, Lumi. Somebody put a name under each 
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+msgid "Clear three hexes, Lumi. Is that steam coming out of the snow?"
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
@@ -32314,7 +32346,7 @@ msgid "The last of Edwin's things is at Furnace Row."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Barge Cut is next. The canal starts there."
+msgid "Fly to Barge Cut. I'll count the posts. You tie the ropes."
 msgstr ""
 
 #: data/story_arc.json:planets.anvil.juno

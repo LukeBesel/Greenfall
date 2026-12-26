@@ -32020,6 +32020,10 @@ msgstr "古い運搬基地に屋根をつけよう、Lumi。クルーには日�
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr "Ochreだけのロボットだよ。タイヤがやわらかいから、砂丘に沈まない。"
 
+#: data/story_arc.json:planets.ochre.juno
+msgid "Fly to Spring Terraces. That dome is a lid on a spring."
+msgstr "泉の段々畑に飛ぼう。あのドームは泉にかぶせたふただよ。"
+
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Ochreに水が戻った。運搬基地も一緒に大きくできるよ。"
@@ -32031,6 +32035,10 @@ msgstr "鏡がひざまで砂に埋まっている。Sifterなら傷ひとつつ
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
 msgstr "鏡の光はまだ余っている。運搬基地に、電気を作る屋根をつけよう。"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
+msgstr "ロケットで鉱さいの砂丘を選んで。あの丘は炉から出てきたんだ。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
 msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
@@ -32306,6 +32314,18 @@ msgstr "昔の塩田では、これを荷車でやっていた。Haul Bugなら�
 msgid "The pans can power more robots if you build the base up."
 msgstr "基地を大きくすれば、塩田からもっと多くのロボットに電力を送れるよ。"
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Fly to Corran Rig. That crane owes the sea a favour."
+msgstr "Corranのリグに飛ぼう。あのクレーンには海に返す借りがある。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Coral Reach. Those nets are still fishing."
+msgstr "サンゴの瀬に向かおう。あの網はまだ魚をとってるよ。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Pick Bell Moorings at the rocket. You fly. I'll listen."
+msgstr "ロケットで鐘の係留地を選んで。操縦は任せたよ。ぼくは耳をすます。"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "Dredgerが3台あれば、島の間の深い水路も片づけられる。"
@@ -32314,6 +32334,14 @@ msgstr "Dredgerが3台あれば、島の間の深い水路も片づけられる�
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "昔は400人がこの港で働いていた。今は、ロボット15台ときみで何とかしよう。"
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Tern Rocks, Lumi. Fly us in. The chicks need a path home."
+msgstr "アジサシ岩に飛ぼう、Lumi。ひなたちに帰り道を作ろう。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Those cans came from somewhere. Let's fly to Sunk Pier."
+msgstr "あの缶はどこから来たんだろう。沈んだ桟橋に飛んでみよう。"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "もうふたつの小島が水の中に根を張っているよ、Lumi。ここに一本植えたら、次のヘックスをきれいにしてくれると思う。"
@@ -32321,6 +32349,10 @@ msgstr "もうふたつの小島が水の中に根を張っているよ、Lumi�
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr "最初の一本を植えたら、下がって見ていて。森じゅうが手伝いたがっている。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Far Rig. We'll put that light back together."
+msgstr "沖のリグに向かおう。あの明かりをもう一度組み立てるんだ。"
 
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
@@ -32655,8 +32687,8 @@ msgid "Every order came in over this mast, Lumi. Somebody put a name under each 
 msgstr "指令はどれも、このマストに届いたんだ、Lumi。そのひとつひとつに、誰かが名前を書いた。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Nothing makes a sound here, Lumi. Three hexes to start."
-msgstr "ここは何の音もしないね、Lumi。まずはヘックス3個から。"
+msgid "Clear three hexes, Lumi. Is that steam coming out of the snow?"
+msgstr "Lumi、ヘックスを3個片付けよう。雪から湯気が出てるの？"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "My radio only hears wind. A signal tower would reach WREN."
@@ -33060,8 +33092,8 @@ msgid "The last of Edwin's things is at Furnace Row."
 msgstr "エドウィンの最後の持ち物は、炉の通りにあるよ。"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Barge Cut is next. The canal starts there."
-msgstr "次ははしけの運河。運河はそこから始まるよ。"
+msgid "Fly to Barge Cut. I'll count the posts. You tie the ropes."
+msgstr "はしけの運河に飛ぼう。ぼくがくいを数えるから、ロープを結んでね。"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Bucket Bend is just down the canal."
@@ -48795,6 +48827,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+#~ msgstr "ここは何の音もしないね、Lumi。まずはヘックス3個から。"
+
+#~ msgid "Barge Cut is next. The canal starts there."
+#~ msgstr "次ははしけの運河。運河はそこから始まるよ。"
 
 #~ msgid "Throwing trash anywhere"
 #~ msgstr "どこでもごみ投げ"

@@ -32054,6 +32054,10 @@ msgstr "Mets un toit au vieux dépôt, Lumi. L'équipe aura besoin d'ombre."
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr "Ochre a son propre robot. Des pneus souples, pour ne jamais s'enfoncer dans une dune."
 
+#: data/story_arc.json:planets.ochre.juno
+msgid "Fly to Spring Terraces. That dome is a lid on a spring."
+msgstr "Vole aux Terrasses de la source. Le dôme lui sert de couvercle."
+
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Il y a de l'eau sur Ochre maintenant. Le dépôt peut grandir avec elle."
@@ -32065,6 +32069,10 @@ msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sifters peuvent l'enlever
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
 msgstr "Les miroirs ont de la lumière à revendre. Donne au dépôt un toit qui produit de l'énergie."
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
+msgstr "Choisis Dunes de Scories dans la fusée. Ces collines sortent du four."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
 msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
@@ -32340,6 +32348,18 @@ msgstr "Autrefois, les salines avaient des chariots pour ça. Un Haul Bug fera t
 msgid "The pans can power more robots if you build the base up."
 msgstr "Si tu agrandis la base, les salines pourront alimenter plus de robots."
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Fly to Corran Rig. That crane owes the sea a favour."
+msgstr "Vole à la Plateforme de Corran. La grue doit un service à la mer."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Coral Reach. Those nets are still fishing."
+msgstr "Cap sur la Passe du Corail. Ces filets pêchent encore."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Pick Bell Moorings at the rocket. You fly. I'll listen."
+msgstr "Dans la fusée, choisis Mouillages de la Cloche. Tu pilotes, j’écoute."
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "Trois Dredgers peuvent s'occuper du chenal profond entre les îles."
@@ -32348,6 +32368,14 @@ msgstr "Trois Dredgers peuvent s'occuper du chenal profond entre les îles."
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "Quatre cents personnes travaillaient dans ce port. Il faudra faire avec quinze robots et toi."
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Tern Rocks, Lumi. Fly us in. The chicks need a path home."
+msgstr "Aux Rochers des Sternes, Lumi. Il faut un chemin pour les petits."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Those cans came from somewhere. Let's fly to Sunk Pier."
+msgstr "D’où viennent ces boîtes ? Volons à la Jetée Engloutie."
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "Deux îlots ont maintenant leurs racines dans l'eau, Lumi. Plante-en un ici, et je crois qu'elles nettoieront le prochain hexagone pour toi."
@@ -32355,6 +32383,10 @@ msgstr "Deux îlots ont maintenant leurs racines dans l'eau, Lumi. Plante-en un 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr "Plante le premier et recule. Toute la forêt veut aider."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Far Rig. We'll put that light back together."
+msgstr "Cap sur la Plateforme du Large. On va remonter le feu."
 
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
@@ -32689,8 +32721,8 @@ msgid "Every order came in over this mast, Lumi. Somebody put a name under each 
 msgstr "Chaque ordre est arrivé par ce mât, Lumi. Quelqu'un a mis un nom sous chacun."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Nothing makes a sound here, Lumi. Three hexes to start."
-msgstr "Rien ne fait de bruit ici, Lumi. Trois hexagones pour commencer."
+msgid "Clear three hexes, Lumi. Is that steam coming out of the snow?"
+msgstr "Nettoie trois hexagones, Lumi. La neige dégage de la vapeur ?"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "My radio only hears wind. A signal tower would reach WREN."
@@ -33094,8 +33126,8 @@ msgid "The last of Edwin's things is at Furnace Row."
 msgstr "Le dernier objet d'Edwin est dans la Rue des Fourneaux."
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Barge Cut is next. The canal starts there."
-msgstr "Prochaine étape : le Canal des Péniches. C'est là que le canal commence."
+msgid "Fly to Barge Cut. I'll count the posts. You tie the ropes."
+msgstr "Vole au Canal des Péniches. Je compte les pieux, tu noues les cordes."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Bucket Bend is just down the canal."
@@ -48829,6 +48861,12 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+#~ msgstr "Rien ne fait de bruit ici, Lumi. Trois hexagones pour commencer."
+
+#~ msgid "Barge Cut is next. The canal starts there."
+#~ msgstr "Prochaine étape : le Canal des Péniches. C'est là que le canal commence."
 
 #~ msgid "Throwing trash anywhere"
 #~ msgstr "Lancer des déchets partout"

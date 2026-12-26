@@ -32020,6 +32020,10 @@ msgstr "给旧运输站盖个屋顶吧，Lumi。队伍会需要阴凉的。"
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr "Ochre 有了自己的机器人。轮胎很软，不会陷进沙丘。"
 
+#: data/story_arc.json:planets.ochre.juno
+msgid "Fly to Spring Terraces. That dome is a lid on a spring."
+msgstr "飞去泉水梯田吧。那座圆顶就是泉眼的盖子。"
+
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Ochre 现在有水了。运输站可以跟着一起变大。"
@@ -32031,6 +32035,10 @@ msgstr "镜子陷在齐膝深的沙子里。Sifter 能把沙子清掉，一道�
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
 msgstr "镜子的光还有富余。给运输站装一个能发电的屋顶吧。"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
+msgstr "在火箭上选矿渣沙丘。那些小山都是从炉子里倒出来的。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
 msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
@@ -32306,6 +32314,18 @@ msgstr "从前盐田用推车干这活。现在有台 Haul Bug 就够了。"
 msgid "The pans can power more robots if you build the base up."
 msgstr "扩建基地，盐田就能给更多机器人供电。"
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Fly to Corran Rig. That crane owes the sea a favour."
+msgstr "飞去 Corran 平台吧。那台起重机还欠大海一个人情。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Coral Reach. Those nets are still fishing."
+msgstr "向珊瑚水道出发。那些网还在捕鱼。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Pick Bell Moorings at the rocket. You fly. I'll listen."
+msgstr "在火箭上选钟声锚地。你来开，我来听。"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "三台 Dredger 就能清理岛屿之间的深水道。"
@@ -32314,6 +32334,14 @@ msgstr "三台 Dredger 就能清理岛屿之间的深水道。"
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器人和你了。"
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Tern Rocks, Lumi. Fly us in. The chicks need a path home."
+msgstr "Lumi，飞去燕鸥礁吧。小鸟们得有条回家的路。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Those cans came from somewhere. Let's fly to Sunk Pier."
+msgstr "这些罐头是哪儿来的？飞去沉没的栈桥看看吧。"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
@@ -32321,6 +32349,10 @@ msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵�
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Far Rig. We'll put that light back together."
+msgstr "向远海平台出发。我们去把那盏灯重新装起来。"
 
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
@@ -32655,8 +32687,8 @@ msgid "Every order came in over this mast, Lumi. Somebody put a name under each 
 msgstr "每一道命令都是从这根桅杆传来的，Lumi。每一道下面都有人署了名。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Nothing makes a sound here, Lumi. Three hexes to start."
-msgstr "这里一点声音都没有，Lumi。先清理三个六角格吧。"
+msgid "Clear three hexes, Lumi. Is that steam coming out of the snow?"
+msgstr "Lumi，清理三个六角格。雪里怎么冒出热气来了？"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "My radio only hears wind. A signal tower would reach WREN."
@@ -33060,8 +33092,8 @@ msgid "The last of Edwin's things is at Furnace Row."
 msgstr "埃德温的最后一件东西在熔炉街。"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Barge Cut is next. The canal starts there."
-msgstr "下一站是驳船运河。运河从那里开始。"
+msgid "Fly to Barge Cut. I'll count the posts. You tie the ropes."
+msgstr "飞去驳船运河吧。我数桩子，你来系绳。"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Bucket Bend is just down the canal."
@@ -48795,6 +48827,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+#~ msgstr "这里一点声音都没有，Lumi。先清理三个六角格吧。"
+
+#~ msgid "Barge Cut is next. The canal starts there."
+#~ msgstr "下一站是驳船运河。运河从那里开始。"
 
 #~ msgid "Throwing trash anywhere"
 #~ msgstr "随处扔垃圾"

@@ -76,10 +76,16 @@
     "tw_dredger": "A Dredger lifts trash out of the water and leaves bales on the shore.",
     "tw_haulbug": "The salt pans had carts for this once. A Haul Bug will do nicely.",
     "tw_base3": "The pans can power more robots if you build the base up.",
+    "hub_fly_3": "Fly to Corran Rig. That crane owes the sea a favour.",
+    "hub_fly_5": "Set course for Coral Reach. Those nets are still fishing.",
+    "hub_fly_6": "Pick Bell Moorings at the rocket. You fly. I'll listen.",
     "tw_dredger_3": "Three Dredgers can work the deep channel between the islands.",
     "tw_crew15": "Four hundred people used to work this harbour. Fifteen robots and you will have to do.",
+    "hub_fly_10": "Tern Rocks, Lumi. Fly us in. The chicks need a path home.",
+    "hub_fly_11": "Those cans came from somewhere. Let's fly to Sunk Pier.",
     "tw_grove_3": "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you.",
-    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help."
+    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help.",
+    "hub_fly_12": "Set course for Far Rig. We'll put that light back together."
   },
   "ways": {
     "tw_salt": "Press {cube} to make a bale. Take it to the scale by the bin.",

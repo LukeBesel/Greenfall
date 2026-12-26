@@ -32051,6 +32051,10 @@ msgstr "[Þûţ à ŕôôƒ ôñ ţĥé ôļð ðéþôţ, Ļûmî. Ţĥé çŕ�
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr "[Ôçĥŕé ĥàš à ŕôbôţ ôƒ îţš ôŵñ. Šôƒţ ţýŕéš, šô îţ ñévéŕ šîñķš îñ à ðûñé. ~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.ochre.juno
+msgid "Fly to Spring Terraces. That dome is a lid on a spring."
+msgstr "[Fļý ţô Šþŕîñĝ Ţéŕŕàçéš. Ţĥàţ ðômé îš à ļîð ôñ à šþŕîñĝ. ~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "[Ţĥéŕé îš ŵàţéŕ ôñ Ôçĥŕé ñôŵ. Ţĥé ðéþôţ çàñ ĝŕôŵ ŵîţĥ îţ. ~~~~~~~~~~~~~~~~~]"
@@ -32062,6 +32066,10 @@ msgstr "[Ţĥé mîŕŕôŕš šţàñð ķñéé ðééþ îñ šàñð. Šîƒ
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
 msgstr "[Ţĥé mîŕŕôŕš ĥàvé ļîĝĥţ ţô šþàŕé. Ĝîvé ţĥé ðéþôţ à ŕôôƒ ţĥàţ màķéš þôŵéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
+msgstr "[Þîçķ Šļàĝ Ðûñéš àţ ţĥé ŕôçķéţ. Ţĥôšé ĥîļļš çàmé ôûţ ôƒ à ƒûŕñàçé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
 msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
@@ -32337,6 +32345,18 @@ msgstr "[Ţĥé šàļţ þàñš ĥàð çàŕţš ƒôŕ ţĥîš ôñçé. À
 msgid "The pans can power more robots if you build the base up."
 msgstr "[Ţĥé þàñš çàñ þôŵéŕ môŕé ŕôbôţš îƒ ýôû bûîļð ţĥé bàšé ûþ. ~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Fly to Corran Rig. That crane owes the sea a favour."
+msgstr "[Fļý ţô Çôŕŕàñ Ŕîĝ. Ţĥàţ çŕàñé ôŵéš ţĥé šéà à ƒàvôûŕ. ~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Coral Reach. Those nets are still fishing."
+msgstr "[Šéţ çôûŕšé ƒôŕ Çôŕàļ Ŕéàçĥ. Ţĥôšé ñéţš àŕé šţîļļ ƒîšĥîñĝ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Pick Bell Moorings at the rocket. You fly. I'll listen."
+msgstr "[Þîçķ Béļļ Môôŕîñĝš àţ ţĥé ŕôçķéţ. Ýôû ƒļý. Î'ļļ ļîšţéñ. ~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "[Ţĥŕéé Ðŕéðĝéŕš çàñ ŵôŕķ ţĥé ðééþ çĥàññéļ béţŵééñ ţĥé îšļàñðš. ~~~~~~~~~~~~~~~~~~]"
@@ -32345,6 +32365,14 @@ msgstr "[Ţĥŕéé Ðŕéðĝéŕš çàñ ŵôŕķ ţĥé ðééþ çĥàññ�
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "[Fôûŕ ĥûñðŕéð þéôþļé ûšéð ţô ŵôŕķ ţĥîš ĥàŕbôûŕ. Fîƒţééñ ŕôbôţš àñð ýôû ŵîļļ ĥàvé ţô ðô. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Tern Rocks, Lumi. Fly us in. The chicks need a path home."
+msgstr "[Ţéŕñ Ŕôçķš, Ļûmî. Fļý ûš îñ. Ţĥé çĥîçķš ñééð à þàţĥ ĥômé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Those cans came from somewhere. Let's fly to Sunk Pier."
+msgstr "[Ţĥôšé çàñš çàmé ƒŕôm šôméŵĥéŕé. Ļéţ'š ƒļý ţô Šûñķ Þîéŕ. ~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "[Ţŵô îšļéţš ĥàvé ţĥéîŕ ŕôôţš îñ ţĥé ŵàţéŕ ñôŵ, Ļûmî. Þļàñţ ôñé ĥéŕé, àñð Î ţĥîñķ ţĥéý ŵîļļ çļéàŕ ţĥé ñéxţ ĥéx ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -32352,6 +32380,10 @@ msgstr "[Ţŵô îšļéţš ĥàvé ţĥéîŕ ŕôôţš îñ ţĥé ŵàţé�
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr "[Þļàñţ ţĥé ƒîŕšţ ôñé àñð šţéþ bàçķ. Ţĥé ŵĥôļé ƒôŕéšţ ŵàñţš ţô ĥéļþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Far Rig. We'll put that light back together."
+msgstr "[Šéţ çôûŕšé ƒôŕ Fàŕ Ŕîĝ. Ŵé'ļļ þûţ ţĥàţ ļîĝĥţ bàçķ ţôĝéţĥéŕ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
@@ -32686,8 +32718,8 @@ msgid "Every order came in over this mast, Lumi. Somebody put a name under each 
 msgstr "[Évéŕý ôŕðéŕ çàmé îñ ôvéŕ ţĥîš màšţ, Ļûmî. Šômébôðý þûţ à ñàmé ûñðéŕ éàçĥ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Nothing makes a sound here, Lumi. Three hexes to start."
-msgstr "[Ñôţĥîñĝ màķéš à šôûñð ĥéŕé, Ļûmî. Ţĥŕéé ĥéxéš ţô šţàŕţ. ~~~~~~~~~~~~~~~~]"
+msgid "Clear three hexes, Lumi. Is that steam coming out of the snow?"
+msgstr "[Çļéàŕ ţĥŕéé ĥéxéš, Ļûmî. Îš ţĥàţ šţéàm çômîñĝ ôûţ ôƒ ţĥé šñôŵ? ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "My radio only hears wind. A signal tower would reach WREN."
@@ -33091,8 +33123,8 @@ msgid "The last of Edwin's things is at Furnace Row."
 msgstr "[Ţĥé ļàšţ ôƒ Éðŵîñ'š ţĥîñĝš îš àţ Fûŕñàçé Ŕôŵ. ~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Barge Cut is next. The canal starts there."
-msgstr "[Bàŕĝé Çûţ îš ñéxţ. Ţĥé çàñàļ šţàŕţš ţĥéŕé. ~~~~~~~~~~~~]"
+msgid "Fly to Barge Cut. I'll count the posts. You tie the ropes."
+msgstr "[Fļý ţô Bàŕĝé Çûţ. Î'ļļ çôûñţ ţĥé þôšţš. Ýôû ţîé ţĥé ŕôþéš. ~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Bucket Bend is just down the canal."

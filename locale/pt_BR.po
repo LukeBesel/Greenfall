@@ -32054,6 +32054,10 @@ msgstr "Coloque um telhado no velho depósito, Lumi. A equipe vai precisar da so
 msgid "Ochre has a robot of its own. Soft tyres, so it never sinks in a dune."
 msgstr "Ochre tem um robô só seu. Pneus macios, para nunca afundar em uma duna."
 
+#: data/story_arc.json:planets.ochre.juno
+msgid "Fly to Spring Terraces. That dome is a lid on a spring."
+msgstr "Voe até os Terraços da nascente. A cúpula é a tampa da fonte."
+
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base3].lines
 msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Agora há água em Ochre. O depósito pode crescer com ela."
@@ -32065,6 +32069,10 @@ msgstr "Os espelhos estão com areia até os joelhos. Os Sifters conseguem tirar
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
 msgstr "Os espelhos têm luz de sobra. Dê ao depósito um telhado que gere energia."
+
+#: data/story_arc.json:planets.ochre.juno
+msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
+msgstr "Escolha Dunas de Escória no foguete. Esses morros saíram de um forno."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
 msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
@@ -32340,6 +32348,18 @@ msgstr "Antigamente as salinas tinham carroças para isso. Um Haul Bug vai servi
 msgid "The pans can power more robots if you build the base up."
 msgstr "Com uma base maior, as salinas podem fornecer energia para mais robôs."
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Fly to Corran Rig. That crane owes the sea a favour."
+msgstr "Voe até a Plataforma de Corran. O guindaste deve um favor ao mar."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Coral Reach. Those nets are still fishing."
+msgstr "Rumo ao Canal dos Corais. Essas redes ainda estão pescando."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Pick Bell Moorings at the rocket. You fly. I'll listen."
+msgstr "Escolha Ancoradouro do Sino no foguete. Você pilota. Eu escuto."
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "Três Dredgers dão conta do canal fundo entre as ilhas."
@@ -32348,6 +32368,14 @@ msgstr "Três Dredgers dão conta do canal fundo entre as ilhas."
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "Quatrocentas pessoas trabalhavam neste porto. Vamos ter que nos virar com quinze robôs e você."
 
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Tern Rocks, Lumi. Fly us in. The chicks need a path home."
+msgstr "Voe aos Rochedos das Andorinhas-do-mar. Abra caminho aos filhotes."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Those cans came from somewhere. Let's fly to Sunk Pier."
+msgstr "De onde vêm essas latas? Vamos voar até o Píer Submerso."
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho que elas vão limpar o próximo hexágono para você."
@@ -32355,6 +32383,10 @@ msgstr "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr "Plante a primeira e dê um passo para trás. A floresta inteira quer ajudar."
+
+#: data/story_arc.json:planets.tidewell.juno
+msgid "Set course for Far Rig. We'll put that light back together."
+msgstr "Rumo à Plataforma Distante. Vamos montar aquela luz de novo."
 
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
@@ -32689,8 +32721,8 @@ msgid "Every order came in over this mast, Lumi. Somebody put a name under each 
 msgstr "Toda ordem chegou por este mastro, Lumi. Alguém pôs um nome embaixo de cada uma."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Nothing makes a sound here, Lumi. Three hexes to start."
-msgstr "Nada faz barulho aqui, Lumi. Três hexágonos para começar."
+msgid "Clear three hexes, Lumi. Is that steam coming out of the snow?"
+msgstr "Limpe três hexágonos, Lumi. É vapor saindo da neve?"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "My radio only hears wind. A signal tower would reach WREN."
@@ -33094,8 +33126,8 @@ msgid "The last of Edwin's things is at Furnace Row."
 msgstr "A última das coisas do Edwin está na Rua dos Fornos."
 
 #: data/story_arc.json:planets.anvil.juno
-msgid "Barge Cut is next. The canal starts there."
-msgstr "O Canal das Barcaças é o próximo. O canal começa lá."
+msgid "Fly to Barge Cut. I'll count the posts. You tie the ropes."
+msgstr "Voe ao Canal das Barcaças. Conto os postes. Você amarra as cordas."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Bucket Bend is just down the canal."
@@ -48829,6 +48861,12 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Nothing makes a sound here, Lumi. Three hexes to start."
+#~ msgstr "Nada faz barulho aqui, Lumi. Três hexágonos para começar."
+
+#~ msgid "Barge Cut is next. The canal starts there."
+#~ msgstr "O Canal das Barcaças é o próximo. O canal começa lá."
 
 #~ msgid "Throwing trash anywhere"
 #~ msgstr "Arremessar lixo em qualquer lugar"
