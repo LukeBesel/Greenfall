@@ -6,7 +6,10 @@
     "outskirts_coast.gd", "outskirts_field.gd", "outskirts_meshes.gd", "outskirts_plan.gd", "outskirts_rocks.gd", "sea_guide.gd", "sea_looks.gd", "sea_life.gd", "sea_lines.gd", "sea_way.gd",
     "site_ground_probe.gd", "site_variants.gd", "sites.gd", "song_props.gd", "song_run.gd", "song_words.gd", "tide_band.gd", "tide_band_player.gd", "tide_band_props.gd",
     "tide_band_words.gd", "tide_hover.gd", "tide_props.gd", "whale.gd", "wind_board_props.gd", "wind_chart.gd", "wind_chart_sea.gd", "wind_run.gd", "wind_shore.gd",
-    "wind_shore_props.gd", "wind_words.gd"
+    "wind_shore_props.gd", "wind_words.gd",
+    "marks/boot_props.gd", "marks/boot_mark.gd", "marks/tw_boot_post.gd", "marks/tw_left_pegs.gd", "marks/tw_boot_mat.gd", "marks/tw_rain_boot.gd", "marks/tw_boot_slide.gd",
+    "marks/tw_boot_chart.gd", "marks/tw_boot_vane.gd", "marks/tw_boot_crate.gd", "marks/tw_boot_tree.gd", "marks/tw_right_boots.gd", "marks/tw_first_pair.gd",
+    "marks/tw_boot_nests.gd", "marks/tw_boot_shelf.gd", "marks/tw_every_size.gd", "marks/tw_boot_home.gd"
   ],
  "_doc": "What only Tidewell's first load needs (core/planet_files.gd). shaders: the finish film's and the boardwalks' (planet/planets/tidewell/). later_shaders, later_layouts: what shows up some way into play (ShaderPreheat._later_of).",
  "shaders": [
