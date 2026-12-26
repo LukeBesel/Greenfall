@@ -114,5 +114,9 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G111 · timers-paused | `team/astra-timers-paused` | claimed | — | None, starting at `1edce2621` | Test per repair | None |
 | G114 · missing-tests | `team/astra-missing-tests` | claimed | — | None, starting at `1edce2621` | Each test fails when its rule is broken by hand (say which line you changed in your head) | None |
 | X06 · repair-prompts | `team/astra-repair-prompts` | claimed | — | None, starting at `bb76cdf78` | Check HUD._prompt_text using actual bindings, gamepad, changed key and focus loss. Check the one-time first hint resumes. | None |
+| G119 · favours-guide | `team/astra-favours-guide` | claimed | — | None, starting at `bb76cdf78` | Test: half done, saved, loaded, still shown with its next step | None |
+| G122 · tidewell-camera | `team/astra-tidewell-camera` | claimed | — | None, starting at `bb76cdf78` | A line test from the camera to Lumi at the pad of all 15 bases | None |
+| G128 · colour-blind | `team/astra-colour-blind` | claimed | — | None, starting at `bb76cdf78` | A table; a test per repair | None |
+| G123 · camera-pads | `team/astra-camera-pads` | claimed | — | None, starting at `bb76cdf78` | The table names base, piece and metres | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
