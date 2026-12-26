@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:37 UTC
+26 December 2026 · 12:39 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -131,7 +131,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G132 · sign-hides-lumi | `team/astra-sign-hides-lumi` · [2ff35a49c](https://github.com/LukeBesel/Greenfall/commit/2ff35a49cfc32aefc1382f3dbef51ed3ff2b40c5) | DONE | [#576](https://github.com/LukeBesel/Greenfall/pull/576) | Claude reports merged and passing Godot tests. 160 L2 bearings modeled. Nine raw cuts at 5.6229 m, pad at 5.4323 m, zero projected cuts after snap. 56 calls and two readers. | Astra had no runner. | None |
 | G136 · test-speed | `team/astra-test-speed` · [2e6b0947b](https://github.com/LukeBesel/Greenfall/commit/2e6b0947ba5e53f75a3e84a50728f78b55116c3f) | CODE READY | [#578](https://github.com/LukeBesel/Greenfall/pull/578) | 876 tests and 17 helpers ranked. Six guarded commits across eight tests/fixture files, 32 named tests retained. Checked 256 predicates and 240 transition schedules by model, plus review of skipped-hop veil. | Godot import, elapsed timings, stress runs, real saves with scratch profiles, travel and High/Low. Test changes only. | None |
 | G140 · codex-tone | `team/astra-codex-tone` · [9fc68d5e1](https://github.com/LukeBesel/Greenfall/commit/9fc68d5e18cf8af6b1292f37fc4492bb100844da) | CODE READY | [#577](https://github.com/LukeBesel/Greenfall/pull/577) | 110 descriptions and surrounding catalogue reviewed. Byte-exact 15 substitutions, 90 translations, replay and stale-guard checks, glyphs and picture paths. Two readers. | Official Python and Godot suites, native-language review, in-game wrapping, High/Low, save/load and return. | None |
-| G141 · late-hands | `team/astra-late-hands` | claimed | — | None, starting at `ad30057f6` | Rewards in Parts only (money rewards are skipped for a rich player). tests/test_goals.gd, test_goals_ochre_anvil.gd and test_rime_goals.gd stay true | None |
+| G141 · late-hands | `team/astra-late-hands` · [cb920fd7d](https://github.com/LukeBesel/Greenfall/commit/cb920fd7da71554919c65677128fa659a42f4ede) | CODE READY | [#582](https://github.com/LukeBesel/Greenfall/pull/582) | Three parsed routes retain all prior entries, 3 new IDs and 60 translations. Two readers, thresholds, writers, glyphs and old-save model. New paid-once case. | Import, GUT goal and route suites, Python word checks, translated cards, both renderer and quality settings, Continue and a return flight. | None |
 | G142 · aside-far-favour | `team/astra-aside-far-favour` | claimed | — | None, starting at `ad30057f6` | Test: a favour open at another base, none here | None |
 | G121 · place-chats-two | `team/astra-place-chats-two` | claimed | — | None, starting at `ad30057f6` | tests/test_place_chat_reader.gd stays green | None |
 | G133 · favour-rewards-seen | `team/astra-favour-rewards-seen` | claimed | — | None, starting at `ad30057f6` | A table of all favours | None |
