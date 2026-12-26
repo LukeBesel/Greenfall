@@ -710,7 +710,7 @@ func _give_back(pointer: bool) -> void:
 		if pointer and orb and is_instance_valid(orb.crews):
 			orb.on_modal_closed()
 		elif pointer:
-			Input.mouse_mode = _prev["mouse"] as Input.MouseMode
+			InputGuard.give_back(_prev["mouse"] as Input.MouseMode)
 	EventBus.ui_modal_changed.emit(false)
 
 
