@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 16:13 UTC
+26 December 2026 · 16:16 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -200,7 +200,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G212 · extras-shown | `team/astra-extras-shown` | claimed | — | None, starting at `2b18a3d71` | After the story only, once per planet, also after a load | None |
 | G211 · event-clock-sign | `team/astra-event-clock-sign` | claimed | — | None, starting at `109226e00` | Width before and after in every language; no jump | None |
 | G210 · calm-films | `team/astra-calm-films` | claimed | — | None, starting at `109226e00` | Per film: setting on and off, same length, same end state | None |
-| X10 · treasure-tab-count | `team/astra-treasure-tab-count` | claimed | — | None, starting at `109226e00` | Rime at zero, crew only and full; tab after travel, JSON load, order of finds and first owner's letter. | None |
+| X10 · treasure-tab-count | `team/astra-treasure-tab-count` · [54aa79433](https://github.com/LukeBesel/Greenfall/commit/54aa79433afb7d442b2335927f596cd1444b38bc) | CODE READY | [#646](https://github.com/LukeBesel/Greenfall/pull/646) | Two readers. Checked 5,376 independent saved-order and count combinations, 36 and 40 entries. GUT added for the real tab and initial selection. | Godot import, GUT, live shelf and controller, reload, return flight, High and Low still outstanding. | Independent of the six return additions. Both catalogue sizes handled. |
 | G213 · anvil-leads | `team/astra-anvil-leads` | claimed | — | None, starting at `109226e00` | As in rime-leads-early: covered, kept, asleep, after a load, the flight unchanged | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
