@@ -193,6 +193,19 @@ func test_the_restart_checklist_is_an_order_too() -> void:
 	assert_ne(_order(t), "", "the checklist is done and no goal is up yet")
 
 
+func test_with_the_hud_hidden_this_card_still_says_the_job() -> void:
+	var was := Settings.hud_mode
+	var t := _town("anvil")
+	goal.task = ERRAND
+	Settings.hud_mode = Settings.HudMode.HIDDEN
+	_land_at(t, 11)
+	assert_eq(_order(t), t.step_text(11, t.current_step(11)), "the goal card is off the screen: no second order")
+	Settings.hud_mode = Settings.HudMode.MINIMAL
+	t._refresh()
+	assert_true(_names_only(t, 11), "the goal card is back: " + t.card_text)
+	Settings.hud_mode = was
+
+
 func test_the_way_home_has_the_screen_to_itself() -> void:
 	var t := _town("anvil")
 	goal.task = {"id": "home_return", "type": "ending", "_ending": true, "text": "Return to Landing Yard on Verdance"}
@@ -236,6 +249,32 @@ func test_the_letters_stand_out_whatever_is_behind_the_card(factor: float = use_
 			assert_gte(ColorCheck.contrast(lines[l], bg), 7.0, "on %s" % world.to_html(false))
 		assert_lt(ColorCheck.contrast(seen[0], seen[2]), 1.3, "a white mast on a black sky does not show beside a letter")
 	assert_eq(t._card_body.get_theme_font_size("font_size"), roundi(15 * factor))
+	ReadableUI.set_scale(Settings.text_factor(), get_tree())
+
+
+func test_a_long_job_in_large_letters_keeps_clear_of_the_goal_card() -> void:
+	var was := TranslationServer.get_locale()
+	var t := _raincatch(1.3)
+	var screen := t._card.get_parent() as Control
+	screen.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	screen.size = Vector2(1280, 720)
+	var wrapped := 0
+	for lang: String in Settings.SYSTEM_LOCALES:
+		TranslationServer.set_locale(lang)
+		# Rime's heat pipe has the longest job of all bases.
+		t._card_body.text = TranslationServer.translate("Pull the lever and send warmth down the pipe. Joints mended: %d / %d") % [0, 5]
+		t._fit_body()
+		await wait_process_frames(3)
+		assert_lte(t._card.get_global_rect().end.x, 1280.0 - HudReadable.SAFE - ObjectiveCard.W, lang)
+		assert_eq(t._card_body.get_visible_line_count(), t._card_body.get_line_count(), lang)
+		wrapped += int(t._card_body.get_line_count() > 1)
+	assert_gt(wrapped, 0, "the longest take a second line")
+	TranslationServer.set_locale("en")
+	t._refresh()
+	await wait_process_frames(3)
+	assert_eq(t._card_body.get_line_count(), 1, "a short job is one line again: " + _order(t))
+	assert_lt(t._card.size.y, 70.0, "and the card is low again")
+	TranslationServer.set_locale(was)
 	ReadableUI.set_scale(Settings.text_factor(), get_tree())
 
 

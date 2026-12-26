@@ -574,6 +574,7 @@ func _dress_pile() -> void:
 	_pile.name = "BandPile"
 	lumi.add_child(_pile)
 	_pile.position = Vector3(0, CARRY_UP_M, 0)
+	LoadOffLens.watch(_pile)
 	var y: float = 0.0
 	for k: int in have:
 		var thing: Node3D = Props.instrument(k)

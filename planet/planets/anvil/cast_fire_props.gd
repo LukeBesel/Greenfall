@@ -480,6 +480,8 @@ static func mould(kind: String, metal: String = "") -> Node3D:
 	fill.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	fill.set_surface_override_material(0, Kit.melt(_metal_of(kind) if metal == "" else metal, {"grain": 5.0}))
 	Kit.hot(root, fill)
+	fill.set_meta("round", true)
+	fill.add_to_group("anvil_hot")  # no animal walks over it (fauna/planets/anvil_life.gd)
 	_lid(root, r, y)
 	b = Kit.builder(8331)
 	if turning:
