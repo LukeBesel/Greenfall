@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:29 UTC
+26 December 2026 · 10:30 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -96,6 +96,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G93 · asides-later | `team/astra-asides-later` | claimed | — | None, starting at `16526ec45` | The line names only what can be done now; it is gone during a film, race or job; tests per planet | None |
 | G97 · juno-repeats-wren | `team/astra-juno-repeats-wren` | claimed | — | None, starting at `16526ec45` | Test over all routes: no sentence is given to both speakers | None |
 | G98 · favours-verdance | `team/astra-favours-verdance` | claimed | — | None, starting at `16526ec45` | Rules in a file of their own with tests; every state solvable; saved half way | None |
-| G108 · wallet-words | `team/astra-wallet-words` | claimed | — | None, starting at `16526ec45` | Both kinds of save get a true sentence; tests | None |
+| G108 · wallet-words | `team/astra-wallet-words` · [84435ae9e](https://github.com/LukeBesel/Greenfall/commit/84435ae9e77f60307a6f35645fdf25b0a1f686a6) | CODE READY | [#544](https://github.com/LukeBesel/Greenfall/pull/544) | Two readers. 238 contextual matches, 4 kits, 49 calls, translation placeholders, glyphs and estimates. Replaces X01. | Import, GUT map, Parts and Homeward, named word check, 720p, reload, return and High/Low captures pending. | Separate kit exception in CradleMode, see PR. No Parts in that kit. |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
