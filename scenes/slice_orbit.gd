@@ -186,6 +186,7 @@ func build(p_world: Node3D) -> void:
 	await PlanetHooks.make_ready(PlanetCfg.current)
 	BuildBudget.step("planet's own scripts")
 	sites = OrbitSites.attach(self)  # [orbD] sled, rocket hops, planet %, site state
+	CleanMarks.attach(w)  # what each "Clean N%" step puts in the world; here, before any trash is laid on their ground
 	PlanetHooks.forget()
 	BuildBudget.sub(0.5)
 	BuildBudget.lap("orbit sites attach")
@@ -799,6 +800,8 @@ func _build_yard_systems() -> void:
 		preload("res://fauna/pet_friends.gd").attach(self)
 		preload("res://planet/sites/road_folk.gd").attach(self)
 		DuckConvoy.attach(self)  # the lost rubber ducks (data/ducks.json)
+	else:
+		preload("res://planet/sites/road_folk_lifts.gd").join(self)  # what wants a lift on the later planets
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w
@@ -1059,6 +1062,10 @@ func _build_hub_frame() -> void:
 		f.add_child(dc)
 		dc.setup(w)
 		return dc)
+	var pid: String = globe.site_manager.planet_id if globe.site_manager else ""
+	if PlanetHooks.has(pid, "hub"):
+		hub_frame.host("PlanetHub", func(f: HubFrame, hub: int) -> Node:  # what the planet puts at its own bases
+			return PlanetHooks.run(pid, "hub", f, {"planet": pid, "hub": hub, "world": w}))
 	w.set("eggs", hub_frame.node("EasterEggs") as EasterEggs)
 	w.set("outposts", hub_frame.node("Outposts") as Outposts)
 
@@ -1683,6 +1690,7 @@ func restore_world() -> void:
 		var p: Vector3 = g.from_dirh(ld["at"])
 		var f: Array = ld.get("fwd", [0.0, 0.0, -1.0])
 		patch.place_on_sphere(p, Vector3(float(f[0]), float(f[1]), float(f[2])), true)  # [O230] on a raised deck, stay on it
+		cam.turn_to_room = true
 		cam.reset_frame(patch.forward())
 		cam.snap()
 		if DevHooks.has("intro"):
@@ -1732,6 +1740,7 @@ func _step_out_of_machines() -> void:
 			var ground: Vector3 = yard.to_global(at)
 			if SiteReach.free_at(yard, globe.terrain, at) and not in_machine(patch, Transform3D(patch.global_basis, ground), 1.1):
 				patch.place_on_sphere(ground, patch.forward(), true)
+				cam.turn_to_room = true
 				cam.reset_frame(patch.forward())
 				cam.snap()
 				return

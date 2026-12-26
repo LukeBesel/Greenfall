@@ -31,6 +31,17 @@ class World extends Node3D:
 	var launching := false
 
 
+## The world's own screens: the pause menu, the map.
+class Screens extends SliceOrbit:
+	var up := false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
 ## The seat of the test: the keys count at once, Lumi and the view stay where they are.
 class QuickSeat extends Seat:
 	var press := ""
@@ -323,6 +334,52 @@ func test_pots_and_water() -> void:
 	assert_almost_eq(float(_nine.state["level"]), 1.0, 0.001)
 
 
+## E still down as he drives off, or as he climbs down: the water ran on beside the rails, with the spout over them.
+func test_the_water_crane_stops_when_he_leaves_it() -> void:
+	_open("water")
+	await _play(func() -> bool: return _nine.stage() == "water" and _nine._at_aim())
+	var spout: Node3D = _nine.land.thing("crane").get_node("Spout")
+	var stream: Node3D = spout.get_node("Stream")
+	for drives: bool in [false, true]:
+		_nine._climb()
+		_seat.bot_axis = Vector2.ZERO
+		_seat.press = "interact"
+		for i: int in 40:
+			_nine._drive(DT)
+		assert_true(stream.visible, "it runs while E is held")
+		if drives:
+			_seat.bot_axis = Vector2(0.0, 1.0)
+			for i: int in 4:
+				_nine._drive(DT)
+			_seat.press = ""
+			for i: int in 80:
+				_nine._drive(DT)
+		else:
+			_seat.press = "drop"
+			_nine._drive(DT)
+			_seat.press = ""
+			assert_false(_seat.taken())
+			await wait_seconds(1.6)
+		assert_false(stream.visible, "no more water")
+		assert_almost_eq(absf(spout.rotation.y), PI * 0.5, 0.02, "and the rails are free")
+	assert_lt(float(_nine.state["level"]), 1.0)
+
+
+## He climbs down while the view still swings from the cab over the yard: it swung on, away from his own.
+func test_his_own_view_stays_when_he_climbs_down() -> void:
+	_open("deliver")
+	_nine._climb()
+	_nine._drive(DT)
+	assert_eq(_nine._view, "yard", "it begins to rise")
+	_nine._leave()
+	var cam: SphereCam = _world.orbit.cam as SphereCam
+	cam.distance = 9.0  # as the seat gives it back
+	cam.pitch = -0.2
+	await wait_seconds(1.5)
+	assert_almost_eq(cam.distance, 9.0, 0.01)
+	assert_almost_eq(cam.pitch, -0.2, 0.01)
+
+
 ## Into the side track forwards: the wagon with the pots stands in front of the engine. It coupled there, where
 ## no key lets go of it and nothing counts it, and the story stood still.
 func test_no_other_wagon_couples_in_front() -> void:
@@ -416,6 +473,77 @@ func test_an_engine_left_in_the_middle_of_nowhere_comes_round() -> void:
 	_world.patch.global_position = terrain.ground((_ground["hubs"] as Array)[12])
 	_nine._tend()
 	assert_almost_eq(float(_nine.line.vehicle("engine")["m"]), 900.0, 0.01, "not past the pipe that still lies there")
+
+
+## Esc or the map just after the book was closed: the evening went by behind it, and the step was done.
+func test_the_evening_waits_for_a_free_picture() -> void:
+	_open("book")
+	var screens := Screens.new()
+	screens.cam = _world.orbit.cam
+	_world.orbit = autofree(screens)
+	var films := func() -> Array: return get_tree().get_nodes_in_group(StoryScene.FILMS)
+	screens.up = true
+	_nine._read_book()
+	await wait_seconds(0.9)
+	assert_eq((films.call() as Array).size(), 0, "not behind a screen")
+	_world.launching = true  # on the map he chose another base
+	screens.up = false
+	await wait_seconds(0.2)
+	assert_eq((films.call() as Array).size(), 0, "nor in the rocket")
+	assert_false(_nine._busy, "the book can be read again")
+	assert_eq(int(GameState.stats.get("anvil_nine_book", 0)), 0)
+	_world.launching = false
+	_nine._read_book()
+	await wait_seconds(0.9)
+	var film: Cine = (films.call() as Array)[0] if not (films.call() as Array).is_empty() else null
+	assert_not_null(film, "now it is seen")
+	if film == null:
+		return
+	film.skipped = true
+	await wait_seconds(2.0)
+	assert_eq(int(GameState.stats["anvil_nine_book"]), 1)
+	assert_false(_nine._busy)
+
+
+## He backs gently into a garden after the last delivery: the wagon coupled again, no key let go of it, and after a
+## load its garden stood bare.
+func test_a_delivered_wagon_stays_in_its_garden() -> void:
+	_open("nothing left")
+	_nine._climb()
+	var line: Nine.Line = _nine.line
+	line.vehicle("engine")["rev"] = false  # its back to the gardens, as when he came
+	line._span.clear()
+	_seat.bot_axis = Vector2(0.0, -0.3)
+	for i: int in 2000:
+		_nine._drive(DT)
+		if line._clanked or not line.wagons().is_empty():
+			break
+	assert_true(line._clanked, "it came up to the wagon")
+	assert_true(line.wagons().is_empty(), "and leaves it there")
+	assert_true(_nine._is_home("saplings"))
+	assert_true(line.couple("engine", "saplings"), "a save from before that has it on the train")
+	_through_a_save()
+	assert_true(_nine.line.wagons().is_empty())
+	assert_true(_nine._is_home("saplings"))
+	assert_true((_nine.land.thing("garden_2").get_node("After") as Node3D).visible, "the garden is green")
+
+
+## The rocket can be sent off from the map while he drives: he is out of the seat before the engine hears of it. With
+## no mark on the rails, as here, it kept its speed, and its sound went on at every other base.
+func test_the_rocket_takes_him_off_a_running_engine() -> void:
+	_open("nothing left")
+	_nine._climb()
+	_seat.bot_axis = Vector2(0.0, 1.0)
+	for i: int in 60:
+		_nine._drive(DT)
+	assert_gt(_nine.line.speed, 0.5, "it runs")
+	assert_false(_nine._mark.visible or _nine._pin.visible, "and nothing is marked")
+	_nine._keep()
+	assert_true(bool(GameState.flags[Nine.STATE]["seated"]))
+	_seat.stand(Vector3.ZERO, Vector3.FORWARD)  # as the seat does when he is aboard the rocket
+	_nine._tend()
+	assert_eq(_nine.line.speed, 0.0, "it stands")
+	assert_false(bool(GameState.flags[Nine.STATE]["seated"]), "and a load leaves him where he is")
 
 
 func test_after_the_chapter_all_of_it_stays() -> void:

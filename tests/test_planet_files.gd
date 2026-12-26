@@ -34,7 +34,7 @@ func test_folders_hold_only_known_files_of_known_planets() -> void:
 	for id: String in DirAccess.get_directories_at(PlanetFiles.DIR):
 		assert_true(PlanetCfg.has(id), "data/planets/%s is a planet in data/planets.json" % id)
 		for f: String in DirAccess.get_files_at(PlanetFiles.DIR + id):
-			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json", "life.json", "finish_shots.json", "preload.json", "museum.json", "finish.json", "visions.json", "treasures.json", "finds.json", "odd_finds.json", "base_lines.json", "fauna.json"], f, "%s/%s is read by the game" % [id, f])
+			assert_has(["planet.json", "homeward.json", "story.json", "chapters.json", "route.json", "life.json", "finish_shots.json", "preload.json", "museum.json", "finish.json", "visions.json", "treasures.json", "finds.json", "odd_finds.json", "base_lines.json", "fauna.json", "robots_character.json", "road_folk.json", "marks.json"], f, "%s/%s is read by the game" % [id, f])
 
 
 func test_every_export_ships_the_planet_folders() -> void:

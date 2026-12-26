@@ -533,9 +533,9 @@ func _put(id: String, thing: Node3D) -> void:
 	var i: int = maxi(place_of(id), 0)
 	if models:
 		thing.queue_free()
-		_solo[id] = _kept(id, i)
+		_solo[id] = _board({i: id})  # one mesh too: a house of cards is sixteen
 		crate.add_child(_solo[id])
-		_far_off(_solo[id])
+		_far_off(crate)
 		return
 	if thing.get_parent():
 		thing.reparent(crate, false)

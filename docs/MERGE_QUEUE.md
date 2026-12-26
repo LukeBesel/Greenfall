@@ -146,6 +146,34 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-fun-rime` 78e5297f6 | five suns of ice outside Rime's home camp; here also seen in the drawn game |
 | Dell, `team/playtest-tale-ochre` 4d02c5d59 | the rest of the review: who asks Juno for the way hears the job |
 | (here) | travel and arrival: a planet's scripts and land are read in small steps (`PlanetHooks.make_ready`, "scripts" in data/planets/<id>/preload.json), Tidewell's first base too; on a flight one mesh at a time gets its graphics |
+| PR 437, `team/animal-looks` af2e21d1f | new bodies for the animals of Verdance, Ochre, Tidewell and Rime; they stand on slabs instead of in them |
+| Dell, `team/playtest-robot-character` ae863a7b7 | robots with habits, one trait each and small found things; here a sandcastle instead of the sand heap |
+| Dell, `team/playtest-ship-paints` 75090cf43 | six paints and three trims for the rocket, opened by cleaning the later planets |
+| PR 438, `team/rime-view` 0373b1283 | places on Rime that hid Lumi from the camera, the view when a save opens beside the rocket, an error in the balloons job |
+| Dell, `team/playtest-look-tidewell` 2b947fbb1, then d2fe5287c | white water round Tidewell's piers, wet timber, buoys that bob, lamps mirrored in the evening sea |
+| Dell, `team/playtest-look-verdance` d58943ae4 | curtains, flower boxes and chalk drawings where Bellford is clean; here the boxes rest on the windows that are drawn, and the chalk keeps its colours in the sun |
+| PR 439, `team/races-last-bend` 627d2004c | Grand Regatta starts and ends in open water |
+| Dell, `team/playtest-fun-verdance` 14adebe61 | the old town clock of Bellford and its four lost figures, after the ending |
+| PR 441, `team/soft-sea-edges` 143e5f686 | clean and dirty water blend instead of meeting at a straight edge |
+| PR 442, `team/anvil-view` e1bf9c8c1 | guard rails on the ore wagons, a carried load that leaves the picture when the camera is inside it, turtles and ducks in the water |
+| Dell, `team/playtest-bugs-late` 405043c6c | a hole in the Warm House's high terrace, the hoops of the Long Slide's glass |
+| Dell, `team/playtest-bugs-anvil` c42531d77 | eight repairs in Engine Nine and the home light |
+| Dell, `team/playtest-bugs-ochre` 7b58e24e4 | the last scene waits for Juno's page, lights before their beam, a tray over the empty pad |
+| Dell, `team/playtest-bugs-rime-rest` 64bdaca6d | her note can be read again, ice blocks keep off the fields of The last tracks, the crack on the lake comes back |
+| Dell, `team/playtest-bugs-tidewell-two` 28ac44037 | what Lumi lifts on the beach waits for the map to close |
+| Dell, `team/playtest-next-step` 3350c1002 | the base card with a hidden HUD and in large letters |
+| Dell, `team/playtest-ochre-finds` 9c260298b | a find in the crate is one mesh, two better jokes |
+| (here) | later planets: small goals whose reward is nothing beside what came in stay off the card after the story (`Goals.SMALL_CHANGE`) |
+| Dell, `team/playtest-ochre-treasures` 5a41b6b74 | eight more things to find on Ochre; here the card's marker for Sam's things leads past them |
+| Dell, `team/playtest-visions-tidewell` e6e75935b | two more visions on Tidewell's old TVs, the small turtles and the bell in the fog; here the trodden sand is lighter |
+| Dell, `team/playtest-tidewell-treasures` 059c47c94 | eight more things to find on Tidewell, by the shore or on the heights |
+| Dell, `team/playtest-visions-ochre` 13680e28a | two more visions on Ochre's old TVs, the first roads and tea by sunlight |
+| Dell, `team/playtest-visions-anvil` fc7520fc0 | two more visions on Anvil's old TVs, the first bridge and hands in the sand; here the second one's shader compiles |
+| Dell, `team/playtest-road-folk` cb576a314 | two old things on each later planet want a lift to another base; here Ochre's boat and Anvil's bolts wait farther out, where the roads begin |
+| Dell, `team/playtest-clean-marks` 62c07dfcb | the shared part for something new in the world at each "Clean N%" step |
+| Dell, `team/playtest-marks-rime` 3bc367cba | Rime's 17, the Kettle Cup |
+| The lead, `team/lift-dry` (PR 443) | Tidewell's anchor gets off on the Ore Barge's pier, not in the sea |
+| PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
 

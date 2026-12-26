@@ -412,13 +412,9 @@ func _build_spots() -> void:
 	var levels: PackedByteArray = snap.get("levels", PackedByteArray())
 	for i: int in state.size():
 		if state[i] == 2 and i < levels.size() and levels[i] >= 3:
-			var deer := MeshInstance3D.new()
-			deer.mesh = FaunaModels.mesh("deer")
-			var dm := StandardMaterial3D.new()
-			dm.vertex_color_use_as_albedo = true
-			dm.albedo_color = Color(0.62, 0.44, 0.3)
-			dm.roughness = 0.85
-			deer.material_override = dm
+			var deer: FaunaRig = FaunaRig.make("deer")
+			deer.play("Eating")
+			deer.advance(1.5)
 			deer.position = center_of(i) + Vector3(3.0, 0, 2.0)
 			deer.rotation.y = 2.2
 			add_child(deer)
