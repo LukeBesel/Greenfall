@@ -9,6 +9,7 @@ const AT := Vector2(-20.0, -47.0)     # clear of the spot where Sam's photograph
 const YAW: float = 0.0
 const SIZE := Vector2(42.0, 25.0)
 const LIFT: float = 0.06
+const RAKE := Vector3(18.5, 0.0, -11.5)
 
 var _xf: Transform3D
 var _mat: ShaderMaterial
@@ -30,7 +31,7 @@ func stand() -> void:
 	mi.material_override = _mat
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	put(mi, _xf)
-	put(P.kit(40, _rake), _xf * Transform3D(Basis(), Vector3(SIZE.x * 0.5 - 1.0, 0, SIZE.y * 0.5 + 0.3)))
+	put(P.kit(40, _rake), ground_xf((_xf * RAKE).normalized(), _xf.basis.z))
 
 
 func tend(_lumi: Vector3) -> void:
@@ -47,10 +48,10 @@ func play() -> void:
 	await tw.finished
 
 
-## A sheet over the ground as it lies, a metre a step.
+## Only the contour needs ground samples. The furrows themselves are in the shader.
 func _drape() -> ArrayMesh:
-	var nx: int = int(SIZE.x)
-	var nz: int = int(SIZE.y)
+	var nx: int = ceili(SIZE.x * 0.5)
+	var nz: int = ceili(SIZE.y * 0.5)
 	var inv: Transform3D = _xf.affine_inverse()
 	var pts := PackedVector3Array()
 	var uvs := PackedVector2Array()
@@ -108,6 +109,6 @@ static func bench(_what: String) -> Array[Node3D]:
 	mi.material_override = picture_mat()
 	n.add_child(mi)
 	var r: MeshInstance3D = P.kit(40, _rake)
-	r.position = Vector3(SIZE.x * 0.5 - 1.0, 0, SIZE.y * 0.5 + 0.3)
+	r.position = RAKE
 	n.add_child(r)
 	return [n]

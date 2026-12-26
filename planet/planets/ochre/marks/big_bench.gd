@@ -13,6 +13,7 @@ const RAMP_L: float = 8.4        # along the ground
 
 var _xf: Transform3D
 var _sat: float = 0.0
+var _last: Node3D
 
 
 func stand_point() -> Variant:
@@ -20,16 +21,18 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	P.clear_ground(self, "bench", on_ground(AT.x, AT.y, YAW) * Transform3D(Basis(), Vector3(3.6, 0, 0)), Vector2(10.4, 3.6))
+	P.clear_ground(self, "bench", on_ground(AT.x, AT.y, YAW) * Transform3D(Basis(), Vector3(2.8, 0, 0)), Vector2(11.3, 3.6))
 
 
 func stand() -> void:
 	_xf = on_ground(AT.x, AT.y, YAW)
 	put(P.kit(30, _big), _xf)
+	_last = put(P.kit(32, _front), _xf * _slot())
+	_last.visible = not P.Early.fresh(self)
 	put(P.kit(31, _small), _xf * _beside())
 	var tag: Node3D = put(Node3D.new(), _xf * _beside())
-	P.words(tag, tr("P. NAIR"), P.X(Vector3(0, 0.79, 0.0), Vector3(-8, 0, 0)), 0.09, P.INK, 20.0)
-	P.words(tag, tr("ALSO NOT ME"), P.X(Vector3(0, 0.66, 0.02), Vector3(-8, 0, 0)), 0.09, P.INK, 20.0)
+	P.words(tag, tr("P. NAIR"), P.X(Vector3(0, 0.79, 0.0), Vector3(-8, 0, 0)), 0.09, P.INK, 20.0, 0.74)
+	P.words(tag, tr("ALSO NOT ME"), P.X(Vector3(0, 0.66, 0.02), Vector3(-8, 0, 0)), 0.09, P.INK, 20.0, 0.74)
 	solid(_xf * Transform3D(Basis(), Vector3(0, SEAT_Y - 0.3, 0)), Vector3(HALF_W * 2.0, 0.3, DEEP))
 	solid(_xf * Transform3D(Basis(), Vector3(0, SEAT_Y, -DEEP * 0.5 - 0.1)), Vector3(HALF_W * 2.0, 3.6, 0.4))
 	for sx: float in [-1.0, 1.0]:
@@ -46,33 +49,48 @@ static func _beside() -> Transform3D:
 
 ## One plank was still missing: it comes down on the seat.
 func play() -> void:
+	_last.visible = false
 	P.arrive(self, _xf, Vector2(5.0, 2.4))
-	var last: Node3D = put(P.kit(32, func(b: KitMesh.Builder) -> void: b.box(P.PLANK, Vector3(HALF_W * 2.0, 0.24, 0.6), Transform3D.IDENTITY, 0.03)), _xf * Transform3D(Basis(), Vector3(0, SEAT_Y + 5.0, 1.42)))
-	var tw := create_tween()
-	tw.tween_property(last, "global_position", (_xf * Vector3(0, SEAT_Y - 0.1, 1.42)), 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	await tw.finished
-	P.sound("oc_plank", "thud", last.global_position, 0.7, -3.0)
-	Vfx.burst("dust", last.global_position, Color(0.8, 0.6, 0.4), 1.2)
-	last.queue_free()
+	if not bool(get_meta("waited", false)):
+		await get_tree().create_timer(0.45).timeout
+	var rest: Vector3 = (_xf * _slot()).origin
+	_last.visible = true
+	if not Settings.reduced_motion:
+		_last.global_position = rest + _xf.basis.y * 5.0
+		var tw := create_tween()
+		tw.tween_property(_last, "global_position", rest, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await tw.finished
+		Vfx.burst("dust", rest, Color(0.8, 0.6, 0.4), 1.2)
+	P.sound("oc_plank", "thud", rest, 0.7, -3.0)
 
 
 ## He has climbed up and stays a while.
 func tend(lumi: Vector3) -> void:
 	if not P.swept(self):
 		plan()
+	if not _last.visible and not P.Early.fresh(self) and marks.playing_id != id:
+		_last.visible = true
 	var p: Vector3 = _xf.affine_inverse() * lumi
 	var up_here: bool = absf(p.x) < HALF_W and absf(p.z) < DEEP * 0.6 and p.y > SEAT_Y - 0.4
 	_sat = _sat + 0.3 if up_here else 0.0
 	if _sat > 3.0 and not state().has("sat") and chat([
-			{"lumi": tr("Good bench. My treads do not reach the edge.")},
+			{"lumi": tr("Good bench. Room for the whole shift.")},
 			{"juno": tr("From here the whole pit fits in one look. I think that is what the bench was for.")}]):
 		state()["sat"] = true
 
 
 # --- How it looks -----------------------------------------------------------------------------------
 
+static func _slot() -> Transform3D:
+	return P.X(Vector3(0, SEAT_Y - 0.13, 1.42))
+
+
+static func _front(b: KitMesh.Builder) -> void:
+	b.box(P.PLANK, Vector3(HALF_W * 2.0, 0.24, 0.6), Transform3D.IDENTITY, 0.03)
+
+
 static func _big(b: KitMesh.Builder) -> void:
-	for i: int in 5:
+	for i: int in range(1, 5):
 		b.box(P.PLANK, Vector3(HALF_W * 2.0, 0.24, 0.6), P.X(Vector3(0.08 * (i % 2), SEAT_Y - 0.13, 1.42 - 0.69 * i)), 0.03)
 	var lean := Vector3(-10, 0, 0)
 	for i: int in 4:
@@ -122,6 +140,9 @@ static func _small(b: KitMesh.Builder) -> void:
 static func bench(_what: String) -> Array[Node3D]:
 	var n := Node3D.new()
 	n.add_child(P.kit(30, _big))
+	var front := P.kit(32, _front)
+	front.transform = _slot()
+	n.add_child(front)
 	var s: MeshInstance3D = P.kit(31, _small)
 	s.transform = _beside()
 	n.add_child(s)

@@ -30,7 +30,7 @@ func stand() -> void:
 	put(P.kit(70, _shore), _xf)
 	put(P.water(R), _xf * Transform3D(Basis(), Vector3(0, Y, 0)))
 	var flags: Node3D = put(Node3D.new(), _xf)
-	P.words(flags, tr("SEA"), P.X(Vector3(-3.5, 1.33, 2.2), Vector3(0, -20, 0)), 0.3, P.INK, 60.0)
+	P.words(flags, tr("SEA"), P.X(Vector3(-3.5, 1.33, 2.2), Vector3(0, -20, 0)), 0.3, P.INK, 60.0, 0.86)
 	for k: int in NAMES.size():
 		var b: Node3D = P.kit(71 + k, _boat.bind(k))
 		P.words(b, NAMES[k], P.X(Vector3(0.075, 0.075, 0.02), Vector3(0, 90, 0)), 0.07, P.INK, 12.0)
@@ -162,7 +162,7 @@ static func bench(_what: String) -> Array[Node3D]:
 	var w: MeshInstance3D = P.water(R)
 	w.position.y = Y
 	n.add_child(w)
-	P.words(n, "SEA", P.X(Vector3(-3.5, 1.33, 2.2), Vector3(0, -20, 0)), 0.3)
+	P.words(n, "SEA", P.X(Vector3(-3.5, 1.33, 2.2), Vector3(0, -20, 0)), 0.3, P.INK, 60.0, 0.86)
 	for k: int in NAMES.size():
 		var b: MeshInstance3D = P.kit(71 + k, _boat.bind(k))
 		b.transform = boat_xf(k, 3.0, 9.0)

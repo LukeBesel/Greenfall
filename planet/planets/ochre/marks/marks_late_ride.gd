@@ -1,5 +1,5 @@
 extends Node3D
-## Lumi sits on something that moves (the swing, the wheel's seats, the balloon, a place to sit). E or a hop gets
+## Lumi sits on something that moves (the swing, the wheel's seats, the balloon, a place to sit). Interact or a hop gets
 ## him off, and so does anything bigger: a film, a flight, the thing taken away. While he sits he is out of play
 ## (no keys, no scoop) and is carried by `seat`; the camera follows him and the player can look round.
 ##   Ride.start(mark, func(delta: float) -> Transform3D: .., func() -> Transform3D: ..)
@@ -48,6 +48,8 @@ func _board() -> void:
 	_home = lumi.global_transform
 	_from = _home
 	_was = {"mode": lumi.process_mode, "model": lumi.model.process_mode}
+	if lumi.input is SphereInput:
+		(lumi.input as SphereInput).clear_toggles()
 	lumi.sphere_motor.hv = Vector3.ZERO
 	lumi.sphere_motor.vv = 0.0
 	lumi.sphere_motor.clear_jump()
@@ -61,21 +63,45 @@ func _board() -> void:
 	Audio.play_at("whoosh", _home.origin, 1.3, -16.0)
 
 
-## A film, a flight or somebody else who moves him comes first.
-func _taken() -> bool:
-	if lumi.process_mode != Node.PROCESS_MODE_DISABLED or StoryScene.busy(world) or world.get("launching") == true:
-		return true
-	var s: OrbitSites = OrbitSites.of(world)
-	return s != null and s.hop != null and s.hop.flying
+## During launch the flight owns Lumi and saves his departure pad.
+func _in_flight() -> bool:
+	if not is_instance_valid(world) or not world.is_inside_tree():
+		return false
+	var sites: OrbitSites = OrbitSites.of(world)
+	return world.get("launching") == true or (sites != null and sites.hop != null and sites.hop.flying)
+
+
+func cancel() -> void:
+	var restore := is_instance_valid(lumi) and lumi.process_mode == Node.PROCESS_MODE_DISABLED and not _in_flight()
+	_release(_home, restore)
+
+
+func _can_leave() -> bool:
+	return _t > HOP_S and not leaving and not _was.is_empty() and not StoryScene.taken(world)
+
+
+## SphereInput normally maps free mouse buttons to actions. It suspends that
+## mapping when he boards, so the ride must honor the same binding here.
+func _unhandled_input(event: InputEvent) -> void:
+	var mb := event as InputEventMouseButton
+	if mb == null or not mb.pressed or not Settings.mouse_only or InputGuard.click_back:
+		return
+	if mb.button_index not in [MOUSE_BUTTON_RIGHT, MOUSE_BUTTON_WHEEL_UP]:
+		return
+	if _can_leave() and SphereInput.mouse_free(mb.button_index):
+		leaving = true
+		get_viewport().set_input_as_handled()
 
 
 func _process(delta: float) -> void:
-	if not is_instance_valid(lumi) or _taken():
-		_release(_home, not is_instance_valid(lumi) or lumi.process_mode == Node.PROCESS_MODE_DISABLED)
+	if _was.is_empty():
+		return
+	if not is_instance_valid(lumi) or lumi.process_mode != Node.PROCESS_MODE_DISABLED or _in_flight() or StoryScene.busy(world):
+		cancel()
 		return
 	_t += delta
 	var at: Transform3D = seat.call(delta)
-	if _t > HOP_S and (Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump")):
+	if (Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("jump")) and _can_leave():
 		leaving = true
 	if leaving and not _off and (not wait_low.is_valid() or bool(wait_low.call())):
 		_off = true
@@ -101,21 +127,24 @@ func _release(to: Transform3D, place: bool) -> void:
 	if is_instance_valid(lumi):
 		if place:
 			lumi.process_mode = _was["mode"]
-		if is_instance_valid(lumi.model):
+		if is_instance_valid(lumi.model) and lumi.model.process_mode == Node.PROCESS_MODE_PAUSABLE:
 			lumi.model.process_mode = _was["model"]
 		lumi.prompt = ""
 		if place and lumi.is_inside_tree():
 			lumi.place_on_sphere(to.origin, -to.basis.z)
 	_was = {}
 	over.emit()
-	queue_free()
+	if not is_queued_for_deletion():
+		queue_free()
 
 
 func _exit_tree() -> void:
-	_release(_home, is_instance_valid(lumi) and lumi.process_mode == Node.PROCESS_MODE_DISABLED)
+	cancel()
 
 
 func persist_save() -> void:
+	if _in_flight():
+		return
 	var orb: Variant = world.get("orbit") if is_instance_valid(world) else null
 	var globe: Variant = (orb as Object).get("globe") if orb is Object and is_instance_valid(orb) else null
 	var at: Variant = GameState.orbit.get("lumi")

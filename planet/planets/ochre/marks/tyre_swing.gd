@@ -33,7 +33,7 @@ func stand() -> void:
 	put(P.kit(10, _frame), _xf)
 	_arm = put(Node3D.new(), _xf * Transform3D(Basis(), Vector3(0, BAR_Y, 0))) as Node3D
 	_arm.add_child(P.kit(11, _tyre))
-	P.words(_arm, tr("NOT ME. MEI"), P.X(Vector3(0, -ROPE - 1.32, 0.485)), 0.17, P.INK, 40.0)
+	P.words(_arm, tr("NOT ME. MEI"), P.X(Vector3(0, -ROPE - 1.32, 0.485)), 0.17, P.INK, 40.0, 1.20)
 	for sx: float in [-3.6, 3.6]:
 		for sz: float in [-2.4, 2.4]:
 			solid(_xf * Transform3D(Basis(), Vector3(sx, 0, sz)), Vector3(0.7, 2.6, 0.7))
@@ -129,6 +129,6 @@ static func bench(_what: String) -> Array[Node3D]:
 	a.position.y = BAR_Y
 	a.rotation.x = 0.25
 	a.add_child(P.kit(11, _tyre))
-	P.words(a, "NOT ME. MEI", P.X(Vector3(0, -ROPE - 1.32, 0.485)), 0.17)
+	P.words(a, "NOT ME. MEI", P.X(Vector3(0, -ROPE - 1.32, 0.485)), 0.17, P.INK, 60.0, 1.20)
 	n.add_child(a)
 	return [n]

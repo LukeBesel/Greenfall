@@ -42,27 +42,36 @@ func stand() -> void:
 		for sz: float in [-2.0, 2.2]:
 			solid(_xf * Transform3D(Basis(), Vector3(sx, 0, sz)), Vector3(0.3, 3.0, 0.3))
 	use_at(_xf * Transform3D(Basis(), Vector3(LOW.x + 0.9, 0, 0)), _words, _sit, 2.4)
+	_lamps.visible = not P.Early.fresh(self)
 	tend(Vector3.ZERO)
 
 
-## The lamps come on over the table, one side to the other.
+## The little lantern comes on after the table has settled.
 func play() -> void:
-	P.arrive(self, _xf, Vector2(4.0, 2.4))
 	_lamps.visible = false
-	await get_tree().create_timer(0.8).timeout
+	_glow.visible = false
+	P.arrive(self, _xf, Vector2(4.0, 2.4))
+	if not Settings.reduced_motion:
+		await get_tree().create_timer(0.8).timeout
 	_lamps.visible = true
 	P.sound("oc_table_lamps", "chime", _lamps.global_position, 0.8, -8.0)
-	var tw := create_tween()
-	tw.tween_property(_glow, "light_energy", 1.4, 2.5)
+	_light()
 
 
 func tend(_lumi: Vector3) -> void:
 	if not P.swept(self):
 		plan()
-	var s: Array[Vector3] = P.suns(self)
-	var day: float = clampf((s[0].dot(_xf.basis.y) + 0.05) / 0.3, 0.0, 1.0) if not s.is_empty() else 1.0
-	_glow.light_energy = lerpf(_glow.light_energy, 1.5 * (1.0 - day), 0.2)
-	_glow.visible = _glow.light_energy > 0.03
+	if not _lamps.visible and not P.Early.fresh(self) and marks.playing_id != id:
+		_lamps.visible = true
+	_light()
+
+
+func _light() -> void:
+	var sky := world.get("sky_director") as SkyDirector
+	var day: float = clampf(sky.daylight, 0.0, 1.0) if sky != null else 1.0
+	var level: float = 1.5 * (1.0 - day) if _lamps.visible else 0.0
+	_glow.light_energy = lerpf(_glow.light_energy, level, 0.2)
+	_glow.visible = _lamps.visible and _glow.light_energy > 0.03
 
 
 func _words() -> String:
@@ -95,8 +104,8 @@ static func _place(k: int) -> Transform3D:
 
 static func places(on: Node3D) -> void:
 	for k: int in 5:
-		P.words(on, NAMES[k], _place(k) * P.X(Vector3(0, 0.79, 0.545)), 0.09, Color(0.95, 0.9, 0.76), 25.0)
-	P.words(on, TranslationServer.translate("WHOEVER TURNS UP"), P.X(Vector3(2.93, 0.72, 0), Vector3(0, 90, 0)), 0.075, Color(0.95, 0.9, 0.76), 25.0)
+		P.words(on, NAMES[k], _place(k) * P.X(Vector3(0, 0.79, 0.545)), 0.09, Color(0.95, 0.9, 0.76), 25.0, 0.71)
+	P.words(on, TranslationServer.translate("WHOEVER TURNS UP"), P.X(Vector3(2.93, 0.72, 0), Vector3(0, 90, 0)), 0.075, Color(0.95, 0.9, 0.76), 25.0, 1.02)
 
 
 static func _table(b: KitMesh.Builder) -> void:

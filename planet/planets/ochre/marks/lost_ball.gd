@@ -1,5 +1,5 @@
 extends CleanMark
-## 30%, Truck Stop OH-7: B shift's ball comes down from the diner roof, and rolls to its old spot in front of the
+## 30%, Truck Stop OH-7: B shift's ball comes down from the tin roof, and rolls to its old spot in front of the
 ## goal painted on a wall of tin. The old result stays chalked up beside the keeper.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
@@ -8,6 +8,11 @@ const GOAL := Vector2(3.6, 2.3)       # the painted goal, metres
 const BALL_R: float = 0.34
 const REST := Vector3(0, BALL_R, 6.2)  # the ball's spot, in the wall's frame
 const RECORD: int = 41
+const ROOF := Vector3(0, 3.29, -0.50)
+const PITCH: float = 8.0
+const DROP_S: float = 0.78
+const RUN_M: float = 1.66
+const ROLL_S: float = 1.82
 
 var _root: Node3D
 
@@ -17,29 +22,55 @@ func stand_point() -> Variant:
 
 
 func plan() -> void:
-	P.clear_ground(self, "pitch", P.facing(self, SPOT.x, SPOT.y).translated_local(Vector3(0, 0, 3.4)), Vector2(3.0, 5.0))
+	P.clear_ground(self, "pitch", P.facing(self, SPOT.x, SPOT.y).translated_local(Vector3(0, 0, 3.4)), Vector2(4.3, 5.0))
 
 
 func stand() -> void:
 	var xf: Transform3D = P.facing(self, SPOT.x, SPOT.y)
 	_root = put(model(goals()), xf) as Node3D
 	solid(xf, Vector3(5.2, 3.0, 0.3))
-	(_root.get_node("Ball") as Node3D).visible = not P.fresh(self)  # still up on the roof
+	if P.fresh(self):
+		(_root.get_node("Ball") as Node3D).position = roof_ball(0.0)
 
 
 func tend(_lumi: Vector3) -> void:
 	if not P.swept(self):
 		plan()
+	if not P.fresh(self) and marks.playing_id != id:
+		(_root.get_node("Ball") as Node3D).position = REST
+
+
+## The roof and the ball use the same frame. The ball starts between the raised seams.
+static func roof_ball(k: float) -> Vector3:
+	return P.at(ROOF, Vector3(PITCH, 0, 0)) * Vector3(0.975, BALL_R + 0.03, 1.0 - RUN_M * (1.0 - k * k))
 
 
 func play() -> void:
+	var ball := _root.get_node("Ball") as Node3D
+	ball.position = roof_ball(0.0)
 	P.arrive(self, _root.global_transform, Vector2(3.0, 1.0))
-	var ball: Node3D = _root.get_node("Ball")
-	var from := Vector3(3.4, 5.2, 9.5)
-	ball.position = from
-	ball.visible = true
-	await fly(ball, from, Vector3(1.6, BALL_R, 7.6), 1.1, 2.6, 0.75)
-	await fly(ball, Vector3(1.6, BALL_R, 7.6), REST, 1.6, 0.5, 0.0)
+	if Settings.reduced_motion:
+		ball.position = REST
+		return
+	if not bool(get_meta("waited", false)):
+		await get_tree().create_timer(0.48).timeout
+	var t := _root.create_tween()
+	t.tween_method(func(k: float) -> void:
+		ball.position = roof_ball(k)
+		ball.rotation.x = RUN_M * k * k / BALL_R, 0.0, 1.0, ROLL_S)
+	await t.finished
+	# Keep the speed off the lip. Each impact loses half the vertical speed.
+	var edge: Vector3 = roof_ball(1.0)
+	var forward: float = 2.0 * RUN_M * cos(deg_to_rad(PITCH)) / ROLL_S
+	var land := Vector3(edge.x, BALL_R, edge.z + forward * DROP_S)
+	await fly(ball, edge, land, DROP_S, 0.0, false)
+	for i: int in 3:
+		P.sound("oc_ball", "thud", ball.global_position, 1.35, -12.0 - i * 4.0)
+		var secs: float = 0.78 * pow(0.5, i)
+		var next := land + Vector3(-0.18, 0, forward) * secs
+		await fly(ball, land, next, secs, 9.81 * secs * secs / 8.0, false)
+		land = next
+	await fly(ball, land, REST, 2.0 * land.distance_to(REST) / forward, 0.0, true)
 
 
 ## Retain any old chalk tally without starting a scoring session.
@@ -47,33 +78,40 @@ func goals() -> int:
 	return int(state().get("goals", 0))
 
 
-## The ball from a to b in `secs`: `high` metres over the straight line, `hops` more bounces of falling height
-## on the way (0..1). The wall's frame.
-func fly(ball: Node3D, a: Vector3, b: Vector3, secs: float, high: float, hops: float) -> void:
+func fly(ball: Node3D, a: Vector3, b: Vector3, secs: float, high: float, rolling: bool) -> void:
 	var t: Tween = _root.create_tween()
-	var axis: Vector3 = (b - a).cross(Vector3.UP)
-	axis = -axis.normalized() if axis.length() > 0.01 else Vector3.RIGHT
+	var turn: Vector3 = Vector3.UP.cross(b - a)
+	var axis: Vector3 = turn.normalized()
 	var last: Array[float] = [0.0]
 	t.tween_method(func(k: float) -> void:
-		ball.position = arc(a, b, k, high, hops)
-		ball.rotate(axis, (k - last[0]) * a.distance_to(b) / BALL_R)
-		last[0] = k, 0.0, 1.0, secs)
+		var f: float = k * (2.0 - k) if rolling else k
+		ball.position = arc(a, b, f, high)
+		ball.rotate(axis, (f - last[0]) * turn.length() / BALL_R)
+		last[0] = f, 0.0, 1.0, secs)
 	await t.finished
 
 
-static func arc(a: Vector3, b: Vector3, k: float, high: float, hops: float) -> Vector3:
-	if hops <= 0.0:
-		var p: Vector3 = a.lerp(b, 1.0 - pow(1.0 - k, 1.6))
-		return p + Vector3(0, sin(k * PI) * high * (1.0 if a.y != b.y else 0.0), 0)
-	var flat: Vector3 = a.lerp(b, 1.0 - pow(1.0 - k, 1.5))
-	var first: float = 0.38
-	if k < first:
-		var f: float = k / first
-		flat.y = lerpf(a.y, b.y, f * f) + sin(f * PI) * high * 0.4
-	else:
-		var f: float = (k - first) / (1.0 - first)
-		flat.y = b.y + absf(sin(f * PI * 3.0)) * high * hops * pow(1.0 - f, 1.5) * 1.6
-	return flat
+static func arc(a: Vector3, b: Vector3, k: float, high: float) -> Vector3:
+	var p: Vector3 = a.lerp(b, k)
+	if a.y > b.y:
+		var drop: float = 2.0 * RUN_M * sin(deg_to_rad(PITCH)) * DROP_S / ROLL_S
+		p.y = a.y - drop * k - (a.y - b.y - drop) * k * k
+	return p + Vector3.UP * 4.0 * high * k * (1.0 - k)
+
+
+static func _awning(b: KitMesh.Builder) -> void:
+	var plane := P.at(ROOF, Vector3(PITCH, 0, 0))
+	for i: int in 8:
+		var x: float = (i - 3.5) * 0.65
+		var key: String = ["paint:#887d68", "paint:#8d9089", "paint:#a07a5c"][i % 3]
+		b.box(key, Vector3(0.65, 0.06, 2.0), plane * P.at(Vector3(x, 0, 0)), 0.008)
+		for ridge: float in [-0.325, 0.0]:
+			b.box("dark_steel", Vector3(0.026, 0.032, 1.99), plane * P.at(Vector3(x + ridge, 0.04, 0)), 0.006)
+	for z: float in [-0.82, 0.82]:
+		b.box(P.TIMBER, Vector3(5.2, 0.11, 0.12), plane * P.at(Vector3(0, -0.085, z)), 0.01)
+	for x: float in [-2.3, 0.0, 2.3]:
+		b.box(P.TIMBER, Vector3(0.14, 0.12, 2.0), plane * P.at(Vector3(x, -0.19, 0)), 0.01)
+		b.rod("dark_steel", Vector3(x, 2.25, -0.12), plane * Vector3(x, -0.2, -0.88), 0.045, 6)
 
 
 static func show_score(root: Node3D, n: int) -> void:
@@ -82,6 +120,7 @@ static func show_score(root: Node3D, n: int) -> void:
 
 static func model(score: int) -> Node3D:
 	var root := Node3D.new()
+	root.add_child(P.kit(72, _awning))
 	var w: float = 5.2
 	var h: float = 3.1
 	root.add_child(P.kit(71, func(b: KitMesh.Builder) -> void:

@@ -67,9 +67,12 @@ static func lit(seed_v: int, make: Callable) -> MeshInstance3D:
 
 
 ## Painted words facing +Z of xf.
-static func words(parent: Node3D, text: String, xf: Transform3D, height: float, col: Color = INK, seen_m: float = 60.0) -> Label3D:
+static func words(parent: Node3D, text: String, xf: Transform3D, height: float, col: Color = INK, seen_m: float = 60.0, max_w: float = 0.0) -> Label3D:
 	OchreLandmarks.marking(parent, text, xf, height, col, seen_m)
-	return parent.get_child(-1) as Label3D
+	var label := parent.get_child(-1) as Label3D
+	if max_w > 0.0:
+		Early.set_text(label, text, height, max_w)
+	return label
 
 
 ## A plain coat of one colour, for what the art kit does not make.
@@ -199,17 +202,3 @@ static func clear_ground(m: CleanMark, key: String, xf: Transform3D, half: Vecto
 
 static func swept(m: CleanMark) -> bool:
 	return Early.swept(m)
-
-
-## The two suns of this world, the brighter one first: the directions they stand in.
-static func suns(near: Node) -> Array[Vector3]:
-	var lights: Array[DirectionalLight3D] = []
-	for n: Node in near.get_tree().root.find_children("*", "DirectionalLight3D", true, false):
-		var l: DirectionalLight3D = n
-		if l.is_visible_in_tree():
-			lights.append(l)
-	lights.sort_custom(func(a: DirectionalLight3D, b: DirectionalLight3D) -> bool: return a.light_energy > b.light_energy)
-	var out: Array[Vector3] = []
-	for l: DirectionalLight3D in lights.slice(0, 2):
-		out.append(l.global_basis.z.normalized())
-	return out

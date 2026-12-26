@@ -89,7 +89,9 @@ func _after(n: int) -> void:
 	match n:
 		1: chat([{"lumi": tr("It sounds like a duck.")}])
 		2: chat([{"juno": tr("The echo does too.")}])
-		DUCK_AFTER: chat([{"lumi": tr("I could do this all shift.")}])
+		DUCK_AFTER:
+			_show_duck(_root)
+			chat([{"lumi": tr("I could do this all shift.")}])
 		42: chat([{"juno": tr("Forty-two. The whole pit knows it is lunch, Lumi.")}])
 
 
@@ -139,9 +141,16 @@ static func model(duck: bool) -> Node3D:
 	P.letters(root, TranslationServer.translate("one pull is enough"), P.at(Vector3(0, 2.1, 0.13)), 0.15, P.INK, 1.0, true, P.hand())
 	root.add_child(_steam())
 	if duck:
-		var d: MeshInstance3D = EggProps.model("rubber_duck_toy", Vector3(0, 3.7, 0), 0.0, 1.7)
-		root.add_child(d)
+		_show_duck(root)
 	return root
+
+
+static func _show_duck(root: Node3D) -> void:
+	if root.has_node("Duck"):
+		return
+	var d: MeshInstance3D = EggProps.model("rubber_duck_toy", Vector3(0, 3.7, 0), 0.0, 1.7)
+	d.name = "Duck"
+	root.add_child(d)
 
 
 static func _steam() -> CPUParticles3D:

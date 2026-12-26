@@ -192,7 +192,7 @@ static func model() -> Node3D:
 	for i: int in 2:
 		var l: MeshInstance3D = P.node(flat, P.shader("marks_early_light"), Transform3D.IDENTITY, false)
 		l.name = "Light%d" % i
-		l.custom_aabb = AABB(Vector3(-16, -1, -16), Vector3(32, 5, 32))
+		l.custom_aabb = AABB(Vector3(-34, -1, -34), Vector3(68, 5, 68))
 		l.visible = false
 		root.add_child(l)
 	return root

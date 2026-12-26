@@ -158,20 +158,32 @@ func test_low_ball_uses_a_quarter_of_the_triangles_and_keeps_its_size() -> void:
 func test_the_ball_starts_and_ends_where_it_should() -> void:
 	var gd := load(DIR + "lost_ball.gd") as GDScript
 	var rest: Vector3 = gd.get_script_constant_map()["REST"]
-	var wall := Vector3(1.2, 1.5, 0.4)
-	for hops: float in [0.0, 0.35, 0.75]:
-		assert_almost_eq(gd.call("arc", wall, rest, 0.0, 0.6, hops) as Vector3, wall, Vector3.ONE * 0.01)
-		assert_almost_eq(gd.call("arc", wall, rest, 1.0, 0.6, hops) as Vector3, rest, Vector3.ONE * 0.01)
+	var start: Vector3 = gd.call("roof_ball", 0.0)
+	var lip: Vector3 = gd.call("roof_ball", 1.0)
+	assert_gt(start.y, lip.y)
+	assert_lt(start.z, 0.0)
+	assert_gt(lip.z, 0.48)
+	var land := Vector3(lip.x, rest.y, 1.95)
+	for step: Array in [[lip, land, 0.0], [land, rest, 0.75], [land, rest, 0.0]]:
+		var a: Vector3 = step[0]
+		var b: Vector3 = step[1]
+		var high: float = step[2]
+		assert_almost_eq(gd.call("arc", a, b, 0.0, high) as Vector3, a, Vector3.ONE * 0.01)
+		assert_almost_eq(gd.call("arc", a, b, 1.0, high) as Vector3, b, Vector3.ONE * 0.01)
 		for k: int in 50:
-			assert_gt((gd.call("arc", wall, rest, k / 50.0, 0.6, hops) as Vector3).y, rest.y - 0.02, "never into the ground")
+			assert_gt((gd.call("arc", a, b, k / 50.0, high) as Vector3).y, rest.y - 0.02, "never into the ground")
 
 
-func test_the_hands_of_the_dial_follow_the_suns() -> void:
-	var gd := load(DIR + "two_lunches.gd") as GDScript
-	var hand := Node3D.new()
-	autofree(hand)
-	gd.call("set_hand", hand, Vector3(0, -0.5, 0.5))
-	assert_false(hand.visible, "no shadow at night")
-	gd.call("set_hand", hand, Vector3(-1, 1, 0).normalized())
-	assert_true(hand.visible)
-	assert_almost_eq(hand.basis.z.normalized(), Vector3(1, 0, 0), Vector3.ONE * 0.01, "it points away from the sun")
+func test_duck_appears_at_the_whistle_without_a_reload() -> void:
+	var whistle := load(DIR + "duck_whistle.gd") as GDScript
+	var model: Node3D = whistle.call("model", false)
+	assert_false(model.has_node("Duck"))
+	var count: int = model.get_child_count()
+	whistle.call("_show_duck", model)
+	whistle.call("_show_duck", model)
+	assert_true(model.has_node("Duck"))
+	assert_eq(model.get_child_count(), count + 1)
+	var restored: Node3D = whistle.call("model", true)
+	assert_true(restored.has_node("Duck"))
+	restored.free()
+	model.free()

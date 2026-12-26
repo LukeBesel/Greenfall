@@ -17,6 +17,8 @@ const STARTS: Array[Vector2] = [Vector2(-1.5, -9.4), Vector2(-0.5, -9.4), Vector
 
 var _xf: Transform3D
 var _stones: Array[Node3D] = []
+var _record: Dictionary
+var _dirty: bool = false
 var _at: Array[Vector2] = []
 var _v: Array[Vector2] = []
 var _last := Vector2.INF         # where Lumi was a frame ago, on the lane
@@ -34,7 +36,11 @@ func stand() -> void:
 	_xf = on_ground(AT.x, AT.y, YAW)
 	put(P.kit(60, _lane), _xf)
 	put(_glass(), _xf)
-	var saved: Array = state().get("stones", [])
+	# Hold the record for this world only. Departure may replace GameState
+	# before the old lane leaves the tree.
+	_record = state()
+	add_to_group(&"persist")
+	var saved: Array = _record.get("stones", [])
 	for k: int in 4:
 		_stones.append(put(P.kit(61 + k % 2, _stone.bind(k % 2)), _xf) as Node3D)
 		var q: Variant = saved[k] if k < saved.size() else null
@@ -59,6 +65,7 @@ func play() -> void:
 	# One stone is still on its way when he comes.
 	_at[1] = Vector2(-0.4, -6.0)
 	_v[1] = Vector2(0.03, 4.05)
+	_dirty = true
 	P.sound("oc_stone_slide", "whoosh", _xf.origin, 0.6, -14.0)
 
 
@@ -66,8 +73,14 @@ func _set_down(k: int) -> void:
 	_stones[k].global_transform = _xf * Transform3D(Basis(Vector3.UP, _at[k].y * 0.35 + k), Vector3(_at[k].x, 0.09, _at[k].y))
 
 
-func _keep() -> void:
-	state()["stones"] = _at.map(func(q: Vector2) -> Array: return [snappedf(q.x, 0.01), snappedf(q.y, 0.01)])
+func persist_save() -> void:
+	if _dirty:
+		_record["stones"] = _at.map(func(q: Vector2) -> Array: return [snappedf(q.x, 0.01), snappedf(q.y, 0.01)])
+		_dirty = false
+
+
+func _exit_tree() -> void:
+	persist_save()
 
 
 func _process(delta: float) -> void:
@@ -96,8 +109,9 @@ func _process(delta: float) -> void:
 		if _v[k] != Vector2.ZERO:
 			moving = true
 		_set_down(k)
-	if not moving and (was_moving or displaced):
-		_keep()
+	_dirty = _dirty or moving or was_moving or displaced
+	if not moving:
+		persist_save()
 
 
 static func in_ring(q: Vector2) -> bool:
@@ -117,7 +131,7 @@ static func shove(at: Array[Vector2], v: Array[Vector2], l: Vector2, lv: Vector2
 		var push: float = lv.dot(n) * 1.1
 		if push > v[k].dot(n):
 			v[k] = (v[k] + n * (push - v[k].dot(n))).limit_length(FASTEST)
-			hit |= 1 << k
+		hit |= 1 << k
 	return hit
 
 
@@ -208,13 +222,13 @@ static func board(on: Node3D) -> void:
 		b.box(P.PLANK, Vector3(2.3, 0.08, 0.1), P.X(Vector3(0, 2.24, 0)), 0.01)
 		b.box(P.PLANK, Vector3(2.3, 0.08, 0.1), P.X(Vector3(0, 0.57, 0)), 0.01)))
 	var chalk := Color(0.92, 0.9, 0.82)
-	P.words(on, TranslationServer.translate("LOSER MAKES SAM'S LUNCH"), P.X(Vector3(0, 2.02, 0.04)), 0.15, chalk, 40.0)
+	P.words(on, TranslationServer.translate("LOSER MAKES SAM'S LUNCH"), P.X(Vector3(0, 2.02, 0.04)), 0.15, chalk, 40.0, 2.04)
 	var rows: Array = [["MEI", "4"], ["ANA", "4"], ["LARS", "4"], ["PRIYA", "4"]]
 	for k: int in rows.size():
 		var y: float = 1.74 - 0.28 * k
-		var nm: Label3D = P.words(on, rows[k][0], P.X(Vector3(-0.9, y, 0.04)), 0.17, chalk, 40.0)
+		var nm: Label3D = P.words(on, rows[k][0], P.X(Vector3(-0.9, y, 0.04)), 0.17, chalk, 40.0, 1.30)
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		P.words(on, rows[k][1], P.X(Vector3(0.75, y, 0.04)), 0.17, chalk, 40.0)
+		P.words(on, rows[k][1], P.X(Vector3(0.75, y, 0.04)), 0.17, chalk, 40.0, 0.52)
 
 
 static func bench(_what: String) -> Array[Node3D]:

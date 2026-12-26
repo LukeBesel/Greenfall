@@ -173,6 +173,8 @@ func test_2_nothing_else_stands_on_their_ground() -> void:
 				await get_tree().physics_frame
 			var kept: Array = all_levels + await _yard_ground(site)
 			for m: CleanMark in here:
+				if m.id == "wheel_seats":
+					_check_boarding_place(m)
 				for g: Array in _ground(m):
 					_check_ground("%s (%s) at level %d" % [m.id, g[0], lv[0]], g[1], g[2], kept)
 		assert_eq(_sites.keep_out_junk(120.0), 0, "base %d: no trash on ground that is kept free" % site)
@@ -180,6 +182,20 @@ func test_2_nothing_else_stands_on_their_ground() -> void:
 
 
 ## No wall, no machine, no road, no race and nothing of another's on this ground, and it is dry.
+func _check_boarding_place(mark: CleanMark) -> void:
+	var pre: SitePrefab = _sites.sm.prefab(mark.site())
+	var found: bool = false
+	for n: Node in pre.find_children("Wheel", "Node3D", true, false):
+		if not n is OchreMotion or n.is_queued_for_deletion():
+			continue
+		var axle := n as Node3D
+		var board: Vector3 = axle.global_position + axle.global_basis.z.normalized() * 8.2
+		var offset: Vector3 = board - (mark.stand_point() as Vector3)
+		assert_lt(offset.slide(mark.site_xf().basis.y.normalized()).length(), 0.35, "boarding spot at the woken wheel")
+		found = true
+	assert_true(found, "a working wheel on this level")
+
+
 func _check_ground(what: String, xf: Transform3D, half: Vector2, kept: Array) -> void:
 	var space: PhysicsDirectSpaceState3D = _world.get_world_3d().direct_space_state
 	var worst: float = 0.0
@@ -220,9 +236,22 @@ func _kept_for_others(site: int) -> Array:
 	var land: OchreHinter = _world.find_children("*", "OchreHinter", true, false)[0]
 	land._finish_plan()
 	for road: PackedVector3Array in land.roads:
-		for d: Vector3 in road:
-			if (d * level).distance_to(home.origin) < 150.0:
-				out.append(["a road", Transform3D(home.basis, d * level), Vector2.ONE * OchreHinter.ROAD_W * 0.8])
+		for i: int in road.size() - 1:
+			var first: Vector3 = road[i] * level
+			var last: Vector3 = road[i + 1] * level
+			var mid: Vector3 = (first + last) * 0.5
+			if mid.distance_to(home.origin) >= 150.0 or first.is_equal_approx(last):
+				continue
+			var up: Vector3 = mid.normalized()
+			var along: Vector3 = (last - first).slide(up).normalized()
+			var strip := Transform3D(Basis(up.cross(along), up, along), mid)
+			out.append(["a road", strip, Vector2(OchreHinter.ROAD_W, first.distance_to(last))])
+	var hub: Dictionary = HubPlan.entry(PLANET, site)
+	var towns: Dictionary = TownEvenings.cfg(PLANET).get("towns", {})
+	var places: Array = (towns.get(str(hub.get("id", "")), {}) as Dictionary).get("at", [])
+	for pos: Array in places:
+		var party: Transform3D = home.translated_local(Vector3(float(pos[0]), 0, float(pos[1])))
+		out.append(["an evening", party, OchreSites.evening_ground(hub).size])
 	var races := _world.get_node_or_null("Races") as Races
 	assert_not_null(races)
 	for def: Dictionary in races.defs:
@@ -251,8 +280,9 @@ func _kept_for_others(site: int) -> Array:
 					out.append(["the late work %s" % d["id"], Transform3D(fr.basis, fr * (plot[0] as Vector3)), (plot[1] as Vector2) * 2.0])
 				out.append(["the board of %s" % d["id"], late.frame_at(d["board"]), Vector2.ONE * 2.0])
 	for t: OchreSigns in _world.find_children("*", "OchreSigns", true, false):
-		for p: Transform3D in t.places:
-			out.append(["the painted signs", p, OchreSigns.SIGN_HALF * 2.0])
+		for i: int in t.places.size():
+			var half: Vector2 = OchreSigns.TAP_HALF if i == OchreSigns.TAP else OchreSigns.SIGN_HALF
+			out.append(["the tap" if i == OchreSigns.TAP else "the painted signs", t.places[i], half * 2.0])
 	return out
 
 
@@ -317,6 +347,12 @@ func _reach(m: CleanMark) -> void:
 	assert_true(_marks.reached(id), "%s: at its share" % id)
 	assert_true(id in (CleanMarks.st()["wait"] as Array), "%s: its moment is to come" % id)
 	assert_true(await _go(maxi(m.site(), 0)), "%s: its base is built" % id)
+	if id == "wheel_seats":
+		var pre: SitePrefab = _sites.sm.prefab(m.site())
+		if pre.stage < 2:
+			assert_false(_marks._sees(m, _lumi.global_position), "do not spend the reveal on a broken wheel")
+			pre.set_state(2, 0.2)
+			assert_true(await _until(_stands.bind(m.site()), 60.0))
 	assert_true(_marks.can_stand(m), "%s can stand" % id)
 	Engine.time_scale = FAST
 	_marks._start(m)
@@ -379,6 +415,21 @@ func test_5_the_second_half_goes_on_from_there() -> void:
 	var all: Array = _marks.marks.values()
 	for m: CleanMark in all.slice(_half()):
 		await _reach(m)
+		if m.id == "wheel_seats":
+			m.tend(_lumi.global_position)
+			assert_true(bool(m.call("_attached")), "working wheel found")
+			var anchor := m.get("_use") as Node3D
+			assert_true(is_instance_valid(anchor), "can board after the reveal")
+			m.set("_wheel", null)
+			m.call("_process", 0.01)
+			assert_null(m.get("_use"))
+			var uses := _world.get("interactables") as Interactables
+			assert_false(uses._items.any(func(e: Dictionary) -> bool: return e["node"] == anchor))
+			for chair: Node3D in m.get("_seats"):
+				assert_false(chair.visible, "seats leave with the old wheel")
+			m.tend(_lumi.global_position)
+			assert_true(is_instance_valid(m.get("_use")), "replacement wheel can be used")
+			assert_ne(m.get("_use"), anchor)
 	assert_eq((CleanMarks.st()["seen"] as Array).size(), _rows().size())
 
 

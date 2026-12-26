@@ -3,7 +3,7 @@ extends CleanMark
 ## hands, and lunch is painted on it twice. Both hands really follow the suns.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
-const SPOT := Vector2(4.0, 24.0)
+const SPOT := Vector2(0.0, 54.5)  # beyond all three evening clearings
 const R: float = 3.1
 const POLE_M: float = 2.7
 

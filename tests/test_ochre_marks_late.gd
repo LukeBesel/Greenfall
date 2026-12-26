@@ -39,13 +39,23 @@ func test_eleven_rows_five_percent_apart_on_all_eight_bases() -> void:
 	assert_eq(sites.size(), 8, "every base has something")
 
 
+## Check the original numbering even if this test runs in a translated locale.
+func _slip_texts() -> Array[String]:
+	var out: Array[String] = []
+	for line: String in FileAccess.get_file_as_string(DIR + "marks_late_props.gd").split("\n"):
+		var call: String = line.strip_edges()
+		if call.begins_with('TranslationServer.translate("No. '):
+			var quoted: String = call.trim_prefix("TranslationServer.translate(").trim_suffix("),")
+			out.append(str(JSON.parse_string(quoted)))
+	return out
+
+
 func test_lines_keep_to_the_house_style() -> void:
 	var said: Array[String] = []
 	for row: Dictionary in _rows():
 		for key: String in ["wren", "juno", "lumi", "call"]:
 			said.append(str(row.get(key, "")))
-	for k: int in P.SLIPS.size():
-		said.append(P.slip(k))
+	said.append_array(_slip_texts())
 	for t: String in said:
 		assert_lt(t.length(), 150, t)
 		for bad: String in ["\u2014", "\u2013", "!", "%", " sold"]:
@@ -71,8 +81,11 @@ func test_slips_are_carried_out_one_a_step_from_ten_to_one() -> void:
 	for c: Array in [[0.5, 0], [0.55, 1], [0.7, 4], [0.95, 9], [1.0, 10]]:
 		CleanMarks.st()["top"] = c[0]
 		assert_eq(P.slips_done(), c[1], "at %s" % c[0])
-	for k: int in P.SLIPS.size():
-		assert_true(P.slip(k).begins_with("No. %d." % (10 - k)), P.slip(k))
+	var sources: Array[String] = _slip_texts()
+	assert_eq(sources.size(), P.SLIPS.size(), "one source for every slip")
+	for k: int in mini(sources.size(), P.SLIPS.size()):
+		assert_true(sources[k].begins_with("No. %d." % (10 - k)), sources[k])
+		assert_eq(P.slip(k), str(TranslationServer.translate(sources[k])), sources[k])
 
 
 func test_a_pushed_domino_takes_all_behind_it_and_none_before() -> void:
@@ -138,3 +151,62 @@ func test_the_boats_stay_in_the_sea_and_apart() -> void:
 			assert_lt(Vector2(p.x, p.z).length(), Sea.R - 0.3)
 			for b: int in range(a + 1, 5):
 				assert_gt(p.distance_to(Sea.boat_xf(b, t, 9.0).origin), 0.35)
+
+
+func test_a_still_contact_and_a_save_mid_slide_keep_the_new_position() -> void:
+	var lane := Curling.new()
+	lane.id = "glass_curling"
+	lane._record = lane.state()
+	lane._at.assign(Curling.STARTS)
+	lane._v.resize(4)
+	lane._v.fill(Vector2.ZERO)
+	lane.persist_save()
+	assert_false(lane._record.has("stones"), "leave an untouched lane out of the save")
+	var at: Vector2 = Curling.STARTS[0] - Vector2(0, 0.8)
+	var mask: int = Curling.shove(lane._at, lane._v, at, Vector2.ZERO)
+	assert_eq(mask, 1)
+	assert_eq(lane._v[0], Vector2.ZERO)
+	lane._dirty = mask != 0
+	lane.persist_save()
+	var old: Array = lane._record["stones"]
+	assert_gt(float(old[0][1]), Curling.STARTS[0].y)
+	lane._v[0] = Vector2(0, 4)
+	Curling.slide(lane._at, lane._v, 0.1)
+	lane._dirty = true
+	lane.persist_save()
+	assert_gt(lane._v[0].y, 0.0)
+	assert_gt(float(lane._record["stones"][0][1]), float(old[0][1]))
+	assert_almost_eq(float(lane._record["stones"][0][1]), lane._at[0].y, 0.006)
+	lane.free()
+
+
+func test_mouse_only_exit_waits_for_boarding_and_ignores_a_back_click() -> void:
+	var script := load(DIR + "marks_late_ride.gd") as GDScript
+	var ride: Node3D = script.new()
+	add_child(ride)
+	ride.set_process(false)
+	ride.set("_was", {"mode": 0, "model": 0})
+	var was_mouse: bool = Settings.mouse_only
+	var was_back: bool = InputGuard.click_back
+	Settings.mouse_only = true
+	InputGuard.click_back = false
+	var press := InputEventMouseButton.new()
+	press.pressed = true
+	press.button_index = MOUSE_BUTTON_RIGHT
+	ride.call("_unhandled_input", press)
+	assert_false(bool(ride.get("leaving")), "still boarding")
+	ride.set("_t", 1.0)
+	InputGuard.click_back = true
+	ride.call("_unhandled_input", press)
+	assert_false(bool(ride.get("leaving")), "returning focus")
+	InputGuard.click_back = false
+	ride.call("_unhandled_input", press)
+	assert_eq(bool(ride.get("leaving")), SphereInput.mouse_free(MOUSE_BUTTON_RIGHT))
+	ride.set("leaving", false)
+	press.button_index = MOUSE_BUTTON_WHEEL_UP
+	ride.call("_unhandled_input", press)
+	assert_eq(bool(ride.get("leaving")), SphereInput.mouse_free(MOUSE_BUTTON_WHEEL_UP))
+	Settings.mouse_only = was_mouse
+	InputGuard.click_back = was_back
+	ride.set("_was", {})
+	ride.free()

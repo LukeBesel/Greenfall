@@ -10,55 +10,104 @@ const RING: float = 8.35         # from the axle to a seat's pin
 const OUT: float = 2.72          # from the wheel's middle, along its axle
 const HANG: float = 1.35         # from the pin to where Lumi stands
 
+# The woken axle sits at (36.175, 10.59, -15.37) in the site's frame
+# (OchreSites plus the fallen boom in OchreExcavator). Its yard side is +Z.
+const BOARD := Vector2(36.175, -7.17)
+
 var _wheel: Node3D
 var _seats: Array[Node3D] = []
-var _ride: Node3D
+var _ride: Ride
 var _on: int = -1
 var _use: Node3D
+
+
+func stand_point() -> Variant:
+	# The ruined wheel leans in the sand. It has no axle to attach seats to.
+	if P.Early.fresh(self):
+		var pre: SitePrefab = sites().sm.prefab(site())
+		if pre != null and pre.stage < 2:
+			return Vector3.INF
+	return site_xf() * Vector3(BOARD.x, 0, BOARD.y)
+
+
+func plan() -> void:
+	P.clear_ground(self, "boarding", on_ground(BOARD.x, BOARD.y), Vector2(1.4, 1.4))
 
 
 func stand() -> void:
 	for k: int in N:
 		var s: Node3D = P.kit(50 + k, _seat_model.bind(k))
 		if k == 0:
-			P.words(s, tr("I SAW WHO IT WAS."), P.X(Vector3(0, -0.86, 0.6)), 0.12, P.INK, 20.0)
-			P.words(s, tr("I PROMISED NOT TO SAY. ANA"), P.X(Vector3(0, -1.01, 0.6)), 0.085, P.INK, 20.0)
+			P.words(s, tr("I SAW WHO IT WAS."), P.X(Vector3(0, -0.86, 0.6)), 0.12, P.INK, 20.0, 1.22)
+			P.words(s, tr("I PROMISED NOT TO SAY. ANA"), P.X(Vector3(0, -1.01, 0.6)), 0.085, P.INK, 20.0, 1.22)
 		add_child(s)
 		s.visible = false
 		_seats.append(s)
 	_find()
 
 
-## The base puts up a new wheel when its level changes: look again.
+## A level change replaces the wheel. A rider needs a way back even while
+## there is no prefab, and the old boarding prompt cannot survive its wheel.
+func _attached() -> bool:
+	return is_instance_valid(_wheel) and _wheel.is_inside_tree() and not _wheel.is_queued_for_deletion()
+
+
+func _detach() -> void:
+	if is_instance_valid(_ride):
+		_ride.cancel()
+	_ride = null
+	if is_instance_valid(_use):
+		drop_use(_use)
+		_use.queue_free()
+	_use = null
+	_wheel = null
+	for s: Node3D in _seats:
+		s.hide()
+
+
 func _find() -> void:
 	var pre: SitePrefab = sites().sm.prefab(site())
-	_wheel = null
 	if pre == null or not pre.is_built or not pre.is_inside_tree():
 		return
 	for n: Node in pre.find_children("Wheel", "Node3D", true, false):
-		if n is OchreMotion:
+		if n is OchreMotion and not n.is_queued_for_deletion():
 			_wheel = n
-	if _wheel == null:
+			break
+	if not _attached():
 		return
-	if _use != null:
-		drop_use(_use)
-		_use.queue_free()
-	_use = use_at(_foot(), _words, _sit, 3.6)
 	_place()
+	_offer()
+
+
+func _offer() -> void:
+	if is_instance_valid(_use) or not _attached() or P.Early.fresh(self) or marks.playing_id == id:
+		return
+	for s: Node3D in _seats:
+		s.scale = Vector3.ONE
+		s.show()
+	_use = use_at(_foot(), _words, _sit, 3.6)
 
 
 func tend(_lumi: Vector3) -> void:
-	if not is_instance_valid(_wheel) or not _wheel.is_inside_tree():
+	if not P.swept(self):
+		plan()
+	if not _attached():
+		_detach()
 		_find()
-	for s: Node3D in _seats:
-		s.visible = is_instance_valid(_wheel)
+	else:
+		_offer()
 
 
 func play() -> void:
 	tend(Vector3.ZERO)
+	if not _attached() or Settings.reduced_motion:
+		return
 	for k: int in N:
 		_seats[k].scale = Vector3.ONE * 0.01
+		_seats[k].show()
 	for k: int in N:
+		if not _attached():
+			return
 		var tw := create_tween()
 		tw.tween_property(_seats[k], "scale", Vector3.ONE, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		P.sound("oc_seat_hang", "clunk", _seats[k].global_position, 1.1 + 0.08 * k, -10.0)
@@ -73,30 +122,34 @@ func _side() -> float:
 
 ## Where he gets on and off: in front of the cradle, under the axle, looking at the wheel.
 func _foot() -> Transform3D:
+	if not _attached():
+		return on_ground(BOARD.x, BOARD.y)
 	var z: Vector3 = _wheel.global_basis.z.normalized() * _side()
 	return ground_xf((_wheel.global_position + z * 8.2).normalized(), z)
 
 
 func _words() -> String:
-	return "" if is_instance_valid(_ride) or not is_instance_valid(_wheel) else tr("%s   take a seat") % Settings.glyph("interact")
+	return "" if is_instance_valid(_ride) or not _attached() else tr("%s   take a seat") % Settings.glyph("interact")
 
 
 ## He gets into the seat that is lowest now.
 func _sit() -> void:
-	if is_instance_valid(_ride) or not is_instance_valid(_wheel):
+	if is_instance_valid(_ride) or not _attached():
 		return
 	var up: Vector3 = site_xf().basis.y
 	_on = 0
 	for k: int in N:
 		if (_seats[k].global_position - _seats[_on].global_position).dot(up) < 0.0:
 			_on = k
-	var ride: Node3D = Ride.start(self, func(_d: float) -> Transform3D: return _seats[_on].global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(0, -HANG, 0)), _foot)
+	var ride := Ride.start(self, func(_d: float) -> Transform3D: return _seats[_on].global_transform * Transform3D(Basis(Vector3.UP, PI), Vector3(0, -HANG, 0)), _foot)
 	_ride = ride
 
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(_wheel) and _wheel.is_inside_tree():
+	if _attached():
 		_place()
+	elif _use != null or _ride != null or (not _seats.is_empty() and _seats[0].visible):
+		_detach()
 
 
 func _place() -> void:
@@ -173,8 +226,8 @@ static func bench(_what: String) -> Array[Node3D]:
 		var s: MeshInstance3D = P.kit(50 + k, _seat_model.bind(k))
 		s.position.y = 1.6
 		if k == 0:
-			P.words(s, "I SAW WHO IT WAS.", P.X(Vector3(0, -0.86, 0.6)), 0.12)
-			P.words(s, "I PROMISED NOT TO SAY. ANA", P.X(Vector3(0, -1.01, 0.6)), 0.085)
+			P.words(s, "I SAW WHO IT WAS.", P.X(Vector3(0, -0.86, 0.6)), 0.12, P.INK, 60.0, 1.22)
+			P.words(s, "I PROMISED NOT TO SAY. ANA", P.X(Vector3(0, -1.01, 0.6)), 0.085, P.INK, 60.0, 1.22)
 		h.add_child(s)
 		out.append(h)
 	return out
