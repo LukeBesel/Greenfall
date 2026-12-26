@@ -270,6 +270,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-juno-repeats-wren` 0170fe7bd (PR 546) | Juno leaves WREN's radio line to him |
 | `team/astra-boat-step-off` 44a22fea3 (PR 547) | no stepping off in a boat race |
 | `team/astra-news-reader` fa236fbf8 (PR 548) | reads the news in quiet play |
+| `team/astra-asides-later` 8f8d0b5cd (PR 549) | the optional line on the four later planets |
+| `team/astra-wren-news` 549f37818 (PR 550) | WREN on the crew's work while Lumi was away |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
