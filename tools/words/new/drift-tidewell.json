@@ -1,0 +1,1290 @@
+{
+ "ODD CATCHES": {
+  "de": "SELTSAME FÄNGE",
+  "es": "CAPTURAS RARAS",
+  "fr": "PRISES INSOLITES",
+  "ja": "へんてこな獲物",
+  "pt_BR": "PESCAS ESTRANHAS",
+  "zh_CN": "奇怪的渔获"
+ },
+ "Reserved": {
+  "de": "Reserviert",
+  "es": "Reservado",
+  "fr": "Réservé",
+  "ja": "予約済み",
+  "pt_BR": "Reservado",
+  "zh_CN": "已预留"
+ },
+ "read the label: %s": {
+  "de": "Schild lesen: %s",
+  "es": "leer la etiqueta: %s",
+  "fr": "lire l’étiquette : %s",
+  "ja": "札を読む：%s",
+  "pt_BR": "ler a etiqueta: %s",
+  "zh_CN": "看标签：%s"
+ },
+ "Fishing trophy": {
+  "de": "Angelpokal",
+  "es": "Trofeo de pesca",
+  "fr": "Trophée de pêche",
+  "ja": "釣りのトロフィー",
+  "pt_BR": "Troféu de pesca",
+  "zh_CN": "钓鱼奖杯"
+ },
+ "take the fishing trophy": {
+  "de": "den Angelpokal nehmen",
+  "es": "coger el trofeo de pesca",
+  "fr": "prendre le trophée de pêche",
+  "ja": "釣りのトロフィーを取る",
+  "pt_BR": "pegar o troféu de pesca",
+  "zh_CN": "拿走钓鱼奖杯"
+ },
+ "Second place in fishing. First place is still down there.": {
+  "de": "Zweiter Platz im Angeln. Der erste Platz ist noch da unten.",
+  "es": "Segundo puesto en pesca. El primero sigue ahí abajo.",
+  "fr": "Deuxième prix de pêche. Le premier est encore au fond.",
+  "ja": "釣り大会2位。1位はまだ海の底にいる。",
+  "pt_BR": "Segundo lugar na pesca. O primeiro ainda está lá embaixo.",
+  "zh_CN": "钓鱼比赛第二名。第一名还在水底下。"
+ },
+ "Traffic light": {
+  "de": "Ampel",
+  "es": "Semáforo",
+  "fr": "Feu tricolore",
+  "ja": "信号機",
+  "pt_BR": "Semáforo",
+  "zh_CN": "红绿灯"
+ },
+ "take the traffic light": {
+  "de": "die Ampel nehmen",
+  "es": "coger el semáforo",
+  "fr": "prendre le feu tricolore",
+  "ja": "信号機を取る",
+  "pt_BR": "pegar o semáforo",
+  "zh_CN": "拿走红绿灯"
+ },
+ "Still on red. Everybody down there has been very patient.": {
+  "de": "Immer noch rot. Da unten hatten alle sehr viel Geduld.",
+  "es": "Sigue en rojo. Ahí abajo todos han tenido mucha paciencia.",
+  "fr": "Toujours au rouge. Tout le monde a été très patient au fond.",
+  "ja": "まだ赤のまま。海の底のみんなは、とても辛抱強かった。",
+  "pt_BR": "Ainda no vermelho. Todo mundo lá embaixo teve muita paciência.",
+  "zh_CN": "还是红灯。水底下的大家都很有耐心。"
+ },
+ "Wetsuit, for a dog": {
+  "de": "Neoprenanzug für einen Hund",
+  "es": "Traje de neopreno para perro",
+  "fr": "Combinaison de plongée pour chien",
+  "ja": "犬用ウェットスーツ",
+  "pt_BR": "Roupa de mergulho para cachorro",
+  "zh_CN": "狗用潜水服"
+ },
+ "take the very small wetsuit": {
+  "de": "den sehr kleinen Neoprenanzug nehmen",
+  "es": "coger el traje de neopreno diminuto",
+  "fr": "prendre la toute petite combinaison",
+  "ja": "とても小さなウェットスーツを取る",
+  "pt_BR": "pegar a roupa de mergulho bem pequena",
+  "zh_CN": "拿走这件很小的潜水服"
+ },
+ "Four legs, one zip, and a hole for the tail. No dog. We checked.": {
+  "de": "Vier Beine, ein Reißverschluss und ein Loch für den Schwanz. Kein Hund. Wir haben nachgesehen.",
+  "es": "Cuatro patas, una cremallera y un agujero para la cola. Sin perro. Lo hemos comprobado.",
+  "fr": "Quatre pattes, une fermeture éclair et un trou pour la queue. Pas de chien. On a vérifié.",
+  "ja": "足が4本、ファスナーが1本、しっぽ用の穴がひとつ。犬はいない。確認済み。",
+  "pt_BR": "Quatro pernas, um zíper e um buraco para o rabo. Sem cachorro. Nós conferimos.",
+  "zh_CN": "四条腿，一条拉链，还有个放尾巴的洞。里面没有狗。我们查过了。"
+ },
+ "Bagpipes": {
+  "de": "Dudelsack",
+  "es": "Gaita",
+  "fr": "Cornemuse",
+  "ja": "バグパイプ",
+  "pt_BR": "Gaita de foles",
+  "zh_CN": "风笛"
+ },
+ "take the bagpipes": {
+  "de": "den Dudelsack nehmen",
+  "es": "coger la gaita",
+  "fr": "prendre la cornemuse",
+  "ja": "バグパイプを取る",
+  "pt_BR": "pegar a gaita de foles",
+  "zh_CN": "拿走风笛"
+ },
+ "Nobody plays them. They sigh by themselves.": {
+  "de": "Niemand spielt darauf. Er seufzt von allein.",
+  "es": "Nadie la toca. Suspira sola.",
+  "fr": "Personne n’en joue. Elle soupire toute seule.",
+  "ja": "誰も吹いていない。ひとりでにため息をつく。",
+  "pt_BR": "Ninguém a toca. Ela suspira sozinha.",
+  "zh_CN": "没有人吹它。它自己会叹气。"
+ },
+ "Swimming sign": {
+  "de": "Badeschild",
+  "es": "Cartel de baño",
+  "fr": "Panneau de baignade",
+  "ja": "遊泳の看板",
+  "pt_BR": "Placa de banho",
+  "zh_CN": "游泳告示牌"
+ },
+ "take the sign": {
+  "de": "das Schild nehmen",
+  "es": "coger el cartel",
+  "fr": "prendre le panneau",
+  "ja": "看板を取る",
+  "pt_BR": "pegar a placa",
+  "zh_CN": "拿走告示牌"
+ },
+ "No swimming. It was found eleven metres down.": {
+  "de": "Baden verboten. Es lag elf Meter tief.",
+  "es": "Prohibido bañarse. Estaba a once metros de profundidad.",
+  "fr": "Baignade interdite. Il était à onze mètres de fond.",
+  "ja": "遊泳禁止。水深11メートルで見つかった。",
+  "pt_BR": "Proibido nadar. Foi achada a onze metros de profundidade.",
+  "zh_CN": "禁止游泳。它是在水下十一米处找到的。"
+ },
+ "Garden mermaid": {
+  "de": "Gartenmeerjungfrau",
+  "es": "Sirena de jardín",
+  "fr": "Sirène de jardin",
+  "ja": "庭の人魚",
+  "pt_BR": "Sereia de jardim",
+  "zh_CN": "花园美人鱼"
+ },
+ "take the mermaid": {
+  "de": "die Meerjungfrau nehmen",
+  "es": "coger la sirena",
+  "fr": "prendre la sirène",
+  "ja": "人魚を取る",
+  "pt_BR": "pegar a sereia",
+  "zh_CN": "拿走美人鱼"
+ },
+ "Made of stone, with a snorkel. She likes to be sure.": {
+  "de": "Aus Stein, mit Schnorchel. Sie geht gern auf Nummer sicher.",
+  "es": "De piedra y con tubo de buceo. Le gusta ir sobre seguro.",
+  "fr": "En pierre, avec un tuba. Elle préfère être prudente.",
+  "ja": "石でできていて、シュノーケルつき。念には念を入れるタイプ。",
+  "pt_BR": "De pedra, com snorkel. Ela gosta de se garantir.",
+  "zh_CN": "石头做的，还带着呼吸管。她喜欢以防万一。"
+ },
+ "Tuba, occupied": {
+  "de": "Tuba, bewohnt",
+  "es": "Tuba, ocupada",
+  "fr": "Tuba, occupé",
+  "ja": "チューバ（使用中）",
+  "pt_BR": "Tuba, ocupada",
+  "zh_CN": "大号（有住户）"
+ },
+ "take the tuba": {
+  "de": "die Tuba nehmen",
+  "es": "coger la tuba",
+  "fr": "prendre le tuba",
+  "ja": "チューバを取る",
+  "pt_BR": "pegar a tuba",
+  "zh_CN": "拿走大号"
+ },
+ "There is an eel in it. It turned out to be a sock. We are leaving it in.": {
+  "de": "Da ist ein Aal drin. Es stellte sich heraus, dass es eine Socke ist. Wir lassen sie drin.",
+  "es": "Hay una anguila dentro. Resultó ser un calcetín. Lo dejamos ahí.",
+  "fr": "Il y a une anguille dedans. En fait, c’est une chaussette. On la laisse.",
+  "ja": "中にウナギがいる。よく見たら靴下だった。そのままにしておく。",
+  "pt_BR": "Tem uma enguia dentro. No fim, era uma meia. Vamos deixar lá.",
+  "zh_CN": "里面有条鳗鱼。结果发现是只袜子。我们就让它待着吧。"
+ },
+ "Parking meter": {
+  "de": "Parkuhr",
+  "es": "Parquímetro",
+  "fr": "Parcmètre",
+  "ja": "パーキングメーター",
+  "pt_BR": "Parquímetro",
+  "zh_CN": "停车计时器"
+ },
+ "take the parking meter": {
+  "de": "die Parkuhr nehmen",
+  "es": "coger el parquímetro",
+  "fr": "prendre le parcmètre",
+  "ja": "パーキングメーターを取る",
+  "pt_BR": "pegar o parquímetro",
+  "zh_CN": "拿走停车计时器"
+ },
+ "The time ran out three hundred years ago. There is a ticket.": {
+  "de": "Die Zeit ist vor dreihundert Jahren abgelaufen. Es gibt einen Strafzettel.",
+  "es": "El tiempo se agotó hace trescientos años. Hay una multa.",
+  "fr": "Le temps est écoulé depuis trois cents ans. Il y a une amende.",
+  "ja": "300年前に時間切れ。違反切符がついている。",
+  "pt_BR": "O tempo acabou há trezentos anos. Tem uma multa.",
+  "zh_CN": "三百年前就超时了。上面有张罚单。"
+ },
+ "Very large plug": {
+  "de": "Sehr großer Stöpsel",
+  "es": "Tapón muy grande",
+  "fr": "Très grande bonde",
+  "ja": "とても大きな栓",
+  "pt_BR": "Tampão muito grande",
+  "zh_CN": "特大号塞子"
+ },
+ "take the very large plug": {
+  "de": "den sehr großen Stöpsel nehmen",
+  "es": "coger el tapón muy grande",
+  "fr": "prendre la très grande bonde",
+  "ja": "とても大きな栓を取る",
+  "pt_BR": "pegar o tampão muito grande",
+  "zh_CN": "拿走特大号塞子"
+ },
+ "We don't know what it was the plug of. The sea looks the same height.": {
+  "de": "Wir wissen nicht, wovon das der Stöpsel war. Das Meer scheint gleich hoch zu stehen.",
+  "es": "No sabemos de qué era el tapón. El mar parece igual de alto.",
+  "fr": "On ne sait pas ce qu’elle bouchait. La mer a l’air au même niveau.",
+  "ja": "何の栓だったのかは不明。海の高さは変わっていないようだ。",
+  "pt_BR": "Não sabemos do que era o tampão. O mar parece estar na mesma altura.",
+  "zh_CN": "不知道它原来塞着什么。海面看起来还是一样高。"
+ },
+ "Cork anchor": {
+  "de": "Anker aus Kork",
+  "es": "Ancla de corcho",
+  "fr": "Ancre en liège",
+  "ja": "コルクの錨",
+  "pt_BR": "Âncora de cortiça",
+  "zh_CN": "软木锚"
+ },
+ "take the anchor": {
+  "de": "den Anker nehmen",
+  "es": "coger el ancla",
+  "fr": "prendre l’ancre",
+  "ja": "錨を取る",
+  "pt_BR": "pegar a âncora",
+  "zh_CN": "拿走船锚"
+ },
+ "An anchor made of cork. The ship has not been found. It could be anywhere.": {
+  "de": "Ein Anker aus Kork. Das Schiff wurde nie gefunden. Es kann überall sein.",
+  "es": "Un ancla de corcho. El barco no ha aparecido. Podría estar en cualquier parte.",
+  "fr": "Une ancre en liège. Le navire n’a pas été retrouvé. Il peut être n’importe où.",
+  "ja": "コルクでできた錨。船は見つかっていない。どこにいてもおかしくない。",
+  "pt_BR": "Uma âncora de cortiça. O navio não foi encontrado. Pode estar em qualquer lugar.",
+  "zh_CN": "软木做的锚。那艘船一直没找到。它可能在任何地方。"
+ },
+ "Cuckoo clock": {
+  "de": "Kuckucksuhr",
+  "es": "Reloj de cuco",
+  "fr": "Coucou",
+  "ja": "鳩時計",
+  "pt_BR": "Relógio de cuco",
+  "zh_CN": "布谷鸟钟"
+ },
+ "take the cuckoo clock": {
+  "de": "die Kuckucksuhr nehmen",
+  "es": "coger el reloj de cuco",
+  "fr": "prendre le coucou",
+  "ja": "鳩時計を取る",
+  "pt_BR": "pegar o relógio de cuco",
+  "zh_CN": "拿走布谷鸟钟"
+ },
+ "It is ten past one. The cuckoo has bought goggles.": {
+  "de": "Es ist zehn nach eins. Der Kuckuck hat sich eine Taucherbrille gekauft.",
+  "es": "Es la una y diez. El cuco se ha comprado unas gafas de buceo.",
+  "fr": "Il est une heure dix. Le coucou s’est acheté des lunettes de plongée.",
+  "ja": "1時10分。鳩は水中メガネを買ったらしい。",
+  "pt_BR": "É uma e dez. O cuco comprou óculos de mergulho.",
+  "zh_CN": "现在一点十分。布谷鸟买了副泳镜。"
+ },
+ "Lost at sea. It was full when we found it.": {
+  "de": "Auf See verloren. Als wir sie fanden, war sie voll.",
+  "es": "Perdida en el mar. Estaba llena cuando la encontramos.",
+  "fr": "Perdu en mer. Il était plein quand on l’a trouvé.",
+  "ja": "海で行方不明に。見つけたときは満タンだった。",
+  "pt_BR": "Perdido no mar. Estava cheio quando o achamos.",
+  "zh_CN": "在海上丢失。我们找到时它是满的。"
+ },
+ "Diver's helmet": {
+  "de": "Taucherhelm",
+  "es": "Casco de buzo",
+  "fr": "Casque de scaphandrier",
+  "ja": "潜水ヘルメット",
+  "pt_BR": "Capacete de mergulhador",
+  "zh_CN": "潜水头盔"
+ },
+ "take the diver's helmet": {
+  "de": "den Taucherhelm nehmen",
+  "es": "coger el casco de buzo",
+  "fr": "prendre le casque de scaphandrier",
+  "ja": "潜水ヘルメットを取る",
+  "pt_BR": "pegar o capacete de mergulhador",
+  "zh_CN": "拿走潜水头盔"
+ },
+ "With curtains. Somebody moved in and was happy here.": {
+  "de": "Mit Vorhängen. Jemand ist eingezogen und war hier glücklich.",
+  "es": "Con cortinas. Alguien se mudó aquí y fue feliz.",
+  "fr": "Avec des rideaux. Quelqu’un s’y est installé et y a été heureux.",
+  "ja": "カーテンつき。誰かが引っ越してきて、幸せに暮らしていた。",
+  "pt_BR": "Com cortinas. Alguém se mudou para cá e foi feliz.",
+  "zh_CN": "还挂着窗帘。有谁搬了进来，在这里过得很快乐。"
+ },
+ "Deckchair": {
+  "de": "Liegestuhl",
+  "es": "Tumbona",
+  "fr": "Chaise longue",
+  "ja": "デッキチェア",
+  "pt_BR": "Espreguiçadeira",
+  "zh_CN": "躺椅"
+ },
+ "take the deckchair": {
+  "de": "den Liegestuhl nehmen",
+  "es": "coger la tumbona",
+  "fr": "prendre la chaise longue",
+  "ja": "デッキチェアを取る",
+  "pt_BR": "pegar a espreguiçadeira",
+  "zh_CN": "拿走躺椅"
+ },
+ "There was a towel on it. After three hundred years we think we may sit down.": {
+  "de": "Es lag ein Handtuch drauf. Nach dreihundert Jahren dürfen wir uns wohl setzen.",
+  "es": "Tenía una toalla encima. Después de trescientos años, creemos que ya podemos sentarnos.",
+  "fr": "Il y avait une serviette dessus. Au bout de trois cents ans, on pense pouvoir s’asseoir.",
+  "ja": "タオルが置いてあった。300年たったから、もう座ってもいいと思う。",
+  "pt_BR": "Tinha uma toalha em cima. Depois de trezentos anos, achamos que já dá para sentar.",
+  "zh_CN": "上面占了条毛巾。都三百年了，我们觉得可以坐了。"
+ },
+ "A water robot has found something, %s of you. It is holding it up.": {
+  "de": "Ein Wasserroboter hat %s von dir etwas gefunden. Er hält es hoch.",
+  "es": "Un robot acuático ha encontrado algo %s de ti. Lo sostiene en alto.",
+  "fr": "Un robot marin a trouvé quelque chose %s de toi. Il le brandit.",
+  "ja": "%sの方向で、水辺のロボットが何かを見つけた。高く掲げている。",
+  "pt_BR": "Um robô aquático achou algo %s de você. Ele está segurando no alto.",
+  "zh_CN": "在你的%s，一台水上机器人发现了什么，正把它高高举起。"
+ },
+ "A water robot %s of you has caught something odd. It is looking round for you.": {
+  "de": "Ein Wasserroboter %s von dir hat etwas Seltsames gefangen. Er schaut sich nach dir um.",
+  "es": "Un robot acuático %s de ti ha pescado algo raro. Te está buscando con la mirada.",
+  "fr": "Un robot marin %s de toi a attrapé quelque chose de bizarre. Il te cherche du regard.",
+  "ja": "%sの方向で、水辺のロボットが変なものを釣り上げた。きみを探してきょろきょろしている。",
+  "pt_BR": "Um robô aquático %s de você pescou algo estranho. Ele está procurando você.",
+  "zh_CN": "在你的%s，一台水上机器人捞到了怪东西，正四处找你。"
+ },
+ "Something came up %s of you that isn't trash. The robot would like you to see it.": {
+  "de": "%s von dir ist etwas aufgetaucht, das kein Müll ist. Der Roboter möchte es dir gern zeigen.",
+  "es": "Ha salido algo %s de ti que no es basura. Al robot le gustaría que lo vieras.",
+  "fr": "Quelque chose est remonté %s de toi, et ce n’est pas un déchet. Le robot aimerait te le montrer.",
+  "ja": "%sの方向で、ゴミじゃないものが上がった。ロボットがきみに見せたがっている。",
+  "pt_BR": "Algo que não é lixo apareceu %s de você. O robô quer que você veja.",
+  "zh_CN": "在你的%s捞上来一样不是垃圾的东西。机器人想让你看看。"
+ },
+ "The robot has let its catch float ashore. It will wait there for you.": {
+  "de": "Der Roboter hat seinen Fang an Land treiben lassen. Dort wartet er auf dich.",
+  "es": "El robot ha dejado que su captura flote hasta la orilla. Te esperará allí.",
+  "fr": "Le robot a laissé sa prise dériver jusqu’au rivage. Elle t’y attendra.",
+  "ja": "ロボットは獲物を岸へ流した。そこできみを待っている。",
+  "pt_BR": "O robô deixou a pesca boiar até a praia. Ela vai esperar você lá.",
+  "zh_CN": "机器人让它的渔获漂上了岸。它会在那儿等你。"
+ },
+ "An odd catch is still lying on the shore, %s of you.": {
+  "de": "Ein seltsamer Fang liegt noch am Ufer, %s von dir.",
+  "es": "Aún hay una captura rara en la orilla, %s de ti.",
+  "fr": "Une prise insolite attend encore sur le rivage, %s de toi.",
+  "ja": "へんてこな獲物がまだ岸にある。%sの方向。",
+  "pt_BR": "Uma pesca estranha ainda está na praia, %s de você.",
+  "zh_CN": "还有一件奇怪的渔获躺在岸边，在你的%s。"
+ },
+ "That robot has caught something.": {
+  "de": "Der Roboter da hat was gefangen.",
+  "es": "Ese robot ha pescado algo.",
+  "fr": "Ce robot a attrapé quelque chose.",
+  "ja": "あのロボット、何か釣ったよ。",
+  "pt_BR": "Aquele robô pescou alguma coisa.",
+  "zh_CN": "那台机器人捞到东西了。"
+ },
+ "Is it trash?": {
+  "de": "Ist es Müll?",
+  "es": "¿Es basura?",
+  "fr": "C’est un déchet ?",
+  "ja": "ゴミかな？",
+  "pt_BR": "É lixo?",
+  "zh_CN": "是垃圾吗？"
+ },
+ "It says no. Look how it's standing.": {
+  "de": "Er sagt nein. Schau, wie er dasteht.",
+  "es": "Dice que no. Mira qué pose.",
+  "fr": "Il dit que non. Regarde comme il se tient.",
+  "ja": "違うって。あの立ち方を見てよ。",
+  "pt_BR": "Ele diz que não. Olha a pose dele.",
+  "zh_CN": "它说不是。你看它站得多神气。"
+ },
+ "%s: on the shelf at Saltpan Landing.": {
+  "de": "%s: im Regal am Salinenlandeplatz.",
+  "es": "%s: en la estantería del Embarcadero de las Salinas.",
+  "fr": "%s : sur l’étagère de l’Aire des Salines.",
+  "ja": "%s：塩田の船着き場の棚に飾った。",
+  "pt_BR": "%s: na prateleira do Pouso das Salinas.",
+  "zh_CN": "%s：已放上盐田着陆场的架子。"
+ },
+ "First prize, shelves": {
+  "de": "Erster Preis, Regale",
+  "es": "Primer premio, estanterías",
+  "fr": "Premier prix, étagères",
+  "ja": "棚部門 1位",
+  "pt_BR": "Primeiro prêmio, prateleiras",
+  "zh_CN": "架子类一等奖"
+ },
+ "First prize for shelves. The robots were the jury. There was one shelf.": {
+  "de": "Erster Preis für Regale. Die Roboter waren die Jury. Es gab ein Regal.",
+  "es": "Primer premio de estanterías. Los robots eran el jurado. Había una estantería.",
+  "fr": "Premier prix des étagères. Les robots formaient le jury. Il y avait une étagère.",
+  "ja": "棚部門の1位。審査員はロボットたち。出場した棚はひとつ。",
+  "pt_BR": "Primeiro prêmio de prateleiras. Os robôs foram o júri. Havia uma prateleira.",
+  "zh_CN": "架子类一等奖。评委是机器人们。参赛的架子只有一个。"
+ },
+ "Second place in fishing. It has turned to face the wall. Give it time.": {
+  "de": "Zweiter Platz im Angeln. Er hat sich zur Wand gedreht. Gib ihm Zeit.",
+  "es": "Segundo puesto en pesca. Se ha puesto de cara a la pared. Dale tiempo.",
+  "fr": "Deuxième prix de pêche. Il s’est tourné vers le mur. Laisse-lui du temps.",
+  "ja": "釣り大会2位。壁のほうを向いてしまった。そっとしておこう。",
+  "pt_BR": "Segundo lugar na pesca. Ele se virou para a parede. Dê um tempo a ele.",
+  "zh_CN": "钓鱼比赛第二名。它转过去对着墙了。给它点时间。"
+ },
+ "Lumi. Our shelf has won first prize.": {
+  "de": "Lumi. Unser Regal hat den ersten Preis gewonnen.",
+  "es": "Lumi. Nuestra estantería ha ganado el primer premio.",
+  "fr": "Lumi. Notre étagère a gagné le premier prix.",
+  "ja": "Lumi。ぼくたちの棚が1位を取ったよ。",
+  "pt_BR": "Lumi. Nossa prateleira ganhou o primeiro prêmio.",
+  "zh_CN": "Lumi，我们的架子得了一等奖。"
+ },
+ "Who else was in it?": {
+  "de": "Wer war noch dabei?",
+  "es": "¿Quién más participaba?",
+  "fr": "Qui d’autre participait ?",
+  "ja": "ほかに誰が出たの？",
+  "pt_BR": "Quem mais estava concorrendo?",
+  "zh_CN": "还有谁参加了？"
+ },
+ "Nobody. They say it was close.": {
+  "de": "Niemand. Sie sagen, es war knapp.",
+  "es": "Nadie. Dicen que estuvo reñido.",
+  "fr": "Personne. Il paraît que c’était serré.",
+  "ja": "誰も。接戦だったらしいよ。",
+  "pt_BR": "Ninguém. Dizem que foi por pouco.",
+  "zh_CN": "没有别人。听说赢得很险。"
+ },
+ "How deep do you think the sea is?": {
+  "de": "Was glaubst du, wie tief das Meer ist?",
+  "es": "¿Qué profundidad crees que tiene el mar?",
+  "fr": "À ton avis, la mer est profonde comment ?",
+  "ja": "海ってどのくらい深いと思う？",
+  "pt_BR": "Qual será a profundidade do mar?",
+  "zh_CN": "你觉得海有多深？"
+ },
+ "Up to the sofas.": {
+  "de": "Bis zu den Sofas.",
+  "es": "Hasta los sofás.",
+  "fr": "Jusqu’aux canapés.",
+  "ja": "ソファのところまで。",
+  "pt_BR": "Até os sofás.",
+  "zh_CN": "到沙发那儿。"
+ },
+ "And under the sofas?": {
+  "de": "Und unter den Sofas?",
+  "es": "¿Y debajo de los sofás?",
+  "fr": "Et sous les canapés ?",
+  "ja": "ソファの下は？",
+  "pt_BR": "E embaixo dos sofás?",
+  "zh_CN": "沙发下面呢？"
+ },
+ "More sofas.": {
+  "de": "Noch mehr Sofas.",
+  "es": "Más sofás.",
+  "fr": "D’autres canapés.",
+  "ja": "もっとソファ。",
+  "pt_BR": "Mais sofás.",
+  "zh_CN": "还是沙发。"
+ },
+ "Why is the sea salty?": {
+  "de": "Warum ist das Meer salzig?",
+  "es": "¿Por qué es salado el mar?",
+  "fr": "Pourquoi la mer est salée ?",
+  "ja": "海はどうしてしょっぱいの？",
+  "pt_BR": "Por que o mar é salgado?",
+  "zh_CN": "海水为什么是咸的？"
+ },
+ "Somebody dropped the salt.": {
+  "de": "Jemand hat das Salz fallen lassen.",
+  "es": "A alguien se le cayó la sal.",
+  "fr": "Quelqu’un a fait tomber le sel.",
+  "ja": "誰かが塩を落としたんだよ。",
+  "pt_BR": "Alguém deixou cair o sal.",
+  "zh_CN": "有人把盐掉进去了。"
+ },
+ "We've found everything else in here.": {
+  "de": "Alles andere haben wir hier drin ja schon gefunden.",
+  "es": "Todo lo demás ya lo hemos encontrado aquí dentro.",
+  "fr": "On y a déjà trouvé tout le reste.",
+  "ja": "ほかのものは全部、ここで見つけたもんね。",
+  "pt_BR": "O resto todo a gente já achou aqui.",
+  "zh_CN": "反正别的东西我们都在这里找到过了。"
+ },
+ "The tide went out.": {
+  "de": "Die Ebbe ist gekommen. Das Meer ist weg.",
+  "es": "La marea se ha ido.",
+  "fr": "La marée est partie.",
+  "ja": "潮が出かけちゃった。",
+  "pt_BR": "A maré saiu.",
+  "zh_CN": "潮水出门了。"
+ },
+ "Did it say when it's back?": {
+  "de": "Hat es gesagt, wann es wiederkommt?",
+  "es": "¿Dijo cuándo vuelve?",
+  "fr": "Elle a dit quand elle revient ?",
+  "ja": "いつ帰るか言ってた？",
+  "pt_BR": "Ela disse quando volta?",
+  "zh_CN": "它说什么时候回来了吗？"
+ },
+ "It never says. It just comes in.": {
+  "de": "Das sagt es nie. Es kommt einfach rein.",
+  "es": "Nunca lo dice. Entra sin más.",
+  "fr": "Elle ne le dit jamais. Elle rentre, c’est tout.",
+  "ja": "言わないよ。いつも急に入ってくるんだ。",
+  "pt_BR": "Nunca diz. Simplesmente entra.",
+  "zh_CN": "它从来不说，直接就进来了。"
+ },
+ "I've been waving back at the waves.": {
+  "de": "Ich winke den Wellen zurück.",
+  "es": "Les estoy devolviendo el saludo a las olas.",
+  "fr": "Je rends leur salut aux vagues.",
+  "ja": "波に手を振り返してるんだ。",
+  "pt_BR": "Estou acenando de volta para as ondas.",
+  "zh_CN": "我一直在向海浪挥手。"
+ },
+ "All of them?": {
+  "de": "Allen?",
+  "es": "¿A todas?",
+  "fr": "À toutes ?",
+  "ja": "全部に？",
+  "pt_BR": "Para todas?",
+  "zh_CN": "每一朵都挥？"
+ },
+ "I'm a little behind.": {
+  "de": "Ich bin ein bisschen im Rückstand.",
+  "es": "Voy un poco atrasado.",
+  "fr": "J’ai un peu de retard.",
+  "ja": "ちょっと遅れてるけどね。",
+  "pt_BR": "Estou um pouco atrasado.",
+  "zh_CN": "我有点跟不上了。"
+ },
+ "Can you swim?": {
+  "de": "Kannst du schwimmen?",
+  "es": "¿Sabes nadar?",
+  "fr": "Tu sais nager ?",
+  "ja": "泳げるの？",
+  "pt_BR": "Você sabe nadar?",
+  "zh_CN": "你会游泳吗？"
+ },
+ "I hover.": {
+  "de": "Ich schwebe.",
+  "es": "Yo floto en el aire.",
+  "fr": "Je plane.",
+  "ja": "ぼくは浮くんだ。",
+  "pt_BR": "Eu flutuo no ar.",
+  "zh_CN": "我会悬浮。"
+ },
+ "And if you stopped hovering?": {
+  "de": "Und wenn du aufhörst zu schweben?",
+  "es": "¿Y si dejaras de flotar?",
+  "fr": "Et si tu arrêtais de planer ?",
+  "ja": "浮くのをやめたら？",
+  "pt_BR": "E se você parasse de flutuar?",
+  "zh_CN": "要是你不悬浮了呢？"
+ },
+ "Let's keep walking.": {
+  "de": "Gehen wir lieber weiter.",
+  "es": "Sigamos andando.",
+  "fr": "Continuons à marcher.",
+  "ja": "歩きつづけよう。",
+  "pt_BR": "Vamos continuar andando.",
+  "zh_CN": "我们还是接着走吧。"
+ },
+ "I flew round the whole island while you were thinking.": {
+  "de": "Ich bin um die ganze Insel geflogen, während du nachgedacht hast.",
+  "es": "He dado la vuelta a toda la isla mientras pensabas.",
+  "fr": "J’ai fait le tour de l’île pendant que tu réfléchissais.",
+  "ja": "きみが考えてるあいだに、島をひと回りしてきたよ。",
+  "pt_BR": "Dei a volta na ilha inteira enquanto você pensava.",
+  "zh_CN": "你想事情的时候，我绕着整座岛飞了一圈。"
+ },
+ "How was it?": {
+  "de": "Wie war’s?",
+  "es": "¿Qué tal?",
+  "fr": "C’était comment ?",
+  "ja": "どうだった？",
+  "pt_BR": "E como foi?",
+  "zh_CN": "怎么样？"
+ },
+ "You were still there. On both sides.": {
+  "de": "Du warst immer noch da. Von beiden Seiten.",
+  "es": "Seguías ahí. Por los dos lados.",
+  "fr": "Tu étais toujours là. Des deux côtés.",
+  "ja": "きみはまだそこにいたよ。どっちから見ても。",
+  "pt_BR": "Você continuava lá. Dos dois lados.",
+  "zh_CN": "你还在那儿。从两边看都在。"
+ },
+ "Sand. It's in my hinges. It's in my thoughts.": {
+  "de": "Sand. In meinen Scharnieren. In meinen Gedanken.",
+  "es": "Arena. En mis bisagras. En mis pensamientos.",
+  "fr": "Du sable. Dans mes charnières. Dans mes pensées.",
+  "ja": "砂。関節に入ってる。考えごとの中にも。",
+  "pt_BR": "Areia. Nas minhas dobradiças. Nos meus pensamentos.",
+  "zh_CN": "沙子。关节里是沙子，脑子里也是沙子。"
+ },
+ "A gull asked if you're a boat.": {
+  "de": "Eine Möwe hat gefragt, ob du ein Boot bist.",
+  "es": "Una gaviota ha preguntado si eres un barco.",
+  "fr": "Une mouette a demandé si tu étais un bateau.",
+  "ja": "カモメに、きみは船なのかって聞かれたよ。",
+  "pt_BR": "Uma gaivota perguntou se você é um barco.",
+  "zh_CN": "一只海鸥问你是不是船。"
+ },
+ "What did you say?": {
+  "de": "Was hast du gesagt?",
+  "es": "¿Y qué le has dicho?",
+  "fr": "Tu as répondu quoi ?",
+  "ja": "なんて答えたの？",
+  "pt_BR": "O que você disse?",
+  "zh_CN": "你怎么说的？"
+ },
+ "I said you were still deciding.": {
+  "de": "Dass du dich noch nicht entschieden hast.",
+  "es": "Que aún te lo estás pensando.",
+  "fr": "Que tu hésitais encore.",
+  "ja": "まだ考え中だって言っておいた。",
+  "pt_BR": "Que você ainda está decidindo.",
+  "zh_CN": "我说你还没决定。"
+ },
+ "I saw a fish!": {
+  "de": "Ich hab einen Fisch gesehen!",
+  "es": "¡He visto un pez!",
+  "fr": "J’ai vu un poisson !",
+  "ja": "魚を見たよ！",
+  "pt_BR": "Eu vi um peixe!",
+  "zh_CN": "我看到一条鱼！"
+ },
+ "Was it a boot?": {
+  "de": "War es ein Stiefel?",
+  "es": "¿Era una bota?",
+  "fr": "C’était une botte ?",
+  "ja": "長靴だった？",
+  "pt_BR": "Era uma bota?",
+  "zh_CN": "是只靴子吧？"
+ },
+ "It was a boot. But it was swimming well.": {
+  "de": "Es war ein Stiefel. Aber er ist gut geschwommen.",
+  "es": "Era una bota. Pero nadaba bien.",
+  "fr": "C’était une botte. Mais elle nageait bien.",
+  "ja": "長靴だった。でも泳ぎは上手だったよ。",
+  "pt_BR": "Era uma bota. Mas nadava bem.",
+  "zh_CN": "是只靴子。不过它游得很好。"
+ },
+ "Very tidy, the horizon. Somebody does that every day.": {
+  "de": "Sehr ordentlich, der Horizont. Das macht jemand jeden Tag.",
+  "es": "Qué recto está el horizonte. Alguien lo ordena todos los días.",
+  "fr": "Très bien rangé, l’horizon. Quelqu’un s’en occupe tous les jours.",
+  "ja": "水平線って、とてもきちんとしてる。誰かが毎日そろえてるんだ。",
+  "pt_BR": "Muito arrumado, o horizonte. Alguém faz isso todo dia.",
+  "zh_CN": "海平线真整齐。肯定有人每天打理。"
+ },
+ "I can hear the sea in your chest.": {
+  "de": "Ich kann in deiner Brust das Meer hören.",
+  "es": "Oigo el mar en tu pecho.",
+  "fr": "J’entends la mer dans ta poitrine.",
+  "ja": "きみの胸から海の音がするよ。",
+  "pt_BR": "Dá para ouvir o mar no seu peito.",
+  "zh_CN": "我能听见你胸口里有大海的声音。"
+ },
+ "That's a bucket.": {
+  "de": "Das ist ein Eimer.",
+  "es": "Es un cubo.",
+  "fr": "C’est un seau.",
+  "ja": "それはバケツだよ。",
+  "pt_BR": "É um balde.",
+  "zh_CN": "那是个水桶。"
+ },
+ "With some sea in it.": {
+  "de": "Mit etwas Meer drin.",
+  "es": "Con un poco de mar dentro.",
+  "fr": "Avec un peu de mer dedans.",
+  "ja": "海が少し入ったバケツだね。",
+  "pt_BR": "Com um pouco de mar dentro.",
+  "zh_CN": "里面装了点大海。"
+ },
+ "If I fell in now, would I float?": {
+  "de": "Wenn ich jetzt reinfalle, schwimme ich dann oben?",
+  "es": "Si me cayera ahora, ¿flotaría?",
+  "fr": "Si je tombais maintenant, je flotterais ?",
+  "ja": "いま落ちたら、浮くかな？",
+  "pt_BR": "Se eu caísse agora, eu boiaria?",
+  "zh_CN": "我现在要是掉进去，会浮起来吗？"
+ },
+ "For a moment.": {
+  "de": "Einen Moment lang.",
+  "es": "Un momento.",
+  "fr": "Un moment.",
+  "ja": "少しのあいだはね。",
+  "pt_BR": "Por um momento.",
+  "zh_CN": "能浮一会儿。"
+ },
+ "A long moment?": {
+  "de": "Einen langen Moment?",
+  "es": "¿Un momento largo?",
+  "fr": "Un long moment ?",
+  "ja": "長い「少し」？",
+  "pt_BR": "Um momento longo?",
+  "zh_CN": "挺长的一会儿？"
+ },
+ "A moment.": {
+  "de": "Einen Moment.",
+  "es": "Un momento, sin más.",
+  "fr": "Un moment.",
+  "ja": "少しは少しだよ。",
+  "pt_BR": "Um momento.",
+  "zh_CN": "就一会儿。"
+ },
+ "I'm not full. I'm carrying ballast.": {
+  "de": "Ich bin nicht voll. Ich habe Ballast dabei.",
+  "es": "No voy lleno. Llevo lastre.",
+  "fr": "Je ne suis pas plein. Je transporte du lest.",
+  "ja": "満杯じゃないよ。重しを積んでるんだ。",
+  "pt_BR": "Não estou cheio. Estou levando lastro.",
+  "zh_CN": "我没装满。我带的是压舱物。"
+ },
+ "I winked at the lighthouse.": {
+  "de": "Ich hab dem Leuchtturm zugezwinkert.",
+  "es": "Le he guiñado un ojo al faro.",
+  "fr": "J’ai fait un clin d’œil au phare.",
+  "ja": "灯台にウインクしたよ。",
+  "pt_BR": "Pisquei para o farol.",
+  "zh_CN": "我朝灯塔眨了眨眼。"
+ },
+ "Did it wink back?": {
+  "de": "Hat er zurückgezwinkert?",
+  "es": "¿Te lo ha devuelto?",
+  "fr": "Il a répondu ?",
+  "ja": "返してくれた？",
+  "pt_BR": "Ele piscou de volta?",
+  "zh_CN": "它回眨了吗？"
+ },
+ "Every nine seconds. It's getting serious.": {
+  "de": "Alle neun Sekunden. Es wird langsam ernst.",
+  "es": "Cada nueve segundos. La cosa va en serio.",
+  "fr": "Toutes les neuf secondes. Ça devient sérieux.",
+  "ja": "9秒ごとにね。本気になってきたみたい。",
+  "pt_BR": "A cada nove segundos. Está ficando sério.",
+  "zh_CN": "每九秒一次。我们越来越认真了。"
+ },
+ "It's very dark out there.": {
+  "de": "Da draußen ist es sehr dunkel.",
+  "es": "Está muy oscuro ahí fuera.",
+  "fr": "Il fait très noir, là-bas.",
+  "ja": "海の向こう、真っ暗だね。",
+  "pt_BR": "Está muito escuro lá fora.",
+  "zh_CN": "外面好黑啊。"
+ },
+ "That's only the sea with its lights off.": {
+  "de": "Das ist nur das Meer, wenn das Licht aus ist.",
+  "es": "Es solo el mar con las luces apagadas.",
+  "fr": "C’est juste la mer, lumières éteintes.",
+  "ja": "海が明かりを消してるだけだよ。",
+  "pt_BR": "É só o mar com as luzes apagadas.",
+  "zh_CN": "那只是关了灯的大海。"
+ },
+ "Who turns them on?": {
+  "de": "Wer macht es wieder an?",
+  "es": "¿Quién las enciende?",
+  "fr": "Qui les rallume ?",
+  "ja": "誰がつけるの？",
+  "pt_BR": "Quem acende?",
+  "zh_CN": "谁来开灯？"
+ },
+ "Morning. It's very reliable.": {
+  "de": "Der Morgen. Der ist sehr zuverlässig.",
+  "es": "La mañana. Es muy cumplidora.",
+  "fr": "Le matin. Il est très fiable.",
+  "ja": "朝だよ。とても頼りになるんだ。",
+  "pt_BR": "A manhã. Ela é muito confiável.",
+  "zh_CN": "早晨。它很靠得住。"
+ },
+ "You can see the stars in the water again.": {
+  "de": "Man sieht wieder die Sterne im Wasser.",
+  "es": "Vuelven a verse las estrellas en el agua.",
+  "fr": "On revoit les étoiles dans l’eau.",
+  "ja": "また水に星が映るようになったね。",
+  "pt_BR": "Dá para ver as estrelas na água de novo.",
+  "zh_CN": "又能在水里看到星星了。"
+ },
+ "Should we pick them up?": {
+  "de": "Sollen wir sie aufsammeln?",
+  "es": "¿Las recogemos?",
+  "fr": "On les ramasse ?",
+  "ja": "拾ったほうがいい？",
+  "pt_BR": "Vamos recolher?",
+  "zh_CN": "要把它们捡起来吗？"
+ },
+ "Leave those.": {
+  "de": "Die lassen wir liegen.",
+  "es": "Esas déjalas.",
+  "fr": "Celles-là, laisse-les.",
+  "ja": "それは置いておこう。",
+  "pt_BR": "Essas, deixe aí.",
+  "zh_CN": "那些就留着吧。"
+ },
+ "I asked a Dredger what it's fishing for.": {
+  "de": "Ich hab einen Dredger gefragt, wonach er fischt.",
+  "es": "Le he preguntado a un Dredger qué está pescando.",
+  "fr": "J’ai demandé à un Dredger ce qu’il pêchait.",
+  "ja": "Dredgerに、何を釣ってるのか聞いてみたよ。",
+  "pt_BR": "Perguntei a um Dredger o que ele estava pescando.",
+  "zh_CN": "我问一台Dredger在捞什么。"
+ },
+ "What did it say?": {
+  "de": "Was hat er gesagt?",
+  "es": "¿Qué ha dicho?",
+  "fr": "Il a répondu quoi ?",
+  "ja": "なんて言ってた？",
+  "pt_BR": "E o que ele disse?",
+  "zh_CN": "它怎么说？"
+ },
+ "Compliments.": {
+  "de": "Komplimente.",
+  "es": "Cumplidos.",
+  "fr": "Des compliments.",
+  "ja": "ほめ言葉だって。",
+  "pt_BR": "Elogios.",
+  "zh_CN": "捞几句夸奖。"
+ },
+ "The robots shake themselves when they come ashore.": {
+  "de": "Die Roboter schütteln sich, wenn sie an Land kommen.",
+  "es": "Los robots se sacuden al salir del agua.",
+  "fr": "Les robots s’ébrouent en sortant de l’eau.",
+  "ja": "ロボットたち、岸に上がると体をぶるぶるするよ。",
+  "pt_BR": "Os robôs se sacodem quando saem da água.",
+  "zh_CN": "机器人上岸的时候会抖水。"
+ },
+ "Like dogs?": {
+  "de": "Wie Hunde?",
+  "es": "¿Como los perros?",
+  "fr": "Comme des chiens ?",
+  "ja": "犬みたいに？",
+  "pt_BR": "Como cachorros?",
+  "zh_CN": "像狗一样？"
+ },
+ "Like dogs with bolts. Stand back.": {
+  "de": "Wie Hunde mit Schrauben. Geh lieber ein Stück zurück.",
+  "es": "Como perros con tornillos. Apártate.",
+  "fr": "Comme des chiens avec des boulons. Recule.",
+  "ja": "ボルトのついた犬みたいに。離れてて。",
+  "pt_BR": "Como cachorros com parafusos. Afaste-se.",
+  "zh_CN": "像带螺栓的狗。离远点。"
+ },
+ "The crew has sea legs. I have never had legs of any kind.": {
+  "de": "Die Mannschaft hat Seebeine. Ich hatte noch nie irgendwelche Beine.",
+  "es": "La tripulación tiene piernas de marinero. Yo nunca he tenido piernas de ningún tipo.",
+  "fr": "L’équipage a le pied marin. Moi, je n’ai jamais eu de pied du tout.",
+  "ja": "みんな船乗りの足になってきた。ぼくにはそもそも足がない。",
+  "pt_BR": "A equipe tem pernas de marinheiro. Eu nunca tive perna nenhuma.",
+  "zh_CN": "队员们都练出了水手腿。我从来就没有过腿。"
+ },
+ "The crew calls you Captain now.": {
+  "de": "Die Mannschaft nennt dich jetzt Käpt’n.",
+  "es": "La tripulación ahora te llama Capitán.",
+  "fr": "L’équipage t’appelle Capitaine, maintenant.",
+  "ja": "みんな、きみのことを船長って呼んでるよ。",
+  "pt_BR": "A equipe agora chama você de Capitão.",
+  "zh_CN": "队员们现在叫你船长。"
+ },
+ "Really?": {
+  "de": "Wirklich?",
+  "es": "¿De verdad?",
+  "fr": "Vraiment ?",
+  "ja": "ほんと？",
+  "pt_BR": "Sério?",
+  "zh_CN": "真的？"
+ },
+ "One of them does. It calls the crane Captain too.": {
+  "de": "Einer davon. Er nennt auch den Kran Käpt’n.",
+  "es": "Uno de ellos. A la grúa también la llama Capitán.",
+  "fr": "L’un d’eux, oui. Il appelle aussi la grue Capitaine.",
+  "ja": "そのうちの1体がね。クレーンのことも船長って呼んでる。",
+  "pt_BR": "Um deles chama. Ele também chama o guindaste de Capitão.",
+  "zh_CN": "其中一台这么叫。它管吊车也叫船长。"
+ },
+ "It rained on the sea.": {
+  "de": "Es hat aufs Meer geregnet.",
+  "es": "Ha llovido sobre el mar.",
+  "fr": "Il a plu sur la mer.",
+  "ja": "海に雨が降ったよ。",
+  "pt_BR": "Choveu no mar.",
+  "zh_CN": "海上下雨了。"
+ },
+ "Did it help?": {
+  "de": "Hat es geholfen?",
+  "es": "¿Ha servido de algo?",
+  "fr": "Ça a aidé ?",
+  "ja": "役に立った？",
+  "pt_BR": "Ajudou?",
+  "zh_CN": "有用吗？"
+ },
+ "The sea says it's wet enough, thank you.": {
+  "de": "Das Meer sagt, es ist nass genug, danke.",
+  "es": "El mar dice que ya está bastante mojado, gracias.",
+  "fr": "La mer dit qu’elle est assez mouillée, merci.",
+  "ja": "海は、もう十分ぬれてます、ありがとう、だって。",
+  "pt_BR": "O mar disse que já está bem molhado, obrigado.",
+  "zh_CN": "大海说它够湿了，谢谢。"
+ },
+ "A fish! A real one!": {
+  "de": "Ein Fisch! Ein echter!",
+  "es": "¡Un pez! ¡De verdad!",
+  "fr": "Un poisson ! Un vrai !",
+  "ja": "魚だ！本物だよ！",
+  "pt_BR": "Um peixe! De verdade!",
+  "zh_CN": "鱼！一条真的鱼！"
+ },
+ "Not a boot?": {
+  "de": "Kein Stiefel?",
+  "es": "¿No es una bota?",
+  "fr": "Pas une botte ?",
+  "ja": "長靴じゃなくて？",
+  "pt_BR": "Não é uma bota?",
+  "zh_CN": "不是靴子？"
+ },
+ "It was wearing nothing at all.": {
+  "de": "Er hatte überhaupt nichts an.",
+  "es": "No llevaba nada puesto.",
+  "fr": "Il ne portait rien du tout.",
+  "ja": "何も履いてなかったよ。",
+  "pt_BR": "Ele não estava calçando nada.",
+  "zh_CN": "它什么都没穿。"
+ },
+ "A crab has moved into the tin you missed.": {
+  "de": "In die Dose, die du übersehen hast, ist eine Krabbe gezogen.",
+  "es": "Un cangrejo se ha mudado a la lata que se te pasó.",
+  "fr": "Un crabe s’est installé dans la boîte que tu as oubliée.",
+  "ja": "きみが見落とした缶に、カニが引っ越してきたよ。",
+  "pt_BR": "Um caranguejo se mudou para a lata que você deixou passar.",
+  "zh_CN": "一只螃蟹搬进了你漏掉的罐头盒。"
+ },
+ "Should I take the tin?": {
+  "de": "Soll ich die Dose mitnehmen?",
+  "es": "¿Me llevo la lata?",
+  "fr": "Je prends la boîte ?",
+  "ja": "缶、持っていったほうがいい？",
+  "pt_BR": "Devo pegar a lata?",
+  "zh_CN": "我要把罐头盒拿走吗？"
+ },
+ "You should knock.": {
+  "de": "Du solltest anklopfen.",
+  "es": "Deberías llamar antes.",
+  "fr": "Tu devrais frapper avant.",
+  "ja": "まずはノックだね。",
+  "pt_BR": "Você devia bater antes.",
+  "zh_CN": "你该先敲门。"
+ },
+ "The water is so clear I can see my own face.": {
+  "de": "Das Wasser ist so klar, ich sehe mein eigenes Gesicht.",
+  "es": "El agua está tan clara que me veo la cara.",
+  "fr": "L’eau est si claire que je vois mon visage.",
+  "ja": "水がきれいで、自分の顔が見えるよ。",
+  "pt_BR": "A água está tão limpa que vejo meu próprio rosto.",
+  "zh_CN": "水清得我能看见自己的脸。"
+ },
+ "It could use a wipe.": {
+  "de": "Es müsste mal abgewischt werden.",
+  "es": "Le vendría bien un trapo.",
+  "fr": "Un coup de chiffon ne lui ferait pas de mal.",
+  "ja": "拭いたほうがよさそう。",
+  "pt_BR": "Precisa de um paninho.",
+  "zh_CN": "该擦一擦了。"
+ },
+ "People used to come to the sea to do nothing.": {
+  "de": "Früher kamen Leute ans Meer, um nichts zu tun.",
+  "es": "Antes la gente venía al mar a no hacer nada.",
+  "fr": "Avant, les gens venaient à la mer pour ne rien faire.",
+  "ja": "昔の人は、何もしないために海へ来たんだって。",
+  "pt_BR": "As pessoas vinham ao mar para não fazer nada.",
+  "zh_CN": "以前人们来海边就是为了什么都不做。"
+ },
+ "How long did it take them?": {
+  "de": "Wie lange haben sie dafür gebraucht?",
+  "es": "¿Cuánto tardaban?",
+  "fr": "Ça leur prenait combien de temps ?",
+  "ja": "どのくらいかかったの？",
+  "pt_BR": "Quanto tempo levavam?",
+  "zh_CN": "那要花多久？"
+ },
+ "Two weeks. And then they had to go and rest.": {
+  "de": "Zwei Wochen. Und danach mussten sie sich ausruhen.",
+  "es": "Dos semanas. Y luego tenían que irse a descansar.",
+  "fr": "Deux semaines. Et après, ils devaient aller se reposer.",
+  "ja": "2週間。そのあとは帰って休まないといけなかった。",
+  "pt_BR": "Duas semanas. E depois tinham que ir descansar.",
+  "zh_CN": "两个星期。然后还得回去休息。"
+ },
+ "What would you put in a bottle?": {
+  "de": "Was würdest du in eine Flasche stecken?",
+  "es": "¿Qué meterías en una botella?",
+  "fr": "Tu mettrais quoi dans une bouteille ?",
+  "ja": "瓶に手紙を入れるなら、なんて書く？",
+  "pt_BR": "O que você colocaria numa garrafa?",
+  "zh_CN": "你会在漂流瓶里写什么？"
+ },
+ "'Please stop throwing bottles.'": {
+  "de": "„Bitte keine Flaschen mehr werfen.“",
+  "es": "«Por favor, dejen de tirar botellas».",
+  "fr": "« Merci de ne plus jeter de bouteilles. »",
+  "ja": "「瓶を投げないでください」",
+  "pt_BR": "“Por favor, parem de jogar garrafas.”",
+  "zh_CN": "“请不要再扔瓶子了。”"
+ },
+ "In a bottle?": {
+  "de": "In einer Flasche?",
+  "es": "¿En una botella?",
+  "fr": "Dans une bouteille ?",
+  "ja": "瓶に入れて？",
+  "pt_BR": "Numa garrafa?",
+  "zh_CN": "装在瓶子里？"
+ },
+ "I see the problem.": {
+  "de": "Ich sehe das Problem.",
+  "es": "Ya veo el problema.",
+  "fr": "Je vois le problème.",
+  "ja": "問題がわかった。",
+  "pt_BR": "Entendi o problema.",
+  "zh_CN": "我发现问题了。"
+ },
+ "Twelve ducks and an admiral. Should we salute?": {
+  "de": "Zwölf Enten und ein Admiral. Sollen wir salutieren?",
+  "es": "Doce patos y un almirante. ¿Saludamos?",
+  "fr": "Douze canards et un amiral. On salue ?",
+  "ja": "アヒルが12羽と提督が1羽。敬礼する？",
+  "pt_BR": "Doze patos e um almirante. Batemos continência?",
+  "zh_CN": "十二只鸭子和一位海军上将。要敬礼吗？"
+ },
+ "squeeze the admiral": {
+  "de": "den Admiral drücken",
+  "es": "apretar al almirante",
+  "fr": "presser l’amiral",
+  "ja": "提督を押す",
+  "pt_BR": "apertar o almirante",
+  "zh_CN": "捏一捏上将"
+ },
+ "One wrong note for every wave. There are a lot of waves.": {
+  "de": "Für jede Welle ein falscher Ton. Es gibt viele Wellen.",
+  "es": "Una nota falsa por cada ola. Hay muchas olas.",
+  "fr": "Une fausse note par vague. Il y a beaucoup de vagues.",
+  "ja": "波ひとつにつき、音をひとつ外してる。波はたくさんあるのに。",
+  "pt_BR": "Uma nota errada para cada onda. São muitas ondas.",
+  "zh_CN": "每来一道浪就弹错一个音。浪可真多。"
+ },
+ "play it the right one": {
+  "de": "ihm den richtigen vorspielen",
+  "es": "tocarle la nota correcta",
+  "fr": "lui jouer la bonne note",
+  "ja": "正しい音を弾いてあげる",
+  "pt_BR": "tocar a nota certa",
+  "zh_CN": "弹个对的给它听"
+ },
+ "It's still humming. The plug is trailing along behind it.": {
+  "de": "Er brummt noch. Der Stecker schwimmt hinterher.",
+  "es": "Todavía zumba. El enchufe va flotando detrás.",
+  "fr": "Il ronronne encore. La prise traîne derrière lui.",
+  "ja": "まだブーンって動いてる。プラグは後ろに引きずってるのに。",
+  "pt_BR": "Ainda está zumbindo. A tomada vem boiando atrás.",
+  "zh_CN": "它还在嗡嗡响。插头在后面拖着呢。"
+ },
+ "ask for a can": {
+  "de": "um eine Dose bitten",
+  "es": "pedir una lata",
+  "fr": "demander une canette",
+  "ja": "缶をひとつ頼む",
+  "pt_BR": "pedir uma latinha",
+  "zh_CN": "要一罐"
+ },
+ "There's someone at the door. The door is at sea.": {
+  "de": "Da ist jemand an der Tür. Die Tür ist auf See.",
+  "es": "Llaman a la puerta. La puerta está en el mar.",
+  "fr": "Il y a quelqu’un à la porte. La porte est en mer.",
+  "ja": "ドアに誰か来てる。ドアは海の上だけど。",
+  "pt_BR": "Tem alguém na porta. A porta está no mar.",
+  "zh_CN": "有人敲门。门在海上。"
+ },
+ "knock back": {
+  "de": "zurückklopfen",
+  "es": "llamar también",
+  "fr": "frapper en retour",
+  "ja": "ノックを返す",
+  "pt_BR": "bater de volta",
+  "zh_CN": "敲回去"
+ },
+ "Four free chairs, right by the water. There must be a catch.": {
+  "de": "Vier freie Stühle, direkt am Wasser. Da muss ein Haken sein.",
+  "es": "Cuatro sillas libres, junto al agua. Tiene que haber trampa.",
+  "fr": "Quatre chaises libres, au bord de l’eau. Il doit y avoir un piège.",
+  "ja": "水辺の席が4つも空いてる。何か裏があるね。",
+  "pt_BR": "Quatro cadeiras livres, bem perto da água. Deve ter alguma pegadinha.",
+  "zh_CN": "四把空椅子，就在水边。肯定有什么蹊跷。"
+ },
+ "fold the umbrella": {
+  "de": "den Schirm zuklappen",
+  "es": "cerrar la sombrilla",
+  "fr": "fermer le parasol",
+  "ja": "パラソルをたたむ",
+  "pt_BR": "fechar o guarda-sol",
+  "zh_CN": "收起遮阳伞"
+ },
+ "open the umbrella": {
+  "de": "den Schirm aufspannen",
+  "es": "abrir la sombrilla",
+  "fr": "ouvrir le parasol",
+  "ja": "パラソルを開く",
+  "pt_BR": "abrir o guarda-sol",
+  "zh_CN": "撑开遮阳伞"
+ },
+ "It saw us see it.": {
+  "de": "Es hat gesehen, dass wir es gesehen haben.",
+  "es": "Ha visto que lo hemos visto.",
+  "fr": "Il a vu qu’on l’a vu.",
+  "ja": "見てるのを見られた。",
+  "pt_BR": "Ele viu que a gente viu ele.",
+  "zh_CN": "它看见我们看见它了。"
+ },
+ "take the note": {
+  "de": "den Zettel nehmen",
+  "es": "coger la nota",
+  "fr": "prendre le mot",
+  "ja": "メモを取る",
+  "pt_BR": "pegar o bilhete",
+  "zh_CN": "拿走纸条"
+ },
+ "\"Test dive 1. Nobody noticed. Good.\"": {
+  "de": "„Probetauchgang 1. Niemand hat was gemerkt. Gut.“",
+  "es": "«Inmersión de prueba 1. Nadie se dio cuenta. Bien».",
+  "fr": "« Plongée d’essai n° 1. Personne n’a rien vu. Bien. »",
+  "ja": "「試験潜航1回目。誰にも気づかれず。よし」",
+  "pt_BR": "“Mergulho de teste 1. Ninguém notou. Ótimo.”",
+  "zh_CN": "“第一次试潜。没人发现。很好。”"
+ },
+ "\"Lost. Too shy to ask. Please don't make a fuss.\"": {
+  "de": "„Verirrt. Zu schüchtern zum Fragen. Bitte kein Aufsehen.“",
+  "es": "«Me he perdido. Me da vergüenza preguntar. No monten un número, por favor».",
+  "fr": "« Perdu. Trop timide pour demander. Pas d’histoires, s’il vous plaît. »",
+  "ja": "「迷子です。恥ずかしくて聞けません。どうか騒がないで」",
+  "pt_BR": "“Perdido. Tímido demais para perguntar. Por favor, não façam alarde.”",
+  "zh_CN": "“迷路了。太害羞，不敢问。请别声张。”"
+ },
+ "\"If found, please look the other way.\"": {
+  "de": "„Wer mich findet, schaut bitte weg.“",
+  "es": "«Si me encuentran, miren hacia otro lado, por favor».",
+  "fr": "« Si vous me trouvez, merci de regarder ailleurs. »",
+  "ja": "「見つけた方は、見なかったことにしてください」",
+  "pt_BR": "“Se me encontrarem, por favor, olhem para o outro lado.”",
+  "zh_CN": "“如果发现了我，请把头转过去。”"
+ },
+ "That was the wrong hour. It sounded very sure, though.": {
+  "de": "Das war die falsche Stunde. Klang aber sehr überzeugt.",
+  "es": "Esa no era la hora. Pero sonaba muy seguro.",
+  "fr": "Ce n’était pas la bonne heure. Mais il avait l’air très sûr de lui.",
+  "ja": "時間は間違ってた。でも、すごく自信ありげだったね。",
+  "pt_BR": "Era a hora errada. Mas soou com muita certeza.",
+  "zh_CN": "钟点敲错了。不过它听起来很有把握。"
+ },
+ "set it to the right time": {
+  "de": "sie richtig stellen",
+  "es": "ponerlo en hora",
+  "fr": "la mettre à l’heure",
+  "ja": "正しい時刻に合わせる",
+  "pt_BR": "acertar a hora",
+  "zh_CN": "把它调准"
+ },
+ "All left. The right ones must have an island of their own.": {
+  "de": "Alles linke. Die rechten haben wohl eine eigene Insel.",
+  "es": "Todas izquierdas. Las derechas tendrán una isla propia.",
+  "fr": "Que des gauches. Les droites doivent avoir leur île à elles.",
+  "ja": "全部左足だ。右足には、右足の島があるんだろうね。",
+  "pt_BR": "Tudo pé esquerdo. Os direitos devem ter uma ilha só deles.",
+  "zh_CN": "全是左脚的。右脚的肯定有自己的岛。"
+ },
+ "look for a right one": {
+  "de": "einen rechten suchen",
+  "es": "buscar una derecha",
+  "fr": "chercher une droite",
+  "ja": "右足用を探す",
+  "pt_BR": "procurar um direito",
+  "zh_CN": "找一只右脚的"
+ },
+ "Left.": {
+  "de": "Links.",
+  "es": "Izquierda.",
+  "fr": "Gauche.",
+  "ja": "左。",
+  "pt_BR": "Esquerdo.",
+  "zh_CN": "左脚。"
+ },
+ "Also left.": {
+  "de": "Auch links.",
+  "es": "También izquierda.",
+  "fr": "Gauche aussi.",
+  "ja": "これも左。",
+  "pt_BR": "Esquerdo também.",
+  "zh_CN": "也是左脚。"
+ },
+ "This one looked promising. Left.": {
+  "de": "Der hier sah vielversprechend aus. Links.",
+  "es": "Esta prometía. Izquierda.",
+  "fr": "Celle-ci semblait prometteuse. Gauche.",
+  "ja": "これは期待できそう。左。",
+  "pt_BR": "Este parecia promissor. Esquerdo.",
+  "zh_CN": "这只看着有希望。左脚。"
+ },
+ "Left, but a nice one.": {
+  "de": "Links, aber ein schöner.",
+  "es": "Izquierda, pero bonita.",
+  "fr": "Gauche, mais jolie.",
+  "ja": "左だけど、いい感じの左。",
+  "pt_BR": "Esquerdo, mas bonito.",
+  "zh_CN": "左脚，不过挺好看。"
+ },
+ "A bath that went to sea. It wanted a bigger one.": {
+  "de": "Eine Badewanne, die zur See fuhr. Sie wollte eine größere.",
+  "es": "Una bañera que se hizo a la mar. Quería una más grande.",
+  "fr": "Une baignoire partie en mer. Elle en voulait une plus grande.",
+  "ja": "海に出たお風呂だ。もっと大きなお風呂がよかったんだね。",
+  "pt_BR": "Uma banheira que foi para o mar. Queria uma maior.",
+  "zh_CN": "一个出海的浴缸。它想要个更大的浴缸。"
+ },
+ "turn off the tap": {
+  "de": "den Hahn zudrehen",
+  "es": "cerrar el grifo",
+  "fr": "fermer le robinet",
+  "ja": "蛇口をしめる",
+  "pt_BR": "fechar a torneira",
+  "zh_CN": "关上水龙头"
+ },
+ "turn the tap on again": {
+  "de": "den Hahn wieder aufdrehen",
+  "es": "volver a abrir el grifo",
+  "fr": "rouvrir le robinet",
+  "ja": "蛇口をまた開ける",
+  "pt_BR": "abrir a torneira de novo",
+  "zh_CN": "再打开水龙头"
+ },
+ "Not a soul for miles. They still wait at red.": {
+  "de": "Weit und breit keine Seele. Sie warten trotzdem bei Rot.",
+  "es": "Ni un alma en kilómetros. Y siguen esperando en rojo.",
+  "fr": "Pas une âme à des kilomètres. Ils attendent quand même au rouge.",
+  "ja": "見わたすかぎり誰もいない。それでも赤で待ってる。",
+  "pt_BR": "Nem uma alma por quilômetros. E eles ainda esperam no vermelho.",
+  "zh_CN": "方圆几里都没有人。它们还是在等红灯。"
+ },
+ "press the button": {
+  "de": "den Knopf drücken",
+  "es": "pulsar el botón",
+  "fr": "appuyer sur le bouton",
+  "ja": "ボタンを押す",
+  "pt_BR": "apertar o botão",
+  "zh_CN": "按下按钮"
+ }
+}

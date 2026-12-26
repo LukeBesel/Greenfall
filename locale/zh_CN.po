@@ -2762,7 +2762,7 @@ msgstr "不着急。"
 
 #: planet/planets/ochre/fun/ochre_fun_events_shade.gd:169
 msgid "Lumi. Your other shadow is waving at you."
-msgstr "露米，你的另一个影子在朝你挥手。"
+msgstr "Lumi，你的另一个影子在朝你挥手。"
 
 #: planet/planets/ochre/fun/ochre_fun_events_shade.gd:169
 msgid "Do I wave back?"
@@ -2939,7 +2939,7 @@ msgstr "它停了。它看见你了。"
 
 #: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:287
 msgid "There is no wind today, Lumi. That was for you."
-msgstr "今天没有风，露米。那是在跟你打招呼。"
+msgstr "今天没有风，Lumi。那是在跟你打招呼。"
 
 #: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:313
 msgid "They are all looking at me."
@@ -4611,7 +4611,7 @@ msgstr "在轨道上转了这么多年，推起来还是往左偏。"
 msgid "It'll be right one day. We're working on it."
 msgstr "总有一天它会说对的。我们正在努力。"
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:488
+#: planet/planets/rime/fun/sky_finds.gd:94 planet/planets/tidewell/fun_drift_props.gd:286 story/egg_props.gd:488
 msgid "FIZZ"
 msgstr "FIZZ"
 
@@ -19742,7 +19742,7 @@ msgstr "我现在提了。"
 msgid "I counted all the trash we have left."
 msgstr "剩下的垃圾我全数了一遍。"
 
-#: data/banter.json:moments[count].beats[1].lumi
+#: data/banter.json:moments[count].beats[1].lumi planet/planets/tidewell/fun_catch.json:talks[green_water].beats[1].juno
 msgid "And?"
 msgstr "然后呢？"
 
@@ -35376,7 +35376,7 @@ msgstr "医疗包"
 msgid "Toolbox"
 msgstr "工具箱"
 
-#: data/style_parts.json:options.held[watering_can].name
+#: data/style_parts.json:options.held[watering_can].name planet/planets/tidewell/fun_catch.json:things[can].name
 msgid "Watering can"
 msgstr "洒水壶"
 
@@ -36549,7 +36549,7 @@ msgstr "装上新垫圈"
 msgid "open the supply valve"
 msgstr "打开进水阀"
 
-#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt planet/planets/tidewell/fun_catch.json:things[can].take
 msgid "take the watering can"
 msgstr "拿起浇水壶"
 
@@ -50634,6 +50634,650 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#: planet/planets/tidewell/fun_catch.json:board
+msgid "ODD CATCHES"
+msgstr "奇怪的渔获"
+
+#: planet/planets/tidewell/fun_catch.json:empty
+msgid "Reserved"
+msgstr "已预留"
+
+#: planet/planets/tidewell/fun_catch.json:read
+msgid "read the label: %s"
+msgstr "看标签：%s"
+
+#: planet/planets/tidewell/fun_catch.json:things[trophy].name
+msgid "Fishing trophy"
+msgstr "钓鱼奖杯"
+
+#: planet/planets/tidewell/fun_catch.json:things[trophy].take
+msgid "take the fishing trophy"
+msgstr "拿走钓鱼奖杯"
+
+#: planet/planets/tidewell/fun_catch.json:things[trophy].label
+msgid "Second place in fishing. First place is still down there."
+msgstr "钓鱼比赛第二名。第一名还在水底下。"
+
+#: planet/planets/tidewell/fun_catch.json:things[light].name
+msgid "Traffic light"
+msgstr "红绿灯"
+
+#: planet/planets/tidewell/fun_catch.json:things[light].take
+msgid "take the traffic light"
+msgstr "拿走红绿灯"
+
+#: planet/planets/tidewell/fun_catch.json:things[light].label
+msgid "Still on red. Everybody down there has been very patient."
+msgstr "还是红灯。水底下的大家都很有耐心。"
+
+#: planet/planets/tidewell/fun_catch.json:things[wetsuit].name
+msgid "Wetsuit, for a dog"
+msgstr "狗用潜水服"
+
+#: planet/planets/tidewell/fun_catch.json:things[wetsuit].take
+msgid "take the very small wetsuit"
+msgstr "拿走这件很小的潜水服"
+
+#: planet/planets/tidewell/fun_catch.json:things[wetsuit].label
+msgid "Four legs, one zip, and a hole for the tail. No dog. We checked."
+msgstr "四条腿，一条拉链，还有个放尾巴的洞。里面没有狗。我们查过了。"
+
+#: planet/planets/tidewell/fun_catch.json:things[bagpipes].name
+msgid "Bagpipes"
+msgstr "风笛"
+
+#: planet/planets/tidewell/fun_catch.json:things[bagpipes].take
+msgid "take the bagpipes"
+msgstr "拿走风笛"
+
+#: planet/planets/tidewell/fun_catch.json:things[bagpipes].label
+msgid "Nobody plays them. They sigh by themselves."
+msgstr "没有人吹它。它自己会叹气。"
+
+#: planet/planets/tidewell/fun_catch.json:things[noswim].name
+msgid "Swimming sign"
+msgstr "游泳告示牌"
+
+#: planet/planets/tidewell/fun_catch.json:things[noswim].take
+msgid "take the sign"
+msgstr "拿走告示牌"
+
+#: planet/planets/tidewell/fun_catch.json:things[noswim].label
+msgid "No swimming. It was found eleven metres down."
+msgstr "禁止游泳。它是在水下十一米处找到的。"
+
+#: planet/planets/tidewell/fun_catch.json:things[mermaid].name
+msgid "Garden mermaid"
+msgstr "花园美人鱼"
+
+#: planet/planets/tidewell/fun_catch.json:things[mermaid].take
+msgid "take the mermaid"
+msgstr "拿走美人鱼"
+
+#: planet/planets/tidewell/fun_catch.json:things[mermaid].label
+msgid "Made of stone, with a snorkel. She likes to be sure."
+msgstr "石头做的，还带着呼吸管。她喜欢以防万一。"
+
+#: planet/planets/tidewell/fun_catch.json:things[tuba].name
+msgid "Tuba, occupied"
+msgstr "大号（有住户）"
+
+#: planet/planets/tidewell/fun_catch.json:things[tuba].take
+msgid "take the tuba"
+msgstr "拿走大号"
+
+#: planet/planets/tidewell/fun_catch.json:things[tuba].label
+msgid "There is an eel in it. It turned out to be a sock. We are leaving it in."
+msgstr "里面有条鳗鱼。结果发现是只袜子。我们就让它待着吧。"
+
+#: planet/planets/tidewell/fun_catch.json:things[meter].name
+msgid "Parking meter"
+msgstr "停车计时器"
+
+#: planet/planets/tidewell/fun_catch.json:things[meter].take
+msgid "take the parking meter"
+msgstr "拿走停车计时器"
+
+#: planet/planets/tidewell/fun_catch.json:things[meter].label
+msgid "The time ran out three hundred years ago. There is a ticket."
+msgstr "三百年前就超时了。上面有张罚单。"
+
+#: planet/planets/tidewell/fun_catch.json:things[plug].name
+msgid "Very large plug"
+msgstr "特大号塞子"
+
+#: planet/planets/tidewell/fun_catch.json:things[plug].take
+msgid "take the very large plug"
+msgstr "拿走特大号塞子"
+
+#: planet/planets/tidewell/fun_catch.json:things[plug].label
+msgid "We don't know what it was the plug of. The sea looks the same height."
+msgstr "不知道它原来塞着什么。海面看起来还是一样高。"
+
+#: planet/planets/tidewell/fun_catch.json:things[anchor].name
+msgid "Cork anchor"
+msgstr "软木锚"
+
+#: planet/planets/tidewell/fun_catch.json:things[anchor].take
+msgid "take the anchor"
+msgstr "拿走船锚"
+
+#: planet/planets/tidewell/fun_catch.json:things[anchor].label
+msgid "An anchor made of cork. The ship has not been found. It could be anywhere."
+msgstr "软木做的锚。那艘船一直没找到。它可能在任何地方。"
+
+#: planet/planets/tidewell/fun_catch.json:things[cuckoo].name
+msgid "Cuckoo clock"
+msgstr "布谷鸟钟"
+
+#: planet/planets/tidewell/fun_catch.json:things[cuckoo].take
+msgid "take the cuckoo clock"
+msgstr "拿走布谷鸟钟"
+
+#: planet/planets/tidewell/fun_catch.json:things[cuckoo].label
+msgid "It is ten past one. The cuckoo has bought goggles."
+msgstr "现在一点十分。布谷鸟买了副泳镜。"
+
+#: planet/planets/tidewell/fun_catch.json:things[can].label
+msgid "Lost at sea. It was full when we found it."
+msgstr "在海上丢失。我们找到时它是满的。"
+
+#: planet/planets/tidewell/fun_catch.json:things[helmet].name
+msgid "Diver's helmet"
+msgstr "潜水头盔"
+
+#: planet/planets/tidewell/fun_catch.json:things[helmet].take
+msgid "take the diver's helmet"
+msgstr "拿走潜水头盔"
+
+#: planet/planets/tidewell/fun_catch.json:things[helmet].label
+msgid "With curtains. Somebody moved in and was happy here."
+msgstr "还挂着窗帘。有谁搬了进来，在这里过得很快乐。"
+
+#: planet/planets/tidewell/fun_catch.json:things[deckchair].name
+msgid "Deckchair"
+msgstr "躺椅"
+
+#: planet/planets/tidewell/fun_catch.json:things[deckchair].take
+msgid "take the deckchair"
+msgstr "拿走躺椅"
+
+#: planet/planets/tidewell/fun_catch.json:things[deckchair].label
+msgid "There was a towel on it. After three hundred years we think we may sit down."
+msgstr "上面占了条毛巾。都三百年了，我们觉得可以坐了。"
+
+#: planet/planets/tidewell/fun_catch.json:found
+msgid "A water robot has found something, %s of you. It is holding it up."
+msgstr "在你的%s，一台水上机器人发现了什么，正把它高高举起。"
+
+#: planet/planets/tidewell/fun_catch.json:found
+msgid "A water robot %s of you has caught something odd. It is looking round for you."
+msgstr "在你的%s，一台水上机器人捞到了怪东西，正四处找你。"
+
+#: planet/planets/tidewell/fun_catch.json:found
+msgid "Something came up %s of you that isn't trash. The robot would like you to see it."
+msgstr "在你的%s捞上来一样不是垃圾的东西。机器人想让你看看。"
+
+#: planet/planets/tidewell/fun_catch.json:ashore
+msgid "The robot has let its catch float ashore. It will wait there for you."
+msgstr "机器人让它的渔获漂上了岸。它会在那儿等你。"
+
+#: planet/planets/tidewell/fun_catch.json:line
+msgid "An odd catch is still lying on the shore, %s of you."
+msgstr "还有一件奇怪的渔获躺在岸边，在你的%s。"
+
+#: planet/planets/tidewell/fun_catch.json:first[0].juno
+msgid "That robot has caught something."
+msgstr "那台机器人捞到东西了。"
+
+#: planet/planets/tidewell/fun_catch.json:first[1].lumi
+msgid "Is it trash?"
+msgstr "是垃圾吗？"
+
+#: planet/planets/tidewell/fun_catch.json:first[2].juno
+msgid "It says no. Look how it's standing."
+msgstr "它说不是。你看它站得多神气。"
+
+#: planet/planets/tidewell/fun_catch.json:shelved
+msgid "%s: on the shelf at Saltpan Landing."
+msgstr "%s：已放上盐田着陆场的架子。"
+
+#: planet/planets/tidewell/fun_catch.json:prize_name
+msgid "First prize, shelves"
+msgstr "架子类一等奖"
+
+#: planet/planets/tidewell/fun_catch.json:prize_label
+msgid "First prize for shelves. The robots were the jury. There was one shelf."
+msgstr "架子类一等奖。评委是机器人们。参赛的架子只有一个。"
+
+#: planet/planets/tidewell/fun_catch.json:trophy_after
+msgid "Second place in fishing. It has turned to face the wall. Give it time."
+msgstr "钓鱼比赛第二名。它转过去对着墙了。给它点时间。"
+
+#: planet/planets/tidewell/fun_catch.json:won[0].juno
+msgid "Lumi. Our shelf has won first prize."
+msgstr "Lumi，我们的架子得了一等奖。"
+
+#: planet/planets/tidewell/fun_catch.json:won[1].lumi
+msgid "Who else was in it?"
+msgstr "还有谁参加了？"
+
+#: planet/planets/tidewell/fun_catch.json:won[2].juno
+msgid "Nobody. They say it was close."
+msgstr "没有别人。听说赢得很险。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[0].juno
+msgid "How deep do you think the sea is?"
+msgstr "你觉得海有多深？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[1].lumi
+msgid "Up to the sofas."
+msgstr "到沙发那儿。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[2].juno
+msgid "And under the sofas?"
+msgstr "沙发下面呢？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[3].lumi
+msgid "More sofas."
+msgstr "还是沙发。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[salt].beats[0].juno
+msgid "Why is the sea salty?"
+msgstr "海水为什么是咸的？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[salt].beats[1].lumi
+msgid "Somebody dropped the salt."
+msgstr "有人把盐掉进去了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[salt].beats[2].juno
+msgid "We've found everything else in here."
+msgstr "反正别的东西我们都在这里找到过了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[tide_out].beats[0].juno
+msgid "The tide went out."
+msgstr "潮水出门了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[tide_out].beats[1].lumi
+msgid "Did it say when it's back?"
+msgstr "它说什么时候回来了吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[tide_out].beats[2].juno
+msgid "It never says. It just comes in."
+msgstr "它从来不说，直接就进来了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[waves].beats[0].juno
+msgid "I've been waving back at the waves."
+msgstr "我一直在向海浪挥手。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[waves].beats[1].lumi
+msgid "All of them?"
+msgstr "每一朵都挥？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[waves].beats[2].juno
+msgid "I'm a little behind."
+msgstr "我有点跟不上了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[0].juno
+msgid "Can you swim?"
+msgstr "你会游泳吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[1].lumi
+msgid "I hover."
+msgstr "我会悬浮。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[2].juno
+msgid "And if you stopped hovering?"
+msgstr "要是你不悬浮了呢？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[3].lumi
+msgid "Let's keep walking."
+msgstr "我们还是接着走吧。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[island_size].beats[0].juno
+msgid "I flew round the whole island while you were thinking."
+msgstr "你想事情的时候，我绕着整座岛飞了一圈。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[island_size].beats[1].lumi
+msgid "How was it?"
+msgstr "怎么样？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[island_size].beats[2].juno
+msgid "You were still there. On both sides."
+msgstr "你还在那儿。从两边看都在。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sand].beats[0].lumi
+msgid "Sand. It's in my hinges. It's in my thoughts."
+msgstr "沙子。关节里是沙子，脑子里也是沙子。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[gull].beats[0].juno
+msgid "A gull asked if you're a boat."
+msgstr "一只海鸥问你是不是船。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[gull].beats[1].lumi
+msgid "What did you say?"
+msgstr "你怎么说的？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[gull].beats[2].juno
+msgid "I said you were still deciding."
+msgstr "我说你还没决定。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[fish_count].beats[0].juno
+msgid "I saw a fish!"
+msgstr "我看到一条鱼！"
+
+#: planet/planets/tidewell/fun_catch.json:talks[fish_count].beats[1].lumi
+msgid "Was it a boot?"
+msgstr "是只靴子吧？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[fish_count].beats[2].juno
+msgid "It was a boot. But it was swimming well."
+msgstr "是只靴子。不过它游得很好。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[horizon].beats[0].lumi
+msgid "Very tidy, the horizon. Somebody does that every day."
+msgstr "海平线真整齐。肯定有人每天打理。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[chest_sea].beats[0].juno
+msgid "I can hear the sea in your chest."
+msgstr "我能听见你胸口里有大海的声音。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[chest_sea].beats[1].lumi
+msgid "That's a bucket."
+msgstr "那是个水桶。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[chest_sea].beats[2].juno
+msgid "With some sea in it."
+msgstr "里面装了点大海。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[0].lumi
+msgid "If I fell in now, would I float?"
+msgstr "我现在要是掉进去，会浮起来吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[1].juno
+msgid "For a moment."
+msgstr "能浮一会儿。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[2].lumi
+msgid "A long moment?"
+msgstr "挺长的一会儿？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[3].juno
+msgid "A moment."
+msgstr "就一会儿。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[ballast].beats[0].lumi
+msgid "I'm not full. I'm carrying ballast."
+msgstr "我没装满。我带的是压舱物。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[lighthouse].beats[0].juno
+msgid "I winked at the lighthouse."
+msgstr "我朝灯塔眨了眨眼。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[lighthouse].beats[1].lumi
+msgid "Did it wink back?"
+msgstr "它回眨了吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[lighthouse].beats[2].juno
+msgid "Every nine seconds. It's getting serious."
+msgstr "每九秒一次。我们越来越认真了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[0].lumi
+msgid "It's very dark out there."
+msgstr "外面好黑啊。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[1].juno
+msgid "That's only the sea with its lights off."
+msgstr "那只是关了灯的大海。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[2].lumi
+msgid "Who turns them on?"
+msgstr "谁来开灯？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[3].juno
+msgid "Morning. It's very reliable."
+msgstr "早晨。它很靠得住。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[stars_wet].beats[0].juno
+msgid "You can see the stars in the water again."
+msgstr "又能在水里看到星星了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[stars_wet].beats[1].lumi
+msgid "Should we pick them up?"
+msgstr "要把它们捡起来吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[stars_wet].beats[2].juno
+msgid "Leave those."
+msgstr "那些就留着吧。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[dredger_fishing].beats[0].juno
+msgid "I asked a Dredger what it's fishing for."
+msgstr "我问一台Dredger在捞什么。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[dredger_fishing].beats[1].lumi
+msgid "What did it say?"
+msgstr "它怎么说？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[dredger_fishing].beats[2].juno
+msgid "Compliments."
+msgstr "捞几句夸奖。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_wet].beats[0].juno
+msgid "The robots shake themselves when they come ashore."
+msgstr "机器人上岸的时候会抖水。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_wet].beats[1].lumi
+msgid "Like dogs?"
+msgstr "像狗一样？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_wet].beats[2].juno
+msgid "Like dogs with bolts. Stand back."
+msgstr "像带螺栓的狗。离远点。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_sea_legs].beats[0].lumi
+msgid "The crew has sea legs. I have never had legs of any kind."
+msgstr "队员们都练出了水手腿。我从来就没有过腿。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[captain].beats[0].juno
+msgid "The crew calls you Captain now."
+msgstr "队员们现在叫你船长。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[captain].beats[1].lumi
+msgid "Really?"
+msgstr "真的？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[captain].beats[2].juno
+msgid "One of them does. It calls the crane Captain too."
+msgstr "其中一台这么叫。它管吊车也叫船长。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[rain_sea].beats[0].juno
+msgid "It rained on the sea."
+msgstr "海上下雨了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[rain_sea].beats[1].lumi
+msgid "Did it help?"
+msgstr "有用吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[rain_sea].beats[2].juno
+msgid "The sea says it's wet enough, thank you."
+msgstr "大海说它够湿了，谢谢。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[real_fish].beats[0].juno
+msgid "A fish! A real one!"
+msgstr "鱼！一条真的鱼！"
+
+#: planet/planets/tidewell/fun_catch.json:talks[real_fish].beats[1].lumi
+msgid "Not a boot?"
+msgstr "不是靴子？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[real_fish].beats[2].juno
+msgid "It was wearing nothing at all."
+msgstr "它什么都没穿。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[crab].beats[0].juno
+msgid "A crab has moved into the tin you missed."
+msgstr "一只螃蟹搬进了你漏掉的罐头盒。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[crab].beats[1].lumi
+msgid "Should I take the tin?"
+msgstr "我要把罐头盒拿走吗？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[crab].beats[2].juno
+msgid "You should knock."
+msgstr "你该先敲门。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[green_water].beats[0].lumi
+msgid "The water is so clear I can see my own face."
+msgstr "水清得我能看见自己的脸。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[green_water].beats[2].lumi
+msgid "It could use a wipe."
+msgstr "该擦一擦了。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[holiday].beats[0].juno
+msgid "People used to come to the sea to do nothing."
+msgstr "以前人们来海边就是为了什么都不做。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[holiday].beats[1].lumi
+msgid "How long did it take them?"
+msgstr "那要花多久？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[holiday].beats[2].juno
+msgid "Two weeks. And then they had to go and rest."
+msgstr "两个星期。然后还得回去休息。"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[0].juno
+msgid "What would you put in a bottle?"
+msgstr "你会在漂流瓶里写什么？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[1].lumi
+msgid "'Please stop throwing bottles.'"
+msgstr "“请不要再扔瓶子了。”"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[2].juno
+msgid "In a bottle?"
+msgstr "装在瓶子里？"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[3].lumi
+msgid "I see the problem."
+msgstr "我发现问题了。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[ducks].line
+msgid "Twelve ducks and an admiral. Should we salute?"
+msgstr "十二只鸭子和一位海军上将。要敬礼吗？"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[ducks].use
+msgid "squeeze the admiral"
+msgstr "捏一捏上将"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[piano].line
+msgid "One wrong note for every wave. There are a lot of waves."
+msgstr "每来一道浪就弹错一个音。浪可真多。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[piano].use
+msgid "play it the right one"
+msgstr "弹个对的给它听"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[vending].line
+msgid "It's still humming. The plug is trailing along behind it."
+msgstr "它还在嗡嗡响。插头在后面拖着呢。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[vending].use
+msgid "ask for a can"
+msgstr "要一罐"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[door].line
+msgid "There's someone at the door. The door is at sea."
+msgstr "有人敲门。门在海上。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[door].use
+msgid "knock back"
+msgstr "敲回去"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[deckchairs].line
+msgid "Four free chairs, right by the water. There must be a catch."
+msgstr "四把空椅子，就在水边。肯定有什么蹊跷。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[deckchairs].use
+msgid "fold the umbrella"
+msgstr "收起遮阳伞"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[deckchairs].use_again
+msgid "open the umbrella"
+msgstr "撑开遮阳伞"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].line
+msgid "It saw us see it."
+msgstr "它看见我们看见它了。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].use
+msgid "take the note"
+msgstr "拿走纸条"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].notes
+msgid "\"Test dive 1. Nobody noticed. Good.\""
+msgstr "“第一次试潜。没人发现。很好。”"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].notes
+msgid "\"Lost. Too shy to ask. Please don't make a fuss.\""
+msgstr "“迷路了。太害羞，不敢问。请别声张。”"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].notes
+msgid "\"If found, please look the other way.\""
+msgstr "“如果发现了我，请把头转过去。”"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[clock].line
+msgid "That was the wrong hour. It sounded very sure, though."
+msgstr "钟点敲错了。不过它听起来很有把握。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[clock].use
+msgid "set it to the right time"
+msgstr "把它调准"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].line
+msgid "All left. The right ones must have an island of their own."
+msgstr "全是左脚的。右脚的肯定有自己的岛。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].use
+msgid "look for a right one"
+msgstr "找一只右脚的"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "Left."
+msgstr "左脚。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "Also left."
+msgstr "也是左脚。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "This one looked promising. Left."
+msgstr "这只看着有希望。左脚。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "Left, but a nice one."
+msgstr "左脚，不过挺好看。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[bath].line
+msgid "A bath that went to sea. It wanted a bigger one."
+msgstr "一个出海的浴缸。它想要个更大的浴缸。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[bath].use
+msgid "turn off the tap"
+msgstr "关上水龙头"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[bath].use_again
+msgid "turn the tap on again"
+msgstr "再打开水龙头"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lights].line
+msgid "Not a soul for miles. They still wait at red."
+msgstr "方圆几里都没有人。它们还是在等红灯。"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lights].use
+msgid "press the button"
+msgstr "按下按钮"
 
 #~ msgid ""
 #~ "Hello from Class 4B! We are burying this under the playground so you can find it in 100 years. By then the robots will have cleaned everything up and there will be gardens on every roof (Mira says). We put in: one marble, a drawing of our class snail (his name is Gus), and this letter. Please water the school garden. It is the one with the yellow fence. If you are a robot, hello robot. You are doing a great job.\n"

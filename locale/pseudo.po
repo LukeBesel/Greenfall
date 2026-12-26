@@ -4608,7 +4608,7 @@ msgstr "[Àļļ ţĥôšé ýéàŕš îñ ôŕbîţ, àñð îţ šţîļļ þ�
 msgid "It'll be right one day. We're working on it."
 msgstr "[Îţ'ļļ bé ŕîĝĥţ ôñé ðàý. Ŵé'ŕé ŵôŕķîñĝ ôñ îţ. ~~~~~~~~~~~~]"
 
-#: planet/planets/rime/fun/sky_finds.gd:94 story/egg_props.gd:488
+#: planet/planets/rime/fun/sky_finds.gd:94 planet/planets/tidewell/fun_drift_props.gd:286 story/egg_props.gd:488
 msgid "FIZZ"
 msgstr "[FÎŽŽ ~]"
 
@@ -19773,7 +19773,7 @@ msgstr "[Î'm méñţîôñîñĝ îţ. ~~~]"
 msgid "I counted all the trash we have left."
 msgstr "[Î çôûñţéð àļļ ţĥé ţŕàšĥ ŵé ĥàvé ļéƒţ. ~~~~~~~~~~]"
 
-#: data/banter.json:moments[count].beats[1].lumi
+#: data/banter.json:moments[count].beats[1].lumi planet/planets/tidewell/fun_catch.json:talks[green_water].beats[1].juno
 msgid "And?"
 msgstr "[Àñð? ~]"
 
@@ -35407,7 +35407,7 @@ msgstr "[Méð ķîţ ~]"
 msgid "Toolbox"
 msgstr "[Ţôôļbôx ~]"
 
-#: data/style_parts.json:options.held[watering_can].name
+#: data/style_parts.json:options.held[watering_can].name planet/planets/tidewell/fun_catch.json:things[can].name
 msgid "Watering can"
 msgstr "[Ŵàţéŕîñĝ çàñ ~]"
 
@@ -36580,7 +36580,7 @@ msgstr "[ƒîţ ţĥé ñéŵ ŵàšĥéŕ ~~~]"
 msgid "open the supply valve"
 msgstr "[ôþéñ ţĥé šûþþļý vàļvé ~~~~]"
 
-#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt
+#: data/verdance_favours.json:favours.tank_hill.steps[vf_tap_tin].prompt planet/planets/tidewell/fun_catch.json:things[can].take
 msgid "take the watering can"
 msgstr "[ţàķé ţĥé ŵàţéŕîñĝ çàñ ~~~~]"
 
@@ -50665,3 +50665,647 @@ msgstr "[Î ţĥîñķ ţĥàţ ƒļôŵéŕ ĵûšţ ļôôķéð àţ ýôû. 
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "[Î'ļļ šţàñð ûþ šţŕàîĝĥţ, ţĥéñ. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:board
+msgid "ODD CATCHES"
+msgstr "[ÔÐÐ ÇÀŢÇĤÉŠ ~]"
+
+#: planet/planets/tidewell/fun_catch.json:empty
+msgid "Reserved"
+msgstr "[Ŕéšéŕvéð ~]"
+
+#: planet/planets/tidewell/fun_catch.json:read
+msgid "read the label: %s"
+msgstr "[ŕéàð ţĥé ļàbéļ: %s ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[trophy].name
+msgid "Fishing trophy"
+msgstr "[Fîšĥîñĝ ţŕôþĥý ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[trophy].take
+msgid "take the fishing trophy"
+msgstr "[ţàķé ţĥé ƒîšĥîñĝ ţŕôþĥý ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[trophy].label
+msgid "Second place in fishing. First place is still down there."
+msgstr "[Šéçôñð þļàçé îñ ƒîšĥîñĝ. Fîŕšţ þļàçé îš šţîļļ ðôŵñ ţĥéŕé. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[light].name
+msgid "Traffic light"
+msgstr "[Ţŕàƒƒîç ļîĝĥţ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[light].take
+msgid "take the traffic light"
+msgstr "[ţàķé ţĥé ţŕàƒƒîç ļîĝĥţ ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[light].label
+msgid "Still on red. Everybody down there has been very patient."
+msgstr "[Šţîļļ ôñ ŕéð. Évéŕýbôðý ðôŵñ ţĥéŕé ĥàš bééñ véŕý þàţîéñţ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[wetsuit].name
+msgid "Wetsuit, for a dog"
+msgstr "[Ŵéţšûîţ, ƒôŕ à ðôĝ ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[wetsuit].take
+msgid "take the very small wetsuit"
+msgstr "[ţàķé ţĥé véŕý šmàļļ ŵéţšûîţ ~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[wetsuit].label
+msgid "Four legs, one zip, and a hole for the tail. No dog. We checked."
+msgstr "[Fôûŕ ļéĝš, ôñé žîþ, àñð à ĥôļé ƒôŕ ţĥé ţàîļ. Ñô ðôĝ. Ŵé çĥéçķéð. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[bagpipes].name
+msgid "Bagpipes"
+msgstr "[Bàĝþîþéš ~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[bagpipes].take
+msgid "take the bagpipes"
+msgstr "[ţàķé ţĥé bàĝþîþéš ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[bagpipes].label
+msgid "Nobody plays them. They sigh by themselves."
+msgstr "[Ñôbôðý þļàýš ţĥém. Ţĥéý šîĝĥ bý ţĥémšéļvéš. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[noswim].name
+msgid "Swimming sign"
+msgstr "[Šŵîmmîñĝ šîĝñ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[noswim].take
+msgid "take the sign"
+msgstr "[ţàķé ţĥé šîĝñ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[noswim].label
+msgid "No swimming. It was found eleven metres down."
+msgstr "[Ñô šŵîmmîñĝ. Îţ ŵàš ƒôûñð éļévéñ méţŕéš ðôŵñ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[mermaid].name
+msgid "Garden mermaid"
+msgstr "[Ĝàŕðéñ méŕmàîð ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[mermaid].take
+msgid "take the mermaid"
+msgstr "[ţàķé ţĥé méŕmàîð ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[mermaid].label
+msgid "Made of stone, with a snorkel. She likes to be sure."
+msgstr "[Màðé ôƒ šţôñé, ŵîţĥ à šñôŕķéļ. Šĥé ļîķéš ţô bé šûŕé. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[tuba].name
+msgid "Tuba, occupied"
+msgstr "[Ţûbà, ôççûþîéð ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[tuba].take
+msgid "take the tuba"
+msgstr "[ţàķé ţĥé ţûbà ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[tuba].label
+msgid "There is an eel in it. It turned out to be a sock. We are leaving it in."
+msgstr "[Ţĥéŕé îš àñ ééļ îñ îţ. Îţ ţûŕñéð ôûţ ţô bé à šôçķ. Ŵé àŕé ļéàvîñĝ îţ îñ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[meter].name
+msgid "Parking meter"
+msgstr "[Þàŕķîñĝ méţéŕ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[meter].take
+msgid "take the parking meter"
+msgstr "[ţàķé ţĥé þàŕķîñĝ méţéŕ ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[meter].label
+msgid "The time ran out three hundred years ago. There is a ticket."
+msgstr "[Ţĥé ţîmé ŕàñ ôûţ ţĥŕéé ĥûñðŕéð ýéàŕš àĝô. Ţĥéŕé îš à ţîçķéţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[plug].name
+msgid "Very large plug"
+msgstr "[Véŕý ļàŕĝé þļûĝ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[plug].take
+msgid "take the very large plug"
+msgstr "[ţàķé ţĥé véŕý ļàŕĝé þļûĝ ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[plug].label
+msgid "We don't know what it was the plug of. The sea looks the same height."
+msgstr "[Ŵé ðôñ'ţ ķñôŵ ŵĥàţ îţ ŵàš ţĥé þļûĝ ôƒ. Ţĥé šéà ļôôķš ţĥé šàmé ĥéîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[anchor].name
+msgid "Cork anchor"
+msgstr "[Çôŕķ àñçĥôŕ ~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[anchor].take
+msgid "take the anchor"
+msgstr "[ţàķé ţĥé àñçĥôŕ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[anchor].label
+msgid "An anchor made of cork. The ship has not been found. It could be anywhere."
+msgstr "[Àñ àñçĥôŕ màðé ôƒ çôŕķ. Ţĥé šĥîþ ĥàš ñôţ bééñ ƒôûñð. Îţ çôûļð bé àñýŵĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[cuckoo].name
+msgid "Cuckoo clock"
+msgstr "[Çûçķôô çļôçķ ~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[cuckoo].take
+msgid "take the cuckoo clock"
+msgstr "[ţàķé ţĥé çûçķôô çļôçķ ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[cuckoo].label
+msgid "It is ten past one. The cuckoo has bought goggles."
+msgstr "[Îţ îš ţéñ þàšţ ôñé. Ţĥé çûçķôô ĥàš bôûĝĥţ ĝôĝĝļéš. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[can].label
+msgid "Lost at sea. It was full when we found it."
+msgstr "[Ļôšţ àţ šéà. Îţ ŵàš ƒûļļ ŵĥéñ ŵé ƒôûñð îţ. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[helmet].name
+msgid "Diver's helmet"
+msgstr "[Ðîvéŕ'š ĥéļméţ ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[helmet].take
+msgid "take the diver's helmet"
+msgstr "[ţàķé ţĥé ðîvéŕ'š ĥéļméţ ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[helmet].label
+msgid "With curtains. Somebody moved in and was happy here."
+msgstr "[Ŵîţĥ çûŕţàîñš. Šômébôðý môvéð îñ àñð ŵàš ĥàþþý ĥéŕé. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[deckchair].name
+msgid "Deckchair"
+msgstr "[Ðéçķçĥàîŕ ~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[deckchair].take
+msgid "take the deckchair"
+msgstr "[ţàķé ţĥé ðéçķçĥàîŕ ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:things[deckchair].label
+msgid "There was a towel on it. After three hundred years we think we may sit down."
+msgstr "[Ţĥéŕé ŵàš à ţôŵéļ ôñ îţ. Àƒţéŕ ţĥŕéé ĥûñðŕéð ýéàŕš ŵé ţĥîñķ ŵé màý šîţ ðôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:found
+msgid "A water robot has found something, %s of you. It is holding it up."
+msgstr "[À ŵàţéŕ ŕôbôţ ĥàš ƒôûñð šôméţĥîñĝ, %s ôƒ ýôû. Îţ îš ĥôļðîñĝ îţ ûþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:found
+msgid "A water robot %s of you has caught something odd. It is looking round for you."
+msgstr "[À ŵàţéŕ ŕôbôţ %s ôƒ ýôû ĥàš çàûĝĥţ šôméţĥîñĝ ôðð. Îţ îš ļôôķîñĝ ŕôûñð ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:found
+msgid "Something came up %s of you that isn't trash. The robot would like you to see it."
+msgstr "[Šôméţĥîñĝ çàmé ûþ %s ôƒ ýôû ţĥàţ îšñ'ţ ţŕàšĥ. Ţĥé ŕôbôţ ŵôûļð ļîķé ýôû ţô šéé îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:ashore
+msgid "The robot has let its catch float ashore. It will wait there for you."
+msgstr "[Ţĥé ŕôbôţ ĥàš ļéţ îţš çàţçĥ ƒļôàţ àšĥôŕé. Îţ ŵîļļ ŵàîţ ţĥéŕé ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:line
+msgid "An odd catch is still lying on the shore, %s of you."
+msgstr "[Àñ ôðð çàţçĥ îš šţîļļ ļýîñĝ ôñ ţĥé šĥôŕé, %s ôƒ ýôû. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:first[0].juno
+msgid "That robot has caught something."
+msgstr "[Ţĥàţ ŕôbôţ ĥàš çàûĝĥţ šôméţĥîñĝ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:first[1].lumi
+msgid "Is it trash?"
+msgstr "[Îš îţ ţŕàšĥ? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:first[2].juno
+msgid "It says no. Look how it's standing."
+msgstr "[Îţ šàýš ñô. Ļôôķ ĥôŵ îţ'š šţàñðîñĝ. ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:shelved
+msgid "%s: on the shelf at Saltpan Landing."
+msgstr "[%s: ôñ ţĥé šĥéļƒ àţ Šàļţþàñ Ļàñðîñĝ. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:prize_name
+msgid "First prize, shelves"
+msgstr "[Fîŕšţ þŕîžé, šĥéļvéš ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:prize_label
+msgid "First prize for shelves. The robots were the jury. There was one shelf."
+msgstr "[Fîŕšţ þŕîžé ƒôŕ šĥéļvéš. Ţĥé ŕôbôţš ŵéŕé ţĥé ĵûŕý. Ţĥéŕé ŵàš ôñé šĥéļƒ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:trophy_after
+msgid "Second place in fishing. It has turned to face the wall. Give it time."
+msgstr "[Šéçôñð þļàçé îñ ƒîšĥîñĝ. Îţ ĥàš ţûŕñéð ţô ƒàçé ţĥé ŵàļļ. Ĝîvé îţ ţîmé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:won[0].juno
+msgid "Lumi. Our shelf has won first prize."
+msgstr "[Ļûmî. Ôûŕ šĥéļƒ ĥàš ŵôñ ƒîŕšţ þŕîžé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:won[1].lumi
+msgid "Who else was in it?"
+msgstr "[Ŵĥô éļšé ŵàš îñ îţ? ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:won[2].juno
+msgid "Nobody. They say it was close."
+msgstr "[Ñôbôðý. Ţĥéý šàý îţ ŵàš çļôšé. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[0].juno
+msgid "How deep do you think the sea is?"
+msgstr "[Ĥôŵ ðééþ ðô ýôû ţĥîñķ ţĥé šéà îš? ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[1].lumi
+msgid "Up to the sofas."
+msgstr "[Ûþ ţô ţĥé šôƒàš. ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[2].juno
+msgid "And under the sofas?"
+msgstr "[Àñð ûñðéŕ ţĥé šôƒàš? ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[how_deep].beats[3].lumi
+msgid "More sofas."
+msgstr "[Môŕé šôƒàš. ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[salt].beats[0].juno
+msgid "Why is the sea salty?"
+msgstr "[Ŵĥý îš ţĥé šéà šàļţý? ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[salt].beats[1].lumi
+msgid "Somebody dropped the salt."
+msgstr "[Šômébôðý ðŕôþþéð ţĥé šàļţ. ~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[salt].beats[2].juno
+msgid "We've found everything else in here."
+msgstr "[Ŵé'vé ƒôûñð évéŕýţĥîñĝ éļšé îñ ĥéŕé. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[tide_out].beats[0].juno
+msgid "The tide went out."
+msgstr "[Ţĥé ţîðé ŵéñţ ôûţ. ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[tide_out].beats[1].lumi
+msgid "Did it say when it's back?"
+msgstr "[Ðîð îţ šàý ŵĥéñ îţ'š bàçķ? ~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[tide_out].beats[2].juno
+msgid "It never says. It just comes in."
+msgstr "[Îţ ñévéŕ šàýš. Îţ ĵûšţ çôméš îñ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[waves].beats[0].juno
+msgid "I've been waving back at the waves."
+msgstr "[Î'vé bééñ ŵàvîñĝ bàçķ àţ ţĥé ŵàvéš. ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[waves].beats[1].lumi
+msgid "All of them?"
+msgstr "[Àļļ ôƒ ţĥém? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[waves].beats[2].juno
+msgid "I'm a little behind."
+msgstr "[Î'm à ļîţţļé béĥîñð. ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[0].juno
+msgid "Can you swim?"
+msgstr "[Çàñ ýôû šŵîm? ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[1].lumi
+msgid "I hover."
+msgstr "[Î ĥôvéŕ. ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[2].juno
+msgid "And if you stopped hovering?"
+msgstr "[Àñð îƒ ýôû šţôþþéð ĥôvéŕîñĝ? ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[float_or_swim].beats[3].lumi
+msgid "Let's keep walking."
+msgstr "[Ļéţ'š ķééþ ŵàļķîñĝ. ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[island_size].beats[0].juno
+msgid "I flew round the whole island while you were thinking."
+msgstr "[Î ƒļéŵ ŕôûñð ţĥé ŵĥôļé îšļàñð ŵĥîļé ýôû ŵéŕé ţĥîñķîñĝ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[island_size].beats[1].lumi
+msgid "How was it?"
+msgstr "[Ĥôŵ ŵàš îţ? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[island_size].beats[2].juno
+msgid "You were still there. On both sides."
+msgstr "[Ýôû ŵéŕé šţîļļ ţĥéŕé. Ôñ bôţĥ šîðéš. ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sand].beats[0].lumi
+msgid "Sand. It's in my hinges. It's in my thoughts."
+msgstr "[Šàñð. Îţ'š îñ mý ĥîñĝéš. Îţ'š îñ mý ţĥôûĝĥţš. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[gull].beats[0].juno
+msgid "A gull asked if you're a boat."
+msgstr "[À ĝûļļ àšķéð îƒ ýôû'ŕé à bôàţ. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[gull].beats[1].lumi
+msgid "What did you say?"
+msgstr "[Ŵĥàţ ðîð ýôû šàý? ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[gull].beats[2].juno
+msgid "I said you were still deciding."
+msgstr "[Î šàîð ýôû ŵéŕé šţîļļ ðéçîðîñĝ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[fish_count].beats[0].juno
+msgid "I saw a fish!"
+msgstr "[Î šàŵ à ƒîšĥ! ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[fish_count].beats[1].lumi
+msgid "Was it a boot?"
+msgstr "[Ŵàš îţ à bôôţ? ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[fish_count].beats[2].juno
+msgid "It was a boot. But it was swimming well."
+msgstr "[Îţ ŵàš à bôôţ. Bûţ îţ ŵàš šŵîmmîñĝ ŵéļļ. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[horizon].beats[0].lumi
+msgid "Very tidy, the horizon. Somebody does that every day."
+msgstr "[Véŕý ţîðý, ţĥé ĥôŕîžôñ. Šômébôðý ðôéš ţĥàţ évéŕý ðàý. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[chest_sea].beats[0].juno
+msgid "I can hear the sea in your chest."
+msgstr "[Î çàñ ĥéàŕ ţĥé šéà îñ ýôûŕ çĥéšţ. ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[chest_sea].beats[1].lumi
+msgid "That's a bucket."
+msgstr "[Ţĥàţ'š à bûçķéţ. ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[chest_sea].beats[2].juno
+msgid "With some sea in it."
+msgstr "[Ŵîţĥ šômé šéà îñ îţ. ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[0].lumi
+msgid "If I fell in now, would I float?"
+msgstr "[Îƒ Î ƒéļļ îñ ñôŵ, ŵôûļð Î ƒļôàţ? ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[1].juno
+msgid "For a moment."
+msgstr "[Fôŕ à môméñţ. ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[2].lumi
+msgid "A long moment?"
+msgstr "[À ļôñĝ môméñţ? ~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[sink].beats[3].juno
+msgid "A moment."
+msgstr "[À môméñţ. ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[ballast].beats[0].lumi
+msgid "I'm not full. I'm carrying ballast."
+msgstr "[Î'm ñôţ ƒûļļ. Î'm çàŕŕýîñĝ bàļļàšţ. ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[lighthouse].beats[0].juno
+msgid "I winked at the lighthouse."
+msgstr "[Î ŵîñķéð àţ ţĥé ļîĝĥţĥôûšé. ~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[lighthouse].beats[1].lumi
+msgid "Did it wink back?"
+msgstr "[Ðîð îţ ŵîñķ bàçķ? ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[lighthouse].beats[2].juno
+msgid "Every nine seconds. It's getting serious."
+msgstr "[Évéŕý ñîñé šéçôñðš. Îţ'š ĝéţţîñĝ šéŕîôûš. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[0].lumi
+msgid "It's very dark out there."
+msgstr "[Îţ'š véŕý ðàŕķ ôûţ ţĥéŕé. ~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[1].juno
+msgid "That's only the sea with its lights off."
+msgstr "[Ţĥàţ'š ôñļý ţĥé šéà ŵîţĥ îţš ļîĝĥţš ôƒƒ. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[2].lumi
+msgid "Who turns them on?"
+msgstr "[Ŵĥô ţûŕñš ţĥém ôñ? ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[night_sea].beats[3].juno
+msgid "Morning. It's very reliable."
+msgstr "[Môŕñîñĝ. Îţ'š véŕý ŕéļîàbļé. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[stars_wet].beats[0].juno
+msgid "You can see the stars in the water again."
+msgstr "[Ýôû çàñ šéé ţĥé šţàŕš îñ ţĥé ŵàţéŕ àĝàîñ. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[stars_wet].beats[1].lumi
+msgid "Should we pick them up?"
+msgstr "[Šĥôûļð ŵé þîçķ ţĥém ûþ? ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[stars_wet].beats[2].juno
+msgid "Leave those."
+msgstr "[Ļéàvé ţĥôšé. ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[dredger_fishing].beats[0].juno
+msgid "I asked a Dredger what it's fishing for."
+msgstr "[Î àšķéð à Ðŕéðĝéŕ ŵĥàţ îţ'š ƒîšĥîñĝ ƒôŕ. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[dredger_fishing].beats[1].lumi
+msgid "What did it say?"
+msgstr "[Ŵĥàţ ðîð îţ šàý? ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[dredger_fishing].beats[2].juno
+msgid "Compliments."
+msgstr "[Çômþļîméñţš. ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_wet].beats[0].juno
+msgid "The robots shake themselves when they come ashore."
+msgstr "[Ţĥé ŕôbôţš šĥàķé ţĥémšéļvéš ŵĥéñ ţĥéý çômé àšĥôŕé. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_wet].beats[1].lumi
+msgid "Like dogs?"
+msgstr "[Ļîķé ðôĝš? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_wet].beats[2].juno
+msgid "Like dogs with bolts. Stand back."
+msgstr "[Ļîķé ðôĝš ŵîţĥ bôļţš. Šţàñð bàçķ. ~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[robot_sea_legs].beats[0].lumi
+msgid "The crew has sea legs. I have never had legs of any kind."
+msgstr "[Ţĥé çŕéŵ ĥàš šéà ļéĝš. Î ĥàvé ñévéŕ ĥàð ļéĝš ôƒ àñý ķîñð. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[captain].beats[0].juno
+msgid "The crew calls you Captain now."
+msgstr "[Ţĥé çŕéŵ çàļļš ýôû Çàþţàîñ ñôŵ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[captain].beats[1].lumi
+msgid "Really?"
+msgstr "[Ŕéàļļý? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[captain].beats[2].juno
+msgid "One of them does. It calls the crane Captain too."
+msgstr "[Ôñé ôƒ ţĥém ðôéš. Îţ çàļļš ţĥé çŕàñé Çàþţàîñ ţôô. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[rain_sea].beats[0].juno
+msgid "It rained on the sea."
+msgstr "[Îţ ŕàîñéð ôñ ţĥé šéà. ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[rain_sea].beats[1].lumi
+msgid "Did it help?"
+msgstr "[Ðîð îţ ĥéļþ? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[rain_sea].beats[2].juno
+msgid "The sea says it's wet enough, thank you."
+msgstr "[Ţĥé šéà šàýš îţ'š ŵéţ éñôûĝĥ, ţĥàñķ ýôû. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[real_fish].beats[0].juno
+msgid "A fish! A real one!"
+msgstr "[À ƒîšĥ! À ŕéàļ ôñé! ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[real_fish].beats[1].lumi
+msgid "Not a boot?"
+msgstr "[Ñôţ à bôôţ? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[real_fish].beats[2].juno
+msgid "It was wearing nothing at all."
+msgstr "[Îţ ŵàš ŵéàŕîñĝ ñôţĥîñĝ àţ àļļ. ~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[crab].beats[0].juno
+msgid "A crab has moved into the tin you missed."
+msgstr "[À çŕàb ĥàš môvéð îñţô ţĥé ţîñ ýôû mîššéð. ~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[crab].beats[1].lumi
+msgid "Should I take the tin?"
+msgstr "[Šĥôûļð Î ţàķé ţĥé ţîñ? ~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[crab].beats[2].juno
+msgid "You should knock."
+msgstr "[Ýôû šĥôûļð ķñôçķ. ~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[green_water].beats[0].lumi
+msgid "The water is so clear I can see my own face."
+msgstr "[Ţĥé ŵàţéŕ îš šô çļéàŕ Î çàñ šéé mý ôŵñ ƒàçé. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[green_water].beats[2].lumi
+msgid "It could use a wipe."
+msgstr "[Îţ çôûļð ûšé à ŵîþé. ~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[holiday].beats[0].juno
+msgid "People used to come to the sea to do nothing."
+msgstr "[Þéôþļé ûšéð ţô çômé ţô ţĥé šéà ţô ðô ñôţĥîñĝ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[holiday].beats[1].lumi
+msgid "How long did it take them?"
+msgstr "[Ĥôŵ ļôñĝ ðîð îţ ţàķé ţĥém? ~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[holiday].beats[2].juno
+msgid "Two weeks. And then they had to go and rest."
+msgstr "[Ţŵô ŵééķš. Àñð ţĥéñ ţĥéý ĥàð ţô ĝô àñð ŕéšţ. ~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[0].juno
+msgid "What would you put in a bottle?"
+msgstr "[Ŵĥàţ ŵôûļð ýôû þûţ îñ à bôţţļé? ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[1].lumi
+msgid "'Please stop throwing bottles.'"
+msgstr "['Þļéàšé šţôþ ţĥŕôŵîñĝ bôţţļéš.' ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[2].juno
+msgid "In a bottle?"
+msgstr "[Îñ à bôţţļé? ~]"
+
+#: planet/planets/tidewell/fun_catch.json:talks[message_sea].beats[3].lumi
+msgid "I see the problem."
+msgstr "[Î šéé ţĥé þŕôbļém. ~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[ducks].line
+msgid "Twelve ducks and an admiral. Should we salute?"
+msgstr "[Ţŵéļvé ðûçķš àñð àñ àðmîŕàļ. Šĥôûļð ŵé šàļûţé? ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[ducks].use
+msgid "squeeze the admiral"
+msgstr "[šqûééžé ţĥé àðmîŕàļ ~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[piano].line
+msgid "One wrong note for every wave. There are a lot of waves."
+msgstr "[Ôñé ŵŕôñĝ ñôţé ƒôŕ évéŕý ŵàvé. Ţĥéŕé àŕé à ļôţ ôƒ ŵàvéš. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[piano].use
+msgid "play it the right one"
+msgstr "[þļàý îţ ţĥé ŕîĝĥţ ôñé ~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[vending].line
+msgid "It's still humming. The plug is trailing along behind it."
+msgstr "[Îţ'š šţîļļ ĥûmmîñĝ. Ţĥé þļûĝ îš ţŕàîļîñĝ àļôñĝ béĥîñð îţ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[vending].use
+msgid "ask for a can"
+msgstr "[àšķ ƒôŕ à çàñ ~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[door].line
+msgid "There's someone at the door. The door is at sea."
+msgstr "[Ţĥéŕé'š šôméôñé àţ ţĥé ðôôŕ. Ţĥé ðôôŕ îš àţ šéà. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[door].use
+msgid "knock back"
+msgstr "[ķñôçķ bàçķ ~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[deckchairs].line
+msgid "Four free chairs, right by the water. There must be a catch."
+msgstr "[Fôûŕ ƒŕéé çĥàîŕš, ŕîĝĥţ bý ţĥé ŵàţéŕ. Ţĥéŕé mûšţ bé à çàţçĥ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[deckchairs].use
+msgid "fold the umbrella"
+msgstr "[ƒôļð ţĥé ûmbŕéļļà ~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[deckchairs].use_again
+msgid "open the umbrella"
+msgstr "[ôþéñ ţĥé ûmbŕéļļà ~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].line
+msgid "It saw us see it."
+msgstr "[Îţ šàŵ ûš šéé îţ. ~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].use
+msgid "take the note"
+msgstr "[ţàķé ţĥé ñôţé ~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].notes
+msgid "\"Test dive 1. Nobody noticed. Good.\""
+msgstr "[\"Ţéšţ ðîvé 1. Ñôbôðý ñôţîçéð. Ĝôôð.\" ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].notes
+msgid "\"Lost. Too shy to ask. Please don't make a fuss.\""
+msgstr "[\"Ļôšţ. Ţôô šĥý ţô àšķ. Þļéàšé ðôñ'ţ màķé à ƒûšš.\" ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[submarine].notes
+msgid "\"If found, please look the other way.\""
+msgstr "[\"Îƒ ƒôûñð, þļéàšé ļôôķ ţĥé ôţĥéŕ ŵàý.\" ~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[clock].line
+msgid "That was the wrong hour. It sounded very sure, though."
+msgstr "[Ţĥàţ ŵàš ţĥé ŵŕôñĝ ĥôûŕ. Îţ šôûñðéð véŕý šûŕé, ţĥôûĝĥ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[clock].use
+msgid "set it to the right time"
+msgstr "[šéţ îţ ţô ţĥé ŕîĝĥţ ţîmé ~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].line
+msgid "All left. The right ones must have an island of their own."
+msgstr "[Àļļ ļéƒţ. Ţĥé ŕîĝĥţ ôñéš mûšţ ĥàvé àñ îšļàñð ôƒ ţĥéîŕ ôŵñ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].use
+msgid "look for a right one"
+msgstr "[ļôôķ ƒôŕ à ŕîĝĥţ ôñé ~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "Left."
+msgstr "[Ļéƒţ. ~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "Also left."
+msgstr "[Àļšô ļéƒţ. ~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "This one looked promising. Left."
+msgstr "[Ţĥîš ôñé ļôôķéð þŕômîšîñĝ. Ļéƒţ. ~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lefts].notes
+msgid "Left, but a nice one."
+msgstr "[Ļéƒţ, bûţ à ñîçé ôñé. ~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[bath].line
+msgid "A bath that went to sea. It wanted a bigger one."
+msgstr "[À bàţĥ ţĥàţ ŵéñţ ţô šéà. Îţ ŵàñţéð à bîĝĝéŕ ôñé. ~~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[bath].use
+msgid "turn off the tap"
+msgstr "[ţûŕñ ôƒƒ ţĥé ţàþ ~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[bath].use_again
+msgid "turn the tap on again"
+msgstr "[ţûŕñ ţĥé ţàþ ôñ àĝàîñ ~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lights].line
+msgid "Not a soul for miles. They still wait at red."
+msgstr "[Ñôţ à šôûļ ƒôŕ mîļéš. Ţĥéý šţîļļ ŵàîţ àţ ŕéð. ~~~~~~~~~~~~~]"
+
+#: planet/planets/tidewell/fun_drift.json:kinds[lights].use
+msgid "press the button"
+msgstr "[þŕéšš ţĥé bûţţôñ ~~~]"
