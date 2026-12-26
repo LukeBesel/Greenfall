@@ -941,11 +941,13 @@ msgstr "Empuja los escarabajos de vuelta a sus tubos. Deja en paz a los patos."
 msgid "Beetles left: %d"
 msgstr "Escarabajos restantes: %d"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
+#: planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "Maestro: %d puntos"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
+#: planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "Para ganar: %d puntos"
 
@@ -953,11 +955,19 @@ msgstr "Para ganar: %d puntos"
 msgid "All tins down! %d balls left over"
 msgstr "¡Todas las latas abajo! Quedan %d pelotas"
 
-#: planet/games/free_throw.gd:147
+#: planet/games/catch.gd:41
+msgid "Glide to where the shadow is and catch it in your basket"
+msgstr "Ve hasta la sombra y atrápalo con tu cesta"
+
+#: planet/games/catch.gd:52
+msgid "Still to fall: %d"
+msgstr "Faltan por caer: %d"
+
+#: planet/games/free_throw.gd:173
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:149
+#: planet/games/free_throw.gd:175
 msgid "%.1f m, your longest!"
 msgstr "¡%.1f m, tu récord!"
 
@@ -30929,6 +30939,14 @@ msgstr "Antenas de escarabajo"
 msgid "Get the master score in Beetle Bop"
 msgstr "Consigue la puntuación de maestro en Topa al escarabajo"
 
+#: data/style_parts.json:options.head[gull].name
+msgid "Gull on top"
+msgstr "Gaviota en la cabeza"
+
+#: data/style_parts.json:options.head[gull].unlock.text
+msgid "Get the master score in Gull Drop"
+msgstr "Consigue la puntuación de maestro en Lluvia de gaviotas"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Reciclaje"
@@ -33197,6 +33215,22 @@ msgstr "Planear tras un salto"
 #: data/yard_games.json:games[bop].told
 msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
 msgstr "Desbloqueado: planear. Salta, pulsa {jump} otra vez en el aire y mantenlo."
+
+#: data/yard_games.json:games[catch].name
+msgid "Gull Drop"
+msgstr "Lluvia de gaviotas"
+
+#: data/yard_games.json:games[catch].how
+msgid "Catch what the gulls let fall"
+msgstr "Atrapa lo que sueltan las gaviotas"
+
+#: data/yard_games.json:games[catch].unlock
+msgid "Lucky hand: throws curve into the bin"
+msgstr "Mano con suerte: lo que lanzas se curva hacia el cubo"
+
+#: data/yard_games.json:games[catch].told
+msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
+msgstr "Desbloqueado: una mano con suerte. La basura que lanzas cerca de un cubo ahora se curva y entra."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

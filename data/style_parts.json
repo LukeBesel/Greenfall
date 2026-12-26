@@ -328,6 +328,19 @@
         }
       },
       {
+        "id": "gull",
+        "name": "Gull on top",
+        "build": "hat_gull",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_catch_master",
+            "target": 1
+          },
+          "text": "Get the master score in Gull Drop"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

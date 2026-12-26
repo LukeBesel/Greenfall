@@ -15,6 +15,8 @@ const MOUTH_M: float = 1.15      # the bin takes what comes down this near the m
 const BIGGEST_VOL: float = 1.6
 const TELL_FAR_M: float = 15.0   # a throw shorter than this gets no number
 const TELL_BIN_M: float = 6.0
+const CURVE_M: float = 4.5       # Gull Drop: a piece that would come down this near a bin bends into it
+const CURVE: float = 5.0
 
 var games: YardGames
 var lumi: Patch
@@ -122,6 +124,8 @@ func _fly(p: Thrown, delta: float) -> void:
 		_come_home(p, delta)
 		return
 	var a: Vector3 = p.global_position
+	if YardGames.perk("curve"):
+		_bend(p, delta)
 	var knocked: bool = p.step(delta)
 	var bin: Depot = _bin_at(a, p.global_position)
 	if bin != null:
@@ -138,6 +142,28 @@ func _fly(p: Thrown, delta: float) -> void:
 		_measure("far", Thrown.along(p.thrown_at, p.landed_at), p.landed_at)
 	if p.still:
 		p.set_meta("home", -LIE_S)
+
+
+## The lucky hand: on its way down a piece that has met nothing yet is drawn to a bin's mouth close by.
+func _bend(p: Thrown, delta: float) -> void:
+	var up: Vector3 = p.global_position.normalized()
+	if p.landed_at != Vector3.INF or p.vel.dot(up) > 0.0:
+		return
+	for n: Node in get_tree().get_nodes_in_group("depot"):
+		var d := n as Depot
+		if d == null or d.bare or not d.standing or not d.is_visible_in_tree():
+			continue
+		var way: Vector3 = d.mouth_world() - p.global_position
+		var high: float = -way.dot(up)
+		if high <= 0.1 or way.length() > 12.0:
+			continue
+		var fall: float = -p.vel.dot(up)
+		var t: float = (sqrt(fall * fall + 2.0 * Thrown.GRAVITY * high) - fall) / Thrown.GRAVITY  # until it is as low as the mouth
+		var side: Vector3 = way.slide(up)
+		if (side - p.vel.slide(up) * t).length() < CURVE_M:
+			var want: Vector3 = side / maxf(t, 0.05)
+			p.vel += (want - p.vel.slide(up)) * (1.0 - exp(-CURVE * delta / maxf(t, 0.12)))
+			return
 
 
 func _measure(kind: String, metres: float, at: Vector3) -> void:

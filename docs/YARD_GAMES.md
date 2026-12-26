@@ -9,6 +9,7 @@ each can be played again as often as one likes.
 | Trash Toss | Verdance, first base | 8 points: throwing trash anywhere | 24 points: the bucket hat |
 | Can Alley | Verdance, second base | 8 points: a strong arm, throws go 1.44 times as far | 20 points: the propeller cap |
 | Beetle Bop | Ochre, base 4 | 10 points: gliding (press the hop key again in the air and hold it) | 25 points: beetle feelers |
+| Gull Drop | Tidewell, base 3 | 10 points: a lucky hand, throws near a bin curve in | 32 points: a gull for his head |
 
 - **What there is:** `data/yard_games.json`; its `_doc` line explains each field.
 - **Code:** `planet/games/`. `yard_games.gd` puts up the boards, starts and ends a game and keeps the scores.

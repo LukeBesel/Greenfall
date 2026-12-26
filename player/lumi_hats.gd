@@ -30,6 +30,7 @@ static func build(kind: String) -> Node3D:
 		"hat_bucket": _bucket(b)
 		"hat_propeller": _propeller(b)
 		"hat_feelers": _feelers(b)
+		"hat_gull": _gull(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -165,3 +166,17 @@ static func _feelers(b: KitMesh.Builder) -> void:
 			stalk.append(Vector3(s * (0.075 + 0.1 * t * t), 0.005 + 0.2 * t, -0.07 * t * t))
 		b.tube("steel", stalk, 0.008, 6)
 		b.cyl(YELLOW, 0.032, 0.056, KitMesh.xf(Vector3(s * 0.177, 0.215, -0.072)), 0.026, 14)
+
+
+## A small gull that has made itself at home on his head, looking ahead.
+static func _gull(b: KitMesh.Builder) -> void:
+	var white: String = "pad:#f1ede2"
+	var grey: String = "pad:#8e9aa3"
+	_turned(b, white, [Vector2(0.0, -0.13), Vector2(0.035, -0.12), Vector2(0.066, -0.07), Vector2(0.078, 0.0), Vector2(0.07, 0.07), Vector2(0.04, 0.14), Vector2(0.0, 0.17)], KitMesh.xf(Vector3(0, 0.09, 0.02), Vector3(80, 0, 0)), 18)
+	_turned(b, white, [Vector2(0.0, -0.055), Vector2(0.036, -0.042), Vector2(0.052, 0.0), Vector2(0.036, 0.042), Vector2(0.0, 0.055)], KitMesh.xf(Vector3(0, 0.205, -0.1)), 16)
+	b.rod(white, Vector3(0, 0.1, -0.06), Vector3(0, 0.2, -0.095), 0.042, 12)
+	b.rod(YELLOW, Vector3(0, 0.2, -0.14), Vector3(0, 0.193, -0.205), 0.013, 8)
+	for s: float in [-1.0, 1.0]:
+		b.rod(grey, Vector3(s * 0.066, 0.125, -0.05), Vector3(s * 0.034, 0.12, 0.19), 0.03, 8)
+		b.cyl("pad:#17130f", 0.009, 0.008, KitMesh.xf(Vector3(s * 0.046, 0.218, -0.122), Vector3(0, 0, 90)), 0.003, 8)
+		b.rod(YELLOW, Vector3(s * 0.028, 0.05, 0.0), Vector3(s * 0.034, -0.01, -0.004), 0.007, 6)

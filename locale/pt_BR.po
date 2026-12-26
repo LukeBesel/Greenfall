@@ -941,11 +941,13 @@ msgstr "Empurre os besouros de volta para os canos. Deixe os patos em paz."
 msgid "Beetles left: %d"
 msgstr "Besouros restantes: %d"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
+#: planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "Mestre: %d pontos"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
+#: planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "Para ganhar: %d pontos"
 
@@ -953,11 +955,19 @@ msgstr "Para ganhar: %d pontos"
 msgid "All tins down! %d balls left over"
 msgstr "Todas as latas no chão! Sobraram %d bolas"
 
-#: planet/games/free_throw.gd:147
+#: planet/games/catch.gd:41
+msgid "Glide to where the shadow is and catch it in your basket"
+msgstr "Vá até a sombra e pegue com o seu cesto"
+
+#: planet/games/catch.gd:52
+msgid "Still to fall: %d"
+msgstr "Ainda vão cair: %d"
+
+#: planet/games/free_throw.gd:173
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:149
+#: planet/games/free_throw.gd:175
 msgid "%.1f m, your longest!"
 msgstr "%.1f m, seu recorde!"
 
@@ -30929,6 +30939,14 @@ msgstr "Antenas de besouro"
 msgid "Get the master score in Beetle Bop"
 msgstr "Consiga a pontuação de mestre no Bate-besouro"
 
+#: data/style_parts.json:options.head[gull].name
+msgid "Gull on top"
+msgstr "Gaivota na cabeça"
+
+#: data/style_parts.json:options.head[gull].unlock.text
+msgid "Get the master score in Gull Drop"
+msgstr "Consiga a pontuação de mestre na Chuva das gaivotas"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Reciclagem"
@@ -33197,6 +33215,22 @@ msgstr "Planar depois do pulo"
 #: data/yard_games.json:games[bop].told
 msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
 msgstr "Desbloqueado: planar. Pule, aperte {jump} de novo no ar e segure."
+
+#: data/yard_games.json:games[catch].name
+msgid "Gull Drop"
+msgstr "Chuva das gaivotas"
+
+#: data/yard_games.json:games[catch].how
+msgid "Catch what the gulls let fall"
+msgstr "Pegue o que as gaivotas deixam cair"
+
+#: data/yard_games.json:games[catch].unlock
+msgid "Lucky hand: throws curve into the bin"
+msgstr "Mão de sorte: arremessos fazem curva até a lixeira"
+
+#: data/yard_games.json:games[catch].told
+msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
+msgstr "Desbloqueado: uma mão de sorte. O lixo que você joga perto de uma lixeira agora faz curva e entra."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

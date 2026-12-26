@@ -941,11 +941,13 @@ msgstr "把甲虫撞回管子里。别碰鸭子。"
 msgid "Beetles left: %d"
 msgstr "剩余甲虫：%d"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
+#: planet/games/yard_games.gd:262
 msgid "Master: %d points"
 msgstr "大师：%d 分"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/throw_game.gd:45
+#: planet/games/yard_games.gd:258
 msgid "To win: %d points"
 msgstr "获胜需要：%d 分"
 
@@ -953,11 +955,19 @@ msgstr "获胜需要：%d 分"
 msgid "All tins down! %d balls left over"
 msgstr "罐子全倒了！还剩 %d 个球"
 
-#: planet/games/free_throw.gd:147
+#: planet/games/catch.gd:41
+msgid "Glide to where the shadow is and catch it in your basket"
+msgstr "移到影子下面，用篮子接住"
+
+#: planet/games/catch.gd:52
+msgid "Still to fall: %d"
+msgstr "还会掉下：%d"
+
+#: planet/games/free_throw.gd:173
 msgid "%.1f m"
 msgstr "%.1f 米"
 
-#: planet/games/free_throw.gd:149
+#: planet/games/free_throw.gd:175
 msgid "%.1f m, your longest!"
 msgstr "%.1f 米，你的最远纪录！"
 
@@ -30895,6 +30905,14 @@ msgstr "甲虫触角"
 msgid "Get the master score in Beetle Bop"
 msgstr "在“打甲虫”中拿到大师分"
 
+#: data/style_parts.json:options.head[gull].name
+msgid "Gull on top"
+msgstr "头顶海鸥"
+
+#: data/style_parts.json:options.head[gull].unlock.text
+msgid "Get the master score in Gull Drop"
+msgstr "在“海鸥空投”中拿到大师分"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "回收"
@@ -33163,6 +33181,22 @@ msgstr "跳起后滑翔"
 #: data/yard_games.json:games[bop].told
 msgid "Unlocked: gliding. Hop, then press {jump} again in the air and hold it."
 msgstr "已解锁：滑翔。跳起后在空中再按一次 {jump} 并按住。"
+
+#: data/yard_games.json:games[catch].name
+msgid "Gull Drop"
+msgstr "海鸥空投"
+
+#: data/yard_games.json:games[catch].how
+msgid "Catch what the gulls let fall"
+msgstr "接住海鸥丢下的东西"
+
+#: data/yard_games.json:games[catch].unlock
+msgid "Lucky hand: throws curve into the bin"
+msgstr "幸运之手：扔出的东西会拐进垃圾桶"
+
+#: data/yard_games.json:games[catch].told
+msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
+msgstr "已解锁：幸运之手。扔到垃圾桶附近的垃圾现在会拐进去。"
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

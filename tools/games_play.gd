@@ -193,6 +193,26 @@ func _glide() -> void:
 		await _seconds(0.5)
 
 
+# --- Gull Drop ----------------------------------------------------------------------------------------
+
+func _play_catch() -> void:
+	var slow: float = DevHooks.get_f("game-miss", 0.5)
+	while games.game != null:
+		var to := Vector3.INF
+		for f: Dictionary in games.game.get("_falls"):
+			if float(f["t"]) > slow:  # the oldest he has seen
+				to = (f["shade"] as Node3D).global_position
+				break
+		var way: Vector3 = (to - lumi.global_position).slide(lumi.up()) if to != Vector3.INF else Vector3.ZERO
+		if way.length() > 0.45:
+			cam.add_yaw((-cam.view_frame().z).slide(lumi.up()).signed_angle_to(way, lumi.up()) * 0.25)
+			Input.action_press("move_forward")
+		else:
+			Input.action_release("move_forward")
+		await get_tree().physics_frame
+	Input.action_release("move_forward")
+
+
 ## Turns the view toward where the row's Scoopie will be; gives the seconds the piece flies.
 func _aim_at(g: Node, d: Dictionary, at_t: float, miss: Vector2, ease_in: bool) -> float:
 	var fly_s: float = 0.8
