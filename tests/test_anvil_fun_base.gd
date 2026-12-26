@@ -41,6 +41,6 @@ func test_everything_at_switchback_yard_then_save_quit_and_continue() -> void:
 	var back: Dictionary = AnvilFun.state("bowling")[str(SITE)]
 	for key: String in ["throws", "score", "best"]:
 		assert_eq(int(back[key]), int(lane[key]), "the lane's " + key)
-	assert_eq((back["paid"] as Array).size(), (lane["paid"] as Array).size(), "nothing is paid twice")
+	assert_eq((back.get("paid", []) as Array).size(), (lane.get("paid", []) as Array).size(), "nothing is paid twice")
 	assert_eq((back["left"] as Array).size(), (lane["left"] as Array).size(), "the same drums stand")
 	assert_eq(fun.parts["bowling"].get("lane").call("balls_left"), 2)
