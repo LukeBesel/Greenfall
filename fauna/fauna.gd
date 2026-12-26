@@ -1032,6 +1032,8 @@ func _others(me: Animal) -> Array:
 		if o == me or not _grounded(o):
 			continue
 		var r: float = FaunaSpace.radius_of(o.sp, o.kind) * o.size
+		if o.kind != "swim" and (o.act == "sleep" or o.kind == "seal"):
+			r = FaunaLife.reach(self, o)  # it lies stretched out
 		out.append(Vector4(o.pos.x, o.pos.z, r, 0.0))
 		if o.target.distance_squared_to(o.pos) > 0.01 and o.target != Vector3.INF:
 			out.append(Vector4(o.target.x, o.target.z, r, 0.0))
@@ -1074,6 +1076,8 @@ const STILL_LOOKS: int = 4
 
 
 func _keep_apart(a: Animal) -> void:
+	if a.act == "sleep" and a.kind != "swim":
+		return  # a sleeper is not pushed along: the other one steps back
 	if a.pos == a.still_at and a.still_n > 0:
 		a.still_n -= 1
 		return
@@ -1763,7 +1767,7 @@ func _wander_target(a: Animal, r: float) -> Vector3:
 		var p: Vector3 = a.home + Vector3(_rng.randf_range(-r, r), 0, _rng.randf_range(-r, r))
 		var mid: Vector3 = (p + a.pos) * 0.5
 		if FaunaRules.spot_ok(world.field, _w(p), 0.35, junk_ok) and FaunaRules.spot_ok(world.field, _w(mid), 0.25, junk_ok) and _dry(a, p, a.pos) and _dry(a, mid, a.pos) and not near_outpost(p) \
-				and spot_free(p, a.sp, a.kind, a, a.size) and not _props_blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size) and _line_clear(a.pos, p):
+				and not (a.kind == "seal" and FaunaLife.crowded(self, a, p)) and spot_free(p, a.sp, a.kind, a, a.size) and not _props_blocked(mid, FaunaSpace.radius_of(a.sp, a.kind) * 0.7 * a.size) and _line_clear(a.pos, p):
 			p.y = _ground_y(p)
 			return p
 	return a.pos

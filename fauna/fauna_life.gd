@@ -190,12 +190,12 @@ static func on_road(fa: Fauna, p: Vector3) -> bool:
 static func bed_spot(fa: Fauna, a: Fauna.Animal, r: float) -> Vector3:
 	for k: int in 3:
 		var p: Vector3 = fa._wander_target(a, r)
-		if not on_road(fa, p):
+		if not on_road(fa, p) and not crowded(fa, a, p, a.yaw if p == a.pos else INF):
 			return p
 	for ring: int in range(1, 7):
 		for k: int in 8:
 			var p: Vector3 = a.pos + Vector3.FORWARD.rotated(Vector3.UP, TAU * float(k) / 8.0) * 2.0 * float(ring)
-			if not on_road(fa, p) and FaunaRules.spot_ok(fa.world.field, fa._w(p), 0.35) and fa._dry(a, p, a.pos) \
+			if not on_road(fa, p) and not crowded(fa, a, p) and FaunaRules.spot_ok(fa.world.field, fa._w(p), 0.35) and fa._dry(a, p, a.pos) \
 					and fa.spot_free(p, a.sp, a.kind, a, a.size):
 				p.y = fa._ground_y(p)
 				return p
@@ -219,8 +219,8 @@ static func _maybe_play(fa: Fauna, a: Fauna.Animal, r: float) -> void:
 static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 	match a.act:
 		"to_sleep":
-			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos) or on_road(fa, a.pos):
-				end(a)  # not with its feet in the water, nor on a street
+			if FaunaShore.beach(fa, a.pos) or FaunaShore.flooded(fa, a.pos) or on_road(fa, a.pos) or crowded(fa, a, a.pos, a.yaw):
+				end(a)  # not with its feet in the water, nor on a street, nor in another sleeper
 				return
 			a.act = "sleep"
 		"to_drink":
@@ -234,6 +234,49 @@ static func _arrive(fa: Fauna, a: Fauna.Animal) -> void:
 			a.act_t = fa._rng.randf_range(5.0, 11.0)
 		_:
 			end(a)
+
+
+# --- Room to lie --------------------------------------------------------------------------------
+
+static var _long: Dictionary = {}  # model -> metres from its middle to its nose or the end of its tail
+
+
+## How far a stretched out animal reaches from its middle. Its girth keeps standing animals apart, but a
+## seal is three times as long as it is broad: two of them slept inside each other, nose to tail.
+static func reach(fa: Fauna, a: Fauna.Animal) -> float:
+	var model: String = a.wears if a.wears != "" else a.sp
+	var id: String = "rig:" + a.rig.id if a.rig else model
+	if not _long.has(id):
+		var box := AABB()
+		if a.rig:
+			box = a.rig.body()
+		elif FaunaModels.has(model):
+			box = FaunaModels.mesh(model).get_aabb()
+		_long[id] = maxf(absf(box.position.z), absf(box.end.z))
+	return maxf(float(_long[id]) * a.size, fa._girth(a))
+
+
+## Would it lie in another sleeper at p? yaw: how it lies there. INF: it has yet to walk there and may turn
+## any way, and the beds others are on their way to count too. (A seal lies all day long.)
+static func crowded(fa: Fauna, a: Fauna.Animal, p: Vector3, yaw: float = INF) -> bool:
+	var r: float = fa._girth(a)
+	var half: float = reach(fa, a) - r
+	var walks: bool = yaw == INF
+	if walks:
+		r += half
+		half = 0.0
+		yaw = 0.0
+	for o: Fauna.Animal in fa.animals:
+		if o == a or o.kind == "swim" or not (o.act in ["sleep", "to_sleep"] or o.kind == "seal") or not fa._grounded(o):
+			continue
+		var ro: float = fa._girth(o)
+		var long: float = reach(fa, o)
+		if o.act == "to_sleep":
+			if walks and not FaunaSpace.lie_apart(p, yaw, half, r, o.target, 0.0, 0.0, long):
+				return true
+		elif not FaunaSpace.lie_apart(p, yaw, half, r, o.pos, o.yaw, long - ro, ro):
+			return true
+	return false
 
 
 # --- Sleep --------------------------------------------------------------------------------------
@@ -394,7 +437,7 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	way.y = 0.0
 	var d: float = way.length()
 	a.home = g.pos
-	if g.act == "sleep" and a.act == "" and d < gap * 2.5 and not on_road(fa, a.pos):
+	if g.act == "sleep" and a.act == "" and d < gap * 2.5 and not on_road(fa, a.pos) and not crowded(fa, a, a.pos, a.yaw):
 		a.act = "sleep"
 		a.nap_until = g.nap_until
 		return true

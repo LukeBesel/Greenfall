@@ -137,6 +137,17 @@ static func spaced_ok(p: Vector3, r: float, others: Array) -> bool:
 	return true
 
 
+## Is there room between two lying bodies? Each is a strip from nose to tail: half metres either way from its
+## middle p along its heading yaw, and r metres of flank all round.
+static func lie_apart(p: Vector3, yaw: float, half: float, r: float, p2: Vector3, yaw2: float, half2: float, r2: float) -> bool:
+	var a := Vector2(p.x, p.z)
+	var b := Vector2(p2.x, p2.z)
+	var la := Vector2(sin(yaw), cos(yaw)) * half
+	var lb := Vector2(sin(yaw2), cos(yaw2)) * half2
+	var near: PackedVector2Array = Geometry2D.get_closest_points_between_segments(a - la, a + la, b - lb, b + lb)
+	return near[0].distance_to(near[1]) >= r + r2
+
+
 ## Is the world AABB a prop an animal could stand inside (not ground, not a building, not a wire)?
 static func prop_sized(bb: AABB, ground: float = 0.0) -> bool:
 	if bb.size.x > PROP_MAX_SIDE or bb.size.z > PROP_MAX_SIDE:

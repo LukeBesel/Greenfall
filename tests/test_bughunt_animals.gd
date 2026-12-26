@@ -373,3 +373,129 @@ func test_a_bird_whose_perch_is_gone_flies_off() -> void:
 	assert_lt(a.pos.y, 0.2, "it came down to the ground")
 	assert_eq(b.state, Fauna.St.PERCH, "the other one stays on its lamp")
 	assert_true(b.perch)
+
+
+## The ground an animal's body covers as it lies: an oval as long as its mesh, turned its way.
+func _lies_on(a: Fauna.Animal) -> PackedVector2Array:
+	var box: AABB = FaunaModels.mesh(a.sp).get_aabb()
+	var out := PackedVector2Array()
+	for i: int in 24:
+		var w: float = TAU * float(i) / 24.0
+		var p := Vector3(cos(w) * minf(box.size.x * 0.5, FaunaSpace.radius_of(a.sp, a.kind)), 0.0, box.get_center().z + sin(w) * box.size.z * 0.5) * a.size
+		p = a.pos + Basis(Vector3.UP, a.yaw) * p
+		out.append(Vector2(p.x, p.z))
+	return out
+
+
+func _in_each_other(fa: Fauna) -> String:
+	for i: int in fa.animals.size():
+		for k: int in i:
+			var a: Fauna.Animal = fa.animals[i]
+			var b: Fauna.Animal = fa.animals[k]
+			if a.act == "sleep" and b.act == "sleep" and not Geometry2D.intersect_polygons(_lies_on(a), _lies_on(b)).is_empty():
+				return "%s and %s" % [a.key, b.key]
+	return ""
+
+
+## Animals kept apart by their girth only. A seal is 1.4 m long and 0.5 m broad: at night two of them slept
+## inside each other near Drill Camp.
+func test_a_seal_does_not_lie_down_in_another_one() -> void:
+	var fa := _fauna()
+	fa._night = 1.0
+	fa._rng.seed = 5
+	var a := _animal(fa, "seal", Vector3(2, 0, 0), 0)
+	var b := _animal(fa, "seal", Vector3(2, 0, 1.05), 1)  # nose to tail, their middles a girth and a girth apart
+	a.act = "sleep"
+	b.act = "to_sleep"
+	assert_false(Geometry2D.intersect_polygons(_lies_on(a), _lies_on(b)).is_empty(), "there one lies in the other")
+	FaunaLife._arrive(fa, b)
+	assert_ne(b.act, "sleep", "it stays up and looks for another place")
+	b.pos = Vector3(3.1, 0, 0)
+	b.act = "to_sleep"
+	FaunaLife._arrive(fa, b)
+	assert_eq(b.act, "sleep", "side by side there is room")
+	b.act = ""
+	var tight: int = 0
+	var beds: int = 0
+	for i: int in 40:
+		var bed: Vector3 = FaunaLife.bed_spot(fa, b, 3.0)
+		if bed == Vector3.INF or bed == b.pos:
+			continue
+		beds += 1
+		for turn: int in 8:
+			var c := Fauna.Animal.new()
+			c.sp = "seal"
+			c.kind = "seal"
+			c.pos = bed
+			c.yaw = TAU * turn / 8.0
+			tight += 0 if Geometry2D.intersect_polygons(_lies_on(a), _lies_on(c)).is_empty() else 1
+	assert_gt(beds, 15, "it finds beds")
+	assert_eq(tight, 0, "a bed has room whichever way it will lie there")
+
+
+func test_a_group_goes_to_sleep_with_room_between_them_on_every_planet() -> void:
+	for sp: String in ["deer", "rabbit", "gazelle", "hooded_gull", "seal", "reindeer", "ptarmigan", "anvil_hare"]:
+		var fa := _fauna()
+		fa._night = 1.0
+		fa._rng.seed = 11
+		var r: float = FaunaSpace.radius_of(sp, str(FaunaRules.def(sp)["kind"]))
+		for k: int in 4:  # close together, one behind the other
+			var a := _animal(fa, sp, Vector3(2, 0, r * 2.05 * k), k)
+			a.life = {"sleep": "night"}
+			a.act_t = 0.0
+		var asleep: int = 0
+		var bad: String = ""
+		for i: int in 1200:  # two minutes at the most
+			fa.age += 0.1
+			asleep = 0
+			for a: Fauna.Animal in fa.animals:
+				fa._update(a, 0.1)
+				asleep += 1 if a.act == "sleep" else 0
+			if i % 10 == 0 or asleep == 4:
+				bad = _in_each_other(fa)
+			if bad != "" or asleep == 4:
+				break
+		assert_eq(bad, "", sp + ": nobody sleeps in another one")
+		assert_eq(asleep, 4, sp + ": and all of them find a bed")
+
+
+## A fawn lay down wherever it stood when its mother slept, in her head too.
+func test_a_young_one_lies_down_beside_its_mother_not_in_her() -> void:
+	var fa := _fauna()
+	fa._night = 1.0
+	fa._rng.seed = 3
+	var mother := _animal(fa, "deer", Vector3(2, 0, 0), 0)
+	mother.life = {"sleep": "night"}
+	mother.act = "sleep"
+	var kid := _animal(fa, "deer", Vector3(2, 0, -0.8), 1)
+	kid.life = {"sleep": "night"}
+	kid.size = 0.6
+	kid.young = true
+	kid.guide = mother
+	kid.act_t = 0.0
+	fa._update(kid, 0.1)
+	assert_ne(kid.act, "sleep", "not in her head")
+	for i: int in 1200:
+		if kid.act == "sleep":
+			break
+		fa.age += 0.1
+		fa._update(kid, 0.1)
+	assert_eq(kid.act, "sleep")
+	assert_true(Geometry2D.intersect_polygons(_lies_on(mother), _lies_on(kid)).is_empty(), "beside her")
+	assert_lt(kid.pos.distance_to(mother.pos), 5.0, "and near")
+
+
+## An idle animal beside a sleeper pushed it along, into the next one.
+func test_a_sleeper_is_not_pushed_along() -> void:
+	var fa := _fauna()
+	fa._night = 1.0
+	var a := _animal(fa, "deer", Vector3(2, 0, 0), 0)
+	a.life = {"sleep": "night"}
+	a.act = "sleep"
+	var b := _animal(fa, "fox", Vector3(2.4, 0, 0), 1)
+	for i: int in 60:
+		fa.age += 0.1
+		fa._update(a, 0.1)
+		fa._update(b, 0.1)
+	assert_lt(Vector2(a.pos.x - 2.0, a.pos.z).length(), 0.001, "it lies where it lay down")
+	assert_gt(b.pos.x - a.pos.x, FaunaSpace.radius_of("fox", "quad") + FaunaSpace.radius_of("deer", "deer") - 0.05, "the other one steps back")

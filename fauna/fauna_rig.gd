@@ -123,6 +123,15 @@ func _fit(inst: Node3D, height: float) -> void:
 			inst.rotation.y = PI
 
 
+## Its body at rest, round its own middle (metres, at size 1).
+func body() -> AABB:
+	var out := AABB()
+	for i: int in meshes.size():
+		var b: AABB = _rel(meshes[i], self) * meshes[i].mesh.get_aabb()
+		out = b if i == 0 else out.merge(b)
+	return out
+
+
 func _wire(root: Node) -> void:
 	for n: Node in root.find_children("*", "AnimationPlayer", true, false):
 		anim = n as AnimationPlayer
