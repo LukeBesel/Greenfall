@@ -3,40 +3,42 @@ extends GutTest
 ## card shows the HUD's planet %, and a world carries one system map.
 
 const HUB := Vector3(0, 0, 1)
-## Half-widths of the painted art inside the 64 px glyph textures (ui/map_glyphs.gd).
-const LUMI_HALF_PX: float = LumiMark.R
-const SPROUT_LEFT_PX: float = -28.0  # on screen; a badge is 30 texture px from middle to rim
-const SPROUT_RIGHT_PX: float = 30.0
-const PLUME_HALF_PX: float = 30.0
 
 
-func test_glyphs_on_the_start_hub_stand_side_by_side() -> void:
-	for zoom: float in [1.4, 2.6, 3.2, 4.3]:
-		var lay: Dictionary = GlobeView.glyph_layout(HUB, [HUB, Vector3(1, 0, 0)], HUB, zoom)
-		var lumi_c: float = float(lay["lumi_px"])
-		assert_lt(lumi_c + LUMI_HALF_PX, SPROUT_LEFT_PX, "zoom %.1f: Lumi is clear of the sprout" % zoom)
+func test_lumi_keeps_his_place_on_the_start_hub_and_the_rest_gives_way() -> void:
+	for zoom: float in [GlobeView.ZOOM_MIN, 1.4, 1.8]:
+		var lay: Dictionary = GlobeView.glyph_layout(HUB, [Vector3(1, 0, 0), HUB], HUB, zoom)
+		assert_eq(int(lay["under"]), 1, "zoom %.1f: the hub under him draws no icon of its own" % zoom)
 		assert_true(bool(lay["plume_visible"]), "zoom %.1f: the plume shows" % zoom)
-		assert_gt(float(lay["plume_px"]) - PLUME_HALF_PX, SPROUT_RIGHT_PX, "zoom %.1f: the plume is clear of the sprout" % zoom)
+		var px: float = GlobeView.GLYPH_PX * GlobeView.ICON_K
+		assert_gt((float(lay["plume_px"]) - 30.0) * px, 30.0 * px, "zoom %.1f: clear of the middle" % zoom)
 
 
 func test_far_zoom_hides_the_plume_on_a_crowded_hub() -> void:
-	var lay: Dictionary = GlobeView.glyph_layout(HUB, [HUB], HUB, 6.0)
-	assert_false(bool(lay["plume_visible"]), "the least important glyph goes first")
-	assert_lt(float(lay["lumi_px"]), 0.0, "Lumi still stands beside the sprout")
+	for zoom: float in [GlobeView.ZOOM_HOME, 6.0]:
+		assert_false(bool(GlobeView.glyph_layout(HUB, [HUB], HUB, zoom)["plume_visible"]), "zoomed out nothing stands in a row")
 	# A pod with nothing near it stays on the map at any zoom, and nothing is nudged.
 	var alone: Dictionary = GlobeView.glyph_layout(Vector3(1, 0, 0), [Vector3(0, 1, 0)], HUB, 6.0)
 	assert_true(bool(alone["plume_visible"]))
 	assert_eq(float(alone["plume_px"]), 0.0)
-	assert_eq(float(alone["lumi_px"]), 0.0, "Lumi alone stands on his own hex")
+	assert_eq(int(alone["under"]), -1)
 	# No pod at all.
-	assert_false(bool(GlobeView.glyph_layout(HUB, [HUB], Vector3.ZERO, 3.0)["plume_visible"]))
+	assert_false(bool(GlobeView.glyph_layout(HUB, [HUB], Vector3.ZERO, 1.4)["plume_visible"]))
 
 
-func test_lumi_steps_back_onto_his_hex_when_he_leaves_the_hub() -> void:
+func test_the_hub_shows_again_when_lumi_leaves_it() -> void:
 	var away: Vector3 = HUB.rotated(Vector3.UP, 0.6)  # ~1.1 km on Verdance
-	var lay: Dictionary = GlobeView.glyph_layout(away, [HUB], HUB, 3.2)
-	assert_eq(float(lay["lumi_px"]), 0.0)
-	assert_gt(float(lay["plume_px"]), 0.0, "the pod still shares the hub with its sprout")
+	assert_eq(int(GlobeView.glyph_layout(away, [HUB], HUB, 3.2)["under"]), -1)
+
+
+func test_zoomed_out_the_places_are_points() -> void:  # Lucas, 26 Dec: "even when zoomed out are way to big"
+	assert_eq(GlobeView.nearness(GlobeView.ZOOM_HOME), 0.0)
+	assert_eq(GlobeView.nearness(GlobeView.ZOOM_MAX), 0.0)
+	assert_eq(GlobeView.nearness(GlobeView.ZOOM_MIN), 1.0)
+	assert_lte(LumiMark.R_FAR, 7.5, "half of what he saw, or less")
+	assert_lt(LumiMark.R, 15.0)
+	assert_lt(GlobeView.DOT_R, LumiMark.R_FAR, "Lumi stands out among the bases")
+	assert_gte(GlobeView.POINT_AT_PX, 24.0, "a small point is as easy to point at as the icon was")
 
 
 func test_glyphs_keep_their_screen_size_within_limits() -> void:
