@@ -721,9 +721,11 @@ func test_rime_local_find_ends_with_the_visit(site: int = use_parameters([0, 1, 
 	assert_eq(int(d["site"]), site)
 	var e := _place(d, Treasures.new())
 	var want := tr("Optional: %s at %s") % [tr(d["name"]), HubPlan.hub_name("rime", site)]
-	var rows: Dictionary = PlanetFiles.read("rime", "leads.json")["sites"]
-	var row: Dictionary = rows[str(site)]
-	assert_eq(row["find"], d["id"])
+	var row: Dictionary = {}
+	for entry: Dictionary in PlanetFiles.read("rime", "leads.json")["leads"]:
+		if entry.get("find") == d["id"]:
+			row = entry
+	assert_eq(int(row["site"]), site)
 	for id: String in row["steps"]:
 		var card := _rime_card(id)
 		assert_false(card.has("trail"))

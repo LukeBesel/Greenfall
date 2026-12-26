@@ -200,19 +200,32 @@ static func _rime_lead(def: Dictionary, world: Node, frame: HubFrame, sites: Orb
 	if here < 0 or sites == null or sites.purpose == null or sites.purpose.planet != "rime" \
 			or sites.purpose.site != here or sites.purpose.title_node() != null:
 		return ""
+	# The lake has two different visits. Index by step and verify the physical site.
+	if _rime_leads.is_empty():
+		for item: Dictionary in PlanetFiles.read("rime", "leads.json").get("leads", []):
+			for key: String in item["steps"]:
+				_rime_leads[key] = item
+	var row: Dictionary = _rime_leads.get(id, {})
+	if int(row.get("site", -1)) != here:
+		return ""
 	if not HubPlan.is_home("rime", here) and not HubPlan.woken(here):
 		return ""
-	if _rime_leads.is_empty():
-		_rime_leads = PlanetFiles.read("rime", "leads.json").get("sites", {})
-	var row: Dictionary = _rime_leads.get(str(here), {})
-	if id not in row.get("steps", []):
-		return ""
-	var finds := frame.node("Treasures") as Treasures
-	if finds == null or finds.is_queued_for_deletion() or finds.planet != "rime" \
-			or finds.hub_index != here or finds.world != world:
-		return ""
 	var titles: Array[String] = []
-	_finds(finds, titles, row["find"])
+	if row.has("find"):
+		var finds := frame.node("Treasures") as Treasures
+		if finds != null and not finds.is_queued_for_deletion() and finds.planet == "rime" \
+				and finds.hub_index == here and finds.world == world:
+			_finds(finds, titles, row["find"])
+	elif row.has("race"):
+		if sites.sled == null or not sites.sled.mounted:
+			_races(world, "rime", here, false, titles, row["race"])
+	elif row.get("job") == "beds":
+		var jobs := sites.purpose.jobs
+		if is_instance_valid(jobs) and jobs.get("_site") == here and jobs.get("_laying_out") == false:
+			var task: Dictionary = jobs.get("_step")
+			var game := jobs.get("game") as Node3D
+			if task.get("id") == "beds" and _up(game) and _up(game.get("_bench")) and game.call("all_done"):
+				titles.append(str(TranslationServer.translate(task["diary"]["prompt"])))
 	if titles.is_empty():
 		return ""
 	return TranslationServer.translate("Optional: %s at %s") % [titles[0], HubPlan.hub_name("rime", here)]
@@ -339,7 +352,7 @@ static func _up(prop: Variant) -> bool:
 
 ## The course has to exist for this seed, and the board and course must both be ready.
 ## Each of these worlds has one race base. A start there comes after anything nearer.
-static func _races(world: Node, planet: String, here: int, aboard: bool, titles: Array[String]) -> int:
+static func _races(world: Node, planet: String, here: int, aboard: bool, titles: Array[String], foot_id: String = "") -> int:
 	var races := world.get_node_or_null("Races") as Races
 	if races == null or races.planet != planet or races._stands.is_empty():
 		return here
@@ -348,6 +361,8 @@ static func _races(world: Node, planet: String, here: int, aboard: bool, titles:
 	var records: Variant = GameState.flags.get("races")
 	for d: Dictionary in races.defs:
 		var site := int(d["course"]["site"])
+		if foot_id != "" and (site != here or d["id"] != foot_id or d["ride"] != "foot"):
+			continue
 		if (site != here and not titles.is_empty()) or (d["ride"] == "boat") != aboard:
 			continue
 		var stand: Variant = races._stands.get(d["id"])
