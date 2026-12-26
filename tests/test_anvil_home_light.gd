@@ -282,6 +282,97 @@ func test_a_skipped_film_leaves_the_five_rings_alike() -> void:
 	assert_almost_eq(home._ring_k[4], home._ring_k[0], 0.001)
 
 
+# --- The last shot --------------------------------------------------------------------------------
+
+const LightScene := preload("res://planet/planets/anvil/light_scene.gd")
+const FORGE_LAYER := 1 << 19
+
+
+func test_lamp_stays_visible_from_ten_points_at_every_base_level() -> void:
+	var g := _globe()
+	var yard: Transform3D = _pick(g)["xf"]
+	var hub := HubPlan.entry("anvil", HomeLight.SITE)
+	assert_eq(hub["id"], "the_pour")
+	var lens: Vector3 = yard * LightScene.LENS
+	for level: int in range(1, 6):
+		var pad := Node3D.new()
+		add_child(pad)
+		pad.global_transform = g["pad"]
+		var opts := {"hub_index": HomeLight.SITE, "hub": hub}
+		var forge := AnvilSites.build(pad, str(hub["prefab"]), level, float(level - 1) / 4.0, opts)
+		var boxes := LightScene._obstacles(pad, yard)
+		assert_false(boxes.is_empty(), "include the visible forge at level %d" % level)
+		var path := LightScene._pullback(yard, g["terrain"], boxes)
+		assert_eq(path.size(), 2)
+		if path.is_empty():
+			pad.free()
+			return
+		assert_gt(path[0].distance_to(path[1]), 45.0, "room for the full pullback")
+		# Verify against actual triangle collision, independent of the camera's boxes.
+		var body := SitePrefab.collision_for(forge, pad, {}, true)
+		body.collision_layer = FORGE_LAYER
+		await wait_physics_frames(2)
+		var space := pad.get_world_3d().direct_space_state
+		var stove := forge.global_transform * Vector3(-24, 12, -23)
+		var across := forge.global_basis.x * 8.0
+		var control := PhysicsRayQueryParameters3D.create(stove - across, stove + across, FORGE_LAYER)
+		assert_false(space.intersect_ray(control).is_empty(), "a control ray crosses the first stove")
+		for i: int in 10:
+			var k := (1.0 - cos(PI * i / 9.0)) * 0.5  # the camera's sine easing
+			var here := path[0].lerp(path[1], k)
+			var aim := LightScene._aim(path[0]).lerp(LightScene._aim(path[1]), k)
+			var ray := PhysicsRayQueryParameters3D.create(yard * here, lens, FORGE_LAYER)
+			assert_true(space.intersect_ray(ray).is_empty(), "level %d, frame %d" % [level, i])
+			assert_lt((aim - here).angle_to(LightScene.LENS - here), deg_to_rad(8.0))
+		pad.free()
+
+
+func test_a_visible_pipe_with_no_collision_turns_the_whole_move() -> void:
+	var g := _globe()
+	var yard: Transform3D = _pick(g)["xf"]
+	var open := LightScene._pullback(yard, g["terrain"], [])
+	assert_eq(open.size(), 2)
+	if open.is_empty():
+		return
+	var root := Node3D.new()
+	add_child_autofree(root)
+	root.global_transform = yard
+	var pipe := MeshInstance3D.new()
+	var shape := BoxMesh.new()
+	shape.size = Vector3(3, 30, 3)
+	pipe.mesh = shape
+	root.add_child(pipe)
+	pipe.position = LightScene.LENS.lerp(open[0], 0.6)
+	var boxes := LightScene._obstacles(root, yard)
+	assert_false(LightScene._clear(yard, g["terrain"], boxes, open[0], open[1]))
+	var plan := LightScene._pullback(yard, g["terrain"], boxes)
+	assert_eq(plan.size(), 2)
+	if not plan.is_empty():
+		assert_true(LightScene._clear(yard, g["terrain"], boxes, plan[0], plan[1]))
+		assert_ne(plan[0], open[0])
+	pipe.hide()
+	assert_true(LightScene._obstacles(root, yard).is_empty())
+
+
+func test_darker_film_sky_leaves_the_clock_alone() -> void:
+	var sky: SkyDirector = autofree(SkyDirector.new())
+	var shot: LightScene = autofree(LightScene.new())
+	var up := Vector3.BACK
+	sky.spin = sky.phase_for(float(cfg["film"]["dusk"]), up)
+	var before := sky.spin
+	sky.frozen = true
+	sky.night_dark = 0.32
+	sky.film_sun = LightScene._dusk_offset(sky, up)
+	var sun := SkyDirector.sphere_sun_dir(before + sky.film_sun)
+	assert_lt(sun.dot(up), -0.24)
+	assert_lt(sky.companion_dir(sun).dot(up), -0.24)
+	shot._restore_sky(sky, false, 0.0, 0.15)
+	assert_false(sky.frozen)
+	assert_eq(sky.film_sun, 0.0)
+	assert_eq(sky.night_dark, 0.15)
+	assert_eq(sky.spin, before)
+
+
 # --- Numbers and words ----------------------------------------------------------------------------------
 
 func test_the_steps_count_what_the_yard_counts() -> void:
