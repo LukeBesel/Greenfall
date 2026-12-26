@@ -63,6 +63,8 @@ var _sow_dt := 0.0
 ## Positions in the original planting order. A resting cell keeps its turn
 ## in the clock, random sequence and any in-flight save, without a visit.
 var _order: Array = []
+var _indexed_levels: Dictionary = {}
+var _indexed_count := 0
 var _turn_of: Dictionary = {}
 var _awake := PackedInt32Array()
 var _full: Dictionary = {}  # true rests, false needs one new neighbourhood rate
@@ -353,11 +355,16 @@ func soil_count(hid: int) -> int:
 ## A sparse level tracker appends each newly cleaned cell once. A saved
 ## remainder or a replacement tracker can have a different order.
 func _index_turns(ids: Array, levels: Dictionary) -> void:
-	if is_same(ids, _order) or ids == _order:
+	# A saved remainder can outlive its tracker. In that case even a cell
+	# that was asleep needs a membership check before we spend its roll.
+	var rebuilt := not is_same(levels, _indexed_levels) or levels.size() < _indexed_count
+	_indexed_levels = levels
+	_indexed_count = levels.size()
+	if not rebuilt and (is_same(ids, _order) or ids == _order):
 		_order = ids
 		return
 	var first := _order.size()
-	if first > ids.size() or ids.slice(0, first) != _order:
+	if rebuilt or first > ids.size() or ids.slice(0, first) != _order:
 		first = 0
 		_turn_of.clear()
 		_awake.clear()
@@ -428,15 +435,19 @@ func _wake_rate(h: int) -> void:
 func _changed_ground(field: SphereField, old: PackedByteArray, now: PackedByteArray) -> void:
 	if old.size() != now.size():
 		return
-	for a: int in range(0, now.size(), 512):
-		var b := mini(a + 512, now.size())
-		if old.slice(a, b) == now.slice(a, b):
+	for first: int in range(0, now.size(), 16384):
+		var stop := mini(first + 16384, now.size())
+		if old.slice(first, stop) == now.slice(first, stop):
 			continue
-		for h: int in range(a, b):
-			if old[h] != now[h]:
-				_wake_rate(h)
-				for n: int in field.grid.neighbors(h):
-					_wake_rate(n)
+		for a: int in range(first, stop, 512):
+			var b := mini(a + 512, stop)
+			if old.slice(a, b) == now.slice(a, b):
+				continue
+			for h: int in range(a, b):
+				if old[h] != now[h]:
+					_wake_rate(h)
+					for n: int in field.grid.neighbors(h):
+						_wake_rate(n)
 
 
 func _changes(field: SphereField) -> void:

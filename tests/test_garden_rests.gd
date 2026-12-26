@@ -325,6 +325,25 @@ func test_an_already_paid_zero_level_hex_still_gets_its_first_turn() -> void:
 	assert_eq(w.garden.planted_slots().size(), 1)
 
 
+func test_a_removed_resting_cell_spends_no_roll_in_a_saved_remainder() -> void:
+	var w := _yard(3)
+	var g := w.garden
+	for h: int in 3:
+		_fill(g, h)
+	var ids := [0, 1, 2]
+	g._sow_range(ids, 0, 1, 2.0, w.hex_levels)
+	# Simulate the old tracker being replaced after the first position.
+	# Only cell two survives in the unspent part of the saved order.
+	w.hex_levels.levels = {0: 1, 2: 1, 3: 1}
+	seed(6024)
+	randf()
+	var next := randi()
+	seed(6024)
+	g._sow_range(ids, 1, 3, 2.0, w.hex_levels)
+	assert_eq(randi(), next)
+	assert_true(g.visited.is_empty())
+
+
 func test_an_unfinished_pass_keeps_its_exact_place_in_both_saves() -> void:
 	var g := _yard(320).garden
 	for h: int in range(0, 320, 2):
