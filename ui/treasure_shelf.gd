@@ -65,10 +65,8 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	var items: Array = Treasures.list(pid)
 	var others: Array = Treasures.others(pid)
 	if selected == "" or Treasures.planet_of(selected) != pid:
-		selected = ""
-		for d: Dictionary in items + others:  # start on the newest find, else the first card
-			if Treasures.is_found(str(d["id"])):
-				selected = str(d["id"])
+		var kept := _kept_here(pid)
+		selected = str(kept.back()) if not kept.is_empty() else ""
 		if selected == "" and not items.is_empty():
 			selected = str(items[0]["id"])
 	# Left: the shelf.
@@ -87,7 +85,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 		lv.add_child(row)
 		for t_pid: String in tabs:
 			var pb := Button.new()
-			pb.text = "%s  %d/%d" % [Tunes.planet_name(t_pid), Treasures.found_on(t_pid) + Treasures.others_tally(t_pid).x, Treasures.all(t_pid).size()]
+			pb.text = "%s  %d/%d" % [Tunes.planet_name(t_pid), _kept_here(t_pid).size(), Treasures.all(t_pid).size()]
 			pb.custom_minimum_size = Vector2(0, 30)
 			pb.add_theme_font_size_override("font_size", 14)
 			Inst.tab(pb, t_pid == pid)
@@ -202,11 +200,18 @@ static func _shown_planet() -> String:
 	return "verdance" if "verdance" in ps or ps.is_empty() else ps[0]
 
 
+## The tab, its count and its opening card all include the crew row.
+## Preserve pickup order, independent of which row each find belongs to.
+static func _kept_here(pid: String) -> Array:
+	var ids := Treasures.all(pid).map(func(d: Dictionary) -> String: return str(d["id"]))
+	return Treasures.found_ids().filter(func(id: String) -> bool: return id in ids)
+
+
 ## The worlds the shelf can show: where Lumi is, and every world with a find on it (game order).
 static func shelf_planets(here: String) -> Array[String]:
 	var out: Array[String] = []
 	for p: String in Treasures.planets():
-		if p == here or Treasures.found_on(p) + Treasures.others_tally(p).x > 0:
+		if p == here or not _kept_here(p).is_empty():
 			out.append(p)
 	if out.is_empty():
 		out.append(here)
