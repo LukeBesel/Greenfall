@@ -376,6 +376,7 @@ func _additive(c: Color) -> StandardMaterial3D:
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.disable_fog = true  # added light: thick air would light its whole shape
 	m.albedo_color = c
 	return m
 
@@ -938,18 +939,7 @@ static func _load_wparts() -> void:
 	_visor_mat = Mats.glass(Color(0.015, 0.02, 0.028, 1.0), 0.07)
 	_visor_mat.clearcoat_enabled = true
 	_visor_mat.clearcoat = 0.8
-	var g := Gradient.new()
-	g.set_color(0, Color(1, 1, 1, 1))
-	g.set_color(1, Color(0, 0, 0, 1))
-	g.add_point(0.3, Color(0.55, 0.55, 0.55, 1))
-	g.add_point(0.6, Color(0.16, 0.16, 0.16, 1))
-	_glow_tex = GradientTexture2D.new()
-	_glow_tex.gradient = g
-	_glow_tex.fill = GradientTexture2D.FILL_RADIAL
-	_glow_tex.fill_from = Vector2(0.5, 0.5)
-	_glow_tex.fill_to = Vector2(1.0, 0.5)
-	_glow_tex.width = 64
-	_glow_tex.height = 64
+	_glow_tex = pool_texture([[0.0, 1.0], [0.3, 0.55], [0.6, 0.16], [1.0, 0.0]])
 
 
 ## Triangles and draws of a worker body near and far (tests and the art report).
@@ -968,6 +958,34 @@ static func worker_cost(base_type: String, p_look: String) -> Dictionary:
 
 
 static var _shade_tx: GradientTexture2D
+## The picture of a light lying on the ground: white, and see-through towards the rim. `stops` are [place from
+## the middle to the edge, how bright the eye sees it]. It must fade by its alpha. Drawn as white fading to
+## black, its square was solid all the same: thick air lit it (Rime, 23 Dec 2026) and a picture with a clear
+## background showed it as a black square behind the robot. tests/test_robot_cards.gd, tools/bot_square.gd.
+static func pool_texture(stops: Array) -> GradientTexture2D:
+	var g := Gradient.new()
+	var at := PackedFloat32Array()
+	var cols := PackedColorArray()
+	for k: int in 17:
+		var x := k / 16.0
+		var i := 0
+		while i < stops.size() - 2 and x > float(stops[i + 1][0]):
+			i += 1
+		var v := remap(x, stops[i][0], stops[i + 1][0], stops[i][1], stops[i + 1][1])
+		at.append(x)
+		cols.append(Color(1, 1, 1, Color(v, v, v).srgb_to_linear().r))  # alpha is no colour: not decoded
+	g.offsets = at
+	g.colors = cols
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(0.5, 0.5)
+	t.fill_to = Vector2(1.0, 0.5)
+	t.width = 64
+	t.height = 64
+	return t
+
+
 static func _shade_tex() -> GradientTexture2D:
 	if _shade_tx == null:
 		var g := Gradient.new()
