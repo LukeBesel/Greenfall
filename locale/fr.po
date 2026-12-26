@@ -6307,31 +6307,31 @@ msgstr "Les graines ont besoin de terre, pas de route ni d'aire d'atterrissage. 
 msgid "Seeds need soil, not road or the pad."
 msgstr "Les graines ont besoin de terre, pas de route ni d'aire d'atterrissage."
 
-#: player/patch.gd:1446
+#: player/patch.gd:1449
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Ton coffre est vide. Ramasse d'abord des déchets."
 
-#: player/patch.gd:1509 ui/objective_card.gd:874
+#: player/patch.gd:1512 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "BALLE PARFAITE  %s"
 
-#: player/patch.gd:1511
+#: player/patch.gd:1514
 msgid "OVERSTUFFED  %s"
 msgstr "TROP PLEINE  %s"
 
-#: player/patch.gd:1513
+#: player/patch.gd:1516
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1517 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1520 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SÉRIE"
 
-#: player/patch.gd:1518 ui/lens_overlay.gd:72
+#: player/patch.gd:1521 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLE PRÊTE"
 
-#: player/patch.gd:1757
+#: player/patch.gd:1760
 msgid "Found: %s"
 msgstr "Trouvé : %s"
 
