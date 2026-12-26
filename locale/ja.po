@@ -965,59 +965,59 @@ msgstr "ロボットがヘックスを1つきれいにしたよ。"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "清掃完了！ロボット指令で次の場所を選ぶか、そのままクルーに任せよう。"
 
-#: planet/planets/anvil/ball_run.gd:537
+#: planet/planets/anvil/ball_run.gd:566
 msgid "A ball run. The children of the furnace crews built it from scrap, and the foreman wrote it down as a machine."
 msgstr "ボールコースだよ。炉で働く人たちの子どもが、がらくたで作ったんだ。監督は帳面に「機械」と書いた。"
 
-#: planet/planets/anvil/ball_run.gd:568
+#: planet/planets/anvil/ball_run.gd:597
 msgid "pick up the steel ball"
 msgstr "鉄の玉を拾う"
 
-#: planet/planets/anvil/ball_run.gd:568
+#: planet/planets/anvil/ball_run.gd:597
 msgid "Something round and heavy lies under this trash"
 msgstr "このごみの下に、丸くて重いものがある"
 
-#: planet/planets/anvil/ball_run.gd:615
+#: planet/planets/anvil/ball_run.gd:644
 msgid "put the ball under the magnet"
 msgstr "玉を磁石の下に置く"
 
-#: planet/planets/anvil/ball_run.gd:617
+#: planet/planets/anvil/ball_run.gd:646
 msgid "The magnet has no ball. Its arrow points to a small flag."
 msgstr "磁石に玉がない。矢印は小さな旗を指している。"
 
-#: planet/planets/anvil/ball_run.gd:618
+#: planet/planets/anvil/ball_run.gd:647
 msgid "send the ball up"
 msgstr "玉を上げる"
 
-#: planet/planets/anvil/ball_run.gd:618
+#: planet/planets/anvil/ball_run.gd:647
 msgid "The ball is on its way"
 msgstr "玉が転がっている"
 
-#: planet/planets/anvil/ball_run.gd:628
+#: planet/planets/anvil/ball_run.gd:657
 msgid "Eight plates, eight notes. They tried to make the ball ring every one of them on a single trip."
 msgstr "鉄板が八枚で、音も八つ。一回の旅でぜんぶ鳴らそうと、みんなでがんばっていたんだ。"
 
-#: planet/planets/anvil/ball_run.gd:655
+#: planet/planets/anvil/ball_run.gd:684
 msgid "The ball is on this chute. Let it pass."
 msgstr "玉がこのレールの上にいる。通してあげよう。"
 
-#: planet/planets/anvil/ball_run.gd:655
+#: planet/planets/anvil/ball_run.gd:684
 msgid "turn the chute"
 msgstr "レールを回す"
 
-#: planet/planets/anvil/ball_run.gd:699
+#: planet/planets/anvil/ball_run.gd:728
 msgid "It finds its own way home, it always did. Turn a chute and send it up again."
 msgstr "玉はひとりで帰ってくるよ、昔からそう。レールを回して、もう一度上げてみて。"
 
-#: planet/planets/anvil/ball_run.gd:717
+#: planet/planets/anvil/ball_run.gd:746
 msgid "A short cut. The children allowed those on Sundays. Some plates are still waiting for their note."
 msgstr "近道だね。日曜日だけは、いいことになっていたんだ。まだ鳴るのを待っている鉄板があるよ。"
 
-#: planet/planets/anvil/ball_run.gd:726
+#: planet/planets/anvil/ball_run.gd:755
 msgid "All eight notes. The ball run plays its tune again."
 msgstr "八つの音がそろった。ボールコースがまた曲を鳴らしている。"
 
-#: planet/planets/anvil/ball_run.gd:747
+#: planet/planets/anvil/ball_run.gd:776
 msgid "It makes nothing at all, Lumi. I have been watching it for some time now."
 msgstr "これ、何も作らない機械なんだよ、Lumi。さっきからずっと見ているんだ。"
 

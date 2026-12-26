@@ -962,59 +962,59 @@ msgstr "[Ýôûŕ ŕôbôţ çļéàñéð à ĥéx. ~~~~~~]"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "[Àŕéà çļéàñ! Màŕķ à ñéŵ šþôţ îñ Ŕôbôţ Çômmàñð ôŕ ļéţ ýôûŕ çŕéŵ ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:537
+#: planet/planets/anvil/ball_run.gd:566
 msgid "A ball run. The children of the furnace crews built it from scrap, and the foreman wrote it down as a machine."
 msgstr "[À bàļļ ŕûñ. Ţĥé çĥîļðŕéñ ôƒ ţĥé ƒûŕñàçé çŕéŵš bûîļţ îţ ƒŕôm šçŕàþ, àñð ţĥé ƒôŕémàñ ŵŕôţé îţ ðôŵñ àš à màçĥîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:568
+#: planet/planets/anvil/ball_run.gd:597
 msgid "pick up the steel ball"
 msgstr "[þîçķ ûþ ţĥé šţééļ bàļļ ~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:568
+#: planet/planets/anvil/ball_run.gd:597
 msgid "Something round and heavy lies under this trash"
 msgstr "[Šôméţĥîñĝ ŕôûñð àñð ĥéàvý ļîéš ûñðéŕ ţĥîš ţŕàšĥ ~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:615
+#: planet/planets/anvil/ball_run.gd:644
 msgid "put the ball under the magnet"
 msgstr "[þûţ ţĥé bàļļ ûñðéŕ ţĥé màĝñéţ ~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:617
+#: planet/planets/anvil/ball_run.gd:646
 msgid "The magnet has no ball. Its arrow points to a small flag."
 msgstr "[Ţĥé màĝñéţ ĥàš ñô bàļļ. Îţš àŕŕôŵ þôîñţš ţô à šmàļļ ƒļàĝ. ~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:618
+#: planet/planets/anvil/ball_run.gd:647
 msgid "send the ball up"
 msgstr "[šéñð ţĥé bàļļ ûþ ~~~]"
 
-#: planet/planets/anvil/ball_run.gd:618
+#: planet/planets/anvil/ball_run.gd:647
 msgid "The ball is on its way"
 msgstr "[Ţĥé bàļļ îš ôñ îţš ŵàý ~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:628
+#: planet/planets/anvil/ball_run.gd:657
 msgid "Eight plates, eight notes. They tried to make the ball ring every one of them on a single trip."
 msgstr "[Éîĝĥţ þļàţéš, éîĝĥţ ñôţéš. Ţĥéý ţŕîéð ţô màķé ţĥé bàļļ ŕîñĝ évéŕý ôñé ôƒ ţĥém ôñ à šîñĝļé ţŕîþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:655
+#: planet/planets/anvil/ball_run.gd:684
 msgid "The ball is on this chute. Let it pass."
 msgstr "[Ţĥé bàļļ îš ôñ ţĥîš çĥûţé. Ļéţ îţ þàšš. ~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:655
+#: planet/planets/anvil/ball_run.gd:684
 msgid "turn the chute"
 msgstr "[ţûŕñ ţĥé çĥûţé ~~]"
 
-#: planet/planets/anvil/ball_run.gd:699
+#: planet/planets/anvil/ball_run.gd:728
 msgid "It finds its own way home, it always did. Turn a chute and send it up again."
 msgstr "[Îţ ƒîñðš îţš ôŵñ ŵàý ĥômé, îţ àļŵàýš ðîð. Ţûŕñ à çĥûţé àñð šéñð îţ ûþ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:717
+#: planet/planets/anvil/ball_run.gd:746
 msgid "A short cut. The children allowed those on Sundays. Some plates are still waiting for their note."
 msgstr "[À šĥôŕţ çûţ. Ţĥé çĥîļðŕéñ àļļôŵéð ţĥôšé ôñ Šûñðàýš. Šômé þļàţéš àŕé šţîļļ ŵàîţîñĝ ƒôŕ ţĥéîŕ ñôţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:726
+#: planet/planets/anvil/ball_run.gd:755
 msgid "All eight notes. The ball run plays its tune again."
 msgstr "[Àļļ éîĝĥţ ñôţéš. Ţĥé bàļļ ŕûñ þļàýš îţš ţûñé àĝàîñ. ~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:747
+#: planet/planets/anvil/ball_run.gd:776
 msgid "It makes nothing at all, Lumi. I have been watching it for some time now."
 msgstr "[Îţ màķéš ñôţĥîñĝ àţ àļļ, Ļûmî. Î ĥàvé bééñ ŵàţçĥîñĝ îţ ƒôŕ šômé ţîmé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
