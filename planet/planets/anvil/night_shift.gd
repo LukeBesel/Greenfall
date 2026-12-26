@@ -113,6 +113,13 @@ class Walker:
 	var world_space: bool = true
 	var enabled: bool = true
 	var wish := Vector3.ZERO
+	## The pacing bot thinks in its own update(): without it nobody steered him any more, and he walked
+	## straight on round the planet.
+	var mind: InputSource
+
+	func update(delta: float) -> void:
+		if mind != null:
+			mind.update(delta)
 
 	func get_world_move(_cam_yaw: float) -> Vector3:
 		return wish
@@ -1821,6 +1828,7 @@ func _walk_to(to: Vector2, delta: float) -> bool:
 	if _bot == null:
 		_bot = Walker.new()
 		_own_input = _lumi.input
+		_bot.mind = null if _own_input is PlayerInput else _own_input
 		_lumi.input = _bot
 		_bot_still = 0.0
 		_bot_near = INF
