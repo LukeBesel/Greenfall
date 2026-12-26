@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 16:17 UTC
+26 December 2026 · 16:19 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -203,5 +203,6 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | X10 · treasure-tab-count | `team/astra-treasure-tab-count` · [54aa79433](https://github.com/LukeBesel/Greenfall/commit/54aa79433afb7d442b2335927f596cd1444b38bc) | CODE READY | [#646](https://github.com/LukeBesel/Greenfall/pull/646) | Two readers. Checked 5,376 independent saved-order and count combinations, 36 and 40 entries. GUT added for the real tab and initial selection. | Godot import, GUT, live shelf and controller, reload, return flight, High and Low still outstanding. | Independent of the six return additions. Both catalogue sizes handled. |
 | G213 · anvil-leads | `team/astra-anvil-leads` | claimed | — | None, starting at `109226e00` | As in rime-leads-early: covered, kept, asleep, after a load, the flight unchanged | None |
 | G214 · ochre-tidewell-leads | `team/astra-ochre-tidewell-leads` | claimed | — | None, starting at `109226e00` | As above; yard games are not in the later list yet, see Beetle Bop | None |
+| G216 · place-names-grammar | `team/astra-place-names-grammar` | claimed | — | None, starting at `109226e00` | A list of every sentence with a base name, with three real names put in per language | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
