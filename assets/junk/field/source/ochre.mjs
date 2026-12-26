@@ -145,10 +145,61 @@ function tricone(m) {
   });
 }
 
+function pitHelmet(m) {
+  // A reinforced hard hat, wide shade brim with an asymmetric peak.
+  // A dead inspection lamp clips onto the elastic with the cable still attached.
+  const n=m.choose(6,8,12,14);
+  const sections=m.mid?[[1,124,153,21],[8,129,158,21],[14,115,134,0],[52,110,131,-6],
+    [97,97,108,-13],[133,61,71,-18],[144,29,40,-20]]:
+    [[0,129,161,21],[12,125,150,17],[23,109,125,0],[103,87,98,-16],[144,41,50,-20]];
+  const rows=sections.map(([h,w,d,z])=>ring(n,(x,s)=>[w*x,h,z+d*s]));
+  m.loft(rows,m.mid?[paint,yellow,sun,yellow,sun,paint]:[paint,yellow,sun,yellow],sun,.38,true);
+  if(m.far) {
+    m.box([0,59,121],[64,54,65],iron);
+    m.box([0,59,151],[41,41,21],white);
+    return;
+  }
+  m.loft([[29,117,135],[61,114,133]].map(([y,x,z])=>ring(n,(a,b)=>[a*x,y,b*z-5])),tire,tire,.12,true);
+  m.box([0,58,122],[65,66,39],iron,m.mid?7:0,[-9,0,0]);
+  m.at([0,61,134],[-9,0,0],()=>{
+    m.turn([0,0,0],m.mid?[[0,34],[14,40],[28,37],[28,29],[23,25]]:[[0,33],[25,31]],
+      m.choose(5,6,9,12),m.mid?[track,steel,tin,iron]:steel,front,"gced8c9");
+    if(m.near) {
+      m.drum([0,0,23],18,4,9,"ga3bcb7",front);
+      m.box([0,37,13],[36,11,15],red);
+    }
+  });
+  if(m.low) {
+    for(const s of pair)
+      m.tube([[s*31,80,-114],[s*31,143,-54],[s*31,142,25],[s*31,85,89]],9,3,sun);
+    return;
+  }
+  // Stiffening flutes follow the curvature of the moulding.
+  m.tube([[0,77,-121],[0,114,-105],[0,143,-64],[0,150,-20],[0,143,27],
+    [0,120,62],[0,85,105]],11,5,sun);
+  for(const s of pair) {
+    m.box([s*111,45,2],[17,26,62],faded,0,[0,0,-s*4]);
+    m.stamp([s*121,45,2],44,16,ink.caution,white,[0,s*90,-s*4]);
+    if(m.near) {
+      m.tube([[s*54,93,-102],[s*47,129,-63],[s*43,141,-19],
+        [s*44,132,28],[s*57,89,81]],7,4,yellow);
+      m.box([s*43,49,114],[18,29,20],teal,0,[0,21*s,0]);
+    }
+  }
+  m.box([0,48,-136],[75,63,37],teal);
+  m.tube([[-29,64,127],[-81,56,103],[-113,32,52],[-121,24,-24],
+    [-110,40,-81],[-77,51,-123],[-18,41,-146]],6,4,track);
+  if(m.near) {
+    m.box([0,49,-154],[49,39,9],iron);
+    m.stamp([0,49,-160],42,33,ink.tag,kraft,[0,180,0]);
+  }
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
   ochre_haul_reel: haulReel,
-  ochre_tricone: tricone
+  ochre_tricone: tricone,
+  ochre_pit_helmet: pitHelmet
 };
 
 const pack = models(parts);
