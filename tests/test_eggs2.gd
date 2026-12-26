@@ -316,7 +316,9 @@ func test_tv_broadcast_plays_through_and_can_close() -> void:
 	var done: Array = [false]
 	b.finished.connect(func() -> void: done[0] = true)
 	for k: int in 3:
-		b._process(TvBroadcast.FRAME_S)
+		var line := tr(TvBroadcast.caption(k))
+		b._process(maxf(TvBroadcast.FRAME_S, Subtitles.total_time(line, Subtitles.hold_now())))
+		assert_eq(b.frame, k + 1)
 	assert_eq(b.frame, 3)
 	b.picture.queue_redraw()
 	await wait_process_frames(2)
