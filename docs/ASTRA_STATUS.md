@@ -159,7 +159,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G151 · twice-connected | `team/astra-twice-connected` | claimed | — | None, starting at `14b4dc060` | Test per repair: open and close three times, count the calls | None |
 | G158 · away-words | `team/astra-away-words` | claimed | — | None, starting at `0ee331418` | Test: one hour, a day, a month; an empty crew; a planet never visited | None |
 | G146 · event-end-reason | `team/astra-event-end-reason` | claimed | — | None, starting at `0ee331418` | Test: each ending, by success and by time | None |
-| G156 · option-words | `team/astra-option-words` | claimed | — | None, starting at `d73ef273f` | Longest line fits in German | None |
+| G156 · option-words | `team/astra-option-words` · [9d3a0c2b4](https://github.com/LukeBesel/Greenfall/commit/9d3a0c2b49474db1e85095b1ac8edfc6b0d84816) | CODE READY | [#609](https://github.com/LukeBesel/Greenfall/pull/609) | Two readers. Checked 62 option rows and six wrappers, 51 × six translations, static test references, font coverage and 212 text samples per language. Longest German regular hint 408/454 pixels by font advances. | Extraction, check.py, import, settings tests, actual text shaping and dynamic hardware names, High/Low captures, quit/load and travel pending. | None |
 | G162 · film-words | `team/astra-film-words` | claimed | — | None, starting at `d73ef273f` | A table: line, seconds, characters per second in seven languages | None |
 | G163 · help-calls | `team/astra-help-calls` | claimed | — | None, starting at `d73ef273f` | By state: sign, words, way out | None |
 | G165 · test-names | `team/astra-test-names` | claimed | — | None, starting at `d73ef273f` | Say for each how you made it fail by reading | None |
