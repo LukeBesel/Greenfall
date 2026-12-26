@@ -709,5 +709,9 @@ func test_the_game_reads_this_card_once_it_is_applied() -> void:
 	assert_eq(Chapters.label(0, PLANET), "Chapter 1 · The frozen camp")
 	var k: int = Homeward.planet_index(PLANET)
 	StoryArc._cfg = {}
-	assert_eq(StoryArc.arrive_lines(k).size(), (_json("story.json")["arrive"] as Array).size())
+	var opening := StoryArc._lines(k, "arrive")
+	assert_eq(opening.size(), (_json("story.json")["arrive"] as Array).size())
+	var welcome := StoryArc.arrive_lines(k)
+	assert_eq(welcome.slice(0, opening.size()), opening)
+	assert_eq(welcome.size(), opening.size() + 1, "WREN adds the local bale rate after the original welcome")
 	assert_eq(StoryArc._lines(k, "leave").size(), (_json("story.json")["leave"] as Array).size())
