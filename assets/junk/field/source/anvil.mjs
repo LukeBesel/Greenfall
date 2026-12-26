@@ -384,6 +384,59 @@ function flatTongs(m) {
   }
 }
 
+function feedBelt(m) {
+  // Vulcanised belt peeled off the feeder. A canvas ply shows on both
+  // edges. The wire ends curl out of the failed splice above the tail.
+  const n=m.choose(4,6,8,10);
+  function strip(z,width,depth,key) {
+    const row=(x,y,u,v)=>[[x+depth*u,y+depth*v,z-width],[x+depth*u,y+depth*v,z+width],
+                         [x-depth*u,y-depth*v,z+width],[x-depth*u,y-depth*v,z-width]];
+    const bend=each(n+1,i=>{
+      const a=Math.PI*i/n,s=Math.sin(a),c=Math.cos(a);
+      return row(-120-111*s,129+111*c,-s,c);
+    });
+    m.loft([row(depth===6?97:93,168,.48,.87),row(0,218,.35,.94),...bend,
+      row(121,18,0,-1),row(depth===6?289:293,18,0,-1)],key);
+  }
+  strip(0,173,18,belt);
+  if(m.far)return;
+  function cleat(x,y,a) {
+    m.at([x,y,0],[0,0,a],()=>{
+      if(m.low)m.box([0,24,0],[34,28,317],rubber);
+      else for (const s of pair)
+        m.box([0,26,s*85],[28,27,163],rubber,0,[0,-s*18,0]);
+    });
+  }
+  cleat(49,192,-28);
+  cleat(-39,225,-10);
+  cleat(-129,239,3);
+  cleat(-207,196,53);
+  cleat(-231,125,92);
+  m.box([95,166,0],[36,56,351],amber,0,[0,0,-28]);
+  m.box([286,33,-65],[42,43,186],burn);
+  m.box([307,24,72],[105,32,113],stain,0,[0,8,2]);
+  if(m.low){
+    m.beam([97,167,-63],[207,99,-87],18,21,copper);
+    m.beam([94,166,69],[168,111,77],22,19,steel);
+    return;
+  }
+  strip(0,176,6,braid);
+  for (let i=0;i<4;i++){
+    const z=i*86-122;
+    m.box([108,164,z],[57,51,36],steel,0,[0,0,-28]);
+    m.drum([292,54,z*.52-57],14,30,6,steel,[],cut);
+  }
+  if(!m.near)return;
+  for(const s of pair){
+    m.tube([[115,154,46*s],[177,123,54*s],[202,91,72*s],
+      [228,82,77*s],[267,88,67*s]],9,4,s<0?copper:braid);
+    m.tube([[118,158,129*s],[152,139,144*s],[198,125,176*s]],7,4,steel);
+    m.box([139,49,s*71],[25,31,122],rubber,0,[0,-s*18,0]);
+  }
+  m.box([-183,248,13],[31,15,98],amber,0,[0,0,31]);
+  m.stamp([-187,255,13],23,79,ink.caution,lemon,[-90,0,31]);
+}
+
 const parts={
   anvil_crucible: crucible,
   anvil_flask: castingFlask,
@@ -391,7 +444,8 @@ const parts={
   anvil_slag_cake: slagCake,
   anvil_gear_blank: gearBlank,
   anvil_bent_rail: bentRail,
-  anvil_flat_tongs: flatTongs
+  anvil_flat_tongs: flatTongs,
+  anvil_feed_belt: feedBelt
 };
 
 const pack = models(parts);

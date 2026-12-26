@@ -36,5 +36,11 @@
       "field_model": "anvil_bent_rail",
       "field_lie": 0
     }
+  ],
+  "old_tyre": [
+    {
+      "field_model": "anvil_feed_belt",
+      "field_lie": 0
+    }
   ]
 }
