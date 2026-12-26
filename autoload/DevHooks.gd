@@ -139,6 +139,8 @@ func _ready() -> void:
 		add_child(load("res://tools/quality_switch_probe.gd").new())
 	if has("pause-audio-probe"):  # [v8pause] what still sounds in the pause menu (tools/pause_audio_probe.gd)
 		add_child(load("res://tools/pause_audio_probe.gd").new())
+	if has("parts-log"):
+		add_child(DevHooks.tool("parts_log").new())
 	if has("pad-audit"):  # [deck] controller-only screen audit (tools/pad_audit.gd)
 		add_child(DevHooks.tool("pad_audit").new())
 	if has("no-hud"):  # [steam] store/trailer shots without HUD, toasts and subtitles
