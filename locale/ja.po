@@ -53,9 +53,9 @@ msgstr "Ochreに着陸する"
 msgid "Needs %s Lv %d"
 msgstr "%s Lv %dが必要"
 
-#: autoload/Economy.gd:315
-msgid "Needs level %d"
-msgstr "レベル%dが必要"
+#: autoload/Economy.gd:315 systems/lumi_style.gd:437
+msgid "Reach Lumi Level %d"
+msgstr "Lumiレベル%dに到達"
 
 #: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
@@ -10103,7 +10103,7 @@ msgstr "依頼%d件で解放"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr "ロック中"
 
@@ -10657,10 +10657,6 @@ msgstr "Cradleモード解放。ポーズ > アークブリッジで、新しい
 #: systems/lumi_level.gd:268
 msgid "Level %d! The workbench can take these further: %s"
 msgstr "レベル%d！作業台でさらに強化できるよ：%s"
-
-#: systems/lumi_style.gd:437
-msgid "Reach Lumi Level %d"
-msgstr "Lumiレベル%dに到達"
 
 #: systems/lumi_style.gd:440
 msgid "Achievement: %s"
@@ -15166,7 +15162,7 @@ msgstr "{photo_panel}  パネルを出す"
 msgid "{pad:photo_take}  [p]take photo[/p]"
 msgstr "{pad:photo_take}  [p]撮る[/p]"
 
-#: ui/pinned_goal.gd:156
+#: ui/pinned_goal.gd:157
 msgid "Ready to buy"
 msgstr "いま買える"
 
@@ -33774,8 +33770,8 @@ msgid "Scoop Speed"
 msgstr "スコップの速さ"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
-msgstr "ゴミを速く拾う。"
+msgid "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets."
+msgstr "ゴミをもっと速く拾える。ゴミを拾うとLumiがXPを得てレベルアップ。道具の強化には全惑星での最高レベルが使われる。"
 
 #: data/upgrades.json:upgrades[auto_compactor].name
 msgid "Auto Bale"
@@ -47490,6 +47486,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Needs level %d"
+#~ msgstr "レベル%dが必要"
+
+#~ msgid "Pick up trash faster."
+#~ msgstr "ゴミを速く拾う。"
 
 #~ msgid "Look for a glint near the depot. Sam left his lunch tin there."
 #~ msgstr "基地のそばで光る物を探そう。サムの弁当箱があるよ。"

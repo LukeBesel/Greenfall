@@ -61,11 +61,11 @@ func test_a_tool_waits_and_says_for_what() -> void:
 	_level(9)
 	GameState.upgrades["scoop_width"] = 10
 	assert_false(Economy.is_unlocked("scoop_width"))
-	assert_eq(Economy.lock_reason("scoop_width"), tr("Needs level %d") % 10)
+	assert_eq(Economy.lock_reason("scoop_width"), tr("Reach Lumi Level %d") % 10)
 	assert_eq(Economy.buy_upgrade("scoop_width"), 0)
 	var row: Dictionary = BenchLists._upgrade_item("scoop_width", "patch")
 	assert_eq(str(row["state"]), "locked")
-	assert_eq(str(row["requires"]), tr("Needs level %d") % 10, "on its row at the workbench")
+	assert_eq(str(row["requires"]), tr("Reach Lumi Level %d") % 10, "on its row at the workbench")
 	_level(10)
 	assert_true(Economy.is_unlocked("scoop_width"))
 	assert_eq(Economy.lock_reason("scoop_width"), "")

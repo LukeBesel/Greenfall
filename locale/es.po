@@ -53,9 +53,9 @@ msgstr "Aterriza en Ochre"
 msgid "Needs %s Lv %d"
 msgstr "Necesita %s Nv %d"
 
-#: autoload/Economy.gd:315
-msgid "Needs level %d"
-msgstr "Necesita el nivel %d"
+#: autoload/Economy.gd:315 systems/lumi_style.gd:437
+msgid "Reach Lumi Level %d"
+msgstr "Alcanza el nivel %d de Lumi"
 
 #: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
@@ -10112,7 +10112,7 @@ msgstr "Se desbloquea tras %d encargos"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr "Bloqueado"
 
@@ -10680,10 +10680,6 @@ msgstr "El modo Cradle está abierto. Ve a Pausa > Puente del Arca para sembrar 
 #: systems/lumi_level.gd:268
 msgid "Level %d! The workbench can take these further: %s"
 msgstr "¡Nivel %d! El banco de trabajo ya puede mejorar más: %s"
-
-#: systems/lumi_style.gd:437
-msgid "Reach Lumi Level %d"
-msgstr "Alcanza el nivel %d de Lumi"
 
 #: systems/lumi_style.gd:440
 msgid "Achievement: %s"
@@ -15199,7 +15195,7 @@ msgstr "{photo_panel}  mostrar panel"
 msgid "{pad:photo_take}  [p]take photo[/p]"
 msgstr "{pad:photo_take}  [p]hacer foto[/p]"
 
-#: ui/pinned_goal.gd:156
+#: ui/pinned_goal.gd:157
 msgid "Ready to buy"
 msgstr "Listo para comprar"
 
@@ -33808,8 +33804,8 @@ msgid "Scoop Speed"
 msgstr "Velocidad de pala"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
-msgstr "Recoge basura más rápido."
+msgid "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets."
+msgstr "Recoge basura más rápido. Al recogerla, Lumi gana PX y sube de nivel. Para mejorar las herramientas cuenta su nivel más alto en cualquier planeta."
 
 #: data/upgrades.json:upgrades[auto_compactor].name
 msgid "Auto Bale"
@@ -47524,6 +47520,12 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "Needs level %d"
+#~ msgstr "Necesita el nivel %d"
+
+#~ msgid "Pick up trash faster."
+#~ msgstr "Recoge basura más rápido."
 
 #~ msgid "Look for a glint near the depot. Sam left his lunch tin there."
 #~ msgstr "Busca un destello junto al depósito. Sam dejó allí su fiambrera."

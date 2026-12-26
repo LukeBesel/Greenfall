@@ -52,8 +52,8 @@ msgstr ""
 msgid "Needs %s Lv %d"
 msgstr ""
 
-#: autoload/Economy.gd:315
-msgid "Needs level %d"
+#: autoload/Economy.gd:315 systems/lumi_style.gd:437
+msgid "Reach Lumi Level %d"
 msgstr ""
 
 #: autoload/Economy.gd:318 ui/list_detail.gd:747
@@ -9687,7 +9687,7 @@ msgstr ""
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr ""
 
@@ -10254,10 +10254,6 @@ msgstr ""
 
 #: systems/lumi_level.gd:268
 msgid "Level %d! The workbench can take these further: %s"
-msgstr ""
-
-#: systems/lumi_style.gd:437
-msgid "Reach Lumi Level %d"
 msgstr ""
 
 #: systems/lumi_style.gd:440
@@ -14767,7 +14763,7 @@ msgstr ""
 msgid "{pad:photo_take}  [p]take photo[/p]"
 msgstr ""
 
-#: ui/pinned_goal.gd:156
+#: ui/pinned_goal.gd:157
 msgid "Ready to buy"
 msgstr ""
 
@@ -33003,7 +32999,7 @@ msgid "Scoop Speed"
 msgstr ""
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
+msgid "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets."
 msgstr ""
 
 #: data/upgrades.json:upgrades[auto_compactor].name

@@ -53,9 +53,9 @@ msgstr "Atterris sur Ochre"
 msgid "Needs %s Lv %d"
 msgstr "Nécessite %s Niv. %d"
 
-#: autoload/Economy.gd:315
-msgid "Needs level %d"
-msgstr "Niveau %d requis"
+#: autoload/Economy.gd:315 systems/lumi_style.gd:437
+msgid "Reach Lumi Level %d"
+msgstr "Atteins le niveau Lumi %d"
 
 #: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
@@ -10112,7 +10112,7 @@ msgstr "Débloqué après %d demandes"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr "Verrouillé"
 
@@ -10680,10 +10680,6 @@ msgstr "Le mode Cradle est ouvert. Pause > Passerelle de l'Arche pour ensemencer
 #: systems/lumi_level.gd:268
 msgid "Level %d! The workbench can take these further: %s"
 msgstr "Niveau %d ! L'établi peut maintenant pousser plus loin : %s"
-
-#: systems/lumi_style.gd:437
-msgid "Reach Lumi Level %d"
-msgstr "Atteins le niveau Lumi %d"
 
 #: systems/lumi_style.gd:440
 msgid "Achievement: %s"
@@ -15199,7 +15195,7 @@ msgstr "{photo_panel}  afficher le panneau"
 msgid "{pad:photo_take}  [p]take photo[/p]"
 msgstr "{pad:photo_take}  [p]prendre la photo[/p]"
 
-#: ui/pinned_goal.gd:156
+#: ui/pinned_goal.gd:157
 msgid "Ready to buy"
 msgstr "Achat possible"
 
@@ -33808,8 +33804,8 @@ msgid "Scoop Speed"
 msgstr "Vitesse de pelle"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
-msgstr "Ramasse les déchets plus vite."
+msgid "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets."
+msgstr "Ramasse les déchets plus vite. Lumi gagne de l’XP en les ramassant et monte de niveau. Pour les outils, son meilleur niveau compte, toutes planètes confondues."
 
 #: data/upgrades.json:upgrades[auto_compactor].name
 msgid "Auto Bale"
@@ -47524,6 +47520,12 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Needs level %d"
+#~ msgstr "Niveau %d requis"
+
+#~ msgid "Pick up trash faster."
+#~ msgstr "Ramasse les déchets plus vite."
 
 #~ msgid "Look for a glint near the depot. Sam left his lunch tin there."
 #~ msgstr "Guette un reflet près du dépôt. Sam y a laissé sa gamelle."

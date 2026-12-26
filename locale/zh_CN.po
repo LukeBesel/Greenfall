@@ -53,9 +53,9 @@ msgstr "登陆 Ochre"
 msgid "Needs %s Lv %d"
 msgstr "需要%s %d 级"
 
-#: autoload/Economy.gd:315
-msgid "Needs level %d"
-msgstr "需要等级 %d"
+#: autoload/Economy.gd:315 systems/lumi_style.gd:437
+msgid "Reach Lumi Level %d"
+msgstr "Lumi 达到 %d 级"
 
 #: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
@@ -10103,7 +10103,7 @@ msgstr "完成 %d 个委托后解锁"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr "未解锁"
 
@@ -10657,10 +10657,6 @@ msgstr "Cradle 模式已开放。在“暂停 > 方舟舰桥”可以播种新�
 #: systems/lumi_level.gd:268
 msgid "Level %d! The workbench can take these further: %s"
 msgstr "等级 %d！工作台现在可以继续升级：%s"
-
-#: systems/lumi_style.gd:437
-msgid "Reach Lumi Level %d"
-msgstr "Lumi 达到 %d 级"
 
 #: systems/lumi_style.gd:440
 msgid "Achievement: %s"
@@ -15166,7 +15162,7 @@ msgstr "{photo_panel}  显示面板"
 msgid "{pad:photo_take}  [p]take photo[/p]"
 msgstr "{pad:photo_take}  [p]拍照[/p]"
 
-#: ui/pinned_goal.gd:156
+#: ui/pinned_goal.gd:157
 msgid "Ready to buy"
 msgstr "可以购买"
 
@@ -33774,8 +33770,8 @@ msgid "Scoop Speed"
 msgstr "铲取速度"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
-msgstr "更快地捡垃圾。"
+msgid "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets."
+msgstr "更快地捡垃圾。捡垃圾能让 Lumi 获得经验并升级。升级工具时，按 Lumi 在所有星球上达到的最高等级计算。"
 
 #: data/upgrades.json:upgrades[auto_compactor].name
 msgid "Auto Bale"
@@ -47490,6 +47486,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Needs level %d"
+#~ msgstr "需要等级 %d"
+
+#~ msgid "Pick up trash faster."
+#~ msgstr "更快地捡垃圾。"
 
 #~ msgid "Look for a glint near the depot. Sam left his lunch tin there."
 #~ msgstr "在运输站附近找找闪光的地方，萨姆把饭盒落在那儿了。"

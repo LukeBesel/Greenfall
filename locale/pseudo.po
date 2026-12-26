@@ -50,9 +50,9 @@ msgstr "[Ļàñð ôñ Ôçĥŕé ~~]"
 msgid "Needs %s Lv %d"
 msgstr "[Ñééðš %s Ļv %d ~~]"
 
-#: autoload/Economy.gd:315
-msgid "Needs level %d"
-msgstr "[Ñééðš ļévéļ %d ~~]"
+#: autoload/Economy.gd:315 systems/lumi_style.gd:437
+msgid "Reach Lumi Level %d"
+msgstr "[Ŕéàçĥ Ļûmî Ļévéļ %d ~~~~]"
 
 #: autoload/Economy.gd:318 ui/list_detail.gd:747
 msgid "Needs research: %s"
@@ -10109,7 +10109,7 @@ msgstr "[Ûñļôçķš àƒţéŕ %d ŕéqûéšţš ~~~~~~]"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
+#: ui/pinned_goal.gd:157 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr "[Ļôçķéð ~]"
 
@@ -10677,10 +10677,6 @@ msgstr "[Çŕàðļé Môðé îš ôþéñ. Þàûšé > Àŕķ Bŕîðĝé ţ�
 #: systems/lumi_level.gd:268
 msgid "Level %d! The workbench can take these further: %s"
 msgstr "[Ļévéļ %d! Ţĥé ŵôŕķbéñçĥ çàñ ţàķé ţĥéšé ƒûŕţĥéŕ: %s ~~~~~~~~~~~~~~~]"
-
-#: systems/lumi_style.gd:437
-msgid "Reach Lumi Level %d"
-msgstr "[Ŕéàçĥ Ļûmî Ļévéļ %d ~~~~]"
 
 #: systems/lumi_style.gd:440
 msgid "Achievement: %s"
@@ -15196,7 +15192,7 @@ msgstr "[{photo_panel}  šĥôŵ þàñéļ ~~~~~~]"
 msgid "{pad:photo_take}  [p]take photo[/p]"
 msgstr "[{pad:photo_take}  [p]ţàķé þĥôţô[/p] ~~~~~~~~~]"
 
-#: ui/pinned_goal.gd:156
+#: ui/pinned_goal.gd:157
 msgid "Ready to buy"
 msgstr "[Ŕéàðý ţô bûý ~]"
 
@@ -33805,8 +33801,8 @@ msgid "Scoop Speed"
 msgstr "[Šçôôþ Šþééð ~]"
 
 #: data/upgrades.json:upgrades[scoop_speed].desc
-msgid "Pick up trash faster."
-msgstr "[Þîçķ ûþ ţŕàšĥ ƒàšţéŕ. ~~~~]"
+msgid "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets."
+msgstr "[Šçôôþ ƒàšţéŕ. Çôļļéçţîñĝ ţŕàšĥ ĝîvéš Ļûmî XÞ ţô ļévéļ ûþ. Ţôôļ ûþĝŕàðéš ûšé ĥîš béšţ ļévéļ àçŕôšš àļļ þļàñéţš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[auto_compactor].name
 msgid "Auto Bale"
