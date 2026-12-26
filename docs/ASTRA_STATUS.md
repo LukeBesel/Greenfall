@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:36 UTC
+26 December 2026 · 11:38 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -118,7 +118,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G122 · tidewell-camera | `team/astra-tidewell-camera` | claimed | — | None, starting at `bb76cdf78` | A line test from the camera to Lumi at the pad of all 15 bases | None |
 | G128 · colour-blind | `team/astra-colour-blind` · [183e4ecee](https://github.com/LukeBesel/Greenfall/commit/183e4eceee635cd2c9fb8a171b1af03f3d49eebb) | CODE READY | [#565](https://github.com/LukeBesel/Greenfall/pull/565) | Reviewed five files, 69 call checks, 4,998 silhouette comparisons and 22,464 projected hulls. Five tests added, one extended. | Godot import, shapes and command survey suites, High/Low pictures, quit/load and planet return. | Workbench selected and goal bars share the same shape. Suggest a second edge for goals when the lead next edits Inst.row. |
 | G123 · camera-pads | `team/astra-camera-pads` | claimed | — | None, starting at `bb76cdf78` | The table names base, piece and metres | None |
-| G120 · favours-count | `team/astra-favours-count` | claimed | — | None, starting at `bb76cdf78` | Test with one finished favour per planet | None |
+| G120 · favours-count | `team/astra-favours-count` · [e1148dc83](https://github.com/LukeBesel/Greenfall/commit/e1148dc8338ab41456e462506daedb4fb25c7a85) | CODE READY | [#566](https://github.com/LukeBesel/Greenfall/pull/566) | Two readers traced five writers. JS model covered 32/32, 160 world combinations and 2,885 rope states. 59 calls checked. No combined progress counter found. | Godot import, five GUT cases with G99, real campaign headers, travel, quit/load. No screen edited or captured. | Use FavourIndex.campaign() once on page open. No new award, payment or goal. |
 | G101 · marks-verdance | `team/astra-marks-verdance` | claimed | — | None, starting at `bb76cdf78` | All marks run in a test | None |
 | G130 · throw-line-place | `team/astra-throw-line-place` | claimed | — | None, starting at `bb76cdf78` | Six languages; yard game tests | None |
 
