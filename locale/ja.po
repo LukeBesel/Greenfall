@@ -33955,6 +33955,70 @@ msgstr "計数ロボットが今日、庭で迷子になった。とてもうれ
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvilはきれいになった。もう誰も数えていない。"
 
+#: data/planets/anvil/evenings.json:towns.stillwater.call
+msgid "The crew at Stillwater Towers put a line in basin two. Something's pulling."
+msgstr "静水の塔でロボットたちが2番水槽に糸を垂らした。何か引いてるよ。"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.prompt
+msgid "E   Reel it in"
+msgstr "E   糸を巻き取る"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.juno
+msgid "I know that fish. That's my soup spoon."
+msgstr "この魚、知ってるよ。ぼくのスープスプーンだ。"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.caption
+msgid "Basin two. First catch."
+msgstr "2番水槽。初めての一匹。"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.call
+msgid "The umbrella dance at Raincatch starts on your signal."
+msgstr "雨集めの池の傘踊り。きみの合図で始まるよ。"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.prompt
+msgid "E   Give the signal"
+msgstr "E   合図を出す"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.juno
+msgid "One of them has it upside down. I think he's hoping for a drink."
+msgstr "ひとりだけ傘がさかさまだ。のどが渇いたのかな。"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.caption
+msgid "Raincatch. One vote for rain."
+msgstr "雨集めの池。雨に一票。"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.call
+msgid "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?"
+msgstr "扇形車庫の終着駅では夕飯に朝ごはん。ブリキの卵が2つにシャベルが2本。きみが焼く？"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.prompt
+msgid "E   Flip the eggs"
+msgstr "E   卵をひっくり返す"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.juno
+msgid "The recipe says to flip them. It doesn't say how high."
+msgstr "作り方には「放り上げて返す」って。高さは書いてないね。"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.caption
+msgid "Two eggs. Both caught."
+msgstr "卵は2つ。どっちも取れた。"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.call
+msgid "The crew made a clockwork bird at Pipe Orchard. They saved the first turn of the key for you."
+msgstr "パイプの果樹園でロボットたちがねじ巻き鳥を作った。最初にねじを巻くのはきみだよ。"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.prompt
+msgid "E   Wind up the bird"
+msgstr "E   鳥のねじを巻く"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.juno
+msgid "He practised that bow all afternoon."
+msgstr "あのおじぎ、昼からずっと練習してたんだよ。"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.caption
+msgid "Pipe Orchard. Encore!"
+msgstr "パイプの果樹園。アンコール！"
+
 #: data/planets/anvil/fauna.json:species[jackdaw].name
 msgid "Jackdaw"
 msgstr "コクマルガラス"

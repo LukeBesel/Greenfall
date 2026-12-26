@@ -33986,6 +33986,70 @@ msgstr "[Ţĥé çôûñţîñĝ ŕôbôţ ĝôţ ļôšţ îñ à ĝàŕðéñ 
 msgid "Anvil is clean, and nobody is counting."
 msgstr "[Àñvîļ îš çļéàñ, àñð ñôbôðý îš çôûñţîñĝ. ~~~~~~~~~~~]"
 
+#: data/planets/anvil/evenings.json:towns.stillwater.call
+msgid "The crew at Stillwater Towers put a line in basin two. Something's pulling."
+msgstr "[Ţĥé çŕéŵ àţ Šţîļļŵàţéŕ Ţôŵéŕš þûţ à ļîñé îñ bàšîñ ţŵô. Šôméţĥîñĝ'š þûļļîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.prompt
+msgid "E   Reel it in"
+msgstr "E   [Ŕééļ îţ îñ ~]"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.juno
+msgid "I know that fish. That's my soup spoon."
+msgstr "[Î ķñôŵ ţĥàţ ƒîšĥ. Ţĥàţ'š mý šôûþ šþôôñ. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.caption
+msgid "Basin two. First catch."
+msgstr "[Bàšîñ ţŵô. Fîŕšţ çàţçĥ. ~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.call
+msgid "The umbrella dance at Raincatch starts on your signal."
+msgstr "[Ţĥé ûmbŕéļļà ðàñçé àţ Ŕàîñçàţçĥ šţàŕţš ôñ ýôûŕ šîĝñàļ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.prompt
+msgid "E   Give the signal"
+msgstr "E   [Ĝîvé ţĥé šîĝñàļ ~~]"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.juno
+msgid "One of them has it upside down. I think he's hoping for a drink."
+msgstr "[Ôñé ôƒ ţĥém ĥàš îţ ûþšîðé ðôŵñ. Î ţĥîñķ ĥé'š ĥôþîñĝ ƒôŕ à ðŕîñķ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.caption
+msgid "Raincatch. One vote for rain."
+msgstr "[Ŕàîñçàţçĥ. Ôñé vôţé ƒôŕ ŕàîñ. ~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.call
+msgid "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?"
+msgstr "[Bŕéàķƒàšţ ƒôŕ šûþþéŕ àţ Ŕôûñðĥôûšé Éñð. Ţŵô ţîñ éĝĝš, ţŵô šĥôvéļš. Àŕé ýôû çôôķîñĝ? ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.prompt
+msgid "E   Flip the eggs"
+msgstr "E   [Fļîþ ţĥé éĝĝš ~~]"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.juno
+msgid "The recipe says to flip them. It doesn't say how high."
+msgstr "[Ţĥé ŕéçîþé šàýš ţô ƒļîþ ţĥém. Îţ ðôéšñ'ţ šàý ĥôŵ ĥîĝĥ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.caption
+msgid "Two eggs. Both caught."
+msgstr "[Ţŵô éĝĝš. Bôţĥ çàûĝĥţ. ~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.call
+msgid "The crew made a clockwork bird at Pipe Orchard. They saved the first turn of the key for you."
+msgstr "[Ţĥé çŕéŵ màðé à çļôçķŵôŕķ bîŕð àţ Þîþé Ôŕçĥàŕð. Ţĥéý šàvéð ţĥé ƒîŕšţ ţûŕñ ôƒ ţĥé ķéý ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.prompt
+msgid "E   Wind up the bird"
+msgstr "E   [Ŵîñð ûþ ţĥé bîŕð ~~~]"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.juno
+msgid "He practised that bow all afternoon."
+msgstr "[Ĥé þŕàçţîšéð ţĥàţ bôŵ àļļ àƒţéŕñôôñ. ~~~~~~~~~~]"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.caption
+msgid "Pipe Orchard. Encore!"
+msgstr "[Þîþé Ôŕçĥàŕð. Éñçôŕé! ~~~~]"
+
 #: data/planets/anvil/fauna.json:species[jackdaw].name
 msgid "Jackdaw"
 msgstr "[Ĵàçķðàŵ ~]"

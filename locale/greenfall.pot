@@ -33184,6 +33184,70 @@ msgstr ""
 msgid "Anvil is clean, and nobody is counting."
 msgstr ""
 
+#: data/planets/anvil/evenings.json:towns.stillwater.call
+msgid "The crew at Stillwater Towers put a line in basin two. Something's pulling."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.stillwater.prompt
+msgid "E   Reel it in"
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.stillwater.juno
+msgid "I know that fish. That's my soup spoon."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.stillwater.caption
+msgid "Basin two. First catch."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.raincatch.call
+msgid "The umbrella dance at Raincatch starts on your signal."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.raincatch.prompt
+msgid "E   Give the signal"
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.raincatch.juno
+msgid "One of them has it upside down. I think he's hoping for a drink."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.raincatch.caption
+msgid "Raincatch. One vote for rain."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.call
+msgid "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?"
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.prompt
+msgid "E   Flip the eggs"
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.juno
+msgid "The recipe says to flip them. It doesn't say how high."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.caption
+msgid "Two eggs. Both caught."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.call
+msgid "The crew made a clockwork bird at Pipe Orchard. They saved the first turn of the key for you."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.prompt
+msgid "E   Wind up the bird"
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.juno
+msgid "He practised that bow all afternoon."
+msgstr ""
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.caption
+msgid "Pipe Orchard. Encore!"
+msgstr ""
+
 #: data/planets/anvil/fauna.json:species[jackdaw].name
 msgid "Jackdaw"
 msgstr ""

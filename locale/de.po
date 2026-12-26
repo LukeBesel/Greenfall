@@ -33989,6 +33989,70 @@ msgstr "Der Zählroboter hat sich heute in einem Garten verlaufen. Er hat sich s
 msgid "Anvil is clean, and nobody is counting."
 msgstr "Anvil ist sauber, und niemand zählt mehr."
 
+#: data/planets/anvil/evenings.json:towns.stillwater.call
+msgid "The crew at Stillwater Towers put a line in basin two. Something's pulling."
+msgstr "Die Roboter an den Stillwassertürmen angeln in Becken zwei. Da zieht was an der Schnur!"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.prompt
+msgid "E   Reel it in"
+msgstr "E   Schnur einholen"
+
+#: data/planets/anvil/evenings.json:towns.stillwater.juno
+msgid "I know that fish. That's my soup spoon."
+msgstr "Den Fisch kenne ich. Das ist mein Suppenlöffel."
+
+#: data/planets/anvil/evenings.json:towns.stillwater.caption
+msgid "Basin two. First catch."
+msgstr "Becken zwei. Erster Fang."
+
+#: data/planets/anvil/evenings.json:towns.raincatch.call
+msgid "The umbrella dance at Raincatch starts on your signal."
+msgstr "In Regenfang warten alle auf dein Zeichen zum Schirmtanz."
+
+#: data/planets/anvil/evenings.json:towns.raincatch.prompt
+msgid "E   Give the signal"
+msgstr "E   Das Zeichen geben"
+
+#: data/planets/anvil/evenings.json:towns.raincatch.juno
+msgid "One of them has it upside down. I think he's hoping for a drink."
+msgstr "Einer hält den Schirm verkehrt herum. Ich glaube, er hat Durst."
+
+#: data/planets/anvil/evenings.json:towns.raincatch.caption
+msgid "Raincatch. One vote for rain."
+msgstr "Regenfang. Eine Stimme für Regen."
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.call
+msgid "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?"
+msgstr "An der Endstation Lokschuppen gibt's Frühstück zum Abendessen. Zwei Blecheier, zwei Schaufeln. Kochst du?"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.prompt
+msgid "E   Flip the eggs"
+msgstr "E   Eier wenden"
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.juno
+msgid "The recipe says to flip them. It doesn't say how high."
+msgstr "Im Rezept steht, man soll sie hochwerfen. Wie hoch, steht da nicht."
+
+#: data/planets/anvil/evenings.json:towns.roundhouse_end.caption
+msgid "Two eggs. Both caught."
+msgstr "Beide Eier aufgefangen."
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.call
+msgid "The crew made a clockwork bird at Pipe Orchard. They saved the first turn of the key for you."
+msgstr "Die Roboter im Rohrgarten haben einen Blechvogel gebaut. Du darfst ihn als Erster aufziehen."
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.prompt
+msgid "E   Wind up the bird"
+msgstr "E   Den Vogel aufziehen"
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.juno
+msgid "He practised that bow all afternoon."
+msgstr "Die Verbeugung hat er den ganzen Nachmittag geübt."
+
+#: data/planets/anvil/evenings.json:towns.pipe_orchard.caption
+msgid "Pipe Orchard. Encore!"
+msgstr "Rohrgarten. Zugabe!"
+
 #: data/planets/anvil/fauna.json:species[jackdaw].name
 msgid "Jackdaw"
 msgstr "Dohle"
