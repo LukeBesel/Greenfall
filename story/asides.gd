@@ -1,5 +1,5 @@
 extends RefCounted
-## One small optional line on the goal card during long cleaning goals. On Verdance,
+## One small optional line during long cleans or at the end of a Rime visit. On Verdance,
 ## a yard game or a race Lumi has not won yet. The goal, its beam and its progress stay as they are.
 ## Later worlds use only live, ready activities. Shown by ui/objective_card.gd. The line
 ## moves on to the next one every TURN_S. After the story a quiet card can briefly
@@ -12,6 +12,8 @@ const FAR_SHOW_MS := 20_000
 const GOALS: Array[String] = ["pct_17", "pct_21", "pct_25"]
 const TURN_S: float = 240.0
 const LOOK_MS: int = 2000
+
+static var _rime_leads: Dictionary = {}
 
 var _text: String = ""
 var _at: int = -LOOK_MS
@@ -118,7 +120,9 @@ static func words(d: Dictionary) -> String:
 ## starts can also stand outside it. Recheck live props on the card's poll so a pickup,
 ## a landing or a finished job cannot leave the old suggestion on screen.
 static func _later(def: Dictionary, world: Node, planet: String, turn: int, fallback: Callable = Callable()) -> String:
-	if def.get("type") != "planet_pct" or def.has("_survey_stop") or def.has("_survey_point") \
+	var cleaning: bool = def.get("type") == "planet_pct"
+	var rime_visit: bool = planet == "rime" and def.get("_planet") == planet and not def.has("_goal")
+	if (not cleaning and not rime_visit) or def.has("_survey_stop") or def.has("_survey_point") \
 			or def.has("_launch_work") or def.has("_visit") or def.has("_yard_clean") or def.has("trail"):
 		return ""
 	if Loader.active or world.get("building") == true or world.get("launching") == true \
@@ -150,6 +154,10 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int, fall
 		var play := favours.get("_play") as Node if favours != null else null
 		if play != null and play.call("carries"):
 			return ""
+	if rime_visit:
+		var lead := _rime_lead(def, world, frame, sites)
+		if lead != "" or not cleaning:
+			return lead
 	var titles: Array[String] = []
 	if not aboard and here >= 0:
 		if not HubPlan.is_home(planet, here) and not HubPlan.woken(here):
@@ -176,6 +184,51 @@ static func _later(def: Dictionary, world: Node, planet: String, turn: int, fall
 	if town == "":
 		return ""
 	return TranslationServer.translate("Optional: %s at %s") % [titles[turn % titles.size()], town]
+
+
+## Read the actual card, even if Lumi woke a base early. Do not push a step,
+## set a flag or aim the beam. A flight can stay on the card until he takes it.
+static func _rime_lead(def: Dictionary, world: Node, frame: HubFrame, sites: OrbitSites) -> String:
+	var story := world.get("objectives") as Objectives
+	if story == null or story.step < 0 or story.step >= story.chain.size():
+		return ""
+	var current: Dictionary = story.chain[story.step]
+	var id := str(def.get("id", ""))
+	if id == "" or current.get("id") != id or current.has("trail") or def.has("_home_route"):
+		return ""
+	var here := frame.hub
+	if here < 0 or sites == null or sites.purpose == null or sites.purpose.planet != "rime" \
+			or sites.purpose.site != here or sites.purpose.title_node() != null:
+		return ""
+	# The lake has two different visits. Index by step and verify the physical site.
+	if _rime_leads.is_empty():
+		for item: Dictionary in PlanetFiles.read("rime", "leads.json").get("leads", []):
+			for key: String in item["steps"]:
+				_rime_leads[key] = item
+	var row: Dictionary = _rime_leads.get(id, {})
+	if int(row.get("site", -1)) != here:
+		return ""
+	if not HubPlan.is_home("rime", here) and not HubPlan.woken(here):
+		return ""
+	var titles: Array[String] = []
+	if row.has("find"):
+		var finds := frame.node("Treasures") as Treasures
+		if finds != null and not finds.is_queued_for_deletion() and finds.planet == "rime" \
+				and finds.hub_index == here and finds.world == world:
+			_finds(finds, titles, row["find"])
+	elif row.has("race"):
+		if sites.sled == null or not sites.sled.mounted:
+			_races(world, "rime", here, false, titles, row["race"])
+	elif row.get("job") == "beds":
+		var jobs := sites.purpose.jobs
+		if is_instance_valid(jobs) and jobs.get("_site") == here and jobs.get("_laying_out") == false:
+			var task: Dictionary = jobs.get("_step")
+			var game := jobs.get("game") as Node3D
+			if task.get("id") == "beds" and _up(game) and _up(game.get("_bench")) and game.call("all_done"):
+				titles.append(str(TranslationServer.translate(task["diary"]["prompt"])))
+	if titles.is_empty():
+		return ""
+	return TranslationServer.translate("Optional: %s at %s") % [titles[0], HubPlan.hub_name("rime", here)]
 
 
 ## Distant prefabs unload between flights. Check the actual site plan and
@@ -299,7 +352,7 @@ static func _up(prop: Variant) -> bool:
 
 ## The course has to exist for this seed, and the board and course must both be ready.
 ## Each of these worlds has one race base. A start there comes after anything nearer.
-static func _races(world: Node, planet: String, here: int, aboard: bool, titles: Array[String]) -> int:
+static func _races(world: Node, planet: String, here: int, aboard: bool, titles: Array[String], foot_id: String = "") -> int:
 	var races := world.get_node_or_null("Races") as Races
 	if races == null or races.planet != planet or races._stands.is_empty():
 		return here
@@ -308,6 +361,8 @@ static func _races(world: Node, planet: String, here: int, aboard: bool, titles:
 	var records: Variant = GameState.flags.get("races")
 	for d: Dictionary in races.defs:
 		var site := int(d["course"]["site"])
+		if foot_id != "" and (site != here or d["id"] != foot_id or d["ride"] != "foot"):
+			continue
 		if (site != here and not titles.is_empty()) or (d["ride"] == "boat") != aboard:
 			continue
 		var stand: Variant = races._stands.get(d["id"])
@@ -325,8 +380,10 @@ static func _races(world: Node, planet: String, here: int, aboard: bool, titles:
 
 
 ## Use this save's actual placement, including the CD allocated to this site.
-static func _finds(finds: Treasures, titles: Array[String]) -> void:
+static func _finds(finds: Treasures, titles: Array[String], only: String = "") -> void:
 	for e: Dictionary in finds.placed:
+		if only != "" and e["id"] != only:
+			continue
 		var d: Dictionary = e["def"]
 		if int(d.get("site", finds.hub_index)) != finds.hub_index or e.get("taken", false) \
 				or not _up(e["node"]) or Treasures.is_kept(e["id"]) or not finds._shown(e):

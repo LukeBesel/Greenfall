@@ -8851,29 +8851,29 @@ msgstr "%dh %02dm"
 msgid "%d min"
 msgstr "%d min"
 
-#: story/asides.gd:113 story/asides.gd:178 story/asides.gd:234
-#: story/asides.gd:259
+#: story/asides.gd:115 story/asides.gd:186 story/asides.gd:231
+#: story/asides.gd:287 story/asides.gd:312
 msgid "Optional: %s at %s"
 msgstr "Opcional: %s em %s"
 
-#: story/asides.gd:114
+#: story/asides.gd:116
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr "Opcional: limpe o terreno para %s em %s. Hexágonos restantes: %d"
 
-#: story/asides.gd:234 story/asides.gd:401
+#: story/asides.gd:287 story/asides.gd:458
 msgid "A favour for the crew"
 msgstr "Um favor para a equipe"
 
-#: story/asides.gd:258 story/objectives.gd:1889 ui/objective_card.gd:580
+#: story/asides.gd:311 story/objectives.gd:1889 ui/objective_card.gd:580
 #: ui/telescope_panel.gd:46 ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr "Construir: %s"
 
-#: story/asides.gd:336 story/asides.gd:364
+#: story/asides.gd:393 story/asides.gd:421
 msgid "CD “%s”"
 msgstr "CD “%s”"
 
-#: story/asides.gd:363 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:420 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "Encontre um CD"
