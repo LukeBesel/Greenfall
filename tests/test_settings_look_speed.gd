@@ -3,7 +3,7 @@ extends GutTest
 ## from x0.3 to x2.3 on a controller whose stick only takes x0.5 to x2.0, it kept the mouse's number
 ## when a controller was picked up, and the Controls page kept the number from before.
 
-const KEPT: Array[String] = ["mouse_sensitivity", "stick_sensitivity", "last_input_pad", "no_write"]
+const KEPT: Array[String] = ["mouse_sensitivity", "stick_sensitivity", "last_input_pad", "no_write", "settings_path", "unsaved"]
 const MOUSE: float = 0.0035  # x1.0
 
 var _was: Dictionary = {}
@@ -83,3 +83,19 @@ func test_the_controls_page_shows_what_was_set_on_the_first(pad: bool = use_para
 	var had: float = Settings.stick_sensitivity if pad else Settings.mouse_sensitivity
 	own.value += own.step
 	assert_almost_eq(Settings.stick_sensitivity if pad else Settings.mouse_sensitivity, had + own.step, own.step * 0.6, "one step on from there")
+
+
+func test_the_fastest_mouse_setting_survives_a_restart() -> void:
+	await _open(false)
+	var path := "user://test_mouse_speed_%d.cfg" % OS.get_process_id()
+	SafeCfg.remove(path)
+	Settings.settings_path = path
+	var look := _slider(0, tr("Look speed"))
+	look.value = look.max_value
+	var speed := Settings.mouse_sensitivity
+	assert_almost_eq(speed, MOUSE * 2.3, 0.000000001)
+	assert_true(FileAccess.file_exists(path))
+	Settings.mouse_sensitivity = MOUSE
+	Settings.load_settings()
+	assert_almost_eq(Settings.mouse_sensitivity, speed, 0.000000001, "compare raw speed before rounding the label")
+	SafeCfg.remove(path)

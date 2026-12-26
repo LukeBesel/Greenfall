@@ -403,9 +403,7 @@ func close() -> void:
 	_hero.sleep()
 	_clear_items()
 	set_process(false)
-	if _save_volume:
-		Settings.save_settings()
-		_save_volume = false
+	_flush_volume()
 	EventBus.ui_modal_changed.emit(false)
 	if world and world.has_method("_on_modal_closed"):
 		world._on_modal_closed()
@@ -417,7 +415,20 @@ func _restore_guide() -> void:
 	_shoulder = null
 
 
+## Keep dragging cheap. The window or the scene can close with Music still open.
+func _flush_volume() -> void:
+	if _save_volume:
+		_save_volume = false
+		Settings.save_settings()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_flush_volume()
+
+
 func _exit_tree() -> void:
+	_flush_volume()
 	_restore_guide()
 
 

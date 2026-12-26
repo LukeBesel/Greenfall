@@ -10,6 +10,7 @@ class FakeWorld extends Node3D:
 	var patch: Node3D
 	var launching: bool = false
 	var garden: Garden
+	var interactables: Interactables
 
 
 var _flags: Dictionary
@@ -149,3 +150,40 @@ func test_the_scheduler_still_starts_events_in_play() -> void:
 	ev._process(0.1)
 	assert_false(ev.active.is_empty(), "a countdown that runs out in play starts an event")
 	assert_true(WorldEvents.persist_state().get("active") is Dictionary, "and the save knows it")
+
+
+func test_a_walking_visitor_keeps_its_position_goal_and_time() -> void:
+	var w := _world()
+	w.interactables = Interactables.new()
+	w.add_child(w.interactables)
+	var ev := _events(w)
+	ev._process(0.1)
+	assert_true(ev.start("wildlife_visit", true))
+	var animal: String = ev.active["animal_id"]
+	var start: Vector3 = ev.active["pos"]
+	var centre := w.field.hex_center(int(ev.active["hex"]))
+	var goal := centre + Vector3.RIGHT * (4.0 if start.x < centre.x else -4.0)
+	ev.active["goal"] = goal
+	ev._process(0.75)  # walk part of the way, before the next random turn
+	var pos: Vector3 = (ev.active["animal"] as Node3D).global_position
+	var left: float = ev.active["left"]
+	assert_gt(pos.distance_to(start), 0.5)
+	assert_gt(pos.distance_to(goal), 1.0)
+	var back := _reload(w, ev)
+	back._process(0.0)
+	assert_eq(back.active["animal_id"], animal)
+	assert_almost_eq(float(back.active["left"]), left, 0.001)
+	assert_lt((back.active["animal"] as Node3D).global_position.distance_to(pos), 0.001)
+	assert_lt((back.active["goal"] as Vector3).distance_to(goal), 0.001)
+	WorldEvents.persist_state()["active"].erase("goal")
+	var old := _reload(w, back)
+	old._process(0.0)
+	assert_lt((old.active["pos"] as Vector3).distance_to(pos), 0.001)
+	assert_eq(old.active["goal"], old.active["pos"], "without a destination it grazes where it stood")
+	var rec: Dictionary = WorldEvents.persist_state()["active"]
+	rec["pos"] = [null, 0, "bad"]
+	rec["goal"] = [99999, 0, 99999]
+	var repaired := _reload(w, old)
+	repaired._process(0.0)
+	assert_lt((repaired.active["pos"] as Vector3).distance_to(centre), w.field.hex_size)
+	assert_eq(repaired.active["goal"], repaired.active["pos"])

@@ -720,7 +720,8 @@ func load_settings() -> void:
 	_photo_gives_way()
 	reduced_motion = _flag(cfg, "feel", "reduced_motion", reduced_motion)
 	hold_to_scoop = _flag(cfg, "controls", "hold_to_scoop", hold_to_scoop)
-	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.008)  # the slider's range: 0 or less and the camera cannot be turned
+	# Controls goes down to 0.001. Basics goes up to x2.3 of 0.0035.
+	mouse_sensitivity = clampf(_num(cfg, "controls", "mouse_sensitivity", mouse_sensitivity), 0.001, 0.00805)
 	invert_y = _flag(cfg, "controls", "invert_y", invert_y)
 	master_volume = clampf(_num(cfg, "audio", "master", master_volume), 0.0, 1.0)
 	sfx_volume = clampf(_num(cfg, "audio", "sfx", sfx_volume), 0.0, 1.0)
