@@ -73,6 +73,8 @@ function raft(m){
     const c=[s*470,510,640];
     m.turn(c,[[-50,85],[-39,113],[38,113],[51,88],[-50,85]],m.near?15:9,["pale","paint","zinc","slate"],aft,false);
     m.box([s*453,396,640],[58,58,85],"paint");
+    // Stator behind the blades, terminating at the central fan bearing.
+    m.box([s*470,466,607],[18,108,25],"iron");
     if(m.near){
       m.drum([s*467,396,640],28,114,8,"brushed",axle,"hub");
       m.hub([s*523,396,640],22,8,s);
@@ -105,7 +107,7 @@ function deck(m){
     m.box([s*287,72,436],[11,73,202],"vent");
     if(!m.near)continue;
     m.box([s*262,99,-150],[48,12,472],"zinc");
-    m.box([s*380,7,388],[108,12,283],"grip");
+    m.box([s*380,7,388],[108,16,283],"grip");
     m.box([s*384,16,482],[94,12,94],"brushed",14);
     m.drum([s*384,25,482],35,11,9,"zinc",[],"hub");
     m.box([s*280,86,284],[43,63,27],"amber");
