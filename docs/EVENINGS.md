@@ -1,44 +1,72 @@
-# Evenings: how a base celebrates
+# How a base celebrates
 
-On Verdance the crew of a finished town waits for Lumi with a small party (`data/town_evenings.json`, `story/town_evenings.gd`).
-Every later planet can have the same for some of its bases, in its own manner. A planet without the file has none.
+Verdance has ten evenings, one at every town when its land is completely clean.
+Ochre, Tidewell, Rime and Anvil each have four, starting at 50% clean. Check the waiting
+message in the rocket list. There is no time limit.
+
+`HubPurpose` reports the clean share at home and at awakened far bases. Reaching the target
+sets `due` even if trash blows in again. The crew waits for Lumi to join in.
+`TownEvenings.use()` marks the party done and pays once **at the start** of the dance.
+A reload during the dance restores the photo without repeating the dance or paying again.
 
 ## Add them to a planet
 
-1. **`data/planets/<id>/evenings.json`**. It goes over the numbers of `data/town_evenings.json` (`cubes`, `robots` for each quality
-   preset, `dance_s`, `see_m`, `use_m`, `music_db`, `flags`); its `towns` stand alone. Write only what differs:
+1. Create `data/planets/<id>/evenings.json`. It overrides the defaults in
+   `data/town_evenings.json`. Its `towns` table stands alone. A planet without entries has
+   no evenings. Use hub IDs from the planet's `planet.json`. For example, this is the
+   Bench Cut entry with its script and trigger from Ochre.
 
    ```json
    {
-     "_doc": "...",
-     "script": "res://planet/planets/<id>/evenings.gd",
+     "script": "res://planet/planets/ochre/evenings.gd",
      "party_at": 0.5,
-     "flags": ["#c9503f", "#e3b04b", "#f1e6cf", "#5f8f5b", "#4f86a6"],
      "towns": {
-       "<hub id from planet.json>": {
-         "act": "kites", "at": [[12.0, -9.0, 180]], "layout": "arc", "table": "bolts", "hats": "cone", "gnome": 2,
-         "call": "said once when it begins", "prompt": "E   Join in", "juno": "said as it starts", "caption": "under the photo"
+       "bench_cut": {
+         "act": "kites", "layout": "arc", "at": [[5, 21, 193], [6, 21.8, 195], [4.2, 22, 191]],
+         "call": "The wind never stops at Bench Cut, so the crew made kites. One is for you.",
+         "prompt": "E   Fly your kite",
+         "juno": "Yours has the longest tail. Don't tell the others.",
+         "caption": "Bench Cut. One kite stayed up."
        }
      }
    }
    ```
 
-   - `party_at`: the share of the base's land that must be clean (Verdance: all of it).
-   - `call` is needed when `party_at` is below 1: the shared sentence says "is finished".
-   - `at`: places to try first, `[x, z, yaw in degrees]` in the base's own metres (the middle of the base is 0, 0; yaw 0 looks along +z).
-     When none is free, or without `at`, the nearest free ground by the landmark is taken, then by the pad. What the base strews
-     about there (boulders, plants) should keep off it.
-   - `line` and `half`: the washing line at half clean. Leave both out and there is none.
-   - `layout`, `table`, `extra`, `hats`, `gnome`: as on Verdance. `act` and any other key are for your script.
-2. **The script** (optional) extends `EveningAct` (`story/evening_act.gd`) and overrides only what is different:
-   `rooms()` ground needed, `trace()` what stays (with a child `Photo`), `party()` what stands there while they wait (with a child
-   `Flash`), `use_at()`, `place(k, n)` where the robots stand, `dress()` what they wear or hold, `tune()`, `begin()` when E is
-   pressed, `step(delta, t, dance)` every frame while Lumi is near. `eve` is the evening, `def` its entry. Ready to use from
-   `story/town_evening_props.gd`: `frame()` (the photo on its post), `camera()` (with its `Flash`), `table()`, `hat()`, `cloth()`,
-   and `_p()`, `_rod()`, `_merged()` for shapes of your own: many small parts, one mesh. No lamp with a shadow.
-3. **Words**: English in the file, translations in `tools/words/new/<branch>.json`.
-4. **Tests**: `tests/test_planet_evenings.gd` checks every planet's file by itself and plays each evening once. The place on the real
-   base and what is special about yours: a test of your own (`tests/test_ochre_evenings.gd` shows how).
+   - The defaults include 300 `cubes`, `robots` limits of 4, 5, 6 and 6 by quality,
+     `dance_s` 10, `see_m` 70, `use_m` 4.2, `music_db` −7 and the `flags` colours.
+     Set `party_at` to the required clean fraction (default 1). Below 1, supply `call`
+     because the default announcement says the town is finished.
+   - `at` lists candidates in order. Each is `[x, z, yaw]` in the base's local metres and
+     degrees, facing +Z at zero. Keep the ground level and clear of props. If none fits,
+     the search tries 5–24 m from the landmark, then 14–46 m from the pad. If there is
+     still no room the party cannot appear.
+   - Use `line` and `half` together for the washing line at `half_at` (default 0.5).
+     If the party is already due the line goes up quietly. Omit both to skip it.
+   - The shared props read `layout`, `table`, `extra`, `hats` and `gnome`. On Verdance
+     `dusk` selects a miniature above the bunting. A planet's script can read its own
+     `act` and options.
+
+2. A custom script extends `EveningAct` in `story/evening_act.gd`. It has the evening
+   in `eve` and the town entry in `def`. Override only what differs.
+
+   | Method | Purpose |
+   |---|---|
+   | `rooms()`, `in_trace(at)` | Give preferred and minimum footprints. Check where the lasting props would overlap Lumi. |
+   | `trace(caption, colors, robots)`, `party()` | The lasting model needs a child named `Photo`. The temporary party needs one named `Flash`. |
+   | `use_at()`, `place(k, n)`, `dress(holder, rv, k)` | Set the interaction point, robot positions and costumes. |
+   | `tune()`, `begin()`, `step(delta, t, dance)` | Supply the music and the action. The step runs during the dance even if Lumi moves away. At rest it runs for the visible party within 34 m, with `t` set to −1. |
+
+   `story/town_evening_props.gd` supplies `frame()`, `camera()`, `table()`, `hat()`, `cloth()`
+   and the mesh helpers `_p()`, `_rod()` and `_merged()`.
+
+3. Write English in the file and six translations in `tools/words/new/<branch>.json`.
+   Start `prompt` with `E` followed by exactly three spaces so the HUD can show the current binding.
+4. `tests/test_planet_evenings.gd` checks the four later planets. Use four quality counts,
+   at most 700 cubes and distinct 8–110 character lines for `call`, `juno`, `half` and
+   `caption`. Avoid em dashes and spaced hyphens there. Keep fewer than 48 non-robot
+   geometry instances and disable shadows on prop lights. The test runs the dance and
+   checks the photo and the single use. Add a test on the real base for placement and the
+   custom action, as in `tests/test_ochre_evenings.gd`.
 
 Ochre's is there to look at: `data/planets/ochre/evenings.json`, `planet/planets/ochre/evenings.gd` (kites at Bench Cut, a ball of
 broken mirrors at Mirror Field, a film at Truck Stop OH-7, a band on slag glass at Slag Dunes), and in `planet/planets/ochre/sites.gd`
@@ -53,13 +81,26 @@ broken mirrors at Mirror Field, a film at Truck Stop OH-7, a band on slag glass 
   `planet/sites/hub_purpose.gd`, `scenes/slice_orbit.gd`, `tests/test_planet_evenings.gd`, `tests/test_planet_files.gd`,
   `tools/extract_strings.py`. They know every planet's file already.
 
-## What the shared code does for all of them
+## What stays after the party
 
-Once for each base; the crew waits as long as it takes; nothing is said over a film, screen, flight, race, event or somebody's words,
-and E does nothing during a race or the planet's own finish. While a storm (a "storm" block in `data/weather/<id>.json`) blows or has
-been announced there is no party: robots and table go in and come back afterwards. A dance that has begun is danced to its end.
-The place, "told" and "had" are in `flags.town_evenings {site: ...}` of that planet's save, so a load goes on where it was. Models
-stand only while Lumi is within `see_m`.
+`story/town_evenings.gd` keeps `GameState.flags["town_evenings"][str(site)]` in the current
+planet's save. `half_due` and `half` track the washing line. `due`, `told` and `done` track
+the invitation and completion. `spot` and `line` store `[x, y, z, yaw]` with yaw in radians.
+`near` records the fallback location and `n` the number of robots when Lumi joins.
 
-Look at one: `-- --fresh --orbit --no-intro --orbit-planet=<id> --orbit-hop=<site> --hop-skip --town-party --town-party-use=5`
-(docs/TOOLS.md, "Town evenings").
+The game uses `see_m` to put up the trace and party when the space is clear of Lumi.
+The crew can stay beyond that range. The photo appears 2.2 seconds before the dance ends.
+Afterwards the party packs up once Lumi is more than 45 m away. The trace and photo remain.
+
+An announced or active storm sends an idle party inside. An unfinished party can return
+when the storm passes. A dance in progress continues. Its prompt yields to other jobs
+and is unavailable during a race or yard game, its result, a storm or a planet finale.
+
+The invitation waits for a quiet moment, including the end of flights, films, lessons
+and other events. Joining uses a separate check. Juno's line goes through the companion
+when available, otherwise through an info notice.
+
+To stage Bench Cut, use `-- --fresh --orbit --no-intro --orbit-planet=ochre --orbit-hop=3
+--hop-skip --town-party --town-party-use=5`. For Verdance's washing line use
+`--town-party-half` in place of the two party switches on a Verdance visit.
+See “Town evenings” in `docs/TOOLS.md`.

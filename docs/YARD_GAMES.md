@@ -1,40 +1,72 @@
-# Yard games: small games to replay
+# Yard games beside the story
 
-Short games the Scoopies set up beside the story. The first win is easy on purpose and unlocks something for
-good; a second, much higher score wins a hat. Nothing in the story waits for them, losing costs nothing, and
-each can be played again as often as one likes.
+The Scoopies run three optional games. A first win unlocks a move or improves one. A master
+score earns a hat. One round can earn both. Losing costs nothing, and the board stays open for another try.
 
-| Game | Where | First win | Master score |
+| Board | Town and site | First win | Master score |
 |---|---|---|---|
-| Trash Toss | Verdance, first base | 8 points: throwing trash anywhere | 24 points: the bucket hat |
-| Can Alley | Verdance, second base | 8 points: a strong arm, throws go 1.44 times as far | 20 points: the propeller cap |
-| Beetle Bop | Ochre, base 4 | 10 points: gliding (press the hop key again in the air and hold it) | 25 points: beetle feelers |
+| Trash Toss | Landing Yard, Verdance 0 | 8 points unlock throwing trash from the chest | 24 points earn the Bucket |
+| Can Alley | Crane Court, Verdance 1 | 8 points make chest throws faster once Trash Toss is won | 20 points earn the Propeller cap |
+| Beetle Bop | Bench Cut, Ochre 3 | 10 points unlock gliding | 25 points earn Beetle feelers |
 
-- **What there is:** `data/yard_games.json`; its `_doc` line explains each field.
-- **Code:** `planet/games/`. `yard_games.gd` puts up the boards, starts and ends a game and keeps the scores.
-  `yard_game.gd` is what every game builds on, `throw_game.gd` what the games with a throw share.
-- **Start:** a board goes up once the ground of the game is clean. E at the board starts, E ends early.
-- **Saved:** `GameState.flags["yard_games"][id]` (best, won, master, tries), `flags["games_won"]` and
-  `flags["throw_best"]` (both travel between planets, `systems/locker_items.gd`), stats `yard_games_won`,
-  `throw_far_m`, `throw_bin_m` and `game_<id>_master`.
-- **While one runs** `Races.running(world)` is true, so storms and story lines wait as they do in a race.
+## Starting, scoring and leaving
 
-## Throwing trash (`free_throw.gd`)
+At home or at an awakened base, clean the game's ground and approach the line. Put down any bale
+and use **Interact** at the board. The board shows the target and the move, then the best score and
+master target after a win.
 
-Hold the drop button with trash in the chest and no bale in hand, look, let go. The piece stays in the chest's
-count while it flies. In a trash bin it leaves the chest and is paid once, at the loose price; anywhere else it
-flies back. So it is never lost, never counted twice, and never lies on ground that counts as clean.
+- In the throwing games, hold **Drop** or **Scoop**, aim and release. There is no clock.
+  Trash Toss gives 12 throws. A hit scores 1, 2 or 3 points by row, plus one for going through the rim.
+  Can Alley gives 8 balls. Each tin knocked off scores one. Clear all 18 and each ball left earns two more.
+- In Beetle Bop, steer into the beetles as they pop up. Each hit scores one. Hitting a duck costs one
+  point, down to zero. The round ends after all 30 beetles and the last guests have gone.
+  To glide after winning, jump, then press **Jump** again in the air and hold it.
 
-Two hidden achievements, in the game only because Steam's list is full: a throw of 35 m, and one of 20 m into a
-bin. Until then the Codex shows them as "Secret achievement".
+**To leave early, walk away from the line.** Go more than 11 m from its centre in Trash Toss or Can Alley,
+or more than 15 m in Beetle Bop. Mounting the sled or leaving by rocket also ends the game. Interact has
+no second press to quit. The start still counts as a try. An abandoned round posts no score or prize.
+
+## What the game keeps
+
+`data/yard_games.json` names the games, sites, ground, scores and prizes. In `planet/games/`,
+`yard_games.gd` manages the boards, starts and results. All games extend `yard_game.gd`.
+The two throwing games share `throw_game.gd`.
+
+- `GameState.flags["yard_games"][id]` holds `told` (the board announcement), `tries`, `best`, `won`
+  and `master` as they are earned. `flags["games_won"]` and the `far` and `bin` records in
+  `flags["throw_best"]` travel between planets through `systems/locker_items.gd`. Records use centimetres.
+- Stats use `yard_games_won`, `game_<id>_master`, `throw_far_m` and `throw_bin_m`. Throw stats use metres.
+- A round counts as `Races.running(world)`. The weather holds new spells and fades an active storm.
+  The subtitle bar holds notices except warnings. `YardGames.on_screen(world)` also covers the result.
+
+## Throwing trash outside a game
+
+After Trash Toss, walk on foot in follow view with trash in the chest and no bale in hand.
+Hold **Drop**, aim and release. Can Alley multiplies launch speed by 1.2 outside games.
+The distance also depends on the aim and Lumi's movement.
+
+`free_throw.gd` leaves the piece in the chest count while it flies. A bin takes up to the amount
+of that kind still in the chest and pays the loose price once. A miss flies back. A throw never
+puts loose trash on clean ground.
+
+The in-game achievements are A Good Arm (15 m) and Saved a Trip (6 m into a bin).
+Out of Here (35 m) and Nothing but Bin (20 m into a bin) appear in the Codex as
+“Secret achievement” until earned.
 
 ## Adding one
 
-1. Find free ground: `--games-lane=SITE` (with `--lane-long --lane-wide --lane-far`) prints places;
-   `--lane-map=FILE.png` (drawn) shows the base from above. Look at it: some heaps and drifts have no body.
-2. Add it to `data/yard_games.json`, write `planet/games/<script>.gd` on top of `yard_game.gd` (`begin`, `tick`, `end`).
-3. Name its stats in `tools/goal_audit.gd` SOURCES. Put its words in `tools/words/new/`, then run `tools/extract_strings.py`.
-4. Give `tools/games_play.gd` a `_play_<id>` and play it: `--game=ID` (`--game-miss=0.5` aims worse,
-   `--game-runs=N` plays again, `--game-free` tries throwing anywhere, `--game-save` and `--game-look` a quit and a load,
-   `--game-level=2` wakes the base first, `--game-away` leaves and comes back, `--game-perks` and `--game-glide` try the
-   unlocks, `--game-film=DIR` keeps pictures).
+1. Find free ground with `--games-lane=SITE`. The default search uses
+   `--lane-long=28 --lane-wide=12 --lane-far=90`. A drawn run with `--lane-map=FILE.png` shows the base from
+   above. Check it for heaps and drifts without collision bodies.
+2. Add an entry to `data/yard_games.json`. Extend `yard_game.gd` in `planet/games/<script>.gd`
+   and implement `begin`, `tick` and `end`.
+3. Register any new stats in `tools/goal_audit.gd` under `SOURCES`. Put translations in
+   `tools/words/new/` and run `tools/extract_strings.py`.
+4. Give `tools/games_play.gd` a `_play_<id>` and run it with `--game=ID`. Use `--game-miss=0.5`
+   to vary aim in the throwing games or set the response delay in Beetle Bop. `--game-runs=N`
+   repeats the game. `--game-level=2` wakes the base first. `--game-away` leaves by foot and rocket.
+   `--game-free` and `--game-glide` try chest throws and gliding. `--game-film=DIR` saves pictures.
+   Run with `--game-save`, then `--game-look` on a second run without `--fresh` to see what was kept.
+
+The separate `--game-perks` check assumes games called `catch` and `snow`. Neither is in
+`data/yard_games.json`. It cannot verify the current Can Alley bonus.

@@ -1,29 +1,50 @@
-# Clean marks: something new at each "Clean N%" step
+# Clean marks at planet milestones
 
-The card says "Clean N%" many times on every planet. With a mark, that step also puts something in the world, for good, and Lumi sees it happen once. Shared by all five planets; code in `systems/marks/` (`clean_marks.gd` the director, `clean_mark.gd` the class to extend, `surprises.gd` one surprise at a time). A planet only adds a row and a script: **nothing in `systems/marks/` or `scenes/` changes for a new mark.** No planet has one yet.
+A clean mark adds something to the world at a chosen share of planet cleanup.
+All five planets have them. Each row currently has a matching script in the planet's
+`marks/` directory and an entry in its `preload.json`.
+
+| Planet | Marks | First threshold |
+|---|---:|---:|
+| Verdance | 22 | 10% |
+| Ochre | 21 | 1% |
+| Tidewell | 15 | 2% |
+| Rime | 17 | 1% |
+| Anvil | 16 | 1% |
+
+`systems/marks/clean_marks.gd` directs the marks, `clean_mark.gd` defines their hooks
+and `surprises.gd` checks for other small events. A new mark uses the planet's own
+files. The shared director and scenes already load them.
 
 ## Add one
 
-**1. The row**, in `data/planets/<id>/marks.json` (make the file, and for Verdance the folder, if there is none):
+### 1. Add one row to `data/planets/<id>/marks.json`
+
+This example comes from `tests/fixtures/marks/marks.json`.
 
 ```json
 {"marks": [
-  {"id": "och_lamp", "pct": 0.05, "site": 0,
+  {"id": "example", "pct": 0.1, "site": 0,
    "juno": "Someone left a light on for us.",
-   "call": "There is a light at the depot."}
+   "call": "There is a light at the home base."}
 ]}
 ```
 
-| Field | |
+| Field | Meaning |
 |---|---|
-| `id` | also the script's name and the save key: never rename or reuse one |
-| `pct` | 0.05 is 5%. The step's own `target` in route.json, so the two come together |
-| `site` | the base it stands at (0 when left out); -1: everywhere, round Lumi |
-| `wren`, `juno` or `lumi` | exactly one line, said about a second after it starts. WREN's waits for his tower |
-| `call` | optional: said once in the message bar when the share is reached and Lumi is not there |
-| `see` | optional: within how many metres of it he sees it happen (90) |
+| `id` | Unique filename stem and save key. Never rename or reuse it. |
+| `pct` | A clean fraction. The data test accepts 0.001 through 1.0. Use 0.1 for 10%. To coincide with a goal, match its target. The director reads this fraction independently of the route. |
+| `site` | Base number, normally 0 if omitted. With −1 the default `stand_point()` has no fixed location and counts as nearby. |
+| `wren`, `juno` or `lumi` | Supply exactly one. A WREN mark waits until he is awake. If a companion chat cannot play, Juno's line can use the message bar. |
+| `call` | Optional one-time notice while the mark is pending and outside its viewing range. |
+| `see` | Viewing distance in metres, default 90. Measured from `stand_point()`. |
 
-**2. The script**, `planet/planets/<id>/marks/<mark id>.gd`, with its `.uid` file. No class_name. Without a script a mark is only its line. Name the scripts in `data/planets/<id>/preload.json` under `scripts` too (`"marks/och_lamp.gd"`): they are then read one by one while the loading picture moves, not all in one go.
+### 2. Put the script in `planet/planets/<id>/marks/<mark id>.gd`
+
+Extend `CleanMark` without a global class name and include the `.uid`. List the script in
+`data/planets/<id>/preload.json` under `scripts`, for example `"marks/sams_board.gd"` on
+Ochre. If the script is absent, the director keeps a line-only mark, with site −1 when
+the row omitted the site. Here is a shortened version of the test lamp.
 
 ```gdscript
 extends CleanMark
@@ -49,28 +70,56 @@ func play() -> void:            # once, the first time he is there; may await
 	create_tween().tween_property(_lamp, "scale", Vector3.ONE, 0.8)
 ```
 
-`tend(lumi)` runs three times a second while it stands. The other tools (`solid`, `state`, `tell`, `say`, `chat`, `drop_use`) are in `clean_mark.gd`. A whole example: `tests/fixtures/marks/example.gd`.
+`tend(lumi)` receives Lumi's world position while the mark stands. The normal tick
+is 0.33 s. See `clean_mark.gd` for `solid`, `state`, `tell`, `say`, `chat` and `drop_use`.
+The working example, including the post and collision shape, is in `tests/fixtures/marks/example.gd`.
 
-**3. Look at it** without cleaning up to it (about 2 minutes, headless; "[mark] ok / FAIL" lines):
+### 3. Preview a real mark
 
+```sh
+godot --headless --path . -- --fresh --save-dir=mark_x --planet-start=ochre \
+  --orbit-planet=ochre --orbit --no-intro --rocket --mark=sams_board
 ```
-godot --headless --path . -- --fresh --save-dir=mark_x --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket --mark=och_lamp
-```
 
-It takes the share as reached, sets Lumi down beside it, waits for the moment, runs the mark's own `func demo(p: Node) -> void` if it has one (`p.go`, `p.press`, `p.prompt`, `p.wait`, `p.check`, `p.picture`), then leaves and comes back. For pictures run it with a screen (no `--headless`; on Linux `xvfb-run -a -s "-screen 0 960x540x24" godot --rendering-driver opengl3 --resolution 960x540 ...`) and add `--mark-shots=DIR`, a whole path to a folder that exists (`/abs/dir`, `C:/dir`). `--mark-dusk`: evening light. `--mark-stay`: it does not quit. For Verdance leave out both planet flags.
+Use `--mark=example --mark-dir=res://tests/fixtures/marks` instead of `--mark=sams_board`
+for the test lamp. On Verdance omit both planet flags and use a Verdance ID.
 
-**4. The words.** Lines in marks.json are player text: plain English, translated like all the rest. `tools/extract_strings.py` takes `wren`, `juno`, `lumi` and `call` from every `data/planets/<id>/marks.json`. **One marks.json for each planet:** neither the game nor the collector reads a split file such as `marks_early.json`, so its marks would be missing and its texts would stay English. Ochre's parked marks come as two such files: join them.
+`tools/mark_preview.gd` raises the clean share, places Lumi, waits for the moment
+and takes the preview views. If present, `demo(p: Node)` can use `p.go`, `p.press`,
+`p.prompt`, `p.wait`, `p.check` and `p.picture`. For site marks the tool moves Lumi
+away and back, then reports `[mark] PASS` or `[mark] FAIL`. With `--mark-stay` it
+stops **before** the demo and return check and leaves the game running.
+For pictures use a drawn run without `--headless` and give `--mark-shots=DIR`
+an existing absolute directory. `--mark-dusk` sets evening light.
 
-**5. The tests**: `tests/test_clean_marks.gd` also checks every planet's own list. `tests/test_clean_marks_saves.gd` plays the example mark on Ochre and Rime through a save, a quit and a Continue.
+### 4. Translate and check
+
+Keep a single `marks.json` per planet. `tools/extract_strings.py` reads the speaker
+lines and `call` from that file. Put all six translations in `tools/words/new/`.
+`tests/test_clean_marks.gd` checks the lists and director. `tests/test_clean_marks_saves.gd`
+takes the example through save, quit and Continue on Ochre and Rime.
 
 ## What the director does
 
-- Share: the card's own number, the highest ever seen. It never goes back.
-- Stands a mark within 250 m of Lumi once its base is built, frees it past 380 m, puts up one a frame. After Continue it stands before the loading picture goes.
-- Moments only in a quiet time: on the ground, not on the sled, no screen, film, flight, talk or message, no heat or cold gauge on screen, no race and no other small surprise (below). 90 s apart, none in the first 25 s after a load.
-- The mark's line waits until the message bar is free (the card says "Goal complete" at the same time), 20 s at most.
-- Share reached far away: the mark waits there, new. Calls are 4 minutes apart.
-- Several passed at once (robots while the player was away): the highest gets its moment, the others just stand. An old save, or a mark added to the game later: it just stands.
+- The director takes the highest clean share observed on this planet using
+  `Goals.earned_departure`. It keeps `planet`, `top`, `seen`, `wait`, `called` and each
+  mark's `own` data under `GameState.flags["clean_marks"]`.
+- A saved high mark or an old save can restore a finished scene without a performance.
+  New thresholds crossed together share one performance at the highest threshold.
+  This also groups new crossings during the first 25 s of free play after loading.
+- A reached mark can stand within 250 m. A point within 200 m of its base needs that
+  base built. The background pass builds one per frame when several are ready, including
+  during loading. Past 380 m it releases the node. Inside `see`, a waiting mark that
+  has yet to stand holds back until its performance begins.
+- The clock counts free play. Screens, building, launch, flight, film and loading hold
+  it. Moments and calls first become eligible at 25 s. Leave 90 s from the end of a
+  moment to the next start and 240 s between distant calls. The clocks are separate.
+- A moment needs quiet, grounded play with no sled, gauge, screen, film, dialogue,
+  waiting WREN line or competing surprise. Fog thickness above 1.45 can hold an
+  otherwise ready moment for up to 260 s of eligible checks.
+- The director marks a moment seen **before** starting `play()`. It tries the line
+  after 1.2 s, waiting up to 20 s more for the bar or the mark's own chat. A long
+  performance releases its hold on other surprises after 60 s even if it keeps running.
 
 ## One surprise at a time
 
@@ -79,7 +128,7 @@ It takes the share as reached, sets Lumi down beside it, waits for the moment, r
 | It says | What is on |
 |---|---|
 | `surprise` | anything that joined the group (marks themselves too) |
-| `race` | a race (`planet/races/races.gd`) |
+| `race` | a race or a yard game in progress (`Races.running`) |
 | `event` | a world event: a visitor for a photo, a robot with the hiccups, rain (`systems/events.gd`) |
 | `odd find` | an odd find in Lumi's hands (`story/odd_finds.gd`) |
 | `street` | a scene of Bellford's waking street (`planet/bellford/street_wakes.gd`) |
@@ -91,27 +140,37 @@ It takes the share as reached, sets Lumi down beside it, waits for the moment, r
 | `waking` | the title of a base that has just woken |
 | `beetle` | a scrap beetle that has seen him |
 
-The other way round, while a mark's moment is on, small talk, odd finds, the street, world events, parcels, evenings and Rime's passing pieces do not begin. Not held back: an animal walking in, the duck parade, the beetles and a base's title (they follow what the player does), so one of these can still begin during a mark's moment.
+Small talk, odd finds, the street, world events, parcels, evening announcements and
+Rime's passing pieces check for active surprises. An animal, a duck parade, a beetle
+or a base title can still arrive. A player can also join a waiting party.
 
-**A new kind of surprise joins with two lines.** From then on marks and everything that waits for a mark wait for it too:
+A new surprise must check `Surprises.on(world) == ""` before starting. Join the group
+in setup and report activity only while the moment runs.
 
 ```gdscript
-add_to_group(Surprises.GROUP)
-func surprise_on() -> bool:     # true from its first second to its last. It must end by itself, and soon
+func _ready() -> void:
+	add_to_group(Surprises.GROUP)
+
+func surprise_on() -> bool:
 	return _playing
 ```
 
-It does not wait for the others by itself: before it begins it asks `Surprises.on(world) == ""`. A line it says itself while it is on goes through `Banter.line_of(self, {"id": "my_thing", "beats": [{"juno": tr("...")}]})`: plain `Banter.play()` would be cut off, since small talk waits too. A mark's `chat()` does this already.
+For a line during the moment, use `line_of(self, beat_data)` on the world's
+`Banter` instance. A mark's `chat()` supplies its director as the speaker's owner.
 
 ## Traps
 
-- `play()` must end in what `stand()` builds. From the second time on there is only `stand()`.
-- When Lumi leaves during an `await`, the whole mark is freed and the rest never runs. Write `state()` before the await if it matters.
-- Reached with Lumi right there, a mark appears together with its moment: `stand()` and `play()` in one frame. Start `play()` from small, dark or below ground, or it pops.
-- A new node stands each time: member variables start fresh. Keep things in `state()` (numbers come back as 3.0).
-- `plan()` runs several times: work out places and `keep_free()` there, nothing else.
-- `keep_free()` holds on land and, since 24 December, on water: floating trash comes down elsewhere in its hex. A hex (10 m) that is kept free as a whole still gets its floating trash, because a lake has no other place for it and must stay cleanable: keep `half` at 4 m or less in water. What floated there before the mark was planned stays (only a dev tool does that).
-- `keep_free()` does not move the planet's own rocks, roads or houses. Look at the pictures.
-- `stand_point()` more than 90 m from where he works means he misses it: raise `see` for something big.
-- Prompts go through `use_at()`: it keeps E when a bale lies beside it. The text begins with `%s` and three spaces, `tr("%s   ring the post")`; the player's own key or button comes there. Never write a key's letter.
-- Never a timer the player must beat, never a price, never a held player: `play()` leaves him in control.
+- Finish `play()` in the state that `stand()` restores. In a close encounter they may
+  start in the same frame. Begin the animation small, dim or below ground.
+- Save important state before a wait. The mark can be freed while Lumi is away.
+  A new node has fresh member variables. Read counters from `state()` with `int()`
+  when needed because JSON can restore numbers as floats.
+- `plan()` runs during setup and before each build. `keep_free()` reserves space only
+  during initial planning. It cannot move a planet's existing rocks, roads or houses.
+- On water, keep each half-extent at 4 m or less. Floating trash can move within
+  its hex. If the whole hex is reserved, trash must stay available to collect.
+- For a large mark choose a useful `stand_point()` and adjust `see` if necessary.
+- Register prompts through `use_at()` to keep priority beside a bale. A string begins
+  with `%s` and three spaces, as in `tr("%s   ring the post")`. The HUD shows the
+  player's binding. A callable must supply its own registry prompt.
+- Leave Lumi in control. Avoid fees and timed challenges.
