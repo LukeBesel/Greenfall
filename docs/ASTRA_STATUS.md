@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:46 UTC
+26 December 2026 · 14:47 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -172,7 +172,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G167 · unused-files | `team/astra-unused-files` | claimed | — | None, starting at `20c122b26` | How names put together in code were followed | None |
 | G154 · glued-words | `team/astra-glued-words` | claimed | — | None, starting at `20c122b26` | Examples before and after in all six languages | None |
 | G155 · one-word-one-thing | `team/astra-one-word-one-thing` | claimed | — | None, starting at `20c122b26` | python3 tools/words/check.py: 0 faults | None |
-| G182 · goal-tests-loose | `team/astra-goal-tests-loose` | claimed | — | None, starting at `77dbf9bf9` | Show for each that it still fails when a goal is dropped or two change places | None |
+| G182 · goal-tests-loose | `team/astra-goal-tests-loose` · [909d19afe](https://github.com/LukeBesel/Greenfall/commit/909d19afede325269d7d365b38ba99da7252beec) | CODE READY | [#620](https://github.com/LukeBesel/Greenfall/pull/620) | Two readers. Four files, 50 methods retained. Modeled goal insertion, missing keys, pair swaps, chapter order and two old saves. | GUT import, Verdance open and closed, route and old saves. No runner. | Watch the fixed 6/4 job count in test_goals_ochre_anvil.gd:245 for future additions. |
 | G185 · scale-receipt | `team/astra-scale-receipt` | claimed | — | None, starting at `77dbf9bf9` | Five planets, with and without Baler, active hub, trade; same number at each place or the reason beside it | None |
 | G181 · parts-travel-g181 | `team/astra-parts-travel-g181` · [9664bb20c](https://github.com/LukeBesel/Greenfall/commit/9664bb20c050425bb6f143f1fd21bb2834ab434e) | CODE READY | [#619](https://github.com/LukeBesel/Greenfall/pull/619) | Two readers. First flight and survey, shared, separate and returned worlds, 35,712 modeled comparisons and 24 translations. X01 already used the shorter branch name. | Godot import, map and campaign Parts suites, disk-backed mixed profiles, size and save/travel checks. Cases in the draft. | None |
 | X07 · weather-turn | `team/astra-weather-turn` | claimed | — | None, starting at `20c122b26` | First safe appearance of a spell, cancellation, no film, race or dialogue overlap, one per save and planet, regression tests. | None |
