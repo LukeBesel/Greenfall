@@ -12391,8 +12391,8 @@ msgid "Play with the mouse only"
 msgstr "[Þļàý ŵîţĥ ţĥé môûšé ôñļý ~~~~~]"
 
 #: tools/walk_museum.gd:91 ui/codex_screen.gd:842 ui/codex_screen.gd:897
-#: ui/codex_screen.gd:1014 ui/codex_screen.gd:1036 ui/treasure_shelf.gd:143
-#: ui/treasure_shelf.gd:272
+#: ui/codex_screen.gd:1014 ui/codex_screen.gd:1036 ui/treasure_shelf.gd:141
+#: ui/treasure_shelf.gd:277
 msgid "Not found yet"
 msgstr "[Ñôţ ƒôûñð ýéţ ~~]"
 
@@ -17249,39 +17249,39 @@ msgstr "[Véŕðàñçé ŵîļļ šţîļļ bé ĥéŕé. Šţàý àš ļôñ�
 msgid "Look at the star map"
 msgstr "[Ļôôķ àţ ţĥé šţàŕ màþ ~~~~]"
 
-#: ui/treasure_shelf.gd:103
+#: ui/treasure_shelf.gd:101
 msgid "%s's things"
 msgstr "[%s'š ţĥîñĝš ~]"
 
-#: ui/treasure_shelf.gd:103
+#: ui/treasure_shelf.gd:101
 msgid "TREASURES"
 msgstr "[ŢŔÉÀŠÛŔÉŠ ~]"
 
-#: ui/treasure_shelf.gd:106 ui/treasure_shelf.gd:116 ui/treasure_shelf.gd:125
+#: ui/treasure_shelf.gd:104 ui/treasure_shelf.gd:114 ui/treasure_shelf.gd:123
 msgid "%d of %d found"
 msgstr "[%d ôƒ %d ƒôûñð ~~]"
 
-#: ui/treasure_shelf.gd:113
+#: ui/treasure_shelf.gd:111
 msgid "Left behind by others"
 msgstr "[Ļéƒţ béĥîñð bý ôţĥéŕš ~~~~]"
 
-#: ui/treasure_shelf.gd:122
+#: ui/treasure_shelf.gd:120
 msgid "Turned up by the crew"
 msgstr "[Ţûŕñéð ûþ bý ţĥé çŕéŵ ~~~~]"
 
-#: ui/treasure_shelf.gd:139
+#: ui/treasure_shelf.gd:137
 msgid "Clear the trash near a base and look for a glint on the ground."
 msgstr "[Çļéàŕ ţĥé ţŕàšĥ ñéàŕ à bàšé àñð ļôôķ ƒôŕ à ĝļîñţ ôñ ţĥé ĝŕôûñð. ~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/treasure_shelf.gd:149
+#: ui/treasure_shelf.gd:147
 msgid "Found in %s"
 msgstr "[Fôûñð îñ %s ~]"
 
-#: ui/treasure_shelf.gd:168
+#: ui/treasure_shelf.gd:166
 msgid "Read the letter"
 msgstr "[Ŕéàð ţĥé ļéţţéŕ ~~]"
 
-#: ui/treasure_shelf.gd:233
+#: ui/treasure_shelf.gd:238
 msgid "%s, base %d"
 msgstr "[%s, bàšé %d ~]"
 
