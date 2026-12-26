@@ -1,5 +1,5 @@
 {
-  "_doc": "[v7arc] Tidewell's story block: planets.tidewell of data/story_arc.json (this file wins). gives, from, reason, answers, question, half, arrive and leave are unchanged. New keys, spoken by planet/planets/tidewell/sea_lines.gd: letter = said when Pim's Hill wakes; three_quarters = at 75% clean; finish = at 100%, Tidewell's finish moment: the tide comes in clean and the reef lights up; finish_toast = its notice. Data stays English; tr() at display. steps: the why lines of the generated base steps (hub_wake_N, also hub_fly_N and rocket_tier_N), read by the shared guidance code. answer / answer_toast = when Lumi answers the harbour radio at the signal tower, the end of the planet's story (planet/planets/tidewell/harbour_answer.gd).",
+  "_doc": "[v7arc] Tidewell's story block: planets.tidewell of data/story_arc.json (this file wins). gives, from, reason, answers, question, half, arrive and leave are unchanged. New keys, spoken by planet/planets/tidewell/sea_lines.gd: letter = said when Pim's Hill wakes; three_quarters = at 75% clean; finish = at 100%, Tidewell's finish moment: the tide comes in clean and the reef lights up; finish_toast = its notice. Data stays English; tr() at display. steps: the why lines of the generated base steps (hub_wake_N, also hub_fly_N and rocket_tier_N), read by the shared guidance code. answer / answer_toast = when Lumi answers the harbour radio at the signal tower, the end of the planet's story (planet/planets/tidewell/harbour_answer.gd). juno = what Juno says at a step of route.json: up to the signal tower, at the steps without radio: true (WREN leaves those to him, and nobody would say their lines), and at two mangrove islets, where WREN says only the first of the step's two lines.",
   "gives": {
     "fuel": 3,
     "power": 1
@@ -66,7 +66,17 @@
   },
   "juno": {
     "tw_pad": "Clear a little ground by the pad, Lumi. Then we listen.",
-    "tower": "This radio only plays the harbour's old call. A tower would let WREN through."
+    "tower": "This radio only plays the harbour's old call. A tower would let WREN through.",
+    "tw_dredger": "A Dredger lifts trash out of the water and leaves bales on the shore.",
+    "tw_haulbug": "The salt pans had carts for this once. A Haul Bug will do nicely.",
+    "tw_base3": "The pans can power more robots if you build the base up.",
+    "tw_crew10": "It took Corran a few years to spoil this sea. Let's see what ten robots can do.",
+    "tw_dredger_3": "Three Dredgers can work the deep channel between the islands.",
+    "tw_base4": "The salt works ran three shifts once. Let's build it up for our crew.",
+    "tw_crew15": "Four hundred people used to work this harbour. Fifteen robots and you will have to do.",
+    "tw_dredger_4": "The dredging plan calls the kelp beds waste. The fish would call them home.",
+    "tw_grove_3": "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you.",
+    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help."
   },
   "answer": [
     "Sent. Listen, the masts are passing it on, island to island: someone is here.",

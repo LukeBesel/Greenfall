@@ -1,0 +1,34 @@
+{
+ "It took Corran a few years to spoil this sea. Let's see what ten robots can do.": {
+  "de": "Corran hat ein paar Jahre gebraucht, um dieses Meer zu verderben. Mal sehen, was zehn Roboter schaffen.",
+  "es": "Corran tardó unos años en estropear este mar. A ver qué pueden hacer diez robots.",
+  "fr": "Corran a mis quelques années à abîmer cette mer. Voyons ce que dix robots peuvent faire.",
+  "ja": "Corranは数年でこの海をだめにした。ロボット10台で何ができるか、見てみよう。",
+  "pt_BR": "Corran levou alguns anos para estragar este mar. Vamos ver o que dez robôs conseguem fazer.",
+  "zh_CN": "Corran 用了几年把这片海弄坏了。看看 10 台机器人能做些什么吧。"
+ },
+ "The salt works ran three shifts once. Let's build it up for our crew.": {
+  "de": "Die Saline lief früher in drei Schichten. Bauen wir sie für unser Team aus.",
+  "es": "Las salinas llegaron a tener tres turnos. Vamos a ampliarlas para nuestro equipo.",
+  "fr": "Les salines tournaient autrefois en trois équipes. Agrandissons-les pour la nôtre.",
+  "ja": "製塩所は昔、三交代で動いていた。ぼくらのクルーのために大きくしよう。",
+  "pt_BR": "As salinas já funcionaram em três turnos. Vamos ampliá-las para a nossa equipe.",
+  "zh_CN": "盐场以前一天三班倒。我们把它扩建起来，给队伍用吧。"
+ },
+ "The dredging plan calls the kelp beds waste. The fish would call them home.": {
+  "de": "Im Baggerplan heißen die Tangwälder Abraum. Die Fische würden Zuhause dazu sagen.",
+  "es": "El plan de dragado llama «material estéril» a los bosques de algas. Los peces los llamarían hogar.",
+  "fr": "Pour le planning de dragage, les forêts d'algues sont des déblais. Pour les poissons, c'est la maison.",
+  "ja": "浚渫スケジュールでは、海藻の森は「不要な土砂」だ。魚たちなら「わが家」と呼ぶだろうね。",
+  "pt_BR": "O cronograma de dragagem chama as florestas de algas de material estéril. Os peixes chamariam de lar.",
+  "zh_CN": "疏浚计划把海带林叫作“覆盖层”。鱼儿会叫它“家”。"
+ },
+ "The ferry dock. Bring back the ferry's lost freight, then wake the Ferry Crane.": {
+  "de": "Der Fähranleger. Bring die verlorene Fracht der Fähre zurück, dann weck den Fährkran.",
+  "es": "El embarcadero. Recupera la carga perdida del ferri y luego despierta la Grúa del ferri.",
+  "fr": "L'embarcadère. Rapporte le fret perdu du ferry, puis réveille la Grue du ferry.",
+  "ja": "渡し場だ。フェリーのなくした積み荷を持ち帰ってから、渡し場のクレーンを起こそう。",
+  "pt_BR": "O cais da balsa. Traga de volta a carga perdida da balsa e depois desperte o Guindaste da balsa.",
+  "zh_CN": "渡口。先找回渡船丢失的货物，再唤醒渡口起重机。"
+ }
+}

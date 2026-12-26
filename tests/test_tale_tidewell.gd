@@ -4,7 +4,7 @@ extends GutTest
 ## the way to Rime is open he takes over Ruth's count of the lights, up to the last one at 100% clean.
 
 const DIR: String = "res://data/planets/tidewell/"
-const WORDS: String = "res://tools/words/new/playtest-tale-tidewell.json"
+const WORDS: Array[String] = ["res://tools/words/new/playtest-tale-tidewell.json", "res://tools/words/new/playtest-wren-heard.json"]
 const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
 const SeaLines := preload("res://planet/planets/tidewell/sea_lines.gd")
 const LOADED: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey",
@@ -238,7 +238,7 @@ func test_the_reason_to_wake_the_ferry_crane_is_on_the_card() -> void:
 
 
 ## Every text of both files has its six languages: in the game's own files already, or waiting in the
-## words file of this branch until the translations are joined.
+## words files until the translations are joined.
 func test_every_line_has_its_six_languages() -> void:
 	var texts: Array[String] = []
 	for c: Dictionary in _chapters():
@@ -254,7 +254,10 @@ func test_every_line_has_its_six_languages() -> void:
 		texts.append(str(s["steps"][id]["why"]))
 	for id: String in s["juno"]:
 		texts.append(str(s["juno"][id]))
-	var words: Dictionary = Economy.read_json(WORDS) if FileAccess.file_exists(WORDS) else {}
+	var words: Dictionary = {}
+	for path: String in WORDS:
+		if FileAccess.file_exists(path):
+			words.merge(Economy.read_json(path))
 	for lang: String in LANGS:
 		var t: Translation = load("res://locale/%s.po" % lang)
 		for en: String in texts:

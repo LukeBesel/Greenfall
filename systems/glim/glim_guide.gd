@@ -711,7 +711,7 @@ func task_cue(d: Dictionary, target: Dictionary, ob: Objectives) -> Dictionary:
 		_:
 			if own != "":
 				cue["text"] = own
-			elif not d.has("_goal") and not d.has("_planet"):
+			elif not d.has("_goal") and not d.has("_planet") and not d.get("radio", false):  # WREN says a radio step's line
 				var lines := Objectives.step_lines(d)
 				if not lines.is_empty():
 					cue["text"] = Objectives.glyphs(tr(str(lines[0])))

@@ -240,6 +240,9 @@ In `data/planets/<id>/route.json`:
   (`wait_flag`, `needs_bench`);
 - the generated base steps take their line from `story.json`: `"steps": {"hub_wake_3": {"why": "..."}}`
   (also `hub_fly_N`, `rocket_tier_N`);
+- a step's `"lines"` are spoken, never shown: WREN says the first one, and once Juno is along (every planet
+  after the first) only if the step has `"radio": true`. Without it, and for a second line, give Juno his words
+  in `story.json` (`"juno"`, Step 8b), or nobody says them (`tests/test_route_lines_heard.gd`);
 - a goal may have its own `"why"`, shown above its reward;
 - a `planet_pct` step with bases still to come after it also offers the flight to the next one.
 
