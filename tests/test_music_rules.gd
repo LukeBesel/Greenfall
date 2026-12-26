@@ -197,28 +197,28 @@ func test_quiet_minutes_after_the_pod_lands() -> void:
 	assert_true(d._wants_hush(), "and the built-in score stays quiet too")
 	assert_eq(Tunes.pick_next("verdance", "explore", 0.0, [], _rng), "", "nothing is picked before the CD")
 	assert_false(Tunes.radio_open(), "no radio before the CD")
-	# Finding it: Sunbaked at once, on the radio list, and a message with the key.
+	# Finding it: Dune Caravan at once, on the radio list, and a message with the key.
 	Tunes.find_first_cd()
 	if d.current() == "":  # the test's own director (Tunes.director() is the autoload's)
 		d.play_now(Tunes.first_cd_id())
-	assert_eq(Tunes.first_cd_id(), "sunbaked")
-	assert_eq(d.current(), "sunbaked", "the first CD's song plays at once")
-	assert_true(Tunes.first_cd_found() and Tunes.is_found("sunbaked") and Tunes.radio_open())
+	assert_eq(Tunes.first_cd_id(), "dune_caravan")
+	assert_eq(d.current(), "dune_caravan", "the first CD's song plays at once")
+	assert_true(Tunes.first_cd_found() and Tunes.is_found("dune_caravan") and Tunes.radio_open())
 	assert_false(Glim.is_found())
-	assert_true(Tunes.can_play_anywhere("sunbaked"), "the first song plays without Juno or a CD player")
+	assert_true(Tunes.can_play_anywhere("dune_caravan"), "the first song plays without Juno or a CD player")
 	assert_false(Tunes.find_first_cd(), "once")
 	# A controller walk can run immediately before this suite.
 	var previous_pad := Settings.last_input_pad
 	Settings.last_input_pad = false
-	assert_false("Juno" in Tunes.first_cd_text("sunbaked"), "Lumi has not met him yet")
+	assert_false("Juno" in Tunes.first_cd_text("dune_caravan"), "Lumi has not met him yet")
 	Glim.set_found(true)
-	var keyboard := Tunes.first_cd_text("sunbaked")
-	assert_string_contains(keyboard, "Sunbaked")
+	var keyboard := Tunes.first_cd_text("dune_caravan")
+	assert_string_contains(keyboard, "Dune Caravan")
 	assert_string_contains(keyboard, Settings.glyph("open_juno"))
 	assert_string_contains(keyboard, "Juno")
 	Settings.last_input_pad = true
-	var pad := Tunes.first_cd_text("sunbaked")
-	assert_string_contains(pad, "Sunbaked")
+	var pad := Tunes.first_cd_text("dune_caravan")
+	assert_string_contains(pad, "Dune Caravan")
 	assert_string_contains(pad, "three hundred years ago")
 	assert_true(pad.ends_with("\n" + Settings.glyph("open_juno")))
 	Settings.last_input_pad = previous_pad
@@ -229,7 +229,7 @@ func test_quiet_minutes_after_the_pod_lands() -> void:
 	var seen: Dictionary = {}
 	for i: int in 600:
 		seen[Tunes.pick_next("verdance", "explore", 0.0, [], _rng)] = true
-	assert_true(seen.has(MAIN) and seen.has("sunbaked") and seen.has("morning_shift"))
+	assert_true(seen.has(MAIN) and seen.has("dune_caravan") and seen.has("morning_shift"))
 	for id: String in seen:
 		assert_has(Tunes.found(), id, "unearned tracks never play")
 	assert_false(Tunes.is_found("clean_sweep"))

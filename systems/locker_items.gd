@@ -172,6 +172,9 @@ static func _merge(shared: Dictionary, local: Dictionary, world: String) -> Dict
 			songs["secrets"].append(secret)
 	if s.get("first_cd", false) or old_s.get("first_cd", false):
 		songs["first_cd"] = true
+		var had := old_s if old_s.get("first_cd", false) else s
+		if had.has("first_id"):
+			songs["first_id"] = had["first_id"]
 	songs["plays"] = _best(old_s, s, "plays")
 	songs["scratched"] = _case(old_s, s, recent, _dict(shared, "case_worlds").has(world), songs["found"])
 	out["songs"] = songs

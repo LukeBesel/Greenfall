@@ -1832,7 +1832,7 @@ func test_first_cd_waits_for_speech_then_shows_the_live_replay_controls() -> voi
 	var old_pad := Settings.last_input_pad
 	Settings.last_input_pad = false
 	bar.queue_line("Still speaking.", "wren")
-	finds._show_card(Tunes.first_cd_text("sunbaked"))
+	finds._show_card(Tunes.first_cd_text("dune_caravan"))
 	assert_false(CdFinds.reading_first_card(world))
 	assert_true(bar.is_busy("wren"))
 	assert_string_contains(finds.first_card_text, Settings.glyph("open_juno"))
@@ -1841,7 +1841,7 @@ func test_first_cd_waits_for_speech_then_shows_the_live_replay_controls() -> voi
 	bar.clear()
 	finds._reveal_card()
 	assert_true(CdFinds.reading_first_card(world))
-	assert_string_contains(finds.first_card_text, "Sunbaked")
+	assert_string_contains(finds.first_card_text, "Dune Caravan")
 	assert_true(finds.first_card_text.ends_with("\n" + Settings.glyph("open_juno")))
 	world.wren._process(0.3)
 	assert_eq(world.wren.queued(), 1)
@@ -1849,13 +1849,13 @@ func test_first_cd_waits_for_speech_then_shows_the_live_replay_controls() -> voi
 	world.wren._process(0.3)
 	assert_eq(world.wren.queued(), 0)
 	Glim.set_found()
-	assert_true(Tunes.first_cd_text("sunbaked").ends_with("\n" + Settings.glyph("open_juno")))
+	assert_true(Tunes.first_cd_text("dune_caravan").ends_with("\n" + Settings.glyph("open_juno")))
 	Settings.last_input_pad = old_pad
 
 
 func test_the_first_cd_card_holds_new_speech_then_juno_reads_the_current_task() -> void:
 	var finds := _cd_finds()
-	finds._show_card(Tunes.first_cd_text("sunbaked"))
+	finds._show_card(Tunes.first_cd_text("dune_caravan"))
 	assert_true(CdFinds.reading_first_card(world))
 	assert_false(Glim.is_found())
 	world.wren.speak("Before the robot", 1, false, func() -> bool: return card.step == 0)

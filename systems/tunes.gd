@@ -7,7 +7,7 @@ extends RefCounted
 ## - A song whose file is missing is skipped everywhere, so new MP3s can be dropped in by id.
 ## - Songs with unlock "start" are owned at once. CDs come from rubble, treasure or a curiosity.
 ##   Owned CDs live in GameState.flags.songs.found, in discovery order.
-## - The first CD starts the owned-song shuffle. Sunbaked travels with Lumi. Other CDs
+## - The first CD starts the owned-song shuffle. Its song travels with Lumi. Other CDs
 ##   play on the yard's CD player, or anywhere after Glim's Music upgrade.
 
 const PATH: String = "res://data/songs.json"
@@ -390,7 +390,7 @@ static func secret_hint(id: String) -> String:
 		return ""
 	var flag := str(song(id)["secret"])
 	if secret_earned(id):
-		return TranslationServer.translate("To get this CD, first find Sunbaked by the landing pad.") if not first_cd_found() else ""
+		return TranslationServer.translate("To get this CD, first find %s by the landing pad.") % TranslationServer.translate(title(first_cd_id())) if not first_cd_found() else ""
 	match flag:
 		"jukebox_encore":
 			if bool(GameState.flags.get("egg_jukebox", false)):
@@ -693,9 +693,18 @@ static func first_cd_cfg() -> Dictionary:
 	return v if v is Dictionary else {}
 
 
+## This save's first CD: the one Lumi found (flags.songs.first_id; none noted: a save from when it
+## was "old_song"), else the one waiting for him.
+static func first_cd_song() -> String:
+	var c: Dictionary = first_cd_cfg()
+	if bool(st().get("first_cd", false)):
+		return str(st().get("first_id", c.get("old_song", c.get("song", ""))))
+	return str(c.get("song", ""))
+
+
 ## The first CD's song ("" when there is none or its file is missing: then nothing is gated).
 static func first_cd_id() -> String:
-	var id: String = str(first_cd_cfg().get("song", ""))
+	var id: String = first_cd_song()
 	return id if id != "" and has_file(id) else ""
 
 
@@ -735,6 +744,7 @@ static func find_first_cd() -> bool:
 	if id == "" or bool(st().get("first_cd", false)):
 		return false
 	st()["first_cd"] = true
+	st()["first_id"] = id
 	Once.take("toast_first_cd")
 	grant(id, true)
 	_first_disc_bonus()
@@ -747,7 +757,7 @@ static func find_first_cd() -> bool:
 
 
 ## One disc, two tracks. The extra track joins the shuffle without counting as
-## another pickup or interrupting Sunbaked. Apply it to existing collections too.
+## another pickup or interrupting the first song. Apply it to existing collections too.
 static func _first_disc_bonus() -> void:
 	var bonus := str(first_cd_cfg().get("bonus_track", ""))
 	if bonus.is_empty() or not first_cd_found() or is_secret(bonus) or not has_file(bonus):

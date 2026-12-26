@@ -9,7 +9,7 @@ extends RefCounted
 ##      "Pick up" prompt; E lifts it in, it is kept, the one line says where, it is gone from the ground;
 ##   3. Pause > Keepsakes (clicks) opens on the Treasures tab with its card;
 ##   4. quit and Continue: still kept, not lying there again, the spot the same;
-##   5. Sunbaked under a scoop of trash, then a hop to Garden Row. Its hidden CD lies under the trash. With E the song is
+##   5. Dune Caravan under a scoop of trash, then a hop to Garden Row. Its hidden CD lies under the trash. With E the song is
 ##      found for good, the line names the radio key, and the radio lists it;
 ##   6. kill and Continue: the CD stays found and is not lying there again.
 ## --walk-treasures[=S] (after S s, default 8): [walk-treasures] lines, exit 1 on a failure.
@@ -143,12 +143,12 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var spots2: Dictionary = GameState.flags.get("treasure_spots", {})
 	_check(str((spots2.get("tin_rocket", {}) as Dictionary).get("pos", [])) == str(spot0), "the saved spot is the same")
 
-	# 5. Collect Sunbaked before looking for Garden Row's hidden CD.
+	# 5. Collect Dune Caravan before looking for Garden Row's hidden CD.
 	if not Tunes.first_cd_found():
 		Tunes.st()["first_s"] = float(Tunes.first_cd_cfg()["after_s"])
 		EventBus.junk_scooped.emit("", WalkHome.p.global_position)  # tools/walk_radio.gd scoops real trash for it
 		await tree.create_timer(CdFinds.FIRST_LOOK_S + 1.5).timeout
-	_check(Tunes.first_cd_found() and Tunes.is_found("sunbaked"), "the first CD is Sunbaked")
+	_check(Tunes.first_cd_found() and Tunes.is_found("dune_caravan"), "the first CD is Dune Caravan")
 	var cds: Array[Dictionary] = Treasures.cds("verdance")
 	var cd: Dictionary = {}
 	for d: Dictionary in cds:
@@ -170,7 +170,7 @@ static func run_dev(p_so: SliceOrbit) -> void:
 	var cn: Node3D = c["node"]
 	var cat: Vector3 = cn.global_position
 	_check(not cn.visible and not Tunes.is_found(song), "the CD lies under the trash, not found yet")
-	_check(Tunes.radio_open(), "the radio opened when Lumi found Sunbaked")
+	_check(Tunes.radio_open(), "the radio opened when Lumi found Dune Caravan")
 	(WalkHome.w.field as SphereField).force_clean(int(c["hex"]))
 	await tree.create_timer(1.2).timeout
 	_check(cn.visible, "its hex clean: the CD shows")

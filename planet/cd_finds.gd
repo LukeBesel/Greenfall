@@ -247,6 +247,10 @@ func _place_first() -> void:
 		return
 	var key: String = FIRST_KEY + song
 	var hid: int = -1
+	for old: Variant in pending().keys():  # a save whose first CD lay out with another song
+		if str(old).begins_with(FIRST_KEY) and str(old) != key:
+			pending()[key] = pending()[old]
+			pending().erase(old)
 	var p: Variant = pending().get(key)
 	if p is Dictionary and int((p as Dictionary).get("hub", -1)) == 0:
 		hid = int((p as Dictionary).get("hex", -1))
@@ -352,7 +356,7 @@ static func reading_first_card(slice: Node) -> bool:
 
 
 func _show_card(text: String) -> void:
-	_restore()  # CDs lying in old saves wait until Sunbaked has joined the collection.
+	_restore()  # CDs lying in old saves wait until the first one has joined the collection.
 	first_card_text = text
 	Tunes.st()["card_due"] = true  # saved until _reveal_card shows it: a save while it waits brings it back on Continue
 	var layer := CanvasLayer.new()
