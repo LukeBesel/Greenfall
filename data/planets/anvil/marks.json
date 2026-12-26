@@ -1,0 +1,6 @@
+{
+  "_doc": "Something new at each 'Clean N%' step (docs/CLEAN_MARKS.md): one small story, the gate of Cinder Gate. The base is named after a gate that nobody remembers. The crew keeps back pieces of scrap, and bit by bit a garden gate stands again: Anvil's very first job, paid for in apples, long before the ship parts. It gives away nothing of the counting robot or the ending. Each thing is planet/planets/anvil/marks/<id>.gd.",
+  "marks": [
+    {"id": "gateposts", "pct": 0.01, "site": 0, "see": 42, "juno": "Two gateposts. So there was a gate at Cinder Gate. Where did it go?", "call": "Something is sticking out of the cinders at Cinder Gate."}
+  ]
+}
