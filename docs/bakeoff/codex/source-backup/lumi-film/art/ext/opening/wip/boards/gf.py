@@ -7,7 +7,7 @@ from PIL import Image, ImageFilter
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../../.."))
 OUT = REPO + "/art/ext/opening/boards"
-SCR = "/tmp/claude-0/s/546101069151/scratchpad/boards"
+SCR = os.path.join(OUT, "intermediates")
 SMALL = os.environ.get("GF_SMALL", "0") == "1"
 W, H = (480, 270) if SMALL else (960, 540)
 SAMPLES = 20 if SMALL else int(os.environ.get("GF_SAMPLES", "48"))
@@ -713,6 +713,7 @@ def _depth_pass(path, scale):
 def render(name, haze=0.0, haze_scale=250.0, haze_col=None, bloom=0.35, bloom_thr=0.8, vignette=0.18, gain=1.0, lift=4, floor_tint=None):
     """Render -> depth haze -> bloom -> vignette -> safe range -> JPG in boards/."""
     sc = bpy.context.scene
+    os.makedirs(SCR, exist_ok=True)
     raw = f"{SCR}/{name}_raw.png"
     sc.render.filepath = raw
     bpy.ops.render.render(write_still=True)
