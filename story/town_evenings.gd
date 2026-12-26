@@ -709,7 +709,7 @@ static func stormy() -> bool:
 ## Nobody is talking, no screen, film, flight, race, storm, event, lesson or last story step has the player.
 func _may_speak() -> bool:
 	var lumi := _lumi()
-	if lumi == null or lumi.cine_hold or StoryScene.busy(world) or _planet_moment() or Races.on_screen(world) or stormy() or lumi.thermal.needs_gauge():
+	if lumi == null or lumi.cine_hold or StoryScene.busy(world) or _planet_moment() or Races.on_screen(world) or stormy() or lumi.thermal.needs_gauge() or Surprises.holds(world):
 		return false
 	if (world.has_method("any_screen_open") and world.any_screen_open()) or world.get("launching") == true:
 		return false

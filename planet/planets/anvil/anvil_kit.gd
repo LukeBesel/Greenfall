@@ -26,6 +26,9 @@ static func node(b: KitMesh.Builder, root: Node3D, nm: String, powered: bool) ->
 	var mi: MeshInstance3D = KitMesh.instance(b, b.state, powered)
 	mi.name = nm
 	root.add_child(mi)
+	if b.has_meta("lips"):
+		mi.set_meta("lips", b.get_meta("lips"))
+		mi.add_to_group("anvil_chimneys")
 	if powered and b.state != "broken":
 		for l: Dictionary in b.lights:
 			var o := OmniLight3D.new()
@@ -35,6 +38,7 @@ static func node(b: KitMesh.Builder, root: Node3D, nm: String, powered: bool) ->
 			o.light_energy = float(l.get("energy", 1.0))
 			o.shadow_enabled = false
 			_lamp_reach(o)
+			o.add_to_group("anvil_lamps")  # moths go round it (fauna/planets/anvil_life.gd)
 			root.add_child(o)
 	return mi
 
@@ -45,6 +49,14 @@ static func _lamp_reach(o: OmniLight3D) -> void:
 	if is_equal_approx(o.omni_range, 9.0) and is_equal_approx(o.light_energy, 2.0):
 		o.omni_range = 13.0
 		o.light_energy = 6.0
+
+
+## Marks a chimney's mouth (the builder's own space): bats live in it, kestrels hang over it
+## (fauna/planets/anvil_life.gd).
+static func lip(b: KitMesh.Builder, p: Vector3) -> void:
+	var at: PackedVector3Array = b.get_meta("lips", PackedVector3Array())
+	at.append(p)
+	b.set_meta("lips", at)
 
 
 ## A ready-made kit building placed on the site (it brings its own ground patch and clutter).
@@ -72,6 +84,8 @@ static func stack(b: KitMesh.Builder, t: Transform3D, h: float, r: float, seed_v
 	b.add("concrete", KitMesh.bevel_cylinder(r * 1.5, 3.0, 0.3, 8), t * x(Vector3.ZERO, Vector3(0, 22.5, 0)))
 	b.add("concrete", KitMesh.bevel_cylinder(r * 1.25, 0.6, 0.15, 8), t * x(Vector3(0, 3.0, 0), Vector3(0, 22.5, 0)))
 	var tt: Transform3D = t * x(Vector3(0, 3.6, 0))
+	if tt.basis.y.y > 0.9:  # (one lies on its side)
+		lip(b, tt * Vector3(0, h + 0.7, 0))
 	# Shell: a lathed profile with a bolted flange at every course.
 	var courses: int = maxi(3, int(h / 6.0))
 	var p := PackedVector3Array([Vector3(0, 0, 0), Vector3(r, 0, 1)])
