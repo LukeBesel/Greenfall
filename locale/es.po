@@ -2073,7 +2073,7 @@ msgstr "Camino iluminado: de %s a %s"
 msgid "%s   light every road"
 msgstr "%s   iluminar todos los caminos"
 
-#: planet/planets/ochre/ochre_lamp_switch.gd:79
+#: planet/planets/ochre/ochre_lamp_switch.gd:80
 msgid "Sam's lamp line is whole."
 msgstr "La línea de lámparas de Sam está completa."
 
@@ -2109,7 +2109,7 @@ msgstr "%s   volver a subir la caja"
 msgid "%s   plant it here"
 msgstr "%s   plantarla aquí"
 
-#: planet/planets/ochre/ochre_last_haul.gd:632
+#: planet/planets/ochre/ochre_last_haul.gd:634
 msgid "Load 42: delivered."
 msgstr "Carga 42: entregada."
 

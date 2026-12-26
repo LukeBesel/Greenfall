@@ -8,6 +8,14 @@ class World extends Node3D:
 	var interactables: Interactables
 
 
+## Lumi with a model of his own that can leave his body, as when he boards the rocket.
+class Walker extends Node3D:
+	var model := Node3D.new()
+
+	func _init() -> void:
+		add_child(model)
+
+
 var world: World
 var land: OchreHinter
 var all: OchreMoments
@@ -186,6 +194,22 @@ func test_the_wood_is_hidden_with_him_aboard_the_rocket() -> void:
 	lumi.visible = true
 	m._process(0.0)
 	assert_true(wood.visible)
+
+
+## Boarding moves his model to the cockpit; his body stays beside the ship.
+func test_the_wood_goes_with_him_into_the_rocket() -> void:
+	lumi = Walker.new()
+	world.add_child(lumi)
+	land.focus = lumi
+	_five(m)
+	var c: Dictionary = _at("kettle")
+	_play("kettle", 1)
+	var wood: Node3D = c["n"]["wood%d" % m._carry]
+	m._process(0.0)
+	var at: Vector3 = wood.global_position
+	(lumi as Walker).model.position = Vector3(3.0, 0.0, 4.0)
+	m._process(0.0)
+	assert_almost_eq(wood.global_position.distance_to(at), 5.0, 0.01)
 
 
 func test_a_save_in_the_middle_comes_back() -> void:
