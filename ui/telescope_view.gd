@@ -48,9 +48,9 @@ var _dist: float = 62.0
 var _focus := Vector3.ZERO
 var _focus_goal := Vector3.ZERO
 var _look_i: int = 0
+var _zoom: Tween
 var _spot_t: Dictionary = {}
 var _drag: bool = false
-var _zoom_tw: Tween
 
 
 func _ready() -> void:
@@ -98,8 +98,7 @@ func close_view() -> void:
 	if not is_open:
 		return
 	is_open = false
-	if _zoom_tw:
-		_zoom_tw.kill()  # B while it zooms to a world: the view it would show is gone
+	_stop_zoom()
 	_root.visible = false
 	for c: Node in _root.get_children():
 		c.queue_free()
@@ -195,6 +194,7 @@ func _build() -> void:
 		c.queue_free()
 	_planet_nodes.clear()
 	_spot_t.clear()
+	_drag = false  # closed with the button still down: its release never came (see _notification)
 	_gather()
 	var size: Vector2 = _root.get_viewport_rect().size
 	_vp = SubViewport.new()
@@ -542,13 +542,19 @@ func _zoom_to(i: int, instant: bool = false) -> void:
 		_show_remote(i)
 		return
 	Audio.play("whoosh", 1.2, -10.0, 0.04, "menu")
-	if _zoom_tw:
-		_zoom_tw.kill()
-	var tw := create_tween()
-	_zoom_tw = tw
-	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
-	tw.tween_callback(_show_remote.bind(i))
-	tw.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)
+	_stop_zoom()
+	_zoom = create_tween()
+	_zoom.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 0.0, 1.0, 0.35)
+	_zoom.tween_callback(_show_remote.bind(i))
+	_zoom.tween_method(func(v: float) -> void: _lens.set_shader_parameter("fade", v), 1.0, 0.0, 0.5)
+
+
+## The fade to a picked world ends with the telescope, and with the next pick: it still built its
+## picture after closing, in a view that was gone, and two picks in a row built two.
+func _stop_zoom() -> void:
+	if _zoom:
+		_zoom.kill()
+	_zoom = null
 
 
 func _suns_for(planet_id: String, au: float) -> Dictionary:
@@ -573,6 +579,7 @@ func _suns_for(planet_id: String, au: float) -> Dictionary:
 
 func _show_remote(i: int) -> void:
 	mode = "remote"
+	picked = i  # the focus can move on to another world while the picture fades: the readings and the care package went there
 	_clear_scene()
 	_lens.set_shader_parameter("vignette", 0.6)
 	var en: Dictionary = entries[i]
@@ -895,6 +902,13 @@ func _on_view_input(ev: InputEvent) -> void:
 			_dist = minf(_dist + 4.0, _dist_range().y)  # [camp]
 	elif ev is InputEventMouseMotion and _drag:
 		_yaw -= drag_turn(ev as InputEventMouseMotion)
+
+
+## A button let go in another window: its release never comes here. The engine lets go for a control that
+## is hidden or whose window loses the focus, but keeps that event from scripts (Control._call_gui_input).
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_drag = false
 
 
 func _unhandled_input(ev: InputEvent) -> void:

@@ -215,8 +215,6 @@ func _ready() -> void:
 		var dir := -1 if arrow == _page_left else 1
 		arrow.draw.connect(func() -> void:
 			arrow.draw_polyline(PackedVector2Array([Vector2(18-dir*4,44),Vector2(18+dir*4,54),Vector2(18-dir*4,64)]),TEXT,2.1,true))
-	_page_left.accessibility_name = tr("Previous")
-	_page_right.accessibility_name = tr("Next")
 	_root.visible = false
 	set_process(false)
 	if DevHooks.has("show-records"):
@@ -237,7 +235,6 @@ func _build_volume() -> void:
 	_volume.min_value = 0
 	_volume.max_value = 100
 	_volume.step = 1
-	_volume.accessibility_name = tr("Music volume")
 	_volume.add_theme_stylebox_override("slider",UITheme.box(Color(ICE,0.2),Color.TRANSPARENT,0,3,2))
 	for style in ["grabber_area","grabber_area_highlight"]:
 		_volume.add_theme_stylebox_override(style,UITheme.box(ICE,Color.TRANSPARENT,0,3,2))
@@ -350,6 +347,12 @@ func open() -> void:
 	_count.position.x = 1059 if _hint.visible else 1108
 	_close_tip()
 	_hint.accessibility_name = tr("Close")
+	# With the other words here: set once when the game was built, they stayed in the language of that moment.
+	_page_left.accessibility_name = tr("Previous")
+	_page_right.accessibility_name = tr("Next")
+	_volume.accessibility_name = tr("Music volume")
+	_fits[0].text = tr("Forward")
+	_fits[1].text = tr("Backward")
 	_count.text = "CD   %02d / %02d" % [Tunes.found_count(), Tunes.listed().size()]
 	_volume.set_value_no_signal(roundf(Settings.songs_volume*100))
 	_level.text = "%d%%" % roundi(Settings.songs_volume*100)
@@ -789,7 +792,7 @@ func _build_styles() -> void:
 	_options.add_theme_constant_override("separation",8)
 	_look.add_child(_options)
 	for side in [false,true]:
-		var b := _button(990 if not side else 1103,353,109,39,tr("Backward") if side else tr("Forward"),_fit_cap.bind(side))
+		var b := _button(990 if not side else 1103,353,109,39,"",_fit_cap.bind(side))
 		_fits.append(b)
 
 

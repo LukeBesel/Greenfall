@@ -299,7 +299,7 @@ func repair_bench() -> void:
 		set_bench_ok(true)
 		repairing = false
 		if p_in is PlayerInput:
-			(p_in as PlayerInput).enabled = true
+			(p_in as PlayerInput).enabled = not SphereCommand.open_in(world)  # the robots' map, opened meanwhile, has the move keys; closing it gives them back
 		if not fresh:
 			GameState.inc_stat("bench_repaired")
 		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Earn cubes at the bin, then press %s here to upgrade.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph

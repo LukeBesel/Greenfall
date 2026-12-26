@@ -299,6 +299,7 @@ func _base_size() -> Vector2i:
 
 
 func _build_view() -> void:
+	_dragging = false  # closed with the button still down: a closed photo mode does not hear its release
 	var root: Window = get_tree().root
 	_bg = CanvasLayer.new()
 	_bg.layer = -100
@@ -821,6 +822,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_t_yaw -= turn.x
 		_t_pitch -= turn.y
 		get_viewport().set_input_as_handled()
+
+
+## The button let go in another window: its release never comes here, and back in the game the camera
+## turned with every move of the mouse until a click.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT]:
+		_dragging = false
 
 
 ## [hud2] How far a mouse drag turns the photo camera (yaw, pitch in radians), read like the play

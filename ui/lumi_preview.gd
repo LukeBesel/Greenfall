@@ -214,6 +214,12 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+## Let go in another window, or with this page gone: the engine keeps that release from scripts.
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_VISIBILITY_CHANGED]:
+		_drag = false
+
+
 func _process(delta: float) -> void:
 	if model == null:
 		return
