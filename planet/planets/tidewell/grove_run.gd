@@ -431,8 +431,11 @@ func _help(i: int, k: int) -> void:
 	var most: int = int(cfg["islets"][i].get("roots", 0))
 	if most <= 0 or _full():
 		return
+	var ahead: Array = _ahead(i, k).slice(0, most)
+	if ahead.is_empty():
+		return  # nothing left to clear
 	var t: Tween = create_tween()
-	for o: int in _ahead(i, k).slice(0, most):
+	for o: int in ahead:
 		t.tween_interval(ROOTS_S)
 		t.tween_callback(_clear_spot.bind(i, o))
 

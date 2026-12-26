@@ -5,7 +5,8 @@ extends Node3D
 ## farther out a pod of dolphins that likes boats, pelicans in a row low over the water, and once Kelp
 ## Shallows is awake terns that hover, drop into the sea and rise again (two gulls until then). When
 ## the song under the water is over, its two whales pass far out from time to time. A gull sits on the
-## sign Mr. Haddow put up against gulls.
+## sign Mr. Haddow put up against gulls. On the long sail to Turtle Islet the boat overtakes sea turtles, a few
+## more each time, all on their way to the one that lies in a net there ("trek": metres left to the islet).
 ##
 ## Names, Codex pages and photos: data/planets/tidewell/fauna.json ("where": "own"). Numbers:
 ## sea_life.json. Nothing here is saved, except what has been seen (the same lists as Fauna's).
@@ -91,6 +92,9 @@ var _sign_turn: float = 0.0
 var _t: float = 0.0
 var _photo: Node
 var _props_key: int = 0
+var _trek_way: RefCounted        # sea_way.gd: the grove's way to Turtle Islet, while he sails it
+var _trek_met: Array[int] = []   # groups of turtles he has caught up with on this sail
+var _trek_line: Dictionary = {}  # what Juno and Lumi still have to say about them
 
 
 func _init() -> void:
@@ -153,6 +157,7 @@ func _process(delta: float) -> void:
 		_look_t = LOOK_S
 		_look()
 	_tend_whales(delta)
+	_tend_trek()
 	if ones.is_empty() and _sign == null and _wet.is_empty():
 		if not _counts.is_empty():
 			_draw()
@@ -463,6 +468,9 @@ func _school(o: One, dt: float) -> void:
 
 ## Slow strokes under the surface; up for a few breaths with the head out, then down out of sight.
 func _turtle(o: One, dt: float) -> void:
+	if o.what == "trek":
+		_trek(o, dt)
+		return
 	if o.sea_t == 0.25:
 		_roam(o, 1.4)
 	match o.what:
@@ -499,6 +507,32 @@ func _turtle(o: One, dt: float) -> void:
 	o.pitch = lerpf(o.pitch, clampf((-0.1 if o.what == "down" else 0.0) + (0.1 if o.what == "up" else 0.0), -0.2, 0.2), minf(dt * 1.5, 1.0))
 	o.phase += dt * (1.6 + slow * 2.2)
 	o.gait = 0.5
+
+
+## On its way: steady strokes along the boat's way, a little beside it, with the head out every few seconds.
+func _trek(o: One, dt: float) -> void:
+	if _trek_way == null:
+		o.what = "swim"  # he turned back or is there: they go on as the others do
+		o.goal = o.up
+		return
+	o.clock += dt
+	if o.sea_t == 0.25:
+		var m: float = float(_trek_way.nearest_m(o.up * _field.grid.radius_m)) + 9.0
+		var up: Vector3 = _trek_way.at(m)
+		var on: Vector3 = (_trek_way.at(m + 4.0) - _trek_way.at(m - 4.0)).slide(up).normalized()
+		o.goal = (up + on.cross(up) * o.side.x / _field.grid.radius_m).normalized()
+	var breath: bool = fposmod(o.clock, 9.0) < 3.4
+	o.h = lerpf(o.h, -0.035 if breath else -float(DEEP["sea_turtle"]), minf(dt * 1.2, 1.0))
+	o.head = lerpf(o.head, -0.42 if breath else 0.0, minf(dt * 1.8, 1.0))
+	if fposmod(o.clock, 9.0) >= 1.2 and fposmod(o.clock - dt, 9.0) < 1.2 and _gone_m(o) < 40.0:
+		_ring(_ahead_of(o, 0.55 * o.size), 1.5, 2.6)
+		_say(o, -14.0)
+	o.speed = lerpf(o.speed, float(cfg["trek"]["speed"]), minf(dt, 1.0))
+	_steer(o, o.goal, 0.6, dt)
+	o.roll *= 0.5
+	o.pitch = lerpf(o.pitch, 0.08 if breath else 0.0, minf(dt * 1.5, 1.0))
+	o.phase += dt * 4.2
+	o.gait = 0.7
 
 
 func _ray(o: One, dt: float) -> void:
@@ -800,6 +834,62 @@ func _bring_whales() -> bool:
 		_whale_age = 0.0
 		return true
 	return false
+
+
+# --- The turtles on their way ------------------------------------------------------------------------
+
+## The way he sails now, if it leads to the islet with the turtle in the net; else null.
+func _way_to_her() -> RefCounted:
+	if grove == null or not is_instance_valid(grove) or not grove.ready_ or not grove.loaded() or not grove.active() or not grove.mail.boat.aboard:
+		return null
+	var to: int = grove.islet_now()
+	return grove._way if grove._way_to == to and to < grove.count() and grove._find(to) == "turtle" else null
+
+
+func _tend_trek() -> void:
+	_trek_way = _way_to_her()
+	if _trek_way == null:
+		_trek_met.clear()
+		_trek_line = {}
+		return
+	if not _trek_line.is_empty():
+		var banter: Node = world.get_node_or_null("Banter")
+		if banter == null or banter.call("aside", _trek_line):
+			_trek_line = {}
+	var c: Dictionary = cfg["trek"]
+	var here: float = _trek_way.nearest_m(_lumi)
+	for g: int in (c["left_m"] as Array).size():
+		var m: float = float(_trek_way.length_m()) - float(c["left_m"][g])
+		if g in _trek_met or m < here + 20.0 or m > here + float(c["see_m"]):
+			continue
+		_trek_met.append(g)
+		_bring_trek(m, int(c["n"][g]))
+		if g == 1:
+			_trek_line = {"id": "tw_trek", "beats": [{"juno": tr("Turtles. They're going our way.")}]}
+		elif g == 5:
+			_trek_line = {"id": "tw_trek", "beats": [{"lumi": tr("All of them to the same islet.")}, {"juno": tr("Then somebody there needs them. Or us.")}]}
+
+
+## n of them round a point of the way: on both sides of the boat's lane, one behind the other.
+func _bring_trek(m: float, n: int) -> void:
+	var beside: Array = cfg["trek"]["beside_m"]
+	for k: int in n:
+		var at: float = m - 3.6 * floorf(k * 0.5)
+		var up: Vector3 = _trek_way.at(at)
+		var on: Vector3 = (_trek_way.at(at + 4.0) - _trek_way.at(at - 4.0)).slide(up).normalized()
+		var o: One = _new("sea_turtle", k + 1)  # not counted among those that live here
+		o.side.x = _rng.randf_range(float(beside[0]), float(beside[1])) * (1.0 if k % 2 == 0 else -1.0)
+		o.up = (up + on.cross(up) * o.side.x / _field.grid.radius_m).normalized()
+		if not _field.is_water(_field.grid.cell_at(o.up)):
+			continue
+		o.fwd = on.slide(o.up).normalized()
+		o.goal = o.up
+		o.h = -float(DEEP["sea_turtle"])
+		o.size *= float(cfg["trek"]["size"])
+		o.what = "trek"
+		o.clock = _rng.randf_range(0.0, 9.0)
+		o.speed = float(cfg["trek"]["speed"])
+		ones.append(o)
 
 
 func _set_whale(w: Node3D, at: Vector3, ahead: Vector3) -> void:

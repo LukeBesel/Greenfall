@@ -91,10 +91,23 @@ static func _mat(key: String) -> Material:
 			"paint": m = EggProps.paint(0.42)
 			"matt": m = EggProps.paint(0.88)
 			"glow": m = Mats.lamp(Color(1.0, 0.72, 0.4), 1.5)
-			"dark": m = Mats.metal("dark_steel")
-			_: m = Mats.metal(key)  # chrome, steel, brass
+			"dark": m = _weathered("dark_steel", 1.0)
+			"steel": m = _weathered("steel", 0.5)
+			_: m = Mats.metal(key)  # chrome, brass
 		_mats[key] = m
 	return _mats[key]
+
+
+## Steel that has stood outside: half as shiny, so that it has a grey of its own. Bare metal only mirrors the sky,
+## and thin rods and blades out in a yard were black.
+static func _weathered(kind: String, light: float) -> Material:
+	var m: StandardMaterial3D = Mats.metal(kind).duplicate()
+	if kind == "steel":
+		m.albedo_texture = null  # its picture is of rusty plate: that is for the dark iron
+	m.metallic = 0.45
+	m.roughness = 0.5
+	m.albedo_color = Color(light, light * 1.01, light * 1.04)
+	return m
 
 
 static func _meshes(kind: String) -> Dictionary:

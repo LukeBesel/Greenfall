@@ -27,6 +27,7 @@ func _run() -> void:
 		await tree.process_frame
 	var fun: AnvilFun = AnvilFun.of(_world)
 	await tree.create_timer(2.0).timeout
+	RenderingServer.render_loop_enabled = not _pictures()
 	var tutorial: Tutorial = _world.get("tutorial") as Tutorial
 	if tutorial and not tutorial.done():
 		tutorial.skip()
@@ -75,12 +76,19 @@ static func _clean(fun: AnvilFun, i: int, want: float) -> void:
 	dev.call("clean_cells", fun.purpose.so, PackedInt32Array(region.slice(0, int(region.size() * want))), 3)
 
 
+func _pictures() -> bool:
+	return DisplayServer.get_name() != "headless" and DevHooks.has("fun-shots")
+
+
+## Only the pictured frames are drawn: a computer without a graphics card would need an hour for the rest.
 func _snap(name_: String) -> void:
-	if DisplayServer.get_name() == "headless" or not DevHooks.has("fun-shots"):
+	if not _pictures():
 		return
-	await get_tree().create_timer(1.0).timeout
-	await RenderingServer.frame_post_draw
+	RenderingServer.render_loop_enabled = true
+	for k: int in 6:  # the camera and the light settle
+		await RenderingServer.frame_post_draw
 	var dir: String = DevHooks.get_s("fun-shots", "/tmp")
 	DirAccess.make_dir_recursive_absolute(dir)
 	DevHooks.save_viewport("%s/%s_%s.png" % [dir, _label, name_])
+	RenderingServer.render_loop_enabled = false
 	print("[fun] picture %s_%s" % [_label, name_])

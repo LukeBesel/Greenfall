@@ -655,11 +655,11 @@ msgstr "鳥たちはきみを気に入ったみたい。パンくず袋をコレ
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "このネコはきみを自分のものだと決めたらしい。%sだよ。これからはこの基地で暮らすって。"
 
-#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新しく発見：%s。図鑑に追加されたよ。"
 
-#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1109
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "写真を撮った：%s。コレクションに入ったよ。"
 
@@ -4626,6 +4626,18 @@ msgstr "旗飾りだ。マストから船首まで張ろう。"
 #: planet/planets/tidewell/mail_words.gd:80
 msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
 msgstr "もうひとつの旗飾り。これで、誰かが帰りを待っている船に見えるね。"
+
+#: planet/planets/tidewell/sea_life.gd:868
+msgid "Turtles. They're going our way."
+msgstr "カメだ。ぼくらと同じ方へ泳いでる。"
+
+#: planet/planets/tidewell/sea_life.gd:870
+msgid "All of them to the same islet."
+msgstr "みんな同じ小島へ向かってる。"
+
+#: planet/planets/tidewell/sea_life.gd:870
+msgid "Then somebody there needs them. Or us."
+msgstr "じゃあ、あそこで誰かが待ってるんだ。カメたちを。それか、ぼくらを。"
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"

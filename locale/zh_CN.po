@@ -655,11 +655,11 @@ msgstr "鸟儿们觉得你还不错。面包屑袋已加入你的收藏。"
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "这只猫认定你归她了。来认识一下%s吧。她现在住在这座基地。"
 
-#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "新发现：%s。已收入图鉴。"
 
-#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1109
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "拍到了：%s。已放进你的收藏。"
 
@@ -4626,6 +4626,18 @@ msgstr "一串彩旗。从桅杆一直挂到船头。"
 #: planet/planets/tidewell/mail_words.gd:80
 msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
 msgstr "另一串彩旗。现在它看起来像一艘有人在等的船了。"
+
+#: planet/planets/tidewell/sea_life.gd:868
+msgid "Turtles. They're going our way."
+msgstr "是海龟。它们跟我们同路。"
+
+#: planet/planets/tidewell/sea_life.gd:870
+msgid "All of them to the same islet."
+msgstr "全都游向同一座小岛。"
+
+#: planet/planets/tidewell/sea_life.gd:870
+msgid "Then somebody there needs them. Or us."
+msgstr "那就是那边有谁需要它们。或者需要我们。"
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"

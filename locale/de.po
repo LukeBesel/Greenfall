@@ -655,11 +655,11 @@ msgstr "Die Vögel finden dich jetzt ganz in Ordnung. Krümeltüte zu deiner Sam
 msgid "The cat has decided you're hers. Meet %s. She lives at this base now."
 msgstr "Die Katze hat beschlossen, dass du zu ihr gehörst. Darf ich vorstellen: %s. Sie wohnt jetzt an dieser Basis."
 
-#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:982 ui/subtitles.gd:902
+#: fauna/fauna.gd:3472 planet/planets/tidewell/sea_life.gd:1072 ui/subtitles.gd:902
 msgid "New sighting: %s. It's in the Codex now."
 msgstr "Neue Sichtung: %s. Steht jetzt im Kodex."
 
-#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1019
+#: fauna/fauna.gd:3563 planet/planets/tidewell/sea_life.gd:1109
 msgid "Photo taken: %s. It's in your Collection."
 msgstr "Foto gemacht: %s. Es ist in deiner Sammlung."
 
@@ -4626,6 +4626,18 @@ msgstr "Eine Wimpelkette. Sie kommt vom Mast zum Bug."
 #: planet/planets/tidewell/mail_words.gd:80
 msgid "The other string of flags. Now she looks like a boat that somebody is waiting for."
 msgstr "Die andere Wimpelkette. Jetzt sieht das Boot aus, als würde jemand darauf warten."
+
+#: planet/planets/tidewell/sea_life.gd:868
+msgid "Turtles. They're going our way."
+msgstr "Schildkröten. Sie wollen in unsere Richtung."
+
+#: planet/planets/tidewell/sea_life.gd:870
+msgid "All of them to the same islet."
+msgstr "Alle zur selben kleinen Insel."
+
+#: planet/planets/tidewell/sea_life.gd:870
+msgid "Then somebody there needs them. Or us."
+msgstr "Dann braucht sie dort jemand. Oder uns."
 
 #: planet/planets/tidewell/song_run.gd:452
 msgid "%s   read the page in the buoy"

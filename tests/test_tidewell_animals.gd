@@ -4,6 +4,7 @@ extends GutTest
 ## move is looked at with tools/tw_fauna_look.gd (--tw-fauna).
 
 const SeaLife := preload("res://planet/planets/tidewell/sea_life.gd")
+const SeaWay := preload("res://planet/planets/tidewell/sea_way.gd")
 const Life := preload("res://fauna/planets/tidewell_life.gd")
 const Own := preload("res://fauna/models/tidewell.gd")
 
@@ -60,7 +61,7 @@ func test_no_cats_no_deer_and_nobody_from_verdance() -> void:
 func test_the_sea_has_only_animals_with_a_page_and_a_model() -> void:
 	var sea: Node3D = autofree(SeaLife.new())
 	for id: String in sea.cfg:
-		if not sea.cfg[id] is Dictionary or id in ["whales", "gull"]:
+		if not sea.cfg[id] is Dictionary or id in ["whales", "gull", "trek"]:
 			continue
 		assert_true(FaunaModels.has(id), id)
 		assert_false(Codex.entry("animals:" + id).is_empty(), id)
@@ -152,3 +153,82 @@ func test_the_bank_is_the_drawn_shore() -> void:
 		wrong += 0 if quick == bank.dip(at) else 1
 	assert_eq(wrong, 0)
 	assert_false(bank.inland(-1))
+
+
+# --- The turtles on their way to Turtle Islet --------------------------------------------------------
+
+## The boat's way is set by hand.
+class Sailed extends SeaLife:
+	var way: RefCounted
+	func _way_to_her() -> RefCounted:
+		return way
+
+
+## A sea all round and a way of about 1,400 m over it.
+func _long_sail() -> Sailed:
+	var grid := SphereGrid.for_freq(48, GlobeSpec.HEX_M)
+	var cells := SphereCells.new(grid.cell_count())
+	cells.state.fill(5)
+	var sea := Sailed.new()
+	sea.world = autofree(Node3D.new())
+	add_child_autofree(sea)
+	sea.set_process(false)
+	sea.world = autofree(Node3D.new())
+	sea._field = SphereField.new(grid, SphereTerrain.new(grid, 4471), cells, 4471)
+	var line: Array = []
+	for m: int in range(0, 1400, 4):
+		var c: int = grid.cell_at(Vector3.UP.rotated(Vector3.RIGHT, m / grid.radius_m))
+		if line.is_empty() or c != line[-1]:
+			line.append(c)
+	sea.way = SeaWay.new(grid, line, grid.radius_m)
+	return sea
+
+
+func _sail(sea: Sailed, m: float) -> void:
+	sea._lumi = sea.way.at(m) * sea._field.grid.radius_m
+	sea._tend_trek()
+
+
+func test_he_overtakes_more_turtles_the_nearer_he_gets() -> void:
+	var sea: Sailed = _long_sail()
+	var long: float = sea.way.length_m()
+	assert_gt(long, 1300.0)
+	var groups: Array[int] = []
+	var m: float = 0.0
+	while m < long:
+		var before: int = sea.ones.size()
+		_sail(sea, m)
+		if sea.ones.size() > before:
+			groups.append(sea.ones.size() - before)
+			assert_gt(sea.ones[-1].up.angle_to(sea.way.at(m)) * sea._field.grid.radius_m, 15.0, "they do not come up beside the boat")
+		m += 5.0
+	assert_eq(groups, [1, 2, 2, 3, 4, 5] as Array[int])
+	_sail(sea, 100.0)
+	assert_eq(sea.ones.size(), 17, "each group once on a sail")
+	assert_eq(sea._groups("sea_turtle"), 0, "those that live by the shore come as before")
+
+
+func test_they_swim_along_the_way_beside_the_boat() -> void:
+	var sea: Sailed = _long_sail()
+	_sail(sea, sea.way.length_m() - float(sea.cfg["trek"]["left_m"][-1]) - 40.0)
+	assert_eq(sea.ones.size(), 5)
+	var o: Variant = sea.ones[0]
+	o.sea = sea._field.grid.radius_m
+	var from: float = sea.way.nearest_m(o.up * sea.way.radius)
+	for k: int in 400:
+		o.sea_t = 0.25 if k % 5 == 0 else 0.1
+		sea._trek(o, 0.05)
+	assert_almost_eq(float(sea.way.nearest_m(o.up * sea.way.radius)) - from, 48.0, 14.0, "20 s at its speed")
+	assert_between(float(sea.way.off_m(o.up * sea.way.radius)), 3.0, 13.0, "beside the lane, not under the boat")
+	assert_almost_eq(o.up.dot(o.fwd), 0.0, 0.01)
+
+
+func test_they_go_their_own_ways_when_he_is_there() -> void:
+	var sea: Sailed = _long_sail()
+	_sail(sea, sea.way.length_m() - float(sea.cfg["trek"]["left_m"][0]) - 40.0)
+	assert_gt(sea.ones.size(), 0)
+	sea.way = null
+	sea._tend_trek()
+	sea._trek(sea.ones[0], 0.1)
+	assert_eq(sea.ones[0].what, "swim")
+	assert_true(sea._trek_met.is_empty(), "the next sail there has them again")

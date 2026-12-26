@@ -4,6 +4,7 @@
   "keep_m": 95.0,
   "reef_fish": {"max": 3, "every_s": [1, 5], "planet": 0.0, "out_m": 40.0},
   "sea_turtle": {"max": 1, "max_after_grove": 3, "every_s": [15, 45], "every_after_grove_s": [6, 20], "planet": 0.0, "out_m": 42.0},
+  "trek": {"left_m": [1250, 1020, 800, 590, 390, 200], "n": [1, 2, 2, 3, 4, 5], "see_m": 62.0, "speed": 2.4, "size": 1.35, "beside_m": [5.5, 9.5]},
   "eagle_ray": {"max": 1, "every_s": [40, 110], "planet": 0.1, "out_m": 32.0},
   "dolphin": {"max": 1, "n": [3, 4], "every_s": [70, 180], "every_boat_s": [35, 100], "planet": 0.3, "stay_s": 50.0},
   "pelican": {"max": 1, "n": [3, 5], "every_s": [80, 200], "planet": 0.15},
