@@ -16,6 +16,9 @@ const CORAL := Color(0.83, 0.38, 0.42)
 const KELP := Color(0.32, 0.29, 0.1)
 const NOUGHT: String = "111101101101111"  # 3 by 5
 const ONE: String = "010110010010111"
+# A coral as six lines, two points each.
+const ARMS: Array[Vector2] = [Vector2(0, 0.36), Vector2(0, 0.08), Vector2(0, 0.14), Vector2(-0.25, -0.12), Vector2(0, 0.1), Vector2(-0.09, -0.27),
+	Vector2(0, 0.12), Vector2(0.12, -0.24), Vector2(0, 0.17), Vector2(0.27, -0.04), Vector2(-0.14, 0.0), Vector2(-0.27, 0.06)]
 
 static var _made: Dictionary = {}  # kind -> [[mesh, material], ...]
 
@@ -135,7 +138,7 @@ static func _reef_slate(b: Node3D) -> void:
 	_stone(b, Vector3(0.11, 0.06, 0.09), -0.1, -0.05, -30)
 	var slate := _group(b, Vector3(0, 0, 0.034), Vector3(-20, 5, 0))
 	TP._part(slate, T._slab(T._oval(0.11, 0.14, 0.22, 36), 0.009), T._worn(Color(0.84, 0.84, 0.8), Color(0.62, 0.64, 0.6), 1, 0.5), Vector3(0, 0.14, 0))
-	T._card(slate, 0.196, 0.25, T._pic("reef_page", 118, 150, _reef_page), Vector3(0, 0.14, 0.0056))
+	T._card(slate, 0.196, 0.25, T._pic("reef_page", 104, 132, _reef_page), Vector3(0, 0.14, 0.0056))
 	var line: Material = T._cloth(TP.ORANGE)
 	TP._part(slate, T._tube(T._curve([Vector3(0.09, 0.255, -0.008), Vector3(0.092, 0.262, 0.008), Vector3(0.112, 0.25, 0.014), Vector3(0.124, 0.18, 0.012), Vector3(0.121, 0.1, 0.011)], 5), 0.0022, 6), line, Vector3.ZERO)
 	T._pencil(slate, Vector3(0.121, 0.056, 0.011), Vector3(0, 0, 180), 0.1)
@@ -156,10 +159,10 @@ static func _reef_page(p: Vector2) -> Color:
 	var q := Vector2(fposmod(p.x * 2.0, 1.0) - 0.5, (fposmod(p.y * 2.0, 1.0) - 0.5) * 1.27)
 	var pink: bool = i.x == 1 and i.y == 1
 	var d: float = 1.0
-	var lean: float = 0.05 * sin(i.x * 2.0 + i.y * 3.0)
-	for l: Array in [[Vector2(0, 0.36), Vector2(0, 0.08)], [Vector2(0, 0.14), Vector2(-0.25, -0.12)], [Vector2(0, 0.1), Vector2(-0.09 + lean, -0.27)],
-			[Vector2(0, 0.12), Vector2(0.12 + lean, -0.24)], [Vector2(0, 0.17), Vector2(0.27, -0.04)], [Vector2(-0.14, 0.0), Vector2(-0.27, 0.06)]]:
-		d = minf(d, T._ln(q, l[0], l[1]))
+	var bent := Vector2(q.x + 0.08 * sin(i.x * 2.0 + i.y * 3.0) * (0.36 - q.y), q.y)  # no two are quite alike
+	if absf(bent.x) < 0.34 and absf(bent.y - 0.05) < 0.39:
+		for k: int in range(0, ARMS.size(), 2):
+			d = minf(d, T._ln(bent, ARMS[k], ARMS[k + 1]))
 	if pink:
 		if d < 0.045:
 			return CORAL.darkened(0.12 * absf(sin(q.x * 40.0 + q.y * 31.0)))
@@ -258,10 +261,12 @@ static func _paper_spyglass(b: Node3D) -> void:
 static func _crayon(p: Vector2) -> Color:
 	var c := Color(0.68, 0.53, 0.36).darkened(0.05 + 0.05 * sin(p.y * 40.0))
 	for y: float in [0.24, 0.31, 0.77]:
-		if absf(p.y - y - 0.025 * sin(p.x * TAU * 8.0 + y * 9.0)) < 0.018:
+		if absf(p.y - y) < 0.044 and absf(p.y - y - 0.025 * sin(p.x * TAU * 8.0 + y * 9.0)) < 0.018:
 			return Color(0.2, 0.4, 0.55)
 	for k: int in 5:
 		var q := Vector2((fposmod(p.x - (k + 0.3) / 5.0 + 0.5, 1.0) - 0.5) * 0.226, (p.y - 0.53 - 0.05 * sin(k * 2.6)) * 0.145)  # in metres
+		if q.length_squared() > 0.00016:
+			continue
 		var a: float = q.angle() + k
 		if q.length() < 0.0085 * (1.0 + 0.45 * cos(a * 5.0)):
 			return [T.RED, Color(0.86, 0.66, 0.2)][k % 2]
@@ -280,7 +285,7 @@ static func _ticket_punch(b: Node3D) -> void:
 	for k: int in 2:
 		var y: float = [0.154, 0.076][k]
 		var roll: float = [1.6, -1.2][k]
-		T._card(top, 0.272, 0.063, T._pic("tickets%d" % k, 288, 66, _tickets.bind(k)), Vector3(0, y, 0.0084), Vector3(0, 0, roll), 0.004)
+		T._card(top, 0.272, 0.063, _strip(k), Vector3(0, y, 0.0084), Vector3(0, 0, roll), 0.004)
 		for x: float in [-0.127, 0.127]:
 			T._screw(top, Vector3(x, y + x * roll * 0.0175 + 0.023, 0.0125), Vector3(90, 0, 0), 0.0042, T._brass())
 	var punch := _group(b, Vector3(-0.005, 0.0088, 0.098), Vector3(-90, 0, 9))  # flat on the ground
@@ -296,6 +301,13 @@ static func _ticket_punch(b: Node3D) -> void:
 	T._screw(punch, Vector3(-0.008, 0.0, 0.0068), Vector3(90, 0, 0), 0.0075)
 	for k: int in 6:  # what fell out of the tickets
 		TP._part(b, T._bev(Vector3(0.011, 0.0016, 0.009), 0.0006), T._worn(T.PAPER.lightened(0.1), T.PAPER.darkened(0.2), 1, 0.95), Vector3(-0.115 + 0.012 * sin(k * 2.2), 0.001, 0.07 + k * 0.013), Vector3(0, k * 67, 0))
+
+
+## Four tickets in a row. Those with the fish are all alike: one is painted, and comes four times.
+static func _strip(row: int) -> StandardMaterial3D:
+	if row == 0:
+		return T._pic("tickets0", 64, 60, func(p: Vector2) -> Color: return _tickets(Vector2(p.x * 0.25, p.y), 0), 0.9, Vector3(4, 1, 1))
+	return T._pic("tickets1", 256, 60, _tickets.bind(1))
 
 
 static func _tickets(p: Vector2, row: int) -> Color:
@@ -434,7 +446,7 @@ static func _sea_air_can(b: Node3D) -> void:
 	var can := _group(root, Vector3(-0.02, 0.028, -0.006), Vector3(0, 0, 0))
 	TP._part(can, T._turn([Vector2(0, 0.003), Vector2(0.056, 0.003), Vector2(0.0575, 0.0), Vector2(0.0605, 0.0), Vector2(0.0617, 0.003), Vector2(0.0605, 0.007), Vector2(0.0585, 0.009), Vector2(0.0585, 0.014)], 36), tin, Vector3.ZERO)
 	TP._part(can, T._turn([Vector2(0.0585, 0.126), Vector2(0.0585, 0.131), Vector2(0.0605, 0.133), Vector2(0.0617, 0.137), Vector2(0.0605, 0.14), Vector2(0.0575, 0.14), Vector2(0.056, 0.1365), Vector2(0.046, 0.136), Vector2(0.044, 0.137), Vector2(0, 0.137)], 36), tin, Vector3.ZERO)
-	TP._part(can, T._turn([Vector2(0.0589, 0.012), Vector2(0.0589, 0.128)], 36), T._pic("sea_air", 384, 120, _sea_label, 0.7, Vector3(1, 1.0 / 0.116, 1)), Vector3.ZERO)
+	TP._part(can, T._turn([Vector2(0.0589, 0.012), Vector2(0.0589, 0.128)], 36), T._pic("sea_air", 176, 110, _sea_label, 0.7, Vector3(2, 1.0 / 0.116, 1)), Vector3.ZERO)
 	var steel: Material = _steel()  # the key to open it is on the lid, still there
 	TP._part(can, T._tube([Vector3(0.012, 0.1395, -0.03), Vector3(-0.004, 0.1395, 0.012)], 0.0026, 7), steel, Vector3.ZERO)
 	TP._part(can, ProcMesh.torus(0.0075, 0.0122, 18, 7), steel, Vector3(-0.0085, 0.1395, 0.0235))
@@ -445,20 +457,20 @@ static func _sea_air_can(b: Node3D) -> void:
 	T._card(can, 0.036, 0.05, T._pic("heart_tag", 60, 84, _heart_tag), Vector3(0.0365, 0.056, 0.0508), Vector3(-2, 36, 4))
 	var empty := _group(root, Vector3(0.214, 0.0347, -0.012), Vector3(0, 50, 90))  # on its side, open to the front
 	TP._part(empty, T._turn([Vector2(0, 0.002), Vector2(0.032, 0.002), Vector2(0.034, 0.0), Vector2(0.0347, 0.003), Vector2(0.0337, 0.006), Vector2(0.0337, 0.066), Vector2(0.0347, 0.068), Vector2(0.0335, 0.07), Vector2(0.032, 0.066), Vector2(0.032, 0.006), Vector2(0, 0.005)], 28), tin, Vector3.ZERO)
-	TP._part(empty, T._turn([Vector2(0.0342, 0.011), Vector2(0.0342, 0.06)], 28), T._pic("old_fish", 160, 40, _old_fish, 0.8, Vector3(1, 1.0 / 0.049, 1)), Vector3.ZERO)
+	TP._part(empty, T._turn([Vector2(0.0342, 0.011), Vector2(0.0342, 0.06)], 28), T._pic("old_fish", 56, 40, _old_fish, 0.8, Vector3(3, 1.0 / 0.049, 1)), Vector3.ZERO)
 	TP._part(root, T._turn([Vector2(0, 0), Vector2(0.03, 0), Vector2(0.031, 0.0012), Vector2(0.03, 0.002), Vector2(0, 0.002)], 24), tin, Vector3(0.122, 0.0002, 0.1), Vector3(0, 0, 0))
 
 
-## The label goes round the can: x runs from right to left in front, y upwards. Its middle is at x 0.25.
+## The label goes twice round the can: x runs from right to left in front, y upwards.
 static func _sea_label(p: Vector2) -> Color:
-	var q := Vector2((0.25 - p.x) * 0.37, p.y * 0.116)  # metres
+	var q := Vector2((0.5 - p.x) * 0.185, p.y * 0.116)  # metres
 	if q.y < 0.006 or q.y > 0.11:
 		return T.RED.lightened(0.05)
 	if q.y < 0.0085 or q.y > 0.1075:
 		return T.PAPER
 	var c: Color = Color(0.83, 0.86, 0.8).lerp(Color(0.5, 0.68, 0.72), smoothstep(0.03, 0.11, q.y))
 	for k: int in 3:  # three rows of waves
-		var top: float = 0.047 - k * 0.0125 + 0.0028 * sin(p.x * TAU * (11.0 + k * 2.0) + k * 1.7)
+		var top: float = 0.047 - k * 0.0125 + 0.0028 * sin(p.x * TAU * (5.0 + k) + k * 1.7)
 		if q.y < top:
 			c = [Color(0.36, 0.58, 0.58), Color(0.23, 0.46, 0.5), Color(0.14, 0.33, 0.4)][k]
 			if q.y > top - 0.0018:
@@ -484,12 +496,10 @@ static func _heart_tag(p: Vector2) -> Color:
 
 
 static func _old_fish(p: Vector2) -> Color:
-	var c := Color(0.2, 0.38, 0.42).darkened(0.12 * absf(sin(p.x * 25.0 + p.y * 4.0)))
-	for k: int in 3:
-		var q := Vector2((fposmod(p.x - k / 3.0, 1.0) - 0.17) * 0.215, (p.y - 0.5) * 0.049)
-		if Vector2(q.x * 0.5, q.y).length() < 0.0085 or (q.x > 0.012 and q.x < 0.026 and absf(q.y) < (q.x - 0.012) * 0.8 + 0.001):
-			return Color(0.84, 0.78, 0.62)
-	return c
+	var q := Vector2((p.x - 0.5) * 0.0717, (p.y - 0.5) * 0.049)
+	if Vector2(q.x * 0.5, q.y).length() < 0.0085 or (q.x > 0.012 and q.x < 0.026 and absf(q.y) < (q.x - 0.012) * 0.8 + 0.001):
+		return Color(0.84, 0.78, 0.62)
+	return Color(0.2, 0.38, 0.42).darkened(0.12 * absf(sin(p.x * TAU + p.y * 4.0)))
 
 
 ## The cook's lantern on a piece of Far Rig's rail, and the soup spoon beside it. It has been out for a while.
