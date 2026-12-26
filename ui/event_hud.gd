@@ -52,6 +52,9 @@ var _s_pips: Array[ColorRect] = []
 var _flash: ColorRect
 var _rain: ColorRect
 var _shown_id: String = ""
+var _banner_fade: Tween
+var _reason_left := 0.0
+var _reason_at := Vector3.INF
 var _screen_up: bool = false
 var _pulse: float = 0.0  # a one-off brighten of the tier on a tier-up
 var _t: float = 0.0
@@ -197,6 +200,14 @@ static func event_slot(view: Vector2, wallet: Rect2, goal: Rect2, width: float, 
 func _place_banner() -> void:
 	var vs: Vector2 = _root.size
 	_banner_box.size = _banner_box.get_combined_minimum_size()
+	if _reason_left > 0.0 and _reason_at.is_finite() and _banner_box.is_visible_in_tree():
+		var spot := _reason_spot(vs)
+		if spot.is_finite():
+			_banner_box.position = spot
+			return
+		# Once it leaves the view, keep it in the ordinary event slot.
+		# Turning back and forth should not make the words jump about.
+		_reason_at = Vector3.INF
 	var w: float = _banner_box.size.x * _grow
 	var x: float = floorf((vs.x - w) * 0.5)
 	var y: float = 16.0
@@ -216,6 +227,36 @@ func _place_banner() -> void:
 			x = tl.position.x if tl.size.x > 0.0 else float(HudReadable.SAFE)
 			y = (tl.end.y if tl.size.y > 0.0 else 16.0) + 12.0
 	_banner_box.position = Vector2(x, y)
+
+
+## Replace the marker nearby. Keep text still in reduced motion, and use
+## the regular banner slot when there isn't clear space above the prop.
+func _reason_spot(view: Vector2) -> Vector2:
+	var cam := _root.get_viewport().get_camera_3d()
+	var w := events.world
+	var lumi := w.get("patch") as Node3D if w else null
+	if Settings.reduced_motion or not cam or not lumi or lumi.global_position.distance_to(_reason_at) > TASK_NEAR_M:
+		return Vector2.INF
+	var anchor := _reason_at + OrbitUp.up(_reason_at) * 2.2
+	if not cam.is_position_in_frustum(anchor):
+		return Vector2.INF
+	var avoid: Array[Rect2] = []
+	var hud := w.get("hud") as HUD
+	if hud:
+		avoid = hud.guide_panels()
+		avoid.erase(_banner.get_global_rect())  # we're moving the existing card
+	return reason_slot(view, cam.unproject_position(anchor), _banner_box.size * _grow, avoid)
+
+
+static func reason_slot(view: Vector2, point: Vector2, size: Vector2, avoid: Array[Rect2]) -> Vector2:
+	var box := Rect2((point - Vector2(size.x * 0.5, size.y + 8.0)).round(), size)
+	var room := Rect2(0.0, EDGE_INSET, view.x, view.y - EDGE_INSET - BAND_TOP)
+	if not room.grow(-HudReadable.SAFE).encloses(box) or box.grow(28.0).has_point(view * 0.5):
+		return Vector2.INF
+	for panel: Rect2 in avoid:
+		if panel.has_area() and box.grow(8.0).intersects(panel):
+			return Vector2.INF
+	return box.position
 
 
 func _build_streak() -> void:
@@ -340,8 +381,42 @@ func _process(delta: float) -> void:
 var _marked: bool = false
 
 
+## The event is already over. Only the card survives, with no marker,
+## key prompt, countdown or reference to the old event's nodes.
+func explain_end(a: Dictionary, reason: String) -> void:
+	if _banner_fade and _banner_fade.is_valid():
+		_banner_fade.kill()
+	_shown_id = ""
+	_reason_left = maxf(6.0, Subtitles.total_time(reason, Subtitles.hold_now()))
+	_reason_at = a["pos"] if a.get("pos") is Vector3 else Vector3.INF
+	_nudge.modulate.a = 0.0
+	_nudge.text = ""
+	_b_col = a.get("color", UITheme.GOLD)
+	_b_icon.queue_redraw()
+	_b_title.text = str(a.get("name", "")).to_upper()
+	_b_time.text = ""
+	_b_prog.text = ""
+	_b_prog.hide()
+	_b_hint.text = reason
+	_b_hint.max_lines_visible = -1
+	_b_hint.show()
+	_banner.modulate.a = 1.0
+	_banner.show()
+
+
 func _update_banner(delta: float) -> void:
 	var a: Dictionary = events.active
+	if _reason_left > 0.0:
+		if a.is_empty():
+			if _banner_box.is_visible_in_tree():
+				_reason_left = maxf(0.0, _reason_left - delta)
+				_banner.modulate.a = minf(1.0, _reason_left / 0.4)
+			if _reason_left > 0.0:
+				return
+		_reason_left = 0.0
+		_reason_at = Vector3.INF
+		_b_hint.max_lines_visible = 2
+		_banner.hide()
 	var shower := str(a.get("id", "")) == "rain_shower"
 	if _shown_id == "" or _shown_id != str(a.get("id", "")):
 		_task_elapsed = 0.0
@@ -355,9 +430,11 @@ func _update_banner(delta: float) -> void:
 	var quiet := shower and _shower_elapsed >= SHOWER_NOTICE_S and Settings.hud_mode != Settings.HudMode.FULL
 	if a.is_empty() or quiet:
 		if _banner.visible and _shown_id != "":
-			var tw := create_tween()
-			tw.tween_property(_banner, "modulate:a", 0.0, 0.4)
-			tw.tween_callback(func() -> void: _banner.visible = _shown_id != "")
+			if _banner_fade and _banner_fade.is_valid():
+				_banner_fade.kill()
+			_banner_fade = create_tween()
+			_banner_fade.tween_property(_banner, "modulate:a", 0.0, 0.4)
+			_banner_fade.tween_callback(_banner.hide)
 		_shown_id = ""
 		var ready_n: int = Contracts.count_state("done")
 		if ready_n > _nudge_n:
@@ -376,8 +453,10 @@ func _update_banner(delta: float) -> void:
 		_shown_id = str(a["id"])
 		_banner.visible = true
 		_banner.modulate.a = 0.0
-		var tw := create_tween()
-		tw.tween_property(_banner, "modulate:a", 1.0, 0.35)
+		if _banner_fade and _banner_fade.is_valid():
+			_banner_fade.kill()
+		_banner_fade = create_tween()
+		_banner_fade.tween_property(_banner, "modulate:a", 1.0, 0.35)
 		Audio.play("blip", 1.5, -10.0, 0.04, "menu")
 		_b_icon.queue_redraw()
 	_b_title.text = tr(str(a.get("name", ""))).to_upper()
