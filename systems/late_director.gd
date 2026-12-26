@@ -223,8 +223,9 @@ func _arrive_new_world() -> void:
 	GameState.inc_stat("worlds_landed")
 	# [planets] On a campaign planet WREN's own arrival lines (HomewardDirector, data/story_arc.json)
 	# greet the landing; the generic "new world" bark would talk over them.
-	if world.get("wren") != null and (Homeward.current_planet() <= 0 or StoryArc.arrive_lines(Homeward.current_planet()).is_empty()):
-		get_tree().create_timer(5.0, false).timeout.connect(func() -> void: world.wren.say("new_world", 1.0, true))
+	var speaker := world.get("wren") as Wren
+	if speaker and (Homeward.current_planet() <= 0 or StoryArc.arrive_lines(Homeward.current_planet()).is_empty()):
+		SceneCue.after(speaker, 5.0, speaker.say.bind("new_world", 1.0, true))
 
 
 ## A new world's look: its type (frost on an ice moon, sand on a desert world) and a wet sheen

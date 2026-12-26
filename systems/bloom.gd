@@ -254,8 +254,9 @@ func _visit_biome() -> void:
 		return
 	var nm: String = tr(str(Economy.biome_set(b).get("name", b.capitalize())))
 	EventBus.toast.emit(tr("Wilderness: %s.") % nm, "story")
-	if world.get("wren") != null:
-		get_tree().create_timer(4.0, false).timeout.connect(func() -> void: world.wren.say("biome_arrival", 1.0, true))
+	var speaker := world.get("wren") as Wren
+	if speaker:
+		SceneCue.after(speaker, 4.0, speaker.say.bind("biome_arrival", 1.0, true))
 
 
 func _store_summary() -> void:
