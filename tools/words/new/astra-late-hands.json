@@ -1,0 +1,82 @@
+{
+  "Place four kinds of decoration": {
+    "de": "Stelle vier Arten von Deko auf",
+    "es": "Coloca cuatro tipos de adornos",
+    "fr": "Place quatre sortes de décorations",
+    "ja": "飾りを4種類置く",
+    "pt_BR": "Coloque quatro tipos de enfeite",
+    "zh_CN": "放置四种不同的装饰"
+  },
+  "Four kinds of decor": {
+    "de": "Vier Dekoarten",
+    "es": "Cuatro tipos de adornos",
+    "fr": "Quatre sortes de déco",
+    "ja": "4種類の飾り",
+    "pt_BR": "Quatro tipos de enfeite",
+    "zh_CN": "四种装饰"
+  },
+  "The path counts. In Garden Mode, try a bench, a lamp and a flower bed.": {
+    "de": "Der Pfad zählt mit. Versuch im Gartenmodus Bank, Lampe und Blumenbeet.",
+    "es": "El sendero cuenta. En modo jardín, prueba un banco, un farol y un parterre.",
+    "fr": "Le chemin compte. En mode jardin, essaie un banc, une lampe et un parterre.",
+    "ja": "石の小道も数に入るよ。ガーデンモードでベンチ、ランプ、花壇を置いてみて。",
+    "pt_BR": "O caminho conta. No modo jardim, tente um banco, uma luminária e um canteiro.",
+    "zh_CN": "石径也算。打开花园模式，试着摆上长椅、花园灯和花坛。"
+  },
+  "Fit a part to one of your robots": {
+    "de": "Montiere ein Teil an einem Roboter",
+    "es": "Ponle una pieza a uno de tus robots",
+    "fr": "Monte une pièce sur un de tes robots",
+    "ja": "ロボットにパーツをつける",
+    "pt_BR": "Instale uma peça em um dos seus robôs",
+    "zh_CN": "给你的机器人装上零件"
+  },
+  "Fit a part in the Locker": {
+    "de": "Teil im Spind montieren",
+    "es": "Equipa un robot",
+    "fr": "Équipe un robot",
+    "ja": "ロッカーでパーツをつける",
+    "pt_BR": "Equipe o robô no armário",
+    "zh_CN": "在储物柜里装零件"
+  },
+  "Choose Robots in the Locker. Try the Bobble Plant on a Dredger.": {
+    "de": "Wähle im Spind „Roboter“. Probier die Wackelpflanze auf einem Dredger.",
+    "es": "Elige Robots en la taquilla. Prueba la Planta saltarina en un Dredger.",
+    "fr": "Choisis Robots dans le casier. Essaie la Plante à ressort sur un Dredger.",
+    "ja": "ロッカーで「ロボット」を選んで、Dredgerにゆらゆら草をつけてみよう。",
+    "pt_BR": "Escolha Robôs no armário. Experimente a Planta de mola em um Dredger.",
+    "zh_CN": "在储物柜里选“机器人”，试试给 Dredger 装上弹簧小苗。"
+  },
+  "I'd tie that on. It's windy out there.": {
+    "de": "Ich würde das festbinden. Draußen ist es windig.",
+    "es": "Yo lo ataría bien. Ahí fuera hace viento.",
+    "fr": "Moi, j’attacherais ça. Il y a du vent dehors.",
+    "ja": "ひもで結んでおいたら？ 外は風が強いよ。",
+    "pt_BR": "Eu amarraria bem. Lá fora venta muito.",
+    "zh_CN": "我看还是绑紧点吧。外面风大。"
+  },
+  "Find nine things people left behind": {
+    "de": "Finde neun zurückgelassene Dinge",
+    "es": "Encuentra nueve cosas olvidadas",
+    "fr": "Trouve neuf objets abandonnés",
+    "ja": "人々が残していった物を9つ見つける",
+    "pt_BR": "Encontre nove coisas esquecidas",
+    "zh_CN": "找到人们留下的九件东西"
+  },
+  "Nine things left behind": {
+    "de": "Neun Fundstücke",
+    "es": "Nueve objetos perdidos",
+    "fr": "Neuf objets oubliés",
+    "ja": "9つの忘れ物",
+    "pt_BR": "Nove objetos perdidos",
+    "zh_CN": "九件遗失物"
+  },
+  "Look for glints near the later bases. The cook left a timer at the Mess Hall.": {
+    "de": "Achte bei den späteren Basen auf Glitzern. Die Kaffeeuhr liegt an der Kantine.",
+    "es": "Busca destellos en las últimas bases. El reloj del café está en el Comedor.",
+    "fr": "Repère les reflets près des dernières bases. Le minuteur du cuisinier est au Réfectoire.",
+    "ja": "後半の拠点で光る物を探そう。食堂には料理人のコーヒータイマーがあるよ。",
+    "pt_BR": "Procure brilhos nas últimas bases. O cozinheiro deixou o timer no Refeitório.",
+    "zh_CN": "在后面的基地附近找找闪光的东西。厨师把咖啡计时器落在食堂了。"
+  }
+}
