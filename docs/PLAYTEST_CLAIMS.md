@@ -40,7 +40,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | D15 | bugs-story | Films, endings, credits, story steps | merged by the lead |
 | E1, E2 | tests-rime | Tests for Rime's bases, tales and job props | the test was wrong, not the game; repaired (`51b518e14`), in review |
 | E3, E4 | tests-tidewell | Tests for Tidewell's lost ship and big wind | merged by the lead |
-| E5 | tests-anvil | Tests for Anvil's rail yard and casting hall | merged by the lead; more tests on top: one real failure, being looked at |
+| E5 | tests-anvil | Tests for Anvil's rail yard and casting hall | merged by the lead; more tests on top (`fb1bee476`): one failure whose cause is still open |
 | E6, E7 | tests-late | Tests for the late works on planets 2 to 5 | merged by the lead |
 | E8, E9 | tests-visions | Tests for visions, trinkets, Lumi's bodies, ship pieces | merged by the lead |
 | own | tests-gaps | Tests where a fault would hurt a player most | merged by the lead |
@@ -49,7 +49,7 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | 24 (old) | wip-rest | What is still missing from the `team/wip-*` branches | repaired (`ffa6635ed`), tests asked again |
 | W4 | frame-costs | What costs time in every frame, read and repaired | merged by the lead |
 | B4 | ochre-treasures | Ochre: eight more treasures | merged by the lead; the review goes on |
-| B5 | tidewell-treasures | Tidewell: eight more treasures | merged by the lead; last check running |
+| B5 | tidewell-treasures | Tidewell: eight more treasures | merged by the lead; two small repairs on top (`f37888711`), tests asked for |
 | B6 to B9 | visions-ochre, visions-tidewell, visions-rime, visions-anvil | Two more visions on old TVs for each planet | Ochre, Tidewell and Anvil: merged by the lead, the reviews go on; Rime: running |
 | B10 | evenings-ochre | Ochre: an evening at the robots' own party, with the shared code for B11 to B13 | running |
 | B14 | goals-rime | Rime: goals worth following | running |
@@ -72,6 +72,10 @@ States: running, ready (pushed, tests pass, reviewed), needs work, dropped. "tes
 | A22 | faster-plays | Faster play-throughs, and Anvil's train (test tools) | running |
 | D16 | old-notes | Five old notes: still true? (taken over from the session that stands still) | running |
 | own | icons-missing | Pictures the game asks for by name but never draws ("heart", "scoop" show only a dot) | running |
+| own | bugs-rime-end | Bug hunt in what is new since `40a4e7d58`: Rime's last chapter, the bobsled run, the hall's card, the first stage of the Ice Run | running |
+| own | bugs-new-bodies | Bug hunt in what is new since `40a4e7d58`: sculpted animals, robots with a character, rocket paints, what is made ready before it is seen | running |
+| own | finds-ground | Every find on every planet stands on the ground and can be reached: a test, and repairs | running |
+| own | find-guide | The marker leads to the find that is asked for, not to any find of that base; WREN's lines at finds that start by walking up | running |
 
 The laptop's other session finished six repairs, each with a test that failed before and passes after: `team/playtest-hunt-locker-tabs`, `-hunt-launch-pad`, `-hunt-film-under-map`, `-hunt-core-film-still`, `-hunt-radio-look`, `-hunt-nine-climb-down`. They start from `f7eff10b7`. All of them, and more of its hunts, are merged by the lead.
 Next: A6 to A9 (after A5), B11 to B13 (after B10), G9, G10, then the other G and W jobs through the one drawn queue. A11 and every race belong to `team/races`.
