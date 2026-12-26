@@ -51,6 +51,8 @@ var finish_max_s: float = FINISH_MAX_S  # tests shorten it
 ## WREN explains the slower crews of a later planet once they are down to this share of their speed.
 const LATE_TOLD: float = 0.85
 var _opening_letter := false
+var _letters: Array[Dictionary] = []
+var _letter_age := 0.0
 var _welcoming := ""
 var _arrival_notice := ""
 var tbc: ToBeContinued  # [end] the end card (ui/to_be_continued.gd)
@@ -290,6 +292,8 @@ func _check_departure() -> void:
 
 
 func _process(delta: float) -> void:
+	if not _letters.is_empty():
+		_turn_letter(delta)
 	_check_departure()
 	_t += delta
 	if _t < CHECK_S:
@@ -714,17 +718,39 @@ func _doc_beat(key: String, wren_key: String, report: Array[String] = []) -> voi
 			EventBus.toast.emit(notice, "story")
 		return
 	if not doc.is_empty() and world.get("doc_view") != null and DisplayServer.get_name() != "headless":
-		_opening_letter = true
-		get_tree().create_timer(3.0, false).timeout.connect(func() -> void:
-			_opening_letter = false
-			if _quiet():
-				world.doc_view.show_doc(doc))
+		_queue_letter(doc)
 	if not doc.is_empty():
 		var note := tr("Intercepted: %s") % tr(str(doc.get("title", "")))
 		if report.is_empty():
 			EventBus.toast.emit(note, "story")
 		else:
 			report.append(note)  # follows the restoration and relic
+
+
+## The paper pauses the game. The old three-second timer opened it over
+## WREN's first line, or discarded it if the player had opened the map.
+## The Codex already has the letter. Only showing the page waits here.
+func _queue_letter(doc: Dictionary) -> void:
+	_letters.append(doc)
+	_opening_letter = true
+
+
+func _turn_letter(delta: float) -> void:
+	if _letters.is_empty() or delta <= 0.0:
+		return
+	_letter_age += delta
+	if _letter_age < 3.0 or not _quiet():
+		return
+	var bar := Subtitles.current
+	if is_instance_valid(bar) and bar.world == world and (Subtitles.chat_up or not bar.story_toast_ready()):
+		return
+	var radio := world.get("wren") as Wren
+	if radio and radio.heard() and radio.queued() > 0:
+		return
+	var doc: Dictionary = _letters.pop_front()
+	_opening_letter = not _letters.is_empty()
+	_letter_age = 0.0
+	world.doc_view.show_doc(doc)
 
 
 func _schedule_arrival(k: int) -> void:

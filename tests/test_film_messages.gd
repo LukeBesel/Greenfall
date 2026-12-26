@@ -8,7 +8,15 @@ const Nine := preload("res://planet/planets/anvil/nine_words.gd")
 const Sea := preload("res://planet/planets/tidewell/sea_lines.gd")
 
 
+class FilmPaper extends Node:
+	var opened: Array[String] = []
+
+	func show_doc(doc: Dictionary) -> void:
+		opened.append(str(doc["title"]))
+
+
 class Yard extends Node3D:
+	var doc_view: FilmPaper
 	var wren: Wren
 	var hud: HUD
 	var patch: Patch
@@ -180,6 +188,35 @@ func test_every_finish_and_look_back(k: int = use_parameters([0, 1, 2, 3, 4])) -
 			var letter: Dictionary = Homeward.cfg()["docs"][PlanetCfg.current + "_restored"]
 			assert_eq(words[-2], tr("Intercepted: %s") % tr(str(letter["title"])))
 		assert_eq(words[-1], "The last task")
+
+
+func test_paper_does_not_cover_a_spoken_return_or_get_lost_behind_a_map() -> void:
+	_land(3)
+	_end_film(_begin())
+	var page := FilmPaper.new()
+	_yard.add_child(page)
+	_yard.doc_view = page
+	_home.map = autofree(SystemMap.new())
+	_yard.wren.speak("The crew at Drill Camp has left a lamp burning for you, Lumi.")
+	_home._queue_letter({"title": "Rime"})
+	_home._turn_letter(3.0)  # the old deadline, with a line still due
+	assert_true(page.opened.is_empty())
+	_tick()
+	assert_true(_bar.is_busy("wren"))
+	_home._turn_letter(STEP)
+	assert_true(page.opened.is_empty())
+	_home.map.is_open = true
+	for frame: int in 160:
+		_tick()
+		_home._turn_letter(STEP)
+	assert_true(page.opened.is_empty())
+	assert_true(_home._opening_letter)
+	_home.map.is_open = false
+	_home._turn_letter(STEP)
+	_home._turn_letter(4.0)
+	assert_eq(page.opened, ["Rime"] as Array[String])
+	assert_false(_home._opening_letter)
+	assert_true(_home._letters.is_empty())
 
 
 func test_finish_without_a_tower_does_not_wait_for_wren() -> void:
