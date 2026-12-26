@@ -1266,6 +1266,364 @@ msgstr "[Ļéàvé îţ ôñ, þļéàšé. ~~~~]"
 msgid "The home light is lit."
 msgstr "[Ţĥé ĥômé ļîĝĥţ îš ļîţ. ~~~~~]"
 
+#: planet/planets/anvil/night_words.gd:20
+msgid "take the end of the cable"
+msgstr "[ţàķé ţĥé éñð ôƒ ţĥé çàbļé ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:21
+msgid "pick the cable up again"
+msgstr "[þîçķ ţĥé çàbļé ûþ àĝàîñ ~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:22
+msgid "hang the cable on the pylon"
+msgstr "[ĥàñĝ ţĥé çàbļé ôñ ţĥé þýļôñ ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:23
+msgid "connect the cable here"
+msgstr "[çôññéçţ ţĥé çàbļé ĥéŕé ~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:24
+msgid "join the cable in the box"
+msgstr "[ĵôîñ ţĥé çàbļé îñ ţĥé bôx ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:25
+msgid "take the cable down again"
+msgstr "[ţàķé ţĥé çàbļé ðôŵñ àĝàîñ ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:26
+msgid "wind the cable back onto the drum"
+msgstr "[ŵîñð ţĥé çàbļé bàçķ ôñţô ţĥé ðŕûm ~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:27
+msgid "sit down at the board"
+msgstr "[šîţ ðôŵñ àţ ţĥé bôàŕð ~~~~]"
+
+#: planet/planets/anvil/night_words.gd:28
+msgid "throw the main switch"
+msgstr "[ţĥŕôŵ ţĥé màîñ šŵîţçĥ ~~~~]"
+
+#: planet/planets/anvil/night_words.gd:29
+msgid "read the notice"
+msgstr "[ŕéàð ţĥé ñôţîçé ~~]"
+
+#: planet/planets/anvil/night_words.gd:30
+msgid "read the poster"
+msgstr "[ŕéàð ţĥé þôšţéŕ ~~]"
+
+#: planet/planets/anvil/night_words.gd:31
+msgid "switch on"
+msgstr "[šŵîţçĥ ôñ ~]"
+
+#: planet/planets/anvil/night_words.gd:32
+msgid "switch off"
+msgstr "[šŵîţçĥ ôƒƒ ~]"
+
+#: planet/planets/anvil/night_words.gd:33
+msgid "close the main breaker"
+msgstr "[çļôšé ţĥé màîñ bŕéàķéŕ ~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:38
+msgid "pick up the fuse marked %d"
+msgstr "[þîçķ ûþ ţĥé ƒûšé màŕķéð %d ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:42
+msgid "put the %d fuse in"
+msgstr "[þûţ ţĥé %d ƒûšé îñ ~~~]"
+
+#: planet/planets/anvil/night_words.gd:46
+msgid "look at the box marked %d"
+msgstr "[ļôôķ àţ ţĥé bôx màŕķéð %d ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:53
+msgid "Walk to a pylon. The cable follows."
+msgstr "[Ŵàļķ ţô à þýļôñ. Ţĥé çàbļé ƒôļļôŵš. ~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:54
+msgid "Close enough. Hang it up here."
+msgstr "[Çļôšé éñôûĝĥ. Ĥàñĝ îţ ûþ ĥéŕé. ~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:55
+msgid "No more cable will slide over the ground. Hang it on a pylon."
+msgstr "[Ñô môŕé çàbļé ŵîļļ šļîðé ôvéŕ ţĥé ĝŕôûñð. Ĥàñĝ îţ ôñ à þýļôñ. ~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:56
+msgid "The drum is empty. Go back to the last pylon, take the cable down and try another way."
+msgstr "[Ţĥé ðŕûm îš émþţý. Ĝô bàçķ ţô ţĥé ļàšţ þýļôñ, ţàķé ţĥé çàbļé ðôŵñ àñð ţŕý àñôţĥéŕ ŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:57
+msgid "The drum is empty. It would be enough on a straighter way."
+msgstr "[Ţĥé ðŕûm îš émþţý. Îţ ŵôûļð bé éñôûĝĥ ôñ à šţŕàîĝĥţéŕ ŵàý. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:58
+msgid "Next: the pylon by the canteen street."
+msgstr "[Ñéxţ: ţĥé þýļôñ bý ţĥé çàñţééñ šţŕééţ. ~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:59
+msgid "Next: the brick houses. Any pylons will do, if the cable lasts."
+msgstr "[Ñéxţ: ţĥé bŕîçķ ĥôûšéš. Àñý þýļôñš ŵîļļ ðô, îƒ ţĥé çàbļé ļàšţš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:60
+msgid "Next: the tall pylon with the box, behind the slag heap."
+msgstr "[Ñéxţ: ţĥé ţàļļ þýļôñ ŵîţĥ ţĥé bôx, béĥîñð ţĥé šļàĝ ĥéàþ. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:61
+msgid "Next: back to the pylon with the box, from this side."
+msgstr "[Ñéxţ: bàçķ ţô ţĥé þýļôñ ŵîţĥ ţĥé bôx, ƒŕôm ţĥîš šîðé. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:62
+msgid "Pick a switch."
+msgstr "[Þîçķ à šŵîţçĥ. ~~]"
+
+#: planet/planets/anvil/night_words.gd:63
+msgid "A motor is starting. It pulls hard, then it eases off."
+msgstr "[À môţôŕ îš šţàŕţîñĝ. Îţ þûļļš ĥàŕð, ţĥéñ îţ éàšéš ôƒƒ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:64
+msgid "Too much at once. Switch something off, then close the breaker on the right."
+msgstr "[Ţôô mûçĥ àţ ôñçé. Šŵîţçĥ šôméţĥîñĝ ôƒƒ, ţĥéñ çļôšé ţĥé bŕéàķéŕ ôñ ţĥé ŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:65
+msgid "That is little enough. Close the breaker on the right."
+msgstr "[Ţĥàţ îš ļîţţļé éñôûĝĥ. Çļôšé ţĥé bŕéàķéŕ ôñ ţĥé ŕîĝĥţ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:66
+msgid "Everything runs."
+msgstr "[Évéŕýţĥîñĝ ŕûñš. ~~~]"
+
+#: planet/planets/anvil/night_words.gd:71
+msgid "%d m left on the drum"
+msgstr "[%d m ļéƒţ ôñ ţĥé ðŕûm ~~~~]"
+
+#: planet/planets/anvil/night_words.gd:76
+msgid "lay the cable down"
+msgstr "[ļàý ţĥé çàbļé ðôŵñ ~~~]"
+
+#: planet/planets/anvil/night_words.gd:77
+msgid "choose a switch"
+msgstr "[çĥôôšé à šŵîţçĥ ~~]"
+
+#: planet/planets/anvil/night_words.gd:78
+msgid "stand up"
+msgstr "[šţàñð ûþ ~]"
+
+#: planet/planets/anvil/night_words.gd:84
+msgid "Load %d of %d."
+msgstr "[Ļôàð %d ôƒ %d. ~~]"
+
+#: planet/planets/anvil/night_words.gd:89
+msgid "Street lamps"
+msgstr "[Šţŕééţ ļàmþš ~]"
+
+#: planet/planets/anvil/night_words.gd:90
+msgid "Pump"
+msgstr "[Þûmþ ~]"
+
+#: planet/planets/anvil/night_words.gd:91
+msgid "Canteen"
+msgstr "[Çàñţééñ ~]"
+
+#: planet/planets/anvil/night_words.gd:92
+msgid "Canteen street, all of it"
+msgstr "[Çàñţééñ šţŕééţ, àļļ ôƒ îţ ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:93
+msgid "Well pump"
+msgstr "[Ŵéļļ þûmþ ~]"
+
+#: planet/planets/anvil/night_words.gd:94
+msgid "Wash house"
+msgstr "[Ŵàšĥ ĥôûšé ~]"
+
+#: planet/planets/anvil/night_words.gd:95
+msgid "House lamps"
+msgstr "[Ĥôûšé ļàmþš ~]"
+
+#: planet/planets/anvil/night_words.gd:96
+msgid "Bakery"
+msgstr "[Bàķéŕý ~]"
+
+#: planet/planets/anvil/night_words.gd:97
+msgid "Main breaker"
+msgstr "[Màîñ bŕéàķéŕ ~]"
+
+#: planet/planets/anvil/night_words.gd:104
+msgid "%s. A motor: starts at %d, runs at %d."
+msgstr "[%s. À môţôŕ: šţàŕţš àţ %d, ŕûñš àţ %d. ~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:106
+msgid "%s. A motor: nobody wrote down how hard it starts."
+msgstr "[%s. À môţôŕ: ñôbôðý ŵŕôţé ðôŵñ ĥôŵ ĥàŕð îţ šţàŕţš. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:107
+msgid "%s. Takes %d."
+msgstr "[%s. Ţàķéš %d. ~~]"
+
+#: planet/planets/anvil/night_words.gd:112
+msgid "The substation hums again."
+msgstr "[Ţĥé šûbšţàţîôñ ĥûmš àĝàîñ. ~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:113
+msgid "It hangs."
+msgstr "[Îţ ĥàñĝš. ~]"
+
+#: planet/planets/anvil/night_words.gd:114
+msgid "The canteen street has its cable."
+msgstr "[Ţĥé çàñţééñ šţŕééţ ĥàš îţš çàbļé. ~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:115
+msgid "The brick houses have their cable."
+msgstr "[Ţĥé bŕîçķ ĥôûšéš ĥàvé ţĥéîŕ çàbļé. ~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:116
+msgid "The cable reaches the box. The other half comes from the dance hall."
+msgstr "[Ţĥé çàbļé ŕéàçĥéš ţĥé bôx. Ţĥé ôţĥéŕ ĥàļƒ çôméš ƒŕôm ţĥé ðàñçé ĥàļļ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:117
+msgid "Joined. The dance hall has its cable."
+msgstr "[Ĵôîñéð. Ţĥé ðàñçé ĥàļļ ĥàš îţš çàbļé. ~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:118
+msgid "The canteen street runs."
+msgstr "[Ţĥé çàñţééñ šţŕééţ ŕûñš. ~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:119
+msgid "The whole Row runs."
+msgstr "[Ţĥé ŵĥôļé Ŕôŵ ŕûñš. ~~~~]"
+
+#: planet/planets/anvil/night_words.gd:120
+msgid "The main breaker is open. The switches stay as they are."
+msgstr "[Ţĥé màîñ bŕéàķéŕ îš ôþéñ. Ţĥé šŵîţçĥéš šţàý àš ţĥéý àŕé. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:121
+msgid "Furnace Row has light at night."
+msgstr "[Fûŕñàçé Ŕôŵ ĥàš ļîĝĥţ àţ ñîĝĥţ. ~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:126
+msgid "This box takes a %d. The fuse in your hand is a %d."
+msgstr "[Ţĥîš bôx ţàķéš à %d. Ţĥé ƒûšé îñ ýôûŕ ĥàñð îš à %d. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:133
+msgid "That's the one. Three fuses, three boxes. Each box has its number on the door."
+msgstr "[Ţĥàţ'š ţĥé ôñé. Ţĥŕéé ƒûšéš, ţĥŕéé bôxéš. Éàçĥ bôx ĥàš îţš ñûmbéŕ ôñ ţĥé ðôôŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:134
+msgid "Listen to that. It hums a little flat, but so do I."
+msgstr "[Ļîšţéñ ţô ţĥàţ. Îţ ĥûmš à ļîţţļé ƒļàţ, bûţ šô ðô Î. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:135
+msgid "One street down. The pylons do the heavy part, you only have to walk."
+msgstr "[Ôñé šţŕééţ ðôŵñ. Ţĥé þýļôñš ðô ţĥé ĥéàvý þàŕţ, ýôû ôñļý ĥàvé ţô ŵàļķ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:136
+msgid "Lamps are easy. Motors are greedy when they start and polite afterwards."
+msgstr "[Ļàmþš àŕé éàšý. Môţôŕš àŕé ĝŕééðý ŵĥéñ ţĥéý šţàŕţ àñð þôļîţé àƒţéŕŵàŕðš. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:137
+msgid "It holds. I'll leave the main switch off until every street has its cable. Then we do it properly."
+msgstr "[Îţ ĥôļðš. Î'ļļ ļéàvé ţĥé màîñ šŵîţçĥ ôƒƒ ûñţîļ évéŕý šţŕééţ ĥàš îţš çàbļé. Ţĥéñ ŵé ðô îţ þŕôþéŕļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:138
+msgid "Too long, that way. No harm done. Take it down as far as you like."
+msgstr "[Ţôô ļôñĝ, ţĥàţ ŵàý. Ñô ĥàŕm ðôñé. Ţàķé îţ ðôŵñ àš ƒàŕ àš ýôû ļîķé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:139
+msgid "You found the short one. I had my money on the other side."
+msgstr "[Ýôû ƒôûñð ţĥé šĥôŕţ ôñé. Î ĥàð mý môñéý ôñ ţĥé ôţĥéŕ šîðé. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:140
+msgid "The whole canteen street is on one switch now. You may have to turn it off to make room for something bigger."
+msgstr "[Ţĥé ŵĥôļé çàñţééñ šţŕééţ îš ôñ ôñé šŵîţçĥ ñôŵ. Ýôû màý ĥàvé ţô ţûŕñ îţ ôƒƒ ţô màķé ŕôôm ƒôŕ šôméţĥîñĝ bîĝĝéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:141
+msgid "Everyone at once, and nothing went dark. They never managed that when I was new."
+msgstr "[Évéŕýôñé àţ ôñçé, àñð ñôţĥîñĝ ŵéñţ ðàŕķ. Ţĥéý ñévéŕ màñàĝéð ţĥàţ ŵĥéñ Î ŵàš ñéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:142
+msgid "That's half of it. There is a second drum at the dance hall. Start from there and walk back."
+msgstr "[Ţĥàţ'š ĥàļƒ ôƒ îţ. Ţĥéŕé îš à šéçôñð ðŕûm àţ ţĥé ðàñçé ĥàļļ. Šţàŕţ ƒŕôm ţĥéŕé àñð ŵàļķ bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:143
+msgid "Two halves, one line. That was the last street."
+msgstr "[Ţŵô ĥàļvéš, ôñé ļîñé. Ţĥàţ ŵàš ţĥé ļàšţ šţŕééţ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:150
+msgid "Go on, Lumi. All the way up."
+msgstr "[Ĝô ôñ, Ļûmî. Àļļ ţĥé ŵàý ûþ. ~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:151
+msgid "The canteen street. Somebody will want soup."
+msgstr "[Ţĥé çàñţééñ šţŕééţ. Šômébôðý ŵîļļ ŵàñţ šôûþ. ~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:152
+msgid "The brick houses. Every kitchen had a lamp of its own."
+msgstr "[Ţĥé bŕîçķ ĥôûšéš. Évéŕý ķîţçĥéñ ĥàð à ļàmþ ôƒ îţš ôŵñ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:153
+msgid "And the dance hall. It's Saturday somewhere."
+msgstr "[Àñð ţĥé ðàñçé ĥàļļ. Îţ'š Šàţûŕðàý šôméŵĥéŕé. ~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:154
+msgid "That window, far out. It has been lit all this time. Did it just blink at us?"
+msgstr "[Ţĥàţ ŵîñðôŵ, ƒàŕ ôûţ. Îţ ĥàš bééñ ļîţ àļļ ţĥîš ţîmé. Ðîð îţ ĵûšţ bļîñķ àţ ûš? ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "N O T I C E"
+msgstr "[Ñ Ô Ţ Î Ç É ~]"
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "Current for Furnace Row"
+msgstr "[Çûŕŕéñţ ƒôŕ Fûŕñàçé Ŕôŵ ~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:163
+msgid ""
+"To save current, the following are switched off from tonight, in this order:\n"
+"\n"
+"1. The street lamps\n"
+"2. The wash house\n"
+"3. The dance hall\n"
+"4. The houses\n"
+"\n"
+"The head office is not on this list.\n"
+"\n"
+"The night shift will please bring its own light.\n"
+"\n"
+"(Below, in pencil: We did. It was very pretty. You should have come down to look.)"
+msgstr ""
+"[Ţô šàvé çûŕŕéñţ, ţĥé ƒôļļôŵîñĝ àŕé šŵîţçĥéð ôƒƒ ƒŕôm ţôñîĝĥţ, îñ ţĥîš ôŕðéŕ:\n"
+"\n"
+"1. Ţĥé šţŕééţ ļàmþš\n"
+"2. Ţĥé ŵàšĥ ĥôûšé\n"
+"3. Ţĥé ðàñçé ĥàļļ\n"
+"4. Ţĥé ĥôûšéš\n"
+"\n"
+"Ţĥé ĥéàð ôƒƒîçé îš ñôţ ôñ ţĥîš ļîšţ.\n"
+"\n"
+"Ţĥé ñîĝĥţ šĥîƒţ ŵîļļ þļéàšé bŕîñĝ îţš ôŵñ ļîĝĥţ.\n"
+"\n"
+"(Béļôŵ, îñ þéñçîļ: Ŵé ðîð. Îţ ŵàš véŕý þŕéţţý. Ýôû šĥôûļð ĥàvé çômé ðôŵñ ţô ļôôķ.) ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "S A T U R D A Y"
+msgstr "[Š À Ţ Û Ŕ Ð À Ý ~~]"
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "Dancing at the Furnace Row hall"
+msgstr "[Ðàñçîñĝ àţ ţĥé Fûŕñàçé Ŕôŵ ĥàļļ ~~~~~~~~]"
+
+#: planet/planets/anvil/night_words.gd:165
+msgid ""
+"Doors at seven. The band is the day shift. The night shift may come in its boots.\n"
+"\n"
+"Ladies, gentlemen and anyone else: one coin. Children: one song.\n"
+"\n"
+"If the lights go out, keep hold of whoever you are dancing with and wait. The band knows the tune in the dark."
+msgstr ""
+"[Ðôôŕš àţ šévéñ. Ţĥé bàñð îš ţĥé ðàý šĥîƒţ. Ţĥé ñîĝĥţ šĥîƒţ màý çômé îñ îţš bôôţš.\n"
+"\n"
+"Ļàðîéš, ĝéñţļéméñ àñð àñýôñé éļšé: ôñé çôîñ. Çĥîļðŕéñ: ôñé šôñĝ.\n"
+"\n"
+"Îƒ ţĥé ļîĝĥţš ĝô ôûţ, ķééþ ĥôļð ôƒ ŵĥôévéŕ ýôû àŕé ðàñçîñĝ ŵîţĥ àñð ŵàîţ. Ţĥé bàñð ķñôŵš ţĥé ţûñé îñ ţĥé ðàŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
 msgstr "[šļîðé ţĥé šĥéð ðôôŕš ôþéñ ~~~~~~]"
@@ -29495,6 +29853,34 @@ msgid "Tipple Junction next. There are wagons on the sidings."
 msgstr "[Ţîþþļé Ĵûñçţîôñ ñéxţ. Ţĥéŕé àŕé ŵàĝôñš ôñ ţĥé šîðîñĝš. ~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.anvil.juno
+msgid "Three fuses, all close to the substation."
+msgstr "[Ţĥŕéé ƒûšéš, àļļ çļôšé ţô ţĥé šûbšţàţîôñ. ~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Take the end from the drum. I'll tell you how much is left."
+msgstr "[Ţàķé ţĥé éñð ƒŕôm ţĥé ðŕûm. Î'ļļ ţéļļ ýôû ĥôŵ mûçĥ îš ļéƒţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Close one switch at a time and watch the needle."
+msgstr "[Çļôšé ôñé šŵîţçĥ àţ à ţîmé àñð ŵàţçĥ ţĥé ñééðļé. ~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The straight way isn't always the short one."
+msgstr "[Ţĥé šţŕàîĝĥţ ŵàý îšñ'ţ àļŵàýš ţĥé šĥôŕţ ôñé. ~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Pumps first, then the small things."
+msgstr "[Þûmþš ƒîŕšţ, ţĥéñ ţĥé šmàļļ ţĥîñĝš. ~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Two drums this time. The joint box is on the tall pylon."
+msgstr "[Ţŵô ðŕûmš ţĥîš ţîmé. Ţĥé ĵôîñţ bôx îš ôñ ţĥé ţàļļ þýļôñ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The big lever, Lumi. Then turn round."
+msgstr "[Ţĥé bîĝ ļévéŕ, Ļûmî. Ţĥéñ ţûŕñ ŕôûñð. ~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.anvil.juno
 msgid "Slagback Quarry next. Look for flower pots on the slag."
 msgstr "[Šļàĝbàçķ Qûàŕŕý ñéxţ. Ļôôķ ƒôŕ ƒļôŵéŕ þôţš ôñ ţĥé šļàĝ. ~~~~~~~~~~~~~~~~]"
 
@@ -32433,6 +32819,18 @@ msgstr "[Bîĝ šçŕàþ bļôçķš ţĥé ŕàîļš. À Šçŕàþ Çûţţ�
 msgid "Four bases are awake, and the rails are clear."
 msgstr "[Fôûŕ bàšéš àŕé àŵàķé, àñð ţĥé ŕàîļš àŕé çļéàŕ. ~~~~~~~~~~~~~]"
 
+#: data/planets/anvil/chapters.json:chapters[night_shift].title
+msgid "Night shift"
+msgstr "[Ñîĝĥţ šĥîƒţ ~]"
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].line
+msgid "One window on Anvil has light. It is time the streets had some too."
+msgstr "[Ôñé ŵîñðôŵ ôñ Àñvîļ ĥàš ļîĝĥţ. Îţ îš ţîmé ţĥé šţŕééţš ĥàð šômé ţôô. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].done
+msgid "Furnace Row has light at night again."
+msgstr "[Fûŕñàçé Ŕôŵ ĥàš ļîĝĥţ àţ ñîĝĥţ àĝàîñ. ~~~~~~~~~~]"
+
 #: data/planets/anvil/chapters.json:chapters[borrowed_heat].title
 msgid "Borrowed heat"
 msgstr "[Bôŕŕôŵéð ĥéàţ ~~]"
@@ -32912,6 +33310,98 @@ msgstr "[Çļéàŕ ţĥé ĝŕôûñð àļôñĝ ţĥé ŕàîļš. Évéŕý 
 #: data/planets/anvil/route.json:objectives[anvil_hex30].lines
 msgid "The signals are green, Lumi. Let's clear the ground beside the rails."
 msgstr "[Ţĥé šîĝñàļš àŕé ĝŕééñ, Ļûmî. Ļéţ'š çļéàŕ ţĥé ĝŕôûñð béšîðé ţĥé ŕàîļš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].text
+msgid "Wake the old substation"
+msgstr "[Ŵàķé ţĥé ôļð šûbšţàţîôñ ~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].short
+msgid "Wake the substation"
+msgstr "[Ŵàķé ţĥé šûbšţàţîôñ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].desc
+msgid "It stands outside Furnace Row. Three fuses are out."
+msgstr "[Îţ šţàñðš ôûţšîðé Fûŕñàçé Ŕôŵ. Ţĥŕéé ƒûšéš àŕé ôûţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].lines
+msgid "Furnace Row is awake, but the streets behind it are dark at night. The company switched those off first."
+msgstr "[Fûŕñàçé Ŕôŵ îš àŵàķé, bûţ ţĥé šţŕééţš béĥîñð îţ àŕé ðàŕķ àţ ñîĝĥţ. Ţĥé çômþàñý šŵîţçĥéð ţĥôšé ôƒƒ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].text
+msgid "Hang the first cable"
+msgstr "[Ĥàñĝ ţĥé ƒîŕšţ çàbļé ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].desc
+msgid "Take the cable from the drum and hang it on each pylon."
+msgstr "[Ţàķé ţĥé çàbļé ƒŕôm ţĥé ðŕûm àñð ĥàñĝ îţ ôñ éàçĥ þýļôñ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].lines
+msgid "The lines came down years ago. There is good cable left on the drums."
+msgstr "[Ţĥé ļîñéš çàmé ðôŵñ ýéàŕš àĝô. Ţĥéŕé îš ĝôôð çàbļé ļéƒţ ôñ ţĥé ðŕûmš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].text
+msgid "Light the canteen street"
+msgstr "[Ļîĝĥţ ţĥé çàñţééñ šţŕééţ ~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].desc
+msgid "Share the current at the board. It can't carry everything at once."
+msgstr "[Šĥàŕé ţĥé çûŕŕéñţ àţ ţĥé bôàŕð. Îţ çàñ'ţ çàŕŕý évéŕýţĥîñĝ àţ ôñçé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].lines
+msgid "The board is older than you and me, Lumi. It needs to be asked nicely."
+msgstr "[Ţĥé bôàŕð îš ôļðéŕ ţĥàñ ýôû àñð mé, Ļûmî. Îţ ñééðš ţô bé àšķéð ñîçéļý. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].text
+msgid "Reach the brick houses"
+msgstr "[Ŕéàçĥ ţĥé bŕîçķ ĥôûšéš ~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].desc
+msgid "The cable is only just long enough. Choose the pylons well."
+msgstr "[Ţĥé çàbļé îš ôñļý ĵûšţ ļôñĝ éñôûĝĥ. Çĥôôšé ţĥé þýļôñš ŵéļļ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].lines
+msgid "Whole families lived in those houses. One drum has to be enough."
+msgstr "[Ŵĥôļé ƒàmîļîéš ļîvéð îñ ţĥôšé ĥôûšéš. Ôñé ðŕûm ĥàš ţô bé éñôûĝĥ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].text
+msgid "Share the current"
+msgstr "[Šĥàŕé ţĥé çûŕŕéñţ ~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].desc
+msgid "Pumps pull hard when they start. Start them first."
+msgstr "[Þûmþš þûļļ ĥàŕð ŵĥéñ ţĥéý šţàŕţ. Šţàŕţ ţĥém ƒîŕšţ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].lines
+msgid "Everyone wants current at the same time. It was like that every evening at six."
+msgstr "[Évéŕýôñé ŵàñţš çûŕŕéñţ àţ ţĥé šàmé ţîmé. Îţ ŵàš ļîķé ţĥàţ évéŕý évéñîñĝ àţ šîx. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].text
+msgid "Bring a line to the dance hall"
+msgstr "[Bŕîñĝ à ļîñé ţô ţĥé ðàñçé ĥàļļ ~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].short
+msgid "A line to the dance hall"
+msgstr "[À ļîñé ţô ţĥé ðàñçé ĥàļļ ~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].desc
+msgid "Join two drums at the pylon with the box."
+msgstr "[Ĵôîñ ţŵô ðŕûmš àţ ţĥé þýļôñ ŵîţĥ ţĥé bôx. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].lines
+msgid "One building is left, the Row's own dance hall. They danced on Saturdays, until the lights went out."
+msgstr "[Ôñé bûîļðîñĝ îš ļéƒţ, ţĥé Ŕôŵ'š ôŵñ ðàñçé ĥàļļ. Ţĥéý ðàñçéð ôñ Šàţûŕðàýš, ûñţîļ ţĥé ļîĝĥţš ŵéñţ ôûţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].text
+msgid "Throw the main switch"
+msgstr "[Ţĥŕôŵ ţĥé màîñ šŵîţçĥ ~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].desc
+msgid "It is on the front of the substation."
+msgstr "[Îţ îš ôñ ţĥé ƒŕôñţ ôƒ ţĥé šûbšţàţîôñ. ~~~~~~~~~~]"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].lines
+msgid "Every street has its cable. Let's do this at dusk, so we can see it."
+msgstr "[Évéŕý šţŕééţ ĥàš îţš çàbļé. Ļéţ'š ðô ţĥîš àţ ðûšķ, šô ŵé çàñ šéé îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/route.json:objectives[anvil_hex60].text
 msgid "Clean 60 hexes on Anvil"

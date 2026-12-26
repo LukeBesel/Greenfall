@@ -1269,6 +1269,364 @@ msgstr "Déjala encendida, por favor."
 msgid "The home light is lit."
 msgstr "La luz del hogar está encendida."
 
+#: planet/planets/anvil/night_words.gd:20
+msgid "take the end of the cable"
+msgstr "tomar la punta del cable"
+
+#: planet/planets/anvil/night_words.gd:21
+msgid "pick the cable up again"
+msgstr "volver a recoger el cable"
+
+#: planet/planets/anvil/night_words.gd:22
+msgid "hang the cable on the pylon"
+msgstr "colgar el cable en el poste"
+
+#: planet/planets/anvil/night_words.gd:23
+msgid "connect the cable here"
+msgstr "conectar el cable aquí"
+
+#: planet/planets/anvil/night_words.gd:24
+msgid "join the cable in the box"
+msgstr "unir el cable en la caja"
+
+#: planet/planets/anvil/night_words.gd:25
+msgid "take the cable down again"
+msgstr "descolgar el cable"
+
+#: planet/planets/anvil/night_words.gd:26
+msgid "wind the cable back onto the drum"
+msgstr "enrollar el cable en el tambor"
+
+#: planet/planets/anvil/night_words.gd:27
+msgid "sit down at the board"
+msgstr "sentarse ante el cuadro"
+
+#: planet/planets/anvil/night_words.gd:28
+msgid "throw the main switch"
+msgstr "accionar el interruptor principal"
+
+#: planet/planets/anvil/night_words.gd:29
+msgid "read the notice"
+msgstr "leer el aviso"
+
+#: planet/planets/anvil/night_words.gd:30
+msgid "read the poster"
+msgstr "leer el cartel"
+
+#: planet/planets/anvil/night_words.gd:31
+msgid "switch on"
+msgstr "encender"
+
+#: planet/planets/anvil/night_words.gd:32
+msgid "switch off"
+msgstr "apagar"
+
+#: planet/planets/anvil/night_words.gd:33
+msgid "close the main breaker"
+msgstr "rearmar el disyuntor"
+
+#: planet/planets/anvil/night_words.gd:38
+msgid "pick up the fuse marked %d"
+msgstr "recoger el fusible marcado con %d"
+
+#: planet/planets/anvil/night_words.gd:42
+msgid "put the %d fuse in"
+msgstr "poner el fusible de %d"
+
+#: planet/planets/anvil/night_words.gd:46
+msgid "look at the box marked %d"
+msgstr "mirar la caja marcada con %d"
+
+#: planet/planets/anvil/night_words.gd:53
+msgid "Walk to a pylon. The cable follows."
+msgstr "Camina hasta un poste. El cable te sigue."
+
+#: planet/planets/anvil/night_words.gd:54
+msgid "Close enough. Hang it up here."
+msgstr "Ya estás cerca. Cuélgalo aquí."
+
+#: planet/planets/anvil/night_words.gd:55
+msgid "No more cable will slide over the ground. Hang it on a pylon."
+msgstr "No se puede arrastrar más cable por el suelo. Cuélgalo en un poste."
+
+#: planet/planets/anvil/night_words.gd:56
+msgid "The drum is empty. Go back to the last pylon, take the cable down and try another way."
+msgstr "El tambor está vacío. Vuelve al último poste, descuelga el cable y prueba otro camino."
+
+#: planet/planets/anvil/night_words.gd:57
+msgid "The drum is empty. It would be enough on a straighter way."
+msgstr "El tambor está vacío. Por un camino más recto alcanzaría."
+
+#: planet/planets/anvil/night_words.gd:58
+msgid "Next: the pylon by the canteen street."
+msgstr "Siguiente: el poste junto a la calle del comedor."
+
+#: planet/planets/anvil/night_words.gd:59
+msgid "Next: the brick houses. Any pylons will do, if the cable lasts."
+msgstr "Siguiente: las casas de ladrillo. Vale cualquier poste, si el cable alcanza."
+
+#: planet/planets/anvil/night_words.gd:60
+msgid "Next: the tall pylon with the box, behind the slag heap."
+msgstr "Siguiente: el poste alto con la caja, detrás de la escombrera."
+
+#: planet/planets/anvil/night_words.gd:61
+msgid "Next: back to the pylon with the box, from this side."
+msgstr "Siguiente: de vuelta al poste con la caja, desde este lado."
+
+#: planet/planets/anvil/night_words.gd:62
+msgid "Pick a switch."
+msgstr "Elige un interruptor."
+
+#: planet/planets/anvil/night_words.gd:63
+msgid "A motor is starting. It pulls hard, then it eases off."
+msgstr "Un motor está arrancando. Primero tira mucho, luego afloja."
+
+#: planet/planets/anvil/night_words.gd:64
+msgid "Too much at once. Switch something off, then close the breaker on the right."
+msgstr "Demasiado a la vez. Apaga algo y luego rearma el disyuntor de la derecha."
+
+#: planet/planets/anvil/night_words.gd:65
+msgid "That is little enough. Close the breaker on the right."
+msgstr "Así ya es poco. Rearma el disyuntor de la derecha."
+
+#: planet/planets/anvil/night_words.gd:66
+msgid "Everything runs."
+msgstr "Todo funciona."
+
+#: planet/planets/anvil/night_words.gd:71
+msgid "%d m left on the drum"
+msgstr "Quedan %d m en el tambor"
+
+#: planet/planets/anvil/night_words.gd:76
+msgid "lay the cable down"
+msgstr "dejar el cable"
+
+#: planet/planets/anvil/night_words.gd:77
+msgid "choose a switch"
+msgstr "elegir interruptor"
+
+#: planet/planets/anvil/night_words.gd:78
+msgid "stand up"
+msgstr "levantarse"
+
+#: planet/planets/anvil/night_words.gd:84
+msgid "Load %d of %d."
+msgstr "Carga: %d de %d."
+
+#: planet/planets/anvil/night_words.gd:89
+msgid "Street lamps"
+msgstr "Farolas"
+
+#: planet/planets/anvil/night_words.gd:90
+msgid "Pump"
+msgstr "Bomba"
+
+#: planet/planets/anvil/night_words.gd:91
+msgid "Canteen"
+msgstr "Comedor"
+
+#: planet/planets/anvil/night_words.gd:92
+msgid "Canteen street, all of it"
+msgstr "Toda la calle del comedor"
+
+#: planet/planets/anvil/night_words.gd:93
+msgid "Well pump"
+msgstr "Bomba del pozo"
+
+#: planet/planets/anvil/night_words.gd:94
+msgid "Wash house"
+msgstr "Lavadero"
+
+#: planet/planets/anvil/night_words.gd:95
+msgid "House lamps"
+msgstr "Luces de las casas"
+
+#: planet/planets/anvil/night_words.gd:96
+msgid "Bakery"
+msgstr "Panadería"
+
+#: planet/planets/anvil/night_words.gd:97
+msgid "Main breaker"
+msgstr "Disyuntor"
+
+#: planet/planets/anvil/night_words.gd:104
+msgid "%s. A motor: starts at %d, runs at %d."
+msgstr "%s. Un motor: arranca con %d y sigue con %d."
+
+#: planet/planets/anvil/night_words.gd:106
+msgid "%s. A motor: nobody wrote down how hard it starts."
+msgstr "%s. Un motor: nadie apuntó cuánto tira al arrancar."
+
+#: planet/planets/anvil/night_words.gd:107
+msgid "%s. Takes %d."
+msgstr "%s. Usa %d."
+
+#: planet/planets/anvil/night_words.gd:112
+msgid "The substation hums again."
+msgstr "La subestación vuelve a zumbar."
+
+#: planet/planets/anvil/night_words.gd:113
+msgid "It hangs."
+msgstr "Ya cuelga."
+
+#: planet/planets/anvil/night_words.gd:114
+msgid "The canteen street has its cable."
+msgstr "La calle del comedor ya tiene su cable."
+
+#: planet/planets/anvil/night_words.gd:115
+msgid "The brick houses have their cable."
+msgstr "Las casas de ladrillo ya tienen su cable."
+
+#: planet/planets/anvil/night_words.gd:116
+msgid "The cable reaches the box. The other half comes from the dance hall."
+msgstr "El cable llega a la caja. La otra mitad viene del salón de baile."
+
+#: planet/planets/anvil/night_words.gd:117
+msgid "Joined. The dance hall has its cable."
+msgstr "Unidos. El salón de baile ya tiene su cable."
+
+#: planet/planets/anvil/night_words.gd:118
+msgid "The canteen street runs."
+msgstr "La calle del comedor funciona."
+
+#: planet/planets/anvil/night_words.gd:119
+msgid "The whole Row runs."
+msgstr "Toda la calle funciona."
+
+#: planet/planets/anvil/night_words.gd:120
+msgid "The main breaker is open. The switches stay as they are."
+msgstr "Ha saltado el disyuntor. Los interruptores se quedan como están."
+
+#: planet/planets/anvil/night_words.gd:121
+msgid "Furnace Row has light at night."
+msgstr "La Calle de los Hornos tiene luz de noche."
+
+#: planet/planets/anvil/night_words.gd:126
+msgid "This box takes a %d. The fuse in your hand is a %d."
+msgstr "Esta caja lleva un fusible de %d. El que tienes en la mano es de %d."
+
+#: planet/planets/anvil/night_words.gd:133
+msgid "That's the one. Three fuses, three boxes. Each box has its number on the door."
+msgstr "Es esa. Tres fusibles, tres cajas. Cada caja lleva su número en la puerta."
+
+#: planet/planets/anvil/night_words.gd:134
+msgid "Listen to that. It hums a little flat, but so do I."
+msgstr "Escucha eso. Desafina un poco al zumbar, pero yo también."
+
+#: planet/planets/anvil/night_words.gd:135
+msgid "One street down. The pylons do the heavy part, you only have to walk."
+msgstr "Una calle menos. Los postes hacen lo pesado, tú solo tienes que caminar."
+
+#: planet/planets/anvil/night_words.gd:136
+msgid "Lamps are easy. Motors are greedy when they start and polite afterwards."
+msgstr "Las lámparas son fáciles. Los motores son glotones al arrancar y educados después."
+
+#: planet/planets/anvil/night_words.gd:137
+msgid "It holds. I'll leave the main switch off until every street has its cable. Then we do it properly."
+msgstr "Aguanta. Dejaré apagado el interruptor principal hasta que cada calle tenga su cable. Entonces lo haremos como es debido."
+
+#: planet/planets/anvil/night_words.gd:138
+msgid "Too long, that way. No harm done. Take it down as far as you like."
+msgstr "Por ahí es demasiado largo. No pasa nada. Descuélgalo hasta donde quieras."
+
+#: planet/planets/anvil/night_words.gd:139
+msgid "You found the short one. I had my money on the other side."
+msgstr "Encontraste el camino corto. Yo habría apostado por el otro lado."
+
+#: planet/planets/anvil/night_words.gd:140
+msgid "The whole canteen street is on one switch now. You may have to turn it off to make room for something bigger."
+msgstr "Ahora toda la calle del comedor va en un solo interruptor. Quizá tengas que apagarla para hacer sitio a algo más grande."
+
+#: planet/planets/anvil/night_words.gd:141
+msgid "Everyone at once, and nothing went dark. They never managed that when I was new."
+msgstr "Todos a la vez, y no se apagó nada. Cuando yo era nuevo, eso nunca lo consiguieron."
+
+#: planet/planets/anvil/night_words.gd:142
+msgid "That's half of it. There is a second drum at the dance hall. Start from there and walk back."
+msgstr "Ya está la mitad. Hay otro tambor en el salón de baile. Empieza allí y vuelve caminando."
+
+#: planet/planets/anvil/night_words.gd:143
+msgid "Two halves, one line. That was the last street."
+msgstr "Dos mitades, una línea. Esa era la última calle."
+
+#: planet/planets/anvil/night_words.gd:150
+msgid "Go on, Lumi. All the way up."
+msgstr "Vamos, Lumi. Hasta arriba del todo."
+
+#: planet/planets/anvil/night_words.gd:151
+msgid "The canteen street. Somebody will want soup."
+msgstr "La calle del comedor. Alguien querrá sopa."
+
+#: planet/planets/anvil/night_words.gd:152
+msgid "The brick houses. Every kitchen had a lamp of its own."
+msgstr "Las casas de ladrillo. Cada cocina tenía su propia lámpara."
+
+#: planet/planets/anvil/night_words.gd:153
+msgid "And the dance hall. It's Saturday somewhere."
+msgstr "Y el salón de baile. En algún sitio es sábado."
+
+#: planet/planets/anvil/night_words.gd:154
+msgid "That window, far out. It has been lit all this time. Did it just blink at us?"
+msgstr "Esa ventana, a lo lejos. Ha estado encendida todo este tiempo. ¿Acaba de parpadearnos?"
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "N O T I C E"
+msgstr "A V I S O"
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "Current for Furnace Row"
+msgstr "Corriente para la Calle de los Hornos"
+
+#: planet/planets/anvil/night_words.gd:163
+msgid ""
+"To save current, the following are switched off from tonight, in this order:\n"
+"\n"
+"1. The street lamps\n"
+"2. The wash house\n"
+"3. The dance hall\n"
+"4. The houses\n"
+"\n"
+"The head office is not on this list.\n"
+"\n"
+"The night shift will please bring its own light.\n"
+"\n"
+"(Below, in pencil: We did. It was very pretty. You should have come down to look.)"
+msgstr ""
+"Para ahorrar corriente, desde esta noche se apagará lo siguiente, en este orden:\n"
+"\n"
+"1. Las farolas\n"
+"2. El lavadero\n"
+"3. El salón de baile\n"
+"4. Las casas\n"
+"\n"
+"La oficina central no está en esta lista.\n"
+"\n"
+"Se ruega al turno de noche que traiga su propia luz.\n"
+"\n"
+"(Debajo, a lápiz: La trajimos. Era muy bonito. Tendríais que haber bajado a verlo.)"
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "S A T U R D A Y"
+msgstr "S Á B A D O"
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "Dancing at the Furnace Row hall"
+msgstr "Baile en el salón de la Calle de los Hornos"
+
+#: planet/planets/anvil/night_words.gd:165
+msgid ""
+"Doors at seven. The band is the day shift. The night shift may come in its boots.\n"
+"\n"
+"Ladies, gentlemen and anyone else: one coin. Children: one song.\n"
+"\n"
+"If the lights go out, keep hold of whoever you are dancing with and wait. The band knows the tune in the dark."
+msgstr ""
+"Puertas a las siete. Toca el turno de día. El turno de noche puede venir con las botas puestas.\n"
+"\n"
+"Damas, caballeros y quien sea: una moneda. Niños: una canción.\n"
+"\n"
+"Si se va la luz, no sueltes a tu pareja de baile y espera. La banda se sabe la pieza a oscuras."
+
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
 msgstr "abrir las puertas del cobertizo"
@@ -29498,6 +29856,34 @@ msgid "Tipple Junction next. There are wagons on the sidings."
 msgstr "Ahora, el Cruce de Descarga. Hay vagones en las vías muertas."
 
 #: data/story_arc.json:planets.anvil.juno
+msgid "Three fuses, all close to the substation."
+msgstr "Tres fusibles, todos cerca de la subestación."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Take the end from the drum. I'll tell you how much is left."
+msgstr "Toma la punta del tambor. Yo te digo cuánto queda."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Close one switch at a time and watch the needle."
+msgstr "Cierra los interruptores de uno en uno y mira la aguja."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The straight way isn't always the short one."
+msgstr "El camino recto no siempre es el corto."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Pumps first, then the small things."
+msgstr "Primero las bombas, luego lo pequeño."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Two drums this time. The joint box is on the tall pylon."
+msgstr "Esta vez, dos tambores. La caja de empalme está en el poste alto."
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The big lever, Lumi. Then turn round."
+msgstr "La palanca grande, Lumi. Y luego date la vuelta."
+
+#: data/story_arc.json:planets.anvil.juno
 msgid "Slagback Quarry next. Look for flower pots on the slag."
 msgstr "Ahora, la Cantera de Escoria. Busca macetas sobre la escoria."
 
@@ -32436,6 +32822,18 @@ msgstr "Hay chatarra grande en las vías. Un Scrap Cutter puede despejarlas."
 msgid "Four bases are awake, and the rails are clear."
 msgstr "Hay cuatro bases despiertas y las vías están despejadas."
 
+#: data/planets/anvil/chapters.json:chapters[night_shift].title
+msgid "Night shift"
+msgstr "Turno de noche"
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].line
+msgid "One window on Anvil has light. It is time the streets had some too."
+msgstr "Una ventana de Anvil tiene luz. Ya es hora de que las calles también."
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].done
+msgid "Furnace Row has light at night again."
+msgstr "La Calle de los Hornos vuelve a tener luz de noche."
+
 #: data/planets/anvil/chapters.json:chapters[borrowed_heat].title
 msgid "Borrowed heat"
 msgstr "Calor prestado"
@@ -32915,6 +33313,98 @@ msgstr "Despeja el terreno junto a las vías. Cuentan los hexágonos de todos lo
 #: data/planets/anvil/route.json:objectives[anvil_hex30].lines
 msgid "The signals are green, Lumi. Let's clear the ground beside the rails."
 msgstr "Las señales están en verde, Lumi. Despejemos el terreno junto a las vías."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].text
+msgid "Wake the old substation"
+msgstr "Despierta la vieja subestación"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].short
+msgid "Wake the substation"
+msgstr "Despierta la subestación"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].desc
+msgid "It stands outside Furnace Row. Three fuses are out."
+msgstr "Está a las afueras de la Calle de los Hornos. Faltan tres fusibles."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].lines
+msgid "Furnace Row is awake, but the streets behind it are dark at night. The company switched those off first."
+msgstr "La Calle de los Hornos está despierta, pero las calles de detrás siguen a oscuras de noche. La empresa las apagó primero."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].text
+msgid "Hang the first cable"
+msgstr "Cuelga el primer cable"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].desc
+msgid "Take the cable from the drum and hang it on each pylon."
+msgstr "Toma el cable del tambor y cuélgalo en cada poste."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].lines
+msgid "The lines came down years ago. There is good cable left on the drums."
+msgstr "Las líneas se cayeron hace años. En los tambores queda cable bueno."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].text
+msgid "Light the canteen street"
+msgstr "Ilumina la calle del comedor"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].desc
+msgid "Share the current at the board. It can't carry everything at once."
+msgstr "Reparte la corriente en el cuadro. No puede con todo a la vez."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].lines
+msgid "The board is older than you and me, Lumi. It needs to be asked nicely."
+msgstr "El cuadro es más viejo que tú y yo, Lumi. Hay que pedírselo con cariño."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].text
+msgid "Reach the brick houses"
+msgstr "Llega a las casas de ladrillo"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].desc
+msgid "The cable is only just long enough. Choose the pylons well."
+msgstr "El cable llega muy justo. Elige bien los postes."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].lines
+msgid "Whole families lived in those houses. One drum has to be enough."
+msgstr "En esas casas vivían familias enteras. Un tambor tiene que bastar."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].text
+msgid "Share the current"
+msgstr "Reparte la corriente"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].desc
+msgid "Pumps pull hard when they start. Start them first."
+msgstr "Las bombas tiran mucho al arrancar. Enciéndelas primero."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].lines
+msgid "Everyone wants current at the same time. It was like that every evening at six."
+msgstr "Todos quieren corriente a la vez. Era así todas las tardes a las seis."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].text
+msgid "Bring a line to the dance hall"
+msgstr "Lleva una línea al salón de baile"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].short
+msgid "A line to the dance hall"
+msgstr "Una línea al salón de baile"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].desc
+msgid "Join two drums at the pylon with the box."
+msgstr "Une dos tambores en el poste con la caja."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].lines
+msgid "One building is left, the Row's own dance hall. They danced on Saturdays, until the lights went out."
+msgstr "Queda un edificio, el salón de baile de la calle. Los sábados se bailaba, hasta que se apagaron las luces."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].text
+msgid "Throw the main switch"
+msgstr "Acciona el interruptor principal"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].desc
+msgid "It is on the front of the substation."
+msgstr "Está en la parte delantera de la subestación."
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].lines
+msgid "Every street has its cable. Let's do this at dusk, so we can see it."
+msgstr "Cada calle tiene su cable. Hagámoslo al anochecer, para poder verlo."
 
 #: data/planets/anvil/route.json:objectives[anvil_hex60].text
 msgid "Clean 60 hexes on Anvil"

@@ -1269,6 +1269,364 @@ msgstr "请让它一直亮着。"
 msgid "The home light is lit."
 msgstr "归家灯亮了。"
 
+#: planet/planets/anvil/night_words.gd:20
+msgid "take the end of the cable"
+msgstr "拿起电缆头"
+
+#: planet/planets/anvil/night_words.gd:21
+msgid "pick the cable up again"
+msgstr "重新捡起电缆"
+
+#: planet/planets/anvil/night_words.gd:22
+msgid "hang the cable on the pylon"
+msgstr "把电缆挂到电线杆上"
+
+#: planet/planets/anvil/night_words.gd:23
+msgid "connect the cable here"
+msgstr "把电缆接在这里"
+
+#: planet/planets/anvil/night_words.gd:24
+msgid "join the cable in the box"
+msgstr "在接线盒里接上电缆"
+
+#: planet/planets/anvil/night_words.gd:25
+msgid "take the cable down again"
+msgstr "把电缆取下来"
+
+#: planet/planets/anvil/night_words.gd:26
+msgid "wind the cable back onto the drum"
+msgstr "把电缆卷回电缆盘"
+
+#: planet/planets/anvil/night_words.gd:27
+msgid "sit down at the board"
+msgstr "坐到配电盘前"
+
+#: planet/planets/anvil/night_words.gd:28
+msgid "throw the main switch"
+msgstr "合上总开关"
+
+#: planet/planets/anvil/night_words.gd:29
+msgid "read the notice"
+msgstr "看通知"
+
+#: planet/planets/anvil/night_words.gd:30
+msgid "read the poster"
+msgstr "看海报"
+
+#: planet/planets/anvil/night_words.gd:31
+msgid "switch on"
+msgstr "打开"
+
+#: planet/planets/anvil/night_words.gd:32
+msgid "switch off"
+msgstr "关掉"
+
+#: planet/planets/anvil/night_words.gd:33
+msgid "close the main breaker"
+msgstr "合上断路器"
+
+#: planet/planets/anvil/night_words.gd:38
+msgid "pick up the fuse marked %d"
+msgstr "捡起标着 %d 的保险丝"
+
+#: planet/planets/anvil/night_words.gd:42
+msgid "put the %d fuse in"
+msgstr "装上 %d 的保险丝"
+
+#: planet/planets/anvil/night_words.gd:46
+msgid "look at the box marked %d"
+msgstr "看看标着 %d 的盒子"
+
+#: planet/planets/anvil/night_words.gd:53
+msgid "Walk to a pylon. The cable follows."
+msgstr "走到一根电线杆旁。电缆会跟着你。"
+
+#: planet/planets/anvil/night_words.gd:54
+msgid "Close enough. Hang it up here."
+msgstr "够近了。挂在这里吧。"
+
+#: planet/planets/anvil/night_words.gd:55
+msgid "No more cable will slide over the ground. Hang it on a pylon."
+msgstr "地上拖不动更多电缆了。挂到电线杆上吧。"
+
+#: planet/planets/anvil/night_words.gd:56
+msgid "The drum is empty. Go back to the last pylon, take the cable down and try another way."
+msgstr "电缆盘空了。回到上一根电线杆，取下电缆，换条路试试。"
+
+#: planet/planets/anvil/night_words.gd:57
+msgid "The drum is empty. It would be enough on a straighter way."
+msgstr "电缆盘空了。走得直一点就够了。"
+
+#: planet/planets/anvil/night_words.gd:58
+msgid "Next: the pylon by the canteen street."
+msgstr "下一步：食堂街旁的电线杆。"
+
+#: planet/planets/anvil/night_words.gd:59
+msgid "Next: the brick houses. Any pylons will do, if the cable lasts."
+msgstr "下一步：砖房。只要电缆够长，走哪些电线杆都行。"
+
+#: planet/planets/anvil/night_words.gd:60
+msgid "Next: the tall pylon with the box, behind the slag heap."
+msgstr "下一步：矿渣堆后面那根带接线盒的高电线杆。"
+
+#: planet/planets/anvil/night_words.gd:61
+msgid "Next: back to the pylon with the box, from this side."
+msgstr "下一步：从这一边回到带接线盒的电线杆。"
+
+#: planet/planets/anvil/night_words.gd:62
+msgid "Pick a switch."
+msgstr "选一个开关。"
+
+#: planet/planets/anvil/night_words.gd:63
+msgid "A motor is starting. It pulls hard, then it eases off."
+msgstr "电机正在启动。一开始很耗电，过会儿就缓下来。"
+
+#: planet/planets/anvil/night_words.gd:64
+msgid "Too much at once. Switch something off, then close the breaker on the right."
+msgstr "一次开得太多了。先关掉一样，再合上右边的断路器。"
+
+#: planet/planets/anvil/night_words.gd:65
+msgid "That is little enough. Close the breaker on the right."
+msgstr "现在够少了。合上右边的断路器吧。"
+
+#: planet/planets/anvil/night_words.gd:66
+msgid "Everything runs."
+msgstr "全都运转起来了。"
+
+#: planet/planets/anvil/night_words.gd:71
+msgid "%d m left on the drum"
+msgstr "电缆盘上还剩 %d 米"
+
+#: planet/planets/anvil/night_words.gd:76
+msgid "lay the cable down"
+msgstr "放下电缆"
+
+#: planet/planets/anvil/night_words.gd:77
+msgid "choose a switch"
+msgstr "选择开关"
+
+#: planet/planets/anvil/night_words.gd:78
+msgid "stand up"
+msgstr "站起来"
+
+#: planet/planets/anvil/night_words.gd:84
+msgid "Load %d of %d."
+msgstr "负载 %d / %d。"
+
+#: planet/planets/anvil/night_words.gd:89
+msgid "Street lamps"
+msgstr "路灯"
+
+#: planet/planets/anvil/night_words.gd:90
+msgid "Pump"
+msgstr "水泵"
+
+#: planet/planets/anvil/night_words.gd:91
+msgid "Canteen"
+msgstr "食堂"
+
+#: planet/planets/anvil/night_words.gd:92
+msgid "Canteen street, all of it"
+msgstr "整条食堂街"
+
+#: planet/planets/anvil/night_words.gd:93
+msgid "Well pump"
+msgstr "井泵"
+
+#: planet/planets/anvil/night_words.gd:94
+msgid "Wash house"
+msgstr "洗衣房"
+
+#: planet/planets/anvil/night_words.gd:95
+msgid "House lamps"
+msgstr "屋里的灯"
+
+#: planet/planets/anvil/night_words.gd:96
+msgid "Bakery"
+msgstr "面包店"
+
+#: planet/planets/anvil/night_words.gd:97
+msgid "Main breaker"
+msgstr "断路器"
+
+#: planet/planets/anvil/night_words.gd:104
+msgid "%s. A motor: starts at %d, runs at %d."
+msgstr "%s。带电机：启动时 %d，之后 %d。"
+
+#: planet/planets/anvil/night_words.gd:106
+msgid "%s. A motor: nobody wrote down how hard it starts."
+msgstr "%s。带电机：启动时要多少，没人记下来。"
+
+#: planet/planets/anvil/night_words.gd:107
+msgid "%s. Takes %d."
+msgstr "%s。需要 %d。"
+
+#: planet/planets/anvil/night_words.gd:112
+msgid "The substation hums again."
+msgstr "变电站又嗡嗡响起来了。"
+
+#: planet/planets/anvil/night_words.gd:113
+msgid "It hangs."
+msgstr "挂好了。"
+
+#: planet/planets/anvil/night_words.gd:114
+msgid "The canteen street has its cable."
+msgstr "食堂街接上电缆了。"
+
+#: planet/planets/anvil/night_words.gd:115
+msgid "The brick houses have their cable."
+msgstr "砖房接上电缆了。"
+
+#: planet/planets/anvil/night_words.gd:116
+msgid "The cable reaches the box. The other half comes from the dance hall."
+msgstr "电缆拉到接线盒了。另一半从舞厅那边拉过来。"
+
+#: planet/planets/anvil/night_words.gd:117
+msgid "Joined. The dance hall has its cable."
+msgstr "接好了。舞厅接上电缆了。"
+
+#: planet/planets/anvil/night_words.gd:118
+msgid "The canteen street runs."
+msgstr "食堂街通电了。"
+
+#: planet/planets/anvil/night_words.gd:119
+msgid "The whole Row runs."
+msgstr "整条街都通电了。"
+
+#: planet/planets/anvil/night_words.gd:120
+msgid "The main breaker is open. The switches stay as they are."
+msgstr "断路器跳开了。各个开关保持原样。"
+
+#: planet/planets/anvil/night_words.gd:121
+msgid "Furnace Row has light at night."
+msgstr "熔炉街夜里有灯了。"
+
+#: planet/planets/anvil/night_words.gd:126
+msgid "This box takes a %d. The fuse in your hand is a %d."
+msgstr "这个盒子要装 %d 的。你手里的保险丝是 %d 的。"
+
+#: planet/planets/anvil/night_words.gd:133
+msgid "That's the one. Three fuses, three boxes. Each box has its number on the door."
+msgstr "就是那里。三个保险丝，三个盒子。每个盒子的门上都写着数字。"
+
+#: planet/planets/anvil/night_words.gd:134
+msgid "Listen to that. It hums a little flat, but so do I."
+msgstr "你听。它哼得有点走调，不过我也一样。"
+
+#: planet/planets/anvil/night_words.gd:135
+msgid "One street down. The pylons do the heavy part, you only have to walk."
+msgstr "一条街搞定了。重活归电线杆，你只管走就行。"
+
+#: planet/planets/anvil/night_words.gd:136
+msgid "Lamps are easy. Motors are greedy when they start and polite afterwards."
+msgstr "灯好办。电机刚启动时要得很多，之后就很有礼貌了。"
+
+#: planet/planets/anvil/night_words.gd:137
+msgid "It holds. I'll leave the main switch off until every street has its cable. Then we do it properly."
+msgstr "撑住了。等每条街都接上电缆，我再让总开关合上。到时候我们好好来一次。"
+
+#: planet/planets/anvil/night_words.gd:138
+msgid "Too long, that way. No harm done. Take it down as far as you like."
+msgstr "那边太远了。没关系。想拆回到哪根都行。"
+
+#: planet/planets/anvil/night_words.gd:139
+msgid "You found the short one. I had my money on the other side."
+msgstr "你找到近路了。我本来赌的是另一边。"
+
+#: planet/planets/anvil/night_words.gd:140
+msgid "The whole canteen street is on one switch now. You may have to turn it off to make room for something bigger."
+msgstr "现在整条食堂街都归一个开关管。要给更大的东西腾地方，你可能得先把它关掉。"
+
+#: planet/planets/anvil/night_words.gd:141
+msgid "Everyone at once, and nothing went dark. They never managed that when I was new."
+msgstr "全都同时开着，也没有一处变黑。我还新的时候，他们从来没做到过。"
+
+#: planet/planets/anvil/night_words.gd:142
+msgid "That's half of it. There is a second drum at the dance hall. Start from there and walk back."
+msgstr "这是一半。舞厅那边还有一盘电缆。从那里开始，往回走。"
+
+#: planet/planets/anvil/night_words.gd:143
+msgid "Two halves, one line. That was the last street."
+msgstr "两半接成一条线。这是最后一条街了。"
+
+#: planet/planets/anvil/night_words.gd:150
+msgid "Go on, Lumi. All the way up."
+msgstr "来吧，Lumi。推到最上面。"
+
+#: planet/planets/anvil/night_words.gd:151
+msgid "The canteen street. Somebody will want soup."
+msgstr "食堂街。总会有人想喝汤的。"
+
+#: planet/planets/anvil/night_words.gd:152
+msgid "The brick houses. Every kitchen had a lamp of its own."
+msgstr "砖房。每间厨房都有自己的一盏灯。"
+
+#: planet/planets/anvil/night_words.gd:153
+msgid "And the dance hall. It's Saturday somewhere."
+msgstr "还有舞厅。总有个地方正是星期六。"
+
+#: planet/planets/anvil/night_words.gd:154
+msgid "That window, far out. It has been lit all this time. Did it just blink at us?"
+msgstr "远处的那扇窗。它一直都亮着。刚才它是不是朝我们眨了眨眼？"
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "N O T I C E"
+msgstr "通 知"
+
+#: planet/planets/anvil/night_words.gd:162
+msgid "Current for Furnace Row"
+msgstr "熔炉街供电"
+
+#: planet/planets/anvil/night_words.gd:163
+msgid ""
+"To save current, the following are switched off from tonight, in this order:\n"
+"\n"
+"1. The street lamps\n"
+"2. The wash house\n"
+"3. The dance hall\n"
+"4. The houses\n"
+"\n"
+"The head office is not on this list.\n"
+"\n"
+"The night shift will please bring its own light.\n"
+"\n"
+"(Below, in pencil: We did. It was very pretty. You should have come down to look.)"
+msgstr ""
+"为节约用电，从今晚起按以下顺序停电：\n"
+"\n"
+"1. 路灯\n"
+"2. 洗衣房\n"
+"3. 舞厅\n"
+"4. 住房\n"
+"\n"
+"总部不在此列。\n"
+"\n"
+"请夜班人员自带照明。\n"
+"\n"
+"（下面用铅笔写着：我们带了。非常漂亮。你们真该下来看看。）"
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "S A T U R D A Y"
+msgstr "星 期 六"
+
+#: planet/planets/anvil/night_words.gd:164
+msgid "Dancing at the Furnace Row hall"
+msgstr "熔炉街舞厅舞会"
+
+#: planet/planets/anvil/night_words.gd:165
+msgid ""
+"Doors at seven. The band is the day shift. The night shift may come in its boots.\n"
+"\n"
+"Ladies, gentlemen and anyone else: one coin. Children: one song.\n"
+"\n"
+"If the lights go out, keep hold of whoever you are dancing with and wait. The band knows the tune in the dark."
+msgstr ""
+"七点开门。乐队是白班的人。夜班的人可以穿着靴子来。\n"
+"\n"
+"女士、先生和其他各位：一枚硬币。孩子：一首歌。\n"
+"\n"
+"要是灯灭了，就拉住你的舞伴等一等。乐队摸黑也会奏这支曲子。"
+
 #: planet/planets/anvil/nine_words.gd:20
 msgid "slide the shed doors open"
 msgstr "推开车库大门"
@@ -29464,6 +29822,34 @@ msgid "Tipple Junction next. There are wagons on the sidings."
 msgstr "下一站是卸料枢纽。侧线上停着货车呢。"
 
 #: data/story_arc.json:planets.anvil.juno
+msgid "Three fuses, all close to the substation."
+msgstr "三个保险丝，都在变电站附近。"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Take the end from the drum. I'll tell you how much is left."
+msgstr "从电缆盘上拿起线头。还剩多少，我来告诉你。"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Close one switch at a time and watch the needle."
+msgstr "一次合一个开关，看着指针。"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The straight way isn't always the short one."
+msgstr "直走的路，不一定就是最短的。"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Pumps first, then the small things."
+msgstr "先开水泵，再开小东西。"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "Two drums this time. The joint box is on the tall pylon."
+msgstr "这次有两盘电缆。接线盒在那根高电线杆上。"
+
+#: data/story_arc.json:planets.anvil.juno
+msgid "The big lever, Lumi. Then turn round."
+msgstr "那根大拉杆，Lumi。然后转过身来看。"
+
+#: data/story_arc.json:planets.anvil.juno
 msgid "Slagback Quarry next. Look for flower pots on the slag."
 msgstr "下一站是矿渣采石场。留意矿渣上的花盆。"
 
@@ -32402,6 +32788,18 @@ msgstr "大块废料堵住了铁轨。Scrap Cutter 能把它们清掉。"
 msgid "Four bases are awake, and the rails are clear."
 msgstr "四座基地都醒了，铁轨也清干净了。"
 
+#: data/planets/anvil/chapters.json:chapters[night_shift].title
+msgid "Night shift"
+msgstr "夜班"
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].line
+msgid "One window on Anvil has light. It is time the streets had some too."
+msgstr "Anvil 上有一扇窗亮着灯。街道也该亮起来了。"
+
+#: data/planets/anvil/chapters.json:chapters[night_shift].done
+msgid "Furnace Row has light at night again."
+msgstr "熔炉街的夜晚又有灯光了。"
+
 #: data/planets/anvil/chapters.json:chapters[borrowed_heat].title
 msgid "Borrowed heat"
 msgstr "借来的热量"
@@ -32881,6 +33279,98 @@ msgstr "清理铁轨沿线的地面。每支队伍清理的六角格都算数。
 #: data/planets/anvil/route.json:objectives[anvil_hex30].lines
 msgid "The signals are green, Lumi. Let's clear the ground beside the rails."
 msgstr "信号是绿灯，Lumi。我们来清理铁轨旁的地面吧。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].text
+msgid "Wake the old substation"
+msgstr "唤醒旧变电站"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].short
+msgid "Wake the substation"
+msgstr "唤醒变电站"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].desc
+msgid "It stands outside Furnace Row. Three fuses are out."
+msgstr "就在熔炉街外面。少了三个保险丝。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_fuses].lines
+msgid "Furnace Row is awake, but the streets behind it are dark at night. The company switched those off first."
+msgstr "熔炉街醒了，可后面那些街道夜里还是黑的。公司最先关掉的就是那里。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].text
+msgid "Hang the first cable"
+msgstr "挂起第一根电缆"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].desc
+msgid "Take the cable from the drum and hang it on each pylon."
+msgstr "从电缆盘上取下电缆，挂到每根电线杆上。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line1].lines
+msgid "The lines came down years ago. There is good cable left on the drums."
+msgstr "线路好多年前就掉下来了。电缆盘上还有好电缆。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].text
+msgid "Light the canteen street"
+msgstr "点亮食堂街"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].desc
+msgid "Share the current at the board. It can't carry everything at once."
+msgstr "在配电盘上分配电力。它没法一次全带动。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_street].lines
+msgid "The board is older than you and me, Lumi. It needs to be asked nicely."
+msgstr "那个配电盘比你我都老，Lumi。得客客气气地求它。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].text
+msgid "Reach the brick houses"
+msgstr "把电缆拉到砖房"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].desc
+msgid "The cable is only just long enough. Choose the pylons well."
+msgstr "电缆只是勉强够长。好好挑电线杆。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line2].lines
+msgid "Whole families lived in those houses. One drum has to be enough."
+msgstr "那些房子里住过一家一家的人。一盘电缆得够用才行。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].text
+msgid "Share the current"
+msgstr "分配电力"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].desc
+msgid "Pumps pull hard when they start. Start them first."
+msgstr "水泵启动时很耗电。先开水泵。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_share].lines
+msgid "Everyone wants current at the same time. It was like that every evening at six."
+msgstr "大家都同时要用电。以前每天傍晚六点都是这样。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].text
+msgid "Bring a line to the dance hall"
+msgstr "把线路拉到舞厅"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].short
+msgid "A line to the dance hall"
+msgstr "通往舞厅的线路"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].desc
+msgid "Join two drums at the pylon with the box."
+msgstr "在带接线盒的电线杆上，把两盘电缆接起来。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_line3].lines
+msgid "One building is left, the Row's own dance hall. They danced on Saturdays, until the lights went out."
+msgstr "只剩一栋楼了，是这条街自己的舞厅。以前每到星期六大家都来跳舞，直到灯灭了。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].text
+msgid "Throw the main switch"
+msgstr "合上总开关"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].desc
+msgid "It is on the front of the substation."
+msgstr "就在变电站正面。"
+
+#: data/planets/anvil/route.json:objectives[anvil_night_on].lines
+msgid "Every street has its cable. Let's do this at dusk, so we can see it."
+msgstr "每条街都有电缆了。等天快黑的时候再开吧，这样才看得见。"
 
 #: data/planets/anvil/route.json:objectives[anvil_hex60].text
 msgid "Clean 60 hexes on Anvil"
