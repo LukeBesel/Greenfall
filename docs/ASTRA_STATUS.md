@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 13:47 UTC
+26 December 2026 · 13:48 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -158,5 +158,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G152 · text-numbers | `team/astra-text-numbers` | claimed | — | None, starting at `14b4dc060` | A test that compares text and data where the number can't be filled in | None |
 | G151 · twice-connected | `team/astra-twice-connected` | claimed | — | None, starting at `14b4dc060` | Test per repair: open and close three times, count the calls | None |
 | G158 · away-words | `team/astra-away-words` | claimed | — | None, starting at `14b4dc060` | Test: one hour, a day, a month; an empty crew; a planet never visited | None |
+| G146 · event-end-reason | `team/astra-event-end-reason` | claimed | — | None, starting at `14b4dc060` | Test: each ending, by success and by time | None |
+| G156 · option-words | `team/astra-option-words` | claimed | — | None, starting at `14b4dc060` | Longest line fits in German | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
