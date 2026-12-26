@@ -208,6 +208,7 @@ func _batch(id: String, n: int) -> MultiMesh:
 		for k: int in 8:
 			pal.append(Vector3.ONE)
 		mat.set_shader_parameter("coats", pal)
+		FaunaModels.dress(mat, mm.mesh, id)
 		mi.material_override = mat
 	add_child(mi)
 	return mm
