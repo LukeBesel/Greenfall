@@ -1,396 +1,491 @@
 # Making a new planet
 
-How to add a planet the way Verdance was made: its own size, theme, hubs and landmarks, from data.
-Owner items 62 and 71: "set the foundation for more planets made the way Verdance was: different
-themes, planet sizes and landmarks", and keep everything easy to change.
+Start with a two-base planet that only developers can visit. Once its flight and save work,
+connect it to the campaign, then add places, jobs and a finish. This order lets you tell a
+terrain problem from a missing chart or a story gate.
 
-The worked example is **Testworld**, a dev-only stub planet defined only in data (no code). It is
-half Verdance's size, has two hubs, a red-earth ground, a radio mast at home and a smokestack at
-its second hub, its own life colours and landmark colours, and Ochre's score over Verdance's
-ambience. Players never see it: it is not in `data/homeward.json`, so it is not on the system map
-or in the campaign. Only `--orbit-planet=testworld` reaches it.
+The examples follow the source at `31e8c85eb`. The Mini example and commands have
+not been run for this guide. Run them on your branch with a separate save directory
+for each experiment. Read [the toolchain](TOOLS.md) and [the art kit](ART_KIT.md)
+before adding assets.
 
+## 1. Start with a globe you can visit
+
+From the project root, with Godot 4.7.2 on `PATH` and Bash for the scripts, import once
+and try the existing **Testworld**. It has a red yard, a radio mast and a second base with
+a smokestack. It lives in `data/planets.json` and has no campaign slot.
+
+```sh
+godot --headless --path . --import
+godot --path . -- --fresh --save-dir=planet6_reference --orbit --orbit-planet=testworld --no-intro
+bash tools/planet_smoke.sh testworld
 ```
-godot --headless --path . -- --fresh --orbit-planet=testworld --no-intro
-tools/planet_smoke.sh testworld          # boots it, walks, hops, wakes hub 1, saves, loads
-```
 
-The code that reads all of this is `core/planet_cfg.gd` (`PlanetCfg`). Section 3 lists what still
-assumes Verdance.
+Close the game before running the last command. The smoke script uses its own save directory.
+It starts the globe, walks Lumi, hops to site 1, wakes it, checks the card and saves. A new
+process loads that slot. Look for both phases to pass and the final `[smoke] testworld: PASS`.
+If the reference fails, fix the setup before judging your planet.
 
----
+### Make a second test planet
 
-## 1. The recipe, step by step
-
-Do the steps in this order. After each one the planet still boots (`--orbit-planet=<id>`); what
-you leave out comes from a `_default` block.
-
-### Step 1. The planet block: `data/planets.json`
-
-Add a block keyed by the planet's id (lower case, no spaces). The `"_default"` block at the top
-of the file holds what every planet gets; your block repeats only what it changes.
-Dictionaries merge key by key and lists replace them (`PlanetCfg.entry`).
+Choose a stable lower-case id without spaces or a leading underscore. This example uses
+`mini` throughout. Merge the following single member into the **top-level object** of
+`data/planets.json`, beside `testworld`. If editing by hand, omit the outer pair of braces and
+separate the members with a comma. Leave `_default` and Testworld intact.
 
 ```json
-"testworld": {
-  "name": "Testworld",
-  "dev": true,
-  "globe": {"radius": 0.5, "frequency": 64, "hub_count": 2},
-  "look": {"ground": {"dirt_tex": "red_laterite_soil_stones", "clean_tex": "sand_01",
-           "dirt": [1.1, 0.85, 0.75], "clean": [1.05, 0.95, 0.85], "grass": [0.9, 1.05, 0.8]}},
-  "hub_defaults": {"main_path": 2, "clean_hexes": 4},
-  "hubs": [ ... see step 3 ... ]
+{
+  "mini": {
+    "name": "Mini",
+    "dev": true,
+    "globe": {"frequency": 64, "hub_count": 2, "seed": 93217},
+    "hub_defaults": {"main_path": 2, "clean_hexes": 4},
+    "hubs": [
+      {
+        "site": 0, "order": 1, "id": "mini_yard", "home": true,
+        "name": "Mini Yard", "town": "suburb",
+        "landmark": {"kind": "radio_mast", "name": "Mini Mast"}
+      },
+      {
+        "site": 1, "order": 2, "id": "mini_works",
+        "name": "Mini Works", "town": "industrial",
+        "landmark": {"kind": "smokestack", "name": "Mini Stack"},
+        "desc": "The stack at Mini Works needs a clean yard."
+      }
+    ]
+  }
 }
 ```
 
-| Key | What it does | Default (`_default`) |
-|---|---|---|
-| `name` | The name on the HUD, the map and the hub cards (English; translated through the .po files) | required |
-| `dev` | `true` = a test planet: `--orbit-planet` only, never in `data/homeward.json` | `false` |
-| `globe` | The size, see step 2 | Verdance's |
-| `site_kit` | How hubs are built: `towns` (Verdance's town kit) or `prefab` (your own site scripts in `sites`) | `towns`, or `prefab` if the block lists `sites` |
-| `hinterland` | The land between the hub towns (houses, tracks, works; towns kit only) | `true` |
-| `look.ground` | The ground's textures and colours, see step 4 | Verdance's |
-| `hub_defaults` | Main path length, chain, levels, the rocket hop and the arrival title (docs/ADJUSTING.md "Hubs") | Verdance's values |
-| `hubs` | One entry per hub: name, town look, landmark, gifts. See step 3 | none (a `prefab` planet can go without) |
-
-Older keys used by the four planets that came before the round world (`env`, `sky`, `fog`, `sun`,
-`ambient`, `palette`, `junk_tint`, `junk_biome`, `pieces_mult`, `no_lakes`, `music_mood`,
-`district`) are **not read on the globe**. See section 3.
-
-### Step 2. Size: `globe`
-
-```json
-"globe": {"frequency": 64, "hub_count": 2, "radius": 0.5, "seed": 4471}
+```sh
+godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_planet_data.gd -gexit
+bash tools/planet_smoke.sh mini
+godot --path . -- --fresh --save-dir=planet6_globe --orbit --orbit-planet=mini --no-intro
 ```
 
-- `frequency` decides everything. The grid has `10·f²+2` hexes of 10 m each, and the radius grows
-  in step with f: Verdance's f = 128 gives about 163,842 hexes and 1,840 m.
-- `radius` is only a note of the size you aimed for, times Verdance's. If you give `radius` and
-  no `frequency`, the frequency is worked out from the radius (`GlobeSpec.freq_for_radius`).
-- `hub_count` is how many hub pads the survey reserves, spread as far apart as they can be.
-  `hubs[].site` refers to these pads: 0 is the start pad, and the rest go in survey order.
-- `seed` (optional) is the survey and terrain seed. Without it the seed is 4471.
+`tests/test_planet_data.gd` calls `PlanetCfg.problems()` for development planets too.
+Expect two named hubs and the generated steps `hub_fly_2` and `hub_wake_2`. Inspect the
+landing point, exit and signs at both ends. The smoke walk speeds up travel and arranges
+the wake. It cannot prove that a new player can afford the trip.
 
-Sizes in use:
+Keep `dev` true while experimenting. Leave Mini out of `data/homeward.json` and
+`data/story_arc.json` for now. `--orbit-planet` chooses a globe. It can discard incompatible
+orbit state and uses the current campaign world's economy. Always use a test save. A real
+arrival and the campaign-only `--planet-start` switch come in step 6.
 
-| Planet | f | Hexes | Radius | Hubs |
-|---|---|---|---|---|
-| Testworld (dev) | 64 | 40,962 | 920 m | 2 |
-| Ochre | 109 | 118,812 | 1,567 m | 8 |
-| Verdance | 128 | 163,842 | 1,840 m | 10 |
-| Tidewell | 166 | 275,562 | 2,387 m | 12 |
-| Rime | 205 | 420,252 | 2,948 m | 16 |
-| Anvil | 256 | 655,362 | 3,681 m | 20 |
+## 2. Build the planet
 
-A power of two (64, 128, 256) uses the level grid cache. Any other f builds and caches its own
-grid on first use, in `user://sphere_grid_f<f>.bin`, which takes a few seconds once. Hub regions,
-offline work and the far view scale with the size (`SphereWork.region_rings`,
-`OrbitQuality`). Bigger planets are not faster to clean: hexes stay 10 m.
+### Step 1. Give the planet a folder
 
-### Step 3. Hubs and landmarks: `hubs[]` (and `data/landmarks.json`)
+Create `data/planets/mini/planet.json`. Move the **value** of the Mini member there,
+including `"dev": true`, and leave `"mini": {}` in `data/planets.json`. The new file starts
+with the fields `name`, `dev` and `globe` at its root. Do the same smoke check again.
 
-```json
-{"site": 0, "order": 1, "id": "test_yard", "home": true, "name": "Test Yard", "town": "suburb",
- "landmark": {"kind": "radio_mast", "name": "Test Mast"}, "desc": "Home on the test planet."},
-{"site": 1, "order": 2, "id": "test_works", "name": "Test Works", "town": "industrial",
- "landmark": {"kind": "smokestack", "name": "Test Stack"}, "desc": "The second test hub.",
- "gift": {"cubes": 100}, "hint": "The test works. Wake the stack."}
+`core/planet_files.gd` looks up registered ids and overlays the files it finds. A folder
+alone does not register a planet. `PlanetCfg.deep_merge()` in `core/planet_cfg.gd` merges
+nested dictionaries and replaces arrays and scalar values. A two-row `hubs` list replaces
+the entire old list. Use `PlanetFiles.read(id, file)` for a single local block and the
+merged accessors for campaign data. A missing local block reads as an empty dictionary.
+
+The four later planets supply examples. Verdance still uses shared data. Pick the files
+your systems read. The following are the 20 top-level filenames accepted by
+`tests/test_planet_files.gd`.
+
+| File inside `data/planets/<id>/` | What to put there | Example |
+| --- | --- | --- |
+| `planet.json` | Size, environment, sites, hubs and chains | Ochre |
+| `homeward.json` | Seed, travel, economy, technology caps and departure | Rime |
+| `story.json` | Contribution to the Cradle, WREN's story, Juno's lines and directions | Ochre |
+| `route.json` | Objectives followed by goals | Tidewell |
+| `chapters.json` | Chapter titles and start ids | Anvil |
+| `life.json`, `fauna.json` | Regrowth and regional animals | Anvil for regrowth, Ochre for fauna |
+| `base_lines.json`, `robots_character.json` | Local repair lines and robot habits | Tidewell |
+| `marks.json`, `evenings.json` | Changes at clean milestones and celebrations | See [clean marks](CLEAN_MARKS.md) and [evenings](EVENINGS.md) |
+| `visions.json`, `treasures.json` | Television scenes and later-base treasures | Rime |
+| `finds.json`, `odd_finds.json` | Finds from robots and from scooping | Rime for robot finds, Ochre for scooping |
+| `road_folk.json`, `museum.json` | Riders and the Museum site | Tidewell for both. See [the content guide](ADJUSTING.md). |
+| `finish.json`, `finish_shots.json` | Film data read by a specific finish script | Rime and Ochre |
+| `preload.json` | Models, scripts, shaders and materials needed on first use | Anvil and Tidewell |
+
+A new file type needs a reader, test coverage, an export check and extraction rules for
+any player text. Some large jobs have their own subfolder, for example Anvil's `fun/`.
+Inspect its reader before adopting its layout.
+
+### Step 2. Set size and seed before placing anything
+
+`GlobeSpec.of()` in `planet/orbit/globe_spec.gd` takes `globe.frequency` as the size.
+The grid has `10 × frequency² + 2` cells at a nominal 10 m scale. Doubling frequency
+roughly quadruples the land to process. With only `globe.radius`, the engine infers
+frequency from a multiple of Verdance's radius. Set `globe.hub_count` to the number of
+physical pads. Give the planet a unique `globe.seed` and use the same integer in its local
+`homeward.json`. Changing it later moves pads, water, jobs and race routes under saved positions.
+
+| Globe | Frequency | Cells | Pads | Bases on main path, including home |
+| --- | ---: | ---: | ---: | ---: |
+| Testworld | 64 | 40,962 | 2 | 2 |
+| Verdance | 128 | 163,842 | 10 | 6 |
+| Ochre | 109 | 118,812 | 8 | 8 |
+| Tidewell | 166 | 275,562 | 12 | 12 |
+| Rime | 205 | 420,252 | 16 | 11 |
+| Anvil | 256 | 655,362 | 20 | 19 |
+
+### Step 3. Plan every base and its local jobs
+
+Give every pad a row in `hubs`, including optional stops. Each row needs a unique `id`,
+a unique zero-based `site`, a unique one-based `order` and a readable `name`. Set
+`home` true only at site 0, order 1. Keep all three identifiers stable after release.
+`hub_defaults.main_path` counts the home base. A row belongs to the main route when
+its order is at most that number. Anvil is a useful example of site and order differing.
+
+Two approaches use the same hub plan.
+
+- For towns, keep the default `site_kit`. Choose `town` from `HubPlan.TOWN_NAMES` and
+  `landmark.kind` from `PlanetCfg.landmark_kinds()`. The landmark colours live in `data/landmarks.json`.
+- For custom buildings, adding `sites` selects the prefab kit unless overridden.
+  Set each hub's `prefab` to a real site id. `planet/sites/site_builders.gd` accepts an array
+  of individual records with `id`, `script` and `size_m` like Anvil, a shared `script` and
+  keyed `list` like Ochre, or a shared `script` with keyed entries beside it like Rime
+  and Tidewell. Use one format consistently.
+
+For a first custom building, follow `planet/planets/ochre/sites.gd`. The static builder
+receives the site id, parent, stage and restoration fraction. A typed `String` first
+argument puts the id first. Otherwise the parent comes first. A fifth `Dictionary`
+receives site options. A `build` method gets stages 1–5. A `place` method gets 0, 1 or 2.
+Work in the site frame with local +Y up. Preview an existing builder, then change the
+planet and prefab id to yours.
+
+```sh
+godot --path . res://planet/sites/site_preview.tscn -- --site=ochre/hub_base --stage=1
 ```
 
-- Exactly one hub has `"home": true`, at `site` 0. `order` 1..n is the main path.
-  `hub_defaults.main_path` says how many of them the leave gate counts.
-- `town`: `oldtown`, `downtown`, `suburb` or `industrial`. Where a lake reaches into a town, it is
-  built and named as a harbour.
-- `landmark.kind`: one of the art-kit models (`water_tower`, `windpump`, `crane`, `radio_mast`,
-  `ferris_wheel`, `smokestack`) or one of the older models (`old_bus`, `lighthouse`). The start
-  yard uses its hub's kind too.
-- `piece`, `gift`, `boosts`, `chain`, `reason`, `hint`: see docs/ADJUSTING.md "Hubs". The same
-  keys work on every planet.
-- The landmarks' colours and sizes on this planet go in `data/landmarks.json` under
-  `planets.<id>.<kind>`, e.g. `"testworld": {"radio_mast": {"main": "orange", "accent": "navy"}}`.
-  Whatever you leave out comes from `kinds`.
+`HubPlan.chain()` in `planet/sites/hub_plan.gd` puts the bin first and the wake last on
+every far base. Leave `chain` out to inherit the default sequence. A custom array replaces
+the middle with `clean`, `build`, `robot`, `outposts` or `job` entries. An empty array has
+no middle. Check `clean_before_crew` too. It can split the first cleaning requirement around
+a hire. Test that the required machine exists, a robot has a free slot and the next step is
+affordable using the ground and equipment available **at that step**.
 
-A `prefab` planet (Ochre, Tidewell, Rime, Anvil) lists its own site scripts in `sites` instead
-(SiteBuilders documents the contract). It can go without `hubs[]`, but then it has no hub plan:
-no hub names, no wake chain and no leave gate.
+### Step 4. Shape the land, sky and wildlife
 
-### Step 4. Theme: the ground, the landmarks and the life
+In `planet.json`, tune `mix.water_fraction`, `city_count`, `dust_m`, `frost_lat` and
+`marsh_m`. Use `look.ground` for surface colours and texture ids from `data/assets.json`.
+Check the distant shell too. `tests/test_planet_files.gd` checks shader uniforms for the
+far and orbit settings. Resist copying unused fields from an older planet.
 
-- **Ground** (`look.ground` in data/planets.json): `dirt_tex`, `rubble_tex`, `clean_tex` and
-  `grass_tex` are Poly Haven texture ids from `data/assets.json` (`python3 tools/fetch_assets.py`
-  after adding one). `dirt`, `clean` and `grass` are colour multipliers `[r, g, b]` (1 = as is)
-  on trashed ground, cleaned ground and grass, near and far.
-- **Landmark colours**: `data/landmarks.json` `planets.<id>` (step 3).
-- **Life** (`data/life.json` `planets.<id>`): how the ground greens, grass tufts and flower
-  colours, when town blocks wake up, butterflies. Repeat only what changes:
-  `"testworld": {"ground": {"grow_s": 120, "petals": ["#ffd27a", ...]}, "flutter": {"colors": [...]}}`.
-  The keys are in docs/ADJUSTING.md "The world coming back to life".
-- **Suns**: `data/solar_system.json` `planets.<id>` (orbit, day length, sun colours). A planet
-  without an entry gets Verdance's suns.
-- Not yet themable from data: the sky's colours, fog, the junk models, the animals and the town
-  buildings' palette. These are listed in section 3, with what to do.
+For every heap, sand skirt, bank of snow or pool, blend the edge into the local ground
+material. Break up straight seams. Keep the floor readable on Low, at night and from orbit.
+Leave the Museum footprint, machine pads, rocket approach, roads and Lumi's saved position
+clear at **every** base level. Test a loaded save while a base is changing level.
 
-### Step 5. Sound, ambience and songs
+| System | Where to begin |
+| --- | --- |
+| Sky and day cycle | `data/globe_skies/<id>.json` and `planet/sky_director.gd` for the sky, `data/solar_system.json` for the orbit and suns |
+| Weather and temperature | `data/weather/<id>.json` and [weather](WEATHER.md). The optional `climate` block in `planet.json` feeds `systems/thermal_control.gd`. |
+| Returning life | Local `life.json` over `data/life.json`, plus the planet's plant choices in `data/plants.json` |
+| Animals | Local `fauna.json` and `data/fauna.json`, read by `fauna/fauna_rules.gd`. Check nests, water depth, silhouettes and collisions. |
 
-- **Score and ambience** (`data/sound.json` `planets.<id>`): `theme` is the built-in score (one of
-  verdance, ochre, tidewell, rime, anvil). `ambience` holds the bed (loops, events) and
-  `ambience.life`, which follows the ground round Lumi. Use `"like": "<planet>"` to start from
-  another planet's block and change only some keys. Testworld is
-  `{"like": "verdance", "theme": "ochre"}`: Verdance's ambience and life bed under Ochre's score.
-  A planet with no block gets `planets._default`, which is `{"like": "verdance"}`.
-- **Songs** (`data/songs.json`): a song plays on a planet through its `"planets": ["<id>"]`, its
-  `group`, a folder `audio/songs/<id>/`, or a `planets.<id>.songs` list. A `planets.<id>` block
-  can also repeat any music rule (`gap_s`, `main_share`, `first_gap_s`...). With no block the
-  global rules apply and songs marked `"all"` play. See docs/ADJUSTING.md "Music and sound".
-  Testworld has no songs block on purpose: that is the fallback.
-- **CDs** to find on the planet: songs with `"unlock": "cd", "found_on": "<id>"`.
+### Step 4b. Junk and colours
 
-### Step 6. Economy and pacing
+Read `PlanetLook.register_junk()` in `core/planet_look.gd`. Shared settings come from
+`data/planet_looks.json`. Local `look.junk` in `planet.json` wins. Use `tint` and `density`
+to change colour and amount. A custom set needs a nonempty `biome` id, a `set.path` and
+the `set.key` inside that file. An empty key means the whole file. Without a biome id the
+custom list is skipped. Check the actual objects on the ground, the price of the first
+upgrade and how early Lumi can lift the pieces that block the path.
 
-The planet's place in the campaign is its entry in `data/homeward.json` `planets[]`. The index
-is the travel order, and 0 is Verdance, the home planet. That entry holds:
+### Step 5. Give the planet a sound
 
-- `leave` {`hubs`, `hub_level`, `toast`, `chart`}: when the drive to the next planet opens.
-  `chart: "leave"` (Verdance has it) charts the next planet as soon as this planet's exit beat
-  has played (its stations awake), so reaching it does not also wait for this planet's % to reach
-  `chart_at` (Verdance's % is the Bloom Core charge, not the stations). Without it, the next planet
-  is charted at `chart_at` only.
-- `open` (default true): `false` keeps a planet that is not built yet closed in a release: the map
-  says `closed.map_line`, nothing launches there, and the goals, achievements and builds that need
-  it are hidden (`closed` block; docs/ADJUSTING.md, "Which planets are open in this release"). Set it
-  to true when the planet is ready.
-- `far_hub`: any key of `data/hub.json` `far_hub` (wake price curve, sell growth), for this
-  planet only.
-- `arrival`: the research tier. No robots, money or Parts: a first landing starts from nothing. Also `seed`,
-  `mods`, `needs_tech`, `twist`, `color` and `orbit` (the system map).
+In `data/sound.json` add a member of `planets` under your id. Testworld uses
+`{"like":"verdance","theme":"ochre"}`. This borrows an existing ambience and score.
+Check arrival, a busy yard, a quiet stretch and a fully cleaned base. See [audio](AUDIO.md)
+for score and ambience controls. For existing tracks, check the planet and CD discovery
+conditions in `data/songs.json` and the conditions in `data/radio.json`.
 
-Prices, gates and the step order are v6pace's: see **docs/BALANCE.md** and docs/ADJUSTING.md
-"Pacing, prices and gates". A dev planet has no Homeward entry, so it runs on the economy of the
-campaign planet the save is on (Verdance's on a fresh start).
+### Step 6. Connect the sixth campaign slot
 
-### Step 7. The story block: `data/story_arc.json` `planets.<id>`
+Make this change on a branch after the prototype is stable. Keep the existing five ids
+and their order. Append Mini **after Anvil**, at zero-based campaign index 5. This index
+is independent of the local site number and of a profile's save slot.
 
-[v7arc] Add `planets.<id>` to **data/story_arc.json** (docs/STORY_ARC.md, docs/ADJUSTING.md
-"Story arc"): `gives` {fuel, power} toward home (the sum over all campaign planets must stay equal
-to `home.fuel` / `home.power`, so move points from another planet or raise the totals), `reason`,
-`question`, `arrive` and `leave` (WREN, 1–2 short lines each), plus the builder notes `from`,
-`answers`. The game reads it with no code: the exit beat, the meters and the map.
-Per-hub lines stay where they are (`data/story_reasons.json` `goal_reasons.by_id.hub_fly_<order>`
-or each hub's `reason`), and the leave toast is `data/homeward.json` `planets[k].leave.toast`.
-Dev planets need no story block. `PlanetCfg.problems(id)` reports a campaign planet without one.
+| Shared registry | Registration | Local file |
+| --- | --- | --- |
+| `data/planets.json` | Keep `"mini": {}` at the root | `planet.json`, remove `dev` |
+| `data/homeward.json` | Append `{"id":"mini"}` to `planets` | `homeward.json`, one object with the matching id |
+| `data/story_arc.json` | Add `"mini": {}` to `planets` | `story.json`, one story block |
 
-The whole-game story is in **docs/STORY_ARC.md** (v7arc): home needs 10 fuel and 10 power, and
-each planet gives some at its exit beat, leaves one question open, and answers the last planet's.
-A campaign planet's story is a block in `data/story_arc.json` `planets.<id>`, read by
-`systems/story_arc.gd` with no planet-specific code:
+Wire all three in the same change. An empty registry slot lets `PlanetFiles` find the
+local file. The campaign needs the actual content. Follow `data/planets/rime/homeward.json`
+for the shape. Set `name`, `seed`, `color`, `orbit`, `twist` and `mods`. Choose a valid `type`
+from `world_types` in `data/cradle.json`, checked by `WorldGen.world_type()`. Register the
+new `relic` in the shared `relics` dictionary and its letters as `mini_arrive`,
+`mini_half` and `mini_restored` in the shared `docs` dictionary.
 
-| Key | What it is |
-|---|---|
-| `gives` | `{"fuel": n, "power": n}` earned once at the exit beat (the leave gate in data/homeward.json) |
-| `reason` | the one-line reason to go there (the system map, WREN) |
-| `arrive`, `leave` | WREN's lines on the first landing and at the exit beat |
-| `question`, `answers` | the question this planet leaves open, and its answer to the previous planet's |
-| `from` | a note for the planet's builder (where the fuel and power come from), not shown yet |
+#### Prove there is a route both ways
 
-Adding a planet changes the sums: the five planets give exactly 10 and 10 (`home` in the same
-file). Agree the new totals with the story owner, and see docs/STORY_ARC.md "The five planets".
-The per-hub lines (why fly to each hub) are each hub's `reason` in data/planets.json, or
-`data/story_reasons.json` `goal_reasons.by_planet.<id>` (step 7b). The leave toast is
-`data/homeward.json` `planets[k].leave.toast`. A dev planet has no story block.
-`PlanetCfg.problems` (the data test) asks every campaign planet for a story block.
+Read `systems/homeward.gd` and `systems/homeward_director.gd` as you test these gates.
 
-### Step 7b. The card's hub steps (generated from `hubs[]`)
+1. **Discovery.** `Homeward.discovered_of()` checks the earlier planets first. A previously
+   visited or spotted world can be known before the drive can reach it. The ordinary
+   threshold is `discover_at`, currently 0.15, limited by a lower positive departure
+   threshold on the previous planet.
+2. **Chart.** Anvil currently has no `leave` block. Give it an onward gate and a line
+   that names the new destination. Pick a reachable positive `leave.pct` and, for
+   `leave.story`, a real id in Anvil's **expanded objectives**. The director checks
+   `card.step >= i`, so reaching that step is enough. Use a later step if a handoff
+   must finish first. A goal id alone is never found in this scan. With no percentage
+   gate, check the fallback in `Homeward.charted()`, including `chart_at`, currently 0.5.
+3. **Drive.** Use a reachable `nav`. Under the current progression, 6 matches Rime and
+   Anvil. Mk V reaches Ochre and Tidewell. Mk VII is the flight home and requires every
+   planet restored. Requiring 7 to visit Mini would make that impossible. Review the
+   drive descriptions, requirements and the order of charts in `data/homeward.json`.
+4. **Tools.** The shared `tech` list grants a tool at its source planet's `at` fraction.
+   Each local `needs_tech` pair caps restoration until that tool is owned. For example,
+   Anvil gives `heat_core` at 25%, lifting Rime's 80% cap. Draw every dependency.
+   Keep each departure reachable before requiring a tool from its destination. Verify
+   both the live map and a saved profile. `Homeward.clean_share()` preserves old credit.
+5. **Release gate.** `open` defaults to true. A closed successor can change the preceding
+   planet's ending through `Homeward.ends_here()`. Even a closed row participates in
+   some totals. Keep an unfinished prototype in development mode. If a release needs a
+   closed slot, compare normal play with `--open-planets` and test the ending both ways.
 
-`data/objectives.json` and `data/goals.json` are one list for the whole game. Their hub steps
-(`hub_fly_N`, `hub_wake_N`, `rocket_tier_N`) are written for Verdance's six stations, so Verdance
-says `"hub_steps": "shared"`. Every other planet gets `"_default".hub_steps`, which is
-`"generated"`: `story/planet_steps.gd` builds its hub steps from its own `hubs[]`.
+#### Start the economy at zero
 
-- One `hub_fly_k` (hubs_seen ≥ k−1) and one `hub_wake_k` (hubs_woken ≥ k−1, "Wake station k of
-  N") for each main-path hub k = 2..`hub_defaults.main_path`, in `order`.
-- A `rocket_tier_T` step before the first hub the rocket in use cannot keep
-  (`data/rockets.json` `tiers[].hubs`: Mk I keeps 3 hubs and Mk II keeps 5). An 8-hub planet gets
-  Mk II before hub 4 and Mk III before hub 6.
-- They stand where the shared hub steps stood in the objective chain. The shared hub goals are left
-  out of the goal chain. Nothing else in either list changes.
-- The why line of a fly step is the hub's `reason`, else
-  `data/story_reasons.json` `goal_reasons.by_planet.<id>.hub_fly_k`, else the hub's `desc`.
-  Wake and rocket steps use `by_planet.<id>.<step id>`, else the shared by-prefix line. The
-  arrival title reads the same per-planet lines: the shared `by_id.hub_fly_k` lines are
-  Verdance's and are only used with `"shared"`.
-- On Testworld the card has `hub_fly_2` and `hub_wake_2` and nothing else of the hub kind. The
-  planet smoke checks this and checks that both are done after the hop and the wake. The data test
-  also builds an 8-hub planet.
-- What else is in the two lists (base levels, robots, the drive, the other planets) is the same on
-  every planet. A planet that needs a different early chain still needs a per-planet objectives
-  list (to do, with v6pace).
+A new later world gives **no money, Parts or robots**. Robots start at level 1 when
+built. Lumi keeps his own upgrades and research. The existing later planets use only
+`arrival.research_tier`, which grants research **below** that tier. Preserve the arrival
+flag and existing receipts. `systems/cradle_mode.gd` sets `own_parts` for new later
+worlds. Older worlds can share the legacy balance in `systems/campaign_parts.gd`.
 
-### Step 7c. Guidance on the planet's own route
+Set the local money display in `data/currencies.json` under `local` and check the icon
+with the owner of `ui/currency_icon.gd`. The key for balances and costs stays `cubes`
+(`core/currencies.gd`). Tune local `far_hub` overrides against `data/hub.json` and
+`automation/hub.gd`. Follow [balance](BALANCE.md) and [pacing](PACING.md). Count income
+before the bin, first hire, first paid wake and each rocket tier. Repeat with the least upgraded
+arrival and with a fully upgraded Lumi. Check every price in local units.
 
-`PlanetSteps.guided(id)` is on for every planet (planet.json `"features": {"guidance": false}` turns it
-off). With it the card and Juno give a new planet what Verdance has: crew and Parts tips in local
-money, funded actions, planet-wide markers on percent steps, side bases, return visits.
+### Step 7. Write the story and the playable route
 
-Steps can be added, moved or dropped at any time: the save keeps the route's step ids, and an older save
-goes back to the first step it has neither met nor done. Never rename an id or reuse one for another step.
+In local `story.json` give the planet one question and answer. See [the story arc](STORY_ARC.md)
+and `tests/test_story_arc.gd`. Give `reason`, `question`, `from` and `answers` more than
+12 characters each, keep the reason within 80, and end the question with a question mark.
+Use one or two short lines each for `arrive` and `leave`, 13–100 characters per line.
+Write the halfway line for `half` and review what WREN says when the player returns.
 
-In `data/planets/<id>/route.json`:
-- a step may have a `"hint"`: shown after the player has stood still on it for 50 s, or while it waits
-  (`wait_flag`, `needs_bench`);
-- the generated base steps take their line from `story.json`: `"steps": {"hub_wake_3": {"why": "..."}}`
-  (also `hub_fly_N`, `rocket_tier_N`);
-- a goal may have its own `"why"`, shown above its reward;
-- a `planet_pct` step with bases still to come after it also offers the flight to the next one.
+Put a positive fuel or power contribution in `gives`. The five existing worlds contribute
+10 fuel and 10 power together. Keep their contributions and add the new amounts to the
+shared `home.fuel` and `home.power` totals. Check both currencies independently with
+`StoryArc.meter_of()` in `systems/story_arc.gd`. Test the earlier exit beats, the
+restored-world fallback and an older save with full meters or the ending already seen.
 
-`data/planets/<id>/chapters.json` is `{"chapters": [{id, title, starts_at, line, done}]}`. `starts_at` is
-a step or goal id of that route, or `hub_fly_N` / `hub_wake_N`.
+### The card's hub steps
 
-### Step 8. Translations
+Local `route.json` holds two arrays. `objectives` replaces the shared story sequence
+and `goals` replaces the later goal list. Start by inspecting `data/planets/ochre/route.json`.
+Use the actual keys, targets and marker types consumed by `story/objectives.gd` and
+`story/goals.gd`. A goal with an unsupported counter will never complete.
 
-Every player-facing string in the new blocks (`name`, hub `name`, `desc`, `hint`, `reason`,
-landmark `name`, toasts) needs the six languages:
-`python3 tools/extract_strings.py`, then `python3 tools/l10n_status.py --export` and
-`tools/l10n_merge_draft.py` (docs/LOCALIZATION.md). Blocks with `"dev": true` are skipped by
-the extractor, so Testworld's strings stay English and out of the catalog.
+`PlanetSteps.steps_for()` in `story/planet_steps.gd` numbers **main-path bases in order**,
+including home as 1. In `objectives`, `{"hub":2}` expands to `hub_fly_2` then `hub_wake_2`.
+`{"hubs":"rest"}` inserts the remaining unused main-path groups. A tier step precedes
+a group when its number exceeds the local rocket's hub limit. With `data/rockets.json`
+as shipped, tier 1 holds 3 bases and tier 2 holds 5. Expect `rocket_tier_2` before base
+4 and `rocket_tier_3` before base 6. Keep these distinct from interplanetary drives.
 
-### Step 8b. The planet's own folder and scenes
+- Preserve ids for every step, goal, find, hub, job and robot once saves exist. Never
+  recycle a retired id. Test Continue both before and after a new step.
+- In `chapters.json` use `chapters` entries with `id`, `title`, `starts_at`, `line` and
+  `done`. Match `starts_at` against the expanded route or a real goal. Test a chapter
+  skipped by a save where its work already happened.
+- Give a stalled step a concrete `hint` and a goal its own `why`. Normal guidance can
+  nudge after 50 seconds without progress, strong guidance after 30. Check waiting
+  conditions such as `wait_flag` and `needs_bench`. The `features.guidance` default is on.
+- Generated steps read `steps.<step id>.why` in `story.json`. A flight first uses the
+  hub's `reason`, then its step's reason, then the hub's `desc`.
+- Put Juno's automatic remarks in `juno` and requested directions in `ways` in
+  `story.json`. Use step ids as keys. At a repair the current job can take priority.
+  Check `systems/glim/glim_guide.gd` and `systems/glim/base_lines.gd`. Try each instruction
+  from another base and again beside the actual target. Name real markers and controls.
 
-- **Data**: a planet's blocks may live in its own folder, `data/planets/<id>/` (`planet.json`,
-  `homeward.json`, `story.json`, `chapters.json`, `route.json`, `life.json`), which go on top of the shared files
-  named in the steps above. `life.json` has the shape of one planet's block in `data/life.json`.
-  `preload.json` (`models`, `shaders`, `materials`) lists what only this planet's first load needs;
-  a start on the planet with `--record-preload` prints the models.
-- **Juno**: `"juno": {"<step id>": "..."}` in `story.json` is what he says for the route's own steps
-  and for `hub_fly_N`. At a base's repair (`hub_wake_N`) he reads the live job instead. The shared file still needs the planet's empty block, which sets the
-  order. Read them through `PlanetFiles` (core/planet_files.gd) only.
-- **Museum**: every planet has one at its home base. `museum.json` in the same folder (or the planet's
-  entry in `data/museum.json`) says where it stands, what it costs and which finds stand in which
-  row (docs/ADJUSTING.md "The Museum"). The home base must keep that ground free at every level.
-- **Scenes**: `planet/planets/<id>/hooks.gd` plugs in the land between the bases (`outskirts`) and
-  the moment at 100% (`finish`). What each receives is at the top of `core/planet_hooks.gd`.
+### Step 8. Add places worth returning to
 
-### Step 9. Checks
+Put optional static hooks in `planet/planets/<id>/hooks.gd`. `core/planet_hooks.gd`
+defines their signatures and looks up the script by path. Read the Tidewell and Rime
+examples side by side.
 
-Run them one at a time (one godot process at a time on this box):
+| Hook | What it owns |
+| --- | --- |
+| `outskirts(host, ctx)` | Attach and return the terrain between bases. Register each building's ground with `keep_out.add_world()` so junk stays outside. |
+| `hub(frame, ctx)` | Attach local scenery near one base. Expect its frame to be freed when Lumi leaves. |
+| `ahead()` | Return callables for work that can be prepared early. |
+| `rehearsal(host, ctx)` | Build the unseen film set for preheating. |
+| `finish(world, ctx)` | Return a node signalling `finished` once. |
 
-| Check | Command | What it proves |
-|---|---|---|
-| Data | `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_planet_data.gd -gexit` | Every planet has its blocks (`PlanetCfg.problems`): name, globe, a site kit that builds, hubs that make sense, a known score, a Homeward entry unless dev |
-| Planet smoke | `tools/planet_smoke.sh <id>` | Boots the globe at its size, the start town has the data's landmark, the card's hub steps are the planet's own, Lumi walks, the rocket hops to hub 1 and its site builds, hub 1 wakes, the game saves, and a new process loads the same planet, Lumi's spot and the woken hub. No script errors |
-| Save round trip | `godot --headless --path . res://tools/save_roundtrip.tscn -- --fresh --orbit-planet=<id>` | Every system's state through a save. On a globe other than f = 128 the old-flat-save checks print `SKIP orbit_old_*`: old saves migrate onto Verdance's grid only. On Testworld (Nov 11) the run is `OK (0 failures)` |
-| Hub walkthrough | `godot --headless --path . -- --fresh --orbit-planet=<id> --no-intro --hop-skip --hub-walkthrough` | Every main-path hub: town, landmark, reach, wake, gift, bench, HUD |
-| Start town | `... -- --fresh --orbit-planet=<id> --no-intro --city-walk` | Walk area, dead ends, the ways out |
-| Targets | `... -- --fresh --orbit-planet=<id> --no-intro --target-reach` | Every collectible and objective target stands on reachable ground |
-| Look | `bash <scratchpad>/render.sh -- --fresh --orbit-planet=<id> --no-intro ...` | One render, with the shared render lock (CLAUDE.md) |
+For a `job`, start with `planet/planets/tidewell/island_jobs.gd`. Its instance registers
+itself with `HubPurpose.jobs`. Follow the attachment in `planet/planets/rime/hooks.gd`
+or `planet/planets/anvil/hooks.gd`. A JSON instruction alone cannot move a machine.
+Check the prompt, marker, progress, saved state and [puzzle help](PUZZLE_HELP.md).
+A player who leaves mid-job must be able to finish after returning. Count each reward once.
 
-`--city-walk`, `--target-reach` and `--hub-walkthrough` were written on Verdance and assume its
-start town. They are worth running, but read their failures as "Verdance-shaped expectation" first.
+For a landmark wake, use `data/wakes/<id>.json` keyed by **hub id**. See [wakes](WAKES.md).
+For each numbered clean milestone, pair `marks.json` with its action. Follow [clean
+marks](CLEAN_MARKS.md) and [evenings](EVENINGS.md) to keep later visits interesting.
+Check the Museum footprint with `systems/museum.gd` at all stages. For races, finish
+terrain and site placement first, then follow [race baking and checks](RACES.md).
+Recheck every course after moving a wall or job.
 
----
+### Step 9. Make the finish and replay safe
 
-## 2. What was changed so that a planet is data (v7planet)
+`systems/homeward_director.gd` starts preparation at 95%. The rehearsal contract in
+`systems/finish_ahead.gd` asks the set to build one piece at a time, expose its views,
+and seek through the film. See `planet/planets/anvil/finish_rehearsal.gd`. At 100% the
+finish hook runs while the world keeps ticking. Hand back camera, HUD, movement and input
+on completion and on skip. Clear residual walking, sled and boost motion when taking control.
 
-| Was | Now |
-|---|---|
-| `planet_id == "verdance"` picked Verdance's town builder (5 places), the town hub radius, the yard keep-out, the hinterland and the harbour rule | `site_kit` in data (`PlanetCfg.uses_towns`, `has_hinterland`) |
-| A planet with no `globe` got a const in code | `_default.globe` in data, plus an optional `globe.seed` |
-| `hub_defaults` with no fallback (`main_path` 6 in code, hop timings only Verdance's) | `_default.hub_defaults`, merged under each planet's |
-| The start town is built before HubPurpose, so it read Verdance's hub plan, and its landmark was always the water tower | `PlanetCfg.use_planet` points the hub plan at the globe's planet before anything builds; the start yard takes its hub's `landmark.kind` (Verdance's is the water tower, as before) |
-| Sound: a planet (of data/planets.json) with no `data/sound.json` block was silently ignored by `Audio.set_planet_theme`, and the score followed the Homeward planet, not the globe | `planets._default` and `"like"`; the globe's planet sets the score and ambience |
-| The sky's suns were always Verdance's on the globe | `SkyDirector.current_planet_id` is the globe's planet |
-| The ground textures and colours were fixed | `look.ground` (textures and three tint uniforms in `sphere_ground.gdshader`, 1 = unchanged) |
-| The HUD said "VERDANCE" on any globe | the planet's `name` when the globe is not the campaign's planet |
+The director has a 60-second timeout with playback guards. Emit `finished` yourself.
+Check the look back, letter and relic after the film, then replay from the pause menu.
+`story/finish/look_back.gd` passes `again` to replayable films. Rime's `FILM_ONCE`
+exception keeps the comparison available without running its one-time scene again.
+Check that replay never pays twice. The first preview uses the rehearsal hook to time the set and shots. The second shows
+the comparison. Also watch the actual handoff in a saved game.
 
-Verdance's behaviour is unchanged. `tests/test_planet_data.gd` checks that its merged values equal
-its own block.
+```sh
+godot --path . res://tools/film_start.tscn -- --film=anvil
+godot --path . res://tools/look_back_preview.tscn -- --lb-planet=ochre
+```
 
----
+### Step 10. Prepare the first load and the words
 
-## 3. What still assumes Verdance
+Run a fresh visit with `--record-preload`, `--record-shaders` and `--scripts-used`.
+Check their output against local `preload.json`. Model ids, shader and material paths,
+later effects and film shaders have separate lists. Scripts are relative to the planet's
+script folder. Include every new shader and material at its point of first use. Recheck
+a cold load and a return visit separately.
 
-Found by grepping for `"verdance"`, `== 0` on the planet index, radius and hex constants, hub
-counts, landmark and town lists, `biome == ""`, goal ids and per-planet lookups. File:line is as
-of commit 41b427b (before this pass).
+Put player text through `tr()` or the project's translation helper. For a planet's
+replacement of a Verdance sentence, use `data/planet_words.json` and add the planet id
+to that file's `pools` in `JSON_RULES` in `tools/extract_strings.py`. Keep placeholders
+in order and use `{interact}` instead of a key letter. Lumi, WREN and Juno use he/him.
+Provide German, Spanish, French, Japanese, Brazilian Portuguese and Simplified Chinese
+(`de`, `es`, `fr`, `ja`, `pt_BR`, `zh_CN`) in a branch-specific JSON file under
+`tools/words/new/`. See [localization](LOCALIZATION.md).
 
-Severity:
-- **block**: a new planet cannot be built or played without touching code.
-- **high**: it builds, but plays wrong or looks like Verdance.
-- **medium**: it needs a code edit to add a planet to a list, or the dev path is wrong.
-- **low**: cosmetic, a fallback, or intentional.
+```sh
+python3 tools/extract_strings.py --missing
+python3 tools/extract_strings.py
+python3 tools/words/check.py tools/words/new/planet-six.json
+```
 
-### Fixed in this pass
+The first command prints missing entries. Fill the translation file before running the
+other two. Substitute your filename for `planet-six.json` and install `fonttools` for the
+check. Without an input path the checker reads no files. Require zero faults. Inspect the translated map, goal card and longest names
+at 1280×720 with large text and a controller.
 
-| Where | What | Sev |
-|---|---|---|
-| planet/sites/site_builders.gd:22, :79, :94 | `match "verdance", ""` chose VerdanceSite; any other id needed its own `sites` scripts | block |
-| planet/orbit/orbit_planet.gd:160 | hub pad radius 120 m only when id == verdance | block |
-| planet/orbit/orbit_planet.gd:198 | the start yard's keep-out only on Verdance | block |
-| planet/planets/planet_envs.gd:117 | the town filling its pad only on Verdance | high |
-| planet/sites/orbit_sites.gd:346 | hinterland only on Verdance | high |
-| planet/sites/hub_purpose.gd:408 | harbour towns only on Verdance | medium |
-| planet/sites/verdance_site.gd:304, :441 | the start town's landmark hard-wired, and its plan read from "verdance" before HubPurpose is up | high |
-| planet/sites/hub_plan.gd:44, :51 | `hub_defaults` with no default; the hop read "verdance" | high |
-| planet/orbit/globe_spec.gd:11 | the default globe as a const; no per-planet seed | medium |
-| core/sound_cfg.gd:67 | no fallback for a planet without a sound block | high |
-| systems/homeward_director.gd:152 | the score follows the Homeward planet, not the globe (`--orbit-planet`) | medium |
-| planet/sky_director.gd:54 | the globe's suns were Verdance's unless a Cradle world | medium |
-| planet/sphere/sphere_streamer.gd:92 | the ground textures fixed | high (theme) |
-| ui/hud.gd:302, planet/sites/hub_purpose.gd:443 | the HUD name from data/planet.json ("Verdance") | low |
-| data/objectives.json (hub_fly_2..4, hub_wake_2..4 at :219 on), data/goals.json:36-42 (hub_fly_5/6, "Wake station 6 of 6"), planet/sites/hub_plan.gd:75 | The card's hub steps and the arrival's why lines written for Verdance's six stations: on a 2-hub planet the card waited for hub 3 for ever | high (was block) |
+## 3. Lists that name the planets
 
-### To do when the planet is built
+Audit these when turning a development world into a campaign world. Some are optional
+feature lists. Add a row only where the planet participates. For shared systems, verify
+the intended fallback explicitly. Search again after pulling newer work.
 
-| Where | What | Sev | What to do |
-|---|---|---|---|
-| data/objectives.json, data/goals.json (everything but the hub steps) | The rest of the chain (base levels, robots, research, the drive) is shared. The hub steps are now per planet (step 7b) | medium | A per-planet objectives list if a planet needs a different early game (with v6pace) |
-| data/story_reasons.json, data/wren_lines.json, story/intro.gd | WREN's step lines and the crash-landing intro are Verdance's story. A new planet arrives by rocket (Homeward), so the intro only plays on a fresh `--orbit-planet` run | medium | The planet-level story is data now (`data/story_arc.json`, step 7); per-hub lines go in `hubs[].reason` or `goal_reasons.by_planet` |
-| planet/orbit/orbit_planet.gd, planet/orbit/sphere_field.gd:343 | On the globe the junk is Verdance's everywhere: `junk_biome`, `pieces_mult`, `no_lakes` and `junk_tint` are only read by the flat-era env scripts (planet/planets/*/env.gd:94-137) | high | Set `SphereField.biome_set = Economy.biome_set(PlanetCfg.value(pid, "junk_biome", ""))` and the density in OrbitPlanet.build, behind a data key, then check the junk LOD and preload lists (`--record-preload`) |
-| data/fauna.json `species` | The same animals on every planet; no per-planet list | high | A `planets` key per species, or `fauna.json planets.<id>`; fauna/fauna.gd picks the list |
-| planet/sky_director.gd presets, planet/orbit/orbit_day.gd:42, :142 | Sky colours, fog colour and ambient light are Verdance's in code (only the suns follow the planet) | high (theme) | A `look.sky` block (zenith, horizon, fog, ambient) read by SkyDirector's sphere mode |
-| planet/sites/verdance_site.gd:38 `KINDS`, :47 `KIND_BY_HUB`; planet/sites/hub_plan.gd:12 `TOWN_NAMES` | Town types (rings, towers, lots, factories, ruin share) are consts | medium | Move `KINDS` to data (e.g. `data/towns.json`) when a planet needs a new town type; until then, pick from the four |
-| planet/sites/verdance_site.gd:673 | The town buildings' kit palette (cream with teal) is Verdance's | medium (theme) | A `look.palette` read there |
-| planet/sites/hub_landmarks.gd:20 `KINDS`, :159 `match kind` | A new landmark kind needs a model function in code (colours and sizes are data) | medium | Expected: a new model is new code. Add the kind to `KINDS` and `landmark_kinds()` in core/planet_cfg.gd |
-| planet/street_dressing.gd:1963 `city_kinds`, :1988 `biome == ""` | The kit landmark is only used on the default biome; the fallback kinds per hub index are Verdance's | low | Fine while every towns-planet hub names a kind in data |
-| audio/planet_themes.gd:7, audio/music_tracks.gd, audio/planet_synth.gd:12, audio/music_director.gd:480 | Built-in scores are code (five); `_active_theme == "verdance"` has a calm-mood special case | medium | A new planet borrows a score (`theme`). A new score is new code |
-| planet/globe_size.gd:10, ui/planet_globe.gd:16, :24, :265, ui/system_map.gd:28, ui/ark_bridge.gd:14, systems/homeward_director.gd:106, systems/tunes.gd:121 | The five campaign planets listed in code for maps, discs, orbit radii and shaders; unknown ids get a generic grey rocky world | medium | Add the id there when the planet joins `data/homeward.json`, or move these lists to `data/solar_system.json` |
-| automation/hub.gd:97, systems/homeward.gd:170-177 | The economy and the leave gate are looked up by the Homeward index, not the globe's id | medium | Expected for campaign planets. A dev planet uses the current campaign planet's |
-| story/core_charge.gd:109, systems/homeward_director.gd:56-390, systems/homeward.gd:657-669, story/egg_props_late.gd:22 | `current_planet() == 0` means "home, Verdance" | low | Intentional: index 0 is the home planet |
-| scenes/slice_orbit.gd:68-72 | A save of another planet, loaded with `--orbit-planet`, is thrown away (`GameState.orbit = {}`) | low (dev) | Only use `--orbit-planet` with `--fresh` or a `--save-dir` |
-| planet/planets/planet_envs.gd:67 `GLOBE_DEFAULTS` | A second, older size table, used only when a planet has no `globe` block | low | Delete it once every planet has `globe` (all do now) |
-| planet/sky_director.gd:268, planet/sphere/sphere_terrain.gd:9, planet/sphere/sphere_surface.gd:11, planet/sites/town_outskirts.gd:26 | `1840.0` defaults | low | Overwritten from the grid at build; harmless |
-| core/sphere_work.gd:21 | `REF_CELLS_PER_HUB = 163842 / 10` | low | A reference size; regions scale from it |
+| Data outside the planet folder | Decision to check |
+| --- | --- |
+| `data/planets.json`, `data/homeward.json`, `data/story_arc.json` | Registrations, travel order, drive prices, tools, letters, relics, story totals |
+| `data/currencies.json`, `data/crew_pace.json`, `data/upgrades.json` | Local money, worker rates, chart-gated upgrades |
+| `data/achievements.json`, `data/events.json`, `data/banter.json` | Conditions, exclusions such as `not_on`, and planet-specific conversations |
+| `data/fauna.json`, `data/plants.json`, `data/planet_looks.json`, `data/planet_words.json` | Animals, plants, appearance and vocabulary |
+| `data/solar_system.json`, `data/telescope.json`, `data/ship_style.json` | Map position, telescope sightings and paint unlocks |
+| `data/sound.json`, `data/songs.json`, `data/radio.json` | Score, ambience, discovery and radio conditions |
+| `data/robots.json`, `data/robot_character.json` | Types and keepsakes. See [later robots](ROBOTS_LATER_PLANETS.md) and [habits](ROBOT_CHARACTER.md). |
+| `data/treasures.json`, `data/museum.json`, `data/races.json` | Collections, exhibits and race registrations |
+| `data/late_works.json`, `data/look_back.json`, `data/homecoming.json` | [Late works](LATE_WORKS.md), comparison views and the final journey |
 
-### The four older planets on the globe (smoke results)
+| Scripts | What to inspect |
+| --- | --- |
+| `planet/globe_size.gd`, `planet/sites/site_preview.gd`, `planet/sky_director.gd` | Globe ids, preview enumeration and sky exceptions. Check the older fallback table in `planet/planets/planet_envs.gd` separately from `GlobeSpec`. |
+| `ui/planet_globe.gd`, `ui/system_map.gd` | Small globe ids, shader choice, radius, spacing, selection and controller reach. Check a sixth orbit at the narrowest supported size. |
+| `ui/loading_screen.gd`, `ui/currency_icon.gd` | Planet colour lookup and currency token. Coordinate additions with their owners and preserve the loading screen's look. |
+| `audio/planet_themes.gd`, `audio/planet_synth.gd`, `audio/music_tracks.gd`, `audio/weather_sounds.gd`, `systems/tunes.gd` | Existing themes and tracks, rain selection and fallback planet ids |
+| `systems/camp/yard_models.gd`, `robots/kinds/planet_robots.gd`, `story/treasure_props.gd` | Yard models, robot bodies and treasure models |
+| `story/world_parcels.gd`, `systems/museum.gd` | Parcel ids, source and destination eligibility, and which Museum is complete |
+| `story/homecoming.gd`, `story/finish/homecoming_worlds.gd`, `story/finish/look_back.gd` | Survey globes, the view outside the ship, final sequence and replay |
+| `planet/late/anvil/great_orrery_arms.gd`, `planet/late/anvil/great_orrery_planets.gd` | The working model of the system on Anvil |
 
-`tools/planet_smoke.sh rime ochre tidewell anvil` passes for all four (Nov 11): each boots at its
-size (f 205 / 109 / 166 / 256), Lumi walks, the rocket hops to hub 1 and its own site prefab
-builds, level 2 is set, and the save loads back with the same planet, spot and level. No script
-errors. What they lack is content, not foundation:
-- They have no `hubs[]`, so there is no hub plan: no hub names, no wake chain, no leave gate counts.
-- Their sky, junk and palette blocks are the flat-era env's and are not read on the globe (above).
-- They use their own `sites` scripts (`site_kit` "prefab").
+Adding a sixth slot moves `Museum.whole()` to that slot. Parcels use the normal departure
+gate or, without a positive leave percentage, `LAST_SHARE` of 0.15. Check the old last
+planet's parcel as well as the new one. Inspect old save behavior before changing any
+published completion rule. Search for “five planets”, “five worlds”, Anvil's final chapter,
+and loops with a fixed upper bound. Include tools, artwork and translations in the review.
 
----
+```sh
+git grep -n -i -E 'five (planets|worlds)|four more worlds' -- data story systems ui
+git grep -n -E '"anvil"|range\(1, 5\)' -- tests tools
+```
 
-## 4. Files at a glance
+## 4. Check the campaign as a player
 
-| File | Block for a planet |
-|---|---|
-| data/planets.json | `<id>`: name, globe, site_kit, look, hub_defaults, hubs (and `_default`) |
-| data/landmarks.json | `planets.<id>.<kind>`: landmark colours and sizes |
-| data/life.json | `planets.<id>`: ground, town, flutter (and `_default`) |
-| data/sound.json | `planets.<id>`: theme, ambience, ambience.life, like (and `_default`) |
-| data/songs.json | `planets.<id>`: songs, rule overrides; songs' `planets`, `found_on` |
-| data/solar_system.json | `planets.<id>`: suns, orbit, day length |
-| data/homeward.json | `planets[k]`: campaign order, leave gate, far_hub, arrival (not for dev planets) |
-| data/hub.json, data/rockets.json | the shared economy (docs/BALANCE.md) |
-| data/story_arc.json | `planets.<id>`: what it gives toward home, its reason, question, arrival and leave lines (docs/STORY_ARC.md) |
-| data/objectives.json, data/goals.json, data/story_reasons.json | the story steps (shared; the hub steps are per planet, step 7b; `goal_reasons.by_planet.<id>`) |
+Once the three registrations and content exist, run these **separately**. The first
+command opens the campaign slot directly. The other commands check travel and reach.
+Use the id you chose instead of `mini`. Keep the development globe save separate.
 
-Code: `core/planet_cfg.gd` (merging, the site kit, checks), `planet/orbit/globe_spec.gd` (size),
-`planet/sites/hub_plan.gd` (hubs), `core/sound_cfg.gd`, `core/life_cfg.gd`,
-`story/planet_steps.gd` (the card's hub steps), `planet/sites/planet_smoke.gd` (the smoke),
-`tests/test_planet_data.gd` (the data check).
+```sh
+godot --path . -- --fresh --save-dir=planet6_arrival --orbit --planet-start=mini --orbit-planet=mini --no-intro
+godot --headless --path . -- --fresh --save-dir=planet6_hubs --orbit --planet-start=mini --orbit-planet=mini --no-intro --hop-skip --hub-walkthrough
+godot --headless --path . -- --fresh --save-dir=planet6_reach --orbit --planet-start=mini --orbit-planet=mini --no-intro --target-reach
+godot --headless --path . -- --fresh --save-dir=planet6_sites --orbit --planet-start=mini --orbit-planet=mini --no-intro --site-reach
+```
 
-**Art style.** New landmarks, machines and props follow the approved look in docs/ART_KIT.md ("The approved look"): same kit, palette and quality as Verdance's v6 machines and landmarks.
+Then take the real flight from Anvil on a disposable campaign save. Visit the new
+planet and return through the rocket menu. Run Continue with the same
+`--save-dir` and omit `--fresh`, `--planet-start` and `--orbit-planet`.
+
+| Symptom | First check |
+| --- | --- |
+| Local globe boots, map is empty | Verify registry placeholders, release gate, visibility, chart, drive and the small globe lists. |
+| A new job never appears | Inspect the expanded hub order, the local job node and the actual interaction marker. Only one action should win a press. |
+| The card stalls on a clean share | Compare live clean share, stored credit, tool cap and reachable terrain. Check away crews after a return flight. |
+| A base changes around Lumi | Load from the yard at each level. Check the ramp, bin, workbench, rocket, Museum and paths between them. |
+| A save changes the reward or step | Reload during the job, just before payout and just after it. Test quitting before the first local save. Check ids and receipts. |
+| A finished save asks for work again | Inspect completion beats, replay flags and the old last-world rules. Test a profile from before the new slot existed. |
+
+## 5. Check performance and art in motion
+
+Follow [performance targets](PERFORMANCE.md) and [asset preparation](ART_PIPELINE.md).
+Use `--load-report` and `--hitch` to separate startup delays from long frames in play.
+Exercise Forward+ and OpenGL, Low and higher settings, daylight and night.
+
+- Batch static geometry by material and use MultiMesh for repeaters. Check procedural
+  surfaces at the 600-triangle threshold in `art/auto_lod.gd`. Supply a Low mesh of
+  roughly a quarter of the triangles and a Far mesh with matching colour.
+- Stagger long builds with `await BuildBudget.check()` in `systems/build_budget.gd`.
+  Keep far bases idle. Avoid reading meshes back during play.
+- Change live layers only with `LiveLayers.put()` and `LiveLayers.shine_on()` in
+  `art/live_layers.gd`. Direct writes on live nodes can crash the Low renderer.
+- Commit each new script's `.uid` and asset's `.import`. Set texture import
+  `compress/high_quality=false`. Record sources and licenses in `docs/ASSET_SOURCES.md`.
+
+## 6. Extend tests before trusting a green run
+
+Several tests enumerate five planets. Add the new case and its expected outcome. Keep
+the old assertions for saves, tools, story and the final flight. Begin with these files.
+
+| Area | Checks to extend under `tests/` |
+| --- | --- |
+| Registration | `test_planet_data.gd`, `test_planet_files.gd` including `NEW_PLANETS`, order and seed count, `test_planets_gate.gd` |
+| Travel and saves | `test_homeward.gd` including its five-world list and bounded loops, `test_campaign_parts.gd`, `test_old_steps.gd`, `test_remote_progress.gd` |
+| Money and map | `test_planet_money.gd` including `WANT`, `test_planet_globe.gd`, `test_system_map.gd`, `test_globe_sizes.gd` |
+| Hubs and route | `test_hub_plan.gd`, `test_hub_sites.gd`, `test_site_reach_reload.gd`, `test_rocket_tiers.gd`, `test_planet_guidance.gd`, `test_goal_audit.gd`, `test_wakes.gd` |
+| Terrain, robots and content | `test_planet_junk.gd`, `test_planet_weather.gd`, `test_robots_every_planet.gd`, `test_clean_marks.gd`, `test_world_parcels.gd`, `test_planet_evenings.gd` |
+| Story and finish | `test_story_arc.gd` including exact meter totals, `test_planet_hooks.gd`, `test_finish_ahead.gd`, `test_look_back.gd`, `test_homecoming.gd` |
+| Presentation | `test_planet_words.gd`, `test_planet_audio.gd`, `test_shader_preheat.gd`, `test_live_layers.gd`, `test_no_mesh_reads_in_play.gd` |
+
+Write a local test for each new job, including leave, save mid-job, return and completion
+once. Add a route test for the new chart and at least one test in which a fully restored
+five-world profile makes its first trip. Run a focused file, then the suite and save checks.
+
+```sh
+godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_planet_files.gd -gexit
+bash tools/run_tests.sh
+```
+
+Before release, verify the exported game includes the planet folder, dynamic scripts
+and assets. Play from first landing to the finish with a controller. Record the tested
+commit, renderer, save starting point, results and any checks still outstanding.
