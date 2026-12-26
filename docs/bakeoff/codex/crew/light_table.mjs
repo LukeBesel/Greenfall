@@ -1,4 +1,4 @@
-// Reconstruct poses from the actual GLBs. Kiln and glass response, expressions
+// Reconstruct poses from the actual GLBs. Paint and glass response, expressions
 // and lighting are studio approximations. The crew base colour is sampled
 // directly from the shared game atlas.
 import { readFileSync, writeFileSync } from "node:fs";
@@ -34,6 +34,11 @@ function decode(bytes,inflateSync){
     }
   }
   return rgb;
+}
+
+export function atlas() {
+  const img=new URL("../../../../assets/helpers/crew_color.png",import.meta.url);
+  return decode(readFileSync(img),inflateSync);
 }
 
 export function unpack(id,raw) {
@@ -91,7 +96,9 @@ export function pose(files,palette,grade="high"){
   function transform(v,n=false){
     for(let i=frames.length-1;i>=0;i--){
       const [p,a,s]=frames[i];
-      v=spin(v.map((x,k)=>n?x/s[k]:x*s[k]),a);
+      // Godot's default joint order is YXZ. Apply Z to the point first.
+      const [pitch=0,yaw=0,roll=0]=a;
+      v=spin(spin(spin(v.map((x,k)=>n?x/s[k]:x*s[k]),[0,0,roll]),[pitch]),[0,yaw]);
       if(!n)v=add(v,p);
     }
     return n?unit(v):v;
@@ -104,7 +111,7 @@ export function pose(files,palette,grade="high"){
       const atlas=mat==="Forge"&&part.uv;
       const color=atlas?(part.color?.[i]||[1,1,1]).slice(0,3).map(x=>Math.sqrt(x)*255)
         :paint[mat]||[137,132,125];
-      const kind=atlas?1:mat==="glass"?6:["lamp","glow","heat"].includes(mat)?8:0;
+      const kind=atlas?1:mat==="glass"?6:["lamp","glow","heat","tail"].includes(mat)?8:0;
       m.color.push([...color,kind]);m.uv.push(atlas?part.uv[i]:[-1,-1]);
       m.wear.push([part.color?.[i]?.[1]??.12,0]);
     }

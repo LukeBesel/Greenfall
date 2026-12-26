@@ -76,9 +76,12 @@ func helmet(width: float) -> void:
 	var light := head.get_child(ears.get_index() + 1) as MeshInstance3D
 	_pair(shell, parts["shell"]["paint"])
 	_pair(lens, parts["lens"]["glass"])
-	_pair(ears, parts["ears"]["forge"])
-	ears.scale = Vector3.ONE * width
-	ears.material_override = null
+	# Locker fittings cache the stock ears by theme and size. Keeper and
+	# Skimmer have the same size, so leave that shared mount unchanged.
+	if _v.theme_id.is_empty():
+		_pair(ears, parts["ears"]["forge"])
+		ears.scale = Vector3.ONE * width
+		ears.material_override = null
 	_pair(light, parts["light"]["glow"])
 	light.scale = Vector3.ONE * width
 	var seal: MeshInstance3D = _v._mi(head, parts["seal"]["forge"][1], null, Vector3.ZERO)
