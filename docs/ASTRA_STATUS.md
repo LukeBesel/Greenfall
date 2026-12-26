@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:48 UTC
+26 December 2026 · 11:54 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -120,9 +120,9 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G123 · camera-pads | `team/astra-camera-pads` | claimed | — | None, starting at `bb76cdf78` | The table names base, piece and metres | None |
 | G120 · favours-count | `team/astra-favours-count` · [e1148dc83](https://github.com/LukeBesel/Greenfall/commit/e1148dc8338ab41456e462506daedb4fb25c7a85) | CODE READY | [#566](https://github.com/LukeBesel/Greenfall/pull/566) | Two readers traced five writers. JS model covered 32/32, 160 world combinations and 2,885 rope states. 59 calls checked. No combined progress counter found. | Godot import, five GUT cases with G99, real campaign headers, travel, quit/load. No screen edited or captured. | Use FavourIndex.campaign() once on page open. No new award, payment or goal. |
 | G101 · marks-verdance | `team/astra-marks-verdance` | claimed | — | None, starting at `3036bf9a1` | All marks run in a test | None |
-| G130 · throw-line-place | `team/astra-throw-line-place` | claimed | — | None, starting at `3036bf9a1` | Six languages; yard game tests | None |
+| G130 · throw-line-place | `team/astra-throw-line-place` | claimed | — | None, starting at `05c0b9477` | Six languages; yard game tests | None |
 | G112 · teardown-leaks | `team/astra-teardown-leaks` | claimed | — | None, starting at `3036bf9a1` | A table; each repair with a test that counts nodes or connections before and after | None |
 | G113 · random-same | `team/astra-random-same` | claimed | — | None, starting at `3036bf9a1` | Test: twice the same input gives the same result | None |
-| G126 · goal-order-late | `team/astra-goal-order-late` | claimed | — | None, starting at `3036bf9a1` | A table per planet by percent clean | None |
+| G126 · goal-order-late | `team/astra-goal-order-late` | claimed | — | None, starting at `05c0b9477` | A table per planet by percent clean | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
