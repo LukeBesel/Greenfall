@@ -68,10 +68,7 @@ func look(dt: float) -> void:
 		return
 	if moments.sites() == null or moments.sites().sm == null or not _others_planned():
 		return
-	if holder != "" and Races.running(world):  # the player has started a race: it is over at once
-		if parts.has(holder):
-			(parts[holder] as OchreFunPart).cut()
-		end_turn(holder)
+	yield_to_race()
 	var free: bool = play_free()
 	if free:
 		clock += dt
@@ -86,6 +83,15 @@ func look(dt: float) -> void:
 			p.planned = true
 			p.plan()
 		p.tick(dt, pos, free)
+
+
+## The player has started a race: what is on is over at once.
+func yield_to_race() -> void:
+	if holder == "" or not Races.running(world):
+		return
+	if parts.has(holder):
+		(parts[holder] as OchreFunPart).cut()
+	end_turn(holder)
 
 
 ## The miners' signs and the side moments choose their ground first.

@@ -7,8 +7,6 @@ const Events: GDScript = preload("res://planet/planets/ochre/fun/ochre_fun_event
 
 class Fun extends OchreFun:
 	var is_quiet: bool = true
-	func _process(_dt: float) -> void:
-		pass
 	func quiet() -> bool:
 		return is_quiet
 
@@ -92,6 +90,48 @@ func test_every_event_says_what_it_needs() -> void:
 		for key: String in ["secs", "near", "clear", "day", "robots"]:
 			assert_true(a.has(key), "%s: %s" % [kind, key])
 		assert_between(float(a["secs"]), 20.0, 60.0, kind)
+		assert_lte((a["near"] as Vector2).x, (a["near"] as Vector2).y, kind)
+	assert_eq(Events.about("rain"), {}, "no row, no event")
+
+
+## The game's own events (systems/events.gd) must never pick one, on no planet: it cannot play them.
+func test_the_rows_are_only_for_ochre_and_pay_nothing() -> void:
+	var was: String = PlanetCfg.current
+	for planet: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
+		PlanetCfg.current = planet
+		var can: Dictionary = WorldEvents.eligible_ids({"junk_hexes": 30, "planted": 40, "robots": 9, "max_hex_level": 5})
+		for kind: String in Events.KINDS:
+			assert_false(can["ochre_" + kind], "%s on %s" % [kind, planet])
+	PlanetCfg.current = was
+	var n: int = 0
+	for row: Dictionary in WorldEvents.defs():
+		if str(row["id"]).begins_with("ochre_"):
+			n += 1
+			assert_true(Events.KINDS.has(str(row["id"]).trim_prefix("ochre_")), str(row["id"]))
+			assert_eq(str(row["planet"]), "ochre")
+			assert_false(row.has("reward"), "%s pays nothing" % row["id"])
+	assert_eq(n, Events.KINDS.size())
+
+
+func test_a_race_ends_a_running_one_at_once() -> void:
+	assert_true(part.begin("siren"))
+	part.cut()
+	assert_null(part.running)
+	assert_eq(fun.holder, "")
+	assert_eq(world.interactables.count(), 0)
+
+
+## Nothing that ends in cubes or parts, whichever way it is played.
+func test_no_event_pays() -> void:
+	var before: String = JSON.stringify(GameState.currencies) + str(GameState.parts)
+	for kind: String in Events.KINDS:
+		fun.holder = ""
+		if part.begin(kind, true):
+			var ev: Node3D = part.running
+			ev.set_process(false)
+			ev.call("join")
+			ev.call("finish")
+	assert_eq(JSON.stringify(GameState.currencies) + str(GameState.parts), before)
 
 
 func test_the_gap_is_eight_to_twelve_minutes() -> void:

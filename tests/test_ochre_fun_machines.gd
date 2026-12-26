@@ -7,8 +7,6 @@ const Machines: GDScript = preload("res://planet/planets/ochre/fun/ochre_fun_mac
 
 class Fun extends OchreFun:
 	var is_quiet: bool = true
-	func _process(_dt: float) -> void:
-		pass
 	func quiet() -> bool:
 		return is_quiet
 

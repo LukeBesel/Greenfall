@@ -4,6 +4,7 @@ extends RefCounted
 ##     and Sam's lamp line along its haul roads (planet/planets/ochre/ochre_lamp_line.gd).
 ##     and the side moments that open with the next planet (planet/planets/ochre/moments/).
 ##     and the miners' painted signs along the road out of the depot (planet/planets/ochre/ochre_signs.gd).
+##     and small surprises along the roads, at the machines and wherever Lumi is (planet/planets/ochre/fun/ochre_fun.gd).
 ##   finish: the film at 100%, the spring breaks through (story/finish/ochre_finish.gd).
 
 
@@ -25,6 +26,14 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child(signs)
 	if DevHooks.has("ochre-signs-play"):  # dev: plays them on foot (tools/ochre_signs_play.gd)
 		host.add_child((load("res://tools/ochre_signs_play.gd") as GDScript).new())
+	if not DevHooks.has("no-ochre-fun"):
+		var fun := OchreFun.new()
+		host.add_child(fun)
+		fun.setup(land, host, moments)
+		if DevHooks.has("ochre-fun"):
+			var act: Node = (load("res://tools/ochre_fun_preview.gd") as GDScript).new()
+			act.set("fun", fun)
+			host.add_child(act)
 	if DevHooks.has("ochre-moment"):
 		var show: Node = (load("res://tools/ochre_moment_preview.gd") as GDScript).new()
 		show.set("moments", moments)
