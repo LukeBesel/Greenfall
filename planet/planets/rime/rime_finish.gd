@@ -249,15 +249,29 @@ func _build_all() -> void:
 ## Wild plants keep off the water and its ice (CellVerdure asks its own-ground nodes): grass stood in the
 ## open lead. The cells near it choose their spots again.
 func grows_at(p: Vector3) -> bool:
-	if p.z < -5.0 or p.z > _len + 5.0:
+	if absf(p.y) > 40.0 or p.z < -5.0 or p.z > _len + 5.0:  # far below: the other side of the planet
 		return true
 	return absf(p.x - _path_at(clampf(p.z, 0.0, _len)).x) > _reach(clampf(p.z, 0.0, _len)) + _f("pan_m", 8.0) * 0.6
 
 
+## A save can lay its water while the world still goes up, before there are any plants: asked again the
+## moment they come. Without it the grass was back in the open lead after a load.
 func _clear_plants() -> void:
-	var cv := world.get_node_or_null("CellVerdure") as CellVerdure if is_instance_valid(world) else null
-	if cv and _path.size() >= 2:
-		cv.keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
+	if not is_instance_valid(world) or _path.size() < 2:
+		return
+	var cv := world.get_node_or_null("CellVerdure") as CellVerdure
+	if cv:
+		_keep_bare(cv)
+	elif not world.child_entered_tree.is_connected(_keep_bare):
+		world.child_entered_tree.connect(_keep_bare)
+
+
+func _keep_bare(plants: Node) -> void:
+	if not plants is CellVerdure:
+		return
+	(plants as CellVerdure).keep_ground(self, global_transform * _path_at(_len * 0.5), _len * 0.5 + 12.0)
+	if world.child_entered_tree.is_connected(_keep_bare):
+		world.child_entered_tree.disconnect(_keep_bare)
 
 
 func _sm() -> SiteManager:

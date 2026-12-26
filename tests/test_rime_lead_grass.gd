@@ -3,6 +3,7 @@ extends GutTest
 ## rime_finish.gd grows_at, plants/cell_verdure.gd keep_ground).
 
 const RimeHooks := preload("res://planet/planets/rime/hooks.gd")
+const RimeFinish := preload("res://planet/planets/rime/rime_finish.gd")
 
 
 func _verdure_on(grid: SphereGrid) -> CellVerdure:
@@ -53,6 +54,50 @@ func test_cells_by_kept_ground_choose_their_spots_again_and_far_ones_stay() -> v
 	assert_false(v._cache.has(here), "chooses again")
 	assert_true(v._cache.has(far), "left as it was")
 	assert_eq((v._make_cache(here, true)["xf"] as Array).size(), 0, "nothing on the water")
+
+
+## A loaded save lays its water before the world has its plants (planet/sites/orbit_sites.gd builds the land
+## first): nobody told them, and grass stood in the lead again.
+func test_plants_that_come_after_the_water_keep_off_it() -> void:
+	var had: Variant = GameState.flags.get(RimeFinish.SAVE_KEY)
+	var world := Node3D.new()
+	add_child_autofree(world)
+	var cam := Camera3D.new()
+	world.add_child(cam)
+	cam.current = true
+	var grid := SphereGrid.new()
+	grid.generate(3)
+	grid.radius_m = SphereGrid.radius_for(3, 10.0)
+	var ground := SphereTerrain.new(grid)
+	var here: int = 3
+	# The middle of the lead lies on the middle of this cell.
+	var b: Basis = SphereGrid.frame(grid.centers[here])
+	var at: Vector3 = ground.ground(grid.centers[here]) - b.z * 17.0
+	var path: Array = []
+	for k: int in 35:
+		path.append_array([0.0, 0.0, float(k)])
+	GameState.flags[RimeFinish.SAVE_KEY] = {"site": -1.0, "side": 1.0, "path": path,
+		"xf": [b.x.x, b.x.y, b.x.z, b.y.x, b.y.y, b.y.z, b.z.x, b.z.y, b.z.z, at.x, at.y, at.z]}
+	var water: Node = RimeFinish.restore(world)
+	assert_not_null(water)
+	water.call("_restore_step")
+	assert_not_null(water.get_node_or_null("Lead"), "the water is back, and no plants yet")
+	var v := CellVerdure.new()
+	world.add_child(v)  # as scenes/slice_orbit.gd does: into the world first, its cells after
+	v.set_process(false)
+	v.name = "CellVerdure"
+	v.cells = SphereCells.new(grid.cell_count())
+	v.grid = grid
+	v.terrain = ground
+	assert_eq((v._make_cache(here, true)["xf"] as Array).size(), 0, "nothing grows in the open water")
+	var far: int = grid.cell_at(-grid.centers[here].normalized())
+	assert_gt((v._make_cache(far, true)["xf"] as Array).size(), 0, "the other side of the planet stays green")
+	world.add_child(Node3D.new())
+	assert_eq(v._own_ground.size(), 1, "asked once")
+	if had == null:
+		GameState.flags.erase(RimeFinish.SAVE_KEY)
+	else:
+		GameState.flags[RimeFinish.SAVE_KEY] = had
 
 
 class NoPlants:
