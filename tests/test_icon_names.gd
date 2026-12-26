@@ -16,6 +16,10 @@ func before_all() -> void:
 		"ui": _drawn("res://ui/icon.gd"), "research": _drawn("res://ui/research_icons.gd"),
 		"hud": _drawn("res://ui/hud_icons.gd"), "sign": _drawn("res://systems/camp/machine_art.gd"),
 	}
+	var emblems: Array[String] = []
+	for item: Dictionary in LumiStyle.options("chest"):
+		emblems.append(str(item["id"]))
+	_sets["chest"] = emblems
 	_sets["step"] = StepIcons.OWN + StepIcons.RESEARCH + _sets["hud"]
 
 
@@ -51,14 +55,30 @@ func test_every_icon_field_in_the_data_has_a_picture() -> void:
 		assert_has(seen, file, "icon data was checked")
 
 
+func _row_family(src: String, hit: RegExMatch, path: String) -> String:
+	# These are meshes on Lumi's chest. They have their own catalog, separate from the menus.
+	if path == "res://player/patch_model.gd":
+		return "chest"
+	if path == "res://player/vehicle.gd":
+		return "ui"
+	# icon_set may precede or follow icon. Limit the search to this row.
+	var first := src.rfind("{", hit.get_start())
+	var last := src.find("}", hit.get_end())
+	if first >= 0 and last > first:
+		var tag := RegEx.create_from_string(r'"icon_set"\s*:\s*"(\w+)"').search(src, first, last)
+		if tag != null:
+			return tag.get_string(1)
+	return "hud"
+
+
 func test_code_requests_the_right_icon_set() -> void:
-	# Workbench rows without an icon_set use the HUD. The sled registers an upgrade instead.
-	var row := RegEx.create_from_string(r'"icon"\s*:\s*"(\w+)"(?:\s*,\s*"icon_set"\s*:\s*"(\w+)")?')
+	var choice := r'"(\w+)"(?:\s+if\s+[^,\n]+?\s+else\s+"(\w+)")?'
+	var row := RegEx.create_from_string(r'"icon"\s*:\s*' + choice)
 	var calls := {
-		"ui": RegEx.create_from_string(r'UIIcon\.new\(\s*"(\w+)"'),
-		"research": RegEx.create_from_string(r'(?:ResearchIcons\.IconView\.new\(|ResearchIcons\.draw\([^,]+,|missing_icon\()\s*"(\w+)"'),
-		"hud": RegEx.create_from_string(r'(?:BenchKit\.Glyph\.new\(|HudIcons\.draw\([^,]+,)\s*"(\w+)"'),
-		"step": RegEx.create_from_string(r'(?:StepIcons\.Picture\.new\(|StepIcons\.draw\([^,]+,)\s*"(\w+)"'),
+		"ui": RegEx.create_from_string(r'UIIcon\.new\(\s*' + choice),
+		"research": RegEx.create_from_string(r'(?:ResearchIcons\.IconView\.new\(|ResearchIcons\.draw\([^,]+,|missing_icon\()\s*' + choice),
+		"hud": RegEx.create_from_string(r'(?:BenchKit\.Glyph\.new\(|HudIcons\.draw\([^,]+,)\s*' + choice),
+		"step": RegEx.create_from_string(r'(?:StepIcons\.Picture\.new\(|StepIcons\.draw\([^,]+,)\s*' + choice),
 	}
 	var found := 0
 	for path: String in _files("res://", ".gd"):
@@ -66,18 +86,41 @@ func test_code_requests_the_right_icon_set() -> void:
 		if not ("Icon" in src or '"icon"' in src or "Glyph" in src):
 			continue
 		for hit: RegExMatch in row.search_all(src):
-			if path == "res://player/patch_model.gd":
-				break  # the picture on Lumi's chest, from his model: another family
-			var family := hit.get_string(2)
-			if family.is_empty():
-				family = "ui" if path == "res://player/vehicle.gd" else "hud"
+			var family := _row_family(src, hit, path)
 			assert_has(_sets.get(family, []), hit.get_string(1), path)
+			if not hit.get_string(2).is_empty():
+				# The untiered hub build falls back to UIIcon when no step or picture is set.
+				var fallback := "ui" if path == "res://ui/bench_lists.gd" else family
+				assert_has(_sets.get(fallback, []), hit.get_string(2), path)
 			found += 1
 		for family: String in calls:
 			for hit: RegExMatch in calls[family].search_all(src):
 				assert_has(_sets[family], hit.get_string(1), path)
+				if not hit.get_string(2).is_empty():
+					assert_has(_sets[family], hit.get_string(2), path)
 				found += 1
 	assert_gt(found, 0, "scanned icon requests in the game scripts")
+
+
+func test_indirect_icons() -> void:
+	# Fleet upgrades set the icon after copying the robot's upgrade definition.
+	var fleet := FileAccess.get_file_as_string("res://autoload/Economy.gd")
+	var assignment := RegEx.create_from_string(r'\["icon"\]\s*=\s*"(\w+)"')
+	var icons := assignment.search_all(fleet)
+	assert_false(icons.is_empty())
+	for hit: RegExMatch in icons:
+		assert_has(_sets["ui"], hit.get_string(1), "fleet upgrade")
+	# Extras passes its glyphs through rows instead of literal IconView arguments.
+	var patterns := {
+		"extras_panel.gd": r'\["(\w+)",\s*tr\(',
+		"extras_cd_list.gd": r'"(\w+)",\s*(?:UITheme\.ICE|Color\(UITheme\.MUTED, [^)]+\)),\s*func\(',
+	}
+	for file: String in patterns:
+		var src := FileAccess.get_file_as_string("res://ui/" + file)
+		var names := RegEx.create_from_string(patterns[file]).search_all(src)
+		assert_false(names.is_empty(), file)
+		for hit: RegExMatch in names:
+			assert_has(_sets["research"], hit.get_string(1), file)
 
 
 func test_forwarded_names_and_lookup_tables() -> void:
