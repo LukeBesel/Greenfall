@@ -30,7 +30,7 @@ function oreSkip(m) {
     m.box([s*201,31,0],[75,62,394],iron);
     if(m.mid) {
       m.box([s*201,21,0],[45,29,399],track);
-      m.box([s*262,182,0],[99,31,404],steel,0,[0,0,-s*70]);
+      m.box([s*329,182,0],[249,31,119],steel,0,[0,0,s*66]);
       m.drum([s*351,226,6],63,88,8,iron,axle,rust);
       m.drum([s*392,226,6],43,34,7,steel,axle,tin);
       if(m.near) m.stamp([s*410,226,6],52,52,ink.bolt,tin,[0,s*90,0]);
@@ -62,8 +62,54 @@ function oreSkip(m) {
   }
 }
 
+function haulReel(m) {
+  // Mine power reel. Remnants of two refits, one copper, one rubber.
+  // One end kinks over the flange and comes to rest in the dust.
+  if(m.far) {
+    m.turn([0,320,0],[[-217,320],[-164,320],[-164,229],[164,229],[164,320],[217,320]],6,
+      [timber,plank,tire,plank,timber],front,plank);
+    m.beam([176,421,9],[532,11,357],39,41,tire);
+    return;
+  }
+  const n=m.choose(7,8,10,12),hub=m.choose(5,6,8,10);
+  m.drum([0,320,0],211,354,n,tire,front);
+  for(const side of pair){
+    m.at([0,320,side*163],[0,side<0?180:0,0],()=>{
+      m.turn([0,0,0],m.mid?[[0,312],[12,320],[47,320],[53,298]]:[[0,320],[51,320]],
+        n,m.mid?[timber,iron,worn]:timber,front,plank);
+      const key=side<0?rust:teal;
+      m.turn([0,0,0],m.mid?[[48,104],[68,100],[68,47],[57,42]]:[[42,106],[64,106]],hub,
+        m.mid?[iron,key,tin]:steel,front,pitch);
+      if(m.mid) {
+        for (const [x,y] of ring(6,(x,y)=>[x*231,y*231]))m.stamp([x,y,54],33,33,ink.bolt,tin);
+        for(const s of pair) m.box([s*156,0,54],[37,426,17],timber,0,[0,0,2]);
+        m.stamp([0,175,55],155,74,side<0?ink.caution:ink.tag,kraft,[0,0,-9]);
+      }
+      if(m.near && side>0) {
+        m.box([10,-160,55],[168,63,19],teal,0,[0,0,-12]);
+        m.stamp([10,-160,66],139,43,ink.caution,yellow,[0,0,-12]);
+        for(let i=0;i<4;i++) {
+          const r=Math.PI*(i+.5)*.5;
+          m.stamp([73*Math.cos(r),73*Math.sin(r),70],29,29,ink.bolt,tin);
+        }
+      }
+    });
+  }
+  if(m.mid){
+    for(let i=0;i<(m.near?3:2);i++){
+      const z=m.near?-109+109*i:-76+151*i;
+      m.drum([0,320,z],220+i*4,55,10,(i%3)?wrap:copper,front);
+    }
+  }
+  const cable=[[42,528,110],[185,450,100],[232,302,72],[259,162,42],
+    [303,52,65],[377,17,103],[420,21,171],[439,26,273],[500,16,339]];
+  m.tube(m.low?[[172,363,90],[305,28,67],[492,27,333]]:m.near?cable:cable.filter((v,i)=>i%2===0),m.mid?18:23,m.near?5:3,tire);
+  if(m.near) m.tube([[486,17,326],[518,16,359],[544,21,367]],11,4,copper);
+}
+
 const parts={
-  ochre_ore_skip: oreSkip
+  ochre_ore_skip: oreSkip,
+  ochre_haul_reel: haulReel
 };
 
 const pack = models(parts);

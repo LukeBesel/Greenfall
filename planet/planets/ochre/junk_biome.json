@@ -16,7 +16,7 @@
       {"id": "rusted_spade_01", "vol": 0.7, "w": 0.5, "lie": 0.95}
     ],
     "paper": [
-      {"id": "ochre_crate", "vol": 2.0, "w": 2.0, "lie": 0.1},
+      {"id": "ochre_crate", "field_model": "ochre_haul_reel", "field_lie": 0.32, "vol": 2.0, "w": 2.0, "lie": 0.1},
       {"id": "ochre_crate_open", "field_model": "ochre_ore_skip", "field_lie": 0.08, "vol": 1.8, "w": 1.2, "lie": 0.1},
       {"id": "ochre_ore_sack", "vol": 1.0, "w": 1.8, "lie": 0.3}
     ],
