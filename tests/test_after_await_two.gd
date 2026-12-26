@@ -99,6 +99,19 @@ class Listener extends Wren:
 		line_started.connect(func(_text: String, _stage: int) -> void: calls += 1)
 
 
+class LastLook extends ParcelWork:
+	var polls := 0
+	var returned := false
+
+	func is_free() -> bool:
+		polls += 1
+		return false
+
+	func wait_for_view() -> void:
+		await _finish_view(Vector3.ZERO, Vector3.RIGHT, Vector3.UP)
+		returned = true
+
+
 func test_a_reopened_camera_does_not_inherit_the_previous_shot() -> void:
 	var mode: Shutter = add_child_autofree(Shutter.new())
 	mode.set_process(false)
@@ -327,3 +340,20 @@ func test_the_first_sprout_does_not_teach_a_replacement_world() -> void:
 	assert_eq(sprout._card, "plant")
 	assert_false(GameState.flags.has("first_sprout"))
 	GameState.flags = previous
+
+
+func test_a_parcel_stops_polling_when_the_world_is_freed() -> void:
+	var work: LastLook = add_child_autofree(LastLook.new())
+	var stage := Stage.new()
+	add_child(stage)
+	work.world = stage
+	work.wait_for_view()
+	assert_false(work.returned)
+	stage.free()
+	await get_tree().process_frame
+	assert_true(work.returned)
+	assert_eq(work.polls, 0)
+	var piece := Node3D.new()
+	work.add_child(piece)
+	work.free_thing(piece)  # the caller still cleans up after finish returns
+	assert_true(piece.is_queued_for_deletion())
