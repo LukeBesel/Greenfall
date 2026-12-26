@@ -21,7 +21,7 @@
   "wake": "There's grass on the slag now! Let's wake the Winch House and show it."
  },
  "5": {
-  "bin": "These towers look like teacups for giants. Trash bin first.",
+  "bin": "Those towers are teacups for giants. Let's build a bin our size.",
   "clear": "Clear the hexes round the Pump House. If you lose me, follow a pipe.",
   "wake": "The valves are open, so let's wake the Pump House. Mind your feet, it may splash."
  },
@@ -31,12 +31,12 @@
   "wake": "The barges are tied up with new rope. Let's wake the Ship Loader!"
  },
  "7": {
-  "bin": "This furnace never had a day off. We start with the trash bin.",
+  "bin": "That furnace never had a day off. Let's give the trash bin a turn.",
   "clear": "Clear the hexes round the Lava Forge. If your feet get warm, keep moving.",
   "wake": "The gates are shut, so let's wake the Lava Forge. Then it can slow down at last."
  },
  "8": {
-  "bin": "The roof is gone, but the vines like it better this way. Trash bin first.",
+  "bin": "Let's get the bin built before the vines take over the yard.",
   "clear": "Clear the hexes round the Smelter Frame. The roof came down by itself, so that's done.",
   "wake": "The Smelter Frame is ready. A hall with no roof gets all the sun."
  },
@@ -51,42 +51,42 @@
   "wake": "That was the last lever, so let's wake the Signal Box. Then we get off the track."
  },
  "11": {
-  "bin": "The funnels look up, and we look down. Trash bin first.",
+  "bin": "You build the bin, Lumi. I'll count the funnels.",
   "clear": "Clear the hexes round the Great Funnel. It should catch rain, not old cans.",
   "wake": "The Great Funnel is ready. Did you bring an umbrella? Me neither."
  },
  "12": {
-  "bin": "Ovens shaped like bottles! I like this street. Trash bin first.",
+  "bin": "Three ovens shaped like bottles. We still need a bin, Lumi.",
   "clear": "Clear the hexes round the Bottle Kilns. Watch out for cups without handles.",
   "wake": "The Bottle Kilns are ready, and the bricks are stacked. Let's warm them up."
  },
  "13": {
-  "bin": "The barges are queueing, and nobody is at the front. Trash bin first.",
-  "clear": "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel.",
+  "bin": "A bend in the canal and a queue of barges. We need a bin here.",
+  "clear": "Let's give the Bucket Wheel room to turn. Those hexes need clearing.",
   "wake": "All its buckets are back, so let's wake the Bucket Wheel. It looks hungry."
  },
  "14": {
-  "bin": "Two chimneys, and a gap where they held hands. Trash bin first.",
+  "bin": "Let's build a bin the two chimneys can share.",
   "clear": "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own.",
   "wake": "Let's wake the Flue Bridge. Those two chimneys have missed each other."
  },
  "15": {
-  "bin": "Steel ribbon everywhere, like after a birthday. Trash bin first.",
+  "bin": "Steel ribbon everywhere. Let's build a bin before we unwrap anything.",
   "clear": "Clear the hexes round the Looping Tower. Don't pull the ribbon, please.",
   "wake": "The Looping Tower is ready. One last ribbon, and then it can rest."
  },
  "16": {
-  "bin": "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first.",
+  "bin": "Look, another Lumi in the glass. Which of you will build the bin?",
   "clear": "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work.",
   "wake": "The pots have their water, so let's wake the Glass Face. Smile, it'll smile back."
  },
  "17": {
-  "bin": "Eight beds for eight engines, and nobody tidied up. Trash bin first.",
+  "bin": "Eight engines left us quite a mess. I hope one bin will do.",
   "clear": "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn.",
   "wake": "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn."
  },
  "18": {
-  "bin": "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first.",
+  "bin": "If those pipes grow apples, we'll need a very strong bin.",
   "clear": "Clear the hexes round the Manifold Tree. It's the biggest tree here, and it's iron.",
   "wake": "The young trees are in. Let's wake the Manifold Tree, so somebody waters them."
  },

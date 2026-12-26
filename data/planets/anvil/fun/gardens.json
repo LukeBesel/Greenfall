@@ -17,7 +17,7 @@
     "4": {"name": "The slag pot", "at": 0.45, "act": "press", "steps": 1, "prompt": "lift the sheet off", "bloom": ["#ef7f5a", "#f2c14e", "#f3a04a"],
       "after": [{"lumi": "It grew sideways to get round that."}]},
     "5": {"name": "The gearbox", "at": 0.88, "act": "hop", "times": 3, "bloom": ["#7fb0e6", "#e9e3f5", "#a9c8f0"],
-      "hint": [{"lumi": "A foot pump. I don't have feet. I can hop."}],
+      "hint": [{"lumi": "A foot pump. Three good hops should do it."}],
       "after": [{"juno": "Three hops. That's a watering can, more or less."}]},
     "6": {"name": "The rowing boat", "at": 0.7, "act": "press", "steps": 1, "prompt": "turn the bucket over", "bloom": ["#7fb0e6", "#e9e3f5", "#5f8fd6"],
       "after": [{"lumi": "The first boat I've seen that wants the water in."}]},

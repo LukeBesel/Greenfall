@@ -11,12 +11,12 @@
   "wake": "Let's wake the Bucket Crane. It has a lot to make up for."
  },
  "3": {
-  "bin": "It's only half sunk, and I like the other half. Trash bin first.",
+  "bin": "I can see half a barge. We'll need a whole bin.",
   "clear": "Clear the hexes round the Barge Stack. This ship has carried enough.",
   "wake": "Let's wake the Barge Stack. And no more leaking after this, barge."
  },
  "4": {
-  "bin": "The coral is as white as snow, and it shouldn't be. Trash bin first.",
+  "bin": "That coral should have some colour. A trash bin is a good start.",
   "clear": "Clear the hexes round the Reef Beacon. What we pick up can't fall into the sea.",
   "wake": "Let's light the Reef Beacon. I hope the fish are still looking this way."
  },
@@ -51,7 +51,7 @@
   "wake": "Let's wake the Pier Stack. I still can't get that rhyme out of my head."
  },
  "11": {
-  "bin": "My map stops here, so I drew us on it. Trash bin first.",
+  "bin": "My map stops here. Let's build a bin so I have something to draw.",
   "clear": "Clear the hexes round the Far Crane. It hasn't had visitors in a very long time.",
   "wake": "The Far Crane is ready. Past here it's only sea, and now the sea has a light."
  }

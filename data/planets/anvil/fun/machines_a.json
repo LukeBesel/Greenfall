@@ -146,7 +146,7 @@
 		},
 		"4": {
 			"kind": "wheel", "paint": "#e0a21e", "stand": [-17.0, -4.6], "faces": [-24, -5], "from": [-9, 5, 5], "view": [-24, 9.5, -5], "prompt": "turn the winch wheel",
-			"first": [{"juno": "It lifts, it lowers. I could watch that all day."}, {"lumi": "I think someone else did."}],
+			"first": [{"juno": "The cage and the weight never get to talk."}, {"lumi": "They get a moment in the middle."}],
 			"wake": [
 				[0, "on", "Slag"], [0.2, "sound", "Sheave", "groan", 0.6, 0], [0.7, "y", "Cage", 0.35, 0.35, ""], [0.7, "y", "Weight", -0.35, 0.35, ""],
 				[0.7, "rz", "Sheave", -27.471, 0.35, ""], [1.05, "y", "Cage", 0, 0.3, ""], [1.05, "y", "Weight", 0, 0.3, ""], [1.05, "rz", "Sheave", 0.0, 0.3, ""],
