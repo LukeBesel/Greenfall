@@ -2,7 +2,7 @@ Requested by Lucas
 
 # Twelve achievements for Ochre, Tidewell, Rime and Anvil, and counts that are right on every planet
 
-Not READY yet: the tests are asked for and have given no result.
+Not READY yet: the tests run again on the repaired version, no result yet. Reviewed by a second helper: see "The review".
 
 ## What is new
 
@@ -24,8 +24,9 @@ Of the 116 achievements none named a planet after Verdance. Now each of the four
 | Anvil | The Whole Works | Wake every base (20) |
 
 - They tell what happens on a planet, so the Codex lists them from the first landing on it.
-- They pay nothing. Prices, route and pace are as they were.
-- An old save earns the ones whose deed is in it, the next time that planet is played. Chapters that an older save has passed by on Tidewell are filled in as done, so that the card goes on. That does not earn anything: the chapter's own notebook must be in the save too.
+- They pay no Cubes and no Parts. Like every other achievement each gives Lumi 15 points towards the next level. Prices and route are as they were.
+- An old save earns the ones whose deed is in it, the next time that planet is played. Chapters that an older save has passed by on Tidewell are filled in as done, so that the card goes on. That does not earn anything: the chapter's own notebook must be in the save too. On such a save these three stay open in the Codex and cannot be earned there.
+- Their counts are known on their own planet only. Elsewhere the card stands in the Codex without a number.
 
 ## What was counted wrong
 
@@ -43,14 +44,25 @@ Of the 116 achievements none named a planet after Verdance. Now each of the four
 - `data/achievements.json`, `systems/achievements.gd`, `steam/steam_service.gd`
 - `tools/steam/export_steam_csv.py`, `tools/steam/capsules.gd`, `docs/steam/README.md`: the lists and icons for Steam leave the twelve out
 - `tools/words/new/playtest-achievements.json`: 24 texts in six languages
+- `ui/codex_screen.gd` (one line): no "0 / 16" on a planet's own card while Lumi is elsewhere
+- `docs/RACES.md` (one line): the 100 are Steam's list, the game shows more
 - New: `tests/test_planet_achievements.gd`
 - `tests/test_achievements.gd`, `tests/test_extras.gd`, `tests/test_side_content.gd`, `tests/test_races.gd` (belongs to the races): they count the list, and now know the twelve
 
 ## How it was tested
 
-Tests asked for, no result yet: test_planet_achievements, test_achievements, test_steam, test_side_content, test_extras, test_races, test_one_planet, test_goal_audit, test_bloom, test_trail_cat, test_find_everything, test_profile_rewards, test_bughunt_systems, test_planting_gone.
+Before the review: 154 tests, 153 passed (together with two other branches). The one that failed found a picture that does not exist ("heart", on Everyone Got Home). It has the tick now, as in the list of names in that chapter.
+
+Asked for again after the repair, no result yet: test_planet_achievements, test_achievements, test_steam, test_side_content, test_extras, test_races, test_one_planet, test_goal_audit, test_bloom, test_trail_cat, test_find_everything, test_profile_rewards, test_bughunt_systems, test_planting_gone.
 
 `test_planet_achievements` checks: each of the twelve can be earned alone and lasts through a save; the keys and numbers are the ones the chapters write; a chapter that was passed by earns nothing; an old save earns only what it did; bases count on their own planet; pictures exist; all texts in six languages, in characters the fonts have; Steam gets exactly its list, and an unknown name is let go.
+
+## The review
+
+- The Steam part (`steam/steam_service.gd`, `tools/steam/`, `docs/steam/README.md`) was read: `steam_service.gd` and the export script whole, of the others every changed line. Nothing new is sent, uploaded, published or logged in, nothing personal is written. The only change in what Steam hears is less: the twelve are held back, and a refused name is not asked for again.
+- Repaired: the missing picture; the wrong "0 / 16" in the Codex from afar, with a test.
+- Merges without a clash with `team/playtest-yard-decor` (Full Catalogue: 18 kinds).
+- Left as it was, older than this branch: "heart" (Room for Two, A Helping Hand, Four Paws on Tour) and "scoop" (First Scoop) are not drawn in `ui/research_icons.gd` either and show a plain dot, on the Steam pictures too.
 
 ## UNTESTED
 

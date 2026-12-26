@@ -225,14 +225,23 @@ func test_the_codex_shows_them_with_a_picture() -> void:
 		assert_true(drawn.contains("\t\t\"%s\":" % a["icon"]), "%s: the picture %s exists" % [a["id"], a["icon"]])
 	_stand_on("rime")
 	HubPlan.state(3)["woken"] = true
+	var texts: Array = _codex_texts()
+	assert_has(texts, "Warm Windows")
+	assert_has(texts, "2 / 16", "two of Rime's bases are awake")
+	assert_does_not_have(texts, "The Whole Works", "nothing about Anvil yet")
+	_stand_on("verdance", ["rime"] as Array[String])
+	texts = _codex_texts()
+	assert_has(texts, "Warm Windows", "still listed at home")
+	assert_does_not_have(texts, "0 / 16", "but his count is known on Rime only")
+
+
+func _codex_texts() -> Array:
 	var screen := CodexScreen.new()
 	add_child_autofree(screen)
 	screen.open_screen("achievements")
 	var texts: Array = screen.find_children("*", "Label", true, false).map(func(l: Node) -> String: return (l as Label).text.strip_edges())
-	assert_has(texts, "Warm Windows")
-	assert_has(texts, "2 / 16", "two of Rime's bases are awake")
-	assert_does_not_have(texts, "The Whole Works", "nothing about Anvil yet")
 	screen.close_screen()
+	return texts
 
 
 ## In the language files, or in a file whose words go in there at the merge (docs/LOCALIZATION.md).
