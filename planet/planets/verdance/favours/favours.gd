@@ -113,14 +113,7 @@ func _physics_process(delta: float) -> void:
 			return
 		_plot = Plot.new()
 		_plot.survey(self, _world, _site, yard)
-	var count := 1 if _saved().get("done", false) else 4
-	if _places.size() < count:
-		_look()
-		return
-	if _anchors.size() < count:
-		_put(_anchors.size())
-		return
-	if _actions.is_empty() or not _available():
+	if _assembling() or _actions.is_empty() or not _available():
 		return
 	var pilot := _world.get("patch") as Patch
 	var distance := pilot.global_position.distance_to(_anchors[0].global_position)
@@ -144,8 +137,25 @@ func _near_note(distance: float) -> bool:
 	return not InputGuard.away and not _introduced and distance < 55.0
 
 
-func _look() -> void:
-	var slot := _places.size()
+## Put the note back first. At Tank Hill the finished window box also
+## stays in town, at its original station even though the tools are gone.
+func _assembling() -> bool:
+	var count := 1 if _saved().get("done", false) else 4
+	if _places.size() < count:
+		_look(_places.size())
+		return true
+	if _anchors.size() < count:
+		_put(_anchors.size())
+		return true
+	if _anchors.size() == 1 and _job["id"] == "vf_tap" and _trial < Plot.TRIES:
+		if _places.size() == 1:
+			_look(3)
+		else:
+			_put(3)
+	return false
+
+
+func _look(slot: int) -> void:
 	var old: Variant = _saved().get("spots", [])
 	var i := _trial
 	if i < 0 and old is Array and slot < old.size() and (old[slot] is int or old[slot] is float):
@@ -161,13 +171,15 @@ func _look() -> void:
 		_trial = -1
 		return
 	_trial += 1
-	if _trial >= Plot.TRIES:
+	# Running out of room for the window box must never remove a readable note.
+	if _trial >= Plot.TRIES and _anchors.is_empty():
 		# The town may still be changing. Do not erase a half-finished repair.
 		_clear()
 		_wait = 8.0
 
 
-func _put(k: int) -> void:
+func _put(station: int) -> void:
+	var k := _anchors.size()
 	# Wait for Lumi to step off the footprint when a save loads him here.
 	var pilot := _world.get("patch") as Patch
 	if not is_instance_valid(pilot) or pilot.global_position.distance_to(to_global(_places[k].origin)) < 1.65:
@@ -176,8 +188,9 @@ func _put(k: int) -> void:
 	anchor.transform = _places[k]
 	add_child(anchor)
 	_anchors.append(anchor)
-	var kind := str(_job["stands"][k])
-	var prop := Objects.build(kind, _saved()) if k == 0 else Tables.build(kind)
+	var kind := str(_job["stands"][station])
+	var saved := _saved()
+	var prop := Objects.build(kind, saved) if k == 0 else Tables.build(kind, saved.get("done", false) == true)
 	prop.name = "Object"
 	anchor.add_child(prop)
 	_solid(anchor, kind)
@@ -191,7 +204,7 @@ func _put(k: int) -> void:
 	var e := _use.register(anchor, USE_M, _prompt.bind(k), _press.bind(k, _visit, ""), _enabled.bind(k, _visit))
 	_links.append(e)
 	e["low"] = true  # a job, a build or a ride always wins the button
-	if _saved().get("done", false) or _anchors.size() == 4:
+	if saved.get("done", false) or _anchors.size() == 4:
 		_obstacles(true)
 		_refresh()
 	_wait = 0.0
@@ -239,12 +252,24 @@ func _refresh() -> void:
 		(_anchors[k].get_node("Flag") as MeshInstance3D).visible = _actions.has(k)
 
 
+func _thanks(k: int) -> bool:
+	return k == 0 and _actions.is_empty() and _saved().get("done", false) == true
+
+
 func _enabled(k: int, visit: int) -> bool:
-	return _visit == visit and not _actions.is_empty() and _available() and (k == 0 or _actions.has(k))
+	if _visit != visit:
+		return false
+	if _actions.is_empty():
+		return _thanks(k) and _available()
+	return (k == 0 or _actions.has(k)) and _available()
 
 
 func _prompt(k: int) -> String:
-	var label := tr(str(_actions[k]["prompt"])) if _actions.has(k) else tr("read the repair note")
+	var label: String
+	if _actions.has(k):
+		label = tr(str(_actions[k]["prompt"]))
+	else:
+		label = tr("read the thank-you note") if _thanks(k) else tr("read the repair note")
 	# Registry marker only. HUD._prompt_text resolves the current device
 	# and binding. A preformatted button here makes the HUD drop the line.
 	return "E   " + label
@@ -278,6 +303,9 @@ func _tell(line: String) -> void:
 
 
 func _shown(k: int) -> String:
+	# A queued request for directions cannot turn into a second closing line.
+	if _thanks(k):
+		return "thanks"
 	return str(_actions[k]["id"]) if _actions.has(k) else ""
 
 
@@ -286,7 +314,7 @@ func _press(k: int, visit: int, shown: String) -> void:
 		return
 	_introduced = true
 	if not _actions.has(k):
-		_tell(_direction())
+		_tell(tr(str(_job["body"])) if _thanks(k) else _direction())
 		return
 	var first := not _saved().has("steps")
 	if not Rules.take(_owner, _job, k, shown):
@@ -296,13 +324,9 @@ func _press(k: int, visit: int, shown: String) -> void:
 	_refresh()
 	var done := bool(saved["done"])
 	if done or shown in ["vf_kite_down", "vf_nest_roof", "vf_tap_water"]:
-		var root := _anchors[0]
-		var old := root.get_node("Object")
-		root.remove_child(old)
-		old.queue_free()
-		var model := Objects.build(str(_job["stands"][0]), saved)
-		model.name = "Object"
-		root.add_child(model)
+		_replace(0, Objects.build(str(_job["stands"][0]), saved))
+	if done and shown == "vf_tap_pour":
+		_replace(k, Tables.build("plants", true))
 	if done:
 		if is_in_group(BUSY):
 			remove_from_group(BUSY)
@@ -314,6 +338,15 @@ func _press(k: int, visit: int, shown: String) -> void:
 		var note := tr(str(_job["text"])) + "\n" if first else ""
 		_tell(note + _direction())
 		Audio.play("ui_page" if first else "ui_place")
+
+
+func _replace(k: int, model: Node3D) -> void:
+	var root := _anchors[k]
+	var old := root.get_node("Object")
+	root.remove_child(old)
+	old.queue_free()
+	model.name = "Object"
+	root.add_child(model)
 
 
 func _clear(leaving: bool = false) -> void:

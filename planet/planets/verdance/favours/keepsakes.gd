@@ -44,8 +44,19 @@ static func build(kind: String, saved: Dictionary) -> Node3D:
 				var pool := Signs.pool()
 				pool.position = Signs.BASIN_AT + Vector3.UP * Signs.WATER_FULL
 				root.add_child(pool)
+			if done:
+				# A sprig from the window box in the tin cup beside the tap.
+				var bloom := Vector3(0.42, 1.02, -0.31)
+				b.rod(GREEN, Vector3(0.255, 0.72, -0.33), bloom, 0.012, 5)
+				b.box("paint:#799649", Vector3(0.16, 0.025, 0.076),
+						KitMesh.xf(Vector3(0.41, 0.92, -0.32), Vector3(0, 0, 31)), 0.009)
+				var face := KitMesh.xf(bloom, Vector3(56, 0, 0))
+				b.cyl(CREAM, 0.08, 0.045, face, 0.006, 12)
+				b.cyl(BRASS, 0.033, 0.02, face.translated_local(Vector3.UP * 0.035), 0.005, 8)
 		"nest":
 			_bird_box(b, done or "vf_nest_roof" in saved.get("steps", []))
+			if done:
+				_fasten(b)
 	root.add_child(KitMesh.instance(b))
 	return root
 
@@ -98,6 +109,24 @@ static func _bird_box(b: KitMesh.Builder, roof: bool) -> void:
 			for z: float in [-0.32, 0.32]:
 				b.cyl(BRASS, 0.021, 0.04, KitMesh.xf(Vector3(s * 0.3, 2.33, z)), 0.006, 8)
 		b.rod("steel", Vector3(0, 2.45, -0.48), Vector3(0, 2.45, 0.48), 0.045, 8)
+
+
+static func _fasten(b: KitMesh.Builder) -> void:
+	# The catch folds over the right eave and down the face of the box.
+	b.box(BRASS, Vector3(0.085, 0.035, 0.17), KitMesh.xf(Vector3(0.23, 2.29, 0.405)), 0.006)
+	b.box(BRASS, Vector3(0.085, 0.16, 0.035), KitMesh.xf(Vector3(0.23, 2.21, 0.34)), 0.006)
+	b.cyl(IRON, 0.022, 0.032, KitMesh.xf(Vector3(0.23, 2.17, 0.35), Vector3(90, 0, 0)), 0.004, 8)
+	# A single pale feather caught under the ridge cap.
+	var quill := Vector3(0, 2.45, 0.45)
+	var along := Vector3(0.6, 0.8, 0)
+	var across := Vector3(-0.8, 0.6, 0)
+	b.rod(BRASS, quill, quill + along * 0.42, 0.014, 6)
+	for i: int in 7:
+		var start := quill + along * (0.08 + i * 0.041) + Vector3.BACK * ((i - 3) * 0.002)
+		var width := 0.09 - 0.007 * (i - 3) * (i - 3)
+		for side: float in [-1.0, 1.0]:
+			var rib := along * 0.093 + across * side * width
+			b.box(CREAM, Vector3(0.018, rib.length(), 0.037), KitMesh.look_y(start + rib * 0.5, rib), 0.004)
 
 
 static func _kite(root: Node3D, saved: Dictionary) -> void:

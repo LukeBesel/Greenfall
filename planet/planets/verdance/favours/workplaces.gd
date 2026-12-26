@@ -93,7 +93,7 @@ static func _wind(b: KitMesh.Builder, whistle: bool) -> void:
 			b.rod(RED, Vector3(0.57, 2.22, 0), Vector3(0.3, 2.22 + 0.15 * side, 0), 0.029)
 
 
-static func build(kind: String) -> Node3D:
+static func build(kind: String, watered: bool = false) -> Node3D:
 	var b := KitMesh.Builder.new(731)
 	var p := Vector3.UP * TOP
 	if kind in ["compass", "whistle"]:
@@ -149,9 +149,18 @@ static func build(kind: String) -> Node3D:
 			_tin(b, p + Vector3(-0.32, 0, 0), 0.195, GREEN if kind == "plants" else RED)
 			if kind == "plants":
 				_block(b, DARK, Vector3(0.53, 0.22, 0.43), p + Vector3(0.35, 0.11, 0))
+				if watered:
+					_block(b, "wood:#362719", Vector3(0.49, 0.025, 0.39), p + Vector3(0.35, 0.225, 0))
 				for i: int in 7:
 					var v := p + Vector3(0.35 + sin(i * 2.4) * 0.17, 0.18, cos(i * 2.4) * 0.13)
 					var tip := v + Vector3(0.03 * (i - 3), 0.24 + (i % 3) * 0.05, 0)
+					if watered:
+						tip.y += 0.13
+						var leaf := v.lerp(tip, 0.46)
+						for side: float in [-1.0, 1.0]:
+							var end := leaf + Vector3(side * 0.11, 0.07, side * sin(i * 2.4) * 0.07)
+							var pose := KitMesh.look_y(leaf.lerp(end, 0.5), end - leaf)
+							b.box("paint:#799649", Vector3(0.065, end.distance_to(leaf), 0.021), pose, 0.009)
 					b.rod(GREEN, v, tip, 0.011, 5)
 					_puck(b, PAPER if i % 2 else RED, 0.06, 0.047, tip)
 			else:
