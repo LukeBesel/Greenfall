@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 04:58 UTC
+26 December 2026 · 05:00 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -12,7 +12,7 @@
 | A1 · Base walk at Lumi’s height and ranked art issues | `team/astra-base-walk` | blocked | — | Mapped all 66 hubs to site indices. Anvil corrections received. | Waiting for a shell and live images to rank 40 places. | None |
 | A2 · ochre-bases-a | `team/astra-ochre-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
 | A7 · rime-bases-a | `team/astra-rime-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
-| G6 · wakes-ochre | `team/astra-wakes-ochre` · [91e726e37](https://github.com/LukeBesel/Greenfall/commit/91e726e37dc6699f983414d6330ab33f85760650) | UNFINISHED | [#453](https://github.com/LukeBesel/Greenfall/pull/453) | 7 IDs, 7 act scripts and 84 translations checked, including glyphs. Main agent read all lines. | Second helper reading next. Run shared suites, Python localization and in-game checks with 9d09f69cb. | None |
+| G6 · wakes-ochre | `team/astra-wakes-ochre` · [e5f27c78d](https://github.com/LukeBesel/Greenfall/commit/e5f27c78d5092e518ff4f0b29aa4794d32b95846) | CODE READY | [#453](https://github.com/LukeBesel/Greenfall/pull/453) | Independent full read and recheck. Matched all 7 acts, 14 source texts, 84 translations, landmark names and font coverage. | Run both wake suites, localization checks, audio and rendered clearances after 9d09f69cb. | None |
 | G7 · wakes-tidewell | `team/astra-wakes-tidewell` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
 | G8 · wakes-rime | `team/astra-wakes-rime` · [78ac6950b](https://github.com/LukeBesel/Greenfall/commit/78ac6950bb5894b4984d80ba1fbebdac12062e53) | UNFINISHED | [#454](https://github.com/LukeBesel/Greenfall/pull/454) | 15 bases, 19 act options, both ramp transforms and 180 translations checked against sources and fonts. | Second reader pending. Run shared suites, localization and in-game checks, especially Ice Road Halt. | None |
 | G9 · wakes-anvil | `team/astra-wakes-anvil` · [f134eff3a](https://github.com/LukeBesel/Greenfall/commit/f134eff3ac9403fa1accf4657bddbeb850dc63dd) | CODE READY | [#452](https://github.com/LukeBesel/Greenfall/pull/452) | Second helper read every line and fixes. Cross-checked 19 existing shows, 38 keys, 228 localized lines, place names and JP/SC glyphs. | Claude to run extractor, word check, test_wakes and both Anvil fun machine suites, plus gameplay. Generic wake walk skips Anvil. | Please integrate shared wake player 9d09f69cb once before G6–G9. |
