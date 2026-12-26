@@ -322,7 +322,8 @@ func _carried_n() -> int:
 
 
 ## What Patch._handle_interact would act on now: a prompt, a bale in hand, a bale in reach
-## or something of the world's (the bench, a shard, the seed tin). Not mid bale press.
+## or something of the world's (the bench, a shard, the seed tin). Not mid bale press, and not a line
+## that is only to read ("~ ").
 func _usable_now() -> bool:
 	var b: Node = body
 	if not is_instance_valid(b):
@@ -331,7 +332,7 @@ func _usable_now() -> bool:
 	if cubing != null and float(cubing) > 0.0:
 		return false
 	var pr: Variant = b.get("prompt")
-	if pr != null and str(pr) != "":
+	if pr != null and str(pr) != "" and not str(pr).begins_with("~ "):
 		return true
 	var n: int = _carried_n()
 	if n > 0:
@@ -340,7 +341,10 @@ func _usable_now() -> bool:
 			and (not b.has_method("carry_cap") or n < int(b.call("carry_cap"))):
 		return true
 	var w: Variant = b.get("world")
-	return w is Object and (w as Object).has_method("interact_prompt") and str((w as Object).call("interact_prompt", b)) != ""
+	if not (w is Object) or not (w as Object).has_method("interact_prompt"):
+		return false
+	var said := str((w as Object).call("interact_prompt", b))
+	return said != "" and not said.begins_with("~ ")
 
 
 func _sample_move() -> void:

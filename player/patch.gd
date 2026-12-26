@@ -421,13 +421,17 @@ func can_hop() -> bool:
 
 ## [v11jump] A press that is both "use" and "hop" (A on a controller): use wins when there is
 ## something to use: a prompt on screen, a bale in hand to put down, or anything _handle_interact
-## would act on this frame (a bale in reach), even before the prompt shows it.
+## would act on this frame (a bale in reach), even before the prompt shows it. A line that only tells
+## something ("~ ": what a robot is doing) is nothing to use, and a press that hopped uses nothing.
 func _use_takes_press() -> bool:
 	return input.interact_pressed() and has_use_target()
 
 
+var _hop_frame: int = -1  # the physics frame whose press became a hop
+
+
 func has_use_target() -> bool:
-	if prompt != "" or not carried.is_empty():
+	if (prompt != "" and not prompt.begins_with("~ ")) or not carried.is_empty():
 		return true
 	return nearest_loose_cube() != null and carried.size() < carry_cap()
 
@@ -865,6 +869,8 @@ func _move(delta: float) -> void:
 			sphere_motor.clear_jump()  # a menu or a film took the keys: no remembered press fires later
 		var jump: bool = input.has_method("jump_pressed") and bool(input.call("jump_pressed"))  # read every tick (a latched source forgets it here)
 		jump = jump and sphere_motor.can_jump and not _use_takes_press()
+		if jump:
+			_hop_frame = Engine.get_physics_frames()
 		sphere_motor.jump_hold = input.has_method("jump_held") and bool(input.call("jump_held"))
 		sphere_motor.glide_sink = GLIDE_SINK if YardGames.perk("glide") else 0.0
 		sphere_motor.wind = WindStorm.push(self, wish, speed, input.scoop_held())
@@ -1686,7 +1692,10 @@ func _at_build_spot() -> bool:
 	if ia.at_build(global_position, up()):
 		return true
 	var so := world.get("orbit") as SliceOrbit
-	return so != null and so.at_bench_spot() and ia.nearest(global_position).is_empty()
+	if so == null or not so.at_bench_spot():
+		return false
+	# A line to read leaves E to the bench (SliceOrbit.try_interact).
+	return ia.nearest(global_position).is_empty() or ia.prompt(global_position).begins_with("~ ")
 
 
 ## Input and Juno share one choice, including when a bale is under the bench.
@@ -1730,7 +1739,7 @@ func _handle_interact() -> void:
 		elif not carried.is_empty() and _carry_prompt().is_empty():
 			if not has_meta("aboard"):  # at a boat's wheel E is the boat's, also while it has no use for it
 				place_top_cube()
-		elif world and world.has_method("try_interact"):
+		elif world and world.has_method("try_interact") and _hop_frame != Engine.get_physics_frames():
 			world.try_interact(self)
 	elif input.drop_pressed() and not carried.is_empty():
 		place_top_cube()

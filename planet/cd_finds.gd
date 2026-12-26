@@ -525,7 +525,9 @@ func _show(id: String, hid: int, fresh: bool, at: Vector3 = Vector3.INF) -> void
 		Audio.play("detector", 1.25, -18.0)  # [v4calm] softer
 		if id.begins_with(FIRST_KEY):
 			return  # its card says it all in a moment
-		EventBus.toast.emit(tr("A scratched CD lay under the trash.") if scratched else tr("An old CD lay under the trash."), "hint" if Once.take("toast_cd_rubble") else "reward")  # [v4calm] the first only
+		var line := tr("A scratched CD lay under the trash.") if scratched else tr("An old CD lay under the trash.")
+		if not Subtitles.cut(line, "hint") and Once.take("toast_cd_rubble"):  # [v4calm] the first one the bar can show
+			EventBus.toast.emit(line, "hint")
 
 
 func _process(delta: float) -> void:

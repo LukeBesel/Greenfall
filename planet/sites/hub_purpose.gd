@@ -381,15 +381,16 @@ func _resolve_landmark(i: int, require_model: bool) -> Dictionary:
 	return {"pos": at, "top": at + pad.basis.y * 10.0, "up": pad.basis.y.normalized()}
 
 
+## "~ " is a line to read, with no key: without a prefix the HUD shows nothing (HUD._prompt_text).
 func landmark_prompt() -> String:
 	if site < 0 or HubPlan.woken(site):
 		return ""
 	var d: Dictionary = current_step(site)
 	if str(d.get("do", "")) == "wake" and needs_supply_upgrade(site):
-		return limit_text()
+		return "~ " + limit_text()
 	if str(d.get("do", "")) == "wake":
 		return tr("E   Wake the %s  (%s)") % [HubPlan.landmark_name(planet, site), Outposts.cost_text(HubPlan.wake_cost(planet))]
-	return tr("%s: asleep. %s") % [HubPlan.landmark_name(planet, site), step_text(site, d)]
+	return "~ " + tr("%s: asleep. %s") % [HubPlan.landmark_name(planet, site), step_text(site, d)]
 
 
 ## Why one more base can't be restored yet (the rocket's tier).
