@@ -2,7 +2,7 @@ Requested by Lucas
 
 # Two old things on each later planet want a lift (B19)
 
-State: not ready yet. The tests are asked for and have no result, and nobody has seen it in the drawn game. It needs a review.
+State: merged into `team/update-one` already; this is the review on top of it. Reviewed by a second helper, who read the whole diff. The tests of the review are asked for and have no result yet, and the review has not seen it in the drawn game.
 
 **What is new**
 Verdance has a garden gnome who wants a lift. Each later planet has two now. They are found objects, not people: no names, no faces, no voices. Each stands on a crate near one base with a cardboard sign that names the base it longs for. Lumi and Juno do the talking. E takes it along in Lumi's chest, and it gets off by itself in the yard of its base.
@@ -22,6 +22,12 @@ Verdance has a garden gnome who wants a lift. Each later planet has two now. The
 - The place is looked for once, when Lumi first comes near the base: dry ground he can walk to, off the lane, on a road's hex where there is one. It is kept in the save.
 - While one rides along it is only a number in the save (`GameState.flags.road_lifts`), so water and lava cannot take it.
 
+**What the review changed**
+- None of them waits on a race course any more. Lantern Lake on Rime, where the snow shovel waits, has two courses round it, and nothing kept the solid crate off them. A place an older save kept on a course is looked for again.
+- `tests/test_road_lifts_ground.gd` (new) looks for all eight places on the real ground of all four planets: survey, bases, roads, buildings between the bases, race courses. It prints where each one waits.
+- `test_road_lifts` has a case for a race course.
+- Six `.uid` files had numbers too large for Godot; they have new ones.
+
 **What changed** (files)
 - Not of this job, changed as little as possible: `scenes/slice_orbit.gd` (two lines: the later planets call the new script), `planet/sites/road_folk.gd` (the gnome's hop into the chest is a function of its own now), `planet/sites/road_folk_props.gd` (his cardboard sign too, and a helper for round bars).
 - New: `planet/sites/road_folk_lifts.gd`, `data/planets/{ochre,tidewell,rime,anvil}/road_folk.json`, `planet/planets/{ochre,tidewell,rime,anvil}/road_folk_props.gd`, `tests/test_road_lifts.gd`.
@@ -30,13 +36,14 @@ Verdance has a garden gnome who wants a lift. Each later planet has two now. The
 
 **How it was tested**
 - The newest `team/update-one` (bbb6f229f) is merged in, without a conflict.
-- Asked for, no result yet: `test_road_lifts` (new), `test_fun_walk` (Verdance's gnome), `test_planet_files`, `test_l10n`.
+- Run on 6f32fbec2, before the lead's repairs: 39 tests, 5 failed. `test_fun_walk` (Verdance's gnome) 13 of 13 and `test_l10n` 11 of 11 passed. `test_planet_files`: 4 of 9 failed, `road_folk.json` was not in the known list; the lead has added it. `test_road_lifts`: 1 of 6 failed, Ochre's boat found no road, because the roads there begin 146 m from the first base; the lead has moved it out to 170 m.
+- Asked for again on the newest state, no result yet: these four and `test_road_lifts_ground`.
 - `test_road_lifts` takes each of the eight along and home by script on a small test globe, with a save and a load on the way and at the end, and checks the lake case, the pay and the texts.
 
 **UNTESTED**
-- Nothing of this has run yet, neither the tests nor the game.
-- Only Ochre's test uses that planet's real roads. Where the others stand on the real Tidewell, Rime and Anvil has to be looked at.
-- That none stands under a base's own drift or dune: the check needs the real bases, so no test covers it.
+- The review's changes and its new tests have not run yet.
+- The anchor, the diving helmet and the fishing rod stand on open ground: near their bases there is no road within reach.
+- That none stands under a base's own drift or dune, or in one of its houses: the check needs the real bases, so no test covers it.
 - How the eight look, and whether the longest base names can still be read on the sign (the letters shrink to fit).
 - The translations were not read by a native speaker, and `tools/words/check.py` was not run (no Python on this laptop).
 - Until the words are merged, the texts show in English in the other languages.
