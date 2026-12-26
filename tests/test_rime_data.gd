@@ -626,7 +626,7 @@ func test_planet_lines_keep_their_first_line_and_add_to_it() -> void:
 	assert_true(str(arc["question"]).contains("head office"))
 	for k: String in mine:
 		if not k.begins_with("_"):
-			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light", "tracks", "juno"],
+			assert_true(k in ["gives", "from", "reason", "answers", "question", "half", "arrive", "leave", "steps", "hall", "lake_voice", "light", "tracks", "juno", "ways"],
 				k + " is a key systems/story_arc.gd, story/planet_steps.gd, systems/glim/glim_guide.gd or a chapter of planet/planets/rime/tales/ reads")
 
 

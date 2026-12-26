@@ -220,7 +220,7 @@ func _back_on_ochre(goal: String) -> World:
 	return w
 
 
-func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_parameters([["ochre_pct_55", "new_log"], ["ochre_pct_75", "deep_ground"], ["ochre_pct_85", "last_dust"]])) -> void:
+func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_parameters([["ochre_g_path", "new_log"], ["ochre_pct_75", "deep_ground"], ["ochre_pct_85", "last_dust"]])) -> void:
 	var now: int = Chapters.index_of(str(turn[1]), "ochre")
 	assert_gt(now, 0, "%s is a chapter" % turn[1])
 	if now < 1:
@@ -254,7 +254,7 @@ func test_the_new_log_is_told_on_the_way_to_a_clean_ochre(turn: Array = use_para
 ## A save from before the new log: the route without the steps that joined it later, and only the old
 ## chapters seen. The load tells nothing. What the save is past already stays untold, as with every chapter,
 ## and the next page comes in its turn.
-func test_a_save_from_before_the_new_log_keeps_its_place_quietly(at: Array = use_parameters([["ochre_pct_55", "whole_pit"], ["ochre_pct_75", "new_log"], ["ochre_pct_85", "deep_ground"]])) -> void:
+func test_a_save_from_before_the_new_log_keeps_its_place_quietly(at: Array = use_parameters([["ochre_g_path", "whole_pit"], ["ochre_pct_75", "new_log"], ["ochre_pct_85", "deep_ground"]])) -> void:
 	GameState.flags["chapters_seen"] = ["two_suns", "fallen_wheel", "own_depot", "water_under_glass", "wind_and_mirrors",
 		"load_42", "slag_and_glass", "lamp_line", "last_road", "last_order", "whole_pit"]
 	var w := _back_on_ochre(str(at[0]))
