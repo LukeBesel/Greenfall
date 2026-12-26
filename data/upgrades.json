@@ -44,7 +44,7 @@
       "unit": "",
       "base_cost": 35,
       "growth": 1.55,
-      "max_level": 25
+      "max_level": 25, "lumi_levels": [[16, 15], [21, 25]]
     },
     {
       "id": "scoop_width",
@@ -59,7 +59,7 @@
       "unit": " m",
       "base_cost": 55,
       "growth": 1.6,
-      "max_level": 20
+      "max_level": 20, "lumi_levels": [[11, 10], [16, 15]]
     },
     {
       "id": "tread_speed",
@@ -74,7 +74,7 @@
       "unit": " m/s",
       "base_cost": 60,
       "growth": 1.5,
-      "max_level": 20
+      "max_level": 20, "lumi_levels": [[11, 10], [16, 20]]
     },
     {
       "id": "boost_cell",
@@ -89,7 +89,7 @@
       "unit": " s",
       "base_cost": 75,
       "growth": 2.0,
-      "max_level": 6
+      "max_level": 6, "lumi_levels": [[4, 10], [5, 15], [6, 20]]
     },
     {
       "id": "carry_stack",
@@ -124,7 +124,7 @@
       "first_cost": 10,
       "base_cost": 150,
       "growth": 1.65,
-      "max_level": 30,
+      "max_level": 30, "lumi_levels": [[11, 20], [21, 30]],
       "requires": {
         "baler": 1
       }
@@ -142,7 +142,7 @@
       "unit": "/s",
       "base_cost": 45,
       "growth": 1.6,
-      "max_level": 15
+      "max_level": 15, "lumi_levels": [[9, 10], [13, 15]]
     },
     {
       "id": "auto_compactor",
@@ -194,7 +194,7 @@
       "base_cost": 1500,
       "first_cost": 750,
       "growth": 1.9,
-      "max_level": 6,
+      "max_level": 6, "lumi_levels": [[4, 20], [6, 25]],
       "requires": {
         "scoop_width": 3,
         "lift_strength": 2
@@ -275,7 +275,7 @@
       "unit": " m",
       "base_cost": 180,
       "growth": 1.75,
-      "max_level": 10,
+      "max_level": 10, "lumi_levels": [[6, 15], [9, 25]],
       "requires": {
         "scoop_speed": 1
       }

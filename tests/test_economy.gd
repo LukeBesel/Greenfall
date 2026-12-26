@@ -55,6 +55,7 @@ func test_bulk_prices_match_the_existing_single_level_quotes_for_lumi_and_the_fl
 	var previous := CradleMode.profile
 	CradleMode.profile = CradleMode.default_profile()
 	CradleMode.worlds().append({"index": 1, "planet": "ochre"})
+	GameState.flags["lumi"] = {"level": 30, "xp": 0, "total": 0}  # no tool level waits for Lumi (test_tool_levels.gd)
 	for id: String in Economy.upgrade_order:
 		var data: Dictionary = Economy.upgrade_defs[id]
 		var cap := Economy.upgrade_max(id)
