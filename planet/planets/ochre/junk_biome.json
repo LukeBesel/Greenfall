@@ -1,5 +1,5 @@
 {
-  "_doc": "[planet-ochre] Ochre's junk biome set (same shape as data/junk.json biomes; OchreEnv.prepare registers it as Economy.biome_sets[kind.junk_biome]). ochre_* models are procedural (planet/planets/ochre/props.gd).",
+  "_doc": "[planet-ochre] Ochre's junk biome set (same shape as data/junk.json biomes; OchreEnv.prepare registers it as Economy.biome_sets[kind.junk_biome]). ochre_* models are procedural (planet/planets/ochre/props.gd). field_model selects the globe pickup. field_lie sets its tip-over chance. The pit district retains the original IDs and poses.",
   "name": "Ochre Pit",
   "swap": 0.74,
   "shore_swap": 0.74,
@@ -17,7 +17,7 @@
     ],
     "paper": [
       {"id": "ochre_crate", "vol": 2.0, "w": 2.0, "lie": 0.1},
-      {"id": "ochre_crate_open", "vol": 1.8, "w": 1.2, "lie": 0.1},
+      {"id": "ochre_crate_open", "field_model": "ochre_ore_skip", "field_lie": 0.08, "vol": 1.8, "w": 1.2, "lie": 0.1},
       {"id": "ochre_ore_sack", "vol": 1.0, "w": 1.8, "lie": 0.3}
     ],
     "plastic": [

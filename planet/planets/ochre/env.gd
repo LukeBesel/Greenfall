@@ -63,7 +63,7 @@ static func shader_seconds(t: float) -> float:
 
 ## Before the district's field is generated: the procedural junk models and the junk biome set.
 static func prepare(k: Dictionary) -> void:
-	globe_junk()
+	_register_pit_meshes()
 	var biome: String = str(k.get("junk_biome", "ochre_pit"))
 	var set_path: String = DIR + "junk_biome.json"
 	var d: Variant = JSON.parse_string(FileAccess.get_file_as_string(set_path))
@@ -73,11 +73,22 @@ static func prepare(k: Dictionary) -> void:
 
 ## [planet-looks] Ochre's procedural junk models (ochre_*, OchreProps) as AssetLib models, so the
 ## globe's junk (PlanetLook.register_junk) and the flat field draw them. Main thread.
-static func globe_junk() -> void:
+static func _register_pit_meshes() -> void:
 	var meshes: Dictionary = OchreProps.junk_meshes()
 	for id: String in meshes:
 		AssetLib._meshes[id] = meshes[id]
 		AssetLib._aabbs[id] = (meshes[id] as Mesh).get_aabb()
+
+
+## Resolve the globe mix anew after visiting the flat district. Its original
+## mesh IDs stay intact, as do the volume and roll order of every slot.
+static func globe_junk() -> void:
+	_register_pit_meshes()
+	var source: Dictionary = Economy.read_json(DIR + "junk_biome.json")
+	if not source.is_empty():
+		var biome := str(PlanetEnvs.entry("ochre").get("junk_biome", "ochre_pit"))
+		Economy.biome_sets[biome] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				source, "res://assets/junk/field/ochre.glb")
 
 
 ## PlanetEnvs contract (planet/planets/planet_envs.gd): the dev hook's district, a wild hub that is
