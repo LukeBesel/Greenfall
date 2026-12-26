@@ -12,6 +12,7 @@ const Boots := preload("res://planet/planets/tidewell/marks/boot_props.gd")
 var place: Transform3D     # worked out in plan()
 var busy: bool = false     # its moment or its toy is on: the next press waits
 var _root: Node3D
+var _anchor: Node3D
 
 
 func stand_point() -> Variant:
@@ -99,7 +100,15 @@ func toy(words: String, run: Callable, at: Vector3 = Vector3.ZERO) -> Node3D:
 	# A callable reads the current binding, even if Lumi switched to mouse or pad here.
 	var prompt := func() -> String:
 		return "" if busy or not seen(id) else words % Settings.glyph("interact")
-	return use_at(place.translated_local(at), prompt, go)
+	_anchor = use_at(place.translated_local(at), prompt, go)
+	_anchor.visible = seen(id)
+	return _anchor
+
+
+## An empty prompt alone still takes the player's click away from nearby work.
+func tend(_lumi: Vector3) -> void:
+	if is_instance_valid(_anchor) and not _anchor.visible and seen(id):
+		_anchor.show()
 
 
 func used() -> int:

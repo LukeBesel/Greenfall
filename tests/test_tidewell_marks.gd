@@ -254,8 +254,9 @@ func test_every_mark_stands_plays_and_comes_back() -> void:
 			CleanMarks.st()["wait"] = [id]
 			m._stand(mark)
 			assert_true(mark.standing)
-			assert_eq(use.prompt(at.origin), "")
-			use.try_use(at.origin)
+			var anchor := mark.get("_anchor") as Node3D
+			assert_not_null(anchor)
+			assert_true(use.nearest(at.origin).get("node") != anchor, "a waiting mark cannot take a nearby action")
 			assert_false(CleanMarks.state_of(id).has("sent"))
 			assert_eq(int(CleanMarks.state_of(id).get("used", 0)), 0)
 		if id == "tw_boot_home":
@@ -271,6 +272,7 @@ func test_every_mark_stands_plays_and_comes_back() -> void:
 			_check_post(m)
 			_check_return(mark)
 		assert_true(mark.standing, id)
+		assert_eq(use.nearest(at.origin).get("node"), mark.get("_anchor"), "%s: its own prompt is active" % id)
 		assert_gt(mark.find_children("*", "MeshInstance3D", true, false).size(), 0, "%s: something to see" % id)
 		assert_true(use.prompt(at.origin).begins_with(Settings.glyph("interact") + "   "), "%s: something to do" % id)
 		assert_true(use.try_use(at.origin), id)
