@@ -208,6 +208,74 @@ func _glide() -> void:
 		await _seconds(0.5)
 
 
+# --- Gull Drop ----------------------------------------------------------------------------------------
+
+func _play_catch() -> void:
+	var slow: float = DevHooks.get_f("game-miss", 0.5)
+	while games.game != null:
+		var to := Vector3.INF
+		for f: Dictionary in games.game.get("_falls"):
+			if float(f["t"]) > slow:  # the oldest he has seen
+				to = (f["shade"] as Node3D).global_position
+				break
+		var way: Vector3 = (to - lumi.global_position).slide(lumi.up()) if to != Vector3.INF else Vector3.ZERO
+		if way.length() > 0.45:
+			cam.add_yaw((-cam.view_frame().z).slide(lumi.up()).signed_angle_to(way, lumi.up()) * 0.25)
+			Input.action_press("move_forward")
+		else:
+			Input.action_release("move_forward")
+		await get_tree().physics_frame
+	Input.action_release("move_forward")
+
+
+# --- Snowball Fight -----------------------------------------------------------------------------------
+
+func _play_snow() -> void:
+	var side: float = 1.0
+	while games.game != null:
+		var g: Node = games.game
+		# One is on its way: a step aside.
+		Input.action_release("move_left")
+		Input.action_release("move_right")
+		if not (g.get("_theirs") as Array).is_empty():
+			var off: float = (lumi.global_position - games.spot(g.get("line"), 0.0, 0.0)).dot((g.get("line") as Transform3D).basis.x)
+			side = -signf(off) if absf(off) > 2.2 else side
+			Input.action_press("move_right" if side > 0.0 else "move_left")
+		var goal := Vector3.INF
+		for b: Dictionary in g.get("_bots"):
+			if b["on"] and float(b["t"]) > 0.35:
+				goal = g.call("_middle", b)
+				break
+		if goal == Vector3.INF:
+			await get_tree().physics_frame
+			continue
+		var miss := Vector2(randfn(0.0, 1.0), randfn(0.0, 1.0)) * DevHooks.get_f("game-miss", 0.5)
+		goal += lumi.global_basis.x * miss.x + lumi.up() * miss.y * 0.5
+		Input.action_press("drop")
+		for k: int in 34:
+			if games.game == null:
+				break
+			var from: Vector3 = lumi.global_position + lumi.up() * 1.15
+			_look(goal, _rise_for(Thrown.along(from, goal), (goal - from).dot(lumi.up())), 0.18)
+			await get_tree().physics_frame
+		Input.action_release("drop")
+		await _seconds(0.35)
+	for a: String in ["move_left", "move_right", "drop"]:
+		Input.action_release(a)
+
+
+# --- Bale Tower ---------------------------------------------------------------------------------------
+
+func _play_tower() -> void:
+	while games.game != null:
+		var g: Node = games.game
+		if g.get("_hanging") != null and float(g.get("_end_t")) < 0.0:
+			var off: float = float(g.call("_hook_x")) - float(g.get("_top_x"))
+			if absf(off - randfn(0.0, 1.0) * DevHooks.get_f("game-miss", 0.3)) < 0.09:
+				await _tap("interact")
+		await get_tree().physics_frame
+
+
 ## Turns the view toward where the row's Scoopie will be; gives the seconds the piece flies.
 func _aim_at(g: Node, d: Dictionary, at_t: float, miss: Vector2, ease_in: bool) -> float:
 	var fly_s: float = 0.8

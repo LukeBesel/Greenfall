@@ -950,11 +950,13 @@ msgstr "Stups einen Käfer an: +1 Punkt. Eine Ente kostet 1."
 msgid "Beetles to come: %d"
 msgstr "Käfer, die noch kommen: %d"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:281
 msgid "Master: %d points"
 msgstr "Meister: %d Punkte"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:265
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:277
 msgid "To win: %d points"
 msgstr "Zum Gewinnen: %d Punkte"
 
@@ -962,13 +964,29 @@ msgstr "Zum Gewinnen: %d Punkte"
 msgid "All cans down! Unused throws: %d (+2 each)"
 msgstr "Alle Dosen runter! Würfe übrig: %d (je +2)"
 
-#: planet/games/free_throw.gd:147
+#: planet/games/catch.gd:41
+msgid "Glide to where the shadow is and catch it in your basket"
+msgstr "Schweb zum Schatten und fang es mit deinem Korb"
+
+#: planet/games/catch.gd:52
+msgid "Still to fall: %d"
+msgstr "Noch oben: %d"
+
+#: planet/games/free_throw.gd:187
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:149
+#: planet/games/free_throw.gd:189
 msgid "%.1f m, your longest!"
 msgstr "%.1f m, dein weitester Wurf!"
+
+#: planet/games/snow.gd:41
+msgid "Hold {drop}, look, let go. Step aside when one comes back!"
+msgstr "Halte {drop}, ziel, lass los. Weich aus, wenn einer zurückkommt!"
+
+#: planet/games/snow.gd:46
+msgid "Still to come: %d"
+msgstr "Kommen noch: %d"
 
 #: planet/games/throw_game.gd:35
 msgid "Hold {drop}, look at the target, then let go."
@@ -978,35 +996,47 @@ msgstr "Halte {drop}, schau aufs Ziel und lass los."
 msgid "Throws left: %d"
 msgstr "Würfe übrig: %d"
 
-#: planet/games/yard_games.gd:255
+#: planet/games/tower.gd:57
+msgid "Press {interact} to let the bale go"
+msgstr "Drück {interact}, um den Ballen fallen zu lassen"
+
+#: planet/games/tower.gd:73
+msgid "May still fall: %d"
+msgstr "Dürfen noch fallen: %d"
+
+#: planet/games/tower.gd:163
+msgid "The tower is done!"
+msgstr "Der Turm steht!"
+
+#: planet/games/yard_games.gd:267
 msgid "The Scoopies have set up a game: %s. Look for its board."
 msgstr "Die Scoopies haben ein Spiel aufgebaut: %s. Such die Tafel."
 
-#: planet/games/yard_games.gd:268
+#: planet/games/yard_games.gd:280
 msgid "Your best: %d points"
 msgstr "Dein Rekord: %d Punkte"
 
-#: planet/games/yard_games.gd:274
+#: planet/games/yard_games.gd:286
 msgid "Put the bale down to play"
 msgstr "Leg den Ballen ab, um zu spielen"
 
-#: planet/games/yard_games.gd:275
+#: planet/games/yard_games.gd:287
 msgid "%s   play %s"
 msgstr "%s   %s spielen"
 
-#: planet/games/yard_games.gd:321
+#: planet/games/yard_games.gd:333
 msgid "Game stopped"
 msgstr "Spiel beendet"
 
-#: planet/games/yard_games.gd:322 planet/races/races.gd:580
+#: planet/games/yard_games.gd:334 planet/races/races.gd:580
 msgid "Try again at the board."
 msgstr "An der Tafel kannst du es noch mal versuchen."
 
-#: planet/games/yard_games.gd:347
+#: planet/games/yard_games.gd:359
 msgid "Unlocked: %s"
 msgstr "Freigeschaltet: %s"
 
-#: planet/games/yard_games.gd:350
+#: planet/games/yard_games.gd:362
 msgid ""
 "With empty hands, hold {drop} to aim.\n"
 "Let go to throw."
@@ -1014,27 +1044,27 @@ msgstr ""
 "Mit freien Händen {drop} zum Zielen halten.\n"
 "Zum Werfen loslassen."
 
-#: planet/games/yard_games.gd:352
+#: planet/games/yard_games.gd:364
 msgid "Jump, then hold {jump} again in midair."
 msgstr "Spring und halte in der Luft noch mal {jump} gedrückt."
 
-#: planet/games/yard_games.gd:354
+#: planet/games/yard_games.gd:366
 msgid "Master score!"
 msgstr "Meisterleistung!"
 
-#: planet/games/yard_games.gd:356
+#: planet/games/yard_games.gd:368
 msgid "Well played!"
 msgstr "Gut gespielt!"
 
-#: planet/games/yard_games.gd:358
+#: planet/games/yard_games.gd:370
 msgid "The goal is %d points. Try again?"
 msgstr "Ziel: %d Punkte. Noch ein Versuch?"
 
-#: planet/games/yard_games.gd:359
+#: planet/games/yard_games.gd:371
 msgid "Your best score"
 msgstr "Dein bestes Ergebnis"
 
-#: planet/games/yard_games.gd:390 planet/races/races.gd:837
+#: planet/games/yard_games.gd:402 planet/races/races.gd:837
 msgid "You won: %s"
 msgstr "Gewonnen: %s"
 
@@ -35382,6 +35412,30 @@ msgstr "Käferfühler"
 msgid "Get the master score in Beetle Bop"
 msgstr "Erreiche die Meisterpunktzahl im Käferstups"
 
+#: data/style_parts.json:options.head[gull].name
+msgid "Gull on top"
+msgstr "Möwe obendrauf"
+
+#: data/style_parts.json:options.head[gull].unlock.text
+msgid "Get the master score in Gull Drop"
+msgstr "Erreiche die Meisterpunktzahl im Möwenregen"
+
+#: data/style_parts.json:options.head[earmuffs].name
+msgid "Earmuffs"
+msgstr "Ohrenschützer"
+
+#: data/style_parts.json:options.head[earmuffs].unlock.text
+msgid "Get the master score in Snowball Fight"
+msgstr "Erreiche die Meisterpunktzahl in der Schneeballschlacht"
+
+#: data/style_parts.json:options.head[bale].name
+msgid "Tiny bale"
+msgstr "Kleiner Ballen"
+
+#: data/style_parts.json:options.head[bale].unlock.text
+msgid "Get the master score in Bale Tower"
+msgstr "Erreiche die Meisterpunktzahl im Ballenturm"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Recycling"
@@ -37922,6 +37976,54 @@ msgstr "Zum Gleiten erneut „Springen“ halten"
 #: data/yard_games.json:games[bop].told
 msgid "Jump, then press {jump} again in the air and hold it to glide."
 msgstr "Drücke nach dem Sprung in der Luft noch einmal {jump} und halte es zum Gleiten gedrückt."
+
+#: data/yard_games.json:games[catch].name
+msgid "Gull Drop"
+msgstr "Möwenregen"
+
+#: data/yard_games.json:games[catch].how
+msgid "Catch what the gulls let fall"
+msgstr "Fang, was die Möwen fallen lassen"
+
+#: data/yard_games.json:games[catch].unlock
+msgid "Lucky hand: throws curve into the bin"
+msgstr "Glückshand: Würfe biegen in die Mülltonne ab"
+
+#: data/yard_games.json:games[catch].told
+msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
+msgstr "Freigeschaltet: eine Glückshand. Müll, den du nah an eine Mülltonne wirfst, biegt jetzt hinein."
+
+#: data/yard_games.json:games[snow].name
+msgid "Snowball Fight"
+msgstr "Schneeballschlacht"
+
+#: data/yard_games.json:games[snow].how
+msgid "Hit the Frost Plows, dodge theirs"
+msgstr "Triff die Frost Plows, weich aus"
+
+#: data/yard_games.json:games[snow].unlock
+msgid "Snowballs anywhere on Rime"
+msgstr "Schneebälle überall auf Rime"
+
+#: data/yard_games.json:games[snow].told
+msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
+msgstr "Freigeschaltet: Schneebälle. Halte auf Rime {drop} mit leerem Brustfach, um einen zu werfen."
+
+#: data/yard_games.json:games[tower].name
+msgid "Bale Tower"
+msgstr "Ballenturm"
+
+#: data/yard_games.json:games[tower].how
+msgid "Stack the bales, one on the other"
+msgstr "Staple die Ballen aufeinander"
+
+#: data/yard_games.json:games[tower].unlock
+msgid "Steady hands: carry one more bale"
+msgstr "Ruhige Hände: Trag einen Ballen mehr"
+
+#: data/yard_games.json:games[tower].told
+msgid "Unlocked: steady hands. You can carry one more bale, on every planet."
+msgstr "Freigeschaltet: ruhige Hände. Du kannst einen Ballen mehr tragen, auf jedem Planeten."
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."

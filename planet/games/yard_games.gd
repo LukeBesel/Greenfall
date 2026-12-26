@@ -159,6 +159,18 @@ func line_xf(def: Dictionary) -> Transform3D:
 	return Transform3D(SphereMath.basis_from_up_fwd(at, on.slide(at).normalized()), so.globe.terrain.ground(at))
 
 
+## Level ground a base keeps for its game, as discs (x, z, radius) in its own frame: snow drifts would hide it.
+static func flats(p_planet: String, base: String) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for d: Dictionary in all():
+		if d["planet"] != p_planet or str(HubPlan.entry(p_planet, int(d["site"])).get("id", "")) != base:
+			continue
+		var a: float = deg_to_rad(float(d["turn"]))
+		for ahead: float in range(-4, int(d["long_m"]) + 1, 4):
+			out.append(Vector3(float(d["at"][0]) + sin(a) * ahead, float(d["at"][1]) - cos(a) * ahead, float(d["wide_m"]) * 0.5))
+	return out
+
+
 ## A place on that ground: `side` metres to the right of the line's middle, `ahead` metres past it.
 func spot(line: Transform3D, side: float, ahead: float, high: float = 0.0) -> Vector3:
 	var up: Vector3 = (line.origin + line.basis.x * side - line.basis.z * ahead).normalized()

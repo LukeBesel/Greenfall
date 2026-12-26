@@ -117,6 +117,7 @@ static func plan(s: RimeHubSite) -> void:
 		var p: Vector3 = L(s, float(f[0]), float(f[1]))
 		s._flat.append(Vector3(p.x, p.z, float(f[2])))
 	s.layout_plain = false
+	s._flat.append_array(YardGames.flats("rime", str(s.hub.get("id", ""))))
 	for k: int in 2:  # the crate stacks _yard puts out: half of each stood in a drift
 		var c: Vector3 = L(s, 12.5 - k * 25.0, -10.5 + k * 3.0)
 		s._flat.append(Vector3(c.x, c.z, 1.8))

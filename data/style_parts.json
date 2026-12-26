@@ -328,6 +328,45 @@
         }
       },
       {
+        "id": "gull",
+        "name": "Gull on top",
+        "build": "hat_gull",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_catch_master",
+            "target": 1
+          },
+          "text": "Get the master score in Gull Drop"
+        }
+      },
+      {
+        "id": "earmuffs",
+        "name": "Earmuffs",
+        "build": "hat_earmuffs",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_snow_master",
+            "target": 1
+          },
+          "text": "Get the master score in Snowball Fight"
+        }
+      },
+      {
+        "id": "bale",
+        "name": "Tiny bale",
+        "build": "hat_bale",
+        "unlock": {
+          "cond": {
+            "type": "stat",
+            "key": "game_tower_master",
+            "target": 1
+          },
+          "text": "Get the master score in Bale Tower"
+        }
+      },
+      {
         "id": "halo",
         "name": "Halo",
         "parts": [

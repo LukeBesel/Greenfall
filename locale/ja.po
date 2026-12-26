@@ -950,11 +950,13 @@ msgstr "虫にぶつかると1点。アヒルは1点引かれるよ。"
 msgid "Beetles to come: %d"
 msgstr "これから出る虫：%d"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:281
 msgid "Master: %d points"
 msgstr "達人：%d点"
 
-#: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:265
+#: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
+#: planet/games/throw_game.gd:45 planet/games/tower.gd:73 planet/games/yard_games.gd:277
 msgid "To win: %d points"
 msgstr "勝つには：%d点"
 
@@ -962,13 +964,29 @@ msgstr "勝つには：%d点"
 msgid "All cans down! Unused throws: %d (+2 each)"
 msgstr "缶をぜんぶ落とした！ 残り%d投（1投につき＋2点）"
 
-#: planet/games/free_throw.gd:147
+#: planet/games/catch.gd:41
+msgid "Glide to where the shadow is and catch it in your basket"
+msgstr "かげの所へ動いて、かごで受けとめよう"
+
+#: planet/games/catch.gd:52
+msgid "Still to fall: %d"
+msgstr "のこり：%d"
+
+#: planet/games/free_throw.gd:187
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:149
+#: planet/games/free_throw.gd:189
 msgid "%.1f m, your longest!"
 msgstr "%.1f m、自己最長！"
+
+#: planet/games/snow.gd:41
+msgid "Hold {drop}, look, let go. Step aside when one comes back!"
+msgstr "{drop}を押したまま、ねらって、はなす。投げ返されたらよけよう！"
+
+#: planet/games/snow.gd:46
+msgid "Still to come: %d"
+msgstr "あと%d回"
 
 #: planet/games/throw_game.gd:35
 msgid "Hold {drop}, look at the target, then let go."
@@ -978,35 +996,47 @@ msgstr "{drop}を押したままねらいを定めて、離そう。"
 msgid "Throws left: %d"
 msgstr "残り%d投"
 
-#: planet/games/yard_games.gd:255
+#: planet/games/tower.gd:57
+msgid "Press {interact} to let the bale go"
+msgstr "{interact}でベールを落とす"
+
+#: planet/games/tower.gd:73
+msgid "May still fall: %d"
+msgstr "あと%d回落としてもOK"
+
+#: planet/games/tower.gd:163
+msgid "The tower is done!"
+msgstr "タワー完成！"
+
+#: planet/games/yard_games.gd:267
 msgid "The Scoopies have set up a game: %s. Look for its board."
 msgstr "Scoopieたちがゲームを作った：%s。看板をさがそう。"
 
-#: planet/games/yard_games.gd:268
+#: planet/games/yard_games.gd:280
 msgid "Your best: %d points"
 msgstr "自己ベスト：%d点"
 
-#: planet/games/yard_games.gd:274
+#: planet/games/yard_games.gd:286
 msgid "Put the bale down to play"
 msgstr "ベールを置くと遊べる"
 
-#: planet/games/yard_games.gd:275
+#: planet/games/yard_games.gd:287
 msgid "%s   play %s"
 msgstr "%s   %sで遊ぶ"
 
-#: planet/games/yard_games.gd:321
+#: planet/games/yard_games.gd:333
 msgid "Game stopped"
 msgstr "ゲーム終了"
 
-#: planet/games/yard_games.gd:322 planet/races/races.gd:580
+#: planet/games/yard_games.gd:334 planet/races/races.gd:580
 msgid "Try again at the board."
 msgstr "看板に戻るとまた遊べるよ。"
 
-#: planet/games/yard_games.gd:347
+#: planet/games/yard_games.gd:359
 msgid "Unlocked: %s"
 msgstr "解放：%s"
 
-#: planet/games/yard_games.gd:350
+#: planet/games/yard_games.gd:362
 msgid ""
 "With empty hands, hold {drop} to aim.\n"
 "Let go to throw."
@@ -1014,27 +1044,27 @@ msgstr ""
 "手が空いたら{drop}を長押しでねらおう。\n"
 "離すと投げるよ。"
 
-#: planet/games/yard_games.gd:352
+#: planet/games/yard_games.gd:364
 msgid "Jump, then hold {jump} again in midair."
 msgstr "ジャンプして、空中でもう一度{jump}を長押ししよう。"
 
-#: planet/games/yard_games.gd:354
+#: planet/games/yard_games.gd:366
 msgid "Master score!"
 msgstr "達人の点数！"
 
-#: planet/games/yard_games.gd:356
+#: planet/games/yard_games.gd:368
 msgid "Well played!"
 msgstr "お見事！"
 
-#: planet/games/yard_games.gd:358
+#: planet/games/yard_games.gd:370
 msgid "The goal is %d points. Try again?"
 msgstr "目標は%d点。もう一回？"
 
-#: planet/games/yard_games.gd:359
+#: planet/games/yard_games.gd:371
 msgid "Your best score"
 msgstr "自己ベスト"
 
-#: planet/games/yard_games.gd:390 planet/races/races.gd:837
+#: planet/games/yard_games.gd:402 planet/races/races.gd:837
 msgid "You won: %s"
 msgstr "獲得：%s"
 
@@ -35348,6 +35378,30 @@ msgstr "虫の触角"
 msgid "Get the master score in Beetle Bop"
 msgstr "虫たたきで達人の点数をとる"
 
+#: data/style_parts.json:options.head[gull].name
+msgid "Gull on top"
+msgstr "頭の上のカモメ"
+
+#: data/style_parts.json:options.head[gull].unlock.text
+msgid "Get the master score in Gull Drop"
+msgstr "カモメの落とし物で達人の点数をとる"
+
+#: data/style_parts.json:options.head[earmuffs].name
+msgid "Earmuffs"
+msgstr "耳当て"
+
+#: data/style_parts.json:options.head[earmuffs].unlock.text
+msgid "Get the master score in Snowball Fight"
+msgstr "雪合戦で達人の点数をとる"
+
+#: data/style_parts.json:options.head[bale].name
+msgid "Tiny bale"
+msgstr "ミニベール"
+
+#: data/style_parts.json:options.head[bale].unlock.text
+msgid "Get the master score in Bale Tower"
+msgstr "ベールタワーで達人の点数をとる"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "リサイクル"
@@ -37888,6 +37942,54 @@ msgstr "再びジャンプ長押しで滑空"
 #: data/yard_games.json:games[bop].told
 msgid "Jump, then press {jump} again in the air and hold it to glide."
 msgstr "ジャンプして、空中でもう一度{jump}を押し続けると滑空できるよ。"
+
+#: data/yard_games.json:games[catch].name
+msgid "Gull Drop"
+msgstr "カモメの落とし物"
+
+#: data/yard_games.json:games[catch].how
+msgid "Catch what the gulls let fall"
+msgstr "カモメが落とす物を受けとめよう"
+
+#: data/yard_games.json:games[catch].unlock
+msgid "Lucky hand: throws curve into the bin"
+msgstr "幸運の手：投げた物がゴミ箱へ曲がる"
+
+#: data/yard_games.json:games[catch].told
+msgid "Unlocked: a lucky hand. Trash you throw near a bin now curves in."
+msgstr "解放：幸運の手。ゴミ箱の近くへ投げたごみが、曲がって入るようになった。"
+
+#: data/yard_games.json:games[snow].name
+msgid "Snowball Fight"
+msgstr "雪合戦"
+
+#: data/yard_games.json:games[snow].how
+msgid "Hit the Frost Plows, dodge theirs"
+msgstr "Frost Plowに当てて、よけよう"
+
+#: data/yard_games.json:games[snow].unlock
+msgid "Snowballs anywhere on Rime"
+msgstr "Rimeのどこでも雪玉"
+
+#: data/yard_games.json:games[snow].told
+msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
+msgstr "解放：雪玉。Rimeで、収納が空のときに{drop}を押しつづけると投げられる。"
+
+#: data/yard_games.json:games[tower].name
+msgid "Bale Tower"
+msgstr "ベールタワー"
+
+#: data/yard_games.json:games[tower].how
+msgid "Stack the bales, one on the other"
+msgstr "ベールをつみ上げよう"
+
+#: data/yard_games.json:games[tower].unlock
+msgid "Steady hands: carry one more bale"
+msgstr "しっかりした手：もう1個はこべる"
+
+#: data/yard_games.json:games[tower].told
+msgid "Unlocked: steady hands. You can carry one more bale, on every planet."
+msgstr "解放：しっかりした手。どの惑星でも、もう1個多くはこべる。"
 
 #: data/planets/anvil/base_lines.json:1.bin
 msgid "They rolled their steel up like cinnamon buns. Trash bin first."

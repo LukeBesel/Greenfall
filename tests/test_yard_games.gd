@@ -110,3 +110,11 @@ func test_no_game_is_on_in_a_world_without_games() -> void:
 	assert_false(YardGames.running(world))
 	assert_false(YardGames.on_screen(world))
 	assert_false(Races.running(world))
+
+
+func test_a_base_on_rime_keeps_level_ground_for_its_game() -> void:
+	var d: Dictionary = YardGames.all().filter(func(g: Dictionary) -> bool: return g["id"] == "snow")[0]
+	var flats: Array[Vector3] = YardGames.flats("rime", str(HubPlan.entry("rime", int(d["site"]))["id"]))
+	assert_gt(flats.size(), 2)
+	assert_lt(Vector2(flats[1].x - d["at"][0], flats[1].y - d["at"][1]).length(), 0.01, "round its line")
+	assert_eq(YardGames.flats("rime", "drill_camp").size(), 0, "and only there")

@@ -515,7 +515,7 @@ func _show_chest(cap: float) -> void:
 
 
 func carry_cap() -> int:
-	return int(round(stat("carry_stack")))
+	return int(round(stat("carry_stack"))) + int(YardGames.perk("carry"))  # the yard game Bale Tower
 
 
 var _boost_k: float = 0.0

@@ -8,6 +8,9 @@ score earns a hat. One round can earn both. Losing costs nothing, and the board 
 | Trash Toss | Landing Yard, Verdance 0 | 8 points unlock throwing trash from the chest | 24 points earn the Bucket |
 | Can Alley | Crane Court, Verdance 1 | 8 points make chest throws faster once Trash Toss is won | 20 points earn the Propeller cap |
 | Beetle Bop | Bench Cut, Ochre 3 | 10 points unlock gliding | 25 points earn Beetle feelers |
+| Gull Drop | Tidewell, base 3 | 10 points make throws near a bin curve in | 32 points earn a gull for his head |
+| Snowball Fight | Rime, base 11 | 8 points unlock snowballs anywhere on Rime with an empty chest | 26 points earn earmuffs |
+| Bale Tower | Anvil, base 10 | 7 points: one more bale to carry | 26 points earn a tiny bale to wear |
 
 ## Starting, scoring and leaving
 

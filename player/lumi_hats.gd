@@ -31,6 +31,9 @@ static func build(kind: String) -> Node3D:
 		"hat_bucket": _bucket(b)
 		"hat_propeller": _propeller(b)
 		"hat_feelers": _feelers(b)
+		"hat_gull": _gull(b)
+		"hat_earmuffs": _earmuffs(b)
+		"hat_bale": _bale(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -166,3 +169,51 @@ static func _feelers(b: KitMesh.Builder) -> void:
 			stalk.append(Vector3(s * (0.075 + 0.1 * t * t), 0.005 + 0.2 * t, -0.07 * t * t))
 		b.tube("steel", stalk, 0.008, 6)
 		b.cyl(YELLOW, 0.032, 0.056, KitMesh.xf(Vector3(s * 0.177, 0.187, -0.072)), 0.026, 14)
+
+
+## A small gull that has made itself at home on his head, looking ahead.
+static func _gull(b: KitMesh.Builder) -> void:
+	var white: String = "pad:#f1ede2"
+	_blob(b, white, Vector3(0, 0.098, 0.0), Vector3(0.076, 0.072, 0.125), Vector3(10, 0, 0))
+	_blob(b, white, Vector3(0, 0.158, -0.078), Vector3(0.044, 0.07, 0.044), Vector3(-14, 0, 0))
+	_blob(b, white, Vector3(0, 0.212, -0.1), Vector3(0.05, 0.048, 0.054))
+	_blob(b, YELLOW, Vector3(0, 0.205, -0.158), Vector3(0.013, 0.013, 0.034), Vector3(-8, 0, 0))
+	_blob(b, "pad:#17130f", Vector3(0, 0.112, 0.15), Vector3(0.03, 0.012, 0.05), Vector3(8, 0, 0))  # the tip of its tail
+	for s: float in [-1.0, 1.0]:
+		_blob(b, "pad:#8e9aa3", Vector3(s * 0.062, 0.112, 0.03), Vector3(0.022, 0.05, 0.115), Vector3(8, s * 5.0, s * -10.0))
+		_blob(b, "pad:#17130f", Vector3(s * 0.043, 0.222, -0.122), Vector3(0.008, 0.009, 0.009))
+		b.rod(YELLOW, Vector3(s * 0.028, 0.05, 0.0), Vector3(s * 0.034, -0.01, -0.004), 0.007, 6)
+
+
+## An egg shape, `r` its half sizes.
+static func _blob(b: KitMesh.Builder, key: String, at: Vector3, r: Vector3, turn: Vector3 = Vector3.ZERO) -> void:
+	var p: Array = []
+	for i: int in 11:
+		var a: float = PI * i / 10.0
+		p.append(Vector2(sin(a), -cos(a)))
+	var t: Transform3D = KitMesh.xf(at, turn)
+	_turned(b, key, p, Transform3D(t.basis * Basis.from_scale(r), t.origin), 20)
+
+
+## Two warm muffs on a band.
+static func _earmuffs(b: KitMesh.Builder) -> void:
+	var band := PackedVector3Array()
+	for i: int in 21:
+		var a: float = PI * i / 20.0
+		band.append(Vector3(cos(a) * 0.212, -0.1 + sin(a) * 0.125, 0.0))
+	b.tube(RED, band, 0.016, 8)
+	for s: float in [-1.0, 1.0]:
+		var side := KitMesh.xf(Vector3(s * 0.212, -0.115, 0.0), Vector3(0, 0, -90.0 * s))
+		_blob(b, "pad:#f1ede2", side.origin, Vector3(0.04, 0.076, 0.076))
+
+
+## A pressed bale, small enough to balance on his head.
+static func _bale(b: KitMesh.Builder) -> void:
+	var tilt := KitMesh.xf(Vector3(0, 0.1, 0), Vector3(0, 14, 3))
+	b.box(TIN, Vector3(0.24, 0.19, 0.24), tilt, 0.022)
+	for i: int in 9:
+		var a: float = i * 2.4
+		b.box([RED, YELLOW, KNIT, "pad:#2f8f9d"][i % 4], Vector3(0.07, 0.05, 0.246), tilt * KitMesh.xf(Vector3(sin(a) * 0.075, cos(a * 1.7) * 0.058, 0)), 0.006)
+		b.box([KNIT, "pad:#8a5a9e", YELLOW, RED][i % 4], Vector3(0.246, 0.05, 0.07), tilt * KitMesh.xf(Vector3(0, cos(a * 1.3) * 0.058, sin(a) * 0.075)), 0.006)
+	for x: float in [-0.065, 0.065]:
+		b.box("pad:#17130f", Vector3(0.018, 0.197, 0.25), tilt * KitMesh.xf(Vector3(x, 0, 0)), 0.004)

@@ -24,6 +24,9 @@
     "res://planet/planets/rime/rime_settled.gdshader",
     "res://planet/planets/rime/rime_trails.gdshader"
   ],
+  "later_shaders": [
+    {"normal_enabled":true,"uv1_triplanar":true,"vertex_color_use_as_albedo":true}
+  ],
   "film_shaders": [
     "res://planet/planets/rime/rime_finish_ground.gdshader",
     "res://planet/planets/rime/rime_finish_ice.gdshader",

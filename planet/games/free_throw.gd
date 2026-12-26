@@ -7,6 +7,7 @@ extends Node3D
 
 const Thrown := preload("res://planet/games/thrown.gd")
 const Arm := preload("res://planet/games/throw_arm.gd")
+const Snow := preload("res://planet/games/snow_props.gd")
 const STRONG: float = 1.2        # of the speed: 1.44 times as far
 const AGAIN_S: float = 0.4
 const LIE_S: float = 0.7         # so long it lies there before it comes back
@@ -15,6 +16,8 @@ const MOUTH_M: float = 1.15      # the bin takes what comes down this near the m
 const BIGGEST_VOL: float = 1.6
 const TELL_FAR_M: float = 15.0   # a throw shorter than this gets no number
 const TELL_BIN_M: float = 6.0
+const CURVE_M: float = 4.5       # Gull Drop: a piece that would come down this near a bin bends into it
+const CURVE: float = 5.0
 
 var games: YardGames
 var lumi: Patch
@@ -34,14 +37,20 @@ func setup(p_lumi: Patch, cam: SphereCam) -> void:
 
 
 func open() -> bool:
-	return YardGames.perk("throw") or DevHooks.has("throw-open")
+	return YardGames.perk("throw") or snow() or DevHooks.has("throw-open")
+
+
+## Snowball Fight: on Rime an empty chest is no reason not to throw. A snowball is worth nothing, bursts where it
+## lands and is not a throw for the records, which are for trash.
+func snow() -> bool:
+	return games.planet == "rime" and lumi.compartment.is_empty() and YardGames.perk("snow")
 
 
 ## Whether he may begin to aim now.
 func may() -> bool:
 	return open() and _again <= 0.0 and games.game == null and _carried == 0 and lumi.carried.is_empty() \
 		and lumi.input is PlayerInput and lumi.input.enabled and lumi.can_process() and not lumi.cine_hold \
-		and lumi._cubing <= 0.0 and not lumi.has_meta("aboard") and not lumi.compartment.is_empty() \
+		and lumi._cubing <= 0.0 and not lumi.has_meta("aboard") and (not lumi.compartment.is_empty() or snow()) \
 		and (games.so.cam as SphereCam).view == "follow" and not Races.running(games.world)
 
 
@@ -86,6 +95,8 @@ static func power() -> float:
 
 ## A piece of what he has in his chest: any kind, one he could hold.
 func _pick() -> Thrown:
+	if snow():
+		return Snow.ball(self, games.so.globe.terrain.ground)
 	var kinds: Array = lumi.compartment.contents.keys().filter(func(t: String) -> bool: return float(lumi.compartment.contents[t]) > 0.05)
 	if kinds.is_empty():
 		return null
@@ -122,8 +133,10 @@ func _fly(p: Thrown, delta: float) -> void:
 		_come_home(p, delta)
 		return
 	var a: Vector3 = p.global_position
+	if YardGames.perk("curve"):
+		_bend(p, delta)
 	var knocked: bool = p.step(delta)
-	var bin: Depot = _bin_at(a, p.global_position)
+	var bin: Depot = _bin_at(a, p.global_position) if not p.has_meta("snow") else null
 	if bin != null:
 		_into(bin, p)
 		return
@@ -133,11 +146,38 @@ func _fly(p: Thrown, delta: float) -> void:
 		if bot is CollisionObject3D and (bot as CollisionObject3D).collision_layer & PhysLayers.ROBOT:
 			for v: Node in bot.find_children("*", "RobotVisual", true, false):
 				(v as RobotVisual).nod(1.2)
+	if p.has_meta("snow"):
+		if knocked or p.still:
+			_air.erase(p)
+			Snow.burst(p)
+		return
 	if p.landed_at != Vector3.INF and not p.has_meta("told"):
 		p.set_meta("told", true)
 		_measure("far", Thrown.along(p.thrown_at, p.landed_at), p.landed_at)
 	if p.still:
 		p.set_meta("home", -LIE_S)
+
+
+## The lucky hand: on its way down a piece that has met nothing yet is drawn to a bin's mouth close by.
+func _bend(p: Thrown, delta: float) -> void:
+	var up: Vector3 = p.global_position.normalized()
+	if p.landed_at != Vector3.INF or p.vel.dot(up) > 0.0:
+		return
+	for n: Node in get_tree().get_nodes_in_group("depot"):
+		var d := n as Depot
+		if d == null or d.bare or not d.standing or not d.is_visible_in_tree():
+			continue
+		var way: Vector3 = d.mouth_world() - p.global_position
+		var high: float = -way.dot(up)
+		if high <= 0.1 or way.length() > 12.0:
+			continue
+		var fall: float = -p.vel.dot(up)
+		var t: float = (sqrt(fall * fall + 2.0 * Thrown.GRAVITY * high) - fall) / Thrown.GRAVITY  # until it is as low as the mouth
+		var side: Vector3 = way.slide(up)
+		if (side - p.vel.slide(up) * t).length() < CURVE_M:
+			var want: Vector3 = side / maxf(t, 0.05)
+			p.vel += (want - p.vel.slide(up)) * (1.0 - exp(-CURVE * delta / maxf(t, 0.12)))
+			return
 
 
 func _measure(kind: String, metres: float, at: Vector3) -> void:
