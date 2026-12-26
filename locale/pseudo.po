@@ -10088,7 +10088,7 @@ msgstr "[Fôûñð %s ƒôŕ Ĵûñô. Ţŕý îţ ôñ àţ ţĥé Ļôçķéŕ
 msgid "E   Take a ride"
 msgstr "E   [Ţàķé à ŕîðé ~]"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "[{interact}  ţô ţĥé éñð ~~~~~]"
 

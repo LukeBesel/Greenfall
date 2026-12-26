@@ -10065,7 +10065,7 @@ msgstr "给 Juno 找到了“%s”。去储物柜试戴吧。"
 msgid "E   Take a ride"
 msgstr "E   玩一趟"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  直接到终点"
 

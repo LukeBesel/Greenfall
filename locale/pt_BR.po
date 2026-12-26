@@ -10091,7 +10091,7 @@ msgstr "Você encontrou %s para o Juno. Experimente no Armário."
 msgid "E   Take a ride"
 msgstr "E   Dar uma volta"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  ir para o fim"
 

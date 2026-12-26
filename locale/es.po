@@ -10091,7 +10091,7 @@ msgstr "Has encontrado %s para Juno. Pruébaselo en la Taquilla."
 msgid "E   Take a ride"
 msgstr "E   Dar una vuelta"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  ir al final"
 

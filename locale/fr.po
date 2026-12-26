@@ -10091,7 +10091,7 @@ msgstr "Tu as trouvé « %s » pour Juno. Fais-le-lui essayer au Casier."
 msgid "E   Take a ride"
 msgstr "E   Faire un tour"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  aller à la fin"
 

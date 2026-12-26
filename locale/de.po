@@ -10091,7 +10091,7 @@ msgstr "%s für Juno gefunden. Probier es am Spind an."
 msgid "E   Take a ride"
 msgstr "E   Eine Fahrt machen"
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr "{interact}  zum Ende"
 

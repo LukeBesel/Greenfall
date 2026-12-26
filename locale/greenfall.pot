@@ -9683,7 +9683,7 @@ msgstr ""
 msgid "E   Take a ride"
 msgstr ""
 
-#: systems/late/late_ride.gd:820
+#: systems/late/late_ride.gd:822
 msgid "{interact}  to the end"
 msgstr ""
 
