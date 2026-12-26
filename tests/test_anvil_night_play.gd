@@ -111,6 +111,7 @@ func _open(part: String = "") -> void:
 	_world.interactables = Interactables.new()
 	_world.add_child(_world.interactables)
 	_world.orbit = autofree(SliceOrbit.new())
+	_world.orbit.w = _world  # scenes/slice.gd does that: the last film takes the controls through it
 	var terrain: SphereTerrain = _ground["terrain"]
 	var ball := SphereSurface.new(terrain.R)
 	var cam := SphereCam.new()
