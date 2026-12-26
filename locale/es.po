@@ -7798,7 +7798,7 @@ msgstr "REPLETA  %s"
 msgid "PURE  %s"
 msgstr "PURA  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:508
+#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
 msgid "STREAK"
 msgstr "RACHA"
 
@@ -13802,27 +13802,27 @@ msgstr "Canciones reunidas"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "El {pct}% de {planet} está limpio. Tus robots siguen trabajando."
 
-#: ui/event_hud.gd:449
+#: ui/event_hud.gd:460
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "ENCARGO LISTO  ·  cóbralo en el banco de trabajo"
 
-#: ui/event_hud.gd:449
+#: ui/event_hud.gd:460
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d ENCARGOS LISTOS  ·  cóbralos en el banco de trabajo"
 
-#: ui/event_hud.gd:468
+#: ui/event_hud.gd:480
 msgid "Rain  ·  %s× growth"
 msgstr "Lluvia  ·  crecimiento %s×"
 
-#: ui/event_hud.gd:468
+#: ui/event_hud.gd:480
 msgid "Every plant is drinking"
 msgstr "Todas las plantas están bebiendo"
 
-#: ui/event_hud.gd:508
+#: ui/event_hud.gd:520
 msgid "BALE"
 msgstr "PACA"
 
-#: ui/event_hud.gd:508
+#: ui/event_hud.gd:520
 msgid "NEXT"
 msgstr "SIG."
 

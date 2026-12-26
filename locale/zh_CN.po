@@ -7796,7 +7796,7 @@ msgstr "塞爆了  %s"
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:508
+#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
 msgid "STREAK"
 msgstr "连击"
 
@@ -13772,27 +13772,27 @@ msgstr "收集的歌曲"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} 已清理 {pct}%。你的机器人会继续工作。"
 
-#: ui/event_hud.gd:449
+#: ui/event_hud.gd:460
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托完成  ·  到工作台领取奖励"
 
-#: ui/event_hud.gd:449
+#: ui/event_hud.gd:460
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托完成  ·  到工作台领取奖励"
 
-#: ui/event_hud.gd:468
+#: ui/event_hud.gd:480
 msgid "Rain  ·  %s× growth"
 msgstr "降雨  ·  生长速度×%s"
 
-#: ui/event_hud.gd:468
+#: ui/event_hud.gd:480
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: ui/event_hud.gd:508
+#: ui/event_hud.gd:520
 msgid "BALE"
 msgstr "捆包"
 
-#: ui/event_hud.gd:508
+#: ui/event_hud.gd:520
 msgid "NEXT"
 msgstr "下捆"
 

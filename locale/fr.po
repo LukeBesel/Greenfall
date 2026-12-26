@@ -7798,7 +7798,7 @@ msgstr "TROP PLEINE  %s"
 msgid "PURE  %s"
 msgstr "PURE  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:508
+#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
 msgid "STREAK"
 msgstr "SÉRIE"
 
@@ -13802,27 +13802,27 @@ msgstr "Chansons trouvées"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} est propre à {pct} %. Tes robots continuent."
 
-#: ui/event_hud.gd:449
+#: ui/event_hud.gd:460
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "DEMANDE PRÊTE  ·  récupère-la à l'établi"
 
-#: ui/event_hud.gd:449
+#: ui/event_hud.gd:460
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d DEMANDES PRÊTES  ·  récupère-les à l'établi"
 
-#: ui/event_hud.gd:468
+#: ui/event_hud.gd:480
 msgid "Rain  ·  %s× growth"
 msgstr "Pluie  ·  pousse ×%s"
 
-#: ui/event_hud.gd:468
+#: ui/event_hud.gd:480
 msgid "Every plant is drinking"
 msgstr "Toutes les plantes boivent"
 
-#: ui/event_hud.gd:508
+#: ui/event_hud.gd:520
 msgid "BALE"
 msgstr "BALLE"
 
-#: ui/event_hud.gd:508
+#: ui/event_hud.gd:520
 msgid "NEXT"
 msgstr "SUIVANT"
 

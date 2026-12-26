@@ -24,8 +24,8 @@ var events: WorldEvents
 var _root: Control
 const SHOWER_NOTICE_S := 8.0
 var _shower_elapsed := 0.0
-## A visitor or a robot with the hiccups waits for minutes. What to do shows this long, then the card is one
-## line (name and time) until Lumi is near or little time is left. The marker in the world stays.
+## A visitor or a robot with the hiccups waits for minutes. After this long, only the name and time
+## stay on the card until Lumi is near or little time is left. The marker in the world stays.
 const TASK_NOTICE_S := 14.0
 const TASK_NEAR_M := 14.0
 const TASK_LAST_S := 20.0
@@ -156,11 +156,13 @@ func _build_banner() -> void:
 	top.add_child(_b_icon)
 	_b_title = UITheme.label("", HudReadable.PX_CAPTION, UITheme.CREAM)
 	_b_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_b_title.clip_text = true
-	_b_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_b_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	top.add_child(_b_title)
 	_b_time = UITheme.label("", HudReadable.PX_CAPTION, UITheme.MUTED)
+	_b_time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	top.add_child(_b_time)
+	_b_time.theme_changed.connect(_reserve_clock)
+	_reserve_clock()
 	_b_hint = UITheme.label("", HudReadable.PX_BODY, UITheme.CREAM)
 	_b_hint.custom_minimum_size = Vector2(BANNER_W - 28.0, 0)
 	_b_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -181,6 +183,14 @@ func _build_banner() -> void:
 	_nudge.add_theme_stylebox_override("normal", Inst.panel(8))  # bare gold text was lost over the street
 	_nudge.modulate.a = 0.0
 	vb.add_child(_nudge)
+
+
+## Leave room for the warning before it appears. The HUD uses tabular digits,
+## so this covers every second, including the change from 0:20 to ! 0:20.
+func _reserve_clock() -> void:
+	var face := _b_time.get_theme_font("font")
+	var px := _b_time.get_theme_font_size("font_size")
+	_b_time.custom_minimum_size.x = ceilf(face.get_string_size("! 0:20", HORIZONTAL_ALIGNMENT_LEFT, -1, px).x)
 
 
 ## Reserve the compass before placing transient cards. Using the previous
@@ -395,6 +405,7 @@ func explain_end(a: Dictionary, reason: String) -> void:
 	_b_icon.queue_redraw()
 	_b_title.text = str(a.get("name", "")).to_upper()
 	_b_time.text = ""
+	_b_time.hide()
 	_b_prog.text = ""
 	_b_prog.hide()
 	_b_hint.text = reason
@@ -455,6 +466,7 @@ func _update_banner(delta: float) -> void:
 	_b_col = a.get("color", UITheme.GOLD)
 	if _shown_id != str(a["id"]):
 		_shown_id = str(a["id"])
+		_b_time.show()
 		_banner.visible = true
 		_banner.modulate.a = 0.0
 		if _banner_fade and _banner_fade.is_valid():
