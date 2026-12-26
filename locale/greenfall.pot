@@ -29881,11 +29881,11 @@ msgstr ""
 msgid "Wake the Far Crane so the furthest shallows get a crew."
 msgstr ""
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply a fourth base."
 msgstr ""
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench to supply every base."
 msgstr ""
 
@@ -30219,12 +30219,20 @@ msgstr ""
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
 msgstr ""
 
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr ""
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_4.why
 msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_5.why
 msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_6.why

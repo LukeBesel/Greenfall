@@ -30621,11 +30621,11 @@ msgstr "唤醒栈桥烟囱，就不会再有东西从栈桥冲进海湾。"
 msgid "Wake the Far Crane so the furthest shallows get a crew."
 msgstr "唤醒远海起重机，让最远的浅滩也有一支队伍。"
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply a fourth base."
 msgstr "在工作台装上 Mk II Glide，就能给第四座基地补给了。"
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench to supply every base."
 msgstr "在工作台装上 Mk III Halo，就能给所有基地补给了。"
 
@@ -30959,6 +30959,10 @@ msgstr "备用零件堆到了天花板，地板下面是温水。唤醒这座基
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
 msgstr "Lumi，那些雪橇上的冰我们可以拿来花。在这里留一支队伍，还能切出更多。"
 
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr "Lumi，这枚火箭只能补给三座基地。灯笼湖会是第四座。"
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_4.why
 msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
 msgstr "Lumi，把那盏灯重新点亮吧。这样你的队伍在黑暗中也能找到湖。"
@@ -30966,6 +30970,10 @@ msgstr "Lumi，把那盏灯重新点亮吧。这样你的队伍在黑暗中也�
 #: data/story_arc.json:planets.rime.steps.hub_wake_5.why
 msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
 msgstr "Lumi，工厂的工具都还在。唤醒它，那些零件就归我们了。"
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
+msgstr "这枚火箭最多只能补给五座基地。钻井那边需要一枚更大的。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_6.why
 msgid "The miners never collected their last pay. It is still in the winder house."
@@ -46556,12 +46564,6 @@ msgstr "那我站直一点。"
 
 #~ msgid "One more Dredger at the Bot Bay for the kelp beds."
 #~ msgstr "去机器人舱再造一台 Dredger，清理海藻床。"
-
-#~ msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
-#~ msgstr "Lumi，这枚火箭只能补给三座基地。灯笼湖会是第四座。"
-
-#~ msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
-#~ msgstr "这枚火箭最多只能补给五座基地。钻井那边需要一枚更大的。"
 
 #~ msgid "Two more Scrap Cutters. Any Bot Bay can build them."
 #~ msgstr "再造两台 Scrap Cutter。任意机器人舱都能造。"

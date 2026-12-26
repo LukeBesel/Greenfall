@@ -14,10 +14,10 @@
   "steps": {
     "hub_wake_2": {"why": "Spare Parts up to the ceiling, and warm water under the floor. Wake it, Lumi."},
     "hub_wake_3": {"why": "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."},
-    "rocket_tier_2": {"why": "Fit Mk II Glide at the workbench to supply a fourth base."},
+    "rocket_tier_2": {"why": "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."},
     "hub_wake_4": {"why": "Light the lamp again, Lumi. Then your crew can find the lake in the dark."},
     "hub_wake_5": {"why": "The works still has its tools, Lumi. Wake it and the Parts are ours."},
-    "rocket_tier_3": {"why": "Fit Mk III Halo at the workbench to supply every base."},
+    "rocket_tier_3": {"why": "Five bases is all this rocket can supply. The Borehole needs a bigger one."},
     "hub_wake_6": {"why": "The miners never collected their last pay. It is still in the winder house."},
     "hub_wake_7": {"why": "The keeper left a note: please keep them warm. We can do that."},
     "hub_wake_8": {"why": "The log stops halfway down a page. The rest went up with the weather balloons."},

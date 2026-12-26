@@ -6,6 +6,7 @@ extends GutTest
 ## These files are read straight from disk, so the tests hold before and after the per-planet
 ## loader lands. The last tests check the shared copies when they are in place.
 
+const TaleWords := preload("res://tests/test_rime_tale_words.gd")
 const DIR: String = "res://data/planets/rime/"
 const PLANET: String = "rime"
 const KEPT: Array[String] = ["rime_camp", "rime_pipes", "rime_exit"]  # permanent save keys, named in code
@@ -680,7 +681,9 @@ func test_nothing_is_said_twice_across_the_files() -> void:
 			all.append(str(l))
 	for id: String in st.get("steps", {}):
 		all.append(str(st["steps"][id]["why"]))
-	all.append_array((st.get("juno", {}) as Dictionary).values())
+	# Juno's own story. His plain directions may come back with the same job (26 Dec 2026).
+	for id: String in TaleWords.THREAD:
+		all.append(str((st.get("juno", {}) as Dictionary).get(id, id)))
 	for l: String in all:
 		assert_false(said.has(l), "said once: " + l)
 		said[l] = true

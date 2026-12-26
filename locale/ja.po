@@ -30621,11 +30621,11 @@ msgstr "桟橋の煙突を起こせば、桟橋から湾へはもう何も流れ
 msgid "Wake the Far Crane so the furthest shallows get a crew."
 msgstr "沖のクレーンを起こして、一番遠い浅瀬にもクルーを送ろう。"
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply a fourth base."
 msgstr "作業台でMk II Glideに改造すれば、4つ目の基地に補給できるよ。"
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench to supply every base."
 msgstr "作業台でMk III Haloに改造すれば、全基地に補給できるよ。"
 
@@ -30959,6 +30959,10 @@ msgstr "天井まで積まれた予備のパーツ、床の下にはあたたか
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
 msgstr "Lumi、あのそりの氷は使っていいんだよ。ここにクルーがいれば、もっと切り出せる。"
 
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr "Lumi、このロケットが補給できる基地は3つまで。ランタン湖は4つ目になるんだ。"
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_4.why
 msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
 msgstr "Lumi、もう一度あの灯りをともして。そうすれば、クルーは暗闇でも湖を見つけられる。"
@@ -30966,6 +30970,10 @@ msgstr "Lumi、もう一度あの灯りをともして。そうすれば、ク�
 #: data/story_arc.json:planets.rime.steps.hub_wake_5.why
 msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
 msgstr "Lumi、工場には道具がまだ残っている。起こせば、パーツはわたしたちのものだよ。"
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
+msgstr "このロケットが補給できる基地は5つまで。ボーリング坑には、もっと大きいロケットが必要だよ。"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_6.why
 msgid "The miners never collected their last pay. It is still in the winder house."
@@ -46556,12 +46564,6 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "One more Dredger at the Bot Bay for the kelp beds."
 #~ msgstr "海藻の森のために、ボットベイでもう1台Dredgerを作ろう。"
-
-#~ msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
-#~ msgstr "Lumi、このロケットが補給できる基地は3つまで。ランタン湖は4つ目になるんだ。"
-
-#~ msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
-#~ msgstr "このロケットが補給できる基地は5つまで。ボーリング坑には、もっと大きいロケットが必要だよ。"
 
 #~ msgid "Two more Scrap Cutters. Any Bot Bay can build them."
 #~ msgstr "Scrap Cutterをあと2台。どのボットベイでも作れるよ。"

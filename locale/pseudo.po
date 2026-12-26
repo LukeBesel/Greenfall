@@ -30652,11 +30652,11 @@ msgstr "[Ŵàķé ţĥé Þîéŕ Šţàçķ àñð ñôţĥîñĝ môŕé ŵà�
 msgid "Wake the Far Crane so the furthest shallows get a crew."
 msgstr "[Ŵàķé ţĥé Fàŕ Çŕàñé šô ţĥé ƒûŕţĥéšţ šĥàļļôŵš ĝéţ à çŕéŵ. ~~~~~~~~~~~~~~~~]"
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply a fourth base."
 msgstr "[Fîţ Mķ ÎÎ Ĝļîðé àţ ţĥé ŵôŕķbéñçĥ ţô šûþþļý à ƒôûŕţĥ bàšé. ~~~~~~~~~~~~~~~~~]"
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench to supply every base."
 msgstr "[Fîţ Mķ ÎÎÎ Ĥàļô àţ ţĥé ŵôŕķbéñçĥ ţô šûþþļý évéŕý bàšé. ~~~~~~~~~~~~~~~~]"
 
@@ -30990,6 +30990,10 @@ msgstr "[Šþàŕé Þàŕţš ûþ ţô ţĥé çéîļîñĝ, àñð ŵàŕm �
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
 msgstr "[Ţĥéŕé îš Îçé ôñ ţĥôšé šļéðĝéš ŵé çàñ šþéñð, Ļûmî. À çŕéŵ ĥéŕé çàñ çûţ môŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr "[Ţĥîš ŕôçķéţ çàñ šûþþļý ţĥŕéé bàšéš, Ļûmî. Ļàñţéŕñ Ļàķé ŵôûļð bé ţĥé ƒôûŕţĥ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_4.why
 msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
 msgstr "[Ļîĝĥţ ţĥé ļàmþ àĝàîñ, Ļûmî. Ţĥéñ ýôûŕ çŕéŵ çàñ ƒîñð ţĥé ļàķé îñ ţĥé ðàŕķ. ~~~~~~~~~~~~~~~~~~~~~~~]"
@@ -30997,6 +31001,10 @@ msgstr "[Ļîĝĥţ ţĥé ļàmþ àĝàîñ, Ļûmî. Ţĥéñ ýôûŕ çŕé
 #: data/story_arc.json:planets.rime.steps.hub_wake_5.why
 msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
 msgstr "[Ţĥé ŵôŕķš šţîļļ ĥàš îţš ţôôļš, Ļûmî. Ŵàķé îţ àñð ţĥé Þàŕţš àŕé ôûŕš. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
+msgstr "[Fîvé bàšéš îš àļļ ţĥîš ŕôçķéţ çàñ šûþþļý. Ţĥé Bôŕéĥôļé ñééðš à bîĝĝéŕ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_6.why
 msgid "The miners never collected their last pay. It is still in the winder house."

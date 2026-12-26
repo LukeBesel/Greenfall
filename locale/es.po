@@ -30655,11 +30655,11 @@ msgstr "Despierta la Chimenea del muelle y no caerá nada más del muelle a la b
 msgid "Wake the Far Crane so the furthest shallows get a crew."
 msgstr "Despierta la Grúa lejana para que los bajíos más remotos tengan un equipo."
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_2.why
 msgid "Fit Mk II Glide at the workbench to supply a fourth base."
 msgstr "Instala Mk II Glide en el banco de trabajo para abastecer una cuarta base."
 
-#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+#: data/story_arc.json:planets.tidewell.steps.rocket_tier_3.why
 msgid "Fit Mk III Halo at the workbench to supply every base."
 msgstr "Instala Mk III Halo en el banco de trabajo para abastecer todas las bases."
 
@@ -30993,6 +30993,10 @@ msgstr "Piezas de repuesto hasta el techo y agua caliente bajo el suelo. Despié
 msgid "There is Ice on those sledges we can spend, Lumi. A crew here can cut more."
 msgstr "En esos trineos hay hielo que podemos gastar, Lumi. Un equipo aquí puede cortar más."
 
+#: data/story_arc.json:planets.rime.steps.rocket_tier_2.why
+msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
+msgstr "Este cohete puede abastecer tres bases, Lumi. El Lago de los Faroles sería la cuarta."
+
 #: data/story_arc.json:planets.rime.steps.hub_wake_4.why
 msgid "Light the lamp again, Lumi. Then your crew can find the lake in the dark."
 msgstr "Vuelve a encender la lámpara, Lumi. Así tu equipo encontrará el lago en la oscuridad."
@@ -31000,6 +31004,10 @@ msgstr "Vuelve a encender la lámpara, Lumi. Así tu equipo encontrará el lago 
 #: data/story_arc.json:planets.rime.steps.hub_wake_5.why
 msgid "The works still has its tools, Lumi. Wake it and the Parts are ours."
 msgstr "La planta aún conserva sus herramientas, Lumi. Despiértala y las piezas serán nuestras."
+
+#: data/story_arc.json:planets.rime.steps.rocket_tier_3.why
+msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
+msgstr "Este cohete solo puede abastecer cinco bases. El Pozo necesita uno más grande."
 
 #: data/story_arc.json:planets.rime.steps.hub_wake_6.why
 msgid "The miners never collected their last pay. It is still in the winder house."
@@ -46590,12 +46598,6 @@ msgstr "Entonces me pondré bien derecho."
 
 #~ msgid "One more Dredger at the Bot Bay for the kelp beds."
 #~ msgstr "Construye otro Dredger en la Bahía de robots para el bosque de algas."
-
-#~ msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
-#~ msgstr "Este cohete puede abastecer tres bases, Lumi. El Lago de los Faroles sería la cuarta."
-
-#~ msgid "Five bases is all this rocket can supply. The Borehole needs a bigger one."
-#~ msgstr "Este cohete solo puede abastecer cinco bases. El Pozo necesita uno más grande."
 
 #~ msgid "Two more Scrap Cutters. Any Bot Bay can build them."
 #~ msgstr "Dos Scrap Cutters más. Cualquier Bahía de robots puede construirlos."
