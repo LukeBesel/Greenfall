@@ -211,6 +211,44 @@ func test_press_just_before_landing_hops_again() -> void:
 	assert_eq(hops[0], 1, "a press at the top is forgotten (no double hop, no hop a second later)")
 
 
+## The yard game Beetle Bop unlocks gliding, on the hop's own button: it must not take the early press.
+func test_with_the_glide_a_press_just_before_landing_still_hops_again() -> void:
+	var won: Variant = GameState.flags.get("games_won")
+	GameState.flags["games_won"] = ["bop"]
+	await _ticks(20)
+	assert_gt(lumi.sphere_motor.glide_sink, 0.0, "he can glide")
+	var air: float = (await _hop(60))[1]
+	for before_s: float in [0.12, 0.08, 0.04]:
+		await _ticks(30)
+		var hops: Array = [0]
+		var cb := func() -> void: hops[0] += 1
+		lumi.sphere_motor.jumped.connect(cb)
+		inp.jump = true
+		inp.jump_hold = true
+		await _ticks(roundi((air - before_s) * 60.0))
+		assert_false(lumi.sphere_motor.grounded, "still in the air at the press")
+		inp.jump = true
+		await _ticks(12)
+		assert_eq(hops[0], 2, "pressed %.2f s before landing: the next hop comes" % before_s)
+		inp.jump_hold = false
+		await _ticks(40)
+		lumi.sphere_motor.jumped.disconnect(cb)
+	# At the top the same press is a glide, and the hop is not remembered after it.
+	inp.jump = true
+	inp.jump_hold = true
+	await _ticks(13)
+	inp.jump = true
+	await _ticks(12)
+	assert_true(lumi.sphere_motor.gliding, "a press at the top glides")
+	inp.jump_hold = false
+	await _ticks(60)
+	assert_true(lumi.sphere_motor.grounded)
+	if won == null:
+		GameState.flags.erase("games_won")
+	else:
+		GameState.flags["games_won"] = won
+
+
 func test_coyote_hop_after_gliding_off_an_edge() -> void:
 	# A platform 1.6 m high that ends 1 m ahead of him.
 	_box(Vector3(3, 1.6, 4), Vector3(0, 0.8, 1.0))
