@@ -97,6 +97,7 @@ func _check(id: String, won: bool, reason: String = "") -> void:
 	assert_false(_card._b_prog.visible)
 	assert_true(_card._b_hint.visible)
 	assert_eq(_card._b_hint.text, reason)
+	assert_gt(_card._b_hint.get_combined_minimum_size().y, 15.0, "the reason has room on the card")
 	assert_eq(_card._b_hint.max_lines_visible, -1)
 	assert_gte(_card._reason_left, 6.0)
 	assert_eq(_card._reason_at, _yard.patch.global_position)

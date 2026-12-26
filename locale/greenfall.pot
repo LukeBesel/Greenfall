@@ -7376,7 +7376,7 @@ msgstr ""
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:504
+#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:508
 msgid "STREAK"
 msgstr ""
 
@@ -13353,27 +13353,27 @@ msgstr ""
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr ""
 
-#: ui/event_hud.gd:445
+#: ui/event_hud.gd:449
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:445
+#: ui/event_hud.gd:449
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:464
+#: ui/event_hud.gd:468
 msgid "Rain  ·  %s× growth"
 msgstr ""
 
-#: ui/event_hud.gd:464
+#: ui/event_hud.gd:468
 msgid "Every plant is drinking"
 msgstr ""
 
-#: ui/event_hud.gd:504
+#: ui/event_hud.gd:508
 msgid "BALE"
 msgstr ""
 
-#: ui/event_hud.gd:504
+#: ui/event_hud.gd:508
 msgid "NEXT"
 msgstr ""
 

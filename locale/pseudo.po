@@ -7791,7 +7791,7 @@ msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:504
+#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:508
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
@@ -13782,27 +13782,27 @@ msgstr "[Šôñĝš çôļļéçţéð ~~]"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "[{pct}% oƒ {planet} îš çļéàñ. Ýôûŕ ŕôbôţš ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:445
+#: ui/event_hud.gd:449
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "[ŔÉQÛÉŠŢ ŔÉÀÐÝ  ·  çļàîm îţ àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:445
+#: ui/event_hud.gd:449
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "[%d ŔÉQÛÉŠŢŠ ŔÉÀÐÝ  ·  çļàîm ţĥém àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:464
+#: ui/event_hud.gd:468
 msgid "Rain  ·  %s× growth"
 msgstr "[Ŕàîñ  ·  %s× ĝŕôŵţĥ ~~~~]"
 
-#: ui/event_hud.gd:464
+#: ui/event_hud.gd:468
 msgid "Every plant is drinking"
 msgstr "[Évéŕý þļàñţ îš ðŕîñķîñĝ ~~~~~]"
 
-#: ui/event_hud.gd:504
+#: ui/event_hud.gd:508
 msgid "BALE"
 msgstr "[BÀĻÉ ~]"
 
-#: ui/event_hud.gd:504
+#: ui/event_hud.gd:508
 msgid "NEXT"
 msgstr "[ÑÉXŢ ~]"
 

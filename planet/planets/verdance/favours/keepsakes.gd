@@ -57,8 +57,19 @@ static func build(kind: String, saved: Dictionary) -> Node3D:
 			_bird_box(b, done or "vf_nest_roof" in saved.get("steps", []))
 			if done:
 				_fasten(b)
-	root.add_child(KitMesh.instance(b))
+	var body := KitMesh.instance(b)
+	_leaves(body)
+	root.add_child(body)
 	return root
+
+
+## The fruit tree's crowns are cards with leaves cut out of them. The kit does not know that surface:
+## without the plants' own material they stand there as bare white sheets.
+static func _leaves(body: MeshInstance3D) -> void:
+	var mesh := body.mesh as ArrayMesh
+	for i: int in mesh.get_surface_count():
+		if mesh.surface_get_name(i) == "hedge_leaf":
+			body.set_surface_override_material(i, FloraKit.material())
 
 
 static func _piano(b: KitMesh.Builder, done: bool) -> void:

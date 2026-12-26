@@ -398,7 +398,10 @@ func explain_end(a: Dictionary, reason: String) -> void:
 	_b_prog.text = ""
 	_b_prog.hide()
 	_b_hint.text = reason
+	# Without a line limit, a label that may be trimmed asks for no height at all: the card stood there
+	# with its name and no reason.
 	_b_hint.max_lines_visible = -1
+	_b_hint.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
 	_b_hint.show()
 	_banner.modulate.a = 1.0
 	_banner.show()
@@ -416,6 +419,7 @@ func _update_banner(delta: float) -> void:
 		_reason_left = 0.0
 		_reason_at = Vector3.INF
 		_b_hint.max_lines_visible = 2
+		_b_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		_banner.hide()
 	var shower := str(a.get("id", "")) == "rain_shower"
 	if _shown_id == "" or _shown_id != str(a.get("id", "")):
