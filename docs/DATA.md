@@ -127,7 +127,7 @@ The letters link to individual files in **V** `data/planets/verdance/`, **O** `d
 | `finish.json` | [R](../data/planets/rime/finish.json) | [rime_finish](../planet/planets/rime/rime_finish.gd#L148) | Lake and ending. Preserve opened water and timing. |
 | `finish_shots.json` | [O](../data/planets/ochre/finish_shots.json) | [ochre_finish](../story/finish/ochre_finish.gd#L64) | Ending shots. Keep shot keys and dialogue timing. |
 | `homeward.json` | [O](../data/planets/ochre/homeward.json) [T](../data/planets/tidewell/homeward.json) [R](../data/planets/rime/homeward.json) [A](../data/planets/anvil/homeward.json) | [planet_files](../core/planet_files.gd#L63) | Overrides the matching campaign entry by ID. Preserve travel requirements. |
-| `leads.json` | [R](../data/planets/rime/leads.json) | [asides](../story/asides.gd#L205) | Optional invitations. Keep the route steps and sites where a player can act. |
+| `leads.json` | [O](../data/planets/ochre/leads.json) [T](../data/planets/tidewell/leads.json) [R](../data/planets/rime/leads.json) [A](../data/planets/anvil/leads.json) | [asides](../story/asides.gd#L205) | Optional invitations. Keep the route steps and sites where a player can act. |
 | `life.json` | [A](../data/planets/anvil/life.json) | [life_cfg](../core/life_cfg.gd#L41) | Overlays shared greenery and town settings by section. Keep model keys. |
 | `marks.json` | [V](../data/planets/verdance/marks.json) [O](../data/planets/ochre/marks.json) [T](../data/planets/tidewell/marks.json) [R](../data/planets/rime/marks.json) [A](../data/planets/anvil/marks.json) | [clean_marks](../systems/marks/clean_marks.gd#L83), [marks_early_props](../planet/planets/ochre/marks/marks_early_props.gd#L27) | Cleanup milestones. Preserve IDs, order, owned marks and thresholds. |
 | `museum.json` | [T](../data/planets/tidewell/museum.json) | [museum](../systems/museum.gd#L64) | Raises Tidewell’s floor. Exhibits append to the shared list when supplied. |
@@ -143,7 +143,7 @@ The letters link to individual files in **V** `data/planets/verdance/`, **O** `d
 
 Other `story.json` readers use individual lines in Ochre ([ochre_lamp_switch](../planet/planets/ochre/ochre_lamp_switch.gd#L143), [ochre_last_haul](../planet/planets/ochre/ochre_last_haul.gd#L596)) and Rime ([hall](../planet/planets/rime/tales/hall.gd#L885), [lake](../planet/planets/rime/tales/lake.gd#L1144), [long_night](../planet/planets/rime/tales/long_night.gd#L537), [tracks](../planet/planets/rime/tales/tracks.gd#L566)). The development [planet check](../planet/sites/planet_smoke.gd#L200) also reads `route.json`.
 
-**Forthcoming additions.** Ochre, Tidewell and Anvil have draft `leads.json` files. The planned `data/planets/rime/pulse_walk.json` supplies localized prompts and five ordered checks to `planet/planets/rime/jobs/pulse_walk.gd`. Keep the checks in job order. The `pulse_walk` job saves round progress separately from repairs.
+**Rime's own job file.** [pulse_walk.json](../data/planets/rime/pulse_walk.json) supplies the prompts and the five ordered checks to [pulse_walk](../planet/planets/rime/jobs/pulse_walk.gd). Keep the checks in job order. The `pulse_walk` job saves round progress separately from repairs.
 
 ### `data/planets/anvil/fun/`
 
