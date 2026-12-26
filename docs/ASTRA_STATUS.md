@@ -61,5 +61,8 @@
 | G35 · texts-german | `team/astra-texts-german` | claimed | — | None, starting at `304086876` | as above; nothing cut off at 1280x720 | None |
 | G36 · texts-asian | `team/astra-texts-asian` | claimed | — | None, starting at `304086876` | as above, and all signs are in the fonts | None |
 | G55 · long-words | `team/astra-long-words` | claimed | — | None, starting at `304086876` | A list with the letters counted; shorter wording where it is too long | None |
+| G4 · find-guide | `team/astra-find-guide` | claimed | — | None, starting at `304086876` | Test per planet | None |
+| G26 · bugs-tidewell | `team/astra-bugs-tidewell` | claimed | — | None, starting at `304086876` | as above | None |
+| G25 · bugs-anvil | `team/astra-bugs-anvil` | claimed | — | None, starting at `304086876` | Each repair has a test that failed before | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
