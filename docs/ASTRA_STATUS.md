@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 07:41 UTC
+26 December 2026 · 07:43 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -45,7 +45,7 @@
 | G68 · small-keeps | `team/astra-small-keeps` · [4cb9c77ce](https://github.com/LukeBesel/Greenfall/commit/4cb9c77cebd506c875107572a8ab9765a635f42b) | CODE READY | [#490](https://github.com/LukeBesel/Greenfall/pull/490) | Independent nine-file review, 100 calls checked against 54 signatures, 21 speed steps. Five GUT tests added. | No Godot/GUT or graphics. Live quit, Continue, travel and edge settings need testing. | None |
 | G69 · goal-hands | `team/astra-goal-hands` | claimed | — | None, starting at `304086876` | Never rename a goal's id. A table in the PR: goal, when it was full, what it asks now | None |
 | G66 · garden-rests | `team/astra-garden-rests` | claimed | — | None, starting at `304086876` | A test: after a hex is full it is not visited; dirt, a new neighbour or a picked plant brings it back; the same plants come up in the same time as before; saves unchanged | None |
-| G67 · conveyor-once | `team/astra-conveyor-once` | claimed | — | None, starting at `304086876` | A test: the same number of cubes arrives in the same time at 15, 30 and 60 frames a second; none lost or paid twice | None |
+| G67 · conveyor-once | `team/astra-conveyor-once` · [7baec9496](https://github.com/LukeBesel/Greenfall/commit/7baec9496b06d818af35b977933a107bb204d6cc) | CODE READY | [#496](https://github.com/LukeBesel/Greenfall/pull/496) | Independent review, helper signatures, 288 numeric replays and 609,408 tick comparisons. Reproduced all six stock receipts at exactly the same ticks per physics rate across frame rates. | No runner. Claude to run import, tests/test_conveyor_ticks.gd, machine, station, save and depot suites. Need High/Low visuals and actual profiler, quit/return and planet changes. | None |
 | G47 · finds-texts | `team/astra-finds-texts` | claimed | — | None, starting at `304086876` | Weakest thirty written new with six translations; ids unchanged | None |
 | G46 · lines-twice | `team/astra-lines-twice` | claimed | — | None, starting at `304086876` | A list of pairs; the weaker one written new | None |
 
