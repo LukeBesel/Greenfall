@@ -12,3 +12,11 @@ static func said(planet: String, site: int, moment: String, otherwise: String) -
 	var own: Dictionary = (_lines[planet] as Dictionary).get(str(site), {})
 	var line: String = str(own.get(moment, ""))
 	return otherwise if line == "" else TranslationServer.translate(line)
+
+
+## Is `line`, as said() gave it, one of this base's own?
+static func owns(planet: String, site: int, line: String) -> bool:
+	for moment: String in ["bin", "clear", "wake"]:
+		if line != "" and said(planet, site, moment, "") == line:
+			return true
+	return false

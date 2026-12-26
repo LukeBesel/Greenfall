@@ -1,0 +1,4 @@
+{
+	"_doc": "What a base's landmark does when it wakes (planet/sites/wake/wake_moment.gd), by the landmark's kind. Each kind has a few turns, so two cranes on one planet differ. A base's own block in data/wakes/<planet>.json, by its hub id, goes on top; its \"acts\" replace these.",
+	"any": [{"acts": []}]
+}

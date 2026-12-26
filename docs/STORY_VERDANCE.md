@@ -3,7 +3,7 @@
 Owner items 58, 60, 61, 63 and 64: the player leaves Verdance after 4–5 hours, with about 20% of it
 clean and about six of its bases seen, and every single thing they are asked to do has a plain
 reason that the game itself says. This page is the reference for that. Text lives in
-`data/objectives.json`, `data/goals.json` + `data/goal_reasons.json`, `data/wren_lines.json`,
+`data/objectives.json`, `data/goals.json` + `data/story_reasons.json`, `data/wren_lines.json`,
 `data/homeward.json` and the story scripts; the test `tests/test_story_reasons.gd` fails when a step
 has no reason.
 
@@ -177,7 +177,7 @@ What the game says at each station (v6hubs' steps, v6story's wording):
 ### E. The goal chain after the story steps
 
 Goals come one at a time on the same card. Each used to show only "Reward: N cubes". Now each shows
-a reason first, from `data/goal_reasons.json` (by goal id, else by what the goal counts), then the
+a reason first, from `goal_reasons` in `data/story_reasons.json` (by goal id, else by what the goal counts), then the
 reward. Examples: clean N hexes ("Clean ground turns green by itself"), buy N upgrades ("Better tools:
 more trash per trip"), earn N cubes ("Big machines are built from many cubes"), pet a
 cat ("The animals are coming back. Say hello"), memory shards ("The Settlers left these. They tell what
@@ -199,7 +199,7 @@ happened here").
 | WREN's step line could come a step late | A step line is dropped unsaid if its step is already done when his turn comes |
 | Steps with only a "where to click" line | Each has a reason now; where to click moved behind the reason |
 | The reason vanished while saving up | The card keeps the reason and shows the "need N more cubes" hint under it |
-| Goals had no reason | `data/goal_reasons.json` + the card |
+| Goals had no reason | `data/story_reasons.json` + the card |
 | Old words | Three upgrade descriptions still called bales "cubes" (an older mechanic); the briefing promised the Cradle lands when the core is full |
 
 ## Not changed (and why)

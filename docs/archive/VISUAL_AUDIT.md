@@ -83,7 +83,7 @@ Staged English cards captured from Godot at 1280 × 720 on Low using software Op
 |---|---|---|
 | ![Workshop purchase with blue cubes and gold gears](../progress/verdance_workshop_quote.png) | ![Wend repair at the west controls](../progress/verdance_wend_quote.png) | ![Compact repair quote](../progress/verdance_wend_folded.png) |
 
-The [earned controller walk](../PACING.md#from-a-delayed-hire-to-a-second-crew) exposed the missing prices in the prior build. Repeat on the live street, including the last Part arriving during Juno’s call and a different purchase reducing the balance.
+The [earned controller walk](PACING_2026-12-13.md#from-a-delayed-hire-to-a-second-crew) exposed the missing prices in the prior build. Repeat on the live street, including the last Part arriving during Juno’s call and a different purchase reducing the balance.
 
 ## December 13 · First crew progress
 
@@ -109,7 +109,7 @@ Use [the six designs](../reference/lumi_concept.png) with [the full checklist](.
 
 [Facing Garden Row](../progress/verdance_windpump_road.png) · [Facing Landing Yard](../progress/verdance_yard_road.png)
 
-These are two isolated model checks with a flat test strip in Godot 4.7.2, Compatibility Low, 1024 × 576, 100% scale and a 44° lens. The same board reads 750 m toward the Windpump and 1.0 km toward home on the 1,750 m fixture. The blades respond to a passing pilot on boost and stay still with reduced motion. The accents use paint so the road needs no power. The [headless trip](../PACING.md#the-road-signs-and-the-first-hull) checks the actual terrain. Look at legibility in motion and on a downhill turn beside a loaded pilot in a rendered playthrough.
+These are two isolated model checks with a flat test strip in Godot 4.7.2, Compatibility Low, 1024 × 576, 100% scale and a 44° lens. The same board reads 750 m toward the Windpump and 1.0 km toward home on the 1,750 m fixture. The blades respond to a passing pilot on boost and stay still with reduced motion. The accents use paint so the road needs no power. The [headless trip](PACING_2026-12-13.md#the-road-signs-and-the-first-hull) checks the actual terrain. Look at legibility in motion and on a downhill turn beside a loaded pilot in a rendered playthrough.
 
 ## December 13 · Assembly after landing
 
@@ -131,7 +131,7 @@ Captured at 1280 × 720, Godot 4.7.2, software OpenGL on Low at 1×, morning pha
 
 ## December 13 · Survey prices at Stack Works
 
-[Haul Bug Mk III in the street](../progress/verdance_survey_cost.png) · [Controller route](../PACING.md#through-stack-works-and-back)
+[Haul Bug Mk III in the street](../progress/verdance_survey_cost.png) · [Controller route](PACING_2026-12-13.md#through-stack-works-and-back)
 
 A copy of the earned 8% save shows 2.17M cubes and 3.72K Parts in the wallet. The 300 × 157 card uses the same blue cube and gold gear for the 12,000 and 700 bill. It tells the player that 12 Haul Bugs will each carry 12 bales instead of seven. The active survey still points at cleanup. Open Goals for the bonus. During the drive savings step the bill and sale or digging hint get priority.
 
@@ -147,7 +147,7 @@ The new frame comes from the paid Garden Row save at 1280 × 720 on Godot 4.7.2 
 
 ## December 13 · Launch pad prices
 
-[At the pad](../progress/verdance_launch_prices.png) · [Assembly at 57%](../progress/verdance_launch_assembly.png) · [Trip and crew logs](../PACING.md#from-the-lift-coil-to-the-big-wheel)
+[At the pad](../progress/verdance_launch_prices.png) · [Assembly at 57%](../progress/verdance_launch_assembly.png) · [Trip and crew logs](PACING_2026-12-13.md#from-the-lift-coil-to-the-big-wheel)
 
 Garden Row on 948d27de, Godot 4.7.2, 1280 × 720, Low, software OpenGL. A copy of the earned Windpump save used controller input, morning sun held at phase 0.295 and forced frames. The blue cube and gold gear sit beside 2,000 and 100 in the 300 × 90 card and at the interaction. Payment removed the price and the button prompt. The gold meter tracks actual assembly. Crew sales can change the balance during the build. Use the individual debit records for the cost.
 
@@ -165,7 +165,7 @@ Both walks approached the Workbench from the same earned save at 1280 × 720, qu
 
 Compare the pale house with the dark roof and the brick house beside it. The concrete under both could add almost a storey on a shallow slope. One and two storey homes now sit closer to the bank and each wall sets its own window heights. The concrete is still visible on the downhill side, and the lower brick wall left of the marker looks bare. Revisit it after cleanup.
 
-Both walks started from copies of the [52.2-minute save](../PACING.md#paying-for-a-bigger-scoop-before-the-bridge). We set the same morning sun at phase 0.295 for the first Workbench offer. The controller took slightly different paths across the block, so the cameras and balances differ. Godot 4.7.2 rendered the frames on Low at 1280 × 720, 100% scale, with software OpenGL.
+Both walks started from copies of the [52.2-minute save](PACING_2026-12-13.md#paying-for-a-bigger-scoop-before-the-bridge). We set the same morning sun at phase 0.295 for the first Workbench offer. The controller took slightly different paths across the block, so the cameras and balances differ. Godot 4.7.2 rendered the frames on Low at 1280 × 720, 100% scale, with software OpenGL.
 
 After the 150-cube Workbench purchase, the Bot Bay price appears as 450 blue cubes and 20 gold gears at the site and under the objective. Both objective cards measured 300 × 82 before the location strip. The walk recorded the same deductions, then hired a local Scoopie and Haul Bug. They sold their first load within 50 game seconds. Garden Row had four sales and four local clears when the 600-cube, 30-Part Windpump repair advanced the objective to the shuttle. The capture script forced individual frames, so use these stills for placement and color only.
 
@@ -195,7 +195,7 @@ Compare [the old crossing](../progress/verdance_glass_before.png) with [the new 
 
 ## December 13 · The crew finishes the survey
 
-[The 15% receipt](../progress/verdance_survey_paid.png) was earned on a private copy of the [14% checkpoint](../PACING.md#checking-survey-handoffs-and-the-return). Lumi stood still. The crew took the live survey from 14.03% to 15.001% in 82.27 simulated seconds at 4×. The renderer used Low, Godot 4.7.2, OpenGL compatibility and a fixed sun angle at 1280 × 720. No reward or cleanup was granted by the capture script.
+[The 15% receipt](../progress/verdance_survey_paid.png) was earned on a private copy of the [14% checkpoint](PACING_2026-12-13.md#checking-survey-handoffs-and-the-return). Lumi stood still. The crew took the live survey from 14.03% to 15.001% in 82.27 simulated seconds at 4×. The renderer used Low, Godot 4.7.2, OpenGL compatibility and a fixed sun angle at 1280 × 720. No reward or cleanup was granted by the capture script.
 
 The wallet on the left accumulated 156 Parts from recent earnings. The completed card on the right attributed 100 Parts and 40K cubes to the survey. Only the chapter line appeared below. The next card said “Build the Mk V drive” and retired the survey receipt. [The tests](../../tests/test_route_goals.gd) also check a 7-Part gain during speech and a hidden card. Check the repeated bottle carriers and cartons in the lower half of this frame on the next litter pass.
 
@@ -223,7 +223,7 @@ The [seven-language layout sample](../progress/verdance_price_labels.png) is a G
 
 ## December 12 · Crew earnings at the Bot Bay
 
-[The 1280×720 play view](../progress/verdance_haulers.png) uses a private copy of a ten-block controller save on Low, OpenGL Compatibility in Godot 4.7.2. For this still the sun was fixed, the first-haul cue was rearmed, and a 29.06-cube crew payment and five Parts were staged. The blue receipt occupies the rate slot for three seconds. The gold gear and Parts gain share the line underneath. The two lines clear the objective card and leave the street visible. The [input walks](../PACING.md#the-first-sale-and-the-next-six-blocks) measured the actual sales.
+[The 1280×720 play view](../progress/verdance_haulers.png) uses a private copy of a ten-block controller save on Low, OpenGL Compatibility in Godot 4.7.2. For this still the sun was fixed, the first-haul cue was rearmed, and a 29.06-cube crew payment and five Parts were staged. The blue receipt occupies the rate slot for three seconds. The gold gear and Parts gain share the line underneath. The two lines clear the objective card and leave the street visible. The [input walks](PACING_2026-12-13.md#the-first-sale-and-the-next-six-blocks) measured the actual sales.
 
 The previous building shader requested per-instance storage on every city mesh. The first render attempt logged 78 allocation failures and 50 repeat errors on this renderer. Outlying walls and trim now share one material per repair pattern, at most 16 for the four streets in a tile. The city shader no longer requests instance storage. Both fresh render checks of this save finished with zero shader errors. The [skyline tests](../../tests/test_wend_skyline.gd) cover all masks, neighbour boundaries, daylight and dusk updates, and returning on a saved survey. The screenshot script flags these failures even when the renderer writes an image.
 
@@ -253,7 +253,7 @@ All of these are real mesh and shader renders on the Compatibility renderer usin
 | Damp pavement | [Earlier](../progress/deck_filter_before.png) · [Filtered](../progress/deck_filter.png) | Same geometry, sun, view and light. The reflection on the left is wider and continuous at the wet boundary. The ramp plate, seams and worn paint retain their own texture. |
 | Opening atmosphere | [Quay](../progress/bellford_quay.png) · [Salvage detail](../progress/bellford_salvage.png) | Earlier live environment checks. The river is across town from the inland landing. |
 
-The wallet frames use a copy of a paid bridge save, a positioned follow camera and fixed morning light. The quay capture stages a 125-cube credit and six Parts to freeze the pickup in flight. The Bay frames use an isolated screen, staged balances and three paid orders in a test crew. The [earned route](../PACING.md#optional-bot-fabricator-at-gantry-works) tests spending separately.
+The wallet frames use a copy of a paid bridge save, a positioned follow camera and fixed morning light. The quay capture stages a 125-cube credit and six Parts to freeze the pickup in flight. The Bay frames use an isolated screen, staged balances and three paid orders in a test crew. The [earned route](PACING_2026-12-13.md#optional-bot-fabricator-at-gantry-works) tests spending separately.
 
 The receiver captures used a fresh test profile with cosmetics, six collected tracks and two scratched copies staged for inspection. The city, light, music, camera and playback state are live. At 1920 × 1080 the logged backing texture was 2880 × 1620, with 3D scale 1 and MSAA 2×. Rapid tab changes now share one reflection sky across the thumbnail cameras. Three passes of the reproducer and a full city shutdown showed no leaked textures.
 

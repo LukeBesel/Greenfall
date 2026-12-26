@@ -354,7 +354,7 @@ In the real game:
 
 `--all-tech` is needed on a fresh Ochre: without the later planets' tools the planet stops at 75% and `--planet-restore` does nothing.
 
-Dev flags: `--ochre-finish-at=S` starts S seconds in, `--ochre-finish-skip-at=S` presses Esc at S, `--ochre-finish-pause-at=S` presses Space at S and again 30 frames later, `--ochre-finish-state` prints what the film could have disturbed before and after (`same world: true`), `--no-finish-film` (read by the hook) goes straight to the report. `--intro-frames=DIR --intro-every=K` saves the film as pictures, as for the opening film.
+Dev flags: `--ochre-finish-at=S` starts S seconds in, `--ochre-finish-skip-at=S` presses Esc at S, `--ochre-finish-pause-at=S` presses Space at S and again 30 frames later, `--ochre-finish-state` prints what the film could have disturbed before and after (`same world: true`). `--intro-frames=DIR --intro-every=K` saves the film as pictures, as for the opening film.
 
 The check that the world is the same however the film ends:
 
@@ -400,7 +400,7 @@ them. A base's fly and wake steps are never goals in route.json: the shared game
 check fails on hub goals in a planet's own goal chain). Their reasons are in story.json under `steps`.
 
 Ochre's card from the landing to 100%. The data is `data/planets/ochre/route.json` (the steps and goals),
-`data/planets/ochre/chapters.json`, `story.json` and `hubs_text.json` (chapters, reasons, base
+`data/planets/ochre/chapters.json`, `story.json` and `planet.json` `hubs` (chapters, reasons, base
 text; they reach the game through the shared files `data/chapters.json`,
 `data/story_reasons.json` and `data/planets.json`). `tests/test_ochre_route.gd` checks all of it.
 To change a line, edit it in those files; ids are save keys and must not be renamed.
