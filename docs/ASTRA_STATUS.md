@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:24 UTC
+26 December 2026 · 06:29 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -26,7 +26,7 @@
 | G17 · goals-ochre-anvil | `team/astra-goals-ochre-anvil` · [f63fc0b1d](https://github.com/LukeBesel/Greenfall/commit/f63fc0b1d0f60e6b6340760e10db839690b36fc6) | CODE READY | [#467](https://github.com/LukeBesel/Greenfall/pull/467) | Double-read. 71 cards, 620 payment samples, 228 JSON reloads, 276 translations, 25,500 vs 30,000 cutoff. 9 GUT cases plus parameters written. | Python, Godot, real photo, save, return, both renderers. G52 handles local CD credit. | Keep previously earned cooling equipment credited. G52 will separate the first CD from local finds. |
 | G39 · robot-talk | `team/astra-robot-talk` · [03fec74b5](https://github.com/LukeBesel/Greenfall/commit/03fec74b555e58696e69dfdb56455489761f7ddb) | CODE READY | [#465](https://github.com/LukeBesel/Greenfall/pull/465) | Double-read. 12 habits, 173 keys, 17 triggers, 72 translations, 51,200 assignments checked. | Claude to run Python, import, both GUT suites with G28, interruption, saves, round trip and render checks. | Take G28 first for the shared film and dialogue guard. |
 | G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` · [3094f7f90](https://github.com/LukeBesel/Greenfall/commit/3094f7f90132a60ead0ab2f8db680147594f4984) | CODE READY | [#466](https://github.com/LukeBesel/Greenfall/pull/466) | Double-read. All 12 hunks verified. Looked at fade, face, walking release and 6 name templates. 4 GUT tests added. | Run import, bot and banter tests, performance, cine_hold, chat, queue, save/return and captures. Animal and rocket visuals pending screens. | Take this before #465. |
-| G48 · goals-can-happen | `team/astra-goals-can-happen` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each that could not be reached | None |
+| G48 · goals-can-happen | `team/astra-goals-can-happen` · [30bd8aa83](https://github.com/LukeBesel/Greenfall/commit/30bd8aa83977e3cecdc99ca5b51302c549c34c59) | UNFINISHED | [#473](https://github.com/LukeBesel/Greenfall/pull/473) | JS data pass on 185 active goals, 203 with drafts, 112 awards. Added 5 GUT cases. Helper arities checked. | Second reader, import, GUT, live walk, save, return, both renderers. | None |
 | G49 · data-names | `team/astra-data-names` | claimed | — | None, starting at `2bfecae1e` | The test names file and key; what it finds is repaired or listed | None |
 | G50 · not-saved | `team/astra-not-saved` | claimed | — | None, starting at `2bfecae1e` | Each entry: file, line, what the player would lose | None |
 | G58 · juno-hints | `team/astra-juno-hints` | claimed | — | None, starting at `2bfecae1e` | A table of steps; the missing ones written | None |
