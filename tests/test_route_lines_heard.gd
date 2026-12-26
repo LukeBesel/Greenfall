@@ -75,52 +75,84 @@ func _juno_says(o: Card, d: Dictionary) -> String:
 	return str(GuideVoice.new()._automatic_task(d, o.step_target(d), o).get("text", ""))
 
 
-func test_wren_says_each_radio_line_once_and_juno_does_not_repeat_it() -> void:
+## The other four planets have their own route.json. Walk the expanded chain,
+## including the generated hub steps. Verdance has separate tutorial and launch
+## scenes, so check its marked radio steps alongside the other planets' calls.
+func test_wren_speaks_each_radio_step_once_and_no_unmarked_route_step() -> void:
 	for planet: String in ["verdance"] + PLANETS:
 		var o := _card(planet)
 		var wren := (o.world as World).wren
 		var heard: Array = []
 		wren.line_out.connect(func(line: String, _stage: int) -> void: heard.append(line))
+		var tower := planet == "verdance"
 		var spoken := 0
 		for i: int in o.chain.size():
 			var d: Dictionary = o.chain[i]
-			if not d.get("radio", false):
+			var radio := bool(d.get("radio", false))
+			if planet == "verdance" and not radio:
 				continue
+			var label := "%s: %s" % [planet, d["id"]]
 			o.step = i
+			GameState.flags["signal_tower"] = int(tower)
 			heard.clear()
 			for _attempt: int in 2:
 				o._narrate()
 				wren._process(60.0)
-			var line := tr(str(d["lines"][0]))
-			assert_eq(heard, [line], "%s: %s" % [planet, d["id"]])
-			assert_ne(_juno_says(o, d), line, "%s: %s belongs to WREN" % [planet, d["id"]])
-			spoken += 1
+			if radio:
+				assert_true(tower, label)
+				var lines: Array = d.get("lines", [])
+				assert_false(lines.is_empty(), label)
+				if not lines.is_empty():
+					var line := tr(str(lines[0]))
+					assert_eq(heard, [line], label)
+					spoken += 1
+			else:
+				assert_eq(heard, [], label)
+			tower = tower or d["id"] == "tower"
+		assert_true(tower, planet)
 		assert_gt(spoken, 0, planet)
 
 
-func test_juno_covers_ordinary_steps_and_radio_follow_ups_after_the_tower() -> void:
+func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 	for planet: String in PLANETS:
 		var o := _card(planet)
 		var custom: Dictionary = PlanetFiles.read(planet, "story.json").get("juno", {})
-		var tower := false
 		for i: int in o.chain.size():
+			o.step = i
 			var d: Dictionary = o.chain[i]
 			var id := str(d["id"])
-			if not tower:
-				tower = id == "tower"
-				continue
 			var lines: Array = d.get("lines", [])
-			if lines.is_empty():
+			if lines.is_empty() and not custom.has(id):
 				continue
-			o.step = i
-			if not d.get("radio", false):
-				o._narrate()
-				assert_eq((o.world as World).wren.queued(), 0, "%s: %s is Juno's" % [planet, id])
-				var expected := str(custom.get(id, lines[0]))
-				assert_eq(_juno_says(o, d), Objectives.glyphs(tr(expected)), "%s: %s" % [planet, id])
+			var juno := _juno_says(o, d)
+			var label := "%s: %s" % [planet, id]
+			if d.get("radio", false):
+				if not lines.is_empty():
+					assert_ne(juno, tr(str(lines[0])), label + " belongs to WREN")
+			else:
+				assert_ne(juno.strip_edges(), "", label + " has no speaker")
+				if planet == "tidewell" and id != "tower" and not lines.is_empty():
+					assert_eq(juno, Objectives.glyphs(tr(str(lines[0]))), label)
+				elif custom.has(id):
+					assert_eq(juno, Objectives.glyphs(tr(str(custom[id]))), label)
 			for k: int in range(1, lines.size()):
-				assert_eq(_juno_says(o, d), Objectives.glyphs(tr(str(lines[k]))), "%s: %s line %d" % [planet, id, k + 1])
-		assert_true(tower, planet)
+				assert_eq(juno, Objectives.glyphs(tr(str(lines[k]))), "%s line %d" % [label, k + 1])
+
+
+## Old saves already list silent steps in wren_steps. Juno uses his own record
+## and should only pick up the current job, with no backlog from earlier ones.
+func test_a_returning_player_hears_the_current_practical_step() -> void:
+	var o := _card("tidewell")
+	o.step = o.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("tw_base3")
+	assert_gte(o.step, 0)
+	GameState.flags["wren_steps"] = ["tw_dredger", "tw_haulbug", "tw_base3"]
+	var bar := Subtitles.new()
+	o.world.add_child(bar)
+	o._narrate()
+	assert_eq((o.world as World).wren.queued(), 0)
+	assert_eq(_settle(GuideVoice.new(), o), [tr(str(o.chain[o.step]["lines"][0]))])
+	assert_true(bar.is_busy("glim"))
+	assert_eq(GameState.flags.get("glim_guide", {}), {"tw_base3": true})
 
 
 func test_the_mangrove_hint_waits_for_wren_and_neither_repeats_on_continue() -> void:
