@@ -234,3 +234,75 @@ func test_loaded_water_follows_quality_without_rebuilding_the_lake() -> void:
 		assert_same(tile, sw._cell[_lake[0]])
 		assert_same(material, tile.material_override)
 	Settings.quality = old_quality
+
+
+## [soft-edges] Clean water beside dirty water: no hard step at the edge between two hexes.
+func test_neighbouring_hexes_meet_at_one_clarity() -> void:
+	var sw: SphereWater = _water()
+	var was: Array = _lake.map(func(c: int) -> float: return _cells.junk[c])
+	for i: int in _lake.size():
+		_cells.junk[_lake[i]] = float(i % 4) / 3.0
+	for c: int in _lake:
+		sw._build(c)
+	sw._flush_rims()
+	var seen: Dictionary = {}  # corner or edge middle -> the clarity the first hex shows there
+	var shared: int = 0
+	for c: int in _lake:
+		var corners: PackedVector3Array = _grid.corners(c)
+		var rim: PackedFloat32Array = sw._rim_of(c)
+		for k: int in corners.size():
+			var mid: Vector3 = (corners[k] + corners[(k + 1) % corners.size()]).normalized()
+			for at: Array in [[corners[k], rim[2 * k]], [mid, rim[2 * k + 1]]]:
+				var key: Vector3i = Vector3i(((at[0] as Vector3) * 1.0e5).round())
+				if seen.has(key):
+					shared += 1
+					assert_almost_eq(float(at[1]), float(seen[key]), 0.0001, "both hexes show the same water there")
+				seen[key] = at[1]
+	assert_gt(shared, 60)
+	var mi: MeshInstance3D = sw._cell[_lake[0]]
+	var rim0: PackedFloat32Array = sw._rim_of(_lake[0])
+	assert_eq(mi.get_instance_shader_parameter("rim_c"), Vector4(rim0[8], rim0[9], rim0[10], rim0[11]))
+	assert_eq(mi.get_instance_shader_parameter("clarity"), SphereWater.clearness(_cells.junk[_lake[0]]), "its middle keeps its own")
+	for i: int in _lake.size():
+		_cells.junk[_lake[i]] = was[i]
+
+
+func test_a_cleaned_hex_takes_its_neighbours_rims_along() -> void:
+	var sw: SphereWater = _water()
+	for c: int in _lake:
+		sw._build(c)
+	sw._flush_rims()
+	var nb: MeshInstance3D = sw._cell[_lake[1]]
+	var before: Array = ["rim_a", "rim_b", "rim_c"].map(func(p: String) -> Variant: return nb.get_instance_shader_parameter(p))
+	var was: float = _cells.junk[_lake[0]]
+	_cells.junk[_lake[0]] = 0.0
+	sw._tint(_lake[0])
+	for i: int in 100:
+		sw._ease_clarity(0.05)
+		sw._flush_rims()
+	assert_ne(["rim_a", "rim_b", "rim_c"].map(func(p: String) -> Variant: return nb.get_instance_shader_parameter(p)), before)
+	assert_true(sw._rims.is_empty(), "and then it rests")
+	_cells.junk[_lake[0]] = was
+
+
+## Ducks and turtles are set on the surface by SphereWater.fan_r: it is the one that is drawn.
+func test_a_swimmer_is_set_on_the_drawn_surface() -> void:
+	var sw: SphereWater = _water()
+	var off_land: float = 0.0
+	for c: int in _lake.slice(0, 6):
+		sw._build(c)
+		var mi: MeshInstance3D = sw.get_child(-1)
+		var tris: TriangleMesh = mi.mesh.generate_triangle_mesh()
+		var inv: Transform3D = mi.transform.affine_inverse()
+		var points: PackedVector3Array = SphereWater.fan(_grid, _terrain, c)
+		var up: Basis = SphereGrid.frame(_grid.centers[c])
+		for k: int in 24:
+			var d: Vector3 = (_grid.centers[c] * _terrain.R + (up * Vector3(cos(k * 2.4), 0, sin(k * 2.4))) * (0.4 + k * 0.17)).normalized()
+			var hit: Dictionary = tris.intersect_ray(inv * (d * (_terrain.R + 50.0)), inv.basis * -d)
+			assert_false(hit.is_empty())
+			if hit.is_empty():
+				continue
+			var drawn: float = (mi.transform * (hit["position"] as Vector3)).length()
+			assert_almost_eq(SphereWater.fan_r(points, d), drawn, 0.004)
+			off_land = maxf(off_land, absf(_terrain.ground(d).length() - SphereWater.BELOW_LAND - drawn))
+	gut.p("the land's own curve is up to %.3f m off it" % off_land)

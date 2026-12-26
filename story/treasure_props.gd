@@ -13,8 +13,12 @@ const TIN := Color(0.6, 0.62, 0.6)
 const WOOD := Color(0.42, 0.29, 0.18)
 const SEED_GREEN := Color(0.36, 0.42, 0.24)  # olive, never lime
 
-## The models, one file to a planet, and the small trinkets. (load: they use this file.)
-static var THINGS: Array = ["verdance", "ochre", "tidewell", "rime", "anvil", "trinkets_a", "trinkets_b"].map(func(p: String) -> GDScript: return load("res://story/things/%s.gd" % p))
+## The models: one file to a planet, a second one where a planet has more of them (<planet>_more.gd),
+## and the small trinkets. (load: they use this file.)
+static var THINGS: Array = ["verdance", "ochre", "ochre_more", "tidewell", "tidewell_more", "rime", "anvil", "trinkets_a", "trinkets_b"] \
+	.map(func(p: String) -> String: return "res://story/things/%s.gd" % p) \
+	.filter(func(path: String) -> bool: return ResourceLoader.exists(path)) \
+	.map(func(path: String) -> GDScript: return load(path))
 
 static var _mats: Dictionary = {}
 

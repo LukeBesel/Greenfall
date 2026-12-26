@@ -575,6 +575,7 @@ func _physics_process(_delta: float) -> void:
 	if _hand == null or all == null or not is_instance_valid(all.land.focus):
 		return
 	_hand.global_transform = _head()
+	_hand.visible = all.land.focus.is_visible_in_tree()  # aboard the rocket he is hidden, what he carries too
 
 
 ## Where Lumi carries things (above his bales, if he has any).

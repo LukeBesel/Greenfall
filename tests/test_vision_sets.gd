@@ -124,3 +124,12 @@ func test_the_people_stand_on_their_feet() -> void:
 		assert_between(box.end.y, 1.0 if kind == 2 else 1.5, 1.4 if kind == 2 else 2.0, "%s is as tall as people are" % who)
 		assert_lt(maxf(box.size.x, box.size.z), 1.2, "%s takes a person's room" % who)
 		mi.free()
+
+
+## PI, TAU and E are the shader language's own words: a shader that calls something of its own that does not
+## compile, and what it paints is bare and white. Tests without a window don't see it.
+func test_no_vision_shader_takes_the_languages_own_names() -> void:
+	var own := RegEx.create_from_string("(?m)^\\s*(const\\s+)?(float|int|vec[234]|mat[34])\\s+(PI|TAU|E)\\b")
+	for f: String in DirAccess.get_files_at("res://art/shaders/visions"):
+		if f.get_extension() in ["gdshader", "gdshaderinc"]:
+			assert_null(own.search(FileAccess.get_file_as_string("res://art/shaders/visions/" + f)), f)

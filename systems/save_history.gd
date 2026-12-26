@@ -169,6 +169,9 @@ static func loaded(path: String, d: Dictionary) -> void:
 
 ## Copies that read well but whose world could not be built (SaveManager._load_older): not tried again.
 static var _failed: Dictionary = {}
+## Held while copies are taken away: the profile is saved on the game's own thread, a world on another,
+## and both tidy the same folder.
+static var _tidying := Mutex.new()
 
 
 static func failed(path: String, stamp: float) -> void:
@@ -326,12 +329,14 @@ static func _name(path: String, stamp: float, tag: String) -> String:
 
 
 static func thin(path: String) -> void:
+	_tidying.lock()
 	var have := copies(path)
 	var stay := keepers(have)
 	for c: Dictionary in have:
 		if not stay.has(c["file"]):
 			DirAccess.remove_absolute(c["file"])
 	_cap(folder(path))
+	_tidying.unlock()
 
 
 ## Which of `have` (newest first) stay: {file: true}. The newest always does.
