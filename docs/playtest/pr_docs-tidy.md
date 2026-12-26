@@ -1,5 +1,7 @@
 Requested by Lucas
 
+**READY.** Papers only, nothing in the game changes. About 45 statements were checked against data and code, 1,707 links, none broken. Its tests were not run: they only check statements the papers make.
+
 **Tests asked for, no result yet.** Reviewed by a second helper, merged with `team/update-one` of 25 December (f58f42088).
 
 # Documents that match the game
