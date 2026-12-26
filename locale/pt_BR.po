@@ -7204,90 +7204,90 @@ msgstr "Melhore o foguete e depois desperte: %s"
 msgid "Wake the %s (%s)"
 msgstr "Desperte: %s (%s)"
 
-#: planet/sites/hub_purpose.gd:375 tools/ui_audit_run.gd:1195
+#: planet/sites/hub_purpose.gd:391 tools/ui_audit_run.gd:1195
 msgid "E   Wake the %s  (%s)"
 msgstr "E   Despertar: %s  (%s)"
 
-#: planet/sites/hub_purpose.gd:376
+#: planet/sites/hub_purpose.gd:392
 msgid "%s: asleep. %s"
 msgstr "%s: dormindo. %s"
 
-#: planet/sites/hub_purpose.gd:381
+#: planet/sites/hub_purpose.gd:397
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr "O foguete só consegue abastecer %d bases. Melhore-o na bancada."
 
-#: planet/sites/hub_purpose.gd:397
+#: planet/sites/hub_purpose.gd:413
 msgid "Waking the %s needs %s."
 msgstr "Para despertar (%s) faltam %s."
 
-#: planet/sites/hub_purpose.gd:426
+#: planet/sites/hub_purpose.gd:442
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s acordou. %s continua limpando quando você seguir viagem."
 
-#: planet/sites/hub_purpose.gd:469
+#: planet/sites/hub_purpose.gd:485
 msgid "%s grows: level %d."
 msgstr "%s cresce: nível %d."
 
-#: planet/sites/hub_purpose.gd:534
+#: planet/sites/hub_purpose.gd:550
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "Limpa sozinha · %.1f hexágonos/min"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:553
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · cerca de %.1f hexágonos/min no total"
 
-#: planet/sites/hub_purpose.gd:542
+#: planet/sites/hub_purpose.gd:558
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d robô trabalhando"
 msgstr[1] "%d robôs trabalhando"
 
-#: planet/sites/hub_purpose.gd:567
+#: planet/sites/hub_purpose.gd:583
 msgid "Home: %s%% clean"
 msgstr "Casa: %s%% limpa"
 
-#: planet/sites/hub_purpose.gd:569
+#: planet/sites/hub_purpose.gd:585
 msgid "Awake: %s%% clean"
 msgstr "Acordada: %s%% limpa"
 
-#: planet/sites/hub_purpose.gd:571 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:587 ui/rocket_picker.gd:222
 msgid "New"
 msgstr "Nova"
 
-#: planet/sites/hub_purpose.gd:574
+#: planet/sites/hub_purpose.gd:590
 msgid "Asleep: %d of %d hexes clean"
 msgstr "Dormindo: %d de %d hexágonos limpos"
 
-#: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
+#: planet/sites/hub_purpose.gd:611 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
 #: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:946
 msgid "%d of %d bases clean"
 msgstr "%d de %d bases limpas"
 
-#: planet/sites/hub_purpose.gd:598
+#: planet/sites/hub_purpose.gd:614
 msgid "%s   BASES %d/%d"
 msgstr "%s   BASES %d/%d"
 
-#: planet/sites/hub_purpose.gd:600 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:616 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr "%s   %s%% LIMPO"
 
-#: planet/sites/hub_purpose.gd:739
+#: planet/sites/hub_purpose.gd:755
 msgid "This base is awake. Next: fly to %s."
 msgstr "Esta base acordou. A seguir: voe para %s."
 
-#: planet/sites/hub_purpose.gd:746 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:762 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "As %d bases acordaram. Construa o propulsor no foguete."
 
-#: planet/sites/hub_purpose.gd:1156
+#: planet/sites/hub_purpose.gd:1172
 msgid "100% restored"
 msgstr "100% restaurado"
 
-#: planet/sites/hub_purpose.gd:1163
+#: planet/sites/hub_purpose.gd:1179
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · Áreas das bases · %s%% limpo"
 
-#: planet/sites/hub_purpose.gd:1173
+#: planet/sites/hub_purpose.gd:1189
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 

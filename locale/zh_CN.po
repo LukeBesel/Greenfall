@@ -7203,89 +7203,89 @@ msgstr "先升级火箭，再唤醒%s"
 msgid "Wake the %s (%s)"
 msgstr "唤醒：%s（%s）"
 
-#: planet/sites/hub_purpose.gd:375 tools/ui_audit_run.gd:1195
+#: planet/sites/hub_purpose.gd:391 tools/ui_audit_run.gd:1195
 msgid "E   Wake the %s  (%s)"
 msgstr "E   唤醒：%s  （%s）"
 
-#: planet/sites/hub_purpose.gd:376
+#: planet/sites/hub_purpose.gd:392
 msgid "%s: asleep. %s"
 msgstr "%s：沉睡中。%s"
 
-#: planet/sites/hub_purpose.gd:381
+#: planet/sites/hub_purpose.gd:397
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr "火箭只能给 %d 座基地送补给。去工作台升级火箭吧。"
 
-#: planet/sites/hub_purpose.gd:397
+#: planet/sites/hub_purpose.gd:413
 msgid "Waking the %s needs %s."
 msgstr "唤醒%s需要 %s。"
 
-#: planet/sites/hub_purpose.gd:426
+#: planet/sites/hub_purpose.gd:442
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "%s醒来了。你离开以后，%s会继续清理。"
 
-#: planet/sites/hub_purpose.gd:469
+#: planet/sites/hub_purpose.gd:485
 msgid "%s grows: level %d."
 msgstr "%s升级了：等级 %d。"
 
-#: planet/sites/hub_purpose.gd:534
+#: planet/sites/hub_purpose.gd:550
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "自动清理 · 每分钟 %.1f 格"
 
-#: planet/sites/hub_purpose.gd:537
+#: planet/sites/hub_purpose.gd:553
 msgid "%s · about %.1f hexes/min total"
 msgstr "%s · 合计每分钟约 %.1f 格"
 
-#: planet/sites/hub_purpose.gd:542
+#: planet/sites/hub_purpose.gd:558
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "%d 台机器人在工作"
 
-#: planet/sites/hub_purpose.gd:567
+#: planet/sites/hub_purpose.gd:583
 msgid "Home: %s%% clean"
 msgstr "家：已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:569
+#: planet/sites/hub_purpose.gd:585
 msgid "Awake: %s%% clean"
 msgstr "已醒来：已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:571 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:587 ui/rocket_picker.gd:222
 msgid "New"
 msgstr "新基地"
 
-#: planet/sites/hub_purpose.gd:574
+#: planet/sites/hub_purpose.gd:590
 msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
-#: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
+#: planet/sites/hub_purpose.gd:611 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
 #: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:946
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
-#: planet/sites/hub_purpose.gd:598
+#: planet/sites/hub_purpose.gd:614
 msgid "%s   BASES %d/%d"
 msgstr "%s   基地 %d/%d"
 
-#: planet/sites/hub_purpose.gd:600 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:616 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr "%s   已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:739
+#: planet/sites/hub_purpose.gd:755
 msgid "This base is awake. Next: fly to %s."
 msgstr "这座基地醒来了。下一步：飞往%s。"
 
-#: planet/sites/hub_purpose.gd:746 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:762 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "%d 座基地全都醒来了。去火箭那里造推进器吧。"
 
-#: planet/sites/hub_purpose.gd:1156
+#: planet/sites/hub_purpose.gd:1172
 msgid "100% restored"
 msgstr "已恢复 100%"
 
-#: planet/sites/hub_purpose.gd:1163
+#: planet/sites/hub_purpose.gd:1179
 msgid "%s · Base areas · %s%% clean"
 msgstr "%s · 基地周边 · 已清理 %s%%"
 
-#: planet/sites/hub_purpose.gd:1173
+#: planet/sites/hub_purpose.gd:1189
 msgid "%s  ·  the %s"
 msgstr "%s  ·  %s"
 
