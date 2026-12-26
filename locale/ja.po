@@ -19652,8 +19652,8 @@ msgid "Keep cleaning: it comes up by itself."
 msgstr "そうじを続けよう。ひとりでに生えてくる。"
 
 #: data/codex.json:plants.grass2.desc
-msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
-msgstr "ちょっとぼさぼさのいとこ。株になって育ち、小さな甲虫がその間に住むのが好き。"
+msgid "Meadow grass has a slightly scruffier cousin. It grows in clumps. Little beetles like to make a home in the gaps."
+msgstr "草原の草のいとこで、ちょっとだけぼさぼさ。株になって生える。株と株のすきまは、小さな甲虫のお気に入りのすみかだ。"
 
 #: data/codex.json:plants.celandine.name
 msgid "Celandine"
@@ -19676,8 +19676,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "しま模様の花。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.gazania.desc
-msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
-msgstr "やせた土でも、日が差すとすぐにしま模様の花びらが開く。"
+msgid "Poor soil won't stop it. The moment the sun comes out, the striped petals open."
+msgstr "どんなにやせた土でもおかまいなし。お日さまが顔を出すと、しま模様の花びらもぱっと開く。"
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19700,8 +19700,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "はじめは黄色、やがて白いわた毛。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
-msgstr "種は一つずつ、小さな白いパラシュートにぶら下がっている。風がひと吹きすれば、みんな飛んでいく。"
+msgid "One tiny white parachute, one seed dangling underneath. A single gust can send the whole lot flying."
+msgstr "小さな白いパラシュートに、種が一つずつぶら下がっている。風がひと吹きすれば、みんなそろって飛んでいく。"
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19848,8 +19848,8 @@ msgid "Build one at the Bot Bay."
 msgstr "ボットベイで作ろう。"
 
 #: data/codex.json:robots.scoopie.desc
-msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
-msgstr "スコップアームが一本の小さな清掃ロボット。大きなゴミの山を見つけると鼻歌が出る。"
+msgid "One little cleaner, one scoop arm. You know it's found a good pile of trash when the humming starts."
+msgstr "小さな清掃ロボットに、スコップアームが一本。鼻歌が聞こえてきたら、いいゴミの山を見つけたしるしだ。"
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19916,16 +19916,16 @@ msgid "Build one at the Bot Bay on Ochre."
 msgstr "Ochreのボットベイで作ろう。"
 
 #: data/codex.json:robots.sand_sifter.desc
-msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
-msgstr "やわらかくて太いタイヤを4つはいた、砂をふるいにかけるロボット。ドラムがくるくる回って、砂は下に落ち、ゴミだけが残る。"
+msgid "Four fat, soft tyres carry a drum that turns and turns. The sand falls through. The trash stays for the ride."
+msgstr "太くてやわらかいタイヤが四つ。その上でドラムがくるくる回る。砂はふるいを通って下へ。ゴミはそのまま乗っていく。"
 
 #: data/codex.json:robots.dredger.hint data/story_arc.json:planets.tidewell.ways
 msgid "Build one at the Bot Bay on Tidewell."
 msgstr "Tidewellのボットベイで作ろう。"
 
 #: data/codex.json:robots.dredger.desc
-msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
-msgstr "小さなクレーンをのせた平らなフロート。グラブが海にしずんで、ゴミをつかみ、しずくをたらしながら上がってくる。"
+msgid "A little crane rides on a flat float. Its grab dips into the sea and closes on the trash. A bit of the sea comes up too, then drips back in."
+msgstr "平らなフロートに小さなクレーン。グラブが海にもぐってゴミをつかむ。海も少しだけついてきて、ぽたぽたと落ちる。"
 
 #: data/codex.json:robots.scrap_cutter.hint
 msgid "Build one at the Bot Bay on Anvil."
@@ -20204,8 +20204,8 @@ msgid "An old crowd barrier, out between the bases."
 msgstr "古い人よけの柵。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.concrete_road_barrier_02.desc
-msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
-msgstr "見物人を着陸パッドに近づけないためのバリア。見物人はとっくにいない。バリアはとても仕事熱心だった。"
+msgid "Their job was to keep the crowd back from the pad. The crowd left a long time ago. The barriers are still on duty."
+msgstr "見物人を着陸パッドに近づけないのが仕事だった。見物人はとっくにいなくなった。バリアは今も勤務中だ。"
 
 #: data/codex.json:frontiers.dust_flats.name data/frontiers.json:kinds[dust_flats].name data/junk.json:biomes.dust_flats.name
 msgid "Dust Flats"
@@ -20368,8 +20368,8 @@ msgid "Where: Blooming hexes, or greener."
 msgstr "場所：花ざかり以上に緑のヘックス。"
 
 #: data/codex.json:animals.rabbit.desc
-msgid "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."
-msgstr "かじれる緑があると、すぐにウサギがやってくる。ぴょんと跳ねて、ぴたっと止まって、Lumiが急に近づくとジグザグに逃げていく。"
+msgid "A little green to nibble and the rabbits are back. Hop, hop, stop. If Lumi comes at them too fast, off they go in zigzags."
+msgstr "かじれる緑が少しでもあれば、すぐにウサギがやってくる。ぴょん、ぴょん、ぴたっ。Lumiが勢いよく近づくと、ジグザグに逃げていく。"
 
 #: data/codex.json:animals.deer.name data/fauna.json:species[deer].name
 msgid "Roe Deer"
@@ -20404,8 +20404,8 @@ msgid "Where: Flowers on Lush hexes, by day."
 msgstr "場所：昼間の、豊かなヘックスの花。"
 
 #: data/codex.json:animals.bee.desc
-msgid "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."
-msgstr "花といっしょにミツバチが帰ってきた。満開の花壇にはそれぞれ小さな羽音がある。"
+msgid "A flower bed in full bloom hums quietly to itself. The bees came back with the flowers."
+msgstr "満開の花壇が小さな声で鼻歌を歌っている。花といっしょにミツバチも帰ってきたのだ。"
 
 #: data/codex.json:animals.songbird.name data/fauna.json:species[songbird].name
 msgid "Robin"
@@ -20416,8 +20416,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "場所：昼間の繁栄ヘックス。"
 
 #: data/codex.json:animals.songbird.desc
-msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
-msgstr "コマドリは姿が見えるずっと前から歌声が聞こえる。あんなに小さな鳥なのに、よく通る声だ。"
+msgid "You hear the song long before you see the robin. Once you do, you wonder where such a little bird keeps it all."
+msgstr "コマドリは姿が見えるずっと前から歌声が聞こえる。やっと見つけると不思議になる。あの小さな体のどこに、あれだけの歌が入っているんだろう。"
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -20452,8 +20452,8 @@ msgid "Where: Clean lakes beside green shores."
 msgstr "場所：岸辺が緑のきれいな湖。"
 
 #: data/codex.json:animals.duck.desc
-msgid "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."
-msgstr "カモはすいすい泳ぎ、おしりを上げて餌をあさり、なんにでも大声で文句を言う。きれいな湖と緑の岸辺さえあれば満足なんだ。"
+msgid "All a duck asks for is a clean lake with a green shore. Give it that and it paddles about, feeds with its tail in the air and complains loudly about everything."
+msgstr "カモの望みは、きれいな湖と緑の岸辺だけ。両方そろうと、すいすい泳ぎ、尾を上げて餌をあさり、何にでも大声で文句を言う。"
 
 #: data/codex.json:animals.frog.name data/fauna.json:species[frog].name
 msgid "Green Frog"
@@ -20464,8 +20464,8 @@ msgid "Where: Lake shores once they're green."
 msgstr "場所：緑になった湖のほとり。"
 
 #: data/codex.json:animals.frog.desc
-msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
-msgstr "カエルは水辺に座って、夕方になると歌う。近づきすぎると、ぽちゃん。水の中へ。"
+msgid "In the evening the frogs sit and sing at the water's edge. Come too close and the last note is a plop."
+msgstr "夕方、カエルたちは水辺に座って歌う。近づきすぎると、最後の一音はぽちゃん。"
 
 #: data/codex.json:animals.lizard.name data/fauna.json:species[lizard].name
 msgid "Sand Lizard"
@@ -20476,8 +20476,8 @@ msgid "Where: Clean desert or foundry ground, by day."
 msgstr "場所：昼間の、砂漠や鋳造所の星のきれいな地面。"
 
 #: data/codex.json:animals.lizard.desc
-msgid "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."
-msgstr "トカゲは日が当たっているあいだ、掃除された地面でひなたぼっこをして、影がかかると一瞬で消えてしまう。"
+msgid "A lizard basks on a sunny patch of swept ground. A shadow passes over it. Now it's just a patch of ground."
+msgstr "掃除のすんだ地面で、トカゲがひなたぼっこ。影がさっと横切る。もう、ただの日なただ。"
 
 #: data/codex.json:animals.fennec.name data/fauna.json:species[fennec].name
 msgid "Fennec Fox"
@@ -20524,8 +20524,8 @@ msgid "Where: Green ground on the ice moon."
 msgstr "場所：氷の月の緑の地面。"
 
 #: data/codex.json:animals.arctic_fox.desc
-msgid "White as the snow it hunts on. It shows up when the first green does, curious about the change."
-msgstr "狩り場の雪と同じくらい白い。最初の緑が芽ばえるとやってきて、変化に興味しんしん。"
+msgid "White on white when it hunts in the snow. The first patch of green brings the fox over for a closer look."
+msgstr "真っ白な雪の上で、真っ白なキツネが狩りをする。緑がほんの少し顔を出すと、さっそく近くまで見にくる。"
 
 #: data/codex.json:animals.heron.name data/fauna.json:species[heron].name
 msgid "Grey Heron"
@@ -20732,8 +20732,8 @@ msgid "See who could use a hand."
 msgstr "手を貸せる相手をさがそう。"
 
 #: data/codex.json:activities.favours.desc
-msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
-msgstr "仲間からLumiに小さな頼みごと。途中で手を止めても、また続きから始められる。急ぐことはない。"
+msgid "The crew has a few small jobs for Lumi. Only time for half a job? The other half will keep."
+msgstr "仲間からLumiに、小さな頼みごとがいくつか。半分しかできそうにない？　残りの半分は、また今度でいい。"
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"
@@ -48675,6 +48675,51 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
+#~ msgstr "ちょっとぼさぼさのいとこ。株になって育ち、小さな甲虫がその間に住むのが好き。"
+
+#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+#~ msgstr "やせた土でも、日が差すとすぐにしま模様の花びらが開く。"
+
+#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+#~ msgstr "種は一つずつ、小さな白いパラシュートにぶら下がっている。風がひと吹きすれば、みんな飛んでいく。"
+
+#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+#~ msgstr "スコップアームが一本の小さな清掃ロボット。大きなゴミの山を見つけると鼻歌が出る。"
+
+#~ msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
+#~ msgstr "やわらかくて太いタイヤを4つはいた、砂をふるいにかけるロボット。ドラムがくるくる回って、砂は下に落ち、ゴミだけが残る。"
+
+#~ msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
+#~ msgstr "小さなクレーンをのせた平らなフロート。グラブが海にしずんで、ゴミをつかみ、しずくをたらしながら上がってくる。"
+
+#~ msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
+#~ msgstr "見物人を着陸パッドに近づけないためのバリア。見物人はとっくにいない。バリアはとても仕事熱心だった。"
+
+#~ msgid "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."
+#~ msgstr "かじれる緑があると、すぐにウサギがやってくる。ぴょんと跳ねて、ぴたっと止まって、Lumiが急に近づくとジグザグに逃げていく。"
+
+#~ msgid "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."
+#~ msgstr "花といっしょにミツバチが帰ってきた。満開の花壇にはそれぞれ小さな羽音がある。"
+
+#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+#~ msgstr "コマドリは姿が見えるずっと前から歌声が聞こえる。あんなに小さな鳥なのに、よく通る声だ。"
+
+#~ msgid "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."
+#~ msgstr "カモはすいすい泳ぎ、おしりを上げて餌をあさり、なんにでも大声で文句を言う。きれいな湖と緑の岸辺さえあれば満足なんだ。"
+
+#~ msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
+#~ msgstr "カエルは水辺に座って、夕方になると歌う。近づきすぎると、ぽちゃん。水の中へ。"
+
+#~ msgid "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."
+#~ msgstr "トカゲは日が当たっているあいだ、掃除された地面でひなたぼっこをして、影がかかると一瞬で消えてしまう。"
+
+#~ msgid "White as the snow it hunts on. It shows up when the first green does, curious about the change."
+#~ msgstr "狩り場の雪と同じくらい白い。最初の緑が芽ばえるとやってきて、変化に興味しんしん。"
+
+#~ msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+#~ msgstr "仲間からLumiに小さな頼みごと。途中で手を止めても、また続きから始められる。急ぐことはない。"
 
 #~ msgid "The last job here was closing the glass over the seedlings."
 #~ msgstr "最後の仕事は苗の上のガラスぶたを閉めることだった。"

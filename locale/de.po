@@ -19686,8 +19686,8 @@ msgid "Keep cleaning: it comes up by itself."
 msgstr "Mach weiter sauber: Es wächst von selbst."
 
 #: data/codex.json:plants.grass2.desc
-msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
-msgstr "Ein etwas struppigerer Cousin. Es wächst in Horsten, und kleine Käfer wohnen gern dazwischen."
+msgid "Meadow grass has a slightly scruffier cousin. It grows in clumps. Little beetles like to make a home in the gaps."
+msgstr "Das Wiesengras hat einen etwas struppigeren Vetter. Er wächst in Büscheln. In den Lücken dazwischen wohnen gern kleine Käfer."
 
 #: data/codex.json:plants.celandine.name
 msgid "Celandine"
@@ -19710,8 +19710,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "Eine gestreifte Blume. Sie wächst von selbst auf sauberem Boden."
 
 #: data/codex.json:plants.gazania.desc
-msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
-msgstr "Selbst auf kargem Boden öffnen sich die gestreiften Blütenblätter, sobald die Sonne scheint."
+msgid "Poor soil won't stop it. The moment the sun comes out, the striped petals open."
+msgstr "Der Boden kann noch so karg sein. Kaum zeigt sich die Sonne, da zeigen sich auch schon die gestreiften Blütenblätter."
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19734,8 +19734,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "Erst gelb, dann eine weiße Pusteblume. Wächst von selbst auf sauberem Boden."
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
-msgstr "Jeder Samen hängt an einem kleinen weißen Fallschirm. Ein Windstoß trägt sie alle davon."
+msgid "One tiny white parachute, one seed dangling underneath. A single gust can send the whole lot flying."
+msgstr "Unter jedem winzigen weißen Fallschirm hängt ein Samen. Ein einziger Windstoß kann sie alle davontragen."
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19882,8 +19882,8 @@ msgid "Build one at the Bot Bay."
 msgstr "Bau einen in der Bot-Bucht."
 
 #: data/codex.json:robots.scoopie.desc
-msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
-msgstr "Dieser kleine Roboter hat einen Schaufelarm. Bei einem ordentlichen Haufen Müll fängt er an zu summen."
+msgid "One little cleaner, one scoop arm. You know it's found a good pile of trash when the humming starts."
+msgstr "Ein kleiner Putzroboter, ein einziger Schaufelarm. Sobald er summt, weißt du, dass er einen ordentlichen Haufen Müll gefunden hat."
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19950,16 +19950,16 @@ msgid "Build one at the Bot Bay on Ochre."
 msgstr "Bau einen in der Bot-Bucht auf Ochre."
 
 #: data/codex.json:robots.sand_sifter.desc
-msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
-msgstr "Ein Sieb auf vier weichen, dicken Reifen. Seine Trommel dreht sich und dreht sich, der Sand fällt durch, und der Müll bleibt zurück."
+msgid "Four fat, soft tyres carry a drum that turns and turns. The sand falls through. The trash stays for the ride."
+msgstr "Vier dicke, weiche Reifen tragen eine Trommel, die sich dreht und dreht. Der Sand rieselt durch. Der Müll fährt mit."
 
 #: data/codex.json:robots.dredger.hint data/story_arc.json:planets.tidewell.ways
 msgid "Build one at the Bot Bay on Tidewell."
 msgstr "Bau einen in der Bot-Bucht auf Tidewell."
 
 #: data/codex.json:robots.dredger.desc
-msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
-msgstr "Ein flaches Floß mit einem kleinen Kran. Sein Greifer taucht ins Meer, packt den Müll und kommt tropfend wieder hoch."
+msgid "A little crane rides on a flat float. Its grab dips into the sea and closes on the trash. A bit of the sea comes up too, then drips back in."
+msgstr "Ein kleiner Kran auf einem flachen Floß. Sein Greifer taucht ins Meer und packt den Müll. Ein bisschen Meer kommt auch mit hoch und tropft wieder herunter."
 
 #: data/codex.json:robots.scrap_cutter.hint
 msgid "Build one at the Bot Bay on Anvil."
@@ -20238,8 +20238,8 @@ msgid "An old crowd barrier, out between the bases."
 msgstr "Eine alte Absperrung, zwischen den Basen."
 
 #: data/codex.json:landmarks.concrete_road_barrier_02.desc
-msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
-msgstr "Absperrungen, die die Menge vom Platz fernhielten. Die Menge ist längst weg. Die Absperrungen haben ihren Job sehr ernst genommen."
+msgid "Their job was to keep the crowd back from the pad. The crowd left a long time ago. The barriers are still on duty."
+msgstr "Sie sollten die Menge von der Plattform fernhalten. Die Leute sind längst fort. Die Absperrungen sind immer noch im Dienst."
 
 #: data/codex.json:frontiers.dust_flats.name data/frontiers.json:kinds[dust_flats].name data/junk.json:biomes.dust_flats.name
 msgid "Dust Flats"
@@ -20402,8 +20402,8 @@ msgid "Where: Blooming hexes, or greener."
 msgstr "Wo: blumige Hexfelder oder grünere."
 
 #: data/codex.json:animals.rabbit.desc
-msgid "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."
-msgstr "Kaninchen kommen, sobald es etwas Grünes zum Knabbern gibt. Sie hoppeln, erstarren und schlagen Haken, wenn Lumi auf sie zustürmt."
+msgid "A little green to nibble and the rabbits are back. Hop, hop, stop. If Lumi comes at them too fast, off they go in zigzags."
+msgstr "Kaum gibt es etwas Grünes zum Knabbern, sind die Kaninchen da. Hopp, hopp, ganz still. Saust Lumi auf sie zu, schlagen sie Haken und sind weg."
 
 #: data/codex.json:animals.deer.name data/fauna.json:species[deer].name
 msgid "Roe Deer"
@@ -20438,8 +20438,8 @@ msgid "Where: Flowers on Lush hexes, by day."
 msgstr "Wo: Blumen auf üppigen Hexfeldern, tagsüber."
 
 #: data/codex.json:animals.bee.desc
-msgid "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."
-msgstr "Die Bienen kamen mit den Blüten zurück. Jedes Blumenbeet in voller Blüte bekommt sein eigenes kleines Summen."
+msgid "A flower bed in full bloom hums quietly to itself. The bees came back with the flowers."
+msgstr "Wenn ein Beet in voller Blüte steht, summt es leise vor sich hin. Mit den Blumen sind auch die Bienen zurückgekehrt."
 
 #: data/codex.json:animals.songbird.name data/fauna.json:species[songbird].name
 msgid "Robin"
@@ -20450,8 +20450,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "Wo: blühende Hexfelder, tagsüber."
 
 #: data/codex.json:animals.songbird.desc
-msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
-msgstr "Du hörst ein Rotkehlchen lange, bevor du es siehst. Für so einen kleinen Vogel singt es ganz schön laut."
+msgid "You hear the song long before you see the robin. Once you do, you wonder where such a little bird keeps it all."
+msgstr "Du hörst den Gesang lange, bevor du das Rotkehlchen siehst. Und dann fragst du dich, wie so viel Musik in so einen kleinen Vogel passt."
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -20486,8 +20486,8 @@ msgid "Where: Clean lakes beside green shores."
 msgstr "Wo: saubere Seen mit grünem Ufer."
 
 #: data/codex.json:animals.duck.desc
-msgid "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."
-msgstr "Enten paddeln, gründeln mit dem Hinterteil in der Luft und beschweren sich lautstark über alles. Ein sauberer See mit grünem Ufer ist alles, was sie verlangen."
+msgid "All a duck asks for is a clean lake with a green shore. Give it that and it paddles about, feeds with its tail in the air and complains loudly about everything."
+msgstr "Eine Ente verlangt nur einen sauberen See mit grünem Ufer. Hat sie beides, paddelt sie umher, gründelt mit dem Bürzel in der Luft und beschwert sich lautstark über alles."
 
 #: data/codex.json:animals.frog.name data/fauna.json:species[frog].name
 msgid "Green Frog"
@@ -20498,8 +20498,8 @@ msgid "Where: Lake shores once they're green."
 msgstr "Wo: Seeufer, sobald sie grün sind."
 
 #: data/codex.json:animals.frog.desc
-msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
-msgstr "Frösche sitzen am Wasserrand und singen am Abend. Kommst du zu nah: plopp, ab ins Wasser."
+msgid "In the evening the frogs sit and sing at the water's edge. Come too close and the last note is a plop."
+msgstr "Abends sitzen die Frösche am Ufer und singen. Kommst du zu nah, macht der letzte Ton plumps."
 
 #: data/codex.json:animals.lizard.name data/fauna.json:species[lizard].name
 msgid "Sand Lizard"
@@ -20510,8 +20510,8 @@ msgid "Where: Clean desert or foundry ground, by day."
 msgstr "Wo: sauberer Boden auf der Wüsten- oder Gießereiwelt, tagsüber."
 
 #: data/codex.json:animals.lizard.desc
-msgid "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."
-msgstr "Eidechsen liegen auf gefegtem Boden, solange die Sonne ihn wärmt, und verschwinden blitzschnell, wenn ein Schatten auf sie fällt."
+msgid "A lizard basks on a sunny patch of swept ground. A shadow passes over it. Now it's just a patch of ground."
+msgstr "Eine Eidechse sonnt sich auf einem gefegten Fleckchen Erde. Ein Schatten fällt auf sie. Schon ist da nur noch ein Fleckchen Erde."
 
 #: data/codex.json:animals.fennec.name data/fauna.json:species[fennec].name
 msgid "Fennec Fox"
@@ -20558,8 +20558,8 @@ msgid "Where: Green ground on the ice moon."
 msgstr "Wo: grüner Boden auf dem Eismond."
 
 #: data/codex.json:animals.arctic_fox.desc
-msgid "White as the snow it hunts on. It shows up when the first green does, curious about the change."
-msgstr "Weiß wie der Schnee, auf dem er jagt. Er taucht mit dem ersten Grün auf, neugierig, was sich da verändert."
+msgid "White on white when it hunts in the snow. The first patch of green brings the fox over for a closer look."
+msgstr "Weiß auf Weiß jagt der Polarfuchs im Schnee. Den ersten grünen Fleck muss er sich gleich aus der Nähe ansehen."
 
 #: data/codex.json:animals.heron.name data/fauna.json:species[heron].name
 msgid "Grey Heron"
@@ -20766,8 +20766,8 @@ msgid "See who could use a hand."
 msgstr "Schau, wer Hilfe braucht."
 
 #: data/codex.json:activities.favours.desc
-msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
-msgstr "Die Crew hat ein paar kleine Aufgaben für Lumi. Du kannst mittendrin aufhören und später weitermachen. Das hat Zeit."
+msgid "The crew has a few small jobs for Lumi. Only time for half a job? The other half will keep."
+msgstr "Die Crew hat ein paar kleine Aufgaben für Lumi. Nur Zeit für die Hälfte? Die andere Hälfte kann warten."
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"
@@ -48709,6 +48709,51 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
+#~ msgstr "Ein etwas struppigerer Cousin. Es wächst in Horsten, und kleine Käfer wohnen gern dazwischen."
+
+#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+#~ msgstr "Selbst auf kargem Boden öffnen sich die gestreiften Blütenblätter, sobald die Sonne scheint."
+
+#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+#~ msgstr "Jeder Samen hängt an einem kleinen weißen Fallschirm. Ein Windstoß trägt sie alle davon."
+
+#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+#~ msgstr "Dieser kleine Roboter hat einen Schaufelarm. Bei einem ordentlichen Haufen Müll fängt er an zu summen."
+
+#~ msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
+#~ msgstr "Ein Sieb auf vier weichen, dicken Reifen. Seine Trommel dreht sich und dreht sich, der Sand fällt durch, und der Müll bleibt zurück."
+
+#~ msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
+#~ msgstr "Ein flaches Floß mit einem kleinen Kran. Sein Greifer taucht ins Meer, packt den Müll und kommt tropfend wieder hoch."
+
+#~ msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
+#~ msgstr "Absperrungen, die die Menge vom Platz fernhielten. Die Menge ist längst weg. Die Absperrungen haben ihren Job sehr ernst genommen."
+
+#~ msgid "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."
+#~ msgstr "Kaninchen kommen, sobald es etwas Grünes zum Knabbern gibt. Sie hoppeln, erstarren und schlagen Haken, wenn Lumi auf sie zustürmt."
+
+#~ msgid "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."
+#~ msgstr "Die Bienen kamen mit den Blüten zurück. Jedes Blumenbeet in voller Blüte bekommt sein eigenes kleines Summen."
+
+#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+#~ msgstr "Du hörst ein Rotkehlchen lange, bevor du es siehst. Für so einen kleinen Vogel singt es ganz schön laut."
+
+#~ msgid "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."
+#~ msgstr "Enten paddeln, gründeln mit dem Hinterteil in der Luft und beschweren sich lautstark über alles. Ein sauberer See mit grünem Ufer ist alles, was sie verlangen."
+
+#~ msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
+#~ msgstr "Frösche sitzen am Wasserrand und singen am Abend. Kommst du zu nah: plopp, ab ins Wasser."
+
+#~ msgid "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."
+#~ msgstr "Eidechsen liegen auf gefegtem Boden, solange die Sonne ihn wärmt, und verschwinden blitzschnell, wenn ein Schatten auf sie fällt."
+
+#~ msgid "White as the snow it hunts on. It shows up when the first green does, curious about the change."
+#~ msgstr "Weiß wie der Schnee, auf dem er jagt. Er taucht mit dem ersten Grün auf, neugierig, was sich da verändert."
+
+#~ msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+#~ msgstr "Die Crew hat ein paar kleine Aufgaben für Lumi. Du kannst mittendrin aufhören und später weitermachen. Das hat Zeit."
 
 #~ msgid "The last job here was closing the glass over the seedlings."
 #~ msgstr "Zum Schluss schlossen sie die Glasdeckel über den Setzlingen."

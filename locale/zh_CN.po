@@ -19652,8 +19652,8 @@ msgid "Keep cleaning: it comes up by itself."
 msgstr "继续清理：它会自己长出来。"
 
 #: data/codex.json:plants.grass2.desc
-msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
-msgstr "一位稍微乱糟糟的表亲。它成丛生长，小甲虫喜欢住在草丛之间。"
+msgid "Meadow grass has a slightly scruffier cousin. It grows in clumps. Little beetles like to make a home in the gaps."
+msgstr "草甸草有个表亲，模样稍微乱了点。它一丛一丛地长，小甲虫就爱在草丛的空隙里安家。"
 
 #: data/codex.json:plants.celandine.name
 msgid "Celandine"
@@ -19676,8 +19676,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "一种带条纹的花。会在干净的地面上自己长出来。"
 
 #: data/codex.json:plants.gazania.desc
-msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
-msgstr "哪怕土壤贫瘠，太阳一出来，带条纹的花瓣就会张开。"
+msgid "Poor soil won't stop it. The moment the sun comes out, the striped petals open."
+msgstr "土再贫瘠也没关系。太阳一露面，带条纹的花瓣就跟着舒展开了。"
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19700,8 +19700,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "先是黄的，后来变成白绒球。会在干净的地面上自己长出来。"
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
-msgstr "每颗种子都挂在一顶白色的小降落伞下。一阵风就能把它们全带走。"
+msgid "One tiny white parachute, one seed dangling underneath. A single gust can send the whole lot flying."
+msgstr "每顶白色的小降落伞下都挂着一颗种子。风一吹，就能把它们全带走。"
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19848,8 +19848,8 @@ msgid "Build one at the Bot Bay."
 msgstr "在机器人舱建造一台。"
 
 #: data/codex.json:robots.scoopie.desc
-msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
-msgstr "这台小清洁机器人只有一只铲臂。找到一大堆垃圾，它就哼起歌来。"
+msgid "One little cleaner, one scoop arm. You know it's found a good pile of trash when the humming starts."
+msgstr "小小的清洁机器人，只有一只铲臂。一听见它哼起歌来，就知道它找到了一大堆垃圾。"
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19916,16 +19916,16 @@ msgid "Build one at the Bot Bay on Ochre."
 msgstr "在 Ochre 的机器人舱建造一台。"
 
 #: data/codex.json:robots.sand_sifter.desc
-msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
-msgstr "一台装着四个又软又胖轮胎的筛沙机。它的滚筒转呀转，沙子漏下去，垃圾就留了下来。"
+msgid "Four fat, soft tyres carry a drum that turns and turns. The sand falls through. The trash stays for the ride."
+msgstr "四个又粗又软的轮胎上，滚筒转呀转。沙子从筛孔里漏下去，垃圾倒搭上了便车。"
 
 #: data/codex.json:robots.dredger.hint data/story_arc.json:planets.tidewell.ways
 msgid "Build one at the Bot Bay on Tidewell."
 msgstr "在 Tidewell 的机器人舱建造一台。"
 
 #: data/codex.json:robots.dredger.desc
-msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
-msgstr "一只带小吊车的平底浮台。它的抓斗沉进海里，夹住垃圾，再滴着水升上来。"
+msgid "A little crane rides on a flat float. Its grab dips into the sea and closes on the trash. A bit of the sea comes up too, then drips back in."
+msgstr "平底浮台上有台小吊车。抓斗探进海里，夹住垃圾。还顺带捎上来一点海水，又一滴一滴地落回去。"
 
 #: data/codex.json:robots.scrap_cutter.hint
 msgid "Build one at the Bot Bay on Anvil."
@@ -20204,8 +20204,8 @@ msgid "An old crowd barrier, out between the bases."
 msgstr "一道旧的人群护栏，在基地之间的野外。"
 
 #: data/codex.json:landmarks.concrete_road_barrier_02.desc
-msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
-msgstr "把人群挡在停机坪外的屏障。人群早已离去。屏障却把工作看得非常认真。"
+msgid "Their job was to keep the crowd back from the pad. The crowd left a long time ago. The barriers are still on duty."
+msgstr "它们的任务是把人群挡在停机坪外。人们早就走了，屏障还在站岗。"
 
 #: data/codex.json:frontiers.dust_flats.name data/frontiers.json:kinds[dust_flats].name data/junk.json:biomes.dust_flats.name
 msgid "Dust Flats"
@@ -20368,8 +20368,8 @@ msgid "Where: Blooming hexes, or greener."
 msgstr "出没：开花或更绿的六角格。"
 
 #: data/codex.json:animals.rabbit.desc
-msgid "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."
-msgstr "只要有绿色的东西可啃，兔子马上就来了。它们蹦一蹦、愣一愣；要是 Lumi 冲过去，它们就左拐右拐地逃走。"
+msgid "A little green to nibble and the rabbits are back. Hop, hop, stop. If Lumi comes at them too fast, off they go in zigzags."
+msgstr "一有点绿色的东西可啃，兔子就来了。蹦一下，再蹦一下，忽然一动不动。Lumi 要是冲过来，它们就左一拐右一拐地跑远了。"
 
 #: data/codex.json:animals.deer.name data/fauna.json:species[deer].name
 msgid "Roe Deer"
@@ -20404,8 +20404,8 @@ msgid "Where: Flowers on Lush hexes, by day."
 msgstr "出没：白天，茂盛六角格的花丛。"
 
 #: data/codex.json:animals.bee.desc
-msgid "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."
-msgstr "蜜蜂随着花开回来了。每一片盛开的花床都有自己的嗡嗡声。"
+msgid "A flower bed in full bloom hums quietly to itself. The bees came back with the flowers."
+msgstr "花开满了，花坛也轻轻哼起了歌。花回来了，蜜蜂也跟着回来了。"
 
 #: data/codex.json:animals.songbird.name data/fauna.json:species[songbird].name
 msgid "Robin"
@@ -20416,8 +20416,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "出没：白天，繁茂的六角格。"
 
 #: data/codex.json:animals.songbird.desc
-msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
-msgstr "还没看见知更鸟，就先听见它的歌声了。小小的鸟，嗓门可真大。"
+msgid "You hear the song long before you see the robin. Once you do, you wonder where such a little bird keeps it all."
+msgstr "老远就听见了歌声，好半天才看见知更鸟。等看到它，又忍不住想，这么小的鸟，哪儿装得下这么多歌呢？"
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -20452,8 +20452,8 @@ msgid "Where: Clean lakes beside green shores."
 msgstr "出没：岸边有绿意的干净湖泊。"
 
 #: data/codex.json:animals.duck.desc
-msgid "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."
-msgstr "鸭子划着水，屁股朝天地觅食，还大声抱怨着一切。它们只要一片干净的湖和绿色的湖岸就满足了。"
+msgid "All a duck asks for is a clean lake with a green shore. Give it that and it paddles about, feeds with its tail in the air and complains loudly about everything."
+msgstr "鸭子只求湖水干净，岸边有片绿。两样都有了，它就四处划水，尾巴朝天地找吃的，还要扯开嗓子，什么都抱怨一番。"
 
 #: data/codex.json:animals.frog.name data/fauna.json:species[frog].name
 msgid "Green Frog"
@@ -20464,8 +20464,8 @@ msgid "Where: Lake shores once they're green."
 msgstr "出没：变绿后的湖岸。"
 
 #: data/codex.json:animals.frog.desc
-msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
-msgstr "青蛙坐在水边，傍晚时唱起歌来。靠得太近的话，扑通，就跳进水里了。"
+msgid "In the evening the frogs sit and sing at the water's edge. Come too close and the last note is a plop."
+msgstr "傍晚，青蛙坐在水边唱歌。要是靠得太近，最后一个音就是扑通一声。"
 
 #: data/codex.json:animals.lizard.name data/fauna.json:species[lizard].name
 msgid "Sand Lizard"
@@ -20476,8 +20476,8 @@ msgid "Where: Clean desert or foundry ground, by day."
 msgstr "出没：白天，沙漠或铸造世界的干净地面。"
 
 #: data/codex.json:animals.lizard.desc
-msgid "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."
-msgstr "有太阳时，蜥蜴会趴在打扫过的地面上取暖；影子一落下，它们眨眼就不见了。"
+msgid "A lizard basks on a sunny patch of swept ground. A shadow passes over it. Now it's just a patch of ground."
+msgstr "一只蜥蜴趴在扫干净的地上晒太阳。影子从它身上一掠而过，转眼就只剩一块空地了。"
 
 #: data/codex.json:animals.fennec.name data/fauna.json:species[fennec].name
 msgid "Fennec Fox"
@@ -20524,8 +20524,8 @@ msgid "Where: Green ground on the ice moon."
 msgstr "出没：冰卫星的绿地。"
 
 #: data/codex.json:animals.arctic_fox.desc
-msgid "White as the snow it hunts on. It shows up when the first green does, curious about the change."
-msgstr "白得像它捕猎时踩着的雪。第一抹绿色出现时，它也来了，对这变化充满好奇。"
+msgid "White on white when it hunts in the snow. The first patch of green brings the fox over for a closer look."
+msgstr "雪地里捕猎，白的是雪，白的也是狐狸。第一抹绿刚一冒头，狐狸就好奇地凑过来看。"
 
 #: data/codex.json:animals.heron.name data/fauna.json:species[heron].name
 msgid "Grey Heron"
@@ -20732,8 +20732,8 @@ msgid "See who could use a hand."
 msgstr "看看谁需要帮忙。"
 
 #: data/codex.json:activities.favours.desc
-msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
-msgstr "大伙儿想请 Lumi 帮几个小忙。做到一半也可以先放下，回头再接着做。不急。"
+msgid "The crew has a few small jobs for Lumi. Only time for half a job? The other half will keep."
+msgstr "大伙儿有几件小事想请 Lumi 帮忙。只来得及做一半？另一半，等你回来再做。"
 
 #: data/cradle.json:heirlooms[green_thumb].name
 msgid "Green Thumb"
@@ -48675,6 +48675,51 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "A slightly scruffier cousin. It grows in clumps, and small beetles like to live between them."
+#~ msgstr "一位稍微乱糟糟的表亲。它成丛生长，小甲虫喜欢住在草丛之间。"
+
+#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+#~ msgstr "哪怕土壤贫瘠，太阳一出来，带条纹的花瓣就会张开。"
+
+#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+#~ msgstr "每颗种子都挂在一顶白色的小降落伞下。一阵风就能把它们全带走。"
+
+#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+#~ msgstr "这台小清洁机器人只有一只铲臂。找到一大堆垃圾，它就哼起歌来。"
+
+#~ msgid "A sifter on four soft, fat tyres. Its drum turns and turns, the sand falls through, and the trash stays behind."
+#~ msgstr "一台装着四个又软又胖轮胎的筛沙机。它的滚筒转呀转，沙子漏下去，垃圾就留了下来。"
+
+#~ msgid "A flat float with a little crane. Its grab drops into the sea, closes on the trash and comes back up dripping."
+#~ msgstr "一只带小吊车的平底浮台。它的抓斗沉进海里，夹住垃圾，再滴着水升上来。"
+
+#~ msgid "Barriers that kept the crowd back from the pad. The crowd has been gone a long time. The barriers took their job very seriously."
+#~ msgstr "把人群挡在停机坪外的屏障。人群早已离去。屏障却把工作看得非常认真。"
+
+#~ msgid "Rabbits arrive as soon as there is something green to nibble. They hop, freeze, and zig-zag away if Lumi rushes them."
+#~ msgstr "只要有绿色的东西可啃，兔子马上就来了。它们蹦一蹦、愣一愣；要是 Lumi 冲过去，它们就左拐右拐地逃走。"
+
+#~ msgid "Bees came back with the blooms. Every flower bed in full bloom gets its own little hum."
+#~ msgstr "蜜蜂随着花开回来了。每一片盛开的花床都有自己的嗡嗡声。"
+
+#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+#~ msgstr "还没看见知更鸟，就先听见它的歌声了。小小的鸟，嗓门可真大。"
+
+#~ msgid "Ducks paddle, dabble with their tails in the air and complain loudly about everything. A clean lake with a green shore is all they ask."
+#~ msgstr "鸭子划着水，屁股朝天地觅食，还大声抱怨着一切。它们只要一片干净的湖和绿色的湖岸就满足了。"
+
+#~ msgid "Frogs sit at the water's edge and sing in the evening. Get too close and plop: into the water they go."
+#~ msgstr "青蛙坐在水边，傍晚时唱起歌来。靠得太近的话，扑通，就跳进水里了。"
+
+#~ msgid "Lizards bask on swept ground while the sun is on it and vanish in a blink when a shadow falls on them."
+#~ msgstr "有太阳时，蜥蜴会趴在打扫过的地面上取暖；影子一落下，它们眨眼就不见了。"
+
+#~ msgid "White as the snow it hunts on. It shows up when the first green does, curious about the change."
+#~ msgstr "白得像它捕猎时踩着的雪。第一抹绿色出现时，它也来了，对这变化充满好奇。"
+
+#~ msgid "The crew has a few small jobs for Lumi. Start one and leave it half done if you like. It can wait."
+#~ msgstr "大伙儿想请 Lumi 帮几个小忙。做到一半也可以先放下，回头再接着做。不急。"
 
 #~ msgid "The last job here was closing the glass over the seedlings."
 #~ msgstr "收工前最后一件事，是给幼苗盖好玻璃。"
