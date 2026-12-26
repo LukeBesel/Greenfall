@@ -7,6 +7,10 @@ const Props := preload("res://planet/planets/rime/jobs/pulse_props.gd")
 const REPAIR := {"id": "pulse", "count": 5}
 
 
+class Page extends Node:
+	var is_open := false
+
+
 class Yard extends Node3D:
 	var orbit: SliceOrbit
 	var patch: Patch
@@ -14,6 +18,7 @@ class Yard extends Node3D:
 	var objectives: Objectives
 	var field: SphereField
 	var doc_view: DocumentView
+	var codex: Page
 	var launching := false
 
 
@@ -98,11 +103,12 @@ func _yard_at_bend() -> void:
 	_yard.patch = Pilot.new()
 	_yard.add_child(_yard.patch)
 	_yard.doc_view = autofree(DocumentView.new())
+	_yard.codex = autofree(Page.new())
 	_yard.interactables = Interactables.new()
 	_yard.add_child(_yard.interactables)
 	var grid := SphereGrid.for_freq(4, 10.0)
 	_yard.field = SphereField.new(grid, SphereTerrain.new(grid, 17), SphereCells.new(grid.cell_count()), 17)
-	_yard.field.hex_hub[1] = Walk.SITE
+	_yard.field.hex_hub[1] = 0
 	_yard.field.hex_water[1] = 0
 	_yard.field.hex_clean[1] = 0
 	_yard.orbit = SliceOrbit.new()
@@ -251,7 +257,12 @@ func test_leave_after_two_checks_and_reload_mid_pipe() -> void:
 	_walk._process(12.0)
 	assert_eq(Walk.stage(_save()), Walk.COIL)
 	_yard.patch.global_position = _walk.global_position
-	_walk._process(0.1)
+	# A non-pausing page must not consume the bearing for the journey back.
+	_yard.codex.is_open = true
+	_walk._process(0.3)
+	assert_eq(Walk.stage(_save()), Walk.COIL)
+	_yard.codex.is_open = false
+	_walk._process(0.3)
 	assert_eq(Walk.stage(_save()), Walk.RETURN)
 	assert_eq(_walk.global_position, _stops[0].global_position)
 	_yard.patch.global_position = _walk.global_position

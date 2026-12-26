@@ -114,7 +114,7 @@ func _free_to_walk() -> bool:
 	var story := world.get("objectives") as Objectives
 	if story != null and story.step >= 0 and story.step < story.chain.size() and story.chain[story.step].has("trail"):
 		return false
-	return not (_job.reading() or StoryScene.busy(world) or Races.on_screen(world) or Surprises.holds(world))
+	return not (_job.reading() or StoryScene.taken(world) or Races.on_screen(world) or Surprises.holds(world))
 
 
 ## The live rack, or its original point on the same patch of ground after
