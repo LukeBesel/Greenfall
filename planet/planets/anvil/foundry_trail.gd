@@ -82,6 +82,17 @@ func flight(site: int, pos: Vector3, near: float = 700.0) -> int:
 	return site
 
 
+## Before a chapter's last film: `s` seconds, then as long as a screen or another story picture is up. The pause menu
+## and the map can be opened in those seconds, and the film ran out behind them, unseen. False: he is off with the
+## rocket by now, there is nothing to show.
+func stage_free(who: Node, s: float) -> bool:
+	await StoryScene.wait(who, s, false)
+	while StoryScene.screen_over(world) or StoryScene.juno_open(world) or StoryScene.busy(world):
+		await StoryScene.frame(who)
+	var sites: OrbitSites = OrbitSites.of(world)
+	return not bool(world.get("launching")) and (sites == null or sites.hop == null or not sites.hop.flying)
+
+
 func _of(def: Dictionary) -> Node:
 	return chapters.get(str(def.get("trail")))
 

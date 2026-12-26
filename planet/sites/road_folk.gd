@@ -356,17 +356,23 @@ func take_gnome() -> void:
 	if lumi == null or not n.is_inside_tree():
 		_free("gnome")
 		return
+	_into_chest("gnome", n, lumi)
+
+
+## Off his place and into Lumi's chest, card and all.
+func _into_chest(id: String, n: Node3D, lumi: Node3D) -> void:
 	(n.get_node("Card") as Node3D).hide()
 	var from := n.global_position
 	var up := from.normalized()
+	var big := n.scale.x
 	var t := n.create_tween()
 	t.tween_method(func(k: float) -> void:
 		if is_instance_valid(lumi):
 			n.global_position = from.lerp(lumi.global_position + up * 0.7, k) + up * sin(k * PI) * 0.7
-			n.scale = Vector3.ONE * Props.BIG * lerpf(1.0, 0.15, k * k), 0.0, 1.0, 0.45)
+			n.scale = Vector3.ONE * big * lerpf(1.0, 0.15, k * k), 0.0, 1.0, 0.45)
 	t.tween_callback(func() -> void:
-		if live.has("gnome") and live["gnome"]["node"] == n:
-			_free("gnome"))
+		if live.has(id) and live[id]["node"] == n:
+			_free(id))
 
 
 func _pad() -> Transform3D:

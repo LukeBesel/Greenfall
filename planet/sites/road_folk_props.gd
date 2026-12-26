@@ -24,6 +24,13 @@ static func _node(parent: Node3D, nm: String, parts: Array, at: Vector3 = Vector
 	return mi
 
 
+## A round bar from a to b, for _node().
+static func rod(a: Vector3, b: Vector3, r: float, col: Color) -> Dictionary:
+	var way := b - a
+	var turn := Basis(Quaternion(Vector3.UP, way.normalized())) if way.normalized().y > -0.999 else Basis(Vector3.RIGHT, PI)
+	return ProcMesh.part(ProcMesh.capsule(r, way.length() + r * 2.0), Transform3D(turn, (a + b) * 0.5), col)
+
+
 ## A hitch-hiking gnome with a cardboard sign and his thumb out.
 static func gnome(with_sign: bool) -> Node3D:
 	var n := Node3D.new()
@@ -43,16 +50,21 @@ static func gnome(with_sign: bool) -> Node3D:
 	box.name = "Crate"
 	n.add_child(box)
 	body.position.y = CRATE_M
-	var card := Node3D.new()
-	card.name = "Card"
-	card.position = Vector3(0.40, 0, 0.10)
-	card.rotation_degrees = Vector3(-4, -8, -4)
-	n.add_child(card)
-	_node(card, "Board", [
+	n.add_child(card(HubPlan.hub_name("verdance", site_id())))
+	return n
+
+
+## The cardboard sign beside someone who wants a lift: where to.
+static func card(to: String) -> Node3D:
+	var n := Node3D.new()
+	n.name = "Card"
+	n.position = Vector3(0.40, 0, 0.10)
+	n.rotation_degrees = Vector3(-4, -8, -4)
+	_node(n, "Board", [
 		_p(ProcMesh.cyl(0.016, 0.018, 0.86, 8), Vector3(0, 0.43, -0.02), Color(0.46, 0.33, 0.2)),
 		_p(ProcMesh.box(Vector3(0.74, 0.36, 0.018)), Vector3(0, 0.88, 0), Color(0.72, 0.55, 0.36)),
 		_p(ProcMesh.box(Vector3(0.74, 0.012, 0.022)), Vector3(0, 0.80, 0), Color(0.62, 0.46, 0.29))], Vector3.ZERO, 0.95)
-	letters(card, HubPlan.hub_name("verdance", site_id()).to_upper(), Vector3(0, 0.885, 0.013), Vector2(0.66, 0.2), Color(0.14, 0.1, 0.08))
+	letters(n, to.to_upper(), Vector3(0, 0.885, 0.013), Vector2(0.66, 0.2), Color(0.14, 0.1, 0.08))
 	return n
 
 

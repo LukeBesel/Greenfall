@@ -324,6 +324,8 @@ func _input(event: InputEvent) -> void:
 
 
 func _status_text(stage: int) -> String:
+	if stage == 1 and ShaderPreheat.first_visit and not ShaderPreheat.first_time:
+		return tr("First visit, takes longer")
 	if not flight_destination.is_empty():
 		match stage:
 			0: return tr("Engines steady")
@@ -477,6 +479,7 @@ func _process(delta: float) -> void:
 		6:
 			if _scene_changed and get_tree().current_scene != null and _still_building():
 				target = maxf(target, 0.2 + 0.65 * BuildBudget.current.progress())
+				_status.text = _status_text(1)  # it learns now whether this is a first visit
 			elif _scene_changed and get_tree().current_scene != null:
 				BuildBudget.end()
 				_stage = 3

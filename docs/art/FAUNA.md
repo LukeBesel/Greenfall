@@ -129,3 +129,6 @@ through soft weights, painted fur, feathers, scales or shell with a normal map.
   `build_reindeer.py`) and wear the new body with `fauna_fur.gdshader`, which also blinks and shuts their eyes.
 - The cat's six coats are one mask picture: red light hair, green stripes, blue how soon a place turns white.
 - Anywhere else an animal is drawn: `FaunaModels.dress(material, mesh)`, or `FaunaModels.still(mesh)` if it stands still.
+- Anvil's small animals: `sculpt/anvil.py` (`sheet()` makes thin wings: bat, moth). Goat and kid: `cervids.py`, on the
+  bones of `build_anvil_goat.py`. The lizard in rust and slag: `reptiles.py`, id `lizard_marked`.
+- `skin_lift` (`FaunaRig.lift(k)`): a night scene brightens its animals (the fox and seal in Rime's ending).
