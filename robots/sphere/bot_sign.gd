@@ -9,6 +9,7 @@ extends MeshInstance3D
 const SHADER := preload("res://robots/sphere/bot_sign.gdshader")
 const DOT_M := 0.36
 const HELP_M := 1.7     # a "!" is this much larger
+const HELP_UP := 0.13    # and this much higher, clear of the pips below it
 const TURN := 0.7       # rad/s of the ring at work
 const SOFT := 5.0       # how quickly it changes
 const PROBLEM := Color(1.0, 0.47, 0.22)
@@ -57,6 +58,7 @@ func step(delta: float) -> void:
 			_now[key] = v
 			_mat.set_shader_parameter(key, v)
 	scale = Vector3.ONE * lerpf(1.0, HELP_M, _now["mark"])
+	position.y = BotBadge.LAMP_UP + HELP_UP * float(_now["mark"])
 	if float(_now["open"]) > 0.0 and not Settings.reduced_motion:
 		_turn = fmod(_turn + TURN * float(_now["open"]) * delta, TAU)
 		_mat.set_shader_parameter("turn", _turn)

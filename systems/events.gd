@@ -989,7 +989,7 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 ## body comes and goes with the distance.
 const HICCUP_NEAR_M: float = 12.0
 const HICCUP_FAR_M: float = 120.0
-const SIGN_TOP_M: float = 0.85  # the upper rim of its sign over the robot's head
+const SIGN_TOP_M: float = 0.9  # the upper rim of its sign over the robot's head
 
 func _start_hiccup_round(crew: SphereCrew) -> bool:
 	if crew == null or not crew.hiccup.is_empty():
