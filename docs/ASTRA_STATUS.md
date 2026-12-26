@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 18:35 UTC
+26 December 2026 · 18:39 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A19 · junk-anvil | `team/astra-junk-anvil` | claimed | — | None, starting at `032f45c84` | A pile there looks different from one on Verdance; same piece budget; nothing hollow, nothing floats | None |
+| A19 · junk-anvil | `team/astra-junk-anvil` · [5031dbe32](https://github.com/LukeBesel/Greenfall/commit/5031dbe326da62a9e6eb8b74664bf86a9eb7467a) | UNFINISHED | — | Crucible, wooden sand mould and lift chain pushed. Checked the first 12 meshes for solid geometry, support and budgets. Anvil’s globe table stays separate from the district. | Build six more foundry pieces. Check rolls, test code, review and render the three proof sheets. Not seen drawn in Godot. No import, GUT, reload or return trip here. | None |
 | A17 · junk-tidewell | `team/astra-junk-tidewell` · [5b9d7610f](https://github.com/LukeBesel/Greenfall/commit/5b9d7610f11d2e5e49d8706ccca66d501db8776c) | CODE READY | [#661](https://github.com/LukeBesel/Greenfall/pull/661) | Nine pieces in four grades. Read back and rebuilt 1,166,944 bytes. Reviewed three sheets, 36 meshes, label visibility, supports and 80,008 roll comparisons. Low uses 25.4% of close triangles. Second reader checked code, models and tests. | Not seen drawn in Godot. Run import, test_tidewell_salvage, pile and planet tests, both renderers High and Low, quit, reload and revisit. Native Node CLI unavailable. | None |
 | A16 · junk-ochre | `team/astra-junk-ochre` · [e55c85366](https://github.com/LukeBesel/Greenfall/commit/e55c85366b6fac60f416bf9c711de9bb34618f9a) | CODE READY | [#660](https://github.com/LukeBesel/Greenfall/pull/660) | Nine designs, 10 of 15 slots. Read back 1,184,676 bytes and rebuilt identically. All 36 geometry checks, supports, slot data and budgets passed. Low totals 25.2% of close triangles. Two readers inspected both sheets, source and test wiring. | Not seen drawn in Godot. Run import, test_ochre_salvage, planet and pile tests, both renderers High and Low, reload and revisit. No native Node CLI. | Please check the helmet scale on a sparse heap. The shared true_size list is outside A16. |
 | A18 · junk-rime | `team/astra-junk-rime` · [bc42fe6c8](https://github.com/LukeBesel/Greenfall/commit/bc42fe6c84f71710fb1f1508f1ae6bddb58d32c0) | CODE READY | [#659](https://github.com/LukeBesel/Greenfall/pull/659) | Nine pieces in four grades. V8 rebuild matched 1,121,240 bytes. Checked 36 meshes, closed geometry, contacts, overlapping faces, label support and old roll data. Reviewed close, Low and same-scale pairs. Second readers checked the source and tests. | Not seen drawn in Godot. Run import, test_rime_salvage, planet and pile suites, compare High and Low on both renderers, reload and revisit. No Node CLI. | None |
