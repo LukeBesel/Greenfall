@@ -41758,6 +41758,158 @@ msgstr "Ochreのガラスだ。海の向こうの誰かも、もう帰り道が�
 msgid "The Pan Light shines over the water."
 msgstr "塩田の灯りが水面を照らしている。"
 
+#: data/wakes/anvil.json:coilworks.line
+msgid "The crane at {base} lifts its first coil."
+msgstr "{base}のクレーンが最初のコイルを持ち上げる。"
+
+#: data/wakes/anvil.json:coilworks.chat[0].juno
+msgid "All that work to put it right back where it was."
+msgstr "あんなにがんばって、また同じ場所に戻すんだね。"
+
+#: data/wakes/anvil.json:furnace_row.line
+msgid "The canteen sign lights up at {base}."
+msgstr "{base}の食堂の看板に明かりがともる。"
+
+#: data/wakes/anvil.json:furnace_row.chat[0].juno
+msgid "I'll save you a seat by the window, Lumi."
+msgstr "Lumi、窓ぎわの席を取っておくね。"
+
+#: data/wakes/anvil.json:tipple_junction.line
+msgid "The signals at {base} turn green one by one."
+msgstr "{base}の信号が一つずつ青に変わる。"
+
+#: data/wakes/anvil.json:tipple_junction.chat[0].juno
+msgid "For a second I thought we'd hear a train."
+msgstr "一瞬、列車の音が聞こえるかと思ったよ。"
+
+#: data/wakes/anvil.json:slagback.line
+msgid "The winch at {base} hauls a load out of the pit."
+msgstr "{base}の巻き上げ機が穴の底から荷物を運び上げる。"
+
+#: data/wakes/anvil.json:slagback.chat[0].juno
+msgid "One little jolt and down came years of dust."
+msgstr "ちょっと揺れただけで、何年分ものほこりが落ちたね。"
+
+#: data/wakes/anvil.json:stillwater.line
+msgid "Water flows into the basin at {base} again."
+msgstr "{base}の水そうにまた水が流れ込む。"
+
+#: data/wakes/anvil.json:stillwater.chat[0].juno
+msgid "There's the float. I thought it was stuck to the bottom."
+msgstr "浮きが見えた。底にくっついたままかと思ったよ。"
+
+#: data/wakes/anvil.json:barge_cut.line
+msgid "The ore chute at {base} opens again."
+msgstr "{base}で鉱石の落とし口がまた開く。"
+
+#: data/wakes/anvil.json:barge_cut.chat[0].juno
+msgid "I'd have put a bigger tub under that."
+msgstr "ぼくならもっと大きな入れ物を下に置くよ。"
+
+#: data/wakes/anvil.json:bucket_bend.line
+msgid "The big wheel at {base} dips into the canal."
+msgstr "{base}の大きな車輪が運河の水に入る。"
+
+#: data/wakes/anvil.json:bucket_bend.chat[0].juno
+msgid "I was well out of the way. Still got wet."
+msgstr "あんなに離れてたのに、ぼくまでぬれたよ。"
+
+#: data/wakes/anvil.json:raincatch.line
+msgid "Rain spills from cup to cup at {base}."
+msgstr "{base}で雨水がカップからカップへ流れ落ちる。"
+
+#: data/wakes/anvil.json:raincatch.chat[0].juno
+msgid "That last splash in the barrel was my favourite."
+msgstr "最後にたるでポチャンって鳴るのが一番好き。"
+
+#: data/wakes/anvil.json:kiln_street.line
+msgid "All three kilns at {base} are warm again."
+msgstr "{base}の三つの窯にまた火が入る。"
+
+#: data/wakes/anvil.json:kiln_street.chat[0].juno
+msgid "Lumi, do you remember how cold we were on Rime?"
+msgstr "Lumi、Rimeであんなに寒かったの、覚えてる？"
+
+#: data/wakes/anvil.json:switchback_yard.line
+msgid "An iron ball rolls down the tracks at {base}."
+msgstr "{base}の線路を鉄の玉が転がり落ちる。"
+
+#: data/wakes/anvil.json:switchback_yard.chat[0].juno
+msgid "I nearly cheered when it hit the bell."
+msgstr "鐘に当たったとき、思わず声を上げそうになったよ。"
+
+#: data/wakes/anvil.json:roundhouse_end.line
+msgid "The turntable at {base} swings the engine round."
+msgstr "{base}の転車台が機関車の向きを変える。"
+
+#: data/wakes/anvil.json:roundhouse_end.chat[0].juno
+msgid "Eight doors. Which one would you pick?"
+msgstr "扉が八つ。きみならどれを選ぶ？"
+
+#: data/wakes/anvil.json:blackglass_cut.line
+msgid "A streak of light crosses the glass at {base}."
+msgstr "一筋の光が{base}のガラスを横切る。"
+
+#: data/wakes/anvil.json:blackglass_cut.chat[0].juno
+msgid "I could follow that light with my eyes shut."
+msgstr "目を閉じても、あの光を追えそうだね。"
+
+#: data/wakes/anvil.json:pipe_orchard.line
+msgid "A fine mist falls from the pipes at {base}."
+msgstr "{base}の管から細かな霧が降りてくる。"
+
+#: data/wakes/anvil.json:pipe_orchard.chat[0].juno
+msgid "I never saw a tree grow a rainbow before."
+msgstr "虹がなる木なんて、ぼく、初めて見たよ。"
+
+#: data/wakes/anvil.json:twin_flues.line
+msgid "Lights run along the bridge at {base}."
+msgstr "{base}の橋に次々と明かりがともる。"
+
+#: data/wakes/anvil.json:twin_flues.chat[0].juno
+msgid "You take the low note, Lumi. I'll take the high one."
+msgstr "Lumiは低い音ね。ぼくは高い方を出すよ。"
+
+#: data/wakes/anvil.json:ribbon_mill.line
+msgid "A ribbon of steel unrolls at {base}."
+msgstr "{base}で鋼のリボンがほどけていく。"
+
+#: data/wakes/anvil.json:ribbon_mill.chat[0].juno
+msgid "I never knew steel could flutter like that."
+msgstr "鋼があんなにひらひらするなんて知らなかったよ。"
+
+#: data/wakes/anvil.json:tallstack.line
+msgid "Light climbs the tower at {base}."
+msgstr "光が{base}の塔をのぼっていく。"
+
+#: data/wakes/anvil.json:tallstack.chat[0].juno
+msgid "A letter! Do you think it's for us?"
+msgstr "手紙だ！ぼくら宛てかな？"
+
+#: data/wakes/anvil.json:lantern_court.line
+msgid "Paper lanterns drift above the roofs of {base}."
+msgstr "{base}の屋根の上に紙のランタンが浮かぶ。"
+
+#: data/wakes/anvil.json:lantern_court.chat[0].juno
+msgid "I hope WREN can see these from up there."
+msgstr "上にいるWRENにも見えるといいな。"
+
+#: data/wakes/anvil.json:the_pour.line
+msgid "Three stoves at {base} let off steam."
+msgstr "{base}で三つの炉から順に湯気が上がる。"
+
+#: data/wakes/anvil.json:the_pour.chat[0].juno
+msgid "Look, Lumi. A few coals are still glowing."
+msgstr "見て、Lumi。まだ赤く光ってる炭があるよ。"
+
+#: data/wakes/anvil.json:old_smelt.line
+msgid "Vines climb the old steel frame at {base}."
+msgstr "{base}で古い鉄骨につるが伸びていく。"
+
+#: data/wakes/anvil.json:old_smelt.chat[0].juno
+msgid "I don't think they miss the roof."
+msgstr "屋根がなくても平気みたいだね。"
+
 #: data/wakes/ochre.json:fallen_wheel.line
 msgid "The {landmark} grinds slag into sand."
 msgstr "{landmark}が鉱さいをひいて砂にする。"

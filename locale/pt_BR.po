@@ -41792,6 +41792,158 @@ msgstr "Vidro de Ochre. Quem estiver lá fora já pode achar o caminho de casa."
 msgid "The Pan Light shines over the water."
 msgstr "A Luz das salinas brilha sobre a água."
 
+#: data/wakes/anvil.json:coilworks.line
+msgid "The crane at {base} lifts its first coil."
+msgstr "O guindaste da {base} ergue a primeira bobina."
+
+#: data/wakes/anvil.json:coilworks.chat[0].juno
+msgid "All that work to put it right back where it was."
+msgstr "Tanto trabalho pra deixar a bobina no mesmo lugar."
+
+#: data/wakes/anvil.json:furnace_row.line
+msgid "The canteen sign lights up at {base}."
+msgstr "O letreiro do refeitório da {base} acende."
+
+#: data/wakes/anvil.json:furnace_row.chat[0].juno
+msgid "I'll save you a seat by the window, Lumi."
+msgstr "Vou guardar um lugar pra você perto da janela, Lumi."
+
+#: data/wakes/anvil.json:tipple_junction.line
+msgid "The signals at {base} turn green one by one."
+msgstr "Os sinais do {base} ficam verdes um por um."
+
+#: data/wakes/anvil.json:tipple_junction.chat[0].juno
+msgid "For a second I thought we'd hear a train."
+msgstr "Por um instante achei que a gente ia ouvir um trem."
+
+#: data/wakes/anvil.json:slagback.line
+msgid "The winch at {base} hauls a load out of the pit."
+msgstr "O guincho da {base} puxa uma carga do fundo da mina."
+
+#: data/wakes/anvil.json:slagback.chat[0].juno
+msgid "One little jolt and down came years of dust."
+msgstr "Um tranco e lá se foram anos de poeira."
+
+#: data/wakes/anvil.json:stillwater.line
+msgid "Water flows into the basin at {base} again."
+msgstr "A água volta a correr para o tanque das {base}."
+
+#: data/wakes/anvil.json:stillwater.chat[0].juno
+msgid "There's the float. I thought it was stuck to the bottom."
+msgstr "Olha a boia. Achei que estivesse presa no fundo."
+
+#: data/wakes/anvil.json:barge_cut.line
+msgid "The ore chute at {base} opens again."
+msgstr "A calha de minério do {base} se abre de novo."
+
+#: data/wakes/anvil.json:barge_cut.chat[0].juno
+msgid "I'd have put a bigger tub under that."
+msgstr "Eu teria posto uma tina maior embaixo."
+
+#: data/wakes/anvil.json:bucket_bend.line
+msgid "The big wheel at {base} dips into the canal."
+msgstr "A grande roda da {base} mergulha no canal."
+
+#: data/wakes/anvil.json:bucket_bend.chat[0].juno
+msgid "I was well out of the way. Still got wet."
+msgstr "Eu estava bem longe. Mesmo assim me molhei."
+
+#: data/wakes/anvil.json:raincatch.line
+msgid "Rain spills from cup to cup at {base}."
+msgstr "No {base}, a água da chuva passa de uma caneca para outra."
+
+#: data/wakes/anvil.json:raincatch.chat[0].juno
+msgid "That last splash in the barrel was my favourite."
+msgstr "Gostei mais do barulhinho da água caindo no barril no fim."
+
+#: data/wakes/anvil.json:kiln_street.line
+msgid "All three kilns at {base} are warm again."
+msgstr "Os três fornos da {base} estão quentes de novo."
+
+#: data/wakes/anvil.json:kiln_street.chat[0].juno
+msgid "Lumi, do you remember how cold we were on Rime?"
+msgstr "Lumi, lembra do frio que a gente passou em Rime?"
+
+#: data/wakes/anvil.json:switchback_yard.line
+msgid "An iron ball rolls down the tracks at {base}."
+msgstr "Uma bola de ferro desce pelos trilhos do {base}."
+
+#: data/wakes/anvil.json:switchback_yard.chat[0].juno
+msgid "I nearly cheered when it hit the bell."
+msgstr "Quase gritei de alegria quando ela bateu no sino."
+
+#: data/wakes/anvil.json:roundhouse_end.line
+msgid "The turntable at {base} swings the engine round."
+msgstr "O girador do {base} vira a locomotiva."
+
+#: data/wakes/anvil.json:roundhouse_end.chat[0].juno
+msgid "Eight doors. Which one would you pick?"
+msgstr "Oito portas. Qual você escolheria?"
+
+#: data/wakes/anvil.json:blackglass_cut.line
+msgid "A streak of light crosses the glass at {base}."
+msgstr "Uma faixa de luz percorre a parede de vidro do {base}."
+
+#: data/wakes/anvil.json:blackglass_cut.chat[0].juno
+msgid "I could follow that light with my eyes shut."
+msgstr "Eu conseguiria seguir aquela luz de olhos fechados."
+
+#: data/wakes/anvil.json:pipe_orchard.line
+msgid "A fine mist falls from the pipes at {base}."
+msgstr "Uma névoa fina desce dos canos do {base}."
+
+#: data/wakes/anvil.json:pipe_orchard.chat[0].juno
+msgid "I never saw a tree grow a rainbow before."
+msgstr "Nunca vi uma árvore dar arco-íris."
+
+#: data/wakes/anvil.json:twin_flues.line
+msgid "Lights run along the bridge at {base}."
+msgstr "As luzes da ponte das {base} acendem uma a uma."
+
+#: data/wakes/anvil.json:twin_flues.chat[0].juno
+msgid "You take the low note, Lumi. I'll take the high one."
+msgstr "Você faz a nota grave, Lumi. Eu faço a aguda."
+
+#: data/wakes/anvil.json:ribbon_mill.line
+msgid "A ribbon of steel unrolls at {base}."
+msgstr "Uma fita de aço se desenrola na {base}."
+
+#: data/wakes/anvil.json:ribbon_mill.chat[0].juno
+msgid "I never knew steel could flutter like that."
+msgstr "Não sabia que o aço podia ondular assim."
+
+#: data/wakes/anvil.json:tallstack.line
+msgid "Light climbs the tower at {base}."
+msgstr "Uma luz sobe pela torre da {base}."
+
+#: data/wakes/anvil.json:tallstack.chat[0].juno
+msgid "A letter! Do you think it's for us?"
+msgstr "Uma carta! Será que é pra gente?"
+
+#: data/wakes/anvil.json:lantern_court.line
+msgid "Paper lanterns drift above the roofs of {base}."
+msgstr "Lanternas de papel flutuam sobre os telhados da {base}."
+
+#: data/wakes/anvil.json:lantern_court.chat[0].juno
+msgid "I hope WREN can see these from up there."
+msgstr "Tomara que WREN consiga ver lá de cima."
+
+#: data/wakes/anvil.json:the_pour.line
+msgid "Three stoves at {base} let off steam."
+msgstr "{base} solta três jatos de vapor."
+
+#: data/wakes/anvil.json:the_pour.chat[0].juno
+msgid "Look, Lumi. A few coals are still glowing."
+msgstr "Olha, Lumi. Ainda tem umas brasas acesas."
+
+#: data/wakes/anvil.json:old_smelt.line
+msgid "Vines climb the old steel frame at {base}."
+msgstr "Trepadeiras sobem pela estrutura de aço da {base}."
+
+#: data/wakes/anvil.json:old_smelt.chat[0].juno
+msgid "I don't think they miss the roof."
+msgstr "Acho que elas nem sentem falta do telhado."
+
 #: data/wakes/ochre.json:fallen_wheel.line
 msgid "The {landmark} grinds slag into sand."
 msgstr "A {landmark} mói a escória até virar areia."

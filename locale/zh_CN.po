@@ -41758,6 +41758,158 @@ msgstr "Ochre 的玻璃。外面的人，现在能找到回家的路了。"
 msgid "The Pan Light shines over the water."
 msgstr "盐田灯照亮了水面。"
 
+#: data/wakes/anvil.json:coilworks.line
+msgid "The crane at {base} lifts its first coil."
+msgstr "{base}的起重机吊起了第一卷钢材。"
+
+#: data/wakes/anvil.json:coilworks.chat[0].juno
+msgid "All that work to put it right back where it was."
+msgstr "忙了半天，又放回原来的地方了。"
+
+#: data/wakes/anvil.json:furnace_row.line
+msgid "The canteen sign lights up at {base}."
+msgstr "{base}的食堂招牌亮了。"
+
+#: data/wakes/anvil.json:furnace_row.chat[0].juno
+msgid "I'll save you a seat by the window, Lumi."
+msgstr "Lumi，我给你留个靠窗的位子。"
+
+#: data/wakes/anvil.json:tipple_junction.line
+msgid "The signals at {base} turn green one by one."
+msgstr "{base}的信号灯一盏接一盏变绿了。"
+
+#: data/wakes/anvil.json:tipple_junction.chat[0].juno
+msgid "For a second I thought we'd hear a train."
+msgstr "刚才有那么一瞬间，我还以为能听见火车声呢。"
+
+#: data/wakes/anvil.json:slagback.line
+msgid "The winch at {base} hauls a load out of the pit."
+msgstr "{base}的卷扬机从坑底提上来一斗矿渣。"
+
+#: data/wakes/anvil.json:slagback.chat[0].juno
+msgid "One little jolt and down came years of dust."
+msgstr "才轻轻一抖，积了好多年的灰就全掉了。"
+
+#: data/wakes/anvil.json:stillwater.line
+msgid "Water flows into the basin at {base} again."
+msgstr "水又流进了{base}的水池。"
+
+#: data/wakes/anvil.json:stillwater.chat[0].juno
+msgid "There's the float. I thought it was stuck to the bottom."
+msgstr "浮子起来了。我还以为它卡在池底了呢。"
+
+#: data/wakes/anvil.json:barge_cut.line
+msgid "The ore chute at {base} opens again."
+msgstr "{base}的矿石溜槽又打开了。"
+
+#: data/wakes/anvil.json:barge_cut.chat[0].juno
+msgid "I'd have put a bigger tub under that."
+msgstr "要是我，就在下面放个大点的桶。"
+
+#: data/wakes/anvil.json:bucket_bend.line
+msgid "The big wheel at {base} dips into the canal."
+msgstr "{base}的大轮子探进了运河里。"
+
+#: data/wakes/anvil.json:bucket_bend.chat[0].juno
+msgid "I was well out of the way. Still got wet."
+msgstr "我都躲得那么远了，还是被溅了一身水。"
+
+#: data/wakes/anvil.json:raincatch.line
+msgid "Rain spills from cup to cup at {base}."
+msgstr "在{base}，雨水从一个杯子流进下一个。"
+
+#: data/wakes/anvil.json:raincatch.chat[0].juno
+msgid "That last splash in the barrel was my favourite."
+msgstr "我最喜欢最后落进桶里的那声扑通。"
+
+#: data/wakes/anvil.json:kiln_street.line
+msgid "All three kilns at {base} are warm again."
+msgstr "{base}的三座窑都暖起来了。"
+
+#: data/wakes/anvil.json:kiln_street.chat[0].juno
+msgid "Lumi, do you remember how cold we were on Rime?"
+msgstr "Lumi，还记得咱们在Rime冻成什么样了吗？"
+
+#: data/wakes/anvil.json:switchback_yard.line
+msgid "An iron ball rolls down the tracks at {base}."
+msgstr "一颗铁球沿着{base}的铁轨滚了下来。"
+
+#: data/wakes/anvil.json:switchback_yard.chat[0].juno
+msgid "I nearly cheered when it hit the bell."
+msgstr "球撞响钟的时候，我差点就叫好了。"
+
+#: data/wakes/anvil.json:roundhouse_end.line
+msgid "The turntable at {base} swings the engine round."
+msgstr "{base}的转盘带着火车头转了起来。"
+
+#: data/wakes/anvil.json:roundhouse_end.chat[0].juno
+msgid "Eight doors. Which one would you pick?"
+msgstr "八扇门。换你会选哪一扇？"
+
+#: data/wakes/anvil.json:blackglass_cut.line
+msgid "A streak of light crosses the glass at {base}."
+msgstr "一道光从{base}的玻璃壁上划过。"
+
+#: data/wakes/anvil.json:blackglass_cut.chat[0].juno
+msgid "I could follow that light with my eyes shut."
+msgstr "就算闭着眼睛，我也能跟着那道光走。"
+
+#: data/wakes/anvil.json:pipe_orchard.line
+msgid "A fine mist falls from the pipes at {base}."
+msgstr "细密的水雾从{base}的管道里飘落。"
+
+#: data/wakes/anvil.json:pipe_orchard.chat[0].juno
+msgid "I never saw a tree grow a rainbow before."
+msgstr "我还是头一回见到树上长出彩虹呢。"
+
+#: data/wakes/anvil.json:twin_flues.line
+msgid "Lights run along the bridge at {base}."
+msgstr "{base}桥上的灯一盏接一盏亮了。"
+
+#: data/wakes/anvil.json:twin_flues.chat[0].juno
+msgid "You take the low note, Lumi. I'll take the high one."
+msgstr "Lumi，你唱低音，我唱高音。"
+
+#: data/wakes/anvil.json:ribbon_mill.line
+msgid "A ribbon of steel unrolls at {base}."
+msgstr "一条钢带在{base}缓缓展开。"
+
+#: data/wakes/anvil.json:ribbon_mill.chat[0].juno
+msgid "I never knew steel could flutter like that."
+msgstr "原来钢带也能这样随风飘动。"
+
+#: data/wakes/anvil.json:tallstack.line
+msgid "Light climbs the tower at {base}."
+msgstr "一道光沿着{base}的塔身向上移动。"
+
+#: data/wakes/anvil.json:tallstack.chat[0].juno
+msgid "A letter! Do you think it's for us?"
+msgstr "一封信！你说是写给咱们的吗？"
+
+#: data/wakes/anvil.json:lantern_court.line
+msgid "Paper lanterns drift above the roofs of {base}."
+msgstr "纸灯笼在{base}的屋顶上方飘过。"
+
+#: data/wakes/anvil.json:lantern_court.chat[0].juno
+msgid "I hope WREN can see these from up there."
+msgstr "希望WREN在上面也能看见这些灯。"
+
+#: data/wakes/anvil.json:the_pour.line
+msgid "Three stoves at {base} let off steam."
+msgstr "{base}的三座热风炉依次冒出蒸汽。"
+
+#: data/wakes/anvil.json:the_pour.chat[0].juno
+msgid "Look, Lumi. A few coals are still glowing."
+msgstr "Lumi，你看，还有几块炭在发红。"
+
+#: data/wakes/anvil.json:old_smelt.line
+msgid "Vines climb the old steel frame at {base}."
+msgstr "藤蔓顺着{base}的旧钢架往上爬。"
+
+#: data/wakes/anvil.json:old_smelt.chat[0].juno
+msgid "I don't think they miss the roof."
+msgstr "看来没有屋顶，它们也过得挺好。"
+
 #: data/wakes/ochre.json:fallen_wheel.line
 msgid "The {landmark} grinds slag into sand."
 msgstr "{landmark}把矿渣磨成了沙子。"
