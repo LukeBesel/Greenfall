@@ -10,6 +10,8 @@ extends Node3D
 ##                                            ~18 deg down, --play-dist m away, default 10)
 ##   --group=rabbit,mossback,skipper[;seal,longback]   models side by side for scale: <out>_group<N>_<view>.png
 ##   --sea=longback:0,driftbell:-0.35          these sit at that height in a water plane at y = 0
+##   --zoom=1.8                                closer
+##   --at=0.3                                  how far into its action a rig is (s)
 ##   --gait=G --head-pitch=P --tail=T          rig pose (phase with --phase; defaults: flying 1.2 / 0.9)
 
 var _jobs: Array = []  # [file name, ids, view]
@@ -118,10 +120,12 @@ func _process(_delta: float) -> void:
 		var bits: PackedStringArray = id0.split(":")
 		var r: FaunaRig = FaunaRig.make(bits[1])
 		add_child(r)
+		_water.visible = false
+		_floor.visible = false
 		r.set_coat(FaunaRig.CAT_COATS[int(bits[3]) % FaunaRig.CAT_COATS.size()] if bits.size() > 3 else {})
 		r.set_eyes_closed(1.0 if bits[2] == "Sleep" else 0.0)
 		r.play(bits[2], 1.0, 0.0)
-		r.advance(0.3)
+		r.advance(DevHooks.get_f("at", 0.3))
 		_cur.append(r)
 		var rr: float = DevHooks.get_f("rr", 0.42)
 		var rc := Vector3(0, DevHooks.get_f("rcy", 0.2), DevHooks.get_f("rcz", -0.05))
@@ -168,7 +172,7 @@ func _process(_delta: float) -> void:
 		"front": yaw = 0.0; pitch = 0.15
 		"back": yaw = PI + 0.5; pitch = 0.3
 		"play": yaw = 0.55; pitch = 0.32
-	var dist: float = r2 / tan(deg_to_rad(_cam.fov * 0.5)) * 1.05
+	var dist: float = r2 / tan(deg_to_rad(_cam.fov * 0.5)) * 1.05 / DevHooks.get_f("zoom", 1.0)
 	if ids.size() > 1:
 		# A row: frame its width (and height) rather than its diagonal.
 		dist = maxf(bounds.size.x * 0.55, bounds.size.y * 0.75) / tan(deg_to_rad(_cam.fov * 0.5)) * 1.15
@@ -210,6 +214,7 @@ func _instance(id: String, mesh: Mesh, at: Vector3, flying: bool) -> MultiMeshIn
 		if sid in ["fish", "frog", "turtle", "seal", "duck", "driftbell", "longback"]:  # as Fauna._batch
 			mat.set_shader_parameter("fur_rim", 0.12)
 			mat.set_shader_parameter("roughness_base", 0.5)
+		FaunaModels.dress(mat, mesh, id)
 		mi.material_override = mat
 	add_child(mi)
 	return mi

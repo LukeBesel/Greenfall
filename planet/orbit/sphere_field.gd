@@ -1206,6 +1206,8 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 		var r: float = sqrt(rng.randf()) * hex_size * 0.92
 		var a: float = rng.randf() * TAU
 		var d: Vector3 = into_cell(cell, (ctr + (f.x * cos(a) + f.z * sin(a)) * (r / grid.radius_m)).normalized())  # [v14qa]
+		if keep_out.is_valid() and bool(keep_out.call(d)):
+			d = _float_off(cell, d, k)
 		var fl: Array = FLOATERS[rng.randi() % FLOATERS.size()]
 		if fl[1] == "old_tyre" and (small_only.has(cell) or lift1_only.has(cell)):  # [v2feel] no heavy floaters at the start
 			fl = FLOATERS[0]
@@ -1232,6 +1234,23 @@ func _float_run(budget_us: int) -> PackedInt32Array:
 	_mz_done = out
 	_lay_catch_up(cell, left)  # [opus O040]
 	return out
+
+
+## Another spot in its cell for a floater that came down where something stands in the water (YardKeepOut).
+## Its own dice: every other piece lies as it always did. With no free spot it stays: a lake has no other
+## ground to put it on, and a cell that lost its last piece here could never be cleaned.
+func _float_off(cell: int, d: Vector3, k: int) -> Vector3:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash([seed_value, cell, k, 6073])
+	var ctr: Vector3 = grid.centers[cell]
+	var f: Basis = SphereGrid.frame(ctr)
+	for t: int in KEEP_OUT_TRIES * 2:
+		var r: float = sqrt(rng.randf()) * hex_size * 0.92
+		var a: float = rng.randf() * TAU
+		var to: Vector3 = into_cell(cell, (ctr + (f.x * cos(a) + f.z * sin(a)) * (r / grid.radius_m)).normalized())
+		if not bool(keep_out.call(to)):
+			return to
+	return d
 
 
 ## [opus O040] A cell laid across frames (materialize_step) reads as not made until its last piece,

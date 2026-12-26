@@ -887,6 +887,9 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		m.set_shader_parameter("restore", r * 0.85)
 		mi.material_override = m
 		mi.position = c
+		mi.set_meta("arc", deg_to_rad(QUARRY_ARC_DEG))
+		mi.set_meta("benches", [[13.4, top_h * 0.345], [18.1, top_h * 0.68], [23.2, top_h * 1.01]])
+		mi.add_to_group("anvil_terraces")  # goats live up on it (fauna/planets/anvil_life.gd)
 		root.add_child(mi)
 		# The pit floor: a slag pool (molten when ruined, a cooled crust then a pond's dark glass).
 		var pool := MeshInstance3D.new()
@@ -895,6 +898,8 @@ static func _slag_quarry(kit: AnvilEnv, root: Node3D, stage: int, restoration: f
 		pool.position = c + Vector3(0, 0.08, -1.0)
 		pool.material_override = AnvilSites.lava_material(heat)
 		pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		pool.set_meta("round", true)
+		pool.add_to_group("anvil_hot")  # animals keep off it
 		root.add_child(pool))
 	# The tipping rail: a trestle from the east up onto the top terrace, pot cars at its end, one
 	# tipped, its slag tongue frozen down the terrace faces.
@@ -1002,6 +1007,19 @@ static func wagon(b: KitMesh.Builder, t: Transform3D, loaded: bool, off: bool, k
 				b.add("dark_steel", KitMesh.bevel_cylinder(0.42, 0.14, 0.03, 12), tt * Transform3D(Basis(Vector3.RIGHT, PI * 0.5), Vector3(bx + wx, 0.45, sz2)))
 	for ex: float in [-1.0, 1.0]:
 		b.box("hazard", Vector3(0.3, 0.35, 1.6), tt * x(Vector3(ex * 4.35, 1.05, 0)), 0.03)
+	# Guard rails along both sides, out as far as the body leans: without them Lumi walked in under it,
+	# where no camera can see him. Thin square pipes: boxes with rounded edges cost a third of a wagon.
+	for sz3: float in [-1.0, 1.0]:
+		var out: float = 1.89 if off and sz3 > 0.0 else 1.54  # any further and the walk beside it is too narrow for him
+		var raised: bool = off and sz3 < 0.0  # a derailed one's other side: he would pass below them
+		var pipe := func(from: Vector3, to: Vector3) -> void:
+			b.rod("dark_steel", tt * from, tt * to, 0.059, 4)
+		for y: float in ([-0.2, 0.3, 0.8] if raised else [0.45, 0.85]):
+			pipe.call(Vector3(-3.9, y, sz3 * out), Vector3(3.9, y, sz3 * out))
+		for k2: int in 4:
+			var px: float = -3.6 + k2 * 2.4
+			pipe.call(Vector3(px, -0.2 if raised else 0.4, sz3 * (out - 0.06)), Vector3(px, 0.9, sz3 * (out - 0.06)))
+			pipe.call(Vector3(px, 0.9, sz3 * 0.95), Vector3(px, 0.9, sz3 * out))
 	if loaded:
 		b.add("rusty", KitMesh.pebble(3), tt * Transform3D(Basis.from_scale(Vector3(3.4, 0.8, 1.3)), Vector3(0, 3.0, 0)))
 
@@ -1565,6 +1583,7 @@ static func terrace_row(b: KitMesh.Builder, t: Transform3D, n: int, w: float, rn
 			var cht: Transform3D = ht * x(Vector3(w * 0.5, h + 1.6, -0.6))
 			b.box("brick", Vector3(0.9, 3.6, 1.6), cht, 0.03)
 			b.box("concrete", Vector3(1.05, 0.2, 1.75), cht * x(Vector3(0, 1.8, 0)), 0.02)
+			AnvilKit.lip(b, cht * Vector3(0, 2.5, 0))
 			for pz: float in [-0.4, 0.4]:
 				if broken and rng.randf() < 0.4:
 					continue

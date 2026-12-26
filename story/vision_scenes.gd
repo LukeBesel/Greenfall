@@ -532,6 +532,9 @@ class Birds extends Stage:
 		var m := ShaderMaterial.new()
 		m.shader = load("res://art/shaders/fauna.gdshader") as Shader
 		m.set_shader_parameter("coats", PackedVector3Array([Vector3(0.34, 0.3, 0.28), Vector3(0.28, 0.26, 0.26), Vector3(0.42, 0.37, 0.33), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1), Vector3(1, 1, 1)]))
+		FaunaModels.dress(m, mesh)
+		m.set_shader_parameter("look_tint", Vector3(0.42, 0.38, 0.36))
+		m.set_shader_parameter("look_amt", 0.75)
 		var xfs: Array[Transform3D] = []
 		var cu := PackedColorArray()
 		for i: int in 17:

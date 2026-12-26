@@ -32,10 +32,14 @@ func test_every_job_is_there_and_has_its_words() -> void:
 		assert_ne(str(step.get("done", "")), "", id)
 
 
+## A crew cleans while Lumi is at a long job. Three short ones come first, so that the middle bases do
+## not all begin the same way.
 func test_every_base_has_a_robot_before_its_job() -> void:
+	const SHORT: Array[String] = ["glasshouse_ridge", "weather_hut", "ferry_cut"]
 	for e: Dictionary in HubPlan.entries("rime"):
 		if int(e["site"]) == 0:
 			continue
 		var order: Array = HubPlan.chain("rime", int(e["site"])).map(func(s: Dictionary) -> String: return str(s["do"]))
-		assert_true(order.has("robot") and order.find("robot") < order.find("job"), str(e["id"]))
+		assert_true(order.has("robot"), str(e["id"]))
+		assert_eq(order.find("job") < order.find("robot"), str(e["id"]) in SHORT, str(e["id"]))
 		assert_eq(order[-1], "wake")
