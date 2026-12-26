@@ -182,7 +182,7 @@ func test_every_state_has_a_short_line_and_a_reason() -> void:
 		assert_true(CrewTalk.IDLE_LINE.has(why), "idle reason '%s' has a line" % why)
 		assert_lt(str(CrewTalk.IDLE_LINE[why]).length(), 50, "and it is short")
 	for st: int in [CrewTalk.WORK, CrewTalk.MOVE, CrewTalk.CARRY, CrewTalk.IDLE, CrewTalk.HELP, CrewTalk.HELLO]:
-		assert_eq(BotBadge.look(st, "clean").size(), 3)
+		assert_eq(BotBadge.look(st, "clean").size(), 2)
 	assert_eq(str(BotBadge.look(CrewTalk.HELP, "clean")[1]), "!")
 	assert_ne(BotBadge.look(CrewTalk.WORK, "clean")[0], BotBadge.look(CrewTalk.WORK, "haul")[0], "jobs differ by colour")
 

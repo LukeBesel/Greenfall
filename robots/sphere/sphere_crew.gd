@@ -2842,7 +2842,7 @@ func _promote(u: Dictionary) -> void:
 		var bd := BotBadge.new()
 		bd.name = "Badge"
 		b.add_child(bd)
-		bd.setup(str(u["role"]), BotBadge.top_of(b.visual) + 0.22, int(u["tier"]))
+		bd.setup(str(u["role"]), BotBadge.top_of(b.visual) + 0.22, int(u["tier"]), str(u["type"]))
 		var lf := BotLife.new()  # how it carries itself: looks at Lumi, nods, rests (visual only)
 		lf.name = "Life"
 		b.add_child(lf)
