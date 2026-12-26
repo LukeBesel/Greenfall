@@ -35,8 +35,8 @@ func test_the_seven_newer_bases_are_sound_and_leave_nothing_behind() -> void:
 		_sound(s, hub_id, MOST)
 		var box: AABB = _reach(s)
 		_seen.append("%s: %d triangles, from %s to %s, built in %d ms" % [hub_id, _tris(s), box.position, box.end, took])
-		assert_gt(box.position.y, -8.0, hub_id + ": nothing hangs far under the ice")
-		assert_between(box.end.y, 8.0, 45.0, hub_id + ": its highest point")
+		assert_gt(box.position.y, -3.0, hub_id + ": nothing hangs far under the ice")
+		assert_between(box.end.y, 8.0, 28.0, hub_id + ": its highest point")
 		var wide: float = maxf(maxf(-box.position.x, box.end.x), maxf(-box.position.z, box.end.z))
 		assert_between(wide, 20.0, s.radius * 1.5, hub_id + ": metres from its middle to what is furthest out")
 		for stage: int in [1, 2, 0]:
@@ -79,33 +79,46 @@ func test_all_that_is_solid_in_them_stands_on_something() -> void:
 		s.free()
 
 
+## Only a wall for the camera alone may be left out above: a solid that is also such a wall still counts.
+func test_a_solid_that_is_a_wall_for_the_camera_too_still_counts() -> void:
+	var body: StaticBody3D = TideProps.solid_box(_root, Vector3(0, 5, 0), Basis(), Vector3.ZERO, Vector3.ONE)
+	body.get_child(0).add_to_group(&"view_wall")
+	assert_eq(_solids(_root).size(), 1, "it has a body")
+	assert_eq(_shape_boxes(_root, true).size(), 0)
+	YardArt.view_wall(_root, Vector3.ONE * 2.0, Vector3.ZERO)
+	assert_eq(_solids(_root).size(), 1, "a wall without a body stops nobody")
+	assert_eq(_shape_boxes(_root, true).size(), 1)
+
+
 ## The heat pipe of the Pipe Bend runs over Lumi's head: its level runs are walls for the camera alone. Each of
-## them lies on a trestle (a solid foot either side of it) or meets one that does, seen from above: a riser or a
-## corner joins the two.
+## them lies on a trestle of its own (a solid foot either side of it), or both its ends meet runs that do, seen
+## from above: risers and corners join them.
 func test_the_heat_pipe_lies_on_its_trestles() -> void:
 	var s: RimeHubSite = _raise("pipe_bend")
 	var feet := PackedVector2Array()
 	for b: AABB in _solids(s):
-		if absf(b.size.y - 2.0) < 0.01 and maxf(b.size.x, b.size.z) < 0.9:
+		if absf(b.size.y - 2.0) < 0.01 and maxf(b.size.x, b.size.z) < 0.7:  # _trestle(): 2 m high, 0.6 m wide
 			feet.append(Vector2(b.get_center().x, b.get_center().z))
 	var runs: Array[Rect2] = []
-	var held: Array[bool] = []
+	var own: Array[bool] = []
 	for b: AABB in _shape_boxes(s, true):
+		var mid: Vector3 = b.get_center()
+		if b.position.y < s.ground_y(mid.x, mid.z) + 1.5:
+			continue  # a machine on the ground, not the pipe
 		var run := Rect2(b.position.x, b.position.z, b.size.x, b.size.z)
 		var under: int = 0
 		for f: Vector2 in feet:
 			if run.grow(0.7).has_point(f):
 				under += 1
 		runs.append(run)
-		held.append(under >= 2)
+		own.append(under >= 2)
 	assert_gt(runs.size(), 5, "level runs of the pipe")
-	assert_true(held.has(true), "some of them lie on trestles")
-	for turn: int in runs.size():
-		for i: int in runs.size():
-			for k: int in runs.size():
-				held[i] = held[i] or (held[k] and runs[i].grow(0.1).intersects(runs[k]))
 	for i: int in runs.size():
-		assert_true(held[i], "the run of the pipe at %s is carried" % runs[i])
+		var ends: int = 0
+		for k: int in runs.size():
+			if k != i and own[k] and runs[i].grow(0.1).intersects(runs[k]):
+				ends += 1
+		assert_true(own[i] or ends >= 2, "the run of the pipe at %s is carried" % runs[i])
 	s.free()
 
 
