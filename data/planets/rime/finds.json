@@ -2,7 +2,7 @@
   "_doc": "Rime's twenty finds: once the planet is 'at' clean, the crew turns the next one up in ground that was just cleaned (story/crew_finds.gd). Together they tell one small story: the day shift and the night shift of one hut, who never met, and their jokes that turn into presents. In order; 'at' rises. kind = the model (planet/planets/rime/find_props.gd). hint: said before it's found. note: on the shelf. set: the last letter, when all twenty are found. Separate from Tomas Berg's three things (data/treasures.json); he only holds the thermometer once. Text is English data; tr() at display. Ids are for ever.",
   "set": {
     "title": "To the hut, and whoever finds it",
-    "body": "Hello, hut. This comes from the shuttle.\n\nWe shared you for ten years, twelve hours each, and never once met awake. Then the last ship came a day before the party, and we all sat on one bench. Everybody forgot the presents.\n\nNobody slept. We sang the song with both verses. It turns out we were friends already.\n\nKeep what you like, and please water the cactus. Only once. We checked.\n\nThe day shift and the night shift\n\nP.S. The spoon is ours.\nP.P.S. It is not.",
+    "body": "Hello, hut. We're on the shuttle.\n\nTen years under your roof, twelve hours each, and we never met awake. The last ship came a day before the party. We all forgot the presents.\n\nAll fourteen of us sat on one bench. We sang both verses. We had to do it twice so each shift could learn the other's.\n\nPlease water the cactus. Once. We've checked with each other.\n\nDay shift and night shift\n\nP.S. The spoon is ours.\nP.P.S. It is not.",
     "done": "Both shifts' things are safe now, all on one shelf."
   },
   "finds": [
