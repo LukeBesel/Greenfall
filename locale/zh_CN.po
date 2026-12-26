@@ -9997,44 +9997,44 @@ msgstr "Verdance"
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance 绽放：%s。%s"
 
-#: systems/codex.gd:63
+#: systems/codex.gd:65
 msgid "Somewhere under the trash."
 msgstr "在垃圾下面的某个地方。"
 
-#: systems/codex.gd:87
+#: systems/codex.gd:89
 msgid "Found on the planet it belongs to."
 msgstr "在它所属的星球上找到。"
 
-#: systems/codex.gd:159
+#: systems/codex.gd:164
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "你发现了%s！图鉴会记下你的发现。用 %s 打开图鉴。"
 
-#: systems/codex.gd:287 ui/codex_screen.gd:832
+#: systems/codex.gd:299 ui/codex_screen.gd:832
 msgid "Old Town"
 msgstr "老城区"
 
-#: systems/codex.gd:291 ui/codex_screen.gd:832
+#: systems/codex.gd:303 ui/codex_screen.gd:832
 msgid "Wilderness bases"
 msgstr "荒野基地"
 
-#: systems/codex.gd:291
+#: systems/codex.gd:303
 msgid " · often %s"
 msgstr " · 常见于%s"
 
-#: systems/codex.gd:299 systems/codex.gd:300 systems/codex.gd:301
+#: systems/codex.gd:311 systems/codex.gd:312 systems/codex.gd:313
 #: ui/codex_screen.gd:832 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "边境"
 
-#: systems/codex.gd:301
+#: systems/codex.gd:313
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:303 ui/codex_screen.gd:832
+#: systems/codex.gd:315 ui/codex_screen.gd:832
 msgid "Other worlds"
 msgstr "其他世界"
 
-#: systems/codex.gd:304 ui/codex_artists.gd:56 ui/codex_screen.gd:832
+#: systems/codex.gd:316 ui/codex_artists.gd:56 ui/codex_screen.gd:832
 msgid "Anywhere"
 msgstr "任何地方"
 

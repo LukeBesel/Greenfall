@@ -9997,44 +9997,44 @@ msgstr "Verdance"
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdanceブルーム：%s。%s"
 
-#: systems/codex.gd:63
+#: systems/codex.gd:65
 msgid "Somewhere under the trash."
 msgstr "ゴミの下のどこか。"
 
-#: systems/codex.gd:87
+#: systems/codex.gd:89
 msgid "Found on the planet it belongs to."
 msgstr "この文書がある惑星で見つかる。"
 
-#: systems/codex.gd:159
+#: systems/codex.gd:164
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "%sを発見！見つけたものは図鑑に記録されるよ。%sで開こう。"
 
-#: systems/codex.gd:287 ui/codex_screen.gd:832
+#: systems/codex.gd:299 ui/codex_screen.gd:832
 msgid "Old Town"
 msgstr "旧市街"
 
-#: systems/codex.gd:291 ui/codex_screen.gd:832
+#: systems/codex.gd:303 ui/codex_screen.gd:832
 msgid "Wilderness bases"
 msgstr "荒野の基地"
 
-#: systems/codex.gd:291
+#: systems/codex.gd:303
 msgid " · often %s"
 msgstr " · よく出る場所：%s"
 
-#: systems/codex.gd:299 systems/codex.gd:300 systems/codex.gd:301
+#: systems/codex.gd:311 systems/codex.gd:312 systems/codex.gd:313
 #: ui/codex_screen.gd:832 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "辺境"
 
-#: systems/codex.gd:301
+#: systems/codex.gd:313
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:303 ui/codex_screen.gd:832
+#: systems/codex.gd:315 ui/codex_screen.gd:832
 msgid "Other worlds"
 msgstr "ほかの世界"
 
-#: systems/codex.gd:304 ui/codex_artists.gd:56 ui/codex_screen.gd:832
+#: systems/codex.gd:316 ui/codex_artists.gd:56 ui/codex_screen.gd:832
 msgid "Anywhere"
 msgstr "どこでも"
 

@@ -10003,44 +10003,44 @@ msgstr "[Véŕðàñçé ~]"
 msgid "Verdance Bloom: %s. %s"
 msgstr "[Véŕðàñçé Bļôôm: %s. %s ~~~~~]"
 
-#: systems/codex.gd:63
+#: systems/codex.gd:65
 msgid "Somewhere under the trash."
 msgstr "[Šôméŵĥéŕé ûñðéŕ ţĥé ţŕàšĥ. ~~~~~~]"
 
-#: systems/codex.gd:87
+#: systems/codex.gd:89
 msgid "Found on the planet it belongs to."
 msgstr "[Fôûñð ôñ ţĥé þļàñéţ îţ béļôñĝš ţô. ~~~~~~~~~]"
 
-#: systems/codex.gd:159
+#: systems/codex.gd:164
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "[Ýôû ƒôûñð %s! Ţĥé Çôðéx ķééþš ýôûŕ ðîšçôvéŕîéš. Ôþéñ îţ ŵîţĥ %s. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/codex.gd:287 ui/codex_screen.gd:832
+#: systems/codex.gd:299 ui/codex_screen.gd:832
 msgid "Old Town"
 msgstr "[Ôļð Ţôŵñ ~]"
 
-#: systems/codex.gd:291 ui/codex_screen.gd:832
+#: systems/codex.gd:303 ui/codex_screen.gd:832
 msgid "Wilderness bases"
 msgstr "[Ŵîļðéŕñéšš bàšéš ~~~]"
 
-#: systems/codex.gd:291
+#: systems/codex.gd:303
 msgid " · often %s"
 msgstr " [· ôƒţéñ %s ~]"
 
-#: systems/codex.gd:299 systems/codex.gd:300 systems/codex.gd:301
+#: systems/codex.gd:311 systems/codex.gd:312 systems/codex.gd:313
 #: ui/codex_screen.gd:832 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "[Fŕôñţîéŕš ~]"
 
-#: systems/codex.gd:301
+#: systems/codex.gd:313
 msgid " · %s"
 msgstr " [· %s]"
 
-#: systems/codex.gd:303 ui/codex_screen.gd:832
+#: systems/codex.gd:315 ui/codex_screen.gd:832
 msgid "Other worlds"
 msgstr "[Ôţĥéŕ ŵôŕļðš ~]"
 
-#: systems/codex.gd:304 ui/codex_artists.gd:56 ui/codex_screen.gd:832
+#: systems/codex.gd:316 ui/codex_artists.gd:56 ui/codex_screen.gd:832
 msgid "Anywhere"
 msgstr "[Àñýŵĥéŕé ~]"
 

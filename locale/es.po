@@ -10006,44 +10006,44 @@ msgstr "Verdance"
 msgid "Verdance Bloom: %s. %s"
 msgstr "Floración de Verdance: %s. %s"
 
-#: systems/codex.gd:63
+#: systems/codex.gd:65
 msgid "Somewhere under the trash."
 msgstr "En algún lugar bajo la basura."
 
-#: systems/codex.gd:87
+#: systems/codex.gd:89
 msgid "Found on the planet it belongs to."
 msgstr "Encontrado en el planeta al que pertenece."
 
-#: systems/codex.gd:159
+#: systems/codex.gd:164
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "¡Has encontrado %s! El Códice guarda tus hallazgos. Ábrelo con %s."
 
-#: systems/codex.gd:287 ui/codex_screen.gd:832
+#: systems/codex.gd:299 ui/codex_screen.gd:832
 msgid "Old Town"
 msgstr "Casco Antiguo"
 
-#: systems/codex.gd:291 ui/codex_screen.gd:832
+#: systems/codex.gd:303 ui/codex_screen.gd:832
 msgid "Wilderness bases"
 msgstr "Bases en tierras salvajes"
 
-#: systems/codex.gd:291
+#: systems/codex.gd:303
 msgid " · often %s"
 msgstr " · a menudo %s"
 
-#: systems/codex.gd:299 systems/codex.gd:300 systems/codex.gd:301
+#: systems/codex.gd:311 systems/codex.gd:312 systems/codex.gd:313
 #: ui/codex_screen.gd:832 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "Fronteras"
 
-#: systems/codex.gd:301
+#: systems/codex.gd:313
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:303 ui/codex_screen.gd:832
+#: systems/codex.gd:315 ui/codex_screen.gd:832
 msgid "Other worlds"
 msgstr "Otros mundos"
 
-#: systems/codex.gd:304 ui/codex_artists.gd:56 ui/codex_screen.gd:832
+#: systems/codex.gd:316 ui/codex_artists.gd:56 ui/codex_screen.gd:832
 msgid "Anywhere"
 msgstr "En cualquier lugar"
 
