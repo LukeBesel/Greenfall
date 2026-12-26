@@ -259,6 +259,17 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-quiet-rime-tidewell` a0729f439 (PR 535) | two reminders only when asked |
 | `team/astra-empty-screens` 688a51b48 (PR 536) | empty lists say what to do next |
 | `team/astra-pad-only` d845b0f6a (PR 537) | report: controller only |
+| `team/astra-old-notes` 2e0b99a80 (PR 538) | Rime's thawed water stays clear of plants |
+| `team/astra-sound-pairs` 46f63ff17 (PR 539) | report: sounds that start together |
+| `team/astra-wind-down` d26dd3ea0 (PR 540) | one quiet idea after a restoration and the credits |
+| `team/astra-calm-setting` 480061500 (PR 541) | cameras hold still with reduced motion |
+| `team/astra-planet-six` fe5e9e50b (PR 542) | docs/NEW_PLANET.md |
+| `team/astra-bugs-rime-end` 6a4c10174 (PR 543) | Ice Run landing counts, the ice hall can be taken back |
+| `team/astra-wallet-words` 84435ae9e (PR 544) | what travels with Lumi, said truly |
+| `team/astra-radio-more` 4046eb5ef (PR 545) | six news lines a planet |
+| `team/astra-juno-repeats-wren` 0170fe7bd (PR 546) | Juno leaves WREN's radio line to him |
+| `team/astra-boat-step-off` 44a22fea3 (PR 547) | no stepping off in a boat race |
+| `team/astra-news-reader` fa236fbf8 (PR 548) | reads the news in quiet play |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
