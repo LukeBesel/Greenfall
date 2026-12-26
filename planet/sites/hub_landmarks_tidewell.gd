@@ -419,7 +419,7 @@ static func _sunk_pier(m: Mount) -> void:
 	m.pipe(m.fixed, "steel", Vector3(0.731, 8.74, -0.572), Vector3(2.185, 8.74, -0.493), 0.089, 6)
 	m.pipe(m.future, "cream", Vector3(2.185, 8.653, -0.36), Vector3(2.185, 8.815, -0.36), 0.456, 12)
 	m.box(m.ruin, "#874c34", Vector3(2.184, 9.416, -0.731), Vector3(0.287, 0.696, 0.09), Vector3(0, 0, -9))
-	m.pipe(m.awake, "ledger", Vector3(-1.832, 9.36, -0.551), Vector3(1.818, 9.36, -0.551), 0.082, 6)
+	m.pipe(m.awake, "ledger", Vector3(-1.91, 9.36, -0.551), Vector3(1.91, 9.36, -0.551), 0.082, 6)
 	m.pipe(m.awake, "lamp_warm", Vector3(0, 9.113, -1.826), Vector3(0, 9.113, -1.716), 0.161)
 	m.pipe(m.fixed, "dark", Vector3(0, 9.113, -1.745), Vector3(0, 9.113, -1.527), 0.268, 10)
 
@@ -429,7 +429,7 @@ static func _far_rig(m: Mount) -> void:
 	m.box(m.fixed, "navy", Vector3(-12, 16.11, -7), Vector3(1.44, 1.25, 1.14), Vector3(0, -30, 0))
 	m.pipe(m.fixed, "ledger", Vector3(-12, 16, -7.321), Vector3(-18.42, 17.56, -11.015), 0.113, 6)
 	m.pipe(m.fixed, "ledger", Vector3(-12, 16, -6.679), Vector3(-18.42, 17.56, -10.565), 0.113, 6)
-	m.pipe(m.fixed, "orange", Vector3(-12, 16.853, -7), Vector3(-18.42, 17.975, -10.79), 0.104)
+	m.pipe(m.fixed, "orange", Vector3(-11.8076, 16.8194, -6.8864), Vector3(-18.42, 17.975, -10.79), 0.104)
 	m.pipe(m.fixed, "steel", Vector3(-12, 16, -7.321), Vector3(-13.284, 17.0774, -7.758), 0.065, 5)
 	m.pipe(m.fixed, "steel", Vector3(-12, 16, -6.679), Vector3(-13.284, 17.0774, -7.758), 0.065, 5)
 	m.pipe(m.fixed, "steel", Vector3(-13.284, 16.312, -8.0598), Vector3(-14.568, 17.3018, -8.516), 0.065, 5)
