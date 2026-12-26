@@ -95,7 +95,7 @@ func test_an_old_save_knows_of_no_race() -> void:
 
 
 func test_the_achievement_fits_under_steams_limit() -> void:
-	assert_lte(Achievements.defs().size() - (Homeward.later_cfg()["achievements"] as Array).size(), 100)
+	assert_lte(Achievements.defs().filter(Achievements.on_steam).size() - (Homeward.later_cfg()["achievements"] as Array).size(), 100)
 	assert_eq(str(Achievements.def("races_planet")["cond"]["key"]), "races_all_here")
 
 

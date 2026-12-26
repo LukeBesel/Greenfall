@@ -10,7 +10,13 @@ class Steps extends Objectives:
 		pass
 
 
+## Lumi as far as a film asks for him.
+class Walker extends Node3D:
+	var sphere_motor := SphereMotor.new()
+
+
 class World extends Node3D:
+	var patch: Walker
 	var objectives: Objectives
 	var interactables: Interactables
 	var orbit: SliceOrbit
@@ -236,6 +242,36 @@ func test_the_last_scene_waits_while_a_screen_is_open() -> void:
 	for i: int in 40:
 		at_stop._process(0.1)
 	assert_eq(at_stop.films, 1, "once, when it is closed")
+
+
+## Closed in the last scene and continued: the world runs behind the loading screen for some seconds.
+func test_the_last_scene_waits_for_the_loading_screen() -> void:
+	var at_stop := AtStop.new()
+	line.add_child(at_stop)
+	at_stop.setup(line)
+	at_stop.set_process(false)
+	at_stop._state["garden"] = "111110"
+	at_stop._tend_garden(world.interactables, true)
+	at_stop._plant(5)
+	var prior: bool = Loader.active
+	Loader.active = true
+	for i: int in 40:
+		at_stop._process(0.1)
+	Loader.active = prior
+	assert_eq(at_stop.films, 0, "not behind it")
+	for i: int in 40:
+		at_stop._process(0.1)
+	assert_eq(at_stop.films, 1, "once, when it is gone")
+
+
+## Without his controls he only brakes: from the boost he slid through the picture and on.
+func test_lumi_stands_still_in_the_last_scene() -> void:
+	world.patch = Walker.new()
+	world.add_child(world.patch)
+	world.patch.sphere_motor.hv = Vector3(18.4, 0.0, 0.0)
+	haul._farewell()
+	assert_eq(world.patch.sphere_motor.hv, Vector3.ZERO)
+	haul.free()  # and the film with it
 
 
 ## Juno's robots page does not stop the game, so any_screen_open() leaves it out: the scene began under his tabs.

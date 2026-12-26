@@ -199,7 +199,7 @@ func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
 	var story: int = Chapters.list("anvil").filter(func(ch: Dictionary) -> bool: return ids.has(ch["starts_at"])).size()
-	assert_gte(story, 12, "the story's own chapters")
+	assert_gte(story, 13, "the story's own chapters")
 	assert_gt(n, story, "the goals after the story have chapters too")
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
 	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), story - 1)

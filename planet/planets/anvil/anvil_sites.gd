@@ -674,9 +674,11 @@ static func _foundry_yard_steps(kit: AnvilEnv, root: Node3D, stage: int, restora
 		var hb := _b(stage, 16, AnvilKit.LEDGER)
 		AnvilKit.hauler(hb, Transform3D(Basis(Vector3.UP, 2.1), Vector3(32, 0, 30)))
 		AnvilKit.node(hb, root, "Hauler", pw)
-		var sb := Batch.new()
-		sb.add(AnvilProps.slag_mesh(21), Transform3D(Basis(Vector3.UP, 1.2) * Basis.from_scale(Vector3(9.0, 4.8, 7.5)), Vector3(-34, -0.2, 14)), kit.slag_mat)
-		sb.flush(root))
+		if stage < 4:  # carted off for the greenhouse, which stands where it lay
+			# Clear of the office: in a gap between the two the camera had no room behind Lumi.
+			var sb := Batch.new()
+			sb.add(AnvilProps.slag_mesh(21), Transform3D(Basis(Vector3.UP, 1.2) * Basis.from_scale(Vector3(7.0, 4.4, 6.2)), Vector3(-36.5, -0.2, 16)), kit.slag_mat)
+			sb.flush(root))
 	steps.append(func() -> void:
 		if stage >= 4:
 			AnvilKit.building(root, "greenhouse", stage, 66, AnvilKit.HABITAT, Vector3(-38, 0, 14), 75.0, 1.0)

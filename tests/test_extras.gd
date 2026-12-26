@@ -219,7 +219,8 @@ func test_retired_weekly_progress_grants_no_decor_or_achievements() -> void:
 
 
 ## [v7play] Achievements the Codex hides while the next planet is closed (data/homeward.json closed),
-## [planets] and the ones the round world has nothing for yet (homeward.json later.achievements).
+## [planets] and the ones the round world has nothing for yet (homeward.json later.achievements), and
+## those of a planet Lumi has not been to.
 func _closed_hidden() -> int:
 	var hide: Dictionary = {}
 	if Homeward.next_closed():
@@ -227,6 +228,9 @@ func _closed_hidden() -> int:
 			hide[str(id)] = true
 	for id: Variant in Homeward.later_cfg().get("achievements", []):
 		hide[str(id)] = true
+	for a: Dictionary in Achievements.defs():
+		if a.has("planet") and (OnePlanet.planet_closed(a["planet"]) or not Achievements.been_to(a["planet"])):
+			hide[str(a["id"])] = true
 	return hide.size()
 
 

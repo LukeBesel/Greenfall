@@ -582,8 +582,11 @@ func _terrain_material(slag: float) -> ShaderMaterial:
 	m.shader = preload("res://planet/planets/anvil/anvil_terrain.gdshader")
 	m.set_shader_parameter("tex_a", AssetLib.tex("sand_01", "diff"))
 	m.set_shader_parameter("nrm_a", AssetLib.tex("sand_01", "nor_gl"))
-	m.set_shader_parameter("tex_b", AssetLib.tex("dry_ground_rocks", "diff"))
-	m.set_shader_parameter("nrm_b", AssetLib.tex("dry_ground_rocks", "nor_gl"))
+	m.set_shader_parameter("tex_b", AssetLib.tex("brown_mud_dry", "diff"))
+	m.set_shader_parameter("nrm_b", AssetLib.tex("brown_mud_dry", "nor_gl"))
+	m.set_shader_parameter("tex_c", AssetLib.tex("rubble", "diff"))
+	m.set_shader_parameter("nrm_c", AssetLib.tex("rubble", "nor_gl"))
+	m.set_shader_parameter("nrm_d", AssetLib.tex("mud_cracked_dry_03", "nor_gl"))
 	m.set_shader_parameter("tex_g", AssetLib.tex("leafy_grass", "diff"))
 	var pal: Dictionary = entry.get("palette", {})
 	for k: String in ["dust", "rock", "band", "lichen", "redleaf", "green"]:

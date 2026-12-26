@@ -1,8 +1,9 @@
 extends Node3D
-## The work of Anvil's two late chapters on the card (route.json steps with "trail"): "rail" is Engine
-## Nine (engine_nine.gd), "cast" is the home light (home_light.gd). The game knows one node that
-## answers for such steps (story/planet_steps.gd, group "planet_trail"); this one hands each step on
-## to its chapter. Both chapters use the one seat (machine_seat.gd).
+## The work of Anvil's three played chapters on the card (route.json steps with "trail"): "night" is
+## Night shift (night_shift.gd), "rail" is Engine Nine (engine_nine.gd), "cast" is the home light
+## (home_light.gd). The game knows one node that answers for such steps (story/planet_steps.gd, group
+## "planet_trail"); this one hands each step on to its chapter. All of them use the one seat
+## (machine_seat.gd).
 ##
 ## A chapter is a Node3D with setup(trail) and, for the card and the test player, trail_site(def),
 ## trail_target(def), trail_press(def) as in planet_steps.gd, and trail_play(def, delta) -> bool:
@@ -11,6 +12,7 @@ extends Node3D
 const Seat := preload("res://planet/planets/anvil/machine_seat.gd")
 const CHAPTERS: Dictionary = {
 	"rail": "res://planet/planets/anvil/engine_nine.gd",
+	"night": "res://planet/planets/anvil/night_shift.gd",
 	"cast": "res://planet/planets/anvil/home_light.gd",
 }
 

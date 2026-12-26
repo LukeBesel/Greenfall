@@ -27,7 +27,7 @@
   "hop": "Bring the tubs to Thaw Springs",
   "hop_why": "There is an old stone pool there, frozen over.",
   "turn": "Let warm water into the frozen pool",
-  "turn_why": "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong.",
+  "turn_why": "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong.",
   "turn_prompt": "turn the pipe",
   "thaw": "Watch the ice melt",
   "thaw_why": "The warm water is in. It melts the ice from the pipe outward.",

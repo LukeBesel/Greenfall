@@ -18,7 +18,7 @@
       "reason": "Where Lumi's pod fell and the first cleanup crew got to work.",
       "answers": "Meteors shattered the Cradle’s garden dome. WREN sent Lumi down with the last plants. Clearing the trash let the old seeds reach the light.",
       "question": "The star chart shows four more buried worlds. Who buried them all?",
-      "arrive": ["There's your first garden, Lumi. I can see it from the window now."],
+      "arrive": ["There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off."],
       "leave": ["The children can wake when four more worlds have a garden like this. Ochre next, Lumi?"]
     },
     "ochre": {},
