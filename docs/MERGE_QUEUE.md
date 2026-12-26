@@ -290,6 +290,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-favours-count` e1148dc83 (PR 566) | one read-only list of finished favours on all planets |
 | `team/astra-favours-guide` 34cb5522b (PR 567) | the Goals page shows a favour that is half done, with its next step |
 | `team/astra-tidewell-camera` 298c1fe67 (PR 568) | nothing hides Lumi at Saltpan Landing, North Quay and the Ore Barge |
+| `team/astra-missing-tests` e477afff5 (PR 569) | ten tests for things a player would notice first |
+| `team/astra-save-migration-tests` b1717146a (PR 570) | a small save of every older kind, loaded |
+| `team/astra-camera-pads` 7202b63da (PR 571) | what stands between the camera and Lumi at 54 pads, as a test and a table |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
