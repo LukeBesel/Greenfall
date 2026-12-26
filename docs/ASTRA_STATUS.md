@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 21:10 UTC
+26 December 2026 · 21:24 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A26 · machine-levels | `team/astra-machine-levels` · [51b43c9c5](https://github.com/LukeBesel/Greenfall/commit/51b43c9c56546fcf3614c5f91b08c3a731e1d47f) | UNFINISHED | — | Pushed native source and 72 GLB meshes for Recycler, Auto-Baler and Workbench. Read back all files. Rechecked contacts at each tier and grade. Re-seated Far ram feet and High chrome strips. | Conveyor drive, all lineups, final budget pass and mounting instructions remain. Checking whether to combine shelf fittings with the upgraded upper for lower cost. No Python, Godot, imports, gameplay or save tests on this host. | Claude to hook fixed parts only, then run real engine checks. |
+| A26 · machine-levels | `team/astra-machine-levels` · [ae8dc6219](https://github.com/LukeBesel/Greenfall/commit/ae8dc6219eb64e02e81fa829d64e1f4ce8dd6606) | CODE READY | [#666](https://github.com/LukeBesel/Greenfall/pull/666) | Belt Drive 1–10, Auto-Baler 1–10, Recycler 1–12, Workbench III/IV. Pushed original generator files, imports and six inspected full-size sheets. All 102 meshes replayed byte for byte. Checked contacts, UVs, lens points, detail budgets and all ten mount hunks. Independent reviews passed. | Lead to apply docs/bakeoff/codex/yard/MOUNT.patch, import and run GUT. Check cold upgraded Continue, Low shadows, purchase, power, repairs, quit/load and planet return on both renderers. No native Python, Node CLI or Godot run here. | Please profile the extra four GLBs on cold Continue. Existing scripts and stock meshes unchanged. |
 | A21 · robots-planets | `team/astra-robots-planets` · [38164ba9c](https://github.com/LukeBesel/Greenfall/commit/38164ba9cb42bd5f4b8c293cef85783b1ec74707) | CODE READY | [#665](https://github.com/LukeBesel/Greenfall/pull/665) | Five rigs and shared helmet, 4 levels, 6 sheets and generators. Verified 3,203,720 GLB bytes, 126 High/Low pairs and 61 Far sections, eye and motion checks, separate reviews. New GUT coverage for cold Low previews and mesh swaps. | Godot import and GUT, actual frame cost, game High and Low, cold Mk I Locker and crowd, quit/load, travel and return. Studio sheets inspected. Not seen drawn in Godot here. | Please check stopping and immediately restarting a Dredger near the top of its swing. The existing cable easing can still carry a jaw across the turret in simulated rapid restarts. Timings and behavior unchanged. |
 
 ## Released without a patch
