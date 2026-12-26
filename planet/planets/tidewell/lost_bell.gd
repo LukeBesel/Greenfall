@@ -37,6 +37,7 @@ func _ready() -> void:
 		return
 	add_to_group(StoryScene.FILMS)
 	StoryScene.set_input(_world, false)
+	StoryScene.stand_still(_world)
 	_cam = Camera3D.new()
 	_cam.near = _before.near
 	_cam.far = _before.far

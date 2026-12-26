@@ -126,6 +126,7 @@ func _run() -> void:
 	_cine.world = world
 	add_child(_cine)
 	_cine.begin()
+	StoryScene.stand_still(world)
 	_cine.fade_to(1.0, 0.35)
 	if not await _cine.hold(0.4):
 		_open()

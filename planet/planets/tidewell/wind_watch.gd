@@ -105,6 +105,7 @@ func play() -> void:
 	_film.world = run.world()
 	add_child(_film)
 	_film.begin()
+	StoryScene.stand_still(_film.world)
 	_held_before = run.lumi().cine_hold
 	run.lumi().cine_hold = true
 	_dawn_part = 0.0

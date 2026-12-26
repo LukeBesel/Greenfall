@@ -568,6 +568,7 @@ func _look_inside() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)
 	_open_shelter()

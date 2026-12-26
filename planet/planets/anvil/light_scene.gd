@@ -22,6 +22,7 @@ func play(home: Node3D) -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	film.fade_to(1.0, FADE_S)
 	await film.hold(FADE_S + 0.1)
