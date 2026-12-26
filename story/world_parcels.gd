@@ -294,7 +294,7 @@ func _may_ask(dt: float, quiet: bool) -> bool:
 
 func _quiet() -> bool:
 	var d: HomewardDirector = HomewardDirector.of(world)
-	return d != null and d._calm()
+	return d != null and d._calm() and not Surprises.holds(world)
 
 
 func _ask() -> void:

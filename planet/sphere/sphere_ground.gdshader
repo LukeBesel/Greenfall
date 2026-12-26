@@ -358,7 +358,7 @@ void fragment() {
 		float drift = TIME * 0.012;
 		float wpat = vnoise3(wpos * 0.017 + vec3(drift, drift * 0.4, -drift * 0.7)) * 0.65 + vnoise3(wpos * 0.055 + vec3(-drift * 1.6, 0.0, drift * 1.3)) * 0.35;
 		float rough = mix(1.0, mix(0.4, 1.5, smoothstep(0.32, 0.68, wpat)), far_m * c);
-		float slow = mix(1.0, 0.45, calm);
+		const float slow = 0.8;  // as river_surface.gdshaderinc: one pace for clean and dirty water
 		vec3 g = vec3(0.0);
 		float lost = 0.0;
 		// Keep the lookup tables local. GLES retains global array names on each shader compile.
