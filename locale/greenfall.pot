@@ -39492,6 +39492,70 @@ msgstr ""
 msgid "The tide came in clean, and the reef lit up."
 msgstr ""
 
+#: data/planets/tidewell/evenings.json:towns.north_quay.call
+msgid "The crew at North Quay made a crab out of a fish tin. Look behind the pump."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.prompt
+msgid "E   Wind up the crab"
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.juno
+msgid "That's the gardeners' spare hat. I suppose he works here now."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.caption
+msgid "North Quay. First day on the job."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.call
+msgid "A rope octopus is hanging behind the light at Bell Moorings. He wants to say hello."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.prompt
+msgid "E   Pull the cord"
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.juno
+msgid "Lumi, is it rude if I only wave back once?"
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.caption
+msgid "Bell Moorings. Eight hellos."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.call
+msgid "Behind the pump on Pim's Hill, the crew has made Grandad's tree out of old boards."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.prompt
+msgid "E   Unfold the tree"
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.juno
+msgid "They made Pim's seat a little lower. Now both of them can sit in the shade."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.caption
+msgid "Pim's Hill. Room for two."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.call
+msgid "It's time to count the birds at Tern Rocks. The crew is behind the light."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.prompt
+msgid "E   Count the wooden terns"
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.juno
+msgid "Last time they counted one. I've been looking forward to saying two."
+msgstr ""
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.caption
+msgid "Tern Rocks. Six."
+msgstr ""
+
 #: data/planets/tidewell/fauna.json:species[hooded_gull].name
 msgid "Black-headed Gull"
 msgstr ""

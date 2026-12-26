@@ -40309,6 +40309,70 @@ msgstr "A Ruth tinha quarenta e uma luzes. Vamos achar a última para ela, Lumi.
 msgid "The tide came in clean, and the reef lit up."
 msgstr "A maré subiu limpa, e o recife se iluminou."
 
+#: data/planets/tidewell/evenings.json:towns.north_quay.call
+msgid "The crew at North Quay made a crab out of a fish tin. Look behind the pump."
+msgstr "Os robôs do Cais Norte fizeram um caranguejo com uma lata de sardinha. Olhe atrás da bomba."
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.prompt
+msgid "E   Wind up the crab"
+msgstr "E   Dar corda no caranguejo"
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.juno
+msgid "That's the gardeners' spare hat. I suppose he works here now."
+msgstr "É o chapéu reserva dos jardineiros. Acho que agora ele trabalha aqui."
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.caption
+msgid "North Quay. First day on the job."
+msgstr "Cais Norte. Primeiro dia de trabalho."
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.call
+msgid "A rope octopus is hanging behind the light at Bell Moorings. He wants to say hello."
+msgstr "Tem um polvo de corda pendurado atrás do farol no Ancoradouro do Sino. Ele quer dar um oi."
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.prompt
+msgid "E   Pull the cord"
+msgstr "E   Puxar a cordinha"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.juno
+msgid "Lumi, is it rude if I only wave back once?"
+msgstr "Lumi, é falta de educação se eu só acenar de volta uma vez?"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.caption
+msgid "Bell Moorings. Eight hellos."
+msgstr "Ancoradouro do Sino. Oito acenos."
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.call
+msgid "Behind the pump on Pim's Hill, the crew has made Grandad's tree out of old boards."
+msgstr "Atrás da bomba na Colina de Pim, os robôs fizeram a árvore do vovô com tábuas velhas."
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.prompt
+msgid "E   Unfold the tree"
+msgstr "E   Abrir a árvore"
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.juno
+msgid "They made Pim's seat a little lower. Now both of them can sit in the shade."
+msgstr "Fizeram o assento do Pim um pouco mais baixo. Agora os dois podem se sentar na sombra."
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.caption
+msgid "Pim's Hill. Room for two."
+msgstr "Colina de Pim. Lugar para dois."
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.call
+msgid "It's time to count the birds at Tern Rocks. The crew is behind the light."
+msgstr "Hora de contar as aves nos Rochedos das Andorinhas-do-mar. Os robôs estão atrás do farol."
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.prompt
+msgid "E   Count the wooden terns"
+msgstr "E   Contar as aves de madeira"
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.juno
+msgid "Last time they counted one. I've been looking forward to saying two."
+msgstr "Da última vez só contaram uma. Eu estava louco para dizer duas."
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.caption
+msgid "Tern Rocks. Six."
+msgstr "Rochedos das Andorinhas-do-mar. Seis."
+
 #: data/planets/tidewell/fauna.json:species[hooded_gull].name
 msgid "Black-headed Gull"
 msgstr "Gaivota-de-capuz"

@@ -40309,6 +40309,70 @@ msgstr "Ruth avait quarante et une lumières. Trouvons-lui la dernière, Lumi."
 msgid "The tide came in clean, and the reef lit up."
 msgstr "La marée est montée, toute propre, et le récif s'est illuminé."
 
+#: data/planets/tidewell/evenings.json:towns.north_quay.call
+msgid "The crew at North Quay made a crab out of a fish tin. Look behind the pump."
+msgstr "Au Quai Nord, les robots ont fait un crabe avec une boîte de sardines. Regarde derrière la pompe."
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.prompt
+msgid "E   Wind up the crab"
+msgstr "E   Remonter le crabe"
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.juno
+msgid "That's the gardeners' spare hat. I suppose he works here now."
+msgstr "C'est le chapeau de rechange des jardiniers. Il travaille ici, alors."
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.caption
+msgid "North Quay. First day on the job."
+msgstr "Quai Nord. Premier jour de travail."
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.call
+msgid "A rope octopus is hanging behind the light at Bell Moorings. He wants to say hello."
+msgstr "Un poulpe en corde est suspendu derrière le phare aux Mouillages de la Cloche. Il veut te dire bonjour."
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.prompt
+msgid "E   Pull the cord"
+msgstr "E   Tirer sur la ficelle"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.juno
+msgid "Lumi, is it rude if I only wave back once?"
+msgstr "Lumi, c'est malpoli si je lui fais un seul signe de la main ?"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.caption
+msgid "Bell Moorings. Eight hellos."
+msgstr "Mouillages de la Cloche. Huit bonjours."
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.call
+msgid "Behind the pump on Pim's Hill, the crew has made Grandad's tree out of old boards."
+msgstr "Derrière la pompe de la Colline de Pim, les robots ont refait l'arbre de Papi avec de vieilles planches."
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.prompt
+msgid "E   Unfold the tree"
+msgstr "E   Déplier l'arbre"
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.juno
+msgid "They made Pim's seat a little lower. Now both of them can sit in the shade."
+msgstr "Ils ont fait le siège de Pim un peu plus bas. Comme ça, ils peuvent s'asseoir tous les deux à l'ombre."
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.caption
+msgid "Pim's Hill. Room for two."
+msgstr "Colline de Pim. Deux places."
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.call
+msgid "It's time to count the birds at Tern Rocks. The crew is behind the light."
+msgstr "C'est l'heure de compter les oiseaux aux Rochers des Sternes. Les robots sont derrière le phare."
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.prompt
+msgid "E   Count the wooden terns"
+msgstr "E   Compter les sternes en bois"
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.juno
+msgid "Last time they counted one. I've been looking forward to saying two."
+msgstr "La dernière fois, ils n'en ont compté qu'une. J'avais hâte de dire deux."
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.caption
+msgid "Tern Rocks. Six."
+msgstr "Rochers des Sternes. Six."
+
 #: data/planets/tidewell/fauna.json:species[hooded_gull].name
 msgid "Black-headed Gull"
 msgstr "Mouette rieuse"

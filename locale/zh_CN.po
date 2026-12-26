@@ -40275,6 +40275,70 @@ msgstr "露丝有四十一盏灯。我们替她找到最后一盏吧，Lumi。"
 msgid "The tide came in clean, and the reef lit up."
 msgstr "干净的潮水涨了上来，珊瑚礁亮了起来。"
 
+#: data/planets/tidewell/evenings.json:towns.north_quay.call
+msgid "The crew at North Quay made a crab out of a fish tin. Look behind the pump."
+msgstr "北码头的机器人用鱼罐头盒做了只螃蟹。去水泵后面看看吧。"
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.prompt
+msgid "E   Wind up the crab"
+msgstr "E   给螃蟹上发条"
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.juno
+msgid "That's the gardeners' spare hat. I suppose he works here now."
+msgstr "那是园丁们的备用帽子。看来它也来这儿上班了。"
+
+#: data/planets/tidewell/evenings.json:towns.north_quay.caption
+msgid "North Quay. First day on the job."
+msgstr "北码头。上班第一天。"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.call
+msgid "A rope octopus is hanging behind the light at Bell Moorings. He wants to say hello."
+msgstr "钟声锚地的灯塔后面挂着一只绳子编的章鱼。它想跟你打个招呼。"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.prompt
+msgid "E   Pull the cord"
+msgstr "E   拉绳子"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.juno
+msgid "Lumi, is it rude if I only wave back once?"
+msgstr "Lumi，我只挥一次手，是不是有点没礼貌？"
+
+#: data/planets/tidewell/evenings.json:towns.bell_moorings.caption
+msgid "Bell Moorings. Eight hellos."
+msgstr "钟声锚地。八声你好。"
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.call
+msgid "Behind the pump on Pim's Hill, the crew has made Grandad's tree out of old boards."
+msgstr "在皮姆的小山上，机器人用旧木板做了一棵和爷爷种的一样的树。就在水泵后面。"
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.prompt
+msgid "E   Unfold the tree"
+msgstr "E   展开小树"
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.juno
+msgid "They made Pim's seat a little lower. Now both of them can sit in the shade."
+msgstr "他们把皮姆的座位做矮了点。这样两个人都能坐在树荫下了。"
+
+#: data/planets/tidewell/evenings.json:towns.pims_hill.caption
+msgid "Pim's Hill. Room for two."
+msgstr "皮姆的小山。双人座。"
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.call
+msgid "It's time to count the birds at Tern Rocks. The crew is behind the light."
+msgstr "燕鸥礁该数鸟了。机器人都在灯塔后面。"
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.prompt
+msgid "E   Count the wooden terns"
+msgstr "E   数一数木头燕鸥"
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.juno
+msgid "Last time they counted one. I've been looking forward to saying two."
+msgstr "上次他们只数到一只。我一直盼着能说出两只。"
+
+#: data/planets/tidewell/evenings.json:towns.tern_rocks.caption
+msgid "Tern Rocks. Six."
+msgstr "燕鸥礁。六只。"
+
 #: data/planets/tidewell/fauna.json:species[hooded_gull].name
 msgid "Black-headed Gull"
 msgstr "红嘴鸥"
