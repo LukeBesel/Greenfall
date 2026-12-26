@@ -21,7 +21,7 @@ extends RefCounted
 enum Mode { OFF, PROTANOPIA, DEUTERANOPIA, TRITANOPIA }
 
 # l10n:begin
-const MODE_NAMES: Array[String] = ["Off", "Protanopia (red-weak)", "Deuteranopia (green-weak)", "Tritanopia (blue-weak)"]
+const MODE_NAMES: Array[String] = ["Off", "Protanopia (red)", "Deuteranopia (green)", "Tritanopia (blue)"]
 # l10n:end
 
 ## The four meaning colours as the art has them.
