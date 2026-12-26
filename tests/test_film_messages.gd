@@ -48,6 +48,12 @@ func before_each() -> void:
 	_done.clear()
 	_yard = add_child_autofree(Yard.new())
 	_yard.hud = autofree(HUD.new())
+	# The gameplay HUD normally mounts this control in its bottom strip.
+	# Give it a hidden parent here so its own children also leave with the yard.
+	var mount := Control.new()
+	_yard.add_child(mount)
+	mount.hide()
+	mount.add_child(_yard.hud.now_playing)
 	EventBus.toast.connect(_yard.hud.show_toast)
 	_yard.wren = Wren.new()
 	_yard.wren.world = _yard
