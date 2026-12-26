@@ -2645,11 +2645,11 @@ msgstr ""
 msgid "tie %d to %d · %d/10"
 msgstr ""
 
-#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
+#: planet/planets/ochre/favours/favours.gd:172 planet/planets/verdance/favours/favours.gd:281 story/crew_finds.gd:324
 msgid "%d m %s"
 msgstr ""
 
-#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:256
+#: planet/planets/ochre/favours/favours.gd:254 planet/planets/rime/fun/favours.gd:256 planet/planets/verdance/favours/favours.gd:272
 msgid "read the thank-you note"
 msgstr ""
 
@@ -6695,11 +6695,11 @@ msgstr ""
 msgid "Right, right, right, and so on."
 msgstr ""
 
-#: planet/planets/verdance/favours/favours.gd:138
+#: planet/planets/verdance/favours/favours.gd:131
 msgid "A note by the orange flag"
 msgstr ""
 
-#: planet/planets/verdance/favours/favours.gd:247
+#: planet/planets/verdance/favours/favours.gd:272
 msgid "read the repair note"
 msgstr ""
 

@@ -153,14 +153,14 @@ func test_stands_make_real_geometry_and_the_first_street_is_well_spaced() -> voi
 
 
 func test_all_words_including_map_and_reminder_in_all_six_languages() -> void:
-	var keys := ["A note by the orange flag", "read the repair note"]
+	var keys := ["A note by the orange flag", "read the repair note", "read the thank-you note"]
 	for site: int in HOMES:
 		var job := Rules.for_site(site)
 		for field: String in ["title", "text", "body"]:
 			keys.append(job[field])
 		for step: Dictionary in job["steps"]:
 			keys.append(step["prompt"])
-	assert_eq(keys.size(), 70)
+	assert_eq(keys.size(), 71)
 	var bank: Dictionary = Economy.read_json(WORDS) if FileAccess.file_exists(WORDS) else {}
 	for lang: String in LANGS:
 		var po: Translation = load("res://locale/%s.po" % lang)
@@ -243,6 +243,9 @@ func test_hud_can_show_both_a_repair_and_its_reminder_after_a_rebind() -> void:
 		assert_true(Rules.take(host._owner, host._job, 0, str(step["id"])))
 		host._refresh()
 		assert_eq(hud._prompt_text(host._prompt(0)), glyph + "   " + tr("read the repair note"))
+		host._saved()["done"] = true
+		host._refresh()
+		assert_eq(hud._prompt_text(host._prompt(0)), glyph + "   " + tr("read the thank-you note"))
 	hud.free()
 	host.free()
 	InputMap.action_erase_events("interact")
@@ -265,3 +268,168 @@ func test_one_invitation_is_still_available_after_focus_returns() -> void:
 	assert_false(host._near_note(12.0))
 	host.free()
 	InputGuard.away = was_away
+
+
+## The yard and floor are stand-ins. The layout, models, prompts, callbacks
+## and story notices all use the live registration path.
+class Walker extends Patch:
+	func _ready() -> void:
+		pass
+
+
+class Street extends Plot:
+	var blocked := false
+
+	func try_at(q: Vector3, _placed: Array[Transform3D], _last_pass: bool) -> Variant:
+		return null if blocked else Transform3D(Basis.IDENTITY, q)
+
+
+class Visit extends VerdanceFavours:
+	var patch: Patch
+	var orbit: SliceOrbit
+	var quiet := true
+	var heard: Array[String] = []
+
+	func _available() -> bool:
+		return quiet
+
+	func listen(line: String, kind: String) -> void:
+		if kind == "story":
+			heard.append(line)
+
+
+func _visit(site: int, flags: Dictionary) -> Visit:
+	var host := Visit.new()
+	host.process_mode = Node.PROCESS_MODE_DISABLED
+	host.position.y = 300.0
+	host._owner = flags
+	host._site = site
+	host._job = Rules.for_site(site)
+	host._world = host
+	host.patch = Walker.new()
+	host.add_child(host.patch)
+	host._plot = Street.new()
+	host._use = Interactables.new()
+	host.add_child(host._use)
+	add_child(host)
+	EventBus.toast.connect(host.listen)
+	return host
+
+
+func _before_last(site: int) -> Visit:
+	var host := _visit(site, {})
+	var steps: Array = host._job["steps"]
+	for i: int in steps.size() - 1:
+		var step: Dictionary = steps[i]
+		assert_true(Rules.take(host._owner, host._job, int(step["at"]), str(step["id"])))
+	host._saved()["spots"] = [5, 9, 13, 17]
+	for i: int in 8:
+		host._assembling()
+	assert_eq(host._anchors.size(), 4)
+	host.add_to_group(VerdanceFavours.BUSY)
+	return host
+
+
+func _round_trip(flags: Dictionary) -> Dictionary:
+	var slot := preload("res://autoload/GameState.gd").new()
+	slot.new_game()
+	slot.flags = flags
+	var data: Dictionary = JSON.parse_string(JSON.stringify(slot.to_dict()))
+	slot.from_dict(data)
+	var loaded: Dictionary = slot.flags
+	slot.free()
+	return loaded
+
+
+func _check_note(host: Visit) -> void:
+	var note := host._anchors[0].global_position
+	var snapshot := host._owner.duplicate(true)
+	var thanks := tr(str(host._job["body"]))
+	host.heard.clear()
+	assert_eq(host.aside(), "")
+	assert_false(host.is_in_group(VerdanceFavours.BUSY))
+	for k: int in host._anchors.size():
+		assert_false((host._anchors[k].get_node("Flag") as MeshInstance3D).visible)
+		if k != 0:
+			assert_false(host._use.try_use(host._anchors[k].global_position))
+	host.quiet = false
+	assert_eq(host._use.prompt(note), "")
+	assert_false(host._use.try_use(note))
+	host.quiet = true
+	assert_eq(host._use.prompt(note), "E   " + tr("read the thank-you note"))
+	assert_true(host._use.try_use(note))
+	assert_true(host._use.try_use(note))
+	assert_eq(host.heard, [thanks, thanks])
+	assert_eq(host._owner, snapshot)
+	assert_false(host.is_in_group(VerdanceFavours.BUSY))
+	var old: Callable = host._links[0]["use"]
+	host._clear()
+	assert_eq(host._use.count(), 0)
+	old.call()
+	assert_eq(host.heard.size(), 2)
+
+
+func test_all_six_finished_notes_answer_now_and_after_reloading() -> void:
+	for site: int in HOMES:
+		var host := _before_last(site)
+		var last: Dictionary = host._job["steps"].back()
+		var at := host._anchors[int(last["at"])].global_position
+		var pending: Callable = host._links[0]["use"]
+		assert_eq(host._use.prompt(at), "E   " + tr(str(last["prompt"])))
+		assert_true(host._use.try_use(at))
+		assert_true(host._saved()["done"])
+		pending.call()
+		assert_eq(host.heard, [tr(str(host._job["body"]))])
+		var loaded := _round_trip(host._owner)
+		_check_note(host)
+		host.free()
+		host = _visit(site, loaded)
+		for i: int in 4:
+			host._assembling()
+		assert_eq(host._anchors.size(), 2 if site == 3 else 1)
+		assert_true(host.heard.is_empty())
+		_check_note(host)
+		host.free()
+
+
+func _top(anchor: Node3D) -> float:
+	var model := anchor.get_node("Object")
+	var part := model as MeshInstance3D
+	if part == null:
+		part = model.get_child(0) as MeshInstance3D
+	return part.mesh.get_aabb().end.y
+
+
+func test_the_blooms_lift_and_a_feather_catches_only_on_the_last_press() -> void:
+	for site: int in [3, 6]:
+		var host := _before_last(site)
+		var anchor := host._anchors[3 if site == 3 else 0]
+		var before := _top(anchor)
+		var spot := anchor.global_position
+		assert_true(host._use.try_use(spot))
+		var after := _top(anchor)
+		assert_gt(after - before, 0.10 if site == 3 else 0.25)
+		var loaded := _round_trip(host._owner)
+		host.free()
+		host = _visit(site, loaded)
+		for i: int in 4:
+			host._assembling()
+		anchor = host._anchors[1 if site == 3 else 0]
+		assert_true(anchor.global_position.is_equal_approx(spot))
+		assert_almost_eq(_top(anchor), after, 0.001)
+		host.free()
+
+
+func test_no_space_for_the_window_box_still_leaves_the_note_at_tank_hill() -> void:
+	var flags := {Rules.FLAG: {"vf_tap": {"done": true, "spots": [5, 9, 13, 17]}}}
+	var host := _visit(3, flags)
+	host._assembling()
+	host._assembling()
+	(host._plot as Street).blocked = true
+	for i: int in Plot.TRIES + 3:
+		host._assembling()
+	assert_eq(host._anchors.size(), 1)
+	assert_eq(host._trial, Plot.TRIES)
+	assert_eq(host._saved()["spots"], [5, 9, 13, 17])
+	_check_note(host)
+	host.free()
