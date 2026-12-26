@@ -17467,7 +17467,7 @@ msgstr "Gagne 100 000 cubes au total."
 
 #: data/achievements.json:achievements[earn_1m].name
 msgid "Million-Cube Planet"
-msgstr "Planète à un million de cubes"
+msgstr "Planète millionnaire"
 
 #: data/achievements.json:achievements[earn_1m].desc
 msgid "Earn 1,000,000 cubes in total."
@@ -17771,7 +17771,7 @@ msgstr "Trouve 15 curiosités."
 
 #: data/achievements.json:achievements[museum_complete].name
 msgid "For Whoever Comes Next"
-msgstr "Pour ceux qui viendront après"
+msgstr "Pour les suivants"
 
 #: data/achievements.json:achievements[museum_complete].desc
 msgid "Fill every plinth in the Museum."
@@ -17811,7 +17811,7 @@ msgstr "Pose-toi sur une autre planète que Verdance."
 
 #: data/achievements.json:achievements[biome_3].name
 msgid "Postcards From Verdance"
-msgstr "Cartes postales de Verdance"
+msgstr "Cartes de Verdance"
 
 #: data/achievements.json:achievements[biome_3].desc
 msgid "Land on three planets beyond Verdance."
@@ -17919,7 +17919,7 @@ msgstr "Collectionne 5 couvre-chefs de robot différents."
 
 #: data/achievements.json:achievements[pet_cat].name
 msgid "A Friend in Old Town"
-msgstr "Une amie dans la Vieille Ville"
+msgstr "Une amie en Vieille Ville"
 
 #: data/achievements.json:achievements[pet_cat].desc
 msgid "Pet a stray cat."
@@ -17943,7 +17943,7 @@ msgstr "Repère un chevreuil à la lisière de la verdure."
 
 #: data/achievements.json:achievements[lake_fish].name
 msgid "Clear as Day"
-msgstr "Clair comme de l'eau de roche"
+msgstr "Clair comme le jour"
 
 #: data/achievements.json:achievements[lake_fish].desc
 msgid "See fish in a clean lake."
@@ -18291,7 +18291,7 @@ msgstr "Amène la baleine de Tidewell en eau profonde."
 
 #: data/achievements.json:achievements[tidewell_bell].name
 msgid "Everyone Got Home"
-msgstr "Tout le monde est bien rentré"
+msgstr "Tous bien rentrés"
 
 #: data/achievements.json:achievements[tidewell_bell].desc
 msgid "Hang the Marigold's bell at the Old Ferry Dock on Tidewell."
@@ -27982,7 +27982,7 @@ msgstr "Les fenêtres sont éclairées. J'avais oublié qu'elles savaient faire 
 
 #: data/planets.json:rime.hubs[ice_road].name
 msgid "Ice Road Halt"
-msgstr "Halte de la Route de Glace"
+msgstr "Halte de la route gelée"
 
 #: data/planets.json:rime.hubs[ice_road].landmark.name
 msgid "Road Snowcat"
@@ -27998,7 +27998,7 @@ msgstr "La route de glace allait des foreuses à l'usine. Il y a une halte à mi
 
 #: data/planets.json:rime.hubs[ice_road].hint
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
-msgstr "Halte de la Route de Glace. Réveille la Chenillette de la route. Il reste des pièces dans l'abri."
+msgstr "Halte de la route gelée. Réveille la Chenillette de la route. Il reste des pièces dans l'abri."
 
 #: data/planets.json:rime.hubs[ice_road].chain[roadmen].text
 msgid "Build snow markers along the road: %d / %d"
@@ -28692,7 +28692,7 @@ msgstr "La première mine à ciel ouvert des mineurs, la plus proche des soleils
 
 #: data/planets.json:ochre.hubs[haul_depot].name
 msgid "Old Haul Depot"
-msgstr "Vieux dépôt de transport"
+msgstr "Vieux dépôt de fret"
 
 #: data/planets.json:ochre.hubs[haul_depot].landmark.name
 msgid "Ore Silo"
@@ -30112,7 +30112,7 @@ msgstr "Deux tours, et il ne s’arrête jamais. Ici, la Vitesse de vol et les C
 
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"
-msgstr "Le pas de la pousse"
+msgstr "Pas de la pousse"
 
 #: data/radio.json:songs[verdance_sprout].desc
 msgid "Kalimba and bells, the first green on Verdance."
@@ -30136,7 +30136,7 @@ msgstr "Un air de marimba ensoleillé sur un luth qui tourne en boucle."
 
 #: data/radio.json:songs[ochre_caravan].name data/songs.json:songs[dune_caravan].title
 msgid "Dune Caravan"
-msgstr "Caravane des dunes"
+msgstr "Caravane de sable"
 
 #: data/radio.json:songs[ochre_caravan].desc
 msgid "A winding plucked tune over a loping frame drum."
@@ -34461,7 +34461,7 @@ msgstr "Sous les déchets près de l'aire de la Cour d'atterrissage."
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].name
 msgid "Gran's Seed Tin"
-msgstr "Boîte de graines de Mamie"
+msgstr "Boîte de Mamie"
 
 #: data/treasures.json:planets.verdance.treasures[seed_tin].note
 msgid "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two."
@@ -34555,7 +34555,7 @@ msgstr "Sam Okafor, équipe B. Si tu manges mon sandwich, je le saurai."
 
 #: data/treasures.json:planets.ochre.treasures[lunch_tin].hint data/planets/ochre/treasures.json:treasures[true_weight].hint
 msgid "Under the trash near Old Haul Depot."
-msgstr "Sous les déchets près du Vieux dépôt de transport."
+msgstr "Sous les déchets près du Vieux dépôt de fret."
 
 #: data/treasures.json:planets.ochre.treasures[shift_tally].name
 msgid "Shift Tally"
@@ -34571,7 +34571,7 @@ msgstr "Sous les déchets à la Roue tombée."
 
 #: data/treasures.json:planets.ochre.treasures[dust_goggles].name
 msgid "Dust Goggles"
-msgstr "Lunettes anti-poussière"
+msgstr "Lunettes de mineur"
 
 #: data/treasures.json:planets.ochre.treasures[dust_goggles].note
 msgid "Second sun's up at ten. Don't look at either of them."
@@ -34699,7 +34699,7 @@ msgstr "Quelque part sous les déchets, aux Sources du Dégel."
 
 #: data/treasures.json:planets.rime.treasures[pocket_thermometer].name
 msgid "Pocket Thermometer"
-msgstr "Thermomètre de poche"
+msgstr "Mini-thermomètre"
 
 #: data/treasures.json:planets.rime.treasures[pocket_thermometer].note
 msgid "The lake read 31 degrees the year I came. Look at it now."
@@ -34753,7 +34753,7 @@ msgstr "Sous les déchets de la Porte des Cendres, sur Anvil."
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].name
 msgid "Adding Machine Roll"
-msgstr "Rouleau de machine à calculer"
+msgstr "Rouleau de calcul"
 
 #: data/treasures.json:planets.anvil.treasures[adding_roll].note
 msgid "Four worlds, one neat line under the figures. It took me thirty-one years to look past it."
@@ -38481,7 +38481,7 @@ msgstr "Un chauffeur de loco, Terminus de la Rotonde"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].name
 msgid "Breakfast Shovel"
-msgstr "Pelle du petit déjeuner"
+msgstr "Pelle du petit-déj"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].note
 msgid "Two eggs, ten seconds in the firebox. The marks never came off. I never tried very hard."
@@ -39617,7 +39617,7 @@ msgstr "Trouve les lunettes de Sam"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].desc
 msgid "His dust goggles are under the trash at Spring Terraces."
-msgstr "Ses lunettes anti-poussière sont sous les déchets, aux Terrasses de la source."
+msgstr "Ses lunettes de mineur sont sous les déchets, aux Terrasses de la source."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].lines
 msgid "Sam took his breaks up here, in the shade. I think he left his goggles."
@@ -40553,7 +40553,7 @@ msgstr "Le gardien de la pompe"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].name
 msgid "Peach Tin Windmill"
-msgstr "Éolienne en boîtes de pêches"
+msgstr "Éolienne en fer-blanc"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].note
 msgid "Made from two tins of peaches. If it ever stops turning, wake me up."
@@ -40585,7 +40585,7 @@ msgstr "Le cuisinier du relais routier"
 
 #: data/planets/ochre/treasures.json:treasures[order_bell].name
 msgid "Order Bell"
-msgstr "Sonnette de commande"
+msgstr "Cloche de cuisine"
 
 #: data/planets/ochre/treasures.json:treasures[order_bell].note
 msgid "One ding means food's up. The truck outside always flashed his lights. He never ate a thing."
@@ -40649,7 +40649,7 @@ msgstr "Le conducteur de la grande roue"
 
 #: data/planets/ochre/treasures.json:treasures[seat_cushion].name
 msgid "Digger Driver's Cushion"
-msgstr "Coussin de l'excavatrice"
+msgstr "Coussin de cabine"
 
 #: data/planets/ochre/treasures.json:treasures[seat_cushion].note
 msgid "Nineteen years on this cushion. The wheel dug and the cushion did the hard part."
@@ -40697,7 +40697,7 @@ msgstr "Le monteur de miroirs"
 
 #: data/planets/ochre/treasures.json:treasures[two_sun_dial].name
 msgid "Sundial for Two Suns"
-msgstr "Cadran pour deux soleils"
+msgstr "Cadran à deux soleils"
 
 #: data/planets/ochre/treasures.json:treasures[two_sun_dial].note
 msgid "Two suns, two shadows, two times. When they lie on top of each other, it is lunch."
@@ -40713,7 +40713,7 @@ msgstr "Un chauffeur de camion-citerne"
 
 #: data/planets/ochre/treasures.json:treasures[lizard_dish].name
 msgid "Lizard's First Dish"
-msgstr "Première écuelle du lézard"
+msgstr "Écuelle du lézard"
 
 #: data/planets/ochre/treasures.json:treasures[lizard_dish].note
 msgid "The small one under the bumper drank from this. Then it grew, and moved on to the washing up bowl."
@@ -40745,7 +40745,7 @@ msgstr "Un tailleur de verre"
 
 #: data/planets/ochre/treasures.json:treasures[glass_boat].name
 msgid "Boat for a Glass Sea"
-msgstr "Bateau pour une mer de verre"
+msgstr "Canot du verrier"
 
 #: data/planets/ochre/treasures.json:treasures[glass_boat].note
 msgid "From the mast the flats look like water. So I built a boat, in case."
@@ -41429,7 +41429,7 @@ msgstr "Quelque chose de rond et de rayé. Un bout s'est échappé."
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].name
 msgid "Warmest Hands Cup"
-msgstr "Coupe des mains chaudes"
+msgstr "Prix Mains chaudes"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].note
 msgid "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week."
@@ -43237,7 +43237,7 @@ msgstr "Le fondeur de nuit, Usine de Fonte"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].name
 msgid "Ice Tongs in Sleeves"
-msgstr "Pince à glace habillée de laine"
+msgstr "Pince à glace en pull"
 
 #: data/planets/rime/treasures.json:treasures[knitted_tongs].note
 msgid "I had enough wool for one mitten. The tongs got two striped sleeves instead."
@@ -43393,11 +43393,11 @@ msgstr "Sous les déchets au Réfectoire."
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].owner
 msgid "A driver, Ice Road Halt"
-msgstr "Un chauffeur, Halte de la Route de Glace"
+msgstr "Un chauffeur, Halte de la route gelée"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].name
 msgid "Nuts and Bolts Draughts"
-msgstr "Dames en écrous et boulons"
+msgstr "Dames en boulons"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].note
 msgid "Your move. I'm back through on Thursday. I've counted the bolts."
@@ -43405,7 +43405,7 @@ msgstr "À toi de jouer. Je repasse jeudi. J'ai compté les boulons."
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].hint
 msgid "Under the trash at Ice Road Halt."
-msgstr "Sous les déchets à la Halte de la Route de Glace."
+msgstr "Sous les déchets à la Halte de la route gelée."
 
 #: data/planets/rime/treasures.json:treasures[last_slate].owner
 msgid "The tally clerk, North Shaft"
@@ -45745,7 +45745,7 @@ msgstr "Un grutier, Plateforme du Large"
 
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].name
 msgid "Rig in a Bottle"
-msgstr "Plateforme en bouteille"
+msgstr "Plateforme en fiole"
 
 #: data/planets/tidewell/treasures.json:treasures[bottled_rig].note
 msgid "I built our rig first. There was room left, so I put in a boat coming to fetch us."
@@ -45885,7 +45885,7 @@ msgstr "Le cuisinier, Plateforme du Large"
 
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].name
 msgid "Rail Lantern"
-msgstr "Lanterne du bastingage"
+msgstr "Lanterne de bord"
 
 #: data/planets/tidewell/treasures.json:treasures[rail_lantern].note
 msgid "I hung it on the rail every night at seven. If a boat comes, say the soup is hot."
@@ -46453,7 +46453,7 @@ msgstr "Aller chercher le verre"
 
 #: data/parcels/tidewell_lens.json:go
 msgid "Small flags mark the glass around Old Haul Depot."
-msgstr "De petits drapeaux indiquent où trouver le verre autour du Vieux dépôt de transport."
+msgstr "De petits drapeaux indiquent où trouver le verre autour du Vieux dépôt de fret."
 
 #: data/parcels/tidewell_lens.json:arrive
 msgid "They have the boxes and the straw ready, Lumi. Now they need the glass."

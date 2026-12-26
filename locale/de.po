@@ -17771,7 +17771,7 @@ msgstr "Finde 15 Kuriositäten."
 
 #: data/achievements.json:achievements[museum_complete].name
 msgid "For Whoever Comes Next"
-msgstr "Für alle, die nach uns kommen"
+msgstr "Für die Nächsten"
 
 #: data/achievements.json:achievements[museum_complete].desc
 msgid "Fill every plinth in the Museum."
@@ -17787,7 +17787,7 @@ msgstr "Finde alle Kuriositäten auf Verdance."
 
 #: data/achievements.json:achievements[wild_curio].name
 msgid "Off the Beaten Path"
-msgstr "Abseits ausgetretener Pfade"
+msgstr "Abseits der Wege"
 
 #: data/achievements.json:achievements[wild_curio].desc
 msgid "Find a curiosity that only lives in the wilderness."
@@ -17919,7 +17919,7 @@ msgstr "Sammle 5 verschiedene Roboter-Aufsätze."
 
 #: data/achievements.json:achievements[pet_cat].name
 msgid "A Friend in Old Town"
-msgstr "Eine Freundin in der Altstadt"
+msgstr "Freundin in der Altstadt"
 
 #: data/achievements.json:achievements[pet_cat].desc
 msgid "Pet a stray cat."
@@ -29700,7 +29700,7 @@ msgstr "Kein Quietschen mehr. Jetzt brauchen sie ihre Drehscheibe."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].name
 msgid "Roundhouse End"
-msgstr "Endstation Lokschuppen"
+msgstr "Endhalt Lokschuppen"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].landmark.name data/planets/anvil/fun/machines_b.json:sites.17.name
 msgid "Roundhouse"
@@ -30128,7 +30128,7 @@ msgstr "Marimba und ein durchgehender Bass-Kick: Aufräummusik."
 
 #: data/radio.json:songs[ochre_sunbaked].name data/songs.json:songs[sunbaked].title
 msgid "Sunbaked"
-msgstr "Sonnendurchglüht"
+msgstr "Sonnenglut"
 
 #: data/radio.json:songs[ochre_sunbaked].desc
 msgid "A sunny marimba tune over a looping lute."
@@ -33303,7 +33303,7 @@ msgstr "Der Kehrbahnhof. Das Gleis führt im Zickzack den Hang hinauf."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Roundhouse End is the end of the line."
-msgstr "Die Endstation Lokschuppen ist das Ende der Strecke."
+msgstr "Am Endhalt Lokschuppen endet die Strecke."
 
 #: data/story_arc.json:planets.anvil.juno
 msgid "Doors, fuse, brake. Then climb into the cab."
@@ -36958,7 +36958,7 @@ msgstr "Regenfang. Eine Stimme für Regen."
 
 #: data/planets/anvil/evenings.json:towns.roundhouse_end.call
 msgid "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?"
-msgstr "An der Endstation Lokschuppen gibt's Frühstück zum Abendessen. Zwei Blecheier, zwei Schaufeln. Kochst du?"
+msgstr "Am Endhalt Lokschuppen gibt's Frühstück zum Abendessen. Zwei Blecheier, zwei Schaufeln. Kochst du?"
 
 #: data/planets/anvil/evenings.json:towns.roundhouse_end.prompt
 msgid "E   Flip the eggs"
@@ -37681,7 +37681,7 @@ msgstr "Weck die neunte Lok"
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].desc
 msgid "It stands in the shed past Roundhouse End. Follow the marker."
-msgstr "Sie steht im Schuppen hinter Endstation Lokschuppen. Folge der Markierung."
+msgstr "Sie steht im Schuppen hinter dem Endhalt Lokschuppen. Folge der Markierung."
 
 #: data/planets/anvil/route.json:objectives[anvil_nine_wake].hint
 msgid "Open the shed, fit the fuse and release the brake in that order."
@@ -38433,7 +38433,7 @@ msgstr "Ein Trichterwart, Regenfang"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].name
 msgid "Upside-Down Umbrella"
-msgstr "Verkehrter Regenschirm"
+msgstr "Schirm kopfüber"
 
 #: data/planets/anvil/treasures.json:treasures[rain_umbrella].note
 msgid "First rain in two years. Everyone ran out with pans. I turned my umbrella upside down and caught more."
@@ -38477,7 +38477,7 @@ msgstr "Unter dem Müll am Kehrbahnhof."
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].owner
 msgid "An engine stoker, Roundhouse End"
-msgstr "Ein Lokheizer, Endstation Lokschuppen"
+msgstr "Ein Lokheizer, Endhalt Lokschuppen"
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].name
 msgid "Breakfast Shovel"
@@ -38489,7 +38489,7 @@ msgstr "Zwei Eier, zehn Sekunden in der Feuerbüchse. Die Flecken gingen nie ab.
 
 #: data/planets/anvil/treasures.json:treasures[egg_shovel].hint
 msgid "Under the trash at Roundhouse End."
-msgstr "Unter dem Müll an der Endstation Lokschuppen."
+msgstr "Unter dem Müll am Endhalt Lokschuppen."
 
 #: data/planets/anvil/treasures.json:treasures[slag_mirror].owner
 msgid "A slag breaker, Blackglass Cut"
@@ -40553,7 +40553,7 @@ msgstr "Der Pumpenwart"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].name
 msgid "Peach Tin Windmill"
-msgstr "Windrad aus Pfirsichdosen"
+msgstr "Windrad aus Dosen"
 
 #: data/planets/ochre/treasures.json:treasures[peach_windmill].note
 msgid "Made from two tins of peaches. If it ever stops turning, wake me up."
@@ -40649,7 +40649,7 @@ msgstr "Wer das Schaufelrad fuhr"
 
 #: data/planets/ochre/treasures.json:treasures[seat_cushion].name
 msgid "Digger Driver's Cushion"
-msgstr "Sitzkissen vom Bagger"
+msgstr "Baggerfahrerkissen"
 
 #: data/planets/ochre/treasures.json:treasures[seat_cushion].note
 msgid "Nineteen years on this cushion. The wheel dug and the cushion did the hard part."
@@ -40681,7 +40681,7 @@ msgstr "Jemand vom Bohrtrupp"
 
 #: data/planets/ochre/treasures.json:treasures[bench_shell].name
 msgid "Shell from the Pit Wall"
-msgstr "Muschel aus der Grubenwand"
+msgstr "Muschel im Fels"
 
 #: data/planets/ochre/treasures.json:treasures[bench_shell].note
 msgid "Came out of the rock forty metres down. So there was water here once. I ate my lunch at the beach."
@@ -40697,7 +40697,7 @@ msgstr "Wer die Spiegel einbaute"
 
 #: data/planets/ochre/treasures.json:treasures[two_sun_dial].name
 msgid "Sundial for Two Suns"
-msgstr "Sonnenuhr für zwei Sonnen"
+msgstr "Doppelsonnenuhr"
 
 #: data/planets/ochre/treasures.json:treasures[two_sun_dial].note
 msgid "Two suns, two shadows, two times. When they lie on top of each other, it is lunch."
@@ -40713,7 +40713,7 @@ msgstr "Jemand aus einem Tanklaster"
 
 #: data/planets/ochre/treasures.json:treasures[lizard_dish].name
 msgid "Lizard's First Dish"
-msgstr "Erster Napf der Eidechse"
+msgstr "Erster Echsennapf"
 
 #: data/planets/ochre/treasures.json:treasures[lizard_dish].note
 msgid "The small one under the bumper drank from this. Then it grew, and moved on to the washing up bowl."
@@ -40745,7 +40745,7 @@ msgstr "Jemand aus der Glasschneiderei"
 
 #: data/planets/ochre/treasures.json:treasures[glass_boat].name
 msgid "Boat for a Glass Sea"
-msgstr "Boot für ein Meer aus Glas"
+msgstr "Boot fürs Glasmeer"
 
 #: data/planets/ochre/treasures.json:treasures[glass_boat].note
 msgid "From the mast the flats look like water. So I built a boat, in case."
@@ -41429,7 +41429,7 @@ msgstr "Etwas Rundes mit Streifen. Ein Ende ist entwischt."
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].name
 msgid "Warmest Hands Cup"
-msgstr "Pokal der wärmsten Hände"
+msgstr "Warme-Hände-Pokal"
 
 #: data/planets/rime/finds.json:finds[ri_warm_trophy].note
 msgid "Tomas held the thermometer. The night shift won by half a degree and polished the cup for a week."
@@ -43317,7 +43317,7 @@ msgstr "Ein Rohrschlosser, Rohrbogen"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].name
 msgid "Pipe Toast Rack"
-msgstr "Toastständer aus Rohr"
+msgstr "Toasthalter am Rohr"
 
 #: data/planets/rime/treasures.json:treasures[pipe_toast_rack].note
 msgid "Stood on the big pipe, it made toast by six. Every year it took a bit longer."
@@ -43349,7 +43349,7 @@ msgstr "Der Mechaniker, Raupendepot"
 
 #: data/planets/rime/treasures.json:treasures[engine_bottle].name
 msgid "Engine's Hot Water Bottle"
-msgstr "Wärmflasche für den Motor"
+msgstr "Motorwärmflasche"
 
 #: data/planets/rime/treasures.json:treasures[engine_bottle].note
 msgid "She won't start if she gets cold in the night. She has the bottle and I have two hats."
@@ -43397,7 +43397,7 @@ msgstr "Ein Fahrer, Eisstraßenhalt"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].name
 msgid "Nuts and Bolts Draughts"
-msgstr "Dame mit Schrauben und Muttern"
+msgstr "Dame mit Schrauben"
 
 #: data/planets/rime/treasures.json:treasures[road_draughts].note
 msgid "Your move. I'm back through on Thursday. I've counted the bolts."
@@ -48170,7 +48170,7 @@ msgstr "Kehrbahnhof. Hinauf braucht man den ganzen Vormittag. Hinunter braucht m
 
 #: data/planets/anvil/fun/clock.json:stamps.roundhouse_end.line
 msgid "Roundhouse End. The end of the line. Turn round and it's the start."
-msgstr "Endstation Lokschuppen. Hier endet die Strecke. Dreh dich um, und sie fängt an."
+msgstr "Endhalt Lokschuppen. Hier endet die Strecke. Dreh dich um, und sie fängt an."
 
 #: data/planets/anvil/fun/clock.json:stamps.blackglass_cut.line
 msgid "Blackglass Cut. This was waste. Then it cooled down and got ideas."
