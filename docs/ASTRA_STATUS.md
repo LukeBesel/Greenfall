@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 05:28 UTC
+26 December 2026 · 05:29 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | G1 · WREN dialogue coverage on Tidewell and the other four planets | `team/astra-wren-heard` · [efdce65ff](https://github.com/LukeBesel/Greenfall/commit/efdce65ffc9a6d80a2bf629bfa3fbecf9e760e8c) | CODE READY | [#448](https://github.com/LukeBesel/Greenfall/pull/448) | Full second read. 20 post-tower omissions to zero. Tidewell 64 radio steps and seven added Juno entries. 208 radio steps overall. All 120 translations present. | Regenerate catalogs for source references. Run test_route_lines_heard, listen in play, then test save and travel. | Check Verdance hex20's generic Juno fallback. See draft. |
 | G2 · Missing heart, scoop and other requested icons | `team/astra-icons-missing` · [544238899](https://github.com/LukeBesel/Greenfall/commit/544238899262bf22979de420980b6c33c55ac335) | CODE READY | [#449](https://github.com/LukeBesel/Greenfall/pull/449) | Full second review, 417 original references, six emblem rows and nine fallback or indirect names, five invalid mutations caught. | Run both listed GUT suites, live menus and renderer captures. | Juno’s workbench still uses GLIM_ICON. See draft for requested lead wiring. |
-| G3 · Ground contact and reachability for finds on all planets | `team/astra-finds-ground` · [37b61a212](https://github.com/LukeBesel/Greenfall/commit/37b61a21289e387cb9b4e812c8afa3909f99e3ca) | UNFINISHED | [#451](https://github.com/LukeBesel/Greenfall/pull/451) | Static cross-check of 78 fixed, 20 crew and 20 hidden CD slots across 66 bases. Added fixtures and isolated walk. | GUT test_finds_ground and bash tests/run_finds_ground.sh. No runtime tests or fixes yet. | If contact fails, check the loaded floor vs the smooth placement point. See draft. |
+| G3 · Ground contact and reachability for finds on all planets | `team/astra-finds-ground` · [6a1714156](https://github.com/LukeBesel/Greenfall/commit/6a17141569660c5db6a5bca807eef02e56dc7bc8) | CODE READY | [#451](https://github.com/LukeBesel/Greenfall/pull/451) | Tests only. Read all 369 lines twice. Matched 98 named finds and 11 eligible CDs across 66 bases. Added water, drift, child collider and obstruction controls. | Eight GUT tests and bash tests/run_finds_ground.sh. 109 pickups expected. No reachability proven until then. | If the walk reports a contact gap, see the placement handoff in the draft. |
 | A1 · Base walk at Lumi’s height and ranked art issues | `team/astra-base-walk` | blocked | — | Mapped all 66 hubs to site indices. Anvil corrections received. | Waiting for a shell and live images to rank 40 places. | None |
 | A2 · ochre-bases-a | `team/astra-ochre-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
 | A7 · rime-bases-a | `team/astra-rime-bases-a` | blocked | — | Read kit, source and archived plates only. No edits. | Waiting for game access per new orders. | None |
