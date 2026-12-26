@@ -210,7 +210,7 @@ msgstr "Outil : arroser"
 msgid "Open Juno"
 msgstr "Ouvrir Juno"
 
-#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:446
+#: autoload/Settings.gd:24 ui/goals_page.gd:266 ui/goals_page.gd:484
 #: ui/juno_hub.gd:20 ui/mouse_bar.gd:13
 msgid "Goals"
 msgstr "Objectifs"
@@ -4775,7 +4775,7 @@ msgstr "Un petit robot aux très longs bras, à l’encre et à la peinture pour
 msgid "A FAVOUR"
 msgstr "UN SERVICE"
 
-#: planet/planets/tidewell/fun_favours_bottles.gd:61 planet/planets/tidewell/fun_favours_bottles.gd:170
+#: planet/planets/tidewell/fun_favours_bottles.gd:61 planet/planets/tidewell/fun_favours_bottles.gd:170 ui/tidewell_favour_guide.gd:55
 msgid "crank the horn"
 msgstr "tourner la manivelle de la corne de brume"
 
@@ -4935,7 +4935,7 @@ msgstr "Un gâteau d’anniversaire pour un certain Stern. Pas de téléphone."
 msgid "An umbrella. It opens by itself. It was tired of waiting."
 msgstr "Un parapluie. Il s’ouvre tout seul. Il en avait assez d’attendre."
 
-#: planet/planets/tidewell/fun_favours_phone.gd:165
+#: planet/planets/tidewell/fun_favours_phone.gd:165 ui/tidewell_favour_guide.gd:99
 msgid "pick up the phone"
 msgstr "décrocher le téléphone"
 
@@ -4959,7 +4959,7 @@ msgstr "« Vous n’avez aucun nouveau message. Vous en avez un ancien. C’est 
 msgid "turn the wheel"
 msgstr "tourner la roue"
 
-#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242 ui/tidewell_favour_guide.gd:79
 msgid "shut the valve"
 msgstr "fermer la vanne"
 
@@ -5023,7 +5023,7 @@ msgstr "La pile penche du côté des poids. Essaie de poser le prochain objet de
 msgid "print %s here"
 msgstr "imprimer %s ici"
 
-#: planet/planets/tidewell/fun_favours_sign.gd:51 planet/planets/tidewell/fun_favours_sign.gd:187
+#: planet/planets/tidewell/fun_favours_sign.gd:51 planet/planets/tidewell/fun_favours_sign.gd:187 ui/tidewell_favour_guide.gd:74
 msgid "hang up the sign"
 msgstr "accrocher le panneau"
 
@@ -7427,7 +7427,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Endormie : %d hexagones propres sur %d"
 
 #: planet/sites/hub_purpose.gd:611 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:946
+#: ui/globe_view.gd:908 ui/goals_page.gd:530 ui/system_map.gd:946
 msgid "%d of %d bases clean"
 msgstr "%d bases propres sur %d"
 
@@ -8276,7 +8276,7 @@ msgid "%s · Next job"
 msgstr "%s · Tâche suivante"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:516 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:554 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "%s %% propre"
@@ -8293,7 +8293,7 @@ msgstr "%s · Objectif : %d %% propre"
 msgid "Goal area"
 msgstr "Zone cible"
 
-#: robots/sphere/command_overlay.gd:718 ui/globe_view.gd:907 ui/goals_page.gd:256
+#: robots/sphere/command_overlay.gd:718 ui/globe_view.gd:907 ui/goals_page.gd:269
 msgid "Base areas"
 msgstr "Zones des bases"
 
@@ -12768,7 +12768,7 @@ msgstr "Temps restant pour %s"
 msgid "You’ll need %s to refill the reserve."
 msgstr "Après amélioration, il manquera %s à la réserve."
 
-#: ui/bench_bots.gd:779 ui/globe_view.gd:897 ui/goals_page.gd:255
+#: ui/bench_bots.gd:779 ui/globe_view.gd:897 ui/goals_page.gd:268
 msgid "This base"
 msgstr "Cette base"
 
@@ -12840,7 +12840,7 @@ msgstr "Ouvre"
 msgid "Research"
 msgstr "Recherche"
 
-#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:530
+#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:568
 msgid "Base level %d"
 msgstr "Base niveau %d"
 
@@ -13900,6 +13900,58 @@ msgstr "Passe un robot en priorité. Paiement au début du montage. La destinati
 msgid "One order at a time. Cancel the other one first."
 msgstr "Une commande à la fois. Annule d'abord l'autre."
 
+#: ui/favour_guide.gd:62
+msgid "Stand %d  ·  %s"
+msgstr "Table %d  ·  %s"
+
+#: ui/favour_guide.gd:131
+msgid "Two ducklings"
+msgstr "Deux canetons"
+
+#: ui/favour_guide.gd:132
+msgid "The ferry lamps"
+msgstr "Les lampes du bac"
+
+#: ui/favour_guide.gd:133
+msgid "Six pots of beans"
+msgstr "Six pots de haricots"
+
+#: ui/favour_guide.gd:134
+msgid "Flour under a leaky roof"
+msgstr "De la farine sous un toit qui fuit"
+
+#: ui/favour_guide.gd:135
+msgid "The night shift’s supper"
+msgstr "Le repas de l’équipe de nuit"
+
+#: ui/favour_guide.gd:136
+msgid "Three weather vanes"
+msgstr "Trois girouettes"
+
+#: ui/favour_guide.gd:155
+msgid "Nine paving stones"
+msgstr "Neuf pavés"
+
+#: ui/favour_guide.gd:156
+msgid "The keeper’s barges"
+msgstr "Les péniches de l’éclusier"
+
+#: ui/favour_guide.gd:157
+msgid "A vine cutting"
+msgstr "Une bouture de plante grimpante"
+
+#: ui/favour_guide.gd:158
+msgid "The supper bell"
+msgstr "La cloche du dîner"
+
+#: ui/favour_guide.gd:159
+msgid "Water for the kettle"
+msgstr "De l’eau pour la bouilloire"
+
+#: ui/favour_guide.gd:160
+msgid "The two flues"
+msgstr "Les deux conduits de cheminée"
+
 #: ui/frontier_rockets.gd:11
 msgid "FRONTIERS"
 msgstr "FRONTIÈRES"
@@ -14193,29 +14245,37 @@ msgstr "%s  fermer"
 msgid "[k]Drag to spin   ·   Scroll to zoom   ·   [/k][p]{@look}  spin     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  close"
 msgstr "[k]Glisser pour tourner   ·   Défiler pour zoomer   ·   [/k][p]{@look}  tourner     {zoom_out}{zoom_in}  zoom     [/p]{open_globe}  fermer"
 
-#: ui/goals_page.gd:254
+#: ui/goals_page.gd:267
 msgid "Open the map"
 msgstr "Ouvrir la carte"
 
-#: ui/goals_page.gd:341
+#: ui/goals_page.gd:347
+msgid "Favours in progress"
+msgstr "Services en cours"
+
+#: ui/goals_page.gd:353 ui/research_node_card.gd:190 ui/research_panel.gd:208
+msgid "%s  ·  %s"
+msgstr "%s  ·  %s"
+
+#: ui/goals_page.gd:379
 msgid "Follow the prompts on screen to get started."
 msgstr "Pour commencer, suis les indications à l'écran."
 
-#: ui/goals_page.gd:344
+#: ui/goals_page.gd:382
 msgid "Every goal here is done."
 msgstr "Tous les objectifs ici sont atteints."
 
-#: ui/goals_page.gd:345
+#: ui/goals_page.gd:383
 msgid "Open the Codex to see what you've found."
 msgstr "Ouvre le Codex pour revoir tes trouvailles."
 
-#: ui/goals_page.gd:444
+#: ui/goals_page.gd:482
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
 msgstr[0] "Encore %d étape dans ce chapitre"
 msgstr[1] "Encore %d étapes dans ce chapitre"
 
-#: ui/goals_page.gd:446
+#: ui/goals_page.gd:484
 msgid "This chapter"
 msgstr "Ce chapitre"
 
@@ -15563,10 +15623,6 @@ msgstr "Étudié"
 msgid "Queued  ·  %s"
 msgstr "En file  ·  %s"
 
-#: ui/research_node_card.gd:190 ui/research_panel.gd:208
-msgid "%s  ·  %s"
-msgstr "%s  ·  %s"
-
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: ui/research_panel.gd:42
 msgid "Research costs %s and takes time. It keeps going while you play."
@@ -16763,6 +16819,58 @@ msgstr "Noté au télescope : %s. Nouvelle entrée du Codex."
 #: ui/telescope_view.gd:847
 msgid "Codex: %s"
 msgstr "Codex : %s"
+
+#: ui/tidewell_favour_guide.gd:53
+msgid "Adjust a bottle that stays still when the horn sounds."
+msgstr "Accorde une bouteille qui ne bouge pas au son de la corne."
+
+#: ui/tidewell_favour_guide.gd:59
+msgid "Lead the crab the rest of the way to the pool."
+msgstr "Accompagne le crabe jusqu’au bassin pour la fin du trajet."
+
+#: ui/tidewell_favour_guide.gd:61
+msgid "Stay in front of the crab. Wave back when it stops."
+msgstr "Reste devant le crabe. Quand il s’arrête, rends-lui son salut."
+
+#: ui/tidewell_favour_guide.gd:65
+msgid "Let the tower settle."
+msgstr "Attends que la tour cesse de vaciller."
+
+#: ui/tidewell_favour_guide.gd:67
+msgid "Balance another piece on the tower · %d/6"
+msgstr "Pose une autre pièce en équilibre sur la tour · %d/6"
+
+#: ui/tidewell_favour_guide.gd:76
+msgid "Dip a stencil and stamp an empty space · %d/3"
+msgstr "Trempe un pochoir dans la peinture et marque une case vide · %d/3"
+
+#: ui/tidewell_favour_guide.gd:81
+msgid "Follow the dripping pipes and lift the tub."
+msgstr "Suis les tuyaux qui gouttent et soulève le baquet."
+
+#: ui/tidewell_favour_guide.gd:85
+msgid "Choose the card that matches the shadow."
+msgstr "Choisis la carte qui correspond à l’ombre."
+
+#: ui/tidewell_favour_guide.gd:87
+msgid "Turn the tables until the shadows form a picture."
+msgstr "Fais tourner les tables jusqu’à ce que les ombres forment une image."
+
+#: ui/tidewell_favour_guide.gd:93
+msgid "Stand still at the post with one stud."
+msgstr "Reste immobile près du poteau à un rivet."
+
+#: ui/tidewell_favour_guide.gd:94
+msgid "Turn your back to the post with two studs."
+msgstr "Tourne le dos au poteau à deux rivets."
+
+#: ui/tidewell_favour_guide.gd:95
+msgid "Take sardines to the post with three studs."
+msgstr "Apporte des sardines au poteau à trois rivets."
+
+#: ui/tidewell_favour_guide.gd:101
+msgid "Open a door that shakes when the phone rings · %d/3"
+msgstr "Ouvre une porte qui tremble quand le téléphone sonne · %d/3"
 
 #: ui/to_be_continued.gd:18
 msgid "Next: {planet}"
