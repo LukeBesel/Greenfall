@@ -51,6 +51,8 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 			var winder: Vector3 = RimeBases.L(site, -17.0, -6.0) - p
 			m.axes = Basis(Vector3.UP, atan2(winder.x, winder.z))
 			_borehole(m)
+		"hub_glasshouse":
+			_glasshouse(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -232,3 +234,35 @@ static func _borehole(m: Mount) -> void:
 	m.box(m.frozen, "snow", Vector3(5.08, 14.58, 0.18), Vector3(1.41, 0.33, 1.34), Vector3(0, 0, 5))
 	m.box(m.awake, "cream", Vector3(5.04, 15.91, 0.19), Vector3(1.83, 0.25, 1.76))
 	m.box(m.future, "lamp_cool", Vector3(3.86, 17.46, 1.058), Vector3(3.15, 0.096, 0.048))
+
+
+## Ridge Tank. Twin heat collectors thaw the greenhouse feed. The hatch stays open between them.
+static func _glasshouse(m: Mount) -> void:
+	m.pipe(m.fixed, "steel", Vector3(-1.95, 8.12, -1.02), Vector3(-2.02, 10.13, 0.23), 0.102, 6)
+	m.pipe(m.fixed, "steel", Vector3(-1.95, 8.12, 1.02), Vector3(-2.02, 10.13, 0.23), 0.102, 6)
+	m.pipe(m.fixed, "dark", Vector3(-1.98, 8.32, -0.89), Vector3(-4.22, 10.13, 0.17), 0.08, 6)
+	m.box(m.fixed, "steel", Vector3(-2.89, 10.17, 0.22), Vector3(3.59, 2, 0.17), Vector3(-24, 0, 0))
+	m.box(m.fixed, "solar", Vector3(-2.89, 10.21, 0.31), Vector3(3.4, 1.8, 0.08), Vector3(-24, 0, 0))
+	m.box(m.fixed, "sky", Vector3(-3.74, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
+	m.box(m.fixed, "sky", Vector3(-2.89, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
+	m.box(m.fixed, "sky", Vector3(-2.04, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
+	m.box(m.fixed, "steel", Vector3(-2.89, 10.23, 0.36), Vector3(3.42, 0.042, 0.036), Vector3(-24, 0, 0))
+	m.pipe(m.fixed, "#98502e", Vector3(-1.04, 9.29, 0.73), Vector3(-4.73, 9.29, 0.73), 0.105)
+	m.pipe(m.fixed, "#98502e", Vector3(-1.63, 8.13, 0.73), Vector3(-1.63, 9.32, 0.73), 0.098)
+	m.box(m.frozen, "snow", Vector3(-2.89, 11.105, -0.175), Vector3(2.8, 0.14, 0.29), Vector3(-24, 0, 0))
+	m.box(m.awake, "ledger", Vector3(-4.56, 9.29, 0.73), Vector3(0.18, 0.23, 0.24))
+	m.box(m.future, "cream", Vector3(-4.71, 10.17, 0.22), Vector3(0.13, 2.02, 0.2), Vector3(-24, 0, 0))
+	m.pipe(m.fixed, "steel", Vector3(1.95, 8.12, -1.02), Vector3(2.02, 10.13, 0.23), 0.102, 6)
+	m.pipe(m.fixed, "steel", Vector3(1.95, 8.12, 1.02), Vector3(2.02, 10.13, 0.23), 0.102, 6)
+	m.pipe(m.fixed, "dark", Vector3(1.98, 8.32, -0.89), Vector3(4.22, 10.13, 0.17), 0.08, 6)
+	m.box(m.fixed, "steel", Vector3(2.89, 10.17, 0.22), Vector3(3.59, 2, 0.17), Vector3(-24, 0, 0))
+	m.box(m.fixed, "solar", Vector3(2.89, 10.21, 0.31), Vector3(3.4, 1.8, 0.08), Vector3(-24, 0, 0))
+	m.box(m.fixed, "sky", Vector3(2.04, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
+	m.box(m.fixed, "sky", Vector3(2.89, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
+	m.box(m.fixed, "sky", Vector3(3.74, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
+	m.box(m.fixed, "steel", Vector3(2.89, 10.23, 0.36), Vector3(3.42, 0.042, 0.036), Vector3(-24, 0, 0))
+	m.pipe(m.fixed, "#98502e", Vector3(1.04, 9.29, 0.73), Vector3(4.73, 9.29, 0.73), 0.105)
+	m.pipe(m.fixed, "#98502e", Vector3(1.63, 8.13, 0.73), Vector3(1.63, 9.32, 0.73), 0.098)
+	m.box(m.frozen, "snow", Vector3(2.89, 11.105, -0.175), Vector3(2.8, 0.14, 0.29), Vector3(-24, 0, 0))
+	m.box(m.awake, "ledger", Vector3(4.56, 9.29, 0.73), Vector3(0.18, 0.23, 0.24))
+	m.box(m.future, "cream", Vector3(4.71, 10.17, 0.22), Vector3(0.13, 2.02, 0.2), Vector3(-24, 0, 0))
