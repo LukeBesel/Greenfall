@@ -407,6 +407,14 @@ func _automatic_task(d: Dictionary, target: Dictionary, ob: Objectives) -> Dicti
 	if line.is_empty() or line == ObjectiveCard.title_of(d, true).strip_edges() \
 			or (d.has("short") and line == ObjectiveCard.title_of(d).strip_edges()):
 		return {}
+	# With Juno along, WREN takes the first story line. A second can be
+	# Juno's own hint. LateRadio takes every line paired with radio_at.
+	# Requests still go straight to task_cue, even before WREN has spoken.
+	if d.get("radio", false):
+		var lines := Objectives.step_lines(d)
+		for i: int in (lines.size() if d.has("radio_at") else mini(1, lines.size())):
+			if line == Objectives.glyphs(tr(str(lines[i]))).strip_edges():
+				return {}
 	return cue
 
 
