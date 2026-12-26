@@ -46,7 +46,8 @@ static func cfg() -> Dictionary:
 
 ## Each planet's own animals (data/planets/<id>/fauna.json), on top of the shared file:
 ##   regions / bases   its tags, as in "planets" there      not_here  species that never come to this planet
-##   looks             {species: {tint "#rrggbb", amount}}: a shared species in this planet's colours
+##   looks             {species: {tint "#rrggbb", amount, model}}: a shared species in this planet's colours,
+##                     or in another model (Anvil's lizard)
 ##   species           animals of its own, as in the shared list. More fields a species may have:
 ##                     model (another's model), like (another's habits), rig (a skinned model), look,
 ##                     life (fauna/fauna_life.gd), voice (a sound id), wet, girth, min_planet (the share
@@ -74,6 +75,11 @@ static func planet_tag(planet: String) -> String:
 static func look(id: String, planet: String) -> Dictionary:
 	var own: Dictionary = ((cfg().get("planets", {}) as Dictionary).get(planet, {}) as Dictionary).get("looks", {})
 	return own.get(id, def(id).get("look", {}))
+
+
+## The model a species wears on that planet instead of its own ("" its own): Anvil's lizard has markings.
+static func look_model(id: String, planet: String) -> String:
+	return str(look(id, planet).get("model", ""))
 
 
 static func look_color(lk: Dictionary) -> Vector3:

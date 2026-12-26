@@ -401,6 +401,8 @@ func _tend_holes() -> void:
 	for k: int in ways.size():
 		if not holes.has("way%d" % k):
 			holes["way%d" % k] = [_own_line(it, _unpack(ways[k])), true]
+	if _glide_mesh == null and not (state["way"] as Array).is_empty():  # the ice was laid again
+		_draw_glide(true)
 
 
 ## A line of his own, cracked all along.
