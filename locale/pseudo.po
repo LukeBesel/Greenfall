@@ -935,12 +935,12 @@ msgid "Wend Bridge open. Your crew can cross now."
 msgstr "[Ŵéñð Bŕîðĝé ôþéñ. Ýôûŕ çŕéŵ çàñ çŕôšš ñôŵ. ~~~~~~~~~~~~]"
 
 #: planet/games/bop.gd:35
-msgid "Bump the beetles back into their pipes. Leave the ducks alone."
-msgstr "[Bûmþ ţĥé bééţļéš bàçķ îñţô ţĥéîŕ þîþéš. Ļéàvé ţĥé ðûçķš àļôñé. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Bump a beetle for 1 point. A duck costs 1."
+msgstr "[Bûmþ à bééţļé ƒôŕ 1 þôîñţ. À ðûçķ çôšţš 1. ~~~~~~~~~~~~]"
 
 #: planet/games/bop.gd:45
-msgid "Beetles left: %d"
-msgstr "[Bééţļéš ļéƒţ: %d ~~~]"
+msgid "Beetles to come: %d"
+msgstr "[Bééţļéš ţô çômé: %d ~~~~]"
 
 #: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
 msgid "Master: %d points"
@@ -951,8 +951,8 @@ msgid "To win: %d points"
 msgstr "[Ţô ŵîñ: %d þôîñţš ~~~]"
 
 #: planet/games/cans.gd:148
-msgid "All tins down! %d balls left over"
-msgstr "[Àļļ ţîñš ðôŵñ! %d bàļļš ļéƒţ ôvéŕ ~~~~~~~~~]"
+msgid "All cans down! Unused throws: %d (+2 each)"
+msgstr "[Àļļ çàñš ðôŵñ! Ûñûšéð ţĥŕôŵš: %d (+2 éàçĥ) ~~~~~~~~~~~~]"
 
 #: planet/games/free_throw.gd:147
 msgid "%.1f m"
@@ -963,8 +963,8 @@ msgid "%.1f m, your longest!"
 msgstr "[%.1f m, ýôûŕ ļôñĝéšţ! ~~~~]"
 
 #: planet/games/throw_game.gd:35
-msgid "Hold {drop}, look where it should go, let go"
-msgstr "[Ĥôļð {drop}, ļôôķ ŵĥéŕé îţ šĥôûļð ĝô, ļéţ ĝô ~~~~~~~~~~~~]"
+msgid "Hold {drop}, look at the target, then let go."
+msgstr "[Ĥôļð {drop}, ļôôķ àţ ţĥé ţàŕĝéţ, ţĥéñ ļéţ ĝô. ~~~~~~~~~~~~~]"
 
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
@@ -987,12 +987,12 @@ msgid "%s   play %s"
 msgstr "[%s   þļàý %s ~]"
 
 #: planet/games/yard_games.gd:321
-msgid "Game left"
-msgstr "[Ĝàmé ļéƒţ ~]"
+msgid "Game stopped"
+msgstr "[Ĝàmé šţôþþéð ~]"
 
 #: planet/games/yard_games.gd:322 planet/races/races.gd:576
-msgid "Come back to the board to try again"
-msgstr "[Çômé bàçķ ţô ţĥé bôàŕð ţô ţŕý àĝàîñ ~~~~~~~~~]"
+msgid "Try again at the board."
+msgstr "[Ţŕý àĝàîñ àţ ţĥé bôàŕð. ~~~~~]"
 
 #: planet/games/yard_games.gd:347
 msgid "Unlocked: %s"
@@ -1019,8 +1019,8 @@ msgid "Well played!"
 msgstr "[Ŵéļļ þļàýéð! ~]"
 
 #: planet/games/yard_games.gd:358
-msgid "%d points to win. One more try?"
-msgstr "[%d þôîñţš ţô ŵîñ. Ôñé môŕé ţŕý? ~~~~~~~~]"
+msgid "The goal is %d points. Try again?"
+msgstr "[Ţĥé ĝôàļ îš %d þôîñţš. Ţŕý àĝàîñ? ~~~~~~~~~]"
 
 #: planet/games/yard_games.gd:359
 msgid "Your best score"
@@ -1031,8 +1031,8 @@ msgid "You won: %s"
 msgstr "[Ýôû ŵôñ: %s ~]"
 
 #: planet/games/yard_hud.gd:18
-msgid "%d points"
-msgstr "[%d þôîñţš ~]"
+msgid "Score: %d"
+msgstr "[Šçôŕé: %d ~]"
 
 #: planet/late/anvil/long_wire_root.gd:120
 msgid "E   Take the lift and ride the wire"
@@ -7231,12 +7231,12 @@ msgid "Flags %d / %d"
 msgstr "[Fļàĝš %d / %d ~~]"
 
 #: planet/races/races.gd:265
-msgid "The course is still under trash. Hexes to clean: %d"
-msgstr "[Ţĥé çôûŕšé îš šţîļļ ûñðéŕ ţŕàšĥ. Ĥéxéš ţô çļéàñ: %d ~~~~~~~~~~~~~~~]"
+msgid "Course blocked. Hexes left to clean: %d"
+msgstr "[Çôûŕšé bļôçķéð. Ĥéxéš ļéƒţ ţô çļéàñ: %d ~~~~~~~~~~~]"
 
 #: planet/races/races.gd:267
-msgid "Come with the mail boat to race here"
-msgstr "[Çômé ŵîţĥ ţĥé màîļ bôàţ ţô ŕàçé ĥéŕé ~~~~~~~~~~]"
+msgid "Board the mail boat to race here."
+msgstr "[Bôàŕð ţĥé màîļ bôàţ ţô ŕàçé ĥéŕé. ~~~~~~~~~]"
 
 #: planet/races/races.gd:269
 msgid "%s   race against the clock"
@@ -7263,24 +7263,24 @@ msgid "Against %s"
 msgstr "[Àĝàîñšţ %s ~]"
 
 #: planet/races/races.gd:385
-msgid "Time to beat: %s"
-msgstr "[Ţîmé ţô béàţ: %s ~~~]"
+msgid "Target time: %s"
+msgstr "[Ţàŕĝéţ ţîmé: %s ~~]"
 
 #: planet/races/races.gd:386
 msgid "Your best: %s"
 msgstr "[Ýôûŕ béšţ: %s ~~]"
 
 #: planet/races/races.gd:386
-msgid "To win: %s"
-msgstr "[Ţô ŵîñ: %s ~]"
+msgid "Prize: %s"
+msgstr "[Þŕîžé: %s ~]"
 
 #: planet/races/races.gd:464
-msgid "%s sets off %d seconds after you. Stay ahead!"
-msgstr "[%s šéţš ôƒƒ %d šéçôñðš àƒţéŕ ýôû. Šţàý àĥéàð! ~~~~~~~~~~~~~]"
+msgid "%s starts %d seconds after you."
+msgstr "[%s šţàŕţš %d šéçôñðš àƒţéŕ ýôû. ~~~~~~~~]"
 
 #: planet/races/races.gd:466
-msgid "Fetch all flags in any order, then back to the line"
-msgstr "[Féţçĥ àļļ ƒļàĝš îñ àñý ôŕðéŕ, ţĥéñ bàçķ ţô ţĥé ļîñé ~~~~~~~~~~~~~~~]"
+msgid "Get every flag in any order, then return to the start."
+msgstr "[Ĝéţ évéŕý ƒļàĝ îñ àñý ôŕðéŕ, ţĥéñ ŕéţûŕñ ţô ţĥé šţàŕţ. ~~~~~~~~~~~~~~~~]"
 
 #: planet/races/races.gd:522
 msgid "Go!"
@@ -7291,36 +7291,36 @@ msgid "Back to the course"
 msgstr "[Bàçķ ţô ţĥé çôûŕšé ~~~]"
 
 #: planet/races/races.gd:575
-msgid "Race left"
-msgstr "[Ŕàçé ļéƒţ ~]"
+msgid "Race stopped"
+msgstr "[Ŕàçé šţôþþéð ~]"
 
 #: planet/races/races.gd:658
-msgid "Missed the gate"
-msgstr "[Mîššéð ţĥé ĝàţé ~~]"
+msgid "Loop back to the green light."
+msgstr "[Ļôôþ bàçķ ţô ţĥé ĝŕééñ ļîĝĥţ. ~~~~~~~]"
 
 #: planet/races/races.gd:709
-msgid "All flags with %.1f s to spare!"
-msgstr "[Àļļ ƒļàĝš ŵîţĥ %.1f š ţô šþàŕé! ~~~~~~~~]"
+msgid "All flags home! Margin: %.1f s"
+msgstr "[Àļļ ƒļàĝš ĥômé! Màŕĝîñ: %.1f š ~~~~~~~]"
 
 #: planet/races/races.gd:711
 msgid "You won! %.1f s ahead of %s"
 msgstr "[Ýôû ŵôñ! %.1f š àĥéàð ôƒ %s ~~~~~~]"
 
 #: planet/races/races.gd:711
-msgid "%s was %.1f s faster"
-msgstr "[%s ŵàš %.1f š ƒàšţéŕ ~~~~]"
+msgid "First across: %s by %.1f s"
+msgstr "[Fîŕšţ àçŕôšš: %s bý %.1f š ~~~~~~]"
 
 #: planet/races/races.gd:712
 msgid "Your best time"
 msgstr "[Ýôûŕ béšţ ţîmé ~~]"
 
 #: planet/races/races.gd:746
-msgid "The time is up. One more try?"
-msgstr "[Ţĥé ţîmé îš ûþ. Ôñé môŕé ţŕý? ~~~~~~~]"
+msgid "Time's up. Race again?"
+msgstr "[Ţîmé'š ûþ. Ŕàçé àĝàîñ? ~~~~~]"
 
 #: planet/races/races.gd:746
-msgid "%s is home. One more try?"
-msgstr "[%s îš ĥômé. Ôñé môŕé ţŕý? ~~~~~~]"
+msgid "First across: %s. Race again?"
+msgstr "[Fîŕšţ àçŕôšš: %s. Ŕàçé àĝàîñ? ~~~~~~~]"
 
 #: planet/sites/far_yard.gd:169
 msgid "Trash bin"
@@ -30005,24 +30005,24 @@ msgid "Straw hat"
 msgstr "[Šţŕàŵ ĥàţ ~]"
 
 #: data/races.json:races[vd_town].tip data/races.json:races[tw_arches].tip
-msgid "The boost mats fill your boost at once. Steer over them."
-msgstr "[Ţĥé bôôšţ màţš ƒîļļ ýôûŕ bôôšţ àţ ôñçé. Šţééŕ ôvéŕ ţĥém. ~~~~~~~~~~~~~~~~~]"
+msgid "Cross a boost mat to refill your boost."
+msgstr "[Çŕôšš à bôôšţ màţ ţô ŕéƒîļļ ýôûŕ bôôšţ. ~~~~~~~~~~~]"
 
 #: data/races.json:races[vd_flags].name
 msgid "Flag Hunt"
 msgstr "[Fļàĝ Ĥûñţ ~]"
 
 #: data/races.json:races[vd_flags].tip data/races.json:races[tw_flags].tip
-msgid "Any order will do. Look for the shortest way round first."
-msgstr "[Àñý ôŕðéŕ ŵîļļ ðô. Ļôôķ ƒôŕ ţĥé šĥôŕţéšţ ŵàý ŕôûñð ƒîŕšţ. ~~~~~~~~~~~~~~~~~]"
+msgid "Pick a short route through all the flags and back."
+msgstr "[Þîçķ à šĥôŕţ ŕôûţé ţĥŕôûĝĥ àļļ ţĥé ƒļàĝš àñð bàçķ. ~~~~~~~~~~~~~~~]"
 
 #: data/races.json:races[vd_ring].name
 msgid "Ring Road"
 msgstr "[Ŕîñĝ Ŕôàð ~]"
 
 #: data/races.json:races[vd_ring].tip data/races.json:races[an_hunt].tip
-msgid "A better sled is faster. The Hover Sled has three levels."
-msgstr "[À béţţéŕ šļéð îš ƒàšţéŕ. Ţĥé Ĥôvéŕ Šļéð ĥàš ţĥŕéé ļévéļš. ~~~~~~~~~~~~~~~~~]"
+msgid "Upgrade the Hover Sled for more speed."
+msgstr "[Ûþĝŕàðé ţĥé Ĥôvéŕ Šļéð ƒôŕ môŕé šþééð. ~~~~~~~~~~]"
 
 #: data/races.json:races[oc_slalom].name
 msgid "Dune Slalom"
@@ -30037,12 +30037,12 @@ msgid "Racing goggles"
 msgstr "[Ŕàçîñĝ ĝôĝĝļéš ~~]"
 
 #: data/races.json:races[oc_slalom].tip
-msgid "Let the boost go before the tight gates and press it after them."
-msgstr "[Ļéţ ţĥé bôôšţ ĝô béƒôŕé ţĥé ţîĝĥţ ĝàţéš àñð þŕéšš îţ àƒţéŕ ţĥém. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Let go of boost before narrow gates. Boost again after."
+msgstr "[Ļéţ ĝô ôƒ bôôšţ béƒôŕé ñàŕŕôŵ ĝàţéš. Bôôšţ àĝàîñ àƒţéŕ. ~~~~~~~~~~~~~~~~]"
 
 #: data/races.json:races[oc_chase].tip data/races.json:races[rm_flags].tip
-msgid "Hover Speed at the workbench makes Lumi faster for good."
-msgstr "[Ĥôvéŕ Šþééð àţ ţĥé ŵôŕķbéñçĥ màķéš Ļûmî ƒàšţéŕ ƒôŕ ĝôôð. ~~~~~~~~~~~~~~~~~]"
+msgid "Upgrade Hover Speed at the workbench to go faster."
+msgstr "[Ûþĝŕàðé Ĥôvéŕ Šþééð àţ ţĥé ŵôŕķbéñçĥ ţô ĝô ƒàšţéŕ. ~~~~~~~~~~~~~~~]"
 
 #: data/races.json:races[tw_arches].name
 msgid "Stone Arch Run"
@@ -30065,8 +30065,8 @@ msgid "the Piano"
 msgstr "[ţĥé Þîàñô ~]"
 
 #: data/races.json:races[tw_grand].tip
-msgid "Boost Cells make the boost last longer, on every ride."
-msgstr "[Bôôšţ Çéļļš màķé ţĥé bôôšţ ļàšţ ļôñĝéŕ, ôñ évéŕý ŕîðé. ~~~~~~~~~~~~~~~~]"
+msgid "Upgrade the Boost Cell to make your boost last longer."
+msgstr "[Ûþĝŕàðé ţĥé Bôôšţ Çéļļ ţô màķé ýôûŕ bôôšţ ļàšţ ļôñĝéŕ. ~~~~~~~~~~~~~~~~]"
 
 #: data/races.json:races[rm_ice].name
 msgid "Ice Ring"
@@ -30081,8 +30081,8 @@ msgid "Bobble hat"
 msgstr "[Bôbbļé ĥàţ ~]"
 
 #: data/races.json:races[rm_ice].tip
-msgid "Ice has little grip. Steer early and let the sled slide."
-msgstr "[Îçé ĥàš ļîţţļé ĝŕîþ. Šţééŕ éàŕļý àñð ļéţ ţĥé šļéð šļîðé. ~~~~~~~~~~~~~~~~~]"
+msgid "Turn early on ice. Let the sled slide."
+msgstr "[Ţûŕñ éàŕļý ôñ îçé. Ļéţ ţĥé šļéð šļîðé. ~~~~~~~~~~]"
 
 #: data/races.json:races[rm_flags].name
 msgid "Frost Flags"
@@ -30105,8 +30105,8 @@ msgid "Double Shift"
 msgstr "[Ðôûbļé Šĥîƒţ ~]"
 
 #: data/races.json:races[an_shift].tip
-msgid "Two laps, and he never stops. Hover Speed and Boost Cells decide this one."
-msgstr "[Ţŵô ļàþš, àñð ĥé ñévéŕ šţôþš. Ĥôvéŕ Šþééð àñð Bôôšţ Çéļļš ðéçîðé ţĥîš ôñé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
+msgstr "[Fôŕ ţŵô ļàþš, ţŕý ûþĝŕàðîñĝ Ĥôvéŕ Šþééð àñð ţĥé Bôôšţ Çéļļ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"

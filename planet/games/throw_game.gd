@@ -32,7 +32,7 @@ func begin() -> void:
 	stand(mark, 0.0, 0.45)
 	_next = randi() % junk.size()
 	to_line()
-	games.hud.note(Objectives.glyphs(tr("Hold {drop}, look where it should go, let go")), 5.0)
+	games.hud.note(Objectives.glyphs(tr("Hold {drop}, look at the target, then let go.")), 5.0)
 	show_points()
 
 

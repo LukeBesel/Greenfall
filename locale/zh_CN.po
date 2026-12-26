@@ -938,12 +938,12 @@ msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend 桥已通行。你的队伍可以过桥了。"
 
 #: planet/games/bop.gd:35
-msgid "Bump the beetles back into their pipes. Leave the ducks alone."
-msgstr "把甲虫撞回管子里。别碰鸭子。"
+msgid "Bump a beetle for 1 point. A duck costs 1."
+msgstr "撞到甲虫加 1 分，撞到鸭子扣 1 分。"
 
 #: planet/games/bop.gd:45
-msgid "Beetles left: %d"
-msgstr "剩余甲虫：%d"
+msgid "Beetles to come: %d"
+msgstr "还没出现的甲虫：%d"
 
 #: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
 msgid "Master: %d points"
@@ -954,8 +954,8 @@ msgid "To win: %d points"
 msgstr "获胜需要：%d 分"
 
 #: planet/games/cans.gd:148
-msgid "All tins down! %d balls left over"
-msgstr "罐子全倒了！还剩 %d 个球"
+msgid "All cans down! Unused throws: %d (+2 each)"
+msgstr "罐子全倒了！剩余投掷次数：%d（每次加 2 分）"
 
 #: planet/games/free_throw.gd:147
 msgid "%.1f m"
@@ -966,8 +966,8 @@ msgid "%.1f m, your longest!"
 msgstr "%.1f 米，你的最远纪录！"
 
 #: planet/games/throw_game.gd:35
-msgid "Hold {drop}, look where it should go, let go"
-msgstr "按住 {drop}，看向目标，然后松开"
+msgid "Hold {drop}, look at the target, then let go."
+msgstr "按住 {drop}，看向目标，再松开。"
 
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
@@ -990,12 +990,12 @@ msgid "%s   play %s"
 msgstr "%s   玩 %s"
 
 #: planet/games/yard_games.gd:321
-msgid "Game left"
-msgstr "已离开游戏"
+msgid "Game stopped"
+msgstr "游戏已结束"
 
 #: planet/games/yard_games.gd:322 planet/races/races.gd:576
-msgid "Come back to the board to try again"
-msgstr "回到告示牌可以再试一次"
+msgid "Try again at the board."
+msgstr "回到告示牌前就能再试一次。"
 
 #: planet/games/yard_games.gd:347
 msgid "Unlocked: %s"
@@ -1022,8 +1022,8 @@ msgid "Well played!"
 msgstr "玩得漂亮！"
 
 #: planet/games/yard_games.gd:358
-msgid "%d points to win. One more try?"
-msgstr "获胜需要 %d 分。再试一次？"
+msgid "The goal is %d points. Try again?"
+msgstr "目标是 %d 分。再试一次？"
 
 #: planet/games/yard_games.gd:359
 msgid "Your best score"
@@ -1034,8 +1034,8 @@ msgid "You won: %s"
 msgstr "你赢得了：%s"
 
 #: planet/games/yard_hud.gd:18
-msgid "%d points"
-msgstr "%d 分"
+msgid "Score: %d"
+msgstr "得分：%d"
 
 #: planet/late/anvil/long_wire_root.gd:120
 msgid "E   Take the lift and ride the wire"
@@ -7234,12 +7234,12 @@ msgid "Flags %d / %d"
 msgstr "旗子 %d / %d"
 
 #: planet/races/races.gd:265
-msgid "The course is still under trash. Hexes to clean: %d"
-msgstr "赛道还埋在垃圾下。待清理的格子：%d"
+msgid "Course blocked. Hexes left to clean: %d"
+msgstr "赛道被堵住了，还要清理 %d 个六角格"
 
 #: planet/races/races.gd:267
-msgid "Come with the mail boat to race here"
-msgstr "开邮船来这里参加比赛"
+msgid "Board the mail boat to race here."
+msgstr "登上邮船就能参加这场比赛。"
 
 #: planet/races/races.gd:269
 msgid "%s   race against the clock"
@@ -7266,7 +7266,7 @@ msgid "Against %s"
 msgstr "对手：%s"
 
 #: planet/races/races.gd:385
-msgid "Time to beat: %s"
+msgid "Target time: %s"
 msgstr "目标时间：%s"
 
 #: planet/races/races.gd:386
@@ -7274,16 +7274,16 @@ msgid "Your best: %s"
 msgstr "你的最佳：%s"
 
 #: planet/races/races.gd:386
-msgid "To win: %s"
+msgid "Prize: %s"
 msgstr "奖品：%s"
 
 #: planet/races/races.gd:464
-msgid "%s sets off %d seconds after you. Stay ahead!"
-msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
+msgid "%s starts %d seconds after you."
+msgstr "%s 比你晚 %d 秒出发。"
 
 #: planet/races/races.gd:466
-msgid "Fetch all flags in any order, then back to the line"
-msgstr "以任意顺序取得所有旗子，然后回到起点线"
+msgid "Get every flag in any order, then return to the start."
+msgstr "按任意顺序集齐旗子，再回到起点。"
 
 #: planet/races/races.gd:522
 msgid "Go!"
@@ -7294,36 +7294,36 @@ msgid "Back to the course"
 msgstr "回到赛道"
 
 #: planet/races/races.gd:575
-msgid "Race left"
-msgstr "已退出比赛"
+msgid "Race stopped"
+msgstr "比赛已结束"
 
 #: planet/races/races.gd:658
-msgid "Missed the gate"
-msgstr "错过了门"
+msgid "Loop back to the green light."
+msgstr "绕回去，穿过绿光。"
 
 #: planet/races/races.gd:709
-msgid "All flags with %.1f s to spare!"
-msgstr "集齐所有旗子，还剩 %.1f 秒！"
+msgid "All flags home! Margin: %.1f s"
+msgstr "旗子收齐了！时间差：%.1f 秒"
 
 #: planet/races/races.gd:711
 msgid "You won! %.1f s ahead of %s"
 msgstr "你赢了！领先 %.1f 秒（%s）"
 
 #: planet/races/races.gd:711
-msgid "%s was %.1f s faster"
-msgstr "%s 快了 %.1f 秒"
+msgid "First across: %s by %.1f s"
+msgstr "%s 先到终点，领先 %.1f 秒"
 
 #: planet/races/races.gd:712
 msgid "Your best time"
 msgstr "你的最佳成绩"
 
 #: planet/races/races.gd:746
-msgid "The time is up. One more try?"
-msgstr "时间到了。再试一次？"
+msgid "Time's up. Race again?"
+msgstr "时间到了。再比一次？"
 
 #: planet/races/races.gd:746
-msgid "%s is home. One more try?"
-msgstr "%s 已到终点。再试一次？"
+msgid "First across: %s. Race again?"
+msgstr "%s 已到终点。再比一次？"
 
 #: planet/sites/far_yard.gd:169
 msgid "Trash bin"
@@ -29974,24 +29974,24 @@ msgid "Straw hat"
 msgstr "草帽"
 
 #: data/races.json:races[vd_town].tip data/races.json:races[tw_arches].tip
-msgid "The boost mats fill your boost at once. Steer over them."
-msgstr "加速垫能立刻充满你的加速。从上面开过去。"
+msgid "Cross a boost mat to refill your boost."
+msgstr "经过加速垫就能充满加速能量。"
 
 #: data/races.json:races[vd_flags].name
 msgid "Flag Hunt"
 msgstr "夺旗赛"
 
 #: data/races.json:races[vd_flags].tip data/races.json:races[tw_flags].tip
-msgid "Any order will do. Look for the shortest way round first."
-msgstr "顺序不限。先找出最短的路线。"
+msgid "Pick a short route through all the flags and back."
+msgstr "找条近路，经过所有旗子再回到起点。"
 
 #: data/races.json:races[vd_ring].name
 msgid "Ring Road"
 msgstr "环城路"
 
 #: data/races.json:races[vd_ring].tip data/races.json:races[an_hunt].tip
-msgid "A better sled is faster. The Hover Sled has three levels."
-msgstr "更好的雪橇更快。悬浮雪橇有三个等级。"
+msgid "Upgrade the Hover Sled for more speed."
+msgstr "升级悬浮雪橇就能跑得更快。"
 
 #: data/races.json:races[oc_slalom].name
 msgid "Dune Slalom"
@@ -30006,12 +30006,12 @@ msgid "Racing goggles"
 msgstr "赛车护目镜"
 
 #: data/races.json:races[oc_slalom].tip
-msgid "Let the boost go before the tight gates and press it after them."
-msgstr "在急弯门前松开加速，过门后再按下。"
+msgid "Let go of boost before narrow gates. Boost again after."
+msgstr "过窄门前松开加速，穿过后再加速。"
 
 #: data/races.json:races[oc_chase].tip data/races.json:races[rm_flags].tip
-msgid "Hover Speed at the workbench makes Lumi faster for good."
-msgstr "在工作台升级悬浮速度，Lumi 会永久变快。"
+msgid "Upgrade Hover Speed at the workbench to go faster."
+msgstr "在工作台升级悬浮速度，跑得更快。"
 
 #: data/races.json:races[tw_arches].name
 msgid "Stone Arch Run"
@@ -30034,8 +30034,8 @@ msgid "the Piano"
 msgstr "钢琴号"
 
 #: data/races.json:races[tw_grand].tip
-msgid "Boost Cells make the boost last longer, on every ride."
-msgstr "加速电池让加速更持久，任何载具都有效。"
+msgid "Upgrade the Boost Cell to make your boost last longer."
+msgstr "升级加速电池，延长加速时间。"
 
 #: data/races.json:races[rm_ice].name
 msgid "Ice Ring"
@@ -30050,8 +30050,8 @@ msgid "Bobble hat"
 msgstr "绒球帽"
 
 #: data/races.json:races[rm_ice].tip
-msgid "Ice has little grip. Steer early and let the sled slide."
-msgstr "冰面很滑。提早转向，让雪橇滑过去。"
+msgid "Turn early on ice. Let the sled slide."
+msgstr "冰面上要提前转弯，让雪橇滑过去。"
 
 #: data/races.json:races[rm_flags].name
 msgid "Frost Flags"
@@ -30074,8 +30074,8 @@ msgid "Double Shift"
 msgstr "双班制"
 
 #: data/races.json:races[an_shift].tip
-msgid "Two laps, and he never stops. Hover Speed and Boost Cells decide this one."
-msgstr "共两圈，它从不停下。悬浮速度和加速电池决定胜负。"
+msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
+msgstr "比赛有两圈，可以先升级悬浮速度和加速电池。"
 
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"
@@ -48977,6 +48977,90 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
 
+#~ msgid "Bump the beetles back into their pipes. Leave the ducks alone."
+#~ msgstr "把甲虫撞回管子里。别碰鸭子。"
+
+#~ msgid "Beetles left: %d"
+#~ msgstr "剩余甲虫：%d"
+
+#~ msgid "All tins down! %d balls left over"
+#~ msgstr "罐子全倒了！还剩 %d 个球"
+
+#~ msgid "Hold {drop}, look where it should go, let go"
+#~ msgstr "按住 {drop}，看向目标，然后松开"
+
+#~ msgid "Game left"
+#~ msgstr "已离开游戏"
+
+#~ msgid "Come back to the board to try again"
+#~ msgstr "回到告示牌可以再试一次"
+
+#~ msgid "%d points to win. One more try?"
+#~ msgstr "获胜需要 %d 分。再试一次？"
+
+#~ msgid "%d points"
+#~ msgstr "%d 分"
+
+#~ msgid "The course is still under trash. Hexes to clean: %d"
+#~ msgstr "赛道还埋在垃圾下。待清理的格子：%d"
+
+#~ msgid "Come with the mail boat to race here"
+#~ msgstr "开邮船来这里参加比赛"
+
+#~ msgid "Time to beat: %s"
+#~ msgstr "目标时间：%s"
+
+#~ msgid "To win: %s"
+#~ msgstr "奖品：%s"
+
+#~ msgid "%s sets off %d seconds after you. Stay ahead!"
+#~ msgstr "%s 会在你出发 %d 秒后起步。别被追上！"
+
+#~ msgid "Fetch all flags in any order, then back to the line"
+#~ msgstr "以任意顺序取得所有旗子，然后回到起点线"
+
+#~ msgid "Race left"
+#~ msgstr "已退出比赛"
+
+#~ msgid "Missed the gate"
+#~ msgstr "错过了门"
+
+#~ msgid "All flags with %.1f s to spare!"
+#~ msgstr "集齐所有旗子，还剩 %.1f 秒！"
+
+#~ msgid "%s was %.1f s faster"
+#~ msgstr "%s 快了 %.1f 秒"
+
+#~ msgid "The time is up. One more try?"
+#~ msgstr "时间到了。再试一次？"
+
+#~ msgid "%s is home. One more try?"
+#~ msgstr "%s 已到终点。再试一次？"
+
+#~ msgid "The boost mats fill your boost at once. Steer over them."
+#~ msgstr "加速垫能立刻充满你的加速。从上面开过去。"
+
+#~ msgid "Any order will do. Look for the shortest way round first."
+#~ msgstr "顺序不限。先找出最短的路线。"
+
+#~ msgid "A better sled is faster. The Hover Sled has three levels."
+#~ msgstr "更好的雪橇更快。悬浮雪橇有三个等级。"
+
+#~ msgid "Let the boost go before the tight gates and press it after them."
+#~ msgstr "在急弯门前松开加速，过门后再按下。"
+
+#~ msgid "Hover Speed at the workbench makes Lumi faster for good."
+#~ msgstr "在工作台升级悬浮速度，Lumi 会永久变快。"
+
+#~ msgid "Boost Cells make the boost last longer, on every ride."
+#~ msgstr "加速电池让加速更持久，任何载具都有效。"
+
+#~ msgid "Ice has little grip. Steer early and let the sled slide."
+#~ msgstr "冰面很滑。提早转向，让雪橇滑过去。"
+
+#~ msgid "Two laps, and he never stops. Hover Speed and Boost Cells decide this one."
+#~ msgstr "共两圈，它从不停下。悬浮速度和加速电池决定胜负。"
+
 #~ msgid "Hit the moving Scoopies"
 #~ msgstr "击中移动的 Scoopie"
 
@@ -60536,87 +60620,3 @@ msgstr "那我站直一点。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corran 的最后一座平台，在海图的尽头。我只好自己把它画上去。"
-
-#~ msgid "Bump a beetle for 1 point. A duck costs 1."
-#~ msgstr "撞到甲虫加 1 分，撞到鸭子扣 1 分。"
-
-#~ msgid "Beetles to come: %d"
-#~ msgstr "还没出现的甲虫：%d"
-
-#~ msgid "All cans down! Unused throws: %d (+2 each)"
-#~ msgstr "罐子全倒了！剩余投掷次数：%d（每次加 2 分）"
-
-#~ msgid "Hold {drop}, look at the target, then let go."
-#~ msgstr "按住 {drop}，看向目标，再松开。"
-
-#~ msgid "Game stopped"
-#~ msgstr "游戏已结束"
-
-#~ msgid "Try again at the board."
-#~ msgstr "回到告示牌前就能再试一次。"
-
-#~ msgid "The goal is %d points. Try again?"
-#~ msgstr "目标是 %d 分。再试一次？"
-
-#~ msgid "Score: %d"
-#~ msgstr "得分：%d"
-
-#~ msgid "Course blocked. Hexes left to clean: %d"
-#~ msgstr "赛道被堵住了，还要清理 %d 个六角格"
-
-#~ msgid "Board the mail boat to race here."
-#~ msgstr "登上邮船就能参加这场比赛。"
-
-#~ msgid "Target time: %s"
-#~ msgstr "目标时间：%s"
-
-#~ msgid "Prize: %s"
-#~ msgstr "奖品：%s"
-
-#~ msgid "%s starts %d seconds after you."
-#~ msgstr "%s 比你晚 %d 秒出发。"
-
-#~ msgid "Get every flag in any order, then return to the start."
-#~ msgstr "按任意顺序集齐旗子，再回到起点。"
-
-#~ msgid "Race stopped"
-#~ msgstr "比赛已结束"
-
-#~ msgid "Loop back to the green light."
-#~ msgstr "绕回去，穿过绿光。"
-
-#~ msgid "All flags home! Margin: %.1f s"
-#~ msgstr "旗子收齐了！时间差：%.1f 秒"
-
-#~ msgid "First across: %s by %.1f s"
-#~ msgstr "%s 先到终点，领先 %.1f 秒"
-
-#~ msgid "Time's up. Race again?"
-#~ msgstr "时间到了。再比一次？"
-
-#~ msgid "First across: %s. Race again?"
-#~ msgstr "%s 已到终点。再比一次？"
-
-#~ msgid "Cross a boost mat to refill your boost."
-#~ msgstr "经过加速垫就能充满加速能量。"
-
-#~ msgid "Pick a short route through all the flags and back."
-#~ msgstr "找条近路，经过所有旗子再回到起点。"
-
-#~ msgid "Upgrade the Hover Sled for more speed."
-#~ msgstr "升级悬浮雪橇就能跑得更快。"
-
-#~ msgid "Let go of boost before narrow gates. Boost again after."
-#~ msgstr "过窄门前松开加速，穿过后再加速。"
-
-#~ msgid "Upgrade Hover Speed at the workbench to go faster."
-#~ msgstr "在工作台升级悬浮速度，跑得更快。"
-
-#~ msgid "Upgrade the Boost Cell to make your boost last longer."
-#~ msgstr "升级加速电池，延长加速时间。"
-
-#~ msgid "Turn early on ice. Let the sled slide."
-#~ msgstr "冰面上要提前转弯，让雪橇滑过去。"
-
-#~ msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
-#~ msgstr "比赛有两圈，可以先升级悬浮速度和加速电池。"

@@ -321,6 +321,13 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/way-back` 46e81b6ad (PR 597) | the lead: the goal card names the nearer way, four first texts, Anvil's home light film only once, Ochre's French sign |
 | `team/astra-after-await-two` 8e3e08b16 (PR 598) | waiting steps stop when their screen, world or save is gone |
 | `team/astra-long-names` 575a59587 (PR 599) | German and French names that fit their shelves |
+| `team/astra-favour-paid-line` a8598fe52 (PR 600) | Tidewell's drawings keep what a favour paid |
+| `team/astra-achievement-count` 6809e37e9 (PR 601) | 122 awards by planet and what may block them (a document) |
+| `team/astra-yard-guide-words` ee9ca5f88 (PR 602) | six guides in docs/ match the shipped rules |
+| `team/astra-upgrade-truth` dc3195d18 (PR 603) | 21 upgrade and research texts say what they do, with an audit |
+| `team/astra-yard-game-words` 15c7cad74 (PR 604) | clearer yard game and race words in seven languages |
+| `team/astra-building-asides` fca5d8871 (PR 605) | a quiet card points to the first home project that can be paid |
+| `team/astra-race-lines` d682bc3c6 (PR 606) | a proposal of lines before and after the races (a document) |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

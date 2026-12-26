@@ -938,12 +938,12 @@ msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Ponte do Wend aberta. Sua equipe já pode atravessar."
 
 #: planet/games/bop.gd:35
-msgid "Bump the beetles back into their pipes. Leave the ducks alone."
-msgstr "Empurre os besouros de volta para os canos. Deixe os patos em paz."
+msgid "Bump a beetle for 1 point. A duck costs 1."
+msgstr "Bata num besouro para ganhar 1 ponto. Um pato tira 1."
 
 #: planet/games/bop.gd:45
-msgid "Beetles left: %d"
-msgstr "Besouros restantes: %d"
+msgid "Beetles to come: %d"
+msgstr "Besouros por aparecer: %d"
 
 #: planet/games/bop.gd:45 planet/games/throw_game.gd:45 planet/games/yard_games.gd:269
 msgid "Master: %d points"
@@ -954,8 +954,8 @@ msgid "To win: %d points"
 msgstr "Para ganhar: %d pontos"
 
 #: planet/games/cans.gd:148
-msgid "All tins down! %d balls left over"
-msgstr "Todas as latas no chão! Sobraram %d bolas"
+msgid "All cans down! Unused throws: %d (+2 each)"
+msgstr "Todas as latas no chão! Arremessos restantes: %d (+2 por arremesso)"
 
 #: planet/games/free_throw.gd:147
 msgid "%.1f m"
@@ -966,8 +966,8 @@ msgid "%.1f m, your longest!"
 msgstr "%.1f m, seu recorde!"
 
 #: planet/games/throw_game.gd:35
-msgid "Hold {drop}, look where it should go, let go"
-msgstr "Segure {drop}, olhe para onde deve ir e solte"
+msgid "Hold {drop}, look at the target, then let go."
+msgstr "Segure {drop}, olhe para o alvo e solte."
 
 #: planet/games/throw_game.gd:45
 msgid "Throws left: %d"
@@ -990,12 +990,12 @@ msgid "%s   play %s"
 msgstr "%s   jogar %s"
 
 #: planet/games/yard_games.gd:321
-msgid "Game left"
-msgstr "Jogo abandonado"
+msgid "Game stopped"
+msgstr "Fim da partida"
 
 #: planet/games/yard_games.gd:322 planet/races/races.gd:576
-msgid "Come back to the board to try again"
-msgstr "Volte ao quadro para tentar de novo"
+msgid "Try again at the board."
+msgstr "Volte à placa para tentar de novo."
 
 #: planet/games/yard_games.gd:347
 msgid "Unlocked: %s"
@@ -1022,8 +1022,8 @@ msgid "Well played!"
 msgstr "Muito bem!"
 
 #: planet/games/yard_games.gd:358
-msgid "%d points to win. One more try?"
-msgstr "%d pontos para ganhar. Mais uma vez?"
+msgid "The goal is %d points. Try again?"
+msgstr "Meta: %d pontos. Mais uma vez?"
 
 #: planet/games/yard_games.gd:359
 msgid "Your best score"
@@ -1034,8 +1034,8 @@ msgid "You won: %s"
 msgstr "Você ganhou: %s"
 
 #: planet/games/yard_hud.gd:18
-msgid "%d points"
-msgstr "%d pontos"
+msgid "Score: %d"
+msgstr "Pontos: %d"
 
 #: planet/late/anvil/long_wire_root.gd:120
 msgid "E   Take the lift and ride the wire"
@@ -7234,12 +7234,12 @@ msgid "Flags %d / %d"
 msgstr "Bandeiras %d / %d"
 
 #: planet/races/races.gd:265
-msgid "The course is still under trash. Hexes to clean: %d"
-msgstr "O percurso ainda está sob o lixo. Hexágonos a limpar: %d"
+msgid "Course blocked. Hexes left to clean: %d"
+msgstr "Pista bloqueada. Hexágonos para limpar: %d"
 
 #: planet/races/races.gd:267
-msgid "Come with the mail boat to race here"
-msgstr "Venha com o barco do correio para correr aqui"
+msgid "Board the mail boat to race here."
+msgstr "Suba no barco do correio para disputar a corrida."
 
 #: planet/races/races.gd:269
 msgid "%s   race against the clock"
@@ -7266,24 +7266,24 @@ msgid "Against %s"
 msgstr "Contra %s"
 
 #: planet/races/races.gd:385
-msgid "Time to beat: %s"
-msgstr "Tempo a bater: %s"
+msgid "Target time: %s"
+msgstr "Tempo-alvo: %s"
 
 #: planet/races/races.gd:386
 msgid "Your best: %s"
 msgstr "Seu melhor tempo: %s"
 
 #: planet/races/races.gd:386
-msgid "To win: %s"
+msgid "Prize: %s"
 msgstr "Prêmio: %s"
 
 #: planet/races/races.gd:464
-msgid "%s sets off %d seconds after you. Stay ahead!"
-msgstr "%s sai %d segundos depois de você. Fique na frente!"
+msgid "%s starts %d seconds after you."
+msgstr "%s sai %d segundos depois de você."
 
 #: planet/races/races.gd:466
-msgid "Fetch all flags in any order, then back to the line"
-msgstr "Pegue todas as bandeiras em qualquer ordem e volte à linha"
+msgid "Get every flag in any order, then return to the start."
+msgstr "Pegue todas as bandeiras em qualquer ordem e volte à largada."
 
 #: planet/races/races.gd:522
 msgid "Go!"
@@ -7294,36 +7294,36 @@ msgid "Back to the course"
 msgstr "Volte ao percurso"
 
 #: planet/races/races.gd:575
-msgid "Race left"
-msgstr "Corrida abandonada"
+msgid "Race stopped"
+msgstr "Fim da corrida"
 
 #: planet/races/races.gd:658
-msgid "Missed the gate"
-msgstr "Você perdeu o portão"
+msgid "Loop back to the green light."
+msgstr "Dê a volta e passe pela luz verde."
 
 #: planet/races/races.gd:709
-msgid "All flags with %.1f s to spare!"
-msgstr "Todas as bandeiras, com %.1f s de sobra!"
+msgid "All flags home! Margin: %.1f s"
+msgstr "Todas as bandeiras! Margem: %.1f s"
 
 #: planet/races/races.gd:711
 msgid "You won! %.1f s ahead of %s"
 msgstr "Você venceu! %.1f s à frente de %s"
 
 #: planet/races/races.gd:711
-msgid "%s was %.1f s faster"
-msgstr "%s foi %.1f s mais rápido"
+msgid "First across: %s by %.1f s"
+msgstr "Primeiro lugar: %s por %.1f s"
 
 #: planet/races/races.gd:712
 msgid "Your best time"
 msgstr "Seu melhor tempo"
 
 #: planet/races/races.gd:746
-msgid "The time is up. One more try?"
-msgstr "O tempo acabou. Mais uma tentativa?"
+msgid "Time's up. Race again?"
+msgstr "O tempo acabou. Outra corrida?"
 
 #: planet/races/races.gd:746
-msgid "%s is home. One more try?"
-msgstr "%s já chegou. Mais uma tentativa?"
+msgid "First across: %s. Race again?"
+msgstr "Vitória de %s. Outra corrida?"
 
 #: planet/sites/far_yard.gd:169
 msgid "Trash bin"
@@ -30008,24 +30008,24 @@ msgid "Straw hat"
 msgstr "Chapéu de palha"
 
 #: data/races.json:races[vd_town].tip data/races.json:races[tw_arches].tip
-msgid "The boost mats fill your boost at once. Steer over them."
-msgstr "Os tapetes de turbo enchem seu turbo na hora. Passe por cima."
+msgid "Cross a boost mat to refill your boost."
+msgstr "Passe por um tapete de turbo para recarregar."
 
 #: data/races.json:races[vd_flags].name
 msgid "Flag Hunt"
 msgstr "Caça às bandeiras"
 
 #: data/races.json:races[vd_flags].tip data/races.json:races[tw_flags].tip
-msgid "Any order will do. Look for the shortest way round first."
-msgstr "Qualquer ordem serve. Procure primeiro o caminho mais curto."
+msgid "Pick a short route through all the flags and back."
+msgstr "Trace um caminho curto por todas as bandeiras e volte à largada."
 
 #: data/races.json:races[vd_ring].name
 msgid "Ring Road"
 msgstr "Anel viário"
 
 #: data/races.json:races[vd_ring].tip data/races.json:races[an_hunt].tip
-msgid "A better sled is faster. The Hover Sled has three levels."
-msgstr "Um trenó melhor é mais rápido. O Trenó flutuante tem três níveis."
+msgid "Upgrade the Hover Sled for more speed."
+msgstr "Melhore o Trenó flutuante para ganhar velocidade."
 
 #: data/races.json:races[oc_slalom].name
 msgid "Dune Slalom"
@@ -30040,12 +30040,12 @@ msgid "Racing goggles"
 msgstr "Óculos de corrida"
 
 #: data/races.json:races[oc_slalom].tip
-msgid "Let the boost go before the tight gates and press it after them."
-msgstr "Solte o turbo antes dos portões apertados e aperte depois deles."
+msgid "Let go of boost before narrow gates. Boost again after."
+msgstr "Solte o turbo antes dos portões estreitos. Use-o de novo depois."
 
 #: data/races.json:races[oc_chase].tip data/races.json:races[rm_flags].tip
-msgid "Hover Speed at the workbench makes Lumi faster for good."
-msgstr "A Velocidade de voo na bancada deixa Lumi mais rápido para sempre."
+msgid "Upgrade Hover Speed at the workbench to go faster."
+msgstr "Melhore a Velocidade de voo na bancada para ir mais rápido."
 
 #: data/races.json:races[tw_arches].name
 msgid "Stone Arch Run"
@@ -30068,8 +30068,8 @@ msgid "the Piano"
 msgstr "Equipe Piano"
 
 #: data/races.json:races[tw_grand].tip
-msgid "Boost Cells make the boost last longer, on every ride."
-msgstr "As Células de turbo fazem o turbo durar mais, em qualquer veículo."
+msgid "Upgrade the Boost Cell to make your boost last longer."
+msgstr "Melhore a Célula de turbo para o turbo durar mais."
 
 #: data/races.json:races[rm_ice].name
 msgid "Ice Ring"
@@ -30084,8 +30084,8 @@ msgid "Bobble hat"
 msgstr "Gorro com pompom"
 
 #: data/races.json:races[rm_ice].tip
-msgid "Ice has little grip. Steer early and let the sled slide."
-msgstr "O gelo tem pouca aderência. Vire cedo e deixe o trenó deslizar."
+msgid "Turn early on ice. Let the sled slide."
+msgstr "No gelo, vire cedo e deixe o trenó deslizar."
 
 #: data/races.json:races[rm_flags].name
 msgid "Frost Flags"
@@ -30108,8 +30108,8 @@ msgid "Double Shift"
 msgstr "Turno dobrado"
 
 #: data/races.json:races[an_shift].tip
-msgid "Two laps, and he never stops. Hover Speed and Boost Cells decide this one."
-msgstr "Duas voltas, e ele nunca para. Aqui decidem a Velocidade de voo e as Células de turbo."
+msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
+msgstr "Para as duas voltas, melhore a Velocidade de voo e a Célula de turbo."
 
 #: data/radio.json:songs[verdance_sprout].name data/songs.json:songs[sprout_step].title
 msgid "Sprout Step"
@@ -49011,6 +49011,90 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
 
+#~ msgid "Bump the beetles back into their pipes. Leave the ducks alone."
+#~ msgstr "Empurre os besouros de volta para os canos. Deixe os patos em paz."
+
+#~ msgid "Beetles left: %d"
+#~ msgstr "Besouros restantes: %d"
+
+#~ msgid "All tins down! %d balls left over"
+#~ msgstr "Todas as latas no chão! Sobraram %d bolas"
+
+#~ msgid "Hold {drop}, look where it should go, let go"
+#~ msgstr "Segure {drop}, olhe para onde deve ir e solte"
+
+#~ msgid "Game left"
+#~ msgstr "Jogo abandonado"
+
+#~ msgid "Come back to the board to try again"
+#~ msgstr "Volte ao quadro para tentar de novo"
+
+#~ msgid "%d points to win. One more try?"
+#~ msgstr "%d pontos para ganhar. Mais uma vez?"
+
+#~ msgid "%d points"
+#~ msgstr "%d pontos"
+
+#~ msgid "The course is still under trash. Hexes to clean: %d"
+#~ msgstr "O percurso ainda está sob o lixo. Hexágonos a limpar: %d"
+
+#~ msgid "Come with the mail boat to race here"
+#~ msgstr "Venha com o barco do correio para correr aqui"
+
+#~ msgid "Time to beat: %s"
+#~ msgstr "Tempo a bater: %s"
+
+#~ msgid "To win: %s"
+#~ msgstr "Prêmio: %s"
+
+#~ msgid "%s sets off %d seconds after you. Stay ahead!"
+#~ msgstr "%s sai %d segundos depois de você. Fique na frente!"
+
+#~ msgid "Fetch all flags in any order, then back to the line"
+#~ msgstr "Pegue todas as bandeiras em qualquer ordem e volte à linha"
+
+#~ msgid "Race left"
+#~ msgstr "Corrida abandonada"
+
+#~ msgid "Missed the gate"
+#~ msgstr "Você perdeu o portão"
+
+#~ msgid "All flags with %.1f s to spare!"
+#~ msgstr "Todas as bandeiras, com %.1f s de sobra!"
+
+#~ msgid "%s was %.1f s faster"
+#~ msgstr "%s foi %.1f s mais rápido"
+
+#~ msgid "The time is up. One more try?"
+#~ msgstr "O tempo acabou. Mais uma tentativa?"
+
+#~ msgid "%s is home. One more try?"
+#~ msgstr "%s já chegou. Mais uma tentativa?"
+
+#~ msgid "The boost mats fill your boost at once. Steer over them."
+#~ msgstr "Os tapetes de turbo enchem seu turbo na hora. Passe por cima."
+
+#~ msgid "Any order will do. Look for the shortest way round first."
+#~ msgstr "Qualquer ordem serve. Procure primeiro o caminho mais curto."
+
+#~ msgid "A better sled is faster. The Hover Sled has three levels."
+#~ msgstr "Um trenó melhor é mais rápido. O Trenó flutuante tem três níveis."
+
+#~ msgid "Let the boost go before the tight gates and press it after them."
+#~ msgstr "Solte o turbo antes dos portões apertados e aperte depois deles."
+
+#~ msgid "Hover Speed at the workbench makes Lumi faster for good."
+#~ msgstr "A Velocidade de voo na bancada deixa Lumi mais rápido para sempre."
+
+#~ msgid "Boost Cells make the boost last longer, on every ride."
+#~ msgstr "As Células de turbo fazem o turbo durar mais, em qualquer veículo."
+
+#~ msgid "Ice has little grip. Steer early and let the sled slide."
+#~ msgstr "O gelo tem pouca aderência. Vire cedo e deixe o trenó deslizar."
+
+#~ msgid "Two laps, and he never stops. Hover Speed and Boost Cells decide this one."
+#~ msgstr "Duas voltas, e ele nunca para. Aqui decidem a Velocidade de voo e as Células de turbo."
+
 #~ msgid "Hit the moving Scoopies"
 #~ msgstr "Acerte os Scoopies em movimento"
 
@@ -60290,87 +60374,3 @@ msgstr "Então vou ficar bem retinho."
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "A última plataforma de Corran, lá onde o mapa acaba. Eu mesmo tive que desenhá-la."
-
-#~ msgid "Bump a beetle for 1 point. A duck costs 1."
-#~ msgstr "Bata num besouro para ganhar 1 ponto. Um pato tira 1."
-
-#~ msgid "Beetles to come: %d"
-#~ msgstr "Besouros por aparecer: %d"
-
-#~ msgid "All cans down! Unused throws: %d (+2 each)"
-#~ msgstr "Todas as latas no chão! Arremessos restantes: %d (+2 por arremesso)"
-
-#~ msgid "Hold {drop}, look at the target, then let go."
-#~ msgstr "Segure {drop}, olhe para o alvo e solte."
-
-#~ msgid "Game stopped"
-#~ msgstr "Fim da partida"
-
-#~ msgid "Try again at the board."
-#~ msgstr "Volte à placa para tentar de novo."
-
-#~ msgid "The goal is %d points. Try again?"
-#~ msgstr "Meta: %d pontos. Mais uma vez?"
-
-#~ msgid "Score: %d"
-#~ msgstr "Pontos: %d"
-
-#~ msgid "Course blocked. Hexes left to clean: %d"
-#~ msgstr "Pista bloqueada. Hexágonos para limpar: %d"
-
-#~ msgid "Board the mail boat to race here."
-#~ msgstr "Suba no barco do correio para disputar a corrida."
-
-#~ msgid "Target time: %s"
-#~ msgstr "Tempo-alvo: %s"
-
-#~ msgid "Prize: %s"
-#~ msgstr "Prêmio: %s"
-
-#~ msgid "%s starts %d seconds after you."
-#~ msgstr "%s sai %d segundos depois de você."
-
-#~ msgid "Get every flag in any order, then return to the start."
-#~ msgstr "Pegue todas as bandeiras em qualquer ordem e volte à largada."
-
-#~ msgid "Race stopped"
-#~ msgstr "Fim da corrida"
-
-#~ msgid "Loop back to the green light."
-#~ msgstr "Dê a volta e passe pela luz verde."
-
-#~ msgid "All flags home! Margin: %.1f s"
-#~ msgstr "Todas as bandeiras! Margem: %.1f s"
-
-#~ msgid "First across: %s by %.1f s"
-#~ msgstr "Primeiro lugar: %s por %.1f s"
-
-#~ msgid "Time's up. Race again?"
-#~ msgstr "O tempo acabou. Outra corrida?"
-
-#~ msgid "First across: %s. Race again?"
-#~ msgstr "Vitória de %s. Outra corrida?"
-
-#~ msgid "Cross a boost mat to refill your boost."
-#~ msgstr "Passe por um tapete de turbo para recarregar."
-
-#~ msgid "Pick a short route through all the flags and back."
-#~ msgstr "Trace um caminho curto por todas as bandeiras e volte à largada."
-
-#~ msgid "Upgrade the Hover Sled for more speed."
-#~ msgstr "Melhore o Trenó flutuante para ganhar velocidade."
-
-#~ msgid "Let go of boost before narrow gates. Boost again after."
-#~ msgstr "Solte o turbo antes dos portões estreitos. Use-o de novo depois."
-
-#~ msgid "Upgrade Hover Speed at the workbench to go faster."
-#~ msgstr "Melhore a Velocidade de voo na bancada para ir mais rápido."
-
-#~ msgid "Upgrade the Boost Cell to make your boost last longer."
-#~ msgstr "Melhore a Célula de turbo para o turbo durar mais."
-
-#~ msgid "Turn early on ice. Let the sled slide."
-#~ msgstr "No gelo, vire cedo e deixe o trenó deslizar."
-
-#~ msgid "For two laps, try upgrading Hover Speed and the Boost Cell."
-#~ msgstr "Para as duas voltas, melhore a Velocidade de voo e a Célula de turbo."

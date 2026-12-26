@@ -318,8 +318,8 @@ func _physics_process(delta: float) -> void:
 ## Lumi has walked away: no result.
 func _leave() -> void:
 	_close()
-	hud.open(tr("Game left"))
-	hud.show_line(tr("Come back to the board to try again"))
+	hud.open(tr("Game stopped"))
+	hud.show_line(tr("Try again at the board."))
 	_result_t = 3.5
 
 
@@ -355,7 +355,7 @@ func _finish() -> void:
 	elif passed:
 		words = tr("Well played!")
 	else:
-		words = tr("%d points to win. One more try?") % int(def["pass"])
+		words = tr("The goal is %d points. Try again?") % int(def["pass"])
 	var more: String = tr("Your best score") if record and int(mine["tries"]) > 1 else ""
 	_result_t = RESULT_S
 	Audio.play("fanfare" if first or master else "confirm", 1.0 if passed else 0.8, -5.0)

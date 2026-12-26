@@ -15,7 +15,7 @@ func show_result(points: int, words: String, more: String = "") -> void:
 	_note_t = 0.0
 	_panel.reset_size()
 	_panel.visible = true
-	_clock.text = tr("%d points") % points
+	_clock.text = tr("Score: %d") % points
 	_gate.text = words
 	_gap.text = more
 	_gap.add_theme_color_override("font_color", UITheme.GREEN)

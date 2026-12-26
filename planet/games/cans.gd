@@ -145,7 +145,7 @@ func tick(delta: float) -> void:
 	if _down == _tins.size() and not _all_down:
 		_all_down = true
 		points += left * LEFT_OVER
-		games.hud.note(tr("All tins down! %d balls left over") % left, 2.5)
+		games.hud.note(tr("All cans down! Unused throws: %d (+2 each)") % left, 2.5)
 		left = 0
 		show_points()
 		if arm.aiming:

@@ -262,9 +262,9 @@ func _prompt(def: Dictionary) -> String:
 		return ""
 	var left: int = int(def.get("_left", 0))
 	if left > 0:
-		return "~ " + tr("The course is still under trash. Hexes to clean: %d") % left
+		return "~ " + tr("Course blocked. Hexes left to clean: %d") % left
 	if def["ride"] == "boat" and not _aboard():
-		return "~ " + tr("Come with the mail boat to race here")
+		return "~ " + tr("Board the mail boat to race here.")
 	if is_hunt(def):
 		return tr("%s   race against the clock") % "E"
 	return tr("%s   race %s") % ["E", rival_name(def)]
@@ -382,8 +382,8 @@ func _write_board(def: Dictionary) -> void:
 	var board: Node3D = (_stands[def["id"]] as Node3D).get_node("Board")
 	var mine: Dictionary = saved(def["id"])
 	Props.set_line(board, 0, tr("Flags in any order") if is_hunt(def) else tr("Against %s") % rival_name(def))
-	Props.set_line(board, 1, tr("Time to beat: %s") % Hud.clock_text(float(def["rival_s"]) + float(def.get("behind_s", 0.0))))
-	Props.set_line(board, 2, tr("Your best: %s") % Hud.clock_text(float(mine["best"])) if mine.has("best") else tr("To win: %s") % prize_name(def))
+	Props.set_line(board, 1, tr("Target time: %s") % Hud.clock_text(float(def["rival_s"]) + float(def.get("behind_s", 0.0))))
+	Props.set_line(board, 2, tr("Your best: %s") % Hud.clock_text(float(mine["best"])) if mine.has("best") else tr("Prize: %s") % prize_name(def))
 
 
 func _busy() -> bool:
@@ -461,9 +461,9 @@ func start(id: String) -> void:
 	else:
 		hud.show_flags(0, (run["gates"] as Array).size(), run["limit"])
 	if float(run["behind"]) > 0.0:
-		hud.note(tr("%s sets off %d seconds after you. Stay ahead!") % [rival.name_, int(run["behind"])], 4.5)
+		hud.note(tr("%s starts %d seconds after you.") % [rival.name_, int(run["behind"])], 4.5)
 	elif rival == null:
-		hud.note(tr("Fetch all flags in any order, then back to the line"), 4.5)
+		hud.note(tr("Get every flag in any order, then return to the start."), 4.5)
 	_result_t = 0.0
 
 
@@ -572,8 +572,8 @@ func _still_on(way: Way, p: Vector3, delta: float, t: float) -> bool:
 	if float(run["lost"]) <= LOST_S and ride_ok:
 		return false
 	_close(false)
-	hud.open(tr("Race left"))
-	hud.result(t, tr("Come back to the board to try again"))
+	hud.open(tr("Race stopped"))
+	hud.result(t, tr("Try again at the board."))
 	_result_t = 4.0
 	return true
 
@@ -655,7 +655,7 @@ func _through(i: int, p: Vector3) -> bool:
 		run["was"] = -99.0
 		return true
 	if side < half + 25.0:
-		hud.note(tr("Missed the gate"))
+		hud.note(tr("Loop back to the green light."))
 		Audio.play("blip", 0.6, -6.0)
 	return false
 
@@ -706,9 +706,9 @@ func _finish(t: float) -> void:
 	(run["guide"] as Node3D).visible = false
 	var words: String
 	if rival == null:
-		words = tr("All flags with %.1f s to spare!") % ahead
+		words = tr("All flags home! Margin: %.1f s") % ahead
 	else:
-		words = tr("You won! %.1f s ahead of %s") % [ahead, rival.name_] if ahead >= 0.0 else tr("%s was %.1f s faster") % [rival.name_, -ahead]
+		words = tr("You won! %.1f s ahead of %s") % [ahead, rival.name_] if ahead >= 0.0 else tr("First across: %s by %.1f s") % [rival.name_, -ahead]
 	var more: String = tr("Your best time") if record and int(mine["tries"]) > 1 else ""
 	if ahead >= 0.0:
 		Audio.play("fanfare", 1.0, -5.0)
@@ -743,7 +743,7 @@ func _lose(t: float) -> void:
 	run["phase"] = "home"
 	run["won"] = false
 	hud.point_to(Vector3.INF)
-	hud.result(t, tr("The time is up. One more try?") if run["rival"] == null else tr("%s is home. One more try?") % (run["rival"] as Rival).name_)
+	hud.result(t, tr("Time's up. Race again?") if run["rival"] == null else tr("First across: %s. Race again?") % (run["rival"] as Rival).name_)
 	if def.has("tip"):
 		EventBus.toast.emit(tr(str(def["tip"])), "hint")
 	ended.emit(def["id"], false, t)

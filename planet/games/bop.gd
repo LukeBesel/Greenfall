@@ -32,7 +32,7 @@ func begin() -> void:
 		stand(pipe, sin(a) * RING_M, MIDDLE_M - cos(a) * RING_M)
 		_pipes.append({"node": pipe, "up": 0.0, "t": 0.0, "duck": false, "in": null, "open": false})
 	to_line(-MIDDLE_M, -0.62, 9.0)
-	games.hud.note(tr("Bump the beetles back into their pipes. Leave the ducks alone."), 4.5)
+	games.hud.note(tr("Bump a beetle for 1 point. A duck costs 1."), 4.5)
 	_show()
 
 
@@ -42,7 +42,7 @@ func room_m() -> float:
 
 func _show() -> void:
 	var won: bool = YardGames.won(def["id"])
-	games.hud.show_points(points, tr("Beetles left: %d") % _left, (tr("Master: %d points") if won else tr("To win: %d points")) % int(def["master"] if won else def["pass"]))
+	games.hud.show_points(points, tr("Beetles to come: %d") % _left, (tr("Master: %d points") if won else tr("To win: %d points")) % int(def["master"] if won else def["pass"]))
 
 
 ## What looks out: a beetle or a duck, its feet at the origin.
