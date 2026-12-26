@@ -249,11 +249,12 @@ func takes_e() -> bool:
 
 ## The rocket's entry when it is what E would use here (OrbitSites marks it "over_sled"), else {}. A job's own
 ## spot counts like the rocket (Interactables.mark_build, `free`): ridden up to the crane on Tidewell, E put
-## him back on the sled instead of working the lever.
+## him back on the sled instead of working the lever. A job can stay registered when it has nothing to
+## do (an empty oven, a magnet waiting for its ball). Then Lumi can ride on.
 func _rocket() -> Dictionary:
 	var ia := lumi.world.get("interactables") as Interactables if lumi.world else null
 	var e := ia.nearest(lumi.global_position) if ia else {}
-	return e if e.get("over_sled", false) or e.get("free", false) else {}
+	return e if e.get("over_sled", false) or (e.get("free", false) and Interactables.wants_e(e)) else {}
 
 
 ## The rocket in reach. The nearer of the two has E, except right after getting off: whoever rides up
