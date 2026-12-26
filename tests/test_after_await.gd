@@ -57,7 +57,7 @@ var _world: Stage
 
 
 func before_each() -> void:
-	_kept = [GameState.flags, GameState.stats, GameState.current_hub, CradleMode.persist, PlanetCfg.current]
+	_kept = [GameState.flags, GameState.stats, GameState.current_hub, CradleMode.persist, PlanetCfg.current, Audio._sounds, Audio._fetched]
 	GameState.flags = {}
 	GameState.stats = {}
 	CradleMode.persist = false
@@ -72,6 +72,8 @@ func after_each() -> void:
 	GameState.current_hub = _kept[2]
 	CradleMode.persist = _kept[3]
 	PlanetCfg.current = _kept[4]
+	Audio._sounds = _kept[5]
+	Audio._fetched = _kept[6]
 
 
 func test_a_picture_cannot_be_adopted_by_the_next_album() -> void:
@@ -353,6 +355,19 @@ func test_an_interrupted_sea_search_cannot_skip_a_chapter_in_a_new_save() -> voi
 	assert_false(GameState.stats.has(Song.BOAT_STEP))
 	_world.launching = true
 	assert_true(mail._hopping())
+
+
+func test_a_listed_whale_call_without_takes_does_not_start_a_player() -> void:
+	var song := Song.new()
+	_world.add_child(song)
+	song.whale = Song.Whale.new()
+	song.add_child(song.whale)
+	Audio._sounds = Audio._sounds.duplicate()
+	Audio._fetched = Audio._fetched.duplicate()
+	Audio.override("tw_song_whale_far", [])
+	assert_true(Audio.has_sound("tw_song_whale_far"))
+	song._say_far("tw_song_whale_far", Vector3.ZERO, 0.0, 1.0)
+	assert_null(song._far)
 
 
 class DelayedLane extends "res://planet/planets/tidewell/mail_lane.gd":

@@ -1149,17 +1149,19 @@ func _call_back(loud: float) -> void:
 
 
 func _say_far(what: String, at: Vector3, db: float, pitch: float) -> void:
-	if _far == null:
-		_far = whale.call("_player", 60.0, 1500.0)
-		_far.reparent(self)
 	var s: AudioStream
 	if Audio.has_sound(what):
 		var takes: Array = Audio.streams_of(what)
+		if takes.is_empty():  # the sound is listed but none of its takes imported
+			return
 		s = takes[Audio.pick_take(what, takes.size())]
 	else:  # the boat's horn
 		s = (load("res://planet/planets/tidewell/whale_song.gd") as GDScript).call("stream", what)
 	if s == null:
 		return
+	if _far == null:
+		_far = whale.call("_player", 60.0, 1500.0)
+		_far.reparent(self)
 	_far.global_position = at
 	_far.stream = s
 	_far.volume_db = db
