@@ -431,7 +431,7 @@ msgstr "Dégage d'abord les déchets autour (%d %% sur %d %%)."
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:296 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:309 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or Parts."
 msgstr "Pas assez de %s ou de pièces."
@@ -848,7 +848,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "LUMIÈRE  EAU  VIE"
 
 #: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:520 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:283 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "Base %d"
@@ -9975,15 +9975,15 @@ msgstr "%s : c'est terminé. Les robots t'attendent ici : %s."
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%s : c'est terminé. Les robots t'attendent près de l'aire d'atterrissage."
 
-#: story/treasures.gd:381 tools/walk_treasures.gd:179
+#: story/treasures.gd:394 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   Ramasser le CD"
 
-#: story/treasures.gd:382
+#: story/treasures.gd:395
 msgid "E   Pick up the %s"
 msgstr "E   Ramasser : %s"
 
-#: story/treasures.gd:537 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:556 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "Nouveau dans ta collection : %s. Retrouve-le dans le Codex ({open_juno})."
 
@@ -11033,59 +11033,59 @@ msgstr "Succès : %s"
 msgid "Buy for %s"
 msgstr "Acheter pour %s"
 
-#: systems/museum.gd:294
+#: systems/museum.gd:307
 msgid "Reach the next planet first."
 msgstr "Atteins d'abord la planète suivante."
 
-#: systems/museum.gd:458
+#: systems/museum.gd:471
 msgid "The Museum is built. Everything Lumi found has a place now."
 msgstr "Le Musée est construit. Tout ce que Lumi a trouvé y a sa place."
 
-#: systems/museum.gd:484
+#: systems/museum.gd:497
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "LE MUSÉE DU RETOUR"
 
-#: systems/museum.gd:484
+#: systems/museum.gd:497
 msgid "THE MUSEUM OF %s"
 msgstr "LE MUSÉE %s"
 
-#: systems/museum.gd:486
+#: systems/museum.gd:499
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "tout ce que Lumi a trouvé, gardé pour ceux qui viendront après"
 
-#: systems/museum.gd:486
+#: systems/museum.gd:499
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "ce que Lumi a trouvé ici, gardé pour ceux qui viendront après"
 
-#: systems/museum.gd:557 ui/codex_screen.gd:279
+#: systems/museum.gd:570 ui/codex_screen.gd:279
 msgid "%d / %d complete"
 msgstr "%d / %d complets"
 
-#: systems/museum.gd:571 ui/pause_menu.gd:116 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:584 ui/pause_menu.gd:116 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "Souvenirs"
 
-#: systems/museum.gd:584 ui/codex_screen.gd:1013
+#: systems/museum.gd:597 ui/codex_screen.gd:1013
 msgid "EVERY PLANET"
 msgstr "TOUTES LES PLANÈTES"
 
-#: systems/museum.gd:658
+#: systems/museum.gd:671
 msgid "E   salute the Gnome Patrol"
 msgstr "E   saluer la Patrouille de nains"
 
-#: systems/museum.gd:659
+#: systems/museum.gd:672
 msgid "E   Watch a vision"
 msgstr "E   Regarder une vision"
 
-#: systems/museum.gd:659 tools/walk_museum.gd:87
+#: systems/museum.gd:672 tools/walk_museum.gd:87
 msgid "E   read the plaque"
 msgstr "E   lire la plaque"
 
-#: systems/museum.gd:796
+#: systems/museum.gd:809
 msgid "Every find from %s is in the Museum."
 msgstr "%s : toutes les trouvailles sont au Musée."
 
-#: systems/museum.gd:1128
+#: systems/museum.gd:1141
 msgid "Every plinth is full. The Museum is complete."
 msgstr "Chaque socle est occupé. Le Musée est complet."
 
@@ -25461,16 +25461,16 @@ msgid "Left Behind on Tidewell"
 msgstr "Oubliés sur Tidewell"
 
 #: data/museum.json:exhibits[things_tidewell].hint
-msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
-msgstr "Une théière se cache sous les déchets de la Péniche de Minerai. À partir de la Passe du Corail, chaque base cache deux objets."
+msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides at least two finds."
+msgstr "Une théière se cache sous les déchets de la Péniche de Minerai. À partir de la Passe du Corail, chaque base cache au moins deux objets."
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
 msgstr "Oubliés sur Rime"
 
 #: data/museum.json:exhibits[things_rime].hint
-msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
-msgstr "Un grelot de pêche se cache sous les déchets du Lac des Lanternes. Chaque base suivante cache un autre objet."
+msgid "A fishing bell lies under the trash at Lantern Lake. Look at the other bases for more finds."
+msgstr "Un grelot de pêche se cache sous les déchets du Lac des Lanternes. Cherche d’autres objets dans les autres bases."
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
@@ -49393,6 +49393,12 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
+#~ msgstr "Une théière se cache sous les déchets de la Péniche de Minerai. À partir de la Passe du Corail, chaque base cache deux objets."
+
+#~ msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
+#~ msgstr "Un grelot de pêche se cache sous les déchets du Lac des Lanternes. Chaque base suivante cache un autre objet."
 
 #~ msgid "For the mouse or stick you’re using."
 #~ msgstr "Pour la souris ou le stick que tu utilises."

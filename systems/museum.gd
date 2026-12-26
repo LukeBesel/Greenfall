@@ -240,7 +240,20 @@ static func ferry_found() -> Array[String]:
 
 static func is_full(x: Dictionary) -> bool:
 	var p: Vector2i = progress(x)
-	return p.x >= p.y
+	if p.x >= p.y:
+		return true
+	if str(x.get("kind", "")) != THINGS:
+		return false
+	# An awarded hall stays complete when a new return visit adds a slot.
+	# Its plate still gives the real count. No new find is granted for free.
+	var pid := str(x["planet"])
+	if not (GameState.flags.get("museum_complete", false) or GameState.flags.get("museum_" + pid, false)):
+		return false
+	var kept := Treasures.found_ids()
+	for d: Dictionary in Treasures.others(pid):
+		if not d.get("after_story", false) and str(d["id"]) not in kept:
+			return false
+	return true
 
 
 ## How many exhibits are full, of the whole collection or of `list`.

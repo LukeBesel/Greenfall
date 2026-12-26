@@ -431,7 +431,7 @@ msgstr "まず周りのゴミを片づけよう（%d%% / %d%%）。"
 
 #. %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
 #: automation/outposts.gd:380 automation/outposts.gd:395 automation/stations.gd:161
-#: systems/museum.gd:296 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
+#: systems/museum.gd:309 systems/camp/hub_builds.gd:143 ui/glim_bench.gd:44
 #: ui/refuse.gd:12
 msgid "Not enough %s or Parts."
 msgstr "%sかパーツが足りない。"
@@ -848,7 +848,7 @@ msgid "LIGHT  WATER  LIFE"
 msgstr "光  水  いのち"
 
 #: planet/orbit_layers.gd:324 planet/sites/orbit_sites.gd:520 robots/sphere/command_overlay.gd:292
-#: robots/sphere/command_overlay.gd:373 story/treasures.gd:270 ui/bench_bots.gd:237
+#: robots/sphere/command_overlay.gd:373 story/treasures.gd:283 ui/bench_bots.gd:237
 #: ui/crew_board.gd:36
 msgid "Base %d"
 msgstr "基地 %d"
@@ -9966,15 +9966,15 @@ msgstr "%sの掃除が終わった。ロボットたちが待つ場所：%s。"
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "%sの掃除が終わった。ロボットたちが着陸パッドのそばで待っている。"
 
-#: story/treasures.gd:381 tools/walk_treasures.gd:179
+#: story/treasures.gd:394 tools/walk_treasures.gd:179
 msgid "E   Pick up the CD"
 msgstr "E   CDを拾う"
 
-#: story/treasures.gd:382
+#: story/treasures.gd:395
 msgid "E   Pick up the %s"
 msgstr "E   %sを拾う"
 
-#: story/treasures.gd:537 systems/collection.gd:56 tools/walk_treasures.gd:111
+#: story/treasures.gd:556 systems/collection.gd:56 tools/walk_treasures.gd:111
 msgid "New for your Collection: %s. See it in the Codex ({open_juno})."
 msgstr "コレクションに追加：%s。図鑑（{open_juno}）で見られる。"
 
@@ -11010,59 +11010,59 @@ msgstr "実績：%s"
 msgid "Buy for %s"
 msgstr "%sで購入"
 
-#: systems/museum.gd:294
+#: systems/museum.gd:307
 msgid "Reach the next planet first."
 msgstr "まず次の惑星へ行こう。"
 
-#: systems/museum.gd:458
+#: systems/museum.gd:471
 msgid "The Museum is built. Everything Lumi found has a place now."
 msgstr "博物館が完成した。Lumiが見つけたものすべてに、居場所ができた。"
 
-#: systems/museum.gd:484
+#: systems/museum.gd:497
 msgid "THE MUSEUM OF COMING BACK"
 msgstr "帰還の博物館"
 
-#: systems/museum.gd:484
+#: systems/museum.gd:497
 msgid "THE MUSEUM OF %s"
 msgstr "%sの博物館"
 
-#: systems/museum.gd:486
+#: systems/museum.gd:499
 msgid "everything Lumi found, kept for whoever comes next"
 msgstr "Lumiが見つけたすべてを、あとから来る誰かのために"
 
-#: systems/museum.gd:486
+#: systems/museum.gd:499
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "Lumiがここで見つけたものを、あとから来る誰かのために"
 
-#: systems/museum.gd:557 ui/codex_screen.gd:279
+#: systems/museum.gd:570 ui/codex_screen.gd:279
 msgid "%d / %d complete"
 msgstr "%d / %d 完成"
 
-#: systems/museum.gd:571 ui/pause_menu.gd:116 data/achievements.json:achievements[home_relics].name
+#: systems/museum.gd:584 ui/pause_menu.gd:116 data/achievements.json:achievements[home_relics].name
 msgid "Keepsakes"
 msgstr "思い出の品"
 
-#: systems/museum.gd:584 ui/codex_screen.gd:1013
+#: systems/museum.gd:597 ui/codex_screen.gd:1013
 msgid "EVERY PLANET"
 msgstr "すべての惑星"
 
-#: systems/museum.gd:658
+#: systems/museum.gd:671
 msgid "E   salute the Gnome Patrol"
 msgstr "E   ノーム・パトロールに敬礼"
 
-#: systems/museum.gd:659
+#: systems/museum.gd:672
 msgid "E   Watch a vision"
 msgstr "E   映像を見る"
 
-#: systems/museum.gd:659 tools/walk_museum.gd:87
+#: systems/museum.gd:672 tools/walk_museum.gd:87
 msgid "E   read the plaque"
 msgstr "E   銘板を読む"
 
-#: systems/museum.gd:796
+#: systems/museum.gd:809
 msgid "Every find from %s is in the Museum."
 msgstr "%sで見つけたものは、これですべて博物館に収まった。"
 
-#: systems/museum.gd:1128
+#: systems/museum.gd:1141
 msgid "Every plinth is full. The Museum is complete."
 msgstr "すべての台座が埋まった。博物館の完成だ。"
 
@@ -25427,16 +25427,16 @@ msgid "Left Behind on Tidewell"
 msgstr "Tidewellの忘れもの"
 
 #: data/museum.json:exhibits[things_tidewell].hint
-msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
-msgstr "鉱石運搬船のゴミの下にはティーポットがある。サンゴの瀬からは、各基地で2つずつ見つかるよ。"
+msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides at least two finds."
+msgstr "鉱石運搬船のゴミの下にはティーポットがある。サンゴの瀬からは、どの基地でも2つ以上見つかるよ。"
 
 #: data/museum.json:exhibits[things_rime].name
 msgid "Left Behind on Rime"
 msgstr "Rimeの忘れもの"
 
 #: data/museum.json:exhibits[things_rime].hint
-msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
-msgstr "ランタン湖のゴミの下に釣り用の鈴がある。その先の基地にも1つずつ、何かが隠れているよ。"
+msgid "A fishing bell lies under the trash at Lantern Lake. Look at the other bases for more finds."
+msgstr "ランタン湖のゴミの下に釣り用の鈴がある。ほかの基地でも探してみよう。"
 
 #: data/museum.json:exhibits[things_anvil].name
 msgid "Left Behind on Anvil"
@@ -49359,6 +49359,12 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
+#~ msgstr "鉱石運搬船のゴミの下にはティーポットがある。サンゴの瀬からは、各基地で2つずつ見つかるよ。"
+
+#~ msgid "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."
+#~ msgstr "ランタン湖のゴミの下に釣り用の鈴がある。その先の基地にも1つずつ、何かが隠れているよ。"
 
 #~ msgid "For the mouse or stick you’re using."
 #~ msgstr "今使っているマウスかスティックに適用。"
