@@ -2452,7 +2452,7 @@ msgid "Painted signs, one line on each. The miners put them up for the drivers. 
 msgstr ""
 
 #: planet/planets/ochre/ochre_signs.gd:242
-msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+msgid "Lumi, the joke was a clue. Look behind the fourth sign."
 msgstr ""
 
 #: planet/planets/ochre/ochre_signs.gd:266
@@ -2817,7 +2817,7 @@ msgid "All five camps of B shift work again."
 msgstr ""
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:252
-msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
+msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
 msgstr ""
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:254
@@ -9654,11 +9654,11 @@ msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr ""
 
 #: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
+msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
 msgstr ""
 
 #: systems/contracts.gd:422
-msgid "New at the workbench: the Request Board. Small jobs, real rewards."
+msgid "The Request Board is open at the workbench."
 msgstr ""
 
 #: systems/contracts.gd:527
@@ -11800,7 +11800,7 @@ msgid "Sound captions"
 msgstr ""
 
 #: ui/access_rows.gd:79
-msgid "Important sounds as words, with the side they come from."
+msgid "Labels important sounds and shows their direction."
 msgstr ""
 
 #: ui/access_rows.gd:83
@@ -15426,7 +15426,7 @@ msgid "Clear"
 msgstr ""
 
 #: ui/settings_panel.gd:721
-msgid "Leaves it without a key and a button."
+msgid "Clears this action's key and button."
 msgstr ""
 
 #: ui/settings_panel.gd:761
@@ -15506,7 +15506,7 @@ msgid "Lumi and Juno's chats"
 msgstr ""
 
 #: ui/settings_panel.gd:1024
-msgid "Now and then they share a thought. Just for fun."
+msgid "Lumi's thoughts and Juno's words appear in bubbles."
 msgstr ""
 
 #: ui/settings_panel.gd:1025
@@ -15620,7 +15620,7 @@ msgid "Colour-blind mode"
 msgstr ""
 
 #: ui/settings_panel.gd:1088
-msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+msgid "Makes red, green and amber easier to tell apart in the interface."
 msgstr ""
 
 #: ui/settings_panel.gd:1091
@@ -15944,7 +15944,7 @@ msgid "Pick a world you've visited to watch its crew. The one you stand on can't
 msgstr ""
 
 #: ui/telescope_view.gd:398
-msgid "No other world visited yet. Visit another world, then come back to watch its crew."
+msgid "Visit another world, then come back here to watch its crew."
 msgstr ""
 
 #: ui/telescope_view.gd:496
@@ -16978,7 +16978,7 @@ msgid "Treasured"
 msgstr ""
 
 #: data/achievements.json:achievements[late_heirloom_20].desc
-msgid "Grow Heirlooms to 20 levels in all."
+msgid "Reach a total of 20 Heirloom levels."
 msgstr ""
 
 #: data/achievements.json:achievements[late_starseeds_100].name
@@ -18430,7 +18430,7 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr ""
 
 #: data/camp.json:builds.sled_post.desc
-msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
 msgstr ""
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
@@ -18602,7 +18602,7 @@ msgid "Bright colours that never faded."
 msgstr ""
 
 #: data/codex.json:junk.plastic.desc
-msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
+msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
 msgstr ""
 
 #: data/codex.json:junk.glass.hint
@@ -18682,7 +18682,7 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr ""
 
 #: data/codex.json:plants.gazania.desc
-msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
+msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
 msgstr ""
 
 #: data/codex.json:plants.heliophila.name
@@ -18706,7 +18706,7 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr ""
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
+msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
 msgstr ""
 
 #: data/codex.json:plants.fern.name
@@ -18730,7 +18730,7 @@ msgid "Rare and slow. Clean a lot of ground, then give it time."
 msgstr ""
 
 #: data/codex.json:plants.shrub.desc
-msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
+msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
 msgstr ""
 
 #: data/codex.json:plants.nettle.name
@@ -18854,7 +18854,7 @@ msgid "Build one at the Bot Bay."
 msgstr ""
 
 #: data/codex.json:robots.scoopie.desc
-msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
+msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
 msgstr ""
 
 #: data/codex.json:robots.haulbug.desc
@@ -19106,7 +19106,7 @@ msgid "A sawn-off tree stump, out between the bases."
 msgstr ""
 
 #: data/codex.json:landmarks.tree_stump_01.desc
-msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
+msgid "Count the rings. This tree was here before the town. Moss hides the last few."
 msgstr ""
 
 #: data/codex.json:landmarks.ocean_buoy.name
@@ -19418,7 +19418,7 @@ msgid "Where: Thriving hexes, by day."
 msgstr ""
 
 #: data/codex.json:animals.songbird.desc
-msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
+msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
 msgstr ""
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
@@ -19550,7 +19550,7 @@ msgid "Where: Clean water on the ocean world."
 msgstr ""
 
 #: data/codex.json:animals.turtle.desc
-msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
+msgid "Look between the posts. A little nose breaks the surface, then two eyes."
 msgstr ""
 
 #: data/codex.json:animals.crane.name data/fauna.json:species[crane].name
@@ -21936,7 +21936,7 @@ msgid "Auto-Scan"
 msgstr ""
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself. Each level scans more often."
+msgid "Juno scans automatically, more often at each level."
 msgstr ""
 
 #: data/glim.json:tracks[magnet].name
@@ -22638,7 +22638,7 @@ msgid "Blooming"
 msgstr ""
 
 #: data/hex_levels.json:auto_levels[3].hint
-msgid "Bushes fill in. Clean ground round it helps"
+msgid "Bushes grow faster near clean hexes"
 msgstr ""
 
 #: data/hex_levels.json:auto_levels[4].name
@@ -32340,7 +32340,7 @@ msgid "Rose gold"
 msgstr ""
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
+msgid "Watch your crews at work on other worlds you've visited."
 msgstr ""
 
 #: data/town_clock.json:say.hello.text
@@ -32953,7 +32953,7 @@ msgid "Baler"
 msgstr ""
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
+msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
 msgstr ""
 
 #: data/upgrades.json:upgrades[lift_strength].name
@@ -33018,7 +33018,7 @@ msgid "Bale Pressure"
 msgstr ""
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Bales you press after this are worth more."
+msgid "New bales are worth more."
 msgstr ""
 
 #: data/upgrades.json:upgrades[scoop_speed].name
@@ -33126,7 +33126,7 @@ msgid "Heater"
 msgstr ""
 
 #: data/upgrades.json:upgrades[heater].desc
-msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
+msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
 msgstr ""
 
 #: data/visions.json:visions[sea].name
@@ -33674,7 +33674,7 @@ msgid "Every walker added a stone. Now you have added one too."
 msgstr ""
 
 #: data/wren_lines.json:egg_cairn
-msgid "A cairn means someone was here, and you are on the right way."
+msgid "Someone left these stones to show the way, Lumi."
 msgstr ""
 
 #: data/wren_lines.json:egg_campfire
@@ -34018,7 +34018,7 @@ msgid "A piano in the desert. I have questions, and nobody left to ask."
 msgstr ""
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "It is out of tune, but so evenly that it sounds meant."
+msgid "Every note is off by the same amount. I think they meant it."
 msgstr ""
 
 #: data/wren_lines.json:egg_snow_bot
@@ -34206,7 +34206,7 @@ msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr ""
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
+msgid "I picked up an old message on the radio. Want to read it?"
 msgstr ""
 
 #: data/wren_lines.json:home_half
@@ -34770,7 +34770,7 @@ msgid "The last furnace"
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+msgid "The counting robot asked me to read Edwin's letter a second time."
 msgstr ""
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
@@ -39121,7 +39121,7 @@ msgid "Snow Hare"
 msgstr ""
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.hint
-msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
+msgid "Where: Clean snow on Rime, day or night."
 msgstr ""
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.desc
@@ -39161,7 +39161,7 @@ msgid "Penguin"
 msgstr ""
 
 #: data/planets/rime/fauna.json:species[penguin].codex.hint
-msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
+msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
 msgstr ""
 
 #: data/planets/rime/fauna.json:species[penguin].codex.desc
@@ -39181,7 +39181,7 @@ msgid "Reindeer"
 msgstr ""
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.hint
-msgid "Where: Wide restored ground on Rime. Lying down together at night."
+msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
 msgstr ""
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.desc
@@ -39605,7 +39605,7 @@ msgid "Somebody packed for another planet."
 msgstr ""
 
 #: data/planets/rime/road_folk.json:folk.ball.take[0].juno
-msgid "The cold let its air down. It needs to warm up."
+msgid "The cold flattened it. Let's take it somewhere warm."
 msgstr ""
 
 #: data/planets/rime/road_folk.json:folk.ball.home[0].lumi

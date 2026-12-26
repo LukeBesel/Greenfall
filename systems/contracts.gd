@@ -417,9 +417,9 @@ func _announce_unlock() -> void:
 	# One message: hers, or the notice when nobody would read hers.
 	var wren := world.get("wren") as Wren
 	if wren and wren.heard():
-		wren.speak(tr("The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."), 1)
+		wren.speak(tr("The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."), 1)
 	else:
-		EventBus.toast.emit(tr("New at the workbench: the Request Board. Small jobs, real rewards."), "story")
+		EventBus.toast.emit(tr("The Request Board is open at the workbench."), "story")
 
 
 ## [onboard] World events handled before the board opened don't count toward its reward track.

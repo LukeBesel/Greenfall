@@ -2503,8 +2503,8 @@ msgid "Painted signs, one line on each. The miners put them up for the drivers. 
 msgstr "手書きの看板だね。一枚に一行ずつ。鉱夫たちが運転手のために立てたんだ。全部で五枚あるはずだよ。"
 
 #: planet/planets/ochre/ochre_signs.gd:242
-msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
-msgstr "待って。これは冗談じゃないよ、Lumi。道案内だよ。四枚目の看板のうしろを見て。"
+msgid "Lumi, the joke was a clue. Look behind the fourth sign."
+msgstr "Lumi、あの冗談がヒントだったんだ。四枚目の看板の裏を見て。"
 
 #: planet/planets/ochre/ochre_signs.gd:266
 msgid "The joke was true: water, right by the road."
@@ -2868,8 +2868,8 @@ msgid "All five camps of B shift work again."
 msgstr "B班のキャンプが、五つともまた動きだした。"
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:252
-msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
-msgstr "B班の誰かが残していったものだよ。また動くようになったね。道ぞいには、ほかにもキャンプがあるよ。"
+msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
+msgstr "B班の誰かがここに残したんだね。また動くよ。道ぞいにほかのキャンプもあるよ。"
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:254
 msgid "Five camps, and each one looks lived in. B shift would like that."
@@ -10070,12 +10070,12 @@ msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr "依頼ボードを作れるようになったよ：作業台の「アップグレード」タブ。"
 
 #: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
-msgstr "信号塔がCradle号の古い作業指示を拾えるようになったよ。小さな仕事だけど、今でも報酬が出る。作業台の依頼ボードにある。"
+msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
+msgstr "信号塔がCradle号の古い作業指示を拾ったよ。今も報酬が出る。作業台の依頼ボードを見て。"
 
 #: systems/contracts.gd:422
-msgid "New at the workbench: the Request Board. Small jobs, real rewards."
-msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
+msgid "The Request Board is open at the workbench."
+msgstr "作業台で依頼ボードが使えます。"
 
 #: systems/contracts.gd:527
 msgid "Request done: %s."
@@ -12199,8 +12199,8 @@ msgid "Sound captions"
 msgstr "音の字幕"
 
 #: ui/access_rows.gd:79
-msgid "Important sounds as words, with the side they come from."
-msgstr "大切な音を、聞こえてくる方向と一緒に文字で表示します。"
+msgid "Labels important sounds and shows their direction."
+msgstr "大切な音の名前と聞こえてくる方向を表示します。"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
@@ -15824,8 +15824,8 @@ msgid "Clear"
 msgstr "消す"
 
 #: ui/settings_panel.gd:721
-msgid "Leaves it without a key and a button."
-msgstr "キーもボタンも割り当てなしにします。"
+msgid "Clears this action's key and button."
+msgstr "この操作のキーとボタンの割り当てを両方とも解除します。"
 
 #: ui/settings_panel.gd:761
 msgid "press a button…"
@@ -15904,8 +15904,8 @@ msgid "Lumi and Juno's chats"
 msgstr "LumiとJunoのおしゃべり"
 
 #: ui/settings_panel.gd:1024
-msgid "Now and then they share a thought. Just for fun."
-msgstr "ときどき、ふと思ったことを話します。ただのお楽しみです。"
+msgid "Lumi's thoughts and Juno's words appear in bubbles."
+msgstr "Lumiの考えやJunoの一言を吹き出しで表示します。"
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16018,8 +16018,8 @@ msgid "Colour-blind mode"
 msgstr "色覚モード"
 
 #: ui/settings_panel.gd:1088
-msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
-msgstr "画面の赤・緑・琥珀色を、見分けやすい色に変えます。"
+msgid "Makes red, green and amber easier to tell apart in the interface."
+msgstr "画面の赤、緑、琥珀色を見分けやすくします。"
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16344,8 +16344,8 @@ msgid "Pick a world you've visited to watch its crew. The one you stand on can't
 msgstr "訪れたことのある星を選ぶと、そこのクルーを見られる。いまいる星は見られない。"
 
 #: ui/telescope_view.gd:398
-msgid "No other world visited yet. Visit another world, then come back to watch its crew."
-msgstr "まだほかの星を訪れていない。別の星を訪れてから戻ってくると、そのクルーの様子が見られるよ。"
+msgid "Visit another world, then come back here to watch its crew."
+msgstr "別の星を訪れてからここに戻ると、その星のクルーの様子が見られます。"
 
 #: ui/telescope_view.gd:496
 msgid "Spotted %s: it now shows on the system map"
@@ -17396,8 +17396,8 @@ msgid "Treasured"
 msgstr "たいせつな宝物"
 
 #: data/achievements.json:achievements[late_heirloom_20].desc
-msgid "Grow Heirlooms to 20 levels in all."
-msgstr "家宝のレベルを合計20にする。"
+msgid "Reach a total of 20 Heirloom levels."
+msgstr "すべての家宝の合計レベルを20にする。"
 
 #: data/achievements.json:achievements[late_starseeds_100].name
 msgid "World Mender"
@@ -18848,8 +18848,8 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr "塀に囲まれた、花壇のある芝生。引退したロボットたちが庭の世話をして、クルーを手伝ってくれる。"
 
 #: data/camp.json:builds.sled_post.desc
-msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
-msgstr "ロケット発射台のそばの呼び出しポスト。ボタンを押すと、どこかに置いてきたホバーそりがヤードに戻ってくる。"
+msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
+msgstr "ロケット発射台のそばのボタンを押すと、ホバーそりがヤードに戻ってくる。"
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -19020,8 +19020,8 @@ msgid "Bright colours that never faded."
 msgstr "ずっと色あせない、あざやかな色。"
 
 #: data/codex.json:junk.plastic.desc
-msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
-msgstr "ほとんどが洗剤のボトル。みんな、まわりをきれいにするために山ほど買った。そのボトルの行き着いた先が、ここ。"
+msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
+msgstr "ほとんどが洗剤のボトル。空になったら、誰かが拾わないといけない。"
 
 #: data/codex.json:junk.glass.hint
 msgid "Look for bottles and jugs in the trash."
@@ -19100,8 +19100,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "しま模様の花。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.gazania.desc
-msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
-msgstr "しま模様の花びらを持つ、たくましい日光好き。やせた土も気にしない。人の思い込みをくつがえすのが楽しいらしい。"
+msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+msgstr "やせた土でも、日が差すとすぐにしま模様の花びらが開く。"
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19124,8 +19124,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "はじめは黄色、やがて白いわた毛。きれいな地面にひとりでに生える。"
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
-msgstr "今日は金色、明日は願いのわた毛。たねは風に乗って、新しいきれいな地面へ。ひとりでに根づくんだ。"
+msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+msgstr "種は一つずつ、小さな白いパラシュートにぶら下がっている。風がひと吹きすれば、みんな飛んでいく。"
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19148,8 +19148,8 @@ msgid "Rare and slow. Clean a lot of ground, then give it time."
 msgstr "めずらしくて、のんびり屋。地面をたくさんきれいにして、あとは待とう。"
 
 #: data/codex.json:plants.shrub.desc
-msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
-msgstr "背の低い木の茂み。最初に気づくのは鳥たち。低木があると、草原は森になることを考えはじめる。"
+msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
+msgstr "巣を隠せるほど枝の多い低い木。たいていは鳥が先に見つける。"
 
 #: data/codex.json:plants.nettle.name
 msgid "Nettle"
@@ -19272,8 +19272,8 @@ msgid "Build one at the Bot Bay."
 msgstr "ボットベイで作ろう。"
 
 #: data/codex.json:robots.scoopie.desc
-msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
-msgstr "スコップアームひとつと、たっぷりのやる気を持った小さくまじめな清掃ロボット。いい山を見つけるとハミングする。"
+msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+msgstr "スコップアームが一本の小さな清掃ロボット。大きなゴミの山を見つけると鼻歌が出る。"
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19528,8 +19528,8 @@ msgid "A sawn-off tree stump, out between the bases."
 msgstr "のこぎりで切られた切り株。基地と基地のあいだ。"
 
 #: data/codex.json:landmarks.tree_stump_01.desc
-msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
-msgstr "倒れたのではなく、切られた。年輪は町よりも昔までさかのぼる。コケが樹皮と静かに交渉を始めている。"
+msgid "Count the rings. This tree was here before the town. Moss hides the last few."
+msgstr "年輪を数えてみよう。町ができる前からここにあった木だ。外側の数本はコケに隠れている。"
 
 #: data/codex.json:landmarks.ocean_buoy.name
 msgid "Washed-up Buoy"
@@ -19840,8 +19840,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "場所：昼間の繁栄ヘックス。"
 
 #: data/codex.json:animals.songbird.desc
-msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
-msgstr "ヘックスが繁栄すると、コマドリがやってきて歌う。鳥のさえずりが聞こえたら、ここで何かがとてもうまくいっている証拠。"
+msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+msgstr "コマドリは姿が見えるずっと前から歌声が聞こえる。あんなに小さな鳥なのに、よく通る声だ。"
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -19972,8 +19972,8 @@ msgid "Where: Clean water on the ocean world."
 msgstr "場所：海の星のきれいな水。"
 
 #: data/codex.json:animals.turtle.desc
-msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
-msgstr "カメは頭を上げて、杭のあいだをすいすい泳ぐ。まるでずっとここに住んでいたみたいに。本当にそうなのかも。"
+msgid "Look between the posts. A little nose breaks the surface, then two eyes."
+msgstr "杭の間を見てみよう。水面から小さな鼻が出て、次に二つの目がのぞく。"
 
 #: data/codex.json:animals.crane.name data/fauna.json:species[crane].name
 msgid "Cradle Crane"
@@ -22420,8 +22420,8 @@ msgid "Auto-Scan"
 msgstr "オートスキャン"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself. Each level scans more often."
-msgstr "Junoが自分でスキャンする。レベルが上がるほど回数が増える。"
+msgid "Juno scans automatically, more often at each level."
+msgstr "Junoが自動でスキャンする。レベルが上がるほど回数が増える。"
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -23122,8 +23122,8 @@ msgid "Blooming"
 msgstr "花ざかり"
 
 #: data/hex_levels.json:auto_levels[3].hint
-msgid "Bushes fill in. Clean ground round it helps"
-msgstr "しげみが育つ。まわりの地面がきれいだと早い"
+msgid "Bushes grow faster near clean hexes"
+msgstr "きれいなヘックスの近くではしげみが早く育つ"
 
 #: data/hex_levels.json:auto_levels[4].name
 msgid "Lush"
@@ -33086,8 +33086,8 @@ msgid "Rose gold"
 msgstr "ローズゴールド"
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
-msgstr "高性能な望遠鏡をそなえた小さな天文台。訪れたほかの星をながめて、そこで働くクルーのようすを見られる。"
+msgid "Watch your crews at work on other worlds you've visited."
+msgstr "訪れたことのあるほかの星で、クルーが働く様子を見られる。"
 
 #: data/town_clock.json:say.hello.text
 msgid "The crew put the old town clock back on its feet. Four small figures are missing."
@@ -33730,8 +33730,8 @@ msgid "Baler"
 msgstr "ベーラー"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
-msgstr "どこでもベールを作れる。チェックマークが出たときに圧縮すると、はかりでの稼ぎが一番多くなる。"
+msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+msgstr "どこでもベールを作れる。チェックマークが出た時に圧縮すると、はかりで一番多く稼げる。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33795,8 +33795,8 @@ msgid "Bale Pressure"
 msgstr "ベールの圧力"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Bales you press after this are worth more."
-msgstr "強化後に作ったベールの価値が上がる。"
+msgid "New bales are worth more."
+msgstr "新しく作るベールの価値が上がる。"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -33903,8 +33903,8 @@ msgid "Heater"
 msgstr "ヒーター"
 
 #: data/upgrades.json:upgrades[heater].desc
-msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
-msgstr "氷の星で冷えにくくなる。レベル2でLumiを寒さから完全に守る。"
+msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
+msgstr "氷の星で冷えにくくなる。レベル2ではLumiがずっと暖かい。"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"
@@ -34451,8 +34451,8 @@ msgid "Every walker added a stone. Now you have added one too."
 msgstr "通った人はみんな、石をひとつ足していった。きみもひとつ足したね。"
 
 #: data/wren_lines.json:egg_cairn
-msgid "A cairn means someone was here, and you are on the right way."
-msgstr "ケルンは、誰かがここを通ったしるし。道は合っている。"
+msgid "Someone left these stones to show the way, Lumi."
+msgstr "Lumi、誰かが道しるべにこの石を積んだんだね。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
@@ -34795,8 +34795,8 @@ msgid "A piano in the desert. I have questions, and nobody left to ask."
 msgstr "砂漠にピアノ。聞きたいことは山ほどあるのに、聞ける相手はもういない。"
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "It is out of tune, but so evenly that it sounds meant."
-msgstr "音は外れている。でも、どの音も同じだけ外れていて、わざとみたいに聞こえる。"
+msgid "Every note is off by the same amount. I think they meant it."
+msgstr "どの音も同じだけ外れている。わざとそうしたんだと思う。"
 
 #: data/wren_lines.json:egg_snow_bot
 msgid "Someone dressed it for the cold."
@@ -34983,8 +34983,8 @@ msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr "ここに古いメッセージがある、Lumi。かすかだけど、まだ残っている。"
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
-msgstr "古い電波を拾ったよ。昔のメッセージだ。読んでみる？"
+msgid "I picked up an old message on the radio. Want to read it?"
+msgstr "無線で昔のメッセージを拾ったよ。読んでみる？"
 
 #: data/wren_lines.json:home_half
 msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
@@ -35547,8 +35547,8 @@ msgid "The last furnace"
 msgstr "最後の炉"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
-msgstr "計数ロボットに、エドウィンの手紙を読んであげた。もう一度聞きたいって。"
+msgid "The counting robot asked me to read Edwin's letter a second time."
+msgstr "計数ロボットにエドウィンの手紙をもう一度読んでほしいと頼まれたよ。"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -39898,8 +39898,8 @@ msgid "Snow Hare"
 msgstr "ユキウサギ"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.hint
-msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
-msgstr "場所：ゴミがなくなって間もない、Rimeのきれいな雪の上。昼も夜も。"
+msgid "Where: Clean snow on Rime, day or night."
+msgstr "場所：Rimeのきれいな雪の上。昼も夜も。"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.desc
 msgid "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run."
@@ -39938,8 +39938,8 @@ msgid "Penguin"
 msgstr "ペンギン"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.hint
-msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
-msgstr "場所：Rimeの広くきれいな土地。暗くなると、温かい泉や基地のヤードの近く。"
+msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
+msgstr "場所：Rimeの草地以上の広い土地。夜は温泉や基地のヤードの近く。"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.desc
 msgid "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side."
@@ -39958,8 +39958,8 @@ msgid "Reindeer"
 msgstr "トナカイ"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.hint
-msgid "Where: Wide restored ground on Rime. Lying down together at night."
-msgstr "場所：Rimeのよみがえった広い土地。夜はまとまって横になる。"
+msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
+msgstr "場所：Rimeの花ざかり以上の広い土地。夜は群れで寄りそって眠る。"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.desc
 msgid "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark."
@@ -40394,8 +40394,8 @@ msgid "Somebody packed for another planet."
 msgstr "ほかの星に行くつもりの荷物だね。"
 
 #: data/planets/rime/road_folk.json:folk.ball.take[0].juno
-msgid "The cold let its air down. It needs to warm up."
-msgstr "寒くてしぼんだんだ。あたためてあげよう。"
+msgid "The cold flattened it. Let's take it somewhere warm."
+msgstr "寒さでしぼんだんだ。暖かい所に連れていこう。"
 
 #: data/planets/rime/road_folk.json:folk.ball.home[0].lumi
 msgid "Look, it's round again!"
@@ -47519,6 +47519,105 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+#~ msgstr "待って。これは冗談じゃないよ、Lumi。道案内だよ。四枚目の看板のうしろを見て。"
+
+#~ msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
+#~ msgstr "B班の誰かが残していったものだよ。また動くようになったね。道ぞいには、ほかにもキャンプがあるよ。"
+
+#~ msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
+#~ msgstr "信号塔がCradle号の古い作業指示を拾えるようになったよ。小さな仕事だけど、今でも報酬が出る。作業台の依頼ボードにある。"
+
+#~ msgid "New at the workbench: the Request Board. Small jobs, real rewards."
+#~ msgstr "作業台に新機能：依頼ボード。小さな仕事、ちゃんとした報酬。"
+
+#~ msgid "Important sounds as words, with the side they come from."
+#~ msgstr "大切な音を、聞こえてくる方向と一緒に文字で表示します。"
+
+#~ msgid "Leaves it without a key and a button."
+#~ msgstr "キーもボタンも割り当てなしにします。"
+
+#~ msgid "Now and then they share a thought. Just for fun."
+#~ msgstr "ときどき、ふと思ったことを話します。ただのお楽しみです。"
+
+#~ msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+#~ msgstr "画面の赤・緑・琥珀色を、見分けやすい色に変えます。"
+
+#~ msgid "No other world visited yet. Visit another world, then come back to watch its crew."
+#~ msgstr "まだほかの星を訪れていない。別の星を訪れてから戻ってくると、そのクルーの様子が見られるよ。"
+
+#~ msgid "Grow Heirlooms to 20 levels in all."
+#~ msgstr "家宝のレベルを合計20にする。"
+
+#~ msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+#~ msgstr "ロケット発射台のそばの呼び出しポスト。ボタンを押すと、どこかに置いてきたホバーそりがヤードに戻ってくる。"
+
+#~ msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
+#~ msgstr "ほとんどが洗剤のボトル。みんな、まわりをきれいにするために山ほど買った。そのボトルの行き着いた先が、ここ。"
+
+#~ msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
+#~ msgstr "しま模様の花びらを持つ、たくましい日光好き。やせた土も気にしない。人の思い込みをくつがえすのが楽しいらしい。"
+
+#~ msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
+#~ msgstr "今日は金色、明日は願いのわた毛。たねは風に乗って、新しいきれいな地面へ。ひとりでに根づくんだ。"
+
+#~ msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
+#~ msgstr "背の低い木の茂み。最初に気づくのは鳥たち。低木があると、草原は森になることを考えはじめる。"
+
+#~ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
+#~ msgstr "スコップアームひとつと、たっぷりのやる気を持った小さくまじめな清掃ロボット。いい山を見つけるとハミングする。"
+
+#~ msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
+#~ msgstr "倒れたのではなく、切られた。年輪は町よりも昔までさかのぼる。コケが樹皮と静かに交渉を始めている。"
+
+#~ msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
+#~ msgstr "ヘックスが繁栄すると、コマドリがやってきて歌う。鳥のさえずりが聞こえたら、ここで何かがとてもうまくいっている証拠。"
+
+#~ msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
+#~ msgstr "カメは頭を上げて、杭のあいだをすいすい泳ぐ。まるでずっとここに住んでいたみたいに。本当にそうなのかも。"
+
+#~ msgid "Juno scans by himself. Each level scans more often."
+#~ msgstr "Junoが自分でスキャンする。レベルが上がるほど回数が増える。"
+
+#~ msgid "Bushes fill in. Clean ground round it helps"
+#~ msgstr "しげみが育つ。まわりの地面がきれいだと早い"
+
+#~ msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
+#~ msgstr "高性能な望遠鏡をそなえた小さな天文台。訪れたほかの星をながめて、そこで働くクルーのようすを見られる。"
+
+#~ msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
+#~ msgstr "どこでもベールを作れる。チェックマークが出たときに圧縮すると、はかりでの稼ぎが一番多くなる。"
+
+#~ msgid "Bales you press after this are worth more."
+#~ msgstr "強化後に作ったベールの価値が上がる。"
+
+#~ msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
+#~ msgstr "氷の星で冷えにくくなる。レベル2でLumiを寒さから完全に守る。"
+
+#~ msgid "A cairn means someone was here, and you are on the right way."
+#~ msgstr "ケルンは、誰かがここを通ったしるし。道は合っている。"
+
+#~ msgid "It is out of tune, but so evenly that it sounds meant."
+#~ msgstr "音は外れている。でも、どの音も同じだけ外れていて、わざとみたいに聞こえる。"
+
+#~ msgid "Picked up something old on the band. An old message. Want to read it?"
+#~ msgstr "古い電波を拾ったよ。昔のメッセージだ。読んでみる？"
+
+#~ msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+#~ msgstr "計数ロボットに、エドウィンの手紙を読んであげた。もう一度聞きたいって。"
+
+#~ msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
+#~ msgstr "場所：ゴミがなくなって間もない、Rimeのきれいな雪の上。昼も夜も。"
+
+#~ msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
+#~ msgstr "場所：Rimeの広くきれいな土地。暗くなると、温かい泉や基地のヤードの近く。"
+
+#~ msgid "Where: Wide restored ground on Rime. Lying down together at night."
+#~ msgstr "場所：Rimeのよみがえった広い土地。夜はまとまって横になる。"
+
+#~ msgid "The cold let its air down. It needs to warm up."
+#~ msgstr "寒くてしぼんだんだ。あたためてあげよう。"
 
 #~ msgid "Keep exploring."
 #~ msgstr "探索を続けよう。"
@@ -58779,102 +58878,3 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corranの最後のリグ。海図が途切れた先にある。わたしが自分で描き足したよ。"
-
-#~ msgid "Lumi, the joke was a clue. Look behind the fourth sign."
-#~ msgstr "Lumi、あの冗談がヒントだったんだ。四枚目の看板の裏を見て。"
-
-#~ msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
-#~ msgstr "B班の誰かがここに残したんだね。また動くよ。道ぞいにほかのキャンプもあるよ。"
-
-#~ msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
-#~ msgstr "信号塔がCradle号の古い作業指示を拾ったよ。今も報酬が出る。作業台の依頼ボードを見て。"
-
-#~ msgid "The Request Board is open at the workbench."
-#~ msgstr "作業台で依頼ボードが使えます。"
-
-#~ msgid "Labels important sounds and shows their direction."
-#~ msgstr "大切な音の名前と聞こえてくる方向を表示します。"
-
-#~ msgid "Clears this action's key and button."
-#~ msgstr "この操作のキーとボタンの割り当てを両方とも解除します。"
-
-#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
-#~ msgstr "Lumiの考えやJunoの一言を吹き出しで表示します。"
-
-#~ msgid "Makes red, green and amber easier to tell apart in the interface."
-#~ msgstr "画面の赤、緑、琥珀色を見分けやすくします。"
-
-#~ msgid "Visit another world, then come back here to watch its crew."
-#~ msgstr "別の星を訪れてからここに戻ると、その星のクルーの様子が見られます。"
-
-#~ msgid "Reach a total of 20 Heirloom levels."
-#~ msgstr "すべての家宝の合計レベルを20にする。"
-
-#~ msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
-#~ msgstr "ロケット発射台のそばのボタンを押すと、ホバーそりがヤードに戻ってくる。"
-
-#~ msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
-#~ msgstr "ほとんどが洗剤のボトル。空になったら、誰かが拾わないといけない。"
-
-#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
-#~ msgstr "やせた土でも、日が差すとすぐにしま模様の花びらが開く。"
-
-#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
-#~ msgstr "種は一つずつ、小さな白いパラシュートにぶら下がっている。風がひと吹きすれば、みんな飛んでいく。"
-
-#~ msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
-#~ msgstr "巣を隠せるほど枝の多い低い木。たいていは鳥が先に見つける。"
-
-#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
-#~ msgstr "スコップアームが一本の小さな清掃ロボット。大きなゴミの山を見つけると鼻歌が出る。"
-
-#~ msgid "Count the rings. This tree was here before the town. Moss hides the last few."
-#~ msgstr "年輪を数えてみよう。町ができる前からここにあった木だ。外側の数本はコケに隠れている。"
-
-#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
-#~ msgstr "コマドリは姿が見えるずっと前から歌声が聞こえる。あんなに小さな鳥なのに、よく通る声だ。"
-
-#~ msgid "Look between the posts. A little nose breaks the surface, then two eyes."
-#~ msgstr "杭の間を見てみよう。水面から小さな鼻が出て、次に二つの目がのぞく。"
-
-#~ msgid "Juno scans automatically, more often at each level."
-#~ msgstr "Junoが自動でスキャンする。レベルが上がるほど回数が増える。"
-
-#~ msgid "Bushes grow faster near clean hexes"
-#~ msgstr "きれいなヘックスの近くではしげみが早く育つ"
-
-#~ msgid "Watch your crews at work on other worlds you've visited."
-#~ msgstr "訪れたことのあるほかの星で、クルーが働く様子を見られる。"
-
-#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-#~ msgstr "どこでもベールを作れる。チェックマークが出た時に圧縮すると、はかりで一番多く稼げる。"
-
-#~ msgid "New bales are worth more."
-#~ msgstr "新しく作るベールの価値が上がる。"
-
-#~ msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
-#~ msgstr "氷の星で冷えにくくなる。レベル2ではLumiがずっと暖かい。"
-
-#~ msgid "Someone left these stones to show the way, Lumi."
-#~ msgstr "Lumi、誰かが道しるべにこの石を積んだんだね。"
-
-#~ msgid "Every note is off by the same amount. I think they meant it."
-#~ msgstr "どの音も同じだけ外れている。わざとそうしたんだと思う。"
-
-#~ msgid "I picked up an old message on the radio. Want to read it?"
-#~ msgstr "無線で昔のメッセージを拾ったよ。読んでみる？"
-
-#~ msgid "The counting robot asked me to read Edwin's letter a second time."
-#~ msgstr "計数ロボットにエドウィンの手紙をもう一度読んでほしいと頼まれたよ。"
-
-#~ msgid "Where: Clean snow on Rime, day or night."
-#~ msgstr "場所：Rimeのきれいな雪の上。昼も夜も。"
-
-#~ msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
-#~ msgstr "場所：Rimeの草地以上の広い土地。夜は温泉や基地のヤードの近く。"
-
-#~ msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
-#~ msgstr "場所：Rimeの花ざかり以上の広い土地。夜は群れで寄りそって眠る。"
-
-#~ msgid "The cold flattened it. Let's take it somewhere warm."
-#~ msgstr "寒さでしぼんだんだ。暖かい所に連れていこう。"

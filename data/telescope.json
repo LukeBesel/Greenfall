@@ -1,7 +1,7 @@
 {
   "_doc": "[scope] The Telescope (automation/telescope.gd, ui/telescope_view.gd, systems/remote_progress.gd). Built once per base from the Hub tab. Unlocked by the 'observatory' research node or base level 4. 'parts' is paid in the 'parts' currency when the game has one, else in bolts. Remote progress: while the game is being played, robots on the other visited worlds work at remote_factor x their full rate (core/crew_rate.gd; 0.5 = half speed), for at most RemoteProgress.CAP_S (24 h) of play time per stay and the junk left in their hub regions; landing there cleans those cells for real, so the planet % on the HUD moves (Homeward.planet_clean shows the estimate meanwhile); nothing is earned while the game is closed. min_away_s: shorter stays elsewhere pay nothing. A care package spends cubes here for boost_s seconds of play at boost_mult robot speed on the watched world (one at a time).",
   "name": "Telescope",
-  "desc": "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there.",
+  "desc": "Watch your crews at work on other worlds you've visited.",
   "requires_research": "observatory",
   "cost": {"cubes": 6000, "parts": 40},
   "pos": [-4.4, -6.2],

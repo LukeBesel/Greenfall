@@ -239,7 +239,7 @@ func stand_up(k: int) -> void:
 	if n == 1:
 		_tell(2, tr("Painted signs, one line on each. The miners put them up for the drivers. There should be five."))
 	elif n == N:
-		_tell(3, tr("Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."))
+		_tell(3, tr("Lumi, the joke was a clue. Look behind the fourth sign."))
 
 
 func open_tap() -> void:

@@ -70,7 +70,7 @@ class LampRoad extends Node:
 		return Vector3(0, 0, -400)
 
 
-const SELL := {"id": "power", "text": "Sell 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}
+const SELL := {"id": "power", "text": "Burn 3 bales", "desc": "Press {cube} for a bale.", "type": "stat", "key": "cubes_cashed", "target": 3}
 
 var _saved: Dictionary
 var _level: int

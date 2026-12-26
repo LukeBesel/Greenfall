@@ -2503,8 +2503,8 @@ msgid "Painted signs, one line on each. The miners put them up for the drivers. 
 msgstr "Placas pintadas, uma linha em cada. Os mineiros as puseram para os motoristas. Devem ser cinco."
 
 #: planet/planets/ochre/ochre_signs.gd:242
-msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
-msgstr "Espere. Isso não é piada, Lumi. É uma indicação. Olhe atrás da quarta placa."
+msgid "Lumi, the joke was a clue. Look behind the fourth sign."
+msgstr "Lumi, a piada era uma pista. Olhe atrás da quarta placa."
 
 #: planet/planets/ochre/ochre_signs.gd:266
 msgid "The joke was true: water, right by the road."
@@ -2868,8 +2868,8 @@ msgid "All five camps of B shift work again."
 msgstr "Os cinco acampamentos do turno B voltaram a funcionar."
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:252
-msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
-msgstr "Alguém do turno B deixou isso para trás. Agora funciona de novo. Há mais acampamentos ao longo das estradas."
+msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
+msgstr "Alguém do turno B deixou isso aqui. Voltou a funcionar. Procure outros acampamentos ao longo das estradas."
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:254
 msgid "Five camps, and each one looks lived in. B shift would like that."
@@ -10079,12 +10079,12 @@ msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr "Já dá para construir o Quadro de pedidos: bancada, aba Melhorias."
 
 #: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
-msgstr "A torre de sinal já capta as velhas ordens de serviço da Cradle. São trabalhos pequenos e ainda pagam. Elas estão no Quadro de pedidos, na bancada."
+msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
+msgstr "A torre de sinal captou ordens de serviço antigas da Cradle. Ainda pagam por elas. Veja o Quadro de pedidos na bancada."
 
 #: systems/contracts.gd:422
-msgid "New at the workbench: the Request Board. Small jobs, real rewards."
-msgstr "Novo na bancada: o Quadro de pedidos. Trabalhos pequenos, recompensas de verdade."
+msgid "The Request Board is open at the workbench."
+msgstr "O Quadro de pedidos já está disponível na bancada."
 
 #: systems/contracts.gd:527
 msgid "Request done: %s."
@@ -12225,8 +12225,8 @@ msgid "Sound captions"
 msgstr "Legendas de sons"
 
 #: ui/access_rows.gd:79
-msgid "Important sounds as words, with the side they come from."
-msgstr "Os sons importantes em palavras, com o lado de onde vêm."
+msgid "Labels important sounds and shows their direction."
+msgstr "Identifica os sons importantes e indica de onde vêm."
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
@@ -15858,8 +15858,8 @@ msgid "Clear"
 msgstr "Remover"
 
 #: ui/settings_panel.gd:721
-msgid "Leaves it without a key and a button."
-msgstr "Deixa sem tecla e sem botão."
+msgid "Clears this action's key and button."
+msgstr "Remove a tecla e o botão atribuídos a esta ação."
 
 #: ui/settings_panel.gd:761
 msgid "press a button…"
@@ -15938,8 +15938,8 @@ msgid "Lumi and Juno's chats"
 msgstr "Conversas de Lumi e do Juno"
 
 #: ui/settings_panel.gd:1024
-msgid "Now and then they share a thought. Just for fun."
-msgstr "De vez em quando eles trocam uma ideia. Só por diversão."
+msgid "Lumi's thoughts and Juno's words appear in bubbles."
+msgstr "Mostra em balões o que Lumi pensa e o que Juno diz."
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16052,8 +16052,8 @@ msgid "Colour-blind mode"
 msgstr "Modo daltônico"
 
 #: ui/settings_panel.gd:1088
-msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
-msgstr "Troca o vermelho, o verde e o âmbar da interface por cores que você consegue distinguir."
+msgid "Makes red, green and amber easier to tell apart in the interface."
+msgstr "Ajuda a distinguir o vermelho, o verde e o âmbar na interface."
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16378,8 +16378,8 @@ msgid "Pick a world you've visited to watch its crew. The one you stand on can't
 msgstr "Escolha um mundo já visitado para ver a equipe de lá. O telescópio não mostra o mundo onde você está."
 
 #: ui/telescope_view.gd:398
-msgid "No other world visited yet. Visit another world, then come back to watch its crew."
-msgstr "Nenhum outro mundo visitado ainda. Visite outro mundo e depois volte para ver a equipe de lá."
+msgid "Visit another world, then come back here to watch its crew."
+msgstr "Visite outro mundo e volte aqui para observar a equipe de lá."
 
 #: ui/telescope_view.gd:496
 msgid "Spotted %s: it now shows on the system map"
@@ -17430,8 +17430,8 @@ msgid "Treasured"
 msgstr "Tesouro guardado"
 
 #: data/achievements.json:achievements[late_heirloom_20].desc
-msgid "Grow Heirlooms to 20 levels in all."
-msgstr "Some 20 níveis nas relíquias."
+msgid "Reach a total of 20 Heirloom levels."
+msgstr "Some 20 níveis entre todas as suas relíquias."
 
 #: data/achievements.json:achievements[late_starseeds_100].name
 msgid "World Mender"
@@ -18882,8 +18882,8 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr "Um gramado murado com canteiros de flores onde robôs aposentados cuidam do jardim e dão uma mão à sua equipe."
 
 #: data/camp.json:builds.sled_post.desc
-msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
-msgstr "Um posto de chamada ao lado da plataforma do foguete. Aperte o botão e o trenó flutuante que você deixou em algum lugar volta voando para o pátio."
+msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
+msgstr "Aperte o botão ao lado da plataforma do foguete para chamar o trenó flutuante de volta ao pátio."
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -19054,8 +19054,8 @@ msgid "Bright colours that never faded."
 msgstr "Cores vivas que nunca desbotaram."
 
 #: data/codex.json:junk.plastic.desc
-msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
-msgstr "Quase tudo é frasco de produto de limpeza. Compravam muita coisa para manter o lugar limpo, e foi aqui que os frascos vieram parar."
+msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
+msgstr "A maioria desses frascos continha produtos de limpeza. Ainda falta alguém recolher os vazios."
 
 #: data/codex.json:junk.glass.hint
 msgid "Look for bottles and jugs in the trash."
@@ -19134,8 +19134,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "Uma flor listrada. Nasce sozinha em chão limpo."
 
 #: data/codex.json:plants.gazania.desc
-msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
-msgstr "Uma durona pequenina, de pétalas listradas, que ama o sol. Não liga para solo pobre. Parece gostar de provar que os outros estão errados."
+msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+msgstr "Mesmo em solo pobre, suas pétalas listradas se abrem assim que o sol aparece."
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19158,8 +19158,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "Primeiro amarelo, depois um pompom branco. Nasce sozinho em chão limpo."
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
-msgstr "Dourado hoje, um sopro de desejos amanhã. Cada semente viaja no vento até um novo pedaço de chão limpo. Ela se planta sozinha."
+msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+msgstr "Cada semente fica pendurada num pequeno paraquedas branco. Uma rajada pode levar todas de uma vez."
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19182,8 +19182,8 @@ msgid "Rare and slow. Clean a lot of ground, then give it time."
 msgstr "Raro e lento. Limpe bastante chão e depois dê tempo a ele."
 
 #: data/codex.json:plants.shrub.desc
-msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
-msgstr "Um arbusto baixo e lenhoso. Os pássaros vão notar antes de você. É com os arbustos que um campo começa a pensar em virar bosque."
+msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
+msgstr "Um arbusto baixo com galhos suficientes para esconder um ninho. Os pássaros costumam vê-lo primeiro."
 
 #: data/codex.json:plants.nettle.name
 msgid "Nettle"
@@ -19306,8 +19306,8 @@ msgid "Build one at the Bot Bay."
 msgstr "Construa um na Baia de robôs."
 
 #: data/codex.json:robots.scoopie.desc
-msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
-msgstr "Um limpador pequeno e dedicado, com um braço de pá e muito entusiasmo. Ele cantarola quando acha uma boa pilha."
+msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+msgstr "Este pequeno robô limpa com um só braço de pá. É só achar uma boa pilha de lixo que começa a cantarolar."
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19562,8 +19562,8 @@ msgid "A sawn-off tree stump, out between the bases."
 msgstr "Um toco de árvore serrada, entre as bases."
 
 #: data/codex.json:landmarks.tree_stump_01.desc
-msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
-msgstr "Cortado, não caído. Os anéis são mais antigos que a cidade. O musgo começou uma negociação silenciosa com a casca."
+msgid "Count the rings. This tree was here before the town. Moss hides the last few."
+msgstr "Conte os anéis. Esta árvore já estava aqui antes da cidade. O musgo esconde os últimos."
 
 #: data/codex.json:landmarks.ocean_buoy.name
 msgid "Washed-up Buoy"
@@ -19874,8 +19874,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "Onde: hexágonos prósperos, de dia."
 
 #: data/codex.json:animals.songbird.desc
-msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
-msgstr "Quando um hexágono prospera, os piscos se mudam para lá e cantam. Se você ouvir passarinhos cantando, alguma coisa aqui está indo muito bem."
+msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+msgstr "Dá para ouvir o pisco muito antes de vê-lo. É muita voz para um pássaro tão pequeno."
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -20006,8 +20006,8 @@ msgid "Where: Clean water on the ocean world."
 msgstr "Onde: água limpa no mundo oceânico."
 
 #: data/codex.json:animals.turtle.desc
-msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
-msgstr "Os cágados passeiam entre as estacas de cabeça erguida, como se sempre tivessem morado aqui. Talvez tenham mesmo."
+msgid "Look between the posts. A little nose breaks the surface, then two eyes."
+msgstr "Olhe entre as estacas. Primeiro aparece um focinho na água, depois dois olhos."
 
 #: data/codex.json:animals.crane.name data/fauna.json:species[crane].name
 msgid "Cradle Crane"
@@ -22454,8 +22454,8 @@ msgid "Auto-Scan"
 msgstr "Autoescaneamento"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself. Each level scans more often."
-msgstr "O Juno escaneia sozinho. Cada nível faz isso com mais frequência."
+msgid "Juno scans automatically, more often at each level."
+msgstr "Juno faz varreduras automáticas com mais frequência a cada nível."
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -23156,8 +23156,8 @@ msgid "Blooming"
 msgstr "Florido"
 
 #: data/hex_levels.json:auto_levels[3].hint
-msgid "Bushes fill in. Clean ground round it helps"
-msgstr "Os arbustos tomam conta. Chão limpo em volta ajuda"
+msgid "Bushes grow faster near clean hexes"
+msgstr "Arbustos crescem mais rápido perto de hexágonos limpos"
 
 #: data/hex_levels.json:auto_levels[4].name
 msgid "Lush"
@@ -33120,8 +33120,8 @@ msgid "Rose gold"
 msgstr "Ouro rosé"
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
-msgstr "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá."
+msgid "Watch your crews at work on other worlds you've visited."
+msgstr "Veja suas equipes trabalhando em outros mundos que você já visitou."
 
 #: data/town_clock.json:say.hello.text
 msgid "The crew put the old town clock back on its feet. Four small figures are missing."
@@ -33764,8 +33764,8 @@ msgid "Baler"
 msgstr "Enfardadeira"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
-msgstr "Faça fardos em qualquer lugar. Aperte quando a marca aparecer para eles renderem o máximo na balança."
+msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+msgstr "Faça fardos em qualquer lugar. Aperte quando a marca aparecer para ganhar o máximo na balança."
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33829,8 +33829,8 @@ msgid "Bale Pressure"
 msgstr "Pressão do fardo"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Bales you press after this are worth more."
-msgstr "Os fardos que você prensar depois disto valem mais."
+msgid "New bales are worth more."
+msgstr "Os novos fardos valem mais."
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -33937,8 +33937,8 @@ msgid "Heater"
 msgstr "Aquecedor"
 
 #: data/upgrades.json:upgrades[heater].desc
-msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
-msgstr "Retarda o resfriamento em mundos gelados. O segundo nível protege Lumi do frio por completo."
+msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
+msgstr "Retarda o resfriamento em mundos gelados. No nível 2, Lumi se mantém aquecido."
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"
@@ -34485,8 +34485,8 @@ msgid "Every walker added a stone. Now you have added one too."
 msgstr "Cada caminhante pôs uma pedra. Agora você também pôs uma."
 
 #: data/wren_lines.json:egg_cairn
-msgid "A cairn means someone was here, and you are on the right way."
-msgstr "Um marco de pedras quer dizer que alguém esteve aqui, e que você está no caminho certo."
+msgid "Someone left these stones to show the way, Lumi."
+msgstr "Alguém deixou essas pedras para indicar o caminho, Lumi."
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
@@ -34829,8 +34829,8 @@ msgid "A piano in the desert. I have questions, and nobody left to ask."
 msgstr "Um piano no deserto. Tenho perguntas, e não sobrou ninguém para responder."
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "It is out of tune, but so evenly that it sounds meant."
-msgstr "Está desafinado, mas tão por igual que parece de propósito."
+msgid "Every note is off by the same amount. I think they meant it."
+msgstr "Todas as notas desafinam por igual. Acho que fizeram de propósito."
 
 #: data/wren_lines.json:egg_snow_bot
 msgid "Someone dressed it for the cold."
@@ -35017,8 +35017,8 @@ msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr "Tem uma mensagem antiga aqui, Lumi. Fraca, mas ainda está aí."
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
-msgstr "Captei algo antigo no rádio. Uma mensagem velha. Quer ler?"
+msgid "I picked up an old message on the radio. Want to read it?"
+msgstr "Captei uma mensagem antiga no rádio. Quer ler?"
 
 #: data/wren_lines.json:home_half
 msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
@@ -35581,8 +35581,8 @@ msgid "The last furnace"
 msgstr "O último forno"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
-msgstr "Li a carta do Edwin para o robô contador. Ele quis ouvir duas vezes."
+msgid "The counting robot asked me to read Edwin's letter a second time."
+msgstr "O robô contador me pediu que lesse a carta de Edwin uma segunda vez."
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -39932,8 +39932,8 @@ msgid "Snow Hare"
 msgstr "Lebre-da-neve"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.hint
-msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
-msgstr "Onde: neve limpa em Rime, logo depois que o lixo some. De dia e de noite."
+msgid "Where: Clean snow on Rime, day or night."
+msgstr "Onde: na neve limpa de Rime, de dia ou de noite."
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.desc
 msgid "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run."
@@ -39972,8 +39972,8 @@ msgid "Penguin"
 msgstr "Pinguim"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.hint
-msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
-msgstr "Onde: grandes áreas limpas em Rime. À noite, perto de fontes quentes e dos pátios das bases."
+msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
+msgstr "Onde: áreas abertas de Rime a partir do nível Gramado. À noite, perto de fontes termais e nos pátios das bases."
 
 #: data/planets/rime/fauna.json:species[penguin].codex.desc
 msgid "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side."
@@ -39992,8 +39992,8 @@ msgid "Reindeer"
 msgstr "Rena"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.hint
-msgid "Where: Wide restored ground on Rime. Lying down together at night."
-msgstr "Onde: grandes áreas restauradas em Rime. À noite, deitadas juntas."
+msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
+msgstr "Onde: áreas abertas de Rime a partir do nível Florido. À noite, o rebanho dorme junto."
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.desc
 msgid "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark."
@@ -40428,8 +40428,8 @@ msgid "Somebody packed for another planet."
 msgstr "Alguém fez a mala para outro planeta."
 
 #: data/planets/rime/road_folk.json:folk.ball.take[0].juno
-msgid "The cold let its air down. It needs to warm up."
-msgstr "O frio murchou a bola. Ela precisa de calor."
+msgid "The cold flattened it. Let's take it somewhere warm."
+msgstr "O frio murchou a bola. Vamos levá-la para um lugar quente."
 
 #: data/planets/rime/road_folk.json:folk.ball.home[0].lumi
 msgid "Look, it's round again!"
@@ -47553,6 +47553,105 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+#~ msgstr "Espere. Isso não é piada, Lumi. É uma indicação. Olhe atrás da quarta placa."
+
+#~ msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
+#~ msgstr "Alguém do turno B deixou isso para trás. Agora funciona de novo. Há mais acampamentos ao longo das estradas."
+
+#~ msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
+#~ msgstr "A torre de sinal já capta as velhas ordens de serviço da Cradle. São trabalhos pequenos e ainda pagam. Elas estão no Quadro de pedidos, na bancada."
+
+#~ msgid "New at the workbench: the Request Board. Small jobs, real rewards."
+#~ msgstr "Novo na bancada: o Quadro de pedidos. Trabalhos pequenos, recompensas de verdade."
+
+#~ msgid "Important sounds as words, with the side they come from."
+#~ msgstr "Os sons importantes em palavras, com o lado de onde vêm."
+
+#~ msgid "Leaves it without a key and a button."
+#~ msgstr "Deixa sem tecla e sem botão."
+
+#~ msgid "Now and then they share a thought. Just for fun."
+#~ msgstr "De vez em quando eles trocam uma ideia. Só por diversão."
+
+#~ msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+#~ msgstr "Troca o vermelho, o verde e o âmbar da interface por cores que você consegue distinguir."
+
+#~ msgid "No other world visited yet. Visit another world, then come back to watch its crew."
+#~ msgstr "Nenhum outro mundo visitado ainda. Visite outro mundo e depois volte para ver a equipe de lá."
+
+#~ msgid "Grow Heirlooms to 20 levels in all."
+#~ msgstr "Some 20 níveis nas relíquias."
+
+#~ msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+#~ msgstr "Um posto de chamada ao lado da plataforma do foguete. Aperte o botão e o trenó flutuante que você deixou em algum lugar volta voando para o pátio."
+
+#~ msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
+#~ msgstr "Quase tudo é frasco de produto de limpeza. Compravam muita coisa para manter o lugar limpo, e foi aqui que os frascos vieram parar."
+
+#~ msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
+#~ msgstr "Uma durona pequenina, de pétalas listradas, que ama o sol. Não liga para solo pobre. Parece gostar de provar que os outros estão errados."
+
+#~ msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
+#~ msgstr "Dourado hoje, um sopro de desejos amanhã. Cada semente viaja no vento até um novo pedaço de chão limpo. Ela se planta sozinha."
+
+#~ msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
+#~ msgstr "Um arbusto baixo e lenhoso. Os pássaros vão notar antes de você. É com os arbustos que um campo começa a pensar em virar bosque."
+
+#~ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
+#~ msgstr "Um limpador pequeno e dedicado, com um braço de pá e muito entusiasmo. Ele cantarola quando acha uma boa pilha."
+
+#~ msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
+#~ msgstr "Cortado, não caído. Os anéis são mais antigos que a cidade. O musgo começou uma negociação silenciosa com a casca."
+
+#~ msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
+#~ msgstr "Quando um hexágono prospera, os piscos se mudam para lá e cantam. Se você ouvir passarinhos cantando, alguma coisa aqui está indo muito bem."
+
+#~ msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
+#~ msgstr "Os cágados passeiam entre as estacas de cabeça erguida, como se sempre tivessem morado aqui. Talvez tenham mesmo."
+
+#~ msgid "Juno scans by himself. Each level scans more often."
+#~ msgstr "O Juno escaneia sozinho. Cada nível faz isso com mais frequência."
+
+#~ msgid "Bushes fill in. Clean ground round it helps"
+#~ msgstr "Os arbustos tomam conta. Chão limpo em volta ajuda"
+
+#~ msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
+#~ msgstr "Uma pequena cúpula de observatório com lentes de longo alcance. Veja os outros mundos que você visitou e suas equipes trabalhando lá."
+
+#~ msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
+#~ msgstr "Faça fardos em qualquer lugar. Aperte quando a marca aparecer para eles renderem o máximo na balança."
+
+#~ msgid "Bales you press after this are worth more."
+#~ msgstr "Os fardos que você prensar depois disto valem mais."
+
+#~ msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
+#~ msgstr "Retarda o resfriamento em mundos gelados. O segundo nível protege Lumi do frio por completo."
+
+#~ msgid "A cairn means someone was here, and you are on the right way."
+#~ msgstr "Um marco de pedras quer dizer que alguém esteve aqui, e que você está no caminho certo."
+
+#~ msgid "It is out of tune, but so evenly that it sounds meant."
+#~ msgstr "Está desafinado, mas tão por igual que parece de propósito."
+
+#~ msgid "Picked up something old on the band. An old message. Want to read it?"
+#~ msgstr "Captei algo antigo no rádio. Uma mensagem velha. Quer ler?"
+
+#~ msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+#~ msgstr "Li a carta do Edwin para o robô contador. Ele quis ouvir duas vezes."
+
+#~ msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
+#~ msgstr "Onde: neve limpa em Rime, logo depois que o lixo some. De dia e de noite."
+
+#~ msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
+#~ msgstr "Onde: grandes áreas limpas em Rime. À noite, perto de fontes quentes e dos pátios das bases."
+
+#~ msgid "Where: Wide restored ground on Rime. Lying down together at night."
+#~ msgstr "Onde: grandes áreas restauradas em Rime. À noite, deitadas juntas."
+
+#~ msgid "The cold let its air down. It needs to warm up."
+#~ msgstr "O frio murchou a bola. Ela precisa de calor."
 
 #~ msgid "Keep exploring."
 #~ msgstr "Continue explorando."
@@ -58533,102 +58632,3 @@ msgstr "Então vou ficar bem retinho."
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "A última plataforma de Corran, lá onde o mapa acaba. Eu mesmo tive que desenhá-la."
-
-#~ msgid "Lumi, the joke was a clue. Look behind the fourth sign."
-#~ msgstr "Lumi, a piada era uma pista. Olhe atrás da quarta placa."
-
-#~ msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
-#~ msgstr "Alguém do turno B deixou isso aqui. Voltou a funcionar. Procure outros acampamentos ao longo das estradas."
-
-#~ msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
-#~ msgstr "A torre de sinal captou ordens de serviço antigas da Cradle. Ainda pagam por elas. Veja o Quadro de pedidos na bancada."
-
-#~ msgid "The Request Board is open at the workbench."
-#~ msgstr "O Quadro de pedidos já está disponível na bancada."
-
-#~ msgid "Labels important sounds and shows their direction."
-#~ msgstr "Identifica os sons importantes e indica de onde vêm."
-
-#~ msgid "Clears this action's key and button."
-#~ msgstr "Remove a tecla e o botão atribuídos a esta ação."
-
-#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
-#~ msgstr "Mostra em balões o que Lumi pensa e o que Juno diz."
-
-#~ msgid "Makes red, green and amber easier to tell apart in the interface."
-#~ msgstr "Ajuda a distinguir o vermelho, o verde e o âmbar na interface."
-
-#~ msgid "Visit another world, then come back here to watch its crew."
-#~ msgstr "Visite outro mundo e volte aqui para observar a equipe de lá."
-
-#~ msgid "Reach a total of 20 Heirloom levels."
-#~ msgstr "Some 20 níveis entre todas as suas relíquias."
-
-#~ msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
-#~ msgstr "Aperte o botão ao lado da plataforma do foguete para chamar o trenó flutuante de volta ao pátio."
-
-#~ msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
-#~ msgstr "A maioria desses frascos continha produtos de limpeza. Ainda falta alguém recolher os vazios."
-
-#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
-#~ msgstr "Mesmo em solo pobre, suas pétalas listradas se abrem assim que o sol aparece."
-
-#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
-#~ msgstr "Cada semente fica pendurada num pequeno paraquedas branco. Uma rajada pode levar todas de uma vez."
-
-#~ msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
-#~ msgstr "Um arbusto baixo com galhos suficientes para esconder um ninho. Os pássaros costumam vê-lo primeiro."
-
-#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
-#~ msgstr "Este pequeno robô limpa com um só braço de pá. É só achar uma boa pilha de lixo que começa a cantarolar."
-
-#~ msgid "Count the rings. This tree was here before the town. Moss hides the last few."
-#~ msgstr "Conte os anéis. Esta árvore já estava aqui antes da cidade. O musgo esconde os últimos."
-
-#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
-#~ msgstr "Dá para ouvir o pisco muito antes de vê-lo. É muita voz para um pássaro tão pequeno."
-
-#~ msgid "Look between the posts. A little nose breaks the surface, then two eyes."
-#~ msgstr "Olhe entre as estacas. Primeiro aparece um focinho na água, depois dois olhos."
-
-#~ msgid "Juno scans automatically, more often at each level."
-#~ msgstr "Juno faz varreduras automáticas com mais frequência a cada nível."
-
-#~ msgid "Bushes grow faster near clean hexes"
-#~ msgstr "Arbustos crescem mais rápido perto de hexágonos limpos"
-
-#~ msgid "Watch your crews at work on other worlds you've visited."
-#~ msgstr "Veja suas equipes trabalhando em outros mundos que você já visitou."
-
-#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-#~ msgstr "Faça fardos em qualquer lugar. Aperte quando a marca aparecer para ganhar o máximo na balança."
-
-#~ msgid "New bales are worth more."
-#~ msgstr "Os novos fardos valem mais."
-
-#~ msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
-#~ msgstr "Retarda o resfriamento em mundos gelados. No nível 2, Lumi se mantém aquecido."
-
-#~ msgid "Someone left these stones to show the way, Lumi."
-#~ msgstr "Alguém deixou essas pedras para indicar o caminho, Lumi."
-
-#~ msgid "Every note is off by the same amount. I think they meant it."
-#~ msgstr "Todas as notas desafinam por igual. Acho que fizeram de propósito."
-
-#~ msgid "I picked up an old message on the radio. Want to read it?"
-#~ msgstr "Captei uma mensagem antiga no rádio. Quer ler?"
-
-#~ msgid "The counting robot asked me to read Edwin's letter a second time."
-#~ msgstr "O robô contador me pediu que lesse a carta de Edwin uma segunda vez."
-
-#~ msgid "Where: Clean snow on Rime, day or night."
-#~ msgstr "Onde: na neve limpa de Rime, de dia ou de noite."
-
-#~ msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
-#~ msgstr "Onde: áreas abertas de Rime a partir do nível Gramado. À noite, perto de fontes termais e nos pátios das bases."
-
-#~ msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
-#~ msgstr "Onde: áreas abertas de Rime a partir do nível Florido. À noite, o rebanho dorme junto."
-
-#~ msgid "The cold flattened it. Let's take it somewhere warm."
-#~ msgstr "O frio murchou a bola. Vamos levá-la para um lugar quente."

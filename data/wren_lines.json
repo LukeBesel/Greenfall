@@ -197,7 +197,7 @@
   "egg_cairn": [
     ["Stones, stacked. A path."],
     ["Every walker added a stone. Now you have added one too."],
-    ["A cairn means someone was here, and you are on the right way."]
+    ["Someone left these stones to show the way, Lumi."]
   ],
   "egg_campfire": [
     ["Warm. That reads as warm."],
@@ -314,7 +314,7 @@
     ["Your core's low. Clean some ground, Lumi. Anything that greens. Green light is green light."],
     ["Running a little dim. A few clean hexes will fix that."]
   ],
-  "egg_sand_piano": [["Music? Out there?"], ["A piano in the desert. I have questions, and nobody left to ask."], ["It is out of tune, but so evenly that it sounds meant."]],
+  "egg_sand_piano": [["Music? Out there?"], ["A piano in the desert. I have questions, and nobody left to ask."], ["Every note is off by the same amount. I think they meant it."]],
   "egg_snow_bot": [["Someone dressed it for the cold."], ["They built snowmen around the old loaders for luck. I think it worked, a bit. It's still standing."], ["Every winter, a new scarf. Somebody here could really knit."]],
   "egg_bottle_message": [["A letter, and the ink is dry."], ["Somebody stayed to remember where the streets were. We should plant where the bakery was."], ["Red lever goes down, not up. Noted. Thank you, R."]],
   "egg_welcome_home": [["...welcome... home..."], ["They kept repainting it. Three hundred years of 'welcome home' for a ship that hadn't come yet."], ["We came, though. Tell them we came."]],
@@ -330,7 +330,7 @@
   "new_world": [["New ground. The same trash."], ["A new world. You're better at this than you were the first time. So am I."], ["Nothing has grown here in centuries. Start anywhere you like. It all needs doing."]],
   "garden_place": [["That looks good there."], ["A place to stop. The Settlers would like that."], ["It looks like a place people would come back to."]],
   "home_arrive": [["...new sky... two suns..."], ["New planet, same two suns. The miners have been here too. You can smell the rust."], ["The miners took what they wanted here and left the rest. The rest is ours."]],
-  "home_half": [["There is an old message here, Lumi. Faint, but still there."], ["Picked up something old on the band. An old message. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
+  "home_half": [["There is an old message here, Lumi. Faint, but still there."], ["I picked up an old message on the radio. Want to read it?"], ["Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."]],
   "home_restored": [["Green. All of it."], ["The whole planet, Lumi. I went over the map for one grey hex and found none."], ["Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."]],
   "home_rocket": [["...big... very big..."], ["That is the biggest rocket I've ever seen, and I've seen the inside of a cargo pod at re-entry."], ["The Homeward rocket. Made from all five worlds. Plant the last seed, Lumi, and then we fly."]],
   "home_last_seed": [["The last seed is in. I kept the light on for you, Lumi. Come home."]],

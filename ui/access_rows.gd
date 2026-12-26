@@ -76,7 +76,7 @@ static func hud_size(panel: SettingsPanel, p: VBoxContainer) -> void:
 static func subtitles(panel: SettingsPanel, p: VBoxContainer) -> void:
 	_pick(panel, p, _t("Subtitles stay"), [_t("Normal"), _t("Longer"), _t("Twice as long")], Access.SUBTITLE_SPEEDS, "subtitle_hold")
 	_flag(panel, p, _t("Names on speech bubbles"), "bubble_names")
-	_flag(panel, p, _t("Sound captions"), "sound_captions", _t("Important sounds as words, with the side they come from."))
+	_flag(panel, p, _t("Sound captions"), "sound_captions", _t("Labels important sounds and shows their direction."))
 
 
 static func shapes(panel: SettingsPanel, p: VBoxContainer) -> void:

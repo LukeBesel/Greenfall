@@ -249,7 +249,7 @@ func _finish(c: Dictionary) -> void:
 	var n: int = KINDS.size() - camps.size() + done.size()
 	did_part(n, (c["xf"] as Transform3D) * Vector3(0, 1.6, 0.5), tr("All five camps of B shift work again."))
 	if done.size() == 1:
-		say(tr("Somebody of B shift left that behind. It works again. There are more camps along the roads."))
+		say(tr("Someone on B shift left this here. It works again. Look for more camps along the roads."))
 	elif n == KINDS.size():
 		say(tr("Five camps, and each one looks lived in. B shift would like that."))
 	_lantern(c)

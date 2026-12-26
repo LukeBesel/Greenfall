@@ -900,7 +900,7 @@
   {
    "id": "late_heirloom_20",
    "name": "Treasured",
-   "desc": "Grow Heirlooms to 20 levels in all.",
+   "desc": "Reach a total of 20 Heirloom levels.",
    "icon": "trophy",
    "cond": {
     "type": "stat",

@@ -2500,8 +2500,8 @@ msgid "Painted signs, one line on each. The miners put them up for the drivers. 
 msgstr "[Þàîñţéð šîĝñš, ôñé ļîñé ôñ éàçĥ. Ţĥé mîñéŕš þûţ ţĥém ûþ ƒôŕ ţĥé ðŕîvéŕš. Ţĥéŕé šĥôûļð bé ƒîvé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/ochre/ochre_signs.gd:242
-msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
-msgstr "[Ŵàîţ. Ţĥàţ îš ñô ĵôķé, Ļûmî. Ţĥàţ îš ðîŕéçţîôñš. Ļôôķ béĥîñð ţĥé ƒôûŕţĥ šîĝñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi, the joke was a clue. Look behind the fourth sign."
+msgstr "[Ļûmî, ţĥé ĵôķé ŵàš à çļûé. Ļôôķ béĥîñð ţĥé ƒôûŕţĥ šîĝñ. ~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/ochre/ochre_signs.gd:266
 msgid "The joke was true: water, right by the road."
@@ -2865,8 +2865,8 @@ msgid "All five camps of B shift work again."
 msgstr "[Àļļ ƒîvé çàmþš ôƒ B šĥîƒţ ŵôŕķ àĝàîñ. ~~~~~~~~~~]"
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:252
-msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
-msgstr "[Šômébôðý ôƒ B šĥîƒţ ļéƒţ ţĥàţ béĥîñð. Îţ ŵôŕķš àĝàîñ. Ţĥéŕé àŕé môŕé çàmþš àļôñĝ ţĥé ŕôàðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
+msgstr "[Šôméôñé ôñ B šĥîƒţ ļéƒţ ţĥîš ĥéŕé. Îţ ŵôŕķš àĝàîñ. Ļôôķ ƒôŕ môŕé çàmþš àļôñĝ ţĥé ŕôàðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:254
 msgid "Five camps, and each one looks lived in. B shift would like that."
@@ -10076,12 +10076,12 @@ msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr "[Ýôû çàñ bûîļð ţĥé Ŕéqûéšţ Bôàŕð ñôŵ: ŵôŕķbéñçĥ, Ûþĝŕàðéš ţàb. ~~~~~~~~~~~~~~~~~~]"
 
 #: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
-msgstr "[Ţĥé šîĝñàļ ţôŵéŕ çàñ ĥéàŕ ţĥé Çŕàðļé'š ôļð ŵôŕķ ôŕðéŕš ñôŵ. Šmàļļ ĵôbš, àñð ţĥéý šţîļļ þàý. Ţĥéý àŕé ôñ ţĥé Ŕéqûéšţ Bôàŕð àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
+msgstr "[Ţĥé šîĝñàļ ţôŵéŕ þîçķéð ûþ ôļð ŵôŕķ ôŕðéŕš ƒŕôm ţĥé Çŕàðļé. Ţĥéý šţîļļ þàý. Çĥéçķ ţĥé Ŕéqûéšţ Bôàŕð àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: systems/contracts.gd:422
-msgid "New at the workbench: the Request Board. Small jobs, real rewards."
-msgstr "[Ñéŵ àţ ţĥé ŵôŕķbéñçĥ: ţĥé Ŕéqûéšţ Bôàŕð. Šmàļļ ĵôbš, ŕéàļ ŕéŵàŕðš. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "The Request Board is open at the workbench."
+msgstr "[Ţĥé Ŕéqûéšţ Bôàŕð îš ôþéñ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
 
 #: systems/contracts.gd:527
 msgid "Request done: %s."
@@ -12222,8 +12222,8 @@ msgid "Sound captions"
 msgstr "[Šôûñð çàþţîôñš ~~]"
 
 #: ui/access_rows.gd:79
-msgid "Important sounds as words, with the side they come from."
-msgstr "[Îmþôŕţàñţ šôûñðš àš ŵôŕðš, ŵîţĥ ţĥé šîðé ţĥéý çômé ƒŕôm. ~~~~~~~~~~~~~~~~~]"
+msgid "Labels important sounds and shows their direction."
+msgstr "[Ļàbéļš îmþôŕţàñţ šôûñðš àñð šĥôŵš ţĥéîŕ ðîŕéçţîôñ. ~~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
@@ -15855,8 +15855,8 @@ msgid "Clear"
 msgstr "[Çļéàŕ ~]"
 
 #: ui/settings_panel.gd:721
-msgid "Leaves it without a key and a button."
-msgstr "[Ļéàvéš îţ ŵîţĥôûţ à ķéý àñð à bûţţôñ. ~~~~~~~~~~]"
+msgid "Clears this action's key and button."
+msgstr "[Çļéàŕš ţĥîš àçţîôñ'š ķéý àñð bûţţôñ. ~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:761
 msgid "press a button…"
@@ -15935,8 +15935,8 @@ msgid "Lumi and Juno's chats"
 msgstr "[Ļûmî àñð Ĵûñô'š çĥàţš ~~~~]"
 
 #: ui/settings_panel.gd:1024
-msgid "Now and then they share a thought. Just for fun."
-msgstr "[Ñôŵ àñð ţĥéñ ţĥéý šĥàŕé à ţĥôûĝĥţ. Ĵûšţ ƒôŕ ƒûñ. ~~~~~~~~~~~~~~]"
+msgid "Lumi's thoughts and Juno's words appear in bubbles."
+msgstr "[Ļûmî'š ţĥôûĝĥţš àñð Ĵûñô'š ŵôŕðš àþþéàŕ îñ bûbbļéš. ~~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16049,8 +16049,8 @@ msgid "Colour-blind mode"
 msgstr "[Çôļôûŕ-bļîñð môðé ~~~]"
 
 #: ui/settings_panel.gd:1088
-msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
-msgstr "[Çĥàñĝéš ţĥé îñţéŕƒàçé'š ŕéð, ĝŕééñ àñð àmbéŕ ţô çôļôûŕš ýôûŕ éýéš çàñ ţéļļ àþàŕţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Makes red, green and amber easier to tell apart in the interface."
+msgstr "[Màķéš ŕéð, ĝŕééñ àñð àmbéŕ éàšîéŕ ţô ţéļļ àþàŕţ îñ ţĥé îñţéŕƒàçé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16375,8 +16375,8 @@ msgid "Pick a world you've visited to watch its crew. The one you stand on can't
 msgstr "[Þîçķ à ŵôŕļð ýôû'vé vîšîţéð ţô ŵàţçĥ îţš çŕéŵ. Ţĥé ôñé ýôû šţàñð ôñ çàñ'ţ šéé îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/telescope_view.gd:398
-msgid "No other world visited yet. Visit another world, then come back to watch its crew."
-msgstr "[Ñô ôţĥéŕ ŵôŕļð vîšîţéð ýéţ. Vîšîţ àñôţĥéŕ ŵôŕļð, ţĥéñ çômé bàçķ ţô ŵàţçĥ îţš çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Visit another world, then come back here to watch its crew."
+msgstr "[Vîšîţ àñôţĥéŕ ŵôŕļð, ţĥéñ çômé bàçķ ĥéŕé ţô ŵàţçĥ îţš çŕéŵ. ~~~~~~~~~~~~~~~~~~]"
 
 #: ui/telescope_view.gd:496
 msgid "Spotted %s: it now shows on the system map"
@@ -17427,8 +17427,8 @@ msgid "Treasured"
 msgstr "[Ţŕéàšûŕéð ~]"
 
 #: data/achievements.json:achievements[late_heirloom_20].desc
-msgid "Grow Heirlooms to 20 levels in all."
-msgstr "[Ĝŕôŵ Ĥéîŕļôômš ţô 20 ļévéļš îñ àļļ. ~~~~~~~~~]"
+msgid "Reach a total of 20 Heirloom levels."
+msgstr "[Ŕéàçĥ à ţôţàļ ôƒ 20 Ĥéîŕļôôm ļévéļš. ~~~~~~~~~~]"
 
 #: data/achievements.json:achievements[late_starseeds_100].name
 msgid "World Mender"
@@ -18879,8 +18879,8 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr "[À ŵàļļéð ļàŵñ ŵîţĥ ƒļôŵéŕ béðš ŵĥéŕé ŕéţîŕéð ŕôbôţš ţéñð ţĥé ĝàŕðéñ àñð ļéñð ýôûŕ çŕéŵ à ĥàñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/camp.json:builds.sled_post.desc
-msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
-msgstr "[À çàļļ þôšţ bý ţĥé ŕôçķéţ þàð. Þŕéšš îţš bûţţôñ àñð à ĥôvéŕ-šļéð ýôû ļéƒţ šôméŵĥéŕé ƒļîéš bàçķ ţô ţĥé ýàŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
+msgstr "[Þŕéšš ţĥé bûţţôñ bý ţĥé ŕôçķéţ þàð ţô çàļļ ýôûŕ ĥôvéŕ-šļéð bàçķ ţô ţĥé ýàŕð. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -19051,8 +19051,8 @@ msgid "Bright colours that never faded."
 msgstr "[Bŕîĝĥţ çôļôûŕš ţĥàţ ñévéŕ ƒàðéð. ~~~~~~~~]"
 
 #: data/codex.json:junk.plastic.desc
-msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
-msgstr "[Môšţļý çļéàñîñĝ bôţţļéš. Þéôþļé bôûĝĥţ à ĝŕéàţ màñý ţĥîñĝš ţô ķééþ ţĥé þļàçé çļéàñ, àñð ţĥîš îš ŵĥéŕé ţĥé bôţţļéš ŵéñţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
+msgstr "[Môšţ ôƒ ţĥéšé bôţţļéš ĥéļð çļéàñîñĝ ƒļûîð. Šôméôñé šţîļļ ĥàš ţô þîçķ ûþ ţĥé émþţîéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:junk.glass.hint
 msgid "Look for bottles and jugs in the trash."
@@ -19131,8 +19131,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "[À šţŕîþéð ƒļôŵéŕ. Îţ çôméš ûþ bý îţšéļƒ ôñ çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:plants.gazania.desc
-msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
-msgstr "[À ţôûĝĥ ļîţţļé šûñ-ļôvéŕ ŵîţĥ šţŕîþéð þéţàļš. Îţ ðôéš ñôţ mîñð þôôŕ šôîļ. Îţ šéémš ţô éñĵôý þŕôvîñĝ þéôþļé ŵŕôñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+msgstr "[Évéñ îñ þôôŕ šôîļ, îţš šţŕîþéð þéţàļš ôþéñ àš šôôñ àš ţĥé šûñ çôméš ôûţ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19155,8 +19155,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "[Fîŕšţ ýéļļôŵ, ţĥéñ à ŵĥîţé þûƒƒ. Îţ çôméš ûþ bý îţšéļƒ ôñ çļéàñ ĝŕôûñð. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
-msgstr "[Ĝôļðéñ ţôðàý, à þûƒƒ ôƒ ŵîšĥéš ţômôŕŕôŵ. Éàçĥ šééð ŕîðéš ţĥé ŵîñð ţô à ñéŵ þàţçĥ ôƒ çļéàñ ĝŕôûñð. Îţ þļàñţš îţšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+msgstr "[Éàçĥ šééð ĥàñĝš ƒŕôm à ţîñý ŵĥîţé þàŕàçĥûţé. Ôñé ĝûšţ çàñ çàŕŕý ţĥém àļļ àŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19179,8 +19179,8 @@ msgid "Rare and slow. Clean a lot of ground, then give it time."
 msgstr "[Ŕàŕé àñð šļôŵ. Çļéàñ à ļôţ ôƒ ĝŕôûñð, ţĥéñ ĝîvé îţ ţîmé. ~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:plants.shrub.desc
-msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
-msgstr "[À ļôŵ ŵôôðý bûšĥ. Bîŕðš ŵîļļ ñôţîçé îţ béƒôŕé ýôû ðô. Šĥŕûbš àŕé ĥôŵ à méàðôŵ šţàŕţš ţĥîñķîñĝ àbôûţ béçômîñĝ à ŵôôð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
+msgstr "[À ļôŵ bûšĥ ŵîţĥ éñôûĝĥ bŕàñçĥéš ţô ĥîðé à ñéšţ. Ţĥé bîŕðš ûšûàļļý šþôţ îţ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:plants.nettle.name
 msgid "Nettle"
@@ -19303,8 +19303,8 @@ msgid "Build one at the Bot Bay."
 msgstr "[Bûîļð ôñé àţ ţĥé Bôţ Bàý. ~~~~~~]"
 
 #: data/codex.json:robots.scoopie.desc
-msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
-msgstr "[À šmàļļ, éàŕñéšţ çļéàñéŕ ŵîţĥ ôñé šçôôþ àŕm àñð à ļôţ ôƒ éñţĥûšîàšm. Îţ ĥûmš ŵĥéñ îţ ƒîñðš à ĝôôð þîļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+msgstr "[Ţĥîš ļîţţļé çļéàñéŕ ĥàš ôñé šçôôþ àŕm. À ĝôôð þîļé ôƒ ţŕàšĥ ĝéţš îţ ĥûmmîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19559,8 +19559,8 @@ msgid "A sawn-off tree stump, out between the bases."
 msgstr "[À šàŵñ-ôƒƒ ţŕéé šţûmþ, ôûţ béţŵééñ ţĥé bàšéš. ~~~~~~~~~~~~~]"
 
 #: data/codex.json:landmarks.tree_stump_01.desc
-msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
-msgstr "[Çûţ, ñôţ ƒàļļéñ. Ţĥé ŕîñĝš çôûñţ bàçķ ƒûŕţĥéŕ ţĥàñ ţĥé ţôŵñ. Môšš ĥàš šţàŕţéð à qûîéţ ñéĝôţîàţîôñ ŵîţĥ ţĥé bàŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Count the rings. This tree was here before the town. Moss hides the last few."
+msgstr "[Çôûñţ ţĥé ŕîñĝš. Ţĥîš ţŕéé ŵàš ĥéŕé béƒôŕé ţĥé ţôŵñ. Môšš ĥîðéš ţĥé ļàšţ ƒéŵ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:landmarks.ocean_buoy.name
 msgid "Washed-up Buoy"
@@ -19871,8 +19871,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "[Ŵĥéŕé: Ţĥŕîvîñĝ ĥéxéš, bý ðàý. ~~~~~~~]"
 
 #: data/codex.json:animals.songbird.desc
-msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
-msgstr "[Ŵĥéñ à ĥéx ţĥŕîvéš, ŕôbîñš môvé îñ àñð šîñĝ. Îƒ ýôû ĥéàŕ bîŕðšôñĝ, šôméţĥîñĝ ĥéŕé îš ĝôîñĝ véŕý ŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+msgstr "[Ýôû çàñ ĥéàŕ à ŕôbîñ ļôñĝ béƒôŕé ýôû šþôţ îţ. Ţĥàţ'š à ļôţ ôƒ šôñĝ ƒôŕ šûçĥ à šmàļļ bîŕð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -20003,8 +20003,8 @@ msgid "Where: Clean water on the ocean world."
 msgstr "[Ŵĥéŕé: Çļéàñ ŵàţéŕ ôñ ţĥé ôçéàñ ŵôŕļð. ~~~~~~~~~~]"
 
 #: data/codex.json:animals.turtle.desc
-msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
-msgstr "[Ţûŕţļéš çŕûîšé béţŵééñ ţĥé þîļîñĝš ŵîţĥ ţĥéîŕ ĥéàðš ûþ, àš îƒ ţĥéý'vé àļŵàýš ļîvéð ĥéŕé. Màýbé ţĥéý ĥàvé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Look between the posts. A little nose breaks the surface, then two eyes."
+msgstr "[Ļôôķ béţŵééñ ţĥé þôšţš. À ļîţţļé ñôšé bŕéàķš ţĥé šûŕƒàçé, ţĥéñ ţŵô éýéš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/codex.json:animals.crane.name data/fauna.json:species[crane].name
 msgid "Cradle Crane"
@@ -22451,8 +22451,8 @@ msgid "Auto-Scan"
 msgstr "[Àûţô-Šçàñ ~]"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself. Each level scans more often."
-msgstr "[Ĵûñô šçàñš bý ĥîmšéļƒ. Éàçĥ ļévéļ šçàñš môŕé ôƒţéñ. ~~~~~~~~~~~~~~~]"
+msgid "Juno scans automatically, more often at each level."
+msgstr "[Ĵûñô šçàñš àûţômàţîçàļļý, môŕé ôƒţéñ àţ éàçĥ ļévéļ. ~~~~~~~~~~~~~~~]"
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -23153,8 +23153,8 @@ msgid "Blooming"
 msgstr "[Bļôômîñĝ ~]"
 
 #: data/hex_levels.json:auto_levels[3].hint
-msgid "Bushes fill in. Clean ground round it helps"
-msgstr "[Bûšĥéš ƒîļļ îñ. Çļéàñ ĝŕôûñð ŕôûñð îţ ĥéļþš ~~~~~~~~~~~~]"
+msgid "Bushes grow faster near clean hexes"
+msgstr "[Bûšĥéš ĝŕôŵ ƒàšţéŕ ñéàŕ çļéàñ ĥéxéš ~~~~~~~~~]"
 
 #: data/hex_levels.json:auto_levels[4].name
 msgid "Lush"
@@ -33117,8 +33117,8 @@ msgid "Rose gold"
 msgstr "[Ŕôšé ĝôļð ~]"
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
-msgstr "[À šmàļļ ôbšéŕvàţôŕý ðômé ŵîţĥ à þôŵéŕƒûļ ţéļéšçôþé. Ļôôķ àţ ţĥé ôţĥéŕ ŵôŕļðš ýôû ĥàvé vîšîţéð àñð ŵàţçĥ ýôûŕ çŕéŵš àţ ŵôŕķ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Watch your crews at work on other worlds you've visited."
+msgstr "[Ŵàţçĥ ýôûŕ çŕéŵš àţ ŵôŕķ ôñ ôţĥéŕ ŵôŕļðš ýôû'vé vîšîţéð. ~~~~~~~~~~~~~~~~~]"
 
 #: data/town_clock.json:say.hello.text
 msgid "The crew put the old town clock back on its feet. Four small figures are missing."
@@ -33761,8 +33761,8 @@ msgid "Baler"
 msgstr "[Bàļéŕ ~]"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
-msgstr "[Màķé bàļéš àñýŵĥéŕé. Þŕéšš ŵĥéñ ţĥé çĥéçķ àþþéàŕš àñð ţĥéý màķé ţĥé môšţ àţ ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+msgstr "[Màķé bàļéš àñýŵĥéŕé. Þŕéšš ŵĥéñ ţĥé çĥéçķ màŕķ àþþéàŕš ţô éàŕñ ţĥé môšţ àţ ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33826,8 +33826,8 @@ msgid "Bale Pressure"
 msgstr "[Bàļé Þŕéššûŕé ~~]"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Bales you press after this are worth more."
-msgstr "[Bàļéš ýôû þŕéšš àƒţéŕ ţĥîš àŕé ŵôŕţĥ môŕé. ~~~~~~~~~~~~]"
+msgid "New bales are worth more."
+msgstr "[Ñéŵ bàļéš àŕé ŵôŕţĥ môŕé. ~~~~~~]"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -33934,8 +33934,8 @@ msgid "Heater"
 msgstr "[Ĥéàţéŕ ~]"
 
 #: data/upgrades.json:upgrades[heater].desc
-msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
-msgstr "[Šļôŵš çôôļîñĝ ôñ îçý ŵôŕļðš. Ţĥé šéçôñð ļévéļ þŕôţéçţš Ļûmî ƒŕôm ţĥé çôļð çômþļéţéļý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
+msgstr "[Šļôŵš çôôļîñĝ ôñ îçý ŵôŕļðš. Àţ ļévéļ 2, Ļûmî šţàýš ŵàŕm. ~~~~~~~~~~~~~~~~~]"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"
@@ -34482,8 +34482,8 @@ msgid "Every walker added a stone. Now you have added one too."
 msgstr "[Évéŕý ŵàļķéŕ àððéð à šţôñé. Ñôŵ ýôû ĥàvé àððéð ôñé ţôô. ~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:egg_cairn
-msgid "A cairn means someone was here, and you are on the right way."
-msgstr "[À çàîŕñ méàñš šôméôñé ŵàš ĥéŕé, àñð ýôû àŕé ôñ ţĥé ŕîĝĥţ ŵàý. ~~~~~~~~~~~~~~~~~~]"
+msgid "Someone left these stones to show the way, Lumi."
+msgstr "[Šôméôñé ļéƒţ ţĥéšé šţôñéš ţô šĥôŵ ţĥé ŵàý, Ļûmî. ~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
@@ -34826,8 +34826,8 @@ msgid "A piano in the desert. I have questions, and nobody left to ask."
 msgstr "[À þîàñô îñ ţĥé ðéšéŕţ. Î ĥàvé qûéšţîôñš, àñð ñôbôðý ļéƒţ ţô àšķ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "It is out of tune, but so evenly that it sounds meant."
-msgstr "[Îţ îš ôûţ ôƒ ţûñé, bûţ šô évéñļý ţĥàţ îţ šôûñðš méàñţ. ~~~~~~~~~~~~~~~~]"
+msgid "Every note is off by the same amount. I think they meant it."
+msgstr "[Évéŕý ñôţé îš ôƒƒ bý ţĥé šàmé àmôûñţ. Î ţĥîñķ ţĥéý méàñţ îţ. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:egg_snow_bot
 msgid "Someone dressed it for the cold."
@@ -35014,8 +35014,8 @@ msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr "[Ţĥéŕé îš àñ ôļð méššàĝé ĥéŕé, Ļûmî. Fàîñţ, bûţ šţîļļ ţĥéŕé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
-msgstr "[Þîçķéð ûþ šôméţĥîñĝ ôļð ôñ ţĥé bàñð. Àñ ôļð méššàĝé. Ŵàñţ ţô ŕéàð îţ? ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "I picked up an old message on the radio. Want to read it?"
+msgstr "[Î þîçķéð ûþ àñ ôļð méššàĝé ôñ ţĥé ŕàðîô. Ŵàñţ ţô ŕéàð îţ? ~~~~~~~~~~~~~~~~~]"
 
 #: data/wren_lines.json:home_half
 msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
@@ -35578,8 +35578,8 @@ msgid "The last furnace"
 msgstr "[Ţĥé ļàšţ ƒûŕñàçé ~~~]"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
-msgstr "[Î ŕéàð ţĥé çôûñţîñĝ ŕôbôţ Éðŵîñ'š ļéţţéŕ. Ĥé àšķéð ţô ĥéàŕ îţ ţŵîçé. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The counting robot asked me to read Edwin's letter a second time."
+msgstr "[Ţĥé çôûñţîñĝ ŕôbôţ àšķéð mé ţô ŕéàð Éðŵîñ'š ļéţţéŕ à šéçôñð ţîmé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -39929,8 +39929,8 @@ msgid "Snow Hare"
 msgstr "[Šñôŵ Ĥàŕé ~]"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.hint
-msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
-msgstr "[Ŵĥéŕé: Çļéàñ šñôŵ ôñ Ŕîmé, šôôñ àƒţéŕ ţĥé ĵûñķ îš ĝôñé. Ðàý àñð ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Where: Clean snow on Rime, day or night."
+msgstr "[Ŵĥéŕé: Çļéàñ šñôŵ ôñ Ŕîmé, ðàý ôŕ ñîĝĥţ. ~~~~~~~~~~~]"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.desc
 msgid "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run."
@@ -39969,8 +39969,8 @@ msgid "Penguin"
 msgstr "[Þéñĝûîñ ~]"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.hint
-msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
-msgstr "[Ŵĥéŕé: Ŵîðé çļéàñ ļàñð ôñ Ŕîmé. Àƒţéŕ ðàŕķ, ñéàŕ ŵàŕm šþŕîñĝš àñð bàšé ýàŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
+msgstr "[Ŵĥéŕé: Ôþéñ àŕéàš ôƒ Ŕîmé, Ĝŕàššý ôŕ ĝŕééñéŕ. Àţ ñîĝĥţ, ţŕý ŵàŕm šþŕîñĝš àñð bàšé ýàŕðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.desc
 msgid "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side."
@@ -39989,8 +39989,8 @@ msgid "Reindeer"
 msgstr "[Ŕéîñðééŕ ~]"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.hint
-msgid "Where: Wide restored ground on Rime. Lying down together at night."
-msgstr "[Ŵĥéŕé: Ŵîðé ŕéšţôŕéð ĝŕôûñð ôñ Ŕîmé. Ļýîñĝ ðôŵñ ţôĝéţĥéŕ àţ ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
+msgstr "[Ŵĥéŕé: Ôþéñ àŕéàš ôƒ Ŕîmé, Bļôômîñĝ ôŕ ĝŕééñéŕ. Ţĥé ĥéŕð šļééþš ţôĝéţĥéŕ àţ ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.desc
 msgid "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark."
@@ -40425,8 +40425,8 @@ msgid "Somebody packed for another planet."
 msgstr "[Šômébôðý þàçķéð ƒôŕ àñôţĥéŕ þļàñéţ. ~~~~~~~~~]"
 
 #: data/planets/rime/road_folk.json:folk.ball.take[0].juno
-msgid "The cold let its air down. It needs to warm up."
-msgstr "[Ţĥé çôļð ļéţ îţš àîŕ ðôŵñ. Îţ ñééðš ţô ŵàŕm ûþ. ~~~~~~~~~~~~~]"
+msgid "The cold flattened it. Let's take it somewhere warm."
+msgstr "[Ţĥé çôļð ƒļàţţéñéð îţ. Ļéţ'š ţàķé îţ šôméŵĥéŕé ŵàŕm. ~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/road_folk.json:folk.ball.home[0].lumi
 msgid "Look, it's round again!"

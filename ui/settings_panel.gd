@@ -718,7 +718,7 @@ func _binding_row(p: VBoxContainer, action: String, title: String) -> void:
 	if Settings.can_be_empty(action):
 		var clear := Button.new()
 		clear.text = tr("Clear", "remove a key")
-		clear.tooltip_text = tr("Leaves it without a key and a button.")
+		clear.tooltip_text = tr("Clears this action's key and button.")
 		clear.custom_minimum_size = Vector2(CLEAR_W, 34)
 		Inst.tab(clear, false)
 		clear.add_theme_stylebox_override("focus", FocusRing.empty_box())
@@ -1021,7 +1021,7 @@ func _build_gameplay(p: VBoxContainer) -> void:
 	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
 		Settings.show_control_hints = on, tr("The small list of keys in the corner while you play."))
 	_toggle(p, tr("Lumi and Juno's chats"), Settings.companion_chats, func(on: bool) -> void:
-		Settings.companion_chats = on, tr("Now and then they share a thought. Just for fun."))
+		Settings.companion_chats = on, tr("Lumi's thoughts and Juno's words appear in bubbles."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
 		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
 	_section(p, tr("Camera"))
@@ -1085,7 +1085,7 @@ func _build_access(p: VBoxContainer) -> void:
 	AccessRows.subtitles(self, p)
 	_section(p, tr("Colour"))
 	_cycler(p, tr("Colour-blind mode"), ColorblindPalette.MODE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.colorblind_mode, func(i: int) -> void:
-		Settings.colorblind_mode = i, tr("Changes the interface's red, green and amber to colours your eyes can tell apart."))
+		Settings.colorblind_mode = i, tr("Makes red, green and amber easier to tell apart in the interface."))
 	p.add_child(ColourSample.new())
 	AccessRows.shapes(self, p)
 	_section(p, tr("Motion"))

@@ -40,7 +40,7 @@
       "id": "auto",
       "name": "Auto-Scan",
       "icon": "auto",
-      "desc": "Juno scans by himself. Each level scans more often.",
+      "desc": "Juno scans automatically, more often at each level.",
       "requires": {"scan": 1},
       "values": [{"every": 0.0}, {"every": 20.0}, {"every": 12.0}, {"every": 7.0}],
       "tiers": [

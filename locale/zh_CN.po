@@ -2503,8 +2503,8 @@ msgid "Painted signs, one line on each. The miners put them up for the drivers. 
 msgstr "手绘的牌子，每块一行字。是矿工们给司机立的。应该有五块。"
 
 #: planet/planets/ochre/ochre_signs.gd:242
-msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
-msgstr "等等。这不是笑话，Lumi。这是在指路。看看第四块牌子后面。"
+msgid "Lumi, the joke was a clue. Look behind the fourth sign."
+msgstr "Lumi，那个笑话是条线索。看看第四块牌子后面。"
 
 #: planet/planets/ochre/ochre_signs.gd:266
 msgid "The joke was true: water, right by the road."
@@ -2868,8 +2868,8 @@ msgid "All five camps of B shift work again."
 msgstr "B 班的五座营地都恢复了。"
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:252
-msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
-msgstr "这是 B 班的人留下的。现在又能用了。沿路还有别的营地。"
+msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
+msgstr "这是 B 班的人留下的。现在又能用了。沿路找找别的营地吧。"
 
 #: planet/planets/ochre/moments/ochre_moment_camps.gd:254
 msgid "Five camps, and each one looks lived in. B shift would like that."
@@ -10070,12 +10070,12 @@ msgid "You can build the Request Board now: workbench, Upgrades tab."
 msgstr "现在可以建造委托板了：工作台，“升级”页签。"
 
 #: systems/contracts.gd:420
-msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
-msgstr "信号塔现在能收到Cradle号的旧工作单了。都是小活儿，现在还有报酬。它们在工作台的委托板上。"
+msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
+msgstr "信号塔收到了Cradle号的旧工作单。现在还有报酬。去看看工作台上的委托板吧。"
 
 #: systems/contracts.gd:422
-msgid "New at the workbench: the Request Board. Small jobs, real rewards."
-msgstr "工作台新功能：委托板。小活儿，真奖励。"
+msgid "The Request Board is open at the workbench."
+msgstr "工作台上的委托板可以用了。"
 
 #: systems/contracts.gd:527
 msgid "Request done: %s."
@@ -12199,8 +12199,8 @@ msgid "Sound captions"
 msgstr "声音字幕"
 
 #: ui/access_rows.gd:79
-msgid "Important sounds as words, with the side they come from."
-msgstr "用文字显示重要的声音，以及声音来自哪一边。"
+msgid "Labels important sounds and shows their direction."
+msgstr "显示重要声音的名称和传来的方向。"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
@@ -15824,8 +15824,8 @@ msgid "Clear"
 msgstr "清除"
 
 #: ui/settings_panel.gd:721
-msgid "Leaves it without a key and a button."
-msgstr "清除后，它将没有按键和按钮。"
+msgid "Clears this action's key and button."
+msgstr "清除为此操作设置的按键和按钮。"
 
 #: ui/settings_panel.gd:761
 msgid "press a button…"
@@ -15904,8 +15904,8 @@ msgid "Lumi and Juno's chats"
 msgstr "Lumi 和 Juno 的闲聊"
 
 #: ui/settings_panel.gd:1024
-msgid "Now and then they share a thought. Just for fun."
-msgstr "他们偶尔会聊上几句，纯属好玩。"
+msgid "Lumi's thoughts and Juno's words appear in bubbles."
+msgstr "用气泡显示 Lumi 的想法和 Juno 的话。"
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16018,8 +16018,8 @@ msgid "Colour-blind mode"
 msgstr "色盲模式"
 
 #: ui/settings_panel.gd:1088
-msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
-msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
+msgid "Makes red, green and amber easier to tell apart in the interface."
+msgstr "让界面上的红色、绿色和琥珀色更容易区分。"
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16344,8 +16344,8 @@ msgid "Pick a world you've visited to watch its crew. The one you stand on can't
 msgstr "选一颗去过的星球，看看那里的队伍。无法观测当前所在的星球。"
 
 #: ui/telescope_view.gd:398
-msgid "No other world visited yet. Visit another world, then come back to watch its crew."
-msgstr "还没有去过别的世界。先去另一个世界，再回来看看那里的队伍。"
+msgid "Visit another world, then come back here to watch its crew."
+msgstr "先去另一个星球，再回到这里观察那里的队伍。"
 
 #: ui/telescope_view.gd:496
 msgid "Spotted %s: it now shows on the system map"
@@ -17396,8 +17396,8 @@ msgid "Treasured"
 msgstr "珍爱有加"
 
 #: data/achievements.json:achievements[late_heirloom_20].desc
-msgid "Grow Heirlooms to 20 levels in all."
-msgstr "传家宝总等级达到 20。"
+msgid "Reach a total of 20 Heirloom levels."
+msgstr "所有传家宝的等级合计达到 20。"
 
 #: data/achievements.json:achievements[late_starseeds_100].name
 msgid "World Mender"
@@ -18848,8 +18848,8 @@ msgid "A walled lawn with flower beds where retired robots tend the garden and l
 msgstr "一片围着矮墙、种着花坛的草坪，退休的机器人在这里照料花园，还会给你的队伍搭把手。"
 
 #: data/camp.json:builds.sled_post.desc
-msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
-msgstr "火箭发射台旁的呼叫桩。按下按钮，留在别处的悬浮雪橇就会飞回院子。"
+msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
+msgstr "按下火箭发射台旁的按钮，把悬浮雪橇叫回院子。"
 
 #: data/camp.json:builds.bot_bay.desc data/workbench.json:tiers[1].desc
 msgid "A robot workshop in the yard. Walk up to it to build robots."
@@ -19020,8 +19020,8 @@ msgid "Bright colours that never faded."
 msgstr "从未褪色的鲜艳颜色。"
 
 #: data/codex.json:junk.plastic.desc
-msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
-msgstr "大多是清洁剂瓶子。人们为了把这里弄干净，买了好多好多东西，瓶子最后都到了这儿。"
+msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
+msgstr "这些瓶子大多装过清洁剂。空瓶子还得有人来捡。"
 
 #: data/codex.json:junk.glass.hint
 msgid "Look for bottles and jugs in the trash."
@@ -19100,8 +19100,8 @@ msgid "A striped flower. It comes up by itself on clean ground."
 msgstr "一种带条纹的花。会在干净的地面上自己长出来。"
 
 #: data/codex.json:plants.gazania.desc
-msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
-msgstr "一株坚韧的小小喜阳植物，花瓣带条纹。它不介意贫瘠的土壤。它似乎很享受证明别人看错了。"
+msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
+msgstr "哪怕土壤贫瘠，太阳一出来，带条纹的花瓣就会张开。"
 
 #: data/codex.json:plants.heliophila.name
 msgid "Heliophila"
@@ -19124,8 +19124,8 @@ msgid "First yellow, then a white puff. It comes up by itself on clean ground."
 msgstr "先是黄的，后来变成白绒球。会在干净的地面上自己长出来。"
 
 #: data/codex.json:plants.dandelion.desc
-msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
-msgstr "今天是金黄的，明天是一团许愿的绒球。每颗种子乘着风，飞向一块新的干净土地。它会自己种下自己。"
+msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
+msgstr "每颗种子都挂在一顶白色的小降落伞下。一阵风就能把它们全带走。"
 
 #: data/codex.json:plants.fern.name
 msgid "Fern"
@@ -19148,8 +19148,8 @@ msgid "Rare and slow. Clean a lot of ground, then give it time."
 msgstr "少见，长得也慢。多清理些地面，再给它点时间。"
 
 #: data/codex.json:plants.shrub.desc
-msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
-msgstr "一丛低矮的木本灌木。鸟儿会比你先注意到它。有了灌木，草地就开始考虑变成树林了。"
+msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
+msgstr "矮矮的灌木，枝条密得能藏下一个鸟巢。鸟儿通常最先发现它。"
 
 #: data/codex.json:plants.nettle.name
 msgid "Nettle"
@@ -19272,8 +19272,8 @@ msgid "Build one at the Bot Bay."
 msgstr "在机器人舱建造一台。"
 
 #: data/codex.json:robots.scoopie.desc
-msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
-msgstr "一台小小的、认真的清洁机器人，有一只铲臂和满满的热情。找到一大堆垃圾时，它会哼起歌来。"
+msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
+msgstr "这台小清洁机器人只有一只铲臂。找到一大堆垃圾，它就哼起歌来。"
 
 #: data/codex.json:robots.haulbug.desc
 msgid ""
@@ -19528,8 +19528,8 @@ msgid "A sawn-off tree stump, out between the bases."
 msgstr "一截锯断的树桩，在基地之间的野外。"
 
 #: data/codex.json:landmarks.tree_stump_01.desc
-msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
-msgstr "是被砍的，不是自己倒的。年轮比这座城还要久远。苔藓已经悄悄和树皮谈判起来了。"
+msgid "Count the rings. This tree was here before the town. Moss hides the last few."
+msgstr "数数年轮吧。这棵树比镇子还老。最外面的几圈藏在青苔下面。"
 
 #: data/codex.json:landmarks.ocean_buoy.name
 msgid "Washed-up Buoy"
@@ -19840,8 +19840,8 @@ msgid "Where: Thriving hexes, by day."
 msgstr "出没：白天，繁茂的六角格。"
 
 #: data/codex.json:animals.songbird.desc
-msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
-msgstr "六角格一旦繁茂起来，知更鸟就会搬来唱歌。如果你听见鸟鸣，说明这里有件事做得非常对。"
+msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
+msgstr "还没看见知更鸟，就先听见它的歌声了。小小的鸟，嗓门可真大。"
 
 #: data/codex.json:animals.firefly.name data/fauna.json:species[firefly].name data/style_parts.json:options.companion[firefly].name
 msgid "Firefly"
@@ -19972,8 +19972,8 @@ msgid "Where: Clean water on the ocean world."
 msgstr "出没：海洋世界的干净水域。"
 
 #: data/codex.json:animals.turtle.desc
-msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
-msgstr "乌龟昂着头在木桩之间巡游，好像它们一直住在这里似的。说不定真是这样。"
+msgid "Look between the posts. A little nose breaks the surface, then two eyes."
+msgstr "看看木桩之间。一个小鼻子先探出水面，接着是一双眼睛。"
 
 #: data/codex.json:animals.crane.name data/fauna.json:species[crane].name
 msgid "Cradle Crane"
@@ -22420,8 +22420,8 @@ msgid "Auto-Scan"
 msgstr "自动扫描"
 
 #: data/glim.json:tracks[auto].desc
-msgid "Juno scans by himself. Each level scans more often."
-msgstr "Juno 会自己扫描。等级越高，扫描越频繁。"
+msgid "Juno scans automatically, more often at each level."
+msgstr "Juno 会自动扫描。等级越高，扫描越频繁。"
 
 #: data/glim.json:tracks[magnet].name
 msgid "Tidy Tug"
@@ -23122,8 +23122,8 @@ msgid "Blooming"
 msgstr "开花"
 
 #: data/hex_levels.json:auto_levels[3].hint
-msgid "Bushes fill in. Clean ground round it helps"
-msgstr "灌木会长满。周围的地面越干净，长得越快"
+msgid "Bushes grow faster near clean hexes"
+msgstr "干净的六角格附近，灌木长得更快"
 
 #: data/hex_levels.json:auto_levels[4].name
 msgid "Lush"
@@ -33086,8 +33086,8 @@ msgid "Rose gold"
 msgstr "玫瑰金"
 
 #: data/telescope.json:desc
-msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
-msgstr "一座小天文台，里面有一架高倍望远镜。看看你去过的其他星球，也看看你的队伍在那里工作。"
+msgid "Watch your crews at work on other worlds you've visited."
+msgstr "看看你去过的其他星球上，队伍在忙些什么。"
 
 #: data/town_clock.json:say.hello.text
 msgid "The crew put the old town clock back on its feet. Four small figures are missing."
@@ -33730,8 +33730,8 @@ msgid "Baler"
 msgstr "打包机"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
-msgstr "随时随地压捆包。出现对勾时按下，捆包在磅秤上得到的方块最多。"
+msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+msgstr "随时随地都能压捆包。出现对勾时按下，捆包在磅秤上最值钱。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33795,8 +33795,8 @@ msgid "Bale Pressure"
 msgstr "捆包压力"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "Bales you press after this are worth more."
-msgstr "升级后压出的捆包更值钱。"
+msgid "New bales are worth more."
+msgstr "新压的捆包更值钱。"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -33903,8 +33903,8 @@ msgid "Heater"
 msgstr "加热器"
 
 #: data/upgrades.json:upgrades[heater].desc
-msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
-msgstr "减缓冰封星球上的降温速度。升至二级后可完全御寒。"
+msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
+msgstr "在冰封的星球上减缓降温。到了 2 级，Lumi 就能一直保暖。"
 
 #: data/visions.json:visions[sea].name
 msgid "The warm sea"
@@ -34451,8 +34451,8 @@ msgid "Every walker added a stone. Now you have added one too."
 msgstr "每个走过的人都添了一块石头。现在你也添了一块。"
 
 #: data/wren_lines.json:egg_cairn
-msgid "A cairn means someone was here, and you are on the right way."
-msgstr "石堆的意思是：有人来过，你走对了路。"
+msgid "Someone left these stones to show the way, Lumi."
+msgstr "Lumi，有人把这些石头堆起来给后来的人指路。"
 
 #: data/wren_lines.json:egg_campfire
 msgid "Warm. That reads as warm."
@@ -34795,8 +34795,8 @@ msgid "A piano in the desert. I have questions, and nobody left to ask."
 msgstr "沙漠里有一架钢琴。我有些问题，可是没人可问了。"
 
 #: data/wren_lines.json:egg_sand_piano
-msgid "It is out of tune, but so evenly that it sounds meant."
-msgstr "它走调了，但走得那么均匀，听着像是故意的。"
+msgid "Every note is off by the same amount. I think they meant it."
+msgstr "每个音都偏得一样多。我想他们是故意的。"
 
 #: data/wren_lines.json:egg_snow_bot
 msgid "Someone dressed it for the cold."
@@ -34983,8 +34983,8 @@ msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr "这里有一条旧消息，Lumi。很微弱，但还在。"
 
 #: data/wren_lines.json:home_half
-msgid "Picked up something old on the band. An old message. Want to read it?"
-msgstr "我在频段上收到了一些旧东西。一条旧消息。想读吗？"
+msgid "I picked up an old message on the radio. Want to read it?"
+msgstr "我用无线电收到了一条旧消息。想读读吗？"
 
 #: data/wren_lines.json:home_half
 msgid "Half-way here. Every time this place gets greener, its ghosts start talking. I've got another one for you."
@@ -35547,8 +35547,8 @@ msgid "The last furnace"
 msgstr "最后的熔炉"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].line
-msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
-msgstr "我把埃德温的信念给计数机器人听了。他想再听一遍。"
+msgid "The counting robot asked me to read Edwin's letter a second time."
+msgstr "计数机器人请我把埃德温的信再念一遍。"
 
 #: data/planets/anvil/chapters.json:chapters[last_furnace].done
 msgid "The last furnace is low. The counting robot can rest."
@@ -39898,8 +39898,8 @@ msgid "Snow Hare"
 msgstr "雪兔"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.hint
-msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
-msgstr "出没：Rime 上干净的雪地，垃圾清走后不久就会出现。白天夜里都有。"
+msgid "Where: Clean snow on Rime, day or night."
+msgstr "出没：Rime 上干净的雪地，白天夜里都有。"
 
 #: data/planets/rime/fauna.json:species[snow_hare].codex.desc
 msgid "White all year, with black tips on its ears. The group feeds with its backs to the wind until one sits up to look. If that one runs, they all run."
@@ -39938,8 +39938,8 @@ msgid "Penguin"
 msgstr "企鹅"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.hint
-msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
-msgstr "出没：Rime 上大片干净的土地。天黑后在温泉和基地院子附近。"
+msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
+msgstr "出没：Rime 上已经长草的开阔地。夜里去温泉和基地院子附近找找。"
 
 #: data/planets/rime/fauna.json:species[penguin].codex.desc
 msgid "They walk in file, and when walking is too slow they lie down and slide. At night the colony packs together near something warm, the grey chicks in the middle, and everyone takes a turn on the cold side."
@@ -39958,8 +39958,8 @@ msgid "Reindeer"
 msgstr "驯鹿"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.hint
-msgid "Where: Wide restored ground on Rime. Lying down together at night."
-msgstr "出没：Rime 上大片恢复生机的土地。夜里躺在一起。"
+msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
+msgstr "出没：Rime 上已经开花的开阔地。夜里鹿群挤在一起睡觉。"
 
 #: data/planets/rime/fauna.json:species[reindeer].codex.desc
 msgid "Small, round and thickly furred, with hooves as broad as snowshoes. They scrape the snow away with a forefoot to reach the moss below, and the herd lies down close together when it gets dark."
@@ -40394,8 +40394,8 @@ msgid "Somebody packed for another planet."
 msgstr "有人收拾行李时想的是别的星球。"
 
 #: data/planets/rime/road_folk.json:folk.ball.take[0].juno
-msgid "The cold let its air down. It needs to warm up."
-msgstr "它冻得瘪下去了，得暖和暖和。"
+msgid "The cold flattened it. Let's take it somewhere warm."
+msgstr "它冻瘪了。咱们带它去个暖和的地方吧。"
 
 #: data/planets/rime/road_folk.json:folk.ball.home[0].lumi
 msgid "Look, it's round again!"
@@ -47519,6 +47519,105 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
+#~ msgstr "等等。这不是笑话，Lumi。这是在指路。看看第四块牌子后面。"
+
+#~ msgid "Somebody of B shift left that behind. It works again. There are more camps along the roads."
+#~ msgstr "这是 B 班的人留下的。现在又能用了。沿路还有别的营地。"
+
+#~ msgid "The signal tower can hear the Cradle's old work orders now. Small jobs, and they still pay. They are on the Request Board at the workbench."
+#~ msgstr "信号塔现在能收到Cradle号的旧工作单了。都是小活儿，现在还有报酬。它们在工作台的委托板上。"
+
+#~ msgid "New at the workbench: the Request Board. Small jobs, real rewards."
+#~ msgstr "工作台新功能：委托板。小活儿，真奖励。"
+
+#~ msgid "Important sounds as words, with the side they come from."
+#~ msgstr "用文字显示重要的声音，以及声音来自哪一边。"
+
+#~ msgid "Leaves it without a key and a button."
+#~ msgstr "清除后，它将没有按键和按钮。"
+
+#~ msgid "Now and then they share a thought. Just for fun."
+#~ msgstr "他们偶尔会聊上几句，纯属好玩。"
+
+#~ msgid "Changes the interface's red, green and amber to colours your eyes can tell apart."
+#~ msgstr "把界面中的红、绿和琥珀色换成你能分清的颜色。"
+
+#~ msgid "No other world visited yet. Visit another world, then come back to watch its crew."
+#~ msgstr "还没有去过别的世界。先去另一个世界，再回来看看那里的队伍。"
+
+#~ msgid "Grow Heirlooms to 20 levels in all."
+#~ msgstr "传家宝总等级达到 20。"
+
+#~ msgid "A call post by the rocket pad. Press its button and a hover-sled you left somewhere flies back to the yard."
+#~ msgstr "火箭发射台旁的呼叫桩。按下按钮，留在别处的悬浮雪橇就会飞回院子。"
+
+#~ msgid "Mostly cleaning bottles. People bought a great many things to keep the place clean, and this is where the bottles went."
+#~ msgstr "大多是清洁剂瓶子。人们为了把这里弄干净，买了好多好多东西，瓶子最后都到了这儿。"
+
+#~ msgid "A tough little sun-lover with striped petals. It does not mind poor soil. It seems to enjoy proving people wrong."
+#~ msgstr "一株坚韧的小小喜阳植物，花瓣带条纹。它不介意贫瘠的土壤。它似乎很享受证明别人看错了。"
+
+#~ msgid "Golden today, a puff of wishes tomorrow. Each seed rides the wind to a new patch of clean ground. It plants itself."
+#~ msgstr "今天是金黄的，明天是一团许愿的绒球。每颗种子乘着风，飞向一块新的干净土地。它会自己种下自己。"
+
+#~ msgid "A low woody bush. Birds will notice it before you do. Shrubs are how a meadow starts thinking about becoming a wood."
+#~ msgstr "一丛低矮的木本灌木。鸟儿会比你先注意到它。有了灌木，草地就开始考虑变成树林了。"
+
+#~ msgid "A small, earnest cleaner with one scoop arm and a lot of enthusiasm. It hums when it finds a good pile."
+#~ msgstr "一台小小的、认真的清洁机器人，有一只铲臂和满满的热情。找到一大堆垃圾时，它会哼起歌来。"
+
+#~ msgid "Cut, not fallen. The rings count back further than the town. Moss has started a quiet negotiation with the bark."
+#~ msgstr "是被砍的，不是自己倒的。年轮比这座城还要久远。苔藓已经悄悄和树皮谈判起来了。"
+
+#~ msgid "When a hex thrives, robins move in and sing. If you hear birdsong, something here is going very right."
+#~ msgstr "六角格一旦繁茂起来，知更鸟就会搬来唱歌。如果你听见鸟鸣，说明这里有件事做得非常对。"
+
+#~ msgid "Turtles cruise between the pilings with their heads up, as if they've always lived here. Maybe they have."
+#~ msgstr "乌龟昂着头在木桩之间巡游，好像它们一直住在这里似的。说不定真是这样。"
+
+#~ msgid "Juno scans by himself. Each level scans more often."
+#~ msgstr "Juno 会自己扫描。等级越高，扫描越频繁。"
+
+#~ msgid "Bushes fill in. Clean ground round it helps"
+#~ msgstr "灌木会长满。周围的地面越干净，长得越快"
+
+#~ msgid "A small observatory dome with a powerful telescope. Look at the other worlds you have visited and watch your crews at work there."
+#~ msgstr "一座小天文台，里面有一架高倍望远镜。看看你去过的其他星球，也看看你的队伍在那里工作。"
+
+#~ msgid "Make bales anywhere. Press when the check appears and they make the most at the scale."
+#~ msgstr "随时随地压捆包。出现对勾时按下，捆包在磅秤上得到的方块最多。"
+
+#~ msgid "Bales you press after this are worth more."
+#~ msgstr "升级后压出的捆包更值钱。"
+
+#~ msgid "Slows cooling on icy worlds. The second level protects Lumi from the cold completely."
+#~ msgstr "减缓冰封星球上的降温速度。升至二级后可完全御寒。"
+
+#~ msgid "A cairn means someone was here, and you are on the right way."
+#~ msgstr "石堆的意思是：有人来过，你走对了路。"
+
+#~ msgid "It is out of tune, but so evenly that it sounds meant."
+#~ msgstr "它走调了，但走得那么均匀，听着像是故意的。"
+
+#~ msgid "Picked up something old on the band. An old message. Want to read it?"
+#~ msgstr "我在频段上收到了一些旧东西。一条旧消息。想读吗？"
+
+#~ msgid "I read the counting robot Edwin's letter. He asked to hear it twice."
+#~ msgstr "我把埃德温的信念给计数机器人听了。他想再听一遍。"
+
+#~ msgid "Where: Clean snow on Rime, soon after the junk is gone. Day and night."
+#~ msgstr "出没：Rime 上干净的雪地，垃圾清走后不久就会出现。白天夜里都有。"
+
+#~ msgid "Where: Wide clean land on Rime. After dark, near warm springs and base yards."
+#~ msgstr "出没：Rime 上大片干净的土地。天黑后在温泉和基地院子附近。"
+
+#~ msgid "Where: Wide restored ground on Rime. Lying down together at night."
+#~ msgstr "出没：Rime 上大片恢复生机的土地。夜里躺在一起。"
+
+#~ msgid "The cold let its air down. It needs to warm up."
+#~ msgstr "它冻得瘪下去了，得暖和暖和。"
 
 #~ msgid "Keep exploring."
 #~ msgstr "继续探索。"
@@ -58779,102 +58878,3 @@ msgstr "那我站直一点。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corran 的最后一座平台，在海图的尽头。我只好自己把它画上去。"
-
-#~ msgid "Lumi, the joke was a clue. Look behind the fourth sign."
-#~ msgstr "Lumi，那个笑话是条线索。看看第四块牌子后面。"
-
-#~ msgid "Someone on B shift left this here. It works again. Look for more camps along the roads."
-#~ msgstr "这是 B 班的人留下的。现在又能用了。沿路找找别的营地吧。"
-
-#~ msgid "The signal tower picked up old work orders from the Cradle. They still pay. Check the Request Board at the workbench."
-#~ msgstr "信号塔收到了Cradle号的旧工作单。现在还有报酬。去看看工作台上的委托板吧。"
-
-#~ msgid "The Request Board is open at the workbench."
-#~ msgstr "工作台上的委托板可以用了。"
-
-#~ msgid "Labels important sounds and shows their direction."
-#~ msgstr "显示重要声音的名称和传来的方向。"
-
-#~ msgid "Clears this action's key and button."
-#~ msgstr "清除为此操作设置的按键和按钮。"
-
-#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
-#~ msgstr "用气泡显示 Lumi 的想法和 Juno 的话。"
-
-#~ msgid "Makes red, green and amber easier to tell apart in the interface."
-#~ msgstr "让界面上的红色、绿色和琥珀色更容易区分。"
-
-#~ msgid "Visit another world, then come back here to watch its crew."
-#~ msgstr "先去另一个星球，再回到这里观察那里的队伍。"
-
-#~ msgid "Reach a total of 20 Heirloom levels."
-#~ msgstr "所有传家宝的等级合计达到 20。"
-
-#~ msgid "Press the button by the rocket pad to call your hover-sled back to the yard."
-#~ msgstr "按下火箭发射台旁的按钮，把悬浮雪橇叫回院子。"
-
-#~ msgid "Most of these bottles held cleaning fluid. Someone still has to pick up the empties."
-#~ msgstr "这些瓶子大多装过清洁剂。空瓶子还得有人来捡。"
-
-#~ msgid "Even in poor soil, its striped petals open as soon as the sun comes out."
-#~ msgstr "哪怕土壤贫瘠，太阳一出来，带条纹的花瓣就会张开。"
-
-#~ msgid "Each seed hangs from a tiny white parachute. One gust can carry them all away."
-#~ msgstr "每颗种子都挂在一顶白色的小降落伞下。一阵风就能把它们全带走。"
-
-#~ msgid "A low bush with enough branches to hide a nest. The birds usually spot it first."
-#~ msgstr "矮矮的灌木，枝条密得能藏下一个鸟巢。鸟儿通常最先发现它。"
-
-#~ msgid "This little cleaner has one scoop arm. A good pile of trash gets it humming."
-#~ msgstr "这台小清洁机器人只有一只铲臂。找到一大堆垃圾，它就哼起歌来。"
-
-#~ msgid "Count the rings. This tree was here before the town. Moss hides the last few."
-#~ msgstr "数数年轮吧。这棵树比镇子还老。最外面的几圈藏在青苔下面。"
-
-#~ msgid "You can hear a robin long before you spot it. That's a lot of song for such a small bird."
-#~ msgstr "还没看见知更鸟，就先听见它的歌声了。小小的鸟，嗓门可真大。"
-
-#~ msgid "Look between the posts. A little nose breaks the surface, then two eyes."
-#~ msgstr "看看木桩之间。一个小鼻子先探出水面，接着是一双眼睛。"
-
-#~ msgid "Juno scans automatically, more often at each level."
-#~ msgstr "Juno 会自动扫描。等级越高，扫描越频繁。"
-
-#~ msgid "Bushes grow faster near clean hexes"
-#~ msgstr "干净的六角格附近，灌木长得更快"
-
-#~ msgid "Watch your crews at work on other worlds you've visited."
-#~ msgstr "看看你去过的其他星球上，队伍在忙些什么。"
-
-#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-#~ msgstr "随时随地都能压捆包。出现对勾时按下，捆包在磅秤上最值钱。"
-
-#~ msgid "New bales are worth more."
-#~ msgstr "新压的捆包更值钱。"
-
-#~ msgid "Slows cooling on icy worlds. At level 2, Lumi stays warm."
-#~ msgstr "在冰封的星球上减缓降温。到了 2 级，Lumi 就能一直保暖。"
-
-#~ msgid "Someone left these stones to show the way, Lumi."
-#~ msgstr "Lumi，有人把这些石头堆起来给后来的人指路。"
-
-#~ msgid "Every note is off by the same amount. I think they meant it."
-#~ msgstr "每个音都偏得一样多。我想他们是故意的。"
-
-#~ msgid "I picked up an old message on the radio. Want to read it?"
-#~ msgstr "我用无线电收到了一条旧消息。想读读吗？"
-
-#~ msgid "The counting robot asked me to read Edwin's letter a second time."
-#~ msgstr "计数机器人请我把埃德温的信再念一遍。"
-
-#~ msgid "Where: Clean snow on Rime, day or night."
-#~ msgstr "出没：Rime 上干净的雪地，白天夜里都有。"
-
-#~ msgid "Where: Open areas of Rime, Grassy or greener. At night, try warm springs and base yards."
-#~ msgstr "出没：Rime 上已经长草的开阔地。夜里去温泉和基地院子附近找找。"
-
-#~ msgid "Where: Open areas of Rime, Blooming or greener. The herd sleeps together at night."
-#~ msgstr "出没：Rime 上已经开花的开阔地。夜里鹿群挤在一起睡觉。"
-
-#~ msgid "The cold flattened it. Let's take it somewhere warm."
-#~ msgstr "它冻瘪了。咱们带它去个暖和的地方吧。"

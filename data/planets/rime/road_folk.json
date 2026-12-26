@@ -3,7 +3,7 @@
   "folk": {
     "ball": {"from": 0, "to": 1, "out_m": 95.0, "prompt": "E   Take the beach ball along",
       "say": [{"juno": "A beach ball. On Rime."}, {"lumi": "Somebody packed for another planet."}],
-      "take": [{"juno": "The cold let its air down. It needs to warm up."}],
+      "take": [{"juno": "The cold flattened it. Let's take it somewhere warm."}],
       "home": [{"lumi": "Look, it's round again!"}, {"juno": "That's the steam. I'd puff up here, too."}]},
     "shovel": {"from": 3, "to": 6, "out_m": 95.0, "prompt": "E   Take the snow shovel along",
       "say": [{"juno": "A snow shovel. It looks worn out."}, {"lumi": "It must have been snowing the whole time."}],
