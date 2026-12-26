@@ -2061,7 +2061,11 @@ msgstr ""
 "\n"
 "Noite 1.307. Trem montado pela metade. Mandaram eu ficar na mesa e contar. Ainda levo a locomotiva até lá fora e de volta, para as rodas continuarem redondas. Para quem achar isto: terra, água, mudas, vidro. Obrigado."
 
-#: planet/planets/anvil/fun/bowling_lane.gd:773 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling.gd:24
+msgid "Move to aim, step back for power"
+msgstr "Mova-se para mirar, recue para mais força"
+
+#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:534
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -11022,19 +11026,19 @@ msgstr "Lançar"
 msgid "%d seeds"
 msgstr "%d sementes"
 
-#: ui/ark_bridge.gd:312 ui/world_banner.gd:136
+#: ui/ark_bridge.gd:312
 msgid "robots waiting: %d"
 msgstr "robôs esperando: %d"
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:140
+#: ui/ark_bridge.gd:314 ui/world_banner.gd:137
 msgid "research tier %d known"
 msgstr "categoria de pesquisa %d conhecida"
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:142
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:139
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "Kit inicial: só Lumi. As relíquias acrescentam mais."
 
-#: ui/ark_bridge.gd:317 ui/world_banner.gd:143
+#: ui/ark_bridge.gd:317 ui/world_banner.gd:140
 msgid "Starting kit: %s"
 msgstr "Kit inicial: %s"
 
@@ -15376,7 +15380,7 @@ msgstr "Este computador"
 msgid "Steam Cloud"
 msgstr "Steam Cloud"
 
-#: ui/world_banner.gd:58 ui/world_banner.gd:150
+#: ui/world_banner.gd:58 ui/world_banner.gd:147
 msgid "PLANET %d OF %d"
 msgstr "PLANETA %d DE %d"
 

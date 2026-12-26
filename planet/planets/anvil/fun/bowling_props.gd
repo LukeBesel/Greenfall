@@ -374,16 +374,16 @@ static func arrow() -> MeshInstance3D:
 			st.set_normal(Vector3.UP)
 			st.add_vertex(p)
 	for k: int in 9:
-		quad.call(0.012 * sin(k * 2.0), k * 0.105, 0.012 * sin(k * 2.0 + 1.0), k * 0.105 + 0.066, 0.055)
-	quad.call(0.0, 1.0, 0.17, 0.93, 0.055)
-	quad.call(0.0, 1.0, -0.17, 0.93, 0.055)
+		quad.call(0.012 * sin(k * 2.0), k * 0.105, 0.012 * sin(k * 2.0 + 1.0), k * 0.105 + 0.066, 0.085)
+	quad.call(0.0, 1.0, 0.19, 0.92, 0.085)
+	quad.call(0.0, 1.0, -0.19, 0.92, 0.085)
 	var arrow_ := MeshInstance3D.new()
 	arrow_.mesh = st.commit()
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.albedo_color = Color(0.97, 0.95, 0.88, 0.78)
+	m.albedo_color = Color(0.97, 0.95, 0.88, 0.92)
 	arrow_.material_override = m
 	arrow_.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	return arrow_

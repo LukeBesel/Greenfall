@@ -2058,7 +2058,11 @@ msgstr ""
 "\n"
 "Ñîĝĥţ 1,307. Ţŕàîñ ĥàļƒ màðé ûþ. Ţôļð ţô šţàý àţ mý ðéšķ àñð çôûñţ. Î šţîļļ ŕôļļ ţĥé éñĝîñé ôûţ àñð bàçķ, šô ţĥé ŵĥééļš šţàý ŕôûñð. Fôŕ ŵĥôévéŕ ƒîñðš ţĥîš: šôîļ, ŵàţéŕ, šàþļîñĝš, ĝļàšš. Ţĥàñķ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/fun/bowling_lane.gd:773 ui/bench_lists.gd:19 ui/juno_hub.gd:534
+#: planet/planets/anvil/fun/bowling.gd:24
+msgid "Move to aim, step back for power"
+msgstr "[Môvé ţô àîm, šţéþ bàçķ ƒôŕ þôŵéŕ ~~~~~~~~]"
+
+#: planet/planets/anvil/fun/bowling_lane.gd:785 ui/bench_lists.gd:19 ui/juno_hub.gd:534
 #: ui/key_hints.gd:128 ui/photo_mode.gd:370 ui/photo_mode.gd:416
 #: ui/settings_panel.gd:1356 ui/upgrades_panel.gd:32
 msgid "Lumi"
@@ -11019,19 +11023,19 @@ msgstr "[Ļàûñçĥ ~]"
 msgid "%d seeds"
 msgstr "[%d šééðš ~]"
 
-#: ui/ark_bridge.gd:312 ui/world_banner.gd:136
+#: ui/ark_bridge.gd:312
 msgid "robots waiting: %d"
 msgstr "[ŕôbôţš ŵàîţîñĝ: %d ~~~]"
 
-#: ui/ark_bridge.gd:314 ui/world_banner.gd:140
+#: ui/ark_bridge.gd:314 ui/world_banner.gd:137
 msgid "research tier %d known"
 msgstr "[ŕéšéàŕçĥ ţîéŕ %d ķñôŵñ ~~~~~]"
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:142
+#: ui/ark_bridge.gd:316 ui/world_banner.gd:139
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "[Šţàŕţîñĝ ķîţ: ĵûšţ Ļûmî. Ĥéîŕļôômš àðð ţô îţ. ~~~~~~~~~~~~~]"
 
-#: ui/ark_bridge.gd:317 ui/world_banner.gd:143
+#: ui/ark_bridge.gd:317 ui/world_banner.gd:140
 msgid "Starting kit: %s"
 msgstr "[Šţàŕţîñĝ ķîţ: %s ~~~]"
 
@@ -15373,7 +15377,7 @@ msgstr "[Ţĥîš çômþûţéŕ ~~]"
 msgid "Steam Cloud"
 msgstr "[Šţéàm Çļôûð ~]"
 
-#: ui/world_banner.gd:58 ui/world_banner.gd:150
+#: ui/world_banner.gd:58 ui/world_banner.gd:147
 msgid "PLANET %d OF %d"
 msgstr "[ÞĻÀÑÉŢ %d ÔF %d ~~]"
 
