@@ -1043,10 +1043,17 @@ func _place_hiccup() -> void:
 	var bot := (active["unit"] as Dictionary)["bot"] as SphereBot
 	var at: Vector3 = bot.global_position if bot else crew.surface.ground(crew.unit_dir(active["unit"]))
 	# The robot's own sign holds the "!" (BotSign). The event's diamond stands over it (EventHUD).
-	var top: float = BotBadge.top_of(bot.visual) + SIGN_TOP_M if bot and bot.visual else 2.2
+	# On snow or sand the body and its sign are drawn higher than the globe's ground.
+	var top: float = BotBadge.top_of(bot.visual) + SIGN_TOP_M + _drawn_up(bot) if bot and bot.visual else 2.2
 	anchor.global_transform = Transform3D(SphereGrid.frame(at.normalized()), at)
 	active["pos"] = at
 	active["over_m"] = top
+
+
+## How far a robot is drawn over the globe's ground (RobotVisual.floor_up).
+static func _drawn_up(bot: SphereBot) -> float:
+	var rv: RobotVisual = bot.visual as RobotVisual
+	return rv.floor_up() if rv != null else 0.0
 
 
 func _update_hiccup_round(delta: float) -> void:
@@ -1067,12 +1074,10 @@ func _update_hiccup_round(delta: float) -> void:
 		if m < 40.0:
 			Audio.play("squeak", rng.randf_range(1.3, 1.6), -10.0)
 		if bot.visual and not Settings.reduced_motion:
-			var rest: float = bot.visual.position.y
-			if not active.has("rest"):
-				active["rest"] = rest
+			var rest: float = _drawn_up(bot)
 			var tw := bot.visual.create_tween()
-			tw.tween_property(bot.visual, "position:y", float(active["rest"]) + 0.18, 0.08)
-			tw.tween_property(bot.visual, "position:y", float(active["rest"]), 0.18).set_trans(Tween.TRANS_BOUNCE)
+			tw.tween_property(bot.visual, "position:y", rest + 0.18, 0.08)
+			tw.tween_property(bot.visual, "position:y", rest, 0.18).set_trans(Tween.TRANS_BOUNCE)
 	active["progress"] = tr("%s is %d m away") % [str(active["robot_name"]), int(m)]
 	if float(active["left"]) <= 0.0:
 		_finish(false, tr("%s shook off its hiccups on its own. It looks embarrassed.") % str(active["robot_name"]))

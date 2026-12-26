@@ -1369,6 +1369,13 @@ func test_a_robot_with_the_hiccups_waits_for_lumi_and_then_works_again() -> void
 	assert_lt(crew.unit_dir(u).angle_to(at) * _g.radius_m, 0.5, "it stands still")
 	ev._process(0.1)
 	ev._update_active(0.1)
+	var rv: RobotVisual = (u["bot"] as SphereBot).visual as RobotVisual
+	if rv != null:  # on Rime the diamond stood in the "!": the snow lifts the robot and its sign
+		var flat: float = float(ev.active["over_m"]) - rv._floor_up
+		rv._floor_up = 0.4
+		ev._place_hiccup()
+		assert_almost_eq(float(ev.active["over_m"]), flat + 0.4, 0.001, "the diamond goes up with the snow")
+		rv._floor_up = 0.0
 	(w["lumi"] as Node3D).global_position = ev.active["pos"]
 	assert_false(world.interactables.nearest(ev.active["pos"]).is_empty(), "Lumi can help it there")
 	var parts: float = GameState.get_currency("parts").to_float()
