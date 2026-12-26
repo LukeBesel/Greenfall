@@ -56,8 +56,8 @@ static func mark(half: float) -> Node3D:
 	for i: int in n:
 		b.box("pad:#f1ead8" if i % 2 else "pad:#2f8f9d", Vector3(half * 2.0 / n - 0.01, 0.07, 0.2), KitMesh.xf(Vector3(lerpf(-half, half, (i + 0.5) / n), 0.07, 0)), 0.012)
 	for s: float in [-1.0, 1.0]:
-		b.cyl("rubber", 0.3, 0.2, KitMesh.xf(Vector3(s * (half + 0.28), 0.1, 0)), 0.06, 18)
-		b.cyl("pad:#e8743b", 0.15, 0.22, KitMesh.xf(Vector3(s * (half + 0.28), 0.11, 0)), 0.02, 14)
+		b.cyl("rubber", 0.3, 0.2, KitMesh.xf(Vector3(s * (half + 0.28), 0, 0)), 0.06, 18)
+		b.cyl("pad:#e8743b", 0.15, 0.22, KitMesh.xf(Vector3(s * (half + 0.28), 0.0, 0)), 0.02, 14)
 	return _done(root, b)
 
 
@@ -109,7 +109,17 @@ static func crate(seed_: int) -> Node3D:
 static func tin(seed_: int) -> Node3D:
 	var root := Node3D.new()
 	var b := _builder(6460 + seed_ % 3)
-	b.cyl("steel", 0.15, 0.34, KitMesh.xf(Vector3.ZERO), 0.012, 18)
-	b.cyl(CLOTH[seed_ % 3], 0.1525, 0.22, KitMesh.xf(Vector3.ZERO), 0.003, 18)
-	b.cyl("pad:#f1ead8", 0.154, 0.06, KitMesh.xf(Vector3.ZERO), 0.002, 18)
+	b.cyl("pad:#a9b3b7", 0.15, 0.34, KitMesh.xf(Vector3(0, -0.17, 0)), 0.012, 18)
+	b.cyl(CLOTH[seed_ % 3], 0.1525, 0.22, KitMesh.xf(Vector3(0, -0.11, 0)), 0.003, 18)
+	b.cyl("pad:#f1ead8", 0.154, 0.06, KitMesh.xf(Vector3(0, -0.03, 0)), 0.002, 18)
 	return _done(root, b)
+
+
+## A wide old pipe out of the ground: solid, its mouth at PIPE_HIGH and dark inside.
+const PIPE_R: float = 0.62
+const PIPE_HIGH: float = 0.34
+
+const BALE := Vector3(1.5, 0.8, 1.1)
+
+## The trolley with its hook, the bale hangs HOOK_M under it.
+const HOOK_M: float = 1.3
