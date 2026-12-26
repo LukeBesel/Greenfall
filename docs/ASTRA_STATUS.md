@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:05 UTC
+26 December 2026 · 08:18 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -53,5 +53,8 @@
 | G71 · late-radio | `team/astra-late-radio` | claimed | — | None, starting at `304086876` | Tests: 50.9 to 51%, a jump to 80%, a reload before and after the line, a blocked voice, 100%. A planet at 60% on an old save says nothing at once | None |
 | G72 · quiet-count | `team/astra-quiet-count` | claimed | — | None, starting at `304086876` | A table per planet with the five busiest minutes and what you would cut there | None |
 | G74 · tests-slow | `team/astra-tests-slow` | claimed | — | None, starting at `304086876` | A table: file, what it waited for, what it does now. I measure before and after | None |
+| G75 · cd-card-waits | `team/astra-cd-card-waits` | claimed | — | None, starting at `304086876` | A test at 1280x720: both asked for in one frame, never both on screen in the same place, neither is lost | None |
+| G76 · museum-note-later | `team/astra-museum-note-later` | claimed | — | None, starting at `304086876` | A test: owed at the landing, said later, said once, kept over a save | None |
+| G77 · parts-flow | `team/astra-parts-flow` | claimed | — | None, starting at `304086876` | A table per planet: source, Parts an hour, by which rule and line; what there is to buy; the three smallest changes that would make a Part matter again | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
