@@ -264,12 +264,71 @@ function gearBlank(m) {
   m.box([32,114,-39],[23,27,21],oxide,0,[0,-11,0]);
 }
 
+function bentRail(m) {
+  // Ladle track torn out at the fishplate. Both ends of the rail are
+  // distorted. The timber pad still carries the clip bolts and their feet.
+  if(m.far) {
+    m.box([-112,47,0],[179,94,452],oak);
+    m.box([176,47,-31],[158,94,338],pine,0,[0,-12,0]);
+    m.box([-129,151,0],[688,146,128],oxide);
+    m.beam([156,159,0],[424,230,-206],133,144,iron);
+    m.box([-171,227,0],[566,24,87],cut);
+    return;
+  }
+  m.box([-118,56,0],[180,112,456],oak,0,[0,9,0]);
+  m.box([-115,111,0],[211,29,329],iron);
+  m.box([181,54,-14],[164,108,322],wood,0,[0,-12,0]);
+  m.box([177,111,-27],[193,27,268],burn,0,[0,-12,0]);
+  const stations=m.low?[[-430,149,43],[-267,122,0],[160,122,0],[417,188,-201]]:
+    [[-430,151,48],[-331,133,13],[-215,122,0],[112,122,0],[209,124,-22],
+      [303,142,-91],[372,169,-154],[417,198,-201]];
+  function rail(a,b,half,k,offset=0) {
+    m.loft(stations.map(([x,y,z],i)=>{
+      if(i===0)x+=offset;
+      if(i===stations.length-1)x-=offset;
+      return [[x,y+a,z-half],[x,y+a,z+half],[x,y+b,z+half],[x,y+b,z-half]];
+    }),k,rust);
+  }
+  rail(0,27,87,rust);
+  rail(21,133,22,oxide,8);
+  rail(119,156,52,steel,17);
+  if(m.low) {
+    rail(152,162,34,cut,11);
+    return;
+  }
+  rail(148,166,39,cut,24);
+  for(const s of pair){
+    m.box([-78,196,s*26],[325,73,27],iron);
+    m.box([-110,139,104*s],[56,29,83],burn);
+    m.box([179,141,s*96-25],[58,31,77],oxide,0,[0,-12,0]);
+    if (m.near){
+      for(const x of [-186,-94,17])m.drum([x,196,s*43],22,29,6,steel,front,burn);
+      m.drum([-110,160,117*s],21,44,6,iron,[],steel);
+      m.drum([177,164,113*s-25],19,46,6,stain,[],steel);
+      m.stamp([-110,183,117*s],27,27,ink.bolt,steel,top);
+      m.stamp([177,188,113*s-25],24,24,ink.bolt,iron,top);
+    }
+  }
+  m.box([-117,197,49],[119,55,25],lemon);
+  m.stamp([-117,197,63],101,39,ink.caution,lemon);
+  if(!m.near)return;
+  m.beam([364,299,-167],[472,298,-229],27,15,steel);
+  m.beam([367,185,-142],[458,176,-184],38,17,stain);
+  m.plate([185,34,150],[[-74,-78],[21,-61],[9,107],[-47,62]],32,pine,[95,-9,3]);
+  m.plate([163,79,141],[[-46,-56],[36,-68],[34,69],[3,116]],29,fresh,[98,4,-7]);
+  m.plate([195,55,143],[[-18,-55],[36,-27],[25,49],[12,124]],29,wood,[88,17,6]);
+  m.box([-48,59,-200],[82,36,158],wood,0,[3,-21,9]);
+  m.beam([-217,184,-17],[-267,141,-152],18,14,stain);
+  m.beam([-192,167,-94],[-137,172,-25],14,16,steel);
+}
+
 const parts={
   anvil_crucible: crucible,
   anvil_flask: castingFlask,
   anvil_lift_chain: liftChain,
   anvil_slag_cake: slagCake,
-  anvil_gear_blank: gearBlank
+  anvil_gear_blank: gearBlank,
+  anvil_bent_rail: bentRail
 };
 
 const pack = models(parts);
