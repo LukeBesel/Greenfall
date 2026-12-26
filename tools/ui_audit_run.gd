@@ -936,6 +936,7 @@ func _cards_pass(w: Node, hud: HUD) -> void:
 		hp.set_process(false)
 		(hp.get("_card_title") as Label).text = HubPlan.hub_name(hp.planet, 2).to_upper()
 		(hp.get("_card_body") as Label).text = tr("All %d bases are awake. Build the drive at the rocket.") % HubPlan.main_total(hp.planet)
+		(hp.get("_card_body") as Label).show()  # off while the card only names the base
 		card.show()
 		await _each_size("cards/base", func(cfg: String) -> void: _audit(cfg, "cards", [card], false))
 		card.hide()

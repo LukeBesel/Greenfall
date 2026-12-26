@@ -1,0 +1,210 @@
+{
+	"The crew put the old town clock back on its feet. Four small figures are missing.": {
+		"de": "Die Crew hat die alte Stadtuhr wieder aufgestellt. Vier kleine Figuren fehlen.",
+		"es": "El equipo ha vuelto a poner en pie el viejo reloj del pueblo. Faltan cuatro figuritas.",
+		"fr": "L'équipe a redressé la vieille horloge de la ville. Il manque quatre petites figurines.",
+		"ja": "クルーが古い街の時計を立て直したよ。小さな人形が4つ足りないみたい。",
+		"pt_BR": "A equipe colocou o velho relógio da cidade de pé outra vez. Faltam quatro bonequinhos.",
+		"zh_CN": "队员们把镇上的老钟重新立起来了。少了四个小人偶。"
+	},
+	"Look at the old clock": {
+		"de": "Die alte Uhr ansehen",
+		"es": "Mirar el viejo reloj",
+		"fr": "Regarder la vieille horloge",
+		"ja": "古い時計を見る",
+		"pt_BR": "Olhar o velho relógio",
+		"zh_CN": "看看老钟"
+	},
+	"It is under the trash there.": {
+		"de": "Die Figur liegt dort unter dem Müll.",
+		"es": "Está ahí, debajo de la basura.",
+		"fr": "La figurine est là, sous les déchets.",
+		"ja": "そこのゴミの下にあるよ。",
+		"pt_BR": "Está ali, debaixo do lixo.",
+		"zh_CN": "它就在那里的垃圾下面。"
+	},
+	"Listen! Bellford knows what time it is again.": {
+		"de": "Hör mal! Bellford weiß wieder, wie spät es ist.",
+		"es": "¡Escucha! Bellford vuelve a saber qué hora es.",
+		"fr": "Écoute ! Bellford sait de nouveau l'heure qu'il est.",
+		"ja": "聞いて！Bellfordに時間がもどってきたよ。",
+		"pt_BR": "Escute! Bellford sabe de novo que horas são.",
+		"zh_CN": "听！Bellford 又知道现在几点了。"
+	},
+	"The town clock is running again. Its four figures take turns through the day.": {
+		"de": "Die Stadtuhr geht wieder. Ihre vier Figuren wechseln sich über den Tag ab.",
+		"es": "El reloj del pueblo vuelve a funcionar. Sus cuatro figuras se turnan durante el día.",
+		"fr": "L'horloge de la ville marche de nouveau. Ses quatre figurines se relaient au fil du jour.",
+		"ja": "街の時計がまた動きだした。4つの人形が一日を順番にめぐる。",
+		"pt_BR": "O relógio da cidade voltou a funcionar. Seus quatro bonecos se revezam ao longo do dia.",
+		"zh_CN": "镇上的钟又走了。四个小人偶会在一天里轮流出来。"
+	},
+	"Listen to the clock": {
+		"de": "Der Uhr zuhören",
+		"es": "Escuchar el reloj",
+		"fr": "Écouter l'horloge",
+		"ja": "時計の音を聞く",
+		"pt_BR": "Ouvir o relógio",
+		"zh_CN": "听听钟声"
+	},
+	"Pick up the tin milk bottle": {
+		"de": "Die Milchflasche aus Blech aufheben",
+		"es": "Recoger la botella de leche de hojalata",
+		"fr": "Ramasser la bouteille de lait en fer-blanc",
+		"ja": "ブリキの牛乳びんを拾う",
+		"pt_BR": "Pegar a garrafa de leite de lata",
+		"zh_CN": "捡起铁皮牛奶瓶"
+	},
+	"Put the milk bottle back": {
+		"de": "Die Milchflasche zurückstellen",
+		"es": "Volver a poner la botella de leche",
+		"fr": "Remettre la bouteille de lait",
+		"ja": "牛乳びんを元にもどす",
+		"pt_BR": "Colocar a garrafa de leite de volta",
+		"zh_CN": "把牛奶瓶放回去"
+	},
+	"The rooster on top points to the milk bottle, about %d m away.": {
+		"de": "Der Hahn oben zeigt zur Milchflasche, etwa %d m entfernt.",
+		"es": "El gallo de arriba señala la botella de leche, a unos %d m.",
+		"fr": "Le coq, tout en haut, montre la bouteille de lait, à environ %d m.",
+		"ja": "てっぺんの風見鶏が牛乳びんを指している。約%d m先。",
+		"pt_BR": "O galo lá em cima aponta para a garrafa de leite, a uns %d m.",
+		"zh_CN": "顶上的风向鸡指着牛奶瓶，大约 %d 米远。"
+	},
+	"A tin milk bottle from the old town clock. It came round every morning.": {
+		"de": "Eine Milchflasche aus Blech von der alten Stadtuhr. Sie kam jeden Morgen heraus.",
+		"es": "Una botella de leche de hojalata del viejo reloj. Salía cada mañana.",
+		"fr": "Une bouteille de lait en fer-blanc de la vieille horloge. Elle sortait chaque matin.",
+		"ja": "古い街の時計についていたブリキの牛乳びん。毎朝、顔を出していた。",
+		"pt_BR": "Uma garrafa de leite de lata do velho relógio. Ela aparecia toda manhã.",
+		"zh_CN": "老钟上的铁皮牛奶瓶。它每天早上都会转出来。"
+	},
+	"The milk bottle is out. Good morning, Bellford.": {
+		"de": "Die Milchflasche ist dran. Guten Morgen, Bellford.",
+		"es": "Ha salido la botella de leche. Buenos días, Bellford.",
+		"fr": "La bouteille de lait est sortie. Bonjour, Bellford.",
+		"ja": "牛乳びんの番だ。おはよう、Bellford。",
+		"pt_BR": "A garrafa de leite saiu. Bom dia, Bellford.",
+		"zh_CN": "牛奶瓶出来了。早上好，Bellford。"
+	},
+	"Pick up the brass sun": {
+		"de": "Die Messingsonne aufheben",
+		"es": "Recoger el sol de latón",
+		"fr": "Ramasser le soleil en laiton",
+		"ja": "真ちゅうの太陽を拾う",
+		"pt_BR": "Pegar o sol de latão",
+		"zh_CN": "捡起黄铜太阳"
+	},
+	"Put the brass sun back": {
+		"de": "Die Messingsonne zurückstellen",
+		"es": "Volver a poner el sol de latón",
+		"fr": "Remettre le soleil en laiton",
+		"ja": "真ちゅうの太陽を元にもどす",
+		"pt_BR": "Colocar o sol de latão de volta",
+		"zh_CN": "把黄铜太阳放回去"
+	},
+	"The rooster on top points to the brass sun, about %d m away.": {
+		"de": "Der Hahn oben zeigt zur Messingsonne, etwa %d m entfernt.",
+		"es": "El gallo de arriba señala el sol de latón, a unos %d m.",
+		"fr": "Le coq, tout en haut, montre le soleil en laiton, à environ %d m.",
+		"ja": "てっぺんの風見鶏が真ちゅうの太陽を指している。約%d m先。",
+		"pt_BR": "O galo lá em cima aponta para o sol de latão, a uns %d m.",
+		"zh_CN": "顶上的风向鸡指着黄铜太阳，大约 %d 米远。"
+	},
+	"A brass sun from the old town clock. It came round at noon.": {
+		"de": "Eine Messingsonne von der alten Stadtuhr. Sie kam mittags heraus.",
+		"es": "Un sol de latón del viejo reloj. Salía a mediodía.",
+		"fr": "Un soleil en laiton de la vieille horloge. Il sortait à midi.",
+		"ja": "古い街の時計についていた真ちゅうの太陽。お昼に顔を出していた。",
+		"pt_BR": "Um sol de latão do velho relógio. Ele aparecia ao meio-dia.",
+		"zh_CN": "老钟上的黄铜太阳。它中午会转出来。"
+	},
+	"The brass sun is out. It is the middle of the day.": {
+		"de": "Die Messingsonne ist dran. Es ist mitten am Tag.",
+		"es": "Ha salido el sol de latón. Es pleno día.",
+		"fr": "Le soleil en laiton est sorti. C'est le milieu de la journée.",
+		"ja": "真ちゅうの太陽の番だ。ちょうど昼どき。",
+		"pt_BR": "O sol de latão saiu. É o meio do dia.",
+		"zh_CN": "黄铜太阳出来了。现在是正午时分。"
+	},
+	"Pick up the red kettle": {
+		"de": "Den roten Kessel aufheben",
+		"es": "Recoger la tetera roja",
+		"fr": "Ramasser la bouilloire rouge",
+		"ja": "赤いやかんを拾う",
+		"pt_BR": "Pegar a chaleira vermelha",
+		"zh_CN": "捡起红水壶"
+	},
+	"Put the red kettle back": {
+		"de": "Den roten Kessel zurückstellen",
+		"es": "Volver a poner la tetera roja",
+		"fr": "Remettre la bouilloire rouge",
+		"ja": "赤いやかんを元にもどす",
+		"pt_BR": "Colocar a chaleira vermelha de volta",
+		"zh_CN": "把红水壶放回去"
+	},
+	"The rooster on top points to the red kettle, about %d m away.": {
+		"de": "Der Hahn oben zeigt zum roten Kessel, etwa %d m entfernt.",
+		"es": "El gallo de arriba señala la tetera roja, a unos %d m.",
+		"fr": "Le coq, tout en haut, montre la bouilloire rouge, à environ %d m.",
+		"ja": "てっぺんの風見鶏が赤いやかんを指している。約%d m先。",
+		"pt_BR": "O galo lá em cima aponta para a chaleira vermelha, a uns %d m.",
+		"zh_CN": "顶上的风向鸡指着红水壶，大约 %d 米远。"
+	},
+	"A red kettle from the old town clock. It came round when work was done.": {
+		"de": "Ein roter Kessel von der alten Stadtuhr. Er kam heraus, wenn Feierabend war.",
+		"es": "Una tetera roja del viejo reloj. Salía cuando terminaba el trabajo.",
+		"fr": "Une bouilloire rouge de la vieille horloge. Elle sortait à la fin du travail.",
+		"ja": "古い街の時計についていた赤いやかん。仕事が終わるころに顔を出していた。",
+		"pt_BR": "Uma chaleira vermelha do velho relógio. Ela aparecia no fim do trabalho.",
+		"zh_CN": "老钟上的红水壶。大家收工时它会转出来。"
+	},
+	"The red kettle is out. Time to sit down for a while.": {
+		"de": "Der rote Kessel ist dran. Zeit, sich ein wenig hinzusetzen.",
+		"es": "Ha salido la tetera roja. Es hora de sentarse un rato.",
+		"fr": "La bouilloire rouge est sortie. C'est l'heure de s'asseoir un peu.",
+		"ja": "赤いやかんの番だ。すわってひと休みしよう。",
+		"pt_BR": "A chaleira vermelha saiu. Hora de sentar um pouco.",
+		"zh_CN": "红水壶出来了。该坐下歇一会儿了。"
+	},
+	"Pick up the silver moon": {
+		"de": "Den Silbermond aufheben",
+		"es": "Recoger la luna de plata",
+		"fr": "Ramasser la lune d'argent",
+		"ja": "銀の月を拾う",
+		"pt_BR": "Pegar a lua de prata",
+		"zh_CN": "捡起银月亮"
+	},
+	"Put the silver moon back": {
+		"de": "Den Silbermond zurückstellen",
+		"es": "Volver a poner la luna de plata",
+		"fr": "Remettre la lune d'argent",
+		"ja": "銀の月を元にもどす",
+		"pt_BR": "Colocar a lua de prata de volta",
+		"zh_CN": "把银月亮放回去"
+	},
+	"The rooster on top points to the silver moon, about %d m away.": {
+		"de": "Der Hahn oben zeigt zum Silbermond, etwa %d m entfernt.",
+		"es": "El gallo de arriba señala la luna de plata, a unos %d m.",
+		"fr": "Le coq, tout en haut, montre la lune d'argent, à environ %d m.",
+		"ja": "てっぺんの風見鶏が銀の月を指している。約%d m先。",
+		"pt_BR": "O galo lá em cima aponta para a lua de prata, a uns %d m.",
+		"zh_CN": "顶上的风向鸡指着银月亮，大约 %d 米远。"
+	},
+	"A silver moon from the old town clock. It came round at bedtime.": {
+		"de": "Ein Silbermond von der alten Stadtuhr. Er kam zur Schlafenszeit heraus.",
+		"es": "Una luna de plata del viejo reloj. Salía a la hora de dormir.",
+		"fr": "Une lune d'argent de la vieille horloge. Elle sortait à l'heure du coucher.",
+		"ja": "古い街の時計についていた銀の月。寝る時間に顔を出していた。",
+		"pt_BR": "Uma lua de prata do velho relógio. Ela aparecia na hora de dormir.",
+		"zh_CN": "老钟上的银月亮。睡觉的时候它会转出来。"
+	},
+	"The silver moon is out. Sleep well, Bellford.": {
+		"de": "Der Silbermond ist dran. Schlaf gut, Bellford.",
+		"es": "Ha salido la luna de plata. Que descanses, Bellford.",
+		"fr": "La lune d'argent est sortie. Dors bien, Bellford.",
+		"ja": "銀の月の番だ。おやすみ、Bellford。",
+		"pt_BR": "A lua de prata saiu. Durma bem, Bellford.",
+		"zh_CN": "银月亮出来了。晚安，Bellford。"
+	}
+}

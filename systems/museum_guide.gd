@@ -4,7 +4,8 @@ extends Node
 ## On reaching a new planet a short note says that the planet before it can have a Museum now. Back at
 ## that planet's home base WREN says once, in a quiet moment, that there is room for it. After that the
 ## goal card offers it, but only at the base, only while Lumi can pay for it and still pay for the next
-## drive, and only for CARD_S altogether: the hall is optional, so the card lets go by itself. The last
+## drive (STAY_S longer, or it would change with every step over the yard's edge), and only for CARD_S
+## altogether: the hall is optional, so the card lets go by itself. The last
 ## planet's Museum is offered there as soon as Lumi can pay for it.
 ## The Museum stays in the workbench's Build list either way.
 ## Tool runs (--walk-*, --autoplay) are left alone unless they pass --museum-guide.
@@ -12,6 +13,7 @@ extends Node
 const CHECK_S := 1.0
 const CALM_S := 6.0
 const CARD_S := 600.0
+const STAY_S := 45.0          ## the card stays this long after its reason went (Lumi left the yard, or spent the money)
 const CARD_POS := 50000        ## the card's place on the timeline (Objectives.position)
 const TOLD := "museum_told"
 const SHOWN := "museum_card_s"
@@ -31,6 +33,7 @@ static var offer := false      ## the goal card shows the Museum now
 var world: Node
 var _t := 0.0
 var _calm := 0.0
+var _stay := 0.0               ## how long the card may still stay without its reason
 
 
 static func attach(w: Node) -> void:
@@ -85,9 +88,9 @@ static func affordable() -> bool:
 
 ## One look, `dt` seconds after the last. Returns what it did ("", "noted", "told" or "card").
 func tick(dt: float) -> String:
-	offer = false
+	offer = _stay_on(dt)
 	var before: String = note_for()
-	if before != "" and VerdanceEnding.in_yard(world):
+	if before != "" and home():
 		_calm = _calm + dt if quiet() else 0.0
 		if _calm < CALM_S:
 			return ""
@@ -95,7 +98,7 @@ func tick(dt: float) -> String:
 		GameState.flags[NOTED] = true
 		EventBus.toast.emit(tr(NOTE) % Homeward.planet_name(Homeward.planet_index(before)), "story")
 		return "noted"
-	if not due() or not VerdanceEnding.in_yard(world):
+	if not due() or not home():
 		_calm = 0.0
 		return ""
 	if not GameState.flags.get(TOLD, false):
@@ -111,9 +114,28 @@ func tick(dt: float) -> String:
 	var shown: float = float(GameState.flags.get(SHOWN, 0.0))
 	if shown >= CARD_S or not affordable():
 		return ""
-	GameState.flags[SHOWN] = shown + dt
+	if not offer:
+		GameState.flags[SHOWN] = shown + dt
 	offer = true
+	_stay = STAY_S
 	return "card"
+
+
+## The card of a moment ago stays, whatever it now lacks, until its time is up or the hall stands.
+func _stay_on(dt: float) -> bool:
+	if _stay <= 0.0:
+		return false
+	_stay -= dt
+	var shown: float = float(GameState.flags.get(SHOWN, 0.0))
+	if _stay <= 0.0 or shown >= CARD_S or Museum.built() or VerdanceEnding.step() not in ["", VerdanceEnding.STEPS[-1]]:
+		_stay = 0.0
+		return false
+	GameState.flags[SHOWN] = shown + dt
+	return true
+
+
+func home() -> bool:
+	return VerdanceEnding.in_yard(world)
 
 
 ## Nothing else is on screen, being said or about to be.

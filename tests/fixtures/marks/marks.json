@@ -1,0 +1,2 @@
+{"_doc": "For tests/test_clean_marks.gd and --mark=example --mark-dir=res://tests/fixtures/marks. Not in the game.",
+ "marks": [{"id": "example", "pct": 0.1, "site": 0, "juno": "Someone left a light on for us.", "call": "There is a light at the home base."}]}
