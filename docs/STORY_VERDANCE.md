@@ -232,8 +232,8 @@ age, so the gaps show. Nothing asks for them and nothing waits on them. WREN say
 after a first viewing (wren_lines.json `vision_*`). He knows what came after the Settlers; for the
 older ones he is seeing it for the first time too.
 
-The other planets have three each, about the very place their set stands in (`data/planets/<id>/visions.json`,
-scenes in `story/visions/`). docs/STORY_ARC.md lists what they say.
+The other planets have theirs too, each about the very place its set stands in
+(`data/planets/<id>/visions.json`, scenes in `story/visions/`). docs/STORY_ARC.md lists what they say.
 
 ## Ties to the whole-game arc (v7arc)
 

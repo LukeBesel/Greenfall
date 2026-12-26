@@ -288,10 +288,10 @@ static func plan(frame: Node3D, f: SphereField, cells: PackedInt32Array, slot: D
 		if is_inf(yaw) or in_the_way(solid, frame, at, yaw):
 			continue
 		var out: Dictionary = {"hex": c, "pos": at, "yaw": yaw}
-		if not f.is_clean(c):
+		if not f.is_clean(c) and TreasurePlaces.dry(f, frame.to_global(at)):
 			return out
 		if spare.is_empty():
-			spare = out  # clean land only when no dirty spot will do (an old save)
+			spare = out  # clean land (an old save) or the slope of a beach only when nothing better is there
 	return spare
 
 

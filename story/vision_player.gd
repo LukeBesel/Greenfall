@@ -438,6 +438,8 @@ func _start_beds() -> void:
 			continue  # the recording is the background; what is timed to the picture still plays
 		var p: AudioStreamPlayer = _bed(kind, i)
 		if p:
+			if picture_t > 0.0:
+				p.seek(picture_t)  # made too late for the start: it joins the picture where that is now
 			_beds.append(p)
 
 

@@ -310,6 +310,35 @@ func _check_base(finds: Here, buried: bool) -> void:
 	assert_eq(n.visible, not buried, "%s shows when its hex is clean" % id)
 
 
+## The old TVs (data/planets/tidewell/visions.json) get their places on the same ground: a base without one would
+## keep its vision out of the game for good. The eggs are not laid here, so a second place must be free as well.
+func test_every_old_tv_has_a_dry_place_one_can_walk_to() -> void:
+	var f: SphereField = globe.field
+	var reach: TargetReach = TargetReach.for_field(f)
+	for slot: Dictionary in VisionTvs.slots(PID):
+		var hub: int = int(slot["site"])
+		var id: String = str(slot["vision"])
+		var finds: Here = _lay(hub)
+		var taken: Array[Vector3] = []
+		for e: Dictionary in finds.placed:
+			taken.append((e["node"] as Node3D).position)
+		for k: int in 2:
+			var spot: Dictionary = VisionTvs.plan(finds, f, finds.frame_cells, slot, taken, f.seed_value + 7703 + hub * 97)
+			assert_false(spot.is_empty(), "%s: base %d has place %d for it" % [id, hub, k + 1])
+			if spot.is_empty():
+				break
+			var here: Vector3 = spot["pos"]
+			var at: Vector3 = finds.to_global(here)
+			gut.p("%s, place %d: hex %d, %.0f m from the pad's middle" % [id, k + 1, int(spot["hex"]), Vector2(here.x, here.z).length()])
+			assert_true(TreasurePlaces.dry(f, at), "%s stands on dry, level ground" % id)
+			assert_eq(int(f.hex_hub[int(spot["hex"])]), 0, "%s is not on the base's ground" % id)
+			assert_false(bool(between.call("blocks", at.normalized())), "%s is not inside a shack or on a track" % id)
+			assert_eq(reach.reach(at), "", "%s can be reached" % id)
+			assert_true(_way_home(reach, finds, Vector2(here.x, here.z)), "%s: a walk leads there from the base" % id)
+			taken.append(here)
+		finds.free()
+
+
 ## How much of the base's land within `m` metres is no higher than this hex.
 func _lower_share(finds: Here, hex: int, m: float) -> float:
 	var f: SphereField = globe.field

@@ -2,7 +2,7 @@ Requested by Lucas
 
 # Tidewell: two more visions on its old TVs
 
-**Needs a review.** Job B7. Nothing of this has been seen or heard yet, see UNTESTED.
+**Reviewed by a second helper.** Job B7, merged into `team/update-one`. Not READY: the tests of the review's own repairs have no result yet, and nobody has written down how the two look or sound, see UNTESTED.
 
 ## What is new
 
@@ -18,17 +18,26 @@ Tidewell has five visions now, as Verdance has. In the Codex they are listed by 
 - `tests/test_tidewell_visions.gd` is new. `tests/test_visions.gd`, one line: all visions together are now "at least 17", because four branches add to that number.
 - `docs/STORY_ARC.md`: two rows. `tools/words/new/playtest-visions-tidewell.json`: the new texts in six languages.
 
+## What the review changed
+
+- `story/vision_player.gd`: sounds that are ready only after the picture has begun join it where it is. Before, they began at their start, so the bell was heard later than it swings.
+- `story/vision_tvs.gd`: a TV takes dry, level ground first and the slope of a beach only when nothing better is there (up to a quarter of a metre lower, and wet). This holds for new places on all planets; places in a save stay.
+- `tests/test_tidewell_visions.gd`: the late sounds. `tests/test_tidewell_treasures.gd` builds the real Tidewell already, so it now also asks whether each of the five TVs has a dry place one can walk to.
+- `docs/STORY_VERDANCE.md` no longer says that the other planets have three visions each.
+
 ## How it was tested
 
-Asked for, no result yet: `test_tidewell_visions`, `test_visions`, `test_vision_sets`, `test_vision_rewatch`, `test_vision_takeover`.
+Before the review's repairs, on f58f42088: 47 tests, 0 failed (`test_tidewell_visions` 7, `test_visions` 17, `test_vision_sets` 5, `test_vision_rewatch` 10, `test_vision_takeover` 8). One of `test_visions` had only this laptop's known texture warnings.
+
+With the repairs, asked for, no result yet: `test_tidewell_visions`, `test_tidewell_treasures`, `test_visions`, `test_vision_rewatch`, `test_tidewell_chess` (it flies to every base: its log shows `[visions] hub 3` and `hub 5`).
 
 `test_tidewell_visions` plays both to the end, leaves both early, counts them in the Codex, takes them through a save, and measures that no light changes faster than three times a second.
 
 ## UNTESTED
 
-- How both look: they were written without a picture. Tests without a window do not compile shaders, so the shaders too were only read.
+- How both look: they were written without a picture, and the review saw none. Tests without a window do not compile shaders, so the shaders too were only read.
 - How they sound.
-- The two TVs in the real game: that bases 3 and 5 have a dry place for a set.
+- The two TVs in the real game: no run so far shows that bases 3 and 5 have a dry place for a set. The new test asks for it.
 - The other languages on the screen.
 
 To look at them:

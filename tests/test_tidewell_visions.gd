@@ -136,6 +136,28 @@ func test_both_can_be_left_early() -> void:
 		assert_false(get_viewport().disable_3d, "%s gives the game back" % id)
 
 
+## Sounds that are ready only after the picture has begun join it where it is: the bell is heard when it swings.
+func test_a_late_sound_keeps_time_with_the_picture() -> void:
+	for id: String in NEW:
+		var p: VisionPlayer = VisionPlayer.open(_place(), id)
+		assert_not_null(p, id)
+		if p == null:
+			continue
+		assert_true(await _wait(func() -> bool: return p.phase == VisionPlayer.Phase.PLAY and not p._beds.is_empty(), 90.0), "%s: picture and sound are there" % id)
+		for bed: AudioStreamPlayer in p._beds:
+			bed.free()
+		p._beds.clear()
+		p.picture_t = 6.0
+		p._start_beds()
+		assert_eq(p._beds.size(), StorySfx.vision_beds(id).size(), id)
+		for i: int in p._beds.size():
+			if not bool(StorySfx.vision_beds(id)[i][2]):  # the background has no time to keep
+				assert_between(p._beds[i].get_playback_position(), 5.9, 8.0, "%s: %s" % [id, StorySfx.vision_beds(id)[i][0]])
+		p.close()
+		assert_true(await _wait(func() -> bool: return not VisionPlayer.playing(), 5.0), "%s is over" % id)
+		await get_tree().process_frame
+
+
 # --- The Codex -------------------------------------------------------------------------------------
 
 func test_the_codex_counts_them_once() -> void:
