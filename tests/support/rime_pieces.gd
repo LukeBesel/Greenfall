@@ -84,7 +84,8 @@ static func _reach(root: Node3D) -> AABB:
 
 
 ## The boxes that stop Lumi. The pieces of the tales carry them as meta "solid", those of the jobs have bodies.
-## Walls for the camera alone (YardArt.view_wall) have no body and stop nobody.
+## Walls for the camera alone (YardArt.view_wall) have no body and stop nobody. A real solid can be such a wall
+## too (rime_outskirts.gd, tales/hall.gd put its shape into the same group): it has a body and counts here.
 static func _solids(root: Node3D) -> Array[AABB]:
 	var out: Array[AABB] = []
 	for e: Array in root.get_meta("solid", []):
@@ -98,7 +99,8 @@ static func _solids(root: Node3D) -> Array[AABB]:
 static func _shape_boxes(root: Node3D, for_camera: bool) -> Array[AABB]:
 	var out: Array[AABB] = []
 	for n: Node in root.find_children("*", "CollisionShape3D", true, false):
-		if n.is_in_group(&"view_wall") != for_camera:
+		var camera_only: bool = n.is_in_group(&"view_wall") and not (n.get_parent() is CollisionObject3D)
+		if camera_only != for_camera:
 			continue
 		var shape: Shape3D = (n as CollisionShape3D).shape
 		var size := Vector3.ZERO

@@ -1,6 +1,6 @@
 Requested by Lucas
 
-NOT READY: one test was repaired after its first run, and the new run is asked for but has no result yet. It also needs a review.
+NOT READY: one test was repaired after its first run, and the new run is asked for but has no result yet. Reviewed by a second helper (see "What the review changed").
 
 ## What is new
 
@@ -29,9 +29,15 @@ After that run the limits of triangles and of depth were drawn closer to what wa
 
 The newest `team/update-one` is merged in. All three files are asked for again on this state: no result yet.
 
+## What the review changed
+
+- The walls for the camera are told apart by having no body, not by their group alone: `rime_outskirts.gd` and `tales/hall.gd` put real solids into that group, and those must still count. A small test holds this.
+- The test of the heat pipe let one trestle carry a whole leg of it. Now each level run needs a trestle of its own, or a run with one at both its ends.
+- Four limits were still guesses. Measured against new limit: lowest point of a base -2.17 m (-3), highest 20.2 m (28), a sledge frozen in -0.51 m (-0.7), the rims of the ice holes -0.12 m (-0.25).
+
 ## UNTESTED
 
-- UNTESTED: the repaired test, the new test of the heat pipe and the closer limits, until the new run is in. So "passes twice in a row" is still open.
+- UNTESTED: the repaired test, the new test of the heat pipe and the closer limits, and all the review changed, until the new run is in. So "passes twice in a row" is still open.
 - UNTESTED: how the pieces look. The tests read numbers, they draw nothing.
 - UNTESTED: where the members of a crowd stand (prints in the snow, lamps along the cable): without a window the engine does not keep their places.
 

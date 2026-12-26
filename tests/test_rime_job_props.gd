@@ -108,7 +108,7 @@ func test_the_magnet_fishing() -> void:
 	_piece("rims of three holes", func() -> Node3D:
 		var root := Node3D.new()
 		Fishing.rims(root, holes, 0.0, ice, [lump, lump])
-		return root, -0.4)
+		return root, -0.25)
 	_piece("water in a hole", func() -> Node3D:
 		var mi := MeshInstance3D.new()
 		mi.mesh = Fishing.water()
@@ -193,7 +193,7 @@ func test_the_ice_sledges() -> void:
 		_piece("bay lamp %s" % on, Sledges.bay_lamp.bind(on), HELD, SMALL)
 	for k: int in 4:
 		_piece("ice sledge %d" % (k + 1), Sledges.sledge.bind(k + 1, base, false, k == 3), -0.1, BIG)
-		_piece("ice sledge %d, frozen in" % (k + 1), Sledges.sledge.bind(k + 1, base, true, k == 3), -1.2, BIG)
+		_piece("ice sledge %d, frozen in" % (k + 1), Sledges.sledge.bind(k + 1, base, true, k == 3), -0.7, BIG)
 		var way: PackedVector2Array = Lead.path(k, Lead.ROADS[k])
 		assert_gt(way.size(), 10, "the way of sledge %d" % (k + 1))
 		_piece("track %d" % (k + 1), Sledges.ribbon.bind([way], func(p: Vector2) -> Vector3: return Vector3(p.x, 0, p.y), 1.2, k % 2 == 0), 0.0, SMALL)
