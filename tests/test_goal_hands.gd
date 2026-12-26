@@ -107,6 +107,21 @@ func test_the_old_automatic_targets_no_longer_pay_by_themselves() -> void:
 		assert_false(_goals.is_done(photo), "Photo Mode still gets a turn")
 
 
+func test_an_unplayed_radio_does_not_delay_the_early_cleaning_payments() -> void:
+	_land("anvil")
+	GameState.stats["junk_scooped"] = 50
+	GameState.stats["cubes_made"] = 10
+	GameState.stats["perfect_cubes"] = 1
+	GameState.stats["cubes_cashed"] = 10
+	GameState.stats["cubes_earned_total"] = BigNum.from_float(40000.0).serialize()
+	GameState.stats["hexes_cleaned"] = 5
+	_goals.absorb()
+	_goals.absorb()
+	var paid: Array = GameState.flags.get("goals_done", [])
+	assert_has(paid, "anvil_g_hex5")
+	assert_false(paid.has("anvil_g_cool"))
+
+
 func test_player_actions_earn_each_card_once() -> void:
 	_land("anvil")
 	GameState.world["hub_level"] = 5
