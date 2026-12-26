@@ -2700,7 +2700,7 @@ msgid "NO %d"
 msgstr ""
 
 #: planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255 ui/list_detail.gd:650
-#: ui/objective_card.gd:874
+#: ui/objective_card.gd:883
 msgid "DONE"
 msgstr ""
 
@@ -6642,8 +6642,8 @@ msgid "Trash bin"
 msgstr ""
 
 #: planet/sites/far_yard.gd:171 ui/bench_bots.gd:537 ui/bench_bots.gd:539
-#: ui/objective_card.gd:552 ui/objective_card.gd:557 ui/objective_card.gd:572
-#: ui/objective_card.gd:589 data/workbench.json:tiers[0].name
+#: ui/objective_card.gd:561 ui/objective_card.gd:566 ui/objective_card.gd:581
+#: ui/objective_card.gd:598 data/workbench.json:tiers[0].name
 msgid "Workbench"
 msgstr ""
 
@@ -7089,7 +7089,7 @@ msgstr ""
 msgid "Your chest is empty. Pick up some trash first."
 msgstr ""
 
-#: player/patch.gd:1522 ui/objective_card.gd:874
+#: player/patch.gd:1522 ui/objective_card.gd:883
 msgid "PERFECT BALE  %s"
 msgstr ""
 
@@ -8051,7 +8051,7 @@ msgstr ""
 msgid "Found %s paint! Try it at the Locker by the workbench."
 msgstr ""
 
-#: scenes/slice_orbit.gd:610 ui/objective_card.gd:879
+#: scenes/slice_orbit.gd:610 ui/objective_card.gd:888
 msgid "Milestone: %d hexes clean!"
 msgstr ""
 
@@ -8132,6 +8132,14 @@ msgstr ""
 #: steam/demo_end_screen.gd:126 ui/fabricator_panel.gd:143 ui/globe_view.gd:1130
 #: ui/upgrade_card.gd:263
 msgid "%d min"
+msgstr ""
+
+#: story/asides.gd:65
+msgid "Optional: %s at %s"
+msgstr ""
+
+#: story/asides.gd:66
+msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr ""
 
 #: story/bloom_finale.gd:18
@@ -8818,7 +8826,7 @@ msgstr ""
 msgid "Research is running. Help clear the next hex."
 msgstr ""
 
-#: story/objectives.gd:905 ui/objective_card.gd:674 ui/objective_card.gd:890
+#: story/objectives.gd:905 ui/objective_card.gd:683 ui/objective_card.gd:899
 msgid "Reward: %s"
 msgstr ""
 
@@ -8854,14 +8862,14 @@ msgstr ""
 msgid "Perfect! {cube} to bale. Burn the rest for +%d cubes."
 msgstr ""
 
-#: story/objectives.gd:1090 ui/bench_kit.gd:196 ui/objective_card.gd:679
-#: ui/objective_card.gd:1170 ui/upgrade_card.gd:222
+#: story/objectives.gd:1090 ui/bench_kit.gd:196 ui/objective_card.gd:688
+#: ui/objective_card.gd:1183 ui/upgrade_card.gd:222
 msgid "need %s"
 msgstr ""
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
 #: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
-#: systems/glim/glim_guide.gd:277 ui/objective_card.gd:565
+#: systems/glim/glim_guide.gd:277 ui/objective_card.gd:574
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr ""
 
@@ -8878,14 +8886,14 @@ msgstr ""
 msgid "Carry bales to the scale while your crew cleans."
 msgstr ""
 
-#: story/objectives.gd:1144 story/objectives.gd:1210 ui/objective_card.gd:466
+#: story/objectives.gd:1144 story/objectives.gd:1210 ui/objective_card.gd:475
 msgid "Clean new hexes for Parts. Burn bales for cubes."
 msgstr ""
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
 #: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:261
-#: ui/objective_card.gd:467
+#: ui/objective_card.gd:476
 msgid "Clean new hexes for Parts."
 msgstr ""
 
@@ -8987,7 +8995,7 @@ msgstr ""
 msgid "Repair outpost"
 msgstr ""
 
-#: story/objectives.gd:1889 ui/objective_card.gd:571 ui/telescope_panel.gd:46
+#: story/objectives.gd:1889 ui/objective_card.gd:580 ui/telescope_panel.gd:46
 #: ui/yard_builds_panel.gd:126
 msgid "Build %s"
 msgstr ""
@@ -9088,8 +9096,8 @@ msgstr ""
 msgid "Your chest is full. Head home: the bin is under the tall smoke."
 msgstr ""
 
-#: story/objectives.gd:4582 ui/list_detail.gd:1203 ui/objective_card.gd:563
-#: ui/objective_card.gd:967
+#: story/objectives.gd:4582 ui/list_detail.gd:1203 ui/objective_card.gd:572
+#: ui/objective_card.gd:977
 msgid "Scoop electronics and metal to find Parts."
 msgstr ""
 
@@ -11403,8 +11411,8 @@ msgstr ""
 #: systems/late/late_works.gd:364 ui/bench_bots.gd:412 ui/bench_bots.gd:457
 #: ui/bench_lists.gd:79 ui/bench_lists.gd:259 ui/bench_lists.gd:287
 #: ui/bench_lists.gd:308 ui/bench_lists.gd:326 ui/bench_lists.gd:400
-#: ui/bench_lists.gd:474 ui/list_detail.gd:1123 ui/objective_card.gd:573
-#: ui/objective_card.gd:603 ui/objective_card.gd:609
+#: ui/bench_lists.gd:474 ui/list_detail.gd:1123 ui/objective_card.gd:582
+#: ui/objective_card.gd:612 ui/objective_card.gd:618
 msgid "Cost"
 msgstr ""
 
@@ -11590,7 +11598,7 @@ msgstr ""
 msgid "Each load here helps pay for the Baler."
 msgstr ""
 
-#: tools/walk_opening.gd:583 ui/objective_card.gd:554
+#: tools/walk_opening.gd:583 ui/objective_card.gd:563
 msgid "Optional bench upgrades"
 msgstr ""
 
@@ -11971,8 +11979,8 @@ msgid "Models"
 msgstr ""
 
 #: ui/bench_bots.gd:13 ui/bench_bots.gd:537 ui/glim_panel.gd:39
-#: ui/glim_panel.gd:41 ui/juno_hub.gd:21 ui/objective_card.gd:557
-#: ui/objective_card.gd:572 ui/upgrades_screen.gd:13
+#: ui/glim_panel.gd:41 ui/juno_hub.gd:21 ui/objective_card.gd:566
+#: ui/objective_card.gd:581 ui/upgrades_screen.gd:13
 msgid "Upgrades"
 msgstr ""
 
@@ -12210,7 +12218,7 @@ msgstr ""
 msgid "Upgrade the rocket"
 msgstr ""
 
-#: ui/bench_lists.gd:333 ui/objective_card.gd:531
+#: ui/bench_lists.gd:333 ui/objective_card.gd:540
 msgid "Launch pad"
 msgstr ""
 
@@ -12230,7 +12238,7 @@ msgstr ""
 msgid "Enough for this, %s and your reserve."
 msgstr ""
 
-#: ui/bench_lists.gd:424 ui/objective_card.gd:671
+#: ui/bench_lists.gd:424 ui/objective_card.gd:680
 msgid "Reward"
 msgstr ""
 
@@ -14477,39 +14485,39 @@ msgstr ""
 msgid "Next tool"
 msgstr ""
 
-#: ui/objective_card.gd:284
+#: ui/objective_card.gd:293
 msgid "Optional 9/10 · Carry one bale to the scale. Haul Bugs don’t count."
 msgstr ""
 
-#: ui/objective_card.gd:485
+#: ui/objective_card.gd:494
 msgid "Next · Wend Bridge (%d / %d west bank hexes)"
 msgstr ""
 
-#: ui/objective_card.gd:487
+#: ui/objective_card.gd:496
 msgid "Next · Wend Bridge repair (%s)"
 msgstr ""
 
-#: ui/objective_card.gd:556 data/goals.json:goals[baler_1].text
+#: ui/objective_card.gd:565 data/goals.json:goals[baler_1].text
 msgid "Buy the Baler"
 msgstr ""
 
-#: ui/objective_card.gd:571 data/hub.json:levels[1].name
+#: ui/objective_card.gd:580 data/hub.json:levels[1].name
 msgid "Workshop"
 msgstr ""
 
-#: ui/objective_card.gd:620
+#: ui/objective_card.gd:629
 msgid "Clean near %s"
 msgstr ""
 
-#: ui/objective_card.gd:624
+#: ui/objective_card.gd:633
 msgid "Finish the marked hex near %s."
 msgstr ""
 
-#: ui/objective_card.gd:624
+#: ui/objective_card.gd:633
 msgid "Finish the marked hex."
 msgstr ""
 
-#: ui/objective_card.gd:879
+#: ui/objective_card.gd:888
 msgid "First hex clean!"
 msgstr ""
 
