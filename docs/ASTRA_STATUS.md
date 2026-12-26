@@ -80,5 +80,8 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G83 · parts-log | `team/astra-parts-log` | claimed | — | None, starting at `31e8c85eb` | No cost when the switch is off. docs/TOOLS.md has a line. A test that adds up: in minus out is the change of the wallet | None |
 | G84 · money-lumps | `team/astra-money-lumps` | claimed | — | None, starting at `31e8c85eb` | A report like parts_flow.md: sources, rates, three small changes to try | None |
 | G85 · long-stretches | `team/astra-long-stretches` | claimed | — | None, starting at `31e8c85eb` | A table: planet, from, to, minutes (docs/PACING.md), the offer. No new content | None |
+| G79 · quiet-rime-tidewell | `team/astra-quiet-rime-tidewell` | claimed | — | None, starting at `31e8c85eb` | As quiet-anvil. After it, or together with it, never both on one file | None |
+| G86 · locked-tools-say | `team/astra-locked-tools-say` | claimed | — | None, starting at `31e8c85eb` | A list of places; missing words added in six languages | None |
+| G87 · dots-explained | `team/astra-dots-explained` | claimed | — | None, starting at `31e8c85eb` | The words match robots/bot_sign.gd exactly. It must not come as one more message during the first half hour | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
