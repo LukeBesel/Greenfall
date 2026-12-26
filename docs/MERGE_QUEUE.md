@@ -337,6 +337,16 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-race-lines-in` 6f4b3c5a1 (PR 613) | a short remark from Juno or WREN before and after each race; nothing in the race waits for it |
 | `team/astra-letter-over-line` 58db9d0ff (PR 614) | a letter that is still owed waits until the last spoken page is read |
 | `team/astra-album-dpad` f2b1c4b7c (PR 615) | Album and Keepsakes can be reached whole with the d-pad; locked photos say how to get them |
+| `team/astra-event-end-reason` 6546dfc2a (PR 616) | an event that runs out of time says where it was and why it ended |
+| `team/astra-test-names` 2f6a14267 (PR 617) | twenty tests that could not fail now look at what the game does |
+| `team/astra-film-words` 771f60879 (PR 618) | report: reading time of every film line in seven languages |
+| `team/astra-parts-travel-g181` 9664bb20c (PR 619) | the star map says whether a planet has its own Parts, shares them or starts with none |
+| `team/astra-goal-tests-loose` 909d19afe (PR 620) | tests of late goals read the route itself, so a new goal does not break them |
+| `team/astra-weather-lines` 2cf4e8881 (PR 621) | one remark by Lumi or Juno for each kind of weather |
+| `team/astra-help-calls` c76de6c77 (PR 622) | a robot that waits says why and what helps, also in the crew list |
+| `team/astra-scale-receipt` 07c1eaebb (PR 623) | report and test: one bale from the press to the purse on five planets; the price in a list is now rounded up like everywhere else (repair by Claude) |
+| `team/astra-weather-turn` a54b5ca8c (PR 624) | weather remarks come once per save, in a quiet moment, while that weather is in the sky |
+| `team/astra-glued-words` 6fa336795 (PR 625) | whole sentences for counts of worlds, seeds and picks, and for the soup jars on Rime |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

@@ -664,7 +664,7 @@ func _style_row(b: Button, it: Dictionary) -> void:
 					shown += 1
 					var ic := CurrencyIcon.new(cid, 17.0)
 					tl.add_child(ic)
-					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(Currencies.price_units(v))), fg))
+					tl.add_child(_tag_label(Settings.fmt(BigNum.from_float(Currencies.display_price(v))), fg))
 				if shown == 0 and not price.has("_"):
 					tl.add_child(_tag_label(tr("FREE"), fg))
 		tag.add_theme_stylebox_override("panel", Inst.box(bg, Color(0, 0, 0, 0), 0, 4))
