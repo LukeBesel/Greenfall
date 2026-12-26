@@ -58,6 +58,7 @@ static func run_dev(so: SliceOrbit) -> void:
 		print("%s needs a rendered run and a folder" % TAG)
 		return
 	DirAccess.make_dir_recursive_absolute(_dir)
+	RenderingServer.render_loop_enabled = false  # drawn only for its bursts: far quicker without a graphics card
 	_every = maxi(1, int(DevHooks.get_f("fx-burst-every", 3.0)))
 	WalkHome._bind(so)
 	await WalkHome.tree.create_timer(6.0).timeout
@@ -110,11 +111,13 @@ static func _mood() -> void:
 
 ## Saves `n` frames (every `_every`th rendered frame) as <name>_NN.png.
 static func _grab(name: String, n: int) -> void:
+	RenderingServer.render_loop_enabled = true
 	for i: int in n:
 		for k: int in _every:
 			await RenderingServer.frame_post_draw
 		var img: Image = WalkHome.tree.root.get_texture().get_image()
 		img.save_png("%s/%s_%02d.png" % [_dir, name, i])
+	RenderingServer.render_loop_enabled = false
 
 
 ## The junk hex nearest Lumi that still has liftable pieces; -1 if none.
@@ -202,7 +205,7 @@ static func _bale() -> void:
 	WalkHome._send("cube", true)
 	await WalkHome._frames(3)
 	WalkHome._send("cube", false)
-	await _grab("bale", 30)
+	await _grab("bale", int(DevHooks.get_f("fx-burst-frames", 30.0)))
 
 
 static func _sell() -> void:
