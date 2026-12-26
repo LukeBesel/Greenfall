@@ -16232,6 +16232,62 @@ msgstr ""
 msgid "Gardening gloves! Now I only need a garden. And hands."
 msgstr ""
 
+#: data/banter.json:moments[card_bed].beats[0].lumi
+msgid "A card. 'What I want to see first: my own bed.'"
+msgstr ""
+
+#: data/banter.json:moments[card_bed].beats[1].juno
+msgid "After three hundred years in bed?"
+msgstr ""
+
+#: data/banter.json:moments[card_bed].beats[2].lumi
+msgid "They hadn't slept yet when they wrote it."
+msgstr ""
+
+#: data/banter.json:moments[card_lake].beats[0].lumi
+msgid "A card. 'See first: the lake, with fish in it.'"
+msgstr ""
+
+#: data/banter.json:moments[card_lake].beats[1].juno
+msgid "There's a tyre in the lake."
+msgstr ""
+
+#: data/banter.json:moments[card_lake].beats[2].lumi
+msgid "Then the tyre goes first."
+msgstr ""
+
+#: data/banter.json:moments[card_helper].beats[0].lumi
+msgid "A card in crayon. 'See first: my robot, Helper.'"
+msgstr ""
+
+#: data/banter.json:moments[card_helper].beats[1].juno
+msgid "Do we know a Helper?"
+msgstr ""
+
+#: data/banter.json:moments[card_helper].beats[2].lumi
+msgid "Not yet. I'll keep the card."
+msgstr ""
+
+#: data/banter.json:moments[card_wheel].beats[0].juno
+msgid "A card: 'See first: the Big Wheel, with the lamps on.'"
+msgstr ""
+
+#: data/banter.json:moments[card_wheel].beats[1].lumi
+msgid "How many cards say that?"
+msgstr ""
+
+#: data/banter.json:moments[card_wheel].beats[2].juno
+msgid "This is the eleventh."
+msgstr ""
+
+#: data/banter.json:moments[card_late].beats[0].juno
+msgid "A card: 'See first: nothing before ten o'clock.'"
+msgstr ""
+
+#: data/banter.json:moments[card_late].beats[1].lumi
+msgid "I like this one."
+msgstr ""
+
 #: data/banter.json:moments[spoon].beats[0].lumi
 msgid "I found a nice spoon."
 msgstr ""
@@ -16869,6 +16925,30 @@ msgid "Let's try for orbit over Gantry Works. I'll guide you up, Lumi."
 msgstr ""
 
 #: data/chapters.json:verdance[by_air].done
+msgid "Four bases are awake, and the rocket has a star chart."
+msgstr ""
+
+#: data/chapters.json:verdance[big_wheel].title data/planets.json:verdance.hubs[fairground].landmark.name
+msgid "Big Wheel"
+msgstr ""
+
+#: data/chapters.json:verdance[big_wheel].line
+msgid "The Settlers told me what to show them first. The Big Wheel won."
+msgstr ""
+
+#: data/chapters.json:verdance[big_wheel].done
+msgid "The Big Wheel turns again, and its lamps are on."
+msgstr ""
+
+#: data/chapters.json:verdance[tall_stack].title data/planets.json:verdance.hubs[stack_works].landmark.name
+msgid "Tall Stack"
+msgstr ""
+
+#: data/chapters.json:verdance[tall_stack].line
+msgid "One child wrote: 'The tall chimney. Then I know we are home.'"
+msgstr ""
+
+#: data/chapters.json:verdance[tall_stack].done
 msgid "All six bases are awake again."
 msgstr ""
 
@@ -17893,7 +17973,7 @@ msgid "Where: Over the green ground at Stack Works, by day."
 msgstr ""
 
 #: data/codex.json:animals.crane.desc
-msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
+msgid "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to."
 msgstr ""
 
 #: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
@@ -19297,7 +19377,7 @@ msgid "At Stack Works: a painted banner on two poles. The spelling took them a w
 msgstr ""
 
 #: data/eggs.json:eggs[welcome_home].lore
-msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
+msgid "A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better."
 msgstr ""
 
 #: data/eggs.json:eggs[welcome_home].toast
@@ -19407,7 +19487,7 @@ msgstr ""
 msgid ""
 "Dear robot,\n"
 "\n"
-"Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+"Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot.\n"
 "\n"
 "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
 "\n"
@@ -22895,10 +22975,6 @@ msgstr ""
 msgid "Fairground"
 msgstr ""
 
-#: data/planets.json:verdance.hubs[fairground].landmark.name
-msgid "Big Wheel"
-msgstr ""
-
 #: data/planets.json:verdance.hubs[fairground].desc
 msgid "The Big Wheel's fuel cell can power the rocket."
 msgstr ""
@@ -22917,10 +22993,6 @@ msgstr ""
 
 #: data/planets.json:verdance.hubs[stack_works].name
 msgid "Stack Works"
-msgstr ""
-
-#: data/planets.json:verdance.hubs[stack_works].landmark.name
-msgid "Tall Stack"
 msgstr ""
 
 #: data/planets.json:verdance.hubs[stack_works].desc
@@ -22948,7 +23020,7 @@ msgid "Last Bus"
 msgstr ""
 
 #: data/planets.json:verdance.hubs[bus_depot].desc
-msgid "Relight the last bus. Its route still leads home."
+msgid "The last bus never left. Switch its lights back on."
 msgstr ""
 
 #: data/planets.json:verdance.hubs[crane_court].name
@@ -28702,7 +28774,7 @@ msgid "Where Lumi's pod fell and the first cleanup crew got to work."
 msgstr ""
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "There's your first garden, Lumi. I can see it from the window now."
+msgid "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off."
 msgstr ""
 
 #: data/story_arc.json:planets.verdance.leave
@@ -29530,7 +29602,7 @@ msgid "Wake the Tall Stack to fit the thrusters and fill the tanks."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
-msgid "The more ground is clean, the more the crews can keep clean without you."
+msgid "Six bases are awake. Now their crews can show what they can do."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -29543,6 +29615,10 @@ msgstr ""
 
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
+msgstr ""
+
+#: data/story_reasons.json:goal_reasons
+msgid "With more power, the second base can run a bigger crew."
 msgstr ""
 
 #: data/story_reasons.json:goal_reasons
@@ -30982,7 +31058,7 @@ msgid "Clear now. As if you were still up here in the dome."
 msgstr ""
 
 #: data/wren_lines.json:robot_built
-msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+msgid "A new cleaner, built today. I had stopped hoping to see that."
 msgstr ""
 
 #: data/wren_lines.json:robot_built
@@ -31106,7 +31182,7 @@ msgid "Class 4B. They thought the robots would be done by now. We are late. We a
 msgstr ""
 
 #: data/wren_lines.json:egg_time_capsule
-msgid "They wanted gardens on every roof. Let's give them that."
+msgid "They wanted gardens on every roof. We have started with the ground."
 msgstr ""
 
 #: data/wren_lines.json:egg_arcade
@@ -31218,7 +31294,7 @@ msgid "The sky was empty until that morning. Think of that."
 msgstr ""
 
 #: data/wren_lines.json:vision_town
-msgid "That street is still there. You have driven down it."
+msgid "That street is still there. You have been down it."
 msgstr ""
 
 #: data/wren_lines.json:vision_town
@@ -31274,11 +31350,11 @@ msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them
 msgstr ""
 
 #: data/wren_lines.json:egg_bench_bots
-msgid "When the Greenfall comes, I will try to wake them."
+msgid "You left them a flower, {name}. It was the best part of a long lunch."
 msgstr ""
 
 #: data/wren_lines.json:egg_microwave
-msgid "Three beeps."
+msgid "Three beeps. It has been trying to tell somebody for a long time."
 msgstr ""
 
 #: data/wren_lines.json:egg_microwave
@@ -31326,11 +31402,11 @@ msgid "If that tower ever falls, I will be sorry."
 msgstr ""
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock."
+msgid "One sock is a start."
 msgstr ""
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock. The Settlers never found the other one either."
+msgid "The Settlers never found the other one either. They did look."
 msgstr ""
 
 #: data/wren_lines.json:egg_odd_sock
@@ -31362,7 +31438,7 @@ msgid "The next one says 'green, everywhere'. This once, I think it is right."
 msgstr ""
 
 #: data/wren_lines.json:egg_potato
-msgid "A very large potato."
+msgid "I did not know they could grow that big."
 msgstr ""
 
 #: data/wren_lines.json:egg_potato
@@ -31386,7 +31462,7 @@ msgid "They said 'nice work'. To us. We are not alone, {name}."
 msgstr ""
 
 #: data/wren_lines.json:egg_builders_notes
-msgid "Notes. From the builders."
+msgid "Somebody wrote down how all of this was made."
 msgstr ""
 
 #: data/wren_lines.json:egg_builders_notes
@@ -31398,7 +31474,7 @@ msgid "'The snail stays.' That is the best line in the notes."
 msgstr ""
 
 #: data/wren_lines.json:egg_scarecrow
-msgid "A guard in the field."
+msgid "An old robot in a hat, still on duty."
 msgstr ""
 
 #: data/wren_lines.json:egg_scarecrow
@@ -31410,7 +31486,7 @@ msgid "No crows, and it still kept its hat on for work."
 msgstr ""
 
 #: data/wren_lines.json:egg_fishing_net
-msgid "A good catch."
+msgid "That net held on for a very long time. Now it can rest."
 msgstr ""
 
 #: data/wren_lines.json:egg_fishing_net
@@ -31870,7 +31946,7 @@ msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
 msgstr ""
 
 #: data/wren_lines.json:egg_mailbox
-msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
+msgid "The tomato that counts as a flower. I hope somebody watered it."
 msgstr ""
 
 #: data/wren_lines.json:egg_bonsai
@@ -31970,7 +32046,7 @@ msgid "The miners took what they wanted here and left the rest. The rest is ours
 msgstr ""
 
 #: data/wren_lines.json:home_half
-msgid "...signal... old one..."
+msgid "There is an old message here, Lumi. Faint, but still there."
 msgstr ""
 
 #: data/wren_lines.json:home_half
@@ -31990,7 +32066,7 @@ msgid "The whole planet, Lumi. I went over the map for one grey hex and found no
 msgstr ""
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+msgid "Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."
 msgstr ""
 
 #: data/wren_lines.json:home_rocket
@@ -39850,7 +39926,7 @@ msgid "Let warm water into the frozen pool"
 msgstr ""
 
 #: data/parcels/rime_moss.json:turn_why
-msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
+msgid "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong."
 msgstr ""
 
 #: data/parcels/rime_moss.json:turn_prompt

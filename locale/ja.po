@@ -16648,6 +16648,62 @@ msgstr "ぼくらがさかさまなのかも。箱は自信満々だし。"
 msgid "Gardening gloves! Now I only need a garden. And hands."
 msgstr "園芸用の手ぶくろだ！あとは庭があればいい。それと、手。"
 
+#: data/banter.json:moments[card_bed].beats[0].lumi
+msgid "A card. 'What I want to see first: my own bed.'"
+msgstr "カードだ。「最初に見たいもの：自分のベッド」"
+
+#: data/banter.json:moments[card_bed].beats[1].juno
+msgid "After three hundred years in bed?"
+msgstr "300年もベッドにいたのに？"
+
+#: data/banter.json:moments[card_bed].beats[2].lumi
+msgid "They hadn't slept yet when they wrote it."
+msgstr "書いたときは、まだ寝てなかったからね。"
+
+#: data/banter.json:moments[card_lake].beats[0].lumi
+msgid "A card. 'See first: the lake, with fish in it.'"
+msgstr "カードだ。「最初に見たいもの：魚のいる湖」"
+
+#: data/banter.json:moments[card_lake].beats[1].juno
+msgid "There's a tyre in the lake."
+msgstr "湖にはタイヤがあるよ。"
+
+#: data/banter.json:moments[card_lake].beats[2].lumi
+msgid "Then the tyre goes first."
+msgstr "じゃあ、まずタイヤだ。"
+
+#: data/banter.json:moments[card_helper].beats[0].lumi
+msgid "A card in crayon. 'See first: my robot, Helper.'"
+msgstr "クレヨンのカード。「最初に見たいもの：わたしのロボット、ヘルパー」"
+
+#: data/banter.json:moments[card_helper].beats[1].juno
+msgid "Do we know a Helper?"
+msgstr "ヘルパーって、知ってる？"
+
+#: data/banter.json:moments[card_helper].beats[2].lumi
+msgid "Not yet. I'll keep the card."
+msgstr "まだ。カードはとっておくよ。"
+
+#: data/banter.json:moments[card_wheel].beats[0].juno
+msgid "A card: 'See first: the Big Wheel, with the lamps on.'"
+msgstr "カードだよ。「最初に見たいもの：明かりのついた観覧車」だって。"
+
+#: data/banter.json:moments[card_wheel].beats[1].lumi
+msgid "How many cards say that?"
+msgstr "そう書いたカード、何枚目？"
+
+#: data/banter.json:moments[card_wheel].beats[2].juno
+msgid "This is the eleventh."
+msgstr "これで11枚目。"
+
+#: data/banter.json:moments[card_late].beats[0].juno
+msgid "A card: 'See first: nothing before ten o'clock.'"
+msgstr "カードだよ。「最初に見たいもの：10時までは、なし」だって。"
+
+#: data/banter.json:moments[card_late].beats[1].lumi
+msgid "I like this one."
+msgstr "この人、好きだな。"
+
 #: data/banter.json:moments[spoon].beats[0].lumi
 msgid "I found a nice spoon."
 msgstr "いいスプーンを見つけた。"
@@ -17285,6 +17341,30 @@ msgid "Let's try for orbit over Gantry Works. I'll guide you up, Lumi."
 msgstr "ガントリー工場の上空から軌道に乗ってみよう。Lumi、わたしが案内するよ。"
 
 #: data/chapters.json:verdance[by_air].done
+msgid "Four bases are awake, and the rocket has a star chart."
+msgstr "4つの基地が目を覚まし、ロケットには星図がある。"
+
+#: data/chapters.json:verdance[big_wheel].title data/planets.json:verdance.hubs[fairground].landmark.name
+msgid "Big Wheel"
+msgstr "観覧車"
+
+#: data/chapters.json:verdance[big_wheel].line
+msgid "The Settlers told me what to show them first. The Big Wheel won."
+msgstr "入植者たちに、最初に何を見たいか聞いてある。1位は観覧車だ。"
+
+#: data/chapters.json:verdance[big_wheel].done
+msgid "The Big Wheel turns again, and its lamps are on."
+msgstr "観覧車がまた回りはじめ、明かりもともった。"
+
+#: data/chapters.json:verdance[tall_stack].title data/planets.json:verdance.hubs[stack_works].landmark.name
+msgid "Tall Stack"
+msgstr "高い煙突"
+
+#: data/chapters.json:verdance[tall_stack].line
+msgid "One child wrote: 'The tall chimney. Then I know we are home.'"
+msgstr "子どもが1人、こう書いていた。「高い煙突。見えたら、おうちだってわかるから」"
+
+#: data/chapters.json:verdance[tall_stack].done
 msgid "All six bases are awake again."
 msgstr "6つの基地がすべて目を覚ました。"
 
@@ -18309,8 +18389,8 @@ msgid "Where: Over the green ground at Stack Works, by day."
 msgstr "場所：昼間の煙突工場、緑の地面の上空。"
 
 #: data/codex.json:animals.crane.desc
-msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
-msgstr "白いツルがゆっくりと羽ばたきながら、古い着陸場の上空高くに輪をえがく。箱舟の種子庫が卵を運んできた。この群れが、はじめて空を飛ぶツルたちだ。"
+msgid "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to."
+msgstr "白いツルがゆっくりと羽ばたきながら、古い着陸場の上空高くに輪をえがく。ずっとどこで待っていたのか、誰も知らない。最初に帰ってきたのが、この場所だ。"
 
 #: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
 msgid "Glasswing"
@@ -19745,8 +19825,8 @@ msgid "At Stack Works: a painted banner on two poles. The spelling took them a w
 msgstr "煙突工場：2本の柱に張った手描きの横断幕。つづりには少し手こずったらしい。"
 
 #: data/eggs.json:eggs[welcome_home].lore
-msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
-msgstr "古い着陸場のそばの、手描きの横断幕。箱舟が降りてくるときにきれいに見えるよう、地上クルーのロボットが毎年春に塗り直した。つづりも上達した。"
+msgid "A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better."
+msgstr "古い着陸場のそばの、手描きの横断幕。地上クルーのロボットが、電池が切れるまで毎年春に塗り直した。つづりも上達した。"
 
 #: data/eggs.json:eggs[welcome_home].toast
 msgid "WELCOME HOME, CRADLE. Someone has crossed out the earlier spellings very neatly."
@@ -19866,7 +19946,7 @@ msgstr "おそうじするロボットさんへ"
 msgid ""
 "Dear robot,\n"
 "\n"
-"Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+"Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot.\n"
 "\n"
 "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
 "\n"
@@ -19877,14 +19957,14 @@ msgid ""
 msgstr ""
 "ロボットさんへ\n"
 "\n"
-"ママが、書類の手続きが終わったらおそうじロボットがもどってくるって言ってた。書類の手続きってよくわからないけど、すごく時間がかかりそう。\n"
+"ママが、おそうじロボットはねむってるだけで、電気がたりるようになったらもどってくるって言ってた。どのくらいあればたりるのかわからないけど、たくさんいりそう。\n"
 "\n"
 "ここに来たら、青いドアの通りがうちだよ。プランターはわたしの。トマトが植えてあるの（花じゃないけど、いいことになってる）。\n"
 "\n"
 "お水をあげてね。それと、ネコはすくいとらないでね。オレンジ色で、ゴミじゃないよ。ゴミの上に座ってても。\n"
 "\n"
 "おそうじしてくれてありがとう\n"
-"ピップ（7さい）"
+"Pip（7さい）"
 
 #: data/eggs.json:eggs[bonsai].name
 msgid "The Patient Tree"
@@ -23457,10 +23537,6 @@ msgstr "街の中心だ。信号マストはVerdanceでいちばん高い。"
 msgid "Fairground"
 msgstr "遊園地"
 
-#: data/planets.json:verdance.hubs[fairground].landmark.name
-msgid "Big Wheel"
-msgstr "観覧車"
-
 #: data/planets.json:verdance.hubs[fairground].desc
 msgid "The Big Wheel's fuel cell can power the rocket."
 msgstr "観覧車の燃料電池ならロケットの電源に使える。"
@@ -23480,10 +23556,6 @@ msgstr "昔の遊園地だ。燃料電池ひとつで観覧車を回していた
 #: data/planets.json:verdance.hubs[stack_works].name
 msgid "Stack Works"
 msgstr "煙突工場"
-
-#: data/planets.json:verdance.hubs[stack_works].landmark.name
-msgid "Tall Stack"
-msgstr "高い煙突"
 
 #: data/planets.json:verdance.hubs[stack_works].desc
 msgid "The Tall Stack's workshop has thrusters and full tanks."
@@ -23510,8 +23582,8 @@ msgid "Last Bus"
 msgstr "最終バス"
 
 #: data/planets.json:verdance.hubs[bus_depot].desc
-msgid "Relight the last bus. Its route still leads home."
-msgstr "最終バスに明かりを。路線は今も家へ続いている。"
+msgid "The last bus never left. Switch its lights back on."
+msgstr "最終バスは、出発しないままだ。もう一度明かりをつけよう。"
 
 #: data/planets.json:verdance.hubs[crane_court].name
 msgid "Crane Court"
@@ -29442,8 +29514,8 @@ msgid "Where Lumi's pod fell and the first cleanup crew got to work."
 msgstr "Lumiのポッドが落ちて、最初の清掃クルーが働き始めた場所。"
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "There's your first garden, Lumi. I can see it from the window now."
-msgstr "Lumi、きみが初めて作った庭だ。今は窓から見えるよ。"
+msgid "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off."
+msgstr "Lumi、きみが初めて作った庭だ。「また草が見たい」とだけ書いた入植者がいてね。印をつけておいたよ。"
 
 #: data/story_arc.json:planets.verdance.leave
 msgid "The children can wake when four more worlds have a garden like this. Ochre next, Lumi?"
@@ -30270,8 +30342,8 @@ msgid "Wake the Tall Stack to fit the thrusters and fill the tanks."
 msgstr "高い煙突を起こしてスラスターを取り付け、燃料を満タンにしよう。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The more ground is clean, the more the crews can keep clean without you."
-msgstr "きれいな土地が増えるほど、クルーだけで守れる場所も増える。"
+msgid "Six bases are awake. Now their crews can show what they can do."
+msgstr "6つの基地が目を覚ました。今度はロボットたちの腕の見せどころだ。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "Green is spreading between the towns. Soon the patches will meet."
@@ -30284,6 +30356,10 @@ msgstr "もうすぐ、ここはクルーに任せてOchreへ飛べるよ。"
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
 msgstr "強い第二の基地があれば、Verdanceのそちら側もきれいに保てる。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "With more power, the second base can run a bigger crew."
+msgstr "電気が増えれば、第二の基地でもっと多くのロボットを動かせる。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "Clear marked hexes with your crews. Fly on whenever you like."
@@ -31753,8 +31829,8 @@ msgid "Clear now. As if you were still up here in the dome."
 msgstr "はっきり聞こえる。きみがまだ、この上のドームにいるみたい。"
 
 #: data/wren_lines.json:robot_built
-msgid "One of the old cleaners, working again. I had stopped hoping to see that."
-msgstr "昔のそうじロボットが、また働いている。もう見られないと思っていた。"
+msgid "A new cleaner, built today. I had stopped hoping to see that."
+msgstr "今日できたばかりの、新しいそうじロボット。もう見られないと思っていた。"
 
 #: data/wren_lines.json:robot_built
 msgid "A robot at work down there. I am going to watch it for a while."
@@ -31877,8 +31953,8 @@ msgid "Class 4B. They thought the robots would be done by now. We are late. We a
 msgstr "4年B組。いまごろはロボットがぜんぶ終わらせていると思っていたんだね。遅くなった。でも、いま向かっている。"
 
 #: data/wren_lines.json:egg_time_capsule
-msgid "They wanted gardens on every roof. Let's give them that."
-msgstr "どの屋根にも庭がほしかったんだね。かなえてあげよう。"
+msgid "They wanted gardens on every roof. We have started with the ground."
+msgstr "どの屋根にも庭がほしかったんだね。まずは地面から始めたよ。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. I know this one."
@@ -31989,7 +32065,7 @@ msgid "The sky was empty until that morning. Think of that."
 msgstr "あの朝まで、空には何もいなかった。考えてみて。"
 
 #: data/wren_lines.json:vision_town
-msgid "That street is still there. You have driven down it."
+msgid "That street is still there. You have been down it."
 msgstr "あの通りはまだある。きみも通ったことがある。"
 
 #: data/wren_lines.json:vision_town
@@ -32045,12 +32121,12 @@ msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them
 msgstr "昔の清掃ロボットが二台、お昼の途中で止まったまま。誰も「立って」と言わなかったんだ。"
 
 #: data/wren_lines.json:egg_bench_bots
-msgid "When the Greenfall comes, I will try to wake them."
-msgstr "Greenfallのときが来たら、起こしてみる。"
+msgid "You left them a flower, {name}. It was the best part of a long lunch."
+msgstr "花を置いてきたんだね、{name}。長い昼休みの、いちばんいいところだ。"
 
 #: data/wren_lines.json:egg_microwave
-msgid "Three beeps."
-msgstr "3回、鳴った。"
+msgid "Three beeps. It has been trying to tell somebody for a long time."
+msgstr "3回、鳴った。ずっと前から、誰かに知らせようとしていたんだ。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "Popcorn. Somebody put the bag in and never got round to pressing start."
@@ -32097,12 +32173,12 @@ msgid "If that tower ever falls, I will be sorry."
 msgstr "あの塔がいつか倒れたら、さびしく思う。"
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock."
-msgstr "靴下が片方。"
+msgid "One sock is a start."
+msgstr "靴下が片方。まずはそこからだ。"
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock. The Settlers never found the other one either."
-msgstr "靴下が片方。もう片方は、入植者たちも見つけられなかった。"
+msgid "The Settlers never found the other one either. They did look."
+msgstr "もう片方は、入植者たちも見つけられなかった。ちゃんと探したんだけどね。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "Keep it. I will look for the other one from here."
@@ -32133,8 +32209,8 @@ msgid "The next one says 'green, everywhere'. This once, I think it is right."
 msgstr "次の予報は「どこもかしこも緑」。今回だけは、当たると思う。"
 
 #: data/wren_lines.json:egg_potato
-msgid "A very large potato."
-msgstr "とても大きなジャガイモ。"
+msgid "I did not know they could grow that big."
+msgstr "こんなに大きく育つとは知らなかった。"
 
 #: data/wren_lines.json:egg_potato
 msgid "Best in Show. I would have voted for it too."
@@ -32157,8 +32233,8 @@ msgid "They said 'nice work'. To us. We are not alone, {name}."
 msgstr "「いい仕事だ」と言ってくれた。わたしたちに。ひとりじゃないんだ、{name}。"
 
 #: data/wren_lines.json:egg_builders_notes
-msgid "Notes. From the builders."
-msgstr "メモ。作った人たちが残したもの。"
+msgid "Somebody wrote down how all of this was made."
+msgstr "これがみんなどうやって作られたのか、誰かが書き残していた。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "'Do not fix the rust.' I agree with the builders."
@@ -32169,8 +32245,8 @@ msgid "'The snail stays.' That is the best line in the notes."
 msgstr "「カタツムリは残す」。このメモで、いちばんいい一行だ。"
 
 #: data/wren_lines.json:egg_scarecrow
-msgid "A guard in the field."
-msgstr "畑の見張り。"
+msgid "An old robot in a hat, still on duty."
+msgstr "帽子をかぶった古いロボット。まだ見張りを続けている。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A scarecrow robot, still at its post. Its arms must be very tired."
@@ -32181,8 +32257,8 @@ msgid "No crows, and it still kept its hat on for work."
 msgstr "カラスは来ない。それでも、仕事中はちゃんと帽子をかぶっていた。"
 
 #: data/wren_lines.json:egg_fishing_net
-msgid "A good catch."
-msgstr "大漁だね。"
+msgid "That net held on for a very long time. Now it can rest."
+msgstr "あの網は、ずいぶん長いあいだ放さずにいた。もう休んでいい。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "The fishers hung that net to dry. Every knot in it still holds."
@@ -32641,8 +32717,8 @@ msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
 msgstr "「ネコはすくいとらないでね」。すばらしいアドバイス。今でも有効。"
 
 #: data/wren_lines.json:egg_mailbox
-msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
-msgstr "青いドア、プランター、花ってことになってるトマト。探しにいこう。"
+msgid "The tomato that counts as a flower. I hope somebody watered it."
+msgstr "花ってことになってるトマト。誰かが水をあげていたらいいな。"
 
 #: data/wren_lines.json:egg_bonsai
 msgid "...small... old... patient..."
@@ -32741,8 +32817,8 @@ msgid "The miners took what they wanted here and left the rest. The rest is ours
 msgstr "採掘者たちは、ほしいものだけ取って、残りを置いていった。残りは、わたしたちのものだ。"
 
 #: data/wren_lines.json:home_half
-msgid "...signal... old one..."
-msgstr "……信号……古いもの……"
+msgid "There is an old message here, Lumi. Faint, but still there."
+msgstr "ここに古いメッセージがある、Lumi。かすかだけど、まだ残っている。"
 
 #: data/wren_lines.json:home_half
 msgid "Picked up something old on the band. An old message. Want to read it?"
@@ -32761,8 +32837,8 @@ msgid "The whole planet, Lumi. I went over the map for one grey hex and found no
 msgstr "星のぜんぶだよ、Lumi。灰色のヘックスを探してマップをすみずみまで見た。ひとつもなかった。"
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
-msgstr "また1つ世界が生き返った。Cradle号向けに記録しておいた。「惑星再生。ロボットは耐えがたいほど得意げ」。合ってる？"
+msgid "Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."
+msgstr "また1つ世界が生き返った。記録にこう書いた。「{name}が惑星を再生した」。そのページは2回読んだよ。"
 
 #: data/wren_lines.json:home_rocket
 msgid "...big... very big..."
@@ -40633,8 +40709,8 @@ msgid "Let warm water into the frozen pool"
 msgstr "凍った池に温かい水を引こう"
 
 #: data/parcels/rime_moss.json:turn_why
-msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
-msgstr "パイプの向きがばらばらだ。Eを押すたびに4分の1回転する。水がそれる場所はマーカーでわかる。"
+msgid "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong."
+msgstr "パイプの向きがばらばらだ。{interact}を押すたびに4分の1回転する。水がそれる場所は目印でわかる。"
 
 #: data/parcels/rime_moss.json:turn_prompt
 msgid "turn the pipe"
@@ -41021,6 +41097,89 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
+#~ msgstr "白いツルがゆっくりと羽ばたきながら、古い着陸場の上空高くに輪をえがく。箱舟の種子庫が卵を運んできた。この群れが、はじめて空を飛ぶツルたちだ。"
+
+#~ msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
+#~ msgstr "古い着陸場のそばの、手描きの横断幕。箱舟が降りてくるときにきれいに見えるよう、地上クルーのロボットが毎年春に塗り直した。つづりも上達した。"
+
+#~ msgid ""
+#~ "Dear robot,\n"
+#~ "\n"
+#~ "Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+#~ "\n"
+#~ "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
+#~ "\n"
+#~ "Please water it. Also don't scoop the cat. He is orange and he is not trash, even when he sits on trash.\n"
+#~ "\n"
+#~ "Thank you for cleaning up,\n"
+#~ "Pip (age 7)"
+#~ msgstr ""
+#~ "ロボットさんへ\n"
+#~ "\n"
+#~ "ママが、書類の手続きが終わったらおそうじロボットがもどってくるって言ってた。書類の手続きってよくわからないけど、すごく時間がかかりそう。\n"
+#~ "\n"
+#~ "ここに来たら、青いドアの通りがうちだよ。プランターはわたしの。トマトが植えてあるの（花じゃないけど、いいことになってる）。\n"
+#~ "\n"
+#~ "お水をあげてね。それと、ネコはすくいとらないでね。オレンジ色で、ゴミじゃないよ。ゴミの上に座ってても。\n"
+#~ "\n"
+#~ "おそうじしてくれてありがとう\n"
+#~ "ピップ（7さい）"
+
+#~ msgid "Relight the last bus. Its route still leads home."
+#~ msgstr "最終バスに明かりを。路線は今も家へ続いている。"
+
+#~ msgid "There's your first garden, Lumi. I can see it from the window now."
+#~ msgstr "Lumi、きみが初めて作った庭だ。今は窓から見えるよ。"
+
+#~ msgid "The more ground is clean, the more the crews can keep clean without you."
+#~ msgstr "きれいな土地が増えるほど、クルーだけで守れる場所も増える。"
+
+#~ msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+#~ msgstr "昔のそうじロボットが、また働いている。もう見られないと思っていた。"
+
+#~ msgid "They wanted gardens on every roof. Let's give them that."
+#~ msgstr "どの屋根にも庭がほしかったんだね。かなえてあげよう。"
+
+#~ msgid "That street is still there. You have driven down it."
+#~ msgstr "あの通りはまだある。きみも通ったことがある。"
+
+#~ msgid "When the Greenfall comes, I will try to wake them."
+#~ msgstr "Greenfallのときが来たら、起こしてみる。"
+
+#~ msgid "Three beeps."
+#~ msgstr "3回、鳴った。"
+
+#~ msgid "One sock."
+#~ msgstr "靴下が片方。"
+
+#~ msgid "One sock. The Settlers never found the other one either."
+#~ msgstr "靴下が片方。もう片方は、入植者たちも見つけられなかった。"
+
+#~ msgid "A very large potato."
+#~ msgstr "とても大きなジャガイモ。"
+
+#~ msgid "Notes. From the builders."
+#~ msgstr "メモ。作った人たちが残したもの。"
+
+#~ msgid "A guard in the field."
+#~ msgstr "畑の見張り。"
+
+#~ msgid "A good catch."
+#~ msgstr "大漁だね。"
+
+#~ msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
+#~ msgstr "青いドア、プランター、花ってことになってるトマト。探しにいこう。"
+
+#~ msgid "...signal... old one..."
+#~ msgstr "……信号……古いもの……"
+
+#~ msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+#~ msgstr "また1つ世界が生き返った。Cradle号向けに記録しておいた。「惑星再生。ロボットは耐えがたいほど得意げ」。合ってる？"
+
+#~ msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
+#~ msgstr "パイプの向きがばらばらだ。Eを押すたびに4分の1回転する。水がそれる場所はマーカーでわかる。"
 
 #~ msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
 #~ msgstr "すぐ近くだよ。印の付いたヘックスを片づけて、植えて、ストーブも見てあげよう。"

@@ -16682,6 +16682,62 @@ msgstr "Oder wir. Die Kiste klingt sehr überzeugt."
 msgid "Gardening gloves! Now I only need a garden. And hands."
 msgstr "Gartenhandschuhe! Jetzt fehlt nur noch ein Garten. Und Hände."
 
+#: data/banter.json:moments[card_bed].beats[0].lumi
+msgid "A card. 'What I want to see first: my own bed.'"
+msgstr "Eine Karte. „Zuerst will ich sehen: mein eigenes Bett.“"
+
+#: data/banter.json:moments[card_bed].beats[1].juno
+msgid "After three hundred years in bed?"
+msgstr "Nach dreihundert Jahren im Bett?"
+
+#: data/banter.json:moments[card_bed].beats[2].lumi
+msgid "They hadn't slept yet when they wrote it."
+msgstr "Als sie das schrieben, hatten sie noch nicht geschlafen."
+
+#: data/banter.json:moments[card_lake].beats[0].lumi
+msgid "A card. 'See first: the lake, with fish in it.'"
+msgstr "Eine Karte. „Zuerst sehen: den See, mit Fischen drin.“"
+
+#: data/banter.json:moments[card_lake].beats[1].juno
+msgid "There's a tyre in the lake."
+msgstr "Im See liegt ein Reifen."
+
+#: data/banter.json:moments[card_lake].beats[2].lumi
+msgid "Then the tyre goes first."
+msgstr "Dann kommt zuerst der Reifen raus."
+
+#: data/banter.json:moments[card_helper].beats[0].lumi
+msgid "A card in crayon. 'See first: my robot, Helper.'"
+msgstr "Eine Karte, mit Wachsmalstift geschrieben. „Zuerst sehen: meinen Roboter Helfer.“"
+
+#: data/banter.json:moments[card_helper].beats[1].juno
+msgid "Do we know a Helper?"
+msgstr "Kennen wir einen Helfer?"
+
+#: data/banter.json:moments[card_helper].beats[2].lumi
+msgid "Not yet. I'll keep the card."
+msgstr "Noch nicht. Die Karte behalte ich."
+
+#: data/banter.json:moments[card_wheel].beats[0].juno
+msgid "A card: 'See first: the Big Wheel, with the lamps on.'"
+msgstr "Eine Karte: „Zuerst sehen: das Riesenrad, mit Licht.“"
+
+#: data/banter.json:moments[card_wheel].beats[1].lumi
+msgid "How many cards say that?"
+msgstr "Auf wie vielen Karten steht das?"
+
+#: data/banter.json:moments[card_wheel].beats[2].juno
+msgid "This is the eleventh."
+msgstr "Das ist die elfte."
+
+#: data/banter.json:moments[card_late].beats[0].juno
+msgid "A card: 'See first: nothing before ten o'clock.'"
+msgstr "Eine Karte: „Zuerst sehen: nichts vor zehn Uhr.“"
+
+#: data/banter.json:moments[card_late].beats[1].lumi
+msgid "I like this one."
+msgstr "Die hier mag ich."
+
 #: data/banter.json:moments[spoon].beats[0].lumi
 msgid "I found a nice spoon."
 msgstr "Ich habe einen schönen Löffel gefunden."
@@ -17319,6 +17375,30 @@ msgid "Let's try for orbit over Gantry Works. I'll guide you up, Lumi."
 msgstr "Versuchen wir, über dem Kranwerk in die Umlaufbahn zu kommen. Ich lotse dich hinauf, Lumi."
 
 #: data/chapters.json:verdance[by_air].done
+msgid "Four bases are awake, and the rocket has a star chart."
+msgstr "Vier Basen sind wach, und die Rakete hat eine Sternenkarte."
+
+#: data/chapters.json:verdance[big_wheel].title data/planets.json:verdance.hubs[fairground].landmark.name
+msgid "Big Wheel"
+msgstr "Riesenrad"
+
+#: data/chapters.json:verdance[big_wheel].line
+msgid "The Settlers told me what to show them first. The Big Wheel won."
+msgstr "Die Siedler haben mir gesagt, was sie zuerst sehen wollen. Das Riesenrad hat gewonnen."
+
+#: data/chapters.json:verdance[big_wheel].done
+msgid "The Big Wheel turns again, and its lamps are on."
+msgstr "Das Riesenrad dreht sich wieder, und seine Lampen leuchten."
+
+#: data/chapters.json:verdance[tall_stack].title data/planets.json:verdance.hubs[stack_works].landmark.name
+msgid "Tall Stack"
+msgstr "Hoher Schlot"
+
+#: data/chapters.json:verdance[tall_stack].line
+msgid "One child wrote: 'The tall chimney. Then I know we are home.'"
+msgstr "Ein Kind schrieb: „Der hohe Schlot. Dann weiß ich, dass wir zu Hause sind.“"
+
+#: data/chapters.json:verdance[tall_stack].done
 msgid "All six bases are awake again."
 msgstr "Alle sechs Basen sind wieder wach."
 
@@ -18343,8 +18423,8 @@ msgid "Where: Over the green ground at Stack Works, by day."
 msgstr "Wo: über dem grünen Boden im Schlotwerk, tagsüber."
 
 #: data/codex.json:animals.crane.desc
-msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
-msgstr "Weiße Kraniche kreisen mit langsamen Flügelschlägen hoch über dem alten Landefeld. Ihre Eier lagen im Samentresor der Arche; dieser Schwarm ist der erste, der fliegt."
+msgid "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to."
+msgstr "Weiße Kraniche kreisen mit langsamen Flügelschlägen hoch über dem alten Landefeld. Niemand weiß, wo sie die ganze Zeit gewartet haben. Hierher sind sie zuerst zurückgekommen."
 
 #: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
 msgid "Glasswing"
@@ -19779,8 +19859,8 @@ msgid "At Stack Works: a painted banner on two poles. The spelling took them a w
 msgstr "Im Schlotwerk: ein gemaltes Banner an zwei Stangen. Die Rechtschreibung hat gedauert."
 
 #: data/eggs.json:eggs[welcome_home].lore
-msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
-msgstr "Ein handgemaltes Banner am alten Landefeld. Die Roboter des Bodenteams malten es jeden Frühling nach, damit es frisch aussieht, wenn die Arche landet. Ihre Rechtschreibung wurde besser."
+msgid "A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better."
+msgstr "Ein handgemaltes Banner am alten Landefeld. Die Roboter der Bodencrew malten es jeden Frühling neu, bis ihre Batterien leer waren. Die Rechtschreibung wurde besser."
 
 #: data/eggs.json:eggs[welcome_home].toast
 msgid "WELCOME HOME, CRADLE. Someone has crossed out the earlier spellings very neatly."
@@ -19900,7 +19980,7 @@ msgstr "An: Den Roboter, der aufräumt"
 msgid ""
 "Dear robot,\n"
 "\n"
-"Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+"Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot.\n"
 "\n"
 "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
 "\n"
@@ -19911,7 +19991,7 @@ msgid ""
 msgstr ""
 "Lieber Roboter,\n"
 "\n"
-"Mama sagt, die Putzroboter kommen zurück, wenn der Papierkram erledigt ist. Ich weiß nicht, was Papierkram ist, aber es klingt sehr langsam.\n"
+"Mama sagt, die Putzroboter schlafen nur, und sie kommen zurück, wenn es genug Strom gibt. Ich weiß nicht, wie viel genug ist, aber es klingt nach viel.\n"
 "\n"
 "Wenn du ankommst: Die Straße mit der blauen Tür ist unsere. Der Blumenkasten gehört mir. Da ist eine Tomate drin (das ist keine Blume, aber das ist erlaubt).\n"
 "\n"
@@ -23491,10 +23571,6 @@ msgstr "Das Stadtzentrum. Der Signalmast ist der höchste auf Verdance."
 msgid "Fairground"
 msgstr "Rummelplatz"
 
-#: data/planets.json:verdance.hubs[fairground].landmark.name
-msgid "Big Wheel"
-msgstr "Riesenrad"
-
 #: data/planets.json:verdance.hubs[fairground].desc
 msgid "The Big Wheel's fuel cell can power the rocket."
 msgstr "Die Brennstoffzelle des Riesenrads kann die Rakete antreiben."
@@ -23514,10 +23590,6 @@ msgstr "Der alte Rummelplatz. Eine Brennstoffzelle hielt das Riesenrad in Schwun
 #: data/planets.json:verdance.hubs[stack_works].name
 msgid "Stack Works"
 msgstr "Schlotwerk"
-
-#: data/planets.json:verdance.hubs[stack_works].landmark.name
-msgid "Tall Stack"
-msgstr "Hoher Schlot"
 
 #: data/planets.json:verdance.hubs[stack_works].desc
 msgid "The Tall Stack's workshop has thrusters and full tanks."
@@ -23544,8 +23616,8 @@ msgid "Last Bus"
 msgstr "Letzter Bus"
 
 #: data/planets.json:verdance.hubs[bus_depot].desc
-msgid "Relight the last bus. Its route still leads home."
-msgstr "Schalte das Licht im letzten Bus ein. Seine Linie führt noch nach Hause."
+msgid "The last bus never left. Switch its lights back on."
+msgstr "Der letzte Bus ist nie abgefahren. Schalte sein Licht wieder ein."
 
 #: data/planets.json:verdance.hubs[crane_court].name
 msgid "Crane Court"
@@ -29476,8 +29548,8 @@ msgid "Where Lumi's pod fell and the first cleanup crew got to work."
 msgstr "Hier fiel Lumis Kapsel vom Himmel und das erste Team fing an aufzuräumen."
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "There's your first garden, Lumi. I can see it from the window now."
-msgstr "Da ist dein erster Garten, Lumi. Jetzt kann ich ihn vom Fenster aus sehen."
+msgid "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off."
+msgstr "Da ist dein erster Garten, Lumi. Ein Siedler wollte nur wieder Gras sehen. Das habe ich abgehakt."
 
 #: data/story_arc.json:planets.verdance.leave
 msgid "The children can wake when four more worlds have a garden like this. Ochre next, Lumi?"
@@ -30304,8 +30376,8 @@ msgid "Wake the Tall Stack to fit the thrusters and fill the tanks."
 msgstr "Weck den Hohen Schlot, montiere die Triebwerke und füll die Tanks."
 
 #: data/story_reasons.json:goal_reasons
-msgid "The more ground is clean, the more the crews can keep clean without you."
-msgstr "Je mehr Boden sauber ist, desto mehr halten die Teams ohne dich sauber."
+msgid "Six bases are awake. Now their crews can show what they can do."
+msgstr "Sechs Basen sind wach. Jetzt können ihre Teams zeigen, was sie können."
 
 #: data/story_reasons.json:goal_reasons
 msgid "Green is spreading between the towns. Soon the patches will meet."
@@ -30318,6 +30390,10 @@ msgstr "Bald kommen deine Teams hier allein zurecht, während wir nach Ochre fli
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
 msgstr "Eine starke zweite Basis hält ihre Seite von Verdance sauber."
+
+#: data/story_reasons.json:goal_reasons
+msgid "With more power, the second base can run a bigger crew."
+msgstr "Mit mehr Strom kann die zweite Basis ein größeres Team betreiben."
 
 #: data/story_reasons.json:goal_reasons
 msgid "Clear marked hexes with your crews. Fly on whenever you like."
@@ -31787,8 +31863,8 @@ msgid "Clear now. As if you were still up here in the dome."
 msgstr "Jetzt klar. Als wärst du noch hier oben in der Kuppel."
 
 #: data/wren_lines.json:robot_built
-msgid "One of the old cleaners, working again. I had stopped hoping to see that."
-msgstr "Einer der alten Reinigungsroboter arbeitet wieder. Ich hatte aufgehört, darauf zu hoffen."
+msgid "A new cleaner, built today. I had stopped hoping to see that."
+msgstr "Ein neuer Reinigungsroboter, heute gebaut. Ich hatte aufgehört, darauf zu hoffen."
 
 #: data/wren_lines.json:robot_built
 msgid "A robot at work down there. I am going to watch it for a while."
@@ -31911,8 +31987,8 @@ msgid "Class 4B. They thought the robots would be done by now. We are late. We a
 msgstr "Klasse 4b. Sie dachten, die Roboter wären inzwischen fertig. Wir sind spät dran. Wir kommen."
 
 #: data/wren_lines.json:egg_time_capsule
-msgid "They wanted gardens on every roof. Let's give them that."
-msgstr "Sie wollten Gärten auf jedem Dach. Geben wir sie ihnen."
+msgid "They wanted gardens on every roof. We have started with the ground."
+msgstr "Sie wollten Gärten auf jedem Dach. Wir haben mit dem Boden angefangen."
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. I know this one."
@@ -32023,8 +32099,8 @@ msgid "The sky was empty until that morning. Think of that."
 msgstr "Bis zu diesem Morgen war der Himmel leer. Stell dir das vor."
 
 #: data/wren_lines.json:vision_town
-msgid "That street is still there. You have driven down it."
-msgstr "Diese Straße gibt es noch. Du bist sie entlanggefahren."
+msgid "That street is still there. You have been down it."
+msgstr "Diese Straße gibt es noch. Du bist dort gewesen."
 
 #: data/wren_lines.json:vision_town
 msgid "They were happy here. I want you to know that too."
@@ -32079,12 +32155,12 @@ msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them
 msgstr "Zwei der alten Reinigungsroboter, mitten in der Mittagspause stehen geblieben. Niemand hat ihnen gesagt, dass sie aufstehen sollen."
 
 #: data/wren_lines.json:egg_bench_bots
-msgid "When the Greenfall comes, I will try to wake them."
-msgstr "Wenn der Greenfall kommt, versuche ich, sie zu wecken."
+msgid "You left them a flower, {name}. It was the best part of a long lunch."
+msgstr "Du hast ihnen eine Blume dagelassen, {name}. Das Schönste an einer langen Mittagspause."
 
 #: data/wren_lines.json:egg_microwave
-msgid "Three beeps."
-msgstr "Dreimal gepiept."
+msgid "Three beeps. It has been trying to tell somebody for a long time."
+msgstr "Dreimal gepiept. Sie versucht schon lange, es jemandem zu sagen."
 
 #: data/wren_lines.json:egg_microwave
 msgid "Popcorn. Somebody put the bag in and never got round to pressing start."
@@ -32131,12 +32207,12 @@ msgid "If that tower ever falls, I will be sorry."
 msgstr "Wenn dieser Turm je umfällt, wird es mir leidtun."
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock."
-msgstr "Eine Socke."
+msgid "One sock is a start."
+msgstr "Eine Socke ist ein Anfang."
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock. The Settlers never found the other one either."
-msgstr "Eine Socke. Die andere haben auch die Siedler nie gefunden."
+msgid "The Settlers never found the other one either. They did look."
+msgstr "Die andere haben auch die Siedler nie gefunden. Gesucht haben sie."
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "Keep it. I will look for the other one from here."
@@ -32167,8 +32243,8 @@ msgid "The next one says 'green, everywhere'. This once, I think it is right."
 msgstr "Die nächste lautet: „grün, überall“. Dieses eine Mal hat er recht, glaube ich."
 
 #: data/wren_lines.json:egg_potato
-msgid "A very large potato."
-msgstr "Eine sehr große Kartoffel."
+msgid "I did not know they could grow that big."
+msgstr "Ich wusste nicht, dass Kartoffeln so groß werden."
 
 #: data/wren_lines.json:egg_potato
 msgid "Best in Show. I would have voted for it too."
@@ -32191,8 +32267,8 @@ msgid "They said 'nice work'. To us. We are not alone, {name}."
 msgstr "Sie haben „gute Arbeit“ gesagt. Zu uns. Wir sind nicht allein, {name}."
 
 #: data/wren_lines.json:egg_builders_notes
-msgid "Notes. From the builders."
-msgstr "Notizen. Von den Erbauern."
+msgid "Somebody wrote down how all of this was made."
+msgstr "Jemand hat aufgeschrieben, wie das alles entstanden ist."
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "'Do not fix the rust.' I agree with the builders."
@@ -32203,8 +32279,8 @@ msgid "'The snail stays.' That is the best line in the notes."
 msgstr "„Die Schnecke bleibt.“ Das ist der beste Satz in den Notizen."
 
 #: data/wren_lines.json:egg_scarecrow
-msgid "A guard in the field."
-msgstr "Ein Wächter auf dem Feld."
+msgid "An old robot in a hat, still on duty."
+msgstr "Ein alter Roboter mit Hut, noch immer im Dienst."
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A scarecrow robot, still at its post. Its arms must be very tired."
@@ -32215,8 +32291,8 @@ msgid "No crows, and it still kept its hat on for work."
 msgstr "Keine Krähen, und trotzdem trägt er bei der Arbeit seinen Hut."
 
 #: data/wren_lines.json:egg_fishing_net
-msgid "A good catch."
-msgstr "Ein guter Fang."
+msgid "That net held on for a very long time. Now it can rest."
+msgstr "Dieses Netz hat sehr lange festgehalten. Jetzt darf es sich ausruhen."
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "The fishers hung that net to dry. Every knot in it still holds."
@@ -32675,8 +32751,8 @@ msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
 msgstr "„Bitte schaufel den Kater nicht ein.“ Ausgezeichneter Rat. Gilt immer noch."
 
 #: data/wren_lines.json:egg_mailbox
-msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
-msgstr "Die blaue Tür, der Blumenkasten, die Tomate, die als Blume zählt. Lass sie uns finden."
+msgid "The tomato that counts as a flower. I hope somebody watered it."
+msgstr "Die Tomate, die als Blume zählt. Hoffentlich hat jemand sie gegossen."
 
 #: data/wren_lines.json:egg_bonsai
 msgid "...small... old... patient..."
@@ -32775,8 +32851,8 @@ msgid "The miners took what they wanted here and left the rest. The rest is ours
 msgstr "Die Bergleute nahmen sich hier, was sie wollten, und ließen den Rest liegen. Der Rest gehört uns."
 
 #: data/wren_lines.json:home_half
-msgid "...signal... old one..."
-msgstr "...Signal... ein altes..."
+msgid "There is an old message here, Lumi. Faint, but still there."
+msgstr "Hier ist eine alte Nachricht, Lumi. Schwach, aber noch da."
 
 #: data/wren_lines.json:home_half
 msgid "Picked up something old on the band. An old message. Want to read it?"
@@ -32795,8 +32871,8 @@ msgid "The whole planet, Lumi. I went over the map for one grey hex and found no
 msgstr "Der ganze Planet, Lumi. Ich habe die Karte nach einem grauen Hexfeld abgesucht und keins gefunden."
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
-msgstr "Noch eine Welt lebt. Ich habe es für die Cradle notiert: „Planet wiederhergestellt. Roboter unerträglich zufrieden mit sich.“ Stimmt’s?"
+msgid "Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."
+msgstr "Noch eine Welt lebt. Im Logbuch steht jetzt: „Planet wiederhergestellt von {name}.“ Die Seite habe ich zweimal gelesen."
 
 #: data/wren_lines.json:home_rocket
 msgid "...big... very big..."
@@ -40667,8 +40743,8 @@ msgid "Let warm water into the frozen pool"
 msgstr "Leite warmes Wasser ins gefrorene Becken"
 
 #: data/parcels/rime_moss.json:turn_why
-msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
-msgstr "Die Rohrstücke zeigen in die falsche Richtung. Jeder Druck auf E dreht eines um ein Viertel. Die Markierung zeigt, wo das Wasser falsch läuft."
+msgid "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong."
+msgstr "Die Rohrstücke zeigen in die falsche Richtung. Jeder Druck auf {interact} dreht eines um ein Viertel. Die Markierung zeigt, wo das Wasser falsch läuft."
 
 #: data/parcels/rime_moss.json:turn_prompt
 msgid "turn the pipe"
@@ -41055,6 +41131,89 @@ msgstr ""
 "Marit steht draußen. Sie sagt, das Shuttle wartet nicht, aber sie wartet. Also gehe ich.\n"
 "\n"
 "Inger"
+
+#~ msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
+#~ msgstr "Weiße Kraniche kreisen mit langsamen Flügelschlägen hoch über dem alten Landefeld. Ihre Eier lagen im Samentresor der Arche; dieser Schwarm ist der erste, der fliegt."
+
+#~ msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
+#~ msgstr "Ein handgemaltes Banner am alten Landefeld. Die Roboter des Bodenteams malten es jeden Frühling nach, damit es frisch aussieht, wenn die Arche landet. Ihre Rechtschreibung wurde besser."
+
+#~ msgid ""
+#~ "Dear robot,\n"
+#~ "\n"
+#~ "Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+#~ "\n"
+#~ "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
+#~ "\n"
+#~ "Please water it. Also don't scoop the cat. He is orange and he is not trash, even when he sits on trash.\n"
+#~ "\n"
+#~ "Thank you for cleaning up,\n"
+#~ "Pip (age 7)"
+#~ msgstr ""
+#~ "Lieber Roboter,\n"
+#~ "\n"
+#~ "Mama sagt, die Putzroboter kommen zurück, wenn der Papierkram erledigt ist. Ich weiß nicht, was Papierkram ist, aber es klingt sehr langsam.\n"
+#~ "\n"
+#~ "Wenn du ankommst: Die Straße mit der blauen Tür ist unsere. Der Blumenkasten gehört mir. Da ist eine Tomate drin (das ist keine Blume, aber das ist erlaubt).\n"
+#~ "\n"
+#~ "Bitte gieß sie. Und bitte schaufel den Kater nicht ein. Er ist orange und er ist kein Müll, auch wenn er auf Müll sitzt.\n"
+#~ "\n"
+#~ "Danke fürs Aufräumen,\n"
+#~ "Pip (7 Jahre)"
+
+#~ msgid "Relight the last bus. Its route still leads home."
+#~ msgstr "Schalte das Licht im letzten Bus ein. Seine Linie führt noch nach Hause."
+
+#~ msgid "There's your first garden, Lumi. I can see it from the window now."
+#~ msgstr "Da ist dein erster Garten, Lumi. Jetzt kann ich ihn vom Fenster aus sehen."
+
+#~ msgid "The more ground is clean, the more the crews can keep clean without you."
+#~ msgstr "Je mehr Boden sauber ist, desto mehr halten die Teams ohne dich sauber."
+
+#~ msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+#~ msgstr "Einer der alten Reinigungsroboter arbeitet wieder. Ich hatte aufgehört, darauf zu hoffen."
+
+#~ msgid "They wanted gardens on every roof. Let's give them that."
+#~ msgstr "Sie wollten Gärten auf jedem Dach. Geben wir sie ihnen."
+
+#~ msgid "That street is still there. You have driven down it."
+#~ msgstr "Diese Straße gibt es noch. Du bist sie entlanggefahren."
+
+#~ msgid "When the Greenfall comes, I will try to wake them."
+#~ msgstr "Wenn der Greenfall kommt, versuche ich, sie zu wecken."
+
+#~ msgid "Three beeps."
+#~ msgstr "Dreimal gepiept."
+
+#~ msgid "One sock."
+#~ msgstr "Eine Socke."
+
+#~ msgid "One sock. The Settlers never found the other one either."
+#~ msgstr "Eine Socke. Die andere haben auch die Siedler nie gefunden."
+
+#~ msgid "A very large potato."
+#~ msgstr "Eine sehr große Kartoffel."
+
+#~ msgid "Notes. From the builders."
+#~ msgstr "Notizen. Von den Erbauern."
+
+#~ msgid "A guard in the field."
+#~ msgstr "Ein Wächter auf dem Feld."
+
+#~ msgid "A good catch."
+#~ msgstr "Ein guter Fang."
+
+#~ msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
+#~ msgstr "Die blaue Tür, der Blumenkasten, die Tomate, die als Blume zählt. Lass sie uns finden."
+
+#~ msgid "...signal... old one..."
+#~ msgstr "...Signal... ein altes..."
+
+#~ msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+#~ msgstr "Noch eine Welt lebt. Ich habe es für die Cradle notiert: „Planet wiederhergestellt. Roboter unerträglich zufrieden mit sich.“ Stimmt’s?"
+
+#~ msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
+#~ msgstr "Die Rohrstücke zeigen in die falsche Richtung. Jeder Druck auf E dreht eines um ein Viertel. Die Markierung zeigt, wo das Wasser falsch läuft."
 
 #~ msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
 #~ msgstr "Sie liegt ganz in der Nähe. Mach die markierten Hexfelder sauber, pflanz Mangroven und kümmere dich um den Ofen."

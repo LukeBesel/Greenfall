@@ -16648,6 +16648,62 @@ msgstr "也可能倒的是我们。箱子说得很肯定。"
 msgid "Gardening gloves! Now I only need a garden. And hands."
 msgstr "园艺手套！现在就差一座花园了。还有手。"
 
+#: data/banter.json:moments[card_bed].beats[0].lumi
+msgid "A card. 'What I want to see first: my own bed.'"
+msgstr "一张卡片。“最想先看到的：我自己的床。”"
+
+#: data/banter.json:moments[card_bed].beats[1].juno
+msgid "After three hundred years in bed?"
+msgstr "在床上躺了三百年之后？"
+
+#: data/banter.json:moments[card_bed].beats[2].lumi
+msgid "They hadn't slept yet when they wrote it."
+msgstr "写的时候，他们还没睡呢。"
+
+#: data/banter.json:moments[card_lake].beats[0].lumi
+msgid "A card. 'See first: the lake, with fish in it.'"
+msgstr "一张卡片。“先看：有鱼的湖。”"
+
+#: data/banter.json:moments[card_lake].beats[1].juno
+msgid "There's a tyre in the lake."
+msgstr "湖里有个轮胎。"
+
+#: data/banter.json:moments[card_lake].beats[2].lumi
+msgid "Then the tyre goes first."
+msgstr "那先把轮胎弄走。"
+
+#: data/banter.json:moments[card_helper].beats[0].lumi
+msgid "A card in crayon. 'See first: my robot, Helper.'"
+msgstr "一张蜡笔写的卡片。“先看：我的机器人小帮手。”"
+
+#: data/banter.json:moments[card_helper].beats[1].juno
+msgid "Do we know a Helper?"
+msgstr "我们认识叫小帮手的吗？"
+
+#: data/banter.json:moments[card_helper].beats[2].lumi
+msgid "Not yet. I'll keep the card."
+msgstr "还没有。卡片我先留着。"
+
+#: data/banter.json:moments[card_wheel].beats[0].juno
+msgid "A card: 'See first: the Big Wheel, with the lamps on.'"
+msgstr "一张卡片：“先看：亮着灯的摩天轮。”"
+
+#: data/banter.json:moments[card_wheel].beats[1].lumi
+msgid "How many cards say that?"
+msgstr "有多少张卡片这么写？"
+
+#: data/banter.json:moments[card_wheel].beats[2].juno
+msgid "This is the eleventh."
+msgstr "这是第十一张。"
+
+#: data/banter.json:moments[card_late].beats[0].juno
+msgid "A card: 'See first: nothing before ten o'clock.'"
+msgstr "一张卡片：“先看：十点以前什么都别让我看。”"
+
+#: data/banter.json:moments[card_late].beats[1].lumi
+msgid "I like this one."
+msgstr "我喜欢这张。"
+
 #: data/banter.json:moments[spoon].beats[0].lumi
 msgid "I found a nice spoon."
 msgstr "我捡到一把好看的勺子。"
@@ -17285,6 +17341,30 @@ msgid "Let's try for orbit over Gantry Works. I'll guide you up, Lumi."
 msgstr "试着从龙门工厂上空进入轨道吧。Lumi，我来带路。"
 
 #: data/chapters.json:verdance[by_air].done
+msgid "Four bases are awake, and the rocket has a star chart."
+msgstr "四座基地都醒了，火箭也有了星图。"
+
+#: data/chapters.json:verdance[big_wheel].title data/planets.json:verdance.hubs[fairground].landmark.name
+msgid "Big Wheel"
+msgstr "摩天轮"
+
+#: data/chapters.json:verdance[big_wheel].line
+msgid "The Settlers told me what to show them first. The Big Wheel won."
+msgstr "定居者告诉过我，他们醒来最先想看什么。摩天轮得票最多。"
+
+#: data/chapters.json:verdance[big_wheel].done
+msgid "The Big Wheel turns again, and its lamps are on."
+msgstr "摩天轮又转起来了，灯也亮了。"
+
+#: data/chapters.json:verdance[tall_stack].title data/planets.json:verdance.hubs[stack_works].landmark.name
+msgid "Tall Stack"
+msgstr "高烟囱"
+
+#: data/chapters.json:verdance[tall_stack].line
+msgid "One child wrote: 'The tall chimney. Then I know we are home.'"
+msgstr "有个孩子写道：“高高的烟囱。看到它，我就知道到家了。”"
+
+#: data/chapters.json:verdance[tall_stack].done
 msgid "All six bases are awake again."
 msgstr "六座基地全都醒过来了。"
 
@@ -18309,8 +18389,8 @@ msgid "Where: Over the green ground at Stack Works, by day."
 msgstr "出没：白天，烟囱工厂绿地的上空。"
 
 #: data/codex.json:animals.crane.desc
-msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
-msgstr "白鹤缓缓扇动翅膀，在旧着陆场的高空盘旋。方舟的种子库带来了它们的蛋；这是第一群飞上天的鹤。"
+msgid "White cranes circle high over the old landing field on slow wingbeats. Nobody knows where they waited all this time. This is the first place they came back to."
+msgstr "白鹤缓缓扇动翅膀，在旧着陆场的高空盘旋。没人知道这些年它们在哪里等着。它们最先飞回来的，就是这里。"
 
 #: data/codex.json:animals.glasswing.name data/fauna.json:species[glasswing].name
 msgid "Glasswing"
@@ -19745,8 +19825,8 @@ msgid "At Stack Works: a painted banner on two poles. The spelling took them a w
 msgstr "在烟囱工厂：两根杆子撑着一条手绘横幅。那几个字他们写了好久才写对。"
 
 #: data/eggs.json:eggs[welcome_home].lore
-msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
-msgstr "旧着陆场旁的手绘横幅。地勤的机器人每年春天都重画一遍，好让方舟降落时看着是新的。错别字也越来越少了。"
+msgid "A hand-painted banner by the old landing field. The ground crew's robots painted it fresh every spring until their batteries ran out. The spelling got better."
+msgstr "旧着陆场旁的手绘横幅。地勤的机器人每年春天都重画一遍，直到电池耗尽。错别字也越来越少了。"
 
 #: data/eggs.json:eggs[welcome_home].toast
 msgid "WELCOME HOME, CRADLE. Someone has crossed out the earlier spellings very neatly."
@@ -19866,7 +19946,7 @@ msgstr "致：打扫卫生的机器人"
 msgid ""
 "Dear robot,\n"
 "\n"
-"Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+"Mum says the cleaning robots are only asleep, and they will come back when there is enough power. I don't know how much enough is but it sounds like a lot.\n"
 "\n"
 "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
 "\n"
@@ -19877,14 +19957,14 @@ msgid ""
 msgstr ""
 "亲爱的机器人：\n"
 "\n"
-"妈妈说，等手续办好了，清洁机器人就会回来。我不知道手续是什么，但听起来好慢啊。\n"
+"妈妈说，清洁机器人只是睡着了，等电够用了，它们就会回来。我不知道多少才够，但听起来要很多很多。\n"
 "\n"
 "你来的时候，有蓝色门的那条街就是我们家那条。那个花箱是我的。里面种着一棵番茄（它不是花，但是可以种）。\n"
 "\n"
 "请给它浇水。还有，请不要把猫铲走。他是橘色的，他不是垃圾，就算他坐在垃圾上也不是。\n"
 "\n"
 "谢谢你打扫卫生，\n"
-"皮普（7 岁）"
+"Pip（7 岁）"
 
 #: data/eggs.json:eggs[bonsai].name
 msgid "The Patient Tree"
@@ -23457,10 +23537,6 @@ msgstr "这里是市中心。信号桅杆是 Verdance 上最高的。"
 msgid "Fairground"
 msgstr "游乐场"
 
-#: data/planets.json:verdance.hubs[fairground].landmark.name
-msgid "Big Wheel"
-msgstr "摩天轮"
-
 #: data/planets.json:verdance.hubs[fairground].desc
 msgid "The Big Wheel's fuel cell can power the rocket."
 msgstr "摩天轮的燃料电池能给火箭供电。"
@@ -23480,10 +23556,6 @@ msgstr "以前的游乐场。一块燃料电池就让摩天轮一直转个不停
 #: data/planets.json:verdance.hubs[stack_works].name
 msgid "Stack Works"
 msgstr "烟囱工厂"
-
-#: data/planets.json:verdance.hubs[stack_works].landmark.name
-msgid "Tall Stack"
-msgstr "高烟囱"
 
 #: data/planets.json:verdance.hubs[stack_works].desc
 msgid "The Tall Stack's workshop has thrusters and full tanks."
@@ -23510,8 +23582,8 @@ msgid "Last Bus"
 msgstr "末班车"
 
 #: data/planets.json:verdance.hubs[bus_depot].desc
-msgid "Relight the last bus. Its route still leads home."
-msgstr "点亮末班车。这条线依然通往家。"
+msgid "The last bus never left. Switch its lights back on."
+msgstr "末班车一直没有开走。把它的灯重新点亮吧。"
 
 #: data/planets.json:verdance.hubs[crane_court].name
 msgid "Crane Court"
@@ -29442,8 +29514,8 @@ msgid "Where Lumi's pod fell and the first cleanup crew got to work."
 msgstr "Lumi 的逃生舱坠落在这里，第一支清理队伍也在这里开工。"
 
 #: data/story_arc.json:planets.verdance.arrive
-msgid "There's your first garden, Lumi. I can see it from the window now."
-msgstr "Lumi，那是你的第一座花园。现在我从窗边就能看到了。"
+msgid "There's your first garden, Lumi. One Settler only asked to see grass again. I have ticked it off."
+msgstr "Lumi，那是你的第一座花园。有位定居者只想再看看青草。我已经打上勾了。"
 
 #: data/story_arc.json:planets.verdance.leave
 msgid "The children can wake when four more worlds have a garden like this. Ochre next, Lumi?"
@@ -30270,8 +30342,8 @@ msgid "Wake the Tall Stack to fit the thrusters and fill the tanks."
 msgstr "唤醒高烟囱，安装推进器并加满燃料。"
 
 #: data/story_reasons.json:goal_reasons
-msgid "The more ground is clean, the more the crews can keep clean without you."
-msgstr "干净的地越多，你不在时队伍能守住的地方就越多。"
+msgid "Six bases are awake. Now their crews can show what they can do."
+msgstr "六座基地都醒了。现在轮到它们的队伍大显身手。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "Green is spreading between the towns. Soon the patches will meet."
@@ -30284,6 +30356,10 @@ msgstr "再过不久，这里就能交给队伍，我们飞往 Ochre。"
 #: data/story_reasons.json:goal_reasons
 msgid "A strong second base keeps its side of Verdance clean."
 msgstr "强大的第二座基地能让 Verdance 的那一边保持干净。"
+
+#: data/story_reasons.json:goal_reasons
+msgid "With more power, the second base can run a bigger crew."
+msgstr "电更多了，第二座基地就能养更大的队伍。"
 
 #: data/story_reasons.json:goal_reasons
 msgid "Clear marked hexes with your crews. Fly on whenever you like."
@@ -31753,8 +31829,8 @@ msgid "Clear now. As if you were still up here in the dome."
 msgstr "现在很清楚。就像你还在上面的穹顶里一样。"
 
 #: data/wren_lines.json:robot_built
-msgid "One of the old cleaners, working again. I had stopped hoping to see that."
-msgstr "一台旧的清洁机器人，又开始干活了。我本来已经不指望能看到了。"
+msgid "A new cleaner, built today. I had stopped hoping to see that."
+msgstr "一台今天刚造好的清洁机器人。我本来已经不指望能看到了。"
 
 #: data/wren_lines.json:robot_built
 msgid "A robot at work down there. I am going to watch it for a while."
@@ -31877,8 +31953,8 @@ msgid "Class 4B. They thought the robots would be done by now. We are late. We a
 msgstr "四年级 B 班。他们以为到这时候机器人早就干完了。我们来晚了。但我们在路上了。"
 
 #: data/wren_lines.json:egg_time_capsule
-msgid "They wanted gardens on every roof. Let's give them that."
-msgstr "他们想要每个屋顶上都有花园。我们给他们吧。"
+msgid "They wanted gardens on every roof. We have started with the ground."
+msgstr "他们想要每个屋顶上都有花园。我们先从地面开始了。"
 
 #: data/wren_lines.json:egg_arcade
 msgid "An old game machine. I know this one."
@@ -31989,8 +32065,8 @@ msgid "The sky was empty until that morning. Think of that."
 msgstr "在那个早晨之前，天空一直是空的。想想看。"
 
 #: data/wren_lines.json:vision_town
-msgid "That street is still there. You have driven down it."
-msgstr "那条街还在。你从那里开过。"
+msgid "That street is still there. You have been down it."
+msgstr "那条街还在。你去过那里。"
 
 #: data/wren_lines.json:vision_town
 msgid "They were happy here. I want you to know that too."
@@ -32045,12 +32121,12 @@ msgid "Two of the old cleaners, stopped in the middle of lunch. Nobody told them
 msgstr "两台旧清洁机器人，午饭吃到一半就停下了。没有人叫它们站起来。"
 
 #: data/wren_lines.json:egg_bench_bots
-msgid "When the Greenfall comes, I will try to wake them."
-msgstr "等 Greenfall 到来时，我会试着唤醒它们。"
+msgid "You left them a flower, {name}. It was the best part of a long lunch."
+msgstr "你给它们留了一朵花，{name}。这是漫长午休里最好的一刻。"
 
 #: data/wren_lines.json:egg_microwave
-msgid "Three beeps."
-msgstr "滴了三声。"
+msgid "Three beeps. It has been trying to tell somebody for a long time."
+msgstr "滴了三声。它早就想告诉别人了。"
 
 #: data/wren_lines.json:egg_microwave
 msgid "Popcorn. Somebody put the bag in and never got round to pressing start."
@@ -32097,12 +32173,12 @@ msgid "If that tower ever falls, I will be sorry."
 msgstr "那座塔要是倒了，我会难过的。"
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock."
-msgstr "一只袜子。"
+msgid "One sock is a start."
+msgstr "一只袜子，也算个开头。"
 
 #: data/wren_lines.json:egg_odd_sock
-msgid "One sock. The Settlers never found the other one either."
-msgstr "一只袜子。另一只，定居者也一直没找到。"
+msgid "The Settlers never found the other one either. They did look."
+msgstr "另一只，定居者也一直没找到。他们真的找过。"
 
 #: data/wren_lines.json:egg_odd_sock
 msgid "Keep it. I will look for the other one from here."
@@ -32133,8 +32209,8 @@ msgid "The next one says 'green, everywhere'. This once, I think it is right."
 msgstr "下一条说“到处都是绿色”。这一次，我想它说对了。"
 
 #: data/wren_lines.json:egg_potato
-msgid "A very large potato."
-msgstr "一颗很大的土豆。"
+msgid "I did not know they could grow that big."
+msgstr "我都不知道它能长这么大。"
 
 #: data/wren_lines.json:egg_potato
 msgid "Best in Show. I would have voted for it too."
@@ -32157,8 +32233,8 @@ msgid "They said 'nice work'. To us. We are not alone, {name}."
 msgstr "他们说“干得漂亮”。是对我们说的。我们不是孤单的，{name}。"
 
 #: data/wren_lines.json:egg_builders_notes
-msgid "Notes. From the builders."
-msgstr "笔记。建造者留下的。"
+msgid "Somebody wrote down how all of this was made."
+msgstr "有人把这一切是怎么造出来的都记了下来。"
 
 #: data/wren_lines.json:egg_builders_notes
 msgid "'Do not fix the rust.' I agree with the builders."
@@ -32169,8 +32245,8 @@ msgid "'The snail stays.' That is the best line in the notes."
 msgstr "“蜗牛留下。”这是笔记里最好的一句。"
 
 #: data/wren_lines.json:egg_scarecrow
-msgid "A guard in the field."
-msgstr "田里的一名守卫。"
+msgid "An old robot in a hat, still on duty."
+msgstr "一台戴帽子的旧机器人，还在站岗。"
 
 #: data/wren_lines.json:egg_scarecrow
 msgid "A scarecrow robot, still at its post. Its arms must be very tired."
@@ -32181,8 +32257,8 @@ msgid "No crows, and it still kept its hat on for work."
 msgstr "一只乌鸦也没有，可它上班还是戴着帽子。"
 
 #: data/wren_lines.json:egg_fishing_net
-msgid "A good catch."
-msgstr "收获不错。"
+msgid "That net held on for a very long time. Now it can rest."
+msgstr "那张网坚持了很久很久。现在它可以歇歇了。"
 
 #: data/wren_lines.json:egg_fishing_net
 msgid "The fishers hung that net to dry. Every knot in it still holds."
@@ -32641,8 +32717,8 @@ msgid "'Please don't scoop the cat.' Excellent advice. Still valid."
 msgstr "“请不要把猫铲走。”非常好的建议。至今有效。"
 
 #: data/wren_lines.json:egg_mailbox
-msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
-msgstr "蓝色的门，花箱，还有算作花的番茄。我们去找找吧。"
+msgid "The tomato that counts as a flower. I hope somebody watered it."
+msgstr "算作花的番茄。希望有人给它浇过水。"
 
 #: data/wren_lines.json:egg_bonsai
 msgid "...small... old... patient..."
@@ -32741,8 +32817,8 @@ msgid "The miners took what they wanted here and left the rest. The rest is ours
 msgstr "矿工们拿走了想要的，把剩下的丢在这里。剩下的归我们。"
 
 #: data/wren_lines.json:home_half
-msgid "...signal... old one..."
-msgstr "……信号……很旧的……"
+msgid "There is an old message here, Lumi. Faint, but still there."
+msgstr "这里有一条旧消息，Lumi。很微弱，但还在。"
 
 #: data/wren_lines.json:home_half
 msgid "Picked up something old on the band. An old message. Want to read it?"
@@ -32761,8 +32837,8 @@ msgid "The whole planet, Lumi. I went over the map for one grey hex and found no
 msgstr "整颗星球，Lumi。我在地图上找灰色的六角格，一个也没找到。"
 
 #: data/wren_lines.json:home_restored
-msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
-msgstr "又一个世界活过来了。我给Cradle号记了一笔：“星球已恢复。机器人得意得让人受不了。”准确吗？"
+msgid "Another world alive. I wrote it in the log: 'Planet restored by {name}.' I read that page twice."
+msgstr "又一个世界活过来了。我在日志里写下：“{name}恢复了这颗星球。”那一页我读了两遍。"
 
 #: data/wren_lines.json:home_rocket
 msgid "...big... very big..."
@@ -40633,8 +40709,8 @@ msgid "Let warm water into the frozen pool"
 msgstr "把温水引进冰封的石池"
 
 #: data/parcels/rime_moss.json:turn_why
-msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
-msgstr "管子的方向不对。每按一次 E 就转四分之一圈。标记会显示水在哪里流错了。"
+msgid "The pipe pieces point the wrong way. Each press of {interact} turns one a quarter. The marker shows where the water goes wrong."
+msgstr "管子的方向不对。每按一次 {interact} 就转四分之一圈。标记会显示水在哪里流错了。"
 
 #: data/parcels/rime_moss.json:turn_prompt
 msgid "turn the pipe"
@@ -41021,6 +41097,89 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
+#~ msgstr "白鹤缓缓扇动翅膀，在旧着陆场的高空盘旋。方舟的种子库带来了它们的蛋；这是第一群飞上天的鹤。"
+
+#~ msgid "A hand-painted banner by the old landing field. The ground crew's robots repainted it every spring, so it would look fresh when the ark came down. Their spelling got better."
+#~ msgstr "旧着陆场旁的手绘横幅。地勤的机器人每年春天都重画一遍，好让方舟降落时看着是新的。错别字也越来越少了。"
+
+#~ msgid ""
+#~ "Dear robot,\n"
+#~ "\n"
+#~ "Mum says the cleaning robots will come back when the paperwork is sorted. I don't know what paperwork is but it sounds very slow.\n"
+#~ "\n"
+#~ "When you get here, the street with the blue door is ours. The flower box is mine. It has a tomato in it (it is not a flower but it is allowed).\n"
+#~ "\n"
+#~ "Please water it. Also don't scoop the cat. He is orange and he is not trash, even when he sits on trash.\n"
+#~ "\n"
+#~ "Thank you for cleaning up,\n"
+#~ "Pip (age 7)"
+#~ msgstr ""
+#~ "亲爱的机器人：\n"
+#~ "\n"
+#~ "妈妈说，等手续办好了，清洁机器人就会回来。我不知道手续是什么，但听起来好慢啊。\n"
+#~ "\n"
+#~ "你来的时候，有蓝色门的那条街就是我们家那条。那个花箱是我的。里面种着一棵番茄（它不是花，但是可以种）。\n"
+#~ "\n"
+#~ "请给它浇水。还有，请不要把猫铲走。他是橘色的，他不是垃圾，就算他坐在垃圾上也不是。\n"
+#~ "\n"
+#~ "谢谢你打扫卫生，\n"
+#~ "皮普（7 岁）"
+
+#~ msgid "Relight the last bus. Its route still leads home."
+#~ msgstr "点亮末班车。这条线依然通往家。"
+
+#~ msgid "There's your first garden, Lumi. I can see it from the window now."
+#~ msgstr "Lumi，那是你的第一座花园。现在我从窗边就能看到了。"
+
+#~ msgid "The more ground is clean, the more the crews can keep clean without you."
+#~ msgstr "干净的地越多，你不在时队伍能守住的地方就越多。"
+
+#~ msgid "One of the old cleaners, working again. I had stopped hoping to see that."
+#~ msgstr "一台旧的清洁机器人，又开始干活了。我本来已经不指望能看到了。"
+
+#~ msgid "They wanted gardens on every roof. Let's give them that."
+#~ msgstr "他们想要每个屋顶上都有花园。我们给他们吧。"
+
+#~ msgid "That street is still there. You have driven down it."
+#~ msgstr "那条街还在。你从那里开过。"
+
+#~ msgid "When the Greenfall comes, I will try to wake them."
+#~ msgstr "等 Greenfall 到来时，我会试着唤醒它们。"
+
+#~ msgid "Three beeps."
+#~ msgstr "滴了三声。"
+
+#~ msgid "One sock."
+#~ msgstr "一只袜子。"
+
+#~ msgid "One sock. The Settlers never found the other one either."
+#~ msgstr "一只袜子。另一只，定居者也一直没找到。"
+
+#~ msgid "A very large potato."
+#~ msgstr "一颗很大的土豆。"
+
+#~ msgid "Notes. From the builders."
+#~ msgstr "笔记。建造者留下的。"
+
+#~ msgid "A guard in the field."
+#~ msgstr "田里的一名守卫。"
+
+#~ msgid "A good catch."
+#~ msgstr "收获不错。"
+
+#~ msgid "The blue door, the flower box, the tomato that counts as a flower. Let's find it."
+#~ msgstr "蓝色的门，花箱，还有算作花的番茄。我们去找找吧。"
+
+#~ msgid "...signal... old one..."
+#~ msgstr "……信号……很旧的……"
+
+#~ msgid "Another world alive. I logged it for the Cradle: 'Planet restored. Robot insufferably pleased with itself.' Accurate?"
+#~ msgstr "又一个世界活过来了。我给Cradle号记了一笔：“星球已恢复。机器人得意得让人受不了。”准确吗？"
+
+#~ msgid "The pipe pieces point the wrong way. Each press of E turns one a quarter. The marker shows where the water goes wrong."
+#~ msgstr "管子的方向不对。每按一次 E 就转四分之一圈。标记会显示水在哪里流错了。"
 
 #~ msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
 #~ msgstr "就在附近。清理标记的六角格，种树，再看看炉子。"

@@ -67,7 +67,7 @@ func _goal_ids() -> Array:
 
 func test_every_chapter_starts_at_a_real_step_or_goal() -> void:
 	var l: Array = Chapters.list("verdance")
-	assert_eq(l.size(), 7)
+	assert_eq(l.size(), 9)
 	var story: Array = _story_ids()
 	var goals: Array = _goal_ids()
 	var ids: Dictionary = {}
@@ -90,7 +90,8 @@ func test_chapters_are_in_chain_order() -> void:
 
 func test_the_chapters_of_verdance() -> void:
 	var want: Array = [["The crash yard", "dump3"], ["A voice on the air", "tower"], ["The first crew", "bench2"],
-		["The walk to the coast", "hub_fly_2"], ["Bases by air", "hub_fly_3"], ["Preparing for orbit", "pct_17"],
+		["The walk to the coast", "hub_fly_2"], ["Bases by air", "hub_fly_3"], ["Big Wheel", "hub_fly_5"], ["Tall Stack", "hub_fly_6"],
+		["Preparing for orbit", "pct_17"],
 		["Off the ground", "home_drive_5"]]
 	var l: Array = Chapters.list("verdance")
 	for i: int in want.size():
@@ -127,12 +128,12 @@ func test_story_steps_find_their_chapter() -> void:
 
 
 func test_goals_find_their_chapter() -> void:
-	var want: Dictionary = {"hub_wake_6": 4, "pct_17": 5, "tier_1": 5, "pct_25": 5, "home_drive_5": 6, "late_eggs_30": 6}
+	var want: Dictionary = {"base_4": 4, "hub_wake_5": 5, "base_5": 5, "hub_wake_6": 6, "pct_17": 7, "tier_1": 7, "pct_25": 7, "home_drive_5": 8, "late_eggs_30": 8}
 	for id: String in want:
 		assert_eq(Chapters.of_goal(id, [], "verdance"), int(want[id]), "%s is in chapter %d" % [id, int(want[id]) + 1])
 	# A goal off the main path (left over from early on) belongs to the last chapter whose start passed.
 	assert_eq(Chapters.of_goal("scoop_15", [], "verdance"), 4, "an early goal done after the story: Bases by air")
-	assert_eq(Chapters.of_goal("", [], "verdance"), 6, "every goal done: the last chapter")
+	assert_eq(Chapters.of_goal("", [], "verdance"), 8, "every goal done: the last chapter")
 	assert_eq(Chapters.of_goal("not_a_goal", [], "verdance"), 4, "an unknown goal: the end of the story")
 
 
@@ -303,7 +304,7 @@ func test_a_chapter_wren_cannot_reach_shows_on_the_card_alone() -> void:
 	o._hold = 0.0
 	o._narrate()
 	assert_eq(o._chapter_due, -1, "dropped, not kept for later")
-	GameState.flags["signal_tower"] = 1  # the tower goes up later: her chapter line does not come late
+	GameState.flags["signal_tower"] = 1  # the tower goes up later: his chapter line does not come late
 	o._narrate()
 	assert_false(_texts((w.get("wren") as Wren)._queue).has("Power's back. Now a signal, so we can talk."))
 	await wait_seconds(Objectives.NEXT_DELAY_S + 0.1)
@@ -342,7 +343,7 @@ func test_continue_keeps_the_job_on_the_card_and_base_count_in_expanded_goals(ba
 	panel.expanded = true
 	card._process(0.1)
 	assert_eq(card._title.text, "Wake base %d of 6" % base)
-	assert_eq(card.chapter_text(), "Chapter 4 · The walk to the coast" if base == 2 else "Chapter 5 · Bases by air")
+	assert_eq(card.chapter_text(), ["Chapter 4 · The walk to the coast", "Chapter 5 · Bases by air", "Chapter 5 · Bases by air", "Chapter 6 · Big Wheel", "Chapter 7 · Tall Stack"][base - 2])
 	o._narrate()
 	assert_true((w.get("wren") as Wren)._queue.is_empty(), "no radio repeat on Continue")
 	assert_true(w.get("hud").get("notes").is_empty())
@@ -360,12 +361,12 @@ func test_a_goal_can_start_a_chapter() -> void:
 	var w: Node = _world_node()
 	var o := _wake_goal(w, "hub_wake_6")
 	assert_eq(str(o.current().get("id", "")), "hub_wake_6")
-	assert_eq(o.chapter_label(), "Chapter 5 · Bases by air")
+	assert_eq(o.chapter_label(), "Chapter 7 · Tall Stack")
 	o.complete()  # base 6 woken: the crews take over
 	var note: String = str(w.get("hud").get("notes")[0])
 	assert_true(note.begins_with("Goal complete") and note.ends_with(". All six bases are awake again."), note)
 	assert_eq(str(o.current().get("id", "")), "pct_17")
-	assert_eq(o.chapter_label(), "Chapter 6 · Preparing for orbit")
+	assert_eq(o.chapter_label(), "Chapter 8 · Preparing for orbit")
 	o._hold = 0.0
 	o._narrate()
 	assert_eq(_texts((w.get("wren") as Wren)._queue), ["Clean around our bases, Lumi. At 15% we can fit the Orbital drive."])
