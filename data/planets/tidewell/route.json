@@ -1060,33 +1060,84 @@
       ]
     },
     {
-      "id": "tw_sea20",
-      "text": "Clean 20% of Tidewell",
-      "short": "Tidewell to 20%",
-      "desc": "Clear marked hexes near any base. The crews you leave keep working.",
-      "type": "planet_pct",
-      "target": 0.2,
-      "reward": {
-        "cubes": 1500000000,
-        "parts": 150
-      },
-      "lines": [
-        "The mangrove roots are holding the mud, the way the radio said they would."
-      ]
-    },
-    {
       "id": "tw_pct30",
       "text": "Clean 30% of Tidewell",
       "short": "Tidewell to 30%",
+      "desc": "Clear marked hexes near any base. Robots at every base help too.",
+      "why": "Clear marked hexes near any base. Robots at every base help too.",
       "type": "planet_pct",
       "target": 0.3,
       "reward": {
         "cubes": 3000000000,
         "parts": 300
       },
-      "desc": "Clear marked hexes near any base. Robots at every base help too.",
+      "pay_least": 50000,
       "lines": [
         "The grey is going out of the water. My old harbour charts match it again."
+      ]
+    },
+    {
+      "id": "tw_g_base_5",
+      "text": "Saltpan Landing to level 5",
+      "short": "Saltpan Landing to level 5",
+      "desc": "Upgrade the base at the workbench to open Garden Mode.",
+      "why": "Upgrade the base at the workbench to open Garden Mode.",
+      "type": "hub_level",
+      "target": 5,
+      "reward": {
+        "parts": 90
+      },
+      "lines": [
+        "They left a gap in the rail for a bench. I know just the place."
+      ]
+    },
+    {
+      "id": "tw_g_left_4",
+      "text": "Find 4 outer island keepsakes",
+      "short": "Find 4 outer island keepsakes",
+      "desc": "Search from the Ore Barge onward. Ruth's three things count separately.",
+      "why": "Search from the Ore Barge onward. Ruth's three things count separately.",
+      "type": "stat",
+      "key": "others_found",
+      "target": 4,
+      "reward": {
+        "parts": 75
+      },
+      "lines": [
+        "The post office is still one teapot short."
+      ]
+    },
+    {
+      "id": "tw_sea20",
+      "text": "Clean 40% of Tidewell",
+      "short": "Tidewell to 40%",
+      "desc": "Clear marked hexes near any base. The crews you leave keep working.",
+      "why": "Clear marked hexes near any base. The crews you leave keep working.",
+      "type": "planet_pct",
+      "target": 0.4,
+      "reward": {
+        "cubes": 4000000000,
+        "parts": 150
+      },
+      "pay_least": 75000,
+      "lines": [
+        "The mangrove roots are holding the mud, the way the radio said they would."
+      ]
+    },
+    {
+      "id": "tw_g_dredgers_6",
+      "text": "Run six Dredgers",
+      "short": "Run six Dredgers",
+      "desc": "Build Dredgers at the Bot Bay. Spread them across the islands.",
+      "why": "Build Dredgers at the Bot Bay. Spread them across the islands.",
+      "type": "robot",
+      "key": "dredger",
+      "target": 6,
+      "reward": {
+        "parts": 100
+      },
+      "lines": [
+        "Two Dredgers met under the barge. Both backed up to let the other through."
       ]
     },
     {
@@ -1094,14 +1145,82 @@
       "text": "Clean 50% of Tidewell",
       "short": "Tidewell to 50%",
       "desc": "Keep a crew and a Dredger at every base.",
+      "why": "Keep a crew and a Dredger at every base.",
       "type": "planet_pct",
       "target": 0.5,
       "reward": {
         "cubes": 5000000000,
         "parts": 300
       },
+      "pay_least": 100000,
       "lines": [
         "Half of Tidewell, Lumi. There are fish under every pier now, and something bigger past the reef."
+      ]
+    },
+    {
+      "id": "tw_g_decor_10",
+      "text": "Place 10 decorations",
+      "short": "Place 10 decorations",
+      "desc": "Open Garden Mode with Juno. Put a bench by the sea.",
+      "why": "Open Garden Mode with Juno. Put a bench by the sea.",
+      "type": "stat",
+      "key": "decor_placed",
+      "target": 10,
+      "reward": {
+        "parts": 50
+      },
+      "lines": [
+        "The next ferry is years late. Give the passengers a seat."
+      ]
+    },
+    {
+      "id": "tw_g_pct60",
+      "text": "Clean 60% of Tidewell",
+      "short": "Tidewell to 60%",
+      "desc": "Send a Dredger to a base with water left to clear.",
+      "why": "Send a Dredger to a base with water left to clear.",
+      "type": "planet_pct",
+      "target": 0.6,
+      "reward": {
+        "cubes": 6000000000,
+        "parts": 350
+      },
+      "pay_least": 120000,
+      "lines": [
+        "I can see the shadow of the ferry on the sand below."
+      ]
+    },
+    {
+      "id": "tw_g_crew_25",
+      "text": "Grow the crew to 25 robots",
+      "short": "Grow the crew to 25 robots",
+      "desc": "Build at any Bot Bay. Robots on every island count.",
+      "why": "Build at any Bot Bay. Robots on every island count.",
+      "type": "robot",
+      "key": "any",
+      "target": 25,
+      "reward": {
+        "parts": 150
+      },
+      "lines": [
+        "Two per island, and one to take the mail."
+      ]
+    },
+    {
+      "id": "tw_g_pct70",
+      "text": "Clean 70% of Tidewell",
+      "short": "Tidewell to 70%",
+      "desc": "Check the map for dirty hexes beyond the piers.",
+      "why": "Check the map for dirty hexes beyond the piers.",
+      "type": "planet_pct",
+      "target": 0.7,
+      "reward": {
+        "cubes": 7000000000,
+        "parts": 350
+      },
+      "pay_least": 140000,
+      "lines": [
+        "The terns are back. I had to count the lights twice."
       ]
     },
     {
@@ -1109,27 +1228,64 @@
       "text": "Clean 75% of Tidewell",
       "short": "Tidewell to 75%",
       "desc": "Follow the marker to the trash that is left. Most of it is in deep water.",
+      "why": "Follow the marker to the trash that is left. Most of it is in deep water.",
       "type": "planet_pct",
       "target": 0.75,
       "reward": {
         "cubes": 8000000000,
         "parts": 400
       },
+      "pay_least": 150000,
       "lines": [
         "Pim wrote that you could see a green sea from the hill. You can see it again."
+      ]
+    },
+    {
+      "id": "tw_g_left_9",
+      "text": "Find 9 outer island keepsakes",
+      "short": "Find 9 outer island keepsakes",
+      "desc": "Clear the ground at Coral Reach and Old Ferry Dock. Each has two keepsakes.",
+      "why": "Clear the ground at Coral Reach and Old Ferry Dock. Each has two keepsakes.",
+      "type": "stat",
+      "key": "others_found",
+      "target": 9,
+      "reward": {
+        "parts": 125
+      },
+      "lines": [
+        "A ticket punch and half a tuba. What a trip that must have been."
+      ]
+    },
+    {
+      "id": "tw_g_pct90",
+      "text": "Clean 90% of Tidewell",
+      "short": "Tidewell to 90%",
+      "desc": "Past 75% you need the Cryo Beacon. Clean 25% of Rime to get it.",
+      "why": "Past 75% you need the Cryo Beacon. Clean 25% of Rime to get it.",
+      "type": "planet_pct",
+      "target": 0.9,
+      "reward": {
+        "cubes": 10000000000,
+        "parts": 500
+      },
+      "pay_least": 200000,
+      "lines": [
+        "At low tide I can read the names on the hulls."
       ]
     },
     {
       "id": "tw_sea100",
       "text": "Clean 100% of Tidewell",
       "short": "Tidewell to 100%",
-      "desc": "Clear every last hex. Then watch the tide come in.",
+      "desc": "The last 10% need the Heat Core. Clean 25% of Anvil to get it.",
+      "why": "The last 10% need the Heat Core. Clean 25% of Anvil to get it.",
       "type": "planet_pct",
       "target": 1.0,
       "reward": {
         "cubes": 12000000000,
         "parts": 600
       },
+      "pay_least": 400000,
       "lines": [
         "Nearly there. I want to see what this sea looks like with nothing left in it."
       ]

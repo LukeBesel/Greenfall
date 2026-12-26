@@ -9,8 +9,22 @@ const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
 const SeaLines := preload("res://planet/planets/tidewell/sea_lines.gd")
 const LOADED: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey",
 	"research_grant_v9", "onboard_brief", "wren_briefed"]
-## The goals that carry the count, and the clean share that ends each.
-const COUNT: Array = [["tw_pct30", 0.3], ["tw_sea50", 0.5], ["tw_sea75", 0.75]]
+## Goal, requirement, how many of the four evening counts we have heard after the goal.
+const COUNT: Array = [
+	["tw_pct30", 0.3, 1], ["tw_g_base_5", 5, 1], ["tw_g_left_4", 4, 1], ["tw_sea20", 0.4, 1],
+	["tw_g_dredgers_6", 6, 2], ["tw_sea50", 0.5, 2], ["tw_g_decor_10", 10, 2],
+	["tw_g_pct60", 0.6, 2], ["tw_g_crew_25", 25, 2], ["tw_g_pct70", 0.7, 3],
+	["tw_sea75", 0.75, 3], ["tw_g_left_9", 9, 3], ["tw_g_pct90", 0.9, 4]
+]
+
+
+class DeckCrew extends Fleet:
+	var size_now: int = 15
+	var dredgers: int = 4
+	func robot_total() -> int:
+		return size_now
+	func count(type_id: String) -> int:
+		return dredgers if type_id == "dredger" else 0
 
 
 class World extends Node3D:
@@ -160,11 +174,25 @@ func test_every_chapter_of_the_story_is_heard_and_ends_in_the_notice() -> void:
 
 # --- The evening count ------------------------------------------------------------------------------------
 
+func _outer_finds(n: int) -> void:
+	var outer: Array = Treasures.others("tidewell")
+	assert_gte(outer.size(), n)
+	for d: Dictionary in outer.slice(0, n):
+		var id: String = str(d["id"])
+		if not Treasures.is_found(id):
+			assert_true(Treasures.keep(id), id)
+
+
 func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 	var all: Array = _chapters()
 	var ids: Array = Chapters.story_ids("tidewell")
 	GameState.flags["chapters_seen"] = all.slice(0, -4).map(func(c: Dictionary) -> String: return str(c["id"]))
 	var w := _world()
+	var crew: DeckCrew = autofree(DeckCrew.new())
+	w.fleet = crew
+	GameState.world["hub_level"] = 4
+	GameState.flags["treasures"] = Treasures.list("tidewell").map(func(d: Dictionary) -> String: return str(d["id"]))
+	assert_eq(PlanetSteps.finds_here("others_found"), 0, "Ruth's things do not fill the island card")
 	_clean(w, 0.25)
 	var o := _card(w, ids.size() - 1)
 	assert_eq(str(o.current()["id"]), "tw_pct25")
@@ -179,19 +207,39 @@ func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 	o.complete()
 	Homeward.make_planet_world(Homeward.planet_index("rime"))
 	CradleMode.profile["current"] = Homeward.world_of(Homeward.planet_index("tidewell"))
-	for i: int in COUNT.size():
-		assert_eq(str(o.current()["id"]), str(COUNT[i][0]))
+	var heard := 1
+	for row: Array in COUNT:
+		var id := str(row[0])
+		assert_eq(str(o.current()["id"]), id)
 		_listen(w)
-		assert_eq(_heard, _count_lines().slice(0, i + 1), "nothing new before the mark is reached")
-		assert_lt(o.value_of(o.current()), o.target_of(o.current()))
-		_clean(w, float(COUNT[i][1]))
-		assert_gte(o.value_of(o.current()), o.target_of(o.current()))
+		assert_eq(_heard, _count_lines().slice(0, heard), "no new count before %s" % id)
+		assert_lt(o.value_of(o.current()), o.target_of(o.current()), id)
+		match id:
+			"tw_g_base_5":
+				GameState.world["hub_level"] = int(row[1])
+			"tw_g_left_4", "tw_g_left_9":
+				_outer_finds(int(row[1]))
+			"tw_g_dredgers_6":
+				crew.size_now += int(row[1]) - crew.dredgers
+				crew.dredgers = int(row[1])
+			"tw_g_decor_10":
+				GameState.stats["decor_placed"] = int(row[1])
+			"tw_g_crew_25":
+				crew.size_now = int(row[1])
+			_:
+				_clean(w, float(row[1]))
+		assert_gte(o.value_of(o.current()), o.target_of(o.current()), id)
 		o.complete()
-		assert_true(_last_note(w).ends_with(str(all[all.size() - 4 + i]["done"])), "the count so far: %s" % _last_note(w))
+		if int(row[2]) > heard:
+			assert_true(_last_note(w).ends_with(str(all[all.size() - 5 + heard]["done"])), _last_note(w))
+			heard += 1
 		_listen(w)
-		assert_eq(_heard, _count_lines().slice(0, i + 2))
+		assert_eq(_heard, _count_lines().slice(0, heard), id)
 	assert_eq(str(o.current()["id"]), "tw_sea100")
 	assert_eq(o.chapter(), all.size() - 1)
+	assert_lt(o.value_of(o.current()), o.target_of(o.current()))
+	_clean(w, 1.0)
+	assert_gte(o.value_of(o.current()), o.target_of(o.current()))
 
 
 func test_a_save_from_before_the_count_goes_on_quietly() -> void:
@@ -202,8 +250,17 @@ func test_a_save_from_before_the_count_goes_on_quietly() -> void:
 	Homeward.make_planet_world(Homeward.planet_index("rime"))
 	CradleMode.profile["current"] = Homeward.world_of(Homeward.planet_index("tidewell"))
 	var w := _world()
+	# This save has already paid the old 20% card and done the work for the new side goals.
+	var crew: DeckCrew = autofree(DeckCrew.new())
+	crew.dredgers = 6
+	w.fleet = crew
+	GameState.world["hub_level"] = 5
+	_outer_finds(4)
 	_clean(w, 0.4)
 	var o := _card(w, Chapters.story_ids("tidewell").size())
+	assert_true(o._fold_front())
+	assert_eq(str(o.current()["id"]), "tw_sea50")
+	assert_eq((GameState.flags["goals_done"] as Array).count("tw_sea20"), 1, "no second payment")
 	o._catch_up()
 	_listen(w)
 	assert_eq(_heard, [], "a load tells no chapter")
@@ -212,7 +269,57 @@ func test_a_save_from_before_the_count_goes_on_quietly() -> void:
 	_clean(w, 0.5)
 	o.complete()
 	_listen(w)
+	assert_eq(_heard, [], "no replay of the lights on the garden card")
+	assert_eq(str(o.current()["id"]), "tw_g_decor_10")
+	GameState.stats["decor_placed"] = 10
+	crew.size_now = 25
+	_clean(w, 0.7)
+	o.complete()
+	assert_eq(str(o.current()["id"]), "tw_sea75")
+	_listen(w)
 	assert_eq(_heard, _count_lines().slice(2, 3), "the next mark is told as in a new game")
+
+
+func test_late_goals_pay_parts_or_a_bounded_share_of_tidewell_earnings() -> void:
+	var g: Goals = autofree(Goals.new())
+	g.chain = PlanetSteps.goals([], "tidewell")
+	var floor_before := 0.0
+	var cap_before := 0.0
+	for i: int in g.chain.size():
+		var d: Dictionary = g.chain[i]
+		var id := str(d["id"])
+		var pay: Dictionary = d["reward"]
+		assert_gt(int(pay["parts"]), 0, id)
+		if d["type"] != "planet_pct":
+			assert_false(pay.has("cubes"), id + " stays on the card even for a rich crew")
+			continue
+		var minimum := float(d.get("pay_least", 0))
+		var ceiling := float(pay.get("cubes", 0))
+		assert_gt(minimum, floor_before, id)
+		assert_gt(ceiling, cap_before, id)
+		assert_lt(minimum, ceiling, id)
+		GameState.stats["cubes_earned_total"] = [0.0, 0]
+		assert_almost_eq(float(g.reward_of(i)["cubes"]), minimum, 0.01, id)
+		GameState.stats["cubes_earned_total"] = BigNum.from_float(1.234e10).serialize()
+		assert_almost_eq(float(g.reward_of(i)["cubes"]), 1.2e9, 0.01, id)
+		GameState.stats["cubes_earned_total"] = BigNum.from_float(2.0e14).serialize()
+		assert_almost_eq(float(g.reward_of(i)["cubes"]), ceiling, 0.01, id)
+		floor_before = minimum
+		cap_before = ceiling
+
+
+func test_a_save_short_of_40_percent_never_has_to_repeat_the_old_paid_card() -> void:
+	GameState.flags["goals_done"] = ["tw_drive_6", "tw_sea20", "tw_pct30"]
+	var w := _world()
+	_clean(w, 0.31)
+	GameState.world["hub_level"] = 4
+	var o := _card(w, Chapters.story_ids("tidewell").size())
+	assert_eq(str(o.current()["id"]), "tw_g_base_5", "new work is still offered")
+	GameState.world["hub_level"] = 5
+	_outer_finds(4)
+	o.complete()
+	assert_eq(str(o.current()["id"]), "tw_g_dredgers_6", "the same threshold key stays paid")
+	assert_eq((GameState.flags["goals_done"] as Array).count("tw_sea20"), 1)
 
 
 func test_the_last_light_is_named_once_the_sea_is_clean() -> void:

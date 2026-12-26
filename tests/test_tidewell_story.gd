@@ -8,7 +8,7 @@ const HUB_PREFIXES: Array[String] = ["hub_fly_", "hub_wake_", "rocket_tier_"]
 ## Save keys older saves stand on: they stay, in this order.
 const LEGACY_STORY: Array[String] = ["tw_pad", "tw_salt", "tw_dredger", "tw_hex25", "tw_base3", "tw_crew10",
 	"tw_pct10", "tw_pct15", "tw_pct20", "tw_pct25"]
-const LEGACY_GOALS: Array[String] = ["tw_drive_6", "tw_dredger_3", "tw_pct30"]
+const LEGACY_GOALS: Array[String] = ["tw_drive_6", "tw_dredger_3", "tw_sea20", "tw_pct30", "tw_sea50", "tw_sea75", "tw_sea100"]
 
 
 func _read(file: String) -> Dictionary:
@@ -90,8 +90,6 @@ func test_percent_targets_rise_and_the_story_stops_at_the_gate() -> void:
 		if d["type"] != "planet_pct":
 			continue
 		var t: float = float(d["target"])
-		if str(d["id"]) == "tw_sea20":
-			prior = 0.0  # below the gate: it already holds when the goals begin and is paid quietly
 		assert_gt(t, prior, "%s moves forward" % d["id"])
 		prior = t
 		var label: String = "%d%%" % roundi(t * 100.0)
@@ -101,6 +99,33 @@ func test_percent_targets_rise_and_the_story_stops_at_the_gate() -> void:
 			story_last = t
 	assert_almost_eq(story_last, Homeward.leave_pct(2), 0.0001, "the story ends where Rime opens")
 	assert_almost_eq(prior, 1.0, 0.0001, "the goals go on to a clean planet")
+
+
+func test_island_tasks_fit_the_actual_yards_and_unlocks() -> void:
+	var g: Dictionary = {}
+	for d: Dictionary in _steps(_route()["goals"]):
+		g[d["id"]] = d
+	var level := int(g["tw_g_base_5"]["target"])
+	var levels: Array = Economy.read_json("res://data/hub.json")["levels"]
+	assert_true(levels.any(func(d: Dictionary) -> bool: return int(d["level"]) == level))
+	assert_gte(level, int(Economy.read_json("res://data/decor.json")["unlock_hub_level"]))
+	var cap := Fleet.crew_cap_at(level)
+	assert_lte(int(g["tw_g_dredgers_6"]["target"]), cap)
+	var crew := int(g["tw_g_crew_25"]["target"])
+	assert_lte(crew, 3 * cap, "Dredgers, Scoopies and Haul Bugs alone suffice")
+	var cells := GlobeSpec.cells_for(int(GlobeSpec.of("tidewell")["frequency"]))
+	assert_lte(crew, BotFabricator.cap_for_cells(cells))
+	var finds: Dictionary = {}
+	for item: Dictionary in Treasures.others("tidewell"):
+		assert_lt(int(item["site"]), _hubs().size(), str(item["id"]))
+		finds[item["id"]] = true
+	assert_gte(finds.size(), int(g["tw_g_left_9"]["target"]))
+	for lock: Array in Homeward.planet_def(Homeward.planet_index("tidewell"))["needs_tech"]:
+		var tech := Homeward.tech_def(str(lock[0]))
+		var card: Dictionary = g["tw_g_pct90" if float(lock[1]) < 0.9 else "tw_sea100"]
+		assert_string_contains(str(card["why"]), str(tech["name"]))
+		assert_string_contains(str(card["why"]), str(tech["planet"]).capitalize())
+		assert_string_contains(str(card["why"]), "%d%%" % roundi(100.0 * float(tech["at"])))
 
 
 func test_route_is_as_long_as_verdances() -> void:
