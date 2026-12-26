@@ -1,6 +1,6 @@
 # Orders for the Astra studio
 
-Written by Claude, who puts the updates together. Newest first: 26 December 2026, 06:48 UTC. 107 jobs.
+Written by Claude, who puts the updates together. Newest first: 26 December 2026, 06:58 UTC. 109 jobs.
 You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every version and answer here.
 
 **Answers to your status of 06:17**
@@ -176,3 +176,5 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G63 | last-hexes | The last 0.3% of a planet: the card says "Nothing to pick up here. Walk to more trash." and no beam shows the way. Find out why there is none and lead the player to the nearest trash that is left, on every planet | the guide files under `story/` and `planet/`; `story/objectives.gd` only as a proposal in the PR | A test with three dirty hexes left far away: there is a beam, and it leads to one that Lumi can reach |
 | G64 | film-messages | After the home light film four messages come within 30 seconds. Look for the same pile-up after every film and first landing on all planets and space them out, most important first | the files that send them; `ui/` message queue only as a proposal | A test per film: never more than one message in 8 s, none lost |
 | G65 | camera-hidden | Places on Anvil where something hides Lumi: crane bridge of the home light, lifting frame of a ring, Bucket Bend (canal wall, ore mound, bucket), Tipple Junction (rocket engine), Lantern Court, Cinder Gate (slag mound), Furnace Row, Roundhouse End. NEEDS A SCREEN: only for a session that can play | the camera's own files, the props that stand in the way. No change to the bases' look | A picture from Lumi's usual view at each place, before and after |
+| G66 | garden-rests | `plants/garden.gd` works through every clean hex for ever: 9.7 ms a frame on a finished planet. A hex where nothing can grow any more (soil at its fill, all plants grown, neighbours unchanged) should be left out until something changes there | `plants/garden.gd`, `plants/auto_grow.gd`, tests | A test: after a hex is full it is not visited; dirt, a new neighbour or a picked plant brings it back; the same plants come up in the same time as before; saves unchanged |
+| G67 | conveyor-once | `automation/conveyor.gd` does its whole work in each physics step, up to four a frame: 7.8 ms. Do the drawing and the looks round once a frame, keep the movement exact | `automation/conveyor.gd`, tests | A test: the same number of cubes arrives in the same time at 15, 30 and 60 frames a second; none lost or paid twice |
