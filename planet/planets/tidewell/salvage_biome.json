@@ -4,5 +4,11 @@
       "field_model": "tidewell_crab_pot",
       "field_lie": 0
     }
+  ],
+  "plastic_jerrycan": [
+    {
+      "field_model": "tidewell_net_bundle",
+      "field_lie": 0
+    }
   ]
 }
