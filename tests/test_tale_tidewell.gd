@@ -160,10 +160,16 @@ func test_every_chapter_of_the_story_is_heard_and_ends_in_the_notice() -> void:
 
 # --- The evening count ------------------------------------------------------------------------------------
 
+## The side goals between the marks are all done: only the marks are left on the card.
+func _marks_only(done: Array = []) -> void:
+	GameState.flags["goals_done"] = Chapters.goal_ids("tidewell").filter(func(id: String) -> bool: return id.begins_with("tw_g_")) + done
+
+
 func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 	var all: Array = _chapters()
 	var ids: Array = Chapters.story_ids("tidewell")
 	GameState.flags["chapters_seen"] = all.slice(0, -4).map(func(c: Dictionary) -> String: return str(c["id"]))
+	_marks_only()
 	var w := _world()
 	_clean(w, 0.25)
 	var o := _card(w, ids.size() - 1)
@@ -196,7 +202,7 @@ func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 
 func test_a_save_from_before_the_count_goes_on_quietly() -> void:
 	GameState.flags["chapters_seen"] = _chapters().slice(0, -3).map(func(c: Dictionary) -> String: return str(c["id"]))
-	GameState.flags["goals_done"] = ["tw_drive_6", "tw_sea20", "tw_pct30"]
+	_marks_only(["tw_drive_6", "tw_sea20", "tw_pct30"])
 	GameState.stats["drive_tier"] = 6
 	Homeward.state().drive = 6
 	Homeward.make_planet_world(Homeward.planet_index("rime"))
@@ -208,7 +214,7 @@ func test_a_save_from_before_the_count_goes_on_quietly() -> void:
 	_listen(w)
 	assert_eq(_heard, [], "a load tells no chapter")
 	assert_eq((w.hud as Notes).notes, [])
-	assert_eq(str(Chapters.entry(o.chapter(), "tidewell")["starts_at"]), "tw_sea50", "the card stands in the chapter of its goal")
+	assert_eq(str(Chapters.entry(o.chapter(), "tidewell")["id"]), "tw_lamps", "the card stands in the chapter of its goal")
 	_clean(w, 0.5)
 	o.complete()
 	_listen(w)

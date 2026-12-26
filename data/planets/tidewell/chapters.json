@@ -123,21 +123,21 @@
     {
       "id": "tw_lamps",
       "title": "Lamps on the water",
-      "starts_at": "tw_sea50",
+      "starts_at": "tw_g_decor_10",
       "line": "Ruth's book went from forty-one to nineteen to one. Ours goes up.",
       "done": "Thirty lights, and half the sea is clean."
     },
     {
       "id": "tw_green",
       "title": "A green sea",
-      "starts_at": "tw_sea75",
+      "starts_at": "tw_g_cd_2",
       "line": "I start my count at Pim's Hill now, Lumi. That way I miss none.",
       "done": "Forty lights. The sea is green again, as Pim's grandad told it."
     },
     {
       "id": "tw_last_light",
       "title": "The tide comes in",
-      "starts_at": "tw_sea100",
+      "starts_at": "tw_g_photos_9",
       "line": "Ruth had forty-one lights. Let's find her the last one, Lumi.",
       "done": "The tide came in clean, and the reef lit up."
     }

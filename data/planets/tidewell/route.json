@@ -1074,6 +1074,9 @@
         "The mangrove roots are holding the mud, the way the radio said they would."
       ]
     },
+    {"id": "tw_g_animals_8", "text": "Spot 8 kinds of animals on Tidewell", "short": "Spot 8 kinds of animals", "type": "stat", "key": "animals_spotted", "target": 8, "trail": "mail", "part": "sea", "reward": {"cubes": 400000000, "parts": 50}, "why": "Gulls on the quay, crabs on the shore, the rest from the mail boat."},
+    {"id": "tw_g_base_5", "text": "Rebuild Saltpan Landing to level 5", "short": "Saltpan Landing to level 5", "type": "hub_level", "target": 5, "reward": {"cubes": 800000000, "parts": 90}, "why": "Level 5 opens Garden Mode. The quay has room for a bench or two."},
+    {"id": "tw_g_radio", "text": "Play three songs on the base radio", "short": "Play three songs", "type": "stat", "key": "radio_plays", "target": 3, "reward": {"cubes": 400000000, "parts": 50}, "why": "Build a radio at the base and pick a song. The Dredgers hum along."},
     {
       "id": "tw_pct30",
       "text": "Clean 30% of Tidewell",
@@ -1089,6 +1092,12 @@
         "The grey is going out of the water. My old harbour charts match it again."
       ]
     },
+    {"id": "tw_g_decor_10", "text": "Place 10 decorations", "short": "Place 10 decorations", "type": "stat", "key": "decor_placed", "target": 10, "reward": {"cubes": 500000000, "parts": 50}, "why": "Garden Mode ({open_juno}): place decorations to raise a base's charm."},
+    {"id": "tw_g_eggs_4", "text": "Find 4 curiosities on Tidewell", "short": "Find 4 curiosities", "type": "stat", "key": "eggs_found", "target": 4, "reward": {"cubes": 600000000, "parts": 60}, "why": "Small odd things stand near the bases. Take the long way round."},
+    {"id": "tw_g_photos_4", "text": "Photograph 4 kinds of animals", "short": "Photograph 4 kinds of animals", "type": "stat", "key": "animal_photos", "target": 4, "trail": "mail", "part": "sea", "reward": {"cubes": 600000000, "parts": 60}, "why": "Photo Mode ({open_juno}). The crabs only pose sideways."},
+    {"id": "tw_g_dredger_mk3", "text": "Upgrade the Dredger to Mk III", "short": "Dredger to Mk III", "type": "tier", "key": "dredger", "target": 2, "reward": {"cubes": 1000000000, "parts": 150}, "why": "Bot Bay, Models. One upgrade helps every Dredger on this sea."},
+    {"id": "tw_g_green_60", "text": "Grow 60 hexes to Thriving", "short": "60 Thriving hexes", "type": "hex_level", "key": 5, "target": 60, "reward": {"cubes": 1000000000, "parts": 80}, "why": "Keep the ground clean. The robots plant and water it, and it grows."},
+    {"id": "tw_g_air", "text": "Filter 1,000 m3 of air", "short": "Filter 1,000 m3 of air", "type": "stat", "key": "air_filtered", "target": 1000, "reward": {"cubes": 500000000, "parts": 50}, "why": "Build an Air Scrubber at the base. Then let it breathe for a while."},
     {
       "id": "tw_sea50",
       "text": "Clean 50% of Tidewell",
@@ -1104,6 +1113,12 @@
         "Half of Tidewell, Lumi. There are fish under every pier now, and something bigger past the reef."
       ]
     },
+    {"id": "tw_g_cd_2", "text": "Find two CDs on Tidewell", "short": "Find two CDs", "type": "stat", "key": "cds_found", "target": 2, "reward": {"cubes": 1000000000, "parts": 60}, "why": "The harbour towns loved to sing. CDs hide under trash near the bases."},
+    {"id": "tw_g_dredgers_6", "text": "Run six Dredgers", "short": "Six Dredgers", "type": "robot", "key": "dredger", "target": 6, "reward": {"cubes": 1200000000, "parts": 100}, "why": "It is a wide sea. With six of them, one can always wave to another."},
+    {"id": "tw_g_kinds_5", "text": "Place 5 kinds of decoration", "short": "Place 5 kinds of decoration", "type": "stat", "key": "decor_kinds", "target": 5, "reward": {"cubes": 600000000, "parts": 60}, "why": "A path, a bench, a lamp and a bird bath. The crew asks for flowers."},
+    {"id": "tw_g_research_12", "text": "Finish 12 research projects", "short": "Finish 12 research projects", "type": "stat", "key": "research_done", "target": 12, "reward": {"cubes": 1200000000, "parts": 100}, "why": "The workbench studies what you find and learns to build it."},
+    {"id": "tw_g_animals_13", "text": "Spot 13 kinds of animals on Tidewell", "short": "Spot 13 kinds of animals", "type": "stat", "key": "animals_spotted", "target": 13, "trail": "mail", "part": "sea", "reward": {"cubes": 1000000000, "parts": 80}, "why": "Dolphins, rays and turtles live out where the mail boat sails."},
+    {"id": "tw_g_eggs_10", "text": "Find 10 curiosities on Tidewell", "short": "Find 10 curiosities", "type": "stat", "key": "eggs_found", "target": 10, "reward": {"cubes": 1200000000, "parts": 100}, "why": "Every island hides a few. Codex > Curiosities has the hints."},
     {
       "id": "tw_sea75",
       "text": "Clean 75% of Tidewell",
@@ -1119,6 +1134,11 @@
         "Pim wrote that you could see a green sea from the hill. You can see it again."
       ]
     },
+    {"id": "tw_g_photos_9", "text": "Photograph 9 kinds of animals", "short": "Photograph 9 kinds of animals", "type": "stat", "key": "animal_photos", "target": 9, "trail": "mail", "part": "sea", "reward": {"cubes": 1200000000, "parts": 100}, "why": "Take the mail boat out by day. The terns like an audience."},
+    {"id": "tw_g_cd_3", "text": "Find all three CDs on Tidewell", "short": "Find three CDs", "type": "stat", "key": "cds_found", "target": 3, "reward": {"cubes": 1200000000, "parts": 80}, "why": "The last song has waited three hundred years. It is in no hurry."},
+    {"id": "tw_g_crew_25", "text": "Grow the crew to 25 robots", "short": "25 robots", "type": "robot", "key": "any", "target": 25, "reward": {"cubes": 1500000000, "parts": 150}, "why": "Twelve islands, and something to carry on every one of them."},
+    {"id": "tw_g_charm_20", "text": "Reach 20 charm at one base", "short": "Reach 20 charm", "type": "stat", "key": "decor_charm_best", "target": 20, "reward": {"cubes": 1200000000, "parts": 100}, "why": "Benches and bird baths count most. Put them where the view is good."},
+    {"id": "tw_g_green_150", "text": "Grow 150 hexes to Thriving", "short": "150 Thriving hexes", "type": "hex_level", "key": 5, "target": 150, "reward": {"cubes": 2000000000, "parts": 200}, "why": "That is more green than Pim's grandad ever told of."},
     {
       "id": "tw_sea100",
       "text": "Clean 100% of Tidewell",

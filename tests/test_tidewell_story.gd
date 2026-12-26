@@ -55,18 +55,20 @@ func test_step_ids_are_unique_and_keep_the_save_keys() -> void:
 
 func test_every_step_has_card_text_and_a_known_type() -> void:
 	var types: Array[String] = ["stat", "robot", "hub_level", "tower", "planet_pct", "flag"]
+	var for_goals: Array[String] = ["tier", "hex_level"]
 	var goals: Array = _steps(_route()["goals"])
 	for d: Dictionary in _all_steps():
 		for k: String in ["text", "short", "type", "target"]:
 			assert_true(d.has(k), "%s has %s" % [d["id"], k])
-		assert_true(types.has(str(d["type"])), "%s type %s" % [d["id"], d["type"]])
+		assert_true(types.has(str(d["type"])) or (goals.has(d) and for_goals.has(str(d["type"]))), "%s type %s" % [d["id"], d["type"]])
 		assert_lte(str(d["short"]).length(), 32, "%s short fits the card" % d["id"])
 		if d["id"] != "tw_drive_6":  # its why is data/story_reasons.json by_id
 			# The card writes a goal's pay into "desc" and shows its "why" (Objectives.current()).
 			var field: String = "why" if goals.has(d) else "desc"
 			assert_ne(str(d.get(field, "")), "", "%s has a why" % d["id"])
 			assert_false(field == "why" and d.has("desc"), "%s: a goal's desc is never seen" % d["id"])
-		assert_false((d.get("lines", []) as Array).is_empty(), "%s has a line" % d["id"])
+		if not str(d["id"]).begins_with("tw_g_"):  # after the story WREN only speaks at the marks
+			assert_false((d.get("lines", []) as Array).is_empty(), "%s has a line" % d["id"])
 	for g: Dictionary in goals:
 		assert_true(g.get("reward") is Dictionary, "%s pays a reward" % g["id"])
 		assert_false(str(g["text"]).contains("Verdance"), g["id"])
