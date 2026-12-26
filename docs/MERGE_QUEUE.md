@@ -279,6 +279,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-place-chat-reader` 6119c99d3 (PR 555) | place chats only at the standing landmark |
 | `team/astra-favour-hosts` e1784d53f (PR 556) | the hooks for repairs on Verdance and Ochre |
 | `team/astra-favours-verdance` c700b7134 (PR 557) | six small repairs at Verdance's later bases |
+| `team/astra-codex-new` f9182b8ed (PR 558) | five codex pages for games, races, weather, evenings and small jobs. Nothing opens them yet |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
