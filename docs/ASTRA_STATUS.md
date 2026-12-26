@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:34 UTC
+26 December 2026 · 11:36 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -116,7 +116,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | X06 · repair-prompts | `team/astra-repair-prompts` · [325751d8e](https://github.com/LukeBesel/Greenfall/commit/325751d8e84bc29ff65fc819081c819b2b197c61) | CODE READY | [#560](https://github.com/LukeBesel/Greenfall/pull/560) | 2,142 modeled HUD paths. 1,785 blanks before, zero after. Two added regression checks and independent review. | Godot tests, device switch and focus loss, reload, flight and screens. | Includes the one-time Verdance focus fix found alongside G111. |
 | G119 · favours-guide | `team/astra-favours-guide` | claimed | — | None, starting at `bb76cdf78` | Test: half done, saved, loaded, still shown with its next step | None |
 | G122 · tidewell-camera | `team/astra-tidewell-camera` | claimed | — | None, starting at `bb76cdf78` | A line test from the camera to Lumi at the pad of all 15 bases | None |
-| G128 · colour-blind | `team/astra-colour-blind` | claimed | — | None, starting at `bb76cdf78` | A table; a test per repair | None |
+| G128 · colour-blind | `team/astra-colour-blind` · [183e4ecee](https://github.com/LukeBesel/Greenfall/commit/183e4eceee635cd2c9fb8a171b1af03f3d49eebb) | CODE READY | [#565](https://github.com/LukeBesel/Greenfall/pull/565) | Reviewed five files, 69 call checks, 4,998 silhouette comparisons and 22,464 projected hulls. Five tests added, one extended. | Godot import, shapes and command survey suites, High/Low pictures, quit/load and planet return. | Workbench selected and goal bars share the same shape. Suggest a second edge for goals when the lead next edits Inst.row. |
 | G123 · camera-pads | `team/astra-camera-pads` | claimed | — | None, starting at `bb76cdf78` | The table names base, piece and metres | None |
 | G120 · favours-count | `team/astra-favours-count` | claimed | — | None, starting at `bb76cdf78` | Test with one finished favour per planet | None |
 | G101 · marks-verdance | `team/astra-marks-verdance` | claimed | — | None, starting at `bb76cdf78` | All marks run in a test | None |
