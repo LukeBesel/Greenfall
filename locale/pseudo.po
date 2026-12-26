@@ -27556,8 +27556,8 @@ msgid "A radio mast on the high ridge. Every mine memo passed through it."
 msgstr "[À ŕàðîô màšţ ôñ ţĥé ĥîĝĥ ŕîðĝé. Évéŕý mîñé mémô þàššéð ţĥŕôûĝĥ îţ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[relay_ridge].reason
-msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
-msgstr "[Ŕéļàý Ŕîðĝé þàššéð ôñ évéŕý mémô ţĥé mîñé šéñţ. Îţ màý ĥàvé ķéþţ çôþîéš. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "That dish picked up every memo from the mine. Any copies left?"
+msgstr "[Ţĥàţ ðîšĥ þîçķéð ûþ évéŕý mémô ƒŕôm ţĥé mîñé. Àñý çôþîéš ļéƒţ? ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
@@ -27800,8 +27800,8 @@ msgid "Sheds cut into the ice, where the camp kept a winter of food."
 msgstr "[Šĥéðš çûţ îñţô ţĥé îçé, ŵĥéŕé ţĥé çàmþ ķéþţ à ŵîñţéŕ ôƒ ƒôôð. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[cold_store].reason
-msgid "The Cold Store fed every crew on Rime. They left the shelves full."
-msgstr "[Ţĥé Çôļð Šţôŕé ƒéð évéŕý çŕéŵ ôñ Ŕîmé. Ţĥéý ļéƒţ ţĥé šĥéļvéš ƒûļļ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Those four loading bays once fed every crew on Rime."
+msgstr "[Ţĥôšé ƒôûŕ ļôàðîñĝ bàýš ôñçé ƒéð évéŕý çŕéŵ ôñ Ŕîmé. ~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[cold_store].hint
 msgid "Cold Store. Wake the Store Stack. There is Ice in the sheds to spend."
@@ -28240,8 +28240,8 @@ msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
 msgstr "[À ĥàļţ ôñ ţĥé šñôŵçàţ ŕôàð àçŕôšš ţĥé îçé. Fûéļ ðŕûmš àñð à ŵàîţîñĝ ĥûţ. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[ice_road].reason
-msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
-msgstr "[Ţĥé îçé ŕôàð ŕàñ ƒŕôm ţĥé ðŕîļļ ŕîĝš ţô ţĥé ŵôŕķš. Ţĥéŕé'š à ĥàļţ ĥàļƒŵàý. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Three sledges wait for their snowcat. Someone put it on a pedestal."
+msgstr "[Ţĥŕéé šļéðĝéš ŵàîţ ƒôŕ ţĥéîŕ šñôŵçàţ. Šôméôñé þûţ îţ ôñ à þéðéšţàļ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[ice_road].hint
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
@@ -28404,8 +28404,8 @@ msgid "A second shaft, sunk when the first ran cold."
 msgstr "[À šéçôñð šĥàƒţ, šûñķ ŵĥéñ ţĥé ƒîŕšţ ŕàñ çôļð. ~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[north_shaft].reason
-msgid "One shaft wasn't enough for them. They sank another in the north."
-msgstr "[Ôñé šĥàƒţ ŵàšñ'ţ éñôûĝĥ ƒôŕ ţĥém. Ţĥéý šàñķ àñôţĥéŕ îñ ţĥé ñôŕţĥ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Three carts full of ice still stand on the rails by the second shaft."
+msgstr "[Ţĥŕéé çàŕţš ƒûļļ ôƒ îçé šţîļļ šţàñð ôñ ţĥé ŕàîļš bý ţĥé šéçôñð šĥàƒţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
@@ -29042,8 +29042,8 @@ msgid "A haul truck parked here for years with a full fuel tank. A lizard lives 
 msgstr "[À ĥàûļ ţŕûçķ þàŕķéð ĥéŕé ƒôŕ ýéàŕš ŵîţĥ à ƒûļļ ƒûéļ ţàñķ. À ļîžàŕð ļîvéš ûñðéŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:ochre.hubs[truck_stop].reason
-msgid "We need the truck's fuel for our last flight home."
-msgstr "[Ŵé ñééð ţĥé ţŕûçķ'š ƒûéļ ƒôŕ ôûŕ ļàšţ ƒļîĝĥţ ĥômé. ~~~~~~~~~~~~~~~]"
+msgid "Sand has piled up round the tyres. OH-7 still has fuel for home."
+msgstr "[Šàñð ĥàš þîļéð ûþ ŕôûñð ţĥé ţýŕéš. ÔĤ-7 šţîļļ ĥàš ƒûéļ ƒôŕ ĥômé. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:ochre.hubs[truck_stop].hint
 msgid "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
@@ -29082,8 +29082,8 @@ msgid "Sand melted to glass by the two suns, round the miners' survey mast."
 msgstr "[Šàñð méļţéð ţô ĝļàšš bý ţĥé ţŵô šûñš, ŕôûñð ţĥé mîñéŕš' šûŕvéý màšţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:ochre.hubs[glass_flats].reason
-msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
-msgstr "[Ţĥé šûŕvéý màšţ šàŵ ţĥé ŵĥôļé mîñé ôñçé. Ŕàîšé îţ àñð îţ šééš àļļ éîĝĥţ bàšéš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Glass lies in the sand. Raise the mast to survey all eight bases."
+msgstr "[Ĝļàšš ļîéš îñ ţĥé šàñð. Ŕàîšé ţĥé màšţ ţô šûŕvéý àļļ éîĝĥţ bàšéš. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:ochre.hubs[glass_flats].hint
 msgid "Sun-Glass Flats. Wake the survey mast by the big sheet of glass."
@@ -29142,8 +29142,8 @@ msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr "[Çôŕŕàñ'š ŕîĝ. Ŵàķé ţĥé Bûçķéţ Çŕàñé àñð îţ çàñ ļîƒţ šîļţ îñšţéàð ôƒ ôŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[corran_rig].reason
-msgid "This rig dug the seabed bare. Its crane can put some of it back."
-msgstr "[Ţĥîš ŕîĝ ðûĝ ţĥé šéàbéð bàŕé. Îţš çŕàñé çàñ þûţ šômé ôƒ îţ bàçķ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "The bucket chain scraped the seabed. Wake the crane to lift silt."
+msgstr "[Ţĥé bûçķéţ çĥàîñ šçŕàþéð ţĥé šéàbéð. Ŵàķé ţĥé çŕàñé ţô ļîƒţ šîļţ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
 msgid "The Ore Barge"
@@ -29354,8 +29354,8 @@ msgid "The ferry dock. Wake the Ferry Crane and the raft can carry bales between
 msgstr "[Ţĥé ƒéŕŕý ðôçķ. Ŵàķé ţĥé Féŕŕý Çŕàñé àñð ţĥé ŕàƒţ çàñ çàŕŕý bàļéš béţŵééñ îšļàñðš. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[ferry_dock].reason
-msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
-msgstr "[Ţĥé ƒéŕŕý ĵôîñéð ţĥéšé îšļàñðš ôñçé. Îţš ðôçķ îš ţĥé ŵàý ţô ţĥé ôûţéŕ ôñéš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The ferry to the outer islands still has its ramp down."
+msgstr "[Ţĥé ƒéŕŕý ţô ţĥé ôûţéŕ îšļàñðš šţîļļ ĥàš îţš ŕàmþ ðôŵñ. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[kelp_shallows].chain[kelp].text
 msgid "Plant kelp along the shore: %d / %d"
@@ -29574,8 +29574,8 @@ msgid "Corran's last rig. Wake the Far Crane and the furthest shallows get a cre
 msgstr "[Çôŕŕàñ'š ļàšţ ŕîĝ. Ŵàķé ţĥé Fàŕ Çŕàñé àñð ţĥé ƒûŕţĥéšţ šĥàļļôŵš ĝéţ à çŕéŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.hubs[far_rig].reason
-msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
-msgstr "[Ţĥé ļàšţ ŕîĝ Çôŕŕàñ bûîļţ, þàšţ ţĥé éðĝé ôƒ ţĥé çĥàŕţš. Ñôbôðý çàmé bàçķ ƒôŕ îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Four buoys mark Corran's last rig. The supply boat's still tied up."
+msgstr "[Fôûŕ bûôýš màŕķ Çôŕŕàñ'š ļàšţ ŕîĝ. Ţĥé šûþþļý bôàţ'š šţîļļ ţîéð ûþ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:tidewell.tagline
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
@@ -29610,8 +29610,8 @@ msgid "Clear the coil yard, then wake the Gantry Crane."
 msgstr "[Çļéàŕ ţĥé çôîļ ýàŕð, ţĥéñ ŵàķé ţĥé Ĝàñţŕý Çŕàñé. ~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[coilworks].reason
-msgid "This mill's crane still has power. A crew here can use it."
-msgstr "[Ţĥîš mîļļ'š çŕàñé šţîļļ ĥàš þôŵéŕ. À çŕéŵ ĥéŕé çàñ ûšé îţ. ~~~~~~~~~~~~~~~~~]"
+msgid "A coil of steel waits under the hook. The crane still has power."
+msgstr "[À çôîļ ôƒ šţééļ ŵàîţš ûñðéŕ ţĥé ĥôôķ. Ţĥé çŕàñé šţîļļ ĥàš þôŵéŕ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
 msgid "Find the canteen's chairs: %d / %d"
@@ -29962,8 +29962,8 @@ msgid "Clear a path to the turntable, then wake the Roundhouse."
 msgstr "[Çļéàŕ à þàţĥ ţô ţĥé ţûŕñţàbļé, ţĥéñ ŵàķé ţĥé Ŕôûñðĥôûšé. ~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].reason
-msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
-msgstr "[Ţĥé ļàšţ šţôþ ôñ ţĥé ôŕé ļîñé. Fŕéšĥ ŵĥééļ ţŕàçķš ŕûñ ŕîĝĥţ ûþ ţô îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Fresh wheel tracks lead to the turntable. Who moved the engine?"
+msgstr "[Fŕéšĥ ŵĥééļ ţŕàçķš ļéàð ţô ţĥé ţûŕñţàbļé. Ŵĥô môvéð ţĥé éñĝîñé? ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].text
 msgid "Water the numbered pots: %d / %d"
@@ -29998,8 +29998,8 @@ msgid "Walk in between the banks, then wake the Glass Face."
 msgstr "[Ŵàļķ îñ béţŵééñ ţĥé bàñķš, ţĥéñ ŵàķé ţĥé Ĝļàšš Fàçé. ~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].reason
-msgid "There are numbered pots on this bank as well. They need water."
-msgstr "[Ţĥéŕé àŕé ñûmbéŕéð þôţš ôñ ţĥîš bàñķ àš ŵéļļ. Ţĥéý ñééð ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~]"
+msgid "Black glass lines the cut. Eight more pots need water."
+msgstr "[Bļàçķ ĝļàšš ļîñéš ţĥé çûţ. Éîĝĥţ môŕé þôţš ñééð ŵàţéŕ. ~~~~~~~~~~~~~~~~]"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].text
 msgid "Plant the fruit trees: %d / %d"

@@ -27559,8 +27559,8 @@ msgid "A radio mast on the high ridge. Every mine memo passed through it."
 msgstr "Um mastro de rádio no alto da serra. Todo memorando da mina passava por ele."
 
 #: data/planets.json:rime.hubs[relay_ridge].reason
-msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
-msgstr "A Serra do Retransmissor repassava cada memorando da mina. Talvez tenha guardado cópias."
+msgid "That dish picked up every memo from the mine. Any copies left?"
+msgstr "A parabólica recebia os memorandos da mina. Sobrou alguma cópia?"
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
@@ -27803,8 +27803,8 @@ msgid "Sheds cut into the ice, where the camp kept a winter of food."
 msgstr "Galpões escavados no gelo, onde o acampamento guardava comida para um inverno inteiro."
 
 #: data/planets.json:rime.hubs[cold_store].reason
-msgid "The Cold Store fed every crew on Rime. They left the shelves full."
-msgstr "A Câmara Fria alimentava todas as equipes de Rime. Deixaram as prateleiras cheias."
+msgid "Those four loading bays once fed every crew on Rime."
+msgstr "A comida de todas as equipes de Rime passava por aquelas quatro docas."
 
 #: data/planets.json:rime.hubs[cold_store].hint
 msgid "Cold Store. Wake the Store Stack. There is Ice in the sheds to spend."
@@ -28243,8 +28243,8 @@ msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
 msgstr "Uma parada na estrada dos tratores de neve sobre o gelo. Tambores de combustível e um abrigo de espera."
 
 #: data/planets.json:rime.hubs[ice_road].reason
-msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
-msgstr "A estrada de gelo ia das sondas até a usina. Há uma parada no meio do caminho."
+msgid "Three sledges wait for their snowcat. Someone put it on a pedestal."
+msgstr "Três trenós esperam pelo trator de neve. Alguém o pôs num pedestal."
 
 #: data/planets.json:rime.hubs[ice_road].hint
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
@@ -28407,8 +28407,8 @@ msgid "A second shaft, sunk when the first ran cold."
 msgstr "Um segundo poço, aberto quando o primeiro esfriou."
 
 #: data/planets.json:rime.hubs[north_shaft].reason
-msgid "One shaft wasn't enough for them. They sank another in the north."
-msgstr "Um poço não foi o bastante para eles. Abriram outro no norte."
+msgid "Three carts full of ice still stand on the rails by the second shaft."
+msgstr "Junto ao segundo poço, três vagonetas cheias de gelo ainda estão nos trilhos."
 
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
@@ -29045,8 +29045,8 @@ msgid "A haul truck parked here for years with a full fuel tank. A lizard lives 
 msgstr "Um caminhão de mineração está aqui há anos com o tanque cheio. Um lagarto mora embaixo dele."
 
 #: data/planets.json:ochre.hubs[truck_stop].reason
-msgid "We need the truck's fuel for our last flight home."
-msgstr "Precisamos do combustível do caminhão para o último voo para casa."
+msgid "Sand has piled up round the tyres. OH-7 still has fuel for home."
+msgstr "A areia se acumulou nos pneus. O OH-7 ainda tem combustível para a volta."
 
 #: data/planets.json:ochre.hubs[truck_stop].hint
 msgid "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
@@ -29085,8 +29085,8 @@ msgid "Sand melted to glass by the two suns, round the miners' survey mast."
 msgstr "Areia que os dois sóis transformaram em vidro, em volta do mastro dos mineradores."
 
 #: data/planets.json:ochre.hubs[glass_flats].reason
-msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
-msgstr "Do mastro de topografia dava para ver a mina inteira. Levante-o e ele verá as oito bases."
+msgid "Glass lies in the sand. Raise the mast to survey all eight bases."
+msgstr "Há vidro na areia. Erga o mastro para avistar as oito bases."
 
 #: data/planets.json:ochre.hubs[glass_flats].hint
 msgid "Sun-Glass Flats. Wake the survey mast by the big sheet of glass."
@@ -29145,8 +29145,8 @@ msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr "A plataforma de Corran. Desperte o Guindaste de caçamba e ele tira lodo em vez de minério."
 
 #: data/planets.json:tidewell.hubs[corran_rig].reason
-msgid "This rig dug the seabed bare. Its crane can put some of it back."
-msgstr "Esta plataforma escavou todo o fundo do mar. O guindaste pode recuperar parte dele."
+msgid "The bucket chain scraped the seabed. Wake the crane to lift silt."
+msgstr "As caçambas rasparam o fundo. Acorde o guindaste para tirar o lodo."
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
 msgid "The Ore Barge"
@@ -29357,8 +29357,8 @@ msgid "The ferry dock. Wake the Ferry Crane and the raft can carry bales between
 msgstr "O cais da balsa. Desperte o Guindaste da balsa e ela poderá levar fardos entre as ilhas."
 
 #: data/planets.json:tidewell.hubs[ferry_dock].reason
-msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
-msgstr "A balsa ligava estas ilhas. Do cais dela se chega às mais distantes."
+msgid "The ferry to the outer islands still has its ramp down."
+msgstr "A rampa da balsa para as ilhas mais distantes continua abaixada."
 
 #: data/planets.json:tidewell.hubs[kelp_shallows].chain[kelp].text
 msgid "Plant kelp along the shore: %d / %d"
@@ -29577,8 +29577,8 @@ msgid "Corran's last rig. Wake the Far Crane and the furthest shallows get a cre
 msgstr "A última plataforma de Corran. Desperte o Guindaste distante e as águas rasas mais longínquas ganham uma equipe."
 
 #: data/planets.json:tidewell.hubs[far_rig].reason
-msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
-msgstr "A última plataforma que Corran construiu, além das cartas. Ninguém voltou para buscá-la."
+msgid "Four buoys mark Corran's last rig. The supply boat's still tied up."
+msgstr "Quatro boias cercam a última plataforma de Corran. O barco segue amarrado."
 
 #: data/planets.json:tidewell.tagline
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
@@ -29613,8 +29613,8 @@ msgid "Clear the coil yard, then wake the Gantry Crane."
 msgstr "Limpe o pátio de bobinas e desperte o Guindaste de pórtico."
 
 #: data/planets.json:anvil.hubs[coilworks].reason
-msgid "This mill's crane still has power. A crew here can use it."
-msgstr "O guindaste desta laminadora ainda tem energia. Uma equipe aqui pode usá-lo."
+msgid "A coil of steel waits under the hook. The crane still has power."
+msgstr "Uma bobina de aço espera sob o gancho. O guindaste ainda tem energia."
 
 #: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
 msgid "Find the canteen's chairs: %d / %d"
@@ -29965,8 +29965,8 @@ msgid "Clear a path to the turntable, then wake the Roundhouse."
 msgstr "Abra caminho até o girador e desperte a Rotunda."
 
 #: data/planets.json:anvil.hubs[roundhouse_end].reason
-msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
-msgstr "A última parada da linha de minério. Marcas de rodas recentes vão bem até lá."
+msgid "Fresh wheel tracks lead to the turntable. Who moved the engine?"
+msgstr "Marcas recentes de rodas vão até o girador. Quem mexeu na locomotiva?"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].text
 msgid "Water the numbered pots: %d / %d"
@@ -30001,8 +30001,8 @@ msgid "Walk in between the banks, then wake the Glass Face."
 msgstr "Entre pelos barrancos e desperte a Parede de vidro."
 
 #: data/planets.json:anvil.hubs[blackglass_cut].reason
-msgid "There are numbered pots on this bank as well. They need water."
-msgstr "Neste barranco também há vasos numerados. Eles precisam de água."
+msgid "Black glass lines the cut. Eight more pots need water."
+msgstr "Vidro preto nas paredes do corte. Faltam oito vasos para regar."
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].text
 msgid "Plant the fruit trees: %d / %d"
@@ -49559,6 +49559,42 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
+#~ msgstr "A Serra do Retransmissor repassava cada memorando da mina. Talvez tenha guardado cópias."
+
+#~ msgid "The Cold Store fed every crew on Rime. They left the shelves full."
+#~ msgstr "A Câmara Fria alimentava todas as equipes de Rime. Deixaram as prateleiras cheias."
+
+#~ msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
+#~ msgstr "A estrada de gelo ia das sondas até a usina. Há uma parada no meio do caminho."
+
+#~ msgid "One shaft wasn't enough for them. They sank another in the north."
+#~ msgstr "Um poço não foi o bastante para eles. Abriram outro no norte."
+
+#~ msgid "We need the truck's fuel for our last flight home."
+#~ msgstr "Precisamos do combustível do caminhão para o último voo para casa."
+
+#~ msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
+#~ msgstr "Do mastro de topografia dava para ver a mina inteira. Levante-o e ele verá as oito bases."
+
+#~ msgid "This rig dug the seabed bare. Its crane can put some of it back."
+#~ msgstr "Esta plataforma escavou todo o fundo do mar. O guindaste pode recuperar parte dele."
+
+#~ msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
+#~ msgstr "A balsa ligava estas ilhas. Do cais dela se chega às mais distantes."
+
+#~ msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
+#~ msgstr "A última plataforma que Corran construiu, além das cartas. Ninguém voltou para buscá-la."
+
+#~ msgid "This mill's crane still has power. A crew here can use it."
+#~ msgstr "O guindaste desta laminadora ainda tem energia. Uma equipe aqui pode usá-lo."
+
+#~ msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
+#~ msgstr "A última parada da linha de minério. Marcas de rodas recentes vão bem até lá."
+
+#~ msgid "There are numbered pots on this bank as well. They need water."
+#~ msgstr "Neste barranco também há vasos numerados. Eles precisam de água."
 
 #~ msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
 #~ msgstr "A sucata vale menos aqui, Lumi, então seus fardos rendem %d%% do preço normal antes dos bônus."

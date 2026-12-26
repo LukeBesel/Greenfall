@@ -27525,8 +27525,8 @@ msgid "A radio mast on the high ridge. Every mine memo passed through it."
 msgstr "高い尾根に立つ無線マスト。鉱山の通達はすべてここを通った。"
 
 #: data/planets.json:rime.hubs[relay_ridge].reason
-msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
-msgstr "中継所の尾根は、鉱山の通達をすべて中継していた。写しが残っているかもしれない。"
+msgid "That dish picked up every memo from the mine. Any copies left?"
+msgstr "鉱山の通達は全部あのアンテナで受けていた。写しは残ってるかな？"
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
@@ -27769,8 +27769,8 @@ msgid "Sheds cut into the ice, where the camp kept a winter of food."
 msgstr "氷をくり抜いた倉庫。キャンプはここにひと冬ぶんの食料を蓄えていた。"
 
 #: data/planets.json:rime.hubs[cold_store].reason
-msgid "The Cold Store fed every crew on Rime. They left the shelves full."
-msgstr "冷蔵倉庫はRimeの作業員みんなの食事をまかなっていた。棚はいっぱいのまま残されている。"
+msgid "Those four loading bays once fed every crew on Rime."
+msgstr "Rimeのみんなの食料は、あの四つの搬入口を通って届いたんだ。"
 
 #: data/planets.json:rime.hubs[cold_store].hint
 msgid "Cold Store. Wake the Store Stack. There is Ice in the sheds to spend."
@@ -28209,8 +28209,8 @@ msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
 msgstr "氷原を横切る雪上車の道にある停留所。燃料のドラム缶と待合小屋がある。"
 
 #: data/planets.json:rime.hubs[ice_road].reason
-msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
-msgstr "氷の道は掘削装置から工場まで続いていた。途中に停留所があるよ。"
+msgid "Three sledges wait for their snowcat. Someone put it on a pedestal."
+msgstr "そりが三台、雪上車を待ってる。誰かが台座に載せちゃったよ。"
 
 #: data/planets.json:rime.hubs[ice_road].hint
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
@@ -28373,8 +28373,8 @@ msgid "A second shaft, sunk when the first ran cold."
 msgstr "最初の坑が冷えきったあとに掘られた、2本目の縦坑。"
 
 #: data/planets.json:rime.hubs[north_shaft].reason
-msgid "One shaft wasn't enough for them. They sank another in the north."
-msgstr "縦坑1本では満足できなかったんだね。北にもう1本掘っている。"
+msgid "Three carts full of ice still stand on the rails by the second shaft."
+msgstr "二つ目の縦坑のそばの線路に、氷を積んだトロッコが三台残ってる。"
 
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
@@ -29011,8 +29011,8 @@ msgid "A haul truck parked here for years with a full fuel tank. A lizard lives 
 msgstr "満タンのまま何年も止まっている鉱山ダンプ。下にトカゲが住んでいるよ。"
 
 #: data/planets.json:ochre.hubs[truck_stop].reason
-msgid "We need the truck's fuel for our last flight home."
-msgstr "最後の飛行で家に帰るには、あのトラックの燃料がいるんだ。"
+msgid "Sand has piled up round the tyres. OH-7 still has fuel for home."
+msgstr "OH-7のタイヤの周りに砂が積もってる。帰りの燃料はまだタンクにあるよ。"
 
 #: data/planets.json:ochre.hubs[truck_stop].hint
 msgid "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
@@ -29051,8 +29051,8 @@ msgid "Sand melted to glass by the two suns, round the miners' survey mast."
 msgstr "ふたつの太陽が砂を溶かしてできたガラス。採掘者たちの測量マストを囲んでいる。"
 
 #: data/planets.json:ochre.hubs[glass_flats].reason
-msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
-msgstr "測量マストからは昔、鉱山全体が見えた。立て直せば、八つの基地がすべて見える。"
+msgid "Glass lies in the sand. Raise the mast to survey all eight bases."
+msgstr "砂の上にガラスが散ってる。マストを立てれば八つの基地が見渡せるよ。"
 
 #: data/planets.json:ochre.hubs[glass_flats].hint
 msgid "Sun-Glass Flats. Wake the survey mast by the big sheet of glass."
@@ -29111,8 +29111,8 @@ msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr "Corranのリグ。バケットクレーンを起こして、今度は鉱石の代わりに泥をすくおう。"
 
 #: data/planets.json:tidewell.hubs[corran_rig].reason
-msgid "This rig dug the seabed bare. Its crane can put some of it back."
-msgstr "このリグが海底を削り尽くしたんだ。クレーンで少しは元に戻せるよ。"
+msgid "The bucket chain scraped the seabed. Wake the crane to lift silt."
+msgstr "あのバケットの列が海底を削ったんだ。クレーンを起こして泥をすくおう。"
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
 msgid "The Ore Barge"
@@ -29323,8 +29323,8 @@ msgid "The ferry dock. Wake the Ferry Crane and the raft can carry bales between
 msgstr "渡し場。渡し場のクレーンを起こせば、いかだで島から島へベールを運べる。"
 
 #: data/planets.json:tidewell.hubs[ferry_dock].reason
-msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
-msgstr "昔はフェリーが島々をつないでいた。ここの渡し場が、外の島々への道になる。"
+msgid "The ferry to the outer islands still has its ramp down."
+msgstr "遠くの島々へ渡るフェリーは、まだスロープを下ろしたままだよ。"
 
 #: data/planets.json:tidewell.hubs[kelp_shallows].chain[kelp].text
 msgid "Plant kelp along the shore: %d / %d"
@@ -29543,8 +29543,8 @@ msgid "Corran's last rig. Wake the Far Crane and the furthest shallows get a cre
 msgstr "Corranの最後のリグ。沖のクレーンを起こせば、一番遠い浅瀬にもクルーが来る。"
 
 #: data/planets.json:tidewell.hubs[far_rig].reason
-msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
-msgstr "海図の外にある、Corranが最後に建てたリグ。誰も取りに戻らなかった。"
+msgid "Four buoys mark Corran's last rig. The supply boat's still tied up."
+msgstr "Corranの最後のリグを囲む四つのブイ。補給船もまだつないである。"
 
 #: data/planets.json:tidewell.tagline
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
@@ -29579,8 +29579,8 @@ msgid "Clear the coil yard, then wake the Gantry Crane."
 msgstr "コイル置き場を片づけて、ガントリークレーンを起こそう。"
 
 #: data/planets.json:anvil.hubs[coilworks].reason
-msgid "This mill's crane still has power. A crew here can use it."
-msgstr "この工場のクレーンには、まだ電気が来ている。ここにクルーがいれば使えるよ。"
+msgid "A coil of steel waits under the hook. The crane still has power."
+msgstr "フックの下には鋼のコイルが一つ。クレーンにはまだ電気が来てるよ。"
 
 #: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
 msgid "Find the canteen's chairs: %d / %d"
@@ -29931,8 +29931,8 @@ msgid "Clear a path to the turntable, then wake the Roundhouse."
 msgstr "転車台までの道を片づけて、扇形車庫を起こそう。"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].reason
-msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
-msgstr "鉱石を運ぶ路線の最後の駅。新しい車輪の跡が、すぐそばまで続いている。"
+msgid "Fresh wheel tracks lead to the turntable. Who moved the engine?"
+msgstr "転車台まで新しい車輪の跡が続いてる。誰が機関車を動かしたんだろう？"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].text
 msgid "Water the numbered pots: %d / %d"
@@ -29967,8 +29967,8 @@ msgid "Walk in between the banks, then wake the Glass Face."
 msgstr "土手のあいだに入って、ガラスの壁を目覚めさせよう。"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].reason
-msgid "There are numbered pots on this bank as well. They need water."
-msgstr "この土手にも、番号つきの植木鉢がある。水をあげよう。"
+msgid "Black glass lines the cut. Eight more pots need water."
+msgstr "切り通しの壁は黒いガラスだ。水をやる鉢があと八つあるよ。"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].text
 msgid "Plant the fruit trees: %d / %d"
@@ -49525,6 +49525,42 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
+#~ msgstr "中継所の尾根は、鉱山の通達をすべて中継していた。写しが残っているかもしれない。"
+
+#~ msgid "The Cold Store fed every crew on Rime. They left the shelves full."
+#~ msgstr "冷蔵倉庫はRimeの作業員みんなの食事をまかなっていた。棚はいっぱいのまま残されている。"
+
+#~ msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
+#~ msgstr "氷の道は掘削装置から工場まで続いていた。途中に停留所があるよ。"
+
+#~ msgid "One shaft wasn't enough for them. They sank another in the north."
+#~ msgstr "縦坑1本では満足できなかったんだね。北にもう1本掘っている。"
+
+#~ msgid "We need the truck's fuel for our last flight home."
+#~ msgstr "最後の飛行で家に帰るには、あのトラックの燃料がいるんだ。"
+
+#~ msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
+#~ msgstr "測量マストからは昔、鉱山全体が見えた。立て直せば、八つの基地がすべて見える。"
+
+#~ msgid "This rig dug the seabed bare. Its crane can put some of it back."
+#~ msgstr "このリグが海底を削り尽くしたんだ。クレーンで少しは元に戻せるよ。"
+
+#~ msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
+#~ msgstr "昔はフェリーが島々をつないでいた。ここの渡し場が、外の島々への道になる。"
+
+#~ msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
+#~ msgstr "海図の外にある、Corranが最後に建てたリグ。誰も取りに戻らなかった。"
+
+#~ msgid "This mill's crane still has power. A crew here can use it."
+#~ msgstr "この工場のクレーンには、まだ電気が来ている。ここにクルーがいれば使えるよ。"
+
+#~ msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
+#~ msgstr "鉱石を運ぶ路線の最後の駅。新しい車輪の跡が、すぐそばまで続いている。"
+
+#~ msgid "There are numbered pots on this bank as well. They need water."
+#~ msgstr "この土手にも、番号つきの植木鉢がある。水をあげよう。"
 
 #~ msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
 #~ msgstr "ここはスクラップが安いから、Lumiのベールはボーナスを足す前だといつもの%d%%の値段なんだ。"

@@ -27525,8 +27525,8 @@ msgid "A radio mast on the high ridge. Every mine memo passed through it."
 msgstr "高高山脊上的一座无线电桅杆。矿场的每份通知都经它转发。"
 
 #: data/planets.json:rime.hubs[relay_ridge].reason
-msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
-msgstr "中继山脊转发过矿场发出的每份通知。也许还留着副本。"
+msgid "That dish picked up every memo from the mine. Any copies left?"
+msgstr "矿场的每份通知都由那面天线接收。还留着副本吗？"
 
 #: data/planets.json:rime.hubs[relay_ridge].hint
 msgid "Relay Ridge. Wake the Relay Mast and we can read who signed the orders."
@@ -27769,8 +27769,8 @@ msgid "Sheds cut into the ice, where the camp kept a winter of food."
 msgstr "凿进冰层的棚屋，营地在这里存放过一整个冬天的食物。"
 
 #: data/planets.json:rime.hubs[cold_store].reason
-msgid "The Cold Store fed every crew on Rime. They left the shelves full."
-msgstr "冷库供应过 Rime 上每一支队伍的伙食。他们走时，货架还是满的。"
+msgid "Those four loading bays once fed every crew on Rime."
+msgstr "Rime 各支队伍的口粮以前都从那四个装卸口运来。"
 
 #: data/planets.json:rime.hubs[cold_store].hint
 msgid "Cold Store. Wake the Store Stack. There is Ice in the sheds to spend."
@@ -28209,8 +28209,8 @@ msgid "A halt on the snowcat road across the ice. Fuel drums and a waiting hut."
 msgstr "横穿冰原的雪地车道上的一处驿站。几只燃料桶，一间候车小屋。"
 
 #: data/planets.json:rime.hubs[ice_road].reason
-msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
-msgstr "冰路从钻机一直通到工厂。半路上有一处驿站。"
+msgid "Three sledges wait for their snowcat. Someone put it on a pedestal."
+msgstr "三辆雪橇还在等雪地车。谁把车摆上了底座？"
 
 #: data/planets.json:rime.hubs[ice_road].hint
 msgid "Ice Road Halt. Wake the Road Snowcat. The road crew left Parts in the hut."
@@ -28373,8 +28373,8 @@ msgid "A second shaft, sunk when the first ran cold."
 msgstr "第二口竖井，在第一口冷下来之后开凿。"
 
 #: data/planets.json:rime.hubs[north_shaft].reason
-msgid "One shaft wasn't enough for them. They sank another in the north."
-msgstr "一口竖井满足不了他们。他们在北边又开了一口。"
+msgid "Three carts full of ice still stand on the rails by the second shaft."
+msgstr "第二口竖井旁，轨道上还停着三辆装满冰的矿车。"
 
 #: data/planets.json:rime.hubs[north_shaft].hint
 msgid "North Shaft. Wake the North Headframe. They chalked every load on the wall."
@@ -29011,8 +29011,8 @@ msgid "A haul truck parked here for years with a full fuel tank. A lizard lives 
 msgstr "一辆加满油的矿用卡车在这里停了好几年。车底住着一只蜥蜴。"
 
 #: data/planets.json:ochre.hubs[truck_stop].reason
-msgid "We need the truck's fuel for our last flight home."
-msgstr "我们最后一次飞回家，需要这辆卡车的燃料。"
+msgid "Sand has piled up round the tyres. OH-7 still has fuel for home."
+msgstr "OH-7 的轮胎边堆满了沙子，油箱里还有回家要用的燃料。"
 
 #: data/planets.json:ochre.hubs[truck_stop].hint
 msgid "Truck Stop OH-7. Clear the trash off the truck. Mind the lizard."
@@ -29051,8 +29051,8 @@ msgid "Sand melted to glass by the two suns, round the miners' survey mast."
 msgstr "矿工的测绘桅杆四周，沙子被两颗太阳熔成了玻璃。"
 
 #: data/planets.json:ochre.hubs[glass_flats].reason
-msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
-msgstr "从测绘桅杆上曾经能看到整座矿场。把它竖起来，就能看到全部八座基地。"
+msgid "Glass lies in the sand. Raise the mast to survey all eight bases."
+msgstr "沙地上散落着玻璃。把测绘桅杆竖起来，就能看到全部八座基地。"
 
 #: data/planets.json:ochre.hubs[glass_flats].hint
 msgid "Sun-Glass Flats. Wake the survey mast by the big sheet of glass."
@@ -29111,8 +29111,8 @@ msgid "Corran's rig. Wake the Bucket Crane and it can lift silt instead of ore."
 msgstr "Corran 的平台。唤醒抓斗起重机，这回让它抓淤泥，不抓矿石。"
 
 #: data/planets.json:tidewell.hubs[corran_rig].reason
-msgid "This rig dug the seabed bare. Its crane can put some of it back."
-msgstr "这座平台把海底挖空了。用它的起重机能填回去一些。"
+msgid "The bucket chain scraped the seabed. Wake the crane to lift silt."
+msgstr "那排挖斗刮过海床。唤醒起重机，清走淤泥吧。"
 
 #: data/planets.json:tidewell.hubs[ore_barge].name
 msgid "The Ore Barge"
@@ -29323,8 +29323,8 @@ msgid "The ferry dock. Wake the Ferry Crane and the raft can carry bales between
 msgstr "渡口。唤醒渡口起重机，木筏就能在岛屿之间运送捆包。"
 
 #: data/planets.json:tidewell.hubs[ferry_dock].reason
-msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
-msgstr "从前渡船把这些岛连在一起。从这个渡口可以去往外围的岛屿。"
+msgid "The ferry to the outer islands still has its ramp down."
+msgstr "开往外围岛屿的渡船还没收起跳板。"
 
 #: data/planets.json:tidewell.hubs[kelp_shallows].chain[kelp].text
 msgid "Plant kelp along the shore: %d / %d"
@@ -29543,8 +29543,8 @@ msgid "Corran's last rig. Wake the Far Crane and the furthest shallows get a cre
 msgstr "Corran 的最后一座平台。唤醒远海起重机，最远的浅滩也会有一支队伍。"
 
 #: data/planets.json:tidewell.hubs[far_rig].reason
-msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
-msgstr "Corran 建的最后一座平台，在海图之外。没有人回来找过它。"
+msgid "Four buoys mark Corran's last rig. The supply boat's still tied up."
+msgstr "四座浮标围着 Corran 最后一座平台。补给船还系在那里。"
 
 #: data/planets.json:tidewell.tagline
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
@@ -29579,8 +29579,8 @@ msgid "Clear the coil yard, then wake the Gantry Crane."
 msgstr "清理钢卷场，然后唤醒龙门吊。"
 
 #: data/planets.json:anvil.hubs[coilworks].reason
-msgid "This mill's crane still has power. A crew here can use it."
-msgstr "这座轧钢厂的吊车还有电。这里的队伍用得上它。"
+msgid "A coil of steel waits under the hook. The crane still has power."
+msgstr "吊钩下有一卷钢板。吊车还有电。"
 
 #: data/planets.json:anvil.hubs[furnace_row].chain[chairs].text
 msgid "Find the canteen's chairs: %d / %d"
@@ -29931,8 +29931,8 @@ msgid "Clear a path to the turntable, then wake the Roundhouse."
 msgstr "清出一条通往转车台的路，然后唤醒机车库。"
 
 #: data/planets.json:anvil.hubs[roundhouse_end].reason
-msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
-msgstr "运矿线的最后一站。新鲜的车轮印一直延伸到门口。"
+msgid "Fresh wheel tracks lead to the turntable. Who moved the engine?"
+msgstr "新鲜的车轮印一直通到转车台。谁挪动了机车？"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].chain[pots].text
 msgid "Water the numbered pots: %d / %d"
@@ -29967,8 +29967,8 @@ msgid "Walk in between the banks, then wake the Glass Face."
 msgstr "从两边的坡壁之间走进去，然后唤醒玻璃壁。"
 
 #: data/planets.json:anvil.hubs[blackglass_cut].reason
-msgid "There are numbered pots on this bank as well. They need water."
-msgstr "这面坡上也有带编号的花盆。它们需要浇水。"
+msgid "Black glass lines the cut. Eight more pots need water."
+msgstr "岩壁上覆着黑玻璃。还有八盆花要浇水。"
 
 #: data/planets.json:anvil.hubs[pipe_orchard].chain[orchard].text
 msgid "Plant the fruit trees: %d / %d"
@@ -49525,6 +49525,42 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Relay Ridge passed on every memo the mine sent. It may have kept copies."
+#~ msgstr "中继山脊转发过矿场发出的每份通知。也许还留着副本。"
+
+#~ msgid "The Cold Store fed every crew on Rime. They left the shelves full."
+#~ msgstr "冷库供应过 Rime 上每一支队伍的伙食。他们走时，货架还是满的。"
+
+#~ msgid "The ice road ran from the drill rigs to the works. There's a halt halfway."
+#~ msgstr "冰路从钻机一直通到工厂。半路上有一处驿站。"
+
+#~ msgid "One shaft wasn't enough for them. They sank another in the north."
+#~ msgstr "一口竖井满足不了他们。他们在北边又开了一口。"
+
+#~ msgid "We need the truck's fuel for our last flight home."
+#~ msgstr "我们最后一次飞回家，需要这辆卡车的燃料。"
+
+#~ msgid "The survey mast saw the whole mine once. Raise it and it sees all eight bases."
+#~ msgstr "从测绘桅杆上曾经能看到整座矿场。把它竖起来，就能看到全部八座基地。"
+
+#~ msgid "This rig dug the seabed bare. Its crane can put some of it back."
+#~ msgstr "这座平台把海底挖空了。用它的起重机能填回去一些。"
+
+#~ msgid "The ferry joined these islands once. Its dock is the way to the outer ones."
+#~ msgstr "从前渡船把这些岛连在一起。从这个渡口可以去往外围的岛屿。"
+
+#~ msgid "The last rig Corran built, past the edge of the charts. Nobody came back for it."
+#~ msgstr "Corran 建的最后一座平台，在海图之外。没有人回来找过它。"
+
+#~ msgid "This mill's crane still has power. A crew here can use it."
+#~ msgstr "这座轧钢厂的吊车还有电。这里的队伍用得上它。"
+
+#~ msgid "The last stop on the ore line. Fresh wheel tracks run right up to it."
+#~ msgstr "运矿线的最后一站。新鲜的车轮印一直延伸到门口。"
+
+#~ msgid "There are numbered pots on this bank as well. They need water."
+#~ msgstr "这面坡上也有带编号的花盆。它们需要浇水。"
 
 #~ msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
 #~ msgstr "这里的废料不值钱，Lumi，所以不算加成，你的捆包只能卖到平时价格的 %d%%。"
