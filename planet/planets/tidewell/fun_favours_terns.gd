@@ -18,6 +18,8 @@ var _posts: Array[Node3D] = []
 var _terns: Array[Node3D] = []
 var _low: Array[float] = [0.0, 0.0, 0.0]   # 0 high over the post, 1 down
 var _tin: bool = false
+var _box_at := Transform3D.IDENTITY
+var _room := false
 var _sat: float = -1.0                     # so long on his head
 var _over: float = -1.0                    # 0 to 1, from his head to the post
 var _t: float = 0.0
@@ -31,7 +33,7 @@ func moment() -> bool:
 
 
 func place_keys() -> Array[String]:
-	return ["post1", "post2"]
+	return ["post1", "post2", "box"]
 
 
 func put_away() -> void:
@@ -49,8 +51,20 @@ func named(k: int) -> bool:
 
 func lay_out() -> void:
 	var here: Transform3D = facing(at, fun.pad(site))
+	# Plan before drawing. If a satellite or its tin would be in water,
+	# the host can discard the centre and try the next stretch of coast.
+	var plan: Array[Transform3D] = [here]
+	var avoid: Array[Vector3] = host.call("taken_on", site)
+	var reach: TargetReach = TargetReach.for_world(fun.world, true)
+	for k: int in [1, 2]:
+		var xf: Transform3D = _post_place(here, k, plan, avoid, reach)
+		if xf.origin == Vector3.ZERO:
+			return
+		plan.append(xf)
+		await StoryScene.frame(self)
+	_room = true
 	for k: int in 3:
-		var post: Node3D = put(Node3D.new(), _post_place(here, k))
+		var post: Node3D = put(Node3D.new(), plan[k])
 		_posts.append(post)
 		if not is_done():
 			fun.make_room(post.global_position, PropsB.RING_M + 0.6)
@@ -60,33 +74,71 @@ func lay_out() -> void:
 		await StoryScene.frame(self)
 	if is_done():
 		return
-	var box: Node3D = put(PropsB.sardines(), beside(_posts[2].global_transform, 3.9, 1.6))
+	var box: Node3D = put(PropsB.sardines(), _box_at)
 	usable(box, 1.9, func() -> String: return tr("put the sardines back") if _tin else tr("take a tin of sardines"), _take_tin, _can_take_tin)
 
 
-## In a row; where the sea or the base is in the way, nearer.
-func _post_place(here: Transform3D, k: int) -> Transform3D:
-	if k == 0:
-		return here
+func has_room() -> bool:
+	return _room
+
+
+## Try the saved station first, then around the centre, then nearer.
+func _post_place(here: Transform3D, k: int, plan: Array[Transform3D], avoid: Array[Vector3], reach: TargetReach) -> Transform3D:
 	var key: String = "post%d" % k
-	if st().get(key) is Array:
-		var v: Array = st()[key]
-		return facing(Vector3(v[0], v[1], v[2]), fun.pad(site))
-	var best: Transform3D = beside(here, (k * 2 - 3) * APART_M * 0.72, 0.0)
-	for go: int in 64:  # all round, then nearer, then also where junk lies
-		var turn: int = go % 16
-		var m: float = APART_M * [1.0, 0.84, 1.0, 0.72][go / 16]
-		var a: float = (0.0 if k == 2 else PI) + (turn + 1) / 2 * 0.36 * (1.0 if turn % 2 == 0 else -1.0)
-		var xf: Transform3D = beside(here, cos(a) * m, sin(a) * m)
-		var fits: bool = k == 1 or flat_m(xf.origin, _posts[1].global_position) > PropsB.RING_M * 2.0 + 0.4
-		fits = fits and is_open(xf.origin) and (go >= 32 or not bool(host.call("heap", xf.origin, 1.2)))
-		for j: int in 6:
-			fits = fits and is_open(ground(xf * (Vector3(cos(j * 1.05), 0, sin(j * 1.05)) * PropsB.RING_M)))
-		if fits:
-			best = xf
-			break
-	st()[key] = [best.origin.x, best.origin.y, best.origin.z]
-	return facing(best.origin, fun.pad(site))
+	for go: int in range(-1, 64):
+		var p: Vector3
+		if go < 0:
+			p = host.call("_saved", st().get(key))
+			if p == Vector3.ZERO:
+				continue
+		else:
+			var turn: int = go % 16
+			var m: float = APART_M * [1.0, 0.84, 1.0, 0.72][go / 16]
+			var a: float = (0.0 if k == 2 else PI) + (turn + 1) / 2 * 0.36 * (1.0 if turn % 2 == 0 else -1.0)
+			p = beside(here, cos(a) * m, sin(a) * m).origin
+		if plan.any(func(x: Transform3D) -> bool: return flat_m(x.origin, p) < PropsB.RING_M * 2.0 + 0.4):
+			continue
+		if avoid.any(func(q: Vector3) -> bool: return p.distance_to(q) < PropsB.RING_M + 1.0):
+			continue
+		if not is_open(p) or (go >= 0 and go < 32 and bool(host.call("heap", p, 1.2))):
+			continue
+		var xf: Transform3D = facing(p, fun.pad(site))
+		var fits: bool = true
+		for j: int in 8:
+			var angle: float = j * TAU / 8.0
+			if not is_open(beside(xf, cos(angle) * PropsB.RING_M, sin(angle) * PropsB.RING_M).origin):
+				fits = false
+				break
+		if not fits or not reach.is_free(p) or not reach.is_free(beside(xf, 0.0, 2.0).origin):
+			continue
+		if k == 2 and not is_done() and not _place_tin(xf, plan, avoid, reach):
+			continue
+		st()[key] = [p.x, p.y, p.z]
+		return xf
+	return Transform3D.IDENTITY
+
+
+func _place_tin(post: Transform3D, plan: Array[Transform3D], avoid: Array[Vector3], reach: TargetReach) -> bool:
+	for j: int in range(-1, 12):
+		var p: Vector3
+		if j < 0:
+			p = host.call("_saved", st().get("box"))
+			if p == Vector3.ZERO or absf(flat_m(p, post.origin) - 4.2) > 0.25:
+				continue
+		else:
+			var a: float = 0.39 + j * TAU / 12.0
+			p = beside(post, 4.2 * cos(a), 4.2 * sin(a)).origin
+		if plan.any(func(x: Transform3D) -> bool: return flat_m(p, x.origin) < PropsB.RING_M + 1.2):
+			continue
+		if avoid.any(func(q: Vector3) -> bool: return p.distance_to(q) < 2.0):
+			continue
+		var box: Transform3D = facing(p, fun.pad(site))
+		var approach: Vector3 = beside(box, 0.0, 1.0).origin
+		if is_open(p) and is_open(approach) and reach.is_free(p) and reach.is_free(approach):
+			_box_at = box
+			st()["box"] = [p.x, p.y, p.z]
+			return true
+	return false
 
 
 func _dress(k: int) -> void:
@@ -246,7 +298,7 @@ func demo(p: Node) -> void:
 	await p.call("seconds", 8.0)
 	await p.call("pic", "terns_back")
 	p.call("say", "terns: behind his back it comes (%.2f)" % _low[1], await p.call("until", named.bind(1), 40.0))
-	var box: Vector3 = beside(_posts[2].global_transform, 3.9, 1.6).origin
+	var box: Vector3 = _box_at.origin
 	await p.call("stand_at", box, 1.0)
 	await p.call("press")
 	p.call("say", "terns: a tin of sardines on his head", _tin)

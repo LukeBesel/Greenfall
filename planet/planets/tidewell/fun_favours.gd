@@ -244,7 +244,7 @@ func _put_up(fav: String) -> void:
 		_forget_place(fav, play)
 		play.queue_free()
 		_play = null
-		_no_room = LOOK_AGAIN_S
+		_no_room = 0.4 if fav == "terns" and _bad.size() < 6 else LOOK_AGAIN_S
 		print("[tw-favours] '%s' does not fit there" % fav)
 		return
 	play.stands = true
@@ -369,6 +369,14 @@ func _place(store: Dictionary, key: String, site: int, near: float, far: float, 
 		return p
 	var visit: int = _visit
 	p = await spot(site, fun.pad(site), near, far, room, _bad)
+	# Old pads can reserve the inner 60 m. At Tern Rocks the water,
+	# roosts and chicks can take the entire remaining 15 m of the shore.
+	# Try the outer slopes only after exhausting the ordinary search.
+	var fav: String = at_site(site)
+	if p == Vector3.ZERO and visit == _visit and fav != "":
+		var outer: float = float(cfg["plays"][fav].get("outer_m", far))
+		if outer > far:
+			p = await spot(site, fun.pad(site), far, outer, room, _bad)
 	if p != Vector3.ZERO and visit == _visit:
 		store[key] = [p.x, p.y, p.z]
 	return p
@@ -501,7 +509,7 @@ func open_ground(p: Vector3) -> bool:
 	var dir: Vector3 = p.normalized()
 	var c: int = fun.field.hex_at_exact(p)
 	var shut: Callable = fun.field.keep_out
-	return not fun.field.is_water(c) and fun.field.hex_hub[c] == 0 and _ways.why_ground(dir) == "" and not (shut.is_valid() and bool(shut.call(dir)))
+	return c >= 0 and not fun.field.is_water(c) and fun.field.hex_hub[c] == 0 and _ways.why_ground(dir) == "" and not (shut.is_valid() and bool(shut.call(dir)))
 
 
 func _level(p: Vector3, room: float, rough: float, reach: TargetReach) -> bool:
@@ -563,12 +571,16 @@ func demo(p: Node) -> void:
 		p.say("unknown favour", false)
 		return
 	if not p.resuming():
-		await p.awake_all()
+		# Waking eleven islands together puts eleven mandatory speeches
+		# ahead of the first request. Visit and wake one crew at a time.
+		await p.awake_all([site_of(favs[0])])
 		await p.seconds(1.0)
 		p.say("nobody asks before the story is told", open_one() == "" and _list("asked").is_empty() and _board == null)
 		p.story_told()
 		for fav: String in favs:
 			mine()["clock"] = 9999.0
+			if fav != favs[0]:
+				await p.awake_all([site_of(fav)])
 			if await p.fly(site_of(fav)):
 				await _demo_begin(p, fav, fav == favs[0])
 		if p.saving():

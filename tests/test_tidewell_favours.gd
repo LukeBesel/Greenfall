@@ -59,6 +59,18 @@ class Sea extends "res://planet/planets/tidewell/fun.gd":
 	func gift(_at: Vector3, _income_s: float, _parts_n: int = 0) -> void:
 		gifts += 1
 
+	func pad(_at: int) -> Vector3:
+		return Vector3.UP * 1300.0
+
+
+## Model an island where only a shelf 122 m out has space.
+class OuterShore extends "res://planet/planets/tidewell/fun_favours.gd":
+	var searched: Array[Vector2] = []
+
+	func spot(_site: int, from: Vector3, near: float, far: float, _room: float, _avoid: Array) -> Vector3:
+		searched.append(Vector2(near, far))
+		return from + Vector3.RIGHT * 122.0 if near <= 122.0 and far >= 122.0 else Vector3.ZERO
+
 
 ## Capture the actual callbacks. The pile can change twice within one delay.
 class Pile extends "res://planet/planets/tidewell/fun_favours_seamark.gd":
@@ -189,6 +201,27 @@ func test_each_favour_is_post_story_and_pays_once_even_after_reload() -> void:
 	favs.free()
 	sea.free()
 	GameState.flags = old
+
+
+func test_tern_rocks_looks_past_the_crowded_inner_shore() -> void:
+	var sea := Sea.new()
+	var shore := OuterShore.new()
+	shore.fun = sea
+	var site: int = shore.site_of("terns")
+	assert_eq(site, 9)
+	for what: String in ["board", "posts"]:
+		var want: Dictionary = shore.cfg["board"] if what == "board" else shore.cfg["plays"]["terns"]
+		var store: Dictionary = {}
+		shore.searched.clear()
+		var found: Vector3 = await shore._place(store, what, site, float(want["near"]), float(want["far"]), float(want["room"]))
+		assert_eq(found, sea.pad(site) + Vector3.RIGHT * 122.0)
+		assert_eq(shore.searched.size(), 2, "the original range is always tried first")
+		assert_has(store, what)
+	shore.searched.clear()
+	assert_eq(await shore._place({}, "board", shore.site_of("lantern"), 15.0, 75.0, 1.6), Vector3.ZERO)
+	assert_eq(shore.searched, [Vector2(15.0, 75.0)], "other islands are unchanged")
+	shore.free()
+	sea.free()
 
 
 func test_naming_the_sardine_tern_first_retires_its_tin() -> void:
@@ -330,7 +363,15 @@ func test_eight_visits_then_a_save_and_eight_returns() -> void:
 	if not await _continue():
 		fail_test("Continue refused the save")
 		return
+	var wren := _world.get("wren") as Wren
+	assert_not_null(wren)
+	if wren == null:
+		return
+	var heard: Array[String] = []
+	wren.line_out.connect(func(line: String, _stage: int) -> void: heard.append(line))
 	var first: Hands = await _play(false)
+	var request: String = str(Words.of("bottles")["ask"]) % HubPlan.hub_name(Fun.PLANET, 6)
+	assert_eq(heard.count(request), 1, "WREN actually voiced the first request once")
 	assert_true(first.saved, "saved with eight open favours")
 	if not first.saved:
 		return
