@@ -13,6 +13,7 @@ extends PanelContainer
 ## A finished objective ticks green for a beat, then the next one slides in.
 ## [chapters] Expanded goals show the chapter above the title.
 
+const Asides := preload("res://story/asides.gd")
 const W: float = 284.0
 const PIC: float = 34.0
 const ACCENT := Color("#ffbf57")
@@ -34,6 +35,8 @@ var objectives: Objectives
 var _cap: Label
 var _chapter: Label  # [chapters]
 var _chapter_locale: String = ""
+var _aside: Label  # one optional thing to do beside a long cleaning goal (story/asides.gd)
+var _asides := Asides.new()
 var _way: Label  # both parts of a later planet's way onward (Objectives.way_label)
 var _pic: StepIcons.Picture
 var _count: Label
@@ -261,6 +264,12 @@ func _ready() -> void:
 	_way.custom_minimum_size = Vector2(tw, 0)
 	_way.visible = false
 	vb.add_child(_way)
+	_aside = UITheme.label("", 13, SECONDARY)
+	lettering(_aside, "semibold")
+	_aside.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_aside.custom_minimum_size = Vector2(tw, 0)
+	_aside.visible = false
+	vb.add_child(_aside)
 	_reward_row = HBoxContainer.new()
 	_reward_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_reward_row.add_theme_constant_override("separation", 4)
@@ -943,6 +952,7 @@ func _look(delta: float) -> void:
 	_chapter.visible = not brief and expanded() and _chapter.text != ""
 	_way.text = Objectives.way_label() if expanded() and not brief else ""
 	_way.visible = _way.text != ""
+	_aside.visible = false
 	# The completion tick and fade can overlap a fresh transmission too.
 	if brief and _busy:
 		_why.visible = false
@@ -982,6 +992,9 @@ func _look(delta: float) -> void:
 		_hold_hint(raw, delta, "part" if showing_parts else objectives.situation_kind)
 		if not brief and (_hint_now == "" or expanded()) and not _menu_open():
 			_step_t += delta
+	if substep.is_empty() and not brief:
+		_aside.text = _asides.line(def, objectives.world)
+		_aside.visible = _aside.text != ""
 	_set_texts(def, price)  # the why can change (a wait flag), and the language
 	var detail := not brief and expanded()
 	var pr: Array = objectives.progress(detail, def) if substep == "" else substep_progress  # [v2guide]
