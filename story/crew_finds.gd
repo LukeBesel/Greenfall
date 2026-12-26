@@ -186,12 +186,11 @@ func _open_letter() -> void:
 	var key: String = "crew_finds_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	await get_tree().create_timer(4.0, false).timeout
-	while not _letter_turn():  # never over a screen, a film or a flight (treasures.gd _open_set_letter)
-		await StoryScene.wait(self, 0.5, false)
-	var dv: DocumentView = world.get("doc_view") as DocumentView if is_instance_valid(world) else null
+	var dv: DocumentView = await _letter_reader(4.0)
+	if dv == null:
+		return
 	var doc: Dictionary = letter(planet)
-	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):
+	if doc.is_empty() or bool(GameState.flags.get(key, false)):
 		return
 	GameState.flags[key] = true
 	var so: Node = world.get("orbit")

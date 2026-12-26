@@ -227,3 +227,33 @@ func test_a_pickup_cannot_send_its_aside_to_a_new_save() -> void:
 	_advance(finds._remark.bind(find), 0.6)
 	assert_eq(chat.remarks, 1)
 	GameState.flags = previous
+
+
+func test_a_crew_letter_cannot_mark_a_different_save_as_read() -> void:
+	var previous: Dictionary = GameState.flags
+	GameState.flags = {"treasures": Treasures.crew("rime").map(func(d: Dictionary) -> String: return str(d["id"]))}
+	assert_false(CrewFinds.letter("rime").is_empty())
+	var stage: Stage = add_child_autofree(Stage.new())
+	var page := Paper.new()
+	stage.add_child(page)
+	stage.doc_view = page
+	var finds: CrewFinds = add_child_autofree(CrewFinds.new())
+	finds.planet = "rime"
+	finds.world = stage
+	_advance(func() -> void:
+		finds._open_letter()
+		GameState.flags = GameState.flags.duplicate(true), 4.1)
+	assert_false(GameState.flags.has("crew_finds_set_rime"))
+	assert_eq(page.opened, 0)
+	var next := Paper.new()
+	stage.add_child(next)
+	_advance(func() -> void:
+		finds._open_letter()
+		page.free()
+		stage.doc_view = next, 4.1)
+	assert_eq(next.opened, 0)
+	assert_false(GameState.flags.has("crew_finds_set_rime"))
+	_advance(finds._open_letter, 4.1)
+	assert_eq(next.opened, 1, "the set is still owed")
+	assert_true(GameState.flags.has("crew_finds_set_rime"))
+	GameState.flags = previous
