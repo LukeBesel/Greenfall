@@ -67,8 +67,10 @@
 
 Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts always travel with Lumi. A first landing with `CampaignParts.OWN` now keeps a separate wallet. Check the departure card against both wallet modes and legacy saves.
 | G53 · small-costs | `team/astra-small-costs` · [7aaf99fef](https://github.com/LukeBesel/Greenfall/commit/7aaf99fef88322c5bea32af6e0cb3a8536fd555e) | CODE READY | [#518](https://github.com/LukeBesel/Greenfall/pull/518) | Two readers, 4 regressions, UID and APIs. Matched old/new JS results for 153,600 stats, 52,224 redraw ticks and 183,345 pops. No timing claim. | No runner. Import and GUT crew, frame profiling at full yard and busy landing, High/Low, quit/load and travel pending. | None |
-| G54 · only-by-colour | `team/astra-only-by-colour` | claimed | — | None, starting at `304086876` | A list; each repair with a test | None |
-| G56 · docs-true | `team/astra-docs-true` | claimed | — | None, starting at `304086876` | Each correction checked against the code; a one-page start for a newcomer | None |
-| G57 · dead-code | `team/astra-dead-code` | claimed | — | None, starting at `304086876` | For each: how you made sure | None |
+| G54 · only-by-colour | `team/astra-only-by-colour` | claimed | — | None, starting at `31e8c85eb` | A list; each repair with a test | None |
+| G56 · docs-true | `team/astra-docs-true` | claimed | — | None, starting at `31e8c85eb` | Each correction checked against the code; a one-page start for a newcomer | None |
+| G57 · dead-code | `team/astra-dead-code` | claimed | — | None, starting at `31e8c85eb` | For each: how you made sure | None |
+| G41 · planet-six | `team/astra-planet-six` | claimed | — | None, starting at `31e8c85eb` | Somebody who doesn't know the project can follow it | None |
+| G29 · old-notes | `team/astra-old-notes` | claimed | — | None, starting at `31e8c85eb` | Each note answered with a test or a line | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
