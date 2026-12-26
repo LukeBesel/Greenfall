@@ -2,7 +2,8 @@ Requested by Lucas
 
 # Eight more things to find on Ochre
 
-Needs a review.
+READY. It is in `team/update-one` already. Reviewed by a second helper: every line read, no fault in the game found.
+The review added two tests (below); the marker for "Find one of Sam's things" was changed by the lead before that.
 
 ## What is new
 
@@ -44,11 +45,23 @@ has, reads 5 of 13, and finds the new ones when Lumi comes back to a base.
 
 ## How it was tested
 
-Asked for, no result yet: `test_ochre_treasures`, `test_treasures`, `test_find_everything`, `test_museum_hall`, `test_museum_route`,
-`test_crew_finds`, `test_ochre_signs`, `test_one_planet`, `test_planet_files`, `test_every_test_loads`.
+On f58f42088 with this branch (together with three others): 95 tests, 0 failed, two of them only with this laptop's known
+texture warnings. `test_ochre_treasures` 13, `test_treasures` 14, `test_find_everything` 9, `test_museum_hall` 15,
+`test_museum_route` 9, `test_crew_finds` 4, `test_ochre_signs` 10, `test_one_planet` 11 (2 pending), `test_planet_files` 9,
+`test_every_test_loads` 1.
+
+That covers: each new find can be walked to from its base, shows when its hex is clean, is taken with one press, is still
+kept after its flags went through JSON and back, and counts 5 of 13, then 13 of 13, in the Codex and the Museum alike. Only the full
+Museum is an achievement that depends on finds, and once earned it stays.
+
+Added by the review, asked for, no result yet: no find of Ochre, the older ones too, lies on a sign, a side moment or a
+road; True Weight, the only new one inside a base's own ground, lies on level sand and not in the machine house.
+
+The older finds were laid before and after the signs and moments took their ground: the same hexes both times.
 
 ## UNTESTED
 
+- A real quit and Continue in the running game was not played, only the saved flags were written out and read back.
 - Nobody has seen the eight models, on the ground, on the shelf or in the Museum.
 - The lines in the running game: when they come, and whether they get in the way of the message above.
 - The words in German, Spanish, French, Japanese, Portuguese and Chinese were only read, not checked by the script

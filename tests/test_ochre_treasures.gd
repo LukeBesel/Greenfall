@@ -277,6 +277,30 @@ func test_the_places_are_as_good_when_the_base_comes_first() -> void:
 		assert_eq(_at(GameState.flags["treasure_spots"][id]), _at(early[id]), "%s stays where it was" % id)
 
 
+## The older finds too: a base may be laid first, and signs, side moments and roads must not end up on its finds.
+func test_no_find_lies_on_a_sign_a_moment_or_a_road() -> void:
+	for id: String in OLD:
+		assert_true(early.has(id), "%s has a place" % id)
+	for id: String in early:
+		var at: Vector3 = (globe.sites[int(early[id]["hub"])]["transform"] as Transform3D) * _at(early[id])
+		var dir: Vector3 = at.normalized()
+		assert_false(globe.field.keep_out.call(dir), "%s: nothing else has this ground" % id)
+		assert_gt(_road_m(dir), OchreHinter.ROAD_W * 0.5 - 0.3, "%s is not on the road" % id)
+		for i: int in signs.places.size():
+			assert_gt(at.distance_to(signs.places[i].origin), 5.0, "%s is clear of sign %d" % [id, i])
+
+
+## The one new find inside a base's own ground (its drifts are up to a metre deep, and a machine house comes with
+## the depot's second level, planet/planets/ochre/sites.gd).
+func test_the_depots_weight_lies_on_level_open_ground() -> void:
+	var p: Vector3 = _at(early["true_weight"])
+	gut.p("true_weight at %.1f, %.1f" % [p.x, p.z])
+	var level: Array = (OchreSites.FLATS["start"] as Array).filter(func(f: Vector3) -> bool: return Vector2(p.x - f.x, p.z - f.y).length() < f.z + 2.0)
+	assert_gt(level.size(), 0, "no drift over it")
+	var house: Vector2 = KitBuilding.FOOTPRINT["machine_housing"]
+	assert_false(Rect2(Vector2(4.0, -24.0) - house * 0.5, house).grow(0.5).has_point(Vector2(p.x, p.z)), "not in the machine house")
+
+
 func _check_base(finds: Here, spots: Dictionary) -> void:
 	var reach: TargetReach = TargetReach.for_field(globe.field)
 	assert_not_null(reach.keep_out, "the walk knows what stands on the land")
