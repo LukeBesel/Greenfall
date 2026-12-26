@@ -41814,6 +41814,126 @@ msgstr "{landmark}から八つの基地が全部見える。"
 msgid "We'd be one dot on that map, you and me."
 msgstr "そのマップなら、ぼくら二人で点ひとつだね。"
 
+#: data/wakes/rime.json:thaw_springs.line
+msgid "Warm water runs from {base} to camp again."
+msgstr "{base}からまたキャンプにお湯が届く。"
+
+#: data/wakes/rime.json:thaw_springs.chat[0].juno
+msgid "Who takes a bath in one sock?"
+msgstr "くつ下を片方だけはいてお風呂に入るのはだれ？"
+
+#: data/wakes/rime.json:derrick_nine.line
+msgid "The {landmark} can lift ice again."
+msgstr "{landmark}がまた氷をつり上げられるようになった。"
+
+#: data/wakes/rime.json:derrick_nine.chat[0].juno
+msgid "I bet the night shift fought over that armchair."
+msgstr "夜勤の人たち、あのひじ掛けいすを取り合ったんだろうな。"
+
+#: data/wakes/rime.json:lantern_lake.line
+msgid "The {landmark} lights the fishing huts again."
+msgstr "{landmark}がまた釣り小屋を照らす。"
+
+#: data/wakes/rime.json:lantern_lake.chat[0].juno
+msgid "I keep expecting someone to wave from a window."
+msgstr "窓からだれかが手を振ってくれそうで、つい待っちゃうね。"
+
+#: data/wakes/rime.json:melt_works.line
+msgid "The shift whistle blows again at {base}."
+msgstr "{base}でまた交代の汽笛が鳴る。"
+
+#: data/wakes/rime.json:melt_works.chat[0].juno
+msgid "Even the hills remember the tune."
+msgstr "丘まであのメロディーを覚えてるんだね。"
+
+#: data/wakes/rime.json:the_borehole.line
+msgid "The lamps around the {landmark} come on."
+msgstr "{landmark}の周りに明かりがともる。"
+
+#: data/wakes/rime.json:the_borehole.chat[0].juno
+msgid "Now the little lamp down there has company."
+msgstr "下の小さなランプも、もうひとりぼっちじゃないね。"
+
+#: data/wakes/rime.json:glasshouse_ridge.line
+msgid "The robots plant a garden by the {landmark}."
+msgstr "ロボットたちが{landmark}のそばに庭を作る。"
+
+#: data/wakes/rime.json:glasshouse_ridge.chat[0].juno
+msgid "We'll need a bigger coat this time."
+msgstr "今度はもっと大きなコートがいるね。"
+
+#: data/wakes/rime.json:weather_hut.line
+msgid "The wind catches the flags on the {landmark}."
+msgstr "{landmark}の旗が風になびく。"
+
+#: data/wakes/rime.json:weather_hut.chat[0].juno
+msgid "I think they want to go with the balloon."
+msgstr "あの旗も風船と一緒に飛んでいきたいんだね。"
+
+#: data/wakes/rime.json:ferry_cut.line
+msgid "The {landmark} marks the open channel."
+msgstr "{landmark}が氷の間の水路を照らす。"
+
+#: data/wakes/rime.json:ferry_cut.chat[0].juno
+msgid "I'd buy a ticket just to hear the water."
+msgstr "水の音が聞けるだけでも、ぼくは切符を買うよ。"
+
+#: data/wakes/rime.json:pipe_bend.line
+msgid "Laundry hangs above the warm pipes at {base}."
+msgstr "{base}では温かいパイプの上に洗濯物が干してある。"
+
+#: data/wakes/rime.json:pipe_bend.chat[0].juno
+msgid "That's where I'd hang a wet sock."
+msgstr "ぼくもぬれたくつ下はあそこに干すよ。"
+
+#: data/wakes/rime.json:relay_ridge.line
+msgid "The loudspeakers at {base} are back on."
+msgstr "{base}のスピーカーからまた音が流れる。"
+
+#: data/wakes/rime.json:relay_ridge.chat[0].juno
+msgid "To whoever left the tea, thank you."
+msgstr "お茶を残してくれた人、ありがとう。"
+
+#: data/wakes/rime.json:snowcat_depot.line
+msgid "The {landmark} starts up on the ramp."
+msgstr "整備台の上で{landmark}のエンジンがかかる。"
+
+#: data/wakes/rime.json:snowcat_depot.chat[0].juno
+msgid "I thought it was the door that squeaked."
+msgstr "ドアがきしんだ音かと思ったよ。"
+
+#: data/wakes/rime.json:cold_store.line
+msgid "The loading bell rings at the {base}."
+msgstr "{base}で積み込みの鐘が鳴る。"
+
+#: data/wakes/rime.json:cold_store.chat[0].juno
+msgid "How many mice ordered all that cheese?"
+msgstr "あのチーズ、何匹のネズミが注文したんだろう？"
+
+#: data/wakes/rime.json:mess_hall.line
+msgid "The {landmark} sends hot water to the kitchen."
+msgstr "{landmark}から台所にお湯が届く。"
+
+#: data/wakes/rime.json:mess_hall.chat[0].juno
+msgid "Let's hope the gulls like herring soup."
+msgstr "カモメもニシンのスープが好きだといいな。"
+
+#: data/wakes/rime.json:ice_road.line
+msgid "The {landmark} is back on duty."
+msgstr "{landmark}が仕事に戻る。"
+
+#: data/wakes/rime.json:ice_road.chat[0].juno
+msgid "I think those three want a lift to the baths."
+msgstr "あの3羽、お風呂まで乗せてほしいみたいだよ。"
+
+#: data/wakes/rime.json:north_shaft.line
+msgid "The lights come on for the night shift at {base}."
+msgstr "{base}で夜勤のために明かりがともる。"
+
+#: data/wakes/rime.json:north_shaft.chat[0].juno
+msgid "Shall we sit on their bench for a bit?"
+msgstr "あの人たちのベンチで少し休もうか？"
+
 #: data/wakes/tidewell.json:north_quay.line
 msgid "The {landmark} waters the mangroves again."
 msgstr "{landmark}からまたマングローブに水が届く。"

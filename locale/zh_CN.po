@@ -41814,6 +41814,126 @@ msgstr "从{landmark}上能看到全部八座基地。"
 msgid "We'd be one dot on that map, you and me."
 msgstr "在那张地图上，咱俩合起来才一个点。"
 
+#: data/wakes/rime.json:thaw_springs.line
+msgid "Warm water runs from {base} to camp again."
+msgstr "{base}的温水又流到营地了。"
+
+#: data/wakes/rime.json:thaw_springs.chat[0].juno
+msgid "Who takes a bath in one sock?"
+msgstr "谁会穿着一只袜子泡澡呀？"
+
+#: data/wakes/rime.json:derrick_nine.line
+msgid "The {landmark} can lift ice again."
+msgstr "{landmark}又能吊起冰块了。"
+
+#: data/wakes/rime.json:derrick_nine.chat[0].juno
+msgid "I bet the night shift fought over that armchair."
+msgstr "我敢打赌，值夜班的人肯定抢着坐那把扶手椅。"
+
+#: data/wakes/rime.json:lantern_lake.line
+msgid "The {landmark} lights the fishing huts again."
+msgstr "{landmark}又照亮了钓鱼小屋。"
+
+#: data/wakes/rime.json:lantern_lake.chat[0].juno
+msgid "I keep expecting someone to wave from a window."
+msgstr "我总盼着有人从窗口朝我挥挥手。"
+
+#: data/wakes/rime.json:melt_works.line
+msgid "The shift whistle blows again at {base}."
+msgstr "{base}又响起了换班的汽笛声。"
+
+#: data/wakes/rime.json:melt_works.chat[0].juno
+msgid "Even the hills remember the tune."
+msgstr "连山丘都记得这段调子。"
+
+#: data/wakes/rime.json:the_borehole.line
+msgid "The lamps around the {landmark} come on."
+msgstr "{landmark}周围的灯亮了。"
+
+#: data/wakes/rime.json:the_borehole.chat[0].juno
+msgid "Now the little lamp down there has company."
+msgstr "现在底下那盏小灯也有伴了。"
+
+#: data/wakes/rime.json:glasshouse_ridge.line
+msgid "The robots plant a garden by the {landmark}."
+msgstr "机器人在{landmark}旁种了个花园。"
+
+#: data/wakes/rime.json:glasshouse_ridge.chat[0].juno
+msgid "We'll need a bigger coat this time."
+msgstr "这回得找件更大的外套了。"
+
+#: data/wakes/rime.json:weather_hut.line
+msgid "The wind catches the flags on the {landmark}."
+msgstr "{landmark}上的旗子迎风飘了起来。"
+
+#: data/wakes/rime.json:weather_hut.chat[0].juno
+msgid "I think they want to go with the balloon."
+msgstr "我看它们也想跟着气球飞走。"
+
+#: data/wakes/rime.json:ferry_cut.line
+msgid "The {landmark} marks the open channel."
+msgstr "{landmark}照亮了冰间的水道。"
+
+#: data/wakes/rime.json:ferry_cut.chat[0].juno
+msgid "I'd buy a ticket just to hear the water."
+msgstr "光是为了听听水声，我都愿意买张船票。"
+
+#: data/wakes/rime.json:pipe_bend.line
+msgid "Laundry hangs above the warm pipes at {base}."
+msgstr "{base}的暖气管上方晾起了衣服。"
+
+#: data/wakes/rime.json:pipe_bend.chat[0].juno
+msgid "That's where I'd hang a wet sock."
+msgstr "换成我，也会把湿袜子晾在那儿。"
+
+#: data/wakes/rime.json:relay_ridge.line
+msgid "The loudspeakers at {base} are back on."
+msgstr "{base}的喇叭又响了。"
+
+#: data/wakes/rime.json:relay_ridge.chat[0].juno
+msgid "To whoever left the tea, thank you."
+msgstr "谢谢那位留下茶叶的人。"
+
+#: data/wakes/rime.json:snowcat_depot.line
+msgid "The {landmark} starts up on the ramp."
+msgstr "{landmark}在检修台上发动了。"
+
+#: data/wakes/rime.json:snowcat_depot.chat[0].juno
+msgid "I thought it was the door that squeaked."
+msgstr "我还以为是车门在吱吱响呢。"
+
+#: data/wakes/rime.json:cold_store.line
+msgid "The loading bell rings at the {base}."
+msgstr "{base}响起了装货的铃声。"
+
+#: data/wakes/rime.json:cold_store.chat[0].juno
+msgid "How many mice ordered all that cheese?"
+msgstr "这么多奶酪，得有多少只老鼠下了单呀？"
+
+#: data/wakes/rime.json:mess_hall.line
+msgid "The {landmark} sends hot water to the kitchen."
+msgstr "{landmark}开始给厨房送热水了。"
+
+#: data/wakes/rime.json:mess_hall.chat[0].juno
+msgid "Let's hope the gulls like herring soup."
+msgstr "希望海鸥也喜欢喝鲱鱼汤。"
+
+#: data/wakes/rime.json:ice_road.line
+msgid "The {landmark} is back on duty."
+msgstr "{landmark}又上岗了。"
+
+#: data/wakes/rime.json:ice_road.chat[0].juno
+msgid "I think those three want a lift to the baths."
+msgstr "我看那三只想搭个便车去泡澡。"
+
+#: data/wakes/rime.json:north_shaft.line
+msgid "The lights come on for the night shift at {base}."
+msgstr "{base}为值夜班的人亮起了灯。"
+
+#: data/wakes/rime.json:north_shaft.chat[0].juno
+msgid "Shall we sit on their bench for a bit?"
+msgstr "咱们去他们的长凳上坐一会儿吧？"
+
 #: data/wakes/tidewell.json:north_quay.line
 msgid "The {landmark} waters the mangroves again."
 msgstr "{landmark}又能给红树林送水了。"

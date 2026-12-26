@@ -41848,6 +41848,126 @@ msgstr "Do {landmark} dá para ver as oito bases."
 msgid "We'd be one dot on that map, you and me."
 msgstr "Naquele mapa, eu e você seríamos um ponto só."
 
+#: data/wakes/rime.json:thaw_springs.line
+msgid "Warm water runs from {base} to camp again."
+msgstr "A água quente das {base} voltou ao acampamento."
+
+#: data/wakes/rime.json:thaw_springs.chat[0].juno
+msgid "Who takes a bath in one sock?"
+msgstr "Quem toma banho com uma meia só?"
+
+#: data/wakes/rime.json:derrick_nine.line
+msgid "The {landmark} can lift ice again."
+msgstr "A {landmark} pode erguer gelo de novo."
+
+#: data/wakes/rime.json:derrick_nine.chat[0].juno
+msgid "I bet the night shift fought over that armchair."
+msgstr "Aposto que o turno da noite disputava essa poltrona."
+
+#: data/wakes/rime.json:lantern_lake.line
+msgid "The {landmark} lights the fishing huts again."
+msgstr "A {landmark} voltou a iluminar as cabanas de pesca."
+
+#: data/wakes/rime.json:lantern_lake.chat[0].juno
+msgid "I keep expecting someone to wave from a window."
+msgstr "Fico esperando alguém acenar de uma janela."
+
+#: data/wakes/rime.json:melt_works.line
+msgid "The shift whistle blows again at {base}."
+msgstr "O apito da troca de turno voltou a soar na {base}."
+
+#: data/wakes/rime.json:melt_works.chat[0].juno
+msgid "Even the hills remember the tune."
+msgstr "Até os morros lembram da melodia."
+
+#: data/wakes/rime.json:the_borehole.line
+msgid "The lamps around the {landmark} come on."
+msgstr "As luzes ao redor da {landmark} se acendem."
+
+#: data/wakes/rime.json:the_borehole.chat[0].juno
+msgid "Now the little lamp down there has company."
+msgstr "Agora a luzinha lá embaixo tem companhia."
+
+#: data/wakes/rime.json:glasshouse_ridge.line
+msgid "The robots plant a garden by the {landmark}."
+msgstr "Os robôs plantam um jardim junto ao {landmark}."
+
+#: data/wakes/rime.json:glasshouse_ridge.chat[0].juno
+msgid "We'll need a bigger coat this time."
+msgstr "Desta vez vamos precisar de um casaco maior."
+
+#: data/wakes/rime.json:weather_hut.line
+msgid "The wind catches the flags on the {landmark}."
+msgstr "O vento agita as bandeiras do {landmark}."
+
+#: data/wakes/rime.json:weather_hut.chat[0].juno
+msgid "I think they want to go with the balloon."
+msgstr "Acho que elas querem ir junto com o balão."
+
+#: data/wakes/rime.json:ferry_cut.line
+msgid "The {landmark} marks the open channel."
+msgstr "A {landmark} indica a passagem pelo gelo."
+
+#: data/wakes/rime.json:ferry_cut.chat[0].juno
+msgid "I'd buy a ticket just to hear the water."
+msgstr "Eu compraria uma passagem só pra ouvir a água."
+
+#: data/wakes/rime.json:pipe_bend.line
+msgid "Laundry hangs above the warm pipes at {base}."
+msgstr "Tem roupa no varal sobre os canos quentes da {base}."
+
+#: data/wakes/rime.json:pipe_bend.chat[0].juno
+msgid "That's where I'd hang a wet sock."
+msgstr "É ali que eu penduraria uma meia molhada."
+
+#: data/wakes/rime.json:relay_ridge.line
+msgid "The loudspeakers at {base} are back on."
+msgstr "Os alto-falantes da {base} estão de volta."
+
+#: data/wakes/rime.json:relay_ridge.chat[0].juno
+msgid "To whoever left the tea, thank you."
+msgstr "Obrigado a quem deixou o chá."
+
+#: data/wakes/rime.json:snowcat_depot.line
+msgid "The {landmark} starts up on the ramp."
+msgstr "O {landmark} dá a partida na rampa."
+
+#: data/wakes/rime.json:snowcat_depot.chat[0].juno
+msgid "I thought it was the door that squeaked."
+msgstr "Achei que era a porta que estava rangendo."
+
+#: data/wakes/rime.json:cold_store.line
+msgid "The loading bell rings at the {base}."
+msgstr "O sino de carga toca na {base}."
+
+#: data/wakes/rime.json:cold_store.chat[0].juno
+msgid "How many mice ordered all that cheese?"
+msgstr "Quantos ratos pediram todo esse queijo?"
+
+#: data/wakes/rime.json:mess_hall.line
+msgid "The {landmark} sends hot water to the kitchen."
+msgstr "O {landmark} manda água quente para a cozinha."
+
+#: data/wakes/rime.json:mess_hall.chat[0].juno
+msgid "Let's hope the gulls like herring soup."
+msgstr "Tomara que as gaivotas gostem de sopa de arenque."
+
+#: data/wakes/rime.json:ice_road.line
+msgid "The {landmark} is back on duty."
+msgstr "O {landmark} voltou à ativa."
+
+#: data/wakes/rime.json:ice_road.chat[0].juno
+msgid "I think those three want a lift to the baths."
+msgstr "Acho que aqueles três querem carona até os banhos."
+
+#: data/wakes/rime.json:north_shaft.line
+msgid "The lights come on for the night shift at {base}."
+msgstr "As luzes do {base} se acendem para o turno da noite."
+
+#: data/wakes/rime.json:north_shaft.chat[0].juno
+msgid "Shall we sit on their bench for a bit?"
+msgstr "Vamos sentar um pouco no banco deles?"
+
 #: data/wakes/tidewell.json:north_quay.line
 msgid "The {landmark} waters the mangroves again."
 msgstr "A {landmark} voltou a regar o mangue."
