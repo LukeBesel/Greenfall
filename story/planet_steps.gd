@@ -37,7 +37,7 @@ static func finds_here(key: String) -> int:
 		"cds_found":
 			if not Tunes.first_cd_found():
 				return 1000  # the hidden CDs only show once Lumi owns the first one (Verdance's): never wait for them
-			# Sunbaked is an Ochre song, but the first copy is picked up at the Verdance pad.
+			# The first CD can hold a song of another planet, but it was picked up at the Verdance pad.
 			return Tunes.found().filter(func(id: Variant) -> bool: return Tunes.where_found(str(id)) == p).size()
 		"crew_found":  # what the robots turned up while they cleaned (crew_finds.gd)
 			return Treasures.crew_tally(p).x

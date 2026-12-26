@@ -8463,8 +8463,8 @@ msgstr "将 %s 恢复到 %d%%（%d%%）"
 msgid "Wake %s"
 msgstr "唤醒%s"
 
-#: story/objectives.gd:812 story/objectives.gd:823 data/story_arc.json:planets.tidewell.juno
-#: data/planets/anvil/route.json:objectives[anvil_crew14].hint data/planets/tidewell/route.json:objectives[tw_crew10].hint data/planets/tidewell/route.json:objectives[tw_crew15].hint
+#: story/objectives.gd:812 story/objectives.gd:823 data/planets/anvil/route.json:objectives[anvil_crew14].hint
+#: data/planets/tidewell/route.json:objectives[tw_crew10].hint data/planets/tidewell/route.json:objectives[tw_crew15].hint
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr "在机器人舱建造机器人。造好后记得回来放它出去。"
 
@@ -8546,7 +8546,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "你不在时，队伍也能自己清理、烧捆包。"
 
 #: story/objectives.gd:1130 story/objectives.gd:1259 story/objectives.gd:1328
-#: story/objectives.gd:4743 data/objectives.json:objectives[haul].desc data/story_arc.json:planets.tidewell.juno
+#: story/objectives.gd:4743 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "机器人舱造的 Haul Bug 也能帮你运捆包。"
 
@@ -23936,6 +23936,18 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "完成有报酬的委托。用压机压出纯净捆包。"
 
 #: data/planet_words.json:all
+msgid "Nights last twice as long, and bales pay 10% more."
+msgstr "夜晚持续时间加倍，捆包收入多 10%。"
+
+#: data/planet_words.json:all
+msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
+msgstr "这里的垃圾品质更好：捆包收入多 30%，但胸舱满得早 10%。"
+
+#: data/planet_words.json:all
+msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
+msgstr "又密又实的垃圾：铲取慢 10%，但捆包收入多 20%。"
+
+#: data/planet_words.json:all
 msgid "The most gain for its price."
 msgstr "同样的价钱，提升最多。"
 
@@ -30490,10 +30502,9 @@ msgstr "这个电台只会播放港口从前的呼叫。有了信号塔，WREN �
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
 msgstr "按{cube}压成捆包，送到垃圾桶旁的磅秤上。"
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutter].hint
-#: data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
-msgid "Use the Bot Bay. Build it under Base at the workbench if needed."
-msgstr "去机器人舱。如果还没有，就在工作台的“基地”里建一座。"
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger].lines
+msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
+msgstr "Dredger 会把垃圾从水里捞出来，打包放在岸边。"
 
 #: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_stamp].hint
 #: data/planets/anvil/route.json:objectives[anvil_roll].hint data/planets/anvil/route.json:objectives[anvil_edwin].hint data/planets/anvil/route.json:objectives[anvil_disc].hint
@@ -30505,18 +30516,18 @@ msgstr "清理标记的六角格，在闪光处按{interact}。"
 msgid "Clear the marked hex at North Quay. Ruth kept her oil can there."
 msgstr "清理北码头标记的六角格。露丝把灯油罐放在那儿了。"
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_haulbug].lines
+msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
+msgstr "从前盐田用推车干这活。现在有台 Haul Bug 就够了。"
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/anvil/route.json:objectives[anvil_hex30].hint data/planets/ochre/route.json:objectives[ochre_hex20].hint
 #: data/planets/tidewell/route.json:objectives[tw_hex25].hint data/planets/tidewell/route.json:objectives[tw_hex100].hint data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "清理标记的六角格。各基地的机器人也会帮忙。"
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_base2].hint
-#: data/planets/anvil/route.json:objectives[anvil_base3].hint data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint
-#: data/planets/ochre/route.json:objectives[ochre_base2].hint data/planets/ochre/route.json:objectives[ochre_base3].hint data/planets/ochre/route.json:objectives[ochre_base4].hint
-#: data/planets/ochre/route.json:objectives[ochre_base5].hint data/planets/rime/route.json:objectives[rime_base3].hint data/planets/rime/route.json:objectives[rime_base4].hint
-#: data/planets/rime/route.json:objectives[rime_base5].hint data/planets/tidewell/route.json:objectives[tw_base3].hint data/planets/tidewell/route.json:objectives[tw_base4].hint
-msgid "Open Upgrades at the workbench and raise the base level."
-msgstr "打开工作台的“升级”，提升基地等级。"
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base3].lines
+msgid "The pans can power more robots if you build the base up."
+msgstr "扩建基地，盐田就能给更多机器人供电。"
 
 #: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_tower2].hint
 #: data/planets/anvil/route.json:objectives[anvil_tower3].hint data/planets/rime/route.json:objectives[rime_tower4].hint data/planets/tidewell/route.json:objectives[tw_tower2].hint
@@ -30546,21 +30557,17 @@ msgstr "在盐田着陆场岸边的邮船旁按{interact}。"
 msgid "Stay aboard. Press {interact} at each mark, then at the letter box."
 msgstr "留在船上，在每个标记处按{interact}，最后在信箱旁再按一次。"
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutters3].hint
-#: data/planets/anvil/route.json:objectives[anvil_cutters6].hint data/planets/ochre/route.json:objectives[ochre_sifter].hint data/planets/ochre/route.json:objectives[ochre_sifters3].hint
-#: data/planets/ochre/route.json:objectives[ochre_sifters5].hint data/planets/ochre/route.json:objectives[ochre_sifters8].hint data/planets/rime/route.json:objectives[rime_plow2].hint
-#: data/planets/rime/route.json:objectives[rime_plow5].hint data/planets/tidewell/route.json:objectives[tw_haulbug].hint data/planets/tidewell/route.json:objectives[tw_dredger2].hint
-#: data/planets/tidewell/route.json:objectives[tw_dredger_3].hint data/planets/tidewell/route.json:objectives[tw_dredger_4].hint
-msgid "Choose the model at the Bot Bay. Return there to release it."
-msgstr "在机器人舱选择型号，造好后回来放出机器人。"
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
+msgid "Three Dredgers can work the deep channel between the islands."
+msgstr "三台 Dredger 就能清理岛屿之间的深水道。"
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "Watch for lunch boxes between the bells on the way to North Quay."
 msgstr "去北码头的路上，留意钟与钟之间漂着的饭盒。"
 
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Look for room at another Bot Bay if this crew is full."
-msgstr "这支队伍满了就去别的机器人舱看看有没有空位。"
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
+msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
+msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器人和你了。"
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "Pull in the floating seats before you post the letter at the dock."
@@ -30573,10 +30580,6 @@ msgstr "去驳船的路上点亮浮标，把邮袋捞上来。"
 #: data/story_arc.json:planets.tidewell.juno
 msgid "At the workbench, open Research and queue your next project."
 msgstr "在工作台打开“研究”，把下一个项目加入队列。"
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "One more Dredger at the Bot Bay for the kelp beds."
-msgstr "去机器人舱再造一台 Dredger，清理海藻床。"
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "Watch the toy boats circle. Wait for one to come alongside."
@@ -30631,17 +30634,17 @@ msgstr "在每个标记的六角格里种树，然后支起躺椅。"
 msgid "Plant in the marked hexes. Stand the fallen sign up."
 msgstr "在标记的六角格里种树，再扶起倒下的牌子。"
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].hint
-msgid "Plant where the roots clear the ground. Then light the stove."
-msgstr "在树根清理出的空地上种树，再点燃炉子。"
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "在清好的空地上种树，然后割开海龟旁的网。"
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].hint
-msgid "Fill the cleared spots with trees. Pick up the hat on the islet."
-msgstr "在空地上种满树，再捡起小岛上的帽子。"
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."
@@ -30892,6 +30895,19 @@ msgstr "整个月亮都在合着拍子滴水，Lumi。到百分之十，我们�
 msgid "Choose the Heater under Upgrades at the workbench."
 msgstr "在工作台的“升级”里选择加热器。"
 
+#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
+#: data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint data/planets/ochre/route.json:objectives[ochre_base2].hint
+#: data/planets/ochre/route.json:objectives[ochre_base3].hint data/planets/ochre/route.json:objectives[ochre_base4].hint data/planets/ochre/route.json:objectives[ochre_base5].hint
+#: data/planets/rime/route.json:objectives[rime_base3].hint data/planets/rime/route.json:objectives[rime_base4].hint data/planets/rime/route.json:objectives[rime_base5].hint
+#: data/planets/tidewell/route.json:objectives[tw_base3].hint data/planets/tidewell/route.json:objectives[tw_base4].hint
+msgid "Open Upgrades at the workbench and raise the base level."
+msgstr "打开工作台的“升级”，提升基地等级。"
+
+#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutter].hint data/planets/rime/route.json:objectives[rime_plow].hint
+#: data/planets/tidewell/route.json:objectives[tw_dredger].hint
+msgid "Use the Bot Bay. Build it under Base at the workbench if needed."
+msgstr "去机器人舱。如果还没有，就在工作台的“基地”里建一座。"
+
 #: data/story_arc.json:planets.rime.juno
 msgid "At the lake hut, check the soles of all three pairs."
 msgstr "到湖边小屋，看看三双靴子的鞋底。"
@@ -30907,6 +30923,14 @@ msgstr "从她最后的脚印出发，看看足迹通向哪面旗子。"
 #: data/story_arc.json:planets.rime.juno
 msgid "Go to the shelter door at the end of the tracks."
 msgstr "沿着足迹走到尽头，找到避难所的门。"
+
+#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutters3].hint data/planets/anvil/route.json:objectives[anvil_cutters6].hint
+#: data/planets/ochre/route.json:objectives[ochre_sifter].hint data/planets/ochre/route.json:objectives[ochre_sifters3].hint data/planets/ochre/route.json:objectives[ochre_sifters5].hint
+#: data/planets/ochre/route.json:objectives[ochre_sifters8].hint data/planets/rime/route.json:objectives[rime_plow2].hint data/planets/rime/route.json:objectives[rime_plow5].hint
+#: data/planets/tidewell/route.json:objectives[tw_haulbug].hint data/planets/tidewell/route.json:objectives[tw_dredger2].hint data/planets/tidewell/route.json:objectives[tw_dredger_3].hint
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].hint
+msgid "Choose the model at the Bot Bay. Return there to release it."
+msgstr "在机器人舱选择型号，造好后回来放出机器人。"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "Check the first three bases. Clear the hex where the marker stops."
@@ -41889,10 +41913,6 @@ msgstr "建造一台 Dredger"
 msgid "At the Bot Bay, build a Dredger to clear the seabed."
 msgstr "在机器人舱建造 Dredger，清理海底。"
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger].lines
-msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
-msgstr "Dredger 会把垃圾从水里捞出来，打包放在岸边。"
-
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].text
 msgid "Find a keepsake on Tidewell"
 msgstr "在 Tidewell 上找到一件纪念品"
@@ -41933,10 +41953,6 @@ msgstr "平时一周一罐，遇上风暴就要两罐。最后一艘船离开后
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr "在机器人舱建造。它会替你把捆包运到磅秤。"
 
-#: data/planets/tidewell/route.json:objectives[tw_haulbug].lines
-msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
-msgstr "从前盐田用推车干这活。现在有台 Haul Bug 就够了。"
-
 #: data/planets/tidewell/route.json:objectives[tw_hex25].text
 msgid "Clean 25 hexes on Tidewell"
 msgstr "在 Tidewell 上清理 25 个六角格"
@@ -41952,10 +41968,6 @@ msgstr "红树林还活着，Lumi。它们只有你的灯那么高。"
 #: data/planets/tidewell/route.json:objectives[tw_base3].text
 msgid "Rebuild Saltpan Landing to level 3"
 msgstr "把盐田着陆场重建到 3 级"
-
-#: data/planets/tidewell/route.json:objectives[tw_base3].lines
-msgid "The pans can power more robots if you build the base up."
-msgstr "扩建基地，盐田就能给更多机器人供电。"
 
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
@@ -42137,10 +42149,6 @@ msgstr "3 台 Dredger"
 msgid "A third Dredger at the Bot Bay. The deep water takes the longest."
 msgstr "在机器人舱建造第三台 Dredger。深水区花的时间最长。"
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
-msgid "Three Dredgers can work the deep channel between the islands."
-msgstr "三台 Dredger 就能清理岛屿之间的深水道。"
-
 #: data/planets/tidewell/route.json:objectives[tw_base4].text
 msgid "Rebuild Saltpan Landing to level 4"
 msgstr "把盐田着陆场重建到 4 级"
@@ -42180,10 +42188,6 @@ msgstr "15 台机器人"
 #: data/planets/tidewell/route.json:objectives[tw_crew15].desc
 msgid "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on."
 msgstr "在任意机器人舱建造机器人。你飞走以后，每座基地的队伍都会继续工作。"
-
-#: data/planets/tidewell/route.json:objectives[tw_crew15].lines
-msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
-msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器人和你了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
 msgid "Clean 4% of Tidewell"
@@ -42541,13 +42545,13 @@ msgstr "水壶小岛"
 msgid "It lies close by. Clear the first marked hex and plant there. Then see to the stove."
 msgstr "它就在附近。清理第一个标记的六角格，在那里种下。然后去看看炉子。"
 
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].hint
+msgid "Plant where the roots clear the ground. Then light the stove."
+msgstr "在树根清理出的空地上种树，再点燃炉子。"
+
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "下一座很近。他没能躲开那些海鸥多远。"
-
-#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
-msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
-msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
@@ -42577,13 +42581,13 @@ msgstr "帽子小岛"
 msgid "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind."
 msgstr "最后一个，靠近码头。清理一个标记的六角格，种下，剩下的交给树根。然后找到哈多先生留下的最后一样东西。"
 
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].hint
+msgid "Fill the cleared spots with trees. Pick up the hat on the islet."
+msgstr "在空地上种满树，再捡起小岛上的帽子。"
+
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "还剩一座小岛。从上面我能看到六根木桩和一顶帽子。"
-
-#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
@@ -46379,6 +46383,12 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Look for room at another Bot Bay if this crew is full."
+#~ msgstr "这支队伍满了就去别的机器人舱看看有没有空位。"
+
+#~ msgid "One more Dredger at the Bot Bay for the kelp beds."
+#~ msgstr "去机器人舱再造一台 Dredger，清理海藻床。"
 
 #~ msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
 #~ msgstr "Lumi，这枚火箭只能补给三座基地。灯笼湖会是第四座。"

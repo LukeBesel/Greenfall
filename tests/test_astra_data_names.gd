@@ -58,7 +58,6 @@ func test_robot_recipes_locker_parts_and_rewards() -> void:
 		var at := "robots.json.types[%s]" % bot["id"]
 		_fields(at, bot, {"recipe": parts, "requires_research": _research, "planet": _planets})
 		_check(at + ".upgrades.stat", _column(bot["upgrades"], "stat"), bot["stats"])
-	_fields("robots.json.arrival_upgrades", robots["arrival_upgrades"], {"robots": Economy.robots, "levels": _planets})
 	_check("robots.json.part_drop", robots["part_drop"], Economy.junk_types)
 	var kit := _data("robot_parts")
 	var slots := _column(kit["slots"])

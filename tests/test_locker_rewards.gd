@@ -175,10 +175,13 @@ func test_glim_and_music_cross_worlds_without_local_pickups_or_double_grants() -
 func test_first_cd_travels_without_filling_ochres_local_find_goal() -> void:
 	var first := str(Tunes.first_cd_cfg()["song"])
 	var bonus := str(Tunes.first_cd_cfg()["bonus_track"])
-	var local_cd := "dune_caravan"
+	var local_cd := ""  # another disc that lies on Ochre
+	for id: String in Tunes.available():
+		if local_cd == "" and id != first and id != bonus and Tunes.where_found(id) == "ochre":
+			local_cd = id
 	Tunes.file_override = {first: true, bonus: true, local_cd: true}
 	PlanetCfg.current = "verdance"
-	var home := {"songs": {"first_cd": true, "found": [first, bonus]}}
+	var home := {"songs": {"first_cd": true, "first_id": first, "found": [first, bonus]}}
 	CradleMode.LockerItems.archive(CradleMode.profile, home)
 	CradleMode.profile["current"] = 1
 	PlanetCfg.current = "ochre"

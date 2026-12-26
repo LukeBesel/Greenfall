@@ -278,6 +278,8 @@ func test_field_automation_opens_on_landing_and_can_be_disabled() -> void:
 		assert_true(rows[0].act.call())
 		assert_false(Pace.auto_collect())
 		assert_true(Pace.automatic_press())
+		# The choice is written with the profile, so Continue has to read it (it did not).
+		assert_true(CradleMode.from_dict(CradleMode.to_dict()).get(Pace.MANUAL_COLLECT), "scooping by hand is kept after Continue")
 		assert_true(Pace.set_auto_collect(true))
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 10000.0, 0.001)
 	CradleMode.persist = persist

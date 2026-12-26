@@ -8472,8 +8472,8 @@ msgstr "Restaure %s até %d%% (%d%%)"
 msgid "Wake %s"
 msgstr "Acorde: %s"
 
-#: story/objectives.gd:812 story/objectives.gd:823 data/story_arc.json:planets.tidewell.juno
-#: data/planets/anvil/route.json:objectives[anvil_crew14].hint data/planets/tidewell/route.json:objectives[tw_crew10].hint data/planets/tidewell/route.json:objectives[tw_crew15].hint
+#: story/objectives.gd:812 story/objectives.gd:823 data/planets/anvil/route.json:objectives[anvil_crew14].hint
+#: data/planets/tidewell/route.json:objectives[tw_crew10].hint data/planets/tidewell/route.json:objectives[tw_crew15].hint
 msgid "Build a robot at the Bot Bay. Come back to release it."
 msgstr "Construa um robô na Baia de robôs. Volte para liberá-lo."
 
@@ -8555,7 +8555,7 @@ msgid "Your crew can clean and burn bales without you."
 msgstr "Sua equipe já pode limpar e queimar os fardos sem você."
 
 #: story/objectives.gd:1130 story/objectives.gd:1259 story/objectives.gd:1328
-#: story/objectives.gd:4743 data/objectives.json:objectives[haul].desc data/story_arc.json:planets.tidewell.juno
+#: story/objectives.gd:4743 data/objectives.json:objectives[haul].desc
 msgid "A Haul Bug from the Bot Bay can carry your bales too."
 msgstr "Um Haul Bug da Baia de robôs também pode levar seus fardos."
 
@@ -23970,6 +23970,18 @@ msgid "Claim paid jobs. Sort Pure bales with the press."
 msgstr "Atenda pedidos pagos. Separe fardos puros com a prensa."
 
 #: data/planet_words.json:all
+msgid "Nights last twice as long, and bales pay 10% more."
+msgstr "As noites duram o dobro, e os fardos rendem 10% a mais."
+
+#: data/planet_words.json:all
+msgid "The trash here is better: bales pay 30% more, but the chest fills 10% sooner."
+msgstr "O lixo daqui é melhor: os fardos rendem 30% a mais, mas o baú enche 10% antes."
+
+#: data/planet_words.json:all
+msgid "Dense trash: scooping is 10% slower, but bales pay 20% more."
+msgstr "Lixo denso: recolher fica 10% mais lento, mas os fardos rendem 20% a mais."
+
+#: data/planet_words.json:all
 msgid "The most gain for its price."
 msgstr "O maior ganho pelo preço."
 
@@ -30524,10 +30536,9 @@ msgstr "Este rádio só repete o velho chamado do porto. Com uma torre, o WREN c
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
 msgstr "Aperte {cube} para fazer um fardo. Leve-o à balança ao lado da lixeira."
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutter].hint
-#: data/planets/rime/route.json:objectives[rime_plow].hint data/planets/tidewell/route.json:objectives[tw_dredger].hint
-msgid "Use the Bot Bay. Build it under Base at the workbench if needed."
-msgstr "Vá à Baia de robôs. Se faltar uma, construa na bancada, em Base."
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger].lines
+msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
+msgstr "Um Dredger tira o lixo da água e deixa os fardos na margem."
 
 #: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_stamp].hint
 #: data/planets/anvil/route.json:objectives[anvil_roll].hint data/planets/anvil/route.json:objectives[anvil_edwin].hint data/planets/anvil/route.json:objectives[anvil_disc].hint
@@ -30539,18 +30550,18 @@ msgstr "Limpe o hexágono marcado. Aperte {interact} onde vir um brilho."
 msgid "Clear the marked hex at North Quay. Ruth kept her oil can there."
 msgstr "Limpe o hexágono marcado no Cais Norte. Ruth guardava a lata de óleo ali."
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_haulbug].lines
+msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
+msgstr "Antigamente as salinas tinham carroças para isso. Um Haul Bug vai servir muito bem."
+
 #: data/story_arc.json:planets.tidewell.juno data/planets/anvil/route.json:objectives[anvil_hex30].hint data/planets/ochre/route.json:objectives[ochre_hex20].hint
 #: data/planets/tidewell/route.json:objectives[tw_hex25].hint data/planets/tidewell/route.json:objectives[tw_hex100].hint data/planets/tidewell/route.json:objectives[tw_pct10].desc
 msgid "Clear the marked hex. Robots at every base help too."
 msgstr "Limpe o hexágono marcado. Os robôs de todas as bases também ajudam."
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_base2].hint
-#: data/planets/anvil/route.json:objectives[anvil_base3].hint data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint
-#: data/planets/ochre/route.json:objectives[ochre_base2].hint data/planets/ochre/route.json:objectives[ochre_base3].hint data/planets/ochre/route.json:objectives[ochre_base4].hint
-#: data/planets/ochre/route.json:objectives[ochre_base5].hint data/planets/rime/route.json:objectives[rime_base3].hint data/planets/rime/route.json:objectives[rime_base4].hint
-#: data/planets/rime/route.json:objectives[rime_base5].hint data/planets/tidewell/route.json:objectives[tw_base3].hint data/planets/tidewell/route.json:objectives[tw_base4].hint
-msgid "Open Upgrades at the workbench and raise the base level."
-msgstr "Abra Melhorias na bancada e aumente o nível da base."
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base3].lines
+msgid "The pans can power more robots if you build the base up."
+msgstr "Com uma base maior, as salinas podem fornecer energia para mais robôs."
 
 #: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_tower2].hint
 #: data/planets/anvil/route.json:objectives[anvil_tower3].hint data/planets/rime/route.json:objectives[rime_tower4].hint data/planets/tidewell/route.json:objectives[tw_tower2].hint
@@ -30580,21 +30591,17 @@ msgstr "Aperte {interact} junto ao barco do correio em frente ao Pouso das Salin
 msgid "Stay aboard. Press {interact} at each mark, then at the letter box."
 msgstr "Fique a bordo. Aperte {interact} em cada marca e depois na caixa de correio."
 
-#: data/story_arc.json:planets.tidewell.juno data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutters3].hint
-#: data/planets/anvil/route.json:objectives[anvil_cutters6].hint data/planets/ochre/route.json:objectives[ochre_sifter].hint data/planets/ochre/route.json:objectives[ochre_sifters3].hint
-#: data/planets/ochre/route.json:objectives[ochre_sifters5].hint data/planets/ochre/route.json:objectives[ochre_sifters8].hint data/planets/rime/route.json:objectives[rime_plow2].hint
-#: data/planets/rime/route.json:objectives[rime_plow5].hint data/planets/tidewell/route.json:objectives[tw_haulbug].hint data/planets/tidewell/route.json:objectives[tw_dredger2].hint
-#: data/planets/tidewell/route.json:objectives[tw_dredger_3].hint data/planets/tidewell/route.json:objectives[tw_dredger_4].hint
-msgid "Choose the model at the Bot Bay. Return there to release it."
-msgstr "Escolha o modelo na Baia de robôs. Volte lá para liberá-lo."
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
+msgid "Three Dredgers can work the deep channel between the islands."
+msgstr "Três Dredgers dão conta do canal fundo entre as ilhas."
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "Watch for lunch boxes between the bells on the way to North Quay."
 msgstr "Procure marmitas entre os sinos a caminho do Cais Norte."
 
-#: data/story_arc.json:planets.tidewell.juno
-msgid "Look for room at another Bot Bay if this crew is full."
-msgstr "Se a equipe estiver completa, procure espaço em outra Baia de robôs."
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
+msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
+msgstr "Quatrocentas pessoas trabalhavam neste porto. Vamos ter que nos virar com quinze robôs e você."
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "Pull in the floating seats before you post the letter at the dock."
@@ -30607,10 +30614,6 @@ msgstr "Acenda as boias e recolha os sacos a caminho da barcaça."
 #: data/story_arc.json:planets.tidewell.juno
 msgid "At the workbench, open Research and queue your next project."
 msgstr "Abra Pesquisa na bancada e ponha o próximo projeto na fila."
-
-#: data/story_arc.json:planets.tidewell.juno
-msgid "One more Dredger at the Bot Bay for the kelp beds."
-msgstr "Mais um Dredger na Baia de robôs para os bancos de algas."
 
 #: data/story_arc.json:planets.tidewell.juno
 msgid "Watch the toy boats circle. Wait for one to come alongside."
@@ -30665,17 +30668,17 @@ msgstr "Plante em cada hexágono marcado. Depois, abra a espreguiçadeira."
 msgid "Plant in the marked hexes. Stand the fallen sign up."
 msgstr "Plante nos hexágonos marcados. Levante a placa caída."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].hint
-msgid "Plant where the roots clear the ground. Then light the stove."
-msgstr "Plante onde as raízes limparem o chão. Depois, acenda o fogão."
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho que elas vão limpar o próximo hexágono para você."
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "Plante nos espaços livres. Depois, corte a rede perto da tartaruga."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].hint
-msgid "Fill the cleared spots with trees. Pick up the hat on the islet."
-msgstr "Plante árvores nos espaços livres. Pegue o chapéu na ilhota."
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "Plante a primeira e dê um passo para trás. A floresta inteira quer ajudar."
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."
@@ -30926,6 +30929,19 @@ msgstr "A lua inteira pinga no mesmo ritmo, Lumi. Dez por cento, e podemos voar.
 msgid "Choose the Heater under Upgrades at the workbench."
 msgstr "Escolha o Aquecedor em Melhorias na bancada."
 
+#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
+#: data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint data/planets/ochre/route.json:objectives[ochre_base2].hint
+#: data/planets/ochre/route.json:objectives[ochre_base3].hint data/planets/ochre/route.json:objectives[ochre_base4].hint data/planets/ochre/route.json:objectives[ochre_base5].hint
+#: data/planets/rime/route.json:objectives[rime_base3].hint data/planets/rime/route.json:objectives[rime_base4].hint data/planets/rime/route.json:objectives[rime_base5].hint
+#: data/planets/tidewell/route.json:objectives[tw_base3].hint data/planets/tidewell/route.json:objectives[tw_base4].hint
+msgid "Open Upgrades at the workbench and raise the base level."
+msgstr "Abra Melhorias na bancada e aumente o nível da base."
+
+#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutter].hint data/planets/rime/route.json:objectives[rime_plow].hint
+#: data/planets/tidewell/route.json:objectives[tw_dredger].hint
+msgid "Use the Bot Bay. Build it under Base at the workbench if needed."
+msgstr "Vá à Baia de robôs. Se faltar uma, construa na bancada, em Base."
+
 #: data/story_arc.json:planets.rime.juno
 msgid "At the lake hut, check the soles of all three pairs."
 msgstr "Confira as solas dos três pares de botas junto à cabana do lago."
@@ -30941,6 +30957,14 @@ msgstr "Comece pelas últimas pegadas dela. Veja a que bandeira elas levam."
 #: data/story_arc.json:planets.rime.juno
 msgid "Go to the shelter door at the end of the tracks."
 msgstr "Vá até a porta do abrigo no fim das pegadas."
+
+#: data/story_arc.json:planets.rime.juno data/planets/anvil/route.json:objectives[anvil_cutters3].hint data/planets/anvil/route.json:objectives[anvil_cutters6].hint
+#: data/planets/ochre/route.json:objectives[ochre_sifter].hint data/planets/ochre/route.json:objectives[ochre_sifters3].hint data/planets/ochre/route.json:objectives[ochre_sifters5].hint
+#: data/planets/ochre/route.json:objectives[ochre_sifters8].hint data/planets/rime/route.json:objectives[rime_plow2].hint data/planets/rime/route.json:objectives[rime_plow5].hint
+#: data/planets/tidewell/route.json:objectives[tw_haulbug].hint data/planets/tidewell/route.json:objectives[tw_dredger2].hint data/planets/tidewell/route.json:objectives[tw_dredger_3].hint
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].hint
+msgid "Choose the model at the Bot Bay. Return there to release it."
+msgstr "Escolha o modelo na Baia de robôs. Volte lá para liberá-lo."
 
 #: data/story_arc.json:planets.rime.juno
 msgid "Check the first three bases. Clear the hex where the marker stops."
@@ -41923,10 +41947,6 @@ msgstr "Construa um Dredger"
 msgid "At the Bot Bay, build a Dredger to clear the seabed."
 msgstr "Construa um Dredger na Baia de robôs para limpar o fundo do mar."
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger].lines
-msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
-msgstr "Um Dredger tira o lixo da água e deixa os fardos na margem."
-
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].text
 msgid "Find a keepsake on Tidewell"
 msgstr "Encontre uma lembrança em Tidewell"
@@ -41967,10 +41987,6 @@ msgstr "Uma lata por semana, duas em dia de tempestade. Aquela lâmpada ficou ac
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr "Na Baia de robôs. Ele leva os fardos até a balança no seu lugar."
 
-#: data/planets/tidewell/route.json:objectives[tw_haulbug].lines
-msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
-msgstr "Antigamente as salinas tinham carroças para isso. Um Haul Bug vai servir muito bem."
-
 #: data/planets/tidewell/route.json:objectives[tw_hex25].text
 msgid "Clean 25 hexes on Tidewell"
 msgstr "Limpe 25 hexágonos em Tidewell"
@@ -41986,10 +42002,6 @@ msgstr "Os mangues estão vivos, Lumi. Ainda são da altura da sua lâmpada."
 #: data/planets/tidewell/route.json:objectives[tw_base3].text
 msgid "Rebuild Saltpan Landing to level 3"
 msgstr "Reconstrua o Pouso das Salinas até o nível 3"
-
-#: data/planets/tidewell/route.json:objectives[tw_base3].lines
-msgid "The pans can power more robots if you build the base up."
-msgstr "Com uma base maior, as salinas podem fornecer energia para mais robôs."
 
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
@@ -42171,10 +42183,6 @@ msgstr "Três Dredgers"
 msgid "A third Dredger at the Bot Bay. The deep water takes the longest."
 msgstr "Um terceiro Dredger na Baia de robôs. A água funda é a que mais demora."
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
-msgid "Three Dredgers can work the deep channel between the islands."
-msgstr "Três Dredgers dão conta do canal fundo entre as ilhas."
-
 #: data/planets/tidewell/route.json:objectives[tw_base4].text
 msgid "Rebuild Saltpan Landing to level 4"
 msgstr "Reconstrua o Pouso das Salinas até o nível 4"
@@ -42214,10 +42222,6 @@ msgstr "Quinze robôs"
 #: data/planets/tidewell/route.json:objectives[tw_crew15].desc
 msgid "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on."
 msgstr "Construa robôs em qualquer Baia de robôs. A equipe de cada base continua trabalhando quando você segue viagem."
-
-#: data/planets/tidewell/route.json:objectives[tw_crew15].lines
-msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
-msgstr "Quatrocentas pessoas trabalhavam neste porto. Vamos ter que nos virar com quinze robôs e você."
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
 msgid "Clean 4% of Tidewell"
@@ -42575,13 +42579,13 @@ msgstr "Ilhota da Chaleira"
 msgid "It lies close by. Clear the first marked hex and plant there. Then see to the stove."
 msgstr "Fica bem perto. Limpe o primeiro hexágono marcado e plante ali. Depois cuide do fogão."
 
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].hint
+msgid "Plant where the roots clear the ground. Then light the stove."
+msgstr "Plante onde as raízes limparem o chão. Depois, acenda o fogão."
+
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "A próxima fica pertinho. Ele não foi muito longe daquelas gaivotas."
-
-#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
-msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
-msgstr "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho que elas vão limpar o próximo hexágono para você."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
@@ -42611,13 +42615,13 @@ msgstr "Ilhota do Chapéu"
 msgid "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind."
 msgstr "A última, perto do cais. Limpe um hexágono marcado, plante e deixe as raízes fazerem o resto. Depois encontre a última coisa que o Sr. Haddow deixou."
 
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].hint
+msgid "Fill the cleared spots with trees. Pick up the hat on the islet."
+msgstr "Plante árvores nos espaços livres. Pegue o chapéu na ilhota."
+
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "Falta uma ilhota. Daqui de cima vejo seis estacas e um chapéu."
-
-#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "Plante a primeira e dê um passo para trás. A floresta inteira quer ajudar."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
@@ -46413,6 +46417,12 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Look for room at another Bot Bay if this crew is full."
+#~ msgstr "Se a equipe estiver completa, procure espaço em outra Baia de robôs."
+
+#~ msgid "One more Dredger at the Bot Bay for the kelp beds."
+#~ msgstr "Mais um Dredger na Baia de robôs para os bancos de algas."
 
 #~ msgid "This rocket can supply three bases, Lumi. Lantern Lake would be the fourth."
 #~ msgstr "Este foguete consegue abastecer três bases, Lumi. O Lago das Lanternas seria a quarta."

@@ -1,0 +1,26 @@
+{
+ "Nights last twice as long, and bales pay 10% more.": {
+  "de": "Die Nächte dauern doppelt so lang und Ballen bringen 10 % mehr ein.",
+  "es": "Las noches duran el doble y las pacas valen un 10% más.",
+  "fr": "Les nuits durent deux fois plus longtemps, et les balles rapportent 10 % de plus.",
+  "ja": "夜が2倍長く続き、ベールの稼ぎが10%増える。",
+  "pt_BR": "As noites duram o dobro, e os fardos rendem 10% a mais.",
+  "zh_CN": "夜晚持续时间加倍，捆包收入多 10%。"
+ },
+ "The trash here is better: bales pay 30% more, but the chest fills 10% sooner.": {
+  "de": "Der Müll hier ist besser: Ballen bringen 30 % mehr ein, aber das Brustfach ist 10 % früher voll.",
+  "es": "La basura de aquí es mejor: las pacas valen un 30% más, pero el cofre se llena un 10% antes.",
+  "fr": "Ici, les déchets sont de meilleure qualité : les balles rapportent 30 % de plus, mais le coffre se remplit 10 % plus vite.",
+  "ja": "ここのゴミは上物。ベールの稼ぎが30%増えるけど、収納が10%早くいっぱいになる。",
+  "pt_BR": "O lixo daqui é melhor: os fardos rendem 30% a mais, mas o baú enche 10% antes.",
+  "zh_CN": "这里的垃圾品质更好：捆包收入多 30%，但胸舱满得早 10%。"
+ },
+ "Dense trash: scooping is 10% slower, but bales pay 20% more.": {
+  "de": "Dichter Müll: Schaufeln geht 10 % langsamer, aber Ballen bringen 20 % mehr ein.",
+  "es": "Basura densa: recoger es un 10% más lento, pero las pacas valen un 20% más.",
+  "fr": "Déchets denses : le ramassage est 10 % plus lent, mais les balles rapportent 20 % de plus.",
+  "ja": "ぎっしり重いゴミ。すくうのが10%遅くなるけど、ベールの稼ぎが20%増える。",
+  "pt_BR": "Lixo denso: recolher fica 10% mais lento, mas os fardos rendem 20% a mais.",
+  "zh_CN": "又密又实的垃圾：铲取慢 10%，但捆包收入多 20%。"
+ }
+}
