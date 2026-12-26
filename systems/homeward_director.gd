@@ -704,12 +704,8 @@ func _doc_beat(key: String, wren_key: String) -> void:
 	# WREN's directions back to the ship seconds after touchdown.
 	if not doc.is_empty() and (key.ends_with("_arrive") or not reply.is_empty()):
 		var notice := _codex_notice(doc)
-		var radio := world.get("wren") as Wren
 		if key == "ochre_arrive" and _welcoming == "ochre":
 			_arrival_notice = notice
-		elif key.ends_with("_arrive") and radio and radio.heard() and radio.queued() > 0 and is_instance_valid(Subtitles.current):
-			# Let WREN's directions reach the bar before the optional Codex notice.
-			radio.line_out.connect(func(_line: String, _stage: int) -> void: EventBus.toast.emit(notice, "story"), CONNECT_ONE_SHOT)
 		else:
 			EventBus.toast.emit(notice, "story")
 		return
@@ -760,8 +756,6 @@ func _arrival_beat(k: int) -> void:
 		if not (Homeward.beat_done("%s_arrive" % pid) if k > 0 else Homeward.beat_done(ARRIVAL_DUE[pid])):
 			PatchModel.sing_at(world)
 		var wr := world.get("wren") as Wren
-		if wr:
-			wr.after_scene()  # includes the welcome owed until the signal tower stands
 		if k > 0 and wr and not wr.awake():
 			pass  # silent on a new planet until its signal tower stands: signal_up says them then
 		elif ARRIVAL_DUE.has(pid) and wr and wr.awake() and Settings.subtitles_enabled and is_instance_valid(Subtitles.current):
@@ -954,9 +948,6 @@ func _finish_over(k: int) -> void:
 
 func _moment_over(k: int) -> void:
 	_looking = -1
-	var radio := world.get("wren") as Wren
-	if radio:
-		radio.after_scene()  # the look back pauses the world while it holds the radio
 	Homeward.mark_beat(_finish_seen(k))
 	_restored_beat(k)
 	_busy = false

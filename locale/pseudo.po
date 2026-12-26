@@ -9808,35 +9808,35 @@ msgstr "[Vîšîôñ ķéþţ: %s (%d ôƒ %d). Ŵàţçĥ îţ àĝàîñ îñ 
 msgid "CD"
 msgstr "[ÇÐ ~]"
 
-#: story/wren.gd:102
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "[Ļûmî, ýôû šàvéð ţĥé šééð ţŕàý ŵĥéñ ţĥé ŕôçķéţ ƒéļļ. Î ţĥôûĝĥţ ýôû’ð ŕéàçĥ ƒôŕ ţĥé çôñţŕôļš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:104
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "[Î ĥéàŕð ýôû šîñĝîñĝ ţô ţĥôšé šééðš àĝàîñ. Šĥàļļ Î šéñð ţĥàţ ţûñé ţô ţĥé ôţĥéŕ ŵôŕļðš? ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:106
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "[Ļûmî, ţĥàţ šôñĝ ýôû šîñĝ ţô ţĥé šééðš… ţĥé Bîĝ Ŵĥééļ ûšéð ţô þļàý îţ évéŕý ñîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:108
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "[Ýôû’vé màŕķéð ƒîvé ĝàŕðéñš ôñ ôûŕ ƒļîĝĥţ çĥàŕţ, Ļûmî. Ôñé ôñ évéŕý ŵôŕļð. Ļéţ’š þļàñţ ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:207
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "[Ļûmî? Ţĥéŕé ýôû àŕé. Véŕðàñçé'š ĝŕàvîţý îš šţŕôñĝéŕ ţĥàñ Î çàļçûļàţéð. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:210
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "[Fôŕ ôŕbîţ ŵé ñééð à šţŕôñĝéŕ ƒŕàmé, ĝûîðàñçé, à ƒûéļ çéļļ àñð ţĥŕûšţéŕš. Ôñé šĥôŕţ ĥôþ àţ à ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:422
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "[Î çàñ ĥéàŕ ýôûŕ çŕéŵ ƒŕôm ôŕbîţ, Ļûmî. Ţĥé ýàŕð šçàļé ĵûšţ ŕàñĝ. ~~~~~~~~~~~~~~~~~~~]"
 
-#: story/wren.gd:431
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "[Ŕémémbéŕ ţĥàţ ƒîŕšţ bļàðé ôƒ ĝŕàšš, Ļûmî? Ļôôķ àţ ýôûŕ màþ ñôŵ [%s]. ~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -10508,39 +10508,39 @@ msgstr "[Ţĥé ļôôšé ţŕàšĥ îš ĝôñé. Ŵĥàţ'š ļéƒţ ļîé
 msgid "Codex  [%s]"
 msgstr "[Çôðéx  [%s] ~]"
 
-#: systems/homeward_director.gd:723
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr "[Îñţéŕçéþţéð: %s ~~]"
 
-#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "[%s: %s]"
 
-#: systems/homeward_director.gd:864
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "[Î ļéƒţ ôñé ļîĝĥţ ôñ ƒôŕ ýôû, Ļûmî. Ýôû ļîţ ûþ ƒîvé ŵĥôļé ŵôŕļðš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:865
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "[Î ļéƒţ ôñé ļîĝĥţ ôñ ƒôŕ ýôû, Ļûmî. Ýôû ļîţ ûþ à ŵĥôļé þļàñéţ. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:986
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr "[%s îš ŕéšţôŕéð. Šýšţém: %d%%. ~~~~~~~]"
 
-#: systems/homeward_director.gd:989
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "[Ŕéļîç: %s. Ĥéîŕļôôm þîçķ +1 (Àŕķ Bŕîðĝé). ~~~~~~~~~~~]"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr "E   [ļàûñçĥ ĥômé ~]"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr "E   [þļàñţ ţĥé ļàšţ šééð ~~~~]"
 
-#: systems/homeward_director.gd:1283
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "[Ţĥé ļàšţ šééð îš îñ ţĥé ĝŕôûñð. Évéŕýţĥîñĝ îš ŕéàðý. Þŕéšš {interact} àĝàîñ ĥéŕé ţô ļàûñçĥ ĥômé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 

@@ -9802,35 +9802,35 @@ msgstr "影像已保存：%s（%d / %d）。可在图鉴（{open_juno}）中重�
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:102
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi，火箭坠落时，你救下了种子盘。我还以为你会去抓操纵杆。"
 
-#: story/wren.gd:104
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "我又听见你给种子唱歌了。要我把这支曲子传给别的星球吗？"
 
-#: story/wren.gd:106
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi，你给种子唱的那首歌……摩天轮以前每晚都放。"
 
-#: story/wren.gd:108
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Lumi，你在我们的航图上标了五座花园。每颗星球一座。我们去种吧。"
 
-#: story/wren.gd:207
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi？找到你了。Verdance 的引力比我算的还要强。"
 
-#: story/wren.gd:210
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "要进入轨道，我们还需要加固机架、制导系统、燃料电池和推进器。先飞短途，一件件凑齐。"
 
-#: story/wren.gd:422
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Lumi，我在轨道上都能听见你的队伍干活。刚才基地的磅秤响了一声。"
 
-#: story/wren.gd:431
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。"
 
@@ -10502,39 +10502,39 @@ msgstr "表面的垃圾已经清完了。剩下的埋得更深，所以现在每
 msgid "Codex  [%s]"
 msgstr "图鉴  [%s]"
 
-#: systems/homeward_director.gd:723
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr "截获：%s"
 
-#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s：%s"
 
-#: systems/homeward_director.gd:864
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整整五颗星球。"
 
-#: systems/homeward_director.gd:865
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Lumi，我为你留了一盏灯。你却点亮了整颗星球。"
 
-#: systems/homeward_director.gd:986
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr "%s 已恢复。星系：%d%%。"
 
-#: systems/homeward_director.gd:989
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "遗物：%s。可选传家宝 +1（方舟舰桥）。"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr "E   发射回家"
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr "E   种下最后一颗种子"
 
-#: systems/homeward_director.gd:1283
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "最后一颗种子已经入土。一切就绪。在这里再按一次 {interact} 就能发射回家。"
 

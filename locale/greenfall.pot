@@ -9386,35 +9386,35 @@ msgstr ""
 msgid "CD"
 msgstr ""
 
-#: story/wren.gd:102
+#: story/wren.gd:97
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr ""
 
-#: story/wren.gd:104
+#: story/wren.gd:99
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr ""
 
-#: story/wren.gd:106
+#: story/wren.gd:101
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr ""
 
-#: story/wren.gd:108
+#: story/wren.gd:103
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr ""
 
-#: story/wren.gd:207
+#: story/wren.gd:202
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr ""
 
-#: story/wren.gd:210
+#: story/wren.gd:205
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr ""
 
-#: story/wren.gd:422
+#: story/wren.gd:365
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr ""
 
-#: story/wren.gd:431
+#: story/wren.gd:374
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr ""
 
@@ -10086,39 +10086,39 @@ msgstr ""
 msgid "Codex  [%s]"
 msgstr ""
 
-#: systems/homeward_director.gd:723
+#: systems/homeward_director.gd:719
 msgid "Intercepted: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr ""
 
-#: systems/homeward_director.gd:864
+#: systems/homeward_director.gd:858
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr ""
 
-#: systems/homeward_director.gd:865
+#: systems/homeward_director.gd:859
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr ""
 
-#: systems/homeward_director.gd:986
+#: systems/homeward_director.gd:977
 msgid "%s is restored. System: %d%%."
 msgstr ""
 
-#: systems/homeward_director.gd:989
+#: systems/homeward_director.gd:980
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr ""
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1252
 msgid "E   launch home"
 msgstr ""
 
-#: systems/homeward_director.gd:1261
+#: systems/homeward_director.gd:1252
 msgid "E   plant the last seed"
 msgstr ""
 
-#: systems/homeward_director.gd:1283
+#: systems/homeward_director.gd:1274
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr ""
 
