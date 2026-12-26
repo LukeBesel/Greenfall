@@ -379,6 +379,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-junk-ochre` e55c85366 (PR 660) | nine pieces of mining junk for Ochre. The globe named the shared dunes set, so they would never have been seen: `look.junk.pieces` now names Ochre's own |
 | `team/astra-junk-tidewell` (PR 661) | nine pieces of harbour salvage for Tidewell's piles on land |
 | `team/astra-junk-anvil` (PR 662) | nine pieces of foundry salvage for Anvil's piles |
+| `team/astra-landmarks-rime` 2d083ddf3 (PR 663) | equipment of its own for each of Rime's sixteen landmarks. The two calls it asked for are in `rime_bases.gd` and `rime_site.gd`. Drawn at all sixteen bases, frozen and restored |
 | `team/astra-calm-films` 882d38064 (PR 650) | Flashes and flicker in ten films and wake shows heed the two calm settings |
 | `team/astra-ochre-tidewell-leads` 393b5eae2 (PR 651) | The same quiet line on Ochre and Tidewell |
 | `team/astra-place-names-grammar` 7305e6e7e (PR 652) | Base names in sentences, six languages; without nine short ones that read worse |
