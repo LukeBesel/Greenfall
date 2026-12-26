@@ -173,6 +173,15 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-clean-marks` 62c07dfcb | the shared part for something new in the world at each "Clean N%" step |
 | Dell, `team/playtest-marks-rime` 3bc367cba | Rime's 17, the Kettle Cup |
 | The lead, `team/lift-dry` (PR 443) | Tidewell's anchor gets off on the Ore Barge's pier, not in the sea |
+| Dell, `team/playtest-night-shift` f2deb8c12 | Anvil's third chapter, the Night shift |
+| Dell, `team/playtest-achievements` 59166766b | achievements for planets 2 to 5 |
+| Dell, `team/playtest-yard-decor` 4b64385e2 | more to build in the yard, made of scrap |
+| Dell, `team/playtest-bugs-ochre` 3e9e0492d | the last scene waits for the loading screen, Lumi stands still in both films, the firewood boards with him |
+| Dell, `team/playtest-bugs-rime-rest` d7515092e | a frozen moment that gets another place clears the trash there |
+| Dell, `team/playtest-tidewell-chess` a12e9c006 | a bale beside the bottle no longer takes the use key |
+| Dell, `team/playtest-tidewell-treasures` f37888711 | the painted pictures of the eight finds take less work |
+| Dell, `team/playtest-tests-rime` 51b518e14 | tests only: Rime's bases, tales and job props |
+| Dell, `team/playtest-tale-verdance` 127c4e338 | story lines on Verdance put right, two more chapter names, what the Settlers want to see first |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
