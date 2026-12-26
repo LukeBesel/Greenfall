@@ -6,6 +6,7 @@ extends RefCounted
 ##       next planet is open and its drive is owned or can be paid, or on the last planet when the
 ##       Museum can be paid. With --whole-game-empty=1 the purse, the Parts and the robots of the save
 ##       are taken away first: that is how a first landing starts since 26 December.
+##       --whole-game-minutes=N plays N minutes instead, past the next planet or the Museum.
 ##   --whole-game=fly
 ##       real input: quit and Continue, the rocket's list, the map, the drive, the launch. On the next
 ##       planet: its own money, crew, card and save. Then back to the planet left behind (crew, away pay,
@@ -107,6 +108,7 @@ static func _play(so: SliceOrbit) -> void:
 	_say("start", so)
 	var here: int = Homeward.current_planet()
 	var opened: bool = false
+	var until: float = _played() + DevHooks.get_f("whole-game-minutes", 0.0) * 60.0
 	while true:
 		await tree.create_timer(1.0).timeout
 		if not is_instance_valid(so) or not is_instance_valid(so.w) or Homeward.current_planet() != here:
@@ -116,7 +118,10 @@ static func _play(so: SliceOrbit) -> void:
 		if so.sites.hop.flying or SaveManager.in_flight() or VerdanceEnding.playing:
 			continue
 		var to: int = _next()
-		if to > 0:
+		if DevHooks.has("whole-game-minutes"):
+			if _played() < until:
+				continue
+		elif to > 0:
 			if Homeward.departure_blocker(here) != "":
 				continue
 			if not opened:
@@ -132,6 +137,10 @@ static func _play(so: SliceOrbit) -> void:
 		print("%s PASS" % TAG)
 		tree.quit()
 		return
+
+
+static func _played() -> float:
+	return float(GameState.stats.get("time_played", 0.0))
 
 
 static func _empty(so: SliceOrbit) -> void:

@@ -666,7 +666,8 @@ func _demo_end(p: Node, fav: String) -> void:
 	p.say("%s: it stands there again" % fav, await _demo_stands(p))
 	if _play == null or not _play.stands:
 		return
-	p.say("%s: left half way, it goes on where it was" % fav, _play.half_ok() and not is_done(fav))
+	# The play sets its birds and lids where they were in its first frame of standing.
+	p.say("%s: left half way, it goes on where it was" % fav, await p.until(_play.half_ok, 2.0) and not is_done(fav))
 	await _play.demo(p)
 	p.say("%s: done, nothing open" % fav, is_done(fav) and open_one() == "")
 	var had: float = GameState.get_currency("parts").to_float()
