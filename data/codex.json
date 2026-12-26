@@ -49,7 +49,7 @@
     "seedling": {"hint": "Research the Seedling Blueprint, then build one at the Bot Bay.", "desc": "A patient planter. It sets sprouts one by one and pats the soil down after each."},
     "drip": {"hint": "Research the Drip Blueprint, then build one at the Bot Bay.", "desc": "A small water tank on wheels. It follows the planters and sprays until the flowers open."},
     "multibot": {"hint": "Research the Multibot Blueprint, then build one at the Bot Bay.", "desc": "It can clean, haul, plant or water, whichever you pick. It does none of them quickly. It has never once said that something isn't its job."},
-    "skimmer": {"hint": "WREN finds the plans around base level 3. Then build one at the Bot Bay.", "desc": "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
+    "skimmer": {"hint": "Once you have the Haul Bug plans, a level 3 base skips the wait. Build a Skimmer at the Bot Bay.", "desc": "A little raft robot with a net on its arm. It drifts across the lakes fishing out bottles, and leaves neat bales on the shore."},
     "frost_plow": {"hint": "Build one at the Bot Bay on Rime.", "desc": "A low, wide plow on two rubber tracks. Its warm blade thaws trash out of the ice. The ground behind it stays warm for a while, so in the evenings it tends to have company."},
     "sand_sifter": {"hint": "Build one at the Bot Bay on Ochre.", "desc": "Four fat, soft tyres carry a drum that turns and turns. The sand falls through. The trash stays for the ride."},
     "dredger": {"hint": "Build one at the Bot Bay on Tidewell.", "desc": "A little crane rides on a flat float. Its grab dips into the sea and closes on the trash. A bit of the sea comes up too, then drips back in."},

@@ -1,5 +1,5 @@
 {
-  "_doc": "Lumi's unlockable designs (systems/designs.gd; looks in PatchModel.VARIANTS, add-ons in art/models/aurora/designs.glb). buff: a small themed bonus while worn: stat = an Economy stat id (\"*.work_rate\" = every robot type), research_speed (Research), or streak_grace (cleaning streak hold time); amount = +fraction. Off with flags.designs_looks_only. unlock.any: met when ANY condition reaches its target; cond types are the achievement ones (stat, research, list, flag, ...) plus fleet_tier (best robot fleet Mk index, 2 = Mk III). Stats nothing writes yet (wildlife_petted) simply stay 0. [v10pace] Owner: looks are supposed to be super rare and never come before the Locker: nothing unlocks until a Locker stands (LockerCabinet.owned), and the targets are long ones: the first design (Bolt: 15 robots built or 600 bales pressed by Lumi) comes about 90-100 bot minutes in, some three hours of play and well over an hour after the Locker; the others later. Unlocks persist in flags.skins_unlocked, the worn design in flags.patch_skin.",
+  "_doc": "Lumi's unlockable designs (systems/designs.gd; looks in PatchModel.VARIANTS, add-ons in art/models/aurora/designs.glb). buff: a small themed bonus while worn: stat = an Economy stat id (\"*.work_rate\" affects searching, planting and watering), research_speed (Research), or streak_grace (cleaning streak hold time); amount = +fraction. Off with flags.designs_looks_only. unlock.any: met when ANY condition reaches its target; cond types are the achievement ones (stat, research, list, flag, ...) plus fleet_tier (best robot fleet Mk index, 2 = Mk III). Petting a cat counts toward both wildlife_petted and cats_petted. A Locker must stand before a design unlocks. Unlocks persist in flags.skins_unlocked, the worn design in flags.patch_skin.",
   "designs": [
     {
       "id": "aurora",
@@ -56,7 +56,7 @@
       "name": "Patch",
       "tagline": "Never leaves a friend behind.",
       "desc": "Medic cross, toolbox, and a case of spares for any robot in need.",
-      "buff": {"stat": "*.work_rate", "amount": 0.06, "text": "+6% robot work speed"},
+      "buff": {"stat": "*.work_rate", "amount": 0.06, "text": "Parts search, planting and watering 6% faster"},
       "unlock": {"text": "Repair 3 outposts or upgrade one kind of robot to Mk III", "any": [
         {"type": "stat", "key": "outposts_repaired", "target": 3, "unit": "outposts"},
         {"type": "fleet_tier", "target": 2, "unit": "Mk"}
