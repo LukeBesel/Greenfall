@@ -134,8 +134,35 @@ func _settle() -> void:
 		director._guide_tick(0.36)
 
 
+## Juno's own small story on Rime, the dripping under the ice, in the order of the card. All his other lines
+## are plain directions for a step (26 Dec 2026).
+const THREAD: Array[String] = ["rime_camp", "tower", "rime_research3", "rime_recycle", "rime_requests", "rime_base4",
+	"rime_research8", "rime_telescope", "rime_plow5", "rime_exit"]
+
+
+func _thread() -> Dictionary:
+	var out := {}
+	for id: String in THREAD:
+		assert_true(_juno().has(id), "%s: Juno still tells his story here" % id)
+		out[id] = _juno().get(id, "")
+	return out
+
+
+func test_every_other_line_is_a_calm_direction_for_a_real_step() -> void:
+	var steps := {}
+	for d: Dictionary in Economy.read_json("res://data/planets/rime/route.json").get("objectives", []):
+		steps[str(d.get("id", ""))] = true
+	for id: String in _juno():
+		if THREAD.has(id):
+			continue
+		var line := str(_juno()[id])
+		assert_true(steps.has(id) or _step_of(id) >= 0, "%s is a step on Rime" % id)
+		assert_lt(line.length(), LINE_MAX, "%s: Juno is brief: %s" % [id, line])
+		assert_false(line.contains("!") or line.contains("  "), "%s: calm and clean" % id)
+
+
 func test_the_thread_is_short_and_runs_over_the_whole_card() -> void:
-	var juno := _juno()
+	var juno := _thread()
 	assert_between(juno.size(), 6, 10, "a small thread")
 	var last := -1
 	for id: String in juno:
@@ -150,8 +177,7 @@ func test_the_thread_is_short_and_runs_over_the_whole_card() -> void:
 
 ## The player may ask Juno for the task again: his line then stands for the card, so it says the job.
 func test_every_line_names_the_job_as_the_card_counts_it() -> void:
-	var juno := _juno()
-	assert_false(juno.is_empty(), "Juno has lines on Rime")
+	var juno := _thread()
 	for id: String in juno:
 		var at := _step_of(id)
 		if at < 0:
@@ -171,8 +197,7 @@ func test_every_line_names_the_job_as_the_card_counts_it() -> void:
 
 
 func test_juno_says_each_line_on_its_own_step_once_also_after_a_load() -> void:
-	var juno := _juno()
-	assert_false(juno.is_empty(), "Juno has lines on Rime")
+	var juno := _thread()
 	for id: String in juno:
 		var line := str(juno[id])
 		card.step = _step_of(id)
@@ -192,6 +217,16 @@ func test_juno_says_each_line_on_its_own_step_once_also_after_a_load() -> void:
 		var how := Objectives.texts(card.current())[1]
 		assert_ne(how, "", "%s: the card says how" % id)
 		assert_eq(str(director.guide.task_again(card).get("text", "")), how, "%s: who asks for the way hears the job, not the tale" % id)
+
+
+## A direction names the key the player really has, never the word in braces.
+func test_a_direction_names_the_real_key() -> void:
+	card.step = _step_of("rime_ice")
+	_quiet()
+	_spoken.clear()
+	_settle()
+	assert_eq(_spoken, [Objectives.glyphs(str(_juno()["rime_ice"]))] as Array[String])
+	assert_false("".join(_spoken).contains("{"), "no braces")
 
 
 func test_a_job_that_costs_too_much_first_says_how_to_earn_it() -> void:
