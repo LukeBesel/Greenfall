@@ -24,7 +24,7 @@ func test_machines_stand_alone() -> void:
 		var shown: Node3D = make.call()
 		add_child_autofree(shown)
 		assert_gt(shown.find_children("*", "MeshInstance3D", true, false).size(), 0, shown.name)
-	assert_eq(RobotsAhead.machines().size(), 6)
+	assert_eq(RobotsAhead.machines().size(), 6 if Hub.rocket_built() else 7)
 
 
 ## The light over a new machine is copied by hand: the same pipelines as the real one's.
@@ -78,3 +78,38 @@ func test_parts_read_ahead_are_the_parts_read_at_once() -> void:
 		assert_eq((RobotVisual._wparts[part] as Mesh).get_aabb(), (at_once[part] as Mesh).get_aabb(), part)
 	RobotVisual._load_wparts()
 	assert_not_null(RobotVisual._lamp_mat)
+
+
+func test_the_rocket_read_ahead_is_the_one_read_at_once() -> void:
+	ShipModel._load()
+	var at_once: Dictionary = _rocket_parts()
+	ShipModel._parts.clear()
+	await ShipModel.fetch()
+	assert_eq(_rocket_parts(), at_once)
+	assert_false(FileLine.busy(ShipModel.MODEL_PATH), "nothing is left on its way")
+
+
+## Sizes and places only: a mesh that is still held would not be read again.
+func _rocket_parts() -> Dictionary:
+	var out: Dictionary = {}
+	for part: String in ShipModel._parts:
+		out[part] = [(ShipModel._parts[part]["mesh"] as Mesh).get_aabb(), ShipModel._parts[part]["pos"]]
+	return out
+
+
+## A plain load() of a file that a thread is reading can stand still for good.
+func test_a_rocket_built_while_its_file_is_read_takes_the_file_over() -> void:
+	ShipModel._load()
+	var parts: Dictionary = _rocket_parts()
+	assert_gt(parts.size(), 10)
+	ShipModel._parts.clear()
+	ShipModel.fetch()  # not awaited: the player builds the rocket now
+	var asked: bool = FileLine._now.has(ShipModel.MODEL_PATH) or FileLine._next.has(ShipModel.MODEL_PATH)
+	assert_true(asked, "it is being read")
+	ShipModel._load()
+	assert_false(FileLine._now.has(ShipModel.MODEL_PATH) or FileLine._next.has(ShipModel.MODEL_PATH), "no thread is left with it")
+	assert_eq(_rocket_parts(), parts)
+	for i: int in 3:
+		await get_tree().process_frame
+	assert_false(FileLine._done.has(ShipModel.MODEL_PATH), "nothing is kept")
+	assert_eq(_rocket_parts(), parts)

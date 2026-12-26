@@ -544,7 +544,7 @@ msgid "Rocket upgraded: %s."
 msgstr "Rakete verbessert: %s."
 
 #: automation/stations.gd:153 automation/telescope.gd:112 robots/fabricator/bot_fabricator.gd:145
-#: systems/camp/yard_builds.gd:96
+#: systems/camp/yard_builds.gd:97
 msgid "Built."
 msgstr "Gebaut."
 
@@ -590,7 +590,7 @@ msgstr "Benötigt Basisstufe %d oder Forschung: %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
 #: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
-#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:106
+#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "Nicht genug Material."
@@ -607,7 +607,7 @@ msgstr "OBSERVATORIUM"
 msgid "E   Telescope: look across the system"
 msgstr "E   Teleskop: das System überblicken"
 
-#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:101
+#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:102
 msgid "Requires base level %d."
 msgstr "Benötigt Basisstufe %d."
 
@@ -6554,7 +6554,7 @@ msgstr "Zu nah an einem anderen Tank"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "Wassertank gesetzt. Gießer in der Nähe tanken hier."
 
-#: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
+#: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:105 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
 msgstr "Noch nicht."
 
@@ -10077,11 +10077,11 @@ msgstr "SPIND"
 msgid "E   call the hover-sled"
 msgstr "E   Schwebeschlitten rufen"
 
-#: systems/camp/yard_builds.gd:98
+#: systems/camp/yard_builds.gd:99
 msgid "Repair the workbench first."
 msgstr "Zuerst die Werkbank reparieren."
 
-#: systems/camp/yard_builds.gd:104
+#: systems/camp/yard_builds.gd:105
 msgid "Grow a seed first."
 msgstr "Erst einen Samen ziehen."
 

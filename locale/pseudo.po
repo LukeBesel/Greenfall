@@ -541,7 +541,7 @@ msgid "Rocket upgraded: %s."
 msgstr "[Ŕôçķéţ ûþĝŕàðéð: %s. ~~~~]"
 
 #: automation/stations.gd:153 automation/telescope.gd:112 robots/fabricator/bot_fabricator.gd:145
-#: systems/camp/yard_builds.gd:96
+#: systems/camp/yard_builds.gd:97
 msgid "Built."
 msgstr "[Bûîļţ. ~]"
 
@@ -587,7 +587,7 @@ msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d ôŕ ŕéšéàŕçĥ: %s. ~~~~~~~
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
 #: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
-#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:106
+#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "[Ñôţ éñôûĝĥ màţéŕîàļš. ~~~~]"
@@ -604,7 +604,7 @@ msgstr "[ÔBŠÉŔVÀŢÔŔÝ ~]"
 msgid "E   Telescope: look across the system"
 msgstr "E   [Ţéļéšçôþé: ļôôķ àçŕôšš ţĥé šýšţém ~~~~~~~~~]"
 
-#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:101
+#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:102
 msgid "Requires base level %d."
 msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d. ~~~~~]"
 
@@ -6551,7 +6551,7 @@ msgstr "[Ţôô çļôšé ţô àñôţĥéŕ ţàñķ ~~~~~~]"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "[Ŵàţéŕ Ţàñķ þļàçéð. Ŵàţéŕéŕš ñéàŕbý ŵîļļ ŕéƒîļļ ĥéŕé. ~~~~~~~~~~~~~~~]"
 
-#: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
+#: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:105 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
 msgstr "[Ñôţ ýéţ. ~]"
 
@@ -10074,11 +10074,11 @@ msgstr "[ĻÔÇĶÉŔ ~]"
 msgid "E   call the hover-sled"
 msgstr "E   [çàļļ ţĥé ĥôvéŕ-šļéð ~~~~]"
 
-#: systems/camp/yard_builds.gd:98
+#: systems/camp/yard_builds.gd:99
 msgid "Repair the workbench first."
 msgstr "[Ŕéþàîŕ ţĥé ŵôŕķbéñçĥ ƒîŕšţ. ~~~~~~]"
 
-#: systems/camp/yard_builds.gd:104
+#: systems/camp/yard_builds.gd:105
 msgid "Grow a seed first."
 msgstr "[Ĝŕôŵ à šééð ƒîŕšţ. ~~~]"
 
