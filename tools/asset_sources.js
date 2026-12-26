@@ -35,9 +35,9 @@ for (const k of Object.keys(KINDS)) for (const e of KINDS[k]) KIND[e] = k;
 const NAME_OWED = /\b(OFL|MIT|BSD|Apache|ISC|zlib|CC[- ]BY|GPL|LGPL|MPL)\b/i;
 // Licences the game cannot be sold with.
 const NO_SALE = /non-?commercial|not for sale|personal use|\bNC\b|\bunknown\b/i;
-// Words in a shader that name somebody else's code, and the constants of a much copied hash.
+// Words in a shader that name somebody else's code, and the constants of three much copied hashes.
 const TELLS = /quilez|\biq\b|hoskins|gustavson|shadertoy|godotshaders|(copied|taken|ported|adapted) from|https?:\/\/(?!www\.w3\.org)|copyright|licen[cs]ed/i;
-const HASH = /(^|\D)0?\.1031\b/;
+const HASH = /(^|\D)0?\.(1031|3183099)\b|\b43758\.5453/;
 
 const ext = (f) => f.split('.').pop().toLowerCase();
 const cells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
@@ -303,7 +303,7 @@ function main(args) {
   list('The page in the game (Settings, Licenses)', r.screen, true);
   list('Entries with no file', r.noFile, all, 40);
   list('Songs of our own that nobody has cleared yet', r.notes, all, 3);
-  list('Shaders with the hash "0.1031" (see the list of what is missing)', r.hashed, all, 0);
+  list('Shaders with a copied random-number formula (see the list of what is missing)', r.hashed, all, 0);
   if (all) list('Not in the game and without an entry, by folder', folders(r.aside), true);
   else console.log(`\nNot in the game: ${r.elsewhere} more files, ${r.aside.length} without an entry (--all counts them by folder).`);
   const bad = r.stops.length + r.unlisted.length + r.recordings.length + r.known.filter((k) => k.inGame).length + r.names.length + r.screen.length + r.noFile.length;
