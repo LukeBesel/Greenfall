@@ -134,10 +134,24 @@ void fragment() {
 	float n2 = fbm(p * 0.07 + 11.0);
 	float n3 = fbm(p * 0.33 + 5.0);
 	// Rock: quarry wall, projected from the side it faces.
-	vec3 tw = pow(abs(n), vec3(4.0));
+	// The sides by the face as it truly lies: at a sharp edge the soft normal leans half way over, and a
+	// wall would take its texture from above and run down in streaks.
+	vec3 tw = pow(abs(normalize(cross(dFdx(lpos), dFdy(lpos)) + n * 1e-9)), vec3(6.0));
 	tw /= (tw.x + tw.y + tw.z);
 	vec3 rock = two_scale(tex_wall, lpos.zy, 0.07) * tw.x + two_scale(tex_wall, lpos.xy, 0.07) * tw.z + two_scale(tex_wall, p, 0.07) * tw.y;
 	float rl = dot(rock, vec3(0.33));
+	// Near the eye the same rock again, much finer: one stone face spans fourteen metres.
+	float near_k = (1.0 - smoothstep(12.0, 40.0, dist)) * smoothstep(0.2, 0.4, slope);
+	bool above = tw.y > max(tw.x, tw.z);
+	bool along_x = tw.x > tw.z;
+	vec2 side = above ? p : (along_x ? lpos.zy : lpos.xy);
+	vec3 lx = dFdx(lpos) * 0.41;
+	vec3 ly = dFdy(lpos) * 0.41;
+	vec2 side_x = above ? lx.xz : (along_x ? lx.zy : lx.xy);
+	vec2 side_y = above ? ly.xz : (along_x ? ly.zy : ly.xy);
+	if (near_k > 0.01) {
+		rl *= mix(1.0, clamp(dot(textureGrad(tex_wall, side * 0.41, side_x, side_y).rgb, vec3(0.33)) * 14.0, 0.5, 1.7), 0.6 * near_k);
+	}
 	vec3 st = strata(lpos, lh);
 	vec3 wall_c = st * (0.55 + rl * 0.55);
 	// Benches: red gravel and haul dust, ochre sand drifting against the toe.
@@ -251,11 +265,15 @@ void fragment() {
 	alb *= mix(0.78, 1.08, n1);
 	// Normal detail: rock on walls, gravel on benches (faded with distance).
 	float nk = 0.55 * (1.0 - smoothstep(50.0, 240.0, dist));
-	vec3 tn = (texture(nrm_wall, (tw.x > tw.z ? lpos.zy : lpos.xy) * 0.07).rgb * 2.0 - 1.0) * wallness
-		+ (texture(nrm_bench, p * 0.22).rgb * 2.0 - 1.0) * (1.0 - wallness);
-	vec3 t1 = normalize(cross(n, vec3(0.0, 0.0, 1.0)) + vec3(0.0001));
-	vec3 b1 = normalize(cross(t1, n));
-	vec3 wn = normalize(n + (t1 * tn.x + b1 * tn.y) * nk * (1.0 - wet) * (1.0 - glassy * 0.85));
+	vec2 wt = textureGrad(nrm_wall, side * 0.07, side_x * 0.171, side_y * 0.171).rg * 2.0 - 1.0;
+	if (near_k > 0.01) {
+		wt += (textureGrad(nrm_wall, side * 0.41, side_x, side_y).rg * 2.0 - 1.0) * 1.6 * near_k;
+	}
+	vec2 bt = texture(nrm_bench, p * 0.22).rg * 2.0 - 1.0;
+	// Each side's relief leans along that side's own two directions (v runs down the picture).
+	vec3 wall_n = above ? vec3(wt.x, 0.0, -wt.y) : (along_x ? vec3(0.0, -wt.y, wt.x) : vec3(wt.x, -wt.y, 0.0));
+	vec3 lean = mix(vec3(bt.x, 0.0, -bt.y), wall_n * 1.6, wallness);
+	vec3 wn = normalize(n + lean * nk * (1.0 - wet) * (1.0 - glassy * 0.85));
 	ALBEDO = alb;
 	NORMAL = normalize((VIEW_MATRIX * vec4(site * wn, 0.0)).xyz);
 	ROUGHNESS = rough;

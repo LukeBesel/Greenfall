@@ -179,8 +179,12 @@ void fragment() {
 	float near_k = 1.0 - smoothstep(14.0, 45.0, dist);
 	vec4 grit = sides(tex_b, nrm_b, q, qx, qy, tw, scale_b);
 	// Dust: the texture's detail, recoloured.
-	float la = mix(lum(two_scale(tex_a, p, scale_a)), grit.w * 1.25, 0.6);
+	float la = mix(lum(two_scale(tex_a, p, scale_a)), min(grit.w * 2.0, 0.75), 0.65);
 	vec3 dust = dust_col * la * 1.9 * mix(0.86, 1.1, n2);
+	// Not one red all over: beds of dark basalt grit and paler clay show through, their edges broken up by the stones.
+	float bare = n2 * 0.6 + n3 * 0.4 + (grit.w - 0.11) * 0.25;
+	dust = mix(dust, vec3(0.13, 0.1, 0.09) * la * 2.2, smoothstep(0.5, 0.62, bare) * 0.7);
+	dust = mix(dust, mix(dust_col, vec3(0.62, 0.42, 0.28), 0.65) * la * 1.7, smoothstep(0.45, 0.36, bare) * 0.5);
 	// Rock: slabs, with the same rock four times finer over them near the eye.
 	vec4 face = vec4(0.0, 0.0, 0.0, 0.36);
 	if (slope > 0.08 || slag > 0.001) {
@@ -240,14 +244,14 @@ void fragment() {
 		float bed = by * 0.6 + n3 * 1.5 + n2 * 1.6 + (lb - 0.45) * 1.7;
 		float t1 = vnoise(vec2(bed, n1 * 4.0 + 3.7));
 		float t2 = vnoise(vec2(bed * 2.7 + 9.0, n1 * 3.0));
-		vec3 sl = mix(vec3(0.034, 0.035, 0.044), vec3(0.13, 0.12, 0.115), smoothstep(0.42, 0.58, t1));
-		sl = mix(sl, vec3(0.1, 0.05, 0.036), smoothstep(0.58, 0.68, t2) * 0.7);
-		sl = mix(sl, vec3(0.15, 0.105, 0.07), smoothstep(0.24, 0.14, t2) * smoothstep(0.35, 0.6, t1) * 0.7);
+		vec3 sl = mix(vec3(0.026, 0.029, 0.04), vec3(0.2, 0.2, 0.21), smoothstep(0.42, 0.58, t1));
+		sl = mix(sl, vec3(0.12, 0.052, 0.034), smoothstep(0.62, 0.7, t2) * 0.7);
+		sl = mix(sl, vec3(0.21, 0.15, 0.09), smoothstep(0.24, 0.14, t2) * smoothstep(0.35, 0.6, t1) * 0.7);
 		// Ash and grit settle where it is level.
 		float lies = smoothstep(0.75, 0.93, n.y + (n3 - 0.5) * 0.25 + (grit.w - 0.3) * 0.2);
-		sl = mix(sl * (0.2 + 1.9 * lb), mix(vec3(0.075, 0.062, 0.056), vec3(0.23, 0.2, 0.18), smoothstep(0.42, 0.66, n2 * 0.5 + n3 * 0.5)) * (0.3 + 2.0 * grit.w), lies);
+		sl = mix(sl * (0.2 + 1.9 * lb), mix(vec3(0.05, 0.05, 0.056), vec3(0.32, 0.31, 0.31), smoothstep(0.4, 0.58, n2 * 0.4 + n3 * 0.6)) * (0.3 + 2.0 * grit.w), lies);
 		float glass = smoothstep(0.5, 0.36, t1) * (1.0 - lies);
-		alb = mix(alb, sl, min(slag * 1.2, 1.0) * (1.0 - 0.3 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
+		alb = mix(alb, sl, min(slag * 1.3, 1.0) * (1.0 - 0.3 * smoothstep(0.6, 0.9, n2) * (1.0 - slope)));
 		rough = mix(rough, mix(0.9, 0.42, glass), slag);
 		spec = mix(spec, mix(0.3, 0.6, glass), slag);
 		if (ember > 0.001 && dist < 160.0) {
@@ -256,6 +260,8 @@ void fragment() {
 			vec3 wob = vec3(vnoise3(q * 1.3), vnoise3(q * 1.3 + 31.0), vnoise3(q * 1.3 + 57.0)) - 0.5;
 			vec4 cr = plates(q * 0.46 + wob * 0.3);
 			cr.w += (vnoise3(q * 7.0) - 0.5) * 0.035 + (lb - 0.45) * 0.03;
+			// Measured along the surface: where a crack runs level with it, it would open into a pool.
+			cr.w /= max(length(cr.xyz - n * dot(cr.xyz, n)), 0.12);
 			float open = smoothstep(0.34, 0.62, vnoise3(q * 0.21 + 13.0) + (n3 - 0.5) * 0.3);
 			float wide = 0.006 + 0.026 * open;
 			float aa = 0.3 * length(fwidth(q)) + 0.002;
@@ -302,6 +308,9 @@ void fragment() {
 	}
 	float stone = max(mb, slag * smoothstep(0.93, 0.7, n.y));
 	vec3 wn = normalize(n + (mix(sand + grit.xyz * 0.9, face.xyz, stone) + lean) * nk);
+	// The hollows of the relief hold the shade the sun does not draw: much of a pit lies out of it.
+	vec3 dent = (wn - n * dot(wn, n)) * (1.0 - 0.6 * restore);
+	alb *= clamp(1.0 + dent.y * 0.7 - length(dent) * 0.55, 0.45, 1.25);
 	ALBEDO = alb;
 	// Back from the site's frame to the world (site_inv has no scale), then to view space.
 	NORMAL = normalize((VIEW_MATRIX * vec4(transpose(mat3(site_inv)) * wn, 0.0)).xyz);
