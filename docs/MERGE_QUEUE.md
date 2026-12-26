@@ -353,6 +353,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-rime-between-bases` 3a9c938f5 (PR 629) | plan: what already stands between every two bases on Rime and what the card misses |
 | `team/astra-one-word-one-thing` 4ea88a03f (PR 630) | one name for one thing on cards, map and equipment, with docs/GLOSSARY.md |
 | `team/astra-calm-check` e5c49e7dc (PR 631) | reduced motion and calm light also hold still in four jobs, Photo Mode and the finds |
+| `team/astra-bin-after-flight` 6d08be646 (PR 632) | The new bin says what to do next: empty the chest, press a bale, pick it up or carry it |
+| `team/astra-late-favour-order` 356e0da5b (PR 633) | docs/audit/after_story_map.md: what each of the 66 bases still has after its story |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
