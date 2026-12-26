@@ -1,5 +1,7 @@
 Requested by Lucas
 
+**READY.** 43 tests passed, none failed, on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet.
+
 Reviewed by a second helper, by reading. The ball run itself is in `team/update-one` already; this is a small repair on top of it. Its tests are asked for, no result yet. Nobody has seen it in the drawn game yet.
 
 ## What the review repaired
