@@ -100,7 +100,7 @@ function potStove(m) {
   for (const side of pair) {
     m.tube([[side*132,271,-37],[side*192,251,-54],[side*192,249,58],[side*132,271,47]],11,4,steel);
     m.box([side*145,116,0],[29,81,95],rust,0,[0,0,-side*5]);
-    m.stamp([side*162,116,0],68,50,ink.tag,brass,[0,side*90,0]);
+    m.stamp([side*161,115,0],68,50,ink.tag,brass,[0,side*90,-side*5]);
     m.drum([92*side,129,197],7,12,5,brass,face);
   }
 }
@@ -266,7 +266,7 @@ function frozenCrate(m) {
       }
       for(let i=0;i<3;i++) {
         const timber=[pine,ply,raw][i];
-        m.box([2,105+i*101,s*205],[507,94,19],timber,0,[0,0,i===1?1.2:-.4]);
+        m.box([2,105+i*101,s*205],[507,92,19],timber,0,[0,0,i===1?1.2:-.4]);
         if(m.near) m.stamp([0,104+i*101,s*216],409,79,ink.wood,timber,[0,s>0?0:180,0]);
       }
       m.box([s*280,195,0],[31,295,359],ply,0,[0,0,s]);
