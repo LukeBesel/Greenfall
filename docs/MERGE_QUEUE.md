@@ -214,6 +214,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Astra, `team/astra-goals-tidewell` 72dcea3b9 (PR 464) | Tidewell: goals up to 100% |
 | `team/minigames-toss` 6781c1145, `team/minigames-cans` 10c71713 (PRs 446, 468) | Trash Toss and Can Alley |
 | `team/first-cd-dune` ec932d6bc (PR 477) | Dune Caravan is the first CD |
+| ChatGPT's PRs 467 (f63fc0b1d^), 473, 474, 475, 478, 479, 481, 483, 484, 488 | goals on Ochre and Anvil, checks of goals and names, what a save does not hold, Juno's hints, no late messages after a flight, six favours on Rime, the story read in order, Anvil's home light film, the beam to the last dirty hexes |
 | `team/bot-square` 4282c654e (PR 480) | the light under a robot no longer shows its square in thick air or on a picture |
 | `team/lumi-squeeze` 7d3d646af (PR 459, second part) | Lumi no longer jumps when the bale pops out; the face Lucas picked; four small sounds (Lucas has not heard them yet) |
 | `team/currency-planets` 03f2d89df (PR 482) | new pictures for Glass, Salt, Ice and Ingots |
