@@ -576,9 +576,12 @@ func _end_soon() -> void:
 
 
 ## Not under an open screen: behind the pause menu the scene played out unseen, and the film's end then
-## left the HUD hidden for good. Not away from the garden either.
+## left the HUD hidden for good. Nor under Juno's robots page, which any_screen_open() does not count.
+## Not away from the garden either.
 func _may_film() -> bool:
 	var world: Node = line.get_parent()
+	if StoryScene.juno_open(world):
+		return false
 	var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
 	if orbit != null and (orbit.any_screen_open() or (orbit.sites != null and orbit.sites.hop != null and orbit.sites.hop.flying)):
 		return false
@@ -772,6 +775,8 @@ func trail_site(def: Dictionary) -> int:
 
 ## Where to go, and whether E is wanted there.
 func _mark(def: Dictionary) -> Array:
+	if _path.is_empty() and str(def.get("part")) in ["load", "drive"]:
+		return [null, false]  # no such roads (_skip_roads): the card still shows each of these steps for a moment
 	match str(def.get("part")):
 		"call":
 			return [_cab.global_position, true] if is_instance_valid(_cab) else [_pad(5), false]
