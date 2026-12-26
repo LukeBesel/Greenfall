@@ -8394,25 +8394,25 @@ msgstr ""
 msgid "%d min"
 msgstr ""
 
-#: story/asides.gd:87 story/asides.gd:150
+#: story/asides.gd:111 story/asides.gd:176 story/asides.gd:219
 msgid "Optional: %s at %s"
 msgstr ""
 
-#: story/asides.gd:88
+#: story/asides.gd:112
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr ""
 
-#: story/asides.gd:193 story/asides.gd:221
+#: story/asides.gd:219 story/asides.gd:362
+msgid "A favour for the crew"
+msgstr ""
+
+#: story/asides.gd:297 story/asides.gd:325
 msgid "CD “%s”"
 msgstr ""
 
-#: story/asides.gd:220 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:324 ui/tunes_picker.gd:808 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
-msgstr ""
-
-#: story/asides.gd:258
-msgid "A favour for the crew"
 msgstr ""
 
 #: story/bloom_finale.gd:18
