@@ -56,9 +56,11 @@ static func run_dev(so: SliceOrbit) -> void:
 	var tree := WalkHome.tree
 	var p: Patch = WalkHome.p
 	var d := p.dance
-	Tunes.st()["found"] = [Tunes.first_cd_id()]
+	var cd := Tunes.first_cd_id()
+	Tunes.st()["found"] = [cd]
+	Tunes.st()["first_id"] = cd  # without it the save counts as one from before the first CD changed
 	Tunes.st()["first_cd"] = true
-	_check(Tunes.play(Tunes.first_cd_id()), "the first CD is on")
+	_check(Tunes.play(cd), "the first CD is on")
 	d.untouched = 0.0
 	var t := await _until_dancing(60.0)
 	_check(t >= 10.0, "he starts by himself after %.1f s, to \"%s\"" % [t, d.song])
