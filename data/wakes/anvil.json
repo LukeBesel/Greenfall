@@ -1,0 +1,154 @@
+{
+  "coilworks": {
+    "line": "The crane at {base} lifts its first coil.",
+    "chat": [
+      {
+        "juno": "All that work to put it right back where it was."
+      }
+    ]
+  },
+  "furnace_row": {
+    "line": "The canteen sign lights up at {base}.",
+    "chat": [
+      {
+        "juno": "I wonder what they served on the night shift."
+      }
+    ]
+  },
+  "tipple_junction": {
+    "line": "The signals at {base} turn green one by one.",
+    "chat": [
+      {
+        "juno": "For a second I thought we'd hear a train."
+      }
+    ]
+  },
+  "slagback": {
+    "line": "The winch at {base} hauls a load out of the pit.",
+    "chat": [
+      {
+        "juno": "One little jolt and down came years of dust."
+      }
+    ]
+  },
+  "stillwater": {
+    "line": "Water flows into the basin at {base} again.",
+    "chat": [
+      {
+        "juno": "There's the float. I thought it was stuck to the bottom."
+      }
+    ]
+  },
+  "barge_cut": {
+    "line": "The ore chute at {base} opens again.",
+    "chat": [
+      {
+        "juno": "I'd have put a bigger tub under that."
+      }
+    ]
+  },
+  "bucket_bend": {
+    "line": "The big wheel at {base} dips into the canal.",
+    "chat": [
+      {
+        "juno": "I was well out of the way. Still got wet."
+      }
+    ]
+  },
+  "raincatch": {
+    "line": "Rain spills from cup to cup at {base}.",
+    "chat": [
+      {
+        "juno": "That last splash in the barrel was my favourite."
+      }
+    ]
+  },
+  "kiln_street": {
+    "line": "All three kilns at {base} are warm again.",
+    "chat": [
+      {
+        "juno": "Lumi, do you remember how cold we were on Rime?"
+      }
+    ]
+  },
+  "switchback_yard": {
+    "line": "An iron ball rolls down the tracks at {base}.",
+    "chat": [
+      {
+        "juno": "I nearly cheered when it hit the bell."
+      }
+    ]
+  },
+  "roundhouse_end": {
+    "line": "The turntable at {base} swings the engine round.",
+    "chat": [
+      {
+        "juno": "Eight doors. Which one would you pick?"
+      }
+    ]
+  },
+  "blackglass_cut": {
+    "line": "A streak of light crosses the glass at {base}.",
+    "chat": [
+      {
+        "juno": "I could follow that light with my eyes shut."
+      }
+    ]
+  },
+  "pipe_orchard": {
+    "line": "A fine mist rises from the pipes at {base}.",
+    "chat": [
+      {
+        "juno": "A rainbow just our size."
+      }
+    ]
+  },
+  "twin_flues": {
+    "line": "Lights run along the bridge at {base}.",
+    "chat": [
+      {
+        "juno": "You take the low whistle, Lumi. I'll take the high one."
+      }
+    ]
+  },
+  "ribbon_mill": {
+    "line": "A ribbon of steel unrolls at {base}.",
+    "chat": [
+      {
+        "juno": "I never knew steel could flutter like that."
+      }
+    ]
+  },
+  "tallstack": {
+    "line": "A bell rings high above {base}.",
+    "chat": [
+      {
+        "juno": "A letter! Do you think it's for us?"
+      }
+    ]
+  },
+  "lantern_court": {
+    "line": "Paper lanterns drift above the roofs of {base}.",
+    "chat": [
+      {
+        "juno": "I hope WREN can see these from up there."
+      }
+    ]
+  },
+  "the_pour": {
+    "line": "The furnace at {base} flares up.",
+    "chat": [
+      {
+        "juno": "I can feel the heat through my shell."
+      }
+    ]
+  },
+  "old_smelt": {
+    "line": "Vines climb the old steel frame at {base}.",
+    "chat": [
+      {
+        "juno": "Let's leave the roof open for them."
+      }
+    ]
+  }
+}

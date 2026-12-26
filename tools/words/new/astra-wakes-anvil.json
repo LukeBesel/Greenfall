@@ -1,0 +1,306 @@
+{
+ "The crane at {base} lifts its first coil.": {
+  "de": "Der Kran von {base} hebt die erste Stahlrolle.",
+  "es": "La grúa de {base} levanta su primera bobina.",
+  "fr": "La grue de {base} soulève sa première bobine.",
+  "ja": "{base}のクレーンが最初のコイルを持ち上げる。",
+  "pt_BR": "O guindaste de {base} ergue a primeira bobina.",
+  "zh_CN": "{base}的起重机吊起了第一卷钢材。"
+ },
+ "All that work to put it right back where it was.": {
+  "de": "So viel Arbeit, nur um sie wieder an dieselbe Stelle zu legen.",
+  "es": "Tanto esfuerzo para dejarla justo donde estaba.",
+  "fr": "Tout ça pour la remettre exactement à sa place.",
+  "ja": "あんなにがんばって、また同じ場所に戻すんだね。",
+  "pt_BR": "Tanto trabalho pra deixar a bobina no mesmo lugar.",
+  "zh_CN": "忙了半天，又放回原来的地方了。"
+ },
+ "The canteen sign lights up at {base}.": {
+  "de": "In {base} leuchtet das Kantinenschild wieder.",
+  "es": "Se enciende el letrero del comedor de {base}.",
+  "fr": "L'enseigne de la cantine se rallume à {base}.",
+  "ja": "{base}の食堂の看板に明かりがともる。",
+  "pt_BR": "O letreiro do refeitório de {base} acende.",
+  "zh_CN": "{base}的食堂招牌亮了。"
+ },
+ "I wonder what they served on the night shift.": {
+  "de": "Was es wohl in der Nachtschicht zu essen gab?",
+  "es": "¿Qué servirían en el turno de noche?",
+  "fr": "Je me demande ce qu'on servait à l'équipe de nuit.",
+  "ja": "夜勤の人は何を食べてたのかな。",
+  "pt_BR": "O que será que serviam no turno da noite?",
+  "zh_CN": "不知道夜班的人都吃些什么。"
+ },
+ "The signals at {base} turn green one by one.": {
+  "de": "Die Signale in {base} schalten eins nach dem anderen auf Grün.",
+  "es": "Los semáforos de {base} se ponen en verde uno tras otro.",
+  "fr": "À {base}, les feux passent au vert un à un.",
+  "ja": "{base}の信号が一つずつ青に変わる。",
+  "pt_BR": "Os sinais de {base} ficam verdes um por um.",
+  "zh_CN": "{base}的信号灯一盏接一盏变绿了。"
+ },
+ "For a second I thought we'd hear a train.": {
+  "de": "Ich dachte kurz, jetzt hören wir einen Zug.",
+  "es": "Por un momento creí que íbamos a oír un tren.",
+  "fr": "Un instant, j'ai cru qu'on allait entendre un train.",
+  "ja": "一瞬、列車の音が聞こえるかと思ったよ。",
+  "pt_BR": "Por um instante achei que a gente ia ouvir um trem.",
+  "zh_CN": "刚才有那么一瞬间，我还以为能听见火车声呢。"
+ },
+ "The winch at {base} hauls a load out of the pit.": {
+  "de": "Die Winde von {base} zieht eine Ladung aus der Grube.",
+  "es": "El torno de {base} saca una carga del pozo.",
+  "fr": "Le treuil de {base} remonte une charge du fond de la fosse.",
+  "ja": "{base}の巻き上げ機が穴の底から荷物を運び上げる。",
+  "pt_BR": "O guincho de {base} puxa uma carga do fundo da mina.",
+  "zh_CN": "{base}的卷扬机从坑底提上来一斗矿渣。"
+ },
+ "One little jolt and down came years of dust.": {
+  "de": "Ein kleiner Ruck, schon rieselt der Staub von Jahren herab.",
+  "es": "Una sacudida y ha caído el polvo de tantos años.",
+  "fr": "Une petite secousse et des années de poussière sont tombées.",
+  "ja": "ちょっと揺れただけで、何年分ものほこりが落ちたね。",
+  "pt_BR": "Um tranco e lá se foram anos de poeira.",
+  "zh_CN": "才轻轻一抖，积了好多年的灰就全掉了。"
+ },
+ "Water flows into the basin at {base} again.": {
+  "de": "In {base} fließt wieder Wasser ins Becken.",
+  "es": "Vuelve a correr el agua hacia el estanque de {base}.",
+  "fr": "L'eau coule à nouveau dans le bassin de {base}.",
+  "ja": "{base}の水そうにまた水が流れ込む。",
+  "pt_BR": "A água volta a correr para o tanque de {base}.",
+  "zh_CN": "水又流进了{base}的水池。"
+ },
+ "There's the float. I thought it was stuck to the bottom.": {
+  "de": "Da ist der Schwimmer. Ich dachte, der klebt am Boden fest.",
+  "es": "Ahí está la boya. Creía que se había quedado pegada al fondo.",
+  "fr": "Voilà le flotteur. Je le croyais collé au fond.",
+  "ja": "浮きが見えた。底にくっついたままかと思ったよ。",
+  "pt_BR": "Olha a boia. Achei que estivesse presa no fundo.",
+  "zh_CN": "浮子起来了。我还以为它卡在池底了呢。"
+ },
+ "The ore chute at {base} opens again.": {
+  "de": "Die Erzschütte von {base} öffnet sich wieder.",
+  "es": "Se abre de nuevo la tolva de mineral de {base}.",
+  "fr": "La goulotte à minerai de {base} se rouvre.",
+  "ja": "{base}で鉱石の落とし口がまた開く。",
+  "pt_BR": "A calha de minério de {base} se abre de novo.",
+  "zh_CN": "{base}的矿石溜槽又打开了。"
+ },
+ "I'd have put a bigger tub under that.": {
+  "de": "Ich hätte da einen größeren Kübel druntergestellt.",
+  "es": "Yo habría puesto un cubo más grande debajo.",
+  "fr": "J'aurais mis un bac plus grand dessous.",
+  "ja": "ぼくならもっと大きな入れ物を下に置くよ。",
+  "pt_BR": "Eu teria posto uma tina maior embaixo.",
+  "zh_CN": "要是我，就在下面放个大点的桶。"
+ },
+ "The big wheel at {base} dips into the canal.": {
+  "de": "Das große Rad von {base} taucht in den Kanal ein.",
+  "es": "La gran rueda de {base} roza el agua del canal.",
+  "fr": "La grande roue de {base} plonge dans le canal.",
+  "ja": "{base}の大きな車輪が運河の水に入る。",
+  "pt_BR": "A grande roda de {base} mergulha no canal.",
+  "zh_CN": "{base}的大轮子探进了运河里。"
+ },
+ "I was well out of the way. Still got wet.": {
+  "de": "Ich war weit genug weg. Nass geworden bin ich trotzdem.",
+  "es": "Estaba bien lejos. Y aun así me he mojado.",
+  "fr": "J'étais pourtant loin. J'ai quand même pris la douche.",
+  "ja": "あんなに離れてたのに、ぼくまでぬれたよ。",
+  "pt_BR": "Eu estava bem longe. Mesmo assim me molhei.",
+  "zh_CN": "我都躲得那么远了，还是被溅了一身水。"
+ },
+ "Rain spills from cup to cup at {base}.": {
+  "de": "In {base} fließt Regenwasser von Becher zu Becher.",
+  "es": "En {base}, la lluvia pasa de taza en taza.",
+  "fr": "À {base}, la pluie coule d'une tasse à l'autre.",
+  "ja": "{base}で雨水がカップからカップへ流れ落ちる。",
+  "pt_BR": "Em {base}, a água da chuva passa de uma caneca para outra.",
+  "zh_CN": "在{base}，雨水从一个杯子流进下一个。"
+ },
+ "That last splash in the barrel was my favourite.": {
+  "de": "Am besten war der letzte Platscher im Fass.",
+  "es": "Lo que más me ha gustado es el chapuzón final en el barril.",
+  "fr": "Ce que je préfère, c'est le dernier plouf dans le tonneau.",
+  "ja": "最後にたるでポチャンって鳴るのが一番好き。",
+  "pt_BR": "Gostei mais do barulhinho da água caindo no barril no fim.",
+  "zh_CN": "我最喜欢最后落进桶里的那声扑通。"
+ },
+ "All three kilns at {base} are warm again.": {
+  "de": "Alle drei Öfen in {base} sind wieder warm.",
+  "es": "Los tres hornos de {base} vuelven a dar calor.",
+  "fr": "Les trois fours de {base} sont de nouveau chauds.",
+  "ja": "{base}の三つの窯にまた火が入る。",
+  "pt_BR": "Os três fornos de {base} estão quentes de novo.",
+  "zh_CN": "{base}的三座窑都暖起来了。"
+ },
+ "Lumi, do you remember how cold we were on Rime?": {
+  "de": "Lumi, weißt du noch, wie wir auf Rime gefroren haben?",
+  "es": "Lumi, ¿te acuerdas del frío que pasamos en Rime?",
+  "fr": "Lumi, tu te souviens comme on avait froid sur Rime ?",
+  "ja": "Lumi、Rimeであんなに寒かったの、覚えてる？",
+  "pt_BR": "Lumi, lembra do frio que a gente passou em Rime?",
+  "zh_CN": "Lumi，还记得咱们在Rime冻成什么样了吗？"
+ },
+ "An iron ball rolls down the tracks at {base}.": {
+  "de": "Eine Eisenkugel rollt in {base} die Gleise hinab.",
+  "es": "Una bola de hierro baja por las vías de {base}.",
+  "fr": "Une boule de fer dévale les rails de {base}.",
+  "ja": "{base}の線路を鉄の玉が転がり落ちる。",
+  "pt_BR": "Uma bola de ferro desce pelos trilhos de {base}.",
+  "zh_CN": "一颗铁球沿着{base}的铁轨滚了下来。"
+ },
+ "I nearly cheered when it hit the bell.": {
+  "de": "Als sie die Glocke traf, hätte ich fast gejubelt.",
+  "es": "Casi me pongo a aplaudir cuando ha dado en la campana.",
+  "fr": "J'ai failli applaudir quand elle a frappé la cloche.",
+  "ja": "鐘に当たったとき、思わず声を上げそうになったよ。",
+  "pt_BR": "Quase gritei de alegria quando ela bateu no sino.",
+  "zh_CN": "砸中铃铛的那一刻，我差点叫出好来。"
+ },
+ "The turntable at {base} swings the engine round.": {
+  "de": "Die Drehscheibe in {base} dreht die Lok.",
+  "es": "La placa giratoria de {base} hace girar la locomotora.",
+  "fr": "La plaque tournante de {base} fait pivoter la locomotive.",
+  "ja": "{base}の転車台が機関車の向きを変える。",
+  "pt_BR": "O girador de {base} vira a locomotiva.",
+  "zh_CN": "{base}的转盘带着火车头转了起来。"
+ },
+ "Eight doors. Which one would you pick?": {
+  "de": "Acht Tore. Welches würdest du nehmen?",
+  "es": "Ocho puertas. ¿Cuál elegirías?",
+  "fr": "Huit portes. Tu choisirais laquelle ?",
+  "ja": "扉が八つ。きみならどれを選ぶ？",
+  "pt_BR": "Oito portas. Qual você escolheria?",
+  "zh_CN": "八扇门。换你会选哪一扇？"
+ },
+ "A streak of light crosses the glass at {base}.": {
+  "de": "Ein Lichtstreif wandert über das Glas von {base}.",
+  "es": "Un haz de luz recorre el vidrio de {base}.",
+  "fr": "Un trait de lumière traverse le verre de {base}.",
+  "ja": "一筋の光が{base}のガラスを横切る。",
+  "pt_BR": "Um feixe de luz percorre o vidro de {base}.",
+  "zh_CN": "一道光从{base}的玻璃壁上划过。"
+ },
+ "I could follow that light with my eyes shut.": {
+  "de": "Dem Licht könnte ich mit geschlossenen Augen folgen.",
+  "es": "Podría seguir esa luz con los ojos cerrados.",
+  "fr": "Je pourrais suivre cette lumière les yeux fermés.",
+  "ja": "目を閉じても、あの光を追えそうだね。",
+  "pt_BR": "Eu conseguiria seguir aquela luz de olhos fechados.",
+  "zh_CN": "就算闭着眼睛，我也能跟着那道光走。"
+ },
+ "A fine mist rises from the pipes at {base}.": {
+  "de": "Feiner Nebel steigt aus den Rohren von {base}.",
+  "es": "Una fina neblina sale de las tuberías de {base}.",
+  "fr": "Une fine brume s'élève des tuyaux de {base}.",
+  "ja": "{base}の管から細かな霧が立ちのぼる。",
+  "pt_BR": "Uma névoa fina sobe dos canos de {base}.",
+  "zh_CN": "薄雾从{base}的管道里升起。"
+ },
+ "A rainbow just our size.": {
+  "de": "Ein Regenbogen, genau in unserer Größe.",
+  "es": "Un arcoíris justo de nuestro tamaño.",
+  "fr": "Un arc-en-ciel juste à notre taille.",
+  "ja": "ぼくらにぴったりの大きさの虹だ。",
+  "pt_BR": "Um arco-íris do nosso tamanho.",
+  "zh_CN": "这道彩虹跟咱们一样高。"
+ },
+ "Lights run along the bridge at {base}.": {
+  "de": "Auf der Brücke von {base} geht ein Licht nach dem anderen an.",
+  "es": "Las luces se encienden una tras otra en el puente de {base}.",
+  "fr": "Les lumières s'allument une à une sur le pont de {base}.",
+  "ja": "{base}の橋に次々と明かりがともる。",
+  "pt_BR": "As luzes da ponte de {base} acendem uma a uma.",
+  "zh_CN": "{base}桥上的灯一盏接一盏亮了。"
+ },
+ "You take the low whistle, Lumi. I'll take the high one.": {
+  "de": "Du übernimmst den tiefen Pfeifton, Lumi. Ich nehm den hohen.",
+  "es": "Tú haz el silbido grave, Lumi. Yo hago el agudo.",
+  "fr": "À toi le sifflement grave, Lumi. Je fais l'aigu.",
+  "ja": "Lumiは低い音ね。ぼくは高い方を吹くよ。",
+  "pt_BR": "Você faz o apito grave, Lumi. Eu faço o agudo.",
+  "zh_CN": "Lumi，你学低的那声汽笛，我来学高的。"
+ },
+ "A ribbon of steel unrolls at {base}.": {
+  "de": "In {base} rollt sich ein Band aus Stahl ab.",
+  "es": "Una cinta de acero se desenrolla en {base}.",
+  "fr": "Un ruban d'acier se déroule à {base}.",
+  "ja": "{base}で鋼のリボンがほどけていく。",
+  "pt_BR": "Uma fita de aço se desenrola em {base}.",
+  "zh_CN": "一条钢带在{base}缓缓展开。"
+ },
+ "I never knew steel could flutter like that.": {
+  "de": "Ich wusste gar nicht, dass Stahl so flattern kann.",
+  "es": "No sabía que el acero pudiera ondear así.",
+  "fr": "Je ne savais pas que l'acier pouvait flotter au vent comme ça.",
+  "ja": "鋼があんなにひらひらするなんて知らなかったよ。",
+  "pt_BR": "Não sabia que o aço podia ondular assim.",
+  "zh_CN": "原来钢带也能这样随风飘动。"
+ },
+ "A bell rings high above {base}.": {
+  "de": "Hoch über {base} läutet eine Glocke.",
+  "es": "Suena una campana en lo alto de {base}.",
+  "fr": "Une cloche sonne tout en haut de {base}.",
+  "ja": "{base}のずっと上で鐘が鳴る。",
+  "pt_BR": "Um sino toca lá no alto de {base}.",
+  "zh_CN": "{base}上空传来一声钟响。"
+ },
+ "A letter! Do you think it's for us?": {
+  "de": "Ein Brief! Meinst du, der ist für uns?",
+  "es": "¡Una carta! ¿Crees que será para nosotros?",
+  "fr": "Une lettre ! Tu crois qu'elle est pour nous ?",
+  "ja": "手紙だ！ぼくらにかな？",
+  "pt_BR": "Uma carta! Será que é pra gente?",
+  "zh_CN": "一封信！你说是写给咱们的吗？"
+ },
+ "Paper lanterns drift above the roofs of {base}.": {
+  "de": "Papierlaternen steigen über die Dächer von {base}.",
+  "es": "Farolillos de papel flotan sobre los tejados de {base}.",
+  "fr": "Des lanternes en papier flottent au-dessus des toits de {base}.",
+  "ja": "{base}の屋根の上に紙のランタンが浮かぶ。",
+  "pt_BR": "Lanternas de papel flutuam sobre os telhados de {base}.",
+  "zh_CN": "纸灯笼飘上了{base}的屋顶。"
+ },
+ "I hope WREN can see these from up there.": {
+  "de": "Hoffentlich kann WREN sie von da oben sehen.",
+  "es": "Ojalá WREN pueda verlos desde ahí arriba.",
+  "fr": "J'espère que WREN les voit de là-haut.",
+  "ja": "上にいるWRENにも見えるといいな。",
+  "pt_BR": "Tomara que WREN consiga ver lá de cima.",
+  "zh_CN": "希望WREN在上面也能看见这些灯。"
+ },
+ "The furnace at {base} flares up.": {
+  "de": "Der Ofen von {base} flammt auf.",
+  "es": "Se aviva el fuego del horno de {base}.",
+  "fr": "Le feu reprend dans le four de {base}.",
+  "ja": "{base}の炉で炎が燃え上がる。",
+  "pt_BR": "O fogo da fornalha de {base} se aviva.",
+  "zh_CN": "{base}的炉火猛地旺了起来。"
+ },
+ "I can feel the heat through my shell.": {
+  "de": "Ich spüre die Hitze durch meine Hülle.",
+  "es": "Siento el calor a través de la carcasa.",
+  "fr": "Je sens la chaleur à travers ma coque.",
+  "ja": "カバーの中まで熱が伝わってくるよ。",
+  "pt_BR": "Sinto o calor atravessar minha carcaça.",
+  "zh_CN": "隔着外壳都能感觉到热。"
+ },
+ "Vines climb the old steel frame at {base}.": {
+  "de": "In {base} ranken sich Pflanzen am alten Stahlgerüst empor.",
+  "es": "Las enredaderas trepan por la vieja estructura de acero de {base}.",
+  "fr": "À {base}, des plantes grimpent sur la vieille charpente d'acier.",
+  "ja": "{base}で古い鉄骨につるが伸びていく。",
+  "pt_BR": "Trepadeiras sobem pela velha estrutura de aço de {base}.",
+  "zh_CN": "藤蔓顺着{base}的旧钢架往上爬。"
+ },
+ "Let's leave the roof open for them.": {
+  "de": "Lassen wir das Dach für sie offen.",
+  "es": "Dejemos el techo abierto para que crezcan.",
+  "fr": "Laissons le toit ouvert pour elles.",
+  "ja": "この子たちのために、屋根は開けたままにしよう。",
+  "pt_BR": "Vamos deixar o teto aberto pra elas.",
+  "zh_CN": "为了让它们晒到太阳，先别封上屋顶吧。"
+ }
+}
