@@ -37319,8 +37319,8 @@ msgid "Clear the marked hexes. Every one warms the domes a little."
 msgstr "印の付いたヘックスをきれいにしよう。ひとつごとにドームが少し暖まる。"
 
 #: data/planets/rime/route.json:objectives[rime_pct9].lines
-msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
-msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。"
+msgid "All bases are awake, Lumi. Now the snow between them. The crew hid something there."
+msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員がそこに何か隠している。"
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"
@@ -40375,6 +40375,12 @@ msgstr ""
 "マーリットが外に立っている。シャトルは待ってくれないけれど、自分は待つと言う。だから、行くことにする。\n"
 "\n"
 "インゲル"
+
+#~ msgid "All bases are awake, Lumi. Now the snow between them. I think the crew hid something there."
+#~ msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。"
+
+#~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+#~ msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。"
 
 #~ msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
 #~ msgstr "すぐ近くだよ。印の付いたヘックスを片づけて、植えて、ストーブも見てあげよう。"
