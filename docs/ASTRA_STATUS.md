@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:55 UTC
+26 December 2026 · 08:56 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -64,5 +64,11 @@
 | G4 · find-guide | `team/astra-find-guide` | claimed | — | None, starting at `304086876` | Test per planet | None |
 | G26 · bugs-tidewell | `team/astra-bugs-tidewell` | claimed | — | None, starting at `304086876` | as above | None |
 | G25 · bugs-anvil | `team/astra-bugs-anvil` | claimed | — | None, starting at `304086876` | Each repair has a test that failed before | None |
+
+Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts always travel with Lumi. A first landing with `CampaignParts.OWN` now keeps a separate wallet. Check the departure card against both wallet modes and legacy saves.
+| G53 · small-costs | `team/astra-small-costs` | claimed | — | None, starting at `304086876` | A table before and after; behaviour unchanged by a test | None |
+| G54 · only-by-colour | `team/astra-only-by-colour` | claimed | — | None, starting at `304086876` | A list; each repair with a test | None |
+| G56 · docs-true | `team/astra-docs-true` | claimed | — | None, starting at `304086876` | Each correction checked against the code; a one-page start for a newcomer | None |
+| G57 · dead-code | `team/astra-dead-code` | claimed | — | None, starting at `304086876` | For each: how you made sure | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
