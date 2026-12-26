@@ -9215,35 +9215,35 @@ msgstr "Visão guardada: %s (%d de %d). Veja de novo no Códice ({open_juno})."
 msgid "CD"
 msgstr "CD"
 
-#: story/wren.gd:97
+#: story/wren.gd:102
 msgid "Lumi, you saved the seed tray when the rocket fell. I thought you’d reach for the controls."
 msgstr "Lumi, quando o foguete caiu, você salvou a bandeja de sementes. Achei que você ia agarrar os controles."
 
-#: story/wren.gd:99
+#: story/wren.gd:104
 msgid "I heard you singing to those seeds again. Shall I send that tune to the other worlds?"
 msgstr "Ouvi você cantar para as sementes de novo. Quer que eu envie essa melodia aos outros mundos?"
 
-#: story/wren.gd:101
+#: story/wren.gd:106
 msgid "Lumi, that song you sing to the seeds… the Big Wheel used to play it every night."
 msgstr "Lumi, essa música que você canta para as sementes… a Roda-gigante tocava toda noite."
 
-#: story/wren.gd:103
+#: story/wren.gd:108
 msgid "You’ve marked five gardens on our flight chart, Lumi. One on every world. Let’s plant them."
 msgstr "Você marcou cinco jardins no nosso mapa de voo, Lumi. Um em cada mundo. Vamos plantá-los."
 
-#: story/wren.gd:202
+#: story/wren.gd:207
 msgid "Lumi? There you are. Verdance's gravity is stronger than I calculated."
 msgstr "Lumi? Aí está você. A gravidade de Verdance é maior do que calculei."
 
-#: story/wren.gd:205
+#: story/wren.gd:210
 msgid "For orbit we need a stronger frame, guidance, a fuel cell and thrusters. One short hop at a time."
 msgstr "Para a órbita, precisamos de uma estrutura mais forte, orientação, célula de combustível e propulsores. Um salto curto de cada vez."
 
-#: story/wren.gd:365
+#: story/wren.gd:422
 msgid "I can hear your crew from orbit, Lumi. The yard scale just rang."
 msgstr "Ouço sua equipe daqui da órbita, Lumi. A balança do pátio acabou de tocar."
 
-#: story/wren.gd:374
+#: story/wren.gd:431
 msgid "Remember that first blade of grass, Lumi? Look at your map now [%s]."
 msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olhe o mapa agora [%s]."
 
@@ -9915,39 +9915,39 @@ msgstr "O lixo solto acabou. O que falta está mais fundo, então todos os robô
 msgid "Codex  [%s]"
 msgstr "Códice  [%s]"
 
-#: systems/homeward_director.gd:719
+#: systems/homeward_director.gd:723
 msgid "Intercepted: %s"
 msgstr "Interceptado: %s"
 
-#: systems/homeward_director.gd:775 ui/bench_bots.gd:482
+#: systems/homeward_director.gd:781 ui/bench_bots.gd:482
 msgid "%s: %s"
 msgstr "%s: %s"
 
-#: systems/homeward_director.gd:858
+#: systems/homeward_director.gd:864
 msgid "I left one light on for you, Lumi. You lit up five whole worlds."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou cinco mundos inteiros."
 
-#: systems/homeward_director.gd:859
+#: systems/homeward_director.gd:865
 msgid "I left one light on for you, Lumi. You lit up a whole planet."
 msgstr "Deixei uma luz acesa para você, Lumi. Você iluminou um planeta inteiro."
 
-#: systems/homeward_director.gd:977
+#: systems/homeward_director.gd:986
 msgid "%s is restored. System: %d%%."
 msgstr "%s está restaurado. Sistema: %d%%."
 
-#: systems/homeward_director.gd:980
+#: systems/homeward_director.gd:989
 msgid "Relic: %s. Heirloom pick +1 (Ark Bridge)."
 msgstr "Artefato: %s. Escolha de relíquia +1 (Ponte da Arca)."
 
-#: systems/homeward_director.gd:1252
+#: systems/homeward_director.gd:1261
 msgid "E   launch home"
 msgstr "E   decolar para casa"
 
-#: systems/homeward_director.gd:1252
+#: systems/homeward_director.gd:1261
 msgid "E   plant the last seed"
 msgstr "E   plantar a última semente"
 
-#: systems/homeward_director.gd:1274
+#: systems/homeward_director.gd:1283
 msgid "The last seed is in the ground. Everything is ready. Press {interact} again here to launch home."
 msgstr "A última semente está na terra. Está tudo pronto. Aperte {interact} aqui de novo para decolar para casa."
 
