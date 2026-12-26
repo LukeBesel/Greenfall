@@ -30,6 +30,13 @@ func _check(path: String, ids: Array) -> void:
 		var b: Array = want.surface_get_arrays(0)
 		for k: int in Mesh.ARRAY_MAX:
 			assert_true(_same(a[k], b[k]), "%s: array %d" % [id, k])
+		for k: String in ["col", "nrm"]:  # without its painted skin an animal is drawn in the colours of its masks
+			assert_eq(_picture(got, k), _picture(want, k), "%s: its skin's picture %s" % [id, k])
+
+
+## The file of a sculpted animal's skin picture, as FaunaModels.skinned leaves it on the mesh ("" none).
+func _picture(m: Mesh, key: String) -> String:
+	return (m.get_meta(key) as Texture2D).resource_path if m.has_meta(key) else ""
 
 
 ## Equal, or apart by a rounding: another processor's sine differs in the last digit.
