@@ -37781,6 +37781,70 @@ msgstr "Les notes parlaient de chaleur. L'équipe a laissé autre chose, Lumi."
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rime se réchauffe, et la route d'Anvil est ouverte."
 
+#: data/planets/rime/evenings.json:towns.thaw_springs.call
+msgid "Three wooden ducklings for the bath duck! Come to Thaw Springs for their first swim."
+msgstr "Trois canetons en bois pour le canard de bain ! Viens aux Sources du Dégel pour leur première baignade."
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.prompt
+msgid "E   Start the duck parade"
+msgstr "E   Lancer le défilé des canetons"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.juno
+msgid "The little one likes to see where he's been."
+msgstr "Le petit aime bien voir par où il est passé."
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.caption
+msgid "Thaw Springs. First swim."
+msgstr "Sources du Dégel. Premier bain."
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.call
+msgid "A tin sunflower by the flags at Glasshouse Ridge. Will it follow a lamp like Tomas's did?"
+msgstr "Un tournesol en fer-blanc près des fanions de la Crête des Serres. Suivra-t-il la lampe comme celui de Tomas ?"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.prompt
+msgid "E   Slide the lamp"
+msgstr "E   Faire glisser la lampe"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.juno
+msgid "They bolted the pot down. I wish Tomas could see that."
+msgstr "Ils ont boulonné le pot à la table. Si seulement Tomas pouvait voir ça."
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.caption
+msgid "Glasshouse Ridge. Still upright."
+msgstr "Crête des Serres. Toujours debout."
+
+#: data/planets/rime/evenings.json:towns.cold_store.call
+msgid "The Cold Store crew baked a peach tart. Look for the table under the flags."
+msgstr "L'équipe de la Chambre Froide a fait une tarte aux pêches. Cherche la table sous les fanions."
+
+#: data/planets/rime/evenings.json:towns.cold_store.prompt
+msgid "E   Uncover the tart"
+msgstr "E   Soulever la cloche"
+
+#: data/planets/rime/evenings.json:towns.cold_store.juno
+msgid "The storekeeper was saving peaches for a special day. I vote for today."
+msgstr "Le magasinier gardait les pêches pour un grand jour. Moi, je vote pour aujourd'hui."
+
+#: data/planets/rime/evenings.json:towns.cold_store.caption
+msgid "Cold Store. A special day."
+msgstr "Chambre Froide. Le grand jour."
+
+#: data/planets/rime/evenings.json:towns.north_shaft.call
+msgid "The crew at North Shaft put the tally clerk's chalk sun on a pulley. Come give it a lift."
+msgstr "Au Puits Nord, le soleil à la craie du pointeur est suspendu à une poulie. Viens le hisser."
+
+#: data/planets/rime/evenings.json:towns.north_shaft.prompt
+msgid "E   Raise the sun"
+msgstr "E   Hisser le soleil"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.juno
+msgid "That's the first sunrise I've seen with a counterweight."
+msgstr "C'est la première fois que je vois un lever de soleil avec un contrepoids."
+
+#: data/planets/rime/evenings.json:towns.north_shaft.caption
+msgid "North Shaft. Sunrise at dusk."
+msgstr "Puits Nord. L'aube au crépuscule."
+
 #: data/planets/rime/fauna.json:species[snow_hare].name
 msgid "Snow Hare"
 msgstr "Lièvre des neiges"

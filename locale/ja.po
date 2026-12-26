@@ -37747,6 +37747,70 @@ msgstr "通達は熱の話ばかり。でもクルーは別のものを残して
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rimeは暖まりはじめ、Anvilへの道が開いた。"
 
+#: data/planets/rime/evenings.json:towns.thaw_springs.call
+msgid "Three wooden ducklings for the bath duck! Come to Thaw Springs for their first swim."
+msgstr "お風呂のアヒルに、木の子アヒルが三羽！　雪解けの泉で初泳ぎだよ。"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.prompt
+msgid "E   Start the duck parade"
+msgstr "E   アヒルの行進を始める"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.juno
+msgid "The little one likes to see where he's been."
+msgstr "一番小さい子は、自分が通ってきたところを見たいんだって。"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.caption
+msgid "Thaw Springs. First swim."
+msgstr "雪解けの泉。初泳ぎ。"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.call
+msgid "A tin sunflower by the flags at Glasshouse Ridge. Will it follow a lamp like Tomas's did?"
+msgstr "温室の尾根の旗のそばに、ブリキのヒマワリがあるよ。トマスの花みたいにランプを追うかな？"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.prompt
+msgid "E   Slide the lamp"
+msgstr "E   ランプを横に動かす"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.juno
+msgid "They bolted the pot down. I wish Tomas could see that."
+msgstr "鉢をボルトで留めたんだね。トマスにも見せたかったな。"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.caption
+msgid "Glasshouse Ridge. Still upright."
+msgstr "温室の尾根。まだ倒れてない。"
+
+#: data/planets/rime/evenings.json:towns.cold_store.call
+msgid "The Cold Store crew baked a peach tart. Look for the table under the flags."
+msgstr "冷蔵倉庫のみんなが桃のタルトを焼いたよ。旗の下のテーブルを探してね。"
+
+#: data/planets/rime/evenings.json:towns.cold_store.prompt
+msgid "E   Uncover the tart"
+msgstr "E   タルトのふたを開ける"
+
+#: data/planets/rime/evenings.json:towns.cold_store.juno
+msgid "The storekeeper was saving peaches for a special day. I vote for today."
+msgstr "倉庫番は特別な日のために桃を取っておいたんだ。ぼくは今日に一票。"
+
+#: data/planets/rime/evenings.json:towns.cold_store.caption
+msgid "Cold Store. A special day."
+msgstr "冷蔵倉庫。特別な日。"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.call
+msgid "The crew at North Shaft put the tally clerk's chalk sun on a pulley. Come give it a lift."
+msgstr "北の縦坑のみんなが、記録係の描いたチョークの太陽を滑車につないだよ。引き上げてみよう。"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.prompt
+msgid "E   Raise the sun"
+msgstr "E   太陽を引き上げる"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.juno
+msgid "That's the first sunrise I've seen with a counterweight."
+msgstr "おもりのついた日の出なんて、初めて見たよ。"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.caption
+msgid "North Shaft. Sunrise at dusk."
+msgstr "北の縦坑。夕暮れの日の出。"
+
 #: data/planets/rime/fauna.json:species[snow_hare].name
 msgid "Snow Hare"
 msgstr "ユキウサギ"

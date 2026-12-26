@@ -36976,6 +36976,70 @@ msgstr ""
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr ""
 
+#: data/planets/rime/evenings.json:towns.thaw_springs.call
+msgid "Three wooden ducklings for the bath duck! Come to Thaw Springs for their first swim."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.prompt
+msgid "E   Start the duck parade"
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.juno
+msgid "The little one likes to see where he's been."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.caption
+msgid "Thaw Springs. First swim."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.call
+msgid "A tin sunflower by the flags at Glasshouse Ridge. Will it follow a lamp like Tomas's did?"
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.prompt
+msgid "E   Slide the lamp"
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.juno
+msgid "They bolted the pot down. I wish Tomas could see that."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.caption
+msgid "Glasshouse Ridge. Still upright."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.cold_store.call
+msgid "The Cold Store crew baked a peach tart. Look for the table under the flags."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.cold_store.prompt
+msgid "E   Uncover the tart"
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.cold_store.juno
+msgid "The storekeeper was saving peaches for a special day. I vote for today."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.cold_store.caption
+msgid "Cold Store. A special day."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.north_shaft.call
+msgid "The crew at North Shaft put the tally clerk's chalk sun on a pulley. Come give it a lift."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.north_shaft.prompt
+msgid "E   Raise the sun"
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.north_shaft.juno
+msgid "That's the first sunrise I've seen with a counterweight."
+msgstr ""
+
+#: data/planets/rime/evenings.json:towns.north_shaft.caption
+msgid "North Shaft. Sunrise at dusk."
+msgstr ""
+
 #: data/planets/rime/fauna.json:species[snow_hare].name
 msgid "Snow Hare"
 msgstr ""

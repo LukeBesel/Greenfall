@@ -37781,6 +37781,70 @@ msgstr "Os memorandos falavam de calor. A equipe deixou outra coisa, Lumi."
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "Rime está esquentando, e o caminho para Anvil está aberto."
 
+#: data/planets/rime/evenings.json:towns.thaw_springs.call
+msgid "Three wooden ducklings for the bath duck! Come to Thaw Springs for their first swim."
+msgstr "Três patinhos de madeira para o pato de banho! Venha ver o primeiro mergulho deles nas Nascentes do Degelo."
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.prompt
+msgid "E   Start the duck parade"
+msgstr "E   Começar o desfile dos patinhos"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.juno
+msgid "The little one likes to see where he's been."
+msgstr "O menorzinho gosta de ver por onde passou."
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.caption
+msgid "Thaw Springs. First swim."
+msgstr "Nascentes do Degelo. O primeiro banho."
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.call
+msgid "A tin sunflower by the flags at Glasshouse Ridge. Will it follow a lamp like Tomas's did?"
+msgstr "Tem um girassol de lata perto das bandeirinhas na Serra das Estufas. Será que segue a luz como o do Tomas?"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.prompt
+msgid "E   Slide the lamp"
+msgstr "E   Deslizar a lâmpada"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.juno
+msgid "They bolted the pot down. I wish Tomas could see that."
+msgstr "Parafusaram o vaso na mesa. Queria que o Tomas pudesse ver isso."
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.caption
+msgid "Glasshouse Ridge. Still upright."
+msgstr "Serra das Estufas. Continua de pé."
+
+#: data/planets/rime/evenings.json:towns.cold_store.call
+msgid "The Cold Store crew baked a peach tart. Look for the table under the flags."
+msgstr "A equipe da Câmara Fria fez uma torta de pêssego. Procure a mesa debaixo das bandeirinhas."
+
+#: data/planets/rime/evenings.json:towns.cold_store.prompt
+msgid "E   Uncover the tart"
+msgstr "E   Tirar a tampa da torta"
+
+#: data/planets/rime/evenings.json:towns.cold_store.juno
+msgid "The storekeeper was saving peaches for a special day. I vote for today."
+msgstr "O almoxarife guardou os pêssegos para um dia especial. Meu voto é pra hoje."
+
+#: data/planets/rime/evenings.json:towns.cold_store.caption
+msgid "Cold Store. A special day."
+msgstr "Câmara Fria. Um dia especial."
+
+#: data/planets/rime/evenings.json:towns.north_shaft.call
+msgid "The crew at North Shaft put the tally clerk's chalk sun on a pulley. Come give it a lift."
+msgstr "No Poço Norte, a equipe pendurou numa roldana o sol que o apontador desenhou com giz. Venha içá-lo."
+
+#: data/planets/rime/evenings.json:towns.north_shaft.prompt
+msgid "E   Raise the sun"
+msgstr "E   Içar o sol"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.juno
+msgid "That's the first sunrise I've seen with a counterweight."
+msgstr "É a primeira vez que vejo o sol nascer com um contrapeso."
+
+#: data/planets/rime/evenings.json:towns.north_shaft.caption
+msgid "North Shaft. Sunrise at dusk."
+msgstr "Poço Norte. O sol nasceu ao anoitecer."
+
 #: data/planets/rime/fauna.json:species[snow_hare].name
 msgid "Snow Hare"
 msgstr "Lebre-da-neve"

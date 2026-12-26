@@ -37778,6 +37778,70 @@ msgstr "[Ţĥé mémôš ŵéŕé àbôûţ ĥéàţ. Ţĥé çŕéŵ ļéƒţ �
 msgid "Rime is warming, and the way to Anvil is open."
 msgstr "[Ŕîmé îš ŵàŕmîñĝ, àñð ţĥé ŵàý ţô Àñvîļ îš ôþéñ. ~~~~~~~~~~~~~]"
 
+#: data/planets/rime/evenings.json:towns.thaw_springs.call
+msgid "Three wooden ducklings for the bath duck! Come to Thaw Springs for their first swim."
+msgstr "[Ţĥŕéé ŵôôðéñ ðûçķļîñĝš ƒôŕ ţĥé bàţĥ ðûçķ! Çômé ţô Ţĥàŵ Šþŕîñĝš ƒôŕ ţĥéîŕ ƒîŕšţ šŵîm. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.prompt
+msgid "E   Start the duck parade"
+msgstr "E   [Šţàŕţ ţĥé ðûçķ þàŕàðé ~~~~]"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.juno
+msgid "The little one likes to see where he's been."
+msgstr "[Ţĥé ļîţţļé ôñé ļîķéš ţô šéé ŵĥéŕé ĥé'š bééñ. ~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.thaw_springs.caption
+msgid "Thaw Springs. First swim."
+msgstr "[Ţĥàŵ Šþŕîñĝš. Fîŕšţ šŵîm. ~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.call
+msgid "A tin sunflower by the flags at Glasshouse Ridge. Will it follow a lamp like Tomas's did?"
+msgstr "[À ţîñ šûñƒļôŵéŕ bý ţĥé ƒļàĝš àţ Ĝļàššĥôûšé Ŕîðĝé. Ŵîļļ îţ ƒôļļôŵ à ļàmþ ļîķé Ţômàš'š ðîð? ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.prompt
+msgid "E   Slide the lamp"
+msgstr "E   [Šļîðé ţĥé ļàmþ ~~]"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.juno
+msgid "They bolted the pot down. I wish Tomas could see that."
+msgstr "[Ţĥéý bôļţéð ţĥé þôţ ðôŵñ. Î ŵîšĥ Ţômàš çôûļð šéé ţĥàţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.glasshouse_ridge.caption
+msgid "Glasshouse Ridge. Still upright."
+msgstr "[Ĝļàššĥôûšé Ŕîðĝé. Šţîļļ ûþŕîĝĥţ. ~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.cold_store.call
+msgid "The Cold Store crew baked a peach tart. Look for the table under the flags."
+msgstr "[Ţĥé Çôļð Šţôŕé çŕéŵ bàķéð à þéàçĥ ţàŕţ. Ļôôķ ƒôŕ ţĥé ţàbļé ûñðéŕ ţĥé ƒļàĝš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.cold_store.prompt
+msgid "E   Uncover the tart"
+msgstr "E   [Ûñçôvéŕ ţĥé ţàŕţ ~~~]"
+
+#: data/planets/rime/evenings.json:towns.cold_store.juno
+msgid "The storekeeper was saving peaches for a special day. I vote for today."
+msgstr "[Ţĥé šţôŕéķééþéŕ ŵàš šàvîñĝ þéàçĥéš ƒôŕ à šþéçîàļ ðàý. Î vôţé ƒôŕ ţôðàý. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.cold_store.caption
+msgid "Cold Store. A special day."
+msgstr "[Çôļð Šţôŕé. À šþéçîàļ ðàý. ~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.call
+msgid "The crew at North Shaft put the tally clerk's chalk sun on a pulley. Come give it a lift."
+msgstr "[Ţĥé çŕéŵ àţ Ñôŕţĥ Šĥàƒţ þûţ ţĥé ţàļļý çļéŕķ'š çĥàļķ šûñ ôñ à þûļļéý. Çômé ĝîvé îţ à ļîƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.prompt
+msgid "E   Raise the sun"
+msgstr "E   [Ŕàîšé ţĥé šûñ ~~]"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.juno
+msgid "That's the first sunrise I've seen with a counterweight."
+msgstr "[Ţĥàţ'š ţĥé ƒîŕšţ šûñŕîšé Î'vé šééñ ŵîţĥ à çôûñţéŕŵéîĝĥţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/evenings.json:towns.north_shaft.caption
+msgid "North Shaft. Sunrise at dusk."
+msgstr "[Ñôŕţĥ Šĥàƒţ. Šûñŕîšé àţ ðûšķ. ~~~~~~~]"
+
 #: data/planets/rime/fauna.json:species[snow_hare].name
 msgid "Snow Hare"
 msgstr "[Šñôŵ Ĥàŕé ~]"
