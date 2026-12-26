@@ -43,7 +43,6 @@ func _ready() -> void:
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.albedo_color = Color(CREAM, 0.85)
-		mat.disable_receive_shadows = true
 		mat.render_priority = 18  # after the water, which is see-through too
 		m.material_override = mat
 		_mats.append(mat)

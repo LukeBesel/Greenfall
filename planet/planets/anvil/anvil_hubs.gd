@@ -744,25 +744,47 @@ static func slag_spill(terraces: Mesh, rows: int) -> ArrayMesh:
 	var points := terraces.get_faces()
 	var sectors := points.size() / (6 * (rows - 1))
 	var mid := roundi(sectors * (0.5 + 58.0 / QUARRY_ARC_DEG))
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# At its rim the spill leans as the rock round it does, or it shows as a patch with straight edges.
+	var rock: Array = terraces.surface_get_arrays(0)
+	var rock_n: Dictionary = {}
+	for k: int in rock[Mesh.ARRAY_VERTEX].size():
+		rock_n[Vector3i((rock[Mesh.ARRAY_VERTEX][k] * 100.0).round())] = rock[Mesh.ARRAY_NORMAL][k]
+	var at := PackedVector3Array()
+	var lean := PackedVector3Array()
+	var own := PackedFloat32Array()
+	var idx := PackedInt32Array()
 	# First eight radii span the pit floor through the lip of the top bench.
 	for j in range(-5, 6):
 		for i in 8:
 			var p := points[((mid + j) * (rows - 1) + i) * 6]
+			lean.append(rock_n.get(Vector3i((p * 100.0).round()), Vector3.ZERO))
 			var drift := 0.65 * sin(i * 1.4)
 			var width := lerpf(4.8, 2.4, i / 7.0)
 			var bulge := 1.0 - smoothstep(0.2, width, absf(j - drift))
 			var edge := i == 0 or i == 7 or absi(j) == 5
 			p.y += -0.14 if edge else -0.12 + bulge * (0.58 + 0.16 * sin(3.7 * j + i))
-			st.add_vertex(p)
+			at.append(p)
+			own.append(0.0 if edge else smoothstep(0.15, 0.8, bulge))
 	for j in 10:
 		for i in 7:
 			var a := j * 8 + i
-			for idx: int in [a, a + 1, a + 8, a + 1, a + 9, a + 8]:
-				st.add_index(idx)
-	st.generate_normals()
-	return st.commit()
+			idx.append_array([a, a + 1, a + 8, a + 1, a + 9, a + 8])
+	var normals := PackedVector3Array()
+	normals.resize(at.size())
+	for k: int in range(0, idx.size(), 3):
+		var n: Vector3 = (at[idx[k + 2]] - at[idx[k]]).cross(at[idx[k + 1]] - at[idx[k]])
+		for c: int in 3:
+			normals[idx[k + c]] += n
+	for k: int in at.size():
+		normals[k] = lean[k].lerp(normals[k].normalized(), maxf(own[k], 0.01)).normalized()
+	var arr: Array = []
+	arr.resize(Mesh.ARRAY_MAX)
+	arr[Mesh.ARRAY_VERTEX] = at
+	arr[Mesh.ARRAY_NORMAL] = normals
+	arr[Mesh.ARRAY_INDEX] = idx
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return out
 
 
 ## A ladle (slag pot) car: a short bogie frame with the pot in its trunnion cradle.

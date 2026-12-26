@@ -541,7 +541,7 @@ msgid "Rocket upgraded: %s."
 msgstr "[Ŕôçķéţ ûþĝŕàðéð: %s. ~~~~]"
 
 #: automation/stations.gd:153 automation/telescope.gd:112 robots/fabricator/bot_fabricator.gd:145
-#: systems/camp/yard_builds.gd:96
+#: systems/camp/yard_builds.gd:97
 msgid "Built."
 msgstr "[Bûîļţ. ~]"
 
@@ -587,7 +587,7 @@ msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d ôŕ ŕéšéàŕçĥ: %s. ~~~~~~~
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
 #: systems/camp/camp.gd:550 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
-#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:106
+#: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
 msgstr "[Ñôţ éñôûĝĥ màţéŕîàļš. ~~~~]"
@@ -604,7 +604,7 @@ msgstr "[ÔBŠÉŔVÀŢÔŔÝ ~]"
 msgid "E   Telescope: look across the system"
 msgstr "E   [Ţéļéšçôþé: ļôôķ àçŕôšš ţĥé šýšţém ~~~~~~~~~]"
 
-#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:101
+#: automation/trash_bin.gd:87 systems/camp/hub_builds.gd:279 systems/camp/yard_builds.gd:102
 msgid "Requires base level %d."
 msgstr "[Ŕéqûîŕéš bàšé ļévéļ %d. ~~~~~]"
 
@@ -939,12 +939,12 @@ msgid "Beetles left: %d"
 msgstr "[Bééţļéš ļéƒţ: %d ~~~]"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:262
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:281
 msgid "Master: %d points"
 msgstr "[Màšţéŕ: %d þôîñţš ~~~]"
 
 #: planet/games/bop.gd:45 planet/games/catch.gd:52 planet/games/snow.gd:46
-#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:258
+#: planet/games/throw_game.gd:45 planet/games/yard_games.gd:277
 msgid "To win: %d points"
 msgstr "[Ţô ŵîñ: %d þôîñţš ~~~]"
 
@@ -984,51 +984,51 @@ msgstr "[Ĥôļð {drop}, ļôôķ ŵĥéŕé îţ šĥôûļð ĝô, ļéţ ĝ�
 msgid "Throws left: %d"
 msgstr "[Ţĥŕôŵš ļéƒţ: %d ~~]"
 
-#: planet/games/yard_games.gd:248
+#: planet/games/yard_games.gd:267
 msgid "The Scoopies have set up a game: %s. Look for its board."
 msgstr "[Ţĥé Šçôôþîéš ĥàvé šéţ ûþ à ĝàmé: %s. Ļôôķ ƒôŕ îţš bôàŕð. ~~~~~~~~~~~~~~~~~]"
 
-#: planet/games/yard_games.gd:261
+#: planet/games/yard_games.gd:280
 msgid "Your best: %d points"
 msgstr "[Ýôûŕ béšţ: %d þôîñţš ~~~~]"
 
-#: planet/games/yard_games.gd:267
+#: planet/games/yard_games.gd:286
 msgid "Put the bale down to play"
 msgstr "[Þûţ ţĥé bàļé ðôŵñ ţô þļàý ~~~~~~]"
 
-#: planet/games/yard_games.gd:268
+#: planet/games/yard_games.gd:287
 msgid "%s   play %s"
 msgstr "[%s   þļàý %s ~]"
 
-#: planet/games/yard_games.gd:314
+#: planet/games/yard_games.gd:333
 msgid "Game left"
 msgstr "[Ĝàmé ļéƒţ ~]"
 
-#: planet/games/yard_games.gd:315 planet/races/races.gd:576
+#: planet/games/yard_games.gd:334 planet/races/races.gd:576
 msgid "Come back to the board to try again"
 msgstr "[Çômé bàçķ ţô ţĥé bôàŕð ţô ţŕý àĝàîñ ~~~~~~~~~]"
 
-#: planet/games/yard_games.gd:340
+#: planet/games/yard_games.gd:359
 msgid "Unlocked: %s"
 msgstr "[Ûñļôçķéð: %s ~]"
 
-#: planet/games/yard_games.gd:342
+#: planet/games/yard_games.gd:361
 msgid "Master score!"
 msgstr "[Màšţéŕ šçôŕé! ~~]"
 
-#: planet/games/yard_games.gd:344
+#: planet/games/yard_games.gd:363
 msgid "Well played!"
 msgstr "[Ŵéļļ þļàýéð! ~]"
 
-#: planet/games/yard_games.gd:346
+#: planet/games/yard_games.gd:365
 msgid "%d points to win. One more try?"
 msgstr "[%d þôîñţš ţô ŵîñ. Ôñé môŕé ţŕý? ~~~~~~~~]"
 
-#: planet/games/yard_games.gd:347
+#: planet/games/yard_games.gd:366
 msgid "Your best score"
 msgstr "[Ýôûŕ béšţ šçôŕé ~~]"
 
-#: planet/games/yard_games.gd:375 planet/races/races.gd:828
+#: planet/games/yard_games.gd:394 planet/races/races.gd:828
 msgid "You won: %s"
 msgstr "[Ýôû ŵôñ: %s ~]"
 
@@ -1068,59 +1068,59 @@ msgstr "[Ýôûŕ ŕôbôţ çļéàñéð à ĥéx. ~~~~~~]"
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
 msgstr "[Àŕéà çļéàñ! Màŕķ à ñéŵ šþôţ îñ Ŕôbôţ Çômmàñð ôŕ ļéţ ýôûŕ çŕéŵ ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:537
+#: planet/planets/anvil/ball_run.gd:566
 msgid "A ball run. The children of the furnace crews built it from scrap, and the foreman wrote it down as a machine."
 msgstr "[À bàļļ ŕûñ. Ţĥé çĥîļðŕéñ ôƒ ţĥé ƒûŕñàçé çŕéŵš bûîļţ îţ ƒŕôm šçŕàþ, àñð ţĥé ƒôŕémàñ ŵŕôţé îţ ðôŵñ àš à màçĥîñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:568
+#: planet/planets/anvil/ball_run.gd:597
 msgid "pick up the steel ball"
 msgstr "[þîçķ ûþ ţĥé šţééļ bàļļ ~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:568
+#: planet/planets/anvil/ball_run.gd:597
 msgid "Something round and heavy lies under this trash"
 msgstr "[Šôméţĥîñĝ ŕôûñð àñð ĥéàvý ļîéš ûñðéŕ ţĥîš ţŕàšĥ ~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:615
+#: planet/planets/anvil/ball_run.gd:644
 msgid "put the ball under the magnet"
 msgstr "[þûţ ţĥé bàļļ ûñðéŕ ţĥé màĝñéţ ~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:617
+#: planet/planets/anvil/ball_run.gd:646
 msgid "The magnet has no ball. Its arrow points to a small flag."
 msgstr "[Ţĥé màĝñéţ ĥàš ñô bàļļ. Îţš àŕŕôŵ þôîñţš ţô à šmàļļ ƒļàĝ. ~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:618
+#: planet/planets/anvil/ball_run.gd:647
 msgid "send the ball up"
 msgstr "[šéñð ţĥé bàļļ ûþ ~~~]"
 
-#: planet/planets/anvil/ball_run.gd:618
+#: planet/planets/anvil/ball_run.gd:647
 msgid "The ball is on its way"
 msgstr "[Ţĥé bàļļ îš ôñ îţš ŵàý ~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:628
+#: planet/planets/anvil/ball_run.gd:657
 msgid "Eight plates, eight notes. They tried to make the ball ring every one of them on a single trip."
 msgstr "[Éîĝĥţ þļàţéš, éîĝĥţ ñôţéš. Ţĥéý ţŕîéð ţô màķé ţĥé bàļļ ŕîñĝ évéŕý ôñé ôƒ ţĥém ôñ à šîñĝļé ţŕîþ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:655
+#: planet/planets/anvil/ball_run.gd:684
 msgid "The ball is on this chute. Let it pass."
 msgstr "[Ţĥé bàļļ îš ôñ ţĥîš çĥûţé. Ļéţ îţ þàšš. ~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:655
+#: planet/planets/anvil/ball_run.gd:684
 msgid "turn the chute"
 msgstr "[ţûŕñ ţĥé çĥûţé ~~]"
 
-#: planet/planets/anvil/ball_run.gd:699
+#: planet/planets/anvil/ball_run.gd:728
 msgid "It finds its own way home, it always did. Turn a chute and send it up again."
 msgstr "[Îţ ƒîñðš îţš ôŵñ ŵàý ĥômé, îţ àļŵàýš ðîð. Ţûŕñ à çĥûţé àñð šéñð îţ ûþ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:717
+#: planet/planets/anvil/ball_run.gd:746
 msgid "A short cut. The children allowed those on Sundays. Some plates are still waiting for their note."
 msgstr "[À šĥôŕţ çûţ. Ţĥé çĥîļðŕéñ àļļôŵéð ţĥôšé ôñ Šûñðàýš. Šômé þļàţéš àŕé šţîļļ ŵàîţîñĝ ƒôŕ ţĥéîŕ ñôţé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:726
+#: planet/planets/anvil/ball_run.gd:755
 msgid "All eight notes. The ball run plays its tune again."
 msgstr "[Àļļ éîĝĥţ ñôţéš. Ţĥé bàļļ ŕûñ þļàýš îţš ţûñé àĝàîñ. ~~~~~~~~~~~~~~~]"
 
-#: planet/planets/anvil/ball_run.gd:747
+#: planet/planets/anvil/ball_run.gd:776
 msgid "It makes nothing at all, Lumi. I have been watching it for some time now."
 msgstr "[Îţ màķéš ñôţĥîñĝ àţ àļļ, Ļûmî. Î ĥàvé bééñ ŵàţçĥîñĝ îţ ƒôŕ šômé ţîmé ñôŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -2183,7 +2183,9 @@ msgstr "[{interact}  [k]/ Éšç  [/k]çļôšé ~~~~~~~~]"
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
-#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
+#. "Load 42" is the lizard that lives under the truck, and here the title of a film.
+#: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
+#: data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "[Ļôàð 42 ~]"
 
@@ -5879,7 +5881,7 @@ msgstr "[Bûîļţ: %s. Îţ béļôñĝš ţô ţĥîš bàšé. ~~~~~~~~~]"
 msgid "Building it needs %s."
 msgstr "[Bûîļðîñĝ îţ ñééðš %s. ~~~~]"
 
-#: planet/sites/hub_hop.gd:1144
+#: planet/sites/hub_hop.gd:1145
 msgid "Losing height. Set down at Gantry Works."
 msgstr "[Ļôšîñĝ ĥéîĝĥţ. Šéţ ðôŵñ àţ Ĝàñţŕý Ŵôŕķš. ~~~~~~~~~~~]"
 
@@ -5936,137 +5938,133 @@ msgstr "[Ñéŵ: %s ~]"
 msgid "New Lumi design: %s"
 msgstr "[Ñéŵ Ļûmî ðéšîĝñ: %s ~~~~]"
 
-#: planet/sites/hub_purpose.gd:299 story/objectives.gd:1909 ui/bench_tiers.gd:115
+#: planet/sites/hub_purpose.gd:303 story/objectives.gd:1909 ui/bench_tiers.gd:115
 msgid "Clean %d hex first."
 msgid_plural "Clean %d hexes first."
 msgstr[0] "[Çļéàñ %d ĥéx ƒîŕšţ. ~~~~]"
 msgstr[1] "[Çļéàñ %d ĥéxéš ƒîŕšţ. ~~~~]"
 
-#: planet/sites/hub_purpose.gd:302
+#: planet/sites/hub_purpose.gd:306
 msgid "Clean hexes here to wake the %s: %d / %d"
 msgstr "[Çļéàñ ĥéxéš ĥéŕé ţô ŵàķé ţĥé %s: %d / %d ~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:304
+#: planet/sites/hub_purpose.gd:308
 msgid "Repair an outpost here: %d / %d"
 msgstr "[Ŕéþàîŕ àñ ôûţþôšţ ĥéŕé: %d / %d ~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:307
+#: planet/sites/hub_purpose.gd:311
 msgid "Build the trash bin on the marked spot."
 msgstr "[Bûîļð ţĥé ţŕàšĥ bîñ ôñ ţĥé màŕķéð šþôţ. ~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:308
+#: planet/sites/hub_purpose.gd:312
 msgid "Build on the marked spot: %s (%s)"
 msgstr "[Bûîļð ôñ ţĥé màŕķéð šþôţ: %s (%s) ~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:311
+#: planet/sites/hub_purpose.gd:315
 msgid "Build a %s at the Bot Bay"
 msgstr "[Bûîļð à %s àţ ţĥé Bôţ Bàý ~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:313 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
+#: planet/sites/hub_purpose.gd:317 robots/sphere/command_overlay.gd:224 ui/extras_panel.gd:431
 #: ui/extras_panel.gd:458 ui/locker_panel.gd:310
 msgid "Build a robot at the Bot Bay"
 msgstr "[Bûîļð à ŕôbôţ àţ ţĥé Bôţ Bàý ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:314
+#: planet/sites/hub_purpose.gd:318
 msgid "Build robots at the Bot Bay: %d / %d"
 msgstr "[Bûîļð ŕôbôţš àţ ţĥé Bôţ Bàý: %d / %d ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:319
+#: planet/sites/hub_purpose.gd:323
 msgid "Upgrade the rocket, then wake the %s"
 msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ, ţĥéñ ŵàķé ţĥé %s ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:320 systems/homeward.gd:368
+#: planet/sites/hub_purpose.gd:324 systems/homeward.gd:368
 msgid "Wake the %s (%s)"
 msgstr "[Ŵàķé ţĥé %s (%s) ~~~]"
 
-#: planet/sites/hub_purpose.gd:371 tools/ui_audit_run.gd:1195
+#: planet/sites/hub_purpose.gd:375 tools/ui_audit_run.gd:1195
 msgid "E   Wake the %s  (%s)"
 msgstr "E   [Ŵàķé ţĥé %s  (%s) ~~~]"
 
-#: planet/sites/hub_purpose.gd:372
+#: planet/sites/hub_purpose.gd:376
 msgid "%s: asleep. %s"
 msgstr "[%s: àšļééþ. %s ~~]"
 
-#: planet/sites/hub_purpose.gd:377
+#: planet/sites/hub_purpose.gd:381
 msgid "The rocket can supply only %d bases. Upgrade it at the workbench."
 msgstr "[Ţĥé ŕôçķéţ çàñ šûþþļý ôñļý %d bàšéš. Ûþĝŕàðé îţ àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:393
+#: planet/sites/hub_purpose.gd:397
 msgid "Waking the %s needs %s."
 msgstr "[Ŵàķîñĝ ţĥé %s ñééðš %s. ~~~~~]"
 
-#: planet/sites/hub_purpose.gd:421
+#: planet/sites/hub_purpose.gd:426
 msgid "%s is awake. %s keeps cleaning after you leave."
 msgstr "[%s îš àŵàķé. %s ķééþš çļéàñîñĝ àƒţéŕ ýôû ļéàvé. ~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:463
+#: planet/sites/hub_purpose.gd:469
 msgid "%s grows: level %d."
 msgstr "[%s ĝŕôŵš: ļévéļ %d. ~~~~]"
 
-#: planet/sites/hub_purpose.gd:528
+#: planet/sites/hub_purpose.gd:534
 msgid "Cleans by itself · %.1f hexes/min"
 msgstr "[Çļéàñš bý îţšéļƒ · %.1f ĥéxéš/mîñ ~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:531
+#: planet/sites/hub_purpose.gd:537
 msgid "%s · about %.1f hexes/min total"
 msgstr "[%s · àbôûţ %.1f ĥéxéš/mîñ ţôţàļ ~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:536
+#: planet/sites/hub_purpose.gd:542
 msgid "%d robot working"
 msgid_plural "%d robots working"
 msgstr[0] "[%d ŕôbôţ ŵôŕķîñĝ ~~~]"
 msgstr[1] "[%d ŕôbôţš ŵôŕķîñĝ ~~~]"
 
-#: planet/sites/hub_purpose.gd:558
-msgid "All clean. The crew is waiting for you."
-msgstr "[Àļļ çļéàñ. Ţĥé çŕéŵ îš ŵàîţîñĝ ƒôŕ ýôû. ~~~~~~~~~~~]"
-
-#: planet/sites/hub_purpose.gd:560
+#: planet/sites/hub_purpose.gd:567
 msgid "Home: %s%% clean"
 msgstr "[Ĥômé: %s%% çļéàñ ~~~]"
 
-#: planet/sites/hub_purpose.gd:562
+#: planet/sites/hub_purpose.gd:569
 msgid "Awake: %s%% clean"
 msgstr "[Àŵàķé: %s%% çļéàñ ~~~]"
 
-#: planet/sites/hub_purpose.gd:564 ui/rocket_picker.gd:222
+#: planet/sites/hub_purpose.gd:571 ui/rocket_picker.gd:222
 msgid "New"
 msgstr "[Ñéŵ ~]"
 
-#: planet/sites/hub_purpose.gd:567
+#: planet/sites/hub_purpose.gd:574
 msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:588 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
+#: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
 #: ui/globe_view.gd:896 ui/goals_page.gd:485 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
-#: planet/sites/hub_purpose.gd:591
+#: planet/sites/hub_purpose.gd:598
 msgid "%s   BASES %d/%d"
 msgstr "[%s   BÀŠÉŠ %d/%d ~~~]"
 
-#: planet/sites/hub_purpose.gd:593 ui/hud.gd:657
+#: planet/sites/hub_purpose.gd:600 ui/hud.gd:657
 msgid "%s   %s%% CLEAN"
 msgstr "[%s   %s%% ÇĻÉÀÑ ~~]"
 
-#: planet/sites/hub_purpose.gd:732
+#: planet/sites/hub_purpose.gd:739
 msgid "This base is awake. Next: fly to %s."
 msgstr "[Ţĥîš bàšé îš àŵàķé. Ñéxţ: ƒļý ţô %s. ~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:739 tools/ui_audit_run.gd:938
+#: planet/sites/hub_purpose.gd:746 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
 msgstr "[Àļļ %d bàšéš àŕé àŵàķé. Bûîļð ţĥé ðŕîvé àţ ţĥé ŕôçķéţ. ~~~~~~~~~~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1149
+#: planet/sites/hub_purpose.gd:1156
 msgid "100% restored"
 msgstr "[100% ŕéšţôŕéð ~~]"
 
-#: planet/sites/hub_purpose.gd:1156
+#: planet/sites/hub_purpose.gd:1163
 msgid "%s · Base areas · %s%% clean"
 msgstr "[%s · Bàšé àŕéàš · %s%% çļéàñ ~~~~~~~]"
 
-#: planet/sites/hub_purpose.gd:1166
+#: planet/sites/hub_purpose.gd:1173
 msgid "%s  ·  the %s"
 msgstr "[%s  ·  ţĥé %s ~~]"
 
@@ -6121,6 +6119,22 @@ msgstr "[Šçŕàþ bééţļé çļéàŕéð! ~~~~]"
 #: planet/sites/sphere_water.gd:528
 msgid "Lumi, I can see the bottom of the lake. Something is moving down there."
 msgstr "[Ļûmî, Î çàñ šéé ţĥé bôţţôm ôƒ ţĥé ļàķé. Šôméţĥîñĝ îš môvîñĝ ðôŵñ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/sites/wake/act_radio.gd:28
+msgid "...tomorrow dry, the day after dry, and that is the end of the weather."
+msgstr "[...ţômôŕŕôŵ ðŕý, ţĥé ðàý àƒţéŕ ðŕý, àñð ţĥàţ îš ţĥé éñð ôƒ ţĥé ŵéàţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/sites/wake/act_radio.gd:29
+msgid "...would the owner of a small grey dog please come to the gate. He has opened it."
+msgstr "[...ŵôûļð ţĥé ôŵñéŕ ôƒ à šmàļļ ĝŕéý ðôĝ þļéàšé çômé ţô ţĥé ĝàţé. Ĥé ĥàš ôþéñéð îţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/sites/wake/act_radio.gd:30
+msgid "...the four o'clock is late. The three o'clock is also late. Please share the bench."
+msgstr "[...ţĥé ƒôûŕ ô'çļôçķ îš ļàţé. Ţĥé ţĥŕéé ô'çļôçķ îš àļšô ļàţé. Þļéàšé šĥàŕé ţĥé béñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/sites/wake/act_radio.gd:31
+msgid "...light wind, some cloud, and one lost umbrella, last seen heading east."
+msgstr "[...ļîĝĥţ ŵîñð, šômé çļôûð, àñð ôñé ļôšţ ûmbŕéļļà, ļàšţ šééñ ĥéàðîñĝ éàšţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/weather/storm_sign.gd:39
 msgid "Strong winds"
@@ -6635,7 +6649,7 @@ msgstr "[Ţôô çļôšé ţô àñôţĥéŕ ţàñķ ~~~~~~]"
 msgid "Water Tank placed. Waterers nearby will refill here."
 msgstr "[Ŵàţéŕ Ţàñķ þļàçéð. Ŵàţéŕéŕš ñéàŕbý ŵîļļ ŕéƒîļļ ĥéŕé. ~~~~~~~~~~~~~~~]"
 
-#: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:104 data/banter.json:moments[evenings].beats[2].lumi
+#: robots/fabricator/bot_fabricator.gd:147 systems/camp/yard_builds.gd:105 data/banter.json:moments[evenings].beats[2].lumi
 msgid "Not yet."
 msgstr "[Ñôţ ýéţ. ~]"
 
@@ -7239,11 +7253,11 @@ msgstr "E   [Ôþéñ ţĥé ŵôŕķbéñçĥ ~~~]"
 msgid "E   Fix the workbench"
 msgstr "E   [Fîx ţĥé ŵôŕķbéñçĥ ~~~]"
 
-#: scenes/slice_orbit.gd:1332
+#: scenes/slice_orbit.gd:1333
 msgid "The radio is by the workbench now, out of the way."
 msgstr "[Ţĥé ŕàðîô îš bý ţĥé ŵôŕķbéñçĥ ñôŵ, ôûţ ôƒ ţĥé ŵàý. ~~~~~~~~~~~~~~~]"
 
-#: scenes/slice_orbit.gd:1481 systems/camp/camp.gd:305
+#: scenes/slice_orbit.gd:1482 systems/camp/camp.gd:305
 msgid "Workbench fixed! Press %s at it to buy upgrades."
 msgstr "[Ŵôŕķbéñçĥ ƒîxéð! Þŕéšš %s àţ îţ ţô bûý ûþĝŕàðéš. ~~~~~~~~~~~~~~]"
 
@@ -7889,11 +7903,11 @@ msgstr " [m/š ~]"
 msgid "Bales carried"
 msgstr "[Bàļéš çàŕŕîéð ~~]"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1005 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1016 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "[Þîçķ-ûþ šþééð ~~]"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1022
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1033
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "[Ţŕý %s àţ ţĥé Bôţ Bàý. Îţ šþééðš ûþ évéŕý Šçôôþîé. ~~~~~~~~~~~~~~~]"
 
@@ -7992,8 +8006,8 @@ msgstr "[Çàŕŕý bàļéš ţô ţĥé šçàļé bý ţĥé bîñ ƒôŕ %s.
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "[Fļý ţô %s. Ôþéñ Ûþĝŕàðéš àţ ţĥé ŵôŕķbéñçĥ. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:801
-#: systems/glim/glim_guide.gd:994
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:808
+#: systems/glim/glim_guide.gd:1005
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "[Àðð à Ĥàûļ Bûĝ ĥéŕé ţô çàŕŕý ţĥé çŕéŵ’š bàļéš ţô ţĥé bîñ. ~~~~~~~~~~~~~~~~~]"
 
@@ -8125,7 +8139,7 @@ msgstr "[Bûŕñ ƒûļļ bàļéš ţô þàý ƒôŕ ţĥé Ôŕbîţàļ ðŕ
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "[Bûîļð ţĥé Ŕéqûéšţ Bôàŕð àţ ţĥé ŵôŕķbéñçĥ ţô éàŕñ çûbéš. ~~~~~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:833
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:839
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "[Ûþĝŕàðé %s àţ ţĥé ŵôŕķbéñçĥ ŵĥîļé ýôûŕ çŕéŵ çļéàñš. ~~~~~~~~~~~~~~~]"
 
@@ -8320,7 +8334,7 @@ msgstr "[Ĥàļƒŵàý, Ļûmî. Î çàñ šţîļļ ĥéàŕ ýôû. ~~~~~~~~
 msgid "%.1f km"
 msgstr "[%.1f ķm ~]"
 
-#: story/planet_steps.gd:143
+#: story/planet_steps.gd:147
 msgid "Wake base %d of %d"
 msgstr "[Ŵàķé bàšé %d ôƒ %d ~~~]"
 
@@ -8381,15 +8395,23 @@ msgid "Fly to %s for more trash to burn."
 msgstr "[Fļý ţô %s ƒôŕ môŕé ţŕàšĥ ţô bûŕñ. ~~~~~~~~~]"
 
 #. a hand-painted banner, hung upside down by robots. Short.
-#: story/town_evening_props.gd:285
+#: story/town_evening_props.gd:297
 msgid "WELCOME HOME"
 msgstr "[ŴÉĻÇÔMÉ ĤÔMÉ ~]"
 
-#: story/town_evenings.gd:174
+#: story/town_evenings.gd:118
+msgid "The crew is waiting for you."
+msgstr "[Ţĥé çŕéŵ îš ŵàîţîñĝ ƒôŕ ýôû. ~~~~~~~]"
+
+#: story/town_evenings.gd:119
+msgid "All clean. The crew is waiting for you."
+msgstr "[Àļļ çļéàñ. Ţĥé çŕéŵ îš ŵàîţîñĝ ƒôŕ ýôû. ~~~~~~~~~~~]"
+
+#: story/town_evenings.gd:210
 msgid "%s is finished. The crew is waiting by the %s."
 msgstr "[%s îš ƒîñîšĥéð. Ţĥé çŕéŵ îš ŵàîţîñĝ bý ţĥé %s. ~~~~~~~~~~~~~]"
 
-#: story/town_evenings.gd:175
+#: story/town_evenings.gd:211
 msgid "%s is finished. The crew is waiting near the pad."
 msgstr "[%s îš ƒîñîšĥéð. Ţĥé çŕéŵ îš ŵàîţîñĝ ñéàŕ ţĥé þàð. ~~~~~~~~~~~~~~]"
 
@@ -10150,11 +10172,11 @@ msgstr "[ĻÔÇĶÉŔ ~]"
 msgid "E   call the hover-sled"
 msgstr "E   [çàļļ ţĥé ĥôvéŕ-šļéð ~~~~]"
 
-#: systems/camp/yard_builds.gd:98
+#: systems/camp/yard_builds.gd:99
 msgid "Repair the workbench first."
 msgstr "[Ŕéþàîŕ ţĥé ŵôŕķbéñçĥ ƒîŕšţ. ~~~~~~]"
 
-#: systems/camp/yard_builds.gd:104
+#: systems/camp/yard_builds.gd:105
 msgid "Grow a seed first."
 msgstr "[Ĝŕôŵ à šééð ƒîŕšţ. ~~~]"
 
@@ -10469,7 +10491,7 @@ msgstr "[Bûîļð ôûŕ ŕôçķéţ ôñ ţĥé màŕķéð þàð àţ Ĝà�
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "[Þŕéšš bàļéš. Ŵĥàţ ôûŕ Ĥàûļ Bûĝ bûŕñš ŵîļļ ĥéļþ ƒûñð %s. ~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:828
+#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:834
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "[Fôŕ %s, à Bôţ Bàý àñð Ĥàûļ Bûĝ çàñ bûŕñ ôûŕ bàļéš ĥéŕé. ~~~~~~~~~~~~~~~~]"
 
@@ -10489,67 +10511,67 @@ msgstr "[Fļý ţô %s. Ţĥé Bîĝ Ŵĥééļ ĥàš à ƒûéļ çéļļ. ~~~
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "[Fļý ţô %s ƒôŕ ţĥé ţĥŕûšţéŕš. Ļéţ'š béàţ ĝŕàvîţý! ~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:813
+#: systems/glim/glim_guide.gd:820
 msgid "Help the crew clear the yard for the crane."
 msgstr "[Ĥéļþ ţĥé çŕéŵ çļéàŕ ţĥé ýàŕð ƒôŕ ţĥé çŕàñé. ~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:815
+#: systems/glim/glim_guide.gd:822
 msgid "Help the crew clear the streets below the mast."
 msgstr "[Ĥéļþ ţĥé çŕéŵ çļéàŕ ţĥé šţŕééţš béļôŵ ţĥé màšţ. ~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:817
+#: systems/glim/glim_guide.gd:824
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "[Ļéţ'š ĥéļþ ţĥé çŕéŵ. Î ŵàñţ ţô šéé ţĥàţ ŵĥééļ ţûŕñ! ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:819
+#: systems/glim/glim_guide.gd:826
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "[Šîx çŕéŵš! Ļéţ'š çļéàŕ ţĥé ļàšţ ĥéxéš ƒôŕ ţĥé ţĥŕûšţéŕš. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:829
+#: systems/glim/glim_guide.gd:835
 msgid "Clear the hexes around the %s."
 msgstr "[Çļéàŕ ţĥé ĥéxéš àŕôûñð ţĥé %s. ~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:831
+#: systems/glim/glim_guide.gd:837
 msgid "The crew can help us clear the rest of this patch."
 msgstr "[Ţĥé çŕéŵ çàñ ĥéļþ ûš çļéàŕ ţĥé ŕéšţ ôƒ ţĥîš þàţçĥ. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:835
+#: systems/glim/glim_guide.gd:841
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "[Î šéé Ĝàŕðéñ Ŕôŵ'š Ŵîñðþûmþ! Çļéàŕ ôñé ĥéx ƒôŕ ôûŕ çŕéŵ. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:837
+#: systems/glim/glim_guide.gd:843
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "[Î'm šţîļļ ŵîţĥ ýôû, Ļûmî. Çļéàŕ ôñé ĥéx ƒôŕ ôûŕ ŕéþàîŕ çŕéŵ. ~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:839
+#: systems/glim/glim_guide.gd:845
 msgid "Let's clear a spot for our crew at %s."
 msgstr "[Ļéţ'š çļéàŕ à šþôţ ƒôŕ ôûŕ çŕéŵ àţ %s. ~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:845
+#: systems/glim/glim_guide.gd:851
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "[Ļéţ'š çļéàŕ ţĥé màŕķéð ĥéx šô ŵé çàñ ŕéþàîŕ ţĥé ôûţþôšţ. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:847
+#: systems/glim/glim_guide.gd:853
 msgid "This outpost needs repairs. Follow me!"
 msgstr "[Ţĥîš ôûţþôšţ ñééðš ŕéþàîŕš. Fôļļôŵ mé! ~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:849
+#: systems/glim/glim_guide.gd:855
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "[Ñôţĥîñĝ îš šéţ ûþ ĥéŕé. Ļéţ'š bûîļð ţĥé ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:850
+#: systems/glim/glim_guide.gd:856
 msgid "I've marked a spot for the %s."
 msgstr "[Î'vé màŕķéð à šþôţ ƒôŕ ţĥé %s. ~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:854
+#: systems/glim/glim_guide.gd:860
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "[Ŵàķé ţĥé çŕàñé. Ļéţ'š ĝéţ ţĥôšé þļàţéš ôñ ôûŕ ŕôçķéţ. ~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:859
+#: systems/glim/glim_guide.gd:865
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "[Ŵàķé ţĥé Ŵîñðþûmþ àñð évéŕý bàļé màķéš %s× àš mûçĥ! ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/glim_guide.gd:861
+#: systems/glim/glim_guide.gd:867
 msgid "Time to wake the %s. Right this way!"
 msgstr "[Ţîmé ţô ŵàķé ţĥé %s. Ŕîĝĥţ ţĥîš ŵàý! ~~~~~~~~~~]"
 
@@ -16514,8 +16536,8 @@ msgid "Out of Here"
 msgstr "[Ôûţ ôƒ Ĥéŕé ~]"
 
 #: data/achievements.json:achievements[throw_far].desc
-msgid "Throw a piece of trash 40 m."
-msgstr "[Ţĥŕôŵ à þîéçé ôƒ ţŕàšĥ 40 m. ~~~~~~~]"
+msgid "Throw a piece of trash 35 m."
+msgstr "[Ţĥŕôŵ à þîéçé ôƒ ţŕàšĥ 35 m. ~~~~~~~]"
 
 #: data/achievements.json:achievements[throw_bin].name
 msgid "Nothing but Bin"
@@ -28098,7 +28120,7 @@ msgstr "[Ţĥéŕmàļ Ļàñçé ~~]"
 msgid "Optional study of heated beams. Needed for Heat Pumps."
 msgstr "[Ôþţîôñàļ šţûðý ôƒ ĥéàţéð béàmš. Ñééðéð ƒôŕ Ĥéàţ Þûmþš. ~~~~~~~~~~~~~~~~]"
 
-#: data/research.json:nodes[heat_pumps].name
+#: data/research.json:nodes[heat_pumps].name data/planets/rime/route.json:goals[rime_g_pumps].short
 msgid "Heat Pumps"
 msgstr "[Ĥéàţ Þûmþš ~]"
 
@@ -28114,7 +28136,7 @@ msgstr "[Ðûñé Féñçéš ~]"
 msgid "Optional study of windbreaks. Needed for Cold-Hardy Plants."
 msgstr "[Ôþţîôñàļ šţûðý ôƒ ŵîñðbŕéàķš. Ñééðéð ƒôŕ Çôļð-Ĥàŕðý Þļàñţš. ~~~~~~~~~~~~~~~~~~]"
 
-#: data/research.json:nodes[cold_hardy_seeds].name
+#: data/research.json:nodes[cold_hardy_seeds].name data/planets/rime/route.json:goals[rime_g_plants].short
 msgid "Cold-Hardy Plants"
 msgstr "[Çôļð-Ĥàŕðý Þļàñţš ~~~]"
 
@@ -33261,6 +33283,234 @@ msgstr "[Šñôŵbàļļš àñýŵĥéŕé ôñ Ŕîmé ~~~~~~]"
 msgid "Unlocked: snowballs. On Rime, hold {drop} with an empty chest to throw one."
 msgstr "[Ûñļôçķéð: šñôŵbàļļš. Ôñ Ŕîmé, ĥôļð {drop} ŵîţĥ àñ émþţý çĥéšţ ţô ţĥŕôŵ ôñé. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/anvil/base_lines.json:1.bin
+msgid "They rolled their steel up like cinnamon buns. Trash bin first."
+msgstr "[Ţĥéý ŕôļļéð ţĥéîŕ šţééļ ûþ ļîķé çîññàmôñ bûñš. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:1.clear
+msgid "Clear the hexes round the Gantry Crane. It runs on rails, and they're full of trash."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĝàñţŕý Çŕàñé. Îţ ŕûñš ôñ ŕàîļš, àñð ţĥéý'ŕé ƒûļļ ôƒ ţŕàšĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:1.wake
+msgid "The Gantry Crane is ready. Let it do the heavy lifting for once."
+msgstr "[Ţĥé Ĝàñţŕý Çŕàñé îš ŕéàðý. Ļéţ îţ ðô ţĥé ĥéàvý ļîƒţîñĝ ƒôŕ ôñçé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:2.bin
+msgid "Somebody swept the steps and left no bin. Let's build one."
+msgstr "[Šômébôðý šŵéþţ ţĥé šţéþš àñð ļéƒţ ñô bîñ. Ļéţ'š bûîļð ôñé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:2.clear
+msgid "Clear the hexes round the Canteen Sign. Nobody should have to climb to lunch."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Çàñţééñ Šîĝñ. Ñôbôðý šĥôûļð ĥàvé ţô çļîmb ţô ļûñçĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:2.wake
+msgid "The chairs are back, so let's light the Canteen Sign. I'll pretend I smell soup."
+msgstr "[Ţĥé çĥàîŕš àŕé bàçķ, šô ļéţ'š ļîĝĥţ ţĥé Çàñţééñ Šîĝñ. Î'ļļ þŕéţéñð Î šméļļ šôûþ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:3.bin
+msgid "Look left, look right, no train. Good, then we can build the trash bin."
+msgstr "[Ļôôķ ļéƒţ, ļôôķ ŕîĝĥţ, ñô ţŕàîñ. Ĝôôð, ţĥéñ ŵé çàñ bûîļð ţĥé ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:3.clear
+msgid "Clear the hexes round the Signal Gantry. Look how its arms droop, poor thing."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šîĝñàļ Ĝàñţŕý. Ļôôķ ĥôŵ îţš àŕmš ðŕôôþ, þôôŕ ţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:3.wake
+msgid "Every clock says the same: it's time to wake the Signal Gantry."
+msgstr "[Évéŕý çļôçķ šàýš ţĥé šàmé: îţ'š ţîmé ţô ŵàķé ţĥé Šîĝñàļ Ĝàñţŕý. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:4.bin
+msgid "Somebody put flower pots up there. Let's put a trash bin down here."
+msgstr "[Šômébôðý þûţ ƒļôŵéŕ þôţš ûþ ţĥéŕé. Ļéţ'š þûţ à ţŕàšĥ bîñ ðôŵñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:4.clear
+msgid "Clear the hexes round the Winch House. Not the flower pots, they're doing so well."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŵîñçĥ Ĥôûšé. Ñôţ ţĥé ƒļôŵéŕ þôţš, ţĥéý'ŕé ðôîñĝ šô ŵéļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:4.wake
+msgid "There's grass on the slag now! Let's wake the Winch House and show it."
+msgstr "[Ţĥéŕé'š ĝŕàšš ôñ ţĥé šļàĝ ñôŵ! Ļéţ'š ŵàķé ţĥé Ŵîñçĥ Ĥôûšé àñð šĥôŵ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:5.bin
+msgid "These towers look like teacups for giants. Trash bin first."
+msgstr "[Ţĥéšé ţôŵéŕš ļôôķ ļîķé ţéàçûþš ƒôŕ ĝîàñţš. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:5.clear
+msgid "Clear the hexes round the Pump House. If you lose me, follow a pipe."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Þûmþ Ĥôûšé. Îƒ ýôû ļôšé mé, ƒôļļôŵ à þîþé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:5.wake
+msgid "The valves are open, so let's wake the Pump House. Mind your feet, it may splash."
+msgstr "[Ţĥé vàļvéš àŕé ôþéñ, šô ļéţ'š ŵàķé ţĥé Þûmþ Ĥôûšé. Mîñð ýôûŕ ƒééţ, îţ màý šþļàšĥ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:6.bin
+msgid "A canal with no water in it. At least the trash bin won't float away."
+msgstr "[À çàñàļ ŵîţĥ ñô ŵàţéŕ îñ îţ. Àţ ļéàšţ ţĥé ţŕàšĥ bîñ ŵôñ'ţ ƒļôàţ àŵàý. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:6.clear
+msgid "Clear the hexes round the Ship Loader. The barges will wait, they have no choice."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šĥîþ Ļôàðéŕ. Ţĥé bàŕĝéš ŵîļļ ŵàîţ, ţĥéý ĥàvé ñô çĥôîçé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:6.wake
+msgid "The barges are tied up with new rope. Let's wake the Ship Loader!"
+msgstr "[Ţĥé bàŕĝéš àŕé ţîéð ûþ ŵîţĥ ñéŵ ŕôþé. Ļéţ'š ŵàķé ţĥé Šĥîþ Ļôàðéŕ! ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:7.bin
+msgid "This furnace never had a day off. We start with the trash bin."
+msgstr "[Ţĥîš ƒûŕñàçé ñévéŕ ĥàð à ðàý ôƒƒ. Ŵé šţàŕţ ŵîţĥ ţĥé ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:7.clear
+msgid "Clear the hexes round the Lava Forge. If your feet get warm, keep moving."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ļàvà Fôŕĝé. Îƒ ýôûŕ ƒééţ ĝéţ ŵàŕm, ķééþ môvîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:7.wake
+msgid "The gates are shut, so let's wake the Lava Forge. Then it can slow down at last."
+msgstr "[Ţĥé ĝàţéš àŕé šĥûţ, šô ļéţ'š ŵàķé ţĥé Ļàvà Fôŕĝé. Ţĥéñ îţ çàñ šļôŵ ðôŵñ àţ ļàšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:8.bin
+msgid "The roof is gone, but the vines like it better this way. Trash bin first."
+msgstr "[Ţĥé ŕôôƒ îš ĝôñé, bûţ ţĥé vîñéš ļîķé îţ béţţéŕ ţĥîš ŵàý. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:8.clear
+msgid "Clear the hexes round the Smelter Frame. The roof came down by itself, so that's done."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šméļţéŕ Fŕàmé. Ţĥé ŕôôƒ çàmé ðôŵñ bý îţšéļƒ, šô ţĥàţ'š ðôñé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:8.wake
+msgid "The Smelter Frame is ready. A hall with no roof gets all the sun."
+msgstr "[Ţĥé Šméļţéŕ Fŕàmé îš ŕéàðý. À ĥàļļ ŵîţĥ ñô ŕôôƒ ĝéţš àļļ ţĥé šûñ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:9.bin
+msgid "I think this chimney holds up the sky. Trash bin first, just in case."
+msgstr "[Î ţĥîñķ ţĥîš çĥîmñéý ĥôļðš ûþ ţĥé šķý. Ţŕàšĥ bîñ ƒîŕšţ, ĵûšţ îñ çàšé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:9.clear
+msgid "Clear the hexes round the Foundry Tower. We only do the bottom, it's very tall."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Fôûñðŕý Ţôŵéŕ. Ŵé ôñļý ðô ţĥé bôţţôm, îţ'š véŕý ţàļļ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:9.wake
+msgid "The Foundry Tower is ready. After you, Lumi, I'm still looking up."
+msgstr "[Ţĥé Fôûñðŕý Ţôŵéŕ îš ŕéàðý. Àƒţéŕ ýôû, Ļûmî, Î'm šţîļļ ļôôķîñĝ ûþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:10.bin
+msgid "There are wagons parked on that hill. Let's build the trash bin to one side."
+msgstr "[Ţĥéŕé àŕé ŵàĝôñš þàŕķéð ôñ ţĥàţ ĥîļļ. Ļéţ'š bûîļð ţĥé ţŕàšĥ bîñ ţô ôñé šîðé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:10.clear
+msgid "Clear the hexes round the Signal Box. It needs a good view of that hill."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šîĝñàļ Bôx. Îţ ñééðš à ĝôôð vîéŵ ôƒ ţĥàţ ĥîļļ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:10.wake
+msgid "That was the last lever, so let's wake the Signal Box. Then we get off the track."
+msgstr "[Ţĥàţ ŵàš ţĥé ļàšţ ļévéŕ, šô ļéţ'š ŵàķé ţĥé Šîĝñàļ Bôx. Ţĥéñ ŵé ĝéţ ôƒƒ ţĥé ţŕàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:11.bin
+msgid "The funnels look up, and we look down. Trash bin first."
+msgstr "[Ţĥé ƒûññéļš ļôôķ ûþ, àñð ŵé ļôôķ ðôŵñ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:11.clear
+msgid "Clear the hexes round the Great Funnel. It should catch rain, not old cans."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĝŕéàţ Fûññéļ. Îţ šĥôûļð çàţçĥ ŕàîñ, ñôţ ôļð çàñš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:11.wake
+msgid "The Great Funnel is ready. Did you bring an umbrella? Me neither."
+msgstr "[Ţĥé Ĝŕéàţ Fûññéļ îš ŕéàðý. Ðîð ýôû bŕîñĝ àñ ûmbŕéļļà? Mé ñéîţĥéŕ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:12.bin
+msgid "Ovens shaped like bottles! I like this street. Trash bin first."
+msgstr "[Ôvéñš šĥàþéð ļîķé bôţţļéš! Î ļîķé ţĥîš šţŕééţ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:12.clear
+msgid "Clear the hexes round the Bottle Kilns. Watch out for cups without handles."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Bôţţļé Ķîļñš. Ŵàţçĥ ôûţ ƒôŕ çûþš ŵîţĥôûţ ĥàñðļéš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:12.wake
+msgid "The Bottle Kilns are ready, and the bricks are stacked. Let's warm them up."
+msgstr "[Ţĥé Bôţţļé Ķîļñš àŕé ŕéàðý, àñð ţĥé bŕîçķš àŕé šţàçķéð. Ļéţ'š ŵàŕm ţĥém ûþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:13.bin
+msgid "The barges are queueing, and nobody is at the front. Trash bin first."
+msgstr "[Ţĥé bàŕĝéš àŕé qûéûéîñĝ, àñð ñôbôðý îš àţ ţĥé ƒŕôñţ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:13.clear
+msgid "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Bûçķéţ Ŵĥééļ. Ţĥàţ'š à véŕý ļôñĝ àŕm ƒôŕ ôñé ŵĥééļ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:13.wake
+msgid "All its buckets are back, so let's wake the Bucket Wheel. It looks hungry."
+msgstr "[Àļļ îţš bûçķéţš àŕé bàçķ, šô ļéţ'š ŵàķé ţĥé Bûçķéţ Ŵĥééļ. Îţ ļôôķš ĥûñĝŕý. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:14.bin
+msgid "Two chimneys, and a gap where they held hands. Trash bin first."
+msgstr "[Ţŵô çĥîmñéýš, àñð à ĝàþ ŵĥéŕé ţĥéý ĥéļð ĥàñðš. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:14.clear
+msgid "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Fļûé Bŕîðĝé. Ôñé çĥîmñéý çàñ'ţ ŕéàçĥ ţĥé ôţĥéŕ ôñ îţš ôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:14.wake
+msgid "Let's wake the Flue Bridge. Those two chimneys have missed each other."
+msgstr "[Ļéţ'š ŵàķé ţĥé Fļûé Bŕîðĝé. Ţĥôšé ţŵô çĥîmñéýš ĥàvé mîššéð éàçĥ ôţĥéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:15.bin
+msgid "Steel ribbon everywhere, like after a birthday. Trash bin first."
+msgstr "[Šţééļ ŕîbbôñ évéŕýŵĥéŕé, ļîķé àƒţéŕ à bîŕţĥðàý. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:15.clear
+msgid "Clear the hexes round the Looping Tower. Don't pull the ribbon, please."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ļôôþîñĝ Ţôŵéŕ. Ðôñ'ţ þûļļ ţĥé ŕîbbôñ, þļéàšé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:15.wake
+msgid "The Looping Tower is ready. One last ribbon, and then it can rest."
+msgstr "[Ţĥé Ļôôþîñĝ Ţôŵéŕ îš ŕéàðý. Ôñé ļàšţ ŕîbbôñ, àñð ţĥéñ îţ çàñ ŕéšţ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:16.bin
+msgid "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first."
+msgstr "[Ļôôķ, ţĥéŕé'š à Ļûmî îñ ţĥé bļàçķ ĝļàšš. Ñôŵ ţĥéŕé àŕé ţŵô ôƒ ýôû! Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:16.clear
+msgid "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĝļàšš Fàçé. Îţ'š šĥàŕþ, šô ļéţ ţĥé šçôôþ ðô ţĥé ŵôŕķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:16.wake
+msgid "The pots have their water, so let's wake the Glass Face. Smile, it'll smile back."
+msgstr "[Ţĥé þôţš ĥàvé ţĥéîŕ ŵàţéŕ, šô ļéţ'š ŵàķé ţĥé Ĝļàšš Fàçé. Šmîļé, îţ'ļļ šmîļé bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:17.bin
+msgid "Eight beds for eight engines, and nobody tidied up. Trash bin first."
+msgstr "[Éîĝĥţ béðš ƒôŕ éîĝĥţ éñĝîñéš, àñð ñôbôðý ţîðîéð ûþ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:17.clear
+msgid "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŕôûñðĥôûšé. Àñ éñĝîñé ñééðš þļéñţý ôƒ ŕôôm ţô ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:17.wake
+msgid "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn."
+msgstr "[Ţĥé ŵĥééļš àŕé ôîļéð. Ļéţ'š ŵàķé ţĥé Ŕôûñðĥôûšé àñð ĝîvé évéŕýôñé à ţûŕñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:18.bin
+msgid "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first."
+msgstr "[Àñ ôŕçĥàŕð màðé ôƒ þîþéš. Î ðôñ'ţ ţĥîñķ ţĥàţ ƒŕûîţ îš ŕîþé. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:18.clear
+msgid "Clear the hexes round the Manifold Tree. It's the biggest tree here, and it's iron."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Màñîƒôļð Ţŕéé. Îţ'š ţĥé bîĝĝéšţ ţŕéé ĥéŕé, àñð îţ'š îŕôñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:18.wake
+msgid "The young trees are in. Let's wake the Manifold Tree, so somebody waters them."
+msgstr "[Ţĥé ýôûñĝ ţŕééš àŕé îñ. Ļéţ'š ŵàķé ţĥé Màñîƒôļð Ţŕéé, šô šômébôðý ŵàţéŕš ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:19.bin
+msgid "Good place for a party. First the trash bin, then the lanterns."
+msgstr "[Ĝôôð þļàçé ƒôŕ à þàŕţý. Fîŕšţ ţĥé ţŕàšĥ bîñ, ţĥéñ ţĥé ļàñţéŕñš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:19.clear
+msgid "Clear the hexes round the Great Lantern. My own lamp feels very small here."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĝŕéàţ Ļàñţéŕñ. Mý ôŵñ ļàmþ ƒééļš véŕý šmàļļ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/base_lines.json:19.wake
+msgid "Let's light the Great Lantern. The small ones are looking up at it already."
+msgstr "[Ļéţ'š ļîĝĥţ ţĥé Ĝŕéàţ Ļàñţéŕñ. Ţĥé šmàļļ ôñéš àŕé ļôôķîñĝ ûþ àţ îţ àļŕéàðý. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."
 msgstr "[Šţàŕţ àţ ţĥé ĝàţé, Ļûmî. Ôñé ļôàð àţ à ţîmé. ~~~~~~~~~~~~]"
@@ -34765,6 +35015,90 @@ msgstr "[Ţĥé ôƒƒîçé émþţîéð ôñé ŵîñðôŵ àţ à ţîmé. 
 msgid "One light left on. He was still counting, all this time."
 msgstr "[Ôñé ļîĝĥţ ļéƒţ ôñ. Ĥé ŵàš šţîļļ çôûñţîñĝ, àļļ ţĥîš ţîmé. ~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/ochre/base_lines.json:1.bin
+msgid "The digger lay down for a rest and stayed. We start with the trash bin."
+msgstr "[Ţĥé ðîĝĝéŕ ļàý ðôŵñ ƒôŕ à ŕéšţ àñð šţàýéð. Ŵé šţàŕţ ŵîţĥ ţĥé ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:1.clear
+msgid "Clear the hexes round the Bucket Wheel. It hasn't turned since the last shift."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Bûçķéţ Ŵĥééļ. Îţ ĥàšñ'ţ ţûŕñéð šîñçé ţĥé ļàšţ šĥîƒţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:1.wake
+msgid "The Bucket Wheel is ready. Wake it, and then we both take a step back."
+msgstr "[Ţĥé Bûçķéţ Ŵĥééļ îš ŕéàðý. Ŵàķé îţ, àñð ţĥéñ ŵé bôţĥ ţàķé à šţéþ bàçķ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:2.bin
+msgid "Somebody built a glass house for a spring. Let's build it a trash bin."
+msgstr "[Šômébôðý bûîļţ à ĝļàšš ĥôûšé ƒôŕ à šþŕîñĝ. Ļéţ'š bûîļð îţ à ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:2.clear
+msgid "Clear the hexes round the Spring Dome. Water doesn't like climbing over trash."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šþŕîñĝ Ðômé. Ŵàţéŕ ðôéšñ'ţ ļîķé çļîmbîñĝ ôvéŕ ţŕàšĥ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:2.wake
+msgid "The Spring Dome is ready. Ochre has been thirsty for a long time."
+msgstr "[Ţĥé Šþŕîñĝ Ðômé îš ŕéàðý. Ôçĥŕé ĥàš bééñ ţĥîŕšţý ƒôŕ à ļôñĝ ţîmé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:3.bin
+msgid "These steps were cut for diggers, not for us. Trash bin first, down here."
+msgstr "[Ţĥéšé šţéþš ŵéŕé çûţ ƒôŕ ðîĝĝéŕš, ñôţ ƒôŕ ûš. Ţŕàšĥ bîñ ƒîŕšţ, ðôŵñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:3.clear
+msgid "Clear the hexes round the Wind Pump. Hold on to the light pieces."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŵîñð Þûmþ. Ĥôļð ôñ ţô ţĥé ļîĝĥţ þîéçéš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:3.wake
+msgid "The Wind Pump is ready, and the wind never left. Let's introduce them."
+msgstr "[Ţĥé Ŵîñð Þûmþ îš ŕéàðý, àñð ţĥé ŵîñð ñévéŕ ļéƒţ. Ļéţ'š îñţŕôðûçé ţĥém. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:4.bin
+msgid "So many mirrors, and I can't see myself in one. Trash bin first!"
+msgstr "[Šô màñý mîŕŕôŕš, àñð Î çàñ'ţ šéé mýšéļƒ îñ ôñé. Ţŕàšĥ bîñ ƒîŕšţ! ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:4.clear
+msgid "Clear the hexes round the Sun Mirrors. They can't shine through all this."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šûñ Mîŕŕôŕš. Ţĥéý çàñ'ţ šĥîñé ţĥŕôûĝĥ àļļ ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:4.wake
+msgid "The Sun Mirrors are ready. Two suns at once, so don't look straight in."
+msgstr "[Ţĥé Šûñ Mîŕŕôŕš àŕé ŕéàðý. Ţŵô šûñš àţ ôñçé, šô ðôñ'ţ ļôôķ šţŕàîĝĥţ îñ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:5.bin
+msgid "A truck, a diner and no customers. We'll open with a trash bin."
+msgstr "[À ţŕûçķ, à ðîñéŕ àñð ñô çûšţôméŕš. Ŵé'ļļ ôþéñ ŵîţĥ à ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:5.clear
+msgid "Clear the hexes round Haul Truck OH-7. There are very small tracks by his bumper."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð Ĥàûļ Ţŕûçķ ÔĤ-7. Ţĥéŕé àŕé véŕý šmàļļ ţŕàçķš bý ĥîš bûmþéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:5.wake
+msgid "Let's wake Haul Truck OH-7. That was a very long lunch break."
+msgstr "[Ļéţ'š ŵàķé Ĥàûļ Ţŕûçķ ÔĤ-7. Ţĥàţ ŵàš à véŕý ļôñĝ ļûñçĥ bŕéàķ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:6.bin
+msgid "Even the sand is black here, and soon I will be too. Trash bin first."
+msgstr "[Évéñ ţĥé šàñð îš bļàçķ ĥéŕé, àñð šôôñ Î ŵîļļ bé ţôô. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:6.clear
+msgid "Clear the hexes round the Smelter Stack. Its top is lying down here with us."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šméļţéŕ Šţàçķ. Îţš ţôþ îš ļýîñĝ ðôŵñ ĥéŕé ŵîţĥ ûš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:6.wake
+msgid "The Smelter Stack is ready. It only ever wanted to make glass."
+msgstr "[Ţĥé Šméļţéŕ Šţàçķ îš ŕéàðý. Îţ ôñļý évéŕ ŵàñţéð ţô màķé ĝļàšš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:7.bin
+msgid "The ground is glass here, so put things down gently. Trash bin first."
+msgstr "[Ţĥé ĝŕôûñð îš ĝļàšš ĥéŕé, šô þûţ ţĥîñĝš ðôŵñ ĝéñţļý. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:7.clear
+msgid "Clear the hexes round the Survey Mast. It has bent down to look at something."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Šûŕvéý Màšţ. Îţ ĥàš béñţ ðôŵñ ţô ļôôķ àţ šôméţĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/base_lines.json:7.wake
+msgid "The Survey Mast is ready. Time to stand up straight again."
+msgstr "[Ţĥé Šûŕvéý Màšţ îš ŕéàðý. Ţîmé ţô šţàñð ûþ šţŕàîĝĥţ àĝàîñ. ~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
 msgstr "[Ţŵô šûñš ~]"
@@ -34924,6 +35258,70 @@ msgstr "[ÔĤ-7'š ļôĝ îš àbôûţ ŕàîñ ţôðàý, Ļûmî. Ĥé ĥà
 #: data/planets/ochre/chapters.json:chapters[last_dust].done
 msgid "Ochre is clean. The spring runs across the pit."
 msgstr "[Ôçĥŕé îš çļéàñ. Ţĥé šþŕîñĝ ŕûñš àçŕôšš ţĥé þîţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.call
+msgid "The wind never stops at Bench Cut, so the crew made kites. One is for you."
+msgstr "[Ţĥé ŵîñð ñévéŕ šţôþš àţ Béñçĥ Çûţ, šô ţĥé çŕéŵ màðé ķîţéš. Ôñé îš ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.prompt
+msgid "E   Fly your kite"
+msgstr "E   [Fļý ýôûŕ ķîţé ~~]"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.juno
+msgid "Yours has the longest tail. Don't tell the others."
+msgstr "[Ýôûŕš ĥàš ţĥé ļôñĝéšţ ţàîļ. Ðôñ'ţ ţéļļ ţĥé ôţĥéŕš. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.bench_cut.caption
+msgid "Bench Cut. One kite stayed up."
+msgstr "[Béñçĥ Çûţ. Ôñé ķîţé šţàýéð ûþ. ~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.call
+msgid "The crew at Mirror Field glued the broken mirrors to a ball. Now they want to dance."
+msgstr "[Ţĥé çŕéŵ àţ Mîŕŕôŕ Fîéļð ĝļûéð ţĥé bŕôķéñ mîŕŕôŕš ţô à bàļļ. Ñôŵ ţĥéý ŵàñţ ţô ðàñçé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.prompt
+msgid "E   Light up the ball"
+msgstr "E   [Ļîĝĥţ ûþ ţĥé bàļļ ~~~]"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.juno
+msgid "They say broken mirrors bring bad luck. Nobody told this ball."
+msgstr "[Ţĥéý šàý bŕôķéñ mîŕŕôŕš bŕîñĝ bàð ļûçķ. Ñôbôðý ţôļð ţĥîš bàļļ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.mirror_field.caption
+msgid "Mirror Field. Nobody stood still."
+msgstr "[Mîŕŕôŕ Fîéļð. Ñôbôðý šţôôð šţîļļ. ~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.call
+msgid "Film night at Truck Stop OH-7. Everybody is here, and you get to start the film."
+msgstr "[Fîļm ñîĝĥţ àţ Ţŕûçķ Šţôþ ÔĤ-7. Évéŕýbôðý îš ĥéŕé, àñð ýôû ĝéţ ţô šţàŕţ ţĥé ƒîļm. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.prompt
+msgid "E   Start the film"
+msgstr "E   [Šţàŕţ ţĥé ƒîļm ~~]"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.juno
+msgid "It's about a truck and a lizard. OH-7 has the best seat."
+msgstr "[Îţ'š àbôûţ à ţŕûçķ àñð à ļîžàŕð. ÔĤ-7 ĥàš ţĥé béšţ šéàţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.truck_stop.caption
+msgid "Truck Stop OH-7. They want to see it again."
+msgstr "[Ţŕûçķ Šţôþ ÔĤ-7. Ţĥéý ŵàñţ ţô šéé îţ àĝàîñ. ~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.call
+msgid "There's music at Slag Dunes. The crew plays on slag glass and needs a conductor."
+msgstr "[Ţĥéŕé'š mûšîç àţ Šļàĝ Ðûñéš. Ţĥé çŕéŵ þļàýš ôñ šļàĝ ĝļàšš àñð ñééðš à çôñðûçţôŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.prompt
+msgid "E   Conduct the band"
+msgstr "E   [Çôñðûçţ ţĥé bàñð ~~~]"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.juno
+msgid "They play with their heads. Nothing else on them reaches that high."
+msgstr "[Ţĥéý þļàý ŵîţĥ ţĥéîŕ ĥéàðš. Ñôţĥîñĝ éļšé ôñ ţĥém ŕéàçĥéš ţĥàţ ĥîĝĥ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/ochre/evenings.json:towns.slag_dunes.caption
+msgid "Slag Dunes. No glass was broken."
+msgstr "[Šļàĝ Ðûñéš. Ñô ĝļàšš ŵàš bŕôķéñ. ~~~~~~~~]"
 
 #: data/planets/ochre/fauna.json:species[jerboa].name
 msgid "Jerboa"
@@ -38385,6 +38783,42 @@ msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Ţĥéñ ŵé çàñ ƒļý ţ
 msgid "The domes are fogging up again, Lumi. And look at the heat bill. Anvil bought enough for a whole city."
 msgstr "[Ţĥé ðôméš àŕé ƒôĝĝîñĝ ûþ àĝàîñ, Ļûmî. Àñð ļôôķ àţ ţĥé ĥéàţ bîļļ. Àñvîļ bôûĝĥţ éñôûĝĥ ƒôŕ à ŵĥôļé çîţý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/planets/rime/route.json:goals[rime_g_ice].text
+msgid "Lean on a block of clear ice"
+msgstr "[Ļéàñ ôñ à bļôçķ ôƒ çļéàŕ îçé ~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_ice].short
+msgid "Lean on the ice"
+msgstr "[Ļéàñ ôñ ţĥé îçé ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_ice].why
+msgid "One stands by the trail at every base. Somebody's morning is still inside."
+msgstr "[Ôñé šţàñðš bý ţĥé ţŕàîļ àţ évéŕý bàšé. Šômébôðý'š môŕñîñĝ îš šţîļļ îñšîðé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct15].text
+msgid "Clean 15% of Rime"
+msgstr "[Çļéàñ 15% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct15].short
+msgid "Rime to 15%"
+msgstr "[Ŕîmé ţô 15% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct15].why
+msgid "The snow has gone soft round the camps. You can hear it drip from the roofs."
+msgstr "[Ţĥé šñôŵ ĥàš ĝôñé šôƒţ ŕôûñð ţĥé çàmþš. Ýôû çàñ ĥéàŕ îţ ðŕîþ ƒŕôm ţĥé ŕôôƒš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].text
+msgid "Straighten the Snowbot's scarf"
+msgstr "[Šţŕàîĝĥţéñ ţĥé Šñôŵbôţ'š šçàŕƒ ~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].short
+msgid "The Snowbot's scarf"
+msgstr "[Ţĥé Šñôŵbôţ'š šçàŕƒ ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_scarf].why
+msgid "Near Lantern Lake: a snowman with a robot inside. Or the other way round."
+msgstr "[Ñéàŕ Ļàñţéŕñ Ļàķé: à šñôŵmàñ ŵîţĥ à ŕôbôţ îñšîðé. Ôŕ ţĥé ôţĥéŕ ŵàý ŕôûñð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/route.json:goals[rime_plow_3].text
 msgid "Run eight Frost Plows"
 msgstr "[Ŕûñ éîĝĥţ Fŕôšţ Þļôŵš ~~~~]"
@@ -38392,6 +38826,58 @@ msgstr "[Ŕûñ éîĝĥţ Fŕôšţ Þļôŵš ~~~~]"
 #: data/planets/rime/route.json:goals[rime_plow_3].short
 msgid "Eight Frost Plows"
 msgstr "[Éîĝĥţ Fŕôšţ Þļôŵš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_plow_3].why
+msgid "Eight roads open at once. Nobody has to wait behind the one in front."
+msgstr "[Éîĝĥţ ŕôàðš ôþéñ àţ ôñçé. Ñôbôðý ĥàš ţô ŵàîţ béĥîñð ţĥé ôñé îñ ƒŕôñţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].text
+msgid "Fetch six things the crew found"
+msgstr "[Féţçĥ šîx ţĥîñĝš ţĥé çŕéŵ ƒôûñð ~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].short
+msgid "Six crew finds"
+msgstr "[Šîx çŕéŵ ƒîñðš ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_crew].why
+msgid "A small orange flag stands by each one. They are very proud of the spoon."
+msgstr "[À šmàļļ ôŕàñĝé ƒļàĝ šţàñðš bý éàçĥ ôñé. Ţĥéý àŕé véŕý þŕôûð ôƒ ţĥé šþôôñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct20].text
+msgid "Clean 20% of Rime"
+msgstr "[Çļéàñ 20% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct20].short
+msgid "Rime to 20%"
+msgstr "[Ŕîmé ţô 20% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct20].why
+msgid "A fifth of the moon. The old heat pipes tick again when the sun comes up."
+msgstr "[À ƒîƒţĥ ôƒ ţĥé môôñ. Ţĥé ôļð ĥéàţ þîþéš ţîçķ àĝàîñ ŵĥéñ ţĥé šûñ çôméš ûþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].text
+msgid "Photograph three kinds of animals"
+msgstr "[Þĥôţôĝŕàþĥ ţĥŕéé ķîñðš ôƒ àñîmàļš ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].short
+msgid "Three animal photos"
+msgstr "[Ţĥŕéé àñîmàļ þĥôţôš ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_photo].why
+msgid "Hares, foxes and penguins come to green ground. Photo Mode is with Juno."
+msgstr "[Ĥàŕéš, ƒôxéš àñð þéñĝûîñš çômé ţô ĝŕééñ ĝŕôûñð. Þĥôţô Môðé îš ŵîţĥ Ĵûñô. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_base].text
+msgid "Wake one more base"
+msgstr "[Ŵàķé ôñé môŕé bàšé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_base].short
+msgid "One more base"
+msgstr "[Ôñé môŕé bàšé ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_base].why
+msgid "Five are left on the rocket's list. The Mess Hall is the one with the soup."
+msgstr "[Fîvé àŕé ļéƒţ ôñ ţĥé ŕôçķéţ'š ļîšţ. Ţĥé Méšš Ĥàļļ îš ţĥé ôñé ŵîţĥ ţĥé šôûþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:goals[rime_pct30].text
 msgid "Clean 30% of Rime"
@@ -38401,6 +38887,70 @@ msgstr "[Çļéàñ 30% oƒ Ŕîmé ~~~]"
 msgid "Rime to 30%"
 msgstr "[Ŕîmé ţô 30% ~]"
 
+#: data/planets/rime/route.json:goals[rime_pct30].why
+msgid "The first green shows through the white. The foxes have noticed."
+msgstr "[Ţĥé ƒîŕšţ ĝŕééñ šĥôŵš ţĥŕôûĝĥ ţĥé ŵĥîţé. Ţĥé ƒôxéš ĥàvé ñôţîçéð. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].text
+msgid "Play a song on the base radio"
+msgstr "[Þļàý à šôñĝ ôñ ţĥé bàšé ŕàðîô ~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].short
+msgid "Play a song"
+msgstr "[Þļàý à šôñĝ ~]"
+
+#: data/planets/rime/route.json:goals[rime_g_radio].why
+msgid "It has been quiet here for so long. Music carries a long way over the ice."
+msgstr "[Îţ ĥàš bééñ qûîéţ ĥéŕé ƒôŕ šô ļôñĝ. Mûšîç çàŕŕîéš à ļôñĝ ŵàý ôvéŕ ţĥé îçé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].text
+msgid "Let 3,000 hexes grow lush"
+msgstr "[Ļéţ 3,000 ĥéxéš ĝŕôŵ ļûšĥ ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].short
+msgid "3,000 lush hexes"
+msgstr "[3,000 ļûšĥ ĥéxéš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lush].why
+msgid "Nobody has to plant them. Clean ground turns green by itself, even here."
+msgstr "[Ñôbôðý ĥàš ţô þļàñţ ţĥém. Çļéàñ ĝŕôûñð ţûŕñš ĝŕééñ bý îţšéļƒ, évéñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct40].text
+msgid "Clean 40% of Rime"
+msgstr "[Çļéàñ 40% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct40].short
+msgid "Rime to 40%"
+msgstr "[Ŕîmé ţô 40% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct40].why
+msgid "From the rocket you can see it now: a green belt that was not there."
+msgstr "[Fŕôm ţĥé ŕôçķéţ ýôû çàñ šéé îţ ñôŵ: à ĝŕééñ béļţ ţĥàţ ŵàš ñôţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_left].text
+msgid "Find six things people left behind"
+msgstr "[Fîñð šîx ţĥîñĝš þéôþļé ļéƒţ béĥîñð ~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_left].short
+msgid "Things left behind"
+msgstr "[Ţĥîñĝš ļéƒţ béĥîñð ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_left].why
+msgid "The later bases hide one each under the trash: a bell, a toast rack, a saw."
+msgstr "[Ţĥé ļàţéŕ bàšéš ĥîðé ôñé éàçĥ ûñðéŕ ţĥé ţŕàšĥ: à béļļ, à ţôàšţ ŕàçķ, à šàŵ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].text
+msgid "Upgrade the Frost Plow to Mk II"
+msgstr "[Ûþĝŕàðé ţĥé Fŕôšţ Þļôŵ ţô Mķ ÎÎ ~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].short
+msgid "Frost Plow to Mk II"
+msgstr "[Fŕôšţ Þļôŵ ţô Mķ ÎÎ ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plow_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Frost Plow."
+msgstr "[Bôţ Bàý, Môðéļš. Ôñé ûþĝŕàðé ĥéļþš évéŕý Fŕôšţ Þļôŵ. ~~~~~~~~~~~~~~~]"
+
 #: data/planets/rime/route.json:goals[rime_pct50].text
 msgid "Clean 50% of Rime"
 msgstr "[Çļéàñ 50% oƒ Ŕîmé ~~~]"
@@ -38408,6 +38958,134 @@ msgstr "[Çļéàñ 50% oƒ Ŕîmé ~~~]"
 #: data/planets/rime/route.json:goals[rime_pct50].short
 msgid "Rime to 50%"
 msgstr "[Ŕîmé ţô 50% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct50].why
+msgid "Half of Rime. The crews have stopped asking when it gets warmer."
+msgstr "[Ĥàļƒ ôƒ Ŕîmé. Ţĥé çŕéŵš ĥàvé šţôþþéð àšķîñĝ ŵĥéñ îţ ĝéţš ŵàŕméŕ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].text
+msgid "Put five things in a garden"
+msgstr "[Þûţ ƒîvé ţĥîñĝš îñ à ĝàŕðéñ ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].short
+msgid "Five garden things"
+msgstr "[Fîvé ĝàŕðéñ ţĥîñĝš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_garden].why
+msgid "Garden Mode is with Juno. A bench, a lamp, a planter: the frost won't mind."
+msgstr "[Ĝàŕðéñ Môðé îš ŵîţĥ Ĵûñô. À béñçĥ, à ļàmþ, à þļàñţéŕ: ţĥé ƒŕôšţ ŵôñ'ţ mîñð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plants].text
+msgid "Study Cold-Hardy Plants"
+msgstr "[Šţûðý Çôļð-Ĥàŕðý Þļàñţš ~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_plants].why
+msgid "At the workbench, after Dune Fences. Ferns and mosses that like it cold."
+msgstr "[Àţ ţĥé ŵôŕķbéñçĥ, àƒţéŕ Ðûñé Féñçéš. Féŕñš àñð môššéš ţĥàţ ļîķé îţ çôļð. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct60].text
+msgid "Clean 60% of Rime"
+msgstr "[Çļéàñ 60% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct60].short
+msgid "Rime to 60%"
+msgstr "[Ŕîmé ţô 60% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct60].why
+msgid "The pipes are warm to the touch again. The heat stays here this time."
+msgstr "[Ţĥé þîþéš àŕé ŵàŕm ţô ţĥé ţôûçĥ àĝàîñ. Ţĥé ĥéàţ šţàýš ĥéŕé ţĥîš ţîmé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].text
+msgid "Meet five kinds of animals"
+msgstr "[Mééţ ƒîvé ķîñðš ôƒ àñîmàļš ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].short
+msgid "Five kinds of animals"
+msgstr "[Fîvé ķîñðš ôƒ àñîmàļš ~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_animals].why
+msgid "They come where the ground is green. Reindeer come last. They like to be sure."
+msgstr "[Ţĥéý çômé ŵĥéŕé ţĥé ĝŕôûñð îš ĝŕééñ. Ŕéîñðééŕ çômé ļàšţ. Ţĥéý ļîķé ţô bé šûŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].text
+msgid "See the low northern lights"
+msgstr "[Šéé ţĥé ļôŵ ñôŕţĥéŕñ ļîĝĥţš ~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].short
+msgid "Northern lights"
+msgstr "[Ñôŕţĥéŕñ ļîĝĥţš ~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_lights].why
+msgid "They come on clear, dark nights. Even the robots stop and look up."
+msgstr "[Ţĥéý çômé ôñ çļéàŕ, ðàŕķ ñîĝĥţš. Évéñ ţĥé ŕôbôţš šţôþ àñð ļôôķ ûþ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct70].text
+msgid "Clean 70% of Rime"
+msgstr "[Çļéàñ 70% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct70].short
+msgid "Rime to 70%"
+msgstr "[Ŕîmé ţô 70% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct70].why
+msgid "What is left lies between the bases. Follow the marker."
+msgstr "[Ŵĥàţ îš ļéƒţ ļîéš béţŵééñ ţĥé bàšéš. Fôļļôŵ ţĥé màŕķéŕ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].text
+msgid "Wake every base on Rime"
+msgstr "[Ŵàķé évéŕý bàšé ôñ Ŕîmé ~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].short
+msgid "Every base awake"
+msgstr "[Évéŕý bàšé àŵàķé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_bases].why
+msgid "Sixteen in all. The last ones are small, far out and glad of a visit."
+msgstr "[Šîxţééñ îñ àļļ. Ţĥé ļàšţ ôñéš àŕé šmàļļ, ƒàŕ ôûţ àñð ĝļàð ôƒ à vîšîţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct80].text
+msgid "Clean 80% of Rime"
+msgstr "[Çļéàñ 80% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct80].short
+msgid "Rime to 80%"
+msgstr "[Ŕîmé ţô 80% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct80].why
+msgid "Four fifths of the moon. At night the ice creaks. It is only stretching."
+msgstr "[Fôûŕ ƒîƒţĥš ôƒ ţĥé môôñ. Àţ ñîĝĥţ ţĥé îçé çŕéàķš. Îţ îš ôñļý šţŕéţçĥîñĝ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct90].text
+msgid "Clean 90% of Rime"
+msgstr "[Çļéàñ 90% oƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct90].short
+msgid "Rime to 90%"
+msgstr "[Ŕîmé ţô 90% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct90].why
+msgid "Past 80%, Rime needs the Heat Core. It is found on Anvil."
+msgstr "[Þàšţ 80%, Ŕîmé ñééðš ţĥé Ĥéàţ Çôŕé. Îţ îš ƒôûñð ôñ Àñvîļ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_pumps].text
+msgid "Study Heat Pumps"
+msgstr "[Šţûðý Ĥéàţ Þûmþš ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_g_pumps].why
+msgid "Rime's heat was sold once. This is how to bring it back, a little at a time."
+msgstr "[Ŕîmé'š ĥéàţ ŵàš šôļð ôñçé. Ţĥîš îš ĥôŵ ţô bŕîñĝ îţ bàçķ, à ļîţţļé àţ à ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct100].text
+msgid "Clean all of Rime"
+msgstr "[Çļéàñ àļļ ôƒ Ŕîmé ~~~]"
+
+#: data/planets/rime/route.json:goals[rime_pct100].short
+msgid "Rime to 100%"
+msgstr "[Ŕîmé ţô 100% ~]"
+
+#: data/planets/rime/route.json:goals[rime_pct100].why
+msgid "The last of the ice. The whole crew wants to be there when it goes."
+msgstr "[Ţĥé ļàšţ ôƒ ţĥé îçé. Ţĥé ŵĥôļé çŕéŵ ŵàñţš ţô bé ţĥéŕé ŵĥéñ îţ ĝôéš. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/treasures.json:treasures[bite_bell].owner
 msgid "The fisher, Lantern Lake"
@@ -38648,6 +39326,138 @@ msgstr "[Ôñé évéñîñĝ îţ šñôŵéð ôñ ţĥé ĥôţ šþŕîñĝ�
 #: data/planets/rime/visions.json:visions[rime_snow].wren
 msgid "They thought it was a gift. It was the heat, leaving."
 msgstr "[Ţĥéý ţĥôûĝĥţ îţ ŵàš à ĝîƒţ. Îţ ŵàš ţĥé ĥéàţ, ļéàvîñĝ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:1.bin
+msgid "Little stakes in the mud, all in a row. Trash bin first, then we look closer."
+msgstr "[Ļîţţļé šţàķéš îñ ţĥé mûð, àļļ îñ à ŕôŵ. Ţŕàšĥ bîñ ƒîŕšţ, ţĥéñ ŵé ļôôķ çļôšéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:1.clear
+msgid "Clear the hexes round the Quay Pump. The mangroves are waiting for their water."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Qûàý Þûmþ. Ţĥé màñĝŕôvéš àŕé ŵàîţîñĝ ƒôŕ ţĥéîŕ ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:1.wake
+msgid "The Quay Pump is ready. One good push, and the trees get a drink."
+msgstr "[Ţĥé Qûàý Þûmþ îš ŕéàðý. Ôñé ĝôôð þûšĥ, àñð ţĥé ţŕééš ĝéţ à ðŕîñķ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:2.bin
+msgid "Corran took everything but the rig. Let's add a trash bin."
+msgstr "[Çôŕŕàñ ţôôķ évéŕýţĥîñĝ bûţ ţĥé ŕîĝ. Ļéţ'š àðð à ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:2.clear
+msgid "Clear the hexes round the Bucket Crane. The gulls have been using it as a chair."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Bûçķéţ Çŕàñé. Ţĥé ĝûļļš ĥàvé bééñ ûšîñĝ îţ àš à çĥàîŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:2.wake
+msgid "Let's wake the Bucket Crane. It has a lot to make up for."
+msgstr "[Ļéţ'š ŵàķé ţĥé Bûçķéţ Çŕàñé. Îţ ĥàš à ļôţ ţô màķé ûþ ƒôŕ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:3.bin
+msgid "It's only half sunk, and I like the other half. Trash bin first."
+msgstr "[Îţ'š ôñļý ĥàļƒ šûñķ, àñð Î ļîķé ţĥé ôţĥéŕ ĥàļƒ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:3.clear
+msgid "Clear the hexes round the Barge Stack. This ship has carried enough."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Bàŕĝé Šţàçķ. Ţĥîš šĥîþ ĥàš çàŕŕîéð éñôûĝĥ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:3.wake
+msgid "Let's wake the Barge Stack. And no more leaking after this, barge."
+msgstr "[Ļéţ'š ŵàķé ţĥé Bàŕĝé Šţàçķ. Àñð ñô môŕé ļéàķîñĝ àƒţéŕ ţĥîš, bàŕĝé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:4.bin
+msgid "The coral is as white as snow, and it shouldn't be. Trash bin first."
+msgstr "[Ţĥé çôŕàļ îš àš ŵĥîţé àš šñôŵ, àñð îţ šĥôûļðñ'ţ bé. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:4.clear
+msgid "Clear the hexes round the Reef Beacon. What we pick up can't fall into the sea."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ŕééƒ Béàçôñ. Ŵĥàţ ŵé þîçķ ûþ çàñ'ţ ƒàļļ îñţô ţĥé šéà. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:4.wake
+msgid "Let's light the Reef Beacon. I hope the fish are still looking this way."
+msgstr "[Ļéţ'š ļîĝĥţ ţĥé Ŕééƒ Béàçôñ. Î ĥôþé ţĥé ƒîšĥ àŕé šţîļļ ļôôķîñĝ ţĥîš ŵàý. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:5.bin
+msgid "Buoys in rows, and not one boat. Then we'll moor a trash bin here."
+msgstr "[Bûôýš îñ ŕôŵš, àñð ñôţ ôñé bôàţ. Ţĥéñ ŵé'ļļ môôŕ à ţŕàšĥ bîñ ĥéŕé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:5.clear
+msgid "Clear the hexes round the Bell Buoy. Nobody can ring with their mouth full."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Béļļ Bûôý. Ñôbôðý çàñ ŕîñĝ ŵîţĥ ţĥéîŕ môûţĥ ƒûļļ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:5.wake
+msgid "The Bell Buoy is ready. It's had three hundred years to think of a good note."
+msgstr "[Ţĥé Béļļ Bûôý îš ŕéàðý. Îţ'š ĥàð ţĥŕéé ĥûñðŕéð ýéàŕš ţô ţĥîñķ ôƒ à ĝôôð ñôţé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:6.bin
+msgid "There's a view up here, behind all that trash. Let's start with the bin."
+msgstr "[Ţĥéŕé'š à vîéŵ ûþ ĥéŕé, béĥîñð àļļ ţĥàţ ţŕàšĥ. Ļéţ'š šţàŕţ ŵîţĥ ţĥé bîñ. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:6.clear
+msgid "Clear the hexes round the Hill Pump. Pim would want to see the water from here."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ĥîļļ Þûmþ. Þîm ŵôûļð ŵàñţ ţô šéé ţĥé ŵàţéŕ ƒŕôm ĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:6.wake
+msgid "The Hill Pump is ready. After that, I'd like to just look at the sea for a bit."
+msgstr "[Ţĥé Ĥîļļ Þûmþ îš ŕéàðý. Àƒţéŕ ţĥàţ, Î'ð ļîķé ţô ĵûšţ ļôôķ àţ ţĥé šéà ƒôŕ à bîţ. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:7.bin
+msgid "Look, lines to queue in! We're first, so let's build the trash bin."
+msgstr "[Ļôôķ, ļîñéš ţô qûéûé îñ! Ŵé'ŕé ƒîŕšţ, šô ļéţ'š bûîļð ţĥé ţŕàšĥ bîñ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:7.clear
+msgid "Clear the hexes round the Ferry Crane. People stood here with all their bags."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Féŕŕý Çŕàñé. Þéôþļé šţôôð ĥéŕé ŵîţĥ àļļ ţĥéîŕ bàĝš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:7.wake
+msgid "You carried the crates, I counted them. Now let's wake the Ferry Crane."
+msgstr "[Ýôû çàŕŕîéð ţĥé çŕàţéš, Î çôûñţéð ţĥém. Ñôŵ ļéţ'š ŵàķé ţĥé Féŕŕý Çŕàñé. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:8.bin
+msgid "It's very bare down there. Trash bin first, and then we do some gardening."
+msgstr "[Îţ'š véŕý bàŕé ðôŵñ ţĥéŕé. Ţŕàšĥ bîñ ƒîŕšţ, àñð ţĥéñ ŵé ðô šômé ĝàŕðéñîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:8.clear
+msgid "Clear the hexes round the Kelp Mast. Kelp likes light, and trash only makes shade."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ķéļþ Màšţ. Ķéļþ ļîķéš ļîĝĥţ, àñð ţŕàšĥ ôñļý màķéš šĥàðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:8.wake
+msgid "The Kelp Mast is ready. Soon the fish can play hide and seek again."
+msgstr "[Ţĥé Ķéļþ Màšţ îš ŕéàðý. Šôôñ ţĥé ƒîšĥ çàñ þļàý ĥîðé àñð šééķ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:9.bin
+msgid "The terns are watching us. Let's show them how a trash bin works."
+msgstr "[Ţĥé ţéŕñš àŕé ŵàţçĥîñĝ ûš. Ļéţ'š šĥôŵ ţĥém ĥôŵ à ţŕàšĥ bîñ ŵôŕķš. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:9.clear
+msgid "Clear the hexes round the Tern Light. Terns peck whoever is tallest. That's me."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Ţéŕñ Ļîĝĥţ. Ţéŕñš þéçķ ŵĥôévéŕ îš ţàļļéšţ. Ţĥàţ'š mé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:9.wake
+msgid "Let's light the Tern Light. Quietly, the chicks have walked a long way."
+msgstr "[Ļéţ'š ļîĝĥţ ţĥé Ţéŕñ Ļîĝĥţ. Qûîéţļý, ţĥé çĥîçķš ĥàvé ŵàļķéð à ļôñĝ ŵàý. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:10.bin
+msgid "This pier ends under water. We'll build the trash bin at the dry end."
+msgstr "[Ţĥîš þîéŕ éñðš ûñðéŕ ŵàţéŕ. Ŵé'ļļ bûîļð ţĥé ţŕàšĥ bîñ àţ ţĥé ðŕý éñð. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:10.clear
+msgid "Clear the hexes round the Pier Stack. So many cans, and we forgot the opener."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Þîéŕ Šţàçķ. Šô màñý çàñš, àñð ŵé ƒôŕĝôţ ţĥé ôþéñéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:10.wake
+msgid "Let's wake the Pier Stack. I still can't get that rhyme out of my head."
+msgstr "[Ļéţ'š ŵàķé ţĥé Þîéŕ Šţàçķ. Î šţîļļ çàñ'ţ ĝéţ ţĥàţ ŕĥýmé ôûţ ôƒ mý ĥéàð. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:11.bin
+msgid "My map stops here, so I drew us on it. Trash bin first."
+msgstr "[Mý màþ šţôþš ĥéŕé, šô Î ðŕéŵ ûš ôñ îţ. Ţŕàšĥ bîñ ƒîŕšţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:11.clear
+msgid "Clear the hexes round the Far Crane. It hasn't had visitors in a very long time."
+msgstr "[Çļéàŕ ţĥé ĥéxéš ŕôûñð ţĥé Fàŕ Çŕàñé. Îţ ĥàšñ'ţ ĥàð vîšîţôŕš îñ à véŕý ļôñĝ ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/base_lines.json:11.wake
+msgid "The Far Crane is ready. Past here it's only sea, and now the sea has a light."
+msgstr "[Ţĥé Fàŕ Çŕàñé îš ŕéàðý. Þàšţ ĥéŕé îţ'š ôñļý šéà, àñð ñôŵ ţĥé šéà ĥàš à ļîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].line
 msgid "The call came from this harbour. Start by the pad."

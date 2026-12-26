@@ -10,7 +10,7 @@ each can be played again as often as one likes.
 | Can Alley | Verdance, second base | 8 points: a strong arm, throws go 1.44 times as far | 20 points: the propeller cap |
 | Beetle Bop | Ochre, base 4 | 10 points: gliding (press the hop key again in the air and hold it) | 25 points: beetle feelers |
 | Gull Drop | Tidewell, base 3 | 10 points: a lucky hand, throws near a bin curve in | 32 points: a gull for his head |
-| Snowball Fight | Rime, base 9 | 8 points: snowballs anywhere on Rime, with an empty chest | 25 points: earmuffs |
+| Snowball Fight | Rime, base 11 | 8 points: snowballs anywhere on Rime, with an empty chest | 26 points: earmuffs |
 
 - **What there is:** `data/yard_games.json`; its `_doc` line explains each field.
 - **Code:** `planet/games/`. `yard_games.gd` puts up the boards, starts and ends a game and keeps the scores.
@@ -27,14 +27,16 @@ Hold the drop button with trash in the chest and no bale in hand, look, let go. 
 count while it flies. In a trash bin it leaves the chest and is paid once, at the loose price; anywhere else it
 flies back. So it is never lost, never counted twice, and never lies on ground that counts as clean.
 
-Two hidden achievements, in the game only because Steam's list is full: a throw of 40 m, and one of 20 m into a
+Two hidden achievements, in the game only because Steam's list is full: a throw of 35 m, and one of 20 m into a
 bin. Until then the Codex shows them as "Secret achievement".
 
 ## Adding one
 
-1. Find free ground: `--games-lane=SITE` (with `--lane-long --lane-wide --lane-far`) prints places.
+1. Find free ground: `--games-lane=SITE` (with `--lane-long --lane-wide --lane-far`) prints places;
+   `--lane-map=FILE.png` (drawn) shows the base from above. Look at it: some heaps and drifts have no body.
 2. Add it to `data/yard_games.json`, write `planet/games/<script>.gd` on top of `yard_game.gd` (`begin`, `tick`, `end`).
 3. Name its stats in `tools/goal_audit.gd` SOURCES. Put its words in `tools/words/new/`, then run `tools/extract_strings.py`.
 4. Give `tools/games_play.gd` a `_play_<id>` and play it: `--game=ID` (`--game-miss=0.5` aims worse,
    `--game-runs=N` plays again, `--game-free` tries throwing anywhere, `--game-save` and `--game-look` a quit and a load,
-   `--game-film=DIR` keeps pictures).
+   `--game-level=2` wakes the base first, `--game-away` leaves and comes back, `--game-perks` and `--game-glide` try the
+   unlocks, `--game-film=DIR` keeps pictures).
