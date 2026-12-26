@@ -3017,6 +3017,138 @@ msgstr "ほら。これが湖の音だよ。"
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "温めておいてと頼まれていたんだ。元気すぎるくらいだよ。"
 
+#: planet/planets/rime/fun/favour_words.gd:8
+msgid "The bath duck has company. Bring both ducklings to the tub, one at a time."
+msgstr "お風呂のアヒルに仲間ができたよ。ひなを2羽、1羽ずつおけに入れてね。"
+
+#: planet/planets/rime/fun/favour_words.gd:9
+msgid "The ferry needs all three lamps lit. Each switch flips its neighbours too."
+msgstr "渡し船に目印を。ランプを3つともつけて。スイッチを押すと隣の灯りも切り替わるよ。"
+
+#: planet/planets/rime/fun/favour_words.gd:10
+msgid "Two bean pots per stand, please. Pass them from 1 to 2 to 3 and back to 1."
+msgstr "豆の鉢は台ごとに2つずつ。1から2、2から3、3から1へ回してね。"
+
+#: planet/planets/rime/fun/favour_words.gd:11
+msgid "Roof leak. Move the stack to stand 3. Only smaller crates go on bigger ones."
+msgstr "雨もりだ。木箱を台3に積み直して。大きい箱の上には小さい箱だけね。"
+
+#: planet/planets/rime/fun/favour_words.gd:12
+msgid "Pack the night shift's order. Bread, carrots, soup, bread. Yes, twice."
+msgstr "夜勤の注文を包んで。パン、ニンジン、スープ、パン。そう、パンは2回だよ。"
+
+#: planet/planets/rime/fun/favour_words.gd:13
+msgid "Three winds at one hut? Turn the arrows to point the way the flag flies."
+msgstr "小屋は1つなのに風向きが3つ？ 矢印を旗がなびく向きにそろえてね。"
+
+#: planet/planets/rime/fun/favour_words.gd:19
+msgid "Three ducks in a tub. We'll have to book another bath."
+msgstr "おけにアヒルが3羽。もう1つお風呂を予約しなきゃ。"
+
+#: planet/planets/rime/fun/favour_words.gd:20
+msgid "I can see the ferry landing from the far bank again."
+msgstr "向こう岸からも渡し船の乗り場が見えるようになったよ。"
+
+#: planet/planets/rime/fun/favour_words.gd:21
+msgid "Six little bean plants. The keeper would have counted them twice."
+msgstr "豆の苗が6本。あの世話係なら2回数えただろうね。"
+
+#: planet/planets/rime/fun/favour_words.gd:22
+msgid "Dry flour all winter. You can smell the bread already."
+msgstr "これで冬の間も小麦粉がぬれない。もうパンのにおいがするよ。"
+
+#: planet/planets/rime/fun/favour_words.gd:23
+msgid "The second loaf is for the driver. He always shares his first."
+msgstr "2つ目のパンは運転手の分。いつも最初のをみんなに分けるんだ。"
+
+#: planet/planets/rime/fun/favour_words.gd:24
+msgid "All three agree. Now we know which side to hang the washing on."
+msgstr "3つとも同じ向きだ。これで洗濯物をどっちに干せばいいかわかったよ。"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "put the duckling in the tub"
+msgstr "ひなをおけに入れる"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "carry the duckling to the tub"
+msgstr "ひなをおけまで運ぶ"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "pick up a duckling"
+msgstr "ひなを抱き上げる"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "look for a duckling"
+msgstr "ひなを探す"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the lit lamp and its neighbours"
+msgstr "点灯中のランプと隣の灯りを切り替える"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the dark lamp and its neighbours"
+msgstr "消えているランプと隣の灯りを切り替える"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "pass a bean pot to stand %d"
+msgstr "豆の鉢を台%dに渡す"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "no pots here"
+msgstr "ここに鉢はない"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "lift the top crate"
+msgstr "一番上の木箱を持ち上げる"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "empty stand"
+msgstr "空の台"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "set down the crate"
+msgstr "木箱を置く"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "that crate is too small"
+msgstr "その木箱は小さすぎる"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack bread"
+msgstr "パンを包む"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack soup"
+msgstr "スープを詰める"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack carrots"
+msgstr "ニンジンを包む"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "turn the vane"
+msgstr "風見を回す"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "vane lined up"
+msgstr "風見の向きは合っている"
+
+#: planet/planets/rime/fun/favours.gd:88
+msgid "A note from the crew. Look for the red pennant."
+msgstr "仲間からのメモだ。赤い三角旗を探してね。"
+
+#: planet/planets/rime/fun/favours.gd:102
+msgid "The crew at %s left a note on a red pennant."
+msgstr "%sの仲間が赤い三角旗にメモを残したよ。"
+
+#: planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr "お礼のメモを読む"
+
+#: planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr "仲間のメモを読む"
+
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "もう一度、氷にもたれる"

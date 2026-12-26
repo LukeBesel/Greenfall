@@ -1,6 +1,7 @@
 {
   "scripts": [
-    "env.gd", "fun/bot_errand.gd", "fun/bot_ground.gd", "fun/fun.gd", "fun/geysers.gd", "fun/ice_block.gd", "fun/ice_blocks.gd", "fun/ice_moment.gd",
+    "env.gd", "fun/bot_errand.gd", "fun/bot_ground.gd", "fun/favour_props.gd", "fun/favour_rules.gd", "fun/favour_words.gd", "fun/favours.gd",
+    "fun/fun.gd", "fun/geysers.gd", "fun/ice_block.gd", "fun/ice_blocks.gd", "fun/ice_moment.gd",
     "fun/ice_moments_table.gd", "fun/ice_moments_yard.gd", "fun/ice_song.gd", "fun/iced_bot.gd", "fun/lights.gd", "fun/piece.gd", "fun/scrap_bits.gd", "fun/sky_finds.gd",
     "fun/sky_ice.gd", "fun/snow_bots.gd", "fun/snow_look.gd", "jobs/rime_jobs.gd", "rime_bases.gd", "rime_land.gd", "rime_outskirts.gd", "rime_settled.gd", "rime_site.gd",
     "rime_trails.gd", "tales/hall.gd", "tales/hall_board.gd", "tales/hall_props.gd", "tales/ice.gd", "tales/lake.gd", "tales/lake_lines.gd", "tales/lake_props.gd",

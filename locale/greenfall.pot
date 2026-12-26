@@ -2955,6 +2955,138 @@ msgstr ""
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr ""
 
+#: planet/planets/rime/fun/favour_words.gd:8
+msgid "The bath duck has company. Bring both ducklings to the tub, one at a time."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:9
+msgid "The ferry needs all three lamps lit. Each switch flips its neighbours too."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:10
+msgid "Two bean pots per stand, please. Pass them from 1 to 2 to 3 and back to 1."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:11
+msgid "Roof leak. Move the stack to stand 3. Only smaller crates go on bigger ones."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:12
+msgid "Pack the night shift's order. Bread, carrots, soup, bread. Yes, twice."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:13
+msgid "Three winds at one hut? Turn the arrows to point the way the flag flies."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:19
+msgid "Three ducks in a tub. We'll have to book another bath."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:20
+msgid "I can see the ferry landing from the far bank again."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:21
+msgid "Six little bean plants. The keeper would have counted them twice."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:22
+msgid "Dry flour all winter. You can smell the bread already."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:23
+msgid "The second loaf is for the driver. He always shares his first."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:24
+msgid "All three agree. Now we know which side to hang the washing on."
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "put the duckling in the tub"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "carry the duckling to the tub"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "pick up a duckling"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "look for a duckling"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the lit lamp and its neighbours"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the dark lamp and its neighbours"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "pass a bean pot to stand %d"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "no pots here"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "lift the top crate"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "empty stand"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "set down the crate"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "that crate is too small"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack bread"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack soup"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack carrots"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "turn the vane"
+msgstr ""
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "vane lined up"
+msgstr ""
+
+#: planet/planets/rime/fun/favours.gd:88
+msgid "A note from the crew. Look for the red pennant."
+msgstr ""
+
+#: planet/planets/rime/fun/favours.gd:102
+msgid "The crew at %s left a note on a red pennant."
+msgstr ""
+
+#: planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr ""
+
+#: planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr ""
+
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr ""

@@ -1,0 +1,17 @@
+{
+  "_doc": "Post-story notes at six woken yards. Each pays once, in local money, at the same scale as the ice suns. The search starts at the near edge of the yard and widens if the ground is occupied.",
+  "reward": 300,
+  "near_m": 19,
+  "far_m": 53,
+  "visit_m": 96,
+  "leave_m": 118,
+  "reach_m": 2.1,
+  "sites": {
+    "brood": 1,
+    "lamps": 3,
+    "beans": 6,
+    "crates": 9,
+    "supper": 10,
+    "vanes": 14
+  }
+}

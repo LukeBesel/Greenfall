@@ -3017,6 +3017,138 @@ msgstr "Ahí está. Así suena un lago."
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "Alguien nos pidió que los mantuviéramos calientes. Están más que bien."
 
+#: planet/planets/rime/fun/favour_words.gd:8
+msgid "The bath duck has company. Bring both ducklings to the tub, one at a time."
+msgstr "El pato del baño tiene compañía. Lleva los dos patitos a la tina, de uno en uno."
+
+#: planet/planets/rime/fun/favour_words.gd:9
+msgid "The ferry needs all three lamps lit. Each switch flips its neighbours too."
+msgstr "El ferry necesita los tres faroles encendidos. Cada interruptor cambia también los de al lado."
+
+#: planet/planets/rime/fun/favour_words.gd:10
+msgid "Two bean pots per stand, please. Pass them from 1 to 2 to 3 and back to 1."
+msgstr "Dos macetas de judías por mesa. Pásalas de la 1 a la 2, luego a la 3 y de vuelta a la 1."
+
+#: planet/planets/rime/fun/favour_words.gd:11
+msgid "Roof leak. Move the stack to stand 3. Only smaller crates go on bigger ones."
+msgstr "Hay goteras. Pasa la pila a la mesa 3. Pon siempre la caja más pequeña encima."
+
+#: planet/planets/rime/fun/favour_words.gd:12
+msgid "Pack the night shift's order. Bread, carrots, soup, bread. Yes, twice."
+msgstr "Prepara el pedido del turno de noche. Pan, zanahorias, sopa, pan. Sí, dos veces."
+
+#: planet/planets/rime/fun/favour_words.gd:13
+msgid "Three winds at one hut? Turn the arrows to point the way the flag flies."
+msgstr "¿Tres vientos en una sola cabaña? Gira las flechas en la dirección del banderín."
+
+#: planet/planets/rime/fun/favour_words.gd:19
+msgid "Three ducks in a tub. We'll have to book another bath."
+msgstr "Tres patos en una tina. Tendremos que reservar otro baño."
+
+#: planet/planets/rime/fun/favour_words.gd:20
+msgid "I can see the ferry landing from the far bank again."
+msgstr "Ya se ve el embarcadero del ferry desde la otra orilla."
+
+#: planet/planets/rime/fun/favour_words.gd:21
+msgid "Six little bean plants. The keeper would have counted them twice."
+msgstr "Seis plantitas de judías. El cuidador las habría contado dos veces."
+
+#: planet/planets/rime/fun/favour_words.gd:22
+msgid "Dry flour all winter. You can smell the bread already."
+msgstr "Harina seca todo el invierno. Ya huele a pan."
+
+#: planet/planets/rime/fun/favour_words.gd:23
+msgid "The second loaf is for the driver. He always shares his first."
+msgstr "El segundo pan es para el conductor. El primero siempre lo reparte."
+
+#: planet/planets/rime/fun/favour_words.gd:24
+msgid "All three agree. Now we know which side to hang the washing on."
+msgstr "Las tres coinciden. Ya sabemos de qué lado colgar la ropa."
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "put the duckling in the tub"
+msgstr "poner el patito en la tina"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "carry the duckling to the tub"
+msgstr "llevar el patito a la tina"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "pick up a duckling"
+msgstr "recoger un patito"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "look for a duckling"
+msgstr "buscar un patito"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the lit lamp and its neighbours"
+msgstr "accionar el farol encendido y los de al lado"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the dark lamp and its neighbours"
+msgstr "accionar el farol apagado y los de al lado"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "pass a bean pot to stand %d"
+msgstr "pasar una maceta de judías a la mesa %d"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "no pots here"
+msgstr "aquí no hay macetas"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "lift the top crate"
+msgstr "levantar la caja de arriba"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "empty stand"
+msgstr "mesa vacía"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "set down the crate"
+msgstr "dejar la caja"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "that crate is too small"
+msgstr "esa caja es demasiado pequeña"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack bread"
+msgstr "empaquetar pan"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack soup"
+msgstr "envasar la sopa"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack carrots"
+msgstr "empaquetar zanahorias"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "turn the vane"
+msgstr "girar la veleta"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "vane lined up"
+msgstr "veleta alineada"
+
+#: planet/planets/rime/fun/favours.gd:88
+msgid "A note from the crew. Look for the red pennant."
+msgstr "Una nota del equipo. Busca el banderín rojo."
+
+#: planet/planets/rime/fun/favours.gd:102
+msgid "The crew at %s left a note on a red pennant."
+msgstr "El equipo de %s dejó una nota en un banderín rojo."
+
+#: planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr "leer la nota de agradecimiento"
+
+#: planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr "leer la nota del equipo"
+
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "apoyarse otra vez en el hielo"

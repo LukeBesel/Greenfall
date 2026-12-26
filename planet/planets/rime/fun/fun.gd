@@ -4,7 +4,7 @@ extends Node3D
 ## Dev: --rime-fun=ID shows one piece in front of Lumi some seconds after the start.
 
 const DIR: String = "res://planet/planets/rime/fun/"
-const PIECES: Array[String] = ["snow_bots", "geysers", "sky_ice", "lights", "ice_blocks", "iced_bot", "ice_song"]
+const PIECES: Array[String] = ["snow_bots", "geysers", "sky_ice", "lights", "ice_blocks", "iced_bot", "ice_song", "favours"]
 
 ## The passing pieces come one at a time, some minutes of play apart, the one that was longest ago first.
 const FIRST_S: float = 240.0

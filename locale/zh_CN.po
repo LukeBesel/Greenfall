@@ -3017,6 +3017,138 @@ msgstr "听。这就是湖的声音。"
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "有人托我们让它们保持温暖。它们好得不得了。"
 
+#: planet/planets/rime/fun/favour_words.gd:8
+msgid "The bath duck has company. Bring both ducklings to the tub, one at a time."
+msgstr "浴池里的鸭子有伴了。把两只小鸭送进木桶，一次一只。"
+
+#: planet/planets/rime/fun/favour_words.gd:9
+msgid "The ferry needs all three lamps lit. Each switch flips its neighbours too."
+msgstr "渡船要靠这三盏灯引路。把灯都点亮吧。按下开关，旁边的灯也会跟着切换。"
+
+#: planet/planets/rime/fun/favour_words.gd:10
+msgid "Two bean pots per stand, please. Pass them from 1 to 2 to 3 and back to 1."
+msgstr "每张台子放两盆豆苗。从1传到2，再传到3，然后传回1。"
+
+#: planet/planets/rime/fun/favour_words.gd:11
+msgid "Roof leak. Move the stack to stand 3. Only smaller crates go on bigger ones."
+msgstr "屋顶漏水。把木箱搬到3号台上叠好。大箱子上只能放小箱子。"
+
+#: planet/planets/rime/fun/favour_words.gd:12
+msgid "Pack the night shift's order. Bread, carrots, soup, bread. Yes, twice."
+msgstr "请打包夜班的餐点。面包、胡萝卜、汤、面包。没错，面包要两份。"
+
+#: planet/planets/rime/fun/favour_words.gd:13
+msgid "Three winds at one hut? Turn the arrows to point the way the flag flies."
+msgstr "一间小屋竟有三种风向？转动箭头，让它们都指向旗子飘动的方向。"
+
+#: planet/planets/rime/fun/favour_words.gd:19
+msgid "Three ducks in a tub. We'll have to book another bath."
+msgstr "一桶三只鸭。看来还得再订个浴池了。"
+
+#: planet/planets/rime/fun/favour_words.gd:20
+msgid "I can see the ferry landing from the far bank again."
+msgstr "我又能从对岸看见渡口了。"
+
+#: planet/planets/rime/fun/favour_words.gd:21
+msgid "Six little bean plants. The keeper would have counted them twice."
+msgstr "六株小豆苗。要是看守人在，肯定会数两遍。"
+
+#: planet/planets/rime/fun/favour_words.gd:22
+msgid "Dry flour all winter. You can smell the bread already."
+msgstr "整个冬天面粉都不会受潮了。我已经闻到面包香了。"
+
+#: planet/planets/rime/fun/favour_words.gd:23
+msgid "The second loaf is for the driver. He always shares his first."
+msgstr "第二个面包是给司机的。他总把第一个分给大家。"
+
+#: planet/planets/rime/fun/favour_words.gd:24
+msgid "All three agree. Now we know which side to hang the washing on."
+msgstr "三个风向标终于一致了。这下知道该在哪一边晾衣服了。"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "put the duckling in the tub"
+msgstr "把小鸭放进木桶"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "carry the duckling to the tub"
+msgstr "把小鸭送到木桶边"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "pick up a duckling"
+msgstr "抱起一只小鸭"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "look for a duckling"
+msgstr "找一只小鸭"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the lit lamp and its neighbours"
+msgstr "切换这盏亮灯和相邻的灯"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the dark lamp and its neighbours"
+msgstr "切换这盏熄灭的灯和相邻的灯"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "pass a bean pot to stand %d"
+msgstr "传一盆豆苗到%d号台"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "no pots here"
+msgstr "这里没有花盆"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "lift the top crate"
+msgstr "搬起最上面的木箱"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "empty stand"
+msgstr "空台子"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "set down the crate"
+msgstr "放下木箱"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "that crate is too small"
+msgstr "那个木箱太小了"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack bread"
+msgstr "打包面包"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack soup"
+msgstr "打包汤"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack carrots"
+msgstr "打包胡萝卜"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "turn the vane"
+msgstr "转动风向标"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "vane lined up"
+msgstr "风向标已对齐"
+
+#: planet/planets/rime/fun/favours.gd:88
+msgid "A note from the crew. Look for the red pennant."
+msgstr "队员们留了张字条。找找红色三角旗。"
+
+#: planet/planets/rime/fun/favours.gd:102
+msgid "The crew at %s left a note on a red pennant."
+msgstr "%s的队员们在红色三角旗上留了张字条。"
+
+#: planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr "读感谢信"
+
+#: planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr "读队员的字条"
+
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "再靠到冰上"

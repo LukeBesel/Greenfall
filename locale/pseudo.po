@@ -3014,6 +3014,138 @@ msgstr "[Ţĥéŕé. Ţĥàţ îš ŵĥàţ à ļàķé šôûñðš ļîķé. ~
 msgid "Someone asked us to keep them warm. They're more than fine."
 msgstr "[Šôméôñé àšķéð ûš ţô ķééþ ţĥém ŵàŕm. Ţĥéý'ŕé môŕé ţĥàñ ƒîñé. ~~~~~~~~~~~~~~~~~~]"
 
+#: planet/planets/rime/fun/favour_words.gd:8
+msgid "The bath duck has company. Bring both ducklings to the tub, one at a time."
+msgstr "[Ţĥé bàţĥ ðûçķ ĥàš çômþàñý. Bŕîñĝ bôţĥ ðûçķļîñĝš ţô ţĥé ţûb, ôñé àţ à ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:9
+msgid "The ferry needs all three lamps lit. Each switch flips its neighbours too."
+msgstr "[Ţĥé ƒéŕŕý ñééðš àļļ ţĥŕéé ļàmþš ļîţ. Éàçĥ šŵîţçĥ ƒļîþš îţš ñéîĝĥbôûŕš ţôô. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:10
+msgid "Two bean pots per stand, please. Pass them from 1 to 2 to 3 and back to 1."
+msgstr "[Ţŵô béàñ þôţš þéŕ šţàñð, þļéàšé. Þàšš ţĥém ƒŕôm 1 ţô 2 ţô 3 àñð bàçķ ţô 1. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:11
+msgid "Roof leak. Move the stack to stand 3. Only smaller crates go on bigger ones."
+msgstr "[Ŕôôƒ ļéàķ. Môvé ţĥé šţàçķ ţô šţàñð 3. Ôñļý šmàļļéŕ çŕàţéš ĝô ôñ bîĝĝéŕ ôñéš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:12
+msgid "Pack the night shift's order. Bread, carrots, soup, bread. Yes, twice."
+msgstr "[Þàçķ ţĥé ñîĝĥţ šĥîƒţ'š ôŕðéŕ. Bŕéàð, çàŕŕôţš, šôûþ, bŕéàð. Ýéš, ţŵîçé. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:13
+msgid "Three winds at one hut? Turn the arrows to point the way the flag flies."
+msgstr "[Ţĥŕéé ŵîñðš àţ ôñé ĥûţ? Ţûŕñ ţĥé àŕŕôŵš ţô þôîñţ ţĥé ŵàý ţĥé ƒļàĝ ƒļîéš. ~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:19
+msgid "Three ducks in a tub. We'll have to book another bath."
+msgstr "[Ţĥŕéé ðûçķš îñ à ţûb. Ŵé'ļļ ĥàvé ţô bôôķ àñôţĥéŕ bàţĥ. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:20
+msgid "I can see the ferry landing from the far bank again."
+msgstr "[Î çàñ šéé ţĥé ƒéŕŕý ļàñðîñĝ ƒŕôm ţĥé ƒàŕ bàñķ àĝàîñ. ~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:21
+msgid "Six little bean plants. The keeper would have counted them twice."
+msgstr "[Šîx ļîţţļé béàñ þļàñţš. Ţĥé ķééþéŕ ŵôûļð ĥàvé çôûñţéð ţĥém ţŵîçé. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:22
+msgid "Dry flour all winter. You can smell the bread already."
+msgstr "[Ðŕý ƒļôûŕ àļļ ŵîñţéŕ. Ýôû çàñ šméļļ ţĥé bŕéàð àļŕéàðý. ~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:23
+msgid "The second loaf is for the driver. He always shares his first."
+msgstr "[Ţĥé šéçôñð ļôàƒ îš ƒôŕ ţĥé ðŕîvéŕ. Ĥé àļŵàýš šĥàŕéš ĥîš ƒîŕšţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:24
+msgid "All three agree. Now we know which side to hang the washing on."
+msgstr "[Àļļ ţĥŕéé àĝŕéé. Ñôŵ ŵé ķñôŵ ŵĥîçĥ šîðé ţô ĥàñĝ ţĥé ŵàšĥîñĝ ôñ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "put the duckling in the tub"
+msgstr "[þûţ ţĥé ðûçķļîñĝ îñ ţĥé ţûb ~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:32
+msgid "carry the duckling to the tub"
+msgstr "[çàŕŕý ţĥé ðûçķļîñĝ ţô ţĥé ţûb ~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "pick up a duckling"
+msgstr "[þîçķ ûþ à ðûçķļîñĝ ~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:33
+msgid "look for a duckling"
+msgstr "[ļôôķ ƒôŕ à ðûçķļîñĝ ~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the lit lamp and its neighbours"
+msgstr "[ƒļîþ ţĥé ļîţ ļàmþ àñð îţš ñéîĝĥbôûŕš ~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:35
+msgid "flip the dark lamp and its neighbours"
+msgstr "[ƒļîþ ţĥé ðàŕķ ļàmþ àñð îţš ñéîĝĥbôûŕš ~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "pass a bean pot to stand %d"
+msgstr "[þàšš à béàñ þôţ ţô šţàñð %d ~~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:37
+msgid "no pots here"
+msgstr "[ñô þôţš ĥéŕé ~]"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "lift the top crate"
+msgstr "[ļîƒţ ţĥé ţôþ çŕàţé ~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:42
+msgid "empty stand"
+msgstr "[émþţý šţàñð ~]"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "set down the crate"
+msgstr "[šéţ ðôŵñ ţĥé çŕàţé ~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:43
+msgid "that crate is too small"
+msgstr "[ţĥàţ çŕàţé îš ţôô šmàļļ ~~~~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack bread"
+msgstr "[þàçķ bŕéàð ~]"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack soup"
+msgstr "[þàçķ šôûþ ~]"
+
+#: planet/planets/rime/fun/favour_words.gd:45
+msgid "pack carrots"
+msgstr "[þàçķ çàŕŕôţš ~]"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "turn the vane"
+msgstr "[ţûŕñ ţĥé vàñé ~~]"
+
+#: planet/planets/rime/fun/favour_words.gd:47
+msgid "vane lined up"
+msgstr "[vàñé ļîñéð ûþ ~~]"
+
+#: planet/planets/rime/fun/favours.gd:88
+msgid "A note from the crew. Look for the red pennant."
+msgstr "[À ñôţé ƒŕôm ţĥé çŕéŵ. Ļôôķ ƒôŕ ţĥé ŕéð þéññàñţ. ~~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favours.gd:102
+msgid "The crew at %s left a note on a red pennant."
+msgstr "[Ţĥé çŕéŵ àţ %s ļéƒţ à ñôţé ôñ à ŕéð þéññàñţ. ~~~~~~~~~~~~]"
+
+#: planet/planets/rime/fun/favours.gd:256
+msgid "read the thank-you note"
+msgstr "[ŕéàð ţĥé ţĥàñķ-ýôû ñôţé ~~~~~]"
+
+#: planet/planets/rime/fun/favours.gd:258
+msgid "read the crew's note"
+msgstr "[ŕéàð ţĥé çŕéŵ'š ñôţé ~~~~]"
+
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
 msgstr "[ļéàñ ôñ îţ àĝàîñ ~~~]"
