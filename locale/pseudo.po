@@ -30300,16 +30300,16 @@ msgid "Scoop Beam"
 msgstr "[Šçôôþ Béàm ~]"
 
 #: data/research.json:nodes[scoop_beam].desc
-msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
-msgstr "[À šôƒţ bļûé ĝûîðé béàm ôñ ţĥé šçôôþ. Ļûmî ŕéàçĥéš à ļîţţļé ƒûŕţĥéŕ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi can reach a little farther with his scoop."
+msgstr "[Ļûmî çàñ ŕéàçĥ à ļîţţļé ƒàŕţĥéŕ ŵîţĥ ĥîš šçôôþ. ~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[wide_beam].name
 msgid "Wide Beam"
 msgstr "[Ŵîðé Béàm ~]"
 
 #: data/research.json:nodes[wide_beam].desc
-msgid "Spread the beam into a fan. Each sweep catches more."
-msgstr "[Šþŕéàð ţĥé béàm îñţô à ƒàñ. Éàçĥ šŵééþ çàţçĥéš môŕé. ~~~~~~~~~~~~~~~]"
+msgid "The scoop covers a wider strip of ground when you aim."
+msgstr "[Ţĥé šçôôþ çôvéŕš à ŵîðéŕ šţŕîþ ôƒ ĝŕôûñð ŵĥéñ ýôû àîm. ~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[bigger_hopper].name
 msgid "Bigger Chest"
@@ -30324,40 +30324,40 @@ msgid "Auto-Sort"
 msgstr "[Àûţô-Šôŕţ ~]"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "A small sorting comb in the intake. Cleaner bales are worth more."
-msgstr "[À šmàļļ šôŕţîñĝ çômb îñ ţĥé îñţàķé. Çļéàñéŕ bàļéš àŕé ŵôŕţĥ môŕé. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi earns more for his own bales and for loose trash at the bin."
+msgstr "[Ļûmî éàŕñš môŕé ƒôŕ ĥîš ôŵñ bàļéš àñð ƒôŕ ļôôšé ţŕàšĥ àţ ţĥé bîñ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
 msgstr "[Fîéļð Màĝñéţ ~]"
 
 #: data/research.json:nodes[field_magnet].desc
-msgid "Loose bits hop toward the scoop on their own."
-msgstr "[Ļôôšé bîţš ĥôþ ţôŵàŕð ţĥé šçôôþ ôñ ţĥéîŕ ôŵñ. ~~~~~~~~~~~~~]"
+msgid "Loose trash slides closer while Lumi uses his scoop."
+msgstr "[Ļôôšé ţŕàšĥ šļîðéš çļôšéŕ ŵĥîļé Ļûmî ûšéš ĥîš šçôôþ. ~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[tractor_beam].name
 msgid "Tractor Beam"
 msgstr "[Ţŕàçţôŕ Béàm ~]"
 
 #: data/research.json:nodes[tractor_beam].desc
-msgid "Trash lifts, floats and glides into the chest."
-msgstr "[Ţŕàšĥ ļîƒţš, ƒļôàţš àñð ĝļîðéš îñţô ţĥé çĥéšţ. ~~~~~~~~~~~~~]"
+msgid "Lumi picks up trash faster and can reach farther."
+msgstr "[Ļûmî þîçķš ûþ ţŕàšĥ ƒàšţéŕ àñð çàñ ŕéàçĥ ƒàŕţĥéŕ. ~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[salvage_logic].name
 msgid "Salvage Logic"
 msgstr "[Šàļvàĝé Ļôĝîç ~~]"
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
-msgstr "[Ļûmî ŕéŵŕîţéš ţĥé bàšé'š ôļð àššémbļý ļôĝîç. Ţĥé bàšé çàñ bûîļð à ŕôbôţ àĝàîñ: ţĥé Šçôôþîé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Build a Scoopie at the base. Scoopies and Haul Bugs get faster motors."
+msgstr "[Bûîļð à Šçôôþîé àţ ţĥé bàšé. Šçôôþîéš àñð Ĥàûļ Bûĝš ĝéţ ƒàšţéŕ môţôŕš. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[seedling_blueprint].name
 msgid "Seedling Blueprint"
 msgstr "[Šééðļîñĝ Bļûéþŕîñţ ~~~]"
 
 #: data/research.json:nodes[seedling_blueprint].desc
-msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
-msgstr "[Ôþéñš ţĥé Šééðļîñĝ, à ŕôbôţ ţĥàţ þļàñţš çļéàñ ĝŕôûñð. Évéŕý Šçôôþîé àļšô ĝéţš à šéçôñð ĝŕîþþéŕ àñð þîçķš ûþ ţŕàšĥ ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Build a Seedling to plant on clean ground. Scoopies pick up trash faster, too."
+msgstr "[Bûîļð à Šééðļîñĝ ţô þļàñţ ôñ çļéàñ ĝŕôûñð. Šçôôþîéš þîçķ ûþ ţŕàšĥ ƒàšţéŕ, ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[drip_blueprint].name
 msgid "Drip Blueprint"
@@ -30372,8 +30372,8 @@ msgid "Bale Tuning"
 msgstr "[Bàļé Ţûñîñĝ ~]"
 
 #: data/research.json:nodes[bale_tuning].desc
-msgid "Tighter presses on every Scoopie. Bigger, denser bales."
-msgstr "[Ţîĝĥţéŕ þŕéššéš ôñ évéŕý Šçôôþîé. Bîĝĝéŕ, ðéñšéŕ bàļéš. ~~~~~~~~~~~~~~~~]"
+msgid "Scoopies can carry more trash. Each load makes a more valuable bale."
+msgstr "[Šçôôþîéš çàñ çàŕŕý môŕé ţŕàšĥ. Éàçĥ ļôàð màķéš à môŕé vàļûàbļé bàļé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[multibot_blueprint].name
 msgid "Multibot Blueprint"
@@ -30408,24 +30408,24 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "[Ñéţţļéš çômé ûþ bý ţĥémšéļvéš ôñ çļéàñ ĝŕôûñð. Ţĥéý šţîñĝ, bûţ ţĥé šôîļ ļîķéš ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
-msgstr "[Mîñţ çôméš ûþ ôñ îţš ôŵñ ôvéŕ ţĥé çļéàŕéð ĥéxéš. À ƒŕéšĥ ĝŕééñ šméļļ ðŕîƒţš ôvéŕ ţĥém. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+msgstr "[Ŵîļð mîñţ çàñ šþŕôûţ ôñ çļéàñ ĝŕôûñð ôñ Véŕðàñçé àñð Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
 msgstr "[Þôļļîñàţôŕ Šûŕvéý ~~~]"
 
 #: data/research.json:nodes[pollinator_survey].desc
-msgid "Count the visitors. The bees are back: clean ground greens much faster."
-msgstr "[Çôûñţ ţĥé vîšîţôŕš. Ţĥé bééš àŕé bàçķ: çļéàñ ĝŕôûñð ĝŕééñš mûçĥ ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Clean ground greens much faster and field notes pay more."
+msgstr "[Çļéàñ ĝŕôûñð ĝŕééñš mûçĥ ƒàšţéŕ àñð ƒîéļð ñôţéš þàý môŕé. ~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[hedgerows].name
 msgid "Hedgerows"
 msgstr "[Ĥéðĝéŕôŵš ~]"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
-msgstr "[Ļîţţļé ĥéðĝéš ĝŕôŵ îñ bý ţĥémšéļvéš. Bîŕðš ŵîļļ ñééð šôméŵĥéŕé ţô šîţ. Çļéàñ ĝŕôûñð ĝŕééñš à ļîţţļé ƒàšţéŕ àĝàîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+msgstr "[Ļîţţļé ĥéðĝéš ţàķé ŕôôţ. Çļéàñ ĝŕôûñð ĝŕééñš ƒàšţéŕ évéñ ôñ Ŕîmé, ŵĥéŕé ĥéðĝéš çàñ'ţ ĝŕôŵ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -30464,8 +30464,8 @@ msgid "Silt Filters"
 msgstr "[Šîļţ Fîļţéŕš ~]"
 
 #: data/research.json:nodes[silt_filters].desc
-msgid "Layered sand and charcoal. Murky water turns glassy."
-msgstr "[Ļàýéŕéð šàñð àñð çĥàŕçôàļ. Mûŕķý ŵàţéŕ ţûŕñš ĝļàššý. ~~~~~~~~~~~~~~~]"
+msgid "Layers of sand and charcoal help clear the water. Floating trash still needs collecting."
+msgstr "[Ļàýéŕš ôƒ šàñð àñð çĥàŕçôàļ ĥéļþ çļéàŕ ţĥé ŵàţéŕ. Fļôàţîñĝ ţŕàšĥ šţîļļ ñééðš çôļļéçţîñĝ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[pump_lines].name
 msgid "Shore Pumps"
@@ -30480,16 +30480,16 @@ msgid "Clear Springs"
 msgstr "[Çļéàŕ Šþŕîñĝš ~~]"
 
 #: data/research.json:nodes[irrigation].desc
-msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
-msgstr "[Ţĥé ôļð šþŕîñĝš ŕûñ çļéàñ àĝàîñ. Ţĥé ļàķéš çļéàŕ, àñð ţĥé ļàñð ŕôûñð ţĥém ĝŕééñš ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lake water clears a little. Plants grow faster, even far from shore."
+msgstr "[Ļàķé ŵàţéŕ çļéàŕš à ļîţţļé. Þļàñţš ĝŕôŵ ƒàšţéŕ, évéñ ƒàŕ ƒŕôm šĥôŕé. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[field_notebook].name
 msgid "Field Notebook"
 msgstr "[Fîéļð Ñôţébôôķ ~~]"
 
 #: data/research.json:nodes[field_notebook].desc
-msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
-msgstr "[Ļûmî šţàŕţš ķééþîñĝ ţîðý ñôţéš. Ŕéšéàŕçĥ ĝôéš à bîţ qûîçķéŕ. ~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi keeps his notes in order. They pay more, and new research takes less time."
+msgstr "[Ļûmî ķééþš ĥîš ñôţéš îñ ôŕðéŕ. Ţĥéý þàý môŕé, àñð ñéŵ ŕéšéàŕçĥ ţàķéš ļéšš ţîmé. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[conveyor].name
 msgid "Conveyor Belts"
@@ -30524,8 +30524,8 @@ msgid "Rocket Cargo"
 msgstr "[Ŕôçķéţ Çàŕĝô ~]"
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Required for the Mk IV rocket."
-msgstr "[Ŕéqûîŕéð ƒôŕ ţĥé Mķ ÎV ŕôçķéţ. ~~~~~~~]"
+msgid "The optional Mk IV hull needs these plans. The Mk V already has its cargo pods."
+msgstr "[Ţĥé ôþţîôñàļ Mķ ÎV ĥûļļ ñééðš ţĥéšé þļàñš. Ţĥé Mķ V àļŕéàðý ĥàš îţš çàŕĝô þôðš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[observatory].name
 msgid "Observatory Optics"
@@ -30580,8 +30580,8 @@ msgid "Dew Catchers"
 msgstr "[Ðéŵ Çàţçĥéŕš ~]"
 
 #: data/research.json:nodes[dew_condensers].desc
-msgid "Cold fins pull water out of the night air. Dry ground greens faster."
-msgstr "[Çôļð ƒîñš þûļļ ŵàţéŕ ôûţ ôƒ ţĥé ñîĝĥţ àîŕ. Ðŕý ĝŕôûñð ĝŕééñš ƒàšţéŕ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Cold fins catch the dew. Plants grow faster across the planet."
+msgstr "[Çôļð ƒîñš çàţçĥ ţĥé ðéŵ. Þļàñţš ĝŕôŵ ƒàšţéŕ àçŕôšš ţĥé þļàñéţ. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/research.json:nodes[pump_works].name
 msgid "Pump Works"
@@ -34777,8 +34777,8 @@ msgid "Baler"
 msgstr "[Bàļéŕ ~]"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
-msgstr "[Þàçķ ţŕàšĥ îñţô bàļéš. Þŕéšš àţ ţĥé çĥéçķ màŕķ ƒôŕ à bôñûš. Šéļļ bàļéš àţ ţĥé šçàļé bý ţĥé bîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales."
+msgstr "[Þàçķ ţŕàšĥ îñţô bàļéš. Þŕéšš àţ ţĥé çĥéçķ màŕķ ƒôŕ à bôñûš. Ţĥé šçàļé bý ţĥé bîñ bûŕñš ţĥé bàļéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -34842,8 +34842,8 @@ msgid "Bale Pressure"
 msgstr "[Bàļé Þŕéššûŕé ~~]"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "New bales are worth more."
-msgstr "[Ñéŵ bàļéš àŕé ŵôŕţĥ môŕé. ~~~~~~]"
+msgid "Bales Lumi presses from now on are worth more."
+msgstr "[Bàļéš Ļûmî þŕéššéš ƒŕôm ñôŵ ôñ àŕé ŵôŕţĥ môŕé. ~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -34858,8 +34858,8 @@ msgid "Auto Bale"
 msgstr "[Àûţô Bàļé ~]"
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
-msgstr "[Þŕéššéš à bàļé bý îţšéļƒ ŵĥéñ ţĥé çĥéšţ îš ƒûļļ. À þéŕƒéçţ bàļé þŕéššéð bý ĥàñð šţîļļ màķéš môŕé çûbéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself."
+msgstr "[Þŕéššéš à bàļé ŵĥéñ Ļûmî'š çĥéšţ ƒîļļš. Šŵîţçĥ îţ ôƒƒ ţô ţîmé éàçĥ þŕéšš ýôûŕšéļƒ. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[auto_collect].name
 msgid "Auto Collect"
@@ -34906,8 +34906,8 @@ msgid "Recycler Yield"
 msgstr "[Ŕéçýçļéŕ Ýîéļð ~~]"
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "More Parts from every bale."
-msgstr "[Môŕé Þàŕţš ƒŕôm évéŕý bàļé. ~~~~~~]"
+msgid "Get more Parts from bales you put through the Recycler."
+msgstr "[Ĝéţ môŕé Þàŕţš ƒŕôm bàļéš ýôû þûţ ţĥŕôûĝĥ ţĥé Ŕéçýçļéŕ. ~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[laser_reach].name
 msgid "Scoop Reach"
@@ -34938,8 +34938,8 @@ msgid "Hover Jets"
 msgstr "[Ĥôvéŕ Ĵéţš ~]"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Stronger jets. Lumi floats across lakes."
-msgstr "[Šţŕôñĝéŕ ĵéţš. Ļûmî ƒļôàţš àçŕôšš ļàķéš. ~~~~~~~~~~~]"
+msgid "Lumi can hover over lakes. On Tidewell he can already do that without jets."
+msgstr "[Ļûmî çàñ ĥôvéŕ ôvéŕ ļàķéš. Ôñ Ţîðéŵéļļ ĥé çàñ àļŕéàðý ðô ţĥàţ ŵîţĥôûţ ĵéţš. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Slows overheating on hot worlds. The second level stops it completely."

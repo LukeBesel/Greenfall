@@ -1,0 +1,170 @@
+{
+  "Bales Lumi presses from now on are worth more.": {
+    "de": "Ballen, die Lumi ab jetzt presst, sind mehr wert.",
+    "es": "Las pacas que prense Lumi a partir de ahora valdrán más.",
+    "fr": "Les balles que Lumi pressera désormais vaudront plus.",
+    "ja": "これからLumiが作るベールの価値が上がる。",
+    "pt_BR": "Os fardos que Lumi prensar daqui em diante vão valer mais.",
+    "zh_CN": "今后 Lumi 压出的捆包更值钱。"
+  },
+  "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself.": {
+    "de": "Presst einen Ballen, sobald Lumis Brustfach voll ist. Schalte die Automatik aus, um den Moment selbst zu wählen.",
+    "es": "Prensa una paca cuando se llena el cofre de Lumi. Desactívala para elegir cuándo prensar.",
+    "fr": "Presse une balle dès que le coffre de Lumi est plein. Désactive le mode auto pour choisir le moment.",
+    "ja": "Lumiの収納がいっぱいになると自動でベールを作る。オフにすると自分でタイミングを選べる。",
+    "pt_BR": "Prensa um fardo quando o baú do Lumi enche. Desative o modo automático para escolher a hora de prensar.",
+    "zh_CN": "Lumi 的胸舱装满时自动压成捆包。关掉自动模式，就能自己把握时机。"
+  },
+  "Get more Parts from bales you put through the Recycler.": {
+    "de": "Der Recycler gewinnt mehr Teile aus den Ballen.",
+    "es": "Consigue más Piezas por las pacas que pasan por la Recicladora.",
+    "fr": "Le Recycleur tire plus de Pièces des balles.",
+    "ja": "リサイクラーに入れたベールから、より多くのパーツが手に入る。",
+    "pt_BR": "Ganhe mais Peças pelos fardos que passam pelo Reciclador.",
+    "zh_CN": "放进回收炉的捆包能产出更多零件。"
+  },
+  "Lumi can hover over lakes. On Tidewell he can already do that without jets.": {
+    "de": "Lumi kann über Seen schweben. Auf Tidewell geht das schon ohne Düsen.",
+    "es": "Lumi puede flotar sobre los lagos. En Tidewell ya lo hace sin propulsores.",
+    "fr": "Lumi peut survoler les lacs. Sur Tidewell, il le fait déjà sans réacteurs.",
+    "ja": "Lumiが湖の上を進めるようになる。Tidewellではジェットがなくても進める。",
+    "pt_BR": "Lumi pode pairar sobre os lagos. Em Tidewell ele já faz isso sem os propulsores.",
+    "zh_CN": "Lumi 能悬浮在湖面上。在 Tidewell，他不用喷气装置也能做到。"
+  },
+  "Lumi can reach a little farther with his scoop.": {
+    "de": "Lumi reicht mit seiner Schaufel etwas weiter.",
+    "es": "Lumi llega un poco más lejos con la pala.",
+    "fr": "Lumi va chercher les déchets un peu plus loin avec sa pelle.",
+    "ja": "Lumiのスコップが少し遠くまで届く。",
+    "pt_BR": "A pá do Lumi alcança um pouco mais longe.",
+    "zh_CN": "Lumi 的铲子能伸得更远一些。"
+  },
+  "The scoop covers a wider strip of ground when you aim.": {
+    "de": "Beim Zielen deckt die Schaufel einen breiteren Streifen ab.",
+    "es": "Al apuntar, la pala abarca una franja más ancha.",
+    "fr": "La pelle vise une bande de terrain plus large.",
+    "ja": "スコップで狙える範囲が横に広がる。",
+    "pt_BR": "A pá cobre uma faixa mais larga ao mirar.",
+    "zh_CN": "用铲子瞄准时，能覆盖更宽的地面。"
+  },
+  "Lumi earns more for his own bales and for loose trash at the bin.": {
+    "de": "Lumi bekommt mehr für seine eigenen Ballen und für losen Müll am Container.",
+    "es": "Lumi gana más por sus propias pacas y por la basura suelta que lleva al contenedor.",
+    "fr": "Lumi gagne plus pour ses propres balles et pour les déchets en vrac déposés dans la benne.",
+    "ja": "Lumiが作ったベールも、ゴミ箱に直接入れたゴミも、価値が上がる。",
+    "pt_BR": "Lumi ganha mais pelos fardos que ele prensa e pelo lixo solto que leva à lixeira.",
+    "zh_CN": "Lumi 自己压的捆包和直接倒进垃圾箱的散装垃圾都更值钱。"
+  },
+  "Loose trash slides closer while Lumi uses his scoop.": {
+    "de": "Loser Müll rutscht näher, solange Lumi die Schaufel benutzt.",
+    "es": "La basura suelta se acerca mientras Lumi usa la pala.",
+    "fr": "Les déchets en vrac se rapprochent quand Lumi utilise sa pelle.",
+    "ja": "Lumiがスコップを使う間、ばらばらのゴミが引き寄せられる。",
+    "pt_BR": "O lixo solto se aproxima enquanto Lumi usa a pá.",
+    "zh_CN": "Lumi 使用铲子时，散落的垃圾会被吸过来。"
+  },
+  "Lumi picks up trash faster and can reach farther.": {
+    "de": "Lumi sammelt Müll schneller ein und kommt auch an weiter entfernte Stücke heran.",
+    "es": "Lumi recoge basura más rápido y llega más lejos con la pala.",
+    "fr": "Lumi ramasse plus vite et sa pelle porte plus loin.",
+    "ja": "Lumiのスコップが速くなり、遠くまで届く。",
+    "pt_BR": "Lumi recolhe o lixo mais rápido e alcança mais longe com a pá.",
+    "zh_CN": "Lumi 铲得更快，够得更远。"
+  },
+  "Build a Scoopie at the base. Scoopies and Haul Bugs get faster motors.": {
+    "de": "Baue einen Scoopie an der Basis. Scoopies und Haul Bugs bekommen schnellere Motoren.",
+    "es": "Construye un Scoopie en la base. Los Scoopie y los Haul Bug reciben motores más rápidos.",
+    "fr": "Construis un Scoopie à la base. Les Scoopies et les Haul Bugs gagnent en vitesse.",
+    "ja": "基地でScoopieを作れる。ScoopieとHaul Bugのモーターも速くなる。",
+    "pt_BR": "Construa um Scoopie na base. Os robôs Scoopie e Haul Bug ganham motores mais rápidos.",
+    "zh_CN": "可以在基地制造 Scoopie。Scoopie 和 Haul Bug 的马达也会提速。"
+  },
+  "Build a Seedling to plant on clean ground. Scoopies pick up trash faster, too.": {
+    "de": "Baue einen Seedling, der auf sauberem Boden pflanzt. Scoopies sammeln Müll jetzt schneller ein.",
+    "es": "Construye un Seedling para plantar en suelo limpio. Los Scoopie también recogen basura más rápido.",
+    "fr": "Construis un Seedling pour planter en terrain propre. Les Scoopies ramassent aussi plus vite.",
+    "ja": "きれいな地面に苗を植えるSeedlingを作れる。Scoopieのゴミ集めも速くなる。",
+    "pt_BR": "Construa um Seedling para plantar em solo limpo. Os Scoopies também recolhem lixo mais rápido.",
+    "zh_CN": "可以制造 Seedling 在干净的地面上种植。Scoopie 收垃圾的速度也会提高。"
+  },
+  "Wild mint can sprout on clean ground on Verdance and Tidewell.": {
+    "de": "Auf Verdance und Tidewell kann wilde Minze auf sauberem Boden sprießen.",
+    "es": "En Verdance y Tidewell puede brotar menta silvestre en el suelo limpio.",
+    "fr": "Sur Verdance et Tidewell, la menthe sauvage peut pousser sur un sol propre.",
+    "ja": "VerdanceとTidewellのきれいな地面に野生のミントが芽を出すようになる。",
+    "pt_BR": "Em Verdance e Tidewell, a hortelã silvestre pode brotar em solo limpo.",
+    "zh_CN": "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
+  },
+  "Clean ground greens much faster and field notes pay more.": {
+    "de": "Sauberer Boden wird viel schneller grün und Feldnotizen bringen mehr ein.",
+    "es": "El suelo limpio reverdece mucho antes y las notas de campo valen más.",
+    "fr": "Le sol propre verdit bien plus vite et les notes de terrain rapportent plus.",
+    "ja": "きれいな地面がぐんと早く緑になり、調査メモの報酬も増える。",
+    "pt_BR": "O solo limpo fica verde bem mais rápido e as anotações de campo rendem mais.",
+    "zh_CN": "干净的土地会更快变绿，野外笔记也更值钱。"
+  },
+  "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow.": {
+    "de": "Kleine Hecken wachsen an. Sauberer Boden wird schneller grün, selbst auf Rime, wo keine Hecken wachsen.",
+    "es": "Brotan pequeños setos. El suelo limpio reverdece antes incluso en Rime, donde no crecen setos.",
+    "fr": "Des haies prennent racine. Le sol propre verdit plus vite, même sur Rime où les haies ne poussent pas.",
+    "ja": "小さな生け垣が育つようになる。生け垣が育たないRimeでも、きれいな地面が早く緑になる。",
+    "pt_BR": "Surgem pequenas cercas vivas. O solo limpo fica verde mais rápido até em Rime, onde elas não crescem.",
+    "zh_CN": "小树篱开始生根。干净的土地会更快变绿，就连长不出树篱的 Rime 也一样。"
+  },
+  "Lake water clears a little. Plants grow faster, even far from shore.": {
+    "de": "Das Seewasser wird etwas klarer. Pflanzen wachsen auch weit vom Ufer schneller.",
+    "es": "Los lagos se aclaran un poco. Las plantas crecen más rápido, incluso lejos de la orilla.",
+    "fr": "L'eau des lacs s'éclaircit un peu. Les plantes poussent plus vite, même loin des rives.",
+    "ja": "湖の水が少し澄む。岸から離れた場所でも植物の育ちが速くなる。",
+    "pt_BR": "A água dos lagos clareia um pouco. As plantas crescem mais rápido até longe da margem.",
+    "zh_CN": "湖水变得更清澈。即使远离湖岸，植物也会长得更快。"
+  },
+  "Lumi keeps his notes in order. They pay more, and new research takes less time.": {
+    "de": "Lumi ordnet seine Notizen. Sie bringen mehr ein und neue Forschung geht schneller.",
+    "es": "Lumi pone en orden sus notas. Valen más y las nuevas investigaciones tardan menos.",
+    "fr": "Lumi classe ses notes. Elles rapportent plus et les nouvelles recherches prennent moins de temps.",
+    "ja": "Lumiがメモを整理する。メモの報酬が増え、新しい研究にかかる時間も短くなる。",
+    "pt_BR": "Lumi organiza as anotações. Elas rendem mais e as novas pesquisas levam menos tempo.",
+    "zh_CN": "Lumi 整理好笔记。笔记的回报更高，新研究的用时也更短。"
+  },
+  "Cold fins catch the dew. Plants grow faster across the planet.": {
+    "de": "Kühle Lamellen fangen Tau auf. Pflanzen wachsen auf dem ganzen Planeten schneller.",
+    "es": "Las aletas frías recogen el rocío. Las plantas crecen más rápido en todo el planeta.",
+    "fr": "Les ailettes froides captent la rosée. Les plantes poussent plus vite sur toute la planète.",
+    "ja": "冷たいフィンで露を集める。惑星全体で植物の育ちが速くなる。",
+    "pt_BR": "As aletas frias captam o orvalho. As plantas crescem mais rápido em todo o planeta.",
+    "zh_CN": "冷却片收集露水。整颗星球上的植物都会长得更快。"
+  },
+  "The optional Mk IV hull needs these plans. The Mk V already has its cargo pods.": {
+    "de": "Schaltet die optionale Hülle Mk IV frei. Beim Antrieb Mk V sind die Frachtkapseln schon dabei.",
+    "es": "Desbloquea el casco opcional Mk IV. El motor Mk V ya incluye sus cápsulas de carga.",
+    "fr": "Débloque la coque facultative Mk IV. Le moteur Mk V comprend déjà ses modules de fret.",
+    "ja": "追加のMk IVの船体が選べる。Mk Vのエンジンにはすでに貨物ポッドが付いている。",
+    "pt_BR": "Libera o casco opcional Mk IV. O motor Mk V já inclui as cápsulas de carga.",
+    "zh_CN": "解锁可选的 Mk IV 船体。Mk V 引擎已经配有这些货舱。"
+  },
+  "Layers of sand and charcoal help clear the water. Floating trash still needs collecting.": {
+    "de": "Sand und Holzkohle klären das Wasser. Schwimmenden Müll musst du weiter einsammeln.",
+    "es": "La arena y el carbón aclaran el agua. Aún hay que recoger la basura que flota.",
+    "fr": "Le sable et le charbon éclaircissent l'eau. Il reste à ramasser les déchets flottants.",
+    "ja": "砂と炭で水が澄んでくる。浮いているゴミは別に集めよう。",
+    "pt_BR": "Areia e carvão deixam a água mais clara. Ainda é preciso recolher o lixo que boia.",
+    "zh_CN": "沙子和木炭能让水变清。漂在水上的垃圾仍要打捞。"
+  },
+  "Scoopies can carry more trash. Each load makes a more valuable bale.": {
+    "de": "Scoopies können mehr Müll tragen. Jede Ladung ergibt einen wertvolleren Ballen.",
+    "es": "Los Scoopie llevan más basura. Cada carga produce una paca más valiosa.",
+    "fr": "Les Scoopies emportent plus de déchets. Chaque chargement donne une balle de plus grande valeur.",
+    "ja": "Scoopieが運べるゴミの量が増え、作るベールの価値も上がる。",
+    "pt_BR": "Os Scoopies levam mais lixo. Cada carga rende um fardo mais valioso.",
+    "zh_CN": "Scoopie 能装更多垃圾，压出的捆包也更值钱。"
+  },
+  "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales.": {
+    "de": "Presse Müll zu Ballen. Beim Häkchen gibt es einen Bonus. Die Waage neben der Tonne verbrennt die Ballen.",
+    "es": "Prensa la basura en pacas. Hazlo al ver la marca para ganar un extra. La báscula junto al contenedor quema las pacas.",
+    "fr": "Presse les déchets en balles. Vise la coche pour un bonus. La balance près de la poubelle brûle les balles.",
+    "ja": "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりでベールを燃やそう。",
+    "pt_BR": "Comprima o lixo em fardos. Aperte quando a marca aparecer para ganhar um bônus. A balança ao lado da lixeira queima os fardos.",
+    "zh_CN": "把垃圾压成捆包。出现对勾时按下可得奖励。垃圾桶旁的磅秤会烧掉捆包。"
+  }
+}

@@ -30269,16 +30269,16 @@ msgid "Scoop Beam"
 msgstr "スコップビーム"
 
 #: data/research.json:nodes[scoop_beam].desc
-msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
-msgstr "スコップにやさしい青いガイドビーム。Lumiの手が少し遠くまで届く。"
+msgid "Lumi can reach a little farther with his scoop."
+msgstr "Lumiのスコップが少し遠くまで届く。"
 
 #: data/research.json:nodes[wide_beam].name
 msgid "Wide Beam"
 msgstr "ワイドビーム"
 
 #: data/research.json:nodes[wide_beam].desc
-msgid "Spread the beam into a fan. Each sweep catches more."
-msgstr "ビームを扇形に広げる。ひと振りでもっと集まる。"
+msgid "The scoop covers a wider strip of ground when you aim."
+msgstr "スコップで狙える範囲が横に広がる。"
 
 #: data/research.json:nodes[bigger_hopper].name
 msgid "Bigger Chest"
@@ -30293,40 +30293,40 @@ msgid "Auto-Sort"
 msgstr "自動仕分け"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "A small sorting comb in the intake. Cleaner bales are worth more."
-msgstr "投入口に小さな仕分けくし。きれいなベールは価値が上がる。"
+msgid "Lumi earns more for his own bales and for loose trash at the bin."
+msgstr "Lumiが作ったベールも、ゴミ箱に直接入れたゴミも、価値が上がる。"
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
 msgstr "フィールドマグネット"
 
 #: data/research.json:nodes[field_magnet].desc
-msgid "Loose bits hop toward the scoop on their own."
-msgstr "ばらばらの破片がひとりでにスコップへ跳んでくる。"
+msgid "Loose trash slides closer while Lumi uses his scoop."
+msgstr "Lumiがスコップを使う間、ばらばらのゴミが引き寄せられる。"
 
 #: data/research.json:nodes[tractor_beam].name
 msgid "Tractor Beam"
 msgstr "トラクタービーム"
 
 #: data/research.json:nodes[tractor_beam].desc
-msgid "Trash lifts, floats and glides into the chest."
-msgstr "ゴミが浮かび上がり、ただよって、収納にすべりこむ。"
+msgid "Lumi picks up trash faster and can reach farther."
+msgstr "Lumiのスコップが速くなり、遠くまで届く。"
 
 #: data/research.json:nodes[salvage_logic].name
 msgid "Salvage Logic"
 msgstr "サルベージロジック"
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
-msgstr "Lumiが基地の古い組立ロジックを書き換える。基地はまたロボットを作れるようになる：Scoopie。"
+msgid "Build a Scoopie at the base. Scoopies and Haul Bugs get faster motors."
+msgstr "基地でScoopieを作れる。ScoopieとHaul Bugのモーターも速くなる。"
 
 #: data/research.json:nodes[seedling_blueprint].name
 msgid "Seedling Blueprint"
 msgstr "Seedlingの設計図"
 
 #: data/research.json:nodes[seedling_blueprint].desc
-msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
-msgstr "きれいな地面に植えるロボット、Seedlingが使えるようになる。すべてのScoopieに2つ目のグリッパーも付き、ゴミを速く拾える。"
+msgid "Build a Seedling to plant on clean ground. Scoopies pick up trash faster, too."
+msgstr "きれいな地面に苗を植えるSeedlingを作れる。Scoopieのゴミ集めも速くなる。"
 
 #: data/research.json:nodes[drip_blueprint].name
 msgid "Drip Blueprint"
@@ -30341,8 +30341,8 @@ msgid "Bale Tuning"
 msgstr "ベール調整"
 
 #: data/research.json:nodes[bale_tuning].desc
-msgid "Tighter presses on every Scoopie. Bigger, denser bales."
-msgstr "すべてのScoopieのプレスを強化。より大きく、密度の高いベールに。"
+msgid "Scoopies can carry more trash. Each load makes a more valuable bale."
+msgstr "Scoopieが運べるゴミの量が増え、作るベールの価値も上がる。"
 
 #: data/research.json:nodes[multibot_blueprint].name
 msgid "Multibot Blueprint"
@@ -30377,24 +30377,24 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "イラクサがきれいな地面にひとりでに生える。チクチクするけれど、土は喜ぶ。"
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
-msgstr "片づけたヘックスにミントがひとりでに生える。さわやかな緑のかおりがただよう。"
+msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+msgstr "VerdanceとTidewellのきれいな地面に野生のミントが芽を出すようになる。"
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
 msgstr "花粉媒介者の調査"
 
 #: data/research.json:nodes[pollinator_survey].desc
-msgid "Count the visitors. The bees are back: clean ground greens much faster."
-msgstr "お客さんを数えよう。ミツバチが帰ってきた。きれいな地面が、ずっと早く緑になる。"
+msgid "Clean ground greens much faster and field notes pay more."
+msgstr "きれいな地面がぐんと早く緑になり、調査メモの報酬も増える。"
 
 #: data/research.json:nodes[hedgerows].name
 msgid "Hedgerows"
 msgstr "生け垣"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
-msgstr "小さな生け垣がひとりでに育つ。鳥にはとまる場所がいるからね。きれいな地面がまたすこし早く緑になる。"
+msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+msgstr "小さな生け垣が育つようになる。生け垣が育たないRimeでも、きれいな地面が早く緑になる。"
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -30433,8 +30433,8 @@ msgid "Silt Filters"
 msgstr "泥ろ過フィルター"
 
 #: data/research.json:nodes[silt_filters].desc
-msgid "Layered sand and charcoal. Murky water turns glassy."
-msgstr "砂と炭を重ねた層。にごった水がガラスのように澄む。"
+msgid "Layers of sand and charcoal help clear the water. Floating trash still needs collecting."
+msgstr "砂と炭で水が澄んでくる。浮いているゴミは別に集めよう。"
 
 #: data/research.json:nodes[pump_lines].name
 msgid "Shore Pumps"
@@ -30449,16 +30449,16 @@ msgid "Clear Springs"
 msgstr "澄んだ泉"
 
 #: data/research.json:nodes[irrigation].desc
-msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
-msgstr "古い泉がまた澄んで流れだす。湖が澄み、まわりの土地が早く緑になる。"
+msgid "Lake water clears a little. Plants grow faster, even far from shore."
+msgstr "湖の水が少し澄む。岸から離れた場所でも植物の育ちが速くなる。"
 
 #: data/research.json:nodes[field_notebook].name
 msgid "Field Notebook"
 msgstr "フィールドノート"
 
 #: data/research.json:nodes[field_notebook].desc
-msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
-msgstr "Lumiがきちんとメモを取りはじめる。研究が少し速くなる。"
+msgid "Lumi keeps his notes in order. They pay more, and new research takes less time."
+msgstr "Lumiがメモを整理する。メモの報酬が増え、新しい研究にかかる時間も短くなる。"
 
 #: data/research.json:nodes[conveyor].name
 msgid "Conveyor Belts"
@@ -30493,8 +30493,8 @@ msgid "Rocket Cargo"
 msgstr "ロケット貨物"
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Required for the Mk IV rocket."
-msgstr "Mk IVロケットに必要。"
+msgid "The optional Mk IV hull needs these plans. The Mk V already has its cargo pods."
+msgstr "追加のMk IVの船体が選べる。Mk Vのエンジンにはすでに貨物ポッドが付いている。"
 
 #: data/research.json:nodes[observatory].name
 msgid "Observatory Optics"
@@ -30549,8 +30549,8 @@ msgid "Dew Catchers"
 msgstr "つゆ集め"
 
 #: data/research.json:nodes[dew_condensers].desc
-msgid "Cold fins pull water out of the night air. Dry ground greens faster."
-msgstr "冷たいフィンが夜の空気から水を集める。かわいた地面が早く緑になる。"
+msgid "Cold fins catch the dew. Plants grow faster across the planet."
+msgstr "冷たいフィンで露を集める。惑星全体で植物の育ちが速くなる。"
 
 #: data/research.json:nodes[pump_works].name
 msgid "Pump Works"
@@ -34746,8 +34746,8 @@ msgid "Baler"
 msgstr "ベーラー"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
-msgstr "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりで売ろう。"
+msgid "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales."
+msgstr "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりでベールを燃やそう。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -34811,8 +34811,8 @@ msgid "Bale Pressure"
 msgstr "ベールの圧力"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "New bales are worth more."
-msgstr "新しく作るベールの価値が上がる。"
+msgid "Bales Lumi presses from now on are worth more."
+msgstr "これからLumiが作るベールの価値が上がる。"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -34827,8 +34827,8 @@ msgid "Auto Bale"
 msgstr "オートベール"
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
-msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、キューブは多くなる。"
+msgid "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself."
+msgstr "Lumiの収納がいっぱいになると自動でベールを作る。オフにすると自分でタイミングを選べる。"
 
 #: data/upgrades.json:upgrades[auto_collect].name
 msgid "Auto Collect"
@@ -34875,8 +34875,8 @@ msgid "Recycler Yield"
 msgstr "リサイクラー収率"
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "More Parts from every bale."
-msgstr "ベール1つから取れるパーツが増える。"
+msgid "Get more Parts from bales you put through the Recycler."
+msgstr "リサイクラーに入れたベールから、より多くのパーツが手に入る。"
 
 #: data/upgrades.json:upgrades[laser_reach].name
 msgid "Scoop Reach"
@@ -34907,8 +34907,8 @@ msgid "Hover Jets"
 msgstr "ホバージェット"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Stronger jets. Lumi floats across lakes."
-msgstr "より強いジェット。Lumiが湖の上を浮いて進める。"
+msgid "Lumi can hover over lakes. On Tidewell he can already do that without jets."
+msgstr "Lumiが湖の上を進めるようになる。Tidewellではジェットがなくても進める。"
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Slows overheating on hot worlds. The second level stops it completely."
@@ -48975,6 +48975,69 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
+#~ msgstr "スコップにやさしい青いガイドビーム。Lumiの手が少し遠くまで届く。"
+
+#~ msgid "Spread the beam into a fan. Each sweep catches more."
+#~ msgstr "ビームを扇形に広げる。ひと振りでもっと集まる。"
+
+#~ msgid "A small sorting comb in the intake. Cleaner bales are worth more."
+#~ msgstr "投入口に小さな仕分けくし。きれいなベールは価値が上がる。"
+
+#~ msgid "Loose bits hop toward the scoop on their own."
+#~ msgstr "ばらばらの破片がひとりでにスコップへ跳んでくる。"
+
+#~ msgid "Trash lifts, floats and glides into the chest."
+#~ msgstr "ゴミが浮かび上がり、ただよって、収納にすべりこむ。"
+
+#~ msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
+#~ msgstr "Lumiが基地の古い組立ロジックを書き換える。基地はまたロボットを作れるようになる：Scoopie。"
+
+#~ msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
+#~ msgstr "きれいな地面に植えるロボット、Seedlingが使えるようになる。すべてのScoopieに2つ目のグリッパーも付き、ゴミを速く拾える。"
+
+#~ msgid "Tighter presses on every Scoopie. Bigger, denser bales."
+#~ msgstr "すべてのScoopieのプレスを強化。より大きく、密度の高いベールに。"
+
+#~ msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
+#~ msgstr "片づけたヘックスにミントがひとりでに生える。さわやかな緑のかおりがただよう。"
+
+#~ msgid "Count the visitors. The bees are back: clean ground greens much faster."
+#~ msgstr "お客さんを数えよう。ミツバチが帰ってきた。きれいな地面が、ずっと早く緑になる。"
+
+#~ msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
+#~ msgstr "小さな生け垣がひとりでに育つ。鳥にはとまる場所がいるからね。きれいな地面がまたすこし早く緑になる。"
+
+#~ msgid "Layered sand and charcoal. Murky water turns glassy."
+#~ msgstr "砂と炭を重ねた層。にごった水がガラスのように澄む。"
+
+#~ msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
+#~ msgstr "古い泉がまた澄んで流れだす。湖が澄み、まわりの土地が早く緑になる。"
+
+#~ msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
+#~ msgstr "Lumiがきちんとメモを取りはじめる。研究が少し速くなる。"
+
+#~ msgid "Required for the Mk IV rocket."
+#~ msgstr "Mk IVロケットに必要。"
+
+#~ msgid "Cold fins pull water out of the night air. Dry ground greens faster."
+#~ msgstr "冷たいフィンが夜の空気から水を集める。かわいた地面が早く緑になる。"
+
+#~ msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+#~ msgstr "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりで売ろう。"
+
+#~ msgid "New bales are worth more."
+#~ msgstr "新しく作るベールの価値が上がる。"
+
+#~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
+#~ msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、キューブは多くなる。"
+
+#~ msgid "More Parts from every bale."
+#~ msgstr "ベール1つから取れるパーツが増える。"
+
+#~ msgid "Stronger jets. Lumi floats across lakes."
+#~ msgstr "より強いジェット。Lumiが湖の上を浮いて進める。"
 
 #~ msgid "Workbench fixed! Press %s at it to buy upgrades."
 #~ msgstr "作業台が直った！そばで%sを押してアップグレードを買おう。"

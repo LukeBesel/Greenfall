@@ -30303,16 +30303,16 @@ msgid "Scoop Beam"
 msgstr "Rayo de pala"
 
 #: data/research.json:nodes[scoop_beam].desc
-msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
-msgstr "Un suave rayo guía azul en la pala. Lumi llega un poco más lejos."
+msgid "Lumi can reach a little farther with his scoop."
+msgstr "Lumi llega un poco más lejos con la pala."
 
 #: data/research.json:nodes[wide_beam].name
 msgid "Wide Beam"
 msgstr "Rayo ancho"
 
 #: data/research.json:nodes[wide_beam].desc
-msgid "Spread the beam into a fan. Each sweep catches more."
-msgstr "Abre el rayo en abanico. Cada pasada atrapa más."
+msgid "The scoop covers a wider strip of ground when you aim."
+msgstr "Al apuntar, la pala abarca una franja más ancha."
 
 #: data/research.json:nodes[bigger_hopper].name
 msgid "Bigger Chest"
@@ -30327,40 +30327,40 @@ msgid "Auto-Sort"
 msgstr "Autoclasificación"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "A small sorting comb in the intake. Cleaner bales are worth more."
-msgstr "Un peinecito clasificador en la entrada. Las pacas más limpias valen más."
+msgid "Lumi earns more for his own bales and for loose trash at the bin."
+msgstr "Lumi gana más por sus propias pacas y por la basura suelta que lleva al contenedor."
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
 msgstr "Imán de campo"
 
 #: data/research.json:nodes[field_magnet].desc
-msgid "Loose bits hop toward the scoop on their own."
-msgstr "Los trocitos sueltos saltan solos hacia la pala."
+msgid "Loose trash slides closer while Lumi uses his scoop."
+msgstr "La basura suelta se acerca mientras Lumi usa la pala."
 
 #: data/research.json:nodes[tractor_beam].name
 msgid "Tractor Beam"
 msgstr "Rayo tractor"
 
 #: data/research.json:nodes[tractor_beam].desc
-msgid "Trash lifts, floats and glides into the chest."
-msgstr "La basura se eleva, flota y se desliza dentro del cofre."
+msgid "Lumi picks up trash faster and can reach farther."
+msgstr "Lumi recoge basura más rápido y llega más lejos con la pala."
 
 #: data/research.json:nodes[salvage_logic].name
 msgid "Salvage Logic"
 msgstr "Lógica de rescate"
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
-msgstr "Lumi reescribe la vieja lógica de montaje de la base. La base puede volver a construir un robot: el Scoopie."
+msgid "Build a Scoopie at the base. Scoopies and Haul Bugs get faster motors."
+msgstr "Construye un Scoopie en la base. Los Scoopie y los Haul Bug reciben motores más rápidos."
 
 #: data/research.json:nodes[seedling_blueprint].name
 msgid "Seedling Blueprint"
 msgstr "Plano del Seedling"
 
 #: data/research.json:nodes[seedling_blueprint].desc
-msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
-msgstr "Desbloquea el Seedling, un robot que planta en el suelo limpio. Cada Scoopie recibe además una segunda pinza y recoge la basura más rápido."
+msgid "Build a Seedling to plant on clean ground. Scoopies pick up trash faster, too."
+msgstr "Construye un Seedling para plantar en suelo limpio. Los Scoopie también recogen basura más rápido."
 
 #: data/research.json:nodes[drip_blueprint].name
 msgid "Drip Blueprint"
@@ -30375,8 +30375,8 @@ msgid "Bale Tuning"
 msgstr "Ajuste de pacas"
 
 #: data/research.json:nodes[bale_tuning].desc
-msgid "Tighter presses on every Scoopie. Bigger, denser bales."
-msgstr "Prensas más ajustadas en cada Scoopie. Pacas más grandes y densas."
+msgid "Scoopies can carry more trash. Each load makes a more valuable bale."
+msgstr "Los Scoopie llevan más basura. Cada carga produce una paca más valiosa."
 
 #: data/research.json:nodes[multibot_blueprint].name
 msgid "Multibot Blueprint"
@@ -30411,24 +30411,24 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "Las ortigas brotan solas en suelo limpio. Pican, pero a la tierra le gustan."
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
-msgstr "La menta brota sola en los hexágonos despejados. Un olor fresco y verde flota sobre ellos."
+msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+msgstr "En Verdance y Tidewell puede brotar menta silvestre en el suelo limpio."
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
 msgstr "Censo de polinizadores"
 
 #: data/research.json:nodes[pollinator_survey].desc
-msgid "Count the visitors. The bees are back: clean ground greens much faster."
-msgstr "Cuenta a los visitantes. Las abejas han vuelto: el suelo limpio reverdece mucho más rápido."
+msgid "Clean ground greens much faster and field notes pay more."
+msgstr "El suelo limpio reverdece mucho antes y las notas de campo valen más."
 
 #: data/research.json:nodes[hedgerows].name
 msgid "Hedgerows"
 msgstr "Setos"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
-msgstr "Pequeños setos crecen solos. Los pájaros necesitarán dónde posarse. El suelo limpio reverdece otro poco más rápido."
+msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+msgstr "Brotan pequeños setos. El suelo limpio reverdece antes incluso en Rime, donde no crecen setos."
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -30467,8 +30467,8 @@ msgid "Silt Filters"
 msgstr "Filtros de limo"
 
 #: data/research.json:nodes[silt_filters].desc
-msgid "Layered sand and charcoal. Murky water turns glassy."
-msgstr "Capas de arena y carbón. El agua turbia se vuelve cristalina."
+msgid "Layers of sand and charcoal help clear the water. Floating trash still needs collecting."
+msgstr "La arena y el carbón aclaran el agua. Aún hay que recoger la basura que flota."
 
 #: data/research.json:nodes[pump_lines].name
 msgid "Shore Pumps"
@@ -30483,16 +30483,16 @@ msgid "Clear Springs"
 msgstr "Manantiales claros"
 
 #: data/research.json:nodes[irrigation].desc
-msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
-msgstr "Los viejos manantiales vuelven a correr limpios. Los lagos se aclaran y la tierra alrededor reverdece más rápido."
+msgid "Lake water clears a little. Plants grow faster, even far from shore."
+msgstr "Los lagos se aclaran un poco. Las plantas crecen más rápido, incluso lejos de la orilla."
 
 #: data/research.json:nodes[field_notebook].name
 msgid "Field Notebook"
 msgstr "Cuaderno de campo"
 
 #: data/research.json:nodes[field_notebook].desc
-msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
-msgstr "Lumi empieza a tomar notas ordenadas. La investigación va algo más rápido."
+msgid "Lumi keeps his notes in order. They pay more, and new research takes less time."
+msgstr "Lumi pone en orden sus notas. Valen más y las nuevas investigaciones tardan menos."
 
 #: data/research.json:nodes[conveyor].name
 msgid "Conveyor Belts"
@@ -30527,8 +30527,8 @@ msgid "Rocket Cargo"
 msgstr "Carga del cohete"
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Required for the Mk IV rocket."
-msgstr "Necesario para el cohete Mk IV."
+msgid "The optional Mk IV hull needs these plans. The Mk V already has its cargo pods."
+msgstr "Desbloquea el casco opcional Mk IV. El motor Mk V ya incluye sus cápsulas de carga."
 
 #: data/research.json:nodes[observatory].name
 msgid "Observatory Optics"
@@ -30583,8 +30583,8 @@ msgid "Dew Catchers"
 msgstr "Captadores de rocío"
 
 #: data/research.json:nodes[dew_condensers].desc
-msgid "Cold fins pull water out of the night air. Dry ground greens faster."
-msgstr "Aletas frías sacan agua del aire nocturno. El suelo seco reverdece más rápido."
+msgid "Cold fins catch the dew. Plants grow faster across the planet."
+msgstr "Las aletas frías recogen el rocío. Las plantas crecen más rápido en todo el planeta."
 
 #: data/research.json:nodes[pump_works].name
 msgid "Pump Works"
@@ -34780,8 +34780,8 @@ msgid "Baler"
 msgstr "Empacadora"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
-msgstr "Prensa la basura en pacas. Hazlo al ver la marca para ganar un extra. Véndelas en la báscula junto al contenedor."
+msgid "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales."
+msgstr "Prensa la basura en pacas. Hazlo al ver la marca para ganar un extra. La báscula junto al contenedor quema las pacas."
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -34845,8 +34845,8 @@ msgid "Bale Pressure"
 msgstr "Presión de prensado"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "New bales are worth more."
-msgstr "Las pacas nuevas valen más."
+msgid "Bales Lumi presses from now on are worth more."
+msgstr "Las pacas que prense Lumi a partir de ahora valdrán más."
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -34861,8 +34861,8 @@ msgid "Auto Bale"
 msgstr "Paca automática"
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
-msgstr "Prensa la paca automáticamente cuando el cofre está lleno. Una paca perfecta prensada a mano sigue dando más cubos."
+msgid "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself."
+msgstr "Prensa una paca cuando se llena el cofre de Lumi. Desactívala para elegir cuándo prensar."
 
 #: data/upgrades.json:upgrades[auto_collect].name
 msgid "Auto Collect"
@@ -34909,8 +34909,8 @@ msgid "Recycler Yield"
 msgstr "Rendimiento de recicladora"
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "More Parts from every bale."
-msgstr "Más piezas de cada paca."
+msgid "Get more Parts from bales you put through the Recycler."
+msgstr "Consigue más Piezas por las pacas que pasan por la Recicladora."
 
 #: data/upgrades.json:upgrades[laser_reach].name
 msgid "Scoop Reach"
@@ -34941,8 +34941,8 @@ msgid "Hover Jets"
 msgstr "Jets de flotación"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Stronger jets. Lumi floats across lakes."
-msgstr "Jets más potentes. Lumi flota sobre los lagos."
+msgid "Lumi can hover over lakes. On Tidewell he can already do that without jets."
+msgstr "Lumi puede flotar sobre los lagos. En Tidewell ya lo hace sin propulsores."
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Slows overheating on hot worlds. The second level stops it completely."
@@ -49009,6 +49009,69 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
+#~ msgstr "Un suave rayo guía azul en la pala. Lumi llega un poco más lejos."
+
+#~ msgid "Spread the beam into a fan. Each sweep catches more."
+#~ msgstr "Abre el rayo en abanico. Cada pasada atrapa más."
+
+#~ msgid "A small sorting comb in the intake. Cleaner bales are worth more."
+#~ msgstr "Un peinecito clasificador en la entrada. Las pacas más limpias valen más."
+
+#~ msgid "Loose bits hop toward the scoop on their own."
+#~ msgstr "Los trocitos sueltos saltan solos hacia la pala."
+
+#~ msgid "Trash lifts, floats and glides into the chest."
+#~ msgstr "La basura se eleva, flota y se desliza dentro del cofre."
+
+#~ msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
+#~ msgstr "Lumi reescribe la vieja lógica de montaje de la base. La base puede volver a construir un robot: el Scoopie."
+
+#~ msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
+#~ msgstr "Desbloquea el Seedling, un robot que planta en el suelo limpio. Cada Scoopie recibe además una segunda pinza y recoge la basura más rápido."
+
+#~ msgid "Tighter presses on every Scoopie. Bigger, denser bales."
+#~ msgstr "Prensas más ajustadas en cada Scoopie. Pacas más grandes y densas."
+
+#~ msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
+#~ msgstr "La menta brota sola en los hexágonos despejados. Un olor fresco y verde flota sobre ellos."
+
+#~ msgid "Count the visitors. The bees are back: clean ground greens much faster."
+#~ msgstr "Cuenta a los visitantes. Las abejas han vuelto: el suelo limpio reverdece mucho más rápido."
+
+#~ msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
+#~ msgstr "Pequeños setos crecen solos. Los pájaros necesitarán dónde posarse. El suelo limpio reverdece otro poco más rápido."
+
+#~ msgid "Layered sand and charcoal. Murky water turns glassy."
+#~ msgstr "Capas de arena y carbón. El agua turbia se vuelve cristalina."
+
+#~ msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
+#~ msgstr "Los viejos manantiales vuelven a correr limpios. Los lagos se aclaran y la tierra alrededor reverdece más rápido."
+
+#~ msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
+#~ msgstr "Lumi empieza a tomar notas ordenadas. La investigación va algo más rápido."
+
+#~ msgid "Required for the Mk IV rocket."
+#~ msgstr "Necesario para el cohete Mk IV."
+
+#~ msgid "Cold fins pull water out of the night air. Dry ground greens faster."
+#~ msgstr "Aletas frías sacan agua del aire nocturno. El suelo seco reverdece más rápido."
+
+#~ msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+#~ msgstr "Prensa la basura en pacas. Hazlo al ver la marca para ganar un extra. Véndelas en la báscula junto al contenedor."
+
+#~ msgid "New bales are worth more."
+#~ msgstr "Las pacas nuevas valen más."
+
+#~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
+#~ msgstr "Prensa la paca automáticamente cuando el cofre está lleno. Una paca perfecta prensada a mano sigue dando más cubos."
+
+#~ msgid "More Parts from every bale."
+#~ msgstr "Más piezas de cada paca."
+
+#~ msgid "Stronger jets. Lumi floats across lakes."
+#~ msgstr "Jets más potentes. Lumi flota sobre los lagos."
 
 #~ msgid "Workbench fixed! Press %s at it to buy upgrades."
 #~ msgstr "¡Banco de trabajo arreglado! Pulsa %s en él para comprar mejoras."

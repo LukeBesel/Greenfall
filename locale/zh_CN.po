@@ -30269,16 +30269,16 @@ msgid "Scoop Beam"
 msgstr "铲取光束"
 
 #: data/research.json:nodes[scoop_beam].desc
-msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
-msgstr "铲子上多了一道柔和的蓝色引导光束。Lumi 能再往远处铲一点。"
+msgid "Lumi can reach a little farther with his scoop."
+msgstr "Lumi 的铲子能伸得更远一些。"
 
 #: data/research.json:nodes[wide_beam].name
 msgid "Wide Beam"
 msgstr "宽光束"
 
 #: data/research.json:nodes[wide_beam].desc
-msgid "Spread the beam into a fan. Each sweep catches more."
-msgstr "把光束展开成扇形。每次扫过都能抓到更多。"
+msgid "The scoop covers a wider strip of ground when you aim."
+msgstr "用铲子瞄准时，能覆盖更宽的地面。"
 
 #: data/research.json:nodes[bigger_hopper].name
 msgid "Bigger Chest"
@@ -30293,40 +30293,40 @@ msgid "Auto-Sort"
 msgstr "自动分拣"
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "A small sorting comb in the intake. Cleaner bales are worth more."
-msgstr "进料口里的一把小分拣梳。捆包更干净，也更值钱。"
+msgid "Lumi earns more for his own bales and for loose trash at the bin."
+msgstr "Lumi 自己压的捆包和直接倒进垃圾箱的散装垃圾都更值钱。"
 
 #: data/research.json:nodes[field_magnet].name
 msgid "Field Magnet"
 msgstr "野外磁铁"
 
 #: data/research.json:nodes[field_magnet].desc
-msgid "Loose bits hop toward the scoop on their own."
-msgstr "散落的小东西会自己跳向铲子。"
+msgid "Loose trash slides closer while Lumi uses his scoop."
+msgstr "Lumi 使用铲子时，散落的垃圾会被吸过来。"
 
 #: data/research.json:nodes[tractor_beam].name
 msgid "Tractor Beam"
 msgstr "牵引光束"
 
 #: data/research.json:nodes[tractor_beam].desc
-msgid "Trash lifts, floats and glides into the chest."
-msgstr "垃圾升起、漂浮，然后滑进胸舱。"
+msgid "Lumi picks up trash faster and can reach farther."
+msgstr "Lumi 铲得更快，够得更远。"
 
 #: data/research.json:nodes[salvage_logic].name
 msgid "Salvage Logic"
 msgstr "回收逻辑"
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
-msgstr "Lumi 重写了基地陈旧的组装逻辑。基地又能制造机器人了：Scoopie。"
+msgid "Build a Scoopie at the base. Scoopies and Haul Bugs get faster motors."
+msgstr "可以在基地制造 Scoopie。Scoopie 和 Haul Bug 的马达也会提速。"
 
 #: data/research.json:nodes[seedling_blueprint].name
 msgid "Seedling Blueprint"
 msgstr "Seedling 蓝图"
 
 #: data/research.json:nodes[seedling_blueprint].desc
-msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
-msgstr "解锁 Seedling，一种在干净土地上种植的机器人。每台 Scoopie 还会多一只抓手，捡垃圾更快。"
+msgid "Build a Seedling to plant on clean ground. Scoopies pick up trash faster, too."
+msgstr "可以制造 Seedling 在干净的地面上种植。Scoopie 收垃圾的速度也会提高。"
 
 #: data/research.json:nodes[drip_blueprint].name
 msgid "Drip Blueprint"
@@ -30341,8 +30341,8 @@ msgid "Bale Tuning"
 msgstr "捆包调校"
 
 #: data/research.json:nodes[bale_tuning].desc
-msgid "Tighter presses on every Scoopie. Bigger, denser bales."
-msgstr "为每台 Scoopie 换上更紧的压机。捆包更大、更密实。"
+msgid "Scoopies can carry more trash. Each load makes a more valuable bale."
+msgstr "Scoopie 能装更多垃圾，压出的捆包也更值钱。"
 
 #: data/research.json:nodes[multibot_blueprint].name
 msgid "Multibot Blueprint"
@@ -30377,24 +30377,24 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr "荨麻会在干净的土地上自己长出来。它们扎人，但土壤喜欢它们。"
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
-msgstr "薄荷会在清理过的六角格上自己长出来。空气里飘着清新的薄荷香。"
+msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
+msgstr "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
 
 #: data/research.json:nodes[pollinator_survey].name
 msgid "Pollinator Survey"
 msgstr "传粉者调查"
 
 #: data/research.json:nodes[pollinator_survey].desc
-msgid "Count the visitors. The bees are back: clean ground greens much faster."
-msgstr "数一数访客。蜜蜂回来了：干净的土地变绿快多了。"
+msgid "Clean ground greens much faster and field notes pay more."
+msgstr "干净的土地会更快变绿，野外笔记也更值钱。"
 
 #: data/research.json:nodes[hedgerows].name
 msgid "Hedgerows"
 msgstr "树篱"
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
-msgstr "小树篱会自己长出来。鸟儿需要地方落脚。干净的土地变绿又快了一点。"
+msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
+msgstr "小树篱开始生根。干净的土地会更快变绿，就连长不出树篱的 Rime 也一样。"
 
 #: data/research.json:nodes[evergreens].name
 msgid "Evergreen Saplings"
@@ -30433,8 +30433,8 @@ msgid "Silt Filters"
 msgstr "淤泥过滤器"
 
 #: data/research.json:nodes[silt_filters].desc
-msgid "Layered sand and charcoal. Murky water turns glassy."
-msgstr "层层沙子和木炭。浑浊的水变得清澈透亮。"
+msgid "Layers of sand and charcoal help clear the water. Floating trash still needs collecting."
+msgstr "沙子和木炭能让水变清。漂在水上的垃圾仍要打捞。"
 
 #: data/research.json:nodes[pump_lines].name
 msgid "Shore Pumps"
@@ -30449,16 +30449,16 @@ msgid "Clear Springs"
 msgstr "清泉"
 
 #: data/research.json:nodes[irrigation].desc
-msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
-msgstr "老泉水又变清了。湖水清澈起来，周围的土地变绿更快。"
+msgid "Lake water clears a little. Plants grow faster, even far from shore."
+msgstr "湖水变得更清澈。即使远离湖岸，植物也会长得更快。"
 
 #: data/research.json:nodes[field_notebook].name
 msgid "Field Notebook"
 msgstr "野外笔记本"
 
 #: data/research.json:nodes[field_notebook].desc
-msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
-msgstr "Lumi 开始把笔记记得整整齐齐。研究会快一点。"
+msgid "Lumi keeps his notes in order. They pay more, and new research takes less time."
+msgstr "Lumi 整理好笔记。笔记的回报更高，新研究的用时也更短。"
 
 #: data/research.json:nodes[conveyor].name
 msgid "Conveyor Belts"
@@ -30493,8 +30493,8 @@ msgid "Rocket Cargo"
 msgstr "火箭货运"
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Required for the Mk IV rocket."
-msgstr "Mk IV 火箭需要它。"
+msgid "The optional Mk IV hull needs these plans. The Mk V already has its cargo pods."
+msgstr "解锁可选的 Mk IV 船体。Mk V 引擎已经配有这些货舱。"
 
 #: data/research.json:nodes[observatory].name
 msgid "Observatory Optics"
@@ -30549,8 +30549,8 @@ msgid "Dew Catchers"
 msgstr "集露器"
 
 #: data/research.json:nodes[dew_condensers].desc
-msgid "Cold fins pull water out of the night air. Dry ground greens faster."
-msgstr "冰冷的散热片从夜晚的空气里收集水分。干燥的土地变绿更快。"
+msgid "Cold fins catch the dew. Plants grow faster across the planet."
+msgstr "冷却片收集露水。整颗星球上的植物都会长得更快。"
 
 #: data/research.json:nodes[pump_works].name
 msgid "Pump Works"
@@ -34746,8 +34746,8 @@ msgid "Baler"
 msgstr "打包机"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
-msgstr "把垃圾压成捆包。出现对勾时按下可得奖励。把捆包拿到垃圾桶旁的磅秤上卖掉。"
+msgid "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales."
+msgstr "把垃圾压成捆包。出现对勾时按下可得奖励。垃圾桶旁的磅秤会烧掉捆包。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -34811,8 +34811,8 @@ msgid "Bale Pressure"
 msgstr "捆包压力"
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "New bales are worth more."
-msgstr "新压的捆包更值钱。"
+msgid "Bales Lumi presses from now on are worth more."
+msgstr "今后 Lumi 压出的捆包更值钱。"
 
 #: data/upgrades.json:upgrades[scoop_speed].name
 msgid "Scoop Speed"
@@ -34827,8 +34827,8 @@ msgid "Auto Bale"
 msgstr "自动捆包"
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
-msgstr "胸舱装满时自动压成捆包。自己动手压出的完美捆包还是能变出更多方块。"
+msgid "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself."
+msgstr "Lumi 的胸舱装满时自动压成捆包。关掉自动模式，就能自己把握时机。"
 
 #: data/upgrades.json:upgrades[auto_collect].name
 msgid "Auto Collect"
@@ -34875,8 +34875,8 @@ msgid "Recycler Yield"
 msgstr "回收炉产出"
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "More Parts from every bale."
-msgstr "每个捆包变出更多零件。"
+msgid "Get more Parts from bales you put through the Recycler."
+msgstr "放进回收炉的捆包能产出更多零件。"
 
 #: data/upgrades.json:upgrades[laser_reach].name
 msgid "Scoop Reach"
@@ -34907,8 +34907,8 @@ msgid "Hover Jets"
 msgstr "悬浮喷口"
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Stronger jets. Lumi floats across lakes."
-msgstr "更强的喷口。Lumi 能飘过湖面。"
+msgid "Lumi can hover over lakes. On Tidewell he can already do that without jets."
+msgstr "Lumi 能悬浮在湖面上。在 Tidewell，他不用喷气装置也能做到。"
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
 msgid "Slows overheating on hot worlds. The second level stops it completely."
@@ -48975,6 +48975,69 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
+#~ msgstr "铲子上多了一道柔和的蓝色引导光束。Lumi 能再往远处铲一点。"
+
+#~ msgid "Spread the beam into a fan. Each sweep catches more."
+#~ msgstr "把光束展开成扇形。每次扫过都能抓到更多。"
+
+#~ msgid "A small sorting comb in the intake. Cleaner bales are worth more."
+#~ msgstr "进料口里的一把小分拣梳。捆包更干净，也更值钱。"
+
+#~ msgid "Loose bits hop toward the scoop on their own."
+#~ msgstr "散落的小东西会自己跳向铲子。"
+
+#~ msgid "Trash lifts, floats and glides into the chest."
+#~ msgstr "垃圾升起、漂浮，然后滑进胸舱。"
+
+#~ msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
+#~ msgstr "Lumi 重写了基地陈旧的组装逻辑。基地又能制造机器人了：Scoopie。"
+
+#~ msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
+#~ msgstr "解锁 Seedling，一种在干净土地上种植的机器人。每台 Scoopie 还会多一只抓手，捡垃圾更快。"
+
+#~ msgid "Tighter presses on every Scoopie. Bigger, denser bales."
+#~ msgstr "为每台 Scoopie 换上更紧的压机。捆包更大、更密实。"
+
+#~ msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
+#~ msgstr "薄荷会在清理过的六角格上自己长出来。空气里飘着清新的薄荷香。"
+
+#~ msgid "Count the visitors. The bees are back: clean ground greens much faster."
+#~ msgstr "数一数访客。蜜蜂回来了：干净的土地变绿快多了。"
+
+#~ msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
+#~ msgstr "小树篱会自己长出来。鸟儿需要地方落脚。干净的土地变绿又快了一点。"
+
+#~ msgid "Layered sand and charcoal. Murky water turns glassy."
+#~ msgstr "层层沙子和木炭。浑浊的水变得清澈透亮。"
+
+#~ msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
+#~ msgstr "老泉水又变清了。湖水清澈起来，周围的土地变绿更快。"
+
+#~ msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
+#~ msgstr "Lumi 开始把笔记记得整整齐齐。研究会快一点。"
+
+#~ msgid "Required for the Mk IV rocket."
+#~ msgstr "Mk IV 火箭需要它。"
+
+#~ msgid "Cold fins pull water out of the night air. Dry ground greens faster."
+#~ msgstr "冰冷的散热片从夜晚的空气里收集水分。干燥的土地变绿更快。"
+
+#~ msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+#~ msgstr "把垃圾压成捆包。出现对勾时按下可得奖励。把捆包拿到垃圾桶旁的磅秤上卖掉。"
+
+#~ msgid "New bales are worth more."
+#~ msgstr "新压的捆包更值钱。"
+
+#~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
+#~ msgstr "胸舱装满时自动压成捆包。自己动手压出的完美捆包还是能变出更多方块。"
+
+#~ msgid "More Parts from every bale."
+#~ msgstr "每个捆包变出更多零件。"
+
+#~ msgid "Stronger jets. Lumi floats across lakes."
+#~ msgstr "更强的喷口。Lumi 能飘过湖面。"
 
 #~ msgid "Workbench fixed! Press %s at it to buy upgrades."
 #~ msgstr "工作台修好了！在它旁边按 %s 购买升级。"

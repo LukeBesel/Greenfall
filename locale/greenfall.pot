@@ -29591,7 +29591,7 @@ msgid "Scoop Beam"
 msgstr ""
 
 #: data/research.json:nodes[scoop_beam].desc
-msgid "A soft blue guide beam on the scoop. Lumi reaches a little further."
+msgid "Lumi can reach a little farther with his scoop."
 msgstr ""
 
 #: data/research.json:nodes[wide_beam].name
@@ -29599,7 +29599,7 @@ msgid "Wide Beam"
 msgstr ""
 
 #: data/research.json:nodes[wide_beam].desc
-msgid "Spread the beam into a fan. Each sweep catches more."
+msgid "The scoop covers a wider strip of ground when you aim."
 msgstr ""
 
 #: data/research.json:nodes[bigger_hopper].name
@@ -29615,7 +29615,7 @@ msgid "Auto-Sort"
 msgstr ""
 
 #: data/research.json:nodes[auto_sort].desc
-msgid "A small sorting comb in the intake. Cleaner bales are worth more."
+msgid "Lumi earns more for his own bales and for loose trash at the bin."
 msgstr ""
 
 #: data/research.json:nodes[field_magnet].name
@@ -29623,7 +29623,7 @@ msgid "Field Magnet"
 msgstr ""
 
 #: data/research.json:nodes[field_magnet].desc
-msgid "Loose bits hop toward the scoop on their own."
+msgid "Loose trash slides closer while Lumi uses his scoop."
 msgstr ""
 
 #: data/research.json:nodes[tractor_beam].name
@@ -29631,7 +29631,7 @@ msgid "Tractor Beam"
 msgstr ""
 
 #: data/research.json:nodes[tractor_beam].desc
-msgid "Trash lifts, floats and glides into the chest."
+msgid "Lumi picks up trash faster and can reach farther."
 msgstr ""
 
 #: data/research.json:nodes[salvage_logic].name
@@ -29639,7 +29639,7 @@ msgid "Salvage Logic"
 msgstr ""
 
 #: data/research.json:nodes[salvage_logic].desc
-msgid "Lumi rewrites the base's old assembly logic. The base can build a robot again: the Scoopie."
+msgid "Build a Scoopie at the base. Scoopies and Haul Bugs get faster motors."
 msgstr ""
 
 #: data/research.json:nodes[seedling_blueprint].name
@@ -29647,7 +29647,7 @@ msgid "Seedling Blueprint"
 msgstr ""
 
 #: data/research.json:nodes[seedling_blueprint].desc
-msgid "Opens the Seedling, a robot that plants clean ground. Every Scoopie also gets a second gripper and picks up trash faster."
+msgid "Build a Seedling to plant on clean ground. Scoopies pick up trash faster, too."
 msgstr ""
 
 #: data/research.json:nodes[drip_blueprint].name
@@ -29663,7 +29663,7 @@ msgid "Bale Tuning"
 msgstr ""
 
 #: data/research.json:nodes[bale_tuning].desc
-msgid "Tighter presses on every Scoopie. Bigger, denser bales."
+msgid "Scoopies can carry more trash. Each load makes a more valuable bale."
 msgstr ""
 
 #: data/research.json:nodes[multibot_blueprint].name
@@ -29699,7 +29699,7 @@ msgid "Nettles come up by themselves on clean ground. They sting, but the soil l
 msgstr ""
 
 #: data/research.json:nodes[wild_mint].desc
-msgid "Mint comes up on its own over the cleared hexes. A fresh green smell drifts over them."
+msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
 msgstr ""
 
 #: data/research.json:nodes[pollinator_survey].name
@@ -29707,7 +29707,7 @@ msgid "Pollinator Survey"
 msgstr ""
 
 #: data/research.json:nodes[pollinator_survey].desc
-msgid "Count the visitors. The bees are back: clean ground greens much faster."
+msgid "Clean ground greens much faster and field notes pay more."
 msgstr ""
 
 #: data/research.json:nodes[hedgerows].name
@@ -29715,7 +29715,7 @@ msgid "Hedgerows"
 msgstr ""
 
 #: data/research.json:nodes[hedgerows].desc
-msgid "Little hedges grow in by themselves. Birds will need somewhere to sit. Clean ground greens a little faster again."
+msgid "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow."
 msgstr ""
 
 #: data/research.json:nodes[evergreens].name
@@ -29755,7 +29755,7 @@ msgid "Silt Filters"
 msgstr ""
 
 #: data/research.json:nodes[silt_filters].desc
-msgid "Layered sand and charcoal. Murky water turns glassy."
+msgid "Layers of sand and charcoal help clear the water. Floating trash still needs collecting."
 msgstr ""
 
 #: data/research.json:nodes[pump_lines].name
@@ -29771,7 +29771,7 @@ msgid "Clear Springs"
 msgstr ""
 
 #: data/research.json:nodes[irrigation].desc
-msgid "The old springs run clean again. The lakes clear, and the land round them greens faster."
+msgid "Lake water clears a little. Plants grow faster, even far from shore."
 msgstr ""
 
 #: data/research.json:nodes[field_notebook].name
@@ -29779,7 +29779,7 @@ msgid "Field Notebook"
 msgstr ""
 
 #: data/research.json:nodes[field_notebook].desc
-msgid "Lumi starts keeping tidy notes. Research goes a bit quicker."
+msgid "Lumi keeps his notes in order. They pay more, and new research takes less time."
 msgstr ""
 
 #: data/research.json:nodes[conveyor].name
@@ -29815,7 +29815,7 @@ msgid "Rocket Cargo"
 msgstr ""
 
 #: data/research.json:nodes[rocket_cargo].desc
-msgid "Required for the Mk IV rocket."
+msgid "The optional Mk IV hull needs these plans. The Mk V already has its cargo pods."
 msgstr ""
 
 #: data/research.json:nodes[observatory].name
@@ -29871,7 +29871,7 @@ msgid "Dew Catchers"
 msgstr ""
 
 #: data/research.json:nodes[dew_condensers].desc
-msgid "Cold fins pull water out of the night air. Dry ground greens faster."
+msgid "Cold fins catch the dew. Plants grow faster across the planet."
 msgstr ""
 
 #: data/research.json:nodes[pump_works].name
@@ -33967,7 +33967,7 @@ msgid "Baler"
 msgstr ""
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+msgid "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales."
 msgstr ""
 
 #: data/upgrades.json:upgrades[lift_strength].name
@@ -34032,7 +34032,7 @@ msgid "Bale Pressure"
 msgstr ""
 
 #: data/upgrades.json:upgrades[compactor_pressure].desc
-msgid "New bales are worth more."
+msgid "Bales Lumi presses from now on are worth more."
 msgstr ""
 
 #: data/upgrades.json:upgrades[scoop_speed].name
@@ -34048,7 +34048,7 @@ msgid "Auto Bale"
 msgstr ""
 
 #: data/upgrades.json:upgrades[auto_compactor].desc
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand still makes more cubes."
+msgid "Presses a bale when Lumi's chest fills. Switch it off to time each press yourself."
 msgstr ""
 
 #: data/upgrades.json:upgrades[auto_collect].name
@@ -34096,7 +34096,7 @@ msgid "Recycler Yield"
 msgstr ""
 
 #: data/upgrades.json:upgrades[recycler_yield].desc
-msgid "More Parts from every bale."
+msgid "Get more Parts from bales you put through the Recycler."
 msgstr ""
 
 #: data/upgrades.json:upgrades[laser_reach].name
@@ -34128,7 +34128,7 @@ msgid "Hover Jets"
 msgstr ""
 
 #: data/upgrades.json:upgrades[hover_jets].desc
-msgid "Stronger jets. Lumi floats across lakes."
+msgid "Lumi can hover over lakes. On Tidewell he can already do that without jets."
 msgstr ""
 
 #: data/upgrades.json:upgrades[air_conditioner].desc
