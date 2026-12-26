@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:38 UTC
+26 December 2026 · 15:39 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -177,7 +177,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G181 · parts-travel-g181 | `team/astra-parts-travel-g181` · [9664bb20c](https://github.com/LukeBesel/Greenfall/commit/9664bb20c050425bb6f143f1fd21bb2834ab434e) | DONE | [#619](https://github.com/LukeBesel/Greenfall/pull/619) | Claude marked this merged. Two readers. First flight and survey, shared, separate and returned worlds, 35,712 modeled comparisons and 24 translations. X01 already used the shorter branch name. | Astra had no runner. | None |
 | X07 · weather-turn | `team/astra-weather-turn` · [a54b5ca8c](https://github.com/LukeBesel/Greenfall/commit/a54b5ca8c88df9846e962e91967ee8560d47157b) | DONE | [#624](https://github.com/LukeBesel/Greenfall/pull/624) | Claude marked this merged. Two readers. 110,592 modeled combinations, 27 spells. Six GUT cases written, including camera and heard-at-save thresholds. | Astra had no runner. | None |
 | G166 · data-doc | `team/astra-data-doc` | claimed | — | None, starting at `5fccc9a61` | Every file is named; every reader exists | None |
-| G176 · late-favour-order | `team/astra-late-favour-order` | claimed | — | None, starting at `0972f5e15` | All 66 bases in one table | None |
+| G176 · late-favour-order | `team/astra-late-favour-order` · [356e0da5b](https://github.com/LukeBesel/Greenfall/commit/356e0da5bd7accd037c3e59afebd6febb8cdcbb0) | CODE READY | [#633](https://github.com/LukeBesel/Greenfall/pull/633) | Two readers. Independent checks on all 66 site/order pairs, 32 favour hosts, 12 races, 3 yard games and site finds. Five double hosts, zero triples, 31 gaps. | Docs only. Verify route and board availability through flight, save and return with a game runner. | Reserve Pipe Bend for G203. |
 | G157 · calm-check | `team/astra-calm-check` · [e5c49e7dc](https://github.com/LukeBesel/Greenfall/commit/e5c49e7dc4f0db5f6813aff2124945ee04feb3dc) | DONE | [#631](https://github.com/LukeBesel/Greenfall/pull/631) | Claude marked this merged. Two readers. One file per commit. Verified 958 locations in 408 files, 564,300 modeled grain samples, 192 train cases. Nine GUT cases, 78 assertions authored. | Astra had no runner. | None |
 | G160 · arrival-lines | `team/astra-arrival-lines` | claimed | — | None, starting at `5fccc9a61` | A table of old and new; each named thing exists at that base | None |
 | G196 · rime-between-bases | `team/astra-rime-between-bases` · [3a9c938f5](https://github.com/LukeBesel/Greenfall/commit/3a9c938f5d27e9f1ef4f289e47be2dfeb69becef) | DONE | [#629](https://github.com/LukeBesel/Greenfall/pull/629) | Claude marked this merged. Two readers. All 16 sites and 15 remote jobs, 219 source/data checks. Orders 5–11 each already have a job, with one optional Pipe Bend idea. | Astra had no runner. | None |
