@@ -62,6 +62,8 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 			_depot(m)
 		"hub_relay":
 			_relay(m)
+		"hub_coldstore":
+			_coldstore(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -339,3 +341,28 @@ static func _relay(m: Mount) -> void:
 	m.box(m.frozen, "snow", Vector3(-1.54, 22.83, 0.017), Vector3(0.67, 0.18, 0.6))
 	m.box(m.awake, "lamp_red", Vector3(5.16, 22.45, 0), Vector3(0.22, 0.22, 0.22))
 	m.box(m.future, "cream", Vector3(-1.44, 22.45, -0.34), Vector3(1.07, 0.69, 0.12))
+
+
+## Store Stack. Slatted cold-air intake. The exhaust and the ladder stay clear.
+static func _coldstore(m: Mount) -> void:
+	m.pipe(m.fixed, "dark", Vector3(0, 12.14, 0), Vector3(0, 12.57, 0), 0.62, 10)
+	m.pipe(m.fixed, "dark", Vector3(0, 14.78, 0), Vector3(0, 15.24, 0), 0.63, 10)
+	m.pipe(m.fixed, "steel", Vector3(0, 14.2, 0), Vector3(1.65, 14.2, 0), 0.67, 12)
+	m.pipe(m.fixed, "navy", Vector3(0.74, 14.2, 0), Vector3(0.92, 14.2, 0), 0.735, 12)
+	m.pipe(m.fixed, "steel", Vector3(0.25, 12.38, -0.43), Vector3(2.72, 13.12, -0.65), 0.096, 6)
+	m.box(m.fixed, "navy", Vector3(2.06, 14.04, -0.72), Vector3(1.79, 2.12, 0.15))
+	m.pipe(m.fixed, "steel", Vector3(0.25, 12.38, 0.43), Vector3(2.72, 13.12, 0.65), 0.096, 6)
+	m.box(m.fixed, "navy", Vector3(2.06, 14.04, 0.72), Vector3(1.79, 2.12, 0.15))
+	m.box(m.fixed, "dark", Vector3(2.05, 14, 0), Vector3(1.68, 2.03, 1.38))
+	m.box(m.fixed, "steel", Vector3(2.1, 12.98, 0), Vector3(1.98, 0.18, 1.61))
+	m.box(m.fixed, "red", Vector3(2.26, 15.13, 0), Vector3(2.38, 0.22, 1.85), Vector3(0, 0, -4))
+	m.box(m.frozen, "snow", Vector3(2.47, 15.29, 0.09), Vector3(1.66, 0.21, 1.48), Vector3(0, 0, -4))
+	m.box(m.frozen, "snow", Vector3(3.318, 14.87, 0.62), Vector3(0.16, 0.66, 0.19))
+	m.box(m.fixed, "cream", Vector3(3.03, 13.33, 0), Vector3(0.59, 0.105, 1.42), Vector3(0, 0, -23))
+	m.box(m.fixed, "cream", Vector3(3.03, 13.67, 0), Vector3(0.59, 0.105, 1.42), Vector3(0, 0, -23))
+	m.box(m.fixed, "cream", Vector3(3.03, 14.01, 0), Vector3(0.59, 0.105, 1.42), Vector3(0, 0, -23))
+	m.box(m.fixed, "cream", Vector3(3.03, 14.35, 0), Vector3(0.59, 0.105, 1.42), Vector3(0, 0, -23))
+	m.box(m.fixed, "cream", Vector3(3.03, 14.69, 0), Vector3(0.59, 0.105, 1.42), Vector3(0, 0, -23))
+	m.box(m.fixed, "orange", Vector3(2.06, 14.04, 0.806), Vector3(1.17, 0.35, 0.056))
+	m.box(m.awake, "lamp_cool", Vector3(2.06, 14.04, 0.83), Vector3(0.78, 0.098, 0.06))
+	m.box(m.future, "cream", Vector3(2.08, 13.27, 0.81), Vector3(1.63, 0.2, 0.09))
