@@ -4,9 +4,11 @@ import { pose } from "./light_table.mjs";
 import { add, sub, spin, mul, unit, each } from "./forge.mjs";
 
 export const bodies={
+  sand_sifter:"planet_sifter",
   frost_plow:"planet_plow"
 };
 const paintJobs={
+  sand_sifter:{paint:[64,97,140],pale:[230,219,199],glow:[141,169,255],heat:[255,194,127],dust:[182,145,93]},
   frost_plow:{paint:[158,51,38],pale:[204,196,178],glow:[255,135,53],heat:[255,115,39],tail:[235,63,33]}
 };
 export function draw(files,id,tier,grade){
@@ -24,6 +26,32 @@ export function draw(files,id,tier,grade){
     if(junk&&id!=="keeper"&&grade!=="far")
       frame(p,[],[1,1,1],()=>addPart(id+"_headpatch_salvage"));
   };
+  if(id==="sand_sifter"){
+    frame([0,hover?.14:0,0],[],[1,1,1],()=>{
+      mount("body");
+      if(tier>=3)mount("strips");
+      if(hover)mount("jets");
+      else{
+        mount("guards");
+        for(const s of [-1,1])for(const t of [-1,1])mount("wheel",[s*.355,.18,t*.4],[0,s===1?0:180]);
+        if(junk)tool("dark",p=>p.box([355,358,-410],[132,12,73],"tyre",0,[8]));
+      }
+      frame([0,.49,.34],[],[1,1,1],()=>{
+        mount("cage",[0,0,0],[],[1,1,1],{forge:"solid"});
+        if(junk)mount("tension",[0,-.02,.025],[0,0,16],[1.04,.8,1],{forge:"solid"});
+        else mount("tension",[0,0,0],[],[1,1,1],{forge:"solid"});
+        // Stand-in for the alpha cut-outs of the wire screen.
+        tool("dark",p=>{
+          const wire=(phi,z)=>[225*Math.cos(phi),225*Math.sin(phi),z];
+          for(let i=0;i<26;i++)p.tube([-290,290].map(z=>wire(i*Math.PI/13,z)),2.6,3,"iron");
+          for(let i=1;i<=9;i++)p.tube(each(26,j=>wire(j*Math.PI/13,-290+58*i)),2,3,"iron",true);
+        });
+        frame([0,-.15,0],[],[1,.3,1],()=>tool("dust",p=>p.drum([0,0,0],195,520,12,"zinc",[90])));
+      });
+      cap([0,.79,-.41],.54,.78,true);
+      mount("brim",[0,.952,-.6044],[-12,0,junk?4:0],[1,1,1],junk?{pale:"paint"}:{});
+    });
+  }
   if(id==="frost_plow"){
     frame([0,hover?.07:0,0],[],[1,1,1],()=>{
       mount("body");

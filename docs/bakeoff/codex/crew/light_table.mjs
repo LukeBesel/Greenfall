@@ -109,7 +109,7 @@ export function pose(files,palette,grade="high"){
       const point=transform(part.p[i]),norm=transform(part.n[i],true);
       m.p.push(point);m.n.push(norm);
       const atlas=mat==="Forge"&&part.uv;
-      const color=atlas?(part.color?.[i]||[1,1,1]).slice(0,3).map(x=>Math.sqrt(x)*255)
+      const color=mat==="solid"?part.color[i].slice(0,3).map(v=>255*Math.sqrt(v)):atlas?(part.color?.[i]||[1,1,1]).slice(0,3).map(x=>Math.sqrt(x)*255)
         :paint[mat]||[137,132,125];
       const kind=atlas?1:mat==="glass"?6:["lamp","glow","heat","tail"].includes(mat)?8:0;
       m.color.push([...color,kind]);m.uv.push(atlas?part.uv[i]:[-1,-1]);
@@ -144,7 +144,7 @@ export function pose(files,palette,grade="high"){
       group("planet_helm_light");
       if(aerial){
         tool("dark",p=>p.tube([[160,squash*460,80],[260,squash*460+340,200]],18,8,"iron"));
-        tool("glow",p=>p.drum([300,squash*460+340,230],35,160,10,"brass",[0,0,-70]));
+        tool("pale",p=>p.drum([300,squash*460+340,230],35,160,10,"brass",[0,0,-70]));
       }
       for(const s of [-1,1]){
         frame([s*.205,.02,-.478],[0,-s*22,0],[1,1,1],()=>{
