@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 20:20 UTC
+26 December 2026 · 20:27 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A21 · robots-planets | `team/astra-robots-planets` · [e43192f6e](https://github.com/LukeBesel/Greenfall/commit/e43192f6e90238d569454fcaa963d2a859ec3ed7) | UNFINISHED | — | Four workers, all mesh tiers, editable generators, original arm/tracks/face pivots. Checked 4 expressions and the High/Low geometry. Fixed Sifter supports, Dredger fan clearances and distant winch line. Cutter at rest and cutting inspected offline. | Keeper. Adjust the inherited Dredger grab passing through the boom at mid-swing. Cutter review, family images, test and draft. Godot import, game rendering, GUT, quit, load, travel not run here. | None |
+| A21 · robots-planets | `team/astra-robots-planets` · [e6baaaabc](https://github.com/LukeBesel/Greenfall/commit/e6baaaabcdef857d2e844fd086858db3cdc46aa7) | UNFINISHED | — | Frost Plow, Sifter, Dredger, Cutter, Keeper and shared visor pushed with generators and rig meshes. High and Low inspections. Review fixes for three workers, including a port crane arm that clears the returning bucket and an offset cutter nose. | Keeper review, updated family sheets, GUT coverage and draft. No Godot, GUT, game rendering, quit/load or travel here. | Please check restarting a Dredger job immediately after stopping at the top of its swing. The existing cable easing can still pass the turret in modeled rapid restarts. Timings and logic left unchanged. |
 
 ## Released without a patch
 
