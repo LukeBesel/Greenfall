@@ -181,26 +181,31 @@ func _through_the_rest(pad: bool = false) -> Array[String]:
 	var saw: Array[String] = []
 	var t0: int = Time.get_ticks_msec()
 	while Time.get_ticks_msec() - t0 < 60000:
-		if _stats() != null and not _stats()._done:
+		# Key guards advance on the screens' own clocks. A real-time
+		# sleep can expire before the first frame of a slow transition.
+		var numbers := _stats()
+		var roll := _credits()
+		var card := _card()
+		if numbers != null and not numbers._done:
 			if not ("stats" in saw):
 				saw.append("stats")
 				assert_true(get_tree().paused, "the game stands still under the numbers")
-				await _secs(0.8)
-			await _key("ui_accept", pad)
-		elif _credits() != null:
+			if numbers._t >= EndingStats.READ_S:
+				await _key("ui_accept", pad)
+		elif roll != null:
 			if not ("credits" in saw):
 				saw.append("credits")
-				await _secs(0.6)
-			await _key("ui_cancel", pad)
-		elif _card() != null:
+			if not roll._done and roll._t >= 0.6:  # CreditsRoll._input
+				await _key("ui_cancel", pad)
+		elif card != null:
 			if not ("next" in saw):
 				saw.append("next")
-				await _secs(0.8)
-			await _key("ui_cancel", pad)
+			if card._t >= 0.5:  # ToBeContinued._answer
+				await _key("ui_cancel", pad)
 		elif _film() == null and not VerdanceEnding.playing:
-			break
-		await _secs(0.2)
-	await _secs(0.5)
+			return saw
+		await get_tree().process_frame
+	fail_test("The ending still owns the world after 60 seconds. Saw %s" % str(saw))
 	return saw
 
 

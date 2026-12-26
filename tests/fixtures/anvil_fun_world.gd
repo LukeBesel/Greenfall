@@ -1,6 +1,6 @@
 extends GutTest
 ## The real world on Anvil in a scratch save folder, for the tests that play its small surprises
-## (planet/planets/anvil/fun/): test_anvil_fun_run.gd and test_anvil_fun_base.gd.
+## (planet/planets/anvil/fun/): test_anvil_fun_run.gd, test_anvil_fun_base.gd and test_anvil_fun_favours.gd.
 
 const FunPlay := preload("res://planet/planets/anvil/fun/fun_play.gd")
 const WAIT_MS: int = 300000
@@ -111,5 +111,12 @@ func _play(fun: AnvilFun, part: String, i: int) -> void:
 
 func _fly(fun: AnvilFun, i: int) -> void:
 	assert_true(await fun.purpose.sites.hop_to(i), "flown to base %d" % i)
-	assert_true(await _until(func() -> bool: return fun.site == i), "base %d stands" % i)
-	await wait_seconds(2.0)
+	# A skipped hop returns under cover. The frame can still be changing
+	# its hosts, and the next hop takes its origin from the nearest base.
+	var landed := func() -> bool:
+		var frame: HubFrame = fun.purpose.so.hub_frame
+		var hop: HubHop = fun.purpose.sites.hop
+		return fun.site == i and fun.purpose.site == i and fun.purpose.sm.nearest == i \
+			and frame != null and frame.hub == i and not frame._switching \
+			and not hop.flying and hop._veil == null and not fun.landmark(i).is_empty()
+	assert_true(await _until(landed), "base %d stands" % i)

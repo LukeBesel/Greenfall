@@ -3,6 +3,7 @@ extends GutTest
 ## Play one half of every favour, save all eight together, Continue and finish
 ## them in reverse order. Each play's half_ok() checks its own rebuilt props.
 
+const Hands := preload("res://tests/fixtures/tidewell_fun_hands.gd")
 const Fun := preload("res://planet/planets/tidewell/fun.gd")
 const Favours := preload("res://planet/planets/tidewell/fun_favours.gd")
 const Pipe := preload("res://planet/planets/tidewell/fun_favours_pipe.gd")
@@ -19,38 +20,6 @@ var _planet: String
 var _args: Dictionary
 var _state: Dictionary
 var _world: Node3D
-
-
-## The preview's hands, with its checks as this test's checks.
-class Hands extends "res://tools/tw_fun_preview.gd":
-	var test: GutTest
-	var second: bool = false  # after the Continue
-	var saved: bool = false
-
-	func _ready() -> void:
-		pass
-
-	func resuming() -> bool:
-		return second
-
-	func saving() -> bool:
-		return not second
-
-	func say(what: String, ok: bool) -> void:
-		test.assert_true(ok, what)
-
-	func fly(site: int) -> bool:
-		Engine.time_scale = 1.0
-		var ok: bool = await super(site)
-		Engine.time_scale = FAST
-		return ok
-
-	func save_and_quit() -> void:
-		saved = SaveManager.save_game()
-		SaveManager.finish_write()
-
-	func end() -> void:
-		pass
 
 
 class Sea extends "res://planet/planets/tidewell/fun.gd":
