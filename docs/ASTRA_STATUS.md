@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:30 UTC
+26 December 2026 · 06:33 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -28,7 +28,7 @@
 | G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` · [3094f7f90](https://github.com/LukeBesel/Greenfall/commit/3094f7f90132a60ead0ab2f8db680147594f4984) | CODE READY | [#466](https://github.com/LukeBesel/Greenfall/pull/466) | Double-read. All 12 hunks verified. Looked at fade, face, walking release and 6 name templates. 4 GUT tests added. | Run import, bot and banter tests, performance, cine_hold, chat, queue, save/return and captures. Animal and rocket visuals pending screens. | Take this before #465. |
 | G48 · goals-can-happen | `team/astra-goals-can-happen` · [30bd8aa83](https://github.com/LukeBesel/Greenfall/commit/30bd8aa83977e3cecdc99ca5b51302c549c34c59) | CODE READY | [#473](https://github.com/LukeBesel/Greenfall/pull/473) | Two readers, real-data JS pass on 185 goals (203 with drafts) and 112 active awards. 171 helper calls and five added GUT cases checked in source. | Import, GUT, live --walk-goals, quit/load and return, both renderers. | None |
 | G49 · data-names | `team/astra-data-names` · [5e9638902](https://github.com/LukeBesel/Greenfall/commit/5e96389025dae2d4587cc6f94e1a820d72ee9d1b) | UNFINISHED | [#474](https://github.com/LukeBesel/Greenfall/pull/474) | 3,177 references checked in JS. 10/10 faults injected and caught. 12 GUT tests added, call signatures checked. | Second reader, Godot import and GUT, quit/load and return, renderers. | None |
-| G50 · not-saved | `team/astra-not-saved` | claimed | — | None, starting at `2bfecae1e` | Each entry: file, line, what the player would lose | None |
+| G50 · not-saved | `team/astra-not-saved` · [f841312a3](https://github.com/LukeBesel/Greenfall/commit/f841312a3b3ae0110159ccddd32efd9993132946) | UNFINISHED | [#475](https://github.com/LukeBesel/Greenfall/pull/475) | Source-only report. 91 references across 50 files checked. Eight preferences or progress rows and a separate older-world recovery case. | Second reader, cold quit/load, return to planet, two-snapshot recovery, import and renderers. | Claude owns saves. Test Auto Collect first and the mismatched Bot Bay receipt separately. |
 | G58 · juno-hints | `team/astra-juno-hints` | claimed | — | None, starting at `2bfecae1e` | A table of steps; the missing ones written | None |
 | G51 · pause-safe | `team/astra-pause-safe` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each repair | None |
 | G52 · leaving-a-planet | `team/astra-leaving-a-planet` | claimed | — | None, starting at `2bfecae1e` | A list with file and line; a test for each repair | None |
