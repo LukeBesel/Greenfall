@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "基地レベル%dまたは研究「%s」が必要。"
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:552 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:572 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -9578,7 +9578,7 @@ msgstr "近くに思い出の品：%s。%s"
 msgid "Perfect! {interact} to pick up. Burn the rest for +%d cubes."
 msgstr "パーフェクト！{interact}で拾おう。残りも燃やせば+%dキューブ。"
 
-#: story/objectives.gd:1067
+#: story/objectives.gd:1067 systems/camp/camp.gd:539
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr "{interact}で拾って、ベールをはかりまで運ぼう。"
 
@@ -11661,23 +11661,27 @@ msgstr "E   作業台を建てる"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "作業台が完成！そばで%sを押すとアップグレードを買える。"
 
-#: systems/camp/camp.gd:524
+#: systems/camp/camp.gd:542
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "ゴミ箱ができた。近づくと収納を空にできる。"
 
-#: systems/camp/camp.gd:525
+#: systems/camp/camp.gd:544
+msgid "Trash bin built. Take bales to the scale."
+msgstr "ゴミ箱ができた。ベールをはかりに運ぼう。"
+
+#: systems/camp/camp.gd:545
 msgid "Trash bin built. Press [%s] for a bale and take it to the scale."
 msgstr "ゴミ箱ができた。[%s]でベールを作って、はかりにのせよう。"
 
-#: systems/camp/camp.gd:536
+#: systems/camp/camp.gd:556
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s（Lv %d）：アップグレード完了"
 
-#: systems/camp/camp.gd:542
+#: systems/camp/camp.gd:562
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s（Lv %d）：%sにアップグレード（%s）"
 
-#: systems/camp/camp.gd:548
+#: systems/camp/camp.gd:568
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "ゴミ箱をアップグレード：%s。ここではベールの価値が%d%%になる。"
 
@@ -33214,7 +33218,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "ぼくの知るかぎり、空の上ではしずくは落ちない。望遠鏡で確かめよう。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
 msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -49326,6 +49330,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
+#~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
 #~ msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sand Sifterが掃除できるようにしてくれる。"

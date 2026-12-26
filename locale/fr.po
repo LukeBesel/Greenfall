@@ -593,7 +593,7 @@ msgid "Requires base level %d or research: %s."
 msgstr "Nécessite la base niveau %d ou la recherche : %s."
 
 #: automation/telescope.gd:118 automation/trash_bin.gd:89 robots/fabricator/bot_fabricator.gd:149
-#: systems/camp/camp.gd:552 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
+#: systems/camp/camp.gd:572 systems/camp/hub_builds.gd:143 systems/camp/hub_builds.gd:226
 #: systems/camp/hub_builds.gd:236 systems/camp/hub_builds.gd:266 systems/camp/yard_builds.gd:107
 #: ui/telescope_panel.gd:41
 msgid "Not enough materials."
@@ -9587,7 +9587,7 @@ msgstr "Souvenir à proximité : %s. %s"
 msgid "Perfect! {interact} to pick up. Burn the rest for +%d cubes."
 msgstr "Parfait ! {interact} pour ramasser. Brûle le reste pour +%d cubes."
 
-#: story/objectives.gd:1067
+#: story/objectives.gd:1067 systems/camp/camp.gd:539
 msgid "Pick up with {interact}. Carry the bale to the scale."
 msgstr "Ramasse avec {interact}. Porte la balle à la balance."
 
@@ -11687,23 +11687,27 @@ msgstr "E   Construire l'établi"
 msgid "Workbench built! Press %s at it to buy upgrades."
 msgstr "Établi construit ! Appuie sur %s devant pour acheter des améliorations."
 
-#: systems/camp/camp.gd:524
+#: systems/camp/camp.gd:542
 msgid "Trash bin built. Walk up to it to empty your chest."
 msgstr "Poubelle construite. Approche-toi pour vider ton coffre."
 
-#: systems/camp/camp.gd:525
+#: systems/camp/camp.gd:544
+msgid "Trash bin built. Take bales to the scale."
+msgstr "Poubelle construite. Apporte les balles à la balance."
+
+#: systems/camp/camp.gd:545
 msgid "Trash bin built. Press [%s] for a bale and take it to the scale."
 msgstr "Poubelle construite. Appuie sur [%s] pour faire une balle, puis pose-la sur la balance."
 
-#: systems/camp/camp.gd:536
+#: systems/camp/camp.gd:556
 msgid "E   %s (Lv %d): fully upgraded"
 msgstr "E   %s (Niv. %d) : entièrement amélioré"
 
-#: systems/camp/camp.gd:542
+#: systems/camp/camp.gd:562
 msgid "E   %s (Lv %d): upgrade to %s for %s"
 msgstr "E   %s (Niv. %d) : passer à %s pour %s"
 
-#: systems/camp/camp.gd:548
+#: systems/camp/camp.gd:568
 msgid "Trash bin upgraded: %s. Bales are worth %d%% here."
 msgstr "Poubelle améliorée : %s. Ici, les balles valent %d %%."
 
@@ -33248,7 +33252,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "Là-haut, rien ne goutte, que je sache. Le Télescope nous le dira."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
 msgstr "J'ai perdu le compte des gouttes. C'est un lac, maintenant. Cinq Frost Plows veilleront sur lui."
 
 #: data/story_arc.json:planets.rime.juno
@@ -49360,6 +49364,9 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
+#~ msgstr "J'ai perdu le compte des gouttes. C'est un lac, maintenant. Cinq Frost Plows veilleront sur lui."
 
 #~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
 #~ msgstr "Dégage la Roue à godets et réveille-la. Elle broie les scories en un sable qu'un Sand Sifter peut nettoyer."
