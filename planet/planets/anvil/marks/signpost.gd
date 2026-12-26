@@ -37,7 +37,7 @@ func make() -> void:
 		for k: int in 6:
 			round_it.append(Vector3(cos(k * 1.05) * 0.32, 0.0, sin(k * 1.05) * 0.32))
 		Parts.stones(b, "paint:#5b514b", round_it, 0.2))
-	wall(Vector3.ZERO, Vector3(0.4, 2.4, 0.4))
+	wall(Vector3.ZERO, Vector3(0.4, 2.4, 0.4), true)
 	press(Vector3(0.0, 0.0, 0.7), tr("%s   turn the arms"), _turn, 2.4)
 	after()
 

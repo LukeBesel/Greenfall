@@ -19,7 +19,7 @@ func plan() -> void:
 
 func make() -> void:
 	part(20, _rack)
-	_pipes = done("first_wing")
+	_pipes = done("first_wing") and not waits(id) and marks.playing_id != id
 	_hang()
 	for side: float in [-1.0, 1.0]:
 		wall(Vector3(side * 1.85, 0.0, 0.0), Vector3(0.3, 2.5, 1.1))
@@ -95,7 +95,7 @@ func after() -> void:
 
 func tend(lumi: Vector3) -> void:
 	super(lumi)
-	if not _pipes and not _old and done("first_wing"):
+	if not _pipes and not _old and marks.playing_id != id and done("first_wing"):
 		_pipes = true
 		_hang()
 

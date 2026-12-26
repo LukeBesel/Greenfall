@@ -17,7 +17,7 @@ func make() -> void:
 	part(146, _slats, _wood)
 	_bell = joint(Vector3(1.24, 1.68, -0.11))
 	part(147, _cup, _bell)
-	wall(Vector3.ZERO, Vector3(2.76, 0.92, 0.78))
+	wall(Vector3.ZERO, Vector3(2.76, 0.92, 0.78), true)
 	press(Vector3(0.82, 0, 1.02), tr("%s   ring for tea"), _ring, 2.0)
 	after()
 

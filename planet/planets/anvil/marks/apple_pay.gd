@@ -24,7 +24,7 @@ func make() -> void:
 		var n: Node3D = joint(Vector3(side * BASKET_X, 0, BASKET_Z))
 		part(151 + _baskets.size(), _basket, n)
 		_baskets.append(n)
-		wall(n.position, Vector3(0.79, 0.48, 0.79))
+		wall(n.position, Vector3(0.79, 0.48, 0.79), true)
 	_apple = joint(_place())
 	part(153, _fruit_with_leaf.bind(Vector3.ZERO, YELLOW), _apple)
 	press(Vector3(0, 0, 2.35), tr("%s   pass the yellow apple"), _pass_apple, 2.05)

@@ -154,10 +154,34 @@ func _in_the_way(m: CleanMarks, mark: CleanMark) -> Array:
 func _play(m: CleanMarks, mark: CleanMark) -> void:
 	m.note_share(mark.pct - 0.00001)
 	assert_false(m.reached(mark.id), "%s: too early" % mark.id)
+	var nominal: Vector3 = mark.stand_point()
 	m.note_share(mark.pct)
 	assert_true(m.reached(mark.id))
 	assert_eq(CleanMarks.st()["wait"], [mark.id])
+	if mark.id == "wind_vane":
+		# Block the whole ring, then just the near side with a real interaction.
+		var use := _world.get("interactables") as Interactables
+		var blocker := Node3D.new()
+		_world.add_child(blocker)
+		blocker.global_position = nominal
+		var item := use.register(blocker, 200.0, "", func() -> void: pass)
+		assert_false(m._sees(mark, nominal), "no reveal if the whole ring is occupied")
+		assert_false(mark.state().has("deg"), "a rejected spot is not saved")
+		item["r"] = 56.0
+		m.clock += 3.1
+		assert_false(m._sees(mark, nominal), "leave the moment for the actual viewing range")
+		assert_true(mark.state().has("deg"), "relocate before the director takes the moment")
+		use.unregister(blocker)
+		blocker.queue_free()
+	var chosen: Vector3 = mark.stand_point()
+	assert_true(m._sees(mark, chosen), "%s: in view from its new place" % mark.id)
 	m._stand(mark)
+	assert_lt((mark.stand_point() as Vector3).distance_to(chosen), 0.01, "same place when built")
+	var blocks: Array = mark.get("_revealed_walls")
+	var expected: Dictionary = {"signpost": 1, "garden_seat": 1, "apple_pay": 2}
+	assert_eq(blocks.size(), int(expected.get(mark.id, 0)), mark.id)
+	for block: StaticBody3D in blocks:
+		assert_eq(block.collision_layer, 0, "%s: no invisible wall" % mark.id)
 	assert_eq(_uses(mark).size(), 0, "%s: no use before the reveal" % mark.id)
 	m._start(mark)
 	Engine.time_scale = 3.0
@@ -172,6 +196,8 @@ func _play(m: CleanMarks, mark: CleanMark) -> void:
 	assert_eq(m.playing_id, "")
 	assert_eq(CleanMarks.st()["wait"], [])
 	assert_eq((CleanMarks.st()["seen"] as Array).count(mark.id), 1)
+	for block: StaticBody3D in blocks:
+		assert_eq(block.collision_layer, PhysLayers.PROP, "%s: now solid" % mark.id)
 
 
 ## Find and use the prompt just as SliceOrbit.try_interact does.
@@ -405,5 +431,21 @@ func test_the_gate_on_the_real_anvil() -> void:
 		if mark.site() > 0:
 			sm.free_hub(mark.site())
 	_check_gate(m)
+	# A player can finish the gate before visiting Coilworks for the first time.
+	m._take_down("six_bars")
+	await get_tree().process_frame
+	var late: CleanMark = m.marks["six_bars"]
+	await _build_base(late)
+	(CleanMarks.st()["seen"] as Array).erase(late.id)
+	(CleanMarks.st()["wait"] as Array).append(late.id)
+	m._stand(late)
+	assert_false(bool(late.get("_pipes")), "the first visit introduces the iron bars")
+	m._start(late)
+	late.tend(late.stand_point())
+	assert_false(bool(late.get("_pipes")), "the moment is about iron")
+	m._play_on(CleanMarks.MAX_PLAY_S + 1.0)
+	assert_eq(m.playing_id, "")
+	late.tend(late.stand_point())
+	assert_true(bool(late.get("_pipes")), "the completed gate takes the bars after the reveal")
 	assert_lt(low * 2, high, "Low draws fewer than half the triangles")
 	gut.p("Anvil marks, High %d triangles, Low %d" % [high, low])

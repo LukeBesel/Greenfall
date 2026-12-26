@@ -17,7 +17,7 @@ const YARD := Vector2(-8.0, 68.25)
 const RING_M: float = 68.0
 const INNER_M: float = 53.0  # dry inner apron on a coast
 ## Where that place is taken they look for the next free one round the base (degrees).
-const TRY: Array[float] = [0.0, 9.0, -9.0, 18.0, -18.0, 27.0, -27.0, 36.0, -36.0, 48.0, -48.0, 60.0, -60.0, 75.0, -75.0, 95.0, -95.0]
+const TRY: Array[float] = [0.0, 9.0, -9.0, 18.0, -18.0, 27.0, -27.0, 36.0, -36.0, 48.0, -48.0, 60.0, -60.0, 75.0, -75.0, 95.0, -95.0, 112.0, -112.0, 130.0, -130.0, 148.0, -148.0, 165.0, -165.0, 180.0]
 const PAD_M: float = 15.0        # not under the rocket
 const LEVEL_M: float = 0.5       # the ground may be this much off the base's own level
 
@@ -29,6 +29,10 @@ var _handle: Vector3
 var _words: String
 var _on_use: Callable
 var _radius: float
+var _revealed_walls: Array[StaticBody3D] = []
+var _proposed_deg: float
+var _pending_half: Vector2
+var _retry_at: float = 0.0
 
 
 # --- To be written by each mark ------------------------------------------------------------------------
@@ -52,6 +56,16 @@ func after() -> void:
 # --- The director's side ---------------------------------------------------------------------------------
 
 func stand_point() -> Variant:
+	# CleanMarks checks this distance before consuming the moment. A blocked
+	# first choice can put the real spot on the other side of the base.
+	if _pending_half != Vector2.ZERO and marks.reached(id):
+		var base: SitePrefab = sites().sm.prefab(site())
+		if base != null and base.is_built and base.is_inside_tree():
+			if marks.clock < _retry_at:
+				return Vector3.INF
+			if not _choose_spot(_proposed_deg, _pending_half):
+				_retry_at = marks.clock + 3.0
+				return Vector3.INF  # keep the moment pending while every spot is taken
 	return at.origin
 
 
@@ -60,16 +74,21 @@ func stand() -> void:
 	body.name = "Body"
 	make()
 	if waits(id):
-		_old = true
-		before()
+		_prepare()
 	elif marks.playing_id != id:
 		_offer()
 
 
-func play() -> void:
+func _prepare() -> void:
 	_old = true
+	for block: StaticBody3D in _revealed_walls:
+		block.collision_layer = 0
+	before()
+
+
+func play() -> void:
 	if not Settings.reduced_motion:
-		before()
+		_prepare()
 		await come()
 	_finish()
 
@@ -82,6 +101,8 @@ func tend(_lumi: Vector3) -> void:
 func _finish() -> void:
 	_old = false
 	after()
+	for block: StaticBody3D in _revealed_walls:
+		block.collision_layer = PhysLayers.PROP
 	_offer()
 
 
@@ -135,13 +156,17 @@ func round_base(deg: float, half: Vector2) -> void:
 	var own: Variant = CleanMarks.st().get("own")
 	var mine: Variant = (own as Dictionary).get(id) if own is Dictionary else null
 	if mine is Dictionary and (mine as Dictionary).has("deg"):
+		_pending_half = Vector2.ZERO
 		at = _on_ring(float(mine["deg"]), float(mine.get("ring_m", RING_M)))
 		claim("spot", at, half)
 		return
+	_proposed_deg = deg
+	_pending_half = half
 	at = _on_ring(deg, RING_M)
 	claim("spot", at, half)
-	if not marks.reached(id) or not marks.can_stand(self):
-		return
+
+
+func _choose_spot(deg: float, half: Vector2) -> bool:
 	for radius: float in [RING_M, INNER_M]:
 		for turn: float in TRY:
 			var here: Transform3D = _on_ring(deg + turn, radius)
@@ -152,7 +177,9 @@ func round_base(deg: float, half: Vector2) -> void:
 			state()["ring_m"] = radius
 			if turn != 0.0 or radius != RING_M:
 				_move_claim(half)
-			return
+			_pending_half = Vector2.ZERO
+			return true
+	return false
 
 
 ## The director reserved the proposed spot before the base existed. Register
@@ -215,8 +242,10 @@ func joint(pos: Vector3, under: Node3D = null) -> Node3D:
 
 
 ## Solid, in the mark's own frame.
-func wall(pos: Vector3, size: Vector3) -> void:
-	solid(at.translated_local(pos), size)
+func wall(pos: Vector3, size: Vector3, on_reveal: bool = false) -> void:
+	var block := solid(at.translated_local(pos), size)
+	if on_reveal:
+		_revealed_walls.append(block)
 
 
 ## The director formats the key. Keep the prompt off the unfinished prop, even on a return visit.
