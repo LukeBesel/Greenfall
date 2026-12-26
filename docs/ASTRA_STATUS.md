@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:30 UTC
+26 December 2026 · 12:33 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -133,5 +133,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G140 · codex-tone | `team/astra-codex-tone` · [9fc68d5e1](https://github.com/LukeBesel/Greenfall/commit/9fc68d5e18cf8af6b1292f37fc4492bb100844da) | CODE READY | [#577](https://github.com/LukeBesel/Greenfall/pull/577) | 110 descriptions and surrounding catalogue reviewed. Byte-exact 15 substitutions, 90 translations, replay and stale-guard checks, glyphs and picture paths. Two readers. | Official Python and Godot suites, native-language review, in-game wrapping, High/Low, save/load and return. | None |
 | G141 · late-hands | `team/astra-late-hands` | claimed | — | None, starting at `ad30057f6` | Rewards in Parts only (money rewards are skipped for a rich player). tests/test_goals.gd, test_goals_ochre_anvil.gd and test_rime_goals.gd stay true | None |
 | G142 · aside-far-favour | `team/astra-aside-far-favour` | claimed | — | None, starting at `ad30057f6` | Test: a favour open at another base, none here | None |
+| G121 · place-chats-two | `team/astra-place-chats-two` | claimed | — | None, starting at `ad30057f6` | tests/test_place_chat_reader.gd stays green | None |
+| G133 · favour-rewards-seen | `team/astra-favour-rewards-seen` | claimed | — | None, starting at `ad30057f6` | A table of all favours | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
