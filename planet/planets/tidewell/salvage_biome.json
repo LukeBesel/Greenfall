@@ -10,5 +10,11 @@
       "field_model": "tidewell_net_bundle",
       "field_lie": 0
     }
+  ],
+  "lifebuoy": [
+    {
+      "field_model": "tidewell_channel_buoy",
+      "field_lie": 0.87
+    }
   ]
 }

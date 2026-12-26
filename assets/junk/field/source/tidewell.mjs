@@ -106,9 +106,54 @@ function netBundle(m) {
   }
 }
 
+function channelBuoy(m) {
+  // The two rubber fenders carry the weight when the buoy is rolled
+  // ashore. A broken beacon cage leans over the salt-clouded amber lens.
+  const amber="ac77731";
+  if(m.far){
+    m.turn([0,0,0],[[0,132],[106,225],[243,225],[378,225],[473,87],[580,73],[669,60]],6,
+      [iron,red,chalk,coral,steel,amber],[],amber);
+    return;
+  }
+  const profile=m.mid?
+    [[0,108],[46,126],[97,205],[127,217],[200,217],[290,217],[371,217],[409,196],[486,95],[502,90]]:
+    [[0,126],[103,224],[203,224],[284,224],[379,224],[471,84],[509,85]];
+  m.turn([0,0,0],profile,m.choose(6,8,10,12),
+    m.mid?[iron,steel,rust,coral,chalk,red,rust,coral,salt]:[iron,coral,chalk,red,coral,steel]);
+  const n=m.near?12:8;
+  if(m.mid) {
+    for(const y of [136,356])m.drum([0,y,0],231,28,n,tire);
+    m.turn([0,499,0],[[0,82],[25,92],[39,82],[54,48]],8,[dark,steel,green]);
+    m.turn([0,549,0],[[0,45],[57,49],[69,39]],8,[amber,"ac4a162"]);
+    m.drum([0,625,0],57,16,7,rust);
+  } else {
+    m.drum([0,533,0],82,57,6,dark);
+    m.drum([0,594,0],51,83,6,amber);
+  }
+  // The intact hoop holds the navigation light above the splash collar.
+  m.tube([[-76,509,0],[-81,611,0],[-44,675,0],[43,674,0],[79,609,0],[78,503,0]],
+    14,m.mid?4:3,steel);
+  if(!m.mid) {
+    m.stamp([79.6,235,192.2],108,54,ink.tag,chalk,[0,22.5,0]);
+    return;
+  }
+  m.tube([[0,502,-81],[-26,616,-88],[-51,659,-27],[-52,661,61],[17,636,115]],11,4,iron);
+  m.box([0,238,213],[139,61,19],blue,0,[0,0,-3]);
+  m.stamp([0,238,224],122,48,ink.tag,chalk,[0,0,-3]);
+  if(m.near) {
+    for(let i=0;i<4;i++)m.at([0,0,0],[0,90*i+12,0],()=>{
+      m.drum([119,451,0],14,33,6,zinc,[0,0,-35]);
+      m.box([166,423,0],[46,19,32],steel,0,[0,0,-37]);
+    });
+    m.box([0,238,-211],[77,66,25],yellow);
+    m.stamp([0,238,-225],61,57,ink.caution,yellow,[0,180,0]);
+  }
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
-  tidewell_net_bundle: netBundle
+  tidewell_net_bundle: netBundle,
+  tidewell_channel_buoy: channelBuoy
 };
 
 const pack = models(parts);
