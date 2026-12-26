@@ -26,5 +26,8 @@
 | G17 · goals-ochre-anvil | `team/astra-goals-ochre-anvil` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 | G39 · robot-talk | `team/astra-robot-talk` · [03fec74b5](https://github.com/LukeBesel/Greenfall/commit/03fec74b555e58696e69dfdb56455489761f7ddb) | UNFINISHED | [#465](https://github.com/LukeBesel/Greenfall/pull/465) | 7 files read back. JS checked 173 keys, 51,200 possible assignments and 72 translations. | Second read and G28 shared guard, Python tools, import, GUT, in-game interruptions, save, return, renderer captures. | Take G28 before G39 for shared film and story suppression. |
 | G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` | claimed | — | None, starting at `2bfecae1e` | as above | None |
+| G48 · goals-can-happen | `team/astra-goals-can-happen` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each that could not be reached | None |
+| G49 · data-names | `team/astra-data-names` | claimed | — | None, starting at `2bfecae1e` | The test names file and key; what it finds is repaired or listed | None |
+| G50 · not-saved | `team/astra-not-saved` | claimed | — | None, starting at `2bfecae1e` | Each entry: file, line, what the player would lose | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
