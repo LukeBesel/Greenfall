@@ -305,8 +305,8 @@ func _spot(key: String) -> Variant:
 	if key == "spot":
 		var rooms: Array[Rect2] = act.rooms()
 		found = _given(rooms)
-		var lm: Dictionary = sites.purpose.landmark(hub_index)
-		if found.is_empty() and not lm.is_empty():
+		var lm: Dictionary = sites.purpose.landmark(hub_index) if found.is_empty() else {}
+		if not lm.is_empty():
 			var foot: Vector3 = to_local(lm["pos"])
 			found = _look(foot, 5.0, 24.0, rooms[0])
 			if found.is_empty():

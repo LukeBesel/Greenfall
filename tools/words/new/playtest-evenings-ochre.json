@@ -6,5 +6,133 @@
   "ja": "ロボットたちが待っている。",
   "pt_BR": "Os robôs esperam por você.",
   "zh_CN": "队伍在等你。"
+ },
+ "The wind never stops at Bench Cut, so the crew made kites. One is for you.": {
+  "de": "Am Stufenschnitt weht immer Wind, also haben die Roboter Drachen gebaut. Einer ist für dich.",
+  "es": "En el Corte en Terrazas nunca para el viento, así que los robots han hecho cometas. Una es para ti.",
+  "fr": "À La Taille en gradins, le vent ne s'arrête jamais, alors les robots ont fait des cerfs-volants. Il y en a un pour toi.",
+  "ja": "ベンチカットの風は止まらない。だからロボットたちが凧を作った。ひとつはきみの分。",
+  "pt_BR": "No Corte em degraus o vento nunca para, então os robôs fizeram pipas. Uma é sua.",
+  "zh_CN": "台阶采面的风从不停歇，于是队伍做了风筝。有一只是给你的。"
+ },
+ "E   Fly your kite": {
+  "de": "E   Deinen Drachen steigen lassen",
+  "es": "E   Volar tu cometa",
+  "fr": "E   Faire voler ton cerf-volant",
+  "ja": "E   凧をあげる",
+  "pt_BR": "E   Empinar sua pipa",
+  "zh_CN": "E   放你的风筝"
+ },
+ "Yours has the longest tail. Don't tell the others.": {
+  "de": "An deinem hängen die meisten Schleifen. Sag's den anderen nicht.",
+  "es": "Tu cometa tiene la cola más larga. No se lo digas a los demás.",
+  "fr": "C'est ton cerf-volant qui a la plus longue traîne. Ne le dis pas aux autres.",
+  "ja": "しっぽがいちばん長いのは、きみの凧だよ。みんなにはないしょ。",
+  "pt_BR": "A sua tem a rabiola mais comprida. Não conte para os outros.",
+  "zh_CN": "你那只的尾巴最长。别告诉大家。"
+ },
+ "Bench Cut. One kite stayed up.": {
+  "de": "Stufenschnitt. Ein Drachen blieb oben.",
+  "es": "Corte en Terrazas. Una cometa se quedó arriba.",
+  "fr": "La Taille en gradins. Un cerf-volant est resté en l'air.",
+  "ja": "ベンチカット。凧がひとつ、空に残った。",
+  "pt_BR": "Corte em degraus. Uma pipa ficou no ar.",
+  "zh_CN": "台阶采面。有一只风筝留在了天上。"
+ },
+ "The crew at Mirror Field glued the broken mirrors to a ball. Now they want to dance.": {
+  "de": "Die Roboter am Spiegelfeld haben die zerbrochenen Spiegel auf eine Kugel geklebt. Jetzt wollen sie tanzen.",
+  "es": "En el Campo de Espejos, los robots han pegado los espejos rotos a una bola. Ahora quieren bailar.",
+  "fr": "Au Champ des Miroirs, les robots ont collé les miroirs cassés sur une boule. Maintenant, ils veulent danser.",
+  "ja": "鏡の原のロボットたちが、割れた鏡を玉に貼りつけた。これから踊りたいらしい。",
+  "pt_BR": "No Campo de Espelhos, os robôs colaram os espelhos quebrados em uma bola. Agora querem dançar.",
+  "zh_CN": "镜场的队伍把碎镜子粘到了一个球上。现在大家想跳舞。"
+ },
+ "E   Light up the ball": {
+  "de": "E   Die Kugel anstrahlen",
+  "es": "E   Iluminar la bola",
+  "fr": "E   Éclairer la boule",
+  "ja": "E   ミラーボールを照らす",
+  "pt_BR": "E   Iluminar a bola",
+  "zh_CN": "E   照亮镜球"
+ },
+ "They say broken mirrors bring bad luck. Nobody told this ball.": {
+  "de": "Zerbrochene Spiegel bringen Unglück, heißt es. Der Kugel hat das keiner gesagt.",
+  "es": "Dicen que los espejos rotos traen mala suerte. A esta bola nadie se lo ha dicho.",
+  "fr": "On dit que les miroirs cassés portent malheur. Personne ne l'a dit à cette boule.",
+  "ja": "割れた鏡は縁起が悪いって言うけど、この玉はだれにも聞いていないみたい。",
+  "pt_BR": "Dizem que espelho quebrado dá azar. Ninguém contou para esta bola.",
+  "zh_CN": "都说碎镜子会带来坏运气。可没人告诉过这个球。"
+ },
+ "Mirror Field. Nobody stood still.": {
+  "de": "Spiegelfeld. Keiner stand still.",
+  "es": "Campo de Espejos. Nadie se quedó quieto.",
+  "fr": "Champ des Miroirs. Personne n'est resté immobile.",
+  "ja": "鏡の原。じっとしている者はいなかった。",
+  "pt_BR": "Campo de Espelhos. Ninguém ficou parado.",
+  "zh_CN": "镜场。没有谁站着不动。"
+ },
+ "Film night at Truck Stop OH-7. Everybody is here, and you get to start the film.": {
+  "de": "Filmabend am Rastplatz OH-7. Alle sind da, und du darfst den Film starten.",
+  "es": "Noche de cine en la Parada de Camiones OH-7. Están todos, y a ti te toca poner la película.",
+  "fr": "Soirée cinéma au Relais Routier OH-7. Tout le monde est là, et c'est toi qui lances le film.",
+  "ja": "トラック休憩所OH-7で映画の夜。みんなそろった。映画を始めるのはきみ。",
+  "pt_BR": "Noite de cinema na Parada de Caminhões OH-7. Está todo mundo aqui, e é você quem começa o filme.",
+  "zh_CN": "卡车驿站 OH-7 今晚放电影。大家都到了，由你来开始放映。"
+ },
+ "E   Start the film": {
+  "de": "E   Film starten",
+  "es": "E   Poner la película",
+  "fr": "E   Lancer le film",
+  "ja": "E   映画を始める",
+  "pt_BR": "E   Começar o filme",
+  "zh_CN": "E   开始放映"
+ },
+ "It's about a truck and a lizard. OH-7 has the best seat.": {
+  "de": "Er handelt von einem Laster und einer Eidechse. OH-7 hat den besten Platz.",
+  "es": "Va de un camión y un lagarto. OH-7 tiene el mejor sitio.",
+  "fr": "Ça parle d'un camion et d'un lézard. OH-7 a la meilleure place.",
+  "ja": "トラックとトカゲのお話だよ。いちばんいい席はOH-7。",
+  "pt_BR": "É sobre um caminhão e um lagarto. OH-7 tem o melhor lugar.",
+  "zh_CN": "讲的是一辆卡车和一只蜥蜴。OH-7 的位置最好。"
+ },
+ "Truck Stop OH-7. They want to see it again.": {
+  "de": "Rastplatz OH-7. Sie wollen ihn noch mal sehen.",
+  "es": "Parada de Camiones OH-7. Quieren verla otra vez.",
+  "fr": "Relais Routier OH-7. Ils veulent le revoir.",
+  "ja": "トラック休憩所OH-7。もう一回見たいそうだ。",
+  "pt_BR": "Parada de Caminhões OH-7. Eles querem ver de novo.",
+  "zh_CN": "卡车驿站 OH-7。大家还想再看一遍。"
+ },
+ "There's music at Slag Dunes. The crew plays on slag glass and needs a conductor.": {
+  "de": "An den Schlackendünen gibt es Musik. Die Roboter spielen auf Schlackenglas und brauchen jemanden, der dirigiert.",
+  "es": "Hay música en las Dunas de Escoria. Los robots tocan con vidrio de escoria y necesitan a alguien que dirija.",
+  "fr": "Il y a de la musique aux Dunes de Scories. Les robots jouent sur du verre de scories et il leur faut un chef.",
+  "ja": "鉱さいの砂丘から音楽が聞こえる。ロボットたちが鉱さいのガラスを鳴らしている。指揮者がほしいらしい。",
+  "pt_BR": "Tem música nas Dunas de Escória. Os robôs tocam em vidro de escória e precisam de um maestro.",
+  "zh_CN": "矿渣沙丘传来音乐。队伍在敲矿渣玻璃，还缺一位指挥。"
+ },
+ "E   Conduct the band": {
+  "de": "E   Die Band dirigieren",
+  "es": "E   Dirigir la banda",
+  "fr": "E   Diriger l'orchestre",
+  "ja": "E   指揮をする",
+  "pt_BR": "E   Reger a banda",
+  "zh_CN": "E   指挥乐队"
+ },
+ "They play with their heads. Nothing else on them reaches that high.": {
+  "de": "Sie spielen mit dem Kopf. Sonst reicht bei ihnen nichts so hoch.",
+  "es": "Tocan con la cabeza. Es lo único que les llega tan alto.",
+  "fr": "Ils jouent avec la tête. Rien d'autre chez eux ne monte aussi haut.",
+  "ja": "みんな頭で演奏するんだよ。ほかに届くところがないから。",
+  "pt_BR": "Eles tocam com a cabeça. Nada mais neles alcança tão alto.",
+  "zh_CN": "大家是用脑袋敲的。别的地方都够不着。"
+ },
+ "Slag Dunes. No glass was broken.": {
+  "de": "Schlackendünen. Kein Glas ging zu Bruch.",
+  "es": "Dunas de Escoria. No se rompió ni un cristal.",
+  "fr": "Dunes de Scories. Pas un verre cassé.",
+  "ja": "鉱さいの砂丘。ガラスは一枚も割れなかった。",
+  "pt_BR": "Dunas de Escória. Nenhum vidro quebrou.",
+  "zh_CN": "矿渣沙丘。一块玻璃也没碎。"
  }
 }

@@ -37,14 +37,29 @@ Every later planet can have the same for some of its bases, in its own manner. A
    `story/town_evening_props.gd`: `frame()` (the photo on its post), `camera()` (with its `Flash`), `table()`, `hat()`, `cloth()`,
    and `_p()`, `_rod()`, `_merged()` for shapes of your own: many small parts, one mesh. No lamp with a shadow.
 3. **Words**: English in the file, translations in `tools/words/new/<branch>.json`.
-4. **Tests**: `tests/test_planet_evenings.gd` checks every planet's file by itself and plays each evening once.
+4. **Tests**: `tests/test_planet_evenings.gd` checks every planet's file by itself and plays each evening once. The place on the real
+   base and what is special about yours: a test of your own (`tests/test_ochre_evenings.gd` shows how).
+
+Ochre's is there to look at: `data/planets/ochre/evenings.json`, `planet/planets/ochre/evenings.gd` (kites at Bench Cut, a ball of
+broken mirrors at Mirror Field, a film at Truck Stop OH-7, a band on slag glass at Slag Dunes), and in `planet/planets/ochre/sites.gd`
+`evening_ground()`, which keeps the first place level and free.
+
+### The files of such a job
+
+- New: `data/planets/<id>/evenings.json`, `planet/planets/<id>/evenings.gd`, `tests/test_<id>_evenings.gd` (each script with its `.uid`),
+  the words file.
+- Perhaps a few lines in the planet's own site builder, so that nothing is strewn on the place.
+- Leave alone: `story/town_evenings.gd`, `story/evening_act.gd`, `story/town_evening_props.gd`, `data/town_evenings.json`,
+  `planet/sites/hub_purpose.gd`, `scenes/slice_orbit.gd`, `tests/test_planet_evenings.gd`, `tests/test_planet_files.gd`,
+  `tools/extract_strings.py`. They know every planet's file already.
 
 ## What the shared code does for all of them
 
-Once for each base; the crew waits as long as it takes; nothing is said over a film, screen, flight, race, event or somebody's
-words, and E does nothing during a race or the planet's own finish. While a storm (docs/WEATHER.md, a "storm" block) blows or has
-been announced there is no party: robots and table go in and come back afterwards. A dance that has begun is danced to its end. The place, "told" and "had" are in
-`flags.town_evenings {site: ...}` of that planet's save, so a load goes on where it was. Models stand only while Lumi is within `see_m`.
+Once for each base; the crew waits as long as it takes; nothing is said over a film, screen, flight, race, event or somebody's words,
+and E does nothing during a race or the planet's own finish. While a storm (a "storm" block in `data/weather/<id>.json`) blows or has
+been announced there is no party: robots and table go in and come back afterwards. A dance that has begun is danced to its end.
+The place, "told" and "had" are in `flags.town_evenings {site: ...}` of that planet's save, so a load goes on where it was. Models
+stand only while Lumi is within `see_m`.
 
 Look at one: `-- --fresh --orbit --no-intro --orbit-planet=<id> --orbit-hop=<site> --hop-skip --town-party --town-party-use=5`
 (docs/TOOLS.md, "Town evenings").
