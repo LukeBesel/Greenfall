@@ -90,6 +90,8 @@ static func native_fit(hub_id: String, frame: Transform3D, fixed: KitMesh.Builde
 			_ferry_dock(m)
 		"sunk_pier":
 			_sunk_pier(m)
+		"far_rig":
+			_far_rig(m)
 
 
 ## Pan Light. Salt dries in three shallow pans. A patinated riser feeds them from below.
@@ -420,3 +422,35 @@ static func _sunk_pier(m: Mount) -> void:
 	m.pipe(m.awake, "ledger", Vector3(-1.832, 9.36, -0.551), Vector3(1.818, 9.36, -0.551), 0.082, 6)
 	m.pipe(m.awake, "lamp_warm", Vector3(0, 9.113, -1.826), Vector3(0, 9.113, -1.716), 0.161)
 	m.pipe(m.fixed, "dark", Vector3(0, 9.113, -1.745), Vector3(0, 9.113, -1.527), 0.268, 10)
+
+
+## Far Crane. A fly jib and a light secondary hoist reach past the main block for supply boats.
+static func _far_rig(m: Mount) -> void:
+	m.box(m.fixed, "navy", Vector3(-12, 16.11, -7), Vector3(1.44, 1.25, 1.14), Vector3(0, -30, 0))
+	m.pipe(m.fixed, "ledger", Vector3(-12, 16, -7.321), Vector3(-18.42, 17.56, -11.015), 0.113, 6)
+	m.pipe(m.fixed, "ledger", Vector3(-12, 16, -6.679), Vector3(-18.42, 17.56, -10.565), 0.113, 6)
+	m.pipe(m.fixed, "orange", Vector3(-12, 16.853, -7), Vector3(-18.42, 17.975, -10.79), 0.104)
+	m.pipe(m.fixed, "steel", Vector3(-12, 16, -7.321), Vector3(-13.284, 17.0774, -7.758), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-12, 16, -6.679), Vector3(-13.284, 17.0774, -7.758), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-13.284, 16.312, -8.0598), Vector3(-14.568, 17.3018, -8.516), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-13.284, 16.312, -7.4562), Vector3(-14.568, 17.3018, -8.516), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-14.568, 16.624, -8.7986), Vector3(-15.852, 17.5262, -9.274), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-14.568, 16.624, -8.2334), Vector3(-15.852, 17.5262, -9.274), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-15.852, 16.936, -9.5374), Vector3(-17.136, 17.7506, -10.032), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-15.852, 16.936, -9.0106), Vector3(-17.136, 17.7506, -10.032), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-17.136, 17.248, -10.2762), Vector3(-18.42, 17.975, -10.79), 0.065, 5)
+	m.pipe(m.fixed, "steel", Vector3(-17.136, 17.248, -9.7878), Vector3(-18.42, 17.975, -10.79), 0.065, 5)
+	m.pipe(m.fixed, "navy", Vector3(-12, 16, -7), Vector3(-11.3452, 18.7889, -6.6134), 0.153)
+	m.pipe(m.fixed, "steel", Vector3(-11.3452, 18.7889, -6.6134), Vector3(-18.1632, 17.9936, -10.6384), 0.044, 5)
+	m.pipe(m.fixed, "steel", Vector3(-11.3452, 18.7889, -6.6134), Vector3(-7.6403, 12.5649, -4.4309), 0.047, 5)
+	m.pipe(m.fixed, "orange", Vector3(-18.42, 17.806, -11.151), Vector3(-18.42, 17.806, -10.429), 0.556, 12)
+	m.pipe(m.fixed, "dark", Vector3(-18.42, 17.806, -11.21), Vector3(-18.42, 17.806, -10.37), 0.351, 12)
+	m.pipe(m.fixed, "dark", Vector3(-18.62, 9.28, -10.79), Vector3(-18.62, 17.776, -10.79), 0.043, 5)
+	m.pipe(m.fixed, "dark", Vector3(-18.17, 9.28, -10.79), Vector3(-18.17, 17.776, -10.79), 0.043, 5)
+	m.box(m.fixed, "ledger", Vector3(-18.395, 9.251, -10.79), Vector3(0.788, 0.922, 0.582))
+	m.box(m.fixed, "hazard", Vector3(-18.395, 9.251, -10.492), Vector3(0.772, 0.396, 0.066))
+	m.pipe(m.fixed, "steel", Vector3(-18.395, 8.469, -10.79), Vector3(-18.395, 8.851, -10.79), 0.114, 6)
+	m.pipe(m.fixed, "navy", Vector3(-18.395, 8.355, -10.932), Vector3(-18.395, 8.355, -10.648), 0.27, 10)
+	m.pipe(m.ruin, "rope", Vector3(-14.7478, 17.3177, -8.6221), Vector3(-15.2678, 15.186, -8.6291), 0.071, 5)
+	m.pipe(m.awake, "lamp_red", Vector3(-18.42, 17.806, -10.438), Vector3(-18.42, 17.806, -10.292), 0.144, 10)
+	m.box(m.future, "cream", Vector3(-12, 16.554, -7), Vector3(1.49, 0.282, 1.193), Vector3(0, -30, 0))
