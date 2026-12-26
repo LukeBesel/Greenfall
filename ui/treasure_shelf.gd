@@ -136,7 +136,7 @@ static func build(panel: Node, body: Control, set_first: Callable, rebuild: Call
 	right.add_child(_scrolled(rv))
 	var d0: Dictionary = Treasures.def(selected)
 	if d0.is_empty():
-		rv.add_child(_wrap(_t("Nothing to show yet."), 14, UITheme.MUTED))
+		rv.add_child(_wrap(_t("Clear the trash near a base and look for a glint on the ground."), 14, UITheme.MUTED))
 		return
 	var have: bool = Treasures.is_found(selected)
 	rv.add_child(_turntable(str(d0.get("kind", "")), (Vector2(BIG.x, 320) if tall else BIG) if roomy and view.y >= 600.0 else Vector2(240, 130), have, 0.22))

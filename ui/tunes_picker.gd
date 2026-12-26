@@ -513,7 +513,7 @@ func _choose(broken: bool) -> void:
 		_focus_later.call_deferred(focus)
 	else:
 		_empty.show()
-		_empty.text = tr("Find scratched CDs in the trash. Each has one play left.") if broken else tr("Find a CD")
+		_empty.text = tr("Find scratched CDs in the trash. Each has one play left.") if broken else tr("You find new CDs under the trash as you clean.")
 		_where.text = tr("A scratched CD breaks after one play.") if broken else ""
 		_where.add_theme_color_override("font_color",AMBER)
 		_heading.text = tr("Scratched").to_upper() if broken else tr("Collection").to_upper()

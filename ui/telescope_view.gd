@@ -511,7 +511,7 @@ func _on_pick(i: int) -> void:
 	var en: Dictionary = entries[i]
 	if not bool(en["visited"]):
 		Audio.play("buzz", 1.2, -10.0)
-		_hint.text = tr("You stand on %s.") % tr(str(en["name"])) if bool(en["here"]) else tr("%s: no robots of yours there yet.") % tr(str(en["name"]))
+		_hint.text = tr("You stand on %s.") % tr(str(en["name"])) if bool(en["here"]) else tr("Land there first, then come back here to watch.")
 		return
 	_zoom_to(i)
 
@@ -733,8 +733,16 @@ func _refresh_remote() -> void:
 		_left.text = _crew_info(en, snap, district.district_share(), true)
 	var bl: float = RemoteProgress.boost_left(w)
 	var boost_line: String = (tr("\nCARE PACKAGE  %d:%02d left") % [int(bl / 60.0), int(bl) % 60]) if bl > 0.0 else ""
-	# TRANSLATORS: the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-	_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s%s") % [Currencies.local_amount(cubes, Currencies.world_planet(w)), boost_line]  # [planets-money] that planet's own money
+	var workers: Variant = snap.get("robots")
+	var payout: Array = [Currencies.local_amount(cubes, Currencies.world_planet(w)), boost_line]
+	if not workers is Array:
+		_right.text = tr("No crew report is available for this planet.")
+	elif (workers as Array).is_empty():
+		# TRANSLATORS: The amount in the other planet's currency and an optional line.
+		_right.text = tr("Fly there and build a robot at the Bot Bay.\nWaiting for you: %s%s") % payout
+	else:
+		# TRANSLATORS: The amount in the other planet's currency and an optional line.
+		_right.text = tr("Your robots there work while you play here.\nWaiting for you: %s%s") % payout
 	district.boost = float(RemoteProgress.care_cfg().get("boost_mult", 2.0)) if bl > 0.0 else 1.0
 	var why: String = RemoteProgress.care_block_reason(w, snap)
 	_care_btn.text = tr("Send a care package (%s)") % Currencies.local_amount(RemoteProgress.care_cost())  # [planets-money] paid here, in this planet's money
