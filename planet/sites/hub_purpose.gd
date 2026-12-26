@@ -447,8 +447,7 @@ func _update_levels() -> void:
 			continue
 		var share: float = sm.region_clean(i)
 		awake += 1
-		if planet == "verdance":
-			TownEvenings.note(i, share)
+		TownEvenings.note(i, share, planet)
 		if share >= 1.0:
 			clean += 1
 		var lv: int = 2
@@ -461,8 +460,8 @@ func _update_levels() -> void:
 			sm.set_level(i, lv)
 			if i == site:
 				EventBus.toast.emit(tr("%s grows: level %d.") % [HubPlan.hub_name(planet, i), lv], "info")
-	if planet == "verdance" and not TownEvenings.peek(0).get("due", false):
-		TownEvenings.note(0, sm.region_clean(0))
+	if not TownEvenings.town(0, planet).is_empty() and not TownEvenings.peek(0).get("due", false):
+		TownEvenings.note(0, sm.region_clean(0), planet)
 	# Reuse the level survey, including side towns. Empty regions have zero
 	# share. Only the home region needs an extra count on this three-second tick.
 	_clean_yards = Vector2i.ZERO
@@ -554,8 +553,9 @@ var _harbour: Dictionary = {}
 
 ## After a visit, give the next local task and its price before the player flies back.
 func status_text(i: int) -> String:
-	if planet == "verdance" and TownEvenings.waiting(i):
-		return tr("All clean. The crew is waiting for you.")
+	var evening: String = TownEvenings.status(i, planet)
+	if evening != "":
+		return evening
 	if HubPlan.is_home(planet, i):
 		return tr("Home: %s%% clean") % HUD.fmt_area_pct(sm.region_clean(i))
 	if HubPlan.woken(i):
