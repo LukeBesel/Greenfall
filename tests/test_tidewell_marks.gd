@@ -8,6 +8,7 @@ const Boots := preload("res://planet/planets/tidewell/marks/boot_props.gd")
 const PLANET: String = "tidewell"
 const DIR: String = "res://planet/planets/tidewell/marks/"
 
+var _clock := preload("res://tests/support/physics_clock.gd").new()
 var _keep: Array
 var _args: Dictionary
 var _state: Dictionary
@@ -35,6 +36,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	_clock.restore()
 	await _close()
 	SaveManager.enabled = false
 	SaveManager.finish_write()
@@ -94,8 +96,12 @@ func _close() -> void:
 
 func _until(ok: Callable, most_s: float) -> bool:
 	var t0: int = Time.get_ticks_msec()
-	while not bool(ok.call()) and Time.get_ticks_msec() - t0 < most_s * 1000.0:
+	var played := 0.0
+	# Retain the wall timeout and give a faster mark no extra game seconds.
+	while not bool(ok.call()) and Time.get_ticks_msec() - t0 < most_s * 1000.0 and played < most_s:
 		await get_tree().process_frame
+		if _clock.running:
+			played += get_process_delta_time()
 	return bool(ok.call())
 
 
@@ -267,6 +273,9 @@ func test_every_mark_stands_plays_and_comes_back() -> void:
 			assert_true(use.try_use(pos))
 			assert_true(bool(post.get("busy")))
 			assert_eq(use.prompt(pos), "", "no second prompt while the boot turns")
+		# Run the actual timers and tweens through both play and use. Travel,
+		# base streaming, the save and Continue keep their usual clock.
+		_clock.start(2)
 		await _play(m, mark)
 		if id == "tw_boot_home":
 			_check_post(m)
@@ -277,6 +286,7 @@ func test_every_mark_stands_plays_and_comes_back() -> void:
 		assert_true(use.prompt(at.origin).begins_with(Settings.glyph("interact") + "   "), "%s: something to do" % id)
 		assert_true(use.try_use(at.origin), id)
 		assert_true(await _until(func() -> bool: return not bool(mark.get("busy")), 20.0), "%s: it can be done again" % id)
+		_clock.restore()
 		assert_eq(int(CleanMarks.state_of(id).get("used", 0)), 1, "%s: one use" % id)
 	await _save_and_come_back(ids)
 

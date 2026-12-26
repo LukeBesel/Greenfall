@@ -9,13 +9,25 @@ const R: float = 1840.0
 ## The tests count in 60ths of a second; the game's physics may tick faster (120 Hz).
 var SCALE: int = maxi(1, roundi(Engine.physics_ticks_per_second / 60.0))
 
+var _clock := preload("res://tests/support/physics_clock.gd").new()
 var lumi: Patch
 var inp: FeelProbe.FeelInput
 var _up := Vector3.UP
 
 
 func before_each() -> void:
+	# Start between physics batches, before making Lumi or changing the clock.
+	await get_tree().process_frame
 	_place(Vector3.UP)
+
+
+## Only the long, fixed-step cases opt in. SCALE keeps its original value.
+## The camera and _hop (which measures seconds against engine Hz) run at normal speed.
+func after_each() -> void:
+	if _clock.running:
+		var dt := get_physics_process_delta_time()
+		_clock.restore()
+		assert_almost_eq(dt, _clock.step_s, 0.0000001, "the physics step did not change")
 
 
 func _place(up: Vector3) -> void:
@@ -185,6 +197,7 @@ func test_hop_is_along_his_own_up_anywhere() -> void:
 
 
 func test_press_just_before_landing_hops_again() -> void:
+	_clock.start(4)
 	await _ticks(20)
 	inp.jump = true
 	inp.jump_hold = true
@@ -250,6 +263,7 @@ func test_with_the_glide_a_press_just_before_landing_still_hops_again() -> void:
 
 
 func test_coyote_hop_after_gliding_off_an_edge() -> void:
+	_clock.start(4)
 	# A platform 1.6 m high that ends 1 m ahead of him.
 	_box(Vector3(3, 1.6, 4), Vector3(0, 0.8, 1.0))
 	lumi.place_on_sphere(Vector3(0, R + 1.6, 0), Vector3(0, 0, -1))
@@ -297,6 +311,7 @@ func test_no_hop_while_pressing_a_bale_or_in_a_film() -> void:
 
 
 func test_hops_onto_a_low_crate() -> void:
+	_clock.start(4)
 	var h: float = float(_cfg()["height_m"])
 	# A crate just under what he can reach (his body rides 0.25 m up), 2 m ahead.
 	var top: float = h + 0.1
@@ -326,6 +341,7 @@ func test_hops_onto_a_low_crate() -> void:
 
 
 func test_cannot_hop_a_fence_or_onto_the_workbench() -> void:
+	_clock.start(4)
 	# The workbench's top is 0.95 m, a fence 1.8 m: both stay out of reach, however often he hops.
 	_box(Vector3(12, 0.95, 0.8), Vector3(0, 0.475, -3.0))
 	await _ticks(20)
@@ -346,6 +362,7 @@ func test_cannot_hop_a_fence_or_onto_the_workbench() -> void:
 
 
 func test_a_top_at_090_m_is_out_of_reach() -> void:
+	_clock.start(4)
 	# Street furniture has tops at 0.85 to 0.90 m. The audit (planet/sites/jump_reach.gd) counts
 	# 0.90 m as out of a hop's reach; this holds the motor to that.
 	_box(Vector3(6, 0.9, 3), Vector3(0, 0.45, -4.0))
@@ -356,6 +373,7 @@ func test_a_top_at_090_m_is_out_of_reach() -> void:
 
 
 func test_a_thin_090_m_rail_is_not_hopped_over() -> void:
+	_clock.start(4)
 	# The audit's leaps (planet/sites/jump_reach.gd _leaps) let his underside pass over tops up to
 	# the reach of a step up, so a 0.90 m top is out of reach there too. A thin rail of 0.90 m,
 	# with no top to stand on: running hops do not carry him over it, with the boost or without.
@@ -373,6 +391,7 @@ func test_a_thin_090_m_rail_is_not_hopped_over() -> void:
 
 
 func test_junk_heap_stops_him_on_foot_and_a_hop_puts_him_on_it() -> void:
+	_clock.start(4)
 	# Lucas, 23 Dec 2026: trash is not walked through; "if you jump on it you can walk on it and
 	# stuff and get higher". A low heap (0.5 m at its top) dead ahead: on foot it stops him; a hop
 	# sets him on it and he stands there; walking on takes him down its far side to the ground.
@@ -411,6 +430,7 @@ func test_junk_heap_stops_him_on_foot_and_a_hop_puts_him_on_it() -> void:
 
 
 func test_he_climbs_a_high_heap_from_a_hop_onto_its_side() -> void:
+	_clock.start(4)
 	var holder := Node3D.new()
 	add_child_autofree(holder)
 	holder.global_position = Vector3(0, R, 0)
@@ -439,6 +459,7 @@ func test_he_climbs_a_high_heap_from_a_hop_onto_its_side() -> void:
 
 
 func test_one_hop_takes_him_onto_a_heap_and_over_it() -> void:
+	_clock.start(4)
 	# From a standstill against its foot, one press: he lands on the edge, not back in front of it,
 	# and walks up and over. It took two to four hops, and at a steep edge he never got up.
 	var holder := Node3D.new()
@@ -470,6 +491,7 @@ func test_one_hop_takes_him_onto_a_heap_and_over_it() -> void:
 
 
 func test_lands_on_a_bale_and_stays_put() -> void:
+	_clock.start(4)
 	# A bale (CUBE layer: the ground ray does not see it) under his landing: he rests on it, with
 	# one landing, not a fall every few frames.
 	var s := BoxShape3D.new()
@@ -611,6 +633,7 @@ func _hop_north(n: int) -> Array:
 
 
 func test_a_bale_is_no_stair_over_a_wall() -> void:
+	_clock.start(4)
 	# A wall 1.0 m high (a hop from the ground reaches 0.85 m) with two bales before it. Hopping
 	# from a bale his body is above the wall's top, and still he does not cross.
 	_box(Vector3(12, 1.0, 0.3), Vector3(0, 0.5, -3.0))
@@ -624,6 +647,7 @@ func test_a_bale_is_no_stair_over_a_wall() -> void:
 
 
 func test_hop_from_a_bale_like_from_the_ground() -> void:
+	_clock.start(4)
 	_bale(Vector3(0, 0, -1.6))
 	await _ticks(20)
 	# Up onto it (a running hop; again from further back if he misses).
@@ -656,6 +680,7 @@ func test_hop_from_a_bale_like_from_the_ground() -> void:
 
 
 func test_a_leap_from_a_height_does_not_clear_a_wall() -> void:
+	_clock.start(4)
 	# He stands on a 1.6 m platform; 1.5 m past its edge runs a 1.2 m wall. Leaping off he is far
 	# above the wall's top, and still comes down on the platform's side of it.
 	_box(Vector3(3, 1.6, 4), Vector3(0, 0.8, 1.0))  # the platform ends at z = -1
@@ -749,6 +774,7 @@ func test_hung_up_off_the_ground_he_is_freed_after_trying_both_ways() -> void:
 ## Lumi on the very edge of a hut's roof (Gantry Works' third outpost, 23 Dec 2026): his middle is right
 ## over the hut's side, and every way was shut, also the one off the roof. He walks off, on foot.
 func test_he_walks_off_the_edge_of_a_roof_higher_than_a_hop() -> void:
+	_clock.start(4)
 	_box(Vector3(4.0, 1.9, 4.0), Vector3(0, 0.95, 0))
 	for k: int in 9:
 		var side: float = 2.0 + (k - 4) * 0.05
@@ -766,6 +792,7 @@ func test_he_walks_off_the_edge_of_a_roof_higher_than_a_hop() -> void:
 ## A test player goes at a heap as a person does: it hops on and over. On foot it stayed there, and
 ## pace runs came out far too slow (the Ochre thread, 23 Dec 2026).
 func test_a_test_player_hops_over_a_heap_in_its_way() -> void:
+	_clock.start(4)
 	for hops: bool in [false, true]:
 		_place(Vector3.UP)
 		var way: Vector3 = lumi.forward()
@@ -799,6 +826,7 @@ func test_a_test_player_hops_over_a_heap_in_its_way() -> void:
 
 ## 1.2 m between two bollards by Gantry Works' yard was his own width: he stuck there (23 Dec 2026).
 func test_he_walks_between_a_streets_bollards() -> void:
+	_clock.start(4)
 	assert_gt(StreetFurniture.BOLLARD_STEP - 0.2, Patch.BODY_R * 2.0 + 0.25)
 	for x: float in [-0.5, 0.5]:
 		_box(Vector3(0.2, 0.85, 0.2), Vector3(x * StreetFurniture.BOLLARD_STEP, 0.42, -1.5))
