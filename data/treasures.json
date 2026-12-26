@@ -39,7 +39,7 @@
           "kind": "seed_tin",
           "reveal": "clean",
           "name": "Gran's Seed Tin",
-          "note": "Runner beans from Gran's garden. Plant them after it rains.",
+          "note": "After the rain, Gran made holes with her thumb. I put one bean in each. Sometimes two.",
           "hint": "Under the trash somewhere in Garden Row."
         },
         {
@@ -57,7 +57,7 @@
           "kind": "hand_radio",
           "reveal": "clean",
           "name": "Hand Radio",
-          "note": "Channel 4 is ours. Say \"over\" when you stop talking.",
+          "note": "I told Dad all about school on channel 4. Then I remembered the orange button.",
           "hint": "Under the trash somewhere in Signal Heights."
         },
         {
@@ -147,7 +147,7 @@
           "max_m": 48.0,
           "name": "Keeper's Log",
           "note": "Wind west, rain, radio on. Same as yesterday. Same as tomorrow, I expect.",
-          "hint": "Under the trash near Tidewell's first base."
+          "hint": "Clear the trash at Saltpan Landing. Ruth left her log open."
         },
         {
           "id": "oil_can",
@@ -157,7 +157,7 @@
           "max_m": 60.0,
           "name": "Lamp Oil Can",
           "note": "The lamp takes a can a week. Two in a storm.",
-          "hint": "Under the trash at Tidewell's second base."
+          "hint": "Search under the trash at North Quay for a red oil can with a long spout."
         },
         {
           "id": "headset",
@@ -167,7 +167,7 @@
           "max_m": 60.0,
           "name": "Radio Headset",
           "note": "Channel 9, every hour on the hour. Somebody might be listening.",
-          "hint": "Under the trash at Tidewell's third base."
+          "hint": "Ruth listened on channel 9. Look for her headset under the trash at Corran Rig."
         }
       ]
     },
@@ -248,7 +248,7 @@
           "max_m": 90.0,
           "reveal": "clean",
           "name": "Adding Machine Roll",
-          "note": "Every world, added up. The total was always good.",
+          "note": "Four worlds, one neat line under the figures. It took me thirty-one years to look past it.",
           "hint": "Under the trash at Coilworks on Anvil."
         },
         {

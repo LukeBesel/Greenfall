@@ -20,7 +20,7 @@
       "max_m": 90.0,
       "owner": "The night melter, Melt Works",
       "name": "Ice Tongs in Sleeves",
-      "note": "The ice is cold and the tongs are colder. I had some wool left over.",
+      "note": "I had enough wool for one mitten. The tongs got two striped sleeves instead.",
       "hint": "Under the trash at Melt Works."
     },
     {
@@ -42,7 +42,7 @@
       "max_m": 90.0,
       "owner": "The keeper, Glasshouse Ridge",
       "name": "Coat Hanger",
-      "note": "My coat is out with the seedlings. This is keeping its place.",
+      "note": "The seedlings have my coat tonight. I've hung up the spare button.",
       "hint": "Under the trash at Glasshouse Ridge."
     },
     {
@@ -119,7 +119,7 @@
       "max_m": 90.0,
       "owner": "The cook, Mess Hall",
       "name": "Coffee Timer",
-      "note": "Four minutes. After that it isn't coffee, it's a complaint.",
+      "note": "I filled it with ground coffee. Four minutes to the last grain. That's when you take the pot off.",
       "hint": "Under the trash at Mess Hall."
     },
     {
