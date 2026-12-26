@@ -34327,6 +34327,18 @@ msgstr "あと何百年か、待ってみよう。"
 msgid "Still listens for the shift bell."
 msgstr "今も交代の鐘に耳をすましている。"
 
+#: data/planets/anvil/robots_character.json:traits.train_ears.text
+msgid "Hears a train in every rattle."
+msgstr "ガタガタ鳴ると列車だと思う。"
+
+#: data/planets/anvil/robots_character.json:traits.rust_inspector.text
+msgid "Checks you for rust."
+msgstr "きみにさびがないか調べる。"
+
+#: data/planets/anvil/robots_character.json:traits.steel_bow.text
+msgid "Bows to the steel. Then cuts it."
+msgstr "鋼に一礼。それから切る。"
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Anvilでヘックスを3個片づける"
@@ -36286,6 +36298,18 @@ msgstr "Ochreでいちばんきれいな砂の城を作る。"
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."
 msgstr "砂がきらい。仕事場は砂の上。"
+
+#: data/planets/ochre/robots_character.json:traits.sun_naps.text
+msgid "Takes one nap per sun."
+msgstr "太陽の数だけ昼寝する。"
+
+#: data/planets/ochre/robots_character.json:traits.familiar_grain.text
+msgid "Knows one grain of sand by name."
+msgstr "砂粒ひとつの名前を知っている。"
+
+#: data/planets/ochre/robots_character.json:traits.lizard_crossing.text
+msgid "Checks both ways for lizards."
+msgstr "左右にトカゲがいないか確かめる。"
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -38418,6 +38442,18 @@ msgstr "いつも少し寒い。"
 #: data/planets/rime/robots_character.json:traits.wary.text
 msgid "Doesn't trust the ice."
 msgstr "氷を信用していない。"
+
+#: data/planets/rime/robots_character.json:traits.ice_manners.text
+msgid "Lets the ice finish talking."
+msgstr "氷の話を最後まで聞く。"
+
+#: data/planets/rime/robots_character.json:traits.melting_flakes.text
+msgid "Collects snowflakes. Briefly."
+msgstr "雪の結晶を集める。ほんの一瞬だけ。"
+
+#: data/planets/rime/robots_character.json:traits.own_tracks.text
+msgid "Follows tracks. Mostly its own."
+msgstr "跡をたどる。たいてい自分の跡。"
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -40898,6 +40934,18 @@ msgstr "ずっと見てるね。"
 #: data/planets/tidewell/robots_character.json:traits.listener.text
 msgid "Stops to listen to the sea."
 msgstr "立ち止まって海の音を聞く。"
+
+#: data/planets/tidewell/robots_character.json:traits.fish_salute.text
+msgid "Salutes the smallest fish."
+msgstr "一番小さな魚に敬礼する。"
+
+#: data/planets/tidewell/robots_character.json:traits.sea_wave.text
+msgid "Waves back at the sea."
+msgstr "波におじぎを返す。"
+
+#: data/planets/tidewell/robots_character.json:traits.land_sick.text
+msgid "Gets seasick on dry land."
+msgstr "陸で船酔いする。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"

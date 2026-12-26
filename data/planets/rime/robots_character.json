@@ -6,6 +6,52 @@
 			"text": "Never quite warm.",
 			"habits": [{"act": "shiver", "when": "work", "every": [16, 36]}, {"act": "shiver", "when": "idle", "every": [12, 26]}, {"act": "warm_up", "when": "idle", "every": [30, 70]}]
 		},
-		"wary": {"text": "Doesn't trust the ice."}
+		"wary": {"text": "Doesn't trust the ice."},
+		"ice_manners": {
+			"weight": 2,
+			"text": "Lets the ice finish talking.",
+			"habits": [{"act": "ice_manners", "when": "idle", "every": [25, 58], "still": true}]
+		},
+		"melting_flakes": {
+			"weight": 3,
+			"text": "Collects snowflakes. Briefly.",
+			"models": ["frost_plow"],
+			"habits": [{"act": "melting_flakes", "when": "work", "every": [34, 73], "still": true}, {"act": "melting_flakes", "when": "idle", "every": [48, 94], "still": true}]
+		},
+		"own_tracks": {
+			"weight": 2,
+			"text": "Follows tracks. Mostly its own.",
+			"not_models": ["skimmer", "dredger"],
+			"habits": [{"act": "own_tracks", "when": "road", "every": [26, 59], "still": true}, {"act": "own_tracks", "when": "idle", "every": [52, 106], "still": true}]
+		}
+	},
+	"acts": {
+		"ice_manners": {
+			"s": 2.3,
+			"look": "ground",
+			"ch": {
+				"look": [[0, 0], [0.44, 0.66], [1.84, 0.66], [2.3, 0]],
+				"head_tilt": [[0, 0], [0.53, 20], [1.34, 20], [1.6, 0]],
+				"head_nod": [[0, 0], [1.57, 0], [1.8, -13], [2.05, 0]]
+			}
+		},
+		"melting_flakes": {
+			"s": 2.25,
+			"ch": {
+				"head_turn": [[0, 0], [0.34, 17], [0.86, -9], [1.27, 0]],
+				"head_nod": [[0, 0], [0.38, 25], [0.7, 17], [1.26, -24], [1.76, -24], [2.25, 0]],
+				"head_tilt": [[0, 0], [1.35, 0], [1.6, 14], [1.86, 14], [2.25, 0]]
+			},
+			"cues": [[1.4, "face", "open", 0.56]]
+		},
+		"own_tracks": {
+			"s": 2.25,
+			"ch": {
+				"head_turn": [[0, 0], [0.55, 54], [1.23, 54], [1.57, 17], [1.85, 17], [2.25, 0]],
+				"head_nod": [[0, 0], [0.45, -15], [1.1, -15], [1.56, -23], [1.88, -23], [2.25, 0]],
+				"head_tilt": [[0, 0], [0.7, 0], [1.03, 13], [1.78, 13], [2.2, 0]]
+			},
+			"cues": [[1.55, "face", "happy", 0.58]]
+		}
 	}
 }

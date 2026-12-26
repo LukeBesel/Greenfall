@@ -33556,6 +33556,18 @@ msgstr ""
 msgid "Still listens for the shift bell."
 msgstr ""
 
+#: data/planets/anvil/robots_character.json:traits.train_ears.text
+msgid "Hears a train in every rattle."
+msgstr ""
+
+#: data/planets/anvil/robots_character.json:traits.rust_inspector.text
+msgid "Checks you for rust."
+msgstr ""
+
+#: data/planets/anvil/robots_character.json:traits.steel_bow.text
+msgid "Bows to the steel. Then cuts it."
+msgstr ""
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr ""
@@ -35514,6 +35526,18 @@ msgstr ""
 
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."
+msgstr ""
+
+#: data/planets/ochre/robots_character.json:traits.sun_naps.text
+msgid "Takes one nap per sun."
+msgstr ""
+
+#: data/planets/ochre/robots_character.json:traits.familiar_grain.text
+msgid "Knows one grain of sand by name."
+msgstr ""
+
+#: data/planets/ochre/robots_character.json:traits.lizard_crossing.text
+msgid "Checks both ways for lizards."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
@@ -37634,6 +37658,18 @@ msgstr ""
 
 #: data/planets/rime/robots_character.json:traits.wary.text
 msgid "Doesn't trust the ice."
+msgstr ""
+
+#: data/planets/rime/robots_character.json:traits.ice_manners.text
+msgid "Lets the ice finish talking."
+msgstr ""
+
+#: data/planets/rime/robots_character.json:traits.melting_flakes.text
+msgid "Collects snowflakes. Briefly."
+msgstr ""
+
+#: data/planets/rime/robots_character.json:traits.own_tracks.text
+msgid "Follows tracks. Mostly its own."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
@@ -40114,6 +40150,18 @@ msgstr ""
 
 #: data/planets/tidewell/robots_character.json:traits.listener.text
 msgid "Stops to listen to the sea."
+msgstr ""
+
+#: data/planets/tidewell/robots_character.json:traits.fish_salute.text
+msgid "Salutes the smallest fish."
+msgstr ""
+
+#: data/planets/tidewell/robots_character.json:traits.sea_wave.text
+msgid "Waves back at the sea."
+msgstr ""
+
+#: data/planets/tidewell/robots_character.json:traits.land_sick.text
+msgid "Gets seasick on dry land."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text

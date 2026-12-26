@@ -1,0 +1,98 @@
+{
+  "Takes one nap per sun.": {
+    "de": "Hält pro Sonne ein Nickerchen.",
+    "es": "Se echa una siesta por sol.",
+    "fr": "Fait une sieste par soleil.",
+    "ja": "太陽の数だけ昼寝する。",
+    "pt_BR": "Tira uma soneca por sol.",
+    "zh_CN": "有几个太阳，就睡几个午觉。"
+  },
+  "Knows one grain of sand by name.": {
+    "de": "Kennt ein Sandkorn beim Namen.",
+    "es": "Sabe cómo se llama un grano de arena.",
+    "fr": "Connaît le nom d’un grain de sable.",
+    "ja": "砂粒ひとつの名前を知っている。",
+    "pt_BR": "Sabe o nome de um grão de areia.",
+    "zh_CN": "知道一粒沙子的名字。"
+  },
+  "Checks both ways for lizards.": {
+    "de": "Schaut links und rechts nach Echsen.",
+    "es": "Busca lagartos a ambos lados.",
+    "fr": "Guette les lézards des deux côtés.",
+    "ja": "左右にトカゲがいないか確かめる。",
+    "pt_BR": "Procura lagartos dos dois lados.",
+    "zh_CN": "左右看看有没有蜥蜴。"
+  },
+  "Salutes the smallest fish.": {
+    "de": "Grüßt den kleinsten Fisch.",
+    "es": "Saluda al pez más pequeño.",
+    "fr": "Salue le plus petit poisson.",
+    "ja": "一番小さな魚に敬礼する。",
+    "pt_BR": "Bate continência para o menor peixe.",
+    "zh_CN": "向最小的鱼敬礼。"
+  },
+  "Waves back at the sea.": {
+    "de": "Winkt jeder Welle zurück.",
+    "es": "Devuelve el saludo a las olas.",
+    "fr": "Rend leur salut aux vagues.",
+    "ja": "波におじぎを返す。",
+    "pt_BR": "Acena de volta para as ondas.",
+    "zh_CN": "海浪招手，它也招手。"
+  },
+  "Gets seasick on dry land.": {
+    "de": "Wird an Land seekrank.",
+    "es": "Se marea en tierra firme.",
+    "fr": "A le mal de mer à terre.",
+    "ja": "陸で船酔いする。",
+    "pt_BR": "Enjoa em terra firme.",
+    "zh_CN": "在岸上晕船。"
+  },
+  "Lets the ice finish talking.": {
+    "de": "Lässt das Eis ausreden.",
+    "es": "Deja que el hielo termine de hablar.",
+    "fr": "Laisse la glace finir sa phrase.",
+    "ja": "氷の話を最後まで聞く。",
+    "pt_BR": "Deixa o gelo terminar de falar.",
+    "zh_CN": "等冰把话说完。"
+  },
+  "Collects snowflakes. Briefly.": {
+    "de": "Sammelt Schneeflocken. Nur kurz.",
+    "es": "Colecciona copos de nieve. Duran poco.",
+    "fr": "Collectionne les flocons. Pas longtemps.",
+    "ja": "雪の結晶を集める。ほんの一瞬だけ。",
+    "pt_BR": "Coleciona flocos de neve. Duram pouco.",
+    "zh_CN": "收集雪花。只能存一会儿。"
+  },
+  "Follows tracks. Mostly its own.": {
+    "de": "Folgt Spuren. Meist den eigenen.",
+    "es": "Sigue huellas. Casi siempre las suyas.",
+    "fr": "Suit des traces. Souvent les siennes.",
+    "ja": "跡をたどる。たいてい自分の跡。",
+    "pt_BR": "Segue rastros. Quase sempre os dele.",
+    "zh_CN": "跟着足迹走。多半是自己的。"
+  },
+  "Hears a train in every rattle.": {
+    "de": "Hört bei jedem Rattern einen Zug.",
+    "es": "Oye un tren en cada traqueteo.",
+    "fr": "Au moindre bruit, il entend un train.",
+    "ja": "ガタガタ鳴ると列車だと思う。",
+    "pt_BR": "Qualquer barulhinho parece um trem.",
+    "zh_CN": "一听到哐当声就以为火车来了。"
+  },
+  "Checks you for rust.": {
+    "de": "Sucht an dir nach Rost.",
+    "es": "Mira si tienes óxido.",
+    "fr": "Vérifie si tu rouilles.",
+    "ja": "きみにさびがないか調べる。",
+    "pt_BR": "Vê se você está enferrujando.",
+    "zh_CN": "看看你生锈了没有。"
+  },
+  "Bows to the steel. Then cuts it.": {
+    "de": "Verneigt sich vorm Stahl. Dann sägt er.",
+    "es": "Hace una reverencia al acero. Y lo corta.",
+    "fr": "S’incline devant l’acier. Puis le coupe.",
+    "ja": "鋼に一礼。それから切る。",
+    "pt_BR": "Faz uma reverência ao aço. Depois corta.",
+    "zh_CN": "先向钢材鞠躬，再下锯。"
+  }
+}

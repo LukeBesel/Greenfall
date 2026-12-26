@@ -34361,6 +34361,18 @@ msgstr "Lass ihr ein paar Hundert Jahre."
 msgid "Still listens for the shift bell."
 msgstr "Horcht immer noch auf die Schichtglocke."
 
+#: data/planets/anvil/robots_character.json:traits.train_ears.text
+msgid "Hears a train in every rattle."
+msgstr "Hört bei jedem Rattern einen Zug."
+
+#: data/planets/anvil/robots_character.json:traits.rust_inspector.text
+msgid "Checks you for rust."
+msgstr "Sucht an dir nach Rost."
+
+#: data/planets/anvil/robots_character.json:traits.steel_bow.text
+msgid "Bows to the steel. Then cuts it."
+msgstr "Verneigt sich vorm Stahl. Dann sägt er."
+
 #: data/planets/anvil/route.json:objectives[anvil_gate].text
 msgid "Clean 3 hexes on Anvil"
 msgstr "Säubere 3 Hexfelder auf Anvil"
@@ -36320,6 +36332,18 @@ msgstr "Baut die ordentlichsten Sandburgen auf Ochre."
 #: data/planets/ochre/robots_character.json:traits.grit.text
 msgid "Hates sand. Works in sand."
 msgstr "Hasst Sand. Arbeitet im Sand."
+
+#: data/planets/ochre/robots_character.json:traits.sun_naps.text
+msgid "Takes one nap per sun."
+msgstr "Hält pro Sonne ein Nickerchen."
+
+#: data/planets/ochre/robots_character.json:traits.familiar_grain.text
+msgid "Knows one grain of sand by name."
+msgstr "Kennt ein Sandkorn beim Namen."
+
+#: data/planets/ochre/robots_character.json:traits.lizard_crossing.text
+msgid "Checks both ways for lizards."
+msgstr "Schaut links und rechts nach Echsen."
 
 #: data/planets/ochre/route.json:objectives[ochre_depot].text
 msgid "Clean 3 hexes on Ochre"
@@ -38452,6 +38476,18 @@ msgstr "Wird nie richtig warm."
 #: data/planets/rime/robots_character.json:traits.wary.text
 msgid "Doesn't trust the ice."
 msgstr "Traut dem Eis nicht."
+
+#: data/planets/rime/robots_character.json:traits.ice_manners.text
+msgid "Lets the ice finish talking."
+msgstr "Lässt das Eis ausreden."
+
+#: data/planets/rime/robots_character.json:traits.melting_flakes.text
+msgid "Collects snowflakes. Briefly."
+msgstr "Sammelt Schneeflocken. Nur kurz."
+
+#: data/planets/rime/robots_character.json:traits.own_tracks.text
+msgid "Follows tracks. Mostly its own."
+msgstr "Folgt Spuren. Meist den eigenen."
 
 #: data/planets/rime/route.json:objectives[rime_camp].text
 msgid "Clean 3 hexes on Rime"
@@ -40932,6 +40968,18 @@ msgstr "Er kann gar nicht mehr wegsehen."
 #: data/planets/tidewell/robots_character.json:traits.listener.text
 msgid "Stops to listen to the sea."
 msgstr "Bleibt stehen, um dem Meer zuzuhören."
+
+#: data/planets/tidewell/robots_character.json:traits.fish_salute.text
+msgid "Salutes the smallest fish."
+msgstr "Grüßt den kleinsten Fisch."
+
+#: data/planets/tidewell/robots_character.json:traits.sea_wave.text
+msgid "Waves back at the sea."
+msgstr "Winkt jeder Welle zurück."
+
+#: data/planets/tidewell/robots_character.json:traits.land_sick.text
+msgid "Gets seasick on dry land."
+msgstr "Wird an Land seekrank."
 
 #: data/planets/tidewell/route.json:objectives[tw_pad].text
 msgid "Clean around the landing pad"
