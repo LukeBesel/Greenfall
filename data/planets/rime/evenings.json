@@ -1,0 +1,36 @@
+{
+  "_doc": "Rime's four evenings (docs/EVENINGS.md). Each at is [x, z, yaw in degrees] in the base's frame. The two sides of the ploughed way in, on the level pad beyond the snow mesh but inside the cleared 60 m. North Shaft's snow reaches two metres further.",
+  "script": "res://planet/planets/rime/evenings.gd",
+  "party_at": 0.5,
+  "flags": ["#b94733", "#edcb75", "#376478", "#ece2ce", "#529c92"],
+  "towns": {
+    "thaw_springs": {
+      "act": "ducks", "hats": "cone", "at": [[-7.8, 48.0, 160], [7.8, 48.0, 200]],
+      "call": "Three wooden ducklings for the bath duck! Come to Thaw Springs for their first swim.",
+      "prompt": "E   Start the duck parade",
+      "juno": "The little one likes to see where he's been.",
+      "caption": "Thaw Springs. First swim."
+    },
+    "glasshouse_ridge": {
+      "act": "sunflower", "hats": "flower", "at": [[7.8, 48.0, 200], [-7.8, 48.0, 160]],
+      "call": "A tin sunflower by the flags at Glasshouse Ridge. Will it follow a lamp like Tomas's did?",
+      "prompt": "E   Slide the lamp",
+      "juno": "They bolted the pot down. I wish Tomas could see that.",
+      "caption": "Glasshouse Ridge. Still upright."
+    },
+    "cold_store": {
+      "act": "tart", "hats": "cone", "at": [[-7.8, 48.0, 160], [7.8, 48.0, 200]],
+      "call": "The Cold Store crew baked a peach tart. Look for the table under the flags.",
+      "prompt": "E   Uncover the tart",
+      "juno": "The storekeeper was saving peaches for a special day. I vote for today.",
+      "caption": "Cold Store. A special day."
+    },
+    "north_shaft": {
+      "act": "sunrise", "hats": "helmet", "at": [[7.8, 50.0, 200], [-7.8, 50.0, 160]],
+      "call": "The crew at North Shaft put the tally clerk's chalk sun on a pulley. Come give it a lift.",
+      "prompt": "E   Raise the sun",
+      "juno": "That's the first sunrise I've seen with a counterweight.",
+      "caption": "North Shaft. Sunrise at dusk."
+    }
+  }
+}
