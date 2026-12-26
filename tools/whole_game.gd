@@ -194,10 +194,10 @@ static func _fly(so: SliceOrbit) -> void:
 	WalkPlanets._check(Homeward.current_planet() == from and Currencies.local_name() == WalkPlanets.tr_(WalkPlanets.MONEY[from]), "back on %s with its own money" % Homeward.planet_name(from))
 	_same(WalkBases._staff(so), crew, "the crew left on %s" % Homeward.planet_name(from))
 	for i: int in 40:
-		if WalkPlanets._said("while we were away"):
+		if WalkPlanets._said("your robots on"):
 			break
 		await WalkPlanets._wait(tree, 0.5)
-	WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
+	WalkPlanets._check(WalkPlanets._said("your robots on"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("your robots on"))
 	WalkPlanets._check(_money() > left, "they earned money while Lumi was away (%.0f, was %.0f)" % [_money(), left])
 	WalkPlanets._check(Homeward.planet_clean(from) >= clean - 0.0001, "%s is no dirtier than it was (%.3f%%, was %.3f%%)" % [Homeward.planet_name(from), Homeward.planet_clean(from) * 100.0, clean * 100.0])
 	WalkPlanets._check(Museum.unlocked() and HubBuilds.listed(so.w, "museum"), "%s's Museum is on the workbench's list" % Homeward.planet_name(from))
@@ -245,7 +245,7 @@ static func _visit(so: SliceOrbit, to: int) -> void:
 	WalkPlanets._check(here >= crew and here <= crew + orders.size(), "%s: %d robots, %d in its save, the Fabricator began %d more" % [tn, here, crew, orders.size()])
 	WalkPlanets._check(Homeward.clean_share(to) >= clean - 0.0001, "%s: %.3f%% clean, %.3f%% on the map before" % [tn, Homeward.clean_share(to) * 100.0, clean * 100.0])
 	if away >= RemoteProgress.min_away_s() and clean < 1.0:  # robots on finished ground earn nothing, and nothing is said
-		WalkPlanets._check(WalkPlanets._said("while we were away"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("while we were away"))
+		WalkPlanets._check(WalkPlanets._said("your robots on"), "one line tells what the robots did: '%s'" % WalkPlanets._quote("your robots on"))
 	so = await _again(so)
 	if so != null:
 		_say("end", so)

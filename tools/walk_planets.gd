@@ -427,13 +427,13 @@ static func _back_home(so: SliceOrbit, crew_home: int) -> void:
 	_check(n == crew_home, "the crew left on Verdance is still there, none lost and none doubled (%d of %d)" % [n, crew_home])
 	_check(_save_on_disk(1), "Ochre's save is on disk")
 	for k: int in 20:
-		if _said("while we were away"):
+		if _said("your robots on"):
 			break
 		await _wait(tree, 0.5)
-	_check(_said("while we were away"), "one line says what the robots did: '%s'" % _quote("while we were away"))
+	_check(_said("your robots on"), "one line says what the robots did: '%s'" % _quote("your robots on"))
 	var lines: int = 0
 	for t: String in _toasts:
-		if "while we were away" in t.to_lower():
+		if "your robots on" in t.to_lower():
 			lines += 1
 	_check(lines == 1, "said once (%d)" % lines)
 	var so2: SliceOrbit = await _reload(so)
