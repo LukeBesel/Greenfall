@@ -75,6 +75,8 @@ func _player_of(sound: String) -> AudioStreamPlayer:
 
 
 func test_sounds_play_on_the_bus_the_data_names() -> void:
+	for p: AudioStreamPlayer in Audio._players:
+		p.stop()  # a sound left from the test before takes a player, and _player_of then looks at the wrong one
 	Audio._last_play.clear()  # a test just before may have clicked too
 	Audio.play("click")
 	assert_eq(str(_player_of("click").bus), "UI", "menu clicks follow the Interface slider")

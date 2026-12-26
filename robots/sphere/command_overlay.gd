@@ -837,6 +837,11 @@ func _draw() -> void:
 	_draw_navigation(cam, surf, crew)
 
 
+## How tall Lumi (1.4 m) stands on screen from here, in pixels, whichever way the camera tips.
+static func lumi_px(cam: Camera3D, at: Vector3, view_h: float) -> float:
+	return 1.4 / maxf(cam.global_position.distance_to(at) * tan(deg_to_rad(cam.fov) * 0.5) * 2.0, 0.01) * view_h
+
+
 func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> void:
 	var pilot := cmd.cam.target
 	if not is_instance_valid(pilot) or not is_instance_valid(crew.world):
@@ -845,11 +850,14 @@ func _draw_navigation(cam: Camera3D, surf: SphereSurface, crew: SphereCrew) -> v
 	var grow := ReadableUI.drawn()  # the badges here are the HUD's own, at its size
 	var spot: Variant = screen_of(cam, surf, here)
 	if spot is Vector2 and Rect2(Vector2.ZERO, size).has_point(spot):
-		# White and cyan crosshair distinguishes Lumi from round worker pips.
-		draw_circle(spot, 11, Waypoint.Badge.INK, true, -1, true)
-		draw_arc(spot, 10, 0, TAU, 32, Color.CYAN, 2.0, true)
-		for axis: Vector2 in [Vector2.RIGHT, Vector2.DOWN, Vector2.LEFT, Vector2.UP]:
-			draw_line(spot + axis * 6, spot + axis * 14, Color.WHITE, 2.5, true)
+		# Lumi's own mark, as on the map. Close by it goes: there he is.
+		var ahead := Vector2.ZERO
+		var motor: Object = pilot.get("sphere_motor") as Object
+		if motor:
+			var before: Variant = screen_of(cam, surf, here + (motor.get("fwd") as Vector3))
+			if before is Vector2:
+				ahead = (before as Vector2) - (spot as Vector2)
+		LumiMark.draw(self, spot, ahead, LumiMark.fade(lumi_px(cam, here, size.y)), grow)
 
 	var avoid: Array[Rect2] = []
 	for panel: Dictionary in panels:

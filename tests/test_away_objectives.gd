@@ -206,7 +206,9 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	GameState.flags.signal_tower = 1
 	GameState.flags.bench_tier = 1
 	GameState.currencies = {}
-	var kit := Homeward.apply_kit(Homeward.arrival_kit(2))
+	# Tidewell as it is once Lumi has built his first crew.
+	var kit := {"robots": ["scoopie", "scoopie", "haulbug", "scoopie", "haulbug"], "cubes": 5000, "parts": 500, "research_tier": 3}
+	Homeward.apply_kit(kit)
 	var yard: Landing = autofree(Landing.new())
 	yard.fleet = autofree(SphereFleet.new())
 	yard.fleet.world = yard
@@ -231,7 +233,7 @@ func test_dredger_job_opens_the_bay_purchase_first_then_the_real_robot_without_a
 	assert_eq(obj.step, saved_step, "a Bay is not a Dredger")
 	assert_eq(obj.current().id, "tw_dredger")
 	assert_eq(obj.bench_row(), ["bots", "build_dredger"])
-	assert_true(yard.fleet.can_build("dredger"), "the starter crew leaves room for a water specialist")
+	assert_true(yard.fleet.can_build("dredger"), "the crew leaves room for a water specialist")
 	assert_eq(obj.step_price(), {"cubes": 1100.0, "parts": 80.0})
 	yard.fleet.crew.units.append({"type": "dredger", "role": "skim", "hub": 0})
 	obj._catch_up()

@@ -372,8 +372,7 @@ func _card(chain: Array, crew: Dictionary) -> Objectives:
 func test_nothing_on_the_card_is_done_by_the_landing_kit() -> void:
 	var kit: Dictionary = _json("homeward.json").get("arrival", {})
 	var crew: Dictionary = {}
-	for id: String in kit.get("robots", []):
-		crew[id] = int(crew.get(id, 0)) + 1
+	assert_eq(kit.keys(), ["research_tier"], "nothing but what is known")
 	var chain: Array = _built()
 	GameState.flags["rocket_tier"] = 1
 	GameState.flags["songs"] = {"first_cd": true, "found": [], "scratched": []}

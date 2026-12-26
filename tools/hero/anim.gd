@@ -10,6 +10,8 @@ extends Node3D
 ## the settle, the looks, the fidgets, the drowse and the sleep, then is woken and walks off;
 ## idle_fidgets plays all five fidgets one after another. --cam=front looks at his face (3/4 front),
 ## --idle-seed=N picks another stretch.
+## press: one bale pressed as Patch._handle_cubing drives it, with a block for the bale. --quiet plays the
+## smaller act of an ordinary press, --plain leaves the act out, --cam=closeup is near him, from the side he looks back over (--cam-yaw=0 is in front).
 ## This is the model's half of the motion (pose, springs, timing). What Patch adds in play (dust,
 ## camera, sound) is not here: check those in a rendered globe run (--walk-jump-shots).
 const ACCEL := 16.0
@@ -76,7 +78,7 @@ func _ready() -> void:
 	_cam.fov = 30.0
 	add_child(_cam)
 	_cam.current = true
-	_len = {"idle": 150, "startstop": 96, "turn": 96, "scoop": 90, "carry": 110, "hop": 66, "react": 110}.get(_clip, 60)
+	_len = {"idle": 150, "startstop": 96, "turn": 96, "scoop": 90, "carry": 110, "hop": 66, "press": 100, "react": 110}.get(_clip, 60)
 	if _clip.begins_with("idle_"):
 		_idle_setup()
 	seed(7)
@@ -115,6 +117,8 @@ func _script(f: int) -> void:
 				_m.hop(1.0)
 		"idle_long", "idle_fidgets":
 			_idle_script(f)
+		"press":
+			_press_script(f)
 		"react":
 			if f == 10:
 				_m.set_happy(1.0)
@@ -201,6 +205,9 @@ func _process(delta: float) -> void:
 		var hb := Basis(Vector3.UP, _holder.rotation.y)
 		_cam.position = c + hb * Vector3(0.8, 3.0, -7.4)
 		_cam.look_at(c + hb * Vector3(0, 0.45, -0.9), Vector3.UP)
+	elif _cam_mode == "closeup":
+		_cam.position = c + _holder.global_basis * (Basis(Vector3.UP, deg_to_rad(DevHooks.get_f("cam-yaw", 64.0))) * Vector3(0.0, 1.0, -3.06))
+		_cam.look_at(c + Vector3(0, 0.62, 0), Vector3.UP)
 	elif _cam_mode == "play":
 		# from behind and above, as the game camera sits when he runs toward +X
 		_cam.position = c + Vector3(-4.2, 3.4, 1.2)
@@ -308,6 +315,46 @@ func _process_bales() -> void:
 	for i: int in _bales.size():
 		_bales[i].visible = _m.carrying
 		_bales[i].transform = fr * Transform3D(Basis.IDENTITY, top + Vector3(0, 0.25 + i * 0.52, 0))
+
+
+# --- press: Patch._handle_cubing's calls, and the bale's flight from Patch._spawn_cube -------------------
+const PRESS_AT := 12
+var _bale: MeshInstance3D
+var _bale_v := Vector3.ZERO
+
+
+func _press_script(f: int) -> void:
+	var act := not DevHooks.has("plain")
+	var t: float = (f - PRESS_AT) / 30.0 / Patch.CUBE_TIME
+	if f == PRESS_AT:
+		_m.shudder(Patch.CUBE_TIME * 0.45)
+		if act:
+			_m.bale_act.begin()
+			if DevHooks.has("quiet"):
+				_m.bale_act.begin()
+	if t < 0.0:
+		return
+	if t <= 1.0:
+		_m.press(clampf(t / 0.5, 0.0, 1.0) if t < 0.55 else clampf(1.0 - (t - 0.55) / 0.2, 0.0, 1.0))
+		_m.open_hatch(clampf((t - 0.5) / 0.15, 0.0, 1.0) if t < 0.8 else clampf(1.0 - (t - 0.8) / 0.2, 0.0, 1.0))
+	if act and _bale == null and t < LumiSqueeze.EJECT_AT:
+		_m.bale_act.hold(t)
+	if f == PRESS_AT + 16:
+		_m.squash(0.45)
+	if t >= LumiSqueeze.EJECT_AT and _bale == null:
+		if act:
+			_m.bale_act.release()
+		var bm := BoxMesh.new()
+		bm.size = Vector3.ONE * 0.42
+		_bale = _stand_in(bm, Color(0.5, 0.42, 0.34), _holder.to_global(_m.back_hatch_point + Vector3(0, 0.05, 0.3)))
+		_bale_v = _holder.global_basis.z * 1.4 + Vector3(0, 0.4, 0)
+	elif _bale:
+		_bale_v.y -= 9.8 / 30.0
+		_bale.position += _bale_v / 30.0
+		if _bale.position.y < 0.21:
+			_bale.position.y = 0.21
+			_bale_v = Vector3(_bale_v.x * 0.6, 0.0, _bale_v.z * 0.6)
+
 
 # --- [idle] Idle life clips ---------------------------------------------------------------------
 var _idle: LumiIdle
