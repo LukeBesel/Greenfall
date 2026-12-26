@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 13:16 UTC
+26 December 2026 · 13:18 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -150,6 +150,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G147 · favour-last-look | `team/astra-favour-last-look` | claimed | — | None, starting at `a90c1c7b6` | Test: finished, saved, loaded: the note answers; the last change is there and was not there one step before | None |
 | G150 · after-await-two | `team/astra-after-await-two` | claimed | — | None, starting at `a90c1c7b6` | Test per repair: free the thing during the wait | None |
 | G153 · upgrade-truth | `team/astra-upgrade-truth` | claimed | — | None, starting at `a90c1c7b6` | A table: name, what it says, where it acts | None |
-| G145 · race-prize-words | `team/astra-race-prize-words` | claimed | — | None, starting at `a90c1c7b6` | Test: every prize in the data has its line in the result; longest line in German at the largest text size | None |
+| G145 · race-prize-words | `team/astra-race-prize-words` · [9608b360a](https://github.com/LukeBesel/Greenfall/commit/9608b360a29d9c60f0c321fe79bfc68d3ea47ce6) | CODE READY | [#595](https://github.com/LukeBesel/Greenfall/pull/595) | Two readers. All 12 races, two replacement payouts, three yard unlocks and hats checked against data. German peak estimate 1,094/1,280. Verified UID and 12 translations. New result tests. | Import, Godot/GUT and Python word tools, real bindings and High/Low pictures, quit/load and travel pending. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
