@@ -110,7 +110,8 @@ Hexes stay 10 m, so a big planet is more work for the player, not only a longer 
   `planet.json` tell where its places may lie.
 - `landmark.kind` in `planet.json` is one of `PlanetCfg.landmark_kinds()`. Colours: `data/landmarks.json`.
 
-What the bases look like is `site_kit` in `data/planets.json`. A planet with `sites` gets `"prefab"` by itself.
+What the bases look like is `site_kit` in `data/planets.json`. A planet with `sites` in its
+`planet.json` gets `"prefab"` by itself.
 
 - `"towns"`: Verdance's town kit. `town` of a hub in `data/planets.json` is one of `HubPlan.TOWN_NAMES`. No models needed.
 - `"prefab"`: your own models, as on all four later planets. `sites` in `planet.json` lists them with `id`,
