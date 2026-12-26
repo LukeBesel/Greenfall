@@ -243,7 +243,7 @@ func test_replaced_floor_old_press_menu_and_another_world() -> void:
 	games._result_t = 1.0
 	_world.add_child(games)
 	assert_false(_world.interactables.try_use(at))
-	games.free()
+	(games as Node).free()  # YardGames has a member called "free"
 	yard.content.free()
 	yard.content = Node3D.new()
 	yard.add_child(yard.content)
