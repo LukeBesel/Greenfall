@@ -1642,6 +1642,11 @@ func _site_floors(body: Node) -> Array:
 	return found
 
 
+## How far it is drawn over its own ground now (m).
+func floor_up() -> float:
+	return _floor_up
+
+
 ## How far the floor lies over the robot's own ground (m).
 func _floor_height() -> float:
 	var bot: SphereBot = get_parent() as SphereBot
@@ -1669,7 +1674,29 @@ func _floor_height() -> float:
 				var n: Vector3 = (bot.global_basis.inverse() * (mi.global_basis * (hit["normal"] as Vector3))).normalized()
 				n = n if n.y > 0.0 else -n
 				_floor_n = n if n.y > 0.7 else _floor_n
-	return up
+	return maxf(up, _deck_height(bot, at)) if not bot.hull.is_empty() else up
+
+
+## Steel decks, slabs and steps up to DECK_M high have a body and no name of their own: robots drove
+## through them up to the axles. The nose is asked too, so it climbs before it is at the edge.
+const DECK_M: float = 0.7
+static var _deck_ray: PhysicsRayQueryParameters3D
+
+
+func _deck_height(bot: SphereBot, at: Vector3) -> float:
+	if _deck_ray == null:
+		_deck_ray = PhysicsRayQueryParameters3D.new()
+		_deck_ray.collision_mask = PhysLayers.WORLD
+	var space := get_world_3d().direct_space_state
+	var out: float = 0.0
+	for ahead: float in [0.0, float(bot.hull[1])]:
+		var foot: Vector3 = at + bot.heading * ahead
+		_deck_ray.from = foot + bot.dir * (DECK_M + 0.05)
+		_deck_ray.to = foot
+		var hit: Dictionary = space.intersect_ray(_deck_ray)
+		if not hit.is_empty() and absf((hit["normal"] as Vector3).dot(bot.dir)) > 0.8:
+			out = maxf(out, ((hit["position"] as Vector3) - at).dot(bot.dir))
+	return out if out > 0.06 else 0.0
 
 
 ## A few times a second: near or far, the glow on the ground (the Locker can recolour the lights),
