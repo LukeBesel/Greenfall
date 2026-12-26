@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:13 UTC
+26 December 2026 · 06:14 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -30,5 +30,7 @@
 | G49 · data-names | `team/astra-data-names` | claimed | — | None, starting at `2bfecae1e` | The test names file and key; what it finds is repaired or listed | None |
 | G50 · not-saved | `team/astra-not-saved` | claimed | — | None, starting at `2bfecae1e` | Each entry: file, line, what the player would lose | None |
 | G58 · juno-hints | `team/astra-juno-hints` | claimed | — | None, starting at `2bfecae1e` | A table of steps; the missing ones written | None |
+| G51 · pause-safe | `team/astra-pause-safe` | claimed | — | None, starting at `2bfecae1e` | A table; a test for each repair | None |
+| G52 · leaving-a-planet | `team/astra-leaving-a-planet` | claimed | — | None, starting at `2bfecae1e` | A list with file and line; a test for each repair | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
