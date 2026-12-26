@@ -73,11 +73,11 @@ static func _card(k: int) -> Vector3:
 static func names(on: Node3D) -> void:
 	var who: Array[String] = ["MEI", "ANA", "LARS", "PRIYA"]
 	for k: int in 4:
-		P.words(on, who[k], P.X(_card(k) + Vector3(0, -0.05, 0.025), Vector3(0, 0, [3, -2, 2, -4][k])), 0.13, P.INK, 30.0, 1.00)
+		P.words(on, who[k], P.X(_card(k) + Vector3(0, -0.05, 0.025), Vector3(0, 0, [3, -2, 2, -4][k])), 0.13, P.INK, 30.0, 0.44)
 	var tins: Array[String] = ["MEI", "ANA", "SAM", "LARS", "PRIYA"]
 	for k: int in 5:
-		P.words(on, tins[k], P.X(_spot(k) + Vector3(0, -0.12, 0.24)), 0.09, Color(0.93, 0.88, 0.74), 25.0, 0.48)
-	P.words(on, TranslationServer.translate("WHO?"), P.X(Vector3(0, 2.46, -0.4)), 0.22, P.OFFICE, 50.0, 1.20)
+		P.words(on, tins[k], P.X(_spot(k) + Vector3(0, -0.12, 0.24)), 0.09, Color(0.93, 0.88, 0.74), 25.0, 0.43)
+	P.words(on, TranslationServer.translate("WHO?"), P.X(Vector3(0, 2.46, -0.4)), 0.22, P.OFFICE, 50.0, 0.80)
 
 
 static func _hut(b: KitMesh.Builder) -> void:
