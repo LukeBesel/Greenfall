@@ -30713,10 +30713,6 @@ msgstr ""
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr ""
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr ""
-
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
@@ -30834,6 +30830,10 @@ msgstr ""
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
+msgstr ""
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
@@ -31074,10 +31074,6 @@ msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Five drips, and one is off the beat. Let's finish eight projects."
-msgstr ""
-
-#: data/story_arc.json:planets.rime.juno
 msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr ""
 
@@ -31188,6 +31184,10 @@ msgstr ""
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Find the last lamp beside the glasshouse door."
+msgstr ""
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.ways

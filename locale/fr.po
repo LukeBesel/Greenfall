@@ -31487,10 +31487,6 @@ msgstr "Quatre cents personnes travaillaient dans ce port. Il faudra faire avec 
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "Deux îlots ont maintenant leurs racines dans l'eau, Lumi. Plante-en un ici, et je crois qu'elles nettoieront le prochain hexagone pour toi."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "Plante le premier et recule. Toute la forêt veut aider."
-
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
@@ -31609,6 +31605,10 @@ msgstr "Plante dans les hexagones marqués. Redresse le panneau tombé."
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "Plante sur les terrains dégagés. Puis coupe le filet près de la tortue."
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "Plante le premier et recule. Toute la forêt veut aider."
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."
@@ -31848,10 +31848,6 @@ msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
 msgstr "Deux gouttes, maintenant. L'une est au fond du puits. Il faut le niveau 4 au Camp de forage."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Five drips, and one is off the beat. Let's finish eight projects."
-msgstr "Cinq gouttes, et l'une n'est pas en rythme. Finissons huit projets."
-
-#: data/story_arc.json:planets.rime.juno
 msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "Là-haut, rien ne goutte, que je sache. Le Télescope nous le dira."
 
@@ -31963,6 +31959,10 @@ msgstr "À la lanterne, tu peux remettre les lentilles en place et réessayer."
 #: data/story_arc.json:planets.rime.ways
 msgid "Find the last lamp beside the glasshouse door."
 msgstr "Cherche la dernière lampe près de la porte de la serre."
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
+msgstr "Cinq gouttes, et l'une n'est pas en rythme. Finissons huit projets."
 
 #: data/story_arc.json:planets.rime.ways
 msgid "At Ferry Cut, put on the skates by the rack."

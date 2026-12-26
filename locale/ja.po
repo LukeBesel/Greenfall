@@ -31453,10 +31453,6 @@ msgstr "昔は400人がこの港で働いていた。今は、ロボット15台�
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr "もうふたつの小島が水の中に根を張っているよ、Lumi。ここに一本植えたら、次のヘックスをきれいにしてくれると思う。"
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "最初の一本を植えたら、下がって見ていて。森じゅうが手伝いたがっている。"
-
 #: data/story_arc.json:planets.tidewell.ways data/story_arc.json:planets.rime.ways data/planets/rime/route.json:objectives[rime_ice].hint
 #: data/planets/tidewell/route.json:objectives[tw_salt].hint
 msgid "Press {cube} to make a bale. Take it to the scale by the bin."
@@ -31575,6 +31571,10 @@ msgstr "印のあるヘックスに植えたら、倒れた看板を起こそう
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_4].hint
 msgid "Plant on the cleared spots. Then cut the net by the turtle."
 msgstr "空いた所に植えたら、カメのそばの網を切ろう。"
+
+#: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "最初の一本を植えたら、下がって見ていて。森じゅうが手伝いたがっている。"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_grove_quay].hint
 msgid "At North Quay, press {interact} on the landing to hang the hat."
@@ -31814,10 +31814,6 @@ msgid "Two drips now. One is down the shaft. Drill Camp needs level 4."
 msgstr "しずくが2つになった。ひとつは縦穴の底だよ。ドリルキャンプをレベル4にしよう。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "Five drips, and one is off the beat. Let's finish eight projects."
-msgstr "しずくが5つ。ひとつだけリズムがずれている。研究を8件、終わらせよう。"
-
-#: data/story_arc.json:planets.rime.juno
 msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "ぼくの知るかぎり、空の上ではしずくは落ちない。望遠鏡で確かめよう。"
 
@@ -31929,6 +31925,10 @@ msgstr "ランタンの所でレンズを元に戻して、もう一度試せる
 #: data/story_arc.json:planets.rime.ways
 msgid "Find the last lamp beside the glasshouse door."
 msgstr "温室の扉の横にある最後のランプを探そう。"
+
+#: data/story_arc.json:planets.rime.ways
+msgid "Five drips, and one is off the beat. Let's finish eight projects."
+msgstr "しずくが5つ。ひとつだけリズムがずれている。研究を8件、終わらせよう。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "At Ferry Cut, put on the skates by the rack."
