@@ -1,9 +1,10 @@
 extends RefCounted
 ## Finds the way something takes past Lumi over open water (fun_drift.gd): it comes from far off,
-## passes him once and is gone again, clear of land, bases and everything that stands in the sea or
-## belongs to a chapter. Looking is spread over frames.
+## passes him once and is gone again, clear of land, bases, the lane the mail boat takes next and
+## everything that stands in the sea or belongs to a chapter. Looking is spread over frames.
 
 const Lane := preload("res://planet/planets/tidewell/mail_lane.gd")
+const Sea := preload("res://planet/planets/tidewell/fun_drift_sea.gd")
 const STEP_M: float = 6.0
 const PAD_M: float = 45.0        # round a rocket pad
 const HULL_M: float = 9.0        # nothing solid of a base within this
@@ -21,6 +22,7 @@ var radius: float = 1.0
 var _shut: Array = []         # [unit direction, metres]
 var _known: Dictionary = {}   # cell -> open sea
 var _solids: Dictionary = {}  # cell -> what stands near it
+var _lane: Dictionary = {}    # cells the mail boat goes through next
 var _sea: Node
 var _box: PhysicsShapeQueryParameters3D
 var _t0: int = 0
@@ -30,31 +32,10 @@ func setup(p_fun: Node3D) -> void:
 	fun = p_fun
 	radius = fun.field.terrain.R
 	_sea = fun.world.get_node_or_null("TideOutskirts")
-	_shut = kept_free(fun)
+	_shut = Sea.kept_free(fun)
+	_lane = Sea.lane(fun)
 	for site: int in 12:
 		_shut.append([fun.pad(site).normalized(), PAD_M])
-
-
-## Places of the chapters no surprise may lie on: landings, islets, listening places.
-static func kept_free(p_fun: Node3D) -> Array:
-	var out: Array = []
-	var centers: PackedVector3Array = p_fun.field.grid.centers
-	var mail: Node = p_fun.world.get_node_or_null("MailRun")
-	if mail != null and bool(mail.get("ready_")):
-		for stop: int in range(1, (mail.get("cfg")["stops"] as Array).size()):
-			out.append([(mail.call("dock_xf", stop) as Transform3D).origin.normalized(), 32.0])
-		out.append([(mail.get("boat") as Node3D).global_position.normalized(), 18.0])
-	var grove: Variant = GameState.flags.get("tw_grove")
-	if grove is Dictionary:
-		for e: Dictionary in (grove as Dictionary).get("islets", []):
-			out.append([centers[int(e["moor"])], 30.0])
-			for c: Variant in e["cells"]:
-				out.append([centers[int(c)], 16.0])
-	var song: Variant = GameState.flags.get("tw_song")
-	if song is Dictionary:
-		for c: Variant in (song as Dictionary).get("places", []):
-			out.append([centers[int(c)], 30.0])
-	return out
 
 
 ## Unit directions about STEP_M apart, or nothing. near, best: [from, to] metres from `from` where it
@@ -203,6 +184,8 @@ func _in_the_way(dir: Vector3) -> bool:
 		if (s[0] as Vector3).angle_to(dir) * radius < float(s[1]):
 			return true
 	var c: int = fun.field.grid.cell_at_exact(dir)
+	if _lane.has(c):
+		return true
 	if not _solids.has(c):
 		_solids[c] = _sea.call("solid_circles_near", fun.field.grid.centers[c], 50.0) if _sea != null and _sea.has_method("solid_circles_near") else []
 	for s: Array in _solids[c]:

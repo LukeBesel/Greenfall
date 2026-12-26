@@ -1,13 +1,15 @@
 extends Node3D
 ## What each drifting thing does by itself, and what it does when Lumi presses E at it. A kind may
 ## have _tick_<id>(delta), _wave_<id>() (each time a wave lifts it) and _use_<id>(); its looks are
-## in fun_drift_props.gd, its numbers and words in fun_drift.json.
+## in fun_drift_props.gd, its numbers and words in fun_drift.json. On Low only a few of its pieces move
+## by themselves (FEW).
 
 const SongProps := preload("res://planet/planets/tidewell/song_props.gd")
 const Props := preload("res://planet/planets/tidewell/fun_drift_props.gd")
 const HEAR_M: float = 130.0
 const TUNE: Array[int] = [0, 4, 7, 9, 7, 5, 4, 2]  # semitones
 const HUM: String = "cradle_drive"
+const FEW: int = 4  # of a fleet, the ones that rock on Low
 
 var thing: Node3D          # fun_drift_thing.gd
 var lift: float = 0.0      # metres above (below) where it floats
@@ -28,10 +30,15 @@ var _shy: float = 0.0
 var _down: bool = false
 var _drop: float = -1.0
 var _leaf: Tween
+var _low: bool = false
 
 
 func _ready() -> void:
 	var kind: String = thing.kind
+	_low = Settings.quality == Settings.Quality.LOW
+	if _low:
+		for lamp: Node in thing.look.find_children("*", "OmniLight3D", true, false):
+			lamp.queue_free()
 	if has_method("_tick_" + kind):
 		_tick = Callable(self, "_tick_" + kind)
 	if has_method("_wave_" + kind):
@@ -39,9 +46,8 @@ func _ready() -> void:
 	if has_method("_start_" + kind):
 		call("_start_" + kind)
 	if has_method("_use_" + kind):
-		var use: Interactables = thing.fun.world.get("interactables") as Interactables
-		var e: Dictionary = use.register(self, float(thing.row["reach_m"]), func() -> String: return "E   " + words(), _use, can_use)
-		e["low"] = true  # never takes E from a thing of the job
+		# Only until he has tried it does it keep E from a bale that floats beside it.
+		thing.fun.usable(self, float(thing.row["reach_m"]), words, _use, can_use, func() -> bool: return used == 0)
 
 
 func _exit_tree() -> void:
@@ -54,7 +60,7 @@ func words() -> String:
 
 
 func can_use() -> bool:
-	return busy <= 0.0 and not _down and (thing.kind != "submarine" or part("Letter").visible)
+	return busy <= 0.0 and not _down and not thing.under and (thing.kind != "submarine" or part("Letter").visible)
 
 
 func _use() -> void:
@@ -102,7 +108,7 @@ func ring(size_m: float) -> void:
 # --- An armada of ducks ---------------------------------------------------------------------------
 
 func _tick_ducks(_delta: float) -> void:
-	for k: int in 13:
+	for k: int in FEW if _low else 13:
 		var d: Node3D = part("Duck%d" % k)
 		d.rotation = Vector3(0.07 * sin(_t * 1.5 - k * 0.6), 0.12 * sin(_t * 0.6 - k * 0.45), 0.09 * sin(_t * 1.2 - k * 0.8))
 		if d.scale.y > 0.98:
@@ -115,6 +121,8 @@ func _tick_ducks(_delta: float) -> void:
 
 func _squeak(k: int, pitch: float) -> void:
 	sound("tw_fun_duck_%s" % ("big" if k == 0 else "small"), "rubber_duck", pitch, -5.0 if k == 0 else -11.0)
+	if _low and k >= FEW:
+		return
 	var d: Node3D = part("Duck%d" % k)
 	var tw: Tween = d.create_tween()
 	tw.tween_property(d, "scale", Vector3(1.12, 0.78, 1.12), 0.12).set_trans(Tween.TRANS_SINE)
@@ -201,7 +209,7 @@ func _tick_vending(delta: float) -> void:
 	var next: Vector3 = (_can.global_position + to.normalized() * delta * 2.4).normalized()
 	if thing.fun.field.is_water(thing.fun.field.grid.cell_at_exact(next)):
 		up = next  # else it waits at the edge until he comes for it
-	_can.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, to.slide(up).normalized()).rotated(up, 1.2 * sin(_t * 0.7)), thing.fun.sea_top(up) + up * 0.05 * sin(_t * 2.6)).scaled_local(Vector3.ONE * 1.7)
+	_can.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, to.slide(up).normalized()).rotated(up, 1.2 * sin(_t * 0.7)), thing.sea.top(up) + up * 0.05 * sin(_t * 2.6)).scaled_local(Vector3.ONE * 1.7)
 
 
 func _let_go() -> void:
@@ -216,7 +224,7 @@ func _let_go() -> void:
 		_can = Props.can()
 		_can.top_level = true
 		add_child(_can)
-		_can.global_position = thing.fun.sea_top((thing.global_position + thing.global_basis.z * 1.6).normalized()))
+		_can.global_position = thing.sea.top((thing.global_position + thing.global_basis.z * 1.6).normalized()))
 
 
 ## It keeps its one can for the first who asks. After that it only thinks about it.

@@ -1,8 +1,10 @@
 {
-  "_doc": "What drifts past on Tidewell's sea (fun_drift.gd). Seconds, metres, degrees. first_s: play time on the planet before the first one; gap_s: from one to the next. near_m: how near to Lumi the way comes; see_m: so far off it starts and ends. pace_ms close by, hurry_ms far out. A kind: a row here, a function of the same name in fun_drift_props.gd and, if it does something, _tick_, _wave_ and _use_ functions in fun_drift_acts.gd. size: how much bigger than life; faces: ahead (bow first), lumi (its front to him) or round (turns slowly); bob_m, bob_s: its rise on a wave and the time of one; roll_deg: how far it leans; swing_deg: how far it looks to and fro; reach_m: how near E works; who and line: said the first time it is seen.",
+  "_doc": "What drifts past on Tidewell's sea (fun_drift.gd). Seconds, metres, degrees. first_s: play time on the planet before the first one; gap_s: from one to the next; retry_s: when the sea had no room. inland: islands from whose middle no sea is seen (site numbers); there one comes only while Lumi is within shore_m of open water. near_m: how near to Lumi the way comes; see_m: so far off it starts and ends. pace_ms close by, hurry_ms far out. A kind: a row here, a function of the same name in fun_drift_props.gd and, if it does something, _tick_, _wave_ and _use_ functions in fun_drift_acts.gd. size: how much bigger than life; faces: ahead (bow first), lumi (its front to him) or round (turns slowly); bob_m, bob_s: its rise on a wave and the time of one; roll_deg: how far it leans; swing_deg: how far it looks to and fro; reach_m: how near E works; who and line: said the first time it is seen.",
   "first_s": [300, 540],
   "gap_s": [480, 900],
-  "retry_s": 15,
+  "retry_s": 40,
+  "inland": [0, 2, 6, 11],
+  "shore_m": 28,
   "near_m": [30, 90],
   "best_m": [34, 60],
   "see_m": [240, 200, 160],

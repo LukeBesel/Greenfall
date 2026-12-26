@@ -48,6 +48,7 @@ func play(id: String) -> void:
 	if not fun.parts.has(id):
 		say("a part called '%s'" % id, false)
 		return
+	fun.parts = {id: fun.parts[id]}  # the other parts keep still meanwhile
 	await fun.parts[id].demo(self)
 
 

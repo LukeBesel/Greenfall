@@ -1,14 +1,17 @@
 extends "res://planet/planets/tidewell/fun_part.gd"
 ## Things nobody expects drift past an island: a fleet of rubber ducks, a piano, a door that knocks.
 ## One every eight to fifteen minutes, never the same twice in a row, all of them before any again.
-## They only pass: nothing waits, nothing is lost by not looking.
+## They only pass: nothing waits, nothing is lost by not looking. One comes only while nobody else has the
+## moment, keeps out of the way of the mail boat and the races, and leaves before a storm.
 ##
 ## start(kind) sends one past Lumi and end() takes it away; choosing the time and the kind (poll,
 ## _pick) is apart from that, so that a shared event system can do the choosing instead.
 ## The kinds: fun_drift.json (numbers, words), fun_drift_props.gd (looks), fun_drift_acts.gd (what
-## they do), fun_drift_thing.gd (how they move), fun_drift_way.gd (where).
+## they do), fun_drift_thing.gd (how they move), fun_drift_way.gd (where), fun_drift_sea.gd (the sea itself).
 ## Saved: mine() = {"t": seconds on Tidewell, "next": when the next one comes, "seen": [id, newest
 ## last], "said": [id], "notes": {id: read}}. One that is passing is not saved.
+
+const IN_THE_GAME: bool = true
 
 signal started(kind: String)
 signal ended(kind: String)
@@ -16,9 +19,11 @@ signal ended(kind: String)
 const Thing := preload("res://planet/planets/tidewell/fun_drift_thing.gd")
 const Props := preload("res://planet/planets/tidewell/fun_drift_props.gd")
 const Way := preload("res://planet/planets/tidewell/fun_drift_way.gd")
+const Sea := preload("res://planet/planets/tidewell/fun_drift_sea.gd")
 const PATH: String = "res://planet/planets/tidewell/fun_drift.json"
 const LOST_M: float = 480.0  # Lumi has gone somewhere else
 const SEEN_S: float = 2.0    # looked at so long before anybody remarks on it
+const STORM_S: float = 45.0  # a storm comes up, or a chapter wants the sea for itself: gone after so long at the latest
 
 var cfg: Dictionary = {}
 var now: Node3D  # the one that is passing, null when none is
@@ -47,10 +52,11 @@ func row_of(kind: String) -> Dictionary:
 
 # --- One passes -----------------------------------------------------------------------------------
 
-## Sends one past Lumi. false when there is one already or the sea has no room here. Await it.
+## Sends one past Lumi. false when there is one already, somebody else has the moment or the sea has no
+## room here. Await it.
 func start(kind: String) -> bool:
 	var row: Dictionary = row_of(kind)
-	if row.is_empty() or now != null or looking:
+	if row.is_empty() or now != null or looking or not _free_now():
 		return false
 	looking = true
 	var from: int = fun.site()
@@ -68,7 +74,7 @@ func start(kind: String) -> bool:
 	looking = false
 	if prop == null:
 		return false
-	if fun.site() != from or not fun.at_ease():  # he has left, or somebody speaks by now
+	if fun.site() != from or not _free_now():  # he has left, or somebody has the moment by now
 		prop.free()
 		return false
 	now = Thing.new()
@@ -93,7 +99,7 @@ func end() -> void:
 
 func send_off() -> void:
 	if now != null:
-		now.leaving = true
+		now.leave()
 
 
 # --- When and which -------------------------------------------------------------------------------
@@ -106,12 +112,29 @@ func poll(dt: float) -> void:
 	if now != null:
 		if fun.near_m(now.global_position) > LOST_M:
 			end()
-		else:
-			_remark(dt)
+			return
+		if not now.leaving and (fun.chapter() in Fun.HUSHED or Sea.storm(fun)):
+			now.leave(STORM_S)
+		_remark(dt)
 		return
-	if looking or float(s["t"]) < float(s["next"]) or fun.site() < 0 or fun.aboard() or not fun.at_ease():
-		return
-	_send_next()
+	if not looking and float(s["t"]) >= float(s["next"]) and _free_now() and _in_sight():
+		_send_next()
+
+
+## Lumi is on foot on an island, nobody else has the moment and no storm is on.
+func _free_now() -> bool:
+	return fun.site() >= 0 and not fun.aboard() and fun.may_begin() and not Sea.storm(fun)
+
+
+## From the middle of some islands no sea is seen: there one comes only while he is at the water himself.
+func _in_sight() -> bool:
+	if not (cfg["inland"] as Array).any(func(at: Variant) -> bool: return int(at) == fun.site()):
+		return true
+	var grid: SphereGrid = fun.field.grid
+	for c: int in grid.cells_within(fun.lumi.global_position.normalized(), float(cfg["shore_m"])):
+		if fun.roomy_sea(grid.centers[c]):
+			return true
+	return false
 
 
 func _send_next() -> void:
@@ -143,12 +166,19 @@ func came(site: int) -> void:
 		end()
 
 
+## He may follow one out to sea on foot; a flight leaves it behind.
+func left(_site: int) -> void:
+	var hop: Node = fun.purpose.sites.hop
+	if now != null and hop != null and bool(hop.get("flying")):
+		end()
+
+
 # --- Words ----------------------------------------------------------------------------------------
 
 ## The first time one is seen, one of the two says something. If the moment is not free it waits.
 func _remark(dt: float) -> void:
 	var said: Array = mine().get("said", [])
-	if said.has(now.kind) or not now.seen(24.0, 112.0) or bool(now.acts.get("_down")):
+	if said.has(now.kind) or now.leaving or now.under or not now.seen(24.0, 112.0) or bool(now.acts.get("_down")):
 		return
 	_seen_s += dt
 	var who: String = str(now.row["who"])
@@ -254,6 +284,7 @@ func _show(p: Node, kind: String) -> void:
 		if tries > 5:
 			p.say("%s: starts" % kind, false)
 			return
+		await p.until(_free_now, 30.0)
 	var near: float = INF
 	var near_at: float = 0.0
 	var dry: int = 0
