@@ -3467,19 +3467,19 @@ msgstr "Na lousa: “Ainda sem garrafa de: %s.”"
 msgid "BOTTLE %d OF %d"
 msgstr "GARRAFA %d DE %d"
 
-#: planet/planets/tidewell/grove_run.gd:353
+#: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"
 msgstr "%s   plantar o mangue"
 
-#: planet/planets/tidewell/grove_run.gd:473
+#: planet/planets/tidewell/grove_run.gd:521
 msgid "%s   load the young mangroves"
 msgstr "%s   carregar as mudas de mangue"
 
-#: planet/planets/tidewell/grove_run.gd:474
+#: planet/planets/tidewell/grove_run.gd:522
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   pendurar o chapéu do Sr. Haddow"
 
-#: planet/planets/tidewell/grove_run.gd:485
+#: planet/planets/tidewell/grove_run.gd:533
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "O chapéu do Sr. Haddow está pendurado no cais. Uma gaivota já está de olho nele."
 
@@ -38905,12 +38905,16 @@ msgid "Kettle Islet"
 msgstr "Ilhota da Chaleira"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
-msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
-msgstr "Fica bem perto. Limpe os hexágonos marcados, plante e cuide do fogão."
+msgid "It lies close by. Clear the first marked hex and plant there. Then see to the stove."
+msgstr "Fica bem perto. Limpe o primeiro hexágono marcado e plante ali. Depois cuide do fogão."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "A próxima fica pertinho. Ele não foi muito longe daquelas gaivotas."
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho que elas vão limpar o próximo hexágono para você."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
@@ -38921,8 +38925,8 @@ msgid "Turtle Islet"
 msgstr "Ilhota da Tartaruga"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
-msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
-msgstr "Siga navegando, limpe os hexágonos marcados e plante. Há algo preso numa rede lá."
+msgid "Sail on and plant, hex by hex. The roots clear the next one each time. Something is caught in a net there."
+msgstr "Siga em frente e plante, hexágono por hexágono. As raízes limpam o próximo a cada vez. Há algo preso numa rede ali."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
 msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
@@ -38937,12 +38941,16 @@ msgid "Hat Islet"
 msgstr "Ilhota do Chapéu"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
-msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
-msgstr "A última, perto do cais. Limpe os hexágonos marcados, plante e encontre a última coisa que o Sr. Haddow deixou para trás."
+msgid "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind."
+msgstr "A última, perto do cais. Limpe um hexágono marcado, plante e deixe as raízes fazerem o resto. Depois encontre a última coisa que o Sr. Haddow deixou."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "Falta uma ilhota. Daqui de cima vejo seis estacas e um chapéu."
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "Plante a primeira e dê um passo para trás. A floresta inteira quer ajudar."
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
@@ -40385,6 +40393,15 @@ msgstr ""
 "Marit está lá fora. Diz que a nave não vai esperar, e que ela vai. Então eu vou.\n"
 "\n"
 "Inger"
+
+#~ msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
+#~ msgstr "Fica bem perto. Limpe os hexágonos marcados, plante e cuide do fogão."
+
+#~ msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
+#~ msgstr "Siga navegando, limpe os hexágonos marcados e plante. Há algo preso numa rede lá."
+
+#~ msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+#~ msgstr "A última, perto do cais. Limpe os hexágonos marcados, plante e encontre a última coisa que o Sr. Haddow deixou para trás."
 
 #~ msgid "The first visit takes longer."
 #~ msgstr "A primeira visita demora mais."

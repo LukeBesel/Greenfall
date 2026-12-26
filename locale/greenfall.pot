@@ -3263,19 +3263,19 @@ msgstr ""
 msgid "BOTTLE %d OF %d"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:353
+#: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:473
+#: planet/planets/tidewell/grove_run.gd:521
 msgid "%s   load the young mangroves"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:474
+#: planet/planets/tidewell/grove_run.gd:522
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr ""
 
-#: planet/planets/tidewell/grove_run.gd:485
+#: planet/planets/tidewell/grove_run.gd:533
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr ""
 
@@ -38105,11 +38105,15 @@ msgid "Kettle Islet"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
-msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
+msgid "It lies close by. Clear the first marked hex and plant there. Then see to the stove."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
@@ -38121,7 +38125,7 @@ msgid "Turtle Islet"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
-msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
+msgid "Sail on and plant, hex by hex. The roots clear the next one each time. Something is caught in a net there."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
@@ -38137,11 +38141,15 @@ msgid "Hat Islet"
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
-msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
+msgid "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text

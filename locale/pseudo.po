@@ -3464,19 +3464,19 @@ msgstr "[Ôñ ţĥé šļàţé: \"Ñô bôţţļé ýéţ ƒŕôm %s.\" ~~~~~~~
 msgid "BOTTLE %d OF %d"
 msgstr "[BÔŢŢĻÉ %d ÔF %d ~~]"
 
-#: planet/planets/tidewell/grove_run.gd:353
+#: planet/planets/tidewell/grove_run.gd:356
 msgid "%s   plant the mangrove"
 msgstr "[%s   þļàñţ ţĥé màñĝŕôvé ~~~~~]"
 
-#: planet/planets/tidewell/grove_run.gd:473
+#: planet/planets/tidewell/grove_run.gd:521
 msgid "%s   load the young mangroves"
 msgstr "[%s   ļôàð ţĥé ýôûñĝ màñĝŕôvéš ~~~~~~~]"
 
-#: planet/planets/tidewell/grove_run.gd:474
+#: planet/planets/tidewell/grove_run.gd:522
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "[%s   ĥàñĝ ûþ Mŕ. Ĥàððôŵ'š ĥàţ ~~~~~~~]"
 
-#: planet/planets/tidewell/grove_run.gd:485
+#: planet/planets/tidewell/grove_run.gd:533
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "[Mŕ. Ĥàððôŵ'š ĥàţ ĥàñĝš ôñ ţĥé qûàý. À ĝûļļ îš àļŕéàðý ļôôķîñĝ àţ îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -38902,12 +38902,16 @@ msgid "Kettle Islet"
 msgstr "[Ķéţţļé Îšļéţ ~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].desc
-msgid "It lies close by. Clear the marked hexes, plant, and see to the stove."
-msgstr "[Îţ ļîéš çļôšé bý. Çļéàŕ ţĥé màŕķéð ĥéxéš, þļàñţ, àñð šéé ţô ţĥé šţôvé. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "It lies close by. Clear the first marked hex and plant there. Then see to the stove."
+msgstr "[Îţ ļîéš çļôšé bý. Çļéàŕ ţĥé ƒîŕšţ màŕķéð ĥéx àñð þļàñţ ţĥéŕé. Ţĥéñ šéé ţô ţĥé šţôvé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "[Îţ îš ôñļý à šĥôŕţ ŵàý ţô ţĥé ñéxţ ôñé. Ĥé ðîð ñôţ ĝéţ ƒàŕ ƒŕôm ţĥôšé ĝûļļš. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "[Ţŵô îšļéţš ĥàvé ţĥéîŕ ŕôôţš îñ ţĥé ŵàţéŕ ñôŵ, Ļûmî. Þļàñţ ôñé ĥéŕé, àñð Î ţĥîñķ ţĥéý ŵîļļ çļéàŕ ţĥé ñéxţ ĥéx ƒôŕ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
@@ -38918,8 +38922,8 @@ msgid "Turtle Islet"
 msgstr "[Ţûŕţļé Îšļéţ ~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].desc
-msgid "Sail on, clear the marked hexes and plant. Something is caught in a net there."
-msgstr "[Šàîļ ôñ, çļéàŕ ţĥé màŕķéð ĥéxéš àñð þļàñţ. Šôméţĥîñĝ îš çàûĝĥţ îñ à ñéţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Sail on and plant, hex by hex. The roots clear the next one each time. Something is caught in a net there."
+msgstr "[Šàîļ ôñ àñð þļàñţ, ĥéx bý ĥéx. Ţĥé ŕôôţš çļéàŕ ţĥé ñéxţ ôñé éàçĥ ţîmé. Šôméţĥîñĝ îš çàûĝĥţ îñ à ñéţ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].lines
 msgid "Something is moving on the next islet, Lumi. Slowly. I think it needs you."
@@ -38934,12 +38938,16 @@ msgid "Hat Islet"
 msgstr "[Ĥàţ Îšļéţ ~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].desc
-msgid "The last one, close to the quay. Clear the marked hexes, plant, and find the last thing Mr. Haddow left behind."
-msgstr "[Ţĥé ļàšţ ôñé, çļôšé ţô ţĥé qûàý. Çļéàŕ ţĥé màŕķéð ĥéxéš, þļàñţ, àñð ƒîñð ţĥé ļàšţ ţĥîñĝ Mŕ. Ĥàððôŵ ļéƒţ béĥîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind."
+msgstr "[Ţĥé ļàšţ ôñé, çļôšé ţô ţĥé qûàý. Çļéàŕ ôñé màŕķéð ĥéx, þļàñţ, àñð ļéţ ţĥé ŕôôţš ðô ţĥé ŕéšţ. Ţĥéñ ƒîñð ţĥé ļàšţ ţĥîñĝ Mŕ. Ĥàððôŵ ļéƒţ béĥîñð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "[Ôñé îšļéţ ļéƒţ. Fŕôm ûþ ĥéŕé Î çàñ šéé šîx šţàķéš àñð ôñé ĥàţ. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "[Þļàñţ ţĥé ƒîŕšţ ôñé àñð šţéþ bàçķ. Ţĥé ŵĥôļé ƒôŕéšţ ŵàñţš ţô ĥéļþ. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
