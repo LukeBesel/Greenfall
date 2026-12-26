@@ -241,7 +241,7 @@ static func board(on: Node3D, points: int) -> Label3D:
 		b.box(P.PLANK, Vector3(2.3, 0.08, 0.1), P.X(Vector3(0, 2.24, 0)), 0.01)
 		b.box(P.PLANK, Vector3(2.3, 0.08, 0.1), P.X(Vector3(0, 0.57, 0)), 0.01)))
 	var chalk := Color(0.92, 0.9, 0.82)
-	P.words(on, on.tr("LOSER MAKES SAM'S LUNCH"), P.X(Vector3(0, 2.02, 0.04)), 0.15, chalk, 40.0)
+	P.words(on, TranslationServer.translate("LOSER MAKES SAM'S LUNCH"), P.X(Vector3(0, 2.02, 0.04)), 0.15, chalk, 40.0)
 	var rows: Array = [["MEI", "4"], ["ANA", "4"], ["LARS", "4"], ["PRIYA", "4"], ["LUMI", str(points)]]
 	var last: Label3D = null
 	for k: int in rows.size():

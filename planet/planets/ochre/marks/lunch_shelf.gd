@@ -77,7 +77,7 @@ static func names(on: Node3D) -> void:
 	var tins: Array[String] = ["MEI", "ANA", "SAM", "LARS", "PRIYA"]
 	for k: int in 5:
 		P.words(on, tins[k], P.X(_spot(k) + Vector3(0, -0.12, 0.24)), 0.09, Color(0.93, 0.88, 0.74), 25.0)
-	P.words(on, on.tr("WHO?"), P.X(Vector3(0, 2.46, -0.4)), 0.22, P.OFFICE, 50.0)
+	P.words(on, TranslationServer.translate("WHO?"), P.X(Vector3(0, 2.46, -0.4)), 0.22, P.OFFICE, 50.0)
 
 
 static func _hut(b: KitMesh.Builder) -> void:

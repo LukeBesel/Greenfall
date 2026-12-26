@@ -114,15 +114,15 @@ static func fill_board(on: Node3D, stamped: int) -> void:
 		for l: int in 3:
 			slips.append([Vector3(0.28 - 0.05 * ((k + l) % 3), 0.012, 0.004), _slot(k) * P.X(Vector3(-0.02, -0.06 - 0.055 * l, 0.008)), Color("#6b6258")])
 	on.add_child(P.plain(slips))
-	P.words(on, on.tr("SUGGESTIONS"), P.X(Vector3(0, 2.25, 0.12)), 0.26, P.INK, 70.0)
+	P.words(on, TranslationServer.translate("SUGGESTIONS"), P.X(Vector3(0, 2.25, 0.12)), 0.26, P.INK, 70.0)
 	for k: int in P.SLIPS.size():
-		P.words(on, on.tr("NO %d") % (10 - k), _slot(k) * P.X(Vector3(-0.02, 0.12, 0.02), Vector3(0, 0, 6)), 0.13, P.OFFICE, 32.0)
+		P.words(on, TranslationServer.translate("NO %d") % (10 - k), _slot(k) * P.X(Vector3(-0.02, 0.12, 0.02), Vector3(0, 0, 6)), 0.13, P.OFFICE, 32.0)
 		if k < stamped:
 			done_stamp(on, k)
 
 
 static func done_stamp(on: Node3D, k: int) -> void:
-	P.words(on, on.tr("DONE"), _slot(k) * P.X(Vector3(0, -0.07, 0.024), Vector3(0, 0, -14)), 0.15, P.YES, 40.0)
+	P.words(on, TranslationServer.translate("DONE"), _slot(k) * P.X(Vector3(0, -0.07, 0.024), Vector3(0, 0, -14)), 0.15, P.YES, 40.0)
 
 
 static func _board_model(b: KitMesh.Builder) -> void:

@@ -66,6 +66,16 @@ func _clean_steps(v: Variant, out: Dictionary) -> void:
 			_clean_steps(x, out)
 
 
+## Read one by one behind the loading picture, not all in one go (docs/CLEAN_MARKS.md).
+func test_every_script_of_the_marks_is_read_ahead() -> void:
+	var ahead: Array = PlanetFiles.read("ochre", "preload.json")["scripts"]
+	for f: String in ResourceLoader.list_directory(DIR):
+		if f.ends_with(".gd"):
+			assert_has(ahead, "marks/" + f)
+	for s: String in ahead:
+		assert_true(ResourceLoader.exists("res://planet/planets/ochre/" + s), s)
+
+
 func test_the_first_four_stand_at_the_first_bases() -> void:
 	for i: int in 4:
 		assert_lt(int((P.rows()[i] as Dictionary)["site"]), 3, "awake long before its share")

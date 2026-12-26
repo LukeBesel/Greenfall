@@ -96,7 +96,7 @@ static func _place(k: int) -> Transform3D:
 static func places(on: Node3D) -> void:
 	for k: int in 5:
 		P.words(on, NAMES[k], _place(k) * P.X(Vector3(0, 0.79, 0.545)), 0.09, Color(0.95, 0.9, 0.76), 25.0)
-	P.words(on, on.tr("WHOEVER TURNS UP"), P.X(Vector3(2.93, 0.72, 0), Vector3(0, 90, 0)), 0.075, Color(0.95, 0.9, 0.76), 25.0)
+	P.words(on, TranslationServer.translate("WHOEVER TURNS UP"), P.X(Vector3(2.93, 0.72, 0), Vector3(0, 90, 0)), 0.075, Color(0.95, 0.9, 0.76), 25.0)
 
 
 static func _table(b: KitMesh.Builder) -> void:
