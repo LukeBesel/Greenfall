@@ -67,17 +67,17 @@
   "de": "Die Kähne des Schleusenwärters",
   "es": "Las barcazas del encargado de la esclusa",
   "fr": "Les péniches de l’éclusier",
-  "ja": "水門番のはしけ",
-  "pt_BR": "As barcaças do operador da eclusa",
-  "zh_CN": "守闸人的驳船"
+  "ja": "水門の番人の模型船",
+  "pt_BR": "As barcaças do guarda da eclusa",
+  "zh_CN": "守闸人的模型船"
  },
  "A vine cutting": {
   "de": "Ein Steckling von der Ranke",
   "es": "Un esqueje de enredadera",
   "fr": "Une bouture de plante grimpante",
-  "ja": "水門の番人の模型船",
-  "pt_BR": "As barcaças do guarda da eclusa",
-  "zh_CN": "守闸人的模型船"
+  "ja": "つる草のさし木",
+  "pt_BR": "Um ramo de trepadeira",
+  "zh_CN": "一截藤枝"
  },
  "The supper bell": {
   "de": "Die Essensglocke",
