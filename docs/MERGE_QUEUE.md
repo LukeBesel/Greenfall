@@ -191,6 +191,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-base-lines` fbe733b11 | Juno has words of his own at all 37 bases of Ochre, Tidewell and Anvil |
 | Dell, `team/playtest-evenings-ochre` cea2f947f | evenings on any planet; Ochre has four, once half of a base is clean |
 | The lead, `team/garden` dc7088d8c (PR 444) | the bell over Rime's kettle garden is clear glass |
+| The lead, 7b37ca40b (PR 445) | the hint box in the night shift leaves room for the line under it; steel and dark iron on the scrap builds (its version of the colours, not ours) |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.
