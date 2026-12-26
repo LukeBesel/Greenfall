@@ -6571,7 +6571,7 @@ msgstr "Fusée : hors service. Pour la réparer, réveille : %s"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   Fusée : choisir où voler"
 
-#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:322
 msgid "NEXT STOP"
 msgstr "PROCHAIN ARRÊT"
 
@@ -8545,7 +8545,7 @@ msgid "need %s"
 msgstr "manque %s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
-#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:203
+#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
 #: systems/glim/glim_guide.gd:274 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "Porte des balles à la balance, près de la poubelle, pour gagner des cubes."
@@ -8569,7 +8569,7 @@ msgstr "Nettoie d'autres hexagones pour les pièces. Brûle des balles pour les 
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:258
+#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:258
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "Nettoie de nouveaux hexagones pour obtenir des pièces."
@@ -8619,7 +8619,7 @@ msgstr "Améliore tous les Haul Bugs pour accélérer les livraisons."
 msgid "Press bales at 90–100% full for more cubes."
 msgstr "Presse tes balles entre 90 et 100 % pour gagner plus de cubes."
 
-#: story/objectives.gd:1297 story/survey_route.gd:203
+#: story/objectives.gd:1297 story/survey_route.gd:299
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr "Brûle des balles pleines pour payer la propulsion orbitale."
 
@@ -8647,7 +8647,7 @@ msgstr "Continue à nettoyer. Reviens quand ton robot sera prêt."
 msgid "Release %s"
 msgstr "Faire sortir %s"
 
-#: story/objectives.gd:1842 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:776 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Prochain arrêt, %s. Choisis cette destination à la fusée."
@@ -8878,7 +8878,7 @@ msgstr "%s  pause   ·   %s  passer"
 msgid "Space  pause   ·   Esc  skip"
 msgstr "Espace  pause   ·   Échap  passer"
 
-#: story/survey_route.gd:219
+#: story/survey_route.gd:315
 msgid "Fly to %s for more trash to burn."
 msgstr "Vole vers %s pour trouver plus de déchets à brûler."
 

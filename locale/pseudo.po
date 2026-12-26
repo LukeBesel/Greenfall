@@ -6568,7 +6568,7 @@ msgstr "[Ŕôçķéţ: ŵŕéçķéð. Ŵàķé ţĥé %s ţô ŕéþàîŕ îţ
 msgid "E   Rocket: choose where to fly"
 msgstr "E   [Ŕôçķéţ: çĥôôšé ŵĥéŕé ţô ƒļý ~~~~~~]"
 
-#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:322
 msgid "NEXT STOP"
 msgstr "[ÑÉXŢ ŠŢÔÞ ~]"
 
@@ -8542,7 +8542,7 @@ msgid "need %s"
 msgstr "[ñééð %s ~]"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
-#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:203
+#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
 #: systems/glim/glim_guide.gd:274 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "[Çàŕŕý bàļéš ţô ţĥé šçàļé bý ţĥé bîñ ƒôŕ çûbéš. ~~~~~~~~~~~~~]"
@@ -8566,7 +8566,7 @@ msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. Bûŕñ bàļéš ƒôŕ
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:258
+#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:258
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "[Çļéàñ ñéŵ ĥéxéš ƒôŕ Þàŕţš. ~~~~~~]"
@@ -8616,7 +8616,7 @@ msgstr "[Ûþĝŕàðé évéŕý Ĥàûļ Bûĝ ƒôŕ ƒàšţéŕ ðéļîvé
 msgid "Press bales at 90–100% full for more cubes."
 msgstr "[Þŕéšš bàļéš àţ 90–100% fûļļ ƒôŕ môŕé çûbéš. ~~~~~~~~~~~~]"
 
-#: story/objectives.gd:1297 story/survey_route.gd:203
+#: story/objectives.gd:1297 story/survey_route.gd:299
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr "[Bûŕñ ƒûļļ bàļéš ţô þàý ƒôŕ ţĥé Ôŕbîţàļ ðŕîvé. ~~~~~~~~~~~~~]"
 
@@ -8644,7 +8644,7 @@ msgstr "[Ķééþ çļéàñîñĝ. Çômé bàçķ ŵĥéñ ýôûŕ ŕôbôţ 
 msgid "Release %s"
 msgstr "[Ŕéļéàšé %s ~]"
 
-#: story/objectives.gd:1842 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:776 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "[Ñéxţ šţôþ, %s. Þîçķ îţ àţ ţĥé ŕôçķéţ. ~~~~~~~~~~]"
@@ -8875,7 +8875,7 @@ msgstr "[%s  þàûšé   ·   %s  šķîþ ~~~~~]"
 msgid "Space  pause   ·   Esc  skip"
 msgstr "[Šþàçé  þàûšé   ·   Éšç  šķîþ ~~~~~~~]"
 
-#: story/survey_route.gd:219
+#: story/survey_route.gd:315
 msgid "Fly to %s for more trash to burn."
 msgstr "[Fļý ţô %s ƒôŕ môŕé ţŕàšĥ ţô bûŕñ. ~~~~~~~~~]"
 

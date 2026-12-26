@@ -6569,7 +6569,7 @@ msgstr "ロケット：大破。%sを起こして直そう。"
 msgid "E   Rocket: choose where to fly"
 msgstr "E   ロケット：行き先を選ぶ"
 
-#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:226
+#: planet/sites/orbit_sites.gd:439 planet/sites/orbit_sites.gd:495 story/survey_route.gd:322
 msgid "NEXT STOP"
 msgstr "次の目的地"
 
@@ -8536,7 +8536,7 @@ msgid "need %s"
 msgstr "あと%s"
 
 #: story/objectives.gd:1108 story/objectives.gd:1169 story/objectives.gd:1206
-#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:203
+#: story/objectives.gd:1862 story/objectives.gd:4421 story/survey_route.gd:299
 #: systems/glim/glim_guide.gd:274 ui/objective_card.gd:565
 msgid "Carry bales to the scale by the bin for cubes."
 msgstr "ゴミ箱のそばのはかりへベールを運んで、キューブを稼ごう。"
@@ -8560,7 +8560,7 @@ msgstr "新しいヘックスを片づけてパーツを、ベールを燃やし
 
 #: story/objectives.gd:1145 story/objectives.gd:1148 story/objectives.gd:1153
 #: story/objectives.gd:1171 story/objectives.gd:1210 story/objectives.gd:1296
-#: story/objectives.gd:4327 story/survey_route.gd:222 systems/glim/glim_guide.gd:258
+#: story/objectives.gd:4327 story/survey_route.gd:318 systems/glim/glim_guide.gd:258
 #: ui/objective_card.gd:467
 msgid "Clean new hexes for Parts."
 msgstr "新しいヘックスを片づけてパーツを手に入れよう。"
@@ -8610,7 +8610,7 @@ msgstr "Haul Bugを全台強化して運搬を速くしよう。"
 msgid "Press bales at 90–100% full for more cubes."
 msgstr "収納が90～100%のときに圧縮すると、もらえるキューブが増えるよ。"
 
-#: story/objectives.gd:1297 story/survey_route.gd:203
+#: story/objectives.gd:1297 story/survey_route.gd:299
 msgid "Burn full bales to pay for the Orbital drive."
 msgstr "満杯のベールを燃やして、オービタルドライブの資金を貯めよう。"
 
@@ -8638,7 +8638,7 @@ msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね
 msgid "Release %s"
 msgstr "%sを出発させる"
 
-#: story/objectives.gd:1842 story/survey_route.gd:220 story/survey_route.gd:227
+#: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:776 ui/system_map.gd:945
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "次は%sだよ。ロケットで行き先を選んでね。"
@@ -8869,7 +8869,7 @@ msgstr "%s  一時停止   ·   %s  スキップ"
 msgid "Space  pause   ·   Esc  skip"
 msgstr "スペース  一時停止   ·   Esc  スキップ"
 
-#: story/survey_route.gd:219
+#: story/survey_route.gd:315
 msgid "Fly to %s for more trash to burn."
 msgstr "%sへ飛んで、燃やせるゴミをもっと集めよう。"
 
