@@ -345,13 +345,18 @@ func _finish() -> void:
 	var words: String
 	if first:
 		words = tr("Unlocked: %s") % tr(str(def["unlock"]))
+		match str(def["perk"]):
+			"throw", "strong":
+				words += "\n" + Objectives.glyphs(tr("With empty hands, hold {drop} to aim.\nLet go to throw."))
+			"glide":
+				words += "\n" + Objectives.glyphs(tr("Jump, then hold {jump} again in midair."))
 	elif points >= int(def["master"]):
 		words = tr("Master score!")
 	elif passed:
 		words = tr("Well played!")
 	else:
 		words = tr("%d points to win. One more try?") % int(def["pass"])
-	hud.show_result(points, words, tr("Your best score") if record and int(mine["tries"]) > 1 else "")
+	var more: String = tr("Your best score") if record and int(mine["tries"]) > 1 else ""
 	_result_t = RESULT_S
 	Audio.play("fanfare" if first or master else "confirm", 1.0 if passed else 0.8, -5.0)
 	if passed:
@@ -365,18 +370,23 @@ func _finish() -> void:
 	if master:
 		mine["master"] = true
 		GameState.stats["game_%s_master" % id] = 1
-		_hat(def)
+		var prize := _hat(def)
+		if prize != "":
+			more = prize if more == "" else prize + "\n" + more
+	hud.show_result(points, words, more)
 	write_board(def)
 	ended.emit(id, points)
 
 
-func _hat(def: Dictionary) -> void:
+func _hat(def: Dictionary) -> String:
 	var hat: Dictionary = LumiStyle.option("head", str(def.get("hat", "")))
 	if hat.is_empty():
-		return
+		return ""
 	var earned: Array = GameState.flags.get("style_earned", [])
 	var key: String = "head:%s" % def["hat"]
 	if not key in earned:
 		earned.append(key)
 	GameState.flags["style_earned"] = earned
-	EventBus.toast.emit(tr("You won: %s") % tr(str(hat["name"])), "reward")
+	var line: String = tr("You won: %s") % tr(str(hat["name"]))
+	EventBus.toast.emit(line, "reward")
+	return line

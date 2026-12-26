@@ -1001,23 +1001,35 @@ msgstr "Vuelve al cartel para intentarlo de nuevo"
 msgid "Unlocked: %s"
 msgstr "Desbloqueado: %s"
 
-#: planet/games/yard_games.gd:349
+#: planet/games/yard_games.gd:350
+msgid ""
+"With empty hands, hold {drop} to aim.\n"
+"Let go to throw."
+msgstr ""
+"Con las manos libres, mantén {drop} para apuntar.\n"
+"Suelta para lanzar."
+
+#: planet/games/yard_games.gd:352
+msgid "Jump, then hold {jump} again in midair."
+msgstr "Salta y, en el aire, mantén {jump} de nuevo."
+
+#: planet/games/yard_games.gd:354
 msgid "Master score!"
 msgstr "¡Puntuación de maestro!"
 
-#: planet/games/yard_games.gd:351
+#: planet/games/yard_games.gd:356
 msgid "Well played!"
 msgstr "¡Bien jugado!"
 
-#: planet/games/yard_games.gd:353
+#: planet/games/yard_games.gd:358
 msgid "%d points to win. One more try?"
 msgstr "%d puntos para ganar. ¿Otro intento?"
 
-#: planet/games/yard_games.gd:354
+#: planet/games/yard_games.gd:359
 msgid "Your best score"
 msgstr "Tu mejor puntuación"
 
-#: planet/games/yard_games.gd:382 planet/races/races.gd:828
+#: planet/games/yard_games.gd:390 planet/races/races.gd:832
 msgid "You won: %s"
 msgstr "Has ganado: %s"
 
@@ -7237,7 +7249,7 @@ msgstr "%s   carrera contra %s"
 msgid "CD: %s"
 msgstr "CD: %s"
 
-#: planet/races/races.gd:295 planet/races/races.gd:828 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:295 planet/races/races.gd:831 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d piezas"
 
@@ -7301,11 +7313,11 @@ msgstr "%s fue %.1f s más rápido"
 msgid "Your best time"
 msgstr "Tu mejor tiempo"
 
-#: planet/races/races.gd:744
+#: planet/races/races.gd:746
 msgid "The time is up. One more try?"
 msgstr "Se acabó el tiempo. ¿Otro intento?"
 
-#: planet/races/races.gd:744
+#: planet/races/races.gd:746
 msgid "%s is home. One more try?"
 msgstr "%s ya llegó. ¿Otro intento?"
 

@@ -1000,23 +1000,33 @@ msgstr ""
 msgid "Unlocked: %s"
 msgstr ""
 
-#: planet/games/yard_games.gd:349
-msgid "Master score!"
+#: planet/games/yard_games.gd:350
+msgid ""
+"With empty hands, hold {drop} to aim.\n"
+"Let go to throw."
 msgstr ""
 
-#: planet/games/yard_games.gd:351
-msgid "Well played!"
-msgstr ""
-
-#: planet/games/yard_games.gd:353
-msgid "%d points to win. One more try?"
+#: planet/games/yard_games.gd:352
+msgid "Jump, then hold {jump} again in midair."
 msgstr ""
 
 #: planet/games/yard_games.gd:354
+msgid "Master score!"
+msgstr ""
+
+#: planet/games/yard_games.gd:356
+msgid "Well played!"
+msgstr ""
+
+#: planet/games/yard_games.gd:358
+msgid "%d points to win. One more try?"
+msgstr ""
+
+#: planet/games/yard_games.gd:359
 msgid "Your best score"
 msgstr ""
 
-#: planet/games/yard_games.gd:382 planet/races/races.gd:828
+#: planet/games/yard_games.gd:390 planet/races/races.gd:832
 msgid "You won: %s"
 msgstr ""
 
@@ -6825,7 +6835,7 @@ msgstr ""
 msgid "CD: %s"
 msgstr ""
 
-#: planet/races/races.gd:295 planet/races/races.gd:828 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:295 planet/races/races.gd:831 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr ""
 
@@ -6889,11 +6899,11 @@ msgstr ""
 msgid "Your best time"
 msgstr ""
 
-#: planet/races/races.gd:744
+#: planet/races/races.gd:746
 msgid "The time is up. One more try?"
 msgstr ""
 
-#: planet/races/races.gd:744
+#: planet/races/races.gd:746
 msgid "%s is home. One more try?"
 msgstr ""
 

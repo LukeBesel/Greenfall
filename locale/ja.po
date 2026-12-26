@@ -1001,23 +1001,35 @@ msgstr "もう一度走るには看板に戻ってください"
 msgid "Unlocked: %s"
 msgstr "解放：%s"
 
-#: planet/games/yard_games.gd:349
+#: planet/games/yard_games.gd:350
+msgid ""
+"With empty hands, hold {drop} to aim.\n"
+"Let go to throw."
+msgstr ""
+"手が空いたら{drop}を長押しでねらおう。\n"
+"離すと投げるよ。"
+
+#: planet/games/yard_games.gd:352
+msgid "Jump, then hold {jump} again in midair."
+msgstr "ジャンプして、空中でもう一度{jump}を長押ししよう。"
+
+#: planet/games/yard_games.gd:354
 msgid "Master score!"
 msgstr "達人の点数！"
 
-#: planet/games/yard_games.gd:351
+#: planet/games/yard_games.gd:356
 msgid "Well played!"
 msgstr "お見事！"
 
-#: planet/games/yard_games.gd:353
+#: planet/games/yard_games.gd:358
 msgid "%d points to win. One more try?"
 msgstr "%d点で勝ち。もう一回？"
 
-#: planet/games/yard_games.gd:354
+#: planet/games/yard_games.gd:359
 msgid "Your best score"
 msgstr "自己ベスト"
 
-#: planet/games/yard_games.gd:382 planet/races/races.gd:828
+#: planet/games/yard_games.gd:390 planet/races/races.gd:832
 msgid "You won: %s"
 msgstr "獲得：%s"
 
@@ -7237,7 +7249,7 @@ msgstr "%s   レース：対 %s"
 msgid "CD: %s"
 msgstr "CD：%s"
 
-#: planet/races/races.gd:295 planet/races/races.gd:828 planet/sites/hub_plan.gd:493
+#: planet/races/races.gd:295 planet/races/races.gd:831 planet/sites/hub_plan.gd:493
 msgid "+%d Parts"
 msgstr "+%d パーツ"
 
@@ -7301,11 +7313,11 @@ msgstr "%sのほうが%.1f秒速かった"
 msgid "Your best time"
 msgstr "自己ベスト"
 
-#: planet/races/races.gd:744
+#: planet/races/races.gd:746
 msgid "The time is up. One more try?"
 msgstr "時間切れです。もう一度やってみる？"
 
-#: planet/races/races.gd:744
+#: planet/races/races.gd:746
 msgid "%s is home. One more try?"
 msgstr "%sがゴールしました。もう一度やってみる？"
 
