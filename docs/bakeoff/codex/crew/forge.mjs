@@ -32,6 +32,14 @@ export const stock = {
   zinc:0, iron:1, brass:2, slate:3, tyre:4, copper:5, stripe:6, enamel:7,
   brushed:8, hub:9, white:10, rubber:11, weave:12, grip:13, vent:14, amber:15
 };
+// The distant worker uses vertex colour alone. Correct for the far material's
+// 0.85 albedo multiplier, so a rubber track never becomes a pale rectangle.
+const distant=[
+  [174,178,180],[104,101,97],[195,134,69],[55,62,70],
+  [43,43,45],[185,110,65],[135,102,53],[225,219,202],
+  [74,84,96],[78,77,76],[245,241,234],[30,31,34],
+  [40,43,47],[61,65,73],[31,34,37],[215,132,51]
+];
 const bindings = ["Forge","paint","pale","glass","glow","heat","trim","hull","bottom","catch"];
 const parse = name => {
   const [key,tint="ffffff"]=name.split(":");
@@ -91,7 +99,10 @@ export class Piece {
     const coords=uv||grain(loop,tile);
     for (const [i,p] of pts.entries()) {
       this.p.push(p); this.slot.push(slot);
-      if (slot===0) this.color.push([...rgb,255]);
+      if (slot===0) {
+        const ink=this.far?rgb.map((c,k)=>Math.round(c*Math.min(1,distant[tile][k]/217)**2.2)):rgb;
+        this.color.push([...ink,255]);
+      }
       else {
         const ao=Math.round(255*(.81+.19*Math.min(1,1+n[1])));
         const chip=Array.isArray(edge)?edge[i]:edge;

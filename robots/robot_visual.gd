@@ -781,6 +781,10 @@ func show_full_body(on: bool) -> void:
 
 ## Middle or full meshes on the same nodes: pose, materials, shadows and expression carry on.
 func show_middle(on: bool) -> void:
+	# On Low the five planet rigs use their lighter moving parts even
+	# beside the camera. The crew's existing swap includes Mk I scrap.
+	if Settings.quality == Settings.Quality.LOW and _body != null and _body.has_meta(&"planet_mesh_pairs"):
+		on = true
 	if on == middle or (on and _mids_read < MID_PATHS.size()):
 		return
 	middle = on

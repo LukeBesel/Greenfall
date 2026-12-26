@@ -204,7 +204,9 @@ static func _take(mi: MeshInstance3D, xf: Transform3D, in_eye: bool, acc: Dictio
 	if str(look["kind"]) != "paint":
 		return
 	var col: Color = look["col"]
-	var arr: Array = _coarse(mesh)
+	# The later crew has purpose-built silhouettes for details such as
+	# open grabs. An empty outline leaves that fitting off at a distance.
+	var arr: Array = mi.get_meta(&"planet_outline") if mi.has_meta(&"planet_outline") else _coarse(mesh)
 	if arr.is_empty():
 		return
 	_append(acc, arr, xf, col, bool(look.get("vcol", false)), bool(look.get("vcol_srgb", false)))
