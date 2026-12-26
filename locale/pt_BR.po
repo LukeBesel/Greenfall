@@ -8772,7 +8772,7 @@ msgstr "Sua base já cresceu tudo o que a demo permite."
 msgid "In the full game Lumi builds the base up to level 5, turns whole districts green, and flies rockets to the other bases across the planet. Your demo progress carries over."
 msgstr "No jogo completo, Lumi leva a base até o nível 5, deixa distritos inteiros verdes e voa de foguete até as outras bases do planeta. Seu progresso da demo é mantido."
 
-#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1165
+#: steam/demo_end_screen.gd:60 story/finish/look_back.gd:19 ui/codex_screen.gd:1202
 msgid "Hexes cleaned"
 msgstr "Hexágonos limpos"
 
@@ -8781,11 +8781,11 @@ msgid "Bales made"
 msgstr "Fardos feitos"
 
 #: steam/demo_end_screen.gd:62 tools/audit_fabricator.gd:349 tools/audit_fabricator.gd:482
-#: ui/bench_bots.gd:502 ui/codex_screen.gd:1181 ui/ending_stats.gd:46
+#: ui/bench_bots.gd:502 ui/codex_screen.gd:1218 ui/ending_stats.gd:46
 msgid "Robots built"
 msgstr "Robôs construídos"
 
-#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1190 ui/ending_stats.gd:41
+#: steam/demo_end_screen.gd:63 ui/codex_screen.gd:1227 ui/ending_stats.gd:41
 msgid "Time played"
 msgstr "Tempo de jogo"
 
@@ -8801,7 +8801,7 @@ msgstr "Tela de título"
 msgid "Keep playing: the first district stays open, at base level %d."
 msgstr "Continuar jogando: o primeiro distrito continua aberto, com a base no nível %d."
 
-#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1271 ui/main_menu.gd:765
+#: steam/demo_end_screen.gd:126 ui/codex_screen.gd:1308 ui/main_menu.gd:765
 msgid "%dh %02dm"
 msgstr "%dh %02dm"
 
@@ -9417,7 +9417,7 @@ msgstr "Experimente \"%s\" na Baia de robôs. Todos os Scoopies vão ficar mais 
 
 #: story/launch_jobs.gd:221 systems/research.gd:424 ui/bench_bots.gd:356
 #: ui/bench_bots.gd:365 ui/bench_bots.gd:373 ui/bench_bots.gd:718
-#: ui/bench_lists.gd:374 ui/codex_screen.gd:1275 ui/fabricator_panel.gd:143
+#: ui/bench_lists.gd:374 ui/codex_screen.gd:1312 ui/fabricator_panel.gd:143
 msgid "%ds"
 msgstr "%d s"
 
@@ -10160,7 +10160,7 @@ msgstr "Robôs trabalhando aqui"
 msgid "Things found here"
 msgstr "Achados aqui"
 
-#: story/finish/look_back.gd:23 ui/codex_screen.gd:1176 ui/ending_stats.gd:47
+#: story/finish/look_back.gd:23 ui/codex_screen.gd:1213 ui/ending_stats.gd:47
 msgid "Plants grown"
 msgstr "Plantas crescidas"
 
@@ -10266,11 +10266,11 @@ msgstr "Encontrado no planeta ao qual pertence."
 msgid "You found %s! The Codex keeps your discoveries. Open it with %s."
 msgstr "Você encontrou %s! O Códice guarda suas descobertas. Abra com %s."
 
-#: systems/codex.gd:299 ui/codex_screen.gd:832
+#: systems/codex.gd:299 ui/codex_screen.gd:869
 msgid "Old Town"
 msgstr "Cidade Velha"
 
-#: systems/codex.gd:303 ui/codex_screen.gd:832
+#: systems/codex.gd:303 ui/codex_screen.gd:869
 msgid "Wilderness bases"
 msgstr "Bases selvagens"
 
@@ -10279,7 +10279,7 @@ msgid " · often %s"
 msgstr " · muitas vezes %s"
 
 #: systems/codex.gd:311 systems/codex.gd:312 systems/codex.gd:313
-#: ui/codex_screen.gd:832 data/codex.json:categories[frontiers].name
+#: ui/codex_screen.gd:869 data/codex.json:categories[frontiers].name
 msgid "Frontiers"
 msgstr "Fronteiras"
 
@@ -10287,11 +10287,11 @@ msgstr "Fronteiras"
 msgid " · %s"
 msgstr " · %s"
 
-#: systems/codex.gd:315 ui/codex_screen.gd:832
+#: systems/codex.gd:315 ui/codex_screen.gd:869
 msgid "Other worlds"
 msgstr "Outros mundos"
 
-#: systems/codex.gd:316 ui/codex_artists.gd:56 ui/codex_screen.gd:832
+#: systems/codex.gd:316 ui/codex_artists.gd:56 ui/codex_screen.gd:869
 msgid "Anywhere"
 msgstr "Em qualquer lugar"
 
@@ -11006,7 +11006,7 @@ msgstr "tudo o que Lumi encontrou, guardado para quem vier depois"
 msgid "what Lumi found here, kept for whoever comes next"
 msgstr "o que Lumi encontrou aqui, guardado para quem vier depois"
 
-#: systems/museum.gd:557 ui/codex_screen.gd:278
+#: systems/museum.gd:557 ui/codex_screen.gd:279
 msgid "%d / %d complete"
 msgstr "%d / %d completos"
 
@@ -11014,7 +11014,7 @@ msgstr "%d / %d completos"
 msgid "Keepsakes"
 msgstr "Lembranças"
 
-#: systems/museum.gd:584 ui/codex_screen.gd:976
+#: systems/museum.gd:584 ui/codex_screen.gd:1013
 msgid "EVERY PLANET"
 msgstr "TODOS OS PLANETAS"
 
@@ -12322,8 +12322,8 @@ msgstr "BASE %s"
 msgid "Play with the mouse only"
 msgstr "Jogar só com o mouse"
 
-#: tools/walk_museum.gd:91 ui/codex_screen.gd:805 ui/codex_screen.gd:860
-#: ui/codex_screen.gd:977 ui/codex_screen.gd:999 ui/treasure_shelf.gd:143
+#: tools/walk_museum.gd:91 ui/codex_screen.gd:842 ui/codex_screen.gd:897
+#: ui/codex_screen.gd:1014 ui/codex_screen.gd:1036 ui/treasure_shelf.gd:143
 #: ui/treasure_shelf.gd:272
 msgid "Not found yet"
 msgstr "Ainda não encontrado"
@@ -12363,7 +12363,7 @@ msgid "Voices"
 msgstr "Vozes"
 
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
-#: ui/codex_screen.gd:1180 ui/juno_hub.gd:20 ui/locker_panel.gd:310
+#: ui/codex_screen.gd:1217 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Robôs"
@@ -13232,72 +13232,76 @@ msgstr "Encontre um dos CDs deles debaixo do lixo de %s."
 msgid "Your CDs (%d / %d): %s"
 msgstr "Seus CDs (%d / %d): %s"
 
-#: ui/codex_screen.gd:20 ui/juno_hub.gd:20 ui/pause_menu.gd:103
+#: ui/codex_screen.gd:21 ui/juno_hub.gd:20 ui/pause_menu.gd:103
 msgid "Codex"
 msgstr "Códice"
 
-#: ui/codex_screen.gd:21 ui/codex_screen.gd:1198
+#: ui/codex_screen.gd:22 ui/codex_screen.gd:1235
 msgid "Achievements"
 msgstr "Conquistas"
 
-#: ui/codex_screen.gd:22
+#: ui/codex_screen.gd:23
 msgid "Stats"
 msgstr "Estatísticas"
 
-#: ui/codex_screen.gd:23
+#: ui/codex_screen.gd:24
 msgid "Curiosities"
 msgstr "Curiosidades"
 
-#: ui/codex_screen.gd:24 ui/tunes_picker.gd:453 ui/tunes_picker.gd:519
+#: ui/codex_screen.gd:25 ui/tunes_picker.gd:453 ui/tunes_picker.gd:519
 #: ui/tunes_picker.gd:644
 msgid "Collection"
 msgstr "Coleção"
 
-#: ui/codex_screen.gd:25
+#: ui/codex_screen.gd:26
 msgid "Artists"
 msgstr "Artistas"
 
-#: ui/codex_screen.gd:26
+#: ui/codex_screen.gd:27
 msgid "Said lately"
 msgstr "Dito há pouco"
 
-#: ui/codex_screen.gd:91
+#: ui/codex_screen.gd:92
 msgid "CODEX"
 msgstr "CÓDICE"
 
-#: ui/codex_screen.gd:276
+#: ui/codex_screen.gd:277
 msgid "%d / %d curiosities"
 msgstr "%d / %d curiosidades"
 
-#: ui/codex_screen.gd:280
+#: ui/codex_screen.gd:281
 msgid "%d / %d achievements"
 msgstr "%d / %d conquistas"
 
-#: ui/codex_screen.gd:283
+#: ui/codex_screen.gd:284
 msgid "%d / %d entries"
 msgstr "%d / %d entradas"
 
-#: ui/codex_screen.gd:285
+#: ui/codex_screen.gd:286
 msgid "%d / %d known"
 msgstr "%d / %d conhecidos"
 
-#: ui/codex_screen.gd:434
+#: ui/codex_screen.gd:435
 msgid "Each dim shape is something still out there. Choose one for a hint."
 msgstr "Cada silhueta apagada é algo que ainda está por aí. Escolha uma para ver uma dica."
 
-#: ui/codex_screen.gd:654
+#: ui/codex_screen.gd:660
 msgid "Watch it again"
 msgstr "Ver de novo"
 
-#: ui/codex_screen.gd:673
+#: ui/codex_screen.gd:680
+msgid "Finished favours"
+msgstr "Favores concluídos"
+
+#: ui/codex_screen.gd:706
 msgid "Somewhere in the trash, an old TV flickers."
 msgstr "Em algum lugar no meio do lixo, uma TV antiga pisca."
 
-#: ui/codex_screen.gd:699 ui/codex_screen.gd:801
+#: ui/codex_screen.gd:732 ui/codex_screen.gd:836
 msgid "Visions on old TVs"
 msgstr "Visões em TVs antigas"
 
-#: ui/codex_screen.gd:809
+#: ui/codex_screen.gd:846
 msgid ""
 "\n"
 "\n"
@@ -13307,213 +13311,213 @@ msgstr ""
 "\n"
 "Limpo até agora: %s"
 
-#: ui/codex_screen.gd:816 ui/codex_screen.gd:866 ui/codex_screen.gd:981
+#: ui/codex_screen.gd:853 ui/codex_screen.gd:903 ui/codex_screen.gd:1018
 msgid "Hint: %s"
 msgstr "Dica: %s"
 
-#: ui/codex_screen.gd:864
+#: ui/codex_screen.gd:901
 msgid "Found  ·  %s"
 msgstr "Encontrado  ·  %s"
 
-#: ui/codex_screen.gd:867
+#: ui/codex_screen.gd:904
 msgid "Parts found: %d / %d"
 msgstr "Peças encontradas: %d / %d"
 
-#: ui/codex_screen.gd:868
+#: ui/codex_screen.gd:905
 msgid "Reward: a small surprise"
 msgstr "Recompensa: uma pequena surpresa"
 
-#: ui/codex_screen.gd:927 ui/extras_panel.gd:9
+#: ui/codex_screen.gd:964 ui/extras_panel.gd:9
 msgid "Treasures"
 msgstr "Tesouros"
 
-#: ui/codex_screen.gd:927
+#: ui/codex_screen.gd:964
 msgid "LUMI'S COLLECTION"
 msgstr "COLEÇÃO DE LUMI"
 
-#: ui/codex_screen.gd:979
+#: ui/codex_screen.gd:1016
 msgid "In Lumi's collection."
 msgstr "Na coleção de Lumi."
 
-#: ui/codex_screen.gd:984
+#: ui/codex_screen.gd:1021
 msgid "Follow your goals to reach this planet."
 msgstr "Siga seus objetivos para chegar a este planeta."
 
-#: ui/codex_screen.gd:989
+#: ui/codex_screen.gd:1026
 msgid "The Museum: built"
 msgstr "O Museu: construído"
 
-#: ui/codex_screen.gd:991
+#: ui/codex_screen.gd:1028
 msgid "There is room for a Museum at this planet's home base."
 msgstr "Há espaço para um Museu na base principal deste planeta."
 
-#: ui/codex_screen.gd:1002
+#: ui/codex_screen.gd:1039
 msgid "In your collection"
 msgstr "Na sua coleção"
 
-#: ui/codex_screen.gd:1007
+#: ui/codex_screen.gd:1044
 msgid "Hint: a shy visitor comes to Lush and Thriving hexes. Bring a camera."
 msgstr "Dica: um visitante tímido aparece em hexágonos exuberantes e prósperos. Leve uma câmera."
 
-#: ui/codex_screen.gd:1008
+#: ui/codex_screen.gd:1045
 msgid "Hint: animals come back as the ground heals. Photograph them in photo mode ({open_juno})."
 msgstr "Dica: os animais voltam conforme a terra se recupera. Fotografe-os no modo foto ({open_juno})."
 
-#: ui/codex_screen.gd:1009
+#: ui/codex_screen.gd:1046
 msgid "Hint: finish %d requests (Requests tab at the workbench)."
 msgstr "Dica: conclua %d pedidos (aba Pedidos na bancada)."
 
-#: ui/codex_screen.gd:1010
+#: ui/codex_screen.gd:1047
 msgid "Hint: Curio Capsules, on the Requests reward track at the workbench."
 msgstr "Dica: Cápsulas de curiosidades, na trilha de recompensas dos pedidos na bancada."
 
-#: ui/codex_screen.gd:1011
+#: ui/codex_screen.gd:1048
 msgid "Hint: keep scooping without stopping until the streak meter is full."
 msgstr "Dica: continue recolhendo sem parar até encher o medidor de sequência."
 
-#: ui/codex_screen.gd:1012
+#: ui/codex_screen.gd:1049
 msgid "Hint: turns up during %s."
 msgstr "Dica: aparece em %s."
 
-#: ui/codex_screen.gd:1036 ui/codex_screen.gd:1091 ui/cosmetics_panel.gd:145
+#: ui/codex_screen.gd:1073 ui/codex_screen.gd:1128 ui/cosmetics_panel.gd:145
 msgid "Unlocked"
 msgstr "Desbloqueado"
 
-#: ui/codex_screen.gd:1036
+#: ui/codex_screen.gd:1073
 msgid "Still to do"
 msgstr "A fazer"
 
-#: ui/codex_screen.gd:1080
+#: ui/codex_screen.gd:1117
 msgid "Secret achievement"
 msgstr "Conquista secreta"
 
-#: ui/codex_screen.gd:1084
+#: ui/codex_screen.gd:1121
 msgid "You will know it when you do it."
 msgstr "Você vai saber quando fizer."
 
-#: ui/codex_screen.gd:1091
+#: ui/codex_screen.gd:1128
 msgid "Unlocked  ·  %s"
 msgstr "Desbloqueado  ·  %s"
 
-#: ui/codex_screen.gd:1162
+#: ui/codex_screen.gd:1199
 msgid "Total"
 msgstr "Total"
 
-#: ui/codex_screen.gd:1163
+#: ui/codex_screen.gd:1200
 msgid "Trash removed"
 msgstr "Lixo removido"
 
-#: ui/codex_screen.gd:1164 data/research.json:branches[cleaning].name
+#: ui/codex_screen.gd:1201 data/research.json:branches[cleaning].name
 msgid "Cleaning"
 msgstr "Limpeza"
 
-#: ui/codex_screen.gd:1166 ui/ending_stats.gd:43
+#: ui/codex_screen.gd:1203 ui/ending_stats.gd:43
 msgid "Hexes restored"
 msgstr "Hexágonos restaurados"
 
-#: ui/codex_screen.gd:1167
+#: ui/codex_screen.gd:1204
 msgid "Bales pressed"
 msgstr "Fardos prensados"
 
-#: ui/codex_screen.gd:1168
+#: ui/codex_screen.gd:1205
 msgid "Pure bales"
 msgstr "Fardos puros"
 
-#: ui/codex_screen.gd:1169
+#: ui/codex_screen.gd:1206
 msgid "Perfect bales"
 msgstr "Fardos perfeitos"
 
-#: ui/codex_screen.gd:1170
+#: ui/codex_screen.gd:1207
 msgid "Lumpy bales"
 msgstr "Fardos irregulares"
 
-#: ui/codex_screen.gd:1171
+#: ui/codex_screen.gd:1208
 msgid "Bales burned"
 msgstr "Fardos queimados"
 
 #. a stat line; {money} is the planet's money by name (Cubes, Glass, Salt, Ice, Ingots).
-#: ui/codex_screen.gd:1173
+#: ui/codex_screen.gd:1210
 msgid "{money} earned"
 msgstr "Ganho em {money}"
 
-#: ui/codex_screen.gd:1175
+#: ui/codex_screen.gd:1212
 msgctxt "stats heading"
 msgid "Growing"
 msgstr "Cultivo"
 
-#: ui/codex_screen.gd:1176
+#: ui/codex_screen.gd:1213
 msgid "Seeds planted"
 msgstr "Sementes plantadas"
 
-#: ui/codex_screen.gd:1177
+#: ui/codex_screen.gd:1214
 msgid "Plants bloomed"
 msgstr "Plantas floridas"
 
-#: ui/codex_screen.gd:1178
+#: ui/codex_screen.gd:1215
 msgid "Air filtered"
 msgstr "Ar filtrado"
 
-#: ui/codex_screen.gd:1182
+#: ui/codex_screen.gd:1219
 msgid "Bales by robots"
 msgstr "Fardos dos robôs"
 
-#: ui/codex_screen.gd:1183
+#: ui/codex_screen.gd:1220
 msgid "Parts found"
 msgstr "Peças encontradas"
 
-#: ui/codex_screen.gd:1186
+#: ui/codex_screen.gd:1223
 msgid "Exploring"
 msgstr "Exploração"
 
-#: ui/codex_screen.gd:1187
+#: ui/codex_screen.gd:1224
 msgid "Distance covered"
 msgstr "Distância percorrida"
 
-#: ui/codex_screen.gd:1188
+#: ui/codex_screen.gd:1225
 msgid "Memory shards read"
 msgstr "Fragmentos de memória lidos"
 
-#: ui/codex_screen.gd:1189
+#: ui/codex_screen.gd:1226
 msgid "Codex entries"
 msgstr "Entradas do Códice"
 
-#: ui/codex_screen.gd:1193
+#: ui/codex_screen.gd:1230
 msgid "Progress"
 msgstr "Progresso"
 
-#: ui/codex_screen.gd:1194
+#: ui/codex_screen.gd:1231
 msgid "Upgrades bought"
 msgstr "Melhorias compradas"
 
-#: ui/codex_screen.gd:1195
+#: ui/codex_screen.gd:1232
 msgid "Field notes logged"
 msgstr "Notas de campo registradas"
 
-#: ui/codex_screen.gd:1196
+#: ui/codex_screen.gd:1233
 msgid "Projects known"
 msgstr "Projetos conhecidos"
 
-#: ui/codex_screen.gd:1197
+#: ui/codex_screen.gd:1234
 msgid "Paid projects finished"
 msgstr "Projetos pagos concluídos"
 
-#: ui/codex_screen.gd:1199
+#: ui/codex_screen.gd:1236
 msgid "Best base level"
 msgstr "Melhor nível de base"
 
-#: ui/codex_screen.gd:1259
+#: ui/codex_screen.gd:1296
 msgid "%s kg"
 msgstr "%s kg"
 
-#: ui/codex_screen.gd:1260
+#: ui/codex_screen.gd:1297
 msgid "%.1f kg"
 msgstr "%.1f kg"
 
-#: ui/codex_screen.gd:1264
+#: ui/codex_screen.gd:1301
 msgid "%.2f km"
 msgstr "%.2f km"
 
-#: ui/codex_screen.gd:1274
+#: ui/codex_screen.gd:1311
 msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
@@ -14043,6 +14047,134 @@ msgstr "Água para a chaleira"
 #: ui/favour_guide.gd:160
 msgid "The two flues"
 msgstr "Os dois dutos da chaminé"
+
+#: ui/favour_memories.gd:7
+msgid "The middle key springs back. There was a ticket for two underneath."
+msgstr "A tecla do meio voltou a subir. Debaixo dela havia um ingresso para dois."
+
+#: ui/favour_memories.gd:8
+msgid "The old shift clock is running again."
+msgstr "O velho relógio dos turnos voltou a funcionar."
+
+#: ui/favour_memories.gd:9
+msgid "The last bus is back on the board at 21:05, with a note in pencil."
+msgstr "O último ônibus voltou ao quadro de horários, às 21h05, com um recado a lápis."
+
+#: ui/favour_memories.gd:10
+msgid "The kite flies above the roof, with three names sewn on its tail."
+msgstr "A pipa voa sobre o telhado com três nomes bordados na rabiola."
+
+#: ui/favour_memories.gd:11
+msgid "The tap no longer drips, and the window box has had a drink."
+msgstr "A torneira parou de pingar e as plantas da janela já receberam água."
+
+#: ui/favour_memories.gd:12
+msgid "The bird box has a new roof and a feather caught on it."
+msgstr "A casinha dos pássaros tem um telhado novo. Uma pena ficou presa nele."
+
+#: ui/favour_memories.gd:14
+msgid "All nine mugs are clean, even the one with the bent handle."
+msgstr "As nove canecas estão limpas, até a da alça torta."
+
+#: ui/favour_memories.gd:15
+msgid "Three sandbags on each foot keep the lunch shelter in place."
+msgstr "Três sacos de areia em cada pé seguram a cobertura da área de almoço."
+
+#: ui/favour_memories.gd:16
+msgid "Four drivers have matching pairs of dark lenses."
+msgstr "Cada um dos quatro motoristas ganhou um par de lentes escuras."
+
+#: ui/favour_memories.gd:17
+msgid "Every nut on the spare wheel has had two turns."
+msgstr "Cada porca do estepe foi apertada com duas voltas."
+
+#: ui/favour_memories.gd:18
+msgid "Three glass buttons will keep an old coat going another winter."
+msgstr "Com três botões de vidro, um casaco velho vai durar mais um inverno."
+
+#: ui/favour_memories.gd:19
+msgid "The glass for the diner window is tied down on the truck."
+msgstr "O vidro da janela da lanchonete está bem amarrado no caminhão."
+
+#: ui/favour_memories.gd:21
+msgid "The wind plays the harbour call on five bottles again."
+msgstr "O vento voltou a tocar o sinal do porto nas cinco garrafas."
+
+#: ui/favour_memories.gd:22
+msgid "The little crab is home in the pool. It still waves."
+msgstr "O caranguejinho voltou para a poça. Ainda dá tchau."
+
+#: ui/favour_memories.gd:23
+msgid "Six odd things make a tower the boats can see from the water."
+msgstr "Seis objetos curiosos formam uma torre que dá para ver dos barcos."
+
+#: ui/favour_memories.gd:24
+msgid "The new sign is up, with all three pictures in boat paint."
+msgstr "A placa nova está no lugar. Os três desenhos foram feitos com tinta de barco."
+
+#: ui/favour_memories.gd:25
+msgid "The leak is gone. The birds have a bath instead."
+msgstr "O vazamento acabou. Agora os pássaros tomam banho ali."
+
+#: ui/favour_memories.gd:26
+msgid "A whale’s shadow fills the sail."
+msgstr "A sombra de uma baleia cobre a vela."
+
+#: ui/favour_memories.gd:27
+msgid "Three terns have taken their places on the posts."
+msgstr "Três andorinhas-do-mar pousaram nos postes."
+
+#: ui/favour_memories.gd:28
+msgid "The old phone rings again. A gull left a message."
+msgstr "O telefone antigo voltou a tocar. Uma gaivota deixou um recado."
+
+#: ui/favour_memories.gd:30
+msgid "Two ducklings have joined the big duck in the tub."
+msgstr "Dois patinhos se juntaram ao pato grande na banheira."
+
+#: ui/favour_memories.gd:31
+msgid "All three ferry lamps shine across the lake."
+msgstr "As três lanternas da balsa brilham até a outra margem do lago."
+
+#: ui/favour_memories.gd:32
+msgid "Each stand has a pair of bean pots."
+msgstr "Há dois vasos de feijão em cada bancada."
+
+#: ui/favour_memories.gd:33
+msgid "The flour crates are stacked clear of the leak."
+msgstr "As caixas de farinha estão empilhadas longe da goteira."
+
+#: ui/favour_memories.gd:34
+msgid "Supper is packed. The second loaf is for the driver."
+msgstr "O jantar está embalado. O segundo pão é para o motorista."
+
+#: ui/favour_memories.gd:35
+msgid "All three weather vanes point the same way."
+msgstr "Os três cata-ventos apontam na mesma direção."
+
+#: ui/favour_memories.gd:37
+msgid "Nine paving stones are ready for the path."
+msgstr "Nove pedras de calçamento estão prontas para o caminho."
+
+#: ui/favour_memories.gd:38
+msgid "The keeper’s three model barges are moored, shortest first."
+msgstr "As três barcaças em miniatura do guarda da eclusa estão amarradas, a menor na frente."
+
+#: ui/favour_memories.gd:39
+msgid "The vine cutting has five leaves and a cane to climb."
+msgstr "A muda de trepadeira tem cinco folhas e uma vara para subir."
+
+#: ui/favour_memories.gd:40
+msgid "The clock is set for the supper bell at six."
+msgstr "O relógio marca seis horas, a hora do sino do jantar."
+
+#: ui/favour_memories.gd:41
+msgid "There are four litres of water for the kettle."
+msgstr "Há quatro litros de água para a chaleira."
+
+#: ui/favour_memories.gd:42
+msgid "The damper is open and both flues are clear."
+msgstr "A comporta está aberta e os dois dutos da chaminé estão limpos."
 
 #: ui/frontier_rockets.gd:11
 msgid "FRONTIERS"

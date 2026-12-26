@@ -14,6 +14,7 @@ extends CanvasLayer
 signal closed
 
 const OrbitEmblem := preload("res://ui/orbit_emblem.gd")
+const FavourMemories := preload("res://ui/favour_memories.gd")
 
 # l10n:begin
 const TABS: Array[Dictionary] = [
@@ -628,6 +629,11 @@ func _build_codex() -> Control:
 				first = b
 				chosen = e
 		shelves_done(rows, 150.0)
+	# Like the TV visions, these notes sit outside the discovery count.
+	var memory := _build_favours(list, wanted, FavourIndex.campaign())
+	if not memory.is_empty():
+		first = memory["button"]
+		chosen = memory["entry"]
 	var seen := _build_visions(list, wanted)
 	if not seen.is_empty():
 		first = seen["button"] if first == null or bool(seen["wanted"]) else first
@@ -663,6 +669,33 @@ func _build_codex() -> Control:
 		if pending != "":
 			GameState.flags["codex_lesson"] = ""
 	return first
+
+
+## The same list and detail pane as the other finds. Read the campaign
+## once while building this page. Focus, hover and presses reuse the rows.
+func _build_favours(list: VBoxContainer, wanted: String, finished: Array[Dictionary]) -> Dictionary:
+	var notes := FavourMemories.entries(finished)
+	if notes.is_empty():
+		return {}
+	var heading := UITheme.label(tr("Finished favours").to_upper(), 14, UITheme.CREAM)
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	list.add_child(heading)
+	var pick: Dictionary = {}
+	var planet := ""
+	var flow: HFlowContainer = null
+	for e: Dictionary in notes:
+		if flow == null or e["planet"] != planet:
+			if flow != null:
+				_fit_tiles(flow, 150.0)
+			planet = str(e["planet"])
+			list.add_child(UITheme.label(Homeward.planet_name(Homeward.planet_index(planet)).to_upper(), 14, UITheme.MUTED))
+			flow = flow_in(list)
+		var b := _entry_button(e, "book")
+		flow.add_child(b)
+		if e["key"] == wanted:
+			pick = {"button": b, "entry": e}
+	_fit_tiles(flow, 150.0)
+	return pick
 
 
 # --- Visions: what the old TVs showed (story/vision_tvs.gd) ------------------------------------
@@ -719,6 +752,8 @@ func _build_visions(list: VBoxContainer, wanted: String) -> Dictionary:
 static func _is_got(e: Dictionary) -> bool:
 	if e.is_empty():
 		return false
+	if e["cat"] == "favours":
+		return true  # The index only returns completed work.
 	return VisionTvs.is_found(str(e["id"])) if e["cat"] == "visions" else Codex.is_unlocked(str(e["key"]))
 
 
@@ -782,7 +817,7 @@ func _show_entry(e: Dictionary) -> void:
 	_d_mark.visible = log_id == Homeward.ORBIT_LOG or log_id == Homeward.GREEN_LOG
 	for c: Node in _d_art.get_children():
 		c.queue_free()
-	var art := art_view(str(e["key"]), got) if not _d_mark.visible else null
+	var art := art_view(str(e["key"]), got) if not _d_mark.visible and e["cat"] != "favours" else null
 	if art:
 		_d_art.add_child(art)
 	_d_art.visible = art != null
@@ -799,6 +834,8 @@ func _show_entry(e: Dictionary) -> void:
 			cat_name = tr(str(cat["name"])).to_upper()
 	if vision:
 		cat_name = tr("Visions on old TVs").to_upper()
+	elif e["cat"] == "favours":
+		cat_name = Homeward.planet_name(Homeward.planet_index(str(e["planet"]))).to_upper()
 	_d_watch.visible = vision and got
 	_d_watch.set_meta("vision", str(e["id"]) if vision else "")
 	_d_cat.text = cat_name
