@@ -6,7 +6,7 @@ const sides=[-1,1],axle=[0,0,-90],across=[0,-90],pitch=2*Math.PI*180/8;
 function bed(m){
   m.pad([0,406,0],[1035,85,1364],51,17,"slate");
   m.pad([0,550,0],[1100,250,1440],76,32,"paint");
-  m.box([0,594,-731],[875,48,194],"pale",m.near?30:0,[38]);
+  m.box([95,594,-731],[673,48,194],"pale",m.near?30:0,[38]);
   // Folded receiving bin, broad and genuinely open from above.
   for(const s of sides){
     m.box([460*s,819,390],[50,318,620],"paint");
@@ -48,7 +48,7 @@ function bed(m){
   for(const y of [490,535,580,625])m.box([0,y,736],[689,9,25],"brushed",0,[14]);
   m.tube([[432,560,-537],[462,659,-541],[467,709,-479],[467,706,-192],[423,633,-177]],12,5,"zinc");
   m.box([0,628,-703],[241,54,101],"paint",16,[38]);
-  for(const x of [-323,-145,145,323])m.drum([x,614,-728],14,31,6,"slate",[38],"zinc");
+  for(const x of [-163,12,184,353])m.drum([x,614,-728],14,31,6,"slate",[38],"zinc");
 }
 function lamps(m){
   if(m.mid)for(const s of sides)m.box([s*360,497,-757],[82,41,12],"glow");
@@ -80,7 +80,7 @@ function bumper(m){
   }
 }
 function tracks(m){
-  m.box([0,242,0],[658,164,940],"slate");
+  m.box([0,272,0],[658,224,940],"slate");
   for(const s of sides){
     const x=s*430;
     if(m.far){
@@ -101,9 +101,12 @@ function tracks(m){
 function shoes(m){
   if(m.far)return;
   if(m.low){
-    m.box([0,-12,0],[241,20,8*pitch],"grip");
-    // Dark crossbars give the moving belt a reference even at middle distance.
-    for(const z of [-2.5,1.5])m.box([0,-8,pitch*z],[243,16,98],"slate");
+    m.box([0,-12,0],[241,20,8*pitch],"tyre");
+    // Keep a full repeat at every pitch as the straight run wraps.
+    for(let i=0;i<8;i++){
+      const z=pitch*(i-3.5);
+      m.face([[-121,-2,z-52],[-121,0,z+52],[121,0,z+52],[121,-2,z-52]],"grip");
+    }
   }else for(let i=0;i<8;i++){
     const z=pitch*(i-3.5);
     m.box([0,-10,z],[248,20,113],"grip");
@@ -114,7 +117,7 @@ function drive(m){
   if(m.low){
     m.turn([0,0,0],[[-120,166],[110,166],[131,136]],8,["tyre","brushed"],axle,"hub");
   }else{
-    m.drum([0,0,0],166,241,10,"tyre",axle);
+    m.drum([0,0,0],170,241,10,"tyre",axle);
     m.drum([123,0,0],136,23,11,"brushed",axle,"hub");
     m.box([137,0,0],[14,186,40],"iron");
     m.drum([142,0,0],46,23,7,"slate",axle,"brass");
@@ -141,7 +144,7 @@ function skid(m){
 }
 function turret(m){
   m.drum([0,-11,0],205,74,m.choose(6,8,13),"slate",[],"brushed");
-  m.pad([0,118,40],[212,208,261],34,16,"paint");
+  m.pad([0,118,44],[212,208,253],34,16,"paint");
   if(m.far)return;
   m.box([0,-26,-95],[95,156,72],"iron");
   m.drum([0,200,40],47,258,m.near?9:6,"brushed",axle,"hub");
@@ -151,7 +154,7 @@ function turret(m){
   m.box([0,100,171],[158,87,16],"vent");
 }
 function shield(m){
-  if(m.mid)m.box([0,50,-196],[242,126,38],"pale",m.near?12:0,[-15]);
+  if(m.mid)m.box([40,50,-196],[160,126,38],"pale",m.near?12:0,[-15]);
 }
 function boom(m){
   m.plate([0,0,0],[[-644,-36],[-607,64],[-321,142],[-30,91],[61,31],[40,-66],[-514,-74]],122,"paint",across);
