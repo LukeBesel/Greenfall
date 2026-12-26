@@ -43,7 +43,7 @@ func test_every_job_has_a_mark_and_a_hatch_of_its_own() -> void:
 
 
 func test_the_marks_can_be_drawn_and_stay_in_their_box() -> void:
-	for kind: String in BotBadge.ROLE_COL.keys() + ["fuel", "power"]:
+	for kind: String in BotBadge.ROLE_COL.keys() + ["any", "fuel", "power"]:
 		for poly: PackedVector2Array in RoleMark.polygons(kind):
 			assert_gt(Geometry2D.triangulate_polygon(poly).size(), 0, kind)
 			for p: Vector2 in poly:
@@ -188,3 +188,75 @@ func test_the_ground_carries_the_pattern_only_while_it_is_on() -> void:
 	assert_eq(ground.shader.get_shader_uniform_list().size(), plain.get_shader_uniform_list().size(), "and it compiles")
 	_set_look(false)
 	assert_same(ground.shader, plain)
+
+
+## Sample just the ink, ignoring the job's tint and the shared dark plate.
+func _mask(job: String, n: int) -> PackedByteArray:
+	var pixels := PackedByteArray()
+	pixels.resize(n * n)
+	pixels.fill(0)
+	for y: int in n:
+		for x: int in n:
+			var at := Vector2(x + 0.5, y + 0.5) * (2.0 / n) - Vector2.ONE
+			for poly: PackedVector2Array in RoleMark.polygons(job):
+				if Geometry2D.is_point_in_polygon(at, poly):
+					pixels[y * n + x] = 1
+					break
+	return pixels
+
+
+func test_the_multibot_keeps_a_distinct_mark_when_lent_to_another_job() -> void:
+	var badge := BotBadge.new()
+	add_child_autofree(badge)
+	_set_look(true)
+	badge.setup("clean", 1.2, 0, "multibot")
+	assert_eq(badge.type_job, "any")
+	badge.set_role("water")
+	assert_same(badge._mark.texture, RoleMark.texture("any"))
+	for n: int in [5, 6, 8, 12]:
+		var cross := _mask("any", n)
+		for job: String in BotBadge.ROLE_COL:
+			assert_ne(cross, _mask(job, n), "%s at %d pixels" % [job, n])
+
+
+func test_the_help_sign_reaches_the_full_range_of_the_role_mark() -> void:
+	var badge := BotBadge.new()
+	add_child_autofree(badge)
+	badge.setup("clean")
+	badge.set_state(CrewTalk.HELP)
+	for mode: int in [0, 1, 2, 3]:
+		_set_look(mode == 0, mode)
+		assert_true(badge._mark.visible and badge._glyph.visible)
+		assert_eq(badge._glyph.text, "!")
+		assert_eq(badge._glyph.visibility_range_end, badge._mark.visibility_range_end)
+	badge.set_state(CrewTalk.WORK)
+	assert_false(badge._glyph.visible)
+	_set_look(false)
+	assert_true(badge._lamp.visible)
+	assert_false(badge._mark.visible)
+
+
+func test_a_drag_with_no_hex_has_a_slash_across_the_end_circle() -> void:
+	var at := Vector2(276, 344)
+	assert_true(CommandOverlay.drop_slash(-1, at).is_empty())
+	for mode: int in [0, 1, 2, 3]:
+		_set_look(mode == 0, mode)
+		assert_true(CommandOverlay.drop_slash(0, at).is_empty(), "cell zero is a target")
+		var slash := CommandOverlay.drop_slash(-1, at)
+		assert_eq(slash.size(), 2)
+		assert_eq((slash[0] + slash[1]) * 0.5, at)
+		assert_between(slash[0].distance_to(at), 10.0, 11.0)
+	_set_look(false)
+	assert_true(CommandOverlay.drop_slash(-1, at).is_empty())
+
+
+func test_only_the_goal_gets_a_second_rim_on_the_command_map_and_key() -> void:
+	assert_eq(CommandOverlay.goal_inset(CommandOverlay.Survey.GOAL), 0.0)
+	for mode: int in [0, 1, 2, 3]:
+		_set_look(mode == 0, mode)
+		assert_eq(CommandOverlay.goal_inset(CommandOverlay.Survey.GOAL), 0.5)
+		assert_eq(CommandOverlay.goal_inset(CommandOverlay.Survey.DIRTY), 0.0)
+		assert_eq(CommandOverlay.goal_inset(CommandOverlay.Survey.CLEAN), 0.0)
+		assert_eq(CommandOverlay.goal_inset(CommandOverlay.Survey.HIDDEN), 0.0)
+	_set_look(false)
+	assert_eq(CommandOverlay.goal_inset(CommandOverlay.Survey.GOAL), 0.0)

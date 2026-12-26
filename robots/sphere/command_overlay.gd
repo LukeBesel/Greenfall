@@ -675,6 +675,10 @@ func _draw() -> void:
 		draw_line(cmd._map_origin, end, Color(col, 0.2), 6.0, true)
 		draw_dashed_line(cmd._map_origin, end, col, 2.0, 8.0, true, true)
 		draw_arc(end, 11, 0, TAU, 32, col, 2.0, true)
+		var slash := drop_slash(cmd.hover_cell, end)
+		if not slash.is_empty():
+			draw_line(slash[0], slash[1], RoleMark.INK, 4.0, true)
+			draw_line(slash[0], slash[1], col, 2.0, true)
 	# The card (left, under the cube counter) and the paint hints (top centre, clear of the HUD).
 	var hud := crew.world.get("hud") as HUD if is_instance_valid(crew.world) else null
 	var wallet := hud.top_left_rect() if hud else Rect2()
@@ -779,6 +783,9 @@ func _draw() -> void:
 			if l.mark == Survey.DIRTY or l.mark == Survey.GOAL:
 				draw_circle(pt, 6.0, Color(l.col, 0.55), true, -1, true)
 			draw_arc(pt, 7, 0, TAU, 7, Color(l.col, 0.45 if l.mark == Survey.CLEAN else 1.0), 1.8, true)
+			var inset := goal_inset(l.mark)
+			if inset > 0.0:
+				draw_arc(pt, 7.0 * inset, 0, TAU, 7, RoleMark.INK, 1.8, true)
 			x += 22
 		if l.has("dot"):
 			if l.has("job") and l.job != "haul":
@@ -1012,8 +1019,47 @@ static func _look_rect(point: Vector2, width: float, viewport: Vector2, card: Re
 	return box
 
 
+## A barred circle when there is no cell in signal under the drag.
+## A plain circle still says nothing about whether a worker is free.
+static func drop_slash(cell: int, at: Vector2) -> PackedVector2Array:
+	if cell >= 0 or not Settings.show_shapes():
+		return PackedVector2Array()
+	var arm := Vector2(7.5, -7.5)
+	return PackedVector2Array([at - arm, at + arm])
+
+
 ## Survey state belongs to the ground, independent of missions and crew orders.
 enum Survey { HIDDEN, DIRTY, CLEAN, GOAL }
+
+
+## A second rim on the map and on the matching key. The clean mark
+## stays hollow and ordinary dirty land keeps its single rim.
+static func goal_inset(state: Survey) -> float:
+	return 0.5 if state == Survey.GOAL and Settings.show_shapes() else 0.0
+
+
+## _hex gives an open convex hull, sometimes five corners or fewer.
+## Collect edges in one batch, even with a whole district in view.
+static func _add_rim(lines: PackedVector2Array, poly: PackedVector2Array, inset: float) -> void:
+	if poly.size() < 3 or inset <= 0.0:
+		return
+	var mid := Vector2.ZERO
+	for p: Vector2 in poly:
+		mid += p
+	mid /= poly.size()
+	# At the widest zoom a whole hex can be three pixels across. Its
+	# inner rim reads as a single spot. Keep just its short diameter.
+	var other := poly[poly.size() >> 1]
+	if poly[0].distance_squared_to(other) < 12.0 * 12.0:
+		lines.append(mid.lerp(poly[0], 0.3))
+		lines.append(mid.lerp(other, 0.3))
+		return
+	var prev := mid.lerp(poly[-1], inset)
+	for p: Vector2 in poly:
+		var tip := mid.lerp(p, inset)
+		lines.append(prev)
+		lines.append(tip)
+		prev = tip
 
 
 static func survey_state(cells: SphereCells, c: int, goal: bool) -> Survey:
@@ -1043,6 +1089,8 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: St
 		focus = cam.global_position.normalized()
 	var reach := cmd.cam.command_height * 2.5 + 42.0
 	var nearby := cmd.coverage.frame(focus, reach) if cmd.coverage else cmd.grid.cells_within(focus, reach)
+	var inset := goal_inset(Survey.GOAL)
+	var rims := PackedVector2Array()
 	for c: int in nearby:
 		var pt := surf.ground(cmd.grid.centers[c])
 		if cam.is_position_behind(pt):
@@ -1058,11 +1106,16 @@ func _draw_survey(cam: Camera3D, surf: SphereSurface, crew: SphereCrew, bank: St
 			continue
 		var fill := Color(1.0, 0.73, 0.18, 0.21) if state == Survey.GOAL else Color(0.03, 0.85, 1.0, 0.23)
 		draw_colored_polygon(poly, fill)
+		if inset > 0.0 and state == Survey.GOAL:
+			_add_rim(rims, poly, inset)
 		poly.append(poly[0])
 		if state == Survey.GOAL:
 			draw_polyline(poly, Color(1.0, 0.78, 0.36, 0.85), 1.8, true)
 		else:
 			draw_polyline(poly, Color(0.32, 0.94, 1.0, 0.32), 1.1, true)
+	if not rims.is_empty():
+		draw_multiline(rims, RoleMark.INK, 2.8, true)
+		draw_multiline(rims, Color(1.0, 0.78, 0.36, 0.9), 1.2, true)
 
 
 ## Cyan rim stays behind pins and arrows. Home and story guidance work anywhere.

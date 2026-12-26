@@ -7667,7 +7667,7 @@ msgstr ""
 msgid "Release here to work the selection, or drag to a hex."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:822
+#: robots/sphere/command_overlay.gd:403 robots/sphere/command_overlay.gd:829
 msgid "Drag to a hex with work."
 msgstr ""
 
@@ -7717,40 +7717,40 @@ msgstr ""
 msgid "%s · Goal %d%% clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:712 robots/sphere/command_overlay.gd:743
+#: robots/sphere/command_overlay.gd:716 robots/sphere/command_overlay.gd:747
 msgid "Goal area"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:714 ui/globe_view.gd:907 ui/goals_page.gd:256
+#: robots/sphere/command_overlay.gd:718 ui/globe_view.gd:907 ui/goals_page.gd:256
 msgid "Base areas"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:740 ui/globe_view.gd:301
+#: robots/sphere/command_overlay.gd:744 ui/globe_view.gd:301
 msgid "Dirty"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:741 ui/globe_view.gd:291 ui/hud.gd:827
+#: robots/sphere/command_overlay.gd:745 ui/globe_view.gd:291 ui/hud.gd:827
 #: ui/settings_panel.gd:1375 data/hex_levels.json:auto_levels[1].name data/hex_levels.json:levels[1].name
 msgid "Clean"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:826
+#: robots/sphere/command_overlay.gd:833
 msgid "Click to change its job."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:828
+#: robots/sphere/command_overlay.gd:835
 msgid "%s to change its job."
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:873
+#: robots/sphere/command_overlay.gd:880
 msgid "Help"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:1097
+#: robots/sphere/command_overlay.gd:1150
 msgid "%s  ·  Set waypoint"
 msgstr ""
 
-#: robots/sphere/command_overlay.gd:1099
+#: robots/sphere/command_overlay.gd:1152
 msgid "%s  ·  Move waypoint or mark it again to clear"
 msgstr ""
 

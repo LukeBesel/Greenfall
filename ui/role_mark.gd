@@ -24,6 +24,9 @@ static func polygons(role: String) -> Array[PackedVector2Array]:
 		return _polys[role]
 	var out: Array[PackedVector2Array] = []
 	match role:
+		"any":  # the Multibot's cross (BotSign heart 6), even when assigned to clean
+			out.append(_box(-1.0, -0.42, 1.0, 0.42))
+			out.append(_box(-0.42, -1.0, 0.42, 1.0))
 		"haul":  # a bale
 			out.append(_box(-0.78, -0.78, 0.78, 0.78))
 		"water":  # a drop
