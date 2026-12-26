@@ -216,6 +216,7 @@ static func ground_patch(kit: AnvilEnv, root: Node3D, radius: float, seed_v: int
 	mi.name = "Ground"
 	mi.mesh = st.commit()
 	mi.material_override = kit.terrain_mat
+	mi.set_meta("heights", surface)  # what is set down here later asks this, not the graphics card
 	root.add_child(mi)
 
 

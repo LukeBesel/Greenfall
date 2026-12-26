@@ -1,0 +1,1507 @@
+{
+ "_doc": "Life at Anvil's restored bases (planet/planets/anvil/fun/life.gd). bases: by site number, the scenes that move in and the clean share (0..1) of the base's own land each waits for; the first is the one that answers E, and no other base has it. near/far: metres from the pad; by: landmark keeps it within by_m metres of the base's landmark. paint, items, cargo, goods, left, sill: what makes a shared scene that base's own (life_scenes.gd). scenes: what is said. prompt: verb first, shown with the key. meet: once, at the first scene of its kind. back: once on a return, about what has moved on there. answers: every third time E is used, in turn. chess: the game played move by move at Lantern Court, one a visit.",
+ "chess": [
+  "e2e4",
+  "e7e5",
+  "g1f3",
+  "b8c6",
+  "f1b5",
+  "a7a6",
+  "b5a4",
+  "g8f6",
+  "e1g1",
+  "f8e7",
+  "f1e1",
+  "b7b5",
+  "a4b3",
+  "d7d6",
+  "c2c3",
+  "e8g8",
+  "h2h3",
+  "c6a5",
+  "b3c2",
+  "c7c5",
+  "d2d4",
+  "d8c7",
+  "b1d2",
+  "c5d4",
+  "c3d4",
+  "a5c6",
+  "d2b3",
+  "a6a5",
+  "c1e3",
+  "a5a4",
+  "b3d2",
+  "c8e6"
+ ],
+ "bases": {
+  "0": [
+   {
+    "kind": "gong",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "washing",
+    "share": 0.4,
+    "items": [
+     "overalls",
+     "apron",
+     "towel",
+     "overalls",
+     "sock",
+     "sock"
+    ]
+   },
+   {
+    "kind": "hut",
+    "share": 0.7,
+    "sill": "kettle",
+    "paint": "paint:#8a5a44"
+   },
+   {
+    "kind": "fence",
+    "share": 0.95,
+    "paint": "paint:#c4461c"
+   }
+  ],
+  "1": [
+   {
+    "kind": "belt",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "polish",
+    "share": 0.4
+   },
+   {
+    "kind": "bench",
+    "share": 0.7,
+    "paint": "paint:#2f62a0",
+    "left": "tin"
+   },
+   {
+    "kind": "cart",
+    "share": 0.95,
+    "cargo": "coils",
+    "paint": "paint:#2f62a0"
+   }
+  ],
+  "2": [
+   {
+    "kind": "mugs",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "by": "landmark",
+    "by_m": 40
+   },
+   {
+    "kind": "bunting",
+    "share": 0.4,
+    "paints": [
+     "paint:#c4461c",
+     "paint:#efe6cf",
+     "paint:#e0a52e"
+    ]
+   },
+   {
+    "kind": "washing",
+    "share": 0.7,
+    "items": [
+     "shirt",
+     "blanket",
+     "apron",
+     "sock",
+     "sock",
+     "shirt",
+     "towel"
+    ]
+   },
+   {
+    "kind": "stall",
+    "share": 0.95,
+    "paint": "paint:#b5452f",
+    "goods": [
+     0,
+     1,
+     2,
+     4
+    ]
+   }
+  ],
+  "3": [
+   {
+    "kind": "signal",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "cargo": "ore",
+    "paint": "paint:#b02a22"
+   },
+   {
+    "kind": "polish",
+    "share": 0.4
+   },
+   {
+    "kind": "hut",
+    "share": 0.7,
+    "sill": "radio",
+    "paint": "paint:#6e3b30",
+    "curtain": "paint:#d9a441"
+   },
+   {
+    "kind": "sleeper",
+    "share": 0.95,
+    "mug": 4
+   }
+  ],
+  "4": [
+   {
+    "kind": "cairn",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "bench",
+    "share": 0.4,
+    "paint": "paint:#e0a21e",
+    "left": "flowers"
+   },
+   {
+    "kind": "cart",
+    "share": 0.7,
+    "cargo": "ore",
+    "paint": "paint:#e0a21e"
+   },
+   {
+    "kind": "sleeper",
+    "share": 0.95,
+    "mug": 2
+   }
+  ],
+  "5": [
+   {
+    "kind": "boats",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "by": "landmark",
+    "by_m": 50
+   },
+   {
+    "kind": "washing",
+    "share": 0.4,
+    "items": [
+     "towel",
+     "towel",
+     "blanket",
+     "towel",
+     "shirt"
+    ]
+   },
+   {
+    "kind": "fence",
+    "share": 0.7,
+    "paint": "paint:#2f8f86"
+   },
+   {
+    "kind": "bench",
+    "share": 0.95,
+    "paint": "paint:#2f8f86",
+    "left": "book"
+   }
+  ],
+  "6": [
+   {
+    "kind": "barge",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "by": "landmark",
+    "by_m": 50
+   },
+   {
+    "kind": "bunting",
+    "share": 0.4,
+    "paints": [
+     "paint:#3f6f8f",
+     "paint:#efe6cf",
+     "paint:#b5452f"
+    ]
+   },
+   {
+    "kind": "hut",
+    "share": 0.7,
+    "sill": "radio",
+    "paint": "paint:#4f6f73",
+    "curtain": "paint:#e9e2cf"
+   },
+   {
+    "kind": "stall",
+    "share": 0.95,
+    "paint": "paint:#3f6f8f",
+    "goods": [
+     2,
+     5,
+     1,
+     0
+    ]
+   }
+  ],
+  "7": [
+   {
+    "kind": "brazier",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "sleeper",
+    "share": 0.4,
+    "mug": 0
+   },
+   {
+    "kind": "hut",
+    "share": 0.7,
+    "sill": "kettle",
+    "paint": "paint:#5b4c44",
+    "kettle": "paint:#b5452f",
+    "curtain": "paint:#d9a441"
+   },
+   {
+    "kind": "cart",
+    "share": 0.95,
+    "cargo": "ore",
+    "paint": "paint:#8a4a30"
+   }
+  ],
+  "8": [
+   {
+    "kind": "chimes",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "bunting",
+    "share": 0.4,
+    "paints": [
+     "paint:#a8553d",
+     "paint:#6f8265",
+     "paint:#c9bfa6"
+    ]
+   },
+   {
+    "kind": "bench",
+    "share": 0.7,
+    "paint": "paint:#6f8265",
+    "left": "mug"
+   },
+   {
+    "kind": "washing",
+    "share": 0.95,
+    "items": [
+     "overalls",
+     "overalls",
+     "apron",
+     "shirt",
+     "sock"
+    ]
+   }
+  ],
+  "9": [
+   {
+    "kind": "easel",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "hut",
+    "share": 0.4,
+    "sill": "radio",
+    "paint": "paint:#7a6a58",
+    "curtain": "paint:#3f6f8f"
+   },
+   {
+    "kind": "bench",
+    "share": 0.7,
+    "paint": "paint:#5b4c44",
+    "left": "book"
+   },
+   {
+    "kind": "cart",
+    "share": 0.95,
+    "cargo": "coal",
+    "paint": "paint:#4a4744"
+   }
+  ],
+  "10": [
+   {
+    "kind": "marbles",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "cart",
+    "share": 0.4,
+    "cargo": "ore",
+    "paint": "paint:#d0661e"
+   },
+   {
+    "kind": "polish",
+    "share": 0.7
+   },
+   {
+    "kind": "stall",
+    "share": 0.95,
+    "paint": "paint:#d0661e",
+    "goods": [
+     4,
+     2,
+     0,
+     3
+    ]
+   }
+  ],
+  "11": [
+   {
+    "kind": "drips",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "washing",
+    "share": 0.4,
+    "items": [
+     "sock",
+     "sock",
+     "shirt",
+     "sock",
+     "towel",
+     "sock"
+    ]
+   },
+   {
+    "kind": "bench",
+    "share": 0.7,
+    "paint": "paint:#4a7f93",
+    "left": "mug"
+   },
+   {
+    "kind": "fence",
+    "share": 0.95,
+    "paint": "paint:#4a7f93"
+   }
+  ],
+  "12": [
+   {
+    "kind": "potter",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "by": "landmark",
+    "by_m": 45
+   },
+   {
+    "kind": "bunting",
+    "share": 0.4,
+    "paints": [
+     "paint:#b9643c",
+     "paint:#d8c9a8",
+     "paint:#4f7f86"
+    ]
+   },
+   {
+    "kind": "cart",
+    "share": 0.7,
+    "cargo": "pots",
+    "paint": "paint:#b5532e"
+   },
+   {
+    "kind": "stall",
+    "share": 0.95,
+    "paint": "paint:#b5532e",
+    "goods": [
+     3,
+     0,
+     5,
+     1
+    ]
+   }
+  ],
+  "13": [
+   {
+    "kind": "fishing",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "by": "landmark",
+    "by_m": 50
+   },
+   {
+    "kind": "hut",
+    "share": 0.4,
+    "sill": "kettle",
+    "paint": "paint:#5d6b2e",
+    "curtain": "paint:#e9e2cf"
+   },
+   {
+    "kind": "washing",
+    "share": 0.7,
+    "items": [
+     "sock",
+     "overalls",
+     "towel",
+     "sock",
+     "blanket"
+    ]
+   },
+   {
+    "kind": "sleeper",
+    "share": 0.95,
+    "mug": 3
+   }
+  ],
+  "14": [
+   {
+    "kind": "phone",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "fence",
+    "share": 0.4,
+    "paint": "paint:#a8321c"
+   },
+   {
+    "kind": "polish",
+    "share": 0.7
+   },
+   {
+    "kind": "bench",
+    "share": 0.95,
+    "paint": "paint:#a8321c",
+    "left": "tin"
+   }
+  ],
+  "15": [
+   {
+    "kind": "kites",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "bunting",
+    "share": 0.4,
+    "paints": [
+     "paint:#c9ced2",
+     "paint:#8fa3ad",
+     "paint:#b5452f"
+    ]
+   },
+   {
+    "kind": "cart",
+    "share": 0.7,
+    "cargo": "coils",
+    "paint": "paint:#8fa3ad"
+   },
+   {
+    "kind": "washing",
+    "share": 0.95,
+    "items": [
+     "shirt",
+     "apron",
+     "shirt",
+     "towel",
+     "overalls"
+    ]
+   }
+  ],
+  "16": [
+   {
+    "kind": "mirror",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "cart",
+    "share": 0.4,
+    "cargo": "glass",
+    "paint": "paint:#6a4a7a"
+   },
+   {
+    "kind": "sleeper",
+    "share": 0.7,
+    "mug": 1
+   },
+   {
+    "kind": "hut",
+    "share": 0.95,
+    "sill": "kettle",
+    "paint": "paint:#5a4a62",
+    "kettle": "paint:#d9a441",
+    "curtain": "paint:#6a4a7a"
+   }
+  ],
+  "17": [
+   {
+    "kind": "train",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "hut",
+    "share": 0.4,
+    "sill": "radio",
+    "paint": "paint:#2f5d4e",
+    "curtain": "paint:#b5452f"
+   },
+   {
+    "kind": "polish",
+    "share": 0.7
+   },
+   {
+    "kind": "sleeper",
+    "share": 0.95,
+    "mug": 4
+   }
+  ],
+  "18": [
+   {
+    "kind": "press",
+    "share": 0.15,
+    "near": 18,
+    "far": 60,
+    "by": "landmark",
+    "by_m": 50
+   },
+   {
+    "kind": "stall",
+    "share": 0.4,
+    "paint": "paint:#6f8f3a",
+    "goods": [
+     3,
+     4,
+     5,
+     0
+    ]
+   },
+   {
+    "kind": "bench",
+    "share": 0.7,
+    "paint": "paint:#d9a441",
+    "left": "flowers"
+   },
+   {
+    "kind": "cart",
+    "share": 0.95,
+    "cargo": "apples",
+    "paint": "paint:#5f7d4a"
+   }
+  ],
+  "19": [
+   {
+    "kind": "chess",
+    "share": 0.15,
+    "near": 18,
+    "far": 60
+   },
+   {
+    "kind": "bunting",
+    "share": 0.4,
+    "paints": [
+     "paint:#b3372c",
+     "paint:#d9a441",
+     "paint:#7a2e3a"
+    ]
+   },
+   {
+    "kind": "hut",
+    "share": 0.7,
+    "sill": "kettle",
+    "paint": "paint:#7a2e3a",
+    "kettle": "paint:#efe6cf",
+    "curtain": "paint:#d9a441"
+   },
+   {
+    "kind": "stall",
+    "share": 0.95,
+    "paint": "paint:#7a2e3a",
+    "goods": [
+     5,
+     3,
+     1,
+     4
+    ]
+   }
+  ]
+ },
+ "scenes": {
+  "gong": {
+   "prompt": "ring the lunch gong",
+   "meet": [
+    {
+     "juno": "A pot on the table and a gong. Somebody means to eat."
+    },
+    {
+     "lumi": "They run on oil. It's still lunch."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "One more bowl on the table than last time."
+     }
+    ],
+    [
+     {
+      "lumi": "They keep setting places. Good."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Lunch is served."
+     }
+    ],
+    [
+     {
+      "juno": "They come every time you ring. They never check the clock."
+     }
+    ],
+    [
+     {
+      "lumi": "The best sound at Cinder Gate."
+     }
+    ]
+   ]
+  },
+  "belt": {
+   "prompt": "pull the lever",
+   "meet": [
+    {
+     "juno": "One bale, going round and round."
+    },
+    {
+     "lumi": "It must be nearly there by now."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "That bale has a new label on it. It's been a long way round."
+     }
+    ],
+    [
+     {
+      "lumi": "Still travelling."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Back the way it came."
+     }
+    ],
+    [
+     {
+      "juno": "Now it can see everything from the other side."
+     }
+    ],
+    [
+     {
+      "lumi": "No bale has gone further on this planet."
+     }
+    ]
+   ]
+  },
+  "mugs": {
+   "prompt": "take a mug of warm oil",
+   "meet": [
+    {
+     "juno": "The canteen wall. Two on a break, and one mug too many."
+    },
+    {
+     "lumi": "I think that one is for me."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "Another empty mug on the wall. Nobody does the washing up."
+     }
+    ],
+    [
+     {
+      "lumi": "They kept a mug warm."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Warm. It tastes of bolts."
+     }
+    ],
+    [
+     {
+      "juno": "How is it?"
+     },
+     {
+      "lumi": "Like a hug for the bearings."
+     }
+    ],
+    [
+     {
+      "lumi": "Ten minutes. The scrap can wait."
+     }
+    ]
+   ]
+  },
+  "signal": {
+   "prompt": "pull the signal lever",
+   "meet": [
+    {
+     "juno": "A whole signal for one little tub."
+    },
+    {
+     "lumi": "Rules are rules."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "The heap by the track has grown. That tub has been busy."
+     }
+    ],
+    [
+     {
+      "lumi": "One tub, no delays."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "It stops when it's told. It's a good tub."
+     }
+    ],
+    [
+     {
+      "juno": "Somewhere a timetable just got a line longer."
+     }
+    ]
+   ]
+  },
+  "cairn": {
+   "prompt": "lay a stone on top",
+   "meet": [
+    {
+     "juno": "They're stacking slag stones. No reason given."
+    },
+    {
+     "lumi": "It doesn't need one."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "The stack is higher than when we left."
+     }
+    ],
+    [
+     {
+      "lumi": "Still standing."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Slowly. Slowly. There."
+     }
+    ],
+    [
+     {
+      "juno": "Nobody breathe."
+     },
+     {
+      "lumi": "I don't."
+     }
+    ],
+    [
+     {
+      "lumi": "It leans a bit. So do I."
+     }
+    ]
+   ]
+  },
+  "boats": {
+   "prompt": "push the boats along",
+   "meet": [
+    {
+     "juno": "Tin boats. Somebody launched a fleet at Stillwater."
+    },
+    {
+     "lumi": "The water is good for something again."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "There's a new boat in the basin."
+     }
+    ],
+    [
+     {
+      "lumi": "The fleet is growing."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Fair wind."
+     }
+    ],
+    [
+     {
+      "juno": "The one with the patched sail is my favourite."
+     }
+    ]
+   ]
+  },
+  "barge": {
+   "prompt": "ring for the barge",
+   "meet": [
+    {
+     "juno": "A barge, a tunnel and a bell. That's the whole harbour."
+    },
+    {
+     "lumi": "It's on time, too."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "Different load on the barge today."
+     }
+    ],
+    [
+     {
+      "lumi": "It carries something new every time we come."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Off it goes."
+     }
+    ],
+    [
+     {
+      "juno": "Where does it go in there?"
+     },
+     {
+      "lumi": "Out the other side. I hope."
+     }
+    ]
+   ]
+  },
+  "brazier": {
+   "prompt": "put a lump on the fire",
+   "meet": [
+    {
+     "juno": "Two of ours, warming their wheels."
+    },
+    {
+     "lumi": "Next to the hottest furnace on Anvil."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "Somebody has cast another little thing for the plank."
+     }
+    ],
+    [
+     {
+      "lumi": "The row on the plank is longer."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "That will last the evening."
+     }
+    ],
+    [
+     {
+      "juno": "They like this fire better than the big one."
+     },
+     {
+      "lumi": "You can sit round this one."
+     }
+    ]
+   ]
+  },
+  "chimes": {
+   "prompt": "strike the next pipe",
+   "meet": [
+    {
+     "juno": "Listen. That's scrap, that is."
+    },
+    {
+     "lumi": "It always could. Nobody hung it up."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "They've hung up another pipe. That's a new note."
+     }
+    ],
+    [
+     {
+      "lumi": "The tune is getting longer."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "One note at a time."
+     }
+    ],
+    [
+     {
+      "juno": "The bent one is flat."
+     },
+     {
+      "lumi": "I like the bent one."
+     }
+    ]
+   ]
+  },
+  "easel": {
+   "prompt": "look at the picture",
+   "meet": [
+    {
+     "juno": "One of the crew has taken up painting."
+    },
+    {
+     "lumi": "The stack is standing very still for it."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "The picture is further along. So is the stack."
+     }
+    ],
+    [
+     {
+      "lumi": "There's more of it now."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "It's a good likeness. Tall."
+     }
+    ],
+    [
+     {
+      "juno": "Will it get all of it on there?"
+     },
+     {
+      "lumi": "It may need a second picture."
+     }
+    ]
+   ]
+  },
+  "marbles": {
+   "prompt": "send another ball down",
+   "meet": [
+    {
+     "juno": "A whole switchback yard, small enough to put away."
+    },
+    {
+     "lumi": "And no wagon stuck on it."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "The run is one bend longer than before."
+     }
+    ],
+    [
+     {
+      "lumi": "More bends. Good."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Mind the points."
+     }
+    ],
+    [
+     {
+      "juno": "I could watch that all day."
+     },
+     {
+      "lumi": "We have."
+     }
+    ]
+   ]
+  },
+  "drips": {
+   "prompt": "tap the pipe",
+   "meet": [
+    {
+     "juno": "A leak, and somebody put tins under it."
+    },
+    {
+     "lumi": "In the right order."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "There's another tin under the pipe."
+     }
+    ],
+    [
+     {
+      "lumi": "The leak knows more notes now."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Nobody mend that pipe."
+     }
+    ],
+    [
+     {
+      "juno": "And that one is waiting for rain."
+     },
+     {
+      "lumi": "It brought the umbrella first. Sensible."
+     }
+    ]
+   ]
+  },
+  "potter": {
+   "prompt": "give the wheel a kick",
+   "meet": [
+    {
+     "juno": "The potters' wheel is turning again."
+    },
+    {
+     "lumi": "With wheels at the wheel."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "One more pot on the shelf than last time."
+     }
+    ],
+    [
+     {
+      "lumi": "The shelf is filling up."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "It was a jug. Now it's a bowl."
+     }
+    ],
+    [
+     {
+      "juno": "Wonky."
+     },
+     {
+      "lumi": "Handmade."
+     }
+    ]
+   ]
+  },
+  "fishing": {
+   "prompt": "pull in the line",
+   "meet": [
+    {
+     "juno": "There are no fish in that."
+    },
+    {
+     "lumi": "I don't think that's what it's for."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "Something new on the rack. It caught that while we were away."
+     }
+    ],
+    [
+     {
+      "lumi": "A good week for boots and spoons."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Not a fish."
+     }
+    ],
+    [
+     {
+      "juno": "A keeper?"
+     },
+     {
+      "lumi": "It threw it back."
+     }
+    ],
+    [
+     {
+      "lumi": "Patience. And mud."
+     }
+    ]
+   ]
+  },
+  "phone": {
+   "prompt": "speak into the tin",
+   "meet": [
+    {
+     "juno": "Two tins and a string. One listens, one talks."
+    },
+    {
+     "lumi": "Neither of them speaks."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "Another bow on the string. I think that means news."
+     }
+    ],
+    [
+     {
+      "lumi": "They've been talking."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "It heard me."
+     }
+    ],
+    [
+     {
+      "juno": "What did you say?"
+     },
+     {
+      "lumi": "Hello. It was a good line."
+     }
+    ]
+   ]
+  },
+  "kites": {
+   "prompt": "let out more line",
+   "meet": [
+    {
+     "juno": "Kites, Lumi. At a steelworks."
+    },
+    {
+     "lumi": "They had the ribbon."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "The tails have more bows on than before."
+     }
+    ],
+    [
+     {
+      "lumi": "Longer tails. They fly better."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "Higher."
+     }
+    ],
+    [
+     {
+      "juno": "You could see the head office from up there."
+     }
+    ]
+   ]
+  },
+  "mirror": {
+   "prompt": "wipe the glass",
+   "meet": [
+    {
+     "juno": "It's polishing that slab so it can see itself."
+    },
+    {
+     "lumi": "It looks well."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "More of the glass is clear now. Room for two in there."
+     }
+    ],
+    [
+     {
+      "lumi": "It got further along the slab."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "There I am."
+     }
+    ],
+    [
+     {
+      "juno": "You have dust on your ear."
+     },
+     {
+      "lumi": "I always have dust on my ear."
+     }
+    ]
+   ]
+  },
+  "train": {
+   "prompt": "sound the whistle",
+   "meet": [
+    {
+     "juno": "The end of the line has a smaller line on it."
+    },
+    {
+     "lumi": "This one goes round."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "The little train has another wagon."
+     }
+    ],
+    [
+     {
+      "lumi": "A longer train. Same timetable."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "All aboard. Nobody fits."
+     }
+    ],
+    [
+     {
+      "juno": "Can we stay for one more round?"
+     },
+     {
+      "lumi": "One more round."
+     }
+    ]
+   ]
+  },
+  "press": {
+   "prompt": "turn the press",
+   "meet": [
+    {
+     "juno": "Apple juice. Not one of them can drink it."
+    },
+    {
+     "lumi": "They like making it."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "More jars on the shelf than last time."
+     }
+    ],
+    [
+     {
+      "lumi": "The orchard is keeping up."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "It smells of autumn. I looked that up."
+     }
+    ],
+    [
+     {
+      "juno": "Who's it for?"
+     },
+     {
+      "lumi": "Whoever comes."
+     }
+    ]
+   ]
+  },
+  "chess": {
+   "prompt": "look at the board",
+   "meet": [
+    {
+     "juno": "Chess. They nod to each other and then nothing happens for a week."
+    },
+    {
+     "lumi": "It's a fast game."
+    }
+   ],
+   "back": [
+    [
+     {
+      "juno": "They've moved. One piece, since last time."
+     }
+    ],
+    [
+     {
+      "lumi": "The board has changed. Just a little."
+     }
+    ]
+   ],
+   "answers": [
+    [
+     {
+      "lumi": "A bold move. I think."
+     }
+    ],
+    [
+     {
+      "juno": "Who's winning?"
+     },
+     {
+      "lumi": "They both look pleased."
+     }
+    ]
+   ]
+  },
+  "cart": {
+   "meet": [
+    {
+     "juno": "Where is that tub going?"
+    },
+    {
+     "lumi": "Round."
+    }
+   ]
+  },
+  "washing": {
+   "meet": [
+    {
+     "juno": "Washing on the line. Whose is it?"
+    },
+    {
+     "lumi": "It was in the lockers. Now it's clean."
+    }
+   ]
+  },
+  "stall": {
+   "meet": [
+    {
+     "juno": "Vegetables. Real ones."
+    },
+    {
+     "lumi": "The ground is good for it again."
+    }
+   ]
+  },
+  "bunting": {
+   "meet": [
+    {
+     "lumi": "Flags. Somebody is pleased with the place."
+    }
+   ]
+  },
+  "hut": {
+   "meet": [
+    {
+     "juno": "There's a light on in there."
+    },
+    {
+     "lumi": "And nobody turned it on for us."
+    }
+   ]
+  },
+  "sleeper": {
+   "meet": [
+    {
+     "juno": "Shh. That one is asleep on its wheels."
+    },
+    {
+     "lumi": "It earned it."
+    }
+   ]
+  },
+  "polish": {
+   "meet": [
+    {
+     "juno": "It's been polishing that one rail all day."
+    },
+    {
+     "lumi": "It's a very good rail."
+    }
+   ]
+  },
+  "fence": {
+   "meet": [
+    {
+     "juno": "A few planks a day. No hurry."
+    },
+    {
+     "lumi": "Nice colour."
+    }
+   ]
+  },
+  "bench": {
+   "meet": [
+    {
+     "lumi": "A bench. We could sit a minute."
+    }
+   ]
+  }
+ }
+}
