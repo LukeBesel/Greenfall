@@ -933,11 +933,15 @@ msgstr "E   Wend橋を修理  （%s）"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Wend橋が開通。これでクルーも渡れるよ。"
 
-#: planet/games/free_throw.gd:139
+#: planet/games/cans.gd:148
+msgid "All tins down! %d balls left over"
+msgstr "缶をぜんぶ落とした！ のこりボール：%d"
+
+#: planet/games/free_throw.gd:147
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:141
+#: planet/games/free_throw.gd:149
 msgid "%.1f m, your longest!"
 msgstr "%.1f m、自己最長！"
 
@@ -30867,6 +30871,14 @@ msgstr "バケツ"
 msgid "Get the master score in Trash Toss"
 msgstr "ごみ投げで達人の点数をとる"
 
+#: data/style_parts.json:options.head[propeller].name
+msgid "Propeller cap"
+msgstr "プロペラ帽"
+
+#: data/style_parts.json:options.head[propeller].unlock.text
+msgid "Get the master score in Can Alley"
+msgstr "缶たおしで達人の点数をとる"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "リサイクル"
@@ -33103,6 +33115,22 @@ msgstr "どこでもごみ投げ"
 #: data/yard_games.json:games[toss].told
 msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
 msgstr "解放：{drop}を押したままねらって、収納のごみをどこでも投げられる。ゴミ箱にも入る。"
+
+#: data/yard_games.json:games[cans].name
+msgid "Can Alley"
+msgstr "缶たおし"
+
+#: data/yard_games.json:games[cans].how
+msgid "Knock the tins off the crates"
+msgstr "箱の上の缶を落とそう"
+
+#: data/yard_games.json:games[cans].unlock
+msgid "Strong arm: throws go farther"
+msgstr "強い腕：もっと遠くへ投げられる"
+
+#: data/yard_games.json:games[cans].told
+msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+msgstr "解除：強い腕。投げたものが今までの約1.5倍近く飛ぶ。"
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

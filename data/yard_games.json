@@ -24,6 +24,26 @@
 				{"m": 12.0, "points": 2, "side_m": 3.6, "round_s": 7.0, "from": 0.35},
 				{"m": 17.0, "points": 3, "side_m": 3.6, "round_s": 8.0, "from": 0.7}
 			]
+		},
+		{
+			"id": "cans",
+			"planet": "verdance",
+			"site": 1,
+			"script": "cans",
+			"name": "Can Alley",
+			"how": "Knock the tins off the crates",
+			"at": [-16, -28],
+			"turn": 225,
+			"long_m": 16,
+			"wide_m": 8,
+			"pass": 8,
+			"master": 20,
+			"perk": "strong",
+			"unlock": "Strong arm: throws go farther",
+			"told": "Unlocked: a strong arm. Your throws go almost half as far again.",
+			"hat": "propeller",
+			"throws": 8,
+			"stacks": [{"x": 0.0, "m": 7.5}, {"x": -2.2, "m": 10.5}, {"x": 2.2, "m": 13.0}]
 		}
 	]
 }

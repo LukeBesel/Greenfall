@@ -933,11 +933,15 @@ msgstr "E   Reparar el puente del Wend  (%s)"
 msgid "Wend Bridge open. Your crew can cross now."
 msgstr "Puente del Wend abierto. Tu equipo ya puede cruzar."
 
-#: planet/games/free_throw.gd:139
+#: planet/games/cans.gd:148
+msgid "All tins down! %d balls left over"
+msgstr "¡Todas las latas abajo! Quedan %d pelotas"
+
+#: planet/games/free_throw.gd:147
 msgid "%.1f m"
 msgstr "%.1f m"
 
-#: planet/games/free_throw.gd:141
+#: planet/games/free_throw.gd:149
 msgid "%.1f m, your longest!"
 msgstr "¡%.1f m, tu récord!"
 
@@ -30901,6 +30905,14 @@ msgstr "Cubo"
 msgid "Get the master score in Trash Toss"
 msgstr "Consigue la puntuación de maestro en Tiro de basura"
 
+#: data/style_parts.json:options.head[propeller].name
+msgid "Propeller cap"
+msgstr "Gorra con hélice"
+
+#: data/style_parts.json:options.head[propeller].unlock.text
+msgid "Get the master score in Can Alley"
+msgstr "Consigue la puntuación de maestro en el Callejón de latas"
+
 #: data/style_parts.json:options.chest[recycle].name
 msgid "Recycle"
 msgstr "Reciclaje"
@@ -33137,6 +33149,22 @@ msgstr "Lanzar basura en cualquier sitio"
 #: data/yard_games.json:games[toss].told
 msgid "Unlocked: hold {drop} to aim and throw trash from your chest, wherever you are. The trash bin takes it too."
 msgstr "Desbloqueado: mantén {drop} para apuntar y lanzar basura de tu cofre, estés donde estés. El contenedor también la acepta."
+
+#: data/yard_games.json:games[cans].name
+msgid "Can Alley"
+msgstr "Callejón de latas"
+
+#: data/yard_games.json:games[cans].how
+msgid "Knock the tins off the crates"
+msgstr "Tira las latas de las cajas"
+
+#: data/yard_games.json:games[cans].unlock
+msgid "Strong arm: throws go farther"
+msgstr "Brazo fuerte: lanzas más lejos"
+
+#: data/yard_games.json:games[cans].told
+msgid "Unlocked: a strong arm. Your throws go almost half as far again."
+msgstr "Desbloqueado: un brazo fuerte. Tus lanzamientos llegan casi un 50 % más lejos."
 
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."

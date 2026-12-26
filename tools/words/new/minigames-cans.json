@@ -1,0 +1,58 @@
+{
+ "All tins down! %d balls left over": {
+  "de": "Alle Dosen unten! %d Bälle übrig",
+  "es": "¡Todas las latas abajo! Quedan %d pelotas",
+  "fr": "Toutes les boîtes sont tombées ! %d balles en réserve",
+  "ja": "缶をぜんぶ落とした！ のこりボール：%d",
+  "pt_BR": "Todas as latas no chão! Sobraram %d bolas",
+  "zh_CN": "罐子全倒了！还剩 %d 个球"
+ },
+ "Propeller cap": {
+  "de": "Propellermütze",
+  "es": "Gorra con hélice",
+  "fr": "Casquette à hélice",
+  "ja": "プロペラ帽",
+  "pt_BR": "Boné com hélice",
+  "zh_CN": "螺旋桨帽"
+ },
+ "Get the master score in Can Alley": {
+  "de": "Erreiche die Meisterpunktzahl in der Dosengasse",
+  "es": "Consigue la puntuación de maestro en el Callejón de latas",
+  "fr": "Atteins le score de maître à l’Allée des boîtes",
+  "ja": "缶たおしで達人の点数をとる",
+  "pt_BR": "Consiga a pontuação de mestre no Beco das Latas",
+  "zh_CN": "在“打罐子”中拿到大师分"
+ },
+ "Can Alley": {
+  "de": "Dosengasse",
+  "es": "Callejón de latas",
+  "fr": "Allée des boîtes",
+  "ja": "缶たおし",
+  "pt_BR": "Beco das Latas",
+  "zh_CN": "打罐子"
+ },
+ "Knock the tins off the crates": {
+  "de": "Wirf die Dosen von den Kisten",
+  "es": "Tira las latas de las cajas",
+  "fr": "Fais tomber les boîtes des caisses",
+  "ja": "箱の上の缶を落とそう",
+  "pt_BR": "Derrube as latas dos caixotes",
+  "zh_CN": "把罐子从木箱上打下来"
+ },
+ "Strong arm: throws go farther": {
+  "de": "Starker Arm: Du wirfst weiter",
+  "es": "Brazo fuerte: lanzas más lejos",
+  "fr": "Bras costaud : tu lances plus loin",
+  "ja": "強い腕：もっと遠くへ投げられる",
+  "pt_BR": "Braço forte: arremessos mais longos",
+  "zh_CN": "强壮手臂：扔得更远"
+ },
+ "Unlocked: a strong arm. Your throws go almost half as far again.": {
+  "de": "Freigeschaltet: ein starker Arm. Deine Würfe fliegen fast um die Hälfte weiter.",
+  "es": "Desbloqueado: un brazo fuerte. Tus lanzamientos llegan casi un 50 % más lejos.",
+  "fr": "Débloqué : un bras costaud. Tes lancers vont presque moitié plus loin.",
+  "ja": "解除：強い腕。投げたものが今までの約1.5倍近く飛ぶ。",
+  "pt_BR": "Desbloqueado: um braço forte. Seus arremessos vão quase 50% mais longe.",
+  "zh_CN": "已解锁：强壮手臂。你能扔得比以前远将近一半。"
+ }
+}

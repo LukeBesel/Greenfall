@@ -28,6 +28,7 @@ static func build(kind: String) -> Node3D:
 		"hat_bobble": _bobble(b)
 		"hat_hard": _hard(b)
 		"hat_bucket": _bucket(b)
+		"hat_propeller": _propeller(b)
 	var m: MeshInstance3D = KitMesh.instance(b, "restored", true)
 	m.layers = 1 | PatchModel.HERO_LAYER
 	m.scale = Vector3.ONE * SIZE
@@ -126,3 +127,24 @@ static func _bucket(b: KitMesh.Builder) -> void:
 	b.tube("steel", bow, 0.0065, 6)
 	for s: float in [-1.0, 1.0]:
 		b.cyl("steel", 0.02, 0.014, tilt * KitMesh.xf(Vector3(s * 0.2, 0.014, 0), Vector3(0, 0, 90)), 0.004, 10)
+
+
+## A striped cap with a small propeller on top.
+static func _propeller(b: KitMesh.Builder) -> void:
+	var n: int = 6
+	for i: int in n:  # its panels, every other one in a second colour
+		var strip: Array[PackedVector3Array] = []
+		for k: int in 5:
+			var a: float = TAU * (i + k / 4.0) / n
+			var rib := PackedVector3Array()
+			for q: int in 6:
+				var e: float = q / 5.0 * PI * 0.5
+				rib.append(Vector3(cos(a) * cos(e) * 0.186, -0.05 + sin(e) * 0.152, sin(a) * cos(e) * 0.186))
+			strip.append(rib)
+		for k: int in 5:
+			b.tube([RED, YELLOW, KNIT][i % 3], strip[k], 0.0235, 6)
+	_peak(b, RED, 0.165, 0.262, -0.05, 0.03, 0.95)
+	b.rod("steel", Vector3(0, 0.1, 0), Vector3(0, 0.185, 0), 0.009, 8)
+	b.cyl(YELLOW, 0.02, 0.022, KitMesh.xf(Vector3(0, 0.188, 0)), 0.006, 12)
+	for s: float in [-1.0, 1.0]:
+		b.box(KNIT if s > 0.0 else RED, Vector3(0.125, 0.008, 0.042), KitMesh.xf(Vector3(s * 0.075, 0.19, 0), Vector3(s * 16.0, 24, 0)), 0.003)

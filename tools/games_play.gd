@@ -110,6 +110,35 @@ func _play_toss() -> void:
 		n += 1
 
 
+# --- Can Alley ----------------------------------------------------------------------------------------
+
+func _play_cans() -> void:
+	await _seconds(0.8)
+	var stand: Array = games.game.get("_tins").map(func(t: RigidBody3D) -> Vector3: return t.global_position)
+	await _seconds(0.5)
+	var moved: float = 0.0
+	for k: int in stand.size():
+		moved = maxf(moved, (games.game.get("_tins")[k] as RigidBody3D).global_position.distance_to(stand[k]))
+	_say("the tins stand still by themselves (%.3f m)" % moved, moved < 0.02)
+	while games.game != null and int(games.game.get("left")) > 0:
+		var goal := Vector3.INF
+		for t: RigidBody3D in games.game.get("_tins"):  # the lowest that still stands, nearest first
+			if not t.has_meta("down"):
+				goal = t.global_position
+				break
+		if goal == Vector3.INF:
+			break
+		goal += lumi.global_basis.x * randfn(0.0, 1.0) * DevHooks.get_f("game-miss", 0.5) * 0.5 + lumi.up() * randfn(0.0, 1.0) * DevHooks.get_f("game-miss", 0.5) * 0.4
+		Input.action_press("drop")
+		await _seconds(0.25)
+		for k: int in 26:
+			var from: Vector3 = lumi.global_position + lumi.up() * 1.15
+			_look(goal, _rise_for(Thrown.along(from, goal), (goal - from).dot(lumi.up())), 0.16 if k < 24 else 1.0)
+			await get_tree().physics_frame
+		Input.action_release("drop")
+		await _seconds(1.4)
+
+
 ## Turns the view toward where the row's Scoopie will be; gives the seconds the piece flies.
 func _aim_at(g: Node, d: Dictionary, at_t: float, miss: Vector2, ease_in: bool) -> float:
 	var fly_s: float = 0.8
