@@ -1063,7 +1063,7 @@
       "id": "tw_sea20",
       "text": "Clean 20% of Tidewell",
       "short": "Tidewell to 20%",
-      "desc": "Clear marked hexes near any base. The crews you leave keep working.",
+      "why": "Clear marked hexes near any base. The crews you leave keep working.",
       "type": "planet_pct",
       "target": 0.2,
       "reward": {
@@ -1084,7 +1084,7 @@
         "cubes": 3000000000,
         "parts": 300
       },
-      "desc": "Clear marked hexes near any base. Robots at every base help too.",
+      "why": "Clear marked hexes near any base. Robots at every base help too.",
       "lines": [
         "The grey is going out of the water. My old harbour charts match it again."
       ]
@@ -1093,7 +1093,7 @@
       "id": "tw_sea50",
       "text": "Clean 50% of Tidewell",
       "short": "Tidewell to 50%",
-      "desc": "Keep a crew and a Dredger at every base.",
+      "why": "Keep a crew and a Dredger at every base.",
       "type": "planet_pct",
       "target": 0.5,
       "reward": {
@@ -1108,7 +1108,7 @@
       "id": "tw_sea75",
       "text": "Clean 75% of Tidewell",
       "short": "Tidewell to 75%",
-      "desc": "Follow the marker to the trash that is left. Most of it is in deep water.",
+      "why": "Follow the marker to the trash that is left. Most of it is in deep water.",
       "type": "planet_pct",
       "target": 0.75,
       "reward": {
@@ -1123,7 +1123,7 @@
       "id": "tw_sea100",
       "text": "Clean 100% of Tidewell",
       "short": "Tidewell to 100%",
-      "desc": "Clear every last hex. Then watch the tide come in.",
+      "why": "Clear every last hex. Then watch the tide come in.",
       "type": "planet_pct",
       "target": 1.0,
       "reward": {
