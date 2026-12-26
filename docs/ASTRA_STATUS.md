@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:22 UTC
+26 December 2026 · 09:23 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -68,7 +68,7 @@
 Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts always travel with Lumi. A first landing with `CampaignParts.OWN` now keeps a separate wallet. Check the departure card against both wallet modes and legacy saves.
 | G53 · small-costs | `team/astra-small-costs` · [7aaf99fef](https://github.com/LukeBesel/Greenfall/commit/7aaf99fef88322c5bea32af6e0cb3a8536fd555e) | CODE READY | [#518](https://github.com/LukeBesel/Greenfall/pull/518) | Two readers, 4 regressions, UID and APIs. Matched old/new JS results for 153,600 stats, 52,224 redraw ticks and 183,345 pops. No timing claim. | No runner. Import and GUT crew, frame profiling at full yard and busy landing, High/Low, quit/load and travel pending. | None |
 | G54 · only-by-colour | `team/astra-only-by-colour` · [f5f6d31aa](https://github.com/LukeBesel/Greenfall/commit/f5f6d31aa936fac98b1a67b8ffae157485ba13be) | CODE READY | [#519](https://github.com/LukeBesel/Greenfall/pull/519) | Two readers checked map layers, styles, settings and 4 GUT cases. CPU models covered 11,830 silhouette pairs, 288,008 clock combinations and 256 binding transitions. | Runner unavailable. Import, GUT, High/Low screenshots, quit/load and travel pending. | None |
-| G56 · docs-true | `team/astra-docs-true` | claimed | — | None, starting at `31e8c85eb` | Each correction checked against the code; a one-page start for a newcomer | None |
+| G56 · docs-true | `team/astra-docs-true` · [8afb414d5](https://github.com/LukeBesel/Greenfall/commit/8afb414d56d823264481379b45160c780dad976d) | CODE READY | [#520](https://github.com/LukeBesel/Greenfall/pull/520) | Two readers, 88 local links and four branch destinations, four arrival records, 73 source checks across 27 files. Documentation only. | No shell or Godot. Commands, import, GUT and export unrun. No change to game visuals, travel or saves. | None |
 | G57 · dead-code | `team/astra-dead-code` | claimed | — | None, starting at `31e8c85eb` | For each: how you made sure | None |
 | G41 · planet-six | `team/astra-planet-six` | claimed | — | None, starting at `31e8c85eb` | Somebody who doesn't know the project can follow it | None |
 | G29 · old-notes | `team/astra-old-notes` | claimed | — | None, starting at `31e8c85eb` | Each note answered with a test or a line | None |
