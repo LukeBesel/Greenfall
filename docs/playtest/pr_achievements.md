@@ -59,7 +59,7 @@ Asked for again after the repair, no result yet: test_planet_achievements, test_
 
 ## The review
 
-- The Steam part (`steam/steam_service.gd`, `tools/steam/`, `docs/steam/README.md`) was read in full, line by line. Nothing new is sent, uploaded, published or logged in, nothing personal is written. The only change in what Steam hears is less: the twelve are held back, and a refused name is not asked for again.
+- The Steam part (`steam/steam_service.gd`, `tools/steam/`, `docs/steam/README.md`) was read: `steam_service.gd` and the export script whole, of the others every changed line. Nothing new is sent, uploaded, published or logged in, nothing personal is written. The only change in what Steam hears is less: the twelve are held back, and a refused name is not asked for again.
 - Repaired: the missing picture; the wrong "0 / 16" in the Codex from afar, with a test.
 - Merges without a clash with `team/playtest-yard-decor` (Full Catalogue: 18 kinds).
 - Left as it was, older than this branch: "heart" (Room for Two, A Helping Hand, Four Paws on Tour) and "scoop" (First Scoop) are not drawn in `ui/research_icons.gd` either and show a plain dot, on the Steam pictures too.
