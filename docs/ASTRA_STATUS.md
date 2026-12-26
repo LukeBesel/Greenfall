@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 06:03 UTC
+26 December 2026 · 06:04 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -24,7 +24,7 @@
 | G12 · evenings-anvil | `team/astra-evenings-anvil` · [e548eb48c](https://github.com/LukeBesel/Greenfall/commit/e548eb48c28c6b7bb3dba09cb6b27758113b5cd3) | CODE READY | [#463](https://github.com/LukeBesel/Greenfall/pull/463) | Second read on all 6 files. 4 yards and 96 translations checked. 9 GUT cases written. | Import, Python checks, GUT, quit/Continue, travel and both renderers. Check apron vs 66 m fallback with real stations. | None |
 | G16 · goals-tidewell | `team/astra-goals-tidewell` · [094a44efe](https://github.com/LukeBesel/Greenfall/commit/094a44efec8a3cb32347949180476622597dfaaf) | UNFINISHED | [#464](https://github.com/LukeBesel/Greenfall/pull/464) | Read back 4 files. JS checked 15 goals, 6 legacy keys, 4 chapter changes, 170 lines and 192 translations. | Second reader, Python tools, import, GUT, empty save, return, tech and both renderer checks. | None |
 | G17 · goals-ochre-anvil | `team/astra-goals-ochre-anvil` | claimed | — | None, starting at `2bfecae1e` | as above | None |
-| G39 · robot-talk | `team/astra-robot-talk` | claimed | — | None, starting at `2bfecae1e` | Never two at once, never during a film or a story line | None |
+| G39 · robot-talk | `team/astra-robot-talk` · [03fec74b5](https://github.com/LukeBesel/Greenfall/commit/03fec74b555e58696e69dfdb56455489761f7ddb) | UNFINISHED | [#465](https://github.com/LukeBesel/Greenfall/pull/465) | 7 files read back. JS checked 173 keys, 51,200 possible assignments and 72 translations. | Second read and G28 shared guard, Python tools, import, GUT, in-game interruptions, save, return, renderer captures. | Take G28 before G39 for shared film and story suppression. |
 | G28 · bugs-new-bodies | `team/astra-bugs-new-bodies` | claimed | — | None, starting at `2bfecae1e` | as above | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
