@@ -129,6 +129,12 @@ static func _upgrade_item(id: String, cat: String, pilot: Patch = null) -> Dicti
 			it["purchase_sound"] = false
 			# The row may be redrawn while an input is still buffered.
 			it["act"] = Pace.set_automatic_press.bind(not automatic)
+	elif it["state"] == "done":
+		# The last level is in: no next one to quote or to buy.
+		it["action"] = ""
+		it["price"] = {}
+		if cat != "fleet":  # the Bot Bay fills in its own values (BenchBots._quote_fleet)
+			it["table"] = it["table"].slice(0, 2)
 	return it
 
 
@@ -319,12 +325,13 @@ static func _rocket(world: Node) -> Array:
 	var top: int = RocketsPanel.offer_limit()
 	if not nd.is_empty() and int(nd["tier"]) <= top:
 		var cost: Dictionary = nd.get("cost", {})
-		var why: String = RocketTiers.blocker()
+		var why: String = RocketTiers.lock_reason()
+		var short: bool = not GameState.can_afford_all(cost)
 		out.append({"id": "rocket_tier", "cat": "rocket", "icon": "rocket", "icon_set": "step", "name": _tr(str(nd.get("name", ""))), "desc": _tr(str(nd.get("desc", ""))),
 			"lv": RocketTiers.tier(), "max": top, "price": cost,
-			"state": "ready" if why == "" else ("short" if not GameState.can_afford_all(cost) else "locked"),
+			"state": "short" if short else ("ready" if why == "" else "locked"),
 			"table": [[_tr("Level"), "%d / %d" % [RocketTiers.tier(), top]], [_tr("Cost"), _price_text(cost)]],
-			"requires": why if why != "" and GameState.can_afford_all(cost) else "", "action": _tr("Upgrade the rocket"),
+			"requires": why, "reason": why, "action": _tr("Upgrade the rocket"),
 			"act": func() -> bool:
 				var ok: bool = RocketsPanel.buy_offer(int(nd["tier"]))
 				if ok and world and world.has_method("refresh_rocket"):
@@ -520,9 +527,11 @@ static func research() -> Array:
 					if source > 0 and Homeward.world_of(source) >= 0:
 						it["requires"] += "  ·  " + Research.reason(id)
 			_:
-				var why: String = Research.reason(id)
+				var why: String = Research.lock_reason(id)
 				it["state"] = "ready" if Research.can_start(id) else ("short" if not GameState.can_afford("cubes", Research.cost(id)) else "locked")
-				it["requires"] = "" if it["state"] == "ready" or it["state"] == "short" else why
+				# Named while the price is still short too: nobody saves up for a project the base can't start.
+				it["requires"] = why
+				it["reason"] = why
 				it["action"] = _tr("Research") if Research.active().is_empty() else _tr("Queue")
 				it["act"] = func() -> bool: return Research.start(id)
 		out.append(it)

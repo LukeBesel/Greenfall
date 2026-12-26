@@ -228,6 +228,17 @@ static func can_start(id: String) -> bool:
 
 ## Why a node can't be started right now ("" = it can).
 static func reason(id: String) -> String:
+	var lock: String = lock_reason(id)
+	if lock != "":
+		return lock
+	if not GameState.can_afford(CURRENCY, cost(id)):
+		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
+		return TranslationServer.translate("Not enough %s") % Currencies.local_unit()  # [planets-money]
+	return ""
+
+
+## What stands in the way besides the money ("" = only the price is left).
+static func lock_reason(id: String) -> String:
 	if not exists(id):
 		return TranslationServer.translate("Unknown research")
 	if is_story(id) and not has(id):  # [v4bots]
@@ -256,9 +267,6 @@ static func reason(id: String) -> String:
 		return TranslationServer.translate("Needs base level %d") % mb
 	if not active().is_empty() and queue().size() >= max_queue():
 		return TranslationServer.translate("Queue is full")
-	if not GameState.can_afford(CURRENCY, cost(id)):
-		# TRANSLATORS: %s is the planet's money in a sentence: cubes, glass, salt, ice or ingots.
-		return TranslationServer.translate("Not enough %s") % Currencies.local_unit()  # [planets-money]
 	return ""
 
 
