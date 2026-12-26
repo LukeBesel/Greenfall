@@ -315,6 +315,11 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-favours-photo` c941267a5 (PR 591) | finished favours are kept in the Codex, one line each |
 | `team/astra-quiet-start` 32164f441 (PR 592) | the first five minutes after Continue, measured (a document) |
 | `team/astra-songs-know` fe29fe9fd (PR 593) | which song plays where (a document) |
+| `team/astra-usb-clue` 13214772b (PR 594) | a read USB clue stays on the locked disc in the CD list |
+| `team/astra-race-prize-words` 9608b360a (PR 595) | results of races and yard games show the prize, and how a won move is done |
+| `team/astra-favour-last-look` f036c6028 (PR 596) | Verdance's thank-you notes can be read again, last changes at Tank Hill and Lake Light |
+| `team/way-back` 46e81b6ad (PR 597) | the lead: the goal card names the nearer way, four first texts, Anvil's home light film only once, Ochre's French sign |
+| `team/astra-after-await-two` 8e3e08b16 (PR 598) | waiting steps stop when their screen, world or save is gone |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
