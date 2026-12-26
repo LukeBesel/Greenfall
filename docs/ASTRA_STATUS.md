@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 13:06 UTC
+26 December 2026 · 13:12 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -142,7 +142,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G137 · quiet-start | `team/astra-quiet-start` · [32164f441](https://github.com/LukeBesel/Greenfall/commit/32164f441dc5ea6f10c746eb74b0e12c476992b2) | CODE READY | [#592](https://github.com/LukeBesel/Greenfall/pull/592) | Two readers. Five conditional timelines. Matched 83 references, 38 finds, 30 news and four parcel gates. Stepped the Tidewell queue at three rates and double hold. | No late slot snapshot or Godot. Read log, Continue, travel and both renderers High/Low pending. | Both collection letters can cover the radio. Homeward already has a stronger guard. |
 | G131 · achievement-count | `team/astra-achievement-count` | claimed | — | None, starting at `a90c1c7b6` | By planet and hour | None |
 | G129 · long-names | `team/astra-long-names` | claimed | — | None, starting at `a90c1c7b6` | Measured with the real font files | None |
-| G117 · songs-know | `team/astra-songs-know` | claimed | — | None, starting at `c388e5221` | A table and up to five proposals | None |
+| G117 · songs-know | `team/astra-songs-know` · [fe29fe9fd](https://github.com/LukeBesel/Greenfall/commit/fe29fe9fdd6d346af5473ce0e8335d9501d5da65) | CODE READY | [#593](https://github.com/LukeBesel/Greenfall/pull/593) | Two readers. Cross-checked 92 catalogue entries, 18 names and sidecars, 14 separate radio IDs, 66 bases and film routes. Independently reproduced six 200,000-pick samples. | Music files untouched. Listening, import, legacy radio, release checker, both renderers, reload and travel pending. | Commercial blocker in docs/steam/music_rights.json. Seven restricted, eleven awaiting verification. Keep the release check. |
 | G96 · yard-guide-words | `team/astra-yard-guide-words` | claimed | — | None, starting at `a90c1c7b6` | A list of corrections in the PR text | None |
 | G116 · race-lines | `team/astra-race-lines` | claimed | — | None, starting at `a90c1c7b6` | 36 lines, none longer than 70 characters | None |
 | G37 · controller | `team/astra-controller` | claimed | — | None, starting at `a90c1c7b6` | A table of all screens; a test for each repair | None |
