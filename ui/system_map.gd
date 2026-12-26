@@ -761,7 +761,7 @@ func _cargo_note() -> String:
 	if origin < 0:
 		return ""
 	# TRANSLATORS: %s is the planet being left.
-	return tr("Your load stays on %s. Parts travel with you.") % Homeward.planet_name(origin)
+	return tr("Your load stays on %s.") % Homeward.planet_name(origin)
 
 
 ## An earned keepsake on Verdance, even when looking back from another
@@ -833,6 +833,9 @@ func _info_panel() -> PanelContainer:
 	else:
 		status = why
 	b.add_child(_wrap(status, 13 if tight else 15, status_col))
+	# The destination decides. Older worlds can still share a purse.
+	if travel and not _locked and k > 0 and why.is_empty() and Homeward.world_of(k) < 0:
+		b.add_child(_wrap(tr("New planets start with no Parts."), 13, UITheme.CREAM))
 	if Homeward.discovered(k) and Homeward.planet_open(k):
 		var forecast := preload("res://systems/thermal_control.gd").forecast(_pid_of(k))
 		if forecast != "":

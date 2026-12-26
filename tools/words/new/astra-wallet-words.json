@@ -1,0 +1,18 @@
+{
+  "Your load stays on %s.": {
+    "de": "Deine Ladung bleibt auf %s.",
+    "es": "Tu carga se queda en %s.",
+    "fr": "Ta cargaison reste sur %s.",
+    "ja": "荷物は%sに残る。",
+    "pt_BR": "Sua carga fica em %s.",
+    "zh_CN": "货物留在 %s。"
+  },
+  "New planets start with no Parts.": {
+    "de": "Auf neuen Planeten startest du ohne Teile.",
+    "es": "En un planeta nuevo empiezas sin piezas.",
+    "fr": "Sur une nouvelle planète, tu arrives sans pièces.",
+    "ja": "初めて降りる星では、パーツはゼロだよ。",
+    "pt_BR": "Você começa sem peças em cada novo planeta.",
+    "zh_CN": "第一次登陆新星球时，你没有零件。"
+  }
+}

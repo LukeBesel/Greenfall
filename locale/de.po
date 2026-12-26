@@ -7259,7 +7259,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Schläft: %d von %d Hexfeldern sauber"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:943
+#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:946
 msgid "%d of %d bases clean"
 msgstr "%d von %d Basen sauber"
 
@@ -9199,8 +9199,8 @@ msgstr "Bau die Heimkehr-Rakete"
 msgid "Return to Landing Yard on Verdance"
 msgstr "Kehr zum Landehof auf Verdance zurück"
 
-#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:871
-#: ui/system_map.gd:886 data/goals.json:goals[home_launch].text
+#: story/objectives.gd:668 ui/rocket_picker.gd:267 ui/system_map.gd:874
+#: ui/system_map.gd:889 data/goals.json:goals[home_launch].text
 msgid "Launch home"
 msgstr "Nach Hause starten"
 
@@ -9396,7 +9396,7 @@ msgid "Release %s"
 msgstr "%s losschicken"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
-#: systems/glim/glim_guide.gd:782 ui/system_map.gd:945
+#: systems/glim/glim_guide.gd:782 ui/system_map.gd:948
 msgid "Next stop, %s. Pick it at the rocket."
 msgstr "Nächster Halt: %s. Wähl das Ziel an der Rakete."
 
@@ -12000,7 +12000,7 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: tools/title_walk.gd:281 ui/key_names.gd:14 ui/licenses_page.gd:49
-#: ui/profile_picker.gd:61 ui/settings_panel.gd:301 ui/system_map.gd:921
+#: ui/profile_picker.gd:61 ui/settings_panel.gd:301 ui/system_map.gd:924
 #: ui/world_picker.gd:55
 msgid "Back"
 msgstr "Zurück"
@@ -12025,7 +12025,7 @@ msgstr "Bei „{preset}“ bleiben"
 msgid "Use {preset}"
 msgstr "„{preset}“ verwenden"
 
-#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1041
+#: tools/walk_homecoming.gd:44 tools/walk_opening_drive.gd:1255 ui/system_map.gd:1044
 msgid "Build the drive"
 msgstr "Bau den Antrieb"
 
@@ -12060,7 +12060,7 @@ msgstr "Fliegen"
 msgid "Play"
 msgstr "Spielen"
 
-#: tools/walk_travel.gd:1492 ui/system_map.gd:1079
+#: tools/walk_travel.gd:1492 ui/system_map.gd:1082
 msgid "Rocket not ready"
 msgstr "Rakete nicht bereit"
 
@@ -12349,7 +12349,7 @@ msgstr "%s  ·  %d Hexfelder  ·  %d Archenwellen  ·  %d Kuriositäten"
 msgid "restored"
 msgstr "wiederhergestellt"
 
-#: ui/ark_bridge.gd:238 ui/frontier_rockets.gd:40 ui/system_map.gd:1067
+#: ui/ark_bridge.gd:238 ui/frontier_rockets.gd:40 ui/system_map.gd:1070
 msgid "You are here"
 msgstr "Du bist hier"
 
@@ -12370,7 +12370,7 @@ msgid "The Cradle has to come home first."
 msgstr "Zuerst muss die Cradle heimkehren."
 
 #: ui/ark_bridge.gd:290 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
-#: ui/rockets_panel.gd:152 ui/system_map.gd:880
+#: ui/rockets_panel.gd:152 ui/system_map.gd:883
 msgid "Launch"
 msgstr "Starten"
 
@@ -13961,7 +13961,7 @@ msgid_plural "%s hexes left"
 msgstr[0] "Noch %s Hexfeld"
 msgstr[1] "Noch %s Hexfelder"
 
-#: ui/globe_view.gd:882 ui/globe_view.gd:902 ui/system_map.gd:951
+#: ui/globe_view.gd:882 ui/globe_view.gd:902 ui/system_map.gd:954
 msgid "%s of %s hexes around the bases"
 msgstr "%s von %s Hexfeldern rund um die Basen"
 
@@ -14224,7 +14224,7 @@ msgid "Finish"
 msgstr "Erledigen"
 
 #: ui/juno_hub.gd:109 ui/juno_hub.gd:566 ui/rocket_picker.gd:291
-#: ui/system_map.gd:928
+#: ui/system_map.gd:931
 msgid "{ui_accept}  confirm"
 msgstr "{ui_accept}  bestätigen"
 
@@ -15632,7 +15632,7 @@ msgstr "EINSTELLUNGEN"
 msgid "{ui_tab_prev}{ui_tab_next}  switch tabs     {ui_cancel}  back"
 msgstr "{ui_tab_prev}{ui_tab_next}  Tabs wechseln     {ui_cancel}  zurück"
 
-#: ui/settings_panel.gd:103 ui/system_map.gd:920
+#: ui/settings_panel.gd:103 ui/system_map.gd:923
 msgid "{ui_cancel}  back"
 msgstr "{ui_cancel}  zurück"
 
@@ -16294,8 +16294,8 @@ msgstr "%s erholt"
 
 #. %s is the planet being left.
 #: ui/system_map.gd:764
-msgid "Your load stays on %s. Parts travel with you."
-msgstr "Deine Ladung bleibt auf %s. Teile reisen mit."
+msgid "Your load stays on %s."
+msgstr "Deine Ladung bleibt auf %s."
 
 #: ui/system_map.gd:817
 msgid "In flight"
@@ -16313,63 +16313,67 @@ msgstr "Du kannst sofort zurück nach Verdance."
 msgid "Ready to launch"
 msgstr "Startbereit"
 
-#: ui/system_map.gd:851
+#: ui/system_map.gd:838
+msgid "New planets start with no Parts."
+msgstr "Auf neuen Planeten startest du ohne Teile."
+
+#: ui/system_map.gd:854
 msgid "clean"
 msgstr "sauber"
 
-#: ui/system_map.gd:861 ui/system_map.gd:876
+#: ui/system_map.gd:864 ui/system_map.gd:879
 msgid "Choose a base"
 msgstr "Basis wählen"
 
-#: ui/system_map.gd:861
+#: ui/system_map.gd:864
 msgid "Fly from the launch pad"
 msgstr "Von der Startrampe fliegen"
 
-#: ui/system_map.gd:866
+#: ui/system_map.gd:869
 msgid "Bases on this planet"
 msgstr "Basen auf diesem Planeten"
 
-#: ui/system_map.gd:898
+#: ui/system_map.gd:901
 msgid "All planets: %d%% restored"
 msgstr "Alle Planeten: %d %% wiederhergestellt"
 
-#: ui/system_map.gd:899
+#: ui/system_map.gd:902
 msgid "Relics found: %d of %d"
 msgstr "Relikte gefunden: %d von %d"
 
-#: ui/system_map.gd:901
+#: ui/system_map.gd:904
 msgid "%d Heirloom picks"
 msgstr "%d Erbstücke wählbar"
 
-#: ui/system_map.gd:916
+#: ui/system_map.gd:919
 msgid "{ui_left}{ui_right}  planet"
 msgstr "{ui_left}{ui_right}  Planet"
 
-#: ui/system_map.gd:928
+#: ui/system_map.gd:931
 msgid "{ui_accept}  zoom"
 msgstr "{ui_accept}  Zoom"
 
-#: ui/system_map.gd:940
+#: ui/system_map.gd:943
 msgid "%d%% clean"
 msgstr "%d %% sauber"
 
-#: ui/system_map.gd:949
+#: ui/system_map.gd:952
 msgid "%s: %s%% clean"
 msgstr "%s: %s %% sauber"
 
-#: ui/system_map.gd:994
+#: ui/system_map.gd:997
 msgid "The trip home"
 msgstr "Der Heimflug"
 
-#: ui/system_map.gd:997
+#: ui/system_map.gd:1000
 msgid "Fuel"
 msgstr "Treibstoff"
 
-#: ui/system_map.gd:997
+#: ui/system_map.gd:1000
 msgid "Power"
 msgstr "Energie"
 
-#: ui/system_map.gd:1069
+#: ui/system_map.gd:1072
 msgid "Not discovered yet"
 msgstr "Noch nicht entdeckt"
 
@@ -47585,6 +47589,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "Your load stays on %s. Parts travel with you."
+#~ msgstr "Deine Ladung bleibt auf %s. Teile reisen mit."
 
 #~ msgid "Wait. That is no joke, Lumi. That is directions. Look behind the fourth sign."
 #~ msgstr "Warte. Das ist kein Witz, Lumi. Das ist eine Wegbeschreibung. Schau hinter das vierte Schild."
