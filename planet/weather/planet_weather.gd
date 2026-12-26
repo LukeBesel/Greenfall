@@ -101,7 +101,6 @@ static func of(world: Node) -> PlanetWeather:
 
 func setup(c: Dictionary) -> void:
 	cfg = c
-	_rng.randomize()
 	for s: Dictionary in cfg.get("spells", []):
 		_spells[str(s["id"])] = s
 		_has_storm = _has_storm or s.has("storm")
@@ -110,14 +109,31 @@ func setup(c: Dictionary) -> void:
 		layers[id] = l
 		add_child(l)
 	var saved: Dictionary = GameState.flags.get(_flag(), {}) if GameState.flags.get(_flag()) is Dictionary else {}
+	# Seed old saves from this world. JSON numbers can't round-trip the
+	# 64-bit generator state, so subsequent visits resume it as text.
+	_rng.seed = ("%s|%d" % [_flag(), int(GameState.created_unix)]).hash()
+	var roll: Variant = saved.get("roll")
+	if roll is String and str(roll).is_valid_int():
+		_rng.state = str(roll).to_int()
 	calm = float(saved.get("calm", 0.0))
 	if _spells.has(str(saved.get("spell", ""))):  # a Continue finds the weather it left
 		spell = str(saved["spell"])
-		left = maxf(20.0, float(saved.get("left", 60.0)))
-		strength = 1.0
+		var fade: Variant = saved.get("strength")
+		if fade is float or fade is int:
+			left = maxf(0.0, float(saved.get("left", 60.0)))
+			strength = clampf(float(fade), 0.0, 1.0)
+		else:
+			left = maxf(20.0, float(saved.get("left", 60.0)))
+			strength = 1.0
 		_said.call_deferred("goes on")
 	else:
 		left = float(saved.get("left", cfg.get("first_rest", 90.0)))
+		# WindStorm reads coming to keep the sign up. The spoken warning
+		# already played, and turn() still waits for an unobstructed view.
+		var warned := str(saved.get("coming", ""))
+		if _spells.has(warned) and _spells[warned].has("storm") and calm <= 0.0:
+			coming = warned
+			left = clampf(left, 0.0, WARN_S)
 	if cfg.has("extra"):  # a planet's own moment, with its own rules (a node script with `weather`)
 		var extra: Node = (load(str(cfg["extra"])) as GDScript).new()
 		extra.name = "Extra"
@@ -246,6 +262,7 @@ func turn(delta: float) -> void:
 	if _lent != "":
 		_turn_lent(delta)
 		return
+	var before := _rng.state
 	var fading: bool = left <= 0.0 and spell != ""
 	if sky.weather_grace > 0.0:  # clear air for the opening, a landing, a repair
 		strength = move_toward(strength, 0.0, delta * 0.25)
@@ -300,9 +317,10 @@ func turn(delta: float) -> void:
 		elif raining() > 0.3 and not bool(_spells[spell].get("with_rain", false)):
 			left = minf(left, 0.0)  # a shower takes over
 	_save_t -= delta
-	if _save_t <= 0.0:
+	if _save_t <= 0.0 or before != _rng.state:
 		_save_t = 5.0
-		GameState.flags[_flag()] = {"spell": spell if left > 0.0 else "", "left": snappedf(maxf(left, 0.0), 1.0), "calm": snappedf(calm, 1.0)}
+		GameState.flags[_flag()] = {"spell": spell, "coming": coming, "strength": strength,
+			"left": maxf(left, 0.0), "calm": calm, "roll": str(_rng.state)}
 
 
 func _begin(id: String) -> void:

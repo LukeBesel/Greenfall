@@ -82,8 +82,9 @@ func setup(p_surface: SphereSurface, p_dir: Vector3, p_heading: Vector3 = Vector
 
 
 ## Builds a RobotVisual of `type_id` as the body (optional; tests run without visuals).
-func add_visual(type_id: String, look: String = "salvage") -> void:
+func add_visual(type_id: String, look: String = "salvage", worker_id: String = "") -> void:
 	var rv := RobotVisual.new()
+	rv.worker_id = worker_id
 	add_child(rv)
 	rv.build(type_id, look)
 	visual = rv

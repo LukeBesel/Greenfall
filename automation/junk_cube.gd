@@ -45,7 +45,7 @@ static func create(p_value: BigNum, p_info: Dictionary) -> JunkCube:
 	return c
 
 
-static func pressed_material(contents: Dictionary, pattern: float) -> ShaderMaterial:
+static func pressed_material(contents: Dictionary, pattern: float = -1.0) -> ShaderMaterial:
 	var mat := ShaderMaterial.new()
 	mat.shader = preload("res://art/shaders/cube.gdshader")
 	var cols: Array = contents.get("colors", [])
@@ -69,6 +69,13 @@ static func pressed_material(contents: Dictionary, pattern: float) -> ShaderMate
 	mat.set_shader_parameter("perfect", 1.0 if contents.get("perfect", false) else 0.0)
 	if jt.has("flecks"):
 		mat.set_shader_parameter("fleck", Color.html(str(jt["flecks"])))
+	if pattern < 0.0:
+		# The same grain on the ground and on a fork. Use the same precision
+		# as saved_info(), including when the colours were mixed by Lumi.
+		var palette := dom
+		for tint: Color in cols:
+			palette += tint.to_html()
+		pattern = float(palette.hash() % 10000) * 0.01
 	mat.set_shader_parameter("seed", pattern)
 	mat.set_shader_parameter("detail_nrm", AssetLib.tex("rubble", "nor_gl"))
 	return mat
@@ -101,7 +108,7 @@ func _ready() -> void:
 		_mesh = bale_mesh()  # [world2] chunky pressed block (was a smooth rounded box)
 	_visual = MeshInstance3D.new()
 	_visual.mesh = _mesh
-	_mat = pressed_material(info, randf() * 100.0)
+	_mat = pressed_material(info)
 	_visual.material_override = _mat
 	_visual.scale = Vector3.ONE * size
 	if info.get("lumpy", false):

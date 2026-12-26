@@ -57,6 +57,8 @@ var _fill_node: Node3D
 var _fill: float = 1.0
 var _salvage: WorkerLoad
 var _blink_phase: float = 0.0
+var worker_id: String = ""
+var _finish_rng := RandomNumberGenerator.new()
 var _seed: float = 0.0
 ## [planets] Body script of a later planet's robot (PlanetRobots.body), null for Verdance's crew.
 var _kind: Script = null
@@ -121,7 +123,10 @@ func build(p_type: String, p_look: String, preview_theme: String = "@worn") -> v
 	_eye_mat = null
 	_beacon_mat = null
 	_field_mat = null
-	_seed = randf() * 10.0
+	# Wear and the cut of the deck belong to the named worker. Rebuilding its
+	# near model restarts only these draws, leaving the live gestures alone.
+	_finish_rng.seed = ("%s|%s" % [type_id, worker_id]).hash()
+	_seed = _finish_rng.randf() * 10.0
 	_blink_phase = randf() * 4.0
 	_body = Node3D.new()
 	add_child(_body)
@@ -352,7 +357,7 @@ func theme_paint(shell: Material, panels: Material, hull: Material = null) -> vo
 
 
 func _worn(c: Color, cov: float, rust: float, grime: float = 0.4, fade: float = 0.15) -> ShaderMaterial:
-	var m: ShaderMaterial = Mats.worn_paint(c, cov, rust, _seed + randf() * 5.0, grime)
+	var m: ShaderMaterial = Mats.worn_paint(c, cov, rust, _seed + _finish_rng.randf() * 5.0, grime)
 	m.set_shader_parameter("fade", fade)
 	return m
 
@@ -2205,7 +2210,10 @@ func _skim() -> void:
 	var deck_y: float = 0.29 + lift
 	if look == "salvage":
 		for i: int in 5:
-			_mi(_body, ProcMesh.box(Vector3(0.84, 0.035, 0.12)), _wood(randf()), Vector3(randf_range(-0.02, 0.02), deck_y, -0.28 + i * 0.14), Vector3(0, randf_range(-3, 3), 0))
+			var plank := _wood(_finish_rng.randf())
+			var offset := _finish_rng.randf_range(-0.02, 0.02)
+			var yaw := _finish_rng.randf_range(-3.0, 3.0)
+			_mi(_body, ProcMesh.box(Vector3(0.84, 0.035, 0.12)), plank, Vector3(offset, deck_y, -0.28 + i * 0.14), Vector3(0, yaw, 0))
 		_mi(_body, ProcMesh.box(Vector3(0.04, 0.05, 0.7)), dark, Vector3(-0.2, deck_y - 0.04, 0))
 		_mi(_body, ProcMesh.box(Vector3(0.04, 0.05, 0.7)), dark, Vector3(0.2, deck_y - 0.04, 0))
 	else:

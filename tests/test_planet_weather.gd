@@ -3,15 +3,18 @@ extends "res://addons/gut/test.gd"
 
 const PLANETS: Array[String] = ["verdance", "ochre", "tidewell", "rime", "anvil"]
 var _flags: Dictionary
+var _away: bool
 
 
 func before_each() -> void:
+	_away = InputGuard.away
 	_flags = GameState.flags
 	GameState.flags = _flags.duplicate(true)
 
 
 func after_each() -> void:
 	GameState.flags = _flags
+	InputGuard.away = _away
 	PlanetCfg.current = ""
 
 
@@ -107,6 +110,69 @@ func test_a_continue_finds_the_weather_it_left() -> void:
 		assert_eq(w.spell, s)
 		assert_eq(w.left, 77.0)
 		assert_eq(w.strength, 1.0)
+
+
+func _forecast(id: String, spells: Array) -> PlanetWeather:
+	var w: PlanetWeather = autofree(PlanetWeather.new())
+	w.sky = autofree(SkyDirector.new())
+	w.planet = id
+	w.setup({"spells": spells, "first_rest": 0.0})
+	return w
+
+
+func test_an_old_save_and_a_continue_draw_the_same_next_spells_and_rests() -> void:
+	var spells := [{"id": "mist"}, {"id": "dust", "weight": 2.0}]
+	GameState.flags["weather_rime"] = {"left": 0.0}
+	var original := _forecast("rime", spells)
+	var twin := _forecast("rime", spells)
+	for w: PlanetWeather in [original, twin]:
+		w.turn(0.25)
+		w.turn(6.0)
+	assert_ne(original.spell, "")
+	assert_eq(twin.spell, original.spell)
+	assert_eq(twin.left, original.left)
+	assert_eq(original.strength, 0.25)
+	GameState.flags["weather_rime"] = JSON.parse_string(JSON.stringify(GameState.flags["weather_rime"]))
+	var restored := _forecast("rime", spells)
+	assert_eq(restored.strength, original.strength, "Continue during the fade in")
+	assert_eq(restored._rng.state, original._rng.state, "a draw survives JSON exactly")
+	for i: int in 8:
+		for w: PlanetWeather in [original, restored]:
+			w.turn(w.left + 0.25)
+			w.turn(PlanetWeather.EASE_S)
+		assert_eq(restored.spell, "")
+		assert_eq(restored.left, original.left, "the rest between spells")
+		original.turn(original.left + 0.25)
+		restored.turn(restored.left + 0.25)
+		assert_ne(original.spell, "")
+		assert_eq(restored.spell, original.spell)
+		assert_eq(restored.left, original.left, "the duration of the next spell")
+
+
+func test_continue_keeps_the_announced_storm_and_its_remaining_warning_time() -> void:
+	InputGuard.away = false
+	GameState.flags.erase("weather_ochre")
+	var spells := [{"id": "wind", "storm": {}}]
+	var original := _forecast("ochre", spells)
+	original._save_t = 4.0
+	original.turn(0.25)
+	assert_eq(original.coming, "wind")
+	assert_eq(GameState.flags.get("weather_ochre", {}).get("coming", ""), "wind", "the warning is saved right away")
+	original.turn(5.0)
+	GameState.flags["weather_ochre"] = JSON.parse_string(JSON.stringify(GameState.flags["weather_ochre"]))
+	var restored := _forecast("ochre", spells)
+	var heard: Array[String] = []
+	restored.storm_coming.connect(func(id: String) -> void: heard.append(id))
+	assert_eq(restored.coming, "wind")
+	InputGuard.away = true
+	restored.turn(20.0)
+	assert_eq(restored.left, PlanetWeather.WARN_S - 5.0)
+	InputGuard.away = false
+	original.turn(original.left)
+	restored.turn(restored.left)
+	assert_true(restored.is_storm())
+	assert_eq(restored.left, original.left)
+	assert_true(heard.is_empty(), "the warning stays visible without a second call")
 
 
 func test_a_shower_and_a_flight_clear_a_spell() -> void:
