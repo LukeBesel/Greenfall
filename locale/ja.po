@@ -2061,7 +2061,7 @@ msgstr ""
 "\n"
 "1,307日目の夜。列車は半分まで編成。机に残って数えろと言われた。機関車は今も外へ出して、また戻している。車輪が丸いままでいるように。これを見つけた人へ：土、水、苗木、ガラス。ありがとう。"
 
-#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "積み荷42"
 
@@ -8544,19 +8544,19 @@ msgstr "きみが落ちた夜、この川には明かりがひとつしかなか
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr "今夜は数えてみたんだ、Lumi。途中でわからなくなったよ。"
 
-#: systems/achievements.gd:275
+#: systems/achievements.gd:313
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "実績を%d個解除。図鑑（{open_juno}）で見られる。"
 
-#: systems/achievements.gd:282 ui/subtitles.gd:900
+#: systems/achievements.gd:320 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "実績：%s。%s"
 
-#: systems/achievements.gd:289
+#: systems/achievements.gd:327
 msgid "Codex: %d new entries."
 msgstr "図鑑：新しい項目%d件。"
 
-#: systems/achievements.gd:292
+#: systems/achievements.gd:330
 msgid "Codex entry: %s"
 msgstr "図鑑の項目：%s"
 
@@ -16267,6 +16267,98 @@ msgstr "地元チャンピオン"
 #: data/achievements.json:achievements[races_planet].desc
 msgid "Win every race on one planet."
 msgstr "1つの惑星のレースすべてに勝つ。"
+
+#: data/achievements.json:achievements[ochre_lamp_line].name
+msgid "Leave the Lights On"
+msgstr "明かりはつけておいて"
+
+#: data/achievements.json:achievements[ochre_lamp_line].desc
+msgid "Switch on Sam's lamp line on Ochre."
+msgstr "Ochreで、サムのランプの道に明かりを入れる。"
+
+#: data/achievements.json:achievements[ochre_load_42].desc
+msgid "Bring OH-7 his last load on Ochre: a whole garden."
+msgstr "OchreのOH-7に、最後の積み荷を届ける。中身は庭ひとつ分。"
+
+#: data/achievements.json:achievements[ochre_photos].name
+msgid "Where Sam Stood"
+msgstr "サムが立った場所"
+
+#: data/achievements.json:achievements[ochre_photos].desc
+msgid "Find all six places on Ochre where Sam took his pictures."
+msgstr "Ochreで、サムが写真を撮った場所を6つすべて見つける。"
+
+#: data/achievements.json:achievements[tidewell_whale].name
+msgid "Safe Journey"
+msgstr "よい旅を"
+
+#: data/achievements.json:achievements[tidewell_whale].desc
+msgid "Bring the whale on Tidewell to deep water."
+msgstr "Tidewellのクジラを深い海へ連れていく。"
+
+#: data/achievements.json:achievements[tidewell_bell].name
+msgid "Everyone Got Home"
+msgstr "みんな無事に帰れた"
+
+#: data/achievements.json:achievements[tidewell_bell].desc
+msgid "Hang the Marigold's bell at the Old Ferry Dock on Tidewell."
+msgstr "Tidewellの古い渡し場に、マリーゴールド号の鐘をつるす。"
+
+#: data/achievements.json:achievements[tidewell_storm].name
+msgid "After the Storm"
+msgstr "嵐のあとで"
+
+#: data/achievements.json:achievements[tidewell_storm].desc
+msgid "Sit out the storm on Tidewell and hang up Ruth's lantern."
+msgstr "Tidewellで嵐が過ぎるのを待ち、ルースのランタンを掛ける。"
+
+#: data/achievements.json:achievements[rime_hall].name
+msgid "A Seat at the Table"
+msgstr "テーブルにきみの席"
+
+#: data/achievements.json:achievements[rime_hall].desc
+msgid "Build the midwinter hall on Rime and sit down at the long table."
+msgstr "Rimeに真冬の広間を建てて、長いテーブルにつく。"
+
+#: data/achievements.json:achievements[rime_lake].name
+msgid "What the Lake Says"
+msgstr "湖のおしゃべり"
+
+#: data/achievements.json:achievements[rime_lake].desc
+msgid "Skate the old lines on Rime, then listen to the lake."
+msgstr "Rimeの古い線を滑って、湖の音に耳をすます。"
+
+#: data/achievements.json:achievements[rime_bases].name
+msgid "Warm Windows"
+msgstr "あたたかい窓"
+
+#: data/achievements.json:achievements[rime_bases].desc
+msgid "Wake every base on Rime."
+msgstr "Rimeの基地をすべて目覚めさせる。"
+
+#: data/achievements.json:achievements[anvil_nine].name
+msgid "The Ninth Engine"
+msgstr "9台目の機関車"
+
+#: data/achievements.json:achievements[anvil_nine].desc
+msgid "Drive the garden train on Anvil and read the driver's book."
+msgstr "Anvilで庭の列車を走らせ、運転士の日誌を読む。"
+
+#: data/achievements.json:achievements[anvil_home_light].name
+msgid "The Way Home"
+msgstr "帰り道"
+
+#: data/achievements.json:achievements[anvil_home_light].desc
+msgid "Cast the five rings on Anvil and light the home light."
+msgstr "Anvilで5つの輪を鋳て、帰り道の明かりをともす。"
+
+#: data/achievements.json:achievements[anvil_bases].name
+msgid "The Whole Works"
+msgstr "全工場、始動"
+
+#: data/achievements.json:achievements[anvil_bases].desc
+msgid "Wake every base on Anvil."
+msgstr "Anvilの基地をすべて目覚めさせる。"
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."

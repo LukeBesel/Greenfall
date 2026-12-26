@@ -2061,7 +2061,7 @@ msgstr ""
 "\n"
 "Noche 1307. Tren a medio formar. Me ordenan quedarme en la mesa y contar. Aún saco la locomotora y la traigo de vuelta, para que las ruedas sigan redondas. Para quien encuentre esto: tierra, agua, plantones, vidrio. Gracias."
 
-#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "Carga 42"
 
@@ -8553,19 +8553,19 @@ msgstr "La noche en que caíste, había una sola luz en este río."
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr "Esta noche intenté contarlas, Lumi. Perdí la cuenta."
 
-#: systems/achievements.gd:275
+#: systems/achievements.gd:313
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "%d logros desbloqueados. Míralos en el Códice ({open_juno})."
 
-#: systems/achievements.gd:282 ui/subtitles.gd:900
+#: systems/achievements.gd:320 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "Logro: %s. %s"
 
-#: systems/achievements.gd:289
+#: systems/achievements.gd:327
 msgid "Codex: %d new entries."
 msgstr "Códice: %d entradas nuevas."
 
-#: systems/achievements.gd:292
+#: systems/achievements.gd:330
 msgid "Codex entry: %s"
 msgstr "Entrada del Códice: %s"
 
@@ -16301,6 +16301,98 @@ msgstr "Campeón local"
 #: data/achievements.json:achievements[races_planet].desc
 msgid "Win every race on one planet."
 msgstr "Gana todas las carreras de un planeta."
+
+#: data/achievements.json:achievements[ochre_lamp_line].name
+msgid "Leave the Lights On"
+msgstr "Deja la luz encendida"
+
+#: data/achievements.json:achievements[ochre_lamp_line].desc
+msgid "Switch on Sam's lamp line on Ochre."
+msgstr "Enciende la línea de lámparas de Sam en Ochre."
+
+#: data/achievements.json:achievements[ochre_load_42].desc
+msgid "Bring OH-7 his last load on Ochre: a whole garden."
+msgstr "Lleva a OH-7 su última carga en Ochre: un jardín entero."
+
+#: data/achievements.json:achievements[ochre_photos].name
+msgid "Where Sam Stood"
+msgstr "Donde estuvo Sam"
+
+#: data/achievements.json:achievements[ochre_photos].desc
+msgid "Find all six places on Ochre where Sam took his pictures."
+msgstr "Encuentra los seis lugares de Ochre donde Sam hizo sus fotos."
+
+#: data/achievements.json:achievements[tidewell_whale].name
+msgid "Safe Journey"
+msgstr "Buen viaje"
+
+#: data/achievements.json:achievements[tidewell_whale].desc
+msgid "Bring the whale on Tidewell to deep water."
+msgstr "Lleva a la ballena de Tidewell a aguas profundas."
+
+#: data/achievements.json:achievements[tidewell_bell].name
+msgid "Everyone Got Home"
+msgstr "Todos llegaron a casa"
+
+#: data/achievements.json:achievements[tidewell_bell].desc
+msgid "Hang the Marigold's bell at the Old Ferry Dock on Tidewell."
+msgstr "Cuelga la campana del Marigold en el Viejo Embarcadero de Tidewell."
+
+#: data/achievements.json:achievements[tidewell_storm].name
+msgid "After the Storm"
+msgstr "Después de la tormenta"
+
+#: data/achievements.json:achievements[tidewell_storm].desc
+msgid "Sit out the storm on Tidewell and hang up Ruth's lantern."
+msgstr "Espera en Tidewell a que pase la tormenta y cuelga el farol de Ruth."
+
+#: data/achievements.json:achievements[rime_hall].name
+msgid "A Seat at the Table"
+msgstr "Un sitio en la mesa"
+
+#: data/achievements.json:achievements[rime_hall].desc
+msgid "Build the midwinter hall on Rime and sit down at the long table."
+msgstr "Construye el salón del solsticio en Rime y siéntate a la mesa larga."
+
+#: data/achievements.json:achievements[rime_lake].name
+msgid "What the Lake Says"
+msgstr "Lo que cuenta el lago"
+
+#: data/achievements.json:achievements[rime_lake].desc
+msgid "Skate the old lines on Rime, then listen to the lake."
+msgstr "Patina las líneas viejas de Rime y luego escucha el lago."
+
+#: data/achievements.json:achievements[rime_bases].name
+msgid "Warm Windows"
+msgstr "Ventanas cálidas"
+
+#: data/achievements.json:achievements[rime_bases].desc
+msgid "Wake every base on Rime."
+msgstr "Despierta todas las bases de Rime."
+
+#: data/achievements.json:achievements[anvil_nine].name
+msgid "The Ninth Engine"
+msgstr "La novena locomotora"
+
+#: data/achievements.json:achievements[anvil_nine].desc
+msgid "Drive the garden train on Anvil and read the driver's book."
+msgstr "Conduce el tren de los jardines en Anvil y lee el cuaderno del maquinista."
+
+#: data/achievements.json:achievements[anvil_home_light].name
+msgid "The Way Home"
+msgstr "El camino a casa"
+
+#: data/achievements.json:achievements[anvil_home_light].desc
+msgid "Cast the five rings on Anvil and light the home light."
+msgstr "Funde los cinco anillos en Anvil y enciende la luz del hogar."
+
+#: data/achievements.json:achievements[anvil_bases].name
+msgid "The Whole Works"
+msgstr "Toda la fábrica"
+
+#: data/achievements.json:achievements[anvil_bases].desc
+msgid "Wake every base on Anvil."
+msgstr "Despierta todas las bases de Anvil."
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."

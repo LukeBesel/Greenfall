@@ -2058,7 +2058,7 @@ msgstr ""
 "\n"
 "Ñîĝĥţ 1,307. Ţŕàîñ ĥàļƒ màðé ûþ. Ţôļð ţô šţàý àţ mý ðéšķ àñð çôûñţ. Î šţîļļ ŕôļļ ţĥé éñĝîñé ôûţ àñð bàçķ, šô ţĥé ŵĥééļš šţàý ŕôûñð. Fôŕ ŵĥôévéŕ ƒîñðš ţĥîš: šôîļ, ŵàţéŕ, šàþļîñĝš, ĝļàšš. Ţĥàñķ ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/ochre/hubs.gd:373 data/planets/ochre/chapters.json:chapters[load_42].title
+#: planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name data/planets/ochre/chapters.json:chapters[load_42].title
 msgid "Load 42"
 msgstr "[Ļôàð 42 ~]"
 
@@ -8550,19 +8550,19 @@ msgstr "[Ţĥé ñîĝĥţ ýôû ƒéļļ, ţĥéŕé ŵàš ôñé ļîĝĥţ 
 msgid "Tonight I tried to count them, Lumi. I lost count."
 msgstr "[Ţôñîĝĥţ Î ţŕîéð ţô çôûñţ ţĥém, Ļûmî. Î ļôšţ çôûñţ. ~~~~~~~~~~~~~~~]"
 
-#: systems/achievements.gd:275
+#: systems/achievements.gd:313
 msgid "%d achievements unlocked. See them in the Codex ({open_juno})."
 msgstr "[%d àçĥîévéméñţš ûñļôçķéð. Šéé ţĥém îñ ţĥé Çôðéx ({open_juno}). ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/achievements.gd:282 ui/subtitles.gd:900
+#: systems/achievements.gd:320 ui/subtitles.gd:900
 msgid "Achievement: %s. %s"
 msgstr "[Àçĥîévéméñţ: %s. %s ~~~~]"
 
-#: systems/achievements.gd:289
+#: systems/achievements.gd:327
 msgid "Codex: %d new entries."
 msgstr "[Çôðéx: %d ñéŵ éñţŕîéš. ~~~~~]"
 
-#: systems/achievements.gd:292
+#: systems/achievements.gd:330
 msgid "Codex entry: %s"
 msgstr "[Çôðéx éñţŕý: %s ~~]"
 
@@ -16298,6 +16298,98 @@ msgstr "[Ļôçàļ Çĥàmþîôñ ~~]"
 #: data/achievements.json:achievements[races_planet].desc
 msgid "Win every race on one planet."
 msgstr "[Ŵîñ évéŕý ŕàçé ôñ ôñé þļàñéţ. ~~~~~~~]"
+
+#: data/achievements.json:achievements[ochre_lamp_line].name
+msgid "Leave the Lights On"
+msgstr "[Ļéàvé ţĥé Ļîĝĥţš Ôñ ~~~~]"
+
+#: data/achievements.json:achievements[ochre_lamp_line].desc
+msgid "Switch on Sam's lamp line on Ochre."
+msgstr "[Šŵîţçĥ ôñ Šàm'š ļàmþ ļîñé ôñ Ôçĥŕé. ~~~~~~~~~]"
+
+#: data/achievements.json:achievements[ochre_load_42].desc
+msgid "Bring OH-7 his last load on Ochre: a whole garden."
+msgstr "[Bŕîñĝ ÔĤ-7 ĥîš ļàšţ ļôàð ôñ Ôçĥŕé: à ŵĥôļé ĝàŕðéñ. ~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[ochre_photos].name
+msgid "Where Sam Stood"
+msgstr "[Ŵĥéŕé Šàm Šţôôð ~~]"
+
+#: data/achievements.json:achievements[ochre_photos].desc
+msgid "Find all six places on Ochre where Sam took his pictures."
+msgstr "[Fîñð àļļ šîx þļàçéš ôñ Ôçĥŕé ŵĥéŕé Šàm ţôôķ ĥîš þîçţûŕéš. ~~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[tidewell_whale].name
+msgid "Safe Journey"
+msgstr "[Šàƒé Ĵôûŕñéý ~]"
+
+#: data/achievements.json:achievements[tidewell_whale].desc
+msgid "Bring the whale on Tidewell to deep water."
+msgstr "[Bŕîñĝ ţĥé ŵĥàļé ôñ Ţîðéŵéļļ ţô ðééþ ŵàţéŕ. ~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[tidewell_bell].name
+msgid "Everyone Got Home"
+msgstr "[Évéŕýôñé Ĝôţ Ĥômé ~~~]"
+
+#: data/achievements.json:achievements[tidewell_bell].desc
+msgid "Hang the Marigold's bell at the Old Ferry Dock on Tidewell."
+msgstr "[Ĥàñĝ ţĥé Màŕîĝôļð'š béļļ àţ ţĥé Ôļð Féŕŕý Ðôçķ ôñ Ţîðéŵéļļ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[tidewell_storm].name
+msgid "After the Storm"
+msgstr "[Àƒţéŕ ţĥé Šţôŕm ~~]"
+
+#: data/achievements.json:achievements[tidewell_storm].desc
+msgid "Sit out the storm on Tidewell and hang up Ruth's lantern."
+msgstr "[Šîţ ôûţ ţĥé šţôŕm ôñ Ţîðéŵéļļ àñð ĥàñĝ ûþ Ŕûţĥ'š ļàñţéŕñ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[rime_hall].name
+msgid "A Seat at the Table"
+msgstr "[À Šéàţ àţ ţĥé Ţàbļé ~~~~]"
+
+#: data/achievements.json:achievements[rime_hall].desc
+msgid "Build the midwinter hall on Rime and sit down at the long table."
+msgstr "[Bûîļð ţĥé mîðŵîñţéŕ ĥàļļ ôñ Ŕîmé àñð šîţ ðôŵñ àţ ţĥé ļôñĝ ţàbļé. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[rime_lake].name
+msgid "What the Lake Says"
+msgstr "[Ŵĥàţ ţĥé Ļàķé Šàýš ~~~]"
+
+#: data/achievements.json:achievements[rime_lake].desc
+msgid "Skate the old lines on Rime, then listen to the lake."
+msgstr "[Šķàţé ţĥé ôļð ļîñéš ôñ Ŕîmé, ţĥéñ ļîšţéñ ţô ţĥé ļàķé. ~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[rime_bases].name
+msgid "Warm Windows"
+msgstr "[Ŵàŕm Ŵîñðôŵš ~]"
+
+#: data/achievements.json:achievements[rime_bases].desc
+msgid "Wake every base on Rime."
+msgstr "[Ŵàķé évéŕý bàšé ôñ Ŕîmé. ~~~~~]"
+
+#: data/achievements.json:achievements[anvil_nine].name
+msgid "The Ninth Engine"
+msgstr "[Ţĥé Ñîñţĥ Éñĝîñé ~~~]"
+
+#: data/achievements.json:achievements[anvil_nine].desc
+msgid "Drive the garden train on Anvil and read the driver's book."
+msgstr "[Ðŕîvé ţĥé ĝàŕðéñ ţŕàîñ ôñ Àñvîļ àñð ŕéàð ţĥé ðŕîvéŕ'š bôôķ. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[anvil_home_light].name
+msgid "The Way Home"
+msgstr "[Ţĥé Ŵàý Ĥômé ~]"
+
+#: data/achievements.json:achievements[anvil_home_light].desc
+msgid "Cast the five rings on Anvil and light the home light."
+msgstr "[Çàšţ ţĥé ƒîvé ŕîñĝš ôñ Àñvîļ àñð ļîĝĥţ ţĥé ĥômé ļîĝĥţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/achievements.json:achievements[anvil_bases].name
+msgid "The Whole Works"
+msgstr "[Ţĥé Ŵĥôļé Ŵôŕķš ~~]"
+
+#: data/achievements.json:achievements[anvil_bases].desc
+msgid "Wake every base on Anvil."
+msgstr "[Ŵàķé évéŕý bàšé ôñ Àñvîļ. ~~~~~~]"
 
 #: data/banter.json:moments[nine_lefts].beats[0].lumi
 msgid "Nine boots so far. All left."
