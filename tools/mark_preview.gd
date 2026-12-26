@@ -56,6 +56,7 @@ func _run() -> void:
 	if wren != null:
 		wren.line_out.connect(func(text: String, _stage: int) -> void: print("[mark] WREN: %s" % text))
 	EventBus.toast.connect(func(text: String, kind: String) -> void: print("[mark] message bar (%s): %s" % [kind, text]))
+	RenderingServer.render_loop_enabled = not DevHooks.has("mark-shots")  # drawn only for its pictures: far quicker without a graphics card
 	await _go_there()
 	_ground()
 	var s: Dictionary = CleanMarks.st()  # everything below it is behind him, it is the next to come
@@ -66,7 +67,10 @@ func _run() -> void:
 	s["called"] = []
 	marks.clock = CleanMarks.SETTLE_S + 1.0
 	marks.set_process(true)
-	await _until(func() -> bool: return marks.playing_id == id, 90.0)
+	await _until(func() -> bool: return marks.playing_id == id, 300.0)  # after a landing WREN has a lot to say
+	if marks.playing_id != id and not id in (s["seen"] as Array):
+		print("[mark] it waits: free %s, quiet %s, surprise '%s', clock %.0f, reached %s, sees %s, base %s, line %s" % [marks.play_free(), marks.quiet(),
+			Surprises.on(world), marks.clock, marks.reached(id), marks._sees(mark(), lumi.global_position), marks.can_stand(mark()), marks._can_say(mark())])
 	check("it plays when nothing else is going on", marks.playing_id == id or id in (s["seen"] as Array))
 	for gap: float in [0.3, 1.2, 2.0, 3.0]:
 		await wait(gap)
@@ -218,9 +222,13 @@ func picture(eye: Variant = null, at: Variant = null) -> void:
 		cam.far = 7000.0
 		cam.look_at_from_position(eye, at, (at as Vector3).normalized())
 		cam.make_current()
+	RenderingServer.render_loop_enabled = true
+	if cam != null:
 		await wait(0.6)
-	await RenderingServer.frame_post_draw
+	for i: int in 4:  # the first ones after a pause still upload what is new
+		await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_jpg("%s/%s_%02d.jpg" % [out, DevHooks.get_s("mark", "x"), _shots])
+	RenderingServer.render_loop_enabled = false
 	_shots += 1
 	if cam != null:
 		cam.queue_free()
