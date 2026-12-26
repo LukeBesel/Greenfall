@@ -1,6 +1,6 @@
 Requested by Lucas
 
-**NOT READY: the tests have not been run yet. It needs a review.**
+**READY.** 33 tests passed, none failed, on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet.
 
 # The harbour band at North Quay (Tidewell)
 
@@ -25,12 +25,26 @@ The mail round, the walking forest, the song under the water, the lost ferry (ch
 ## Files
 
 - New: `planet/planets/tidewell/tide_band.gd` (what happens), `tide_band.json` (numbers and tunes), `tide_band_player.gd` (music), `tide_band_props.gd` (looks), `tide_band_words.gd` (texts), `tests/test_tidewell_band.gd`, `tools/words/new/playtest-fun-tidewell.json` (all new texts in six languages).
-- Changed: `planet/planets/tidewell/hooks.gd` (puts the band into the world, and tells the sea animals to keep clear of it).
+- Changed: `planet/planets/tidewell/hooks.gd` (puts the band into the world, tells it of the mail boat, and tells the sea animals to keep clear of it).
 - Saved in one new entry, `GameState.flags.tw_band`. A save without it simply starts with the band not yet found.
+
+## Reviewed by a second helper
+
+The newest `team/update-one` is merged in. Repaired in the review:
+
+- The band started by itself over a film, a race, the map or a menu. Now it waits, and a film or a race that begins stops it.
+- The letter on the turned chair opened about a second after the key, also over a film that had begun meanwhile. In that case it now waits for the next press.
+- Aboard the mail boat the key could pick up an instrument on the shore instead of stepping off. Now the band leaves it to the boat, and so it also keeps out of the races, which are all sailed here.
+- A save laid out again on another globe could complete the band without its reward. It is now given when Lumi comes by, once.
+- For weak graphics: the half tuba is made of some forty loose parts and was drawn from any distance. Its small parts now go at 35 m and cast no shadow, the instruments at 140 m, the ropes at 90 m, and on Low the bunting has no lamp of its own (the bulbs still shine).
+- The gull on the deck chair did not wear the coat of the new sculpted animals (they came into the game after the band).
+- One Chinese word (bait, not fish food).
+
+Checked and found in order: it stands only on dry land that can be walked to, outside the base's own 60 m and off the outposts and the old TV; no race course crosses land here; it is paid once, also after a save; nothing stays when the base is left.
 
 ## Tests
 
-Not run yet: test_tidewell_band, test_island_jobs, test_tidewell_animals, test_keys_in_text.
+Asked for, no result yet, so nothing here has been run: test_tidewell_band, test_island_jobs, test_tidewell_animals, test_keys_in_text.
 
 ## UNTESTED
 

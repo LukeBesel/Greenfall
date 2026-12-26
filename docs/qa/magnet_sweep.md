@@ -6,7 +6,7 @@ These checks used Godot 4.7.2 on Linux, headless, on 12 December 2026. Times are
 
 ## A crew bale at Landing Yard
 
-The [normal-speed route](../PACING.md) used Verdance seed 4471. Personal sales stood at nine from the first hire through the first automatic delivery. Three controller input runs had 10, 14 and 14 personal sales by the first hire. A fourth run timing the presses made 24 of 25 bales Perfect and sold 16.
+The [normal-speed route](../archive/PACING_2026-12-13.md#normal-speed-input-walk--december-1112-central) used Verdance seed 4471. Personal sales stood at nine from the first hire through the first automatic delivery. Three controller input runs had 10, 14 and 14 personal sales by the first hire. A fourth run timing the presses made 24 of 25 bales Perfect and sold 16.
 
 The [guide test](../../tests/test_glim_guide.gd) covers Juno's pickup cue before the first Haul Bug. Juno mentions the tenth sale only when Lumi can pick up a crew bale and needs exactly one sale for that unfinished goal. She uses the normal pickup line at other counts. Hiring a Haul Bug retires the cue.
 

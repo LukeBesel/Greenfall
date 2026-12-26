@@ -135,7 +135,8 @@
 			"100f",
 			"f",
 			"2000101f",
-			"1007"
+			"1007",
+			"2000100f"
 		],
 		"{\"normal_enabled\":true,\"uv1_triplanar\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
 			"101f",
@@ -192,7 +193,26 @@
 			"100f",
 			"2000101f",
 			"1007",
-			"f"
+			"f",
+			"2000100f"
+		],
+		"res://art/shaders/shuttle_decal.gdshader": [
+			"2000101f"
+		],
+		"res://art/shaders/shuttle_hull.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"res://art/shaders/shuttle_metal.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"res://art/shaders/shuttle_tile.gdshader": [
+			"2000100f",
+			"100f"
+		],
+		"{\"rim_enabled\":true,\"transparency\":1}": [
+			"2000100f"
 		]
 	},
 	"later_materials": [
@@ -352,11 +372,37 @@
 			"uv1_triplanar": true,
 			"vertex_color_is_srgb": true,
 			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_keep_scale": true,
+			"billboard_mode": 3,
+			"cull_mode": 2,
+			"disable_receive_shadows": true,
+			"proximity_fade_enabled": true,
+			"shading_mode": 2,
+			"specular_mode": 2,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"billboard_mode": 3,
+			"cull_mode": 2,
+			"shading_mode": 0,
+			"transparency": 1,
+			"vertex_color_use_as_albedo": true
+		},
+		{
+			"blend_mode": 1,
+			"disable_fog": true,
+			"disable_receive_shadows": true,
+			"shading_mode": 0,
+			"transparency": 1
 		}
 	],
 	"later_shaders": [
 		"res://art/shaders/ark_dome.gdshader",
 		"res://art/shaders/ark_hull.gdshader",
+		"res://art/shaders/bot_face.gdshader",
 		"res://art/shaders/fauna.gdshader",
 		"res://art/shaders/holo_panel.gdshader",
 		"res://art/shaders/hologram.gdshader",
@@ -364,10 +410,17 @@
 		"res://art/shaders/race_arrows.gdshader",
 		"res://art/shaders/race_beam.gdshader",
 		"res://art/shaders/rain_puddle.gdshader",
+		"res://art/shaders/rocket_plume.gdshader",
+		"res://art/shaders/shuttle_decal.gdshader",
+		"res://art/shaders/shuttle_hull.gdshader",
+		"res://art/shaders/shuttle_metal.gdshader",
+		"res://art/shaders/shuttle_scorch.gdshader",
+		"res://art/shaders/shuttle_tile.gdshader",
 		"res://art/shaders/snow_flake.gdshader",
 		"res://art/shaders/space_atmosphere.gdshader",
 		"res://art/shaders/space_planet.gdshader",
 		"res://art/shaders/town_turf.gdshader",
+		"res://art/shaders/vapour_puff.gdshader",
 		"res://art/shaders/weather_drift.gdshader",
 		"res://art/shaders/weather_veil.gdshader",
 		"res://art/shaders/weather_verdance_mist.gdshader",

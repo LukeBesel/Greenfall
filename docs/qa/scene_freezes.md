@@ -40,6 +40,8 @@ The garden before gives the MacBook's own count (18 draw, 18 special). Pictures 
 
 All of it is in the parts that are made in play, 8 s after loading, one at a time (`later_shaders`, `later_materials` and the new `later_layouts`). The loading lists got nothing new, so the loading screen has nothing more to wait for.
 
+**The rocket** (24 Dec 2026). The first one stopped the game for 11.7 s on the 2019 MacBook, and for 3.6 s at the first lift-off on the lead's M5. Nothing of it is in the world until it is built, and nothing had prepared it. The audit builds it too now: new, crashed, patched, mended, Mk I to VII, and the dust and smoke of its first flight. `RobotsAhead` also draws the new one ahead, and reads its model on a thread.
+
 ## The first start
 
 The first launch prepares 120 shaders before the build and waits 45 s for them at most. What isn't done by then is not skipped: it goes on beside the build. But the list was in no order, all shaders came before any pipeline, and so a wait that ran out could leave the ground or Lumi unprepared.

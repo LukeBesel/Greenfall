@@ -92,11 +92,7 @@ static func trace(caption: String, colors: Array, robots: int) -> Node3D:
 				_p(parts, ProcMesh.cyl(0.055, 0.055, 0.025, 8), at + Vector3(0, y, 0), DARK)
 		else:
 			_p(parts, flag, at, Color(str(colors[k % colors.size()])), Vector3(0, 12.0 * sin(k * 2.1), 7.0 * sin(k * 1.7)))
-	# The frame stands on a post of its own at the right end.
-	var f := Vector3(HALF_W + 0.05, 1.3, BACK_Z + 0.35)
-	_p(parts, ProcMesh.box(Vector3(0.07, 1.0, 0.07)), Vector3(f.x, 0.5, f.z - 0.04), WOOD.darkened(0.15))
-	_p(parts, ProcMesh.box(Vector3(1.06, 0.78, 0.05)), f, WOOD)
-	_p(parts, ProcMesh.box(Vector3(0.94, 0.66, 0.02)), f + Vector3(0, 0, 0.025), CREAM)
+	var pic := frame(parts, Vector3(HALF_W + 0.05, 1.3, BACK_Z + 0.35), caption, colors, robots)  # at the right end
 	var solid := _merged(parts)
 	solid.name = "Bunting"
 	n.add_child(solid)
@@ -104,10 +100,21 @@ static func trace(caption: String, colors: Array, robots: int) -> Node3D:
 	lit.name = "Lanterns"
 	lit.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	n.add_child(lit)
+	n.add_child(pic)
+	EggProps.collider(n, Vector3(0.2, 2.6, 0.2), Vector3(-HALF_W, 1.3, BACK_Z))
+	EggProps.collider(n, Vector3(1.1, 2.6, 0.5), Vector3(HALF_W, 1.3, BACK_Z + 0.2))
+	return n
+
+
+## The photo's frame on a post of its own, its middle at `f`: the wood goes into `parts`, the picture with its
+## caption comes back, for the trace to hold as its child "Photo".
+static func frame(parts: Array, f: Vector3, caption: String, colors: Array, robots: int) -> Node3D:
+	_p(parts, ProcMesh.box(Vector3(0.07, 1.0, 0.07)), Vector3(f.x, 0.5, f.z - 0.04), WOOD.darkened(0.15))
+	_p(parts, ProcMesh.box(Vector3(1.06, 0.78, 0.05)), f, WOOD)
+	_p(parts, ProcMesh.box(Vector3(0.94, 0.66, 0.02)), f + Vector3(0, 0, 0.025), CREAM)
 	var pic := _photo(robots, colors)
 	pic.name = "Photo"
 	pic.position = f + Vector3(0, 0.05, 0.04)
-	n.add_child(pic)
 	var l := EggProps.label(caption, 30, Color(0.22, 0.17, 0.12), Vector3(0, -0.3, 0.012))
 	l.pixel_size = 0.0019
 	l.width = 480
@@ -115,9 +122,7 @@ static func trace(caption: String, colors: Array, robots: int) -> Node3D:
 	l.line_spacing = -6.0
 	l.visibility_range_end = 14.0
 	pic.add_child(l)
-	EggProps.collider(n, Vector3(0.2, 2.6, 0.2), Vector3(-HALF_W, 1.3, BACK_Z))
-	EggProps.collider(n, Vector3(1.1, 2.6, 0.5), Vector3(HALF_W, 1.3, BACK_Z + 0.2))
-	return n
+	return pic
 
 
 ## The group photo, in relief: dusk behind, a line of little robots, and Lumi in front of them.
@@ -156,34 +161,12 @@ static func party(d: Dictionary) -> Node3D:
 	var lit: Array = []
 	var side: bool = str(d.get("layout", "arc")) != "arc"
 	var t := Vector3(-2.3, 0, TABLE_Z + 0.55) if side else Vector3(0, 0, TABLE_Z)
-	# The table: two crates and a board with a cloth on it.
-	for x: float in [-0.48, 0.48]:
-		_p(p, ProcMesh.box(Vector3(0.5, TABLE_H - 0.06, 0.5)), t + Vector3(x, (TABLE_H - 0.06) * 0.5, 0), WOOD.darkened(0.1))
-		for y: float in [0.1, 0.28, 0.46]:
-			_p(p, ProcMesh.box(Vector3(0.53, 0.12, 0.53)), t + Vector3(x, y, 0), WOOD.lightened(0.05 * y))
-	_p(p, ProcMesh.box(Vector3(1.6, 0.05, 0.72)), t + Vector3(0, TABLE_H - 0.03, 0), WOOD)
-	_p(p, ProcMesh.box(Vector3(1.1, 0.012, 0.75)), t + Vector3(0, TABLE_H, 0), CREAM)
-	for z: float in [-0.376, 0.376]:
-		_p(p, ProcMesh.box(Vector3(1.1, 0.17, 0.012)), t + Vector3(0, TABLE_H - 0.08, z), CREAM)
-		_p(p, ProcMesh.box(Vector3(1.1, 0.03, 0.014)), t + Vector3(0, TABLE_H - 0.15, z), RED)
-	var top: Vector3 = t + Vector3(0, TABLE_H + 0.006, 0)
+	var top: Vector3 = table(p, t)
 	_food(str(d.get("table", "")), top, p, lit)
 	if str(d.get("table", "")) not in ["bolts", "glasses"]:
 		_bolts(top + Vector3(0.52, 0, 0.12), 0.8, p)
 	_extra(str(d.get("extra", "")), t, n, p, lit)
-	# The camera, on three legs.
-	var c := Vector3(2.35, 1.0, 2.5)
-	for k: int in 3:
-		_rod(p, c, Vector3(c.x + 0.34 * cos(TAU * k / 3.0 + 0.5), 0, c.z + 0.34 * sin(TAU * k / 3.0 + 0.5)), 0.018, DARK)
-	var turn := Vector3(0, rad_to_deg(atan2(-c.x, -c.z - 0.3)), 0)
-	var cam := Basis.from_euler(turn * PI / 180.0)
-	_p(p, ProcMesh.box(Vector3(0.26, 0.19, 0.15)), c + Vector3(0, 0.1, 0), Color(0.34, 0.24, 0.17), turn)
-	_p(p, ProcMesh.cyl(0.06, 0.07, 0.12, 12), c + Vector3(0, 0.1, 0) + cam * Vector3(0, 0, 0.11), STEEL, turn + Vector3(90, 0, 0))
-	_p(p, ProcMesh.cyl(0.085, 0.03, 0.05, 12), c + cam * Vector3(0.1, 0.27, 0.03), STEEL.lightened(0.3), turn + Vector3(90, 0, 0))
-	var flash := Node3D.new()
-	flash.name = "Flash"
-	flash.position = c + cam * Vector3(0.1, 0.3, 0.2)
-	n.add_child(flash)
+	camera(n, p, Vector3(2.35, 1.0, 2.5))
 	_p(p, ProcMesh.box(Vector3(0.42, 0.3, 0.42)), t + Vector3(1.12, 0.15, 0.1), WOOD)  # the gnome's crate
 	n.add_child(_merged(p, 0.7))
 	if not lit.is_empty():
@@ -195,6 +178,35 @@ static func party(d: Dictionary) -> Node3D:
 	n.add_child(g)
 	EggProps.collider(n, Vector3(2.0, 0.9, 0.8), t + Vector3(0.2, 0.45, 0.03))
 	return n
+
+
+## The party table at `t`, two crates and a board with a cloth on it. Gives the middle of its top.
+static func table(p: Array, t: Vector3) -> Vector3:
+	for x: float in [-0.48, 0.48]:
+		_p(p, ProcMesh.box(Vector3(0.5, TABLE_H - 0.06, 0.5)), t + Vector3(x, (TABLE_H - 0.06) * 0.5, 0), WOOD.darkened(0.1))
+		for y: float in [0.1, 0.28, 0.46]:
+			_p(p, ProcMesh.box(Vector3(0.53, 0.12, 0.53)), t + Vector3(x, y, 0), WOOD.lightened(0.05 * y))
+	_p(p, ProcMesh.box(Vector3(1.6, 0.05, 0.72)), t + Vector3(0, TABLE_H - 0.03, 0), WOOD)
+	_p(p, ProcMesh.box(Vector3(1.1, 0.012, 0.75)), t + Vector3(0, TABLE_H, 0), CREAM)
+	for z: float in [-0.376, 0.376]:
+		_p(p, ProcMesh.box(Vector3(1.1, 0.17, 0.012)), t + Vector3(0, TABLE_H - 0.08, z), CREAM)
+		_p(p, ProcMesh.box(Vector3(1.1, 0.03, 0.014)), t + Vector3(0, TABLE_H - 0.15, z), RED)
+	return t + Vector3(0, TABLE_H + 0.006, 0)
+
+
+## The camera on its three legs, looking at the middle; it stands in `p`, and "Flash" goes under `n`.
+static func camera(n: Node3D, p: Array, c: Vector3) -> void:
+	for k: int in 3:
+		_rod(p, c, Vector3(c.x + 0.34 * cos(TAU * k / 3.0 + 0.5), 0, c.z + 0.34 * sin(TAU * k / 3.0 + 0.5)), 0.018, DARK)
+	var turn := Vector3(0, rad_to_deg(atan2(-c.x, -c.z - 0.3)), 0)
+	var cam := Basis.from_euler(turn * PI / 180.0)
+	_p(p, ProcMesh.box(Vector3(0.26, 0.19, 0.15)), c + Vector3(0, 0.1, 0), Color(0.34, 0.24, 0.17), turn)
+	_p(p, ProcMesh.cyl(0.06, 0.07, 0.12, 12), c + Vector3(0, 0.1, 0) + cam * Vector3(0, 0, 0.11), STEEL, turn + Vector3(90, 0, 0))
+	_p(p, ProcMesh.cyl(0.085, 0.03, 0.05, 12), c + cam * Vector3(0.1, 0.27, 0.03), STEEL.lightened(0.3), turn + Vector3(90, 0, 0))
+	var flash := Node3D.new()
+	flash.name = "Flash"
+	flash.position = c + cam * Vector3(0.1, 0.3, 0.2)
+	n.add_child(flash)
 
 
 static func _candle(at: Vector3, h: float, p: Array, lit: Array) -> void:

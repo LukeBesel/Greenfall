@@ -19,6 +19,7 @@ func before_each() -> void:
 	_stats = GameState.stats.duplicate(true)
 	GameState.orbit = {"schema": 1}
 	HubPlan.active_planet = "verdance"
+	SiteReach.play_budget(get_tree(), 0)  # a base built in an earlier test file leaves the slices of play on
 
 
 func after_each() -> void:
