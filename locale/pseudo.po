@@ -207,7 +207,7 @@ msgstr "[Ţôôļ: ŵàţéŕ ~]"
 msgid "Open Juno"
 msgstr "[Ôþéñ Ĵûñô ~]"
 
-#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:439
+#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:446
 #: ui/juno_hub.gd:20 ui/mouse_bar.gd:13
 msgid "Goals"
 msgstr "[Ĝôàļš ~]"
@@ -7256,7 +7256,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "[Àšļééþ: %d ôƒ %d ĥéxéš çļéàñ ~~~~~~~]"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:485 ui/system_map.gd:943
+#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "[%d ôƒ %d bàšéš çļéàñ ~~~~]"
 
@@ -8105,7 +8105,7 @@ msgid "%s · Next job"
 msgstr "[%s · Ñéxţ ĵôb ~~]"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:509 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:516 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "[%s%% çļéàñ ~]"
@@ -11281,7 +11281,7 @@ msgstr "[Ñéŵ ÇÐ: %s bý %s ~~~]"
 msgid "New CD: %s by %s, from %s"
 msgstr "[Ñéŵ ÇÐ: %s bý %s, ƒŕôm %s ~~~~~~]"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:127
 msgid "by %s"
 msgstr "[bý %s ~]"
 
@@ -12612,7 +12612,7 @@ msgstr "[Ôþéñš ~]"
 msgid "Research"
 msgstr "[Ŕéšéàŕçĥ ~]"
 
-#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:523
+#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:530
 msgid "Base level %d"
 msgstr "[Bàšé ļévéļ %d ~~]"
 
@@ -13016,8 +13016,8 @@ msgid "In Lumi's collection."
 msgstr "[Îñ Ļûmî'š çôļļéçţîôñ. ~~~~]"
 
 #: ui/codex_screen.gd:984
-msgid "Keep exploring."
-msgstr "[Ķééþ éxþļôŕîñĝ. ~~]"
+msgid "Follow your goals to reach this planet."
+msgstr "[Fôļļôŵ ýôûŕ ĝôàļš ţô ŕéàçĥ ţĥîš þļàñéţ. ~~~~~~~~~~~]"
 
 #: ui/codex_screen.gd:989
 msgid "The Museum: built"
@@ -13415,83 +13415,87 @@ msgstr "[BÀĻÉ ~]"
 msgid "NEXT"
 msgstr "[ÑÉXŢ ~]"
 
-#: ui/extras_cd_list.gd:32
+#: ui/extras_cd_list.gd:33
+msgid "Keep scooping trash in Landing Yard to find your first CD."
+msgstr "[Ķééþ šçôôþîñĝ ţŕàšĥ îñ Ļàñðîñĝ Ýàŕð ţô ƒîñð ýôûŕ ƒîŕšţ ÇÐ. ~~~~~~~~~~~~~~~~~]"
+
+#: ui/extras_cd_list.gd:34
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "[Ûšé ţĥé ÇÐ þļàýéŕ àţ bàšé ôŕ ƒîţ Ĵûñô’š Mûšîç ûþĝŕàðé. ~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:42
+#: ui/extras_cd_list.gd:45
 msgid "Hidden under the trash in %s"
 msgstr "[Ĥîððéñ ûñðéŕ ţĥé ţŕàšĥ îñ %s ~~~~~~~]"
 
-#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:611
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:611
 msgid "Found on %s"
 msgstr "[Fôûñð ôñ %s ~]"
 
-#: ui/extras_cd_list.gd:83
+#: ui/extras_cd_list.gd:86
 msgid "CDS  ·  %d / %d"
 msgstr "[ÇÐŠ  ·  %d / %d ~~]"
 
-#: ui/extras_cd_list.gd:84 ui/extras_cd_list.gd:138 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:141 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "[Šĥûƒƒļé ~]"
 
-#: ui/extras_cd_list.gd:84
+#: ui/extras_cd_list.gd:87
 msgid "All your CDs, at random"
 msgstr "[Àļļ ýôûŕ ÇÐš, àţ ŕàñðôm ~~~~~]"
 
-#: ui/extras_cd_list.gd:90
+#: ui/extras_cd_list.gd:93
 msgid "CD player: shuffle"
 msgstr "[ÇÐ þļàýéŕ: šĥûƒƒļé ~~~]"
 
-#: ui/extras_cd_list.gd:107
+#: ui/extras_cd_list.gd:110
 msgid "Not found yet: %s."
 msgstr "[Ñôţ ƒôûñð ýéţ: %s. ~~~]"
 
-#: ui/extras_cd_list.gd:113
+#: ui/extras_cd_list.gd:116
 msgid "Now playing: %s by %s"
 msgstr "[Ñôŵ þļàýîñĝ: %s bý %s ~~~~]"
 
-#: ui/extras_cd_list.gd:122
+#: ui/extras_cd_list.gd:125
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "[ÇÐ ÇÀŠÉ  ·  ŠÇŔÀŢÇĤÉÐ, ÔÑÉ ÞĻÀÝ ÉÀÇĤ  ·  %d / %d ~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:748
+#: ui/extras_cd_list.gd:127 ui/tunes_picker.gd:748
 msgid "Play once: %s"
 msgstr "[Þļàý ôñçé: %s ~~]"
 
-#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:639
+#: ui/extras_cd_list.gd:134 ui/tunes_picker.gd:639
 msgid "NOW PLAYING"
 msgstr "[ÑÔŴ ÞĻÀÝÎÑĜ ~]"
 
-#: ui/extras_cd_list.gd:146
+#: ui/extras_cd_list.gd:149
 msgid "Turn off (back to the day's music)"
 msgstr "[Ţûŕñ ôƒƒ (bàçķ ţô ţĥé ðàý'š mûšîç) ~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:148
+#: ui/extras_cd_list.gd:151
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "[Ţĥé ÇÐ þļàýéŕ ĝôéš qûîéţ. Ţĥé ðàý'š mûšîç çôméš bàçķ. ~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:152
+#: ui/extras_cd_list.gd:155
 msgid "The day's music"
 msgstr "[Ţĥé ðàý'š mûšîç ~~]"
 
-#: ui/extras_cd_list.gd:153
+#: ui/extras_cd_list.gd:156
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "[Ýôûŕ ÇÐš çômé ôñ ñôŵ àñð ţĥéñ ŵĥîļé ýôû ŵôŕķ, ŵîţĥ qûîéţ îñ béţŵééñ. Þîçķ ôñé ĥéŕé, ôŕ Šĥûƒƒļé, ţô þļàý ţĥém bàçķ ţô bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:160
 msgid "Press %s anywhere for the radio."
 msgstr "[Þŕéšš %s àñýŵĥéŕé ƒôŕ ţĥé ŕàðîô. ~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:159
+#: ui/extras_cd_list.gd:162
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "[Ţĥé mûšîç çôméš ƒŕôm ţĥé ÇÐ þļàýéŕ, šô îţ'š šôƒţéŕ ƒàŕ àŵàý ƒŕôm îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "[Ýôû ƒîñð ñéŵ ÇÐš ûñðéŕ ţĥé ţŕàšĥ àš ýôû çļéàñ. ~~~~~~~~~~~~~]"
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "[Ýôû ƒîñð ñéŵ ÇÐš ûñðéŕ ţĥé ţŕàšĥ àš ýôû çļéàñ. Éàçĥ þļàñéţ ĥîðéš îţš ôŵñ. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
@@ -13965,17 +13969,25 @@ msgstr "[[k]Ðŕàĝ ţô šþîñ   ·   Šçŕôļļ ţô žôôm   ·   [/k][
 msgid "Open the map"
 msgstr "[Ôþéñ ţĥé màþ ~]"
 
-#: ui/goals_page.gd:337
+#: ui/goals_page.gd:341
+msgid "Follow the prompts on screen to get started."
+msgstr "[Fôļļôŵ ţĥé þŕômþţš ôñ šçŕééñ ţô ĝéţ šţàŕţéð. ~~~~~~~~~~~~]"
+
+#: ui/goals_page.gd:344
 msgid "Every goal here is done."
 msgstr "[Évéŕý ĝôàļ ĥéŕé îš ðôñé. ~~~~~]"
 
-#: ui/goals_page.gd:437
+#: ui/goals_page.gd:345
+msgid "Open the Codex to see what you've found."
+msgstr "[Ôþéñ ţĥé Çôðéx ţô šéé ŵĥàţ ýôû'vé ƒôûñð. ~~~~~~~~~~~]"
+
+#: ui/goals_page.gd:444
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
 msgstr[0] "[%d môŕé šţéþ îñ ţĥîš çĥàþţéŕ ~~~~~~~]"
 msgstr[1] "[%d môŕé šţéþš îñ ţĥîš çĥàþţéŕ ~~~~~~~]"
 
-#: ui/goals_page.gd:439
+#: ui/goals_page.gd:446
 msgid "This chapter"
 msgstr "[Ţĥîš çĥàþţéŕ ~]"
 
@@ -16399,8 +16411,8 @@ msgid "You stand on %s."
 msgstr "[Ýôû šţàñð ôñ %s. ~~~]"
 
 #: ui/telescope_view.gd:514
-msgid "%s: no robots of yours there yet."
-msgstr "[%s: ñô ŕôbôţš ôƒ ýôûŕš ţĥéŕé ýéţ. ~~~~~~~~~]"
+msgid "Land there first, then come back here to watch."
+msgstr "[Ļàñð ţĥéŕé ƒîŕšţ, ţĥéñ çômé bàçķ ĥéŕé ţô ŵàţçĥ. ~~~~~~~~~~~~~]"
 
 #: ui/telescope_view.gd:528
 msgid "unknown"
@@ -16478,8 +16490,21 @@ msgstr ""
 "\n"
 "[ÇÀŔÉ ÞÀÇĶÀĜÉ  %d:%02d ļéƒţ ~~~~~~]"
 
-#. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:737
+#: ui/telescope_view.gd:739
+msgid "No crew report is available for this planet."
+msgstr "[Ñô çŕéŵ ŕéþôŕţ îš àvàîļàbļé ƒôŕ ţĥîš þļàñéţ. ~~~~~~~~~~~~]"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:742
+msgid ""
+"Fly there and build a robot at the Bot Bay.\n"
+"Waiting for you: %s%s"
+msgstr ""
+"[Fļý ţĥéŕé àñð bûîļð à ŕôbôţ àţ ţĥé Bôţ Bàý.\n"
+"Ŵàîţîñĝ ƒôŕ ýôû: %s%s ~~~~~~~~~~~~~~~~~~~~]"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:745
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -16487,23 +16512,23 @@ msgstr ""
 "[Ýôûŕ ŕôbôţš ţĥéŕé ŵôŕķ ŵĥîļé ýôû þļàý ĥéŕé.\n"
 "Ŵàîţîñĝ ƒôŕ ýôû: %s%s ~~~~~~~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:740
+#: ui/telescope_view.gd:748
 msgid "Send a care package (%s)"
 msgstr "[Šéñð à çàŕé þàçķàĝé (%s) ~~~~~]"
 
-#: ui/telescope_view.gd:753
+#: ui/telescope_view.gd:761
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "[Çàŕé þàçķàĝé šéñţ ţô %s. Ûþ ţô %s× šþééð ƒôŕ %d mîñûţéš. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:845
 msgid "Deer"
 msgstr "[Ðééŕ ~]"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:846
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "[Ļôĝĝéð ţĥŕôûĝĥ ţĥé ţéļéšçôþé: %s. Ñéŵ Çôðéx éñţŕý. ~~~~~~~~~~~~~~~]"
 
-#: ui/telescope_view.gd:839
+#: ui/telescope_view.gd:847
 msgid "Codex: %s"
 msgstr "[Çôðéx: %s ~]"
 
@@ -16540,8 +16565,8 @@ msgid "Turned up by the crew"
 msgstr "[Ţûŕñéð ûþ bý ţĥé çŕéŵ ~~~~]"
 
 #: ui/treasure_shelf.gd:139
-msgid "Nothing to show yet."
-msgstr "[Ñôţĥîñĝ ţô šĥôŵ ýéţ. ~~~~]"
+msgid "Clear the trash near a base and look for a glint on the ground."
+msgstr "[Çļéàŕ ţĥé ţŕàšĥ ñéàŕ à bàšé àñð ļôôķ ƒôŕ à ĝļîñţ ôñ ţĥé ĝŕôûñð. ~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/treasure_shelf.gd:149
 msgid "Found in %s"
@@ -16588,11 +16613,6 @@ msgstr "[Šçŕàţçĥéð ~]"
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "[Fîñð šçŕàţçĥéð ÇÐš îñ ţĥé ţŕàšĥ. Éàçĥ ĥàš ôñé þļàý ļéƒţ. ~~~~~~~~~~~~~~~~~]"
 
-#: ui/tunes_picker.gd:516 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
-#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
-msgid "Find a CD"
-msgstr "[Fîñð à ÇÐ ~]"
-
 #: ui/tunes_picker.gd:605
 msgid "Somebody left this CD in the radio."
 msgstr "[Šômébôðý ļéƒţ ţĥîš ÇÐ îñ ţĥé ŕàðîô. ~~~~~~~~~]"
@@ -16600,6 +16620,11 @@ msgstr "[Šômébôðý ļéƒţ ţĥîš ÇÐ îñ ţĥé ŕàðîô. ~~~~~~~~~
 #: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "[Ĵûñô çàñ þļàý ýôûŕ çôļļéçţîôñ àñýŵĥéŕé. ~~~~~~~~~~~]"
+
+#: ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short data/planets/rime/route.json:objectives[rime_cd].short
+#: data/planets/tidewell/route.json:objectives[tw_cd].short
+msgid "Find a CD"
+msgstr "[Fîñð à ÇÐ ~]"
 
 #: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."

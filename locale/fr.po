@@ -210,7 +210,7 @@ msgstr "Outil : arroser"
 msgid "Open Juno"
 msgstr "Ouvrir Juno"
 
-#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:439
+#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:446
 #: ui/juno_hub.gd:20 ui/mouse_bar.gd:13
 msgid "Goals"
 msgstr "Objectifs"
@@ -7259,7 +7259,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "Endormie : %d hexagones propres sur %d"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:485 ui/system_map.gd:943
+#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "%d bases propres sur %d"
 
@@ -8108,7 +8108,7 @@ msgid "%s · Next job"
 msgstr "%s · Tâche suivante"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:509 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:516 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "%s %% propre"
@@ -11284,7 +11284,7 @@ msgstr "Nouveau CD : %s par %s"
 msgid "New CD: %s by %s, from %s"
 msgstr "Nouveau CD : %s par %s, de %s"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:127
 msgid "by %s"
 msgstr "par %s"
 
@@ -12615,7 +12615,7 @@ msgstr "Ouvre"
 msgid "Research"
 msgstr "Recherche"
 
-#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:523
+#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:530
 msgid "Base level %d"
 msgstr "Base niveau %d"
 
@@ -13019,8 +13019,8 @@ msgid "In Lumi's collection."
 msgstr "Dans la collection de Lumi."
 
 #: ui/codex_screen.gd:984
-msgid "Keep exploring."
-msgstr "Continue d'explorer."
+msgid "Follow your goals to reach this planet."
+msgstr "Suis tes objectifs pour atteindre cette planète."
 
 #: ui/codex_screen.gd:989
 msgid "The Museum: built"
@@ -13418,83 +13418,87 @@ msgstr "BALLE"
 msgid "NEXT"
 msgstr "SUIVANT"
 
-#: ui/extras_cd_list.gd:32
+#: ui/extras_cd_list.gd:33
+msgid "Keep scooping trash in Landing Yard to find your first CD."
+msgstr "Ton premier CD est sous les déchets de la Cour d'atterrissage."
+
+#: ui/extras_cd_list.gd:34
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "Utilise le lecteur de la base ou l'amélioration Musique de Juno."
 
-#: ui/extras_cd_list.gd:42
+#: ui/extras_cd_list.gd:45
 msgid "Hidden under the trash in %s"
 msgstr "Caché sous les déchets (%s)"
 
-#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:611
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:611
 msgid "Found on %s"
 msgstr "Se trouve sur %s"
 
-#: ui/extras_cd_list.gd:83
+#: ui/extras_cd_list.gd:86
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:84 ui/extras_cd_list.gd:138 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:141 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "Aléatoire"
 
-#: ui/extras_cd_list.gd:84
+#: ui/extras_cd_list.gd:87
 msgid "All your CDs, at random"
 msgstr "Tous tes CD, au hasard"
 
-#: ui/extras_cd_list.gd:90
+#: ui/extras_cd_list.gd:93
 msgid "CD player: shuffle"
 msgstr "Lecteur CD : aléatoire"
 
-#: ui/extras_cd_list.gd:107
+#: ui/extras_cd_list.gd:110
 msgid "Not found yet: %s."
 msgstr "Pas encore trouvé : %s."
 
-#: ui/extras_cd_list.gd:113
+#: ui/extras_cd_list.gd:116
 msgid "Now playing: %s by %s"
 msgstr "En lecture : %s par %s"
 
-#: ui/extras_cd_list.gd:122
+#: ui/extras_cd_list.gd:125
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "BOÎTE À CD  ·  RAYÉS, UNE LECTURE CHACUN  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:748
+#: ui/extras_cd_list.gd:127 ui/tunes_picker.gd:748
 msgid "Play once: %s"
 msgstr "Écouter une fois : %s"
 
-#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:639
+#: ui/extras_cd_list.gd:134 ui/tunes_picker.gd:639
 msgid "NOW PLAYING"
 msgstr "EN COURS"
 
-#: ui/extras_cd_list.gd:146
+#: ui/extras_cd_list.gd:149
 msgid "Turn off (back to the day's music)"
 msgstr "Éteindre (retour à la musique du jour)"
 
-#: ui/extras_cd_list.gd:148
+#: ui/extras_cd_list.gd:151
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "Le lecteur CD se tait. La musique du jour revient."
 
-#: ui/extras_cd_list.gd:152
+#: ui/extras_cd_list.gd:155
 msgid "The day's music"
 msgstr "La musique du jour"
 
-#: ui/extras_cd_list.gd:153
+#: ui/extras_cd_list.gd:156
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "Tes CD passent de temps en temps pendant que tu travailles, avec du calme entre deux. Choisis-en un ici, ou Aléatoire, pour les enchaîner."
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:160
 msgid "Press %s anywhere for the radio."
 msgstr "Appuie sur %s n'importe où pour la radio."
 
-#: ui/extras_cd_list.gd:159
+#: ui/extras_cd_list.gd:162
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "La musique vient du lecteur CD : de loin, elle est plus douce."
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "Tu trouves de nouveaux CD sous les déchets quand tu nettoies."
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "Tu trouves de nouveaux CD sous les déchets quand tu nettoies. Chaque planète cache les siens."
 
@@ -13968,17 +13972,25 @@ msgstr "[k]Glisser pour tourner   ·   Défiler pour zoomer   ·   [/k][p]{@look
 msgid "Open the map"
 msgstr "Ouvrir la carte"
 
-#: ui/goals_page.gd:337
+#: ui/goals_page.gd:341
+msgid "Follow the prompts on screen to get started."
+msgstr "Pour commencer, suis les indications à l'écran."
+
+#: ui/goals_page.gd:344
 msgid "Every goal here is done."
 msgstr "Tous les objectifs ici sont atteints."
 
-#: ui/goals_page.gd:437
+#: ui/goals_page.gd:345
+msgid "Open the Codex to see what you've found."
+msgstr "Ouvre le Codex pour revoir tes trouvailles."
+
+#: ui/goals_page.gd:444
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
 msgstr[0] "Encore %d étape dans ce chapitre"
 msgstr[1] "Encore %d étapes dans ce chapitre"
 
-#: ui/goals_page.gd:439
+#: ui/goals_page.gd:446
 msgid "This chapter"
 msgstr "Ce chapitre"
 
@@ -16402,8 +16414,8 @@ msgid "You stand on %s."
 msgstr "Tu te trouves sur %s."
 
 #: ui/telescope_view.gd:514
-msgid "%s: no robots of yours there yet."
-msgstr "%s : aucun robot à toi là-bas pour l'instant."
+msgid "Land there first, then come back here to watch."
+msgstr "Atterris d'abord là-bas, puis reviens observer la planète d'ici."
 
 #: ui/telescope_view.gd:528
 msgid "unknown"
@@ -16481,8 +16493,21 @@ msgstr ""
 "\n"
 "COLIS  encore %d:%02d"
 
-#. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:737
+#: ui/telescope_view.gd:739
+msgid "No crew report is available for this planet."
+msgstr "Aucun rapport de l'équipe pour cette planète."
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:742
+msgid ""
+"Fly there and build a robot at the Bot Bay.\n"
+"Waiting for you: %s%s"
+msgstr ""
+"Rends-toi là-bas et construis un robot à la Baie à robots.\n"
+"En attente : %s%s"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:745
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -16490,23 +16515,23 @@ msgstr ""
 "Tes robots là-bas travaillent pendant que tu joues ici.\n"
 "En attente : %s%s"
 
-#: ui/telescope_view.gd:740
+#: ui/telescope_view.gd:748
 msgid "Send a care package (%s)"
 msgstr "Envoyer un colis de soutien (%s)"
 
-#: ui/telescope_view.gd:753
+#: ui/telescope_view.gd:761
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "Colis envoyé sur %s. Vitesse jusqu'à %s× pendant %d minutes."
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:845
 msgid "Deer"
 msgstr "Chevreuil"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:846
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "Noté au télescope : %s. Nouvelle entrée du Codex."
 
-#: ui/telescope_view.gd:839
+#: ui/telescope_view.gd:847
 msgid "Codex: %s"
 msgstr "Codex : %s"
 
@@ -16543,8 +16568,8 @@ msgid "Turned up by the crew"
 msgstr "Trouvé par l'équipe"
 
 #: ui/treasure_shelf.gd:139
-msgid "Nothing to show yet."
-msgstr "Rien à montrer pour l'instant."
+msgid "Clear the trash near a base and look for a glint on the ground."
+msgstr "Ramasse les déchets près d'une base et cherche un reflet au sol."
 
 #: ui/treasure_shelf.gd:149
 msgid "Found in %s"
@@ -16591,11 +16616,6 @@ msgstr "Rayés"
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "Cherche des CD rayés dans les déchets. Il reste une écoute à chacun."
 
-#: ui/tunes_picker.gd:516 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
-#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
-msgid "Find a CD"
-msgstr "Trouve un CD"
-
 #: ui/tunes_picker.gd:605
 msgid "Somebody left this CD in the radio."
 msgstr "Quelqu'un a laissé ce CD dans la radio."
@@ -16603,6 +16623,11 @@ msgstr "Quelqu'un a laissé ce CD dans la radio."
 #: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "Juno peut lire tes disques partout."
+
+#: ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short data/planets/rime/route.json:objectives[rime_cd].short
+#: data/planets/tidewell/route.json:objectives[tw_cd].short
+msgid "Find a CD"
+msgstr "Trouve un CD"
 
 #: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."
@@ -47528,6 +47553,15 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Keep exploring."
+#~ msgstr "Continue d'explorer."
+
+#~ msgid "%s: no robots of yours there yet."
+#~ msgstr "%s : aucun robot à toi là-bas pour l'instant."
+
+#~ msgid "Nothing to show yet."
+#~ msgstr "Rien à montrer pour l'instant."
 
 #~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
 #~ msgstr "Un chariot à fourches qui ne se plaint jamais. Il porte les balles à la balance et se gare bien proprement ensuite."

@@ -27,11 +27,14 @@ static func _col(body: Control, share: float, title: String) -> VBoxContainer:
 	return vb
 
 
-## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
+## A starter track can already be listed while the first CD is still buried.
 static func access_hint() -> String:
+	if not Tunes.first_cd_found():
+		return _t("Keep scooping trash in Landing Yard to find your first CD.")
 	return _t("Use the CD player at base or fit Juno’s Music upgrade.")
 
 
+## [treasures] Where a missing CD is: hidden at a base (story/treasures.gd), else its planet's rubble.
 static func _where(id: String) -> String:
 	var hint := Tunes.secret_hint(id)
 	if not hint.is_empty():

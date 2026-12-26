@@ -210,7 +210,7 @@ msgstr "ツール：水やり"
 msgid "Open Juno"
 msgstr "Junoを開く"
 
-#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:439
+#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:446
 #: ui/juno_hub.gd:20 ui/mouse_bar.gd:13
 msgid "Goals"
 msgstr "目標"
@@ -7257,7 +7257,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "眠っている：%d / %d ヘックス清掃済み"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:485 ui/system_map.gd:943
+#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "清掃済みの基地：%d / %d"
 
@@ -8104,7 +8104,7 @@ msgid "%s · Next job"
 msgstr "%s · 次の仕事"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:509 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:516 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "清掃率 %s%%"
@@ -11258,7 +11258,7 @@ msgstr "新しいCD：%s（%s）"
 msgid "New CD: %s by %s, from %s"
 msgstr "新しいCD：%s（%s、%s出身）"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:127
 msgid "by %s"
 msgstr "%s"
 
@@ -12588,7 +12588,7 @@ msgstr "解放"
 msgid "Research"
 msgstr "研究"
 
-#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:523
+#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:530
 msgid "Base level %d"
 msgstr "基地レベル %d"
 
@@ -12991,8 +12991,8 @@ msgid "In Lumi's collection."
 msgstr "Lumiのコレクションにある。"
 
 #: ui/codex_screen.gd:984
-msgid "Keep exploring."
-msgstr "探索を続けよう。"
+msgid "Follow your goals to reach this planet."
+msgstr "目標を進めて、この星を目指そう。"
 
 #: ui/codex_screen.gd:989
 msgid "The Museum: built"
@@ -13388,83 +13388,87 @@ msgstr "ベール"
 msgid "NEXT"
 msgstr "次"
 
-#: ui/extras_cd_list.gd:32
+#: ui/extras_cd_list.gd:33
+msgid "Keep scooping trash in Landing Yard to find your first CD."
+msgstr "着陸ヤードのゴミから最初のCDを探そう。"
+
+#: ui/extras_cd_list.gd:34
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "基地のCDプレーヤーを使うか、Junoの「ミュージック」を強化しよう。"
 
-#: ui/extras_cd_list.gd:42
+#: ui/extras_cd_list.gd:45
 msgid "Hidden under the trash in %s"
 msgstr "%sのゴミの下に隠れている"
 
-#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:611
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:611
 msgid "Found on %s"
 msgstr "%sで見つかる"
 
-#: ui/extras_cd_list.gd:83
+#: ui/extras_cd_list.gd:86
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:84 ui/extras_cd_list.gd:138 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:141 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "シャッフル"
 
-#: ui/extras_cd_list.gd:84
+#: ui/extras_cd_list.gd:87
 msgid "All your CDs, at random"
 msgstr "持っているCDをランダムに"
 
-#: ui/extras_cd_list.gd:90
+#: ui/extras_cd_list.gd:93
 msgid "CD player: shuffle"
 msgstr "CDプレーヤー：シャッフル"
 
-#: ui/extras_cd_list.gd:107
+#: ui/extras_cd_list.gd:110
 msgid "Not found yet: %s."
 msgstr "まだ見つかっていない：%s。"
 
-#: ui/extras_cd_list.gd:113
+#: ui/extras_cd_list.gd:116
 msgid "Now playing: %s by %s"
 msgstr "再生中：%s（%s）"
 
-#: ui/extras_cd_list.gd:122
+#: ui/extras_cd_list.gd:125
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CDケース  ·  傷あり、各1回だけ再生  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:748
+#: ui/extras_cd_list.gd:127 ui/tunes_picker.gd:748
 msgid "Play once: %s"
 msgstr "1回だけ再生：%s"
 
-#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:639
+#: ui/extras_cd_list.gd:134 ui/tunes_picker.gd:639
 msgid "NOW PLAYING"
 msgstr "再生中"
 
-#: ui/extras_cd_list.gd:146
+#: ui/extras_cd_list.gd:149
 msgid "Turn off (back to the day's music)"
 msgstr "オフ（いつもの音楽に戻る）"
 
-#: ui/extras_cd_list.gd:148
+#: ui/extras_cd_list.gd:151
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "CDプレーヤーが静かになった。いつもの音楽が戻ってくる。"
 
-#: ui/extras_cd_list.gd:152
+#: ui/extras_cd_list.gd:155
 msgid "The day's music"
 msgstr "いつもの音楽"
 
-#: ui/extras_cd_list.gd:153
+#: ui/extras_cd_list.gd:156
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "作業中、CDがときどき流れ、合間には静かな時間がある。ここで1枚選ぶか、シャッフルで続けて再生できる。"
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:160
 msgid "Press %s anywhere for the radio."
 msgstr "どこでも%sでラジオを開けるよ。"
 
-#: ui/extras_cd_list.gd:159
+#: ui/extras_cd_list.gd:162
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "音楽はCDプレーヤーから流れるので、離れると小さくなる。"
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "掃除をすると、ゴミの下から新しいCDが見つかる。"
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "掃除をすると、ゴミの下から新しいCDが見つかる。星ごとに隠れているCDは違う。"
 
@@ -13936,16 +13940,24 @@ msgstr "[k]ドラッグで回転   ·   スクロールでズーム   ·   [/k][
 msgid "Open the map"
 msgstr "マップを開く"
 
-#: ui/goals_page.gd:337
+#: ui/goals_page.gd:341
+msgid "Follow the prompts on screen to get started."
+msgstr "まずは画面の案内に沿って進めよう。"
+
+#: ui/goals_page.gd:344
 msgid "Every goal here is done."
 msgstr "ここの目標はすべて達成した。"
 
-#: ui/goals_page.gd:437
+#: ui/goals_page.gd:345
+msgid "Open the Codex to see what you've found."
+msgstr "見つけたものは図鑑で見られるよ。"
+
+#: ui/goals_page.gd:444
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
 msgstr[0] "この章の残りステップ：%d"
 
-#: ui/goals_page.gd:439
+#: ui/goals_page.gd:446
 msgid "This chapter"
 msgstr "この章"
 
@@ -16368,8 +16380,8 @@ msgid "You stand on %s."
 msgstr "いまは%sにいる。"
 
 #: ui/telescope_view.gd:514
-msgid "%s: no robots of yours there yet."
-msgstr "%s：Lumiのロボットはまだいない。"
+msgid "Land there first, then come back here to watch."
+msgstr "先にその星に着陸しよう。戻ってきたらここから観察できるよ。"
 
 #: ui/telescope_view.gd:528
 msgid "unknown"
@@ -16447,8 +16459,21 @@ msgstr ""
 "\n"
 "支援物資  残り %d:%02d"
 
-#. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:737
+#: ui/telescope_view.gd:739
+msgid "No crew report is available for this planet."
+msgstr "この星のクルーの報告はまだないよ。"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:742
+msgid ""
+"Fly there and build a robot at the Bot Bay.\n"
+"Waiting for you: %s%s"
+msgstr ""
+"その星に行って、ボットベイでロボットを作ろう。\n"
+"受け取り待ち：%s%s"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:745
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -16456,23 +16481,23 @@ msgstr ""
 "ここで遊んでいるあいだも、あちらのロボットは働くよ。\n"
 "受け取り待ち：%s%s"
 
-#: ui/telescope_view.gd:740
+#: ui/telescope_view.gd:748
 msgid "Send a care package (%s)"
 msgstr "支援物資を送る（%s）"
 
-#: ui/telescope_view.gd:753
+#: ui/telescope_view.gd:761
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "%sに支援物資を送ったよ。最大%s倍の速さで%d分間働けるよ。"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:845
 msgid "Deer"
 msgstr "シカ"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:846
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "望遠鏡で記録：%s。図鑑に新しい項目。"
 
-#: ui/telescope_view.gd:839
+#: ui/telescope_view.gd:847
 msgid "Codex: %s"
 msgstr "図鑑：%s"
 
@@ -16509,8 +16534,8 @@ msgid "Turned up by the crew"
 msgstr "クルーが見つけたもの"
 
 #: ui/treasure_shelf.gd:139
-msgid "Nothing to show yet."
-msgstr "まだ何もない。"
+msgid "Clear the trash near a base and look for a glint on the ground."
+msgstr "基地の近くでゴミを片づけて、地面で光るものを探そう。"
 
 #: ui/treasure_shelf.gd:149
 msgid "Found in %s"
@@ -16557,11 +16582,6 @@ msgstr "傷あり"
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "ゴミの中から傷ついたCDを探そう。1枚につき、あと1回だけ再生できる。"
 
-#: ui/tunes_picker.gd:516 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
-#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
-msgid "Find a CD"
-msgstr "CDを見つけよう"
-
 #: ui/tunes_picker.gd:605
 msgid "Somebody left this CD in the radio."
 msgstr "誰かがラジオに入れたままにしたCD。"
@@ -16569,6 +16589,11 @@ msgstr "誰かがラジオに入れたままにしたCD。"
 #: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "Junoがどこでもコレクションを再生してくれる。"
+
+#: ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short data/planets/rime/route.json:objectives[rime_cd].short
+#: data/planets/tidewell/route.json:objectives[tw_cd].short
+msgid "Find a CD"
+msgstr "CDを見つけよう"
 
 #: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."
@@ -47494,6 +47519,15 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Keep exploring."
+#~ msgstr "探索を続けよう。"
+
+#~ msgid "%s: no robots of yours there yet."
+#~ msgstr "%s：Lumiのロボットはまだいない。"
+
+#~ msgid "Nothing to show yet."
+#~ msgstr "まだ何もない。"
 
 #~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
 #~ msgstr "決して文句を言わないフォークカート。置いてあるベールをはかりへ運び、そのあときちんと駐車する。"

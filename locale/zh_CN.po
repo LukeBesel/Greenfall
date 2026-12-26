@@ -210,7 +210,7 @@ msgstr "工具：浇水"
 msgid "Open Juno"
 msgstr "打开 Juno"
 
-#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:439
+#: autoload/Settings.gd:24 ui/goals_page.gd:253 ui/goals_page.gd:446
 #: ui/juno_hub.gd:20 ui/mouse_bar.gd:13
 msgid "Goals"
 msgstr "目标"
@@ -7257,7 +7257,7 @@ msgid "Asleep: %d of %d hexes clean"
 msgstr "沉睡中：%d / %d 个六角格已清理"
 
 #: planet/sites/hub_purpose.gd:595 robots/fabricator/bot_fabricator.gd:1132 ui/bench_bots.gd:707
-#: ui/globe_view.gd:908 ui/goals_page.gd:485 ui/system_map.gd:943
+#: ui/globe_view.gd:908 ui/goals_page.gd:492 ui/system_map.gd:943
 msgid "%d of %d bases clean"
 msgstr "%d / %d 座基地已干净"
 
@@ -8104,7 +8104,7 @@ msgid "%s · Next job"
 msgstr "%s · 下一项任务"
 
 #: robots/sphere/command_overlay.gd:511 ui/globe_view.gd:880 ui/globe_view.gd:891
-#: ui/globe_view.gd:901 ui/goals_page.gd:509 ui/system_map.gd:733
+#: ui/globe_view.gd:901 ui/goals_page.gd:516 ui/system_map.gd:733
 #: ui/version_choice.gd:39
 msgid "%s%% clean"
 msgstr "已清理 %s%%"
@@ -11258,7 +11258,7 @@ msgstr "新 CD：%s，演奏：%s"
 msgid "New CD: %s by %s, from %s"
 msgstr "新 CD：%s，演奏：%s，来自 %s"
 
-#: systems/tunes.gd:483 ui/extras_cd_list.gd:102 ui/extras_cd_list.gd:124
+#: systems/tunes.gd:483 ui/extras_cd_list.gd:105 ui/extras_cd_list.gd:127
 msgid "by %s"
 msgstr "演奏：%s"
 
@@ -12588,7 +12588,7 @@ msgstr "开放"
 msgid "Research"
 msgstr "研究"
 
-#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:523
+#: ui/bench_lists.gd:261 ui/frontier_rockets.gd:40 ui/goals_page.gd:530
 msgid "Base level %d"
 msgstr "基地等级 %d"
 
@@ -12991,8 +12991,8 @@ msgid "In Lumi's collection."
 msgstr "在 Lumi 的收藏里。"
 
 #: ui/codex_screen.gd:984
-msgid "Keep exploring."
-msgstr "继续探索。"
+msgid "Follow your goals to reach this planet."
+msgstr "跟着目标走，就能到达这颗星球。"
 
 #: ui/codex_screen.gd:989
 msgid "The Museum: built"
@@ -13388,83 +13388,87 @@ msgstr "本捆"
 msgid "NEXT"
 msgstr "下捆"
 
-#: ui/extras_cd_list.gd:32
+#: ui/extras_cd_list.gd:33
+msgid "Keep scooping trash in Landing Yard to find your first CD."
+msgstr "在降落场继续清理垃圾，就能找到第一张 CD。"
+
+#: ui/extras_cd_list.gd:34
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
 msgstr "使用基地的 CD 播放器，或给 Juno 安装音乐升级。"
 
-#: ui/extras_cd_list.gd:42
+#: ui/extras_cd_list.gd:45
 msgid "Hidden under the trash in %s"
 msgstr "藏在%s的垃圾下面"
 
-#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:611
+#: ui/extras_cd_list.gd:46 ui/tunes_picker.gd:611
 msgid "Found on %s"
 msgstr "可在 %s 找到"
 
-#: ui/extras_cd_list.gd:83
+#: ui/extras_cd_list.gd:86
 msgid "CDS  ·  %d / %d"
 msgstr "CD  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:84 ui/extras_cd_list.gd:138 ui/tunes_picker.gd:356
+#: ui/extras_cd_list.gd:87 ui/extras_cd_list.gd:141 ui/tunes_picker.gd:356
 msgid "Shuffle"
 msgstr "随机播放"
 
-#: ui/extras_cd_list.gd:84
+#: ui/extras_cd_list.gd:87
 msgid "All your CDs, at random"
 msgstr "你所有的 CD，随机播放"
 
-#: ui/extras_cd_list.gd:90
+#: ui/extras_cd_list.gd:93
 msgid "CD player: shuffle"
 msgstr "CD 播放器：随机"
 
-#: ui/extras_cd_list.gd:107
+#: ui/extras_cd_list.gd:110
 msgid "Not found yet: %s."
 msgstr "尚未发现：%s。"
 
-#: ui/extras_cd_list.gd:113
+#: ui/extras_cd_list.gd:116
 msgid "Now playing: %s by %s"
 msgstr "正在播放：%s（%s）"
 
-#: ui/extras_cd_list.gd:122
+#: ui/extras_cd_list.gd:125
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "CD 盒  ·  刮花的 CD，每张只能播放一次  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:748
+#: ui/extras_cd_list.gd:127 ui/tunes_picker.gd:748
 msgid "Play once: %s"
 msgstr "播放一次：%s"
 
-#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:639
+#: ui/extras_cd_list.gd:134 ui/tunes_picker.gd:639
 msgid "NOW PLAYING"
 msgstr "正在播放"
 
-#: ui/extras_cd_list.gd:146
+#: ui/extras_cd_list.gd:149
 msgid "Turn off (back to the day's music)"
 msgstr "关闭（回到日常音乐）"
 
-#: ui/extras_cd_list.gd:148
+#: ui/extras_cd_list.gd:151
 msgid "The CD player goes quiet. The day's music comes back."
 msgstr "CD 播放器安静下来，日常音乐回来了。"
 
-#: ui/extras_cd_list.gd:152
+#: ui/extras_cd_list.gd:155
 msgid "The day's music"
 msgstr "日常音乐"
 
-#: ui/extras_cd_list.gd:153
+#: ui/extras_cd_list.gd:156
 msgid "Your CDs come on now and then while you work, with quiet in between. Pick one here, or Shuffle, to play them back to back."
 msgstr "你工作时，CD 会时不时地播放，中间有安静的间隙。在这里选一张或选择随机播放，就能连续播放。"
 
-#: ui/extras_cd_list.gd:157
+#: ui/extras_cd_list.gd:160
 msgid "Press %s anywhere for the radio."
 msgstr "在任何地方按 %s 打开收音机。"
 
-#: ui/extras_cd_list.gd:159
+#: ui/extras_cd_list.gd:162
 msgid "The music comes from the CD player, so it's softer far away from it."
 msgstr "音乐来自 CD 播放器，离得越远声音越轻。"
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163 ui/tunes_picker.gd:516
 msgid "You find new CDs under the trash as you clean."
 msgstr "清理时，你会在垃圾下面找到新的 CD。"
 
-#: ui/extras_cd_list.gd:160
+#: ui/extras_cd_list.gd:163
 msgid "You find new CDs under the trash as you clean. Each planet hides its own."
 msgstr "清理时，你会在垃圾下面找到新的 CD。每颗星球都藏着自己的 CD。"
 
@@ -13936,16 +13940,24 @@ msgstr "[k]拖动旋转   ·   滚动缩放   ·   [/k][p]{@look}  旋转     {z
 msgid "Open the map"
 msgstr "打开地图"
 
-#: ui/goals_page.gd:337
+#: ui/goals_page.gd:341
+msgid "Follow the prompts on screen to get started."
+msgstr "先跟着屏幕上的提示操作。"
+
+#: ui/goals_page.gd:344
 msgid "Every goal here is done."
 msgstr "这里的目标都完成了。"
 
-#: ui/goals_page.gd:437
+#: ui/goals_page.gd:345
+msgid "Open the Codex to see what you've found."
+msgstr "打开图鉴，看看你找到了什么。"
+
+#: ui/goals_page.gd:444
 msgid "%d more step in this chapter"
 msgid_plural "%d more steps in this chapter"
 msgstr[0] "本章还有 %d 个步骤"
 
-#: ui/goals_page.gd:439
+#: ui/goals_page.gd:446
 msgid "This chapter"
 msgstr "本章"
 
@@ -16368,8 +16380,8 @@ msgid "You stand on %s."
 msgstr "你正站在 %s 上。"
 
 #: ui/telescope_view.gd:514
-msgid "%s: no robots of yours there yet."
-msgstr "%s：那里还没有你的机器人。"
+msgid "Land there first, then come back here to watch."
+msgstr "先在那颗星球上着陆，再回来观察它。"
 
 #: ui/telescope_view.gd:528
 msgid "unknown"
@@ -16447,8 +16459,21 @@ msgstr ""
 "\n"
 "补给包  剩余 %d:%02d"
 
-#. the first %s is an amount of that planet's money with its word ("320 cubes", "320 glass"); the second an optional line.
-#: ui/telescope_view.gd:737
+#: ui/telescope_view.gd:739
+msgid "No crew report is available for this planet."
+msgstr "暂时没有这颗星球的队伍报告。"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:742
+msgid ""
+"Fly there and build a robot at the Bot Bay.\n"
+"Waiting for you: %s%s"
+msgstr ""
+"飞到那里，在机器人舱制造一台机器人。\n"
+"等你来拿：%s%s"
+
+#. The amount in the other planet's currency and an optional line.
+#: ui/telescope_view.gd:745
 msgid ""
 "Your robots there work while you play here.\n"
 "Waiting for you: %s%s"
@@ -16456,23 +16481,23 @@ msgstr ""
 "你在这里玩的时候，那边的机器人也在工作。\n"
 "等你来拿：%s%s"
 
-#: ui/telescope_view.gd:740
+#: ui/telescope_view.gd:748
 msgid "Send a care package (%s)"
 msgstr "发送补给包（%s）"
 
-#: ui/telescope_view.gd:753
+#: ui/telescope_view.gd:761
 msgid "Care package sent to %s. Up to %s× speed for %d minutes."
 msgstr "已向 %s 发送补给包。工作速度最高可达 %s 倍，持续 %d 分钟。"
 
-#: ui/telescope_view.gd:837
+#: ui/telescope_view.gd:845
 msgid "Deer"
 msgstr "鹿"
 
-#: ui/telescope_view.gd:838
+#: ui/telescope_view.gd:846
 msgid "Logged through the telescope: %s. New Codex entry."
 msgstr "通过望远镜记录：%s。图鉴新条目。"
 
-#: ui/telescope_view.gd:839
+#: ui/telescope_view.gd:847
 msgid "Codex: %s"
 msgstr "图鉴：%s"
 
@@ -16509,8 +16534,8 @@ msgid "Turned up by the crew"
 msgstr "队伍翻出来的"
 
 #: ui/treasure_shelf.gd:139
-msgid "Nothing to show yet."
-msgstr "这里还什么都没有。"
+msgid "Clear the trash near a base and look for a glint on the ground."
+msgstr "清理基地附近的垃圾，留意地上闪光的东西。"
 
 #: ui/treasure_shelf.gd:149
 msgid "Found in %s"
@@ -16557,11 +16582,6 @@ msgstr "刮花"
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "在垃圾里找找刮花的 CD。每张还能播放一次。"
 
-#: ui/tunes_picker.gd:516 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
-#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
-msgid "Find a CD"
-msgstr "找到一张 CD"
-
 #: ui/tunes_picker.gd:605
 msgid "Somebody left this CD in the radio."
 msgstr "有人把这张 CD 留在了收音机里。"
@@ -16569,6 +16589,11 @@ msgstr "有人把这张 CD 留在了收音机里。"
 #: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "Juno 随时随地都能播放你收藏的 CD。"
+
+#: ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short data/planets/rime/route.json:objectives[rime_cd].short
+#: data/planets/tidewell/route.json:objectives[tw_cd].short
+msgid "Find a CD"
+msgstr "找到一张 CD"
 
 #: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."
@@ -47494,6 +47519,15 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Keep exploring."
+#~ msgstr "继续探索。"
+
+#~ msgid "%s: no robots of yours there yet."
+#~ msgstr "%s：那里还没有你的机器人。"
+
+#~ msgid "Nothing to show yet."
+#~ msgstr "这里还什么都没有。"
 
 #~ msgid "A fork cart that never complains. It carries loose bales to the scale and parks itself neatly afterwards."
 #~ msgstr "一台从不抱怨的叉车。它把散落的捆包运到磅秤，然后整整齐齐地停好。"

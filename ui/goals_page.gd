@@ -334,8 +334,15 @@ func _show_now(story: Objectives) -> void:
 	_hint.text = ""
 	if def.is_empty():
 		_pic.set_kind("check" if small == "" else "star")
-		_title.text = small if small != "" else tr("Every goal here is done.")
-		_why.text = ""
+		if small != "":
+			_title.text = small
+			_why.text = ""
+		elif story == null or not story.revealed:
+			_title.text = tr("Follow the prompts on screen to get started.")
+			_why.text = ""
+		else:
+			_title.text = tr("Every goal here is done.")
+			_why.text = tr("Open the Codex to see what you've found.")
 	else:
 		var said := Objectives.texts(def)
 		_pic.set_kind(ObjectiveCard.picture_of(def))

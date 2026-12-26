@@ -981,7 +981,7 @@ func _show_exhibit(x: Dictionary) -> void:  # [eggs2]
 		_c_text.text = tr("Hint: %s") % tr(Museum.hint(x)) if Museum.hint(x) != "" else ""
 	if planet != "all" and planet != "verdance" and not got and not Homeward.discovered(Homeward.planet_index(planet)):
 		_c_where.text = "? ? ?"
-		_c_text.text = tr("Keep exploring.")
+		_c_text.text = tr("Follow your goals to reach this planet.")
 	elif x.get("kind") == "treasure":
 		_c_where.text += "   ·   " + TreasureShelf.base_label(planet, int(x["site"]), str(x["id"]))
 	_c_text.add_theme_color_override("font_color", UITheme.CREAM if got else UITheme.MUTED)
