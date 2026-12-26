@@ -73,6 +73,9 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 			m.origin = plinth
 			m.axes = Basis(Vector3.UP, PI * 0.5)
 			_halt(m)
+		"hub_shaft":
+			m.axes = Basis.IDENTITY
+			_shaft(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -266,7 +269,7 @@ static func _glasshouse(m: Mount) -> void:
 	m.box(m.fixed, "sky", Vector3(-3.74, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
 	m.box(m.fixed, "sky", Vector3(-2.89, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
 	m.box(m.fixed, "sky", Vector3(-2.04, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
-	m.box(m.fixed, "steel", Vector3(-2.89, 10.23, 0.36), Vector3(3.42, 0.042, 0.036), Vector3(-24, 0, 0))
+	m.box(m.fixed, "steel", Vector3(-2.89, 10.23, 0.36), Vector3(3.42, 0.042, 0.05), Vector3(-24, 0, 0))
 	m.pipe(m.fixed, "#98502e", Vector3(-1.04, 9.29, 0.73), Vector3(-4.73, 9.29, 0.73), 0.105)
 	m.pipe(m.fixed, "#98502e", Vector3(-1.63, 8.13, 0.73), Vector3(-1.63, 9.32, 0.73), 0.098)
 	m.box(m.frozen, "snow", Vector3(-2.89, 11.105, -0.175), Vector3(2.8, 0.14, 0.29), Vector3(-24, 0, 0))
@@ -280,7 +283,7 @@ static func _glasshouse(m: Mount) -> void:
 	m.box(m.fixed, "sky", Vector3(2.04, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
 	m.box(m.fixed, "sky", Vector3(2.89, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
 	m.box(m.fixed, "sky", Vector3(3.74, 10.23, 0.359), Vector3(0.043, 1.82, 0.038), Vector3(-24, 0, 0))
-	m.box(m.fixed, "steel", Vector3(2.89, 10.23, 0.36), Vector3(3.42, 0.042, 0.036), Vector3(-24, 0, 0))
+	m.box(m.fixed, "steel", Vector3(2.89, 10.23, 0.36), Vector3(3.42, 0.042, 0.05), Vector3(-24, 0, 0))
 	m.pipe(m.fixed, "#98502e", Vector3(1.04, 9.29, 0.73), Vector3(4.73, 9.29, 0.73), 0.105)
 	m.pipe(m.fixed, "#98502e", Vector3(1.63, 8.13, 0.73), Vector3(1.63, 9.32, 0.73), 0.098)
 	m.box(m.frozen, "snow", Vector3(2.89, 11.105, -0.175), Vector3(2.8, 0.14, 0.29), Vector3(-24, 0, 0))
@@ -435,3 +438,26 @@ static func _halt(m: Mount) -> void:
 	m.box(m.frozen, "snow", Vector3(-0.31, 3.361, -0.713), Vector3(0.69, 0.123, 0.37))
 	m.box(m.awake, "lamp_warm", Vector3(0, 3.24, -2.222), Vector3(0.152, 0.08, 0.021))
 	m.box(m.future, "cream", Vector3(0, 2.805, -1.49), Vector3(1.63, 0.162, 0.173))
+
+
+## North Headframe. A cage-position semaphore stands opposite the winding rope and the pit wheel.
+static func _shaft(m: Mount) -> void:
+	m.box(m.fixed, "timber2", Vector3(2.54, 11.126, -0.26), Vector3(1.68, 0.22, 1.24))
+	m.box(m.fixed, "timber", Vector3(2.81, 12.84, -0.26), Vector3(0.28, 3.62, 0.29))
+	m.pipe(m.fixed, "steel", Vector3(1.96, 11.14, -0.75), Vector3(2.81, 12.86, -0.26), 0.091, 6)
+	m.pipe(m.fixed, "timber2", Vector3(1.53, 10.4, -0.75), Vector3(3.21, 11.12, -0.75), 0.134, 4)
+	m.pipe(m.fixed, "steel", Vector3(1.96, 11.14, 0.23), Vector3(2.81, 12.86, -0.26), 0.091, 6)
+	m.pipe(m.fixed, "timber2", Vector3(1.53, 10.4, 0.23), Vector3(3.21, 11.12, 0.23), 0.134, 4)
+	m.box(m.fixed, "navy", Vector3(2.81, 11.43, -0.26), Vector3(0.39, 0.56, 0.38))
+	m.pipe(m.fixed, "steel", Vector3(2.81, 14.39, -0.194), Vector3(2.81, 14.39, 0.126), 0.455, 14)
+	m.box(m.fixed, "red", Vector3(4.145, 15.224, 0.15), Vector3(3.67, 0.57, 0.17), Vector3(0, 0, 32))
+	m.box(m.fixed, "cream", Vector3(5.16, 15.859, 0.15), Vector3(0.38, 0.59, 0.193), Vector3(0, 0, 32))
+	m.box(m.fixed, "white", Vector3(5.5, 16.071, 0.15), Vector3(0.095, 0.59, 0.193), Vector3(0, 0, 32))
+	m.pipe(m.fixed, "dark", Vector3(2.81, 14.39, 0.175), Vector3(2.81, 14.39, 0.355), 0.34, 14)
+	m.pipe(m.fixed, "ledger", Vector3(2.81, 14.39, 0.319), Vector3(2.81, 14.39, 0.415), 0.238, 14)
+	m.box(m.fixed, "dark", Vector3(2.81, 13.24, -0.01), Vector3(0.66, 0.89, 0.48))
+	m.pipe(m.fixed, "red", Vector3(2.81, 13.39, 0.1765), Vector3(2.81, 13.39, 0.3135), 0.2, 14)
+	m.pipe(m.fixed, "steel", Vector3(2.81, 13.01, 0.18), Vector3(2.81, 13.01, 0.31), 0.16, 14)
+	m.pipe(m.awake, "lamp_warm", Vector3(2.81, 13.01, 0.275), Vector3(2.81, 13.01, 0.355), 0.132, 14)
+	m.box(m.frozen, "snow", Vector3(4.19, 15.651, 0.122), Vector3(2.85, 0.149, 0.24), Vector3(0, 0, 32))
+	m.box(m.future, "cream", Vector3(2.81, 12.12, -0.26), Vector3(0.33, 0.85, 0.34))
