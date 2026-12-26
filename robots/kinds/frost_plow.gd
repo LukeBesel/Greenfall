@@ -13,6 +13,8 @@ extends RefCounted
 ## Faces -Z, ground at y = 0. Signature motion (animate): blade lowers and its edge heats while
 ## working, lifts and cools when idle; the rams follow the blade; a few frost chips tumble off it.
 
+const Parts := preload("res://robots/kinds/planet_parts.gd")
+const PLOW := preload("res://assets/helpers/planet_plow.glb")
 const ACCENT := Color(0.62, 0.2, 0.15)       # role colour: brick red
 const PALE := Color(0.8, 0.77, 0.7)           # pale warm grey panels
 const EMBER := Color(1.0, 0.5, 0.2)           # eyes and ear rings
@@ -22,18 +24,11 @@ const TRACK_X: float = 0.385
 const TRACK_Y: float = 0.145   # wheel axis height
 const TRACK_L: float = 0.78    # axle to axle
 const TRACK_R: float = 0.13    # belt outer radius at the ends
-const TRACK_W: float = 0.19
-const LUG_H: float = 0.014
 const BELT_T: float = 0.028
 const PIVOT := Vector3(0, 0.17, -0.37)   # blade push-arm pivot (body space)
 const BLADE_UP: float = 7.0              # degrees, lifted when idle
 const BLADE_DOWN: float = -0.6           # degrees, resting on the ground while working
 const HOVER_LIFT: float = 0.07           # Mk IV rides this high over the ice
-const BLADE_R: float = 0.2               # moldboard curve radius
-const BLADE_SPAN: float = 48.0           # degrees either side of the deepest point
-const WING_X: float = 0.24               # blade wings hinge here and angle forward
-const WING_DEG: float = 13.0
-const WING_W: float = 0.27
 const HEAD_W: float = 0.54
 const HEAD_AT := Vector3(0, 0.765, -0.1)
 const SKID_X: float = 0.455
@@ -73,115 +68,47 @@ static func build(v: RobotVisual) -> void:
 			pale = v._gloss(Color(0.84, 0.82, 0.77), 0.22, 0.05, 0.8)
 			trim = v._gloss(Color(0.06, 0.065, 0.075), 0.15, 0.3, 1.0)
 	v.theme_paint(body, pale)
-	var mech := StandardMaterial3D.new()   # wheels and running gear: vertex-coloured dark metal
-	mech.vertex_color_use_as_albedo = true
-	mech.metallic = 0.55
-	mech.roughness = 0.7 if lk == "salvage" else 0.5
+	var rig := Parts.new(v, PLOW)
 	var b: Node3D = v._body
-
-	# --- Running gear --------------------------------------------------------------------
+	var paints := {"paint": body, "pale": pale}
+	rig.fit(b, "body", paints)
+	rig.put(b, "lamps", Vector3.ZERO, Vector3.ZERO, "glow", Mats.lamp(Color(0.9, 0.22, 0.12), 0.8))
 	if v.hover:
-		_skids(v, b, body, trim)
+		_skids(v, b, rig, paints)
 	else:
-		var belt_mesh: ArrayMesh = _belt_mesh()
-		var road_mesh: ArrayMesh = _road_mesh(lk == "salvage")
-		var run_lugs: ArrayMesh = _run_lugs_mesh()
-		var rubber: StandardMaterial3D = Mats.rubber(Color(0.07, 0.07, 0.075))
 		var treads: Array = []
 		v.set_meta("fp_treads", treads)
 		for s: float in [-1.0, 1.0]:
 			var c := Vector3(TRACK_X * s, TRACK_Y, 0.0)
-			v._mi(b, belt_mesh, rubber, c)
-			# Tread on the straight runs: the top run slides forward, the bottom run back.
-			var top_y: float = TRACK_R
-			treads.append([v._mi(b, run_lugs, rubber, c + Vector3(0, top_y, 0)), -1.0, 0.0])
-			treads.append([v._mi(b, run_lugs, rubber, c - Vector3(0, top_y, 0), Vector3(180, 0, 0)), 1.0, 0.0])
-			v._mi(b, road_mesh, mech, c)
+			rig.put(b, "belt", c)
+			# The long runs slide. Both end drums spin with the same tread rate.
+			treads.append([rig.put(b, "shoes", c + Vector3.UP * TRACK_R), -1.0, 0.0])
+			treads.append([rig.put(b, "shoes", c - Vector3.UP * TRACK_R, Vector3(180, 0, 0)), 1.0, 0.0])
 			for zi: float in [-1.0, 1.0]:
 				var w := v._node(b, c + Vector3(0, 0, zi * TRACK_L * 0.5))
 				w.set_meta("r", TRACK_R)
-				v._mi(w, _drive_mesh(zi > 0.0), mech, Vector3.ZERO)
+				rig.put(w, "drive")
 				v._wheels.append(w)
-			# Track guard: a fender over the top run with a front lip and a short side skirt.
-			# Mk I has lost the right one (the camera side), showing the running gear.
-			if not (lk == "salvage" and s > 0.0):
-				v._mi(b, _guard_mesh(s), pale, Vector3(TRACK_X * s, 0, 0))
+			# Leave this place for the Mk I's old ski.
+			if lk != "salvage" or s < 0.0:
+				rig.fit(b, "guard", paints, Vector3(TRACK_X * s, 0, 0))
 
-	# --- Hull ----------------------------------------------------------------------------
-	v._mi(b, v._rbox(Vector3(0.58, 0.34, 0.92), 0.06, 2), body, Vector3(0, 0.31, 0.03))
-	v._mi(b, v._rbox(Vector3(0.596, 0.07, 0.936), 0.02, 1), pale, Vector3(0, 0.205, 0.03))   # pale skirt band
-	var tp: Array = [
-		_p(ProcMesh.box(Vector3(0.5, 0.08, 0.8)), Vector3(0, 0.12, 0.03)),                  # under-chassis
-		_p(ProcMesh.box(Vector3(0.46, 0.12, 0.02)), Vector3(0, 0.24, -0.437)),             # front mount plate
-		_p(_cy(0.1, 0.13, 0.1, 12), Vector3(0, 0.52, HEAD_AT.z)),                     # neck collar
-		_p(_cy(0.018, 0.018, 0.44, 8), Vector3(0, 0.695, 0.485), Vector3(0, 0, 90)),  # hopper hinge
-	]
-	for s2: float in [-1.0, 1.0]:
-		tp.append(_p(ProcMesh.box(Vector3(0.05, 0.09, 0.1)), Vector3(0.22 * s2, 0.17, -0.4)))   # arm brackets
-		tp.append(_p(ProcMesh.box(Vector3(0.05, 0.05, 0.04)), Vector3(0.16 * s2, 0.4, -0.45)))  # ram brackets
-		tp.append(_p(ProcMesh.box(Vector3(0.06, 0.03, 0.02)), Vector3(0.19 * s2, 0.31, 0.493)))  # tail lamp housings
-		if v.hover:
-			for z2: float in [-0.3, 0.3]:
-				tp.append(_p(ProcMesh.box(Vector3(0.16, 0.06, 0.08)), Vector3(0.33 * s2, 0.19, z2)))  # skid struts
-	v._mi(b, ProcMesh.merge(tp), trim, Vector3.ZERO)
-	# Tail lamps: small warm reds at the back, under the hopper.
-	var tl: Array = []
-	for s3: float in [-1.0, 1.0]:
-		tl.append(_p(ProcMesh.box(Vector3(0.045, 0.018, 0.01)), Vector3(0.19 * s3, 0.31, 0.505)))
-	v._mi(b, ProcMesh.merge(tl), Mats.lamp(Color(0.9, 0.22, 0.12), 0.8), Vector3.ZERO)
-
-	# --- Hopper behind the cab -----------------------------------------------------------
-	var hc := Vector3(0, 0.58, 0.31)
-	v._mi(b, v._rbox(Vector3(0.56, 0.22, 0.34), 0.04, 2), body, hc)
-	v._mi(b, v._rbox(Vector3(0.578, 0.06, 0.358), 0.02, 1), pale, hc + Vector3(0, 0.02, 0))
-	v._mi(b, ProcMesh.box(Vector3(0.47, 0.01, 0.25)), v._gloss(Color(0.035, 0.035, 0.04), 0.9, 0.0, 0.0), hc + Vector3(0, 0.106, 0))
-	# A raised lip round the opening, so the dark floor reads as a recess and not a lid.
-	var lip: Array = []
-	for sz: float in [-1.0, 1.0]:
-		lip.append(_p(ProcMesh.box(Vector3(0.5, 0.03, 0.025)), hc + Vector3(0, 0.12, 0.1375 * sz)))
-		lip.append(_p(ProcMesh.box(Vector3(0.025, 0.03, 0.3)), hc + Vector3(0.2375 * sz, 0.12, 0)))
-	v._mi(b, ProcMesh.merge(lip), body, Vector3.ZERO)
-	v.hopper_point = hc + Vector3(0, 0.12, 0)
-	var sx: float = 0.2815
+	v.hopper_point = Vector3(0, 0.7, 0.31)
 	if lk == "salvage":
-		# The hopper's right side panel came off another machine: olive, no red band, bolted on.
-		var patch: Material = v._worn(Color(0.45, 0.47, 0.37), 0.7, 0.6, 0.7, 0.3)
-		v._mi(b, v._rbox(Vector3(0.02, 0.17, 0.26), 0.008, 1), patch, hc + Vector3(0.285, -0.005, 0.0))
-		sx = 0.296
+		rig.put(b, "salvage")
 	v._stencil(b, "FP-%d" % (1 if lk == "salvage" else 2 if lk == "restored" else 3 if lk == "modern" else 4),
-		hc + Vector3(sx, -0.055, 0.0), Vector3(0, 90, 0), 32, Color(0.86, 0.82, 0.74, 0.85))
+		Vector3(0.299 if lk == "salvage" else 0.2815, 0.525, 0.31), Vector3(0, 90, 0), 32, Color(0.86, 0.82, 0.74, 0.85))
 
-	# --- Cab / head ----------------------------------------------------------------------
-	# The family head where a driver would sit, watching the blade. Mk I lost its antenna; from Mk II
-	# the antenna tip is a small ember lamp (the old cab beacon).
 	var tip: Material = trim if lk == "salvage" else Mats.lamp(EMBER, 1.1)
 	PlanetRobots.face(v, b, HEAD_AT, HEAD_W, body, trim, EMBER,
 		{"antenna": lk != "salvage", "tip": tip, "squash": 0.78, "energy": 1.6})
+	rig.helmet(HEAD_W)
 	if lk in ["modern", "hover"]:
-		# Mk III/IV: a thin warm light line along each hull flank.
-		var st: Array = []
-		for s6: float in [-1.0, 1.0]:
-			st.append(_p(ProcMesh.box(Vector3(0.006, 0.012, 0.62)), Vector3(0.292 * s6, 0.37, 0.03)))
-		v._mi(b, ProcMesh.merge(st), Mats.lamp(Color(1.0, 0.72, 0.48), 1.4), Vector3.ZERO)
+		rig.fit(b, "strips", {"glow": Mats.lamp(Color(1.0, 0.72, 0.48), 1.4)})
 
-	# --- Blade on its push arms ----------------------------------------------------------
 	var blade := v._node(b, PIVOT)
 	blade.rotation.x = deg_to_rad(BLADE_UP)
 	v.set_meta("fp_blade", blade)
-	v._mi(blade, _blade_face_mesh(), body, Vector3.ZERO)
-	v._mi(blade, _blade_pale_mesh(), pale, Vector3.ZERO)
-	var fr: Array = []
-	for s7: float in [-1.0, 1.0]:
-		fr.append(_seg(Vector3(0.2 * s7, 0, -0.02), Vector3(0.235 * s7, -0.02, -0.165), 0.022, 8))  # push arms
-		fr.append(_p(ProcMesh.box(Vector3(0.035, 0.22, 0.04)), Vector3(0.235 * s7, 0.0, -0.168)))    # back ribs
-		fr.append(_p(ProcMesh.box(Vector3(0.04, 0.04, 0.04)), Vector3(0.16 * s7, 0.09, -0.165)))    # ram ears
-		# Joint ribs where the wings meet the centre: dark strips down the face, following its curve.
-		fr.append_array(_arc_strip(Vector3(s7 * WING_X, 0, 0), 0.028, 0.036, Transform3D.IDENTITY))
-		# Depth markers stay with the folded wings. Their caps share the heater draw.
-		fr.append(ProcMesh.part(_cy(0.013, 0.017, 0.2, 6), _marker(s7, 0.216)))
-	fr.append(_p(_cy(0.024, 0.024, 0.5, 8), Vector3(0, 0.0, -0.166), Vector3(0, 0, 90)))  # back tube
-	fr.append(_p(_cy(0.02, 0.02, 0.5, 8), Vector3(0, 0, -0.02), Vector3(0, 0, 90)))       # pivot shaft
-	v._mi(blade, ProcMesh.merge(fr), trim, Vector3.ZERO)
 	# The heating element along the lower edge: dark steel, warms to a dull orange when working.
 	var heat := StandardMaterial3D.new()
 	heat.albedo_color = Color(0.2, 0.18, 0.17)
@@ -191,12 +118,8 @@ static func build(v: RobotVisual) -> void:
 	heat.emission = HEAT
 	heat.emission_energy_multiplier = 0.0
 	v.set_meta("fp_heat", heat)
-	var edge_c := _arc_point(-BLADE_SPAN) + Vector3(0, 0.004, -0.012)
-	var hp: Array = [_p(_cy(0.016, 0.016, WING_X * 2.0, 8), edge_c, Vector3(0, 0, 90))]
-	for s9: float in [-1.0, 1.0]:
-		hp.append(ProcMesh.part(_cy(0.016, 0.016, WING_W, 8), _wing_xf(s9) * ProcMesh.xf(edge_c + Vector3(s9 * (WING_X + WING_W * 0.5), 0, 0), Vector3(0, 0, 90))))
-		hp.append(ProcMesh.part(_cy(0.024, 0.021, 0.05, 8), _marker(s9, 0.314)))
-	v._mi(blade, ProcMesh.merge(hp), heat, Vector3.ZERO)
+	paints["heat"] = heat
+	rig.fit(blade, "blade", paints)
 	# Frost chips knocked off the blade while it works (hidden at rest).
 	var ice := StandardMaterial3D.new()
 	ice.albedo_color = Color(0.74, 0.8, 0.85)
@@ -232,148 +155,12 @@ static func build(v: RobotVisual) -> void:
 	v.back_point = Vector3(0, 0.6, 0.5)
 
 
-## Point on the blade face's arc (blade space) at angle `deg` (-BLADE_SPAN = lower edge, +BLADE_SPAN = top).
-static func _arc_point(deg: float) -> Vector3:
-	var a: float = deg_to_rad(deg)
-	# Centre of curvature in front of the blade; deepest point 0.2 m behind the pivot's front.
-	var cz: float = -0.2 - BLADE_R
-	return Vector3(0, sin(a) * BLADE_R, cz + cos(a) * BLADE_R)
-
-
-## Transform that swings a blade wing (side `s`) forward about its hinge line at x = s * WING_X.
-static func _wing_xf(s: float) -> Transform3D:
-	var h := Vector3(s * WING_X, 0, -0.2)
-	return Transform3D(Basis(Vector3.UP, deg_to_rad(s * WING_DEG)), h) * Transform3D(Basis.IDENTITY, -h)
-
-
-static func _marker(s: float, y: float) -> Transform3D:
-	return _wing_xf(s) * ProcMesh.xf(Vector3(s * (WING_X + WING_W + 0.008), y, -0.245))
-
-
-## Slats of width `w` along the blade's arc at `at` (blade space), concave to the front.
-static func _arc_strip(at: Vector3, w: float, thick: float, xf: Transform3D, n: int = 6) -> Array:
-	var parts: Array = []
-	var span: float = BLADE_SPAN * 2.0
-	var seg_l: float = deg_to_rad(span / n) * BLADE_R * 1.06
-	for i: int in n:
-		var deg: float = -BLADE_SPAN + (i + 0.5) * span / n
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(w, seg_l, thick)), xf * ProcMesh.xf(at + _arc_point(deg), Vector3(-deg, 0, 0))))
-	return parts
-
-
-## Curved moldboard bowed in plan: a centre section and two wings angled forward, each a run of
-## slats along the arc. The change of angle at the joints is what makes it read head-on.
-static func _blade_face_mesh() -> ArrayMesh:
-	var parts: Array = _arc_strip(Vector3.ZERO, WING_X * 2.0, 0.022, Transform3D.IDENTITY)
-	for s: float in [-1.0, 1.0]:
-		parts.append_array(_arc_strip(Vector3(s * (WING_X + WING_W * 0.5), 0, 0), WING_W, 0.022, _wing_xf(s)))
-	return ProcMesh.merge(parts)
-
-
-## Pale parts of the blade: the folded top lip that throws the snow forward and the end plates.
-static func _blade_pale_mesh() -> ArrayMesh:
-	var top: Vector3 = _arc_point(BLADE_SPAN) + Vector3(0, 0.005, -0.02)
-	var parts: Array = [_p(ProcMesh.box(Vector3(WING_X * 2.0, 0.026, 0.055)), top, Vector3(-15, 0, 0))]
-	for s: float in [-1.0, 1.0]:
-		var w: Transform3D = _wing_xf(s)
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(WING_W, 0.026, 0.055)), w * ProcMesh.xf(top + Vector3(s * (WING_X + WING_W * 0.5), 0, 0), Vector3(-15, 0, 0))))
-		parts.append(ProcMesh.part(ProcMesh.box(Vector3(0.022, 0.3, 0.1)), w * ProcMesh.xf(Vector3(s * (WING_X + WING_W + 0.008), 0.0, -0.245))))
-		for y: float in [0.206, 0.257]:
-			parts.append(ProcMesh.part(_cy(0.018, 0.018, 0.022, 6), _marker(s, y)))
-	return ProcMesh.merge(parts)
-
-
-## One track belt as a single mesh: two straight runs, two half-round ends and tread lugs.
-static func _belt_mesh() -> ArrayMesh:
-	var parts: Array = []
-	var rm: float = TRACK_R - BELT_T * 0.5
-	var l: float = TRACK_L
-	parts.append(_p(ProcMesh.box(Vector3(TRACK_W, BELT_T, l)), Vector3(0, rm, 0)))
-	parts.append(_p(ProcMesh.box(Vector3(TRACK_W, BELT_T, l)), Vector3(0, -rm, 0)))
-	var n: int = 4
-	var seg_l: float = PI * rm / n * 1.12
-	for e: float in [-1.0, 1.0]:
-		for i: int in n:
-			var ang: float = (i + 0.5) / n * PI
-			var ny: float = cos(ang)
-			var nz: float = e * sin(ang)
-			parts.append(_p(ProcMesh.box(Vector3(TRACK_W, BELT_T, seg_l)), Vector3(0, ny * rm, e * l * 0.5 + nz * rm), Vector3(rad_to_deg(atan2(nz, ny)), 0, 0)))
-	# Lugs round the two ends (static); the straight runs' lugs are separate meshes that slide.
-	var lh: float = LUG_H
-	var r: float = rm + BELT_T * 0.5 + lh * 0.5
-	var d: float = _lug_pitch()
-	for e2: float in [-1.0, 1.0]:
-		var j: int = 0
-		while (j + 0.5) * d / rm < PI:
-			var a: float = (j + 0.5) * d / rm
-			var ny2: float = cos(a)
-			var nz2: float = e2 * sin(a)
-			parts.append(_p(ProcMesh.box(Vector3(TRACK_W * 0.94, lh, 0.03)), Vector3(0, ny2 * r, e2 * l * 0.5 + nz2 * r), Vector3(rad_to_deg(atan2(nz2, ny2)), 0, 0)))
-			j += 1
-	return ProcMesh.merge(parts)
-
-
 ## Spacing of the tread lugs along the belt.
 static func _lug_pitch() -> float:
 	return (2.0 * TRACK_L + TAU * (TRACK_R - BELT_T * 0.5)) / 18.0
 
 
-## The lugs of one straight run, facing +Y, spaced so a shift of up to one pitch stays on the run.
-static func _run_lugs_mesh() -> ArrayMesh:
-	var d: float = _lug_pitch()
-	var l: float = TRACK_L
-	var parts: Array = []
-	var m: int = int(l / d)
-	for k: int in m:
-		parts.append(_p(ProcMesh.box(Vector3(TRACK_W * 0.94, LUG_H, 0.03)), Vector3(0, LUG_H * 0.5, -l * 0.5 + (k + 1) * d - 0.01)))
-	return ProcMesh.merge(parts)
-
-
-## Drive sprocket (rear) or idler (front): a dark disc with a steel hub and three bars across its
-## face so the spin reads. The sprocket carries teeth round its rim.
-static func _drive_mesh(sprocket: bool) -> ArrayMesh:
-	var dark := Color(0.13, 0.13, 0.14)
-	var steel := Color(0.42, 0.42, 0.44)
-	var r: float = TRACK_R - BELT_T - 0.006
-	var parts: Array = [
-		_p(_cy(r, r, TRACK_W * 0.78, 10), Vector3.ZERO, Vector3(0, 0, 90), dark),
-		_p(_cy(0.04, 0.04, TRACK_W * 0.9, 8), Vector3.ZERO, Vector3(0, 0, 90), steel),
-	]
-	for k: int in 3:
-		parts.append(_p(ProcMesh.box(Vector3(TRACK_W * 0.82, 0.018, r * 1.75)), Vector3.ZERO, Vector3(k * 60.0, 0, 0), Color(0.26, 0.26, 0.27)))
-	if sprocket:
-		for k2: int in 6:
-			var a: float = k2 * TAU / 6.0
-			parts.append(_p(ProcMesh.box(Vector3(0.05, 0.02, 0.022)), Vector3(0, cos(a), sin(a)) * (r + 0.002), Vector3(rad_to_deg(a), 0, 0), steel))
-	return ProcMesh.merge(parts)
-
-
-## Road wheels along the bottom run and the track frame between the end wheels (static).
-static func _road_mesh(worn: bool) -> ArrayMesh:
-	var dark := Color(0.12, 0.12, 0.13)
-	var hub := Color(0.36, 0.33, 0.3) if worn else Color(0.4, 0.4, 0.42)
-	var rr: float = 0.052
-	var y: float = -(TRACK_R - BELT_T) + rr
-	var parts: Array = [_p(ProcMesh.box(Vector3(0.07, 0.06, TRACK_L * 0.86)), Vector3(0, 0.0, 0), Vector3.ZERO, Color(0.16, 0.16, 0.17))]
-	for z: float in [-0.2, 0.0, 0.2]:
-		parts.append(_p(_cy(rr, rr, TRACK_W * 0.74, 8), Vector3(0, y, z), Vector3(0, 0, 90), dark))
-		parts.append(_p(_cy(0.022, 0.022, TRACK_W * 0.82, 6), Vector3(0, y, z), Vector3(0, 0, 90), hub))
-	return ProcMesh.merge(parts)
-
-
-## Fender over a track: top plate, front lip angled down, a short skirt over the upper outer side.
-static func _guard_mesh(side: float) -> ArrayMesh:
-	var top_y: float = TRACK_Y + TRACK_R + 0.03
-	var parts: Array = [
-		_p(ProcMesh.box(Vector3(0.23, 0.022, 0.94)), Vector3(0.01 * side, top_y, 0.02)),
-		_p(ProcMesh.box(Vector3(0.23, 0.022, 0.13)), Vector3(0.01 * side, top_y - 0.036, -0.505), Vector3(-34, 0, 0)),
-		_p(ProcMesh.box(Vector3(0.016, 0.075, 0.6)), Vector3(0.122 * side, top_y - 0.045, 0.02)),
-	]
-	return ProcMesh.merge(parts)
-
-
-## Mk IV: two long low skids on struts with a warm glow strip underneath and its light on the ground.
-static func _skids(v: RobotVisual, b: Node3D, shell: Material, trim: Material) -> void:
+static func _skids(v: RobotVisual, b: Node3D, rig: Parts, paints: Dictionary) -> void:
 	var glow: StandardMaterial3D = Mats.lamp(UNDERGLOW, 1.8)
 	v.set_meta("fp_under", glow)
 	if _ground_tex == null:
@@ -395,12 +182,9 @@ static func _skids(v: RobotVisual, b: Node3D, shell: Material, trim: Material) -
 	gm.albedo_color = Color(1.0, 0.46, 0.2, 0.6)
 	gm.disable_receive_shadows = true
 	v.set_meta("fp_ground", gm)
+	paints["glow"] = glow
+	rig.fit(b, "skid", paints)
 	for s: float in [-1.0, 1.0]:
-		# Out past the blade ends so the pods still show from the front.
-		var c := Vector3(SKID_X * s, 0.17, 0.0)
-		v._mi(b, v._rbox(Vector3(0.21, 0.12, 1.06), 0.055, 2), shell, c)
-		v._mi(b, v._rbox(Vector3(0.215, 0.03, 1.0), 0.012, 1), trim, c + Vector3(0, -0.055, 0))
-		v._mi(b, ProcMesh.box(Vector3(0.12, 0.008, 0.86)), glow, c + Vector3(0, -0.072, 0))
 		var q := MeshInstance3D.new()
 		var pm := PlaneMesh.new()
 		pm.size = Vector2(0.7, 1.6)
@@ -408,6 +192,7 @@ static func _skids(v: RobotVisual, b: Node3D, shell: Material, trim: Material) -
 		q.material_override = gm
 		q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		q.position = Vector3(SKID_X * s, 0.012, 0.0)
+		q.visibility_range_end = RobotVisual.FAR_M
 		v.add_child(q)
 
 
@@ -415,13 +200,7 @@ static func _p(mesh: Mesh, pos: Vector3, rot: Vector3 = Vector3.ZERO, col: Color
 	return ProcMesh.part(mesh, ProcMesh.xf(pos, rot), col)
 
 
-## A cylinder from a to b as a merge part.
-static func _seg(a: Vector3, b: Vector3, r: float, segs: int, col: Color = Color.WHITE) -> Dictionary:
-	var d: Vector3 = b - a
-	var l: float = maxf(d.length(), 0.001)
-	return ProcMesh.part(_cy(r, r, l, segs), Transform3D(_axis_basis(d / l), (a + b) * 0.5), col)
-
-
+## Orient each hydraulic barrel from its fixed foot toward the blade.
 static func _axis_basis(y: Vector3) -> Basis:
 	var ref: Vector3 = Vector3.FORWARD if absf(y.dot(Vector3.FORWARD)) < 0.9 else Vector3.RIGHT
 	var x: Vector3 = y.cross(ref).normalized()

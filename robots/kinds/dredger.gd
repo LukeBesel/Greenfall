@@ -8,18 +8,18 @@ extends RefCounted
 ## hangs closed, plumb under the jib tip, and sways a little as the float rolls.
 ## Pale warm shell, deep sea green on the hull bands and crane, dark mechanics, stained waterline.
 
+const Parts := preload("res://robots/kinds/planet_parts.gd")
+const DREDGER := preload("res://assets/helpers/planet_dredger.glb")
 const WetSalvage := preload("res://robots/kinds/wet_salvage.gd")
 const GREEN := Color(0.16, 0.42, 0.36)
 const PALE := Color(0.84, 0.8, 0.7)
 const MINT := Color(0.45, 1.0, 0.6)
 const HEAD_W: float = 0.58
 const CAB_Z: float = 0.44
-## Raked bow: from BOW_Z0 (sponson space) forward the bottom sweeps up by BOW_RAKE of the depth
-## toward BOW_T (the sponson top).
-const BOW_Z0: float = -0.355
-const BOW_RAKE: float = 0.66
-const BOW_T: float = 0.19
 const JIB_L: float = 0.64
+## Both local X axes stay parallel while luffing. Offset the metal, never
+## the animation frames, so the returning clamshell clears the jib.
+const CYLINDER_X: float = -0.405
 ## Crane slew ring on the deck (x, z); y is the deck top.
 const CRANE_XZ := Vector2(-0.2, -0.46)
 ## Jib hinge in the slew node's space.
@@ -51,26 +51,6 @@ const JAW_OPEN_DEG: float = 34.0
 const QUIRK_S: float = 2.8
 const HELLO_S: float = 1.3
 
-static var _rb_cache: Dictionary = {}
-
-
-## Rounded box (ProcMesh's own winding is front-facing; RobotVisual._rbox flips it inside out).
-static func _rb(size: Vector3, r: float, seg: int = 2) -> ArrayMesh:
-	var key: String = "%s|%.3f|%d" % [size, r, seg]
-	if not _rb_cache.has(key):
-		_rb_cache[key] = ProcMesh.rounded_box(size, r, seg)
-	return _rb_cache[key]
-
-
-static func _plain(c: Color, rough: float, metal: float = 0.0, two_sided: bool = false) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = c
-	m.roughness = rough
-	m.metallic = metal
-	if two_sided:
-		m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	return m
-
 
 ## A worn-paint material whose grime gathers at the waterline of a mesh centred at height `cy`.
 static func _stained(v: RobotVisual, c: Color, cov: float, rust: float, grime: float, fade: float, cy: float, band: float) -> Material:
@@ -88,7 +68,6 @@ static func build(v: RobotVisual) -> void:
 	var pale: Material  # warm pale panels
 	var dark: Material
 	var bottom: Material  # dark bottom paint below the waterline
-	var rail: Material = Mats.rubber(Color(0.09, 0.085, 0.08))
 	var deck_mat: Material
 	var strip_col := Color(0, 0, 0, 0)
 	match lk:
@@ -124,40 +103,41 @@ static func build(v: RobotVisual) -> void:
 			strip_col = MINT
 	v.theme_paint(green, pale, hull)
 	var b: Node3D = v._body
-	var deck: float
+	var rig := Parts.new(v, DREDGER)
+	var deck: float = 0.38 if hov else 0.345
+	var at := Vector3.UP * deck
+	var paints := {"paint": green, "hull": hull, "pale": pale, "trim": deck_mat, "bottom": bottom}
 	if hov:
-		deck = _hover_hull(v, b, green, pale, rail, deck_mat, dark)
+		paints["glow"] = v._glow(MINT, 0.6)
+		rig.fit(b, "raft", paints)
+		_cushion(v, b)
+		for s: float in [-1.0, 1.0]:
+			var c := Vector3(s * 0.47, deck + 0.13, 0.64)
+			var spin := v._ring(b, c, Vector3(90, 0, 0), 5.0 * s)
+			rig.fit(spin, "fan", paints)
 	else:
-		deck = _float_hull(v, b, deck_mat, hull, pale, bottom, rail, dark)
-	# Hold amidships: a pale coaming round a dark opening. The bales stack in it.
-	var walls: Array = []
-	for s: float in [-1.0, 1.0]:
-		walls.append(ProcMesh.part(ProcMesh.box(Vector3(0.035, 0.1, 0.46)), ProcMesh.xf(Vector3(s * 0.2625, 0, 0))))
-		walls.append(ProcMesh.part(ProcMesh.box(Vector3(0.49, 0.1, 0.035)), ProcMesh.xf(Vector3(0, 0, s * 0.2125))))
-	v._mi(b, ProcMesh.merge(walls), pale, Vector3(0, deck + 0.05, HOLD_Z))
-	v._mi(b, ProcMesh.box(Vector3(0.5, 0.01, 0.4)), _plain(Color(0.05, 0.05, 0.055), 0.95), Vector3(0, deck + 0.01, HOLD_Z))
+		# The material's waterline is 0.1 m below the hull pivot.
+		rig.fit(b, "hull", paints, Vector3.UP * 0.1)
+		if lk == "salvage":
+			rig.put(b, "growth")
+	rig.fit(b, "deck", paints, at)
+	if lk != "salvage":
+		rig.put(b, "bumpers", at)
+	if lk == "modern":
+		rig.put(b, "reels", at)
 	v.hopper_point = Vector3(0, deck + 0.02, HOLD_Z)
 	# Cab at the stern: a pale machinery housing (the shoulders), a dark neck, and the big head on
 	# top, turned on the neck to watch the grab.
-	v._mi(b, _rb(Vector3(0.56, 0.15, 0.4), 0.05, 1), pale, Vector3(0, deck + 0.075, CAB_Z))
-	v._mi(b, _rb(Vector3(0.5, 0.05, 0.34), 0.02, 1), green, Vector3(0, deck + 0.16, CAB_Z))
-	v._mi(b, ProcMesh.cyl(0.09, 0.1, 0.07, 12), dark, Vector3(0, deck + 0.2, CAB_Z))
 	var neck: Node3D = v._node(b, Vector3(0, deck + 0.2, CAB_Z))
 	var e: float = 1.6
 	PlanetRobots.face(v, neck, Vector3(0, HEAD_W * 0.8 * 0.5 + 0.0, 0), HEAD_W, green, pale, MINT,
 		{"antenna": true, "tip": v._glow(RobotVisual.WARM, 1.4), "energy": e})
+	rig.helmet(HEAD_W)
 	if strip_col.a > 0.0:
-		# The thin light line: across the front of the housing.
-		v._mi(b, ProcMesh.box(Vector3(0.4, 0.012, 0.006)), v._glow(strip_col, 1.6), Vector3(0, deck + 0.1, CAB_Z - 0.201))
-	# Fenders hanging over the sides amidships. (A Mk I has old tyres there: dredger_scrap.)
-	var fender_mat: Material = Mats.rubber(Color(0.1, 0.1, 0.1))
-	var fx: float = 0.53
-	for s: float in [-1.0, 1.0] if lk != "salvage" else []:
-		v._mi(b, ProcMesh.cyl(0.04, 0.04, 0.15, 8), fender_mat, Vector3(s * fx, deck - 0.14, 0.2))
-		v._rod(b, Vector3(s * fx, deck - 0.06, 0.2), Vector3(s * (fx - 0.04), deck + 0.005, 0.2), 0.005, fender_mat, 4)
+		rig.put(b, "strip", at, Vector3.ZERO, "glow", v._glow(strip_col, 1.6))
 	if lk in ["salvage", "restored"]:
 		v._stencil(b, "DRG-%d" % (1 if lk == "salvage" else 2), Vector3(0.497, 0.245 if not hov else 0.265, 0.3), Vector3(0, 90, 0), 30, Color(0.93, 0.9, 0.8, 0.85))
-	_crane(v, b, deck, green, pale, dark, lk)
+	_crane(v, b, deck, rig, paints, dark)
 	var d: Dictionary = v.get_meta("dr")
 	d["neck"] = neck
 	d["neck_y"] = neck.position.y
@@ -173,100 +153,7 @@ static func build(v: RobotVisual) -> void:
 	d["drop"] = drop
 
 
-## Two sponsons with raked bows: deep green sides, a pale sheer stripe, dark bottom paint up to
-## the waterline; a flat deck across, a rub rail round the edge, bollards at the bow. Returns the
-## deck top height.
-static func _float_hull(v: RobotVisual, b: Node3D, deck_mat: Material, hull: Material, pale: Material, bottom: Material, rail: Material, dark: Material) -> float:
-	var deck: float = 0.345
-	var sp: Mesh = _bow(_rb(Vector3(0.24, 0.38, 1.42), 0.07, 2), Vector3.ZERO)
-	# Bottom paint: a skin a hair outside the hull from the keel to just above the waterline.
-	var bt: Mesh = _bow(_rb(Vector3(0.248, 0.165, 1.432), 0.06, 2), Vector3(0, -0.11, 0))
-	var stripe: Mesh = _bow(_rb(Vector3(0.25, 0.06, 1.42), 0.025, 2), Vector3(0, 0.065, 0.0))
-	for x: float in [-0.37, 0.37]:
-		v._mi(b, sp, hull, Vector3(x, 0.1, 0))
-		v._mi(b, bt, bottom, Vector3(x, 0.1, 0))
-		v._mi(b, stripe, pale, Vector3(x, 0.1, 0))
-	v._mi(b, _rb(Vector3(0.98, 0.06, 1.3), 0.02, 1), deck_mat, Vector3(0, deck - 0.03, 0.04))
-	v._mi(b, _rb(Vector3(1.04, 0.035, 1.36), 0.017, 1), rail, Vector3(0, 0.29, 0.04))
-	var bol: Array = []
-	for x: float in [-0.3, 0.3]:
-		bol.append(ProcMesh.part(ProcMesh.cyl(0.028, 0.032, 0.07, 10), ProcMesh.xf(Vector3(x, 0.035, 0))))
-		bol.append(ProcMesh.part(ProcMesh.cyl(0.04, 0.04, 0.012, 10), ProcMesh.xf(Vector3(x, 0.07, 0))))
-	v._mi(b, ProcMesh.merge(bol), dark, Vector3(0, deck, -0.55))
-	# Steerable thruster legs down through the water behind each sponson: how it gets about.
-	var legs: Array = []
-	for x: float in [-0.37, 0.37]:
-		legs.append(ProcMesh.part(ProcMesh.cyl(0.032, 0.032, deck + 0.12, 8), ProcMesh.xf(Vector3(x, (deck - 0.12) * 0.5, 0.73))))
-		legs.append(ProcMesh.part(ProcMesh.cyl(0.055, 0.06, 0.06, 10), ProcMesh.xf(Vector3(x, deck + 0.03, 0.71))))
-	v._mi(b, ProcMesh.merge(legs), dark, Vector3.ZERO)
-	if v.look == "salvage":
-		# Barnacles along the waterline. (Tyres, boards and plates: dredger_scrap, art/models/robots.)
-		var rng := RandomNumberGenerator.new()
-		rng.seed = 7
-		var bar: Material = _plain(Color(0.66, 0.64, 0.57), 0.92)
-		for s: float in [-1.0, 1.0]:
-			var parts: Array = []
-			for i: int in 7:
-				var z: float = rng.randf_range(-0.3, 0.62)
-				var y: float = rng.randf_range(0.005, 0.05)
-				var r: float = rng.randf_range(0.012, 0.024)
-				parts.append(ProcMesh.part(ProcMesh.hemisphere(r, 6, 1), ProcMesh.xf(Vector3(0, y, z), Vector3(0, 0, -90 * s))))
-			v._mi(b, ProcMesh.merge(parts), bar, Vector3(s * (0.37 + 0.122), 0, 0))
-	return deck
-
-
-## Raked bow on a sponson-centred mesh (vertices offset by `off` first): the bottom sweeps up
-## toward the deck and the hull narrows a little, from BOW_Z0 forward. Normals follow.
-static func _bow(m: Mesh, off: Vector3) -> ArrayMesh:
-	var arr: Array = m.surface_get_arrays(0)
-	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
-	var ns: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
-	var ep: float = 0.002
-	for i: int in vs.size():
-		var p: Vector3 = vs[i] + off
-		var f: float = _bow_f(p.z)
-		var g: float = _bow_g(p.z)
-		var fd: float = (_bow_f(p.z + ep) - _bow_f(p.z - ep)) / (2.0 * ep)
-		var gd: float = (_bow_g(p.z + ep) - _bow_g(p.z - ep)) / (2.0 * ep)
-		var a: float = 1.0 - g
-		var bb: float = 1.0 - f
-		var c: float = -p.x * gd
-		var dd: float = (BOW_T - p.y) * fd
-		var n: Vector3 = ns[i]
-		ns[i] = Vector3(n.x / a, n.y / bb, n.z - c * n.x / a - dd * n.y / bb).normalized()
-		vs[i] = Vector3(p.x * a, p.y + (BOW_T - p.y) * f, p.z)
-	arr[Mesh.ARRAY_VERTEX] = vs
-	arr[Mesh.ARRAY_NORMAL] = ns
-	arr[Mesh.ARRAY_TANGENT] = null
-	var out := ArrayMesh.new()
-	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
-	return out
-
-
-static func _bow_s(z: float) -> float:
-	return clampf((BOW_Z0 - z) / (BOW_Z0 + 0.71), 0.0, 1.0)
-
-
-static func _bow_f(z: float) -> float:
-	return BOW_RAKE * _bow_s(z)
-
-
-static func _bow_g(z: float) -> float:
-	return 0.1 * _bow_s(z)
-
-
-## Mk IV: a soft air-cushion skirt under one long flat hull, a warm-to-green light on the water
-## under it, and two ducted fans at the stern. Returns the deck top height.
-static func _hover_hull(v: RobotVisual, b: Node3D, green: Material, pale: Material, rail: Material, deck_mat: Material, dk: Material) -> float:
-	var deck: float = 0.38
-	v._mi(b, _rb(Vector3(0.94, 0.2, 1.4), 0.095, 2), Mats.rubber(Color(0.13, 0.12, 0.11)), Vector3(0, 0.12, 0))
-	v._mi(b, _rb(Vector3(1.02, 0.17, 1.5), 0.06, 2), green, Vector3(0, 0.295, 0))
-	v._mi(b, _rb(Vector3(1.02, 0.17, 1.5), 0.05, 1), pale, Vector3(0, 0.3, 0), Vector3.ZERO, Vector3(1.012, 0.22, 1.008))
-	v._mi(b, _rb(Vector3(1.05, 0.03, 1.53), 0.015, 1), rail, Vector3(0, 0.235, 0))
-	v._mi(b, _rb(Vector3(0.9, 0.012, 1.38), 0.006, 1), deck_mat, Vector3(0, deck, 0))
-	# A thin green light line round the skirt and the cushion's light on the water: warm in the
-	# middle, the role green at the rim.
-	v._mi(b, _rb(Vector3(0.87, 0.012, 1.33), 0.006, 1), v._glow(MINT, 0.6), Vector3(0, 0.028, 0))
+static func _cushion(v: RobotVisual, b: Node3D) -> void:
 	var g := Gradient.new()
 	g.set_color(0, Color(1.0, 0.66, 0.34, 0.55))
 	g.add_point(0.55, Color(0.45, 0.95, 0.6, 0.26))
@@ -284,62 +171,37 @@ static func _hover_hull(v: RobotVisual, b: Node3D, green: Material, pale: Materi
 	q.size = Vector2(1.7, 2.2)
 	var pool := v._mi(b, q, gm, Vector3(0, 0.015, 0))
 	pool.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	# Ducted fans either side of the cab push it along.
-	for s: float in [-1.0, 1.0]:
-		var c := Vector3(s * 0.47, deck + 0.13, 0.64)
-		v._mi(b, ProcMesh.torus(0.08, 0.115, 16, 6), dk, c, Vector3(90, 0, 0), Vector3(1, 1.6, 1))
-		v._mi(b, ProcMesh.box(Vector3(0.03, 0.06, 0.08)), dk, c + Vector3(0, -0.12, 0))
-		var spin := v._ring(b, c, Vector3(90, 0, 0), 5.0 * s)
-		var blades: Array = [ProcMesh.part(ProcMesh.sphere(0.025, 8, 4))]
-		for k: int in 5:
-			blades.append(ProcMesh.part(ProcMesh.box(Vector3(0.04, 0.005, 0.06)), ProcMesh.xf(Vector3(sin(k * TAU / 5.0), 0, cos(k * TAU / 5.0)) * 0.05, Vector3(0, k * 72.0, 30))))
-		v._mi(spin, ProcMesh.merge(blades), pale, Vector3.ZERO)
-	return deck
 
 
 ## Pedestal, slewing turret, luffing jib with its ram, cable and the clamshell grab.
-static func _crane(v: RobotVisual, b: Node3D, deck: float, accent: Material, pale: Material, dark: Material, lk: String) -> void:
+static func _crane(v: RobotVisual, b: Node3D, deck: float, rig: Parts, paints: Dictionary, dark: Material) -> void:
 	var at := Vector3(CRANE_XZ.x, deck, CRANE_XZ.y)
-	v._mi(b, ProcMesh.cyl(0.09, 0.11, 0.1, 14), dark, at + Vector3(0, 0.05, 0))
 	var crane := v._node(b, at + Vector3(0, 0.1, 0))
 	# On v._rings with zero speed: the kit measurer leaves it out, nothing else turns it.
 	crane.set_meta("spd", 0.0)
 	v._rings.append(crane)
-	v._mi(crane, _rb(Vector3(0.2, 0.14, 0.3), 0.04, 1), accent, Vector3(0, 0.07, -0.02))
-	v._mi(crane, ProcMesh.cyl(0.045, 0.045, 0.24, 12), dark, JIB_PIVOT, Vector3(0, 0, 90))
+	rig.fit(crane, "turret", paints)
 	var jib := v._node(crane, JIB_PIVOT)
-	v._mi(jib, _rb(Vector3(0.075, 0.075, JIB_L + 0.08), 0.022, 1), accent, Vector3(0, 0, -JIB_L * 0.5 + 0.02))
+	rig.fit(jib, "jib", paints)
 	var steel: Material = Mats.metal("steel")
-	v._mi(jib, ProcMesh.cyl(0.036, 0.036, 0.07, 12), steel, Vector3(0, 0, -JIB_L), Vector3(0, 0, 90))
-	if lk == "modern":
-		v._mi(jib, ProcMesh.box(Vector3(0.006, 0.01, JIB_L * 0.6)), v._glow(MINT, 1.4), Vector3(0.039, 0.0, -JIB_L * 0.5))
+	if v.look == "modern":
+		rig.put(jib, "trace", Vector3.ZERO, Vector3.ZERO, "glow", v._glow(MINT, 1.4))
 	# Luffing ram: barrel on the turret, rod on the jib.
 	var barrel := v._node(crane, RAM_FOOT)
-	v._mi(barrel, ProcMesh.cyl(0.026, 0.026, 0.2, 10), dark, Vector3(0, 0.1, 0))
+	v._mi(barrel, ProcMesh.cyl(0.026, 0.026, 0.2, 10), dark, Vector3(CYLINDER_X, 0.1, 0))
 	var rod := v._node(crane, RAM_FOOT)
-	v._mi(rod, ProcMesh.cyl(0.013, 0.013, 0.2, 8), steel, Vector3(0, 0.1, 0))
+	v._mi(rod, ProcMesh.cyl(0.013, 0.013, 0.2, 8), steel, Vector3(CYLINDER_X, 0.1, 0))
 	# Hang point at the jib tip: cable and grab hang plumb from it and swing.
 	var hang := v._node(crane, Vector3.ZERO)
 	var cable := v._mi(hang, ProcMesh.cyl(0.012, 0.012, 1.0, 6), Mats.rubber(Color(0.07, 0.07, 0.075)), Vector3.ZERO)
 	var grab := v._node(hang, Vector3.ZERO)
-	v._mi(grab, _rb(Vector3(0.1, 0.07, 0.17), 0.018, 1), pale, Vector3(0, -0.035, 0))
-	v._mi(grab, ProcMesh.cyl(0.014, 0.014, 0.19, 8), dark, Vector3(0, -0.075, 0), Vector3(90, 0, 0))
-	# Clamshell: two rounded half-buckets hinged on the pin, dark where they meet (the inside).
-	var jaw_mat: StandardMaterial3D = _plain(Color.WHITE, 0.36, 0.43)
-	jaw_mat.vertex_color_use_as_albedo = true
-	jaw_mat.vertex_color_is_srgb = true
-	var steel_c := Color("#858880") if lk != "salvage" else Color("#91694b")
+	rig.fit(grab, "grab", paints)
+	# The knuckles hang on the same hinge, mirrored by a half-turn so
+	# left and right buckets share one rolled shell without inverting normals.
 	var jaws: Array[Node3D] = []
 	for s: float in [-1.0, 1.0]:
 		var j := v._node(grab, Vector3(0, -0.075, 0))
-		var shell_part := ProcMesh.part(_rb(Vector3(0.086, 0.125, 0.193), 0.045, 2), ProcMesh.xf(Vector3(s * 0.044, -0.062, 0)), steel_c)
-		var inside := ProcMesh.part(ProcMesh.box(Vector3(0.004, 0.1, 0.15)), ProcMesh.xf(Vector3(s * 0.0005, -0.065, 0)), Color(0.03, 0.03, 0.03))
-		# High-visibility bands on the wet jaws and tooth caps on the working edge.
-		var jaw := [shell_part, inside]
-		jaw.append(ProcMesh.part(_rb(Vector3(0.023, 0.047, 0.178), 0.01, 1), ProcMesh.xf(Vector3(s * 0.081, -0.056, 0)), Color("#fbb23d")))
-		for z: float in [-0.062, 0.0, 0.062]:
-			jaw.append(ProcMesh.part(ProcMesh.box(Vector3(0.049, 0.026, 0.036)), ProcMesh.xf(Vector3(s * 0.029, -0.123, z), Vector3(0, 0, s * 18)), Color("#c3cbcc")))
-		v._mi(j, ProcMesh.merge(jaw), jaw_mat, Vector3.ZERO)
+		rig.put(j, "jaw", Vector3.ZERO, Vector3(0, 180 if s < 0.0 else 0, 0))
 		j.set_meta("side", s)
 		jaws.append(j)
 	v._emitter = v._node(grab, Vector3(0, -0.2, 0))

@@ -12,6 +12,9 @@ extends RefCounted
 ## pulse at its feed while working), the lamp breathes slowly, the head looks round the base now
 ## and then. Faces -Z, ground at y = 0, about 0.5 m wide and 1.6 m to the top of the lantern.
 
+const Parts := preload("res://robots/kinds/planet_parts.gd")
+const KEEPER := preload("res://assets/helpers/planet_keeper.glb")
+
 ## Role colour: soft sage, two-tone with warm cream panels.
 const SAGE := {"salvage": Color(0.47, 0.54, 0.43), "restored": Color(0.42, 0.58, 0.4),
 	"modern": Color(0.41, 0.58, 0.4), "hover": Color(0.44, 0.61, 0.43)}
@@ -49,17 +52,6 @@ static func _col_r(y: float) -> float:
 	return lerpf(COL_R0, COL_R1, clampf((y - COL_Y0) / (COL_Y1 - COL_Y0), 0.0, 1.0))
 
 
-## Several static parts with one material as one mesh: [[mesh, pos, rot_deg], ...].
-static func _merged(parts: Array) -> ArrayMesh:
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for p: Array in parts:
-		var rot: Vector3 = p[2] if p.size() > 2 else Vector3.ZERO
-		var xf := Transform3D(Basis.from_euler(rot * (PI / 180.0)), p[1])
-		st.append_from(p[0], 0, xf)
-	return st.commit()
-
-
 static func build(v: RobotVisual) -> void:
 	var lk: Dictionary = RobotVisual.WORKER_LOOKS[v.look]
 	var salv: bool = v.look == "salvage"
@@ -89,127 +81,88 @@ static func build(v: RobotVisual) -> void:
 	var b: Node3D = v._node(v._body, Vector3(0, 0.05 if v.hover else 0.0, 0))
 	var kp: Dictionary = {}
 
-	# --- Base: three small wheels in forks under a round dark plinth (Mk IV: one soft pod).
+	var rig := Parts.new(v, KEEPER)
+	var paints := {"paint": sage, "pale": cream, "trim": trim, "glass": glass_dark}
+	rig.fit(b, "tower", paints)
+	rig.fit(b, "mast", paints)
 	if v.hover:
 		# One soft pod under a closed foot: a dark lozenge with a warm belt of light.
-		v._mi(b, ProcMesh.cyl(0.2, 0.13, 0.07, 20), trim, Vector3(0, 0.185, 0))
-		v._mi(b, ProcMesh.sphere(0.14, 20, 8), dark, Vector3(0, 0.07, 0), Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
 		var pod_mat: StandardMaterial3D = Mats.lamp(Color(1.0, 0.64, 0.28), 0.95)
-		v._mi(b, ProcMesh.torus(0.113, 0.157, 20, 5), pod_mat, Vector3(0, 0.045, 0), Vector3.ZERO, Vector3(1.0, 0.6, 1.0))
+		paints["heat"] = pod_mat
+		rig.fit(b, "pod", paints)
 		kp["pod"] = pod_mat
 		# A soft warm skirt of light under the pod.
 		var skirt := v._mi(b, ProcMesh.cyl(0.11, 0.24, 0.06, 20), v._additive(Color(1.0, 0.7, 0.35, 0.35)), Vector3(0, -0.02, 0))
 		skirt.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	else:
-		v._mi(b, ProcMesh.cyl(0.195, 0.22, 0.12, 18), dark, Vector3(0, 0.155, 0))
-		var tyre: Material = Mats.rubber()
-		var hub: Material = Mats.metal("steel") if not lit else trim
+		rig.fit(b, "base", paints)
 		var wr: float = 0.068
-		var forks: Array = []
 		for i: int in 3:
 			var a: float = TAU * float(i) / 3.0
 			var p := Vector3(sin(a) * 0.23, wr, -cos(a) * 0.23)
 			# Caster fork under the plinth's rim; the wheels trail straight in the drive direction.
-			forks.append([v._rbox(Vector3(0.07, 0.07, 0.12), 0.02, 1), Vector3(p.x, 0.135, p.z)])
 			var w := v._node(b, p)
 			w.set_meta("r", wr)
 			var wm: Node3D = v._node(w, Vector3.ZERO)
-			v._mi(wm, ProcMesh.cyl(wr, wr, 0.045, 14), tyre, Vector3.ZERO, Vector3(0, 0, 90))
-			v._mi(wm, ProcMesh.cyl(wr * 0.5, wr * 0.5, 0.05, 8), hub, Vector3.ZERO, Vector3(0, 0, 90))
+			rig.put(wm, "wheel")
 			v._wheels.append(wm)
 			wm.set_meta("r", wr)
-		v._mi(b, _merged(forks), trim, Vector3.ZERO)
 
-	# --- Column: sage tapered tower, one cream lighthouse stripe, a service panel low and a display high.
-	var col_h: float = COL_Y1 - COL_Y0
-	v._mi(b, ProcMesh.cyl(COL_R1, COL_R0, col_h, 20), sage, Vector3(0, (COL_Y0 + COL_Y1) * 0.5, 0))
-	# Shoulder: a dark gallery ring like a lighthouse's, then a low cream dome under the neck.
-	v._mi(b, ProcMesh.cyl(COL_R1 + 0.018, COL_R1 + 0.022, 0.036, 20), trim, Vector3(0, COL_Y1, 0))
-	v._mi(b, ProcMesh.hemisphere(COL_R1 + 0.004, 18, 5), cream, Vector3(0, COL_Y1 + 0.018, 0), Vector3.ZERO, Vector3(1.0, 0.55, 1.0))
-	var band_y: float = 0.56
-	var band_h: float = 0.1
-	v._mi(b, ProcMesh.cyl(_col_r(band_y + band_h * 0.5) + 0.005, _col_r(band_y - band_h * 0.5) + 0.005, band_h, 20), cream, Vector3(0, band_y, 0))
 	if lit:
-		v._mi(b, ProcMesh.cyl(_col_r(band_y) + 0.007, _col_r(band_y) + 0.007, 0.008, 20), Mats.lamp(LINE, 1.3), Vector3(0, band_y + band_h * 0.5 - 0.004, 0))
-	# Service panel: the bay the Keeper opens to fix the crew's parts.
+		rig.fit(b, "seam", {"glow": Mats.lamp(LINE, 1.3)})
 	var py: float = 0.34
 	var pz: float = -_col_r(py) + 0.008
 	if salv:
 		# Mk I: the cover is gone, a plate off another machine is bolted over the bay.
 		var plate: Material = v._hero(Color(0.36, 0.44, 0.48), 23.0, lk, 0.0, 0.5, -0.1)
-		v._mi(b, v._rbox(Vector3(0.19, 0.16, 0.05), 0.01, 1), plate, Vector3(0.012, py - 0.01, pz - 0.022), Vector3(0, 0, 5))
-		var bolts: Array = []
-		for c: Vector2 in [Vector2(-0.07, 0.058), Vector2(0.09, -0.06)]:
-			bolts.append([ProcMesh.cyl(0.01, 0.01, 0.01, 6), Vector3(c.x + 0.012, py - 0.01 + c.y, pz - 0.048), Vector3(90, 0, 0)])
-		v._mi(b, _merged(bolts), dark, Vector3.ZERO)
+		rig.fit(b, "repair", {"trim": plate})
 	else:
-		# Framed cream cover with a latch.
-		v._mi(b, _merged([[v._rbox(Vector3(0.18, 0.155, 0.05), 0.024, 1), Vector3(0, py, pz - 0.018)],
-			[v._rbox(Vector3(0.045, 0.016, 0.014), 0.006, 1), Vector3(0, py + 0.038, pz - 0.05)]]), trim, Vector3.ZERO)
-		v._mi(b, v._rbox(Vector3(0.152, 0.127, 0.05), 0.018, 2), cream, Vector3(0, py, pz - 0.024))
+		rig.fit(b, "service", paints)
 	# Display window: a dark pane with the take's send meter.
 	var dy: float = 0.74
 	var dz: float = -_col_r(dy)
-	v._mi(b, v._rbox(Vector3(0.16, 0.1, 0.05), 0.025, 1), trim, Vector3(0, dy, dz + 0.012))
-	v._mi(b, v._rbox(Vector3(0.13, 0.07, 0.01), 0.014, 1), glass_dark, Vector3(0, dy, dz - 0.012))
 	var bar := v._node(b, Vector3(-0.05, dy - 0.01, dz - 0.018))
 	v._mi(bar, ProcMesh.box(Vector3(0.1, 0.014, 0.004)), Mats.lamp(LINE, 1.4 if not salv else 0.9), Vector3(0.05, 0, 0))
 	bar.scale.x = 0.4
 	kp["bar"] = bar
 	if look_has_stencil(v.look):
-		v._stencil(b, "KPR-%d" % (1 if salv else 2), Vector3(_col_r(0.42) + 0.004, 0.42, 0.0), Vector3(0, 90, 0), 30, Color(0.93, 0.9, 0.8, 0.8))
+		v._stencil(b, "KPR-%d" % (1 if salv else 2), Vector3(0.182, 0.42, 0.059), Vector3(0, 72, 0), 30, Color(0.93, 0.9, 0.8, 0.8))
 
 	# --- Neck and head: the family face, big and round on a short dark neck. The neck node turns
 	# it to look round the base; RobotVisual's own glance moves the head a little on top.
-	v._mi(b, ProcMesh.cyl(0.06, 0.078, 0.12, 12), trim, Vector3(0, COL_Y1 + 0.07, 0))
 	var neck := v._node(b, Vector3(0, HEAD_Y, 0))
 	PlanetRobots.face(v, neck, Vector3.ZERO, HEAD_W, sage, trim, EYE[v.look], {"antenna": false, "squash": 0.8, "energy": 1.05})
+	rig.helmet(HEAD_W)
 	kp["neck"] = neck
 
-	# --- Mast: clamped to the column's back, the dish on a short arm, the lantern on top.
-	var cz: float = _col_r(0.66)
-	v._mi(b, v._rbox(Vector3(0.07, 0.12, MAST_Z - cz + 0.05), 0.02, 1), trim, Vector3(MAST_X, 0.66, (cz + MAST_Z) * 0.5))
-	v._rod(b, Vector3(MAST_X, 0.6, MAST_Z), Vector3(MAST_X, LANTERN_Y, MAST_Z), 0.019, dark)
-	if salv:
-		# Old splice on the mast: a wrap of tape.
-		v._mi(b, ProcMesh.cyl(0.023, 0.023, 0.05, 8), Mats.rubber(Color(0.2, 0.2, 0.19)), Vector3(MAST_X, 1.05, MAST_Z))
-	v._rod(b, Vector3(MAST_X, DISH_AT.y, MAST_Z), DISH_AT + Vector3(-0.02, 0, 0), 0.012, dark)
+	# Two independent axes. The supporting yoke is dropped below the dish's sweep.
 	var az := v._node(b, DISH_AT)
-	v._mi(az, ProcMesh.cyl(0.022, 0.022, 0.05, 10), trim, Vector3.ZERO)
+	rig.put(az, "yoke")
 	var el := v._node(az, Vector3(0, 0.028, 0))
-	v._mi(el, ProcMesh.cyl(0.115, 0.026, 0.045, 16), cream, Vector3(0, 0.024, 0))
-	v._mi(el, ProcMesh.torus(0.11, 0.124, 16, 4), trim, Vector3(0, 0.047, 0))
-	v._rod(el, Vector3(0, 0.03, 0), Vector3(0, 0.11, 0), 0.006, dark, 6)
+	rig.fit(el, "dish", paints)
 	var feed: StandardMaterial3D = Mats.lamp(Color(1.0, 0.85, 0.6), 0.3)
-	v._mi(el, ProcMesh.sphere(0.013, 8, 4), feed, Vector3(0, 0.114, 0))
+	rig.put(el, "feed", Vector3.ZERO, Vector3.ZERO, "glow", feed)
 	kp["az"] = az
 	kp["el"] = el
 	kp["feed"] = feed
 	# Lantern: a warm lamp behind glass under a little cap, like a lighthouse's.
 	var ly: float = LANTERN_Y
 	var lp := Vector3(MAST_X, ly, MAST_Z)
-	v._mi(b, ProcMesh.cyl(0.064, 0.07, 0.028, 14), trim, lp + Vector3(0, 0.014, 0))
 	var lamp_e: float = 0.85 if salv else 1.2
 	var lamp: StandardMaterial3D = Mats.lamp(LAMP, lamp_e)
-	v._mi(b, ProcMesh.sphere(0.038, 10, 5), lamp, lp + Vector3(0, 0.08, 0))
-	var bars: Array = []
-	for i: int in 3:
-		var ba: float = TAU * float(i) / 3.0 + 0.5
-		bars.append([ProcMesh.box(Vector3(0.009, 0.108, 0.009)), lp + Vector3(sin(ba) * 0.059, 0.082, -cos(ba) * 0.059), Vector3(0, -rad_to_deg(ba), 0)])
-	v._mi(b, _merged(bars), dark, Vector3.ZERO)
 	var gl := StandardMaterial3D.new()
 	gl.albedo_color = Color(1.0, 0.93, 0.82, 0.42 if salv else 0.28)
 	gl.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	gl.roughness = 0.35 if salv else 0.08
 	gl.clearcoat_enabled = true
 	gl.clearcoat = 0.8
-	var glass := v._mi(b, ProcMesh.cyl(0.058, 0.058, 0.104, 14), gl, lp + Vector3(0, 0.082, 0))
+	rig.put(b, "lantern", lp)
+	rig.put(b, "lantern", lp, Vector3.ZERO, "paint", trim if salv else sage)
+	rig.put(b, "lantern", lp, Vector3.ZERO, "glow", lamp)
+	var glass := rig.put(b, "lantern", lp, Vector3.ZERO, "glass", gl)
 	glass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	v._mi(b, ProcMesh.cyl(0.02, 0.076, 0.05, 14), sage if not salv else trim, lp + Vector3(0, 0.158, 0))
 	if salv:
-		# Cracked pane, taped.
-		v._mi(b, ProcMesh.box(Vector3(0.003, 0.09, 0.003)), Mats.rubber(Color(0.05, 0.05, 0.05)), lp + Vector3(0.012, 0.078, -0.059), Vector3(0, 0, 28))
-		v._mi(b, ProcMesh.box(Vector3(0.045, 0.022, 0.004)), v._hero(Color(0.82, 0.78, 0.66), 31.0, lk, 0.0, 0.8), lp + Vector3(-0.02, 0.096, -0.056), Vector3(0, -25, -12))
+		rig.put(b, "tape", lp)
 	var light := OmniLight3D.new()
 	light.light_color = LAMP
 	light.light_energy = 0.4
@@ -238,6 +191,10 @@ static func _bake_vertex_wear(root: Node3D) -> void:
 	var done: Dictionary = {}
 	for n: Node in root.find_children("*", "MeshInstance3D", true, false):
 		var mi: MeshInstance3D = n
+		# Library meshes already carry edge and cavity masks. Keeping the
+		# original mesh also keeps all Keepers on one shared LOD pair.
+		if mi.has_meta(&"planet_outline"):
+			continue
 		var sm := mi.material_override as ShaderMaterial
 		if sm == null or sm.shader != RobotVisual.HERO_PAINT or mi.mesh == null:
 			continue
@@ -410,4 +367,3 @@ static func _hello(v: RobotVisual, speed: float, working: bool, delta: float, le
 ## 0 -> 1 over u in [a, b], back to 0 over [c, d] (0 when u < 0: not playing).
 static func _env(u: float, a: float, b: float, c: float, d: float) -> float:
 	return smoothstep(a, b, u) * (1.0 - smoothstep(c, d, u))
-
