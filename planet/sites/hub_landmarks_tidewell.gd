@@ -65,6 +65,8 @@ static func raft(b: KitMesh.Builder, kind: String, order: int, state: String) ->
 			_bell_moorings(m)
 		[7, "windpump"]:
 			_pims_hill(m)
+		[9, "radio_mast"]:
+			_kelp_shallows(m)
 
 
 ## Native ships and rigs already have all four phase builders. Call at
@@ -310,3 +312,46 @@ static func _ferry_dock(m: Mount) -> void:
 	m.pipe(m.awake, "cream", Vector3(2.09, 4.419, -0.119), Vector3(2.09, 4.419, 0.031), 0.356, 12)
 	m.pipe(m.awake, "lamp_warm", Vector3(2.09, 4.586, -0.001), Vector3(2.09, 4.586, 0.087), 0.123, 10)
 	m.box(m.future, "cream", Vector3(1.498, 3.561, -0.043), Vector3(2.685, 0.154, 0.133), Vector3(0, -20, 0))
+
+
+## Kelp Mast. Longline samples hang from the kelp boom. The drying frames return when the mast wakes.
+static func _kelp_shallows(m: Mount) -> void:
+	m.pipe(m.fixed, "navy", Vector3(0, 13.041, 0), Vector3(0, 13.641, 0), 0.775, 10)
+	m.pipe(m.fixed, "dark", Vector3(0, 15.125, 0), Vector3(0, 15.487, 0), 0.673, 10)
+	m.pipe(m.fixed, "ledger", Vector3(-0.136, 13.372, 0), Vector3(-6.581, 13.372, 0), 0.162)
+	m.pipe(m.fixed, "steel", Vector3(-0.193, 15.349, 0), Vector3(-6.392, 13.404, 0), 0.092, 6)
+	m.pipe(m.fixed, "steel", Vector3(-1.29, 13.397, 0), Vector3(-1.29, 14.968, 0), 0.11, 6)
+	m.pipe(m.fixed, "dark", Vector3(-1.29, 14.912, 0), Vector3(-3.482, 13.386, 0), 0.077, 6)
+	m.pipe(m.fixed, "navy", Vector3(-6.39, 13.385, -0.241), Vector3(-6.39, 13.385, 0.241), 0.331, 12)
+	m.pipe(m.fixed, "cream", Vector3(-6.39, 13.385, -0.2805), Vector3(-6.39, 13.385, 0.2805), 0.197, 10)
+	m.pipe(m.fixed, "rope", Vector3(-2.07, 12.728, 0), Vector3(-2.07, 13.328, 0), 0.054, 5)
+	m.pipe(m.fixed, "cream", Vector3(-2.07, 12.844, 0), Vector3(-2.07, 13.126, 0), 0.183)
+	m.pipe(m.fixed, "steel", Vector3(-2.457, 12.739, 0), Vector3(-1.684, 12.739, 0), 0.061, 6)
+	m.box(m.fixed, "#717e36", Vector3(-2.2736, 12.3177, -0.031), Vector3(0.294, 0.8575, 0.113), Vector3(0, 0, -1.82))
+	m.box(m.fixed, "#717e36", Vector3(-2.2273, 11.6228, -0.031), Vector3(0.184, 0.6906, 0.085), Vector3(0, 0, 10))
+	m.box(m.fixed, "#395e44", Vector3(-1.869, 12.3981, 0.031), Vector3(0.294, 0.6923, 0.113), Vector3(0, 0, 1.82))
+	m.box(m.fixed, "#395e44", Vector3(-1.9064, 11.8371, 0.031), Vector3(0.184, 0.5576, 0.085), Vector3(0, 0, -10))
+	m.pipe(m.fixed, "rope", Vector3(-3.31, 12.728, 0), Vector3(-3.31, 13.328, 0), 0.054, 5)
+	m.pipe(m.fixed, "#a4472c", Vector3(-3.31, 12.844, 0), Vector3(-3.31, 13.126, 0), 0.183)
+	m.pipe(m.fixed, "steel", Vector3(-3.697, 12.739, 0), Vector3(-2.924, 12.739, 0), 0.061, 6)
+	m.box(m.fixed, "#717e36", Vector3(-3.5398, 12.1249, -0.031), Vector3(0.294, 1.2538, 0.113), Vector3(0, 0, -3.64))
+	m.box(m.fixed, "#717e36", Vector3(-3.4919, 11.1088, -0.031), Vector3(0.184, 1.0098, 0.085), Vector3(0, 0, 10))
+	m.box(m.fixed, "#395e44", Vector3(-3.0879, 12.2425, 0.031), Vector3(0.294, 1.0122, 0.113), Vector3(0, 0, 3.64))
+	m.box(m.fixed, "#395e44", Vector3(-3.1265, 11.4221, 0.031), Vector3(0.184, 0.8152, 0.085), Vector3(0, 0, -10))
+	m.pipe(m.fixed, "rope", Vector3(-4.55, 12.728, 0), Vector3(-4.55, 13.328, 0), 0.054, 5)
+	m.pipe(m.fixed, "cream", Vector3(-4.55, 12.844, 0), Vector3(-4.55, 13.126, 0), 0.183)
+	m.pipe(m.awake, "steel", Vector3(-4.937, 12.739, 0), Vector3(-4.164, 12.739, 0), 0.061, 6)
+	m.box(m.awake, "#717e36", Vector3(-4.8117, 12.0016, -0.031), Vector3(0.294, 1.5072, 0.113), Vector3(0, 0, -5.46))
+	m.box(m.awake, "#717e36", Vector3(-4.778, 10.7802, -0.031), Vector3(0.184, 1.2138, 0.085), Vector3(0, 0, 10))
+	m.box(m.awake, "#395e44", Vector3(-4.3021, 12.1429, 0.031), Vector3(0.294, 1.2168, 0.113), Vector3(0, 0, 5.46))
+	m.box(m.awake, "#395e44", Vector3(-4.3293, 11.1568, 0.031), Vector3(0.184, 0.98, 0.085), Vector3(0, 0, -10))
+	m.pipe(m.fixed, "rope", Vector3(-5.79, 12.728, 0), Vector3(-5.79, 13.328, 0), 0.054, 5)
+	m.pipe(m.fixed, "#a4472c", Vector3(-5.79, 12.844, 0), Vector3(-5.79, 13.126, 0), 0.183)
+	m.pipe(m.fixed, "steel", Vector3(-6.177, 12.739, 0), Vector3(-5.404, 12.739, 0), 0.061, 6)
+	m.box(m.fixed, "#717e36", Vector3(-6.036, 12.3051, -0.031), Vector3(0.294, 0.8835, 0.113), Vector3(0, 0, -7.28))
+	m.box(m.fixed, "#717e36", Vector3(-6.0302, 11.5891, -0.031), Vector3(0.184, 0.7116, 0.085), Vector3(0, 0, 10))
+	m.box(m.fixed, "#395e44", Vector3(-5.5548, 12.3879, 0.031), Vector3(0.294, 0.7133, 0.113), Vector3(0, 0, 7.28))
+	m.box(m.fixed, "#395e44", Vector3(-5.5595, 11.8099, 0.031), Vector3(0.184, 0.5745, 0.085), Vector3(0, 0, -10))
+	m.pipe(m.ruin, "rope", Vector3(-4.55, 12.787, 0), Vector3(-4.841, 11.062, 0.13), 0.042, 5)
+	m.pipe(m.awake, "lamp_warm", Vector3(-6.39, 13.385, 0.24), Vector3(-6.39, 13.385, 0.36), 0.121)
+	m.pipe(m.future, "cream", Vector3(-4.26, 13.364, 0), Vector3(-1.371, 13.364, 0), 0.193)
