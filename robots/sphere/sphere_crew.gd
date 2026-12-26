@@ -2862,7 +2862,11 @@ func _promote(u: Dictionary) -> void:
 	b.setup(surface, rec["dir"], rec.get("heading", Vector3.ZERO))
 	b.from_record(rec)
 	if visuals:
-		b.add_visual(str(u["type"]), str(Economy.robot_tiers[clampi(int(u["tier"]), 0, Economy.robot_tiers.size() - 1)].get("look", "salvage")) if not Economy.robot_tiers.is_empty() else "salvage")
+		var look := "salvage"
+		if not Economy.robot_tiers.is_empty():
+			var tier := clampi(int(u["tier"]), 0, Economy.robot_tiers.size() - 1)
+			look = str(Economy.robot_tiers[tier].get("look", "salvage"))
+		b.add_visual(str(u["type"]), look, "%s/%d" % [u["name"], int(u["slot"])])
 	SphereRobotKinds.apply(b, str(u["type"]), int(u["tier"]))
 	dress(b, str(u["type"]), int(u["tier"]))
 	b.kind = str(u["type"])
@@ -3213,18 +3217,23 @@ func _arrive(u: Dictionary) -> void:
 				if bale_view == null or bale_view.take(id):
 					# Lumi's adopted bales already include the home bin's rate.
 					# Keep their bare prices in case a different scale takes them.
+					var slot := str((u["carry"] as Array).size())
 					if bales[bi].has("raw"):
 						var raw: Dictionary = u.get("manual_raw", {})
-						var slot := str((u["carry"] as Array).size())
 						raw[slot] = bales[bi]["raw"]
 						u["manual_raw"] = raw
-						if bales[bi].has("info"):  # a conveyor can put it back into the world
-							var details: Dictionary = u.get("manual_info", {})
+					# A conveyor can put it back into the world. Crew colours
+					# share the display data, never the manual price.
+					if not bales[bi].has("raw") or bales[bi].has("info"):
+						var details: Dictionary = u.get("manual_info", {})
+						if bales[bi].has("raw"):
 							details[slot] = JunkCube.saved_info(bales[bi]["info"])
-							u["manual_info"] = details
+						else:
+							details[slot] = {"crew_tint": SphereBales.crew_tint(bales[bi])}
+						u["manual_info"] = details
 					(u["carry"] as Array).append(float(bales[bi]["value"]))
 					if u["bot"]:
-						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, bales[bi].get("info", {}))
+						SphereBales.collect(u["bot"], (u["carry"] as Array).size(), source, SphereBales.appearance_of(bales[bi]))
 				_unlist_bale(bales[bi])
 				bales.remove_at(bi)
 			u["bale"] = -1
@@ -3256,7 +3265,7 @@ func _arrive(u: Dictionary) -> void:
 			for k: int in spots.size():
 				var x := float(manual.get(str(k), cargo[k]))
 				var saved: Dictionary = u.get("manual_info", {}).get(str(k), {})
-				var info := JunkCube.restored_info(saved) if not saved.is_empty() else SphereBales.bale_info(10.0)
+				var info := SphereBales.cargo_info(saved, k)
 				var cube := JunkCube.create(BigNum.from_float(x), info)
 				cube.set_meta("crew_delivery", true)  # the scale shows the receipt when the belt actually delivers it
 				add_cube_fn.call(cube)
@@ -3841,8 +3850,9 @@ func _drop_bale(u: Dictionary) -> void:
 		at = _shore_slot(grid.cell_at(d), hub)
 	elif cells.state[drop] == 5:
 		at = _shore_of(drop, hub)
-	bales.append({"id": _bale_seq, "cell": grid.cell_at(at), "dir": at, "value": value, "units": units_in, "claimed": "",
-		"info": SphereBales.bale_info(units_in)})
+	var cell := grid.cell_at(at)
+	bales.append({"id": _bale_seq, "cell": cell, "dir": at, "value": value, "units": units_in, "claimed": "",
+		"info": SphereBales.bale_info(units_in, cell)})
 	_wake(int(u["hub"]))
 	u["log"]["bales"] = float(u["log"]["bales"]) + 1.0
 	_hub_log(int(u["hub"]))["bales"] = float(_hub_log(int(u["hub"]))["bales"]) + 1.0  # [v6crew]
@@ -4622,8 +4632,8 @@ func to_dict() -> Dictionary:
 			list[-1]["water"] = u["water"]
 		if u.has("manual_raw"):
 			list[-1]["manual_raw"] = (u["manual_raw"] as Dictionary).duplicate()
-			if u.has("manual_info"):
-				list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
+		if u.has("manual_info"):
+			list[-1]["manual_info"] = (u["manual_info"] as Dictionary).duplicate(true)
 		if u.has("later_type"):
 			list[-1]["later_type"] = u["later_type"]
 	var bl: Array = []
@@ -4636,6 +4646,8 @@ func to_dict() -> Dictionary:
 			bd_rec["raw"] = b["raw"]
 			if b.has("info"):
 				bd_rec["info"] = JunkCube.saved_info(b["info"])
+		elif b.has("info") or b.has("crew_tint"):  # it may have rolled into a different cell
+			bd_rec["crew_tint"] = SphereBales.crew_tint(b)
 		bl.append(bd_rec)
 	var zd: Dictionary = {}  # [v3qa] painted Command zones survive a reload
 	for r: Variant in zones:
@@ -4714,8 +4726,8 @@ func from_dict(d: Dictionary) -> void:
 		u["carry"] = (r.get("carry", []) as Array).duplicate()
 		if r.get("manual_raw") is Dictionary and not (u["carry"] as Array).is_empty():
 			u["manual_raw"] = (r["manual_raw"] as Dictionary).duplicate()
-			if r.get("manual_info") is Dictionary:
-				u["manual_info"] = (r["manual_info"] as Dictionary).duplicate(true)
+		if r.get("manual_info") is Dictionary and not (u["carry"] as Array).is_empty():
+			u["manual_info"] = (r["manual_info"] as Dictionary).duplicate(true)
 		SphereBales.dress_cargo(u["bot"], (u["carry"] as Array).size(), u.get("manual_info", {}))
 		var lg: Dictionary = r.get("log", {})
 		for k: String in LOG_KEYS:
@@ -4744,6 +4756,9 @@ func from_dict(d: Dictionary) -> void:
 				# Older adopted bales recorded the volume but no grade or material.
 				var volume := float(b["units"])
 				bales[-1]["info"] = JunkCube.restored_info({"volume": volume, "fill": clampf(volume / 12.0, 0.4, 1.0)})
+		else:
+			# Distant bales need only a swatch until a physical cube is built.
+			bales[-1]["crew_tint"] = SphereBales.crew_tint(b)
 	cashed = float(d.get("cashed", 0.0))
 	hub_log.clear()  # [v6crew]
 	var hld: Dictionary = d.get("hub_log", {})

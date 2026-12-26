@@ -63,6 +63,65 @@ func _add(metres: float) -> void:
 		"value": 11.0, "units": 10.0, "claimed": ""})
 
 
+func _finish(mat: ShaderMaterial) -> Array:
+	return [mat.get_shader_parameter("color_a"), mat.get_shader_parameter("kinds"), mat.get_shader_parameter("seed")]
+
+
+func test_the_same_legacy_bale_keeps_its_material_through_retirement_a_roll_and_continue() -> void:
+	crew.bales.clear()
+	_add(1.0)
+	var old: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	assert_false(old.bales[0].has("crew_tint"))
+	var first: Array = []
+	for pass_i: int in 2:
+		crew.from_dict(old.duplicate(true))
+		var id := int(crew.bales[0].id)
+		_stand(0.0)
+		view.sync()
+		var cube := view.cube_of(id)
+		if pass_i == 0:
+			first = _finish(cube._mat)
+		assert_eq(_finish(cube._mat), first, "the same old save gives the same bale")
+		_stand(SphereBales.FAR_M + 20.0)
+		view.sync()
+		assert_null(view.cube_of(id))
+		_stand(0.0)
+		view.sync()
+		assert_eq(_finish(view.cube_of(id)._mat), first, "the body was built again")
+	var rolled := view.cube_of(int(crew.bales[0].id))
+	rolled.global_position = crew.surface.ground(_point(45.0))
+	view.sync()
+	assert_ne(crew.bales[0].cell, HOME)
+	var moved: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	assert_eq(moved.bales[0].get("crew_tint", ""), rolled.info.dominant)
+	crew.from_dict(moved)
+	view.sync()
+	assert_eq(_finish(view.cube_of(int(crew.bales[0].id))._mat), first)
+	assert_eq(crew.bales[0].value, 11.0)
+
+
+func test_the_crew_load_keeps_its_grain_on_a_rebuilt_fork_without_a_manual_price() -> void:
+	crew.bales.clear()
+	var driver := crew.spawn("haulbug", 0, HOME, HOME)
+	_add(0.0)
+	crew.bales[0].dir = crew.unit_dir(driver)
+	view.sync()
+	var id := int(crew.bales[0].id)
+	var marks := _finish(view.cube_of(id)._mat)
+	driver.mode = "to_bale"
+	driver.bale = id
+	crew._arrive(driver)
+	assert_eq(driver.carry, [11.0])
+	crew.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	var loaded := crew.units[0]
+	assert_false(loaded.has("manual_raw"))
+	assert_eq(loaded.carry, [11.0])
+	var holder := (loaded.bot as SphereBot).get_node("Cargo")
+	var top := holder.get_child(0) as MeshInstance3D
+	assert_eq(_finish(top.material_override as ShaderMaterial), marks)
+	assert_eq(crew.cashed, 0.0)
+
+
 func test_continue_allows_a_real_pickup_before_the_hauler_without_a_second_owner() -> void:
 	_add(1.0)
 	crew.bales[-1]["raw"] = 7.0

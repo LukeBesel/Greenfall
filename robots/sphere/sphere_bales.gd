@@ -34,9 +34,27 @@ static var _strap: ArrayMesh
 
 
 ## Bale colours from the dominant junk type (data/junk.json cube_color), like the flat bales.
-static func bale_info(units: float) -> Dictionary:
+static func crew_tint(b: Dictionary) -> String:
+	var dom := str(b.get("crew_tint", ""))
+	if Economy.junk_types.has(dom):
+		return dom
+	if b.has("info"):
+		dom = str(b["info"].get("dominant", ""))
+		if Economy.junk_types.has(dom):
+			return dom
+	# Older records have no swatch. Pick once from their own street and load.
+	return _tint(int(b["cell"]), float(b.get("units", 10.0)))
+
+
+static func _tint(cell: int, units: float) -> String:
 	var ids: Array = Economy.junk_ids
-	var dom: String = str(ids[randi() % ids.size()]) if not ids.is_empty() else "metal"
+	var pick := ("%d|%.3f" % [cell, units]).hash()
+	return str(ids[pick % ids.size()]) if not ids.is_empty() else "metal"
+
+
+static func bale_info(units: float, cell: int = 0, dom: String = "") -> Dictionary:
+	if not Economy.junk_types.has(dom):
+		dom = _tint(cell, units)
 	var base := Color.html(str(Economy.junk_types.get(dom, {}).get("cube_color", "#8a8378")))
 	return {"fill": clampf(units / 12.0, 0.4, 1.0), "dominant": dom,
 		"colors": [base, base.darkened(0.25), Color(0.5, 0.47, 0.43)]}
@@ -142,9 +160,17 @@ func _show_at_hand(fd: Vector3, live: Dictionary, close: Array[Array]) -> void:
 		_cubes[entry[1]] = _spawn_cube(live[entry[1]], entry[2])
 
 
+static func appearance_of(b: Dictionary) -> Dictionary:
+	if b.has("info"):
+		return b["info"]
+	var info := bale_info(float(b.get("units", 10.0)), int(b["cell"]), str(b.get("crew_tint", "")))
+	if not b.has("raw"):
+		b["info"] = info
+	return info
+
+
 func _spawn_cube(b: Dictionary, d: Vector3) -> JunkCube:
-	var c := JunkCube.create(BigNum.from_float(float(b.get("raw", b["value"]))),  # [v4bots] raw: an adopted bale of Lumi's
-			b.get("info", bale_info(float(b.get("units", 10.0)))))
+	var c := JunkCube.create(BigNum.from_float(float(b.get("raw", b["value"]))), appearance_of(b))
 	add_child(c)
 	var up: Vector3 = d
 	# Records store latitude and longitude. At the Wend the walking surface
@@ -232,14 +258,11 @@ static func dress_cargo(bot: SphereBot, count: int, manual: Dictionary = {}, app
 	if _cargo_mesh == null:
 		_cargo_mesh = JunkCube.bale_mesh()
 		_strap = JunkCube.strap_mesh()
-	# Keep the same random draw per stack change as the original display.
-	var fallback := bale_info(10.0)
-	var mat: Material = appearance if appearance else _cargo_material(fallback)
 	for k: int in range(before, n):
 		var mi := MeshInstance3D.new()
 		mi.mesh = _cargo_mesh
-		var key := str(count - 1 if k == n - 1 else k)
-		mi.material_override = _cargo_material(JunkCube.restored_info(manual[key])) if manual.has(key) else mat
+		var slot := count - 1 if k == n - 1 else k
+		mi.material_override = appearance if appearance else _cargo_material(cargo_info(manual.get(str(slot), {}), slot))
 		mi.scale = Vector3.ONE * 0.38
 		# [v10pace] two stacks side by side (a Haul Bug carries up to 6 and more with Longer Forks)
 		mi.position = Vector3((float(k % 2) - 0.5) * 0.4 if n > 1 else 0.0, 0.2 + floorf(k / 2.0) * 0.38, 0)
@@ -255,9 +278,16 @@ static func dress_cargo(bot: SphereBot, count: int, manual: Dictionary = {}, app
 	return holder
 
 
+## Keep Lumi's exact payload. A crew load carries only its colour and still
+## uses the usual ten-unit display and conveyor body.
+static func cargo_info(saved: Dictionary, slot: int) -> Dictionary:
+	if saved.is_empty() or saved.has("crew_tint"):
+		return bale_info(10.0, slot, str(saved.get("crew_tint", "")))
+	return JunkCube.restored_info(saved)
+
+
 static func _cargo_material(info: Dictionary) -> ShaderMaterial:
-	# Only a visual seed, so restoring cargo does not advance the simulation RNG.
-	return JunkCube.pressed_material(info, float(hash(info.get("colors", [])) % 10000) * 0.01)
+	return JunkCube.pressed_material(info)
 
 
 ## Direct scale sales already own the money. Send the existing display

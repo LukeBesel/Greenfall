@@ -161,6 +161,30 @@ func test_a_robot_keeps_its_character_through_save_and_load() -> void:
 	assert_eq(b.units.map(func(u: Dictionary) -> Array: return [u["name"], _of(u).trait_id, _of(u).keepsake]), was)
 
 
+func _wear(u: Dictionary) -> Array:
+	var body := (u["bot"] as SphereBot).visual as RobotVisual
+	var marks: Array = []
+	for paint: ShaderMaterial in body._paint_mats:
+		marks.append(paint.get_shader_parameter("seed"))
+	return marks
+
+
+func test_paint_wear_belongs_to_the_worker_across_streaming_and_continue() -> void:
+	var crew := _crew()
+	var pip := _hire(crew, "scoopie", "Pip-1")
+	var marks := _wear(pip)
+	assert_false(marks.is_empty())
+	crew._demote(pip)
+	var other := _hire(crew, "scoopie", "Pip-1", 6.0)  # old rosters can repeat a name
+	assert_ne(_wear(other), marks, "two workers of one model have their own scuffs")
+	crew._promote(pip)
+	assert_eq(_wear(pip), marks, "leaving and coming back preserves the finish")
+	var restored := _crew()
+	restored.from_dict(JSON.parse_string(JSON.stringify(crew.to_dict())))
+	assert_eq(_wear(restored.units[0]), marks)
+	assert_eq(_wear(restored.units[1]), _wear(other))
+
+
 func test_nothing_plays_with_a_load_at_the_bay_or_when_it_waits_for_rescue() -> void:
 	var crew := _crew()
 	var u := _hire(crew, "haulbug", "Tack-1")
