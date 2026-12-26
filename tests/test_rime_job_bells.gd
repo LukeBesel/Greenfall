@@ -23,6 +23,11 @@ class FakeJobs extends Node:
 		return (saved.get("done", []) as Array).any(func(v: Variant) -> bool: return int(v) == k)
 
 
+class GoneYard extends Node:
+	func _base() -> RimeHubSite:
+		return null
+
+
 func before_all() -> void:
 	for s: Dictionary in HubPlan.chain("rime", 12):
 		if s["do"] == "job":
@@ -129,3 +134,11 @@ func test_the_note_is_soft_and_ends_in_silence() -> void:
 		most = maxf(most, absf(whole[i]))
 	assert_lt(off, 0.01, "in stretches as in one go")
 	assert_lt(most * 0.26, 1.0, "never clips")
+
+
+func test_the_yard_may_be_gone_before_the_job_is() -> void:
+	var job: Node3D = autofree(Job.new())
+	job.set("jobs", autofree(GoneYard.new()))
+	job.set("_near", true)
+	job.call("_look_round")
+	assert_false(job.get("_near"), "no ground to ask, nothing to hear")

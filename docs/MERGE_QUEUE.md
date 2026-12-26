@@ -355,6 +355,12 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-calm-check` e5c49e7dc (PR 631) | reduced motion and calm light also hold still in four jobs, Photo Mode and the finds |
 | `team/astra-bin-after-flight` 6d08be646 (PR 632) | The new bin says what to do next: empty the chest, press a bale, pick it up or carry it |
 | `team/astra-late-favour-order` 356e0da5b (PR 633) | docs/audit/after_story_map.md: what each of the 66 bases still has after its story |
+| `team/astra-camera-boards` 01b80c87f (PR 634) | docs/audit/camera_height.md: what hangs low over the walkways |
+| `team/astra-tidewell-two-calls` f331d29b5 (PR 635) | Two minutes between an island's request and the call to the works at home |
+| `team/astra-anvil-between-bases` 5d9835555 (PR 636) | docs/audit/anvil_between_bases.md |
+| `team/astra-rime-leads-early` a760f6878 (PR 637) | Rime, bases 1 to 5: a quiet line on the card names the keepsake that lies there |
+| `team/astra-ochre-tidewell-between` a4eba28a9 (PR 638) | docs/audit/ochre_between_bases.md and tidewell_between_bases.md |
+| `team/kite-leaves` 84aa11ea2 (PR 639) | The lead: leaves on the kite tree, the reason on the card of an event that ran out |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

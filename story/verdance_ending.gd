@@ -661,6 +661,8 @@ func _frame(t: float) -> void:
 	var t1: float = float(SHOTS[i + 1][1]) if i + 1 < SHOTS.size() else TOTAL
 	var u: float = clampf((t - float(s[1])) / maxf(0.01, t1 - float(s[1])), 0.0, 1.0)
 	var e: float = u * u * (3.0 - 2.0 * u)
+	if Settings.reduced_motion:
+		e = 0.5  # each shot from one place, as in the film for going on
 	var head: Vector3 = _c + _fb.y * 1.0
 	var pos: Vector3 = _clear(_c + _fb * (s[2] as Vector3).lerp(s[3] as Vector3, e))
 	var look: Vector3 = _look_point(s[4], head).lerp(_look_point(s[5], head), e)

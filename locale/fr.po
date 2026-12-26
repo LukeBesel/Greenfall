@@ -1059,7 +1059,7 @@ msgstr "%s est propre, alors ses robots partent pour %s. Désormais, les équipe
 
 #: planet/orbit/orbit_crews.gd:288
 msgid "Since your last visit to %s"
-msgstr "Depuis ton dernier passage à %s"
+msgstr "Depuis ton dernier passage : %s"
 
 #: planet/orbit/orbit_crews.gd:335
 msgid "Your robot cleaned a hex."
@@ -2190,7 +2190,7 @@ msgstr "Fermer"
 
 #: planet/planets/anvil/fun/favour_words.gd:13
 msgid "The crew at %s left a note under a striped flag."
-msgstr "L'équipe de %s a laissé un mot sous un drapeau rayé."
+msgstr "%s : l'équipe a laissé un mot sous un drapeau rayé."
 
 #: planet/planets/anvil/fun/favour_words.gd:18
 msgid "We need nine stones for the path. The pan holds ten. Use the scoops or take one out by hand."
@@ -3467,7 +3467,7 @@ msgstr "Un mot de l'équipe. Cherche le fanion rouge."
 
 #: planet/planets/rime/fun/favours.gd:102
 msgid "The crew at %s left a note on a red pennant."
-msgstr "L'équipe de %s a laissé un mot sur un fanion rouge."
+msgstr "%s : l'équipe a laissé un mot sur un fanion rouge."
 
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
@@ -5158,7 +5158,7 @@ msgstr "De la place pour trois dessins"
 
 #: planet/planets/tidewell/fun_favours_words.gd:35
 msgid "%s needs a new sign. We left you the boat paint."
-msgstr "Il faut un nouveau panneau à %s. On t’a laissé la peinture des bateaux."
+msgstr "%s : il faut un nouveau panneau. On t’a laissé la peinture des bateaux."
 
 #: planet/planets/tidewell/fun_favours_words.gd:36
 msgid "Take a stencil from the rack, dip it in a pot and stamp the board. Fill all three spaces. Paint over anything you like. Put the stencil back and hang up the sign."
@@ -5174,7 +5174,7 @@ msgstr "Une dernière fuite"
 
 #: planet/planets/tidewell/fun_favours_words.gd:42
 msgid "There’s a leak at %s. We can’t find the shutoff valve."
-msgstr "Il y a une fuite à %s. On ne trouve pas la vanne d’arrêt."
+msgstr "%s : il y a une fuite. On ne trouve pas la vanne d’arrêt."
 
 #: planet/planets/tidewell/fun_favours_words.gd:43
 msgid "Start at the spray. Follow the dripping pipes at each fork. The valve is under an old tub. Lift it and turn the wheel."
@@ -5190,7 +5190,7 @@ msgstr "L’ombre sur la voile"
 
 #: planet/planets/tidewell/fun_favours_words.gd:49
 msgid "Can you put the shadow show back together at %s?"
-msgstr "Peux-tu reconstituer le théâtre d’ombres à %s ?"
+msgstr "%s : peux-tu y reconstituer le théâtre d’ombres ?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:50
 msgid "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too."
@@ -5222,7 +5222,7 @@ msgstr "Personne au bout du fil"
 
 #: planet/planets/tidewell/fun_favours_words.gd:63
 msgid "An old phone is ringing at %s. We put it away in pieces."
-msgstr "Un vieux téléphone sonne à %s. On l’avait rangé en pièces détachées."
+msgstr "%s : un vieux téléphone sonne. On l’avait rangé en pièces détachées."
 
 #: planet/planets/tidewell/fun_favours_words.gd:64
 msgid "Watch for a door that shakes when the phone rings. Open it. Find all three pieces, then answer the phone by the pennant."
@@ -8854,11 +8854,11 @@ msgstr "%d min"
 #: story/asides.gd:115 story/asides.gd:186 story/asides.gd:231
 #: story/asides.gd:287 story/asides.gd:312
 msgid "Optional: %s at %s"
-msgstr "En option : %s à %s"
+msgstr "En option : %s (%s)"
 
 #: story/asides.gd:116
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
-msgstr "En option : dégage le terrain pour %s à %s. Hexagones restants : %d"
+msgstr "En option : dégage le terrain pour %s (%s). Hexagones restants : %d"
 
 #: story/asides.gd:287 story/asides.gd:458
 msgid "A favour for the crew"
@@ -9262,7 +9262,7 @@ msgstr "Appuie sur  {tool_plant}  pour la graine. Puis maintiens  {scoop}  sur u
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
-msgstr "Ou forme d'abord une équipe à %s. La fusée y va."
+msgstr "Ou forme d'abord une équipe ici : %s. La fusée y va."
 
 #: story/free_play.gd:33
 msgid "Or keep cleaning. It counts once you have %s from %s."
@@ -10176,7 +10176,7 @@ msgstr "Tu te souviens du premier brin d'herbe, Lumi ? Regarde ta carte mainten
 
 #: story/wren_news.gd:30
 msgid "The crew at %s cleared the most hexes, Lumi."
-msgstr "C’est l’équipe de %s qui a nettoyé le plus d’hexagones, Lumi."
+msgstr "L’équipe qui a nettoyé le plus d’hexagones, Lumi : %s."
 
 #: story/wren_news.gd:32
 msgid "Lumi, your crew cleared one more hex."
@@ -12125,7 +12125,7 @@ msgstr "Je suis toujours là, Lumi. Nettoie un hexagone pour l'équipe de répar
 
 #: systems/glim/glim_guide.gd:859
 msgid "Let's clear a spot for our crew at %s."
-msgstr "Faisons de la place pour l'équipe à %s."
+msgstr "%s : faisons-y de la place pour l'équipe."
 
 #: systems/glim/glim_guide.gd:865
 msgid "Let's clear the marked hex so we can repair the outpost."

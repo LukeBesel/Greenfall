@@ -5142,7 +5142,7 @@ msgstr "Eine Landmarke für die Boote"
 
 #: planet/planets/tidewell/fun_favours_words.gd:28
 msgid "Can you build a marker tall enough to see from the water at %s?"
-msgstr "Kannst du bei %s eine Marke bauen, die vom Wasser aus zu sehen ist?"
+msgstr "%s: Kannst du dort eine Marke bauen, die vom Wasser aus zu sehen ist?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:29
 msgid "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down."
@@ -5190,7 +5190,7 @@ msgstr "Der Schatten auf dem Segel"
 
 #: planet/planets/tidewell/fun_favours_words.gd:49
 msgid "Can you put the shadow show back together at %s?"
-msgstr "Kannst du das Schattenspiel bei %s wieder zusammensetzen?"
+msgstr "%s: Kannst du dort das Schattenspiel wieder zusammensetzen?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:50
 msgid "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too."
@@ -5206,7 +5206,7 @@ msgstr "Drei leere Sitzplätze"
 
 #: planet/planets/tidewell/fun_favours_words.gd:56
 msgid "We’re counting terns at %s. They keep counting us instead."
-msgstr "Wir zählen bei %s Seeschwalben. Bisher zählen sie nur uns."
+msgstr "%s: Wir zählen Seeschwalben. Bisher zählen sie nur uns."
 
 #: planet/planets/tidewell/fun_favours_words.gd:57
 msgid "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three."
@@ -8854,11 +8854,11 @@ msgstr "%d Min."
 #: story/asides.gd:115 story/asides.gd:186 story/asides.gd:231
 #: story/asides.gd:287 story/asides.gd:312
 msgid "Optional: %s at %s"
-msgstr "Optional: %s bei %s"
+msgstr "Optional: %s (%s)"
 
 #: story/asides.gd:116
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
-msgstr "Optional: Räum den Platz für %s bei %s frei. Offene Hexfelder: %d"
+msgstr "Optional: Räum den Platz für %s frei (%s). Offene Hexfelder: %d"
 
 #: story/asides.gd:287 story/asides.gd:458
 msgid "A favour for the crew"
