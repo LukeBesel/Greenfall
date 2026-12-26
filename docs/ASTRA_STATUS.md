@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:02 UTC
+26 December 2026 · 11:04 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -105,8 +105,10 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `8eb8accc0` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
 | G99 · favours-ochre | `team/astra-favours-ochre` | claimed | — | None, starting at `9134fef06` | as favours-verdance | None |
 | G106 · save-migration-tests | `team/astra-save-migration-tests` | claimed | — | None, starting at `9134fef06` | One test per step; propose, don't edit, what you find | None |
-| G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `9134fef06` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
+| G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `8801e7101` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
 | X03 · place-chat-reader | `team/astra-place-chat-reader` | claimed | — | None, starting at `9134fef06` | Match physical landmarks on all worlds. Check departure, save, one-time delivery, stale tags and earlier chat pools. Run after G110. | None |
 | X04 · favour-hosts | `team/astra-favour-hosts` | claimed | — | None, starting at `8801e7101` | Keep TownClock, wrong-world, dormant and home behaviour. Standalone load without either optional package, then G98/G99 through PlanetHooks. | None |
+| G100 · evenings-verdance | `team/astra-evenings-verdance` | claimed | — | None, starting at `8801e7101` | As test_ochre_evenings.gd | None |
+| G103 · codex-new | `team/astra-codex-new` | claimed | — | None, starting at `8801e7101` | No empty page; six languages | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
