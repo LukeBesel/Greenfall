@@ -113,4 +113,4 @@ function craft(lib,points,t,finish={}){
   return m;
 }
 
-export {partsFor,shipFrame,craft};
+export {partsFor,shipFrame,forward,craft,scales,add,sub,mul,dot,cross,unit,up,zero,tau,each,rot,bounds};
