@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 14:03 UTC
+26 December 2026 · 14:04 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -155,7 +155,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G149 · save-grows | `team/astra-save-grows` · [623752da8](https://github.com/LukeBesel/Greenfall/commit/623752da816060b1d0956fb6c62f2ad0ee7d17f2) | CODE READY | [#607](https://github.com/LukeBesel/Greenfall/pull/607) | Two readers. 1,408 scripts searched, 59 source references, eight older fixture headers, fixed sizes, dense garden cases and per-world arithmetic checked. Seven fixed values total 28,319,790 JSON bytes. | Docs only. 100% values use explicit assumptions. No five-world full save, new simulation, import, current compression, Godot captures, quit/load or travel run. | Compare sparse vs bitset hexes_paid on actual late saves before changing storage. |
 | G138 · yard-game-words | `team/astra-yard-game-words` · [15c7cad74](https://github.com/LukeBesel/Greenfall/commit/15c7cad74ca8538b63cc348b3c9d2c6fc7a37e23) | DONE | [#604](https://github.com/LukeBesel/Greenfall/pull/604) | Claude marked this merged. Two readers. Checked all 96 IDs, 32 scoped replacements, simulated repeat application, 4,739 static checks, six translations and estimated width of 56 HUD and 78 board rows per locale. | Astra had no runner. | None |
 | G143 · building-asides | `team/astra-building-asides` · [fca5d8871](https://github.com/LukeBesel/Greenfall/commit/fca5d88712ce54cc8e77a497f162c0b1bc32b531) | DONE | [#605](https://github.com/LukeBesel/Greenfall/pull/605) | Claude marked this merged. Two readers. Checked four first drawings, 42 goal definitions, 28 price boundaries, 28,672 eligibility combinations, 601,001 modeled times and existing text in six locales. Seven cases added. | Astra had no runner. | None |
-| G152 · text-numbers | `team/astra-text-numbers` | claimed | — | None, starting at `0ee331418` | A test that compares text and data where the number can't be filled in | None |
+| G152 · text-numbers | `team/astra-text-numbers` · [7a6406498](https://github.com/LukeBesel/Greenfall/commit/7a640649841dcd2f1b5866e0f87c0584fa14f77a) | CODE READY | [#608](https://github.com/LukeBesel/Greenfall/pull/608) | Two readers. Static model of 473 rows, 359 numbered labels, 18 Juno lines and equipment, also checked against merged #603. Old Patch and Skimmer copy fails the model. Six translations and GUT signatures checked. | Extraction, check.py, import, GUT, real translated layouts, both renderers and qualities, quit/load, travel and captures pending. | None |
 | G151 · twice-connected | `team/astra-twice-connected` | claimed | — | None, starting at `14b4dc060` | Test per repair: open and close three times, count the calls | None |
 | G158 · away-words | `team/astra-away-words` | claimed | — | None, starting at `0ee331418` | Test: one hour, a day, a month; an empty crew; a planet never visited | None |
 | G146 · event-end-reason | `team/astra-event-end-reason` | claimed | — | None, starting at `0ee331418` | Test: each ending, by success and by time | None |
