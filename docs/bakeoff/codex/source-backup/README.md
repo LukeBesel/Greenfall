@@ -28,7 +28,7 @@ For a manual recovery, find the row in the TSV and put the file named by `backed
 
 ## Limits and provenance
 
-All files come from Greenfall's repository. The revision column pins the source of each entry. Four historical board scripts in the film group use a checkout-relative path in place of a machine-specific directory. Their recorded revision is `e64729350` and their last-column paths point to the portable copies. No image was resized, no mesh was converted, and no third-party downloads or new licences were introduced.
+All files come from Greenfall's repository. The revision column pins the source of each entry. Four historical board scripts in the film group use a checkout-relative path in place of a machine-specific directory. The early board builder also creates its render folder under the recovered boards directory. The last column points to each portable copy. No image was resized, no mesh was converted, and no third-party downloads or new licences were introduced.
 
 The native scene file measures 10,399,171 bytes. The pre-export Blender scenes for other objects were not recovered. Source arrays, GLBs, textures and the two currency PNGs are preserved as specified in the art log. The archived 4K planet maps and their generators survive. The generators describe a larger working resolution, but the larger intermediate files were not found. Rendered movies are outside this source and still-image archive. Existing [film outputs](https://github.com/LukeBesel/Greenfall/tree/18d9bed233415a528abba2cb789a3504c817a048/art/ext/opening) stay on their original revision.
 
