@@ -3,6 +3,7 @@ extends RefCounted
 ## Head slot. Each sits on "head_top", looking along -Z like he does; y 0 is the top of his head.
 
 const SIZE: float = 1.2
+const TIN: String = "pad:#a9b3b7"
 const NAVY := "pad:#24405e"
 const CREAM := "pad:#f1e8d2"
 const STRAW := "wood:#d8b56a"
@@ -122,15 +123,15 @@ static func _hard(b: KitMesh.Builder) -> void:
 ## A tin pail upside down, a little askew, its handle hanging over the brow.
 static func _bucket(b: KitMesh.Builder) -> void:
 	var tilt := KitMesh.xf(Vector3(0, -0.045, 0.0), Vector3(-4, 0, 7))
-	_turned(b, "steel", [Vector2(0.196, -0.012), Vector2(0.206, -0.004), Vector2(0.206, 0.008), Vector2(0.192, 0.012), Vector2(0.158, 0.2), Vector2(0.152, 0.212), Vector2(0.14, 0.212), Vector2(0.138, 0.2), Vector2(0.0, 0.198)], tilt, 32)
+	_turned(b, TIN, [Vector2(0.196, -0.012), Vector2(0.206, -0.004), Vector2(0.206, 0.008), Vector2(0.192, 0.012), Vector2(0.158, 0.2), Vector2(0.152, 0.212), Vector2(0.14, 0.212), Vector2(0.138, 0.2), Vector2(0.0, 0.198)], tilt, 32)
 	_turned(b, "pad:#2f8f9d", [Vector2(0.186, 0.052), Vector2(0.1885, 0.054), Vector2(0.1775, 0.112), Vector2(0.175, 0.114)], tilt, 32)
 	var bow := PackedVector3Array()
 	for i: int in 15:
 		var a: float = PI * i / 14.0
 		bow.append(tilt * Vector3(cos(a) * 0.206, 0.012 - sin(a) * 0.012, -sin(a) * 0.232))
-	b.tube("steel", bow, 0.0065, 6)
+	b.tube(TIN, bow, 0.0065, 6)
 	for s: float in [-1.0, 1.0]:
-		b.cyl("steel", 0.02, 0.014, tilt * KitMesh.xf(Vector3(s * 0.2, 0.014, 0), Vector3(0, 0, 90)), 0.004, 10)
+		b.cyl(TIN, 0.02, 0.014, tilt * KitMesh.xf(Vector3(s * 0.195, 0.014, 0), Vector3(0, 0, -90 * s)), 0.004, 10)
 
 
 ## A striped cap with a small propeller on top.
@@ -167,21 +168,31 @@ static func _feelers(b: KitMesh.Builder) -> void:
 			var t: float = i / 8.0
 			stalk.append(Vector3(s * (0.075 + 0.1 * t * t), 0.005 + 0.2 * t, -0.07 * t * t))
 		b.tube("steel", stalk, 0.008, 6)
-		b.cyl(YELLOW, 0.032, 0.056, KitMesh.xf(Vector3(s * 0.177, 0.215, -0.072)), 0.026, 14)
+		b.cyl(YELLOW, 0.032, 0.056, KitMesh.xf(Vector3(s * 0.177, 0.187, -0.072)), 0.026, 14)
 
 
 ## A small gull that has made itself at home on his head, looking ahead.
 static func _gull(b: KitMesh.Builder) -> void:
 	var white: String = "pad:#f1ede2"
-	var grey: String = "pad:#8e9aa3"
-	_turned(b, white, [Vector2(0.0, -0.13), Vector2(0.035, -0.12), Vector2(0.066, -0.07), Vector2(0.078, 0.0), Vector2(0.07, 0.07), Vector2(0.04, 0.14), Vector2(0.0, 0.17)], KitMesh.xf(Vector3(0, 0.09, 0.02), Vector3(80, 0, 0)), 18)
-	_turned(b, white, [Vector2(0.0, -0.055), Vector2(0.036, -0.042), Vector2(0.052, 0.0), Vector2(0.036, 0.042), Vector2(0.0, 0.055)], KitMesh.xf(Vector3(0, 0.205, -0.1)), 16)
-	b.rod(white, Vector3(0, 0.1, -0.06), Vector3(0, 0.2, -0.095), 0.042, 12)
-	b.rod(YELLOW, Vector3(0, 0.2, -0.14), Vector3(0, 0.193, -0.205), 0.013, 8)
+	_blob(b, white, Vector3(0, 0.098, 0.0), Vector3(0.076, 0.072, 0.125), Vector3(10, 0, 0))
+	_blob(b, white, Vector3(0, 0.158, -0.078), Vector3(0.044, 0.07, 0.044), Vector3(-14, 0, 0))
+	_blob(b, white, Vector3(0, 0.212, -0.1), Vector3(0.05, 0.048, 0.054))
+	_blob(b, YELLOW, Vector3(0, 0.205, -0.158), Vector3(0.013, 0.013, 0.034), Vector3(-8, 0, 0))
+	_blob(b, "pad:#17130f", Vector3(0, 0.112, 0.15), Vector3(0.03, 0.012, 0.05), Vector3(8, 0, 0))  # the tip of its tail
 	for s: float in [-1.0, 1.0]:
-		b.rod(grey, Vector3(s * 0.066, 0.125, -0.05), Vector3(s * 0.034, 0.12, 0.19), 0.03, 8)
-		b.cyl("pad:#17130f", 0.009, 0.008, KitMesh.xf(Vector3(s * 0.046, 0.218, -0.122), Vector3(0, 0, 90)), 0.003, 8)
+		_blob(b, "pad:#8e9aa3", Vector3(s * 0.062, 0.112, 0.03), Vector3(0.022, 0.05, 0.115), Vector3(8, s * 5.0, s * -10.0))
+		_blob(b, "pad:#17130f", Vector3(s * 0.043, 0.222, -0.122), Vector3(0.008, 0.009, 0.009))
 		b.rod(YELLOW, Vector3(s * 0.028, 0.05, 0.0), Vector3(s * 0.034, -0.01, -0.004), 0.007, 6)
+
+
+## An egg shape, `r` its half sizes.
+static func _blob(b: KitMesh.Builder, key: String, at: Vector3, r: Vector3, turn: Vector3 = Vector3.ZERO) -> void:
+	var p: Array = []
+	for i: int in 11:
+		var a: float = PI * i / 10.0
+		p.append(Vector2(sin(a), -cos(a)))
+	var t: Transform3D = KitMesh.xf(at, turn)
+	_turned(b, key, p, Transform3D(t.basis * Basis.from_scale(r), t.origin), 20)
 
 
 ## Two warm muffs on a band.
@@ -193,15 +204,16 @@ static func _earmuffs(b: KitMesh.Builder) -> void:
 	b.tube(RED, band, 0.016, 8)
 	for s: float in [-1.0, 1.0]:
 		var side := KitMesh.xf(Vector3(s * 0.212, -0.115, 0.0), Vector3(0, 0, -90.0 * s))
-		_turned(b, "pad:#f1ede2", [Vector2(0.0, -0.035), Vector2(0.05, -0.03), Vector2(0.074, 0.0), Vector2(0.05, 0.036), Vector2(0.0, 0.046)], side, 20)
+		_blob(b, "pad:#f1ede2", side.origin, Vector3(0.04, 0.076, 0.076))
 
 
 ## A pressed bale, small enough to balance on his head.
 static func _bale(b: KitMesh.Builder) -> void:
 	var tilt := KitMesh.xf(Vector3(0, 0.1, 0), Vector3(0, 14, 3))
-	b.box("steel", Vector3(0.24, 0.19, 0.24), tilt, 0.022)
+	b.box(TIN, Vector3(0.24, 0.19, 0.24), tilt, 0.022)
 	for i: int in 9:
 		var a: float = i * 2.4
 		b.box([RED, YELLOW, KNIT, "pad:#2f8f9d"][i % 4], Vector3(0.07, 0.05, 0.246), tilt * KitMesh.xf(Vector3(sin(a) * 0.075, cos(a * 1.7) * 0.058, 0)), 0.006)
+		b.box([KNIT, "pad:#8a5a9e", YELLOW, RED][i % 4], Vector3(0.246, 0.05, 0.07), tilt * KitMesh.xf(Vector3(0, cos(a * 1.3) * 0.058, sin(a) * 0.075)), 0.006)
 	for x: float in [-0.065, 0.065]:
 		b.box("pad:#17130f", Vector3(0.018, 0.197, 0.25), tilt * KitMesh.xf(Vector3(x, 0, 0)), 0.004)
