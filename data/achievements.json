@@ -1104,6 +1104,14 @@
     {"id": "anvil_home_light", "planet": "anvil", "steam": false, "name": "The Way Home", "desc": "Cast the five rings on Anvil and light the home light.", "icon": "star", "cond": {"type": "stat", "target": 1, "key": "anvil_light_lit"}},
     {"id": "anvil_bases", "planet": "anvil", "steam": false, "name": "The Whole Works", "desc": "Wake every base on Anvil.", "icon": "bot", "cond": {"type": "bases", "target": 20, "key": "anvil"}},
     {"id": "throw_far", "hidden": true, "steam": false, "name": "Out of Here", "desc": "Throw a piece of trash 35 m.", "icon": "star", "cond": {"type": "stat", "target": 35, "key": "throw_far_m"}},
-    {"id": "throw_bin", "hidden": true, "steam": false, "name": "Nothing but Bin", "desc": "Throw a piece of trash into a trash bin from 20 m away.", "icon": "star", "cond": {"type": "stat", "target": 20, "key": "throw_bin_m"}}
+    {"id": "throw_bin", "hidden": true, "steam": false, "name": "Nothing but Bin", "desc": "Throw a piece of trash into a trash bin from 20 m away.", "icon": "star", "cond": {"type": "stat", "target": 20, "key": "throw_bin_m"}},
+    {"id": "yard_first", "steam": false, "name": "After Work", "desc": "Win a yard game.", "icon": "trophy", "cond": {"type": "stat", "target": 1, "key": "yard_games_won"}},
+    {"id": "yard_toss_master", "hidden": true, "steam": false, "name": "Moving Targets", "desc": "Score at least 24 points in one round of Trash Toss.", "icon": "bot", "cond": {"type": "stat", "target": 1, "key": "game_toss_master"}},
+    {"id": "yard_cans_master", "hidden": true, "steam": false, "name": "One Ball to Spare", "desc": "Score at least 20 points in one round of Can Alley.", "icon": "junk", "cond": {"type": "stat", "target": 1, "key": "game_cans_master"}},
+    {"id": "throw_arc", "steam": false, "name": "A Good Arm", "desc": "Throw a piece of trash at least 15 m.", "icon": "wave", "cond": {"type": "stat", "target": 15, "key": "throw_far_m"}},
+    {"id": "throw_save_trip", "steam": false, "name": "Saved a Trip", "desc": "Throw trash into a bin from at least 6 m away.", "icon": "hopper", "cond": {"type": "stat", "target": 6, "key": "throw_bin_m"}},
+    {"id": "lift_large", "steam": false, "name": "Even the Fridge", "desc": "Raise Lift Strength to level 2.", "icon": "gear", "cond": {"type": "flag", "target": 1, "key": "has_lift_large"}},
+    {"id": "race_first_win", "steam": false, "name": "Across the Line", "desc": "Win your first race.", "icon": "check", "cond": {"type": "stat", "target": 1, "key": "races_won"}},
+    {"id": "race_flag_hunt", "hidden": true, "steam": false, "name": "There and Back", "desc": "Win Flag Hunt on Verdance.", "icon": "map", "cond": {"type": "stat", "target": 1, "key": "race_vd_flags"}}
  ]
 }

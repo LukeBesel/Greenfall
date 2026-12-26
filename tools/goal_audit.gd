@@ -43,6 +43,10 @@ const SOURCES: Dictionary = {
 	# [o099] Trail achievements (all live writers on the round world):
 	"cat_friend": "core", "cat_styled": "core", "cat_metres": "core",  # fauna/trail_cat.gd select / _process
 	"races_all_here": "node:Races",
+	"races_won": "node:Races", "race_vd_flags": "node:Races",  # Races._finish, first wins and Flag Hunt
+	"yard_games_won": "node:YardGames",  # YardGames._finish, first win at each game
+	"game_toss_master": "node:YardGames", "game_cans_master": "node:YardGames",  # same finish at the master score
+	"has_lift_large": "core",  # Pace.sync_flags, Lift Strength level 2
 	"throw_far_m": "node:YardGames", "throw_bin_m": "node:YardGames",  # planet/games/free_throw.gd
 	"cds_found": "core",  # systems/tunes.gd grant
 	"glim_scans": "core",  # systems/glim/glim_director.gd do_scan
