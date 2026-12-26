@@ -4959,7 +4959,7 @@ msgstr "« Vous n’avez aucun nouveau message. Vous en avez un ancien. C’est 
 msgid "turn the wheel"
 msgstr "tourner la roue"
 
-#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242 ui/tidewell_favour_guide.gd:79
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:243 ui/tidewell_favour_guide.gd:79
 msgid "shut the valve"
 msgstr "fermer la vanne"
 

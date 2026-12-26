@@ -4959,7 +4959,7 @@ msgstr "«No tiene mensajes nuevos. Tiene uno antiguo. Es una gaviota.»"
 msgid "turn the wheel"
 msgstr "girar el volante"
 
-#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242 ui/tidewell_favour_guide.gd:79
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:243 ui/tidewell_favour_guide.gd:79
 msgid "shut the valve"
 msgstr "cerrar la válvula"
 

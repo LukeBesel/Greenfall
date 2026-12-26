@@ -4959,7 +4959,7 @@ msgstr "“您没有新留言。有一条旧留言。是海鸥。”"
 msgid "turn the wheel"
 msgstr "转动手轮"
 
-#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:242 ui/tidewell_favour_guide.gd:79
+#: planet/planets/tidewell/fun_favours_pipe.gd:133 planet/planets/tidewell/fun_favours_pipe.gd:243 ui/tidewell_favour_guide.gd:79
 msgid "shut the valve"
 msgstr "关上阀门"
 
