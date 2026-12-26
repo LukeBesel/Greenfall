@@ -616,3 +616,12 @@ new ground near a base, run it.
   cannot complete would hold every goal after it.
 - The home depot's Locker and CD Player have no step: a `build` step works in the engine, but
   both need depot level 2 and the card has no way to say so.
+
+## Small surprises
+
+`planet/planets/ochre/fun/` (from the laptop's `team/playtest-roads-ochre`). None is needed for the story or 100%, none pays, none has a clock the player can lose to. One at a time, never over a race, a film or somebody talking (`OchreFun`, `Surprises.GROUP`).
+
+- **Along Sam's eight lamp roads**, 69 things at about every fourth lamp (`ochre_fun_roads_plan.gd` has places and words): each road has a running idea with a payoff at its end, and six have one bigger thing on the way.
+- **Six small events** near Lumi, about one in ten minutes (`ochre_fun_events.gd`): a second shadow, a blasting notice, a truck wheel, the shift clock, a kite, a patch of light. Their numbers are in `data/events.json`, `enabled: false` because `WorldEvents` must not pick them.
+- **Machines that answer** (`ochre_fun_machines.gd`): 16 short answers to what Lumi does beside them.
+- Saved: `GameState.flags["ochre_fun"]`. Look at one: `--ochre-fun=roads:look,sign0` or `events:kite` or `machines` (tools/ochre_fun_preview.gd), without all of them `--no-ochre-fun`. New texts: `tools/words/new/roads-ochre.json`.

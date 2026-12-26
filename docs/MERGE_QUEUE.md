@@ -427,7 +427,7 @@ Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most 
 | w-window | windows, minimizing | open: needs a check on Windows. Touches `ui/loading_screen.gd` |
 | fps-*, w-gpu, load, map | speed on slow computers | open, measured on the old state only |
 | visions-rime 76adf14a9 | two more old-TV films on Rime | in `team/update-next`, drawn and looked at |
-| roads-ochre f96c7ef6e | surprises along Ochre's lamp roads | after that |
+| roads-ochre f96c7ef6e | surprises along Ochre's lamp roads, six small events, machines that answer | in `team/update-next`, played and looked at |
 | drift-tidewell 7f6dfae9a | things that drift past, odd catches | after that, unfinished |
 | anvil-small-two b95465ef3 | the rest of Anvil's second half | open |
 | faster-plays 9e72032d4, tests-anvil fb1bee476 | test tools, tests | open |
