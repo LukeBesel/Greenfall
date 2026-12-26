@@ -2716,6 +2716,1035 @@ msgstr "ler o bilhete de agradecimento"
 msgid "read the crew's note"
 msgstr "ler o bilhete da equipe"
 
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:66
+msgid "%s   help it up"
+msgstr "%s   ajudar a subir"
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:154
+msgid "Somebody painted both suns on it."
+msgstr "Alguém pintou os dois sóis nela."
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:154
+msgid "It wants to go back up."
+msgstr "Ela quer voltar lá para cima."
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:155
+msgid "You again."
+msgstr "Você de novo."
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:161
+msgid "Look at it go."
+msgstr "Olha só como ela voa."
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:162
+msgid "Say hello up there."
+msgstr "Manda um oi lá em cima."
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:132
+msgid "Warm."
+msgstr "Quentinho."
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:132
+msgid "It crossed half a desert to sit on you."
+msgstr "Ela atravessou meio deserto para pousar em você."
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:133
+msgid "Hold still. I think it likes you."
+msgstr "Fica parado. Acho que ela gosta de você."
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:134
+msgid "Somewhere a mirror needs a new bolt."
+msgstr "Em algum lugar, um espelho precisa de um parafuso novo."
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:134
+msgid "No hurry."
+msgstr "Sem pressa."
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:169
+msgid "Lumi. Your other shadow is waving at you."
+msgstr "Lumi. A sua outra sombra está acenando para você."
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:169
+msgid "Do I wave back?"
+msgstr "Eu aceno de volta?"
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:170
+msgid "Two suns, two shadows. One of them is always late."
+msgstr "Dois sóis, duas sombras. Uma delas sempre se atrasa."
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:171
+msgid "The second one has better manners than me."
+msgstr "A segunda tem modos melhores que os meus."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:73
+msgid "%s   push the plunger"
+msgstr "%s   empurrar o detonador"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:78
+msgid "HOLD"
+msgstr "PARE"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:108 planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255
+#: ui/list_detail.gd:650 ui/objective_card.gd:883
+msgid "DONE"
+msgstr "FEITO"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:170
+msgid "Blasting notice. We should stand behind something."
+msgstr "Aviso de detonação. É melhor ficarmos atrás de alguma coisa."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:170
+msgid "I am the something."
+msgstr "Eu sou a alguma coisa."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:171
+msgid "Last time it was very small."
+msgstr "Da última vez foi bem pequena."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:171
+msgid "That is what they want you to think."
+msgstr "É isso que eles querem que você pense."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:177
+msgid "Was that all of it?"
+msgstr "Era só isso?"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:177
+msgid "The pebble moved."
+msgstr "A pedrinha se mexeu."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:178
+msgid "Somebody filled in a form for that."
+msgstr "Alguém preencheu um formulário para isso."
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:179
+msgid "Good work, everyone."
+msgstr "Bom trabalho, pessoal."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:178
+msgid "Somewhere a truck is missing a wheel."
+msgstr "Em algum lugar, falta uma roda a um caminhão."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:178
+msgid "Somewhere a wheel is missing a truck."
+msgstr "Em algum lugar, falta um caminhão a uma roda."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:179
+msgid "There are two of them now."
+msgstr "Agora são duas."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:180
+msgid "Nobody is driving it."
+msgstr "Ninguém está dirigindo."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:180
+msgid "It drives better than most."
+msgstr "Ela dirige melhor que muita gente."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:186
+msgid "It stopped for you. Say thank you."
+msgstr "Ela parou para você. Diga obrigado."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:187
+msgid "After you."
+msgstr "Você primeiro."
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:187
+msgid "It says after you."
+msgstr "Ela diz que é você primeiro."
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:106 planet/planets/ochre/marks/two_lunches.gd:141
+msgid "LUNCH"
+msgstr "ALMOÇO"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:106
+msgid "SHIFT B"
+msgstr "TURNO B"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:106
+msgid "TEA"
+msgstr "CHÁ"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:111
+msgid "Lunch. None of us eat."
+msgstr "Almoço. Nenhum de nós come."
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:111
+msgid "They still like to be asked."
+msgstr "Mesmo assim, eles gostam de ser convidados."
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:112
+msgid "Shift B went home a long time ago. Nobody told the clock."
+msgstr "O turno B foi para casa há muito tempo. Ninguém avisou o relógio."
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:113
+msgid "What do they do when it says tea?"
+msgstr "O que eles fazem quando diz chá?"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:113
+msgid "This."
+msgstr "Isto."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:109
+msgid "Excuse him."
+msgstr "Desculpe o modo dele."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:110
+msgid "He ate that too fast."
+msgstr "Ele comeu rápido demais."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:126
+msgid "I have nothing with me."
+msgstr "Não tenho nada comigo."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:126
+msgid "It is looking at your lunch tin."
+msgstr "Ela está de olho na sua marmita."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:166
+msgid "It has been counting."
+msgstr "Ela estava contando."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:166
+msgid "So have I."
+msgstr "Eu também."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:195
+msgid "I was not that dusty."
+msgstr "Eu não estava tão empoeirado."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:195
+msgid "You were a little."
+msgstr "Um pouquinho, estava."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:205
+msgid "Occupied."
+msgstr "Ocupado."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:213
+msgid "Something in there knows we are here."
+msgstr "Alguma coisa aí dentro sabe que estamos aqui."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:214
+msgid "Soon."
+msgstr "Em breve."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:242
+msgid "Your share."
+msgstr "A sua parte."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:256
+msgid "It stopped. It saw you."
+msgstr "Ela parou. Ela viu você."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:287
+msgid "There is no wind today, Lumi. That was for you."
+msgstr "Hoje não tem vento, Lumi. Isso foi para você."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:313
+msgid "They are all looking at me."
+msgstr "Estão todos olhando para mim."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:313
+msgid "Stand up straight."
+msgstr "Fique bem reto."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:348
+msgid "He knows your treads by now."
+msgstr "Ele já conhece as suas esteiras."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:359
+msgid "Sorry. Go back to sleep."
+msgstr "Desculpa. Pode voltar a dormir."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:372
+msgid "Look up."
+msgstr "Olhe para cima."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:372
+msgid "Two."
+msgstr "Dois."
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:384
+msgid "The mast has you on its list. You are between a hill and a hill."
+msgstr "O mastro pôs você na lista dele. Você está entre um morro e outro morro."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:45
+msgid "%s   put the coin in"
+msgstr "%s   pôr a moeda"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:91
+msgid "It kept the light on for you."
+msgstr "Ela deixou a luz acesa para você."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:91
+msgid "I don't even drink."
+msgstr "Eu nem bebo."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:130
+msgid "%s   help one side"
+msgstr "%s   ajudar um dos lados"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:133
+msgid ""
+"GAME IN PROGRESS\n"
+"DON'T HELP"
+msgstr ""
+"JOGO EM ANDAMENTO\n"
+"NÃO AJUDE"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:133
+msgid ""
+"WE SAID\n"
+"DON'T HELP"
+msgstr ""
+"A GENTE DISSE\n"
+"NÃO AJUDE"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:172
+msgid "Did that one just move?"
+msgstr "Aquela ali se mexeu?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:172
+msgid "I was looking at you."
+msgstr "Eu estava olhando para você."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:228
+msgid ""
+"ONE AT A TIME\n"
+"THAT MEANS YOU"
+msgstr ""
+"UM DE CADA VEZ\n"
+"VOCÊ TAMBÉM"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:229
+msgid "TONNES"
+msgstr "TONELADAS"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:249
+msgid "HOLD STILL"
+msgstr "FIQUE PARADO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:268
+msgid "Forty-one tonnes."
+msgstr "Quarenta e uma toneladas."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:268
+msgid "I had a big lunch hex."
+msgstr "O hexágono do almoço foi grande."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:270
+msgid "I float."
+msgstr "Eu flutuo."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:284
+msgid ""
+"BACK IN\n"
+"FIVE MINUTES\n"
+"B SHIFT"
+msgstr ""
+"VOLTAMOS EM\n"
+"CINCO MINUTOS\n"
+"TURNO B"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:289
+msgid "%s   close it, sand gets in"
+msgstr "%s   fechar, está entrando areia"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:289
+msgid "%s   knock"
+msgstr "%s   bater à porta"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:289
+msgid "%s   open the door"
+msgstr "%s   abrir a porta"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:310
+msgid "There's no house."
+msgstr "Não tem casa nenhuma."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:310
+msgid "Somebody's in, though."
+msgstr "Mas tem alguém em casa."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:319
+msgid "Just missed them."
+msgstr "Acabaram de sair."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:350
+msgid ""
+"TO THE TRUCK STOP\n"
+"ONE: ON OUR WAY\n"
+"TWO: PUT COFFEE ON"
+msgstr ""
+"PARA A PARADA\n"
+"UM: ESTAMOS INDO\n"
+"DOIS: PASSE UM CAFÉ"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:351
+msgid "%s   pull the chain"
+msgstr "%s   puxar a corrente"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:361
+msgid "I didn't touch it."
+msgstr "Eu não encostei nela."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:393
+msgid "Someone answered."
+msgstr "Alguém respondeu."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:393
+msgid "He knows that horn."
+msgstr "Ele conhece essa buzina."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:394
+msgid "Two. He wants coffee."
+msgstr "Dois. Ele quer café."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:395
+msgid "Three isn't on the sign."
+msgstr "Três não está na placa."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:395
+msgid "I think that one's hello."
+msgstr "Acho que esse é oi."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:479
+msgid "One left."
+msgstr "Falta um."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:479
+msgid "It's proud. Leave it."
+msgstr "Ele é orgulhoso. Deixa ele."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:44
+msgid ""
+"THE FLATS: 25 LAMPS\n"
+"S. OKAFOR"
+msgstr ""
+"PLANÍCIE: 25 LÂMPADAS\n"
+"S. OKAFOR"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:44
+msgid "24. NIGHT SHIFT"
+msgstr "24. TURNO DA NOITE"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:45
+msgid ""
+"22 FROM HERE\n"
+"COUNT THEM"
+msgstr ""
+"22 A PARTIR DAQUI\n"
+"PODEM CONTAR"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:45
+msgid "WE DID. 21"
+msgstr "CONTAMOS. 21"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:46
+msgid ""
+"YOU COUNT\n"
+"IN THE DARK"
+msgstr ""
+"VOCÊS CONTAM\n"
+"NO ESCURO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:46
+msgid "THEY ARE LAMPS, SAM"
+msgstr "SÃO LÂMPADAS, SAM"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:47
+msgid ""
+"15. I TOUCHED\n"
+"EVERY ONE"
+msgstr ""
+"15. ENCOSTEI\n"
+"EM TODAS"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:47
+msgid "SO THAT WAS YOU. WET PAINT"
+msgstr "ENTÃO FOI VOCÊ. TINTA FRESCA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:48
+msgid ""
+"SIGNS ARE FOR\n"
+"DIRECTIONS ONLY"
+msgstr ""
+"PLACAS SÃO SÓ PARA\n"
+"INDICAR O CAMINHO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:48
+msgid "STRAIGHT ON"
+msgstr "SIGA EM FRENTE"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:49
+msgid ""
+"8. BRING\n"
+"A WITNESS"
+msgstr ""
+"8. TRAGAM\n"
+"UMA TESTEMUNHA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:49
+msgid "7. HE SAYS 7 TOO"
+msgstr "7. ELE TAMBÉM DISSE 7"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:50
+msgid ""
+"4. AND WHO HAS\n"
+"MY LADDER?"
+msgstr ""
+"4. E QUEM PEGOU\n"
+"MINHA ESCADA?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:50
+msgid "YOU GET IT BACK AT 3"
+msgstr "DEVOLVEMOS NO 3"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:51
+msgid ""
+"1. LOOK AHEAD\n"
+"THAT ONE"
+msgstr ""
+"1. OLHEM À FRENTE\n"
+"AQUELA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:51
+msgid ""
+"OH. WE LEFT OUT THE ONE\n"
+"WE WERE STANDING UNDER"
+msgstr ""
+"AH. ESQUECEMOS A QUE ESTAVA\n"
+"EM CIMA DE NÓS"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:56
+msgid ""
+"NEXT ONE WORKS\n"
+"HONEST"
+msgstr ""
+"A PRÓXIMA FUNCIONA\n"
+"JURO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:57
+msgid "TOLD YOU"
+msgstr "EU AVISEI"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:58
+msgid "NEXT ONE WORKS"
+msgstr "A PRÓXIMA FUNCIONA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:63
+msgid ""
+"B SHIFT\n"
+"ALL HERE"
+msgstr ""
+"TURNO B\n"
+"TODOS AQUI"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:64
+msgid "COUNT AGAIN"
+msgstr "CONTAR DE NOVO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:65
+msgid "BETTER"
+msgstr "MELHOROU"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:66
+msgid "WHO MOVED?"
+msgstr "QUEM SE MEXEU?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:67
+msgid "NOBODY MOVED"
+msgstr "NINGUÉM SE MEXEU"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:68
+msgid ""
+"IT IS VERY\n"
+"SMALL"
+msgstr ""
+"É MUITO\n"
+"PEQUENO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:69
+msgid ""
+"FINE\n"
+"IT COUNTS"
+msgstr ""
+"TUDO BEM\n"
+"ELE CONTA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:70
+msgid ""
+"BENCH CUT\n"
+"EVERYONE IN"
+msgstr ""
+"CORTE EM DEGRAUS\n"
+"TODOS CHEGARAM"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:79
+msgid ""
+"VERSE 1\n"
+"ROLL STEADY"
+msgstr ""
+"VERSO 1\n"
+"VÁ COM CALMA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:80
+msgid ""
+"VERSE 2\n"
+"WITH FEELING"
+msgstr ""
+"VERSO 2\n"
+"COM EMOÇÃO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:81
+msgid ""
+"CHORUS\n"
+"EVERYONE"
+msgstr ""
+"REFRÃO\n"
+"TODO MUNDO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:82
+msgid ""
+"VERSE 3\n"
+"NOT YOU, SAM"
+msgstr ""
+"VERSO 3\n"
+"VOCÊ NÃO, SAM"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:83
+msgid ""
+"VERSE 4\n"
+"WORDS LOST"
+msgstr ""
+"VERSO 4\n"
+"LETRA PERDIDA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:84
+msgid "WHISTLED"
+msgstr "ASSOBIADO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:85
+msgid ""
+"CHORUS\n"
+"THE WHOLE TRUCK"
+msgstr ""
+"REFRÃO\n"
+"O CAMINHÃO TODO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:86
+msgid ""
+"BRIDGE\n"
+"(NO BRIDGE)"
+msgstr ""
+"PONTE\n"
+"(NÃO TEM PONTE)"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:87
+msgid ""
+"LAST LINE\n"
+"OH-7 HAS THE LAST NOTE"
+msgstr ""
+"ÚLTIMA LINHA\n"
+"A ÚLTIMA NOTA É DO OH-7"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:107
+msgid ""
+"DAY 1\n"
+"RAIN: 0\n"
+"READY THOUGH"
+msgstr ""
+"DIA 1\n"
+"CHUVA: 0\n"
+"MAS PRONTO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:108
+msgid ""
+"DAY 90\n"
+"RAIN: 0"
+msgstr ""
+"DIA 90\n"
+"CHUVA: 0"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:109
+msgid ""
+"DAY 140\n"
+"A CLOUD\n"
+"IT LEFT"
+msgstr ""
+"DIA 140\n"
+"UMA NUVEM\n"
+"FOI EMBORA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:110
+msgid ""
+"DAY 200\n"
+"RAIN: 0\n"
+"COOK LAUGHED"
+msgstr ""
+"DIA 200\n"
+"CHUVA: 0\n"
+"O COZINHEIRO RIU"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:111
+msgid ""
+"DAY 201\n"
+"COOK BROUGHT\n"
+"HIS OWN"
+msgstr ""
+"DIA 201\n"
+"O COZINHEIRO TROUXE\n"
+"O DELE"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:112
+msgid ""
+"DAY 365\n"
+"RAIN: 0\n"
+"CAKE: 1"
+msgstr ""
+"DIA 365\n"
+"CHUVA: 0\n"
+"BOLO: 1"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:113
+msgid ""
+"DAY 400\n"
+"IT RAINED!\n"
+"(ONE BOLT)"
+msgstr ""
+"DIA 400\n"
+"CHOVEU!\n"
+"(UM PARAFUSO)"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:114
+msgid ""
+"DAY 512\n"
+"I NO LONGER\n"
+"LOOK UP"
+msgstr ""
+"DIA 512\n"
+"JÁ NÃO OLHO\n"
+"PARA CIMA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:115
+msgid ""
+"DAY 513\n"
+"RAIN: 4 MM\n"
+"I WAS ASLEEP"
+msgstr ""
+"DIA 513\n"
+"CHUVA: 4 MM\n"
+"EU ESTAVA DORMINDO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:120
+msgid ""
+"COIN PLEASE\n"
+"TAKE YOUR TIME"
+msgstr ""
+"MOEDA, POR FAVOR\n"
+"SEM PRESSA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:121
+msgid "THANK YOU"
+msgstr "OBRIGADO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:122
+msgid ""
+"THE STRING\n"
+"AGAIN. FINE"
+msgstr ""
+"O BARBANTE\n"
+"DE NOVO. TÁ BOM"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:123
+msgid ""
+"SOLD OUT OF\n"
+"COLD. HAVE WARM"
+msgstr ""
+"GELADO ACABOU\n"
+"TEM MORNO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:124
+msgid ""
+"THIS ONE IS\n"
+"FROM ME"
+msgstr ""
+"ESTA É POR\n"
+"MINHA CONTA"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:125
+msgid ""
+"LAST CAN\n"
+"I SAY THAT\n"
+"EVERY TIME"
+msgstr ""
+"ÚLTIMA LATA\n"
+"EU DIGO ISSO\n"
+"TODA VEZ"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:126
+msgid ""
+"SEE YOU\n"
+"NEXT SHIFT"
+msgstr ""
+"ATÉ O\n"
+"PRÓXIMO TURNO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:131
+msgid ""
+"41 TONNES\n"
+"EMPTY THE TRUCK"
+msgstr ""
+"41 TONELADAS\n"
+"ESVAZIE O CAMINHÃO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:132
+msgid "0. STAND STILL"
+msgstr "0. FIQUE PARADO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:133
+msgid ""
+"3 BAGS\n"
+"OF CEMENT"
+msgstr ""
+"3 SACOS\n"
+"DE CIMENTO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:134
+msgid "SAME AS SAM"
+msgstr "IGUAL AO SAM"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:135
+msgid ""
+"TOO HEAVY\n"
+"LEAVE THE LANTERN"
+msgstr ""
+"PESADO DEMAIS\n"
+"DEIXE O LAMPIÃO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:136
+msgid "1 LUMP. NO ORE"
+msgstr "1 PEDAÇO. SEM MINÉRIO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:141
+msgid ""
+"SAM 9\n"
+"COOK 9\n"
+"OH-7 10\n"
+"(DID NOT STOP)"
+msgstr ""
+"SAM 9\n"
+"COZINHEIRO 9\n"
+"OH-7 10\n"
+"(NÃO PAROU)"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:143
+msgid ""
+"YOU 10\n"
+"THE LAST ONE\n"
+"FELL LATE\n"
+"COUNTS"
+msgstr ""
+"VOCÊ 10\n"
+"O ÚLTIMO\n"
+"CAIU TARDE\n"
+"VALE"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:144
+msgid ""
+"SAM 9\n"
+"COOK 9\n"
+"YOU %d"
+msgstr ""
+"SAM 9\n"
+"COZINHEIRO 9\n"
+"VOCÊ %d"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:35
+msgid "%s   sign it too"
+msgstr "%s   assinar também"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:50
+msgid "That's your signature?"
+msgstr "Essa é a sua assinatura?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:50
+msgid "I stayed inside the lines."
+msgstr "Não passei das linhas."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:104
+msgid "%s   turn the tap"
+msgstr "%s   abrir a torneira"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:127
+msgid "It's thinking about it."
+msgstr "Ela está pensando no assunto."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:137
+msgid "That was a drop."
+msgstr "Isso foi uma gota."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:137
+msgid "Write it down."
+msgstr "Anota aí."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:143
+msgid "How long was he in there?"
+msgstr "Há quanto tempo ele estava lá dentro?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:143
+msgid "Don't ask him now."
+msgstr "Não pergunte agora."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:155
+msgid "Every bottle, Sam."
+msgstr "Todas as garrafas, Sam."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:222
+msgid "%s   fill the last place"
+msgstr "%s   preencher o último lugar"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:237
+msgid "They turn with the wind."
+msgstr "Eles giram com o vento."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:237
+msgid "There's no wind."
+msgstr "Não tem vento."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:281
+msgid "B shift. All of them."
+msgstr "O turno B. Todo mundo."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:281
+msgid "One of them is a saucepan."
+msgstr "Um deles é uma panela."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:321
+msgid ""
+"GLOVES FOUND: 31\n"
+"ALL LEFT"
+msgstr ""
+"LUVAS ACHADAS: 31\n"
+"TODAS ESQUERDAS"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:324
+msgid "%s   high five"
+msgstr "%s   bater a mão"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:357
+msgid "Even the glove got lost."
+msgstr "Até a luva se perdeu."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:383
+msgid "I only drove here."
+msgstr "Eu só vim até aqui."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:400
+msgid "Firm."
+msgstr "Firme."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:43
+msgid "LATE"
+msgstr "ATRASADO"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:75
+msgid "How small?"
+msgstr "Pequeno quanto?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:75
+msgid "He doesn't say. He sounds fond of it."
+msgstr "Ele não diz. Parece que gostava dele."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:83
+msgid "Only by a few years."
+msgstr "Só alguns anos."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:156
+msgid "Sam's note. Definitely Sam's."
+msgstr "A nota do Sam. Com certeza é a do Sam."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:173
+msgid "He knew the last note."
+msgstr "Ele sabia a última nota."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:173
+msgid "He's been holding it for years."
+msgstr "Ele guardou essa nota por anos."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:238
+msgid "%s   pull for rain"
+msgstr "%s   puxar para chover"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:271
+msgid "It's very sunny, though."
+msgstr "Mas está fazendo muito sol."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:271
+msgid "That's how you know it's ready."
+msgstr "É assim que se sabe que está pronto."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:293
+msgid "Four millimetres. At least."
+msgstr "Quatro milímetros. Pelo menos."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:313
+msgid ""
+"THIS ROAD WASN'T FINISHED.\n"
+"IF IT IS NOW, THAT WAS YOU.\n"
+"THANKS. THE KETTLE IS IN\n"
+"THE TRUCK.   S. OKAFOR"
+msgstr ""
+"ESTA ESTRADA NÃO FICOU PRONTA.\n"
+"SE AGORA ESTÁ, FOI VOCÊ.\n"
+"OBRIGADO. A CHALEIRA ESTÁ\n"
+"NO CAMINHÃO.   S. OKAFOR"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:316
+msgid "%s   pull the sheet off"
+msgstr "%s   tirar a lona"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:322
+msgid "text to follow"
+msgstr "texto em breve"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:323
+msgid "%s   paint something"
+msgstr "%s   pintar alguma coisa"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:329
+msgid "He never got this far."
+msgstr "Ele nunca chegou até aqui."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:329
+msgid "He left the brush, though."
+msgstr "Mas deixou o pincel."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:346
+msgid "Is that a map?"
+msgstr "Isso é um mapa?"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:346
+msgid "It's a boot."
+msgstr "É uma bota."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:346
+msgid "It's a very good boot."
+msgstr "É uma bota muito boa."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:347
+msgid "I'm bigger than that."
+msgstr "Eu sou maior que isso."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:347
+msgid "It's to scale."
+msgstr "Está em escala."
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:372
+msgid "He knew somebody would."
+msgstr "Ele sabia que alguém faria isso."
+
 #: planet/planets/ochre/marks/big_bench.gd:34
 msgid "P. NAIR"
 msgstr "P. NAIR"
@@ -2936,11 +3965,6 @@ msgstr "SUGESTÕES"
 msgid "NO %d"
 msgstr "NO %d"
 
-#: planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255 ui/list_detail.gd:650
-#: ui/objective_card.gd:883
-msgid "DONE"
-msgstr "FEITO"
-
 #: planet/planets/ochre/marks/tin_sea.gd:33
 msgid "SEA"
 msgstr "MAR"
@@ -2948,10 +3972,6 @@ msgstr "MAR"
 #: planet/planets/ochre/marks/tin_sea.gd:44
 msgid "%s   make a wave"
 msgstr "%s   fazer uma onda"
-
-#: planet/planets/ochre/marks/two_lunches.gd:141
-msgid "LUNCH"
-msgstr "ALMOÇO"
 
 #: planet/planets/ochre/marks/two_lunches.gd:141
 msgid "also lunch"

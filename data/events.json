@@ -21,7 +21,14 @@
       "requires": {"hex_level": 4, "flag": "photo_taught"},
       "toast": "A visitor %s of you. Come close quietly and press {interact} for a photo.",
       "hud": "Find the visitor and press {interact} for a photo",
-      "reward": {"income_s": 60, "trinket_chance": 1.0}}
+      "reward": {"income_s": 60, "trinket_chance": 1.0}},
+    {"id": "ochre_shade", "_own": "Ochre's own six (planet/planets/ochre/fun/ochre_fun_events.gd starts them). enabled is false because WorldEvents must not pick them, on Ochre or anywhere. No name, no notice, no reward. near_m: metres from Lumi, least and most. clear_m: free ground round it. daylight: needs both suns.",
+      "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 44, "near_m": [0, 0.5], "clear_m": 0, "daylight": true},
+    {"id": "ochre_siren", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [6.5, 11], "clear_m": 2, "daylight": false},
+    {"id": "ochre_wheel", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [5, 8], "clear_m": 0, "daylight": false},
+    {"id": "ochre_whistle", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 28, "near_m": [6.5, 13], "clear_m": 1.1, "daylight": false, "requires": {"robots": 2}},
+    {"id": "ochre_kite", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [3.8, 7], "clear_m": 1.5, "daylight": true},
+    {"id": "ochre_light", "planet": "ochre", "enabled": false, "weight": 0, "duration_s": 48, "near_m": [4, 8], "clear_m": 0, "daylight": true}
   ],
   "animals": [
     {"id": "glowtail_fox", "name": "Glowtail Fox", "body": "fox", "color": "#d9773a", "glow": "#5fe6ff"},

@@ -2716,6 +2716,1035 @@ msgstr "读感谢信"
 msgid "read the crew's note"
 msgstr "读队员的字条"
 
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:66
+msgid "%s   help it up"
+msgstr "%s   帮它起来"
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:154
+msgid "Somebody painted both suns on it."
+msgstr "有人把两个太阳都画上去了。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:154
+msgid "It wants to go back up."
+msgstr "它想回到天上去。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:155
+msgid "You again."
+msgstr "又是你。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:161
+msgid "Look at it go."
+msgstr "看它飞得多好。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_kite.gd:162
+msgid "Say hello up there."
+msgstr "替我们向天上问好。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:132
+msgid "Warm."
+msgstr "暖和。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:132
+msgid "It crossed half a desert to sit on you."
+msgstr "它穿过半片沙漠，就为了落在你身上。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:133
+msgid "Hold still. I think it likes you."
+msgstr "别动。我觉得它喜欢你。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:134
+msgid "Somewhere a mirror needs a new bolt."
+msgstr "什么地方有面镜子该换螺栓了。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_light.gd:134
+msgid "No hurry."
+msgstr "不着急。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:169
+msgid "Lumi. Your other shadow is waving at you."
+msgstr "露米，你的另一个影子在朝你挥手。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:169
+msgid "Do I wave back?"
+msgstr "我要挥回去吗？"
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:170
+msgid "Two suns, two shadows. One of them is always late."
+msgstr "两个太阳，两个影子。其中一个总是迟到。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_shade.gd:171
+msgid "The second one has better manners than me."
+msgstr "第二个影子比我有礼貌。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:73
+msgid "%s   push the plunger"
+msgstr "%s   按下起爆杆"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:78
+msgid "HOLD"
+msgstr "等等"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:108 planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255
+#: ui/list_detail.gd:650 ui/objective_card.gd:883
+msgid "DONE"
+msgstr "完成"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:170
+msgid "Blasting notice. We should stand behind something."
+msgstr "爆破通告。我们该躲到什么东西后面。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:170
+msgid "I am the something."
+msgstr "我就是那个“什么东西”。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:171
+msgid "Last time it was very small."
+msgstr "上次的动静很小。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:171
+msgid "That is what they want you to think."
+msgstr "他们就是想让你这么以为。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:177
+msgid "Was that all of it?"
+msgstr "就这样？"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:177
+msgid "The pebble moved."
+msgstr "小石子动了。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:178
+msgid "Somebody filled in a form for that."
+msgstr "为了这个，还有人填过一张表。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_siren.gd:179
+msgid "Good work, everyone."
+msgstr "大家辛苦了。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:178
+msgid "Somewhere a truck is missing a wheel."
+msgstr "什么地方有辆卡车少了个轮子。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:178
+msgid "Somewhere a wheel is missing a truck."
+msgstr "什么地方有个轮子少了辆卡车。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:179
+msgid "There are two of them now."
+msgstr "现在有两个了。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:180
+msgid "Nobody is driving it."
+msgstr "没人在开它。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:180
+msgid "It drives better than most."
+msgstr "它开得比大多数人都好。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:186
+msgid "It stopped for you. Say thank you."
+msgstr "它为你停下了。说声谢谢。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:187
+msgid "After you."
+msgstr "你先请。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_wheel.gd:187
+msgid "It says after you."
+msgstr "它说你先请。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:106 planet/planets/ochre/marks/two_lunches.gd:141
+msgid "LUNCH"
+msgstr "午饭"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:106
+msgid "SHIFT B"
+msgstr "B 班"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:106
+msgid "TEA"
+msgstr "茶歇"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:111
+msgid "Lunch. None of us eat."
+msgstr "午饭。可我们谁都不吃饭。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:111
+msgid "They still like to be asked."
+msgstr "就算这样，被邀请还是会高兴。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:112
+msgid "Shift B went home a long time ago. Nobody told the clock."
+msgstr "B 班早就回家了。没人告诉这座钟。"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:113
+msgid "What do they do when it says tea?"
+msgstr "钟上写着茶歇的时候，他们干什么？"
+
+#: planet/planets/ochre/fun/ochre_fun_events_whistle.gd:113
+msgid "This."
+msgstr "就这样。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:109
+msgid "Excuse him."
+msgstr "别见怪。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:110
+msgid "He ate that too fast."
+msgstr "他吃得太急了。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:126
+msgid "I have nothing with me."
+msgstr "我身上什么都没带。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:126
+msgid "It is looking at your lunch tin."
+msgstr "它在看你的饭盒。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:166
+msgid "It has been counting."
+msgstr "它一直在数。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:166
+msgid "So have I."
+msgstr "我也在数。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:195
+msgid "I was not that dusty."
+msgstr "我没那么脏。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:195
+msgid "You were a little."
+msgstr "有一点。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:205
+msgid "Occupied."
+msgstr "里面有人。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:213
+msgid "Something in there knows we are here."
+msgstr "里面有什么东西知道我们来了。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:214
+msgid "Soon."
+msgstr "快了。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:242
+msgid "Your share."
+msgstr "你的那一份。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:256
+msgid "It stopped. It saw you."
+msgstr "它停了。它看见你了。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:287
+msgid "There is no wind today, Lumi. That was for you."
+msgstr "今天没有风，露米。那是在跟你打招呼。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:313
+msgid "They are all looking at me."
+msgstr "它们都在看我。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:313
+msgid "Stand up straight."
+msgstr "站直了。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:348
+msgid "He knows your treads by now."
+msgstr "他已经认得你的履带声了。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:359
+msgid "Sorry. Go back to sleep."
+msgstr "对不起，接着睡吧。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:372
+msgid "Look up."
+msgstr "抬头看。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:372
+msgid "Two."
+msgstr "两个。"
+
+#: planet/planets/ochre/fun/ochre_fun_machines_acts.gd:384
+msgid "The mast has you on its list. You are between a hill and a hill."
+msgstr "测量杆把你记进了名单。你排在一座山丘和另一座山丘中间。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:45
+msgid "%s   put the coin in"
+msgstr "%s   投币"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:91
+msgid "It kept the light on for you."
+msgstr "它一直为你亮着灯。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:91
+msgid "I don't even drink."
+msgstr "我根本不喝东西。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:130
+msgid "%s   help one side"
+msgstr "%s   帮其中一方"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:133
+msgid ""
+"GAME IN PROGRESS\n"
+"DON'T HELP"
+msgstr ""
+"对局进行中\n"
+"请勿帮忙"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:133
+msgid ""
+"WE SAID\n"
+"DON'T HELP"
+msgstr ""
+"说过了\n"
+"请勿帮忙"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:172
+msgid "Did that one just move?"
+msgstr "刚才那个是不是动了？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:172
+msgid "I was looking at you."
+msgstr "我刚才在看你呢。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:228
+msgid ""
+"ONE AT A TIME\n"
+"THAT MEANS YOU"
+msgstr ""
+"一个一个来\n"
+"说的就是你"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:229
+msgid "TONNES"
+msgstr "吨"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:249
+msgid "HOLD STILL"
+msgstr "别动"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:268
+msgid "Forty-one tonnes."
+msgstr "四十一吨。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:268
+msgid "I had a big lunch hex."
+msgstr "午饭那个六角格有点大。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:270
+msgid "I float."
+msgstr "我是飘着的。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:284
+msgid ""
+"BACK IN\n"
+"FIVE MINUTES\n"
+"B SHIFT"
+msgstr ""
+"离开一会儿\n"
+"五分钟就回\n"
+"B 班"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:289
+msgid "%s   close it, sand gets in"
+msgstr "%s   关上门，沙子要进来了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:289
+msgid "%s   knock"
+msgstr "%s   敲门"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:289
+msgid "%s   open the door"
+msgstr "%s   开门"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:310
+msgid "There's no house."
+msgstr "可是没有房子。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:310
+msgid "Somebody's in, though."
+msgstr "不过里面有人。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:319
+msgid "Just missed them."
+msgstr "刚好错过他们。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:350
+msgid ""
+"TO THE TRUCK STOP\n"
+"ONE: ON OUR WAY\n"
+"TWO: PUT COFFEE ON"
+msgstr ""
+"致卡车驿站\n"
+"一声：我们来了\n"
+"两声：请煮咖啡"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:351
+msgid "%s   pull the chain"
+msgstr "%s   拉链子"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:361
+msgid "I didn't touch it."
+msgstr "我可没碰它。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:393
+msgid "Someone answered."
+msgstr "有人回应了。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:393
+msgid "He knows that horn."
+msgstr "他认得这个喇叭。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:394
+msgid "Two. He wants coffee."
+msgstr "两声。他想要咖啡。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:395
+msgid "Three isn't on the sign."
+msgstr "牌子上可没写三声。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:395
+msgid "I think that one's hello."
+msgstr "我想那是“你好”。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:479
+msgid "One left."
+msgstr "还剩一个。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_big.gd:479
+msgid "It's proud. Leave it."
+msgstr "它很骄傲，由它去吧。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:44
+msgid ""
+"THE FLATS: 25 LAMPS\n"
+"S. OKAFOR"
+msgstr ""
+"平原：25 盏灯\n"
+"S. 奥卡福"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:44
+msgid "24. NIGHT SHIFT"
+msgstr "24 盏。夜班"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:45
+msgid ""
+"22 FROM HERE\n"
+"COUNT THEM"
+msgstr ""
+"从这里起 22 盏\n"
+"自己数"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:45
+msgid "WE DID. 21"
+msgstr "数了。21 盏"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:46
+msgid ""
+"YOU COUNT\n"
+"IN THE DARK"
+msgstr ""
+"你们是\n"
+"摸黑数的"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:46
+msgid "THEY ARE LAMPS, SAM"
+msgstr "那是灯啊，萨姆"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:47
+msgid ""
+"15. I TOUCHED\n"
+"EVERY ONE"
+msgstr ""
+"15 盏。每一盏\n"
+"我都摸过"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:47
+msgid "SO THAT WAS YOU. WET PAINT"
+msgstr "原来是你。油漆未干"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:48
+msgid ""
+"SIGNS ARE FOR\n"
+"DIRECTIONS ONLY"
+msgstr ""
+"路牌\n"
+"只准用来指路"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:48
+msgid "STRAIGHT ON"
+msgstr "一直往前"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:49
+msgid ""
+"8. BRING\n"
+"A WITNESS"
+msgstr ""
+"8 盏。带个\n"
+"证人来"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:49
+msgid "7. HE SAYS 7 TOO"
+msgstr "7 盏。他也说 7"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:50
+msgid ""
+"4. AND WHO HAS\n"
+"MY LADDER?"
+msgstr ""
+"4 盏。还有，谁拿了\n"
+"我的梯子？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:50
+msgid "YOU GET IT BACK AT 3"
+msgstr "数到 3 就还你"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:51
+msgid ""
+"1. LOOK AHEAD\n"
+"THAT ONE"
+msgstr ""
+"1 盏。看前面\n"
+"就是那盏"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:51
+msgid ""
+"OH. WE LEFT OUT THE ONE\n"
+"WE WERE STANDING UNDER"
+msgstr ""
+"哦。我们漏数了\n"
+"头顶上那盏"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:56
+msgid ""
+"NEXT ONE WORKS\n"
+"HONEST"
+msgstr ""
+"下一个能用\n"
+"真的"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:57
+msgid "TOLD YOU"
+msgstr "早说了吧"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:58
+msgid "NEXT ONE WORKS"
+msgstr "下一个能用"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:63
+msgid ""
+"B SHIFT\n"
+"ALL HERE"
+msgstr ""
+"B 班\n"
+"都到齐了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:64
+msgid "COUNT AGAIN"
+msgstr "再数一遍"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:65
+msgid "BETTER"
+msgstr "好多了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:66
+msgid "WHO MOVED?"
+msgstr "谁动了？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:67
+msgid "NOBODY MOVED"
+msgstr "没人动"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:68
+msgid ""
+"IT IS VERY\n"
+"SMALL"
+msgstr ""
+"它非常\n"
+"小"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:69
+msgid ""
+"FINE\n"
+"IT COUNTS"
+msgstr ""
+"好吧\n"
+"它也算"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:70
+msgid ""
+"BENCH CUT\n"
+"EVERYONE IN"
+msgstr ""
+"台阶采面\n"
+"全员到齐"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:79
+msgid ""
+"VERSE 1\n"
+"ROLL STEADY"
+msgstr ""
+"第一段\n"
+"稳稳地开"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:80
+msgid ""
+"VERSE 2\n"
+"WITH FEELING"
+msgstr ""
+"第二段\n"
+"带点感情"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:81
+msgid ""
+"CHORUS\n"
+"EVERYONE"
+msgstr ""
+"副歌\n"
+"一起来"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:82
+msgid ""
+"VERSE 3\n"
+"NOT YOU, SAM"
+msgstr ""
+"第三段\n"
+"萨姆别唱"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:83
+msgid ""
+"VERSE 4\n"
+"WORDS LOST"
+msgstr ""
+"第四段\n"
+"歌词丢了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:84
+msgid "WHISTLED"
+msgstr "吹口哨"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:85
+msgid ""
+"CHORUS\n"
+"THE WHOLE TRUCK"
+msgstr ""
+"副歌\n"
+"全车一起"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:86
+msgid ""
+"BRIDGE\n"
+"(NO BRIDGE)"
+msgstr ""
+"过桥段\n"
+"（没有桥）"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:87
+msgid ""
+"LAST LINE\n"
+"OH-7 HAS THE LAST NOTE"
+msgstr ""
+"最后一句\n"
+"最后一个音归 OH-7"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:107
+msgid ""
+"DAY 1\n"
+"RAIN: 0\n"
+"READY THOUGH"
+msgstr ""
+"第 1 天\n"
+"降雨：0\n"
+"不过准备好了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:108
+msgid ""
+"DAY 90\n"
+"RAIN: 0"
+msgstr ""
+"第 90 天\n"
+"降雨：0"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:109
+msgid ""
+"DAY 140\n"
+"A CLOUD\n"
+"IT LEFT"
+msgstr ""
+"第 140 天\n"
+"来了朵云\n"
+"又走了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:110
+msgid ""
+"DAY 200\n"
+"RAIN: 0\n"
+"COOK LAUGHED"
+msgstr ""
+"第 200 天\n"
+"降雨：0\n"
+"厨师笑我"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:111
+msgid ""
+"DAY 201\n"
+"COOK BROUGHT\n"
+"HIS OWN"
+msgstr ""
+"第 201 天\n"
+"厨师带来了\n"
+"他自己的"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:112
+msgid ""
+"DAY 365\n"
+"RAIN: 0\n"
+"CAKE: 1"
+msgstr ""
+"第 365 天\n"
+"降雨：0\n"
+"蛋糕：1"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:113
+msgid ""
+"DAY 400\n"
+"IT RAINED!\n"
+"(ONE BOLT)"
+msgstr ""
+"第 400 天\n"
+"下雨了！\n"
+"（一颗螺栓）"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:114
+msgid ""
+"DAY 512\n"
+"I NO LONGER\n"
+"LOOK UP"
+msgstr ""
+"第 512 天\n"
+"我已经不再\n"
+"抬头看了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:115
+msgid ""
+"DAY 513\n"
+"RAIN: 4 MM\n"
+"I WAS ASLEEP"
+msgstr ""
+"第 513 天\n"
+"降雨：4 毫米\n"
+"我睡着了"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:120
+msgid ""
+"COIN PLEASE\n"
+"TAKE YOUR TIME"
+msgstr ""
+"请投币\n"
+"慢慢来"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:121
+msgid "THANK YOU"
+msgstr "谢谢"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:122
+msgid ""
+"THE STRING\n"
+"AGAIN. FINE"
+msgstr ""
+"又是那根\n"
+"绳子。行吧"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:123
+msgid ""
+"SOLD OUT OF\n"
+"COLD. HAVE WARM"
+msgstr ""
+"冰的卖完了\n"
+"有温的"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:124
+msgid ""
+"THIS ONE IS\n"
+"FROM ME"
+msgstr ""
+"这罐\n"
+"我请客"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:125
+msgid ""
+"LAST CAN\n"
+"I SAY THAT\n"
+"EVERY TIME"
+msgstr ""
+"最后一罐\n"
+"这话我\n"
+"每次都说"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:126
+msgid ""
+"SEE YOU\n"
+"NEXT SHIFT"
+msgstr ""
+"下一班\n"
+"再见"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:131
+msgid ""
+"41 TONNES\n"
+"EMPTY THE TRUCK"
+msgstr ""
+"41 吨\n"
+"请先卸车"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:132
+msgid "0. STAND STILL"
+msgstr "0。站好别动"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:133
+msgid ""
+"3 BAGS\n"
+"OF CEMENT"
+msgstr ""
+"3 袋\n"
+"水泥"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:134
+msgid "SAME AS SAM"
+msgstr "和萨姆一样重"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:135
+msgid ""
+"TOO HEAVY\n"
+"LEAVE THE LANTERN"
+msgstr ""
+"太重了\n"
+"把提灯留下"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:136
+msgid "1 LUMP. NO ORE"
+msgstr "1 块。不含矿石"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:141
+msgid ""
+"SAM 9\n"
+"COOK 9\n"
+"OH-7 10\n"
+"(DID NOT STOP)"
+msgstr ""
+"萨姆 9\n"
+"厨师 9\n"
+"OH-7 10\n"
+"（没刹住车）"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:143
+msgid ""
+"YOU 10\n"
+"THE LAST ONE\n"
+"FELL LATE\n"
+"COUNTS"
+msgstr ""
+"你 10\n"
+"最后一个\n"
+"倒得晚\n"
+"也算"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_plan.gd:144
+msgid ""
+"SAM 9\n"
+"COOK 9\n"
+"YOU %d"
+msgstr ""
+"萨姆 9\n"
+"厨师 9\n"
+"你 %d"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:35
+msgid "%s   sign it too"
+msgstr "%s   也签个名"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:50
+msgid "That's your signature?"
+msgstr "这就是你的签名？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:50
+msgid "I stayed inside the lines."
+msgstr "我没画出格。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:104
+msgid "%s   turn the tap"
+msgstr "%s   拧开水龙头"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:127
+msgid "It's thinking about it."
+msgstr "它在考虑。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:137
+msgid "That was a drop."
+msgstr "那是一滴水。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:137
+msgid "Write it down."
+msgstr "记下来。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:143
+msgid "How long was he in there?"
+msgstr "他在里面待了多久？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:143
+msgid "Don't ask him now."
+msgstr "现在别问他。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:155
+msgid "Every bottle, Sam."
+msgstr "每个瓶子都满了，萨姆。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:222
+msgid "%s   fill the last place"
+msgstr "%s   补上最后一个位置"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:237
+msgid "They turn with the wind."
+msgstr "它们随风转动。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:237
+msgid "There's no wind."
+msgstr "没有风啊。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:281
+msgid "B shift. All of them."
+msgstr "B 班，一个不少。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:281
+msgid "One of them is a saucepan."
+msgstr "其中一顶是汤锅。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:321
+msgid ""
+"GLOVES FOUND: 31\n"
+"ALL LEFT"
+msgstr ""
+"捡到手套：31 只\n"
+"全是左手的"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:324
+msgid "%s   high five"
+msgstr "%s   击个掌"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:357
+msgid "Even the glove got lost."
+msgstr "连手套都迷路了。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:383
+msgid "I only drove here."
+msgstr "我只是开过来而已。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows.gd:400
+msgid "Firm."
+msgstr "真有劲。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:43
+msgid "LATE"
+msgstr "迟到"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:75
+msgid "How small?"
+msgstr "有多小？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:75
+msgid "He doesn't say. He sounds fond of it."
+msgstr "他没写。听起来他挺喜欢它。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:83
+msgid "Only by a few years."
+msgstr "也就晚了几年。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:156
+msgid "Sam's note. Definitely Sam's."
+msgstr "这是萨姆的音。肯定是萨姆的。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:173
+msgid "He knew the last note."
+msgstr "他知道最后一个音。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:173
+msgid "He's been holding it for years."
+msgstr "他憋了好多年了。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:238
+msgid "%s   pull for rain"
+msgstr "%s   拉一下求雨"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:271
+msgid "It's very sunny, though."
+msgstr "可是太阳这么大。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:271
+msgid "That's how you know it's ready."
+msgstr "这才说明它准备好了。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:293
+msgid "Four millimetres. At least."
+msgstr "四毫米，至少。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:313
+msgid ""
+"THIS ROAD WASN'T FINISHED.\n"
+"IF IT IS NOW, THAT WAS YOU.\n"
+"THANKS. THE KETTLE IS IN\n"
+"THE TRUCK.   S. OKAFOR"
+msgstr ""
+"这条路当时没修完。\n"
+"要是现在修好了，那就是你干的。\n"
+"谢谢。水壶在\n"
+"卡车里。   S. 奥卡福"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:316
+msgid "%s   pull the sheet off"
+msgstr "%s   揭开盖布"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:322
+msgid "text to follow"
+msgstr "文字待补"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:323
+msgid "%s   paint something"
+msgstr "%s   画点什么"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:329
+msgid "He never got this far."
+msgstr "他没能走到这里。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:329
+msgid "He left the brush, though."
+msgstr "不过他留下了刷子。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:346
+msgid "Is that a map?"
+msgstr "那是地图吗？"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:346
+msgid "It's a boot."
+msgstr "是只靴子。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:346
+msgid "It's a very good boot."
+msgstr "是只很棒的靴子。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:347
+msgid "I'm bigger than that."
+msgstr "我比那大。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:347
+msgid "It's to scale."
+msgstr "这是按比例画的。"
+
+#: planet/planets/ochre/fun/ochre_fun_roads_rows_far.gd:372
+msgid "He knew somebody would."
+msgstr "他早知道会有人来做的。"
+
 #: planet/planets/ochre/marks/big_bench.gd:34
 msgid "P. NAIR"
 msgstr "P. NAIR"
@@ -2936,11 +3965,6 @@ msgstr "意见箱"
 msgid "NO %d"
 msgstr "NO %d"
 
-#: planet/planets/ochre/marks/suggestion_box.gd:125 ui/goals_panel.gd:255 ui/list_detail.gd:650
-#: ui/objective_card.gd:883
-msgid "DONE"
-msgstr "完成"
-
 #: planet/planets/ochre/marks/tin_sea.gd:33
 msgid "SEA"
 msgstr "海"
@@ -2948,10 +3972,6 @@ msgstr "海"
 #: planet/planets/ochre/marks/tin_sea.gd:44
 msgid "%s   make a wave"
 msgstr "%s   掀个浪"
-
-#: planet/planets/ochre/marks/two_lunches.gd:141
-msgid "LUNCH"
-msgstr "午饭"
 
 #: planet/planets/ochre/marks/two_lunches.gd:141
 msgid "also lunch"

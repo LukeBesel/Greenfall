@@ -10,7 +10,12 @@
     "marks/little_digger.gd", "marks/duck_whistle.gd", "marks/washing_line.gd", "marks/two_lunches.gd", "marks/lunch_lift.gd", "marks/lost_ball.gd",
     "marks/cutters_window.gd", "marks/last_pour.gd", "marks/new_starter.gd", "marks/suggestion_box.gd", "marks/tyre_swing.gd", "marks/mirror_dominoes.gd",
     "marks/big_bench.gd", "marks/raked_slag.gd", "marks/wheel_seats.gd", "marks/glass_curling.gd", "marks/tin_sea.gd", "marks/hot_air.gd",
-    "marks/lunch_shelf.gd", "marks/long_table.gd"
+    "marks/lunch_shelf.gd", "marks/long_table.gd",
+    "fun/ochre_fun_part.gd", "fun/ochre_fun.gd", "fun/ochre_fun_events_props.gd", "fun/ochre_fun_events_base.gd", "fun/ochre_fun_events.gd",
+    "fun/ochre_fun_events_shade.gd", "fun/ochre_fun_events_siren.gd", "fun/ochre_fun_events_wheel.gd", "fun/ochre_fun_events_whistle.gd",
+    "fun/ochre_fun_events_kite.gd", "fun/ochre_fun_events_light.gd", "fun/ochre_fun_machines_props.gd", "fun/ochre_fun_machines_acts.gd", "fun/ochre_fun_machines.gd",
+    "fun/ochre_fun_roads_props.gd", "fun/ochre_fun_roads_props_big.gd", "fun/ochre_fun_roads_plan.gd", "fun/ochre_fun_roads_thing.gd", "fun/ochre_fun_roads_rows.gd",
+    "fun/ochre_fun_roads_rows_far.gd", "fun/ochre_fun_roads_big.gd", "fun/ochre_fun_roads.gd"
   ],
   "_doc": "What only Ochre draws (core/planet_files.gd).",
   "shaders": [
@@ -23,7 +28,12 @@
     "res://planet/planets/ochre/marks/marks_early_light.gdshader",
     "res://planet/planets/ochre/marks/marks_early_pour.gdshader",
     "res://planet/planets/ochre/marks/marks_late_rake.gdshader",
-    {"ao_enabled":true,"emission_enabled":true,"emission_operator":1,"metallic_texture_channel":2,"normal_enabled":true,"roughness_texture_channel":1}
+    {"ao_enabled":true,"emission_enabled":true,"emission_operator":1,"metallic_texture_channel":2,"normal_enabled":true,"roughness_texture_channel":1},
+    "res://planet/planets/ochre/fun/ochre_fun_events_kite.gdshader",
+    "res://planet/planets/ochre/fun/ochre_fun_events_light.gdshader",
+    "res://planet/planets/ochre/fun/ochre_fun_events_shade.gdshader",
+    "res://planet/planets/ochre/fun/ochre_fun_machines_lamp.gdshader",
+    "res://planet/planets/ochre/fun/ochre_fun_machines_ring.gdshader"
   ],
   "film_shaders": [
     "res://story/finish/ochre_finish_dust.gdshader",
