@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 13:27 UTC
+26 December 2026 · 13:31 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -144,17 +144,17 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G129 · long-names | `team/astra-long-names` | claimed | — | None, starting at `a90c1c7b6` | Measured with the real font files | None |
 | G117 · songs-know | `team/astra-songs-know` · [fe29fe9fd](https://github.com/LukeBesel/Greenfall/commit/fe29fe9fdd6d346af5473ce0e8335d9501d5da65) | CODE READY | [#593](https://github.com/LukeBesel/Greenfall/pull/593) | Two readers. Cross-checked 92 catalogue entries, 18 names and sidecars, 14 separate radio IDs, 66 bases and film routes. Independently reproduced six 200,000-pick samples. | Music files untouched. Listening, import, legacy radio, release checker, both renderers, reload and travel pending. | Commercial blocker in docs/steam/music_rights.json. Seven restricted, eleven awaiting verification. Keep the release check. |
 | G96 · yard-guide-words | `team/astra-yard-guide-words` | claimed | — | None, starting at `a90c1c7b6` | A list of corrections in the PR text | None |
-| G116 · race-lines | `team/astra-race-lines` | claimed | — | None, starting at `f5225ddd3` | 36 lines, none longer than 70 characters | None |
-| G37 · controller | `team/astra-controller` | claimed | — | None, starting at `f5225ddd3` | A table of all screens; a test for each repair | None |
+| G116 · race-lines | `team/astra-race-lines` | claimed | — | None, starting at `14b4dc060` | 36 lines, none longer than 70 characters | None |
+| G37 · controller | `team/astra-controller` | claimed | — | None, starting at `14b4dc060` | A table of all screens; a test for each repair | None |
 | G144 · usb-clue | `team/astra-usb-clue` · [13214772b](https://github.com/LukeBesel/Greenfall/commit/13214772b51fa8b2dbd485ba45d4f8ed9b756f4b) | CODE READY | [#594](https://github.com/LukeBesel/Greenfall/pull/594) | Two readers. Traced six disc assignments, 128 modeled save round trips and 5,376 row checks in seven languages. Checked text advances and glyphs. Added real handler and CD list tests. | Import, GUT, High/Low, actual quit/load and return trip pending. No new text keys. | None |
 | G147 · favour-last-look | `team/astra-favour-last-look` · [f036c6028](https://github.com/LukeBesel/Greenfall/commit/f036c60280be098b7ee986a9edd2178646f3c684) | CODE READY | [#596](https://github.com/LukeBesel/Greenfall/pull/596) | Two readers. 25 modeled routes, 72 states, 426 locale values, blocked placement model and saved positions. Three new GUTs plus keyboard/pad coverage. | Engine import, GUT, mesh and input review, High/Low before/after, actual reload and return pending. | None |
 | G150 · after-await-two | `team/astra-after-await-two` · [8e3e08b16](https://github.com/LukeBesel/Greenfall/commit/8e3e08b16739cb80b4a6a9a8bb99ff32afaa7ec1) | CODE READY | [#598](https://github.com/LukeBesel/Greenfall/pull/598) | Two readers reviewed all ten commits and twelve new cases. Checked owner identity, frame waits, UID, Tween lifetime and credit order. | Import, GUT, cancellation during play, both renderers High/Low, exit, Continue and return trips with pictures pending. | None |
 | G153 · upgrade-truth | `team/astra-upgrade-truth` | claimed | — | None, starting at `a90c1c7b6` | A table: name, what it says, where it acts | None |
 | G145 · race-prize-words | `team/astra-race-prize-words` · [9608b360a](https://github.com/LukeBesel/Greenfall/commit/9608b360a29d9c60f0c321fe79bfc68d3ea47ce6) | CODE READY | [#595](https://github.com/LukeBesel/Greenfall/pull/595) | Two readers. All 12 races, two replacement payouts, three yard unlocks and hats checked against data. German peak estimate 1,094/1,280. Verified UID and 12 translations. New result tests. | Import, Godot/GUT and Python word tools, real bindings and High/Low pictures, quit/load and travel pending. | None |
-| G148 · favour-paid-line | `team/astra-favour-paid-line` | claimed | — | None, starting at `f5225ddd3` | Test: the amount paid is the amount named, also after a load. Old saves without the number say nothing about it | None |
-| G149 · save-grows | `team/astra-save-grows` | claimed | — | None, starting at `f5225ddd3` | A table with the largest ten and how they were computed | None |
-| G138 · yard-game-words | `team/astra-yard-game-words` | claimed | — | None, starting at `f5225ddd3` | Six languages | None |
-| G143 · building-asides | `team/astra-building-asides` | claimed | — | None, starting at `f5225ddd3` | Test: affordable, not affordable, already begun | None |
-| G152 · text-numbers | `team/astra-text-numbers` | claimed | — | None, starting at `f5225ddd3` | A test that compares text and data where the number can't be filled in | None |
+| G148 · favour-paid-line | `team/astra-favour-paid-line` | claimed | — | None, starting at `14b4dc060` | Test: the amount paid is the amount named, also after a load. Old saves without the number say nothing about it | None |
+| G149 · save-grows | `team/astra-save-grows` | claimed | — | None, starting at `14b4dc060` | A table with the largest ten and how they were computed | None |
+| G138 · yard-game-words | `team/astra-yard-game-words` | claimed | — | None, starting at `14b4dc060` | Six languages | None |
+| G143 · building-asides | `team/astra-building-asides` | claimed | — | None, starting at `14b4dc060` | Test: affordable, not affordable, already begun | None |
+| G152 · text-numbers | `team/astra-text-numbers` | claimed | — | None, starting at `14b4dc060` | A test that compares text and data where the number can't be filled in | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
