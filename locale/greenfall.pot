@@ -6693,6 +6693,98 @@ msgstr ""
 msgid "read the repair note"
 msgstr ""
 
+#: planet/planets/verdance/marks/seat_garden.gd:82
+msgid "%s   read the seed tickets"
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_court_pail.gd:5
+msgid "Send the pail back down when you're done."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_court_tea.gd:5
+msgid "Take the tea up first. The tools can wait."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_depot_bell.gd:5
+msgid "If you miss the last bus, knock on the side door."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_depot_fares.gd:5
+msgid "Children and dogs ride free."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_fair_badge.gd:5
+msgid "Grease this one first. It squeaks."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_fair_cup.gd:5
+msgid "Class three. Anything that grew by accident."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_gantry_cog.gd:5
+msgid "Out of service. Half a tooth missing."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_gantry_spool.gd:5
+msgid "Save the short ends for tying up peas."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_heights_coil.gd:5
+msgid "Keep one end tied to the fence."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_heights_receiver.gd:5
+msgid "Unplug before a storm."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_hill_pipe.gd:5
+msgid "Keep clear of the tap. It kicks."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_hill_spout.gd:5
+msgid "Two small cans. Easier on the walk uphill."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_lake_bucket.gd:5
+msgid "Please put the lid back on."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_lake_lamp.gd:5
+msgid "Last launch at dusk. Wait for the lamp."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_lake_pay.gd:5
+msgid "Good for one crossing in either direction."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_row_shower.gd:5
+msgid "The one by the gate is for little hands."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_row_tray.gd:5
+msgid "Leave the crate. We'll need it come September."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_stack_chimney.gd:5
+msgid "Kiln three. Cool before handling."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_stack_mould.gd:5
+msgid "Press your thumb into the last brick."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_yard_kettle.gd:5
+msgid "Drips at the spout. Still good for six cups."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_yard_place.gd:5
+msgid "If you get here early, put the kettle on."
+msgstr ""
+
+#: planet/planets/verdance/marks/vg_yard_teacup.gd:5
+msgid "Sugar's in the blue tin."
+msgstr ""
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr ""
@@ -44742,6 +44834,134 @@ msgstr ""
 
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_yard_kettle].juno
+msgid "Someone planted daisies in the station kettle."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_yard_kettle].call
+msgid "Landing Yard  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
+msgid "The last crate of pears came back full of flowers."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_row_tray].call
+msgid "Garden Row  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
+msgid "Look what took root in that old gear."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
+msgid "Gantry Works  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
+msgid "The cable ran out. The asters took over."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].call
+msgid "Signal Heights  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_fair_cup].lumi
+msgid "First prize for the tallest weed."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_fair_cup].call
+msgid "Fairground  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_stack_chimney].juno
+msgid "Purple flowers coming out of a chimney. That's new."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_stack_chimney].call
+msgid "Stack Works  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_depot_fares].lumi
+msgid "The fare box takes seeds now."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_depot_fares].call
+msgid "Bus Depot  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_court_pail].juno
+msgid "That pail used to carry bolts up the crane."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_court_pail].call
+msgid "Crane Court  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_hill_spout].lumi
+msgid "How do you water a watering can?"
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_hill_spout].call
+msgid "Tank Hill  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_lake_lamp].juno
+msgid "The old lamp has a dozen little white lights again."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_lake_lamp].call
+msgid "Lake Light  ·  Look for flowers on a bench."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_yard_teacup].lumi
+msgid "A cup to go with the kettle."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_row_shower].juno
+msgid "The smallest can in the garden finally sprang a leak."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_spool].lumi
+msgid "There's still a bit of wire under the leaves."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_lake_bucket].juno
+msgid "That's a bait bucket. The worms can stay."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_heights_receiver].lumi
+msgid "A flower in every socket."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_fair_badge].juno
+msgid "One of the little wheels from the carousel."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_stack_mould].lumi
+msgid "Two rows of poppies where the bricks used to set."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_depot_bell].juno
+msgid "The last bus left its tail light behind."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_court_tea].lumi
+msgid "The crane driver had his own kettle."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_hill_pipe].juno
+msgid "Even the old overflow pipe has a garden."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_lake_pay].lumi
+msgid "There's a return ticket in the ferry box."
+msgstr ""
+
+#: data/planets/verdance/marks.json:marks[vg_yard_place].juno
+msgid "They left a place for us, Lumi."
 msgstr ""
 
 #: data/parcels/anvil_ice.json:title

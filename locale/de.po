@@ -7105,6 +7105,98 @@ msgstr "Ein Zettel bei der orangefarbenen Fahne"
 msgid "read the repair note"
 msgstr "Reparaturnotiz lesen"
 
+#: planet/planets/verdance/marks/seat_garden.gd:82
+msgid "%s   read the seed tickets"
+msgstr "%s   Saatkarten lesen"
+
+#: planet/planets/verdance/marks/vg_court_pail.gd:5
+msgid "Send the pail back down when you're done."
+msgstr "Wenn du fertig bist, lass den Eimer wieder runter."
+
+#: planet/planets/verdance/marks/vg_court_tea.gd:5
+msgid "Take the tea up first. The tools can wait."
+msgstr "Erst den Tee hochbringen. Werkzeug kann warten."
+
+#: planet/planets/verdance/marks/vg_depot_bell.gd:5
+msgid "If you miss the last bus, knock on the side door."
+msgstr "Letzten Bus verpasst? Klopf an die Seitentür."
+
+#: planet/planets/verdance/marks/vg_depot_fares.gd:5
+msgid "Children and dogs ride free."
+msgstr "Kinder und Hunde fahren gratis."
+
+#: planet/planets/verdance/marks/vg_fair_badge.gd:5
+msgid "Grease this one first. It squeaks."
+msgstr "Dieses zuerst ölen. Es quietscht."
+
+#: planet/planets/verdance/marks/vg_fair_cup.gd:5
+msgid "Class three. Anything that grew by accident."
+msgstr "Klasse drei. Alles, was von selbst gewachsen ist."
+
+#: planet/planets/verdance/marks/vg_gantry_cog.gd:5
+msgid "Out of service. Half a tooth missing."
+msgstr "Außer Betrieb. Ein halber Zahn fehlt."
+
+#: planet/planets/verdance/marks/vg_gantry_spool.gd:5
+msgid "Save the short ends for tying up peas."
+msgstr "Heb die kurzen Stücke zum Hochbinden der Erbsen auf."
+
+#: planet/planets/verdance/marks/vg_heights_coil.gd:5
+msgid "Keep one end tied to the fence."
+msgstr "Ein Ende am Zaun festbinden."
+
+#: planet/planets/verdance/marks/vg_heights_receiver.gd:5
+msgid "Unplug before a storm."
+msgstr "Vor Gewittern den Stecker ziehen."
+
+#: planet/planets/verdance/marks/vg_hill_pipe.gd:5
+msgid "Keep clear of the tap. It kicks."
+msgstr "Abstand zum Hahn halten. Der schlägt aus."
+
+#: planet/planets/verdance/marks/vg_hill_spout.gd:5
+msgid "Two small cans. Easier on the walk uphill."
+msgstr "Zwei kleine Kannen. Damit geht’s leichter bergauf."
+
+#: planet/planets/verdance/marks/vg_lake_bucket.gd:5
+msgid "Please put the lid back on."
+msgstr "Bitte den Deckel wieder auflegen."
+
+#: planet/planets/verdance/marks/vg_lake_lamp.gd:5
+msgid "Last launch at dusk. Wait for the lamp."
+msgstr "Letzte Abfahrt bei Dämmerung. Warte auf das Licht."
+
+#: planet/planets/verdance/marks/vg_lake_pay.gd:5
+msgid "Good for one crossing in either direction."
+msgstr "Gültig für eine Überfahrt in beliebiger Richtung."
+
+#: planet/planets/verdance/marks/vg_row_shower.gd:5
+msgid "The one by the gate is for little hands."
+msgstr "Die am Tor ist für kleine Hände."
+
+#: planet/planets/verdance/marks/vg_row_tray.gd:5
+msgid "Leave the crate. We'll need it come September."
+msgstr "Lass die Kiste hier. Im September brauchen wir sie."
+
+#: planet/planets/verdance/marks/vg_stack_chimney.gd:5
+msgid "Kiln three. Cool before handling."
+msgstr "Ofen drei. Vor dem Anfassen abkühlen lassen."
+
+#: planet/planets/verdance/marks/vg_stack_mould.gd:5
+msgid "Press your thumb into the last brick."
+msgstr "Drück deinen Daumen in den letzten Ziegel."
+
+#: planet/planets/verdance/marks/vg_yard_kettle.gd:5
+msgid "Drips at the spout. Still good for six cups."
+msgstr "Tropft am Ausguss. Reicht noch für sechs Tassen."
+
+#: planet/planets/verdance/marks/vg_yard_place.gd:5
+msgid "If you get here early, put the kettle on."
+msgstr "Wenn du zuerst da bist, setz schon mal Wasser auf."
+
+#: planet/planets/verdance/marks/vg_yard_teacup.gd:5
+msgid "Sugar's in the blue tin."
+msgstr "Der Zucker ist in der blauen Dose."
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "Tor %d / %d"
@@ -45566,6 +45658,134 @@ msgstr "An dem Tag, als sie die Mangroven pflanzten, regnete es. Das letzte Boot
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "Sie wussten, so groß würden sie die Bäume nie sehen. Du schon, {name}."
+
+#: data/planets/verdance/marks.json:marks[vg_yard_kettle].juno
+msgid "Someone planted daisies in the station kettle."
+msgstr "Jemand hat Gänseblümchen in den Bahnhofskessel gepflanzt."
+
+#: data/planets/verdance/marks.json:marks[vg_yard_kettle].call
+msgid "Landing Yard  ·  Look for flowers on a bench."
+msgstr "Landehof  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
+msgid "The last crate of pears came back full of flowers."
+msgstr "Die letzte Birnenkiste kam voller Blumen zurück."
+
+#: data/planets/verdance/marks.json:marks[vg_row_tray].call
+msgid "Garden Row  ·  Look for flowers on a bench."
+msgstr "Gartenzeile  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
+msgid "Look what took root in that old gear."
+msgstr "Sieh mal, was in dem alten Zahnrad Wurzeln geschlagen hat."
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
+msgid "Gantry Works  ·  Look for flowers on a bench."
+msgstr "Kranwerk  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
+msgid "The cable ran out. The asters took over."
+msgstr "Das Kabel ist alle. Jetzt wachsen da Astern."
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].call
+msgid "Signal Heights  ·  Look for flowers on a bench."
+msgstr "Signalhöhe  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_fair_cup].lumi
+msgid "First prize for the tallest weed."
+msgstr "Erster Preis fürs höchste Unkraut."
+
+#: data/planets/verdance/marks.json:marks[vg_fair_cup].call
+msgid "Fairground  ·  Look for flowers on a bench."
+msgstr "Rummelplatz  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_stack_chimney].juno
+msgid "Purple flowers coming out of a chimney. That's new."
+msgstr "Lila Blüten aus einem Schornstein. Das ist neu."
+
+#: data/planets/verdance/marks.json:marks[vg_stack_chimney].call
+msgid "Stack Works  ·  Look for flowers on a bench."
+msgstr "Schlotwerk  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_depot_fares].lumi
+msgid "The fare box takes seeds now."
+msgstr "Der Fahrkartenkasten nimmt jetzt Samen an."
+
+#: data/planets/verdance/marks.json:marks[vg_depot_fares].call
+msgid "Bus Depot  ·  Look for flowers on a bench."
+msgstr "Busdepot  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_court_pail].juno
+msgid "That pail used to carry bolts up the crane."
+msgstr "In dem Eimer fuhren früher Bolzen den Kran hinauf."
+
+#: data/planets/verdance/marks.json:marks[vg_court_pail].call
+msgid "Crane Court  ·  Look for flowers on a bench."
+msgstr "Kranhof  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_hill_spout].lumi
+msgid "How do you water a watering can?"
+msgstr "Wie gießt man eine Gießkanne?"
+
+#: data/planets/verdance/marks.json:marks[vg_hill_spout].call
+msgid "Tank Hill  ·  Look for flowers on a bench."
+msgstr "Tankhügel  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_lake_lamp].juno
+msgid "The old lamp has a dozen little white lights again."
+msgstr "An der alten Lampe leuchten wieder zwölf weiße Pünktchen."
+
+#: data/planets/verdance/marks.json:marks[vg_lake_lamp].call
+msgid "Lake Light  ·  Look for flowers on a bench."
+msgstr "Seelicht  ·  Such nach Blumen an einer Bank."
+
+#: data/planets/verdance/marks.json:marks[vg_yard_teacup].lumi
+msgid "A cup to go with the kettle."
+msgstr "Eine Tasse für den Kessel."
+
+#: data/planets/verdance/marks.json:marks[vg_row_shower].juno
+msgid "The smallest can in the garden finally sprang a leak."
+msgstr "Jetzt hat auch die kleinste Kanne im Garten ein Loch."
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_spool].lumi
+msgid "There's still a bit of wire under the leaves."
+msgstr "Unter den Blättern ist noch etwas Draht."
+
+#: data/planets/verdance/marks.json:marks[vg_lake_bucket].juno
+msgid "That's a bait bucket. The worms can stay."
+msgstr "Ein Köderkübel. Die Würmer dürfen bleiben."
+
+#: data/planets/verdance/marks.json:marks[vg_heights_receiver].lumi
+msgid "A flower in every socket."
+msgstr "In jeder Buchse eine Blume."
+
+#: data/planets/verdance/marks.json:marks[vg_fair_badge].juno
+msgid "One of the little wheels from the carousel."
+msgstr "Eins von den kleinen Rädern vom Karussell."
+
+#: data/planets/verdance/marks.json:marks[vg_stack_mould].lumi
+msgid "Two rows of poppies where the bricks used to set."
+msgstr "Zwei Reihen Mohn, wo früher die Ziegel trockneten."
+
+#: data/planets/verdance/marks.json:marks[vg_depot_bell].juno
+msgid "The last bus left its tail light behind."
+msgstr "Der letzte Bus hat sein Rücklicht dagelassen."
+
+#: data/planets/verdance/marks.json:marks[vg_court_tea].lumi
+msgid "The crane driver had his own kettle."
+msgstr "Der Kranführer hatte seinen eigenen Kessel."
+
+#: data/planets/verdance/marks.json:marks[vg_hill_pipe].juno
+msgid "Even the old overflow pipe has a garden."
+msgstr "Sogar das alte Überlaufrohr hat einen Garten."
+
+#: data/planets/verdance/marks.json:marks[vg_lake_pay].lumi
+msgid "There's a return ticket in the ferry box."
+msgstr "In der Fährkasse liegt noch eine Rückfahrkarte."
+
+#: data/planets/verdance/marks.json:marks[vg_yard_place].juno
+msgid "They left a place for us, Lumi."
+msgstr "Sie haben uns einen Platz freigehalten, Lumi."
 
 #: data/parcels/anvil_ice.json:title
 msgid "Clean ice for Anvil"

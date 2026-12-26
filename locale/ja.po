@@ -7105,6 +7105,98 @@ msgstr "オレンジの旗のそばにメモ"
 msgid "read the repair note"
 msgstr "修理のメモを読む"
 
+#: planet/planets/verdance/marks/seat_garden.gd:82
+msgid "%s   read the seed tickets"
+msgstr "%s   種の切符を読む"
+
+#: planet/planets/verdance/marks/vg_court_pail.gd:5
+msgid "Send the pail back down when you're done."
+msgstr "使い終わったらバケツを下ろしてね。"
+
+#: planet/planets/verdance/marks/vg_court_tea.gd:5
+msgid "Take the tea up first. The tools can wait."
+msgstr "先にお茶を上げて。道具は後でいいよ。"
+
+#: planet/planets/verdance/marks/vg_depot_bell.gd:5
+msgid "If you miss the last bus, knock on the side door."
+msgstr "最終バスに乗り遅れたら横のドアをたたいて。"
+
+#: planet/planets/verdance/marks/vg_depot_fares.gd:5
+msgid "Children and dogs ride free."
+msgstr "子どもと犬は無料。"
+
+#: planet/planets/verdance/marks/vg_fair_badge.gd:5
+msgid "Grease this one first. It squeaks."
+msgstr "これから油をさしてね。キーキー鳴るから。"
+
+#: planet/planets/verdance/marks/vg_fair_cup.gd:5
+msgid "Class three. Anything that grew by accident."
+msgstr "第3部門。たまたま生えてきたもの。"
+
+#: planet/planets/verdance/marks/vg_gantry_cog.gd:5
+msgid "Out of service. Half a tooth missing."
+msgstr "使用停止。歯が半分欠けている。"
+
+#: planet/planets/verdance/marks/vg_gantry_spool.gd:5
+msgid "Save the short ends for tying up peas."
+msgstr "短いのはエンドウを結ぶのに取っておいて。"
+
+#: planet/planets/verdance/marks/vg_heights_coil.gd:5
+msgid "Keep one end tied to the fence."
+msgstr "片方の端は柵に結んだままに。"
+
+#: planet/planets/verdance/marks/vg_heights_receiver.gd:5
+msgid "Unplug before a storm."
+msgstr "嵐の前にプラグを抜くこと。"
+
+#: planet/planets/verdance/marks/vg_hill_pipe.gd:5
+msgid "Keep clear of the tap. It kicks."
+msgstr "蛇口から離れて。急に跳ねるよ。"
+
+#: planet/planets/verdance/marks/vg_hill_spout.gd:5
+msgid "Two small cans. Easier on the walk uphill."
+msgstr "小さなじょうろを二つ。坂を上るのが楽になる。"
+
+#: planet/planets/verdance/marks/vg_lake_bucket.gd:5
+msgid "Please put the lid back on."
+msgstr "ふたを戻してください。"
+
+#: planet/planets/verdance/marks/vg_lake_lamp.gd:5
+msgid "Last launch at dusk. Wait for the lamp."
+msgstr "最終便は夕暮れ。ランプがともるまで待ってね。"
+
+#: planet/planets/verdance/marks/vg_lake_pay.gd:5
+msgid "Good for one crossing in either direction."
+msgstr "どちら向きでも1回乗れます。"
+
+#: planet/planets/verdance/marks/vg_row_shower.gd:5
+msgid "The one by the gate is for little hands."
+msgstr "門のそばのは小さな手でも使えるよ。"
+
+#: planet/planets/verdance/marks/vg_row_tray.gd:5
+msgid "Leave the crate. We'll need it come September."
+msgstr "箱は置いておいて。9月に使うから。"
+
+#: planet/planets/verdance/marks/vg_stack_chimney.gd:5
+msgid "Kiln three. Cool before handling."
+msgstr "3号窯。冷めてから触ること。"
+
+#: planet/planets/verdance/marks/vg_stack_mould.gd:5
+msgid "Press your thumb into the last brick."
+msgstr "最後のレンガに親指の跡をつけてね。"
+
+#: planet/planets/verdance/marks/vg_yard_kettle.gd:5
+msgid "Drips at the spout. Still good for six cups."
+msgstr "注ぎ口から水がもれる。まだ6杯はいけるよ。"
+
+#: planet/planets/verdance/marks/vg_yard_place.gd:5
+msgid "If you get here early, put the kettle on."
+msgstr "先に着いたらお湯をわかしてね。"
+
+#: planet/planets/verdance/marks/vg_yard_teacup.gd:5
+msgid "Sugar's in the blue tin."
+msgstr "砂糖は青い缶の中。"
+
 #: planet/races/race_hud.gd:127
 msgid "Gate %d / %d"
 msgstr "ゲート %d / %d"
@@ -45532,6 +45624,134 @@ msgstr "マングローブを植えた日は、雨だった。最後の船は、
 #: data/planets/tidewell/visions.json:visions[tidewell_mangroves].wren
 msgid "They knew they would never see them grown. You have, {name}."
 msgstr "育った姿は見られないと、みんな知っていたんだ。きみは見たよね、{name}。"
+
+#: data/planets/verdance/marks.json:marks[vg_yard_kettle].juno
+msgid "Someone planted daisies in the station kettle."
+msgstr "駅のやかんに誰かがヒナギクを植えたんだ。"
+
+#: data/planets/verdance/marks.json:marks[vg_yard_kettle].call
+msgid "Landing Yard  ·  Look for flowers on a bench."
+msgstr "着陸ヤード  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_row_tray].lumi
+msgid "The last crate of pears came back full of flowers."
+msgstr "最後のナシの箱が花でいっぱいになって戻ってきた。"
+
+#: data/planets/verdance/marks.json:marks[vg_row_tray].call
+msgid "Garden Row  ·  Look for flowers on a bench."
+msgstr "ガーデン通り  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].juno
+msgid "Look what took root in that old gear."
+msgstr "見て。古い歯車の中に根を張ってるよ。"
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_cog].call
+msgid "Gantry Works  ·  Look for flowers on a bench."
+msgstr "ガントリー工場  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].juno
+msgid "The cable ran out. The asters took over."
+msgstr "ケーブルがなくなって、代わりに花が咲いた。"
+
+#: data/planets/verdance/marks.json:marks[vg_heights_coil].call
+msgid "Signal Heights  ·  Look for flowers on a bench."
+msgstr "シグナル・ハイツ  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_fair_cup].lumi
+msgid "First prize for the tallest weed."
+msgstr "一等賞は一番背の高い雑草です。"
+
+#: data/planets/verdance/marks.json:marks[vg_fair_cup].call
+msgid "Fairground  ·  Look for flowers on a bench."
+msgstr "遊園地  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_stack_chimney].juno
+msgid "Purple flowers coming out of a chimney. That's new."
+msgstr "煙突から紫の花が出てる。初めて見たよ。"
+
+#: data/planets/verdance/marks.json:marks[vg_stack_chimney].call
+msgid "Stack Works  ·  Look for flowers on a bench."
+msgstr "煙突工場  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_depot_fares].lumi
+msgid "The fare box takes seeds now."
+msgstr "運賃箱に種を入れてもいいんだね。"
+
+#: data/planets/verdance/marks.json:marks[vg_depot_fares].call
+msgid "Bus Depot  ·  Look for flowers on a bench."
+msgstr "バス車庫  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_court_pail].juno
+msgid "That pail used to carry bolts up the crane."
+msgstr "このバケツでクレーンの上までボルトを運んでたんだ。"
+
+#: data/planets/verdance/marks.json:marks[vg_court_pail].call
+msgid "Crane Court  ·  Look for flowers on a bench."
+msgstr "クレーン・コート  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_hill_spout].lumi
+msgid "How do you water a watering can?"
+msgstr "じょうろにはどうやって水をやるの？"
+
+#: data/planets/verdance/marks.json:marks[vg_hill_spout].call
+msgid "Tank Hill  ·  Look for flowers on a bench."
+msgstr "タンクの丘  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_lake_lamp].juno
+msgid "The old lamp has a dozen little white lights again."
+msgstr "古いランプに白い明かりがまた12個ともったよ。"
+
+#: data/planets/verdance/marks.json:marks[vg_lake_lamp].call
+msgid "Lake Light  ·  Look for flowers on a bench."
+msgstr "レイク・ライト  ·  ベンチの花を探そう。"
+
+#: data/planets/verdance/marks.json:marks[vg_yard_teacup].lumi
+msgid "A cup to go with the kettle."
+msgstr "やかんとおそろいのカップだ。"
+
+#: data/planets/verdance/marks.json:marks[vg_row_shower].juno
+msgid "The smallest can in the garden finally sprang a leak."
+msgstr "庭で一番小さなじょうろにも、とうとう穴が開いた。"
+
+#: data/planets/verdance/marks.json:marks[vg_gantry_spool].lumi
+msgid "There's still a bit of wire under the leaves."
+msgstr "葉っぱの下にまだ針金が残ってる。"
+
+#: data/planets/verdance/marks.json:marks[vg_lake_bucket].juno
+msgid "That's a bait bucket. The worms can stay."
+msgstr "釣りのえさ入れだ。ミミズはここにいていいよ。"
+
+#: data/planets/verdance/marks.json:marks[vg_heights_receiver].lumi
+msgid "A flower in every socket."
+msgstr "差し込み口の一つ一つに花が咲いてる。"
+
+#: data/planets/verdance/marks.json:marks[vg_fair_badge].juno
+msgid "One of the little wheels from the carousel."
+msgstr "メリーゴーランドの小さな車輪だ。"
+
+#: data/planets/verdance/marks.json:marks[vg_stack_mould].lumi
+msgid "Two rows of poppies where the bricks used to set."
+msgstr "レンガを固めてた所にヒナゲシが2列。"
+
+#: data/planets/verdance/marks.json:marks[vg_depot_bell].juno
+msgid "The last bus left its tail light behind."
+msgstr "最終バスがテールランプを置いていったよ。"
+
+#: data/planets/verdance/marks.json:marks[vg_court_tea].lumi
+msgid "The crane driver had his own kettle."
+msgstr "クレーンの運転手さんは自分のやかんを持ってたんだ。"
+
+#: data/planets/verdance/marks.json:marks[vg_hill_pipe].juno
+msgid "Even the old overflow pipe has a garden."
+msgstr "古い排水管にまで庭ができた。"
+
+#: data/planets/verdance/marks.json:marks[vg_lake_pay].lumi
+msgid "There's a return ticket in the ferry box."
+msgstr "渡し船の運賃箱に帰りの切符が入ってる。"
+
+#: data/planets/verdance/marks.json:marks[vg_yard_place].juno
+msgid "They left a place for us, Lumi."
+msgstr "Lumi、僕たちの席を空けてくれたよ。"
 
 #: data/parcels/anvil_ice.json:title
 msgid "Clean ice for Anvil"
