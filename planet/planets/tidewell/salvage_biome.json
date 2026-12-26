@@ -1,0 +1,52 @@
+{
+  "Barrel_01": [
+    {
+      "field_model": "tidewell_crab_pot",
+      "field_lie": 0
+    }
+  ],
+  "plastic_jerrycan": [
+    {
+      "field_model": "tidewell_net_bundle",
+      "field_lie": 0
+    },
+    {
+      "field_model": "tidewell_line_tub",
+      "field_lie": 0
+    }
+  ],
+  "lifebuoy": [
+    {
+      "field_model": "tidewell_channel_buoy",
+      "field_lie": 0.87
+    }
+  ],
+  "barrel_03": [
+    {
+      "field_model": "tidewell_hull_port",
+      "field_lie": 0
+    }
+  ],
+  "old_tyre": [
+    {
+      "field_model": "tidewell_mooring_line",
+      "field_lie": 0
+    }
+  ],
+  "wooden_crate_02": [
+    {
+      "field_model": "tidewell_fish_box",
+      "field_lie": 0.14
+    },
+    {
+      "field_model": "tidewell_bow_section",
+      "field_lie": 0
+    }
+  ],
+  "metal_jerrycan": [
+    {
+      "field_model": "tidewell_skeg_prop",
+      "field_lie": 0
+    }
+  ]
+}
