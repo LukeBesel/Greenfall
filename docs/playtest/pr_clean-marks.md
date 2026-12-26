@@ -1,6 +1,7 @@
 Requested by Lucas
 
-Reviewed by a second helper. READY as soon as the last test run passes: tests asked for, no result yet.
+**READY.** 136 tests passed, none failed (4 more reports name only this laptop's known texture warnings), on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet.
+
 
 **Something new at each "Clean N%" step: the shared part.**
 
