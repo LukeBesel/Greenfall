@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:25 UTC
+26 December 2026 · 15:27 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -178,7 +178,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | X07 · weather-turn | `team/astra-weather-turn` · [a54b5ca8c](https://github.com/LukeBesel/Greenfall/commit/a54b5ca8c88df9846e962e91967ee8560d47157b) | DONE | [#624](https://github.com/LukeBesel/Greenfall/pull/624) | Claude marked this merged. Two readers. 110,592 modeled combinations, 27 spells. Six GUT cases written, including camera and heard-at-save thresholds. | Astra had no runner. | None |
 | G166 · data-doc | `team/astra-data-doc` | claimed | — | None, starting at `0ff507b8e` | Every file is named; every reader exists | None |
 | G176 · late-favour-order | `team/astra-late-favour-order` | claimed | — | None, starting at `0972f5e15` | All 66 bases in one table | None |
-| G157 · calm-check | `team/astra-calm-check` | claimed | — | None, starting at `2a0d81b87` | Test: the state at the end is the same with and without | None |
+| G157 · calm-check | `team/astra-calm-check` · [e5c49e7dc](https://github.com/LukeBesel/Greenfall/commit/e5c49e7dc4f0db5f6813aff2124945ee04feb3dc) | CODE READY | [#631](https://github.com/LukeBesel/Greenfall/pull/631) | Two readers. One file per commit. Verified 958 locations in 408 files, 564,300 modeled grain samples, 192 train cases. Nine GUT cases, 78 assertions authored. | No Godot. Import, camera, lenses, controls and hand-back, live capture in both renderers, High/Low, save/load and return. | Wildlife’s separate shutter at ui/event_hud.gd:294 still permits an 85% flash with Less flashing alone. Workbench and launch findings in the report. |
 | G160 · arrival-lines | `team/astra-arrival-lines` | claimed | — | None, starting at `0ff507b8e` | A table of old and new; each named thing exists at that base | None |
 | G196 · rime-between-bases | `team/astra-rime-between-bases` · [3a9c938f5](https://github.com/LukeBesel/Greenfall/commit/3a9c938f5d27e9f1ef4f289e47be2dfeb69becef) | CODE READY | [#629](https://github.com/LukeBesel/Greenfall/pull/629) | Two readers. All 16 sites and 15 remote jobs, 219 source/data checks. Orders 5–11 each already have a job, with one optional Pipe Bend idea. | Verify timing on screen from empty start and human play. No Godot, captures, saves or return run. | G197 has no empty site to fill. Pipe Bend after wake would need a separate voluntary action. 175 test minutes × 1.5 ≈ 263 human minutes. |
 | G193 · tv-reading-time | `team/astra-tv-reading-time` · [72cf0eaa6](https://github.com/LukeBesel/Greenfall/commit/72cf0eaa602f895638805e33c47f4f3ea93a77fb) | CODE READY | [#628](https://github.com/LukeBesel/Greenfall/pull/628) | Two readers. Reproduced 26 early cuts. 2,268 source-model timing runs passed, including seven languages, three speeds, slow draws and Reduced motion. Four GUT tests written. | Godot import and TV, subtitle and Codex suites, live read/skip at both quality levels, reload and travel. No runner. | None |
