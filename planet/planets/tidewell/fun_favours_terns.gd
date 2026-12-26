@@ -61,7 +61,7 @@ func lay_out() -> void:
 	if is_done():
 		return
 	var box: Node3D = put(PropsB.sardines(), beside(_posts[2].global_transform, 3.9, 1.6))
-	usable(box, 1.9, func() -> String: return tr("put the sardines back") if _tin else tr("take a tin of sardines"), _take_tin, func() -> bool: return not is_done() and _over < 0.0 and _sat < 0.0)
+	usable(box, 1.9, func() -> String: return tr("put the sardines back") if _tin else tr("take a tin of sardines"), _take_tin, _can_take_tin)
 
 
 ## In a row; where the sea or the base is in the way, nearer.
@@ -95,7 +95,13 @@ func _dress(k: int) -> void:
 	_posts[k].add_child(PropsB.tern_post(k, named(k)))
 
 
+func _can_take_tin() -> bool:
+	return not named(2) and not is_done() and _over < 0.0 and _sat < 0.0
+
+
 func _take_tin() -> void:
+	if not _can_take_tin():
+		return
 	_tin = not _tin
 	sound(["tw_fun_tin", "clink"], 1.2, -7.0)
 	if _tin:

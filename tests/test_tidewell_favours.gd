@@ -7,6 +7,7 @@ const Fun := preload("res://planet/planets/tidewell/fun.gd")
 const Favours := preload("res://planet/planets/tidewell/fun_favours.gd")
 const Pipe := preload("res://planet/planets/tidewell/fun_favours_pipe.gd")
 const Phone := preload("res://planet/planets/tidewell/fun_favours_phone.gd")
+const Terns := preload("res://planet/planets/tidewell/fun_favours_terns.gd")
 const Lantern := preload("res://planet/planets/tidewell/fun_favours_lantern.gd")
 const Words := preload("res://planet/planets/tidewell/fun_favours_words.gd")
 const SAVE: String = "res://tests/fixtures/old_saves/real/v1223a_tidewell/"
@@ -57,6 +58,22 @@ class Sea extends "res://planet/planets/tidewell/fun.gd":
 
 	func gift(_at: Vector3, _income_s: float, _parts_n: int = 0) -> void:
 		gifts += 1
+
+
+## Capture the actual callbacks. The pile can change twice within one delay.
+class Pile extends "res://planet/planets/tidewell/fun_favours_seamark.gd":
+	var checks: Array[Callable] = []
+	var delays: Array[float] = []
+
+	func later(s: float, what: Callable) -> void:
+		delays.append(s)
+		checks.append(what)
+
+	func _pick(_k: int) -> void:
+		pass
+
+	func _stand_pile() -> void:
+		pass
 
 
 func before_all() -> void:
@@ -169,6 +186,71 @@ func test_each_favour_is_post_story_and_pays_once_even_after_reload() -> void:
 		assert_eq(sea.gifts, count, id + " still paid only once")
 		assert_eq(favs._list("thanks").count(id), 1)
 		favs.left(site)
+	favs.free()
+	sea.free()
+	GameState.flags = old
+
+
+func test_naming_the_sardine_tern_first_retires_its_tin() -> void:
+	var old: Dictionary = GameState.flags.duplicate(true)
+	GameState.flags.erase(Fun.STATE)
+	var favs := Favours.new()
+	favs.id = "favours"
+	var terns := Terns.new()
+	terns.host = favs
+	terns.id = "terns"
+	assert_true(terns._can_take_tin())
+	terns.st()["named"] = [2.0]  # a save, with both other posts still empty
+	assert_false(terns.is_done())
+	assert_false(terns._can_take_tin())
+	terns._take_tin()
+	assert_false(terns._tin or terns.carries())
+	terns.free()
+	favs.free()
+	GameState.flags = old
+
+
+func test_only_the_same_balanced_six_can_finish_after_settling() -> void:
+	var old: Dictionary = GameState.flags.duplicate(true)
+	GameState.flags.erase(Fun.STATE)
+	GameState.flags[Fun.ANSWERED] = true
+	var sea := Sea.new()
+	var favs := Favours.new()
+	favs.fun = sea
+	favs.id = "favours"
+	favs._open("seamark")
+	var mark := Pile.new()
+	mark.host = favs
+	mark.id = "seamark"
+	mark.cfg = favs.cfg["plays"][mark.id]
+	for k: int in 5:
+		mark.pile().append([k, PI if k % 2 == 1 else 0.0])
+	mark._settle()
+	assert_true(mark.checks.is_empty(), "no timer on a partial load")
+	mark.pile().append([5, PI])
+	assert_true(mark.lean().length() < mark.may_lean())
+	mark._settle()
+	mark._take_top()
+	mark.pile().append([5, 0.0])
+	assert_true(mark.lean().length() > mark.may_lean())
+	mark._falling = true
+	mark.checks[0].call()
+	assert_false(mark.is_done(), "a falling replacement cannot finish")
+	mark._falling = false
+	mark.pile().pop_back()
+	mark.pile().append([5, PI])
+	mark._settle()
+	mark._take_top()
+	mark.pile().append([5, PI])
+	mark._settle()
+	assert_eq(mark.delays, [1.6, 1.6, 1.6])
+	mark.checks[1].call()
+	assert_eq(sea.gifts, 0, "even an identical replacement needs its own delay")
+	mark.checks[2].call()
+	assert_true(mark.is_done())
+	mark.checks[2].call()
+	assert_eq(sea.gifts, 1)
+	mark.free()
 	favs.free()
 	sea.free()
 	GameState.flags = old

@@ -16,6 +16,7 @@ var _sway: float = 0.0
 var _t: float = 0.0
 var _falling: bool = false
 var _falls: int = 0
+var _revision: int = 0
 
 
 ## [[thing, angle of its heavy end in the foot's frame]], from the ground up.
@@ -70,7 +71,7 @@ func lay_out() -> void:
 			usable(n, 2.0, func() -> String: return _pick_words(k), _pick.bind(k), func() -> bool: return _held < 0 and not _falling and not is_up(k) and not is_done())
 	_lean = lean()
 	_stand_pile()
-	later(1.6, _stands)  # he left while the last one settled
+	_settle()  # he left while the last one settled
 
 
 func _place_to_lie(here: Transform3D, k: int) -> Transform3D:
@@ -124,12 +125,13 @@ func _use_foot() -> void:
 		_falling = true
 		later(0.9, _fall)
 	elif pile().size() == Props.ITEMS.size():
-		later(1.6, _stands)
+		_settle()
 	elif lean().length() > may_lean() * 0.7:
 		sound(["groan"], 1.3, -10.0)
 
 
 func _take_top() -> void:
+	_revision += 1  # any pending check belongs to the old pile
 	var k: int = int((pile().pop_back() as Array)[0])
 	_sway = 0.5
 	_pick(k)
@@ -158,8 +160,16 @@ func _fall() -> void:
 			hint("seamark", tr("It leans to where the weights hang. Try the next one from the other side.")))
 
 
-func _stands() -> void:
-	if pile().size() < Props.ITEMS.size() or is_done():
+func _settle() -> void:
+	if pile().size() == Props.ITEMS.size() and not is_done():
+		_revision += 1
+		later(1.6, _stands.bind(_revision))
+
+
+func _stands(revision: int) -> void:
+	if revision != _revision or _falling or is_done():
+		return
+	if pile().size() != Props.ITEMS.size() or lean().length() > may_lean():
 		return
 	sound(["tidewell_bell"], 0.8, -6.0)
 	host.call("finish", id, at + at.normalized() * 2.0)
