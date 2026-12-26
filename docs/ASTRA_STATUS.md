@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:06 UTC
+26 December 2026 · 15:07 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -169,7 +169,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G172 · letter-over-line | `team/astra-letter-over-line` · [58db9d0ff](https://github.com/LukeBesel/Greenfall/commit/58db9d0fff1ef25c8030d0fcda4ab71d9ca2e16e) | DONE | [#614](https://github.com/LukeBesel/Greenfall/pull/614) | Claude marked this merged. Two readers. Inspected deferred setup, save and reader guards, paused modal and final page handling. Modeled 10,044 schedules. Five new GUT cases and two late-save fixtures with original checks retained. | Astra had no runner. | None |
 | G159 · weather-lines | `team/astra-weather-lines` · [2cf4e8881](https://github.com/LukeBesel/Greenfall/commit/2cf4e888173ae1ecffc7ffbb130e09d9a82cdd9c) | CODE READY | [#621](https://github.com/LukeBesel/Greenfall/pull/621) | Two readers. 27 weather IDs, 26 lines and 156 translations checked. Sandstorm Run is silent. Original 112 moments unchanged. | Needs X07 for delivery. Extraction, GUT, race, WREN, movie, save/return and High/Low checks pending. | Apply with X07, the separate reader for the weather table. |
 | G168 · first-minute-planets | `team/astra-first-minute-planets` | claimed | — | None, starting at `20c122b26` | By second, by planet; three proposals each | None |
-| G167 · unused-files | `team/astra-unused-files` | claimed | — | None, starting at `20c122b26` | How names put together in code were followed | None |
+| G167 · unused-files | `team/astra-unused-files` | claimed | — | None, starting at `2a0d81b87` | How names put together in code were followed | None |
 | G154 · glued-words | `team/astra-glued-words` · [6fa336795](https://github.com/LukeBesel/Greenfall/commit/6fa336795008b3000884d098eb67f290da8d0d7b) | CODE READY | [#625](https://github.com/LukeBesel/Greenfall/pull/625) | Two readers. 3,346 source/data cases, 8 keys × 6 languages, font metrics, signatures, map context against #619. Six GUT cases authored. | Import, Python word tools, GUT, live title, Ark, Rime shelf, ES/PT map wraps, High/Low, reload and return. No runner. | None |
 | G155 · one-word-one-thing | `team/astra-one-word-one-thing` | claimed | — | None, starting at `2a0d81b87` | python3 tools/words/check.py: 0 faults | None |
 | G182 · goal-tests-loose | `team/astra-goal-tests-loose` · [909d19afe](https://github.com/LukeBesel/Greenfall/commit/909d19afede325269d7d365b38ba99da7252beec) | CODE READY | [#620](https://github.com/LukeBesel/Greenfall/pull/620) | Two readers. Four files, 50 methods retained. Modeled goal insertion, missing keys, pair swaps, chapter order and two old saves. | GUT import, Verdance open and closed, route and old saves. No runner. | Watch the fixed 6/4 job count in test_goals_ochre_anvil.gd:245 for future additions. |
