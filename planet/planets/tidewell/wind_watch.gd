@@ -842,7 +842,7 @@ func _arrive(g: Lost) -> void:
 		"boat":
 			Audio.play("tidewell_bell", 1.0, -5.0)
 			_model.set_happy(1.0)
-	_model.flash()
+	if not Settings.calm_light(): _model.flash()
 
 
 ## The bearing of the first light, as near as the lamp turns to it.

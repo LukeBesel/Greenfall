@@ -270,7 +270,7 @@ func _beat() -> float:
 		return 0.25 * smoothstep(0.0, 0.6, t)
 	var on: float = smoothstep(TUNE_S, TUNE_S + 0.8, t) * (1.0 - smoothstep(TUNE_OUT_S - 0.8, TUNE_OUT_S, t))
 	var hz: float = clampf(Tunes.bpm_of(_song) / 120.0, 0.4, 0.9)
-	return lerpf(0.25, 0.5 + 0.5 * cos((t - TUNE_S) * TAU * hz), on)
+	return lerpf(0.25, 0.5 if Settings.calm_light() else 0.5 + 0.5 * cos((t - TUNE_S) * TAU * hz), on)
 
 
 func _nod(k: float) -> void:
