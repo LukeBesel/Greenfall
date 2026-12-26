@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:29 UTC
+26 December 2026 · 09:31 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -75,7 +75,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G80 · empty-answers | `team/astra-empty-answers` | claimed | — | None, starting at `31e8c85eb` | A list with file, line and when it can happen; each real one repaired by waiting or leaving, one test each | None |
 | G81 · nothing-as-bool | `team/astra-nothing-as-bool` | claimed | — | None, starting at `31e8c85eb` | Use `== true` or a default. A list in the PR, no change of meaning | None |
 | G82 · after-await | `team/astra-after-await` | claimed | — | None, starting at `31e8c85eb` | A list; the real ones repaired with the check that the neighbours use | None |
-| G78 · quiet-anvil | `team/astra-quiet-anvil` | claimed | — | None, starting at `31e8c85eb` | A table in the PR: step, WREN, Juno, moved or kept and why. tests/test_anvil_tale.gd and test_planet_guidance.gd read first | None |
+| G78 · quiet-anvil | `team/astra-quiet-anvil` · [5a793587b](https://github.com/LukeBesel/Greenfall/commit/5a793587b34c1720576e8be52c3ccdafa833c838) | CODE READY | [#523](https://github.com/LukeBesel/Greenfall/pull/523) | Two readers, 21 WREN pairs, 84-step route, 65 unique lines, 96 translations. 16 moves and 5 retained lines. Model only. | No runner. Import, Anvil story, guide and route GUT, listen to High/Low and help, quit/load and travel pending. | Take #522 first so the test covers directions too. |
 | G78T · anvil-guide-test | `team/astra-anvil-guide-test` · [d687b9a74](https://github.com/LukeBesel/Greenfall/commit/d687b9a744440516113e8a630ef7efaac49e4da7) | CODE READY | [#522](https://github.com/LukeBesel/Greenfall/pull/522) | Two readers. 84 live route IDs modeled, 65 lines resolved. Rejected 5 bad data cases. Reviewed guide, glyphs and PlanetSteps. | Godot unavailable. Please run GUT before and after G78, including actual help priority. No visual or save changes. | Please integrate before G78 to test both automatic and requested directions. |
 | G83 · parts-log | `team/astra-parts-log` | claimed | — | None, starting at `31e8c85eb` | No cost when the switch is off. docs/TOOLS.md has a line. A test that adds up: in minus out is the change of the wallet | None |
 | G84 · money-lumps | `team/astra-money-lumps` | claimed | — | None, starting at `31e8c85eb` | A report like parts_flow.md: sources, rates, three small changes to try | None |
