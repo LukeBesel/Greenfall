@@ -180,7 +180,7 @@ static func listed(world: Node, id: String) -> bool:
 	match id:
 		"trash_bin":  # its first level is built on the marked spot in the yard
 			return Camp.bin_ok()
-		"composter":  # [v13goals] no seeds to press: the compost press is only for the planting game
+		"composter", "nursery":  # [v13goals] no seeds to press, and no robot of the round world can retire: both belong to the planting game
 			if AutoGrow.on():
 				return false
 		"signal_tower":
