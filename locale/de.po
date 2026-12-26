@@ -3848,15 +3848,15 @@ msgstr "FLASCHE %d VON %d"
 msgid "%s   plant the mangrove"
 msgstr "%s   die Mangrove pflanzen"
 
-#: planet/planets/tidewell/grove_run.gd:521
+#: planet/planets/tidewell/grove_run.gd:524
 msgid "%s   load the young mangroves"
 msgstr "%s   die jungen Mangroven aufladen"
 
-#: planet/planets/tidewell/grove_run.gd:522
+#: planet/planets/tidewell/grove_run.gd:525
 msgid "%s   hang up Mr. Haddow's hat"
 msgstr "%s   Herrn Haddows Hut aufhängen"
 
-#: planet/planets/tidewell/grove_run.gd:533
+#: planet/planets/tidewell/grove_run.gd:536
 msgid "Mr. Haddow's hat hangs on the quay. A gull is already looking at it."
 msgstr "Herrn Haddows Hut hängt am Kai. Eine Möwe schaut ihn sich schon an."
 
@@ -7794,11 +7794,11 @@ msgstr " m/s"
 msgid "Bales carried"
 msgstr "Ballen pro Fahrt"
 
-#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1005 data/robots.json:types[scoopie].upgrades[1].name
+#: story/launch_jobs.gd:184 systems/glim/glim_guide.gd:1016 data/robots.json:types[scoopie].upgrades[1].name
 msgid "Pick-up speed"
 msgstr "Sammeltempo"
 
-#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1022
+#: story/launch_jobs.gd:185 systems/glim/glim_guide.gd:1033
 msgid "Try %s at the Bot Bay. It speeds up every Scoopie."
 msgstr "Probier „%s“ in der Bot-Bucht. Damit werden alle Scoopies schneller."
 
@@ -7897,8 +7897,8 @@ msgstr "Trag Ballen zur Waage neben der Tonne. Das bringt %s."
 msgid "Fly to %s. Open Upgrades at the workbench."
 msgstr "Flieg nach %s. Öffne „Upgrades“ an der Werkbank."
 
-#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:801
-#: systems/glim/glim_guide.gd:994
+#: story/objectives.gd:874 systems/glim/glim_guide.gd:484 systems/glim/glim_guide.gd:808
+#: systems/glim/glim_guide.gd:1005
 msgid "Add a Haul Bug here to carry the crew’s bales to the bin."
 msgstr "Bau hier einen Haul Bug. Er trägt die Ballen des Teams zur Tonne."
 
@@ -8030,7 +8030,7 @@ msgstr "Verbrenn volle Ballen, um den Orbitalantrieb zu bezahlen."
 msgid "Build the Request Board at the workbench to earn cubes."
 msgstr "Bau an der Werkbank das Auftragsbrett und verdiene Würfel."
 
-#: story/objectives.gd:1339 systems/glim/glim_guide.gd:833
+#: story/objectives.gd:1339 systems/glim/glim_guide.gd:839
 msgid "Upgrade %s at the workbench while your crew cleans."
 msgstr "Verbessere „%s“ an der Werkbank, während dein Team aufräumt."
 
@@ -10374,7 +10374,7 @@ msgstr "Bau unsere Rakete an der markierten Startrampe in der Gartenzeile."
 msgid "Press bales. What our Haul Bug burns will help fund %s."
 msgstr "Press Ballen. Unser Haul Bug verbrennt sie, und wir sparen für %s."
 
-#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:828
+#: systems/glim/glim_guide.gd:762 systems/glim/glim_guide.gd:834
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
 msgstr "Für %s bekommen wir hier eine Bot-Bucht und einen Haul Bug, der unsere Ballen verbrennt."
 
@@ -10394,67 +10394,67 @@ msgstr "Flieg nach %s. Im Riesenrad steckt eine Brennstoffzelle."
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
 msgstr "Hol die Triebwerke in %s. Besiegen wir die Schwerkraft!"
 
-#: systems/glim/glim_guide.gd:813
+#: systems/glim/glim_guide.gd:820
 msgid "Help the crew clear the yard for the crane."
 msgstr "Hilf dem Team, den Hof für den Kran zu räumen."
 
-#: systems/glim/glim_guide.gd:815
+#: systems/glim/glim_guide.gd:822
 msgid "Help the crew clear the streets below the mast."
 msgstr "Hilf dem Team, die Straßen unter dem Mast zu räumen."
 
-#: systems/glim/glim_guide.gd:817
+#: systems/glim/glim_guide.gd:824
 msgid "Let's help the crew. I want to see that wheel turn!"
 msgstr "Helfen wir dem Team. Ich will sehen, wie sich das Rad dreht!"
 
-#: systems/glim/glim_guide.gd:819
+#: systems/glim/glim_guide.gd:826
 msgid "Six crews! Let's clear the last hexes for the thrusters."
 msgstr "Sechs Teams! Räumen wir die letzten Hexfelder für die Triebwerke."
 
-#: systems/glim/glim_guide.gd:829
+#: systems/glim/glim_guide.gd:835
 msgid "Clear the hexes around the %s."
 msgstr "Räum die Hexfelder rund um „%s“."
 
-#: systems/glim/glim_guide.gd:831
+#: systems/glim/glim_guide.gd:837
 msgid "The crew can help us clear the rest of this patch."
 msgstr "Unser Team kann uns beim Rest dieser Fläche helfen."
 
-#: systems/glim/glim_guide.gd:835
+#: systems/glim/glim_guide.gd:841
 msgid "I see Garden Row's Windpump! Clear one hex for our crew."
 msgstr "Da ist die Windpumpe der Gartenzeile! Säubere ein Hexfeld für unser Team."
 
-#: systems/glim/glim_guide.gd:837
+#: systems/glim/glim_guide.gd:843
 msgid "I'm still with you, Lumi. Clear one hex for our repair crew."
 msgstr "Ich bin noch bei dir, Lumi. Säubere ein Hexfeld fürs Reparaturteam."
 
-#: systems/glim/glim_guide.gd:839
+#: systems/glim/glim_guide.gd:845
 msgid "Let's clear a spot for our crew at %s."
 msgstr "Schaffen wir in %s Platz für unser Team."
 
-#: systems/glim/glim_guide.gd:845
+#: systems/glim/glim_guide.gd:851
 msgid "Let's clear the marked hex so we can repair the outpost."
 msgstr "Säubern wir das markierte Hexfeld, dann können wir den Außenposten reparieren."
 
-#: systems/glim/glim_guide.gd:847
+#: systems/glim/glim_guide.gd:853
 msgid "This outpost needs repairs. Follow me!"
 msgstr "Dieser Außenposten braucht eine Reparatur. Folge mir!"
 
-#: systems/glim/glim_guide.gd:849
+#: systems/glim/glim_guide.gd:855
 msgid "Nothing is set up here. Let's build the trash bin first."
 msgstr "Hier steht noch nichts. Lass uns zuerst die Mülltonne bauen."
 
-#: systems/glim/glim_guide.gd:850
+#: systems/glim/glim_guide.gd:856
 msgid "I've marked a spot for the %s."
 msgstr "%s passt genau hierhin. Ich hab die Stelle markiert."
 
-#: systems/glim/glim_guide.gd:854
+#: systems/glim/glim_guide.gd:860
 msgid "Wake the crane. Let's get those plates on our rocket."
 msgstr "Weck den Kran. Bringen wir die Platten an unserer Rakete an."
 
-#: systems/glim/glim_guide.gd:859
+#: systems/glim/glim_guide.gd:865
 msgid "Wake the Windpump and every bale makes %s× as much!"
 msgstr "Weck die Windpumpe! Dann bringt jeder Ballen das %s-Fache."
 
-#: systems/glim/glim_guide.gd:861
+#: systems/glim/glim_guide.gd:867
 msgid "Time to wake the %s. Right this way!"
 msgstr "Zeit zum Aufwecken! Hier entlang zu „%s“."
 
@@ -33022,6 +33022,234 @@ msgstr "Dieser Portalkran verschrottete die Bergbauflotte, als das Geld ausging.
 msgid "A rust world, green. The old cranes have flowers at their feet. The books are closed, {name}. We balanced them."
 msgstr "Eine Rostwelt, grün. Die alten Kräne haben Blumen zu ihren Füßen. Die Bücher sind geschlossen, {name}. Dank uns geht die Rechnung auf."
 
+#: data/planets/anvil/base_lines.json:1.bin
+msgid "They rolled their steel up like cinnamon buns. Trash bin first."
+msgstr "Sie haben ihren Stahl aufgerollt wie Zimtschnecken. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:1.clear
+msgid "Clear the hexes round the Gantry Crane. It runs on rails, and they're full of trash."
+msgstr "Räum die Hexfelder um den Portalkran. Er fährt auf Schienen, und die sind voller Müll."
+
+#: data/planets/anvil/base_lines.json:1.wake
+msgid "The Gantry Crane is ready. Let it do the heavy lifting for once."
+msgstr "Der Portalkran ist bereit. Jetzt darf mal er die schweren Sachen heben."
+
+#: data/planets/anvil/base_lines.json:2.bin
+msgid "Somebody swept the steps and left no bin. Let's build one."
+msgstr "Jemand hat die Stufen gefegt, aber es gibt keine Mülltonne. Bauen wir eine."
+
+#: data/planets/anvil/base_lines.json:2.clear
+msgid "Clear the hexes round the Canteen Sign. Nobody should have to climb to lunch."
+msgstr "Räum die Hexfelder um das Kantinenschild. Zum Mittagessen soll keiner klettern müssen."
+
+#: data/planets/anvil/base_lines.json:2.wake
+msgid "The chairs are back, so let's light the Canteen Sign. I'll pretend I smell soup."
+msgstr "Die Stühle sind wieder da, also zünden wir das Kantinenschild an. Ich tu so, als röche ich Suppe."
+
+#: data/planets/anvil/base_lines.json:3.bin
+msgid "Look left, look right, no train. Good, then we can build the trash bin."
+msgstr "Links schauen, rechts schauen, kein Zug. Gut, dann können wir die Mülltonne bauen."
+
+#: data/planets/anvil/base_lines.json:3.clear
+msgid "Clear the hexes round the Signal Gantry. Look how its arms droop, poor thing."
+msgstr "Räum die Hexfelder um die Signalbrücke. Schau, wie sie die Arme hängen lässt, die Arme."
+
+#: data/planets/anvil/base_lines.json:3.wake
+msgid "Every clock says the same: it's time to wake the Signal Gantry."
+msgstr "Alle Uhren sagen dasselbe: Es ist Zeit, die Signalbrücke zu wecken."
+
+#: data/planets/anvil/base_lines.json:4.bin
+msgid "Somebody put flower pots up there. Let's put a trash bin down here."
+msgstr "Da oben hat jemand Blumentöpfe hingestellt. Stellen wir hier unten eine Mülltonne hin."
+
+#: data/planets/anvil/base_lines.json:4.clear
+msgid "Clear the hexes round the Winch House. Not the flower pots, they're doing so well."
+msgstr "Räum die Hexfelder um das Windenhaus. Nur die Blumentöpfe nicht, die machen sich so gut."
+
+#: data/planets/anvil/base_lines.json:4.wake
+msgid "There's grass on the slag now! Let's wake the Winch House and show it."
+msgstr "Auf der Schlacke wächst jetzt Gras! Wecken wir das Windenhaus und zeigen es ihm."
+
+#: data/planets/anvil/base_lines.json:5.bin
+msgid "These towers look like teacups for giants. Trash bin first."
+msgstr "Diese Türme sehen aus wie Teetassen für Riesen. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:5.clear
+msgid "Clear the hexes round the Pump House. If you lose me, follow a pipe."
+msgstr "Räum die Hexfelder um das Pumpenhaus. Wenn du mich verlierst, geh einem Rohr nach."
+
+#: data/planets/anvil/base_lines.json:5.wake
+msgid "The valves are open, so let's wake the Pump House. Mind your feet, it may splash."
+msgstr "Die Ventile sind offen, also wecken wir das Pumpenhaus. Pass auf deine Füße auf, es kann spritzen."
+
+#: data/planets/anvil/base_lines.json:6.bin
+msgid "A canal with no water in it. At least the trash bin won't float away."
+msgstr "Ein Kanal ohne Wasser. Wenigstens schwimmt uns die Mülltonne nicht weg."
+
+#: data/planets/anvil/base_lines.json:6.clear
+msgid "Clear the hexes round the Ship Loader. The barges will wait, they have no choice."
+msgstr "Räum die Hexfelder um den Schiffsbelader. Die Kähne warten, sie haben keine Wahl."
+
+#: data/planets/anvil/base_lines.json:6.wake
+msgid "The barges are tied up with new rope. Let's wake the Ship Loader!"
+msgstr "Die Kähne hängen an neuen Seilen. Wecken wir den Schiffsbelader!"
+
+#: data/planets/anvil/base_lines.json:7.bin
+msgid "This furnace never had a day off. We start with the trash bin."
+msgstr "Dieser Ofen hatte nie einen Tag frei. Wir fangen mit der Mülltonne an."
+
+#: data/planets/anvil/base_lines.json:7.clear
+msgid "Clear the hexes round the Lava Forge. If your feet get warm, keep moving."
+msgstr "Räum die Hexfelder um die Lavaschmiede. Wenn deine Füße warm werden, bleib nicht stehen."
+
+#: data/planets/anvil/base_lines.json:7.wake
+msgid "The gates are shut, so let's wake the Lava Forge. Then it can slow down at last."
+msgstr "Die Schieber sind zu, also wecken wir die Lavaschmiede. Dann kann sie es endlich langsamer angehen."
+
+#: data/planets/anvil/base_lines.json:8.bin
+msgid "The roof is gone, but the vines like it better this way. Trash bin first."
+msgstr "Das Dach ist weg, aber den Ranken gefällt es so besser. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:8.clear
+msgid "Clear the hexes round the Smelter Frame. The roof came down by itself, so that's done."
+msgstr "Räum die Hexfelder um das Hüttengerüst. Das Dach kam von allein herunter, das ist also erledigt."
+
+#: data/planets/anvil/base_lines.json:8.wake
+msgid "The Smelter Frame is ready. A hall with no roof gets all the sun."
+msgstr "Das Hüttengerüst ist bereit. Eine Halle ohne Dach bekommt die ganze Sonne."
+
+#: data/planets/anvil/base_lines.json:9.bin
+msgid "I think this chimney holds up the sky. Trash bin first, just in case."
+msgstr "Ich glaube, dieser Schornstein hält den Himmel hoch. Erst die Mülltonne, sicher ist sicher."
+
+#: data/planets/anvil/base_lines.json:9.clear
+msgid "Clear the hexes round the Foundry Tower. We only do the bottom, it's very tall."
+msgstr "Räum die Hexfelder um den Gießereiturm. Nur unten, er ist sehr hoch."
+
+#: data/planets/anvil/base_lines.json:9.wake
+msgid "The Foundry Tower is ready. After you, Lumi, I'm still looking up."
+msgstr "Der Gießereiturm ist bereit. Nach dir, Lumi, ich schaue noch nach oben."
+
+#: data/planets/anvil/base_lines.json:10.bin
+msgid "There are wagons parked on that hill. Let's build the trash bin to one side."
+msgstr "Auf dem Hügel da stehen Wagen. Bauen wir die Mülltonne lieber etwas daneben."
+
+#: data/planets/anvil/base_lines.json:10.clear
+msgid "Clear the hexes round the Signal Box. It needs a good view of that hill."
+msgstr "Räum die Hexfelder um das Stellwerk. Es braucht einen guten Blick auf den Hügel."
+
+#: data/planets/anvil/base_lines.json:10.wake
+msgid "That was the last lever, so let's wake the Signal Box. Then we get off the track."
+msgstr "Das war der letzte Hebel, also wecken wir das Stellwerk. Und dann runter vom Gleis."
+
+#: data/planets/anvil/base_lines.json:11.bin
+msgid "The funnels look up, and we look down. Trash bin first."
+msgstr "Die Trichter schauen nach oben, und wir schauen nach unten. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:11.clear
+msgid "Clear the hexes round the Great Funnel. It should catch rain, not old cans."
+msgstr "Räum die Hexfelder um den Großen Trichter. Er soll Regen fangen, keine alten Dosen."
+
+#: data/planets/anvil/base_lines.json:11.wake
+msgid "The Great Funnel is ready. Did you bring an umbrella? Me neither."
+msgstr "Der Große Trichter ist bereit. Hast du einen Regenschirm dabei? Ich auch nicht."
+
+#: data/planets/anvil/base_lines.json:12.bin
+msgid "Ovens shaped like bottles! I like this street. Trash bin first."
+msgstr "Öfen, die wie Flaschen aussehen! Diese Straße gefällt mir. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:12.clear
+msgid "Clear the hexes round the Bottle Kilns. Watch out for cups without handles."
+msgstr "Räum die Hexfelder um die Flaschenöfen. Pass auf Tassen ohne Henkel auf."
+
+#: data/planets/anvil/base_lines.json:12.wake
+msgid "The Bottle Kilns are ready, and the bricks are stacked. Let's warm them up."
+msgstr "Die Flaschenöfen sind bereit, und die Ziegel sind gestapelt. Heizen wir ein."
+
+#: data/planets/anvil/base_lines.json:13.bin
+msgid "The barges are queueing, and nobody is at the front. Trash bin first."
+msgstr "Die Kähne stehen Schlange, und ganz vorn ist niemand. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:13.clear
+msgid "Clear the hexes round the Bucket Wheel. That's a very long arm for one wheel."
+msgstr "Räum die Hexfelder um das Schaufelrad. Das ist ein sehr langer Arm für ein einziges Rad."
+
+#: data/planets/anvil/base_lines.json:13.wake
+msgid "All its buckets are back, so let's wake the Bucket Wheel. It looks hungry."
+msgstr "Alle Schaufeln sind wieder dran, also wecken wir das Schaufelrad. Es sieht hungrig aus."
+
+#: data/planets/anvil/base_lines.json:14.bin
+msgid "Two chimneys, and a gap where they held hands. Trash bin first."
+msgstr "Zwei Schornsteine, und eine Lücke, wo sie sich an den Händen hielten. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:14.clear
+msgid "Clear the hexes round the Flue Bridge. One chimney can't reach the other on its own."
+msgstr "Räum die Hexfelder um die Schornsteinbrücke. Allein kommt der eine nicht zum anderen."
+
+#: data/planets/anvil/base_lines.json:14.wake
+msgid "Let's wake the Flue Bridge. Those two chimneys have missed each other."
+msgstr "Wecken wir die Schornsteinbrücke. Die zwei Schornsteine haben sich vermisst."
+
+#: data/planets/anvil/base_lines.json:15.bin
+msgid "Steel ribbon everywhere, like after a birthday. Trash bin first."
+msgstr "Überall Stahlband, wie nach einem Geburtstag. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:15.clear
+msgid "Clear the hexes round the Looping Tower. Don't pull the ribbon, please."
+msgstr "Räum die Hexfelder um den Schlingenturm. Zieh bitte nicht an dem Band."
+
+#: data/planets/anvil/base_lines.json:15.wake
+msgid "The Looping Tower is ready. One last ribbon, and then it can rest."
+msgstr "Der Schlingenturm ist bereit. Ein letztes Band, und dann darf er sich ausruhen."
+
+#: data/planets/anvil/base_lines.json:16.bin
+msgid "Look, there's a Lumi in the black glass. Now there are two of you! Trash bin first."
+msgstr "Schau, im schwarzen Glas ist ein Lumi. Jetzt gibt es dich zweimal! Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:16.clear
+msgid "Clear the hexes round the Glass Face. It's sharp, so let the scoop do the work."
+msgstr "Räum die Hexfelder um die Glaswand. Sie ist scharf, also lass die Schaufel arbeiten."
+
+#: data/planets/anvil/base_lines.json:16.wake
+msgid "The pots have their water, so let's wake the Glass Face. Smile, it'll smile back."
+msgstr "Die Töpfe haben ihr Wasser, also wecken wir die Glaswand. Lächle, dann lächelt sie zurück."
+
+#: data/planets/anvil/base_lines.json:17.bin
+msgid "Eight beds for eight engines, and nobody tidied up. Trash bin first."
+msgstr "Acht Betten für acht Loks, und keiner hat aufgeräumt. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:17.clear
+msgid "Clear the hexes round the Roundhouse. An engine needs plenty of room to turn."
+msgstr "Räum die Hexfelder um den Ringlokschuppen. Eine Lok braucht viel Platz zum Drehen."
+
+#: data/planets/anvil/base_lines.json:17.wake
+msgid "The wheels are oiled. Let's wake the Roundhouse and give everyone a turn."
+msgstr "Die Räder sind geölt. Wecken wir den Ringlokschuppen, dann darf sich jede mal drehen."
+
+#: data/planets/anvil/base_lines.json:18.bin
+msgid "An orchard made of pipes. I don't think that fruit is ripe. Trash bin first."
+msgstr "Ein Obstgarten aus Rohren. Reif ist das Obst wohl noch nicht. Erst die Mülltonne."
+
+#: data/planets/anvil/base_lines.json:18.clear
+msgid "Clear the hexes round the Manifold Tree. It's the biggest tree here, and it's iron."
+msgstr "Räum die Hexfelder um den Verteilerbaum. Er ist der größte Baum hier, und er ist aus Eisen."
+
+#: data/planets/anvil/base_lines.json:18.wake
+msgid "The young trees are in. Let's wake the Manifold Tree, so somebody waters them."
+msgstr "Die jungen Bäume stehen. Wecken wir den Verteilerbaum, damit sie jemand gießt."
+
+#: data/planets/anvil/base_lines.json:19.bin
+msgid "Good place for a party. First the trash bin, then the lanterns."
+msgstr "Ein guter Platz für ein Fest. Erst die Mülltonne, dann die Laternen."
+
+#: data/planets/anvil/base_lines.json:19.clear
+msgid "Clear the hexes round the Great Lantern. My own lamp feels very small here."
+msgstr "Räum die Hexfelder um die Große Laterne. Meine eigene Lampe kommt mir hier sehr klein vor."
+
+#: data/planets/anvil/base_lines.json:19.wake
+msgid "Let's light the Great Lantern. The small ones are looking up at it already."
+msgstr "Zünden wir die Große Laterne an. Die kleinen schauen schon zu ihr hoch."
+
 #: data/planets/anvil/chapters.json:chapters[cinder_gate].line
 msgid "Start at the gate, Lumi. One load at a time."
 msgstr "Fang am Tor an, Lumi. Eine Ladung nach der anderen."
@@ -34525,6 +34753,90 @@ msgstr "Im Büro ging ein Fenster nach dem anderen aus. Jemand vergaß, der Nach
 #: data/planets/anvil/visions.json:visions[anvil_office].wren
 msgid "One light left on. He was still counting, all this time."
 msgstr "Ein Licht blieb an. Er hat die ganze Zeit weitergezählt."
+
+#: data/planets/ochre/base_lines.json:1.bin
+msgid "The digger lay down for a rest and stayed. We start with the trash bin."
+msgstr "Der Bagger hat sich kurz hingelegt und ist liegen geblieben. Erst die Mülltonne."
+
+#: data/planets/ochre/base_lines.json:1.clear
+msgid "Clear the hexes round the Bucket Wheel. It hasn't turned since the last shift."
+msgstr "Räum die Hexfelder um das Schaufelrad. Seit der letzten Schicht steht es still."
+
+#: data/planets/ochre/base_lines.json:1.wake
+msgid "The Bucket Wheel is ready. Wake it, and then we both take a step back."
+msgstr "Das Schaufelrad ist bereit. Weck es, und dann gehen wir beide einen Schritt zurück."
+
+#: data/planets/ochre/base_lines.json:2.bin
+msgid "Somebody built a glass house for a spring. Let's build it a trash bin."
+msgstr "Jemand hat einer Quelle ein Glashaus gebaut. Bauen wir ihr eine Mülltonne."
+
+#: data/planets/ochre/base_lines.json:2.clear
+msgid "Clear the hexes round the Spring Dome. Water doesn't like climbing over trash."
+msgstr "Räum die Hexfelder um die Quellkuppel. Wasser klettert nicht gern über Müll."
+
+#: data/planets/ochre/base_lines.json:2.wake
+msgid "The Spring Dome is ready. Ochre has been thirsty for a long time."
+msgstr "Die Quellkuppel ist bereit. Ochre hat schon sehr lange Durst."
+
+#: data/planets/ochre/base_lines.json:3.bin
+msgid "These steps were cut for diggers, not for us. Trash bin first, down here."
+msgstr "Diese Stufen sind für Bagger, nicht für uns. Erst die Mülltonne, hier unten."
+
+#: data/planets/ochre/base_lines.json:3.clear
+msgid "Clear the hexes round the Wind Pump. Hold on to the light pieces."
+msgstr "Räum die Hexfelder um die Windpumpe. Halt die leichten Stücke gut fest."
+
+#: data/planets/ochre/base_lines.json:3.wake
+msgid "The Wind Pump is ready, and the wind never left. Let's introduce them."
+msgstr "Die Windpumpe ist bereit, und der Wind war nie weg. Stellen wir sie einander vor."
+
+#: data/planets/ochre/base_lines.json:4.bin
+msgid "So many mirrors, and I can't see myself in one. Trash bin first!"
+msgstr "So viele Spiegel, und in keinem kann ich mich sehen. Erst die Mülltonne!"
+
+#: data/planets/ochre/base_lines.json:4.clear
+msgid "Clear the hexes round the Sun Mirrors. They can't shine through all this."
+msgstr "Räum die Hexfelder um die Sonnenspiegel. Durch das alles können sie nicht scheinen."
+
+#: data/planets/ochre/base_lines.json:4.wake
+msgid "The Sun Mirrors are ready. Two suns at once, so don't look straight in."
+msgstr "Die Sonnenspiegel sind bereit. Zwei Sonnen auf einmal, also schau nicht direkt hinein."
+
+#: data/planets/ochre/base_lines.json:5.bin
+msgid "A truck, a diner and no customers. We'll open with a trash bin."
+msgstr "Ein Laster, ein Diner und keine Gäste. Wir eröffnen mit einer Mülltonne."
+
+#: data/planets/ochre/base_lines.json:5.clear
+msgid "Clear the hexes round Haul Truck OH-7. There are very small tracks by his bumper."
+msgstr "Räum die Hexfelder um Muldenkipper OH-7. An seiner Stoßstange sind winzige Spuren."
+
+#: data/planets/ochre/base_lines.json:5.wake
+msgid "Let's wake Haul Truck OH-7. That was a very long lunch break."
+msgstr "Wecken wir Muldenkipper OH-7. Das war eine sehr lange Mittagspause."
+
+#: data/planets/ochre/base_lines.json:6.bin
+msgid "Even the sand is black here, and soon I will be too. Trash bin first."
+msgstr "Hier ist sogar der Sand schwarz, und ich bin es auch bald. Erst die Mülltonne."
+
+#: data/planets/ochre/base_lines.json:6.clear
+msgid "Clear the hexes round the Smelter Stack. Its top is lying down here with us."
+msgstr "Räum die Hexfelder um den Hüttenschlot. Seine Spitze liegt hier unten bei uns."
+
+#: data/planets/ochre/base_lines.json:6.wake
+msgid "The Smelter Stack is ready. It only ever wanted to make glass."
+msgstr "Der Hüttenschlot ist bereit. Er wollte immer nur Glas machen."
+
+#: data/planets/ochre/base_lines.json:7.bin
+msgid "The ground is glass here, so put things down gently. Trash bin first."
+msgstr "Hier ist der Boden aus Glas, also stell alles sanft ab. Erst die Mülltonne."
+
+#: data/planets/ochre/base_lines.json:7.clear
+msgid "Clear the hexes round the Survey Mast. It has bent down to look at something."
+msgstr "Räum die Hexfelder um den Vermessungsmast. Er hat sich gebückt, um etwas anzusehen."
+
+#: data/planets/ochre/base_lines.json:7.wake
+msgid "The Survey Mast is ready. Time to stand up straight again."
+msgstr "Der Vermessungsmast ist bereit. Zeit, sich wieder gerade hinzustellen."
 
 #: data/planets/ochre/chapters.json:chapters[two_suns].title
 msgid "Two suns"
@@ -38409,6 +38721,138 @@ msgstr "Eines Abends schneite es auf die heißen Quellen, zum ersten Mal seit Me
 #: data/planets/rime/visions.json:visions[rime_snow].wren
 msgid "They thought it was a gift. It was the heat, leaving."
 msgstr "Sie hielten es für ein Geschenk. Es war die Wärme, die ging."
+
+#: data/planets/tidewell/base_lines.json:1.bin
+msgid "Little stakes in the mud, all in a row. Trash bin first, then we look closer."
+msgstr "Kleine Pflöcke im Schlamm, alle in einer Reihe. Erst die Mülltonne, dann schauen wir genauer hin."
+
+#: data/planets/tidewell/base_lines.json:1.clear
+msgid "Clear the hexes round the Quay Pump. The mangroves are waiting for their water."
+msgstr "Räum die Hexfelder um die Kaipumpe. Die Mangroven warten auf ihr Wasser."
+
+#: data/planets/tidewell/base_lines.json:1.wake
+msgid "The Quay Pump is ready. One good push, and the trees get a drink."
+msgstr "Die Kaipumpe ist bereit. Ein kräftiger Schub, und die Bäume haben etwas zu trinken."
+
+#: data/planets/tidewell/base_lines.json:2.bin
+msgid "Corran took everything but the rig. Let's add a trash bin."
+msgstr "Corran hat alles mitgenommen, nur die Plattform nicht. Stellen wir eine Mülltonne dazu."
+
+#: data/planets/tidewell/base_lines.json:2.clear
+msgid "Clear the hexes round the Bucket Crane. The gulls have been using it as a chair."
+msgstr "Räum die Hexfelder um den Greifkran. Die Möwen benutzen ihn als Stuhl."
+
+#: data/planets/tidewell/base_lines.json:2.wake
+msgid "Let's wake the Bucket Crane. It has a lot to make up for."
+msgstr "Wecken wir den Greifkran. Er hat einiges wiedergutzumachen."
+
+#: data/planets/tidewell/base_lines.json:3.bin
+msgid "It's only half sunk, and I like the other half. Trash bin first."
+msgstr "Er ist nur halb gesunken, und die andere Hälfte gefällt mir. Erst die Mülltonne."
+
+#: data/planets/tidewell/base_lines.json:3.clear
+msgid "Clear the hexes round the Barge Stack. This ship has carried enough."
+msgstr "Räum die Hexfelder um den Kahnschlot. Dieses Schiff hat genug getragen."
+
+#: data/planets/tidewell/base_lines.json:3.wake
+msgid "Let's wake the Barge Stack. And no more leaking after this, barge."
+msgstr "Wecken wir den Kahnschlot. Und danach wird nicht mehr geleckt, Kahn."
+
+#: data/planets/tidewell/base_lines.json:4.bin
+msgid "The coral is as white as snow, and it shouldn't be. Trash bin first."
+msgstr "Die Korallen sind weiß wie Schnee, und das sollten sie nicht sein. Erst die Mülltonne."
+
+#: data/planets/tidewell/base_lines.json:4.clear
+msgid "Clear the hexes round the Reef Beacon. What we pick up can't fall into the sea."
+msgstr "Räum die Hexfelder um die Riffbake. Was wir aufheben, fällt nicht mehr ins Meer."
+
+#: data/planets/tidewell/base_lines.json:4.wake
+msgid "Let's light the Reef Beacon. I hope the fish are still looking this way."
+msgstr "Zünden wir die Riffbake an. Hoffentlich schauen die Fische noch hierher."
+
+#: data/planets/tidewell/base_lines.json:5.bin
+msgid "Buoys in rows, and not one boat. Then we'll moor a trash bin here."
+msgstr "Lauter Bojen in Reihen und kein einziges Boot. Dann machen wir hier eine Mülltonne fest."
+
+#: data/planets/tidewell/base_lines.json:5.clear
+msgid "Clear the hexes round the Bell Buoy. Nobody can ring with their mouth full."
+msgstr "Räum die Hexfelder um die Glockentonne. Mit vollem Mund kann keiner läuten."
+
+#: data/planets/tidewell/base_lines.json:5.wake
+msgid "The Bell Buoy is ready. It's had three hundred years to think of a good note."
+msgstr "Die Glockentonne ist bereit. Sie hatte dreihundert Jahre, um sich einen guten Ton auszudenken."
+
+#: data/planets/tidewell/base_lines.json:6.bin
+msgid "There's a view up here, behind all that trash. Let's start with the bin."
+msgstr "Hier oben gibt es eine Aussicht, hinter dem ganzen Müll. Fangen wir mit der Tonne an."
+
+#: data/planets/tidewell/base_lines.json:6.clear
+msgid "Clear the hexes round the Hill Pump. Pim would want to see the water from here."
+msgstr "Räum die Hexfelder um die Hügelpumpe. Pim würde von hier das Wasser sehen wollen."
+
+#: data/planets/tidewell/base_lines.json:6.wake
+msgid "The Hill Pump is ready. After that, I'd like to just look at the sea for a bit."
+msgstr "Die Hügelpumpe ist bereit. Danach möchte ich einfach ein bisschen aufs Meer schauen."
+
+#: data/planets/tidewell/base_lines.json:7.bin
+msgid "Look, lines to queue in! We're first, so let's build the trash bin."
+msgstr "Schau, Linien zum Anstehen! Wir sind die Ersten, also bauen wir die Mülltonne."
+
+#: data/planets/tidewell/base_lines.json:7.clear
+msgid "Clear the hexes round the Ferry Crane. People stood here with all their bags."
+msgstr "Räum die Hexfelder um den Fährkran. Hier standen die Leute mit all ihren Taschen."
+
+#: data/planets/tidewell/base_lines.json:7.wake
+msgid "You carried the crates, I counted them. Now let's wake the Ferry Crane."
+msgstr "Du hast die Kisten getragen, ich habe sie gezählt. Jetzt wecken wir den Fährkran."
+
+#: data/planets/tidewell/base_lines.json:8.bin
+msgid "It's very bare down there. Trash bin first, and then we do some gardening."
+msgstr "Da unten ist es sehr kahl. Erst die Mülltonne, und dann gärtnern wir ein bisschen."
+
+#: data/planets/tidewell/base_lines.json:8.clear
+msgid "Clear the hexes round the Kelp Mast. Kelp likes light, and trash only makes shade."
+msgstr "Räum die Hexfelder um den Tangmast. Tang mag Licht, und Müll macht nur Schatten."
+
+#: data/planets/tidewell/base_lines.json:8.wake
+msgid "The Kelp Mast is ready. Soon the fish can play hide and seek again."
+msgstr "Der Tangmast ist bereit. Bald können die Fische wieder Verstecken spielen."
+
+#: data/planets/tidewell/base_lines.json:9.bin
+msgid "The terns are watching us. Let's show them how a trash bin works."
+msgstr "Die Seeschwalben beobachten uns. Zeigen wir ihnen, wie eine Mülltonne geht."
+
+#: data/planets/tidewell/base_lines.json:9.clear
+msgid "Clear the hexes round the Tern Light. Terns peck whoever is tallest. That's me."
+msgstr "Räum die Hexfelder um das Seeschwalbenlicht. Seeschwalben picken den Größten. Das bin ich."
+
+#: data/planets/tidewell/base_lines.json:9.wake
+msgid "Let's light the Tern Light. Quietly, the chicks have walked a long way."
+msgstr "Zünden wir das Seeschwalbenlicht an. Aber leise, die Küken sind weit gelaufen."
+
+#: data/planets/tidewell/base_lines.json:10.bin
+msgid "This pier ends under water. We'll build the trash bin at the dry end."
+msgstr "Dieser Steg endet unter Wasser. Wir bauen die Mülltonne am trockenen Ende."
+
+#: data/planets/tidewell/base_lines.json:10.clear
+msgid "Clear the hexes round the Pier Stack. So many cans, and we forgot the opener."
+msgstr "Räum die Hexfelder um den Stegschlot. So viele Dosen, und wir haben den Öffner vergessen."
+
+#: data/planets/tidewell/base_lines.json:10.wake
+msgid "Let's wake the Pier Stack. I still can't get that rhyme out of my head."
+msgstr "Wecken wir den Stegschlot. Der Reim geht mir immer noch nicht aus dem Kopf."
+
+#: data/planets/tidewell/base_lines.json:11.bin
+msgid "My map stops here, so I drew us on it. Trash bin first."
+msgstr "Meine Karte hört hier auf, also habe ich uns dazugemalt. Erst die Mülltonne."
+
+#: data/planets/tidewell/base_lines.json:11.clear
+msgid "Clear the hexes round the Far Crane. It hasn't had visitors in a very long time."
+msgstr "Räum die Hexfelder um den Fernen Kran. Er hatte schon sehr lange keinen Besuch."
+
+#: data/planets/tidewell/base_lines.json:11.wake
+msgid "The Far Crane is ready. Past here it's only sea, and now the sea has a light."
+msgstr "Der Ferne Kran ist bereit. Hinter ihm kommt nur noch Meer, und das Meer hat jetzt ein Licht."
 
 #: data/planets/tidewell/chapters.json:chapters[tw_radio].line
 msgid "The call came from this harbour. Start by the pad."
