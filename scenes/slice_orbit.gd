@@ -1713,7 +1713,7 @@ func restore_world() -> void:
 		# [O233] Word the line now, for the planet that was paid: during a world switch this scene is
 		# only disabled under the loader and a later wording would name the next planet and money.
 		var arrival_line := RemoteProgress.arrival_text(remote)
-		get_tree().create_timer(2.5).timeout.connect(func() -> void: EventBus.toast.emit(arrival_line, "story"))
+		SceneCue.after(self, 2.5, func() -> void: EventBus.toast.emit(arrival_line, "story"), w)
 	if not remote.is_empty() and HomewardDirector.of(w) != null:  # [away] the cleaned cells go into the stored planet % now
 		HomewardDirector.of(w).check_soon()
 	if DevHooks.has("clock-check") or DevHooks.has("work-watch"):

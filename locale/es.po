@@ -8820,7 +8820,7 @@ msgstr "Ya vas por la mitad, Lumi. Todavía te oigo."
 msgid "%.1f km"
 msgstr "%.1f km"
 
-#: story/planet_steps.gd:147
+#: story/planet_steps.gd:148
 msgid "Wake base %d of %d"
 msgstr "Despierta la base %d de %d"
 
@@ -9202,20 +9202,20 @@ msgstr "Oleada del Arca %d  ·  %d / %d flores en el planeta"
 msgid "Wilderness: %s."
 msgstr "Tierras salvajes: %s."
 
-#: systems/bloom.gd:325
+#: systems/bloom.gd:326
 msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
 msgstr "Oleada %d del Arca de Semillas plantada. Cuando haya suficientes flores abiertas, el Cradle enviará más semillas y un regalo. El mapa ({open_globe}) cuenta la próxima oleada."
 
-#: systems/bloom.gd:328
+#: systems/bloom.gd:329
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "Oleada %d del Arca de Semillas plantada por todo Verdance. El Cradle suelta un regalo. Próxima oleada: %d flores."
 
-#: systems/bloom.gd:337 ui/bench_bots.gd:538 ui/globe_view.gd:239
+#: systems/bloom.gd:338 ui/bench_bots.gd:538 ui/globe_view.gd:239
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
 
-#: systems/bloom.gd:355
+#: systems/bloom.gd:356
 msgid "Verdance Bloom: %s. %s"
 msgstr "Floración de Verdance: %s. %s"
 

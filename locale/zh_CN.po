@@ -8811,7 +8811,7 @@ msgstr "走到一半了，Lumi。我还能听见你。"
 msgid "%.1f km"
 msgstr "%.1f 公里"
 
-#: story/planet_steps.gd:147
+#: story/planet_steps.gd:148
 msgid "Wake base %d of %d"
 msgstr "唤醒第 %d 座基地（共 %d 座）"
 
@@ -9193,20 +9193,20 @@ msgstr "种子方舟第 %d 波  ·  全星球 %d / %d 朵花"
 msgid "Wilderness: %s."
 msgstr "荒野：%s。"
 
-#: systems/bloom.gd:325
+#: systems/bloom.gd:326
 msgid "Seed Ark wave %d planted. When enough flowers bloom, the Cradle sends down more seeds and a gift. The map ({open_globe}) counts the next wave."
 msgstr "种子方舟第 %d 波已种下。开的花够多时，Cradle号会送来更多种子和一份礼物。地图（{open_globe}）会记录下一波的进度。"
 
-#: systems/bloom.gd:328
+#: systems/bloom.gd:329
 msgid "Seed Ark wave %d planted across Verdance. The Cradle drops a gift. Next wave: %d blooms."
 msgstr "种子方舟第 %d 波已在 Verdance 各地种下。Cradle号投下了一份礼物。下一波：%d 朵花。"
 
-#: systems/bloom.gd:337 ui/bench_bots.gd:538 ui/globe_view.gd:239
+#: systems/bloom.gd:338 ui/bench_bots.gd:538 ui/globe_view.gd:239
 #: data/homeward.json:planets[verdance].name data/planets.json:verdance.name data/telescope.json:planets_default[verdance].name
 msgid "Verdance"
 msgstr "Verdance"
 
-#: systems/bloom.gd:355
+#: systems/bloom.gd:356
 msgid "Verdance Bloom: %s. %s"
 msgstr "Verdance 绽放：%s。%s"
 

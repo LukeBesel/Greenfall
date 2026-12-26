@@ -986,7 +986,7 @@ func _effect(e: Dictionary) -> void:
 			Audio.play("arcade", 1.0, -4.0)
 			_flash(n.get_node_or_null("Screen"), Color(0.4, 1.0, 0.7), 3.0)
 			Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("NEW CHALLENGER!"), Color(0.5, 1.0, 0.7), 1.2, 1.0)
-			get_tree().create_timer(2.2, false).timeout.connect(func() -> void:
+			SceneCue.after(n, 2.2, func() -> void:
 				Audio.play("arcade", 0.6, -6.0)
 				Vfx.float_text(top + OrbitUp.up(top) * 0.6, tr("GAME OVER  ·  SCORE 12"), Color(1.0, 0.6, 0.4), 1.1, 1.0))
 		"cat_shell":
@@ -1028,7 +1028,7 @@ func _effect(e: Dictionary) -> void:
 			Audio.play("chime", 1.3, -10.0)
 		"microwave":
 			for k: int in 3:
-				get_tree().create_timer(0.35 * k, false).timeout.connect(func() -> void: Audio.play("ding", 1.6, -6.0, 0.0))
+				SceneCue.after(n, 0.35 * k, func() -> void: Audio.play("ding", 1.6, -6.0, 0.0))
 			_flash(n.get_node_or_null("Screen"), Color(0.3, 1.0, 0.4), 4.0)
 		"wet_floor":
 			_wobble(anim, 0.1)
@@ -1394,11 +1394,11 @@ func found(id: String) -> void:
 	EventBus.easter_egg_found.emit(id)
 	if not nearby and world and world.get("wren") != null:
 		var w: Wren = world.wren
-		get_tree().create_timer(2.5, false).timeout.connect(func() -> void:
+		SceneCue.after(w, 2.5, func() -> void:
 			if w.lines.has("egg_" + id):
 				w.say("egg_" + id, 1.0, true)
 			else:
 				w.say("egg_found", 1.0, true))
 	if first and Codex.curiosities_found() == Codex.curiosities_total():
-		get_tree().create_timer(6.0, false).timeout.connect(func() -> void:
+		SceneCue.after(self, 6.0, func() -> void:
 			EventBus.toast.emit(tr("Every curiosity on the list is found."), "story"))
