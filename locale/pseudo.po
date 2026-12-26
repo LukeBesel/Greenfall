@@ -3848,35 +3848,35 @@ msgstr "[ŕéàð ţĥé ñôţé ~~]"
 msgid "push the block"
 msgstr "[þûšĥ ţĥé bļôçķ ~~]"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "ring the camp bell"
 msgstr "[ŕîñĝ ţĥé çàmþ béļļ ~~~]"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "take back the last push"
 msgstr "[ţàķé bàçķ ţĥé ļàšţ þûšĥ ~~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:718
+#: planet/planets/rime/tales/hall.gd:734
 msgid "light the lamp"
 msgstr "[ļîĝĥţ ţĥé ļàmþ ~~]"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "read the guest book"
 msgstr "[ŕéàð ţĥé ĝûéšţ bôôķ ~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "sit down at the table"
 msgstr "[šîţ ðôŵñ àţ ţĥé ţàbļé ~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "THE GUEST BOOK"
 msgstr "[ŢĤÉ ĜÛÉŠŢ BÔÔĶ ~~]"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "Midwinter at Lantern Lake"
 msgstr "[Mîðŵîñţéŕ àţ Ļàñţéŕñ Ļàķé ~~~~~~]"
 
-#: planet/planets/rime/tales/hall.gd:860
+#: planet/planets/rime/tales/hall.gd:876
 msgid "A NOTE ON THE CRATE"
 msgstr "[À ÑÔŢÉ ÔÑ ŢĤÉ ÇŔÀŢÉ ~~~~]"
 

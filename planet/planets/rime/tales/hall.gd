@@ -128,8 +128,8 @@ func _dress(ice_: Ice, _name: String) -> void:
 	_ice = ice_
 	_put(Props.dress(RADIUS, 11), Vector2.ZERO)
 	_bell = _put(Props.bell(), BELL, PI * 0.5)
-	usable(_bell, 2.7, _bell_words, _ring, func() -> bool: return not _busy and (board_now() < 0 or (_playing() and not (state["undo"] as Array).is_empty())))
-	usable(_put(Props.sign_board(), SIGN, PI * 0.5), 2.5, tr("start this board again"), _again, func() -> bool: return _playing() and state["at"] != _b["start"])
+	usable(_bell, 2.7, _bell_words, _ring, _can_ring)
+	usable(_put(Props.sign_board(), SIGN, PI * 0.5), 2.5, tr("start this board again"), _again, _can_restart)
 	_crate = _put(_crate_node(), CRATE, -0.5)
 	usable(_crate, 2.6, tr("read the note"), _read_note, func() -> bool: return _note() >= 0 and not _busy)
 	_hand = Node3D.new()
@@ -530,9 +530,7 @@ func push(i: int, dir: int) -> void:
 		_nudge(i, dir)
 		return
 	var left: int = (_known[str(at)] as Array).size() if _known.get(str(at)) is Array else -1
-	(state["undo"] as Array).append(at.duplicate())
-	if (state["undo"] as Array).size() > UNDO_MAX:
-		(state["undo"] as Array).pop_front()
+	_remember_board()
 	at[i] = to
 	var helps: bool = left > 0 and _known.get(str(at)) is Array and (_known[str(at)] as Array).size() < left
 	_since = 0.0 if helps else minf(_since, HINT_S - 30.0)
@@ -556,24 +554,42 @@ func _nudge(i: int, dir: int) -> void:
 		tw.tween_property(ice_, "position", Vector3.ZERO, 0.16)
 
 
+## A restart is a move too. Keep the same limit when a save already has a long history.
+func _remember_board() -> void:
+	var undo: Array = state["undo"]
+	undo.append((state["at"] as Array).duplicate())
+	if undo.size() > UNDO_MAX:
+		state["undo"] = undo.slice(-UNDO_MAX)
+
+
+func _can_ring() -> bool:
+	return not _busy and (board_now() < 0 or (_playing() and not _any_moves() and not (state["undo"] as Array).is_empty()))
+
+
+func _can_restart() -> bool:
+	return _playing() and not _any_moves() and state["at"] != _b["start"]
+
+
 func _bell_words() -> String:
 	return tr("ring the camp bell") if board_now() < 0 else tr("take back the last push")
 
 
 func _ring() -> void:
+	if not _can_ring():
+		return
 	_sway()
 	_snd("camp_bell", "chime", 1.0 if board_now() < 0 else 1.12, -4.0)
 	if board_now() < 0:
 		count("rime_hall_bell", 1)
-	elif _playing() and not _any_moves() and not (state["undo"] as Array).is_empty():
+	else:
 		_back_to((state["undo"] as Array).pop_back())
 
 
 ## The blocks lie as when the board was laid. The bell can take this back too.
 func _again() -> void:
-	if not _playing() or _any_moves() or state["at"] == _b["start"]:
+	if not _can_restart():
 		return
-	(state["undo"] as Array).append((state["at"] as Array).duplicate())
+	_remember_board()
 	state["again"] = int(state["again"]) + 1
 	_snd("ice_push", "clank", 0.8, -7.0)
 	_back_to((_b["start"] as Array).duplicate())

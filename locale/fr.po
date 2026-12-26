@@ -3851,35 +3851,35 @@ msgstr "lire le mot"
 msgid "push the block"
 msgstr "pousser le bloc"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "ring the camp bell"
 msgstr "sonner la cloche du camp"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "take back the last push"
 msgstr "annuler la dernière poussée"
 
-#: planet/planets/rime/tales/hall.gd:718
+#: planet/planets/rime/tales/hall.gd:734
 msgid "light the lamp"
 msgstr "allumer la lampe"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "read the guest book"
 msgstr "lire le livre d'or"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "sit down at the table"
 msgstr "s'asseoir à la table"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "THE GUEST BOOK"
 msgstr "LE LIVRE D'OR"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "Midwinter at Lantern Lake"
 msgstr "Solstice d'hiver au Lac des Lanternes"
 
-#: planet/planets/rime/tales/hall.gd:860
+#: planet/planets/rime/tales/hall.gd:876
 msgid "A NOTE ON THE CRATE"
 msgstr "UN MOT SUR LA CAISSE"
 

@@ -3851,35 +3851,35 @@ msgstr "读便条"
 msgid "push the block"
 msgstr "推冰块"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "ring the camp bell"
 msgstr "敲响营地钟"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "take back the last push"
 msgstr "撤回上一次推动"
 
-#: planet/planets/rime/tales/hall.gd:718
+#: planet/planets/rime/tales/hall.gd:734
 msgid "light the lamp"
 msgstr "点亮灯"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "read the guest book"
 msgstr "读宾客留言簿"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "sit down at the table"
 msgstr "在桌边坐下"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "THE GUEST BOOK"
 msgstr "宾客留言簿"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "Midwinter at Lantern Lake"
 msgstr "灯笼湖的隆冬"
 
-#: planet/planets/rime/tales/hall.gd:860
+#: planet/planets/rime/tales/hall.gd:876
 msgid "A NOTE ON THE CRATE"
 msgstr "木箱上的便条"
 

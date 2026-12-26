@@ -3851,35 +3851,35 @@ msgstr "メモを読む"
 msgid "push the block"
 msgstr "ブロックを押す"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "ring the camp bell"
 msgstr "キャンプの鐘を鳴らす"
 
-#: planet/planets/rime/tales/hall.gd:560
+#: planet/planets/rime/tales/hall.gd:574
 msgid "take back the last push"
 msgstr "最後のひと押しを取り消す"
 
-#: planet/planets/rime/tales/hall.gd:718
+#: planet/planets/rime/tales/hall.gd:734
 msgid "light the lamp"
 msgstr "ランプをともす"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "read the guest book"
 msgstr "ゲストブックを読む"
 
-#: planet/planets/rime/tales/hall.gd:748
+#: planet/planets/rime/tales/hall.gd:764
 msgid "sit down at the table"
 msgstr "テーブルにつく"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "THE GUEST BOOK"
 msgstr "ゲストブック"
 
-#: planet/planets/rime/tales/hall.gd:759
+#: planet/planets/rime/tales/hall.gd:775
 msgid "Midwinter at Lantern Lake"
 msgstr "ランタン湖の真冬"
 
-#: planet/planets/rime/tales/hall.gd:860
+#: planet/planets/rime/tales/hall.gd:876
 msgid "A NOTE ON THE CRATE"
 msgstr "木箱の上のメモ"
 

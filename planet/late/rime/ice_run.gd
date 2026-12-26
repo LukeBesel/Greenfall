@@ -171,13 +171,14 @@ static func _solid(parent: Node3D, stage: int) -> void:
 	var base: int = k.v.size()
 	var n: int = 0
 	var s2: float = from
+	var cuts: Dictionary = {}
 	while s2 <= Path.length() - 0.2:
 		var f: Transform3D = Path.frame(s2)
-		var b: float = Path.bank(s2)
-		var r: Vector3 = Track.outer_rim(s2)
-		var hi: float = r.x
-		for p: Vector3 in [Vector3(hi, r.y, 0), Vector3(signf(hi) * 0.8, 0.1, 0), Vector3(0, -0.06, 0), Vector3(-signf(hi) * 0.8, 0.1, 0), Vector3(-signf(hi) * 1.5, 0.85, 0)] if b <= 0.0 else [Vector3(-hi, 0.85, 0), Vector3(-signf(hi) * 0.8, 0.1, 0), Vector3(0, -0.06, 0), Vector3(signf(hi) * 0.8, 0.1, 0), Vector3(hi, r.y, 0)]:
-			k._vert(f * p, f.basis.y)
+		# The first five points of a two-step cut follow the bed from lip to lip. Both
+		# sides narrow and drop at the landing, where a fixed wall blocked the way off.
+		var bed: PackedVector3Array = Track._cut(s2, 2, cuts)[0]
+		for i: int in 5:
+			k._vert(f * bed[i], f.basis.y)
 		n += 1
 		s2 += 1.5
 	k.rows(base, 5, n, false)
