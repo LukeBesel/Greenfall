@@ -218,6 +218,21 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | ChatGPT's PRs 485 (767f47a83), 490, 491, 495, 496 | small favours on Tidewell and Anvil, four small things kept over a restart, sixteen more chats, the conveyor looks for bales once a frame. Its directions from 478 stand in "ways" of story.json: Juno gives them only when asked |
 | `team/tool-levels` c2ba38440 (PR 476) | higher tool upgrades open with Lumi's level |
 | `team/lumi-dance` 51b78b265 (PR 486) | left alone with a song playing, Lumi dances to it |
+| `team/astra-film-messages` f563bc929 (PR 489) | messages after a film leave eight seconds between them |
+| `team/astra-garden-rests` 854ad6919 (PR 497) | finished gardens cost no work |
+| `team/astra-films-stand-still` d19dd440e (PR 498) | robots stand still in every film |
+| `team/astra-finds-texts` 75ece4b10 (PR 499) | better words for the finds |
+| `team/astra-lines-twice` cd0ff72cd (PR 500) | no line twice |
+| `team/astra-pause-safe` 67e022a78 (PR 501) | machines, weather and events wait while a film pauses the game |
+| `team/astra-he-everywhere` b8343d99b (PR 502) | WREN, Lumi and Juno are "he" in all languages |
+| `team/astra-museum-note-later` f4b6b7b57 (PR 503) | the museum note waits for a quiet minute |
+| `team/astra-cd-card-waits` 94c1668a9 (PR 504) | the first CD's card and Lumi's bubble wait for each other |
+| `team/astra-late-radio` 2240fb9b4 (PR 505) | WREN notices the last stretches of the cleanup, with the lines of PR 487 |
+| `team/astra-quiet-count` faf3e2579 (PR 506) | report: who speaks how often |
+| `team/astra-tests-slow` 35c2b5410 (PR 507) | two slow tests jump the clock |
+| `team/astra-texts-english` 44535fb5f (PR 508) | plainer English |
+| `team/astra-autoplay-bridge` e05970f6e (PR 509) | the test player crosses the Wend Bridge |
+| `team/astra-parts-flow` 0b8dd2690 (PR 510) | report: where the Parts go |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
 | `team/bot-bodies` 869ddd644 (PR 493) | robots near Lumi have a body as wide as they look and go round him, each other and things |
