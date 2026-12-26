@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:23 UTC
+26 December 2026 · 11:27 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -111,7 +111,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G100 · evenings-verdance | `team/astra-evenings-verdance` | claimed | — | None, starting at `8801e7101` | As test_ochre_evenings.gd | None |
 | G103 · codex-new | `team/astra-codex-new` · [f9182b8ed](https://github.com/LukeBesel/Greenfall/commit/f9182b8ed01c63914242dad9beb898bc05bedea5) | CODE READY | [#558](https://github.com/LukeBesel/Greenfall/pull/558) | Five notes. 16 keys × six languages, preserved existing rows, checked hidden-page behavior and actual activities. | Pair X05. Python, import, GUT, first encounter, save, travel and High / Low screens pending. | Take with X05, the discovery writer. |
 | X05 · codex-discoveries | `team/astra-codex-discoveries` · [83c1c6007](https://github.com/LukeBesel/Greenfall/commit/83c1c600787945509e1f3ef12e3b3c67a8cdc026) | CODE READY | [#561](https://github.com/LukeBesel/Greenfall/pull/561) | 256 modeled cases with and without data. Five encounter routes, 96 localized values, eight authored GUT cases. | Import, GUT, fresh and old profiles, Continue, planet return and text layout. | Completes the #558 reader, including counters and saved favours. |
-| G111 · timers-paused | `team/astra-timers-paused` | claimed | — | None, starting at `1edce2621` | Test per repair | None |
+| G111 · timers-paused | `team/astra-timers-paused` · [4a5c2c4ed](https://github.com/LukeBesel/Greenfall/commit/4a5c2c4ed25ef44f1c6de450dd06830755538f85) | CODE READY | [#563](https://github.com/LukeBesel/Greenfall/pull/563) | Seven clocks and display paths, 463 declarations, 113 call/fixture checks, six new tests and two extended. Preserved intentional background simulation. | Run the seven GUT suites listed, app focus, actual pause, loader, travel, reload and captures. | Optional messages only. No change to active film or global WREN clocks. |
 | G114 · missing-tests | `team/astra-missing-tests` | claimed | — | None, starting at `1edce2621` | Each test fails when its rule is broken by hand (say which line you changed in your head) | None |
 | X06 · repair-prompts | `team/astra-repair-prompts` · [325751d8e](https://github.com/LukeBesel/Greenfall/commit/325751d8e84bc29ff65fc819081c819b2b197c61) | CODE READY | [#560](https://github.com/LukeBesel/Greenfall/pull/560) | 2,142 modeled HUD paths. 1,785 blanks before, zero after. Two added regression checks and independent review. | Godot tests, device switch and focus loss, reload, flight and screens. | Includes the one-time Verdance focus fix found alongside G111. |
 | G119 · favours-guide | `team/astra-favours-guide` | claimed | — | None, starting at `bb76cdf78` | Test: half done, saved, loaded, still shown with its next step | None |
