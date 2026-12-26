@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:41 UTC
+26 December 2026 · 12:44 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -139,5 +139,9 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G118 · wake-camera | `team/astra-wake-camera` | claimed | — | None, starting at `c388e5221` | A table with the clear distance; repairs in the data only | None |
 | G134 · favours-photo | `team/astra-favours-photo` | claimed | — | None, starting at `c388e5221` | Test: five planets, one finished each | None |
 | G125 · chapter-openers | `team/astra-chapter-openers` | claimed | — | None, starting at `c388e5221` | Six languages; route tests | None |
+| G137 · quiet-start | `team/astra-quiet-start` | claimed | — | None, starting at `c388e5221` | By planet, in seconds | None |
+| G131 · achievement-count | `team/astra-achievement-count` | claimed | — | None, starting at `c388e5221` | By planet and hour | None |
+| G129 · long-names | `team/astra-long-names` | claimed | — | None, starting at `c388e5221` | Measured with the real font files | None |
+| G117 · songs-know | `team/astra-songs-know` | claimed | — | None, starting at `c388e5221` | A table and up to five proposals | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
