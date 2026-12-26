@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 04:50 UTC
+26 December 2026 · 04:51 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -16,5 +16,6 @@
 | G7 · wakes-tidewell | `team/astra-wakes-tidewell` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
 | G8 · wakes-rime | `team/astra-wakes-rime` | claimed | — | None, starting at `2ce3a69e4` | `tests/test_wakes_bases.gd` passes; each act seen drawn | None |
 | G9 · wakes-anvil | `team/astra-wakes-anvil` · [b25b962ec](https://github.com/LukeBesel/Greenfall/commit/b25b962ec0b0d446795e75c7e18a396c683b02c4) | UNFINISHED | [#452](https://github.com/LukeBesel/Greenfall/pull/452) | 19 sites matched to 19 existing shows. Words only. Checked 38 texts and 228 translations including both CJK font tables. | Second reader pending. Shared wake suites, localization pipeline and in-game checks not run. | Shared wake player 9d09f69cb missing at 2ce3a69e4. Please integrate once for G6–G9. |
+| G13 · marks-ochre | `team/astra-marks-ochre` | claimed | — | None, starting at `2ce3a69e4` | All marks run in a test and are seen drawn | None |
 
 Every row still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. Nothing has been marked ready.
