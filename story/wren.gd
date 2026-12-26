@@ -33,7 +33,7 @@ var _growth_s := 0.0
 var _garden_site := -1
 var _garden_s := 0.0
 var _return_s := 0.0
-var _next_word_s := 0.0
+var _since_start_s := -1.0  # from the first page through the last, negative between messages
 var _last_start := 0
 var _resting := false
 
@@ -329,6 +329,10 @@ func _bar_busy() -> bool:
 		return true
 	if not is_instance_valid(s):
 		return false
+	# The bar would insert speech ahead of the rest of a long notice.
+	# Give its remaining pages the same turn as its first one.
+	if _since_start_s >= 0.0 and s.needs_bar():
+		return true
 	return s.is_busy("wren") or s.is_busy("glim") \
 		or (not _queue.is_empty() and _queue[0].get("after_story", false) and s.is_busy("toast:story"))
 
@@ -359,7 +363,7 @@ func _space_messages(delta: float) -> void:
 		if _resting and bar.hushed():
 			bar.hush(0.0)  # the next film owns its cue times
 		_resting = false
-		_next_word_s = 0.0
+		_since_start_s = -1.0
 		_last_start = bar.starts_total
 		after_scene()
 		return
@@ -367,17 +371,22 @@ func _space_messages(delta: float) -> void:
 		return
 	if not bar.line_done.is_connected(_word_read):
 		bar.line_done.connect(_word_read)
-	if not bar.visible or Loader.active or bar.hushed():
-		return
-	_resting = false
-	_next_word_s = maxf(0.0, _next_word_s - delta)
+	# A landing title may already cover the first page. Record the
+	# start before waiting, and count only time on the visible bar.
+	var paused := not bar.visible or Loader.active or bar.hushed()
 	if _last_start != bar.starts_total:
 		_last_start = bar.starts_total
-		_next_word_s = RETURN_GAP_S
+		_since_start_s = 0.0
+	elif not paused and _since_start_s >= 0.0:
+		_since_start_s = _since_start_s + delta if bar.needs_bar() else -1.0
+	if paused:
+		return
+	_resting = false
 	# Drain a long welcome even at the longest subtitle setting.
 	if _return_s > delta or (_queue.is_empty() and not bar.needs_bar()):
 		_return_s = maxf(0.0, _return_s - delta)
 		if _return_s == 0.0:
+			_since_start_s = -1.0
 			bar.line_done.disconnect(_word_read)
 
 
@@ -387,11 +396,13 @@ func _word_read(speaker: String) -> void:
 	var bar := Subtitles.current
 	if not is_instance_valid(bar) or bar.world != world or Subtitles.film_holds_toasts or Subtitles.scene_up():
 		return
-	if not Subtitles.is_paced({"speaker": speaker}) or bar.hushed():
+	if _since_start_s < 0.0 or not Subtitles.is_paced({"speaker": speaker}):
 		return
-	if _next_word_s > 0.0:
+	var remaining := RETURN_GAP_S - _since_start_s
+	_since_start_s = -1.0
+	if remaining > 0.0 and not bar.hushed():
 		_resting = true
-		bar.hush(_next_word_s)
+		bar.hush(remaining)
 
 
 func _process(delta: float) -> void:
