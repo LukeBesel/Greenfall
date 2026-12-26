@@ -42,6 +42,8 @@ var variant: String = ""
 var look_keys: Dictionary = {}
 var look_palette: Dictionary = {}
 var land: Dictionary = {}
+var _quay_panels: Node3D
+var _quay_bow: MeshInstance3D
 
 
 static func place(p_site: String, root: Node3D, p_stage: int = 0, p_restoration: float = 0.0, opts: Dictionary = {}) -> TideSite:
@@ -66,8 +68,42 @@ static func build_async(root: Node3D, p_site: String, p_stage: int, p_restoratio
 		s.set_state(SiteBuilders.tide_stage(p_stage), p_restoration)
 
 
+## North Quay: the parked ship's walk collider stops 4.6 m from the pad centre.
+## The long nose and the outer engines can still hide Lumi. Keep their camera
+## panels here, so a launch, a refit or unloading the quay leaves no wall.
 func _process(_delta: float) -> void:
-	pass
+	if variant != "quay" or not is_visible_in_tree():
+		return
+	var hop := get_tree().get_first_node_in_group(HubHop.FLIGHT_GROUP) as HubHop
+	var ship: ShipModel = hop.parked() if hop and not hop.flying else null
+	if not ship or not ship.is_visible_in_tree() or ship.get_world_3d() != get_world_3d() \
+			or ship.global_position.distance_squared_to(global_position) > radius * radius:
+		if _quay_panels:
+			_quay_panels.hide()
+		return
+	var body := ship.get_node_or_null("Lean") as Node3D
+	if not body:
+		body = ship
+	var bow := body.get_node_or_null("hull_front") as MeshInstance3D
+	if not bow:
+		if _quay_panels:
+			_quay_panels.hide()
+		return
+	if not is_instance_valid(_quay_bow) or _quay_bow != bow:
+		if _quay_panels:
+			_quay_panels.free()
+		_quay_panels = Node3D.new()
+		_quay_panels.name = "ParkedPanels"
+		add_child(_quay_panels)
+		_quay_bow = bow
+		for part: String in ["hull_front", "hull_mid", "hull_rear", "wing", "wing_ext", "wing_big", "eng_tip"]:
+			var mi := body.get_node_or_null(NodePath(part)) as MeshInstance3D
+			if mi:
+				var bounds := mi.get_aabb()
+				StreetDressing.view_panel(_quay_panels, mi.transform.translated_local(bounds.get_center()), bounds.size).name = part
+	if not _quay_panels.global_transform.is_equal_approx(body.global_transform):
+		_quay_panels.global_transform = body.global_transform
+	_quay_panels.show()
 
 
 func _enter_tree() -> void:
@@ -90,6 +126,7 @@ func _make(p_site: String, seed_v: int, water_r: float, yielding: bool = false) 
 	_field_edge = -400.0  # no play-field bank
 	kind = TidewellEnv.entry()
 	TideSiteLooks.prepare(self)
+	set_process(variant == "quay")
 	for g: String in ["always", "ruin", "green", "mid", "future"]:
 		var n := Node3D.new()
 		n.name = g.capitalize()
@@ -807,7 +844,7 @@ func _site_stilts(yielding: bool) -> void:
 		if p == Vector3.INF:
 			continue
 		p.y = maxf(p.y, SEA_Y - 0.4)
-		_mangrove(nat_grn, p, srng.randf_range(0.8, 1.3), trunk_m)
+		_mangrove(nat_grn, p, srng.randf_range(0.8, 1.3), trunk_m, _groups["green"] if variant == "home" else null)
 		if yielding:
 			await BuildBudget.check("tide:mangroves")
 	for k: int in (3 if variant == "hill" else 7):
