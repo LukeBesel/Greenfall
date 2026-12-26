@@ -800,6 +800,8 @@ func _build_yard_systems() -> void:
 		preload("res://fauna/pet_friends.gd").attach(self)
 		preload("res://planet/sites/road_folk.gd").attach(self)
 		DuckConvoy.attach(self)  # the lost rubber ducks (data/ducks.json)
+	else:
+		preload("res://planet/sites/road_folk_lifts.gd").join(self)  # what wants a lift on the later planets
 	var ev := WorldEvents.new()  # world events + the cleaning streak (systems/events.gd)
 	ev.name = "WorldEvents"
 	ev.world = w
@@ -1060,6 +1062,10 @@ func _build_hub_frame() -> void:
 		f.add_child(dc)
 		dc.setup(w)
 		return dc)
+	var pid: String = globe.site_manager.planet_id if globe.site_manager else ""
+	if PlanetHooks.has(pid, "hub"):
+		hub_frame.host("PlanetHub", func(f: HubFrame, hub: int) -> Node:  # what the planet puts at its own bases
+			return PlanetHooks.run(pid, "hub", f, {"planet": pid, "hub": hub, "world": w}))
 	w.set("eggs", hub_frame.node("EasterEggs") as EasterEggs)
 	w.set("outposts", hub_frame.node("Outposts") as Outposts)
 

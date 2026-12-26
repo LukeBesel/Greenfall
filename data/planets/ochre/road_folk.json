@@ -1,0 +1,13 @@
+{
+  "_doc": "Two old things by Ochre's roads that want a lift (planet/sites/road_folk_lifts.gd, docs/ADJUSTING.md 'What wants a lift on the later planets'). from / to: the bases (site) it waits by and longs for; out_m: about how far from the pad of `from` it stands, on a road's verge where there is a road. say: when Lumi first comes near; take: as it comes along; home: as it gets off. Bubbles as in data/banter.json, once a game and only while play is free. Things, not people: they never speak.",
+  "folk": {
+    "boat": {"from": 0, "to": 2, "out_m": 170.0, "prompt": "E   Take the toy boat along",
+      "say": [{"juno": "That is a boat. In a desert."}, {"lumi": "It must have missed the tide."}],
+      "take": [{"juno": "It only wants to see some water."}],
+      "home": [{"juno": "There's your water, little boat."}, {"lumi": "It wants to look at it first."}]},
+    "vane": {"from": 1, "to": 3, "out_m": 85.0, "prompt": "E   Take the weathervane along",
+      "say": [{"juno": "A weathervane, down here, out of the wind."}, {"lumi": "It has pointed the same way for years."}],
+      "take": [{"juno": "I know a place where the wind never stops."}],
+      "home": [{"lumi": "North. No, east. No, north."}, {"juno": "I think it's happy."}]}
+  }
+}

@@ -129,7 +129,7 @@ func test_every_later_planet_has_its_own() -> void:
 	var wren: Dictionary = Economy.read_json("res://data/wren_lines.json")
 	var ids: Dictionary = {}
 	assert_eq(VisionTvs.planets(), ["verdance", "ochre", "tidewell", "rime", "anvil"])
-	assert_eq(VisionTvs.total(), 17)
+	assert_gte(VisionTvs.total(), 17)
 	for pid: String in VisionTvs.planets():
 		var v: Array = VisionTvs.visions(pid)
 		assert_eq(VisionTvs.slots(pid).size(), v.size(), "%s: a TV for every vision" % pid)

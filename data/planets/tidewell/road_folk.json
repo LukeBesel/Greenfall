@@ -1,0 +1,13 @@
+{
+  "_doc": "Two old things by Tidewell's roads that want a lift (planet/sites/road_folk_lifts.gd, docs/ADJUSTING.md 'What wants a lift on the later planets'). from / to: the bases (site) it waits by and longs for; out_m: about how far from the pad of `from` it stands, on a road's verge where there is a road. say: when Lumi first comes near; take: as it comes along; home: as it gets off. Bubbles as in data/banter.json, once a game and only while play is free. Things, not people: they never speak.",
+  "folk": {
+    "anchor": {"from": 0, "to": 3, "out_m": 85.0, "prompt": "E   Take the anchor along",
+      "say": [{"juno": "An anchor, all on its own."}, {"lumi": "Its ship must have left in a hurry."}],
+      "take": [{"juno": "What it needs is a ship that stays put."}],
+      "home": [{"juno": "This one hasn't moved in three hundred years."}, {"lumi": "Then the anchor is doing very well."}]},
+    "helmet": {"from": 1, "to": 6, "out_m": 85.0, "prompt": "E   Take the diving helmet along",
+      "say": [{"juno": "An old diving helmet. Nobody in it."}, {"lumi": "I looked twice."}],
+      "take": [{"juno": "It has seen enough of the bottom."}],
+      "home": [{"juno": "There. The whole sea, and from above."}, {"lumi": "It can't stop looking."}]}
+  }
+}

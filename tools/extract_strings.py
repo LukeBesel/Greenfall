@@ -77,7 +77,7 @@ JSON_RULES: dict[str, dict] = {
     "songs.json": {"keys": COMMON_KEYS | {"genre", "bio", "sleeve"}},  # [tunes] artists and songs
     "base_lines.json": {"keys": {"bin", "clear", "wake"}},  # Juno's own lines at each base (systems/glim/base_lines.gd)
     "finds.json": {"keys": COMMON_KEYS | {"note", "done"}},  # what the robots turn up (story/crew_finds.gd)
-    "treasures.json": {"keys": COMMON_KEYS | {"note", "done", "owner"}},  # [treasures] the finds' notes and the set letter
+    "treasures.json": {"keys": COMMON_KEYS | {"note", "done", "owner", "lumi", "juno"}},  # [treasures] the finds' notes, the set letter, a line about a find
     "research.json": {"keys": COMMON_KEYS | {"line"}},  # WREN's line when new robot plans arrive (systems/research.gd)
     "homeward.json": {"keys": COMMON_KEYS | {"map_line", "drive_lines", "home_line", "line", "twist"}},  # [v7play] the release gate ("closed"); [end] the ending
     # sites is the prefab registry for SiteBuilders. Only hubs have the
