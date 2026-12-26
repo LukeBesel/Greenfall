@@ -4,8 +4,8 @@ extends CleanMark
 ## The score board remembers how often he was in the ring, under what the shift left on it.
 
 const P := preload("res://planet/planets/ochre/marks/marks_late_props.gd")
-const AT := Vector2(0.0, 45.0)
-const YAW: float = PI * 0.5      # the lane runs along the rim of the base
+const AT := Vector2(-13.3, 43.0)     # west of the spot where Sam's photograph is taken again
+const YAW: float = PI * 0.5 - 0.3    # the lane runs along the rim of the base
 const HALF := Vector2(2.7, 11.5)
 const HOUSE_Z: float = 8.2       # the ring's middle
 const RINGS: Array[float] = [1.9, 1.3, 0.75, 0.25]

@@ -393,6 +393,25 @@ All six are steps between the lamp roads (`ochre_camps_two`, `ochre_gates`, `och
 past them, between the cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`). `ochre_drawings` leads
 to the boards of the late works (docs/LATE_WORKS.md): looking is enough.
 
+## Clean marks
+
+One thing for good at each of the 21 "Clean N%" steps (docs/CLEAN_MARKS.md is the shared part). Rows in
+`data/planets/ochre/marks.json`, one script each in `planet/planets/ochre/marks/`; props shared in `marks_early_props.gd`
+and `marks_late_props.gd`, rides in `marks_late_ride.gd`. New scripts go into `preload.json` too.
+
+- **1 to 45%: Sam's list** for the morning after the mine closed. The board at the depot (1%) shows the jobs (`title` in
+  each row); a job is ticked when its step is reached. The little digger (2%, base 1), the duck whistle (3%, 0), the
+  washing (4%, 2), the sundial (20%, 4), the lunch lift (25%, 3), the ball (30%, 5), the cutters' window (35%, 7), the
+  last pour (40%, 6), the statue of the new starter (45%, 0).
+- **50 to 100%: B shift's suggestion box** (50%, base 0). The robots carry out the slips from No. 10 up to No. 1: swing (55%, 5),
+  dominoes (60%, 4), bench (65%, 3), raked slag (70%, 6), seats on the wheel (75%, 1), curling (80%, 7), sea (85%, 2), balloon
+  (90%, 6), who ate the sandwich (95%, 0), one table (100%, 2). The sandwich question runs through them and is
+  answered at 95%.
+
+`tests/test_ochre_marks_land.gd` builds the real planet and measures each mark's ground against walls, roads, races, the
+side moments, the yards, the Museum, the late works and the painted signs. If something takes new ground near a base,
+run it.
+
 ## Guided play
 
 All eight bases, the lamp line and The last order are on the way to 25% (`main_path` 8 in planet.json), with a build or a cleaning mark between

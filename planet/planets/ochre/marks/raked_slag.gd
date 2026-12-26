@@ -5,7 +5,7 @@ extends CleanMark
 
 const P := preload("res://planet/planets/ochre/marks/marks_late_props.gd")
 const PIC: Shader = preload("res://planet/planets/ochre/marks/marks_late_rake.gdshader")
-const AT := Vector2(-11.0, -47.0)
+const AT := Vector2(-20.0, -47.0)     # clear of the spot where Sam's photograph is taken again
 const YAW: float = 0.0
 const SIZE := Vector2(42.0, 25.0)
 const LIFT: float = 0.06

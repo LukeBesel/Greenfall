@@ -3,7 +3,7 @@ extends CleanMark
 ## goal painted on a wall of tin. Lumi kicks it. It always comes back. The score is still up; his is kept beside it.
 
 const P := preload("res://planet/planets/ochre/marks/marks_early_props.gd")
-const SPOT := Vector2(-1.0, 25.0)
+const SPOT := Vector2(-1.0, 31.0)       # the pitch ends outside the yard of the base
 const GOAL := Vector2(3.6, 2.3)       # the painted goal, metres
 const BALL_R: float = 0.34
 const REST := Vector3(0, BALL_R, 6.2)  # the ball's spot, in the wall's frame
