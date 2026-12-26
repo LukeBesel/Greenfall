@@ -3,7 +3,7 @@ extends Node3D
 ## What Lumi dances with: bits of trash out of the same models that lie about on the planets. They are
 ## only for show. Nothing is taken from the ground, sold or left behind: a prop swells up in his claws
 ## when a step needs it and shrinks away with the step.
-## guitar: a fuel can, a plank and a crushed tin (or a wet floor sign, or a computer keyboard);
+## guitar: a fuel can, a plank and a crushed tin (or a wet floor sign, or an old television);
 ## partner: a wet floor sign; shakers: two rusty cans; mic: a spray can; baton: a bit of rod.
 
 const GUITARS := 3
@@ -106,25 +106,19 @@ func _bar(parent: Node3D, size: Vector3, at: Vector3, mat: Material) -> void:
 ## Lies along X: the body at the origin, the neck toward -X (his left), the strings facing -Z.
 func _make_guitar(which: int) -> Node3D:
 	var g := Node3D.new()
-	if which == 2:
-		var keys := MeshInstance3D.new()
-		keys.mesh = JunkLooks.kit_mesh("keyboard", 0)
-		if keys.mesh:
-			var box := keys.mesh.get_aabb()
-			var k := 0.78 / maxf(box.size.x, box.size.z)
-			var b := Basis(Vector3.RIGHT, -PI * 0.5)
-			if box.size.z > box.size.x:
-				b = b * Basis(Vector3.UP, PI * 0.5)
-			b = b.scaled(Vector3.ONE * k)
-			keys.transform = Transform3D(b, Vector3(-0.2, 0, -0.01) - b * box.get_center())
-			g.add_child(keys)
-			return g
 	if _wood == null:
 		_wood = StandardMaterial3D.new()
 		_wood.albedo_color = Color(0.3, 0.2, 0.12)
 		_wood.roughness = 0.8
-	var body := _trash("WetFloorSign_01" if which == 1 else "metal_jerrycan", Vector3(0.75, 0.62, 0.2) if which == 1 else Vector3(0.68, 0.72, 0.42), true)
-	body.rotation.z = PI * 0.5
+	var body: Node3D
+	match which:
+		0: body = _trash("metal_jerrycan", Vector3(0.68, 0.72, 0.42), true)
+		1: body = _trash("WetFloorSign_01", Vector3(0.75, 0.62, 0.2), true)
+		_: body = _trash("Television_01", Vector3(0.62, 0.62, 0.4), true)
+	if which < 2:
+		body.rotation.z = PI * 0.5
+	else:
+		body.rotation.y = PI  # its screen to the front
 	g.add_child(body)
 	var steel := Mats.metal("steel")
 	_bar(g, Vector3(0.52, 0.042, 0.026), Vector3(-0.36, 0, -0.03), _wood)
