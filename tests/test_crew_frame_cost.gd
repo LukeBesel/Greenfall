@@ -4,12 +4,16 @@ extends GutTest
 
 class Crew extends SphereCrew:
 	var promoted: Array[int] = []
+	var demoted: Array[int] = []
 
 	func _focus_dist(d: Vector3) -> float:
 		return 0.0 if d == Vector3.UP else INF
 
 	func _promote(u: Dictionary) -> void:
 		promoted.append(int(u["slot"]))
+
+	func _demote(u: Dictionary) -> void:
+		demoted.append(int(u["slot"]))
 
 
 class Piles extends Node:
@@ -18,8 +22,8 @@ class Piles extends Node:
 
 	func refresh_hex(cell: int) -> void:
 		cells.append(cell)
-		if cell == 0:
-			crew._restack[2] = crew._t  # added by the redraw, after this frame's choice
+		if cell == 0 and cells.size() == 1:
+			crew._restack[0] = crew._t  # redraw queues the same pile, behind others already due
 
 
 class Reading extends SphereCrew:
@@ -88,12 +92,12 @@ func test_refresh_only_the_first_due_pile_even_if_the_view_queues_more() -> void
 	crew._tick(0.0)
 	assert_eq(view.cells, [0, 8])
 	crew._tick(0.0)
-	assert_eq(view.cells, [0, 8, 2])
+	assert_eq(view.cells, [0, 8, 0])
 	crew._t = 5.0
 	crew.junk_view = null
 	crew._tick(0.0)
 	assert_true(crew._restack.is_empty())
-	assert_eq(view.cells, [0, 8, 2])
+	assert_eq(view.cells, [0, 8, 0])
 
 
 func test_both_help_requests_still_get_a_turn_in_the_same_frame() -> void:
@@ -110,6 +114,12 @@ func test_both_help_requests_still_get_a_turn_in_the_same_frame() -> void:
 	assert_eq(crew.promoted, [9, 6, 9])
 	crew.hiccup = {}
 	crew._tick(0.0)
+	assert_eq(crew.promoted, [9, 6, 9, 6])
+	var body: SphereBot = autofree(SphereBot.new())
+	body.dir = Vector3.DOWN
+	crew.rescue["bot"] = body
+	crew._tick(0.0)
+	assert_eq(crew.demoted, [6])
 	assert_eq(crew.promoted, [9, 6, 9, 6])
 
 
