@@ -135,7 +135,7 @@
       "name": "Scoop Speed",
       "tab": "patch",
       "icon": "speed",
-      "desc": "Pick up trash faster.",
+      "desc": "Scoop faster. Collecting trash gives Lumi XP to level up. Tool upgrades use his best level across all planets.",
       "stat": "scoop_rate",
       "mode": "mul_pct",
       "amount": 0.4,

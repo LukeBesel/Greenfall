@@ -312,7 +312,7 @@ func lock_reason(id: String) -> String:
 		if GameState.level_of(rid) < int(req[rid]) and upgrade_defs.has(rid):
 			return tr("Needs %s Lv %d") % [tr(str(upgrade_defs[rid].get("name", rid))), int(req[rid])]
 	if _lumi_locked(id, GameState.level_of(id) + 1):
-		return tr("Needs level %d") % lumi_level_for(id, GameState.level_of(id) + 1)
+		return tr("Reach Lumi Level %d") % lumi_level_for(id, GameState.level_of(id) + 1)
 	var rr: String = str(u.get("requires_research", ""))
 	if rr != "" and not Research.has(rr):
 		return tr("Needs research: %s") % tr(str(Research.def(rr).get("name", rr)))
