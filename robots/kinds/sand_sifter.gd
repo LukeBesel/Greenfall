@@ -150,7 +150,7 @@ static func build(v: RobotVisual) -> void:
 	var brim_mat: Material = v._worn(SLATE.darkened(0.12), 0.8, 0.25, 0.45, 0.3) if mk1 else pale
 	rig.fit(head, "brim", {"pale": brim_mat}, Vector3(0, hw * 0.3, -hw * 0.36), Vector3(-12, 0, 4.0 if mk1 else 0.0))
 	if v.look in ["modern", "hover"]:
-		rig.put(v._body, "strips", up, Vector3.ZERO, "glow", v._glow(EYE, 1.6))
+		rig.fit(v._body, "strips", {"glow": v._glow(EYE, 1.6)}, up)
 	if v.look in ["salvage", "restored"]:
 		v._stencil(v._body, "SFT-%d" % (1 if v.look == "salvage" else 2), Vector3(0.229, 0.37, -0.3) + up, Vector3(0, 90, 0), 26, Color(0.22, 0.24, 0.28, 0.85))
 

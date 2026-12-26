@@ -104,7 +104,7 @@ static func build(v: RobotVisual) -> void:
 		{"antenna": lk != "salvage", "tip": tip, "squash": 0.78, "energy": 1.6})
 	rig.helmet(HEAD_W)
 	if lk in ["modern", "hover"]:
-		rig.put(b, "strips", Vector3.ZERO, Vector3.ZERO, "glow", Mats.lamp(Color(1.0, 0.72, 0.48), 1.4))
+		rig.fit(b, "strips", {"glow": Mats.lamp(Color(1.0, 0.72, 0.48), 1.4)})
 
 	var blade := v._node(b, PIVOT)
 	blade.rotation.x = deg_to_rad(BLADE_UP)

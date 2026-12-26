@@ -184,7 +184,23 @@ export const parts={
   },
   strips(m){
     if(m.far)return;
-    for(let s of sides)m.box([s*292,454,-10],[9,13,651],"glow");
+    // Insulated thaw reservoirs on the hopper rim. Leave the mouth open
+    // for the incoming bale and the service number below their saddles.
+    for(const s of sides){
+      m.box([s*292,454,-10],[9,13,651],"glow");
+      m.box([s*278,685,310],[103,38,252],"brushed",m.near?11:0);
+      const tank=m.near?[[-162,57],[-149,68],[-119,68],[-119,64],[116,64],[116,68],[143,68],[162,54]]:
+        [[-158,58],[-125,67],[126,67],[162,52]];
+      const coat=m.near?["brushed","iron","zinc","enamel","zinc","iron","brushed"]:
+        ["iron","enamel","brushed"];
+      m.turn([307*s,749,310],tank,m.near?10:7,coat,[90],"hub");
+      m.box([307*s,745,149],[69,27,9],"glow");
+      if(!m.near)continue;
+      for(const z of [229,396])m.drum([307*s,749,z],67,20,10,"brushed",[90]);
+      m.tube([[s*299,749,463],[s*299,749,505],[s*299,680,514],[s*171,631,514],[s*171,631,473]],9,6,"copper");
+      m.box([s*373,744,310],[12,40,99],"slate",5);
+      m.box([s*380,744,310],[9,22,76],"stripe");
+    }
   },
   skid(m){
     for(let s of sides){

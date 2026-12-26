@@ -117,6 +117,23 @@ function strips(m){
   if(!m.mid)return;
   for(const s of both)m.box([s*229,426,-316],[7,11,428],"glow",0,[-10]);
   m.box([0,380,-653],[250,11,12],"glow");
+  // Cyclone filters on the inboard steps, clear of the rotating screen.
+  // Air comes in through the side slots and fine grit falls to the cones.
+  for(const s of both){
+    m.box([s*263,458,-60],[154,64,97],"brushed",m.near?12:0);
+    const drum=m.near?[[-201,26],[-183,31],[-81,75],[75,75],[75,81],[106,81],[119,60]]:
+      [[-176,23],[-75,75],[87,75],[107,61]];
+    const finish=m.near?["iron","brass","enamel","iron","slate","brushed"]:
+      ["brass","enamel","slate"];
+    m.turn([s*340,468,-64],drum,m.near?10:7,finish,[],"hub");
+    m.drum([s*340,579,-64],44,44,m.near?8:5,"slate",[],"grip");
+    m.box([s*342,517,-137],[68,18,10],"glow");
+    if(!m.near)continue;
+    m.drum([s*340,399,-64],78,17,10,"brushed");
+    m.box([s*411,474,-64],[19,104,81],"vent",5);
+    m.tube([[s*340,285,-64],[s*340,268,-64],[s*304,236,-64],[s*304,214,-64]],15,7,"rubber");
+    m.tube([[s*340,476,0],[s*340,475,43],[s*347,255,118],[s*296,224,118]],16,7,"iron");
+  }
 }
 function brim(m){
   m.plate([0,0,0],[[-226,-6],[-210,9],[210,9],[226,-6]],175,"pale");
