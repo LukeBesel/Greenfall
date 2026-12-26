@@ -184,6 +184,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-tale-verdance` 127c4e338 | story lines on Verdance put right, two more chapter names, what the Settlers want to see first |
 | Dell, `team/playtest-anvil-small` b9715af54 | Anvil: a punch clock, 19 landmarks that wake in their own way, the counting robot's sheets, robot of the shift |
 | Dell, `team/playtest-anvil-small-two` 8953e8be2 | Anvil: slag bowling and glass curling; the rest of the second half is parked |
+| Dell, `team/playtest-bugs-fauna` a441c8c08 | sleeping animals keep apart, the arctic fox is whiter, nothing floats or jumps in Rime's ice |
+| Dell, `team/playtest-road-folk` a660d6ab1 | riders by the road stand off the race courses |
+| Dell, `team/playtest-bugs-tidewell-two` 22421465c | letters and pages wait until the map or the pause menu is closed |
+| Dell, `team/playtest-tests-rime` 37a7e46fd, `team/playtest-anvil-animals` 1d431ecda | tests only |
 | The lead, `team/garden` dc7088d8c (PR 444) | the bell over Rime's kettle garden is clear glass |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
