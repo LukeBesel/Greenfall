@@ -48,7 +48,8 @@ static func build(kind: String) -> Node3D:
 	match kind:
 		"truck_bench":
 			EggProps.collider(n, Vector3(1.64, 0.445, 0.6), Vector3(0, 0.2225, -0.04))
-			EggProps.collider(n, Vector3(1.48, 1.3, 0.13), Vector3(0, 0.65, -0.425))
+			# (The back is over 0.15 m thick: SphereMotor._can_climb looks that far in from behind, found the seat and lifted him.)
+			EggProps.collider(n, Vector3(1.48, 1.3, 0.16), Vector3(0, 0.65, -0.41))
 		"hubcap_flowers":
 			_prop(n, Vector3(0.86, 1.6, 0.7))
 		"spoon_chime":
@@ -71,7 +72,7 @@ static func build(kind: String) -> Node3D:
 		"cog_sundial":
 			_prop(n, Vector3(0.76, 0.88, 0.76))
 		"shovel_heron":
-			_prop(n, Vector3(0.36, 1.6, 0.72), -0.02)
+			_prop(n, Vector3(0.36, 1.6, 0.84), 0.04)  # as far as its beak: a hop put the tip 15 cm into Lumi
 	return n
 
 
@@ -144,7 +145,7 @@ static func _cog(k: Dictionary, mat: String, teeth: int, r: float, h: float, pos
 
 
 ## Triangles for a skin that no simple shape gives. Each faces the way its normals point.
-class ScrapSkin:
+class Faces:
 	var at := PackedVector3Array()
 	var up := PackedVector3Array()
 
@@ -171,7 +172,7 @@ class ScrapSkin:
 
 ## A shovel's blade: `length` along +Z from the socket to the tip, hollow side down, two sides thick.
 static func _blade(length: float, width: float, dish: float) -> Mesh:
-	var s := ScrapSkin.new()
+	var s := Faces.new()
 	var nu: int = 9
 	var nv: int = 6
 	for side: float in [1.0, -1.0]:
@@ -191,7 +192,7 @@ static func _blade(length: float, width: float, dish: float) -> Mesh:
 
 ## Six-sided spots on a drum's side: `rows` x `cols` of them over the height `h`.
 static func _holes(r: float, h: float, rows: int, cols: int, size: float) -> Mesh:
-	var s := ScrapSkin.new()
+	var s := Faces.new()
 	for i: int in rows:
 		for j: int in cols:
 			var a: float = TAU * (j + 0.5 * (i % 2)) / cols
@@ -337,7 +338,7 @@ static func _boat_at(t: float, a: float, s: float, thin: float) -> Vector3:
 
 ## The hull: outside, the inside down to the soil, and the flat stern.
 static func _hull() -> Mesh:
-	var s := ScrapSkin.new()
+	var s := Faces.new()
 	var nt: int = 16
 	var na: int = 7
 	for side: float in [-1.0, 1.0]:
@@ -385,7 +386,7 @@ static func _dinghy_bed(k: Dictionary) -> void:
 	_put(k, "matt", ProcMesh.rounded_box(Vector3(0.035, 0.05, 0.74), 0.01, 1), Vector3(-0.9, _boat_at(0.0, 1.0, 1.0, 0.0).y, 0), Vector3.ZERO, WOOD)
 	# The thwart (its seat) and the soil on both sides of it.
 	_put(k, "matt", ProcMesh.rounded_box(Vector3(0.2, 0.03, 0.8), 0.008, 1), Vector3(0.02, 0.365, 0), Vector3.ZERO, WOOD.lightened(0.06))
-	var s := ScrapSkin.new()
+	var s := Faces.new()
 	for i: int in nt:
 		var a: float = float(i) / nt
 		var b: float = float(i + 1) / nt
@@ -398,14 +399,23 @@ static func _dinghy_bed(k: Dictionary) -> void:
 
 ## One kind of flower at each point of the soil, `h` tall: one draw for all of them.
 static func _flowers(n: Node3D, id: String, h: float, at: Array[Vector3]) -> void:
-	var kinds: Array[Mesh] = PlantParts.variants(id, 900)
-	if kinds.is_empty():
+	# The slimmest plant of the file: its wide clumps, made `h` tall, would lie a metre and more across, far
+	# over the boat's sides. As thin as the gardens have them, so that work is done once for both.
+	var plant: Mesh = null
+	var least: float = INF
+	for m: Mesh in PlantParts.variants(id, Garden.VARIANT_TRIS):
+		var size: Vector3 = m.get_aabb().size
+		var wide: float = maxf(size.x, size.z) / maxf(size.y, 0.01)
+		if wide < least:
+			least = wide
+			plant = m
+	if plant == null:
 		return
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	mm.mesh = kinds[0]
+	mm.mesh = plant
 	mm.instance_count = at.size()
-	var ab: AABB = kinds[0].get_aabb()
+	var ab: AABB = plant.get_aabb()
 	var mid: Vector3 = ab.get_center()
 	for i: int in at.size():
 		var b: Basis = Basis(Vector3.UP, i * 2.4) * Basis.from_scale(Vector3.ONE * (h * (1.0 - 0.09 * (i % 3)) / maxf(ab.size.y, 0.01)))
