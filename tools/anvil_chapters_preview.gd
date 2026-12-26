@@ -64,6 +64,9 @@ func _go() -> void:
 			return _end()
 	_say("played to the end in %.1f min" % ((_clock - total) / 60.0), true)
 	await _seconds(4.0)
+	while StoryScene.busy(_world):  # the home light's own film
+		await get_tree().physics_frame
+		await _picture("film")
 	_say("Lumi stands free at the end", not bool(_trail.get("seat").call("taken")) or last != str(mine[mine.size() - 1]))
 	_end()
 

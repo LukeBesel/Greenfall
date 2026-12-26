@@ -519,6 +519,29 @@ static func _hangar(b: KitMesh.Builder, state: String) -> void:
 	b.box("concrete", Vector3(6.0, 0.3, 3.3), _x(Vector3(0, 0, z0 + 1.62), Vector3(5.2, 0, 0)), 0.035)
 	b.decal("chevrons", Vector2(2.0, 1.0), _x(Vector3(0, 0.166, z0 + 1.6), Vector3(-84.8, 0, 90)))
 	_clutter(b, state, [Vector3(6.6, 0, 4.6), Vector3(-6.8, 0, -3.0)], Vector3(4.2, 0, 7.6), [Vector3(-4.0, 0, 7.4)])
+	_hangar_benches(b, broken)
+
+
+## Workbenches and stores down both sides. They also keep Lumi off the foot of the curved wall: there
+## the shell comes down to his head, and no camera behind him or above him had room to see him.
+static func _hangar_benches(b: KitMesh.Builder, broken: bool) -> void:
+	var body: String = "rusty" if broken else "paint:accent"
+	for sx: float in [-1.0, 1.0]:
+		for k: int in 4:
+			var t := _x(Vector3(sx * 4.22, 0.3, 3.45 - 2.45 * k), Vector3(0, -90.0 * sx, 0))
+			if (k + int(sx > 0.0)) % 3 == 2:  # a store between two benches
+				b.box("dark_steel", Vector3(2.2, 0.12, 1.1), t * _x(Vector3(0, 0.06, 0)), 0.02)
+				for c: int in 2:
+					KitProps.crate(b, t * _x(Vector3(-0.55 + c * 1.1, 0.12, 0), Vector3(0, 4.0 - 7.0 * c, 0)), Vector3(0.96, 0.62, 0.92))
+				KitProps.crate(b, t * _x(Vector3(-0.3, 0.74, -0.08), Vector3(0, -9.0, 0)), Vector3(0.8, 0.45, 0.72))
+				continue
+			for d: int in 3:  # three cabinets under one steel top
+				var c := t * _x(Vector3((d - 1) * 0.76, 0.46, 0))
+				b.box(body if d != 1 else "dark_steel", Vector3(0.73, 0.8, 0.92), c, 0.03)
+				b.box("dark_steel", Vector3(0.4, 0.05, 0.05), c * _x(Vector3(0, 0.24, 0.48)), 0.01)
+			b.box("dark_steel", Vector3(2.3, 0.07, 1.06), t * _x(Vector3(0, 0.9, 0.02)), 0.02)
+			b.box("dark_steel", Vector3(0.34, 0.2, 0.24), t * _x(Vector3(-0.7, 1.03, 0.2), Vector3(0, 12, 0)), 0.03)  # a vice
+			b.box(body, Vector3(0.55, 0.24, 0.3), t * _x(Vector3(0.55, 1.05, 0.0), Vector3(0, -14, 0)), 0.03)  # a toolbox
 
 
 static func _tank_farm(b: KitMesh.Builder, state: String) -> void:
