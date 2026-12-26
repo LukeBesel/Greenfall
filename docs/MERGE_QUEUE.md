@@ -188,6 +188,7 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-road-folk` a660d6ab1 | riders by the road stand off the race courses |
 | Dell, `team/playtest-bugs-tidewell-two` 22421465c | letters and pages wait until the map or the pause menu is closed |
 | Dell, `team/playtest-tests-rime` 37a7e46fd, `team/playtest-anvil-animals` 1d431ecda | tests only |
+| Dell, `team/playtest-base-lines` fbe733b11 | Juno has words of his own at all 37 bases of Ochre, Tidewell and Anvil |
 | The lead, `team/garden` dc7088d8c (PR 444) | the bell over Rime's kettle garden is clear glass |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
