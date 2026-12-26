@@ -233,6 +233,33 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-texts-english` 44535fb5f (PR 508) | plainer English |
 | `team/astra-autoplay-bridge` e05970f6e (PR 509) | the test player crosses the Wend Bridge |
 | `team/astra-parts-flow` 0b8dd2690 (PR 510) | report: where the Parts go |
+| `team/astra-texts-asian` 3b5dca8a2 (PR 511) | clearer Japanese, Chinese and Portuguese |
+| `team/astra-long-words` 69ed0131a (PR 512) | shorter labels at 1280x720 |
+| `team/astra-bugs-tidewell` b9a1e8012 (PR 513) | the sled can be used beside a job spot with nothing to do |
+| `team/astra-texts-german` c946ae559 (PR 514) | clearer German, Spanish and French |
+| `team/astra-goal-hands` f67d6b284 (PR 515) | seven Anvil goals the player chooses himself |
+| `team/astra-bugs-anvil` e2545b690 (PR 516) | Engine Nine comes back with its wagons |
+| `team/astra-find-guide` ef4334b27 (PR 517) | the guide shows the find the card names |
+| `team/astra-small-costs` 7aaf99fef (PR 518) | less copying in the crew's tick |
+| `team/astra-only-by-colour` f5f6d31aa (PR 519) | map points, clocks and changed keys told apart by shape |
+| `team/astra-docs-true` 8afb414d5 (PR 520) | a current start page |
+| `team/astra-dead-code` 8ccccde8a (PR 521) | report: unused code |
+| `team/astra-anvil-guide-test` d687b9a74 (PR 522) | test for both kinds of Juno's lines |
+| `team/astra-quiet-anvil` 5a793587b (PR 523) | more room for WREN on Anvil |
+| `team/astra-nothing-as-bool` 76989e737 (PR 525) | no crash while a world's state is missing |
+| `team/astra-after-await` 64ac6458e (PR 526) | old work stops when Lumi leaves |
+| `team/astra-ways-read` 80a96b610 (PR 527) | Juno's directions match the place |
+| `team/astra-empty-answers` 888dd4163 (PR 528) | interrupted yards try again |
+| `team/astra-money-lumps` 862dd2636 (PR 529) | report: Anvil's income bursts |
+| `team/astra-parts-log` 177f6881d (PR 530) | `--parts-log`: Parts by the minute |
+| `team/astra-long-stretches` b55299e15 (PR 531) | report: long percentage goals |
+| `team/astra-locked-tools-say` bf6030f42 (PR 532) | what a locked tool needs |
+| `team/astra-dots-explained` 31556e4af (PR 533) | the robots' signs in the Codex |
+| `team/astra-dance-songs` b2bbb71a6 (PR 534) | every song has a dance |
+| `team/astra-quiet-rime-tidewell` a0729f439 (PR 535) | two reminders only when asked |
+| `team/astra-empty-screens` 688a51b48 (PR 536) | empty lists say what to do next |
+| `team/astra-pad-only` d845b0f6a (PR 537) | report: controller only |
+| `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
 | `team/bot-bodies` 869ddd644 (PR 493) | robots near Lumi have a body as wide as they look and go round him, each other and things |
