@@ -303,6 +303,13 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-focus-order` ec5cc8d18 (PR 579) | controller focus stays on the purchase, the playing disc and the confirmation |
 | `team/astra-radio-hidden-words` 423730bec (PR 580) | a list of what the quiet radio strip leaves out (a document) |
 | `team/astra-evenings-others` 4c21ae10f (PR 581) | trade signs at eight evening gatherings on Ochre and Rime |
+| `team/astra-late-hands` cb920fd7d (PR 582) | a personal goal in three late cleaning stretches (Ochre, Tidewell, Rime) |
+| `team/astra-aside-far-favour` fc374ffcd (PR 583) | a quiet goal card mentions a favour waiting at another base |
+| `team/astra-one-hand` 84a78fe57 (PR 584) | rebound mouse buttons and Juno's modes by keyboard |
+| `team/astra-throw-line-place` 712029422 (PR 585) | what each yard game really unlocks |
+| `team/astra-place-chats-two` 3184f5d82 (PR 586) | ten small jokes beside the right landmark |
+| `team/astra-missing-tests-two` ccd403ea4 (PR 587) | ten tests for town and wake details |
+| `team/astra-favour-rewards-seen` d2edc46cc (PR 588) | what each of the 32 favours gives (a document) |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
