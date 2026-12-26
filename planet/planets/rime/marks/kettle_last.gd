@@ -33,7 +33,7 @@ func stand() -> void:
 		Props.flag(b, int(teams[k]), foot * Transform3D(Basis(Vector3.UP, -PI * 0.5 + 0.3 * sin(k * 1.7)), Vector3.ZERO))
 	Props.ring(b, "paint:#c9432e", on_strip(_rows, START - LANE_FROM).translated_local(Vector3(0, 0.05, 0)), 0.42, 0.5, 26)
 	shown(b)
-	_kettle = Props.loose(0, body)
+	_kettle = Props.loose(0, stage)  # not under body: in play() the flags rise, the kettle has stood here all the time
 	words("1", Vector3(0.0, 0.13, 0.29), 0.17, 0.2, Color(0.16, 0.18, 0.22), _kettle)
 	use_at(at, _words, _play_it, 3.0)
 	var n: int = int(state().get("played", 0))
@@ -46,8 +46,9 @@ func _stop(n: int) -> Vector2:
 	return Vector2(TARGET - LANE_FROM, 0.0) + STOPS[maxi(n - 1, 0) % STOPS.size()]
 
 
+## turn 0: its number to the yard, as it stood in kettle_one.gd.
 func _put(s: float, x: float, turn: float) -> void:
-	_kettle.transform = on_strip(_rows, s, x) * Transform3D(Basis(Vector3.UP, turn), Vector3(0, 0.02, 0))
+	_kettle.transform = on_strip(_rows, s, x) * Transform3D(Basis(Vector3.UP, PI + turn), Vector3(0, 0.02, 0))
 
 
 func play() -> void:

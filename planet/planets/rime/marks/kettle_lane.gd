@@ -17,11 +17,6 @@ func plan() -> void:
 		keep_free("ice%d" % int(m), beside(0, m, 0.0, 0.0), Vector2(LANE_HALF + 0.5, 2.4))
 
 
-## Lumi comes to it at its near end.
-func stand_point() -> Variant:
-	return at.origin
-
-
 func stand() -> void:
 	set_stage()
 	_rows = on_stage(strip(0, LANE_FROM + 2.0, LANE_TO, 0.0))
