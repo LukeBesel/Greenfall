@@ -12,6 +12,9 @@
   "shaders": [
     "res://planet/planets/ochre/ochre_land_mark.gdshader"
   ],
+  "later_shaders": [
+    {"ao_enabled":true,"emission_enabled":true,"emission_operator":1,"metallic_texture_channel":2,"normal_enabled":true,"roughness_texture_channel":1}
+  ],
   "film_shaders": [
     "res://story/finish/ochre_finish_dust.gdshader",
     "res://story/finish/ochre_finish_glint.gdshader",

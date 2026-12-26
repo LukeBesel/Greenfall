@@ -302,8 +302,8 @@ func _audit() -> void:
 		for item: Variant in ShaderPreheat._of_planet(races.planet):
 			_known[0][Audit._name_of(item)] = true
 		var own: Dictionary = PlanetFiles.read(races.planet, "preload.json")
-		for item: String in own.get("later_shaders", []):
-			_known[0][item] = true
+		for item: Variant in own.get("later_shaders", []):
+			_known[0][Audit._name_of(item)] = true
 		for key: String in own.get("later_layouts", {}):
 			(_known[1].get_or_add(key, []) as Array).append_array(own["later_layouts"][key])
 	var now: Dictionary = {}

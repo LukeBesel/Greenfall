@@ -40,6 +40,7 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 	host.add_child(wind)
 	var band: Node3D = (load("res://planet/planets/tidewell/tide_band.gd") as GDScript).new()
 	band.set("field_out", node)
+	band.set("mail", mail)
 	host.add_child(band)
 	var sea: Node3D = (load("res://planet/planets/tidewell/sea_life.gd") as GDScript).new()
 	sea.set("grove", grove)
