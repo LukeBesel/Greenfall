@@ -16,6 +16,10 @@ const SHADER: Shader = preload("res://art/models/outpost/outpost_pad.gdshader")
 const GROUP: StringName = &"outpost_pad"
 const LIGHT_ON := Color(1.0, 0.74, 0.42)
 
+const HALF_M: float = 10.5
+const SLAB_M: float = 0.07   # the slabs' top in the mesh
+const KERB_M: float = 0.125  # the kerb stones'
+
 static var _mesh: Mesh
 static var _deck: Dictionary = {}  # variant -> ShaderMaterial
 static var _lens: Dictionary = {}  # powered -> StandardMaterial3D
@@ -92,6 +96,20 @@ static func build(variant: String = "start", lot: int = 0) -> Node3D:
 	root.add_child(mi)
 	_apply(mi, false)
 	return root
+
+
+## How far the drawn slabs (or the kerb round them) stand over the walk surface at a world spot, 0 off
+## every pad. Lumi hovers over that; an animal's feet would be in the concrete.
+static func stand_height(tree: SceneTree, at: Vector3) -> float:
+	for n: Node in tree.get_nodes_in_group(GROUP):
+		var mi := n as MeshInstance3D
+		if mi == null or not mi.is_visible_in_tree():
+			continue
+		var p: Vector3 = mi.to_local(at)
+		var d: float = maxf(absf(p.x), absf(p.z))
+		if d < HALF_M and absf(p.y) < 0.6:
+			return maxf((KERB_M if d > HALF_M - 0.6 else SLAB_M) - p.y, 0.0)
+	return 0.0
 
 
 static func _apply(mi: MeshInstance3D, on: bool) -> void:

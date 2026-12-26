@@ -27,12 +27,19 @@ func after_each() -> void:
 	HubPlan.reload()
 
 
-## The route as it was: nine bases on the story, then the answer (with or without the mail before it).
+## The route as it was: nine bases on the story, then the answer (with or without the mail before it,
+## in one piece behind base 9).
 func _route(mail: bool) -> Array:
-	return PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"])).filter(func(id: String) -> bool:
+	var ids: Array = PlanetSteps.objectives([], "tidewell").map(func(d: Dictionary) -> String: return str(d["id"])).filter(func(id: String) -> bool:
 		if id in ["hub_fly_10", "hub_wake_10", "hub_fly_11", "hub_wake_11", "hub_fly_12", "hub_wake_12"]:
 			return false
-		return mail and id.begins_with("tw_mail_") or not NEW.any(func(pre: String) -> bool: return id.begins_with(pre)))
+		return not NEW.any(func(pre: String) -> bool: return id.begins_with(pre)))
+	var at: int = ids.find("tw_dredger_4") + 1
+	for d: Dictionary in PlanetSteps.objectives([], "tidewell"):
+		if mail and str(d["id"]).begins_with("tw_mail_"):
+			ids.insert(at, str(d["id"]))
+			at += 1
+	return ids
 
 
 func _awake(sites: Array) -> void:
@@ -64,6 +71,29 @@ func test_a_save_between_the_last_base_and_the_radio_goes_to_the_mail_boat() -> 
 	assert_eq(card.current()["id"], "tw_mail_boat")
 	assert_eq(_money(), [500.0, 5.0], "nothing is paid for what was done before")
 	assert_eq(_again().current()["id"], "tw_mail_boat", "and it stays there")
+
+
+## The boat's round stood after base 9 as one piece. Asked for base 9, such a save is sent to the boat
+## first and sails the legs in their order.
+func test_a_save_from_before_the_mail_was_split_starts_with_the_boat() -> void:
+	_awake(range(1, 8))
+	var card: Objectives = _load(true, "hub_wake_9")
+	assert_eq(card.current()["id"], "tw_mail_boat")
+	var seen: Array = []
+	while seen.size() < 12 and str(card.current()["id"]) != "hub_fly_9":
+		var def: Dictionary = card.current()
+		seen.append(def["id"])
+		GameState.stats[def["key"]] = 99
+		card._catch_up()
+	assert_eq(seen.slice(0, 5), ["tw_mail_boat", "tw_mail_reef", "tw_mail_quay", "tw_mail_ferry", "tw_mail_barge"])
+	assert_does_not_have(seen, "hub_wake_8", "a base that is awake is not asked for")
+
+
+## In the middle of the round, at the leg to Pim's Hill, all bases to the ninth awake: it goes on there.
+func test_a_save_in_the_middle_of_the_round_goes_on_with_its_leg() -> void:
+	_awake(range(1, 9))
+	GameState.stats = {"hubs_seen": 8, "hubs_woken": 8, "tw_mail_boat": 1, "tw_mail_leg_1": 8, "tw_mail_leg_2": 8, "tw_mail_leg_3": 7, "tw_mail_leg_4": 9, "tw_mail_leg_5": 2}
+	assert_eq(_load(true, "tw_mail_hill").current()["id"], "tw_mail_hill")
 
 
 func test_a_save_after_the_first_mail_round_goes_to_tern_rocks() -> void:
@@ -113,7 +143,7 @@ func test_one_side_base_awake() -> void:
 	for site: int in [9, 10, 11]:
 		_awake(range(1, 9) + [site])
 		var card: Objectives = _load(true, "tw_answer")
-		assert_eq(card.current()["id"], "hub_fly_11" if site == 9 else "hub_fly_10", "site %d is awake" % site)
+		assert_eq(card.current()["id"], "tw_song_boat" if site == 9 else "hub_fly_10", "site %d is awake" % site)
 		for other: int in [9, 10, 11]:
 			var wake: Dictionary = _def(card, "hub_wake_%d" % (other + 1))
 			assert_eq(card.value_of(wake) >= card.target_of(wake), other == site, "%d awake, %s" % [site, wake["id"]])
@@ -159,7 +189,7 @@ func test_a_ferry_that_is_left_out_is_passed_at_once() -> void:
 	var card: Objectives = _load(true, "tw_answer")
 	card.step = _at(card, "tw_lost_log")
 	_leave_out(card, ["lost_run"])
-	assert_eq(card.current()["id"], "hub_fly_12")
+	assert_eq(card.current()["id"], "tw_answer")
 
 
 func test_chapters_left_out_before_their_turn_are_passed_when_it_comes() -> void:

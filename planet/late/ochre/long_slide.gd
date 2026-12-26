@@ -207,7 +207,7 @@ static func _ribs(parent: Node3D, glass_end: float) -> void:
 				3:
 					sk._vert(i0 + z, -d, 0.2)
 					sk._vert(i0 - z, -d, 0.2)
-		sk._rows(base, 2, segs + 1, face != 3 and face != 0 and false)
+		sk._rows(base, 2, segs + 1, face == 0 or face == 3)
 	for sx: float in [-1.0, 1.0]:
 		var th2: float = deg_to_rad(40.0) * sx
 		sk.rod(Vector3(0, KEEL, 0), Vector3(sin(th2) * (ro + 0.03), R - cos(th2) * (ro + 0.03), 0), 0.046, 5)

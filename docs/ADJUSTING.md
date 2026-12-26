@@ -66,7 +66,9 @@ Landmark kinds: `water_tower`, `crane`, `tower_crane`, `ferris_wheel`, `radio_ma
 hub where the lake reaches into the town is always built (and named) as a harbour.
 
 Code: `planet/sites/hub_plan.gd` (data and saved state), `planet/sites/hub_purpose.gd` (arrival,
-steps, the wake, the field bench, HUD lines). Check with
+steps, the wake, the field bench, HUD lines). The small card under
+the compass gives one order at a time: while the goal card asks for something else it only names the base, until
+Lumi has begun there (`goal_elsewhere()`, `begun()`; tests/test_base_card.gd). Check with
 `godot --headless --path . -- --fresh --orbit --no-intro --rocket --orbit-hop=9 --hub-dev-chain=3 --hub-report=20 --quit-after=50`
 (`--hub-wake=9,7` wakes hubs for free at start; `--hop-skip` skips the flight; `--hop-shots=PREFIX` saves pictures in a rendered run).
 The rocket hop between hubs and the arrival are `hub_defaults.hop` in the same entry: `leg_s`, `leg_m`,
@@ -315,6 +317,7 @@ current targets, shorter GUT checks and timing a fresh player run.
 | How fast robot bales are sold | `data/robots.json` `haulbug.stats.carry`, `.speed` | 6 bales a trip, 3.6 m/s | One Haul Bug should keep up with about three Scoopies: they clean 150-250 m out, so a trip is long. `--bale-watch` prints `base 1: N waiting` every 30 s. |
 | Length of the day | `data/solar_system.json` `globe_day` (a planet's own `globe_day` block overrides keys) | turn 36 min, day speed 0.7, night speed 1.9, start 0.32 | A full cycle is turn x (0.52 / day speed + 0.48 / night speed) = 35.8 min: 26.7 day, 9.1 night. First dusk (0.76 - start) x turn / day speed = 22.6 min after landing. `night_lift_found` (0.85): how bright nights stay once Glim is found. |
 | How rare looks are | `data/designs.json` `unlock` targets; `data/robot_parts.json` `salvage.clover_one_in` | Bolt 600 bales or 15 robots; clover 1 in 120 finds | Nothing unlocks or drops before a Locker stands (`LockerCabinet.owned()`). |
+| When the later planets open paints and trims for the rocket | `data/ship_style.json` `unlock.planet`, `unlock.clean` | Ochre 5 and 15%, Tidewell 5 and 15%, Rime 3 and 8%, Anvil 4, 12 and 30% | The best clean share ever reached there (kept in the profile), once a Locker stands. Put new looks at the end of a list: the first one is what a new ship wears. |
 | Hexes to clean at a station before its wake | `data/planets.json` `verdance.hub_defaults.clean_hexes`, `clean_before_crew` | Clean 1, build the bench, Bot Bay and robot, then reach 4 total | Each local clear counts once, even when a save already has 4. Gantry Works also needs its outpost. |
 | Goal rewards | `data/goals.json` goal `reward` | | Paid when the step completes. |
 
@@ -468,7 +471,7 @@ frame bursts from the play camera). All listed at the top of tools/feel_probe.gd
 
 ## Odd finds and odd bales
 
-`data/odd_finds.json`. While Lumi scoops, something odd turns up now and then: the first after `first_s` seconds of play, the next after `gap_s` seconds of real scooping (time between two pieces counts up to `work_gap_s`), each once per game. A new one is a line in `finds` (its `line`, and `at` for a fixed place in the order; without `at` it is shuffled) and a builder of the same name in `story/odd_props.gd`; the crate has 24 places, so more needs a fifth board (`OddProps.ROW`, `place()`). The crate stands at `OddFinds.SPOT`. `bales.every` is how many of Lumi's own bales go by between two odd ones. Neither changes a price, a count or a weight. What is painted on things goes in `painted.words` too, so that it is translated. Run `tools/scene_freezes/find_audit.tscn` after adding a model.
+`data/odd_finds.json`. While Lumi scoops, something odd turns up now and then: the first after `first_s` seconds of play, the next after `gap_s` seconds of real scooping (time between two pieces counts up to `work_gap_s`), each once per game. A new one is a line in `finds` (its `line`, and `at` for a fixed place in the order; without `at` it is shuffled) and a builder of the same name in `story/odd_props.gd`; the crate has 24 places, and with more finds they stand closer together. Another planet has finds of its own when it has a `data/planets/<id>/odd_finds.json` (Ochre does; the first lines of `story/odd_finds.gd` say what may be in it). The crate stands at `OddFinds.SPOT`. `bales.every` is how many of Lumi's own bales go by between two odd ones. Neither changes a price, a count or a weight. What is painted on things goes in `painted.words` too, so that it is translated. Run `tools/scene_freezes/find_audit.tscn` after adding a model.
 
 ## Lumi's hop (v11jump)
 `data/patch.json` `jump` holds the hop (Space, or A on a controller; rebindable in Settings > Controls as "Jump").
@@ -583,6 +586,21 @@ telephone, the trolley, the three signs and the wind-up robot beside the road to
 `say` / `take` / `home` are bubbles as in `data/banter.json`, said once a game and only while play is free. Also there: how far and
 fast the trolley rolls (`roll_m`, `speed`), when the telephone rings and stops (`ring_m`, `hush_m`, `again_m`) and how fast the
 robot walks (`speed`; `away_speed` and `away_max_m` while nobody is near). The state is `GameState.flags.road_folk`.
+
+## What wants a lift on the later planets
+
+`data/planets/<id>/road_folk.json` (code `planet/sites/road_folk_lifts.gd`, looks `planet/planets/<id>/road_folk_props.gd`): two old
+things on each later planet, standing on a crate by a road with a sign that names the base they long for. Taken along with E, each
+gets off in the yard of that base. Like the gnome they pay nothing.
+
+| To change | Edit |
+|---|---|
+| Where one waits and where it wants to go | `from`, `to`: the bases' `site` in the planet's `planet.json`; `to` is a far base, and no two on a planet share it |
+| How far from the pad it stands | `out_m` (70 to 175; at Ochre's and Anvil's first base the roads begin only 146 m out). The place itself is looked for once and kept in the save: a road's verge, else any dry open ground |
+| What Lumi and Juno say | `say` (first seen), `take`, `home`: bubbles as in `data/banter.json`, under 60 letters |
+| A new one | an entry in the file, and its looks in the planet's props file: `make(id, home)`, at most 0.45 m to each side, and `move(...)` |
+
+The state is `GameState.flags.road_lifts`. Look at one: `-- --fresh --orbit --no-intro --orbit-planet=ochre --road-folk=boat`, and at home with `--road-folk-home` as well.
 
 ## A new planet (v7planet)
 
@@ -754,7 +772,15 @@ Each treasure has these fields:
 - `kind`: the model, built in `story/treasure_props.gd`.
 - `reveal`: `clean` hides it under the trash until its hex is cleaned; `open` lies in the open.
 - `max_m` (optional): how far from the pad it may lie.
+- `near` (optional): `[x, z]` in metres from the pad, the corner of the base where its place is looked for first.
+- `by` (optional): what it lies by, chosen in `story/treasure_places.gd`: `shore` (a hex that touches the water) or `high` (one of the
+  highest near the base). Always on dry, level ground of the base's own island.
 - `name`, `note` (written on paper on the shelf) and `hint` (shown while it is missing).
+- `lumi` or `juno` (optional): one line of small talk once it is kept (Lumi thinks his, Juno says his).
+
+What other people left at a planet's later bases stands in `data/planets/<id>/treasures.json` with the same fields and an
+`owner`. New ones go to the end of the list: the order is part of where a new game hides them. Their models are in
+`story/things/<id>.gd`, more of them in `story/things/<id>_more.gd`.
 
 Notes follow the story voice in docs/STORY.md: one real person, plain words. Top-level knobs:
 - `glint_m`: how near Lumi must be for the amber glint.
@@ -785,6 +811,15 @@ at a curiosity's level), `robots` how many stand there at each quality preset, `
 the music box, `flags` the bunting's colours. Each town in `towns` (by hub id) has its `layout` (`arc`, `queue`, `ring`), its food
 (`table`), own prop (`extra`), what the robots wear (`hats`), the washing (`line`) and its words; the models are in
 `story/town_evening_props.gd`. The spots are chosen once and saved in `flags.town_evenings`. Checks: `tests/test_fun_parties.gd`.
+
+## The old town clock (after Verdance's ending)
+
+`data/town_clock.json`: once Verdance's ending is over, a stopped street clock stands on a pavement near the Landing Yard. Its four
+figures lie in the streets; put back, they make it run for good. `clock` is how near and how far from the pad it may stand, `ring`
+how far from the clock each figure lies, `from` when its part of the day begins, `notes` its few notes, `cubes` what it pays, once
+(keep it at a curiosity's level). The models are in `story/town_clock_props.gd`. The places are chosen once, off the race
+courses and the town party's ground, and saved in `flags.town_clock`. In any save, `--town-clock=N --town-clock-use=S` shows it. Checks: `tests/test_town_clock.gd`.
+
 ## The true ending (homecoming)
 `data/homecoming.json` shapes the way home past the five worlds: how long each picture is, and per world the
 camera, the sun, how the globe is turned and the rocket's path (its `_doc` explains every key). The other

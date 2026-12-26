@@ -2,6 +2,7 @@ extends GutTest
 ## The Borehole's lamp (planet/planets/rime/jobs/shaft_rules.gd): the way down can be done with the keys, the
 ## ice holds until it is warmed, help comes when it is due, and a save brings everything back.
 
+const Job := preload("res://planet/planets/rime/jobs/shaft.gd")
 const Rules := preload("res://planet/planets/rime/jobs/shaft_rules.gd")
 const D: float = 1.0 / 60.0
 
@@ -103,3 +104,77 @@ func test_a_save_comes_back() -> void:
 	assert_eq([b.y, b.turn, b.ice, b.seen], [57.4, -20.0, r.ice, r.seen])
 	b.read_state({}, true)
 	assert_true(b.open(), "an old save whose base is awake has no ice in the way")
+
+
+class Jobs extends Node:
+	var saved: Dictionary = {"done": []}
+	func _state() -> Dictionary:
+		return saved
+	func _is_due() -> bool:
+		return true
+	func _is_done(k: int) -> bool:
+		return k in (saved["done"] as Array)
+	func _base() -> RimeHubSite:
+		return null
+
+
+class World extends Node3D:
+	var field: RefCounted = RefCounted.new()
+	var patch := Node3D.new()
+	var launching: bool = false
+	var own := Camera3D.new()  # the one that follows Lumi
+	func _init() -> void:
+		add_child(patch)
+		add_child(own)
+
+
+## Lumi at the lever with the lamp half way down, the shaft's own camera on the screen. Its clock is the test's.
+func _at_the_lever(world: World, jobs: Jobs) -> Job:
+	add_child_autofree(world)
+	world.add_child(jobs)
+	world.own.make_current()
+	var job := Job.new()
+	job.setup(jobs, world, step)
+	world.add_child(job)
+	job.set_process(false)
+	job.rules = Rules.new(step)
+	for part: String in ["_o", "_stand", "_lever", "_wheel"]:
+		var n := Node3D.new()
+		job.add_child(n)
+		job.set(part, n)
+	job._build_hole()
+	job._set = Job.ShaftSet.new()
+	job._o.add_child(job._set)
+	job._take()
+	job._set.cam = Camera3D.new()
+	job._set.add_child(job._set.cam)
+	job._set.cam.make_current()
+	job.mode = Job.DOWN
+	return job
+
+
+func test_the_map_over_the_shaft_gives_the_screen_back_to_lumi() -> void:
+	var world := World.new()
+	var job: Job = _at_the_lever(world, Jobs.new())
+	var map := GlobeView.new()
+	map.world_root = world
+	world.add_child(map)
+	map.is_open = true
+	map._set_handheld(true)
+	assert_ne(get_viewport().get_camera_3d(), job._set.cam, "the map has a camera of its own")
+	job._process(D)
+	assert_eq(job.mode, Job.AWAY, "he lets go under the map")
+	map.close_view()
+	job._process(D)
+	assert_eq(get_viewport().get_camera_3d(), world.own, "the map closes, and there is Lumi again")
+
+
+func test_a_last_ride_cut_short_still_warms_the_hole() -> void:
+	var jobs := Jobs.new()
+	var job: Job = _at_the_lever(World.new(), jobs)
+	jobs.saved["done"] = [0, 1, 2, 3, 4]
+	job._go(Job.END)
+	(job.world as World).own.make_current()  # a film or the map took the screen
+	job._process(D)
+	assert_eq(job.mode, Job.AWAY)
+	assert_eq(job._hole.get_shader_parameter("warm"), 1.0, "all five are read: the shaft is warm from now on")

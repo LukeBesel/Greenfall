@@ -19,7 +19,7 @@
         {
           "id": "night_sun", "name": "The Night Sun", "model": "res://planet/late/ochre/night_sun.gd", "base": 0,
           "desc": "A tower that keeps the light of two suns and gives it back at night.",
-          "pos": [-73.5, 26.5], "size": [36.0, 36.0], "board": [-16.0, 8.0],
+          "pos": [-73.5, 26.5], "size": [36.0, 36.0], "board": [-8.7, 12.2],
           "sketch": [[0.32, 0.06, 0.42, 0.7], [0.68, 0.06, 0.58, 0.7], [0.36, 0.3, 0.64, 0.3], [0.39, 0.5, 0.61, 0.5], [0.33, 0.12, 0.63, 0.3, 0.38, 0.5, 0.59, 0.7], [0.34, 0.7, 0.66, 0.7], [0.4, 0.82, 0.43, 0.75, 0.5, 0.72, 0.57, 0.75, 0.6, 0.82, 0.57, 0.89, 0.5, 0.92, 0.43, 0.89, 0.4, 0.82], [0.1, 0.06, 0.9, 0.06]],
           "stages": [
             {"name": "The Footing", "desc": "A round stone base, and the first steel above it.", "cost": {"cubes": 200000000}, "caption": "That is a deep hole for a lamp."},
@@ -43,7 +43,7 @@
           "id": "long_slide", "name": "The Long Slide", "model": "res://planet/late/ochre/long_slide.gd", "base": 0,
           "desc": "A glass slide from the top of the Night Sun down to the yard. Lumi can ride it as often as he likes.",
           "needs": {"work": "night_sun", "stage": 3},
-          "pos": [-73.5, 26.5], "size": [10.0, 30.0], "clear": [[0.0, 33.0, 10.0, 34.0], [-10.0, 16.0, 20.0, 36.0]], "board": [-16.0, 8.0],
+          "pos": [-73.5, 26.5], "size": [10.0, 30.0], "clear": [[0.0, 33.0, 10.0, 34.0], [-10.0, 16.0, 20.0, 36.0]], "board": [-8.7, 12.2],
           "sketch": [[0.2, 0.08, 0.2, 0.9], [0.3, 0.08, 0.3, 0.9], [0.14, 0.86, 0.36, 0.86], [0.3, 0.84, 0.44, 0.76, 0.42, 0.68, 0.26, 0.62, 0.12, 0.55, 0.13, 0.47, 0.28, 0.43, 0.46, 0.38, 0.6, 0.24, 0.76, 0.14, 0.92, 0.12], [0.55, 0.28, 0.55, 0.08], [0.74, 0.15, 0.74, 0.08], [0.05, 0.08, 0.95, 0.08]],
           "stages": [
             {"name": "The Slide", "desc": "Amber and teal glass all the way down, and a lift to the top.", "cost": {"cubes": 600000000}, "caption": "I would hold on, if I had hands."},
@@ -105,7 +105,7 @@
       ]
     },
     "rime": {
-      "_prices": "23 Dec 2026, read from the planets thread's newest play (play_R.log, minutes 170 to 173): with all 11 main bases awake Rime earns 2.5 to 4M Ice a minute and 17M lie in the purse, so 4M a minute is counted. First stage 5 minutes, last ones 25 to 30, all nine 595M or about 2.5 hours. A short reading: look again after a longer play. No Parts: late players lack them.",
+      "_prices": "23 Dec 2026, read from the planets thread's newest play (play_R.log, minutes 170 to 173): with all 11 main bases awake Rime earns 2.5 to 4M Ice a minute and 17M lie in the purse, so 4M a minute is counted. First stage 5 minutes, last ones 25 to 30, all nine 550M or about 2.5 hours. A short reading: look again after a longer play. No Parts: late players lack them.",
       "_places": "From --late-works-probe: free, nearly flat ground round the camp's plateau, clear of the Museum, the heat pipes and the camp's buildings. The bobsled run needs 92 x 70 m and lies on the open side; its landing faces the yard.",
       "opens": {"bases": "main"},
       "lines": ["We have more ice than Rime does, Lumi. That cannot be right.", "The old crew pinned three drawings to the pad. Not work. Things they wished for."],
@@ -150,7 +150,7 @@
           "pos": [-66.0, 59.5], "size": [92.0, 70.0], "clear": [], "board": [-7, 16],
           "sketch": [[0.12, 0.08, 0.16, 0.84], [0.28, 0.08, 0.24, 0.84], [0.14, 0.3, 0.26, 0.44], [0.15, 0.5, 0.25, 0.64], [0.1, 0.84, 0.3, 0.84, 0.2, 0.96, 0.1, 0.84], [0.28, 0.78, 0.6, 0.76, 0.84, 0.68, 0.88, 0.56, 0.74, 0.5, 0.48, 0.5, 0.36, 0.42, 0.42, 0.32, 0.62, 0.28, 0.86, 0.26, 0.92, 0.16, 0.78, 0.1, 0.4, 0.1], [0.5, 0.74, 0.5, 0.52], [0.7, 0.7, 0.7, 0.52], [0.6, 0.48, 0.6, 0.3], [0.04, 0.06, 0.96, 0.06]],
           "stages": [
-            {"name": "The Run", "desc": "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard.", "cost": {"cubes": 60000000}, "caption": "They drilled down for years. You can go down in forty seconds."},
+            {"name": "The Run", "desc": "A start house on a derrick tower, a lift, and 485 metres of banked blue ice, through a block of ice and down to the yard.", "cost": {"cubes": 15000000}, "caption": "They drilled down for years. You can go down in forty seconds."},
             {"name": "The Night Dress", "desc": "Lamps frozen into the ice walls, lanterns on the trestles, flags, and a small grandstand with guests made of snow.", "cost": {"cubes": 100000000}, "caption": "The crowd is cold, but they mean well.", "hour": 0.92}
           ]
         }

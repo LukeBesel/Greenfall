@@ -275,12 +275,58 @@ func test_undo_and_start_again() -> void:
 	assert_eq((hall.state["undo"] as Array).size(), 0)
 
 
+## It goes down for 0.7 s after it came to rest; the bell and the sign answer already.
+func test_a_block_called_back_while_it_sinks_stays_in_sight() -> void:
+	_open()
+	_to_board(4)
+	for m: Array in hall.boards[4]["way"].slice(0, 5):
+		hall.push(m[0], m[1])
+		for i: int in 80:
+			hall._live(0.05)
+			if not hall._any_moves():
+				break  # at once when it lies: the hole has only begun to take it
+		if (hall.state["at"] as Array).any(func(c: int) -> bool: return c < 0):
+			break
+	var i: int = (hall.state["at"] as Array).find_custom(func(c: int) -> bool: return c < 0)
+	assert_gt(i, -1, "one block lies in the hole")
+	hall._ring()
+	assert_true(int(hall.state["at"][i]) >= 0, "the bell takes it out")
+	await wait_seconds(1.0)
+	_run()
+	var node: Node3D = hall._blocks[i]["node"]
+	assert_true(node.visible, "it is on the board again, and not only to bump into")
+	assert_almost_eq(node.position.y, 0.0, 0.01)
+
+
+## The marks of the board that hold their block.
+func _covered() -> int:
+	return (hall._b["marks"] as Array).filter(func(m: Dictionary) -> bool: return Hall.Rules.filled(hall._b, hall.state["at"], m)).size()
+
+
+func test_a_block_pushed_off_its_mark_is_taken_back_from_the_card() -> void:
+	_open()
+	_to_board(4)
+	var seen: Array[int] = []
+	for m: Array in hall.boards[4]["way"].slice(0, -1):
+		hall.push(m[0], m[1])
+		_run()
+		seen.append(hall.counted("rime_hall_5"))
+		assert_eq(seen[-1], _covered())
+	assert_eq(seen.max(), 1, "never full before the last push")
+	hall._ring()
+	for i: int in 12:
+		hall._ring()
+		_run()
+	assert_eq(hall.counted("rime_hall_5"), 0, "and nothing is left when all was taken back")
+
+
 func test_a_full_board_counts_once_and_the_hall_grows() -> void:
 	_open()
 	_to_board(2)
 	assert_eq(hall._hall_stage, 2)
 	for m: Array in hall.boards[2]["way"]:
-		assert_eq(hall.counted("rime_hall_3"), 0)
+		assert_eq(hall.counted("rime_hall_3"), _covered(), "the card counts along")
+		assert_lt(hall.counted("rime_hall_3"), 2)
 		hall.push(m[0], m[1])
 		_run()
 	assert_eq(hall.counted("rime_hall_3"), 2)
