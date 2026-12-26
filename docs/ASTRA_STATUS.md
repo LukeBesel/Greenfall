@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:16 UTC
+26 December 2026 · 10:17 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -88,7 +88,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G90 · calm-setting | `team/astra-calm-setting` | claimed | — | None, starting at `31e8c85eb` | A table; each repair with the switch the neighbours use | None |
 | G91 · empty-screens | `team/astra-empty-screens` · [688a51b48](https://github.com/LukeBesel/Greenfall/commit/688a51b48eeec179b708c47f8b79783f282c26b1) | CODE READY | [#536](https://github.com/LukeBesel/Greenfall/pull/536) | Checked five surfaces, first CD rules, empty and missing crew snapshots, 48 translations, markers, glyphs, font metrics and second read. | Needs Godot, Python extraction, UI suites and narrow High/Low screens, quit/load and return. | None |
 | G92 · sound-pairs | `team/astra-sound-pairs` · [46f63ff17](https://github.com/LukeBesel/Greenfall/commit/46f63ff17880b1e5542a748cd649eee2dcf35532) | CODE READY | [#539](https://github.com/LukeBesel/Greenfall/pull/539) | 18 rows, 109 source ranges, 52 plans, 19 Anvil shows, queue and promotion paths checked. Second read. No audio edits. | No engine or playback. Listen to paid builds and hex+Lumi level cues with --sound-log. Run audio neighbours. | None |
-| G59 · wind-down | `team/astra-wind-down` | claimed | — | None, starting at `31e8c85eb` | One line each, true for a save with everything done too | None |
+| G59 · wind-down | `team/astra-wind-down` · [d26dd3ea0](https://github.com/LukeBesel/Greenfall/commit/d26dd3ea06b9be95519de92eb78b7ebfe88b71e7) | CODE READY | [#540](https://github.com/LukeBesel/Greenfall/pull/540) | Two reads, 6 one-shot offers and 36 translations. Matched replay gate and Codex. 58 static calls and UID checks. | Needs busy and quiet five-minute windows, GUT, extraction, completed save, travel and High/Low. Uses Juno because paid goals are gone. | None |
 | G60 · radio-more | `team/astra-radio-more` | claimed | — | None, starting at `31e8c85eb` | Never during a film, a race or a job; six translations | None |
 | G27 · bugs-rime-end | `team/astra-bugs-rime-end` | claimed | — | None, starting at `31e8c85eb` | as above | None |
 | X01 · parts-travel | `team/astra-parts-travel` | claimed | — | None, starting at `31e8c85eb` | Parts travel claim at ui/system_map.gd:764. Check local and legacy wallets, no save or icon edits, six languages and regression. | None |
