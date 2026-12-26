@@ -64,6 +64,7 @@ func test_the_four_come_after_the_original_thirteen_and_outside_the_letter() -> 
 		assert_eq(d["kind"], KINDS[i], id)
 		assert_eq(d["reveal"], "clean", id)
 		assert_eq((d["near"] as Array).size(), 2)
+		assert_string_contains(str(d["hint"]), "After Rime's story,")
 		assert_string_contains(str(d["hint"]), str(HubPlan.entry(PID, SITES[i])["name"]))
 		assert_lt(str(d["note"]).length(), 120)
 		assert_true(Treasures.keep(id))

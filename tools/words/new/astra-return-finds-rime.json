@@ -31,13 +31,13 @@
     "pt_BR": "Sua vez, Lumi. Eu jogo com os parafusos.",
     "zh_CN": "该你走了，Lumi。我用螺栓。"
   },
-  "Look for a glint at Ice Road Halt.": {
-    "de": "Achte am Eisstraßenhalt auf ein Funkeln.",
-    "es": "Busca un destello en la Parada del Camino de Hielo.",
-    "fr": "Cherche un éclat à la Halte de la route gelée.",
-    "ja": "氷の道の停留所で光るものを探そう。",
-    "pt_BR": "Procure um brilho na Parada da Estrada de Gelo.",
-    "zh_CN": "到冰路驿站找找闪光的东西。"
+  "After Rime's story, look for a glint at Ice Road Halt.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte am Eisstraßenhalt auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en la Parada del Camino de Hielo.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat à la Halte de la route gelée.",
+    "ja": "Rimeの物語が終わったら、氷の道の停留所で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho na Parada da Estrada de Gelo.",
+    "zh_CN": "Rime的故事结束后，到冰路驿站找找闪光的东西。"
   },
   "The winch hand": {
     "de": "Der Windenführer",
@@ -71,13 +71,13 @@
     "pt_BR": "Três cores de tinta. Essa chave trabalhou bastante.",
     "zh_CN": "三种颜色的漆。这把扳手可真忙。"
   },
-  "Look for a glint at Derrick Nine.": {
-    "de": "Achte bei Bohrturm Neun auf ein Funkeln.",
-    "es": "Busca un destello en la Torre Nueve.",
-    "fr": "Cherche un éclat au Derrick Neuf.",
-    "ja": "第九掘削塔で光るものを探そう。",
-    "pt_BR": "Procure um brilho na Torre Nove.",
-    "zh_CN": "到九号钻塔找找闪光的东西。"
+  "After Rime's story, look for a glint at Derrick Nine.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte bei Bohrturm Neun auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en la Torre Nueve.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat au Derrick Neuf.",
+    "ja": "Rimeの物語が終わったら、第九掘削塔で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho na Torre Nove.",
+    "zh_CN": "Rime的故事结束后，到九号钻塔找找闪光的东西。"
   },
   "The ice sorter": {
     "de": "Der Eissortierer",
@@ -111,13 +111,13 @@
     "pt_BR": "Em qual funil vai o pote?",
     "zh_CN": "罐子该放进哪个料斗？"
   },
-  "Look for a glint at Melt Works.": {
-    "de": "Achte im Schmelzwerk auf ein Funkeln.",
-    "es": "Busca un destello en la Planta de Deshielo.",
-    "fr": "Cherche un éclat à l’Usine de Fonte.",
-    "ja": "融氷工場で光るものを探そう。",
-    "pt_BR": "Procure um brilho na Usina de Degelo.",
-    "zh_CN": "到融冰厂找找闪光的东西。"
+  "After Rime's story, look for a glint at Melt Works.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte im Schmelzwerk auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en la Planta de Deshielo.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat à l’Usine de Fonte.",
+    "ja": "Rimeの物語が終わったら、融氷工場で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho na Usina de Degelo.",
+    "zh_CN": "Rime的故事结束后，到融冰厂找找闪光的东西。"
   },
   "The ferry pilot": {
     "de": "Der Fährmann",
@@ -151,12 +151,12 @@
     "pt_BR": "Eu me guiaria pela lanterna.",
     "zh_CN": "换我就看着提灯开。"
   },
-  "Look for a glint at Ferry Cut.": {
-    "de": "Achte am Fährkanal auf ein Funkeln.",
-    "es": "Busca un destello en el Canal del Transbordador.",
-    "fr": "Cherche un éclat à la Passe du Bac.",
-    "ja": "渡し船の水路で光るものを探そう。",
-    "pt_BR": "Procure um brilho no Canal da Balsa.",
-    "zh_CN": "到渡船水道找找闪光的东西。"
+  "After Rime's story, look for a glint at Ferry Cut.": {
+    "de": "Wenn die Geschichte auf Rime zu Ende ist, achte am Fährkanal auf ein Funkeln.",
+    "es": "Cuando termine la historia de Rime, busca un destello en el Canal del Transbordador.",
+    "fr": "Une fois l'histoire de Rime terminée, cherche un éclat à la Passe du Bac.",
+    "ja": "Rimeの物語が終わったら、渡し船の水路で光るものを探そう。",
+    "pt_BR": "Quando a história de Rime terminar, procure um brilho no Canal da Balsa.",
+    "zh_CN": "Rime的故事结束后，到渡船水道找找闪光的东西。"
   }
 }
