@@ -601,3 +601,35 @@ func test_the_event_clock_waits_for_a_story_film() -> void:
 	film.add_to_group(StoryScene.FILMS)
 	add_child_autofree(film)
 	assert_true(ev._paused())
+
+
+class SurveyWorld extends QuietWorld:
+	var map_open := false
+	var patch: Node3D
+
+	func any_modal_open() -> bool:
+		return false  # the survey is live
+
+	func any_screen_open() -> bool:
+		return map_open
+
+
+func test_the_survey_hides_the_event_so_its_time_waits() -> void:
+	var w := SurveyWorld.new()
+	add_child_autofree(w)
+	w.patch = Node3D.new()
+	w.add_child(w.patch)
+	var ev: WorldEvents = autofree(WorldEvents.new())
+	ev.world = w
+	ev.streak = Streak.new()
+	ev._loaded = true
+	ev.active = {"id": "rain_shower", "left": 10.0}
+	ev._keep_saved()
+	w.map_open = true
+	ev._process(0.25)
+	assert_eq(ev.active["left"], 10.0)
+	assert_eq(WorldEvents.persist_state()["active"]["left"], 10.0)
+	w.map_open = false
+	ev._process(0.25)
+	assert_eq(ev.active["left"], 9.75)
+	assert_eq(WorldEvents.persist_state()["active"]["left"], 9.75)

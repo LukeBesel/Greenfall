@@ -7525,7 +7525,7 @@ msgstr "SERIE"
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1770
+#: player/patch.gd:1786
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
@@ -8415,15 +8415,15 @@ msgstr "Kein freier Roboter kommt dorthin. Versuch es mit einem näheren Hexfeld
 msgid "Robots heading there or working: %d"
 msgstr "Roboter unterwegs oder im Einsatz: %d"
 
-#: robots/sphere/sphere_crew.gd:2587
+#: robots/sphere/sphere_crew.gd:2591
 msgid "%s is free! Back to work."
 msgstr "%s ist frei! Weiter geht’s."
 
-#: robots/sphere/sphere_crew.gd:2609
+#: robots/sphere/sphere_crew.gd:2613
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s steckt im Sand fest! Drück {open_juno}, wähl „Roboter“ und geh zur Markierung „Hilfe“."
 
-#: robots/sphere/sphere_crew.gd:2609
+#: robots/sphere/sphere_crew.gd:2613
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "%s steckt im Schlamm fest! Drück {open_juno}, wähl „Roboter“ und geh zur Markierung „Hilfe“."
 
@@ -10266,96 +10266,96 @@ msgid "CRADLE · SUPPLY"
 msgstr "CRADLE · VERSORGUNG"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:338
+#: systems/events.gd:343
 msgid "north"
 msgstr "nördlich"
 
 #. compass directions fill "%s of you" ("north of you").
-#: systems/events.gd:338
+#: systems/events.gd:343
 msgid "north-east"
 msgstr "nordöstlich"
 
-#: systems/events.gd:339
+#: systems/events.gd:344
 msgid "east"
 msgstr "östlich"
 
-#: systems/events.gd:339
+#: systems/events.gd:344
 msgid "south-east"
 msgstr "südöstlich"
 
-#: systems/events.gd:340
+#: systems/events.gd:345
 msgid "south"
 msgstr "südlich"
 
-#: systems/events.gd:340
+#: systems/events.gd:345
 msgid "south-west"
 msgstr "südwestlich"
 
-#: systems/events.gd:341
+#: systems/events.gd:346
 msgid "west"
 msgstr "westlich"
 
-#: systems/events.gd:341
+#: systems/events.gd:346
 msgid "north-west"
 msgstr "nordwestlich"
 
-#: systems/events.gd:679 systems/lumi_level.gd:286
+#: systems/events.gd:684 systems/lumi_level.gd:286
 msgid "+%d seeds"
 msgstr "+%d Samen"
 
-#: systems/events.gd:829
+#: systems/events.gd:834
 msgid "%d pieces of trash left around the crate"
 msgstr "Noch %d Stück Müll um die Kiste"
 
-#: systems/events.gd:854
+#: systems/events.gd:859
 msgid "Supply crate opened: %s"
 msgstr "Versorgungskiste geöffnet: %s"
 
-#: systems/events.gd:856
+#: systems/events.gd:861
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "Das Leuchtfeuer der Versorgungskiste ist erloschen, und eine Drohne hat sie wieder hochgezogen. Es kommt eine neue."
 
-#: systems/events.gd:943
+#: systems/events.gd:948
 msgid "The rain moves on. It washed up: %s"
 msgstr "Der Regen zieht weiter. Er hat etwas freigespült: %s"
 
-#: systems/events.gd:973 systems/events.gd:1022
+#: systems/events.gd:978 systems/events.gd:1027
 msgid "E   fix %s's hiccup"
 msgstr "E   %s vom Schluckauf befreien"
 
-#: systems/events.gd:1064 systems/events.gd:1095
+#: systems/events.gd:1069 systems/events.gd:1100
 msgid "%s is %d m away"
 msgstr "%s ist %d m entfernt"
 
-#: systems/events.gd:1066 systems/events.gd:1097
+#: systems/events.gd:1071 systems/events.gd:1102
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s hat den Schluckauf selbst abgeschüttelt. Er wirkt verlegen."
 
-#: systems/events.gd:1107 systems/events.gd:1119
+#: systems/events.gd:1112 systems/events.gd:1124
 msgid "%s is fixed and back to work. %s"
 msgstr "%s ist repariert und wieder bei der Arbeit. %s"
 
-#: systems/events.gd:1196
+#: systems/events.gd:1201
 msgid "Wildlife Visit: %s"
 msgstr "Tierbesuch: %s"
 
-#: systems/events.gd:1197
+#: systems/events.gd:1202
 msgid "E   take a photo of the %s"
 msgstr "E   %s fotografieren"
 
-#: systems/events.gd:1238
+#: systems/events.gd:1243
 msgid "%s, %d m away"
 msgstr "%s, %d m entfernt"
 
-#: systems/events.gd:1241
+#: systems/events.gd:1246
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s ist weitergezogen. Taucht irgendwo im Grünen wieder auf."
 
-#: systems/events.gd:1271
+#: systems/events.gd:1276
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Klick! %s ist jetzt in deiner Sammlung. %s"
 
-#: systems/events.gd:1271
+#: systems/events.gd:1276
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Klick! Noch ein schönes Foto: %s. %s"
 

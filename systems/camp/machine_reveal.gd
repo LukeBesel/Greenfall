@@ -109,8 +109,14 @@ func _ready() -> void:
 		d.scale = Vector3.ZERO
 		_dots.append(d)
 	if not _quiet:
-		Audio.play("confirm", 1.0, -3.0)
-		Audio.play("whoosh", 0.8, -8.0)
+		_held = _waiting()
+		if not _held:
+			_cue()
+
+
+func _cue() -> void:
+	Audio.play("confirm", 1.0, -3.0)
+	Audio.play("whoosh", 0.8, -8.0)
 
 
 ## [h4] A thing bought at the workbench had its seven seconds behind the workbench: by the time the
@@ -118,19 +124,20 @@ func _ready() -> void:
 ## starts when the screen closes.
 func _waiting() -> bool:
 	var w: Node = get_parent()
+	if get_tree().paused or Engine.time_scale <= 0.0 or StoryScene.taken(w):
+		return true
 	return w != null and w.has_method("any_modal_open") and bool(w.call("any_modal_open"))
 
 
 func _process(delta: float) -> void:
-	if _t <= 0.0 or _held:
-		var wait: bool = _waiting()
-		if wait:
-			_held = true
-			return
-		if _held:  # the first puff went up behind the screen too
-			_held = false
-			Vfx.burst("dust", target + _up * 0.3, FxPalette.dust(0.5), 1.6)
-			Audio.play("whoosh", 0.8, -8.0)
+	# A menu can open halfway through the trail, too. Resume the pulse
+	# where it was, without playing the start a second time.
+	if _waiting():
+		return
+	if _held:
+		_held = false
+		Vfx.burst("dust", target + _up * 0.3, FxPalette.dust(0.5), 1.6)
+		_cue()
 	_t += delta
 	if DevHooks.has("reveal-hold"):  # screenshots on slow software renders: keep it lit
 		_t = minf(_t, LIFE * 0.5)

@@ -153,3 +153,49 @@ func test_the_light_never_stands_in_the_lens() -> void:
 	assert_eq(BaseReveal.lead(both, Vector3.ZERO, Vector3.FORWARD, eye, bench), Vector3(1, 0, -12), "the one in view")
 	var aside: Array[Vector3] = [Vector3(20, 0, 6)]
 	assert_eq(BaseReveal.lead(aside, Vector3.ZERO, Vector3.FORWARD, eye, bench), bench, "not where nobody looks")
+
+
+class HeardReveal extends MachineReveal:
+	var cues := 0
+
+	func _cue() -> void:
+		cues += 1
+
+
+func test_the_trail_and_its_sound_wait_for_the_view_and_resume_once() -> void:
+	var trail := HeardReveal.new()
+	w.add_child(trail)  # bought at the workbench
+	trail._process(1.0)
+	assert_eq(trail.cues, 0)
+	assert_eq(trail._t, 0.0)
+	w.modal = false
+	trail._process(0.25)
+	assert_eq(trail.cues, 1)
+	var alpha := trail._label.modulate.a
+	w.modal = true
+	trail._process(MachineReveal.LIFE)
+	w.modal = false
+	var film := Node.new()
+	w.add_child(film)
+	film.add_to_group(StoryScene.FILMS)
+	trail._process(MachineReveal.LIFE)
+	film.free()
+	assert_false(trail.is_queued_for_deletion())
+	assert_eq(trail._t, 0.25)
+	assert_eq(trail._label.modulate.a, alpha)
+	trail._process(0.25)
+	assert_eq(trail._t, 0.5)
+	assert_eq(trail.cues, 1, "hearing the first moment once is enough")
+	trail._process(MachineReveal.LIFE - 0.5)
+	assert_true(trail.is_queued_for_deletion())
+
+
+func test_a_second_light_stays_quiet_on_return() -> void:
+	var light := HeardReveal.new()
+	light._quiet = true
+	w.add_child(light)
+	light._process(0.5)
+	w.modal = false
+	light._process(0.5)
+	assert_eq(light.cues, 0)
+	assert_eq(light._t, 0.5)

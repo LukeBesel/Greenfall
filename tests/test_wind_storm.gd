@@ -132,3 +132,50 @@ func test_the_race_storm_never_meets_the_planets_own() -> void:
 		for i: int in 400:
 			w.turn(0.5)
 			assert_false(w.is_storm() or w.coming != "", "calm air after the race")
+
+
+class Survey extends Node3D:
+	var orbit: Node
+	var map_open := false
+
+	func any_screen_open() -> bool:
+		return map_open
+
+
+func test_the_wind_warning_gets_its_seconds_in_view() -> void:
+	var view := Survey.new()
+	add_child_autofree(view)
+	view.orbit = view
+	w._world = view
+	GameState.flags["glim_repaired"] = true
+	w._spells = {"sand_drift": w._spells["sand_drift"]}
+	w.left = 0.0
+	var heard: Array[String] = []
+	w.storm_coming.connect(func(id: String) -> void: heard.append(id))
+	w.turn(0.0)  # paused at the end of a rest
+	assert_true(heard.is_empty())
+	var film := Node.new()
+	view.add_child(film)
+	film.add_to_group(StoryScene.FILMS)
+	w.turn(20.0)
+	assert_true(heard.is_empty(), "no call from Juno under the picture")
+	assert_eq(w.coming, "")
+	assert_false(GameState.flags.has("wind_line"))
+	film.free()
+	w.turn(0.5)
+	assert_eq(heard, ["sand_drift"])
+	w.turn(3.0)
+	view.map_open = true
+	w.turn(PlanetWeather.WARN_S + 1.0)
+	assert_eq(w.coming, "sand_drift")
+	assert_eq(w.left, PlanetWeather.WARN_S - 3.0)
+	assert_false(w.is_storm())
+	view.map_open = false
+	w.turn(PlanetWeather.WARN_S - 3.0)
+	assert_true(w.is_storm())
+	assert_eq(heard.size(), 1, "Juno doesn't repeat himself")
+	assert_eq(GameState.flags.get("wind_line", -1), 0)
+	var before := w.left
+	view.map_open = true
+	w.turn(1.0)
+	assert_eq(w.left, before - 1.0, "a storm already here goes on")

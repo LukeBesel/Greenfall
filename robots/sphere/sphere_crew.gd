@@ -2514,6 +2514,10 @@ func _answer_call(u: Dictionary, z: Dictionary) -> void:
 # --- Loop -------------------------------------------------------------------------------------
 
 func _process(delta: float) -> void:
+	# StoryPause freezes time without pausing the tree. A Haul Bug already
+	# at the scale can unload in _think() without taking another step.
+	if Engine.time_scale <= 0.0:
+		return
 	var ht: int = Hitch.t()
 	tick(delta)
 	_maybe_report()

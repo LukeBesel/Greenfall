@@ -452,3 +452,28 @@ func test_a_conveyor_handoff_transfers_raw_bales_without_paying_early() -> void:
 	assert_almost_eq(total, MANUAL_VALUE + robot_value, 0.001)
 	assert_eq(crew.cashed, 0.0)
 	assert_false(GameState.stats.has("outpost_bales"))
+
+
+func test_the_scale_leaves_a_loose_delivery_until_the_story_resumes() -> void:
+	var sales := GameState._crew_sales
+	GameState._crew_sales = []
+	var pad := station.scale_depot
+	var amount := Currencies.crew_pay(MANUAL_VALUE * pad.sell_factor())
+	var bale := JunkCube.create(BigNum.from_float(MANUAL_VALUE), {})
+	yard.add_child(bale)
+	bale.global_position = pad.global_position
+	bale.set_meta("crew_delivery", true)
+	var pause := StoryPause.new()
+	add_child_autofree(pause)
+	pause.set_paused(true)
+	pad._physics_process(0.0)
+	pause.set_paused(false)
+	assert_eq(pad.cashed, 0)
+	assert_false(bale.claimed)
+	assert_true(GameState.get_currency("cubes").is_zero())
+	pad._physics_process(0.1)
+	pad._physics_process(0.1)
+	assert_eq(pad.cashed, 1)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), amount, 0.001)
+	assert_false(GameState._crew_sales.is_empty())
+	GameState._crew_sales = sales
