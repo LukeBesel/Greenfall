@@ -1644,6 +1644,20 @@ func _at_bay_controls() -> bool:
 	return task.has("_scoopie_offer") or task.has("_haul_offer")
 
 
+## A bale beside the Bot Bay's console, with empty hands: it goes first when Lumi looks at it, or when it is
+## nearer than the console and not behind him. One lying on the console never does.
+func _beats_bay(bale: JunkCube) -> bool:
+	if not carried.is_empty() or not _at_bay_controls():
+		return false
+	var item := (world.get("interactables") as Interactables).nearest(global_position)
+	var bay := ((item["node"] as Node3D).global_position - global_position).slide(up())
+	var to := (bale.global_position - global_position).slide(up())
+	if to.distance_to(bay) < 0.6:
+		return false
+	var ahead := forward().slide(up()).normalized().dot(to.normalized())
+	return ahead > 0.7 or (to.length() < bay.length() and ahead > -0.2)
+
+
 ## The spots where E is the station's, whatever Lumi carries or has at his feet.
 func _at_controls() -> bool:
 	return _at_bay_controls() or Bellford.at_repair_controls(self) or Outposts.at_repair_controls(self) or _at_build_spot()
@@ -1673,6 +1687,8 @@ func pickup_target() -> JunkCube:
 			return _ejected_bale
 		return null
 	var loose := nearest_loose_cube()
+	if loose and _beats_bay(loose):
+		return loose
 	return null if loose and (_bench_first(loose) or _at_controls()) else loose
 
 
