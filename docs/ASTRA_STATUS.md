@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:09 UTC
+26 December 2026 · 12:11 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -126,8 +126,8 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G126 · goal-order-late | `team/astra-goal-order-late` · [d38cd3aeb](https://github.com/LukeBesel/Greenfall/commit/d38cd3aeb8f5ddd7f1260361ece3bc4ebdf8584a) | CODE READY | [#574](https://github.com/LukeBesel/Greenfall/pull/574) | All 112 rows audited. Recomputed 40 marks, 34 intervening tasks, 15 consecutive cleanup steps and each maximum at 704c57109. Checked thresholds and linked code. | Actual late campaign, live card, elapsed play time and rendering. Report only. | Consider an explicit visibility rule for the six Anvil actions. A blanket pay_least bypass brings back the old production goals. |
 | G109 · focus-order | `team/astra-focus-order` | claimed | — | None, starting at `704c57109` | A table with file and line; tests for each repair | None |
 | G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `704c57109` | Test per repair | None |
-| G124 · radio-hidden-words | `team/astra-radio-hidden-words` | claimed | — | None, starting at `704c57109` | Each line with its source and what shows instead | None |
-| G139 · evenings-others | `team/astra-evenings-others` | claimed | — | None, starting at `704c57109` | As tests/test_verdance_evenings.gd | None |
+| G124 · radio-hidden-words | `team/astra-radio-hidden-words` | claimed | — | None, starting at `375a65ce9` | Each line with its source and what shows instead | None |
+| G139 · evenings-others | `team/astra-evenings-others` | claimed | — | None, starting at `375a65ce9` | As tests/test_verdance_evenings.gd | None |
 | G132 · sign-hides-lumi | `team/astra-sign-hides-lumi` | claimed | — | None, starting at `704c57109` | Your camera-pads test, with the panel | None |
 | G136 · test-speed | `team/astra-test-speed` | claimed | — | None, starting at `704c57109` | A table; then the five clearest cases as separate commits | None |
 | G140 · codex-tone | `team/astra-codex-tone` | claimed | — | None, starting at `704c57109` | Six languages; no fact changed | None |
