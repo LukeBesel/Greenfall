@@ -385,15 +385,15 @@ msgstr "Bloqueado. Sube tu base al nivel %d para construir la plataforma de lanz
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr "Aún no hay cohete. Podrás construir uno cuando WREN encuentre un lugar al que volar."
 
-#: automation/hub.gd:193
+#: automation/hub.gd:200
 msgid "Base upgraded: %s."
 msgstr "Base mejorada: %s."
 
-#: automation/hub.gd:194
+#: automation/hub.gd:201
 msgid "Base upgraded: %s. New to build: %s."
 msgstr "Base mejorada: %s. Nuevo para construir: %s."
 
-#: automation/hub.gd:232
+#: automation/hub.gd:239
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Depurador de aire construido. Ahora el cielo se despeja más rápido."
 

@@ -382,15 +382,15 @@ msgstr "[Ļôçķéð. Ûþĝŕàðé ýôûŕ bàšé ţô ļévéļ %d ţô b�
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr "[Ñô ŕôçķéţ ýéţ. Ýôû çàñ bûîļð ôñé ŵĥéñ ŴŔÉÑ ƒîñðš à þļàçé ţô ƒļý ţô. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: automation/hub.gd:193
+#: automation/hub.gd:200
 msgid "Base upgraded: %s."
 msgstr "[Bàšé ûþĝŕàðéð: %s. ~~~]"
 
-#: automation/hub.gd:194
+#: automation/hub.gd:201
 msgid "Base upgraded: %s. New to build: %s."
 msgstr "[Bàšé ûþĝŕàðéð: %s. Ñéŵ ţô bûîļð: %s. ~~~~~~~~~~]"
 
-#: automation/hub.gd:232
+#: automation/hub.gd:239
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "[Àîŕ Šçŕûbbéŕ bûîļţ. Ţĥé šķý çļéàŕš ƒàšţéŕ ñôŵ. ~~~~~~~~~~~~~]"
 

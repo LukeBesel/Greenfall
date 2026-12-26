@@ -384,15 +384,15 @@ msgstr ""
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr ""
 
-#: automation/hub.gd:193
+#: automation/hub.gd:200
 msgid "Base upgraded: %s."
 msgstr ""
 
-#: automation/hub.gd:194
+#: automation/hub.gd:201
 msgid "Base upgraded: %s. New to build: %s."
 msgstr ""
 
-#: automation/hub.gd:232
+#: automation/hub.gd:239
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr ""
 

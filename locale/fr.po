@@ -385,15 +385,15 @@ msgstr "Verrouillé. Passe ta base au niveau %d pour construire le pas de tir."
 msgid "No rocket yet. You can build one when WREN finds a place to fly to."
 msgstr "Pas encore de fusée. Tu pourras en construire une quand WREN trouvera où aller."
 
-#: automation/hub.gd:193
+#: automation/hub.gd:200
 msgid "Base upgraded: %s."
 msgstr "Base améliorée : %s."
 
-#: automation/hub.gd:194
+#: automation/hub.gd:201
 msgid "Base upgraded: %s. New to build: %s."
 msgstr "Base améliorée : %s. À construire : %s."
 
-#: automation/hub.gd:232
+#: automation/hub.gd:239
 msgid "Air Scrubber built. The sky clears faster now."
 msgstr "Épurateur d'air construit. Le ciel se dégage plus vite maintenant."
 

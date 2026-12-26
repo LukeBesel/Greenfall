@@ -702,6 +702,8 @@ static func mod_mult(stat_id: String, mods: Array) -> float:
 static func stat_mod(stat_id: String, value: float) -> float:
 	if profile.is_empty():
 		return value * Decor.stat_mult(stat_id) * Nursery.stat_mult(stat_id)  # [extras] nursery caretakers
+	if stat_id == "cube_value_mult":
+		value *= Hub.own_bale()
 	return value * heirloom_mult(stat_id, _p().get("heirlooms", {})) * mod_mult(stat_id, modifiers()) * Decor.stat_mult(stat_id) * Nursery.stat_mult(stat_id)  # [extras]
 
 

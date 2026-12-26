@@ -153,6 +153,13 @@ static func trade_mult() -> float:
 	return pow(float(far_cfg().get("sell_growth", 1.0)), float(far_restored())) / pace
 
 
+## What Lumi's own bales and loose loads are worth on this planet, beside its robots'. He lands on a later
+## planet with everything he has learned: Chest Size and Bale Pressure alone make a bale of his fifty times
+## a robot's. The upgrades stay his; the scrap of the planet pays less (far_hub.own_bale).
+static func own_bale() -> float:
+	return DevHooks.get_f("own-bale", float(far_cfg().get("own_bale", 1.0)))
+
+
 ## What one rocket flight between two bases costs, in cubes. It follows trade_mult, so it stays a
 ## small part of what a load of bales pays, early and late.
 static func flight_cost() -> float:

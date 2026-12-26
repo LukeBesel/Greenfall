@@ -300,6 +300,9 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-sign-hides-lumi` 2ff35a49c (PR 576) | the camera test covers the nine name signs |
 | `team/astra-codex-tone` 9fc68d5e1 (PR 577) | fifteen Codex texts rewritten |
 | `team/astra-test-speed` 2e6b0947b (PR 578) | five tests wait for the thing itself, not for seconds |
+| `team/astra-focus-order` ec5cc8d18 (PR 579) | controller focus stays on the purchase, the playing disc and the confirmation |
+| `team/astra-radio-hidden-words` 423730bec (PR 580) | a list of what the quiet radio strip leaves out (a document) |
+| `team/astra-evenings-others` 4c21ae10f (PR 581) | trade signs at eight evening gatherings on Ochre and Rime |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

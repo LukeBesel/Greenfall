@@ -4,7 +4,8 @@ extends RefCounted
 ##   --whole-game=play --autoplay --far-chain-max=1000000 --time-scale=8
 ##       the pacing bot (tools/autoplay.gd) plays the planet with what it earns. The run stops when the
 ##       next planet is open and its drive is owned or can be paid, or on the last planet when the
-##       Museum can be paid.
+##       Museum can be paid. With --whole-game-empty=1 the purse, the Parts and the robots of the save
+##       are taken away first: that is how a first landing starts since 26 December.
 ##   --whole-game=fly
 ##       real input: quit and Continue, the rocket's list, the map, the drive, the launch. On the next
 ##       planet: its own money, crew, card and save. Then back to the planet left behind (crew, away pay,
@@ -101,6 +102,8 @@ static func _nav(k: int) -> int:
 static func _play(so: SliceOrbit) -> void:
 	var tree: SceneTree = so.w.get_tree()
 	await WalkPlanets._ready(so)
+	if DevHooks.has("whole-game-empty"):
+		_empty(so)
 	_say("start", so)
 	var here: int = Homeward.current_planet()
 	var opened: bool = false
@@ -129,6 +132,15 @@ static func _play(so: SliceOrbit) -> void:
 		print("%s PASS" % TAG)
 		tree.quit()
 		return
+
+
+static func _empty(so: SliceOrbit) -> void:
+	for id: String in ["cubes", "parts"]:
+		GameState.spend(id, GameState.get_currency(id))
+	var crew: SphereCrew = WalkBases._crew(so)
+	var record: Dictionary = crew.to_dict()
+	record["robots"] = []
+	crew.from_dict(record)
 
 
 # --- Flying on --------------------------------------------------------------------------------

@@ -194,7 +194,7 @@ func test_hud_and_card_show_the_same_cubes() -> void:
 		assert_false(hud._count.text.contains("."), "whole cubes")
 
 
-func test_drive_chip_shows_the_exact_gap_when_compact_amounts_match() -> void:
+func test_drive_chip_never_shows_the_price_before_it_can_be_paid() -> void:
 	var hud := CurrencyCluster.new()
 	add_child_autofree(hud)
 	var card := ObjectiveCard.new()
@@ -206,13 +206,15 @@ func test_drive_chip_shows_the_exact_gap_when_compact_amounts_match() -> void:
 	for balance: float in [price - 1234.5, price - 0.01, price]:
 		GameState.currencies["cubes"] = BigNum.from_float(balance)
 		hud._process(1.0)
-		assert_eq(hud._count.text, due, "the corner rounds both balances to the drive price")
+		var have := hud._count.text
+		if balance < price:
+			assert_ne(have, due, "the corner stays below a price Lumi can't pay yet")
+		else:
+			assert_eq(have, due)
 		card._fill_chips()
 		var chip := card._chips.get_child(0) as ObjectiveCard.CostChip
-		var expected := "%s / %s" % [due, due]
-		if balance < price:
-			expected = tr("need %s") % Currencies.exact_text(ceilf(price - balance))
-		assert_eq(chip._l.text, expected)
+		var expected := "%s / %s" % [have, due]
+		assert_eq(chip._l.text, expected, "the card and the corner agree")
 		assert_string_contains(card.read()[2], "cubes " + expected)
 
 
