@@ -115,6 +115,10 @@ func test_every_wake_file_can_be_played() -> void:
 			assert_true((d as Dictionary).has(id), "%s: %s has a wake of its own" % [planet, id])
 			var plan: Dictionary = WakeMoment.plan_of(planet, int(e["site"]))
 			_check_plan("%s %s" % [planet, id], plan)
+			if planet == "anvil":
+				assert_eq(plan.get("acts", []), [], "%s: Anvil's landmarks have shows of their own (docs/WAKES.md)" % id)
+				assert_false(plan.has("sound") or plan.get("look", false) is Dictionary, "%s: only words here" % id)
+				continue
 			var does: Array = (plan.get("acts", []) as Array).map(func(a: Dictionary) -> String: return str(a.get("do", a.get("script", ""))))
 			assert_ne(does, before, "%s: %s does not do what the base before it did" % [planet, id])
 			before = does
@@ -217,6 +221,21 @@ func test_a_key_brings_the_view_home() -> void:
 	view._input(key)
 	assert_gte(view._home, 0.0, "it turns home at the first press")
 	assert_true(s.purpose.moment.playing(), "what the landmark does goes on")
+
+
+## Anvil: its landmarks have shows of their own, its file only words.
+func test_words_alone_move_no_view() -> void:
+	_write("rime", "thaw_springs", {"line": "The {landmark} is up.", "chat": [{"juno": "Good morning."}]})
+	var s: Stage = await _stage("rime", "thaw_springs")
+	var m: WakeMoment = s.purpose.moment
+	watch_signals(m)
+	assert_true(s.purpose.wake(s.hub, true))
+	for k: int in 30:
+		await get_tree().process_frame
+		assert_true(s.eye.current)
+	await s.play()
+	assert_signal_emitted(m, "over", "the others may go on")
+	assert_eq(m.get_child_count(), 0)
 
 
 ## The map, photo mode and the films remember the camera they found and give the view back to that one.
@@ -382,6 +401,7 @@ func test_a_base_that_goes_and_comes_back_has_its_things() -> void:
 ## An act looks for its place with rays: they meet a new base's walls and decks a few steps after it stands.
 func test_things_stand_after_a_load_where_the_wake_left_them() -> void:
 	for at: Array in [["tidewell", "ore_barge"], ["ochre", "bench_cut"], ["rime", "thaw_springs"]]:
+		GameState.orbit = {"schema": 1}  # woken bases are kept by number, whatever the planet
 		_write(at[0], at[1], {"acts": [{"do": "bell"}, {"do": "radio", "when": 0.2, "tune": ""}]})
 		var s: Stage = await _stage(at[0], at[1])
 		assert_true(s.purpose.wake(s.hub, true))

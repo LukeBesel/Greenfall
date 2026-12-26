@@ -15,7 +15,7 @@ extends Node3D
 ##   "acts"   [{"do": "beam", "when": 1.2, ...}]: planet/sites/wake/act_<do>.gd (wake_act.gd says how to
 ##            write one), "when" seconds into it; other keys are the act's own. A planet's own act
 ##            gives "script": "res://..." instead of "do"
-##   "look"   false: the view stays with Lumi. Or {"back", "up", "side", "aim", "hold"}: metres from
+##   "look"   false, or neither acts nor a sound: the view stays with Lumi. Or {"back", "up", "side", "aim", "hold"}: metres from
 ##            the landmark's foot toward the pad, above it, degrees sideways, the share of its height
 ##            the view aims at, seconds held
 ##   "chat"   beats of Lumi and Juno's talk once the message bar is quiet again, as in data/banter.json
@@ -186,7 +186,9 @@ func _play(i: int, todo: Dictionary, where: Dictionary, sting_s: float) -> void:
 		Audio.play_at(str(voice["name"]), where["top"], float(voice.get("pitch", 1.0)), float(voice.get("db", 0.0)))
 	else:
 		_sting_s = minf(_sting_s, 0.0)
-	_look = plan.get("look", {})
+	_look = plan.get("look")
+	if _look == null and (plan.has("sound") or not _due.is_empty()):
+		_look = {}
 	_bodies = BODIES_IN  # its level has just gone up: some planets have built every wall anew this frame
 	set_physics_process(true)
 	set_process(true)

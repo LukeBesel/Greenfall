@@ -2,16 +2,20 @@ extends GutTest
 ## The wakes on the real bases, played through (planet/sites/wake/). Every base that has a block in
 ## data/wakes/<planet>.json plays it here from the wake to the end; and all 13 acts play on one base of
 ## each sort of landmark. Prints what each act left there: 0 or nothing = it found no place
-## (docs/WAKES.md says which act suits what).
+## (docs/WAKES.md says which act suits what). Anvil's landmarks have shows of their own
+## (planet/planets/anvil/fun/machines_*.gd) and are not played here.
 
 const Stage := preload("res://tests/support/wake_stage.gd")
 const ACTS: Array[String] = ["beam", "bell", "birds", "bunting", "carousel", "crate", "horn", "lamps", "radio", "robots", "spray", "sprout", "wagon"]
+## These leave nothing where the base has what they need: lamps enough, a stack to toot through.
+const BARE: Array[String] = ["lamps", "horn"]
+## Rime's snowcat is part of its base's model: the act must be told where it stands.
+const OPTS: Dictionary = {"snowcat_depot wagon": {"stands": [16.5, 1.58, 4.5], "yaw": 180.0}}
 ## One base of each sort: [planet, base].
 const SORTS: Array = [
 	["ochre", "fallen_wheel"], ["ochre", "spring_terraces"], ["ochre", "slag_dunes"],
 	["tidewell", "north_quay"], ["tidewell", "ore_barge"],
 	["rime", "thaw_springs"], ["rime", "derrick_nine"], ["rime", "lantern_lake"], ["rime", "snowcat_depot"], ["rime", "relay_ridge"], ["rime", "cold_store"],
-	["anvil", "coilworks"], ["anvil", "tallstack"],
 ]
 
 var _orbit: Dictionary
@@ -57,7 +61,9 @@ func test_all_acts_on_every_sort_of_landmark() -> void:
 	for at: Array in SORTS:
 		var acts: Array = []
 		for i: int in ACTS.size():
-			acts.append({"do": ACTS[i], "when": 0.0 if ACTS[i] == "lamps" else 0.15 * i})
+			var act: Dictionary = {"do": ACTS[i], "when": 0.0 if ACTS[i] == "lamps" else 0.15 * i}
+			act.merge(OPTS.get("%s %s" % [at[1], ACTS[i]], {}))
+			acts.append(act)
 		WakeMoment._files[at[0]] = {at[1]: {"acts": acts}}
 		await _play(at[0], at[1], true)
 
@@ -72,10 +78,6 @@ func test_the_wakes_of_tidewell() -> void:
 
 func test_the_wakes_of_rime() -> void:
 	await _planet("rime")
-
-
-func test_the_wakes_of_anvil() -> void:
-	await _planet("anvil")
 
 
 func _planet(planet: String) -> void:
@@ -95,6 +97,7 @@ func _play(planet: String, id: String, all: bool) -> void:
 	assert_gt(hub, 0, who)
 	if hub <= 0:
 		return
+	GameState.orbit = {"schema": 1}  # woken bases are kept by number, whatever the planet
 	var s := Stage.new()
 	add_child(s)
 	await s.setup(planet, hub)
@@ -112,7 +115,7 @@ func _play(planet: String, id: String, all: bool) -> void:
 	var found: PackedStringArray = []
 	for name_: String in left:
 		found.append("%s %d" % [name_, left[name_]])
-		if not all:
+		if OPTS.has("%s %s" % [id, name_]) or not (all or name_ in BARE):
 			assert_gt(int(left[name_]), 0, "%s: %s found a place here" % [who, name_])
 	print("[wakes] %s (%s): %.1f s, stands: %s" % [who, WakeMoment.kind_of(HubPlan.entry(planet, hub)), secs, ", ".join(found)])
 	s.free()
