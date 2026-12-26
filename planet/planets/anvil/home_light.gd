@@ -406,7 +406,9 @@ func _thing() -> String:
 		return "vents"
 	if kind != "":
 		return str(KINDS[kind])
-	return "switch" if str(_step().get("part")) == "on" else "mould"
+	if str(_step().get("part")) == "on":
+		return "" if _is_lit() else "switch"  # the card keeps the step a moment after the film
+	return "mould"
 
 
 func _nearest_cover() -> String:

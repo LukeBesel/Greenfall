@@ -302,7 +302,7 @@ func repair_bench() -> void:
 			(p_in as PlayerInput).enabled = true
 		if not fresh:
 			GameState.inc_stat("bench_repaired")
-		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Press %s at it to buy upgrades.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
+		EventBus.toast.emit((tr("Workbench built! Press %s at it to buy upgrades.") if fresh else tr("Workbench fixed! Earn cubes at the bin, then press %s here to upgrade.")) % Settings.glyph("interact"), "info"))  # [v3clear] the key glyph
 
 
 ## Instant repair, and the trash bin with it (autoplay, tests).

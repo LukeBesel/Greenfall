@@ -363,7 +363,7 @@ func _play_brief(heard := 0) -> void:
 		return
 	# In the film the camera is still on the broken bench. During play the
 	# checklist owns the repair and Lumi can already be scooping by this line.
-	var last := tr("That trash has Parts for a signal tower. I'll guide you [glitch]ho—[/glitch]")
+	var last := tr("Earn cubes at the bin for a signal tower. I'll guide you [glitch]ho—[/glitch]")
 	# [intro3] Not CONNECT_ONE_SHOT: that dropped the handler on the first line, so the card only
 	# came after the 30 s fallback.
 	var on_line := func(text: String, _st: int) -> void:
@@ -1840,7 +1840,7 @@ func _far_step(def: Dictionary) -> Dictionary:
 		# The beam can lead to the parked rocket instead. Say so.
 		if _back_point(def, os_) != os_.sm.pad_xf(target).origin:
 			return {"text": tr("Next stop, %s. Pick it at the rocket.") % town}
-		return {"text": tr("Back to %s") % town}
+		return {"text": (tr("Back to %s") if HubPlan.seen(target) else tr("Next stop, %s.")) % town}
 	if hp.site <= 0 or HubPlan.woken(hp.site):
 		return {}
 	var st: Dictionary = hp.current_step(hp.site)
@@ -4151,10 +4151,29 @@ func _back_point(def: Dictionary, sites: OrbitSites) -> Variant:
 	if not sites.rocket_unlocked():
 		return pad
 	var ship: Variant = sites.purpose.goal_target("rocket")
-	var here := sites.purpose.site
-	if not (ship is Vector3) or here < 0 or here >= sites.sm.sites.size():
+	if not (ship is Vector3):
 		return ship
-	return pad if _walk_beats_ship(sites.sm.pad_xf(here).origin, pad, ship) else ship
+	return pad if _walk_beats_ship(_back_start(sites), pad, ship) else ship
+
+
+## Where that walk begins: the pad of the base Lumi stands in, else his own place out on the land.
+## The place is taken anew every BACK_STEP_M, so the way is not searched again at every step.
+const BACK_STEP_M := 150.0
+var _back_from := Vector3.ZERO
+
+
+func _back_start(sites: OrbitSites) -> Vector3:
+	var here := sites.purpose.site
+	if here >= 0 and here < sites.sm.sites.size():
+		_back_from = Vector3.ZERO
+		return sites.sm.pad_xf(here).origin
+	var lumi := _patch()
+	if lumi == null:
+		return _back_from
+	var at := lumi.global_position
+	if _back_from == Vector3.ZERO or _back_from.distance_to(at) > BACK_STEP_M:
+		_back_from = at
+	return _back_from
 
 
 func _walk_beats_ship(start: Vector3, pad: Vector3, ship: Vector3) -> bool:
@@ -4757,7 +4776,7 @@ func _bank_crew(task: Dictionary) -> Dictionary:
 ## Under "Clean the east bank" it is an extra, so it says what he can do and not where to click.
 const DEPOT_LINE := "At the workbench you can now build Landing Yard's Depot."  # l10n
 ## Under the title "Walk to Garden Row" the line above read like another step's.
-const DEPOT_FIRST := "Before you go: build Landing Yard's Depot at the workbench."  # l10n
+const DEPOT_FIRST := "You can build Landing Yard's Depot at the workbench before you go."  # l10n
 const DEPOT_NEAR_M: float = 260.0  # of the workbench: past that the walk has begun
 const DEPOT_EAST_M: float = 450.0  # across the Wend: 260 m lies at the bridge's far end, where the words came and went
 
