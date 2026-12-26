@@ -255,12 +255,70 @@ function mooringLine(m) {
   m.tube([[95,97,-156],[54,151,-100],[63,171,40],[53,105,148]],13,4,tire);
 }
 
+function fishBox(m) {
+  // A fish auction crate with a torn wax-paper liner. One end handle
+  // pulled out. Broken slats have fallen onto the salt crust inside.
+  const aqua="p397971",ice="gabc3bd";
+  if(m.far){
+    m.shell([0,0,0],[[0,689,404,0],[235,748,449,0],[264,765,462,0]],
+      [aqua,chalk],[],salt);
+    for(const s of pair)m.box([s*281,137,0],[41,265,482],blue);
+    m.box([28,277,58],[706,37,112],ash,0,[2,-9,3]);
+    return;
+  }
+  const c=m.mid?16:0;
+  m.shell([0,0,0],[[7,693,418,c],[27,693,418,c],[218,725,433,c],
+    [223,764,465,c],[258,762,461,c],[259,696,395,c],[201,674,384,c]],
+    [blue,aqua,old,chalk,pale,net],[],salt);
+  for(const s of pair) {
+    m.box([s*278,26,0],[69,52,448],blue);
+    m.box([s*359,168,0],[25,65,195],dark);
+    m.box([s*368,198,0],[41,27,221],blue);
+    if(m.mid){
+      for(let i=0;i<3;i++){
+        const y=i*53+69;
+        m.box([0,y,s*(214+i*2)],[678,33,14],i===1?green:blue);
+      }
+      for(const side of pair){
+        m.box([s*297,131,side*222],[42,220,23],aqua,0,[0,0,-s*3]);
+        m.box([s*360,108,side*158],[33,194,44],green,0,[0,0,-s*4]);
+      }
+      m.box([-21,124,s*229],[203,93,16],paper,0,[0,0,s*4]);
+      m.stamp([-21,124,s*238],177,71,ink.tag,paper,[0,s>0?0:180,s*4]);
+    } else {
+      m.box([0,124,s*214],[205,97,15],blue);
+      m.stamp([0,124,s*223],187,81,ink.tag,paper,[0,s>0?0:180,0]);
+    }
+  }
+  // A slat wedged diagonally in the facing rim still props up its neighbour.
+  m.box([-1,m.low?232:247,31],[658,31,94],pine,0,[-3,-12,5]);
+  if(m.low)return;
+  m.box([-92,234,8],[364,26,162],paper,0,[7,39,1]);
+  for(let i=0;i<(m.near?6:3);i++){
+    const [x,z,h]=[[-239,91,80],[176,-93,66],[268,14,57],[21,-120,81],[-196,-98,93],[101,83,86]][i];
+    m.turn([x,186,z],[[0,71],[h*.59,79],[h,48]],5,i%2?salt:ice,[i-5,41*i,7-i*4]);
+  }
+  if(!m.near)return;
+  for(const s of pair){
+    m.tube([[s*372,163,-76],[s*402,145,-55],[s*421,s>0?96:149,41],
+      [s*373,s>0?149:167,79]],10,4,rope);
+    for (const side of pair)for (const y of [64,196]){
+      m.stamp([s*(297+(.052*(y-131))),y,side*235],23,23,ink.bolt,steel,[0,side>0?0:180,0]);
+    }
+  }
+  m.box([131,282,12],[419,24,74],oak,0,[7,28,-4]);
+  m.box([-236,259,-115],[144,51,93],red,13,[9,21,-3]);
+  m.box([-222,169,225],[83,49,18],chalk);
+  m.stamp([-222,169,235],64,35,ink.caution,paper);
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
   tidewell_net_bundle: netBundle,
   tidewell_channel_buoy: channelBuoy,
   tidewell_hull_port: hullPort,
-  tidewell_mooring_line: mooringLine
+  tidewell_mooring_line: mooringLine,
+  tidewell_fish_box: fishBox
 };
 
 const pack = models(parts);

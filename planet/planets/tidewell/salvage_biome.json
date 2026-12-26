@@ -28,5 +28,11 @@
       "field_model": "tidewell_mooring_line",
       "field_lie": 0
     }
+  ],
+  "wooden_crate_02": [
+    {
+      "field_model": "tidewell_fish_box",
+      "field_lie": 0.14
+    }
   ]
 }
