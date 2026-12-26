@@ -199,8 +199,9 @@ static func side_inset(view: Vector2) -> float:
 	return floorf(maxf(0.0, (view.x - view.y * HudReadable.MAX_ASPECT) * 0.5))
 
 
-## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too).
-static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
+## The card's lines for the hub in view: [{text, col, size, dot?}] (tests read it too). `bases`: the
+## other bases' rows if they are known already.
+static func card_lines(p_cmd: SphereCommand, available: float = INF, bases: Variant = null) -> Array:
 	var crew: SphereCrew = p_cmd.crew
 	var hub: int = p_cmd.view_hub()
 	var out: Array = [{"text": TranslationServer.translate("ROBOT COMMAND"), "col": UITheme.ICE, "size": 13}]
@@ -223,7 +224,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		if site >= 0:
 			var next: String = TranslationServer.translate("Build a robot at the Bot Bay") if BotBay.built(str(site)) else TranslationServer.translate("Build the Bot Bay")
 			out.append({"text": next, "col": UITheme.MUTED, "size": 16})
-		_append_dispatch(out, crew, hub, available)
+		_append_dispatch(out, crew, hub, available, bases)
 		return out
 	out.append({"text": TranslationServer.translate_plural("%d robot", "%d robots", n) % n, "col": UITheme.CREAM, "size": 20})
 	if str(sum.get("delivery", "")) != "":
@@ -264,7 +265,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 		out.append({"text": CrewTalk.pile_line(crew, hub), "col": BotBadge.AMBER, "size": 16})
 	elif islands and int(by["clean"][0]) == 0:
 		out.append({"text": TranslationServer.translate(CrewTalk.IDLE_LINE["islands"]), "col": BotBadge.AMBER, "size": 16})
-	_append_dispatch(out, crew, hub, available)
+	_append_dispatch(out, crew, hub, available, bases)
 	return out
 
 
@@ -298,12 +299,12 @@ static func _dispatch(crew: SphereCrew) -> Array:
 	]
 
 
-static func _append_dispatch(out: Array, crew: SphereCrew, hub: int, available: float) -> void:
+static func _append_dispatch(out: Array, crew: SphereCrew, hub: int, available: float, known: Variant = null) -> void:
 	var room := available - 14.0
 	for row: Dictionary in out:
 		room -= _row_height(row)
 	var news := _dispatch(crew)
-	var bases := other_bases(crew, hub)
+	var bases: Array = other_bases(crew, hub) if known == null else known
 	var needed := 0.0
 	for row: Dictionary in news:
 		needed += _row_height(row)
@@ -344,6 +345,24 @@ static func count_lines(p_cmd: SphereCommand) -> Array:
 ## [v6crew] The other bases with robots, one short row each, so one glance shows the whole crew:
 ## a header and up to MAX_OTHER rows. Missing drivers first, then overloaded yards and large crews.
 const MAX_OTHER: int = 5
+
+
+## The rows as drawn, counted twice a second: each one reads every robot of the planet and all the
+## bales waiting at its base, and the card asked for all of them again for every frame.
+const OTHERS_EVERY_MS: int = 500
+var _others: Array = []
+var _others_hub: int = -1
+var _others_ms: int = -OTHERS_EVERY_MS
+
+
+func _others_now() -> Array:
+	var hub := cmd.view_hub()
+	var now := Time.get_ticks_msec()
+	if hub != _others_hub or now - _others_ms >= OTHERS_EVERY_MS:
+		_others_hub = hub
+		_others_ms = now
+		_others = other_bases(cmd.crew, hub)
+	return _others
 
 
 static func other_bases(crew: SphereCrew, here: int) -> Array:
@@ -740,7 +759,7 @@ func _draw() -> void:
 	var available := size.y - origin.y - 96.0
 	for line: Dictionary in progress:
 		available -= _row_height(line)
-	var lines: Array = card_lines(cmd, available)
+	var lines: Array = card_lines(cmd, available, _others_now())
 	lines.append_array(progress)
 	var key := [
 		{"text": tr("Dirty"), "col": UITheme.ICE, "size": 14, "mark": Survey.DIRTY},
