@@ -51,6 +51,7 @@ const COAT_GAIN: Dictionary[String, Vector3] = {
 const LIDS: Dictionary[String, Color] = {
 	"fox": Color(0.52, 0.27, 0.12), "fennec": Color(0.66, 0.5, 0.33), "arctic_fox": Color(0.62, 0.62, 0.63), "deer": Color(0.38, 0.26, 0.17),
 	"stag": Color(0.38, 0.26, 0.17), "gazelle": Color(0.55, 0.4, 0.26), "reindeer": Color(0.32, 0.26, 0.21),
+	"anvil_goat": Color(0.15, 0.11, 0.08), "anvil_goat_kid": Color(0.28, 0.18, 0.11),
 }
 ## The fennec's fur is lighter than the others' white bibs.
 const COAT_TOP: Dictionary[String, Vector2] = {"fennec": Vector2(0.6, 0.75)}
@@ -95,6 +96,13 @@ static func make(p_id: String) -> FaunaRig:
 	r._wire(inst)
 	r._fit(inst, float(HEIGHT.get(p_id, 0.0)))
 	return r
+
+
+## A night scene may lift its animals out of the dark: k times the painted coat.
+func lift(k: float) -> void:
+	for m: Material in _own:
+		if m is ShaderMaterial:
+			(m as ShaderMaterial).set_shader_parameter("skin_lift", k)
 
 
 ## Scales a vendor model to its real size and turns it to face -Z (head forward).

@@ -271,6 +271,10 @@ Tidewell's finish film (the tide comes in clean) plays seven more from the same 
 | S29-19 Bell buoy.wav | craigsmith | https://freesound.org/people/craigsmith/sounds/675693/ |
 | Kalimba (C-note) | foochie_foochie | https://freesound.org/people/foochie_foochie/sounds/331047/ |
 
+## December 25 · Anvil's animals
+
+The kestrel, jackdaw, chimney bat, lantern moth, cinder hare and slag goat with its kid (art/models/fauna/) are original work, sculpted and painted by our own scripts (art/models/fauna/sculpt/anvil.py, cervids.py, and reptiles.py for the lizard in rust and slag); the goat's bones and movements come from build_anvil_goat.py in Blender. No outside or AI-generated files. They have no voices of their own yet; the toad croaks with the frog's sound.
+
 ## December 23 · Rime's story chapters
 
 Eleven sounds from the same tool for the shared ice: ice_ring, ice_sing, lake_crack, ice_turn, ice_thaw, ice_push, ice_stop, camp_bell, lamp_on and the loops ice_slide and skate_glide. Every recording is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), read on each page on 23 December 2026; Freesound's high-quality previews. Measured, not heard.
