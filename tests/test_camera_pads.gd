@@ -79,9 +79,40 @@ func test_trace_uses_nearest_triangle_in_metres() -> void:
 	assert_eq(_first(pieces, cache, Vector3.ZERO, Vector3.RIGHT * 2, Transform3D.IDENTITY), "-")
 
 
-func _trace(p: SitePrefab, cam: SphereCam, pad: Transform3D, tag: String) -> int:
+## G132. The painted board alone occupies Salvage. Its face sits beyond
+## the 5 m cutoff for bus shelters, where the arm cannot find a body.
+func _sign_panel(layer: Node3D, tag: String) -> CollisionShape3D:
+	var panels := layer.get_children().filter(func(n: Node) -> bool: return n.is_in_group(&"shelter_panel"))
+	assert_eq(panels.size(), 1, tag + " has one view panel")
+	if panels.size() != 1:
+		return null
+	var panel := panels[0] as CollisionShape3D
+	assert_true(panel != null and panel.shape is BoxShape3D, tag)
+	if not panel or not panel.shape is BoxShape3D:
+		return null
+	assert_true(panel.is_visible_in_tree() and not panel.disabled, tag)
+	assert_null(panel.get_parent() as CollisionObject3D, tag + " leaves the walk open")
+	assert_eq((panel.shape as BoxShape3D).size, Vector3(4.8, 1.3, 0.08), tag)
+	return panel
+
+
+func _trace(p: SitePrefab, cam: SphereCam, pad: Transform3D, tag: String, upright: StreetDressing = null) -> int:
 	var reach := Vector3.ONE * (HubHop.STEP_OFF.length() + cam.distance + 2.0)
-	var pieces := _pieces(p, AABB(pad.origin - reach, reach * 2.0))
+	var bounds := AABB(pad.origin - reach, reach * 2.0)
+	var pieces := _pieces(p, bounds)
+	var board: Array[Piece] = []
+	var panel: CollisionShape3D
+	var crossings := 0
+	if upright:
+		var layer := upright.get_node_or_null("Salvage") as Node3D
+		assert_not_null(layer, tag)
+		if layer:
+			panel = _sign_panel(layer, tag)
+			if panel:
+				var centre := Vector3(upright._sign_x, 2.85, upright._sign_z + 0.1)
+				assert_almost_eq(upright.to_local(panel.global_position), centre, Vector3.ONE * 0.01, tag)
+			board = _pieces(layer, bounds)
+			assert_gt(board.size(), 0, tag + " visible sign geometry")
 	var cache := {}
 	assert_gt(pieces.size(), 1, tag)
 	var count := 0
@@ -99,10 +130,27 @@ func _trace(p: SitePrefab, cam: SphereCam, pad: Transform3D, tag: String) -> int
 			cam.reset_frame(-back)
 			var placed := cam.camera.global_position
 			assert_true(placed.is_finite(), tag)
-			var actual := _first(pieces, cache, foot + cam.surface.up_at(foot) * 0.6, placed, pad.affine_inverse())
+			var pivot := foot + cam.surface.up_at(foot) * 0.6
+			var actual := _first(pieces, cache, pivot, placed, pad.affine_inverse())
+			if upright:
+				var note := "%s %s %s" % [tag, "+X" if side > 0 else "-X", BEARINGS[k]]
+				var cut := _first(board, cache, chest, eye, pad.affine_inverse())
+				assert_eq(cut != "-", k == 0 and side * upright._sign_x > 0.0, note + " raw " + cut)
+				assert_eq(_first(board, cache, pivot, placed, pad.affine_inverse()), "-", note + " after snap")
+				if cut != "-":
+					crossings += 1
+					# The ray reaches the paint at 5.62 m and the padded panel at 5.43 m.
+					assert_almost_eq(cam._shelter_limit(chest, eye, 0.0), 5.43, 0.03, note)
+					if panel and panel.visible:
+						panel.hide()
+						var without := cam._shelter_limit(chest, eye, 0.0)
+						panel.show()
+						assert_gt(without, 5.62, note + " hidden panel releases the view")
 			row.append("%s %s => %s" % [BEARINGS[k], raw, actual])
 			count += 1
 		print("[pad sight] %s %s | %s" % [tag, "+X" if side > 0 else "-X", " | ".join(row)])
+	if upright:
+		assert_eq(crossings, 0 if upright.start_base else 1, tag)
 	return count
 
 
@@ -158,7 +206,7 @@ func _world(id: String) -> void:
 			if town and town.dressing:
 				town.dressing.set_level(2, false)
 				await wait_physics_frames(2)
-				count += _trace(p, cam, pad, tag + " L2 dressing")
+				count += _trace(p, cam, pad, tag + " L2 dressing", town.dressing)
 		p.free()
 	HubPlan.active_planet = saved_planet
 	assert_eq(count, total * 2 * BEARINGS.size() * (2 if id == "verdance" else 1), id)
