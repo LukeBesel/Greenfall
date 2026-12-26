@@ -25358,7 +25358,7 @@ msgid "Old TV Visions"
 msgstr "古いテレビの映像"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in the junk. Tune them in."
+msgid "Some old TVs still flicker in the trash. Tune them in."
 msgstr "ゴミの中で、古いテレビがいくつかまだちらついている。合わせてみよう。"
 
 #: data/museum.json:exhibits[ferry].name
@@ -32528,8 +32528,8 @@ msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Ochreに水が戻った。運搬基地も一緒に大きくできるよ。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters3].lines
-msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
-msgstr "鏡がひざまで砂に埋まっている。Sifterなら傷ひとつつけずに片づけられるよ。"
+msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+msgstr "鏡がひざまで砂に埋まっている。Sand Sifterなら傷ひとつつけずに片づけられるよ。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
@@ -32540,12 +32540,12 @@ msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
 msgstr "ロケットで鉱さいの砂丘を選んで。あの丘は炉から出てきたんだ。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
-msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
-msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sifterが5台いれば追いつけそうだ。"
+msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sand Sifterが5台いれば追いつけそうだ。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
-msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
-msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sifterをもっと先に行かせよう。"
+msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sand Sifterをもっと先に行かせよう。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
 msgid "That is the high side lit. The long roads need more power than the depot has now."
@@ -32658,8 +32658,8 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "どの基地の近くでも、印の付いたヘックスを片づけよう。残してきたクルーも働き続ける。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
-msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sifterが掃除できるようにしてくれる。"
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sand Sifterが掃除できるようにしてくれる。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
 msgid "Open the Spring Dome. Let the water down onto the terraces."
@@ -33214,7 +33214,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "ぼくの知るかぎり、空の上ではしずくは落ちない。望遠鏡で確かめよう。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
 msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -36222,8 +36222,8 @@ msgid "...cold... ice on the lens..."
 msgstr "……寒い……レンズに氷……"
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
-msgstr "フローズンポート。何もかも氷に閉じこめられている。ゴミもね。きみのビームでも溶かせるけど、時間がかかる。ヒーターならちゃんと溶かせる。"
+msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+msgstr "フローズンポート。ゴミまで凍っている。きみのビームでも少しずつ解かせる。ヒーターならもっと速い。"
 
 #: data/wren_lines.json:frontier_frozen_port
 msgid "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."
@@ -36286,7 +36286,7 @@ msgid "...quiet... again..."
 msgstr "……また……静かに……"
 
 #: data/wren_lines.json:sandstorm_over
-msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
 msgstr "嵐は過ぎた。{n}個のヘックスにゴミを落としていった。守られていたヘックスはきれいなまま。"
 
 #: data/wren_lines.json:sandstorm_over
@@ -36302,7 +36302,7 @@ msgid "...melting... good..."
 msgstr "……溶けてる……いいね……"
 
 #: data/wren_lines.json:thaw_first
-msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
 msgstr "ほら、氷がはなれた。下のゴミは、またただのゴミ。すくっていこう。"
 
 #: data/wren_lines.json:thaw_first
@@ -38389,8 +38389,8 @@ msgid "Build 3 robots"
 msgstr "ロボットを3台作る"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built3].why
-msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
-msgstr "ボットベイで、ベールを運ぶHaul Bugを作ってあげよう。"
+msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+msgstr "ボットベイでScrap Cutterのベールを運ぶHaul Bugを作ろう。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk].text
 msgid "Upgrade the Scrap Cutter to Mk II"
@@ -38529,7 +38529,7 @@ msgid "Fit a part"
 msgstr "パーツをつける"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
 msgstr "ロッカーでクルーの旗をつけてみよう。遠くからでもScrap Cutterが見つかるよ。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
@@ -38601,8 +38601,8 @@ msgid "Scrap Cutter to Mk III"
 msgstr "Scrap CutterをMk IIIに"
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk3].why
-msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
-msgstr "ボットベイの「モデル」を選ぼう。カッターはみんな同じ図面でできている。"
+msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+msgstr "ボットベイの「モデル」を選ぼう。Scrap Cutterはみんな同じ図面を使う。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
 msgid "Photograph an animal"
@@ -39921,8 +39921,8 @@ msgid "Follow the marker. Your Sand Sifter's hexes count too."
 msgstr "マーカーをたどろう。Sand Sifterが片づけたヘックスも数える。"
 
 #: data/planets/ochre/route.json:objectives[ochre_hex20].lines
-msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
-msgstr "車輪が鉱さいを細かくひいてくれた。砂はSifterに任せて、残りをお願い。"
+msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+msgstr "車輪が鉱さいを細かくひいてくれた。砂はSand Sifterに任せて、残りをお願い。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].text
 msgid "Find all three of Sam's things"
@@ -39993,8 +39993,8 @@ msgid "3 Sand Sifters"
 msgstr "Sand Sifter 3台"
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
-msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
-msgstr "ボットベイで作る。Sifterが鏡のまわりの砂を片づける。"
+msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+msgstr "ボットベイで作る。Sand Sifterが鏡のまわりの砂を片づける。"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
 msgid "Clean 3% of Ochre"
@@ -40741,7 +40741,7 @@ msgid "Fit a robot part"
 msgstr "ロボットにパーツをつける"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].why
-msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
 msgstr "ロッカーで「クルーの旗」を試そう。砂の中でもSand Sifterがよく見える。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
@@ -41341,7 +41341,7 @@ msgid "A crew for the cold"
 msgstr "寒さに強いクルー"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].line
-msgid "This frost holds on to its trash. We need a plow."
+msgid "This frost holds on to its trash. We need a Frost Plow."
 msgstr "この霜はゴミを離してくれない。Frost Plowが必要だね。"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
@@ -42417,8 +42417,8 @@ msgid "Three Frost Plows"
 msgstr "Frost Plow 3台"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
-msgid "Build more at the Bot Bay. Plows keep working when you fly on."
-msgstr "ボットベイでもっと作ろう。きみが飛び立ったあともPlowは働き続ける。"
+msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+msgstr "ボットベイでもっと作ろう。きみが飛び立ったあともFrost Plowは働き続ける。"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
 msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
@@ -42881,7 +42881,7 @@ msgid "Build Frost Plows at the Bot Bay until you have five."
 msgstr "ボットベイでFrost Plowを合計5台になるまで作ろう。"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
-msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
 msgstr "放っておくと、氷はまた閉じてしまう。Frost Plowが5台あれば、あの水路を開けておける。"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
@@ -49326,6 +49326,60 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Some old TVs still flicker in the junk. Tune them in."
+#~ msgstr "ゴミの中で、古いテレビがいくつかまだちらついている。合わせてみよう。"
+
+#~ msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+#~ msgstr "鏡がひざまで砂に埋まっている。Sifterなら傷ひとつつけずに片づけられるよ。"
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
+#~ msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sifterが5台いれば追いつけそうだ。"
+
+#~ msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
+#~ msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sifterをもっと先に行かせよう。"
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+#~ msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sifterが掃除できるようにしてくれる。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+#~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
+
+#~ msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
+#~ msgstr "フローズンポート。何もかも氷に閉じこめられている。ゴミもね。きみのビームでも溶かせるけど、時間がかかる。ヒーターならちゃんと溶かせる。"
+
+#~ msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "嵐は過ぎた。{n}個のヘックスにゴミを落としていった。守られていたヘックスはきれいなまま。"
+
+#~ msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+#~ msgstr "ほら、氷がはなれた。下のゴミは、またただのゴミ。すくっていこう。"
+
+#~ msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
+#~ msgstr "ボットベイで、ベールを運ぶHaul Bugを作ってあげよう。"
+
+#~ msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+#~ msgstr "ロッカーでクルーの旗をつけてみよう。遠くからでもScrap Cutterが見つかるよ。"
+
+#~ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
+#~ msgstr "ボットベイの「モデル」を選ぼう。カッターはみんな同じ図面でできている。"
+
+#~ msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+#~ msgstr "車輪が鉱さいを細かくひいてくれた。砂はSifterに任せて、残りをお願い。"
+
+#~ msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
+#~ msgstr "ボットベイで作る。Sifterが鏡のまわりの砂を片づける。"
+
+#~ msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+#~ msgstr "ロッカーで「クルーの旗」を試そう。砂の中でもSand Sifterがよく見える。"
+
+#~ msgid "This frost holds on to its trash. We need a plow."
+#~ msgstr "この霜はゴミを離してくれない。Frost Plowが必要だね。"
+
+#~ msgid "Build more at the Bot Bay. Plows keep working when you fly on."
+#~ msgstr "ボットベイでもっと作ろう。きみが飛び立ったあともPlowは働き続ける。"
+
+#~ msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+#~ msgstr "放っておくと、氷はまた閉じてしまう。Frost Plowが5台あれば、あの水路を開けておける。"
 
 #~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
 #~ msgstr "VerdanceとTidewellのきれいな地面に野生のミントが芽を出すようになる。"
@@ -61150,57 +61204,3 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corranの最後のリグ。海図が途切れた先にある。わたしが自分で描き足したよ。"
-
-#~ msgid "Some old TVs still flicker in the trash. Tune them in."
-#~ msgstr "ゴミの中で、古いテレビがいくつかまだちらついている。合わせてみよう。"
-
-#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
-#~ msgstr "鏡がひざまで砂に埋まっている。Sand Sifterなら傷ひとつつけずに片づけられるよ。"
-
-#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
-#~ msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sand Sifterが5台いれば追いつけそうだ。"
-
-#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
-#~ msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sand Sifterをもっと先に行かせよう。"
-
-#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
-#~ msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sand Sifterが掃除できるようにしてくれる。"
-
-#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
-#~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
-
-#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
-#~ msgstr "フローズンポート。ゴミまで凍っている。きみのビームでも少しずつ解かせる。ヒーターならもっと速い。"
-
-#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
-#~ msgstr "嵐は過ぎた。{n}個のヘックスにゴミを落としていった。守られていたヘックスはきれいなまま。"
-
-#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
-#~ msgstr "ほら、氷がはなれた。下のゴミは、またただのゴミ。すくっていこう。"
-
-#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
-#~ msgstr "ボットベイでScrap Cutterのベールを運ぶHaul Bugを作ろう。"
-
-#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
-#~ msgstr "ロッカーでクルーの旗をつけてみよう。遠くからでもScrap Cutterが見つかるよ。"
-
-#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
-#~ msgstr "ボットベイの「モデル」を選ぼう。Scrap Cutterはみんな同じ図面を使う。"
-
-#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
-#~ msgstr "車輪が鉱さいを細かくひいてくれた。砂はSand Sifterに任せて、残りをお願い。"
-
-#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
-#~ msgstr "ボットベイで作る。Sand Sifterが鏡のまわりの砂を片づける。"
-
-#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
-#~ msgstr "ロッカーで「クルーの旗」を試そう。砂の中でもSand Sifterがよく見える。"
-
-#~ msgid "This frost holds on to its trash. We need a Frost Plow."
-#~ msgstr "この霜はゴミを離してくれない。Frost Plowが必要だね。"
-
-#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
-#~ msgstr "ボットベイでもっと作ろう。きみが飛び立ったあともFrost Plowは働き続ける。"
-
-#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
-#~ msgstr "放っておくと、氷はまた閉じてしまう。Frost Plowが5台あれば、あの水路を開けておける。"

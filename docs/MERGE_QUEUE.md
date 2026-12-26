@@ -348,6 +348,11 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-weather-turn` a54b5ca8c (PR 624) | weather remarks come once per save, in a quiet moment, while that weather is in the sky |
 | `team/astra-glued-words` 6fa336795 (PR 625) | whole sentences for counts of worlds, seeds and picks, and for the soup jars on Rime |
 | `team/astra-first-minute-planets` 9171a2c9a (PR 626) | report: the first five minutes on each planet. From it, by Claude: a bin built when Lumi already has the Baler speaks of bales |
+| `team/astra-unused-files` 40e9ae69d (PR 627) | report: files nobody uses, traced through ids, imports and names built in code |
+| `team/astra-tv-reading-time` 72cf0eaa6 (PR 628) | the old TV holds each picture until its caption can be read |
+| `team/astra-rime-between-bases` 3a9c938f5 (PR 629) | plan: what already stands between every two bases on Rime and what the card misses |
+| `team/astra-one-word-one-thing` 4ea88a03f (PR 630) | one name for one thing on cards, map and equipment, with docs/GLOSSARY.md |
+| `team/astra-calm-check` e5c49e7dc (PR 631) | reduced motion and calm light also hold still in four jobs, Photo Mode and the finds |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

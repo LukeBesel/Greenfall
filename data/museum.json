@@ -41,7 +41,7 @@
     {"id": "curiosities", "name": "Cabinet of Curiosities", "planet": "all", "kind": "eggs", "shape": "star", "hint": "Squeeze the duck on the fire hydrant. The Curiosities page has a clue for every find."},
     {"id": "shards", "name": "Memory Shards", "planet": "verdance", "kind": "shards", "shape": "shard", "hint": "Clean up Verdance to uncover eight memories, from a crayon drawing to a till receipt."},
     {"id": "trinkets", "name": "Trinkets and Curios", "planet": "all", "kind": "trinkets", "shape": "box", "hint": "From world events, requests, streaks and Curio Capsules."},
-    {"id": "visions", "name": "Old TV Visions", "planet": "all", "kind": "visions", "shape": "tv", "hint": "Some old TVs still flicker in the junk. Tune them in."},
+    {"id": "visions", "name": "Old TV Visions", "planet": "all", "kind": "visions", "shape": "tv", "hint": "Some old TVs still flicker in the trash. Tune them in."},
     {"id": "ferry", "name": "Night Ferry Kit", "planet": "verdance", "kind": "ferry", "shape": "box", "hint": "Take the Garden Row road from Landing Yard. About 110 m out, look for mint lights."},
     {"id": "cds", "name": "The CD Wall", "planet": "all", "kind": "cds", "shape": "disc", "hint": "Clear trash for CDs. In Old Town, thump the jukebox again and follow the lost cat posters."},
     {"id": "ochre_glass", "name": "Ochre Sun-Glass", "planet": "ochre", "kind": "relic", "ref": "ochre_glass", "cut": "lens", "shape": "gem", "color": "#f0a040", "hint": "The wind turned a scrap of slag to glass. Clean up 100% of Ochre to see it."},

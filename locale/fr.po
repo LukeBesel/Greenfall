@@ -25392,7 +25392,7 @@ msgid "Old TV Visions"
 msgstr "Visions des vieilles télés"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in the junk. Tune them in."
+msgid "Some old TVs still flicker in the trash. Tune them in."
 msgstr "Quelques vieilles télés clignotent encore dans les déchets. Règle-les."
 
 #: data/museum.json:exhibits[ferry].name
@@ -32562,8 +32562,8 @@ msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Il y a de l'eau sur Ochre maintenant. Le dépôt peut grandir avec elle."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters3].lines
-msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
-msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sifters peuvent l'enlever sans une rayure."
+msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sand Sifters peuvent l'enlever sans une rayure."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
@@ -32574,12 +32574,12 @@ msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
 msgstr "Choisis Dunes de Scories dans la fusée. Ces collines sortent du four."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
-msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
-msgstr "La cheminée est allumée, et les dunes autour sont meubles. Cinq Sifters pourraient suivre."
+msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+msgstr "La cheminée est allumée, et les dunes autour sont meubles. Cinq Sand Sifters pourraient suivre."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
-msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
-msgstr "À la source, il a écrit : remplis toutes les bouteilles. La route des dunes vient ensuite. Envoie plus de Sifters devant."
+msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+msgstr "À la source, il a écrit : remplis toutes les bouteilles. La route des dunes vient ensuite. Envoie plus de Sand Sifters devant."
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
 msgid "That is the high side lit. The long roads need more power than the depot has now."
@@ -32692,8 +32692,8 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "Nettoie des hexagones marqués près de n'importe quelle base. Les équipes que tu laisses continuent."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
-msgstr "Dégage la Roue à godets et réveille-la. Elle broie les scories en un sable qu'un Sifter peut nettoyer."
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgstr "Dégage la Roue à godets et réveille-la. Elle broie les scories en un sable qu'un Sand Sifter peut nettoyer."
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
 msgid "Open the Spring Dome. Let the water down onto the terraces."
@@ -33248,7 +33248,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "Là-haut, rien ne goutte, que je sache. Le Télescope nous le dira."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
 msgstr "J'ai perdu le compte des gouttes. C'est un lac, maintenant. Cinq Frost Plows veilleront sur lui."
 
 #: data/story_arc.json:planets.rime.juno
@@ -36256,8 +36256,8 @@ msgid "...cold... ice on the lens..."
 msgstr "...froid... de la glace sur l'objectif..."
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
-msgstr "Le Port gelé. Tout est pris dans la glace, déchets compris. Ton rayon peut la faire fondre, lentement. Les chauffages, eux, font ça bien."
+msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+msgstr "Le Port gelé. Même les déchets sont gelés. Ton rayon les dégèle lentement. Les chauffages vont plus vite."
 
 #: data/wren_lines.json:frontier_frozen_port
 msgid "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."
@@ -36320,7 +36320,7 @@ msgid "...quiet... again..."
 msgstr "...calme... de nouveau..."
 
 #: data/wren_lines.json:sandstorm_over
-msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
 msgstr "La tempête est passée. Elle a déversé des déchets sur {n} hexagones. Ceux qui étaient abrités sont restés propres."
 
 #: data/wren_lines.json:sandstorm_over
@@ -36336,7 +36336,7 @@ msgid "...melting... good..."
 msgstr "...ça fond... bien..."
 
 #: data/wren_lines.json:thaw_first
-msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
 msgstr "Voilà, la glace a lâché. Les déchets dessous redeviennent de simples déchets. Ramasse."
 
 #: data/wren_lines.json:thaw_first
@@ -38423,8 +38423,8 @@ msgid "Build 3 robots"
 msgstr "Construis 3 robots"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built3].why
-msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
-msgstr "À la baie à robots, offre aux découpeurs un Haul Bug pour leurs balles."
+msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+msgstr "À la baie à robots, construis un Haul Bug pour les balles des Scrap Cutters."
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk].text
 msgid "Upgrade the Scrap Cutter to Mk II"
@@ -38563,8 +38563,8 @@ msgid "Fit a part"
 msgstr "Monte une pièce"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
-msgstr "Essaie le drapeau d’équipe au casier. Tu repéreras le Scrap Cutter de loin."
+msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
+msgstr "Essaie le drapeau d'équipe au casier. Tu repéreras le Scrap Cutter de loin."
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
@@ -38635,8 +38635,8 @@ msgid "Scrap Cutter to Mk III"
 msgstr "Scrap Cutter en Mk III"
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk3].why
-msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
-msgstr "Choisis Modèles à la baie à robots. Tous les découpeurs ont les mêmes plans."
+msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+msgstr "Choisis Modèles à la baie à robots. Tous les Scrap Cutters ont les mêmes plans."
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
 msgid "Photograph an animal"
@@ -39955,8 +39955,8 @@ msgid "Follow the marker. Your Sand Sifter's hexes count too."
 msgstr "Suis le repère. Les hexagones de ton Sand Sifter comptent aussi."
 
 #: data/planets/ochre/route.json:objectives[ochre_hex20].lines
-msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
-msgstr "La roue a broyé les scories bien fin. Laisse le sable au Sifter et prends le reste."
+msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+msgstr "La roue a broyé les scories bien fin. Laisse le sable au Sand Sifter et prends le reste."
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].text
 msgid "Find all three of Sam's things"
@@ -40027,8 +40027,8 @@ msgid "3 Sand Sifters"
 msgstr "3 Sand Sifters"
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
-msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
-msgstr "À la baie à robots. Les Sifters enlèvent le sable autour des miroirs."
+msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+msgstr "À la baie à robots. Les Sand Sifters enlèvent le sable autour des miroirs."
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
 msgid "Clean 3% of Ochre"
@@ -40775,7 +40775,7 @@ msgid "Fit a robot part"
 msgstr "Monte une pièce sur un robot"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].why
-msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
 msgstr "Essaie le Drapeau d'équipe du casier. On voit mieux le Sand Sifter ainsi."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
@@ -41375,7 +41375,7 @@ msgid "A crew for the cold"
 msgstr "Une équipe pour le froid"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].line
-msgid "This frost holds on to its trash. We need a plow."
+msgid "This frost holds on to its trash. We need a Frost Plow."
 msgstr "Ce givre ne lâche pas ses déchets. Il nous faut un Frost Plow."
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
@@ -42451,8 +42451,8 @@ msgid "Three Frost Plows"
 msgstr "Trois Frost Plows"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
-msgid "Build more at the Bot Bay. Plows keep working when you fly on."
-msgstr "Construis-en d'autres à la baie à robots. Les Plows continuent quand tu repars."
+msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+msgstr "Construis-en d'autres à la baie à robots. Les Frost Plows continuent quand tu repars."
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
 msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
@@ -42915,7 +42915,7 @@ msgid "Build Frost Plows at the Bot Bay until you have five."
 msgstr "Construis des Frost Plows dans la baie à robots pour en avoir cinq."
 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
-msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
 msgstr "La glace se referme si personne ne s'en occupe. Cinq Frost Plows peuvent nous garder ce chenal ouvert."
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
@@ -49360,6 +49360,60 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Some old TVs still flicker in the junk. Tune them in."
+#~ msgstr "Quelques vieilles télés clignotent encore dans les déchets. Règle-les."
+
+#~ msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+#~ msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sifters peuvent l'enlever sans une rayure."
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
+#~ msgstr "La cheminée est allumée, et les dunes autour sont meubles. Cinq Sifters pourraient suivre."
+
+#~ msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
+#~ msgstr "À la source, il a écrit : remplis toutes les bouteilles. La route des dunes vient ensuite. Envoie plus de Sifters devant."
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+#~ msgstr "Dégage la Roue à godets et réveille-la. Elle broie les scories en un sable qu'un Sifter peut nettoyer."
+
+#~ msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+#~ msgstr "J'ai perdu le compte des gouttes. C'est un lac, maintenant. Cinq Frost Plows veilleront sur lui."
+
+#~ msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
+#~ msgstr "Le Port gelé. Tout est pris dans la glace, déchets compris. Ton rayon peut la faire fondre, lentement. Les chauffages, eux, font ça bien."
+
+#~ msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "La tempête est passée. Elle a déversé des déchets sur {n} hexagones. Ceux qui étaient abrités sont restés propres."
+
+#~ msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+#~ msgstr "Voilà, la glace a lâché. Les déchets dessous redeviennent de simples déchets. Ramasse."
+
+#~ msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
+#~ msgstr "À la baie à robots, offre aux découpeurs un Haul Bug pour leurs balles."
+
+#~ msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+#~ msgstr "Essaie le drapeau d’équipe au casier. Tu repéreras le Scrap Cutter de loin."
+
+#~ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
+#~ msgstr "Choisis Modèles à la baie à robots. Tous les découpeurs ont les mêmes plans."
+
+#~ msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+#~ msgstr "La roue a broyé les scories bien fin. Laisse le sable au Sifter et prends le reste."
+
+#~ msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
+#~ msgstr "À la baie à robots. Les Sifters enlèvent le sable autour des miroirs."
+
+#~ msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+#~ msgstr "Essaie le Drapeau d'équipe du casier. On voit mieux le Sand Sifter ainsi."
+
+#~ msgid "This frost holds on to its trash. We need a plow."
+#~ msgstr "Ce givre ne lâche pas ses déchets. Il nous faut un Frost Plow."
+
+#~ msgid "Build more at the Bot Bay. Plows keep working when you fly on."
+#~ msgstr "Construis-en d'autres à la baie à robots. Les Plows continuent quand tu repars."
+
+#~ msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+#~ msgstr "La glace se referme si personne ne s'en occupe. Cinq Frost Plows peuvent nous garder ce chenal ouvert."
 
 #~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
 #~ msgstr "Sur Verdance et Tidewell, la menthe sauvage peut pousser sur un sol propre."
@@ -60904,57 +60958,3 @@ msgstr "Alors je vais me tenir droit."
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "La dernière plateforme de Corran, là où la carte s'arrête. J'ai dû l'y dessiner moi-même."
-
-#~ msgid "Some old TVs still flicker in the trash. Tune them in."
-#~ msgstr "Quelques vieilles télés clignotent encore dans les déchets. Règle-les."
-
-#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
-#~ msgstr "Les miroirs ont du sable jusqu'aux genoux. Les Sand Sifters peuvent l'enlever sans une rayure."
-
-#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
-#~ msgstr "La cheminée est allumée, et les dunes autour sont meubles. Cinq Sand Sifters pourraient suivre."
-
-#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
-#~ msgstr "À la source, il a écrit : remplis toutes les bouteilles. La route des dunes vient ensuite. Envoie plus de Sand Sifters devant."
-
-#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
-#~ msgstr "Dégage la Roue à godets et réveille-la. Elle broie les scories en un sable qu'un Sand Sifter peut nettoyer."
-
-#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
-#~ msgstr "J'ai perdu le compte des gouttes. C'est un lac, maintenant. Cinq Frost Plows veilleront sur lui."
-
-#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
-#~ msgstr "Le Port gelé. Même les déchets sont gelés. Ton rayon les dégèle lentement. Les chauffages vont plus vite."
-
-#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
-#~ msgstr "La tempête est passée. Elle a déversé des déchets sur {n} hexagones. Ceux qui étaient abrités sont restés propres."
-
-#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
-#~ msgstr "Voilà, la glace a lâché. Les déchets dessous redeviennent de simples déchets. Ramasse."
-
-#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
-#~ msgstr "À la baie à robots, construis un Haul Bug pour les balles des Scrap Cutters."
-
-#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
-#~ msgstr "Essaie le drapeau d'équipe au casier. Tu repéreras le Scrap Cutter de loin."
-
-#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
-#~ msgstr "Choisis Modèles à la baie à robots. Tous les Scrap Cutters ont les mêmes plans."
-
-#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
-#~ msgstr "La roue a broyé les scories bien fin. Laisse le sable au Sand Sifter et prends le reste."
-
-#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
-#~ msgstr "À la baie à robots. Les Sand Sifters enlèvent le sable autour des miroirs."
-
-#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
-#~ msgstr "Essaie le Drapeau d'équipe du casier. On voit mieux le Sand Sifter ainsi."
-
-#~ msgid "This frost holds on to its trash. We need a Frost Plow."
-#~ msgstr "Ce givre ne lâche pas ses déchets. Il nous faut un Frost Plow."
-
-#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
-#~ msgstr "Construis-en d'autres à la baie à robots. Les Frost Plows continuent quand tu repars."
-
-#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
-#~ msgstr "La glace se referme si personne ne s'en occupe. Cinq Frost Plows peuvent nous garder ce chenal ouvert."

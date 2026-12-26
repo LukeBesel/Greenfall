@@ -8,7 +8,7 @@
      "line": "A warm spring on a frozen moon. I would like a closer look.",
      "done": "Thaw Springs is awake, and the camp has heat."},
     {"id": "rime_crew", "title": "A crew for the cold", "starts_at": "rime_base3",
-     "line": "This frost holds on to its trash. We need a plow.",
+     "line": "This frost holds on to its trash. We need a Frost Plow.",
      "done": "The Frost Plow thaws the ice, and the camp looks lived in again."},
     {"id": "rime_fuel", "title": "Ice for the rocket", "starts_at": "hub_fly_3",
      "line": "The rocket will need ice, Lumi. A lot of it, and cut to size.",

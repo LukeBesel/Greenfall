@@ -246,7 +246,7 @@
   ],
   "frontier_frozen_port": [
     ["...cold... ice on the lens..."],
-    ["The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly.", "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."],
+    ["The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster.", "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."],
     ["The Frozen Port. Ships came in here every hour once. Thaw it, and the plants will need a greenhouse, or very stubborn roots."]
   ],
   "frontier_sunken_city": [
@@ -266,12 +266,12 @@
   ],
   "sandstorm_over": [
     ["...quiet... again..."],
-    ["Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean.", "There. The wind gave some of it back. Once it greens, it won't next time."],
+    ["Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean.", "There. The wind gave some of it back. Once it greens, it won't next time."],
     ["Storm over. Every Sustained hex out there is a wall now. Good walls."]
   ],
   "thaw_first": [
     ["...melting... good..."],
-    ["There, the ice let go. The junk underneath is just junk again. Scoop away.", "First hex thawed. A heater keeps warming the hexes around it, too."],
+    ["There, the ice let go. The trash underneath is just trash again. Pick it up.", "First hex thawed. A heater keeps warming the hexes around it, too."],
     ["Thawed. Real ground under there. I had it marked on my charts as ice."]
   ],
   "greenhouse_built": [

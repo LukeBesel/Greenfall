@@ -25358,7 +25358,7 @@ msgid "Old TV Visions"
 msgstr "老电视里的影像"
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in the junk. Tune them in."
+msgid "Some old TVs still flicker in the trash. Tune them in."
 msgstr "垃圾里还有几台老电视在闪烁。把它们调好吧。"
 
 #: data/museum.json:exhibits[ferry].name
@@ -32528,8 +32528,8 @@ msgid "There is water on Ochre now. The depot can grow with it."
 msgstr "Ochre 现在有水了。运输站可以跟着一起变大。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters3].lines
-msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
-msgstr "镜子陷在齐膝深的沙子里。Sifter 能把沙子清掉，一道划痕都不留。"
+msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+msgstr "镜子陷在齐膝深的沙子里。Sand Sifter 能把沙子清掉，一道划痕都不留。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
 msgid "The mirrors have light to spare. Give the depot a roof that makes power."
@@ -32540,12 +32540,12 @@ msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
 msgstr "在火箭上选矿渣沙丘。那些小山都是从炉子里倒出来的。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
-msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
-msgstr "烟囱点着了，周围的沙丘很松。有五台 Sifter 就能跟上。"
+msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+msgstr "烟囱点着了，周围的沙丘很松。有五台 Sand Sifter 就能跟上。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
-msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
-msgstr "他在泉水那盏灯里写道：把每个瓶子都装满。接下来是沙丘路。先多派些 Sifter 过去吧。"
+msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+msgstr "他在泉水那盏灯里写道：把每个瓶子都装满。接下来是沙丘路。先多派些 Sand Sifter 过去吧。"
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
 msgid "That is the high side lit. The long roads need more power than the depot has now."
@@ -32658,8 +32658,8 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr "清理任意基地附近标记的六角格。你留下的队伍会继续工作。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
-msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sifter 能清理的沙子。"
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sand Sifter 能清理的沙子。"
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
 msgid "Open the Spring Dome. Let the water down onto the terraces."
@@ -33214,7 +33214,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "据我所知，天上没有滴水。造一台望远镜，看看就知道了。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
 msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -36222,8 +36222,8 @@ msgid "...cold... ice on the lens..."
 msgstr "……好冷……镜头上结冰了……"
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
-msgstr "冰封港口。一切都被锁在冰里，垃圾也是。你的光束能融化它，很慢。加热器才是正经办法。"
+msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+msgstr "冰封港口。连垃圾都冻住了。你的光束能慢慢解冻，用加热器更快。"
 
 #: data/wren_lines.json:frontier_frozen_port
 msgid "A harbour frozen in mid-shift. The cranes still have containers hanging off them. Bring heaters, Lumi."
@@ -36286,7 +36286,7 @@ msgid "...quiet... again..."
 msgstr "……又……安静了……"
 
 #: data/wren_lines.json:sandstorm_over
-msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
 msgstr "沙暴过去了。它把垃圾撒到了 {n} 个六角格上。有庇护的那些还是干干净净的。"
 
 #: data/wren_lines.json:sandstorm_over
@@ -36302,7 +36302,7 @@ msgid "...melting... good..."
 msgstr "……在融化……很好……"
 
 #: data/wren_lines.json:thaw_first
-msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
 msgstr "好了，冰松开了。下面的垃圾又只是垃圾了。铲吧。"
 
 #: data/wren_lines.json:thaw_first
@@ -38389,8 +38389,8 @@ msgid "Build 3 robots"
 msgstr "建造 3 台机器人"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built3].why
-msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
-msgstr "在机器人舱造一台 Haul Bug，帮切割机运捆包。"
+msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+msgstr "在机器人舱造一台 Haul Bug，帮 Scrap Cutter 运捆包。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk].text
 msgid "Upgrade the Scrap Cutter to Mk II"
@@ -38529,8 +38529,8 @@ msgid "Fit a part"
 msgstr "装上零件"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
-msgstr "试试储物柜里的队伍旗帜。有了它，一眼就能认出Scrap Cutter。"
+msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
+msgstr "试试储物柜里的队伍旗帜。有了它，一眼就能认出 Scrap Cutter。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
 msgid "Clean Anvil to 35%"
@@ -38601,8 +38601,8 @@ msgid "Scrap Cutter to Mk III"
 msgstr "Scrap Cutter 升到 Mk III"
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk3].why
-msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
-msgstr "在机器人舱选择“型号”。所有切割机都用同一套图纸。"
+msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+msgstr "在机器人舱选择“型号”。所有 Scrap Cutter 都用同一套图纸。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
 msgid "Photograph an animal"
@@ -39921,8 +39921,8 @@ msgid "Follow the marker. Your Sand Sifter's hexes count too."
 msgstr "跟着标记走。Sand Sifter 清理的六角格也算。"
 
 #: data/planets/ochre/route.json:objectives[ochre_hex20].lines
-msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
-msgstr "轮子把矿渣磨细了。沙子交给 Sifter，剩下的交给你。"
+msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+msgstr "轮子把矿渣磨细了。沙子交给 Sand Sifter，剩下的交给你。"
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].text
 msgid "Find all three of Sam's things"
@@ -39993,8 +39993,8 @@ msgid "3 Sand Sifters"
 msgstr "3 台 Sand Sifter"
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
-msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
-msgstr "在机器人舱建造。Sifter 会清掉镜子周围的沙子。"
+msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+msgstr "在机器人舱建造。Sand Sifter 会清掉镜子周围的沙子。"
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
 msgid "Clean 3% of Ochre"
@@ -40741,7 +40741,7 @@ msgid "Fit a robot part"
 msgstr "安装机器人零件"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].why
-msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
 msgstr "试试储物柜里的“队伍旗帜”。有了它，在沙地上一眼就能找到 Sand Sifter。"
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
@@ -41341,7 +41341,7 @@ msgid "A crew for the cold"
 msgstr "不怕冷的队伍"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].line
-msgid "This frost holds on to its trash. We need a plow."
+msgid "This frost holds on to its trash. We need a Frost Plow."
 msgstr "这层霜把垃圾冻得死死的。我们需要一台 Frost Plow。"
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
@@ -42417,8 +42417,8 @@ msgid "Three Frost Plows"
 msgstr "3 台 Frost Plow"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
-msgid "Build more at the Bot Bay. Plows keep working when you fly on."
-msgstr "在机器人舱多造几台。你飞走以后，Plow 会继续干活。"
+msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+msgstr "在机器人舱多造几台。你飞走以后，Frost Plow 会继续干活。"
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
 msgid "Melt Works filled a tanker a day from this ice. We only need one rocket's worth."
@@ -42881,7 +42881,7 @@ msgid "Build Frost Plows at the Bot Bay until you have five."
 msgstr "在机器人舱里生产 Frost Plow，凑够五台。"
 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
-msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
 msgstr "没人照看，冰又会合上。有五台 Frost Plow，就能替我们守住那条水道。"
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
@@ -49326,6 +49326,60 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Some old TVs still flicker in the junk. Tune them in."
+#~ msgstr "垃圾里还有几台老电视在闪烁。把它们调好吧。"
+
+#~ msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+#~ msgstr "镜子陷在齐膝深的沙子里。Sifter 能把沙子清掉，一道划痕都不留。"
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
+#~ msgstr "烟囱点着了，周围的沙丘很松。有五台 Sifter 就能跟上。"
+
+#~ msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
+#~ msgstr "他在泉水那盏灯里写道：把每个瓶子都装满。接下来是沙丘路。先多派些 Sifter 过去吧。"
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+#~ msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sifter 能清理的沙子。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+#~ msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
+
+#~ msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
+#~ msgstr "冰封港口。一切都被锁在冰里，垃圾也是。你的光束能融化它，很慢。加热器才是正经办法。"
+
+#~ msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "沙暴过去了。它把垃圾撒到了 {n} 个六角格上。有庇护的那些还是干干净净的。"
+
+#~ msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+#~ msgstr "好了，冰松开了。下面的垃圾又只是垃圾了。铲吧。"
+
+#~ msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
+#~ msgstr "在机器人舱造一台 Haul Bug，帮切割机运捆包。"
+
+#~ msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+#~ msgstr "试试储物柜里的队伍旗帜。有了它，一眼就能认出Scrap Cutter。"
+
+#~ msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
+#~ msgstr "在机器人舱选择“型号”。所有切割机都用同一套图纸。"
+
+#~ msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+#~ msgstr "轮子把矿渣磨细了。沙子交给 Sifter，剩下的交给你。"
+
+#~ msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
+#~ msgstr "在机器人舱建造。Sifter 会清掉镜子周围的沙子。"
+
+#~ msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+#~ msgstr "试试储物柜里的“队伍旗帜”。有了它，在沙地上一眼就能找到 Sand Sifter。"
+
+#~ msgid "This frost holds on to its trash. We need a plow."
+#~ msgstr "这层霜把垃圾冻得死死的。我们需要一台 Frost Plow。"
+
+#~ msgid "Build more at the Bot Bay. Plows keep working when you fly on."
+#~ msgstr "在机器人舱多造几台。你飞走以后，Plow 会继续干活。"
+
+#~ msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+#~ msgstr "没人照看，冰又会合上。有五台 Frost Plow，就能替我们守住那条水道。"
 
 #~ msgid "Wild mint can sprout on clean ground on Verdance and Tidewell."
 #~ msgstr "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
@@ -61150,57 +61204,3 @@ msgstr "那我站直一点。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corran 的最后一座平台，在海图的尽头。我只好自己把它画上去。"
-
-#~ msgid "Some old TVs still flicker in the trash. Tune them in."
-#~ msgstr "垃圾里还有几台老电视在闪烁。把它们调好吧。"
-
-#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
-#~ msgstr "镜子陷在齐膝深的沙子里。Sand Sifter 能把沙子清掉，一道划痕都不留。"
-
-#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
-#~ msgstr "烟囱点着了，周围的沙丘很松。有五台 Sand Sifter 就能跟上。"
-
-#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
-#~ msgstr "他在泉水那盏灯里写道：把每个瓶子都装满。接下来是沙丘路。先多派些 Sand Sifter 过去吧。"
-
-#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
-#~ msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sand Sifter 能清理的沙子。"
-
-#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
-#~ msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
-
-#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
-#~ msgstr "冰封港口。连垃圾都冻住了。你的光束能慢慢解冻，用加热器更快。"
-
-#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
-#~ msgstr "沙暴过去了。它把垃圾撒到了 {n} 个六角格上。有庇护的那些还是干干净净的。"
-
-#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
-#~ msgstr "好了，冰松开了。下面的垃圾又只是垃圾了。铲吧。"
-
-#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
-#~ msgstr "在机器人舱造一台 Haul Bug，帮 Scrap Cutter 运捆包。"
-
-#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
-#~ msgstr "试试储物柜里的队伍旗帜。有了它，一眼就能认出 Scrap Cutter。"
-
-#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
-#~ msgstr "在机器人舱选择“型号”。所有 Scrap Cutter 都用同一套图纸。"
-
-#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
-#~ msgstr "轮子把矿渣磨细了。沙子交给 Sand Sifter，剩下的交给你。"
-
-#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
-#~ msgstr "在机器人舱建造。Sand Sifter 会清掉镜子周围的沙子。"
-
-#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
-#~ msgstr "试试储物柜里的“队伍旗帜”。有了它，在沙地上一眼就能找到 Sand Sifter。"
-
-#~ msgid "This frost holds on to its trash. We need a Frost Plow."
-#~ msgstr "这层霜把垃圾冻得死死的。我们需要一台 Frost Plow。"
-
-#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
-#~ msgstr "在机器人舱多造几台。你飞走以后，Frost Plow 会继续干活。"
-
-#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
-#~ msgstr "没人照看，冰又会合上。有五台 Frost Plow，就能替我们守住那条水道。"

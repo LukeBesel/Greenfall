@@ -24782,7 +24782,7 @@ msgid "Old TV Visions"
 msgstr ""
 
 #: data/museum.json:exhibits[visions].hint
-msgid "Some old TVs still flicker in the junk. Tune them in."
+msgid "Some old TVs still flicker in the trash. Tune them in."
 msgstr ""
 
 #: data/museum.json:exhibits[ferry].name
@@ -31774,7 +31774,7 @@ msgid "There is water on Ochre now. The depot can grow with it."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters3].lines
-msgid "The mirrors stand knee deep in sand. Sifters can clear it without a scratch."
+msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base4].lines
@@ -31786,11 +31786,11 @@ msgid "Pick Slag Dunes at the rocket. Those hills came out of a furnace."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters5].lines
-msgid "The stack is lit, and the dunes round it are loose. Five Sifters could keep up."
+msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_sifters8].lines
-msgid "At the spring he wrote: fill every bottle. The dune road is next. Send more Sifters ahead."
+msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.juno data/planets/ochre/route.json:objectives[ochre_base5].lines
@@ -31904,7 +31904,7 @@ msgid "Clear marked hexes near any base. The crews you leave keep working."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_2.why
-msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand a Sifter can clean."
+msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
 msgstr ""
 
 #: data/story_arc.json:planets.ochre.steps.hub_wake_3.why
@@ -32460,7 +32460,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake now. Five plows will mind it."
+msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
@@ -35437,7 +35437,7 @@ msgid "...cold... ice on the lens..."
 msgstr ""
 
 #: data/wren_lines.json:frontier_frozen_port
-msgid "The Frozen Port. Everything is locked in ice, junk included. Your beam can melt it, slowly. Heaters do it properly."
+msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
 msgstr ""
 
 #: data/wren_lines.json:frontier_frozen_port
@@ -35501,7 +35501,7 @@ msgid "...quiet... again..."
 msgstr ""
 
 #: data/wren_lines.json:sandstorm_over
-msgid "Storm's past. It dropped junk on {n} hexes. The sheltered ones came through clean."
+msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
 msgstr ""
 
 #: data/wren_lines.json:sandstorm_over
@@ -35517,7 +35517,7 @@ msgid "...melting... good..."
 msgstr ""
 
 #: data/wren_lines.json:thaw_first
-msgid "There, the ice let go. The junk underneath is just junk again. Scoop away."
+msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
 msgstr ""
 
 #: data/wren_lines.json:thaw_first
@@ -37604,7 +37604,7 @@ msgid "Build 3 robots"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_built3].why
-msgid "At the Bot Bay, give the cutters a Haul Bug to carry their bales."
+msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk].text
@@ -37744,7 +37744,7 @@ msgid "Fit a part"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn1m].why
-msgid "Try a crew flag in the Locker. It makes a cutter easy to spot."
+msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_pct35].text
@@ -37816,7 +37816,7 @@ msgid "Scrap Cutter to Mk III"
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_mk3].why
-msgid "Choose Models at the Bot Bay. All the cutters share one set of plans."
+msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
 msgstr ""
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex400].text
@@ -39136,7 +39136,7 @@ msgid "Follow the marker. Your Sand Sifter's hexes count too."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_hex20].lines
-msgid "The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest."
+msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_sam_3].text
@@ -39208,7 +39208,7 @@ msgid "3 Sand Sifters"
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_sifters3].desc
-msgid "At the Bot Bay. Sifters clear the sand round the mirrors."
+msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
 msgstr ""
 
 #: data/planets/ochre/route.json:objectives[ochre_power].text
@@ -39956,7 +39956,7 @@ msgid "Fit a robot part"
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].why
-msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
+msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
 msgstr ""
 
 #: data/planets/ochre/route.json:goals[ochre_pct_70].text
@@ -40556,7 +40556,7 @@ msgid "A crew for the cold"
 msgstr ""
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].line
-msgid "This frost holds on to its trash. We need a plow."
+msgid "This frost holds on to its trash. We need a Frost Plow."
 msgstr ""
 
 #: data/planets/rime/chapters.json:chapters[rime_crew].done
@@ -41620,7 +41620,7 @@ msgid "Three Frost Plows"
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow2].desc
-msgid "Build more at the Bot Bay. Plows keep working when you fly on."
+msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow2].lines
@@ -42084,7 +42084,7 @@ msgid "Build Frost Plows at the Bot Bay until you have five."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_plow5].lines
-msgid "Ice closes again if nobody minds it. Five plows can keep that channel open for us."
+msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
 msgstr ""
 
 #: data/planets/rime/route.json:objectives[rime_pct10].text
