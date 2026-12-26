@@ -1,0 +1,503 @@
+{
+  "_doc": [
+    "Proposal for the twelve races in data/races.json.",
+    "Use one voice for each course. Names identify the course only.",
+    "Play before at the line, ahead of the countdown and race hold.",
+    "Use ended for this attempt. Ties win. Skip abandoned runs.",
+    "Both close and lost use retry. No extra time threshold is needed.",
+    "Play one result after the hold. Drop it if a new race starts.",
+    "Respect speech settings, signal and any higher priority lines.",
+    "Use tr() on the English lines with their six translations."
+  ],
+  "subtitle_speaker": {
+    "juno": "glim",
+    "wren": "wren"
+  },
+  "after": {
+    "won": "won",
+    "close": "retry",
+    "lost": "retry"
+  },
+  "races": [
+    {
+      "id": "vd_town",
+      "name": {
+        "en": "Town Dash",
+        "de": "Stadtsprint",
+        "es": "Sprint urbano",
+        "fr": "Sprint en ville",
+        "pt_BR": "Disparada na cidade",
+        "ja": "タウンダッシュ",
+        "zh_CN": "城镇冲刺"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "A day off, and Scoopie picks a road race.",
+        "de": "Scoopie hat frei und fährt ein Straßenrennen.",
+        "es": "Scoopie tiene el día libre y se apunta a una carrera.",
+        "fr": "Un jour de repos, et Scoopie s’inscrit à une course.",
+        "pt_BR": "Um dia de folga e Scoopie resolve apostar corrida.",
+        "ja": "せっかくの休みに、Scoopieは街でレースか。",
+        "zh_CN": "好不容易放一天假，Scoopie 偏要来赛跑。"
+      },
+      "won": {
+        "en": "Scoopie nodded. Quite a speech for him.",
+        "de": "Scoopie hat genickt. Für ihn war das eine ganze Rede.",
+        "es": "Scoopie ha asentido. Para él, eso es todo un discurso.",
+        "fr": "Scoopie a hoché la tête. Pour lui, c’est tout un discours.",
+        "pt_BR": "Scoopie fez que sim com a cabeça. Pra ele, é um discurso.",
+        "ja": "Scoopieがうなずいた。あれで長い演説のつもりだよ。",
+        "zh_CN": "Scoopie 点了点头。这对他来说算是长篇演说了。"
+      },
+      "retry": {
+        "en": "I’d race him again. He knows all the best streets.",
+        "de": "Ich würde noch mal gegen ihn antreten. Er kennt die besten Straßen.",
+        "es": "Yo repetiría. Se conoce las mejores calles.",
+        "fr": "Moi, je referais un tour avec lui. Il connaît les meilleures rues.",
+        "pt_BR": "Eu correria com ele de novo. Ele conhece as melhores ruas.",
+        "ja": "ぼくならまた走るよ。あの子、いい道をよく知ってる。",
+        "zh_CN": "要是我，还想跟他再跑一回。他知道城里哪几条街最好玩。"
+      }
+    },
+    {
+      "id": "vd_flags",
+      "name": {
+        "en": "Flag Hunt",
+        "de": "Fahnenjagd",
+        "es": "Caza de banderas",
+        "fr": "Chasse aux drapeaux",
+        "pt_BR": "Caça às bandeiras",
+        "ja": "旗あつめ",
+        "zh_CN": "夺旗赛"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "Ten flags. I’ve already picked my favourite.",
+        "de": "Zehn Fahnen. Ich hab schon eine Lieblingsfahne.",
+        "es": "Diez banderas. Ya he elegido mi favorita.",
+        "fr": "Dix drapeaux. J’ai déjà choisi mon préféré.",
+        "pt_BR": "Dez bandeiras. Já escolhi a minha favorita.",
+        "ja": "旗が十本。ぼくはもうお気に入りを決めたよ。",
+        "zh_CN": "十面旗。我已经挑好最喜欢的那面了。"
+      },
+      "won": {
+        "en": "You even brought my favourite home.",
+        "de": "Du hast sogar meine Lieblingsfahne mitgebracht.",
+        "es": "Hasta has traído mi bandera favorita.",
+        "fr": "Tu as même rapporté mon drapeau préféré.",
+        "pt_BR": "Você trouxe até a minha bandeira favorita.",
+        "ja": "ぼくのお気に入りも持って帰ってくれたんだ。",
+        "zh_CN": "你连我最喜欢的那面旗也带回来了。"
+      },
+      "retry": {
+        "en": "Next time, my favourite first. Which one was it?",
+        "de": "Nächstes Mal meine zuerst. Welche war das noch mal?",
+        "es": "La próxima vez, mi favorita primero. ¿Cuál era?",
+        "fr": "La prochaine fois, mon préféré d’abord. C’était lequel, déjà ?",
+        "pt_BR": "Da próxima vez, a minha favorita primeiro. Qual era mesmo?",
+        "ja": "今度はお気に入りからにしよう。どれだっけ？",
+        "zh_CN": "下次先拿我最喜欢的那面。是哪一面来着？"
+      }
+    },
+    {
+      "id": "vd_ring",
+      "name": {
+        "en": "Ring Road",
+        "de": "Ringstraße",
+        "es": "Ronda",
+        "fr": "Périphérique",
+        "pt_BR": "Anel viário",
+        "ja": "環状道路",
+        "zh_CN": "环城路"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "Who gave the Haul Bug a sled?",
+        "de": "Wer hat dem Haul Bug einen Schlitten gegeben?",
+        "es": "¿Quién le ha dado un trineo al Haul Bug?",
+        "fr": "Qui a donné un traîneau au Haul Bug ?",
+        "pt_BR": "Quem deu um trenó pro Haul Bug?",
+        "ja": "Haul Bugにそりを渡したのはだれ？",
+        "zh_CN": "谁给了 Haul Bug 一辆雪橇？"
+      },
+      "won": {
+        "en": "I bet the Haul Bug wants your sled now.",
+        "de": "Jetzt will der Haul Bug bestimmt deinen Schlitten.",
+        "es": "Seguro que ahora el Haul Bug quiere tu trineo.",
+        "fr": "Je parie que le Haul Bug veut ton traîneau, maintenant.",
+        "pt_BR": "Aposto que agora o Haul Bug quer o seu trenó.",
+        "ja": "Haul Bug、今度はそっちのそりがほしいだろうね。",
+        "zh_CN": "我猜 Haul Bug 现在看上你的雪橇了。"
+      },
+      "retry": {
+        "en": "I’ll admit it. A sled suits him.",
+        "de": "Ich geb’s zu. So ein Schlitten steht ihm.",
+        "es": "Lo admito. Le sienta bien el trineo.",
+        "fr": "Je l’admets. Le traîneau lui va bien.",
+        "pt_BR": "Tenho que admitir. O trenó combina com ele.",
+        "ja": "認めるよ。あの子、そりが似合うね。",
+        "zh_CN": "我承认，雪橇还挺配他的。"
+      }
+    },
+    {
+      "id": "oc_slalom",
+      "name": {
+        "en": "Dune Slalom",
+        "de": "Dünenslalom",
+        "es": "Eslalon de dunas",
+        "fr": "Slalom des dunes",
+        "pt_BR": "Slalom das dunas",
+        "ja": "砂丘スラローム",
+        "zh_CN": "沙丘障碍赛"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "I tried counting the bends. I got dizzy.",
+        "de": "Ich wollte die Kurven zählen. Mir wurde schwindlig.",
+        "es": "He intentado contar las curvas. Me he mareado.",
+        "fr": "J’ai essayé de compter les virages. La tête me tourne.",
+        "pt_BR": "Tentei contar as curvas. Fiquei tonto.",
+        "ja": "曲がり角を数えてたら、目が回ったよ。",
+        "zh_CN": "我试着数了数弯道。数得头都晕了。"
+      },
+      "won": {
+        "en": "Lovely straight line. In little pieces.",
+        "de": "Eine schöne Gerade. In lauter kleinen Stücken.",
+        "es": "Una recta preciosa. A trocitos.",
+        "fr": "Une belle ligne droite. En petits morceaux.",
+        "pt_BR": "Uma bela reta. Em pedacinhos.",
+        "ja": "きれいな直線だったよ。細切れだけど。",
+        "zh_CN": "好漂亮的一条直线。就是分成了好多小段。"
+      },
+      "retry": {
+        "en": "I’ll lie down till the dunes stop spinning.",
+        "de": "Ich leg mich hin, bis die Dünen sich nicht mehr drehen.",
+        "es": "Voy a tumbarme hasta que las dunas dejen de dar vueltas.",
+        "fr": "Je vais m’allonger le temps que les dunes arrêtent de tourner.",
+        "pt_BR": "Vou me deitar até as dunas pararem de girar.",
+        "ja": "砂丘が回るのが止まるまで、ぼくは横になってるよ。",
+        "zh_CN": "我得躺一会儿，等沙丘不转了再起来。"
+      }
+    },
+    {
+      "id": "oc_chase",
+      "name": {
+        "en": "Sandstorm Run",
+        "de": "Sandsturmlauf",
+        "es": "Carrera de la tormenta",
+        "fr": "Course de la tempête",
+        "pt_BR": "Corrida da tempestade",
+        "ja": "砂嵐ラン",
+        "zh_CN": "沙暴冲刺"
+      },
+      "speaker": "wren",
+      "before": {
+        "en": "I can see the storm from here. I’ll watch for you.",
+        "de": "Ich sehe den Sturm von hier oben. Ich halte Ausschau nach dir.",
+        "es": "Desde aquí veo la tormenta. Estaré pendiente de ti.",
+        "fr": "D’ici, je vois la tempête. Je garderai un œil sur toi.",
+        "pt_BR": "Daqui eu vejo a tempestade. Vou ficar de olho em você.",
+        "ja": "ここからも砂嵐が見える。きみを見守っているよ。",
+        "zh_CN": "我在这里也能看到沙暴。我会留意你的。"
+      },
+      "won": {
+        "en": "You found every gate in all that sand.",
+        "de": "Bei all dem Sand hast du jedes Tor gefunden.",
+        "es": "Con tanta arena, has encontrado todas las puertas.",
+        "fr": "Tu as trouvé toutes les portes dans tout ce sable.",
+        "pt_BR": "Mesmo com tanta areia, você achou todos os portões.",
+        "ja": "あの砂嵐の中で、きみは全部のゲートを見つけたね。",
+        "zh_CN": "漫天都是沙，你还是找到了每一道门。"
+      },
+      "retry": {
+        "en": "I’m glad I can see you again through the sand.",
+        "de": "Ich bin froh, dass ich dich im Sand wiedersehen kann.",
+        "es": "Me alegra volver a verte entre tanta arena.",
+        "fr": "Je suis heureux de te revoir à travers le sable.",
+        "pt_BR": "Que bom poder ver você de novo no meio da areia.",
+        "ja": "砂の向こうにまたきみが見えて、ほっとしたよ。",
+        "zh_CN": "隔着风沙又能看见你了，我就放心了。"
+      }
+    },
+    {
+      "id": "tw_arches",
+      "name": {
+        "en": "Stone Arch Run",
+        "de": "Felsbogenlauf",
+        "es": "Carrera de los arcos",
+        "fr": "Course des arches",
+        "pt_BR": "Corrida dos arcos",
+        "ja": "石のアーチラン",
+        "zh_CN": "石拱门冲刺"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "A shower curtain? That hardly counts as a sail.",
+        "de": "Ein Duschvorhang? Das soll ein Segel sein?",
+        "es": "¿Una cortina de ducha? ¿Y a eso lo llaman vela?",
+        "fr": "Un rideau de douche ? C’est ça, une voile ?",
+        "pt_BR": "Uma cortina de chuveiro? E chamam isso de vela?",
+        "ja": "シャワーカーテン？ あれを帆って呼ぶの？",
+        "zh_CN": "浴帘？这也算船帆？"
+      },
+      "won": {
+        "en": "You’ve saved the honour of the mail boat.",
+        "de": "Du hast die Ehre des Postboots gerettet.",
+        "es": "Has salvado el honor del barco correo.",
+        "fr": "Tu as sauvé l’honneur du bateau postal.",
+        "pt_BR": "Você salvou a honra do barco do correio.",
+        "ja": "郵便船の名誉を守ったね。",
+        "zh_CN": "你保住了邮船的名声。"
+      },
+      "retry": {
+        "en": "I take it back. That curtain is a sail.",
+        "de": "Ich nehm’s zurück. Der Vorhang ist ein Segel.",
+        "es": "Retiro lo dicho. Esa cortina es una vela.",
+        "fr": "Je retire ce que j’ai dit. Ce rideau est une voile.",
+        "pt_BR": "Retiro o que eu disse. Essa cortina é uma vela.",
+        "ja": "さっきのは取り消すよ。あのカーテンは立派な帆だ。",
+        "zh_CN": "我收回刚才的话。那块浴帘还真是船帆。"
+      }
+    },
+    {
+      "id": "tw_flags",
+      "name": {
+        "en": "Lost Buoys",
+        "de": "Verlorene Bojen",
+        "es": "Boyas perdidas",
+        "fr": "Bouées perdues",
+        "pt_BR": "Boias perdidas",
+        "ja": "迷子のブイ",
+        "zh_CN": "丢失的浮标"
+      },
+      "speaker": "wren",
+      "before": {
+        "en": "I’ll count the lights on the water with you.",
+        "de": "Ich zähle mit dir die Lichter auf dem Wasser.",
+        "es": "Contaré contigo las luces del agua.",
+        "fr": "Je vais compter avec toi les lumières sur l’eau.",
+        "pt_BR": "Vou contar as luzes na água junto com você.",
+        "ja": "水の上の光を、きみと一緒に数えるよ。",
+        "zh_CN": "我陪你数水面上的灯光。"
+      },
+      "won": {
+        "en": "The tenth light went out. Then you came home.",
+        "de": "Das zehnte Licht ging aus. Dann kamst du heim.",
+        "es": "Se apagó la décima luz. Y volviste a casa.",
+        "fr": "La dixième lumière s’est éteinte. Puis tu es rentré.",
+        "pt_BR": "A décima luz se apagou. Aí você voltou pra casa.",
+        "ja": "十個目の光が消えて、きみが帰ってきた。",
+        "zh_CN": "第十盏灯灭了。你也回来了。"
+      },
+      "retry": {
+        "en": "I’ll keep watch over the bay. Take your time.",
+        "de": "Ich behalte die Bucht im Auge. Lass dir Zeit.",
+        "es": "Vigilaré la bahía. Tómate tu tiempo.",
+        "fr": "Je veille sur la baie. Prends ton temps.",
+        "pt_BR": "Vou ficar de olho na baía. Sem pressa.",
+        "ja": "わたしが湾を見ているよ。ゆっくりでいい。",
+        "zh_CN": "我会看着这片海湾。慢慢来。"
+      }
+    },
+    {
+      "id": "tw_grand",
+      "name": {
+        "en": "Grand Regatta",
+        "de": "Große Regatta",
+        "es": "Gran regata",
+        "fr": "Grande régate",
+        "pt_BR": "Grande regata",
+        "ja": "グランドレガッタ",
+        "zh_CN": "大帆船赛"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "Three drums and a piano. That’s most of a band.",
+        "de": "Drei Fässer zum Trommeln und ein Klavier. Fast eine Band.",
+        "es": "Tres bidones como tambores y un piano. Casi una banda.",
+        "fr": "Trois bidons pour la batterie, un piano. Presque un groupe.",
+        "pt_BR": "Três tambores e um piano. Já dá quase uma banda.",
+        "ja": "ドラム缶三つにピアノ。もう少しでバンドだね。",
+        "zh_CN": "三个油桶当鼓，再加一架钢琴。快能组乐队了。"
+      },
+      "won": {
+        "en": "You set the tempo. I liked it.",
+        "de": "Du hast den Takt vorgegeben. Der gefiel mir.",
+        "es": "Has marcado el ritmo. Me ha gustado.",
+        "fr": "C’est toi qui as donné le tempo. Ça m’a plu.",
+        "pt_BR": "Você ditou o ritmo. Eu gostei.",
+        "ja": "きみが決めたテンポ、ぼくは好きだよ。",
+        "zh_CN": "节奏由你来定，我喜欢。"
+      },
+      "retry": {
+        "en": "I’ll ask the piano if it knows a slower tune.",
+        "de": "Ich frag das Klavier, ob es ein langsameres Stück kennt.",
+        "es": "Voy a preguntarle al piano si se sabe algo más lento.",
+        "fr": "Je vais demander au piano s’il connaît un air plus lent.",
+        "pt_BR": "Vou perguntar ao piano se ele sabe uma música mais lenta.",
+        "ja": "もっとゆっくりの曲もあるか、ピアノに聞いてみるよ。",
+        "zh_CN": "我去问问那架钢琴，会不会弹慢一点的曲子。"
+      }
+    },
+    {
+      "id": "rm_ice",
+      "name": {
+        "en": "Ice Ring",
+        "de": "Eisring",
+        "es": "Anillo de hielo",
+        "fr": "Anneau de glace",
+        "pt_BR": "Anel de gelo",
+        "ja": "アイスリング",
+        "zh_CN": "冰环赛"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "I asked the ice for a little more grip.",
+        "de": "Ich hab das Eis um etwas mehr Halt gebeten.",
+        "es": "Le he pedido al hielo un poco más de agarre.",
+        "fr": "J’ai demandé à la glace un peu plus d’adhérence.",
+        "pt_BR": "Pedi pro gelo dar um pouco mais de aderência.",
+        "ja": "氷にもう少し滑らなくしてって頼んでみたよ。",
+        "zh_CN": "我跟冰面商量了一下，能不能别这么滑。"
+      },
+      "won": {
+        "en": "I see you two came to an agreement.",
+        "de": "Ihr zwei seid euch wohl einig geworden.",
+        "es": "Veo que el hielo y tú os habéis puesto de acuerdo.",
+        "fr": "Je vois que vous avez trouvé un terrain d’entente.",
+        "pt_BR": "Pelo visto, você e o gelo chegaram a um acordo.",
+        "ja": "どうやら氷と話がついたみたいだね。",
+        "zh_CN": "看来你和冰面谈妥了。"
+      },
+      "retry": {
+        "en": "The ice is still thinking it over.",
+        "de": "Das Eis überlegt noch.",
+        "es": "El hielo todavía se lo está pensando.",
+        "fr": "La glace y réfléchit encore.",
+        "pt_BR": "O gelo ainda está pensando no assunto.",
+        "ja": "氷はまだ考え中だって。",
+        "zh_CN": "冰面说还要再想想。"
+      }
+    },
+    {
+      "id": "rm_flags",
+      "name": {
+        "en": "Frost Flags",
+        "de": "Frostfahnen",
+        "es": "Banderas de escarcha",
+        "fr": "Drapeaux de givre",
+        "pt_BR": "Bandeiras de geada",
+        "ja": "霜の旗",
+        "zh_CN": "霜旗"
+      },
+      "speaker": "wren",
+      "before": {
+        "en": "Twelve flags in the snow. I can see every one.",
+        "de": "Zwölf Fahnen im Schnee. Ich kann jede einzelne sehen.",
+        "es": "Doce banderas en la nieve. Las veo todas.",
+        "fr": "Douze drapeaux dans la neige. Je les vois tous.",
+        "pt_BR": "Doze bandeiras na neve. Daqui eu vejo todas.",
+        "ja": "雪の中に旗が十二本。一本ずつ、よく見える。",
+        "zh_CN": "雪地里有十二面旗。每一面我都看得见。"
+      },
+      "won": {
+        "en": "You brought a little colour back from the snow.",
+        "de": "Du hast ein wenig Farbe aus dem Schnee mitgebracht.",
+        "es": "Has traído un poco de color de entre la nieve.",
+        "fr": "Tu as ramené un peu de couleur de ce grand blanc.",
+        "pt_BR": "Você trouxe um pouco de cor do meio da neve.",
+        "ja": "きみが雪の中から少し色を持ち帰ってくれたね。",
+        "zh_CN": "你从白雪里带回了一抹色彩。"
+      },
+      "retry": {
+        "en": "Take a moment to warm up. I’m still here.",
+        "de": "Wärm dich erst mal auf. Ich bin noch da.",
+        "es": "Tómate un momento para entrar en calor. Sigo aquí.",
+        "fr": "Prends le temps de te réchauffer. Je suis toujours là.",
+        "pt_BR": "Pare um pouco pra se aquecer. Ainda estou aqui.",
+        "ja": "少し温まるといい。わたしはここにいるよ。",
+        "zh_CN": "先暖和一会儿吧。我还在这儿。"
+      }
+    },
+    {
+      "id": "an_hunt",
+      "name": {
+        "en": "Night Express",
+        "de": "Nachtexpress",
+        "es": "Expreso nocturno",
+        "fr": "Express de nuit",
+        "pt_BR": "Expresso noturno",
+        "ja": "ナイトエクスプレス",
+        "zh_CN": "夜间快车"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "Four seconds of peace and quiet. Luxury.",
+        "de": "Vier Sekunden Ruhe. Was für ein Luxus.",
+        "es": "Cuatro segundos de paz y tranquilidad. Un lujo.",
+        "fr": "Quatre secondes de tranquillité. Le luxe.",
+        "pt_BR": "Quatro segundos de sossego. Que luxo.",
+        "ja": "四秒も静かに過ごせる。ぜいたくだね。",
+        "zh_CN": "能清静四秒钟。真奢侈。"
+      },
+      "won": {
+        "en": "I’d put you in charge of the Night Express.",
+        "de": "Dir würde ich den Nachtexpress anvertrauen.",
+        "es": "Yo te pondría al mando del Expreso nocturno.",
+        "fr": "Moi, je te confierais l’Express de nuit.",
+        "pt_BR": "Eu deixaria você no comando do Expresso noturno.",
+        "ja": "ぼくならナイトエクスプレスの運転はきみに任せるよ。",
+        "zh_CN": "换成我，就让你来开夜间快车。"
+      },
+      "retry": {
+        "en": "That Scrap Cutter takes the timetable seriously.",
+        "de": "Der Scrap Cutter nimmt den Fahrplan ernst.",
+        "es": "Ese Scrap Cutter se toma muy en serio el horario.",
+        "fr": "Ce Scrap Cutter ne plaisante pas avec les horaires.",
+        "pt_BR": "Esse Scrap Cutter leva os horários a sério.",
+        "ja": "あのScrap Cutter、時刻表には厳しいね。",
+        "zh_CN": "那台 Scrap Cutter 还真把时刻表当回事。"
+      }
+    },
+    {
+      "id": "an_shift",
+      "name": {
+        "en": "Double Shift",
+        "de": "Doppelschicht",
+        "es": "Turno doble",
+        "fr": "Double journée",
+        "pt_BR": "Turno dobrado",
+        "ja": "ダブルシフト",
+        "zh_CN": "双班制"
+      },
+      "speaker": "juno",
+      "before": {
+        "en": "Two laps? I hope we get a tea break.",
+        "de": "Zwei Runden? Hoffentlich gibt’s eine Teepause.",
+        "es": "¿Dos vueltas? Espero que haya una pausa para el té.",
+        "fr": "Deux tours ? J’espère qu’on a droit à une pause thé.",
+        "pt_BR": "Duas voltas? Tomara que tenha uma pausa pro chá.",
+        "ja": "二周？ お茶の時間もあるといいな。",
+        "zh_CN": "两圈？希望中间能歇一歇，喝杯茶。"
+      },
+      "won": {
+        "en": "Two shifts done. That’s two tea breaks.",
+        "de": "Zwei Schichten geschafft. Macht zwei Teepausen.",
+        "es": "Dos turnos hechos. Eso son dos pausas para el té.",
+        "fr": "Deux journées de faites. Ça fait deux pauses thé.",
+        "pt_BR": "Dois turnos cumpridos. São duas pausas pro chá.",
+        "ja": "二回分働いたから、お茶も二回だね。",
+        "zh_CN": "干完了两个班，能喝两回茶了。"
+      },
+      "retry": {
+        "en": "I’m calling a tea break anyway.",
+        "de": "Ich rufe trotzdem die Teepause aus.",
+        "es": "Pues yo declaro que es la hora del té.",
+        "fr": "Je décrète la pause thé quand même.",
+        "pt_BR": "De todo jeito, declaro aberta a pausa pro chá.",
+        "ja": "どっちにしても、ここでお茶にしよう。",
+        "zh_CN": "不管怎么说，我宣布现在是喝茶时间。"
+      }
+    }
+  ]
+}
