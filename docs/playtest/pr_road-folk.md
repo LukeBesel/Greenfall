@@ -26,7 +26,7 @@ Verdance has a garden gnome who wants a lift. Each later planet has two now. The
 - None of them waits on a race course any more. Lantern Lake on Rime, where the snow shovel waits, has two courses round it, and nothing kept the solid crate off them. A place an older save kept on a course is looked for again.
 - `tests/test_road_lifts_ground.gd` (new) looks for all eight places on the real ground of all four planets: survey, bases, roads, buildings between the bases, race courses. It prints where each one waits.
 - `test_road_lifts` has a case for a race course.
-- Six `.uid` files had numbers too large for Godot; they have new ones.
+- Five of the six `.uid` files had numbers too large for Godot; all six have new ones by the team's rule.
 
 **What changed** (files)
 - Not of this job, changed as little as possible: `scenes/slice_orbit.gd` (two lines: the later planets call the new script), `planet/sites/road_folk.gd` (the gnome's hop into the chest is a function of its own now), `planet/sites/road_folk_props.gd` (his cardboard sign too, and a helper for round bars).
