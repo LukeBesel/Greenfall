@@ -100,5 +100,8 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G95 · boat-step-off | `team/astra-boat-step-off` | claimed | — | None, starting at `16526ec45` | Test: slow boat in a race, E pressed, race goes on; outside a race he gets off as before | None |
 | G110 · subtitles-long | `team/astra-subtitles-long` | claimed | — | None, starting at `16526ec45` | A table; one rule for the time; tests | None |
 | G115 · first-hour-words | `team/astra-first-hour-words` | claimed | — | None, starting at `16526ec45` | The page; at most twenty changes, each with a reason | None |
+| G104 · wren-news | `team/astra-wren-news` | claimed | — | None, starting at `16526ec45` | Never with zero; never during a film; tests with made-up numbers | None |
+| G105 · chats-by-place | `team/astra-chats-by-place` | claimed | — | None, starting at `16526ec45` | Each names a place that exists; tests for the place rule | None |
+| G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `16526ec45` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
