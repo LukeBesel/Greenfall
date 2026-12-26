@@ -117,6 +117,8 @@ func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 	for planet: String in PLANETS:
 		var o := _card(planet)
 		var custom: Dictionary = PlanetFiles.read(planet, "story.json").get("juno", {})
+		var tower_step := o.chain.map(func(d: Dictionary) -> String: return str(d["id"])).find("tower")
+		assert_gte(tower_step, 0, planet)
 		for i: int in o.chain.size():
 			o.step = i
 			var d: Dictionary = o.chain[i]
@@ -128,10 +130,19 @@ func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 			var label := "%s: %s" % [planet, id]
 			if d.get("radio", false):
 				if not lines.is_empty():
-					assert_ne(juno, tr(str(lines[0])), label + " belongs to WREN")
+					assert_ne(juno, Objectives.glyphs(tr(str(lines[0]))), label + " belongs to WREN")
+				if Objectives.offers_survey_flight(d):
+					# The expanded Anvil survey asks for a specific flight. Here there is
+					# no live rocket or next stop, so only WREN's route line is due.
+					assert_eq(o.survey_stop(), -1, label)
+					assert_eq(juno, "", label + " waits for a destination")
+				elif custom.has(id):
+					assert_eq(juno, Objectives.glyphs(tr(str(custom[id]))), label + " also has a Juno cue")
 			else:
 				assert_ne(juno.strip_edges(), "", label + " has no speaker")
-				if planet == "tidewell" and id != "tower" and not lines.is_empty():
+				# Before the tower, Juno can give his own introduction. After it, a different
+				# hint alone cannot stand in for a route line which has lost its radio flag.
+				if i > tower_step and not lines.is_empty():
 					assert_eq(juno, Objectives.glyphs(tr(str(lines[0]))), label)
 				elif custom.has(id):
 					assert_eq(juno, Objectives.glyphs(tr(str(custom[id]))), label)
