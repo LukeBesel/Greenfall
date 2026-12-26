@@ -11,7 +11,7 @@
     "line": "The canteen sign lights up at {base}.",
     "chat": [
       {
-        "juno": "I wonder what they served on the night shift."
+        "juno": "I'll save you a seat by the window, Lumi."
       }
     ]
   },
@@ -96,10 +96,10 @@
     ]
   },
   "pipe_orchard": {
-    "line": "A fine mist rises from the pipes at {base}.",
+    "line": "A fine mist falls from the pipes at {base}.",
     "chat": [
       {
-        "juno": "A rainbow just our size."
+        "juno": "I never saw a tree grow a rainbow before."
       }
     ]
   },
@@ -107,7 +107,7 @@
     "line": "Lights run along the bridge at {base}.",
     "chat": [
       {
-        "juno": "You take the low whistle, Lumi. I'll take the high one."
+        "juno": "You take the low note, Lumi. I'll take the high one."
       }
     ]
   },
@@ -120,7 +120,7 @@
     ]
   },
   "tallstack": {
-    "line": "A bell rings high above {base}.",
+    "line": "Light climbs the tower at {base}.",
     "chat": [
       {
         "juno": "A letter! Do you think it's for us?"
@@ -136,10 +136,10 @@
     ]
   },
   "the_pour": {
-    "line": "The furnace at {base} flares up.",
+    "line": "Three stoves at {base} let off steam.",
     "chat": [
       {
-        "juno": "I can feel the heat through my shell."
+        "juno": "Look, Lumi. A few coals are still glowing."
       }
     ]
   },
@@ -147,7 +147,7 @@
     "line": "Vines climb the old steel frame at {base}.",
     "chat": [
       {
-        "juno": "Let's leave the roof open for them."
+        "juno": "I don't think they miss the roof."
       }
     ]
   }
