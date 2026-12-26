@@ -1,7 +1,7 @@
 class_name MuseumGuide
 extends Node
 ## Points the player to a planet's Museum (systems/museum.gd) once it is unlocked, and never before.
-## On reaching a new planet a short note says that the planet before it can have a Museum now. Back at
+## After settling on a new planet, a short note says the last one can have a Museum now. Back at
 ## that planet's home base WREN says once, in a quiet moment, that there is room for it. After that the
 ## goal card offers it, but only at the base, only while Lumi can pay for it and still pay for the next
 ## drive (STAY_S longer, or it would change with every step over the yard's edge), and only for CARD_S
@@ -12,6 +12,7 @@ extends Node
 
 const CHECK_S := 1.0
 const CALM_S := 6.0
+const NOTE_QUIET_S := 60.0
 const CARD_S := 600.0
 const STAY_S := 45.0          ## the card stays this long after its reason went (Lumi left the yard, or spent the money)
 const CARD_POS := 50000        ## the card's place on the timeline (Objectives.position)
@@ -33,6 +34,7 @@ static var offer := false      ## the goal card shows the Museum now
 var world: Node
 var _t := 0.0
 var _calm := 0.0
+var _note_calm := 0.0
 var _stay := 0.0               ## how long the card may still stay without its reason
 
 
@@ -46,6 +48,30 @@ static func attach(w: Node) -> void:
 	w.add_child(n)
 	if DevHooks.has("walk-museum"):
 		w.add_child((load("res://tools/walk_museum.gd") as GDScript).new())
+
+
+## Catch even a skipped landing or a message that ends between the one-second checks.
+func _ready() -> void:
+	if note_for().is_empty():
+		return
+	var sites := OrbitSites.of(world)
+	if sites and sites.hop:
+		sites.hop.hopped.connect(_interrupt_note.unbind(1))
+	var bar := Subtitles.current
+	if is_instance_valid(bar):
+		bar.line_done.connect(_interrupt_note.unbind(1))
+	EventBus.toast.connect(_notice)
+
+
+func _notice(text: String, kind: String) -> void:
+	if not GameState.flags.get(NOTED, false) and not Subtitles.cut(text, kind):
+		_interrupt_note()
+
+
+func _interrupt_note() -> void:
+	if not GameState.flags.get(NOTED, false):
+		_note_calm = 0.0
+		_t = 0.0  # the part of this interval before the interruption doesn't count either
 
 
 func _exit_tree() -> void:
@@ -67,7 +93,7 @@ static func due() -> bool:
 		and (not Museum.whole() or affordable())
 
 
-## The planet before this one that Lumi has just been told about, "" for none.
+## The note stays due until this world saves NOTED. Continue starts a fresh quiet minute.
 static func note_for() -> String:
 	var k: int = Homeward.planet_index(Museum.here()) - 1
 	if k < 0 or OnePlanet.on() or GameState.flags.get(NOTED, false):
@@ -86,15 +112,32 @@ static func affordable() -> bool:
 	return GameState.can_afford_all(bill)
 
 
+## The later planets all start with three hexes, then the local signal tower.
+## The director checks flights, films, screens and speech. The bar also knows
+## about notices (including held ones), which don't count as speech.
+func _note_quiet() -> bool:
+	var ob := world.get("objectives") as Objectives if world else null
+	if SignalTower.tier() < 1 or (ob and (not ob.revealed or ob.step < 2)):
+		return false
+	if not quiet() or Subtitles.chat_up or Subtitles.film_holds_toasts or Subtitles.race_holds:
+		return false
+	var talk := world.get_node_or_null("Banter") as Banter if world else null
+	if (talk and not talk.playing.is_empty()) or CdFinds.reading_first_card(world):
+		return false
+	var bar := Subtitles.current
+	return not is_instance_valid(bar) or bar.story_toast_ready()
+
+
 ## One look, `dt` seconds after the last. Returns what it did ("", "noted", "told" or "card").
 func tick(dt: float) -> String:
 	offer = _stay_on(dt)
 	var before: String = note_for()
-	if before != "" and home():
-		_calm = _calm + dt if quiet() else 0.0
-		if _calm < CALM_S:
+	if before != "":
+		# This is news of another planet. Only the local offer needs the home yard.
+		_note_calm = minf(NOTE_QUIET_S, _note_calm + dt) if _note_quiet() else 0.0
+		if _note_calm < NOTE_QUIET_S:
 			return ""
-		_calm = 0.0
+		_note_calm = 0.0
 		GameState.flags[NOTED] = true
 		EventBus.toast.emit(tr(NOTE) % Homeward.planet_name(Homeward.planet_index(before)), "story")
 		return "noted"
