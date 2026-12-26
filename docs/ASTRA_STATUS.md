@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 17:14 UTC
+26 December 2026 · 17:15 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -16,7 +16,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 | --- | --- | --- | --- | --- | --- | --- |
 | G160 · arrival-lines | `team/astra-arrival-lines` · [f98d2d663](https://github.com/LukeBesel/Greenfall/commit/f98d2d6634a685817e1a9ab4cbc4374a25481d67) | UNFINISHED | — | 12 arrivals and 72 translations pushed in two commits. 66 bases read. Checked line lengths, CJK glyphs and all references. | Second read of four JSON diffs and translations. Add old/new table to draft. No import, GUT or live card checks. | None |
 | G161 · papers-read | `team/astra-papers-read` · [b6b367dcb](https://github.com/LukeBesel/Greenfall/commit/b6b367dcbaaa580a1dd0b5a0dd3622bc739c98b2) | UNFINISHED | — | 10 papers and 60 translations pushed in three commits. Shorter in all languages. IDs and line counts preserved. | Second read and draft. No Python, import, GUT or live documents checked. | None |
-| G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` · [063b433c1](https://github.com/LukeBesel/Greenfall/commit/063b433c14728128e7284d20681ec6e5d17127ff) | UNFINISHED | — | Lever, five joints, coil and rack scripted. 132 translations cross-checked. Five tests written. Menus hold the return bearing. | Final review and draft pending. No Godot, GUT, Python, High/Low, reload or travel run. | None |
+| G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` · [063b433c1](https://github.com/LukeBesel/Greenfall/commit/063b433c14728128e7284d20681ec6e5d17127ff) | CODE READY | [#656](https://github.com/LukeBesel/Greenfall/pull/656) | Hook, five joint checks, coil, rack and 132 translations reviewed. Five regression tests written. Heat model about 99–134 s plus the walk back. Menu and covered-rack guards reviewed. | Not seen drawn. No Godot, GUT or Python. Check pacing and prompts on both renderers, quit/load after two joints, revisit, kept or buried rack and next flight. | Add pulse_walk.json to the G166 guide if both drafts land. |
 | G166 · data-doc | `team/astra-data-doc` · [be791d712](https://github.com/LukeBesel/Greenfall/commit/be791d7129154b6978c892f0d4882c4b72d492fb) | CODE READY | [#655](https://github.com/LukeBesel/Greenfall/pull/655) | Indexed all 205 data files on b9845e5fc. 417 link targets checked. Reader anchors, goal replacement and habit overrides reviewed. | If G203 lands, include pulse_walk.json when combining the drafts. No Python, Godot, GUT or live tests. Docs only. | None |
 
 ## Released without a patch
