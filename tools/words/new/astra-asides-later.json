@@ -1,0 +1,18 @@
+{
+ "A favour for the crew": {
+  "de": "Ein Gefallen für die Crew",
+  "es": "Un favor para la tripulación",
+  "fr": "Un service à rendre à l’équipe",
+  "ja": "仲間からのお願い",
+  "pt_BR": "Um favor para a equipe",
+  "zh_CN": "帮队员一个忙"
+ },
+ "CD “%s”": {
+  "de": "CD „%s“",
+  "es": "CD «%s»",
+  "fr": "CD « %s »",
+  "ja": "CD「%s」",
+  "pt_BR": "CD “%s”",
+  "zh_CN": "CD《%s》"
+ }
+}

@@ -8541,13 +8541,26 @@ msgstr "%d 小时 %02d 分"
 msgid "%d min"
 msgstr "%d 分钟"
 
-#: story/asides.gd:65
+#: story/asides.gd:70 story/asides.gd:133
 msgid "Optional: %s at %s"
 msgstr "可选：%s（%s）"
 
-#: story/asides.gd:66
+#: story/asides.gd:71
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr "可选：为%s（%s）清理场地。剩余格数：%d"
+
+#: story/asides.gd:176 story/asides.gd:204
+msgid "CD “%s”"
+msgstr "CD《%s》"
+
+#: story/asides.gd:203 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
+msgid "Find a CD"
+msgstr "找到一张 CD"
+
+#: story/asides.gd:241
+msgid "A favour for the crew"
+msgstr "帮队员一个忙"
 
 #: story/bloom_finale.gd:18
 msgid "Lumi. Look up."
@@ -16625,11 +16638,6 @@ msgstr "有人把这张 CD 留在了收音机里。"
 #: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "Juno 随时随地都能播放你收藏的 CD。"
-
-#: ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short data/planets/rime/route.json:objectives[rime_cd].short
-#: data/planets/tidewell/route.json:objectives[tw_cd].short
-msgid "Find a CD"
-msgstr "找到一张 CD"
 
 #: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."

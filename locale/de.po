@@ -8550,13 +8550,26 @@ msgstr "%dh %02dm"
 msgid "%d min"
 msgstr "%d Min."
 
-#: story/asides.gd:65
+#: story/asides.gd:70 story/asides.gd:133
 msgid "Optional: %s at %s"
 msgstr "Optional: %s bei %s"
 
-#: story/asides.gd:66
+#: story/asides.gd:71
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr "Optional: Räum den Platz für %s bei %s frei. Noch %d Felder"
+
+#: story/asides.gd:176 story/asides.gd:204
+msgid "CD “%s”"
+msgstr "CD „%s“"
+
+#: story/asides.gd:203 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
+msgid "Find a CD"
+msgstr "Finde eine CD"
+
+#: story/asides.gd:241
+msgid "A favour for the crew"
+msgstr "Ein Gefallen für die Crew"
 
 #: story/bloom_finale.gd:18
 msgid "Lumi. Look up."
@@ -16659,11 +16672,6 @@ msgstr "Jemand hat diese CD im Radio gelassen."
 #: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "Juno spielt deine Sammlung überall ab."
-
-#: ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short data/planets/rime/route.json:objectives[rime_cd].short
-#: data/planets/tidewell/route.json:objectives[tw_cd].short
-msgid "Find a CD"
-msgstr "Finde eine CD"
 
 #: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."
