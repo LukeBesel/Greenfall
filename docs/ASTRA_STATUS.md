@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:34 UTC
+26 December 2026 · 10:38 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -94,14 +94,14 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | X01 · parts-travel | `team/astra-parts-travel` · [f598da33e](https://github.com/LukeBesel/Greenfall/commit/f598da33ed8a06fa4c99f67574fefdd857c394b2) | DONE | [#544](https://github.com/LukeBesel/Greenfall/pull/544) | Folded into G108 at 84435ae9e. Skip this branch and use G108 only. | Runtime and UI checks covered by the G108 request. | None |
 | X02 · news-reader | `team/astra-news-reader` | claimed | — | None, starting at `16526ec45` | G60 companion. Six reports in free play only, unheard on load, block films, races, jobs and travel, remember actual playback only. No pricing or save format changes. | None |
 | G93 · asides-later | `team/astra-asides-later` | claimed | — | None, starting at `16526ec45` | The line names only what can be done now; it is gone during a film, race or job; tests per planet | None |
-| G97 · juno-repeats-wren | `team/astra-juno-repeats-wren` · [ad6c205d0](https://github.com/LukeBesel/Greenfall/commit/ad6c205d022d0b77f1cd01f1bd95dfe1d9291121) | CODE READY | [#546](https://github.com/LukeBesel/Greenfall/pull/546) | Two reads. Model of 355 steps, 208 radio steps and 18 late calls across seven languages. Hex20 duplicated before, no matches after, 35 distinct hints retained. | Godot/GUT, real delivery and repeat, Continue, return and High/Low unrun. | None |
-| G98 · favours-verdance | `team/astra-favours-verdance` | claimed | — | None, starting at `16526ec45` | Rules in a file of their own with tests; every state solvable; saved half way | None |
+| G97 · juno-repeats-wren | `team/astra-juno-repeats-wren` · [0170fe7bd](https://github.com/LukeBesel/Greenfall/commit/0170fe7bd39ac966f25440452f1b2cdf1e501c5a) | CODE READY | [#546](https://github.com/LukeBesel/Greenfall/pull/546) | Two reads. Model of 355 steps, 208 radio steps and 18 late calls across seven languages. Hex20 duplicated before, no matches after, 35 distinct hints retained. Include test follow-up for 81bc541b9. | Godot/GUT, real delivery and repeat, Continue, return and High/Low unrun. | None |
+| G98 · favours-verdance | `team/astra-favours-verdance` | claimed | — | None, starting at `81bc541b9` | Rules in a file of their own with tests; every state solvable; saved half way | None |
 | G108 · wallet-words | `team/astra-wallet-words` · [84435ae9e](https://github.com/LukeBesel/Greenfall/commit/84435ae9e77f60307a6f35645fdf25b0a1f686a6) | CODE READY | [#544](https://github.com/LukeBesel/Greenfall/pull/544) | Two readers. 238 contextual matches, 4 kits, 49 calls, translation placeholders, glyphs and estimates. Replaces X01. | Import, GUT map, Parts and Homeward, named word check, 720p, reload, return and High/Low captures pending. | Separate kit exception in CradleMode, see PR. No Parts in that kit. |
 | G95 · boat-step-off | `team/astra-boat-step-off` | claimed | — | None, starting at `16526ec45` | Test: slow boat in a race, E pressed, race goes on; outside a race he gets off as before | None |
-| G110 · subtitles-long | `team/astra-subtitles-long` | claimed | — | None, starting at `16526ec45` | A table; one rule for the time; tests | None |
-| G115 · first-hour-words | `team/astra-first-hour-words` | claimed | — | None, starting at `16526ec45` | The page; at most twenty changes, each with a reason | None |
-| G104 · wren-news | `team/astra-wren-news` | claimed | — | None, starting at `16526ec45` | Never with zero; never during a film; tests with made-up numbers | None |
-| G105 · chats-by-place | `team/astra-chats-by-place` | claimed | — | None, starting at `16526ec45` | Each names a place that exists; tests for the place rule | None |
-| G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `16526ec45` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
+| G110 · subtitles-long | `team/astra-subtitles-long` | claimed | — | None, starting at `81bc541b9` | A table; one rule for the time; tests | None |
+| G115 · first-hour-words | `team/astra-first-hour-words` | claimed | — | None, starting at `81bc541b9` | The page; at most twenty changes, each with a reason | None |
+| G104 · wren-news | `team/astra-wren-news` | claimed | — | None, starting at `81bc541b9` | Never with zero; never during a film; tests with made-up numbers | None |
+| G105 · chats-by-place | `team/astra-chats-by-place` | claimed | — | None, starting at `81bc541b9` | Each names a place that exists; tests for the place rule | None |
+| G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `81bc541b9` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
