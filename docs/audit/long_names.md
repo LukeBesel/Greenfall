@@ -109,7 +109,7 @@ The 42 short names below have 12 matching reference edits. These keep the three 
 | DE | Pipe Toast Rack | 20 | Toastständer aus Rohr | 194.3 | Toasthalter am Rohr | 174.4 |
 | FR | Adding Machine Roll | 20 | Rouleau de machine à calculer | 260.9 | Rouleau de calcul | 150.4 |
 | FR | Ice Tongs in Sleeves | 20 | Pince à glace habillée de laine | 255.6 | Pince à glace en pull | 173.7 |
-| FR | Boat for a Glass Sea | 20 | Bateau pour une mer de verre | 253.7 | Canot, mer de verre | 169.1 |
+| FR | Boat for a Glass Sea | 20 | Bateau pour une mer de verre | 253.7 | Canot du verrier | 138.0 |
 | FR | Peach Tin Windmill | 20 | Éolienne en boîtes de pêches | 250.2 | Éolienne en fer-blanc | 183.6 |
 | FR | Nuts and Bolts Draughts | 20 | Dames en écrous et boulons | 242.0 | Dames en boulons | 156.7 |
 | FR | Lizard's First Dish | 20 | Première écuelle du lézard | 228.2 | Écuelle du lézard | 145.9 |
