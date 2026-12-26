@@ -328,6 +328,11 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-yard-game-words` 15c7cad74 (PR 604) | clearer yard game and race words in seven languages |
 | `team/astra-building-asides` fca5d8871 (PR 605) | a quiet card points to the first home project that can be paid |
 | `team/astra-race-lines` d682bc3c6 (PR 606) | a proposal of lines before and after the races (a document) |
+| `team/astra-save-grows` 623752da8 (PR 607) | what a save grows by over a hundred hours (a document) |
+| `team/astra-text-numbers` 7a6406498 (PR 608) | numbers in texts match the data, with a test |
+| `team/astra-option-words` 9d3a0c2b4 (PR 609) | settings say what the player will notice |
+| `team/astra-twice-connected` fb02b11b0 (PR 610) | listeners let go as soon as a visit ends |
+| `team/astra-away-words` b93a13359 (PR 611) | the line on coming back names the pay and where to go on |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
