@@ -4,7 +4,10 @@ extends RefCounted
 ##     and Sam's lamp line along its haul roads (planet/planets/ochre/ochre_lamp_line.gd).
 ##     and the side moments that open with the next planet (planet/planets/ochre/moments/).
 ##     and the miners' painted signs along the road out of the depot (planet/planets/ochre/ochre_signs.gd).
+##   hub: the six optional repairs in the inland towns.
 ##   finish: the film at 100%, the spring breaks through (story/finish/ochre_finish.gd).
+
+const FAVOURS := "res://planet/planets/ochre/favours/favours.gd"
 
 
 static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
@@ -44,3 +47,14 @@ static func outskirts(host: Node3D, ctx: Dictionary) -> Node3D:
 
 static func finish(world: Node, _ctx: Dictionary) -> Node:
 	return OchreFinish.play(world, {"world": world})
+
+
+static func hub(frame: Node3D, ctx: Dictionary) -> Node:
+	if ctx.get("planet") != "ochre" or int(ctx["hub"]) < 2 or not is_instance_valid(ctx.get("world")):
+		return null
+	if not frame is HubFrame or (frame as HubFrame).hub != int(ctx["hub"]):
+		return null
+	if not ResourceLoader.exists(FAVOURS):
+		return null
+	var repairs := load(FAVOURS) as GDScript
+	return repairs.call("hub", frame, ctx) as Node
