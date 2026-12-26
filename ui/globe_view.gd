@@ -184,6 +184,7 @@ func survey_progress() -> Dictionary:
 	var live: Dictionary = survey_fn.call() if survey_fn.is_valid() else {}
 	var pr := progress_of(areas + live.get("side_areas", []), live.get("counts", Vector2i(-1, -1)))
 	pr["rows"] = areas
+	pr["side_areas"] = live.get("side_areas", [])
 	pr["local"] = live.get("local", here_area(areas))
 	pr["destination"] = live.get("destination", "")
 	return pr
@@ -939,6 +940,8 @@ func _refresh_progress() -> void:
 	var sig: String = TranslationServer.get_locale() + str(small)
 	for a: Dictionary in areas:
 		sig += "|%s:%s:%s:%s:%s" % [str(a.get("name", "")), _area_pct(a), str(a.get("kind", "")), str(a.get("here", false)), str(_area_done(a))]
+	for a: Dictionary in pr["side_areas"] + [here]:  # a side town has no row, only its picture on the globe: that stayed as first drawn
+		sig += "|%s:%s" % [str(a.get("name", "")), area_state(a)]
 	if sig == _area_sig:
 		return
 	_area_sig = sig
@@ -1767,8 +1770,10 @@ func _pick_hand_side() -> void:
 		return
 	_hand_turn_deg = best
 	_hand_fwd = fwd0.rotated(up, deg_to_rad(best))
-	if holder.has_method("place_on_sphere") and holder.get("sphere") != null:
-		holder.call("place_on_sphere", holder.global_position, _hand_fwd)  # Lumi faces his map
+	var motor := holder.get("sphere_motor") as SphereMotor
+	if motor and holder.get("sphere") != null:
+		motor.face(holder, _hand_fwd)  # Lumi faces his map, where he is: placing him anew put him on the ground under a raised floor
+		motor.hv = Vector3.ZERO  # coasting on, he turned back to the way he ran, off the map
 
 
 ## The camera's spot pulled in along its line from the globe so that it stands before the first
