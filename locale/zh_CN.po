@@ -6941,11 +6941,11 @@ msgstr "右，右，右，后面都一样。"
 msgid "A note by the orange flag"
 msgstr "橙色小旗旁有张字条"
 
-#: planet/planets/verdance/favours/favours.gd:241
+#: planet/planets/verdance/favours/favours.gd:247
 msgid "read the repair note"
 msgstr "阅读维修字条"
 
-#: planet/planets/verdance/favours/favours.gd:248 story/crew_finds.gd:324
+#: planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
 msgid "%d m %s"
 msgstr "%d 米，%s"
 

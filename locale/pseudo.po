@@ -6938,11 +6938,11 @@ msgstr "[Ŕîĝĥţ, ŕîĝĥţ, ŕîĝĥţ, àñð šô ôñ. ~~~~~~~~]"
 msgid "A note by the orange flag"
 msgstr "[À ñôţé bý ţĥé ôŕàñĝé ƒļàĝ ~~~~~~]"
 
-#: planet/planets/verdance/favours/favours.gd:241
+#: planet/planets/verdance/favours/favours.gd:247
 msgid "read the repair note"
 msgstr "[ŕéàð ţĥé ŕéþàîŕ ñôţé ~~~~]"
 
-#: planet/planets/verdance/favours/favours.gd:248 story/crew_finds.gd:324
+#: planet/planets/verdance/favours/favours.gd:256 story/crew_finds.gd:324
 msgid "%d m %s"
 msgstr "[%d m %s ~]"
 

@@ -131,11 +131,17 @@ func _physics_process(delta: float) -> void:
 		else:
 			remove_from_group(BUSY)
 	# Once per visit, while the yard is quiet and the player is near the pad.
-	if not _introduced and distance < 55.0 and not pilot.thermal.needs_gauge() and Surprises.on(_world) == "":
+	if _near_note(distance) and not pilot.thermal.needs_gauge() and Surprises.on(_world) == "":
 		var bar := Subtitles.current
 		if is_instance_valid(bar) and bar.world == _world and bar.story_toast_ready():
 			_introduced = true
 			_tell(_direction() if active else tr("A note by the orange flag") + "   " + _bearing(0))
+
+
+## Survey and assembly may continue in the background. Keep the single
+## invitation until the player is back to read it.
+func _near_note(distance: float) -> bool:
+	return not InputGuard.away and not _introduced and distance < 55.0
 
 
 func _look() -> void:
@@ -239,7 +245,9 @@ func _enabled(k: int, visit: int) -> bool:
 
 func _prompt(k: int) -> String:
 	var label := tr(str(_actions[k]["prompt"])) if _actions.has(k) else tr("read the repair note")
-	return Settings.glyph("interact") + "   " + label
+	# Registry marker only. HUD._prompt_text resolves the current device
+	# and binding. A preformatted button here makes the HUD drop the line.
+	return "E   " + label
 
 
 func _bearing(k: int) -> String:
