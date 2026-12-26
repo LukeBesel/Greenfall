@@ -162,7 +162,7 @@ is the travel order, and 0 is Verdance, the home planet. That entry holds:
   to true when the planet is ready.
 - `far_hub`: any key of `data/hub.json` `far_hub` (wake price curve, sell growth), for this
   planet only.
-- `arrival`: the research tier, robots, cubes and parts the player lands with. Also `seed`,
+- `arrival`: the research tier. No robots, money or Parts: a first landing starts from nothing. Also `seed`,
   `mods`, `needs_tech`, `twist`, `color` and `orbit` (the system map).
 
 Prices, gates and the step order are v6pace's: see **docs/BALANCE.md** and docs/ADJUSTING.md
