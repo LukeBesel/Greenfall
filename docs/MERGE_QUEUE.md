@@ -182,6 +182,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | Dell, `team/playtest-tidewell-treasures` f37888711 | the painted pictures of the eight finds take less work |
 | Dell, `team/playtest-tests-rime` 51b518e14 | tests only: Rime's bases, tales and job props |
 | Dell, `team/playtest-tale-verdance` 127c4e338 | story lines on Verdance put right, two more chapter names, what the Settlers want to see first |
+| Dell, `team/playtest-anvil-small` b9715af54 | Anvil: a punch clock, 19 landmarks that wake in their own way, the counting robot's sheets, robot of the shift |
+| Dell, `team/playtest-anvil-small-two` 8953e8be2 | Anvil: slag bowling and glass curling; the rest of the second half is parked |
 | PR 440, `team/animals-anvil-looks` 1a0a8bee5 | Anvil's animals with sculpted bodies, goats at Slagback Quarry; the Chinese font was built again for three new signs |
 
 Known problem of the final version (ce28a6d89), repaired only in this update: on flights to Tidewell, Rime and Anvil the travel picture leaves after a second or two and the screen stays black until the planet is built (26 to 66 s on a MacBook). The landing itself is normal.

@@ -746,9 +746,13 @@ func play_through(i: int, snap: Callable) -> Array[String]:
 	if not is_instance_valid(_hat_bot):
 		return bad + ["no hat on the winner"]
 	var winner: Dictionary = _find(crew, s["now"])
-	_stand(lumi, _hat_bot.global_position + _hat_bot.heading * 1.7, _hat_bot.global_position)
-	await tree.process_frame
-	things.try_use(lumi.global_position)
+	for k: int in 12:  # he may be driving: walk after him, as a player would
+		if s["now"]["pinned"] or not is_instance_valid(_hat_bot):
+			break
+		_stand(lumi, _hat_bot.global_position + _hat_bot.heading * 1.7, _hat_bot.global_position)
+		await tree.process_frame
+		things.try_use(lumi.global_position)
+		await tree.create_timer(0.1).timeout
 	if not s["now"]["pinned"]:
 		bad.append("no medal pinned (%s)" % things.prompt(lumi.global_position))
 	await tree.create_timer(0.6).timeout
