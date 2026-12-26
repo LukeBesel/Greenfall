@@ -583,6 +583,7 @@ func _farewell() -> void:
 		_night = false
 	Audio.play("fanfare", 1.0, -10.0)
 	await film.end()
+	await StoryScene.screen_free(self, world)  # Esc twice, and the pause menu is up by now
 	_busy = false
 	var page: Array = pages()[-1]
 	read(tr("T O M A S ' S   N O T E B O O K"), page[0], page[1])

@@ -592,6 +592,7 @@ func _look_inside() -> void:
 	await get_tree().create_timer(0.7).timeout
 	_set_lumi(f, Vector2(0.0, 0.4), Vector2(0.0, -1.0))
 	await film.end()
+	await StoryScene.screen_free(self, world)  # Esc twice, and the pause menu is up by now
 	_busy = false
 	_note()
 

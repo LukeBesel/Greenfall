@@ -3127,48 +3127,48 @@ msgstr ""
 msgid "put the lenses back"
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
 "Today I cut a lens out of the lake. It carried my lantern a hundred meters. That is further than the office ever looked."
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
 "Green goes left, violet goes right. I have scratched one bar and two bars into the frames. My eyes are not what they were."
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
 "Tonight it froze in while I drank my coffee. Four minutes."
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr ""
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"

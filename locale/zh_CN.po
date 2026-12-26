@@ -3204,15 +3204,15 @@ msgstr "读灯笼上的那页笔记"
 msgid "put the lenses back"
 msgstr "把透镜放回原位"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "托 马 斯 的 笔 记 本"
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr "第一个冬天"
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3222,11 +3222,11 @@ msgstr ""
 "\n"
 "今天我从湖里切出了一块透镜。它把灯笼的光送出了一百米。办公室那些人，从来没看过这么远。"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr "棱镜"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3236,11 +3236,11 @@ msgstr ""
 "\n"
 "绿光往左，紫光往右。我在框上分别刻了一道杠和两道杠。我的眼睛不如从前了。"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr "会走路的透镜"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -3250,11 +3250,11 @@ msgstr ""
 "\n"
 "今晚我喝杯咖啡的工夫，它就冻住了。才四分钟。"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr "最后一页"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"

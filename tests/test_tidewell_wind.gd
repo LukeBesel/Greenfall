@@ -483,6 +483,43 @@ func test_what_he_lifts_waits_for_the_map_to_close() -> void:
 	paper.closed.emit()
 
 
+## Juno's robots page: it does not stop the game, and any_screen_open() leaves it out.
+class Pages extends JunoHub:
+	func _ready() -> void:
+		pass
+
+	func _process(_delta: float) -> void:
+		pass
+
+
+func test_what_he_lifts_waits_for_junos_pages_and_a_flight() -> void:
+	var run := Beach.new()
+	var shore: Node3D = _beach(run)
+	var paper: Paper = autofree(Paper.new())
+	run.place.doc_view = paper
+	var pages := Pages.new()
+	pages.name = "JunoHub"
+	pages.is_open = true
+	run.place.add_child(pages)
+	_stand(shore, 0)
+	shore._tend(0, "shore")
+	shore._take(0)
+	await wait_until(func() -> bool: return run.state["finds"].size() == 1, 8.0)
+	await wait_process_frames(5)
+	assert_eq(run.state["finds"].size(), 1)
+	assert_eq(paper.shown.size(), 0, "no page on top of the robots' page")
+	run.mail.flying = true
+	pages.is_open = false
+	await wait_process_frames(5)
+	assert_eq(paper.shown.size(), 0, "nor in the rocket")
+	assert_eq(run.place.given, [false] as Array[bool])
+	run.mail.flying = false
+	await wait_until(func() -> bool: return paper.shown.size() == 1, 2.0)
+	assert_eq(paper.shown.size(), 1, "it comes once he is back")
+	assert_eq(run.state["finds"].size(), 1, "and counts once")
+	paper.closed.emit()
+
+
 class Hook extends RefCounted:
 	func hook_xf() -> Transform3D:
 		return Transform3D(Basis(), Vector3(0, 2389, 0))

@@ -754,10 +754,18 @@ func _turn_chair() -> void:
 	var turn: Tween = chair.create_tween()
 	turn.tween_property(chair, "rotation:y", PI, 0.9).set_trans(Tween.TRANS_SINE)
 	turn.tween_interval(0.3)
-	turn.tween_callback(func() -> void:
-		_turning = false
-		_read(Words.chair_after())
-		_land_gull())
+	turn.tween_callback(_chair_turned)
+
+
+## The letter on that side waits for the map to close. If he flies off meanwhile, E at the chair shows it later.
+func _chair_turned() -> void:
+	var chair: Node3D = _chair
+	await StoryScene.screen_free(self, get_parent())
+	if _chair == null or _chair != chair:
+		return
+	_turning = false
+	_read(Words.chair_after())
+	_land_gull()
 
 
 func _gull_seat() -> Transform3D:

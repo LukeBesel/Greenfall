@@ -3204,15 +3204,15 @@ msgstr "ler a página na lanterna"
 msgid "put the lenses back"
 msgstr "pôr as lentes de volta"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "C A D E R N O   D O   T O M A S"
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr "O primeiro inverno"
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3222,11 +3222,11 @@ msgstr ""
 "\n"
 "Hoje cortei uma lente do gelo do lago. Ela levou a luz da minha lanterna a cem metros. Mais longe do que o escritório jamais olhou."
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr "O prisma"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3236,11 +3236,11 @@ msgstr ""
 "\n"
 "O verde vai para a esquerda, o violeta vai para a direita. Risquei uma barra e duas barras nas molduras. Meus olhos já não são os mesmos."
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr "A lente que anda"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -3250,11 +3250,11 @@ msgstr ""
 "\n"
 "Hoje à noite ela ficou presa no gelo enquanto eu tomava café. Quatro minutos."
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr "A última página"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"

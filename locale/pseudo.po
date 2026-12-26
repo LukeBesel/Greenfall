@@ -3201,15 +3201,15 @@ msgstr "[ŕéàð ţĥé þàĝé ôñ ţĥé ļàñţéŕñ ~~~~~~~]"
 msgid "put the lenses back"
 msgstr "[þûţ ţĥé ļéñšéš bàçķ ~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:588
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "[Ţ Ô M À Š ' Š   Ñ Ô Ţ É B Ô Ô Ķ ~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr "[Ţĥé ƒîŕšţ ŵîñţéŕ ~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:602
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3219,11 +3219,11 @@ msgstr ""
 "\n"
 "Ţôðàý Î çûţ à ļéñš ôûţ ôƒ ţĥé ļàķé. Îţ çàŕŕîéð mý ļàñţéŕñ à ĥûñðŕéð méţéŕš. Ţĥàţ îš ƒûŕţĥéŕ ţĥàñ ţĥé ôƒƒîçé évéŕ ļôôķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr "[Ţĥé þŕîšm ~]"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3233,11 +3233,11 @@ msgstr ""
 "\n"
 "Ĝŕééñ ĝôéš ļéƒţ, vîôļéţ ĝôéš ŕîĝĥţ. Î ĥàvé šçŕàţçĥéð ôñé bàŕ àñð ţŵô bàŕš îñţô ţĥé ƒŕàméš. Mý éýéš àŕé ñôţ ŵĥàţ ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr "[Ţĥé ļéñš ţĥàţ ŵàļķš ~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -3247,11 +3247,11 @@ msgstr ""
 "\n"
 "Ţôñîĝĥţ îţ ƒŕôžé îñ ŵĥîļé Î ðŕàñķ mý çôƒƒéé. Fôûŕ mîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr "[Ţĥé ļàšţ þàĝé ~~]"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
