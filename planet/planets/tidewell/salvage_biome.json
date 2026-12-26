@@ -16,5 +16,11 @@
       "field_model": "tidewell_channel_buoy",
       "field_lie": 0.87
     }
+  ],
+  "barrel_03": [
+    {
+      "field_model": "tidewell_hull_port",
+      "field_lie": 0
+    }
   ]
 }

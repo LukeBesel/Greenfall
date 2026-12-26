@@ -150,10 +150,70 @@ function channelBuoy(m) {
   }
 }
 
+function hullPort(m) {
+  // A sheared-off hull strake from a cabin launch. Smoked safety glass
+  // remains in the bronze frame. Both broken frames rest on the ground.
+  const hull=[[-433,-178],[-299,-276],[243,-263],[399,-63],[351,219],[-244,274],[-401,179]];
+  if(m.far) {
+    m.plate([0,36,0],hull,72,blue,top);
+    m.turn([-55,70,0],[[0,179],[59,180],[71,129]],9,[rust,bronze],[],bottle);
+    return;
+  }
+  m.plate([0,47,0],hull,22,blue,top);
+  for(const s of pair){
+    m.box([s*242,22,0],[55,44,497],iron,0,[0,s*4,0]);
+    if(m.mid) {
+      m.box([s*251,59,0],[38,15,471],steel,0,[0,s*4,0]);
+      for(let i=0;i<5;i++) {
+        if(m.near && i===2) continue;
+        const z=-204+i*102;
+        m.stamp([s*(251+z*.07),68,z],23,23,ink.bolt,zinc,top);
+      }
+    }
+  }
+  m.plate([0,60,0],[[-351,-224],[-297,-277],[238,-264],[275,-221]],11,chalk,top);
+  const center=[-55,54,0];
+  if(m.low) {
+    m.turn(center,[[0,181],[54,182],[70,145],[52,110]],11,[iron,bronze,zinc],[],bottle);
+    m.stamp([182,60,39],73,111,ink.tag,chalk,top);
+    return;
+  }
+  // The proud dog hinges sit outside the retaining ring.
+  m.turn(center,[[0,176],[12,187],[26,184],[29,153],[61,153],[72,134],[72,121],[52,109]],
+    m.near?15:12,[iron,green,bronze,iron,bronze,zinc,dark],[],bottle);
+  for(const [x,z] of ring(12,(x,z)=>[168*x-55,168*z])){
+    m.stamp([x,83,z],18,18,ink.bolt,steel,top);
+  }
+  for(const s of pair){
+    m.box([-214,91,s*67],[61,36,52],bronze);
+    m.drum([-212,117,s*67],21,78,7,steel,front,bronze);
+  }
+  m.box([106,89,0],[91,29,57],iron,7);
+  m.drum([128,104,0],18,53,6,bronze);
+  m.box([156,128,0],[91,16,31],chalk,0,[0,-9,0]);
+  m.stamp([188,60,107],67,89,ink.tag,chalk,top);
+  if(m.near) {
+    // A twisted edge of the hull and two snapped plate tabs.
+    m.plate([356,56,-4],[[-36,-142],[62,-186],[47,94],[-24,160]],22,green,[-90,-4,38]);
+    m.plate([-361,61,23],[[-123,-12],[64,-13],[68,15],[-69,67]],143,blue,[-4,0,-9]);
+    m.plate([286,58,113],[[-57,4],[15,-5],[82,38],[28,55]],88,rust,[-5,-5,0]);
+    const splits=[[-5,29,-60,17],[-60,17,-85,-18],[-85,-18,-154,-39],
+      [-60,17,-85,64],[-5,29,17,77],[-5,29,14,-18]];
+    for(const [i,[x,z,u,v]] of splits.entries()){
+      const y=106+i*.38;
+      m.beam([x,y,z],[u,y,v],i===3?2:3,5,i%2?salt:old);
+    }
+    m.drum([-5,107,29],7,6,6,dark);
+    for(const s of pair)m.drum([s*251,72,0],14,26,7,steel);
+    for(const s of pair)m.box([s*152,27,-145],[152,24,31],rust,0,[0,11*s,0]);
+  }
+}
+
 const parts={
   tidewell_crab_pot: crabPot,
   tidewell_net_bundle: netBundle,
-  tidewell_channel_buoy: channelBuoy
+  tidewell_channel_buoy: channelBuoy,
+  tidewell_hull_port: hullPort
 };
 
 const pack = models(parts);
