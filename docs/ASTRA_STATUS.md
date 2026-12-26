@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 18:09 UTC
+26 December 2026 · 18:13 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A16 · junk-ochre | `team/astra-junk-ochre` · [9635d2c37](https://github.com/LukeBesel/Greenfall/commit/9635d2c379138d77175c99699b7b94ed578923fd) | UNFINISHED | — | Nine Ochre pickups in 10 of 15 existing entries, 36 authored meshes, sources, shared shader, separate globe and flat catalogs. Rebuilt and seat-checked the geometry. | Pack and inspect close and Low proofs, add planet regression coverage, then request engine review. Not seen drawn in Godot. | None |
+| A16 · junk-ochre | `team/astra-junk-ochre` · [e55c85366](https://github.com/LukeBesel/Greenfall/commit/e55c85366b6fac60f416bf9c711de9bb34618f9a) | CODE READY | [#660](https://github.com/LukeBesel/Greenfall/pull/660) | Nine designs, 10 of 15 slots. Read back 1,184,676 bytes and rebuilt identically. All 36 geometry checks, supports, slot data and budgets passed. Low totals 25.2% of close triangles. Two readers inspected both sheets, source and test wiring. | Not seen drawn in Godot. Run import, test_ochre_salvage, planet and pile tests, both renderers High and Low, reload and revisit. No native Node CLI. | Please check the helmet scale on a sparse heap. The shared true_size list is outside A16. |
 | A18 · junk-rime | `team/astra-junk-rime` · [bc42fe6c8](https://github.com/LukeBesel/Greenfall/commit/bc42fe6c84f71710fb1f1508f1ae6bddb58d32c0) | CODE READY | [#659](https://github.com/LukeBesel/Greenfall/pull/659) | Nine pieces in four grades. V8 rebuild matched 1,121,240 bytes. Checked 36 meshes, closed geometry, contacts, overlapping faces, label support and old roll data. Reviewed close, Low and same-scale pairs. Second readers checked the source and tests. | Not seen drawn in Godot. Run import, test_rime_salvage, planet and pile suites, compare High and Low on both renderers, reload and revisit. No Node CLI. | None |
 
 ## Released without a patch
