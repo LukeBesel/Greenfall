@@ -107,6 +107,17 @@ static func prepare(kind_: Dictionary) -> void:
 	Economy.biome_sets[bid] = data().get("biome_set", {})
 
 
+## The district retains its original catalogue and raft rules. The globe
+## rolls the same mass and type with local salvage in each visual slot.
+static func globe_junk() -> void:
+	var source: Dictionary = data().get("biome_set", {})
+	if not source.is_empty():
+		var table: Dictionary = Economy.read_json(DIR + "salvage_biome.json")
+		var mix: Dictionary = preload("res://assets/junk/field/field_variants.gd").mix(source, table)
+		Economy.biome_sets["tidewell"] = preload("res://assets/junk/field/field_kit.gd").for_globe(
+				mix, "res://assets/junk/field/tidewell.glb")
+
+
 static func entry() -> Dictionary:
 	var e: Variant = PlanetFiles.planets().get("tidewell", {})
 	return e if e is Dictionary else {}
