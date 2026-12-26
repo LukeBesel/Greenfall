@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 12:03 UTC
+26 December 2026 · 12:07 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -122,7 +122,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G101 · marks-verdance | `team/astra-marks-verdance` | claimed | — | None, starting at `3036bf9a1` | All marks run in a test | None |
 | G130 · throw-line-place | `team/astra-throw-line-place` | claimed | — | None, starting at `05c0b9477` | Six languages; yard game tests | None |
 | G112 · teardown-leaks | `team/astra-teardown-leaks` · [e36849eab](https://github.com/LukeBesel/Greenfall/commit/e36849eab1629629ad5bfbbed422a6c6aecb4d47) | CODE READY | [#572](https://github.com/LukeBesel/Greenfall/pull/572) | 924-script survey. Checked 480 request interleavings, 300 hull sets, 48 call contracts and the Godot loader source. Second read complete. | Import, six GUT cases, actual async reads, title and profile cycling, quit/load, travel and both renderers. | None |
-| G113 · random-same | `team/astra-random-same` | claimed | — | None, starting at `3036bf9a1` | Test: twice the same input gives the same result | None |
+| G113 · random-same | `team/astra-random-same` · [d60144732](https://github.com/LukeBesel/Greenfall/commit/d60144732f7e34fd4c8818443e6295b2a902d6c9) | CODE READY | [#573](https://github.com/LukeBesel/Greenfall/pull/573) | Static API and second read. Modeled 3,000 worker seeds, 10,242 cell choices, 10,240 forecast draws and JSON precision. | Import, five new regressions plus wind, worker and haul suites. Actual save/load, travel, warning timing and High/Low. | None |
 | G126 · goal-order-late | `team/astra-goal-order-late` | claimed | — | None, starting at `05c0b9477` | A table per planet by percent clean | None |
 | G109 · focus-order | `team/astra-focus-order` | claimed | — | None, starting at `704c57109` | A table with file and line; tests for each repair | None |
 | G127 · one-hand | `team/astra-one-hand` | claimed | — | None, starting at `704c57109` | Test per repair | None |
