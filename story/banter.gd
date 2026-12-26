@@ -265,7 +265,7 @@ func scene_free() -> bool:
 
 ## The same, whether or not the player wants to read small talk (story/odd_finds.gd).
 func hands_free() -> bool:
-	if world == null or Loader.active:
+	if InputGuard.away or world == null or Loader.active:
 		return false
 	var lumi := _lumi()
 	if lumi == null or lumi.cine_hold or not lumi.is_visible_in_tree() or lumi.thermal.needs_gauge():
@@ -291,6 +291,10 @@ func hands_free() -> bool:
 
 
 func _process(delta: float) -> void:
+	# Keep the current beat. Advancing or cutting it here could mark it heard.
+	if InputGuard.away:
+		_quiet = 0.0
+		return
 	_watch()
 	if not playing.is_empty():
 		_play(delta)

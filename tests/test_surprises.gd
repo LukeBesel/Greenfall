@@ -210,6 +210,11 @@ func test_small_talk_waits_and_its_own_line_goes_through() -> void:
 	var b := _banter(t)
 	var own := _own(t)
 	assert_true(b.hands_free(), "play is free")
+	var away := InputGuard.away
+	InputGuard.away = true
+	assert_false(b.hands_free(), "no optional moment behind another window")
+	assert_false(b.line_of(own, {"id": "mark_x", "beats": [{"lumi": "Hm."}]}))
+	InputGuard.away = away
 	assert_true(b.scene_free())
 	own.going = true
 	assert_false(b.hands_free(), "an odd find waits")

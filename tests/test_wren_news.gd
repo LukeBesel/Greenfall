@@ -16,9 +16,12 @@ var _yard: Yard
 var _sm: SiteManager
 var _bar: Subtitles
 var _heard: Array[String] = []
+var _was_away: bool
 
 
 func before_each() -> void:
+	_was_away = InputGuard.away
+	InputGuard.away = false
 	_old = [GameState.flags, GameState.stats, PlanetCfg.current, Subtitles.current, Subtitles.film_holds_toasts,
 		Subtitles.race_holds, Subtitles.chat_up, Settings.subtitles_enabled, Settings.subtitle_hold, SaidLately.lines.duplicate()]
 	GameState.flags = {"signal_tower": 1, "wren_briefed": true}
@@ -46,6 +49,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	InputGuard.away = _was_away
 	_yard.free()
 	GameState.flags = _old[0]
 	GameState.stats = _old[1]
@@ -165,3 +169,18 @@ func test_a_long_scene_cannot_leave_a_backlog() -> void:
 	_play(20)
 	assert_true(_heard.is_empty())
 	assert_eq(_yard.wren.queued(), 0)
+
+
+func test_return_tally_waits_for_focus_even_if_already_in_wrens_queue() -> void:
+	WrenNews.offer(_yard, SHIFT, _sm)
+	_play(12)
+	assert_eq(_yard.wren.queued(), 1)
+	InputGuard.away = true
+	_play(121)
+	assert_true(_heard.is_empty())
+	assert_eq(_yard.wren.queued(), 0)
+	InputGuard.away = false
+	_play(12)
+	assert_true(_heard.is_empty())
+	_play(1)
+	assert_eq(_heard, [WrenNews.report(SHIFT)])

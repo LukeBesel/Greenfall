@@ -11,20 +11,37 @@ const LOOK_MS: int = 2000
 var _text: String = ""
 var _at: int = -LOOK_MS
 var _locale: String = ""
+var _sample_ms: int = -1
+var _focus: int = -1
+var _front_ms: int = 0
+
+
+## The play clock stops for pause and loading. Drop any gap across a focus
+## change too, even if the card wasn't being polled while the window was away.
+func _now_ms() -> int:
+	var played: int = roundi(float(GameState.stats.get("time_played", 0.0)) * 1000.0)
+	if _focus == InputGuard.focus_epoch and _sample_ms >= 0 and played >= _sample_ms:
+		_front_ms += played - _sample_ms
+	else:
+		_at = -LOOK_MS
+	_focus = InputGuard.focus_epoch
+	_sample_ms = played
+	return _front_ms
 
 
 ## The line for this step, "" when there is none.
 func line(def: Dictionary, world: Node) -> String:
-	if not is_instance_valid(world):
+	if InputGuard.away or not is_instance_valid(world):
+		_sample_ms = -1
 		return ""
+	var now := _now_ms()
 	var planet := PlanetCfg.current_or()
 	if planet in ["ochre", "tidewell", "rime", "anvil"]:
 		_at = -LOOK_MS
-		return _later(def, world, planet, int(Time.get_ticks_msec() / (TURN_S * 1000.0)))
+		return _later(def, world, planet, int(now / (TURN_S * 1000.0)))
 	if str(def.get("id", "")) not in GOALS or Races.on_screen(world):
 		_at = -LOOK_MS
 		return ""
-	var now: int = Time.get_ticks_msec()
 	var locale: String = TranslationServer.get_locale()
 	if now - _at >= LOOK_MS or locale != _locale:
 		_at = now

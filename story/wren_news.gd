@@ -86,7 +86,7 @@ func _same_visit() -> bool:
 func _clear(waiting: int) -> bool:
 	var world := get_parent()
 	var bar := Subtitles.current
-	if Loader.active or world.get("building") == true or world.get_tree().paused or BloomFinale.wrapping_up \
+	if InputGuard.away or Loader.active or world.get("building") == true or world.get_tree().paused or BloomFinale.wrapping_up \
 			or not _voice.heard() \
 			or _voice._cooldown > 0.0 or _voice.queued() != waiting or not GameState.flags.get("wren_briefed", false) \
 			or not is_instance_valid(bar) or bar.is_queued_for_deletion() or bar.world != world \
@@ -104,7 +104,8 @@ func _process(delta: float) -> void:
 	if not _same_visit():
 		queue_free()
 		return
-	if Loader.active or get_parent().get("building") == true:
+	if InputGuard.away or Loader.active or get_parent().get("building") == true:
+		_poll = 0.0
 		_quiet = 0.0
 		return
 	_age += delta

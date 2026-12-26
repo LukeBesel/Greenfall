@@ -47,9 +47,12 @@ var _card: Card
 var _bar: Subtitles
 var _radio: PlanetNews
 var _heard: Array[String] = []
+var _was_away: bool
 
 
 func before_each() -> void:
+	_was_away = InputGuard.away
+	InputGuard.away = false
 	_old = [GameState.flags, GameState.stats, GameState.orbit, CradleMode.profile, CradleMode.persist,
 		PlanetCfg.current, Subtitles.current, Subtitles.film_holds_toasts, Subtitles.race_holds, Subtitles.chat_up,
 		Settings.subtitles_enabled, Settings.subtitle_hold, SaidLately.lines.duplicate(), Contracts.auto_accept,
@@ -73,6 +76,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	InputGuard.away = _was_away
 	_yard.free()
 	GameState.flags = _old[0]
 	GameState.stats = _old[1]
@@ -292,3 +296,22 @@ func test_favours_stop_at_their_own_yard_or_when_done() -> void:
 	assert_true(_radio._favour(3))
 	note._key = ""
 	assert_false(_radio._favour(4))
+
+
+func test_neither_the_first_wait_nor_a_queued_report_is_spent_away() -> void:
+	InputGuard.away = true
+	_ticks(310)
+	assert_eq(_radio._wait, PlanetNews.FIRST_S)
+	assert_true(_heard.is_empty())
+	InputGuard.away = false
+	_queue()
+	InputGuard.away = true
+	_ticks(15)
+	assert_eq(_yard.wren.queued(), 0)
+	assert_false(GameState.flags.has("wren_steps"))
+	InputGuard.away = false
+	_ticks(10)
+	assert_true(_heard.is_empty())
+	_ticks(1)
+	assert_eq(_heard, ["First report."])
+	assert_eq(GameState.flags.get("wren_steps"), [FIRST])

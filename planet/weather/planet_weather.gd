@@ -250,10 +250,11 @@ func turn(delta: float) -> void:
 	if sky.weather_grace > 0.0:  # clear air for the opening, a landing, a repair
 		strength = move_toward(strength, 0.0, delta * 0.25)
 		return
-	# The sign disappears under a film or the map. Wait to draw the next spell
+	# The sign needs the window in front and no film or map. Wait to draw the next spell
 	# if it could be a storm, and give an announced one all its visible seconds.
 	# Weather already in progress, including a race taking over, goes on as usual.
-	if _has_storm and spell == "" and (coming != "" or left <= delta) and not _racing() and StoryScene.taken(_world):
+	if _has_storm and spell == "" and (coming != "" or left <= delta) and not _racing() \
+			and (InputGuard.away or StoryScene.taken(_world)):
 		return
 	if not fading:
 		left -= delta

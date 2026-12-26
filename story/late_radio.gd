@@ -80,7 +80,7 @@ func _sample() -> void:
 
 
 func _can_talk(voice: Wren) -> bool:
-	if not voice or not voice.heard() or not GameState.flags.get("wren_briefed", false):
+	if InputGuard.away or not voice or not voice.heard() or not GameState.flags.get("wren_briefed", false):
 		return false
 	var card := _world.get("objectives") as Objectives
 	if card._hold > 0.0 or card._chapter_due >= 0 or card._visiting_yard >= 0:

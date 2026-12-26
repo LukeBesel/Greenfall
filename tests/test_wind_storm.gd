@@ -9,9 +9,12 @@ class NoRaces extends Races:
 var _flags: Dictionary
 var world: Node3D
 var w: PlanetWeather
+var _was_away: bool
 
 
 func before_each() -> void:
+	_was_away = InputGuard.away
+	InputGuard.away = false
 	_flags = GameState.flags
 	GameState.flags = _flags.duplicate(true)
 	GameState.flags.erase("weather_ochre")
@@ -34,6 +37,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	InputGuard.away = _was_away
 	GameState.flags = _flags
 	PlanetCfg.current = ""
 
@@ -179,3 +183,37 @@ func test_the_wind_warning_gets_its_seconds_in_view() -> void:
 	view.map_open = true
 	w.turn(1.0)
 	assert_eq(w.left, before - 1.0, "a storm already here goes on")
+
+
+func test_a_warning_needs_focus_and_a_frozen_sky_does_not_spend_the_sign() -> void:
+	GameState.flags["glim_repaired"] = true
+	w._spells = {"sand_drift": w._spells["sand_drift"]}
+	w.left = 0.0
+	var wind := w.get_node("WindStorm") as WindStorm
+	InputGuard.away = true
+	w.turn(1.0)
+	assert_eq(w.coming, "")
+	assert_false(GameState.flags.has("wind_line"))
+	InputGuard.away = false
+	w.turn(0.5)
+	wind._process(0.5)
+	assert_eq(w.coming, "sand_drift")
+	InputGuard.away = true
+	w.turn(PlanetWeather.WARN_S + 1.0)
+	assert_eq(w.left, PlanetWeather.WARN_S)
+	InputGuard.away = false
+	w.turn(PlanetWeather.WARN_S)
+	assert_true(w.is_storm())
+	w.sky.weather_frozen = true
+	wind._process(20.0)
+	assert_eq(wind._sign_t, WindStorm.SIGN_STAYS_S)
+	w.sky.weather_frozen = false
+	InputGuard.away = true
+	var before := w.left
+	w.turn(1.0)
+	wind._process(1.0)
+	assert_eq(w.left, before - 1.0, "the storm itself goes on")
+	assert_eq(wind._sign_t, WindStorm.SIGN_STAYS_S)
+	InputGuard.away = false
+	wind._process(1.0)
+	assert_eq(wind._sign_t, WindStorm.SIGN_STAYS_S - 1.0)
