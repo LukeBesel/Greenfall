@@ -171,7 +171,7 @@ func test_a_chapter_can_start_at_the_planets_own_goal() -> void:
 	assert_eq(Chapters.of_step(_ids("tidewell").size() - 1, [], "tidewell"), 0)
 	assert_eq(Chapters.of_goal("tw_drive_6", [], "tidewell"), 0)
 	assert_eq(Chapters.of_goal("tw_sea20", [], "tidewell"), 1)
-	assert_eq(Chapters.of_goal("tw_pct30", [], "tidewell"), 1)
+	assert_eq(Chapters.of_goal("tw_sea50", [], "tidewell"), 1)
 	assert_eq(Chapters.start_pos({"starts_at": "home_drive_5"}, [], "tidewell"), -1, "Verdance's goals are not on this list")
 
 

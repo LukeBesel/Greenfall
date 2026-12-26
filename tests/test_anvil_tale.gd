@@ -170,7 +170,7 @@ func test_an_old_save_past_the_light_joins_in_without_late_lines() -> void:
 	assert_eq(Chapters.entry(o.chapter())["id"], "flower_names")
 	assert_true(_heard(o).is_empty(), "a load plays nothing")
 	var spoken: Array = []
-	for i: int in 2:
+	for i: int in ids.find(str(_chapter("lost_in_a_garden")["starts_at"])) - ids.find("anvil_g_pct50") - 1:
 		o.complete()
 		spoken.append_array(_heard(o))
 	assert_eq(spoken, [str(_chapter("lost_in_a_garden")["line"])], "it hears the rest")
