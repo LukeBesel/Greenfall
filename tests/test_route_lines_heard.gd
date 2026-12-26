@@ -105,12 +105,54 @@ func test_wren_speaks_each_radio_step_once_and_no_unmarked_route_step() -> void:
 				if not lines.is_empty():
 					var line := tr(str(lines[0]))
 					assert_eq(heard, [line], label)
+					assert_ne(_juno_says(o, d).strip_edges(), Objectives.glyphs(line).strip_edges(), label + " belongs to WREN")
 					spoken += 1
 			else:
 				assert_eq(heard, [], label)
 			tower = tower or d["id"] == "tower"
 		assert_true(tower, planet)
 		assert_gt(spoken, 0, planet)
+
+
+func test_verdance_keeps_the_crew_hint_but_waits_for_a_request_on_hex20() -> void:
+	var o := _card("verdance")
+	var ids := o.chain.map(func(d: Dictionary) -> String: return str(d["id"]))
+	assert_has(ids, "hex3")
+	assert_has(ids, "hex20")
+	if not ids.has("hex3") or not ids.has("hex20"):
+		return
+	o.step = ids.find("hex3")
+	assert_ne(_juno_says(o, o.chain[o.step]), "", "Juno's separate crew instruction stays")
+	o.step = ids.find("hex20")
+	var guide := GuideVoice.new()
+	assert_true(guide.next_cue(o).is_empty(), "do not take WREN's line while he waits")
+	o._narrate()
+	(o.world as World).wren._process(60.0)
+	assert_has(GameState.flags.get("wren_steps", []), "hex20")
+	o.world.add_child(Subtitles.new())
+	assert_eq(_settle(guide, o), [], "stay quiet once he has spoken")
+	assert_false(GameState.flags.get("glim_guide", {}).has("hex20"))
+	var line := tr(str(o.chain[o.step]["lines"][0]))
+	assert_eq(guide.task_again(o).get("text", ""), Objectives.glyphs(line), "still available on request")
+
+
+func test_late_radio_goal_lines_are_not_automatic_juno_cues() -> void:
+	var shared: Array = Economy.read_json("res://data/goals.json")["goals"]
+	var checked := 0
+	for planet: String in ["verdance"] + PLANETS:
+		var o := _card(planet)
+		var goals := PlanetSteps.goals(shared, planet)
+		for i: int in goals.size():
+			var goal: Dictionary = goals[i]
+			if not goal.get("radio", false):
+				continue
+			var d := goal.duplicate()
+			d["_goal"] = i
+			var juno := _juno_says(o, d).strip_edges()
+			for raw: Variant in d["lines"]:
+				assert_ne(juno, Objectives.glyphs(tr(str(raw))).strip_edges(), "%s: %s" % [planet, d["id"]])
+				checked += 1
+	assert_gt(checked, 0)
 
 
 func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
@@ -147,7 +189,14 @@ func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 				elif custom.has(id):
 					assert_eq(juno, Objectives.glyphs(tr(str(custom[id]))), label)
 			for k: int in range(1, lines.size()):
-				assert_eq(juno, Objectives.glyphs(tr(str(lines[k]))), "%s line %d" % [label, k + 1])
+				var follow_up := Objectives.glyphs(tr(str(lines[k])))
+				if id == "tw_grove_5":
+					var ways: Dictionary = PlanetFiles.read(planet, "story.json").get("ways", {})
+					assert_eq(ways.get(id, ""), lines[k], label)
+					assert_eq(juno, "", label + " waits for a request")
+					assert_eq(GuideVoice.new().task_again(o).get("text", ""), follow_up, label)
+				else:
+					assert_eq(juno, follow_up, "%s line %d" % [label, k + 1])
 
 
 func test_tidewell_first_person_history_stays_with_wren() -> void:
