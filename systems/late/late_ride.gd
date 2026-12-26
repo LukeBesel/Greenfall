@@ -113,6 +113,11 @@ func busy() -> bool:
 	return state != IDLE
 
 
+## Where Lumi gets on.
+func foot() -> Vector3:
+	return _foot_mark.global_position if _foot_mark != null else global_position
+
+
 func _enter_tree() -> void:
 	add_to_group(&"late_ride")
 	# After the world itself has written the save (parents come first in a group), Lumi's place is put right.

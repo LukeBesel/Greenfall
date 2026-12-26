@@ -598,3 +598,4 @@ func _dress_load() -> void:
 	_load = props.load_of(str(_step["id"]), _load_size())
 	lumi.add_child(_load)
 	_load.position = Vector3(0, CARRY_UP_M, 0)
+	LoadOffLens.watch(_load)

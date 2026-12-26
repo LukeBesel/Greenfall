@@ -1,0 +1,42 @@
+{
+ "It lies close by. Clear the first marked hex and plant there. Then see to the stove.": {
+  "de": "Sie liegt ganz nah. Räume das erste markierte Hexfeld frei und pflanze dort. Kümmere dich dann um den Ofen.",
+  "es": "Está muy cerca. Limpia el primer hexágono marcado y planta ahí. Luego ocúpate de la estufa.",
+  "fr": "Il est tout près. Nettoie le premier hexagone marqué et plante là. Occupe-toi ensuite du poêle.",
+  "ja": "すぐ近くだ。最初の印の付いたヘックスをきれいにして植えよう。それからストーブを見てあげて。",
+  "pt_BR": "Fica bem perto. Limpe o primeiro hexágono marcado e plante ali. Depois cuide do fogão.",
+  "zh_CN": "它就在附近。清理第一个标记的六角格，在那里种下。然后去看看炉子。"
+ },
+ "Sail on and plant, hex by hex. The roots clear the next one each time. Something is caught in a net there.": {
+  "de": "Segle weiter und pflanze, Hexfeld für Hexfeld. Die Wurzeln räumen jedes Mal das nächste frei. Dort hängt etwas in einem Netz.",
+  "es": "Sigue navegando y planta, hexágono a hexágono. Las raíces limpian el siguiente cada vez. Allí hay algo atrapado en una red.",
+  "fr": "Continue et plante, hexagone après hexagone. Les racines nettoient chaque fois le suivant. Quelque chose y est pris dans un filet.",
+  "ja": "先へ進んで、ひとつずつ植えよう。植えるたびに根が次のヘックスをきれいにしてくれる。そこでは何かが網にかかっている。",
+  "pt_BR": "Siga em frente e plante, hexágono por hexágono. As raízes limpam o próximo a cada vez. Há algo preso numa rede ali.",
+  "zh_CN": "继续航行，一个六角格一个六角格地种。每种一棵，树根就会清理下一个六角格。那里有什么东西被网缠住了。"
+ },
+ "The last one, close to the quay. Clear one marked hex, plant, and let the roots do the rest. Then find the last thing Mr. Haddow left behind.": {
+  "de": "Die letzte, nahe am Kai. Räume ein markiertes Hexfeld frei, pflanze, und lass die Wurzeln den Rest tun. Finde dann das Letzte, was Herr Haddow zurückließ.",
+  "es": "El último, cerca del muelle. Limpia un hexágono marcado, planta y deja que las raíces hagan el resto. Luego busca lo último que dejó el señor Haddow.",
+  "fr": "Le dernier, près du quai. Nettoie un hexagone marqué, plante, et laisse les racines faire le reste. Trouve ensuite la dernière chose que M. Haddow a laissée.",
+  "ja": "岸壁に近い、最後の島。印の付いたヘックスをひとつきれいにして植えたら、あとは根にまかせよう。それからハドウさんが最後に残したものを探そう。",
+  "pt_BR": "A última, perto do cais. Limpe um hexágono marcado, plante e deixe as raízes fazerem o resto. Depois encontre a última coisa que o Sr. Haddow deixou.",
+  "zh_CN": "最后一个，靠近码头。清理一个标记的六角格，种下，剩下的交给树根。然后找到哈多先生留下的最后一样东西。"
+ },
+ "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you.": {
+  "de": "Zwei Inseln haben jetzt ihre Wurzeln im Wasser, Lumi. Pflanze hier eine, und ich glaube, sie räumen dir das nächste Hexfeld frei.",
+  "es": "Dos islotes ya tienen las raíces en el agua, Lumi. Planta uno aquí y creo que te limpiarán el siguiente hexágono.",
+  "fr": "Deux îlots ont maintenant leurs racines dans l'eau, Lumi. Plante-en un ici, et je crois qu'elles nettoieront le prochain hexagone pour toi.",
+  "ja": "もうふたつの小島が水の中に根を張っているよ、Lumi。ここに一本植えたら、次のヘックスをきれいにしてくれると思う。",
+  "pt_BR": "Duas ilhotas já têm as raízes na água, Lumi. Plante uma aqui, e acho que elas vão limpar o próximo hexágono para você.",
+  "zh_CN": "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
+ },
+ "Plant the first one and step back. The whole forest wants to help.": {
+  "de": "Pflanze die erste und tritt zurück. Der ganze Wald will helfen.",
+  "es": "Planta el primero y da un paso atrás. Todo el bosque quiere ayudar.",
+  "fr": "Plante le premier et recule. Toute la forêt veut aider.",
+  "ja": "最初の一本を植えたら、下がって見ていて。森じゅうが手伝いたがっている。",
+  "pt_BR": "Plante a primeira e dê um passo para trás. A floresta inteira quer ajudar.",
+  "zh_CN": "种下第一棵，然后退后一步。整片森林都想帮忙。"
+ }
+}

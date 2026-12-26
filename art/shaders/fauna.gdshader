@@ -26,6 +26,7 @@ uniform bool skinned = false;
 uniform sampler2D skin_col : source_color, filter_linear_mipmap_anisotropic, repeat_disable, hint_default_white; // A: how much the coat tints
 uniform sampler2D skin_nrm : filter_linear_mipmap, repeat_disable, hint_normal;
 uniform float skin_relief = 1.0;
+uniform float skin_lift = 1.0; // a night scene may lift its animals out of the dark (times the painted coat)
 uniform float wave = 0.0; // a lizard's body bends from side to side as it runs (m at the tail)
 
 varying float v_ao;
@@ -133,7 +134,7 @@ vec3 relief(vec3 n, vec3 at, vec2 uv, vec3 m) {
 // where their strokes still show, colours a step towards their own grey.
 vec3 sunlit(vec3 a, float gloss) {
 	float l = dot(a, vec3(0.2126, 0.7152, 0.0722));
-	return mix(vec3(l), a, mix(0.72, 1.0, gloss)) * mix(1.0, 0.72, smoothstep(0.0, 0.5, l) * (1.0 - gloss));
+	return mix(vec3(l), a, mix(0.72, 1.0, gloss)) * mix(1.0, 0.72, smoothstep(0.0, 0.5, l) * (1.0 - gloss)) * mix(skin_lift, 1.0, gloss);
 }
 
 void fragment() {

@@ -105,10 +105,10 @@
  },
  "It says MINE. Hard to tell whether that is the owner or the location.": {
   "de": "Darauf steht MINE: „meins“ oder „Mine“. Schwer zu sagen, ob das der Besitzer ist oder der Ort.",
-  "es": "Dice MINE: «mía» o «mina». No queda claro si es la dueña o el lugar.",
+  "es": "Dice MINE: «mía» o «mina». No queda claro si dice de quién es o de dónde.",
   "fr": "Il est écrit MINE : « à moi » ou « la mine ». Difficile de dire si c'est le propriétaire ou le lieu.",
   "ja": "「MINE」と書いてある。「わたしの」なのか「鉱山」なのか、わからない。",
-  "pt_BR": "Está escrito MINE: “minha” ou “mina”. Difícil saber se é de quem ou de onde.",
+  "pt_BR": "Está escrito MINE: “minha” ou “mina”. Difícil saber se diz de quem é ou de onde é.",
   "zh_CN": "上面写着 MINE。是“我的”，还是“矿场”？很难说。"
  },
  "This is what all the notes were about. It's a good mug.": {

@@ -64,7 +64,7 @@ func _go() -> void:
 		await _seconds(2.0)
 		_say("the hat hangs, %.1f min after the last islet" % ((_now() - at) / 60.0), true)
 		_say("he left the wheel by himself", not _run_.boat.aboard)
-		_say("the card goes on to the lost ferry (%s)" % card.current().get("id"), card.current().get("id") == "tw_lost_log")
+		_say("the card goes on to the next base (%s)" % card.current().get("id"), card.current().get("id") == "hub_fly_12")
 		var mark: Variant = card.waypoint_target()
 		_say("the marker shows the way home", mark is Vector3)
 		var before: int = _dirty(0)

@@ -346,16 +346,28 @@ func _refresh() -> void:
 		var on: bool = int(bl["cell"]) >= 0 and not bool(bl["back"])
 		for s: Node in (bl["body"] as Node).get_children():
 			(s as CollisionShape3D).set_deferred("disabled", not on)
+	var set_down: int = 0
 	for k: int in _marks.size():
 		var full: bool = Rules.filled(_b, lies, _b["marks"][k])
+		set_down += int(full)
 		(_marks[k][0] as Node3D).visible = not full
 		(_marks[k][1] as Node3D).visible = full
+	_tell(set_down)
 	for c: int in _holes:
 		var full: bool = lies.has(-1 - c)
 		(_holes[c][0] as Node3D).visible = not full
 		(_holes[c][1] as Node3D).visible = full
 		for s: Node in (_holes[c][2] as Node).get_children():
 			(s as CollisionShape3D).set_deferred("disabled", full)
+
+
+## The card counts the marks that are covered now, and takes one back when its block is pushed on. Only
+## _finish() counts a board as full: the next one is laid after that.
+func _tell(set_down: int) -> void:
+	var n: int = state["board"]
+	if _busy or n != board_now():
+		return
+	GameState.stats[key_of(n)] = mini(set_down, (_b["marks"] as Array).size() - 1)
 
 
 static func _moves(bl: Dictionary) -> bool:
