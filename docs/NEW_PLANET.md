@@ -74,7 +74,7 @@ key by key, lists and values replace. Every file is optional. Read them only thr
 A new kind of file must be added to the list in `tests/test_planet_files.gd`, and its texts to `JSON_RULES` in
 `tools/extract_strings.py`.
 
-### Step 2. Size: `globe`
+### Step 2. Size
 
 - `planet.json`: `globe.frequency` decides everything. The globe has 10 · f² + 2 hexes of 10 m each.
 - `globe.hub_count` in `planet.json` is the number of bases. `hubs[].site` counts them: 0 is where you land.
@@ -95,7 +95,7 @@ A new kind of file must be added to the list in `tests/test_planet_files.gd`, an
 
 Hexes stay 10 m, so a big planet is more work for the player, not only a longer walk.
 
-### Step 3. The bases: `hubs[]`
+### Step 3. The bases
 
 - Each entry of `hubs[]` in `planet.json` needs `site`, `order`, `id` and `name`. Exactly one has `home`, at
   site 0. A campaign planet needs an entry for every site, the optional ones too: without one, robots
@@ -103,16 +103,16 @@ Hexes stay 10 m, so a big planet is more work for the player, not only a longer 
 - `hub_defaults.main_path` in `planet.json` says how many bases the story needs. The rest are extra.
 - **Never change `site`, `order` or `id` of a hub in `planet.json` once somebody has played it.** Saves use them.
 - `reason` in `planet.json` is why to fly there, `desc` is for the card, `hint` helps on arrival, `gift` is
-  what waits there, `boosts` what the base does for the others.
+  what waits there.
 - `chain` in `planet.json` lists the jobs before the base can be woken (`HubPlan.chain()`). `do` is one of
   `"clean"`, `"build"`, `"robot"`, `"outposts"` or `"job"`. The bin always comes first and the wake last.
 - A `"job"` in a chain is work of your own (step 8): `text`, `count`, `near`, `far`, `gap` and `in_order` in
   `planet.json` tell where its places may lie.
 - `landmark.kind` in `planet.json` is one of `PlanetCfg.landmark_kinds()`. Colours: `data/landmarks.json`.
 
-What the bases look like is `site_kit` in `planet.json`:
+What the bases look like is `site_kit` in `data/planets.json`. A planet with `sites` gets `"prefab"` by itself.
 
-- `"towns"`: Verdance's town kit. `town` is one of `HubPlan.TOWN_NAMES`. No models needed.
+- `"towns"`: Verdance's town kit. `town` of a hub in `data/planets.json` is one of `HubPlan.TOWN_NAMES`. No models needed.
 - `"prefab"`: your own models, as on all four later planets. `sites` in `planet.json` lists them with `id`,
   `script`, `size_m` and `clear_core_m`, and `hubs[].prefab` says which one a base uses.
 
@@ -142,8 +142,9 @@ sky, fog, sun, ambient, night, restored, junk_tint, junk_biome, pieces_mult, no_
 
 - **Junk:** `<id>.junk` in `data/planet_looks.json`, or `look.junk` in `planet.json`, which wins. `junk.set` names a
   file of your own junk models, `junk.tint` dyes it, `junk.density` thins it out.
-- **Colours for shared things** (yard machines, signs, robots): `<id>.palette` in `data/planet_looks.json`.
-- Code reads both through `PlanetLook.junk()` and `PlanetLook.color()` (`core/planet_look.gd`).
+- **Colours** of the bases stand in the planet's own site scripts. `PlanetLook.palette()` could read them from data, but
+  nothing in the game asks it yet.
+- Code: `core/planet_look.gd` (`PlanetLook.junk()`).
 
 ### Step 5. Sound and songs
 
@@ -210,12 +211,12 @@ All of this is optional, and no planet has every piece. Rime and Anvil have the 
   `--race-bake=all` once the map and the bases are final (`docs/RACES.md` "Changing or adding one").
 - **Late works:** three big things to buy at the end: `planets.<id>` in `data/late_works.json`, models in
   `planet/late/<id>/` (`docs/LATE_WORKS.md`).
-- **Parcels** to and from another planet: `story/world_parcels.gd`, `data/parcels/<id>.json`. Anvil has none of its own to
-  send.
+- **Parcels:** the new planet needs one thing that only an older one has, and Lumi flies back for it: `WorldParcels.IDS`
+  (`story/world_parcels.gd`), words and numbers in `data/parcels/`, a script in `story/parcels/`.
 
 ### Step 9. The film at 100%
 
-`finish()` of the planet's hooks plays it and returns a node with a signal `finished`. `HomewardDirector.FINISH_MAX_S`
+`finish()` of the planet's hooks plays it and returns a node with a signal called finished. `HomewardDirector.FINISH_MAX_S`
 ends a film that never says so. After it comes the look back (`planets.<id>` in `data/look_back.json`,
 `story/finish/look_back.gd`), then the letter and the relic. Good models: `planet/planets/rime/rime_finish.gd`,
 `planet/planets/anvil/finish_scene.gd`, `story/finish/ochre_finish.gd`.
