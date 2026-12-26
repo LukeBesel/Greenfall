@@ -1,0 +1,50 @@
+{
+ "The first bridge": {
+  "de": "Die erste Brücke",
+  "es": "El primer puente",
+  "fr": "Le premier pont",
+  "ja": "最初の橋",
+  "pt_BR": "A primeira ponte",
+  "zh_CN": "第一座桥"
+ },
+ "Long before the furnaces, something small lived here and built with iron, one grain at a time. The smallest of them found the last grain.": {
+  "de": "Lange vor den Öfen lebte hier etwas Kleines und baute mit Eisen, Korn für Korn. Das Kleinste von ihnen fand das letzte Korn.",
+  "es": "Mucho antes de los hornos, aquí vivían unos seres pequeños que construían con hierro, grano a grano. El más pequeño encontró el último grano.",
+  "fr": "Bien avant les fourneaux, de petits êtres vivaient ici et bâtissaient avec du fer, grain par grain. Le plus petit d'entre eux a trouvé le dernier grain.",
+  "ja": "炉ができるずっと前、ここには小さな生きものがいて、鉄のつぶをひとつずつ積んでいた。最後のひとつぶを見つけたのは、いちばん小さな子だった。",
+  "pt_BR": "Muito antes dos fornos, uns seres pequenos viviam aqui e construíam com ferro, um grão de cada vez. O menor de todos encontrou o último grão.",
+  "zh_CN": "早在熔炉出现之前，这里住着一些小小的生灵，用铁一粒一粒地搭建。最后一粒，是它们中最小的那个找到的。"
+ },
+ "Two towers and a bridge. We were not the first to think of it, {name}.": {
+  "de": "Zwei Türme und eine Brücke. Wir waren nicht die Ersten mit dieser Idee, {name}.",
+  "es": "Dos torres y un puente. No fuimos los primeros en pensarlo, {name}.",
+  "fr": "Deux tours et un pont. Nous n'étions pas les premiers à y penser, {name}.",
+  "ja": "ふたつの塔に、橋がひとつ。思いついたのは、人間が最初じゃなかったんだね、{name}。",
+  "pt_BR": "Duas torres e uma ponte. Não fomos os primeiros a pensar nisso, {name}.",
+  "zh_CN": "两座塔，一座桥。最先想到这个的并不是我们，{name}。"
+ },
+ "Hands in the sand": {
+  "de": "Hände im Sand",
+  "es": "Manos en la arena",
+  "fr": "Des mains dans le sable",
+  "ja": "砂の手形",
+  "pt_BR": "Mãos na areia",
+  "zh_CN": "沙中的手印"
+ },
+ "Anvil cast the plates for every ship that left. Before the last pour, everyone in town pressed a hand into the sand. The hands stayed warm the longest.": {
+  "de": "Anvil goss die Platten für jedes Schiff, das abflog. Vor dem letzten Guss drückte jeder in der Stadt eine Hand in den Sand. Die Hände blieben am längsten warm.",
+  "es": "Anvil fundió las planchas de todas las naves que partieron. Antes de la última colada, cada vecino del pueblo apretó una mano en la arena. Las manos fueron lo último en enfriarse.",
+  "fr": "Anvil a coulé les plaques de tous les vaisseaux qui sont partis. Avant la dernière coulée, chacun en ville a posé une main dans le sable. Ce sont les mains qui sont restées chaudes le plus longtemps.",
+  "ja": "旅立った船の鉄板は、どれもAnvilで作られた。最後に鉄を流す前に、町のみんなが砂に手を押しあてた。いちばん長くあたたかかったのは、その手の形だった。",
+  "pt_BR": "Anvil fundiu as chapas de todas as naves que partiram. Antes da última fundição, todos na cidade apertaram a mão na areia. As mãos foram o que ficou quente por mais tempo.",
+  "zh_CN": "每一艘离开的飞船，船板都是 Anvil 铸造的。最后一次浇铸之前，镇上的每个人都在沙里按下一只手印。最久才冷下来的，就是那些手印。"
+ },
+ "There are hands in my hull, {name}. I never knew whose they were.": {
+  "de": "In meinem Rumpf sind Hände, {name}. Ich wusste nie, wem sie gehörten.",
+  "es": "Hay manos en mi casco, {name}. Nunca supe de quién eran.",
+  "fr": "Il y a des mains dans ma coque, {name}. Je n'ai jamais su à qui elles étaient.",
+  "ja": "船体に、手の形があるんだ、{name}。だれの手なのか、ずっと知らなかったよ。",
+  "pt_BR": "Há mãos no meu casco, {name}. Eu nunca soube de quem eram.",
+  "zh_CN": "我的船身上有手印，{name}。我一直不知道那是谁的。"
+ }
+}

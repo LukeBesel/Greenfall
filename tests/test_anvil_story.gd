@@ -111,7 +111,7 @@ func test_chain_ids_are_unique_and_keep_the_ids_the_code_names() -> void:
 		assert_gt(ids.find(id), last, "%s is on the card, in order" % id)
 		last = ids.find(id)
 	assert_eq(ids.back(), "anvil_light_on", "the story ends with a step of its own; the goals go on to 100%")
-	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after her tower")
+	assert_lt(ids.find("tower"), ids.find("anvil_bay"), "WREN's first line comes after his tower")
 
 
 func test_every_main_base_is_flown_to_and_woken_in_order() -> void:
@@ -174,10 +174,12 @@ func test_chapters_cover_the_chain() -> void:
 	assert_gte(list.size(), 5)
 	assert_eq(Chapters.list("anvil"), list, "the game reads Anvil's chapters from its own folder")
 	assert_eq(ids.find(str(list[0]["starts_at"])), 0, "the first chapter starts with the first step")
+	# The card's timeline: the story's steps, then the goals up to 100%.
+	var line: Array = ids + Chapters.goal_ids("anvil")
 	var last: int = -1
 	var names: Dictionary = {}
 	for ch: Dictionary in list:
-		var at: int = ids.find(str(ch["starts_at"]))
+		var at: int = line.find(str(ch["starts_at"]))
 		assert_gt(at, last, "chapter %s starts on the card, after the one before" % ch["id"])
 		last = at
 		assert_ne(str(ch.get("title", "")), "")
@@ -186,31 +188,37 @@ func test_chapters_cover_the_chain() -> void:
 		assert_false(names.has(ch["id"]) or names.has(ch["title"]), "chapter ids and titles are unique")
 		names[ch["id"]] = true
 		names[ch["title"]] = true
-	# No chapter runs longer than nine cards.
-	var starts: Array = list.map(func(ch: Dictionary) -> int: return ids.find(str(ch["starts_at"])))
+	# No chapter of the story runs longer than nine cards.
+	var starts: Array = list.map(func(ch: Dictionary) -> int: return ids.find(str(ch["starts_at"]))).filter(func(at: int) -> bool: return at >= 0)
 	starts.append(ids.size())
-	for i: int in list.size():
+	for i: int in starts.size() - 1:
 		assert_lte(int(starts[i + 1]) - int(starts[i]), 9, "chapter %s is not too long" % list[i]["id"])
 
 
 func test_every_step_and_goal_is_in_a_chapter() -> void:
 	var ids: Array = _ids()
 	var n: int = Chapters.list("anvil").size()
-	assert_eq(n, 12)
+	var story: int = Chapters.list("anvil").filter(func(ch: Dictionary) -> bool: return ids.has(ch["starts_at"])).size()
+	assert_gte(story, 12, "the story's own chapters")
+	assert_gt(n, story, "the goals after the story have chapters too")
 	assert_eq(Chapters.of_step(0, ids, "anvil"), 0)
-	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), n - 1)
+	assert_eq(Chapters.of_step(ids.size() - 1, ids, "anvil"), story - 1)
 	var prev: int = 0
 	for i: int in ids.size():
 		var c: int = Chapters.of_step(i, ids, "anvil")
 		assert_true(c == prev or c == prev + 1, "%s: chapters come one after another" % ids[i])
 		prev = c
-	# Every chapter starts at a step of this card, and its label is the card's small heading.
+	# Every chapter starts at a step or a goal of this card, and its label is the card's small heading.
 	for i: int in n:
 		assert_gt(Chapters.start_pos(Chapters.entry(i, "anvil"), ids), -1, "chapter %d starts on the card" % (i + 1))
 		assert_eq(Chapters.label(i, "anvil"), "Chapter %d · %s" % [i + 1, Chapters.entry(i, "anvil")["title"]])
-	# The goals come after the story: all of them belong to the last chapter.
+	# The goals come after the story, in chapters of their own, one after another to the last.
 	for g: Dictionary in PlanetSteps.goals([], "anvil"):
-		assert_eq(Chapters.of_goal(str(g["id"]), ids, "anvil"), n - 1, "%s is in the last chapter" % g["id"])
+		var c: int = Chapters.of_goal(str(g["id"]), ids, "anvil")
+		assert_true(c == prev or c == prev + 1, "%s: chapters come one after another" % g["id"])
+		assert_gte(c, story, "%s comes after the story" % g["id"])
+		prev = c
+	assert_eq(prev, n - 1, "the last goal is in the last chapter")
 
 
 func test_juno_has_a_line_for_every_step() -> void:

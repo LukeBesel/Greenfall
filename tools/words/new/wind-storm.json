@@ -1,0 +1,50 @@
+{
+ "Strong winds": {
+  "de": "Starker Wind",
+  "es": "Viento fuerte",
+  "fr": "Vent fort",
+  "ja": "強風",
+  "pt_BR": "Vento forte",
+  "zh_CN": "大风"
+ },
+ "Strong wind coming, Lumi. Walking into it will be slow.": {
+  "de": "Starker Wind zieht auf, Lumi. Dagegen kommst du nur langsam voran.",
+  "es": "Se acerca viento fuerte, Lumi. Contra él irás despacio.",
+  "fr": "Un vent fort arrive, Lumi. Face à lui, tu avanceras lentement.",
+  "ja": "強い風が来るよ、Lumi。向かい風だと歩くのが遅くなるよ。",
+  "pt_BR": "Vem vento forte, Lumi. Contra ele você vai andar devagar.",
+  "zh_CN": "大风要来了，Lumi。顶着风会走得很慢。"
+ },
+ "I hear the sand already. Turn your back to it and you walk faster.": {
+  "de": "Ich höre den Sand schon. Mit dem Wind im Rücken gehst du schneller.",
+  "es": "Ya oigo la arena. Con el viento a la espalda caminas más rápido.",
+  "fr": "J'entends déjà le sable. Dos au vent, tu marches plus vite.",
+  "ja": "もう砂の音が聞こえる。風を背にすると速く歩けるよ。",
+  "pt_BR": "Já ouço a areia. De costas para o vento você anda mais rápido.",
+  "zh_CN": "我已经听到沙子的声音了。背着风走会更快。"
+ },
+ "Here comes the wind again. It blows itself out in a few minutes.": {
+  "de": "Da kommt der Wind wieder. In ein paar Minuten legt er sich.",
+  "es": "Ahí viene otra vez el viento. Se calma en unos minutos.",
+  "fr": "Revoilà le vent. Il se calme en quelques minutes.",
+  "ja": "また風が来るよ。数分もすれば収まるさ。",
+  "pt_BR": "Lá vem o vento de novo. Ele passa em alguns minutos.",
+  "zh_CN": "风又来了。过几分钟就会停。"
+ },
+ "Strong wind, Lumi. Hold on to your hat.": {
+  "de": "Starker Wind, Lumi. Halt deinen Hut fest.",
+  "es": "Viento fuerte, Lumi. Sujétate el sombrero.",
+  "fr": "Vent fort, Lumi. Tiens bien ton chapeau.",
+  "ja": "強い風だよ、Lumi。帽子を押さえて。",
+  "pt_BR": "Vento forte, Lumi. Segure o chapéu.",
+  "zh_CN": "大风来了，Lumi。抓好你的帽子。"
+ },
+ "The dust is getting up. Lean in.": {
+  "de": "Der Staub steigt auf. Lehn dich in den Wind.",
+  "es": "Se está levantando el polvo. Inclínate contra el viento.",
+  "fr": "La poussière se lève. Penche-toi contre le vent.",
+  "ja": "砂ぼこりが立ってきた。前かがみでいこう。",
+  "pt_BR": "A poeira está subindo. Incline-se contra o vento.",
+  "zh_CN": "尘土扬起来了。身子往前倾。"
+ }
+}

@@ -30,6 +30,9 @@ const NOT_IN_SHADER: Array[String] = ["render_priority", "resource_local_to_scen
 ## True while the shaders compile for the first time (minutes on a slow machine): the loading
 ## screen may say so.
 static var first_time: bool = false
+## True while a planet is made ready that this computer has not drawn before. An old Intel Mac stands
+## still for up to 13 s at a time then, so the loading screen's own line of text says that it takes longer.
+static var first_visit: bool = false
 ## Kept for good: a shader and its pipelines go with their last user, and some of these are first
 ## used long after the start (an animal, a robot).
 static var _held: Array[Resource] = []
@@ -60,9 +63,11 @@ static func title() -> void:
 ## main thread with them (frames of 3-4 s).
 ## p_planet: the planet that is built; what only it draws (its preload.json) is compiled with the rest.
 static func run(p_planet: String = "") -> void:
+	first_visit = false
 	if DevHooks.has("no-preheat") or DisplayServer.get_name() == "headless" or not BuildBudget.active():
 		return
 	_planet = p_planet
+	first_visit = p_planet != "" and not FileAccess.file_exists(_visited(p_planet))
 	if _ready:
 		if _planet not in _planets_done:
 			_share = 0.0
@@ -90,6 +95,16 @@ static func finish() -> void:
 	release()
 	if _go and not _ready and BuildBudget.active():
 		await _wait(func() -> bool: return _ready)
+	if first_visit and BuildBudget.active():  # not when the player quit meanwhile
+		var note := FileAccess.open(_visited(_planet), FileAccess.WRITE)
+		if note:
+			note.close()
+	first_visit = false
+
+
+## The note that this computer has drawn a planet. It lies with the shaders, so that it goes with them.
+static func _visited(id: String) -> String:
+	return "%s/visited_%s_%s" % [CACHE, id, RenderingServer.get_current_rendering_method()]
 
 
 ## Waits for `work` as part of the build, MAX_MS at most. Its frames count as the build's: without them
@@ -166,8 +181,10 @@ static func _work() -> void:
 
 
 ## First the shaders (the main thread waits on one as soon as something is made with it), then their
-## pipelines, BATCH at a time.
-static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0) -> void:
+## pipelines, BATCH at a time. `gentle`: a single mesh at a time. It takes longer, but on a flight the travel
+## picture is in view: four shaders with all their meshes at once held it for 1.1 to 1.5 s, four times over
+## (second MacBook, Rime to Anvil, 25 Dec 2026).
+static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layouts(), from: float = 0.0, to: float = 1.0, gentle: bool = false) -> void:
 	var t0: int = Time.get_ticks_msec()
 	var made: Array[Resource] = []
 	var forms: Dictionary = {}  # what was made -> its vertex layouts
@@ -184,15 +201,30 @@ static func _compile(vp: SubViewport, items: Array, layouts: Dictionary = _layou
 	for i: int in range(0, made.size(), BATCH):
 		for r: Resource in made.slice(i, i + BATCH):
 			var m: Material = _material_of(r)
+			var begun: int = Time.get_ticks_msec()
 			_place(vp, m, OUT_OF_SIGHT)
 			for layout: String in forms[r]:
+				if gentle:
+					await _tree().process_frame
+					await _next_turn()
 				_place(vp, m, OUT_OF_SIGHT, box_of(layout.hex_to_int()))
+			if gentle:
+				await _tree().process_frame
+				await _next_turn()
+				if DevHooks.has("load-report") and Time.get_ticks_msec() - begun > 300:
+					print("[preheat] %d ms: %s" % [Time.get_ticks_msec() - begun, _name_of(r)])
 		await _tree().process_frame
 		await _next_turn()
 		_share = lerpf(from, to, minf(1.0, 0.2 + 0.8 * (i + BATCH) / made.size()))
 	await _settled()
 	if DevHooks.has("load-report") and items.size() > 1:
 		print("[preheat] %d shaders in %d ms, their pipelines in %d ms" % [made.size(), t1 - t0, Time.get_ticks_msec() - t1])
+
+
+static func _name_of(r: Resource) -> String:
+	if r.resource_path != "":
+		return r.resource_path
+	return (r as Shader).code.left(80).replace("\n", " ") if r is Shader else str(settings_of(r as BaseMaterial3D))
 
 
 ## The lake shader of a preset (planet/sites/sphere_water.gd).
@@ -243,7 +275,7 @@ static func _next_planet() -> void:
 	if items.is_empty() and not PlanetFiles.read(id, "preload.json").has("later_shaders"):
 		return
 	var vp: SubViewport = await _hidden_view(_tree().root)
-	await _compile(vp, items)
+	await _compile(vp, items, _layouts(), 0.0, 1.0, true)
 	vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	await _tree().create_timer(LATER_S, true, false, true).timeout
 	await _later_of(id, vp)

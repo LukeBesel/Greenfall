@@ -54,12 +54,12 @@ func _process(delta: float) -> void:
 			return
 
 
-## The world's own events (systems/events.gd) and ours don't come together.
+## The world's own events (systems/events.gd), the marks (systems/marks/) and ours don't come together.
 func _other_event() -> bool:
 	for p: Node3D in pieces.values():
 		var world: Node = p.get("world")
 		var events: Variant = world.get("events") if world != null else null
-		return events is WorldEvents and not (events as WorldEvents).active.is_empty()
+		return events is WorldEvents and not (events as WorldEvents).active.is_empty() or Surprises.holds(world)
 	return false
 
 

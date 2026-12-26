@@ -71,10 +71,10 @@ func test_the_card_asks_for_every_mangrove_and_find() -> void:
 		assert_eq(int(steps[i + 1]["target"]), run.spots_of(i), Run.key_of(i))
 
 
-func test_the_forest_comes_between_the_mail_and_the_lost_ferry() -> void:
+func test_the_forest_comes_between_two_bases() -> void:
 	var ids: Array = _route().map(func(d: Dictionary) -> String: return str(d.get("id", "")))
-	assert_eq(ids.find(Run.LOAD_STEP), ids.find("tw_song_log") + 1)
-	assert_eq(ids.find(Run.QUAY_STEP), ids.find("tw_lost_log") - 1)
+	assert_eq(ids.find(Run.LOAD_STEP), ids.find("tw_song_log") + 2, "one base after the song")
+	assert_eq(ids.find(Run.QUAY_STEP), ids.find("tw_lost_log") - 2, "one base before the lost ferry")
 
 
 func test_every_find_has_its_words_and_looks() -> void:
@@ -177,3 +177,58 @@ func test_without_a_mail_round_the_forest_is_left_out_too() -> void:
 	run._process(1.0)
 	for d: Dictionary in _steps():
 		assert_gte(int(GameState.stats.get(d["key"], 0)), int(d["target"]), d["id"])
+
+
+## A small planted islet of `n` spots in a row, all still dirty but the first.
+class Rooted extends "res://planet/planets/tidewell/grove_run.gd":
+	var dirty: Array[int] = []
+
+	func _clean(_i: int, k: int) -> bool:
+		return not dirty.has(k)
+
+	func _full() -> bool:
+		return false
+
+	func _clear_spot(_i: int, k: int) -> void:
+		dirty.erase(k)
+
+
+func test_the_roots_clear_the_hexes_ahead_from_the_third_islet_on() -> void:
+	for i: int in 5:
+		var run := Rooted.new()
+		add_child_autofree(run)
+		run.set_process(false)
+		var n: int = run.spots_of(i)
+		var spots: Array = []
+		for k: int in n:
+			spots.append([sin(k * 0.01), cos(k * 0.01), 0.0, k])
+			if k > 0:
+				run.dirty.append(k)
+		var islets: Array = []
+		islets.resize(5)
+		islets[i] = {"spots": spots}
+		run._state = {"islets": islets, "done": ["%d:0" % i]}
+		assert_eq(run._ahead(i, 0), Array(range(1, n), TYPE_INT, "", null), "the nearest first, one after another")
+		run._help(i, 0)
+		for t: Tween in get_tree().get_processed_tweens():
+			t.custom_step(30.0)
+		var helped: int = n - 1 - run.dirty.size()
+		assert_eq(helped, [0, 0, 1, 1, n - 1][i], "islet %d" % (i + 1))
+		if helped == 1:
+			assert_false(run.dirty.has(1), "the nearest one")
+
+
+## Fewer mangroves are asked for now than in a save that has its islets laid out already.
+func test_a_half_planted_older_save_can_still_be_finished() -> void:
+	var run := _run()
+	var spots: Array = []
+	for k: int in 6:
+		spots.append([0, 1, 0, k])
+	run._state = {"islets": [{}, {}, {"spots": spots}], "done": []}
+	run._count(2)
+	assert_eq(int(GameState.stats[Run.key_of(2)]), 0)
+	for k: int in 6:
+		assert_lt(int(GameState.stats[Run.key_of(2)]), run.spots_of(2), "not over before the last")
+		run._state["done"].append("2:%d" % k)
+		run._count(2)
+	assert_eq(int(GameState.stats[Run.key_of(2)]), run.spots_of(2))

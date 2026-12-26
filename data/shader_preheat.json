@@ -72,6 +72,9 @@
 		"res://art/kit/kit_surface.gdshader": [
 			"f05f"
 		],
+		"res://art/shaders/fauna.gdshader": [
+			"7f0df"
+		],
 		"res://art/shaders/hero_paint.gdshader": [
 			"2000101f",
 			"101f"
@@ -120,7 +123,11 @@
 			"101f"
 		],
 		"{\"clearcoat_enabled\":true,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
-			"101f"
+			"101f",
+			"100f"
+		],
+		"{\"cull_mode\":2,\"disable_receive_shadows\":true,\"shading_mode\":0,\"transparency\":1,\"vertex_color_use_as_albedo\":true}": [
+			"9"
 		],
 		"{\"cull_mode\":2,\"emission_enabled\":true,\"transparency\":1}": [
 			"2000101f"
@@ -174,7 +181,8 @@
 			"101f"
 		],
 		"{\"transparency\":1,\"vertex_color_is_srgb\":true,\"vertex_color_use_as_albedo\":true}": [
-			"101f"
+			"101f",
+			"100f"
 		],
 		"{\"transparency\":1,\"vertex_color_use_as_albedo\":true}": [
 			"101f"
@@ -205,9 +213,6 @@
 			"1007",
 			"f",
 			"2000100f"
-		],
-		"{\"cull_mode\":2,\"disable_receive_shadows\":true,\"shading_mode\":0,\"transparency\":1,\"vertex_color_use_as_albedo\":true}": [
-			"9"
 		]
 	},
 	"later_materials": [
@@ -256,9 +261,9 @@
 			"vertex_color_use_as_albedo": true
 		},
 		{
-			"billboard_mode": 3,
-			"shading_mode": 0,
-			"transparency": 1,
+			"billboard_mode": 3.0,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
 			"vertex_color_use_as_albedo": true
 		},
 		{
@@ -322,10 +327,10 @@
 			"transparency": 1.0
 		},
 		{
-			"cull_mode": 2,
+			"cull_mode": 2.0,
 			"disable_receive_shadows": true,
-			"shading_mode": 0,
-			"transparency": 1,
+			"shading_mode": 0.0,
+			"transparency": 1.0,
 			"vertex_color_use_as_albedo": true
 		},
 		{
@@ -402,6 +407,8 @@
 		"res://art/shaders/holo_panel.gdshader",
 		"res://art/shaders/hologram.gdshader",
 		"res://art/shaders/lumi_icon.gdshader",
+		"res://art/shaders/race_arrows.gdshader",
+		"res://art/shaders/race_beam.gdshader",
 		"res://art/shaders/rain_puddle.gdshader",
 		"res://art/shaders/rocket_plume.gdshader",
 		"res://art/shaders/shuttle_decal.gdshader",

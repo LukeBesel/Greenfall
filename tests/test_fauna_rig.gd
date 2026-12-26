@@ -3,7 +3,7 @@ extends GutTest
 ## colour on every renderer, carry the actions the game plays, have no fur shells, and a foot that
 ## is down stays where it was put when a gait plays at the speed it was keyed for.
 
-const QUADS: Array[String] = ["cat", "deer", "stag", "fox"]
+const QUADS: Array[String] = ["cat", "deer", "stag", "fox", "fennec", "arctic_fox"]
 
 
 func test_batches_carry_instance_colours() -> void:
@@ -19,7 +19,7 @@ func test_rigs_have_their_actions_and_no_shells() -> void:
 	var want: Dictionary = {
 		"cat": ["Idle", "Walk", "Trot", "Sit", "Groom", "Pet", "Sleep"],
 		"deer": ["Idle", "Walk", "Gallop", "Eating"], "stag": ["Idle", "Walk", "Gallop", "Eating"],
-		"fox": ["Idle", "Walk", "Gallop", "Eating", "Sit"]}
+		"fox": ["Idle", "Walk", "Gallop", "Eating", "Sit", "Sleep"], "fennec": ["Idle", "Walk", "Gallop", "Eating", "Sit", "Sleep"], "arctic_fox": ["Idle", "Walk", "Gallop", "Eating", "Sit", "Sleep"]}
 	for id: String in QUADS:
 		var r: FaunaRig = FaunaRig.make(id)
 		assert_not_null(r, "%s rig loads" % id)
@@ -33,13 +33,13 @@ func test_rigs_have_their_actions_and_no_shells() -> void:
 			for si: int in mi.mesh.get_surface_count():
 				var mat: Material = mi.mesh.surface_get_material(si)
 				var nm: String = mat.resource_name if mat else ""
-				assert_true(nm in ["Fur", "FurBaked", "Skin", "Eye", "Gloss"], "%s surface material '%s' is one FaunaRig paints" % [id, nm])
+				assert_true(nm in ["Fur", "FurBaked", "FurSkin", "Skin", "Eye", "Gloss"], "%s surface material '%s' is one FaunaRig paints" % [id, nm])
 		assert_true(r.skel.find_bone("head") >= 0, "%s has a head bone to look with" % id)
 
 
 func test_real_proportions() -> void:
 	# The toy cat's head was 16 cm wide on a 37 cm body. A house cat's is about a fifth of its length.
-	var sizes: Dictionary = {"cat": [0.2, 0.34], "deer": [0.9, 1.15], "stag": [1.0, 1.3], "fox": [0.38, 0.56]}
+	var sizes: Dictionary = {"cat": [0.2, 0.34], "deer": [0.9, 1.15], "stag": [1.0, 1.3], "fox": [0.38, 0.56], "fennec": [0.33, 0.4], "arctic_fox": [0.38, 0.46]}
 	for id: String in QUADS:
 		var r: FaunaRig = FaunaRig.make(id)
 		add_child_autofree(r)

@@ -309,6 +309,7 @@ func hop_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerra
 	await get_tree().process_frame
 	await get_tree().physics_frame
 	await _prepare_pad(sm, to_i, maxi(0, deadline - Time.get_ticks_msec()))
+	await get_tree().physics_frame  # what the player put there is only now where a look for a free side finds it
 	_warm_crash(false)
 	approaching.emit()
 	_end_destination()
@@ -442,11 +443,15 @@ func arrive_with(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTe
 	# Even an immediate skip needs a walkable start pad on this globe.
 	_start_destination(tr(PlanetCfg.name_of(sm.planet_id)))
 	await _prepare_pad(sm, to_i, 0)
+	await get_tree().physics_frame  # (as in hop_with)
 	_end_destination()
 	approaching.emit()
 	_pad_basis = b0.basis.orthonormalized()
 	if not _skipped:
-		await _leg(dir_b, axis, a0, 0.0, false, terrain, lumi, b0.origin, cam, true)
+		# The base stands now, and what the player put there: with another side to climb out on, the view
+		# turns to it on the way down instead of at the touchdown.
+		var exit_yaw := _arrival_turn(sm, to_i, b0, axis, cam, terrain)
+		await _leg(dir_b, axis, a0, 0.0, false, terrain, lumi, b0.origin, cam, true, exit_yaw)
 	if _skipped:
 		await _fade(1.0)
 	_show_skip_hint(false)
@@ -611,7 +616,7 @@ func _step_off(sm: SiteManager, lumi: Patch, cam: SphereCam, terrain: SphereTerr
 	_touch_down(b, silent)
 	cam.distance = _saved_cam.x
 	cam.pitch = _saved_cam.z
-	# No approach chose the side, or it did before the base and what the player put there stood.
+	# No approach chose the side, or something has come to stand there since.
 	if _skipped or silent or not _step_free(b, _off, 0.45, cam, terrain):
 		_off = _step_side(sm, to_i, b, cam, terrain)
 	var step := terrain.ground((b * _off).normalized())

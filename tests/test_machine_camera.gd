@@ -210,3 +210,29 @@ func test_in_the_bot_bay_the_camera_looks_through_its_shell() -> void:
 	assert_ne(bay._shell.layers, before)
 	_look(cam, lumi, Vector2(0, 4), PI)
 	assert_eq(bay._shell.layers, before, "and again once he is out")
+
+
+## A saved game opened with the rocket right behind him: the view turns to a free side, it does not look
+## straight down on him. A placement in play keeps the direction it was given.
+func test_a_saved_game_opens_on_a_level_view() -> void:
+	var lumi := Lumi.new()
+	add_child_autofree(lumi)
+	var cam := _camera(lumi)
+	var rocket := Node3D.new()
+	add_child_autofree(rocket)
+	rocket.position = Vector3(0, R, 0)
+	YardArt.view_wall(rocket, Vector3(3, 9, 3), Vector3(0, 4.5, 0))
+	await wait_physics_frames(3)
+	lumi.global_position = Vector3(0, R, 2.3)
+	cam.reset_frame(Vector3(0, 0, 1))
+	assert_lt(cam.frame.z.z, -0.99, "a plain placement looks where it was told to")
+	cam.turn_to_room = true
+	cam.reset_frame(Vector3(0, 0, 1))
+	for i: int in 30:
+		cam.update_camera(1.0 / 60.0)
+	assert_lt(cam.camera.global_position.y - R, 4.0, "not from overhead")
+	assert_gt(cam.camera.global_position.distance_to(lumi.global_position), 2.5, "with room")
+	assert_between(-cam.camera.global_basis.z.y, -0.6, 0.0, "and a little down on him")
+	lumi.global_position += Vector3(0, 0, 1)
+	cam.update_camera(1.0 / 60.0)
+	assert_false(cam.turn_to_room, "only until he moves")

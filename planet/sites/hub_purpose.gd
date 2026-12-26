@@ -1,8 +1,9 @@
 class_name HubPurpose
 extends Node
 ## [v6hubs] Runs every hub's purpose (planet/sites/hub_plan.gd, data/planets.json) on the globe:
-## - arriving at a far hub (a rocket hop or a walk): its name on screen once, then a small card
-##   with the first local step (clean N hexes here, repair an outpost, wake the landmark);
+## - arriving at a far hub (a rocket hop or a walk): its name on screen once, then a small card with
+##   the local step (clean N hexes here, repair an outpost, wake the landmark), or only with the
+##   name while the goal card asks for something else (goal_elsewhere());
 ## - E at the hub's landmark once the local steps are done: pays the wake price, restores the hub
 ##   (SiteManager.set_level(i, 2) + set_built(i)), lights the landmark's beacon, gives the hub's
 ##   rocket piece, gift and boosts, and stands a field bench by the rocket pad;
@@ -709,9 +710,14 @@ func _refresh() -> void:
 	# The card.
 	var title: String = ""
 	var body: String = ""
+	var elsewhere: bool = far and goal_elsewhere()
+	# A base that is awake has no work of its own left, so it never adds a second order.
+	var quiet: bool = elsewhere and (d.is_empty() or not begun(site))
 	if far:
 		title = HubPlan.hub_name(planet, site)
-		if not d.is_empty():
+		if quiet:
+			pass
+		elif not d.is_empty():
 			body = step_text(site, d)
 		else:
 			var nx: int = HubPlan.next_site(planet)
@@ -733,15 +739,52 @@ func _refresh() -> void:
 						body = tr("All %d bases are awake. Build the drive at the rocket.") % HubPlan.main_total(planet)
 				else:
 					body = status_text(site)
-	card_text = (title + ": " + body) if body != "" else ""
+	card_text = (title + ": " + body) if body != "" else (title if quiet and not d.is_empty() else "")
 	# [clarity] ONE card: while the objective card is on this base's own step ("Wake base N": it shows
 	# this same line and count, Objectives._far_step) or on the flight this line names, the station's
-	# card stays away. It shows when the objective card is about something else.
-	_card.visible = body != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and not guided and not StoryScene.busy(so.w) and not Races.running(so.w)  # no card over a film; the name first, then the step
+	# card stays away. When the objective card is about something else, this one is the base's name,
+	# and its job once Lumi is at work here.
+	_card.visible = card_text != "" and not bool(so.w.get("launching")) and not (_title != null and is_instance_valid(_title)) and (elsewhere or not guided) and not StoryScene.busy(so.w) and not Races.on_screen(so.w)  # no card over a film; the name first, then the step
 	if _card.visible:
 		_card.offset_top = CARD_TOP * ReadableUI.drawn()  # under the compass, however large that is drawn
 		_card_title.text = title.to_upper()
 		_card_body.text = body
+		_card_body.visible = body != ""
+		keep_readable(_card_title)
+		keep_readable(_card_body)
+		_fit_body()
+
+
+## A long job in large letters takes a second line: at Text size 130% it ran under the goal card beside it.
+func _fit_body() -> void:
+	var half := (_card.get_parent() as Control).size.x * 0.5 - HudReadable.SAFE - ObjectiveCard.W * Settings.hud_factor() - TITLE_GAP
+	var room := 2.0 * clampf(half, WorldBanner.NARROW * 0.5, WorldBanner.WIDE * 0.5) - _card.get_theme_stylebox("panel").get_minimum_size().x
+	var line := _card_body.get_theme_font("font").get_string_size(_card_body.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, _card_body.get_theme_font_size("font_size")).x
+	_card_body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if line > room else TextServer.AUTOWRAP_OFF
+	_card_body.custom_minimum_size.x = room if line > room else 0.0
+
+
+## [base-card] The card is see-through, and a mast or a ladder behind it ran through its thin letters.
+## Every letter gets a firm dark edge and a wide soft shadow, in the card's own dark, so it stands apart
+## from whatever is behind, a bright noon or a lamp at night. Shares of the letters' height: they grow
+## with Text size. The card itself (its plate, colours, sizes) stays as it was.
+const EDGE_SHARE: float = 0.45  # an outline is drawn about a quarter of its number wide: some 1.75 px at 15 px
+const EDGE_ALPHA: float = 0.9
+const SHADE_SHARE: float = 0.75
+const SHADE_ALPHA: float = 0.4
+
+
+static func keep_readable(label: Label) -> void:
+	var px: int = label.get_theme_font_size("font_size")
+	var edge: int = ceili(px * EDGE_SHARE)
+	if label.has_theme_constant_override("outline_size") and label.get_theme_constant("outline_size") == edge:
+		return
+	label.add_theme_constant_override("outline_size", edge)
+	label.add_theme_color_override("font_outline_color", Color(ObjectiveCard.PLATE, EDGE_ALPHA))
+	label.add_theme_constant_override("shadow_outline_size", ceili(px * SHADE_SHARE))
+	label.add_theme_constant_override("shadow_offset_x", 0)
+	label.add_theme_constant_override("shadow_offset_y", 1)
+	label.add_theme_color_override("font_shadow_color", Color(ObjectiveCard.PLATE, SHADE_ALPHA))
 
 
 func _landmark_due(guided: bool, ready: bool) -> bool:
@@ -780,6 +823,31 @@ func _card_says_it() -> bool:
 	# departure requirement (15%) during the 10% and 13% missions.
 	# Keep the main goal in charge through hints and price changes.
 	return not def.is_empty() and HubPlan.is_main(planet, site) and HubPlan.restored_main(planet) >= HubPlan.main_total(planet)
+
+
+## One order at a time, the same rule on every planet: true while the goal card asks for something that
+## is not done at this base. It said "Build the signal tower" (at home) while the small card under the
+## compass said "Build the trash bin on the marked spot." Then the small card only names the base, until
+## Lumi has begun here (begun()): from there on the base's list is what he is doing.
+func goal_elsewhere() -> bool:
+	var ob: Objectives = _objectives()
+	if ob == null or Settings.hud_mode == Settings.HudMode.HIDDEN:
+		return false  # HUD "Hidden" takes the goal card off the screen: this card is the only order then, as before
+	var def: Dictionary = ob.current()
+	if def.is_empty():  # no goal yet: the restart checklist may stand in its place
+		var tut := so.w.get("tutorial") as Tutorial
+		return tut != null and not tut.done()
+	if def.has("_ending"):
+		return false  # the way home and to the next planet: no base card at all (_card_says_it)
+	if str(def.get("key", "")) == "hubs_woken":  # this base's own steps, or "Back to Garden Row"
+		return ob._other_base(def, sites)
+	return true
+
+
+## Lumi has begun on base i: something on its list is built, repaired, hired or worked on. Clean hexes
+## alone are no start: the goal card asks for those too, wherever he is, and a crew cleans without him.
+func begun(i: int) -> bool:
+	return steps(i).any(func(d: Dictionary) -> bool: return str(d["do"]) != "clean" and int(d["have"]) > 0)
 
 
 ## A title or the card's beam is guiding: the woken landmark's glow stays off.
@@ -981,6 +1049,7 @@ func _build_ui() -> void:
 	_card_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_title)
 	_card_body = UITheme.label("", 15, UITheme.CREAM)
+	ObjectiveCard.lettering(_card_body, "semibold")  # the goal card's letters: the thin ones got lost first
 	_card_body.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(_card_body)
 	EventBus.ui_modal_changed.connect(func(open: bool) -> void:

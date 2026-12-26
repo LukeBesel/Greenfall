@@ -3,7 +3,7 @@ extends RefCounted
 ##   XDG_DATA_HOME=/tmp/run godot --headless --path . -- --orbit --no-intro --save-dir=whole --whole-game=parcel --parcels
 ##     [--parcel=ochre_trees]        which one (the first)
 ##     [--parcel-shots=/abs/dir]     pictures, in a rendered run
-##     [--parcel-anew]               new places for the pieces to choose from
+##     [--parcel-anew]               new places for the pieces to choose from, and he is asked again after three "Not now"
 ## The save must have opened the way on from the parcel's planet; a save in the middle goes on from there.
 ## The question, the flight to the old world, the pieces and the flight back are the same for all. What there
 ## is to do on the new planet is played by tools/parcels/<id>.gd: static func play(so, d) -> SliceOrbit
@@ -24,6 +24,7 @@ static func run(so: SliceOrbit) -> void:
 	var to: int = Homeward.planet_index(str(d["to"]))
 	if DevHooks.has("parcel-anew"):
 		WorldParcels.state(id).erase("spots")
+		WorldParcels.state(id).erase("no")  # "Not now" three times: nobody asks again
 	if WorldParcels.at(d) == "":
 		so = await _asked(so, d)
 	if so != null and WorldParcels.at(d) == "go":
@@ -53,6 +54,7 @@ static func _asked(so: SliceOrbit, d: Dictionary) -> SliceOrbit:
 		so = await go_to(so, to)
 		if so == null:
 			return null
+	WorldParcels.here._landed = WorldParcels.SETTLE_S  # the player's time to look round is not waited out here
 	for i: int in 180:
 		if WorldParcels.here._asking:
 			break

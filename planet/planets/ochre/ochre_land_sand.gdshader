@@ -5,7 +5,7 @@ render_mode blend_mix, depth_draw_opaque, cull_back;
 // drift ends in a line.
 uniform sampler2D tex : source_color, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D nrm : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
-uniform vec3 tint = vec3(0.42, 0.33, 0.29);
+uniform vec3 tint = vec3(0.76, 0.82, 0.86);
 varying vec3 wp;
 varying float body;
 
