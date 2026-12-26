@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 07:16 UTC
+26 December 2026 · 07:20 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -42,7 +42,7 @@
 | G43 · favours-anvil | `team/astra-favours-anvil` | claimed | — | None, starting at `2bfecae1e` | as favours-tidewell | None |
 | G42 · banter-more | `team/astra-banter-more` | claimed | — | None, starting at `304086876` | Dry and short, nobody explains a joke; six translations; the old ones still first | None |
 | G5 · films-stand-still | `team/astra-films-stand-still` | claimed | — | None, starting at `304086876` | Test: speed is zero through each film, control comes back after | None |
-| G68 · small-keeps | `team/astra-small-keeps` | claimed | — | None, starting at `2bfecae1e` | A test per repair: write, read back, the same thing is still there. An older save without the new field loads as before | None |
+| G68 · small-keeps | `team/astra-small-keeps` · [4cb9c77ce](https://github.com/LukeBesel/Greenfall/commit/4cb9c77cebd506c875107572a8ab9765a635f42b) | CODE READY | [#490](https://github.com/LukeBesel/Greenfall/pull/490) | Independent nine-file review, 100 calls checked against 54 signatures, 21 speed steps. Five GUT tests added. | No Godot/GUT or graphics. Live quit, Continue, travel and edge settings need testing. | None |
 | G69 · goal-hands | `team/astra-goal-hands` | claimed | — | None, starting at `304086876` | Never rename a goal's id. A table in the PR: goal, when it was full, what it asks now | None |
 | G66 · garden-rests | `team/astra-garden-rests` | claimed | — | None, starting at `304086876` | A test: after a hex is full it is not visited; dirt, a new neighbour or a picked plant brings it back; the same plants come up in the same time as before; saves unchanged | None |
 | G67 · conveyor-once | `team/astra-conveyor-once` | claimed | — | None, starting at `304086876` | A test: the same number of cubes arrives in the same time at 15, 30 and 60 frames a second; none lost or paid twice | None |
