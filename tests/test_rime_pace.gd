@@ -54,20 +54,6 @@ func _main_path() -> int:
 	return int((_json(DIR + "planet.json").get("hub_defaults", {}) as Dictionary).get("main_path", 6))
 
 
-func test_the_kit_is_listed_once_and_pays_for_the_first_steps() -> void:
-	var f := FileAccess.open(DIR + "homeward.json", FileAccess.READ)
-	assert_eq(f.get_as_text().count("\"robot_tier\""), 1, "robot levels are listed once: a second list would replace the first")
-	var kit: Dictionary = _json(DIR + "homeward.json").get("arrival", {})
-	var heater: Dictionary = {}
-	for u: Dictionary in _json("res://data/upgrades.json").get("upgrades", []):
-		if str(u.get("id", "")) == "heater":
-			heater = u
-	assert_false(heater.is_empty(), "the Heater is an upgrade")
-	assert_gte(float(kit.get("cubes", 0.0)), float(heater.get("base_cost", 0.0)) + float(_wake(0).get("cubes", 0.0)),
-		"the landing Ice covers the Heater and the first base")
-	assert_gte(float(kit.get("parts", 0.0)), float(_wake(0).get("parts", 0.0)), "the landing Parts cover the first base")
-
-
 ## Every woken base multiplies what a bale sells for by sell_growth, so prices that grow by the same factor
 ## cost the same minutes of work at every base (fewer as the crew grows): no wall, and no pocket change.
 func test_wake_prices_keep_step_with_sales() -> void:
@@ -115,8 +101,7 @@ func test_the_frost_plow_is_cheaper_than_the_step_before_it() -> void:
 		if int(l.get("level", 0)) == 3:
 			base3 = l.get("cost", {})
 	assert_lt(float(plow.get("cost", 0.0)), float(base3.get("cubes", 0.0)), "the plow costs less Ice than base level 3, the step before it")
-	assert_lte(float(plow.get("parts", 0.0)), float((_json(DIR + "homeward.json").get("arrival", {}) as Dictionary).get("parts", 0.0)) * 0.25,
-		"the plow's Parts are a small share of the landing kit")
+	assert_lte(float(plow.get("parts", 0.0)), 250.0, "the plow's Parts are what a few hexes give")
 	var ids: Array[String] = []
 	for s: Dictionary in _json(DIR + "route.json").get("objectives", []):
 		ids.append(str(s.get("id", s.get("hub", s.get("hubs", "")))))

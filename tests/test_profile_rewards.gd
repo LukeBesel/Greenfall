@@ -271,7 +271,8 @@ func test_return_keeps_ochre_discoveries_and_receipts_without_replaying_them() -
 	GameState.flags["verdance_repair_route"] = false
 	assert_true(SaveManager.save_game(false))
 	assert_true(Homeward.travel_to_planet(1, null))
-	var kit := float(Homeward.arrival_kit(1)["cubes"])
+	var kit := 4000.0
+	GameState.add_currency("cubes", BigNum.from_float(kit))
 	assert_true(Glim.buy("light"))
 	assert_true(Tunes.spend_scratched(TRACK, false))
 	GameState.flags["biomes_visited"] = ["dust_dunes", "frostcap", "neon_coast"]

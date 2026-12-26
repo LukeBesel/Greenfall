@@ -811,6 +811,18 @@ static func ground_patch(size: Vector2, state: String = "repaired", seed_: int =
 	return root
 
 
+## The dirt between and round the kit's paving is a yellow sand, right for Verdance. On another planet it lay
+## as a pale patch with a hard edge round the yard and every building: there it takes `ground`, the site's own.
+static func own_dirt(root: Node, ground: Material) -> void:
+	for patch: Node in root.find_children("KitGroundPatch*", "Node3D", true, false):
+		var plates := patch.get_node_or_null("Plates") as MeshInstance3D
+		if plates == null or not plates.mesh is ArrayMesh:
+			continue
+		for i: int in plates.mesh.get_surface_count():
+			if (plates.mesh as ArrayMesh).surface_get_name(i) == "dirt":
+				plates.set_surface_override_material(i, ground)
+
+
 class _PatchData:
 	extends Resource
 	var mesh: ArrayMesh

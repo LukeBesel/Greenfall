@@ -90,9 +90,14 @@ The files in [audio/sfx](../audio/sfx/) are mixes made for Greenfall by [tools/b
 ## Currency icons
 
 `assets/currency/cube.png` and `assets/currency/parts.png` are original Greenfall artwork, made with AI image generation (ChatGPT) and chosen by Lucas. No outside pack and no extra licence. Details in [assets/currency/README.md](../assets/currency/README.md).
+
+`glass.png`, `salt.png`, `ice.png` and `ingots.png` in the same folder are Greenfall's own renders, modelled and lit in code by [tools/render_currency.py](../tools/render_currency.py) (Blender). No outside models, textures or pictures, and no AI image generation.
+
 ## December 23 · Painted adverts and dead shrubs
 
 art/signs/ghost_signs.png is drawn by [tools/make_ghost_signs.py](../tools/make_ghost_signs.py) for Greenfall: four made-up shops, lettered in Barlow (OFL, already in ui/fonts/barlow) and Lobster Two (OFL, already in addons/gut/fonts). art/flora/dead_twigs.png is drawn by [tools/make_dead_twigs.py](../tools/make_dead_twigs.py). No outside pictures and no AI-generated art.
+
+audio/sfx/lumi_push, lumi_heave, lumi_pop and lumi_phew (his voice while he presses a bale) are made from sine tones and noise by [tools/sounds/lumi_squeeze.py](../tools/sounds/lumi_squeeze.py) for Greenfall. No outside recordings and no AI-generated sound.
 
 ## December 23 · Planet sound beds
 

@@ -688,70 +688,44 @@ func test_near_bales_are_real_cubes_and_lumi_can_take_them() -> void:
 	assert_eq(int(crew.bales[0]["id"]), 2)
 
 
-func test_arrival_kits_grow_planet_by_planet() -> void:
-	# [orbC] data/homeward.json planets[k].arrival: later planets start further along.
+## Lucas, 26 Dec 2026: "start from nothing on every planet". Only what research has found comes along.
+func test_every_later_planet_starts_with_no_money_parts_or_robots() -> void:
 	var prev_tier: int = 0
-	var prev_bots: int = 0
 	for k: int in range(1, Homeward.planets().size()):
 		var a: Dictionary = Homeward.arrival_kit(k)
-		assert_false(a.is_empty(), "planet %d has an arrival kit" % k)
-		assert_gte(int(a.get("research_tier", 0)), prev_tier)
-		assert_gte((a.get("robots", []) as Array).size(), prev_bots)
-		prev_tier = int(a.get("research_tier", 0))
-		prev_bots = (a.get("robots", []) as Array).size()
+		assert_eq(a.keys(), ["research_tier"], "planet %d" % k)
+		assert_gte(int(a["research_tier"]), prev_tier)
+		prev_tier = int(a["research_tier"])
 	assert_true(Homeward.arrival_kit(0).is_empty(), "Verdance starts from nothing")
 
 
-func test_apply_arrival_grants_bots_tiers_and_money() -> void:
-	var a: Dictionary = Homeward.arrival_kit(Homeward.planet_index("rime")).duplicate(true)
-	a.erase("research_tier")  # research effects outlive the flags this test restores
+func test_a_kit_can_still_bring_robots_and_money() -> void:  # the Old Crew heirloom, and tests
 	GameState.flags.erase("late_start_robots")
-	GameState.currencies["cubes"] = BigNum.from_float(0.0)
-	GameState.currencies["parts"] = BigNum.from_float(0.0)
-	Homeward.apply_kit(a)
-	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(a["cubes"]), 0.01)
-	assert_almost_eq(GameState.get_currency("parts").to_float(), float(a["parts"]), 0.01)
-	assert_eq((GameState.flags.get("late_start_robots", []) as Array).size(), (a["robots"] as Array).size())
-	for t: String in a.get("robot_tier", {}):
-		assert_gte(int(GameState.flags.get("tier_" + t, 0)), int(a["robot_tier"][t]))
-
-
-func test_arrival_keeps_the_best_earned_levels_with_room_for_local_growth() -> void:
-	CradleMode.profile = CradleMode.default_profile()
-	assert_true(Homeward.arrival_upgrades(2).is_empty(), "old profiles without a fleet record still work")
-	GameState.upgrades = {"bot_scoopie_scoop_rate": 9, "bot_haulbug_carry": 5, "bot_scoopie_capacity": 1,
-		"bot_multibot_speed": 4, "auto_compactor": 1, "unknown": 5}
-	Homeward.archive_crew_upgrades(CradleMode.current_world())
-	# A level learned twice stays one level. A later planet can never
-	# contribute to an earlier one, even after a detour back to Verdance.
-	Homeward.make_planet_world(1)["crew_upgrades"] = {"bot_scoopie_capacity": 1}
-	Homeward.make_planet_world(4)["crew_upgrades"] = {"bot_scoopie_speed": 6}
-	CradleMode.profile = CradleMode.from_dict(JSON.parse_string(JSON.stringify(CradleMode.to_dict())))
-	assert_true(Homeward.arrival_upgrades(0).is_empty())
-	assert_true(Homeward.arrival_upgrades(-1).is_empty())
-	for k: int in range(1, 5):
-		var levels := Homeward.arrival_upgrades(k)
-		assert_eq(levels, {"bot_scoopie_scoop_rate": k, "bot_haulbug_carry": k, "bot_scoopie_capacity": 1})
-		assert_lt(int(levels["bot_haulbug_carry"]), Economy.upgrade_max("bot_haulbug_carry"))
+	_give(0.0, 0.0)
+	Homeward.apply_kit({"robots": ["scoopie", "haulbug"], "robot_tier": {"scoopie": 1}, "cubes": 40, "parts": 5})
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), 40.0, 0.01)
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 5.0, 0.01)
+	assert_eq(GameState.flags.get("late_start_robots", []), ["scoopie", "haulbug"])
+	assert_eq(int(GameState.flags.get("tier_scoopie", 0)), 1)
 
 
 func test_earned_fleet_upgrades_help_both_local_and_away_crews_once() -> void:
 	CradleMode.profile = CradleMode.default_profile()
 	GameState.flags = {}
-	GameState.upgrades = {"bot_scoopie_scoop_rate": 4, "bot_haulbug_carry": 3}
-	Homeward.archive_crew_upgrades(CradleMode.current_world())
 	Homeward.make_planet_world(2)  # Tidewell
 	CradleMode.profile["current"] = 1
 	GameState.upgrades = {}
 	_give(0.0, 0.0)
-	var kit := Homeward.apply_arrival(2)
-	var learned := GameState.upgrades
-	assert_eq(learned, {"bot_scoopie_scoop_rate": 2, "bot_haulbug_carry": 2})
+	assert_false(Homeward.apply_arrival(2).is_empty())
+	assert_eq(GameState.upgrades, {}, "robots start at their first level on a new planet")
+	assert_eq(GameState.get_currency("cubes").to_float(), 0.0)
+	assert_eq(WorldBanner.crew_text(), "")
+	assert_true(Homeward.apply_arrival(2).is_empty(), "once")
+	# A save from before 26 Dec 2026, whose crew brought two levels along, keeps them.
+	GameState.flags["arrival_crew_levels"] = {"bot_scoopie_scoop_rate": 2, "bot_haulbug_carry": 2}
+	GameState.upgrades = {"bot_scoopie_scoop_rate": 2, "bot_haulbug_carry": 2}
 	assert_string_contains(WorldBanner.crew_text(), "Scoopie +2")
 	assert_string_contains(WorldBanner.crew_text(), "Haul Bug +2")
-	assert_true(Homeward.apply_arrival(2).is_empty())
-	assert_eq(GameState.flags["late_start_robots"], kit["robots"], "one starter crew")
-	assert_eq(GameState.get_currency("cubes").to_float(), float(kit["cubes"]), "one starting balance")
 
 	var crew := _crew()
 	var sf := SphereFleet.new()

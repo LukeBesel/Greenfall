@@ -1,7 +1,7 @@
 class_name UIIcon
 extends Control
-## Simple vector icons drawn in code (no image assets needed). Kinds: cube, box, scoop, tread,
-## stack, press, speed, auto, magnet, fan, heater, lock, hex.
+## Vector icons for upgrades and the Bot Fabricator. See tests/test_icon_names.gd.
+## The sled and Juno upgrade symbols are original Greenfall drawings made in code with OpenAI Codex.
 
 @export var kind: String = "cube"
 @export var color: Color = Color(1.0, 0.85, 0.35)
@@ -22,6 +22,7 @@ func _draw() -> void:
 		_draw_fabricator(c, r)
 		return
 	var outline := Color(0.12, 0.07, 0.18)
+	var stroke := maxf(1.5, r * 0.12)
 	draw_circle(c, r, Color(color, 0.18))
 	match kind:
 		"cube":
@@ -38,6 +39,36 @@ func _draw() -> void:
 		"scoop":
 			draw_arc(c + Vector2(0, -r * 0.1), r * 0.6, 0.2, PI - 0.2, 16, color, r * 0.25)
 			draw_line(c + Vector2(-r * 0.7, -r * 0.6), c + Vector2(r * 0.7, -r * 0.6), color.lightened(0.3), r * 0.12)
+		"beam":  # Scoop Reach uses the same emitter as Scoop Beam in the research tree.
+			ResearchIcons.draw(self, kind, c + Vector2(0, 0.18 * r), 0.82 * r, color, stroke)
+		"tread":  # The Hover Sled's saddle, handlebars, tapered deck and twin hover pods.
+			var trim := color.lightened(0.3)
+			draw_line(c + Vector2(-0.58, -0.27) * r, c + Vector2(-0.12, -0.27) * r, trim, stroke, true)
+			draw_polyline(PackedVector2Array([c + Vector2(0.34, -0.06) * r,
+				c + Vector2(0.17, -0.57) * r, c + Vector2(-0.08, -0.57) * r]), color, stroke, true)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-0.76, -0.15) * r,
+				c + Vector2(0.42, -0.15) * r, c + Vector2(0.84, 0.06) * r,
+				c + Vector2(0.57, 0.22) * r, c + Vector2(-0.62, 0.22) * r]), color)
+			for x: float in [-0.41, 0.36]:
+				draw_line(c + Vector2(x - 0.19, 0.42) * r, c + Vector2(x + 0.19, 0.42) * r, trim, stroke, true)
+		"bulb":
+			var globe := c + Vector2(0, -0.22) * r
+			draw_arc(globe, 0.46 * r, 0.76 * PI, 0.24 * PI + TAU, 30, color, stroke, true)
+			for side: float in [-1.0, 1.0]:
+				draw_line(c + Vector2(0.34 * side, 0.09) * r, c + Vector2(0.18 * side, 0.4) * r, color, stroke, true)
+			draw_line(c + Vector2(-0.23, 0.4) * r, c + Vector2(0.23, 0.4) * r, color, stroke, true)
+			draw_line(c + Vector2(-0.15, 0.64) * r, c + Vector2(0.15, 0.64) * r, color, stroke, true)
+		"scan":
+			for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)]:
+				var edge := c + corner * (0.6 * r)
+				draw_polyline(PackedVector2Array([edge - Vector2(corner.x * 0.34, 0) * r,
+					edge, edge - Vector2(0, corner.y * 0.34) * r]), color, stroke, true)
+			draw_line(c + Vector2(-0.72, 0) * r, c + Vector2(0.72, 0) * r, color, stroke, true)
+		"music":
+			draw_polyline(PackedVector2Array([c + Vector2(-0.23, 0.46) * r, c + Vector2(-0.23, -0.42) * r,
+				c + Vector2(0.56, -0.64) * r, c + Vector2(0.56, 0.24) * r]), color, stroke, true)
+			draw_circle(c + Vector2(-0.39, 0.46) * r, 0.22 * r, color, true, -1, true)
+			draw_circle(c + Vector2(0.4, 0.24) * r, 0.22 * r, color, true, -1, true)
 		"jets":  # a hovering body on two streams of air
 			draw_rect(Rect2(c + Vector2(-r * 0.6, -r * 0.6), Vector2(r * 1.2, r * 0.45)), color)
 			for k: int in 2:

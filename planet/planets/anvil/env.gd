@@ -227,11 +227,26 @@ func set_level(l: int, animate: bool) -> void:
 		node.visible = want
 
 
+const HEAPS: Array[String] = ["ridge", "ore", "rust_heap"]
+var _heap_cover: float = 0.0
+
+
+## What has been tipped here greens over with the ground it lies on, 0 to 1.
+func cover_heaps(cover: float) -> void:
+	_heap_cover = cover * 0.8
+	slag_mat.set_shader_parameter("restore", _heap_cover)
+	for key: String in HEAPS:
+		if mats.has(key):
+			(mats[key] as ShaderMaterial).set_shader_parameter("restore", _heap_cover)
+
+
 func mat(key: String) -> Material:
 	if mats.has(key):
 		return mats[key]
 	var m: Material = AnvilProps.make_mat(self, key)
 	mats[key] = m
+	if key in HEAPS:
+		(m as ShaderMaterial).set_shader_parameter("restore", _heap_cover)
 	return m
 
 
@@ -1020,7 +1035,7 @@ func _refresh() -> void:
 func _apply_restore() -> void:
 	var r: float = clampf(shown, 0.0, 1.0)
 	terrain_mat.set_shader_parameter("restore", r)
-	slag_mat.set_shader_parameter("restore", r * 0.8)
+	cover_heaps(r)
 	for i: int in _plants.size():
 		_plants[i].multimesh.visible_instance_count = int(float(_plant_n[i]) * _smooth(0.08, 0.85, r))
 	var sd: Node = world.get("sky_director")

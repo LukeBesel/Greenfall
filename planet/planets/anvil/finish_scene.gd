@@ -1307,6 +1307,7 @@ func _apply() -> void:
 	var to: float = g["green"][1]
 	var green: float = _ss(from, to, t)
 	_kit.terrain_mat.set_shader_parameter("restore", _cover_to * _ss(from - 6.0, to, t))
+	_kit.cover_heaps(_cover_to * _ss(from - 6.0, to, t))
 	var reach: float = GREEN_REACH_M * green
 	if _far_mat:  # the plain: rust to moss and olive, a little behind the site
 		var far: float = _ss(from + 2.0, to + 1.0, t)

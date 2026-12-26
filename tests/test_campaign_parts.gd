@@ -5,6 +5,8 @@ extends GutTest
 const Parts := preload("res://systems/campaign_parts.gd")
 const STATE := ["currencies", "upgrades", "stats", "flags", "world", "parts", "districts", "current_hub",
 	"planet_state", "orbit", "flat_world", "created_unix", "saved_unix", "reload_in_memory", "_income_log", "_crew_sales", "_clock"]
+const KIT_PARTS: float = 400.0
+const KIT_MONEY: float = 4000.0
 
 var _state: Dictionary
 var _previous: Array
@@ -61,6 +63,19 @@ func _use(profile: int) -> void:
 
 func _add(parts: float) -> void:
 	GameState.add_currency("parts", BigNum.from_float(parts))
+
+
+## A flight as these tests mean it: the world landed on is one from before 26 Dec 2026, which got a
+## landing kit and shares the profile's Parts. What a new landing does is tested at the end of this file.
+func _fly(k: int, tree: SceneTree = null) -> bool:
+	var first := Homeward.world_of(k) < 0 or not SaveManager.has_save(int(CradleMode.worlds()[Homeward.world_of(k)].get("slot", -1)))
+	var went: bool = Homeward.travel_to_planet(k, tree)
+	if went and first and Homeward.current_planet() == k:
+		GameState.flags.erase(Parts.OWN)
+		GameState.add_currency("cubes", BigNum.from_float(KIT_MONEY))
+		GameState.add_currency("parts", BigNum.from_float(KIT_PARTS))
+		Parts.restore()
+	return went
 
 
 func _check(whole: float, fraction := 0.0) -> void:
@@ -148,8 +163,8 @@ func test_paid_launch_to_a_listed_destination_keeps_one_kit_across_profiles() ->
 	_fund_drive()
 	assert_true(SaveManager.save_game(false))
 	assert_true(Homeward.buy_drive())
-	assert_true(Homeward.travel_to_planet(1, null))
-	var kit := float(Homeward.arrival_kit(1).parts)
+	assert_true(_fly(1, null))
+	var kit := KIT_PARTS
 	_check(kit + 9.0, 0.25)
 	assert_true(SaveManager.save_game(false, true))
 	_use(2)
@@ -158,10 +173,10 @@ func test_paid_launch_to_a_listed_destination_keeps_one_kit_across_profiles() ->
 	_use(1)
 	assert_eq(Homeward.drive(), 5)
 	_check(kit + 9.0, 0.25)
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 31.75, 0.00001)
 	assert_eq(GameState.stats.drive_upgrades, 1.0)
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	_check(kit + 9.0, 0.25)
 
 
@@ -169,7 +184,7 @@ func test_title_picker_transfers_only_the_selected_profiles_saved_gear() -> void
 	GameState.flags.signal_tower = 1
 	GameState.flags.rocket_tier = 3
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	GameState.upgrades = {"air_conditioner": 1, "tread_speed": 4, "bot_scoopie_speed": 3}
 	GameState.flags.signal_tower = 3
 	GameState.flags.rocket_tier = 4
@@ -189,8 +204,7 @@ func test_title_picker_transfers_only_the_selected_profiles_saved_gear() -> void
 	assert_eq(RocketTiers.tier(), 4, "the title reads the departing save, even after a profile change")
 	assert_eq(GameState.flags.signal_tower, 1.0, "the local mast is still its own")
 	assert_eq(GameState.level_of("tread_speed"), 4)
-	assert_eq(GameState.level_of("bot_scoopie_speed"), 0, "crew inheritance is for new arrival kits")
-	assert_eq(CradleMode.worlds()[1].crew_upgrades.get("bot_scoopie_speed"), 3)
+	assert_eq(GameState.level_of("bot_scoopie_speed"), 0, "a crew keeps its levels to its own planet")
 	assert_eq(FileAccess.get_sha256(SaveManager.slot_path(1)), source)
 
 
@@ -206,7 +220,7 @@ func test_paid_lumi_gear_survives_the_first_ochre_flight_and_return_to_an_older_
 	GameState.upgrades["baler_speed"] = 2
 	assert_true(SaveManager.save_game(false))
 	assert_false(CradleMode.profile.has("travel_upgrades"), "a pre-travel world owns its gear locally")
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	for id: String in paid:
 		assert_eq(GameState.level_of(id), int(paid[id]), id)
 	assert_eq(Pace.lift_class(), Pace.SIZE_LARGE)
@@ -228,13 +242,13 @@ func test_paid_lumi_gear_survives_the_first_ochre_flight_and_return_to_an_older_
 	assert_almost_eq(local.to_float(), normal.to_float() * 1.3, 0.0001, "Juno quotes Ochre's bale bonus")
 	assert_eq(GameState.level_of("baler_speed"), 0, "yard hydraulics stay on Verdance")
 	assert_eq(GameState.stats.upgrades_bought, 0, "no second purchase or reward")
-	var glass := float(Homeward.arrival_kit(1).cubes)
+	var glass := KIT_MONEY
 	assert_eq(GameState.get_currency("cubes").to_float(), glass)
 	var price := Economy.upgrade_cost("tread_speed", 2).to_float()
 	assert_eq(Economy.buy_upgrade("tread_speed"), 1, "buy the next level with Glass")
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), glass - price, 0.00001)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	assert_eq(GameState.level_of("tread_speed"), 3)
 	assert_eq(GameState.level_of("baler_speed"), 2)
 	assert_eq(int(GameState.stats.upgrades_bought), purchased)
@@ -245,7 +259,7 @@ func test_paid_lumi_gear_survives_the_first_ochre_flight_and_return_to_an_older_
 		assert_eq(GameState.level_of("tread_speed"), 3)
 		assert_eq(GameState.level_of("compartment_size"), 6)
 		assert_eq(int(GameState.stats.upgrades_bought), purchased)
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_eq(GameState.level_of("tread_speed"), 3)
 	assert_eq(int(GameState.stats.upgrades_bought), 1)
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), glass - price, 0.00001)
@@ -272,7 +286,7 @@ func test_auto_bale_flies_home_but_paid_projects_and_notes_stay_with_their_plane
 	GameState.inc_stat("robot_bales")
 	assert_true(SaveManager.save_game(true, true))
 	desk.free()
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_true(Research.has("auto_baler"), "the local arrival kit includes the plans")
 	assert_true(Research.active().is_empty())
 	assert_true(Research.queue().is_empty())
@@ -287,7 +301,7 @@ func test_auto_bale_flies_home_but_paid_projects_and_notes_stay_with_their_plane
 	assert_true(SaveManager.save_game())
 	desk.free()
 	CradleMode.worlds()[0].away_s = 1800.0
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	_use(1)  # Continue before the first note or robot work arrives.
 	desk = Research.new()
 	add_child(desk)
@@ -318,9 +332,9 @@ func test_auto_bale_flies_home_but_paid_projects_and_notes_stay_with_their_plane
 	assert_eq(Research.finished_count(), 4)
 	assert_true(SaveManager.save_game())
 	desk.free()
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), glass - price, 0.00001)
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	desk = Research.new()
 	add_child(desk)
 	desk._process(1.0)
@@ -392,7 +406,7 @@ func test_paid_warp_follows_the_return_to_a_parked_world_without_a_second_price(
 	_add(20000.25)
 	assert_true(SaveManager.save_game(false))
 	var parked := FileAccess.get_sha256(SaveManager.slot_path())
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	Research.grant("rocket_cargo")
 	GameState.add_currency("cubes", BigNum.from_float(2500000))
 	var cash := GameState.get_currency("cubes").to_float()
@@ -402,7 +416,7 @@ func test_paid_warp_follows_the_return_to_a_parked_world_without_a_second_price(
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), cash - 2500000.0, 0.00001)
 	_check(parts - 10000.0, 0.25)
 	assert_true(SaveManager.save_game(false, true))
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	assert_eq(RocketTiers.tier(), 4)
 	assert_eq(RocketTiers.recharge_left(), 0.0)
 	assert_eq(int(GameState.stats.rocket_tier), 3, "the purchase happened on Ochre")
@@ -415,7 +429,7 @@ func test_paid_warp_follows_the_return_to_a_parked_world_without_a_second_price(
 	assert_eq(RocketTiers.tier(), 1)
 	_use(1)
 	assert_eq(RocketTiers.tier(), 4)
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_eq(RocketTiers.tier(), 4)
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), cash - 2500000.0, 0.00001)
 	_check(parts - 10000.0, 0.25)
@@ -603,10 +617,10 @@ func test_an_hour_of_crew_work_is_not_a_single_sale_when_lumi_lands() -> void:
 	assert_true(Homeward.buy_drive())
 	var wallet := GameState.get_currency("cubes").to_float()
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	RemoteProgress.add_away(CradleMode.worlds()[0], 3600.0)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	var crews := _returning_crew(5)
 	crews.crew.rings = 8
 	for axis: Vector3 in [Vector3.UP, Vector3.DOWN, Vector3.LEFT, Vector3.RIGHT, Vector3.BACK, Vector3.FORWARD]:
@@ -787,15 +801,15 @@ func test_claims_and_a_paid_drive_survive_overlapping_autosave_quit_and_return()
 	assert_true(SaveManager.save_game(false))
 	_use(1)
 	assert_eq(Homeward.drive(), 5)
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_eq(Contracts.done_total(), 0, "the board stays on Verdance")
 	assert_true(Contracts.slots().is_empty())
-	var kit := float(Homeward.arrival_kit(1).parts)
+	var kit := KIT_PARTS
 	_check(parts + 9.0 + kit, 0.25)
 	assert_true(SaveManager.save_game(false, true))
 	_use(1)
 	GameState._clock += 300.0
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	assert_eq(GameState.income_rate(), rate, "work on Ochre did not age Verdance's earnings")
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), expected, 0.000001)
 	assert_false(Homeward.buy_drive(), "no second debit")
@@ -817,10 +831,10 @@ func test_crew_sale_rate_is_local_and_an_old_save_waits_for_a_real_sale() -> voi
 	assert_eq(GameState.crew_sale_rate(), 5.0)
 	assert_eq(GameState.income_rate(), 20.0)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_eq(GameState.crew_sale_rate(), 0.0)
 	GameState._clock += 80.0
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	assert_eq(GameState.crew_sale_rate(), 5.0, "the history waits with Verdance")
 	assert_eq(GameState.get_currency("cubes").to_float(), 250.0)
 	var saved := GameState.to_dict()
@@ -843,7 +857,7 @@ func test_crew_sale_rate_is_local_and_an_old_save_waits_for_a_real_sale() -> voi
 
 func test_anvil_farm_saves_one_quote_sample_per_tick_and_expires_in_play_only() -> void:
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(4, null))
+	assert_true(_fly(4, null))
 	# Overload the 60-second window. The large sale and the smaller
 	# credits share each tick and must neither drift nor grow the file.
 	var credits := 0
@@ -903,8 +917,8 @@ func test_five_planet_receipts_keep_the_last_fraction_and_local_purchase_boundar
 	var wallets := []
 	for k: int in 5:
 		if k > 0:
-			assert_true(Homeward.travel_to_planet(k, null))
-			parts += float(Homeward.arrival_kit(k).get("parts", 0.0))
+			assert_true(_fly(k, null))
+			parts += KIT_PARTS
 		assert_eq(Homeward.current_planet(), k)
 		assert_almost_eq(float(GameState.flags.whole_carry.parts), 0.99999, 0.00000000001)
 		_add(0.00001)
@@ -933,7 +947,7 @@ func test_five_planet_receipts_keep_the_last_fraction_and_local_purchase_boundar
 		_use(1)
 		assert_almost_eq(float(GameState.flags.whole_carry.parts), 0.99999, 0.00000000001)
 	for k: int in [3, 2, 1, 0]:
-		assert_true(Homeward.travel_to_planet(k, null))
+		assert_true(_fly(k, null))
 		assert_almost_eq(GameState.get_currency("cubes").to_float(), float(wallets[k]), 0.0000001)
 		assert_almost_eq(GameState.get_currency("parts").to_float(), parts, 0.000001)
 		assert_almost_eq(float(GameState.flags.whole_carry.parts), 0.99999, 0.00000000001)
@@ -951,14 +965,14 @@ func test_first_flight_and_round_trip_share_parts_only_and_never_repeat_a_kit() 
 	GameState.add_currency("cubes", BigNum.from_float(137.75))
 	_add(23.75)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
-	var kit := float(Homeward.arrival_kit(1)["parts"])
+	assert_true(_fly(1, null))
+	var kit := KIT_PARTS
 	_check(23.0 + kit, 0.75)
-	assert_almost_eq(GameState.get_currency("cubes").to_float(), float(Homeward.arrival_kit(1)["cubes"]), 0.00001)
+	assert_almost_eq(GameState.get_currency("cubes").to_float(), KIT_MONEY, 0.00001)
 	assert_true(GameState.spend("parts", BigNum.from_float(23.0 + kit)))
 	_add(0.5)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(0, null))
+	assert_true(_fly(0, null))
 	_check(1.0, 0.25)
 	assert_almost_eq(GameState.get_currency("cubes").to_float(), 137.75, 0.00001)
 	assert_almost_eq(BigNum.from_serialized(GameState.stats["cubes_earned_total"]).to_float(), 137.75, 0.00001)
@@ -977,12 +991,12 @@ func test_ochre_lands_on_an_empty_yard_and_old_saves_keep_their_bench() -> void:
 	Camp.migrate()
 	assert_false(Camp.bench_ok(), "Verdance still begins with a broken bench")
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_false(Camp.bench_ok(), "nothing stands on landing: Lumi builds the workbench")
 	assert_false(Camp.bin_ok(), "nor the trash bin")
 	assert_true(Camp.bench_missing(), "a marked spot, not a broken bench")
-	var kit := float(Homeward.arrival_kit(1)["parts"])
-	var glass := float(Homeward.arrival_kit(1)["cubes"])
+	var kit := KIT_PARTS
+	var glass := KIT_MONEY
 	GameState.use_orbit_world({})
 	Camp.migrate()
 	assert_true(Camp.bench_missing(), "the live globe yard is empty too")
@@ -999,8 +1013,8 @@ func test_ochre_lands_on_an_empty_yard_and_old_saves_keep_their_bench() -> void:
 	GameState.orbit = {"hub_worlds": {"0": {"camp": old}, "1": {"camp": {"bench": false}}}}
 	GameState.flags.erase("late_start_robots")
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(0, null))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(0, null))
+	assert_true(_fly(1, null))
 	GameState.use_orbit_world(GameState.orbit["hub_worlds"]["0"])
 	Camp.migrate()
 	assert_true(Camp.bench_ok(), "repair the old landing yard on re-entry")
@@ -1066,7 +1080,7 @@ func test_legacy_migration_waits_for_the_last_fraction_before_paying_one_part() 
 	_add(0.0000001)
 	_check(34.0)
 	assert_true(SaveManager.save_game())
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	_check(34.0)
 
 
@@ -1093,34 +1107,39 @@ func test_a_late_legacy_world_joins_once_and_a_lone_backup_is_ignored() -> void:
 func test_cut_before_and_after_first_checkpoint_can_neither_lose_nor_repeat_parts() -> void:
 	_add(37.25)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	CradleMode.reload_for_profile()
 	assert_false(CradleMode.read_continue_save().is_empty())
 	assert_eq(SaveManager.slot, 0)
 	assert_true(SaveManager.load_game())
 	_check(37.0, 0.25)
 	assert_true(CradleMode.select_world(1))
-	var kit := float(Homeward.arrival_kit(1)["parts"])
-	_check(37.0 + kit, 0.25)
+	_check(0.0)  # the landing that never reached the disk happens anew
 	var before := CradleMode.to_dict()
-	assert_true(GameState.spend("parts", BigNum.from_float(kit + 35.0)))
+	_add(5.0)
 	assert_true(SaveManager.save_game(false))
 	# Simulate interruption after publishing the world file only.
 	assert_true(SaveManager.write_dict(CradleMode.profile_path(), before))
 	CradleMode.reload_for_profile()
 	assert_true(CradleMode.select_world(0))
 	assert_true(SaveManager.load_game())
-	_check(2.0, 0.25)
-	# Losing that world's file later must not allow collecting its kit again.
+	_check(37.0, 0.25)
+	assert_true(CradleMode.select_world(1))
+	assert_true(SaveManager.load_game())
+	_check(5.0)
+	# Losing that world's file costs its own Parts and nobody else's.
 	SaveManager.delete_save(1)
 	assert_true(CradleMode.select_world(1))
-	_check(2.0, 0.25)
+	_check(0.0)
+	assert_true(CradleMode.select_world(0))
+	assert_true(SaveManager.load_game())
+	_check(37.0, 0.25)
 
 
 func test_background_write_uses_the_snapshot_and_finishes_before_switch_and_reset() -> void:
 	_add(41.5)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_true(GameState.spend("parts", GameState.get_currency("parts")))
 	assert_true(SaveManager.save_game(false, true))
 	_add(77.0)
@@ -1149,7 +1168,7 @@ func test_reset_write_failure_keeps_the_previous_worlds_and_success_replaces_the
 	CradleMode.profile["name"] = "Sunrise"
 	_add(14.5)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_true(SaveManager.save_game(false))
 	var path := CradleMode.profile_path()
 	var before := SaveManager.read_dict(path)
@@ -1163,7 +1182,7 @@ func test_reset_write_failure_keeps_the_previous_worlds_and_success_replaces_the
 	assert_eq(SaveManager.read_dict(path + SaveManager.BACKUP_EXT), backup)
 	assert_true(SaveManager.has_save(0) and SaveManager.has_save(1))
 	assert_eq(SaveManager.slot, 1)
-	_check(14.0 + float(Homeward.arrival_kit(1)["parts"]), 0.5)
+	_check(14.0 + KIT_PARTS, 0.5)
 	assert_true(ProfilePicker.start_new_game())
 	var fresh := SaveManager.read_dict(path)
 	assert_eq(SaveManager.read_dict(path + SaveManager.BACKUP_EXT), fresh)
@@ -1177,7 +1196,7 @@ func test_reset_write_failure_keeps_the_previous_worlds_and_success_replaces_the
 func test_interrupted_reset_never_reuses_previous_files_as_new_planets() -> void:
 	_add(73.0)
 	assert_true(SaveManager.save_game(false))
-	assert_true(Homeward.travel_to_planet(1, null))
+	assert_true(_fly(1, null))
 	assert_true(SaveManager.save_game(false))
 	# Stop after the first verified reset checkpoint, before deleting slots.
 	assert_true(SaveManager.write_dict(CradleMode.profile_path(), CradleMode._fresh_profile()))
@@ -1293,3 +1312,56 @@ func test_a_refused_departure_checkpoint_stays_on_the_pad() -> void:
 	assert_false(sites.hop.flying)
 	assert_false(SaveManager.has_save(0))
 	assert_eq(CradleMode.current_index(), 0)
+
+
+# --- A planet landed on since 26 Dec 2026 starts from nothing ------------------------------------------
+
+func test_a_new_planet_starts_from_nothing_and_every_purse_stays_where_it_is() -> void:
+	GameState.add_currency("cubes", BigNum.from_float(5000000.0))
+	_add(900.25)
+	assert_true(SaveManager.save_game(false))
+	var here := {0: 900.0}
+	for k: int in range(1, 5):
+		assert_true(Homeward.travel_to_planet(k, null))
+		assert_eq(GameState.get_currency("cubes").to_float(), 0.0, "no money on planet %d" % k)
+		assert_eq(GameState.get_currency("parts").to_float(), 0.0, "no Parts on planet %d" % k)
+		assert_false(GameState.flags.has("late_start_robots"), "no robots on planet %d" % k)
+		for id: String in GameState.flags:
+			assert_false(id.begins_with("tier_") and float(GameState.flags[id]) > 0.0, "robots start at their first Mark on planet %d" % k)
+		_add(10.0 * k)
+		here[k] = 10.0 * k
+		assert_true(SaveManager.save_game(false, k == 2))
+		_use(1)
+		assert_almost_eq(GameState.get_currency("parts").to_float(), float(here[k]), 0.001, "Continue on planet %d" % k)
+	for k: int in [0, 3, 1, 4, 2, 0]:
+		assert_true(Homeward.travel_to_planet(k, null))
+		assert_almost_eq(GameState.get_currency("parts").to_float(), float(here[k]), 0.001, "its own Parts on planet %d" % k)
+		assert_almost_eq(float(ProfileSlots.summary(1)["parts"]), float(here[k]), 0.001, "and on the title's card")
+		assert_true(GameState.spend("parts", BigNum.from_float(1.0)))
+		here[k] = float(here[k]) - 1.0
+		assert_true(SaveManager.save_game(false))
+
+
+func test_old_planets_keep_their_shared_purse_beside_a_new_one() -> void:
+	_add(100.0)
+	assert_true(SaveManager.save_game(false))
+	assert_true(_fly(1, null))
+	_add(50.0)
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(2, null))
+	assert_eq(GameState.get_currency("parts").to_float(), 0.0)
+	_add(7.0)
+	assert_true(SaveManager.save_game(false))
+	assert_true(Homeward.travel_to_planet(0, null))
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 150.0 + KIT_PARTS, 0.001, "Verdance and Ochre still share")
+	# The profile is lost: the newest world, one with its own Parts, still knows the shared amount.
+	var before := CradleMode.to_dict()
+	(before as Dictionary).erase(Parts.KEY)
+	assert_true(SaveManager.write_dict(CradleMode.profile_path(), before))
+	CradleMode.reload_for_profile()
+	assert_true(CradleMode.select_world(1))
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 150.0 + KIT_PARTS, 0.001)
+	assert_true(CradleMode.select_world(2))
+	assert_true(SaveManager.load_game())
+	assert_almost_eq(GameState.get_currency("parts").to_float(), 7.0, 0.001)
