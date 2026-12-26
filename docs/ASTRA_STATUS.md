@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:50 UTC
+26 December 2026 · 10:57 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -102,10 +102,10 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G115 · first-hour-words | `team/astra-first-hour-words` | claimed | — | None, starting at `81bc541b9` | The page; at most twenty changes, each with a reason | None |
 | G104 · wren-news | `team/astra-wren-news` · [549f37818](https://github.com/LukeBesel/Greenfall/commit/549f3781892ee379fcf4030aa7352a25b696f91e) | CODE READY | [#550](https://github.com/LukeBesel/Greenfall/pull/550) | Two reads. Verified landing claim and actual land/water cells. 2,401 rankings, 2–120 Hz model, 97 calls, 18 translations and 9 GUT cases written. | Engine, named word check, real long trip, interrupted arrival, Continue, return and both visual settings pending. | The real payable play interval can include a carried-over short visit below the 120 s payout floor. |
 | G105 · chats-by-place | `team/astra-chats-by-place` | claimed | — | None, starting at `81bc541b9` | Each names a place that exists; tests for the place rule | None |
-| G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `81bc541b9` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
-| G99 · favours-ochre | `team/astra-favours-ochre` | claimed | — | None, starting at `81bc541b9` | as favours-verdance | None |
-| G106 · save-migration-tests | `team/astra-save-migration-tests` | claimed | — | None, starting at `81bc541b9` | One test per step; propose, don't edit, what you find | None |
-| G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `81bc541b9` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
-| X03 · place-chat-reader | `team/astra-place-chat-reader` | claimed | — | None, starting at `81bc541b9` | Match physical landmarks on all worlds. Check departure, save, one-time delivery, stale tags and earlier chat pools. Run after G110. | None |
+| G102 · achievements-new | `team/astra-achievements-new` | claimed | — | None, starting at `8eb8accc0` | Each can happen with the numbers in the data; test_goals_can_happen passes your model | None |
+| G99 · favours-ochre | `team/astra-favours-ochre` | claimed | — | None, starting at `9134fef06` | as favours-verdance | None |
+| G106 · save-migration-tests | `team/astra-save-migration-tests` | claimed | — | None, starting at `9134fef06` | One test per step; propose, don't edit, what you find | None |
+| G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `9134fef06` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
+| X03 · place-chat-reader | `team/astra-place-chat-reader` | claimed | — | None, starting at `9134fef06` | Match physical landmarks on all worlds. Check departure, save, one-time delivery, stale tags and earlier chat pools. Run after G110. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
