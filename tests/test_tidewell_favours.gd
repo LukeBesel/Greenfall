@@ -279,6 +279,30 @@ func test_the_last_closed_boxes_have_enough_phone_pieces() -> void:
 	assert_eq(missing, 0)
 
 
+func test_reading_the_whale_does_not_turn_the_blue_crank() -> void:
+	var controls := Interactables.new()
+	add_child(controls)
+	var pad := Vector3.UP * 1300.0
+	for k: int in 3:
+		var crank := Marker3D.new()
+		controls.add_child(crank)
+		crank.global_position = pad + Vector3(Lantern.CRANKS[k].x, 0, Lantern.CRANKS[k].y)
+		controls.register(crank, Lantern.CRANK_M, "crank", Callable())
+	var cards: Array[Marker3D] = []
+	for point: Vector2 in Lantern.CARDS:
+		var card := Marker3D.new()
+		controls.add_child(card)
+		card.global_position = pad + Vector3(point.x, 0, point.y)
+		cards.append(card)
+		controls.register(card, Lantern.CARD_M, "card", Callable())
+	for card: Marker3D in cards:
+		for back: float in [0.55, 0.7, 0.85]:
+			for drift: float in [-0.15, 0.0, 0.15]:
+				var pos: Vector3 = card.global_position + Vector3(-back, 0.8, drift)
+				assert_eq(controls.nearest(pos).get("node"), card, "the card in front of Lumi")
+	controls.free()
+
+
 func test_the_shadow_works_both_ways_round() -> void:
 	var old: Dictionary = GameState.flags.duplicate(true)
 	GameState.flags.erase(Fun.STATE)

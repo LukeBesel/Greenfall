@@ -8,6 +8,12 @@ const PropsB := preload("res://planet/planets/tidewell/fun_favours_props_b.gd")
 const STEPS: int = 12
 const START: Array = [5, 8, 3]
 const TURN_S: float = 0.35
+# Leave a walking lane in front of the pictures. The whale used to be
+# almost the same distance away as the blue crank from the reading side.
+const CRANKS: Array[Vector2] = [Vector2(-1.25, 1.75), Vector2(0, 1.75), Vector2(1.25, 1.75)]
+const CARDS: Array[Vector2] = [Vector2(3.15, 1.15), Vector2(3.15, -0.1), Vector2(3.15, -1.35)]
+const CRANK_M := 1.35
+const CARD_M := 1.2
 
 var _here: Transform3D
 var _tiers: Array[Node3D] = []
@@ -51,12 +57,12 @@ func lay_out() -> void:
 	if is_done():
 		return
 	for k: int in 3:
-		var c: Node3D = put(PropsB.crank(k), beside(_here, (k - 1) * 1.25, 1.75))
+		var c: Node3D = put(PropsB.crank(k), beside(_here, CRANKS[k].x, CRANKS[k].y))
 		_cranks.append(c)
-		usable(c, 1.35, func() -> String: return [tr("turn the red table (one stud)"), tr("turn the yellow table (two studs)"), tr("turn the blue table (three studs)")][k], _crank.bind(k), func() -> bool: return not is_done())
+		usable(c, CRANK_M, func() -> String: return [tr("turn the red table (one stud)"), tr("turn the yellow table (two studs)"), tr("turn the blue table (three studs)")][k], _crank.bind(k), func() -> bool: return not is_done())
 	for k: int in 3:
-		var card: Node3D = put(PropsB.card(k), beside(_here, 2.7, 1.9 - k * 1.15, -0.9))
-		usable(card, 1.2, func() -> String: return [tr("say it is a whale"), tr("say it is a teapot"), tr("say it is a boot")][k], _guess.bind(k), func() -> bool: return is_picture() and not is_done())
+		var card: Node3D = put(PropsB.card(k), beside(_here, CARDS[k].x, CARDS[k].y, -0.9))
+		usable(card, CARD_M, func() -> String: return [tr("say it is a whale"), tr("say it is a teapot"), tr("say it is a boot")][k], _guess.bind(k), func() -> bool: return is_picture() and not is_done())
 
 
 func _turn_to(k: int, step: float) -> void:
@@ -80,6 +86,8 @@ func _crank(k: int) -> void:
 
 
 func _guess(k: int) -> void:
+	if is_done() or not is_picture():
+		return
 	if k == 0:
 		sound(["tw_fun_claps", "sparkle"], 0.8, -7.0)
 		host.call("finish", id, _here * Vector3(0, 2.6, PropsB.SAIL_Z))
@@ -122,10 +130,10 @@ func demo(p: Node) -> void:
 	p.call("say", "lantern: cranked to the picture %s" % [turns()], is_picture())
 	await p.call("pic", "lantern_whale", mid, eye)
 	for k: int in [2, 0]:
-		var c: Vector3 = beside(_here, 2.7, 1.9 - k * 1.15).origin
-		lumi.global_position = c - _here.basis.x * 0.7 + lumi.up() * 0.8
-		lumi.sphere_motor.hv = Vector3.ZERO
-		await p.call("seconds", 0.7)
+		var c: Vector3 = beside(_here, CARDS[k].x, CARDS[k].y).origin
+		await p.call("stand_at", c, 0.7, c - _here.basis.x)
+		var expected: String = tr("say it is a boot") if k == 2 else tr("say it is a whale")
+		p.call("say", "lantern: reading card %d (%s)" % [k, p.call("prompt")], str(p.call("prompt")).ends_with(expected))
 		await p.call("press")
 		if k == 2:
 			p.call("say", "lantern: it is not a boot", not is_done())
