@@ -294,6 +294,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-save-migration-tests` b1717146a (PR 570) | a small save of every older kind, loaded |
 | `team/astra-camera-pads` 7202b63da (PR 571) | what stands between the camera and Lumi at 54 pads, as a test and a table |
 | `team/astra-teardown-leaks` e36849eab (PR 572) | builds and model requests of a yard Lumi has left are let go. Changed here: no coroutine that still waits at the end of the game |
+| `team/astra-random-same` d60144732 (PR 573) | a robot's wear, a bale's grain and the forecast stay the same after Continue |
+| `team/astra-goal-order-late` d38cd3aeb (PR 574) | report on the goals after each planet's story |
+| `team/astra-marks-verdance` c0cb8de7b (PR 575) | 22 small flower pots in old things on the benches, one per step of Verdance's cleaning |
+| `team/astra-sign-hides-lumi` 2ff35a49c (PR 576) | the camera test covers the nine name signs |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
