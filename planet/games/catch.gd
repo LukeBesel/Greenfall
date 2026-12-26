@@ -95,8 +95,21 @@ func _drop() -> void:
 	shade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	shade.set_meta("no_collide", true)
 	add_child(shade)
+	var rim := MeshInstance3D.new()  # a light edge, so it is seen on any ground
+	var edge := TorusMesh.new()
+	edge.inner_radius = 0.55
+	edge.outer_radius = 0.66
+	edge.rings = 28
+	edge.ring_segments = 6
+	rim.mesh = edge
+	var cream: StandardMaterial3D = mat.duplicate()
+	cream.albedo_color = Color(1.0, 0.96, 0.84, 0.85)
+	rim.material_override = cream
+	rim.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	rim.set_meta("no_collide", true)
+	shade.add_child(rim)
 	var up: Vector3 = piece.global_position.normalized()
-	shade.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, (-line.basis.z).slide(up).normalized()), games.so.globe.terrain.ground(up) + up * 0.07)
+	shade.global_transform = Transform3D(SphereMath.basis_from_up_fwd(up, (-line.basis.z).slide(up).normalized()), games.so.globe.terrain.ground(up) + up * 0.3)  # over the shallows too
 	_falls.append({"node": piece, "up": up, "from": piece.global_position.length(), "t": 0.0, "s": _pace("fall_s") * (0.8 if duck else 1.0), "duck": duck, "shade": shade})
 	if _come % 4 == 1:
 		Audio.play("whoosh", 1.5, -16.0)

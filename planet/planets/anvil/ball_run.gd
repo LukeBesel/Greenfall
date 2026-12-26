@@ -49,6 +49,7 @@ const APART_M: float = 18.0                      # from Lumi
 const HEX_M: float = 6.0
 const BALL_NEAR_M: float = 15.0
 const BALL_FAR_M: float = 46.0
+const BASE_M: float = 66.0                       # the ball lies outside this: the base's rocks and its own job (65 m) are inside
 
 var ctx: Dictionary = {}                         # core/planet_hooks.gd
 var world: Node
@@ -157,7 +158,8 @@ func place() -> Transform3D:
 	return Transform3D(Basis(up.cross(z), up, z).orthonormalized(), Vector3(float(a[0]), float(a[1]), float(a[2])))
 
 
-## What stands here already and must stay free: whatever takes E, the outposts, the old TV.
+## What stands here already and must stay free: whatever takes E, the outposts, the old TV, and what the
+## save knows of this base (after Continue it may not stand there yet when the run looks for its ground).
 func _taken() -> PackedVector3Array:
 	var out := PackedVector3Array()
 	var use: Interactables = world.get("interactables") as Interactables
@@ -172,6 +174,24 @@ func _taken() -> PackedVector3Array:
 	var tv: Dictionary = VisionTvs.saved_spot(SITE)
 	if not tv.is_empty() and int(tv["hex"]) >= 0:
 		out.append((ctx["terrain"] as SphereTerrain).ground((ctx["grid"] as SphereGrid).centers[int(tv["hex"])]))
+	out.append_array(saved_spots(OrbitSites.of(world).sm.sites[SITE]["transform"]))
+	return out
+
+
+## The spots of the base's own job and of the finds still hidden here, as the save has them.
+static func saved_spots(base: Transform3D) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for step: Dictionary in HubPlan.chain("anvil", SITE):
+		var spots: Variant = HubPlan.job_peek(SITE, str(step["id"])).get("spots") if step["do"] == "job" else null
+		for s: Array in spots if spots is Array else []:
+			out.append(Vector3(float(s[0]), float(s[1]), float(s[2])))
+	var finds: Variant = GameState.flags.get("treasure_spots")
+	for d: Dictionary in Treasures.all("anvil") + Treasures.cds("anvil"):
+		var find: Variant = (finds as Dictionary).get(str(d["id"])) if finds is Dictionary else null
+		if int(d.get("site", -1)) == SITE and find is Dictionary and not Treasures.is_kept(str(d["id"])):
+			var at: Array = (find as Dictionary).get("pos", [])
+			if at.size() == 3:  # in the base's own frame
+				out.append(base * Vector3(float(at[0]), float(at[1]), float(at[2])))
 	return out
 
 
@@ -254,15 +274,17 @@ func _sweep_ground() -> void:
 	sites.sweep_ground(place().origin, Track.HALF.length())
 
 
-## The hex the ball lies in: on this base's land, a short walk from the run, dirty if there is one, and
-## a place Lumi can get to. Two hexes a turn are tried. With none at all the ball lies at its magnet.
+## The hex the ball lies in: on this base's land but outside its yard, a short walk from the run, dirty if
+## there is one, and a place Lumi can get to. Two hexes a turn are tried. With none at all the ball lies at
+## its magnet.
 func _find_spot() -> void:
 	var field: SphereField = world.get("field") as SphereField
 	var sites: OrbitSites = OrbitSites.of(world)
 	if field == null or sites == null:
 		return
 	if _hunt.is_empty():
-		_hunt = hexes_for_ball(field, sites.sm.regions[SITE], place().origin, _taken())
+		var base := PackedVector3Array([(sites.sm.sites[SITE]["transform"] as Transform3D).origin, sites.sm.pad_xf(SITE).origin])
+		_hunt = hexes_for_ball(field, sites.sm.regions[SITE], place().origin, _taken(), base)
 	var reach: TargetReach = TargetReach.for_field(field)
 	for k: int in 2:
 		if _hunt.is_empty():
@@ -278,7 +300,9 @@ func _find_spot() -> void:
 			return
 
 
-static func hexes_for_ball(field: SphereField, region: PackedInt32Array, from: Vector3, taken: PackedVector3Array) -> Array[int]:
+## `base`: the middle of the base and its pad.
+static func hexes_for_ball(field: SphereField, region: PackedInt32Array, from: Vector3, taken: PackedVector3Array,
+		base := PackedVector3Array()) -> Array[int]:
 	var score: Dictionary[int, float] = {}
 	for c: int in region:
 		if field.is_water(c) or field.hex_hub[c] != 0:
@@ -290,6 +314,8 @@ static func hexes_for_ball(field: SphereField, region: PackedInt32Array, from: V
 		var free: bool = true
 		for p: Vector3 in taken:
 			free = free and p.distance_to(at) > 7.0
+		for p: Vector3 in base:
+			free = free and p.distance_to(at) > BASE_M
 		if free:
 			score[c] = absf(far - 26.0) + (1000.0 if field.is_clean(c) else 0.0)
 	var out: Array[int] = []
@@ -392,11 +418,14 @@ func _use_at(at: Vector3, radius: float, words: Callable, on_use: Callable) -> v
 	_register(n, radius, words, on_use)
 
 
-func _register(n: Node3D, radius: float, words: Callable, on_use: Callable, only_when := Callable()) -> void:
+func _register(n: Node3D, radius: float, words: Callable, on_use: Callable, only_when := Callable()) -> Dictionary:
 	var use: Interactables = world.get("interactables") as Interactables
-	if use != null:
-		use.mark_build(use.register(n, radius, words, on_use), true, INF, only_when)
-		_used.append(n)
+	if use == null:
+		return {}
+	var entry: Dictionary = use.register(n, radius, words, on_use)
+	use.mark_build(entry, true, INF, only_when)
+	_used.append(n)
+	return entry
 
 
 ## A post in rust or in fresh paint, whatever it is by now.
@@ -492,7 +521,7 @@ func _put_find() -> void:
 	ball.rotation = Vector3(0.5, 0.3, 0.9)
 	ball.visible = spot_clean()
 	_find.add_child(ball)
-	_register(_find, BALL_USE_M, _find_prompt, pick_up, spot_clean)
+	_register(_find, BALL_USE_M, _find_prompt, pick_up, spot_clean)["low"] = true  # what the base's work needs keeps E beside it
 	_arrow = Props.arrow()
 	_arrow.position = Vector3(Track.MAST.x, 2.7, Track.MAST.y)
 	var to: Vector3 = yard.to_local(at) - _arrow.position

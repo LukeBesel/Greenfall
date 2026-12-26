@@ -63,6 +63,13 @@ static func running(p_world: Node) -> bool:
 	return g != null and g.game != null
 
 
+## Ends a game that is on, without a result.
+static func leave(p_world: Node) -> void:
+	var g: YardGames = of(p_world)
+	if g != null and g.game != null:
+		g._leave()
+
+
 static func on_screen(p_world: Node) -> bool:
 	var g: YardGames = of(p_world)
 	return g != null and (g.game != null or g._result_t > 0.0)
@@ -150,6 +157,18 @@ func line_xf(def: Dictionary) -> Transform3D:
 	var a: float = deg_to_rad(float(def["turn"]))
 	var on: Vector3 = base.basis * Vector3(sin(a), 0, -cos(a))
 	return Transform3D(SphereMath.basis_from_up_fwd(at, on.slide(at).normalized()), so.globe.terrain.ground(at))
+
+
+## Level ground a base keeps for its game, as discs (x, z, radius) in its own frame: snow drifts would hide it.
+static func flats(p_planet: String, base: String) -> Array[Vector3]:
+	var out: Array[Vector3] = []
+	for d: Dictionary in all():
+		if d["planet"] != p_planet or str(HubPlan.entry(p_planet, int(d["site"])).get("id", "")) != base:
+			continue
+		var a: float = deg_to_rad(float(d["turn"]))
+		for ahead: float in range(-4, int(d["long_m"]) + 1, 4):
+			out.append(Vector3(float(d["at"][0]) + sin(a) * ahead, float(d["at"][1]) - cos(a) * ahead, float(d["wide_m"]) * 0.5))
+	return out
 
 
 ## A place on that ground: `side` metres to the right of the line's middle, `ahead` metres past it.

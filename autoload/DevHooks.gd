@@ -6,6 +6,8 @@ extends Node
 ##   --nosave           don't write saves (but load if present)
 ##   --shot-after-load  count shot delay in gameplay seconds from the end of loading, exit after last shot
 ##   --shot=PATH        save a viewport PNG (res:// or relative to project) after --shot-delay seconds
+##   --shots-drawn-only with it: draw nothing but the half second before each shot (a computer without a
+##                      graphics card needs seconds for a frame, and the game stood nearly still between them)
 ##   --shots=N          take N screenshots spaced by --shot-every seconds (suffix _0, _1, ...)
 ##   --quit-after=S     quit after S seconds (game time)
 ##   --no-subs          [v7look] WREN's subtitles off (close-up shots)
@@ -230,6 +232,8 @@ func _process(delta: float) -> void:
 			if scene and scene.get("patch") != null and not scene.get("building"):
 				_play_seconds += delta
 		var clock := _play_seconds if after_load else _elapsed
+		if after_load and clock > 0.0 and has("shots-drawn-only"):
+			RenderingServer.render_loop_enabled = clock >= delay + every * _shots_taken - 0.5
 		if _shots_taken < count and clock >= delay + every * _shots_taken and (not after_load or clock > 0.0):
 			_take_shot(count)
 			if after_load and _shots_taken == count:

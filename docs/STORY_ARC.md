@@ -26,7 +26,7 @@ way everywhere: **Home: fuel 2/10, power 2/10**.
 
 A planet gives its fuel and power when its way onward opens (on Verdance, 15% clean). That
 moment is the planet's **exit beat**: WREN says how far home is, the question the planet leaves
-open, and why the next planet is the one to go to. She says it once.
+open, and why the next planet is the one to go to. He says it once.
 
 | # | Planet | Fuel | Power | Why that planet | Where it comes from |
 |---|---|---|---|---|---|

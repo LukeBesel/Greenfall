@@ -88,7 +88,7 @@ func test_the_two_long_throws_are_secret_until_done() -> void:
 		assert_true(Achievements.secret(a), id)
 		assert_false(Achievements.on_steam(a), "%s: Steam's list is full" % id)
 		assert_false(Achievements.met(a))
-	YardGames.note_throw("far", 41.0)
+	YardGames.note_throw("far", 36.0)
 	Achievements.check_all(100.0)
 	assert_true(Achievements.is_unlocked("throw_far"))
 	assert_false(Achievements.secret(Achievements.def("throw_far")), "now the Codex tells what it was")
@@ -110,3 +110,11 @@ func test_no_game_is_on_in_a_world_without_games() -> void:
 	assert_false(YardGames.running(world))
 	assert_false(YardGames.on_screen(world))
 	assert_false(Races.running(world))
+
+
+func test_a_base_on_rime_keeps_level_ground_for_its_game() -> void:
+	var d: Dictionary = YardGames.all().filter(func(g: Dictionary) -> bool: return g["id"] == "snow")[0]
+	var flats: Array[Vector3] = YardGames.flats("rime", str(HubPlan.entry("rime", int(d["site"]))["id"]))
+	assert_gt(flats.size(), 2)
+	assert_lt(Vector2(flats[1].x - d["at"][0], flats[1].y - d["at"][1]).length(), 0.01, "round its line")
+	assert_eq(YardGames.flats("rime", "drill_camp").size(), 0, "and only there")
