@@ -1,28 +1,38 @@
 # Tools and checks
 
-Every command-line check, screenshot tool and walk in the repo. Moved out of AGENTS.md on 22 Dec 2026. The Linux lines (`xvfb-run`, `/opt/godot`, ALSA) are for the cloud container; on Lucas's Mac use the Godot path in AGENTS.md and leave out `xvfb-run`.
-
-## Toolchain
-- Engine: **Godot 4.7.2-stable** (`godot` on PATH). Installed by the "Greenfall" cloud environment's setup script into `/opt/godot`.
-- MCP: `.mcp.json` registers `@coding-solo/godot-mcp` (run project, capture debug output, create scenes/nodes).
-- No GPU in the cloud container. Rendering goes through Mesa llvmpipe (software GL), so use the **Compatibility** renderer (`gl_compatibility`) for anything that must render here.
+Run from the repository root. The [one-page start](../AGENTS.md) covers current assignments and branch ownership. The desktop commands assume a shell and **Godot 4.7.2-stable**. Put the executable on PATH as `godot`. The shell scripts call that name directly. On macOS a direct invocation can instead use the quoted executable path inside the app bundle.
 
 ## Common commands
-- Import / refresh resources: `godot --headless --import --path .`
-- Run headless (logic, tests): `godot --headless --path . <scene-or-script args>`
-- Test builds: `tools/make_builds.sh GODOT OUT_FOLDER`, on a Mac, makes the Mac zip and the Windows zip from the last commit, starts each once without a window, names them with the commit, writes `SHA256SUMS.txt` and cuts files over 480 MB into parts. Needs the export templates of both systems. In Git Bash on Windows the same command makes the Windows zip only, unpacks it and starts the real `Greenfall.exe`. For testers: docs/BUILDS.md.
+
+| Task | Command |
+|---|---|
+| Refresh imports | `godot --headless --import --path .` |
+| Start at the title | `godot --path .` |
+| Start on the globe | `godot --path . -- --fresh --orbit --no-intro` |
+| Run one GUT file | `godot --headless --path . -s addons/gut/gut_cmdln.gd -gtest=res://tests/test_l10n.gd -gexit` |
+| List walks and other checks | `tools/check_exit.sh --list` |
+| Run a single walk | `tools/check_exit.sh --only=walk_map` |
+
+Pass engine options before the lone `--` and game options after it. The globe is the only world mode. `--orbit` skips the title. For a title test with other game options, omit `--orbit` and include `--menu`. See `scenes/boot.gd` and `ui/main_menu.gd`.
+
+For a fresh game without slot writes use `--fresh`. To read an existing game with normal slot writes disabled use `--nosave`. **Adding `--save-dir=NAME` enables writes** even with either flag. Choose a disposable name for a save and reload test. The game uses `user://saves_NAME_round`. See [Saves](ARCHITECTURE.md#saves).
+
+## Rendering and builds
+
+- The game defaults to Forward+ (`project.godot`). Check visual changes there and in Compatibility. Software GL previews alone cannot establish the colours or frame times of the shipping renderer.
+- For a Linux machine without a display, an OpenGL preview can use `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720`. Omit `xvfb-run` on a desktop. On a software renderer keep to one render at a time, Low quality and 960×540 for long captures. The existing `tools/shot.sh` and `tools/turnaround.sh` take the render lock.
+- Before handing out a build, check an export with `tools/check_export.sh godot` on macOS or in Windows Git Bash with the export templates installed. Review the log, the loader-ready message and the exit code. Its macOS path uses `ditto`.
+- `tools/make_builds.sh godot OUT_FOLDER` normally packages the last commit. Use a dedicated output folder with at least 10 GB free. The script clears earlier build outputs there. On macOS it checks the Mac app and starts the Windows **pack** in Godot. Only the Windows Git Bash path starts the unpacked Windows executable. See [Builds](BUILDS.md).
 - `tools/patched_template.sh PROJECT_COPY OUT_FOLDER`: the Mac builds of that copy use Godot's template with safe lamp code for the 2019 Intel MacBooks. `tools/patched_template.sh check Greenfall.zip` says whether a finished build has it. `make_builds.sh` runs both by itself. Any other Godot than 4.7.2 stops with FAIL (checksums). It also applies `tools/patch_engine_window.sh`: on Intel Macs the window shows at once on a first start, in the boot splash colour, instead of after the engine's shaders.
-- Rendered run (screenshots): `xvfb-run -a -s "-screen 0 1280x720x24" godot --path . --rendering-driver opengl3 --resolution 1280x720`
-- Always render with `--rendering-driver opengl3`. Software Vulkan (lavapipe) runs under 1 fps here and gets OOM-killed. One render at a time (`flock /tmp/gf-render.lock ...`; `tools/shot.sh` and `tools/turnaround.sh` take the lock themselves), Low quality, 960x540.
-- Audio errors from ALSA in the container are expected; Godot falls back to the dummy driver.
 
 ## Workflow
-- The round world (SliceOrbit, the globe) is the only game. The flat world was removed (docs/archive/FLAT_REMOVAL.md): there is no `--flat`, and `--orbit` only skips the title screen. Old flat saves are imported once into `user://saves_round` at startup.
-- Planning and status: [TASKS.md](TASKS.md). The old log is `docs/archive/ROADMAP.md`.
-- The user asked that multi-agent workflows be used sparingly (≤6 agents, ask before more).
+
+Use the [current assignment and ownership guide](../AGENTS.md). Outside an explicit team brief, the standing guidance is to use helpers sparingly and ask before exceeding six. The [flat-world removal](archive/FLAT_REMOVAL.md) explains the old names in the code.
 
 ## Verification tools
-- Tests: `tools/run_tests.sh` (GUT, headless, beside the `tools/check_exit.sh` steps, which run one per core and no more than fit into the free memory at 3.5 GB each, `CHECK_EXIT_JOBS=N` sets the number; `RUN_TESTS_SERIAL=1` for one after another). One step: `tools/check_exit.sh --only=walk_map` (`--list` names them; the comment above each `job_NAME` in the script says what it checks). A new step is one function there: `job_NAME() { run NAME -- ...; }`. Never edit either script while it runs (bash reads it as it goes). docs/PERFORMANCE.md "Test time".
+
+- `tools/run_tests.sh` runs two import passes, then GUT and the `tools/check_exit.sh` jobs. Linux runs the suites side by side using a separate GUT data folder. Other platforms run them in sequence. The walk script needs `timeout` with `-k` support. Use `SKIP_ROUNDTRIP=1 tools/run_tests.sh` for GUT alone or `RUN_TESTS_SERIAL=1 tools/run_tests.sh` for a serial full run. Only report the checks that ran.
+- `CHECK_EXIT_JOBS=N` sets the walk concurrency. The default considers cores and free memory. The scripts report to `screenshots/`. Add jobs as `job_NAME` functions in `tools/check_exit.sh`. Never edit a shell script while it runs. See [Performance](PERFORMANCE.md).
 - Speed test (F9 in play; Shift+F9 / `--bench-late`: the same in the late game, a grown town and 26 robots set up in memory; docs/PERFORMANCE.md "The speed test"): a fixed route at the home base, a card with fps, 1% low, longest frame, draw calls, memory and load times, `user://perf_report.json`, a summary on the clipboard; the game is put back as it was. `--bench [--bench-scale=F]` runs it and quits, `--bench-shot=PNG` (rendered) saves the card. `tools/check_bench.sh` (in tools/check_exit.sh; `--fault` must fail).
 - Screenshot: `DELAY=110 tools/shot.sh NAME --orbit --no-intro` (the globe takes a while to build: Low preset, 960x540; log in screenshots/NAME.log). The flat world's `--cam`, `--spawn-pos` and `--spawn-yaw` are gone; on the globe use `--orbit-spawn=x,z` and `--orbit-cam=D,P`.
 - Robots at every upgrade level: `res://tools/robot_tier_board.tscn -- --fresh --quality=2 --out=DIR [--types=scoopie] [--theme=sprout] [--far | --middle | --close=salvage]`, one picture per kind (docs/progress/robot_levels.jpg). After a robot's look changes, run `res://tools/item_pictures.tscn` again for the shop pictures. The Mk I scrap parts: `blender -b --python art/models/robots/build_robot_junk.py`, then `--import` (it reads assets/helpers/*.glb and writes worker_junk.glb and its middle version).

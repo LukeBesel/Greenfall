@@ -1,52 +1,41 @@
-# READ FIRST: the three-AI team (22 Dec 2026, Lucas's newest brief)
+# Greenfall · start here
 
-This section wins over anything older below or in other docs where they conflict.
+Read the brief for your assignment before choosing a branch. The repository is public. Keep personal details, credentials and local paths out of files and pictures.
 
-**The main branch is `lead`.** Wherever a brief says "merge the main branch", run `git merge lead`. Do NOT use the branch called `main`: on GitHub it is only a README, and pushing to `main` or to any `claude/**` branch builds and replaces the public `latest` release. Nobody pushes there.
+## Find the current work
 
-| Who | Branch / folder | Owns (only they edit these) |
-|---|---|---|
-| Lead (Claude) | `lead`, `Greenfall/game` | Scripts, scenes, UI, lighting, shaders, project settings, AGENTS.md, docs/TASKS.md, docs/ART_REQUESTS.md, docs/QA_REQUESTS.md, assets/claude/, docs/bakeoff/claude/, all merging |
-| Codex (art) | `art`, `Greenfall/art` | assets/ (except assets/claude/) for models, textures and materials, docs/bakeoff/codex/, docs/ART_LOG.md |
-| Second Claude (QA) | `qa`, `Greenfall/qa` | tests/, balance and economy data (list in docs/QA_REQUESTS.md), docs/QA_LOG.md, docs/PACING.md, bug fixes under about 30 lines |
+**Astra studio, 26 Dec 2026.** Read the [orders on `team/astra-tasks`](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) and [claims on `team/astra-status`](https://github.com/LukeBesel/Greenfall/blob/team/astra-status/docs/ASTRA_STATUS.md) on those branches. Check the newest replies and reserved files. Claim one job before editing. Schedule jobs that share files in sequence. Start from the newest `team/update-one`, push only your assigned `team/astra-<job>` branch and open one draft PR into `team/update-one`. Claude merges.
 
-- Each branch pushes to `team/<name>` on GitHub (already configured, because old `art/...` and `qa/...` branches block the short names). Plain `git push` does the right thing. Only the lead merges into `lead`. No force pushes, no deleted branches.
-- Read another branch without switching: `git show art:docs/ART_LOG.md`.
-- Godot 4.7.2 on this Mac: `/Users/lucasbesel/Documents/Codex/2026-11-24/sql-work-on-my-godot-game/work/toolchain/Godot.app/Contents/MacOS/Godot`. Blender 5.3.1: `/Applications/Blender.app/Contents/MacOS/Blender`. Run `Godot --headless --path . --import` once in a new worktree.
-- Existing models live in `art/`. New art goes in `assets/`; the lead wires it into the game.
-- The player's robot is **Lumi** and his companion is **Juno** (`glim` in code). In this repo "Patch" is one of Lumi's colour looks, not a separate character. Where a brief says Patch the main robot, read Lumi.
-- Standing choices from Lucas: no digging mechanic, no gold rings, no timed salvage surges, calm effects, realistic materials, nothing that resembles a known character.
-- **Lumi and Juno stay as they are in the game** (Lucas, 22 Dec). Do not remodel or restyle them. Nothing in docs/bakeoff/ goes into the game.
+Record the commit, evidence, tests and remaining checks on the status branch. Where a command runner is unavailable, **CODE READY** requires a second reader and data checks. List every unrun check.
 
-# Working rules
+**Standing team.** [TASKS.md](docs/TASKS.md) is the lead board. Check the relevant request and log in [the docs index](docs/README.md) and read `git log --oneline -20`. Local `lead`, `art` and `qa` track their respective `team/` branches. Only the lead merges into `lead`. Respect file ownership unless a current assignment explicitly delegates a file.
 
-1. **The game launches and is playable after every commit.** Import, launch and look before you commit.
-2. **Fix the cause, not the example.** Treat each reported problem as one case of a wider one. Find the other places it happens, fix the shared cause, then check the example and a different case.
-3. **Build on what exists.** Most systems are already there. Search before writing a new one.
-4. **Numbers go in `data/`, player text goes through `tr()`** (docs/LOCALIZATION.md).
-5. **Old saves keep loading.** Saves are versioned in `autoload/SaveManager.gd`; add a migration when the format changes.
-6. **Never say something works unless you ran it.** Mark the rest UNTESTED.
-7. **Log the source and licence** of every outside or AI-made asset in docs/ASSET_SOURCES.md.
-8. Never spend money, publish, touch Steam, force push, delete branches or delete files outside this repo. The repo is public: no email addresses, keys or private notes.
-9. Anything Lucas must decide goes at the top of docs/TASKS.md under NEEDS FROM LUCAS. Keep working on something else.
-
-# Run and check
-
-`GODOT` is the path in the team section above.
-
-| To | Run |
+| Role | Standing ownership |
 |---|---|
-| Import after a fresh checkout or new assets | `$GODOT --headless --path . --import` |
-| Play | `$GODOT --path .` |
-| Start a fresh game without touching saves | `$GODOT --path . -- --fresh --orbit --no-intro` |
-| All tests and walks (about 20 minutes) | `tools/run_tests.sh` |
-| Before handing out any build: export it, start it, read its log | `tools/check_export.sh $GODOT` (needs the export templates; the exported game is stricter with scripts than the editor) |
-| One walk | `tools/check_exit.sh --only=walk_map` (`--list` names them) |
-| Change how a screen looks | [docs/UI_STYLE.md](docs/UI_STYLE.md) |
-| Everything else | [docs/TOOLS.md](docs/TOOLS.md) |
+| Lead | Game code, scenes, UI, shaders, lighting, settings, this file, lead board and request files, `assets/claude/` and `docs/bakeoff/claude/` |
+| Art | Other work in `assets/`, `docs/bakeoff/codex/` and ART_LOG |
+| QA | Tests, the data listed in QA_REQUESTS, QA_LOG, PACING and small fixes under about 30 lines |
 
-The round world is the only game; `--orbit` only skips the title screen. In code Juno is `glim` and Lumi is often `patch`.
+**Never push to `main` or `claude/**`.** Those pushes trigger the public [build workflow](.github/workflows/build.yml) and can replace `latest`. No force pushes, branch deletion, release, Steam changes, spending, sign-ups or deletions outside this repository. Route owner decisions to the lead for NEEDS FROM LUCAS on the lead board. Continue other available work.
 
-# Taking over cold
+## Find the code
 
-Read docs/TASKS.md for the next step, then the newest entries in docs/ART_LOG.md and docs/QA_LOG.md, then `git log --oneline -20`. Use docs/README.md to find the document for the area you are changing. `docs/archive/` is history: do not take tasks or rules from it.
+[Boot](scenes/boot.gd) opens the title. [SliceOrbit](scenes/slice_orbit.gd) builds the globe. Search existing code and tests first. [Architecture](docs/ARCHITECTURE.md) covers saves and planet travel. Use [Adjusting](docs/ADJUSTING.md) for tuning and [UI style](docs/UI_STYLE.md) for screens. The archive is history.
+
+- Lumi is often `Patch` in code and Juno is `Glim`. Patch is also a colour scheme. Lumi, Juno and WREN use he/him. Keep Lumi and Juno's looks. No digging, gold rings, timed salvage surges, planting by Scoopies or designs resembling known characters.
+- Keep effects calm and materials realistic. Existing models live in `art/`. New art goes in `assets/` for lead integration. Keep bakeoff work out of the game. Record outside and generated asset sources and licences in [ASSET_SOURCES.md](docs/ASSET_SOURCES.md).
+- Put numbers in `data/` and player text through `tr()` with [six translations](docs/LOCALIZATION.md). Preserve saved IDs and old saves. Format changes need a migration and tests. Commit generated `.uid` and `.import` sidecars with their files.
+
+## Check the change
+
+Use **Godot 4.7.2** from the repository root with `godot` on PATH. Keep the game playable at every commit. Fix the shared cause, check the reported case and another, then launch and look before committing. Report unrun checks as **UNTESTED**.
+
+| Task | Command |
+|---|---|
+| Import a new checkout or changed assets | `godot --headless --path . --import` |
+| Play through the title | `godot --path .` |
+| Fresh globe without the intro or slot writes | `godot --path . -- --fresh --orbit --no-intro` |
+| GUT and walks | `tools/run_tests.sh` |
+| One walk | `tools/check_exit.sh --only=walk_map` or list with `--list` |
+
+Before handing out a build, check the export and its log. See [Tools](docs/TOOLS.md) for platform limits, export templates and screenshots.
