@@ -19,6 +19,16 @@ const PLACES: Dictionary = {
 	"near_rime_14": "Weather Hut",
 	"near_anvil_11": "Great Funnel",
 	"near_anvil_14": "Flue Bridge",
+	"near_verdance_2": "Big Wheel",
+	"near_verdance_6": "Lighthouse",
+	"near_ochre_1": "Bucket Wheel",
+	"near_ochre_4": "Sun Mirrors",
+	"near_tidewell_1": "Quay Pump",
+	"near_tidewell_11": "Far Crane",
+	"near_rime_7": "Last Snowcat",
+	"near_rime_10": "Mess Hall",
+	"near_anvil_17": "Roundhouse",
+	"near_anvil_18": "Pipe Orchard",
 }
 
 var _saved: Dictionary
@@ -248,7 +258,7 @@ func test_each_place_has_one_chat_that_names_the_actual_hub_or_landmark() -> voi
 						named = true
 			assert_true(named, tag)
 			assert_true(voices.has("lumi") and voices.has("juno"), tag)
-	assert_eq(found.size(), 10)
+	assert_eq(found.size(), 20)
 
 
 func test_places_require_the_exact_tag_and_juno_and_survive_a_repeat_cycle() -> void:
