@@ -12151,27 +12151,27 @@ msgstr "该唤醒%s了。走这边！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "给 Juno 找到了“%s”。去储物柜试戴吧。"
 
-#: systems/glim/wind_down.gd:46
+#: systems/glim/wind_down.gd:53
 msgid "You can replay the lights along the river from the pause menu."
 msgstr "在暂停菜单里可以重看河边亮灯的那一幕。"
 
-#: systems/glim/wind_down.gd:48
+#: systems/glim/wind_down.gd:55
 msgid "Let's go back to Spring Terraces for sunset, Lumi."
 msgstr "Lumi，我们再去泉水梯田看一次日落吧。"
 
-#: systems/glim/wind_down.gd:50
+#: systems/glim/wind_down.gd:57
 msgid "Fancy a walk along North Quay, Lumi?"
 msgstr "Lumi，去北码头走走吗？"
 
-#: systems/glim/wind_down.gd:53
+#: systems/glim/wind_down.gd:60
 msgid "The pause menu shows Rime the day we landed. Want a look?"
 msgstr "暂停菜单里能看到我们着陆那天的 Rime。想看看吗？"
 
-#: systems/glim/wind_down.gd:55
+#: systems/glim/wind_down.gd:62
 msgid "Want to see the last pour again? It's in the pause menu."
 msgstr "想再看一次最后的浇铸吗？在暂停菜单里就能看到。"
 
-#: systems/glim/wind_down.gd:57
+#: systems/glim/wind_down.gd:64
 msgid "Let's look through our finds, Lumi. Try Codex in the pause menu."
 msgstr "Lumi，一起看看我们的发现吧。打开暂停菜单里的图鉴。"
 
@@ -23742,6 +23742,22 @@ msgstr "小毛线帽"
 #: data/glim.json:tops[halo].name data/style_parts.json:options.head[halo].name
 msgid "Halo"
 msgstr "光环"
+
+#: data/glim_extras.json:lines.1.text
+msgid "Up for a favour? Wake %s."
+msgstr "想帮个忙吗？唤醒%s吧。"
+
+#: data/glim_extras.json:lines.2.text
+msgid "Up for a favour? Wake %s and %s."
+msgstr "想帮个忙吗？唤醒%s和%s吧。"
+
+#: data/glim_extras.json:lines.3.text
+msgid "Up for a favour? Wake %s and %s. %s too."
+msgstr "想帮个忙吗？唤醒%s和%s吧。还有%s。"
+
+#: data/glim_extras.json:lines.4.text
+msgid "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too."
+msgstr "想帮个忙吗？唤醒%s和%s吧。还有%s和%s。"
 
 #: data/goals.json:goals[scoop_15].text
 msgid "Pick up 15 pieces of trash"

@@ -12151,27 +12151,27 @@ msgstr "%sを起こそう。こっちだよ！"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Juno用の「%s」を見つけたよ。ロッカーで試着してみよう。"
 
-#: systems/glim/wind_down.gd:46
+#: systems/glim/wind_down.gd:53
 msgid "You can replay the lights along the river from the pause menu."
 msgstr "ポーズメニューから、川沿いの明かりをもう一度見られるよ。"
 
-#: systems/glim/wind_down.gd:48
+#: systems/glim/wind_down.gd:55
 msgid "Let's go back to Spring Terraces for sunset, Lumi."
 msgstr "Lumi、夕日を見にもう一度、泉の段々畑へ行こう。"
 
-#: systems/glim/wind_down.gd:50
+#: systems/glim/wind_down.gd:57
 msgid "Fancy a walk along North Quay, Lumi?"
 msgstr "Lumi、北の岸壁を散歩しない？"
 
-#: systems/glim/wind_down.gd:53
+#: systems/glim/wind_down.gd:60
 msgid "The pause menu shows Rime the day we landed. Want a look?"
 msgstr "ポーズメニューで、着陸した日のRimeを見られるよ。見てみる？"
 
-#: systems/glim/wind_down.gd:55
+#: systems/glim/wind_down.gd:62
 msgid "Want to see the last pour again? It's in the pause menu."
 msgstr "最後の出湯をもう一度見る？ポーズメニューから見られるよ。"
 
-#: systems/glim/wind_down.gd:57
+#: systems/glim/wind_down.gd:64
 msgid "Let's look through our finds, Lumi. Try Codex in the pause menu."
 msgstr "Lumi、見つけたものを振り返ろう。ポーズメニューの図鑑を開いてね。"
 
@@ -23742,6 +23742,22 @@ msgstr "ちいさなニット帽"
 #: data/glim.json:tops[halo].name data/style_parts.json:options.head[halo].name
 msgid "Halo"
 msgstr "天使の輪"
+
+#: data/glim_extras.json:lines.1.text
+msgid "Up for a favour? Wake %s."
+msgstr "手を貸そうか？%sを目覚めさせよう。"
+
+#: data/glim_extras.json:lines.2.text
+msgid "Up for a favour? Wake %s and %s."
+msgstr "手を貸そうか？%sと%sを目覚めさせよう。"
+
+#: data/glim_extras.json:lines.3.text
+msgid "Up for a favour? Wake %s and %s. %s too."
+msgstr "手を貸そうか？%sと%sを目覚めさせよう。%sもね。"
+
+#: data/glim_extras.json:lines.4.text
+msgid "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too."
+msgstr "手を貸そうか？%sと%sを目覚めさせよう。%sと%sもね。"
 
 #: data/goals.json:goals[scoop_15].text
 msgid "Pick up 15 pieces of trash"

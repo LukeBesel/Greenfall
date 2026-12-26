@@ -1,7 +1,8 @@
 extends RefCounted
-## Once a world has shown its restoration, suggest something that stays
-## available even on a complete save. No new goal, prize or save field.
+## Suggest a place to visit after the story. After a full restoration,
+## offer the replay or credits line first.
 ## GlimGuide owns the actual delivery, quiet checks and spoken cue history.
+const ExtraBases := preload("res://systems/glim/extra_bases.gd")
 
 
 static func offer(card: Objectives, cue: Dictionary, said: Dictionary) -> Dictionary:
@@ -17,12 +18,16 @@ static func offer(card: Objectives, cue: Dictionary, said: Dictionary) -> Dictio
 	var ending := k == 0 and (Homeward.done() or (VerdanceEnding.seen() and Homeward.ends_here()))
 	var key := "credits" if ending else str(Homeward.planet_def(k).get("id", ""))
 	var id := "wind_down/" + key
-	if said.has(id) or (not ending and not Homeward.restored(k)):
-		return cue
+	var replay := ending or Homeward.restored(k)
+	var extra: Dictionary = {}
+	if not replay or said.has(id):
+		extra = ExtraBases.cue(card, k, said)
+		if extra.is_empty():
+			return cue
 	var world := card.world
 	if not is_instance_valid(world) or Homeward.beat_done(Homecoming.CREDITS_DUE) or CreditsRoll.playing > 0:
 		return cue
-	if not ending:
+	if not ending and replay:
 		# This is the pause menu's own test. Landing, the film and WREN's
 		# title can still be ahead when a crew finishes the last hex off planet.
 		if not LookBack.can_watch_again(world) or Homeward.beat_done(Homeward.SYSTEM_VOICE_DUE):
@@ -34,6 +39,8 @@ static func offer(card: Objectives, cue: Dictionary, said: Dictionary) -> Dictio
 	var chat := world.get_node_or_null("Banter") as Banter
 	if chat and (not chat.playing.is_empty() or not chat.scene_free()):
 		return cue
+	if not extra.is_empty():
+		return extra
 	var text := _line(key)
 	if text.is_empty():
 		return cue

@@ -12174,27 +12174,27 @@ msgstr "[Ţîmé ţô ŵàķé ţĥé %s. Ŕîĝĥţ ţĥîš ŵàý! ~~~~~~~~~~
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "[Fôûñð %s ƒôŕ Ĵûñô. Ţŕý îţ ôñ àţ ţĥé Ļôçķéŕ. ~~~~~~~~~~~~]"
 
-#: systems/glim/wind_down.gd:46
+#: systems/glim/wind_down.gd:53
 msgid "You can replay the lights along the river from the pause menu."
 msgstr "[Ýôû çàñ ŕéþļàý ţĥé ļîĝĥţš àļôñĝ ţĥé ŕîvéŕ ƒŕôm ţĥé þàûšé méñû. ~~~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/wind_down.gd:48
+#: systems/glim/wind_down.gd:55
 msgid "Let's go back to Spring Terraces for sunset, Lumi."
 msgstr "[Ļéţ'š ĝô bàçķ ţô Šþŕîñĝ Ţéŕŕàçéš ƒôŕ šûñšéţ, Ļûmî. ~~~~~~~~~~~~~~~]"
 
-#: systems/glim/wind_down.gd:50
+#: systems/glim/wind_down.gd:57
 msgid "Fancy a walk along North Quay, Lumi?"
 msgstr "[Fàñçý à ŵàļķ àļôñĝ Ñôŕţĥ Qûàý, Ļûmî? ~~~~~~~~~~]"
 
-#: systems/glim/wind_down.gd:53
+#: systems/glim/wind_down.gd:60
 msgid "The pause menu shows Rime the day we landed. Want a look?"
 msgstr "[Ţĥé þàûšé méñû šĥôŵš Ŕîmé ţĥé ðàý ŵé ļàñðéð. Ŵàñţ à ļôôķ? ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/wind_down.gd:55
+#: systems/glim/wind_down.gd:62
 msgid "Want to see the last pour again? It's in the pause menu."
 msgstr "[Ŵàñţ ţô šéé ţĥé ļàšţ þôûŕ àĝàîñ? Îţ'š îñ ţĥé þàûšé méñû. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/glim/wind_down.gd:57
+#: systems/glim/wind_down.gd:64
 msgid "Let's look through our finds, Lumi. Try Codex in the pause menu."
 msgstr "[Ļéţ'š ļôôķ ţĥŕôûĝĥ ôûŕ ƒîñðš, Ļûmî. Ţŕý Çôðéx îñ ţĥé þàûšé méñû. ~~~~~~~~~~~~~~~~~~~]"
 
@@ -23773,6 +23773,22 @@ msgstr "[Ļîţţļé Béàñîé ~~]"
 #: data/glim.json:tops[halo].name data/style_parts.json:options.head[halo].name
 msgid "Halo"
 msgstr "[Ĥàļô ~]"
+
+#: data/glim_extras.json:lines.1.text
+msgid "Up for a favour? Wake %s."
+msgstr "[Ûþ ƒôŕ à ƒàvôûŕ? Ŵàķé %s. ~~~~~~]"
+
+#: data/glim_extras.json:lines.2.text
+msgid "Up for a favour? Wake %s and %s."
+msgstr "[Ûþ ƒôŕ à ƒàvôûŕ? Ŵàķé %s àñð %s. ~~~~~~~~]"
+
+#: data/glim_extras.json:lines.3.text
+msgid "Up for a favour? Wake %s and %s. %s too."
+msgstr "[Ûþ ƒôŕ à ƒàvôûŕ? Ŵàķé %s àñð %s. %s ţôô. ~~~~~~~~~~~]"
+
+#: data/glim_extras.json:lines.4.text
+msgid "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too."
+msgstr "[Ûþ ƒôŕ à ƒàvôûŕ? Ŵàķé %s àñð %s. Ţĥé çŕéŵš àţ %s àñð %s ñééð à ĥàñð ţôô. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/goals.json:goals[scoop_15].text
 msgid "Pick up 15 pieces of trash"

@@ -11750,27 +11750,27 @@ msgstr ""
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr ""
 
-#: systems/glim/wind_down.gd:46
+#: systems/glim/wind_down.gd:53
 msgid "You can replay the lights along the river from the pause menu."
 msgstr ""
 
-#: systems/glim/wind_down.gd:48
+#: systems/glim/wind_down.gd:55
 msgid "Let's go back to Spring Terraces for sunset, Lumi."
 msgstr ""
 
-#: systems/glim/wind_down.gd:50
+#: systems/glim/wind_down.gd:57
 msgid "Fancy a walk along North Quay, Lumi?"
 msgstr ""
 
-#: systems/glim/wind_down.gd:53
+#: systems/glim/wind_down.gd:60
 msgid "The pause menu shows Rime the day we landed. Want a look?"
 msgstr ""
 
-#: systems/glim/wind_down.gd:55
+#: systems/glim/wind_down.gd:62
 msgid "Want to see the last pour again? It's in the pause menu."
 msgstr ""
 
-#: systems/glim/wind_down.gd:57
+#: systems/glim/wind_down.gd:64
 msgid "Let's look through our finds, Lumi. Try Codex in the pause menu."
 msgstr ""
 
@@ -23249,6 +23249,22 @@ msgstr ""
 
 #: data/glim.json:tops[halo].name data/style_parts.json:options.head[halo].name
 msgid "Halo"
+msgstr ""
+
+#: data/glim_extras.json:lines.1.text
+msgid "Up for a favour? Wake %s."
+msgstr ""
+
+#: data/glim_extras.json:lines.2.text
+msgid "Up for a favour? Wake %s and %s."
+msgstr ""
+
+#: data/glim_extras.json:lines.3.text
+msgid "Up for a favour? Wake %s and %s. %s too."
+msgstr ""
+
+#: data/glim_extras.json:lines.4.text
+msgid "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too."
 msgstr ""
 
 #: data/goals.json:goals[scoop_15].text

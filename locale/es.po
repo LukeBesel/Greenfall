@@ -12177,27 +12177,27 @@ msgstr "Es hora de despertar: %s. ¡Por aquí!"
 msgid "Found %s for Juno. Try it on at the Locker."
 msgstr "Has encontrado %s para Juno. Pruébaselo en la Taquilla."
 
-#: systems/glim/wind_down.gd:46
+#: systems/glim/wind_down.gd:53
 msgid "You can replay the lights along the river from the pause menu."
 msgstr "En el menú de pausa puedes volver a ver las luces junto al río."
 
-#: systems/glim/wind_down.gd:48
+#: systems/glim/wind_down.gd:55
 msgid "Let's go back to Spring Terraces for sunset, Lumi."
 msgstr "Volvamos a las Terrazas del Manantial al atardecer, Lumi."
 
-#: systems/glim/wind_down.gd:50
+#: systems/glim/wind_down.gd:57
 msgid "Fancy a walk along North Quay, Lumi?"
 msgstr "¿Damos un paseo por el Muelle Norte, Lumi?"
 
-#: systems/glim/wind_down.gd:53
+#: systems/glim/wind_down.gd:60
 msgid "The pause menu shows Rime the day we landed. Want a look?"
 msgstr "El menú de pausa muestra Rime el día que aterrizamos. ¿Lo vemos?"
 
-#: systems/glim/wind_down.gd:55
+#: systems/glim/wind_down.gd:62
 msgid "Want to see the last pour again? It's in the pause menu."
 msgstr "¿Quieres volver a ver la última colada? Está en el menú de pausa."
 
-#: systems/glim/wind_down.gd:57
+#: systems/glim/wind_down.gd:64
 msgid "Let's look through our finds, Lumi. Try Codex in the pause menu."
 msgstr "Veamos lo que encontramos, Lumi. Abre el Códice en el menú de pausa."
 
@@ -23776,6 +23776,22 @@ msgstr "Gorrito"
 #: data/glim.json:tops[halo].name data/style_parts.json:options.head[halo].name
 msgid "Halo"
 msgstr "Aureola"
+
+#: data/glim_extras.json:lines.1.text
+msgid "Up for a favour? Wake %s."
+msgstr "¿Un favor, Lumi? Despierta la base %s."
+
+#: data/glim_extras.json:lines.2.text
+msgid "Up for a favour? Wake %s and %s."
+msgstr "¿Un favor? Despierta las bases %s y %s."
+
+#: data/glim_extras.json:lines.3.text
+msgid "Up for a favour? Wake %s and %s. %s too."
+msgstr "¿Un favor? Despierta las bases %s y %s. También la base %s."
+
+#: data/glim_extras.json:lines.4.text
+msgid "Up for a favour? Wake %s and %s. The crews at %s and %s need a hand too."
+msgstr "¿Un favor? Despierta las bases %s y %s. También las bases %s y %s."
 
 #: data/goals.json:goals[scoop_15].text
 msgid "Pick up 15 pieces of trash"
