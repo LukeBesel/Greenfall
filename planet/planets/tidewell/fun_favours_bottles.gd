@@ -18,7 +18,7 @@ var _horn: Node3D
 var _paddle: Node3D
 var _bottles: Array[Node3D] = []
 var _swing: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0]
-var _t: float = 0.0
+var _clock: float = 0.0
 var _playing: bool = false
 var _wind: float = 6.0
 
@@ -153,13 +153,13 @@ func poll(dt: float) -> void:
 
 
 func _process(delta: float) -> void:
-	_t += delta
+	_clock += delta
 	if _paddle != null and is_done():
-		_paddle.rotation.x += delta * (1.6 + 0.7 * sin(_t * 0.4))
+		_paddle.rotation.x += delta * (1.6 + 0.7 * sin(_clock * 0.4))
 	for k: int in _bottles.size():
 		if _swing[k] > 0.004:
 			_swing[k] *= exp(-0.9 * delta)
-			_bottles[k].rotation.x = sin(_t * 5.2 + k) * 0.2 * _swing[k]
+			_bottles[k].rotation.x = sin(_clock * 5.2 + k) * 0.2 * _swing[k]
 
 
 func demo(p: Node) -> void:
