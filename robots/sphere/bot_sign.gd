@@ -7,8 +7,8 @@ extends MeshInstance3D
 ## every change is a soft one.
 
 const SHADER := preload("res://robots/sphere/bot_sign.gdshader")
-const DOT_M := 0.30
-const HELP_M := 1.3     # a "!" is this much larger
+const DOT_M := 0.36
+const HELP_M := 1.25    # a "!" is this much larger
 const TURN := 0.7       # rad/s of the ring at work
 const SOFT := 5.0       # how quickly it changes
 const PROBLEM := Color(1.0, 0.47, 0.22)
@@ -42,8 +42,8 @@ func show_as(job: String, state: int, color: Color) -> void:
 	var rests: bool = state == CrewTalk.IDLE
 	_to["mark"] = 1.0 if state == CrewTalk.HELP else 0.0
 	_to["open"] = 1.0 if state == CrewTalk.WORK else 0.0
-	_to["core"] = 0.35 if rests else 1.0
-	_to["level"] = 0.45 if rests else (1.0 if state != CrewTalk.MOVE else 0.75)
+	_to["core"] = 0.65 if rests else 1.0
+	_to["level"] = 0.7 if rests else (1.0 if state != CrewTalk.MOVE else 0.75)
 
 
 ## One step of its slow change. `delta` large: at once.

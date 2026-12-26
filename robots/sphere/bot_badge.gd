@@ -31,7 +31,7 @@ var _ranks: Node3D
 static var _pip_tex: ImageTexture
 const RANK_GAP: float = 0.17  # [v7look] metres between pips in the row
 const PIP_PX: float = 0.0048  # [v7look] a 32 px diamond is about 15 cm
-const LAMP_UP: float = 0.07  ## the dot over its place, clear of the pips
+const LAMP_UP: float = 0.10  ## the dot over its place, clear of the pips
 const MARK_M: float = 0.32  ## the mark's plate across
 const MARK_UP: float = 0.1  ## and how far it stands over the lamp's place, clear of the pips
 const GLYPH_UP_MARK: float = 0.53  ## the "!" over a mark, clear of it

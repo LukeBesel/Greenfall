@@ -72,7 +72,7 @@ func _run() -> void:
 		for b: Node3D in badges:
 			var lamp: Node3D = b.get("_lamp")
 			lamp.set("visible", true)
-			var half: float = 0.149 * lamp.scale.x
+			var half: float = 0.179 * lamp.scale.x
 			for k: int in 80:
 				var s := -1.0 + 2.0 * float(k % 20) / 19.0
 				var p: Vector2 = [Vector2(s, 1), Vector2(s, -1), Vector2(1, s), Vector2(-1, s)][k / 20] * half

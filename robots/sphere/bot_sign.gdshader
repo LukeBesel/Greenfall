@@ -3,6 +3,8 @@ shader_type spatial;
 // clear at its rim (alpha 0 from r = 1), so its square never shows.
 render_mode unshaded, cull_disabled, shadows_disabled, fog_disabled, depth_draw_never;
 
+const float GAIN = 1.2;       // the game's tone curve takes this much off an unlit colour
+
 uniform vec4 tint : source_color = vec4(0.475, 0.914, 0.969, 1.0);
 uniform vec4 glass : source_color = vec4(0.012, 0.045, 0.065, 0.62);
 uniform int heart = 0;       // the light in the lens: 0 round, 1 square, 2 diamond, 3 triangle, 4 drop, 5 bar, 6 cross
@@ -55,17 +57,19 @@ void fragment() {
 	float inner = line(r - 0.54, 0.012, px) * 0.35;
 	float lens = 1.0 - smoothstep(0.72 - px, 0.72 + px, r);
 	float shine = lens * smoothstep(0.50, 0.0, length(p - vec2(-0.18, 0.26))) * 0.14 * (1.0 - mark);
-	float light = (1.0 - smoothstep(-px, px, shape(p))) * core * (1.0 - mark);
+	// Small on the screen, thin lines would drown in the dark glass: the light grows into the lens instead.
+	float far = smoothstep(0.04, 0.11, px);
+	float light = max(1.0 - smoothstep(-px, px, shape(p)), far * (1.0 - smoothstep(0.52 - px, 0.52 + px, r))) * core * (1.0 - mark);
 	float bang = 1.0 - smoothstep(-px, px, box(p - vec2(0.0, 0.13), vec2(0.085, 0.29), 0.07));
 	bang = max(bang, 1.0 - smoothstep(0.10 - px, 0.10 + px, length(p - vec2(0.0, -0.36))));
 	float a = clamp(max(max(ring, inner) * level, light) + shine, 0.0, 1.0);
 	a = mix(a, max(ring, lens * (1.0 - bang)), mark);
-	float under = lens * mix(glass.a, 1.0, mark * bang);
+	float under = lens * mix(glass.a * (1.0 - 0.5 * far), 1.0, mark * bang);
 	float glow = (exp(-abs(r - 0.72) * 11.0) * 0.18 * level + exp(-r * 5.0) * 0.30 * core * (1.0 - mark)) * (1.0 - smoothstep(0.85, 1.0, r));
 	float alpha = a + (1.0 - a) * under;
 	vec3 col = tint.rgb * a + glass.rgb * under * (1.0 - a);
 	float h = glow * (1.0 - alpha);
-	ALBEDO = (col + tint.rgb * h) / max(alpha + h, 0.001);
+	ALBEDO = (col + tint.rgb * h) / max(alpha + h, 0.001) * GAIN;
 	// Whatever is drawn above, nothing is left at the rim of the card.
 	ALPHA = clamp(alpha + h, 0.0, 1.0) * (1.0 - smoothstep(0.90, 1.0, r));
 }
