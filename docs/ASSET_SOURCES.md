@@ -7,7 +7,7 @@ docs/reference/world_target.jpg and lumi_concept.png are exact copies of art/con
 
 The geometry, paint, LODs and proof-sheet tools in `assets/junk/field/` are original Greenfall work. Each GLB has its editable design at `source/<planet>.mjs` and the shared workshop functions in `source/field_kit.mjs`. There is no intermediate Blender file. The in-game material is the project's `art/shaders/salvage_models.gdshader` with the original transfers in `art/salvage_decals.gd` and two existing [Poly Haven Rusty Metal 02](https://polyhaven.com/a/rusty_metal_02) maps (diffuse and ARM, CC0). No new external files.
 
-From that source folder, `node rime.mjs` rebuilds the nine pieces of Rime survey equipment. Then `node rime_review.mjs` checks the packed meshes and draws the close and reduced sheets. Use Node 22.2 or later. These are offline geometry proofs. The imported materials and pile placement need a separate Godot check.
+From that source folder, `node rime.mjs` rebuilds the nine pieces of Rime survey equipment. Then `node rime_review.mjs` checks the packed meshes and draws the close and reduced sheets. Use Node 22.2 or later. The before-and-after pairs use the existing CC0 Poly Haven source meshes in `art/vendor/polyhaven/models/`, listed by folder in `source/rime_review.mjs`. Each pair shares its angle, scale and clay finish. These are offline geometry proofs. The imported materials and pile placement need a separate Godot check.
 
 ## December 11 · hidden records
 

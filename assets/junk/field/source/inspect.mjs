@@ -5,7 +5,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { deflateSync, crc32 } from "node:zlib";
 import { Piece, add, sub, mul, dot, cross, unit, up, each } from "./field_kit.mjs";
 
-function readField(bytes) {
+export function readField(bytes) {
   const data=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);
   const word=at=>data.getUint32(at,true);
   if (word(0)!==0x46546c67 || word(4)!==2 || word(8)!==bytes.length || word(16)!==0x4e4f534a)
@@ -190,7 +190,7 @@ function backing(m) {
 }
 
 // Orthographic depth and shadow passes followed by a studio lighting pass.
-function render(m,width,height,direction=[0.5,0.45,1],options={}) {
+export function render(m,width,height,direction=[0.5,0.45,1],options={}) {
   const smooth=options.samples||2,W=width*smooth,H=height*smooth;
   const view=unit(direction), light=unit(options.light||[-0.58,1,0.57]), side=unit(cross(up,view)), roof=cross(view,side);
   const mid=m.bounds()[1][1]*0.41, ctr=[0,mid,0];
@@ -307,7 +307,7 @@ function render(m,width,height,direction=[0.5,0.45,1],options={}) {
 }
 
 // Node 22.2+ provides PNG's CRC and zlib stream. No external dependencies.
-function png(width,height,rgb) {
+export function png(width,height,rgb) {
   const u32=val=>{const b=Buffer.alloc(4); b.writeUInt32BE(val); return b;};
   const chunk=(tag,payload)=>{
     const body=Buffer.concat([Buffer.from(tag),payload]);
