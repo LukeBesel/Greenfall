@@ -8430,9 +8430,9 @@ msgstr "パーツ探査機は注文済み。"
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "あと1分で完成。待つあいだも片づけを続けよう。"
 
-#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
-msgid "%s ready! Release it at the Bot Bay."
-msgstr "%sが完成！ボットベイで出発させよう。"
+#: robots/sphere/sphere_fleet.gd:181
+msgid "%s is ready. Open the Bot Bay where you placed the order."
+msgstr "%sが完成。注文したボットベイを開こう。"
 
 #: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -8921,8 +8921,8 @@ msgid "A seed tin! The Settlers left it here, long ago."
 msgstr "種の缶だ！ずっと昔、入植者たちがここに残していったんだ。"
 
 #: story/first_seed.gd:18
-msgid "Nothing grows here on its own any more. Somebody has to plant it."
-msgstr "ここではもう、何も自然には育たない。誰かが植えなきゃ。"
+msgid "Grass comes back in the sunlight. Somebody has to plant this seed."
+msgstr "日の光で草はまた生える。この種は誰かが植えなきゃ。"
 
 #: story/first_seed.gd:19
 msgid "That somebody is you, Lumi. You kept our garden alive."
@@ -9398,6 +9398,10 @@ msgstr "掃除を続けよう。ロボットが完成したら戻ってきてね
 #: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%sを出発させる"
+
+#: story/objectives.gd:1783
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%sが完成！ボットベイで出発させよう。"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:790 ui/system_map.gd:948
@@ -18920,8 +18924,8 @@ msgid "Repair Juno"
 msgstr "Junoを直す"
 
 #: data/camp.json:builds.glim.desc
-msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
-msgstr "ポッドにつかまっていた、小さなランタンのロボット。直すと、ついてきて道を照らしてくれる。"
+msgid "Juno lights the way. Ask him to scan the ground for trash you missed."
+msgstr "Junoが道を照らしてくれる。地面をスキャンして、見落としたゴミを探してもらおう。"
 
 #: data/camp.json:builds.camera_bot.name
 msgid "Blink"
@@ -30201,8 +30205,8 @@ msgid "Hums little tunes while it works."
 msgstr "働きながら小さな歌を口ずさむ。"
 
 #: data/robots.json:types[scoopie].desc
-msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
-msgstr "小さなそうじロボット。ヘックスのゴミを拾い、ベールを残していく。"
+msgid "Picks up trash and makes bales. You can carry them to the scale."
+msgstr "ゴミを拾ってベールにする。ベールは自分ではかりへ運べる。"
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
@@ -30217,8 +30221,8 @@ msgid "x"
 msgstr "x"
 
 #: data/robots.json:types[haulbug].desc
-msgid "A fork cart. It carries bales to the scale."
-msgstr "フォークカート。ベールをはかりへ運ぶ。"
+msgid "Carries the crew's bales to the scale. It can pick up yours from the ground, too."
+msgstr "仲間のベールをはかりへ運ぶ。Lumiが地面に置いたベールも拾ってくれる。"
 
 #: data/robots.json:types[finder].desc
 msgid "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find."
@@ -33906,8 +33910,8 @@ msgid "Baler"
 msgstr "ベーラー"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-msgstr "どこでもベールを作れる。チェックマークが出た時に圧縮すると、はかりで一番多く稼げる。"
+msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+msgstr "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりで売ろう。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33922,8 +33926,8 @@ msgid "Chest Size"
 msgstr "収納容量"
 
 #: data/upgrades.json:upgrades[compartment_size].desc
-msgid "A bigger chest. Fewer trips to the bin."
-msgstr "収納を拡張。ゴミ箱への往復が減る。"
+msgid "Hold more loose trash between trips to the bin."
+msgstr "収納に入るゴミが増えて、ゴミ箱への往復が減る。"
 
 #: data/upgrades.json:upgrades[scoop_width].name
 msgid "Scoop Width"
@@ -47695,6 +47699,24 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
+#~ msgstr "ここではもう、何も自然には育たない。誰かが植えなきゃ。"
+
+#~ msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
+#~ msgstr "ポッドにつかまっていた、小さなランタンのロボット。直すと、ついてきて道を照らしてくれる。"
+
+#~ msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
+#~ msgstr "小さなそうじロボット。ヘックスのゴミを拾い、ベールを残していく。"
+
+#~ msgid "A fork cart. It carries bales to the scale."
+#~ msgstr "フォークカート。ベールをはかりへ運ぶ。"
+
+#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+#~ msgstr "どこでもベールを作れる。チェックマークが出た時に圧縮すると、はかりで一番多く稼げる。"
+
+#~ msgid "A bigger chest. Fewer trips to the bin."
+#~ msgstr "収納を拡張。ゴミ箱への往復が減る。"
 
 #~ msgid "Your load stays on %s. Parts travel with you."
 #~ msgstr "荷物は%sに残る。パーツは持っていけるよ。"

@@ -8439,9 +8439,9 @@ msgstr "Ein Teilefinder ist schon bestellt."
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "Fertig in 1 Min. Räum so lange weiter auf."
 
-#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
-msgid "%s ready! Release it at the Bot Bay."
-msgstr "%s ist fertig! Schick den Roboter in der Bot-Bucht los."
+#: robots/sphere/sphere_fleet.gd:181
+msgid "%s is ready. Open the Bot Bay where you placed the order."
+msgstr "%s ist fertig. Öffne die Bot-Bucht, in der du bestellt hast."
 
 #: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -8930,8 +8930,8 @@ msgid "A seed tin! The Settlers left it here, long ago."
 msgstr "Eine Samendose! Die Siedler haben sie vor langer Zeit hier gelassen."
 
 #: story/first_seed.gd:18
-msgid "Nothing grows here on its own any more. Somebody has to plant it."
-msgstr "Hier wächst nichts mehr von allein. Jemand muss die Samen einpflanzen."
+msgid "Grass comes back in the sunlight. Somebody has to plant this seed."
+msgstr "Im Sonnenlicht wächst das Gras wieder. Jemand muss diesen Samen einpflanzen."
 
 #: story/first_seed.gd:19
 msgid "That somebody is you, Lumi. You kept our garden alive."
@@ -9407,6 +9407,10 @@ msgstr "Räum weiter auf. Komm zurück, wenn dein Roboter fertig ist."
 #: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "%s losschicken"
+
+#: story/objectives.gd:1783
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%s ist fertig! Schick den Roboter in der Bot-Bucht los."
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:790 ui/system_map.gd:948
@@ -18954,8 +18958,8 @@ msgid "Repair Juno"
 msgstr "Juno reparieren"
 
 #: data/camp.json:builds.glim.desc
-msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
-msgstr "Der kleine Laternenroboter, der sich an deiner Kapsel festgehalten hat. Repariert folgt er dir und leuchtet dir den Weg."
+msgid "Juno lights the way. Ask him to scan the ground for trash you missed."
+msgstr "Juno leuchtet dir den Weg. Lass ihn den Boden nach übersehenem Müll absuchen."
 
 #: data/camp.json:builds.camera_bot.name
 msgid "Blink"
@@ -30235,8 +30239,8 @@ msgid "Hums little tunes while it works."
 msgstr "Summt bei der Arbeit kleine Melodien."
 
 #: data/robots.json:types[scoopie].desc
-msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
-msgstr "Ein kleiner Putzer. Er sammelt den Müll in einem Hexfeld auf und hinterlässt Ballen."
+msgid "Picks up trash and makes bales. You can carry them to the scale."
+msgstr "Sammelt Müll und presst ihn zu Ballen. Du kannst sie zur Waage tragen."
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
@@ -30251,8 +30255,8 @@ msgid "x"
 msgstr "x"
 
 #: data/robots.json:types[haulbug].desc
-msgid "A fork cart. It carries bales to the scale."
-msgstr "Ein Gabelwagen. Er bringt Ballen zur Waage."
+msgid "Carries the crew's bales to the scale. It can pick up yours from the ground, too."
+msgstr "Bringt die Ballen der Crew zur Waage. Auch deine Ballen kann der Haul Bug vom Boden aufheben."
 
 #: data/robots.json:types[finder].desc
 msgid "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find."
@@ -33940,8 +33944,8 @@ msgid "Baler"
 msgstr "Ballenpresse"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-msgstr "Mach überall Ballen. Drück beim Häkchen, dann bringt der Ballen an der Waage am meisten."
+msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+msgstr "Presse Müll zu Ballen. Beim Häkchen gibt’s einen Bonus. Verkaufe die Ballen an der Waage neben der Tonne."
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33956,8 +33960,8 @@ msgid "Chest Size"
 msgstr "Brustfachgröße"
 
 #: data/upgrades.json:upgrades[compartment_size].desc
-msgid "A bigger chest. Fewer trips to the bin."
-msgstr "Ein größeres Brustfach. Weniger Wege zur Tonne."
+msgid "Hold more loose trash between trips to the bin."
+msgstr "Mehr loser Müll passt ins Brustfach. Du musst seltener zur Tonne."
 
 #: data/upgrades.json:upgrades[scoop_width].name
 msgid "Scoop Width"
@@ -47729,6 +47733,24 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
+#~ msgstr "Hier wächst nichts mehr von allein. Jemand muss die Samen einpflanzen."
+
+#~ msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
+#~ msgstr "Der kleine Laternenroboter, der sich an deiner Kapsel festgehalten hat. Repariert folgt er dir und leuchtet dir den Weg."
+
+#~ msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
+#~ msgstr "Ein kleiner Putzer. Er sammelt den Müll in einem Hexfeld auf und hinterlässt Ballen."
+
+#~ msgid "A fork cart. It carries bales to the scale."
+#~ msgstr "Ein Gabelwagen. Er bringt Ballen zur Waage."
+
+#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+#~ msgstr "Mach überall Ballen. Drück beim Häkchen, dann bringt der Ballen an der Waage am meisten."
+
+#~ msgid "A bigger chest. Fewer trips to the bin."
+#~ msgstr "Ein größeres Brustfach. Weniger Wege zur Tonne."
 
 #~ msgid "Your load stays on %s. Parts travel with you."
 #~ msgstr "Deine Ladung bleibt auf %s. Teile reisen mit."

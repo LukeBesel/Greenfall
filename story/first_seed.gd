@@ -15,7 +15,7 @@ const LINES: Array[Array] = [
 	# [v10pace] Five short lines (was eight, 44 s of lore): critic 15, 16 WREN lines in 3 minutes round the seed.
 	["Wait. Hold it up to the light.", 3.5],
 	["A seed tin! The Settlers left it here, long ago.", 4.5],
-	["Nothing grows here on its own any more. Somebody has to plant it.", 5.0],
+	["Grass comes back in the sunlight. Somebody has to plant this seed.", 5.0],
 	["That somebody is you, Lumi. You kept our garden alive.", 4.5],
 	["Find clean ground. Plant the seed. Then water it.", 5.0],
 ]

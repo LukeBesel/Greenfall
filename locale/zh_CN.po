@@ -8430,9 +8430,9 @@ msgstr "你已经订购了零件搜寻机器人。"
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "1 分钟后就绪。等待时可以继续清理。"
 
-#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
-msgid "%s ready! Release it at the Bot Bay."
-msgstr "%s 已就绪！在机器人舱放它出来。"
+#: robots/sphere/sphere_fleet.gd:181
+msgid "%s is ready. Open the Bot Bay where you placed the order."
+msgstr "%s 已就绪。请打开下单时用的机器人舱。"
 
 #: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -8921,8 +8921,8 @@ msgid "A seed tin! The Settlers left it here, long ago."
 msgstr "一个种子罐！很久以前，定居者把它留在了这里。"
 
 #: story/first_seed.gd:18
-msgid "Nothing grows here on its own any more. Somebody has to plant it."
-msgstr "这里再也不会自己长出东西了。得有人把它种下去。"
+msgid "Grass comes back in the sunlight. Somebody has to plant this seed."
+msgstr "有了阳光，草就会重新长出来。这粒种子得有人种下去。"
 
 #: story/first_seed.gd:19
 msgid "That somebody is you, Lumi. You kept our garden alive."
@@ -9398,6 +9398,10 @@ msgstr "继续清理吧。机器人造好后再回来。"
 #: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "放出 %s"
+
+#: story/objectives.gd:1783
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "%s 已就绪！在机器人舱放它出来。"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:790 ui/system_map.gd:948
@@ -18920,8 +18924,8 @@ msgid "Repair Juno"
 msgstr "修好 Juno"
 
 #: data/camp.json:builds.glim.desc
-msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
-msgstr "那个一直抓着你逃生舱的小灯笼机器人。修好后，他会跟着你，为你照路。"
+msgid "Juno lights the way. Ask him to scan the ground for trash you missed."
+msgstr "Juno 会为你照路。让他扫描地面，找出你漏掉的垃圾。"
 
 #: data/camp.json:builds.camera_bot.name
 msgid "Blink"
@@ -30201,8 +30205,8 @@ msgid "Hums little tunes while it works."
 msgstr "干活时哼着小调。"
 
 #: data/robots.json:types[scoopie].desc
-msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
-msgstr "小型清洁机器人。它捡起一个六角格里的垃圾，并留下捆包。"
+msgid "Picks up trash and makes bales. You can carry them to the scale."
+msgstr "捡起垃圾，压成捆包。你可以把捆包搬到磅秤上。"
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
@@ -30217,8 +30221,8 @@ msgid "x"
 msgstr "x"
 
 #: data/robots.json:types[haulbug].desc
-msgid "A fork cart. It carries bales to the scale."
-msgstr "一辆叉车。它把捆包运到磅秤上。"
+msgid "Carries the crew's bales to the scale. It can pick up yours from the ground, too."
+msgstr "把队伍打好的捆包运到磅秤上。也能捡起你放在地上的捆包。"
 
 #: data/robots.json:types[finder].desc
 msgid "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find."
@@ -33906,8 +33910,8 @@ msgid "Baler"
 msgstr "打包机"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-msgstr "随时随地都能压捆包。出现对勾时按下，捆包在磅秤上最值钱。"
+msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+msgstr "把垃圾压成捆包。出现对勾时按下可得奖励。把捆包拿到垃圾桶旁的磅秤上卖掉。"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33922,8 +33926,8 @@ msgid "Chest Size"
 msgstr "胸舱容量"
 
 #: data/upgrades.json:upgrades[compartment_size].desc
-msgid "A bigger chest. Fewer trips to the bin."
-msgstr "更大的胸舱。少跑几趟垃圾桶。"
+msgid "Hold more loose trash between trips to the bin."
+msgstr "胸舱能装下更多散装垃圾，少跑几趟垃圾桶。"
 
 #: data/upgrades.json:upgrades[scoop_width].name
 msgid "Scoop Width"
@@ -47695,6 +47699,24 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Nothing grows here on its own any more. Somebody has to plant it."
+#~ msgstr "这里再也不会自己长出东西了。得有人把它种下去。"
+
+#~ msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
+#~ msgstr "那个一直抓着你逃生舱的小灯笼机器人。修好后，他会跟着你，为你照路。"
+
+#~ msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
+#~ msgstr "小型清洁机器人。它捡起一个六角格里的垃圾，并留下捆包。"
+
+#~ msgid "A fork cart. It carries bales to the scale."
+#~ msgstr "一辆叉车。它把捆包运到磅秤上。"
+
+#~ msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
+#~ msgstr "随时随地都能压捆包。出现对勾时按下，捆包在磅秤上最值钱。"
+
+#~ msgid "A bigger chest. Fewer trips to the bin."
+#~ msgstr "更大的胸舱。少跑几趟垃圾桶。"
 
 #~ msgid "Your load stays on %s. Parts travel with you."
 #~ msgstr "货物留在 %s，零件随你一起走。"

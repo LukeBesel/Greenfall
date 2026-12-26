@@ -8436,9 +8436,9 @@ msgstr "[À Þàŕţš Fîñðéŕ îš àļŕéàðý ôñ ôŕðéŕ. ~~~~~~~~
 msgid "Ready in 1 min. Keep cleaning while you wait."
 msgstr "[Ŕéàðý îñ 1 mîñ. Ķééþ çļéàñîñĝ ŵĥîļé ýôû ŵàîţ. ~~~~~~~~~~~~~]"
 
-#: robots/sphere/sphere_fleet.gd:181 story/objectives.gd:1783
-msgid "%s ready! Release it at the Bot Bay."
-msgstr "[%s ŕéàðý! Ŕéļéàšé îţ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~]"
+#: robots/sphere/sphere_fleet.gd:181
+msgid "%s is ready. Open the Bot Bay where you placed the order."
+msgstr "[%s îš ŕéàðý. Ôþéñ ţĥé Bôţ Bàý ŵĥéŕé ýôû þļàçéð ţĥé ôŕðéŕ. ~~~~~~~~~~~~~~~~~]"
 
 #: robots/sphere/sphere_fleet.gd:317 systems/camp/machine_reveal.gd:53
 msgid "%s built."
@@ -8927,8 +8927,8 @@ msgid "A seed tin! The Settlers left it here, long ago."
 msgstr "[À šééð ţîñ! Ţĥé Šéţţļéŕš ļéƒţ îţ ĥéŕé, ļôñĝ àĝô. ~~~~~~~~~~~~~~]"
 
 #: story/first_seed.gd:18
-msgid "Nothing grows here on its own any more. Somebody has to plant it."
-msgstr "[Ñôţĥîñĝ ĝŕôŵš ĥéŕé ôñ îţš ôŵñ àñý môŕé. Šômébôðý ĥàš ţô þļàñţ îţ. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Grass comes back in the sunlight. Somebody has to plant this seed."
+msgstr "[Ĝŕàšš çôméš bàçķ îñ ţĥé šûñļîĝĥţ. Šômébôðý ĥàš ţô þļàñţ ţĥîš šééð. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: story/first_seed.gd:19
 msgid "That somebody is you, Lumi. You kept our garden alive."
@@ -9404,6 +9404,10 @@ msgstr "[Ķééþ çļéàñîñĝ. Çômé bàçķ ŵĥéñ ýôûŕ ŕôbôţ 
 #: story/objectives.gd:1782 systems/camp/bot_bay.gd:349 ui/bench_bots.gd:369
 msgid "Release %s"
 msgstr "[Ŕéļéàšé %s ~]"
+
+#: story/objectives.gd:1783
+msgid "%s ready! Release it at the Bot Bay."
+msgstr "[%s ŕéàðý! Ŕéļéàšé îţ àţ ţĥé Bôţ Bàý. ~~~~~~~~~~]"
 
 #: story/objectives.gd:1842 story/survey_route.gd:316 story/survey_route.gd:323
 #: systems/glim/glim_guide.gd:790 ui/system_map.gd:948
@@ -18951,8 +18955,8 @@ msgid "Repair Juno"
 msgstr "[Ŕéþàîŕ Ĵûñô ~]"
 
 #: data/camp.json:builds.glim.desc
-msgid "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way."
-msgstr "[Ţĥé šmàļļ ļàñţéŕñ ŕôbôţ ţĥàţ ĥéļð ôñ ţô ýôûŕ þôð. Ŕéþàîŕéð, ĥé ƒôļļôŵš ýôû àñð ļîĝĥţš ţĥé ŵàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Juno lights the way. Ask him to scan the ground for trash you missed."
+msgstr "[Ĵûñô ļîĝĥţš ţĥé ŵàý. Àšķ ĥîm ţô šçàñ ţĥé ĝŕôûñð ƒôŕ ţŕàšĥ ýôû mîššéð. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/camp.json:builds.camera_bot.name
 msgid "Blink"
@@ -30232,8 +30236,8 @@ msgid "Hums little tunes while it works."
 msgstr "[Ĥûmš ļîţţļé ţûñéš ŵĥîļé îţ ŵôŕķš. ~~~~~~~~~]"
 
 #: data/robots.json:types[scoopie].desc
-msgid "A small cleaner. It picks up the trash in a hex and leaves bales."
-msgstr "[À šmàļļ çļéàñéŕ. Îţ þîçķš ûþ ţĥé ţŕàšĥ îñ à ĥéx àñð ļéàvéš bàļéš. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Picks up trash and makes bales. You can carry them to the scale."
+msgstr "[Þîçķš ûþ ţŕàšĥ àñð màķéš bàļéš. Ýôû çàñ çàŕŕý ţĥém ţô ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~]"
 
 #: data/robots.json:types[scoopie].upgrades[1].unit data/robots.json:types[skimmer].upgrades[1].unit data/robots.json:types[frost_plow].upgrades[1].unit
 #: data/robots.json:types[sand_sifter].upgrades[1].unit data/robots.json:types[dredger].upgrades[1].unit data/robots.json:types[scrap_cutter].upgrades[1].unit
@@ -30248,8 +30252,8 @@ msgid "x"
 msgstr "[x ~]"
 
 #: data/robots.json:types[haulbug].desc
-msgid "A fork cart. It carries bales to the scale."
-msgstr "[À ƒôŕķ çàŕţ. Îţ çàŕŕîéš bàļéš ţô ţĥé šçàļé. ~~~~~~~~~~~~]"
+msgid "Carries the crew's bales to the scale. It can pick up yours from the ground, too."
+msgstr "[Çàŕŕîéš ţĥé çŕéŵ'š bàļéš ţô ţĥé šçàļé. Îţ çàñ þîçķ ûþ ýôûŕš ƒŕôm ţĥé ĝŕôûñð, ţôô. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/robots.json:types[finder].desc
 msgid "Searches trash for Parts and leaves the cleanup to Scoopie. One per planet. Each new base adds 2 Parts per find."
@@ -33937,8 +33941,8 @@ msgid "Baler"
 msgstr "[Bàļéŕ ~]"
 
 #: data/upgrades.json:upgrades[baler].desc
-msgid "Make bales anywhere. Press when the check mark appears to earn the most at the scale."
-msgstr "[Màķé bàļéš àñýŵĥéŕé. Þŕéšš ŵĥéñ ţĥé çĥéçķ màŕķ àþþéàŕš ţô éàŕñ ţĥé môšţ àţ ţĥé šçàļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin."
+msgstr "[Þàçķ ţŕàšĥ îñţô bàļéš. Þŕéšš àţ ţĥé çĥéçķ màŕķ ƒôŕ à bôñûš. Šéļļ bàļéš àţ ţĥé šçàļé bý ţĥé bîñ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[lift_strength].name
 msgid "Lift Strength"
@@ -33953,8 +33957,8 @@ msgid "Chest Size"
 msgstr "[Çĥéšţ Šîžé ~]"
 
 #: data/upgrades.json:upgrades[compartment_size].desc
-msgid "A bigger chest. Fewer trips to the bin."
-msgstr "[À bîĝĝéŕ çĥéšţ. Féŵéŕ ţŕîþš ţô ţĥé bîñ. ~~~~~~~~~~~]"
+msgid "Hold more loose trash between trips to the bin."
+msgstr "[Ĥôļð môŕé ļôôšé ţŕàšĥ béţŵééñ ţŕîþš ţô ţĥé bîñ. ~~~~~~~~~~~~~]"
 
 #: data/upgrades.json:upgrades[scoop_width].name
 msgid "Scoop Width"

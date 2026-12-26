@@ -87,7 +87,7 @@
     },
     "glim": {
       "name": "Repair Juno",
-      "desc": "The small lantern robot that held on to your pod. Repaired, he follows you and lights the way.",
+      "desc": "Juno lights the way. Ask him to scan the ground for trash you missed.",
       "cost": {"cubes": 80, "parts": 25},
       "requires_bench": true,
       "requires_flag": "glim_ready",

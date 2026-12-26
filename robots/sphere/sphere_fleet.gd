@@ -178,7 +178,7 @@ func advance_orders(delta: float) -> void:
 		if order.left < 1.0e-8:
 			order.left = 0.0
 		if order.left == 0.0:
-			EventBus.toast.emit(tr("%s ready! Release it at the Bot Bay.") % tr(str(Economy.robots[order.type].name)), "story")
+			EventBus.toast.emit(tr("%s is ready. Open the Bot Bay where you placed the order.") % tr(str(Economy.robots[order.type].name)), "story")
 
 
 ## Only a prepaid Bay order can take one extra spot when another hire
