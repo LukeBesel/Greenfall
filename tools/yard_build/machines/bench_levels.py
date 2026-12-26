@@ -81,9 +81,9 @@ def _attachments(k, level):
         x = -137 + 162 * i
         roll = (0, 0, angle)
         box((132, height, 9), (x, 1949 - height / 2, -91), paper, rot=roll)
-        box((58, 52, 20), (x, 1941, -78), iron, keep=0)
+        box((58, 52, 20), (x, 1941, -78), iron, keep=1)
         box((36, 15, 8), (x, 1943, -66), brass, keep=0)
         for j in range(3):
             width, offset = (55, 17) if j == 2 else (90, 0)
             box((width, 8, 4), (x - offset, 1877 - j * 31, -85),
-                dark, keep=0, rot=roll)
+                dark, keep=1 if j == 0 else 0, rot=roll)

@@ -54,13 +54,13 @@ def _drive(k, level):
     # 1. Finned casing and pressed pulley guard. Preserve the oil fill and pilot.
     k.cyl(.196, .51, (1.445, .30, -.43), teal, side, seg=14, bevel=0, keep=1)
     k.cyl(.203, .096, (1.73, .30, -.43), coat, side, seg=12, bevel=0, keep=1)
-    k.cyl(.148, .013, (1.779, .30, -.43), vent, side, seg=10, bevel=0, keep=0)
+    k.cyl(.148, .013, (1.779, .30, -.43), vent, side, seg=10, bevel=0, keep=1)
     for x in (1.288, 1.368, 1.57):
         k.cyl(.211, .022, (x, .30, -.43), iron, side, seg=9, bevel=0, keep=0)
     box(1.21, .31, -.218, .642, .379, .112, orange, bevel=.027)
     box(1.21, .31, -.157, .51, .231, .017, vent)
     for x in (1.06, 1.367):
-        k.cyl(.086, .026, (x, .31, -.148), iron, front, seg=10, bevel=0, keep=0)
+        k.cyl(.086, .026, (x, .31, -.148), iron, front, seg=10, bevel=0, keep=1)
         k.cyl(.028, .036, (x, .31, -.139), nickel, front, seg=6, bevel=0, keep=0)
 
     # 2 to 5. Folded saddle, inverter, louvred cooler and service cap.
@@ -88,12 +88,12 @@ def _drive(k, level):
         box(mid, 1.257, -.27, .272, .202, .02, orange, 0)
     if level >= 7:
         k.cyl(.246, .38, (mid, 1.537, -.46), orange, front, seg=12, bevel=0, keep=1)
-        k.cyl(.209, .031, (mid, 1.537, -.255), iron, front, seg=12, bevel=0, keep=0)
+        k.cyl(.209, .031, (mid, 1.537, -.255), iron, front, seg=12, bevel=0, keep=1)
     if level >= 8:
         k.cyl(.174, .086, (mid, 1.537, -.237), coat, front, seg=12, bevel=0, keep=1)
         k.box((.023, .165, .013), (mid - .04, 1.579, -.192), "paint:263748",
-              (0, 0, 42), bevel=0, keep=0)
-        k.cyl(.031, .025, (mid, 1.537, -.189), iron, front, seg=8, bevel=0, keep=0)
+              (0, 0, 42), bevel=0, keep=1)
+        k.cyl(.031, .025, (mid, 1.537, -.189), iron, front, seg=8, bevel=0, keep=1)
         for angle in (-110, -66, -22, 22, 66, 110):
             f = math.radians(angle)
             pos = (mid - .135 * math.sin(f), 1.537 + .135 * math.cos(f), -.193)
