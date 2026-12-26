@@ -1,0 +1,44 @@
+{
+  "fallen_wheel": {
+    "line": "The {landmark} grinds slag into sand.",
+    "acts": [{"do": "carousel", "when": 0.6, "rider": "", "bulb": "#badde3"}],
+    "look": {"back": 20, "up": 7, "side": 85, "aim": 0.43, "hold": 5.8},
+    "chat": [{"juno": "I can count the turns by that one dark bulb."}]
+  },
+  "spring_terraces": {
+    "line": "Water flows from the {landmark}.",
+    "acts": [{"do": "spray", "when": 0.5, "first": "bottle", "at": [1.5, 0, 12.5], "turn": 85, "far": 2.2}],
+    "look": {"back": 13, "up": 4, "side": -12, "aim": 0.2, "hold": 5.5},
+    "chat": [{"juno": "I'd forgotten how dark wet sand gets."}]
+  },
+  "bench_cut": {
+    "line": "The {landmark} powers the depot.",
+    "acts": [{"do": "bell", "when": 0.7, "rings": [0.95, 2.1, 4.2], "dust": "#dbac83"}],
+    "look": {"back": 29, "up": 7, "side": -10, "aim": 0.23, "hold": 4.5},
+    "chat": [{"juno": "Could they hear that bell at the bottom of the pit?"}]
+  },
+  "mirror_field": {
+    "line": "The {landmark} draw power from both suns.",
+    "acts": [{"do": "beam", "when": 0.55, "land": 1.05, "spread": 4.5, "power": 0.85}],
+    "look": {"back": 31, "up": 15, "side": 24, "aim": 0.53, "hold": 5.7},
+    "chat": [{"juno": "Think WREN saw that from up there?"}]
+  },
+  "truck_stop": {
+    "line": "{landmark} has fuel for the flight home.",
+    "acts": [{"do": "lamps", "when": 0, "wait": 1.2, "run": 3.1, "lanterns": 4}],
+    "look": {"back": 51, "up": 15, "side": 13, "aim": 0.28, "hold": 5.7},
+    "chat": [{"juno": "I'd leave a light on for the lizard."}]
+  },
+  "slag_dunes": {
+    "line": "The {landmark} calls the next shift.",
+    "acts": [{"do": "horn", "when": 0.9, "bare": true, "at": [0, 36.7, 0], "wide": 1.15, "beats": [0.85], "coughs": 1}],
+    "look": {"back": 46, "up": 19, "aim": 0.61, "hold": 5.5},
+    "chat": [{"juno": "An echo would have hit the same note."}]
+  },
+  "glass_flats": {
+    "line": "The {landmark} can see all eight bases.",
+    "acts": [{"do": "radio", "when": 0.6, "says": []}],
+    "look": {"back": 32, "up": 8, "side": -15, "aim": 0.38, "hold": 5.9},
+    "chat": [{"juno": "We'd be one dot on that map, you and me."}]
+  }
+}
