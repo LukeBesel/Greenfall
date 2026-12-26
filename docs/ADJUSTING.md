@@ -596,7 +596,7 @@ gets off in the yard of that base. Like the gnome they pay nothing.
 | To change | Edit |
 |---|---|
 | Where one waits and where it wants to go | `from`, `to`: the bases' `site` in the planet's `planet.json`; `to` is a far base, and no two on a planet share it |
-| How far from the pad it stands | `out_m` (70 to 175; at Ochre's and Anvil's first base the roads begin only 146 m out). The place itself is looked for once and kept in the save: a road's verge, else any dry open ground |
+| How far from the pad it stands | `out_m` (70 to 175; at Ochre's and Anvil's first base the roads begin only 146 m out). The place itself is looked for once and kept in the save: a road's verge, else any dry open ground, never on a race course. Tidewell's roads begin 175 m from a base (225 m at the first), so its two stand on open ground |
 | What Lumi and Juno say | `say` (first seen), `take`, `home`: bubbles as in `data/banter.json`, under 60 letters |
 | A new one | an entry in the file, and its looks in the planet's props file: `make(id, home)`, at most 0.45 m to each side, and `move(...)` |
 
