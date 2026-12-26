@@ -116,9 +116,8 @@ func test_the_ground_colours_reach_a_shader() -> void:
 
 ## What each planet reads before its land is built (PlanetHooks.make_ready), a script a step.
 func test_the_scripts_read_ahead_are_there() -> void:
-	for id: String in ["ochre", "tidewell", "rime", "anvil"]:
+	for id: String in ["verdance", "ochre", "tidewell", "rime", "anvil"]:
 		var list: Array = PlanetHooks._list(id)
 		assert_gt(list.size(), 10, id)
 		for f: String in list:
 			assert_true(ResourceLoader.exists("res://planet/planets/%s/%s" % [id, f]), "%s/%s" % [id, f])
-	assert_eq(PlanetHooks._list("verdance"), [])
