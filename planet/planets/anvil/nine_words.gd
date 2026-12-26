@@ -67,7 +67,7 @@ static func hint(id: String) -> String:
 
 ## A hint with the metres that are left.
 static func metres(text: String, m: float) -> String:
-	return _t("%s  %d m") % [text, roundi(m)]
+	return _t("%s  %d m") % [text, roundi(m)] if is_finite(m) else text  # INF: it is not on the way
 
 
 ## The key strip.

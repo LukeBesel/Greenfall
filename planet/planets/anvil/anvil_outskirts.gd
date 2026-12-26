@@ -1793,8 +1793,9 @@ static func rect_gap(a: Array, b: Array) -> float:
 	return best
 
 
-## An entry's footprint as rect_gap wants it. In plan space x = along, y = side; a yaw about +Y
-## turns the piece's +X towards -side... the footprint is symmetric, so only |yaw| matters.
+## In plan space +yaw turns along towards +side. The world transform turns it towards -side.
+## This mirrors the footprint, so angled corners can come closer than PLAN_GAP_M. Keep the original
+## sign here because changing which placements pass would rearrange existing seeded landscapes.
 static func entry_rect(e: Dictionary) -> Array:
 	return [Vector2(float(e["along"]), float(e["side"])), footprint(str(e["piece"])) * 0.5, float(e.get("yaw", 0.0))]
 
