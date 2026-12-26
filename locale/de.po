@@ -8858,7 +8858,7 @@ msgstr "Optional: %s bei %s"
 
 #: story/asides.gd:114
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
-msgstr "Optional: Räum den Platz für %s bei %s frei. Noch %d Felder"
+msgstr "Optional: Räum den Platz für %s bei %s frei. Offene Hexfelder: %d"
 
 #: story/asides.gd:234 story/asides.gd:401
 msgid "A favour for the crew"
@@ -17127,7 +17127,7 @@ msgstr ""
 
 #: ui/telescope_view.gd:739
 msgid "No crew report is available for this planet."
-msgstr "Für diesen Planeten liegt kein Bericht der Crew vor."
+msgstr "Für diesen Planeten liegt kein Teambericht vor."
 
 #. The amount in the other planet's currency and an optional line.
 #: ui/telescope_view.gd:742
@@ -32921,7 +32921,7 @@ msgstr "Öffne „Forschung“ an der Werkbank. Fehlt sie, bau unter „Upgrades
 
 #: data/story_arc.json:planets.tidewell.ways
 msgid "Clear the marked hex on the Ore Barge. Press {interact} by the CD."
-msgstr "Räum das markierte Feld auf dem Erzkahn frei. Drück bei der CD {interact}."
+msgstr "Räum das markierte Hexfeld auf dem Erzkahn frei. Drück bei der CD {interact}."
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_mail_boat].hint
 msgid "Press {interact} by the mail boat off Saltpan Landing."
@@ -33012,7 +33012,7 @@ msgstr "Drück am Anleger des Nordkais {interact}, um den Hut aufzuhängen."
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_lost_log].hint
 msgid "At the Old Ferry Dock, use {interact} by the open book."
-msgstr "Drück am alten Fähranleger beim offenen Buch {interact}."
+msgstr "Drück am Alten Fähranleger beim offenen Buch {interact}."
 
 #: data/story_arc.json:planets.tidewell.ways
 msgid "Go ashore at the lookout. Check the note beside the spyglass."
@@ -33261,7 +33261,7 @@ msgstr "Wähl an der Werkbank unter „Upgrades“ die Heizung."
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Clear the marked hex at Thaw Springs. Press {interact} by the CD."
-msgstr "Räum das markierte Feld an den Tauquellen frei. Drück bei der CD {interact}."
+msgstr "Räum das markierte Hexfeld an den Tauquellen frei. Drück bei der CD {interact}."
 
 #: data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
 #: data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint data/planets/ochre/route.json:objectives[ochre_base2].hint
@@ -44860,7 +44860,7 @@ msgstr "Die Inselleute hatten an jedem Kai Musik. Auf dem Erzkahn ist noch eine 
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
 msgid "Clear the marked hex on the Ore Barge to uncover the CD."
-msgstr "Räume das markierte Feld auf dem Erzkahn frei, um die CD zu finden."
+msgstr "Räume das markierte Hexfeld auf dem Erzkahn frei, um die CD zu finden."
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."
@@ -45552,7 +45552,7 @@ msgstr "Glocke aufhängen"
 
 #: data/planets/tidewell/route.json:objectives[tw_lost_home].desc
 msgid "Sail back to the Old Ferry Dock. Hang the ship's bell on its frame."
-msgstr "Fahr zum alten Fähranleger zurück. Häng die Schiffsglocke ins Gestell."
+msgstr "Fahr zum Alten Fähranleger zurück. Häng die Schiffsglocke ins Gestell."
 
 #: data/planets/tidewell/route.json:objectives[tw_lost_home].lines
 msgid "Four hundred and twelve people, and every name has a tick beside it. I have read it three times. Take her bell home, Lumi."
@@ -60907,3 +60907,57 @@ msgstr "Dann stelle ich mich gerade hin."
 
 #~ msgid "%s ready! Return to the Bot Bay to release it."
 #~ msgstr "%s ist fertig! Schick den Roboter in der Bot-Bucht los."
+
+#~ msgid "Some old TVs still flicker in the trash. Tune them in."
+#~ msgstr "Im Müll flimmern noch ein paar alte Fernseher. Stell sie ein."
+
+#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+#~ msgstr "Die Spiegel stehen knietief im Sand. Sand Sifter räumen ihn weg, ohne einen Kratzer zu machen."
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+#~ msgstr "Der Schlot brennt, und die Dünen ringsum sind locker. Fünf Sand Sifter könnten mithalten."
+
+#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+#~ msgstr "An der Quelle hat er geschrieben: Füll jede Flasche. Als Nächstes kommt die Dünenstraße. Schick mehr Sand Sifter voraus."
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "Räum das Schaufelrad frei und weck es. Es mahlt Schlacke zu Sand, den ein Sand Sifter säubern kann."
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "Ich zähle die Tropfen nicht mehr. Jetzt ist es ein See. Fünf Frost Plows passen auf ihn auf."
+
+#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+#~ msgstr "Der Eishafen. Sogar der Müll ist eingefroren. Dein Strahl taut ihn langsam auf. Mit Heizungen geht es schneller."
+
+#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "Der Sturm ist vorbei. Er hat Müll auf {n} Hexfelder gekippt. Die geschützten sind sauber geblieben."
+
+#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
+#~ msgstr "Da, das Eis hat losgelassen. Der Müll darunter ist wieder nur Müll. Schaufel los."
+
+#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+#~ msgstr "Bau in der Bot-Bucht einen Haul Bug für die Ballen der Scrap Cutter."
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
+#~ msgstr "Probier im Spind die Team-Fahne aus. Damit fällt ein Scrap Cutter gleich auf."
+
+#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+#~ msgstr "Wähle in der Bot-Bucht „Modelle“. Alle Scrap Cutter nutzen denselben Bauplan."
+
+#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+#~ msgstr "Das Rad hat die Schlacke fein gemahlen. Überlass dem Sand Sifter den Sand und nimm du den Rest."
+
+#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+#~ msgstr "In der Bot-Bucht. Sand Sifter räumen den Sand rund um die Spiegel weg."
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
+#~ msgstr "Probier die Team-Fahne im Spind. So ist ein Sand Sifter im Sand gut zu sehen."
+
+#~ msgid "This frost holds on to its trash. We need a Frost Plow."
+#~ msgstr "Dieser Frost hält seinen Müll fest. Wir brauchen einen Frost Plow."
+
+#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+#~ msgstr "Bau weitere in der Bot-Bucht. Frost Plows arbeiten weiter, wenn du fortfliegst."
+
+#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
+#~ msgstr "Eis schließt sich wieder, wenn sich niemand kümmert. Fünf Frost Plows können uns den Kanal offen halten."

@@ -983,7 +983,7 @@ msgstr "你的最佳：%d 分"
 
 #: planet/games/yard_games.gd:274
 msgid "Put the bale down to play"
-msgstr "放下垃圾包才能玩"
+msgstr "放下捆包才能玩"
 
 #: planet/games/yard_games.gd:275
 msgid "%s   play %s"
@@ -1063,7 +1063,7 @@ msgstr "自上次到访%s以来"
 
 #: planet/orbit/orbit_crews.gd:335
 msgid "Your robot cleaned a hex."
-msgstr "你的机器人清理了一格。"
+msgstr "你的机器人清理了一个六角格。"
 
 #: planet/orbit/orbit_crews.gd:348
 msgid "Area clean! Mark a new spot in Robot Command or let your crew keep going."
@@ -7506,11 +7506,11 @@ msgstr "%s升级了：等级 %d。"
 
 #: planet/sites/hub_purpose.gd:550
 msgid "Cleans by itself · %.1f hexes/min"
-msgstr "自动清理 · 每分钟 %.1f 格"
+msgstr "自动清理 · 每分钟 %.1f 个六角格"
 
 #: planet/sites/hub_purpose.gd:553
 msgid "%s · about %.1f hexes/min total"
-msgstr "%s · 合计每分钟约 %.1f 格"
+msgstr "%s · 合计每分钟约 %.1f 个六角格"
 
 #: planet/sites/hub_purpose.gd:558
 msgid "%d robot working"
@@ -8849,7 +8849,7 @@ msgstr "可选：%s（%s）"
 
 #: story/asides.gd:114
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
-msgstr "可选：为%s（%s）清理场地。剩余格数：%d"
+msgstr "可选：为%s（%s）清理场地。剩余六角格：%d"
 
 #: story/asides.gd:234 story/asides.gd:401
 msgid "A favour for the crew"
@@ -15052,23 +15052,23 @@ msgstr "街区修复 · 还剩 1 个六角格"
 
 #: ui/lens_overlay.gd:117
 msgid "Last hex · Here"
-msgstr "最后一格 · 脚下"
+msgstr "最后一个六角格 · 脚下"
 
 #: ui/lens_overlay.gd:119
 msgid "Last hex · %d m right"
-msgstr "最后一格 · 右侧 %d 米"
+msgstr "最后一个六角格 · 右侧 %d 米"
 
 #: ui/lens_overlay.gd:119
 msgid "Last hex · %d m left"
-msgstr "最后一格 · 左侧 %d 米"
+msgstr "最后一个六角格 · 左侧 %d 米"
 
 #: ui/lens_overlay.gd:120
 msgid "Last hex · %d m ahead"
-msgstr "最后一格 · 前方 %d 米"
+msgstr "最后一个六角格 · 前方 %d 米"
 
 #: ui/lens_overlay.gd:120
 msgid "Last hex · %d m behind"
-msgstr "最后一格 · 后方 %d 米"
+msgstr "最后一个六角格 · 后方 %d 米"
 
 #: ui/lens_overlay.gd:121
 msgid "Block repair · %d hexes left"
@@ -19416,7 +19416,7 @@ msgstr "我要是有舌头，也会这么做。"
 
 #: data/banter.json:moments[receipt].beats[0].juno
 msgid "The scale printed a receipt. What does it say?"
-msgstr "秤打了一张小票。上面写了什么？"
+msgstr "磅秤打了一张小票。上面写了什么？"
 
 #: data/banter.json:moments[receipt].beats[1].lumi
 msgid "'Heavy.'"
@@ -19852,7 +19852,7 @@ msgstr "围栏边箱子上的一台旧 CD 播放器。播放你找到的唱片�
 
 #: data/camp.json:builds.locker.desc
 msgid "A tall steel locker by the workbench. Open it to change how Lumi, Juno and your robots look."
-msgstr "工作台旁的高大钢柜。打开它，可以更换 Lumi、Juno 和机器人的外观。"
+msgstr "工作台旁的高大钢制储物柜。打开它，可以更换 Lumi、Juno 和机器人的外观。"
 
 #: data/camp.json:builds.nursery.name
 msgid "Robot Nursery"
@@ -38362,7 +38362,7 @@ msgstr "烧掉 50 个捆包"
 
 #: data/planets/anvil/route.json:goals[anvil_g_sell50].why
 msgid "Take bales to the scale. There is room on the fire for one more."
-msgstr "把捆包运到秤上。炉子里还能再放一捆。"
+msgstr "把捆包运到磅秤上。炉子里还能再放一捆。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_earn50k].text
 msgid "Earn 50,000 Ingots"
@@ -38462,7 +38462,7 @@ msgstr "烧掉 200 个捆包"
 
 #: data/planets/anvil/route.json:goals[anvil_g_sell200].why
 msgid "Bring your own bales to the scale. The crew keeps a separate tally."
-msgstr "把自己的捆包运到秤上。队员们的另算。"
+msgstr "把自己的捆包运到磅秤上。队员们的另算。"
 
 #: data/planets/anvil/route.json:goals[anvil_g_built10].text
 msgid "Build 10 robots on Anvil"
@@ -43994,7 +43994,7 @@ msgstr "还有三座岛，Lumi。第一座岛上有个孩子给我们写过信�
 
 #: data/planets/tidewell/chapters.json:chapters[tw_outer].done
 msgid "Pim's Hill, the ferry dock and the kelp beds are awake."
-msgstr "Pim 的小山、渡口和海带林都醒了。"
+msgstr "皮姆的小山、渡口和海带林都醒了。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_letters].title
 msgid "The last mail"
@@ -44122,7 +44122,7 @@ msgstr "绿色的大海"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_green].line
 msgid "I start my count at Pim's Hill now, Lumi. That way I miss none."
-msgstr "现在我从 Pim 的小山开始数，Lumi。这样一盏也不会漏。"
+msgstr "现在我从皮姆的小山开始数，Lumi。这样一盏也不会漏。"
 
 #: data/planets/tidewell/chapters.json:chapters[tw_green].done
 msgid "Forty lights. The sea is green again, as Pim's grandad told it."
@@ -44826,7 +44826,7 @@ msgstr "岛上的人在每个码头都放着音乐。矿石驳船上还留着一
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
 msgid "Clear the marked hex on the Ore Barge to uncover the CD."
-msgstr "清理矿石驳船上标出的六边格，就能找到 CD。"
+msgstr "清理矿石驳船上标出的六角格，就能找到 CD。"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."
@@ -45830,7 +45830,7 @@ msgstr "Tidewell 到 70%"
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct70].desc data/planets/tidewell/route.json:goals[tw_g_pct70].why
 msgid "Check the map for dirty hexes beyond the piers."
-msgstr "在地图上找找码头外还没清理的六边格。"
+msgstr "在地图上找找码头外还没清理的六角格。"
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct70].lines
 msgid "The terns are back. I had to count the lights twice."
@@ -48495,7 +48495,7 @@ msgstr "黑玻璃矿坑。这本来是废料。冷下来以后，有了自己的
 
 #: data/planets/anvil/fun/clock.json:stamps.pipe_orchard.line
 msgid "Pipe Orchard. Yield: water, steam, and one complaint about leaves."
-msgstr "管道林。产出：水、蒸汽，以及一份关于落叶的投诉。"
+msgstr "管道果园。产出：水、蒸汽，以及一份关于落叶的投诉。"
 
 #: data/planets/anvil/fun/clock.json:stamps.twin_flues.line
 msgid "Twin Flues. One chimney would have been enough. Nobody liked to say so."
@@ -61150,3 +61150,57 @@ msgstr "那我站直一点。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corran 的最后一座平台，在海图的尽头。我只好自己把它画上去。"
+
+#~ msgid "Some old TVs still flicker in the trash. Tune them in."
+#~ msgstr "垃圾里还有几台老电视在闪烁。把它们调好吧。"
+
+#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+#~ msgstr "镜子陷在齐膝深的沙子里。Sand Sifter 能把沙子清掉，一道划痕都不留。"
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+#~ msgstr "烟囱点着了，周围的沙丘很松。有五台 Sand Sifter 就能跟上。"
+
+#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+#~ msgstr "他在泉水那盏灯里写道：把每个瓶子都装满。接下来是沙丘路。先多派些 Sand Sifter 过去吧。"
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "清理斗轮，然后唤醒它。它会把矿渣磨成 Sand Sifter 能清理的沙子。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
+
+#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+#~ msgstr "冰封港口。连垃圾都冻住了。你的光束能慢慢解冻，用加热器更快。"
+
+#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "沙暴过去了。它把垃圾撒到了 {n} 个六角格上。有庇护的那些还是干干净净的。"
+
+#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
+#~ msgstr "好了，冰松开了。下面的垃圾又只是垃圾了。铲吧。"
+
+#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+#~ msgstr "在机器人舱造一台 Haul Bug，帮 Scrap Cutter 运捆包。"
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
+#~ msgstr "试试储物柜里的队伍旗帜。有了它，一眼就能认出 Scrap Cutter。"
+
+#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+#~ msgstr "在机器人舱选择“型号”。所有 Scrap Cutter 都用同一套图纸。"
+
+#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+#~ msgstr "轮子把矿渣磨细了。沙子交给 Sand Sifter，剩下的交给你。"
+
+#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+#~ msgstr "在机器人舱建造。Sand Sifter 会清掉镜子周围的沙子。"
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
+#~ msgstr "试试储物柜里的“队伍旗帜”。有了它，在沙地上一眼就能找到 Sand Sifter。"
+
+#~ msgid "This frost holds on to its trash. We need a Frost Plow."
+#~ msgstr "这层霜把垃圾冻得死死的。我们需要一台 Frost Plow。"
+
+#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+#~ msgstr "在机器人舱多造几台。你飞走以后，Frost Plow 会继续干活。"
+
+#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
+#~ msgstr "没人照看，冰又会合上。有五台 Frost Plow，就能替我们守住那条水道。"

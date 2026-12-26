@@ -8661,7 +8661,7 @@ msgstr "この作業ができるロボットは全員配置済みだよ。"
 
 #: robots/sphere/sphere_command.gd:165
 msgid "A zone needs at least one robot. Erase the paint to send none."
-msgstr "ゾーンには最低1台必要だよ。誰も送らないなら、塗った場所を消そう。"
+msgstr "ゾーンにはロボットが最低1台必要だよ。1台も送らないなら、塗った場所を消そう。"
 
 #: robots/sphere/sphere_command.gd:502
 msgid "Waypoint cleared."
@@ -8849,7 +8849,7 @@ msgstr "お好みで：%s（%s）"
 
 #: story/asides.gd:114
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
-msgstr "お好みで：%s（%s）の場所を片づける。残り%dマス"
+msgstr "お好みで：%s（%s）の場所を片づける。残り%dヘックス"
 
 #: story/asides.gd:234 story/asides.gd:401
 msgid "A favour for the crew"
@@ -32887,7 +32887,7 @@ msgstr "作業台で「研究」を開こう。なければ「アップグレー
 
 #: data/story_arc.json:planets.tidewell.ways
 msgid "Clear the marked hex on the Ore Barge. Press {interact} by the CD."
-msgstr "鉱石運搬船で印のついたマスを片付けて、CDのそばで{interact}を押そう。"
+msgstr "鉱石運搬船で印のついたヘックスを片付けて、CDのそばで{interact}を押そう。"
 
 #: data/story_arc.json:planets.tidewell.ways data/planets/tidewell/route.json:objectives[tw_mail_boat].hint
 msgid "Press {interact} by the mail boat off Saltpan Landing."
@@ -33227,7 +33227,7 @@ msgstr "作業台の「アップグレード」でヒーターを選ぼう。"
 
 #: data/story_arc.json:planets.rime.ways
 msgid "Clear the marked hex at Thaw Springs. Press {interact} by the CD."
-msgstr "雪解けの泉で印のついたマスを片付けて、CDのそばで{interact}を押そう。"
+msgstr "雪解けの泉で印のついたヘックスを片付けて、CDのそばで{interact}を押そう。"
 
 #: data/story_arc.json:planets.rime.ways data/planets/anvil/route.json:objectives[anvil_base2].hint data/planets/anvil/route.json:objectives[anvil_base3].hint
 #: data/planets/anvil/route.json:objectives[anvil_base4].hint data/planets/anvil/route.json:objectives[anvil_base5].hint data/planets/ochre/route.json:objectives[ochre_base2].hint
@@ -40738,7 +40738,7 @@ msgstr "ロボットにパーツをつける"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].short
 msgid "Fit a robot part"
-msgstr "パーツをつける"
+msgstr "ロボットにパーツをつける"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].why
 msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
@@ -44826,7 +44826,7 @@ msgstr "島の人たちは、どの岸壁にも音楽を置いていた。鉱石
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].hint
 msgid "Clear the marked hex on the Ore Barge to uncover the CD."
-msgstr "鉱石運搬船の印のついたマスを片付けると、CDが出てくるよ。"
+msgstr "鉱石運搬船の印のついたヘックスを片付けると、CDが出てくるよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_cd].lines
 msgid "It was a long shift out on the rigs. They must have had something to listen to."
@@ -45130,7 +45130,7 @@ msgstr "歌を追う"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_1].lines
 msgid "There is no place on the map for a song, Lumi. Listen, and steer to where it gets louder. I'll listen too."
-msgstr "歌の場所は地図にのってないんだ、Lumi。耳をすまして、大きく聞こえるほうへ進んで。わたしも聞いてるから。"
+msgstr "歌の場所はマップにのってないんだ、Lumi。耳をすまして、大きく聞こえるほうへ進んで。わたしも聞いてるから。"
 
 #: data/planets/tidewell/route.json:objectives[tw_song_2].text
 msgid "Follow the song further out"
@@ -45830,7 +45830,7 @@ msgstr "Tidewellを70%に"
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct70].desc data/planets/tidewell/route.json:goals[tw_g_pct70].why
 msgid "Check the map for dirty hexes beyond the piers."
-msgstr "地図で桟橋の先にある汚れたマスを探そう。"
+msgstr "マップで桟橋の先にある汚れたヘックスを探そう。"
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct70].lines
 msgid "The terns are back. I had to count the lights twice."
@@ -61150,3 +61150,57 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "Corran's last rig, out where the chart stops. I had to draw it in myself."
 #~ msgstr "Corranの最後のリグ。海図が途切れた先にある。わたしが自分で描き足したよ。"
+
+#~ msgid "Some old TVs still flicker in the trash. Tune them in."
+#~ msgstr "ゴミの中で、古いテレビがいくつかまだちらついている。合わせてみよう。"
+
+#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+#~ msgstr "鏡がひざまで砂に埋まっている。Sand Sifterなら傷ひとつつけずに片づけられるよ。"
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+#~ msgstr "煙突に火が入ったけど、まわりの砂丘は崩れやすい。Sand Sifterが5台いれば追いつけそうだ。"
+
+#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+#~ msgstr "泉のランプには「水筒を全部満たせ」とある。次は砂丘の道だ。Sand Sifterをもっと先に行かせよう。"
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "バケットホイールを片づけて起こそう。鉱さいを砂にひいて、Sand Sifterが掃除できるようにしてくれる。"
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
+
+#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+#~ msgstr "フローズンポート。ゴミまで凍っている。きみのビームでも少しずつ解かせる。ヒーターならもっと速い。"
+
+#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "嵐は過ぎた。{n}個のヘックスにゴミを落としていった。守られていたヘックスはきれいなまま。"
+
+#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
+#~ msgstr "ほら、氷がはなれた。下のゴミは、またただのゴミ。すくっていこう。"
+
+#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+#~ msgstr "ボットベイでScrap Cutterのベールを運ぶHaul Bugを作ろう。"
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
+#~ msgstr "ロッカーでクルーの旗をつけてみよう。遠くからでもScrap Cutterが見つかるよ。"
+
+#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+#~ msgstr "ボットベイの「モデル」を選ぼう。Scrap Cutterはみんな同じ図面を使う。"
+
+#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+#~ msgstr "車輪が鉱さいを細かくひいてくれた。砂はSand Sifterに任せて、残りをお願い。"
+
+#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+#~ msgstr "ボットベイで作る。Sand Sifterが鏡のまわりの砂を片づける。"
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
+#~ msgstr "ロッカーで「クルーの旗」を試そう。砂の中でもSand Sifterがよく見える。"
+
+#~ msgid "This frost holds on to its trash. We need a Frost Plow."
+#~ msgstr "この霜はゴミを離してくれない。Frost Plowが必要だね。"
+
+#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+#~ msgstr "ボットベイでもっと作ろう。きみが飛び立ったあともFrost Plowは働き続ける。"
+
+#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
+#~ msgstr "放っておくと、氷はまた閉じてしまう。Frost Plowが5台あれば、あの水路を開けておける。"

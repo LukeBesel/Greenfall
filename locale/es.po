@@ -983,7 +983,7 @@ msgstr "Tu récord: %d puntos"
 
 #: planet/games/yard_games.gd:274
 msgid "Put the bale down to play"
-msgstr "Deja la bala en el suelo para jugar"
+msgstr "Deja la paca en el suelo para jugar"
 
 #: planet/games/yard_games.gd:275
 msgid "%s   play %s"
@@ -3265,7 +3265,7 @@ msgstr "balancear los soles"
 
 #: planet/planets/rime/ice_suns.gd:512
 msgid "The ribbon points right here. It must be under the junk."
-msgstr "La cinta apunta justo aquí. Debe de estar bajo la chatarra."
+msgstr "La cinta apunta justo aquí. Debe de estar bajo la basura."
 
 #: planet/planets/rime/ice_suns.gd:547
 msgid "take the red berries"
@@ -12384,7 +12384,7 @@ msgstr "Cada carga te acerca a la empacadora."
 
 #: tools/walk_opening.gd:583 ui/objective_card.gd:563
 msgid "Optional bench upgrades"
-msgstr "Mejoras opcionales del banco"
+msgstr "Banco de trabajo · Mejoras extra"
 
 #: tools/walk_opening_drive.gd:502 ui/rocket_picker.gd:234
 msgid "Fly"
@@ -13811,7 +13811,7 @@ msgstr "Tu primer CD está bajo la basura del Patio de aterrizaje."
 
 #: ui/extras_cd_list.gd:36
 msgid "Use the CD player at base or fit Juno’s Music upgrade."
-msgstr "Usa el reproductor de la base o instala la mejora de música de Juno."
+msgstr "Usa el reproductor de CD de la base o instala la mejora de música de Juno."
 
 #: ui/extras_cd_list.gd:47
 msgid "Hidden under the trash in %s"
@@ -13863,7 +13863,7 @@ msgstr "Apagar (volver a la música del día)"
 
 #: ui/extras_cd_list.gd:157
 msgid "The CD player goes quiet. The day's music comes back."
-msgstr "El CD deja de sonar. Vuelve la música del día."
+msgstr "El reproductor de CD queda en silencio. Vuelve la música del día."
 
 #: ui/extras_cd_list.gd:160
 msgid "The day's music"
@@ -38376,7 +38376,7 @@ msgstr "Empieza por la plataforma. Por ahí debajo hay un camino."
 
 #: data/planets/anvil/route.json:goals[anvil_g_upgrades5].why
 msgid "Try the workbench. Heavy scrap calls for a stronger lift."
-msgstr "Mira en el banco. Esa chatarra exige más fuerza de elevación."
+msgstr "Mira en el banco de trabajo. Esa chatarra exige más fuerza de elevación."
 
 #: data/planets/anvil/route.json:goals[anvil_g_bots20].why
 msgid "A Scrap Cutter presses a bale right where it finds the metal."
@@ -38480,7 +38480,7 @@ msgstr "Termina 5 proyectos de investigación"
 
 #: data/planets/anvil/route.json:goals[anvil_g_research5].why
 msgid "At the workbench, queue the next project while the first is running."
-msgstr "Pon el siguiente proyecto en cola en el banco mientras avanza el primero."
+msgstr "Pon el siguiente proyecto en cola en el banco de trabajo mientras avanza el primero."
 
 #: data/planets/anvil/route.json:goals[anvil_g_hex120].text
 msgid "Clean 120 hexes"
@@ -40772,7 +40772,7 @@ msgstr "Ponle una pieza a un robot"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].short
 msgid "Fit a robot part"
-msgstr "Pon una pieza"
+msgstr "Instala una pieza en un robot"
 
 #: data/planets/ochre/route.json:goals[ochre_g_flag].why
 msgid "Try the Crew Flag in the Locker. Much easier to spot a Sifter in the sand."
@@ -40828,7 +40828,7 @@ msgstr "Investiga Captadores de rocío"
 
 #: data/planets/ochre/route.json:goals[ochre_g_dew].why
 msgid "At the workbench, after Clear Springs. Catch the dew before the suns get up."
-msgstr "En el banco, tras Manantiales claros. Recoge el rocío antes del amanecer."
+msgstr "En el banco de trabajo, tras Manantiales claros. Recoge el rocío antes del amanecer."
 
 #: data/planets/ochre/route.json:goals[ochre_pct_85].text
 msgid "Clean 85% of Ochre"
@@ -42204,7 +42204,7 @@ msgstr "Los manantiales aún tenían una bobina de repuesto. Tu Calefactor puede
 
 #: data/planets/rime/route.json:objectives[rime_base3].text
 msgid "Rebuild Drill Camp to level 3"
-msgstr "Reconstruye el campamento al nivel 3"
+msgstr "Campamento de perforación al nivel 3"
 
 #: data/planets/rime/route.json:objectives[rime_base3].lines
 msgid "Your crew was built for grass, Lumi. Make room at the camp for one more."
@@ -42500,7 +42500,7 @@ msgstr "Tomas tomó mediciones aquí durante años. Creo que vio adónde iba el 
 
 #: data/planets/rime/route.json:objectives[rime_base4].text
 msgid "Rebuild Drill Camp to level 4"
-msgstr "Reconstruye el campamento al nivel 4"
+msgstr "Campamento de perforación al nivel 4"
 
 #: data/planets/rime/route.json:objectives[rime_base4].desc
 msgid "Workbench, Upgrades tab. The Borehole's Ice helps pay for it."
@@ -42848,7 +42848,7 @@ msgstr "Hacían ese nudo en todas sus cuerdas. Luego alguien lo hizo en un lago.
 
 #: data/planets/rime/route.json:objectives[rime_lake_6].text
 msgid "Join the holes on Lantern Lake"
-msgstr "Une los agujeros del lago"
+msgstr "Une los agujeros del Lago de los Faroles"
 
 #: data/planets/rime/route.json:objectives[rime_lake_6].short
 msgid "Join the ice holes"
@@ -42932,7 +42932,7 @@ msgstr "La veinticincoava parte de una luna, Lumi. La conté dos veces. Aquí la
 
 #: data/planets/rime/route.json:objectives[rime_base5].text
 msgid "Rebuild Drill Camp to level 5"
-msgstr "Reconstruye el campamento al nivel 5"
+msgstr "Campamento de perforación al nivel 5"
 
 #: data/planets/rime/route.json:objectives[rime_base5].desc
 msgid "Workbench, Upgrades tab. Level 5 opens the Mk IV tower."
@@ -45756,7 +45756,7 @@ msgstr "El gris se va del agua. Mis viejas cartas náuticas del puerto vuelven a
 
 #: data/planets/tidewell/route.json:goals[tw_g_base_5].text data/planets/tidewell/route.json:goals[tw_g_base_5].short
 msgid "Saltpan Landing to level 5"
-msgstr "Las Salinas al nivel 5"
+msgstr "Embarcadero de las Salinas al nivel 5"
 
 #: data/planets/tidewell/route.json:goals[tw_g_base_5].desc data/planets/tidewell/route.json:goals[tw_g_base_5].why
 msgid "Upgrade the base at the workbench to open Garden Mode."
@@ -45928,7 +45928,7 @@ msgstr "Ponle una pieza a uno de tus robots"
 
 #: data/planets/tidewell/route.json:goals[tw_g_robot_part].short
 msgid "Fit a part in the Locker"
-msgstr "Equipa un robot"
+msgstr "Instala una pieza en la taquilla"
 
 #: data/planets/tidewell/route.json:goals[tw_g_robot_part].desc data/planets/tidewell/route.json:goals[tw_g_robot_part].why
 msgid "Choose Robots in the Locker. Try the Bobble Plant on a Dredger."
@@ -60907,3 +60907,57 @@ msgstr "Entonces me pondré bien derecho."
 
 #~ msgid "%s ready! Return to the Bot Bay to release it."
 #~ msgstr "¡%s listo! Vuelve a la Bahía de robots para ponerlo en marcha."
+
+#~ msgid "Some old TVs still flicker in the trash. Tune them in."
+#~ msgstr "Algunos viejos televisores aún parpadean entre la basura. Sintonízalos."
+
+#~ msgid "The mirrors stand knee deep in sand. Sand Sifters can clear it without a scratch."
+#~ msgstr "Los espejos están hundidos en arena hasta la rodilla. Los Sand Sifters pueden quitarla sin hacer ni un rasguño."
+
+#~ msgid "The stack is lit, and the dunes round it are loose. Five Sand Sifters could keep up."
+#~ msgstr "La chimenea está encendida y las dunas de alrededor están sueltas. Cinco Sand Sifters darían abasto."
+
+#~ msgid "At the spring he wrote “Fill every bottle.” Send more Sand Sifters up the dune road."
+#~ msgstr "En el manantial escribió: llena todas las botellas. Ahora toca el camino de las dunas. Manda más Sand Sifters por delante."
+
+#~ msgid "Clear the Bucket Wheel and wake it. It grinds slag into sand for the Sand Sifter."
+#~ msgstr "Limpia la Rueda de cangilones y despiértala. Muele la escoria y deja una arena que un Sand Sifter puede limpiar."
+
+#~ msgid "I lost count of the drips. It's a lake now. Five Frost Plows will mind it."
+#~ msgstr "Perdí la cuenta de las gotas. Ahora es un lago. Cinco Frost Plows lo cuidarán."
+
+#~ msgid "The Frozen Port. Even the trash is frozen. Your beam thaws it slowly. Heaters do it faster."
+#~ msgstr "El Puerto Helado. Hasta la basura está congelada. Tu rayo la descongela despacio. Los calefactores tardan menos."
+
+#~ msgid "Storm's past. It dropped trash on {n} hexes. The sheltered ones came through clean."
+#~ msgstr "La tormenta ha pasado. Ha tirado basura sobre {n} hexágonos. Los protegidos han quedado limpios."
+
+#~ msgid "There, the ice let go. The trash underneath is just trash again. Pick it up."
+#~ msgstr "Ya está, el hielo se ha soltado. La basura de debajo vuelve a ser solo basura. A recoger."
+
+#~ msgid "Build a Haul Bug at the Bot Bay to carry bales for the Scrap Cutters."
+#~ msgstr "En la bahía de robots, crea un Haul Bug para llevar las pacas de los Scrap Cutters."
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Scrap Cutter easy to spot."
+#~ msgstr "Prueba la bandera del equipo en la taquilla. Así verás enseguida al Scrap Cutter."
+
+#~ msgid "Choose Models at the Bot Bay. All Scrap Cutters share one set of plans."
+#~ msgstr "Elige Modelos en la bahía de robots. Los Scrap Cutters comparten los planos."
+
+#~ msgid "The wheel ground the slag fine. Leave the sand to the Sand Sifter and take the rest."
+#~ msgstr "La rueda ha molido fina la escoria. Que el Sand Sifter se ocupe de la arena y tú del resto."
+
+#~ msgid "At the Bot Bay. Sand Sifters clear the sand round the mirrors."
+#~ msgstr "En la Bahía de robots. Los Sand Sifters quitan la arena de alrededor de los espejos."
+
+#~ msgid "Try the Crew Flag in the Locker. It makes a Sand Sifter easy to spot."
+#~ msgstr "Prueba la bandera del equipo en la taquilla. Así verás enseguida al Sand Sifter."
+
+#~ msgid "This frost holds on to its trash. We need a Frost Plow."
+#~ msgstr "Esta escarcha no suelta su basura. Necesitamos un Frost Plow."
+
+#~ msgid "Build more at the Bot Bay. Frost Plows keep working when you fly on."
+#~ msgstr "Construye más en la Bahía de robots. Los Frost Plows siguen trabajando cuando te vas."
+
+#~ msgid "Ice closes again if nobody minds it. Five Frost Plows can keep that channel open for us."
+#~ msgstr "El hielo se vuelve a cerrar si nadie lo cuida. Cinco Frost Plows pueden mantenernos abierto ese canal."
