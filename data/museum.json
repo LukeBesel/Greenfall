@@ -49,8 +49,8 @@
     {"id": "rime_core", "name": "Rime Heart-Ice", "planet": "rime", "kind": "relic", "ref": "rime_core", "cut": "ice", "shape": "gem", "color": "#9fd8ff", "hint": "Something warm glows inside this ice. Finish cleaning Rime to see it up close."},
     {"id": "anvil_ingot", "name": "Anvil Ingot", "planet": "anvil", "kind": "relic", "ref": "anvil_ingot", "cut": "ingot", "shape": "gem", "color": "#d0a070", "hint": "A seed is stamped into the last steel ring from the foundry. Finish cleaning Anvil to see it."},
     {"id": "things_ochre", "name": "Left Behind on Ochre", "planet": "ochre", "kind": "things", "shape": "box", "hint": "Look under the trash at every base on Ochre. Bench Cut hides a windmill and a seashell."},
-    {"id": "things_tidewell", "name": "Left Behind on Tidewell", "planet": "tidewell", "kind": "things", "shape": "box", "hint": "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."},
-    {"id": "things_rime", "name": "Left Behind on Rime", "planet": "rime", "kind": "things", "shape": "box", "hint": "A fishing bell lies under the trash at Lantern Lake. Each base after it hides one more find."},
+    {"id": "things_tidewell", "name": "Left Behind on Tidewell", "planet": "tidewell", "kind": "things", "shape": "box", "hint": "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides at least two finds."},
+    {"id": "things_rime", "name": "Left Behind on Rime", "planet": "rime", "kind": "things", "shape": "box", "hint": "A fishing bell lies under the trash at Lantern Lake. Look at the other bases for more finds."},
     {"id": "things_anvil", "name": "Left Behind on Anvil", "planet": "anvil", "kind": "things", "shape": "box", "hint": "Search under the trash at each base from Tipple Junction on. The ore train flattened the first find."}
   ]
 }

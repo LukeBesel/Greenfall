@@ -109,7 +109,15 @@ func _treasures(t: Treasures) -> void:
 		var kept: Callable = func() -> bool: return Treasures.is_kept(id)
 		var listed: Callable = func() -> bool: return song in Tunes.found() and song in Tunes.listed() if cd \
 			else id in Treasures.found_ids() and not Museum.exhibit(id).is_empty()
+		# This walk starts fresh. Visit the extra slots in their real story
+		# window, then put the active card back before the next stop.
+		var story: Objectives = _w.get("objectives")
+		var before := story.step
+		if d.get("after_story", false):
+			story.step = story.chain.size()
 		await _find(kind, id, e["node"], int(e["hex"]), kept, listed, _exhibits("cds") if cd else [Museum.exhibit(id)], "" if cd else "treasure:" + id)
+		if d.get("after_story", false):
+			story.step = before
 
 
 func _eggs(eg: EasterEggs) -> void:
