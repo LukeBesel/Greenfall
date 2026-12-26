@@ -989,6 +989,7 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 ## body comes and goes with the distance.
 const HICCUP_NEAR_M: float = 12.0
 const HICCUP_FAR_M: float = 120.0
+const SIGN_TOP_M: float = 0.85  # the upper rim of its sign over the robot's head
 
 func _start_hiccup_round(crew: SphereCrew) -> bool:
 	if crew == null or not crew.hiccup.is_empty():
@@ -1024,9 +1025,6 @@ func _start_hiccup_round(crew: SphereCrew) -> bool:
 	active["unit"] = it
 	active["anchor"] = anchor
 	active["robot_name"] = str(it["name"])
-	var marker: Node3D = EventProps.hiccup_marker(active["color"])
-	anchor.add_child(marker)
-	active["marker"] = marker
 	_place_hiccup()
 	world.interactables.register(anchor, 2.8, tr("E   fix %s's hiccup") % str(it["name"]), _fix_hiccup)
 	return true
@@ -1037,10 +1035,11 @@ func _place_hiccup() -> void:
 	var anchor: Node3D = active["anchor"]
 	var bot := (active["unit"] as Dictionary)["bot"] as SphereBot
 	var at: Vector3 = bot.global_position if bot else crew.surface.ground(crew.unit_dir(active["unit"]))
-	var top: float = BotBadge.top_of(bot.visual) + 0.75 if bot and bot.visual else 2.2
+	# The robot's own sign holds the "!" (BotSign). The event's diamond stands over it (EventHUD).
+	var top: float = BotBadge.top_of(bot.visual) + SIGN_TOP_M if bot and bot.visual else 2.2
 	anchor.global_transform = Transform3D(SphereGrid.frame(at.normalized()), at)
-	(active["marker"] as Node3D).position = Vector3(0, top + sin(_anim_t * 3.0) * 0.08, 0)
 	active["pos"] = at
+	active["over_m"] = top
 
 
 func _update_hiccup_round(delta: float) -> void:
@@ -1050,9 +1049,6 @@ func _update_hiccup_round(delta: float) -> void:
 		return
 	_place_hiccup()
 	var at: Vector3 = active["pos"]
-	var ring: Node3D = (active["marker"] as Node3D).get_node_or_null("Ring")
-	if ring:
-		ring.rotate_y(delta * 2.0)
 	var m: float = at.distance_to(world.patch.global_position)
 	if m > SphereCrew.DEMOTE_M:  # Lumi left for another base: it gets over it by itself
 		_finish(false)

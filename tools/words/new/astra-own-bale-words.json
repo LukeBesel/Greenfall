@@ -1,11 +1,11 @@
 {
-  "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses.": {
-    "de": "Weil Schrott hier weniger wert ist, Lumi, bringen deine Ballen vor Zuschlägen nur %d %% des üblichen Preises.",
-    "es": "Aquí la chatarra vale menos, Lumi, así que tus pacas parten del %d%% del precio habitual antes de las bonificaciones.",
-    "fr": "La ferraille vaut moins ici, Lumi, alors tes balles rapportent %d %% du prix habituel avant bonus.",
-    "ja": "ここはスクラップが安いから、Lumiのベールはボーナスを足す前だといつもの%d%%の値段なんだ。",
-    "pt_BR": "A sucata vale menos aqui, Lumi, então seus fardos rendem %d%% do preço normal antes dos bônus.",
-    "zh_CN": "这里的废料不值钱，Lumi，所以不算加成，你的捆包只能卖到平时价格的 %d%%。"
+  "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before.": {
+    "de": "Schrott ist hier billig, Lumi. Es liegt so viel davon herum. Deine Ballen bringen weniger ein als bisher.",
+    "es": "Aquí la chatarra es barata, Lumi. Hay muchísima. Tus pacas no valdrán lo que valían antes.",
+    "fr": "La ferraille ne vaut pas cher ici, Lumi. Il y en a tellement. Tes balles rapporteront moins qu’avant.",
+    "ja": "ここではスクラップが安いんだ、Lumi。山ほどあるからね。ベールは前ほど高く売れないよ。",
+    "pt_BR": "Sucata é barata por aqui, Lumi. Tem demais. Seus fardos não vão render o que rendiam antes.",
+    "zh_CN": "这里的废料很便宜，Lumi，到处都是。你的捆包卖不到以前的价钱了。"
   },
   "Lumi earns more for his bales. Before he gets the Baler, loose trash pays more too.": {
     "de": "Lumi verdient mehr mit seinen Ballen. Bis er die Ballenpresse hat, bringt auch loser Müll mehr ein.",

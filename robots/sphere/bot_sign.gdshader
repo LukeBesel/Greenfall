@@ -60,8 +60,8 @@ void fragment() {
 	// Small on the screen, thin lines would drown in the dark glass: the light grows into the lens instead.
 	float far = smoothstep(0.04, 0.11, px);
 	float light = max(1.0 - smoothstep(-px, px, shape(p)), far * (1.0 - smoothstep(0.52 - px, 0.52 + px, r))) * core * (1.0 - mark);
-	float bang = 1.0 - smoothstep(-px, px, box(p - vec2(0.0, 0.13), vec2(0.085, 0.29), 0.07));
-	bang = max(bang, 1.0 - smoothstep(0.10 - px, 0.10 + px, length(p - vec2(0.0, -0.36))));
+	float bang = 1.0 - smoothstep(-px, px, box(p - vec2(0.0, 0.14), vec2(0.12, 0.31), 0.09));
+	bang = max(bang, 1.0 - smoothstep(0.135 - px, 0.135 + px, length(p - vec2(0.0, -0.38))));
 	float a = clamp(max(max(ring, inner) * level, light) + shine, 0.0, 1.0);
 	a = mix(a, max(ring, lens * (1.0 - bang)), mark);
 	float under = lens * mix(glass.a * (1.0 - 0.5 * far), 1.0, mark * bang);

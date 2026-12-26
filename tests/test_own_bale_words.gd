@@ -1,6 +1,9 @@
 extends GutTest
 ## The rate belongs to the existing welcome, including a first visit with no signal.
 
+const CHEAP := "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before."
+
+
 class Landing extends Node:
 	var wren: Wren
 	var orbit: SliceOrbit
@@ -77,8 +80,7 @@ func test_one_rate_per_late_planet_even_with_delayed_signal_and_a_return() -> vo
 		_listen(first)
 		var welcome := StoryArc._lines(k, "arrive")
 		if pid in ["tidewell", "rime", "anvil"]:
-			var rate := float(Hub.far_cfg(k)["own_bale"])
-			welcome.append("Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses." % roundi(100.0 * rate))
+			welcome.append(CHEAP)
 		assert_eq(heard, welcome, pid + " keeps the original welcome in order")
 		assert_true(Homeward.beat_done(pid + "_arc_arrive"))
 		# New radio and director, same saved profile.
@@ -90,12 +92,13 @@ func test_one_rate_per_late_planet_even_with_delayed_signal_and_a_return() -> vo
 		assert_eq(heard, welcome, pid + " does not repeat the rate")
 
 
-func test_wording_follows_the_rate_without_moving_it_or_changing_another_world() -> void:
+func test_the_line_comes_with_a_low_rate_only_and_quotes_no_number() -> void:
 	var k := Homeward.planet_index("rime")
 	Homeward.make_planet_world(k, 1)
 	CradleMode.profile["current"] = 1
 	DevHooks.args["own-bale"] = "0.42"
-	assert_string_contains(str(StoryArc.arrive_lines(k).back()), "42%")
+	assert_eq(str(StoryArc.arrive_lines(k).back()), CHEAP)
+	assert_false("%" in CHEAP)
 	assert_eq(StoryArc.arrive_lines(0), StoryArc._lines(0, "arrive"))
 	DevHooks.args["own-bale"] = "1.0"
 	assert_eq(StoryArc.arrive_lines(k), StoryArc._lines(k, "arrive"))

@@ -7798,7 +7798,7 @@ msgstr "ABARROTADO  %s"
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
+#: player/patch.gd:1544 ui/event_hud.gd:298 ui/event_hud.gd:521
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
@@ -9487,7 +9487,7 @@ msgstr "Ganhe cubos na lixeira para uma torre de sinal. Vou guiar você até [gl
 #: story/objectives.gd:472 story/objectives.gd:616 story/objectives.gd:657
 #: story/objectives.gd:698 systems/story_arc.gd:140
 msgid "Fly to %s"
-msgstr "Voe (%s)"
+msgstr "Voe para %s"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:347
@@ -9505,7 +9505,7 @@ msgstr "Outros planetas"
 #: story/objectives.gd:4612 story/world_parcels.gd:174 ui/ark_bridge.gd:187
 #: ui/ark_bridge.gd:305
 msgid "Back to %s"
-msgstr "Voltar (%s)"
+msgstr "Voltar para %s"
 
 #: story/objectives.gd:617 systems/glim/glim_guide.gd:223
 msgid "We could fly to %s and start a crew there."
@@ -9560,7 +9560,7 @@ msgstr "Leve fardos à balança da lixeira para ganhar %s."
 
 #: story/objectives.gd:838
 msgid "Fly to %s. Open Upgrades at the workbench."
-msgstr "Voe (%s). Abra Melhorias na bancada."
+msgstr "Voe para %s. Abra Melhorias na bancada."
 
 #: story/objectives.gd:874 systems/glim/glim_guide.gd:564 systems/glim/glim_guide.gd:889
 #: systems/glim/glim_guide.gd:1086
@@ -10663,43 +10663,43 @@ msgstr "O sinalizador se apagou. Um drone levou a caixa de volta."
 msgid "The rain moves on. It washed up: %s"
 msgstr "A chuva passou. Ela trouxe à tona: %s"
 
-#: systems/events.gd:982 systems/events.gd:1031
+#: systems/events.gd:982 systems/events.gd:1029
 msgid "E   fix %s's hiccup"
 msgstr "E   curar o soluço de %s"
 
-#: systems/events.gd:1073 systems/events.gd:1104
+#: systems/events.gd:1069 systems/events.gd:1100
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:1075 systems/events.gd:1106
+#: systems/events.gd:1071 systems/events.gd:1102
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s se livrou do soluço sozinho. Parece envergonhado."
 
-#: systems/events.gd:1116 systems/events.gd:1128
+#: systems/events.gd:1112 systems/events.gd:1124
 msgid "%s is fixed and back to work. %s"
 msgstr "%s foi consertado e voltou ao trabalho. %s"
 
-#: systems/events.gd:1205
+#: systems/events.gd:1201
 msgid "Wildlife Visit: %s"
 msgstr "Visita de animal: %s"
 
-#: systems/events.gd:1206
+#: systems/events.gd:1202
 msgid "E   take a photo of the %s"
 msgstr "E   tirar uma foto: %s"
 
-#: systems/events.gd:1247
+#: systems/events.gd:1243
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:1250
+#: systems/events.gd:1246
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s foi embora. Vai voltar em algum lugar verde."
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clique! %s está na sua Coleção. %s"
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clique! Mais uma foto linda: %s. %s"
 
@@ -11529,8 +11529,8 @@ msgid "Your crews can restore up to %d%% here."
 msgstr "Suas equipes podem restaurar até %d%% deste planeta."
 
 #: systems/story_arc.gd:323
-msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
-msgstr "A sucata vale menos aqui, Lumi, então seus fardos rendem %d%% do preço normal antes dos bônus."
+msgid "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before."
+msgstr "Sucata é barata por aqui, Lumi. Tem demais. Seus fardos não vão render o que rendiam antes."
 
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
@@ -13802,27 +13802,27 @@ msgstr "Músicas reunidas"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{pct}% de {planet} está limpo. Seus robôs continuam."
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "PEDIDO PRONTO  ·  receba na bancada"
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d PEDIDOS PRONTOS  ·  receba na bancada"
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Rain  ·  %s× growth"
 msgstr "Chuva  ·  cresce %s×"
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Every plant is drinking"
 msgstr "Todas as plantas estão bebendo"
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "BALE"
 msgstr "FARDO"
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "NEXT"
 msgstr "PRÓX."
 
@@ -13836,7 +13836,7 @@ msgstr "Use o CD player da base ou instale a melhoria Música do Juno."
 
 #: ui/extras_cd_list.gd:47
 msgid "Hidden under the trash in %s"
-msgstr "Escondido debaixo do lixo (%s)"
+msgstr "Escondido debaixo do lixo em %s"
 
 #: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:614
 msgid "Found on %s"
@@ -17278,7 +17278,7 @@ msgstr "Recolha o lixo perto de uma base e procure algo brilhando no chão."
 
 #: ui/treasure_shelf.gd:147
 msgid "Found in %s"
-msgstr "Encontrado (%s)"
+msgstr "Encontrado em %s"
 
 #: ui/treasure_shelf.gd:166
 msgid "Read the letter"
@@ -49529,6 +49529,9 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+#~ msgstr "A sucata vale menos aqui, Lumi, então seus fardos rendem %d%% do preço normal antes dos bônus."
 
 #~ msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
 #~ msgstr "Tire o lixo da Barcaça de Minério para achar um bule. A partir do Canal dos Corais, cada base esconde dois objetos."

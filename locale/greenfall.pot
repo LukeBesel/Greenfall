@@ -7380,7 +7380,7 @@ msgstr ""
 msgid "PURE  %s"
 msgstr ""
 
-#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
+#: player/patch.gd:1544 ui/event_hud.gd:298 ui/event_hud.gd:521
 msgid "STREAK"
 msgstr ""
 
@@ -10236,43 +10236,43 @@ msgstr ""
 msgid "The rain moves on. It washed up: %s"
 msgstr ""
 
-#: systems/events.gd:982 systems/events.gd:1031
+#: systems/events.gd:982 systems/events.gd:1029
 msgid "E   fix %s's hiccup"
 msgstr ""
 
-#: systems/events.gd:1073 systems/events.gd:1104
+#: systems/events.gd:1069 systems/events.gd:1100
 msgid "%s is %d m away"
 msgstr ""
 
-#: systems/events.gd:1075 systems/events.gd:1106
+#: systems/events.gd:1071 systems/events.gd:1102
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr ""
 
-#: systems/events.gd:1116 systems/events.gd:1128
+#: systems/events.gd:1112 systems/events.gd:1124
 msgid "%s is fixed and back to work. %s"
 msgstr ""
 
-#: systems/events.gd:1205
+#: systems/events.gd:1201
 msgid "Wildlife Visit: %s"
 msgstr ""
 
-#: systems/events.gd:1206
+#: systems/events.gd:1202
 msgid "E   take a photo of the %s"
 msgstr ""
 
-#: systems/events.gd:1247
+#: systems/events.gd:1243
 msgid "%s, %d m away"
 msgstr ""
 
-#: systems/events.gd:1250
+#: systems/events.gd:1246
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr ""
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! The %s is in your Collection. %s"
 msgstr ""
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr ""
 
@@ -11102,7 +11102,7 @@ msgid "Your crews can restore up to %d%% here."
 msgstr ""
 
 #: systems/story_arc.gd:323
-msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+msgid "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before."
 msgstr ""
 
 #: systems/thermal_control.gd:51
@@ -13370,27 +13370,27 @@ msgstr ""
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr ""
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr ""
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Rain  ·  %s× growth"
 msgstr ""
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Every plant is drinking"
 msgstr ""
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "BALE"
 msgstr ""
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "NEXT"
 msgstr ""
 

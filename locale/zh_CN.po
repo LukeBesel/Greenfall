@@ -7796,7 +7796,7 @@ msgstr "塞爆了  %s"
 msgid "PURE  %s"
 msgstr "纯净  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
+#: player/patch.gd:1544 ui/event_hud.gd:298 ui/event_hud.gd:521
 msgid "STREAK"
 msgstr "连击"
 
@@ -10654,43 +10654,43 @@ msgstr "信标超时了，无人机已收回补给箱。"
 msgid "The rain moves on. It washed up: %s"
 msgstr "雨过去了。雨水冲出了：%s"
 
-#: systems/events.gd:982 systems/events.gd:1031
+#: systems/events.gd:982 systems/events.gd:1029
 msgid "E   fix %s's hiccup"
 msgstr "E   治好 %s 的嗝"
 
-#: systems/events.gd:1073 systems/events.gd:1104
+#: systems/events.gd:1069 systems/events.gd:1100
 msgid "%s is %d m away"
 msgstr "%s 在 %d 米外"
 
-#: systems/events.gd:1075 systems/events.gd:1106
+#: systems/events.gd:1071 systems/events.gd:1102
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s 自己止住了嗝。它看起来有点不好意思。"
 
-#: systems/events.gd:1116 systems/events.gd:1128
+#: systems/events.gd:1112 systems/events.gd:1124
 msgid "%s is fixed and back to work. %s"
 msgstr "%s 修好了，回去干活了。%s"
 
-#: systems/events.gd:1205
+#: systems/events.gd:1201
 msgid "Wildlife Visit: %s"
 msgstr "野生动物来访：%s"
 
-#: systems/events.gd:1206
+#: systems/events.gd:1202
 msgid "E   take a photo of the %s"
 msgstr "E   给%s拍张照"
 
-#: systems/events.gd:1247
+#: systems/events.gd:1243
 msgid "%s, %d m away"
 msgstr "%s，%d 米外"
 
-#: systems/events.gd:1250
+#: systems/events.gd:1246
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s走开了。它会在某个绿色的地方再出现。"
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "咔嚓！%s已加入你的收藏。%s"
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "咔嚓！又一张漂亮的%s照片。%s"
 
@@ -11503,8 +11503,8 @@ msgid "Your crews can restore up to %d%% here."
 msgstr "队伍可以把这里的恢复进度提升到 %d%%。"
 
 #: systems/story_arc.gd:323
-msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
-msgstr "这里的废料不值钱，Lumi，所以不算加成，你的捆包只能卖到平时价格的 %d%%。"
+msgid "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before."
+msgstr "这里的废料很便宜，Lumi，到处都是。你的捆包卖不到以前的价钱了。"
 
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
@@ -13772,27 +13772,27 @@ msgstr "收集的歌曲"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet} 已清理 {pct}%。你的机器人会继续工作。"
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "委托完成  ·  到工作台领取奖励"
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d 个委托完成  ·  到工作台领取奖励"
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Rain  ·  %s× growth"
 msgstr "降雨  ·  生长速度×%s"
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Every plant is drinking"
 msgstr "所有植物都在喝水"
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "BALE"
 msgstr "捆包"
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "NEXT"
 msgstr "下捆"
 
@@ -49495,6 +49495,9 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
+#~ msgstr "这里的废料不值钱，Lumi，所以不算加成，你的捆包只能卖到平时价格的 %d%%。"
 
 #~ msgid "Clear the trash on the Ore Barge for a teapot. From Coral Reach on, each base hides two finds."
 #~ msgstr "清理矿石驳船的垃圾，找出一把茶壶。从珊瑚水道开始，每座基地都藏着两件东西。"

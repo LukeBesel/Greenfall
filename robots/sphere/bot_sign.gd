@@ -8,7 +8,7 @@ extends MeshInstance3D
 
 const SHADER := preload("res://robots/sphere/bot_sign.gdshader")
 const DOT_M := 0.36
-const HELP_M := 1.25    # a "!" is this much larger
+const HELP_M := 1.7     # a "!" is this much larger
 const TURN := 0.7       # rad/s of the ring at work
 const SOFT := 5.0       # how quickly it changes
 const PROBLEM := Color(1.0, 0.47, 0.22)

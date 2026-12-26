@@ -2,135 +2,609 @@
  "english": [],
  "words": {
   "es": [
-   {"id": "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.", "was": "Ya no queda basura en %s: sus robots van a %s. Desde ahora, los equipos que terminen irán adonde quede basura.", "now": "%s: todo limpio. Próxima parada de los robots: %s. Al terminar, los equipos irán adonde quede basura."},
-   {"id": "Since your last visit to %s", "was": "Desde tu última visita a %s", "now": "%s · Desde tu última visita"},
-   {"id": "The crew at %s left a note under a striped flag.", "was": "El equipo de %s ha dejado una nota bajo una bandera de rayas.", "now": "%s: el equipo dejó una nota bajo una bandera de rayas."},
-   {"id": "Road lit: %s to %s", "was": "Camino iluminado: de %s a %s", "now": "Camino iluminado: %s – %s"},
-   {"id": "The crew at %s left a note on a red pennant.", "was": "El equipo de %s dejó una nota en un banderín rojo.", "now": "%s: el equipo dejó una nota en un banderín rojo."},
-   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "En la pizarra: «Aún sin botella de: %s».", "now": "En la pizarra: «Botellas pendientes: %s»."},
-   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "La lluvia desafinó cinco botellas en %s. ¿Puedes afinarlas con la vieja bocina?", "now": "%s: la lluvia desafinó cinco botellas. ¿Puedes afinarlas con la vieja bocina?"},
-   {"id": "A little crab at %s won’t walk home alone.", "was": "En %s hay un cangrejito que no quiere volver solo a casa.", "now": "%s: un cangrejito no quiere volver solo a casa."},
-   {"id": "Can you build a marker tall enough to see from the water at %s?", "was": "¿Puedes hacer en %s una señal lo bastante alta para verla desde el agua?", "now": "%s: ¿puedes hacer una señal tan alta que se vea desde el agua?"},
-   {"id": "%s needs a new sign. We left you the boat paint.", "was": "En %s hace falta un letrero nuevo. Te dejamos la pintura de barco.", "now": "%s: hace falta un letrero nuevo. Te dejamos la pintura de barco."},
-   {"id": "There’s a leak at %s. We can’t find the shutoff valve.", "was": "Hay una fuga en %s. No encontramos la llave de paso.", "now": "%s: hay una fuga. No encontramos la llave de paso."},
-   {"id": "Can you put the shadow show back together at %s?", "was": "¿Puedes recomponer el teatro de sombras de %s?", "now": "%s: ¿puedes recomponer el teatro de sombras?"},
-   {"id": "We’re counting terns at %s. They keep counting us instead.", "was": "Estamos contando charranes en %s. Ellos se empeñan en contarnos a nosotros.", "now": "%s: contamos charranes. Ellos se empeñan en contarnos a nosotros."},
-   {"id": "An old phone is ringing at %s. We put it away in pieces.", "was": "En %s suena un teléfono viejo. Lo guardamos por piezas.", "now": "%s: suena un teléfono viejo. Lo guardamos por piezas."},
-   {"id": "%s is awake. %s keeps cleaning after you leave.", "was": "%s ha despertado. %s seguirá limpiando cuando te vayas.", "now": "%s: en marcha. El equipo seguirá limpiando sin ti (%s)."},
-   {"id": "%s grows: level %d.", "was": "%s crece: nivel %d.", "now": "%s: nuevo nivel %d."},
-   {"id": "This base is awake. Next: fly to %s.", "was": "Esta base ha despertado. Siguiente: vuela a %s.", "now": "Esta base ya despertó. Próximo vuelo: %s."},
-   {"id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.", "was": "El Buscapiezas ya ha registrado toda la basura de %s y se va a %s. Desde ahora irá adonde quede algo por registrar.", "now": "El Buscapiezas ya revisó toda la basura (%s). Próxima parada: %s. Ahora irá donde quede basura por revisar."},
-   {"id": "Optional: %s at %s", "was": "Opcional: %s en %s", "now": "Opcional: %s (%s)"},
-   {"id": "Optional: clear the ground for %s at %s. Hexes left: %d", "was": "Opcional: despeja el terreno para %s en %s. Hexágonos restantes: %d", "now": "Opcional: despeja el terreno para %s (%s). Hexágonos restantes: %d"},
-   {"id": "Or first start a crew at %s. The rocket goes there.", "was": "O forma antes un equipo en %s. El cohete va hasta allí.", "now": "O forma antes un equipo (%s). El cohete llega allí."},
-   {"id": "Fly to %s", "was": "Vuela a %s", "now": "Vuela (%s)"},
-   {"id": "Back to %s", "was": "Volver a %s", "now": "Volver (%s)"},
-   {"id": "We could fly to %s and start a crew there.", "was": "Podríamos volar a %s y formar un equipo allí.", "now": "%s: podríamos volar allí y formar un equipo."},
-   {"id": "Fly to %s. Open Upgrades at the workbench.", "was": "Vuela a %s. Abre Mejoras en el banco de trabajo.", "now": "Vuela (%s). Abre Mejoras en el banco de trabajo."},
-   {"id": "Add a Scoopie at the %s Bot Bay.", "was": "Construye un Scoopie en la Bahía de robots de %s.", "now": "Construye un Scoopie en la Bahía de robots (%s)."},
-   {"id": "Clean %d hexes near %s.", "was": "Limpia %d hexágonos cerca de %s.", "now": "Limpia %d hexágonos cercanos (%s)."},
-   {"id": "Carry your bale on to %s. It has a scale.", "was": "Lleva tu paca hasta %s. Allí hay una báscula.", "now": "Lleva tu paca a la báscula (%s)."},
-   {"id": "Your chest is full. %s has a bin too.", "was": "Tu cofre está lleno. %s también tiene un contenedor.", "now": "Tu cofre está lleno. Hay otro contenedor (%s)."},
-   {"id": "Clean here or fly to %s to wake another base.", "was": "Limpia aquí o vuela a %s para despertar otra base.", "now": "Limpia aquí o vuela a despertar otra base (%s)."},
-   {"id": "Follow the gold light to %s. Other lights are optional.", "was": "Sigue la luz dorada hasta %s. Las demás luces son opcionales.", "now": "%s: sigue la luz dorada. Las demás son opcionales."},
-   {"id": "Fly to %s for more trash to burn.", "was": "Vuela a %s: allí hay más basura que quemar.", "now": "%s: vuela allí para quemar más basura."},
-   {"id": "%s is finished. The crew is waiting by the %s.", "was": "%s: terminado. Los robots te esperan aquí: %s.", "now": "%s: todo listo. Los robots te esperan aquí: %s."},
-   {"id": "%s is finished. The crew is waiting near the pad.", "was": "%s: terminado. Los robots te esperan junto a la plataforma.", "now": "%s: todo listo. Los robots te esperan junto a la plataforma."},
-   {"id": "The crew at %s cleared the most hexes, Lumi.", "was": "El equipo de %s ha limpiado más hexágonos que nadie, Lumi.", "now": "Lumi, este equipo limpió más hexágonos que nadie: %s."},
-   {"id": "USB clue! Find “%s” at %s.", "was": "¡Pista de la memoria USB! Busca «%s» en %s.", "now": "¡Pista de la memoria USB! Busca «%s» (%s)."},
-   {"id": "This way to %s. I'll stay close.", "was": "Por aquí se va a %s. Me quedo a tu lado.", "now": "%s, por aquí. Me quedo a tu lado."},
-   {"id": "Keep cleaning or fly to {base}. Wake it to earn {reward}.", "was": "Sigue limpiando o vuela a {base}. Despierta la base para ganar {reward}.", "now": "Limpia o vuela a otra base ({base}). Despiértala para ganar {reward}."},
-   {"id": "Press bales. What our Haul Bug burns will help fund %s.", "was": "Prensa pacas. Lo que queme nuestro Haul Bug ayudará a pagar %s.", "now": "Prensa pacas. Haul Bug las quema para ayudar a pagar la base (%s)."},
-   {"id": "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.", "was": "¡Las pacas dan más! Limpia el hexágono marcado y quema pacas en la báscula para pagar %s.", "now": "¡Las pacas dan más! Limpia el hexágono marcado y quémalas en la báscula para pagar la base (%s)."},
-   {"id": "Fly to %s. The Big Wheel has a fuel cell.", "was": "Vuela a %s. La Noria tiene una pila de combustible.", "now": "Vuela a la %s. La Noria tiene una pila de combustible."},
-   {"id": "Fly to %s for the thrusters. Let's beat gravity!", "was": "Vuela a %s por los propulsores. ¡Venzamos a la gravedad!", "now": "Vuela a la %s por los propulsores. ¡Venzamos a la gravedad!"},
-   {"id": "Let's clear a spot for our crew at %s.", "was": "Hagamos sitio para el equipo en %s.", "now": "Hagamos sitio para el equipo (%s)."},
-   {"id": "Hidden under the trash in %s", "was": "Escondido bajo la basura en %s", "now": "Escondido bajo la basura (%s)"},
-   {"id": "Clean near %s", "was": "Limpia cerca de %s", "now": "%s: limpia la zona"},
-   {"id": "Finish the marked hex near %s.", "was": "Termina el hexágono marcado cerca de %s.", "now": "%s: termina el hexágono marcado al lado."},
-   {"id": "Found in %s", "was": "Encontrado en %s", "now": "Hallado (%s)"},
-   {"id": "Works at %s now.", "was": "Ahora trabaja en %s.", "now": "Nuevo puesto: %s."}
+   {
+    "id": "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.",
+    "was": "Ya no queda basura en %s: sus robots van a %s. Desde ahora, los equipos que terminen irán adonde quede basura.",
+    "now": "%s: todo limpio. Próxima parada de los robots: %s. Al terminar, los equipos irán adonde quede basura."
+   },
+   {
+    "id": "Since your last visit to %s",
+    "was": "Desde tu última visita a %s",
+    "now": "%s · Desde tu última visita"
+   },
+   {
+    "id": "The crew at %s left a note under a striped flag.",
+    "was": "El equipo de %s ha dejado una nota bajo una bandera de rayas.",
+    "now": "%s: el equipo dejó una nota bajo una bandera de rayas."
+   },
+   {
+    "id": "Road lit: %s to %s",
+    "was": "Camino iluminado: de %s a %s",
+    "now": "Camino iluminado: %s – %s"
+   },
+   {
+    "id": "The crew at %s left a note on a red pennant.",
+    "was": "El equipo de %s dejó una nota en un banderín rojo.",
+    "now": "%s: el equipo dejó una nota en un banderín rojo."
+   },
+   {
+    "id": "On the slate: \"No bottle yet from %s.\"",
+    "was": "En la pizarra: «Aún sin botella de: %s».",
+    "now": "En la pizarra: «Botellas pendientes: %s»."
+   },
+   {
+    "id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?",
+    "was": "La lluvia desafinó cinco botellas en %s. ¿Puedes afinarlas con la vieja bocina?",
+    "now": "%s: la lluvia desafinó cinco botellas. ¿Puedes afinarlas con la vieja bocina?"
+   },
+   {
+    "id": "A little crab at %s won’t walk home alone.",
+    "was": "En %s hay un cangrejito que no quiere volver solo a casa.",
+    "now": "%s: un cangrejito no quiere volver solo a casa."
+   },
+   {
+    "id": "Can you build a marker tall enough to see from the water at %s?",
+    "was": "¿Puedes hacer en %s una señal lo bastante alta para verla desde el agua?",
+    "now": "%s: ¿puedes hacer una señal tan alta que se vea desde el agua?"
+   },
+   {
+    "id": "%s needs a new sign. We left you the boat paint.",
+    "was": "En %s hace falta un letrero nuevo. Te dejamos la pintura de barco.",
+    "now": "%s: hace falta un letrero nuevo. Te dejamos la pintura de barco."
+   },
+   {
+    "id": "There’s a leak at %s. We can’t find the shutoff valve.",
+    "was": "Hay una fuga en %s. No encontramos la llave de paso.",
+    "now": "%s: hay una fuga. No encontramos la llave de paso."
+   },
+   {
+    "id": "Can you put the shadow show back together at %s?",
+    "was": "¿Puedes recomponer el teatro de sombras de %s?",
+    "now": "%s: ¿puedes recomponer el teatro de sombras?"
+   },
+   {
+    "id": "We’re counting terns at %s. They keep counting us instead.",
+    "was": "Estamos contando charranes en %s. Ellos se empeñan en contarnos a nosotros.",
+    "now": "%s: contamos charranes. Ellos se empeñan en contarnos a nosotros."
+   },
+   {
+    "id": "An old phone is ringing at %s. We put it away in pieces.",
+    "was": "En %s suena un teléfono viejo. Lo guardamos por piezas.",
+    "now": "%s: suena un teléfono viejo. Lo guardamos por piezas."
+   },
+   {
+    "id": "%s is awake. %s keeps cleaning after you leave.",
+    "was": "%s ha despertado. %s seguirá limpiando cuando te vayas.",
+    "now": "%s: en marcha. El equipo seguirá limpiando sin ti (%s)."
+   },
+   {
+    "id": "%s grows: level %d.",
+    "was": "%s crece: nivel %d.",
+    "now": "%s: nuevo nivel %d."
+   },
+   {
+    "id": "This base is awake. Next: fly to %s.",
+    "was": "Esta base ha despertado. Siguiente: vuela a %s.",
+    "now": "Esta base ya despertó. Próximo vuelo: %s."
+   },
+   {
+    "id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.",
+    "was": "El Buscapiezas ya ha registrado toda la basura de %s y se va a %s. Desde ahora irá adonde quede algo por registrar.",
+    "now": "El Buscapiezas ya revisó toda la basura (%s). Próxima parada: %s. Ahora irá donde quede basura por revisar."
+   },
+   {
+    "id": "Optional: %s at %s",
+    "was": "Opcional: %s en %s",
+    "now": "Opcional: %s (%s)"
+   },
+   {
+    "id": "Optional: clear the ground for %s at %s. Hexes left: %d",
+    "was": "Opcional: despeja el terreno para %s en %s. Hexágonos restantes: %d",
+    "now": "Opcional: despeja el terreno para %s (%s). Hexágonos restantes: %d"
+   },
+   {
+    "id": "Or first start a crew at %s. The rocket goes there.",
+    "was": "O forma antes un equipo en %s. El cohete va hasta allí.",
+    "now": "O forma antes un equipo (%s). El cohete llega allí."
+   },
+   {
+    "id": "We could fly to %s and start a crew there.",
+    "was": "Podríamos volar a %s y formar un equipo allí.",
+    "now": "%s: podríamos volar allí y formar un equipo."
+   },
+   {
+    "id": "Add a Scoopie at the %s Bot Bay.",
+    "was": "Construye un Scoopie en la Bahía de robots de %s.",
+    "now": "Construye un Scoopie en la Bahía de robots (%s)."
+   },
+   {
+    "id": "Clean %d hexes near %s.",
+    "was": "Limpia %d hexágonos cerca de %s.",
+    "now": "Limpia %d hexágonos cercanos (%s)."
+   },
+   {
+    "id": "Carry your bale on to %s. It has a scale.",
+    "was": "Lleva tu paca hasta %s. Allí hay una báscula.",
+    "now": "Lleva tu paca a la báscula (%s)."
+   },
+   {
+    "id": "Your chest is full. %s has a bin too.",
+    "was": "Tu cofre está lleno. %s también tiene un contenedor.",
+    "now": "Tu cofre está lleno. Hay otro contenedor (%s)."
+   },
+   {
+    "id": "Clean here or fly to %s to wake another base.",
+    "was": "Limpia aquí o vuela a %s para despertar otra base.",
+    "now": "Limpia aquí o vuela a despertar otra base (%s)."
+   },
+   {
+    "id": "Follow the gold light to %s. Other lights are optional.",
+    "was": "Sigue la luz dorada hasta %s. Las demás luces son opcionales.",
+    "now": "%s: sigue la luz dorada. Las demás son opcionales."
+   },
+   {
+    "id": "Fly to %s for more trash to burn.",
+    "was": "Vuela a %s: allí hay más basura que quemar.",
+    "now": "%s: vuela allí para quemar más basura."
+   },
+   {
+    "id": "%s is finished. The crew is waiting by the %s.",
+    "was": "%s: terminado. Los robots te esperan aquí: %s.",
+    "now": "%s: todo listo. Los robots te esperan aquí: %s."
+   },
+   {
+    "id": "%s is finished. The crew is waiting near the pad.",
+    "was": "%s: terminado. Los robots te esperan junto a la plataforma.",
+    "now": "%s: todo listo. Los robots te esperan junto a la plataforma."
+   },
+   {
+    "id": "The crew at %s cleared the most hexes, Lumi.",
+    "was": "El equipo de %s ha limpiado más hexágonos que nadie, Lumi.",
+    "now": "Lumi, este equipo limpió más hexágonos que nadie: %s."
+   },
+   {
+    "id": "USB clue! Find “%s” at %s.",
+    "was": "¡Pista de la memoria USB! Busca «%s» en %s.",
+    "now": "¡Pista de la memoria USB! Busca «%s» (%s)."
+   },
+   {
+    "id": "This way to %s. I'll stay close.",
+    "was": "Por aquí se va a %s. Me quedo a tu lado.",
+    "now": "%s, por aquí. Me quedo a tu lado."
+   },
+   {
+    "id": "Keep cleaning or fly to {base}. Wake it to earn {reward}.",
+    "was": "Sigue limpiando o vuela a {base}. Despierta la base para ganar {reward}.",
+    "now": "Limpia o vuela a otra base ({base}). Despiértala para ganar {reward}."
+   },
+   {
+    "id": "Press bales. What our Haul Bug burns will help fund %s.",
+    "was": "Prensa pacas. Lo que queme nuestro Haul Bug ayudará a pagar %s.",
+    "now": "Prensa pacas. Haul Bug las quema para ayudar a pagar la base (%s)."
+   },
+   {
+    "id": "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.",
+    "was": "¡Las pacas dan más! Limpia el hexágono marcado y quema pacas en la báscula para pagar %s.",
+    "now": "¡Las pacas dan más! Limpia el hexágono marcado y quémalas en la báscula para pagar la base (%s)."
+   },
+   {
+    "id": "Fly to %s. The Big Wheel has a fuel cell.",
+    "was": "Vuela a %s. La Noria tiene una pila de combustible.",
+    "now": "Vuela a la %s. La Noria tiene una pila de combustible."
+   },
+   {
+    "id": "Fly to %s for the thrusters. Let's beat gravity!",
+    "was": "Vuela a %s por los propulsores. ¡Venzamos a la gravedad!",
+    "now": "Vuela a la %s por los propulsores. ¡Venzamos a la gravedad!"
+   },
+   {
+    "id": "Let's clear a spot for our crew at %s.",
+    "was": "Hagamos sitio para el equipo en %s.",
+    "now": "Hagamos sitio para el equipo (%s)."
+   },
+   {
+    "id": "Clean near %s",
+    "was": "Limpia cerca de %s",
+    "now": "%s: limpia la zona"
+   },
+   {
+    "id": "Finish the marked hex near %s.",
+    "was": "Termina el hexágono marcado cerca de %s.",
+    "now": "%s: termina el hexágono marcado al lado."
+   },
+   {
+    "id": "Found in %s",
+    "was": "Encontrado en %s",
+    "now": "Hallado (%s)"
+   },
+   {
+    "id": "Works at %s now.",
+    "was": "Ahora trabaja en %s.",
+    "now": "Nuevo puesto: %s."
+   },
+   {
+    "id": "Fly to %s",
+    "was": "Vuela (%s)",
+    "now": "Vuela a %s"
+   },
+   {
+    "id": "Back to %s",
+    "was": "Volver (%s)",
+    "now": "Volver a %s"
+   },
+   {
+    "id": "Fly to %s. Open Upgrades at the workbench.",
+    "was": "Vuela (%s). Abre Mejoras en el banco de trabajo.",
+    "now": "Vuela a %s. Abre Mejoras en el banco de trabajo."
+   },
+   {
+    "id": "Hidden under the trash in %s",
+    "was": "Escondido bajo la basura (%s)",
+    "now": "Escondido bajo la basura en %s"
+   }
   ],
   "pt_BR": [
-   {"id": "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.", "was": "%s: tudo limpo. Os robôs seguem para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo.", "now": "%s: tudo limpo. Próxima parada dos robôs: %s. Ao terminar, as equipes vão para onde ainda há lixo."},
-   {"id": "Since your last visit to %s", "was": "Desde a sua última visita a %s", "now": "%s · Desde a sua última visita"},
-   {"id": "The crew at %s left a note under a striped flag.", "was": "A equipe de %s deixou um bilhete sob uma bandeira listrada.", "now": "%s: a equipe deixou um bilhete sob uma bandeira listrada."},
-   {"id": "Road lit: %s to %s", "was": "Estrada iluminada: %s até %s", "now": "Estrada iluminada: %s – %s"},
-   {"id": "The crew at %s left a note on a red pennant.", "was": "A equipe de %s deixou um bilhete numa bandeira vermelha.", "now": "%s: a equipe deixou um bilhete numa bandeira vermelha."},
-   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "Na lousa: “Ainda sem garrafa de: %s.”", "now": "Na lousa: “Garrafas pendentes: %s.”"},
-   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "A chuva desafinou cinco garrafas em %s. Pode afiná-las pela velha buzina?", "now": "%s: a chuva desafinou cinco garrafas. Pode afiná-las pela velha buzina?"},
-   {"id": "A little crab at %s won’t walk home alone.", "was": "Um caranguejinho em %s não quer voltar sozinho para casa.", "now": "%s: um caranguejinho não quer voltar sozinho para casa."},
-   {"id": "Can you build a marker tall enough to see from the water at %s?", "was": "Pode montar em %s uma marca alta o bastante para ser vista do mar?", "now": "%s: pode montar uma marca alta o bastante para ser vista do mar?"},
-   {"id": "%s needs a new sign. We left you the boat paint.", "was": "%s precisa de uma placa nova. Deixamos a tinta de barco para você.", "now": "%s: falta uma placa nova. Deixamos a tinta de barco para você."},
-   {"id": "There’s a leak at %s. We can’t find the shutoff valve.", "was": "Há um vazamento em %s. Não encontramos o registro.", "now": "%s: há um vazamento. Não encontramos o registro."},
-   {"id": "Can you put the shadow show back together at %s?", "was": "Pode remontar o teatro de sombras em %s?", "now": "%s: pode remontar o teatro de sombras?"},
-   {"id": "We’re counting terns at %s. They keep counting us instead.", "was": "Estamos contando andorinhas-do-mar em %s. Elas insistem em contar a gente.", "now": "%s: estamos contando andorinhas-do-mar. Elas insistem em contar a gente."},
-   {"id": "An old phone is ringing at %s. We put it away in pieces.", "was": "Um telefone velho está tocando em %s. Guardamos as peças separadas.", "now": "%s: um telefone velho está tocando. Guardamos as peças separadas."},
-   {"id": "%s is awake. %s keeps cleaning after you leave.", "was": "%s acordou. %s continua limpando quando você seguir viagem.", "now": "%s acordou. A equipe segue limpando sem você (%s)."},
-   {"id": "%s grows: level %d.", "was": "%s cresce: nível %d.", "now": "%s: novo nível %d."},
-   {"id": "This base is awake. Next: fly to %s.", "was": "Esta base acordou. A seguir: voe para %s.", "now": "Esta base acordou. Próximo voo: %s."},
-   {"id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.", "was": "O Busca-peças já vasculhou todo o lixo de %s e segue para %s. A partir de agora, ele vai aonde ainda houver o que vasculhar.", "now": "O Busca-peças já vasculhou todo o lixo (%s). Próxima parada: %s. Agora ele vai aonde ainda há lixo por vasculhar."},
-   {"id": "Optional: %s at %s", "was": "Opcional: %s em %s", "now": "Opcional: %s (%s)"},
-   {"id": "Optional: clear the ground for %s at %s. Hexes left: %d", "was": "Opcional: limpe o terreno para %s em %s. Hexágonos restantes: %d", "now": "Opcional: limpe o terreno para %s (%s). Hexágonos restantes: %d"},
-   {"id": "Or first start a crew at %s. The rocket goes there.", "was": "Ou monte antes uma equipe em %s. O foguete vai até lá.", "now": "Ou monte antes uma equipe (%s). O foguete vai até lá."},
-   {"id": "Fly to %s", "was": "Voe para %s", "now": "Voe (%s)"},
-   {"id": "Back to %s", "was": "Voltar para %s", "now": "Voltar (%s)"},
-   {"id": "We could fly to %s and start a crew there.", "was": "A gente podia voar até %s e montar uma equipe lá.", "now": "%s: e se voássemos até lá para montar uma equipe?"},
-   {"id": "Fly to %s. Open Upgrades at the workbench.", "was": "Voe para %s. Abra Melhorias na bancada.", "now": "Voe (%s). Abra Melhorias na bancada."},
-   {"id": "Add a Scoopie at the %s Bot Bay.", "was": "Construa um Scoopie na Baia de robôs de %s.", "now": "Construa um Scoopie na Baia de robôs (%s)."},
-   {"id": "Clean %d hexes near %s.", "was": "Limpe %d hexágonos perto de %s.", "now": "Limpe %d hexágonos próximos (%s)."},
-   {"id": "Carry your bale on to %s. It has a scale.", "was": "Leve seu fardo até %s. Lá tem uma balança.", "now": "Leve seu fardo até a balança (%s)."},
-   {"id": "Your chest is full. %s has a bin too.", "was": "Seu baú está cheio. %s também tem uma lixeira.", "now": "Seu baú está cheio. Há outra lixeira (%s)."},
-   {"id": "Clean here or fly to %s to wake another base.", "was": "Limpe aqui ou voe até %s para acordar outra base.", "now": "Limpe aqui ou voe para acordar outra base (%s)."},
-   {"id": "Follow the gold light to %s. Other lights are optional.", "was": "Siga a luz dourada até %s. As outras luzes são opcionais.", "now": "%s: siga a luz dourada. As outras são opcionais."},
-   {"id": "Fly to %s for more trash to burn.", "was": "Voe até %s: lá tem mais lixo para queimar.", "now": "%s: voe até lá para queimar mais lixo."},
-   {"id": "The crew at %s cleared the most hexes, Lumi.", "was": "A equipe de %s foi a que mais limpou hexágonos, Lumi.", "now": "Lumi, esta equipe foi a que mais limpou hexágonos: %s."},
-   {"id": "USB clue! Find “%s” at %s.", "was": "Pista do pen drive! Procure \"%s\" em %s.", "now": "Pista do pen drive! Procure \"%s\" (%s)."},
-   {"id": "Keep cleaning or fly to {base}. Wake it to earn {reward}.", "was": "Continue limpando ou voe até {base}. Acorde a base para ganhar {reward}.", "now": "Limpe ou voe até outra base ({base}). Acorde-a para ganhar {reward}."},
-   {"id": "Press bales. What our Haul Bug burns will help fund %s.", "was": "Prense fardos. O que nosso Haul Bug queimar vai ajudar a pagar %s.", "now": "Prense fardos. O Haul Bug os queima para ajudar a pagar a base (%s)."},
-   {"id": "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.", "was": "Os fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar %s.", "now": "Fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar a base (%s)."},
-   {"id": "Fly to %s. The Big Wheel has a fuel cell.", "was": "Voe até %s. A Roda-gigante tem uma célula de combustível.", "now": "Voe até o %s. A Roda-gigante tem uma célula de combustível."},
-   {"id": "Fly to %s for the thrusters. Let's beat gravity!", "was": "Voe até %s para buscar os propulsores. Vamos vencer a gravidade!", "now": "Voe até a %s para buscar os propulsores. Vamos vencer a gravidade!"},
-   {"id": "Let's clear a spot for our crew at %s.", "was": "Vamos abrir espaço para a equipe em %s.", "now": "Vamos abrir espaço para a equipe (%s)."},
-   {"id": "Hidden under the trash in %s", "was": "Escondido debaixo do lixo em %s", "now": "Escondido debaixo do lixo (%s)"},
-   {"id": "Clean near %s", "was": "Limpe perto de %s", "now": "%s: limpe a área"},
-   {"id": "Finish the marked hex near %s.", "was": "Termine o hexágono marcado perto de %s.", "now": "Termine o hexágono marcado na área (%s)."},
-   {"id": "Found in %s", "was": "Encontrado em %s", "now": "Encontrado (%s)"},
-   {"id": "Works at %s now.", "was": "Agora trabalha em %s.", "now": "Novo posto: %s."}
+   {
+    "id": "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.",
+    "was": "%s: tudo limpo. Os robôs seguem para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo.",
+    "now": "%s: tudo limpo. Próxima parada dos robôs: %s. Ao terminar, as equipes vão para onde ainda há lixo."
+   },
+   {
+    "id": "Since your last visit to %s",
+    "was": "Desde a sua última visita a %s",
+    "now": "%s · Desde a sua última visita"
+   },
+   {
+    "id": "The crew at %s left a note under a striped flag.",
+    "was": "A equipe de %s deixou um bilhete sob uma bandeira listrada.",
+    "now": "%s: a equipe deixou um bilhete sob uma bandeira listrada."
+   },
+   {
+    "id": "Road lit: %s to %s",
+    "was": "Estrada iluminada: %s até %s",
+    "now": "Estrada iluminada: %s – %s"
+   },
+   {
+    "id": "The crew at %s left a note on a red pennant.",
+    "was": "A equipe de %s deixou um bilhete numa bandeira vermelha.",
+    "now": "%s: a equipe deixou um bilhete numa bandeira vermelha."
+   },
+   {
+    "id": "On the slate: \"No bottle yet from %s.\"",
+    "was": "Na lousa: “Ainda sem garrafa de: %s.”",
+    "now": "Na lousa: “Garrafas pendentes: %s.”"
+   },
+   {
+    "id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?",
+    "was": "A chuva desafinou cinco garrafas em %s. Pode afiná-las pela velha buzina?",
+    "now": "%s: a chuva desafinou cinco garrafas. Pode afiná-las pela velha buzina?"
+   },
+   {
+    "id": "A little crab at %s won’t walk home alone.",
+    "was": "Um caranguejinho em %s não quer voltar sozinho para casa.",
+    "now": "%s: um caranguejinho não quer voltar sozinho para casa."
+   },
+   {
+    "id": "Can you build a marker tall enough to see from the water at %s?",
+    "was": "Pode montar em %s uma marca alta o bastante para ser vista do mar?",
+    "now": "%s: pode montar uma marca alta o bastante para ser vista do mar?"
+   },
+   {
+    "id": "%s needs a new sign. We left you the boat paint.",
+    "was": "%s precisa de uma placa nova. Deixamos a tinta de barco para você.",
+    "now": "%s: falta uma placa nova. Deixamos a tinta de barco para você."
+   },
+   {
+    "id": "There’s a leak at %s. We can’t find the shutoff valve.",
+    "was": "Há um vazamento em %s. Não encontramos o registro.",
+    "now": "%s: há um vazamento. Não encontramos o registro."
+   },
+   {
+    "id": "Can you put the shadow show back together at %s?",
+    "was": "Pode remontar o teatro de sombras em %s?",
+    "now": "%s: pode remontar o teatro de sombras?"
+   },
+   {
+    "id": "We’re counting terns at %s. They keep counting us instead.",
+    "was": "Estamos contando andorinhas-do-mar em %s. Elas insistem em contar a gente.",
+    "now": "%s: estamos contando andorinhas-do-mar. Elas insistem em contar a gente."
+   },
+   {
+    "id": "An old phone is ringing at %s. We put it away in pieces.",
+    "was": "Um telefone velho está tocando em %s. Guardamos as peças separadas.",
+    "now": "%s: um telefone velho está tocando. Guardamos as peças separadas."
+   },
+   {
+    "id": "%s is awake. %s keeps cleaning after you leave.",
+    "was": "%s acordou. %s continua limpando quando você seguir viagem.",
+    "now": "%s acordou. A equipe segue limpando sem você (%s)."
+   },
+   {
+    "id": "%s grows: level %d.",
+    "was": "%s cresce: nível %d.",
+    "now": "%s: novo nível %d."
+   },
+   {
+    "id": "This base is awake. Next: fly to %s.",
+    "was": "Esta base acordou. A seguir: voe para %s.",
+    "now": "Esta base acordou. Próximo voo: %s."
+   },
+   {
+    "id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.",
+    "was": "O Busca-peças já vasculhou todo o lixo de %s e segue para %s. A partir de agora, ele vai aonde ainda houver o que vasculhar.",
+    "now": "O Busca-peças já vasculhou todo o lixo (%s). Próxima parada: %s. Agora ele vai aonde ainda há lixo por vasculhar."
+   },
+   {
+    "id": "Optional: %s at %s",
+    "was": "Opcional: %s em %s",
+    "now": "Opcional: %s (%s)"
+   },
+   {
+    "id": "Optional: clear the ground for %s at %s. Hexes left: %d",
+    "was": "Opcional: limpe o terreno para %s em %s. Hexágonos restantes: %d",
+    "now": "Opcional: limpe o terreno para %s (%s). Hexágonos restantes: %d"
+   },
+   {
+    "id": "Or first start a crew at %s. The rocket goes there.",
+    "was": "Ou monte antes uma equipe em %s. O foguete vai até lá.",
+    "now": "Ou monte antes uma equipe (%s). O foguete vai até lá."
+   },
+   {
+    "id": "We could fly to %s and start a crew there.",
+    "was": "A gente podia voar até %s e montar uma equipe lá.",
+    "now": "%s: e se voássemos até lá para montar uma equipe?"
+   },
+   {
+    "id": "Add a Scoopie at the %s Bot Bay.",
+    "was": "Construa um Scoopie na Baia de robôs de %s.",
+    "now": "Construa um Scoopie na Baia de robôs (%s)."
+   },
+   {
+    "id": "Clean %d hexes near %s.",
+    "was": "Limpe %d hexágonos perto de %s.",
+    "now": "Limpe %d hexágonos próximos (%s)."
+   },
+   {
+    "id": "Carry your bale on to %s. It has a scale.",
+    "was": "Leve seu fardo até %s. Lá tem uma balança.",
+    "now": "Leve seu fardo até a balança (%s)."
+   },
+   {
+    "id": "Your chest is full. %s has a bin too.",
+    "was": "Seu baú está cheio. %s também tem uma lixeira.",
+    "now": "Seu baú está cheio. Há outra lixeira (%s)."
+   },
+   {
+    "id": "Clean here or fly to %s to wake another base.",
+    "was": "Limpe aqui ou voe até %s para acordar outra base.",
+    "now": "Limpe aqui ou voe para acordar outra base (%s)."
+   },
+   {
+    "id": "Follow the gold light to %s. Other lights are optional.",
+    "was": "Siga a luz dourada até %s. As outras luzes são opcionais.",
+    "now": "%s: siga a luz dourada. As outras são opcionais."
+   },
+   {
+    "id": "Fly to %s for more trash to burn.",
+    "was": "Voe até %s: lá tem mais lixo para queimar.",
+    "now": "%s: voe até lá para queimar mais lixo."
+   },
+   {
+    "id": "The crew at %s cleared the most hexes, Lumi.",
+    "was": "A equipe de %s foi a que mais limpou hexágonos, Lumi.",
+    "now": "Lumi, esta equipe foi a que mais limpou hexágonos: %s."
+   },
+   {
+    "id": "USB clue! Find “%s” at %s.",
+    "was": "Pista do pen drive! Procure \"%s\" em %s.",
+    "now": "Pista do pen drive! Procure \"%s\" (%s)."
+   },
+   {
+    "id": "Keep cleaning or fly to {base}. Wake it to earn {reward}.",
+    "was": "Continue limpando ou voe até {base}. Acorde a base para ganhar {reward}.",
+    "now": "Limpe ou voe até outra base ({base}). Acorde-a para ganhar {reward}."
+   },
+   {
+    "id": "Press bales. What our Haul Bug burns will help fund %s.",
+    "was": "Prense fardos. O que nosso Haul Bug queimar vai ajudar a pagar %s.",
+    "now": "Prense fardos. O Haul Bug os queima para ajudar a pagar a base (%s)."
+   },
+   {
+    "id": "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.",
+    "was": "Os fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar %s.",
+    "now": "Fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar a base (%s)."
+   },
+   {
+    "id": "Fly to %s. The Big Wheel has a fuel cell.",
+    "was": "Voe até %s. A Roda-gigante tem uma célula de combustível.",
+    "now": "Voe até o %s. A Roda-gigante tem uma célula de combustível."
+   },
+   {
+    "id": "Fly to %s for the thrusters. Let's beat gravity!",
+    "was": "Voe até %s para buscar os propulsores. Vamos vencer a gravidade!",
+    "now": "Voe até a %s para buscar os propulsores. Vamos vencer a gravidade!"
+   },
+   {
+    "id": "Let's clear a spot for our crew at %s.",
+    "was": "Vamos abrir espaço para a equipe em %s.",
+    "now": "Vamos abrir espaço para a equipe (%s)."
+   },
+   {
+    "id": "Clean near %s",
+    "was": "Limpe perto de %s",
+    "now": "%s: limpe a área"
+   },
+   {
+    "id": "Finish the marked hex near %s.",
+    "was": "Termine o hexágono marcado perto de %s.",
+    "now": "Termine o hexágono marcado na área (%s)."
+   },
+   {
+    "id": "Works at %s now.",
+    "was": "Agora trabalha em %s.",
+    "now": "Novo posto: %s."
+   },
+   {
+    "id": "Fly to %s",
+    "was": "Voe (%s)",
+    "now": "Voe para %s"
+   },
+   {
+    "id": "Back to %s",
+    "was": "Voltar (%s)",
+    "now": "Voltar para %s"
+   },
+   {
+    "id": "Fly to %s. Open Upgrades at the workbench.",
+    "was": "Voe (%s). Abra Melhorias na bancada.",
+    "now": "Voe para %s. Abra Melhorias na bancada."
+   },
+   {
+    "id": "Hidden under the trash in %s",
+    "was": "Escondido debaixo do lixo (%s)",
+    "now": "Escondido debaixo do lixo em %s"
+   },
+   {
+    "id": "Found in %s",
+    "was": "Encontrado (%s)",
+    "now": "Encontrado em %s"
+   }
   ],
   "ja": [
-   {"id": "Since your last visit to %s", "was": "前回の%s訪問から", "now": "前回、%sを訪れてから"},
-   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "石板には「まだ瓶が来ない場所：%s」と書いてある。", "now": "石板には「まだ瓶が届いていない島：%s」とある。"},
-   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "%sで雨のせいでビン五本の音がずれた。古い汽笛の音に合わせてくれる？", "now": "%sのビン五本、雨で音がずれたよ。古い汽笛の音に合わせてくれる？"},
-   {"id": "%s  BASE", "was": "%s  基地", "now": "基地：%s"},
-   {"id": "Finish the marked hex near %s.", "was": "%sの近くの印の付いたヘックスを片づけよう。", "now": "%sの近くで印の付いたヘックスを片づけよう。"}
+   {
+    "id": "Since your last visit to %s",
+    "was": "前回の%s訪問から",
+    "now": "前回、%sを訪れてから"
+   },
+   {
+    "id": "On the slate: \"No bottle yet from %s.\"",
+    "was": "石板には「まだ瓶が来ない場所：%s」と書いてある。",
+    "now": "石板には「まだ瓶が届いていない島：%s」とある。"
+   },
+   {
+    "id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?",
+    "was": "%sで雨のせいでビン五本の音がずれた。古い汽笛の音に合わせてくれる？",
+    "now": "%sのビン五本、雨で音がずれたよ。古い汽笛の音に合わせてくれる？"
+   },
+   {
+    "id": "%s  BASE",
+    "was": "%s  基地",
+    "now": "基地：%s"
+   },
+   {
+    "id": "Finish the marked hex near %s.",
+    "was": "%sの近くの印の付いたヘックスを片づけよう。",
+    "now": "%sの近くで印の付いたヘックスを片づけよう。"
+   }
   ],
   "zh_CN": [
-   {"id": "That was the last bottle. The next move is yours, at %s.", "was": "这是最后一个瓶子。下一步由你来走，在%s。", "now": "这是最后一个瓶子。该你在%s走下一步棋了。"},
-   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "石板上写着：“还没有瓶子来的地方：%s。”", "now": "石板上写着：“还没送来瓶子的岛：%s。”"},
-   {"id": "The crew at %s cleared the most hexes, Lumi.", "was": "%s 的队伍清理的六角格最多，Lumi。", "now": "Lumi，%s的队伍清理了最多的六角格。"},
-   {"id": "This way to %s. I'll stay close.", "was": "去%s走这边。我会一直跟着你。", "now": "去%s，走这边。我会一直跟着你。"},
-   {"id": "This way to %s. Double-tap [%s] to boost.", "was": "去%s走这边。快速按两下 [%s] 就能加速。", "now": "去%s，走这边。快速按两下 [%s] 就能加速。"},
-   {"id": "This way to %s. Click and hold [%s] to boost.", "was": "去%s走这边。向下按住摇杆 [%s] 就能加速。", "now": "去%s，走这边。向下按住摇杆 [%s] 就能加速。"},
-   {"id": "This way to %s. Hold [%s] to boost.", "was": "去%s走这边。按住 [%s] 就能加速。", "now": "去%s，走这边。按住 [%s] 就能加速。"}
+   {
+    "id": "That was the last bottle. The next move is yours, at %s.",
+    "was": "这是最后一个瓶子。下一步由你来走，在%s。",
+    "now": "这是最后一个瓶子。该你在%s走下一步棋了。"
+   },
+   {
+    "id": "On the slate: \"No bottle yet from %s.\"",
+    "was": "石板上写着：“还没有瓶子来的地方：%s。”",
+    "now": "石板上写着：“还没送来瓶子的岛：%s。”"
+   },
+   {
+    "id": "The crew at %s cleared the most hexes, Lumi.",
+    "was": "%s 的队伍清理的六角格最多，Lumi。",
+    "now": "Lumi，%s的队伍清理了最多的六角格。"
+   },
+   {
+    "id": "This way to %s. I'll stay close.",
+    "was": "去%s走这边。我会一直跟着你。",
+    "now": "去%s，走这边。我会一直跟着你。"
+   },
+   {
+    "id": "This way to %s. Double-tap [%s] to boost.",
+    "was": "去%s走这边。快速按两下 [%s] 就能加速。",
+    "now": "去%s，走这边。快速按两下 [%s] 就能加速。"
+   },
+   {
+    "id": "This way to %s. Click and hold [%s] to boost.",
+    "was": "去%s走这边。向下按住摇杆 [%s] 就能加速。",
+    "now": "去%s，走这边。向下按住摇杆 [%s] 就能加速。"
+   },
+   {
+    "id": "This way to %s. Hold [%s] to boost.",
+    "was": "去%s走这边。按住 [%s] 就能加速。",
+    "now": "去%s，走这边。按住 [%s] 就能加速。"
+   }
   ],
   "fr": [
-   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "Sur l'ardoise : « Pas encore de bouteille de : %s. »", "now": "Sur l'ardoise : « Bouteilles manquantes : %s. »"},
-   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "À %s, la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?", "now": "%s : la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?"},
-   {"id": "A little crab at %s won’t walk home alone.", "was": "À %s, un petit crabe ne veut pas rentrer seul.", "now": "%s : un petit crabe ne veut pas rentrer seul."},
-   {"id": "Can you build a marker tall enough to see from the water at %s?", "was": "À %s, peux-tu construire un repère assez haut pour qu’on le voie depuis la mer ?", "now": "%s : peux-tu y construire un repère assez haut pour qu’on le voie depuis la mer ?"},
-   {"id": "We’re counting terns at %s. They keep counting us instead.", "was": "À %s, on compte les sternes. Elles s’obstinent à nous compter à leur tour.", "now": "%s : on compte les sternes. Elles s’obstinent à nous compter à leur tour."},
-   {"id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.", "was": "Le Cherche-pièces a fouillé tous les déchets de %s, alors il part pour %s. Désormais, il va là où il reste à fouiller.", "now": "Le Cherche-pièces a fouillé tous les déchets (%s). Prochain arrêt : %s. Désormais, il va là où il en reste à fouiller."},
-   {"id": "Add a Scoopie at the %s Bot Bay.", "was": "Construis un Scoopie à la baie à robots de %s.", "now": "Construis un Scoopie à la baie à robots (%s)."},
-   {"id": "Clean %d hexes near %s.", "was": "Nettoie %d hexagones près de %s.", "now": "Nettoie %d hexagones autour (%s)."},
-   {"id": "Carry your bale on to %s. It has a scale.", "was": "Porte ta balle jusqu'à %s. Il y a une balance.", "now": "Apporte ta balle à la balance (%s)."},
-   {"id": "Follow the gold light to %s. Other lights are optional.", "was": "Suis la lumière dorée jusqu'à %s. Les autres lumières sont facultatives.", "now": "%s : suis la lumière dorée. Les autres sont facultatives."},
-   {"id": "Clean near %s", "was": "Nettoie près de %s", "now": "%s : nettoie la zone"},
-   {"id": "Finish the marked hex near %s.", "was": "Finis l'hexagone indiqué près de %s.", "now": "%s : finis l'hexagone indiqué à côté."}
+   {
+    "id": "On the slate: \"No bottle yet from %s.\"",
+    "was": "Sur l'ardoise : « Pas encore de bouteille de : %s. »",
+    "now": "Sur l'ardoise : « Bouteilles manquantes : %s. »"
+   },
+   {
+    "id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?",
+    "was": "À %s, la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?",
+    "now": "%s : la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?"
+   },
+   {
+    "id": "A little crab at %s won’t walk home alone.",
+    "was": "À %s, un petit crabe ne veut pas rentrer seul.",
+    "now": "%s : un petit crabe ne veut pas rentrer seul."
+   },
+   {
+    "id": "Can you build a marker tall enough to see from the water at %s?",
+    "was": "À %s, peux-tu construire un repère assez haut pour qu’on le voie depuis la mer ?",
+    "now": "%s : peux-tu y construire un repère assez haut pour qu’on le voie depuis la mer ?"
+   },
+   {
+    "id": "We’re counting terns at %s. They keep counting us instead.",
+    "was": "À %s, on compte les sternes. Elles s’obstinent à nous compter à leur tour.",
+    "now": "%s : on compte les sternes. Elles s’obstinent à nous compter à leur tour."
+   },
+   {
+    "id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.",
+    "was": "Le Cherche-pièces a fouillé tous les déchets de %s, alors il part pour %s. Désormais, il va là où il reste à fouiller.",
+    "now": "Le Cherche-pièces a fouillé tous les déchets (%s). Prochain arrêt : %s. Désormais, il va là où il en reste à fouiller."
+   },
+   {
+    "id": "Add a Scoopie at the %s Bot Bay.",
+    "was": "Construis un Scoopie à la baie à robots de %s.",
+    "now": "Construis un Scoopie à la baie à robots (%s)."
+   },
+   {
+    "id": "Clean %d hexes near %s.",
+    "was": "Nettoie %d hexagones près de %s.",
+    "now": "Nettoie %d hexagones autour (%s)."
+   },
+   {
+    "id": "Carry your bale on to %s. It has a scale.",
+    "was": "Porte ta balle jusqu'à %s. Il y a une balance.",
+    "now": "Apporte ta balle à la balance (%s)."
+   },
+   {
+    "id": "Follow the gold light to %s. Other lights are optional.",
+    "was": "Suis la lumière dorée jusqu'à %s. Les autres lumières sont facultatives.",
+    "now": "%s : suis la lumière dorée. Les autres sont facultatives."
+   },
+   {
+    "id": "Clean near %s",
+    "was": "Nettoie près de %s",
+    "now": "%s : nettoie la zone"
+   },
+   {
+    "id": "Finish the marked hex near %s.",
+    "was": "Finis l'hexagone indiqué près de %s.",
+    "now": "%s : finis l'hexagone indiqué à côté."
+   }
   ]
  },
  "_examples": {
-  "languages": ["es", "pt_BR", "ja", "zh_CN", "fr"],
+  "languages": [
+   "es",
+   "pt_BR",
+   "ja",
+   "zh_CN",
+   "fr"
+  ],
   "guide": "One row per English template with a base slot. Pick one of the three real names inside each ‹…›. Match positions across two slots. Other arguments stay visible. Where the game assigns one base, its name comes first and the other two illustrate the grammar. HUD capitals follow the game.",
   "sentences": {
    "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.": [

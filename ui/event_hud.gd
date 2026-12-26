@@ -29,6 +29,7 @@ var _shower_elapsed := 0.0
 const TASK_NOTICE_S := 14.0
 const TASK_NEAR_M := 14.0
 const TASK_LAST_S := 20.0
+const OVER_PX := 16.0  # between a sign in the world and the diamond's middle
 var _task_elapsed := 0.0
 var _banner: PanelContainer
 var _b_icon: Control
@@ -544,7 +545,8 @@ func _draw_marker() -> void:
 		return
 	var w: Node = events.world
 	var col: Color = events.active.get("color", UITheme.GOLD)
-	var wp: Vector3 = (p as Vector3) + OrbitUp.up(p) * 2.2
+	var over: bool = events.active.has("over_m")  # it has a sign of its own: the diamond stands clear above that
+	var wp: Vector3 = (p as Vector3) + OrbitUp.up(p) * float(events.active.get("over_m", 2.2))
 	var vs: Vector2 = _marker.size
 	var behind: bool = cam.is_position_behind(wp)
 	var sp: Vector2 = cam.unproject_position(wp)
@@ -552,6 +554,8 @@ func _draw_marker() -> void:
 	if w and w.get("patch") != null:
 		dist = OrbitUp.ground_dist(w.patch.global_position, p)
 	var g: float = ReadableUI.drawn()
+	if over and not behind:
+		sp += Vector2.UP * OVER_PX * g
 	var avoid: Array[Rect2] = []
 	var hud := w.get("hud") as HUD if w else null
 	if hud:
@@ -570,7 +574,7 @@ func _draw_marker() -> void:
 		if c.distance_to(sp) > 12.0:
 			_marker.draw_line(c, sp, Color(col, 0.65), 1.5, true)
 		Waypoint.Badge.draw_signal(_marker, c, col, g)
-		_dist_text(c + Vector2(0, 26) * g, dist)
+		_dist_text(c + Vector2(0, -16.0 if over else 26.0) * g, dist)
 		return
 	# Off screen: an arrow on the edge of the inset frame, beside the bottom-centre band (it sat on
 	# the hotbar, or under the subtitle line, when the event was behind Lumi).

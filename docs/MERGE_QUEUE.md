@@ -368,6 +368,12 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-return-finds-ochre-tidewell` 126f28154 (PR 644) | Spare Digger Bolt at the Fallen Wheel, Mouse's Lifeboat at Sunk Pier |
 | `team/astra-return-finds-rime` da2c63fe7 (PR 645) | Four finds on Rime after its story |
 | `team/astra-treasure-tab-count` 54aa79433 (PR 646) | The Keepsakes tab counts the robots' finds too |
+| `team/astra-event-clock-sign` 9221a8954 (PR 647) | The event card keeps room for the warning beside its clock, long names wrap |
+| `team/astra-extras-shown` 522a62b0e (PR 648) | After a story Juno names the sleeping bases whose crews could use a hand |
+| `team/astra-anvil-leads` 79ce6abae (PR 649) | Anvil: a quiet line on the card names one thing at ten bases |
+| `team/astra-calm-films` 882d38064 (PR 650) | Flashes and flicker in ten films and wake shows heed the two calm settings |
+| `team/astra-ochre-tidewell-leads` 393b5eae2 (PR 651) | The same quiet line on Ochre and Tidewell |
+| `team/astra-place-names-grammar` 7305e6e7e (PR 652) | Base names in sentences, six languages; without nine short ones that read worse |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |

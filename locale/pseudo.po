@@ -7795,7 +7795,7 @@ msgstr "[ÔVÉŔŠŢÛFFÉÐ  %s ~~]"
 msgid "PURE  %s"
 msgstr "[ÞÛŔÉ  %s ~]"
 
-#: player/patch.gd:1544 ui/event_hud.gd:297 ui/event_hud.gd:520
+#: player/patch.gd:1544 ui/event_hud.gd:298 ui/event_hud.gd:521
 msgid "STREAK"
 msgstr "[ŠŢŔÉÀĶ ~]"
 
@@ -10660,43 +10660,43 @@ msgstr "[Ţĥé béàçôñ ţîméð ôûţ. À ðŕôñé ţôôķ ţĥé çŕ
 msgid "The rain moves on. It washed up: %s"
 msgstr "[Ţĥé ŕàîñ môvéš ôñ. Îţ ŵàšĥéð ûþ: %s ~~~~~~~~~]"
 
-#: systems/events.gd:982 systems/events.gd:1031
+#: systems/events.gd:982 systems/events.gd:1029
 msgid "E   fix %s's hiccup"
 msgstr "E   [ƒîx %s'š ĥîççûþ ~~]"
 
-#: systems/events.gd:1073 systems/events.gd:1104
+#: systems/events.gd:1069 systems/events.gd:1100
 msgid "%s is %d m away"
 msgstr "[%s îš %d m àŵàý ~~]"
 
-#: systems/events.gd:1075 systems/events.gd:1106
+#: systems/events.gd:1071 systems/events.gd:1102
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "[%s šĥôôķ ôƒƒ îţš ĥîççûþš ôñ îţš ôŵñ. Îţ ļôôķš émbàŕŕàššéð. ~~~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1116 systems/events.gd:1128
+#: systems/events.gd:1112 systems/events.gd:1124
 msgid "%s is fixed and back to work. %s"
 msgstr "[%s îš ƒîxéð àñð bàçķ ţô ŵôŕķ. %s ~~~~~~~~]"
 
-#: systems/events.gd:1205
+#: systems/events.gd:1201
 msgid "Wildlife Visit: %s"
 msgstr "[Ŵîļðļîƒé Vîšîţ: %s ~~~]"
 
-#: systems/events.gd:1206
+#: systems/events.gd:1202
 msgid "E   take a photo of the %s"
 msgstr "E   [ţàķé à þĥôţô ôƒ ţĥé %s ~~~~~]"
 
-#: systems/events.gd:1247
+#: systems/events.gd:1243
 msgid "%s, %d m away"
 msgstr "[%s, %d m àŵàý ~~]"
 
-#: systems/events.gd:1250
+#: systems/events.gd:1246
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "[Ţĥé %s ŵàñðéŕéð ôƒƒ. Îţ'ļļ bé bàçķ šôméŵĥéŕé ĝŕééñ. ~~~~~~~~~~~~~~~]"
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "[Šñàþ! Ţĥé %s îš îñ ýôûŕ Çôļļéçţîôñ. %s ~~~~~~~~~~]"
 
-#: systems/events.gd:1280
+#: systems/events.gd:1276
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "[Šñàþ! Àñôţĥéŕ ļôvéļý šĥôţ ôƒ ţĥé %s. %s ~~~~~~~~~~~]"
 
@@ -11526,8 +11526,8 @@ msgid "Your crews can restore up to %d%% here."
 msgstr "[Ýôûŕ çŕéŵš çàñ ŕéšţôŕé ûþ ţô %d%% ĥéŕé. ~~~~~~~~~~~]"
 
 #: systems/story_arc.gd:323
-msgid "Scrap is worth less here, Lumi, so your bales start at %d%% of the usual price before bonuses."
-msgstr "[Šçŕàþ îš ŵôŕţĥ ļéšš ĥéŕé, Ļûmî, šô ýôûŕ bàļéš šţàŕţ àţ %d%% ôƒ ţĥé ûšûàļ þŕîçé béƒôŕé bôñûšéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Scrap is cheap out here, Lumi. There's so much of it. Your bales won't bring what they did before."
+msgstr "[Šçŕàþ îš çĥéàþ ôûţ ĥéŕé, Ļûmî. Ţĥéŕé'š šô mûçĥ ôƒ îţ. Ýôûŕ bàļéš ŵôñ'ţ bŕîñĝ ŵĥàţ ţĥéý ðîð béƒôŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: systems/thermal_control.gd:51
 msgid "BOOST %ds"
@@ -13799,27 +13799,27 @@ msgstr "[Šôñĝš çôļļéçţéð ~~]"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "[{pct}% oƒ {planet} îš çļéàñ. Ýôûŕ ŕôbôţš ķééþ ĝôîñĝ. ~~~~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "[ŔÉQÛÉŠŢ ŔÉÀÐÝ  ·  çļàîm îţ àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:460
+#: ui/event_hud.gd:461
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "[%d ŔÉQÛÉŠŢŠ ŔÉÀÐÝ  ·  çļàîm ţĥém àţ ţĥé ŵôŕķbéñçĥ ~~~~~~~~~~~~~~]"
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Rain  ·  %s× growth"
 msgstr "[Ŕàîñ  ·  %s× ĝŕôŵţĥ ~~~~]"
 
-#: ui/event_hud.gd:480
+#: ui/event_hud.gd:481
 msgid "Every plant is drinking"
 msgstr "[Évéŕý þļàñţ îš ðŕîñķîñĝ ~~~~~]"
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "BALE"
 msgstr "[BÀĻÉ ~]"
 
-#: ui/event_hud.gd:520
+#: ui/event_hud.gd:521
 msgid "NEXT"
 msgstr "[ÑÉXŢ ~]"
 
