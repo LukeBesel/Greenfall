@@ -5536,27 +5536,27 @@ msgstr ""
 "\n"
 "Alle von Bord. Zweimal gezählt. Sie haben uns direkt zum großen Schiff gebracht. Gönnt der alten Dame ihre Ruhe."
 
-#: planet/planets/tidewell/mail_run.gd:398
+#: planet/planets/tidewell/mail_run.gd:401
 msgid "%s   step off"
 msgstr "%s   aussteigen"
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   get the mail boat going"
 msgstr "%s   das Postboot in Gang bringen"
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   take the wheel"
 msgstr "%s   das Steuer übernehmen"
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   open the letter box"
 msgstr "%s   den Briefkasten öffnen"
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   post the letter"
 msgstr "%s   den Brief einwerfen"
 
-#: planet/planets/tidewell/mail_run.gd:614
+#: planet/planets/tidewell/mail_run.gd:617
 msgid "A postcard: %s"
 msgstr "Eine Postkarte: %s"
 

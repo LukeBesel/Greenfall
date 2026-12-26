@@ -5533,27 +5533,27 @@ msgstr ""
 "\n"
 "Àļļ ôƒƒ. Çôûñţéð ţŵîçé. Ţĥéý ţôôķ ûš šţŕàîĝĥţ ţô ţĥé bîĝ šĥîþ. Ļéţ ţĥé ôļð ĝîŕļ ĥàvé ĥéŕ ŕéšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:398
+#: planet/planets/tidewell/mail_run.gd:401
 msgid "%s   step off"
 msgstr "[%s   šţéþ ôƒƒ ~~]"
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   get the mail boat going"
 msgstr "[%s   ĝéţ ţĥé màîļ bôàţ ĝôîñĝ ~~~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   take the wheel"
 msgstr "[%s   ţàķé ţĥé ŵĥééļ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   open the letter box"
 msgstr "[%s   ôþéñ ţĥé ļéţţéŕ bôx ~~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   post the letter"
 msgstr "[%s   þôšţ ţĥé ļéţţéŕ ~~~~]"
 
-#: planet/planets/tidewell/mail_run.gd:614
+#: planet/planets/tidewell/mail_run.gd:617
 msgid "A postcard: %s"
 msgstr "[À þôšţçàŕð: %s ~~]"
 

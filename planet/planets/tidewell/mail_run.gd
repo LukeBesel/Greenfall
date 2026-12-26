@@ -391,17 +391,20 @@ func _moor_at(stop: int) -> void:
 	boat.moor(at.origin, -at.basis.z)
 
 
+# Interactables still calls _use_boat with a hidden prompt.
+func _can_step_off() -> bool:
+	return not Races.running(_world) and boat.lumi.sphere_motor.hv.length() < 3.0
+
+
 func _boat_prompt() -> String:
-	if boat.aboard and Races.running(_world):
-		return ""  # the start line is no place to step off
 	if boat.aboard:
-		return tr("%s   step off") % "E" if boat.lumi.sphere_motor.hv.length() < 3.0 else ""
+		return tr("%s   step off") % "E" if _can_step_off() else ""
 	return tr("%s   get the mail boat going") % "E" if not boat.running else tr("%s   take the wheel") % "E"
 
 
 func _use_boat() -> void:
 	if boat.aboard:
-		if boat.lumi.sphere_motor.hv.length() < 3.0:
+		if _can_step_off():
 			boat.leave(self)
 			_keep()
 		return

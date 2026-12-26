@@ -5263,27 +5263,27 @@ msgid ""
 "All off. Counted twice. They took us straight to the big ship. Let the old girl have her rest."
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:398
+#: planet/planets/tidewell/mail_run.gd:401
 msgid "%s   step off"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   get the mail boat going"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   take the wheel"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   open the letter box"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   post the letter"
 msgstr ""
 
-#: planet/planets/tidewell/mail_run.gd:614
+#: planet/planets/tidewell/mail_run.gd:617
 msgid "A postcard: %s"
 msgstr ""
 

@@ -5536,27 +5536,27 @@ msgstr ""
 "\n"
 "全部下船。数了两遍。他们把我们直接送上了大船。让这艘老船好好休息吧。"
 
-#: planet/planets/tidewell/mail_run.gd:398
+#: planet/planets/tidewell/mail_run.gd:401
 msgid "%s   step off"
 msgstr "%s   下船"
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   get the mail boat going"
 msgstr "%s   启动邮船"
 
-#: planet/planets/tidewell/mail_run.gd:399
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   take the wheel"
 msgstr "%s   掌舵"
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   open the letter box"
 msgstr "%s   打开信箱"
 
-#: planet/planets/tidewell/mail_run.gd:538
+#: planet/planets/tidewell/mail_run.gd:541
 msgid "%s   post the letter"
 msgstr "%s   投进信件"
 
-#: planet/planets/tidewell/mail_run.gd:614
+#: planet/planets/tidewell/mail_run.gd:617
 msgid "A postcard: %s"
 msgstr "一张明信片：%s"
 
