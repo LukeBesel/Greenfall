@@ -3677,99 +3677,100 @@ msgstr "devolver el leño"
 msgid "read the cook's board"
 msgstr "leer la pizarra del cocinero"
 
-#: planet/planets/rime/jobs/soup.gd:246
-msgid "take the jar of %s"
+#. %s is a standalone ingredient, e.g. dill or dried raspberries. Avoid a preposition that would change its grammatical case.
+#: planet/planets/rime/jobs/soup.gd:247
+msgid "take this jar of %s"
 msgstr "tomar el frasco de %s"
 
-#: planet/planets/rime/jobs/soup.gd:249
+#: planet/planets/rime/jobs/soup.gd:250
 msgid "read the note on the shelf"
 msgstr "leer la nota del estante"
 
-#: planet/planets/rime/jobs/soup.gd:429
+#: planet/planets/rime/jobs/soup.gd:430
 msgid "sweep the snow off the table"
 msgstr "barrer la nieve de la mesa"
 
-#: planet/planets/rime/jobs/soup.gd:429
+#: planet/planets/rime/jobs/soup.gd:430
 msgid "read what is scratched in the table"
 msgstr "leer lo que hay rayado en la mesa"
 
-#: planet/planets/rime/jobs/soup.gd:433 data/planets/anvil/fun/machines_a.json:sites.2.prompt
+#: planet/planets/rime/jobs/soup.gd:434 data/planets/anvil/fun/machines_a.json:sites.2.prompt
 msgid "ring the dinner bell"
 msgstr "tocar la campana de la cena"
 
-#: planet/planets/rime/jobs/soup.gd:712
+#: planet/planets/rime/jobs/soup.gd:713
 msgid "hands full"
 msgstr "manos ocupadas"
 
-#: planet/planets/rime/jobs/soup.gd:716
+#: planet/planets/rime/jobs/soup.gd:717
 msgid "open the glass"
 msgstr "abrir el cristal"
 
-#: planet/planets/rime/jobs/soup.gd:716
+#: planet/planets/rime/jobs/soup.gd:717
 msgid "pull a carrot"
 msgstr "arrancar una zanahoria"
 
-#: planet/planets/rime/jobs/soup.gd:718
+#: planet/planets/rime/jobs/soup.gd:719
 msgid "push the frozen onions"
 msgstr "empujar las cebollas heladas"
 
-#: planet/planets/rime/jobs/soup.gd:720
+#: planet/planets/rime/jobs/soup.gd:721
 msgid "work the pump"
 msgstr "usar la bomba"
 
-#: planet/planets/rime/jobs/soup.gd:720
+#: planet/planets/rime/jobs/soup.gd:721
 msgid "take the pail"
 msgstr "tomar el cubo"
 
-#: planet/planets/rime/jobs/soup.gd:722
+#: planet/planets/rime/jobs/soup.gd:723
 msgid "hit the crack"
 msgstr "golpear la grieta"
 
-#: planet/planets/rime/jobs/soup.gd:722 data/parcels/anvil_ice.json:knock_prompt
+#: planet/planets/rime/jobs/soup.gd:723 data/parcels/anvil_ice.json:knock_prompt
 msgid "knock on the ice"
 msgstr "golpear el hielo"
 
-#: planet/planets/rime/jobs/soup.gd:724
+#: planet/planets/rime/jobs/soup.gd:725
 msgid "open the smokehouse"
 msgstr "abrir el ahumadero"
 
-#: planet/planets/rime/jobs/soup.gd:724
+#: planet/planets/rime/jobs/soup.gd:725
 msgid "take the herring"
 msgstr "tomar el arenque"
 
-#: planet/planets/rime/jobs/soup.gd:731
+#: planet/planets/rime/jobs/soup.gd:732
 msgid "One thing at a time. There is room on the bench by the stove."
 msgstr "Una cosa a la vez. Hay sitio en el banco junto a la estufa."
 
-#: planet/planets/rime/jobs/soup.gd:932
+#: planet/planets/rime/jobs/soup.gd:933
 msgid "put it on the bench"
 msgstr "dejarlo en el banco"
 
-#: planet/planets/rime/jobs/soup.gd:933
+#: planet/planets/rime/jobs/soup.gd:934
 msgid "take %s"
 msgstr "tomar %s"
 
-#: planet/planets/rime/jobs/soup.gd:965
+#: planet/planets/rime/jobs/soup.gd:966
 msgid "put the log in the stove"
 msgstr "meter el leño en la estufa"
 
-#: planet/planets/rime/jobs/soup.gd:967
+#: planet/planets/rime/jobs/soup.gd:968
 msgid "stir"
 msgstr "remover"
 
-#: planet/planets/rime/jobs/soup.gd:969
+#: planet/planets/rime/jobs/soup.gd:970
 msgid "look at the cold stove"
 msgstr "mirar la estufa fría"
 
-#: planet/planets/rime/jobs/soup.gd:971
+#: planet/planets/rime/jobs/soup.gd:972
 msgid "add a pinch from the jar"
 msgstr "añadir una pizca del frasco"
 
-#: planet/planets/rime/jobs/soup.gd:972
+#: planet/planets/rime/jobs/soup.gd:973
 msgid "put %s in the pot"
 msgstr "echar %s en la olla"
 
-#: planet/planets/rime/jobs/soup.gd:984
+#: planet/planets/rime/jobs/soup.gd:985
 msgid "Stir first, says the board. The bench by the stove has room."
 msgstr "Primero remover, dice la pizarra. Hay sitio en el banco junto a la estufa."
 
@@ -8193,7 +8194,7 @@ msgid "PAUSED"
 msgstr "EN PAUSA"
 
 #: robots/fabricator/bot_fabricator.gd:1125 robots/fabricator/bot_fabricator.gd:1136 tools/audit_fabricator.gd:335
-#: tools/audit_fabricator.gd:500 ui/ark_bridge.gd:351 ui/bench_bots.gd:437
+#: tools/audit_fabricator.gd:500 ui/ark_bridge.gd:356 ui/bench_bots.gd:437
 #: ui/bench_bots.gd:734 ui/bench_bots.gd:768
 msgid "Full"
 msgstr "Lleno"
@@ -9498,7 +9499,7 @@ msgstr "Otros planetas"
 
 #: story/objectives.gd:616 story/objectives.gd:911 story/objectives.gd:1843
 #: story/objectives.gd:4612 story/world_parcels.gd:174 ui/ark_bridge.gd:187
-#: ui/ark_bridge.gd:301
+#: ui/ark_bridge.gd:305
 msgid "Back to %s"
 msgstr "Volver a %s"
 
@@ -10901,7 +10902,7 @@ msgid_plural "+%d Parts"
 msgstr[0] "+%d pieza"
 msgstr[1] "+%d piezas"
 
-#: systems/l10n_fmt.gd:54
+#: systems/l10n_fmt.gd:54 ui/ark_bridge.gd:317
 msgid "%s seed"
 msgid_plural "%s seeds"
 msgstr[0] "%s semilla"
@@ -11131,7 +11132,7 @@ msgstr "Se perdió el archivo de tu perfil. Recuperado de tus planetas: %s."
 msgid "Your name was not in them. You can set it again under Profiles."
 msgstr "Tu nombre no estaba en ellos. Puedes volver a ponerlo en Perfiles."
 
-#: systems/profile_slots.gd:57 ui/world_picker.gd:138
+#: systems/profile_slots.gd:57 ui/world_picker.gd:137
 msgid "Profile %d"
 msgstr "Perfil %d"
 
@@ -12667,8 +12668,8 @@ msgid "Restoration %d"
 msgstr "Restauración %d"
 
 #: ui/ark_bridge.gd:122
-msgid "+%d banked from %s"
-msgstr "+%d ganadas en %s"
+msgid "+%d earned on %s"
+msgstr "+%d en %s"
 
 #: ui/ark_bridge.gd:122
 msgid "Earn more from Seed Ark waves and restoration"
@@ -12695,62 +12696,58 @@ msgstr "MUNDO %d"
 msgid "Not visited yet"
 msgstr "Aún sin visitar"
 
-#: ui/ark_bridge.gd:232
-msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
-msgstr "%s  ·  %d hexágonos  ·  %d oleadas del arca  ·  %d curiosidades"
+#: ui/ark_bridge.gd:236
+msgid "%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d  ·  World restored"
+msgstr "%s  ·  Hexágonos: %d  ·  Oleadas del arca: %d  ·  Curiosidades: %d  ·  Mundo restaurado"
 
-#: ui/ark_bridge.gd:234 ui/world_picker.gd:119
-msgid "restored"
-msgstr "restaurado"
+#: ui/ark_bridge.gd:238
+msgid "%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d"
+msgstr "%s  ·  Hexágonos: %d  ·  Oleadas del arca: %d  ·  Curiosidades: %d"
 
-#: ui/ark_bridge.gd:240 ui/frontier_rockets.gd:40 ui/system_map.gd:1111
+#: ui/ark_bridge.gd:244 ui/frontier_rockets.gd:40 ui/system_map.gd:1111
 msgid "You are here"
 msgstr "Estás aquí"
 
-#: ui/ark_bridge.gd:240
+#: ui/ark_bridge.gd:244
 msgid "By rocket"
 msgstr "En cohete"
 
-#: ui/ark_bridge.gd:249
+#: ui/ark_bridge.gd:253
 msgid "Travel"
 msgstr "Viajar"
 
-#: ui/ark_bridge.gd:274 data/goals.json:goals[late_world_1].text
+#: ui/ark_bridge.gd:278 data/goals.json:goals[late_world_1].text
 msgid "Seed a new world"
 msgstr "Siembra un mundo nuevo"
 
-#: ui/ark_bridge.gd:276
+#: ui/ark_bridge.gd:280
 msgid "The Cradle has to come home first."
 msgstr "Primero tiene que volver el Cradle."
 
-#: ui/ark_bridge.gd:292 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
+#: ui/ark_bridge.gd:296 ui/frontier_rockets.gd:42 ui/globe_view.gd:638
 #: ui/rockets_panel.gd:152 ui/system_map.gd:924
 msgid "Launch"
 msgstr "Despegar"
 
-#: ui/ark_bridge.gd:312
-msgid "%d seeds"
-msgstr "%d semillas"
-
-#: ui/ark_bridge.gd:314
+#: ui/ark_bridge.gd:319
 msgid "robots waiting: %d"
 msgstr "robots esperando: %d"
 
-#: ui/ark_bridge.gd:316 ui/world_banner.gd:137
+#: ui/ark_bridge.gd:321 ui/world_banner.gd:137
 msgid "research tier %d known"
 msgstr "rango de investigación %d conocido"
 
-#: ui/ark_bridge.gd:318 ui/world_banner.gd:139
+#: ui/ark_bridge.gd:323 ui/world_banner.gd:139
 msgid "Starting kit: just Lumi. Heirlooms add to it."
 msgstr "Empiezas con Lumi y las herencias que elijas."
 
-#: ui/ark_bridge.gd:319 ui/world_banner.gd:140
+#: ui/ark_bridge.gd:324 ui/world_banner.gd:140
 msgid "Starting kit: %s"
 msgstr "Equipo inicial: %s"
 
-#: ui/ark_bridge.gd:360
-msgid "Take  (%d picks)"
-msgstr "Elegir  (quedan %d)"
+#: ui/ark_bridge.gd:365
+msgid "Take  (%d left)"
+msgstr "Elegir  (usos: %d)"
 
 #: ui/bench_amount.gd:35 ui/bench_lists.gd:97 ui/list_detail.gd:478
 #: ui/list_detail.gd:1110 ui/upgrade_card.gd:83
@@ -16937,8 +16934,8 @@ msgid "Relics found: %d of %d"
 msgstr "Reliquias encontradas: %d de %d"
 
 #: ui/system_map.gd:945
-msgid "%d Heirloom picks"
-msgstr "%d elecciones de herencia"
+msgid "Heirloom picks: %d"
+msgstr "Herencias por elegir: %d"
 
 #: ui/system_map.gd:960
 msgid "{ui_left}{ui_right}  planet"
@@ -17439,9 +17436,13 @@ msgstr "Actual"
 msgid "Home world"
 msgstr "Mundo natal"
 
-#: ui/world_picker.gd:117
-msgid "%d hexes"
-msgstr "%d hexágonos"
+#: ui/world_picker.gd:118
+msgid "%s  ·  Hexes cleared: %d  ·  Planet restored"
+msgstr "%s  ·  Hexágonos limpios: %d  ·  Planeta restaurado"
+
+#: ui/world_picker.gd:119
+msgid "%s  ·  Hexes cleared: %d"
+msgstr "%s  ·  Hexágonos limpios: %d"
 
 #: ui/yard_builds_panel.gd:21
 msgid "Nothing new to build yet. More opens as the base grows."
@@ -49355,6 +49356,30 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "take the jar of %s"
+#~ msgstr "tomar el frasco de %s"
+
+#~ msgid "+%d banked from %s"
+#~ msgstr "+%d ganadas en %s"
+
+#~ msgid "%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities"
+#~ msgstr "%s  ·  %d hexágonos  ·  %d oleadas del arca  ·  %d curiosidades"
+
+#~ msgid "restored"
+#~ msgstr "restaurado"
+
+#~ msgid "%d seeds"
+#~ msgstr "%d semillas"
+
+#~ msgid "Take  (%d picks)"
+#~ msgstr "Elegir  (quedan %d)"
+
+#~ msgid "%d Heirloom picks"
+#~ msgstr "%d elecciones de herencia"
+
+#~ msgid "%d hexes"
+#~ msgstr "%d hexágonos"
 
 #~ msgid "The shore is full. A Haul Bug must clear it."
 #~ msgstr "La orilla está llena. Un Haul Bug debe despejarla."

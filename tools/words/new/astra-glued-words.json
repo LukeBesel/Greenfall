@@ -1,0 +1,66 @@
+{
+  "%s  ·  Hexes cleared: %d": {
+    "de": "%s · Hexfelder: %d",
+    "es": "%s  ·  Hexágonos limpios: %d",
+    "fr": "%s  ·  Hexagones nettoyés : %d",
+    "ja": "%s  ·  清掃済み：%dヘックス",
+    "pt_BR": "%s  ·  Hexágonos limpos: %d",
+    "zh_CN": "%s  ·  已清理 %d 个六角格"
+  },
+  "%s  ·  Hexes cleared: %d  ·  Planet restored": {
+    "de": "%s · Hexfelder: %d · Planet wiederhergestellt",
+    "es": "%s  ·  Hexágonos limpios: %d  ·  Planeta restaurado",
+    "fr": "%s  ·  Hexagones nettoyés : %d  ·  Planète restaurée",
+    "ja": "%s  ·  清掃済み：%dヘックス  ·  惑星再生済み",
+    "pt_BR": "%s  ·  Hexágonos limpos: %d  ·  Planeta restaurado",
+    "zh_CN": "%s  ·  已清理 %d 个六角格  ·  星球已恢复"
+  },
+  "%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d": {
+    "de": "%s  ·  Hexfelder: %d  ·  Archenwellen: %d  ·  Kuriositäten: %d",
+    "es": "%s  ·  Hexágonos: %d  ·  Oleadas del arca: %d  ·  Curiosidades: %d",
+    "fr": "%s  ·  Hexagones : %d  ·  Vagues de l’arche : %d  ·  Curiosités : %d",
+    "ja": "%s  ·  ヘックス%d個  ·  種まき%d回  ·  珍品%d個",
+    "pt_BR": "%s  ·  Hexágonos: %d  ·  Ondas da arca: %d  ·  Curiosidades: %d",
+    "zh_CN": "%s  ·  %d 个六角格  ·  %d 轮播种  ·  %d 件奇物"
+  },
+  "%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d  ·  World restored": {
+    "de": "%s  ·  Hexfelder: %d  ·  Archenwellen: %d  ·  Kuriositäten: %d  ·  Welt wiederhergestellt",
+    "es": "%s  ·  Hexágonos: %d  ·  Oleadas del arca: %d  ·  Curiosidades: %d  ·  Mundo restaurado",
+    "fr": "%s  ·  Hexagones : %d  ·  Vagues de l’arche : %d  ·  Curiosités : %d  ·  Monde restauré",
+    "ja": "%s  ·  ヘックス%d個  ·  種まき%d回  ·  珍品%d個  ·  世界再生済み",
+    "pt_BR": "%s  ·  Hexágonos: %d  ·  Ondas da arca: %d  ·  Curiosidades: %d  ·  Mundo restaurado",
+    "zh_CN": "%s  ·  %d 个六角格  ·  %d 轮播种  ·  %d 件奇物  ·  世界已恢复"
+  },
+  "Take  (%d left)": {
+    "de": "Nehmen  (noch %d)",
+    "es": "Elegir  (usos: %d)",
+    "fr": "Prendre  (choix : %d)",
+    "ja": "受け取る（あと%d回）",
+    "pt_BR": "Pegar  (escolhas: %d)",
+    "zh_CN": "领取（还可选 %d 次）"
+  },
+  "Heirloom picks: %d": {
+    "de": "Erbstücke wählbar: %d",
+    "es": "Herencias por elegir: %d",
+    "fr": "Choix d’héritage : %d",
+    "ja": "選べる家宝：%d",
+    "pt_BR": "Relíquias a escolher: %d",
+    "zh_CN": "可选传家宝：%d"
+  },
+  "+%d earned on %s": {
+    "de": "+%d auf %s verdient",
+    "es": "+%d en %s",
+    "fr": "+%d sur %s",
+    "ja": "+%d（%sで獲得）",
+    "pt_BR": "+%d em %s",
+    "zh_CN": "+%d，来自%s"
+  },
+  "take this jar of %s": {
+    "de": "das Glas nehmen (%s)",
+    "es": "tomar el frasco de %s",
+    "fr": "prendre le bocal (%s)",
+    "ja": "%sのびんを取る",
+    "pt_BR": "pegar o pote de %s",
+    "zh_CN": "拿起这罐%s"
+  }
+}

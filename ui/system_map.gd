@@ -942,7 +942,7 @@ func _info_panel() -> PanelContainer:
 	var foot: String = tr("All planets: %d%% restored") % int(floor(Homeward.system_pct() * 100.0 + 0.0001))
 	foot += ("  ·  " if tight else "\n") + tr("Relics found: %d of %d") % [Homeward.relics().size(), Homeward.planets().size() - 1]
 	if Homeward.picks() > 0:
-		foot += "  ·  " + tr("%d Heirloom picks") % Homeward.picks()
+		foot += "  ·  " + tr("Heirloom picks: %d") % Homeward.picks()
 	if not (tight and travel):  # on a low screen the flight and its price come first
 		b.add_child(_wrap(foot, 13, UITheme.MUTED))
 	if not _locked:

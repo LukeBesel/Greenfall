@@ -119,7 +119,7 @@ func _rebuild(gain: int = 0) -> void:
 	_seeds_label = UITheme.label(tr("Restoration %d") % int(CradleMode.profile.get("starseeds_total", 0.0)), 20, UITheme.CREAM)  # [money] a score, not a currency
 	_seeds_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	seeds.add_child(_seeds_label)
-	_banked_label = UITheme.label(tr("+%d banked from %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 14, UITheme.GREEN if gain > 0 else UITheme.MUTED)
+	_banked_label = UITheme.label(tr("+%d earned on %s") % [gain, CradleMode.world_name()] if gain > 0 else tr("Earn more from Seed Ark waves and restoration"), 14, UITheme.GREEN if gain > 0 else UITheme.MUTED)
 	_banked_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_banked_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_banked_label.custom_minimum_size.x = 300
@@ -229,9 +229,13 @@ func _world_row(i: int) -> Control:
 	var st: Dictionary = w.get("stats", {})
 	var line: String = tr("Not visited yet")
 	if not st.is_empty():
-		line = tr("%s  ·  %d hexes  ·  %d ark waves  ·  %d curiosities") % [_hours(float(st.get("time_played", 0.0))), int(st.get("hexes_cleaned", 0)), int(st.get("ark_waves", 0)), int(st.get("eggs", 0))]
+		# These three counts vary independently. Each can be one, even after a finale.
+		var values := [_hours(float(st.get("time_played", 0.0))), int(st.get("hexes_cleaned", 0)),
+				int(st.get("ark_waves", 0)), int(st.get("eggs", 0))]
 		if bool(w.get("finale", false)):
-			line += "  ·  " + tr("restored")
+			line = tr("%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d  ·  World restored") % values
+		else:
+			line = tr("%s  ·  Hexes: %d  ·  Ark waves: %d  ·  Curiosities: %d") % values
 	var stl := UITheme.label(line, 14, UITheme.MUTED)
 	stl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vb.add_child(stl)
@@ -309,7 +313,8 @@ static func _kit_text(kit: Dictionary) -> String:
 	if cubes > 0.0:
 		bits.append(L10nFmt.amount("cubes", cubes))
 	if float(kit["seeds"]) > 0.0:
-		bits.append(TranslationServer.translate("%d seeds") % int(kit["seeds"]))
+		var seeds := int(kit["seeds"])
+		bits.append(TranslationServer.translate_plural("%s seed", "%s seeds", seeds) % str(seeds))
 	if not (kit["robots"] as Array).is_empty():
 		bits.append(TranslationServer.translate("robots waiting: %d") % (kit["robots"] as Array).size())
 	if int(kit["research_tier"]) > 0:
@@ -357,7 +362,7 @@ func _heirloom_row(h: Dictionary) -> Control:
 		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		Inst.secondary(b)
 		# [home] a planet pick takes a level; otherwise [money] it unlocks along the milestone track
-		b.text = tr("Take  (%d picks)") % Homeward.picks()
+		b.text = tr("Take  (%d left)") % Homeward.picks()
 		b.pressed.connect(func() -> void:
 			if CradleMode.buy(id):
 				Audio.play("buy", 1.0, -4.0)
