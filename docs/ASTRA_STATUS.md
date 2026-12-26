@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 16:23 UTC
+26 December 2026 · 16:28 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -201,7 +201,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G211 · event-clock-sign | `team/astra-event-clock-sign` · [9221a8954](https://github.com/LukeBesel/Greenfall/commit/9221a89547f4c7c60d4995c85d1cfa667aa87b86) | CODE READY | [#647](https://github.com/LukeBesel/Greenfall/pull/647) | Two readers. Scanned 1,378 scripts and 473 shaders/includes. Modelled 29,428 signed clock cases with 7 locales and four sizes. Added GUT layout checks. | Godot, GUT rectangles, renderer checks, bright sky at 1280, High/Low, reload and travel pending. | Map and cost rows may grow into the map. See docs/audit/shape_signs.md. Protected code unchanged. |
 | G210 · calm-films | `team/astra-calm-films` | claimed | — | None, starting at `109226e00` | Per film: setting on and off, same length, same end state | None |
 | X10 · treasure-tab-count | `team/astra-treasure-tab-count` · [54aa79433](https://github.com/LukeBesel/Greenfall/commit/54aa79433afb7d442b2335927f596cd1444b38bc) | CODE READY | [#646](https://github.com/LukeBesel/Greenfall/pull/646) | Two readers. Checked 5,376 independent saved-order and count combinations, 36 and 40 entries. GUT added for the real tab and initial selection. | Godot import, GUT, live shelf and controller, reload, return flight, High and Low still outstanding. | Independent of the six return additions. Both catalogue sizes handled. |
-| G213 · anvil-leads | `team/astra-anvil-leads` | claimed | — | None, starting at `109226e00` | As in rime-leads-early: covered, kept, asleep, after a load, the flight unchanged | None |
+| G213 · anvil-leads | `team/astra-anvil-leads` · [79ce6abae](https://github.com/LukeBesel/Greenfall/commit/79ce6abae6b3050b4259a3103203b55549e1d10a) | CODE READY | [#649](https://github.com/LukeBesel/Greenfall/pull/649) | Two readers. 84 steps, 17 card windows, ten sites, nine controls and flights, no overlap with 22 chapter cards. 186 translations checked. GUT cases added. | Import, GUT, real stand and flight timing, save/load, return and High/Low screens need Godot. | G214 will use this same reader. No story change. |
 | G214 · ochre-tidewell-leads | `team/astra-ochre-tidewell-leads` | claimed | — | None, using G213 at `79ce6abae` | As above; yard games are not in the later list yet, see Beetle Bop | None |
 | G216 · place-names-grammar | `team/astra-place-names-grammar` | claimed | — | None, starting at `109226e00` | A list of every sentence with a base name, with three real names put in per language | None |
 
