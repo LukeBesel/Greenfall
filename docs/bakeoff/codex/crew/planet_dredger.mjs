@@ -148,17 +148,18 @@ function strip(m){
 // A cantilevered lifting beam leaves a corridor down the centre for the
 // swinging bucket. The knuckle, cylinder and hoses stay outboard. Only
 // the two shafts cross back to the motor and the original line of hoist.
-const port=-260;
+const port=-315;
 function turret(m){
   m.pad([0,54,-15],[213,112,294],41,19,"paint");
-  m.drum([-104,120,-40],42,419,m.choose(5,7,11),"slate",axle,"white");
-  m.plate([-172,48,-36],[[-158,-40],[110,-40],[128,0],[-97,66],[-144,63]],117,"paint",[0,0,0]);
+  m.drum([(port+52)*.5,120,-40],39,158-port,m.choose(5,7,11),"slate",axle,"white");
+  m.plate([0,48,-36],[[port-53,-40],[-62,-40],[-44,0],[port-9,66],[port-40,63]],117,"paint");
   if(m.far)return;
   m.box([0,105,77],[226,92,104],"pale",m.near?23:0);
+  m.drum([port*.5,40,-150],24,-port,m.near?8:5,"brushed",axle);
   m.box([port,39,-120],[67,59,114],"iron");
   if(!m.near)return;
   m.box([0,102,131],[124,57,15],"vent");
-  m.hub([-313,120,-40],32,8,-1);
+  m.hub([port-53,120,-40],32,8,-1);
   for(const s of both){
     m.plate([s*82,96,-42],[[-60,-40],[-40,26],[26,60],[64,-47]],25,"paint",[0,-90]);
     m.hub([s*114,120,-40],34,9,s);
@@ -167,9 +168,9 @@ function turret(m){
 }
 function jib(m){
   m.plate([port,0,0],[[-665,-26],[-655,29],[-472,42],[-41,55],[38,21],[46,-18],[-40,-52],[-268,-52]],78,"paint",[0,-90]);
-  m.box([-130,0,-635],[284,55,60],"paint",m.near?17:0);
+  m.box([port*.5,0,-635],[24-port,55,60],"paint",m.near?17:0);
   if(m.far)return;
-  m.box([-148,0,-636],[167,29,70],"stripe");
+  m.box([port*.5,0,-636],[202,29,70],"stripe");
   // The end sheave is centred on the tip used by the cable animation.
   m.drum([0,0,-640],44,97,m.near?11:7,"iron",axle,"hub");
   m.at([port,0,0],[],()=>{

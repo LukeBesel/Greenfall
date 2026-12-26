@@ -19,7 +19,7 @@ const CAB_Z: float = 0.44
 const JIB_L: float = 0.64
 ## Both local X axes stay parallel while luffing. Offset the metal, never
 ## the animation frames, so the returning clamshell clears the jib.
-const JIB_SIDE: float = -0.26
+const JIB_SIDE: float = -0.315
 ## Crane slew ring on the deck (x, z); y is the deck top.
 const CRANE_XZ := Vector2(-0.2, -0.46)
 ## Jib hinge in the slew node's space.
