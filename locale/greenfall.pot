@@ -25398,10 +25398,6 @@ msgid "Perfect! {cube} to bale. Finish burning for +%d."
 msgstr ""
 
 #: data/planet_words.json:all
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr ""
-
-#: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to make money."
 msgstr ""
 

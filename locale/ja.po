@@ -25974,10 +25974,6 @@ msgid "Perfect! {cube} to bale. Finish burning for +%d."
 msgstr "パーフェクト！{cube}で圧縮。燃やし終えたら+%d。"
 
 #: data/planet_words.json:all
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、価値は高い。"
-
-#: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to make money."
 msgstr "Lumiがコイルに電力を送る。ベールを入れてお金を稼ごう。"
 
@@ -49184,6 +49180,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
+#~ msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、価値は高い。"
 
 #~ msgid "The \"after\" picture comes when the land round the base is half clean."
 #~ msgstr "基地の周りが半分きれいになると、最初の比較写真が届く。"

@@ -26008,10 +26008,6 @@ msgid "Perfect! {cube} to bale. Finish burning for +%d."
 msgstr "Parfait ! {cube} pour presser. Brûle le reste pour +%d."
 
 #: data/planet_words.json:all
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr "Presse une balle automatiquement quand le coffre est plein. Une balle parfaite faite à la main vaut quand même plus."
-
-#: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to make money."
 msgstr "Lumi alimente les bobines. Une balle dedans, et l'argent rentre."
 
@@ -49218,6 +49214,9 @@ msgstr "Je crois que cette fleur vient de te regarder."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Alors je vais me tenir droit."
+
+#~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
+#~ msgstr "Presse une balle automatiquement quand le coffre est plein. Une balle parfaite faite à la main vaut quand même plus."
 
 #~ msgid "The \"after\" picture comes when the land round the base is half clean."
 #~ msgstr "La photo « après » apparaît une fois la moitié des alentours de la base nettoyée."

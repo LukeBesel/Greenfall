@@ -26005,10 +26005,6 @@ msgid "Perfect! {cube} to bale. Finish burning for +%d."
 msgstr "[Þéŕƒéçţ! {cube} ţô bàļé. Fîñîšĥ bûŕñîñĝ ƒôŕ +%d. ~~~~~~~~~~~~~~]"
 
 #: data/planet_words.json:all
-msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
-msgstr "[Þŕéššéš à bàļé bý îţšéļƒ ŵĥéñ ţĥé çĥéšţ îš ƒûļļ. À þéŕƒéçţ bàļé þŕéššéð bý ĥàñð îš šţîļļ ŵôŕţĥ môŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
-
-#: data/planet_words.json:all
 msgid "Lumi powers the coils. Toss in a bale to make money."
 msgstr "[Ļûmî þôŵéŕš ţĥé çôîļš. Ţôšš îñ à bàļé ţô màķé môñéý. ~~~~~~~~~~~~~~~]"
 
