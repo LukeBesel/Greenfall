@@ -215,6 +215,8 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/minigames-toss` 6781c1145, `team/minigames-cans` 10c71713 (PRs 446, 468) | Trash Toss and Can Alley |
 | `team/first-cd-dune` ec932d6bc (PR 477) | Dune Caravan is the first CD |
 | ChatGPT's PRs 467 (f63fc0b1d^), 473, 474, 475, 478, 479, 481, 483, 484, 488 | goals on Ochre and Anvil, checks of goals and names, what a save does not hold, Juno's hints, no late messages after a flight, six favours on Rime, the story read in order, Anvil's home light film, the beam to the last dirty hexes |
+| ChatGPT's PRs 485 (767f47a83), 490, 491, 495, 496 | small favours on Tidewell and Anvil, four small things kept over a restart, sixteen more chats, the conveyor looks for bales once a frame. Its directions from 478 stand in "ways" of story.json: Juno gives them only when asked |
+| `team/tool-levels` c2ba38440 (PR 476) | higher tool upgrades open with Lumi's level |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
 | `team/bot-bodies` 869ddd644 (PR 493) | robots near Lumi have a body as wide as they look and go round him, each other and things |
