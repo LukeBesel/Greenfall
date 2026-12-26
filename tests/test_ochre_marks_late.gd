@@ -1,0 +1,140 @@
+extends GutTest
+## Ochre's clean marks from 50 to 100% (planet/planets/ochre/marks/, their rows in data/planets/ochre/marks.json).
+
+const P := preload("res://planet/planets/ochre/marks/marks_late_props.gd")
+const Dominoes := preload("res://planet/planets/ochre/marks/mirror_dominoes.gd")
+const Curling := preload("res://planet/planets/ochre/marks/glass_curling.gd")
+const Sea := preload("res://planet/planets/ochre/marks/tin_sea.gd")
+const DIR: String = "res://planet/planets/ochre/marks/"
+
+var _flags: Dictionary = {}
+
+
+func before_each() -> void:
+	_flags = GameState.flags.duplicate(true)
+	GameState.flags.erase(CleanMarks.STATE)
+
+
+func after_each() -> void:
+	GameState.flags = _flags
+
+
+func _rows() -> Array:
+	return (PlanetFiles.read("ochre", "marks.json")["marks"] as Array).filter(func(r: Dictionary) -> bool: return float(r["pct"]) > 0.49)
+
+
+func test_eleven_rows_five_percent_apart_on_all_eight_bases() -> void:
+	var rows: Array = _rows()
+	assert_eq(rows.size(), 11)
+	var sites: Dictionary = {}
+	for k: int in rows.size():
+		var row: Dictionary = rows[k]
+		assert_almost_eq(float(row["pct"]), 0.5 + 0.05 * k, 0.0001, str(row["id"]))
+		sites[int(row["site"])] = true
+		var said: int = 0
+		for who: String in ["wren", "juno", "lumi"]:
+			said += 1 if str(row.get(who, "")) != "" else 0
+		assert_eq(said, 1, "%s: one line, one voice" % row["id"])
+		assert_ne(str(row.get("call", "")), "", "%s has an invitation" % row["id"])
+	assert_eq(sites.size(), 8, "every base has something")
+
+
+func test_lines_keep_to_the_house_style() -> void:
+	var said: Array[String] = []
+	for row: Dictionary in _rows():
+		for key: String in ["wren", "juno", "lumi", "call"]:
+			said.append(str(row.get(key, "")))
+	for k: int in P.SLIPS.size():
+		said.append(P.slip(k))
+	for t: String in said:
+		assert_lt(t.length(), 150, t)
+		for bad: String in ["\u2014", "\u2013", "!", "%", " sold"]:
+			assert_false(t.contains(bad), "%s in: %s" % [bad, t])
+
+
+func test_every_mark_loads_and_builds_its_model() -> void:
+	for row: Dictionary in _rows():
+		var gd := load(DIR + str(row["id"]) + ".gd") as GDScript
+		assert_not_null(gd, str(row["id"]))
+		var m: Variant = gd.new()
+		assert_true(m is CleanMark, "%s is a CleanMark" % row["id"])
+		(m as Node).free()
+		var made: Array = gd.call("bench", "")
+		assert_gt(made.size(), 0, "%s has a model" % row["id"])
+		for n: Node3D in made:
+			add_child(n)
+			assert_gt(n.find_children("*", "VisualInstance3D", true, false).size(), 0)
+			n.free()
+
+
+func test_slips_are_carried_out_one_a_step_from_ten_to_one() -> void:
+	for c: Array in [[0.5, 0], [0.55, 1], [0.7, 4], [0.95, 9], [1.0, 10]]:
+		CleanMarks.st()["top"] = c[0]
+		assert_eq(P.slips_done(), c[1], "at %s" % c[0])
+	for k: int in P.SLIPS.size():
+		assert_true(P.slip(k).begins_with("No. %d." % (10 - k)), P.slip(k))
+
+
+func test_a_pushed_domino_takes_all_behind_it_and_none_before() -> void:
+	var m := Dominoes.new()
+	m._path = Dominoes.path()
+	m._all_up()
+	m._tip(20)
+	assert_eq(m._down[19], INF)
+	assert_eq(m._down[20], 0.0)
+	assert_almost_eq(m._down[m._path.size() - 1], Dominoes.BEAT * (m._path.size() - 21), 0.001)
+	var was: float = m._over
+	m._t = 1.0
+	m._tip(5)
+	assert_ne(m._down[19], INF, "the rest goes too")
+	assert_almost_eq(m._down[20], 0.0, 0.001, "one that lies is left alone")
+	assert_true(m._over >= was)
+	m.free()
+
+
+func test_dominoes_stand_a_step_apart_and_lie_flat() -> void:
+	var at: Array[Transform3D] = Dominoes.path()
+	assert_gt(at.size(), 60)
+	for k: int in at.size() - 1:
+		assert_between(at[k].origin.distance_to(at[k + 1].origin), Dominoes.STEP * 0.8, Dominoes.STEP * 1.01)
+		assert_lt(maxf(absf(at[k].origin.x), absf(at[k].origin.z)), 8.0, "on its own ground")
+	assert_eq(Dominoes.lean(-1.0, INF), 0.0)
+	assert_almost_eq(Dominoes.lean(5.0, -INF), Dominoes.REST, 0.001)
+	assert_almost_eq(Dominoes.lean(9.0, 2.0), 0.0, 0.001)
+	var flat: Transform3D = Dominoes.tile_xf(at[at.size() - 1], Dominoes.REST)
+	assert_gt((flat * Vector3(0, 1, 0)).x, at[at.size() - 1].origin.x + 0.9, "the last row falls the way it is read")
+
+
+func test_curling_stones_come_to_rest_on_the_lane() -> void:
+	var at: Array[Vector2] = []
+	at.assign(Curling.STARTS)
+	var v: Array[Vector2] = [Vector2(1.0, 5.5), Vector2(-2.0, 5.0), Vector2(0.4, 3.0), Vector2(-5.0, 0.5)]
+	var steps: int = 0
+	while v.any(func(q: Vector2) -> bool: return q != Vector2.ZERO) and steps < 4000:
+		Curling.slide(at, v, 1.0 / 60.0)
+		steps += 1
+	assert_lt(steps, 1200, "within twenty seconds")
+	for a: int in 4:
+		assert_true(absf(at[a].x) <= Curling.HALF.x and absf(at[a].y) <= Curling.HALF.y, "still on the glass: %s" % at[a])
+		for b: int in range(a + 1, 4):
+			assert_gt(at[a].distance_to(at[b]), Curling.STONE_R * 1.9, "not in one another")
+
+
+func test_a_straight_push_at_full_speed_ends_in_the_ring() -> void:
+	var at: Array[Vector2] = [Curling.STARTS[1]]
+	var v: Array[Vector2] = [Vector2.ZERO]
+	var hit: int = Curling.shove(at, v, Curling.STARTS[1] - Vector2(0, 0.9), Vector2(0, 6.0))
+	assert_eq(hit, 1)
+	for i: int in 1200:
+		Curling.slide(at, v, 1.0 / 60.0)
+	assert_true(Curling.in_ring(at[0]), str(at[0]))
+
+
+func test_the_boats_stay_in_the_sea_and_apart() -> void:
+	for i: int in 200:
+		var t: float = i * 1.7
+		for a: int in 5:
+			var p: Vector3 = Sea.boat_xf(a, t, 9.0).origin
+			assert_lt(Vector2(p.x, p.z).length(), Sea.R - 0.3)
+			for b: int in range(a + 1, 5):
+				assert_gt(p.distance_to(Sea.boat_xf(b, t, 9.0).origin), 0.35)
