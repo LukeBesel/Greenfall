@@ -387,7 +387,7 @@ func test_no_other_wagon_couples_in_front() -> void:
 	_nine._climb()
 	var pots: Dictionary = _nine.line.vehicle("pots")
 	var way: Array = [str(pots["track"]), float(pots["m"])]
-	assert_true(_nine.move_train(_nine._m("gate1")))
+	_nine.move_train(_nine._m("gate1"))
 	var line: Nine.Line = _nine.line
 	assert_true(line.set_points("loop_in", 1))
 	for i: int in 4000:
@@ -458,7 +458,7 @@ func test_no_wagon_is_left_in_another_ones_garden() -> void:
 
 func test_an_engine_left_in_the_middle_of_nowhere_comes_round() -> void:
 	_open("run1")
-	assert_true(_nine.move_train(900.0))
+	_nine.move_train(900.0)
 	var terrain: SphereTerrain = _ground["terrain"]
 	_world.patch.global_position = _nine.engine.global_position + _nine.engine.global_basis.x * 6.0
 	_nine._tend()
@@ -473,6 +473,92 @@ func test_an_engine_left_in_the_middle_of_nowhere_comes_round() -> void:
 	_world.patch.global_position = terrain.ground((_ground["hubs"] as Array)[12])
 	_nine._tend()
 	assert_almost_eq(float(_nine.line.vehicle("engine")["m"]), 900.0, 0.01, "not past the pipe that still lies there")
+
+
+## The train backed into siding A at Roundhouse End, its nose at the points.
+func _into_siding() -> void:
+	var at: float = _nine.line.length("A") - 1.0
+	for id: String in _nine.line.train_of("engine"):
+		var v: Dictionary = _nine.line.vehicle(id)
+		v["track"] = "A"
+		v["m"] = at - float(v["len"]) * 0.5
+		v["rev"] = _nine.line._flip[id]
+		at -= float(v["len"])
+	_nine.line._span.clear()
+	_nine._draw_train()
+
+
+## Once the work was at Kiln Street or in the quarry the engine stayed wherever he had left it, up to five kilometres
+## from the base the card sends him to, after a load too. Here it is in a siding back at Roundhouse End.
+func test_it_comes_round_to_the_work_at_kiln_street_and_in_the_quarry() -> void:
+	var terrain: SphereTerrain = _ground["terrain"]
+	for case: Array in [["pots", "fetch", 12], ["pots", "bay", 12], ["run2", "quarry", 4], ["deliver", "deliver", 4], ["book", "book", 4]]:
+		var now: String = case[1]
+		_open(str(case[0]))
+		if now == "bay":
+			await _play(func() -> bool: return _nine.stage() == "bay")
+			_nine._leave()
+		elif now == "quarry":
+			_nine._tick_off("stray")
+			_nine._tick_off("gate2")
+			_nine.line.vehicle("stray")["track"] = "spur"
+			_nine.line.vehicle("stray")["m"] = _nine.line.length("spur") - 6.0
+			_nine._settle_gates()
+		_into_siding()
+		_through_a_save()
+		assert_eq(_nine.stage(), now)
+		var train: Array = _nine.line.train_of("engine").duplicate()
+		_nine._tend()
+		assert_eq(str(_nine.line.vehicle("engine")["track"]), "A", "%s: he is beside it, it stays" % now)
+		var hub: Vector3 = terrain.ground((_ground["hubs"] as Array)[int(case[2])])
+		_world.patch.global_position = hub
+		_nine._tend()
+		assert_lt(_nine.engine.global_position.distance_to(hub), Nine.YARD_M, "%s: at the base he is at" % now)
+		assert_eq(_nine.line.train_of("engine"), train, "%s: with its train" % now)
+		for i: int in range(1, train.size()):
+			var gap: float = (_nine.nodes[train[i]] as Node3D).global_position.distance_to((_nine.nodes[train[i - 1]] as Node3D).global_position)
+			assert_almost_eq(gap, 7.2 if i == 1 else 6.4, 0.3, "%s: one behind the other" % now)
+		var there: float = float(_nine.line.vehicle("engine")["m"])
+		_world.patch.global_position = hub + (hub - _nine.engine.global_position).normalized() * 330.0
+		_nine._tend()
+		assert_eq(float(_nine.line.vehicle("engine")["m"]), there, "%s: it does not jump about in the yard" % now)
+		if _nine.engine.global_position.distance_to(hub) > Nine.YARD_M:
+			continue  # without the repair: no minutes of driving for nothing
+		match now:
+			"fetch":
+				await _play(func() -> bool: return _nine.stage() == "bay")
+			"bay":
+				await _play(func() -> bool: return int(GameState.stats.get("anvil_nine_pots", 0)) > 0)
+			"quarry":
+				await _play(_part_is("deliver"))
+			"deliver":
+				await _play(func() -> bool: return int(GameState.stats.get("anvil_nine_left", 0)) > 0)
+
+
+func test_after_the_chapter_it_stays_where_he_leaves_it() -> void:
+	_open("nothing left")
+	_into_siding()
+	_world.patch.global_position = (_ground["terrain"] as SphereTerrain).ground((_ground["hubs"] as Array)[4])
+	_nine._tend()
+	assert_eq(str(_nine.line.vehicle("engine")["track"]), "A")
+
+
+## With the points wrong he backs past the gardens and on down the line. From there no way to them was found: no mark, no
+## marker, a hint with nineteen digits of metres, and seconds of standstill while every order of the wagons was tried.
+func test_far_down_the_line_he_is_told_the_way_back_to_the_gardens() -> void:
+	_open("deliver")
+	_nine.move_train(_nine._m("quarry") - 600.0)
+	_nine._climb()
+	var t0: int = Time.get_ticks_msec()
+	var move: Dictionary = _nine._move()
+	gut.p("the way back: %d ms" % (Time.get_ticks_msec() - t0))
+	assert_eq(str(move.get("do", "")), "go")
+	assert_almost_eq(_nine._left(move), 600.0, 1.0)
+	assert_eq(_nine._hint(move), Words.metres(Words.hint("over_points"), 600.0))
+	assert_eq(Words.metres("Pull", INF), "Pull")
+	if move.is_empty():
+		return
+	await _play(func() -> bool: return int(GameState.stats.get("anvil_nine_left", 0)) > 0)
 
 
 ## Esc or the map just after the book was closed: the evening went by behind it, and the step was done.

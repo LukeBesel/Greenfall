@@ -1180,6 +1180,9 @@ func _trips(yard: Dictionary, order: Array, places: Dictionary, side: int) -> Ar
 	for id: Variant in (order if places.is_empty() else places.keys()):
 		if not names.has(str(id)):
 			return [[-1, 0]]
+	for id: Variant in places:  # a track that is not here: trying every order of the wagons first stood still for seconds
+		if not spots.any(func(spot: Array) -> bool: return str(spot[3]) == str(places[id]) and bool(spot[4])):
+			return [[-1, 0]]
 	var goal: String = _letters(names, order)
 	var room: float = float(yard["room"]) - ENGINE_LEN - _len_of(wagons(-side)) - SPARE - 0.5
 	var from: Dictionary = {"|".join(PackedStringArray(state)): []}
