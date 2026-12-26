@@ -186,7 +186,11 @@ static func _pass(card: Objectives) -> void:
 func _think_ahead() -> void:
 	_laying = true
 	_look_at_sea()
-	_ahead = await _plan()
+	var found: Dictionary = await _plan()
+	if not lane.here(self):
+		_laying = false
+		return
+	_ahead = found
 	if _ahead.is_empty():
 		_ahead = {"none": true}  # asked once more when it is the boat's turn
 	_laying = false
@@ -211,6 +215,9 @@ func _lay_out() -> void:
 			_skip()
 			return
 		var found: Dictionary = _ahead if _ahead.has("lanes") else await _plan()
+		if not lane.here(self):
+			_laying = false
+			return
 		if found.is_empty():
 			push_warning("[tw-mail] no way over the sea; the mail is left out")
 			_skip()
@@ -255,6 +262,8 @@ func _plan() -> Dictionary:
 		var way := PackedInt32Array()
 		for to: int in tries:
 			way = await lane.find(here, to, get_tree())
+			if not lane.here(self):
+				return {}
 			if not way.is_empty():
 				break
 		if way.size() < 8:
@@ -371,8 +380,10 @@ func _build_boat() -> void:
 
 
 func _hopping() -> bool:
+	if not is_instance_valid(_world) or _world.get("launching") == true:
+		return true
 	var sites: OrbitSites = OrbitSites.of(_world)
-	return sites.hop != null and sites.hop.flying or bool(_world.get("launching"))
+	return sites != null and sites.hop != null and sites.hop.flying
 
 
 func _moor_at(stop: int) -> void:

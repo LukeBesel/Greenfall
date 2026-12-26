@@ -244,7 +244,11 @@ func _lay_out() -> void:
 	lane.solids = mail.lane.solids
 	_state = GameState.flags.get(STATE, {})
 	if not _state.has("lead"):
-		_state = await _plan()
+		var found: Dictionary = await _plan()
+		if not lane.here(self) or not SiteReach._alive(mail):
+			_laying = false
+			return
+		_state = found
 		if _state.is_empty():
 			push_warning("[tw-song] no room in the sea; the song is left out")
 			_skip()
@@ -270,14 +274,20 @@ func _plan() -> Dictionary:
 	var home: Vector3 = mail.dock_xf(int(cfg["home"])).origin.normalized()
 	var quay: Vector3 = mail.dock_xf(int(cfg["quay"])).origin.normalized()
 	var deeps: Array[int] = await _open_places(quay, 350.0, float(cfg["quay_m"]), float(cfg["deep_roomy_m"]))
+	if not lane.here(self) or not SiteReach._alive(mail):
+		return {}
 	if deeps.is_empty():
 		deeps = await _open_places(quay, 350.0, float(cfg["quay_m"]), float(cfg["roomy_m"]))
+		if not lane.here(self) or not SiteReach._alive(mail):
+			return {}
 	for turn: int in TRIES:
 		var places: Array[int] = []
 		var from: Vector3 = home
 		for k: int in PLACES + 1:
 			var reach: Array = cfg["leg_m"] if k < PLACES else cfg["net_m"]
 			var free: Array[int] = await _open_places(from, float(reach[0]), float(reach[1]), float(cfg["roomy_m"]))
+			if not lane.here(self) or not SiteReach._alive(mail):
+				return {}
 			free = free.filter(func(c: int) -> bool: return places.all(func(o: int) -> bool: return grid.distance_m(o, c) > float(reach[0]) * 0.8) \
 				and grid.centers[c].angle_to(home) * lane.radius > 420.0 and grid.centers[c].angle_to(quay) * lane.radius > float(cfg["lead_m"][0]) * 0.6)
 			if free.is_empty():
@@ -286,6 +296,8 @@ func _plan() -> Dictionary:
 			free.sort_custom(func(a: int, b: int) -> bool: return grid.centers[a].angle_to(quay) < grid.centers[b].angle_to(quay))
 			var pick: int = free[(turn + k * 2 + 1) % mini(6, free.size())]
 			var way: PackedInt32Array = await lane.find(grid.cell_at_exact(from), pick, get_tree())
+			if not lane.here(self) or not SiteReach._alive(mail):
+				return {}
 			if way.is_empty() or way.size() * 17.0 > float(reach[1]) * 2.2:
 				break
 			places.append(pick)
@@ -297,6 +309,8 @@ func _plan() -> Dictionary:
 			if far < float(cfg["lead_m"][0]) * 0.8 or far > float(cfg["lead_m"][1]):
 				continue
 			var lead: PackedInt32Array = await lane.find(places[-1], to, get_tree())
+			if not lane.here(self) or not SiteReach._alive(mail):
+				return {}
 			if lead.is_empty():
 				continue
 			var long: float = SeaWay.new(grid, Array(lead), lane.radius).length_m()
@@ -320,6 +334,8 @@ func _open_places(dir: Vector3, near: float, far: float, roomy: float) -> Array[
 			if lane.roomy(c) and _all_open(grid.centers[c], roomy):
 				out.append(c)
 		await get_tree().process_frame
+		if not lane.here(self) or not SiteReach._alive(mail):
+			return []
 	return out
 
 
@@ -540,14 +556,15 @@ func _find(k: int) -> void:
 	_moving = 3.0
 	whale.swim(_moving)
 	_wait = 0.0
+	var seen: Node3D = whale
 	await get_tree().create_timer(2.6).timeout
-	if whale == null:
+	if not lane.here(self) or not SiteReach._alive(seen) or whale != seen:
 		return
 	whale.blow()
 	EventBus.toast.emit([tr("Something dark, bigger than the boat. It breathed, and now it is gone."),
 		tr("There it is again. It pulls something behind it."), tr("It is tired. It hardly comes up any more.")][k], "story")
 	await get_tree().create_timer(6.0).timeout
-	if whale != null and part_now() <= k + 1:
+	if lane.here(self) and SiteReach._alive(seen) and whale == seen and part_now() <= k + 1:
 		_sink_to = 1.0
 
 
@@ -1260,8 +1277,11 @@ static func _place_whale(w: Node3D, at: Vector3, ahead: Vector3) -> void:
 
 ## The view leans to the leap and turns to it, unless the player looks round himself.
 func _look_at_leap(delta: float) -> void:
+	var world: Node = get_parent()
+	if world == null:
+		return
 	var lumi: Patch = mail.boat.lumi
-	var orbit: SliceOrbit = get_parent().get("orbit") as SliceOrbit
+	var orbit: SliceOrbit = world.get("orbit") as SliceOrbit
 	var w: float = smoothstep(12.0, 15.5, _deep_t) * smoothstep(DEEP_S - 0.3, DEEP_S - 3.0, _deep_t)
 	if orbit == null or not is_instance_valid(orbit.cam):
 		return
@@ -1274,7 +1294,7 @@ func _look_at_leap(delta: float) -> void:
 		add_child(_eye)
 		_eye.global_position = lumi.global_position
 		cam.target = _eye
-	if w <= 0.0 or cam.target != _eye or cam.view != "follow" or bool(get_parent().get("launching")):
+	if w <= 0.0 or cam.target != _eye or cam.view != "follow" or world.get("launching") == true:
 		return _let_view()
 	var up: Vector3 = lumi.up()
 	var to: Vector3 = (whale.global_position - lumi.global_position).slide(up)
@@ -1509,6 +1529,8 @@ func _look(p: Vector3) -> void:
 	var key: String = _way_key()
 	var cells: PackedInt32Array = await lane.find(lane.grid.cell_at_exact(p), lane.grid.cell_at_exact(_goal()), get_tree())
 	_looking = false
+	if not lane.here(self) or not SiteReach._alive(mail) or _way_key() != key:
+		return
 	_way_to = key
 	_way = SeaWay.new(lane.grid, Array(cells), lane.radius) if cells.size() > 1 else null
 	if _way != null:

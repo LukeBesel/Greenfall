@@ -77,7 +77,8 @@ func lay_out() -> void:
 	_o.global_transform = b.global_transform * Transform3D(Basis(Vector3.UP, atan2(way.x, way.z)), _middle(b))
 	make_room(_lever_at(), 3.2)
 	_build_hole()
-	await get_tree().process_frame
+	if not await _base_frame():
+		return
 	_build_stand()
 	_warm = 1.0 if all_done() else 0.0
 	_show_warm()

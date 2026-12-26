@@ -190,7 +190,7 @@ func _process(delta: float) -> void:
 
 
 func _screen_free() -> bool:
-	return not bool(world.get("building")) and not Loader.busy() and not get_tree().paused and not _orbit().any_screen_open() \
+	return world.get("building") != true and not Loader.busy() and not get_tree().paused and not _orbit().any_screen_open() \
 		and not SaveManager.in_flight() and not StoryScene.busy(world)
 
 
@@ -523,11 +523,16 @@ func _aim(cam: Camera3D, root: Node3D, c: Array, k: float) -> void:
 ## Lumi stands inside what just became solid: out to its desk.
 func _step_clear(root: Node3D) -> void:
 	var lumi := world.get("patch") as Patch
-	if lumi == null or lumi.global_position.distance_to(root.global_position) > 60.0:
+	if not SiteReach._alive(lumi) or lumi.global_position.distance_to(root.global_position) > 60.0:
 		return
-	await get_tree().physics_frame
-	await get_tree().physics_frame
-	if not is_instance_valid(root) or not blocked(lumi.global_position):
+	var planet: String = PlanetCfg.current
+	for k: int in 2:
+		await get_tree().physics_frame
+		if not SiteReach._alive(self) or not SiteReach._alive(root) or not SiteReach._alive(world) \
+				or not SiteReach._alive(lumi) or world.get("patch") != lumi \
+				or world.get("launching") == true or PlanetCfg.current != planet:
+			return
+	if not blocked(lumi.global_position):
 		return
 	# (Not by its name: the stage before it still has that in the frame the new one comes.)
 	for id: String in works:

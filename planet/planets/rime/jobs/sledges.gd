@@ -71,7 +71,10 @@ func plan() -> Array:
 	var own: RimeHubSite = base()
 	var middle: Vector3 = own.global_position
 	var up: Vector3 = middle.normalized()
-	var to_derrick: Vector3 = (landmark_foot() - middle).slide(up).normalized()
+	var foot: Vector3 = landmark_foot()
+	if foot == Vector3.ZERO:
+		return []
+	var to_derrick: Vector3 = (foot - middle).slide(up).normalized()
 	var tries: Array = []
 	for turn: int in range(-9, 10):
 		for m: float in [50.0, 58.0]:
@@ -95,7 +98,8 @@ func plan() -> Array:
 		if best_bad < 100.0 and float(tries[mini(i + 1, tries.size() - 1)][0]) * 0.3 > best_bad:
 			break  # nothing further round can be better
 		if i % 3 == 0:
-			await get_tree().process_frame
+			if not await _base_frame():
+				return []
 	if best.is_empty() or best_bad >= 100.0:
 		push_warning("[rime-jobs] sledges: no open yard (%.0f)" % best_bad)
 	if best.is_empty():
@@ -147,9 +151,10 @@ func _room(xf: Transform3D, flip: float, needs: PackedVector2Array, enough: floa
 # --- What stands there ------------------------------------------------------------------------------
 
 func lay_out() -> void:
+	var home: RimeHubSite = base()
 	if not state().get("yard") is Array:  # an older save's
 		var found: Array = await plan()
-		if not is_inside_tree():
+		if found.is_empty() or not _same_base(home):
 			return
 		state()["spots"] = found
 	var y: Array = state()["yard"]
@@ -161,14 +166,13 @@ func lay_out() -> void:
 	yard.global_transform = stand(at, at + Vector3(y[3], y[4], y[5]) * 20.0)
 	_yard = yard
 	await _measure()
-	if not is_inside_tree():
+	if not _same_base(home):
 		return
 	await _clear_ground()
-	if not is_inside_tree():
+	if not _same_base(home):
 		return
 	_build_yard()
-	await get_tree().process_frame
-	if not is_inside_tree():
+	if not await _base_frame():
 		return
 	_build_loads()
 	_build_uses()
@@ -194,8 +198,7 @@ func _measure() -> void:
 				h = maxf(h, (back * base_point(q.x, q.z)).y)
 			_heights[j * GRID_N.x + i] = h
 		if j % 6 == 5:
-			await get_tree().process_frame
-			if not is_inside_tree():
+			if not await _base_frame():
 				return
 
 
@@ -233,8 +236,7 @@ func _clear_ground() -> void:
 	for r: Vector3 in Lead.RIDGES:
 		make_room(_global(Vector2(r.x, r.y)), r.z + 1.8)
 	for k: int in 4:
-		await get_tree().process_frame
-		if not is_inside_tree():
+		if not await _base_frame():
 			return
 		var way: PackedVector2Array = Lead.path(k, Lead.ROADS[k])
 		for i: int in range(0, way.size(), 9):

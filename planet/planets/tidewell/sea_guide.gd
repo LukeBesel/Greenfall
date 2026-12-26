@@ -48,6 +48,8 @@ func _look(end: int, p: Vector3) -> void:
 	var lane: RefCounted = mail.lane
 	var cells: PackedInt32Array = await lane.find(lane.grid.cell_at_exact(p), end, get_tree())
 	_looking = false
+	if not SiteReach._alive(self) or not lane.here(mail) or mail.lane != lane or not visible:
+		return
 	_looked_ms = Time.get_ticks_msec()
 	_to = end
 	_way = SeaWay.new(lane.grid, Array(cells), lane.radius) if cells.size() > 1 else null
