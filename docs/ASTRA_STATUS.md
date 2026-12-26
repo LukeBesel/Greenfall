@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:38 UTC
+26 December 2026 · 10:39 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -97,7 +97,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G97 · juno-repeats-wren | `team/astra-juno-repeats-wren` · [0170fe7bd](https://github.com/LukeBesel/Greenfall/commit/0170fe7bd39ac966f25440452f1b2cdf1e501c5a) | CODE READY | [#546](https://github.com/LukeBesel/Greenfall/pull/546) | Two reads. Model of 355 steps, 208 radio steps and 18 late calls across seven languages. Hex20 duplicated before, no matches after, 35 distinct hints retained. Include test follow-up for 81bc541b9. | Godot/GUT, real delivery and repeat, Continue, return and High/Low unrun. | None |
 | G98 · favours-verdance | `team/astra-favours-verdance` | claimed | — | None, starting at `81bc541b9` | Rules in a file of their own with tests; every state solvable; saved half way | None |
 | G108 · wallet-words | `team/astra-wallet-words` · [84435ae9e](https://github.com/LukeBesel/Greenfall/commit/84435ae9e77f60307a6f35645fdf25b0a1f686a6) | CODE READY | [#544](https://github.com/LukeBesel/Greenfall/pull/544) | Two readers. 238 contextual matches, 4 kits, 49 calls, translation placeholders, glyphs and estimates. Replaces X01. | Import, GUT map, Parts and Homeward, named word check, 720p, reload, return and High/Low captures pending. | Separate kit exception in CradleMode, see PR. No Parts in that kit. |
-| G95 · boat-step-off | `team/astra-boat-step-off` | claimed | — | None, starting at `16526ec45` | Test: slow boat in a race, E pressed, race goes on; outside a race he gets off as before | None |
+| G95 · boat-step-off | `team/astra-boat-step-off` · [44a22fea3](https://github.com/LukeBesel/Greenfall/commit/44a22fea309bf9d74f363f186be1e3d99fbbcf8d) | CODE READY | [#547](https://github.com/LukeBesel/Greenfall/pull/547) | Two reads. Checked mooring fixture, input, prompt, callback and race signatures plus 12 old/new predicate cases. | No runner. Import/GUT, pad and keyboard, race exit, Continue, return, High/Low and both renderers pending. | None |
 | G110 · subtitles-long | `team/astra-subtitles-long` | claimed | — | None, starting at `81bc541b9` | A table; one rule for the time; tests | None |
 | G115 · first-hour-words | `team/astra-first-hour-words` | claimed | — | None, starting at `81bc541b9` | The page; at most twenty changes, each with a reason | None |
 | G104 · wren-news | `team/astra-wren-news` | claimed | — | None, starting at `81bc541b9` | Never with zero; never during a film; tests with made-up numbers | None |
