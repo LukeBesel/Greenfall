@@ -14,6 +14,7 @@ signal line_out(text: String, stage: int)
 const CHATTER_MULT: float = 0.35
 const CHATTER_GAP_S: float = 150.0
 const BACKLOG_MAX: int = 6
+const RETURN_GAP_S := 8.0
 ## [v4calm] Owner item 49 ("far too many messages"): reward chatter and stat remarks are cut. These
 ## triggers never speak; story beats, goals and warnings still do.
 const MUTED: Array[String] = ["hex_clean", "perfect", "upgrade", "idle", "part_rare", "milestone", "streak_max", "egg_found", "bloom_milestone", "event_won"]
@@ -31,6 +32,10 @@ var _yard_sale_s := 0.0
 var _growth_s := 0.0
 var _garden_site := -1
 var _garden_s := 0.0
+var _return_s := 0.0
+var _next_word_s := 0.0
+var _last_start := 0
+var _resting := false
 
 
 func _ready() -> void:
@@ -338,7 +343,59 @@ func _room_for_moment() -> bool:
 		and is_instance_valid(Subtitles.current) and Subtitles.current.guide_ready()
 
 
+## One radio window after a film or a landing. WREN is here even before
+## his tower is up. The first slot belongs to the usual priority order.
+func after_scene() -> void:
+	_return_s = Subtitles.PACE_WINDOW_S
+
+
+func _space_messages(delta: float) -> void:
+	var bar := Subtitles.current
+	if not is_instance_valid(bar) or bar.world != world:
+		return
+	# Cine, the look back, old TVs and HubHop all reserve the bar.
+	# The first seed and the old finale just lower it with the HUD.
+	if Subtitles.film_holds_toasts or (Subtitles.scene_up() and StoryScene.busy(world)):
+		if _resting and bar.hushed():
+			bar.hush(0.0)  # the next film owns its cue times
+		_resting = false
+		_next_word_s = 0.0
+		_last_start = bar.starts_total
+		after_scene()
+		return
+	if _return_s <= 0.0:
+		return
+	if not bar.line_done.is_connected(_word_read):
+		bar.line_done.connect(_word_read)
+	if not bar.visible or Loader.active or bar.hushed():
+		return
+	_resting = false
+	_next_word_s = maxf(0.0, _next_word_s - delta)
+	if _last_start != bar.starts_total:
+		_last_start = bar.starts_total
+		_next_word_s = RETURN_GAP_S
+	# Drain a long welcome even at the longest subtitle setting.
+	if _return_s > delta or (_queue.is_empty() and not bar.needs_bar()):
+		_return_s = maxf(0.0, _return_s - delta)
+		if _return_s == 0.0:
+			bar.line_done.disconnect(_word_read)
+
+
+## Only after the final page. Pausing here keeps every waiting line in
+## priority order, with its receipt and the full time to read it.
+func _word_read(speaker: String) -> void:
+	var bar := Subtitles.current
+	if not is_instance_valid(bar) or bar.world != world or Subtitles.film_holds_toasts or Subtitles.scene_up():
+		return
+	if not Subtitles.is_paced({"speaker": speaker}) or bar.hushed():
+		return
+	if _next_word_s > 0.0:
+		_resting = true
+		bar.hush(_next_word_s)
+
+
 func _process(delta: float) -> void:
+	_space_messages(delta)
 	_cooldown = maxf(0.0, _cooldown - delta)
 	_chatter_t = maxf(0.0, _chatter_t - delta)
 	var modal: bool = world != null and world.has_method("any_modal_open") and bool(world.call("any_modal_open"))
