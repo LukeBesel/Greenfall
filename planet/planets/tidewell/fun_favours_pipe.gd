@@ -230,9 +230,10 @@ func demo(p: Node) -> void:
 			continue
 		await p.call("stand_at", _nodes[e[0]], 1.6, (_nodes[e[0]] as Vector3) * 2.0 - _nodes[_previous(e, _nodes)])
 		await p.call("press")
+		var turned: bool = _busy  # looked at now: a slow machine is past the second and a half after the picture
 		await p.call("seconds", 0.8)
 		await p.call("pic", "pipe_" + str(e[3]))
-		p.call("say", "pipe: the %s is not it" % e[3], _busy and not is_done())
+		p.call("say", "pipe: the %s is not it" % e[3], turned and not is_done())
 		await p.call("until", func() -> bool: return not _busy, 5.0)
 	await p.call("stand_at", _nodes["v"], 1.7, (_nodes["v"] as Vector3) * 2.0 - _nodes[_previous(NODES[4], _nodes)])
 	if not bool(st().get("bare", false)):
