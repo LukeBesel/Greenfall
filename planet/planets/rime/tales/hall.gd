@@ -925,8 +925,7 @@ func _shot(cam: Camera3D, eye: Array, look: Array, seconds: float, fov: float) -
 	var go := func(k: float) -> void:
 		cam.look_at_from_position(_hall_at((eye[0] as Vector3).lerp(eye[1], k)), _hall_at((look[0] as Vector3).lerp(look[1], k)), up)
 	cam.fov = fov
-	go.call(0.0)
-	cam.create_tween().tween_method(go, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	Cine.camera_move(cam, go, seconds)
 
 
 ## Two curtains high behind the hall, dark until the film lights them.

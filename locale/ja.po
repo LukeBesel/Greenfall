@@ -3955,15 +3955,15 @@ msgstr "ランタンに留めたページを読む"
 msgid "put the lenses back"
 msgstr "レンズを元に戻す"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:590
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "ト マ ス の 手 帳"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr "最初の冬"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3973,11 +3973,11 @@ msgstr ""
 "\n"
 "今日、湖の氷からレンズを切り出した。ランタンの光が100メートル先まで届いた。事務所の連中が見ようとした範囲より、ずっと遠くだ。"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr "プリズム"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3987,11 +3987,11 @@ msgstr ""
 "\n"
 "緑は左へ、紫は右へ。枠に線を1本と2本、刻んでおいた。私の目も、昔ほどは見えない。"
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr "歩くレンズ"
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -4001,11 +4001,11 @@ msgstr ""
 "\n"
 "今夜、コーヒーを飲んでいる間に凍りついてしまった。たったの4分だ。"
 
-#: planet/planets/rime/tales/long_night.gd:607
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr "最後のページ"
 
-#: planet/planets/rime/tales/long_night.gd:607
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
@@ -8597,39 +8597,39 @@ msgstr "ブルームコア  25%"
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "よし。信号が安定したよ。Lumi、はっきり聞こえる。"
 
-#: story/core_charge.gd:333
+#: story/core_charge.gd:334
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "ある記憶  ·  Cradle号の庭園デッキ"
 
-#: story/core_charge.gd:344
+#: story/core_charge.gd:345
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "庭園デッキのこと、覚えてる？念のためにって、どの苗床も2回ずつ水をあげてたよね。"
 
-#: story/core_charge.gd:347
+#: story/core_charge.gd:348
 msgid "Every patch you clean down there turns into a bed like these. You are bringing the garden back."
 msgstr "きみが下できれいにした場所は、どこもこんな苗床になる。きみは、あの庭園を取り戻しているんだよ。"
 
-#: story/core_charge.gd:378
+#: story/core_charge.gd:379
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "半分充電。光ってるよ、Lumi。ちゃんと光ってる。こんなに明るくなれるの、忘れてた。"
 
-#: story/core_charge.gd:381
+#: story/core_charge.gd:382
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "ブルームコア50%：Lumiの輝きが戻った。ここ何年でいちばん明るい。"
 
-#: story/core_charge.gd:415
+#: story/core_charge.gd:416
 msgid "That night..."
 msgstr "あの夜……"
 
-#: story/core_charge.gd:439
+#: story/core_charge.gd:440
 msgid "There, Lumi, over the rooftops. West to east, steady, not twinkling."
 msgstr "ほら、Lumi、屋根の向こう。西から東へ、ゆっくりと、またたかずに進む光。"
 
-#: story/core_charge.gd:444
+#: story/core_charge.gd:445
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "あれがCradle号だよ。ここからきみの明かりが見える。わたしの明かりも見える？"
 
-#: story/core_charge.gd:454
+#: story/core_charge.gd:455
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "ブルームコア75%。夜空を横切るCradle号を探してみよう。"
 
@@ -8673,15 +8673,15 @@ msgstr "CRADLE：着陸不可。外での仕事は、まだ終わっていない
 msgid "You've been out there. You know what's left to do."
 msgstr "もう外の星へ行ってきたね。あと何が残っているか、わかるよね。"
 
-#: story/cradle_answers.gd:128
+#: story/cradle_answers.gd:139
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "Cradle号の帰還  ·  箱舟の応答"
 
-#: story/cradle_answers.gd:153
+#: story/cradle_answers.gd:164
 msgid "The Cradle is holding orbit. The system map ({open_globe}) shows which worlds still need you."
 msgstr "Cradle号は軌道上で待機中。まだきみの助けが必要な星は、星系マップ（{open_globe}）でわかる。"
 
-#: story/cradle_answers.gd:154
+#: story/cradle_answers.gd:165
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "Cradle号は軌道上で待機中。五つの星すべてを緑にしよう。Mk Vオービタルドライブを作ればOchreとTidewellに行ける。行き先はマップ（{open_globe}）で選ぼう。"
 

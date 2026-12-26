@@ -1488,15 +1488,18 @@ func _shot(film: Cine, a: Vector3, b: Vector3, p: Vector3, q: Vector3, fov: floa
 	cam.fov = fov
 	if cam.has_meta("move") and (cam.get_meta("move") as Tween).is_valid():
 		(cam.get_meta("move") as Tween).kill()
-	cam.look_at_from_position(a, p, a.normalized())
-	var tw: Tween = cam.create_tween()
-	tw.tween_method(func(k: float) -> void:
-		cam.look_at_from_position(a.lerp(b, k), p.lerp(q, k), a.normalized()), 0.0, 1.0, s).set_trans(Tween.TRANS_SINE)
-	cam.set_meta("move", tw)
+	var tw := Cine.camera_move(cam, func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(b, k), p.lerp(q, k), a.normalized()), s)
+	if tw != null:
+		cam.set_meta("move", tw)
+	elif cam.has_meta("move"):
+		cam.remove_meta("move")
 
 
 static func _far_glow(k: float, pane: MeshInstance3D) -> void:
-	(pane.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.8, 0.46, k)
+	# The office window stays lit with either accessibility switch.
+	var alpha := 1.0 if Settings.calm_light() else k
+	(pane.material_override as StandardMaterial3D).albedo_color = Color(1.0, 0.8, 0.46, alpha)
 
 
 ## A dark block of offices out towards the north, with one window that has light. Only the film sees it.

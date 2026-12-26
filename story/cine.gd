@@ -30,6 +30,29 @@ var _holding_rewards := false
 var _pauser: StoryPause
 
 
+## Hold one frame of a camera move when motion is reduced. The film's
+## own clock still drives its actors, captions, pauses and skip points.
+static func camera_move(lens: Camera3D, pose: Callable, seconds: float) -> Tween:
+	if Settings.reduced_motion:
+		pose.call(1.0)
+		return null
+	pose.call(0.0)
+	var move := lens.create_tween()
+	move.tween_method(pose, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	return move
+
+
+static func _bring_in(bar: ColorRect, top: bool) -> void:
+	var edge := "offset_bottom" if top else "offset_top"
+	var height := 70.0 if top else -70.0
+	if Settings.reduced_motion:
+		bar.set(edge, height)
+		bar.modulate.a = 0.0
+		bar.create_tween().tween_property(bar, "modulate:a", 1.0, 0.6)
+	else:
+		bar.create_tween().tween_property(bar, edge, height, 0.6)
+
+
 func begin() -> void:
 	running = true
 	add_to_group(StoryScene.FILMS)
@@ -70,8 +93,7 @@ func begin() -> void:
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		root.add_child(bar)
 		_bars.append(bar)
-		var tw := bar.create_tween()
-		tw.tween_property(bar, "offset_bottom" if top else "offset_top", 70.0 if top else -70.0, 0.6)
+		_bring_in(bar, top)
 	_cap = UITheme.label("", 18, Color(0.92, 0.94, 0.96))
 	_cap.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	_cap.grow_horizontal = Control.GROW_DIRECTION_BOTH

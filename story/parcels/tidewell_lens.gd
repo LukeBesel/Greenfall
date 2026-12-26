@@ -338,6 +338,17 @@ func take_box() -> void:
 	Audio.play("pop", 0.8, -4.0)
 
 
+static func _fit_view(cam: Camera3D, x: Transform3D) -> void:
+	var up: Vector3 = x.basis.y
+	cam.fov = 52.0
+	if Settings.reduced_motion:
+		# Keep both the glass at Lumi's feet and the rings above in view.
+		cam.look_at_from_position(x * Vector3(14, 9, 25), x * Vector3(0, 8.2, 1), up)
+		return
+	cam.create_tween().tween_method(func(k: float) -> void:
+		cam.look_at_from_position(x * Vector3(6.0, 3.5, 12.0).lerp(Vector3(-5.5, 14.0, 10.5), k), x * Vector3(0, 4.0, 1.0).lerp(Vector3(0.6, 15.0, 0), k), up), 0.0, 1.0, 5.2).set_trans(Tween.TRANS_SINE)
+
+
 ## The glass and the mirror rise into the rings while the evening comes, and the light goes on.
 func fit() -> void:
 	if _carry == null or busy or pan_light() == null:
@@ -353,10 +364,7 @@ func fit() -> void:
 	add_child(film)
 	film.begin()
 	var x: Transform3D = _light.global_transform
-	var up: Vector3 = x.basis.y
-	film.cam.fov = 52.0
-	film.cam.create_tween().tween_method(func(k: float) -> void:
-		film.cam.look_at_from_position(x * Vector3(6.0, 3.5, 12.0).lerp(Vector3(-5.5, 14.0, 10.5), k), x * Vector3(0, 4.0, 1.0).lerp(Vector3(0.6, 15.0, 0), k), up), 0.0, 1.0, 5.2).set_trans(Tween.TRANS_SINE)
+	_fit_view(film.cam, x)
 	_az = 0.55
 	_seize()
 	_evening()

@@ -3955,15 +3955,15 @@ msgstr "lire la page sur la lanterne"
 msgid "put the lenses back"
 msgstr "remettre les lentilles en place"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:590
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "L E   C A R N E T   D E   T O M A S"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr "Le premier hiver"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3973,11 +3973,11 @@ msgstr ""
 "\n"
 "Aujourd'hui, j'ai taillé une lentille dans le lac. Elle a porté la lumière de ma lanterne à cent mètres. Le bureau n'a jamais regardé aussi loin."
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr "Le prisme"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3987,11 +3987,11 @@ msgstr ""
 "\n"
 "Le vert part à gauche, le violet à droite. J'ai gravé un trait ou deux traits dans les cadres. Mes yeux ne sont plus ce qu'ils étaient."
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr "La lentille qui marche"
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -4001,11 +4001,11 @@ msgstr ""
 "\n"
 "Ce soir, elle a été prise par la glace le temps de boire mon café. Quatre minutes."
 
-#: planet/planets/rime/tales/long_night.gd:607
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr "La dernière page"
 
-#: planet/planets/rime/tales/long_night.gd:607
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
@@ -8606,39 +8606,39 @@ msgstr "Cœur floral  25 %"
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "Voilà. Le signal tient maintenant. Je t'entends clairement, Lumi."
 
-#: story/core_charge.gd:333
+#: story/core_charge.gd:334
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "Un souvenir  ·  le pont jardin du Cradle"
 
-#: story/core_charge.gd:344
+#: story/core_charge.gd:345
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "Tu te souviens du pont jardin ? Tu arrosais chaque bac deux fois, juste pour être sûr."
 
-#: story/core_charge.gd:347
+#: story/core_charge.gd:348
 msgid "Every patch you clean down there turns into a bed like these. You are bringing the garden back."
 msgstr "Chaque coin que tu nettoies là-bas devient un bac de fleurs comme ceux-ci. Tu fais revivre le jardin."
 
-#: story/core_charge.gd:378
+#: story/core_charge.gd:379
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "À moitié chargé. Tu brilles, Lumi. Vraiment. J'avais oublié que tu pouvais être aussi lumineux."
 
-#: story/core_charge.gd:381
+#: story/core_charge.gd:382
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "Cœur floral 50 % : la lueur de Lumi est de retour, plus vive que depuis des années."
 
-#: story/core_charge.gd:415
+#: story/core_charge.gd:416
 msgid "That night..."
 msgstr "Cette nuit-là..."
 
-#: story/core_charge.gd:439
+#: story/core_charge.gd:440
 msgid "There, Lumi, over the rooftops. West to east, steady, not twinkling."
 msgstr "Là, Lumi, au-dessus des toits. D'ouest en est, sans dévier, sans scintiller."
 
-#: story/core_charge.gd:444
+#: story/core_charge.gd:445
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "C'est le Cradle. Je vois ta lampe d'ici. Tu vois la mienne ?"
 
-#: story/core_charge.gd:454
+#: story/core_charge.gd:455
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "Cœur floral 75 %. Cherche le Cradle dans le ciel nocturne."
 
@@ -8682,15 +8682,15 @@ msgstr "CRADLE : Atterrissage refusé. Ton travail là-bas n'est pas terminé."
 msgid "You've been out there. You know what's left to do."
 msgstr "Tu connais déjà le chemin. Tu sais ce qu'il reste à faire."
 
-#: story/cradle_answers.gd:128
+#: story/cradle_answers.gd:139
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "Retour du Cradle  ·  l'arche répond"
 
-#: story/cradle_answers.gd:153
+#: story/cradle_answers.gd:164
 msgid "The Cradle is holding orbit. The system map ({open_globe}) shows which worlds still need you."
 msgstr "Le Cradle reste en orbite. La carte du système ({open_globe}) montre quels mondes ont encore besoin de toi."
 
-#: story/cradle_answers.gd:154
+#: story/cradle_answers.gd:165
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "Le Cradle reste en orbite. Les cinq mondes doivent être verts. Construis la propulsion Mk V Orbitale pour atteindre Ochre et Tidewell, puis choisis l'un des deux sur la carte ({open_globe})."
 

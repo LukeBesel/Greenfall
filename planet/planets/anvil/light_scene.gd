@@ -186,9 +186,7 @@ func _move(a: Vector3, b: Vector3, p: Vector3, q: Vector3, fov: float, s: float)
 	if _view != null:
 		_view.kill()
 	film.cam.fov = fov
-	_view = film.cam.create_tween()
-	_view.tween_method(_look.bind(a, b, p, q), 0.0, 1.0, s).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_look(0.0, a, b, p, q)
+	_view = Cine.camera_move(film.cam, _look.bind(a, b, p, q), s)
 
 
 func _look(k: float, a: Vector3, b: Vector3, p: Vector3, q: Vector3) -> void:

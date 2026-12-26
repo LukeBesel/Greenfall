@@ -1691,9 +1691,8 @@ func _frame_gardens(cam: Camera3D, mid: Transform3D) -> void:
 	var z: Vector3 = mid.origin - out * 38.0 + up * 15.0
 	var at: Vector3 = mid.origin + out * 46.0 + up * 1.0
 	cam.fov = 54.0
-	cam.look_at_from_position(a, at, up)
-	cam.create_tween().tween_method(func(k: float) -> void:
-		cam.look_at_from_position(a.lerp(z, k), at, up), 0.0, 1.0, 26.0).set_trans(Tween.TRANS_SINE)
+	Cine.camera_move(cam, func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(z, k), at, up), 26.0)
 
 
 ## From the turntable to the middle garden.

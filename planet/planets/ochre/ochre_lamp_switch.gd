@@ -111,7 +111,8 @@ func _frame_yard(cam: Camera3D) -> void:
 	cam.fov = 60.0
 	var from: Vector3 = at - out * 17.0 + side * 5.0 + up * 5.0
 	cam.look_at_from_position(from, at + out * 40.0 + side * 9.0 + up * 6.0, up)
-	cam.create_tween().tween_property(cam, "global_position", from + out * 2.5 + up * 0.8, 4.6).set_trans(Tween.TRANS_SINE)
+	if not Settings.reduced_motion:
+		cam.create_tween().tween_property(cam, "global_position", from + out * 2.5 + up * 0.8, 4.6).set_trans(Tween.TRANS_SINE)
 
 
 ## The middle of the eight bases.
@@ -125,7 +126,8 @@ func _middle() -> Vector3:
 ## k 0: low over the depot, looking the way the roads go. k 1: high over the middle of the mine, straight down.
 func _frame_mine(cam: Camera3D, home: Vector3, mid: Vector3, k: float) -> void:
 	var ground_m: float = line.land.terrain.R
-	var e: float = smoothstep(0.0, 1.0, k)
+	# The high view shows all eight replies while the light travels.
+	var e: float = 1.0 if Settings.reduced_motion else smoothstep(0.0, 1.0, k)
 	var way: Vector3 = (mid - home).slide(home).normalized()
 	var start: Vector3 = (home * ground_m - way * 330.0).normalized()
 	var over: Vector3 = start.slerp(mid, e)

@@ -3952,15 +3952,15 @@ msgstr "[ŕéàð ţĥé þàĝé ôñ ţĥé ļàñţéŕñ ~~~~~~~]"
 msgid "put the lenses back"
 msgstr "[þûţ ţĥé ļéñšéš bàçķ ~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:590
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "[Ţ Ô M À Š ' Š   Ñ Ô Ţ É B Ô Ô Ķ ~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:603
 msgid "The first winter"
 msgstr "[Ţĥé ƒîŕšţ ŵîñţéŕ ~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:603
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3970,11 +3970,11 @@ msgstr ""
 "\n"
 "Ţôðàý Î çûţ à ļéñš ôûţ ôƒ ţĥé ļàķé. Îţ çàŕŕîéð mý ļàñţéŕñ à ĥûñðŕéð méţéŕš. Ţĥàţ îš ƒûŕţĥéŕ ţĥàñ ţĥé ôƒƒîçé évéŕ ļôôķéð. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The prism"
 msgstr "[Ţĥé þŕîšm ~]"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3984,11 +3984,11 @@ msgstr ""
 "\n"
 "Ĝŕééñ ĝôéš ļéƒţ, vîôļéţ ĝôéš ŕîĝĥţ. Î ĥàvé šçŕàţçĥéð ôñé bàŕ àñð ţŵô bàŕš îñţô ţĥé ƒŕàméš. Mý éýéš àŕé ñôţ ŵĥàţ ţĥéý ŵéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The lens that walks"
 msgstr "[Ţĥé ļéñš ţĥàţ ŵàļķš ~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -3998,11 +3998,11 @@ msgstr ""
 "\n"
 "Ţôñîĝĥţ îţ ƒŕôžé îñ ŵĥîļé Î ðŕàñķ mý çôƒƒéé. Fôûŕ mîñûţéš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/planets/rime/tales/long_night.gd:607
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The last page"
 msgstr "[Ţĥé ļàšţ þàĝé ~~]"
 
-#: planet/planets/rime/tales/long_night.gd:607
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
@@ -8603,39 +8603,39 @@ msgstr "[Bļôôm Çôŕé  25% ~~]"
 msgid "There. The signal holds now. I can hear you clearly, Lumi."
 msgstr "[Ţĥéŕé. Ţĥé šîĝñàļ ĥôļðš ñôŵ. Î çàñ ĥéàŕ ýôû çļéàŕļý, Ļûmî. ~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:333
+#: story/core_charge.gd:334
 msgid "A memory  ·  the garden deck of the Cradle"
 msgstr "[À mémôŕý  ·  ţĥé ĝàŕðéñ ðéçķ ôƒ ţĥé Çŕàðļé ~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:344
+#: story/core_charge.gd:345
 msgid "Remember the garden deck? You watered every bed twice, just to be sure."
 msgstr "[Ŕémémbéŕ ţĥé ĝàŕðéñ ðéçķ? Ýôû ŵàţéŕéð évéŕý béð ţŵîçé, ĵûšţ ţô bé šûŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:347
+#: story/core_charge.gd:348
 msgid "Every patch you clean down there turns into a bed like these. You are bringing the garden back."
 msgstr "[Évéŕý þàţçĥ ýôû çļéàñ ðôŵñ ţĥéŕé ţûŕñš îñţô à béð ļîķé ţĥéšé. Ýôû àŕé bŕîñĝîñĝ ţĥé ĝàŕðéñ bàçķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:378
+#: story/core_charge.gd:379
 msgid "Half charged. You're glowing, Lumi. Properly glowing. I'd forgotten you could be this bright."
 msgstr "[Ĥàļƒ çĥàŕĝéð. Ýôû'ŕé ĝļôŵîñĝ, Ļûmî. Þŕôþéŕļý ĝļôŵîñĝ. Î'ð ƒôŕĝôţţéñ ýôû çôûļð bé ţĥîš bŕîĝĥţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:381
+#: story/core_charge.gd:382
 msgid "Bloom Core 50%: Lumi's glow is back, brighter than it has been in years."
 msgstr "[Bļôôm Çôŕé 50%: Ļûmî'š ĝļôŵ îš bàçķ, bŕîĝĥţéŕ ţĥàñ îţ ĥàš bééñ îñ ýéàŕš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:415
+#: story/core_charge.gd:416
 msgid "That night..."
 msgstr "[Ţĥàţ ñîĝĥţ... ~~]"
 
-#: story/core_charge.gd:439
+#: story/core_charge.gd:440
 msgid "There, Lumi, over the rooftops. West to east, steady, not twinkling."
 msgstr "[Ţĥéŕé, Ļûmî, ôvéŕ ţĥé ŕôôƒţôþš. Ŵéšţ ţô éàšţ, šţéàðý, ñôţ ţŵîñķļîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:444
+#: story/core_charge.gd:445
 msgid "That's the Cradle. I can see your lamp from here. Can you see mine?"
 msgstr "[Ţĥàţ'š ţĥé Çŕàðļé. Î çàñ šéé ýôûŕ ļàmþ ƒŕôm ĥéŕé. Çàñ ýôû šéé mîñé? ~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/core_charge.gd:454
+#: story/core_charge.gd:455
 msgid "Bloom Core 75%. Look for the Cradle crossing the night sky."
 msgstr "[Bļôôm Çôŕé 75%. Ļôôķ ƒôŕ ţĥé Çŕàðļé çŕôššîñĝ ţĥé ñîĝĥţ šķý. ~~~~~~~~~~~~~~~~~~]"
 
@@ -8679,15 +8679,15 @@ msgstr "[ÇŔÀÐĻÉ: Ļàñðîñĝ ðéñîéð. Ýôûŕ ŵôŕķ ôûţ ţ�
 msgid "You've been out there. You know what's left to do."
 msgstr "[Ýôû'vé bééñ ôûţ ţĥéŕé. Ýôû ķñôŵ ŵĥàţ'š ļéƒţ ţô ðô. ~~~~~~~~~~~~~~~]"
 
-#: story/cradle_answers.gd:128
+#: story/cradle_answers.gd:139
 msgid "Cradle Returns  ·  the ark answers"
 msgstr "[Çŕàðļé Ŕéţûŕñš  ·  ţĥé àŕķ àñšŵéŕš ~~~~~~~~~]"
 
-#: story/cradle_answers.gd:153
+#: story/cradle_answers.gd:164
 msgid "The Cradle is holding orbit. The system map ({open_globe}) shows which worlds still need you."
 msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Ţĥé šýšţém màþ ({open_globe}) šĥôŵš ŵĥîçĥ ŵôŕļðš šţîļļ ñééð ýôû. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
-#: story/cradle_answers.gd:154
+#: story/cradle_answers.gd:165
 msgid "The Cradle is holding orbit. All five worlds must be green. Build the Mk V Orbital drive to reach Ochre and Tidewell, then pick one on the map ({open_globe})."
 msgstr "[Ţĥé Çŕàðļé îš ĥôļðîñĝ ôŕbîţ. Àļļ ƒîvé ŵôŕļðš mûšţ bé ĝŕééñ. Bûîļð ţĥé Mķ V Ôŕbîţàļ ðŕîvé ţô ŕéàçĥ Ôçĥŕé àñð Ţîðéŵéļļ, ţĥéñ þîçķ ôñé ôñ ţĥé màþ ({open_globe}). ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 

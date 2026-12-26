@@ -84,6 +84,12 @@ func play() -> void:
 	queue_free()
 
 
+## The ark flies in below the four worlds. All fit the frame at once,
+## so the names can follow without another pan or a cut.
+static func _wide_view(st: SpaceStage) -> void:
+	st.aim(Vector3(-44, 18, 80), Vector3(0, 13, 0), 72.0)
+
+
 func _show_system(c: Cine) -> void:
 	# Skip during the opening fade still earns the records without building a hidden shot.
 	if c.skipped:
@@ -99,12 +105,17 @@ func _show_system(c: Cine) -> void:
 	ark.position = Vector3(-60, 6, -10)
 	ark.thrust = 1.4
 	var pl: Array[MeshInstance3D] = SystemProps.add_planets(st, Vector3.ZERO, Homeward.state()["pct"])
-	st.aim(Vector3(34, 10, 58), Vector3(-10, -6, 0), 44.0)
+	var still := Settings.reduced_motion
+	if still:
+		_wide_view(st)
+	else:
+		st.aim(Vector3(34, 10, 58), Vector3(-10, -6, 0), 44.0)
 	await c.settle()
 	ark.create_tween().tween_property(ark, "position", Vector3(0, 2, 0), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	st.shot(Vector3(34, 10, 58), Vector3(-10, -6, 0), Vector3(20, 6, 44), Vector3(0, -2, 0), 14.0, 44.0, 40.0)
+	if not still:
+		st.shot(Vector3(34, 10, 58), Vector3(-10, -6, 0), Vector3(20, 6, 44), Vector3(0, -2, 0), 14.0, 44.0, 40.0)
 	c.fade_to(0.0, 1.5)
-	var panned: bool = false
+	var panned: bool = still
 	while not c.skipped:
 		var dt := 0.0 if get_tree().paused else get_process_delta_time()
 		if _advance_transmission(c, dt):

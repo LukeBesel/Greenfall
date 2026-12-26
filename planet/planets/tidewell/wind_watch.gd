@@ -728,6 +728,8 @@ func _float(g: Lost, mid: Vector3) -> void:
 ## Faint at first, clearer after a while, always slow.
 func _glimmer(g: Lost) -> float:
 	var clear: float = lerpf(0.3, 0.85, smoothstep(4.0, 9.0, g.age + g.in_s))
+	if Settings.calm_light():
+		return clear
 	return clear * lerpf(0.75 + 0.25 * sin(g.age * 1.6), 1.0, g.glow)
 
 
@@ -736,6 +738,9 @@ func _glimmer(g: Lost) -> float:
 func _answer(g: Lost) -> float:
 	if g.home:
 		return 0.9
+	if Settings.calm_light():
+		# Keep the boat visible. The lamp brightens once as the beam finds it.
+		return lerpf(0.65, 0.9, g.glow)
 	var alone: float = lerpf(0.35, 0.8, smoothstep(4.0, 9.0, g.age)) * pow(0.5 + 0.5 * sin(g.age * 1.9), 1.5)
 	var beat: float = fmod(g.lit_s, 5.4)
 	var three: float = 0.12 + 0.88 * (pow(sin(PI * beat / 1.1), 2.0) if beat < 3.3 else 0.0)

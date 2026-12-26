@@ -618,8 +618,7 @@ func _shot(cam: Camera3D, f: Field, eye: Array, look: Array, seconds: float, fov
 		var l: Vector3 = (look[0] as Vector3).lerp(look[1], k)
 		cam.look_at_from_position(f.from_plan(Vector2(e.x, e.z), e.y), f.from_plan(Vector2(l.x, l.z), l.y), up)
 	cam.fov = fov
-	go.call(0.0)
-	cam.create_tween().tween_method(go, 0.0, 1.0, seconds).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	Cine.camera_move(cam, go, seconds)
 
 
 # --- The card and the test player ----------------------------------------------------------------------

@@ -1222,9 +1222,8 @@ func _frame(cam: Camera3D, bench: Node3D, shot: int) -> void:
 			z = f * Vector3(-3.0, 17.0, -16.0)
 			look = f * Vector3(0.0, 0.0, 24.0)
 	cam.fov = 52.0
-	cam.look_at_from_position(a, look, up)
-	cam.create_tween().tween_method(func(k: float) -> void:
-		cam.look_at_from_position(a.lerp(z, k), look, up), 0.0, 1.0, 11.0).set_trans(Tween.TRANS_SINE)
+	Cine.camera_move(cam, func(k: float) -> void:
+		cam.look_at_from_position(a.lerp(z, k), look, up), 11.0)
 
 
 # --- Pictures ---------------------------------------------------------------------------------------
