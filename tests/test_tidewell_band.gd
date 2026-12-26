@@ -459,20 +459,26 @@ func test_aboard_the_mail_boat_e_is_for_the_boat() -> void:
 	band.player.stop()
 
 
-## The letter comes a second after E. If something else has the screen by then, it waits for the next E.
+## The letter comes a second after E. If a film has the screen by then, it waits for the film's end.
 func test_the_letter_on_the_chair_does_not_open_over_a_film() -> void:
 	var w := _island(4)
 	var band: Quay = await _whole_band(w)
+	var paper: Paper = autofree(Paper.new())
+	w.doc_view = paper
 	var film := Node.new()
 	film.add_to_group(StoryScene.FILMS)
 	w.add_child(film)
 	Band.state()["chair"] = true
 	band._turning = true
-	band._is_round()
-	assert_false(band._turning)
-	assert_not_null(band._gull, "the gull sits there all the same")
+	band._chair_turned()
+	await wait_seconds(0.3)
+	assert_eq(paper.shown.size(), 0, "not over the film")
 	assert_eq(_said.count(Band.Words.gull()), 0)
 	film.free()
+	await wait_until(func() -> bool: return paper.shown.size() == 1, 2.0)
+	assert_eq(paper.shown.size(), 1, "it comes after it")
+	assert_false(band._turning)
+	assert_not_null(band._gull)
 
 
 ## A globe built anew with room for fewer: what hung there from the start may have been the last one
