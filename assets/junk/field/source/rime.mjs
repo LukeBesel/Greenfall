@@ -164,22 +164,22 @@ function snowChains(m) {
   m.turn([0,0,0],m.mid?[[0,225],[20,252],[138,252],[164,222],[164,143],[151,122],[103,111]]:
     [[0,252],[150,252],[162,143],[118,117]],n,
     m.mid?[soot,tyre,soot,tyre,steel,iron]:[tyre,soot,iron],[],salt);
-  const links=m.choose(4,5,7,9);
+  const links=m.choose(4,5,7,8);
   for(let i=0;i<links;i++) {
     const a=i*360/links;
     m.at([0,0,0],[0,a,0],()=>{
       const crooked=i===1&&m.mid;
-      const path=m.mid?[[247,16,-12],[260,39,6],[261,134,-5],[224,169,7],
+      const path=m.mid?[[218,13,-12],[260,39,6],[261,134,-5],[224,169,7],
         crooked?[149,217,28]:[141,170,0]]:[[239,24,0],[261,151,0],[164,173,0]];
       m.tube(path,m.mid?11:15,3,i%4?tin:rust);
       if(m.near) {
         // Opposing cleats doubled on the side facing the snow.
-        if(i%2===0) m.box([257,83,2],[24,25,56],i%3?steel:rust,0,[13,0,0]);
+        if(i%4===0) m.box([257,83,2],[24,25,56],i%3?steel:rust,0,[13,0,0]);
         if(!crooked) m.stamp([194,179,4],29,34,ink.bolt,steel,top);
       }
     });
   }
-  m.tube(ring(m.mid?12:7,(x,z)=>[145*x,170,145*z]),m.mid?10:14,3,steel,true);
+  m.tube(ring(m.mid?12:7,(x,z)=>[145*x,m.low?164:170,145*z]),m.mid?10:14,3,steel,true);
   if(m.mid) {
     m.turn([7,97,-14],[[0,95],[39,87],[48,55]],7,[salt,ice]);
     m.box([-42,171,0],[226,17,29],red,0,[4,-63,0]);
@@ -187,9 +187,15 @@ function snowChains(m) {
     m.drum([0,172,20],31,29,6,brass);
   }
   if(m.near) {
-    m.tube([[56,169,-119],[114,179,-48],[170,195,18],[195,214,47]],11,4,brass);
+    m.tube([[56,169,-119],[114,179,-48],[170,195,18],[195,214,47]],11,3,brass);
     m.box([111,173,94],[47,37,55],red,8,[0,39,0]);
     m.stamp([114,193,94],27,29,ink.bolt,white,top);
+    // Openwork end of the cross chain with alternating planes.
+    for(const k of [0,1]) {
+      m.at([-48+k*57,188,-140],[k?58:5,5,0],()=>{
+        m.tube(ring(6,(x,z)=>[x*40,0,z*26]),9,3,k?rust:zinc,true);
+      });
+    }
   }
 }
 
@@ -316,7 +322,7 @@ function coreRack(m) {
     m.box([s*294,194,0],[19,44,129],iron);
     if(m.low) continue;
     for(const x of (s>0?[-172,-92,92,172]:[-155,155])) m.box([x,139,s*138],[19,213,24],blue,0,[s*3,0,0]);
-    m.box([0,148,s*149],[131,121,11],white);
+    m.box([0,148,s*146],[131,121,18],white);
     m.stamp([0,148,s*156],106,99,ink.caution,white,[0,s>0?0:180,0]);
     if(!m.near) continue;
     m.box([s*147,283,-159],[111,42,28],iron);
@@ -331,6 +337,11 @@ function coreRack(m) {
 }
 
 function driftShovel(m) {
+  // Sit on the heel of the blade and the end of the grip.
+  m.at([0,0,0],[20.3,0,0],()=>shovelAssembly(m));
+}
+
+function shovelAssembly(m) {
   // Heavy avalanche shovel. Deep moulded scoop, rolled side lips, and
   // spring-button telescoping handle. The right lip has snapped halfway.
   const head=m.mid?ochre:ember;
@@ -382,13 +393,22 @@ function driftShovel(m) {
       m.stamp([side*53,33,-93],43,57,side>0?ink.caution:ink.tag,head,top);
     }
   }
+  if(m.near) {
+    // The manufacturer's plate and two longitudinal stiffeners on the underside.
+    m.stamp([0,0,5],108,119,ink.tag,head,[90,0,0]);
+    for(const s of pair) {
+      m.box([s*99,2,9],[13,19,272],ember,5);
+      m.box([s*40,0,-125],[15,11,75],steel);
+      m.drum([s*116,19,-159],14,33,7,iron);
+    }
+  }
   if(m.near) m.shell([-96,34,97],[[0,109,120,22],[42,66,72,16,-10,4]],salt,[3,0,0],ice);
 }
 
 function heater(m) {
   // A portable air heater. Bent carrying hoops, seized fan and a plug
   // torn off the lead. The rotor sits down inside the front of the shroud.
-  const n=m.choose(6,8,10,12);
+  const n=m.choose(7,8,10,12);
   m.box([0,53,0],[470,106,354],iron,m.mid?27:0);
   if(m.far) {
     m.drum([0,279,0],193,464,n,red,face,tyre);
@@ -421,6 +441,11 @@ function heater(m) {
   m.stamp([-266,177,-49],135,123,ink.vents,navy,[0,-90,0]);
   m.stamp([0,281,216],75,70,ink.bolt,steel);
   if(!m.near) return;
+  // Back intake, inset insect screen, cable retainer and second data plate.
+  m.turn([0,279,-231],[[0,148],[14,146],[15,123],[9,119]],9,[iron,tin,iron],top,tyre);
+  m.stamp([0,279,-241],173,164,ink.vents,iron,[0,180,0]);
+  m.box([0,69,-178],[177,50,9],steel);
+  m.stamp([0,69,-184],129,41,ink.tag,white,[0,180,0]);
   m.tube([[-230,146,40],[-239,90,167],[-222,47,226],[-142,26,244],[-72,27,232],[6,34,209],[39,66,206]],10,4,tyre);
   m.box([47,70,208],[59,29,44],ochre,0,[0,0,21]);
   m.stamp([-215,198,59],69,73,ink.dial,white);
