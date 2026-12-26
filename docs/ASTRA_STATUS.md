@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 07:53 UTC
+26 December 2026 · 07:57 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -48,5 +48,7 @@
 | G67 · conveyor-once | `team/astra-conveyor-once` · [7baec9496](https://github.com/LukeBesel/Greenfall/commit/7baec9496b06d818af35b977933a107bb204d6cc) | CODE READY | [#496](https://github.com/LukeBesel/Greenfall/pull/496) | Independent review, helper signatures, 288 numeric replays and 609,408 tick comparisons. Reproduced all six stock receipts at exactly the same ticks per physics rate across frame rates. | No runner. Claude to run import, tests/test_conveyor_ticks.gd, machine, station, save and depot suites. Need High/Low visuals and actual profiler, quit/return and planet changes. | None |
 | G47 · finds-texts | `team/astra-finds-texts` | claimed | — | None, starting at `304086876` | Weakest thirty written new with six translations; ids unchanged | None |
 | G46 · lines-twice | `team/astra-lines-twice` | claimed | — | None, starting at `304086876` | A list of pairs; the weaker one written new | None |
+| G45 · he-everywhere | `team/astra-he-everywhere` | claimed | — | None, starting at `304086876` | A test that reads the catalogues for the words that would be wrong | None |
+| G34 · texts-english | `team/astra-texts-english` | claimed | — | None, starting at `304086876` | A list of old and new; the word check says 0 faults | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
