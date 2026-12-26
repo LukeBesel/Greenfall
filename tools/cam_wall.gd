@@ -7,6 +7,7 @@ extends RefCounted
 ## that Lumi can reach (TargetReach, real colliders) gets Lumi and the play camera (SphereCam,
 ## its own spring arm) at each yaw; once the camera rests, it fails if the camera's eye stands in
 ## a WORLD collider (buildings, ground) or one stands between Lumi's head and the eye.
+## Three numbers (--cam-wall=x,y,z) name a spot anywhere on the globe, as a play report gives it.
 ## Prints [cam-wall] lines, exit 1 on a fault. Headless: `-- --fresh --orbit --no-intro --cam-wall`.
 
 
@@ -20,14 +21,20 @@ static func run_dev(so: SliceOrbit) -> void:
 		await tree.create_timer(0.5).timeout
 	var p: Patch = w.get("patch") as Patch
 	var at: PackedStringArray = DevHooks.get_s("cam-wall", "40,30").split(",")
-	var cx: float = float(at[0]) if at.size() >= 2 else 40.0
-	var cz: float = float(at[1]) if at.size() >= 2 else 30.0
+	var spot := Vector3(float(at[0]), float(at[1]), float(at[2])).normalized() if at.size() == 3 else Vector3.ZERO
+	var cx: float = 0.0 if spot != Vector3.ZERO else (float(at[0]) if at.size() >= 2 else 40.0)
+	var cz: float = 0.0 if spot != Vector3.ZERO else (float(at[1]) if at.size() >= 2 else 30.0)
 	var r: float = DevHooks.get_f("cam-wall-r", 12.0)
 	var step: float = DevHooks.get_f("cam-wall-step", 2.0)
 	var yaws: int = int(DevHooks.get_f("cam-wall-yaws", 8.0))
 	var globe: OrbitPlanet = so.globe
 	# Lumi to the middle first: the ground and its colliders come in round him.
-	var mid: Vector3 = globe.terrain.ground(globe.terrain.local_to_dir(globe.start_cell(), cx, cz))
+	var dir_of := func(lx: float, lz: float) -> Vector3:
+		if spot == Vector3.ZERO:
+			return globe.terrain.local_to_dir(globe.start_cell(), lx, lz)
+		var f: Basis = SphereGrid.frame(spot)
+		return (spot * globe.terrain.ground(spot).length() + f.x * lx + f.z * lz).normalized()
+	var mid: Vector3 = globe.terrain.ground(dir_of.call(cx, cz))
 	p.place_on_sphere(mid, -SphereGrid.frame(mid.normalized()).z)
 	await tree.create_timer(3.0).timeout
 	globe.refresh_junk_now()
@@ -50,7 +57,7 @@ static func run_dev(so: SliceOrbit) -> void:
 			var lz: float = cz + iz * step
 			if Vector2(ix, iz).length() * step > r:
 				continue
-			var gp: Vector3 = globe.terrain.ground(globe.terrain.local_to_dir(globe.start_cell(), lx, lz))
+			var gp: Vector3 = globe.terrain.ground(dir_of.call(lx, lz))
 			if reach.reach(gp) != "":
 				continue  # in a building, in water, shut in: no player stands here
 			stood += 1
