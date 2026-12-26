@@ -72,10 +72,10 @@ function raft(m){
   for(const s of both){
     const c=[s*470,510,640];
     m.turn(c,[[-50,85],[-39,113],[38,113],[51,88],[-50,85]],m.near?15:9,["pale","paint","zinc","slate"],aft,false);
-    m.box([s*453,411,640],[58,88,85],"paint");
+    m.box([s*453,396,640],[58,58,85],"paint");
     if(m.near){
-      m.drum([s*467,419,640],28,114,8,"brushed",axle,"hub");
-      m.hub([s*523,421,640],22,8,s);
+      m.drum([s*467,396,640],28,114,8,"brushed",axle,"hub");
+      m.hub([s*523,396,640],22,8,s);
     }
   }
 }
@@ -180,7 +180,13 @@ function trace(m){
 }
 function grab(m){
   m.pad([0,-34,0],[106,72,168],18,8,"pale");
-  if(m.far)return;
+  if(m.far){
+    // The distant workboat is baked in its idle pose. Its live winch line
+    // falls below the proxy's width threshold, so retain a single lead here.
+    m.drum([0,107,0],16,226,5,"rubber");
+    m.box([0,-75,0],[65,38,149],"iron");
+    return;
+  }
   m.drum([0,-75,0],18,212,m.near?9:5,"brushed",aft,"hub");
   if(!m.near)return;
   m.drum([0,3,0],27,38,8,"brass",[],"iron");
