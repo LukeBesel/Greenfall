@@ -2084,6 +2084,114 @@ msgstr "{interact}  [k]/ Esc  [/k]cerrar"
 msgid "Close"
 msgstr "Cerrar"
 
+#: planet/planets/anvil/marks/apple_pay.gd:30
+msgid "%s   pass the yellow apple"
+msgstr "%s   pasar la manzana amarilla"
+
+#: planet/planets/anvil/marks/apple_tree.gd:26
+msgid "%s   brush the blossom"
+msgstr "%s   rozar las flores"
+
+#: planet/planets/anvil/marks/cinder_path.gd:34
+msgid "%s   rake the path"
+msgstr "%s   rastrillar el camino"
+
+#: planet/planets/anvil/marks/cinder_path.gd:80
+msgid "One crooked line. I'll blame the rake."
+msgstr "Una raya torcida. Le echaré la culpa al rastrillo."
+
+#: planet/planets/anvil/marks/first_job.gd:20
+msgid "Order 1"
+msgstr "Encargo 1"
+
+#: planet/planets/anvil/marks/first_job.gd:21
+msgid "Garden gate"
+msgstr "Verja de jardín"
+
+#: planet/planets/anvil/marks/first_job.gd:23
+msgid "%s   read the receipt"
+msgstr "%s   leer el recibo"
+
+#: planet/planets/anvil/marks/first_job.gd:62
+msgid "One garden gate. Paid in full with two baskets of apples."
+msgstr "Una verja de jardín. Pagada en su totalidad con dos cestas de manzanas."
+
+#: planet/planets/anvil/marks/first_wing.gd:29
+msgid "%s   tap the gate"
+msgstr "%s   tocar la verja"
+
+#: planet/planets/anvil/marks/first_wing.gd:31
+msgid "%s   swing the gate"
+msgstr "%s   balancear la verja"
+
+#: planet/planets/anvil/marks/garden_seat.gd:21
+msgid "%s   ring for tea"
+msgstr "%s   llamar a tomar el té"
+
+#: planet/planets/anvil/marks/gateposts.gd:34
+msgid "%s   check the hinge"
+msgstr "%s   revisar la bisagra"
+
+#: planet/planets/anvil/marks/gateposts.gd:39
+msgid "There's fresh oil on the pin."
+msgstr "El perno está recién engrasado."
+
+#: planet/planets/anvil/marks/glass_eye.gd:25
+msgid "%s   spin the glass"
+msgstr "%s   girar el vidrio"
+
+#: planet/planets/anvil/marks/hearth.gd:38
+msgid "%s   pump the bellows"
+msgstr "%s   darle al fuelle"
+
+#: planet/planets/anvil/marks/signpost.gd:31 data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
+msgid "Cinder Gate"
+msgstr "Puerta de Ceniza"
+
+#: planet/planets/anvil/marks/signpost.gd:31
+msgid "The garden"
+msgstr "El jardín"
+
+#: planet/planets/anvil/marks/signpost.gd:41
+msgid "%s   turn the arms"
+msgstr "%s   girar las flechas"
+
+#: planet/planets/anvil/marks/signpost.gd:93
+msgid "Both point to Cinder Gate."
+msgstr "Las dos apuntan a Puerta de Ceniza."
+
+#: planet/planets/anvil/marks/six_bars.gd:26
+msgid "%s   tap the rack"
+msgstr "%s   dar un toque al soporte"
+
+#: planet/planets/anvil/marks/six_bars.gd:107
+msgid "The crew missed the sound of the bars. They hung up pipes instead."
+msgstr "Los robots echaban de menos el sonido de los barrotes. Han colgado tubos en su lugar."
+
+#: planet/planets/anvil/marks/small_anvil.gd:29
+msgid "%s   ring the anvil"
+msgstr "%s   golpear el yunque"
+
+#: planet/planets/anvil/marks/steel_leaves.gd:23
+msgid "%s   shake the tree"
+msgstr "%s   sacudir el árbol"
+
+#: planet/planets/anvil/marks/tile_picture.gd:46
+msgid "%s   look closer"
+msgstr "%s   mirar de cerca"
+
+#: planet/planets/anvil/marks/tile_picture.gd:92
+msgid "Those red dots are baskets of apples."
+msgstr "Los puntos rojos son cestas de manzanas."
+
+#: planet/planets/anvil/marks/wind_vane.gd:23
+msgid "%s   give it a spin"
+msgstr "%s   darle una vuelta"
+
+#: planet/planets/anvil/marks/wind_vane.gd:101
+msgid "Round it goes. The little gate stays shut."
+msgstr "Da vueltas. La verja sigue cerrada."
+
 #. "Load 42" is the lizard that lives under the truck, and here the title of a film.
 #: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
 #: data/planets/ochre/chapters.json:chapters[load_42].title
@@ -27174,10 +27282,6 @@ msgstr "La última plataforma que construyó Corran, más allá de las cartas. N
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
 msgstr "Un mundo oceánico. Las viejas plataformas de dragado siguen en pie en los bajíos."
 
-#: data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
-msgid "Cinder Gate"
-msgstr "Puerta de Ceniza"
-
 #: data/planets.json:anvil.hubs[cinder_gate].landmark.name
 msgid "Casting Hall"
 msgstr "Nave de fundición"
@@ -34024,6 +34128,122 @@ msgstr "Foto: Cabra de escoria"
 #: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
 msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
 msgstr "Ya estaba ahí arriba. Miró a Lumi como si el perdido fuera él."
+
+#: data/planets/anvil/marks.json:marks[gateposts].juno
+msgid "Two gateposts. So there was a gate at Cinder Gate. Where did it go?"
+msgstr "Dos pilares. En Puerta de Ceniza sí que había una verja. ¿Adónde fue a parar?"
+
+#: data/planets/anvil/marks.json:marks[gateposts].call
+msgid "Something is sticking out of the cinders at Cinder Gate."
+msgstr "En Puerta de Ceniza asoma algo entre las cenizas."
+
+#: data/planets/anvil/marks.json:marks[small_anvil].juno
+msgid "Look how low that anvil is. Just right for you."
+msgstr "Qué bajo es ese yunque. Justo a tu altura."
+
+#: data/planets/anvil/marks.json:marks[six_bars].juno
+msgid "Six bars, six different lengths. Hear how high the short one rings?"
+msgstr "Seis barrotes de distinta longitud. ¿Oyes lo agudo que suena el más corto?"
+
+#: data/planets/anvil/marks.json:marks[six_bars].call
+msgid "Someone saved six iron bars at Coilworks."
+msgstr "Alguien guardó seis barrotes de hierro en el Laminador."
+
+#: data/planets/anvil/marks.json:marks[wind_vane].juno
+msgid "See the little tree on the vane? There's a gate under it."
+msgstr "¿Ves el arbolito de la veleta? Debajo hay una verja."
+
+#: data/planets/anvil/marks.json:marks[wind_vane].call
+msgid "The crew oiled the wind vane at Tipple Junction."
+msgstr "Los robots han engrasado la veleta del Cruce de Descarga."
+
+#: data/planets/anvil/marks.json:marks[signpost].juno
+msgid "Two arrows. I thought we'd have to pick one."
+msgstr "Dos flechas. Creía que tendríamos que elegir una."
+
+#: data/planets/anvil/marks.json:marks[signpost].call
+msgid "There's a signpost at Furnace Row."
+msgstr "Hay un poste con señales en la Calle de los Hornos."
+
+#: data/planets/anvil/marks.json:marks[tile_picture].juno
+msgid "A ship, a furnace and a garden gate. What are those two red dots?"
+msgstr "Una nave, un horno y una verja de jardín. ¿Y esos dos puntos rojos?"
+
+#: data/planets/anvil/marks.json:marks[tile_picture].call
+msgid "There's a picture under the soot on Kiln Street."
+msgstr "Hay un dibujo bajo el hollín en la Calle del Tejar."
+
+#: data/planets/anvil/marks.json:marks[hearth].juno
+msgid "Someone patched the bellows with an old boot."
+msgstr "Alguien remendó el fuelle con una bota vieja."
+
+#: data/planets/anvil/marks.json:marks[hearth].call
+msgid "The crew found a forge at Cinder Gate."
+msgstr "Los robots han encontrado una fragua en Puerta de Ceniza."
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].juno
+msgid "They cut each leaf from a strip of steel. Even the little ones."
+msgstr "Recortaron cada hoja de una tira de acero. Incluso las más pequeñas."
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].call
+msgid "A tree at Ribbon Mill rattles in the wind."
+msgstr "Un árbol traquetea con el viento en el Laminador de Flejes."
+
+#: data/planets/anvil/marks.json:marks[cinder_path].juno
+msgid "Whoever raked this path walked backwards all the way."
+msgstr "Quien rastrilló este camino lo recorrió entero de espaldas."
+
+#: data/planets/anvil/marks.json:marks[glass_eye].juno
+msgid "All that green was hiding under the soot."
+msgstr "Todo ese verde estaba oculto bajo el hollín."
+
+#: data/planets/anvil/marks.json:marks[glass_eye].call
+msgid "The crew polished a piece of glass at Blackglass Cut."
+msgstr "Los robots han pulido un trozo de vidrio en el Tajo de Vidrio Negro."
+
+#: data/planets/anvil/marks.json:marks[first_wing].juno
+msgid "I know those bars. They've still got the twist in the middle."
+msgstr "Conozco esos barrotes. Aún tienen esa vuelta en el centro."
+
+#: data/planets/anvil/marks.json:marks[first_wing].call
+msgid "The crew brought the bars to Cinder Gate."
+msgstr "Los robots han llevado los barrotes a Puerta de Ceniza."
+
+#: data/planets/anvil/marks.json:marks[first_job].juno
+msgid "The first order they filled on Anvil was for a garden gate."
+msgstr "El primer encargo de Anvil fue una verja de jardín."
+
+#: data/planets/anvil/marks.json:marks[first_job].call
+msgid "The crew found a brass plate at Cinder Gate."
+msgstr "Los robots han encontrado una placa de latón en Puerta de Ceniza."
+
+#: data/planets/anvil/marks.json:marks[second_wing].juno
+msgid "Both halves fit. Leave it open, Lumi."
+msgstr "Las dos hojas encajan. Déjala abierta, Lumi."
+
+#: data/planets/anvil/marks.json:marks[second_wing].call
+msgid "The last hinge is in place at Cinder Gate."
+msgstr "Ya está puesta la última bisagra en Puerta de Ceniza."
+
+#: data/planets/anvil/marks.json:marks[apple_tree].juno
+msgid "Those flowers smell like apples. Come a bit closer."
+msgstr "Estas flores huelen a manzana. Acércate un poco."
+
+#: data/planets/anvil/marks.json:marks[apple_tree].call
+msgid "The apple tree at Cinder Gate has buds."
+msgstr "El manzano de Puerta de Ceniza tiene brotes."
+
+#: data/planets/anvil/marks.json:marks[garden_seat].juno
+msgid "A bench for two. I'll take the end with the bell."
+msgstr "Un banco para dos. Me pido el lado de la campana."
+
+#: data/planets/anvil/marks.json:marks[apple_pay].juno
+msgid "Two baskets of apples. That's what they paid for the gate."
+msgstr "Dos cestas de manzanas. Con eso pagaron la verja."
+
+#: data/planets/anvil/marks.json:marks[apple_pay].call
+msgid "The apples are ripe at Cinder Gate."
+msgstr "Las manzanas de Puerta de Ceniza ya están maduras."
 
 #: data/planets/anvil/road_folk.json:folk.bolts.prompt
 msgid "E   Take the bolt figure along"

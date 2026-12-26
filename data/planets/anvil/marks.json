@@ -1,0 +1,21 @@
+{
+  "_doc": "The gate of Cinder Gate. Anvil's first order, a garden gate paid for with two baskets of apples. Each percentage on the route has a mark. Smaller steps introduce the pieces.",
+  "marks": [
+    {"id": "gateposts", "pct": 0.01, "site": 0, "see": 42, "juno": "Two gateposts. So there was a gate at Cinder Gate. Where did it go?", "call": "Something is sticking out of the cinders at Cinder Gate."},
+    {"id": "small_anvil", "pct": 0.02, "site": 0, "see": 42, "juno": "Look how low that anvil is. Just right for you."},
+    {"id": "six_bars", "pct": 0.03, "site": 1, "see": 55, "juno": "Six bars, six different lengths. Hear how high the short one rings?", "call": "Someone saved six iron bars at Coilworks."},
+    {"id": "wind_vane", "pct": 0.05, "site": 3, "see": 55, "juno": "See the little tree on the vane? There's a gate under it.", "call": "The crew oiled the wind vane at Tipple Junction."},
+    {"id": "signpost", "pct": 0.1, "site": 2, "see": 55, "juno": "Two arrows. I thought we'd have to pick one.", "call": "There's a signpost at Furnace Row."},
+    {"id": "tile_picture", "pct": 0.15, "site": 12, "see": 55, "juno": "A ship, a furnace and a garden gate. What are those two red dots?", "call": "There's a picture under the soot on Kiln Street."},
+    {"id": "hearth", "pct": 0.2, "site": 0, "see": 42, "juno": "Someone patched the bellows with an old boot.", "call": "The crew found a forge at Cinder Gate."},
+    {"id": "steel_leaves", "pct": 0.25, "site": 15, "see": 55, "juno": "They cut each leaf from a strip of steel. Even the little ones.", "call": "A tree at Ribbon Mill rattles in the wind."},
+    {"id": "cinder_path", "pct": 0.3, "site": 0, "see": 42, "juno": "Whoever raked this path walked backwards all the way."},
+    {"id": "glass_eye", "pct": 0.35, "site": 16, "see": 55, "juno": "All that green was hiding under the soot.", "call": "The crew polished a piece of glass at Blackglass Cut."},
+    {"id": "first_wing", "pct": 0.4, "site": 0, "see": 42, "juno": "I know those bars. They've still got the twist in the middle.", "call": "The crew brought the bars to Cinder Gate."},
+    {"id": "first_job", "pct": 0.5, "site": 0, "see": 42, "juno": "The first order they filled on Anvil was for a garden gate.", "call": "The crew found a brass plate at Cinder Gate."},
+    {"id": "second_wing", "pct": 0.65, "site": 0, "see": 42, "juno": "Both halves fit. Leave it open, Lumi.", "call": "The last hinge is in place at Cinder Gate."},
+    {"id": "apple_tree", "pct": 0.8, "site": 0, "see": 42, "juno": "Those flowers smell like apples. Come a bit closer.", "call": "The apple tree at Cinder Gate has buds."},
+    {"id": "garden_seat", "pct": 0.9, "site": 0, "see": 42, "juno": "A bench for two. I'll take the end with the bell."},
+    {"id": "apple_pay", "pct": 1, "site": 0, "see": 42, "juno": "Two baskets of apples. That's what they paid for the gate.", "call": "The apples are ripe at Cinder Gate."}
+  ]
+}

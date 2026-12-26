@@ -2084,6 +2084,114 @@ msgstr "{interact}  [k]/ Esc  [/k]schließen"
 msgid "Close"
 msgstr "Schließen"
 
+#: planet/planets/anvil/marks/apple_pay.gd:30
+msgid "%s   pass the yellow apple"
+msgstr "%s   gelben Apfel weitergeben"
+
+#: planet/planets/anvil/marks/apple_tree.gd:26
+msgid "%s   brush the blossom"
+msgstr "%s   Blüten streifen"
+
+#: planet/planets/anvil/marks/cinder_path.gd:34
+msgid "%s   rake the path"
+msgstr "%s   Weg harken"
+
+#: planet/planets/anvil/marks/cinder_path.gd:80
+msgid "One crooked line. I'll blame the rake."
+msgstr "Eine krumme Linie. Das war bestimmt die Harke."
+
+#: planet/planets/anvil/marks/first_job.gd:20
+msgid "Order 1"
+msgstr "Auftrag 1"
+
+#: planet/planets/anvil/marks/first_job.gd:21
+msgid "Garden gate"
+msgstr "Gartentor"
+
+#: planet/planets/anvil/marks/first_job.gd:23
+msgid "%s   read the receipt"
+msgstr "%s   Quittung lesen"
+
+#: planet/planets/anvil/marks/first_job.gd:62
+msgid "One garden gate. Paid in full with two baskets of apples."
+msgstr "Ein Gartentor. Vollständig bezahlt mit zwei Körben Äpfeln."
+
+#: planet/planets/anvil/marks/first_wing.gd:29
+msgid "%s   tap the gate"
+msgstr "%s   ans Tor klopfen"
+
+#: planet/planets/anvil/marks/first_wing.gd:31
+msgid "%s   swing the gate"
+msgstr "%s   Tor schwingen lassen"
+
+#: planet/planets/anvil/marks/garden_seat.gd:21
+msgid "%s   ring for tea"
+msgstr "%s   zum Tee läuten"
+
+#: planet/planets/anvil/marks/gateposts.gd:34
+msgid "%s   check the hinge"
+msgstr "%s   Scharnier prüfen"
+
+#: planet/planets/anvil/marks/gateposts.gd:39
+msgid "There's fresh oil on the pin."
+msgstr "Am Bolzen ist frisches Öl."
+
+#: planet/planets/anvil/marks/glass_eye.gd:25
+msgid "%s   spin the glass"
+msgstr "%s   Glas drehen"
+
+#: planet/planets/anvil/marks/hearth.gd:38
+msgid "%s   pump the bellows"
+msgstr "%s   Blasebalg drücken"
+
+#: planet/planets/anvil/marks/signpost.gd:31 data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
+msgid "Cinder Gate"
+msgstr "Schlackentor"
+
+#: planet/planets/anvil/marks/signpost.gd:31
+msgid "The garden"
+msgstr "Der Garten"
+
+#: planet/planets/anvil/marks/signpost.gd:41
+msgid "%s   turn the arms"
+msgstr "%s   Wegweiser drehen"
+
+#: planet/planets/anvil/marks/signpost.gd:93
+msgid "Both point to Cinder Gate."
+msgstr "Beide zeigen nach Schlackentor."
+
+#: planet/planets/anvil/marks/six_bars.gd:26
+msgid "%s   tap the rack"
+msgstr "%s   Gestell anschlagen"
+
+#: planet/planets/anvil/marks/six_bars.gd:107
+msgid "The crew missed the sound of the bars. They hung up pipes instead."
+msgstr "Den Robotern fehlte der Klang der Stäbe. Jetzt hängen hier Rohre."
+
+#: planet/planets/anvil/marks/small_anvil.gd:29
+msgid "%s   ring the anvil"
+msgstr "%s   Amboss anschlagen"
+
+#: planet/planets/anvil/marks/steel_leaves.gd:23
+msgid "%s   shake the tree"
+msgstr "%s   Baum schütteln"
+
+#: planet/planets/anvil/marks/tile_picture.gd:46
+msgid "%s   look closer"
+msgstr "%s   genauer hinsehen"
+
+#: planet/planets/anvil/marks/tile_picture.gd:92
+msgid "Those red dots are baskets of apples."
+msgstr "Die roten Punkte sind Apfelkörbe."
+
+#: planet/planets/anvil/marks/wind_vane.gd:23
+msgid "%s   give it a spin"
+msgstr "%s   anschubsen"
+
+#: planet/planets/anvil/marks/wind_vane.gd:101
+msgid "Round it goes. The little gate stays shut."
+msgstr "Sie dreht sich. Das kleine Tor bleibt zu."
+
 #. "Load 42" is the lizard that lives under the truck, and here the title of a film.
 #: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
 #: data/planets/ochre/chapters.json:chapters[load_42].title
@@ -27174,10 +27282,6 @@ msgstr "Die letzte Plattform, die Corran gebaut hat, jenseits der Seekarten. Nie
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
 msgstr "Eine Ozeanwelt. Alte Baggerplattformen stehen noch im flachen Wasser."
 
-#: data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
-msgid "Cinder Gate"
-msgstr "Schlackentor"
-
 #: data/planets.json:anvil.hubs[cinder_gate].landmark.name
 msgid "Casting Hall"
 msgstr "Gießhalle"
@@ -34024,6 +34128,122 @@ msgstr "Foto: Schlackenziege"
 #: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
 msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
 msgstr "Sie war schon da oben. Sie sah Lumi an, als hätte er sich verlaufen."
+
+#: data/planets/anvil/marks.json:marks[gateposts].juno
+msgid "Two gateposts. So there was a gate at Cinder Gate. Where did it go?"
+msgstr "Zwei Torpfosten. In Schlackentor gab es also wirklich ein Tor. Wo ist es hin?"
+
+#: data/planets/anvil/marks.json:marks[gateposts].call
+msgid "Something is sticking out of the cinders at Cinder Gate."
+msgstr "In Schlackentor ragt etwas aus der Schlacke."
+
+#: data/planets/anvil/marks.json:marks[small_anvil].juno
+msgid "Look how low that anvil is. Just right for you."
+msgstr "Der Amboss ist ja niedrig. Genau richtig für dich."
+
+#: data/planets/anvil/marks.json:marks[six_bars].juno
+msgid "Six bars, six different lengths. Hear how high the short one rings?"
+msgstr "Sechs Stäbe, sechs Längen. Hörst du, wie hoch der kurze klingt?"
+
+#: data/planets/anvil/marks.json:marks[six_bars].call
+msgid "Someone saved six iron bars at Coilworks."
+msgstr "Im Walzwerk hat jemand sechs Eisenstäbe aufgehoben."
+
+#: data/planets/anvil/marks.json:marks[wind_vane].juno
+msgid "See the little tree on the vane? There's a gate under it."
+msgstr "Siehst du den Baum auf der Wetterfahne? Darunter ist ein Tor."
+
+#: data/planets/anvil/marks.json:marks[wind_vane].call
+msgid "The crew oiled the wind vane at Tipple Junction."
+msgstr "Die Roboter haben die Wetterfahne am Kippbahnhof geölt."
+
+#: data/planets/anvil/marks.json:marks[signpost].juno
+msgid "Two arrows. I thought we'd have to pick one."
+msgstr "Zwei Pfeile. Ich dachte schon, wir müssten uns entscheiden."
+
+#: data/planets/anvil/marks.json:marks[signpost].call
+msgid "There's a signpost at Furnace Row."
+msgstr "In der Ofengasse steht ein Wegweiser."
+
+#: data/planets/anvil/marks.json:marks[tile_picture].juno
+msgid "A ship, a furnace and a garden gate. What are those two red dots?"
+msgstr "Ein Schiff, ein Ofen und ein Gartentor. Was sind die zwei roten Punkte da?"
+
+#: data/planets/anvil/marks.json:marks[tile_picture].call
+msgid "There's a picture under the soot on Kiln Street."
+msgstr "In der Ziegelgasse ist ein Bild unter dem Ruß."
+
+#: data/planets/anvil/marks.json:marks[hearth].juno
+msgid "Someone patched the bellows with an old boot."
+msgstr "Den Blasebalg hat jemand mit einem alten Stiefel geflickt."
+
+#: data/planets/anvil/marks.json:marks[hearth].call
+msgid "The crew found a forge at Cinder Gate."
+msgstr "Die Roboter haben in Schlackentor eine Schmiede gefunden."
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].juno
+msgid "They cut each leaf from a strip of steel. Even the little ones."
+msgstr "Jedes Blatt ist aus Stahlband geschnitten. Sogar die winzigen."
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].call
+msgid "A tree at Ribbon Mill rattles in the wind."
+msgstr "Am Bandwalzwerk klappert ein Baum im Wind."
+
+#: data/planets/anvil/marks.json:marks[cinder_path].juno
+msgid "Whoever raked this path walked backwards all the way."
+msgstr "Wer diesen Weg geharkt hat, ist die ganze Zeit rückwärts gegangen."
+
+#: data/planets/anvil/marks.json:marks[glass_eye].juno
+msgid "All that green was hiding under the soot."
+msgstr "So viel Grün unter dem Ruß."
+
+#: data/planets/anvil/marks.json:marks[glass_eye].call
+msgid "The crew polished a piece of glass at Blackglass Cut."
+msgstr "Die Roboter haben in der Schwarzglasgrube ein Stück Glas poliert."
+
+#: data/planets/anvil/marks.json:marks[first_wing].juno
+msgid "I know those bars. They've still got the twist in the middle."
+msgstr "Die Stäbe kenne ich. In der Mitte sind sie noch immer verdreht."
+
+#: data/planets/anvil/marks.json:marks[first_wing].call
+msgid "The crew brought the bars to Cinder Gate."
+msgstr "Die Roboter haben die Stäbe nach Schlackentor gebracht."
+
+#: data/planets/anvil/marks.json:marks[first_job].juno
+msgid "The first order they filled on Anvil was for a garden gate."
+msgstr "Der erste Auftrag auf Anvil war ein Gartentor."
+
+#: data/planets/anvil/marks.json:marks[first_job].call
+msgid "The crew found a brass plate at Cinder Gate."
+msgstr "Die Roboter haben in Schlackentor ein Messingschild gefunden."
+
+#: data/planets/anvil/marks.json:marks[second_wing].juno
+msgid "Both halves fit. Leave it open, Lumi."
+msgstr "Beide Hälften passen. Lass es offen, Lumi."
+
+#: data/planets/anvil/marks.json:marks[second_wing].call
+msgid "The last hinge is in place at Cinder Gate."
+msgstr "In Schlackentor sitzt das letzte Scharnier."
+
+#: data/planets/anvil/marks.json:marks[apple_tree].juno
+msgid "Those flowers smell like apples. Come a bit closer."
+msgstr "Die Blüten duften nach Äpfeln. Komm etwas näher."
+
+#: data/planets/anvil/marks.json:marks[apple_tree].call
+msgid "The apple tree at Cinder Gate has buds."
+msgstr "Der Apfelbaum in Schlackentor hat Knospen."
+
+#: data/planets/anvil/marks.json:marks[garden_seat].juno
+msgid "A bench for two. I'll take the end with the bell."
+msgstr "Eine Bank für zwei. Ich nehme die Seite mit der Glocke."
+
+#: data/planets/anvil/marks.json:marks[apple_pay].juno
+msgid "Two baskets of apples. That's what they paid for the gate."
+msgstr "Zwei Körbe Äpfel. Damit haben sie das Tor bezahlt."
+
+#: data/planets/anvil/marks.json:marks[apple_pay].call
+msgid "The apples are ripe at Cinder Gate."
+msgstr "Die Äpfel in Schlackentor sind reif."
 
 #: data/planets/anvil/road_folk.json:folk.bolts.prompt
 msgid "E   Take the bolt figure along"

@@ -2084,6 +2084,114 @@ msgstr "{interact}  [k]/ Esc  [/k]閉じる"
 msgid "Close"
 msgstr "閉じる"
 
+#: planet/planets/anvil/marks/apple_pay.gd:30
+msgid "%s   pass the yellow apple"
+msgstr "%s   黄色いりんごを渡す"
+
+#: planet/planets/anvil/marks/apple_tree.gd:26
+msgid "%s   brush the blossom"
+msgstr "%s   花にそっと触れる"
+
+#: planet/planets/anvil/marks/cinder_path.gd:34
+msgid "%s   rake the path"
+msgstr "%s   道をならす"
+
+#: planet/planets/anvil/marks/cinder_path.gd:80
+msgid "One crooked line. I'll blame the rake."
+msgstr "一本曲がった。くまでのせいにしよう。"
+
+#: planet/planets/anvil/marks/first_job.gd:20
+msgid "Order 1"
+msgstr "注文第一号"
+
+#: planet/planets/anvil/marks/first_job.gd:21
+msgid "Garden gate"
+msgstr "庭の門"
+
+#: planet/planets/anvil/marks/first_job.gd:23
+msgid "%s   read the receipt"
+msgstr "%s   領収書を読む"
+
+#: planet/planets/anvil/marks/first_job.gd:62
+msgid "One garden gate. Paid in full with two baskets of apples."
+msgstr "庭の門、一つ。りんご二かごにて代金受領。"
+
+#: planet/planets/anvil/marks/first_wing.gd:29
+msgid "%s   tap the gate"
+msgstr "%s   門をたたく"
+
+#: planet/planets/anvil/marks/first_wing.gd:31
+msgid "%s   swing the gate"
+msgstr "%s   門を揺らす"
+
+#: planet/planets/anvil/marks/garden_seat.gd:21
+msgid "%s   ring for tea"
+msgstr "%s   お茶の鐘を鳴らす"
+
+#: planet/planets/anvil/marks/gateposts.gd:34
+msgid "%s   check the hinge"
+msgstr "%s   ちょうつがいを見る"
+
+#: planet/planets/anvil/marks/gateposts.gd:39
+msgid "There's fresh oil on the pin."
+msgstr "軸に油を差したばかりだ。"
+
+#: planet/planets/anvil/marks/glass_eye.gd:25
+msgid "%s   spin the glass"
+msgstr "%s   ガラスを回す"
+
+#: planet/planets/anvil/marks/hearth.gd:38
+msgid "%s   pump the bellows"
+msgstr "%s   ふいごを動かす"
+
+#: planet/planets/anvil/marks/signpost.gd:31 data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
+msgid "Cinder Gate"
+msgstr "シンダーゲート"
+
+#: planet/planets/anvil/marks/signpost.gd:31
+msgid "The garden"
+msgstr "庭"
+
+#: planet/planets/anvil/marks/signpost.gd:41
+msgid "%s   turn the arms"
+msgstr "%s   矢印を回す"
+
+#: planet/planets/anvil/marks/signpost.gd:93
+msgid "Both point to Cinder Gate."
+msgstr "どっちもシンダーゲートを指してる。"
+
+#: planet/planets/anvil/marks/six_bars.gd:26
+msgid "%s   tap the rack"
+msgstr "%s   台をたたく"
+
+#: planet/planets/anvil/marks/six_bars.gd:107
+msgid "The crew missed the sound of the bars. They hung up pipes instead."
+msgstr "鉄の棒の音が恋しくて、ロボットたちが代わりにパイプを下げたよ。"
+
+#: planet/planets/anvil/marks/small_anvil.gd:29
+msgid "%s   ring the anvil"
+msgstr "%s   金床をたたく"
+
+#: planet/planets/anvil/marks/steel_leaves.gd:23
+msgid "%s   shake the tree"
+msgstr "%s   木をゆする"
+
+#: planet/planets/anvil/marks/tile_picture.gd:46
+msgid "%s   look closer"
+msgstr "%s   よく見る"
+
+#: planet/planets/anvil/marks/tile_picture.gd:92
+msgid "Those red dots are baskets of apples."
+msgstr "あの赤い点は、りんごのかごだ。"
+
+#: planet/planets/anvil/marks/wind_vane.gd:23
+msgid "%s   give it a spin"
+msgstr "%s   回してみる"
+
+#: planet/planets/anvil/marks/wind_vane.gd:101
+msgid "Round it goes. The little gate stays shut."
+msgstr "くるくる回るね。小さな門は閉じたままだ。"
+
 #. "Load 42" is the lizard that lives under the truck, and here the title of a film.
 #: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
 #: data/planets/ochre/chapters.json:chapters[load_42].title
@@ -27140,10 +27248,6 @@ msgstr "海図の外にある、Corranが最後に建てたリグ。誰も取り
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
 msgstr "海の星。古い浚渫リグが、いまも浅瀬に立っている。"
 
-#: data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
-msgid "Cinder Gate"
-msgstr "シンダーゲート"
-
 #: data/planets.json:anvil.hubs[cinder_gate].landmark.name
 msgid "Casting Hall"
 msgstr "鋳造棟"
@@ -33990,6 +34094,122 @@ msgstr "写真：スラグヤギ"
 #: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
 msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
 msgstr "もう上にいた。まるでLumiのほうが迷子だと言いたげに、こちらを見ていた。"
+
+#: data/planets/anvil/marks.json:marks[gateposts].juno
+msgid "Two gateposts. So there was a gate at Cinder Gate. Where did it go?"
+msgstr "門柱が二本。シンダーゲートには、ほんとうに門があったんだね。どこへ行ったんだろう？"
+
+#: data/planets/anvil/marks.json:marks[gateposts].call
+msgid "Something is sticking out of the cinders at Cinder Gate."
+msgstr "シンダーゲートの灰の中から、何かが頭を出しているよ。"
+
+#: data/planets/anvil/marks.json:marks[small_anvil].juno
+msgid "Look how low that anvil is. Just right for you."
+msgstr "あの金床、低いね。きみにぴったりだ。"
+
+#: data/planets/anvil/marks.json:marks[six_bars].juno
+msgid "Six bars, six different lengths. Hear how high the short one rings?"
+msgstr "鉄の棒が六本。長さが全部ちがう。短いのは高い音がするね。"
+
+#: data/planets/anvil/marks.json:marks[six_bars].call
+msgid "Someone saved six iron bars at Coilworks."
+msgstr "圧延工場に、だれかが鉄の棒を六本取っておいたよ。"
+
+#: data/planets/anvil/marks.json:marks[wind_vane].juno
+msgid "See the little tree on the vane? There's a gate under it."
+msgstr "風見の上の小さな木、見える？ 下に門があるよ。"
+
+#: data/planets/anvil/marks.json:marks[wind_vane].call
+msgid "The crew oiled the wind vane at Tipple Junction."
+msgstr "ロボットが荷下ろし分岐駅の風見に油を差したよ。"
+
+#: data/planets/anvil/marks.json:marks[signpost].juno
+msgid "Two arrows. I thought we'd have to pick one."
+msgstr "矢印が二つ。どっちか選ぶのかと思ったよ。"
+
+#: data/planets/anvil/marks.json:marks[signpost].call
+msgid "There's a signpost at Furnace Row."
+msgstr "炉の通りに道しるべがあるよ。"
+
+#: data/planets/anvil/marks.json:marks[tile_picture].juno
+msgid "A ship, a furnace and a garden gate. What are those two red dots?"
+msgstr "宇宙船と炉と庭の門。あの赤い点が二つあるのは何だろう？"
+
+#: data/planets/anvil/marks.json:marks[tile_picture].call
+msgid "There's a picture under the soot on Kiln Street."
+msgstr "窯通りのすすの下に絵があるよ。"
+
+#: data/planets/anvil/marks.json:marks[hearth].juno
+msgid "Someone patched the bellows with an old boot."
+msgstr "古いブーツの革でふいごを直してあるよ。"
+
+#: data/planets/anvil/marks.json:marks[hearth].call
+msgid "The crew found a forge at Cinder Gate."
+msgstr "ロボットがシンダーゲートでかじ場を見つけたよ。"
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].juno
+msgid "They cut each leaf from a strip of steel. Even the little ones."
+msgstr "葉っぱを一枚ずつ、帯鋼から切り出したんだ。こんな小さいのまで。"
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].call
+msgid "A tree at Ribbon Mill rattles in the wind."
+msgstr "帯鋼の圧延所の木が風でカラカラ鳴ってるよ。"
+
+#: data/planets/anvil/marks.json:marks[cinder_path].juno
+msgid "Whoever raked this path walked backwards all the way."
+msgstr "この道をならした人、ずっと後ろ向きに歩いたんだね。"
+
+#: data/planets/anvil/marks.json:marks[glass_eye].juno
+msgid "All that green was hiding under the soot."
+msgstr "こんなにきれいな緑がすすの下に隠れてたんだ。"
+
+#: data/planets/anvil/marks.json:marks[glass_eye].call
+msgid "The crew polished a piece of glass at Blackglass Cut."
+msgstr "ロボットが黒ガラスの切り通しでガラスを磨いたよ。"
+
+#: data/planets/anvil/marks.json:marks[first_wing].juno
+msgid "I know those bars. They've still got the twist in the middle."
+msgstr "この鉄の棒、見覚えがある。真ん中のねじれもそのままだ。"
+
+#: data/planets/anvil/marks.json:marks[first_wing].call
+msgid "The crew brought the bars to Cinder Gate."
+msgstr "ロボットが鉄の棒をシンダーゲートに運んだよ。"
+
+#: data/planets/anvil/marks.json:marks[first_job].juno
+msgid "The first order they filled on Anvil was for a garden gate."
+msgstr "Anvilで最初に受けた注文は、庭の門だったんだ。"
+
+#: data/planets/anvil/marks.json:marks[first_job].call
+msgid "The crew found a brass plate at Cinder Gate."
+msgstr "ロボットがシンダーゲートで真ちゅうの札を見つけたよ。"
+
+#: data/planets/anvil/marks.json:marks[second_wing].juno
+msgid "Both halves fit. Leave it open, Lumi."
+msgstr "両側がぴったり合うね。開けておこうよ、Lumi。"
+
+#: data/planets/anvil/marks.json:marks[second_wing].call
+msgid "The last hinge is in place at Cinder Gate."
+msgstr "シンダーゲートに最後のちょうつがいが付いたよ。"
+
+#: data/planets/anvil/marks.json:marks[apple_tree].juno
+msgid "Those flowers smell like apples. Come a bit closer."
+msgstr "花からりんごの香りがする。もう少し近くに来て。"
+
+#: data/planets/anvil/marks.json:marks[apple_tree].call
+msgid "The apple tree at Cinder Gate has buds."
+msgstr "シンダーゲートのりんごの木につぼみが付いたよ。"
+
+#: data/planets/anvil/marks.json:marks[garden_seat].juno
+msgid "A bench for two. I'll take the end with the bell."
+msgstr "二人掛けのベンチだ。ぼくは鐘のあるほうにするね。"
+
+#: data/planets/anvil/marks.json:marks[apple_pay].juno
+msgid "Two baskets of apples. That's what they paid for the gate."
+msgstr "りんごが二かご。これがあの門の代金だったんだね。"
+
+#: data/planets/anvil/marks.json:marks[apple_pay].call
+msgid "The apples are ripe at Cinder Gate."
+msgstr "シンダーゲートのりんごが実ったよ。"
 
 #: data/planets/anvil/road_folk.json:folk.bolts.prompt
 msgid "E   Take the bolt figure along"

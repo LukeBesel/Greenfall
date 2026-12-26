@@ -2081,6 +2081,114 @@ msgstr "[{interact}  [k]/ Éšç  [/k]çļôšé ~~~~~~~~]"
 msgid "Close"
 msgstr "[Çļôšé ~]"
 
+#: planet/planets/anvil/marks/apple_pay.gd:30
+msgid "%s   pass the yellow apple"
+msgstr "[%s   þàšš ţĥé ýéļļôŵ àþþļé ~~~~~~]"
+
+#: planet/planets/anvil/marks/apple_tree.gd:26
+msgid "%s   brush the blossom"
+msgstr "[%s   bŕûšĥ ţĥé bļôššôm ~~~~~]"
+
+#: planet/planets/anvil/marks/cinder_path.gd:34
+msgid "%s   rake the path"
+msgstr "[%s   ŕàķé ţĥé þàţĥ ~~~]"
+
+#: planet/planets/anvil/marks/cinder_path.gd:80
+msgid "One crooked line. I'll blame the rake."
+msgstr "[Ôñé çŕôôķéð ļîñé. Î'ļļ bļàmé ţĥé ŕàķé. ~~~~~~~~~~]"
+
+#: planet/planets/anvil/marks/first_job.gd:20
+msgid "Order 1"
+msgstr "[Ôŕðéŕ 1 ~]"
+
+#: planet/planets/anvil/marks/first_job.gd:21
+msgid "Garden gate"
+msgstr "[Ĝàŕðéñ ĝàţé ~]"
+
+#: planet/planets/anvil/marks/first_job.gd:23
+msgid "%s   read the receipt"
+msgstr "[%s   ŕéàð ţĥé ŕéçéîþţ ~~~~]"
+
+#: planet/planets/anvil/marks/first_job.gd:62
+msgid "One garden gate. Paid in full with two baskets of apples."
+msgstr "[Ôñé ĝàŕðéñ ĝàţé. Þàîð îñ ƒûļļ ŵîţĥ ţŵô bàšķéţš ôƒ àþþļéš. ~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/marks/first_wing.gd:29
+msgid "%s   tap the gate"
+msgstr "[%s   ţàþ ţĥé ĝàţé ~~~]"
+
+#: planet/planets/anvil/marks/first_wing.gd:31
+msgid "%s   swing the gate"
+msgstr "[%s   šŵîñĝ ţĥé ĝàţé ~~~~]"
+
+#: planet/planets/anvil/marks/garden_seat.gd:21
+msgid "%s   ring for tea"
+msgstr "[%s   ŕîñĝ ƒôŕ ţéà ~~~]"
+
+#: planet/planets/anvil/marks/gateposts.gd:34
+msgid "%s   check the hinge"
+msgstr "[%s   çĥéçķ ţĥé ĥîñĝé ~~~~]"
+
+#: planet/planets/anvil/marks/gateposts.gd:39
+msgid "There's fresh oil on the pin."
+msgstr "[Ţĥéŕé'š ƒŕéšĥ ôîļ ôñ ţĥé þîñ. ~~~~~~~]"
+
+#: planet/planets/anvil/marks/glass_eye.gd:25
+msgid "%s   spin the glass"
+msgstr "[%s   šþîñ ţĥé ĝļàšš ~~~~]"
+
+#: planet/planets/anvil/marks/hearth.gd:38
+msgid "%s   pump the bellows"
+msgstr "[%s   þûmþ ţĥé béļļôŵš ~~~~]"
+
+#: planet/planets/anvil/marks/signpost.gd:31 data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
+msgid "Cinder Gate"
+msgstr "[Çîñðéŕ Ĝàţé ~]"
+
+#: planet/planets/anvil/marks/signpost.gd:31
+msgid "The garden"
+msgstr "[Ţĥé ĝàŕðéñ ~]"
+
+#: planet/planets/anvil/marks/signpost.gd:41
+msgid "%s   turn the arms"
+msgstr "[%s   ţûŕñ ţĥé àŕmš ~~~]"
+
+#: planet/planets/anvil/marks/signpost.gd:93
+msgid "Both point to Cinder Gate."
+msgstr "[Bôţĥ þôîñţ ţô Çîñðéŕ Ĝàţé. ~~~~~~]"
+
+#: planet/planets/anvil/marks/six_bars.gd:26
+msgid "%s   tap the rack"
+msgstr "[%s   ţàþ ţĥé ŕàçķ ~~~]"
+
+#: planet/planets/anvil/marks/six_bars.gd:107
+msgid "The crew missed the sound of the bars. They hung up pipes instead."
+msgstr "[Ţĥé çŕéŵ mîššéð ţĥé šôûñð ôƒ ţĥé bàŕš. Ţĥéý ĥûñĝ ûþ þîþéš îñšţéàð. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: planet/planets/anvil/marks/small_anvil.gd:29
+msgid "%s   ring the anvil"
+msgstr "[%s   ŕîñĝ ţĥé àñvîļ ~~~~]"
+
+#: planet/planets/anvil/marks/steel_leaves.gd:23
+msgid "%s   shake the tree"
+msgstr "[%s   šĥàķé ţĥé ţŕéé ~~~~]"
+
+#: planet/planets/anvil/marks/tile_picture.gd:46
+msgid "%s   look closer"
+msgstr "[%s   ļôôķ çļôšéŕ ~~~]"
+
+#: planet/planets/anvil/marks/tile_picture.gd:92
+msgid "Those red dots are baskets of apples."
+msgstr "[Ţĥôšé ŕéð ðôţš àŕé bàšķéţš ôƒ àþþļéš. ~~~~~~~~~~]"
+
+#: planet/planets/anvil/marks/wind_vane.gd:23
+msgid "%s   give it a spin"
+msgstr "[%s   ĝîvé îţ à šþîñ ~~~~]"
+
+#: planet/planets/anvil/marks/wind_vane.gd:101
+msgid "Round it goes. The little gate stays shut."
+msgstr "[Ŕôûñð îţ ĝôéš. Ţĥé ļîţţļé ĝàţé šţàýš šĥûţ. ~~~~~~~~~~~~]"
+
 #. "Load 42" is the lizard that lives under the truck, and here the title of a film.
 #: planet/planets/ochre/evenings.gd:505 planet/planets/ochre/hubs.gd:373 data/achievements.json:achievements[ochre_load_42].name
 #: data/planets/ochre/chapters.json:chapters[load_42].title
@@ -27171,10 +27279,6 @@ msgstr "[Ţĥé ļàšţ ŕîĝ Çôŕŕàñ bûîļţ, þàšţ ţĥé éðĝé
 msgid "An ocean world. Old dredging rigs still stand in the shallows."
 msgstr "[Àñ ôçéàñ ŵôŕļð. Ôļð ðŕéðĝîñĝ ŕîĝš šţîļļ šţàñð îñ ţĥé šĥàļļôŵš. ~~~~~~~~~~~~~~~~~~~]"
 
-#: data/planets.json:anvil.hubs[cinder_gate].name data/planets/anvil/chapters.json:chapters[cinder_gate].title
-msgid "Cinder Gate"
-msgstr "[Çîñðéŕ Ĝàţé ~]"
-
 #: data/planets.json:anvil.hubs[cinder_gate].landmark.name
 msgid "Casting Hall"
 msgstr "[Çàšţîñĝ Ĥàļļ ~]"
@@ -34021,6 +34125,122 @@ msgstr "[Þĥôţô: Šļàĝ Ĝôàţ ~~~]"
 #: data/planets/anvil/fauna.json:species[anvil_goat].photo.desc
 msgid "It was already up there. It looked at Lumi as if he were the one who was lost."
 msgstr "[Îţ ŵàš àļŕéàðý ûþ ţĥéŕé. Îţ ļôôķéð àţ Ļûmî àš îƒ ĥé ŵéŕé ţĥé ôñé ŵĥô ŵàš ļôšţ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[gateposts].juno
+msgid "Two gateposts. So there was a gate at Cinder Gate. Where did it go?"
+msgstr "[Ţŵô ĝàţéþôšţš. Šô ţĥéŕé ŵàš à ĝàţé àţ Çîñðéŕ Ĝàţé. Ŵĥéŕé ðîð îţ ĝô? ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[gateposts].call
+msgid "Something is sticking out of the cinders at Cinder Gate."
+msgstr "[Šôméţĥîñĝ îš šţîçķîñĝ ôûţ ôƒ ţĥé çîñðéŕš àţ Çîñðéŕ Ĝàţé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[small_anvil].juno
+msgid "Look how low that anvil is. Just right for you."
+msgstr "[Ļôôķ ĥôŵ ļôŵ ţĥàţ àñvîļ îš. Ĵûšţ ŕîĝĥţ ƒôŕ ýôû. ~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[six_bars].juno
+msgid "Six bars, six different lengths. Hear how high the short one rings?"
+msgstr "[Šîx bàŕš, šîx ðîƒƒéŕéñţ ļéñĝţĥš. Ĥéàŕ ĥôŵ ĥîĝĥ ţĥé šĥôŕţ ôñé ŕîñĝš? ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[six_bars].call
+msgid "Someone saved six iron bars at Coilworks."
+msgstr "[Šôméôñé šàvéð šîx îŕôñ bàŕš àţ Çôîļŵôŕķš. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[wind_vane].juno
+msgid "See the little tree on the vane? There's a gate under it."
+msgstr "[Šéé ţĥé ļîţţļé ţŕéé ôñ ţĥé vàñé? Ţĥéŕé'š à ĝàţé ûñðéŕ îţ. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[wind_vane].call
+msgid "The crew oiled the wind vane at Tipple Junction."
+msgstr "[Ţĥé çŕéŵ ôîļéð ţĥé ŵîñð vàñé àţ Ţîþþļé Ĵûñçţîôñ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[signpost].juno
+msgid "Two arrows. I thought we'd have to pick one."
+msgstr "[Ţŵô àŕŕôŵš. Î ţĥôûĝĥţ ŵé'ð ĥàvé ţô þîçķ ôñé. ~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[signpost].call
+msgid "There's a signpost at Furnace Row."
+msgstr "[Ţĥéŕé'š à šîĝñþôšţ àţ Fûŕñàçé Ŕôŵ. ~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[tile_picture].juno
+msgid "A ship, a furnace and a garden gate. What are those two red dots?"
+msgstr "[À šĥîþ, à ƒûŕñàçé àñð à ĝàŕðéñ ĝàţé. Ŵĥàţ àŕé ţĥôšé ţŵô ŕéð ðôţš? ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[tile_picture].call
+msgid "There's a picture under the soot on Kiln Street."
+msgstr "[Ţĥéŕé'š à þîçţûŕé ûñðéŕ ţĥé šôôţ ôñ Ķîļñ Šţŕééţ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[hearth].juno
+msgid "Someone patched the bellows with an old boot."
+msgstr "[Šôméôñé þàţçĥéð ţĥé béļļôŵš ŵîţĥ àñ ôļð bôôţ. ~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[hearth].call
+msgid "The crew found a forge at Cinder Gate."
+msgstr "[Ţĥé çŕéŵ ƒôûñð à ƒôŕĝé àţ Çîñðéŕ Ĝàţé. ~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].juno
+msgid "They cut each leaf from a strip of steel. Even the little ones."
+msgstr "[Ţĥéý çûţ éàçĥ ļéàƒ ƒŕôm à šţŕîþ ôƒ šţééļ. Évéñ ţĥé ļîţţļé ôñéš. ~~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[steel_leaves].call
+msgid "A tree at Ribbon Mill rattles in the wind."
+msgstr "[À ţŕéé àţ Ŕîbbôñ Mîļļ ŕàţţļéš îñ ţĥé ŵîñð. ~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[cinder_path].juno
+msgid "Whoever raked this path walked backwards all the way."
+msgstr "[Ŵĥôévéŕ ŕàķéð ţĥîš þàţĥ ŵàļķéð bàçķŵàŕðš àļļ ţĥé ŵàý. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[glass_eye].juno
+msgid "All that green was hiding under the soot."
+msgstr "[Àļļ ţĥàţ ĝŕééñ ŵàš ĥîðîñĝ ûñðéŕ ţĥé šôôţ. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[glass_eye].call
+msgid "The crew polished a piece of glass at Blackglass Cut."
+msgstr "[Ţĥé çŕéŵ þôļîšĥéð à þîéçé ôƒ ĝļàšš àţ Bļàçķĝļàšš Çûţ. ~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[first_wing].juno
+msgid "I know those bars. They've still got the twist in the middle."
+msgstr "[Î ķñôŵ ţĥôšé bàŕš. Ţĥéý'vé šţîļļ ĝôţ ţĥé ţŵîšţ îñ ţĥé mîððļé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[first_wing].call
+msgid "The crew brought the bars to Cinder Gate."
+msgstr "[Ţĥé çŕéŵ bŕôûĝĥţ ţĥé bàŕš ţô Çîñðéŕ Ĝàţé. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[first_job].juno
+msgid "The first order they filled on Anvil was for a garden gate."
+msgstr "[Ţĥé ƒîŕšţ ôŕðéŕ ţĥéý ƒîļļéð ôñ Àñvîļ ŵàš ƒôŕ à ĝàŕðéñ ĝàţé. ~~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[first_job].call
+msgid "The crew found a brass plate at Cinder Gate."
+msgstr "[Ţĥé çŕéŵ ƒôûñð à bŕàšš þļàţé àţ Çîñðéŕ Ĝàţé. ~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[second_wing].juno
+msgid "Both halves fit. Leave it open, Lumi."
+msgstr "[Bôţĥ ĥàļvéš ƒîţ. Ļéàvé îţ ôþéñ, Ļûmî. ~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[second_wing].call
+msgid "The last hinge is in place at Cinder Gate."
+msgstr "[Ţĥé ļàšţ ĥîñĝé îš îñ þļàçé àţ Çîñðéŕ Ĝàţé. ~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[apple_tree].juno
+msgid "Those flowers smell like apples. Come a bit closer."
+msgstr "[Ţĥôšé ƒļôŵéŕš šméļļ ļîķé àþþļéš. Çômé à bîţ çļôšéŕ. ~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[apple_tree].call
+msgid "The apple tree at Cinder Gate has buds."
+msgstr "[Ţĥé àþþļé ţŕéé àţ Çîñðéŕ Ĝàţé ĥàš bûðš. ~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[garden_seat].juno
+msgid "A bench for two. I'll take the end with the bell."
+msgstr "[À béñçĥ ƒôŕ ţŵô. Î'ļļ ţàķé ţĥé éñð ŵîţĥ ţĥé béļļ. ~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[apple_pay].juno
+msgid "Two baskets of apples. That's what they paid for the gate."
+msgstr "[Ţŵô bàšķéţš ôƒ àþþļéš. Ţĥàţ'š ŵĥàţ ţĥéý þàîð ƒôŕ ţĥé ĝàţé. ~~~~~~~~~~~~~~~~~]"
+
+#: data/planets/anvil/marks.json:marks[apple_pay].call
+msgid "The apples are ripe at Cinder Gate."
+msgstr "[Ţĥé àþþļéš àŕé ŕîþé àţ Çîñðéŕ Ĝàţé. ~~~~~~~~~]"
 
 #: data/planets/anvil/road_folk.json:folk.bolts.prompt
 msgid "E   Take the bolt figure along"
