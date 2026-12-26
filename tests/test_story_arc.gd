@@ -385,8 +385,13 @@ func test_wren_is_silent_on_a_new_planet_until_its_signal_tower_stands() -> void
 		assert_eq(bag.wren._queue.size(), 0, pid + ": no tower, no WREN")
 		assert_true(Homeward.beat_done(pid + "_arrive"), "the rest of the landing goes on")
 		assert_false(Homeward.beat_done(pid + "_arc_arrive"), "she still owes her welcome")
-		GameState.flags["signal_tower"] = 1
-		bag.wren.on_signal_raised(1)
+		CradleMode.profile["wren_relay"] = k - 1  # what Lumi brought along must not hide the first mast here
+		var tower := SignalTower.new()
+		tower.world = bag
+		tower.set_process(false)
+		add_child_autofree(tower)
+		tower.raise()
+		assert_eq(int(GameState.flags["signal_tower"]), 1)
 		var texts: Array = bag.wren._queue.map(func(l: Dictionary) -> String: return l["text"])
 		for line: String in StoryArc.arrive_lines(k):
 			assert_has(texts, line)

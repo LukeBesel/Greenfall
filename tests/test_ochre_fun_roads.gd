@@ -188,7 +188,8 @@ func _use_all(kind: String, i: int, last: bool) -> void:
 	part.fun.end_turn("roads", 0.0)
 	var t: Thing = _put(kind, i, last)
 	t.near(0.3, Vector3(0, 0, 5.0))
-	for what: String in ["_on_use", "_pull", "_five", "_help"]:
+	# The last blank board has a sheet to pull off and nothing to paint.
+	for what: String in (["_pull"] if kind == "blank" and last else ["_on_use", "_pull", "_five", "_help"]):
 		if t.has_use() and t.has_method(what):
 			if kind == "hat":
 				t.call(what, t.find_children("*", "MeshInstance3D", true, false)[0])
@@ -438,8 +439,8 @@ func _drive_all() -> void:
 			step += 1
 			lumi.global_position = land.mesh_ground(p) + p * 0.5
 			if other.going:
-				other.going = step % 60 < 20
-			elif step % 60 == 0 and Surprises.on(world) == "":
+				other.going = step % 120 < 20
+			elif step % 120 == 0 and Surprises.on(world) == "":
 				other.going = true
 				waited += 1
 			var had: bool = part.fun.holder != ""
