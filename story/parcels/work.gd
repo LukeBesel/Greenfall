@@ -80,7 +80,7 @@ func close() -> void:
 func free_thing(n: Variant) -> void:
 	if not is_instance_valid(n):
 		return
-	var use: Interactables = world.get("interactables") as Interactables
+	var use: Interactables = world.get("interactables") as Interactables if is_instance_valid(world) else null
 	if use != null:
 		use.unregister(n)
 	(n as Node3D).queue_free()
@@ -142,10 +142,30 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 	WorldParcels.state(str(def["id"]))["at"] = "done"
 	parcels.keep()
 	GameState.add_currency("parts", BigNum.from_float(float(def.get("parts", 0))))
+	await _finish_view(a, z, look)
+	open = false
+	busy = false
+
+
+func _same_visit(host: int, flags: Dictionary, pid: String) -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and is_instance_valid(world) \
+		and world.get_instance_id() == host and world.is_inside_tree() and not world.is_queued_for_deletion() \
+		and is_same(GameState.flags, flags) and PlanetCfg.current == pid
+
+
+## The payment above is final. A flight within this world still gets the off-camera finish below.
+func _finish_view(a: Vector3, z: Vector3, look: Vector3) -> void:
+	if not is_instance_valid(world):
+		return
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
 	var past: float = 0.0
 	var calm: float = 0.0
 	while is_here() and (past < 1.6 or calm < 0.3):
 		await StoryScene.frame(self)
+		if not _same_visit(host, flags, pid):
+			return
 		past += get_process_delta_time()
 		calm = calm + get_process_delta_time() if is_free() else 0.0
 	if is_here():
@@ -153,21 +173,23 @@ func finish(a: Vector3, z: Vector3, look: Vector3) -> void:
 	else:  # he took the rocket meanwhile: nothing is left here to look at
 		in_the_dark()
 		EventBus.toast.emit(tr(str(def["done"])), "reward")
-	open = false
-	busy = false
 
 
 ## Lumi is still at the base all this belongs to, and not on his way to another one.
 func is_here() -> bool:
+	if not is_instance_valid(world) or world.get("launching") == true:
+		return false
 	var sites: OrbitSites = OrbitSites.of(world)
-	return sites == null or sites.purpose == null or sites.purpose.site == site and world.get("launching") != true
+	return sites == null or is_instance_valid(sites) and is_instance_valid(sites.purpose) and sites.purpose.site == site
 
 
 ## Nothing else has the screen. A film that began under an open menu or map played on behind it, and
 ## when that closed, Lumi could walk about in the middle of the film.
 func is_free() -> bool:
+	if not is_here():
+		return false
 	var story: HomewardDirector = HomewardDirector.of(world)
-	return is_here() and (story == null or story._quiet())
+	return story == null or story._quiet()
 
 
 ## The screen is black before the last look: what nobody should see change does so now.

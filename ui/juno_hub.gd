@@ -408,18 +408,35 @@ func _ask_finish() -> void:
 		return
 	var box := ChoiceBox.ask(tr("Finish this for me"), "%s\n\n%s" % [at["text"], tr("It counts as done, and you keep every reward.")],
 		[tr("Not now"), tr("Finish it")], true)
-	box.chosen.connect(func(i: int) -> void:
-		var lumi := world.get("patch") as Patch
-		if lumi and lumi.input is PlayerInput:
-			(lumi.input as PlayerInput).swallow()  # the B that says no is also Drop
-		if i == 1 and PuzzleHelp.skip_current(world):
-			_say_finished())
+	# The choice box lives under the root, so it can outlast this page.
+	box.chosen.connect(_finish_chosen.bind(world.get_instance_id(), GameState.flags, PlanetCfg.current))
+
+
+func _same_visit(visit: int, flags: Dictionary, planet: String) -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and is_instance_valid(world) \
+		and world.get_instance_id() == visit and world.is_inside_tree() and not world.is_queued_for_deletion() \
+		and is_same(GameState.flags, flags) and PlanetCfg.current == planet
+
+
+func _finish_chosen(i: int, visit: int, flags: Dictionary, planet: String) -> void:
+	if not _same_visit(visit, flags, planet):
+		return
+	var lumi := world.get("patch") as Patch
+	if lumi and lumi.input is PlayerInput:
+		(lumi.input as PlayerInput).swallow()  # the B that says no is also Drop
+	if i == 1 and PuzzleHelp.skip_current(world):
+		_say_finished()
 
 
 func _say_finished() -> void:
 	var letter := world.get("doc_view") as DocumentView
 	if letter and letter.is_open:  # some puzzles end with something to read
+		var visit: int = world.get_instance_id()
+		var flags: Dictionary = GameState.flags
+		var planet: String = PlanetCfg.current
 		await letter.closed
+		if not _same_visit(visit, flags, planet) or world.get("doc_view") != letter:
+			return
 	if Glim.is_found():
 		Subtitles.say(tr("There, that one is done. On to the next."), "glim")
 

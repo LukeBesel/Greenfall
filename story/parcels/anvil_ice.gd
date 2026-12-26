@@ -86,6 +86,7 @@ func close() -> void:
 		free_thing(n)
 	_ice = null
 	_spring = null
+	_hide_new = false
 	_pots.clear()
 	_threads.clear()
 	_new_pot = null
@@ -259,7 +260,7 @@ func _build() -> void:
 	_lay_way()
 	var n: int = pots_open()
 	for i: int in Props.POTS:
-		_bloom(1.0 if i < n else 0.0, i)
+		_bloom(1.0 if i < n else 0.0, _pots[i])
 		_threads[i].material_override.set_shader_parameter("reach", 9.0 if i < n else 0.0)
 	_filled = 1.0 if n > 0 else 0.0
 	_run = Props.stream_long() if n >= Props.POTS else (Props.pot_x(n - 1) - Props.RUN_X.x if n > 0 else 0.0)
@@ -269,8 +270,8 @@ func _build() -> void:
 		_melt()
 
 
-func _bloom(k: float, i: int) -> void:
-	((_pots[i].get_child(-1) as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("bloom", k)
+func _bloom(k: float, pot: Node3D) -> void:
+	((pot.get_child(-1) as MeshInstance3D).material_override as ShaderMaterial).set_shader_parameter("bloom", k)
 
 
 func _show_water() -> void:
@@ -609,25 +610,37 @@ func _pour(delta: float) -> void:
 func _water_pot(i: int) -> void:
 	var fall := _threads[i].material_override as ShaderMaterial
 	create_tween().tween_method(func(k: float) -> void: fall.set_shader_parameter("reach", k), 0.0, 1.0, 0.7)
-	create_tween().tween_method(_bloom.bind(i), 0.0, 1.0, BLOOM_S).set_trans(Tween.TRANS_SINE).set_delay(0.5)
+	_pots[i].create_tween().tween_method(_bloom.bind(_pots[i]), 0.0, 1.0, BLOOM_S).set_trans(Tween.TRANS_SINE).set_delay(0.5)
 	Audio.play_scale("ding", i, -9.0)
 
 
 ## The last look. While it is dark, somebody has been there.
 func _close_up() -> void:
+	var spring := _spring
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
 	busy = true
-	await get_tree().create_timer(BLOOM_S).timeout
-	if _spring == null:
+	await StoryScene.wait(self, BLOOM_S)
+	# close() resets busy. A new spring may already have started its own wait.
+	if not is_instance_valid(_spring):
+		busy = false
+		return
+	if not is_instance_valid(spring) or spring != _spring:
+		return
+	if not _same_visit(host, flags, pid) or not spring.is_inside_tree() or spring.is_queued_for_deletion() or not is_here():
+		busy = false
 		return
 	_hide_new = true
-	var x: Transform3D = _spring.global_transform
+	var trail := _trail
+	var x: Transform3D = spring.global_transform
 	await finish(x * Vector3(4.6, 2.5, 8.0), x * Vector3(12.6, 1.9, 7.2), x * Vector3(10.6, 0.7, 1.5))
-	if is_instance_valid(_trail):
+	if is_instance_valid(trail) and trail == _trail and is_instance_valid(spring) and spring == _spring:
 		_wet.clear()
-		_trail.mesh = null
+		trail.mesh = null
 
 
 func in_the_dark() -> void:
 	_hide_new = false
-	if _spring != null:
+	if is_instance_valid(_spring):
 		_set_new_pot()

@@ -146,9 +146,20 @@ func _exit_tree() -> void:
 ## Play has the keys again a moment later: the mouse looks again. Another screen is up: it keeps the
 ## pointer (a click in play captures the mouse anyway, scenes/slice_orbit.gd).
 static func _give_back(tree: SceneTree) -> void:
-	await tree.process_frame
-	await tree.process_frame
+	# The screen itself can already be leaving. Keep the two frame delay without a static coroutine.
+	var pilots: Array[WeakRef] = []
 	for n: Node in tree.get_nodes_in_group("patch"):
+		pilots.append(weakref(n))
+	if not pilots.is_empty():
+		tree.process_frame.connect(func() -> void:
+			tree.process_frame.connect(_recapture.bind(pilots), CONNECT_ONE_SHOT), CONNECT_ONE_SHOT)
+
+
+static func _recapture(pilots: Array[WeakRef]) -> void:
+	for pilot: WeakRef in pilots:
+		var n := pilot.get_ref() as Node
+		if not is_instance_valid(n) or not n.is_inside_tree() or n.is_queued_for_deletion() or not n.is_in_group("patch"):
+			continue
 		var keys := n.get("input") as PlayerInput
 		if keys and keys.enabled:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
