@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 09:46 UTC
+26 December 2026 · 09:52 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -83,5 +83,8 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G79 · quiet-rime-tidewell | `team/astra-quiet-rime-tidewell` | claimed | — | None, starting at `31e8c85eb` | As quiet-anvil. After it, or together with it, never both on one file | None |
 | G86 · locked-tools-say | `team/astra-locked-tools-say` | claimed | — | None, starting at `31e8c85eb` | A list of places; missing words added in six languages | None |
 | G87 · dots-explained | `team/astra-dots-explained` | claimed | — | None, starting at `31e8c85eb` | The words match robots/bot_sign.gd exactly. It must not come as one more message during the first half hour | None |
+| G88 · dance-songs | `team/astra-dance-songs` | claimed | — | None, starting at `31e8c85eb` | All songs have a line; a test that a new song without one is noticed | None |
+| G89 · pad-only | `team/astra-pad-only` | claimed | — | None, starting at `31e8c85eb` | Every action with its button, faults first | None |
+| G90 · calm-setting | `team/astra-calm-setting` | claimed | — | None, starting at `31e8c85eb` | A table; each repair with the switch the neighbours use | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
