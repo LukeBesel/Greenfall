@@ -417,6 +417,7 @@ func test_the_last_scene_waits_until_the_map_is_closed() -> void:
 	var tale: Night = _at_the_last_lamp()
 	var world: World = tale.world
 	world.orbit = autofree(MapOrbit.new())
+	(world.orbit as MapOrbit).w = world
 	var story := HomewardDirector.new()
 	story.name = "HomewardDirector"
 	story.world = world
