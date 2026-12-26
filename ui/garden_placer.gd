@@ -251,7 +251,7 @@ func close() -> void:
 		if so and so.crews:
 			so.crews.on_view(so)
 		else:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			InputGuard.capture()
 	EventBus.ui_modal_changed.emit(false)
 	closed.emit()
 

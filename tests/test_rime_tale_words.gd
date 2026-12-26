@@ -76,6 +76,8 @@ func before_each() -> void:
 	GameState.flags["glim_repaired"] = true
 	GameState.flags["bench_tier"] = BenchTiers.max_tier()
 	Glim.set_found()
+	YardBuilds.state()["bin"] = true  # his "Let's build the trash bin" comes first on an empty yard
+	YardBuilds.state()["bench"] = true
 	world = GuideWorld.new()
 	add_child_autofree(world)
 	world.patch = autofree(Patch.new())

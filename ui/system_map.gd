@@ -1170,11 +1170,7 @@ func _hand_to_globe() -> void:
 		g.holder = holder
 		if not is_instance_valid(world) or world.get("launching") == true:
 			return
-		var juno := JunoHub.of(world)
-		if juno and juno.is_open:  # J or G on the globe: on to that page. This one came back over it
-			get_tree().paused = false
-		else:
-			open_map(true), CONNECT_ONE_SHOT)
+		open_map(true), CONNECT_ONE_SHOT)
 
 
 # --- Frame -------------------------------------------------------------------------------------

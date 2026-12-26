@@ -942,7 +942,7 @@ func _hold_quit() -> bool:
 	if apart and not write_failed and _can_ask():
 		_ask_apart()
 		return true
-	if not write_failed or loading() or not (enabled or dev_dir != ""):  # the title has nothing to save
+	if not write_failed or loading() or _on_title() or not (enabled or dev_dir != ""):  # the title has nothing to save
 		return false
 	if is_instance_valid(_quit_box) and not _quit_box.is_queued_for_deletion():
 		return false

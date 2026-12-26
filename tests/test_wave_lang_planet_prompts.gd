@@ -82,6 +82,15 @@ func _check(at: Dictionary) -> void:
 		assert_ne(_world.interactables.prompt(pos), str(at[pos]) % "E", "German has its own words for it")
 
 
+## Where the first thing of this kind lies: leg and spot.
+func _first(run: Node, kind: String) -> Vector2i:
+	for leg: int in (run.cfg["finds"] as Array).size():
+		var k: int = (run.cfg["finds"][leg] as Array).find(kind)
+		if k >= 0:
+			return Vector2i(leg, k)
+	return Vector2i.ZERO
+
+
 func test_the_mail_round_asks_in_the_language_just_picked() -> void:
 	var run := Mail.new()
 	_world.add_child(run)
@@ -89,13 +98,14 @@ func test_the_mail_round_asks_in_the_language_just_picked() -> void:
 	run._world = _world
 	run.boat = _boat(true)
 	run._state = {"done": [], "read": []}
-	var sack: int = int(run.cfg["sack_every"]) - 1
+	var bell := _first(run, "bell")
+	var sack := _first(run, "sack")
 	var last: int = (run.cfg["stops"] as Array).size() - 1
-	run._put("0:0", 0, 0)
-	run._put("0:%d" % sack, 0, sack)
+	run._put("%d:%d" % [bell.x, bell.y], bell.x, bell.y)
+	run._put("%d:%d" % [sack.x, sack.y], sack.x, sack.y)
 	run._put_landing("stop:1", 1)
 	run._put_landing("stop:%d" % last, last)
-	_check({run.spot_xf(0, 0).origin: "%s   raise the bell buoy", run.spot_xf(0, sack).origin: "%s   haul the sack aboard",
+	_check({run.spot_xf(bell.x, bell.y).origin: "%s   raise the bell buoy", run.spot_xf(sack.x, sack.y).origin: "%s   haul the sack aboard",
 		run.landing_xf(1).origin: "%s   post the letter", run.landing_xf(last).origin: "%s   open the letter box"})
 
 

@@ -164,9 +164,9 @@ func _build_stage() -> void:
 	we.environment = env
 	add_child(we)
 	env.set_meta("no_sdfgi", true)  # SDFGI made the first launch build a second, larger set of every shader: 67 s more
+	env.fog_density = 1.0
 	env.set_meta("ambient_share", 0.8)  # kept when the preset is applied again (Settings, on the title)
 	Settings.apply_render_quality(env, get_viewport())
-	env.fog_density = 1.0
 
 	# Low golden sun behind the robot (in view: warm rim and a glowing horizon), plus a cool fill
 	# from the camera side so the face and paint still read.

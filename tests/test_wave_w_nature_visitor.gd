@@ -56,7 +56,7 @@ func _events() -> WorldEvents:
 	w.add_child(w.interactables)
 	w.hex_levels = HexLevels.new()
 	w.add_child(w.hex_levels)
-	w.hex_levels.set_process(false)
+	w.hex_levels.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child_autofree(w)
 	var ev := WorldEvents.new()
 	ev.world = w

@@ -365,7 +365,7 @@ func close() -> void:
 	get_tree().paused = _was_paused
 	if _was_input:
 		run.world().get("orbit").call("on_modal_closed")
-	Input.mouse_mode = _was_mouse
+	InputGuard.give_back(_was_mouse)
 
 
 func _pick(site: int) -> void:

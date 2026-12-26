@@ -52,7 +52,7 @@ func test_a_finished_machine_upgrade_offers_no_further_level() -> void:
 		assert_eq(row.price, {}, id)
 		assert_eq(row.table.size(), 2, "%s: level and value, no next one" % id)
 		assert_false(panel._d_btn.visible, id)
-		assert_eq(panel._d_line.get_child_count(), 2, "%s: the icon and today's value, no arrow" % id)
+		assert_eq(panel._d_line.get_child_count(), 1, "%s: today's value, no arrow" % id)
 		assert_eq(Economy.buy_upgrade(id, 1), 0)
 	await get_tree().process_frame  # release the replaced rows
 

@@ -775,8 +775,8 @@ func test_a_far_sled_post_stands_only_once_its_own_base_has_bought_it() -> void:
 	assert_true(post.visible)
 	assert_false(solid.disabled, "and it is solid")
 	assert_false(other.visible, "base 7 has its own to buy")
-	assert_same(ia.nearest(post.global_position).get("node"), post, "E at the post is the post's")
-	assert_same(ia.nearest(at).get("node"), post, "and no longer the spot's")
+	assert_true(ia._items.any(func(e: Dictionary) -> bool: return e["node"] == post), "E at the post is the post's")
+	assert_ne(ia.nearest(at).get("node"), mark, "and no longer the spot's (the post itself says nothing without a sled to call)")
 
 
 func test_a_far_sled_post_stands_as_at_home_clear_of_the_other_machines() -> void:

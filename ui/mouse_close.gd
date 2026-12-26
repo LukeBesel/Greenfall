@@ -162,4 +162,4 @@ static func _recapture(pilots: Array[WeakRef]) -> void:
 			continue
 		var keys := n.get("input") as PlayerInput
 		if keys and keys.enabled:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			InputGuard.capture()

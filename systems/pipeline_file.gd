@@ -182,12 +182,7 @@ func _gathered() -> bool:
 ## (RenderingDevice). A laptop with two chips has two, and only one of them is read at the start.
 static func file(method: String = RenderingServer.get_current_rendering_method(), chip: String = RenderingServer.get_video_adapter_name()) -> String:
 	var path: String = DIR.path_join("pipelines.%s.%s.cache" % [method, chip.validate_filename().replace(" ", "_").to_lower()])
-	if FileAccess.file_exists(path):
-		return path
-	# Named another way than expected: the only one there is still the right one.
-	var all: Array = Array(DirAccess.get_files_at(DIR) if DirAccess.dir_exists_absolute(DIR) else PackedStringArray()).filter(
-		func(f: String) -> bool: return f.begins_with("pipelines.") and f.ends_with(".cache"))
-	return DIR.path_join(all[0]) if all.size() == 1 else ""
+	return path if FileAccess.file_exists(path) else ""
 
 
 static func whole(path: String) -> bool:

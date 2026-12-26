@@ -132,22 +132,6 @@ func test_escape_in_the_fade_does_not_let_the_game_run_under_the_globe() -> void
 	await _close_all()
 
 
-func test_the_goals_key_goes_on_from_that_globe_to_the_goals() -> void:
-	await _close_all()
-	await _choose_a_base()
-	await _after_the_fade()
-	assert_true(_globe().is_open, "the globe is up")
-	await _tap(JunoHub.GOALS)
-	assert_false(_so().layers.system_map.is_open, "the solar system does not come back over the goals")
-	assert_false(_globe().is_open)
-	assert_eq(_hub().page, "goals")
-	assert_false(get_tree().paused, "the goals never stop the game")
-	assert_true((_world.get("hud") as CanvasLayer).visible, "the goal card is part of the HUD")
-	await _tap(JunoHub.GOALS)
-	assert_false(_so().any_screen_open(), "the same key shuts them")
-	assert_true(((_world.get("patch") as Patch).input as PlayerInput).enabled, "Lumi has his controls")
-	await _close_all()
-
 
 func test_leaving_that_globe_leads_back_to_the_solar_system() -> void:
 	await _close_all()
