@@ -10,6 +10,8 @@ var _currencies: Dictionary
 var _profile: Dictionary
 var _persist: bool
 var _input_mode: Input.MouseMode
+var _planet: String
+var _files: Dictionary
 
 
 func before_each() -> void:
@@ -21,6 +23,8 @@ func before_each() -> void:
 	_profile = CradleMode.profile
 	_persist = CradleMode.persist
 	_input_mode = Input.mouse_mode
+	_planet = PlanetCfg.current
+	_files = Tunes.file_override
 	GameState.flags = {}
 	GameState.stats = {}
 	GameState.world = {}
@@ -39,6 +43,8 @@ func after_each() -> void:
 	CradleMode.profile = _profile
 	CradleMode.persist = _persist
 	Input.mouse_mode = _input_mode
+	PlanetCfg.current = _planet
+	Tunes.file_override = _files
 
 
 func test_locker_is_required_even_if_the_crew_mural_was_already_found() -> void:
@@ -163,6 +169,40 @@ func test_glim_and_music_cross_worlds_without_local_pickups_or_double_grants() -
 	assert_false(local.has("egg_lost_cat"))
 	assert_true(local["songs"]["first_cd"])
 	assert_eq(local["radio"]["song"], "b")
+	assert_eq(GameState.stats["cds_found"], 3)
+
+
+func test_first_cd_travels_without_filling_ochres_local_find_goal() -> void:
+	var first := str(Tunes.first_cd_cfg()["song"])
+	var bonus := str(Tunes.first_cd_cfg()["bonus_track"])
+	var local_cd := "dune_caravan"
+	Tunes.file_override = {first: true, bonus: true, local_cd: true}
+	PlanetCfg.current = "verdance"
+	var home := {"songs": {"first_cd": true, "found": [first, bonus]}}
+	CradleMode.LockerItems.archive(CradleMode.profile, home)
+	CradleMode.profile["current"] = 1
+	PlanetCfg.current = "ochre"
+	CradleMode.LockerItems.restore(CradleMode.profile, GameState.flags, GameState.stats)
+	var goals: Goals = autofree(Goals.new())
+	goals.chain = PlanetSteps.goals([]).filter(func(d: Dictionary) -> bool: return d["id"] == "ochre_cd_1")
+	assert_eq(goals.chain.size(), 1)
+	if goals.chain.is_empty():
+		return
+	assert_true(Tunes.is_found(first))
+	assert_eq(GameState.stats["cds_found"], 2, "the whole collection travels")
+	assert_eq(goals.value_of(0), 0.0, "the landing pad CD was picked up on Verdance")
+	Tunes.st()["found"].append(local_cd)
+	assert_eq(goals.value_of(0), 1.0, "a real Ochre CD counts")
+	# Visit Verdance, then return to an older Ochre snapshot with the same local CD.
+	CradleMode.LockerItems.archive(CradleMode.profile, GameState.flags)
+	CradleMode.profile["current"] = 0
+	PlanetCfg.current = "verdance"
+	CradleMode.LockerItems.restore(CradleMode.profile, home, {})
+	CradleMode.LockerItems.archive(CradleMode.profile, home)
+	CradleMode.profile["current"] = 1
+	PlanetCfg.current = "ochre"
+	CradleMode.LockerItems.restore(CradleMode.profile, GameState.flags, GameState.stats)
+	assert_eq(goals.value_of(0), 1.0, "revisiting must not count the same CD twice")
 	assert_eq(GameState.stats["cds_found"], 3)
 
 
