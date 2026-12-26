@@ -235,12 +235,109 @@ function auger(m) {
   });
 }
 
+function frozenCrate(m) {
+  // Waxed meal cartons froze together in a timber shipping cradle. The
+  // planks split where ice pushed under the end of the copper strap.
+  m.box([0,189,0],[559,341,404],darkwood,m.mid?17:0);
+  if(m.far) {
+    m.box([0,18,0],[594,36,439],ply);
+    m.box([0,363,0],[579,42,426],raw);
+    m.box([-90,395,27],[388,55,309],salt);
+    for(const s of pair) m.box([s*185,191,0],[38,382,452],iron);
+    return;
+  }
+  for(const s of pair) {
+    m.box([s*191,27,0],[73,54,456],ply);
+    if(m.mid) {
+      for(const edge of pair) {
+        m.box([s*257,213,edge*198],[77,337,47],s<0?pine:raw,0,[0,0,s*2]);
+        if(m.near) for(const y of [80,336]) {
+          m.stamp([s*(257-(y-211)*0.035),y,edge*222],18,18,ink.bolt,tin,[0,edge>0?0:180,0]);
+        }
+      }
+      for(let i=0;i<3;i++) {
+        const timber=[pine,ply,raw][i];
+        m.box([2,105+i*101,s*205],[507,94,19],timber,0,[0,0,i===1?1.2:-.4]);
+        if(m.near) m.stamp([0,104+i*101,s*216],409,79,ink.wood,timber,[0,s>0?0:180,0]);
+      }
+      m.box([s*280,195,0],[31,295,359],ply,0,[0,0,s]);
+      m.box([s*294,170,0],[24,56,363],pine,0,[-32,0,0]);
+      m.box([s*301,282,0],[28,52,199],iron);
+      m.box([s*312,284,0],[14,29,156],tyre);
+      if(m.near) m.tube([[s*308,293,62],[s*343,256,54],[s*343,247,-49],[s*308,292,-65]],9,4,tin);
+    } else {
+      m.box([0,188,s*201],[563,308,28],pine);
+    }
+    m.box([s*158,198,0],[32,333,441],steel);
+    m.box([s*158,376,0],[34,34,448],steel);
+    if(m.near) {
+      for(const e of pair) m.box([s*158,249,e*222],[44,37,15],brass,4);
+    }
+  }
+  m.box([0,361,-25],[581,26,346],pine);
+  if(m.mid) m.box([115,368,160],[339,22,104],raw,0,[4,5,-4]);
+  m.shell([-67,363,22],[[0,413,307,63],[47,395,297,52,-13,4],[74,314,210,67,-39,32]], [salt,ice],[1,6,3]);
+  m.box([0,247,218],[172,105,12],white,0,[0,0,6]);
+  m.stamp([0,247,225],152,94,ink.tag,white,[0,0,6]);
+  if(!m.near) return;
+  for(const [x,h] of [[-234,82],[-184,46],[-116,116]]) {
+    m.turn([x,396,190],[[-h,3],[-21,14],[17,23]],5,[salt,ice],[15,-4,0]);
+  }
+  m.plate([-174,360,143],[[-91,0],[62,9],[135,73],[-90,18]],59,raw,[5,18,1]);
+}
+
+function coreRack(m) {
+  // A carrier of core samples that never made it back to camp. The lid
+  // was lost and the back hinge is twisted around a strip of the liner.
+  if(m.far) {
+    m.shell([0,0,0],[[0,513,279],[274,548,298],[308,558,313]],[blue,navy]);
+    for (const x of [-159,0,159]) m.drum([x,330,0],69,x===0?173:96,5,salt);
+    return;
+  }
+  m.shell([0,0,0],m.mid?[[0,473,237,38],[35,499,264,40],[248,532,291,39],[262,558,309,41],[299,553,306,40]]:
+    [[0,496,255,28],[270,543,293,31],[296,554,309,30]],m.mid?[navy,blue,white,navy]:[blue,navy],[],tyre);
+  for(const [i,x] of [-159,1,162].entries()) {
+    const h=[400,359,337][i],r=i===2?60:71,tilt=[4,-5,3][i];
+    const material=i===1?white:salt;
+    m.at([x,284,i===0?-16:8],[5,i*32,tilt],()=>{
+      const y=h-284;
+      if(!m.mid) {
+        m.drum([0,y/2,0],r,y,6,material);
+        return;
+      }
+      m.turn([0,0,0],[[0,r],[y-22,r],[y-21,r+6],[y-5,r+6],[y,r-4]],m.near?9:7,
+        [material,iron,i===0?red:steel,tin],[],i===2?iron:ice);
+      if(m.near&&i!==2) m.stamp([0,y+1,0],75,64,i?ink.tag:ink.bolt,white,top);
+    });
+  }
+  for(const s of pair) {
+    m.box([s*255,150,0],[36,247,116],navy);
+    m.box([s*277,194,0],[36,88,165],zinc);
+    m.box([s*294,194,0],[19,44,129],iron);
+    if(m.low) continue;
+    for(const x of (s>0?[-172,-92,92,172]:[-155,155])) m.box([x,139,s*138],[19,213,24],blue,0,[s*3,0,0]);
+    m.box([0,148,s*149],[131,121,11],white);
+    m.stamp([0,148,s*156],106,99,ink.caution,white,[0,s>0?0:180,0]);
+    if(!m.near) continue;
+    m.box([s*147,283,-159],[111,42,28],iron);
+    m.drum([s*152,303,-173],16,116,7,zinc,axle);
+    m.box([s*140,327,-182],[83,59,13],s>0?blue:navy,0,[-20,0,s*8]);
+    m.drum([s*94,283,148],14,28,6,brass,face);
+  }
+  if(m.near) {
+    m.tube([[-253,283,-150],[-161,356,-191],[-27,339,-203],[139,322,-183]],13,4,tyre);
+    m.box([-42,276,152],[81,52,24],ochre);
+  }
+}
+
 const parts={
   rime_fuel_sledge: fuelSledge,
   rime_camp_stove: potStove,
   rime_broken_skis: skis,
   rime_snow_chains: snowChains,
-  rime_ice_auger: auger
+  rime_ice_auger: auger,
+  rime_frozen_crate: frozenCrate,
+  rime_core_rack: coreRack
 };
 
 const pack = models(parts);

@@ -11,7 +11,7 @@
     ],
     "plastic": [
       {"id": "industrial_pastic_container", "vol": 2.4, "w": 1.0, "lie": 0.3},
-      {"id": "plastic_crate_01", "vol": 2.0, "w": 1.0, "lie": 0.3}
+      {"id": "plastic_crate_01", "field_model": "rime_core_rack", "vol": 2.0, "w": 1.0, "lie": 0.3}
     ],
     "electronics": [
       {"id": "portable_generator", "vol": 2.2, "w": 1.0, "lie": 0.2},
@@ -19,7 +19,7 @@
     ],
     "paper": [
       {"id": "cement_bag", "field_model": "rime_broken_skis", "vol": 1.2, "w": 1.0, "lie": 0.9},
-      {"id": "wooden_crate_02", "vol": 2.0, "w": 0.8, "lie": 0.2}
+      {"id": "wooden_crate_02", "field_model": "rime_frozen_crate", "vol": 2.0, "w": 0.8, "lie": 0.2}
     ]
   },
   "landmarks": [
