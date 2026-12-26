@@ -75,6 +75,6 @@
       {"do": "birds", "when": 3.1, "kind": "gull", "count": 2, "rounds": 0.8, "away": 0}
     ],
     "look": {"back": 36, "up": 23, "side": 78, "aim": 0.72, "hold": 7.2},
-    "chat": [{"juno": "I'll draw the light beside us on my map."}]
+    "chat": [{"juno": "I want to draw the light beside us."}]
   }
 }

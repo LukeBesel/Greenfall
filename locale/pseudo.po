@@ -42438,8 +42438,8 @@ msgid "Robots now work in the outer shallows."
 msgstr "[Ŕôbôţš ñôŵ ŵôŕķ îñ ţĥé ôûţéŕ šĥàļļôŵš. ~~~~~~~~~~]"
 
 #: data/wakes/tidewell.json:far_rig.chat[0].juno
-msgid "I'll draw the light beside us on my map."
-msgstr "[Î'ļļ ðŕàŵ ţĥé ļîĝĥţ béšîðé ûš ôñ mý màþ. ~~~~~~~~~~~]"
+msgid "I want to draw the light beside us."
+msgstr "[Î ŵàñţ ţô ðŕàŵ ţĥé ļîĝĥţ béšîðé ûš. ~~~~~~~~~]"
 
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"

@@ -42441,8 +42441,8 @@ msgid "Robots now work in the outer shallows."
 msgstr "Já há robôs nos baixios mais distantes."
 
 #: data/wakes/tidewell.json:far_rig.chat[0].juno
-msgid "I'll draw the light beside us on my map."
-msgstr "Vou desenhar a luz do nosso lado no meu mapa."
+msgid "I want to draw the light beside us."
+msgstr "Quero desenhar a luz do nosso lado."
 
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
@@ -44434,6 +44434,9 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "I'll draw the light beside us on my map."
+#~ msgstr "Vou desenhar a luz do nosso lado no meu mapa."
 
 #~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 #~ msgstr "Todas as bases estão acordadas, Lumi. Agora a neve entre elas. Acho que a tripulação deixou algo embaixo."

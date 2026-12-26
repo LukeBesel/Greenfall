@@ -42407,8 +42407,8 @@ msgid "Robots now work in the outer shallows."
 msgstr "沖の浅瀬でもロボットが働き始めた。"
 
 #: data/wakes/tidewell.json:far_rig.chat[0].juno
-msgid "I'll draw the light beside us on my map."
-msgstr "マップのぼくらの横に灯りを描いておくね。"
+msgid "I want to draw the light beside us."
+msgstr "ぼくらの横の灯り、描いておきたいな。"
 
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
@@ -44400,6 +44400,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "I'll draw the light beside us on my map."
+#~ msgstr "マップのぼくらの横に灯りを描いておくね。"
 
 #~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
 #~ msgstr "基地はぜんぶ目を覚ましたよ、Lumi。次はあいだの雪だ。乗組員が下に何か残していったと思う。"
