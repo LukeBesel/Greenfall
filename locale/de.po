@@ -16228,8 +16228,8 @@ msgid "Look speed"
 msgstr "Blicktempo"
 
 #: ui/settings_panel.gd:455
-msgid "For the mouse or stick you’re using."
-msgstr "Gilt je nach Eingabe für Maus oder Stick."
+msgid "Turns the view faster or slower."
+msgstr "Dreht die Sicht schneller oder langsamer."
 
 #: ui/settings_panel.gd:458
 msgid "More settings"
@@ -49364,6 +49364,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "For the mouse or stick you’re using."
+#~ msgstr "Gilt je nach Eingabe für Maus oder Stick."
 
 #~ msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
 #~ msgstr "Ich zähle die Tropfen nicht mehr. Jetzt ist es ein See. Fünf Frost Plows passen auf ihn auf."

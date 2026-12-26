@@ -328,8 +328,7 @@ func test_the_bell_is_a_cut_there_and_back_with_reduced_motion() -> void:
 		look.set("_home", true)
 		look.call("_process", 0.016)
 		assert_eq(bool(look.get("_done")), true, "and back in one")
-		if not look.is_queued_for_deletion():
-			look.call("_end")
+		w.free()
 	Settings.reduced_motion = before
 
 

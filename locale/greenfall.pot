@@ -15792,7 +15792,7 @@ msgid "Look speed"
 msgstr ""
 
 #: ui/settings_panel.gd:455
-msgid "For the mouse or stick you’re using."
+msgid "Turns the view faster or slower."
 msgstr ""
 
 #: ui/settings_panel.gd:458

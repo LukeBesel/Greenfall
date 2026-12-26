@@ -16228,8 +16228,8 @@ msgid "Look speed"
 msgstr "Velocidade da câmera"
 
 #: ui/settings_panel.gd:455
-msgid "For the mouse or stick you’re using."
-msgstr "Vale para o mouse ou o analógico em uso."
+msgid "Turns the view faster or slower."
+msgstr "Gira a visão mais rápido ou mais devagar."
 
 #: ui/settings_panel.gd:458
 msgid "More settings"
@@ -49364,6 +49364,9 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "For the mouse or stick you’re using."
+#~ msgstr "Vale para o mouse ou o analógico em uso."
 
 #~ msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
 #~ msgstr "Perdi a conta dos pingos. Agora é um lago. Cinco Frost Plows vão cuidar dele."

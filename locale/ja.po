@@ -16194,8 +16194,8 @@ msgid "Look speed"
 msgstr "視点の速さ"
 
 #: ui/settings_panel.gd:455
-msgid "For the mouse or stick you’re using."
-msgstr "今使っているマウスかスティックに適用。"
+msgid "Turns the view faster or slower."
+msgstr "視点が回る速さを変える。"
 
 #: ui/settings_panel.gd:458
 msgid "More settings"
@@ -49330,6 +49330,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "For the mouse or stick you’re using."
+#~ msgstr "今使っているマウスかスティックに適用。"
 
 #~ msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
 #~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"

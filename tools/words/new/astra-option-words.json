@@ -15,13 +15,13 @@
     "ja": "動きがカクカクしたら「低」を試そう。",
     "zh_CN": "画面卡顿时，试试调到“低”。"
   },
-  "For the mouse or stick you’re using.": {
-    "de": "Gilt je nach Eingabe für Maus oder Stick.",
-    "es": "Se aplica al ratón o al stick que uses.",
-    "fr": "Pour la souris ou le stick que tu utilises.",
-    "pt_BR": "Vale para o mouse ou o analógico em uso.",
-    "ja": "今使っているマウスかスティックに適用。",
-    "zh_CN": "调整当前使用的鼠标或摇杆。"
+  "Turns the view faster or slower.": {
+    "de": "Dreht die Sicht schneller oder langsamer.",
+    "es": "Gira la vista más rápido o más despacio.",
+    "fr": "Tourne la vue plus vite ou plus lentement.",
+    "pt_BR": "Gira a visão mais rápido ou mais devagar.",
+    "ja": "視点が回る速さを変える。",
+    "zh_CN": "让视角转得更快或更慢。"
   },
   "Chimes for purchases and rewards.": {
     "de": "Töne bei Käufen und Belohnungen.",

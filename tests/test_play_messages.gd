@@ -124,6 +124,8 @@ func _bin_told(dumps: int) -> bool:
 	GameState.flags.erase("bin_ok")
 	GameState.stats["junk_dumps"] = dumps
 	var camp := Camp.new()
+	var yard: Node = autofree(Node.new())
+	camp.world = yard
 	add_child(camp)
 	Camp.set_bin_ok(false)
 	camp.build_bin()
