@@ -68,6 +68,9 @@ func test_press_pickup_and_handoff_during_the_reveal() -> void:
 	assert_eq(_camp._bin_instruction(), _manual())
 	pilot._cubing = 0.4
 	assert_eq(_camp._bin_instruction(), carry)
+	var bale := autofree(JunkCube.new()) as JunkCube
+	pilot._cube_spawned = true
+	pilot._ejected_bale = bale
 	pilot.prompt = "pick_up"
 	for pad: bool in [false, true]:
 		Settings.last_input_pad = pad
@@ -75,7 +78,8 @@ func test_press_pickup_and_handoff_during_the_reveal() -> void:
 		assert_eq(pickup, Tutorial.glyphs(tr("Pick up with {interact}. Carry the bale to the scale.")))
 		assert_string_contains(pickup, Settings.glyph("interact"))
 	pilot._cubing = 0.0
-	pilot.carried.append(autofree(JunkCube.new()))
+	pilot._ejected_bale = null
+	pilot.carried.append(bale)
 	assert_eq(_camp._bin_instruction(), carry, "a carried bale wins over the last pickup prompt")
 	pilot.prompt = ""
 	pilot.carried.append(autofree(JunkCube.new()))
