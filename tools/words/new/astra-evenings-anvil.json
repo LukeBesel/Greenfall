@@ -1,0 +1,130 @@
+{
+  "The crew at Stillwater Towers put a line in basin two. Something's pulling.": {
+    "de": "Die Roboter an den Stillwassertürmen angeln in Becken zwei. Da zieht was an der Schnur!",
+    "es": "Los robots de las Torres de Aguas Quietas echaron el sedal en el segundo estanque. ¡Algo tira de él!",
+    "fr": "Aux Tours des Eaux Calmes, les robots ont lancé une ligne dans le deuxième bassin. Ça mord !",
+    "ja": "静水の塔でロボットたちが2番水槽に糸を垂らした。何か引いてるよ。",
+    "pt_BR": "Os robôs das Torres das Águas Calmas jogaram uma linha no segundo tanque. Alguma coisa está puxando!",
+    "zh_CN": "静水塔群的机器人在二号水池里下了钩。有东西在拉线！"
+  },
+  "E   Reel it in": {
+    "de": "E   Schnur einholen",
+    "es": "E   Recoger el sedal",
+    "fr": "E   Remonter la ligne",
+    "ja": "E   糸を巻き取る",
+    "pt_BR": "E   Recolher a linha",
+    "zh_CN": "E   收线"
+  },
+  "I know that fish. That's my soup spoon.": {
+    "de": "Den Fisch kenne ich. Das ist mein Suppenlöffel.",
+    "es": "A ese pez lo conozco. Es mi cuchara de sopa.",
+    "fr": "Ce poisson, je le connais. C'est ma cuillère à soupe.",
+    "ja": "この魚、知ってるよ。ぼくのスープスプーンだ。",
+    "pt_BR": "Conheço esse peixe. É a minha colher de sopa.",
+    "zh_CN": "我认识这条鱼。那是我的汤勺。"
+  },
+  "Basin two. First catch.": {
+    "de": "Becken zwei. Erster Fang.",
+    "es": "Estanque dos. Primera captura.",
+    "fr": "Bassin deux. Première prise.",
+    "ja": "2番水槽。初めての一匹。",
+    "pt_BR": "Tanque dois. Primeira fisgada.",
+    "zh_CN": "二号水池。第一条鱼。"
+  },
+  "The umbrella dance at Raincatch starts on your signal.": {
+    "de": "In Regenfang warten alle auf dein Zeichen zum Schirmtanz.",
+    "es": "El baile de los paraguas en Recogelluvias empieza cuando des la señal.",
+    "fr": "À Recueille-Pluie, la danse des parapluies attend ton signal.",
+    "ja": "雨集めの池の傘踊り。きみの合図で始まるよ。",
+    "pt_BR": "A dança dos guarda-chuvas no Coletor de Chuva começa ao seu sinal.",
+    "zh_CN": "集雨池的雨伞舞就等你发个信号了。"
+  },
+  "E   Give the signal": {
+    "de": "E   Das Zeichen geben",
+    "es": "E   Dar la señal",
+    "fr": "E   Donner le signal",
+    "ja": "E   合図を出す",
+    "pt_BR": "E   Dar o sinal",
+    "zh_CN": "E   发信号"
+  },
+  "One of them has it upside down. I think he's hoping for a drink.": {
+    "de": "Einer hält den Schirm verkehrt herum. Ich glaube, er hat Durst.",
+    "es": "Uno lo tiene del revés. Creo que tiene sed.",
+    "fr": "Il y en a un qui le tient à l'envers. Je crois qu'il a soif.",
+    "ja": "ひとりだけ傘がさかさまだ。のどが渇いたのかな。",
+    "pt_BR": "Um deles está com o guarda-chuva de cabeça pra baixo. Acho que está com sede.",
+    "zh_CN": "有个机器人把伞拿倒了。我看他是想喝口水。"
+  },
+  "Raincatch. One vote for rain.": {
+    "de": "Regenfang. Eine Stimme für Regen.",
+    "es": "Recogelluvias. Un voto por la lluvia.",
+    "fr": "Recueille-Pluie. Une voix pour la pluie.",
+    "ja": "雨集めの池。雨に一票。",
+    "pt_BR": "Coletor de Chuva. Um voto pela chuva.",
+    "zh_CN": "集雨池。下雨得了一票。"
+  },
+  "Breakfast for supper at Roundhouse End. Two tin eggs, two shovels. Are you cooking?": {
+    "de": "An der Endstation Lokschuppen gibt's Frühstück zum Abendessen. Zwei Blecheier, zwei Schaufeln. Kochst du?",
+    "es": "En Fin de Vía hoy se desayuna para cenar. Dos huevos de hojalata y dos palas. ¿Cocinas tú?",
+    "fr": "Au Terminus de la Rotonde, on dîne d'un petit déjeuner. Deux œufs en fer-blanc, deux pelles. Tu cuisines ?",
+    "ja": "扇形車庫の終着駅では夕飯に朝ごはん。ブリキの卵が2つにシャベルが2本。きみが焼く？",
+    "pt_BR": "Hoje o jantar no Fim da Linha é café da manhã. Dois ovos de lata e duas pás. Você cozinha?",
+    "zh_CN": "机车库终点站今晚吃早饭。两个铁皮蛋，两把铲子。你来掌勺？"
+  },
+  "E   Flip the eggs": {
+    "de": "E   Eier wenden",
+    "es": "E   Dar la vuelta a los huevos",
+    "fr": "E   Retourner les œufs",
+    "ja": "E   卵をひっくり返す",
+    "pt_BR": "E   Virar os ovos",
+    "zh_CN": "E   给煎蛋翻面"
+  },
+  "The recipe says to flip them. It doesn't say how high.": {
+    "de": "Im Rezept steht, man soll sie hochwerfen. Wie hoch, steht da nicht.",
+    "es": "La receta dice que hay que lanzarlos al aire. No dice hasta dónde.",
+    "fr": "La recette dit de les faire sauter. Elle ne dit pas à quelle hauteur.",
+    "ja": "作り方には「放り上げて返す」って。高さは書いてないね。",
+    "pt_BR": "A receita manda jogar os ovos pro alto. Não diz a que altura.",
+    "zh_CN": "食谱上说要颠勺。可没说要抛多高。"
+  },
+  "Two eggs. Both caught.": {
+    "de": "Beide Eier aufgefangen.",
+    "es": "Dos huevos. Los dos a salvo.",
+    "fr": "Deux œufs. Les deux rattrapés.",
+    "ja": "卵は2つ。どっちも取れた。",
+    "pt_BR": "Dois ovos. Pegamos os dois.",
+    "zh_CN": "两个蛋都接住了。"
+  },
+  "The crew made a clockwork bird at Pipe Orchard. They saved the first turn of the key for you.": {
+    "de": "Die Roboter im Rohrgarten haben einen Blechvogel gebaut. Du darfst ihn als Erster aufziehen.",
+    "es": "En el Huerto de Tuberías han hecho un pájaro mecánico. Te toca a ti darle cuerda por primera vez.",
+    "fr": "Les robots du Verger de Tuyaux ont fabriqué un oiseau mécanique. À toi le premier tour de clé.",
+    "ja": "パイプの果樹園でロボットたちがねじ巻き鳥を作った。最初にねじを巻くのはきみだよ。",
+    "pt_BR": "Os robôs do Pomar de Canos fizeram um passarinho de corda. Guardaram a primeira volta da chave pra você.",
+    "zh_CN": "管道果园的机器人做了一只发条鸟。第一圈发条留给你来上。"
+  },
+  "E   Wind up the bird": {
+    "de": "E   Den Vogel aufziehen",
+    "es": "E   Dar cuerda al pájaro",
+    "fr": "E   Remonter l'oiseau",
+    "ja": "E   鳥のねじを巻く",
+    "pt_BR": "E   Dar corda no passarinho",
+    "zh_CN": "E   给小鸟上发条"
+  },
+  "He practised that bow all afternoon.": {
+    "de": "Die Verbeugung hat er den ganzen Nachmittag geübt.",
+    "es": "Se ha pasado la tarde ensayando esa reverencia.",
+    "fr": "Il s'est entraîné tout l'après-midi à faire cette révérence.",
+    "ja": "あのおじぎ、昼からずっと練習してたんだよ。",
+    "pt_BR": "Ele passou a tarde toda ensaiando essa reverência.",
+    "zh_CN": "为了鞠这个躬，他练了整整一个下午。"
+  },
+  "Pipe Orchard. Encore!": {
+    "de": "Rohrgarten. Zugabe!",
+    "es": "Huerto de Tuberías. ¡Otra!",
+    "fr": "Verger de Tuyaux. Bis !",
+    "ja": "パイプの果樹園。アンコール！",
+    "pt_BR": "Pomar de Canos. Bis!",
+    "zh_CN": "管道果园。再来一个！"
+  }
+}
