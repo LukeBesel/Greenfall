@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 19:26 UTC
+26 December 2026 · 19:37 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [1ac04dc14](https://github.com/LukeBesel/Greenfall/commit/1ac04dc14281afd1a52f07e352d098668e607f0f) | UNFINISHED | — | Pan Light to Bell Buoy, 6 of 12. Native hook frames measured, shared rafts append after the kiosk with a Tidewell-only cache flag. Inspected offline views. | Finish Hill Pump through Far Crane, test kits and cache, sheets, review, exact native calls in draft. No Godot. | Lead will connect the native placements and run the game per latest orders. |
+| A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [f5f5c7466](https://github.com/LukeBesel/Greenfall/commit/f5f5c74665b26caea40e5cf86e485cd0c2f0b9a8) | CODE READY | [#664](https://github.com/LukeBesel/Greenfall/pull/664) | 12 designs, seven shared routes connected and five native fittings prepared. Two readers checked all routes, support fixes and tests. 314 calls and 36 stage counts checked. Four offline sheets inspected, full sources and images pushed. | Three calls in TideProps detailed in the draft. Not seen drawn. No Node CLI, import, GUT, High/Low in both renderers, jobs, wake, quit/load or revisit here. | Lead to add barge, rig and raft calls and draw the result as for Rime. |
 
 ## Released without a patch
 
