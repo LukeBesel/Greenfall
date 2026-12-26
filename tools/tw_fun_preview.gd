@@ -71,14 +71,20 @@ func story_told() -> void:
 	GameState.flags["tw_harbour_answered"] = true
 
 
+## Flies there and waits until the base's own frame (HubFrame) has followed. purpose.site alone is not
+## enough: the landing sets it, but while the frame is still laying out an earlier base (just after a load,
+## or on a slow computer) the next look sets it back to that one for some seconds.
 func fly(site: int) -> bool:
 	if purpose.site == site:
 		return true
+	var frame: HubFrame = purpose.so.hub_frame
 	var ok: bool = await purpose.sites.hop_to(site)
 	var t0: float = _clock
-	while (purpose.site != site or purpose.sites.hop.flying or not purpose.sm.prefab(site)) and _clock - t0 < 120.0:
+	while (purpose.site != site or frame.hub != site or purpose.sites.hop.flying or not purpose.sm.prefab(site)) and _clock - t0 < 120.0:
 		await get_tree().process_frame
 	await seconds(2.0)
+	if not ok or purpose.site != site:
+		print("[tw-fun] flight to %d: landed %s, site %d, frame %d, waited %.0f s" % [site, ok, purpose.site, frame.hub, _clock - t0])
 	say("flown to site %d" % site, ok and purpose.site == site)
 	return purpose.site == site
 

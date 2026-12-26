@@ -2,7 +2,7 @@ Requested by Lucas
 
 # Tidewell: chess by bottle post, and one switch for each surprise
 
-Not READY yet: the tests have been asked for and have no result, and nobody has looked at a picture of it. Reviewed by a second helper (see "What the review changed"). Everything but the repair of the use key is already in `team/update-one`.
+Not READY yet: the last commit has been asked to be tested again and has no result, and nobody has looked at a picture of it. Reviewed by a second helper (see "What the review changed"). Everything but the repair of the use key and of the test's flights is already in `team/update-one`.
 
 **What is new for a player**
 - Two keepers of old Tidewell, Hedda and Jory, were not speaking. They played chess by message in a bottle. Their bottles wash up, one a visit and each on another island: the first when two bases are awake, six during the chapters, the other six after the harbour radio is answered.
@@ -29,14 +29,19 @@ Not READY yet: the tests have been asked for and have no result, and nobody has 
 - `fun.radio()` handed WREN a plain list, which `StoryArc.speak()` refuses. The chess does not use it, the favours do.
 - A bale beside a bottle, or one in Lumi's arms, took the use key, and the bottle could not be opened. Now the bottle comes first, as at the game's other spots. The board comes first only for the last move and the note in the duck; a mere look at it leaves the key to the bale.
 - Three new tests: the board after every single move, an island for every letter before and after the end of the story, and taking turns with marks, finds and races.
-- The newest `team/update-one` (bbb6f229f) is merged in. Its harbour band at North Quay and the chess keep clear of each other: a bottle washes up at least 5 m from anything that has the use key (read, not run).
+- `tools/tw_fun_preview.gd`: after a flight the check waits until the base's own frame has followed Lumi (see "Seen in the game").
+- The newest `team/update-one` (f58f42088) is merged in. Its harbour band at North Quay and the chess keep clear of each other: a bottle washes up at least 5 m from anything that has the use key (read, not run).
 
 **Checked by reading, not by running**
 - The game move by move: 1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5, mate (Légal's mate; 6... Ke7 is the only legal move).
 - Every text in the code has its six translations, with the same placeholders and paragraphs.
 
 **How it was tested**
-- Tests asked for, no result yet: `test_tidewell_chess`, `test_tidewell_outskirts`, `test_banter`, `test_races`.
+- On c2c3740eb, together with three other branches on 6f32fbec2: `test_tidewell_outskirts` 4 of 4, `test_banter` 16 of 16, `test_races` 13 of 13, `test_tidewell_chess` 6 of 7. The whole game was played to the mate and the note, with the save, the quit and the Continue after three bottles; one check in it failed, "flown to site 3". (It also lists three "invalid UID" texture warnings, which are this laptop's.)
+- The flight had arrived. The check looked in the seconds in which the game still named the base before. It waits for the right moment now; the same four tests are asked for again, no result yet.
+
+**Seen in the game, not changed here**
+- `planet/orbit/hub_frame.gd:126`: `switch_to()` does nothing while an earlier base is still being laid out. Whoever flies on soon after a load or a landing, most of all on a slow computer, stands at the new base while the game still takes him to be at the old one: `HubPurpose.site` goes from the new base back to the old, then to none, then to the new one, and the outposts and finds of the new base come late. It puts itself right. The file is shared by all planets, so it is left to the lead.
 
 **UNTESTED**
 - How the bottle, the board, the pieces and the tern look, and how they sound. Nobody has seen them drawn on this version.
