@@ -18,7 +18,7 @@ const Block := preload("res://planet/planets/rime/fun/ice_block.gd")
 const PLACES := [["breakfast", 0], ["snowball", 0], ["alarm", 1], ["washing", 2], ["letterbox", 3], ["snowman", 4],
 	["chess", 5], ["radio", 6], ["paint", 7], ["skis", 8], ["cake", 9], ["swing", 10], ["hat", 11], ["bath", 12],
 	["cards", 13], ["deckchair", 14], ["football", 15]]
-const TALE_FLAGS := ["rime_light", "rime_lake", "rime_hall"]  # their sheets of ice are laid near bases too
+const TALE_FLAGS := ["rime_light", "rime_lake", "rime_hall", "rime_tracks"]  # their sheets of ice are laid near bases too
 
 const UP_M: float = 80.0      # nearer than this a block stands
 const DOWN_M: float = 95.0
@@ -92,7 +92,7 @@ func _tend() -> void:
 		var spot: Transform3D = _spots[what]
 		var m: float = spot.origin.distance_to(here)
 		if _blocks.has(what):
-			if m > DOWN_M:
+			if m > DOWN_M or (_at != what and _on_tale_ice(spot.origin, 2.5)):  # or a chapter lays its ice right here
 				_take_down(what)
 		elif m < UP_M:
 			if _on_tale_ice(spot.origin, 2.5):  # a story chapter's ice was laid here since

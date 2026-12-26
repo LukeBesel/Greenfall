@@ -414,14 +414,20 @@ func _come_home(id: String, e: Dictionary) -> void:
 		Audio.play_at("pop", n.global_position, 0.9, -5.0)
 
 
+const LEVEL_M: float = 0.4
+
+
 ## Beside the pad, on what the pad stands on: these yards lie on decks and drifts of their own, over water some of them.
+## Level with the pad if there is room: the first clear spot by the Ore Barge was in the sea, between hull and pier.
 func _home_point(i: int, pad: Transform3D) -> Vector3:
 	var reach := _reach()
 	var found: Dictionary = {}
-	var free := func(p: Vector3) -> bool:
+	var free := func(p: Vector3, step_m: float) -> bool:
 		var at: Vector3 = reach.set_down(p)
 		var off := at - p
 		var up := p.normalized()
+		if absf((at - pad.origin).dot(pad.origin.normalized())) > step_m:
+			return false
 		if off.slide(up).length() > 1.0 or absf(off.dot(up)) > 1.6 or registry and registry.crowds(at, 2.5):
 			return false
 		found["at"] = at
@@ -429,7 +435,10 @@ func _home_point(i: int, pad: Transform3D) -> Vector3:
 	var mid := terrain.ground(_base_dir(i))
 	if mid.distance_to(pad.origin) < 3.0:
 		mid = pad * Vector3(9, 0, 0)
-	var spot := home_spot(pad, mid, _yard_things(i, pad), free)
+	var things := _yard_things(i, pad)
+	var spot := home_spot(pad, mid, things, free.bind(LEVEL_M))
+	if not found.has("at"):
+		spot = home_spot(pad, mid, things, free.bind(INF))
 	return found["at"] if found.has("at") else reach.set_down(spot)
 
 
@@ -478,7 +487,7 @@ func _dev(lumi: Patch) -> void:
 		var back := (_base_dir(int(folk[id]["from"])) * terrain.R - at).slide(up).normalized()
 		_stand_lumi(lumi, terrain.ground((at + back * 9.0).normalized()) + up * 0.3, -back)
 	if _dev_done:
-		print("[road-folk] Lumi stands by the %s; %s" % [id, str(kept(id))])
+		print("[road-folk] Lumi stands by the %s; %s; on a road's hex: %s; %.0f m from the pad" % [id, str(kept(id)), _is_road(terrain.grid.cell_at(_kept_dir(id))), _kept_dir(id).angle_to(_base_dir(int(folk[id]["from"]))) * terrain.R])
 
 
 func _stand_lumi(lumi: Patch, at: Vector3, look: Vector3) -> void:
@@ -486,3 +495,5 @@ func _stand_lumi(lumi: Patch, at: Vector3, look: Vector3) -> void:
 	var f := look.slide(up).normalized()
 	lumi.velocity = Vector3.ZERO
 	lumi.global_transform = Transform3D(Basis(f.cross(up), up, -f), at)
+	if orbit.cam:
+		orbit.cam.reset_frame(f)

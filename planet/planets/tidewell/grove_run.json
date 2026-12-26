@@ -1,12 +1,12 @@
 {
-  "_doc": "The walking forest (grove_run.gd): the mail boat's second round, with young mangroves for five islets no crew can reach. quay: the stop of the mail round (mail_run.json stops) whose landing they wait on. islets: in the order of the round, from the farthest back to the quay; near is a direction by the islet (the land nearest to it is taken), plants how many mangroves it gets, find what Mr. Haddow left there. A step's target in route.json is plants + 1. root_s: seconds between two hexes that a planted islet cleans by itself, itself and the sea round it.",
+  "_doc": "The walking forest (grove_run.gd): the mail boat's second round, with young mangroves for five islets no crew can reach. quay: the stop of the mail round (mail_run.json stops) whose landing they wait on. islets: in the order of the round, from the farthest back to the quay; near is a direction by the islet (the land nearest to it is taken), plants how many mangroves it gets, find what Mr. Haddow left there. A step's target in route.json is plants + 1. roots: how many marked hexes the roots clear ahead of him each time he plants one there. root_s: seconds between two hexes that a planted islet cleans by itself, itself and the sea round it.",
   "quay": 2,
   "islets": [
     {"near": [0.846521, -0.152023, 0.510187], "plants": 4, "find": "chair"},
-    {"near": [0.736424, 0.323615, 0.594099], "plants": 4, "find": "sign"},
-    {"near": [0.785281, 0.309908, 0.535996], "plants": 5, "find": "kettle"},
-    {"near": [0.625337, 0.766935, 0.144098], "plants": 5, "find": "turtle"},
-    {"near": [0.885662, 0.441549, 0.143656], "plants": 6, "find": "hat"}
+    {"near": [0.736424, 0.323615, 0.594099], "plants": 3, "find": "sign"},
+    {"near": [0.785281, 0.309908, 0.535996], "plants": 4, "roots": 1, "find": "kettle"},
+    {"near": [0.625337, 0.766935, 0.144098], "plants": 3, "roots": 1, "find": "turtle"},
+    {"near": [0.885662, 0.441549, 0.143656], "plants": 6, "roots": 7, "find": "hat"}
   ],
   "least_cells": 8,
   "most_cells": 90,

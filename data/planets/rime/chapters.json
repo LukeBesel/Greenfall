@@ -39,6 +39,8 @@
      "done": "A hall of ice stands at Lantern Lake, with its lamps lit."},
     {"id": "rime_office", "title": "Signed by head office", "starts_at": "rime_tower4",
      "line": "Every memo on this moon has the same stamp. Whose is it?",
+     "done": "Four memos, one stamp. Rime was sold a page at a time."},
+    {"id": "rime_wish", "title": "Things they wished for", "starts_at": "rime_wish_drawings", "line": "The memos were about heat. The crew left something else, Lumi.",
      "done": "Rime is warming, and the way to Anvil is open."}
   ]
 }
