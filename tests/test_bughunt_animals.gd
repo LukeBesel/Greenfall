@@ -485,6 +485,27 @@ func test_a_young_one_lies_down_beside_its_mother_not_in_her() -> void:
 	assert_lt(kid.pos.distance_to(mother.pos), 5.0, "and near")
 
 
+## Where it had no room beside her it measured every animal of the place in every frame of the night.
+func test_a_young_one_without_room_to_lie_asks_only_now_and_then() -> void:
+	var fa := _fauna()
+	fa._night = 1.0
+	var mother := _animal(fa, "deer", Vector3(2, 0, 0), 0)
+	mother.life = {"sleep": "night"}
+	mother.act = "sleep"
+	var kid := _animal(fa, "deer", Vector3(2, 0, -0.8), 1)
+	kid.life = {"sleep": "night"}
+	kid.size = 0.6
+	kid.young = true
+	kid.guide = mother
+	var looks: Dictionary = {}
+	for i: int in 40:  # 2 s
+		fa.age += 0.051
+		fa._update(kid, 0.051)
+		looks[kid.try_at] = true
+	assert_ne(kid.act, "sleep", "still in her head")
+	assert_between(looks.size(), 4, 7, "about every 0.4 s")
+
+
 ## An idle animal beside a sleeper pushed it along, into the next one.
 func test_a_sleeper_is_not_pushed_along() -> void:
 	var fa := _fauna()

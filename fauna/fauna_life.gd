@@ -437,10 +437,12 @@ static func _keep_up(fa: Fauna, a: Fauna.Animal, dt: float) -> bool:
 	way.y = 0.0
 	var d: float = way.length()
 	a.home = g.pos
-	if g.act == "sleep" and a.act == "" and d < gap * 2.5 and not on_road(fa, a.pos) and not crowded(fa, a, a.pos, a.yaw):
-		a.act = "sleep"
-		a.nap_until = g.nap_until
-		return true
+	if g.act == "sleep" and a.act == "" and d < gap * 2.5 and fa.age >= a.try_at and not on_road(fa, a.pos):
+		if not crowded(fa, a, a.pos, a.yaw):
+			a.act = "sleep"
+			a.nap_until = g.nap_until
+			return true
+		a.try_at = fa.age + LOOK_S  # no room just here: it does not ask again in every frame
 	if not (a.act in ["", "follow"]) or d < (gap + 0.55 if a.act == "follow" else maxf(gap * 2.6, gap + 1.0)):
 		if a.act == "follow":
 			end(a)
