@@ -33252,7 +33252,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "Que yo sepa, allá arriba no gotea nada. El Telescopio nos lo dirá."
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake. Five Frost Plows can mind it."
 msgstr "Perdí la cuenta de las gotas. Ahora es un lago. Cinco Frost Plows lo cuidarán."
 
 #: data/story_arc.json:planets.rime.juno
@@ -49364,6 +49364,9 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+#~ msgstr "Perdí la cuenta de las gotas. Ahora es un lago. Cinco Frost Plows lo cuidarán."
 
 #~ msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 #~ msgstr "Perdí la cuenta de las gotas. Ahora es un lago. Cinco Frost Plows lo cuidarán."

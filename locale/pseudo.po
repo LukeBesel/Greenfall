@@ -33249,8 +33249,8 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "[Ñôţĥîñĝ ðŕîþš ûþ ţĥéŕé, àš ƒàŕ àš Î ķñôŵ. Ţĥé Ţéļéšçôþé ŵîļļ ţéļļ ûš. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
-msgstr "[Î ļôšţ çôûñţ ôƒ ţĥé ðŕîþš. Îţ'š à ļàķé. Fîvé Fŕôšţ Þļôŵš ŵîļļ mîñð îţ. ~~~~~~~~~~~~~~~~~~~~~]"
+msgid "I lost count of the drips. It's a lake. Five Frost Plows can mind it."
+msgstr "[Î ļôšţ çôûñţ ôƒ ţĥé ðŕîþš. Îţ'š à ļàķé. Fîvé Fŕôšţ Þļôŵš çàñ mîñð îţ. ~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/story_arc.json:planets.rime.juno
 msgid "The whole moon drips in time, Lumi. Ten percent, and we can fly."

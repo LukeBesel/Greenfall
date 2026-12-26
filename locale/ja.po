@@ -33218,7 +33218,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "ぼくの知るかぎり、空の上ではしずくは落ちない。望遠鏡で確かめよう。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake. Five Frost Plows can mind it."
 msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -49330,6 +49330,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+#~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"
 
 #~ msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 #~ msgstr "しずくはもう数えきれない。もう湖だからね。Frost Plowが5台あれば見ていられるよ。"

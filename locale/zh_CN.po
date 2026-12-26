@@ -33218,7 +33218,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr "据我所知，天上没有滴水。造一台望远镜，看看就知道了。"
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake. Five Frost Plows can mind it."
 msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
 
 #: data/story_arc.json:planets.rime.juno
@@ -49330,6 +49330,9 @@ msgstr "我觉得那朵花刚刚看了你一眼。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "那我站直一点。"
+
+#~ msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+#~ msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"
 
 #~ msgid "I lost count of the drips. It's a lake now. Frost Plows will mind it."
 #~ msgstr "水滴多得数不清了。现在它是一片湖。五台 Frost Plow 会照看它。"

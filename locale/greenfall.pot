@@ -32464,7 +32464,7 @@ msgid "Nothing drips up there, as far as I know. The Telescope will tell us."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
-msgid "I lost count of the drips. It's a lake. Five Frost Plows will mind it."
+msgid "I lost count of the drips. It's a lake. Five Frost Plows can mind it."
 msgstr ""
 
 #: data/story_arc.json:planets.rime.juno
