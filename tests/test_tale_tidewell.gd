@@ -9,13 +9,6 @@ const LANGS: Array[String] = ["de", "es", "fr", "ja", "pt_BR", "zh_CN"]
 const SeaLines := preload("res://planet/planets/tidewell/sea_lines.gd")
 const LOADED: Array[String] = ["objectives_v2", "objectives_v3", "objectives_v4", "objectives_v5", "objectives_journey",
 	"research_grant_v9", "onboard_brief", "wren_briefed"]
-## Goal, requirement, how many of the four evening counts we have heard after the goal.
-const COUNT: Array = [
-	["tw_pct30", 0.3, 1], ["tw_g_base_5", 5, 1], ["tw_g_left_4", 4, 1], ["tw_sea20", 0.4, 1],
-	["tw_g_dredgers_6", 6, 2], ["tw_sea50", 0.5, 2], ["tw_g_decor_10", 10, 2],
-	["tw_g_pct60", 0.6, 2], ["tw_g_crew_25", 25, 2], ["tw_g_pct70", 0.7, 3],
-	["tw_sea75", 0.75, 3], ["tw_g_left_9", 9, 3], ["tw_g_pct90", 0.9, 3], ["tw_g_robot_part", 1, 4]
-]
 
 
 class DeckCrew extends Fleet:
@@ -183,6 +176,32 @@ func _outer_finds(n: int) -> void:
 			assert_true(Treasures.keep(id), id)
 
 
+# Do the work described in the file, independently of the card's active index.
+func _meet_goal(w: World, crew: DeckCrew, goal: Dictionary) -> void:
+	var key := str(goal.get("key", ""))
+	var target := float(goal["target"])
+	match str(goal["type"]):
+		"planet_pct":
+			_clean(w, target)
+		"hub_level":
+			GameState.world["hub_level"] = int(target)
+		"stat":
+			if key == "others_found":
+				_outer_finds(int(target))
+			else:
+				GameState.stats[key] = int(target)
+		"robot":
+			if key == "any":
+				crew.size_now = int(target)
+			elif key == "dredger":
+				crew.size_now += int(target) - crew.dredgers
+				crew.dredgers = int(target)
+			else:
+				fail_test("unhandled crew type %s" % key)
+		_:
+			fail_test("unhandled requirement on %s" % goal["id"])
+
+
 func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 	var all: Array = _chapters()
 	var ids: Array = Chapters.story_ids("tidewell")
@@ -207,41 +226,49 @@ func test_wren_counts_the_lights_from_the_way_on_to_the_last_one() -> void:
 	o.complete()
 	Homeward.make_planet_world(Homeward.planet_index("rime"))
 	CradleMode.profile["current"] = Homeward.world_of(Homeward.planet_index("tidewell"))
+	var route: Array = Economy.read_json(DIR + "route.json")["goals"]
+	var order := route.map(func(g: Dictionary) -> String: return str(g["id"]))
+	assert_eq(w.goals.chain.map(func(g: Dictionary) -> String: return str(g["id"])), order, "the real card loads the whole route")
+	var marks := all.slice(-4).map(func(c: Dictionary) -> String: return str(c["starts_at"]))
+	assert_eq(marks, ["tw_drive_6", "tw_sea50", "tw_sea75", "tw_sea100"], "Ruth's four counts")
+	var last := order.find(marks.back())
+	if last <= 0:
+		fail_test("the last count needs its own survey")
+		return
 	var heard := 1
-	for row: Array in COUNT:
-		var id := str(row[0])
-		assert_eq(str(o.current()["id"]), id)
+	for i: int in range(1, last):
+		var id := str(order[i])
+		var card := o.current()
+		assert_eq(str(card.get("id", "")), id)
 		_listen(w)
 		assert_eq(_heard, _count_lines().slice(0, heard), "no new count before %s" % id)
-		assert_lt(o.value_of(o.current()), o.target_of(o.current()), id)
-		match id:
-			"tw_g_base_5":
-				GameState.world["hub_level"] = int(row[1])
-			"tw_g_left_4", "tw_g_left_9":
-				_outer_finds(int(row[1]))
-			"tw_g_dredgers_6":
-				crew.size_now += int(row[1]) - crew.dredgers
-				crew.dredgers = int(row[1])
-			"tw_g_decor_10":
-				GameState.stats["decor_placed"] = int(row[1])
-			"tw_g_robot_part":
-				GameState.stats["builder_parts_fitted"] = int(row[1])
-			"tw_g_crew_25":
-				crew.size_now = int(row[1])
-			_:
-				_clean(w, float(row[1]))
-		assert_gte(o.value_of(o.current()), o.target_of(o.current()), id)
+		assert_eq(o.target_of(card), float(route[i]["target"]), id)
+		assert_lt(o.value_of(card), o.target_of(card), id)
+		_meet_goal(w, crew, route[i])
+		assert_gte(o.value_of(card), o.target_of(card), id)
 		o.complete()
-		if int(row[2]) > heard:
+		if order[i + 1] in marks:
 			assert_true(_last_note(w).ends_with(str(all[all.size() - 5 + heard]["done"])), _last_note(w))
 			heard += 1
 		_listen(w)
 		assert_eq(_heard, _count_lines().slice(0, heard), id)
-	assert_eq(str(o.current()["id"]), "tw_sea100")
+	assert_eq(heard, 4, "all four counts were due")
+	assert_eq(str(o.current().get("id", "")), str(marks.back()))
 	assert_eq(o.chapter(), all.size() - 1)
 	assert_lt(o.value_of(o.current()), o.target_of(o.current()))
 	_clean(w, 1.0)
 	assert_gte(o.value_of(o.current()), o.target_of(o.current()))
+
+
+# Give the old save the work up to a particular card. Leave both receipts and payments to the game.
+func _work_before(w: World, crew: DeckCrew, stop: String) -> void:
+	var paid: Array = GameState.flags["goals_done"]
+	for goal: Dictionary in Economy.read_json(DIR + "route.json")["goals"]:
+		if goal["id"] == stop:
+			return
+		if goal["id"] not in paid:
+			_meet_goal(w, crew, goal)
+	fail_test("missing save milestone %s" % stop)
 
 
 func test_a_save_from_before_the_count_goes_on_quietly() -> void:
@@ -254,11 +281,9 @@ func test_a_save_from_before_the_count_goes_on_quietly() -> void:
 	var w := _world()
 	# This save has already paid the old 20% card and done the work for the new side goals.
 	var crew: DeckCrew = autofree(DeckCrew.new())
-	crew.dredgers = 6
 	w.fleet = crew
-	GameState.world["hub_level"] = 5
-	_outer_finds(4)
 	_clean(w, 0.4)
+	_work_before(w, crew, "tw_sea50")
 	var o := _card(w, Chapters.story_ids("tidewell").size())
 	assert_true(o._fold_front())
 	assert_eq(str(o.current()["id"]), "tw_sea50")
@@ -269,13 +294,12 @@ func test_a_save_from_before_the_count_goes_on_quietly() -> void:
 	assert_eq((w.hud as Notes).notes, [])
 	assert_eq(str(Chapters.entry(o.chapter(), "tidewell")["starts_at"]), "tw_sea50", "the card stands in the chapter of its goal")
 	_clean(w, 0.5)
+	_work_before(w, crew, "tw_g_decor_10")
 	o.complete()
 	_listen(w)
 	assert_eq(_heard, [], "no replay of the lights on the garden card")
 	assert_eq(str(o.current()["id"]), "tw_g_decor_10")
-	GameState.stats["decor_placed"] = 10
-	crew.size_now = 25
-	_clean(w, 0.7)
+	_work_before(w, crew, "tw_sea75")
 	o.complete()
 	assert_eq(str(o.current()["id"]), "tw_sea75")
 	_listen(w)
@@ -313,12 +337,16 @@ func test_late_goals_pay_parts_or_a_bounded_share_of_tidewell_earnings() -> void
 func test_a_save_short_of_40_percent_never_has_to_repeat_the_old_paid_card() -> void:
 	GameState.flags["goals_done"] = ["tw_drive_6", "tw_sea20", "tw_pct30"]
 	var w := _world()
+	var crew: DeckCrew = autofree(DeckCrew.new())
+	w.fleet = crew
 	_clean(w, 0.31)
 	GameState.world["hub_level"] = 4
+	_work_before(w, crew, "tw_g_base_5")
 	var o := _card(w, Chapters.story_ids("tidewell").size())
+	o._fold_front()
 	assert_eq(str(o.current()["id"]), "tw_g_base_5", "new work is still offered")
-	GameState.world["hub_level"] = 5
-	_outer_finds(4)
+	_work_before(w, crew, "tw_g_dredgers_6")
+	assert_lt(Homeward.hud_override, 0.4, "still below the paid mark")
 	o.complete()
 	assert_eq(str(o.current()["id"]), "tw_g_dredgers_6", "the same threshold key stays paid")
 	assert_eq((GameState.flags["goals_done"] as Array).count("tw_sea20"), 1)

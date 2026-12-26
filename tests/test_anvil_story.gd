@@ -166,7 +166,11 @@ func test_survey_marks_are_ones_the_card_knows() -> void:
 		prior = float(d["target"])
 		assert_true(Objectives.yard_survey(d), "%s is a survey step the card knows" % d["id"])
 	assert_between(prior, 0.15, 0.2, "the story ends well before the planet is clean")
-	assert_eq(float(PlanetSteps.goals([], "anvil").back()["target"]), 1.0, "the last goal is the whole planet")
+	var surveys := PlanetSteps.goals([], "anvil").filter(func(g: Dictionary) -> bool: return g["type"] == "planet_pct")
+	if surveys.is_empty():
+		fail_test("the survey must continue after the story")
+		return
+	assert_eq(float(surveys.back()["target"]), 1.0, "the last survey covers the whole planet")
 
 
 func test_chapters_cover_the_chain() -> void:
@@ -249,7 +253,20 @@ func test_juno_has_a_line_for_every_step() -> void:
 func test_goals_are_sound() -> void:
 	var goals: Array = Economy.read_json(ROUTE)["goals"]
 	assert_gte(goals.size(), 38)
-	assert_eq(PlanetSteps.goals([], "anvil").size(), goals.size(), "the game reads these goals on Anvil")
+	var ids := goals.map(func(g: Dictionary) -> String: return str(g["id"]))
+	var loaded := PlanetSteps.goals([], "anvil")
+	assert_eq(loaded.map(func(g: Dictionary) -> String: return str(g["id"])), ids, "the card reads every goal in file order")
+	assert_eq(Chapters.goal_ids("anvil"), ids, "chapters use the same timeline")
+	# A new job may sit between survey marks. An old save must still find each mark in order.
+	var previous := -1
+	for percent: int in [25, 35, 50, 65, 80, 90, 100]:
+		var mark := "anvil_g_pct%d" % percent
+		var at := ids.find(mark)
+		assert_gt(at, previous, mark)
+		if at >= 0:
+			assert_eq(str(goals[at]["type"]), "planet_pct", mark)
+			assert_almost_eq(float(goals[at]["target"]), percent / 100.0, 0.0001, mark)
+		previous = at
 	var seen: Dictionary = {}
 	var best: Dictionary = {}
 	for id: String in _ids():
