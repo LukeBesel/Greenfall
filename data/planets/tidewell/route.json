@@ -1160,6 +1160,22 @@
       ]
     },
     {
+      "id": "tw_g_radio",
+      "text": "Play a song on the base radio",
+      "short": "Play a song on the base radio",
+      "desc": "The harbour towns loved to sing. Put a CD on by the water.",
+      "why": "The harbour towns loved to sing. Put a CD on by the water.",
+      "type": "stat",
+      "key": "radio_plays",
+      "target": 1,
+      "reward": {
+        "parts": 60
+      },
+      "lines": [
+        "A song over water. It carries as far as the next island."
+      ]
+    },
+    {
       "id": "tw_g_left_4",
       "text": "Find 4 outer island keepsakes",
       "short": "Find 4 outer island keepsakes",
@@ -1173,6 +1189,23 @@
       },
       "lines": [
         "The post office is still one teapot short."
+      ]
+    },
+    {
+      "id": "tw_g_animals_6",
+      "text": "Spot 6 kinds of animals",
+      "short": "Spot 6 kinds of animals",
+      "desc": "Gulls on the quay, crabs on the shore, the rest from the mail boat.",
+      "why": "Gulls on the quay, crabs on the shore, the rest from the mail boat.",
+      "type": "stat",
+      "key": "animals_spotted",
+      "target": 6,
+      "trail": "mail",
+      "reward": {
+        "parts": 75
+      },
+      "lines": [
+        "The gulls came back first. They always say so."
       ]
     },
     {
@@ -1209,6 +1242,24 @@
       ]
     },
     {
+      "id": "tw_g_catches_3",
+      "text": "Put 3 odd catches on the shelf",
+      "short": "Put 3 odd catches on the shelf",
+      "desc": "A Dredger holds up what it fished out. Take it with {interact}.",
+      "why": "A Dredger holds up what it fished out. Take it with {interact}.",
+      "type": "stat",
+      "key": "tw_catches",
+      "target": 3,
+      "trail": "mail",
+      "part": "nowhere",
+      "reward": {
+        "parts": 100
+      },
+      "lines": [
+        "A Dredger never keeps what it finds. It wants you to have it."
+      ]
+    },
+    {
       "id": "tw_sea50",
       "text": "Clean 50% of Tidewell",
       "short": "Tidewell to 50%",
@@ -1242,6 +1293,23 @@
       ]
     },
     {
+      "id": "tw_g_photos_4",
+      "text": "Photograph 4 kinds of animals",
+      "short": "Photograph 4 kinds of animals",
+      "desc": "Photo Mode is with Juno. The crabs only pose sideways.",
+      "why": "Photo Mode is with Juno. The crabs only pose sideways.",
+      "type": "stat",
+      "key": "animal_photos",
+      "target": 4,
+      "trail": "mail",
+      "reward": {
+        "parts": 80
+      },
+      "lines": [
+        "Send me one of a crab. I never saw one from here."
+      ]
+    },
+    {
       "id": "tw_g_pct60",
       "text": "Clean 60% of Tidewell",
       "short": "Tidewell to 60%",
@@ -1272,6 +1340,22 @@
       },
       "lines": [
         "Two per island, and one to take the mail."
+      ]
+    },
+    {
+      "id": "tw_g_dredger_mk",
+      "text": "Upgrade the Dredger to Mk II",
+      "short": "Upgrade the Dredger to Mk II",
+      "desc": "Bot Bay, Models. One upgrade helps every Dredger on this sea.",
+      "why": "Bot Bay, Models. One upgrade helps every Dredger on this sea.",
+      "type": "tier",
+      "key": "dredger",
+      "target": 1,
+      "reward": {
+        "parts": 150
+      },
+      "lines": [
+        "One set of plans, and the whole fleet feels it."
       ]
     },
     {
@@ -1330,6 +1414,24 @@
       },
       "lines": [
         "A ticket punch and half a tuba. What a trip that must have been."
+      ]
+    },
+    {
+      "id": "tw_g_catches_7",
+      "text": "Put 7 odd catches on the shelf",
+      "short": "Put 7 odd catches on the shelf",
+      "desc": "Stay near the Dredgers while they work. They look round for you.",
+      "why": "Stay near the Dredgers while they work. They look round for you.",
+      "type": "stat",
+      "key": "tw_catches",
+      "target": 7,
+      "trail": "mail",
+      "part": "nowhere",
+      "reward": {
+        "parts": 150
+      },
+      "lines": [
+        "That shelf is getting better than most museums."
       ]
     },
     {

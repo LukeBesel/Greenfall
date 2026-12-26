@@ -60,7 +60,7 @@ func test_step_ids_are_unique_and_keep_the_save_keys() -> void:
 
 
 func test_every_step_has_card_text_and_a_known_type() -> void:
-	var types: Array[String] = ["stat", "robot", "hub_level", "tower", "planet_pct", "flag"]
+	var types: Array[String] = ["stat", "robot", "hub_level", "tower", "planet_pct", "flag", "tier"]
 	for d: Dictionary in _all_steps():
 		for k: String in ["text", "short", "type", "target"]:
 			assert_true(d.has(k), "%s has %s" % [d["id"], k])
@@ -128,6 +128,17 @@ func test_island_tasks_fit_the_actual_yards_and_unlocks() -> void:
 	var first_find := int(g.get("tw_g_left_4", {}).get("target", 0))
 	assert_between(first_find, 1, int(g["tw_g_left_9"]["target"]) - 1, "the first keepsakes are a smaller job")
 	assert_gte(finds.size(), int(g["tw_g_left_9"]["target"]))
+	var things: Array = Economy.read_json("res://planet/planets/tidewell/fun_catch.json")["things"]
+	assert_between(int(g["tw_g_catches_3"]["target"]), 1, int(g["tw_g_catches_7"]["target"]) - 1)
+	assert_lte(int(g["tw_g_catches_7"]["target"]), things.size(), "the sea holds as many")
+	var animals: Array = Economy.read_json("res://data/planets/tidewell/fauna.json")["species"]
+	var easy: int = animals.filter(func(d: Dictionary) -> bool: return d["where"] != "own" and float(d.get("min_planet", 0.0)) <= 0.4).size()
+	assert_lte(int(g["tw_g_animals_6"]["target"]), easy, "land and shore have as many by 40%")
+	assert_lte(int(g["tw_g_photos_4"]["target"]), easy)
+	assert_lt(int(g["tw_g_dredger_mk"]["target"]), Economy.robot_tiers.size())
+	var run: Node = autofree(load("res://planet/planets/tidewell/mail_run.gd").new())
+	assert_null(run.call("trail_target", g["tw_g_catches_3"]), "a robot hauls it up wherever Lumi is: no marker")
+	assert_eq(run.call("trail_site", g["tw_g_catches_3"]), -1)
 	var fitting: Dictionary = g.get("tw_g_robot_part", {})
 	assert_eq(str(fitting.get("key", "")), "builder_parts_fitted", "the Locker job still counts fitted parts")
 	for lock: Array in Homeward.planet_def(Homeward.planet_index("tidewell"))["needs_tech"]:

@@ -34,6 +34,7 @@ var hubs: Array[Vector3] = []
 ## Later chapters that use the boat: a route step's "part" -> the node that answers for it with
 ## trail_site(), trail_target(), trail_hex(), trail_way() and boat_stop(), the landing (index into
 ## "stops") where the boat waits for Lumi while the chapter is on, -1 for none (grove_run.gd).
+const NOWHERE := "nowhere"  # a goal that comes about by itself on any shore (route.json): no marker
 var parts: Dictionary = {}
 var field_out: Node              # outskirts_field.gd, for what stands in the sea
 var cfg: Dictionary = {}
@@ -727,6 +728,8 @@ func go_ashore() -> void:
 
 ## The base to fly to when Lumi is far from the boat (-1: no flight).
 func trail_site(def: Dictionary) -> int:
+	if def.get("part") == NOWHERE:
+		return -1
 	if _part(def) != null:
 		return _part(def).call("trail_site")
 	var sites: OrbitSites = OrbitSites.of(_world) if _world != null else null
@@ -741,6 +744,8 @@ func trail_site(def: Dictionary) -> int:
 
 ## What comes next: the boat, the first spot left on this leg, then its letter box.
 func trail_target(def: Dictionary) -> Variant:
+	if def.get("part") == NOWHERE:
+		return null
 	if _part(def) != null:
 		return _part(def).call("trail_target")
 	if not ready_:

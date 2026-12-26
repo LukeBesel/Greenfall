@@ -433,7 +433,8 @@ Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most 
 | visions-rime 76adf14a9 | two more old-TV films on Rime | in `team/update-next`, drawn and looked at |
 | roads-ochre f96c7ef6e | surprises along Ochre's lamp roads, six small events, machines that answer | in `team/update-next`, played and looked at |
 | drift-tidewell 7f6dfae9a | ten things that drift past Tidewell's islands, fourteen odd catches and their shelf | in `team/update-next`, finished, translated and played |
-| anvil-small-two b95465ef3 | the rest of Anvil's second half | open |
+| anvil-small-two b95465ef3 | the rest of Anvil's second half | in whole since the update's earlier versions, checked commit by commit on 26 Dec |
+| goals-tidewell b7f04841c | goals after Tidewell's story | its idea is in, written new for today's list: six more goals, two of them count the odd catches |
 | faster-plays 9e72032d4, tests-anvil fb1bee476 | test tools, tests | open |
 
 Windows tests still missing: 30 minutes by hand on anything after b1e8dd474, the flight to Tidewell, the frame rate with a good charger, a third load at Gantry Works, two windows on one save, a bale before the first save. No version after 40a4e7d58 has run on Windows.

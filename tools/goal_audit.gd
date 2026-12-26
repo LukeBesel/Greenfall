@@ -57,6 +57,7 @@ const SOURCES: Dictionary = {
 	# The Codex can show these even after flying back to Verdance. Each chapter writes its own
 	# world state. See test_planet_achievements.gd for the exact story step and notebook keys.
 	"ochre_line_lit": "OchreLampLine", "ochre_load_42": "LastHaul", "ochre_m_photos": "OchreMoment",
+	"tw_catches": "tidewell/fun_catch",
 	"tw_song_deep": "song_run", "tw_lost_home": "lost_run", "tw_wind_lamp": "wind_run",
 	"rime_hall_feast": "hall", "rime_lake_voice": "lake",
 	"anvil_nine_book": "engine_nine", "anvil_light_lit": "home_light",

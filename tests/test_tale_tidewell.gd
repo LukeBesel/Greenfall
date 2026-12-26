@@ -198,6 +198,8 @@ func _meet_goal(w: World, crew: DeckCrew, goal: Dictionary) -> void:
 				crew.dredgers = int(target)
 			else:
 				fail_test("unhandled crew type %s" % key)
+		"tier":
+			GameState.flags["tier_" + key] = int(target)
 		_:
 			fail_test("unhandled requirement on %s" % goal["id"])
 

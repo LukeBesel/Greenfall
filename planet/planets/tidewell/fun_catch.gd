@@ -16,6 +16,7 @@ const IN_THE_GAME: bool = true
 const Props := preload("res://planet/planets/tidewell/fun_catch_props.gd")
 const Sea := preload("res://planet/planets/tidewell/fun_drift_sea.gd")
 const Dredger := preload("res://robots/kinds/dredger.gd")
+const STAT: String = "tw_catches"  # how many stand on the shelf: a goal in route.json counts them
 const PATH: String = "res://planet/planets/tidewell/fun_catch.json"
 const KINDS: Array[String] = ["dredger", "skimmer"]
 ## The shelf at the home base, its back to the sea: clear of the build spots, the Museum's ground, the
@@ -529,6 +530,7 @@ func _take(id_: String) -> void:
 	var kept: Array = waits().filter(func(w: Dictionary) -> bool: return w["id"] != id_)
 	mine()["waits"] = kept
 	on_shelf().append(id_)
+	GameState.stats[STAT] = on_shelf().size()
 	if n != null and n == item:
 		if phase < OVERBOARD and is_instance_valid(bot):
 			(bot.visual as RobotVisual).nod(1.0)

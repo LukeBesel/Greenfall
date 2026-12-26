@@ -6739,27 +6739,27 @@ msgstr ""
 "\n"
 "Tout le monde est descendu. Compté deux fois. On nous a menés droit au grand navire. Laissez ce vieux bateau se reposer."
 
-#: planet/planets/tidewell/mail_run.gd:401
+#: planet/planets/tidewell/mail_run.gd:402
 msgid "%s   step off"
 msgstr "%s   descendre du bateau"
 
-#: planet/planets/tidewell/mail_run.gd:402
+#: planet/planets/tidewell/mail_run.gd:403
 msgid "%s   get the mail boat going"
 msgstr "%s   remettre le bateau postal en marche"
 
-#: planet/planets/tidewell/mail_run.gd:402
+#: planet/planets/tidewell/mail_run.gd:403
 msgid "%s   take the wheel"
 msgstr "%s   prendre la barre"
 
-#: planet/planets/tidewell/mail_run.gd:542
+#: planet/planets/tidewell/mail_run.gd:543
 msgid "%s   open the letter box"
 msgstr "%s   ouvrir la boîte aux lettres"
 
-#: planet/planets/tidewell/mail_run.gd:542
+#: planet/planets/tidewell/mail_run.gd:543
 msgid "%s   post the letter"
 msgstr "%s   poster la lettre"
 
-#: planet/planets/tidewell/mail_run.gd:619
+#: planet/planets/tidewell/mail_run.gd:620
 msgid "A postcard: %s"
 msgstr "Une carte postale : %s"
 
@@ -11698,39 +11698,39 @@ msgstr "La pluie s'éloigne. Elle a laissé derrière elle : %s"
 msgid "E   fix %s's hiccup"
 msgstr "E   soigner le hoquet de %s"
 
-#: systems/events.gd:1076 systems/events.gd:1107
+#: systems/events.gd:1081 systems/events.gd:1112
 msgid "%s is %d m away"
 msgstr "%s est à %d m"
 
-#: systems/events.gd:1078 systems/events.gd:1109
+#: systems/events.gd:1083 systems/events.gd:1114
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s s'est débarrassé de son hoquet tout seul. Il a l'air gêné."
 
-#: systems/events.gd:1119 systems/events.gd:1131
+#: systems/events.gd:1124 systems/events.gd:1136
 msgid "%s is fixed and back to work. %s"
 msgstr "%s est réparé et se remet au travail. %s"
 
-#: systems/events.gd:1218
+#: systems/events.gd:1223
 msgid "Wildlife Visit: %s"
 msgstr "Visite animale : %s"
 
-#: systems/events.gd:1219
+#: systems/events.gd:1224
 msgid "E   take a photo of the %s"
 msgstr "E   photographier : %s"
 
-#: systems/events.gd:1296
+#: systems/events.gd:1301
 msgid "%s, %d m away"
 msgstr "%s, à %d m"
 
-#: systems/events.gd:1299
+#: systems/events.gd:1304
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "Le visiteur est reparti (%s). Il reviendra là où c'est vert."
 
-#: systems/events.gd:1332
+#: systems/events.gd:1337
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clic ! %s rejoint ta Collection. %s"
 
-#: systems/events.gd:1332
+#: systems/events.gd:1337
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clic ! Encore une jolie photo : %s. %s"
 
@@ -39574,7 +39574,8 @@ msgstr "Construis 10 robots"
 msgid "A new base can build its own crew. Start with the Bot Bay."
 msgstr "Chaque base peut monter sa propre équipe. Commence par la baie à robots."
 
-#: data/planets/anvil/route.json:goals[anvil_g_cool].text data/planets/rime/route.json:goals[rime_g_radio].text
+#: data/planets/anvil/route.json:goals[anvil_g_cool].text data/planets/rime/route.json:goals[rime_g_radio].text data/planets/tidewell/route.json:goals[tw_g_radio].text
+#: data/planets/tidewell/route.json:goals[tw_g_radio].short
 msgid "Play a song on the base radio"
 msgstr "Mets un morceau sur la radio de la base"
 
@@ -47042,6 +47043,14 @@ msgstr "Améliore la base à l'établi pour ouvrir le Mode jardin."
 msgid "They left a gap in the rail for a bench. I know just the place."
 msgstr "Ils ont laissé de la place pour un banc le long de la rambarde. Je sais où."
 
+#: data/planets/tidewell/route.json:goals[tw_g_radio].desc data/planets/tidewell/route.json:goals[tw_g_radio].why
+msgid "The harbour towns loved to sing. Put a CD on by the water."
+msgstr "Les villes du port aimaient chanter. Mets un CD au bord de l'eau."
+
+#: data/planets/tidewell/route.json:goals[tw_g_radio].lines
+msgid "A song over water. It carries as far as the next island."
+msgstr "Une chanson sur l'eau. On l'entend jusqu'à l'île voisine."
+
 #: data/planets/tidewell/route.json:goals[tw_g_left_4].text data/planets/tidewell/route.json:goals[tw_g_left_4].short
 msgid "Find 4 outer island keepsakes"
 msgstr "Trouve 4 souvenirs au large"
@@ -47053,6 +47062,18 @@ msgstr "Déblaie près des bases à partir de la Péniche de Minerai. Les trois 
 #: data/planets/tidewell/route.json:goals[tw_g_left_4].lines
 msgid "The post office is still one teapot short."
 msgstr "Il manque toujours une théière à la poste."
+
+#: data/planets/tidewell/route.json:goals[tw_g_animals_6].text data/planets/tidewell/route.json:goals[tw_g_animals_6].short
+msgid "Spot 6 kinds of animals"
+msgstr "Repère 6 espèces d'animaux"
+
+#: data/planets/tidewell/route.json:goals[tw_g_animals_6].desc data/planets/tidewell/route.json:goals[tw_g_animals_6].why
+msgid "Gulls on the quay, crabs on the shore, the rest from the mail boat."
+msgstr "Mouettes sur le quai, crabes sur la rive, le reste depuis le bateau postal."
+
+#: data/planets/tidewell/route.json:goals[tw_g_animals_6].lines
+msgid "The gulls came back first. They always say so."
+msgstr "Les mouettes sont revenues les premières. Elles le répètent sans arrêt."
 
 #: data/planets/tidewell/route.json:goals[tw_sea20].text
 msgid "Clean 40% of Tidewell"
@@ -47078,6 +47099,18 @@ msgstr "Construis des Dredgers à la Baie à robots. Répartis-les entre les îl
 msgid "Two Dredgers met under the barge. Both backed up to let the other through."
 msgstr "Deux Dredgers se sont croisés sous la péniche. Chacun a reculé pour laisser passer l'autre."
 
+#: data/planets/tidewell/route.json:goals[tw_g_catches_3].text data/planets/tidewell/route.json:goals[tw_g_catches_3].short
+msgid "Put 3 odd catches on the shelf"
+msgstr "Mets 3 prises insolites sur l'étagère"
+
+#: data/planets/tidewell/route.json:goals[tw_g_catches_3].desc data/planets/tidewell/route.json:goals[tw_g_catches_3].why
+msgid "A Dredger holds up what it fished out. Take it with {interact}."
+msgstr "Un Dredger brandit ce qu'il a pêché. Prends-le avec {interact}."
+
+#: data/planets/tidewell/route.json:goals[tw_g_catches_3].lines
+msgid "A Dredger never keeps what it finds. It wants you to have it."
+msgstr "Un Dredger ne garde jamais ce qu'il trouve. Il veut que ce soit pour toi."
+
 #: data/planets/tidewell/route.json:goals[tw_sea50].text
 msgid "Clean 50% of Tidewell"
 msgstr "Nettoie 50 % de Tidewell"
@@ -47101,6 +47134,18 @@ msgstr "Ouvre le Mode jardin avec Juno. Pose un banc au bord de la mer."
 #: data/planets/tidewell/route.json:goals[tw_g_decor_10].lines
 msgid "The next ferry is years late. Give the passengers a seat."
 msgstr "Le prochain ferry a des années de retard. Offre un siège aux passagers."
+
+#: data/planets/tidewell/route.json:goals[tw_g_photos_4].text data/planets/tidewell/route.json:goals[tw_g_photos_4].short
+msgid "Photograph 4 kinds of animals"
+msgstr "Photographie 4 espèces d'animaux"
+
+#: data/planets/tidewell/route.json:goals[tw_g_photos_4].desc data/planets/tidewell/route.json:goals[tw_g_photos_4].why
+msgid "Photo Mode is with Juno. The crabs only pose sideways."
+msgstr "Juno a le mode photo. Les crabes ne posent que de côté."
+
+#: data/planets/tidewell/route.json:goals[tw_g_photos_4].lines
+msgid "Send me one of a crab. I never saw one from here."
+msgstr "Envoie-moi celle d'un crabe. D'ici, je n'en ai jamais vu."
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct60].text
 msgid "Clean 60% of Tidewell"
@@ -47129,6 +47174,18 @@ msgstr "Construis dans la Baie à robots de ton choix. Les robots de toutes les 
 #: data/planets/tidewell/route.json:goals[tw_g_crew_25].lines
 msgid "Two per island, and one to take the mail."
 msgstr "Deux par île et un pour le courrier."
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredger_mk].text data/planets/tidewell/route.json:goals[tw_g_dredger_mk].short
+msgid "Upgrade the Dredger to Mk II"
+msgstr "Améliore le Dredger en Mk II"
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredger_mk].desc data/planets/tidewell/route.json:goals[tw_g_dredger_mk].why
+msgid "Bot Bay, Models. One upgrade helps every Dredger on this sea."
+msgstr "Baie à robots, Modèles. Une amélioration aide tous les Dredgers de cette mer."
+
+#: data/planets/tidewell/route.json:goals[tw_g_dredger_mk].lines
+msgid "One set of plans, and the whole fleet feels it."
+msgstr "Un seul jeu de plans, et toute la flotte le sent."
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct70].text
 msgid "Clean 70% of Tidewell"
@@ -47181,6 +47238,18 @@ msgstr "Déblaie près des bases de la Passe du Corail à la Plateforme du Large
 #: data/planets/tidewell/route.json:goals[tw_g_left_9].lines
 msgid "A ticket punch and half a tuba. What a trip that must have been."
 msgstr "Une pince à billets et la moitié d'un tuba. Ça a dû être un sacré voyage."
+
+#: data/planets/tidewell/route.json:goals[tw_g_catches_7].text data/planets/tidewell/route.json:goals[tw_g_catches_7].short
+msgid "Put 7 odd catches on the shelf"
+msgstr "Mets 7 prises insolites sur l'étagère"
+
+#: data/planets/tidewell/route.json:goals[tw_g_catches_7].desc data/planets/tidewell/route.json:goals[tw_g_catches_7].why
+msgid "Stay near the Dredgers while they work. They look round for you."
+msgstr "Reste près des Dredgers quand ils travaillent. Ils te cherchent des yeux."
+
+#: data/planets/tidewell/route.json:goals[tw_g_catches_7].lines
+msgid "That shelf is getting better than most museums."
+msgstr "Cette étagère vaut bientôt mieux que la plupart des musées."
 
 #: data/planets/tidewell/route.json:goals[tw_g_pct90].text
 msgid "Clean 90% of Tidewell"
