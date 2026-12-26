@@ -88,6 +88,17 @@ class Party extends TownEvenings:
 		seated += 1
 
 
+class Greenhouse extends Node3D:
+	var wren: Wren
+
+
+class Listener extends Wren:
+	var calls := 0
+
+	func _ready() -> void:
+		line_started.connect(func(_text: String, _stage: int) -> void: calls += 1)
+
+
 func test_a_reopened_camera_does_not_inherit_the_previous_shot() -> void:
 	var mode: Shutter = add_child_autofree(Shutter.new())
 	mode.set_process(false)
@@ -286,3 +297,33 @@ func test_the_old_guest_list_cannot_seat_robots_at_a_new_party() -> void:
 	evening._seat_guests(evening.party)
 	await get_tree().process_frame
 	assert_eq(evening.seated, 1)
+
+
+func test_the_first_sprout_does_not_teach_a_replacement_world() -> void:
+	var previous: Dictionary = GameState.flags
+	GameState.flags = {}
+	var stage: Greenhouse = add_child_autofree(Greenhouse.new())
+	var sprout := FirstSeed.new()
+	stage.process_mode = Node.PROCESS_MODE_DISABLED
+	sprout.world = stage
+	stage.add_child(sprout)
+	sprout._card = "plant"
+	var first := Listener.new()
+	var next := Listener.new()
+	stage.add_child(first)
+	stage.add_child(next)
+	stage.wren = first
+	_advance(func() -> void:
+		sprout._sprout_lines()
+		assert_eq(first.calls, 1)
+		first.free()
+		stage.wren = next, 4.6)
+	assert_eq(next.calls, 0)
+	assert_false(GameState.flags.has("first_sprout"))
+	_advance(func() -> void:
+		sprout._sprout_lines()
+		GameState.flags = {}, 4.6)
+	assert_eq(next.calls, 1, "only the new request's first line")
+	assert_eq(sprout._card, "plant")
+	assert_false(GameState.flags.has("first_sprout"))
+	GameState.flags = previous

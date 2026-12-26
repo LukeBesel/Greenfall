@@ -312,9 +312,24 @@ func _sprout_moment(pos: Vector3) -> void:
 	Vfx.burst("big_sparkle", pos + OrbitUp.up(pos) * 0.3, Color(0.7, 1.0, 0.6))
 	Audio.play("chime", 0.7, -2.0)
 	Audio.play("fanfare", 0.8, -6.0)
-	world.wren.line_started.emit(tr("...It's green. Lumi, it's actually green."), 1)
+	_sprout_lines()
+
+
+## Unlike the seed tin film, play continues here. A new save resumes from its own sprout.
+func _sprout_lines() -> void:
+	var speaker: Wren = world.wren
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
+	speaker.line_started.emit(tr("...It's green. Lumi, it's actually green."), 1)
 	await StoryScene.wait(self, 4.5)
-	world.wren.line_started.emit(tr("Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."), 1)
+	if not is_inside_tree() or is_queued_for_deletion() or not is_same(GameState.flags, flags) or PlanetCfg.current != pid:
+		return
+	if not is_instance_valid(world) or world.get_instance_id() != host or not world.is_inside_tree() or world.is_queued_for_deletion():
+		return
+	if not is_instance_valid(speaker) or speaker != world.wren or not speaker.is_inside_tree() or speaker.is_queued_for_deletion():
+		return
+	speaker.line_started.emit(tr("Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."), 1)
 	_card = ""  # [v7play]
 	EventBus.tutorial_changed.emit("")
 	GameState.flags["first_sprout"] = true
