@@ -387,6 +387,10 @@ func interact_pressed() -> bool:
 	return enabled and _interact_now
 
 
+func drop_pressed() -> bool:
+	return (_ask_now.has("drop") and _fresh()) or super()
+
+
 func boost_held() -> bool:
 	return enabled and (_boost_on or (Settings.hold_to_boost and (Input.is_action_pressed("boost") or _sprint)))
 
@@ -503,7 +507,7 @@ func _take_asked() -> void:
 		_asked = []
 
 
-## One press of "interact", "cube" or "jump" for the next tick, without a key.
+## One press of "interact", "cube", "drop" or "jump" for the next tick, without a key.
 func ask(action: String) -> void:
 	if enabled and not _asked.has(action):
 		_asked.append(action)
@@ -528,14 +532,8 @@ func in_play() -> bool:
 static func mouse_free(b: int) -> bool:
 	if not MOUSE_MEANS.has(b):
 		return false
-	for e: Array in Settings.REBINDABLE:
-		var action: String = str(e[0])
-		if action == MOUSE_MEANS[b] or not InputMap.has_action(action):
-			continue
-		for ev: InputEvent in InputMap.action_get_events(action):
-			if ev is InputEventMouseButton and int((ev as InputEventMouseButton).button_index) == b:
-				return false
-	return true
+	# Use the same play set as Controls, including the four camera directions.
+	return Settings.find_conflict(str(MOUSE_MEANS[b]), Settings._mouse(b as MouseButton)) == ""
 
 
 ## The mouse alone: middle click walks and stops, right click uses or bales, the wheel hops (up) or
@@ -557,7 +555,8 @@ func mouse_event(event: InputEvent) -> int:
 			_walk_on = not _walk_on
 		MOUSE_BUTTON_RIGHT:
 			_right_tick = Engine.get_physics_frames()
-			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			# A rebound left button can be steering while the right one uses or bales.
+			if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and Settings.find_conflict("scoop", Settings._mouse(MOUSE_BUTTON_LEFT)) == "":
 				if _scoop_on:
 					_scoop_toggled = not _press_turned_on  # the left click was for the bar: undone
 				return Took.BAR

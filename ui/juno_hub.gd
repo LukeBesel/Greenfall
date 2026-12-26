@@ -52,7 +52,7 @@ var _tabs: Dictionary[String, Button] = {}
 var _shade: CanvasLayer
 var _axis_down: Dictionary[int, bool] = {}
 var _goals_page: GoalsPage
-## A tab that starts something (a scan, the lens, Call vehicle), reached with a trigger: A starts it.
+## A mode selected by stepping through tabs waits for the menu's confirm button.
 var _pick: String = ""
 
 
@@ -436,6 +436,10 @@ func _input(event: InputEvent) -> void:
 		if _over_map(event):
 			get_viewport().set_input_as_handled()
 		return
+	if event is InputEventKey:
+		var focus := get_viewport().gui_get_focus_owner()
+		if focus is LineEdit or focus is TextEdit:
+			return  # typing and submitting belong to the editor on the open page
 	if _opener(event, ACTION) and not event.is_echo():
 		close()
 	elif _opener(event, "open_globe") and not event.is_echo() and not Settings.is_pad_event(event) \
@@ -448,7 +452,7 @@ func _input(event: InputEvent) -> void:
 			go("goals")
 	elif page == "goals" and (Settings.just_pressed(event, "ui_cancel") or Settings.just_pressed(event, "pause")):
 		close()
-	elif _pick != "" and Settings.is_pad_event(event) and event.is_action("ui_accept"):
+	elif _pick != "" and (event is InputEventKey or Settings.is_pad_event(event)) and event.is_action("ui_accept"):
 		if Settings.just_pressed(event, "ui_accept"):
 			go(_pick)
 	elif event.is_action("juno_tab_next") or event.is_action("juno_tab_prev"):  # one page per pull of a trigger
@@ -498,9 +502,8 @@ func _digit(k: InputEventKey) -> int:
 	return code - KEY_1 if code >= KEY_1 and code <= KEY_9 else -1
 
 
-## The next or previous tab. What needs the whole screen only starts when chosen: a trigger marks
-## such a tab over the page that is up, and A starts it. (They had no way in on a controller: the
-## hint says "press View and choose Scan", and Call vehicle is nowhere else.)
+## The next or previous tab. A mode stays marked over the open page until confirmed.
+## This also reaches tabs past the ninth keyboard shortcut.
 func step(by: int) -> void:
 	var shown := pages()
 	var id := shown[wrapi(shown.find(_pick if _pick != "" else page) + by, 0, shown.size())]

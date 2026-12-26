@@ -3,11 +3,15 @@ extends GutTest
 ## alone"), with real input events through Input -> SphereInput -> Patch -> SphereMotor: the boost as a
 ## toggle, the full hop from a tap, the mouse's buttons and wheel, what ends each of them, and that
 ## nothing changes with the defaults. The mouse's events go to mouse_event() by hand: a headless run
-## never captures the mouse, and the action bar that passes them on needs the whole world.
+## never captures the mouse. The bar tests use the real buttons with a small orbit fixture.
 
 var lumi: Patch
 var inp: SphereInput
 var _was: Dictionary = {}
+var _events: Dictionary = {}
+var _overrides: Dictionary
+var _cleared: Dictionary
+var _pointer: Input.MouseMode
 
 
 func before_all() -> void:
@@ -18,6 +22,7 @@ func before_all() -> void:
 
 
 func before_each() -> void:
+	_pointer = Input.mouse_mode
 	Settings.hold_to_boost = true
 	Settings.full_hop_on_tap = false
 	Settings.mouse_only = false
@@ -25,6 +30,32 @@ func before_each() -> void:
 	inp.clear_toggles()
 	lumi.boost_charge.refill()
 	await InputProbe._home(get_tree(), lumi)
+
+
+func after_each() -> void:
+	Input.mouse_mode = _pointer
+	if _events.is_empty():
+		return
+	InputProbe.all_up()
+	for action: String in _events:
+		var saved: Array = _events[action]
+		InputMap.action_erase_events(action)
+		for ev: InputEvent in saved[0]:
+			InputMap.action_add_event(action, ev)
+		InputMap.action_set_deadzone(action, float(saved[1]))
+	_events.clear()
+	Settings._overrides = _overrides
+	Settings._cleared = _cleared
+
+
+## Use the real swap rules. A binding can move a spare in another set too.
+func _bind_for_test(action: String, control: InputEvent) -> void:
+	if _events.is_empty():
+		_overrides = Settings._overrides.duplicate()
+		_cleared = Settings._cleared.duplicate()
+		for other: String in Settings._defaults:
+			_events[other] = [InputMap.action_get_events(other), InputMap.action_get_deadzone(other)]
+	assert_true(bool(Settings.bind(action, control)["ok"]), action)
 
 
 func after_all() -> void:
@@ -172,6 +203,32 @@ func test_a_button_the_player_bound_is_left_alone() -> void:
 	for e: InputEvent in had:
 		InputMap.action_add_event("jump", e)
 	assert_true(SphereInput.mouse_free(MOUSE_BUTTON_MIDDLE))
+
+
+func test_rebound_look_buttons_neither_walk_nor_use() -> void:
+	Settings.mouse_only = true
+	var pad := Settings.binding("look_up", true)
+	for action: String in Settings.LOOK:
+		_bind_for_test(action, Settings._mouse(MOUSE_BUTTON_MIDDLE))
+		assert_eq(inp.mouse_event(_mouse(MOUSE_BUTTON_MIDDLE)), SphereInput.Took.NO, action)
+		assert_false(inp._walk_on)
+	_bind_for_test("look_up", Settings._mouse(MOUSE_BUTTON_RIGHT))
+	assert_eq(inp.mouse_event(_mouse(MOUSE_BUTTON_RIGHT)), SphereInput.Took.NO)
+	assert_true(inp._asked.is_empty())
+	assert_true(Settings.same_event(pad, Settings.binding("look_up", true)))
+	assert_true(Settings.same_event(Settings._joy(JOY_BUTTON_X), Settings.binding("cube", true)))
+
+
+func test_a_rebound_left_button_can_steer_while_the_right_bales() -> void:
+	Settings.mouse_only = true
+	_bind_for_test("move_forward", Settings._mouse(MOUSE_BUTTON_LEFT))
+	InputProbe.mouse_btn(MOUSE_BUTTON_LEFT, true)
+	await _ticks(0.05)
+	assert_true(Input.is_action_pressed("move_forward"))
+	assert_false(inp.scoop_held())
+	assert_eq(inp.mouse_event(_mouse(MOUSE_BUTTON_RIGHT)), SphereInput.Took.YES)
+	assert_eq(inp._asked, ["cube"] as Array[String])
+	InputProbe.mouse_btn(MOUSE_BUTTON_LEFT, false)
 
 
 func test_a_left_click_is_a_toggle_however_slow() -> void:
@@ -323,6 +380,179 @@ func test_nothing_happens_aboard_the_rocket_or_in_a_film() -> void:
 	assert_eq(inp.mouse_event(_mouse(MOUSE_BUTTON_MIDDLE)), SphereInput.Took.NO)
 	lumi.process_mode = Node.PROCESS_MODE_INHERIT
 	assert_false(inp._walk_on)
+
+
+# --- Juno's keyboard tabs -------------------------------------------------------------------------
+
+class KeyTabs extends JunoHub:
+	var starts: Array[String] = []
+	var old_inset := JunoHub.inset
+
+	func pages() -> Array[String]:
+		var shown: Array[String] = []
+		for entry: Array in PAGES:
+			shown.append(str(entry[0]))
+		return shown
+
+	func _start_mode(id: String) -> void:
+		starts.append(id)
+
+	func _exit_tree() -> void:
+		super()
+		JunoHub.inset = old_inset
+
+
+func test_keyboard_can_confirm_a_juno_mode_past_the_ninth_tab() -> void:
+	_bind_for_test("juno_tab_next", Settings._key(KEY_Y))
+	_bind_for_test("ui_accept", Settings._key(KEY_U))
+	var hub := KeyTabs.new()
+	add_child_autofree(hub)
+	hub._set_bar(true)
+	hub.page = "map"
+	var next := Settings._key(KEY_Y)
+	next.pressed = true
+	var accept := Settings._key(KEY_U)
+	accept.pressed = true
+	for i: int in 4:
+		hub._input(next)  # from Map through Call vehicle, Scan, Lens to Photo
+	assert_eq(hub._pick, "photo")
+	assert_eq(hub.page, "map")
+	var field := LineEdit.new()
+	hub.add_child(field)
+	field.grab_focus()
+	assert_same(hub.get_viewport().gui_get_focus_owner(), field)
+	hub._input(next)
+	hub._input(accept)
+	assert_eq(hub._pick, "photo", "typing stays in the editor")
+	field.release_focus()
+	accept.echo = true
+	hub._input(accept)
+	assert_true(hub.starts.is_empty(), "a held key never confirms")
+	accept.echo = false
+	hub._input(accept)
+	assert_eq(hub.starts, ["photo"] as Array[String])
+	assert_false(hub.is_open)
+	hub._set_bar(true)
+	hub.page = "map"
+	hub._input(accept)
+	assert_true(hub.is_open)
+	assert_eq(hub.starts.size(), 1, "reopening forgot the selection")
+
+
+# --- The bar's buttons -------------------------------------------------------------------------------
+
+class BarPatch extends Patch:
+	var placements := 0
+
+	func place_top_cube() -> void:
+		placements += 1
+
+
+class BarWorld extends Node3D:
+	var orbit: SliceOrbit
+	var patch: BarPatch
+	var bot := true  # keep the pointer free in OrbitCrews.on_view
+
+
+## Only the buttons need to be in the tree. Step this Patch's input by hand.
+func _action_bar() -> MouseBar:
+	var w := BarWorld.new()
+	autofree(w)
+	w.patch = BarPatch.new()
+	w.add_child(w.patch)
+	var keys := SphereInput.new()
+	keys.body = w.patch
+	w.patch.input = keys
+	keys.update(0.016)
+	w.orbit = SliceOrbit.new()
+	w.add_child(w.orbit)
+	w.orbit.w = w
+	w.orbit.cam = SphereCam.new()
+	w.add_child(w.orbit.cam)
+	w.orbit.crews = OrbitCrews.new()
+	w.add_child(w.orbit.crews)
+	var bar := MouseBar.new()
+	bar.world = w
+	add_child_autofree(bar)
+	return bar
+
+
+func test_left_click_bound_to_pause_still_belongs_to_the_open_bar() -> void:
+	Settings.mouse_only = true
+	_bind_for_test("pause", Settings._mouse(MOUSE_BUTTON_LEFT))
+	var bar := _action_bar()
+	var keys := bar._keys()
+	assert_true(bar.open())
+	var click := _mouse(MOUSE_BUTTON_LEFT)
+	assert_true(click.is_action_pressed("pause"))
+	bar._input(click)
+	assert_true(bar.is_open, "the press still has to reach the button")
+	assert_false(keys.enabled)
+	bar._on_beside(click)
+	assert_true(bar.is_open)
+	bar._on_beside(_mouse(MOUSE_BUTTON_LEFT, false))
+	assert_false(bar.is_open)
+	assert_true(keys.enabled)
+	assert_false(keys._fresh(), "the release cannot act again on Lumi")
+
+
+func test_bar_drop_only_while_carrying_places_once_without_use() -> void:
+	Settings.mouse_only = true
+	var bar := _action_bar()
+	var keys := bar._keys()
+	var patch := (bar.world as BarWorld).patch
+	assert_true(bar.open())
+	if not bar._buttons.has("drop"):
+		fail_test("The bar needs a dedicated Drop button")
+		return
+	var drop: Button = bar._buttons["drop"]
+	assert_false(drop.visible)
+	bar.press("close")
+	var bale := JunkCube.new()
+	patch.add_child(bale)
+	patch.carried.append(bale)
+	patch.prompt = "pick_up"
+	assert_true(bar.open())
+	assert_true(drop.visible)
+	drop.pressed.emit()
+	assert_false(bar.is_open)
+	keys.update(0.016)
+	assert_false(keys.drop_pressed(), "the closing click stays in the bar")
+	await _ticks(0.05)
+	keys.update(0.016)
+	assert_true(keys.drop_pressed())
+	assert_false(keys.interact_pressed())
+	patch._handle_interact()
+	keys.update(0.016)
+	patch._handle_interact()
+	assert_eq(patch.placements, 1)
+
+
+func test_rebound_scoop_works_from_the_bar_and_a_screen_clears_it() -> void:
+	Settings.mouse_only = true
+	var bar := _action_bar()
+	var keys := bar._keys()
+	assert_true(bar.open())
+	if not bar._buttons.has("scoop"):
+		fail_test("The bar needs the rebound tool action")
+		return
+	var scoop: Button = bar._buttons["scoop"]
+	assert_false(scoop.visible)
+	bar.press("close")
+	_bind_for_test("move_forward", Settings._mouse(MOUSE_BUTTON_LEFT))
+	for on: bool in [true, false, true]:
+		assert_true(bar.open())
+		assert_true(scoop.visible)
+		assert_false(keys.scoop_held(), "off while the bar owns the pointer")
+		scoop.pressed.emit()
+		assert_eq(keys.scoop_held(), on)
+		assert_true(keys._asked.is_empty())
+	# A screen taking over even before the next tick discards the kept toggle.
+	assert_true(bar.open())
+	bar.shut({}, false)
+	bar._so().on_modal_closed()
+	keys.update(0.016)
+	assert_false(keys.scoop_held())
 
 
 # --- The Close button -------------------------------------------------------------------------------------

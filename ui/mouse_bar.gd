@@ -11,7 +11,7 @@ extends CanvasLayer
 const BUTTONS: Array[Array] = [
 	["walk", "Walk"], ["use", "Use"], ["bale", "Bale"], ["jump", "Jump"], ["boost", "Boost"],
 	["juno", "Juno"], ["map", "Map"], ["goals", "Goals"], ["zoom_in", "Zoom in"], ["zoom_out", "Zoom out"],
-	["tool", "Next tool"], ["pause", "Pause"], ["close", "Close"],
+	["tool", "Next tool"], ["scoop", "SCOOP"], ["drop", "Drop"], ["pause", "Pause"], ["close", "Close"],
 ]
 # l10n:end
 ## Buttons that open a screen: the action whose key does it.
@@ -91,6 +91,7 @@ func open() -> bool:
 	visible = true
 	_click_out = false
 	so.set_input(false)
+	keys._sync()  # even a bar opened and closed between ticks takes the keys
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_refresh()
 	return true
@@ -122,10 +123,17 @@ func _refresh() -> void:
 		b.text = tr(str(e[1]))
 		if id == "close":
 			Inst.primary(b)
-		elif id in ["walk", "boost"]:
+		elif id in ["walk", "boost", "scoop"]:
 			Inst.tab(b, bool(_kept.get(id, false)))  # lit while it is on: a press stops it
 		else:
 			Inst.secondary(b)
+	# The same button operates the scoop, seeds and watering can. Offer it here
+	# when the player gave left click to something else.
+	_buttons["scoop"].visible = not Settings._bound("scoop", Settings._mouse(MOUSE_BUTTON_LEFT))
+	if bar != null and is_instance_valid(bar.patch) and bar.patch.tool >= 0 and bar.patch.tool < Hotbar.TOOLS.size():
+		_buttons["scoop"].text = tr(str(Hotbar.TOOLS[bar.patch.tool]["name"]))
+	var keys := _keys()
+	_buttons["drop"].visible = keys != null and keys._carried_n() > 0
 	_buttons["tool"].visible = bar != null and bar.unlocked_count() >= 2  # the wheel no longer changes it
 
 
@@ -158,8 +166,8 @@ func press(id: String) -> void:
 		MouseClose.send(self, SCREENS[id])  # as its key: whoever opens it checks whether it may
 		return
 	var go_on: Dictionary = _kept
-	if id == "walk":
-		go_on["walk"] = not bool(go_on.get("walk", false))
+	if id in ["walk", "scoop"]:
+		go_on[id] = not bool(go_on.get(id, false))
 	elif id == "boost":
 		go_on["boost"] = not bool(go_on.get("boost", false))
 		if go_on["boost"]:
@@ -172,8 +180,8 @@ func press(id: String) -> void:
 			keys.ask_use()
 		"bale":
 			keys.ask("cube")
-		"jump":
-			keys.ask("jump")
+		"jump", "drop":
+			keys.ask(id)
 		"tool":
 			if _hotbar():
 				_hotbar().cycle(1)
@@ -195,11 +203,13 @@ func _on_beside(event: InputEvent) -> void:
 func _input(event: InputEvent) -> void:
 	if is_open:
 		var mb := event as InputEventMouseButton
+		if mb != null and mb.button_index == MOUSE_BUTTON_LEFT:
+			return  # let the controls finish the click, even if left also pauses in play
 		if event.is_action_pressed("ui_cancel") or event.is_action_pressed("pause") \
 				or (mb != null and mb.pressed and mb.button_index == MOUSE_BUTTON_RIGHT):
 			shut(_kept)
-		elif not (event is InputEventPanGesture or (mb != null and mb.button_index != MOUSE_BUTTON_LEFT)):
-			return  # the buttons' own clicks, and what is no business of the bar
+		elif not (event is InputEventPanGesture or mb != null):
+			return
 		get_viewport().set_input_as_handled()
 		return
 	# A free pointer in play: the first click only captures it, as in every mode (slice_orbit.gd).
