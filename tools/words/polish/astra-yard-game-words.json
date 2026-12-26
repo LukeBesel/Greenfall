@@ -1,0 +1,922 @@
+{
+  "english": [
+    {
+      "old": "Bump the beetles back into their pipes. Leave the ducks alone.",
+      "new": "Bump a beetle for 1 point. A duck costs 1.",
+      "in": "planet/games/bop.gd"
+    },
+    {
+      "old": "Beetles left: %d",
+      "new": "Beetles to come: %d",
+      "in": "planet/games/bop.gd"
+    },
+    {
+      "old": "All tins down! %d balls left over",
+      "new": "All cans down! Unused throws: %d (+2 each)",
+      "in": "planet/games/cans.gd"
+    },
+    {
+      "old": "Hold {drop}, look where it should go, let go",
+      "new": "Hold {drop}, look at the target, then let go.",
+      "in": "planet/games/throw_game.gd"
+    },
+    {
+      "old": "Game left",
+      "new": "Game stopped",
+      "in": "planet/games/yard_games.gd"
+    },
+    {
+      "old": "Come back to the board to try again",
+      "new": "Try again at the board.",
+      "in": "planet/games/yard_games.gd"
+    },
+    {
+      "old": "Come back to the board to try again",
+      "new": "Try again at the board.",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "%d points to win. One more try?",
+      "new": "The goal is %d points. Try again?",
+      "in": "planet/games/yard_games.gd"
+    },
+    {
+      "old": "%d points",
+      "new": "Score: %d",
+      "in": "planet/games/yard_hud.gd"
+    },
+    {
+      "old": "The course is still under trash. Hexes to clean: %d",
+      "new": "Course blocked. Hexes left to clean: %d",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "Come with the mail boat to race here",
+      "new": "Board the mail boat to race here.",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "Time to beat: %s",
+      "new": "Target time: %s",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "To win: %s",
+      "new": "Prize: %s",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "%s sets off %d seconds after you. Stay ahead!",
+      "new": "%s starts %d seconds after you.",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "Fetch all flags in any order, then back to the line",
+      "new": "Get every flag in any order, then return to the start.",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "Race left",
+      "new": "Race stopped",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "Missed the gate",
+      "new": "Loop back to the green light.",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "All flags with %.1f s to spare!",
+      "new": "All flags home! Margin: %.1f s",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "%s was %.1f s faster",
+      "new": "First across: %s by %.1f s",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "The time is up. One more try?",
+      "new": "Time's up. Race again?",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "%s is home. One more try?",
+      "new": "First across: %s. Race again?",
+      "in": "planet/races/races.gd"
+    },
+    {
+      "old": "Hit the moving Scoopies",
+      "new": "Hit Scoopies. Baskets add 1.",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Knock the tins off the crates",
+      "new": "Knock the cans off the crates",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "Bump the beetles, not the ducks",
+      "new": "Bump beetles. Dodge ducks.",
+      "in": "data/yard_games.json"
+    },
+    {
+      "old": "The boost mats fill your boost at once. Steer over them.",
+      "new": "Cross a boost mat to refill your boost.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "Any order will do. Look for the shortest way round first.",
+      "new": "Pick a short route through all the flags and back.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "A better sled is faster. The Hover Sled has three levels.",
+      "new": "Upgrade the Hover Sled for more speed.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "Let the boost go before the tight gates and press it after them.",
+      "new": "Let go of boost before narrow gates. Boost again after.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "Hover Speed at the workbench makes Lumi faster for good.",
+      "new": "Upgrade Hover Speed at the workbench to go faster.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "Boost Cells make the boost last longer, on every ride.",
+      "new": "Upgrade the Boost Cell to make your boost last longer.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "Ice has little grip. Steer early and let the sled slide.",
+      "new": "Turn early on ice. Let the sled slide.",
+      "in": "data/races.json"
+    },
+    {
+      "old": "Two laps, and he never stops. Hover Speed and Boost Cells decide this one.",
+      "new": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+      "in": "data/races.json"
+    }
+  ],
+  "words": {
+    "de": [
+      {
+        "id": "Bump a beetle for 1 point. A duck costs 1.",
+        "now": "Stups einen Käfer an: +1 Punkt. Eine Ente kostet 1."
+      },
+      {
+        "id": "Beetles to come: %d",
+        "now": "Käfer, die noch kommen: %d"
+      },
+      {
+        "id": "All cans down! Unused throws: %d (+2 each)",
+        "now": "Alle Dosen runter! Würfe übrig: %d (je +2)"
+      },
+      {
+        "id": "Hold {drop}, look at the target, then let go.",
+        "now": "Halte {drop}, schau aufs Ziel und lass los."
+      },
+      {
+        "id": "Game stopped",
+        "now": "Spiel beendet"
+      },
+      {
+        "id": "Try again at the board.",
+        "now": "An der Tafel kannst du es noch mal versuchen."
+      },
+      {
+        "id": "The goal is %d points. Try again?",
+        "now": "Ziel: %d Punkte. Noch ein Versuch?"
+      },
+      {
+        "id": "Score: %d",
+        "now": "Punkte: %d"
+      },
+      {
+        "id": "Course blocked. Hexes left to clean: %d",
+        "now": "Strecke blockiert. Verschmutzte Hexfelder: %d"
+      },
+      {
+        "id": "Board the mail boat to race here.",
+        "now": "Steig für das Rennen ins Postboot."
+      },
+      {
+        "id": "Target time: %s",
+        "now": "Zielzeit: %s"
+      },
+      {
+        "id": "Prize: %s",
+        "now": "Gewinn: %s"
+      },
+      {
+        "id": "%s starts %d seconds after you.",
+        "now": "%s startet %d Sekunden nach dir."
+      },
+      {
+        "id": "Get every flag in any order, then return to the start.",
+        "now": "Hol alle Fahnen, dann zurück zum Start. Reihenfolge egal."
+      },
+      {
+        "id": "Race stopped",
+        "now": "Rennen beendet"
+      },
+      {
+        "id": "Loop back to the green light.",
+        "now": "Zurück zum grünen Licht und noch mal durch."
+      },
+      {
+        "id": "All flags home! Margin: %.1f s",
+        "now": "Alle Fahnen! Zeitdifferenz: %.1f s"
+      },
+      {
+        "id": "First across: %s by %.1f s",
+        "now": "Zuerst im Ziel: %s mit %.1f s Vorsprung"
+      },
+      {
+        "id": "Time's up. Race again?",
+        "now": "Zeit um. Noch ein Rennen?"
+      },
+      {
+        "id": "First across: %s. Race again?",
+        "now": "Zuerst im Ziel: %s. Noch ein Rennen?"
+      },
+      {
+        "id": "Hit Scoopies. Baskets add 1.",
+        "now": "Triff Scoopies. Korb: +1"
+      },
+      {
+        "id": "Knock the cans off the crates",
+        "now": "Wirf die Dosen von den Kisten"
+      },
+      {
+        "id": "Bump beetles. Dodge ducks.",
+        "now": "Stups Käfer an. Meide Enten."
+      },
+      {
+        "id": "Cross a boost mat to refill your boost.",
+        "now": "Über Schubmatten lädst du den Schub auf."
+      },
+      {
+        "id": "Pick a short route through all the flags and back.",
+        "now": "Such dir einen kurzen Weg über alle Fahnen zurück zum Start."
+      },
+      {
+        "id": "Upgrade the Hover Sled for more speed.",
+        "now": "Verbessere den Schwebeschlitten für mehr Tempo."
+      },
+      {
+        "id": "Let go of boost before narrow gates. Boost again after.",
+        "now": "Vor engen Toren den Schub loslassen. Dahinter wieder Schub geben."
+      },
+      {
+        "id": "Upgrade Hover Speed at the workbench to go faster.",
+        "now": "An der Werkbank kannst du dein Schwebetempo erhöhen."
+      },
+      {
+        "id": "Upgrade the Boost Cell to make your boost last longer.",
+        "now": "Mit einer besseren Schubzelle hält der Schub länger."
+      },
+      {
+        "id": "Turn early on ice. Let the sled slide.",
+        "now": "Lenk auf dem Eis früh ein und lass den Schlitten gleiten."
+      },
+      {
+        "id": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+        "now": "Für zwei Runden helfen Schwebetempo und Schubzelle."
+      }
+    ],
+    "es": [
+      {
+        "id": "Bump a beetle for 1 point. A duck costs 1.",
+        "now": "Golpea un escarabajo y suma 1 punto. Un pato te resta 1."
+      },
+      {
+        "id": "Beetles to come: %d",
+        "now": "Escarabajos por salir: %d"
+      },
+      {
+        "id": "All cans down! Unused throws: %d (+2 each)",
+        "now": "¡Todas las latas abajo! Tiros sin usar: %d (+2 por tiro)"
+      },
+      {
+        "id": "Hold {drop}, look at the target, then let go.",
+        "now": "Mantén {drop}, mira al objetivo y suelta."
+      },
+      {
+        "id": "Game stopped",
+        "now": "Fin de la partida"
+      },
+      {
+        "id": "Try again at the board.",
+        "now": "Vuelve al cartel para jugar de nuevo."
+      },
+      {
+        "id": "The goal is %d points. Try again?",
+        "now": "Meta: %d puntos. ¿Otro intento?"
+      },
+      {
+        "id": "Score: %d",
+        "now": "Puntos: %d"
+      },
+      {
+        "id": "Course blocked. Hexes left to clean: %d",
+        "now": "Pista bloqueada. Hexágonos por limpiar: %d"
+      },
+      {
+        "id": "Board the mail boat to race here.",
+        "now": "Sube al barco correo para competir aquí."
+      },
+      {
+        "id": "Target time: %s",
+        "now": "Tiempo objetivo: %s"
+      },
+      {
+        "id": "Prize: %s",
+        "now": "Premio: %s"
+      },
+      {
+        "id": "%s starts %d seconds after you.",
+        "now": "%s sale %d segundos después de ti."
+      },
+      {
+        "id": "Get every flag in any order, then return to the start.",
+        "now": "Recoge las banderas en cualquier orden y vuelve a la salida."
+      },
+      {
+        "id": "Race stopped",
+        "now": "Fin de la carrera"
+      },
+      {
+        "id": "Loop back to the green light.",
+        "now": "Da la vuelta y vuelve a la luz verde."
+      },
+      {
+        "id": "All flags home! Margin: %.1f s",
+        "now": "¡Todas las banderas! Margen: %.1f s"
+      },
+      {
+        "id": "First across: %s by %.1f s",
+        "now": "Primer puesto: %s por %.1f s"
+      },
+      {
+        "id": "Time's up. Race again?",
+        "now": "Se acabó el tiempo. ¿Otra carrera?"
+      },
+      {
+        "id": "First across: %s. Race again?",
+        "now": "Ganó %s. ¿Otra carrera?"
+      },
+      {
+        "id": "Hit Scoopies. Baskets add 1.",
+        "now": "Dale a los Scoopies. Cesta: +1"
+      },
+      {
+        "id": "Knock the cans off the crates",
+        "now": "Tira las latas de las cajas"
+      },
+      {
+        "id": "Bump beetles. Dodge ducks.",
+        "now": "Toca escarabajos. Esquiva patos."
+      },
+      {
+        "id": "Cross a boost mat to refill your boost.",
+        "now": "Pasa por una alfombrilla de turbo para recargarlo."
+      },
+      {
+        "id": "Pick a short route through all the flags and back.",
+        "now": "Traza una ruta corta que pase por todas las banderas y vuelva a la salida."
+      },
+      {
+        "id": "Upgrade the Hover Sled for more speed.",
+        "now": "Mejora el Trineo flotante para ir más rápido."
+      },
+      {
+        "id": "Let go of boost before narrow gates. Boost again after.",
+        "now": "Suelta el turbo antes de las puertas estrechas y vuelve a usarlo al pasar."
+      },
+      {
+        "id": "Upgrade Hover Speed at the workbench to go faster.",
+        "now": "Mejora la Velocidad de flotación en el banco de trabajo para ir más rápido."
+      },
+      {
+        "id": "Upgrade the Boost Cell to make your boost last longer.",
+        "now": "Mejora la Celda de turbo para que el turbo dure más."
+      },
+      {
+        "id": "Turn early on ice. Let the sled slide.",
+        "now": "En el hielo, gira pronto y deja que el trineo se deslice."
+      },
+      {
+        "id": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+        "now": "Para las dos vueltas, mejora Velocidad de flotación y Celda de turbo."
+      }
+    ],
+    "fr": [
+      {
+        "id": "Bump a beetle for 1 point. A duck costs 1.",
+        "now": "Touche un scarabée pour gagner 1 point. Un canard t’en coûte 1."
+      },
+      {
+        "id": "Beetles to come: %d",
+        "now": "Scarabées à venir : %d"
+      },
+      {
+        "id": "All cans down! Unused throws: %d (+2 each)",
+        "now": "Toutes les boîtes à terre ! Lancers restants : %d (+2 par lancer)"
+      },
+      {
+        "id": "Hold {drop}, look at the target, then let go.",
+        "now": "Maintiens {drop}, regarde la cible puis relâche."
+      },
+      {
+        "id": "Game stopped",
+        "now": "Partie terminée"
+      },
+      {
+        "id": "Try again at the board.",
+        "now": "Reviens au panneau pour réessayer."
+      },
+      {
+        "id": "The goal is %d points. Try again?",
+        "now": "Objectif : %d points. Encore un essai ?"
+      },
+      {
+        "id": "Score: %d",
+        "now": "Score : %d"
+      },
+      {
+        "id": "Course blocked. Hexes left to clean: %d",
+        "now": "Piste bloquée. Hexagones à nettoyer : %d"
+      },
+      {
+        "id": "Board the mail boat to race here.",
+        "now": "Monte à bord du bateau postal pour cette course."
+      },
+      {
+        "id": "Target time: %s",
+        "now": "Temps visé : %s"
+      },
+      {
+        "id": "Prize: %s",
+        "now": "À gagner : %s"
+      },
+      {
+        "id": "%s starts %d seconds after you.",
+        "now": "%s part %d secondes après toi."
+      },
+      {
+        "id": "Get every flag in any order, then return to the start.",
+        "now": "Prends tous les drapeaux dans l’ordre que tu veux, puis reviens au départ."
+      },
+      {
+        "id": "Race stopped",
+        "now": "Course terminée"
+      },
+      {
+        "id": "Loop back to the green light.",
+        "now": "Reviens à la lumière verte."
+      },
+      {
+        "id": "All flags home! Margin: %.1f s",
+        "now": "Tous les drapeaux ! Marge : %.1f s"
+      },
+      {
+        "id": "First across: %s by %.1f s",
+        "now": "Victoire de %s avec %.1f s d’avance"
+      },
+      {
+        "id": "Time's up. Race again?",
+        "now": "Temps écoulé. Une autre course ?"
+      },
+      {
+        "id": "First across: %s. Race again?",
+        "now": "Victoire de %s. Une autre course ?"
+      },
+      {
+        "id": "Hit Scoopies. Baskets add 1.",
+        "now": "Touche les Scoopies. Panier : +1"
+      },
+      {
+        "id": "Knock the cans off the crates",
+        "now": "Fais tomber les boîtes des caisses"
+      },
+      {
+        "id": "Bump beetles. Dodge ducks.",
+        "now": "Scarabée : +1. Canard : -1."
+      },
+      {
+        "id": "Cross a boost mat to refill your boost.",
+        "now": "Passe sur un tapis de turbo pour refaire le plein."
+      },
+      {
+        "id": "Pick a short route through all the flags and back.",
+        "now": "Trouve un trajet court par tous les drapeaux et reviens au départ."
+      },
+      {
+        "id": "Upgrade the Hover Sled for more speed.",
+        "now": "Améliore le Traîneau volant pour aller plus vite."
+      },
+      {
+        "id": "Let go of boost before narrow gates. Boost again after.",
+        "now": "Relâche le turbo avant les portes étroites. Relance-le après."
+      },
+      {
+        "id": "Upgrade Hover Speed at the workbench to go faster.",
+        "now": "Augmente la Vitesse de vol à l’établi."
+      },
+      {
+        "id": "Upgrade the Boost Cell to make your boost last longer.",
+        "now": "Avec une meilleure Cellule de turbo, le turbo dure plus longtemps."
+      },
+      {
+        "id": "Turn early on ice. Let the sled slide.",
+        "now": "Sur la glace, tourne tôt et laisse glisser le traîneau."
+      },
+      {
+        "id": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+        "now": "Pour les deux tours, améliore la Vitesse de vol et la Cellule de turbo."
+      }
+    ],
+    "pt_BR": [
+      {
+        "id": "Bump a beetle for 1 point. A duck costs 1.",
+        "now": "Bata num besouro para ganhar 1 ponto. Um pato tira 1."
+      },
+      {
+        "id": "Beetles to come: %d",
+        "now": "Besouros por aparecer: %d"
+      },
+      {
+        "id": "All cans down! Unused throws: %d (+2 each)",
+        "now": "Todas as latas no chão! Arremessos restantes: %d (+2 por arremesso)"
+      },
+      {
+        "id": "Hold {drop}, look at the target, then let go.",
+        "now": "Segure {drop}, olhe para o alvo e solte."
+      },
+      {
+        "id": "Game stopped",
+        "now": "Fim da partida"
+      },
+      {
+        "id": "Try again at the board.",
+        "now": "Volte à placa para tentar de novo."
+      },
+      {
+        "id": "The goal is %d points. Try again?",
+        "now": "Meta: %d pontos. Mais uma vez?"
+      },
+      {
+        "id": "Score: %d",
+        "now": "Pontos: %d"
+      },
+      {
+        "id": "Course blocked. Hexes left to clean: %d",
+        "now": "Pista bloqueada. Hexágonos para limpar: %d"
+      },
+      {
+        "id": "Board the mail boat to race here.",
+        "now": "Suba no barco do correio para disputar a corrida."
+      },
+      {
+        "id": "Target time: %s",
+        "now": "Tempo-alvo: %s"
+      },
+      {
+        "id": "Prize: %s",
+        "now": "Prêmio: %s"
+      },
+      {
+        "id": "%s starts %d seconds after you.",
+        "now": "%s sai %d segundos depois de você."
+      },
+      {
+        "id": "Get every flag in any order, then return to the start.",
+        "now": "Pegue todas as bandeiras em qualquer ordem e volte à largada."
+      },
+      {
+        "id": "Race stopped",
+        "now": "Fim da corrida"
+      },
+      {
+        "id": "Loop back to the green light.",
+        "now": "Dê a volta e passe pela luz verde."
+      },
+      {
+        "id": "All flags home! Margin: %.1f s",
+        "now": "Todas as bandeiras! Margem: %.1f s"
+      },
+      {
+        "id": "First across: %s by %.1f s",
+        "now": "Primeiro lugar: %s por %.1f s"
+      },
+      {
+        "id": "Time's up. Race again?",
+        "now": "O tempo acabou. Outra corrida?"
+      },
+      {
+        "id": "First across: %s. Race again?",
+        "now": "Vitória de %s. Outra corrida?"
+      },
+      {
+        "id": "Hit Scoopies. Baskets add 1.",
+        "now": "Acerte os Scoopies. Cesta: +1"
+      },
+      {
+        "id": "Knock the cans off the crates",
+        "now": "Derrube as latas dos caixotes"
+      },
+      {
+        "id": "Bump beetles. Dodge ducks.",
+        "now": "Toque nos besouros. Evite patos."
+      },
+      {
+        "id": "Cross a boost mat to refill your boost.",
+        "now": "Passe por um tapete de turbo para recarregar."
+      },
+      {
+        "id": "Pick a short route through all the flags and back.",
+        "now": "Trace um caminho curto por todas as bandeiras e volte à largada."
+      },
+      {
+        "id": "Upgrade the Hover Sled for more speed.",
+        "now": "Melhore o Trenó flutuante para ganhar velocidade."
+      },
+      {
+        "id": "Let go of boost before narrow gates. Boost again after.",
+        "now": "Solte o turbo antes dos portões estreitos. Use-o de novo depois."
+      },
+      {
+        "id": "Upgrade Hover Speed at the workbench to go faster.",
+        "now": "Melhore a Velocidade de voo na bancada para ir mais rápido."
+      },
+      {
+        "id": "Upgrade the Boost Cell to make your boost last longer.",
+        "now": "Melhore a Célula de turbo para o turbo durar mais."
+      },
+      {
+        "id": "Turn early on ice. Let the sled slide.",
+        "now": "No gelo, vire cedo e deixe o trenó deslizar."
+      },
+      {
+        "id": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+        "now": "Para as duas voltas, melhore a Velocidade de voo e a Célula de turbo."
+      }
+    ],
+    "ja": [
+      {
+        "id": "Bump a beetle for 1 point. A duck costs 1.",
+        "now": "虫にぶつかると1点。アヒルは1点引かれるよ。"
+      },
+      {
+        "id": "Beetles to come: %d",
+        "now": "これから出る虫：%d"
+      },
+      {
+        "id": "All cans down! Unused throws: %d (+2 each)",
+        "now": "缶をぜんぶ落とした！ 残り%d投（1投につき＋2点）"
+      },
+      {
+        "id": "Hold {drop}, look at the target, then let go.",
+        "now": "{drop}を押したままねらいを定めて、離そう。"
+      },
+      {
+        "id": "Game stopped",
+        "now": "ゲーム終了"
+      },
+      {
+        "id": "Try again at the board.",
+        "now": "看板に戻るとまた遊べるよ。"
+      },
+      {
+        "id": "The goal is %d points. Try again?",
+        "now": "目標は%d点。もう一回？"
+      },
+      {
+        "id": "Score: %d",
+        "now": "得点：%d点"
+      },
+      {
+        "id": "Course blocked. Hexes left to clean: %d",
+        "now": "コースのゴミを片づけよう。あと%dマス"
+      },
+      {
+        "id": "Board the mail boat to race here.",
+        "now": "郵便船に乗ってレースに出よう。"
+      },
+      {
+        "id": "Target time: %s",
+        "now": "目標タイム：%s"
+      },
+      {
+        "id": "Prize: %s",
+        "now": "賞品：%s"
+      },
+      {
+        "id": "%s starts %d seconds after you.",
+        "now": "%sは%d秒後にスタート。"
+      },
+      {
+        "id": "Get every flag in any order, then return to the start.",
+        "now": "好きな順に旗を全部集めて、スタートに戻ろう。"
+      },
+      {
+        "id": "Race stopped",
+        "now": "レース終了"
+      },
+      {
+        "id": "Loop back to the green light.",
+        "now": "緑の光まで戻って通り直そう。"
+      },
+      {
+        "id": "All flags home! Margin: %.1f s",
+        "now": "旗を全部集めた！ タイム差：%.1f秒"
+      },
+      {
+        "id": "First across: %s by %.1f s",
+        "now": "先にゴールしたのは%s。差は%.1f秒"
+      },
+      {
+        "id": "Time's up. Race again?",
+        "now": "時間切れ。もう一度走る？"
+      },
+      {
+        "id": "First across: %s. Race again?",
+        "now": "%sがゴール。もう一度走る？"
+      },
+      {
+        "id": "Hit Scoopies. Baskets add 1.",
+        "now": "Scoopieをねらおう。かごは＋1点"
+      },
+      {
+        "id": "Knock the cans off the crates",
+        "now": "箱の上の缶を落とそう"
+      },
+      {
+        "id": "Bump beetles. Dodge ducks.",
+        "now": "虫にぶつかってアヒルをよけよう"
+      },
+      {
+        "id": "Cross a boost mat to refill your boost.",
+        "now": "加速マットに乗ると加速が満タンになるよ。"
+      },
+      {
+        "id": "Pick a short route through all the flags and back.",
+        "now": "旗を全部集めてスタートに戻る近道を探そう。"
+      },
+      {
+        "id": "Upgrade the Hover Sled for more speed.",
+        "now": "ホバーそりを強化すると、もっと速くなるよ。"
+      },
+      {
+        "id": "Let go of boost before narrow gates. Boost again after.",
+        "now": "せまいゲートの手前で加速をやめて、通ったらまた加速しよう。"
+      },
+      {
+        "id": "Upgrade Hover Speed at the workbench to go faster.",
+        "now": "作業台で「ホバーの速さ」を上げてみよう。"
+      },
+      {
+        "id": "Upgrade the Boost Cell to make your boost last longer.",
+        "now": "加速セルを強化すると加速が長持ちするよ。"
+      },
+      {
+        "id": "Turn early on ice. Let the sled slide.",
+        "now": "氷の上では早めに曲がって、そりをすべらせよう。"
+      },
+      {
+        "id": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+        "now": "2周にそなえて「ホバーの速さ」と加速セルを強化しよう。"
+      }
+    ],
+    "zh_CN": [
+      {
+        "id": "Bump a beetle for 1 point. A duck costs 1.",
+        "now": "撞到甲虫加 1 分，撞到鸭子扣 1 分。"
+      },
+      {
+        "id": "Beetles to come: %d",
+        "now": "还没出现的甲虫：%d"
+      },
+      {
+        "id": "All cans down! Unused throws: %d (+2 each)",
+        "now": "罐子全倒了！剩余投掷次数：%d（每次加 2 分）"
+      },
+      {
+        "id": "Hold {drop}, look at the target, then let go.",
+        "now": "按住 {drop}，看向目标，再松开。"
+      },
+      {
+        "id": "Game stopped",
+        "now": "游戏已结束"
+      },
+      {
+        "id": "Try again at the board.",
+        "now": "回到告示牌前就能再试一次。"
+      },
+      {
+        "id": "The goal is %d points. Try again?",
+        "now": "目标是 %d 分。再试一次？"
+      },
+      {
+        "id": "Score: %d",
+        "now": "得分：%d"
+      },
+      {
+        "id": "Course blocked. Hexes left to clean: %d",
+        "now": "赛道被堵住了，还要清理 %d 格"
+      },
+      {
+        "id": "Board the mail boat to race here.",
+        "now": "登上邮船就能参加这场比赛。"
+      },
+      {
+        "id": "Target time: %s",
+        "now": "目标时间：%s"
+      },
+      {
+        "id": "Prize: %s",
+        "now": "奖品：%s"
+      },
+      {
+        "id": "%s starts %d seconds after you.",
+        "now": "%s 比你晚 %d 秒出发。"
+      },
+      {
+        "id": "Get every flag in any order, then return to the start.",
+        "now": "按任意顺序集齐旗子，再回到起点。"
+      },
+      {
+        "id": "Race stopped",
+        "now": "比赛已结束"
+      },
+      {
+        "id": "Loop back to the green light.",
+        "now": "绕回去，穿过绿光。"
+      },
+      {
+        "id": "All flags home! Margin: %.1f s",
+        "now": "旗子收齐了！时间差：%.1f 秒"
+      },
+      {
+        "id": "First across: %s by %.1f s",
+        "now": "%s 先到终点，领先 %.1f 秒"
+      },
+      {
+        "id": "Time's up. Race again?",
+        "now": "时间到了。再比一次？"
+      },
+      {
+        "id": "First across: %s. Race again?",
+        "now": "%s 已到终点。再比一次？"
+      },
+      {
+        "id": "Hit Scoopies. Baskets add 1.",
+        "now": "击中 Scoopie，入篮再加 1 分"
+      },
+      {
+        "id": "Knock the cans off the crates",
+        "now": "把罐子从木箱上打下来"
+      },
+      {
+        "id": "Bump beetles. Dodge ducks.",
+        "now": "撞甲虫，躲开鸭子"
+      },
+      {
+        "id": "Cross a boost mat to refill your boost.",
+        "now": "经过加速垫就能充满加速能量。"
+      },
+      {
+        "id": "Pick a short route through all the flags and back.",
+        "now": "找条近路，经过所有旗子再回到起点。"
+      },
+      {
+        "id": "Upgrade the Hover Sled for more speed.",
+        "now": "升级悬浮雪橇就能跑得更快。"
+      },
+      {
+        "id": "Let go of boost before narrow gates. Boost again after.",
+        "now": "过窄门前松开加速，穿过后再加速。"
+      },
+      {
+        "id": "Upgrade Hover Speed at the workbench to go faster.",
+        "now": "在工作台升级悬浮速度，跑得更快。"
+      },
+      {
+        "id": "Upgrade the Boost Cell to make your boost last longer.",
+        "now": "升级加速电池，延长加速时间。"
+      },
+      {
+        "id": "Turn early on ice. Let the sled slide.",
+        "now": "冰面上要提前转弯，让雪橇滑过去。"
+      },
+      {
+        "id": "For two laps, try upgrading Hover Speed and the Boost Cell.",
+        "now": "比赛有两圈，可以先升级悬浮速度和加速电池。"
+      }
+    ]
+  }
+}
