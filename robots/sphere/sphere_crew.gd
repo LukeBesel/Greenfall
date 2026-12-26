@@ -923,6 +923,11 @@ func _stop(u: Dictionary) -> void:
 		(u["rec"] as Dictionary)["path"] = []
 
 
+## A new order and a saved one use the same yard limits, including the route home for bales.
+func dispatch_reaches(job: String, hub: int, cell: int, survey: Dictionary) -> bool:
+	return _local_cell(hub, cell, region_m() + 60.0, survey) and (job != "clean" or can_haul(hub, cell))
+
+
 ## Preflight before releasing the current job, its progress or its claim.
 ## `manual` (the player's dispatch): a new stroke on its zone does not cancel it.
 func order(u: Dictionary, cell: int, manual: bool = true) -> void:
@@ -4584,6 +4589,8 @@ func to_dict() -> Dictionary:
 			"role": u["role"], "unit_rate": 0.0 if u["role"] in CrewTending.ROLES else by_tier[u["tier"]][0],
 			"efficiency": by_tier[u["tier"]][1],
 			"heading": [h.x, h.y, h.z], "hopper": u["hopper"], "carry": (u["carry"] as Array).duplicate(), "log": (u["log"] as Dictionary).duplicate()})
+		if u.has("ordered") and u["ordered"] == u["job"] and u["mode"] in ["go", "work"]:
+			list[-1]["ordered"] = u["ordered"]  # keep the player's target, rebuild the route on Continue
 		if u.has("water"):
 			list[-1]["water"] = u["water"]
 		if u.has("manual_raw"):
@@ -4649,10 +4656,11 @@ func from_dict(d: Dictionary) -> void:
 			if str(k).is_valid_int() and int(k) >= 0 and int(k) < grid.cell_count() and a is Array and (a as Array).size() == 2:
 				_left[int(k)] = [float(a[0]), float(a[1])]
 	# One empty number in an older or damaged save must not cost every robot and bale after it.
-	var empty: int = SaveNumbers.fill(d.get("robots")) + SaveNumbers.fill(d.get("bales"))
-	if empty > 0:
-		push_warning("[save] %d empty numbers in the crew are read as 0" % empty)
+	var empty: int = SaveNumbers.fill(d.get("bales"))
+	var orders: Dictionary = {}
 	for r: Dictionary in d.get("robots", []):
+		var target: Variant = r.get("ordered")  # before fill: a null order must never become cell zero
+		empty += SaveNumbers.fill(r)
 		var dv: Array = r.get("dir", [0, 1, 0])
 		var dir := Vector3(float(dv[0]), float(dv[1]), float(dv[2])).normalized()
 		if dir == Vector3.ZERO:
@@ -4685,6 +4693,11 @@ func from_dict(d: Dictionary) -> void:
 		var lg: Dictionary = r.get("log", {})
 		for k: String in LOG_KEYS:
 			u["log"][k] = float(lg.get(k, 0.0))
+		if (target is int or target is float) and target >= 0 and target < grid.cell_count() and target == int(target):
+			if stype == rtype and r.get("role") == u["role"]:
+				orders[u["slot"]] = int(target)
+	if empty > 0:
+		push_warning("[save] %d empty numbers in the crew are read as 0" % empty)
 	for b: Dictionary in d.get("bales", []):
 		_bale_seq += 1
 		var dv: Array = b.get("dir", [])
@@ -4741,3 +4754,16 @@ func from_dict(d: Dictionary) -> void:
 		for c: Variant in finished:
 			if (c is int or c is float) and (zones.get("clean", {}) as Dictionary).has(int(c)):
 				_pending_area[int(c)] = true
+	# The roster and paint are complete. Recheck work and let order() take the claim only
+	# after it finds a fresh route from this worker's saved position.
+	for slot: int in orders:
+		var worker: Dictionary = units[slot]
+		var cell: int = orders[slot]
+		var job: String = worker["role"]
+		var hub: int = worker["hub"]
+		if hub < 0 or hub >= grid.cell_count() or job == "haul" or not (worker["carry"] as Array).is_empty():
+			continue
+		if not wants(job, cell) or is_claimed(cell):
+			continue
+		if dispatch_reaches(job, hub, cell, _survey_for(hub) if job == "clean" else {}):
+			order(worker, cell)

@@ -297,75 +297,75 @@ msgstr "Panel táctil"
 msgid "Paddle 1"
 msgstr "Paleta 1"
 
-#: autoload/Settings.gd:1335
+#: autoload/Settings.gd:1336
 msgid "LMB"
 msgstr "Clic izq."
 
-#: autoload/Settings.gd:1336
+#: autoload/Settings.gd:1337
 msgid "RMB"
 msgstr "Clic der."
 
-#: autoload/Settings.gd:1337
+#: autoload/Settings.gd:1338
 msgid "MMB"
 msgstr "Clic central"
 
-#: autoload/Settings.gd:1338
+#: autoload/Settings.gd:1339
 msgid "Wheel up"
 msgstr "Rueda arriba"
 
-#: autoload/Settings.gd:1339
+#: autoload/Settings.gd:1340
 msgid "Wheel down"
 msgstr "Rueda abajo"
 
-#: autoload/Settings.gd:1340
+#: autoload/Settings.gd:1341
 msgid "Mouse %d"
 msgstr "Ratón %d"
 
-#: autoload/Settings.gd:1342 ui/pad_glyphs.gd:104
+#: autoload/Settings.gd:1343 ui/pad_glyphs.gd:104
 msgid "Button %d"
 msgstr "Botón %d"
 
-#: autoload/Settings.gd:1347
+#: autoload/Settings.gd:1348
 msgid "LS left"
 msgstr "LS izquierda"
 
-#: autoload/Settings.gd:1347
+#: autoload/Settings.gd:1348
 msgid "LS right"
 msgstr "LS derecha"
 
-#: autoload/Settings.gd:1348
+#: autoload/Settings.gd:1349
 msgid "LS up"
 msgstr "LS arriba"
 
-#: autoload/Settings.gd:1348
+#: autoload/Settings.gd:1349
 msgid "LS down"
 msgstr "LS abajo"
 
-#: autoload/Settings.gd:1349
+#: autoload/Settings.gd:1350
 msgid "RS left"
 msgstr "RS izquierda"
 
-#: autoload/Settings.gd:1349
+#: autoload/Settings.gd:1350
 msgid "RS right"
 msgstr "RS derecha"
 
-#: autoload/Settings.gd:1350
+#: autoload/Settings.gd:1351
 msgid "RS up"
 msgstr "RS arriba"
 
-#: autoload/Settings.gd:1350
+#: autoload/Settings.gd:1351
 msgid "RS down"
 msgstr "RS abajo"
 
-#: autoload/Settings.gd:1385
+#: autoload/Settings.gd:1386
 msgid "Right-click"
 msgstr "Clic derecho"
 
-#: autoload/Settings.gd:1389 ui/mouse_bar.gd:12
+#: autoload/Settings.gd:1390 ui/mouse_bar.gd:12
 msgid "Bale"
 msgstr "Prensar"
 
-#: autoload/Settings.gd:1390
+#: autoload/Settings.gd:1391
 msgid "%s or %s"
 msgstr "%s o %s"
 
@@ -7815,15 +7815,15 @@ msgstr "Ningún robot libre puede llegar ahí. Prueba con un hexágono más cerc
 msgid "Robots heading there or working: %d"
 msgstr "Robots en camino o trabajando allí: %d"
 
-#: robots/sphere/sphere_crew.gd:2582
+#: robots/sphere/sphere_crew.gd:2587
 msgid "%s is free! Back to work."
 msgstr "¡%s está libre! A trabajar."
 
-#: robots/sphere/sphere_crew.gd:2604
+#: robots/sphere/sphere_crew.gd:2609
 msgid "%s is stuck in sand! Press {open_juno}, choose Robots and walk to Help."
 msgstr "¡%s se ha atascado en la arena! Pulsa {open_juno}, elige Robots y ve a Ayuda."
 
-#: robots/sphere/sphere_crew.gd:2604
+#: robots/sphere/sphere_crew.gd:2609
 msgid "%s is stuck in mud! Press {open_juno}, choose Robots and walk to Help."
 msgstr "¡%s se ha atascado en el barro! Pulsa {open_juno}, elige Robots y ve a Ayuda."
 
@@ -8994,7 +8994,7 @@ msgstr "Señal %d%%. WREN ya puede hablarte."
 msgid "Signal %d%%. WREN is clearer now."
 msgstr "Señal %d%%. Ahora se oye mejor a WREN."
 
-#: story/story_pause.gd:30 ui/tunes_picker.gd:628
+#: story/story_pause.gd:30 ui/tunes_picker.gd:639
 msgid "Paused"
 msgstr "En pausa"
 
@@ -9512,7 +9512,7 @@ msgstr "Se desbloquea tras %d encargos"
 
 #: systems/contracts.gd:632 ui/glim_panel.gd:511 ui/glim_panel.gd:803
 #: ui/holo_frame.gd:145 ui/list_detail.gd:996 ui/locker_tab.gd:17
-#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:913
+#: ui/pinned_goal.gd:156 ui/tunes_picker.gd:924
 msgid "Locked"
 msgstr "Bloqueado"
 
@@ -9699,63 +9699,63 @@ msgstr "al oeste"
 msgid "north-west"
 msgstr "al noroeste"
 
-#: systems/events.gd:660 systems/lumi_level.gd:251
+#: systems/events.gd:679 systems/lumi_level.gd:251
 msgid "+%d seeds"
 msgstr "+%d semillas"
 
-#: systems/events.gd:810
+#: systems/events.gd:829
 msgid "%d pieces of trash left around the crate"
 msgstr "Quedan %d trozos de basura alrededor de la caja"
 
-#: systems/events.gd:835
+#: systems/events.gd:854
 msgid "Supply crate opened: %s"
 msgstr "Caja de suministros abierta: %s"
 
-#: systems/events.gd:837
+#: systems/events.gd:856
 msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
 msgstr "La baliza de la caja se ha apagado y un dron se la ha llevado de vuelta arriba. Ya vendrá otra."
 
-#: systems/events.gd:924
+#: systems/events.gd:943
 msgid "The rain moves on. It washed up: %s"
 msgstr "La lluvia se aleja. Ha dejado al descubierto: %s"
 
-#: systems/events.gd:954 systems/events.gd:1003
+#: systems/events.gd:973 systems/events.gd:1022
 msgid "E   fix %s's hiccup"
 msgstr "E   quitar el hipo a %s"
 
-#: systems/events.gd:1045 systems/events.gd:1076
+#: systems/events.gd:1064 systems/events.gd:1095
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:1047 systems/events.gd:1078
+#: systems/events.gd:1066 systems/events.gd:1097
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "A %s se le ha pasado el hipo solo. Parece avergonzado."
 
-#: systems/events.gd:1088 systems/events.gd:1100
+#: systems/events.gd:1107 systems/events.gd:1119
 msgid "%s is fixed and back to work. %s"
 msgstr "%s está reparado y vuelve al trabajo. %s"
 
-#: systems/events.gd:1168
+#: systems/events.gd:1196
 msgid "Wildlife Visit: %s"
 msgstr "Visita de fauna: %s"
 
-#: systems/events.gd:1169
+#: systems/events.gd:1197
 msgid "E   take a photo of the %s"
 msgstr "E   hacer una foto: %s"
 
-#: systems/events.gd:1210
+#: systems/events.gd:1238
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:1213
+#: systems/events.gd:1241
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s se ha marchado. Volverá por algún rincón verde."
 
-#: systems/events.gd:1243
+#: systems/events.gd:1271
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "¡Clic! %s ya está en tu Colección. %s"
 
-#: systems/events.gd:1243
+#: systems/events.gd:1271
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "¡Clic! Otra foto preciosa: %s. %s"
 
@@ -11424,7 +11424,7 @@ msgid "Fly"
 msgstr "Volar"
 
 #: tools/walk_pad_title.gd:141 tools/walk_pad_title.gd:142 ui/main_menu.gd:499
-#: ui/profile_picker.gd:358 ui/tunes_picker.gd:624
+#: ui/profile_picker.gd:358 ui/tunes_picker.gd:635
 msgid "Play"
 msgstr "Jugar"
 
@@ -12331,8 +12331,8 @@ msgstr "Estadísticas"
 msgid "Curiosities"
 msgstr "Curiosidades"
 
-#: ui/codex_screen.gd:24 ui/tunes_picker.gd:442 ui/tunes_picker.gd:508
-#: ui/tunes_picker.gd:630
+#: ui/codex_screen.gd:24 ui/tunes_picker.gd:453 ui/tunes_picker.gd:519
+#: ui/tunes_picker.gd:641
 msgid "Collection"
 msgstr "Colección"
 
@@ -12761,11 +12761,11 @@ msgstr "Bonus por paca"
 msgid "NEW DESIGN UNLOCKED"
 msgstr "NUEVO DISEÑO DESBLOQUEADO"
 
-#: ui/design_toast.gd:75 ui/tunes_picker.gd:960
+#: ui/design_toast.gd:75 ui/tunes_picker.gd:971
 msgid "Wear it at the Locker"
 msgstr "Póntelo en la Taquilla"
 
-#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:624
+#: ui/disc_row.gd:32 ui/scratched_cd_ui.gd:100 ui/tunes_picker.gd:635
 msgid "1 PLAY"
 msgstr "1 USO"
 
@@ -12826,7 +12826,7 @@ msgstr "Usa el reproductor de la base o instala la mejora de música de Juno."
 msgid "Hidden under the trash in %s"
 msgstr "Escondido bajo la basura en %s"
 
-#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:600
+#: ui/extras_cd_list.gd:43 ui/tunes_picker.gd:611
 msgid "Found on %s"
 msgstr "Se encuentra en %s"
 
@@ -12858,11 +12858,11 @@ msgstr "Sonando: %s de %s"
 msgid "CD CASE  ·  SCRATCHED, ONE PLAY EACH  ·  %d / %d"
 msgstr "ESTUCHE  ·  RAYADOS, UNA ESCUCHA CADA UNO  ·  %d / %d"
 
-#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:737
+#: ui/extras_cd_list.gd:124 ui/tunes_picker.gd:748
 msgid "Play once: %s"
 msgstr "Escuchar una vez: %s"
 
-#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:628
+#: ui/extras_cd_list.gd:131 ui/tunes_picker.gd:639
 msgid "NOW PLAYING"
 msgstr "SONANDO AHORA"
 
@@ -13164,7 +13164,7 @@ msgstr "Aplicar"
 msgid "Design %d / %d"
 msgstr "Diseño %d / %d"
 
-#: ui/glim_panel.gd:511 ui/glim_panel.gd:680 ui/tunes_picker.gd:960
+#: ui/glim_panel.gd:511 ui/glim_panel.gd:680 ui/tunes_picker.gd:971
 msgid "Equipped"
 msgstr "Equipado"
 
@@ -13176,7 +13176,7 @@ msgstr "Equipar"
 msgid "Wear hat"
 msgstr "Poner sombrero"
 
-#: ui/glim_panel.gd:550 ui/glim_panel.gd:790 ui/tunes_picker.gd:923
+#: ui/glim_panel.gd:550 ui/glim_panel.gd:790 ui/tunes_picker.gd:934
 msgid "Remove hat"
 msgstr "Quitar sombrero"
 
@@ -13188,15 +13188,15 @@ msgstr "Sombrero anterior"
 msgid "Next hat"
 msgstr "Sombrero siguiente"
 
-#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:778
+#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:789
 msgid "Forward"
 msgstr "Hacia delante"
 
-#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:778
+#: ui/glim_panel.gd:599 ui/locker_cats.gd:182 ui/tunes_picker.gd:789
 msgid "Backward"
 msgstr "Hacia atrás"
 
-#: ui/glim_panel.gd:611 ui/tunes_picker.gd:911
+#: ui/glim_panel.gd:611 ui/tunes_picker.gd:922
 msgid "Find hats in the trash."
 msgstr "Busca sombreros entre la basura."
 
@@ -13225,7 +13225,7 @@ msgid "Shell"
 msgstr "Carcasa"
 
 #: ui/glim_panel.gd:743 ui/locker_editors.gd:14 ui/locker_editors.gd:15
-#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:934 ui/tunes_picker.gd:940
+#: ui/tunes_picker.gd:374 ui/tunes_picker.gd:945 ui/tunes_picker.gd:951
 msgid "Glow"
 msgstr "Brillo"
 
@@ -14928,7 +14928,7 @@ msgstr "Tu estuche de CD está lleno (%d)."
 msgid "Juno: I can play this just once. Listen now?"
 msgstr "Juno: Solo puedo ponerlo una vez. ¿Ahora?"
 
-#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:506 ui/tunes_picker.gd:590
+#: ui/scratched_cd_ui.gd:207 ui/tunes_picker.gd:517 ui/tunes_picker.gd:601
 msgid "A scratched CD breaks after one play."
 msgstr "Un CD rayado se rompe después de escucharlo una vez."
 
@@ -14936,11 +14936,11 @@ msgstr "Un CD rayado se rompe después de escucharlo una vez."
 msgid "Leave it here and come back later."
 msgstr "Déjalo aquí y vuelve más tarde."
 
-#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:720
+#: ui/scratched_cd_ui.gd:212 ui/tunes_picker.gd:731
 msgid "Turn up the volume to play this CD."
 msgstr "Sube el volumen para escuchar este CD."
 
-#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:720 ui/tunes_picker.gd:729
+#: ui/scratched_cd_ui.gd:214 ui/tunes_picker.gd:731 ui/tunes_picker.gd:740
 msgid "Wait for the current CD to finish."
 msgstr "Espera a que termine el CD que está sonando."
 
@@ -15982,29 +15982,29 @@ msgstr "Alas"
 msgid "%s / Esc  close"
 msgstr "%s / Esc  cerrar"
 
-#: ui/tunes_picker.gd:443 ui/tunes_picker.gd:508 ui/tunes_picker.gd:630
-#: ui/tunes_picker.gd:657
+#: ui/tunes_picker.gd:454 ui/tunes_picker.gd:519 ui/tunes_picker.gd:641
+#: ui/tunes_picker.gd:668
 msgid "Scratched"
 msgstr "Rayados"
 
-#: ui/tunes_picker.gd:499 ui/tunes_picker.gd:505
+#: ui/tunes_picker.gd:510 ui/tunes_picker.gd:516
 msgid "Find scratched CDs in the trash. Each has one play left."
 msgstr "Busca CD rayados entre la basura. A cada uno le queda una escucha."
 
-#: ui/tunes_picker.gd:505 ui/tunes_picker.gd:794 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: ui/tunes_picker.gd:516 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "Encuentra un CD"
 
-#: ui/tunes_picker.gd:594
+#: ui/tunes_picker.gd:605
 msgid "Somebody left this CD in the radio."
 msgstr "Alguien dejó este CD en la radio."
 
-#: ui/tunes_picker.gd:598
+#: ui/tunes_picker.gd:609
 msgid "Juno can play your collection anywhere."
 msgstr "Juno puede reproducir tu colección en cualquier lugar."
 
-#: ui/tunes_picker.gd:909
+#: ui/tunes_picker.gd:920
 msgid "Build the Locker at the workbench."
 msgstr "Construye la Taquilla en el banco de trabajo."
 

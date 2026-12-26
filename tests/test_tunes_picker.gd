@@ -184,3 +184,29 @@ func test_every_songs_name_and_credit_shows_in_full_in_every_language() -> void:
 			if by.autowrap_mode == TextServer.AUTOWRAP_OFF:
 				assert_lte(by.get_theme_font("font").get_string_size(by.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x, by.size.x, "%s: %s" % [code, by.text])
 	TranslationServer.set_locale(was)
+
+
+func test_closing_the_window_with_music_open_keeps_the_last_slider_value() -> void:
+	var path := "user://test_tunes_volume_%d.cfg" % OS.get_process_id()
+	var old_path := Settings.settings_path
+	var old_volume := Settings.songs_volume
+	var old_unsaved := Settings.unsaved
+	SafeCfg.remove(path)
+	Settings.settings_path = path
+	_picker._volume.value = 61
+	_picker._volume.value = 37
+	assert_false(FileAccess.file_exists(path), "dragging alone writes nothing")
+	_picker.notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
+	assert_true(_picker.is_open)
+	assert_true(FileAccess.file_exists(path))
+	Settings.songs_volume = 0.0
+	Settings.load_settings()
+	assert_almost_eq(Settings.songs_volume, 0.37, 0.000001)
+	SafeCfg.remove(path)
+	_picker.close()
+	assert_false(FileAccess.file_exists(path), "leaving Music does not write twice")
+	Settings.settings_path = old_path
+	Settings.songs_volume = old_volume
+	Settings.unsaved = old_unsaved
+	Audio.apply_volumes()
+	SafeCfg.remove(path)

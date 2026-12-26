@@ -205,3 +205,54 @@ func test_a_stroke_over_the_river_waits_for_the_bridge() -> void:
 	remove_child(crew)
 	crew.free()
 	yard.free_all()
+
+
+func test_continue_keeps_one_robots_dispatch_ahead_of_its_zone() -> void:
+	var p := _pond(5)
+	var crew: SphereCrew = p.crew
+	var target: int = p.shore[0]
+	_paint(crew, [p.shore[1]])
+	crew.spawn("scoopie", 0, HUB, HUB)
+	var chosen := crew.spawn("scoopie", 0, HUB, HUB)
+	var cmd: SphereCommand = autofree(SphereCommand.new())
+	cmd.crew = crew
+	cmd.grid = _g
+	assert_true(is_same(cmd.order_nearest(target, chosen), chosen))
+	crew.run_far(1.0, 0.5)
+	var en_route := crew.unit_dir(chosen)
+	assert_gt(en_route.distance_to(_g.centers[HUB]), 0.0)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	crew.from_dict(saved)
+	var same := crew.units[1]
+	assert_eq(int(same.get("ordered", -1)), target)
+	assert_eq(crew._claimed.get(target), same.name)
+	assert_lt(crew.unit_dir(same).distance_to(en_route), 0.00001, "no jump to either end")
+	assert_true(crew._has_goal(same))
+	crew.tick(0.25)
+	assert_eq(int(same.job), target, "a call to the painted zone waits for the direct order")
+	assert_eq(_paint_left(crew), [p.shore[1]])
+	assert_false(crew.to_dict()["robots"][0].has("ordered"), "an automatic assignment stays automatic")
+	saved["robots"][1].erase("ordered")
+	crew.from_dict(saved)
+	assert_eq(int(crew.units[1].job), -1, "old saves leave dispatch to the next tick")
+	assert_false(crew.is_claimed(target))
+
+
+func test_continue_rechecks_work_routes_and_claims_before_dispatch() -> void:
+	var p := _pond(5)
+	var crew: SphereCrew = p.crew
+	var target: int = p.shore[0]
+	crew.order(crew.spawn("scoopie", 0, HUB, HUB), target)
+	crew.spawn("scoopie", 0, HUB, HUB)
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(crew.to_dict()))
+	saved["robots"][1]["ordered"] = target
+	crew.from_dict(saved)
+	assert_eq(int(crew.units[0].job), target)
+	assert_eq(int(crew.units[1].job), -1, "only one cleaner can claim the same work")
+	crew.cells.set_junk(target, 0.0)
+	crew.cells.set_state(target, 1)
+	for stale: Variant in [target, p.island[0], -1, _g.cell_count(), 0.5, "broken", null]:
+		saved["robots"][1]["ordered"] = stale
+		crew.from_dict(saved)
+		assert_true(crew._claimed.is_empty(), "completed, unreachable or invalid work stays unclaimed")
+		assert_eq(int(crew.units[1].job), -1)

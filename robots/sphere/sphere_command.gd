@@ -865,9 +865,7 @@ func _send_closest(job: String, hub: int, workers: Array[Dictionary], area: Dict
 				continue
 			if grid.distance_m(here, cell) >= distance:
 				continue
-			if not crew._local_cell(hub, cell, crew.region_m() + 60.0, survey):
-				continue
-			if job == "clean" and not crew.can_haul(hub, cell):
+			if not crew.dispatch_reaches(job, hub, cell, survey):
 				continue
 			var d := crew.zone_dist_m(u, {cell: true})
 			if d < distance:

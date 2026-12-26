@@ -425,12 +425,23 @@ func _saved_event() -> Dictionary:
 			out[k] = active[k]
 	for k: String in ["pos", "goal"]:
 		if active.get(k) is Vector3:
-			var p: Vector3 = active[k]
-			out[k] = [p.x, p.y, p.z]
+			_save_point(out, k)
 	return out
 
 
-## Every frame of a running event: the time left and the counts in the save follow the event.
+## Reuse the JSON arrays while a visitor is walking. GameState copies them when it saves.
+func _save_point(rec: Dictionary, key: String) -> void:
+	var p: Vector3 = active[key]
+	var xyz: Variant = rec.get(key)
+	if xyz is Array and (xyz as Array).size() == 3:
+		xyz[0] = p.x
+		xyz[1] = p.y
+		xyz[2] = p.z
+	else:
+		rec[key] = [p.x, p.y, p.z]
+
+
+## Every frame of a running event: keep the time, counts and the visitor's walk current.
 func _keep_saved() -> void:
 	if active.is_empty():
 		return
@@ -440,6 +451,9 @@ func _keep_saved() -> void:
 		st["active"] = _saved_event()
 		return
 	rec["left"] = float(active["left"])
+	if active["id"] == "wildlife_visit":
+		_save_point(rec, "pos")
+		_save_point(rec, "goal")
 	for k: String in ["took", "landed"]:
 		if active.has(k):
 			rec[k] = active[k]
@@ -448,7 +462,12 @@ func _keep_saved() -> void:
 static func _saved_v3(rec: Dictionary, key: String, fallback: Vector3) -> Vector3:
 	var a: Variant = rec.get(key)
 	if a is Array and (a as Array).size() == 3:
-		return Vector3(float(a[0]), float(a[1]), float(a[2]))
+		for coord: Variant in a:
+			if not (coord is float or coord is int):
+				return fallback
+		var p := Vector3(float(a[0]), float(a[1]), float(a[2]))
+		if p.is_finite():
+			return p
 	return fallback
 
 
@@ -1107,6 +1126,16 @@ func _fix_hiccup() -> void:
 const VISIT_M: float = 120.0
 
 
+## Both ends of a walk belong near this hex. A missing or damaged goal means graze in place.
+func _visit_point(key: String, centre: Vector3, fallback: Vector3) -> Vector3:
+	var p := _saved_v3(_resume, key, fallback)
+	if p == fallback or (OrbitUp.on_globe() and p.is_zero_approx()):
+		return fallback
+	if OrbitUp.ground_dist(centre, p) > world.field.hex_size:
+		return fallback
+	return _gp(p)
+
+
 func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	var hl: HexLevels = world.get("hex_levels") as HexLevels
 	var need: int = int(d.get("requires", {}).get("hex_level", 4))
@@ -1148,8 +1177,7 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 			pick = a
 	var c: Vector3 = world.field.hex_center(best)
 	var at: Vector3 = _gp(c + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * world.field.hex_size * 0.35)
-	if _resume.get("pos") is Array:  # [v15qa] where it stood
-		at = _gp(_saved_v3(_resume, "pos", at))
+	at = _visit_point("pos", c, at)
 	var an: Node3D = EventProps.animal(str(pick.get("body", "fox")), Color.html(str(pick["color"])), Color.html(str(pick["glow"])))
 	add_child(an)
 	_keep(an)
@@ -1164,7 +1192,7 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	active["animal_body"] = str(pick.get("body", "fox"))
 	active["hex"] = best
 	active["pos"] = at
-	active["goal"] = at
+	active["goal"] = _visit_point("goal", c, at)
 	active["name"] = tr("Wildlife Visit: %s") % tr(str(pick["name"]))
 	world.interactables.register(an, 3.4, tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
 	return true
