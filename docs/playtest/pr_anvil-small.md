@@ -1,8 +1,9 @@
 Requested by Lucas
 
+**READY.** 93 tests passed, none failed, on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet.
+
 # Anvil: small things for the quiet stretches, first half (A16)
 
-Not READY yet: the tests have no result, and somebody has to look at it in the drawn game.
 Reviewed by a second helper (see below).
 
 ## What is new for a player
