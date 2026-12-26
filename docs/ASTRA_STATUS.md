@@ -46,5 +46,7 @@
 | G69 · goal-hands | `team/astra-goal-hands` | claimed | — | None, starting at `304086876` | Never rename a goal's id. A table in the PR: goal, when it was full, what it asks now | None |
 | G66 · garden-rests | `team/astra-garden-rests` | claimed | — | None, starting at `304086876` | A test: after a hex is full it is not visited; dirt, a new neighbour or a picked plant brings it back; the same plants come up in the same time as before; saves unchanged | None |
 | G67 · conveyor-once | `team/astra-conveyor-once` | claimed | — | None, starting at `304086876` | A test: the same number of cubes arrives in the same time at 15, 30 and 60 frames a second; none lost or paid twice | None |
+| G47 · finds-texts | `team/astra-finds-texts` | claimed | — | None, starting at `304086876` | Weakest thirty written new with six translations; ids unchanged | None |
+| G46 · lines-twice | `team/astra-lines-twice` | claimed | — | None, starting at `304086876` | A list of pairs; the weaker one written new | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
