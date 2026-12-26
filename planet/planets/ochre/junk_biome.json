@@ -9,7 +9,7 @@
   "hills": [0.9, 0.6, 0.4],
   "models": {
     "metal": [
-      {"id": "ochre_drill_bit", "vol": 1.2, "w": 2.0, "lie": 0.55},
+      {"id": "ochre_drill_bit", "field_model": "ochre_tricone", "field_lie": 0.54, "vol": 1.2, "w": 2.0, "lie": 0.55},
       {"id": "ochre_drill_rod", "vol": 1.4, "w": 1.6, "lie": 0.97},
       {"id": "ochre_bucket_tooth", "vol": 0.9, "w": 1.4, "lie": 0.85},
       {"id": "metal_jerrycan", "vol": 1.8, "w": 0.5, "lie": 0.5},

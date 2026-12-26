@@ -107,9 +107,48 @@ function haulReel(m) {
   if(m.near) m.tube([[486,17,326],[518,16,359],[544,21,367]],11,4,copper);
 }
 
+function tricone(m) {
+  // The pin sits in the dirt. Three angled journals carry the cutters.
+  // The front roller lost its last button and shows a dark socket.
+  if(m.far) {
+    m.turn([0,0,0],[[0,88],[119,92],[133,174],[221,179]],6,[iron,steel,teal]);
+    for(const [x,z] of ring(3,(x,z)=>[104*x,104*z]))
+      m.turn([x,212,z],[[0,85],[122,64]],4,iron,[],worn);
+    return;
+  }
+  const band=m.mid?[[0,79],[87,84],[87,95],[105,95],[115,164],[148,170],[163,170],[226,160]]:
+    [[0,83],[103,85],[118,163],[152,165],[227,166]];
+  m.turn([0,0,0],band,m.choose(6,6,8,9),m.mid?[iron,tin,rust,iron,teal,sun,teal]:[steel,iron,faded,teal],[],track);
+  if(m.near) {
+    for(let i=0;i<3;i++)m.drum([0,19+22*i,0],89,10,8,steel);
+  }
+  for(let i=0;i<3;i++)m.at([0,0,0],[0,i*120-22,0],()=>{
+    m.plate([0,0,0],[[97,165],[163,157],[199,244],[168,293],[129,281],[95,216]],
+      m.mid?90:110,i===2?rust:teal);
+    const crown=m.mid?[[0,65],[19,75],[68,54],[97,34]]:[[0,72],[95,45]];
+    m.at([101,212,0],[0,0,11],()=>{
+      m.turn([0,0,0],crown,m.mid?7:5,m.mid?[track,steel,iron]:iron,[],tin);
+      if(m.mid) {
+        for(let tooth=0;tooth<(m.near?4:3);tooth++){
+          const a=360*tooth/(m.near?4:3)+i*22;
+          m.at([0,0,0],[0,a,0],()=>{
+            m.box([49,74,0],[32,35,29],tooth%2?worn:tin,0,[0,0,-23]);
+          });
+        }
+        m.drum([0,99,0],22,i===1?7:29,5,i===1?pitch:worn);
+      }
+    });
+    if(m.near) {
+      m.drum([182,235,0],24,41,6,iron,axle,tin);
+      m.stamp([204,235,0],28,28,ink.bolt,tin,[0,90,0]);
+    }
+  });
+}
+
 const parts={
   ochre_ore_skip: oreSkip,
-  ochre_haul_reel: haulReel
+  ochre_haul_reel: haulReel,
+  ochre_tricone: tricone
 };
 
 const pack = models(parts);
