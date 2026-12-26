@@ -6191,31 +6191,31 @@ msgstr "Samen brauchen Erde, keine Straße und keine Plattform. Versuch es in de
 msgid "Seeds need soil, not road or the pad."
 msgstr "Samen brauchen Erde, keine Straße und keine Plattform."
 
-#: player/patch.gd:1443
+#: player/patch.gd:1446
 msgid "Your chest is empty. Pick up some trash first."
 msgstr "Dein Brustfach ist leer. Sammle zuerst etwas Müll auf."
 
-#: player/patch.gd:1505 ui/objective_card.gd:874
+#: player/patch.gd:1509 ui/objective_card.gd:874
 msgid "PERFECT BALE  %s"
 msgstr "PERFEKTER BALLEN  %s"
 
-#: player/patch.gd:1507
+#: player/patch.gd:1511
 msgid "OVERSTUFFED  %s"
 msgstr "ÜBERSTOPFT  %s"
 
-#: player/patch.gd:1509
+#: player/patch.gd:1513
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1513 ui/event_hud.gd:246 ui/event_hud.gd:423
+#: player/patch.gd:1517 ui/event_hud.gd:246 ui/event_hud.gd:423
 msgid "STREAK"
 msgstr "SERIE"
 
-#: player/patch.gd:1514 ui/lens_overlay.gd:72
+#: player/patch.gd:1518 ui/lens_overlay.gd:72
 msgid "BALE READY"
 msgstr "BALLEN FERTIG"
 
-#: player/patch.gd:1753
+#: player/patch.gd:1757
 msgid "Found: %s"
 msgstr "Gefunden: %s"
 
