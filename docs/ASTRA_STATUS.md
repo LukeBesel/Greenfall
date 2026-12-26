@@ -119,5 +119,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G128 · colour-blind | `team/astra-colour-blind` | claimed | — | None, starting at `bb76cdf78` | A table; a test per repair | None |
 | G123 · camera-pads | `team/astra-camera-pads` | claimed | — | None, starting at `bb76cdf78` | The table names base, piece and metres | None |
 | G120 · favours-count | `team/astra-favours-count` | claimed | — | None, starting at `bb76cdf78` | Test with one finished favour per planet | None |
+| G101 · marks-verdance | `team/astra-marks-verdance` | claimed | — | None, starting at `bb76cdf78` | All marks run in a test | None |
+| G130 · throw-line-place | `team/astra-throw-line-place` | claimed | — | None, starting at `bb76cdf78` | Six languages; yard game tests | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
