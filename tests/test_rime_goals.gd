@@ -141,7 +141,7 @@ func _open(g: Goals) -> Array:
 func test_a_landing_with_a_full_bag_finishes_none() -> void:
 	_land()
 	assert_gt((GameState.flags["treasures"] as Array).size(), 6, "keepsakes of the other planets came along")
-	assert_gt(_yard.fleet.robot_total(), 0, "and the robots of the landing")
+	assert_eq(_yard.fleet.robot_total(), 0, "a landing starts from nothing")
 	assert_true(Codex.is_unlocked("animals:gull"), "and the book, with animals met elsewhere")
 	var g := _goals()
 	assert_eq(g.chain.map(func(d: Dictionary) -> String: return str(d["id"])), _own().map(func(d: Dictionary) -> String: return str(d["id"])), "the card runs Rime's own goals")

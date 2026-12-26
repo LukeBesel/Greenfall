@@ -41632,7 +41632,7 @@ msgid "Robots now work in the outer shallows."
 msgstr ""
 
 #: data/wakes/tidewell.json:far_rig.chat[0].juno
-msgid "I'll draw the light beside us on my map."
+msgid "I want to draw the light beside us."
 msgstr ""
 
 #: planet/planets/rime/tales/hall.json:notes[0].title
