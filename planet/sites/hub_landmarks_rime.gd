@@ -66,6 +66,13 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 			_coldstore(m)
 		"hub_mess":
 			_mess(m)
+		"hub_halt":
+			# The road sign is 2.9 metres behind the cab on the plinth.
+			var plinth := p + Vector3(0, 0, 2.9)
+			plinth.y = site.ground_y(plinth.x, plinth.z) + 2.56
+			m.origin = plinth
+			m.axes = Basis(Vector3.UP, PI * 0.5)
+			_halt(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -396,3 +403,35 @@ static func _mess(m: Mount) -> void:
 	m.pipe(m.awake, "lamp_warm", Vector3(3.24, 11.48, 0), Vector3(3.24, 12.04, 0), 0.153, 6)
 	m.box(m.future, "cream", Vector3(2.66, 11.9, 0), Vector3(0.4, 0.36, 0.36))
 	m.pipe(m.fixed, "steel", Vector3(2.67, 9.17, -0.049), Vector3(2.67, 9.17, 0.341), 0.133)
+
+
+## Road Snowcat. A recovery winch and reeved shear legs on the road train's cab.
+static func _halt(m: Mount) -> void:
+	m.box(m.fixed, "dark", Vector3(-0.89, 2.71, -0.7), Vector3(0.18, 0.22, 1.9))
+	m.pipe(m.fixed, "orange", Vector3(-0.89, 2.73, -1.49), Vector3(-0.16, 4.19, -2.01), 0.082)
+	m.pipe(m.fixed, "steel", Vector3(-0.89, 2.73, 0.14), Vector3(-0.16, 4.19, -2.01), 0.059, 6)
+	m.box(m.fixed, "red", Vector3(-0.89, 2.82, -1.49), Vector3(0.28, 0.21, 0.3))
+	m.box(m.fixed, "steel", Vector3(-0.89, 3, -0.7), Vector3(0.11, 0.63, 0.48))
+	m.pipe(m.fixed, "navy", Vector3(-0.7, 3.1, -0.7), Vector3(-0.78, 3.1, -0.7), 0.402, 12)
+	m.box(m.fixed, "dark", Vector3(0.89, 2.71, -0.7), Vector3(0.18, 0.22, 1.9))
+	m.pipe(m.fixed, "orange", Vector3(0.89, 2.73, -1.49), Vector3(0.16, 4.19, -2.01), 0.082)
+	m.pipe(m.fixed, "steel", Vector3(0.89, 2.73, 0.14), Vector3(0.16, 4.19, -2.01), 0.059, 6)
+	m.box(m.fixed, "red", Vector3(0.89, 2.82, -1.49), Vector3(0.28, 0.21, 0.3))
+	m.box(m.fixed, "steel", Vector3(0.89, 3, -0.7), Vector3(0.11, 0.63, 0.48))
+	m.pipe(m.fixed, "navy", Vector3(0.7, 3.1, -0.7), Vector3(0.78, 3.1, -0.7), 0.402, 12)
+	m.pipe(m.fixed, "steel", Vector3(-1.03, 3.1, -0.7), Vector3(1.03, 3.1, -0.7), 0.126)
+	m.pipe(m.fixed, "rope", Vector3(-0.71, 3.1, -0.7), Vector3(0.71, 3.1, -0.7), 0.292, 14)
+	m.pipe(m.fixed, "timber2", Vector3(-0.42, 3.1, -0.7), Vector3(-0.373, 3.1, -0.7), 0.301, 14)
+	m.pipe(m.fixed, "timber2", Vector3(-0.24, 3.1, -0.7), Vector3(-0.193, 3.1, -0.7), 0.301, 14)
+	m.pipe(m.fixed, "timber2", Vector3(-0.06, 3.1, -0.7), Vector3(-0.013, 3.1, -0.7), 0.301, 14)
+	m.pipe(m.fixed, "timber2", Vector3(0.12, 3.1, -0.7), Vector3(0.167, 3.1, -0.7), 0.301, 14)
+	m.pipe(m.fixed, "timber2", Vector3(0.3, 3.1, -0.7), Vector3(0.347, 3.1, -0.7), 0.301, 14)
+	m.pipe(m.fixed, "timber2", Vector3(0.48, 3.1, -0.7), Vector3(0.527, 3.1, -0.7), 0.301, 14)
+	m.pipe(m.fixed, "rope", Vector3(0, 3.32, -0.56), Vector3(0, 4.31, -1.97), 0.036, 6)
+	m.pipe(m.fixed, "dark", Vector3(-0.25, 4.19, -2.01), Vector3(0.25, 4.19, -2.01), 0.164, 10)
+	m.pipe(m.fixed, "rope", Vector3(0, 3.12, -2.134), Vector3(0, 4.2, -2.134), 0.036, 6)
+	m.box(m.fixed, "ledger", Vector3(0, 3.23, -2.134), Vector3(0.27, 0.37, 0.17))
+	m.pipe(m.fixed, "steel", Vector3(0, 2.99, -2.194), Vector3(0, 2.99, -2.074), 0.126)
+	m.box(m.frozen, "snow", Vector3(-0.31, 3.361, -0.713), Vector3(0.69, 0.123, 0.37))
+	m.box(m.awake, "lamp_warm", Vector3(0, 3.24, -2.222), Vector3(0.152, 0.08, 0.021))
+	m.box(m.future, "cream", Vector3(0, 2.805, -1.49), Vector3(1.63, 0.162, 0.173))
