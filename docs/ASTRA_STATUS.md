@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 11:07 UTC
+26 December 2026 · 11:09 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -107,7 +107,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G106 · save-migration-tests | `team/astra-save-migration-tests` | claimed | — | None, starting at `9134fef06` | One test per step; propose, don't edit, what you find | None |
 | G107 · number-words | `team/astra-number-words` | claimed | — | None, starting at `8801e7101` | A table of screens; tests for 999, 1,000, 999,999 and 1e15 | None |
 | X03 · place-chat-reader | `team/astra-place-chat-reader` · [6119c99d3](https://github.com/LukeBesel/Greenfall/commit/6119c99d37e14f87a81b8dfe53b22e12d5273bba) | CODE READY | [#555](https://github.com/LukeBesel/Greenfall/pull/555) | Exact 11 m reach and live yard, 5,280 modeled eligibility cases and 10 persistence paths. Original 25 general calls retained. | Import, GUT and actual movement, save, return and both displays with #553 and #551. | Pair with #553 and keep #551 read_s. |
-| X04 · favour-hosts | `team/astra-favour-hosts` | claimed | — | None, starting at `8801e7101` | Keep TownClock, wrong-world, dormant and home behaviour. Standalone load without either optional package, then G98/G99 through PlanetHooks. | None |
+| X04 · favour-hosts | `team/astra-favour-hosts` · [e1784d53f](https://github.com/LukeBesel/Greenfall/commit/e1784d53f7718b4523f73877b80d87875df50ffa) | CODE READY | [#556](https://github.com/LukeBesel/Greenfall/pull/556) | 416 modeled cases, API and prior clock tests reread. Four new tests and UID. G98 parent and 1–6 mapping confirmed. | Actual G99 tip once available. Import, GUT, wake, first visit, flight, reload, travel and both displays. | Take with G98 and G99 for the in-game repairs. Both packages optional. |
 | G100 · evenings-verdance | `team/astra-evenings-verdance` | claimed | — | None, starting at `8801e7101` | As test_ochre_evenings.gd | None |
 | G103 · codex-new | `team/astra-codex-new` | claimed | — | None, starting at `8801e7101` | No empty page; six languages | None |
 | X05 · codex-discoveries | `team/astra-codex-discoveries` | claimed | — | None, starting at `8801e7101` | Handle absent companion data, all encounter triggers, saved records, and revisit across planets without revealing unseen pages. | None |
