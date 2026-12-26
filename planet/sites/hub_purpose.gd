@@ -329,11 +329,25 @@ func step_text(i: int, d: Dictionary) -> String:
 
 ## World transform of hub i's landmark foot and its top ({} until its town is built).
 func landmark(i: int) -> Dictionary:
+	return _resolve_landmark(i, false)
+
+
+## A line about the thing itself needs its model. Other callers can still use the point by the pad.
+func built_landmark(i: int) -> Dictionary:
+	return _resolve_landmark(i, true)
+
+
+func _resolve_landmark(i: int, require_model: bool) -> Dictionary:
 	var p: SitePrefab = sm.prefab(i)
 	if p == null or not p.is_built or not p.is_inside_tree():
 		return {}
+	if require_model and (p.is_queued_for_deletion() or not is_instance_valid(p.content)
+			or p.content.is_queued_for_deletion() or not p.content.is_visible_in_tree()):
+		return {}
 	if p.content:
 		for c: Node in p.content.get_children():
+			if require_model and (c.is_queued_for_deletion() or (c is Node3D and not (c as Node3D).is_visible_in_tree())):
+				continue
 			var dr: Variant = c.get("dressing")
 			if dr is StreetDressing and (dr as StreetDressing).is_inside_tree():
 				var info: Dictionary = (dr as StreetDressing).landmark_info()
@@ -360,6 +374,8 @@ func landmark(i: int) -> Dictionary:
 				var lm: Dictionary = c.get_meta("landmark")
 				var sx: Transform3D = (c as Node3D).global_transform
 				return {"pos": sx * (lm["pos"] as Vector3), "top": sx * (lm["top"] as Vector3), "up": sx.basis.y.normalized()}
+	if require_model:
+		return {}
 	var pad: Transform3D = sm.pad_xf(i)
 	var at: Vector3 = pad * Vector3(-9.0, 0.0, -6.0)
 	return {"pos": at, "top": at + pad.basis.y * 10.0, "up": pad.basis.y.normalized()}

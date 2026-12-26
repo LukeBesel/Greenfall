@@ -125,6 +125,8 @@ func _on_event_ended(id: String, handled: bool) -> void:
 ## Whether a tag from data/banter.json holds now.
 func tag(id: String) -> bool:
 	var lumi := _lumi()
+	if id.begins_with("near_"):
+		return _near_place(id, lumi)
 	match id:
 		"juno":
 			return Glim.is_found() and _juno() != null
@@ -153,6 +155,41 @@ func tag(id: String) -> bool:
 		"grounded":
 			return OrbitSites.grounded()
 	return float(_fresh.get(id, -1.0)) >= float(st()["t"])
+
+
+## A near_<planet>_<site> reaction belongs at the landmark's wake point, even after
+## it has been woken. Neither the rest of the yard nor a remembered visit counts.
+func _near_place(id: String, lumi: Patch) -> bool:
+	if not _live(world) or not _live(lumi):
+		return false
+	var sites := OrbitSites.of(world)
+	if not _live(sites) or not _live(sites.hop) or sites.hop.flying:
+		return false
+	var hub := sites.purpose
+	if not _live(hub) or hub.site < 0 or hub.planet != PlanetCfg.current:
+		return false
+	if id != "near_%s_%d" % [hub.planet, hub.site]:
+		return false
+	if not _live(hub.sm) or hub.sm != sites.sm or hub.sm.planet_id != hub.planet:
+		return false
+	# HubPurpose polls the frame. Don't talk about the previous hub between polls.
+	if not _live(sites.so) or not _live(sites.so.hub_frame) or sites.so.hub_frame.hub != hub.site:
+		return false
+	var mark: Dictionary = hub.built_landmark(hub.site)
+	return not mark.is_empty() and lumi.global_position.distance_to(mark["pos"]) <= HubPurpose.LANDMARK_REACH_M
+
+
+static func _live(node: Node) -> bool:
+	return is_instance_valid(node) and node.is_inside_tree() and not node.is_queued_for_deletion()
+
+
+## Only a place chat must keep fitting. A passing event can expire mid-joke.
+func _still_here(m: Dictionary) -> bool:
+	if m.has("when"):
+		for condition: String in m["when"]:
+			if condition.begins_with("near_"):
+				return fits(m)
+	return true
 
 
 ## A local chat stays on its own planet. The earlier Verdance moments
@@ -307,7 +344,7 @@ func _watch() -> void:
 # --- On screen ----------------------------------------------------------------------------------
 
 func play(m: Dictionary) -> void:
-	if m.is_empty():
+	if m.is_empty() or not _still_here(m):
 		return
 	playing = m
 	print("[banter] %s at %.0f s" % [m["id"], float(st()["t"])])
@@ -408,7 +445,7 @@ static func read_s(text: String) -> float:
 func _play(delta: float) -> void:
 	st()["t"] = float(st()["t"]) + delta
 	var bar := Subtitles.current
-	if not play_free() or not is_instance_valid(bar) or (not _bar_free(0.0) if _aside else bar.needs_bar()):
+	if not _still_here(playing) or not play_free() or not is_instance_valid(bar) or (not _bar_free(0.0) if _aside else bar.needs_bar()):
 		stop()
 		return
 	_shown += delta
