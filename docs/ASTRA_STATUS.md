@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 15:17 UTC
+26 December 2026 · 15:19 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -181,7 +181,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | G157 · calm-check | `team/astra-calm-check` | claimed | — | None, starting at `2a0d81b87` | Test: the state at the end is the same with and without | None |
 | G160 · arrival-lines | `team/astra-arrival-lines` | claimed | — | None, starting at `f80f017f9` | A table of old and new; each named thing exists at that base | None |
 | G196 · rime-between-bases | `team/astra-rime-between-bases` | claimed | — | None, starting at `f80f017f9` | A table: base, minute, what is there now, what could stand there, the file | None |
-| G193 · tv-reading-time | `team/astra-tv-reading-time` | claimed | — | None, starting at `f80f017f9` | Test: seven languages, three speeds, reduced motion; skipping still works | None |
+| G193 · tv-reading-time | `team/astra-tv-reading-time` · [72cf0eaa6](https://github.com/LukeBesel/Greenfall/commit/72cf0eaa602f895638805e33c47f4f3ea93a77fb) | CODE READY | [#628](https://github.com/LukeBesel/Greenfall/pull/628) | Two readers. Reproduced 26 early cuts. 2,268 source-model timing runs passed, including seven languages, three speeds, slow draws and Reduced motion. Four GUT tests written. | Godot import and TV, subtitle and Codex suites, live read/skip at both quality levels, reload and travel. No runner. | None |
 | G199 · camera-boards | `team/astra-camera-boards` | claimed | — | None, starting at `f80f017f9` | By site and builder line: height, width, does Lumi walk under it | None |
 | X08 · bin-after-flight | `team/astra-bin-after-flight` | claimed | — | None, starting at `0972f5e15` | Loose vs Baler, arriving with a carried bale, suppression when already served. Preserve bindings. | None |
 | G173 · tidewell-two-calls | `team/astra-tidewell-two-calls` | claimed | — | None, starting at `0972f5e15` | Test in seconds, after a load and after a flight | None |
