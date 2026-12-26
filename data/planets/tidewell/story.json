@@ -66,7 +66,17 @@
   },
   "juno": {
     "tw_pad": "Clear a little ground by the pad, Lumi. Then we listen.",
-    "tower": "This radio only plays the harbour's old call. A tower would let WREN through."
+    "tower": "This radio only plays the harbour's old call. A tower would let WREN through.",
+    "tw_dredger": "A Dredger lifts trash out of the water and leaves bales on the shore.",
+    "tw_haulbug": "The salt pans had carts for this once. A Haul Bug will do nicely.",
+    "tw_base3": "The pans can power more robots if you build the base up.",
+    "tw_crew10": "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind.",
+    "tw_dredger_3": "Three Dredgers can work the deep channel between the islands.",
+    "tw_base4": "The salt works ran three shifts once. Build it up and it can run ours.",
+    "tw_crew15": "Four hundred people used to work this harbour. Fifteen robots and you will have to do.",
+    "tw_dredger_4": "The dredging schedule called the kelp beds overburden. I call them a nursery.",
+    "tw_grove_3": "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you.",
+    "tw_grove_5": "Plant the first one and step back. The whole forest wants to help."
   },
   "answer": [
     "Sent. Listen, the masts are passing it on, island to island: someone is here.",

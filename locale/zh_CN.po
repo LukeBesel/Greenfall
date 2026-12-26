@@ -29771,6 +29771,46 @@ msgstr "Lumi，先把停机坪旁边清理一下。然后我们仔细听听。"
 msgid "This radio only plays the harbour's old call. A tower would let WREN through."
 msgstr "这个电台只会播放港口从前的呼叫。有了信号塔，WREN 就能接通。"
 
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger].lines
+msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
+msgstr "Dredger 会把垃圾从水里捞出来，打包放在岸边。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_haulbug].lines
+msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
+msgstr "从前盐田用推车干这活。现在有台 Haul Bug 就够了。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base3].lines
+msgid "The pans can power more robots if you build the base up."
+msgstr "扩建基地，盐田就能给更多机器人供电。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew10].lines
+msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
+msgstr "Corran 只用了几年就把这片海底挖空了。恢复原样要花更久。我不介意。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
+msgid "Three Dredgers can work the deep channel between the islands."
+msgstr "三台 Dredger 就能清理岛屿之间的深水道。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base4].lines
+msgid "The salt works ran three shifts once. Build it up and it can run ours."
+msgstr "盐场以前一天三班倒。把它扩建起来，就够我们的队伍用了。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
+msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
+msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器人和你了。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
+msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
+msgstr "疏浚计划把海带林叫作“覆盖层”。我叫它“摇篮”。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
+msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
+msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
+
+#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_5].lines
+msgid "Plant the first one and step back. The whole forest wants to help."
+msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
+
 #: data/story_arc.json:planets.tidewell.answer
 msgid "Sent. Listen, the masts are passing it on, island to island: someone is here."
 msgstr "发出去了。你听，桅杆正把消息从一座岛传到另一座岛：这里有人。"
@@ -39782,10 +39822,6 @@ msgstr "建造一台 Dredger"
 msgid "At the Bot Bay, build a Dredger to clear the seabed."
 msgstr "在机器人舱建造 Dredger，清理海底。"
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger].lines
-msgid "A Dredger lifts trash out of the water and leaves bales on the shore."
-msgstr "Dredger 会把垃圾从水里捞出来，打包放在岸边。"
-
 #: data/planets/tidewell/route.json:objectives[tw_keepsake].text
 msgid "Find a keepsake on Tidewell"
 msgstr "在 Tidewell 上找到一件纪念品"
@@ -39826,10 +39862,6 @@ msgstr "平时一周一罐，遇上风暴就要两罐。最后一艘船离开后
 msgid "At the Bot Bay. It carries bales to the scale so you don't have to."
 msgstr "在机器人舱建造。它会替你把捆包运到磅秤。"
 
-#: data/planets/tidewell/route.json:objectives[tw_haulbug].lines
-msgid "The salt pans had carts for this once. A Haul Bug will do nicely."
-msgstr "从前盐田用推车干这活。现在有台 Haul Bug 就够了。"
-
 #: data/planets/tidewell/route.json:objectives[tw_hex25].text
 msgid "Clean 25 hexes on Tidewell"
 msgstr "在 Tidewell 上清理 25 个六角格"
@@ -39845,10 +39877,6 @@ msgstr "红树林还活着，Lumi。它们只有你的灯那么高。"
 #: data/planets/tidewell/route.json:objectives[tw_base3].text
 msgid "Rebuild Saltpan Landing to level 3"
 msgstr "把盐田着陆场重建到 3 级"
-
-#: data/planets/tidewell/route.json:objectives[tw_base3].lines
-msgid "The pans can power more robots if you build the base up."
-msgstr "扩建基地，盐田就能给更多机器人供电。"
 
 #: data/planets/tidewell/route.json:objectives[tw_tower2].short
 msgid "Boost the tower"
@@ -39893,10 +39921,6 @@ msgstr "10 台机器人"
 #: data/planets/tidewell/route.json:objectives[tw_crew10].desc
 msgid "Build more at any Bot Bay. Tidewell is big and mostly water."
 msgstr "在任意机器人舱多造几台。Tidewell 很大，而且大部分是水。"
-
-#: data/planets/tidewell/route.json:objectives[tw_crew10].lines
-msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
-msgstr "Corran 只用了几年就把这片海底挖空了。恢复原样要花更久。我不介意。"
 
 #: data/planets/tidewell/route.json:objectives[tw_research3].desc
 msgid "Workbench, Research tab. Better tools and robots come out of it."
@@ -40034,10 +40058,6 @@ msgstr "3 台 Dredger"
 msgid "A third Dredger at the Bot Bay. The deep water takes the longest."
 msgstr "在机器人舱建造第三台 Dredger。深水区花的时间最长。"
 
-#: data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
-msgid "Three Dredgers can work the deep channel between the islands."
-msgstr "三台 Dredger 就能清理岛屿之间的深水道。"
-
 #: data/planets/tidewell/route.json:objectives[tw_base4].text
 msgid "Rebuild Saltpan Landing to level 4"
 msgstr "把盐田着陆场重建到 4 级"
@@ -40045,10 +40065,6 @@ msgstr "把盐田着陆场重建到 4 级"
 #: data/planets/tidewell/route.json:objectives[tw_base4].desc
 msgid "Workbench, Upgrades tab. Level 4 opens more to build at the pans."
 msgstr "工作台，“升级”页签。4 级后，盐田这里能建造更多东西。"
-
-#: data/planets/tidewell/route.json:objectives[tw_base4].lines
-msgid "The salt works ran three shifts once. Build it up and it can run ours."
-msgstr "盐场以前一天三班倒。把它扩建起来，就够我们的队伍用了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
@@ -40077,10 +40093,6 @@ msgstr "15 台机器人"
 #: data/planets/tidewell/route.json:objectives[tw_crew15].desc
 msgid "Build robots at any Bot Bay. Each base keeps its own crew working when you fly on."
 msgstr "在任意机器人舱建造机器人。你飞走以后，每座基地的队伍都会继续工作。"
-
-#: data/planets/tidewell/route.json:objectives[tw_crew15].lines
-msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
-msgstr "从前有四百人在这座港口干活。现在只能靠十五台机器人和你了。"
 
 #: data/planets/tidewell/route.json:objectives[tw_pct15].text
 msgid "Clean 4% of Tidewell"
@@ -40165,10 +40177,6 @@ msgstr "4 台 Dredger"
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].desc
 msgid "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water."
 msgstr "在机器人舱建造第 4 台 Dredger。海带林需要清澈的水。"
-
-#: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
-msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
-msgstr "疏浚计划把海带林叫作“覆盖层”。我叫它“摇篮”。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"
@@ -40438,10 +40446,6 @@ msgstr "它就在附近。清理第一个标记的六角格，在那里种下。
 msgid "It is only a short way to the next one. He did not get far from those gulls."
 msgstr "下一座很近。他没能躲开那些海鸥多远。"
 
-#: data/planets/tidewell/route.json:objectives[tw_grove_3].lines
-msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
-msgstr "已经有两个小岛把根扎进水里了，Lumi。在这里种一棵，我想它们会替你清理下一个六角格。"
-
 #: data/planets/tidewell/route.json:objectives[tw_grove_4].text
 msgid "Plant the mangroves on Turtle Islet"
 msgstr "在海龟小岛种下红树"
@@ -40473,10 +40477,6 @@ msgstr "最后一个，靠近码头。清理一个标记的六角格，种下，
 #: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
 msgid "One islet left. From up here I can see six stakes and one hat."
 msgstr "还剩一座小岛。从上面我能看到六根木桩和一顶帽子。"
-
-#: data/planets/tidewell/route.json:objectives[tw_grove_5].lines
-msgid "Plant the first one and step back. The whole forest wants to help."
-msgstr "种下第一棵，然后退后一步。整片森林都想帮忙。"
 
 #: data/planets/tidewell/route.json:objectives[tw_grove_quay].text
 msgid "Bring Mr. Haddow's hat back to North Quay"
