@@ -25,6 +25,17 @@ func pile() -> Array:
 	return st()["pile"]
 
 
+func moment() -> bool:
+	return _falling  # two seconds
+
+
+func put_away() -> void:
+	drop()
+	if _held >= 0:
+		_things[_held].visible = true
+	_held = -1
+
+
 func is_up(k: int) -> bool:
 	return pile().any(func(e: Array) -> bool: return int(e[0]) == k)
 
@@ -42,12 +53,14 @@ func may_lean() -> float:
 
 func lay_out() -> void:
 	var here: Transform3D = facing(at, fun.pad(site))
+	while not is_done() and lean().length() > may_lean():
+		pile().pop_back()  # he left while it was falling
 	_foot = put(Props.cairn_foot(), here)
 	Props.solid(_foot, Vector3(1.7, 2.4, 1.7), Vector3(0, 1.2, 0))
 	if not is_done():
 		usable(_foot, 2.9, _foot_words, _use_foot, func() -> bool: return not _falling and not is_done() and (_held >= 0 or not pile().is_empty()))
 	for k: int in Props.ITEMS.size():
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 		_lies.append(_place_to_lie(here, k))
 		if not is_done():
 			fun.make_room(_lies[k].origin, 1.8)
@@ -57,17 +70,16 @@ func lay_out() -> void:
 			usable(n, 2.0, func() -> String: return _pick_words(k), _pick.bind(k), func() -> bool: return _held < 0 and not _falling and not is_up(k) and not is_done())
 	_lean = lean()
 	_stand_pile()
+	later(1.6, _stands)  # he left while the last one settled
 
 
 func _place_to_lie(here: Transform3D, k: int) -> Transform3D:
-	var field: SphereField = fun.field
 	var r: Array = cfg["lie_m"]
 	for shrink: float in [1.0, 0.8, 0.6, 0.45]:
 		var a: float = TAU * k / 6.0 + 0.35 + 0.25 * sin(k * 2.7)
 		var m: float = lerpf(float(r[0]), float(r[1]), fposmod(k * 0.618, 1.0)) * shrink
 		var xf: Transform3D = beside(here, sin(a) * m, cos(a) * m, k * 1.9)
-		var c: int = field.hex_at(xf.origin)
-		if not field.is_water(c) and field.hex_hub[c] == 0 and absf(xf.origin.length() - at.length()) < 1.6:
+		if is_open(xf.origin) and absf(xf.origin.length() - at.length()) < 1.6:
 			return xf
 	return beside(here, 2.6 * sin(k * 1.05), 2.6 * cos(k * 1.05), k * 1.9)
 
@@ -87,6 +99,7 @@ func _foot_words() -> String:
 func _pick(k: int) -> void:
 	_held = k
 	_things[k].visible = false
+	_things[k].global_transform = _lies[k]  # there it is again when he has to put it away
 	var n: Node3D = Props.item(k)
 	n.scale = Vector3.ONE * CARRY_SIZE
 	carry(n)
@@ -183,9 +196,10 @@ func demo(p: Node) -> void:
 	# Twice from the same side: the second one comes down again.
 	var side: Vector3 = _foot.global_basis.z
 	for k: int in 2:
-		await _bring(p, k, side)
+		if not is_up(k):
+			await _bring(p, k, side)
 	await p.call("until", func() -> bool: return not _falling and _falls > 0, 8.0)
-	p.call("say", "seamark: two heavy ends on one side, the top falls and lies there again", _falls == 1 and pile().size() == 1 and not is_up(1))
+	p.call("say", "seamark: two heavy ends on one side, the top falls and lies there again", _falls == 1 and pile().size() == 1 and not is_up(1) and _things[1].global_position.distance_to(_lies[1].origin) < 0.1)
 	await p.call("stand_at", _foot.global_position + _foot.global_basis.z, 1.2)
 	await p.call("press")
 	p.call("say", "seamark: the top one comes down by hand", pile().is_empty() and _held == 0)
@@ -227,4 +241,4 @@ func half(p: Node) -> void:
 
 
 func half_ok() -> bool:
-	return pile().size() == 1 and _held < 0 and _things[0].global_position.distance_to(at) < 1.0 and _things[1].visible and not is_instance_valid(_load)
+	return pile().size() == 1 and _held < 0 and _things[0].global_position.distance_to(at) < 1.0 and _things[1].visible and _things[1].global_position.distance_to(_lies[1].origin) < 0.1

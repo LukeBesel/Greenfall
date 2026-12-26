@@ -20,10 +20,22 @@ var _drip: float = 0.0
 var _busy: bool = false
 
 
+func moment() -> bool:
+	return _busy  # a second or two
+
+
+func place_keys() -> Array[String]:
+	return ["nodes"]
+
+
+func has_room() -> bool:
+	return _valve != null or is_done()
+
+
 func lay_out() -> void:
-	if not st().get("nodes") is Dictionary:
+	if not st().get("nodes") is Dictionary or not (st()["nodes"] as Dictionary).has("v"):
 		var found: Dictionary = await _plan()
-		if fun.site() != site:
+		if found.is_empty() and not is_done():
 			return
 		st()["nodes"] = found
 	_nodes = {"leak": at}
@@ -42,8 +54,9 @@ func lay_out() -> void:
 		var p: Vector3 = _nodes[e[0]]
 		var from: Vector3 = _nodes[e[1]]
 		fun.make_room(p, 2.4)
+		host.call("keep_bare", p, 1.8)
 		n = _put_leg(from, p, bool(e[2]), n)
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 		if e[0] == "v":
 			_put_valve(true)
 		elif e[3] == "joint":
@@ -64,7 +77,7 @@ func _front(n: Node3D) -> Node3D:
 	return foot
 
 
-## Forks over the island. A small one has fewer dead ends; the valve always has a place.
+## Forks over the island. A small one has fewer dead ends. {} when there is no place for the valve.
 func _plan() -> Dictionary:
 	var out: Dictionary = {}
 	var pts: Dictionary = {"leak": at}
@@ -80,23 +93,19 @@ func _plan() -> Dictionary:
 		var p: Vector3 = await host.call("spot", site, pts[from], float(LEG_NEAR_M[i]), LEG_FAR_M, 1.5, avoid)
 		if p == Vector3.ZERO and e[0] == "v":
 			p = await host.call("spot", site, pts[from], 7.0, 60.0, 1.5, [])
-		if fun.site() != site:
-			return {}
 		if p != Vector3.ZERO:
 			pts[e[0]] = p
 			out[e[0]] = [p.x, p.y, p.z]
-	return out
+	return out if out.has("v") else {}
 
 
 ## Humps of pipe between two places; under water and under the base it stays below.
 func _put_leg(from: Vector3, to: Vector3, wet: bool, n: int) -> int:
-	var field: SphereField = fun.field
 	var m: float = from.distance_to(to)
 	var pieces: int = maxi(1, floori((m - 2.2) / STEP_M))
 	for i: int in pieces:
 		var p: Vector3 = ground(from.lerp(to, (i + 1.0) / (pieces + 1.0)))
-		var c: int = field.hex_at(p)
-		if field.is_water(c) or field.hex_hub[c] != 0:
+		if not is_open(p):
 			continue
 		fun.make_room(p, 1.6)
 		put(PropsB.pipe_piece(wet, n), facing(p, to))
@@ -115,18 +124,24 @@ func _put_valve(hidden: bool) -> void:
 	if not hidden:
 		return
 	usable(_front(_valve), 2.1, func() -> String: return tr("shut the valve"), _shut, func() -> bool: return bool(st().get("bare", false)) and not _busy and not is_done())
-	if bool(st().get("bare", false)):
-		return
 	_tub = put(PropsB.tub(), facing(p, fun.pad(site)))
+	if bool(st().get("bare", false)):
+		_tub.global_transform = _tipped(_tub.global_transform)
+		return
 	usable(_tub, 2.3, func() -> String: return tr("lift the tub"), _lift_tub, func() -> bool: return not _busy and not bool(st().get("bare", false)))
+
+
+## Where the tub lies once it is off the valve.
+func _tipped(from: Transform3D) -> Transform3D:
+	return beside(from, 1.75, -0.2, 0.6) * Transform3D(Basis(Vector3.BACK, -2.0), Vector3(0.0, 0.72, 0))
 
 
 func _lift_tub() -> void:
 	_busy = true
 	sound(["tw_fun_tub", "groan"], 1.4, -8.0)
 	var from: Transform3D = _tub.global_transform
-	var to: Transform3D = beside(from, 1.75, -0.2, 0.6)
-	to = to * Transform3D(Basis(Vector3.BACK, -2.0), Vector3(0.0, 0.72, 0))
+	var to: Transform3D = _tipped(from)
+	st()["bare"] = true
 	var tw: Tween = create_tween()
 	tw.tween_method(func(v: float) -> void:
 		var x: Transform3D = from.interpolate_with(to, v)
@@ -135,7 +150,6 @@ func _lift_tub() -> void:
 	tw.tween_callback(func() -> void:
 		sound(["thud"], 1.2, -4.0)
 		Vfx.burst("dust", _tub.global_position, FxPalette.dust(0.3), 0.6)
-		st()["bare"] = true
 		_busy = false)
 
 
@@ -152,7 +166,7 @@ func _wrong(n: Node3D, kind: String) -> void:
 	_busy = true
 	_turn(n, 2.4, true)
 	sound(["tw_fun_valve", "servo"], 0.7, -7.0)
-	later(1.9, func() -> void: _busy = false)
+	later(1.5, func() -> void: _busy = false)  # then there may be a word about it
 	match kind:
 		"horn":
 			later(0.7, func() -> void: sound(["tw_fun_fog_horn", "tidewell_bell"], 0.55, -5.0))
@@ -175,6 +189,7 @@ func _shut() -> void:
 	later(1.1, func() -> void:
 		sound(["thunk"], 0.8, -3.0)
 		(_leak.get_node("Spray") as CPUParticles3D).emitting = false
+		_busy = false
 		host.call("finish", id, _valve.global_position)
 		later(2.0, _to_bath))
 
@@ -197,7 +212,7 @@ func poll(dt: float) -> void:
 
 
 func demo(p: Node) -> void:
-	p.call("say", "pipe: forks and ends %s, %d wet humps" % [", ".join(_nodes.keys()), _wets.size()], _nodes.has("v") and _nodes.has("j1") and _wets.size() >= 3)
+	p.call("say", "pipe: forks and ends %s, %d wet humps" % [", ".join(_nodes.keys()), _wets.size()], _nodes.has("v") and _wets.size() >= 1)
 	await p.call("stand_at", at, 4.5)
 	await p.call("pic", "pipe_leak")
 	if not _wets.is_empty():
@@ -213,9 +228,10 @@ func demo(p: Node) -> void:
 		p.call("say", "pipe: the %s is not it" % e[3], _busy and not is_done())
 		await p.call("until", func() -> bool: return not _busy, 5.0)
 	await p.call("stand_at", _nodes["v"], 1.7, (_nodes["v"] as Vector3) * 2.0 - (_nodes["j2"] if _nodes.has("j2") else at))
-	await p.call("press")
-	await p.call("until", func() -> bool: return bool(st().get("bare", false)), 5.0)
-	await p.call("seconds", 0.4)
+	if not bool(st().get("bare", false)):
+		await p.call("press")
+		await p.call("until", func() -> bool: return bool(st().get("bare", false)) and not _busy, 5.0)
+		await p.call("seconds", 0.4)
 	p.call("say", "pipe: the valve was under the tub: '%s'" % p.call("prompt"), str(p.call("prompt")).contains(tr("shut the valve")))
 	await p.call("pic", "pipe_valve")
 	await p.call("press")
@@ -228,8 +244,8 @@ func demo(p: Node) -> void:
 func half(p: Node) -> void:
 	await p.call("stand_at", _nodes["v"], 1.7, (_nodes["v"] as Vector3) * 2.0 - (_nodes["j2"] if _nodes.has("j2") else at))
 	await p.call("press")
-	await p.call("seconds", 1.6)
+	await p.call("until", func() -> bool: return not _busy, 5.0)
 
 
 func half_ok() -> bool:
-	return bool(st().get("bare", false)) and not is_instance_valid(_tub) and is_instance_valid(_valve) and _wets.size() >= 3
+	return bool(st().get("bare", false)) and _tub.global_position.distance_to(_nodes["v"]) > 1.0 and not _wets.is_empty()

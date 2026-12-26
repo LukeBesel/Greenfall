@@ -8,7 +8,7 @@
 	"plays": {
 		"bottles": {"site": 6, "near": 26, "far": 90, "room": 3.4, "gift_s": 60, "parts": 30},
 		"crab": {"site": 8, "near": 24, "far": 90, "room": 2.6, "gift_s": 60, "parts": 30,
-			"way_near_m": 62, "way_far_m": 100, "sees_m": 13.0, "shy_m": 2.6, "sees_deg": 62, "walk_ms": 1.0, "turn_s": 1.1},
+			"way_near_m": 48, "way_far_m": 85, "sees_m": 13.0, "shy_m": 2.6, "sees_deg": 62, "walk_ms": 1.0, "turn_s": 1.1},
 		"seamark": {"site": 3, "near": 26, "far": 95, "room": 4.6, "gift_s": 60, "parts": 30,
 			"lean_first": 1.3, "lean_last": 0.75, "lie_m": [6.0, 8.5]},
 		"sign": {"site": 1, "near": 24, "far": 90, "room": 4.4, "gift_s": 60, "parts": 30},

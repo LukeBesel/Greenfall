@@ -1,7 +1,8 @@
 extends Node3D
-## One favour of the islands (fun_favours.gd makes it when Lumi is on its island and it is open or
-## done, and frees it when he leaves). A play keeps its state in st(), JSON-safe; when is_done() it
-## only puts up what stays for good.
+## One favour of the islands (fun_favours.gd makes it when Lumi is on its island and it was asked for,
+## and frees it when he leaves). A play keeps its state in st(), JSON-safe, and writes each step down
+## the moment it is taken: he may leave at any second, also in the middle of lay_out(), and finds it as
+## it was. When is_done() it only puts up what stays for good.
 
 const Props := preload("res://planet/planets/tidewell/fun_favours_props.gd")
 const CARRY_UP_M: float = 1.25
@@ -11,8 +12,9 @@ var fun: Node3D   # fun.gd
 var id: String = ""
 var site: int = -1
 var cfg: Dictionary = {}
-var at := Vector3.ZERO  # its place, saved by the host
+var at := Vector3.ZERO    # its place, saved by the host
 var lumi: Patch
+var stands: bool = false  # set by the host: all of it is up
 var _load: Node3D
 
 
@@ -24,9 +26,25 @@ func is_done() -> bool:
 	return bool(st().get("done", false))
 
 
-## Puts up what stands there. Await between big steps; the host checks nothing meanwhile.
+## Puts up what stands there, with an await between big steps.
 func lay_out() -> void:
 	pass
+
+
+## False after lay_out() when a part of it found no room. The host then looks for another place.
+func has_room() -> bool:
+	return true
+
+
+## The keys in st() that only hold for this place: the host drops them when it needs another one.
+func place_keys() -> Array[String]:
+	return []
+
+
+## Something moves by itself for some seconds (the horn plays, a pile falls): no other small surprise
+## begins meanwhile and nobody chats. It must end by itself.
+func moment() -> bool:
+	return false
 
 
 ## About twice a second.
@@ -34,12 +52,12 @@ func poll(_dt: float) -> void:
 	pass
 
 
-## Plays it from first to last for tools/tw_fun_preview.gd.
+## Plays it from where it stands to the end, for tools/tw_fun_preview.gd.
 func demo(_p: Node) -> void:
 	pass
 
 
-## For the check of leaving half way: a few steps of it, and whether they are still there after.
+## A few steps of it, and whether they are still there after a flight or a load.
 func half(_p: Node) -> void:
 	pass
 
@@ -74,6 +92,11 @@ func beside(xf: Transform3D, x: float, z: float, turn: float = 0.0) -> Transform
 	return facing(p, p + (xf.basis * Basis(Vector3.UP, turn)).z)
 
 
+## Dry, open ground that Lumi can stand on.
+func is_open(p: Vector3) -> bool:
+	return bool(host.call("open_ground", p))
+
+
 func put(n: Node3D, xf: Transform3D) -> Node3D:
 	add_child(n)
 	n.global_transform = xf
@@ -90,13 +113,14 @@ func flat_m(a: Vector3, b: Vector3) -> float:
 
 # --- E, and what Lumi carries ------------------------------------------------------------------------
 
-## Something with E at it, before a bale lying there. words() is the text after the key.
+## Something with E at it; words() is the text after the key. Until the favour is done it comes before a
+## bale lying there. Afterwards it is only to be looked at, and the bale comes first.
 func usable(n: Node3D, reach_m: float, words: Callable, on_use: Callable, open: Callable = Callable()) -> void:
-	var use: Interactables = (fun.get("world") as Node).get("interactables") as Interactables
-	var free := func() -> bool: return not bool(fun.call("aboard")) and (not open.is_valid() or bool(open.call()))
-	use.mark_build(use.register(n, reach_m, func() -> String: return "E   " + str(words.call()), func() -> void:
-		host.call("touch")
-		on_use.call(), free), true)
+	var use := func() -> void:
+		host.call("touch", id)
+		on_use.call()
+	var can := func() -> bool: return stands and not bool(fun.call("aboard")) and (not open.is_valid() or bool(open.call()))
+	fun.call("usable", n, reach_m, words, use, can, func() -> bool: return not is_done())
 
 
 func carry(n: Node3D, up_m: float = CARRY_UP_M) -> void:
@@ -112,6 +136,15 @@ func drop() -> void:
 	_load = null
 
 
+func carries() -> bool:
+	return is_instance_valid(_load)
+
+
+## A race, a boat or a film has Lumi now: what he carries is back where it lay.
+func put_away() -> void:
+	drop()
+
+
 # --- Sounds ------------------------------------------------------------------------------------------
 
 ## The first of these names that the game has.
@@ -122,22 +155,12 @@ static func sound(names: Array, pitch: float = 1.0, db: float = 0.0, jitter: flo
 			return
 
 
-## A note exactly at its pitch: always the same take, no spread. From a place when `from` is given.
-func tone(names: Array, pitch: float, db: float, from: Node3D = null) -> void:
+## A note exactly at its pitch: always the same take, no spread. It comes from the place of `from`.
+func tone(names: Array, pitch: float, db: float, from: Node3D) -> void:
 	for n: String in names:
 		var takes: Array = Audio.streams_of(n)
 		if takes.is_empty():
 			continue
-		if from == null:
-			var p := AudioStreamPlayer.new()
-			p.stream = takes[0]
-			p.pitch_scale = pitch
-			p.volume_db = db
-			p.bus = SoundCfg.bus_of(n)
-			add_child(p)
-			p.finished.connect(p.queue_free)
-			p.play()
-			return
 		var q := AudioStreamPlayer3D.new()
 		q.stream = takes[0]
 		q.pitch_scale = pitch
@@ -159,4 +182,4 @@ func later(s: float, what: Callable) -> void:
 ## Juno thinks aloud: a hint. The same words on the message line when a chat has no room.
 func hint(name_: String, text: String) -> void:
 	if not bool(fun.call("chat", "favour_" + name_, [{"juno": text}])):
-		fun.call("note", tr(text))
+		fun.call("note", text)

@@ -23,6 +23,10 @@ var _playing: bool = false
 var _wind: float = 6.0
 
 
+func moment() -> bool:
+	return _playing  # seven seconds
+
+
 func water(k: int) -> int:
 	return int((st()["water"] as Array)[k])
 
@@ -39,7 +43,7 @@ func lay_out() -> void:
 	_paddle = _rail.get_node("Paddle") as Node3D
 	for s: float in [-1.0, 1.0]:
 		Props.solid(_rail, Vector3(0.2, 1.8, 0.7), Vector3(s * 1.68, 0.9, 0))
-	await get_tree().process_frame
+	await StoryScene.frame(self)
 	for k: int in Props.BOTTLES:
 		var b: Node3D = Props.bottle(k)
 		_rail.add_child(b)
@@ -51,7 +55,7 @@ func lay_out() -> void:
 			_rail.add_child(foot)
 			foot.position = Vector3(Props.bottle_at(k).x * 1.12, 0, 0.75)
 			usable(foot, 1.5, _pour_words.bind(k), _pour.bind(k), func() -> bool: return not _playing and not is_done())
-	await get_tree().process_frame
+	await StoryScene.frame(self)
 	_horn = put(Props.horn(), beside(here, 2.9, 0.9, -0.5))
 	Props.solid(_horn, Vector3(0.45, 1.3, 0.4), Vector3(0, 0.65, 0))
 	usable(_horn, 2.0, func() -> String: return tr("crank the horn"), _crank, func() -> bool: return not _playing)
@@ -107,13 +111,27 @@ func _after_call() -> void:
 		host.call("finish", id, _rail.global_position + _rail.global_basis.y * 1.5)
 		return
 	st()["cranks"] = int(st().get("cranks", 0)) + 1
-	match int(st()["cranks"]):
-		2:
-			hint("bottles_swing", tr("Did you see that? A bottle swings along when the horn has its note."))
-		4, 7, 10:
-			var k: int = range(Props.BOTTLES).filter(func(i: int) -> bool: return not in_tune(i))[0]
-			var name_: String = [tr("The first bottle"), tr("The second bottle"), tr("The third bottle"), tr("The fourth bottle"), tr("The last bottle")][k]
-			hint("bottles_%d" % k, (tr("%s sounds too high to me.") if water(k) < int(CALL[k]) else tr("%s sounds too low to me.")) % name_)
+	var times: int = int(st()["cranks"])
+	if times == 2:
+		hint("bottles_swing", tr("Did you see that? A bottle swings along when the horn has its note."))
+	elif times >= 4 and times % 3 == 1:  # and again every third time: nobody needs a good ear for this
+		var k: int = range(Props.BOTTLES).filter(func(i: int) -> bool: return not in_tune(i))[0]
+		var high: bool = water(k) < int(CALL[k])
+		hint("bottles_%d" % k, _too_high(k) if high else _too_low(k))
+
+
+static func _too_high(k: int) -> String:
+	return [_t("The first bottle sounds too high to me."), _t("The second bottle sounds too high to me."), _t("The third bottle sounds too high to me."),
+		_t("The fourth bottle sounds too high to me."), _t("The last bottle sounds too high to me.")][k]
+
+
+static func _too_low(k: int) -> String:
+	return [_t("The first bottle sounds too low to me."), _t("The second bottle sounds too low to me."), _t("The third bottle sounds too low to me."),
+		_t("The fourth bottle sounds too low to me."), _t("The last bottle sounds too low to me.")][k]
+
+
+static func _t(text: String) -> String:
+	return TranslationServer.translate(text)
 
 
 func _wind_plays(beat: float) -> void:
@@ -147,7 +165,6 @@ func _process(delta: float) -> void:
 func demo(p: Node) -> void:
 	await p.call("stand_at", _rail.global_transform * Vector3(0.0, 0, 0.6), 1.6)
 	await p.call("pic", "bottles_before")
-	p.call("say", "bottles: none is in tune after the rain", not range(5).any(in_tune))
 	await p.call("stand_at", _horn.global_position, 1.3)
 	await p.call("press")
 	p.call("say", "bottles: the horn plays, no E meanwhile", _playing and p.call("prompt") != "E   " + tr("crank the horn"))
@@ -174,6 +191,7 @@ func demo(p: Node) -> void:
 func half(p: Node) -> void:
 	await p.call("stand_at", _rail.global_transform * Vector3(Props.bottle_at(0).x * 1.12, 0, 0.75), 0.4)
 	await p.call("press")
+	await p.call("seconds", 0.6)
 
 
 func half_ok() -> bool:

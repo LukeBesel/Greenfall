@@ -37,7 +37,7 @@ func lay_out() -> void:
 	Props.solid(_root, Vector3(4.2, 3.2, 0.2), Vector3(0, 1.6, PropsB.SAIL_Z - 0.1))
 	Props.solid(_root, Vector3(0.8, 1.6, 0.8), Vector3(0, 0.8, 0))
 	for k: int in 3:
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 		var t: Node3D = PropsB.tier(k)
 		_root.add_child(t)
 		t.position = Vector3(0, PropsB.TIER_Y[k], 0)
@@ -88,7 +88,7 @@ func _guess(k: int) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _shades.size() < 3 or fun.near_m(at) > 120.0:
+	if not stands or fun.near_m(at) > 120.0:
 		return
 	for k: int in 3:
 		var to: float = float(turns()[k])
@@ -136,6 +136,7 @@ func half(p: Node) -> void:
 	lumi.global_position = _cranks[0].global_position + _here.basis.z * 0.9 + lumi.up() * 0.8
 	await p.call("seconds", 0.6)
 	await p.call("press")
+	await p.call("seconds", 0.8)
 
 
 func half_ok() -> bool:

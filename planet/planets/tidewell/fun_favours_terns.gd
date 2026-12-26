@@ -27,6 +27,22 @@ var _try: int = -1
 var _spoilt: int = 0
 
 
+func moment() -> bool:
+	return _sat >= 0.0 or _over >= 0.0  # five seconds, on his head and over to the post
+
+
+func place_keys() -> Array[String]:
+	return ["post1", "post2"]
+
+
+func put_away() -> void:
+	drop()
+	_tin = false
+	if _sat >= 0.0:
+		_sat = -1.0
+		_low[2] = 0.5
+
+
 ## [post, ..] in the book.
 func named(k: int) -> bool:
 	return st().get("named") is Array and (st()["named"] as Array).any(func(v: Variant) -> bool: return int(v) == k)
@@ -39,10 +55,11 @@ func lay_out() -> void:
 		_posts.append(post)
 		if not is_done():
 			fun.make_room(post.global_position, PropsB.RING_M + 0.6)
+		host.call("keep_bare", post.global_position, PropsB.RING_M)
 		_dress(k)
 		_terns.append(put(PropsB.sitting_tern(), post.global_transform))
 		_wings.append(_terns[k].get_child(0).find_children("Wing*", "", true, false))
-		await get_tree().process_frame
+		await StoryScene.frame(self)
 	if is_done():
 		return
 	var box: Node3D = put(PropsB.sardines(), beside(_posts[2].global_transform, 3.9, 1.6))
@@ -57,16 +74,16 @@ func _post_place(here: Transform3D, k: int) -> Transform3D:
 	if st().get(key) is Array:
 		var v: Array = st()[key]
 		return facing(Vector3(v[0], v[1], v[2]), fun.pad(site))
-	var field: SphereField = fun.field
-	var best: Transform3D = beside(here, (k * 2 - 3) * APART_M, 0.0)
-	for turn: int in 16:
+	var best: Transform3D = beside(here, (k * 2 - 3) * APART_M * 0.72, 0.0)
+	for go: int in 64:  # all round, then nearer, then also where junk lies
+		var turn: int = go % 16
+		var m: float = APART_M * [1.0, 0.84, 1.0, 0.72][go / 16]
 		var a: float = (0.0 if k == 2 else PI) + (turn + 1) / 2 * 0.36 * (1.0 if turn % 2 == 0 else -1.0)
-		var xf: Transform3D = beside(here, cos(a) * APART_M, sin(a) * APART_M)
-		var fits: bool = k == 1 or flat_m(xf.origin, _posts[1].global_position) > APART_M * 0.8
-		fits = fits and not bool(host.call("heap", xf.origin, 1.2))
+		var xf: Transform3D = beside(here, cos(a) * m, sin(a) * m)
+		var fits: bool = k == 1 or flat_m(xf.origin, _posts[1].global_position) > PropsB.RING_M * 2.0 + 0.4
+		fits = fits and is_open(xf.origin) and (go >= 32 or not bool(host.call("heap", xf.origin, 1.2)))
 		for j: int in 6:
-			var c: int = field.hex_at(xf * (Vector3(cos(j * 1.05), 0, sin(j * 1.05)) * PropsB.RING_M))
-			fits = fits and not field.is_water(c) and field.hex_hub[c] == 0
+			fits = fits and is_open(ground(xf * (Vector3(cos(j * 1.05), 0, sin(j * 1.05)) * PropsB.RING_M)))
 		if fits:
 			best = xf
 			break
@@ -101,7 +118,7 @@ func _back_to(p: Vector3) -> bool:
 
 ## Whether tern k would come down to him now.
 func likes(k: int) -> bool:
-	if not still() or fun.aboard() or flat_m(lumi.global_position, _posts[k].global_position) > PropsB.RING_M:
+	if not still() or bool(host.call("elsewhere")) or flat_m(lumi.global_position, _posts[k].global_position) > PropsB.RING_M:
 		return false
 	match k:
 		1: return _back_to(_posts[1].global_position)
@@ -110,7 +127,7 @@ func likes(k: int) -> bool:
 
 
 func _process(delta: float) -> void:
-	if _terns.size() < 3 or fun.near_m(at) > 130.0:
+	if not stands or fun.near_m(at) > 130.0:
 		return
 	_t += delta
 	for k: int in 3:
@@ -133,7 +150,7 @@ func _process(delta: float) -> void:
 			_try = -1
 			_spoilt += 1
 			sound(["tw_fun_tern_off", "bird"], 1.2, -7.0)
-			if _spoilt == 3:
+			if _spoilt % 5 == 3:
 				hint("terns", [tr("It was nearly down. Then you moved. I think that is the whole trick."), tr("That one is shy. Turn your back and it might forget you are there."), tr("It likes the sardines. It doesn't like the walking.")][k])
 		_circle(k, _low[k])
 		if _low[k] >= 1.0:
@@ -210,7 +227,7 @@ func _name(k: int) -> void:
 	if not st().get("named") is Array:
 		st()["named"] = []
 	(st()["named"] as Array).append(k)
-	host.call("touch")
+	host.call("touch", id)
 	_dress(k)
 	sound(["ding"], 1.0 + 0.12 * k, -6.0)
 	if (st()["named"] as Array).size() >= 3:
@@ -219,18 +236,6 @@ func _name(k: int) -> void:
 
 func demo(p: Node) -> void:
 	p.call("say", "terns: posts %.0f and %.0f m apart" % [flat_m(_posts[0].global_position, _posts[1].global_position), flat_m(_posts[0].global_position, _posts[2].global_position)], true)
-	await p.call("stand_at", _posts[0].global_position, 6.0)
-	await p.call("pic", "terns_before")
-	await p.call("stand_at", _posts[0].global_position, 2.0)
-	await p.call("seconds", 6.0)
-	var low: float = _low[0]
-	p.call("say", "terns: the first comes down while he stands (%.2f)" % low, low > 0.25)
-	await p.call("pic", "terns_down")
-	lumi.sphere_motor.hv = lumi.global_basis.x * 3.0
-	await p.call("seconds", 1.0)
-	p.call("say", "terns: a step, and it is off again (%.2f)" % _low[0], _low[0] < low)
-	await p.call("stand_at", _posts[0].global_position, 2.0)
-	p.call("say", "terns: the first is in the book", await p.call("until", named.bind(0), 25.0))
 	await p.call("stand_at", _posts[1].global_position, 2.0)
 	await p.call("seconds", 3.0)
 	p.call("say", "terns: faced, the second stays up (%.2f)" % _low[1], _low[1] < 0.1)
@@ -254,8 +259,17 @@ func demo(p: Node) -> void:
 
 
 func half(p: Node) -> void:
+	await p.call("stand_at", _posts[0].global_position, 6.0)
+	await p.call("pic", "terns_before")
 	await p.call("stand_at", _posts[0].global_position, 2.0)
-	await p.call("until", named.bind(0), 25.0)
+	await p.call("seconds", 6.0)
+	var low: float = _low[0]
+	p.call("say", "terns: the first comes down while he stands (%.2f)" % low, low > 0.25)
+	await p.call("pic", "terns_down")
+	await p.call("stand_at", _posts[0].global_position, 5.0)
+	p.call("say", "terns: a step, and it is off again (%.2f)" % _low[0], _low[0] < low)
+	await p.call("stand_at", _posts[0].global_position, 2.0)
+	p.call("say", "terns: the first is in the book", await p.call("until", named.bind(0), 25.0))
 
 
 func half_ok() -> bool:

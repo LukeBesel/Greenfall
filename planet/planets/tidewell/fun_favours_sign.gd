@@ -14,6 +14,19 @@ var _wet: int = -1       # the paint on it
 var _raising: bool = false
 
 
+func moment() -> bool:
+	return _raising
+
+
+func put_away() -> void:
+	drop()
+	if _held < 0:
+		return
+	_held = -1
+	_wet = -1
+	_dress_rack()
+
+
 ## [[stencil, paint] or []] for each field.
 func fields() -> Array:
 	if not st().get("fields") is Array:
@@ -30,24 +43,28 @@ func lay_out() -> void:
 	_put_sign(is_done())
 	if is_done():
 		return
-	await get_tree().process_frame
+	await StoryScene.frame(self)
 	for k: int in FIELDS:
 		var foot: Node3D = anchor(beside(_here, (k - 1) * 1.12, 0.05))
-		usable(foot, 1.5, func() -> String: return tr("print %s here") % _picture(_held), _print.bind(k), func() -> bool: return _held >= 0 and _wet >= 0 and not _raising)
+		usable(foot, 1.5, func() -> String: return tr("print %s here") % _picture(_held), _print.bind(k), func() -> bool: return _held >= 0 and _wet >= 0 and _free())
 	var post: Node3D = anchor(beside(_here, 1.9, -0.6))
-	usable(post, 1.9, func() -> String: return tr("hang up the sign"), _hang, func() -> bool: return full() and _held < 0 and not _raising)
+	usable(post, 1.9, func() -> String: return tr("hang up the sign"), _hang, func() -> bool: return full() and _held < 0 and _free())
 	var rack_xf: Transform3D = beside(_here, -3.5, 1.2, 0.95)
 	_rack = put(Node3D.new(), rack_xf)
 	_dress_rack()
 	for k: int in Props.SHAPES.size():
 		var foot: Node3D = anchor(beside(rack_xf, (k - 1) * 1.2, 0.7))
-		usable(foot, 1.3, _rack_words.bind(k), _take.bind(k), func() -> bool: return not _raising)
-	await get_tree().process_frame
+		usable(foot, 1.3, _rack_words.bind(k), _take.bind(k), _free)
+	await StoryScene.frame(self)
 	var pots_xf: Transform3D = beside(_here, 3.5, 1.2, -0.95)
 	put(Props.pots(), pots_xf)
 	for k: int in Props.PAINTS.size():
 		var foot: Node3D = anchor(beside(pots_xf, Props.pot_at(k).x, 0.7))
-		usable(foot, 1.3, func() -> String: return _pot_words(k), _dab.bind(k), func() -> bool: return _held >= 0 and _wet != k and not _raising)
+		usable(foot, 1.3, func() -> String: return _pot_words(k), _dab.bind(k), func() -> bool: return _held >= 0 and _wet != k and _free())
+
+
+func _free() -> bool:
+	return not _raising and not is_done()
 
 
 func _put_sign(up: bool) -> void:
@@ -144,8 +161,10 @@ func _hang() -> void:
 	tw.tween_callback(func() -> void:
 		sound(["thud"], 1.1, -5.0)
 		Vfx.burst("dust", plank.global_position, FxPalette.dust(0.3), 0.6)
+		var mid: Vector3 = plank.global_position
 		_put_sign(true)
-		host.call("finish", id, plank.global_position))
+		_raising = false
+		host.call("finish", id, mid))
 
 
 func demo(p: Node) -> void:
@@ -192,4 +211,4 @@ func half(p: Node) -> void:
 
 
 func half_ok() -> bool:
-	return fields()[1].size() == 2 and int(fields()[1][0]) == 1 and int(fields()[1][1]) == 2 and _prints[1] != null and _held < 0
+	return fields()[1].size() == 2 and int(fields()[1][0]) == 1 and int(fields()[1][1]) == 2 and _prints[1] != null and _held < 0 and _wet < 0

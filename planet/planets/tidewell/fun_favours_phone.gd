@@ -3,12 +3,16 @@ extends "res://planet/planets/tidewell/fun_favours_play.gd"
 ## lockers, chests and ovens round the place. It rings from where the next piece lies: loud is near,
 ## and the door there trembles a little. Three pieces found, the phone hangs on a post and rings;
 ## whoever picks it up hears the time. It stays, and can be picked up again.
+## It rings often only while Lumi is about. From far away it is heard a few times and then lets him be.
 
 const PropsB := preload("res://planet/planets/tidewell/fun_favours_props_b.gd")
 const BOXES: int = 7
 const PIECES: int = 3
 const RING_S: float = 4.6
 const RING_LONG_S: float = 2.6
+const ABOUT_M: float = 30.0      # so near he is looking for it
+const RING_FAR_S: float = 18.0
+const FAR_RINGS: int = 10
 
 var _boxes: Array[Node3D] = []
 var _post: Node3D
@@ -17,6 +21,19 @@ var _rung: float = 99.0
 var _voice: AudioStreamPlayer3D
 var _t: float = 0.0
 var _heard: int = 0
+var _unheeded: int = 0
+
+
+func place_keys() -> Array[String]:
+	var out: Array[String] = []
+	out.assign(range(BOXES).map(func(k: int) -> String: return "box%d" % k))
+	return out
+
+
+## Whether the piece is in the box just opened. It is where it rang; and when fewer are left closed than
+## pieces are missing, it was in this one, so that nobody can open them all and miss one.
+static func is_in(opened_one: bool, still_closed: int, missing: int) -> bool:
+	return opened_one or still_closed < missing
 
 
 func opened(k: int) -> bool:
@@ -35,10 +52,12 @@ func lay_out() -> void:
 	if is_done():
 		return
 	var here: Transform3D = facing(at, fun.pad(site))
+	var taken: Array = host.call("taken_on", site)
 	for k: int in BOXES:
-		await get_tree().process_frame
-		var xf: Transform3D = _box_place(here, k)
+		await StoryScene.frame(self)
+		var xf: Transform3D = _box_place(here, k, taken)
 		fun.make_room(xf.origin, 1.9)
+		host.call("keep_bare", xf.origin, 1.3)
 		var n: Node3D = put(PropsB.locker(k), xf)
 		var s: Vector3 = PropsB.locker_size(k)
 		Props.solid(n, s, Vector3(0, s.y * 0.5, 0))
@@ -49,28 +68,26 @@ func lay_out() -> void:
 		n.add_child(foot)
 		foot.position = Vector3(0, 0, s.z * 0.5 + 0.4)
 		usable(foot, 1.8, func() -> String: return [tr("open the locker"), tr("open the sea chest"), tr("open the oven")][PropsB.locker_kind(k)], _open.bind(k), func() -> bool: return not opened(k) and found() < PIECES)
-	if found() < PIECES and not st().has("in"):
+	if found() < PIECES and (_where() < 0 or opened(_where())):
 		_hide_next(fun.pad(site))
 
 
 ## Round the place, each a good way from the others.
-func _box_place(here: Transform3D, k: int) -> Transform3D:
+func _box_place(here: Transform3D, k: int, taken: Array) -> Transform3D:
 	var key: String = "box%d" % k
 	if st().get(key) is Array:
 		var v: Array = st()[key]
 		return facing(Vector3(v[0], v[1], v[2]), at)
-	var field: SphereField = fun.field
 	var best: Transform3D = beside(here, sin(k * 0.898) * 4.4, cos(k * 0.898) * 4.4)
 	var best_m: float = 0.0
 	for turn: int in 24:
 		var a: float = TAU * k / BOXES + (turn % 6 - 2.5) * 0.13
 		var m: float = 15.0 - 2.6 * floorf(turn / 6.0) - 4.0 * (k % 2)
 		var p: Vector3 = beside(here, sin(a) * m, cos(a) * m).origin
-		var fits: bool = not bool(host.call("heap", p, 1.2))
+		var fits: bool = is_open(p) and not taken.any(func(o: Vector3) -> bool: return o.distance_to(p) < 3.5) and (turn >= 12 or not bool(host.call("heap", p, 1.2)))
 		for j: int in 6:
 			var q: Vector3 = ground(p + (here.basis.x * cos(j * 1.05) + here.basis.z * sin(j * 1.05)) * 1.5)
-			var c: int = field.hex_at(q)
-			fits = fits and not field.is_water(c) and field.hex_hub[c] == 0 and absf(q.length() - p.length()) < 0.6
+			fits = fits and is_open(q) and absf(q.length() - p.length()) < 0.6
 		if not fits:
 			continue
 		var room: float = 99.0
@@ -105,7 +122,8 @@ func _open(k: int) -> void:
 	door.rotation = Vector3.ZERO
 	door.create_tween().tween_property(door, "rotation", PropsB.door_open(k), 0.6).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	sound(["tw_fun_door", "clunk"], 0.8, -5.0)
-	if k != _where():
+	_unheeded = 0
+	if not is_in(k == _where(), BOXES - (st()["open"] as Array).size(), PIECES - found()):
 		later(0.7, func() -> void: fun.call("note", _junk(k)))
 		return
 	_hush()
@@ -169,7 +187,7 @@ func _hush() -> void:
 
 
 func _process(delta: float) -> void:
-	if is_done() or _boxes.size() < BOXES:
+	if is_done() or not stands:
 		return
 	_t += delta
 	_rung += delta
@@ -178,9 +196,13 @@ func _process(delta: float) -> void:
 	if from == null:
 		return
 	if _next <= 0.0 and fun.near_m(at) < 70.0:
-		_next = RING_S
-		if fun.at_ease():
+		var about: bool = fun.near_m(at) < ABOUT_M
+		_next = RING_S if about else RING_FAR_S
+		if about:
+			_unheeded = 0
+		if fun.at_ease() and _unheeded < FAR_RINGS:
 			_ring(from)
+			_unheeded += 0 if about else 1
 	if from != _post and not opened(_where()):  # to be seen, too
 		var shiver: float = 0.022 if _rung < RING_LONG_S else 0.0
 		(from.get_node("Door") as Node3D).rotation = PropsB.door_open(_where()) * (absf(sin(_t * 31.0)) * shiver)
@@ -216,13 +238,14 @@ func demo(p: Node) -> void:
 	await p.call("stand_at", at, 7.0)
 	await p.call("pic", "phone_before")
 	p.call("say", "phone: it rings from box %d" % _where(), await p.call("until", func() -> bool: return is_instance_valid(_voice) and _voice.playing and _voice.get_parent() == _boxes[_where()], 12.0))
-	var wrong: int = 0 if _where() != 0 else 1
+	var wrong: int = range(BOXES).filter(func(k: int) -> bool: return k != _where() and not opened(k))[0]
+	var had: int = found()
 	await _go_to(p, wrong)
 	await p.call("press")
 	await p.call("seconds", 1.0)
 	await p.call("pic", "phone_wrong")
-	p.call("say", "phone: nothing in box %d, it rings on" % wrong, opened(wrong) and found() == 0)
-	for k: int in PIECES:
+	p.call("say", "phone: nothing in box %d, it rings on" % wrong, opened(wrong) and found() == had)
+	for k: int in range(had, PIECES):
 		var was: int = _where()
 		await _go_to(p, was)
 		await p.call("press")
