@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 13:34 UTC
+26 December 2026 · 13:41 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -151,7 +151,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G150 · after-await-two | `team/astra-after-await-two` · [8e3e08b16](https://github.com/LukeBesel/Greenfall/commit/8e3e08b16739cb80b4a6a9a8bb99ff32afaa7ec1) | CODE READY | [#598](https://github.com/LukeBesel/Greenfall/pull/598) | Two readers reviewed all ten commits and twelve new cases. Checked owner identity, frame waits, UID, Tween lifetime and credit order. | Import, GUT, cancellation during play, both renderers High/Low, exit, Continue and return trips with pictures pending. | None |
 | G153 · upgrade-truth | `team/astra-upgrade-truth` | claimed | — | None, starting at `a90c1c7b6` | A table: name, what it says, where it acts | None |
 | G145 · race-prize-words | `team/astra-race-prize-words` · [9608b360a](https://github.com/LukeBesel/Greenfall/commit/9608b360a29d9c60f0c321fe79bfc68d3ea47ce6) | CODE READY | [#595](https://github.com/LukeBesel/Greenfall/pull/595) | Two readers. All 12 races, two replacement payouts, three yard unlocks and hats checked against data. German peak estimate 1,094/1,280. Verified UID and 12 translations. New result tests. | Import, Godot/GUT and Python word tools, real bindings and High/Low pictures, quit/load and travel pending. | None |
-| G148 · favour-paid-line | `team/astra-favour-paid-line` | claimed | — | None, starting at `14b4dc060` | Test: the amount paid is the amount named, also after a load. Old saves without the number say nothing about it | None |
+| G148 · favour-paid-line | `team/astra-favour-paid-line` · [a8598fe52](https://github.com/LukeBesel/Greenfall/commit/a8598fe522509db63d5ee7d40a89f5ef53a2bfca) | CODE READY | [#600](https://github.com/LukeBesel/Greenfall/pull/600) | Two readers. Traced the quote and actual gift. All 8 favours, 24 modeled cases, translations and UID checked. Two regression tests added. | Godot import and GUT, reading the drawing on both renderers and qualities, quit/load and planet return with pictures pending. | None |
 | G149 · save-grows | `team/astra-save-grows` | claimed | — | None, starting at `14b4dc060` | A table with the largest ten and how they were computed | None |
 | G138 · yard-game-words | `team/astra-yard-game-words` | claimed | — | None, starting at `14b4dc060` | Six languages | None |
 | G143 · building-asides | `team/astra-building-asides` | claimed | — | None, starting at `14b4dc060` | Test: affordable, not affordable, already begun | None |
