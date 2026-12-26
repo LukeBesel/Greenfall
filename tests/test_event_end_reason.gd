@@ -53,6 +53,7 @@ func before_each() -> void:
 	_events.event_ended.connect(func(id: String, handled: bool) -> void: _ends.append([id, handled]))
 	_card = _events.hud
 	_card.set_process(false)
+	watch_signals(EventBus)
 
 
 func after_each() -> void:
@@ -84,6 +85,10 @@ func _check(id: String, won: bool, reason: String = "") -> void:
 	assert_gt(float(state["next_in"]), 0.0)
 	assert_eq(int(state["done"].get(id, 0)), 1 if won else 0)
 	assert_eq(_events.payments.count(id), 1 if won else 0)
+	if won:
+		assert_signal_emitted(EventBus, "toast")  # the existing reward channel
+	else:
+		assert_signal_not_emitted(EventBus, "toast")  # no second copy, even a muted one
 	if reason.is_empty():
 		assert_eq(_card._reason_left, 0.0)
 		return
