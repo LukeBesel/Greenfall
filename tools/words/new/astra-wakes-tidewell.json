@@ -1,0 +1,178 @@
+{
+ "The {landmark} waters the mangroves again.": {
+  "de": "Die {landmark} wässert wieder die Mangroven.",
+  "es": "La {landmark} vuelve a regar los mangles.",
+  "fr": "La {landmark} arrose à nouveau les palétuviers.",
+  "ja": "{landmark}からまたマングローブに水が届く。",
+  "pt_BR": "A {landmark} voltou a regar o mangue.",
+  "zh_CN": "{landmark}又能给红树林送水了。"
+ },
+ "Somebody walked home with one wet foot.": {
+  "de": "Da ging jemand mit einem nassen Fuß heim.",
+  "es": "Alguien volvió a casa con un pie mojado.",
+  "fr": "Quelqu'un est rentré avec un pied mouillé.",
+  "ja": "だれか、片足だけぬらして帰ったんだね。",
+  "pt_BR": "Alguém foi pra casa com um pé molhado.",
+  "zh_CN": "有人回家时只湿了一只脚。"
+ },
+ "The {landmark} now lifts silt off the reef.": {
+  "de": "Der {landmark} holt jetzt Schlick vom Riff.",
+  "es": "La {landmark} retira el lodo del arrecife.",
+  "fr": "La {landmark} retire la vase du récif.",
+  "ja": "{landmark}がサンゴ礁の泥を取り除く。",
+  "pt_BR": "O {landmark} tira o lodo do recife.",
+  "zh_CN": "{landmark}开始清理珊瑚礁上的淤泥了。"
+ },
+ "That last gull nearly slept through it.": {
+  "de": "Die letzte Möwe hätte das fast verschlafen.",
+  "es": "Esa última gaviota casi se lo pierde por dormilona.",
+  "fr": "La dernière mouette a failli rater le réveil.",
+  "ja": "最後のカモメ、もう少しで寝過ごすところだったね。",
+  "pt_BR": "A última gaivota quase dormiu até o fim.",
+  "zh_CN": "最后那只海鸥差点睡过头了。"
+ },
+ "{base} has stopped leaking.": {
+  "de": "{base} ist wieder dicht.",
+  "es": "{base} ya no tiene fugas.",
+  "fr": "{base} ne fuit plus.",
+  "ja": "{base}からの流出が止まった。",
+  "pt_BR": "{base} parou de vazar.",
+  "zh_CN": "{base}不漏了。"
+ },
+ "Was that an echo or another boat?": {
+  "de": "War das ein Echo oder ein anderes Boot?",
+  "es": "¿Ha sido el eco u otro barco?",
+  "fr": "C'était l'écho ou un autre bateau ?",
+  "ja": "今のはこだまかな、それとも別の船？",
+  "pt_BR": "Foi o eco ou outro barco?",
+  "zh_CN": "那是回声，还是另一条船？"
+ },
+ "The {landmark} calls the fish back.": {
+  "de": "Die {landmark} ruft die Fische zurück.",
+  "es": "La {landmark} hace volver a los peces.",
+  "fr": "La {landmark} rappelle les poissons.",
+  "ja": "{landmark}が魚たちを呼び戻す。",
+  "pt_BR": "O {landmark} chama os peixes de volta.",
+  "zh_CN": "{landmark}在呼唤鱼儿回来。"
+ },
+ "Can the fish hear us through all that water?": {
+  "de": "Ob die Fische uns durch so viel Wasser hören?",
+  "es": "¿Nos oirán los peces con tanta agua de por medio?",
+  "fr": "Les poissons nous entendent sous toute cette eau ?",
+  "ja": "こんなに水があっても、魚にぼくらの声が届くかな？",
+  "pt_BR": "Será que os peixes nos ouvem debaixo de tanta água?",
+  "zh_CN": "隔着这么多水，鱼儿听得见我们吗？"
+ },
+ "The {landmark} guides boats through fog again.": {
+  "de": "Die {landmark} lotst wieder Boote durch den Nebel.",
+  "es": "La {landmark} vuelve a guiar barcos en la niebla.",
+  "fr": "La {landmark} guide les bateaux dans la brume.",
+  "ja": "{landmark}がまた霧の中で船を導く。",
+  "pt_BR": "A {landmark} voltou a guiar os barcos na neblina.",
+  "zh_CN": "{landmark}又能在雾里给船带路了。"
+ },
+ "I felt that last ring in my bolts.": {
+  "de": "Der letzte Ton ging mir bis in die Schrauben.",
+  "es": "Al final hasta me vibraron los tornillos.",
+  "fr": "Au dernier coup, même mes boulons ont vibré.",
+  "ja": "最後の一音、ぼくのネジまで震えたよ。",
+  "pt_BR": "Na última badalada, meus parafusos vibraram.",
+  "zh_CN": "最后那一声，连我的螺丝都震了。"
+ },
+ "The {landmark} can water Grandad's tree.": {
+  "de": "Die {landmark} kann Opas Baum gießen.",
+  "es": "La {landmark} ya riega el árbol del abuelo.",
+  "fr": "La {landmark} peut arroser l'arbre de Papi.",
+  "ja": "{landmark}でおじいちゃんの木に水をやれる。",
+  "pt_BR": "A {landmark} pode regar a árvore do vovô.",
+  "zh_CN": "{landmark}能给爷爷的树浇水了。"
+ },
+ "We could put our reply in that bottle.": {
+  "de": "In die Flasche passt doch unsere Antwort.",
+  "es": "Podríamos meter la respuesta en esa botella.",
+  "fr": "On glisserait bien notre réponse dans la bouteille.",
+  "ja": "あの瓶にぼくらの返事を入れられるね。",
+  "pt_BR": "A nossa resposta podia ir nessa garrafa.",
+  "zh_CN": "咱们可以把回信装进那个瓶子里。"
+ },
+ "The {landmark} is unloading freight again.": {
+  "de": "Der {landmark} lädt wieder Fracht ab.",
+  "es": "La {landmark} vuelve a descargar mercancías.",
+  "fr": "La {landmark} décharge à nouveau les marchandises.",
+  "ja": "{landmark}がまた荷物を降ろしている。",
+  "pt_BR": "O {landmark} já descarrega mercadorias.",
+  "zh_CN": "{landmark}又开始卸货了。"
+ },
+ "Did the ferry leave at one, Lumi?": {
+  "de": "Fuhr die Fähre um eins ab, Lumi?",
+  "es": "¿El ferri salía a la una, Lumi?",
+  "fr": "Le ferry partait à une heure, Lumi ?",
+  "ja": "Lumi、渡し船は一時に出てたのかな？",
+  "pt_BR": "A balsa saía à uma, Lumi?",
+  "zh_CN": "Lumi，渡船是一点开的吗？"
+ },
+ "The {landmark} shows the way to the beds.": {
+  "de": "Der {landmark} weist den Weg zu den Tangfeldern.",
+  "es": "El {landmark} señala los cultivos.",
+  "fr": "Le {landmark} indique où poussent les algues.",
+  "ja": "{landmark}が藻場への道しるべになった。",
+  "pt_BR": "O {landmark} indica onde ficam os cultivos.",
+  "zh_CN": "{landmark}标出了海带田的位置。"
+ },
+ "Looks like kelp grows in the wind, too.": {
+  "de": "Anscheinend wächst Tang auch im Wind.",
+  "es": "Parece que las algas también crecen al viento.",
+  "fr": "Tiens, les algues poussent aussi dans le vent.",
+  "ja": "海藻って、風の中でも育つんだね。",
+  "pt_BR": "Parece que as algas também crescem no vento.",
+  "zh_CN": "原来海带在风里也能长。"
+ },
+ "The {landmark} marks the rocks at night.": {
+  "de": "Das {landmark} beleuchtet nachts die Felsen.",
+  "es": "La {landmark} señala las rocas de noche.",
+  "fr": "Le {landmark} signale les rochers la nuit.",
+  "ja": "{landmark}が夜の岩場を照らす。",
+  "pt_BR": "A {landmark} marca os rochedos à noite.",
+  "zh_CN": "{landmark}在夜里标出礁石的位置。"
+ },
+ "Six whole broods and hardly a peep.": {
+  "de": "Sechs Nester voll Küken und kaum ein Pieps.",
+  "es": "Seis nidadas y apenas se oye un pío.",
+  "fr": "Six couvées et à peine un piou.",
+  "ja": "六つも巣があるのに、ひなは静かだね。",
+  "pt_BR": "Seis ninhadas e mal se ouve um pio.",
+  "zh_CN": "整整六窝小鸟，几乎听不见一声叫。"
+ },
+ "The cannery no longer drains into the bay.": {
+  "de": "Die Konservenfabrik leitet nichts mehr in die Bucht.",
+  "es": "La conservera ya no vierte nada en la bahía.",
+  "fr": "La conserverie ne rejette plus rien dans la baie.",
+  "ja": "缶詰工場の排水はもう湾に流れ込まない。",
+  "pt_BR": "Nada mais escorre da fábrica de conservas para a baía.",
+  "zh_CN": "罐头厂的废水不再流进海湾了。"
+ },
+ "I bet the mouse on line two knows that whistle.": {
+  "de": "Die Maus an Band zwei kennt den Pfiff bestimmt.",
+  "es": "El ratón de la línea dos reconocerá ese pitido.",
+  "fr": "La souris de la chaîne deux doit connaître ce sifflet.",
+  "ja": "二番のラインのネズミはきっとあの汽笛を知ってるよ。",
+  "pt_BR": "Aposto que o rato da linha dois conhece esse apito.",
+  "zh_CN": "二号线上的小老鼠肯定认得这声汽笛。"
+ },
+ "Robots now work in the outer shallows.": {
+  "de": "Auch im Flachwasser draußen arbeiten jetzt Roboter.",
+  "es": "Ya hay robots trabajando en los bajíos más lejanos.",
+  "fr": "Les robots s'occupent des hauts-fonds au large.",
+  "ja": "沖の浅瀬でもロボットが働き始めた。",
+  "pt_BR": "Já há robôs nos baixios mais distantes.",
+  "zh_CN": "远处的浅滩上也有机器人干活了。"
+ },
+ "I'll draw the light beside us on my map.": {
+  "de": "Auf meiner Karte male ich das Licht neben uns.",
+  "es": "Voy a dibujar la luz a nuestro lado en mi mapa.",
+  "fr": "Je vais dessiner le feu à côté de nous sur ma carte.",
+  "ja": "マップのぼくらの横に灯りを描いておくね。",
+  "pt_BR": "Vou desenhar a luz do nosso lado no meu mapa.",
+  "zh_CN": "我想在地图上画盏灯，就画在咱俩旁边。"
+ }
+}
