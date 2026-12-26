@@ -721,7 +721,7 @@ func any_modal_open() -> bool:
 ## the system map, the rocket's list) and any screen that pauses the game (photo mode):
 ## no key opens a second screen over it. Also while the opening film plays.
 func any_screen_open() -> bool:
-	if not w.is_inside_tree():
+	if w == null or not w.is_inside_tree():
 		return false
 	if any_modal_open() or w.get_tree().paused:
 		return true

@@ -178,6 +178,11 @@ func _arrive() -> void:
 			_laying_out = false
 			return
 	if _step.has("carry"):
+		while _purpose.landmark(site).is_empty():  # its yard can still be going up
+			await get_tree().process_frame
+			if _purpose == null or _purpose.site != site:
+				_laying_out = false
+				return
 		_dock = Node3D.new()
 		_dock.name = "Dock"
 		add_child(_dock)

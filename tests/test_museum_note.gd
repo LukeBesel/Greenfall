@@ -7,6 +7,7 @@ class Yard extends Node3D:
 	var patch: Node3D
 	var objectives: Objectives
 	var music: Node
+	var launching := false
 
 
 var _state: Dictionary
