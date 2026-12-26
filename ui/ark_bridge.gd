@@ -28,6 +28,7 @@ var _heir_box: VBoxContainer
 var _seeds_label: Label
 var _banked_label: Label
 var _first: Control
+var _back: Button
 var _was_paused: bool = false
 var _mouse_was: Input.MouseMode = Input.MOUSE_MODE_VISIBLE
 
@@ -189,6 +190,7 @@ func _rebuild(gain: int = 0) -> void:
 	back.pressed.connect(close_bridge)
 	UITheme.juice(back, 1.02)
 	foot.add_child(back)
+	_back = back
 	_link(_worlds_box, back)
 	_link(_heir_box, back)
 	if _first == null:
@@ -377,13 +379,24 @@ func _refocus_heirloom(id: String) -> void:
 
 ## Deferred from _refocus_heirloom as a method: the engine drops it if this node is freed first (tests/test_deferred_calls.gd).
 func _focus_heirloom_row(i: int) -> void:
-	if _heir_box and i < _heir_box.get_child_count():
-		for b: Node in _heir_box.get_child(i).find_children("*", "Button", true, false):
-			if not (b as Button).disabled:
-				(b as Button).grab_focus()
-				return
-		if _first:
-			_first.grab_focus()
+	if not is_open or not is_instance_valid(_heir_box):
+		return
+	# A full row loses its button. Keep the nearest remaining pick, with
+	# the next row winning a tie. Never put the next press on Travel.
+	var nearest: Button = _back
+	var best := _heir_box.get_child_count()
+	for row: int in _heir_box.get_child_count():
+		var gap := absi(row - i)
+		if gap > best:
+			continue
+		for child: Node in _heir_box.get_child(row).find_children("*", "Button", true, false):
+			var button := child as Button
+			if not button.disabled and button.is_visible_in_tree():
+				nearest = button
+				best = gap
+				break
+	if is_instance_valid(nearest) and nearest.is_visible_in_tree():
+		nearest.grab_focus()
 
 
 static func _hours(s: float) -> String:

@@ -536,6 +536,9 @@ func _cell(item: Button, preview: Callable, choose: Callable) -> void:
 
 
 func _focus_later(b: Button) -> void:
+	# A case row can be pressed before its tab's deferred focus runs.
+	if not _armed.is_empty():
+		return
 	if is_open and is_instance_valid(b) and b.is_inside_tree() and b.is_visible_in_tree():
 		# A tap can arrive before the deferred initial focus. Keep the new
 		# selection so the cap editor and its field don't disappear on touch.
