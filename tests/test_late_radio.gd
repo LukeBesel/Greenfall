@@ -28,9 +28,12 @@ var _survey: Survey
 var _bar: Subtitles
 var _radio: LateRadio
 var _heard: Array[String] = []
+var _was_away: bool
 
 
 func before_each() -> void:
+	_was_away = InputGuard.away
+	InputGuard.away = false
 	_old = [GameState.flags, GameState.stats, PlanetCfg.current, Subtitles.current, Subtitles.film_holds_toasts,
 		Subtitles.race_holds, Subtitles.chat_up, Settings.subtitles_enabled, Settings.subtitle_hold, SaidLately.lines.duplicate()]
 	GameState.flags = {"signal_tower": 1, "wren_briefed": true}
@@ -45,6 +48,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	InputGuard.away = _was_away
 	_yard.free()
 	GameState.flags = _old[0]
 	GameState.stats = _old[1]
@@ -246,3 +250,18 @@ func test_radio_windows_and_stable_keys() -> void:
 		{"type": "stat", "radio": true, "radio_at": [0.90], "lines": ["skip"]}])
 	assert_eq(paired.size(), 2)
 	assert_eq(paired[1].key, "late_radio_anvil_58")
+
+
+func test_switching_away_between_poll_and_speech_keeps_the_crossing() -> void:
+	_cross()
+	InputGuard.away = true
+	_ticks(60)
+	assert_true(_heard.is_empty())
+	assert_eq(_yard.wren.queued(), 0)
+	assert_false(FIRST in GameState.flags.get("wren_steps", []))
+	InputGuard.away = false
+	_ticks(32)
+	assert_true(_heard.is_empty(), "eight quiet seconds back in front")
+	_ticks(1)
+	assert_eq(_heard, [tr(str(_radio._cues[0].line))])
+	assert_true(FIRST in GameState.flags.get("wren_steps", []))

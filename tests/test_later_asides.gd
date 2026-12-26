@@ -78,9 +78,12 @@ var _frame: HubFrame
 var _purpose: HubPurpose
 var _aside: Asides
 var _goal: Dictionary
+var _was_away: bool
 
 
 func before_each() -> void:
+	_was_away = InputGuard.away
+	InputGuard.away = false
 	_was = [GameState.flags, GameState.stats, GameState.orbit, PlanetCfg.current, Tunes.file_override, WindStorm.live]
 	WindStorm.live = null
 	GameState.flags = {"songs": {"first_cd": true, "found": []}}
@@ -113,6 +116,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	InputGuard.away = _was_away
 	GameState.flags = _was[0]
 	GameState.stats = _was[1]
 	GameState.orbit = _was[2]
@@ -222,6 +226,16 @@ func test_a_crew_find_and_a_rubble_disc_take_turns_only_while_both_are_here() ->
 	discs._discs[song] = _prop(discs)
 	assert_string_contains(Asides._later(_goal, _world, "rime", 0), tr(d["name"]))
 	assert_string_contains(Asides._later(_goal, _world, "rime", 1), Tunes.title(song))
+	GameState.stats["time_played"] = Asides.TURN_S - 1.0
+	assert_string_contains(_line(), tr(d["name"]))
+	assert_string_contains(_line(), tr(d["name"]))  # paused at the same play time
+	InputGuard.away = true
+	GameState.stats["time_played"] = 2.0 * Asides.TURN_S - 1.0
+	assert_eq(_line(), "")
+	InputGuard.away = false
+	assert_string_contains(_line(), tr(d["name"]))
+	GameState.stats["time_played"] = 2.0 * Asides.TURN_S
+	assert_string_contains(_line(), Tunes.title(song))
 	GameState.flags["treasures"] = [d["id"]]
 	assert_string_contains(_line(), Tunes.title(song))
 	spot["hub"] = 2.0
@@ -415,3 +429,22 @@ func test_anvil_needs_the_home_light_and_a_standing_bench() -> void:
 	base.is_built = true
 	AnvilFavours.record(4)["done"] = true
 	assert_eq(_line(), "")
+
+
+func test_verdance_polls_in_play_seconds_and_drops_a_hidden_gap_between_polls() -> void:
+	PlanetCfg.current = "verdance"
+	_goal = {"id": "pct_17"}
+	_line()
+	assert_eq(_aside._at, 0)
+	GameState.stats["time_played"] = 1.0
+	_line()
+	assert_eq(_aside._at, 0)
+	GameState.stats["time_played"] = 2.0
+	_line()
+	assert_eq(_aside._at, Asides.LOOK_MS)
+	var epoch := InputGuard.focus_epoch
+	InputGuard.focus_epoch += 1
+	GameState.stats["time_played"] = 2.0 + Asides.TURN_S
+	_line()
+	InputGuard.focus_epoch = epoch
+	assert_eq(_aside._at, Asides.LOOK_MS, "the card wasn't polled while away")

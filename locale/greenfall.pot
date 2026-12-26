@@ -6959,23 +6959,23 @@ msgstr ""
 msgid "Strong winds"
 msgstr ""
 
-#: planet/weather/wind_storm.gd:99
+#: planet/weather/wind_storm.gd:102
 msgid "Strong wind coming, Lumi. Walking into it will be slow."
 msgstr ""
 
-#: planet/weather/wind_storm.gd:100
+#: planet/weather/wind_storm.gd:103
 msgid "I hear the sand already. Turn your back to it and you walk faster."
 msgstr ""
 
-#: planet/weather/wind_storm.gd:101
+#: planet/weather/wind_storm.gd:104
 msgid "Here comes the wind again. It blows itself out in a few minutes."
 msgstr ""
 
-#: planet/weather/wind_storm.gd:102
+#: planet/weather/wind_storm.gd:105
 msgid "Strong wind, Lumi. Hold on to your hat."
 msgstr ""
 
-#: planet/weather/wind_storm.gd:103
+#: planet/weather/wind_storm.gd:106
 msgid "The dust is getting up. Lean in."
 msgstr ""
 
@@ -8146,24 +8146,24 @@ msgstr ""
 msgid "%d min"
 msgstr ""
 
-#: story/asides.gd:70 story/asides.gd:133
+#: story/asides.gd:87 story/asides.gd:150
 msgid "Optional: %s at %s"
 msgstr ""
 
-#: story/asides.gd:71
+#: story/asides.gd:88
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr ""
 
-#: story/asides.gd:176 story/asides.gd:204
+#: story/asides.gd:193 story/asides.gd:221
 msgid "CD “%s”"
 msgstr ""
 
-#: story/asides.gd:203 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:220 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr ""
 
-#: story/asides.gd:241
+#: story/asides.gd:258
 msgid "A favour for the crew"
 msgstr ""
 

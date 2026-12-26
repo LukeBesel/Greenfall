@@ -7371,23 +7371,23 @@ msgstr "... vent léger, quelques nuages et un parapluie perdu, aperçu pour la 
 msgid "Strong winds"
 msgstr "Vent fort"
 
-#: planet/weather/wind_storm.gd:99
+#: planet/weather/wind_storm.gd:102
 msgid "Strong wind coming, Lumi. Walking into it will be slow."
 msgstr "Un vent fort arrive, Lumi. Face à lui, tu avanceras lentement."
 
-#: planet/weather/wind_storm.gd:100
+#: planet/weather/wind_storm.gd:103
 msgid "I hear the sand already. Turn your back to it and you walk faster."
 msgstr "J'entends déjà le sable. Dos au vent, tu marches plus vite."
 
-#: planet/weather/wind_storm.gd:101
+#: planet/weather/wind_storm.gd:104
 msgid "Here comes the wind again. It blows itself out in a few minutes."
 msgstr "Revoilà le vent. Il se calme en quelques minutes."
 
-#: planet/weather/wind_storm.gd:102
+#: planet/weather/wind_storm.gd:105
 msgid "Strong wind, Lumi. Hold on to your hat."
 msgstr "Vent fort, Lumi. Tiens bien ton chapeau."
 
-#: planet/weather/wind_storm.gd:103
+#: planet/weather/wind_storm.gd:106
 msgid "The dust is getting up. Lean in."
 msgstr "La poussière se lève. Penche-toi contre le vent."
 
@@ -8562,24 +8562,24 @@ msgstr "%d h %02d min"
 msgid "%d min"
 msgstr "%d min"
 
-#: story/asides.gd:70 story/asides.gd:133
+#: story/asides.gd:87 story/asides.gd:150
 msgid "Optional: %s at %s"
 msgstr "En option : %s à %s"
 
-#: story/asides.gd:71
+#: story/asides.gd:88
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
 msgstr "En option : dégage le terrain pour %s à %s. Hexagones restants : %d"
 
-#: story/asides.gd:176 story/asides.gd:204
+#: story/asides.gd:193 story/asides.gd:221
 msgid "CD “%s”"
 msgstr "CD « %s »"
 
-#: story/asides.gd:203 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
+#: story/asides.gd:220 ui/tunes_picker.gd:805 data/planets/ochre/route.json:goals[ochre_cd_1].short
 #: data/planets/rime/route.json:objectives[rime_cd].short data/planets/tidewell/route.json:objectives[tw_cd].short
 msgid "Find a CD"
 msgstr "Trouve un CD"
 
-#: story/asides.gd:241
+#: story/asides.gd:258
 msgid "A favour for the crew"
 msgstr "Un service à rendre à l’équipe"
 

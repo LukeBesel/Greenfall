@@ -23,6 +23,7 @@ const PLACES: Dictionary = {
 
 var _saved: Dictionary
 var _planet: String
+var _was_away: bool
 
 
 ## Every tag is set by hand, and play is free unless a test says otherwise.
@@ -44,6 +45,8 @@ class Free extends Banter:
 
 
 func before_each() -> void:
+	_was_away = InputGuard.away
+	InputGuard.away = false
 	_saved = GameState.to_dict()
 	_planet = PlanetCfg.current
 	GameState.new_game()
@@ -51,6 +54,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	InputGuard.away = _was_away
 	Subtitles.chat_up = false
 	PlanetCfg.current = _planet
 	GameState.from_dict(_saved)
@@ -418,3 +422,24 @@ func test_every_row_of_a_long_line_is_inside_the_glass() -> void:
 		b.show_line(" ".join(PackedStringArray(range(n * 3).map(func(_i: int) -> String: return "bottle"))), "juno", of)
 		await wait_process_frames(2)
 		assert_almost_eq(b.rect().size.y, b._label.get_minimum_size().y + ThoughtBubble.Glass.PAD.y * 2.0, 1.5, "%d words" % (n * 3))
+
+
+func test_a_hidden_chat_keeps_the_same_beat_and_no_receipt() -> void:
+	_bar()
+	var b := _new()
+	_talk(b)
+	b._process(0.1)
+	var left := b._left
+	var elapsed := float(Banter.st()["t"])
+	InputGuard.away = true
+	b._process(30.0)
+	b._process(30.0)
+	assert_eq(b.beat, 0)
+	assert_eq(b._left, left)
+	assert_eq(float(Banter.st()["t"]), elapsed)
+	assert_false("count" in (Banter.st()["seen"] as Array))
+	InputGuard.away = false
+	b._process(left + 0.1)
+	assert_eq(b.beat, 1)
+	b._process(b._left + 0.1)
+	assert_true("count" in (Banter.st()["seen"] as Array))

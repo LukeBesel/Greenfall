@@ -49,8 +49,11 @@ func _process(delta: float) -> void:
 		blows = _way()
 	if weather.coming != "":
 		_sign_t = SIGN_STAYS_S
-	else:
-		_sign_t = _sign_t - delta if on else 0.0
+	elif not on:
+		_sign_t = 0.0
+	elif _sign_t > 0.0 and not InputGuard.away and not Loader.busy() \
+			and is_instance_valid(weather.sky) and not weather.sky.weather_frozen:
+		_sign_t -= delta
 	_sign.show_it(_sign_t > 0.0, delta)
 
 

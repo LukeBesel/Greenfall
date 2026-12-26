@@ -107,7 +107,7 @@ func _working(card: Objectives, sites: OrbitSites) -> bool:
 
 func _clear(waiting: int) -> bool:
 	var bar := Subtitles.current
-	if not _voice.heard() or _voice.queued() != waiting or _voice._cooldown > 0.0 or not GameState.flags.get("wren_briefed", false) \
+	if InputGuard.away or not _voice.heard() or _voice.queued() != waiting or _voice._cooldown > 0.0 or not GameState.flags.get("wren_briefed", false) \
 			or not is_instance_valid(bar) or bar.is_queued_for_deletion() or bar.world != _world \
 			or not _voice.line_out.is_connected(bar.show_line) or Subtitles.chat_up or not bar.story_toast_ready():
 		return false
@@ -134,6 +134,10 @@ func _clear(waiting: int) -> bool:
 
 func _process(delta: float) -> void:
 	if _reports.is_empty() or _queued or delta <= 0.0:
+		return
+	if InputGuard.away:
+		_clock = 0.0
+		_wait = maxf(_wait, QUIET_S)
 		return
 	_clock += delta
 	if _clock < POLL_S:
