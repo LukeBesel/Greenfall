@@ -396,6 +396,10 @@ func _finish(handled: bool, text: String = "") -> void:
 	if active.is_empty():
 		return
 	var id: String = str(active["id"])
+	# A timeout has no reward to float at the prop. Give its last position
+	# and the reason to the event card before the prop and marker go away.
+	if not handled and text != "" and is_instance_valid(hud):
+		hud.explain_end(active, text)
 	_clear_props()
 	active = {}
 	var st: Dictionary = persist_state()
@@ -411,7 +415,7 @@ func _finish(handled: bool, text: String = "") -> void:
 		GameState.inc_stat("ev_events_done")
 		if world.get("wren") != null:
 			world.wren.say("event_won", 0.4)
-	if text != "":
+	if handled and text != "":
 		EventBus.toast.emit(text, "reward")  # [v4calm] item 49: no payout summaries
 	print("[events] ended %s handled=%s  %s" % [id, str(handled), text])
 	event_ended.emit(id, handled)
@@ -858,7 +862,7 @@ func _update_supply() -> void:
 		var got: String = _pay(def("supply_drop").get("reward", {}), pos, "supply_drop")
 		_finish(true, tr("Supply crate opened: %s") % got)
 	elif float(active["left"]) <= 0.0:
-		_finish(false, tr("The supply crate's beacon timed out and a drone hauled it back up. Another will come."))
+		_finish(false, tr("The beacon timed out. A drone took the crate back."))
 
 
 # --- Rain shower -------------------------------------------------------------------------------

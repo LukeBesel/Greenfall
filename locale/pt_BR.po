@@ -7793,7 +7793,7 @@ msgstr "ABARROTADO  %s"
 msgid "PURE  %s"
 msgstr "PURO  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:246 ui/event_hud.gd:425
+#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:504
 msgid "STREAK"
 msgstr "SEQUÊNCIA"
 
@@ -10613,63 +10613,63 @@ msgstr "a oeste"
 msgid "north-west"
 msgstr "ao noroeste"
 
-#: systems/events.gd:684 systems/lumi_level.gd:286
+#: systems/events.gd:688 systems/lumi_level.gd:286
 msgid "+%d seeds"
 msgstr "+%d sementes"
 
-#: systems/events.gd:834
+#: systems/events.gd:838
 msgid "%d pieces of trash left around the crate"
 msgstr "Restam %d pedaços de lixo em volta da caixa"
 
-#: systems/events.gd:859
+#: systems/events.gd:863
 msgid "Supply crate opened: %s"
 msgstr "Caixa de suprimentos aberta: %s"
 
-#: systems/events.gd:861
-msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
-msgstr "O sinalizador da caixa se apagou e um drone a levou de volta para cima. Outra vai chegar."
+#: systems/events.gd:865
+msgid "The beacon timed out. A drone took the crate back."
+msgstr "O sinalizador se apagou. Um drone levou a caixa de volta."
 
-#: systems/events.gd:948
+#: systems/events.gd:952
 msgid "The rain moves on. It washed up: %s"
 msgstr "A chuva passou. Ela trouxe à tona: %s"
 
-#: systems/events.gd:978 systems/events.gd:1027
+#: systems/events.gd:982 systems/events.gd:1031
 msgid "E   fix %s's hiccup"
 msgstr "E   curar o soluço de %s"
 
-#: systems/events.gd:1069 systems/events.gd:1100
+#: systems/events.gd:1073 systems/events.gd:1104
 msgid "%s is %d m away"
 msgstr "%s está a %d m"
 
-#: systems/events.gd:1071 systems/events.gd:1102
+#: systems/events.gd:1075 systems/events.gd:1106
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s se livrou do soluço sozinho. Parece envergonhado."
 
-#: systems/events.gd:1112 systems/events.gd:1124
+#: systems/events.gd:1116 systems/events.gd:1128
 msgid "%s is fixed and back to work. %s"
 msgstr "%s foi consertado e voltou ao trabalho. %s"
 
-#: systems/events.gd:1201
+#: systems/events.gd:1205
 msgid "Wildlife Visit: %s"
 msgstr "Visita de animal: %s"
 
-#: systems/events.gd:1202
+#: systems/events.gd:1206
 msgid "E   take a photo of the %s"
 msgstr "E   tirar uma foto: %s"
 
-#: systems/events.gd:1243
+#: systems/events.gd:1247
 msgid "%s, %d m away"
 msgstr "%s, a %d m"
 
-#: systems/events.gd:1246
+#: systems/events.gd:1250
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s foi embora. Vai voltar em algum lugar verde."
 
-#: systems/events.gd:1276
+#: systems/events.gd:1280
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Clique! %s está na sua Coleção. %s"
 
-#: systems/events.gd:1276
+#: systems/events.gd:1280
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Clique! Mais uma foto linda: %s. %s"
 
@@ -13760,27 +13760,27 @@ msgstr "Músicas reunidas"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{pct}% de {planet} está limpo. Seus robôs continuam."
 
-#: ui/event_hud.gd:368
+#: ui/event_hud.gd:445
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "PEDIDO PRONTO  ·  receba na bancada"
 
-#: ui/event_hud.gd:368
+#: ui/event_hud.gd:445
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d PEDIDOS PRONTOS  ·  receba na bancada"
 
-#: ui/event_hud.gd:385
+#: ui/event_hud.gd:464
 msgid "Rain  ·  %s× growth"
 msgstr "Chuva  ·  cresce %s×"
 
-#: ui/event_hud.gd:385
+#: ui/event_hud.gd:464
 msgid "Every plant is drinking"
 msgstr "Todas as plantas estão bebendo"
 
-#: ui/event_hud.gd:425
+#: ui/event_hud.gd:504
 msgid "BALE"
 msgstr "FARDO"
 
-#: ui/event_hud.gd:425
+#: ui/event_hud.gd:504
 msgid "NEXT"
 msgstr "PRÓX."
 
@@ -49214,6 +49214,9 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
+
+#~ msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
+#~ msgstr "O sinalizador da caixa se apagou e um drone a levou de volta para cima. Outra vai chegar."
 
 #~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
 #~ msgstr "Prensa um fardo sozinho quando o baú está cheio. Um fardo perfeito prensado à mão ainda vale mais."

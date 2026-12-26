@@ -7791,7 +7791,7 @@ msgstr "詰め込みすぎ  %s"
 msgid "PURE  %s"
 msgstr "ピュア  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:246 ui/event_hud.gd:425
+#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:504
 msgid "STREAK"
 msgstr "コンボ"
 
@@ -10604,63 +10604,63 @@ msgstr "西"
 msgid "north-west"
 msgstr "北西"
 
-#: systems/events.gd:684 systems/lumi_level.gd:286
+#: systems/events.gd:688 systems/lumi_level.gd:286
 msgid "+%d seeds"
 msgstr "種 +%d"
 
-#: systems/events.gd:834
+#: systems/events.gd:838
 msgid "%d pieces of trash left around the crate"
 msgstr "箱の周りのゴミ：残り%d個"
 
-#: systems/events.gd:859
+#: systems/events.gd:863
 msgid "Supply crate opened: %s"
 msgstr "補給箱を開けた：%s"
 
-#: systems/events.gd:861
-msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
-msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
+#: systems/events.gd:865
+msgid "The beacon timed out. A drone took the crate back."
+msgstr "ビーコンが時間切れになって、ドローンが補給箱を回収した。"
 
-#: systems/events.gd:948
+#: systems/events.gd:952
 msgid "The rain moves on. It washed up: %s"
 msgstr "雨が去っていった。流れてきたもの：%s"
 
-#: systems/events.gd:978 systems/events.gd:1027
+#: systems/events.gd:982 systems/events.gd:1031
 msgid "E   fix %s's hiccup"
 msgstr "E   %sのしゃっくりを治す"
 
-#: systems/events.gd:1069 systems/events.gd:1100
+#: systems/events.gd:1073 systems/events.gd:1104
 msgid "%s is %d m away"
 msgstr "%sまで%d m"
 
-#: systems/events.gd:1071 systems/events.gd:1102
+#: systems/events.gd:1075 systems/events.gd:1106
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%sはひとりでしゃっくりが止まった。ちょっと恥ずかしそう。"
 
-#: systems/events.gd:1112 systems/events.gd:1124
+#: systems/events.gd:1116 systems/events.gd:1128
 msgid "%s is fixed and back to work. %s"
 msgstr "%sは直って仕事に戻った。%s"
 
-#: systems/events.gd:1201
+#: systems/events.gd:1205
 msgid "Wildlife Visit: %s"
 msgstr "生き物がやってきた：%s"
 
-#: systems/events.gd:1202
+#: systems/events.gd:1206
 msgid "E   take a photo of the %s"
 msgstr "E   %sの写真を撮る"
 
-#: systems/events.gd:1243
+#: systems/events.gd:1247
 msgid "%s, %d m away"
 msgstr "%s、%d m先"
 
-#: systems/events.gd:1246
+#: systems/events.gd:1250
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%sはどこかへ行ってしまった。どこか緑のある場所にまた現れるよ。"
 
-#: systems/events.gd:1276
+#: systems/events.gd:1280
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "パシャ！%sがコレクションに入った。%s"
 
-#: systems/events.gd:1276
+#: systems/events.gd:1280
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "パシャ！%sのすてきな写真がまた撮れた。%s"
 
@@ -13730,27 +13730,27 @@ msgstr "集めた曲"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{planet}の{pct}%がきれいになった。ロボットたちは作業を続ける。"
 
-#: ui/event_hud.gd:368
+#: ui/event_hud.gd:445
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "依頼達成  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:368
+#: ui/event_hud.gd:445
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "依頼%d件達成  ·  作業台で受け取ろう"
 
-#: ui/event_hud.gd:385
+#: ui/event_hud.gd:464
 msgid "Rain  ·  %s× growth"
 msgstr "雨  ·  成長速度%s倍"
 
-#: ui/event_hud.gd:385
+#: ui/event_hud.gd:464
 msgid "Every plant is drinking"
 msgstr "すべての植物が水を飲んでいる"
 
-#: ui/event_hud.gd:425
+#: ui/event_hud.gd:504
 msgid "BALE"
 msgstr "ベール"
 
-#: ui/event_hud.gd:425
+#: ui/event_hud.gd:504
 msgid "NEXT"
 msgstr "次"
 
@@ -49180,6 +49180,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
+#~ msgstr "補給箱のビーコンが時間切れになり、ドローンが引き上げていった。また来るよ。"
 
 #~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
 #~ msgstr "収納がいっぱいになると自動でベールを作る。自分で作ったパーフェクトベールのほうが、価値は高い。"

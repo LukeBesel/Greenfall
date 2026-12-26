@@ -1,0 +1,10 @@
+{
+  "The beacon timed out. A drone took the crate back.": {
+    "de": "Das Signal ist erloschen. Eine Drohne hat die Kiste zurückgeholt.",
+    "es": "La baliza se apagó. Un dron se llevó la caja de vuelta.",
+    "fr": "La balise s’est éteinte. Un drone a repris la caisse.",
+    "ja": "ビーコンが時間切れになって、ドローンが補給箱を回収した。",
+    "pt_BR": "O sinalizador se apagou. Um drone levou a caixa de volta.",
+    "zh_CN": "信标超时了，无人机已收回补给箱。"
+  }
+}

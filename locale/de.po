@@ -7793,7 +7793,7 @@ msgstr "ÜBERSTOPFT  %s"
 msgid "PURE  %s"
 msgstr "REIN  %s"
 
-#: player/patch.gd:1544 ui/event_hud.gd:246 ui/event_hud.gd:425
+#: player/patch.gd:1544 ui/event_hud.gd:287 ui/event_hud.gd:504
 msgid "STREAK"
 msgstr "SERIE"
 
@@ -10613,63 +10613,63 @@ msgstr "westlich"
 msgid "north-west"
 msgstr "nordwestlich"
 
-#: systems/events.gd:684 systems/lumi_level.gd:286
+#: systems/events.gd:688 systems/lumi_level.gd:286
 msgid "+%d seeds"
 msgstr "+%d Samen"
 
-#: systems/events.gd:834
+#: systems/events.gd:838
 msgid "%d pieces of trash left around the crate"
 msgstr "Noch %d Stück Müll um die Kiste"
 
-#: systems/events.gd:859
+#: systems/events.gd:863
 msgid "Supply crate opened: %s"
 msgstr "Versorgungskiste geöffnet: %s"
 
-#: systems/events.gd:861
-msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
-msgstr "Das Leuchtfeuer der Versorgungskiste ist erloschen, und eine Drohne hat sie wieder hochgezogen. Es kommt eine neue."
+#: systems/events.gd:865
+msgid "The beacon timed out. A drone took the crate back."
+msgstr "Das Signal ist erloschen. Eine Drohne hat die Kiste zurückgeholt."
 
-#: systems/events.gd:948
+#: systems/events.gd:952
 msgid "The rain moves on. It washed up: %s"
 msgstr "Der Regen zieht weiter. Er hat etwas freigespült: %s"
 
-#: systems/events.gd:978 systems/events.gd:1027
+#: systems/events.gd:982 systems/events.gd:1031
 msgid "E   fix %s's hiccup"
 msgstr "E   %s vom Schluckauf befreien"
 
-#: systems/events.gd:1069 systems/events.gd:1100
+#: systems/events.gd:1073 systems/events.gd:1104
 msgid "%s is %d m away"
 msgstr "%s ist %d m entfernt"
 
-#: systems/events.gd:1071 systems/events.gd:1102
+#: systems/events.gd:1075 systems/events.gd:1106
 msgid "%s shook off its hiccups on its own. It looks embarrassed."
 msgstr "%s hat den Schluckauf selbst abgeschüttelt. Er wirkt verlegen."
 
-#: systems/events.gd:1112 systems/events.gd:1124
+#: systems/events.gd:1116 systems/events.gd:1128
 msgid "%s is fixed and back to work. %s"
 msgstr "%s ist repariert und wieder bei der Arbeit. %s"
 
-#: systems/events.gd:1201
+#: systems/events.gd:1205
 msgid "Wildlife Visit: %s"
 msgstr "Tierbesuch: %s"
 
-#: systems/events.gd:1202
+#: systems/events.gd:1206
 msgid "E   take a photo of the %s"
 msgstr "E   %s fotografieren"
 
-#: systems/events.gd:1243
+#: systems/events.gd:1247
 msgid "%s, %d m away"
 msgstr "%s, %d m entfernt"
 
-#: systems/events.gd:1246
+#: systems/events.gd:1250
 msgid "The %s wandered off. It'll be back somewhere green."
 msgstr "%s ist weitergezogen. Taucht irgendwo im Grünen wieder auf."
 
-#: systems/events.gd:1276
+#: systems/events.gd:1280
 msgid "Snap! The %s is in your Collection. %s"
 msgstr "Klick! %s ist jetzt in deiner Sammlung. %s"
 
-#: systems/events.gd:1276
+#: systems/events.gd:1280
 msgid "Snap! Another lovely shot of the %s. %s"
 msgstr "Klick! Noch ein schönes Foto: %s. %s"
 
@@ -13760,27 +13760,27 @@ msgstr "Lieder gesammelt"
 msgid "{pct}% of {planet} is clean. Your robots keep going."
 msgstr "{pct} % von {planet} sind sauber. Deine Roboter machen weiter."
 
-#: ui/event_hud.gd:368
+#: ui/event_hud.gd:445
 msgid "REQUEST READY  ·  claim it at the workbench"
 msgstr "AUFTRAG BEREIT  ·  an der Werkbank abholen"
 
-#: ui/event_hud.gd:368
+#: ui/event_hud.gd:445
 msgid "%d REQUESTS READY  ·  claim them at the workbench"
 msgstr "%d AUFTRÄGE BEREIT  ·  an der Werkbank abholen"
 
-#: ui/event_hud.gd:385
+#: ui/event_hud.gd:464
 msgid "Rain  ·  %s× growth"
 msgstr "Regen  ·  %s× Wachstum"
 
-#: ui/event_hud.gd:385
+#: ui/event_hud.gd:464
 msgid "Every plant is drinking"
 msgstr "Jede Pflanze trinkt"
 
-#: ui/event_hud.gd:425
+#: ui/event_hud.gd:504
 msgid "BALE"
 msgstr "BALLEN"
 
-#: ui/event_hud.gd:425
+#: ui/event_hud.gd:504
 msgid "NEXT"
 msgstr "DANACH"
 
@@ -49214,6 +49214,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "The supply crate's beacon timed out and a drone hauled it back up. Another will come."
+#~ msgstr "Das Leuchtfeuer der Versorgungskiste ist erloschen, und eine Drohne hat sie wieder hochgezogen. Es kommt eine neue."
 
 #~ msgid "Presses a bale by itself when the chest is full. A perfect bale pressed by hand is still worth more."
 #~ msgstr "Presst von selbst einen Ballen, wenn das Brustfach voll ist. Ein perfekter Ballen von Hand ist trotzdem mehr wert."
