@@ -1,24 +1,26 @@
 # Editing Greenfall data
 
-Start with the file below and follow the reader link to the code that opens it. This index covers `data/`. Some systems keep additional settings beside their scripts.
+Start with the file below and follow the reader link to the code that opens it. This index covers `data/`. Some systems also keep settings beside scripts, such as [Rime’s favours](../planet/planets/rime/fun/favours.gd#L10).
 
 - For a wording or colour change, keep lookup keys, placeholders and model names intact. Follow [Localization](LOCALIZATION.md) when English changes.
 - Saves refer to IDs, array positions and places on seeded maps. Before renaming, deleting or reordering an entry, check [GameState](../autoload/GameState.gd#L509), [orbit data](../core/save_orbit.gd#L68) and [migrations](../autoload/SaveManager.gd#L1523). Map the old value to the new one when needed.
 - For prices, gates and rewards, check an old save midway through the action as well as a new start. Verify the player can finish, save and reload without paying or receiving a reward twice.
 
+Before shipping, check [data references](../tests/test_astra_data_names.gd), [planet filenames](../tests/test_planet_files.gd#L33), [migration steps](../tests/test_save_migration_steps.gd) and [old saves](../tests/test_old_saves.gd) with [the test runner](../tools/run_tests.sh). Restart the game to refresh cached data.
+
 ## Files directly in `data/`
 
-Reader links point to the loader. Entries used only by a tool or a test say so.
+Reader links point to the code that opens a file. General validators and the [text extractor](../tools/extract_strings.py#L531) scan many files. Two files have no game reader here, `assets.json` and `preload_models.json`.
 
 | File | Reader | Purpose and editing advice |
 | --- | --- | --- |
 | [achievements.json](../data/achievements.json) | [achievements](../systems/achievements.gd#L21) | Achievement conditions. Keep unlocked IDs and their Steam API names. |
-| [album_waves.json](../data/album_waves.json) | [album_art](../ui/album_art.gd#L17) | Album artwork. Regenerate waveforms by song ID. |
+| [album_waves.json](../data/album_waves.json) | [album_art](../ui/album_art.gd#L17) | Album artwork. [Regenerate waveforms](../tools/album_waves.py#L30) using audio filenames that match song IDs. |
 | [assets.json](../data/assets.json) | [fetch_assets.py](../tools/fetch_assets.py#L62) | Tool only. Source manifest for vendored art. Preserve paths and credits. |
 | [banter.json](../data/banter.json) | [banter](../story/banter.gd#L51) | Conversation gaps and lines. Keep heard IDs and trigger keys. |
 | [base_looks.json](../data/base_looks.json) | [base_character](../planet/sites/base_character.gd#L59) | Local colours and details. Keep hub IDs. |
 | [bellford.json](../data/bellford.json) | [bellford_river](../planet/bellford/bellford_river.gd#L26) | Wend, banks and bridge. Keep the crossing aligned with saved access. |
-| [bird_seats.json](../data/bird_seats.json) | [fauna_space](../fauna/fauna_space.gd#L490) | Perches. Rebuild against matching model names and geometry. |
+| [bird_seats.json](../data/bird_seats.json) | [fauna_space](../fauna/fauna_space.gd#L490) | Perches. [Rebuild perches](../tools/bird_seats.py#L13) when model names or geometry change. |
 | [bloom.json](../data/bloom.json) | [bloom](../systems/bloom.gd#L24) | Milestones and Seed Ark rules. Keep milestone IDs and wave meaning. |
 | [builds.json](../data/builds.json) | [hub_builds](../systems/camp/hub_builds.gd#L30) | Available buildings and level gates. Keep build IDs and prerequisites. |
 | [camp.json](../data/camp.json) | [yard_builds](../systems/camp/yard_builds.gd#L22) | Yard layout and repairs. Preserve built IDs, anchors and clearance. |
@@ -34,13 +36,13 @@ Reader links point to the loader. Entries used only by a tool or a test say so.
 | [events.json](../data/events.json) | [collection](../systems/collection.gd#L14), [contracts](../systems/contracts.gd#L31), [events](../systems/events.gd#L47) | Events, trinkets, requests and liveries. Keep IDs and active targets. |
 | [fabricator.json](../data/fabricator.json) | [bot_fabricator](../robots/fabricator/bot_fabricator.gd#L58) | Robot orders, capacity and shuttles. Check paid, unfilled orders. |
 | [fauna.json](../data/fauna.json) | [fauna_rules](../fauna/fauna_rules.gd#L40) | Shared species and spawn settings. Keep species and region keys. |
-| [first_files.json](../data/first_files.json) | [FirstPicture](../autoload/FirstPicture.gd#L176) | First-run warm-up list. Rebuild from resources that ship. |
-| [frontiers.json](../data/frontiers.json) | [frontiers](../planet/frontiers.gd#L17) | Legacy district rules. Globe play retired the districts. Shared helpers still use biome data. |
+| [first_files.json](../data/first_files.json) | [FirstPicture](../autoload/FirstPicture.gd#L176) | First-run warm-up list. [Rebuild the list](../tools/first_start/files.gd#L11) from resources that ship. |
+| [frontiers.json](../data/frontiers.json) | [frontiers](../planet/frontiers.gd#L17) | Old district rules. Today’s [plant weights](../planet/frontiers.gd#L433) still use biome data. |
 | [glim.json](../data/glim.json) | [glim](../systems/glim/glim.gd#L33) | Juno upgrades and looks. Preserve track tiers, hats and shell IDs. |
 | [goals.json](../data/goals.json) | [chapters](../story/chapters.gd#L44), [goals](../story/goals.gd#L44) | Shared follow-up goals. Keep completed IDs, stat names and gates. |
 | [hex_levels.json](../data/hex_levels.json) | [hex_levels](../plants/hex_levels.gd#L36) | Growth thresholds and pay. Keep numeric levels and reward order. |
 | [homecoming.json](../data/homecoming.json) | [homecoming_worlds](../story/finish/homecoming_worlds.gd#L22) | Ending views. Keep planet keys and allow time for the lines. |
-| [homeward.json](../data/homeward.json) | [planet_files](../core/planet_files.gd#L60) | Campaign sequence, travel and arrival. Preserve planet indices and old gates. |
+| [homeward.json](../data/homeward.json) | [planet_files](../core/planet_files.gd#L60) | Campaign sequence, travel and arrival. [Campaign positions](../systems/homeward.gd#L42) follow this list. Keep its order and old gates. |
 | [hub.json](../data/hub.json) | [hub](../automation/hub.gd#L22), [recycler](../automation/recycler.gd#L108), [hub_plan](../planet/sites/hub_plan.gd#L370) | Base levels, buildings and trade. Check previous levels and affordability. |
 | [intro_shots.json](../data/intro_shots.json) | [intro](../story/intro.gd#L463) | Opening film. Preserve shot and cue keys and subtitle room. |
 | [journey.json](../data/journey.json) | [journey_ground](../planet/orbit/journey_ground.gd#L20) | Verdance ground layout. Keep shoreline versions and seeded landmarks. |
@@ -56,38 +58,38 @@ Reader links point to the loader. Entries used only by a tool or a test say so.
 | [machine_moods.json](../data/machine_moods.json) | [machine_moods](../story/machine_moods.gd#L48) | Machine reactions. Tune intervals without reusing first-time triggers. |
 | [museum.json](../data/museum.json) | [museum](../systems/museum.gd#L55) | Halls and exhibits. Keep case IDs, find links and earned completions. |
 | [nothing.tres](../data/nothing.tres) | [FirstPicture](../autoload/FirstPicture.gd#L206) | Empty Resource used to service threaded loading. Keep the file and type. |
-| [objectives.json](../data/objectives.json) | [chapters](../story/chapters.gd#L36), [intro](../story/intro.gd#L436), [objectives](../story/objectives.gd#L65) | Opening tasks. Keep step numbers, IDs, brief text keys and trigger rules. |
+| [objectives.json](../data/objectives.json) | [chapters](../story/chapters.gd#L36), [intro](../story/intro.gd#L436), [objectives](../story/objectives.gd#L65) | Opening tasks. [Old saves can use step numbers](../story/objectives.gd#L116). Preserve IDs, sites and order. |
 | [odd_finds.json](../data/odd_finds.json) | [odd_finds](../story/odd_finds.gd#L61) | Verdance curios and bales. Later finds inherit missing timing fields. |
 | [orbit_preload.json](../data/orbit_preload.json) | [orbit_preload](../planet/orbit_preload.gd#L106) | Globe warm-up models. Keep valid model and texture references. |
 | [outposts.json](../data/outposts.json) | [outposts](../automation/outposts.gd#L27) | Seeded repair sites. Keep ordering, ground and repaired indices. |
 | [parts.json](../data/parts.json) | [Economy](../autoload/Economy.gd#L60), [hex_salvage](../systems/hex_salvage.gd#L12) | Salvage and payouts. Preserve rarity keys and old item conversions. |
-| [patch.json](../data/patch.json) | [Economy](../autoload/Economy.gd#L55), [pace](../core/pace.gd#L343), [jump_reach](../planet/sites/jump_reach.gd#L69), [input_feel](../planet/sphere/input_feel.gd#L23), [boost_charge](../player/boost_charge.gd#L22), [patch](../player/patch.gd#L150), [sled_call](../player/sled_call.gd#L26) | Lumi movement, tools and stats. Keep stat keys and old-save grants. |
+| [patch.json](../data/patch.json) | [Economy](../autoload/Economy.gd#L55), [pace](../core/pace.gd#L343), [jump_reach (dev)](../planet/sites/jump_reach.gd#L69), [input_feel](../planet/sphere/input_feel.gd#L23), [boost_charge](../player/boost_charge.gd#L22), [patch](../player/patch.gd#L150), [sled_call](../player/sled_call.gd#L26) | Lumi movement, tools and stats. Keep stat keys and old-save grants. |
 | [planet.json](../data/planet.json) | [Economy](../autoload/Economy.gd#L59) | Legacy constants. The globe replaces the name. Old slice dimensions do not size it. |
-| [planet_looks.json](../data/planet_looks.json) | [planet_look](../core/planet_look.gd#L35) | Later-world palettes and junk defaults. Planet-specific look keys win. |
+| [planet_looks.json](../data/planet_looks.json) | [planet_look](../core/planet_look.gd#L36) | Later-world palettes and junk defaults. Planet-specific look keys win. |
 | [planet_news.json](../data/planet_news.json) | [planet_news](../story/planet_news.gd#L28) | WREN reports. Keep the source planet and recorded news IDs. |
 | [planet_words.json](../data/planet_words.json) | [planet_words](../core/planet_words.gd#L18) | Regional wording. The original English sentence is also a lookup key. |
 | [planets.json](../data/planets.json) | [planet_files](../core/planet_files.gd#L52) | Planet registry and defaults. Keep planet, hub and site IDs. Leave testworld dev-only. |
-| [plants.json](../data/plants.json) | [act_sprout](../planet/sites/wake/act_sprout.gd#L79), [auto_grow](../plants/auto_grow.gd#L28), [garden](../plants/garden.gd#L80), [seed_finds](../plants/seed_finds.gd#L16), [patch](../player/patch.gd#L982), [codex](../systems/codex.gd#L57) | Species and auto-growth. Keep slot and species order. Player planting is off. |
+| [plants.json](../data/plants.json) | [act_sprout](../planet/sites/wake/act_sprout.gd#L79), [auto_grow](../plants/auto_grow.gd#L28), [garden](../plants/garden.gd#L80), [seed_finds (inactive)](../plants/seed_finds.gd#L16), [patch](../player/patch.gd#L982), [codex](../systems/codex.gd#L57) | Species and automatic growth. Keep slot and species order. [Automatic growth skips seed finds](../scenes/slice_orbit.gd#L962). |
 | [preload_models.json](../data/preload_models.json) | [test_astra_data_names](../tests/test_astra_data_names.gd#L389) | Test only. The old district loader is gone. Use orbit_preload for the globe. |
 | [race_lines.json](../data/race_lines.json) | [race_lines](../planet/races/race_lines.gd#L7) | Race dialogue. Match race IDs and speaker tokens. |
 | [races.json](../data/races.json) | [races](../planet/races/races.gd#L85) | Race rules and guide. Preserve IDs, rides, wins and recorded times. |
 | [radio.json](../data/radio.json) | [radio](../systems/extras/radio.gd#L47) | Radio playlist. Keep unlocked track IDs and the selected song. |
-| [rain_sound.json](../data/rain_sound.json) | [rain_bed](../audio/rain_bed.gd#L37) | Rain mix. Keep effects and layer names. |
+| [rain_sound.json](../data/rain_sound.json) | [rain_bed](../audio/rain_bed.gd#L38) | Rain mix. Keep effects and layer names. |
 | [research.json](../data/research.json) | [research](../systems/research.gd#L38) | Technology and cost. Preserve active, queued and completed IDs and dependencies. |
 | [road_folk.json](../data/road_folk.json) | [road_folk](../planet/sites/road_folk.gd#L41) | Verdance roadside encounters. Keep character IDs and route geometry. |
 | [robot_character.json](../data/robot_character.json) | [bot_character_book](../robots/sphere/bot_character_book.gd#L31) | Crew traits and idle actions. Preserve model, trait and pose names. |
 | [robot_parts.json](../data/robot_parts.json) | [robot_builder](../systems/robot_builder.gd#L44) | Locker items. Keep part IDs and compatible slots for saved outfits. |
 | [robots.json](../data/robots.json) | [Economy](../autoload/Economy.gd#L61) | Robot types, tiers and prices. Preserve type IDs and tier numbers. |
 | [rockets.json](../data/rockets.json) | [rocket_tiers](../automation/rocket_tiers.gd#L18) | Rocket tiers. Keep capacity sufficient for bases already reached. |
-| [scrap_beetles.json](../data/scrap_beetles.json) | [scrap_beetles](../planet/sites/scrap_beetles.gd#L80) | Encounters and rewards. Preserve the dirty cell used as the receipt. |
+| [scrap_beetles.json](../data/scrap_beetles.json) | [scrap_beetles](../planet/sites/scrap_beetles.gd#L80) | Encounters and rewards. The cell ID tells the game which rewards it already paid. |
 | [shader_preheat.json](../data/shader_preheat.json) | [shader_preheat](../systems/shader_preheat.gd#L238) | Pipeline warm-up. Rebuild with matching shaders, layouts and materials. |
 | [shards.json](../data/shards.json) | [shards](../story/shards.gd#L14), [codex](../systems/codex.gd#L63), [museum](../systems/museum.gd#L212) | Memory documents. Keep found IDs and placement order. |
 | [ship_style.json](../data/ship_style.json) | [ship_style](../systems/ship_style.gd#L20) | Rocket paint, trim and glow. Keep equipped options. |
 | [signal_tower.json](../data/signal_tower.json) | [signal_tower](../story/signal_tower.gd#L24) | WREN signal and tower tiers. Preserve numeric tiers and old-save rules. |
-| [solar_system.json](../data/solar_system.json) | [env](../planet/planets/anvil/env.gd#L311), [solar_system](../systems/solar_system.gd#L23), [planet_globe](../ui/planet_globe.gd#L304), [telescope_view](../ui/telescope_view.gd#L134) | Orbit and sky lighting. Keep body IDs and clock scales consistent. |
+| [solar_system.json](../data/solar_system.json) | [env](../planet/planets/anvil/env.gd#L311), [solar_system](../systems/solar_system.gd#L24), [planet_globe](../ui/planet_globe.gd#L305), [telescope_view](../ui/telescope_view.gd#L134) | Orbit and sky lighting. Keep body IDs and clock scales consistent. |
 | [songs.json](../data/songs.json) | [tunes](../systems/tunes.gd#L40) | Disc library. Keep track IDs, unlock sources, saved spots and audio paths. |
 | [sound.json](../data/sound.json) | [sound_cfg](../core/sound_cfg.gd#L16) | Mix and ambience. Keep bus, tag, theme and planet keys. |
-| [sound_files.json](../data/sound_files.json) | [Audio](../autoload/Audio.gd#L102) | Recorded effects. Keep cue names, take paths and loop tags. |
+| [sound_files.json](../data/sound_files.json) | [Audio](../autoload/Audio.gd#L102) | [Recorded effects](../tools/build_sounds.py#L484). Keep cue names, take paths and loop tags. |
 | [start_area.json](../data/start_area.json) | [start_area](../planet/sites/start_area.gd#L18) | Starting yard and repair thresholds. Check previously cleared cells. |
 | [stations.json](../data/stations.json) | [auto_baler](../automation/auto_baler.gd#L46), [recycler](../automation/recycler.gd#L98), [stations](../automation/stations.gd#L41), [upgrade_card](../ui/upgrade_card.gd#L164) | Baler, recycler and belt. Keep station keys, levels and pending material. |
 | [steam.json](../data/steam.json) | [steam_service](../steam/steam_service.gd#L43) | Stat bindings. Match saved stat keys to published names. |
@@ -100,9 +102,9 @@ Reader links point to the loader. Entries used only by a tool or a test say so.
 | [town_evenings.json](../data/town_evenings.json) | [town_evenings](../story/town_evenings.gd#L64) | Celebrations by site. Preserve saved sites, due stages and choices. |
 | [trash_bin.json](../data/trash_bin.json) | [trash_bin](../automation/trash_bin.gd#L37) | Bin levels. Retain level numbers, capacity and upgrades. |
 | [trash_piles.json](../data/trash_piles.json) | [trash_piles](../planet/orbit/trash_piles.gd#L62) | Pile geometry and contents. Check saved clearances, draws and reach. |
-| [treasures.json](../data/treasures.json) | [treasures](../story/treasures.gd#L40) | Keepsakes. Preserve found IDs and existing locations, including discs. |
+| [treasures.json](../data/treasures.json) | [treasures](../story/treasures.gd#L40) | Keepsakes. Keep IDs and [saved spots](../story/treasures.gd#L245), including discs. Check existing Museum awards. |
 | [upgrades.json](../data/upgrades.json) | [Economy](../autoload/Economy.gd#L52) | Tool prices and effects. Keep upgrade IDs, stat names and saved levels. |
-| [verdance_favours.json](../data/verdance_favours.json) | [rules](../planet/planets/verdance/favours/rules.gd#L17) | Local tasks. Preserve hub and step keys and prerequisite links. |
+| [verdance_favours.json](../data/verdance_favours.json) | [rules](../planet/planets/verdance/favours/rules.gd#L17), [favour_index](../systems/favour_index.gd#L73), [asides](../story/asides.gd#L320), [favour_guide](../ui/favour_guide.gd#L67) | Local tasks. Preserve hub and step keys and prerequisite links. |
 | [visions.json](../data/visions.json) | [vision_tvs](../story/vision_tvs.gd#L43) | Old TVs. Keep found IDs, scene names and placed sets. |
 | [workbench.json](../data/workbench.json) | [bench_tiers](../ui/bench_tiers.gd#L20), [upgrades_screen](../ui/upgrades_screen.gd#L57) | Tab order and tier groups. Keep action keys, unlock paths and upgrade IDs. |
 | [world_looks.json](../data/world_looks.json) | [world_look](../systems/world_look.gd#L20) | World types and modifiers. Keep saved type and modifier keys. |
@@ -130,7 +132,7 @@ The letters link to individual files in **V** `data/planets/verdance/`, **O** `d
 | `marks.json` | [V](../data/planets/verdance/marks.json) [O](../data/planets/ochre/marks.json) [T](../data/planets/tidewell/marks.json) [R](../data/planets/rime/marks.json) [A](../data/planets/anvil/marks.json) | [clean_marks](../systems/marks/clean_marks.gd#L83), [marks_early_props](../planet/planets/ochre/marks/marks_early_props.gd#L27) | Cleanup milestones. Preserve IDs, order, owned marks and thresholds. |
 | `museum.json` | [T](../data/planets/tidewell/museum.json) | [museum](../systems/museum.gd#L64) | Raises Tidewell’s floor. Exhibits append to the shared list when supplied. |
 | `odd_finds.json` | [O](../data/planets/ochre/odd_finds.json) | [odd_finds](../story/odd_finds.gd#L62) | Local curios with shared timing defaults. Preserve find IDs and placement. |
-| `planet.json` | [O](../data/planets/ochre/planet.json) [T](../data/planets/tidewell/planet.json) [R](../data/planets/rime/planet.json) [A](../data/planets/anvil/planet.json) | [planet_files](../core/planet_files.gd#L53) | Overrides the matching entry in `planets.json`. Keep site order, job links and geography. |
+| `planet.json` | [O](../data/planets/ochre/planet.json) [T](../data/planets/tidewell/planet.json) [R](../data/planets/rime/planet.json) [A](../data/planets/anvil/planet.json) | [planet_files](../core/planet_files.gd#L53) | Overrides the matching entry in `planets.json`. Keep site order and geography. [Map renamed jobs](../autoload/SaveManager.gd#L1558) so partial work counts. |
 | `preload.json` | [V](../data/planets/verdance/preload.json) [O](../data/planets/ochre/preload.json) [T](../data/planets/tidewell/preload.json) [R](../data/planets/rime/preload.json) [A](../data/planets/anvil/preload.json) | [planet_hooks](../core/planet_hooks.gd#L82), [orbit_preload](../planet/orbit_preload.gd#L99), [shader_preheat](../systems/shader_preheat.gd#L260) | Scripts, models and shaders. Match shipped paths and material layouts. |
 | `road_folk.json` | [O](../data/planets/ochre/road_folk.json) [T](../data/planets/tidewell/road_folk.json) [R](../data/planets/rime/road_folk.json) [A](../data/planets/anvil/road_folk.json) | [road_folk_lifts](../planet/sites/road_folk_lifts.gd#L66) | Passengers. Keep encounter IDs and reachable stops. |
 | `robots_character.json` | [O](../data/planets/ochre/robots_character.json) [T](../data/planets/tidewell/robots_character.json) [R](../data/planets/rime/robots_character.json) [A](../data/planets/anvil/robots_character.json) | [bot_character_book](../robots/sphere/bot_character_book.gd#L36) | Local habits extend `robot_character.json`. Keep model names and action keys. |
@@ -168,6 +170,6 @@ Other `story.json` readers use individual lines in Ochre ([ochre_lamp_switch](..
 | `data/globe_skies/` | [anvil.json](../data/globe_skies/anvil.json), [ochre.json](../data/globe_skies/ochre.json), [rime.json](../data/globe_skies/rime.json), [tidewell.json](../data/globe_skies/tidewell.json), [verdance.json](../data/globe_skies/verdance.json) | [sky_director](../planet/sky_director.gd#L766) | Sky colours by planet. Preserve shader parameter names and types. |
 | `data/parcels/` | [anvil_ice.json](../data/parcels/anvil_ice.json), [ochre_trees.json](../data/parcels/ochre_trees.json), [rime_moss.json](../data/parcels/rime_moss.json), [tidewell_lens.json](../data/parcels/tidewell_lens.json) | [world_parcels](../story/world_parcels.gd#L68) | Deliveries. Match [the ID list](../story/world_parcels.gd#L21), file names and work scripts. Campaign progress is keyed by parcel ID. |
 | `data/race_courses/` | [anvil.json](../data/race_courses/anvil.json), [ochre.json](../data/race_courses/ochre.json), [rime.json](../data/race_courses/rime.json), [tidewell.json](../data/race_courses/tidewell.json), [verdance.json](../data/race_courses/verdance.json) | [races](../planet/races/races.gd#L105) | Placed routes. Only matching globe seeds and race IDs load. Preserve geometry for comparable records. |
-| `data/sounds/` | [an_light.json](../data/sounds/an_light.json), [an_train.json](../data/sounds/an_train.json), [core.json](../data/sounds/core.json), [ending.json](../data/sounds/ending.json), [tv.json](../data/sounds/tv.json), [tw_lost.json](../data/sounds/tw_lost.json), [tw_more.json](../data/sounds/tw_more.json), [ui.json](../data/sounds/ui.json), [weather.json](../data/sounds/weather.json) | [area_sounds](../audio/area_sounds.gd#L21) | Every JSON file contributes effects. Keep loop names, paths and gain settings consistent. Duplicate cue names overwrite earlier entries. |
+| `data/sounds/` | [an_light.json](../data/sounds/an_light.json), [an_train.json](../data/sounds/an_train.json), [core.json](../data/sounds/core.json), [ending.json](../data/sounds/ending.json), [tv.json](../data/sounds/tv.json), [tw_lost.json](../data/sounds/tw_lost.json), [tw_more.json](../data/sounds/tw_more.json), [ui.json](../data/sounds/ui.json), [weather.json](../data/sounds/weather.json) | [area_sounds](../audio/area_sounds.gd#L21) | [Generated files](../tools/build_area_sounds.py#L116) contribute effects. Keep loop names, paths and gain settings consistent. Duplicate cue names overwrite earlier entries. |
 | `data/wakes/` | [_kinds.json](../data/wakes/_kinds.json), [anvil.json](../data/wakes/anvil.json), [ochre.json](../data/wakes/ochre.json), [rime.json](../data/wakes/rime.json), [tidewell.json](../data/wakes/tidewell.json) | [wake_moment](../planet/sites/wake/wake_moment.gd#L94) | Base openings. A site ID overrides its landmark kind in `_kinds.json`. Keep IDs and the order of acts. Verdance uses `street_wakes.json`. |
 | `data/weather/` | [anvil.json](../data/weather/anvil.json), [ochre.json](../data/weather/ochre.json), [rime.json](../data/weather/rime.json), [tidewell.json](../data/weather/tidewell.json), [verdance.json](../data/weather/verdance.json) | [planet_weather](../planet/weather/planet_weather.gd#L70) | Weather by planet. Preserve layer keys and spell IDs so a saved spell can resume. |
