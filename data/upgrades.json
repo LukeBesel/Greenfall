@@ -7,7 +7,7 @@
       "name": "Baler",
       "tab": "patch",
       "icon": "press",
-      "desc": "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin.",
+      "desc": "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales.",
       "stat": "baler_unlocked",
       "mode": "add",
       "amount": 1.0,

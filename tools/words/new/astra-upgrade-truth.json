@@ -51,7 +51,7 @@
     "de": "Lumi bekommt mehr für seine eigenen Ballen und für losen Müll am Container.",
     "es": "Lumi gana más por sus propias pacas y por la basura suelta que lleva al contenedor.",
     "fr": "Lumi gagne plus pour ses propres balles et pour les déchets en vrac déposés dans la benne.",
-    "ja": "Lumiが作ったベールも、ゴミ箱に直接入れたゴミも、高く売れる。",
+    "ja": "Lumiが作ったベールも、ゴミ箱に直接入れたゴミも、価値が上がる。",
     "pt_BR": "Lumi ganha mais pelos fardos que ele prensa e pelo lixo solto que leva à lixeira.",
     "zh_CN": "Lumi 自己压的捆包和直接倒进垃圾箱的散装垃圾都更值钱。"
   },
@@ -63,8 +63,8 @@
     "pt_BR": "O lixo solto se aproxima enquanto Lumi usa a pá.",
     "zh_CN": "Lumi 使用铲子时，散落的垃圾会被吸过来。"
   },
-  "Lumi scoops faster and reaches farther.": {
-    "de": "Lumi schaufelt schneller und erreicht auch Müll, der weiter weg liegt.",
+  "Lumi picks up trash faster and can reach farther.": {
+    "de": "Lumi sammelt Müll schneller ein und kommt auch an weiter entfernte Stücke heran.",
     "es": "Lumi recoge basura más rápido y llega más lejos con la pala.",
     "fr": "Lumi ramasse plus vite et sa pelle porte plus loin.",
     "ja": "Lumiのスコップが速くなり、遠くまで届く。",
@@ -95,13 +95,13 @@
     "pt_BR": "Em Verdance e Tidewell, a hortelã silvestre pode brotar em solo limpo.",
     "zh_CN": "在 Verdance 和 Tidewell，干净的地面上能长出野薄荷。"
   },
-  "Count the visitors. Clean ground greens much faster and field notes pay more.": {
-    "de": "Zähl die Besucher. Sauberer Boden wird viel schneller grün und Feldnotizen bringen mehr ein.",
-    "es": "Cuenta las visitas. El suelo limpio reverdece mucho antes y las notas de campo valen más.",
-    "fr": "Compte les visiteurs. Le sol propre verdit bien plus vite et les notes de terrain rapportent plus.",
-    "ja": "訪れた虫を数えよう。きれいな地面がぐんと早く緑になり、調査メモの報酬も増える。",
-    "pt_BR": "Conte as visitas. O solo limpo fica verde bem mais rápido e as anotações de campo rendem mais.",
-    "zh_CN": "数数来访的小动物。干净的土地会更快变绿，野外笔记也更值钱。"
+  "Clean ground greens much faster and field notes pay more.": {
+    "de": "Sauberer Boden wird viel schneller grün und Feldnotizen bringen mehr ein.",
+    "es": "El suelo limpio reverdece mucho antes y las notas de campo valen más.",
+    "fr": "Le sol propre verdit bien plus vite et les notes de terrain rapportent plus.",
+    "ja": "きれいな地面がぐんと早く緑になり、調査メモの報酬も増える。",
+    "pt_BR": "O solo limpo fica verde bem mais rápido e as anotações de campo rendem mais.",
+    "zh_CN": "干净的土地会更快变绿，野外笔记也更值钱。"
   },
   "Little hedges take root. Clean ground greens faster even on Rime, where hedges can't grow.": {
     "de": "Kleine Hecken wachsen an. Sauberer Boden wird schneller grün, selbst auf Rime, wo keine Hecken wachsen.",
@@ -158,5 +158,13 @@
     "ja": "Scoopieが運べるゴミの量が増え、作るベールの価値も上がる。",
     "pt_BR": "Os Scoopies levam mais lixo. Cada carga rende um fardo mais valioso.",
     "zh_CN": "Scoopie 能装更多垃圾，压出的捆包也更值钱。"
+  },
+  "Pack trash into bales. Press at the check mark for a bonus. The scale by the bin burns the bales.": {
+    "de": "Presse Müll zu Ballen. Beim Häkchen gibt es einen Bonus. Die Waage neben der Tonne verbrennt die Ballen.",
+    "es": "Prensa la basura en pacas. Hazlo al ver la marca para ganar un extra. La báscula junto al contenedor quema las pacas.",
+    "fr": "Presse les déchets en balles. Vise la coche pour un bonus. La balance près de la poubelle brûle les balles.",
+    "ja": "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりでベールを燃やそう。",
+    "pt_BR": "Comprima o lixo em fardos. Aperte quando a marca aparecer para ganhar um bônus. A balança ao lado da lixeira queima os fardos.",
+    "zh_CN": "把垃圾压成捆包。出现对勾时按下可得奖励。垃圾桶旁的磅秤会烧掉捆包。"
   }
 }
