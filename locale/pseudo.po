@@ -1323,8 +1323,8 @@ msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
 msgstr "[Ţîðéŵéļļ îš ŕîñĝîñĝ ţĥé ĥàŕbôûŕ béļļ. Ţĥéý ķéþţ ôñé bàçķ, ĵûšţ ƒôŕ ţĥîš. ~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/anvil/light_words.gd:21
-msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
-msgstr "[Ŕîmé ĥàš ñô béļļ àñð ñô ĥôŕñ. Ţĥéý ĥàvé þûţ à ļàmþ îñ évéŕý ŵîñðôŵ îñšţéàð. ~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Nothing rang on Rime. They have put a lamp in every window instead."
+msgstr "[Ñôţĥîñĝ ŕàñĝ ôñ Ŕîmé. Ţĥéý ĥàvé þûţ à ļàmþ îñ évéŕý ŵîñðôŵ îñšţéàð. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "It looks warm down there. I never thought I would say that."

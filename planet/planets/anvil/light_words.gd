@@ -18,7 +18,7 @@ const ANSWERS: Dictionary = {
 	"copper": ["Bellford has lit every lamp on the bridge. It is noon there, Lumi.", "They say you should see it anyway."],
 	"glass": ["That was OH-7's horn. Once to say thank you, and once because he likes the horn."],
 	"bronze": ["Tidewell is ringing the harbour bell. They kept one back, just for this."],
-	"cold": ["Rime has no bell and no horn. They have put a lamp in every window instead.", "It looks warm down there. I never thought I would say that."],
+	"cold": ["Nothing rang on Rime. They have put a lamp in every window instead.", "It looks warm down there. I never thought I would say that."],
 	"steel": ["The window in the head office has gone dark, and nobody is counting.", "It's all right. He has only gone outside to look."],
 }
 const FILM: Dictionary = {

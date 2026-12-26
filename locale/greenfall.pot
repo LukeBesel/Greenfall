@@ -1325,7 +1325,7 @@ msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
 msgstr ""
 
 #: planet/planets/anvil/light_words.gd:21
-msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
+msgid "Nothing rang on Rime. They have put a lamp in every window instead."
 msgstr ""
 
 #: planet/planets/anvil/light_words.gd:21

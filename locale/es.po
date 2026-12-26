@@ -1326,8 +1326,8 @@ msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
 msgstr "Tidewell está tocando la campana del puerto. Guardaron una solo para esto."
 
 #: planet/planets/anvil/light_words.gd:21
-msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
-msgstr "Rime no tiene campana ni bocina. En su lugar han puesto una lámpara en cada ventana."
+msgid "Nothing rang on Rime. They have put a lamp in every window instead."
+msgstr "En Rime no ha sonado nada. En su lugar han puesto una lámpara en cada ventana."
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "It looks warm down there. I never thought I would say that."
@@ -47377,6 +47377,9 @@ msgstr "Creo que esa flor acaba de mirarte."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Entonces me pondré bien derecho."
+
+#~ msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
+#~ msgstr "Rime no tiene campana ni bocina. En su lugar han puesto una lámpara en cada ventana."
 
 #~ msgid "So that is what a lake sounds like. I had always wondered."
 #~ msgstr "Así que así suena un lago. Siempre me lo había preguntado."

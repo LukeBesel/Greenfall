@@ -1326,8 +1326,8 @@ msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
 msgstr "Tidewell läutet die Hafenglocke. Eine haben sie behalten, nur für das hier."
 
 #: planet/planets/anvil/light_words.gd:21
-msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
-msgstr "Rime hat keine Glocke und keine Hupe. Dafür steht dort jetzt in jedem Fenster eine Lampe."
+msgid "Nothing rang on Rime. They have put a lamp in every window instead."
+msgstr "Auf Rime hat nichts geläutet. Dafür steht dort jetzt in jedem Fenster eine Lampe."
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "It looks warm down there. I never thought I would say that."
@@ -47377,6 +47377,9 @@ msgstr "Ich glaube, die Blume hat dich gerade angesehen."
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "Dann stelle ich mich gerade hin."
+
+#~ msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
+#~ msgstr "Rime hat keine Glocke und keine Hupe. Dafür steht dort jetzt in jedem Fenster eine Lampe."
 
 #~ msgid "So that is what a lake sounds like. I had always wondered."
 #~ msgstr "So klingt also ein See. Das habe ich mich immer gefragt."

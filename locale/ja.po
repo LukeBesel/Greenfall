@@ -1326,8 +1326,8 @@ msgid "Tidewell is ringing the harbour bell. They kept one back, just for this."
 msgstr "Tidewellが港の鐘を鳴らしてる。このために、ひとつ取っておいたんだって。"
 
 #: planet/planets/anvil/light_words.gd:21
-msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
-msgstr "Rimeには鐘も警笛もない。かわりに、窓という窓にランプを置いたんだ。"
+msgid "Nothing rang on Rime. They have put a lamp in every window instead."
+msgstr "Rimeでは何も鳴らなかった。かわりに、窓という窓にランプを置いたんだ。"
 
 #: planet/planets/anvil/light_words.gd:21
 msgid "It looks warm down there. I never thought I would say that."
@@ -47343,6 +47343,9 @@ msgstr "今、あの花がきみを見た気がする。"
 #: data/planets/anvil/fun/machines_b.json:sites.8.first[1].lumi
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
+
+#~ msgid "Rime has no bell and no horn. They have put a lamp in every window instead."
+#~ msgstr "Rimeには鐘も警笛もない。かわりに、窓という窓にランプを置いたんだ。"
 
 #~ msgid "So that is what a lake sounds like. I had always wondered."
 #~ msgstr "湖って、こんな音がするんだね。ずっと知りたかったんだ。"
