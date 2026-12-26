@@ -320,7 +320,7 @@ func _first_buy(ob: Objectives, d: Dictionary, said: Dictionary) -> Dictionary:
 	if ob.situation_to == "home" or ob._depot_lift(d):
 		return {}
 	var bin := Camp.bin_ok()
-	var delivery := ob.situation_to in ["bin", "depot"] or d.get("_bay_action") == "sell"
+	var delivery: bool = ob.situation_to in ["bin", "depot"] or d.get("_bay_action") == "sell"
 	var price := SignalTower.next_cost()
 	var funded := not price.is_empty() and GameState.can_afford_all(price)
 	if not bin and (not said.has(FIRST_BIN) or delivery or (tower and not funded)):
