@@ -14,6 +14,14 @@ class Shutter extends PhotoMode:
 		await drawn
 
 
+class MousePilot extends Node:
+	var checks := 0
+	var input: PlayerInput:
+		get:
+			checks += 1
+			return null
+
+
 func test_a_reopened_camera_does_not_inherit_the_previous_shot() -> void:
 	var mode: Shutter = add_child_autofree(Shutter.new())
 	mode.set_process(false)
@@ -46,3 +54,21 @@ func test_an_interrupted_robot_picture_can_be_requested_again() -> void:
 		picture.free()
 		assert_eq(RobotPicture._worn.get(key, ""), "second" if changed_look else "")
 		RobotPicture._worn.erase(key)
+
+
+func test_closing_a_screen_cannot_recapture_for_the_next_pilot() -> void:
+	var first := MousePilot.new()
+	add_child(first)
+	first.add_to_group("patch")
+	MouseClose._give_back(get_tree())
+	await get_tree().process_frame
+	first.free()
+	var next: MousePilot = add_child_autofree(MousePilot.new())
+	next.add_to_group("patch")
+	await get_tree().process_frame
+	assert_eq(next.checks, 0)
+	MouseClose._give_back(get_tree())
+	await get_tree().process_frame
+	assert_eq(next.checks, 0, "still settling")
+	await get_tree().process_frame
+	assert_eq(next.checks, 1, "the original pilot gets the usual input check")
