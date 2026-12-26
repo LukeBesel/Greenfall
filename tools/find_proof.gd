@@ -113,11 +113,14 @@ func _treasures(t: Treasures) -> void:
 		# window, then put the active card back before the next stop.
 		var story: Objectives = _w.get("objectives")
 		var before := story.step
+		var running := story.is_processing()
 		if d.get("after_story", false):
+			story.set_process(false)  # no goal checks against the temporary step
 			story.step = story.chain.size()
 		await _find(kind, id, e["node"], int(e["hex"]), kept, listed, _exhibits("cds") if cd else [Museum.exhibit(id)], "" if cd else "treasure:" + id)
-		if d.get("after_story", false):
+		if d.get("after_story", false) and is_instance_valid(story):
 			story.step = before
+			story.set_process(running)
 
 
 func _eggs(eg: EasterEggs) -> void:
