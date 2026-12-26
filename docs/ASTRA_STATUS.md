@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 19:23 UTC
+26 December 2026 · 19:26 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [bcbf90157](https://github.com/LukeBesel/Greenfall/commit/bcbf90157097403b516ef0ea874044fbff793cd3) | UNFINISHED | — | Pan Light fittings, shared raft hook and Tidewell cache discriminator on GitHub. Measured the native crane and funnel origins. | Finish the other eleven, exact native calls, tests, offline sheets and independent review. No engine. | Native calls in the draft per the new instructions. |
+| A13 · landmarks-tidewell | `team/astra-landmarks-tidewell` · [1ac04dc14](https://github.com/LukeBesel/Greenfall/commit/1ac04dc14281afd1a52f07e352d098668e607f0f) | UNFINISHED | — | Pan Light to Bell Buoy, 6 of 12. Native hook frames measured, shared rafts append after the kiosk with a Tidewell-only cache flag. Inspected offline views. | Finish Hill Pump through Far Crane, test kits and cache, sheets, review, exact native calls in draft. No Godot. | Lead will connect the native placements and run the game per latest orders. |
 
 ## Released without a patch
 
