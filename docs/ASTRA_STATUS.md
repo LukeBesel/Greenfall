@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 07:57 UTC
+26 December 2026 · 07:59 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -46,7 +46,7 @@
 | G69 · goal-hands | `team/astra-goal-hands` | claimed | — | None, starting at `304086876` | Never rename a goal's id. A table in the PR: goal, when it was full, what it asks now | None |
 | G66 · garden-rests | `team/astra-garden-rests` · [854ad6919](https://github.com/LukeBesel/Greenfall/commit/854ad69194e4d058eae57927dac4259da1ca219a) | CODE READY | [#497](https://github.com/LukeBesel/Greenfall/pull/497) | Two reviews and 12 GUT cases written. Models matched 61 schedules, 10,980 frames, 441,461 draws. Separate 7,380 range checks, 432 changed offsets. Audited picks, saves, member names and calls. | Claude to run import, tests/test_garden_rests.gd, auto-grow, garden, levels and save suites, both renderer/quality captures, Continue and flights. Profile a finished and partly growing planet. | None |
 | G67 · conveyor-once | `team/astra-conveyor-once` · [7baec9496](https://github.com/LukeBesel/Greenfall/commit/7baec9496b06d818af35b977933a107bb204d6cc) | CODE READY | [#496](https://github.com/LukeBesel/Greenfall/pull/496) | Independent review, helper signatures, 288 numeric replays and 609,408 tick comparisons. Reproduced all six stock receipts at exactly the same ticks per physics rate across frame rates. | No runner. Claude to run import, tests/test_conveyor_ticks.gd, machine, station, save and depot suites. Need High/Low visuals and actual profiler, quit/return and planet changes. | None |
-| G47 · finds-texts | `team/astra-finds-texts` | claimed | — | None, starting at `304086876` | Weakest thirty written new with six translations; ids unchanged | None |
+| G47 · finds-texts | `team/astra-finds-texts` · [75ece4b10](https://github.com/LukeBesel/Greenfall/commit/75ece4b10c68983b74c1306d0d48916ced67ca7a) | CODE READY | [#499](https://github.com/LukeBesel/Greenfall/pull/499) | Two readers checked 31 fields on 30 records, hub/site counts, LM-1 versus the opening, consumer fields, six locales, 186 marker and CJK checks. Seven files read back. | Python extraction and word checks, import, find and radio tests, High/Low Codex and sleeve fit in both renderers, Continue and return. | 36 shelf icons may use a fallback. Check in the drawn game. |
 | G46 · lines-twice | `team/astra-lines-twice` | claimed | — | None, starting at `304086876` | A list of pairs; the weaker one written new | None |
 | G45 · he-everywhere | `team/astra-he-everywhere` | claimed | — | None, starting at `304086876` | A test that reads the catalogues for the words that would be wrong | None |
 | G34 · texts-english | `team/astra-texts-english` | claimed | — | None, starting at `304086876` | A list of old and new; the word check says 0 faults | None |
