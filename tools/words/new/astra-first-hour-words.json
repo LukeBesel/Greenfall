@@ -1,0 +1,58 @@
+{
+  "Hold more loose trash between trips to the bin.": {
+    "de": "Mehr loser Müll passt ins Brustfach. Du musst seltener zur Tonne.",
+    "es": "Caben más residuos sueltos en el cofre. Harás menos viajes al contenedor.",
+    "fr": "Ton coffre contient plus de déchets en vrac. Tu vas moins souvent à la poubelle.",
+    "ja": "収納に入るゴミが増えて、ゴミ箱への往復が減る。",
+    "pt_BR": "Guarde mais lixo solto no baú e faça menos viagens à lixeira.",
+    "zh_CN": "胸舱能装下更多散装垃圾，少跑几趟垃圾桶。"
+  },
+  "Pack trash into bales. Press at the check mark for a bonus. Sell bales at the scale by the bin.": {
+    "de": "Presse Müll zu Ballen. Beim Häkchen gibt’s einen Bonus. Verkaufe die Ballen an der Waage neben der Tonne.",
+    "es": "Prensa la basura en pacas. Hazlo al ver la marca para ganar un extra. Véndelas en la báscula junto al contenedor.",
+    "fr": "Presse les déchets en balles. Vise la coche pour un bonus. Vends tes balles à la balance près de la poubelle.",
+    "ja": "ゴミを圧縮してベールにする。チェックマークが出た時に押すとボーナス。ゴミ箱のそばのはかりで売ろう。",
+    "pt_BR": "Comprima o lixo em fardos. Aperte quando a marca aparecer para ganhar um bônus. Venda na balança da lixeira.",
+    "zh_CN": "把垃圾压成捆包。出现对勾时按下可得奖励。把捆包拿到垃圾桶旁的磅秤上卖掉。"
+  },
+  "Juno lights the way. Ask him to scan the ground for trash you missed.": {
+    "de": "Juno leuchtet dir den Weg. Lass ihn den Boden nach übersehenem Müll absuchen.",
+    "es": "Juno te alumbra el camino. Pídele que escanee el suelo en busca de basura que hayas pasado por alto.",
+    "fr": "Juno éclaire ton chemin. Demande-lui de scanner le sol pour repérer les déchets oubliés.",
+    "ja": "Junoが道を照らしてくれる。地面をスキャンして、見落としたゴミを探してもらおう。",
+    "pt_BR": "Juno ilumina o caminho. Peça a ele que escaneie o chão em busca do lixo que você deixou passar.",
+    "zh_CN": "Juno 会为你照路。让他扫描地面，找出你漏掉的垃圾。"
+  },
+  "Picks up trash and makes bales. You can carry them to the scale.": {
+    "de": "Sammelt Müll und presst ihn zu Ballen. Du kannst sie zur Waage tragen.",
+    "es": "Recoge basura y forma pacas. Puedes llevarlas a la báscula.",
+    "fr": "Ramasse les déchets et en fait des balles. Tu peux les porter à la balance.",
+    "ja": "ゴミを拾ってベールにする。ベールは自分ではかりへ運べる。",
+    "pt_BR": "Recolhe lixo e faz fardos. Você pode levá-los até a balança.",
+    "zh_CN": "捡起垃圾，压成捆包。你可以把捆包搬到磅秤上。"
+  },
+  "Carries the crew's bales to the scale. It can pick up yours from the ground, too.": {
+    "de": "Bringt die Ballen der Crew zur Waage. Auch deine Ballen kann der Haul Bug vom Boden aufheben.",
+    "es": "Lleva las pacas del equipo a la báscula. También puede recoger las tuyas del suelo.",
+    "fr": "Transporte les balles de l’équipe à la balance. Peut aussi ramasser les tiennes au sol.",
+    "ja": "仲間のベールをはかりへ運ぶ。Lumiが地面に置いたベールも拾ってくれる。",
+    "pt_BR": "Leva os fardos da equipe até a balança. Também pode pegar os seus no chão.",
+    "zh_CN": "把队伍打好的捆包运到磅秤上。也能捡起你放在地上的捆包。"
+  },
+  "Grass comes back in the sunlight. Somebody has to plant this seed.": {
+    "de": "Im Sonnenlicht wächst das Gras wieder. Jemand muss diesen Samen einpflanzen.",
+    "es": "La hierba vuelve a crecer con la luz del sol. Alguien tiene que plantar esta semilla.",
+    "fr": "L’herbe repousse au soleil. Quelqu’un doit planter cette graine.",
+    "ja": "日の光で草はまた生える。この種は誰かが植えなきゃ。",
+    "pt_BR": "A grama volta a crescer com a luz do sol. Alguém precisa plantar esta semente.",
+    "zh_CN": "有了阳光，草就会重新长出来。这粒种子得有人种下去。"
+  },
+  "%s is ready. Open the Bot Bay where you placed the order.": {
+    "de": "%s ist fertig. Öffne die Bot-Bucht, in der du bestellt hast.",
+    "es": "%s ya está listo. Abre la Bahía de robots donde hiciste el pedido.",
+    "fr": "%s est prêt. Ouvre la baie à robots où tu as passé commande.",
+    "ja": "%sが完成。注文したボットベイを開こう。",
+    "pt_BR": "%s está pronto. Abra a Baia de robôs onde fez o pedido.",
+    "zh_CN": "%s 已就绪。请打开下单时用的机器人舱。"
+  }
+}
