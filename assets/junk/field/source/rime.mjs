@@ -330,6 +330,109 @@ function coreRack(m) {
   }
 }
 
+function driftShovel(m) {
+  // Heavy avalanche shovel. Deep moulded scoop, rolled side lips, and
+  // spring-button telescoping handle. The right lip has snapped halfway.
+  const head=m.mid?ochre:ember;
+  m.plate([0,0,0],[[-189,1],[178,2],[178,32],[-172,30]],321,head,[0,90,0]);
+  // The long axis runs along Z. Steel scraping strip and an upturned heel.
+  m.box([0,31,-160],[329,33,43],m.far?tin:steel,0,[-8,0,0]);
+  for(const side of pair) {
+    const slope=side===-1?106:76;
+    m.plate([side*152,0,0],[[-173,23],[169,13],[172,41],[-137,slope]],22,ember,[0,90,0]);
+    if(m.mid) {
+      const z=side<0?21:-42;
+      m.box([side*153,side<0?73:49,z],[29,13,side<0?282:134],tin,0,[side<0?-12:-6,0,0]);
+    }
+  }
+  m.at([0,47,91],[0,0,0],()=>{
+    const rot=[75,0,0];
+    if(m.far) {
+      m.beam([0,0,-88],[0,174,616],58,45,tin);
+      m.box([0,183,606],[181,51,80],red);
+      return;
+    }
+    m.at([0,0,-44],rot,()=>{
+      m.turn([0,0,0],m.mid?[[0,45],[93,45],[147,28],[387,27],[391,24],[620,24]]:
+        [[0,38],[152,30],[615,23]],m.near?9:6,m.mid?[navy,steel,tin,red,iron]:[navy,tin]);
+      m.drum([0,379,0],34,61,6,red);
+      for(const s of pair) m.beam([s*12,602,0],[s*82,689,0],25,24,ember);
+      m.drum([0,687,0],24,184,m.near?9:5,tyre,axle);
+      if(!m.mid) return;
+      for(const s of pair) {
+        m.drum([s*76,687,0],30,29,6,red,axle);
+        m.box([s*43,39,6],[39,121,29],ember,0,[0,0,-s*9]);
+        if(m.near) {
+          m.drum([s*24,391,0],10,37,5,brass,axle);
+          m.drum([s*40,42,2],11,51,6,zinc,face);
+        }
+      }
+      if(m.near) {
+        m.drum([0,128,0],44,16,7,iron);
+        for(let i=0;i<4;i++) m.box([0,179+i*33,-25],[12,15,8],tyre);
+      }
+    });
+  });
+  if(m.far) return;
+  // Pressed reinforcing ribs. A chip of old snow stays wedged in the elbow.
+  for (const side of pair) {
+    m.box([side*88,33,-9],[17,23,248],ember,0,[0,side*4,0]);
+    if(m.mid) {
+      m.box([side*124,33,-7],[15,17,215],head,0,[0,side*4,0]);
+      m.stamp([side*53,33,-93],43,57,side>0?ink.caution:ink.tag,head,top);
+    }
+  }
+  if(m.near) m.shell([-96,34,97],[[0,109,120,22],[42,66,72,16,-10,4]],salt,[3,0,0],ice);
+}
+
+function heater(m) {
+  // A portable air heater. Bent carrying hoops, seized fan and a plug
+  // torn off the lead. The rotor sits down inside the front of the shroud.
+  const n=m.choose(6,8,10,12);
+  m.box([0,53,0],[470,106,354],iron,m.mid?27:0);
+  if(m.far) {
+    m.drum([0,279,0],193,464,n,red,face,tyre);
+    m.drum([0,279,225],76,32,6,steel,face);
+    m.box([0,485,0],[103,49,359],iron);
+    m.box([-215,187,15],[98,139,194],navy);
+    return;
+  }
+  m.turn([0,279,0],m.mid?[[-232,163],[-207,189],[-125,179],[143,179],[173,200],[225,200],[225,165],[162,163]]:
+    [[-221,174],[137,186],[151,201],[225,201],[225,165],[165,165]],n,
+    m.mid?[steel,ember,red,rust,iron,tin,iron]:[red,rust,iron,steel,iron],face,tyre);
+  m.drum([0,279,180],51,71,7,tin,face,iron);
+  if(m.low) {
+    m.box([0,279,191],[274,36,33],steel,0,[0,0,35]);
+    m.box([0,279,191],[38,289,33],steel,0,[0,0,35]);
+    m.box([0,466,0],[91,42,285],iron);
+    m.box([-217,173,-46],[101,141,192],navy);
+    return;
+  }
+  for(let i=0;i<5;i++) {
+    m.at([0,279,185],[0,0,i*72-10],()=>{
+      m.plate([0,0,0],[[26,-9],[136,-46],[147,3],[44,28]],18,i===2?rust:steel,[12,7,0]);
+    });
+  }
+  for(const z of [-123,125]) {
+    m.tube([[-209,77,z],[-210,349,z],[-108,476,z],[100,484,z],[208,351,z],[207,81,z]],18,m.near?5:4,iron);
+  }
+  m.box([0,485,0],[71,36,287],tyre);
+  m.box([-213,187,-42],[103,186,198],navy,11);
+  m.stamp([-266,177,-49],135,123,ink.vents,navy,[0,-90,0]);
+  m.stamp([0,281,216],75,70,ink.bolt,steel);
+  if(!m.near) return;
+  m.tube([[-230,146,40],[-239,90,167],[-222,47,226],[-142,26,244],[-72,27,232],[6,34,209],[39,66,206]],10,4,tyre);
+  m.box([47,70,208],[59,29,44],ochre,0,[0,0,21]);
+  m.stamp([-215,198,59],69,73,ink.dial,white);
+  m.box([178,269,-16],[14,97,165],white,0,[0,0,-3]);
+  m.stamp([187,269,-16],131,66,ink.tag,white,[0,90,-3]);
+  for (const i of [-2,-1,0,1,2]) {
+    const y=279+i*57;
+    const half=Math.sqrt(191*191-(y-279)**2);
+    m.tube([[-half,y,221],[-20,y-(i<0?19:0),236],[half,y,222]],5,3,steel);
+  }
+}
+
 const parts={
   rime_fuel_sledge: fuelSledge,
   rime_camp_stove: potStove,
@@ -337,7 +440,9 @@ const parts={
   rime_snow_chains: snowChains,
   rime_ice_auger: auger,
   rime_frozen_crate: frozenCrate,
-  rime_core_rack: coreRack
+  rime_core_rack: coreRack,
+  rime_drift_shovel: driftShovel,
+  rime_fan_heater: heater
 };
 
 const pack = models(parts);

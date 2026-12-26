@@ -10,11 +10,11 @@
       {"id": "barrel_03", "field_model": "rime_fuel_sledge", "vol": 2.4, "w": 1.0, "lie": 0.7}
     ],
     "plastic": [
-      {"id": "industrial_pastic_container", "vol": 2.4, "w": 1.0, "lie": 0.3},
+      {"id": "industrial_pastic_container", "field_model": "rime_drift_shovel", "vol": 2.4, "w": 1.0, "lie": 0.3},
       {"id": "plastic_crate_01", "field_model": "rime_core_rack", "vol": 2.0, "w": 1.0, "lie": 0.3}
     ],
     "electronics": [
-      {"id": "portable_generator", "vol": 2.2, "w": 1.0, "lie": 0.2},
+      {"id": "portable_generator", "field_model": "rime_fan_heater", "vol": 2.2, "w": 1.0, "lie": 0.2},
       {"id": "circuit_board", "vol": 0.4, "w": 1.0, "lie": 0.9}
     ],
     "paper": [
