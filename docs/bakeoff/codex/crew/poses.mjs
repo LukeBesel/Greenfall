@@ -77,7 +77,7 @@ export function draw(files,id,tier,grade,working=null){
         mount("turret");
         mount("jib",pivot,[pitch]);
         if(tier===3)mount("trace",pivot,[pitch]);
-        const a=[0,40,-150],b=add(mul(pivot,1000),spin([0,-40,-240],[pitch])),d=unit(sub(b,a));
+        const a=[-260,40,-150],b=add(mul(pivot,1000),spin([-260,-40,-240],[pitch])),d=unit(sub(b,a));
         tool("dark",p=>p.tube([a,add(a,mul(d,200))],26,10,"slate"));
         tool("steel",p=>p.tube([b,sub(b,mul(d,200))],13,8,"brushed"));
         frame(tip,[],[1,1,1],()=>{

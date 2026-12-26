@@ -145,14 +145,20 @@ function strip(m){
   if(m.mid)m.box([0,113,228],[416,12,15],"glow");
 }
 // The luffing cylinder, drop, cable, cargo and jaw rotation live in dredger.gd.
+// A cantilevered lifting beam leaves a corridor down the centre for the
+// swinging bucket. The knuckle, cylinder and hoses stay outboard. Only
+// the two shafts cross back to the motor and the original line of hoist.
+const port=-260;
 function turret(m){
   m.pad([0,54,-15],[213,112,294],41,19,"paint");
-  m.drum([0,120,-40],46,224,m.choose(5,7,11),"slate",axle,"white");
+  m.drum([-104,120,-40],42,419,m.choose(5,7,11),"slate",axle,"white");
+  m.plate([-172,48,-36],[[-158,-40],[110,-40],[128,0],[-97,66],[-144,63]],117,"paint",[0,0,0]);
   if(m.far)return;
   m.box([0,105,77],[226,92,104],"pale",m.near?23:0);
+  m.box([port,39,-120],[67,59,114],"iron");
   if(!m.near)return;
   m.box([0,102,131],[124,57,15],"vent");
-  m.box([0,22,-151],[86,46,65],"iron");
+  m.hub([-313,120,-40],32,8,-1);
   for(const s of both){
     m.plate([s*82,96,-42],[[-60,-40],[-40,26],[26,60],[64,-47]],25,"paint",[0,-90]);
     m.hub([s*114,120,-40],34,9,s);
@@ -160,25 +166,29 @@ function turret(m){
   }
 }
 function jib(m){
-  m.plate([0,0,0],[[-665,-26],[-655,29],[-472,42],[-41,55],[38,21],[46,-18],[-40,-52],[-268,-52]],78,"paint",[0,-90]);
+  m.plate([port,0,0],[[-665,-26],[-655,29],[-472,42],[-41,55],[38,21],[46,-18],[-40,-52],[-268,-52]],78,"paint",[0,-90]);
+  m.box([-130,0,-635],[284,55,60],"paint",m.near?17:0);
   if(m.far)return;
+  m.box([-148,0,-636],[167,29,70],"stripe");
   // The end sheave is centred on the tip used by the cable animation.
   m.drum([0,0,-640],44,97,m.near?11:7,"iron",axle,"hub");
-  m.box([0,-46,-240],[86,46,72],"brushed");
-  m.box([0,12,-491],[83,32,127],"stripe");
-  m.box([0,-15,-320],[88,18,412],"slate");
-  m.box([0,1,-201],[87,53,252],"pale",m.near?3:0);
-  if(!m.near)return;
-  m.beam([0,45,-29],[0,38,-571],23,24,"brushed");
-  for(const s of both){
-    m.hub([s*50,0,-640],28,8,s);
-    m.hub([s*45,-52,-240],19,8,s);
-    m.tube([[s*44,31,-93],[s*49,16,-151],[s*49,16,-289],[s*36,30,-373]],6,5,"rubber");
-  }
-  for(const z of [-340,-390,-554])m.box([0,0,z],[92,90,15],"brushed");
+  m.at([port,0,0],[],()=>{
+    m.box([0,-46,-240],[86,46,72],"brushed");
+    m.box([0,12,-491],[83,32,127],"stripe");
+    m.box([0,-15,-320],[88,18,412],"slate");
+    m.box([0,1,-201],[87,53,252],"pale",m.near?3:0);
+    if(!m.near)return;
+    m.beam([0,45,-29],[0,38,-571],23,24,"brushed");
+    for(const s of both){
+      m.hub([s*43,0,-635],29,8,s);
+      m.hub([s*45,-52,-240],19,8,s);
+      m.tube([[s*44,31,-93],[s*49,16,-151],[s*49,16,-289],[s*36,30,-373]],6,5,"rubber");
+    }
+    for(const z of [-340,-390,-554])m.box([0,0,z],[92,90,15],"brushed");
+  });
 }
 function trace(m){
-  if(m.mid)m.box([45,-15,-320],[8,11,384],"glow");
+  if(m.mid)m.box([port+45,-15,-320],[8,11,384],"glow");
 }
 function grab(m){
   m.pad([0,-34,0],[106,72,168],18,8,"pale");
