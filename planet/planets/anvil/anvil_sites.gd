@@ -63,7 +63,7 @@ static func build(site_root: Node3D, site_id: String, stage: int, restoration: f
 				push_warning("AnvilSites: unknown site " + site_id)
 	AnvilHeat.dress(kit, root, opts)  # molten slag: its light, embers, smoke and what grows back
 	_vary(root, site_id if look == "" else look, opts)
-	_own_dirt(kit, root)
+	KitMesh.own_dirt(root, kit.terrain_mat)
 	KitBatch.merge(root)  # [orbE] perf: the site's kit buildings as one surface per material
 	PropBatch.merge(root)  # [orbE] and its static loose pieces
 	root.set_meta("site", site_id)
@@ -97,7 +97,7 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 			return null  # flown on before it stood
 	AnvilHeat.dress(kit, root, opts)  # molten slag: its light, embers, smoke and what grows back
 	_vary(root, site_id if look == "" else look, opts)
-	_own_dirt(kit, root)
+	KitMesh.own_dirt(root, kit.terrain_mat)
 	KitBatch.merge(root)  # [orbE]
 	PropBatch.merge(root)
 	root.set_meta("site", site_id)
@@ -105,18 +105,6 @@ static func build_async(site_root: Node3D, site_id: String, stage: int, restorat
 	root.set_meta("stage", stage)
 	root.set_meta("restoration", restoration)
 	return root
-
-
-## The dirt between and round the kit's paving is a yellow sand, right for Verdance. Here it lay on the red
-## ground as a pale patch with a hard edge, round the yard and round every building: it takes the yard's own.
-static func _own_dirt(kit: AnvilEnv, root: Node3D) -> void:
-	for patch: Node in root.find_children("KitGroundPatch*", "Node3D", true, false):
-		var plates := patch.get_node_or_null("Plates") as MeshInstance3D
-		if plates == null or not plates.mesh is ArrayMesh:
-			continue
-		for i: int in plates.mesh.get_surface_count():
-			if (plates.mesh as ArrayMesh).surface_get_name(i) == "dirt":
-				plates.set_surface_override_material(i, kit.terrain_mat)
 
 
 ## [anvil-bases] Hub prefabs (the stepped, async-built ones): the foundry yard and AnvilHubs'.

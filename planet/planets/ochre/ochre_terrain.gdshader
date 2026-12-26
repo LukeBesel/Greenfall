@@ -40,6 +40,8 @@ uniform float crop_amt = 1.0;
 // planet's own dirt in ragged tongues, so the patch does not end in a line. 0 = no rim.
 uniform float rim_m = 0.0;
 uniform vec3 rim_tint = vec3(0.26, 0.34, 0.34);
+// On a mesh of the building kit, whose vertex colours mean something else: all of it is open ground.
+uniform bool open_ground = false;
 // Local frame for strata and slopes (a site placed on a globe passes its own up and origin).
 uniform vec3 local_up = vec3(0.0, 1.0, 0.0);
 uniform vec3 local_origin = vec3(0.0);
@@ -110,6 +112,11 @@ vec3 strata(vec3 w, float h) {
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	if (IN_SHADOW_PASS) {
+		// What casts the shadow lies a little inside: where a sun grazes a wall, whole flat faces stood in
+		// their own shadow, straight edged, beside lit ones (as on Anvil).
+		VERTEX -= NORMAL * 0.3 / max(length(MODEL_MATRIX[0].xyz), 0.01);
+	}
 }
 
 void fragment() {
@@ -129,6 +136,7 @@ void fragment() {
 	float flat_b = COLOR.g;
 	float across = COLOR.b;
 	float pit = COLOR.a;
+	if (open_ground) { lvl = 0.3; flat_b = 1.0; across = 0.5; pit = 0.0; }
 	float dist = length(CAMERA_POSITION_WORLD - wpos);
 	float n1 = fbm(p * 0.011);
 	float n2 = fbm(p * 0.07 + 11.0);
@@ -166,8 +174,8 @@ void fragment() {
 	float wallness = smoothstep(0.35, 0.6, slope + (n2 - 0.5) * 0.15);
 	vec3 alb = mix(bench_c, wall_c, wallness);
 	// Cheap occlusion: wall feet and the inner corner of each bench sit in shade.
-	float occ = pit > 0.5 ? (flat_b > 0.5 ? mix(1.0, 0.68, smoothstep(0.78, 1.0, across)) : mix(0.62, 1.0, smoothstep(0.0, 0.7, across))) : 1.0;
-	alb *= occ;
+	float occ = pit > 0.02 ? (flat_b > 0.5 ? mix(1.0, 0.68, smoothstep(0.78, 1.0, across)) : mix(0.62, 1.0, smoothstep(0.0, 0.7, across))) : 1.0;
+	alb *= mix(1.0, occ, smoothstep(0.02, 0.7, pit));
 	float rough = mix(0.93, 0.88, wallness);
 	// Plateau salt pans (flat ground beyond the rim) and the dried floor of the pit.
 	float flatness = 1.0 - smoothstep(0.05, 0.14, slope);
@@ -204,7 +212,7 @@ void fragment() {
 		rough = mix(rough, 0.17, glassy);  // (0.07 threw both suns back as one white blaze)
 	}
 	alb *= mix(vec3(1.0), ground_tint, flatness);
-	if (rim_m > 0.0 && UV2.x > 0.0) {
+	if (rim_m > 0.0 && UV2.x > 0.0 && !open_ground) {
 		float in_m = rim_m - UV2.x + (n3 - 0.47) * 9.0 + (n2 - 0.47) * 7.0;
 		float out_w = 1.0 - smoothstep(4.5, 10.5, in_m);
 		alb = mix(alb, grav * rim_tint, out_w);
