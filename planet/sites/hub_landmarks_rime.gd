@@ -64,6 +64,8 @@ static func dress(site: RimeHubSite, fixed: KitMesh.Builder, frozen: KitMesh.Bui
 			_relay(m)
 		"hub_coldstore":
 			_coldstore(m)
+		"hub_mess":
+			_mess(m)
 
 
 ## Camp Mast. Two directional arrays fold at their clevises in a whiteout.
@@ -366,3 +368,31 @@ static func _coldstore(m: Mount) -> void:
 	m.box(m.fixed, "orange", Vector3(2.06, 14.04, 0.806), Vector3(1.17, 0.35, 0.056))
 	m.box(m.awake, "lamp_cool", Vector3(2.06, 14.04, 0.83), Vector3(0.78, 0.098, 0.06))
 	m.box(m.future, "cream", Vector3(2.08, 13.27, 0.81), Vector3(1.63, 0.2, 0.09))
+
+
+## Hall Tank. The mess hall draws water in a copper pail under a timber davit.
+static func _mess(m: Mount) -> void:
+	m.box(m.fixed, "timber2", Vector3(3, 8.32, 0), Vector3(1.96, 0.25, 1.47))
+	m.box(m.fixed, "timber", Vector3(2.65, 10.3, 0), Vector3(0.29, 4.2, 0.28))
+	m.box(m.fixed, "timber2", Vector3(3.96, 12.25, 0), Vector3(3.42, 0.28, 0.28))
+	m.pipe(m.fixed, "timber", Vector3(2.6, 10.5, 0), Vector3(4.42, 12.29, 0), 0.143, 4)
+	m.box(m.fixed, "steel", Vector3(2.64, 8.67, 0), Vector3(0.36, 0.43, 0.36))
+	m.pipe(m.fixed, "dark", Vector3(5.21, 12.24, -0.17), Vector3(5.21, 12.24, 0.17), 0.395, 14)
+	m.pipe(m.fixed, "ledger", Vector3(5.21, 12.24, -0.1945), Vector3(5.21, 12.24, 0.1945), 0.294, 14)
+	m.pipe(m.fixed, "steel", Vector3(5.21, 12.24, -0.225), Vector3(5.21, 12.24, 0.225), 0.096)
+	m.pipe(m.fixed, "rope", Vector3(5.54, 9.16, 0), Vector3(5.54, 12.29, 0), 0.046, 6)
+	m.pipe(m.fixed, "rope", Vector3(5.28, 12.58, 0), Vector3(3.64, 12.45, 0), 0.046, 5)
+	m.pipe(m.fixed, "rope", Vector3(3.64, 12.45, 0), Vector3(2.69, 9.17, 0.21), 0.046, 5)
+	m.pipe(m.fixed, "#98512f", Vector3(5.54, 7.48, 0), Vector3(5.54, 8.59, 0), 0.62, 14)
+	m.pipe(m.fixed, "dark", Vector3(4.949, 8.46, 0), Vector3(5.54, 9.19, 0), 0.056, 6)
+	m.pipe(m.fixed, "steel", Vector3(5.54, 7.55, 0), Vector3(5.54, 7.66, 0), 0.664, 14)
+	m.pipe(m.fixed, "timber2", Vector3(2.88, 8.39, -0.48), Vector3(1.8, 8.91, -0.48), 0.089, 5)
+	m.pipe(m.fixed, "dark", Vector3(6.131, 8.46, 0), Vector3(5.54, 9.19, 0), 0.056, 6)
+	m.pipe(m.fixed, "steel", Vector3(5.54, 8.45, 0), Vector3(5.54, 8.56, 0), 0.664, 14)
+	m.pipe(m.fixed, "timber2", Vector3(2.88, 8.39, 0.48), Vector3(1.8, 8.91, 0.48), 0.089, 5)
+	m.box(m.frozen, "snow", Vector3(3.63, 12.45, 0), Vector3(1.8, 0.19, 0.35))
+	m.pipe(m.frozen, "snow", Vector3(5.54, 8.59, 0), Vector3(5.54, 8.71, 0), 0.586, 12)
+	m.box(m.awake, "dark", Vector3(3.24, 12.07, 0), Vector3(0.34, 0.2, 0.36))
+	m.pipe(m.awake, "lamp_warm", Vector3(3.24, 11.48, 0), Vector3(3.24, 12.04, 0), 0.153, 6)
+	m.box(m.future, "cream", Vector3(2.66, 11.9, 0), Vector3(0.4, 0.36, 0.36))
+	m.pipe(m.fixed, "steel", Vector3(2.67, 9.17, -0.049), Vector3(2.67, 9.17, 0.341), 0.133)
