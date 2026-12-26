@@ -1,5 +1,7 @@
 Requested by Lucas
 
+**READY.** 33 tests passed, none failed, on `team/update-one` 6f32fbec2, together with other branches, on the Windows laptop (headless), 25 December. Nobody has looked at it in the drawn game yet.
+
 # The harbour band at North Quay (Tidewell)
 
 A small new thing to find and mend on a walk, beside the story.
