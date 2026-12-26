@@ -40,6 +40,7 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 ## Not yours
 
 - Lumi and Juno keep their looks. The loading screen keeps its look.
+- The money pictures of the other four planets (glass, salt, ice, ingots): Claude is making them on `team/currency-planets`. That is `assets/currency/`, `ui/currency_icon.gd` and every screen that still draws their old icons.
 - Minigames (`team/minigames-*`), races (`team/races*`, docs/RACES.md), the first lift-off of the rocket (the lead), Anvil's ground and rock shaders, the opening film.
 - `autoload/SaveManager.gd`, `core/save*`, docs/MERGE_QUEUE.md: Claude. `story/objectives.gd`, `data/objectives.json`, `planet/street_dressing.gd`, `planet/city_*`, `story/intro.gd`, `systems/file_line.gd`, the workbench screens: the lead. Propose in the PR text, don't edit.
 - No digging, no gold rings, no planting by Scoopies, no timed bonus surge, no new keys. WREN, Lumi and Juno are all "he".
