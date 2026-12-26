@@ -310,6 +310,11 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-place-chats-two` 3184f5d82 (PR 586) | ten small jokes beside the right landmark |
 | `team/astra-missing-tests-two` ccd403ea4 (PR 587) | ten tests for town and wake details |
 | `team/astra-favour-rewards-seen` d2edc46cc (PR 588) | what each of the 32 favours gives (a document) |
+| `team/astra-chapter-openers` 969a3faec (PR 589) | ten chapter openings with a reason to make the trip |
+| `team/astra-wake-camera` 9d1fd20fc (PR 590) | nine base wake cameras raised clear of the buildings, with a test |
+| `team/astra-favours-photo` c941267a5 (PR 591) | finished favours are kept in the Codex, one line each |
+| `team/astra-quiet-start` 32164f441 (PR 592) | the first five minutes after Continue, measured (a document) |
+| `team/astra-songs-know` fe29fe9fd (PR 593) | which song plays where (a document) |
 | `team/goal-aside` cef683680 (PR 524, lead) | an optional game or race under Verdance's long cleaning goals |
 | `team/minigames-bop` 8dbf87343 (PR 469) | Beetle Bop; its prize lets Lumi glide: a second press in the air, held |
 | `team/bot-square` f1d29c21f (PR 492) | the round glow under a robot is as strong as before in OpenGL too, and every kind has one |
