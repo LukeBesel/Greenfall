@@ -155,7 +155,17 @@ func tag(id: String) -> bool:
 	return float(_fresh.get(id, -1.0)) >= float(st()["t"])
 
 
+## A local chat stays on its own planet. The earlier Verdance moments
+## carry their planet as a tag. Neither should hold up a repeat elsewhere.
+func _here(m: Dictionary) -> bool:
+	if m.has("planet"):
+		return str(m["planet"]) == PlanetCfg.current_or("verdance")
+	return "verdance" not in m.get("when", []) or tag("verdance")
+
+
 func fits(m: Dictionary) -> bool:
+	if not _here(m):
+		return false
 	for t: Variant in m.get("when", []):
 		var s := str(t)
 		if tag(s.trim_prefix("!")) == s.begins_with("!"):
@@ -169,21 +179,31 @@ func pick(due: bool) -> Dictionary:
 	var seen: Array = st()["seen"]
 	var first: bool = int(st()["heard"]) == 0
 	var pool: Array = []
+	var local: Array = []
 	var react: Array = []
 	var left: int = 0
 	for m: Dictionary in moments():
 		var again: bool = not m.get("react", false)
-		if m["id"] in seen or m.get("aside", false):
+		if m["id"] in seen or m.get("aside", false) or not _here(m):
 			continue
 		left += 1 if again else 0
 		if first and not m.get("first", false):
 			continue
 		if fits(m):
-			(pool if again else react).append(m)
-	if left == 0:  # all heard: start over, but never with the one they just had
-		st()["seen"] = seen.filter(func(id: String) -> bool: return id == seen[-1] or bool(_by_id(id).get("react", false)))
+			if not again:
+				react.append(m)
+			elif m.has("planet"):
+				local.append(m)
+			else:
+				pool.append(m)
+	if left == 0:  # keep the last chat, one-off reactions and other worlds' history
+		st()["seen"] = seen.filter(func(id: String) -> bool:
+			var old: Dictionary = _by_id(id)
+			return id == seen[-1] or bool(old.get("react", false)) or not _here(old))
 	if not react.is_empty():
 		return react[rng.randi() % react.size()]
+	if pool.is_empty():  # the original chats get first pick
+		pool = local
 	return pool[rng.randi() % pool.size()] if due and not pool.is_empty() else {}
 
 

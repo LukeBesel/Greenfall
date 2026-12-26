@@ -1,0 +1,370 @@
+{
+  "A cold store. On Rime.": {
+    "de": "Ein Kühlhaus. Auf Rime.",
+    "es": "Una cámara fría. En Rime.",
+    "fr": "Une chambre froide. Sur Rime.",
+    "ja": "冷蔵倉庫だ。Rimeに。",
+    "pt_BR": "Uma câmara fria. Em Rime.",
+    "zh_CN": "居然在 Rime 建冷库。"
+  },
+  "A tern chick followed me.": {
+    "de": "Ein Seeschwalbenküken ist mir gefolgt.",
+    "es": "Me ha seguido un polluelo de charrán.",
+    "fr": "Un poussin de sterne m'a suivi.",
+    "ja": "アジサシのひながついてきたよ。",
+    "pt_BR": "Um filhote de andorinha-do-mar me seguiu.",
+    "zh_CN": "有只小燕鸥跟着我。"
+  },
+  "Can the crane at Coilworks lift anything?": {
+    "de": "Kann der Kran im Walzwerk alles heben?",
+    "es": "¿La grúa del Laminador puede levantar lo que sea?",
+    "fr": "La grue du Laminoir peut tout soulever ?",
+    "ja": "圧延工場のクレーンは何でも持ち上げられる？",
+    "pt_BR": "O guindaste da Laminadora levanta qualquer coisa?",
+    "zh_CN": "轧钢厂的起重机什么都吊得起来吗？"
+  },
+  "Could you reach the pedals?": {
+    "de": "Kamst du an die Pedale?",
+    "es": "¿Llegabas a los pedales?",
+    "fr": "Tu arrivais à toucher les pédales ?",
+    "ja": "ペダルに届いた？",
+    "pt_BR": "Alcançou os pedais?",
+    "zh_CN": "够得着踏板吗？"
+  },
+  "Did you put it on?": {
+    "de": "Hast du ihn aufgesetzt?",
+    "es": "¿La has puesto al fuego?",
+    "fr": "Tu l'as mise à chauffer ?",
+    "ja": "火にかけた？",
+    "pt_BR": "Você pôs no fogo?",
+    "zh_CN": "你开火了吗？"
+  },
+  "Did you take it home?": {
+    "de": "Hast du es heimgebracht?",
+    "es": "¿Lo has llevado a casa?",
+    "fr": "Tu l'as ramené chez lui ?",
+    "ja": "家まで送ってあげた？",
+    "pt_BR": "Você levou ele pra casa?",
+    "zh_CN": "你送它回家了吗？"
+  },
+  "Good. It won't come off.": {
+    "de": "Gut. Die geht nicht mehr ab.",
+    "es": "Bien. No hay quien lo quite.",
+    "fr": "Tant mieux. Je n'arrive plus à l'enlever.",
+    "ja": "よかった。もう外れないんだ。",
+    "pt_BR": "Que bom. Não sai mais.",
+    "zh_CN": "那就好。已经解不开了。"
+  },
+  "Hold on to this island.": {
+    "de": "Diese Insel festhalten.",
+    "es": "Sujetar esta isla.",
+    "fr": "Je tiendrais cette île.",
+    "ja": "この島をしっかり支えるよ。",
+    "pt_BR": "Seguraria esta ilha.",
+    "zh_CN": "把这座岛抓牢。"
+  },
+  "How can you tell?": {
+    "de": "Woher weißt du das?",
+    "es": "¿Cómo lo sabes?",
+    "fr": "Comment tu le sais ?",
+    "ja": "なんでわかるの？",
+    "pt_BR": "Como você sabe?",
+    "zh_CN": "你怎么知道的？"
+  },
+  "How does it look?": {
+    "de": "Wie sieht er aus?",
+    "es": "¿Cómo ha quedado?",
+    "fr": "Ça donne quoi ?",
+    "ja": "どんな感じ？",
+    "pt_BR": "Como ficou?",
+    "zh_CN": "效果怎么样？"
+  },
+  "I can't see a thing.": {
+    "de": "Ich seh gar nichts mehr.",
+    "es": "No veo nada.",
+    "fr": "Je n'y vois plus rien.",
+    "ja": "何も見えない。",
+    "pt_BR": "Não tô enxergando nada.",
+    "zh_CN": "我什么都看不见了。"
+  },
+  "I could live in a cooling tower.": {
+    "de": "Ich könnte in einem Kühlturm wohnen.",
+    "es": "Podría vivir en una torre de refrigeración.",
+    "fr": "Je pourrais vivre dans une tour de refroidissement.",
+    "ja": "冷却塔に住んでもいいな。",
+    "pt_BR": "Eu podia morar numa torre de resfriamento.",
+    "zh_CN": "我倒想住在冷却塔里。"
+  },
+  "I could outrun that digger wheel.": {
+    "de": "Ich bin schneller als das Baggerrad.",
+    "es": "Yo le ganaría una carrera a esa rueda de excavadora.",
+    "fr": "Je peux battre cette roue de pelleteuse à la course.",
+    "ja": "あのショベルの車輪より速く走れるよ。",
+    "pt_BR": "Eu ganho dessa roda de escavadeira numa corrida.",
+    "zh_CN": "我能跑赢那个挖掘机轮子。"
+  },
+  "I could see the pedals.": {
+    "de": "Ich konnte die Pedale sehen.",
+    "es": "Veía los pedales.",
+    "fr": "Je voyais les pédales.",
+    "ja": "ペダルは見えた。",
+    "pt_BR": "Eu conseguia ver os pedais.",
+    "zh_CN": "看得见踏板。"
+  },
+  "I heard you blink.": {
+    "de": "Ich hab dich blinzeln hören.",
+    "es": "Te he oído parpadear.",
+    "fr": "Je t'ai entendu cligner des yeux.",
+    "ja": "まばたきの音がした。",
+    "pt_BR": "Ouvi você piscar.",
+    "zh_CN": "我听见你眨眼了。"
+  },
+  "I love it.": {
+    "de": "Die ist wunderschön.",
+    "es": "Me encanta.",
+    "fr": "Je l'adore.",
+    "ja": "すごく気に入った。",
+    "pt_BR": "Adorei.",
+    "zh_CN": "我好喜欢。"
+  },
+  "I made you a bow out of steel ribbon.": {
+    "de": "Ich hab dir eine Schleife aus Stahlband gebunden.",
+    "es": "Te he hecho un lazo con una cinta de acero.",
+    "fr": "Je t'ai fait un nœud avec un ruban d'acier.",
+    "ja": "きみに鉄のリボンでちょう結びを作ったよ。",
+    "pt_BR": "Fiz um laço pra você com uma fita de aço.",
+    "zh_CN": "我用钢带给你打了个蝴蝶结。"
+  },
+  "I polished a sun mirror.": {
+    "de": "Ich hab einen Sonnenspiegel poliert.",
+    "es": "He pulido un espejo solar.",
+    "fr": "J'ai poli un miroir solaire.",
+    "ja": "集光鏡をみがいたよ。",
+    "pt_BR": "Dei brilho a um espelho solar.",
+    "zh_CN": "我擦亮了一面聚光镜。"
+  },
+  "I said hello anyway.": {
+    "de": "Ich hab trotzdem Hallo gesagt.",
+    "es": "Yo lo he saludado por si acaso.",
+    "fr": "J'ai dit bonjour quand même.",
+    "ja": "いちおう、こんにちはって言ったよ。",
+    "pt_BR": "Dei um oi mesmo assim.",
+    "zh_CN": "我还是打了个招呼。"
+  },
+  "I thought it was taking me home.": {
+    "de": "Ich dachte, es bringt mich heim.",
+    "es": "Pensaba que me llevaba él a mí.",
+    "fr": "Je croyais qu'il me ramenait chez moi.",
+    "ja": "ぼくを送ってくれるのかと思った。",
+    "pt_BR": "Achei que ele é que ia me levar pra casa.",
+    "zh_CN": "我还以为是它送我回家呢。"
+  },
+  "I tried a snowcat.": {
+    "de": "Ich hab eine Schneeraupe ausprobiert.",
+    "es": "He probado una oruga de nieve.",
+    "fr": "J'ai essayé une chenillette.",
+    "ja": "雪上車に乗ってみたよ。",
+    "pt_BR": "Experimentei um trator de neve.",
+    "zh_CN": "我试了试雪地车。"
+  },
+  "I was hoping you had.": {
+    "de": "Ich hatte gehofft, du hättest das getan.",
+    "es": "Esperaba que lo hubieras hecho tú.",
+    "fr": "J'espérais que tu l'avais fait.",
+    "ja": "きみがやってくれたかと思ってた。",
+    "pt_BR": "Eu esperava que você tivesse feito isso.",
+    "zh_CN": "我还指望你开了呢。"
+  },
+  "I was only asking.": {
+    "de": "Ich hab nur gefragt.",
+    "es": "Solo preguntaba.",
+    "fr": "Je demandais juste.",
+    "ja": "聞いてみただけだよ。",
+    "pt_BR": "Eu só perguntei.",
+    "zh_CN": "我就问问。"
+  },
+  "I'd like a turntable like the one in the yard.": {
+    "de": "So eine Drehscheibe wie am Bahnhof hätte ich gern.",
+    "es": "Quiero una plataforma giratoria como la de la estación.",
+    "fr": "Je voudrais une plaque tournante comme au dépôt.",
+    "ja": "車庫にあるみたいな転車台がほしいな。",
+    "pt_BR": "Queria um girador igual ao do pátio.",
+    "zh_CN": "我想要个车场里那样的转车台。"
+  },
+  "I'll take the other end.": {
+    "de": "Ich nehm das andere Ende.",
+    "es": "Yo sujeto el otro extremo.",
+    "fr": "Je prends l'autre bout.",
+    "ja": "じゃあ、反対側はぼくが。",
+    "pt_BR": "Eu seguro a outra ponta.",
+    "zh_CN": "那我抓另一头。"
+  },
+  "Ice does that.": {
+    "de": "Das macht Eis so.",
+    "es": "El hielo hace eso.",
+    "fr": "La glace fait ça.",
+    "ja": "氷は鳴るものだよ。",
+    "pt_BR": "Gelo faz isso.",
+    "zh_CN": "冰就会这样。"
+  },
+  "If the lizard moved over.": {
+    "de": "Wenn die Eidechse ein Stück rückt.",
+    "es": "Si el lagarto me hace sitio.",
+    "fr": "Si le lézard me fait une place.",
+    "ja": "トカゲがちょっとつめてくれたらね。",
+    "pt_BR": "Se o lagarto chegar um pouquinho pro lado.",
+    "zh_CN": "只要蜥蜴肯挪一挪。"
+  },
+  "Stay right there.": {
+    "de": "Bleib genau da.",
+    "es": "Quédate ahí.",
+    "fr": "Ne bouge pas.",
+    "ja": "そこにいてね。",
+    "pt_BR": "Fica bem aí.",
+    "zh_CN": "你站着别动。"
+  },
+  "The first one up.": {
+    "de": "Der, die zuerst aufgeht.",
+    "es": "Al que salga primero.",
+    "fr": "Au premier qui se lève.",
+    "ja": "先に出たほう。",
+    "pt_BR": "Pro que nascer primeiro.",
+    "zh_CN": "先升起来的那个。"
+  },
+  "The kettle.": {
+    "de": "Auf den Wasserkessel.",
+    "es": "La tetera.",
+    "fr": "La bouilloire.",
+    "ja": "やかん。",
+    "pt_BR": "A chaleira.",
+    "zh_CN": "水壶响。"
+  },
+  "The lake made a noise.": {
+    "de": "Der See hat ein Geräusch gemacht.",
+    "es": "El lago ha hecho un ruido.",
+    "fr": "Le lac a fait un bruit.",
+    "ja": "湖から音がしたよ。",
+    "pt_BR": "O lago fez um barulho.",
+    "zh_CN": "湖里有响声。"
+  },
+  "The other one's looking at me.": {
+    "de": "Die andere schaut mich an.",
+    "es": "El otro me está mirando.",
+    "fr": "L'autre me regarde.",
+    "ja": "もう片方がこっちを見てるよ。",
+    "pt_BR": "O outro tá olhando pra mim.",
+    "zh_CN": "另一个正看着我呢。"
+  },
+  "They must have got a good price on the cold.": {
+    "de": "Die Kälte gab's bestimmt im Sonderangebot.",
+    "es": "Seguro que el frío les salió barato.",
+    "fr": "Ils ont dû avoir un bon prix sur le froid.",
+    "ja": "きっと冷気が安かったんだよ。",
+    "pt_BR": "Devem ter conseguido um desconto no frio.",
+    "zh_CN": "这里的冷气肯定很便宜。"
+  },
+  "To turn over in bed.": {
+    "de": "Zum Umdrehen im Bett.",
+    "es": "Para darme la vuelta en la cama.",
+    "fr": "Pour me retourner dans mon lit.",
+    "ja": "寝返りを打つのに。",
+    "pt_BR": "Pra virar na cama.",
+    "zh_CN": "躺在床上翻身。"
+  },
+  "We get along.": {
+    "de": "Wir verstehen uns gut.",
+    "es": "Nos llevamos bien.",
+    "fr": "On s'entend bien.",
+    "ja": "仲良くやってるよ。",
+    "pt_BR": "A gente se dá bem.",
+    "zh_CN": "我俩挺合得来。"
+  },
+  "What about the echo?": {
+    "de": "Und das Echo?",
+    "es": "¿Y el eco?",
+    "fr": "Et l'écho ?",
+    "ja": "こだまはどうするの？",
+    "pt_BR": "E o eco?",
+    "zh_CN": "那回声呢？"
+  },
+  "What are you listening for?": {
+    "de": "Worauf lauschst du?",
+    "es": "¿Qué intentas oír?",
+    "fr": "Tu tends l'oreille pour quoi ?",
+    "ja": "何の音を待ってるの？",
+    "pt_BR": "O que você tá tentando ouvir?",
+    "zh_CN": "你在听什么？"
+  },
+  "What for?": {
+    "de": "Wozu denn?",
+    "es": "¿Para qué?",
+    "fr": "Pour quoi faire ?",
+    "ja": "何に使うの？",
+    "pt_BR": "Pra quê?",
+    "zh_CN": "做什么用？"
+  },
+  "What would you do with mangrove roots?": {
+    "de": "Was würdest du mit Mangrovenwurzeln machen?",
+    "es": "¿Qué harías con raíces de mangle?",
+    "fr": "Que ferais-tu avec des racines de palétuvier ?",
+    "ja": "マングローブの根があったらどうする？",
+    "pt_BR": "O que você faria com raízes de mangue?",
+    "zh_CN": "要是你有红树的根，会拿来做什么？"
+  },
+  "When do you want to start?": {
+    "de": "Wann willst du los?",
+    "es": "¿Cuándo quieres salir?",
+    "fr": "Tu veux partir quand ?",
+    "ja": "いつスタートする？",
+    "pt_BR": "Quando você quer largar?",
+    "zh_CN": "你想什么时候出发？"
+  },
+  "Which sun do I say good morning to?": {
+    "de": "Welcher Sonne sag ich guten Morgen?",
+    "es": "¿A qué sol le doy los buenos días?",
+    "fr": "À quel soleil je dis bonjour ?",
+    "ja": "どっちの太陽におはようって言おう？",
+    "pt_BR": "Pra qual sol eu dou bom dia?",
+    "zh_CN": "我该跟哪个太阳说早安？"
+  },
+  "While it's lying down.": {
+    "de": "Solange es noch liegt.",
+    "es": "Mientras siga tumbada.",
+    "fr": "Tant qu'elle est couchée.",
+    "ja": "まだ横になってるうちに。",
+    "pt_BR": "Enquanto ela ainda tá deitada.",
+    "zh_CN": "趁它还躺着。"
+  },
+  "Would the raft hold us both?": {
+    "de": "Trägt das Floß uns beide?",
+    "es": "¿Nos aguantará la balsa a los dos?",
+    "fr": "Le radeau nous porterait tous les deux ?",
+    "ja": "いかだにふたりで乗れるかな？",
+    "pt_BR": "A jangada aguenta nós dois?",
+    "zh_CN": "木筏载得动咱们俩吗？"
+  },
+  "You'd live under a haul truck?": {
+    "de": "Du würdest unter einem Muldenkipper wohnen?",
+    "es": "¿Vivirías debajo de un camión minero?",
+    "fr": "Tu habiterais sous un camion minier ?",
+    "ja": "鉱山ダンプの下に住みたいの？",
+    "pt_BR": "Você moraria debaixo de um caminhão de mineração?",
+    "zh_CN": "你愿意住在矿用卡车底下？"
+  },
+  "You've got salt in your hinges.": {
+    "de": "Du hast Salz in den Scharnieren.",
+    "es": "Tienes sal en las bisagras.",
+    "fr": "Tu as du sel dans les charnières.",
+    "ja": "ちょうつがいに塩が入ってるよ。",
+    "pt_BR": "Tem sal nas suas dobradiças.",
+    "zh_CN": "你的合页里进盐了。"
+  },
+  "You, me and how many fridges?": {
+    "de": "Dich, mich und wie viele Kühlschränke?",
+    "es": "¿A ti, a mí y a cuántas neveras?",
+    "fr": "Toi, moi et combien de frigos ?",
+    "ja": "きみとぼくと、あと冷蔵庫が何台？",
+    "pt_BR": "Você, eu e quantas geladeiras?",
+    "zh_CN": "你、我，再加几台冰箱？"
+  }
+}
