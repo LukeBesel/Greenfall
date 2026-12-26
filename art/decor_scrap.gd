@@ -91,10 +91,21 @@ static func _mat(key: String) -> Material:
 			"paint": m = EggProps.paint(0.42)
 			"matt": m = EggProps.paint(0.88)
 			"glow": m = Mats.lamp(Color(1.0, 0.72, 0.4), 1.5)
-			"dark": m = Mats.metal("dark_steel")
-			_: m = Mats.metal(key)  # chrome, steel, brass
+			"dark": m = _old_metal("dark_steel", Color(0.5, 0.5, 0.52))
+			"steel": m = _old_metal("steel", Color(1.3, 1.3, 1.32))
+			_: m = Mats.metal(key)  # chrome, brass
 		_mats[key] = m
 	return _mats[key]
+
+
+## Bare metal shows only what it mirrors, and thin rods and blades in the open mirror the dark ground: they
+## stood there black by day. Weathered metal scatters light too.
+static func _old_metal(kind: String, col: Color) -> Material:
+	var m: StandardMaterial3D = Mats.metal(kind).duplicate()
+	m.metallic = 0.45
+	m.roughness = 0.55
+	m.albedo_color = col
+	return m
 
 
 static func _meshes(kind: String) -> Dictionary:
