@@ -63,7 +63,8 @@ static func loosen(base: Node3D, tree: SceneTree) -> Array[Node3D]:
 				if tree != null and seen > SLICE:
 					seen = 0
 					await tree.process_frame
-					if not is_instance_valid(base):
+					if not is_instance_valid(base) or not is_instance_valid(group) or not is_instance_valid(mi):
+						pivot.free()  # still outside the base until this group is complete
 						return []
 			if not changed:
 				continue

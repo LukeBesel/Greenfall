@@ -56,6 +56,7 @@ var _pace := 0.0       # how fast it walks right now (m/s)
 var _size := 0.0       # it unfolds when it turns up and folds away when it leaves
 var _leaving := false
 var _beetle: Node3D
+var _rig_read := preload("res://planet/sites/site_model_read.gd").new()
 var _rig: Node3D       # what is seen, under _beetle: only this moves to keep the shoes on the ground
 var _under: Array[float] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]  # ground under each shoe, over the plane it stands on
 var _legs: Array[Node3D] = []
@@ -124,8 +125,12 @@ func _ready() -> void:
 	# Read in the background, so the first beetle does not stop the game. The far body wears the same
 	# pictures and is quick after it (both at once would wait on each other's).
 	if BuildBudget.threads_ok():
-		ResourceLoader.load_threaded_request(RIGS[0])
+		_rig_read.start(RIGS[0])
 	_restore_spills()
+
+
+func _exit_tree() -> void:
+	_rig_read.discard(get_tree())
 
 
 ## Dev and tests: the next scan may bring a beetle.
@@ -729,7 +734,9 @@ func _model() -> void:
 	var eyes: StandardMaterial3D = null
 	var tips: StandardMaterial3D = null
 	for level: int in RIGS.size():
-		var scene := (ResourceLoader.load_threaded_get(RIGS[level]) if ResourceLoader.load_threaded_get_status(RIGS[level]) == ResourceLoader.THREAD_LOAD_LOADED else load(RIGS[level])) as PackedScene
+		var scene: PackedScene = _rig_read.take() as PackedScene if level == 0 else null
+		if scene == null:
+			scene = load(RIGS[level]) as PackedScene
 		var from := scene.instantiate()
 		for n: Node in from.find_children("*", "MeshInstance3D", true, false):
 			var src: MeshInstance3D = n

@@ -965,11 +965,8 @@ func _set_ice(yielding: bool = false) -> void:
 	if _laid_ice.is_empty():
 		return
 	var walls: Array = _wall_outlines()
-	var body := StaticBody3D.new()
-	body.name = "SolidIce"
-	body.collision_layer = PhysLayers.PROP
-	body.collision_mask = 0
-	var grounds: Array = []
+	# Only resources and values across the waits. A site may go away during a slice.
+	var grounds: Array = []  # [transform, footprint, hull, banked]
 	var floes: Array = []  # the solid ones: [outline, middle, reach, cluster, those Lumi can't pass between]
 	if not _ice_b.has("always"):
 		_ice_b["always"] = PropBatch.Batch.new()
@@ -993,21 +990,25 @@ func _set_ice(yielding: bool = false) -> void:
 				var points: PackedVector3Array = turn.affine_inverse() * (hull[0] as PackedVector3Array)
 				var shape := ConvexPolygonShape3D.new()
 				shape.points = points
-				var cs := CollisionShape3D.new()
-				cs.shape = shape
-				cs.transform = turn
-				cs.set_meta("banked", piece[3])
-				body.add_child(cs)
 				var foot := Rect2(points[0].x, points[0].z, 0, 0)
 				for q: Vector3 in points:
 					foot = foot.expand(Vector2(q.x, q.z))
-				grounds.append([turn, foot])
+				grounds.append([turn, foot, shape, piece[3]])
 		(_ice_b["always"] as PropBatch.Batch).add(piece[0], xf, piece[2])
 		_ice_spot(xf * (piece[0] as Mesh).get_aabb())
 	_laid_ice.clear()
 	if grounds.is_empty():
-		body.free()
 		return
+	var body := StaticBody3D.new()
+	body.name = "SolidIce"
+	body.collision_layer = PhysLayers.PROP
+	body.collision_mask = 0
+	for ground: Array in grounds:
+		var cs := CollisionShape3D.new()
+		cs.shape = ground[2]
+		cs.transform = ground[0]
+		cs.set_meta("banked", ground[3])
+		body.add_child(cs)
 	_groups["always"].add_child(body)
 	_keep_trash_off(grounds)
 

@@ -7488,15 +7488,15 @@ msgstr "[Ûþĝŕàðé ţĥé ŕôçķéţ ƒîŕšţ ~~~~~]"
 msgid "%s site"
 msgstr "[%s šîţé ~]"
 
-#: planet/sites/scrap_beetles.gd:273
+#: planet/sites/scrap_beetles.gd:278
 msgid "A scrap beetle. Toss some trash at it for cubes, or just walk away."
 msgstr "[À šçŕàþ bééţļé. Ţôšš šômé ţŕàšĥ àţ îţ ƒôŕ çûbéš, ôŕ ĵûšţ ŵàļķ àŵàý. ~~~~~~~~~~~~~~~~~~~~]"
 
-#: planet/sites/scrap_beetles.gd:449
+#: planet/sites/scrap_beetles.gd:454
 msgid "Hold %s to toss trash  ·  %d/%d"
 msgstr "[Ĥôļð %s ţô ţôšš ţŕàšĥ  ·  %d/%d ~~~~~~~~]"
 
-#: planet/sites/scrap_beetles.gd:476
+#: planet/sites/scrap_beetles.gd:481
 msgid "Scrap beetle cleared!"
 msgstr "[Šçŕàþ bééţļé çļéàŕéð! ~~~~]"
 

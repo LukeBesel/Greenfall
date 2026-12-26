@@ -7491,15 +7491,15 @@ msgstr "Primero mejora el cohete"
 msgid "%s site"
 msgstr "Lugar: %s"
 
-#: planet/sites/scrap_beetles.gd:273
+#: planet/sites/scrap_beetles.gd:278
 msgid "A scrap beetle. Toss some trash at it for cubes, or just walk away."
 msgstr "Un escarabajo de la basura. Lánzale basura para ganar cubos, o sigue tu camino."
 
-#: planet/sites/scrap_beetles.gd:449
+#: planet/sites/scrap_beetles.gd:454
 msgid "Hold %s to toss trash  ·  %d/%d"
 msgstr "Mantén pulsado %s para lanzar basura  ·  %d/%d"
 
-#: planet/sites/scrap_beetles.gd:476
+#: planet/sites/scrap_beetles.gd:481
 msgid "Scrap beetle cleared!"
 msgstr "¡Escarabajo de la basura eliminado!"
 

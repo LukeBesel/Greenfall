@@ -7491,15 +7491,15 @@ msgstr "Erst die Rakete aufrüsten"
 msgid "%s site"
 msgstr "Ort: %s"
 
-#: planet/sites/scrap_beetles.gd:273
+#: planet/sites/scrap_beetles.gd:278
 msgid "A scrap beetle. Toss some trash at it for cubes, or just walk away."
 msgstr "Ein Müllkäfer. Wirf Müll nach ihm und hol dir Würfel, oder geh einfach weiter."
 
-#: planet/sites/scrap_beetles.gd:449
+#: planet/sites/scrap_beetles.gd:454
 msgid "Hold %s to toss trash  ·  %d/%d"
 msgstr "Halt %s gedrückt, um Müll zu werfen  ·  %d/%d"
 
-#: planet/sites/scrap_beetles.gd:476
+#: planet/sites/scrap_beetles.gd:481
 msgid "Scrap beetle cleared!"
 msgstr "Müllkäfer besiegt!"
 
