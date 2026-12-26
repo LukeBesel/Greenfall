@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:04 UTC
+26 December 2026 · 10:06 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -86,7 +86,7 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G88 · dance-songs | `team/astra-dance-songs` · [b2bbb71a6](https://github.com/LukeBesel/Greenfall/commit/b2bbb71a6fa469e24c95be1bc5fe43e6fce1d2d1) | CODE READY | [#534](https://github.com/LukeBesel/Greenfall/pull/534) | 92 metadata joins, 13 artists, 8 styles, 278 coverage cases, API and UID checks. Second read. | No engine or playback. Run dance_songs, lumi_dance and tunes including discovery, load and return. | None |
 | G89 · pad-only | `team/astra-pad-only` | claimed | — | None, starting at `31e8c85eb` | Every action with its button, faults first | None |
 | G90 · calm-setting | `team/astra-calm-setting` | claimed | — | None, starting at `31e8c85eb` | A table; each repair with the switch the neighbours use | None |
-| G91 · empty-screens | `team/astra-empty-screens` | claimed | — | None, starting at `31e8c85eb` | A list with the words of today; the bare ones filled | None |
+| G91 · empty-screens | `team/astra-empty-screens` · [688a51b48](https://github.com/LukeBesel/Greenfall/commit/688a51b48eeec179b708c47f8b79783f282c26b1) | CODE READY | [#536](https://github.com/LukeBesel/Greenfall/pull/536) | Checked five surfaces, first CD rules, empty and missing crew snapshots, 48 translations, markers, glyphs, font metrics and second read. | Needs Godot, Python extraction, UI suites and narrow High/Low screens, quit/load and return. | None |
 | G92 · sound-pairs | `team/astra-sound-pairs` | claimed | — | None, starting at `31e8c85eb` | Table: moment, sounds, file and line, proposal | None |
 | G59 · wind-down | `team/astra-wind-down` | claimed | — | None, starting at `31e8c85eb` | One line each, true for a save with everything done too | None |
 | G60 · radio-more | `team/astra-radio-more` | claimed | — | None, starting at `31e8c85eb` | Never during a film, a race or a job; six translations | None |
