@@ -7,8 +7,8 @@ extends Node
 ## crew does not move as one: how far off it notices Lumi, how long it keeps looking, how soon
 ## it rests and how quick its head is.
 ##
-## It only feeds RobotVisual (attend, mood, pace, nod()); the crew's logic never reads it. Lives
-## on near robots, as a child of the SphereBot beside the Badge.
+## Feeds RobotVisual and keeps the badge current while a robot waits for Lumi.
+## The crew's logic never reads it. Lives on near robots beside the Badge.
 
 ## Lumi's head above her feet (m): what a robot looks at.
 const LOOK_UP_M: float = 0.55
@@ -33,6 +33,7 @@ var _rest_after_s: float = 30.0
 var _idle_s: float = 0.0
 var _look_t: float = 0.0      # > 0: looking at Lumi; < 0: looking away for a while
 var _was_near: bool = false
+var _waiting_for_lumi := false
 var _hello_t: float = 0.0
 var _greeted: bool = false
 var _cells: float = -1.0
@@ -90,7 +91,17 @@ func _process(delta: float) -> void:
 	var mate := Vector3.ZERO
 	if _mate != null and is_instance_valid(_mate) and _mate.moving_speed > MATE_SPEED:
 		mate = _mate.global_position + _mate.global_basis.y.normalized() * 0.5
-	tick(rv, delta, CrewTalk.state(crew, unit), bot.moving_speed, bot.global_position, lumi, _focus_speed,
+	var state := CrewTalk.state(crew, unit)
+	# Held workers skip SphereCrew._think, including its normal badge update.
+	var waiting := state == CrewTalk.HELP and crew.waits(unit)
+	if waiting != _waiting_for_lumi:
+		_waiting_for_lumi = waiting
+		var badge := bot.get_node_or_null("Badge") as BotBadge
+		if badge:
+			badge.set_state(state)
+			if waiting and unit.role == "water":
+				badge.set_spray(false)
+	tick(rv, delta, state, bot.moving_speed, bot.global_position, lumi, _focus_speed,
 		float((unit.get("log", {}) as Dictionary).get("cells", 0.0)), mate)
 
 

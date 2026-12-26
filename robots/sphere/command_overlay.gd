@@ -239,7 +239,7 @@ static func card_lines(p_cmd: SphereCommand, available: float = INF) -> Array:
 			needs_help = true
 			continue
 		var r: String = str(u["role"])
-		if r == "clean" and u["idle"] == "islands" and not CrewTalk.busy(u):
+		if r == "clean" and u["idle"] == "islands" and not CrewTalk.busy(u) and not crew.waits(u):
 			islands = true
 		if not by.has(r):
 			by[r] = [0, 0, 0]
@@ -403,6 +403,8 @@ static func marked_hints(p_cmd: SphereCommand, keys: Array[InputEvent]) -> Array
 		var action := TranslationServer.translate("Drag to a hex with work.")
 		if p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.rescue):
 			action = TranslationServer.translate("Release to mark my spot. Walk up to free me.")
+		elif p_cmd.crew and is_same(p_cmd.drag_worker, p_cmd.crew.hiccup):
+			action = CrewTalk.line(p_cmd.crew, p_cmd.drag_worker)
 		elif p_cmd.drag_worker.role == "haul" or p_cmd.drag_worker.mode not in ["go", "work", "idle"]:
 			action = TranslationServer.translate("This robot is busy.")
 		elif p_cmd.beyond_signal:
@@ -825,9 +827,9 @@ func _draw() -> void:
 		if hs != null:
 			var line: String = CrewTalk.look_text(crew, hu)
 			var job_keys: Array[InputEvent] = []
-			if not is_same(hu, crew.rescue) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
+			if not crew.waits(hu) and hu.role != "haul" and hu.mode in ["go", "work", "idle"] and not cmd.centered() and is_same(worker_at(hs), hu):
 				line += "  ·  " + tr("Drag to a hex with work.")
-			if hu.type == "multibot" and not is_same(hu, crew.rescue):
+			if hu.type == "multibot" and CrewTalk.reassign_block(crew, hu) == "":
 				var job_key := SphereCommand.job_binding(cmd.using_pad)
 				if not cmd.centered():
 					line += "  ·  " + tr("Click to change its job.")

@@ -741,6 +741,11 @@ func next_job(u: Dictionary) -> void:
 	if not worker_visible(u):
 		_count_refused(signal_hint())
 		return
+	if crew.waits(u) or u.type == "multibot":
+		var hold := CrewTalk.reassign_block(crew, u)
+		if hold != "":
+			_count_refused(hold)
+			return
 	var jobs := SphereRobotKinds.JOBS
 	var fleet := crew.world.get("fleet") as Fleet if is_instance_valid(crew.world) else null
 	var why := ""
@@ -780,6 +785,9 @@ func _dispatch(cell: int, chosen: Dictionary = {}, row_job: String = "") -> void
 			return
 		if not worker_visible(chosen):
 			_count_refused(signal_hint())
+			return
+		if crew.waits(chosen):
+			_count_refused(CrewTalk.line(crew, chosen))
 			return
 		if chosen.role == "haul" or chosen.mode not in ["go", "work", "idle"]:
 			_count_refused(tr("This robot is busy."))

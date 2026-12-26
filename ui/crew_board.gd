@@ -71,8 +71,9 @@ static func rows(p_fleet: SphereFleet) -> Array:
 
 ## Why this robot can't be sent to that base now, "" when it can.
 static func send_block(p_fleet: SphereFleet, u: Dictionary, to: int) -> String:
-	if u.mode == "passenger" or not (u.get("carry", []) as Array).is_empty() or is_same(u, p_fleet.crew.rescue):
-		return TranslationServer.translate("Busy. Try again in a moment.")
+	var why := CrewTalk.reassign_block(p_fleet.crew, u)
+	if why != "":
+		return why
 	if not CrewRide._room(p_fleet, to, str(u.role)):
 		return TranslationServer.translate("No room for this job at that base.")
 	return ""
@@ -110,6 +111,9 @@ static func switch_job(p_fleet: SphereFleet, u: Dictionary) -> bool:
 
 ## Why this Multibot can't change its job now.
 static func switch_block(p_fleet: SphereFleet, u: Dictionary) -> String:
+	var why := CrewTalk.reassign_block(p_fleet.crew, u)
+	if why != "":
+		return why
 	return TranslationServer.translate("Every other job is full at this base.") if open_job(p_fleet, u) == "" else TranslationServer.translate("Busy. Try again in a moment.")
 
 
@@ -158,6 +162,11 @@ func _refresh() -> void:
 	for line: Dictionary in _lines:
 		var u: Dictionary = line.unit
 		(line.doing as Label).text = CrewTalk.line(fleet.crew, u)
+		var job_b: Button = line.job
+		if job_b:
+			var hold := CrewTalk.reassign_block(fleet.crew, u)
+			job_b.modulate.a = 1.0 if hold == "" else 0.45
+			job_b.tooltip_text = tr("Press to change its job.") if hold == "" else hold
 		var send_b: Button = line.send
 		if send_b:
 			var why := send_block(fleet, u, _target)
@@ -221,8 +230,7 @@ func _add_line(u: Dictionary) -> void:
 	var line := {"unit": u, "doing": doing, "job": null, "send": null}
 	if other_job(u) != "":
 		var job := _button(job_name(str(u.role)))
-		job.tooltip_text = tr("Press to change its job.")
-		job.pressed.connect(func() -> void: 
+		job.pressed.connect(func() -> void:
 			var why := switch_block(fleet, u)
 			_act(switch_job(fleet, u), why))
 		row.add_child(job)
