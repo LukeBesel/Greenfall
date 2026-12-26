@@ -90,8 +90,8 @@ static func native_fit(hub_id: String, frame: Transform3D, fixed: KitMesh.Builde
 
 ## Pan Light. Salt dries in three shallow pans. A patinated riser feeds them from below.
 static func _saltpan_landing(m: Mount) -> void:
-	m.pipe(m.fixed, "dark", Vector3(0, 11.78, 0), Vector3(0, 12.13, 0), 0.828, 15)
-	m.pipe(m.fixed, "dark", Vector3(0, 7.55, 0), Vector3(0, 7.91, 0), 0.92, 15)
+	m.pipe(m.fixed, "dark", Vector3(-0.473, 11.78, 0), Vector3(-0.473, 12.13, 0), 0.559, 15)
+	m.pipe(m.fixed, "dark", Vector3(-0.473, 7.55, 0), Vector3(-0.473, 7.91, 0), 0.631, 15)
 	m.pipe(m.fixed, "steel", Vector3(-0.41, 7.74, -0.4), Vector3(-3.22, 9.01, -0.63), 0.105, 6)
 	m.pipe(m.fixed, "steel", Vector3(-0.41, 7.74, 0.4), Vector3(-3.22, 9.01, 0.63), 0.105, 6)
 	m.pipe(m.fixed, "#248576", Vector3(-0.4, 11.94, 0), Vector3(-3.04, 11.94, 0), 0.161)
@@ -227,14 +227,14 @@ static func _coral_reach(m: Mount) -> void:
 
 ## Bell Buoy. A bronze fog bell hangs under its own gallows, well below the turning optic.
 static func _bell_moorings(m: Mount) -> void:
-	m.pipe(m.fixed, "navy", Vector3(0, 11.84, 0), Vector3(0, 12.159, 0), 0.836, 16)
-	m.pipe(m.fixed, "navy", Vector3(0, 8.12, 0), Vector3(0, 8.57, 0), 0.981, 16)
+	m.pipe(m.fixed, "navy", Vector3(-0.473, 11.84, 0), Vector3(-0.473, 12.159, 0), 0.559, 16)
+	m.pipe(m.fixed, "navy", Vector3(-0.473, 8.12, 0), Vector3(-0.473, 8.57, 0), 0.631, 16)
 	m.box(m.fixed, "#973e32", Vector3(-2.19, 12.026, 0), Vector3(3.93, 0.393, 0.532))
 	m.pipe(m.fixed, "steel", Vector3(-0.62, 8.27, -0.54), Vector3(-1.71, 12, -0.164), 0.119, 6)
 	m.pipe(m.fixed, "dark", Vector3(-0.37, 12.956, -0.23), Vector3(-3.89, 12.179, -0.155), 0.062, 6)
 	m.pipe(m.fixed, "steel", Vector3(-0.62, 8.27, 0.54), Vector3(-1.71, 12, 0.164), 0.119, 6)
 	m.pipe(m.fixed, "dark", Vector3(-0.37, 12.956, 0.23), Vector3(-3.89, 12.179, 0.155), 0.062, 6)
-	m.pipe(m.fixed, "steel", Vector3(0, 12.854, 0), Vector3(0, 13.1, 0), 0.681, 10)
+	m.pipe(m.fixed, "steel", Vector3(-0.473, 12.854, 0), Vector3(-0.473, 13.1, 0), 0.559, 10)
 	m.box(m.fixed, "dark", Vector3(-3.04, 11.633, 0), Vector3(0.475, 0.572, 0.536))
 	m.pipe(m.fixed, "steel", Vector3(-3.04, 11.562, -0.3455), Vector3(-3.04, 11.562, 0.3675), 0.286, 10)
 	m.pipe(m.fixed, "ledger", Vector3(-3.04, 11.562, 0.3035), Vector3(-3.04, 11.562, 0.4525), 0.172, 10)
