@@ -4762,7 +4762,7 @@ msgstr "Sur l'ardoise : « On attend le courrier. »"
 
 #: planet/planets/tidewell/fun_chess_words.gd:59
 msgid "On the slate: \"No bottle yet from %s.\""
-msgstr "Sur l'ardoise : « Pas encore de bouteille de : %s. »"
+msgstr "Sur l'ardoise : « Bouteilles manquantes : %s. »"
 
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
@@ -5110,7 +5110,7 @@ msgstr "L’appel du port"
 
 #: planet/planets/tidewell/fun_favours_words.gd:14
 msgid "The rain has put five bottles out of tune at %s. Can you match them to the old horn?"
-msgstr "À %s, la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?"
+msgstr "%s : la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:15
 msgid "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again."
@@ -5126,7 +5126,7 @@ msgstr "Un crabe en promenade"
 
 #: planet/planets/tidewell/fun_favours_words.gd:21
 msgid "A little crab at %s won’t walk home alone."
-msgstr "À %s, un petit crabe ne veut pas rentrer seul."
+msgstr "%s : un petit crabe ne veut pas rentrer seul."
 
 #: planet/planets/tidewell/fun_favours_words.gd:22
 msgid "Stand a few steps in front of the crab. It walks sideways while it can see you. Follow it to the pool. When it waves, step closer and wave back."
@@ -5142,7 +5142,7 @@ msgstr "Un repère pour les bateaux"
 
 #: planet/planets/tidewell/fun_favours_words.gd:28
 msgid "Can you build a marker tall enough to see from the water at %s?"
-msgstr "À %s, peux-tu construire un repère assez haut pour qu’on le voie depuis la mer ?"
+msgstr "%s : peux-tu y construire un repère assez haut pour qu’on le voie depuis la mer ?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:29
 msgid "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down."
@@ -5206,7 +5206,7 @@ msgstr "Trois perchoirs vides"
 
 #: planet/planets/tidewell/fun_favours_words.gd:56
 msgid "We’re counting terns at %s. They keep counting us instead."
-msgstr "À %s, on compte les sternes. Elles s’obstinent à nous compter à leur tour."
+msgstr "%s : on compte les sternes. Elles s’obstinent à nous compter à leur tour."
 
 #: planet/planets/tidewell/fun_favours_words.gd:57
 msgid "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three."
@@ -8441,7 +8441,7 @@ msgstr "%s  ·  Déplace le repère ou marque-le à nouveau pour l'effacer"
 
 #: robots/sphere/crew_ride.gd:271
 msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
-msgstr "Le Cherche-pièces a fouillé tous les déchets de %s, alors il part pour %s. Désormais, il va là où il reste à fouiller."
+msgstr "Le Cherche-pièces a fouillé tous les déchets (%s). Prochain arrêt : %s. Désormais, il va là où il en reste à fouiller."
 
 #: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
@@ -9673,7 +9673,7 @@ msgstr "Tu as de quoi payer la propulsion. Aide ton équipe à nettoyer l'hexago
 
 #: story/objectives.gd:1263 story/objectives.gd:4763
 msgid "Add a Scoopie at the %s Bot Bay."
-msgstr "Construis un Scoopie à la baie à robots de %s."
+msgstr "Construis un Scoopie à la baie à robots (%s)."
 
 #: story/objectives.gd:1271
 msgid "Upgrade every Scoopie to clean faster."
@@ -9754,7 +9754,7 @@ msgstr "Économise pour un robot dans cette base."
 
 #: story/objectives.gd:1907
 msgid "Clean %d hexes near %s."
-msgstr "Nettoie %d hexagones près de %s."
+msgstr "Nettoie %d hexagones autour (%s)."
 
 #: story/objectives.gd:2129 story/objectives.gd:2184
 msgid "Goal complete  ·  %s"
@@ -9814,7 +9814,7 @@ msgstr "Porte ta balle à la balance, près de la poubelle de cette base."
 
 #: story/objectives.gd:4469 story/objectives.gd:4544
 msgid "Carry your bale on to %s. It has a scale."
-msgstr "Porte ta balle jusqu'à %s. Il y a une balance."
+msgstr "Apporte ta balle à la balance (%s)."
 
 #: story/objectives.gd:4470
 msgid "Carry your bale home: the scale is under the tall smoke."
@@ -9880,7 +9880,7 @@ msgstr "Avant de partir, tu peux construire le Dépôt de la Cour d'atterrissage
 
 #: story/objectives.gd:4888
 msgid "Follow the gold light to %s. Other lights are optional."
-msgstr "Suis la lumière dorée jusqu'à %s. Les autres lumières sont facultatives."
+msgstr "%s : suis la lumière dorée. Les autres sont facultatives."
 
 #: story/objectives.gd:4927
 msgid "Halfway, Lumi. Your crew burned a load back home."
@@ -15535,11 +15535,11 @@ msgstr "Atelier"
 
 #: ui/objective_card.gd:629
 msgid "Clean near %s"
-msgstr "Nettoie près de %s"
+msgstr "%s : nettoie la zone"
 
 #: ui/objective_card.gd:633
 msgid "Finish the marked hex near %s."
-msgstr "Finis l'hexagone indiqué près de %s."
+msgstr "%s : finis l'hexagone indiqué à côté."
 
 #: ui/objective_card.gd:633
 msgid "Finish the marked hex."

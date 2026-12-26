@@ -4290,7 +4290,7 @@ msgstr "目前有六个瓶子。剩下的，大海会慢慢送来。"
 
 #: planet/planets/tidewell/fun_chess.gd:364
 msgid "That was the last bottle. The next move is yours, at %s."
-msgstr "这是最后一个瓶子。下一步由你来走，在%s。"
+msgstr "这是最后一个瓶子。该你在%s走下一步棋了。"
 
 #: planet/planets/tidewell/fun_chess.gd:629 planet/planets/tidewell/fun_chess.gd:920
 msgid "make the last move"
@@ -4762,7 +4762,7 @@ msgstr "石板上写着：“等邮件。”"
 
 #: planet/planets/tidewell/fun_chess_words.gd:59
 msgid "On the slate: \"No bottle yet from %s.\""
-msgstr "石板上写着：“还没有瓶子来的地方：%s。”"
+msgstr "石板上写着：“还没送来瓶子的岛：%s。”"
 
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
@@ -10172,7 +10172,7 @@ msgstr "Lumi，还记得最初那棵小草吗？快看看现在的地图 [%s]。
 
 #: story/wren_news.gd:30
 msgid "The crew at %s cleared the most hexes, Lumi."
-msgstr "%s 的队伍清理的六角格最多，Lumi。"
+msgstr "Lumi，%s的队伍清理了最多的六角格。"
 
 #: story/wren_news.gd:32
 msgid "Lumi, your crew cleared one more hex."
@@ -11959,19 +11959,19 @@ msgstr "Scoopie 压好捆包了！走到捆包旁按 [%s]，把它搬到磅秤�
 
 #: systems/glim/glim_guide.gd:629
 msgid "This way to %s. I'll stay close."
-msgstr "去%s走这边。我会一直跟着你。"
+msgstr "去%s，走这边。我会一直跟着你。"
 
 #: systems/glim/glim_guide.gd:638
 msgid "This way to %s. Double-tap [%s] to boost."
-msgstr "去%s走这边。快速按两下 [%s] 就能加速。"
+msgstr "去%s，走这边。快速按两下 [%s] 就能加速。"
 
 #: systems/glim/glim_guide.gd:641
 msgid "This way to %s. Click and hold [%s] to boost."
-msgstr "去%s走这边。向下按住摇杆 [%s] 就能加速。"
+msgstr "去%s，走这边。向下按住摇杆 [%s] 就能加速。"
 
 #: systems/glim/glim_guide.gd:642
 msgid "This way to %s. Hold [%s] to boost."
-msgstr "去%s走这边。按住 [%s] 就能加速。"
+msgstr "去%s，走这边。按住 [%s] 就能加速。"
 
 #: systems/glim/glim_guide.gd:651 data/story_arc.json:planets.ochre.ways data/story_arc.json:planets.tidewell.ways
 #: data/story_arc.json:planets.rime.ways data/story_arc.json:planets.anvil.ways

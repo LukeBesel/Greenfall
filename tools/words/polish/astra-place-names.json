@@ -1,0 +1,775 @@
+{
+ "english": [],
+ "words": {
+  "es": [
+   {"id": "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.", "was": "Ya no queda basura en %s: sus robots van a %s. Desde ahora, los equipos que terminen irán adonde quede basura.", "now": "%s: todo limpio. Próxima parada de los robots: %s. Al terminar, los equipos irán adonde quede basura."},
+   {"id": "Since your last visit to %s", "was": "Desde tu última visita a %s", "now": "%s · Desde tu última visita"},
+   {"id": "The crew at %s left a note under a striped flag.", "was": "El equipo de %s ha dejado una nota bajo una bandera de rayas.", "now": "%s: el equipo dejó una nota bajo una bandera de rayas."},
+   {"id": "Road lit: %s to %s", "was": "Camino iluminado: de %s a %s", "now": "Camino iluminado: %s – %s"},
+   {"id": "The crew at %s left a note on a red pennant.", "was": "El equipo de %s dejó una nota en un banderín rojo.", "now": "%s: el equipo dejó una nota en un banderín rojo."},
+   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "En la pizarra: «Aún sin botella de: %s».", "now": "En la pizarra: «Botellas pendientes: %s»."},
+   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "La lluvia desafinó cinco botellas en %s. ¿Puedes afinarlas con la vieja bocina?", "now": "%s: la lluvia desafinó cinco botellas. ¿Puedes afinarlas con la vieja bocina?"},
+   {"id": "A little crab at %s won’t walk home alone.", "was": "En %s hay un cangrejito que no quiere volver solo a casa.", "now": "%s: un cangrejito no quiere volver solo a casa."},
+   {"id": "Can you build a marker tall enough to see from the water at %s?", "was": "¿Puedes hacer en %s una señal lo bastante alta para verla desde el agua?", "now": "%s: ¿puedes hacer una señal tan alta que se vea desde el agua?"},
+   {"id": "%s needs a new sign. We left you the boat paint.", "was": "En %s hace falta un letrero nuevo. Te dejamos la pintura de barco.", "now": "%s: hace falta un letrero nuevo. Te dejamos la pintura de barco."},
+   {"id": "There’s a leak at %s. We can’t find the shutoff valve.", "was": "Hay una fuga en %s. No encontramos la llave de paso.", "now": "%s: hay una fuga. No encontramos la llave de paso."},
+   {"id": "Can you put the shadow show back together at %s?", "was": "¿Puedes recomponer el teatro de sombras de %s?", "now": "%s: ¿puedes recomponer el teatro de sombras?"},
+   {"id": "We’re counting terns at %s. They keep counting us instead.", "was": "Estamos contando charranes en %s. Ellos se empeñan en contarnos a nosotros.", "now": "%s: contamos charranes. Ellos se empeñan en contarnos a nosotros."},
+   {"id": "An old phone is ringing at %s. We put it away in pieces.", "was": "En %s suena un teléfono viejo. Lo guardamos por piezas.", "now": "%s: suena un teléfono viejo. Lo guardamos por piezas."},
+   {"id": "%s is awake. %s keeps cleaning after you leave.", "was": "%s ha despertado. %s seguirá limpiando cuando te vayas.", "now": "%s: en marcha. El equipo seguirá limpiando sin ti (%s)."},
+   {"id": "%s grows: level %d.", "was": "%s crece: nivel %d.", "now": "%s: nuevo nivel %d."},
+   {"id": "This base is awake. Next: fly to %s.", "was": "Esta base ha despertado. Siguiente: vuela a %s.", "now": "Esta base ya despertó. Próximo vuelo: %s."},
+   {"id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.", "was": "El Buscapiezas ya ha registrado toda la basura de %s y se va a %s. Desde ahora irá adonde quede algo por registrar.", "now": "El Buscapiezas ya revisó toda la basura (%s). Próxima parada: %s. Ahora irá donde quede basura por revisar."},
+   {"id": "Optional: %s at %s", "was": "Opcional: %s en %s", "now": "Opcional: %s (%s)"},
+   {"id": "Optional: clear the ground for %s at %s. Hexes left: %d", "was": "Opcional: despeja el terreno para %s en %s. Hexágonos restantes: %d", "now": "Opcional: despeja el terreno para %s (%s). Hexágonos restantes: %d"},
+   {"id": "Or first start a crew at %s. The rocket goes there.", "was": "O forma antes un equipo en %s. El cohete va hasta allí.", "now": "O forma antes un equipo (%s). El cohete llega allí."},
+   {"id": "Fly to %s", "was": "Vuela a %s", "now": "Vuela (%s)"},
+   {"id": "Back to %s", "was": "Volver a %s", "now": "Volver (%s)"},
+   {"id": "We could fly to %s and start a crew there.", "was": "Podríamos volar a %s y formar un equipo allí.", "now": "%s: podríamos volar allí y formar un equipo."},
+   {"id": "Fly to %s. Open Upgrades at the workbench.", "was": "Vuela a %s. Abre Mejoras en el banco de trabajo.", "now": "Vuela (%s). Abre Mejoras en el banco de trabajo."},
+   {"id": "Add a Scoopie at the %s Bot Bay.", "was": "Construye un Scoopie en la Bahía de robots de %s.", "now": "Construye un Scoopie en la Bahía de robots (%s)."},
+   {"id": "Clean %d hexes near %s.", "was": "Limpia %d hexágonos cerca de %s.", "now": "Limpia %d hexágonos cercanos (%s)."},
+   {"id": "Carry your bale on to %s. It has a scale.", "was": "Lleva tu paca hasta %s. Allí hay una báscula.", "now": "Lleva tu paca a la báscula (%s)."},
+   {"id": "Your chest is full. %s has a bin too.", "was": "Tu cofre está lleno. %s también tiene un contenedor.", "now": "Tu cofre está lleno. Hay otro contenedor (%s)."},
+   {"id": "Clean here or fly to %s to wake another base.", "was": "Limpia aquí o vuela a %s para despertar otra base.", "now": "Limpia aquí o vuela a despertar otra base (%s)."},
+   {"id": "Follow the gold light to %s. Other lights are optional.", "was": "Sigue la luz dorada hasta %s. Las demás luces son opcionales.", "now": "%s: sigue la luz dorada. Las demás son opcionales."},
+   {"id": "Fly to %s for more trash to burn.", "was": "Vuela a %s: allí hay más basura que quemar.", "now": "%s: vuela allí para quemar más basura."},
+   {"id": "%s is finished. The crew is waiting by the %s.", "was": "%s: terminado. Los robots te esperan aquí: %s.", "now": "%s: todo listo. Los robots te esperan aquí: %s."},
+   {"id": "%s is finished. The crew is waiting near the pad.", "was": "%s: terminado. Los robots te esperan junto a la plataforma.", "now": "%s: todo listo. Los robots te esperan junto a la plataforma."},
+   {"id": "The crew at %s cleared the most hexes, Lumi.", "was": "El equipo de %s ha limpiado más hexágonos que nadie, Lumi.", "now": "Lumi, este equipo limpió más hexágonos que nadie: %s."},
+   {"id": "USB clue! Find “%s” at %s.", "was": "¡Pista de la memoria USB! Busca «%s» en %s.", "now": "¡Pista de la memoria USB! Busca «%s» (%s)."},
+   {"id": "This way to %s. I'll stay close.", "was": "Por aquí se va a %s. Me quedo a tu lado.", "now": "%s, por aquí. Me quedo a tu lado."},
+   {"id": "Keep cleaning or fly to {base}. Wake it to earn {reward}.", "was": "Sigue limpiando o vuela a {base}. Despierta la base para ganar {reward}.", "now": "Limpia o vuela a otra base ({base}). Despiértala para ganar {reward}."},
+   {"id": "Press bales. What our Haul Bug burns will help fund %s.", "was": "Prensa pacas. Lo que queme nuestro Haul Bug ayudará a pagar %s.", "now": "Prensa pacas. Haul Bug las quema para ayudar a pagar la base (%s)."},
+   {"id": "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.", "was": "¡Las pacas dan más! Limpia el hexágono marcado y quema pacas en la báscula para pagar %s.", "now": "¡Las pacas dan más! Limpia el hexágono marcado y quémalas en la báscula para pagar la base (%s)."},
+   {"id": "Fly to %s. The Big Wheel has a fuel cell.", "was": "Vuela a %s. La Noria tiene una pila de combustible.", "now": "Vuela a la %s. La Noria tiene una pila de combustible."},
+   {"id": "Fly to %s for the thrusters. Let's beat gravity!", "was": "Vuela a %s por los propulsores. ¡Venzamos a la gravedad!", "now": "Vuela a la %s por los propulsores. ¡Venzamos a la gravedad!"},
+   {"id": "Let's clear a spot for our crew at %s.", "was": "Hagamos sitio para el equipo en %s.", "now": "Hagamos sitio para el equipo (%s)."},
+   {"id": "Hidden under the trash in %s", "was": "Escondido bajo la basura en %s", "now": "Escondido bajo la basura (%s)"},
+   {"id": "Clean near %s", "was": "Limpia cerca de %s", "now": "%s: limpia la zona"},
+   {"id": "Finish the marked hex near %s.", "was": "Termina el hexágono marcado cerca de %s.", "now": "%s: termina el hexágono marcado al lado."},
+   {"id": "Found in %s", "was": "Encontrado en %s", "now": "Hallado (%s)"},
+   {"id": "Works at %s now.", "was": "Ahora trabaja en %s.", "now": "Nuevo puesto: %s."}
+  ],
+  "pt_BR": [
+   {"id": "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.", "was": "%s: tudo limpo. Os robôs seguem para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo.", "now": "%s: tudo limpo. Próxima parada dos robôs: %s. Ao terminar, as equipes vão para onde ainda há lixo."},
+   {"id": "Since your last visit to %s", "was": "Desde a sua última visita a %s", "now": "%s · Desde a sua última visita"},
+   {"id": "The crew at %s left a note under a striped flag.", "was": "A equipe de %s deixou um bilhete sob uma bandeira listrada.", "now": "%s: a equipe deixou um bilhete sob uma bandeira listrada."},
+   {"id": "Road lit: %s to %s", "was": "Estrada iluminada: %s até %s", "now": "Estrada iluminada: %s – %s"},
+   {"id": "The crew at %s left a note on a red pennant.", "was": "A equipe de %s deixou um bilhete numa bandeira vermelha.", "now": "%s: a equipe deixou um bilhete numa bandeira vermelha."},
+   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "Na lousa: “Ainda sem garrafa de: %s.”", "now": "Na lousa: “Garrafas pendentes: %s.”"},
+   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "A chuva desafinou cinco garrafas em %s. Pode afiná-las pela velha buzina?", "now": "%s: a chuva desafinou cinco garrafas. Pode afiná-las pela velha buzina?"},
+   {"id": "A little crab at %s won’t walk home alone.", "was": "Um caranguejinho em %s não quer voltar sozinho para casa.", "now": "%s: um caranguejinho não quer voltar sozinho para casa."},
+   {"id": "Can you build a marker tall enough to see from the water at %s?", "was": "Pode montar em %s uma marca alta o bastante para ser vista do mar?", "now": "%s: pode montar uma marca alta o bastante para ser vista do mar?"},
+   {"id": "%s needs a new sign. We left you the boat paint.", "was": "%s precisa de uma placa nova. Deixamos a tinta de barco para você.", "now": "%s: falta uma placa nova. Deixamos a tinta de barco para você."},
+   {"id": "There’s a leak at %s. We can’t find the shutoff valve.", "was": "Há um vazamento em %s. Não encontramos o registro.", "now": "%s: há um vazamento. Não encontramos o registro."},
+   {"id": "Can you put the shadow show back together at %s?", "was": "Pode remontar o teatro de sombras em %s?", "now": "%s: pode remontar o teatro de sombras?"},
+   {"id": "We’re counting terns at %s. They keep counting us instead.", "was": "Estamos contando andorinhas-do-mar em %s. Elas insistem em contar a gente.", "now": "%s: estamos contando andorinhas-do-mar. Elas insistem em contar a gente."},
+   {"id": "An old phone is ringing at %s. We put it away in pieces.", "was": "Um telefone velho está tocando em %s. Guardamos as peças separadas.", "now": "%s: um telefone velho está tocando. Guardamos as peças separadas."},
+   {"id": "%s is awake. %s keeps cleaning after you leave.", "was": "%s acordou. %s continua limpando quando você seguir viagem.", "now": "%s acordou. A equipe segue limpando sem você (%s)."},
+   {"id": "%s grows: level %d.", "was": "%s cresce: nível %d.", "now": "%s: novo nível %d."},
+   {"id": "This base is awake. Next: fly to %s.", "was": "Esta base acordou. A seguir: voe para %s.", "now": "Esta base acordou. Próximo voo: %s."},
+   {"id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.", "was": "O Busca-peças já vasculhou todo o lixo de %s e segue para %s. A partir de agora, ele vai aonde ainda houver o que vasculhar.", "now": "O Busca-peças já vasculhou todo o lixo (%s). Próxima parada: %s. Agora ele vai aonde ainda há lixo por vasculhar."},
+   {"id": "Optional: %s at %s", "was": "Opcional: %s em %s", "now": "Opcional: %s (%s)"},
+   {"id": "Optional: clear the ground for %s at %s. Hexes left: %d", "was": "Opcional: limpe o terreno para %s em %s. Hexágonos restantes: %d", "now": "Opcional: limpe o terreno para %s (%s). Hexágonos restantes: %d"},
+   {"id": "Or first start a crew at %s. The rocket goes there.", "was": "Ou monte antes uma equipe em %s. O foguete vai até lá.", "now": "Ou monte antes uma equipe (%s). O foguete vai até lá."},
+   {"id": "Fly to %s", "was": "Voe para %s", "now": "Voe (%s)"},
+   {"id": "Back to %s", "was": "Voltar para %s", "now": "Voltar (%s)"},
+   {"id": "We could fly to %s and start a crew there.", "was": "A gente podia voar até %s e montar uma equipe lá.", "now": "%s: e se voássemos até lá para montar uma equipe?"},
+   {"id": "Fly to %s. Open Upgrades at the workbench.", "was": "Voe para %s. Abra Melhorias na bancada.", "now": "Voe (%s). Abra Melhorias na bancada."},
+   {"id": "Add a Scoopie at the %s Bot Bay.", "was": "Construa um Scoopie na Baia de robôs de %s.", "now": "Construa um Scoopie na Baia de robôs (%s)."},
+   {"id": "Clean %d hexes near %s.", "was": "Limpe %d hexágonos perto de %s.", "now": "Limpe %d hexágonos próximos (%s)."},
+   {"id": "Carry your bale on to %s. It has a scale.", "was": "Leve seu fardo até %s. Lá tem uma balança.", "now": "Leve seu fardo até a balança (%s)."},
+   {"id": "Your chest is full. %s has a bin too.", "was": "Seu baú está cheio. %s também tem uma lixeira.", "now": "Seu baú está cheio. Há outra lixeira (%s)."},
+   {"id": "Clean here or fly to %s to wake another base.", "was": "Limpe aqui ou voe até %s para acordar outra base.", "now": "Limpe aqui ou voe para acordar outra base (%s)."},
+   {"id": "Follow the gold light to %s. Other lights are optional.", "was": "Siga a luz dourada até %s. As outras luzes são opcionais.", "now": "%s: siga a luz dourada. As outras são opcionais."},
+   {"id": "Fly to %s for more trash to burn.", "was": "Voe até %s: lá tem mais lixo para queimar.", "now": "%s: voe até lá para queimar mais lixo."},
+   {"id": "The crew at %s cleared the most hexes, Lumi.", "was": "A equipe de %s foi a que mais limpou hexágonos, Lumi.", "now": "Lumi, esta equipe foi a que mais limpou hexágonos: %s."},
+   {"id": "USB clue! Find “%s” at %s.", "was": "Pista do pen drive! Procure \"%s\" em %s.", "now": "Pista do pen drive! Procure \"%s\" (%s)."},
+   {"id": "Keep cleaning or fly to {base}. Wake it to earn {reward}.", "was": "Continue limpando ou voe até {base}. Acorde a base para ganhar {reward}.", "now": "Limpe ou voe até outra base ({base}). Acorde-a para ganhar {reward}."},
+   {"id": "Press bales. What our Haul Bug burns will help fund %s.", "was": "Prense fardos. O que nosso Haul Bug queimar vai ajudar a pagar %s.", "now": "Prense fardos. O Haul Bug os queima para ajudar a pagar a base (%s)."},
+   {"id": "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.", "was": "Os fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar %s.", "now": "Fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar a base (%s)."},
+   {"id": "Fly to %s. The Big Wheel has a fuel cell.", "was": "Voe até %s. A Roda-gigante tem uma célula de combustível.", "now": "Voe até o %s. A Roda-gigante tem uma célula de combustível."},
+   {"id": "Fly to %s for the thrusters. Let's beat gravity!", "was": "Voe até %s para buscar os propulsores. Vamos vencer a gravidade!", "now": "Voe até a %s para buscar os propulsores. Vamos vencer a gravidade!"},
+   {"id": "Let's clear a spot for our crew at %s.", "was": "Vamos abrir espaço para a equipe em %s.", "now": "Vamos abrir espaço para a equipe (%s)."},
+   {"id": "Hidden under the trash in %s", "was": "Escondido debaixo do lixo em %s", "now": "Escondido debaixo do lixo (%s)"},
+   {"id": "Clean near %s", "was": "Limpe perto de %s", "now": "%s: limpe a área"},
+   {"id": "Finish the marked hex near %s.", "was": "Termine o hexágono marcado perto de %s.", "now": "Termine o hexágono marcado na área (%s)."},
+   {"id": "Found in %s", "was": "Encontrado em %s", "now": "Encontrado (%s)"},
+   {"id": "Works at %s now.", "was": "Agora trabalha em %s.", "now": "Novo posto: %s."}
+  ],
+  "ja": [
+   {"id": "Since your last visit to %s", "was": "前回の%s訪問から", "now": "前回、%sを訪れてから"},
+   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "石板には「まだ瓶が来ない場所：%s」と書いてある。", "now": "石板には「まだ瓶が届いていない島：%s」とある。"},
+   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "%sで雨のせいでビン五本の音がずれた。古い汽笛の音に合わせてくれる？", "now": "%sのビン五本、雨で音がずれたよ。古い汽笛の音に合わせてくれる？"},
+   {"id": "%s  BASE", "was": "%s  基地", "now": "基地：%s"},
+   {"id": "Finish the marked hex near %s.", "was": "%sの近くの印の付いたヘックスを片づけよう。", "now": "%sの近くで印の付いたヘックスを片づけよう。"}
+  ],
+  "zh_CN": [
+   {"id": "That was the last bottle. The next move is yours, at %s.", "was": "这是最后一个瓶子。下一步由你来走，在%s。", "now": "这是最后一个瓶子。该你在%s走下一步棋了。"},
+   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "石板上写着：“还没有瓶子来的地方：%s。”", "now": "石板上写着：“还没送来瓶子的岛：%s。”"},
+   {"id": "The crew at %s cleared the most hexes, Lumi.", "was": "%s 的队伍清理的六角格最多，Lumi。", "now": "Lumi，%s的队伍清理了最多的六角格。"},
+   {"id": "This way to %s. I'll stay close.", "was": "去%s走这边。我会一直跟着你。", "now": "去%s，走这边。我会一直跟着你。"},
+   {"id": "This way to %s. Double-tap [%s] to boost.", "was": "去%s走这边。快速按两下 [%s] 就能加速。", "now": "去%s，走这边。快速按两下 [%s] 就能加速。"},
+   {"id": "This way to %s. Click and hold [%s] to boost.", "was": "去%s走这边。向下按住摇杆 [%s] 就能加速。", "now": "去%s，走这边。向下按住摇杆 [%s] 就能加速。"},
+   {"id": "This way to %s. Hold [%s] to boost.", "was": "去%s走这边。按住 [%s] 就能加速。", "now": "去%s，走这边。按住 [%s] 就能加速。"}
+  ],
+  "fr": [
+   {"id": "On the slate: \"No bottle yet from %s.\"", "was": "Sur l'ardoise : « Pas encore de bouteille de : %s. »", "now": "Sur l'ardoise : « Bouteilles manquantes : %s. »"},
+   {"id": "The rain has put five bottles out of tune at %s. Can you match them to the old horn?", "was": "À %s, la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?", "now": "%s : la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?"},
+   {"id": "A little crab at %s won’t walk home alone.", "was": "À %s, un petit crabe ne veut pas rentrer seul.", "now": "%s : un petit crabe ne veut pas rentrer seul."},
+   {"id": "Can you build a marker tall enough to see from the water at %s?", "was": "À %s, peux-tu construire un repère assez haut pour qu’on le voie depuis la mer ?", "now": "%s : peux-tu y construire un repère assez haut pour qu’on le voie depuis la mer ?"},
+   {"id": "We’re counting terns at %s. They keep counting us instead.", "was": "À %s, on compte les sternes. Elles s’obstinent à nous compter à leur tour.", "now": "%s : on compte les sternes. Elles s’obstinent à nous compter à leur tour."},
+   {"id": "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.", "was": "Le Cherche-pièces a fouillé tous les déchets de %s, alors il part pour %s. Désormais, il va là où il reste à fouiller.", "now": "Le Cherche-pièces a fouillé tous les déchets (%s). Prochain arrêt : %s. Désormais, il va là où il en reste à fouiller."},
+   {"id": "Add a Scoopie at the %s Bot Bay.", "was": "Construis un Scoopie à la baie à robots de %s.", "now": "Construis un Scoopie à la baie à robots (%s)."},
+   {"id": "Clean %d hexes near %s.", "was": "Nettoie %d hexagones près de %s.", "now": "Nettoie %d hexagones autour (%s)."},
+   {"id": "Carry your bale on to %s. It has a scale.", "was": "Porte ta balle jusqu'à %s. Il y a une balance.", "now": "Apporte ta balle à la balance (%s)."},
+   {"id": "Follow the gold light to %s. Other lights are optional.", "was": "Suis la lumière dorée jusqu'à %s. Les autres lumières sont facultatives.", "now": "%s : suis la lumière dorée. Les autres sont facultatives."},
+   {"id": "Clean near %s", "was": "Nettoie près de %s", "now": "%s : nettoie la zone"},
+   {"id": "Finish the marked hex near %s.", "was": "Finis l'hexagone indiqué près de %s.", "now": "%s : finis l'hexagone indiqué à côté."}
+  ]
+ },
+ "_examples": {
+  "languages": ["es", "pt_BR", "ja", "zh_CN", "fr"],
+  "guide": "One row per English template with a base slot. Pick one of the three real names inside each ‹…›. Match positions across two slots. Other arguments stay visible. Where the game assigns one base, its name comes first and the other two illustrate the grammar. HUD capitals follow the game.",
+  "sentences": {
+   "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: todo limpio. Próxima parada de los robots: ‹La Barcaza de Mineral / Bajíos de Algas / Muelle Norte›. Al terminar, los equipos irán adonde quede basura.",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: tudo limpo. Próxima parada dos robôs: ‹A Barcaça de Minério / Águas Rasas das Algas / Cais Norte›. Ao terminar, as equipes vão para onde ainda há lixo.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›がきれいになったので、ロボットたちは‹鉱石運搬船 / 海藻の浅瀬 / 北の岸壁›へ向かう。これからは、仕事を終えたクルーがゴミの残る場所へ行く。",
+    "‹北码头 / 矿石驳船 / 海带浅滩›已经干净，那里的机器人会前往‹矿石驳船 / 海带浅滩 / 北码头›。从现在起，完工的队伍会去还有垃圾的地方。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› est propre, alors ses robots partent pour ‹La Péniche de Minerai / Hauts-fonds aux Algues / Quai Nord›. Désormais, les équipes qui ont fini vont là où il reste des déchets."
+   ],
+   "Since your last visit to %s": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas› · Desde tu última visita",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas› · Desde a sua última visita",
+    "前回、‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›を訪れてから",
+    "自上次到访‹北码头 / 矿石驳船 / 海带浅滩›以来",
+    "Depuis ton dernier passage : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›"
+   ],
+   "The crew at %s left a note under a striped flag.": [
+    "‹Laminador / Chimeneas Gemelas / La Colada›: el equipo dejó una nota bajo una bandera de rayas.",
+    "‹Laminadora / Chaminés Gêmeas / A Corrida do Forno›: a equipe deixou um bilhete sob uma bandeira listrada.",
+    "‹圧延工場 / 双子の煙突 / 出湯口›のクルーがしま模様の旗の下にメモを残したよ。",
+    "‹轧钢厂 / 双烟道 / 出渣口›的队伍在条纹旗下留了张便条。",
+    "‹Laminoir / Cheminées Jumelles / La Coulée› : l'équipe a laissé un mot sous un drapeau rayé."
+   ],
+   "Road lit: %s to %s": [
+    "Camino iluminado: ‹Corte en Terrazas / Campo de Espejos / Parada de Camiones OH-7› – ‹Campo de Espejos / Parada de Camiones OH-7 / Corte en Terrazas›",
+    "Estrada iluminada: ‹Corte em degraus / Campo de Espelhos / Parada de Caminhões OH-7› – ‹Campo de Espelhos / Parada de Caminhões OH-7 / Corte em degraus›",
+    "道に明かりがついた：‹ベンチカット / 鏡の原 / トラック休憩所OH-7›〜‹鏡の原 / トラック休憩所OH-7 / ベンチカット›",
+    "道路已点亮：‹台阶采面 / 镜场 / 卡车驿站 OH-7›至‹镜场 / 卡车驿站 OH-7 / 台阶采面›",
+    "Route éclairée : ‹La Taille en gradins / Champ des Miroirs / Relais Routier OH-7› – ‹Champ des Miroirs / Relais Routier OH-7 / La Taille en gradins›"
+   ],
+   "The crew at %s left a note on a red pennant.": [
+    "‹El Pozo / Manantiales del Deshielo / Cámara Fría›: el equipo dejó una nota en un banderín rojo.",
+    "‹O Poço / Nascentes do Degelo / Câmara Fria›: a equipe deixou um bilhete numa bandeira vermelha.",
+    "‹ボーリング坑 / 雪解けの泉 / 冷蔵倉庫›の仲間が赤い三角旗にメモを残したよ。",
+    "‹钻井 / 融雪泉 / 冷库›的队员们在红色三角旗上留了张字条。",
+    "‹Le Puits de forage / Sources du Dégel / Chambre Froide› : l'équipe a laissé un mot sur un fanion rouge."
+   ],
+   "The board from the letter is still standing at %s.": [
+    "El tablero de la carta sigue en su sitio: ‹Plataforma de Corran / Muelle Norte / La Barcaza de Mineral›.",
+    "O tabuleiro da carta continua no lugar: ‹Plataforma de Corran / Cais Norte / A Barcaça de Minério›.",
+    "手紙に出てきた盤は、まだ‹Corranのリグ / 北の岸壁 / 鉱石運搬船›にある。",
+    "信里说的棋盘还在‹Corran 平台 / 北码头 / 矿石驳船›。",
+    "L'échiquier de la lettre est toujours en place : ‹Plateforme de Corran / Quai Nord / La Péniche de Minerai›."
+   ],
+   "That was the last bottle. The next move is yours, at %s.": [
+    "Era la última botella. La próxima jugada es tuya: ‹Plataforma de Corran / Muelle Norte / La Barcaza de Mineral›.",
+    "Essa foi a última garrafa. O próximo lance é seu: ‹Plataforma de Corran / Cais Norte / A Barcaça de Minério›.",
+    "これが最後の瓶だった。次の一手はきみの番。場所は‹Corranのリグ / 北の岸壁 / 鉱石運搬船›。",
+    "这是最后一个瓶子。该你在‹Corran 平台 / 北码头 / 矿石驳船›走下一步棋了。",
+    "C'était la dernière bouteille. Le prochain coup est à toi : ‹Plateforme de Corran / Quai Nord / La Péniche de Minerai›."
+   ],
+   "On the slate: \"No bottle yet from %s.\"": [
+    "En la pizarra: «Botellas pendientes: ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›».",
+    "Na lousa: “Garrafas pendentes: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›.”",
+    "石板には「まだ瓶が届いていない島：‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›」とある。",
+    "石板上写着：“还没送来瓶子的岛：‹北码头 / 矿石驳船 / 海带浅滩›。”",
+    "Sur l'ardoise : « Bouteilles manquantes : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›. »"
+   ],
+   "The rain has put five bottles out of tune at %s. Can you match them to the old horn?": [
+    "‹Colina de Pim / Muelle Norte / La Barcaza de Mineral›: la lluvia desafinó cinco botellas. ¿Puedes afinarlas con la vieja bocina?",
+    "‹Colina de Pim / Cais Norte / A Barcaça de Minério›: a chuva desafinou cinco garrafas. Pode afiná-las pela velha buzina?",
+    "‹Pimの丘 / 北の岸壁 / 鉱石運搬船›のビン五本、雨で音がずれたよ。古い汽笛の音に合わせてくれる？",
+    "‹皮姆的小山 / 北码头 / 矿石驳船›有五个瓶子被雨淋跑了调。能把它们调得和老汽笛一样吗？",
+    "‹Colline de Pim / Quai Nord / La Péniche de Minerai› : la pluie a désaccordé cinq bouteilles. Tu peux les accorder sur la vieille corne de brume ?"
+   ],
+   "A little crab at %s won’t walk home alone.": [
+    "‹Bajíos de Algas / Muelle Norte / La Barcaza de Mineral›: un cangrejito no quiere volver solo a casa.",
+    "‹Águas Rasas das Algas / Cais Norte / A Barcaça de Minério›: um caranguejinho não quer voltar sozinho para casa.",
+    "‹海藻の浅瀬 / 北の岸壁 / 鉱石運搬船›の小さなカニが、一人じゃ家に帰れないんだ。",
+    "‹海带浅滩 / 北码头 / 矿石驳船›有只小螃蟹不肯独自回家。",
+    "‹Hauts-fonds aux Algues / Quai Nord / La Péniche de Minerai› : un petit crabe ne veut pas rentrer seul."
+   ],
+   "Can you build a marker tall enough to see from the water at %s?": [
+    "‹La Barcaza de Mineral / Muelle Norte / Bajíos de Algas›: ¿puedes hacer una señal tan alta que se vea desde el agua?",
+    "‹A Barcaça de Minério / Cais Norte / Águas Rasas das Algas›: pode montar uma marca alta o bastante para ser vista do mar?",
+    "‹鉱石運搬船 / 北の岸壁 / 海藻の浅瀬›に水の上からでも見える高い目印を作ってくれる？",
+    "能在‹矿石驳船 / 北码头 / 海带浅滩›搭个从水上也能看见的高标记吗？",
+    "‹La Péniche de Minerai / Quai Nord / Hauts-fonds aux Algues› : peux-tu y construire un repère assez haut pour qu’on le voie depuis la mer ?"
+   ],
+   "%s needs a new sign. We left you the boat paint.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: hace falta un letrero nuevo. Te dejamos la pintura de barco.",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: falta uma placa nova. Deixamos a tinta de barco para você.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›に新しい看板がほしいんだ。船のペンキを置いておいたよ。",
+    "‹北码头 / 矿石驳船 / 海带浅滩›需要一块新招牌。船漆给你留好了。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› : il faut un nouveau panneau. On t’a laissé la peinture des bateaux."
+   ],
+   "There’s a leak at %s. We can’t find the shutoff valve.": [
+    "‹Plataforma de Corran / Muelle Norte / La Barcaza de Mineral›: hay una fuga. No encontramos la llave de paso.",
+    "‹Plataforma de Corran / Cais Norte / A Barcaça de Minério›: há um vazamento. Não encontramos o registro.",
+    "‹Corranのリグ / 北の岸壁 / 鉱石運搬船›で水漏れだ。水を止めるバルブが見つからない。",
+    "‹Corran 平台 / 北码头 / 矿石驳船›有个地方漏水。我们找不到总阀了。",
+    "‹Plateforme de Corran / Quai Nord / La Péniche de Minerai› : il y a une fuite. On ne trouve pas la vanne d’arrêt."
+   ],
+   "Can you put the shadow show back together at %s?": [
+    "‹Viejo Embarcadero / Muelle Norte / La Barcaza de Mineral›: ¿puedes recomponer el teatro de sombras?",
+    "‹Antigo Cais da Balsa / Cais Norte / A Barcaça de Minério›: pode remontar o teatro de sombras?",
+    "‹古い渡し場 / 北の岸壁 / 鉱石運搬船›の影絵を元に戻してくれる？",
+    "能把‹旧渡口 / 北码头 / 矿石驳船›的影子戏重新拼好吗？",
+    "‹Ancien Embarcadère / Quai Nord / La Péniche de Minerai› : peux-tu y reconstituer le théâtre d’ombres ?"
+   ],
+   "We’re counting terns at %s. They keep counting us instead.": [
+    "‹Rocas del Charrán / Muelle Norte / La Barcaza de Mineral›: contamos charranes. Ellos se empeñan en contarnos a nosotros.",
+    "‹Rochedos das Andorinhas-do-mar / Cais Norte / A Barcaça de Minério›: estamos contando andorinhas-do-mar. Elas insistem em contar a gente.",
+    "‹アジサシ岩 / 北の岸壁 / 鉱石運搬船›でアジサシを数えてる。向こうもこっちを数えてるよ。",
+    "我们在‹燕鸥礁 / 北码头 / 矿石驳船›数燕鸥。它们倒数起我们来了。",
+    "‹Rochers des Sternes / Quai Nord / La Péniche de Minerai› : on compte les sternes. Elles s’obstinent à nous compter à leur tour."
+   ],
+   "An old phone is ringing at %s. We put it away in pieces.": [
+    "‹Plataforma Lejana / Muelle Norte / La Barcaza de Mineral›: suena un teléfono viejo. Lo guardamos por piezas.",
+    "‹Plataforma Distante / Cais Norte / A Barcaça de Minério›: um telefone velho está tocando. Guardamos as peças separadas.",
+    "‹沖のリグ / 北の岸壁 / 鉱石運搬船›で古い電話が鳴ってる。ばらばらにしてしまっておいたのに。",
+    "‹远海平台 / 北码头 / 矿石驳船›有部旧电话在响。我们明明把它拆开收好了。",
+    "‹Plateforme du Large / Quai Nord / La Péniche de Minerai› : un vieux téléphone sonne. On l’avait rangé en pièces détachées."
+   ],
+   "Wake the %s (%s)": [
+    "Despierta «%s» (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›)",
+    "Desperte: %s (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›)",
+    "%sを起こそう（‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›）",
+    "唤醒：%s（‹北码头 / 矿石驳船 / 海带浅滩›）",
+    "Réveille : %s (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›)"
+   ],
+   "%s is awake. %s keeps cleaning after you leave.": [
+    "%s: en marcha. El equipo seguirá limpiando sin ti (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "%s acordou. A equipe segue limpando sem você (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "%sが目を覚ました。旅立ったあとも、‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›は掃除を続ける。",
+    "%s醒来了。你离开以后，‹北码头 / 矿石驳船 / 海带浅滩›会继续清理。",
+    "%s : base réveillée. ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› continue de nettoyer quand tu repars."
+   ],
+   "%s grows: level %d.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: nuevo nivel %d.",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: novo nível %d.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›が成長：レベル%d。",
+    "‹北码头 / 矿石驳船 / 海带浅滩›升级了：等级 %d。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› grandit : niveau %d."
+   ],
+   "%s   %s%% CLEAN": [
+    "‹MUELLE NORTE / LA BARCAZA DE MINERAL / BAJÍOS DE ALGAS›   %s%% LIMPIO",
+    "‹CAIS NORTE / A BARCAÇA DE MINÉRIO / ÁGUAS RASAS DAS ALGAS›   %s%% LIMPO",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›   清掃率 %s%%",
+    "‹北码头 / 矿石驳船 / 海带浅滩›   已清理 %s%%",
+    "‹QUAI NORD / LA PÉNICHE DE MINERAI / HAUTS-FONDS AUX ALGUES›   %s %% PROPRE"
+   ],
+   "This base is awake. Next: fly to %s.": [
+    "Esta base ya despertó. Próximo vuelo: ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›.",
+    "Esta base acordou. Próximo voo: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›.",
+    "この基地は目を覚ました。次は‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›へ飛ぼう。",
+    "这座基地醒来了。下一步：飞往‹北码头 / 矿石驳船 / 海带浅滩›。",
+    "Cette base est réveillée. Ensuite : vole vers ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›."
+   ],
+   "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search.": [
+    "El Buscapiezas ya revisó toda la basura (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›). Próxima parada: ‹La Barcaza de Mineral / Bajíos de Algas / Muelle Norte›. Ahora irá donde quede basura por revisar.",
+    "O Busca-peças já vasculhou todo o lixo (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›). Próxima parada: ‹A Barcaça de Minério / Águas Rasas das Algas / Cais Norte›. Agora ele vai aonde ainda há lixo por vasculhar.",
+    "パーツ探査機は‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›のゴミをすべて調べたので、‹鉱石運搬船 / 海藻の浅瀬 / 北の岸壁›へ向かう。これからは、まだ調べていないゴミのある場所へ行く。",
+    "零件搜寻机器人已经搜完了‹北码头 / 矿石驳船 / 海带浅滩›的垃圾，正前往‹矿石驳船 / 海带浅滩 / 北码头›。从现在起，它会去还有垃圾可搜的地方。",
+    "Le Cherche-pièces a fouillé tous les déchets (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›). Prochain arrêt : ‹La Péniche de Minerai / Hauts-fonds aux Algues / Quai Nord›. Désormais, il va là où il en reste à fouiller."
+   ],
+   "Optional: %s at %s": [
+    "Opcional: %s (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›)",
+    "Opcional: %s (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›)",
+    "お好みで：%s（‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›）",
+    "可选：%s（‹北码头 / 矿石驳船 / 海带浅滩›）",
+    "En option : %s (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›)"
+   ],
+   "Optional: clear the ground for %s at %s. Hexes left: %d": [
+    "Opcional: despeja el terreno para %s (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›). Hexágonos restantes: %d",
+    "Opcional: limpe o terreno para %s (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›). Hexágonos restantes: %d",
+    "お好みで：%s（‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›）の場所を片づける。残り%dヘックス",
+    "可选：为%s（‹北码头 / 矿石驳船 / 海带浅滩›）清理场地。剩余六角格：%d",
+    "En option : dégage le terrain pour %s (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›). Hexagones restants : %d"
+   ],
+   "Or first start a crew at %s. The rocket goes there.": [
+    "O forma antes un equipo (‹Patio de aterrizaje / Altos de la Señal / La Rueda Caída›). El cohete llega allí.",
+    "Ou monte antes uma equipe (‹Pátio de pouso / Altos do Sinal / A Roda Caída›). O foguete vai até lá.",
+    "先に‹着陸ヤード / シグナル・ハイツ / 倒れた大車輪›でクルーを集めてもいい。ロケットで行ける。",
+    "也可以先在‹降落场 / 信号高地 / 倒下的巨轮›组建队伍。火箭能到那里。",
+    "Ou forme d'abord une équipe ici : ‹Cour d'atterrissage / Hauts du Signal / La Roue tombée›. La fusée y va."
+   ],
+   "Fly to %s": [
+    "Vuela (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›)",
+    "Voe (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›)",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›へ飛ぶ",
+    "飞往‹北码头 / 矿石驳船 / 海带浅滩›",
+    "Vole vers ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›"
+   ],
+   "Back to %s": [
+    "Volver (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›)",
+    "Voltar (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›)",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›に戻る",
+    "返回‹北码头 / 矿石驳船 / 海带浅滩›",
+    "Retour sur ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›"
+   ],
+   "We could fly to %s and start a crew there.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: podríamos volar allí y formar un equipo.",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: e se voássemos até lá para montar uma equipe?",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›まで飛んで、そこでもクルーを作るのはどう？",
+    "我们可以飞到‹北码头 / 矿石驳船 / 海带浅滩›，在那儿组建一支队伍。",
+    "On pourrait prendre la fusée pour ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› et y monter une équipe."
+   ],
+   "Wake %s": [
+    "Despierta la base ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›",
+    "Acorde: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›を目覚めさせる",
+    "唤醒‹北码头 / 矿石驳船 / 海带浅滩›",
+    "Réveille : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›"
+   ],
+   "Fly to %s. Open Upgrades at the workbench.": [
+    "Vuela (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›). Abre Mejoras en el banco de trabajo.",
+    "Voe (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›). Abra Melhorias na bancada.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›に飛んで、作業台で「アップグレード」を開こう。",
+    "飞往‹北码头 / 矿石驳船 / 海带浅滩›，在工作台打开“升级”。",
+    "Vole vers ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›. Ouvre les améliorations à l'établi."
+   ],
+   "Add a Scoopie at the %s Bot Bay.": [
+    "Construye un Scoopie en la Bahía de robots (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Construa um Scoopie na Baia de robôs (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›のボットベイでScoopieを追加しよう。",
+    "在‹北码头 / 矿石驳船 / 海带浅滩›的机器人舱再造一台 Scoopie。",
+    "Construis un Scoopie à la baie à robots (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›)."
+   ],
+   "Next stop, %s. Pick it at the rocket.": [
+    "Próxima parada: ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›. Elige el destino en el cohete.",
+    "Próxima parada, ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›. Escolha o destino no foguete.",
+    "次は‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›だよ。ロケットで行き先を選んでね。",
+    "下一站是‹北码头 / 矿石驳船 / 海带浅滩›。去火箭那儿选好目的地吧。",
+    "Prochain arrêt, ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›. Choisis cette destination à la fusée."
+   ],
+   "Next stop, %s.": [
+    "Próxima parada: ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›.",
+    "Próxima parada, ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›.",
+    "次は‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›だよ。",
+    "下一站是‹北码头 / 矿石驳船 / 海带浅滩›。",
+    "Prochain arrêt, ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›."
+   ],
+   "Clean %d hexes near %s.": [
+    "Limpia %d hexágonos cercanos (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Limpe %d hexágonos próximos (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "ヘックスを%d個きれいにしよう（‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›の近く）。",
+    "清理 %d 个六角格（‹北码头 / 矿石驳船 / 海带浅滩›附近）。",
+    "Nettoie %d hexagones autour (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›)."
+   ],
+   "Carry your bale on to %s. It has a scale.": [
+    "Lleva tu paca a la báscula (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Leve seu fardo até a balança (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "ベールを‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›まで運ぼう。はかりがあるよ。",
+    "把捆包带到‹北码头 / 矿石驳船 / 海带浅滩›。那里有磅秤。",
+    "Apporte ta balle à la balance (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›)."
+   ],
+   "Your chest is full. %s has a bin too.": [
+    "Tu cofre está lleno. Hay otro contenedor (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Seu baú está cheio. Há outra lixeira (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "収納がいっぱい。‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›にもゴミ箱があるよ。",
+    "你的胸舱满了。‹北码头 / 矿石驳船 / 海带浅滩›也有垃圾桶。",
+    "Ton coffre est plein. Il y a aussi une poubelle là-bas : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›."
+   ],
+   "Clean here or fly to %s to wake another base.": [
+    "Limpia aquí o vuela a despertar otra base (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Limpe aqui ou voe para acordar outra base (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "ここを掃除するか、‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›へ飛んで別の基地を目覚めさせよう。",
+    "继续清理这里，或飞往‹北码头 / 矿石驳船 / 海带浅滩›唤醒另一座基地。",
+    "Nettoie ici ou vole vers ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› pour réveiller une autre base."
+   ],
+   "Follow the gold light to %s. Other lights are optional.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: sigue la luz dorada. Las demás son opcionales.",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: siga a luz dourada. As outras são opcionais.",
+    "金色の光をたどって‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›へ。ほかの光に寄り道してもいいよ。",
+    "跟着金色的光去‹北码头 / 矿石驳船 / 海带浅滩›。其他的光可以不管。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› : suis la lumière dorée. Les autres sont facultatives."
+   ],
+   "Fly to %s for more trash to burn.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: vuela allí para quemar más basura.",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: voe até lá para queimar mais lixo.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›へ飛んで、燃やせるゴミをもっと集めよう。",
+    "飞往‹北码头 / 矿石驳船 / 海带浅滩›，那里有更多垃圾可烧。",
+    "Vole vers ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› pour trouver plus de déchets à brûler."
+   ],
+   "%s is finished. The crew is waiting by the %s.": [
+    "‹Patio de aterrizaje / Altos de la Señal / La Rueda Caída›: todo listo. Los robots te esperan aquí: %s.",
+    "‹Pátio de pouso / Altos do Sinal / A Roda Caída›: tudo pronto. Os robôs esperam por você aqui: %s.",
+    "‹着陸ヤード / シグナル・ハイツ / 倒れた大車輪›の掃除が終わった。ロボットたちが待つ場所：%s。",
+    "‹降落场 / 信号高地 / 倒下的巨轮›清理完成。队伍在这里等你：%s。",
+    "‹Cour d'atterrissage / Hauts du Signal / La Roue tombée› : c'est terminé. Les robots t'attendent ici : %s."
+   ],
+   "%s is finished. The crew is waiting near the pad.": [
+    "‹Patio de aterrizaje / Altos de la Señal / La Rueda Caída›: todo listo. Los robots te esperan junto a la plataforma.",
+    "‹Pátio de pouso / Altos do Sinal / A Roda Caída›: tudo pronto. Os robôs esperam por você perto da plataforma.",
+    "‹着陸ヤード / シグナル・ハイツ / 倒れた大車輪›の掃除が終わった。ロボットたちが着陸パッドのそばで待っている。",
+    "‹降落场 / 信号高地 / 倒下的巨轮›清理完成。队伍在停机坪旁等你。",
+    "‹Cour d'atterrissage / Hauts du Signal / La Roue tombée› : c'est terminé. Les robots t'attendent près de l'aire d'atterrissage."
+   ],
+   "The crew at %s cleared the most hexes, Lumi.": [
+    "Lumi, este equipo limpió más hexágonos que nadie: ‹Viejo Depósito de Carga / La Barcaza de Mineral / Bajíos de Algas›.",
+    "Lumi, esta equipe foi a que mais limpou hexágonos: ‹Velho depósito de carga / A Barcaça de Minério / Águas Rasas das Algas›.",
+    "いちばん多くのヘックスを片づけたのは‹古い運搬基地 / 鉱石運搬船 / 海藻の浅瀬›のクルーだよ、Lumi。",
+    "Lumi，‹旧运输站 / 矿石驳船 / 海带浅滩›的队伍清理了最多的六角格。",
+    "L’équipe qui a nettoyé le plus d’hexagones, Lumi : ‹Vieux dépôt de fret / La Péniche de Minerai / Hauts-fonds aux Algues›."
+   ],
+   "USB clue! Find “%s” at %s.": [
+    "¡Pista de la memoria USB! Busca «%s» (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Pista do pen drive! Procure \"%s\" (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "USBの手がかり！「%s」を‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›で探そう。",
+    "U 盘线索！去找“%s”，地点是‹北码头 / 矿石驳船 / 海带浅滩›。",
+    "Indice USB ! Trouve « %s ». Lieu : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›."
+   ],
+   "This way to %s. I'll stay close.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›, por aquí. Me quedo a tu lado.",
+    "Próxima parada: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›. Fico por perto.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›はこっちだよ。そばにいるからね。",
+    "去‹北码头 / 矿石驳船 / 海带浅滩›，走这边。我会一直跟着你。",
+    "Par ici pour rejoindre ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›. Je reste près de toi."
+   ],
+   "This way to %s. Double-tap [%s] to boost.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›, por aquí. Pulsa [%s] dos veces seguidas para acelerar.",
+    "Próxima parada: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›. Aperte [%s] duas vezes para acelerar.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›はこっちだよ。[%s]をすばやく2回押すと加速！",
+    "去‹北码头 / 矿石驳船 / 海带浅滩›，走这边。快速按两下 [%s] 就能加速。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›, par ici. Appuie deux fois vite sur [%s] pour accélérer."
+   ],
+   "This way to %s. Click and hold [%s] to boost.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›, por aquí. Mantén pulsado el stick [%s] para acelerar.",
+    "Próxima parada: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›. Aperte e segure [%s] para acelerar.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›はこっちだよ。[%s]を押し込んだままで加速！",
+    "去‹北码头 / 矿石驳船 / 海带浅滩›，走这边。向下按住摇杆 [%s] 就能加速。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›, par ici. Garde le stick [%s] enfoncé pour accélérer."
+   ],
+   "This way to %s. Hold [%s] to boost.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›, por aquí. Mantén [%s] para acelerar.",
+    "Próxima parada: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›. Segure [%s] para acelerar.",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›はこっちだよ。[%s]を長押しで加速！",
+    "去‹北码头 / 矿石驳船 / 海带浅滩›，走这边。按住 [%s] 就能加速。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›, par ici. Maintiens [%s] pour accélérer."
+   ],
+   "Pick %s at the rocket. I'm riding inside this time!": [
+    "Elige ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas› en el cohete. ¡Esta vez viajo dentro!",
+    "Escolha ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas› no foguete. Desta vez eu vou lá dentro!",
+    "ロケットで‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›を選んでね。今度はぼくも中に乗るよ！",
+    "到火箭那里选‹北码头 / 矿石驳船 / 海带浅滩›。这次我要坐在里面！",
+    "Choisis ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› à la fusée. Cette fois, je voyage à l'intérieur !"
+   ],
+   "Keep cleaning or fly to {base}. Wake it to earn {reward}.": [
+    "Limpia o vuela a otra base (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›). Despiértala para ganar {reward}.",
+    "Limpe ou voe até outra base (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›). Acorde-a para ganhar {reward}.",
+    "ここで掃除を続ける？‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›へ飛んで基地を起こすと{reward}がもらえるよ。",
+    "可以继续清理，也可以飞到‹北码头 / 矿石驳船 / 海带浅滩›。唤醒基地就能拿到{reward}。",
+    "Continue ici ou vole vers ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›. Réveille la base pour gagner {reward}."
+   ],
+   "Press bales. What our Haul Bug burns will help fund %s.": [
+    "Prensa pacas. Haul Bug las quema para ayudar a pagar la base (‹Campo de Espejos / Parada de Camiones OH-7 / Corte en Terrazas›).",
+    "Prense fardos. O Haul Bug os queima para ajudar a pagar a base (‹Campo de Espelhos / Parada de Caminhões OH-7 / Corte em degraus›).",
+    "ベールを作ろう。Haul Bugが燃やした分が‹鏡の原 / トラック休憩所OH-7 / ベンチカット›の資金になるよ。",
+    "压好捆包吧。Haul Bug 烧掉它们，就能给‹镜场 / 卡车驿站 OH-7 / 台阶采面›攒钱。",
+    "Presse des balles. Celles que brûle notre Haul Bug aideront à financer ‹Champ des Miroirs / Relais Routier OH-7 / La Taille en gradins›."
+   ],
+   "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s.": [
+    "¡Las pacas dan más! Limpia el hexágono marcado y quémalas en la báscula para pagar la base (‹Campo de Espejos / Parada de Camiones OH-7 / Corte en Terrazas›).",
+    "Fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar a base (‹Campo de Espelhos / Parada de Caminhões OH-7 / Corte em degraus›).",
+    "ベールの価値が上がったよ！印の付いたヘックスを片づけて、はかりでベールを燃やそう。‹鏡の原 / トラック休憩所OH-7 / ベンチカット›の資金になるよ。",
+    "捆包更值钱了！清理标记的六角格，在磅秤上烧掉捆包，给‹镜场 / 卡车驿站 OH-7 / 台阶采面›攒钱吧。",
+    "Les balles rapportent plus ! Nettoie l'hexagone indiqué et brûle des balles à la balance pour financer ‹Champ des Miroirs / Relais Routier OH-7 / La Taille en gradins›."
+   ],
+   "Pick %s at the rocket. We need that star chart.": [
+    "Elige ‹Altos de la Señal / Feria / Fábrica de la Chimenea› en el cohete. Necesitamos esa carta estelar.",
+    "Escolha ‹Altos do Sinal / Parque de diversões / Fábrica da Chaminé› no foguete. Precisamos daquele mapa estelar.",
+    "ロケットで‹シグナル・ハイツ / 遊園地 / 煙突工場›を選んで。あの星図が必要だよ。",
+    "在火箭旁选‹信号高地 / 游乐场 / 烟囱工厂›。我们需要那张星图。",
+    "À la fusée, choisis ‹Hauts du Signal / Fête foraine / Usine de la Cheminée›. Il nous faut cette carte des étoiles."
+   ],
+   "Fly to %s. The Big Wheel has a fuel cell.": [
+    "Vuela a la ‹Feria / Plataforma de Corran / Colina de Pim›. La Noria tiene una pila de combustible.",
+    "Voe até o ‹Parque de diversões / Cais Norte / Canal dos Corais›. A Roda-gigante tem uma célula de combustível.",
+    "‹遊園地 / シグナル・ハイツ / 煙突工場›に飛ぼう。観覧車に燃料電池があるよ。",
+    "飞往‹游乐场 / 信号高地 / 烟囱工厂›吧。摩天轮上有块燃料电池。",
+    "Cap sur ‹Fête foraine / Hauts du Signal / Usine de la Cheminée›. La Grande roue a une pile à combustible."
+   ],
+   "Fly to %s for the thrusters. Let's beat gravity!": [
+    "Vuela a la ‹Fábrica de la Chimenea / Plataforma de Corran / Colina de Pim› por los propulsores. ¡Venzamos a la gravedad!",
+    "Voe até a ‹Fábrica da Chaminé / Plataforma de Corran / Colina de Pim› para buscar os propulsores. Vamos vencer a gravidade!",
+    "‹煙突工場 / シグナル・ハイツ / 遊園地›にスラスターを取りに行こう。重力に勝つぞ！",
+    "飞往‹烟囱工厂 / 信号高地 / 游乐场›取推进器吧。咱们要战胜引力！",
+    "Cap sur ‹Usine de la Cheminée / Hauts du Signal / Fête foraine› pour les propulseurs. On va vaincre la gravité !"
+   ],
+   "Let's clear a spot for our crew at %s.": [
+    "Hagamos sitio para el equipo (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›).",
+    "Vamos abrir espaço para a equipe (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›にクルーのための場所を作ろう。",
+    "在‹北码头 / 矿石驳船 / 海带浅滩›清出一块地方，让队伍进来吧。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› : faisons-y de la place pour l'équipe."
+   ],
+   "%s  BASE": [
+    "BASE ‹VIEJO DEPÓSITO DE CARGA / LA BARCAZA DE MINERAL / BAJÍOS DE ALGAS›",
+    "BASE ‹VELHO DEPÓSITO DE CARGA / A BARCAÇA DE MINÉRIO / ÁGUAS RASAS DAS ALGAS›",
+    "基地：‹古い運搬基地 / 鉱石運搬船 / 海藻の浅瀬›",
+    "‹旧运输站 / 矿石驳船 / 海带浅滩›  基地",
+    "BASE ‹VIEUX DÉPÔT DE FRET / LA PÉNICHE DE MINERAI / HAUTS-FONDS AUX ALGUES›"
+   ],
+   "Hidden under the trash in %s": [
+    "Escondido bajo la basura (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›)",
+    "Escondido debaixo do lixo (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›)",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›のゴミの下に隠れている",
+    "藏在‹北码头 / 矿石驳船 / 海带浅滩›的垃圾下面",
+    "Caché sous les déchets (‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›)"
+   ],
+   "Likely goes to %s": [
+    "Destino probable: ‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›",
+    "Destino provável: ‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›",
+    "配属予定：‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›",
+    "预计派往：‹北码头 / 矿石驳船 / 海带浅滩›",
+    "Destination probable : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›"
+   ],
+   "%s  ·  %s": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›  ·  %s",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›  ·  %s",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›  ·  %s",
+    "‹北码头 / 矿石驳船 / 海带浅滩›  ·  %s",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›  ·  %s"
+   ],
+   "Clean near %s": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: limpia la zona",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: limpe a área",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›の近くを掃除しよう",
+    "清理‹北码头 / 矿石驳船 / 海带浅滩›附近的垃圾",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› : nettoie la zone"
+   ],
+   "Finish the marked hex near %s.": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: termina el hexágono marcado al lado.",
+    "Termine o hexágono marcado na área (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›).",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›の近くで印の付いたヘックスを片づけよう。",
+    "清理完‹北码头 / 矿石驳船 / 海带浅滩›附近标记的六角格。",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› : finis l'hexagone indiqué à côté."
+   ],
+   "%s: %s%% clean": [
+    "‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›: %s%% limpio",
+    "‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›: %s%% limpo",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›：清掃率 %s%%",
+    "‹北码头 / 矿石驳船 / 海带浅滩›：已清理 %s%%",
+    "‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues› : %s %% propre"
+   ],
+   "Found in %s": [
+    "Hallado (‹Muelle Norte / La Barcaza de Mineral / Bajíos de Algas›)",
+    "Encontrado (‹Cais Norte / A Barcaça de Minério / Águas Rasas das Algas›)",
+    "‹北の岸壁 / 鉱石運搬船 / 海藻の浅瀬›で見つけた",
+    "在‹北码头 / 矿石驳船 / 海带浅滩›找到",
+    "Trouvé : ‹Quai Nord / La Péniche de Minerai / Hauts-fonds aux Algues›"
+   ],
+   "The crane at {base} lifts its first coil.": [
+    "La grúa del ‹Laminador / Muelle Norte / Canal de Coral› levanta su primera bobina.",
+    "O guindaste da ‹Laminadora / Plataforma de Corran / Colina de Pim› ergue a primeira bobina.",
+    "‹圧延工場 / 双子の煙突 / 出湯口›のクレーンが最初のコイルを持ち上げる。",
+    "‹轧钢厂 / 双烟道 / 出渣口›的起重机吊起了第一卷钢材。",
+    "La grue du ‹Laminoir / Quai Nord / Canal des Péniches› soulève sa première bobine."
+   ],
+   "The canteen sign lights up at {base}.": [
+    "Se enciende el letrero del comedor de la ‹Calle de los Hornos / Plataforma de Corran / Colina de Pim›.",
+    "O letreiro do refeitório da ‹Rua dos Fornos / Plataforma de Corran / Colina de Pim› acende.",
+    "‹炉の通り / 圧延工場 / 双子の煙突›の食堂の看板に明かりがともる。",
+    "‹熔炉街 / 轧钢厂 / 双烟道›的食堂招牌亮了。",
+    "L'enseigne de la cantine se rallume dans la ‹Rue des Fourneaux / Plateforme de Corran / Cour d'atterrissage›."
+   ],
+   "The signals at {base} turn green one by one.": [
+    "Los semáforos del ‹Cruce de Descarga / Muelle Norte / Canal de Coral› se ponen en verde uno tras otro.",
+    "Os sinais do ‹Entroncamento de Descarga / Cais Norte / Canal dos Corais› ficam verdes um por um.",
+    "‹荷下ろし分岐駅 / 圧延工場 / 双子の煙突›の信号が一つずつ青に変わる。",
+    "‹卸料枢纽 / 轧钢厂 / 双烟道›的信号灯一盏接一盏变绿了。",
+    "À la ‹Gare de Déversement / Plateforme de Corran / Cour d'atterrissage›, les feux passent au vert un à un."
+   ],
+   "The winch at {base} hauls a load out of the pit.": [
+    "El torno de la ‹Cantera de Escoria / Plataforma de Corran / Colina de Pim› saca una carga del pozo.",
+    "O guincho da ‹Pedreira de Escória / Plataforma de Corran / Colina de Pim› puxa uma carga do fundo da mina.",
+    "‹鉱さいの採石場 / 圧延工場 / 双子の煙突›の巻き上げ機が穴の底から荷物を運び上げる。",
+    "‹矿渣采石场 / 轧钢厂 / 双烟道›的卷扬机从坑底提上来一斗矿渣。",
+    "Le treuil de la ‹Carrière de Scories / Plateforme de Corran / Cour d'atterrissage› remonte une charge de la fosse."
+   ],
+   "Water flows into the basin at {base} again.": [
+    "Vuelve a correr el agua hacia el estanque de las ‹Torres de Aguas Quietas / Terrazas del Manantial / Dunas de Escoria›.",
+    "A água volta a correr para o tanque das ‹Torres das Águas Calmas / Águas Rasas das Algas / Chaminés Gêmeas›.",
+    "‹静水の塔 / 圧延工場 / 双子の煙突›の水そうにまた水が流れ込む。",
+    "水又流进了‹静水塔群 / 轧钢厂 / 双烟道›的水池。",
+    "L'eau coule à nouveau dans le bassin des ‹Tours des Eaux Calmes / Rochers des Sternes / Sources du Dégel›."
+   ],
+   "The ore chute at {base} opens again.": [
+    "Vuelve a abrirse la tolva de mineral del ‹Canal de las Barcazas / Muelle Norte / Canal de Coral›.",
+    "A calha de minério do ‹Canal das Barcaças / Cais Norte / Canal dos Corais› se abre de novo.",
+    "‹はしけの運河 / 圧延工場 / 双子の煙突›で鉱石の落とし口がまた開く。",
+    "‹驳船运河 / 轧钢厂 / 双烟道›的矿石溜槽又打开了。",
+    "La goulotte à minerai du ‹Canal des Péniches / Quai Nord / Phare du Lac› se rouvre."
+   ],
+   "The big wheel at {base} dips into the canal.": [
+    "La gran rueda del ‹Recodo del Cangilón / Muelle Norte / Canal de Coral› roza el agua del canal.",
+    "A grande roda da ‹Curva das Caçambas / Plataforma de Corran / Colina de Pim› mergulha no canal.",
+    "‹バケットの曲がり角 / 圧延工場 / 双子の煙突›の大きな車輪が運河の水に入る。",
+    "‹矿斗湾 / 轧钢厂 / 双烟道›的大轮子探进了运河里。",
+    "La grande roue du ‹Méandre des Godets / Quai Nord / Canal des Péniches› plonge dans le canal."
+   ],
+   "Rain spills from cup to cup at {base}.": [
+    "En ‹Recogelluvias / La Barcaza de Mineral / La Rueda Caída›, la lluvia pasa de taza en taza.",
+    "No ‹Coletor de Chuva / Cais Norte / Canal dos Corais›, a água da chuva passa de uma caneca para outra.",
+    "‹雨集めの池 / 鉱石運搬船 / 倒れた大車輪›で雨水がカップからカップへ流れ落ちる。",
+    "在‹集雨池 / 矿石驳船 / 倒下的巨轮›，雨水从一个杯子流进下一个。",
+    "À ‹Recueille-Pluie / La Péniche de Minerai / La Roue tombée›, la pluie coule d'une tasse à l'autre."
+   ],
+   "All three kilns at {base} are warm again.": [
+    "Los tres hornos de la ‹Calle del Tejar / Plataforma de Corran / Colina de Pim› vuelven a dar calor.",
+    "Os três fornos da ‹Rua das Olarias / Plataforma de Corran / Colina de Pim› estão quentes de novo.",
+    "‹窯通り / 圧延工場 / 双子の煙突›の三つの窯にまた火が入る。",
+    "‹窑炉街 / 轧钢厂 / 双烟道›的三座窑都暖起来了。",
+    "Les trois fours de la ‹Rue des Fours / Plateforme de Corran / Cour d'atterrissage› sont de nouveau chauds."
+   ],
+   "An iron ball rolls down the tracks at {base}.": [
+    "Una bola de hierro baja por las vías del ‹Patio de Maniobras / Muelle Norte / Canal de Coral›.",
+    "Uma bola de ferro desce pelos trilhos do ‹Pátio das Curvas / Cais Norte / Canal dos Corais›.",
+    "‹折り返し操車場 / 圧延工場 / 双子の煙突›の線路を鉄の玉が転がり落ちる。",
+    "一颗铁球沿着‹折返车场 / 轧钢厂 / 双烟道›的铁轨滚了下来。",
+    "Une boule de fer dévale les rails du ‹Triage des Lacets / Quai Nord / Canal des Péniches›."
+   ],
+   "The turntable at {base} swings the engine round.": [
+    "La placa giratoria de ‹Fin de Vía / La Barcaza de Mineral / La Rueda Caída› hace girar la locomotora.",
+    "O girador do ‹Fim da Linha / Cais Norte / Canal dos Corais› vira a locomotiva.",
+    "‹扇形車庫の終着駅 / 鉱石運搬船 / 倒れた大車輪›の転車台が機関車の向きを変える。",
+    "‹机车库终点站 / 矿石驳船 / 倒下的巨轮›的转盘带着火车头转了起来。",
+    "La plaque tournante du ‹Terminus de la Rotonde / Quai Nord / Canal des Péniches› fait pivoter la locomotive."
+   ],
+   "A streak of light crosses the glass at {base}.": [
+    "La luz recorre la pared de vidrio del ‹Tajo de Vidrio Negro / Muelle Norte / Canal de Coral›.",
+    "Uma faixa de luz percorre a parede de vidro do ‹Corte do Vidro Negro / Cais Norte / Canal dos Corais›.",
+    "一筋の光が‹黒ガラスの切り通し / 圧延工場 / 双子の煙突›のガラスを横切る。",
+    "一道光从‹黑玻璃矿坑 / 轧钢厂 / 双烟道›的玻璃壁上划过。",
+    "Un rayon de lumière parcourt la paroi de la ‹Tranchée de Verre Noir / Plateforme de Corran / Cour d'atterrissage›."
+   ],
+   "A fine mist falls from the pipes at {base}.": [
+    "Una fina bruma cae de las tuberías del ‹Huerto de Tuberías / Muelle Norte / Canal de Coral›.",
+    "Uma névoa fina desce dos canos do ‹Pomar de Canos / Cais Norte / Canal dos Corais›.",
+    "‹パイプの果樹園 / 圧延工場 / 双子の煙突›の管から細かな霧が降りてくる。",
+    "细密的水雾从‹管道果园 / 轧钢厂 / 双烟道›的管道里飘落。",
+    "Une fine brume descend des tuyaux du ‹Verger de Tuyaux / Quai Nord / Canal des Péniches›."
+   ],
+   "Lights run along the bridge at {base}.": [
+    "Las luces del puente de las ‹Chimeneas Gemelas / Terrazas del Manantial / Dunas de Escoria› se encienden una tras otra.",
+    "As luzes da ponte das ‹Chaminés Gêmeas / Águas Rasas das Algas / Nascentes do Degelo› acendem uma a uma.",
+    "‹双子の煙突 / 圧延工場 / 出湯口›の橋に次々と明かりがともる。",
+    "‹双烟道 / 轧钢厂 / 出渣口›桥上的灯一盏接一盏亮了。",
+    "Les feux du pont des ‹Cheminées Jumelles / Rochers des Sternes / Sources du Dégel› s'allument un à un."
+   ],
+   "A ribbon of steel unrolls at {base}.": [
+    "Una cinta de acero se desenrolla en el ‹Laminador de Flejes / Muelle Norte / Canal de Coral›.",
+    "Uma fita de aço se desenrola na ‹Laminadora de Tiras / Plataforma de Corran / Colina de Pim›.",
+    "‹帯鋼の圧延所 / 圧延工場 / 双子の煙突›で鋼のリボンがほどけていく。",
+    "一条钢带在‹带钢厂 / 轧钢厂 / 双烟道›缓缓展开。",
+    "Un ruban d'acier se déroule au ‹Laminoir du Ruban / Quai Nord / Canal des Péniches›."
+   ],
+   "Light climbs the tower at {base}.": [
+    "Una luz sube por la torre de la ‹Gran Chimenea / Plataforma de Corran / Colina de Pim›.",
+    "Uma luz sobe pela torre da ‹Chaminé Alta / Plataforma de Corran / Colina de Pim›.",
+    "光が‹大煙突 / 圧延工場 / 双子の煙突›の塔をのぼっていく。",
+    "一道光沿着‹高烟塔 / 轧钢厂 / 双烟道›的塔身向上移动。",
+    "Une lumière monte le long de la tour de la ‹Grande Cheminée / Plateforme de Corran / Cour d'atterrissage›."
+   ],
+   "Paper lanterns drift above the roofs of {base}.": [
+    "Farolillos de papel flotan sobre los tejados de la ‹Plaza de los Faroles / Plataforma de Corran / Colina de Pim›.",
+    "Lanternas de papel flutuam sobre os telhados da ‹Praça das Lanternas / Plataforma de Corran / Colina de Pim›.",
+    "‹灯りの広場 / 圧延工場 / 双子の煙突›の屋根の上に紙のランタンが浮かぶ。",
+    "纸灯笼在‹灯笼院 / 轧钢厂 / 双烟道›的屋顶上方飘过。",
+    "Des lanternes en papier flottent au-dessus de la ‹Cour des Lanternes / Plateforme de Corran / Cour d'atterrissage›."
+   ],
+   "Three stoves at {base} let off steam.": [
+    "Tres hornos de ‹La Colada / La Barcaza de Mineral / La Rueda Caída› sueltan vapor.",
+    "‹A Corrida do Forno / A Barcaça de Minério / A Roda Caída› solta três jatos de vapor.",
+    "‹出湯口 / 鉱石運搬船 / 倒れた大車輪›で三つの炉から順に湯気が上がる。",
+    "‹出渣口 / 矿石驳船 / 倒下的巨轮›的三座热风炉依次冒出蒸汽。",
+    "À ‹La Coulée / La Péniche de Minerai / La Roue tombée›, trois poêles dégagent de la vapeur."
+   ],
+   "Vines climb the old steel frame at {base}.": [
+    "Las enredaderas trepan por la vieja estructura de acero de la ‹Vieja Fundición / Plataforma de Corran / Colina de Pim›.",
+    "Trepadeiras sobem pela estrutura de aço da ‹Velha Fundição / Plataforma de Corran / Colina de Pim›.",
+    "‹旧製錬所 / 圧延工場 / 双子の煙突›で古い鉄骨につるが伸びていく。",
+    "藤蔓顺着‹旧冶炼厂 / 轧钢厂 / 双烟道›的旧钢架往上爬。",
+    "À la ‹Vieille Fonderie / Plateforme de Corran / Cour d'atterrissage›, des plantes grimpent sur la charpente d'acier."
+   ],
+   "Warm water runs from {base} to camp again.": [
+    "Los ‹Manantiales del Deshielo / Altos de la Señal / Bajíos de Algas› vuelven a dar agua caliente al campamento.",
+    "A água quente das ‹Nascentes do Degelo / Águas Rasas das Algas / Chaminés Gêmeas› voltou ao acampamento.",
+    "‹雪解けの泉 / ボーリング坑 / 冷蔵倉庫›からまたキャンプにお湯が届く。",
+    "‹融雪泉 / 钻井 / 冷库›的温水又流到营地了。",
+    "L'eau chaude des ‹Sources du Dégel / Rochers des Sternes / Hauts du Signal› arrive de nouveau au camp."
+   ],
+   "The shift whistle blows again at {base}.": [
+    "Vuelve a sonar la sirena del relevo en la ‹Planta de Deshielo / Plataforma de Corran / Colina de Pim›.",
+    "O apito da troca de turno voltou a soar na ‹Usina de Degelo / Plataforma de Corran / Colina de Pim›.",
+    "‹融氷工場 / ボーリング坑 / 雪解けの泉›でまた交代の汽笛が鳴る。",
+    "‹融冰厂 / 钻井 / 融雪泉›又响起了换班的汽笛声。",
+    "Le sifflet de la relève résonne à l'‹Usine de Fonte / Aire des Salines / Ancien Embarcadère›."
+   ],
+   "Laundry hangs above the warm pipes at {base}.": [
+    "La ropa se seca al calor de los tubos del ‹Codo de la Tubería / Muelle Norte / Canal de Coral›.",
+    "Tem roupa no varal sobre os canos quentes da ‹Curva da Tubulação / Plataforma de Corran / Colina de Pim›.",
+    "‹配管の曲がり角 / ボーリング坑 / 雪解けの泉›では温かいパイプの上に洗濯物が干してある。",
+    "‹管道弯头 / 钻井 / 融雪泉›的暖气管上方晾起了衣服。",
+    "Au ‹Coude du Tuyau / Quai Nord / Canal des Péniches›, le linge sèche au-dessus des tuyaux chauds."
+   ],
+   "The loudspeakers at {base} are back on.": [
+    "Los altavoces de la ‹Loma del Repetidor / Plataforma de Corran / Colina de Pim› vuelven a funcionar.",
+    "Os alto-falantes da ‹Serra do Retransmissor / Plataforma de Corran / Colina de Pim› estão de volta.",
+    "‹中継所の尾根 / ボーリング坑 / 雪解けの泉›のスピーカーからまた音が流れる。",
+    "‹中继山脊 / 钻井 / 融雪泉›的喇叭又响了。",
+    "Les haut-parleurs de la ‹Crête du Relais / Plateforme de Corran / Cour d'atterrissage› remarchent."
+   ],
+   "The loading bell rings at the {base}.": [
+    "Suena la campana de carga en la ‹Cámara Fría / Plataforma de Corran / Colina de Pim›.",
+    "O sino de carga toca na ‹Câmara Fria / Plataforma de Corran / Colina de Pim›.",
+    "‹冷蔵倉庫 / ボーリング坑 / 雪解けの泉›で積み込みの鐘が鳴る。",
+    "‹冷库 / 钻井 / 融雪泉›响起了装货的铃声。",
+    "La cloche sonne à la ‹Chambre Froide / Plateforme de Corran / Cour d'atterrissage› pour le chargement."
+   ],
+   "The lights come on for the night shift at {base}.": [
+    "Se encienden las luces del turno de noche en el ‹Pozo Norte / Muelle Norte / Canal de Coral›.",
+    "As luzes do ‹Poço Norte / Cais Norte / Canal dos Corais› se acendem para o turno da noite.",
+    "‹北の縦坑 / ボーリング坑 / 雪解けの泉›で夜勤のために明かりがともる。",
+    "‹北部竖井 / 钻井 / 融雪泉›为值夜班的人亮起了灯。",
+    "Les lumières du ‹Puits Nord / Quai Nord / Canal des Péniches› s'allument pour l'équipe de nuit."
+   ],
+   "{base} has stopped leaking.": [
+    "‹La Barcaza de Mineral / La Rueda Caída / La Colada› ya no tiene fugas.",
+    "‹A Barcaça de Minério / A Roda Caída / A Corrida do Forno› parou de vazar.",
+    "‹鉱石運搬船 / 倒れた大車輪 / 出湯口›からの流出が止まった。",
+    "‹矿石驳船 / 倒下的巨轮 / 出渣口›不漏了。",
+    "‹La Péniche de Minerai / La Roue tombée / La Coulée› ne fuit plus."
+   ],
+   "%s, %s, %s": [
+    "%s, %s, ‹Laminador / Chimeneas Gemelas / La Colada›",
+    "%s, %s, ‹Laminadora / Chaminés Gêmeas / A Corrida do Forno›",
+    "%s、%s、‹圧延工場 / 双子の煙突 / 出湯口›",
+    "%s，%s，‹轧钢厂 / 双烟道 / 出渣口›",
+    "%s, %s, ‹Laminoir / Cheminées Jumelles / La Coulée›"
+   ],
+   "Works at %s now.": [
+    "Nuevo puesto: ‹Laminador / Chimeneas Gemelas / La Colada›.",
+    "Novo posto: ‹Laminadora / Chaminés Gêmeas / A Corrida do Forno›.",
+    "今の職場は‹圧延工場 / 双子の煙突 / 出湯口›。",
+    "如今在‹轧钢厂 / 双烟道 / 出渣口›工作。",
+    "Travaille maintenant ici : ‹Laminoir / Cheminées Jumelles / La Coulée›."
+   ]
+  }
+ }
+}

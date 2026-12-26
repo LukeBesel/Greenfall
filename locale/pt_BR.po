@@ -1055,11 +1055,11 @@ msgstr "E   Subir no elevador e voar no planador"
 
 #: planet/orbit/orbit_crews.gd:159 tools/ui_audit_run.gd:541
 msgid "%s is clean, so its robots ride to %s. From now on, finished crews go where trash is left."
-msgstr "%s: tudo limpo. Os robôs seguem para %s. De agora em diante, as equipes que terminam vão para onde ainda há lixo."
+msgstr "%s: tudo limpo. Próxima parada dos robôs: %s. Ao terminar, as equipes vão para onde ainda há lixo."
 
 #: planet/orbit/orbit_crews.gd:288
 msgid "Since your last visit to %s"
-msgstr "Desde a sua última visita a %s"
+msgstr "%s · Desde a sua última visita"
 
 #: planet/orbit/orbit_crews.gd:335
 msgid "Your robot cleaned a hex."
@@ -2190,7 +2190,7 @@ msgstr "Fechar"
 
 #: planet/planets/anvil/fun/favour_words.gd:13
 msgid "The crew at %s left a note under a striped flag."
-msgstr "A equipe de %s deixou um bilhete sob uma bandeira listrada."
+msgstr "%s: a equipe deixou um bilhete sob uma bandeira listrada."
 
 #: planet/planets/anvil/fun/favour_words.gd:18
 msgid "We need nine stones for the path. The pan holds ten. Use the scoops or take one out by hand."
@@ -2440,7 +2440,7 @@ msgstr "Carga 42"
 
 #: planet/planets/ochre/ochre_lamp_line.gd:285
 msgid "Road lit: %s to %s"
-msgstr "Estrada iluminada: %s até %s"
+msgstr "Estrada iluminada: %s – %s"
 
 #: planet/planets/ochre/ochre_lamp_switch.gd:57
 msgid "%s   light every road"
@@ -3467,7 +3467,7 @@ msgstr "Um bilhete da equipe. Procure a bandeira vermelha."
 
 #: planet/planets/rime/fun/favours.gd:102
 msgid "The crew at %s left a note on a red pennant."
-msgstr "A equipe de %s deixou um bilhete numa bandeira vermelha."
+msgstr "%s: a equipe deixou um bilhete numa bandeira vermelha."
 
 #: planet/planets/rime/fun/ice_blocks.gd:232
 msgid "lean on it again"
@@ -4762,7 +4762,7 @@ msgstr "Na lousa: “Esperando o correio.”"
 
 #: planet/planets/tidewell/fun_chess_words.gd:59
 msgid "On the slate: \"No bottle yet from %s.\""
-msgstr "Na lousa: “Ainda sem garrafa de: %s.”"
+msgstr "Na lousa: “Garrafas pendentes: %s.”"
 
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
@@ -5110,7 +5110,7 @@ msgstr "O chamado do porto"
 
 #: planet/planets/tidewell/fun_favours_words.gd:14
 msgid "The rain has put five bottles out of tune at %s. Can you match them to the old horn?"
-msgstr "A chuva desafinou cinco garrafas em %s. Pode afiná-las pela velha buzina?"
+msgstr "%s: a chuva desafinou cinco garrafas. Pode afiná-las pela velha buzina?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:15
 msgid "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again."
@@ -5126,7 +5126,7 @@ msgstr "Um caranguejo a passeio"
 
 #: planet/planets/tidewell/fun_favours_words.gd:21
 msgid "A little crab at %s won’t walk home alone."
-msgstr "Um caranguejinho em %s não quer voltar sozinho para casa."
+msgstr "%s: um caranguejinho não quer voltar sozinho para casa."
 
 #: planet/planets/tidewell/fun_favours_words.gd:22
 msgid "Stand a few steps in front of the crab. It walks sideways while it can see you. Follow it to the pool. When it waves, step closer and wave back."
@@ -5142,7 +5142,7 @@ msgstr "Uma referência para os barcos"
 
 #: planet/planets/tidewell/fun_favours_words.gd:28
 msgid "Can you build a marker tall enough to see from the water at %s?"
-msgstr "Pode montar em %s uma marca alta o bastante para ser vista do mar?"
+msgstr "%s: pode montar uma marca alta o bastante para ser vista do mar?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:29
 msgid "Stack all six things on the round base. The weight on each hangs towards you. Walk around the pile to balance it. You can take the top one down."
@@ -5158,7 +5158,7 @@ msgstr "Espaço para três desenhos"
 
 #: planet/planets/tidewell/fun_favours_words.gd:35
 msgid "%s needs a new sign. We left you the boat paint."
-msgstr "%s precisa de uma placa nova. Deixamos a tinta de barco para você."
+msgstr "%s: falta uma placa nova. Deixamos a tinta de barco para você."
 
 #: planet/planets/tidewell/fun_favours_words.gd:36
 msgid "Take a stencil from the rack, dip it in a pot and stamp the board. Fill all three spaces. Paint over anything you like. Put the stencil back and hang up the sign."
@@ -5174,7 +5174,7 @@ msgstr "Um último vazamento"
 
 #: planet/planets/tidewell/fun_favours_words.gd:42
 msgid "There’s a leak at %s. We can’t find the shutoff valve."
-msgstr "Há um vazamento em %s. Não encontramos o registro."
+msgstr "%s: há um vazamento. Não encontramos o registro."
 
 #: planet/planets/tidewell/fun_favours_words.gd:43
 msgid "Start at the spray. Follow the dripping pipes at each fork. The valve is under an old tub. Lift it and turn the wheel."
@@ -5190,7 +5190,7 @@ msgstr "A sombra na vela"
 
 #: planet/planets/tidewell/fun_favours_words.gd:49
 msgid "Can you put the shadow show back together at %s?"
-msgstr "Pode remontar o teatro de sombras em %s?"
+msgstr "%s: pode remontar o teatro de sombras?"
 
 #: planet/planets/tidewell/fun_favours_words.gd:50
 msgid "Turn the three tables. Watch the shadows on the sail until they make one picture. Pick the card that matches. The picture works backwards too."
@@ -5206,7 +5206,7 @@ msgstr "Três poleiros vazios"
 
 #: planet/planets/tidewell/fun_favours_words.gd:56
 msgid "We’re counting terns at %s. They keep counting us instead."
-msgstr "Estamos contando andorinhas-do-mar em %s. Elas insistem em contar a gente."
+msgstr "%s: estamos contando andorinhas-do-mar. Elas insistem em contar a gente."
 
 #: planet/planets/tidewell/fun_favours_words.gd:57
 msgid "Stand still inside each circle of stones. Count the studs on the post. One likes quiet. Turn your back to the one with two. Bring sardines to the one with three."
@@ -5222,7 +5222,7 @@ msgstr "Ninguém na linha"
 
 #: planet/planets/tidewell/fun_favours_words.gd:63
 msgid "An old phone is ringing at %s. We put it away in pieces."
-msgstr "Um telefone velho está tocando em %s. Guardamos as peças separadas."
+msgstr "%s: um telefone velho está tocando. Guardamos as peças separadas."
 
 #: planet/planets/tidewell/fun_favours_words.gd:64
 msgid "Watch for a door that shakes when the phone rings. Open it. Find all three pieces, then answer the phone by the pennant."
@@ -7503,11 +7503,11 @@ msgstr "Para despertar (%s) faltam %s."
 
 #: planet/sites/hub_purpose.gd:442
 msgid "%s is awake. %s keeps cleaning after you leave."
-msgstr "%s acordou. %s continua limpando quando você seguir viagem."
+msgstr "%s acordou. A equipe segue limpando sem você (%s)."
 
 #: planet/sites/hub_purpose.gd:485
 msgid "%s grows: level %d."
-msgstr "%s cresce: nível %d."
+msgstr "%s: novo nível %d."
 
 #: planet/sites/hub_purpose.gd:550
 msgid "Cleans by itself · %.1f hexes/min"
@@ -7554,7 +7554,7 @@ msgstr "%s   %s%% LIMPO"
 
 #: planet/sites/hub_purpose.gd:755
 msgid "This base is awake. Next: fly to %s."
-msgstr "Esta base acordou. A seguir: voe para %s."
+msgstr "Esta base acordou. Próximo voo: %s."
 
 #: planet/sites/hub_purpose.gd:762 tools/ui_audit_run.gd:938
 msgid "All %d bases are awake. Build the drive at the rocket."
@@ -8441,7 +8441,7 @@ msgstr "%s  ·  Mova o destino ou marque de novo para apagar"
 
 #: robots/sphere/crew_ride.gd:271
 msgid "The Parts Finder has searched all the trash at %s, so it rides to %s. From now on it goes where there is more to search."
-msgstr "O Busca-peças já vasculhou todo o lixo de %s e segue para %s. A partir de agora, ele vai aonde ainda houver o que vasculhar."
+msgstr "O Busca-peças já vasculhou todo o lixo (%s). Próxima parada: %s. Agora ele vai aonde ainda há lixo por vasculhar."
 
 #: robots/sphere/crew_ride.gd:303 tools/walk_opening_drive.gd:552
 msgid "Pick up a robot here"
@@ -8858,11 +8858,11 @@ msgstr "%d min"
 #: story/asides.gd:116 story/asides.gd:187 story/asides.gd:245
 #: story/asides.gd:336 story/asides.gd:361
 msgid "Optional: %s at %s"
-msgstr "Opcional: %s em %s"
+msgstr "Opcional: %s (%s)"
 
 #: story/asides.gd:117
 msgid "Optional: clear the ground for %s at %s. Hexes left: %d"
-msgstr "Opcional: limpe o terreno para %s em %s. Hexágonos restantes: %d"
+msgstr "Opcional: limpe o terreno para %s (%s). Hexágonos restantes: %d"
 
 #: story/asides.gd:336 story/asides.gd:507
 msgid "A favour for the crew"
@@ -9266,7 +9266,7 @@ msgstr "Aperte  {tool_plant}  para a semente. Depois segure  {scoop}  em um cant
 
 #: story/free_play.gd:27
 msgid "Or first start a crew at %s. The rocket goes there."
-msgstr "Ou monte antes uma equipe em %s. O foguete vai até lá."
+msgstr "Ou monte antes uma equipe (%s). O foguete vai até lá."
 
 #: story/free_play.gd:33
 msgid "Or keep cleaning. It counts once you have %s from %s."
@@ -9487,7 +9487,7 @@ msgstr "Ganhe cubos na lixeira para uma torre de sinal. Vou guiar você até [gl
 #: story/objectives.gd:472 story/objectives.gd:616 story/objectives.gd:657
 #: story/objectives.gd:698 systems/story_arc.gd:140
 msgid "Fly to %s"
-msgstr "Voe para %s"
+msgstr "Voe (%s)"
 
 #: story/objectives.gd:473 story/objectives.gd:830 story/objectives.gd:1745
 #: story/world_parcels.gd:171 ui/bench_lists.gd:19 ui/globe_view.gd:347
@@ -9505,11 +9505,11 @@ msgstr "Outros planetas"
 #: story/objectives.gd:4612 story/world_parcels.gd:174 ui/ark_bridge.gd:187
 #: ui/ark_bridge.gd:305
 msgid "Back to %s"
-msgstr "Voltar para %s"
+msgstr "Voltar (%s)"
 
 #: story/objectives.gd:617 systems/glim/glim_guide.gd:223
 msgid "We could fly to %s and start a crew there."
-msgstr "A gente podia voar até %s e montar uma equipe lá."
+msgstr "%s: e se voássemos até lá para montar uma equipe?"
 
 #: story/objectives.gd:661 data/goals.json:goals[home_drive_7].text
 msgid "Build the Homeward rocket"
@@ -9560,7 +9560,7 @@ msgstr "Leve fardos à balança da lixeira para ganhar %s."
 
 #: story/objectives.gd:838
 msgid "Fly to %s. Open Upgrades at the workbench."
-msgstr "Voe para %s. Abra Melhorias na bancada."
+msgstr "Voe (%s). Abra Melhorias na bancada."
 
 #: story/objectives.gd:874 systems/glim/glim_guide.gd:564 systems/glim/glim_guide.gd:889
 #: systems/glim/glim_guide.gd:1086
@@ -9673,7 +9673,7 @@ msgstr "Já dá para pagar o propulsor. Ajude sua equipe a limpar o próximo hex
 
 #: story/objectives.gd:1263 story/objectives.gd:4763
 msgid "Add a Scoopie at the %s Bot Bay."
-msgstr "Construa um Scoopie na Baia de robôs de %s."
+msgstr "Construa um Scoopie na Baia de robôs (%s)."
 
 #: story/objectives.gd:1271
 msgid "Upgrade every Scoopie to clean faster."
@@ -9754,7 +9754,7 @@ msgstr "Junte recursos para um robô nesta base."
 
 #: story/objectives.gd:1907
 msgid "Clean %d hexes near %s."
-msgstr "Limpe %d hexágonos perto de %s."
+msgstr "Limpe %d hexágonos próximos (%s)."
 
 #: story/objectives.gd:2129 story/objectives.gd:2184
 msgid "Goal complete  ·  %s"
@@ -9814,7 +9814,7 @@ msgstr "Leve seu fardo até a balança, ao lado da lixeira desta base."
 
 #: story/objectives.gd:4469 story/objectives.gd:4544
 msgid "Carry your bale on to %s. It has a scale."
-msgstr "Leve seu fardo até %s. Lá tem uma balança."
+msgstr "Leve seu fardo até a balança (%s)."
 
 #: story/objectives.gd:4470
 msgid "Carry your bale home: the scale is under the tall smoke."
@@ -9835,7 +9835,7 @@ msgstr "Construa primeiro a bancada no local marcado."
 
 #: story/objectives.gd:4540
 msgid "Your chest is full. %s has a bin too."
-msgstr "Seu baú está cheio. %s também tem uma lixeira."
+msgstr "Seu baú está cheio. Há outra lixeira (%s)."
 
 #: story/objectives.gd:4548
 msgid "Chest full. Follow the amber marker to this base's bin."
@@ -9868,7 +9868,7 @@ msgstr "Vá de foguete até a Rua dos Jardins. A bomba de vento tem uma bobina d
 
 #: story/objectives.gd:4718
 msgid "Clean here or fly to %s to wake another base."
-msgstr "Limpe aqui ou voe até %s para acordar outra base."
+msgstr "Limpe aqui ou voe para acordar outra base (%s)."
 
 #: story/objectives.gd:4777
 msgid "At the workbench you can now build Landing Yard's Depot."
@@ -9880,7 +9880,7 @@ msgstr "Antes de ir, você pode construir o Depósito do Pátio de pouso na banc
 
 #: story/objectives.gd:4888
 msgid "Follow the gold light to %s. Other lights are optional."
-msgstr "Siga a luz dourada até %s. As outras luzes são opcionais."
+msgstr "%s: siga a luz dourada. As outras são opcionais."
 
 #: story/objectives.gd:4927
 msgid "Halfway, Lumi. Your crew burned a load back home."
@@ -9952,7 +9952,7 @@ msgstr "Espaço  pausar   ·   Esc  pular"
 
 #: story/survey_route.gd:315
 msgid "Fly to %s for more trash to burn."
-msgstr "Voe até %s: lá tem mais lixo para queimar."
+msgstr "%s: voe até lá para queimar mais lixo."
 
 #. a hand-painted banner, hung upside down by robots. Short.
 #: story/town_evening_props.gd:297
@@ -10181,7 +10181,7 @@ msgstr "Lembra daquela primeira folhinha de grama, Lumi? Olhe o mapa agora [%s].
 
 #: story/wren_news.gd:30
 msgid "The crew at %s cleared the most hexes, Lumi."
-msgstr "A equipe de %s foi a que mais limpou hexágonos, Lumi."
+msgstr "Lumi, esta equipe foi a que mais limpou hexágonos: %s."
 
 #: story/wren_news.gd:32
 msgid "Lumi, your crew cleared one more hex."
@@ -11670,7 +11670,7 @@ msgstr "E   Ler pen drive"
 
 #: systems/usb_clues.gd:172
 msgid "USB clue! Find “%s” at %s."
-msgstr "Pista do pen drive! Procure \"%s\" em %s."
+msgstr "Pista do pen drive! Procure \"%s\" (%s)."
 
 #: systems/usb_clues.gd:174
 msgid "Follow Juno’s pin and clean the hex."
@@ -12030,7 +12030,7 @@ msgstr "Escolha %s no foguete. Desta vez eu vou lá dentro!"
 
 #: systems/glim/glim_guide.gd:702
 msgid "Keep cleaning or fly to {base}. Wake it to earn {reward}."
-msgstr "Continue limpando ou voe até {base}. Acorde a base para ganhar {reward}."
+msgstr "Limpe ou voe até outra base ({base}). Acorde-a para ganhar {reward}."
 
 #: systems/glim/glim_guide.gd:716
 msgid "I flew down every street, Lumi. They're clear in all ten towns!"
@@ -12086,7 +12086,7 @@ msgstr "Construa nosso foguete na plataforma marcada da Rua dos Jardins."
 
 #: systems/glim/glim_guide.gd:839
 msgid "Press bales. What our Haul Bug burns will help fund %s."
-msgstr "Prense fardos. O que nosso Haul Bug queimar vai ajudar a pagar %s."
+msgstr "Prense fardos. O Haul Bug os queima para ajudar a pagar a base (%s)."
 
 #: systems/glim/glim_guide.gd:843 systems/glim/glim_guide.gd:915
 msgid "For %s, a Bot Bay and Haul Bug can burn our bales here."
@@ -12094,7 +12094,7 @@ msgstr "Com %s, uma Baia de robôs e um Haul Bug podem queimar nossos fardos aqu
 
 #: systems/glim/glim_guide.gd:844
 msgid "Bales pay more! Clean the marked hex and burn bales at the scale to fund %s."
-msgstr "Os fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar %s."
+msgstr "Fardos rendem mais! Limpe o hexágono marcado e queime fardos na balança para pagar a base (%s)."
 
 #: systems/glim/glim_guide.gd:852
 msgid "Pick %s at the rocket. We need that star chart."
@@ -12102,11 +12102,11 @@ msgstr "Escolha %s no foguete. Precisamos daquele mapa estelar."
 
 #: systems/glim/glim_guide.gd:854
 msgid "Fly to %s. The Big Wheel has a fuel cell."
-msgstr "Voe até %s. A Roda-gigante tem uma célula de combustível."
+msgstr "Voe até o %s. A Roda-gigante tem uma célula de combustível."
 
 #: systems/glim/glim_guide.gd:856
 msgid "Fly to %s for the thrusters. Let's beat gravity!"
-msgstr "Voe até %s para buscar os propulsores. Vamos vencer a gravidade!"
+msgstr "Voe até a %s para buscar os propulsores. Vamos vencer a gravidade!"
 
 #: systems/glim/glim_guide.gd:901
 msgid "Help the crew clear the yard for the crane."
@@ -12142,7 +12142,7 @@ msgstr "Ainda estou aqui, Lumi. Limpe um hexágono para a equipe de reparos."
 
 #: systems/glim/glim_guide.gd:926
 msgid "Let's clear a spot for our crew at %s."
-msgstr "Vamos abrir espaço para a equipe em %s."
+msgstr "Vamos abrir espaço para a equipe (%s)."
 
 #: systems/glim/glim_guide.gd:932
 msgid "Let's clear the marked hex so we can repair the outpost."
@@ -13836,7 +13836,7 @@ msgstr "Use o CD player da base ou instale a melhoria Música do Juno."
 
 #: ui/extras_cd_list.gd:47
 msgid "Hidden under the trash in %s"
-msgstr "Escondido debaixo do lixo em %s"
+msgstr "Escondido debaixo do lixo (%s)"
 
 #: ui/extras_cd_list.gd:48 ui/tunes_picker.gd:614
 msgid "Found on %s"
@@ -15535,11 +15535,11 @@ msgstr "Oficina"
 
 #: ui/objective_card.gd:629
 msgid "Clean near %s"
-msgstr "Limpe perto de %s"
+msgstr "%s: limpe a área"
 
 #: ui/objective_card.gd:633
 msgid "Finish the marked hex near %s."
-msgstr "Termine o hexágono marcado perto de %s."
+msgstr "Termine o hexágono marcado na área (%s)."
 
 #: ui/objective_card.gd:633
 msgid "Finish the marked hex."
@@ -17278,7 +17278,7 @@ msgstr "Recolha o lixo perto de uma base e procure algo brilhando no chão."
 
 #: ui/treasure_shelf.gd:147
 msgid "Found in %s"
-msgstr "Encontrado em %s"
+msgstr "Encontrado (%s)"
 
 #: ui/treasure_shelf.gd:166
 msgid "Read the letter"
@@ -48035,7 +48035,7 @@ msgstr "Pendurado pelo próprio Lumi."
 
 #: data/planets/anvil/fun/awards.json:words.moved.text
 msgid "Works at %s now."
-msgstr "Agora trabalha em %s."
+msgstr "Novo posto: %s."
 
 #: data/planets/anvil/fun/awards.json:words.gone.text
 msgid "Not on the crew list any more. The sheet stays up."

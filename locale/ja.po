@@ -1059,7 +1059,7 @@ msgstr "%sがきれいになったので、ロボットたちは%sへ向かう�
 
 #: planet/orbit/orbit_crews.gd:288
 msgid "Since your last visit to %s"
-msgstr "前回の%s訪問から"
+msgstr "前回、%sを訪れてから"
 
 #: planet/orbit/orbit_crews.gd:335
 msgid "Your robot cleaned a hex."
@@ -4762,7 +4762,7 @@ msgstr "石板には「郵便待ち」と書いてある。"
 
 #: planet/planets/tidewell/fun_chess_words.gd:59
 msgid "On the slate: \"No bottle yet from %s.\""
-msgstr "石板には「まだ瓶が来ない場所：%s」と書いてある。"
+msgstr "石板には「まだ瓶が届いていない島：%s」とある。"
 
 #: planet/planets/tidewell/fun_chess_words.gd:63
 msgid "BOTTLE %d OF %d"
@@ -5110,7 +5110,7 @@ msgstr "港の合図"
 
 #: planet/planets/tidewell/fun_favours_words.gd:14
 msgid "The rain has put five bottles out of tune at %s. Can you match them to the old horn?"
-msgstr "%sで雨のせいでビン五本の音がずれた。古い汽笛の音に合わせてくれる？"
+msgstr "%sのビン五本、雨で音がずれたよ。古い汽笛の音に合わせてくれる？"
 
 #: planet/planets/tidewell/fun_favours_words.gd:15
 msgid "Crank the horn. Each bottle answers in turn. If it swings with the horn, leave it alone. Add water to lower a note. Tip a full bottle out to start again."
@@ -12361,7 +12361,7 @@ msgstr "ドライブを作る"
 
 #: tools/walk_map.gd:81 ui/hud.gd:798
 msgid "%s  BASE"
-msgstr "%s  基地"
+msgstr "基地：%s"
 
 #: tools/walk_mouse.gd:352 ui/access_rows.gd:59
 msgid "Play with the mouse only"
@@ -15506,7 +15506,7 @@ msgstr "%sの近くを掃除しよう"
 
 #: ui/objective_card.gd:633
 msgid "Finish the marked hex near %s."
-msgstr "%sの近くの印の付いたヘックスを片づけよう。"
+msgstr "%sの近くで印の付いたヘックスを片づけよう。"
 
 #: ui/objective_card.gd:633
 msgid "Finish the marked hex."
