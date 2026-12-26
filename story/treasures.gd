@@ -544,11 +544,16 @@ func _kept(e: Dictionary) -> void:
 ## once the message bar is free and nobody else is speaking. Left out when that takes too long.
 func _remark(d: Dictionary) -> void:
 	var who: String = "juno" if d.has("juno") else "lumi"
-	if not d.has(who):
+	if not d.has(who) or not is_instance_valid(world):
 		return
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
 	for k: int in REMARK_TRIES:
 		await StoryScene.wait(self, 0.5, false)
-		var talk := world.get_node_or_null("Banter") as Banter if is_instance_valid(world) else null
+		if not _same_find(host, flags, pid):
+			return
+		var talk := world.get_node_or_null("Banter") as Banter
 		if talk == null or (who == "juno" and not talk.tag("juno")):
 			return
 		if talk.aside({"id": "treasure_" + str(d["id"]), "beats": [{who: str(d[who])}]}):
@@ -577,21 +582,42 @@ func _open_set_letter() -> void:
 	var key: String = "treasures_set_%s" % planet
 	if bool(GameState.flags.get(key, false)):
 		return
-	await StoryScene.wait(self, 2.5, false)
-	# Never over a flight, a story film or a screen that leaves the game running (the map, the
-	# rocket's list).
-	while not _letter_turn():
-		await StoryScene.wait(self, 0.5, false)
+	var dv: DocumentView = await _letter_reader(2.5)
+	if dv == null:
+		return
 	var doc: Dictionary = set_doc(planet)
-	var dv: Variant = world.get("doc_view") if is_instance_valid(world) else null
-	if doc.is_empty() or dv == null or bool(GameState.flags.get(key, false)):
+	if doc.is_empty() or bool(GameState.flags.get(key, false)):
 		return
 	GameState.flags[key] = true
 	var so: Node = world.get("orbit")
 	if so and so.has_method("set_input"):
 		so.call("set_input", false)
 	_sfx("find_rare", 1.0, -6.0, "", 1.0, 0.0)  # [sound] the whole set: the Greenfall motif, once
-	(dv as DocumentView).show_doc(doc)
+	dv.show_doc(doc)
+
+
+func _same_find(host: int, flags: Dictionary, pid: String) -> bool:
+	return is_inside_tree() and not is_queued_for_deletion() and is_instance_valid(world) \
+		and world.get_instance_id() == host and world.is_inside_tree() and not world.is_queued_for_deletion() \
+		and is_same(GameState.flags, flags) and PlanetCfg.current == pid
+
+
+## A missed letter is still owed on the next visit. Check the reader before polling the screen, too.
+func _letter_reader(delay: float) -> DocumentView:
+	if not is_inside_tree() or not is_instance_valid(world) or not is_instance_valid(world.get("doc_view")):
+		return null
+	var dv := world.get("doc_view") as DocumentView
+	var host: int = world.get_instance_id()
+	var flags: Dictionary = GameState.flags
+	var pid: String = PlanetCfg.current
+	await StoryScene.wait(self, delay, false)
+	while _same_find(host, flags, pid) and is_instance_valid(dv) and world.get("doc_view") == dv:
+		if not dv.is_inside_tree() or dv.is_queued_for_deletion():
+			return null
+		if _letter_turn():  # never over a flight, a story film or a screen that leaves the game running
+			return dv
+		await StoryScene.wait(self, 0.5, false)
+	return null
 
 
 func _letter_turn() -> bool:

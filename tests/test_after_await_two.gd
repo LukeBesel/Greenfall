@@ -46,6 +46,38 @@ class Speech extends Subtitles:
 		calls += 1
 
 
+class Paper extends DocumentView:
+	var opened := 0
+
+	func _ready() -> void:
+		pass
+
+	func show_doc(_doc: Dictionary) -> void:
+		opened += 1
+
+
+class WaitingSet extends Treasures:
+	var checks := 0
+
+	func _letter_turn() -> bool:
+		checks += 1
+		return checks > 1
+
+
+class NearbyTalk extends Banter:
+	var remarks := 0
+
+	func _ready() -> void:
+		pass
+
+	func _exit_tree() -> void:
+		pass
+
+	func aside(_m: Dictionary) -> bool:
+		remarks += 1
+		return true
+
+
 func test_a_reopened_camera_does_not_inherit_the_previous_shot() -> void:
 	var mode: Shutter = add_child_autofree(Shutter.new())
 	mode.set_process(false)
@@ -134,3 +166,64 @@ func test_a_puzzle_letter_cannot_reply_in_the_next_world() -> void:
 	assert_eq(bar.calls, 1)
 	Subtitles.current = was_bar
 	GameState.flags = was_flags
+
+
+## Only advance the wait made by the action. No time passes for other scenes in the suite.
+func _advance(action: Callable, seconds: float) -> void:
+	var before: Array[Tween] = get_tree().get_processed_tweens()
+	action.call()
+	var after: Array[Tween] = get_tree().get_processed_tweens()
+	if after.is_empty() or before.has(after.back()):
+		fail_test("the action did not start its wait")
+		return
+	var tw: Tween = after.back()
+	tw.custom_step(seconds)
+
+
+func test_a_waiting_treasure_letter_leaves_a_new_reader_alone() -> void:
+	var previous: Dictionary = GameState.flags
+	GameState.flags = {"treasures": Treasures.list("verdance").map(func(d: Dictionary) -> String: return str(d["id"]))}
+	assert_false(Treasures.set_doc("verdance").is_empty())
+	var stage: Stage = add_child_autofree(Stage.new())
+	var set_: WaitingSet = add_child_autofree(WaitingSet.new())
+	set_.world = stage
+	var first := Paper.new()
+	stage.add_child(first)
+	stage.doc_view = first
+	var second := Paper.new()
+	stage.add_child(second)
+	_advance(func() -> void: _advance(set_._open_set_letter, 2.6), 0.6)
+	assert_eq(set_.checks, 2)
+	assert_eq(first.opened, 1)
+	GameState.flags.erase("treasures_set_verdance")
+	set_.checks = 0
+	_advance(func() -> void:
+		_advance(set_._open_set_letter, 2.6)
+		first.free()
+		stage.doc_view = second, 0.6)
+	assert_eq(set_.checks, 1, "no poll through a retired reader")
+	assert_eq(second.opened, 0)
+	assert_false(GameState.flags.has("treasures_set_verdance"))
+	GameState.flags = previous
+
+
+func test_a_pickup_cannot_send_its_aside_to_a_new_save() -> void:
+	var previous: Dictionary = GameState.flags
+	var stage: Stage = add_child_autofree(Stage.new())
+	var finds: Treasures = add_child_autofree(Treasures.new())
+	finds.world = stage
+	var old := NearbyTalk.new()
+	old.name = "Banter"
+	stage.add_child(old)
+	var chat := NearbyTalk.new()
+	chat.name = "Banter"
+	var find := {"id": "test", "lumi": "hello"}
+	_advance(func() -> void:
+		finds._remark(find)
+		old.free()
+		stage.add_child(chat)
+		GameState.flags = {}, 0.6)
+	assert_eq(chat.remarks, 0)
+	_advance(finds._remark.bind(find), 0.6)
+	assert_eq(chat.remarks, 1)
+	GameState.flags = previous
