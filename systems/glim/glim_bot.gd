@@ -530,6 +530,11 @@ func _process(delta: float) -> void:
 	light.visible = light.light_energy > 0.05
 
 
+## Lumi's beat, so the two of them land together.
+func sync_beat(b: float) -> void:
+	_beat += fposmod(b - _beat + 0.5, 1.0) - 0.5
+
+
 func _pose(delta: float, hop: float, still: bool) -> void:
 	_joy = 0.0 if still else maxf(0.0, _joy - delta * 1.25)
 	var joy := sin(_joy * PI)

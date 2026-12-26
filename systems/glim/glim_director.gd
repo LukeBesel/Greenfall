@@ -486,6 +486,10 @@ func _process(delta: float) -> void:
 	if _music_t <= 0.0:  # [tunes] bob to found songs once Glim has the Music upgrade
 		_music_t = 0.25
 		bot.music_bpm = Glim.song_bpm() if Glim.has_music() and Glim.song_playing() != "" else 0.0
+		var dance := LumiDance.of(world)
+		if dance:  # Lumi dances: he bobs along on the same beat, also before the Music upgrade
+			bot.music_bpm = LumiDance.bpm_of(dance.song)
+			bot.sync_beat(dance.beat)
 		if DevHooks.has("glim-groove"):
 			bot.music_bpm = DevHooks.get_f("glim-groove", 100.0)
 	_mag_t += delta
