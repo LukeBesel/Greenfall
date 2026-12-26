@@ -61,6 +61,21 @@ static func raft(b: KitMesh.Builder, kind: String, order: int, state: String) ->
 			_north_quay(m)
 
 
+## Native ships and rigs already have all four phase builders. Call at
+## the end of their assembly with the crane base or the funnel datum.
+static func native_fit(hub_id: String, frame: Transform3D, fixed: KitMesh.Builder,
+		ruin: KitMesh.Builder, awake: KitMesh.Builder, future: KitMesh.Builder) -> void:
+	var m := Mount.new()
+	m.frame = frame
+	m.fixed = fixed
+	m.ruin = ruin
+	m.awake = awake
+	m.future = future
+	match hub_id:
+		"corran_rig":
+			_corran_rig(m)
+
+
 ## Pan Light. Salt dries in three shallow pans. A patinated riser feeds them from below.
 static func _saltpan_landing(m: Mount) -> void:
 	m.pipe(m.fixed, "dark", Vector3(0, 11.78, 0), Vector3(0, 12.13, 0), 0.828, 15)
@@ -114,3 +129,38 @@ static func _north_quay(m: Mount) -> void:
 	m.box(m.ruin, "#88442f", Vector3(3.07, 6.18, 0.6), Vector3(0.43, 0.72, 0.077), Vector3(0, 0, 19))
 	m.pipe(m.awake, "lamp_warm", Vector3(2.065, 9, 0.15), Vector3(2.065, 9.244, 0.15), 0.142, 10)
 	m.pipe(m.future, "cream", Vector3(3.071, 4.953, 0.15), Vector3(3.071, 5.122, 0.15), 0.481, 12)
+
+
+## Bucket Crane. A pair of dredge jaws hang from the original bucket crane block.
+static func _corran_rig(m: Mount) -> void:
+	m.pipe(m.fixed, "steel", Vector3(-12, 5.29, -7), Vector3(-12, 6.26, -7), 0.174, 10)
+	m.box(m.fixed, "navy", Vector3(-12, 5.47, -7), Vector3(1.47, 0.416, 0.912))
+	m.box(m.fixed, "ledger", Vector3(-12.957, 4.377, -7), Vector3(0.385, 1.86, 1.66), Vector3(0, 0, -23))
+	m.box(m.fixed, "dark", Vector3(-12.901, 3.302, -7), Vector3(1.268, 0.28, 1.69), Vector3(0, 0, -27))
+	m.pipe(m.fixed, "steel", Vector3(-12.348, 5.93, -7.315), Vector3(-13.312, 3.57, -7.805), 0.103, 6)
+	m.pipe(m.fixed, "dark", Vector3(-12.606, 5.174, -7.901), Vector3(-12.606, 5.174, -7.761), 0.329, 14)
+	m.pipe(m.fixed, "orange", Vector3(-12.606, 5.174, -7.959), Vector3(-12.606, 5.174, -7.831), 0.171)
+	m.box(m.fixed, "steel", Vector3(-12.33, 3.032, -7.598), Vector3(0.473, 0.25, 0.275), Vector3(0, 0, -22))
+	m.pipe(m.fixed, "steel", Vector3(-12.348, 5.93, -6.685), Vector3(-13.312, 3.57, -6.195), 0.103, 6)
+	m.pipe(m.fixed, "dark", Vector3(-12.606, 5.174, -6.239), Vector3(-12.606, 5.174, -6.099), 0.329, 14)
+	m.pipe(m.fixed, "orange", Vector3(-12.606, 5.174, -6.169), Vector3(-12.606, 5.174, -6.041), 0.171)
+	m.box(m.fixed, "steel", Vector3(-12.33, 3.032, -6.402), Vector3(0.473, 0.25, 0.275), Vector3(0, 0, -22))
+	m.pipe(m.fixed, "steel", Vector3(-12.606, 5.174, -7.938), Vector3(-12.606, 5.174, -6.062), 0.198, 14)
+	m.box(m.ruin, "#874f31", Vector3(-12.98, 4.22, -6.173), Vector3(0.393, 0.78, 0.089), Vector3(0, 0, -23))
+	m.box(m.awake, "hazard", Vector3(-12.985, 4.22, -6.163), Vector3(0.364, 0.895, 0.067), Vector3(0, 0, -23))
+	m.box(m.fixed, "ledger", Vector3(-11.043, 4.377, -7), Vector3(0.385, 1.86, 1.66), Vector3(0, 0, 23))
+	m.box(m.fixed, "dark", Vector3(-11.099, 3.302, -7), Vector3(1.268, 0.28, 1.69), Vector3(0, 0, 27))
+	m.pipe(m.fixed, "steel", Vector3(-11.652, 5.93, -7.315), Vector3(-10.688, 3.57, -7.805), 0.103, 6)
+	m.pipe(m.fixed, "dark", Vector3(-11.394, 5.174, -7.901), Vector3(-11.394, 5.174, -7.761), 0.329, 14)
+	m.pipe(m.fixed, "orange", Vector3(-11.394, 5.174, -7.959), Vector3(-11.394, 5.174, -7.831), 0.171)
+	m.box(m.fixed, "steel", Vector3(-11.67, 3.032, -7.598), Vector3(0.473, 0.25, 0.275), Vector3(0, 0, 22))
+	m.pipe(m.fixed, "steel", Vector3(-11.652, 5.93, -6.685), Vector3(-10.688, 3.57, -6.195), 0.103, 6)
+	m.pipe(m.fixed, "dark", Vector3(-11.394, 5.174, -6.239), Vector3(-11.394, 5.174, -6.099), 0.329, 14)
+	m.pipe(m.fixed, "orange", Vector3(-11.394, 5.174, -6.169), Vector3(-11.394, 5.174, -6.041), 0.171)
+	m.box(m.fixed, "steel", Vector3(-11.67, 3.032, -6.402), Vector3(0.473, 0.25, 0.275), Vector3(0, 0, 22))
+	m.pipe(m.fixed, "steel", Vector3(-11.394, 5.174, -7.938), Vector3(-11.394, 5.174, -6.062), 0.198, 14)
+	m.box(m.ruin, "#874f31", Vector3(-11.02, 4.22, -6.173), Vector3(0.393, 0.78, 0.089), Vector3(0, 0, 23))
+	m.box(m.awake, "hazard", Vector3(-11.015, 4.22, -6.163), Vector3(0.364, 0.895, 0.067), Vector3(0, 0, 23))
+	m.box(m.future, "cream", Vector3(-12, 5.645, -7), Vector3(1.552, 0.232, 0.952))
+	m.box(m.awake, "lamp_warm", Vector3(-12, 5.423, -6.534), Vector3(0.574, 0.108, 0.058))
+	m.box(m.fixed, "dark", Vector3(-12, 5.92, -7), Vector3(1.02, 0.212, 0.853))
