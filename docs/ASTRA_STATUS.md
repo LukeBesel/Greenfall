@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 08:28 UTC
+26 December 2026 · 08:30 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -54,7 +54,7 @@
 | G72 · quiet-count | `team/astra-quiet-count` | claimed | — | None, starting at `304086876` | A table per planet with the five busiest minutes and what you would cut there | None |
 | G74 · tests-slow | `team/astra-tests-slow` | claimed | — | None, starting at `304086876` | A table: file, what it waited for, what it does now. I measure before and after | None |
 | G75 · cd-card-waits | `team/astra-cd-card-waits` | claimed | — | None, starting at `304086876` | A test at 1280x720: both asked for in one frame, never both on screen in the same place, neither is lost | None |
-| G76 · museum-note-later | `team/astra-museum-note-later` | claimed | — | None, starting at `304086876` | A test: owed at the landing, said later, said once, kept over a save | None |
+| G76 · museum-note-later | `team/astra-museum-note-later` · [f4b6b7b57](https://github.com/LukeBesel/Greenfall/commit/f4b6b7b57297d57e47180172bbfefd87d7119b95) | CODE READY | [#503](https://github.com/LukeBesel/Greenfall/pull/503) | Two readers. Checked four openings, museum gating, real bar and interruption signatures, 26,765 timing and locale checks in JS. Four new GUT cases. | No engine. Import, museum suites, Rime to Anvil, High/Low, isolated Continue and return. | The prior planet’s news can reach Lumi away from the yard. The current offer remains home-only. |
 | G77 · parts-flow | `team/astra-parts-flow` | claimed | — | None, starting at `304086876` | A table per planet: source, Parts an hour, by which rule and line; what there is to buy; the three smallest changes that would make a Part matter again | None |
 | G73 · ways-read | `team/astra-ways-read` | blocked | — | Checked all four story.json files on update-one 304086876 and lead fbd259423. They have juno dialogue and zero ways entries. | Fetch the first update-one carrying Claude’s separated ways, then check every card and destination against that text. | Waiting for the separated entries. Leaving automatic juno lines alone. |
 | G70 · autoplay-bridge | `team/astra-autoplay-bridge` | claimed | — | None, starting at `304086876` | A test: with 25 Parts and the bridge as the goal it goes there and presses; with fewer it keeps gathering | None |
