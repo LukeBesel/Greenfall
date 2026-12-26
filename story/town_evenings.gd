@@ -458,6 +458,7 @@ func _up_basis(p: Vector3) -> Basis:
 # --- The party -----------------------------------------------------------------------------------
 
 func _put_party(at: Transform3D) -> void:
+	StorySfx.prewarm_music_box()  # a second or two of work: on a worker now, not in the frame of E
 	party = act.party()
 	_stand(party, at)
 	_block(true)
@@ -678,6 +679,8 @@ func _pack_up(seen: bool = false) -> void:
 	var gone := party
 	party = null
 	if seen and not Settings.reduced_motion:
+		for b: Node in gone.find_children("*", "StaticBody3D", true, false):
+			b.queue_free()  # a wall that shrinks would push Lumi
 		var tw := gone.create_tween()
 		tw.tween_property(gone, "scale", Vector3.ONE * 0.02, 0.7).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
 		tw.tween_callback(gone.queue_free)
