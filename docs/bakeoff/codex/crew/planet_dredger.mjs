@@ -40,7 +40,7 @@ function growth(m){
   // Small colonies on the shaded side of each float. Sides break the surface.
   for(const s of both)for(const [y,z,r] of [[10,-233,17],[27,-210,11],[16,-197,8],[45,217,18],[23,247,14],[14,450,11]]){
     if(!m.near && r<16)continue;
-    m.turn([s*492,y,z],[[-8,r],[r*.65,r*.56]],m.near?6:4,"enamel:cab596",[0,0,-90*s],"slate");
+    m.turn([s*492,y,z],[[-12,r],[r*.65,r*.56]],m.near?6:4,"enamel:cab596",[0,0,-90*s],"slate");
   }
 }
 function bumpers(m){
