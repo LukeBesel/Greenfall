@@ -210,7 +210,7 @@
      "type": "stat", "key": "rime_lake_voice", "target": 1, "trail": "lake", "from": 3,
      "lines": ["Come and sit down, Lumi. I said I would do this, and I am late enough already."]},
     {"id": "rime_plow5", "text": "Run five Frost Plows", "short": "Five Frost Plows",
-     "desc": "Two more from the Bot Bay. There is a lot of lake ice to thaw.",
+     "desc": "Build Frost Plows at the Bot Bay until you have five.",
      "hint": "Choose the model at the Bot Bay. Return there to release it.",
      "type": "robot", "key": "frost_plow", "target": 5,
      "lines": ["Ice closes again if nobody minds it. Five plows can keep that channel open for us."]},

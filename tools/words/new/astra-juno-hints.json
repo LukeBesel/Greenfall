@@ -183,6 +183,14 @@
     "pt_BR": "Leve os dois cabos à caixa na torre alta atrás da escória.",
     "zh_CN": "把两根电缆都接到矿渣堆后高塔上的接线盒。"
   },
+  "Build Frost Plows at the Bot Bay until you have five.": {
+    "de": "Baue in der Bot-Bucht Frost Plows, bis du fünf hast.",
+    "es": "Construye Frost Plows en la Bahía de robots hasta tener cinco.",
+    "fr": "Construis des Frost Plows dans la baie à robots pour en avoir cinq.",
+    "ja": "ボットベイでFrost Plowを合計5台になるまで作ろう。",
+    "pt_BR": "Construa Frost Plows na Baia de robôs até ter cinco.",
+    "zh_CN": "在机器人舱里生产 Frost Plow，凑够五台。"
+  },
   "Build up speed before you reach the line on the ice.": {
     "de": "Hol Schwung, bevor du die Linie im Eis erreichst.",
     "es": "Toma impulso antes de llegar a la línea del hielo.",
@@ -431,6 +439,14 @@
     "pt_BR": "Patine sobre a linha clara até o fim.",
     "zh_CN": "沿着冰上的浅线一直滑到尽头。"
   },
+  "Follow the marker to a camp where the lantern is still dark.": {
+    "de": "Folge der Markierung zum Lager mit der dunklen Laterne.",
+    "es": "Sigue el marcador hasta un campamento con el farol apagado.",
+    "fr": "Suis le repère jusqu'à un camp où la lanterne est encore éteinte.",
+    "ja": "目印をたどって、ランタンが消えているキャンプへ行こう。",
+    "pt_BR": "Siga o marcador até um acampamento com a lanterna apagada.",
+    "zh_CN": "跟着标记去找灯还没亮的营地。"
+  },
   "Follow the marker to each empty bed by OH-7 and plant there.": {
     "de": "Folg der Markierung zu jedem leeren Beet bei OH-7 und bepflanze es.",
     "es": "Sigue la marca hasta cada parterre vacío junto a OH-7 y planta allí.",
@@ -543,6 +559,14 @@
     "pt_BR": "Deixe um bloco no caminho do outro. Use o sino para desfazer o último empurrão.",
     "zh_CN": "让一块冰挡住另一块的去路。敲钟能撤销上一步。"
   },
+  "Let's wake the rest of B shift's camps, Lumi. The rocket knows the way.": {
+    "de": "Wecken wir die übrigen Lager der B-Schicht, Lumi. Die Rakete kennt den Weg.",
+    "es": "Despertemos los demás campamentos del turno B, Lumi. El cohete conoce el camino.",
+    "fr": "Réveillons les autres camps de l'équipe B, Lumi. La fusée connaît le chemin.",
+    "ja": "B班の残りのキャンプも起こそう、Lumi。道はロケットが知っているよ。",
+    "pt_BR": "Vamos despertar os outros acampamentos do turno B, Lumi. O foguete conhece o caminho.",
+    "zh_CN": "Lumi，我们去唤醒 B 班剩下的营地吧。火箭认得路。"
+  },
   "Lift the lamp with the crane. Use the switch at the mast.": {
     "de": "Heb die Lampe mit dem Kran an. Leg den Schalter am Mast um.",
     "es": "Sube la lámpara con la grúa. Acciona el interruptor del mástil.",
@@ -646,6 +670,14 @@
     "ja": "石炭車を側線に入れたら、分岐を越えるまでバックしよう。",
     "pt_BR": "Leve o vagão de carvão ao desvio e dê ré até passar pelas agulhas.",
     "zh_CN": "把煤车推进岔道，再倒车退过道岔。"
+  },
+  "Ochre sent broken mirrors. OH-3 brought them to the pad himself, he says.": {
+    "de": "Ochre hat zerbrochene Spiegel geschickt. OH-3 hat sie selbst zum Landeplatz gebracht, sagt er.",
+    "es": "Ochre ha enviado espejos rotos. OH-3 los llevó él mismo a la plataforma, según dice.",
+    "fr": "Ochre a envoyé des miroirs brisés. OH-3 les a apportés lui-même à l'aire de lancement, à ce qu'il dit.",
+    "ja": "Ochreからは割れた鏡。OH-3が自分で着陸パッドまで運んだんだって。",
+    "pt_BR": "Ochre mandou espelhos quebrados. O próprio OH-3 os levou até a plataforma, ele diz.",
+    "zh_CN": "Ochre 送来了碎镜子。OH-3 说，是他亲自运到停机坪的。"
   },
   "On the island you chose, look near the pad for each job.": {
     "de": "Such auf der gewählten Insel beim Landeplatz nach der nächsten Aufgabe.",
@@ -1079,6 +1111,14 @@
     "pt_BR": "Pegue o elevador da torre. Desça de trenó até o fim.",
     "zh_CN": "坐塔下的升降机上去，再乘雪橇滑到底。"
   },
+  "The basins are filling. Three Scrap Cutters can keep the pipes clear.": {
+    "de": "Die Becken füllen sich. Drei Scrap Cutter können die Rohre frei halten.",
+    "es": "Las balsas se están llenando. Tres Scrap Cutters pueden mantener despejadas las tuberías.",
+    "fr": "Les bassins se remplissent. Avec trois Scrap Cutters, les tuyaux resteront dégagés.",
+    "ja": "水槽がいっぱいになってきた。Scrap Cutterが3台あれば、配管が詰まらずに済むよ。",
+    "pt_BR": "Os tanques estão enchendo. Três Scrap Cutters podem manter os canos desobstruídos.",
+    "zh_CN": "池子快满了。三台 Scrap Cutter 就能让管道保持畅通。"
+  },
   "The board at the Pan Light shows which islands still need work.": {
     "de": "Die Tafel am Salinenlicht zeigt, welche Inseln noch Hilfe brauchen.",
     "es": "El panel de la Luz de las salinas muestra qué islas faltan.",
@@ -1094,6 +1134,14 @@
     "ja": "ざらざらした雪は滑ってくるブロックを止めるよ。",
     "pt_BR": "Os trechos de neve áspera podem parar um bloco deslizando.",
     "zh_CN": "粗糙的雪地能让滑行中的冰块停下来。"
+  },
+  "They saw her lamp from three lookouts. Let's take a bearing at each one, starting at Red Cape.": {
+    "de": "Von drei Ausgucken aus hat man ihre Lampe gesehen. Peilen wir sie von jedem aus an. Zuerst vom Roten Kap.",
+    "es": "Vieron su farol desde tres puestos de vigía. Tomemos el rumbo desde cada uno, empezando por Cabo Rojo.",
+    "fr": "On a vu sa lampe depuis trois postes de guet. Relevons sa direction depuis chacun, en commençant par le Cap Rouge.",
+    "ja": "三つの見張り台から船の灯りが見えたんだ。赤い岬から順に、方角を確かめよう。",
+    "pt_BR": "Viram a lanterna dela de três postos de vigia. Vamos medir a direção em cada um, começando pelo Cabo Vermelho.",
+    "zh_CN": "三座守望台都有人看见过船灯。我们去每座守望台测一次方位，先从红角开始。"
   },
   "Tie each bell's clapper. Sail slowly ahead of the whale.": {
     "de": "Binde jeden Klöppel fest. Fahr langsam vor dem Wal her.",
@@ -1254,6 +1302,14 @@
     "ja": "おもちゃの船が回っているよ。横まで来るのを待とう。",
     "pt_BR": "Veja os barquinhos dando voltas. Espere um passar ao seu lado.",
     "zh_CN": "看看玩具船怎么绕圈。等一艘开到船边来。"
+  },
+  "We need three Scrap Cutters in all. Any Bot Bay can build them.": {
+    "de": "Wir brauchen insgesamt drei Scrap Cutter. Jede Bot-Bucht kann sie bauen.",
+    "es": "Necesitamos tres Scrap Cutters en total. Cualquier Bahía de robots puede construirlos.",
+    "fr": "Il nous faut trois Scrap Cutters en tout. N'importe quelle baie à robots peut les construire.",
+    "ja": "Scrap Cutterは全部で3台必要だよ。どのボットベイでも作れるよ。",
+    "pt_BR": "Precisamos de três Scrap Cutters no total. Qualquer Baia de robôs pode construí-los.",
+    "zh_CN": "一共需要三台 Scrap Cutter，任意机器人舱都能造。"
   },
   "You can put the lenses back at the lantern and try again.": {
     "de": "An der Laterne kannst du die Linsen zurücksetzen und neu anfangen.",
