@@ -38075,8 +38075,8 @@ msgid "Clear the marked hexes. Every one warms the domes a little."
 msgstr "Nettoie les hexagones marqués. Chacun réchauffe un peu les dômes."
 
 #: data/planets/rime/route.json:objectives[rime_pct9].lines
-msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
-msgstr "Toutes les bases sont réveillées, Lumi. Maintenant, la neige entre elles. L'équipage a laissé quelque chose dessous, je crois."
+msgid "All bases are awake, Lumi. Now the snow between them. The crew hid something there."
+msgstr "Toutes les bases sont réveillées, Lumi. Maintenant, la neige entre elles. L'équipage y a caché quelque chose."
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"
@@ -41131,6 +41131,9 @@ msgstr ""
 "Marit est dehors. Elle dit que la navette n'attendra pas, et qu'elle, si. Alors j'y vais.\n"
 "\n"
 "Inger"
+
+#~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+#~ msgstr "Toutes les bases sont réveillées, Lumi. Maintenant, la neige entre elles. L'équipage a laissé quelque chose dessous, je crois."
 
 #~ msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
 #~ msgstr "Des grues blanches tournoient à lents battements d'ailes, haut au-dessus du vieux terrain d'atterrissage. L'arche gardait leurs œufs dans sa réserve de graines ; cette volée est la première à prendre l'air."

@@ -38041,8 +38041,8 @@ msgid "Clear the marked hexes. Every one warms the domes a little."
 msgstr "清理标记的六角格。每清一格，穹顶就暖一点。"
 
 #: data/planets/rime/route.json:objectives[rime_pct9].lines
-msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
-msgstr "所有基地都醒了，Lumi。现在轮到它们之间的雪。我想船员在下面留了些东西。"
+msgid "All bases are awake, Lumi. Now the snow between them. The crew hid something there."
+msgstr "所有基地都醒了，Lumi。现在轮到它们之间的雪。船员在那里藏了些东西。"
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"
@@ -41097,6 +41097,9 @@ msgstr ""
 "玛丽特站在外面。她说穿梭机不会等，但她会等。所以我走了。\n"
 "\n"
 "英厄"
+
+#~ msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
+#~ msgstr "所有基地都醒了，Lumi。现在轮到它们之间的雪。我想船员在下面留了些东西。"
 
 #~ msgid "White cranes circle high over the old landing field on slow wingbeats. The ark's seed vault carried their eggs; this flock is the first to fly."
 #~ msgstr "白鹤缓缓扇动翅膀，在旧着陆场的高空盘旋。方舟的种子库带来了它们的蛋；这是第一群飞上天的鹤。"

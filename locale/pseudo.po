@@ -38072,8 +38072,8 @@ msgid "Clear the marked hexes. Every one warms the domes a little."
 msgstr "[Çļéàŕ ţĥé màŕķéð ĥéxéš. Évéŕý ôñé ŵàŕmš ţĥé ðôméš à ļîţţļé. ~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_pct9].lines
-msgid "All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."
-msgstr "[Àļļ ţĥé bàšéš àŕé àŵàķé, Ļûmî. Ñôŵ ţĥé šñôŵ béţŵééñ ţĥém. Ţĥé çŕéŵ ļéƒţ šôméţĥîñĝ ûñðéŕ îţ, Î ţĥîñķ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "All bases are awake, Lumi. Now the snow between them. The crew hid something there."
+msgstr "[Àļļ bàšéš àŕé àŵàķé, Ļûmî. Ñôŵ ţĥé šñôŵ béţŵééñ ţĥém. Ţĥé çŕéŵ ĥîð šôméţĥîñĝ ţĥéŕé. ~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: data/planets/rime/route.json:objectives[rime_wish_drawings].text
 msgid "Look at the old crew's drawings"

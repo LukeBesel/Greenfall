@@ -262,7 +262,7 @@
     {"hubs": "rest"},
     {"id": "rime_pct9", "radio": true, "text": "Clean 9% of Rime", "short": "Rime to 9%", "type": "planet_pct", "target": 0.09,
      "desc": "Clear the marked hexes. Every one warms the domes a little.",
-     "lines": ["All the bases are awake, Lumi. Now the snow between them. The crew left something under it, I think."]},
+     "lines": ["All bases are awake, Lumi. Now the snow between them. The crew hid something there."]},
     {"id": "rime_wish_drawings", "radio": true, "text": "Look at the old crew's drawings", "short": "The crew's drawings", "type": "flag", "key": "late_works_seen", "target": 1, "trail": "wish", "part": "drawings", "from": 0,
      "desc": "Three boards on the pad at Drill Camp. Stand in front of each one.",
      "lines": ["Four memos about heat, and not one about the people. The people left drawings. Go and see."]},

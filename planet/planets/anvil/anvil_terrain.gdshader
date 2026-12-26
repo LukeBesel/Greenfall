@@ -62,10 +62,16 @@ float vnoise(vec2 p) {
 	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
 }
 
+// The noise is made in square cells. Turned askew, and each finer layer askew to the one before, the cells
+// do not show: laid square to the yard they gave the ash and the rust edges straight as a box.
+const mat2 SKEW2 = mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8));
+const mat3 SKEW3 = mat3(vec3(0.48, 0.64, -0.6), vec3(-0.8, 0.6, 0.0), vec3(0.36, 0.48, 0.8));
+
 float fbm(vec2 p) {
 	float v = 0.0;
 	float a = 0.5;
 	for (int i = 0; i < 4; i++) {
+		p = SKEW2 * p;
 		v += a * vnoise(p);
 		p = p * 2.03 + 17.3;
 		a *= 0.5;
@@ -175,7 +181,9 @@ void fragment() {
 	float n1 = fbm(p * 0.011);
 	float n2 = fbm(p * 0.06 + 11.0);
 	vec3 q = vec3(p.x, wpos.y, p.y);
-	float n3 = vnoise3(q * 0.3) * 0.55 + vnoise3(q * 0.83 + 7.1) * 0.3 + vnoise3(q * 2.3 + 3.7) * 0.15;
+	vec3 qs = SKEW3 * q;
+	vec3 qt = SKEW3 * qs;
+	float n3 = vnoise3(qs * 0.3) * 0.5 + vnoise3(qt * 0.83 + 7.1) * 0.3 + vnoise3(SKEW3 * qt * 2.3 + 3.7) * 0.2;
 	float dist = cam_d;
 	vec3 qx = dFdx(q);
 	vec3 qy = dFdy(q);
@@ -269,7 +277,7 @@ void fragment() {
 			cr.w += (vnoise3(q * 7.0) - 0.5) * 0.035 + (lb - 0.45) * 0.03;
 			// Measured along the surface: where a crack runs level with it, it would open into a pool.
 			cr.w /= max(length(cr.xyz - n * dot(cr.xyz, n)), 0.12);
-			float open = smoothstep(0.34, 0.62, vnoise3(q * 0.21 + 13.0) + (n3 - 0.5) * 0.3);
+			float open = smoothstep(0.34, 0.62, vnoise3(qs * 0.21 + 13.0) + (n3 - 0.5) * 0.3);
 			float wide = 0.006 + 0.026 * open;
 			float aa = 0.3 * length(fwidth(q)) + 0.002;
 			// The far wall of a crack is the one we see into it.
