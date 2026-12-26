@@ -61,3 +61,20 @@ func test_a_light_that_fades_to_black_is_found() -> void:
 	m.material_override = mat
 	assert_ne(fault(m), "")
 	m.free()
+
+
+## Lucas, 26 Dec 2026: "The robots can and should have glow under them."
+func test_every_robot_has_its_glow() -> void:
+	for t: Dictionary in Economy.robot_cfg["types"]:
+		for look: String in LOOKS:
+			var v := RobotVisual.new()
+			add_child(v)
+			v.build(str(t["id"]), look)
+			var light := 0.0
+			for m: MeshInstance3D in v.find_children("*", "MeshInstance3D", true, false):
+				var mat := m.material_override as BaseMaterial3D
+				if m.mesh is PlaneMesh and mat != null and m.name != "contact":
+					var tex := mat.albedo_texture as GradientTexture2D
+					light = maxf(light, mat.albedo_color.v * mat.albedo_color.a * tex.gradient.sample(0.0).a * minf((m.mesh as PlaneMesh).size.x * m.scale.x, 1.0))
+			assert_gt(light, 0.4, "%s %s" % [t["id"], look])
+			v.free()
