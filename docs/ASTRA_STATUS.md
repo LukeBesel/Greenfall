@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 10:17 UTC
+26 December 2026 · 10:19 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -92,5 +92,6 @@ Open issue for a separate fix. `ui/system_map.gd:764` still promises that Parts 
 | G60 · radio-more | `team/astra-radio-more` | claimed | — | None, starting at `31e8c85eb` | Never during a film, a race or a job; six translations | None |
 | G27 · bugs-rime-end | `team/astra-bugs-rime-end` | claimed | — | None, starting at `31e8c85eb` | as above | None |
 | X01 · parts-travel | `team/astra-parts-travel` | claimed | — | None, starting at `31e8c85eb` | Parts travel claim at ui/system_map.gd:764. Check local and legacy wallets, no save or icon edits, six languages and regression. | None |
+| X02 · news-reader | `team/astra-news-reader` | claimed | — | None, starting at `31e8c85eb` | G60 companion. Six reports in free play only, unheard on load, block films, races, jobs and travel, remember actual playback only. No pricing or save format changes. | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
