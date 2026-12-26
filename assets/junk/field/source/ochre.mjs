@@ -43,8 +43,8 @@ function oreSkip(m) {
         m.drum([side*302,342,s*238],11,17,5,steel,front);
       }
     }
-    if(m.mid) {
-      m.box([0,68,s*174],[568,57,33],rust,0,[12*s,0,0]);
+    if(m.mid || s>0) {
+      if(m.mid) m.box([0,68,s*174],[568,57,33],rust,0,[12*s,0,0]);
       m.box([0,207,s*212],[248,101,17],s>0?blue:rust,0,[12*s,0,0]);
       m.stamp([0,205,s*222],182,77,s>0?ink.caution:ink.tag,white,[12,s>0?0:180,0]);
     }
@@ -84,6 +84,12 @@ function haulReel(m) {
         for (const [x,y] of ring(6,(x,y)=>[x*231,y*231]))m.stamp([x,y,54],33,33,ink.bolt,tin);
         for(const s of pair) m.box([s*156,0,54],[37,426,17],timber,0,[0,0,2]);
         m.stamp([0,175,55],155,74,side<0?ink.caution:ink.tag,kraft,[0,0,-9]);
+      }
+      if(m.low && side>0) {
+        for(const s of pair) m.box([s*156,0,55],[39,426,15],timber,0,[0,0,2]);
+        m.stamp([0,175,53],155,74,ink.tag,kraft,[0,0,-9]);
+        m.stamp([0,-160,53],155,49,ink.caution,yellow,[0,0,-8]);
+        m.stamp([0,0,66],111,111,ink.bolt,teal);
       }
       if(m.near && side>0) {
         m.box([10,-160,55],[168,63,19],teal,0,[0,0,-12]);
@@ -125,6 +131,7 @@ function tricone(m) {
   for(let i=0;i<3;i++)m.at([0,0,0],[0,i*120-22,0],()=>{
     m.plate([0,0,0],[[97,165],[163,157],[199,244],[168,293],[129,281],[95,216]],
       m.mid?90:110,i===2?rust:teal);
+    if(m.low) m.stamp([151,224,56],28,35,ink.bolt,tin);
     const crown=m.mid?[[0,65],[19,75],[68,54],[97,34]]:[[0,72],[95,45]];
     m.at([101,212,0],[0,0,11],()=>{
       m.turn([0,0,0],crown,m.mid?7:5,m.mid?[track,steel,iron]:iron,[],tin);
@@ -170,6 +177,8 @@ function pitHelmet(m) {
     }
   });
   if(m.low) {
+    m.box([-111,45,2],[17,26,62],faded);
+    m.stamp([-121,45,2],44,16,ink.caution,white,[0,-90,0]);
     for(const s of pair)
       m.tube([[s*31,80,-114],[s*31,143,-54],[s*31,142,25],[s*31,85,89]],9,3,sun);
     return;
@@ -216,7 +225,10 @@ function brokenAxle(m) {
       hubN,m.mid?[rust,paint,iron]:rust,axle,teal);
     m.box([91,148,4],[131,98,148],faded,m.mid?19:0);
     if(m.low) {
-      m.box([-163,-16,0],[96,135,91],iron);
+      m.box([-163,-16,0],[96,135,91],teal);
+      m.stamp([91,199,2],97,65,ink.caution,yellow,top);
+      m.stamp([290,0,0],63,63,ink.bolt,tin,[0,90,0]);
+      for(const [y,z] of ring(5,(a,b)=>[116*a,116*b]))m.stamp([244,y,z],39,39,ink.bolt,tin,[0,90,0]);
       return;
     }
     m.box([29,151,0],[39,59,183],iron);
@@ -259,6 +271,7 @@ function point(m) {
     m.turn([-123,85,side*81],m.low?[[0,55],[26,55]]:[[0,52],[15,61],[22,61],[22,39],[16,35]],
       m.choose(5,6,9,12),m.low?iron:[rust,iron,worn,iron],rot,track);
     m.plate([0,0,side*76],[[-38,29],[157,19],[193,64],[-12,121]],23,steel);
+    if(m.low) m.stamp([-123,85,side*109],57,57,ink.bolt,tin,[0,side>0?0:180,0]);
     if(m.mid) {
       m.drum([-123,85,side*99],26,19,7,steel,rot,tin);
       m.stamp([-123,85,side*110],34,34,ink.bolt,worn,[0,side>0?0:180,0]);
@@ -269,7 +282,11 @@ function point(m) {
       m.box([-242,85,side*72],[42,152,26],rust,0,[0,0,-5]);
     }
   }
-  if(!m.mid) return;
+  if(!m.mid) {
+    m.box([-128,161,0],[123,18,82],teal,0,[0,0,-7]);
+    m.stamp([-128,172,0],90,44,ink.tag,kraft,[-90,0,-7]);
+    return;
+  }
   m.box([-252,85,0],[12,73,95],track);
   m.box([-128,161,0],[123,18,82],teal,8,[0,0,-7]);
   m.stamp([-128,172,0],90,44,ink.tag,kraft,[-90,0,-7]);
@@ -315,7 +332,11 @@ function sampleSack(m) {
   for(const [i,[x,y,z,r,h,c]] of chunks.slice(0,m.choose(1,2,4,6)).entries()) {
     m.turn([x,y,z],[[0,r*.8],[h*.5,r],[h,r*.47]],5,c,[i*3-9,36*i,4-i]);
   }
-  if(!m.mid) return;
+  if(!m.mid) {
+    m.box([-66,172,12],[82,18,118],paper,0,[4,3,0]);
+    m.stamp([-66,182,12],69,94,ink.tag,kraft,[-86,3,0]);
+    return;
+  }
   m.tube([[-305,72,139],[-244,83,152],[-162,93,160],[-43,87,160],[33,81,144],[117,63,140],[211,42,103]],6,3,fold);
   m.plate([179,98,52],[[-37,-23],[35,-13],[81,41],[-6,16]],62,paper,[4,-5,0]);
   m.plate([199,88,-51],[[-42,-26],[36,-15],[21,9],[-3,17],[-51,0]],94,kraft,[5,-11,8]);
@@ -351,6 +372,8 @@ function radiator(m) {
   }
   const center=[-6,246,0];
   if(m.low){
+    for(const s of pair)m.stamp([0,253,s>0?7:-71],398,381,ink.vents,iron,[0,s>0?0:180,0]);
+    m.stamp([-6,246,98],55,55,ink.bolt,tin);
     m.drum([-6,246,22],178,73,9,iron,front);
     m.drum([-6,246,72],48,49,6,steel,front);
     for(const a of [34,123,255])
@@ -427,6 +450,9 @@ function cabLight(m) {
     }
   }
   if(m.low) {
+    m.stamp([83,223,34],99,63,ink.tag,kraft,[-90,0,-2]);
+    m.stamp([0,120,-110],137,94,ink.vents,blue,[0,180,0]);
+    m.drum([106,121,139],35,13,6,"ae0982a",front);
     m.box([-6,119,145],[283,24,21],steel);
     return;
   }
