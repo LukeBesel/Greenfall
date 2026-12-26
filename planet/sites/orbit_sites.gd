@@ -172,6 +172,10 @@ func _setup() -> void:
 		DevHooks.tool("fx_burst").run_dev(so)
 	if DevHooks.has("fx-outline-probe"):  # [fx] dev: where the goal hex's outline is drawn (tools/fx_burst.gd)
 		DevHooks.tool("fx_burst").run_outline_probe(so)
+	if DevHooks.has("walk-dance"):  # [dance] dev: Lumi dances when left alone, a key ends it (tools/walk_dance.gd)
+		DevHooks.tool("walk_dance").run_dev(so)
+	if DevHooks.has("dance-film"):  # [dance] rendered: his dances from the play camera
+		DevHooks.tool("walk_dance").run_film(so)
 	if DevHooks.has("fx-walk"):  # [fx] dev: the clean trail and the hex's wipe with real keys (tools/fx_burst.gd)
 		DevHooks.tool("fx_burst").run_walk(so)
 	if DevHooks.has("art-guard"):  # [artguard] dev: what new art can break (tools/art_guard.gd, tools/art_guard.sh)

@@ -180,6 +180,8 @@ job_fx_walk() {
 	# [fx] The feel of the job (track A5): the ground is swept where Lumi took a piece and not where
 	# junk still lies, and a finished hex wipes its last dirt (tools/fx_burst.gd run_walk, real keys).
 	run fx_walk -- --fresh --orbit --no-intro --fx-walk --save-dir=check_exit_fx_$$
+	# Lumi dances when he is left alone with a song; a key ends it at once and still counts.
+	run walk_dance -- --fresh --orbit --no-intro --walk-dance --save-dir=check_exit_dance_$$
 }
 
 job_beam_audit() {
