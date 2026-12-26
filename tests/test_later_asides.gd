@@ -696,3 +696,110 @@ func test_project_takes_one_quiet_turn_then_a_distant_favour_can_return() -> voi
 	assert_eq(_line(), "", "same brief slot as a distant favour")
 	GameState.stats["time_played"] = 602.0
 	assert_eq(_line(), _expected("ochre", 2), "one project reminder is enough")
+
+
+## Use the live expanded chain so moving a chapter boundary cannot accidentally
+## turn a chapter into a second chance to advertise an item.
+func _rime_card(id: String) -> Dictionary:
+	var story := _world.objectives
+	story.world = _world
+	if not story.revealed:
+		story.chain = PlanetSteps.objectives([], "rime")
+		story.revealed = true
+	for i: int in story.chain.size():
+		if story.chain[i].get("id") == id:
+			story.step = i
+			return story.chain[i]
+	fail_test("Missing Rime card " + id)
+	return {}
+
+
+func test_rime_local_find_ends_with_the_visit(site: int = use_parameters([0, 1, 2, 3, 4])) -> void:
+	_visit("rime", site)
+	var ids := ["thermos", "mitten", "pocket_thermometer", "bite_bell", "knitted_tongs"]
+	var d := Treasures.def(ids[site])
+	assert_eq(int(d["site"]), site)
+	var e := _place(d, Treasures.new())
+	var want := tr("Optional: %s at %s") % [tr(d["name"]), HubPlan.hub_name("rime", site)]
+	var rows: Dictionary = PlanetFiles.read("rime", "leads.json")["sites"]
+	var row: Dictionary = rows[str(site)]
+	assert_eq(row["find"], d["id"])
+	for id: String in row["steps"]:
+		var card := _rime_card(id)
+		assert_false(card.has("trail"))
+		assert_eq(_aside.line(card, _world), want, id)
+	var departure := _rime_card("hub_fly_%d" % (site + 2))
+	if site > 0:
+		HubPlan.state(site)["woken"] = false
+		assert_eq(_aside.line(departure, _world), "", "finish local work first")
+		HubPlan.state(site)["woken"] = true
+	_world.field.hex_clean[1] = 0
+	assert_eq(_aside.line(departure, _world), "", "covered")
+	_world.field.hex_clean[1] = 1
+	(e["node"] as Node3D).hide()
+	assert_eq(_aside.line(departure, _world), "", "no prop yet")
+	(e["node"] as Node3D).show()
+	assert_eq(_aside.line(departure, _world), want)
+	e["taken"] = true
+	assert_eq(_aside.line(departure, _world), "", "picked up")
+	e["taken"] = false
+	GameState.flags["treasures"] = [d["id"]]
+	GameState.flags = JSON.parse_string(JSON.stringify(GameState.flags))
+	_aside = Asides.new()
+	assert_eq(_aside.line(departure, _world), "", "kept in a loaded save")
+	GameState.flags.erase("treasures")
+	assert_eq(_aside.line(departure, _world), want, "old save with no entry")
+	_purpose.site = -1
+	assert_eq(_aside.line(departure, _world), "", "leaving the yard")
+	_purpose.site = site
+	var next := _rime_card("hub_wake_%d" % (site + 2))
+	assert_eq(_aside.line(next, _world), "")
+	assert_eq(_aside.line(departure, _world), "", "stale card")
+
+
+func test_rime_first_clean_and_tower_stay_quiet() -> void:
+	_visit("rime", 0)
+	_place(Treasures.def("thermos"), Treasures.new())
+	for id: String in ["rime_camp", "tower"]:
+		assert_eq(_aside.line(_rime_card(id), _world), "")
+
+
+func test_rime_bell_waits_until_the_tracks_end() -> void:
+	_visit("rime", 3)
+	_place(Treasures.def("bite_bell"), Treasures.new())
+	var quiet := 0
+	for d: Dictionary in PlanetSteps.objectives([], "rime"):
+		if d.has("trail"):
+			assert_eq(_aside.line(_rime_card(d["id"]), _world), "")
+			quiet += 1
+	assert_gt(quiet, 0)
+	var after := _rime_card("rime_recycle")
+	assert_string_contains(_aside.line(after, _world), tr("Fishing Bell"))
+	_world.patch.cine_hold = true
+	assert_eq(_aside.line(after, _world), "")
+
+
+func test_rime_invitation_does_not_move_the_next_flight() -> void:
+	_visit("rime", 1)
+	_plan("rime")
+	GameState.orbit["rocket_owned"] = true
+	GameState.flags["rocket_tier"] = 3
+	var story := _world.objectives
+	var card := _rime_card("hub_fly_3")
+	var target := story.flight_destination(card)
+	assert_eq(target, HubPlan.hub_name("rime", 2))
+	assert_eq(_aside.line(card, _world), "")
+	_place(Treasures.def("mitten"), Treasures.new())
+	var route := story.chain.duplicate(true)
+	var step := story.step
+	var flags := GameState.flags.duplicate(true)
+	var plan := GameState.orbit.duplicate(true)
+	assert_string_contains(_aside.line(card, _world), tr("One Mitten"))
+	assert_eq(story.flight_destination(card), target)
+	assert_eq(story.step, step)
+	assert_eq_deep(story.chain, route)
+	assert_eq_deep(GameState.flags, flags)
+	assert_eq_deep(GameState.orbit, plan)
+	HubPlan.state(2)["seen"] = true
+	assert_eq(story.flight_destination(card), "")
+	assert_eq(story.value_of(card), story.target_of(card))

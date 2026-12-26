@@ -1,0 +1,10 @@
+{
+  "_doc": "Optional lines at the end of each visit. Keys are saved site numbers. Steps are existing cards on which the line may appear. The item must be visible here. These rows never enter the route.",
+  "sites": {
+    "0": {"find": "thermos", "steps": ["rime_ice", "rime_heater", "hub_fly_2"]},
+    "1": {"find": "mitten", "steps": ["rime_heater2", "rime_base3", "rime_plow", "rime_keepsake", "hub_fly_3"]},
+    "2": {"find": "pocket_thermometer", "steps": ["rime_research3", "rocket_tier_2", "hub_fly_4"]},
+    "3": {"find": "bite_bell", "steps": ["rime_recycle", "rime_pipes", "hub_fly_5"]},
+    "4": {"find": "knitted_tongs", "steps": ["rime_plow2", "rime_requests", "rocket_tier_3", "hub_fly_6"]}
+  }
+}
