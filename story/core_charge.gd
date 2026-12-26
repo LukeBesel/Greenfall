@@ -301,7 +301,7 @@ func _beat_memory() -> bool:
 	var side: Vector3 = front.cross(up).normalized()
 	c.cam.global_transform = Transform3D(Basis(), p + front * 2.6 + side * 0.9 + up * 1.2).looking_at(p + up * 0.8, up)
 	if model:
-		model.flash()
+		if not Settings.calm_light(): model.flash()
 		model.set_happy(1.0)
 	Audio.film_cue("chime", 1.2, -8.0)
 	c.caption(tr("Bloom Core  25%"))
@@ -359,9 +359,9 @@ func _beat_glow() -> void:
 	var p: Vector3 = (world.patch as Node3D).global_position
 	if model:
 		var tw := model.create_tween()
-		tw.tween_property(model, "core_glow", 2.4, 0.5)
+		tw.tween_property(model, "core_glow", GLOW_BRIGHT if Settings.calm_light() else 2.4, 0.5)
 		tw.tween_property(model, "core_glow", GLOW_BRIGHT, 1.6)
-		model.flash()
+		if not Settings.calm_light(): model.flash()
 		model.set_happy(1.0)
 	var gu: Vector3 = WorldUp.at(world, p)  # [orbB] local up on a round planet
 	Vfx.burst("big_sparkle", p + gu * 1.0, Color(0.5, 1.0, 0.85), 1.2)

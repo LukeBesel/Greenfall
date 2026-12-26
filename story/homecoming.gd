@@ -587,7 +587,7 @@ func _tray() -> bool:
 		if t >= TRAY_DOWN_S and not placed[0]:
 			placed[0] = true
 			lumi.holding = false
-			lumi.flash()
+			if not Settings.calm_light(): lumi.flash()
 			Audio.film_cue("chime", 1.0, -6.0)
 			st.soft_glow(table + Vector3.UP * 0.18, 0.75, Color(0.45, 0.95, 0.5), 0 if Settings.reduced_motion else 9)
 		if t >= TRAY_DOWN_S + 1.0 and t - dt < TRAY_DOWN_S + 1.0:

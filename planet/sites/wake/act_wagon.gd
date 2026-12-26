@@ -231,7 +231,7 @@ func _rock() -> void:
 		var idle: float = smoothstep(0.0, 0.5, e) * lerpf(1.0, 0.35, smoothstep(1.0, 4.0, e)) * (1.0 - smoothstep(seconds() - 0.9, seconds() - 0.3, t))
 		a += 0.0035 * sin(t * 19.0) * idle
 		lift = 0.006 * sin(t * 23.0) * idle
-	(_car["body"] as Node3D).transform = Transform3D(Basis.IDENTITY, Vector3(0, 0.75, 0)) \
+	(_car["body"] as Node3D).transform = Transform3D.IDENTITY if Settings.reduced_motion else Transform3D(Basis.IDENTITY, Vector3(0, 0.75, 0)) \
 		* Transform3D(Basis(_car["roll"], a), Vector3(0, lift - 0.75, 0))
 
 

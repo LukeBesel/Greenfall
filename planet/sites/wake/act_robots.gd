@@ -177,7 +177,7 @@ func _act(h: Held, dt: float) -> void:
 	rv.animate(b.moving_speed, false, dt)
 	if h.how == "blink" and h.badge:
 		var dark: bool = (u > 0.05 and u < 0.35) or (u > 0.6 and u < 0.9)  # two slow ones
-		h.badge.visible = not dark
+		h.badge.visible = Settings.calm_light() or not dark
 		if dark and rv._eye:
 			rv._eye.scale.y = lerpf(rv._eye.scale.y, 0.1, SphereMath.damp(16.0, dt))
 

@@ -148,7 +148,7 @@ func _look(head: float, calm: float) -> void:
 	for m: ShaderMaterial in _mats:
 		m.set_shader_parameter("head", head)
 		m.set_shader_parameter("chase", _chase)
-		m.set_shader_parameter("calm", calm)
+		m.set_shader_parameter("calm", 1.0 if Settings.calm_light() else calm)
 	for i: int in _lamps.size():
 		_lamps[i].light_energy = 1.5 * smoothstep(0.15 + 0.3 * i, 0.6 + 0.3 * i, head)
 

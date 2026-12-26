@@ -92,7 +92,7 @@ func _step_late(s: float) -> void:
 	var level: float = float((LATE[-1] as Array)[1])
 	for i: int in LATE.size() - 1:
 		if s < float(LATE[i + 1][0]):
-			level = lerpf(float(LATE[i][1]), float(LATE[i + 1][1]), smoothstep(float(LATE[i][0]), float(LATE[i + 1][0]), s))
+			level = smoothstep(0.0, float(LATE[-1][0]), s) if Settings.calm_light() else lerpf(float(LATE[i][1]), float(LATE[i + 1][1]), smoothstep(float(LATE[i][0]), float(LATE[i + 1][0]), s))
 			break
 	var l: Dictionary = _lamps[_late]
 	_light(l, level)

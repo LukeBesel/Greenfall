@@ -215,7 +215,7 @@ func play() -> void:
 			if line_i > BEAM_AT and not waved:
 				waved = true
 				model.set_happy(1.0)
-				model.flash()
+				if not Settings.calm_light(): model.flash()
 				Audio.play("chirp" if Audio.has_sound("chirp") else "blip", 1.4, -6.0)
 			if waved and line_i <= BEAM_AT + 2:
 				model.holding = fmod(t, 0.8) < 0.4
