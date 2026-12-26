@@ -68,7 +68,8 @@ func test_audit_rejects_a_base_or_a_find_that_does_not_exist() -> void:
 	assert_ne(GoalAudit.achievement_problem(bases, null, {}), "")
 	var keep := {"type": "stat", "key": "others_found", "target": 17}
 	assert_eq(GoalAudit.goal_problem(keep, null, {}, "tidewell"), "")
-	assert_ne(GoalAudit.goal_problem(keep, null, {}, "rime"), "", "the Locker travels, the island target does not")
+	keep["target"] = int(GoalAudit.local_limit("others_found", "rime")) + 1
+	assert_ne(GoalAudit.goal_problem(keep, null, {}, "rime"), "", "finds from other planets don't count on Rime")
 	var photos := {"type": "stat", "key": "ochre_m_photos", "target": 7}
 	assert_ne(GoalAudit.achievement_problem(photos, null, {}), "", "Sam left six photos")
 

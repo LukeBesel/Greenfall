@@ -371,6 +371,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-event-clock-sign` 9221a8954 (PR 647) | The event card keeps room for the warning beside its clock, long names wrap |
 | `team/astra-extras-shown` 522a62b0e (PR 648) | After a story Juno names the sleeping bases whose crews could use a hand |
 | `team/astra-anvil-leads` 79ce6abae (PR 649) | Anvil: a quiet line on the card names one thing at ten bases |
+| `team/astra-data-doc` be791d712 (PR 655) | docs/DATA.md: what every data file is for, who reads it and what must not be renamed |
+| `team/astra-arrival-lines` e7960629e (PR 657) | twelve landings on planets 2 to 5 name something Lumi can see from the pad |
+| `team/astra-papers-read` b6b367dcb (PR 658) | ten letters and notes are shorter, each with one wish of its writer |
+| `team/astra-rime-pipe-walk` 063b433c1 (PR 656) | Rime, Pipe Bend: after the wake a walk along the warm pipe to the toast rack, two to three minutes |
 | `team/astra-calm-films` 882d38064 (PR 650) | Flashes and flicker in ten films and wake shows heed the two calm settings |
 | `team/astra-ochre-tidewell-leads` 393b5eae2 (PR 651) | The same quiet line on Ochre and Tidewell |
 | `team/astra-place-names-grammar` 7305e6e7e (PR 652) | Base names in sentences, six languages; without nine short ones that read worse |
@@ -422,7 +426,7 @@ Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most 
 | w-extras, menus, w-story-all, w-sound, w-landing | Codex and curiosity counts, screens, films, sounds, first lessons | read: repaired another way since, nothing taken |
 | w-window | windows, minimizing | open: needs a check on Windows. Touches `ui/loading_screen.gd` |
 | fps-*, w-gpu, load, map | speed on slow computers | open, measured on the old state only |
-| visions-rime 76adf14a9 | two more old-TV films on Rime | next after the repairs |
+| visions-rime 76adf14a9 | two more old-TV films on Rime | in `team/update-next`, drawn and looked at |
 | roads-ochre f96c7ef6e | surprises along Ochre's lamp roads | after that |
 | drift-tidewell 7f6dfae9a | things that drift past, odd catches | after that, unfinished |
 | anvil-small-two b95465ef3 | the rest of Anvil's second half | open |
