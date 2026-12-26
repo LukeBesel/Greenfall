@@ -1,0 +1,80 @@
+{
+  "_doc": "Tidewell's eleven far bases, in route order (docs/WAKES.md). Both stacks use the lip of the tilted funnel in TideProps.barge, measured in the horn's frame.",
+  "north_quay": {
+    "line": "The {landmark} waters the mangroves again.",
+    "acts": [{"do": "spray", "when": 0.6, "first": "boot"}],
+    "look": {"back": 15, "up": 4.5, "side": 20, "aim": 0.23, "hold": 5.6},
+    "chat": [{"juno": "Somebody walked home with one wet foot."}]
+  },
+  "corran_rig": {
+    "line": "The {landmark} now lifts silt off the reef.",
+    "acts": [{"do": "birds", "when": 1.2, "kind": "gull", "count": 7, "away": 0.25}],
+    "look": {"back": 30, "up": 24, "side": -95, "aim": 0.93, "hold": 6.6},
+    "chat": [{"juno": "That last gull nearly slept through it."}]
+  },
+  "ore_barge": {
+    "line": "{base} has stopped leaking.",
+    "acts": [{"do": "horn", "when": 0.5, "at": [-0.71, 15.01, 1.98], "bare": true, "wide": 0.9, "beats": [1.1], "pitch": 0.84}],
+    "look": {"back": 26, "up": 11, "side": -25, "aim": 0.88, "hold": 5},
+    "chat": [{"juno": "Was that an echo or another boat?"}]
+  },
+  "coral_reach": {
+    "line": "The {landmark} calls the fish back.",
+    "acts": [{"do": "radio", "when": 0.6, "horns": 3, "says": []}],
+    "look": {"back": 20, "up": 9, "aim": 0.46, "hold": 5.2},
+    "chat": [{"juno": "Can the fish hear us through all that water?"}]
+  },
+  "bell_moorings": {
+    "line": "The {landmark} guides boats through fog again.",
+    "acts": [{"do": "bell", "when": 0.9, "reach": 24, "speed": 8, "pitch": 0.91}],
+    "look": {"back": 16, "up": 5, "aim": 0.14, "hold": 5.8},
+    "chat": [{"juno": "I felt that last ring in my bolts."}]
+  },
+  "pims_hill": {
+    "line": "The {landmark} can water Grandad's tree.",
+    "acts": [
+      {"do": "lamps", "when": 0, "run": 1.5, "late": false, "lanterns": 3},
+      {"do": "spray", "when": 2.1, "first": "bottle", "turn": 4, "far": 2.8}
+    ],
+    "look": {"back": 16, "up": 5, "side": 30, "aim": 0.25, "hold": 6.8},
+    "chat": [{"juno": "We could put our reply in that bottle."}]
+  },
+  "ferry_dock": {
+    "_doc": "The trolley hangs from the third crossbar of the raft crane. The clock lands on the east deck, clear of the fixed hook and string of lights.",
+    "line": "The {landmark} is unloading freight again.",
+    "acts": [{"do": "crate", "when": 0.7, "inside": "clock", "jib": [11.66, 6.84, -9.83], "spot": [15.15, -9.63]}],
+    "look": {"back": 15, "up": 5.5, "side": -29, "aim": 0.36, "hold": 6.8},
+    "chat": [{"juno": "Did the ferry leave at one, Lumi?"}]
+  },
+  "kelp_shallows": {
+    "line": "The {landmark} shows the way to the beds.",
+    "acts": [{"do": "bunting", "when": 0.9, "wear": "signal", "lines": 2, "count": 7, "wind": 0.75}],
+    "look": {"back": 28, "up": 10, "aim": 0.49, "hold": 4.7, "side": -24},
+    "chat": [{"juno": "Looks like kelp grows in the wind, too."}]
+  },
+  "tern_rocks": {
+    "_doc": "The beam uses the lighthouse's own turning lens. Only the temporary light goes away.",
+    "line": "The {landmark} marks the rocks at night.",
+    "acts": [{"do": "beam", "when": 0.7, "round_s": 6.4, "reach": 82, "spread": 5, "goes": true}],
+    "look": {"back": 27, "up": 9, "aim": 0.62, "hold": 5.6},
+    "chat": [{"juno": "Six whole broods and hardly a peep."}]
+  },
+  "sunk_pier": {
+    "line": "The cannery no longer drains into the bay.",
+    "acts": [
+      {"do": "lamps", "when": 0, "run": 1.8, "late": false, "lanterns": 3},
+      {"do": "horn", "when": 2.5, "at": [-0.71, 15.01, 1.98], "bare": true, "wide": 0.9, "coughs": 0, "beats": [0.3, 0.65], "pitch": 1.15, "answer": false}
+    ],
+    "look": {"back": 26, "up": 12, "side": 14, "aim": 0.75, "hold": 4.5},
+    "chat": [{"juno": "I bet the mouse on line two knows that whistle."}]
+  },
+  "far_rig": {
+    "line": "Robots now work in the outer shallows.",
+    "acts": [
+      {"do": "lamps", "when": 0, "run": 2.6},
+      {"do": "birds", "when": 3.1, "kind": "gull", "count": 2, "rounds": 0.8, "away": 0}
+    ],
+    "look": {"back": 36, "up": 23, "side": 78, "aim": 0.72, "hold": 7.2},
+    "chat": [{"juno": "I'll draw the light beside us on my map."}]
+  }
+}

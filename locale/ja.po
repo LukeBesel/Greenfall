@@ -41814,6 +41814,94 @@ msgstr "{landmark}から八つの基地が全部見える。"
 msgid "We'd be one dot on that map, you and me."
 msgstr "そのマップなら、ぼくら二人で点ひとつだね。"
 
+#: data/wakes/tidewell.json:north_quay.line
+msgid "The {landmark} waters the mangroves again."
+msgstr "{landmark}からまたマングローブに水が届く。"
+
+#: data/wakes/tidewell.json:north_quay.chat[0].juno
+msgid "Somebody walked home with one wet foot."
+msgstr "だれか、片足だけぬらして帰ったんだね。"
+
+#: data/wakes/tidewell.json:corran_rig.line
+msgid "The {landmark} now lifts silt off the reef."
+msgstr "{landmark}がサンゴ礁の泥を取り除く。"
+
+#: data/wakes/tidewell.json:corran_rig.chat[0].juno
+msgid "That last gull nearly slept through it."
+msgstr "最後のカモメ、もう少しで寝過ごすところだったね。"
+
+#: data/wakes/tidewell.json:ore_barge.line
+msgid "{base} has stopped leaking."
+msgstr "{base}からの流出が止まった。"
+
+#: data/wakes/tidewell.json:ore_barge.chat[0].juno
+msgid "Was that an echo or another boat?"
+msgstr "今のはこだまかな、それとも別の船？"
+
+#: data/wakes/tidewell.json:coral_reach.line
+msgid "The {landmark} calls the fish back."
+msgstr "{landmark}が魚たちを呼び戻す。"
+
+#: data/wakes/tidewell.json:coral_reach.chat[0].juno
+msgid "Can the fish hear us through all that water?"
+msgstr "こんなに水があっても、魚にぼくらの声が届くかな？"
+
+#: data/wakes/tidewell.json:bell_moorings.line
+msgid "The {landmark} guides boats through fog again."
+msgstr "{landmark}がまた霧の中で船を導く。"
+
+#: data/wakes/tidewell.json:bell_moorings.chat[0].juno
+msgid "I felt that last ring in my bolts."
+msgstr "最後の一音、ぼくのネジまで震えたよ。"
+
+#: data/wakes/tidewell.json:pims_hill.line
+msgid "The {landmark} can water Grandad's tree."
+msgstr "{landmark}でおじいちゃんの木に水をやれる。"
+
+#: data/wakes/tidewell.json:pims_hill.chat[0].juno
+msgid "We could put our reply in that bottle."
+msgstr "あの瓶にぼくらの返事を入れられるね。"
+
+#: data/wakes/tidewell.json:ferry_dock.line
+msgid "The {landmark} is unloading freight again."
+msgstr "{landmark}がまた荷物を降ろしている。"
+
+#: data/wakes/tidewell.json:ferry_dock.chat[0].juno
+msgid "Did the ferry leave at one, Lumi?"
+msgstr "Lumi、渡し船は一時に出てたのかな？"
+
+#: data/wakes/tidewell.json:kelp_shallows.line
+msgid "The {landmark} shows the way to the beds."
+msgstr "{landmark}が藻場への道しるべになった。"
+
+#: data/wakes/tidewell.json:kelp_shallows.chat[0].juno
+msgid "Looks like kelp grows in the wind, too."
+msgstr "海藻って、風の中でも育つんだね。"
+
+#: data/wakes/tidewell.json:tern_rocks.line
+msgid "The {landmark} marks the rocks at night."
+msgstr "{landmark}が夜の岩場を照らす。"
+
+#: data/wakes/tidewell.json:tern_rocks.chat[0].juno
+msgid "Six whole broods and hardly a peep."
+msgstr "六つも巣があるのに、ひなは静かだね。"
+
+#: data/wakes/tidewell.json:sunk_pier.line
+msgid "The cannery no longer drains into the bay."
+msgstr "缶詰工場の排水はもう湾に流れ込まない。"
+
+#: data/wakes/tidewell.json:sunk_pier.chat[0].juno
+msgid "I bet the mouse on line two knows that whistle."
+msgstr "2番ラインのネズミはきっとあの汽笛を知ってるよ。"
+
+#: data/wakes/tidewell.json:far_rig.line
+msgid "Robots now work in the outer shallows."
+msgstr "沖の浅瀬でもロボットが働き始めた。"
+
+#: data/wakes/tidewell.json:far_rig.chat[0].juno
+msgid "I'll draw the light beside us on my map."
+msgstr "マップのぼくらの横に灯りを描いておくね。"
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "次に切る人へ"

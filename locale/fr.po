@@ -41848,6 +41848,94 @@ msgstr "Du {landmark}, on voit les huit bases."
 msgid "We'd be one dot on that map, you and me."
 msgstr "Sur cette carte, toi et moi, on ferait un seul point."
 
+#: data/wakes/tidewell.json:north_quay.line
+msgid "The {landmark} waters the mangroves again."
+msgstr "La {landmark} arrose à nouveau les palétuviers."
+
+#: data/wakes/tidewell.json:north_quay.chat[0].juno
+msgid "Somebody walked home with one wet foot."
+msgstr "Quelqu'un est rentré avec un pied mouillé."
+
+#: data/wakes/tidewell.json:corran_rig.line
+msgid "The {landmark} now lifts silt off the reef."
+msgstr "La {landmark} retire la vase du récif."
+
+#: data/wakes/tidewell.json:corran_rig.chat[0].juno
+msgid "That last gull nearly slept through it."
+msgstr "La dernière mouette a failli rater le réveil."
+
+#: data/wakes/tidewell.json:ore_barge.line
+msgid "{base} has stopped leaking."
+msgstr "{base} ne fuit plus."
+
+#: data/wakes/tidewell.json:ore_barge.chat[0].juno
+msgid "Was that an echo or another boat?"
+msgstr "C'était l'écho ou un autre bateau ?"
+
+#: data/wakes/tidewell.json:coral_reach.line
+msgid "The {landmark} calls the fish back."
+msgstr "La {landmark} rappelle les poissons."
+
+#: data/wakes/tidewell.json:coral_reach.chat[0].juno
+msgid "Can the fish hear us through all that water?"
+msgstr "Les poissons nous entendent sous toute cette eau ?"
+
+#: data/wakes/tidewell.json:bell_moorings.line
+msgid "The {landmark} guides boats through fog again."
+msgstr "La {landmark} guide les bateaux dans la brume."
+
+#: data/wakes/tidewell.json:bell_moorings.chat[0].juno
+msgid "I felt that last ring in my bolts."
+msgstr "Au dernier coup, même mes boulons ont vibré."
+
+#: data/wakes/tidewell.json:pims_hill.line
+msgid "The {landmark} can water Grandad's tree."
+msgstr "La {landmark} peut arroser l'arbre de Papi."
+
+#: data/wakes/tidewell.json:pims_hill.chat[0].juno
+msgid "We could put our reply in that bottle."
+msgstr "On glisserait bien notre réponse dans la bouteille."
+
+#: data/wakes/tidewell.json:ferry_dock.line
+msgid "The {landmark} is unloading freight again."
+msgstr "La {landmark} décharge à nouveau les marchandises."
+
+#: data/wakes/tidewell.json:ferry_dock.chat[0].juno
+msgid "Did the ferry leave at one, Lumi?"
+msgstr "Le ferry partait à une heure, Lumi ?"
+
+#: data/wakes/tidewell.json:kelp_shallows.line
+msgid "The {landmark} shows the way to the beds."
+msgstr "Le {landmark} indique où poussent les algues."
+
+#: data/wakes/tidewell.json:kelp_shallows.chat[0].juno
+msgid "Looks like kelp grows in the wind, too."
+msgstr "Tiens, les algues poussent aussi dans le vent."
+
+#: data/wakes/tidewell.json:tern_rocks.line
+msgid "The {landmark} marks the rocks at night."
+msgstr "Le {landmark} signale les rochers la nuit."
+
+#: data/wakes/tidewell.json:tern_rocks.chat[0].juno
+msgid "Six whole broods and hardly a peep."
+msgstr "Six couvées et à peine un piou."
+
+#: data/wakes/tidewell.json:sunk_pier.line
+msgid "The cannery no longer drains into the bay."
+msgstr "La conserverie ne rejette plus rien dans la baie."
+
+#: data/wakes/tidewell.json:sunk_pier.chat[0].juno
+msgid "I bet the mouse on line two knows that whistle."
+msgstr "La souris de la ligne deux doit connaître ce sifflet."
+
+#: data/wakes/tidewell.json:far_rig.line
+msgid "Robots now work in the outer shallows."
+msgstr "Les robots s'occupent des hauts-fonds au large."
+
+#: data/wakes/tidewell.json:far_rig.chat[0].juno
+msgid "I'll draw the light beside us on my map."
+msgstr "Je vais dessiner le feu à côté de nous sur ma carte."
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "À qui taillera ensuite"

@@ -41845,6 +41845,94 @@ msgstr "[Ţĥé {landmark} çàñ šéé àļļ éîĝĥţ bàšéš. ~~~~~~~~~~
 msgid "We'd be one dot on that map, you and me."
 msgstr "[Ŵé'ð bé ôñé ðôţ ôñ ţĥàţ màþ, ýôû àñð mé. ~~~~~~~~~~~]"
 
+#: data/wakes/tidewell.json:north_quay.line
+msgid "The {landmark} waters the mangroves again."
+msgstr "[Ţĥé {landmark} ŵàţéŕš ţĥé màñĝŕôvéš àĝàîñ. ~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:north_quay.chat[0].juno
+msgid "Somebody walked home with one wet foot."
+msgstr "[Šômébôðý ŵàļķéð ĥômé ŵîţĥ ôñé ŵéţ ƒôôţ. ~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:corran_rig.line
+msgid "The {landmark} now lifts silt off the reef."
+msgstr "[Ţĥé {landmark} ñôŵ ļîƒţš šîļţ ôƒƒ ţĥé ŕééƒ. ~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:corran_rig.chat[0].juno
+msgid "That last gull nearly slept through it."
+msgstr "[Ţĥàţ ļàšţ ĝûļļ ñéàŕļý šļéþţ ţĥŕôûĝĥ îţ. ~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:ore_barge.line
+msgid "{base} has stopped leaking."
+msgstr "[{base} ĥàš šţôþþéð ļéàķîñĝ. ~~~~~~]"
+
+#: data/wakes/tidewell.json:ore_barge.chat[0].juno
+msgid "Was that an echo or another boat?"
+msgstr "[Ŵàš ţĥàţ àñ éçĥô ôŕ àñôţĥéŕ bôàţ? ~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:coral_reach.line
+msgid "The {landmark} calls the fish back."
+msgstr "[Ţĥé {landmark} çàļļš ţĥé ƒîšĥ bàçķ. ~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:coral_reach.chat[0].juno
+msgid "Can the fish hear us through all that water?"
+msgstr "[Çàñ ţĥé ƒîšĥ ĥéàŕ ûš ţĥŕôûĝĥ àļļ ţĥàţ ŵàţéŕ? ~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:bell_moorings.line
+msgid "The {landmark} guides boats through fog again."
+msgstr "[Ţĥé {landmark} ĝûîðéš bôàţš ţĥŕôûĝĥ ƒôĝ àĝàîñ. ~~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:bell_moorings.chat[0].juno
+msgid "I felt that last ring in my bolts."
+msgstr "[Î ƒéļţ ţĥàţ ļàšţ ŕîñĝ îñ mý bôļţš. ~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:pims_hill.line
+msgid "The {landmark} can water Grandad's tree."
+msgstr "[Ţĥé {landmark} çàñ ŵàţéŕ Ĝŕàñðàð'š ţŕéé. ~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:pims_hill.chat[0].juno
+msgid "We could put our reply in that bottle."
+msgstr "[Ŵé çôûļð þûţ ôûŕ ŕéþļý îñ ţĥàţ bôţţļé. ~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:ferry_dock.line
+msgid "The {landmark} is unloading freight again."
+msgstr "[Ţĥé {landmark} îš ûñļôàðîñĝ ƒŕéîĝĥţ àĝàîñ. ~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:ferry_dock.chat[0].juno
+msgid "Did the ferry leave at one, Lumi?"
+msgstr "[Ðîð ţĥé ƒéŕŕý ļéàvé àţ ôñé, Ļûmî? ~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:kelp_shallows.line
+msgid "The {landmark} shows the way to the beds."
+msgstr "[Ţĥé {landmark} šĥôŵš ţĥé ŵàý ţô ţĥé béðš. ~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:kelp_shallows.chat[0].juno
+msgid "Looks like kelp grows in the wind, too."
+msgstr "[Ļôôķš ļîķé ķéļþ ĝŕôŵš îñ ţĥé ŵîñð, ţôô. ~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:tern_rocks.line
+msgid "The {landmark} marks the rocks at night."
+msgstr "[Ţĥé {landmark} màŕķš ţĥé ŕôçķš àţ ñîĝĥţ. ~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:tern_rocks.chat[0].juno
+msgid "Six whole broods and hardly a peep."
+msgstr "[Šîx ŵĥôļé bŕôôðš àñð ĥàŕðļý à þééþ. ~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:sunk_pier.line
+msgid "The cannery no longer drains into the bay."
+msgstr "[Ţĥé çàññéŕý ñô ļôñĝéŕ ðŕàîñš îñţô ţĥé bàý. ~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:sunk_pier.chat[0].juno
+msgid "I bet the mouse on line two knows that whistle."
+msgstr "[Î béţ ţĥé môûšé ôñ ļîñé ţŵô ķñôŵš ţĥàţ ŵĥîšţļé. ~~~~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:far_rig.line
+msgid "Robots now work in the outer shallows."
+msgstr "[Ŕôbôţš ñôŵ ŵôŕķ îñ ţĥé ôûţéŕ šĥàļļôŵš. ~~~~~~~~~~]"
+
+#: data/wakes/tidewell.json:far_rig.chat[0].juno
+msgid "I'll draw the light beside us on my map."
+msgstr "[Î'ļļ ðŕàŵ ţĥé ļîĝĥţ béšîðé ûš ôñ mý màþ. ~~~~~~~~~~~]"
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "[Ţô ŵĥôévéŕ çûţš ñéxţ ~~~~]"

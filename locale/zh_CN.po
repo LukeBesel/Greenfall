@@ -41814,6 +41814,94 @@ msgstr "从{landmark}上能看到全部八座基地。"
 msgid "We'd be one dot on that map, you and me."
 msgstr "在那张地图上，咱俩合起来才一个点。"
 
+#: data/wakes/tidewell.json:north_quay.line
+msgid "The {landmark} waters the mangroves again."
+msgstr "{landmark}又能给红树林送水了。"
+
+#: data/wakes/tidewell.json:north_quay.chat[0].juno
+msgid "Somebody walked home with one wet foot."
+msgstr "有人回家时只湿了一只脚。"
+
+#: data/wakes/tidewell.json:corran_rig.line
+msgid "The {landmark} now lifts silt off the reef."
+msgstr "{landmark}开始清理珊瑚礁上的淤泥了。"
+
+#: data/wakes/tidewell.json:corran_rig.chat[0].juno
+msgid "That last gull nearly slept through it."
+msgstr "最后那只海鸥差点睡过头了。"
+
+#: data/wakes/tidewell.json:ore_barge.line
+msgid "{base} has stopped leaking."
+msgstr "{base}不漏了。"
+
+#: data/wakes/tidewell.json:ore_barge.chat[0].juno
+msgid "Was that an echo or another boat?"
+msgstr "那是回声，还是另一条船？"
+
+#: data/wakes/tidewell.json:coral_reach.line
+msgid "The {landmark} calls the fish back."
+msgstr "{landmark}在呼唤鱼儿回来。"
+
+#: data/wakes/tidewell.json:coral_reach.chat[0].juno
+msgid "Can the fish hear us through all that water?"
+msgstr "隔着这么多水，鱼儿听得见我们吗？"
+
+#: data/wakes/tidewell.json:bell_moorings.line
+msgid "The {landmark} guides boats through fog again."
+msgstr "{landmark}又能在雾里给船带路了。"
+
+#: data/wakes/tidewell.json:bell_moorings.chat[0].juno
+msgid "I felt that last ring in my bolts."
+msgstr "最后那一声，连我的螺丝都震了。"
+
+#: data/wakes/tidewell.json:pims_hill.line
+msgid "The {landmark} can water Grandad's tree."
+msgstr "{landmark}能给爷爷的树浇水了。"
+
+#: data/wakes/tidewell.json:pims_hill.chat[0].juno
+msgid "We could put our reply in that bottle."
+msgstr "咱们可以把回信装进那个瓶子里。"
+
+#: data/wakes/tidewell.json:ferry_dock.line
+msgid "The {landmark} is unloading freight again."
+msgstr "{landmark}又开始卸货了。"
+
+#: data/wakes/tidewell.json:ferry_dock.chat[0].juno
+msgid "Did the ferry leave at one, Lumi?"
+msgstr "Lumi，渡船是一点开的吗？"
+
+#: data/wakes/tidewell.json:kelp_shallows.line
+msgid "The {landmark} shows the way to the beds."
+msgstr "{landmark}标出了海带田的位置。"
+
+#: data/wakes/tidewell.json:kelp_shallows.chat[0].juno
+msgid "Looks like kelp grows in the wind, too."
+msgstr "原来海带在风里也能长。"
+
+#: data/wakes/tidewell.json:tern_rocks.line
+msgid "The {landmark} marks the rocks at night."
+msgstr "{landmark}在夜里标出礁石的位置。"
+
+#: data/wakes/tidewell.json:tern_rocks.chat[0].juno
+msgid "Six whole broods and hardly a peep."
+msgstr "整整六窝小鸟，几乎听不见一声叫。"
+
+#: data/wakes/tidewell.json:sunk_pier.line
+msgid "The cannery no longer drains into the bay."
+msgstr "罐头厂的废水不再流进海湾了。"
+
+#: data/wakes/tidewell.json:sunk_pier.chat[0].juno
+msgid "I bet the mouse on line two knows that whistle."
+msgstr "二号线上的小老鼠肯定认得这声汽笛。"
+
+#: data/wakes/tidewell.json:far_rig.line
+msgid "Robots now work in the outer shallows."
+msgstr "远处的浅滩上也有机器人干活了。"
+
+#: data/wakes/tidewell.json:far_rig.chat[0].juno
+msgid "I'll draw the light beside us on my map."
+msgstr "我想在地图上画盏灯，就画在咱俩旁边。"
+
 #: planet/planets/rime/tales/hall.json:notes[0].title
 msgid "To whoever cuts next"
 msgstr "致下一个切冰的人"
