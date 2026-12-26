@@ -240,6 +240,7 @@ func _cinematic() -> void:
 	var hud: CanvasLayer = world.hud
 	hud.visible = false
 	cam.set("input_enabled", false)
+	StoryScene.stand_still(world)
 	if world.patch.input is PlayerInput:
 		(world.patch.input as PlayerInput).enabled = false
 	for i: int in _bars.size():

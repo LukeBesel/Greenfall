@@ -78,6 +78,7 @@ func answer() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	_frame(film.cam, from.origin, up, out)
 	await _show(film, from, up, out, story.get("answer", []))
 	_sending = false

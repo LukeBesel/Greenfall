@@ -1146,6 +1146,7 @@ func _voice() -> void:
 	film.world = world
 	add_child(film)
 	film.begin()
+	StoryScene.stand_still(world)
 	film.cam.far = 7000.0
 	film.fade_to(1.0, 0.6)
 	await film.hold(0.7)

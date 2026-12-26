@@ -220,6 +220,7 @@ func _begin() -> void:
 	_cine.world = world
 	add_child(_cine)
 	_cine.begin()
+	StoryScene.stand_still(world)
 	if DevHooks.has("intro-frames"):  # dev: the moment as a frame sequence (tools/intro_capture.gd)
 		var cap: Node = DevHooks.tool("intro_capture").new()
 		cap.intro = self

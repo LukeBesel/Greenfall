@@ -3955,15 +3955,15 @@ msgstr "die Seite an der Laterne lesen"
 msgid "put the lenses back"
 msgstr "die Linsen zurückstellen"
 
-#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:589
+#: planet/planets/rime/tales/long_night.gd:379 planet/planets/rime/tales/long_night.gd:590
 msgid "T O M A S ' S   N O T E B O O K"
 msgstr "T O M A S '   N O T I Z B U C H"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid "The first winter"
 msgstr "Der erste Winter"
 
-#: planet/planets/rime/tales/long_night.gd:603
+#: planet/planets/rime/tales/long_night.gd:604
 msgid ""
 "The sun has gone for the year, and the heat goes down the pipe. I have forty trays of seedlings and nobody I can tell.\n"
 "\n"
@@ -3973,11 +3973,11 @@ msgstr ""
 "\n"
 "Heute habe ich eine Linse aus dem See geschnitten. Sie hat das Licht meiner Laterne hundert Meter weit getragen. So weit hat das Büro nie geschaut."
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid "The prism"
 msgstr "Das Prisma"
 
-#: planet/planets/rime/tales/long_night.gd:604
+#: planet/planets/rime/tales/long_night.gd:605
 msgid ""
 "It broke my light in two and I swore at it for an hour. Then I saw that the beans lean to the green half and the moss likes the violet.\n"
 "\n"
@@ -3987,11 +3987,11 @@ msgstr ""
 "\n"
 "Grün geht nach links, Violett nach rechts. Ich habe einen Strich und zwei Striche in die Rahmen geritzt. Meine Augen sind nicht mehr die besten."
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid "The lens that walks"
 msgstr "Die Linse, die wandert"
 
-#: planet/planets/rime/tales/long_night.gd:605
+#: planet/planets/rime/tales/long_night.gd:606
 msgid ""
 "I have more stands than lenses now, so one of them has to walk. I lift it, I set it down, and the light goes on the way I was pushing.\n"
 "\n"
@@ -4001,11 +4001,11 @@ msgstr ""
 "\n"
 "Heute Abend ist sie festgefroren, während ich meinen Kaffee trank. Vier Minuten."
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:607
 msgid "The last page"
 msgstr "Die letzte Seite"
 
-#: planet/planets/rime/tales/long_night.gd:606
+#: planet/planets/rime/tales/long_night.gd:607
 msgid ""
 "They are closing the wells. The ship takes the crew on Friday, and it has no room for trays.\n"
 "\n"
@@ -6537,151 +6537,151 @@ msgstr "Die Kisten stehen still. Was auch immer darin ist, es ist sicher."
 msgid "%s   latch the shutter"
 msgstr "%s   den Fensterladen verriegeln"
 
-#: planet/planets/tidewell/wind_watch.gd:125
+#: planet/planets/tidewell/wind_watch.gd:126
 msgid "The tide is over the flats. From up here it is all sea."
 msgstr "Die Flut steht über dem Watt. Von hier oben ist alles Meer."
 
-#: planet/planets/tidewell/wind_watch.gd:126
+#: planet/planets/tidewell/wind_watch.gd:127
 msgid "Anyone who is still out there will look for this light. You turn it, Lumi. I will listen."
 msgstr "Wer jetzt noch draußen ist, wird nach diesem Licht suchen. Du drehst es, Lumi. Ich höre zu."
 
-#: planet/planets/tidewell/wind_watch.gd:129
+#: planet/planets/tidewell/wind_watch.gd:130
 msgid "Still blowing. Somebody is still out there."
 msgstr "Es weht noch. Da draußen ist noch jemand."
 
-#: planet/planets/tidewell/wind_watch.gd:164
+#: planet/planets/tidewell/wind_watch.gd:165
 msgid "Further left."
 msgstr "Weiter nach links."
 
-#: planet/planets/tidewell/wind_watch.gd:164
+#: planet/planets/tidewell/wind_watch.gd:165
 msgid "Further right."
 msgstr "Weiter nach rechts."
 
-#: planet/planets/tidewell/wind_watch.gd:164
+#: planet/planets/tidewell/wind_watch.gd:165
 msgid "You are nearly on them."
 msgstr "Du hast sie fast."
 
-#: planet/planets/tidewell/wind_watch.gd:173
+#: planet/planets/tidewell/wind_watch.gd:174
 msgid "They are waiting for the light. There is no hurry."
 msgstr "Sie warten auf das Licht. Es eilt nicht."
 
-#: planet/planets/tidewell/wind_watch.gd:189
+#: planet/planets/tidewell/wind_watch.gd:190
 msgid "Ruth's log: \"Counted the lights this evening. Eleven boats, all in. I counted twice, because I like the number.\""
 msgstr "Ruths Logbuch: „Heute Abend die Lichter gezählt. Elf Boote, alle da. Ich habe zweimal gezählt, weil ich die Zahl mag.“"
 
-#: planet/planets/tidewell/wind_watch.gd:190
+#: planet/planets/tidewell/wind_watch.gd:191
 msgid "Ruth's log: \"Bad night. Ten in by one o'clock. The eleventh wanted to finish his soup first.\""
 msgstr "Ruths Logbuch: „Schlimme Nacht. Um eins waren zehn da. Der elfte wollte erst seine Suppe aufessen.“"
 
-#: planet/planets/tidewell/wind_watch.gd:191
+#: planet/planets/tidewell/wind_watch.gd:192
 msgid "Ruth's log: \"They ask why I sit up. I ask them who else would count.\""
 msgstr "Ruths Logbuch: „Sie fragen, warum ich wach bleibe. Ich frage sie, wer sonst zählen würde.“"
 
-#: planet/planets/tidewell/wind_watch.gd:202
+#: planet/planets/tidewell/wind_watch.gd:203
 msgid "Lower the light a moment. Look at the horizon."
 msgstr "Lass das Licht kurz sinken. Schau zum Horizont."
 
-#: planet/planets/tidewell/wind_watch.gd:212
+#: planet/planets/tidewell/wind_watch.gd:213
 msgid "Those are the islands you made ready. Every lamp is still burning."
 msgstr "Das sind die Inseln, die du bereit gemacht hast. Jede Lampe brennt noch."
 
-#: planet/planets/tidewell/wind_watch.gd:215
+#: planet/planets/tidewell/wind_watch.gd:216
 msgid "And one more. The Far Light is with us tonight."
 msgstr "Und noch eine. Das Ferne Licht ist heute Nacht bei uns."
 
-#: planet/planets/tidewell/wind_watch.gd:231
+#: planet/planets/tidewell/wind_watch.gd:232
 msgid "The wind is going round. That was the worst of it."
 msgstr "Der Wind dreht. Das war das Schlimmste."
 
-#: planet/planets/tidewell/wind_watch.gd:235
+#: planet/planets/tidewell/wind_watch.gd:236
 msgid "Ruth's log: \"Morning. All in. I am going to bed.\""
 msgstr "Ruths Logbuch: „Morgen. Alle da. Ich gehe ins Bett.“"
 
-#: planet/planets/tidewell/wind_watch.gd:272
+#: planet/planets/tidewell/wind_watch.gd:273
 msgid "Listen. Terns, somewhere to the left."
 msgstr "Hör mal. Seeschwalben, irgendwo links."
 
-#: planet/planets/tidewell/wind_watch.gd:272
+#: planet/planets/tidewell/wind_watch.gd:273
 msgid "Listen. Terns, somewhere to the right."
 msgstr "Hör mal. Seeschwalben, irgendwo rechts."
 
-#: planet/planets/tidewell/wind_watch.gd:272
+#: planet/planets/tidewell/wind_watch.gd:273
 msgid "Listen. Terns, straight ahead."
 msgstr "Hör mal. Seeschwalben, geradeaus."
 
-#: planet/planets/tidewell/wind_watch.gd:273
+#: planet/planets/tidewell/wind_watch.gd:274
 msgid "They see it. Keep the light on them and they will follow it in."
 msgstr "Sie sehen es. Halt das Licht auf sie, dann folgen sie ihm herein."
 
-#: planet/planets/tidewell/wind_watch.gd:274
+#: planet/planets/tidewell/wind_watch.gd:275
 msgid "Eight terns on the railing. They do not look grateful. Terns never do."
 msgstr "Acht Seeschwalben auf dem Geländer. Dankbar sehen sie nicht aus. Das tun Seeschwalben nie."
 
-#: planet/planets/tidewell/wind_watch.gd:276
+#: planet/planets/tidewell/wind_watch.gd:277
 msgid "A small lamp, far to the left. That is no star."
 msgstr "Eine kleine Lampe, weit links. Das ist kein Stern."
 
-#: planet/planets/tidewell/wind_watch.gd:276
+#: planet/planets/tidewell/wind_watch.gd:277
 msgid "A small lamp, far to the right. That is no star."
 msgstr "Eine kleine Lampe, weit rechts. Das ist kein Stern."
 
-#: planet/planets/tidewell/wind_watch.gd:276
+#: planet/planets/tidewell/wind_watch.gd:277
 msgid "A small lamp, straight ahead. That is no star."
 msgstr "Eine kleine Lampe, geradeaus. Das ist kein Stern."
 
-#: planet/planets/tidewell/wind_watch.gd:277
+#: planet/planets/tidewell/wind_watch.gd:278
 msgid "Two Skimmers on a raft. They were told to be home by four."
 msgstr "Zwei Skimmer auf einem Floß. Sie sollten um vier zu Hause sein."
 
-#: planet/planets/tidewell/wind_watch.gd:278
+#: planet/planets/tidewell/wind_watch.gd:279
 msgid "The raft is in. Both of them say this was the plan."
 msgstr "Das Floß ist da. Beide sagen, das war so geplant."
 
-#: planet/planets/tidewell/wind_watch.gd:280
+#: planet/planets/tidewell/wind_watch.gd:281
 msgid "Something is breathing, to the left. Slow, and very large."
 msgstr "Da atmet etwas, links. Langsam und sehr groß."
 
-#: planet/planets/tidewell/wind_watch.gd:280
+#: planet/planets/tidewell/wind_watch.gd:281
 msgid "Something is breathing, to the right. Slow, and very large."
 msgstr "Da atmet etwas, rechts. Langsam und sehr groß."
 
-#: planet/planets/tidewell/wind_watch.gd:280
+#: planet/planets/tidewell/wind_watch.gd:281
 msgid "Something is breathing, straight ahead. Slow, and very large."
 msgstr "Da atmet etwas, geradeaus. Langsam und sehr groß."
 
-#: planet/planets/tidewell/wind_watch.gd:281
+#: planet/planets/tidewell/wind_watch.gd:282
 msgid "A mother and her calf. The calf follows the light, and she follows the calf."
 msgstr "Eine Mutter und ihr Kalb. Das Kalb folgt dem Licht, und sie folgt dem Kalb."
 
-#: planet/planets/tidewell/wind_watch.gd:282
+#: planet/planets/tidewell/wind_watch.gd:283
 msgid "They will rest here, out of the wind. Bram once said it was a rock. It was not a rock."
 msgstr "Sie ruhen sich hier aus, im Windschatten. Bram hat einmal gesagt, es sei ein Felsen. Es war kein Felsen."
 
-#: planet/planets/tidewell/wind_watch.gd:284
+#: planet/planets/tidewell/wind_watch.gd:285
 msgid "Wait. Very far out, to the left. Something is blinking."
 msgstr "Warte. Sehr weit draußen, links. Da blinkt etwas."
 
-#: planet/planets/tidewell/wind_watch.gd:284
+#: planet/planets/tidewell/wind_watch.gd:285
 msgid "Wait. Very far out, to the right. Something is blinking."
 msgstr "Warte. Sehr weit draußen, rechts. Da blinkt etwas."
 
-#: planet/planets/tidewell/wind_watch.gd:284
+#: planet/planets/tidewell/wind_watch.gd:285
 msgid "Wait. Very far out, straight ahead. Something is blinking."
 msgstr "Warte. Sehr weit draußen, geradeaus. Da blinkt etwas."
 
-#: planet/planets/tidewell/wind_watch.gd:285
+#: planet/planets/tidewell/wind_watch.gd:286
 msgid "It answers us. Three short. That is the mail boat's lantern."
 msgstr "Es antwortet uns. Dreimal kurz. Das ist die Laterne vom Postboot."
 
-#: planet/planets/tidewell/wind_watch.gd:286
+#: planet/planets/tidewell/wind_watch.gd:287
 msgid "She slipped her rope, and there is nobody aboard. Olga's lantern still answers this light. She came home by it."
 msgstr "Es hat sich losgerissen, und niemand ist an Bord. Olgas Laterne antwortet diesem Licht immer noch. So hat es nach Hause gefunden."
 
-#: planet/planets/tidewell/wind_watch.gd:331
+#: planet/planets/tidewell/wind_watch.gd:332
 msgid "Keep the light on them"
 msgstr "Halt das Licht auf sie"
 
-#: planet/planets/tidewell/wind_watch.gd:333
+#: planet/planets/tidewell/wind_watch.gd:334
 msgid "turn the light"
 msgstr "das Licht drehen"
 
@@ -8920,19 +8920,19 @@ msgstr "Dieser Jemand bist du, Lumi. Du hast unseren Garten am Leben gehalten."
 msgid "Find clean ground. Plant the seed. Then water it."
 msgstr "Such sauberen Boden. Pflanz den Samen. Dann gieß ihn."
 
-#: story/first_seed.gd:314
+#: story/first_seed.gd:315
 msgid "...It's green. Lumi, it's actually green."
 msgstr "...Es ist grün. Lumi, es ist wirklich grün."
 
-#: story/first_seed.gd:316
+#: story/first_seed.gd:317
 msgid "Keep it watered. Every bloom gives seeds back, and a little green light for your core. This is how it starts."
 msgstr "Halt ihn feucht. Jede Blüte gibt Samen zurück, dazu ein bisschen grünes Licht für deinen Kern. So fängt es an."
 
-#: story/first_seed.gd:581
+#: story/first_seed.gd:582
 msgid "Press  {tool_water}  for the watering can, then hold  {scoop}  to water the seed"
 msgstr "Drück  {tool_water}  für die Gießkanne, dann halt  {scoop}  gedrückt, um den Samen zu gießen"
 
-#: story/first_seed.gd:605
+#: story/first_seed.gd:606
 msgid "Press  {tool_plant}  for the seed. Then hold  {scoop}  on a greenhouse bed"
 msgstr "Drück  {tool_plant}  für den Samen. Dann halt  {scoop}  auf einem Gewächshausbeet gedrückt"
 
