@@ -172,7 +172,7 @@ func test_the_hooks_that_exist_have_the_right_shape() -> void:
 		if s == null:
 			continue
 		for m: Dictionary in s.get_script_method_list():
-			if m["name"] in ["outskirts", "finish"]:
+			if m["name"] in ["outskirts", "finish", "hub"]:
 				assert_eq((m["args"] as Array).size(), 2, "%s %s takes (node, ctx)" % [id, m["name"]])
 				assert_true(int(m["flags"]) & METHOD_FLAG_STATIC != 0, "%s %s is static" % [id, m["name"]])
 

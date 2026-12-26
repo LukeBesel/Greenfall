@@ -23,6 +23,7 @@ const DATA: String = "res://data/parcels/%s.json"
 const WORK: String = "res://story/parcels/%s.gd"
 const CHECK_S: float = 0.5
 const CALM_S: float = 6.0
+const SETTLE_S: float = 90.0        ## played since a flight, a landing or Continue: nobody is asked before that
 const CARD_S: float = 900.0
 const CARD_POS: int = 60000         ## the card's place on the timeline (Objectives.position)
 const LAST_SHARE: float = 0.15      # the last planet asks from here
@@ -37,6 +38,7 @@ var def: Dictionary = {}            ## the parcel that is due
 
 var _t: float = 0.0
 var _calm: float = 0.0
+var _landed: float = 0.0            # seconds since Lumi came here
 var _shown: float = 0.0
 var _asking: bool = false
 var _site: int = -2
@@ -216,6 +218,7 @@ func tick(dt: float) -> void:
 	var sites: OrbitSites = OrbitSites.of(world)
 	if sites == null or sites.sm == null or sites.purpose == null or bool(world.get("launching")) or sites.hop.flying:
 		offer = false
+		_landed = 0.0
 		return
 	def = due()
 	if sites.purpose.site != _site:
@@ -233,8 +236,7 @@ func tick(dt: float) -> void:
 		return
 	if at(def) == "":
 		offer = false
-		_calm = _calm + dt if _quiet() else 0.0
-		if _calm >= CALM_S and not _asking:
+		if _may_ask(dt, _quiet()):
 			_ask()
 		return
 	_shown += dt
@@ -283,9 +285,16 @@ func _ready_here(sites: OrbitSites) -> bool:
 	return p != null and p.is_built and p.is_inside_tree() and world.get("interactables") != null
 
 
+## The question opens by itself, so it waits until he has looked round after an arrival, and for a quiet moment.
+func _may_ask(dt: float, quiet: bool) -> bool:
+	_landed = 0.0 if Loader.active else _landed + dt
+	_calm = _calm + dt if quiet and _landed >= SETTLE_S else 0.0
+	return _calm >= CALM_S and not _asking
+
+
 func _quiet() -> bool:
 	var d: HomewardDirector = HomewardDirector.of(world)
-	return d != null and d._calm()
+	return d != null and d._calm() and not Surprises.holds(world)
 
 
 func _ask() -> void:

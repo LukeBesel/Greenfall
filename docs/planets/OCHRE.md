@@ -388,8 +388,8 @@ Six small places to play at once the next planet is open, never needed for the s
 Play or show one: `--fresh --save-dir=mo --planet-start=ochre --orbit-planet=ochre --orbit --no-intro --rocket
 --ochre-moment=<id>` (more flags at the top of `tools/ochre_moment_preview.gd`). Saved in
 `GameState.flags.ochre_moments`, counted in `GameState.stats.ochre_m_<id>`. They open once all eight bases are awake.
-Three are steps between the lamp roads (`ochre_gates`, `ochre_organ`, `ochre_mirrors`), so the roads don't follow each
-other eight times; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
+All six are steps between the lamp roads (`ochre_camps_two`, `ochre_gates`, `ochre_bells`, `ochre_camps`, `ochre_organ`,
+`ochre_photos`, `ochre_mirrors`), so never more than two stretches of road follow each other; the step pays the goal it stands for. The card asks for the rest, and for these on a save that was
 past them, between the cleaning goals from 20% to 50% (`ochre_side_<id>`, `"trail": "moment"`). `ochre_drawings` leads
 to the boards of the late works (docs/LATE_WORKS.md): looking is enough.
 
@@ -452,7 +452,7 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 10 | 3. A depot of our own | `ochre_hex20` | Clean 20 hexes on Ochre | the outlined hex | Follow the marker. Your Sand Sifter's hexes count too. | The wheel has ground the slag fine. Let the Sifter take the sand and you take the rest. |
 | 11 | 4. Water under glass | `hub_fly_3` | Fly to the next base (Spring Terraces) | the rocket | There is water under that dome. Water means green, even here. | (the why) |
 | 12 | 4. Water under glass | `hub_wake_3` | Wake base 3 of 8 | the base's own jobs, then its Spring Dome | Open the Spring Dome. The first green on Ochre starts at the water. | (the why) |
-| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash at Spring Terraces. | Sam ate his lunch up here, in the shade. I think he left his goggles. |
+| 13 | 4. Water under glass | `ochre_sam_3` | Find all three of Sam's things | the find itself | His dust goggles are under the trash at Spring Terraces. | Sam took his breaks up here, in the shade. I think he left his goggles. |
 | 14 | 4. Water under glass | `ochre_green` | Clean 1% of Ochre | the outlined hex | Clean the marked hexes. Grass follows the water downhill. | Look at the terraces, Lumi. That is the first green Ochre has grown since the mine closed. |
 | 15 | 4. Water under glass | `ochre_base3` | Rebuild the depot to level 3 | workbench, Upgrades tab | Workbench, Upgrades tab. The spring can water a real depot. | There is water on Ochre now. The depot can grow with it. |
 | 16 | 5. Wind and mirrors | `rocket_tier_2` | Upgrade the rocket to Mk II | workbench, rocket row | Fit Mk II Glide at the workbench to reach Bench Cut, up on the pit's rim. | (the why) |
@@ -477,7 +477,7 @@ spring breaks through and runs across the pit (the finish film is another piece)
 | 35 | 8. The lamp line | `ochre_road_glass` | Light the road to Sun-Glass Flats | the next dark lamp, or the rocket | Lamps wake as you pass. A buried one needs its hex clean. | It still works! Walk the road and the rest will wake. The rocket will meet you at the far end. |
 | 36 | 8. The lamp line | `ochre_road_spring` | Light the road to Spring Terraces | the next dark lamp, or the rocket | It starts at Sun-Glass Flats. Follow the marker. | Sam wrote inside the last lid. The Flats. Goggles on, even at night. |
 | 37 | 8. The lamp line | `ochre_sifters8` | Run 8 Sand Sifters | the Bot Bay | At the Bot Bay. The next road runs through the dunes. | The spring. Fill every bottle, he wrote. Next is the dune road. Send more drums ahead. |
-| 38 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | The Sifters are out on the dune road. Let's follow them. |
+| 38 | 8. The lamp line | `ochre_road_slag` | Light the road to Slag Dunes | the next dark lamp, or the rocket | It starts at Spring Terraces. Follow the marker. | For the dune road he wrote: if the dust comes, stay by a lamp. One of us will come. |
 | 39 | 8. The lamp line | `ochre_road_wheel` | Light the road to the Fallen Wheel | the next dark lamp, or the rocket | It starts at Slag Dunes. The rocket meets you there. | The smelter. Warm your hands, then keep walking. He knew every lamp by heart. |
 | 40 | 8. The lamp line | `ochre_road_bench` | Light the road to Bench Cut | the next dark lamp, or the rocket | It starts at Slag Dunes and climbs to the pit's rim. | Sam brought all of B shift down this road in the big storm. He counted them twice. |
 | 41 | 9. The road home | `ochre_base5` | Rebuild the depot to level 5 | workbench, Upgrades tab | Workbench, Upgrades tab. The long roads need its power. | That is the high side lit. The long roads need more power than the depot has now. |
@@ -504,7 +504,7 @@ Planet-% steps show the engine's own title on the card ("Clean 5% of base areas"
 After the last base the card asks for a different kind of work: walking. Sam Okafor kept a line of lamps
 along the haul roads so that nobody got lost in the dust, and the mine closed before he had finished it. A lamp
 stands every 40 m beside each of the eight roads (332 in all). A lamp wakes when Lumi comes within 13 m; every
-eighth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
+sixteenth one is under the trash and waits until its hex is clean. Past the middle of a road the rocket goes on to
 the base ahead. Each lit road stays lit, and shows from the air. When all eight are lit, the switch at the
 depot's signal tower plays a 25 s film: the evening falls, the light runs out along the roads from the depot,
 and every base answers with a light that stays.
@@ -573,7 +573,7 @@ Chapter 11 starts at a goal.
 | 10 | `ochre_side_bells` | Hang six glass bells | 6 of its parts done | At Slag Dunes. Scoop coloured sand, blow a bell and hang it. | 70 million Glass, 200 Parts |
 | 11 | `ochre_pct_45` | Clean 45% of Ochre | 45% of base areas clean | The spring has reached the second terrace. Keep the hexes round it clean. | 40 million Glass, 200 Parts |
 | 12 | `ochre_side_photos` | Find where Sam took his pictures | 6 of its parts done | His tin box is at Truck Stop OH-7, next to the diner. | 80 million Glass, 200 Parts |
-| 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000 Glass |
+| 13 | `ochre_cd_1` | Find a CD on Ochre | 1 CD found | The miners left their music too. CDs hide under trash near the bases. | 40,000,000 Glass |
 | 14 | `ochre_pct_50` | Clean 50% of Ochre | 50% of base areas clean | Half the pit. WREN has kept a truck log to read you at the halfway mark. | 60 million Glass, 300 Parts |
 | 15 | `ochre_pct_55` | Clean 55% of Ochre | 55% of base areas clean | More green than dust now. The lizards are out on the warm stones. | 50 million Glass, 200 Parts |
 | 16 | `ochre_pct_60` | Clean 60% of Ochre | 60% of base areas clean | The mirrors run clean all day. The rocket's cells are nearly full. | 50 million Glass, 200 Parts |
@@ -591,6 +591,23 @@ the depot before the first flight, the tally at the Fallen Wheel and the goggles
 after each wakes (`data/treasures.json`; `max_m` keeps them near the yard). A find step points at the find,
 or at the rocket while Lumi is at another base. The CD stays a
 goal: hidden CDs only show once Lumi owns Verdance's first one.
+
+Thirteen more things lie at the bases, left by other people (`data/planets/ochre/treasures.json`); no step asks for
+them. Five came first, at sites 3 to 7, then one more to every base, each looked for first in the corner it belongs to:
+
+| Base | Thing | Whose |
+|---|---|---|
+| Old Haul Depot | True Weight | the weighbridge clerk's |
+| The Fallen Wheel | Digger Driver's Cushion | the wheel's driver's |
+| Spring Terraces | Patched Watering Can | the dome's gardener's |
+| Bench Cut | Shell from the Pit Wall | a drill hand's |
+| Mirror Field | Sundial for Two Suns | the mirror fitter's |
+| Truck Stop OH-7 | Lizard's First Dish | a tanker driver's |
+| Slag Dunes | Marbles from the Pour | a ladle hand's |
+| Sun-Glass Flats | Boat for a Glass Sea | a glass cutter's |
+
+`tests/test_ochre_treasures.gd` lays them on the real planet and walks to each. If a side moment, a sign or a camp takes
+new ground near a base, run it.
 
 ### Not in the chain yet (needs shared code)
 

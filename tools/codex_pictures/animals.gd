@@ -434,6 +434,7 @@ static func _animal(model: String, pos: Vector3, turn: Vector3, o: Dictionary = 
 	var mi := _many(mesh, [Transform3D(b.scaled(Vector3.ONE * s), pos)], [c], o.get("tint", Color.WHITE))
 	if rigged:
 		mi.material_override = _coat(sp, d)
+		FaunaModels.dress(mi.material_override, mesh, model)
 	return mi
 
 

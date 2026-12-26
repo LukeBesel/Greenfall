@@ -271,6 +271,7 @@ func _dress_lens() -> void:
 		_carried = Props.lens(false)
 		lumi.add_child(_carried)
 		_carried.position = Vector3(0, 1.25, 0)
+		LoadOffLens.watch(_carried)
 
 
 func _can_take() -> bool:

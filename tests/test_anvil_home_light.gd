@@ -20,6 +20,25 @@ class OnStep extends Trail:
 		return def
 
 
+## The world's own screens: the pause menu, the map.
+class Screens extends SliceOrbit:
+	var up := false
+
+	func any_screen_open() -> bool:
+		return up
+
+	func set_input(_on: bool) -> void:
+		pass
+
+
+class World extends Node3D:
+	var patch: Patch
+	var orbit: SliceOrbit
+	var launching := false
+
+
+const R: float = 1000.0
+
 var _old: Array
 var cfg: Dictionary
 
@@ -47,14 +66,43 @@ func _light() -> HomeLight:
 	trail.seat = Seat.new()
 	trail.add_child(trail.seat)
 	var home := HomeLight.new()
-	home.set_process(false)
 	trail.add_child(home)
+	home.set_process(false)  # in the tree: going in switches it on again
 	home.setup(trail)
 	return home
 
 
 func _on(home: HomeLight, part: String) -> void:
 	(home.trail as OnStep).def = _steps().filter(func(d: Dictionary) -> bool: return str(d["part"]) == part)[0]
+
+
+## The yard on top of a bare ball, with the places where E is pressed, and Lumi `away` metres from its middle.
+func _yard(home: HomeLight, away: float) -> World:
+	var world := World.new()
+	add_child_autofree(world)
+	world.orbit = autofree(Screens.new())
+	var ball := SphereSurface.new(R)
+	var cam := SphereCam.new()
+	cam.surface = ball
+	world.add_child(cam)
+	cam.process_mode = Node.PROCESS_MODE_DISABLED
+	world.orbit.cam = cam
+	world.patch = Patch.new()
+	world.patch.input = PlayerInput.new()
+	world.patch.enable_sphere(ball, cam)
+	world.add_child(world.patch)
+	world.patch.process_mode = Node.PROCESS_MODE_DISABLED
+	world.patch.global_position = Vector3(away, sqrt(R * R - away * away), 0.0)
+	home.trail.world = world
+	home.yard = Node3D.new()
+	world.add_child(home.yard)
+	home.yard.position = Vector3(0.0, R, 0.0)
+	for key: String in cfg["stand"]:
+		var at := Node3D.new()
+		home.yard.add_child(at)
+		at.position = Vector3(float(cfg["stand"][key][0]), 0.0, float(cfg["stand"][key][1]))
+		home._anchors[key] = at
+	return world
 
 
 # --- The ground ----------------------------------------------------------------------------------
@@ -149,6 +197,89 @@ func test_covers_of_a_save_that_is_past_them() -> void:
 	assert_eq(_light()._state["covers"], "000")
 	GameState.stats["anvil_light_open"] = 3.0
 	assert_eq(_light()._state["covers"], "111")
+
+
+# --- On and off the machines -----------------------------------------------------------------------------
+
+## The crane sets down the last metre by itself, the ladle runs out: he may have stepped off and walked away. He was
+## pulled back to the machine from there.
+func test_a_machine_that_ends_by_itself_leaves_him_where_he_is() -> void:
+	var home: HomeLight = _light()
+	var world: World = _yard(home, 90.0)
+	_on(home, "copper")
+	home.cfg["after_s"] = 0.05
+	home._begun = "copper:pour"
+	var at: Vector3 = world.patch.global_position
+	home._on_finished()
+	assert_true(home.busy)
+	await wait_seconds(0.3)
+	assert_false(home.busy)
+	assert_eq(int(GameState.stats["anvil_light_r1"]), 3, "it counts all the same")
+	assert_lt(world.patch.global_position.distance_to(at), 0.01, "he stands where he went")
+
+
+## The rocket can be sent off from the map. A save made after that still had him at the machine, and a load pulled him
+## to the yard as soon as he came within 900 m of it.
+func test_the_rocket_takes_him_off_a_machine_for_good() -> void:
+	var home: HomeLight = _light()
+	home._state["sat"] = true
+	home._keep()
+	home.trail.seat.left.emit()  # machine_seat.gd stand(), as he goes aboard
+	assert_false(bool(GameState.flags[HomeLight.STATE]["sat"]))
+
+
+func test_a_load_puts_him_beside_his_machine_only_if_he_is_there() -> void:
+	for away: float in [10.0, 700.0]:
+		var home: HomeLight = _light()
+		var world: World = _yard(home, away)
+		_on(home, "copper")
+		GameState.stats["anvil_light_r1"] = 1  # the furnace is next
+		home._state["sat"] = true
+		var at: Vector3 = world.patch.global_position
+		home.call("_beside_the_machine")
+		assert_false(bool(home._state["sat"]))
+		if away < 100.0:
+			assert_lt(world.patch.global_position.distance_to(home._at("furnace")), 3.0, "beside the furnace")
+		else:
+			assert_lt(world.patch.global_position.distance_to(at), 0.01, "he stays where he was saved")
+
+
+## Esc or the map just after the switch: the last film ran out behind it, and the step was done.
+func test_the_last_film_waits_for_a_free_picture() -> void:
+	var home: HomeLight = _light()
+	var world: World = _yard(home, 10.0)
+	home.mast = home.props.call("mast")
+	home.yard.add_child(home.mast)
+	home.props.call("set_switch", home.mast, 0.0)
+	var off: float = (home.mast.get_node("Switch") as Node3D).rotation.x
+	(world.orbit as Screens).up = true
+	home._throw_switch()
+	await wait_seconds(1.3)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "not behind a screen")
+	assert_true(home.busy, "it is still to come")
+	world.launching = true  # on the map he chose another base
+	(world.orbit as Screens).up = false
+	await wait_seconds(0.2)
+	assert_eq(get_tree().get_nodes_in_group(StoryScene.FILMS).size(), 0, "nor in the rocket")
+	assert_false(home.busy)
+	assert_almost_eq((home.mast.get_node("Switch") as Node3D).rotation.x, off, 0.001, "the switch waits for him")
+	assert_eq(int(GameState.stats.get("anvil_light_lit", 0)), 0)
+
+
+func test_a_skipped_film_leaves_the_five_rings_alike() -> void:
+	var home: HomeLight = _light()
+	_yard(home, 10.0)
+	home.mast = home.props.call("mast")
+	home.yard.add_child(home.mast)
+	for part: String in HomeLight.PARTS:
+		var ring: Node3D = home.props.call("ring", part)
+		home.yard.add_child(ring)
+		home.rings.append(ring)
+	home._build_light()
+	home.glow_ring(4, 1.0, 0.4)  # it warms up in the film
+	home.light_up(1.0)           # Esc: the light as it stays
+	await wait_seconds(0.7)
+	assert_almost_eq(home._ring_k[4], home._ring_k[0], 0.001)
 
 
 # --- Numbers and words ----------------------------------------------------------------------------------

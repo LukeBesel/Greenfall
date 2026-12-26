@@ -333,6 +333,7 @@ func lift(id: String) -> void:
 	var good: Node3D = _goods[id]
 	good.reparent(lumi(), false)
 	good.position = Vector3(0, CARRY_UP_M, 0)
+	LoadOffLens.watch(good)
 	good.rotation = Vector3.ZERO
 	_rest = 0.0
 	sound("ri_scales_lift", "pop", 0.8, -7.0)

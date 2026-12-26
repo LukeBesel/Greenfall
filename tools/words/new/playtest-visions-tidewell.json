@@ -1,0 +1,50 @@
+{
+ "The small turtles": {
+  "de": "Die kleinen Schildkröten",
+  "es": "Las tortugas pequeñas",
+  "fr": "Les petites tortues",
+  "ja": "小さなウミガメたち",
+  "pt_BR": "As tartaruguinhas",
+  "zh_CN": "小海龟"
+ },
+ "One night the sandbar came alive. The last small one went the wrong way, until the moon came out.": {
+  "de": "Eines Nachts erwachte die Sandbank zum Leben. Die letzte Kleine lief in die falsche Richtung, bis der Mond herauskam.",
+  "es": "Una noche, el banco de arena cobró vida. La última pequeña iba en la dirección equivocada, hasta que salió la luna.",
+  "fr": "Une nuit, le banc de sable s'est animé. La dernière petite allait du mauvais côté, jusqu'à ce que la lune se montre.",
+  "ja": "ある夜、砂州が動きだした。最後の小さな一匹は、月が出るまで、反対のほうへ歩いていた。",
+  "pt_BR": "Uma noite, o banco de areia ganhou vida. A última pequenina foi para o lado errado, até a lua aparecer.",
+  "zh_CN": "一天夜里，沙洲活了过来。最后一只小家伙走错了方向，直到月亮出来。"
+ },
+ "This is the beach they remembered, {name}. Some of them still come to look.": {
+  "de": "An diesen Strand haben sie sich erinnert, {name}. Manche kommen immer noch und sehen nach.",
+  "es": "Esta es la playa que recordaban, {name}. Algunas todavía vienen a mirar.",
+  "fr": "C'est la plage dont elles se souvenaient, {name}. Certaines viennent encore voir.",
+  "ja": "これが、みんなの覚えていた浜だよ、{name}。今でも見に来る子がいるんだ。",
+  "pt_BR": "Esta é a praia de que elas se lembravam, {name}. Algumas ainda vêm olhar.",
+  "zh_CN": "这就是它们记得的那片沙滩，{name}。现在还有几只会回来看看。"
+ },
+ "The bell in the fog": {
+  "de": "Die Glocke im Nebel",
+  "es": "La campana en la niebla",
+  "fr": "La cloche dans le brouillard",
+  "ja": "霧の中の鐘",
+  "pt_BR": "O sino na neblina",
+  "zh_CN": "雾中的钟声"
+ },
+ "Some mornings the fog hid the whole sea. They stopped rowing, listened, and steered home by one bell.": {
+  "de": "An manchen Morgen verbarg der Nebel das ganze Meer. Sie hörten auf zu rudern, lauschten und fanden mit einer einzigen Glocke nach Hause.",
+  "es": "Algunas mañanas la niebla escondía todo el mar. Dejaban de remar, escuchaban y volvían a casa guiados por una sola campana.",
+  "fr": "Certains matins, le brouillard cachait toute la mer. Ils cessaient de ramer, écoutaient et rentraient guidés par une seule cloche.",
+  "ja": "霧が海をすっかり隠す朝もあった。みんなは漕ぐ手を止め、耳をすまし、ひとつの鐘を頼りに家へ帰った。",
+  "pt_BR": "Em algumas manhãs a neblina escondia o mar inteiro. Eles paravam de remar, escutavam e voltavam para casa guiados por um só sino.",
+  "zh_CN": "有些早晨，大雾遮住了整片海。他们停下桨，静静地听，靠着一口钟找到回家的路。"
+ },
+ "One bell brought all of them home. I would be proud to be that bell.": {
+  "de": "Eine Glocke hat sie alle nach Hause gebracht. Ich wäre stolz, diese Glocke zu sein.",
+  "es": "Una sola campana los llevó a todos a casa. Me sentiría orgulloso de ser esa campana.",
+  "fr": "Une seule cloche les a tous ramenés chez eux. Je serais fier d'être cette cloche.",
+  "ja": "ひとつの鐘が、みんなを家へ帰したんだ。そんな鐘になれたら、わたしは誇らしいよ。",
+  "pt_BR": "Um só sino levou todos para casa. Eu teria orgulho de ser esse sino.",
+  "zh_CN": "一口钟，把他们全都带回了家。要是能当那口钟，我会很自豪。"
+ }
+}
