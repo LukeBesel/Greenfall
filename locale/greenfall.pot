@@ -29055,24 +29055,12 @@ msgstr ""
 msgid "The pans can power more robots if you build the base up."
 msgstr ""
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew10].lines
-msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
-msgstr ""
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr ""
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base4].lines
-msgid "The salt works ran three shifts once. Build it up and it can run ours."
-msgstr ""
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
-msgstr ""
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
-msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr ""
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
@@ -39151,6 +39139,10 @@ msgstr ""
 msgid "Build more at any Bot Bay. Tidewell is big and mostly water."
 msgstr ""
 
+#: data/planets/tidewell/route.json:objectives[tw_crew10].lines
+msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
+msgstr ""
+
 #: data/planets/tidewell/route.json:objectives[tw_research3].desc
 msgid "Workbench, Research tab. Better tools and robots come out of it."
 msgstr ""
@@ -39295,6 +39287,10 @@ msgstr ""
 msgid "Workbench, Upgrades tab. Level 4 opens more to build at the pans."
 msgstr ""
 
+#: data/planets/tidewell/route.json:objectives[tw_base4].lines
+msgid "The salt works ran three shifts once. Build it up and it can run ours."
+msgstr ""
+
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
 msgstr ""
@@ -39405,6 +39401,10 @@ msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].desc
 msgid "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water."
+msgstr ""
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
+msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
 msgstr ""
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text

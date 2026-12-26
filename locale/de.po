@@ -29829,25 +29829,13 @@ msgstr "Früher gab es in der Saline Karren dafür. Ein Haul Bug tut es auch."
 msgid "The pans can power more robots if you build the base up."
 msgstr "Wenn du die Basis ausbaust, liefern die Salinen Strom für mehr Roboter."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew10].lines
-msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
-msgstr "Corran hat diesen Meeresboden in wenigen Jahren kahl gebaggert. Es wieder gutzumachen, dauert länger. Das macht mir nichts aus."
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "Drei Dredger schaffen die tiefe Rinne zwischen den Inseln."
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base4].lines
-msgid "The salt works ran three shifts once. Build it up and it can run ours."
-msgstr "Die Saline lief früher in drei Schichten. Bau sie aus, dann reicht sie für unser Team."
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "Früher arbeiteten in diesem Hafen vierhundert Menschen. Jetzt müssen fünfzehn Roboter und du reichen."
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
-msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
-msgstr "Im Baggerplan hießen die Tangwälder Abraum. Ich nenne sie Kinderstube."
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
@@ -39968,6 +39956,10 @@ msgstr "Zehn Roboter"
 msgid "Build more at any Bot Bay. Tidewell is big and mostly water."
 msgstr "Bau weitere in einer beliebigen Bot-Bucht. Tidewell ist groß und fast nur Wasser."
 
+#: data/planets/tidewell/route.json:objectives[tw_crew10].lines
+msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
+msgstr "Corran hat diesen Meeresboden in wenigen Jahren kahl gebaggert. Es wieder gutzumachen, dauert länger. Das macht mir nichts aus."
+
 #: data/planets/tidewell/route.json:objectives[tw_research3].desc
 msgid "Workbench, Research tab. Better tools and robots come out of it."
 msgstr "Werkbank, Tab „Forschung“. Das bringt bessere Werkzeuge und Roboter."
@@ -40112,6 +40104,10 @@ msgstr "Bau den Salinenlandeplatz auf Stufe 4 aus"
 msgid "Workbench, Upgrades tab. Level 4 opens more to build at the pans."
 msgstr "Werkbank, Tab „Upgrades“. Mit Stufe 4 kannst du bei den Salinen mehr bauen."
 
+#: data/planets/tidewell/route.json:objectives[tw_base4].lines
+msgid "The salt works ran three shifts once. Build it up and it can run ours."
+msgstr "Die Saline lief früher in drei Schichten. Bau sie aus, dann reicht sie für unser Team."
+
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
 msgstr "Bring die Post zum Nordkai"
@@ -40223,6 +40219,10 @@ msgstr "Vier Dredger"
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].desc
 msgid "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water."
 msgstr "Bau in einer Bot-Bucht einen vierten Dredger. Die Tangwälder brauchen klares Wasser."
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
+msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
+msgstr "Im Baggerplan hießen die Tangwälder Abraum. Ich nenne sie Kinderstube."
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"

@@ -29795,25 +29795,13 @@ msgstr "昔の塩田では、これを荷車でやっていた。Haul Bugなら�
 msgid "The pans can power more robots if you build the base up."
 msgstr "基地を大きくすれば、塩田からもっと多くのロボットに電力を送れるよ。"
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew10].lines
-msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
-msgstr "Corranは数年でこの海底を掘り尽くした。元に戻すには、もっとかかる。わたしはかまわないよ。"
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_3].lines
 msgid "Three Dredgers can work the deep channel between the islands."
 msgstr "Dredgerが3台あれば、島の間の深い水路も片づけられる。"
 
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_base4].lines
-msgid "The salt works ran three shifts once. Build it up and it can run ours."
-msgstr "製塩所は昔、三交代で動いていた。大きくすれば、今度はわたしたちのクルーが働ける。"
-
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_crew15].lines
 msgid "Four hundred people used to work this harbour. Fifteen robots and you will have to do."
 msgstr "昔は400人がこの港で働いていた。今は、ロボット15台ときみで何とかしよう。"
-
-#: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
-msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
-msgstr "浚渫スケジュールは、海藻の森を「不要な土砂」と呼んでいた。わたしは「ゆりかご」と呼ぶよ。"
 
 #: data/story_arc.json:planets.tidewell.juno data/planets/tidewell/route.json:objectives[tw_grove_3].lines
 msgid "Two islets have their roots in the water now, Lumi. Plant one here, and I think they will clear the next hex for you."
@@ -39934,6 +39922,10 @@ msgstr "ロボット10台"
 msgid "Build more at any Bot Bay. Tidewell is big and mostly water."
 msgstr "どのボットベイでもいいから、もっと作ろう。Tidewellは広くて、ほとんどが水だ。"
 
+#: data/planets/tidewell/route.json:objectives[tw_crew10].lines
+msgid "Corran dug this seabed bare in a few years. Putting it right will take longer. I do not mind."
+msgstr "Corranは数年でこの海底を掘り尽くした。元に戻すには、もっとかかる。わたしはかまわないよ。"
+
 #: data/planets/tidewell/route.json:objectives[tw_research3].desc
 msgid "Workbench, Research tab. Better tools and robots come out of it."
 msgstr "作業台の「研究」タブ。もっといい道具やロボットが手に入る。"
@@ -40078,6 +40070,10 @@ msgstr "塩田の船着き場をレベル4に再建する"
 msgid "Workbench, Upgrades tab. Level 4 opens more to build at the pans."
 msgstr "作業台の「アップグレード」タブ。レベル4になると、塩田に建てられるものが増える。"
 
+#: data/planets/tidewell/route.json:objectives[tw_base4].lines
+msgid "The salt works ran three shifts once. Build it up and it can run ours."
+msgstr "製塩所は昔、三交代で動いていた。大きくすれば、今度はわたしたちのクルーが働ける。"
+
 #: data/planets/tidewell/route.json:objectives[tw_mail_quay].text
 msgid "Sail the mail to North Quay"
 msgstr "北の岸壁に郵便を届ける"
@@ -40189,6 +40185,10 @@ msgstr "Dredger 4台"
 #: data/planets/tidewell/route.json:objectives[tw_dredger_4].desc
 msgid "Build a fourth Dredger at a Bot Bay. The kelp beds need clear water."
 msgstr "ボットベイで4台目のDredgerを作ろう。海藻の森には澄んだ水がいる。"
+
+#: data/planets/tidewell/route.json:objectives[tw_dredger_4].lines
+msgid "The dredging schedule called the kelp beds overburden. I call them a nursery."
+msgstr "浚渫スケジュールは、海藻の森を「不要な土砂」と呼んでいた。わたしは「ゆりかご」と呼ぶよ。"
 
 #: data/planets/tidewell/route.json:objectives[tw_mail_hill].text
 msgid "Sail the mail to Pim's Hill"

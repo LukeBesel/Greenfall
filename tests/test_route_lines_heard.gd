@@ -150,6 +150,18 @@ func test_juno_covers_ordinary_route_steps_and_radio_follow_ups() -> void:
 				assert_eq(juno, Objectives.glyphs(tr(str(lines[k]))), "%s line %d" % [label, k + 1])
 
 
+func test_tidewell_first_person_history_stays_with_wren() -> void:
+	# The Japanese script distinguishes the two speakers even on a one-line step.
+	var steps: Array = PlanetFiles.read("tidewell", "route.json")["objectives"]
+	var prompts: Dictionary = PlanetFiles.read("tidewell", "story.json")["juno"]
+	for id: String in ["tw_crew10", "tw_base4", "tw_dredger_4"]:
+		var rows := steps.filter(func(d: Dictionary) -> bool: return d.get("id") == id)
+		assert_eq(rows.size(), 1, id)
+		if rows.size() == 1:
+			assert_true(bool(rows[0].get("radio", false)), id)
+		assert_false(prompts.has(id), id)
+
+
 ## Old saves already list silent steps in wren_steps. Juno uses his own record
 ## and should only pick up the current job, with no backlog from earlier ones.
 func test_a_returning_player_hears_the_current_practical_step() -> void:
