@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 05:29 UTC
+26 December 2026 · 05:33 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -21,5 +21,6 @@
 | G15 · marks-anvil | `team/astra-marks-anvil` · [00a32c7ea](https://github.com/LukeBesel/Greenfall/commit/00a32c7ea86afa3a1ffb14eb340ff2532d092030) | UNFINISHED | [#458](https://github.com/LukeBesel/Greenfall/pull/458) | Checked 16 stages against 9 thresholds, 7 sites, 330 translations, 19 UIDs and seeded ridge positions. | Second reader, Godot, Python, High/Low, gate clearances and save during apple pass. | None |
 | G10 · evenings-tidewell | `team/astra-evenings-tidewell` | claimed | — | None, starting at `2bfecae1e` | Its own test like test_ochre_evenings.gd; a drawn picture of each evening | None |
 | G11 · evenings-rime | `team/astra-evenings-rime` | claimed | — | None, starting at `2bfecae1e` | Its own test like test_ochre_evenings.gd; a drawn picture of each evening | None |
+| G12 · evenings-anvil | `team/astra-evenings-anvil` | claimed | — | None, starting at `2bfecae1e` | Its own test like test_ochre_evenings.gd; a drawn picture of each evening | None |
 
 Every row still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. Nothing has been marked ready.
