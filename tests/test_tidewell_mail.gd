@@ -223,12 +223,16 @@ class Sea extends Node3D:
 	var patch: Patch
 	var interactables: Interactables
 
+	func try_interact(p: Patch) -> void:
+		interactables.try_use(p.global_position)
 
-## He rode the sled up to the boat and got off: the next E put him on the sled again.
-func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
-	HoverSled.register_upgrade()
-	var upgrades: Dictionary = GameState.upgrades
-	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
+
+class BoatRace extends Races:
+	func _ready() -> void:
+		pass  # Keep the ride check without setting up race boards and a HUD.
+
+
+func _moored_mail() -> Run:
 	var w := Sea.new()
 	w.process_mode = Node.PROCESS_MODE_DISABLED
 	add_child_autofree(w)
@@ -243,11 +247,64 @@ func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
 	w.patch.sphere_motor = SphereMotor.new()
 	w.patch.world = w
 	w.add_child(w.patch)
-	var run: Node3D = Run.new()
+	var run := Run.new()
 	run._world = w
+	run.lane = _sea(false)
 	run._state = {"at": [0.0, 1.0, 0.0], "look": [0.0, 0.0, -1.0], "done": []}
 	w.add_child(run)
 	run._build_boat()
+	return run
+
+
+func test_a_slow_boat_ignores_interact_until_the_race_ends() -> void:
+	GameState.stats[Run.BOAT_STEP] = 1
+	var mail := _moored_mail()
+	var w := mail._world as Sea
+	var race := BoatRace.new()
+	race.name = "Races"
+	race.world = w
+	race.planet = "tidewell"
+	w.add_child(race)
+	var controls := FeelProbe.FeelInput.new()
+	var p := w.patch
+	p.input = controls
+	p.global_position = mail.boat.global_position
+	controls.interact = true
+	p._handle_interact()
+	assert_true(race._aboard(), "E takes the wheel")
+
+	var start := p.global_position
+	var way := Races.Way.new(PackedVector3Array([start.normalized(), Vector3.RIGHT]), w.orbit.globe.terrain.R)
+	race.run = {"ride": "boat", "m": 0.0, "lost": 0.0}
+	p.sphere_motor.hv = Vector3.RIGHT * 2.9
+	assert_eq(w.interactables.prompt(start), "")
+	controls.interact = true
+	p._handle_interact()
+	assert_true(race._aboard() and not race._still_on(way, p.global_position, 0.016, 1.0), "E cannot end the race")
+	assert_true(Races.running(w))
+	assert_eq(p.global_position, start)
+
+	race.run.clear()
+	p.sphere_motor.hv = Vector3.RIGHT * 3.0
+	assert_eq(w.interactables.prompt(start), "")
+	controls.interact = true
+	p._handle_interact()
+	assert_true(race._aboard(), "still too fast")
+	p.sphere_motor.hv = Vector3.RIGHT * 2.9
+	assert_ne(w.interactables.prompt(start), "")
+	controls.interact = true
+	p._handle_interact()
+	assert_false(race._aboard(), "E steps off after the race")
+	assert_false(p.has_meta("aboard"))
+
+
+## He rode the sled up to the boat and got off: the next E put him on the sled again.
+func test_ridden_up_to_the_boat_the_sled_leaves_e_to_the_wheel() -> void:
+	HoverSled.register_upgrade()
+	var upgrades: Dictionary = GameState.upgrades
+	GameState.upgrades = {HoverSled.UPGRADE_ID: 1}
+	var run := _moored_mail()
+	var w := run._world as Sea
 	var e: Dictionary = w.interactables._items[0]
 	e["enabled"] = Callable()  # no rocket in this small world
 	var sled := HoverSled.new()
