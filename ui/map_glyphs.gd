@@ -20,10 +20,7 @@ static var _cache: Dictionary = {}
 const BADGE_K: float = 0.62
 
 
-static func texture(kind: String, badge: bool = false) -> ImageTexture:
-	var key: String = kind + ("|badge" if badge else "")
-	if _cache.has(key):
-		return _cache[key]
+static func _layers(kind: String) -> Array:
 	var shapes: Array = []
 	match kind:
 		"sprout":
@@ -51,6 +48,15 @@ static func texture(kind: String, badge: bool = false) -> ImageTexture:
 			shapes = [[_circle.bind(Vector2(32, 36), 18.0), Color(SMOKE, 0.9)],
 				[_filled.bind(Vector2(32, 36), 15.0, 36.0), TEAL],
 				[_ring.bind(Vector2(32, 36), 18.0, 3.0), CREAM]]
+		# At the far zoom a base has six pixels. A cross, half a disc and a tick.
+		"point_dirty":
+			shapes = [[_seg.bind(Vector2(7, 7), Vector2(57, 57), 6.0), CREAM],
+				[_seg.bind(Vector2(57, 7), Vector2(7, 57), 6.0), CREAM]]
+		"point_progress":
+			shapes = [[_filled.bind(Vector2(32, 32), 31.0, 32.0), TEAL]]
+		"point_sprout":
+			shapes = [[_seg.bind(Vector2(9, 33), Vector2(25, 49), 8.0), LEAF],
+				[_seg.bind(Vector2(25, 49), Vector2(55, 14), 8.0), LEAF]]
 		"spot":  # a patch still dirty, near the end of a planet
 			shapes = [[_circle.bind(Vector2(32, 32), 28.0), CREAM],
 				[_circle.bind(Vector2(32, 32), 20.0), EMBER]]
@@ -59,6 +65,14 @@ static func texture(kind: String, badge: bool = false) -> ImageTexture:
 				[_circle.bind(Vector2(36, 31), 11.0), SMOKE],
 				[_circle.bind(Vector2(29, 15), 12.0), Color(SMOKE, 0.85)],
 				[_box.bind(Vector2(32, 57), Vector2(12, 5), 3.0), EMBER]]
+	return shapes
+
+
+static func texture(kind: String, badge: bool = false) -> ImageTexture:
+	var key: String = kind + ("|badge" if badge else "")
+	if _cache.has(key):
+		return _cache[key]
+	var shapes := _layers(kind)
 	var img := Image.create(SIZE, SIZE, false, Image.FORMAT_RGBA8)
 	for y: int in SIZE:
 		for x: int in SIZE:
