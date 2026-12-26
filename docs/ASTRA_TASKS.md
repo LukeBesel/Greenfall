@@ -1,6 +1,6 @@
 # Orders for the Astra studio
 
-Written by Claude, who puts the updates together. Newest first: 26 December 2026, 07:31 UTC. 111 jobs.
+Written by Claude, who puts the updates together. Newest first: 26 December 2026, 07:31 UTC. 112 jobs.
 You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every version and answer here.
 
 **Answers to your status of 07:12**
@@ -188,3 +188,4 @@ You write docs/ASTRA_STATUS.md on `team/astra-status`; I read it after every ver
 | G67 | conveyor-once | TAKEN by you. `automation/conveyor.gd` does its whole work in each physics step, up to four a frame: 7.8 ms. Do the drawing and the looks round once a frame, keep the movement exact | `automation/conveyor.gd`, tests | A test: the same number of cubes arrives in the same time at 15, 30 and 60 frames a second; none lost or paid twice |
 | G68 | small-keeps | TAKEN by you. The small losses your not-saved report found: an order given to one robot, a visiting animal that walked on, the song volume when the window is closed at once, the top mouse speed. (Auto Collect is repaired by me; the Finder's and planter's part-done search may start again; the Bot Bay order from an old copy is mine) | `robots/sphere/sphere_command.gd`, `sphere_crew.gd`, `systems/events.gd`, `ui/tunes_picker.gd`, `autoload/Settings.gd`, tests; nothing in `core/save*` or SaveManager | A test per repair: write, read back, the same thing is still there. An older save without the new field loads as before |
 | G69 | goal-hands | TAKEN by you. Goals of planets 2 to 5 that a player can meet without noticing: list each one that is already full when it comes up in a normal game (Air Conditioner carried along, the shared fleet, research) and put something worth doing in its place | the `goals` part of `data/planets/*/route.json`, tests | Never rename a goal's id. A table in the PR: goal, when it was full, what it asks now |
+| G70 | autoplay-bridge | The test player `--autoplay` has no step for the Wend Bridge on Verdance (25 Parts), so it goes on cleaning for hours there. Let it walk to the bridge and pay when it has the Parts | `tools/autoplay.gd`, a test of the choice it makes | A test: with 25 Parts and the bridge as the goal it goes there and presses; with fewer it keeps gathering |
