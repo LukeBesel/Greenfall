@@ -1,0 +1,282 @@
+{
+ "Jackdaw": {
+  "de": "Dohle",
+  "es": "Grajilla",
+  "fr": "Choucas",
+  "ja": "コクマルガラス",
+  "pt_BR": "Gralha-de-nuca-cinzenta",
+  "zh_CN": "寒鸦"
+ },
+ "Photo: Jackdaw": {
+  "de": "Foto: Dohle",
+  "es": "Foto: Grajilla",
+  "fr": "Photo : Choucas",
+  "ja": "写真：コクマルガラス",
+  "pt_BR": "Foto: Gralha-de-nuca-cinzenta",
+  "zh_CN": "照片：寒鸦"
+ },
+ "Where: Clean ground on Anvil by day, or up on the girders.": {
+  "de": "Wo: tagsüber auf sauberem Boden auf Anvil oder oben auf den Stahlträgern.",
+  "es": "Dónde: suelo limpio en Anvil, de día, o en lo alto de las vigas.",
+  "fr": "Où : sol propre sur Anvil, en journée, ou là-haut sur les poutrelles.",
+  "ja": "場所：昼間、Anvilのきれいな地面か、鉄骨の上。",
+  "pt_BR": "Onde: solo limpo em Anvil, de dia, ou no alto das vigas.",
+  "zh_CN": "出没：白天，Anvil 上干净的地面，或者高高的钢梁上。"
+ },
+ "A small crow with a grey hood and pale eyes. Pairs stay together for life and nest in any hole they can find, and Anvil is mostly holes. Now and then the whole flock goes up and tumbles about in the warm air. Nobody has found a reason for it.": {
+  "de": "Eine kleine Krähe mit grauer Kapuze und hellen Augen. Paare bleiben ein Leben lang zusammen und nisten in jedem Loch, das sie finden, und Anvil besteht größtenteils aus Löchern. Ab und zu steigt der ganze Schwarm auf und purzelt in der warmen Luft herum. Einen Grund dafür hat noch niemand gefunden.",
+  "es": "Un cuervo pequeño de capucha gris y ojos claros. Las parejas siguen juntas toda la vida y anidan en cualquier agujero que encuentran, y Anvil es casi todo agujeros. De vez en cuando la bandada entera se eleva y da volteretas en el aire caliente. Nadie ha encontrado el motivo.",
+  "fr": "Un petit corbeau au capuchon gris et aux yeux clairs. Les couples restent unis pour la vie et nichent dans le moindre trou, et Anvil est surtout fait de trous. De temps en temps, toute la bande s'envole et fait des cabrioles dans l'air chaud. Personne n'a trouvé pourquoi.",
+  "ja": "灰色の頭巾をかぶった、淡い目の小さなカラス。つがいは一生いっしょで、見つけた穴ならどこにでも巣を作る。そしてAnvilはほとんど穴だらけだ。ときどき群れ全体が舞い上がり、暖かい空気の中で宙返りをする。理由は誰にもわからない。",
+  "pt_BR": "Um corvo pequeno de capuz cinza e olhos claros. Os casais ficam juntos a vida toda e fazem ninho em qualquer buraco que encontram, e Anvil é quase toda feita de buracos. De vez em quando o bando inteiro sobe e dá cambalhotas no ar quente. Ninguém descobriu o motivo.",
+  "zh_CN": "戴着灰色头罩、眼睛浅浅的小乌鸦。它们成对相伴一生，见洞就筑巢，而 Anvil 到处都是洞。时不时整群飞上去，在暖空气里翻跟头。谁也没找出原因。"
+ },
+ "One came down to look at the camera. Then all of them did.": {
+  "de": "Eine kam herunter, um sich die Kamera anzusehen. Dann kamen alle.",
+  "es": "Una bajó a mirar la cámara. Luego bajaron todas.",
+  "fr": "L'un d'eux est descendu voir l'appareil. Puis ils sont tous venus.",
+  "ja": "一羽がカメラを見に降りてきた。それから、みんな降りてきた。",
+  "pt_BR": "Uma desceu para olhar a câmera. Depois desceram todas.",
+  "zh_CN": "一只飞下来看相机。然后全都下来了。"
+ },
+ "Lantern Moth": {
+  "de": "Laternenfalter",
+  "es": "Polilla de los faroles",
+  "fr": "Papillon des lanternes",
+  "ja": "トモシビガ",
+  "pt_BR": "Mariposa-das-lanternas",
+  "zh_CN": "提灯蛾"
+ },
+ "Photo: Lantern Moth": {
+  "de": "Foto: Laternenfalter",
+  "es": "Foto: Polilla de los faroles",
+  "fr": "Photo : Papillon des lanternes",
+  "ja": "写真：トモシビガ",
+  "pt_BR": "Foto: Mariposa-das-lanternas",
+  "zh_CN": "照片：提灯蛾"
+ },
+ "Where: Round the lit lamps of Anvil, after dark.": {
+  "de": "Wo: nach Einbruch der Dunkelheit rund um die leuchtenden Lampen von Anvil.",
+  "es": "Dónde: alrededor de las lámparas encendidas de Anvil, al anochecer.",
+  "fr": "Où : autour des lampes allumées d'Anvil, à la nuit tombée.",
+  "ja": "場所：日が暮れたあと、Anvilの明かりのついたランプのまわり。",
+  "pt_BR": "Onde: em volta das lâmpadas acesas de Anvil, depois do anoitecer.",
+  "zh_CN": "出没：天黑后，Anvil 亮着的灯周围。"
+ },
+ "Pale, furry and as wide as a hand. It grows up on moss and flies for two weeks. It steers by whatever light is brightest, which for a long time here was molten iron. A lamp is easier on the wings.": {
+  "de": "Blass, pelzig und so breit wie eine Hand. Er wächst im Moos auf und fliegt zwei Wochen lang. Er richtet sich nach dem hellsten Licht, und das war hier lange Zeit flüssiges Eisen. Eine Lampe ist besser für die Flügel.",
+  "es": "Pálida, peluda y tan ancha como una mano. Crece entre el musgo y vuela dos semanas. Se guía por la luz más brillante, que aquí fue durante mucho tiempo el hierro fundido. Una lámpara es más amable con las alas.",
+  "fr": "Pâle, duveteux et large comme une main. Il grandit dans la mousse et vole deux semaines. Il se guide sur la lumière la plus vive, et ici, ce fut longtemps le fer en fusion. Une lampe est plus douce pour les ailes.",
+  "ja": "色が淡くて、ふかふかで、手のひらほどの大きさ。コケの中で育ち、二週間だけ飛ぶ。いちばん明るい光を目印にするが、ここではそれが長いあいだ溶けた鉄だった。羽にはランプのほうがやさしい。",
+  "pt_BR": "Pálida, peluda e da largura de uma mão. Cresce no musgo e voa por duas semanas. Ela se guia pela luz mais forte, que aqui, por muito tempo, foi ferro derretido. Uma lâmpada é mais gentil com as asas.",
+  "zh_CN": "浅色，毛茸茸，有手掌那么宽。它在苔藓里长大，只飞两个星期。它朝着最亮的光飞，而在这里，很长一段时间里那都是铁水。还是灯对翅膀好一些。"
+ },
+ "They went round and round the lamp. One held still, more or less.": {
+  "de": "Sie flogen immer rund um die Lampe. Einer hielt still, mehr oder weniger.",
+  "es": "Daban vueltas y vueltas a la lámpara. Una se quedó quieta, más o menos.",
+  "fr": "Ils tournaient et tournaient autour de la lampe. L'un d'eux s'est tenu tranquille, plus ou moins.",
+  "ja": "ランプのまわりをぐるぐる回っていた。一匹だけ、まあまあじっとしていてくれた。",
+  "pt_BR": "Elas davam voltas e mais voltas na lâmpada. Uma ficou parada, mais ou menos.",
+  "zh_CN": "它们绕着灯转了一圈又一圈。有一只停住了，差不多算停住了。"
+ },
+ "Chimney Bat": {
+  "de": "Schornsteinfledermaus",
+  "es": "Murciélago de chimenea",
+  "fr": "Chauve-souris des cheminées",
+  "ja": "エントツコウモリ",
+  "pt_BR": "Morcego-das-chaminés",
+  "zh_CN": "烟囱蝙蝠"
+ },
+ "Photo: Chimney Bat": {
+  "de": "Foto: Schornsteinfledermaus",
+  "es": "Foto: Murciélago de chimenea",
+  "fr": "Photo : Chauve-souris des cheminées",
+  "ja": "写真：エントツコウモリ",
+  "pt_BR": "Foto: Morcego-das-chaminés",
+  "zh_CN": "照片：烟囱蝙蝠"
+ },
+ "Where: Over grassy ground on Anvil. Watch the chimneys at dusk.": {
+  "de": "Wo: über grasbewachsenem Boden auf Anvil. Achte in der Dämmerung auf die Schornsteine.",
+  "es": "Dónde: sobre terreno con hierba en Anvil. Mira las chimeneas al anochecer.",
+  "fr": "Où : au-dessus du sol herbeux d'Anvil. Regarde les cheminées au crépuscule.",
+  "ja": "場所：Anvilの草の生えた地面の上。夕暮れに煙突を見ていよう。",
+  "pt_BR": "Onde: sobre solo com grama em Anvil. Olhe para as chaminés ao entardecer.",
+  "zh_CN": "出没：Anvil 上长草的地面上空。黄昏时看看烟囱。"
+ },
+ "They sleep all day in the cold flues, packed together under the rim. At dusk they pour out in a long string and spread over the grass to hunt. Every bat eats its own weight in midges in two nights.": {
+  "de": "Den ganzen Tag schlafen sie in den kalten Schloten, dicht gedrängt unter dem Rand. In der Dämmerung strömen sie in einer langen Kette heraus und verteilen sich zum Jagen über dem Gras. Jede Fledermaus frisst in zwei Nächten so viele Mücken, wie sie selbst wiegt.",
+  "es": "Duermen todo el día en los conductos fríos, apretados bajo el borde. Al anochecer salen en una larga hilera y se reparten sobre la hierba para cazar. Cada murciélago se come su propio peso en mosquitos en dos noches.",
+  "fr": "Elles dorment tout le jour dans les conduits froids, serrées sous le rebord. Au crépuscule, elles en sortent en longue file et se dispersent au-dessus de l'herbe pour chasser. En deux nuits, chacune mange son propre poids en moucherons.",
+  "ja": "昼間はずっと、冷えた煙突の中で、ふちの下に身を寄せあって眠る。夕暮れになると長い列になってあふれ出し、草の上に広がって狩りをする。二晩で自分の体重と同じだけの小さな虫を食べる。",
+  "pt_BR": "Dormem o dia todo nos dutos frios, apertados debaixo da borda. Ao entardecer, saem numa longa fila e se espalham sobre a grama para caçar. Em duas noites, cada morcego come o próprio peso em mosquitinhos.",
+  "zh_CN": "它们整天睡在冰冷的烟道里，挤在烟囱口下面。黄昏时排成长长一串涌出来，散到草地上空捕食。每只蝙蝠两个晚上就能吃下和自己一样重的小飞虫。"
+ },
+ "It took eleven tries. The other ten are pictures of the sky.": {
+  "de": "Es brauchte elf Versuche. Die anderen zehn sind Bilder vom Himmel.",
+  "es": "Hicieron falta once intentos. Los otros diez son fotos del cielo.",
+  "fr": "Il a fallu onze essais. Les dix autres sont des photos du ciel.",
+  "ja": "十一回目でやっと撮れた。残りの十枚は空の写真だ。",
+  "pt_BR": "Foram onze tentativas. As outras dez são fotos do céu.",
+  "zh_CN": "拍了十一次。另外十张都是天空的照片。"
+ },
+ "Slag Toad": {
+  "de": "Schlackenkröte",
+  "es": "Sapo de escoria",
+  "fr": "Crapaud des scories",
+  "ja": "スラグヒキガエル",
+  "pt_BR": "Sapo-da-escória",
+  "zh_CN": "矿渣蟾蜍"
+ },
+ "Photo: Slag Toad": {
+  "de": "Foto: Schlackenkröte",
+  "es": "Foto: Sapo de escoria",
+  "fr": "Photo : Crapaud des scories",
+  "ja": "写真：スラグヒキガエル",
+  "pt_BR": "Foto: Sapo-da-escória",
+  "zh_CN": "照片：矿渣蟾蜍"
+ },
+ "Where: By the rain-catch ponds on Anvil.": {
+  "de": "Wo: an den Regenteichen auf Anvil.",
+  "es": "Dónde: junto a los estanques de lluvia de Anvil.",
+  "fr": "Où : au bord des bassins de pluie d'Anvil.",
+  "ja": "場所：Anvilの雨水をためる池のほとり。",
+  "pt_BR": "Onde: junto aos lagos de água da chuva em Anvil.",
+  "zh_CN": "出没：Anvil 上的雨水池边。"
+ },
+ "The colour of wet slag, so you mostly notice it when it jumps. The ponds were dug to cool iron. The iron stopped, the rain did not, and the toads moved in.": {
+  "de": "Sie hat die Farbe nasser Schlacke, deshalb bemerkst du sie meist erst, wenn sie springt. Die Teiche wurden gegraben, um Eisen zu kühlen. Das Eisen blieb aus, der Regen nicht, und die Kröten zogen ein.",
+  "es": "Tiene el color de la escoria mojada, así que casi siempre lo ves cuando salta. Los estanques se cavaron para enfriar hierro. El hierro se acabó, la lluvia no, y los sapos se instalaron.",
+  "fr": "Il a la couleur des scories mouillées, si bien qu'on le remarque surtout quand il saute. Les bassins ont été creusés pour refroidir le fer. Le fer s'est arrêté, pas la pluie, et les crapauds ont emménagé.",
+  "ja": "ぬれたスラグと同じ色なので、気づくのはたいてい跳んだとき。池は鉄を冷やすために掘られた。鉄は止まり、雨は止まらず、ヒキガエルが引っ越してきた。",
+  "pt_BR": "Tem a cor da escória molhada, então quase sempre você só o nota quando ele pula. Os lagos foram cavados para esfriar ferro. O ferro parou, a chuva não, e os sapos se mudaram para cá.",
+  "zh_CN": "颜色和湿矿渣一样，多半要等它跳起来你才会发现。这些池子当初是挖来冷却铁的。铁停了，雨没停，蟾蜍就搬进来了。"
+ },
+ "There was a stone at the edge of the pond. It blinked.": {
+  "de": "Am Rand des Teichs lag ein Stein. Er blinzelte.",
+  "es": "Había una piedra al borde del estanque. Parpadeó.",
+  "fr": "Il y avait une pierre au bord du bassin. Elle a cligné des yeux.",
+  "ja": "池のふちに石がひとつあった。その石がまばたきした。",
+  "pt_BR": "Havia uma pedra na beira do lago. Ela piscou.",
+  "zh_CN": "池边有块石头。它眨了眨眼。"
+ },
+ "Cinder Hare": {
+  "de": "Aschenhase",
+  "es": "Liebre de las cenizas",
+  "fr": "Lièvre des cendres",
+  "ja": "ハイイロノウサギ",
+  "pt_BR": "Lebre-das-cinzas",
+  "zh_CN": "炉灰野兔"
+ },
+ "Photo: Cinder Hare": {
+  "de": "Foto: Aschenhase",
+  "es": "Foto: Liebre de las cenizas",
+  "fr": "Photo : Lièvre des cendres",
+  "ja": "写真：ハイイロノウサギ",
+  "pt_BR": "Foto: Lebre-das-cinzas",
+  "zh_CN": "照片：炉灰野兔"
+ },
+ "Where: Regrown grass on Anvil. Evening and night are best.": {
+  "de": "Wo: nachgewachsenes Gras auf Anvil. Am besten abends und nachts.",
+  "es": "Dónde: hierba recién crecida en Anvil. Mejor al atardecer y de noche.",
+  "fr": "Où : l'herbe repoussée d'Anvil. De préférence le soir et la nuit.",
+  "ja": "場所：Anvilの、また生えてきた草地。夕方と夜がいちばん。",
+  "pt_BR": "Onde: grama que voltou a crescer em Anvil. O fim da tarde e a noite são melhores.",
+  "zh_CN": "出没：Anvil 上重新长出的草地。傍晚和夜里最容易见到。"
+ },
+ "Bigger than a rabbit and it digs no burrow. By day it lies flat in the grass between the old works and trusts its colour. Get too near and it is across the yard before you have finished being surprised.": {
+  "de": "Größer als ein Kaninchen, und einen Bau gräbt er nicht. Tagsüber liegt er flach im Gras zwischen den alten Werken und vertraut auf seine Farbe. Kommst du zu nah, ist er schon über den Hof, bevor du mit dem Staunen fertig bist.",
+  "es": "Más grande que un conejo, y no cava madriguera. De día se aplasta en la hierba entre las viejas fábricas y confía en su color. Si te acercas demasiado, ya ha cruzado el patio antes de que termines de sorprenderte.",
+  "fr": "Plus grand qu'un lapin, et il ne creuse pas de terrier. Le jour, il reste à plat dans l'herbe entre les vieilles usines et se fie à sa couleur. Approche-toi trop, et il a traversé la cour avant que tu aies fini d'être surpris.",
+  "ja": "ウサギより大きく、巣穴は掘らない。昼間は古い工場のあいだの草に平たく伏せて、自分の色を信じている。近づきすぎると、驚き終わるころにはもう庭の向こうだ。",
+  "pt_BR": "Maior que um coelho, e não cava toca. De dia fica deitada na grama entre as velhas fábricas e confia na própria cor. Chegue perto demais e ela já atravessou o pátio antes de você terminar de se surpreender.",
+  "zh_CN": "比兔子大，也不打洞。白天它平趴在旧工厂之间的草里，相信自己的颜色。靠得太近，你还没惊讶完，它已经窜到院子另一头了。"
+ },
+ "It let the camera come this close, and not one step closer.": {
+  "de": "So nah ließ er die Kamera heran, und keinen Schritt näher.",
+  "es": "Dejó que la cámara se acercara hasta aquí, y ni un paso más.",
+  "fr": "Il a laissé l'appareil approcher jusque-là, et pas un pas de plus.",
+  "ja": "カメラが近づくのを許してくれたのはここまで。あと一歩もだめだった。",
+  "pt_BR": "Ela deixou a câmera chegar até aqui, e nem um passo a mais.",
+  "zh_CN": "它让相机靠到这么近，再近一步都不行。"
+ },
+ "Kestrel": {
+  "de": "Turmfalke",
+  "es": "Cernícalo",
+  "fr": "Faucon crécerelle",
+  "ja": "チョウゲンボウ",
+  "pt_BR": "Falcão-peneireiro",
+  "zh_CN": "红隼"
+ },
+ "Photo: Kestrel": {
+  "de": "Foto: Turmfalke",
+  "es": "Foto: Cernícalo",
+  "fr": "Photo : Faucon crécerelle",
+  "ja": "写真：チョウゲンボウ",
+  "pt_BR": "Foto: Falcão-peneireiro",
+  "zh_CN": "照片：红隼"
+ },
+ "Where: In the air over Anvil's warm stacks by day, above grassy ground.": {
+  "de": "Wo: tagsüber in der Luft über den warmen Schloten von Anvil, über grasbewachsenem Boden.",
+  "es": "Dónde: de día, en el aire sobre las chimeneas calientes de Anvil, encima de terreno con hierba.",
+  "fr": "Où : en journée, dans les airs près des cheminées chaudes d'Anvil, au-dessus du sol herbeux.",
+  "ja": "場所：昼間、Anvilの暖かい煙突のあたり、草の生えた地面の上空。",
+  "pt_BR": "Onde: de dia, no ar sobre as chaminés quentes de Anvil, acima de solo com grama.",
+  "zh_CN": "出没：白天，Anvil 温热的烟囱上空，下面是长草的地面。"
+ },
+ "It hangs on the wind in one spot, wings shaking, head perfectly still, and reads the grass below. The warm air by the stacks does half the work. The grey-headed one is the male.": {
+  "de": "Er steht an einer Stelle im Wind, mit zitternden Flügeln und völlig ruhigem Kopf, und liest das Gras unter sich. Die warme Luft bei den Schloten macht die halbe Arbeit. Der mit dem grauen Kopf ist das Männchen.",
+  "es": "Se queda colgado del viento en un punto, con las alas temblando y la cabeza completamente quieta, y lee la hierba de abajo. El aire caliente de las chimeneas hace la mitad del trabajo. El de cabeza gris es el macho.",
+  "fr": "Il reste suspendu au vent, au même endroit, les ailes tremblantes, la tête parfaitement immobile, et lit l'herbe en dessous. L'air chaud des cheminées fait la moitié du travail. Celui à tête grise est le mâle.",
+  "ja": "羽をふるわせ、頭だけはぴたりと止めて、風の中の一点に浮かび、下の草を読む。仕事の半分は、煙突のそばの暖かい空気がしてくれる。頭が灰色なのがオス。",
+  "pt_BR": "Fica pendurado no vento num só ponto, asas tremendo, cabeça perfeitamente imóvel, e lê a grama lá embaixo. O ar quente das chaminés faz metade do trabalho. O de cabeça cinza é o macho.",
+  "zh_CN": "它迎着风悬在一个点上，翅膀抖动，头却一动不动，细细读着下面的草地。烟囱旁的暖空气替它省了一半力气。灰脑袋的是雄鸟。"
+ },
+ "Everything in this picture was moving except its head.": {
+  "de": "Auf diesem Bild war alles in Bewegung, nur sein Kopf nicht.",
+  "es": "En esta foto todo se movía menos su cabeza.",
+  "fr": "Tout bougeait sur cette photo, sauf sa tête.",
+  "ja": "この写真の中では、頭以外のすべてが動いていた。",
+  "pt_BR": "Tudo nesta foto estava em movimento, menos a cabeça dele.",
+  "zh_CN": "这张照片里，除了它的头，什么都在动。"
+ },
+ "Slag Goat": {
+  "de": "Schlackenziege",
+  "es": "Cabra de escoria",
+  "fr": "Chèvre des scories",
+  "ja": "スラグヤギ",
+  "pt_BR": "Cabra-da-escória",
+  "zh_CN": "矿渣山羊"
+ },
+ "Photo: Slag Goat": {
+  "de": "Foto: Schlackenziege",
+  "es": "Foto: Cabra de escoria",
+  "fr": "Photo : Chèvre des scories",
+  "ja": "写真：スラグヤギ",
+  "pt_BR": "Foto: Cabra-da-escória",
+  "zh_CN": "照片：矿渣山羊"
+ },
+ "Where: Blooming ground on Anvil, once a fifth of the planet is clean. Look up at the slag terraces.": {
+  "de": "Wo: blühender Boden auf Anvil, sobald ein Fünftel des Planeten sauber ist. Schau hinauf zu den Schlackenterrassen.",
+  "es": "Dónde: terreno en flor en Anvil, cuando un quinto del planeta está limpio. Mira hacia arriba, a las terrazas de escoria.",
+  "fr": "Où : sol en fleurs sur Anvil, dès qu'un cinquième de la planète est propre. Lève les yeux vers les terrasses de scories.",
+  "ja": "場所：惑星の五分の一がきれいになったあと、Anvilの花咲く地面。スラグの段々を見上げてみよう。",
+  "pt_BR": "Onde: solo florido em Anvil, quando um quinto do planeta estiver limpo. Olhe para o alto dos terraços de escória.",
+  "zh_CN": "出没：星球清理干净五分之一后，Anvil 上开花的地面。抬头看看矿渣台地。"
+ },
+ "Their great-grandparents belonged to the canteen. When the works shut, the goats walked out and nobody stopped them. They like the slag tips best, on the narrowest bench there is, with the kids jumping from one to the next behind them.": {
+  "de": "Ihre Urgroßeltern gehörten zur Kantine. Als die Werke schlossen, spazierten die Ziegen hinaus, und niemand hielt sie auf. Am liebsten sind sie auf den Schlackenhalden, auf der schmalsten Stufe, die es gibt, und die Zicklein springen hinter ihnen von einer zur nächsten.",
+  "es": "Sus bisabuelos eran del comedor. Cuando cerraron las fábricas, las cabras se marcharon andando y nadie las detuvo. Lo que más les gusta son las escombreras de escoria, en el escalón más estrecho que haya, con los cabritos saltando de uno a otro detrás de ellas.",
+  "fr": "Leurs arrière-grands-parents appartenaient à la cantine. Quand les usines ont fermé, les chèvres sont sorties et personne ne les a arrêtées. Ce qu'elles préfèrent, ce sont les tas de scories, sur le gradin le plus étroit, avec les chevreaux qui sautent de l'un à l'autre derrière elles.",
+  "ja": "ひいおじいさんとひいおばあさんは、食堂で飼われていた。工場が閉まると、ヤギたちは歩いて出ていき、誰も止めなかった。いちばん好きなのはスラグの山の、いちばん細い段。その後ろを、子ヤギたちが段から段へ跳んでついてくる。",
+  "pt_BR": "Os bisavós delas eram do refeitório. Quando as fábricas fecharam, as cabras saíram andando e ninguém as impediu. O que elas mais gostam são os montes de escória, no degrau mais estreito que houver, com os cabritos pulando de um para o outro atrás delas.",
+  "zh_CN": "它们的曾祖父母是食堂养的。工厂关门时，山羊们自己走了出去，没有人拦。它们最喜欢矿渣堆，专挑最窄的台阶站，小羊羔在后面一级一级地跳。"
+ },
+ "It was already up there. It looked at Lumi as if he were the one who was lost.": {
+  "de": "Sie war schon da oben. Sie sah Lumi an, als hätte er sich verlaufen.",
+  "es": "Ya estaba ahí arriba. Miró a Lumi como si el perdido fuera él.",
+  "fr": "Elle était déjà là-haut. Elle a regardé Lumi comme si c'était lui qui s'était perdu.",
+  "ja": "もう上にいた。まるでLumiのほうが迷子だと言いたげに、こちらを見ていた。",
+  "pt_BR": "Ela já estava lá em cima. Olhou para Lumi como se o perdido fosse ele.",
+  "zh_CN": "它早就在上面了。它看着 Lumi，好像迷路的是 Lumi。"
+ }
+}

@@ -638,6 +638,7 @@ func upper() -> void:
 	k.quad(Vector3(15.1, 1.6, stair), Vector3(15.1, 1.6, -7.0), Vector3(15.1, y, -7.0), Vector3(15.1, y, stair), Vector3.LEFT, Vector2.ZERO, Vector2.ONE)
 	stone(0.6, 0.0, 0.6)
 	s.box6(Vector3(0.6, 3.0, 5.5), KitMesh.xf(Vector3(15.4, y - 1.5, -9.75)))
+	k.box6(Vector3(0.6, 3.0, 5.5), KitMesh.xf(Vector3(15.4, y - 1.5, -9.75)))
 	s.box6(Vector3(0.5, 3.4, 0.12), KitMesh.xf(Vector3(15.4, y - 1.7, -7.0)))
 	_walk_roof(-7.35, -11.6, y, 7.15, 8.5, [-8.0, -11.1], [y, y])
 	# Low walls round the edge, and one along the drop to the stairs.

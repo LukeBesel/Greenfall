@@ -403,6 +403,7 @@ func _flock() -> MultiMeshInstance3D:
 	var flock := MultiMeshInstance3D.new()
 	flock.multimesh = mm
 	flock.material_override = _feathers()
+	FaunaModels.dress(flock.material_override, mm.mesh)
 	flock.custom_aabb = AABB(Vector3(-30, 0, -30), Vector3(60, 45, 60))
 	flock.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	flock.visibility_range_end = float(cfg["see_m"]) + 20.0
@@ -477,6 +478,9 @@ func _take(k: int) -> void:
 	GameState.stats[SHORE] = _finds().size()
 	run.save()
 	p.away_s = 0.0
+	await _screen_free()
+	if not is_inside_tree():
+		return
 	_busy = -1
 	_controls(true)
 	if p.kind == "cup":
@@ -496,6 +500,13 @@ func _take(k: int) -> void:
 
 func _controls(on: bool) -> void:
 	(run.world().get("orbit") as Node).call("set_input", on)
+
+
+## The map opens while Lumi is busy here, and it does not stop the game: his legs came back under it and
+## the letter lay on top. What is found is saved before this.
+func _screen_free() -> void:
+	while is_inside_tree() and (StoryScene.screen_over(run.world()) or StoryScene.busy(run.world())):
+		await get_tree().process_frame
 
 
 ## Each comes out of the sand in its own way.
@@ -723,8 +734,11 @@ func hang_lantern() -> void:
 	await _pause(3.6)
 	EventBus.toast.emit(Words.hung(), "story")
 	await _pause(0.6)
-	_controls(true)
 	run.finish()
+	await _screen_free()
+	if not is_inside_tree():
+		return
+	_controls(true)
 	hanging = false
 
 
@@ -769,6 +783,7 @@ func _land_gull() -> void:
 		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	glide.tween_callback(func() -> void:
 		flying.multimesh.mesh = FaunaModels.mesh("gull")
+		FaunaModels.dress(flying.material_override, flying.multimesh.mesh)
 		flying.multimesh.set_instance_custom_data(0, Color(0, 0, GULL_POSE, 0))
 		_gull.global_transform = Transform3D(SphereMath.basis_from_up_fwd(seat.basis.y, on), seat.origin).scaled_local(size)
 		Audio.play("gull", 1.0, -10.0))
