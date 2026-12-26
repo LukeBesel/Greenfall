@@ -1,0 +1,410 @@
+{
+  "Music and CD songs": {
+    "de": "Musik und CD-Lieder",
+    "es": "Música y canciones de los CD",
+    "fr": "Musique et chansons des CD",
+    "pt_BR": "Música e faixas dos CDs",
+    "ja": "音楽とCDの曲",
+    "zh_CN": "音乐和 CD 歌曲"
+  },
+  "Try Low if the game stutters.": {
+    "de": "Wenn es ruckelt, probier „Niedrig“.",
+    "es": "Si el juego va a tirones, prueba el nivel Bajo.",
+    "fr": "Si le jeu saccade, essaie le réglage Bas.",
+    "pt_BR": "Se o jogo engasgar, tente Baixo.",
+    "ja": "動きがカクカクしたら「低」を試そう。",
+    "zh_CN": "画面卡顿时，试试调到“低”。"
+  },
+  "For the mouse or stick you’re using.": {
+    "de": "Gilt je nach Eingabe für Maus oder Stick.",
+    "es": "Se aplica al ratón o al stick que uses.",
+    "fr": "Pour la souris ou le stick que tu utilises.",
+    "pt_BR": "Vale para o mouse ou o analógico em uso.",
+    "ja": "今使っているマウスかスティックに適用。",
+    "zh_CN": "调整当前使用的鼠标或摇杆。"
+  },
+  "Chimes for purchases and rewards.": {
+    "de": "Töne bei Käufen und Belohnungen.",
+    "es": "Sonidos de compras y recompensas.",
+    "fr": "Sons des achats et des récompenses.",
+    "pt_BR": "Sons de compras e recompensas.",
+    "ja": "買い物や報酬の時に鳴る音。",
+    "zh_CN": "购买物品和获得奖励时的提示音。"
+  },
+  "Background music and the jukebox.": {
+    "de": "Hintergrundmusik und Jukebox.",
+    "es": "Música de fondo y de la gramola.",
+    "fr": "Musique de fond et juke-box.",
+    "pt_BR": "Música de fundo e da jukebox.",
+    "ja": "BGMとジュークボックスの音楽。",
+    "zh_CN": "背景音乐和点唱机的音乐。"
+  },
+  "The beeps as dialogue appears.": {
+    "de": "Pieptöne, wenn Gesprächstext erscheint.",
+    "es": "Pitidos al aparecer los diálogos.",
+    "fr": "Petits bips pendant les dialogues.",
+    "pt_BR": "Bipes que acompanham as falas.",
+    "ja": "セリフが出る時の電子音。",
+    "zh_CN": "显示对话时的哔哔声。"
+  },
+  "Robots starting up and working nearby.": {
+    "de": "Roboter beim Start und bei der Arbeit in der Nähe.",
+    "es": "Robots al arrancar y al trabajar cerca.",
+    "fr": "Robots au démarrage et au travail près de toi.",
+    "pt_BR": "Robôs ligando e trabalhando por perto.",
+    "ja": "近くのロボットが起動したり働いたりする音。",
+    "zh_CN": "附近机器人启动和工作时的声音。"
+  },
+  "Songs on the title screen, in play and in films.": {
+    "de": "Lieder im Titelmenü, im Spiel und in Filmen.",
+    "es": "Canciones del inicio, la partida y los vídeos.",
+    "fr": "Chansons à l’accueil, en jeu et dans les films.",
+    "pt_BR": "Músicas da tela inicial, do jogo e dos filmes.",
+    "ja": "タイトル画面やプレイ中、映像で流れる曲。",
+    "zh_CN": "标题画面、游戏过程和过场动画中的歌曲。"
+  },
+  "Hear both channels in either ear.": {
+    "de": "So hörst du beide Tonkanäle auf jedem Ohr.",
+    "es": "Escucha ambos canales por cualquiera de los dos oídos.",
+    "fr": "Entends les deux canaux dans chaque oreille.",
+    "pt_BR": "Ouça os dois canais em cada ouvido.",
+    "ja": "片耳でも左右両方の音が聞こえる。",
+    "zh_CN": "只用一只耳朵也能听见左右两个声道。"
+  },
+  "This renderer uses Low for lighting and shadows.": {
+    "de": "Licht und Schatten bleiben hier auf „Niedrig“.",
+    "es": "Aquí la luz y las sombras usan el nivel Bajo.",
+    "fr": "Ici, lumière et ombres restent au niveau Bas.",
+    "pt_BR": "Aqui, luz e sombras usam o nível Baixo.",
+    "ja": "ここでは光と影の品質が「低」になる。",
+    "zh_CN": "当前渲染器的光影质量为“低”。"
+  },
+  "Detected %s\n%s": {
+    "de": "Erkannte Stufe „%s“\n%s",
+    "es": "Nivel detectado %s\n%s",
+    "fr": "Préréglage détecté : %s\n%s",
+    "pt_BR": "Nível detectado %s\n%s",
+    "ja": "自動設定「%s」\n%s",
+    "zh_CN": "自动选择了“%s”\n%s"
+  },
+  "Selected manually\n%s": {
+    "de": "Von dir gewählt\n%s",
+    "es": "Selección manual\n%s",
+    "fr": "Réglage manuel\n%s",
+    "pt_BR": "Escolha manual\n%s",
+    "ja": "手動設定\n%s",
+    "zh_CN": "手动选择\n%s"
+  },
+  "Lower for speed. Only the 3D view gets softer.": {
+    "de": "Für mehr Tempo senken. Nur 3D wird unschärfer.",
+    "es": "Baja la escala para ganar fluidez. Solo se suaviza el 3D.",
+    "fr": "Plus bas, le jeu est plus fluide. La 3D est plus floue.",
+    "pt_BR": "Diminua para ganhar fluidez. Só o 3D perde nitidez.",
+    "ja": "下げると軽くなり、3Dの景色だけがぼやける。",
+    "zh_CN": "调低可让游戏更流畅，只有 3D 画面会变模糊。"
+  },
+  "Helps stop the picture tearing when you turn.": {
+    "de": "Verhindert oft Bildrisse beim Drehen.",
+    "es": "Ayuda a evitar cortes en la imagen al girar.",
+    "fr": "Limite les déchirures de l’image quand tu tournes.",
+    "pt_BR": "Ajuda a evitar cortes na imagem ao virar a câmera.",
+    "ja": "視点を動かす時の画面のずれを抑える。",
+    "zh_CN": "转动视角时有助于减少画面撕裂。"
+  },
+  "Lumi takes a short walk to test performance.": {
+    "de": "Lumi testet beim Gehen, wie flüssig das Spiel läuft.",
+    "es": "Lumi da un paseo para medir la fluidez del juego.",
+    "fr": "Lumi fait quelques pas pour tester la fluidité du jeu.",
+    "pt_BR": "Lumi caminha um pouco para testar o desempenho.",
+    "ja": "Lumiが少し歩いて、動きの滑らかさを調べる。",
+    "zh_CN": "Lumi 会走一小段路，测试游戏是否流畅。"
+  },
+  "Pick a key or button to edit.": {
+    "de": "Taste oder Knopf ändern.",
+    "es": "Elige qué tecla o botón cambiar.",
+    "fr": "Choisis une touche à modifier.",
+    "pt_BR": "Escolha uma tecla ou botão.",
+    "ja": "変えるキーかボタンを選ぼう。",
+    "zh_CN": "选择要更改的按键。"
+  },
+  "Reset bindings": {
+    "de": "Belegung zurücksetzen",
+    "es": "Restablecer asignaciones",
+    "fr": "Réinitialiser les touches",
+    "pt_BR": "Restaurar comandos",
+    "ja": "割り当てをリセット",
+    "zh_CN": "重置按键"
+  },
+  "Key assignments": {
+    "de": "Tastenbelegung",
+    "es": "Asignación de teclas",
+    "fr": "Attribution des touches",
+    "pt_BR": "Atribuição de teclas",
+    "ja": "キーの割り当て",
+    "zh_CN": "按键分配"
+  },
+  "Automatic matches your controller’s buttons.": {
+    "de": "„Automatisch“ zeigt die Tasten deines Controllers.",
+    "es": "Automático muestra los botones de tu mando.",
+    "fr": "Automatique affiche les boutons de ta manette.",
+    "pt_BR": "Automático mostra os botões do seu controle.",
+    "ja": "「自動」でコントローラーのボタンに合わせる。",
+    "zh_CN": "“自动”会显示当前手柄的按键图标。"
+  },
+  "Reverse up and down": {
+    "de": "Oben und unten vertauschen",
+    "es": "Invertir arriba y abajo",
+    "fr": "Inverser le haut et le bas",
+    "pt_BR": "Inverter cima e baixo",
+    "ja": "視点の上下を逆にする",
+    "zh_CN": "反转上下视角"
+  },
+  "Reverse left and right": {
+    "de": "Links und rechts vertauschen",
+    "es": "Invertir izquierda y derecha",
+    "fr": "Inverser la gauche et la droite",
+    "pt_BR": "Inverter esquerda e direita",
+    "ja": "視点の左右を逆にする",
+    "zh_CN": "反转左右视角"
+  },
+  "Raise this if the view drifts on its own.": {
+    "de": "Erhöhen, wenn die Kamera von selbst wandert.",
+    "es": "Súbela si la cámara se mueve sola.",
+    "fr": "Augmente la zone si la caméra bouge toute seule.",
+    "pt_BR": "Aumente se a câmera se mover sozinha.",
+    "ja": "勝手に視点が動く時は値を上げよう。",
+    "zh_CN": "如果视角自己移动，试着调高这个值。"
+  },
+  "Turn off to steer the view yourself as you walk.": {
+    "de": "Bei „Aus“ drehst du die Kamera beim Gehen selbst.",
+    "es": "Elige No para girar tú la cámara al andar.",
+    "fr": "Désactive pour diriger la caméra en marchant.",
+    "pt_BR": "Desligue para controlar a câmera ao caminhar.",
+    "ja": "「オフ」にすると歩いても視点が自動で回らない。",
+    "zh_CN": "关闭后，走动时由你自己转动视角。"
+  },
+  "Off also stops the view widening on boost.": {
+    "de": "„Aus“ stoppt auch den Weitwinkel beim Schub.",
+    "es": "El turbo amplía la vista. Elige No para evitarlo.",
+    "fr": "Le turbo élargit aussi la vue. Désactive pour l’éviter.",
+    "pt_BR": "O turbo amplia a visão. Desligue para evitar isso.",
+    "ja": "加速で視野も広がる。「オフ」なら変わらない。",
+    "zh_CN": "加速时视野也会变宽。关闭可避免这种变化。"
+  },
+  "Chat bubbles also need subtitles turned on.": {
+    "de": "Sprechblasen brauchen aktive Untertitel.",
+    "es": "Los bocadillos de diálogo requieren subtítulos activos.",
+    "fr": "Les bulles de dialogue nécessitent aussi les sous-titres.",
+    "pt_BR": "Os balões de conversa também precisam das legendas ativadas.",
+    "ja": "ふきだしを出すには字幕もオンにしよう。",
+    "zh_CN": "还需要开启字幕才能看到对话气泡。"
+  },
+  "Minimal fades extras. Hidden keeps prompts.": {
+    "de": "„Minimal“ spart Details. „Aus“ behält Hinweise.",
+    "es": "Mínimo oculta extras. Oculto conserva los avisos.",
+    "fr": "Minimal masque le superflu. Masqué garde les invites.",
+    "pt_BR": "Mínimo oculta extras. Oculto mantém os avisos.",
+    "ja": "「最小」は簡略表示。「非表示」も案内は残す。",
+    "zh_CN": "“精简”会淡出次要信息。“隐藏”会保留操作提示。"
+  },
+  "Raise this to see more to either side.": {
+    "de": "Ein höherer Wert zeigt mehr zu beiden Seiten.",
+    "es": "Auméntalo para ver más a los lados.",
+    "fr": "Augmente pour mieux voir sur les côtés.",
+    "pt_BR": "Aumente para ver mais dos dois lados.",
+    "ja": "上げると左右がより広く見える。",
+    "zh_CN": "调高可以看见两侧更多的景物。"
+  },
+  "Lower this if camera shake makes you dizzy.": {
+    "de": "Bei Schwindel kannst du das Wackeln verringern.",
+    "es": "Bájalo si el temblor de la cámara te marea.",
+    "fr": "Réduis si les secousses te donnent le vertige.",
+    "pt_BR": "Diminua se o tremor da câmera der tontura.",
+    "ja": "画面の揺れで酔う時は値を下げよう。",
+    "zh_CN": "如果镜头晃动让你头晕，试着调低这个值。"
+  },
+  "Text and interface scale together up to 150%.": {
+    "de": "Text und Oberfläche zusammen bis zu 150 %.",
+    "es": "Texto e interfaz se amplían juntos hasta el 150 %.",
+    "fr": "Texte et interface combinés vont jusqu’à 150 %.",
+    "pt_BR": "Texto e interface juntos vão até 150%.",
+    "ja": "画面表示の倍率と合わせて最大150％。",
+    "zh_CN": "文字和界面的总缩放比例最高为 150%。"
+  },
+  "Shows WREN’s words and story captions. Chats need this too.": {
+    "de": "Zeigt WRENs Worte und Erzähltexte. Auch für Gespräche nötig.",
+    "es": "Muestra los diálogos de WREN y la narración. Necesario para charlar.",
+    "fr": "Affiche les paroles de WREN et le récit. Nécessaire pour les discussions.",
+    "pt_BR": "Mostra as falas de WREN e a narração. Necessário para as conversas.",
+    "ja": "WRENの言葉と物語の字幕を表示。おしゃべりも可能になる。",
+    "zh_CN": "显示 WREN 的话和剧情字幕，也允许显示闲聊。"
+  },
+  "Protanopia (red)": {
+    "de": "Protanopie (Rot)",
+    "es": "Protanopía (rojo)",
+    "fr": "Protanopie (rouge)",
+    "pt_BR": "Protanopia (vermelho)",
+    "ja": "P型色覚（赤）",
+    "zh_CN": "红色盲"
+  },
+  "Deuteranopia (green)": {
+    "de": "Deuteranopie (Grün)",
+    "es": "Deuteranopía (verde)",
+    "fr": "Deutéranopie (vert)",
+    "pt_BR": "Deuteranopia (verde)",
+    "ja": "D型色覚（緑）",
+    "zh_CN": "绿色盲"
+  },
+  "Tritanopia (blue)": {
+    "de": "Tritanopie (Blau)",
+    "es": "Tritanopía (azul)",
+    "fr": "Tritanopie (bleu)",
+    "pt_BR": "Tritanopia (azul)",
+    "ja": "T型色覚（青）",
+    "zh_CN": "蓝色盲"
+  },
+  "Compare the colours in the sample below.": {
+    "de": "Vergleiche die Farben im Beispiel unten.",
+    "es": "Compara los colores en la muestra de abajo.",
+    "fr": "Compare les couleurs de l’exemple ci-dessous.",
+    "pt_BR": "Compare as cores na amostra abaixo.",
+    "ja": "下の見本で色の違いを比べよう。",
+    "zh_CN": "可以在下方示例中对比颜色。"
+  },
+  "Try this for motion sickness. It steadies the camera and reduces flashes.": {
+    "de": "Bei Übelkeit ausprobieren. Beruhigt die Kamera und dämpft Blitze.",
+    "es": "Pruébalo si te mareas. Estabiliza la cámara y reduce los destellos.",
+    "fr": "En cas de nausée, essaie ceci pour calmer la caméra et les flashs.",
+    "pt_BR": "Se sentir enjoo, experimente. Estabiliza a câmera e reduz os clarões.",
+    "ja": "酔いやすい時に。カメラの動きと光の点滅を抑える。",
+    "zh_CN": "如果容易晕动，可以试试。镜头会更稳，闪光也会减少。"
+  },
+  "Toggle means tap to start and tap again to stop.": {
+    "de": "„Umschalten“ startet und stoppt per Tastendruck.",
+    "es": "Con Alternar, pulsa una vez y otra para parar.",
+    "fr": "Avec Basculer, un appui démarre, le suivant arrête.",
+    "pt_BR": "Com Alternar, um toque inicia e outro para.",
+    "ja": "「切り替え」は一度押すと開始、次で停止。",
+    "zh_CN": "选择“切换”后，按一下开始，再按一下停止。"
+  },
+  "Middle click to walk, right click to use or press a bale.\nScroll up to jump, down for the action bar.": {
+    "de": "Mittelklick zum Gehen, Rechtsklick zum Benutzen oder Ballenpressen.\nRad hoch zum Springen, runter für die Aktionsleiste.",
+    "es": "Clic central para andar, derecho para usar o prensar una paca.\nRueda arriba para saltar y abajo para la barra de acciones.",
+    "fr": "Clic du milieu pour marcher, clic droit pour utiliser ou presser une balle.\nMolette vers le haut pour sauter, vers le bas pour les actions.",
+    "pt_BR": "Clique do meio para andar, direito para usar ou prensar um fardo.\nRole pra cima para pular e pra baixo para a barra de ações.",
+    "ja": "中クリックで歩く。右クリックで使うか、ベールに圧縮。\nホイールを上に回すとジャンプ、下に回すと操作バー。",
+    "zh_CN": "中键行走，右键使用物品或压制捆包。\n滚轮向上跳跃，向下打开操作栏。"
+  },
+  "Strong adds more arrows and gives hints sooner.": {
+    "de": "„Stark“ zeigt mehr Pfeile und gibt früher Tipps.",
+    "es": "Fuerte añade más flechas y da pistas antes.",
+    "fr": "Fort ajoute des flèches et donne des indices plus tôt.",
+    "pt_BR": "Forte mostra mais setas e dá dicas mais cedo.",
+    "ja": "「強め」は矢印が増え、ヒントも早く出る。",
+    "zh_CN": "选择“强”会显示更多箭头，提示也会更早出现。"
+  },
+  "Easier with Juno": {
+    "de": "Leichter mit Juno",
+    "es": "Más fácil con Juno",
+    "fr": "Facile avec Juno",
+    "pt_BR": "Mais fácil com Juno",
+    "ja": "やさしい＋Juno",
+    "zh_CN": "更简单，Juno 帮忙"
+  },
+  "Juno can finish some steps. You keep the rewards.": {
+    "de": "Juno löst manche Aufgaben. Du behältst alles.",
+    "es": "Juno resuelve ciertos pasos. Mantienes los premios.",
+    "fr": "Juno peut finir certaines étapes. Tu gardes les gains.",
+    "pt_BR": "Juno faz certas etapas. Você fica com os prêmios.",
+    "ja": "一部の手順をJunoに任せても報酬はもらえる。",
+    "zh_CN": "有些步骤可以请 Juno 代为完成，奖励照样保留。"
+  },
+  "Enlarges counters and goals. Menus stay the same.": {
+    "de": "Größere Zähler und Ziele. Menüs bleiben gleich.",
+    "es": "Amplía contadores y metas. Los menús no cambian.",
+    "fr": "Agrandit compteurs et objectifs. Menus inchangés.",
+    "pt_BR": "Amplia contadores e metas. Os menus ficam iguais.",
+    "ja": "カウンターと目標を拡大。メニューはそのまま。",
+    "zh_CN": "放大计数和目标，菜单大小不变。"
+  },
+  "Subtitle duration": {
+    "de": "Anzeigedauer der Untertitel",
+    "es": "Duración de los subtítulos",
+    "fr": "Durée des sous-titres",
+    "pt_BR": "Duração das legendas",
+    "ja": "字幕の表示時間",
+    "zh_CN": "字幕显示时间"
+  },
+  "Read key sounds and see where nearby ones come from.": {
+    "de": "Zeigt wichtige Geräusche an, bei nahen Quellen auch die Richtung.",
+    "es": "Muestra sonidos clave e indica de dónde vienen los cercanos.",
+    "fr": "Identifie les sons importants et situe les plus proches.",
+    "pt_BR": "Identifica sons importantes e indica de onde vêm os mais próximos.",
+    "ja": "大事な音を文字で表示。近くの音には方向も表示する。",
+    "zh_CN": "用文字标出重要声音，附近的声音还会显示方向。"
+  },
+  "Adds symbols and patterns. Always on in colour-blind modes.": {
+    "de": "Zeigt Symbole und Muster. Im Farbenblind-Modus immer aktiv.",
+    "es": "Añade símbolos y tramas. Siempre activo en modo daltónico.",
+    "fr": "Ajoute symboles et motifs. Toujours actif en mode daltonien.",
+    "pt_BR": "Adiciona símbolos e padrões. Sempre ativo no modo daltônico.",
+    "ja": "記号や模様を追加。色覚モードでは常にオン。",
+    "zh_CN": "增加符号和图案。色盲模式下始终开启。"
+  },
+  "Steadies flickering lights. Included in Reduced motion.": {
+    "de": "Dämpft flackerndes Licht. In „Weniger Bewegung“ enthalten.",
+    "es": "Reduce el parpadeo de las luces. Incluido en Movimiento reducido.",
+    "fr": "Atténue les lumières clignotantes. Inclus dans Mouvements réduits.",
+    "pt_BR": "Reduz luzes piscando. Incluído em Movimento reduzido.",
+    "ja": "光の点滅を抑える。「動きを減らす」でも有効になる。",
+    "zh_CN": "减轻灯光闪烁。“减少动态效果”也会启用此项。"
+  },
+  "System language": {
+    "de": "Systemsprache",
+    "es": "Idioma del sistema",
+    "fr": "Langue du système",
+    "pt_BR": "Idioma do sistema",
+    "ja": "システムの言語",
+    "zh_CN": "系统语言"
+  },
+  "Low runs faster. Ultra needs a fast graphics card.": {
+    "de": "„Niedrig“ für Tempo. „Ultra“ für starke Grafikkarten.",
+    "es": "Bajo va más fluido. Ultra exige una buena gráfica.",
+    "fr": "Bas est plus fluide. Ultra exige une bonne carte 3D.",
+    "pt_BR": "Baixo é mais leve. Ultra exige uma boa placa de vídeo.",
+    "ja": "「低」は軽く「最高」は高性能なGPUが必要。",
+    "zh_CN": "“低”较流畅，“超高”需要高性能显卡。"
+  },
+  "Try Light on an older computer.": {
+    "de": "Auf älteren Geräten probier „Leicht“.",
+    "es": "Si tu equipo es antiguo, prueba Ligero.",
+    "fr": "Sur un ancien ordinateur, essaie le mode Léger.",
+    "pt_BR": "Em um computador antigo, experimente Leve.",
+    "ja": "古いパソコンでは「軽量」を試そう。",
+    "zh_CN": "较旧的电脑可以试试“轻量”。"
+  },
+  "Extra keys, menus, robot orders and photos.": {
+    "de": "Weitere Tasten, Menüs, Roboterbefehle und Fotos.",
+    "es": "Más teclas, menús, órdenes de robots y fotos.",
+    "fr": "Autres touches, menus, ordres aux robots et photos.",
+    "pt_BR": "Mais teclas, menus, ordens de robôs e fotos.",
+    "ja": "追加キー、メニュー、ロボットへの指示、写真。",
+    "zh_CN": "更多按键、菜单、机器人指令和拍照。"
+  },
+  "Engine, fonts, models and textures.": {
+    "de": "Engine, Schriften, Modelle und Texturen.",
+    "es": "Motor, fuentes, modelos y texturas.",
+    "fr": "Moteur, polices, modèles et textures.",
+    "pt_BR": "Motor, fontes, modelos e texturas.",
+    "ja": "エンジン、フォント、モデル、テクスチャ。",
+    "zh_CN": "引擎、字体、模型和纹理。"
+  },
+  "Resets keyboard, mouse and controller bindings.": {
+    "de": "Standardbelegung für Tastatur, Maus und Controller.",
+    "es": "Restablece teclado, ratón y mando.",
+    "fr": "Réinitialise clavier, souris et manette.",
+    "pt_BR": "Restaura os comandos do teclado, mouse e controle.",
+    "ja": "キー、マウス、パッドの割り当てを戻す。",
+    "zh_CN": "恢复键盘、鼠标和手柄的默认按键。"
+  }
+}

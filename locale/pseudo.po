@@ -12376,19 +12376,27 @@ msgstr "[Ţîñ Ŕôçķéţ ~]"
 msgid "Voices"
 msgstr "[Vôîçéš ~]"
 
+#: ui/access_rows.gd:32
+msgid "The beeps as dialogue appears."
+msgstr "[Ţĥé bééþš àš ðîàļôĝûé àþþéàŕš. ~~~~~~~]"
+
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
 #: ui/codex_screen.gd:1217 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "[Ŕôbôţš ~]"
 
+#: ui/access_rows.gd:33
+msgid "Robots starting up and working nearby."
+msgstr "[Ŕôbôţš šţàŕţîñĝ ûþ àñð ŵôŕķîñĝ ñéàŕbý. ~~~~~~~~~~]"
+
 #: ui/access_rows.gd:34
 msgid "CD songs"
 msgstr "[ÇÐ šôñĝš ~]"
 
 #: ui/access_rows.gd:34
-msgid "The songs while you play and in films."
-msgstr "[Ţĥé šôñĝš ŵĥîļé ýôû þļàý àñð îñ ƒîļmš. ~~~~~~~~~~]"
+msgid "Songs on the title screen, in play and in films."
+msgstr "[Šôñĝš ôñ ţĥé ţîţļé šçŕééñ, îñ þļàý àñð îñ ƒîļmš. ~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:35
 msgid "Listening"
@@ -12399,8 +12407,8 @@ msgid "Mono sound"
 msgstr "[Môñô šôûñð ~]"
 
 #: ui/access_rows.gd:38
-msgid "The same sound in both ears."
-msgstr "[Ţĥé šàmé šôûñð îñ bôţĥ éàŕš. ~~~~~~~]"
+msgid "Hear both channels in either ear."
+msgstr "[Ĥéàŕ bôţĥ çĥàññéļš îñ éîţĥéŕ éàŕ. ~~~~~~~~~]"
 
 #: ui/access_rows.gd:39
 msgid "Mute in the background"
@@ -12419,8 +12427,8 @@ msgid "Walk with the right stick, look with the left."
 msgstr "[Ŵàļķ ŵîţĥ ţĥé ŕîĝĥţ šţîçķ, ļôôķ ŵîţĥ ţĥé ļéƒţ. ~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:46
-msgid "Invert look X"
-msgstr "[Îñvéŕţ ļôôķ X ~~]"
+msgid "Reverse left and right"
+msgstr "[Ŕévéŕšé ļéƒţ àñð ŕîĝĥţ ~~~~~]"
 
 #: ui/access_rows.gd:47
 msgid "Up and down speed"
@@ -12429,6 +12437,10 @@ msgstr "[Ûþ àñð ðôŵñ šþééð ~~~]"
 #: ui/access_rows.gd:48
 msgid "Look stick dead zone"
 msgstr "[Ļôôķ šţîçķ ðéàð žôñé ~~~~]"
+
+#: ui/access_rows.gd:48
+msgid "Raise this if the view drifts on its own."
+msgstr "[Ŕàîšé ţĥîš îƒ ţĥé vîéŵ ðŕîƒţš ôñ îţš ôŵñ. ~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:49
 msgid "Camera turns with Lumi"
@@ -12452,8 +12464,8 @@ msgid "Normal"
 msgstr "[Ñôŕmàļ ~]"
 
 #: ui/access_rows.gd:50
-msgid "Off: the view only turns when you turn it."
-msgstr "[Ôƒƒ: ţĥé vîéŵ ôñļý ţûŕñš ŵĥéñ ýôû ţûŕñ îţ. ~~~~~~~~~~~~]"
+msgid "Turn off to steer the view yourself as you walk."
+msgstr "[Ţûŕñ ôƒƒ ţô šţééŕ ţĥé vîéŵ ýôûŕšéļƒ àš ýôû ŵàļķ. ~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
@@ -12462,6 +12474,10 @@ msgstr "[Çàméŕà môvéš bàçķ ôñ bôôšţ ~~~~~~]"
 #: ui/access_rows.gd:51
 msgid "A little"
 msgstr "[À ļîţţļé ~]"
+
+#: ui/access_rows.gd:51
+msgid "Off also stops the view widening on boost."
+msgstr "[Ôƒƒ àļšô šţôþš ţĥé vîéŵ ŵîðéñîñĝ ôñ bôôšţ. ~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:55
 msgid "Hold or tap"
@@ -12479,6 +12495,10 @@ msgstr "[Ĥôļð ~]"
 msgid "Toggle"
 msgstr "[Ţôĝĝļé ~]"
 
+#: ui/access_rows.gd:56 ui/access_rows.gd:57
+msgid "Toggle means tap to start and tap again to stop."
+msgstr "[Ţôĝĝļé méàñš ţàþ ţô šţàŕţ àñð ţàþ àĝàîñ ţô šţôþ. ~~~~~~~~~~~~~~]"
+
 #: ui/access_rows.gd:57
 msgid "Boost button"
 msgstr "[Bôôšţ bûţţôñ ~]"
@@ -12492,8 +12512,12 @@ msgid "No need to hold the button for the highest jump."
 msgstr "[Ñô ñééð ţô ĥôļð ţĥé bûţţôñ ƒôŕ ţĥé ĥîĝĥéšţ ĵûmþ. ~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:60
-msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr "[Mîððļé çļîçķ ŵàļķš, ŕîĝĥţ çļîçķ ûšéš, ŵĥééļ ûþ ĵûmþš, ŵĥééļ ðôŵñ ôþéñš à bàŕ ŵîţĥ évéŕýţĥîñĝ éļšé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid ""
+"Middle click to walk, right click to use or press a bale.\n"
+"Scroll up to jump, down for the action bar."
+msgstr ""
+"[Mîððļé çļîçķ ţô ŵàļķ, ŕîĝĥţ çļîçķ ţô ûšé ôŕ þŕéšš à bàļé.\n"
+"Šçŕôļļ ûþ ţô ĵûmþ, ðôŵñ ƒôŕ ţĥé àçţîôñ bàŕ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
@@ -12508,8 +12532,8 @@ msgid "Strong"
 msgstr "[Šţŕôñĝ ~]"
 
 #: ui/access_rows.gd:66
-msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr "[Šţŕôñĝ ķééþš ţĥé ŵàý ţô ţĥé ñéxţ ĝôàļ îñ vîéŵ àñð šþéàķš ûþ šôôñéŕ ŵĥéñ ýôû àŕé ļôšţ. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Strong adds more arrows and gives hints sooner."
+msgstr "[Šţŕôñĝ àððš môŕé àŕŕôŵš àñð ĝîvéš ĥîñţš šôôñéŕ. ~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
@@ -12520,24 +12544,24 @@ msgid "Easier"
 msgstr "[Éàšîéŕ ~]"
 
 #: ui/access_rows.gd:67
-msgid "Easier, can be skipped"
-msgstr "[Éàšîéŕ, çàñ bé šķîþþéð ~~~~~]"
+msgid "Easier with Juno"
+msgstr "[Éàšîéŕ ŵîţĥ Ĵûñô ~~~]"
 
 #: ui/access_rows.gd:68
-msgid "Skipping is in Juno's tabs. You keep every reward."
-msgstr "[Šķîþþîñĝ îš îñ Ĵûñô'š ţàbš. Ýôû ķééþ évéŕý ŕéŵàŕð. ~~~~~~~~~~~~~~~]"
+msgid "Juno can finish some steps. You keep the rewards."
+msgstr "[Ĵûñô çàñ ƒîñîšĥ šômé šţéþš. Ýôû ķééþ ţĥé ŕéŵàŕðš. ~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:72
 msgid "HUD size"
 msgstr "[ĤÛÐ šîžé ~]"
 
 #: ui/access_rows.gd:73
-msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
-msgstr "[Çôûñţéŕ, ĝôàļš, þŕômþţš àñð àŕŕôŵš ðûŕîñĝ þļàý. Méñûš šţàý àš ţĥéý àŕé. ~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Enlarges counters and goals. Menus stay the same."
+msgstr "[Éñļàŕĝéš çôûñţéŕš àñð ĝôàļš. Méñûš šţàý ţĥé šàmé. ~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:77
-msgid "Subtitles stay"
-msgstr "[Šûbţîţļéš šţàý ~~]"
+msgid "Subtitle duration"
+msgstr "[Šûbţîţļé ðûŕàţîôñ ~~~]"
 
 #: ui/access_rows.gd:77
 msgid "Longer"
@@ -12556,24 +12580,24 @@ msgid "Sound captions"
 msgstr "[Šôûñð çàþţîôñš ~~]"
 
 #: ui/access_rows.gd:79
-msgid "Labels important sounds and shows their direction."
-msgstr "[Ļàbéļš îmþôŕţàñţ šôûñðš àñð šĥôŵš ţĥéîŕ ðîŕéçţîôñ. ~~~~~~~~~~~~~~~]"
+msgid "Read key sounds and see where nearby ones come from."
+msgstr "[Ŕéàð ķéý šôûñðš àñð šéé ŵĥéŕé ñéàŕbý ôñéš çômé ƒŕôm. ~~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
 msgstr "[Šĥàþéš àš ŵéļļ àš çôļôûŕš ~~~~~~]"
 
 #: ui/access_rows.gd:84
-msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr "[Ŕôbôţš, šçàñš àñð ţĥé màþ àļšô šĥôŵ ŵĥàţ ţĥéý méàñ bý šĥàþé. Àļŵàýš ôñ ŵîţĥ à çôļôûŕ-bļîñð môðé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Adds symbols and patterns. Always on in colour-blind modes."
+msgstr "[Àððš šýmbôļš àñð þàţţéŕñš. Àļŵàýš ôñ îñ çôļôûŕ-bļîñð môðéš. ~~~~~~~~~~~~~~~~~~]"
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
 msgstr "[Ļéšš ƒļàšĥîñĝ ~~]"
 
 #: ui/access_rows.gd:88
-msgid "Lights and beams stay steady. Reduced motion includes this."
-msgstr "[Ļîĝĥţš àñð béàmš šţàý šţéàðý. Ŕéðûçéð môţîôñ îñçļûðéš ţĥîš. ~~~~~~~~~~~~~~~~~~]"
+msgid "Steadies flickering lights. Included in Reduced motion."
+msgstr "[Šţéàðîéš ƒļîçķéŕîñĝ ļîĝĥţš. Îñçļûðéð îñ Ŕéðûçéð môţîôñ. ~~~~~~~~~~~~~~~~]"
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -13536,16 +13560,16 @@ msgid "%dm %02ds"
 msgstr "[%dm %02dš ~]"
 
 #: ui/colorblind_palette.gd:24
-msgid "Protanopia (red-weak)"
-msgstr "[Þŕôţàñôþîà (ŕéð-ŵéàķ) ~~~~]"
+msgid "Protanopia (red)"
+msgstr "[Þŕôţàñôþîà (ŕéð) ~~~]"
 
 #: ui/colorblind_palette.gd:24
-msgid "Deuteranopia (green-weak)"
-msgstr "[Ðéûţéŕàñôþîà (ĝŕééñ-ŵéàķ) ~~~~~~]"
+msgid "Deuteranopia (green)"
+msgstr "[Ðéûţéŕàñôþîà (ĝŕééñ) ~~~~]"
 
 #: ui/colorblind_palette.gd:24
-msgid "Tritanopia (blue-weak)"
-msgstr "[Ţŕîţàñôþîà (bļûé-ŵéàķ) ~~~~~]"
+msgid "Tritanopia (blue)"
+msgstr "[Ţŕîţàñôþîà (bļûé) ~~~]"
 
 #: ui/contracts_panel.gd:27
 msgid "Requests start on their own. Do the work, then claim the reward here."
@@ -14259,7 +14283,7 @@ msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "[Þîçķéð ûþ: %s. Þûţ îţ ðôŵñ šôméŵĥéŕé éļšé, ôŕ ļéàvé îţ îñ šţôŕàĝé. ~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:131
-#: ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
+#: ui/settings_panel.gd:548 ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "[Mûšîç ~]"
 
@@ -16143,9 +16167,17 @@ msgstr "[Ţĥîš þàĝé îš bàçķ ţô ĥôŵ îţ ŵàš àţ ţĥé šţ
 msgid "Overall volume"
 msgstr "[Ôvéŕàļļ vôļûmé ~~]"
 
+#: ui/settings_panel.gd:436
+msgid "Music and CD songs"
+msgstr "[Mûšîç àñð ÇÐ šôñĝš ~~~]"
+
 #: ui/settings_panel.gd:441 ui/settings_panel.gd:568
 msgid "Quality preset"
 msgstr "[Qûàļîţý þŕéšéţ ~~]"
+
+#: ui/settings_panel.gd:441
+msgid "Try Low if the game stutters."
+msgstr "[Ţŕý Ļôŵ îƒ ţĥé ĝàmé šţûţţéŕš. ~~~~~~~]"
 
 #: ui/settings_panel.gd:442 ui/settings_panel.gd:592
 msgid "Fullscreen"
@@ -16154,6 +16186,10 @@ msgstr "[Fûļļšçŕééñ ~]"
 #: ui/settings_panel.gd:449
 msgid "Look speed"
 msgstr "[Ļôôķ šþééð ~]"
+
+#: ui/settings_panel.gd:455
+msgid "For the mouse or stick you’re using."
+msgstr "[Fôŕ ţĥé môûšé ôŕ šţîçķ ýôû’ŕé ûšîñĝ. ~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:458
 msgid "More settings"
@@ -16168,8 +16204,8 @@ msgid "Graphics, controls, subtitles and accessibility."
 msgstr "[Ĝŕàþĥîçš, çôñţŕôļš, šûbţîţļéš àñð àççéššîbîļîţý. ~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:473
-msgid "System default"
-msgstr "[Šýšţém ðéƒàûļţ ~~]"
+msgid "System language"
+msgstr "[Šýšţém ļàñĝûàĝé ~~]"
 
 #: ui/settings_panel.gd:474 ui/settings_panel.gd:1015
 msgid "Language"
@@ -16188,8 +16224,8 @@ msgid "Reward sounds"
 msgstr "[Ŕéŵàŕð šôûñðš ~~]"
 
 #: ui/settings_panel.gd:537
-msgid "The tunes and chimes when you finish or earn something."
-msgstr "[Ţĥé ţûñéš àñð çĥîméš ŵĥéñ ýôû ƒîñîšĥ ôŕ éàŕñ šôméţĥîñĝ. ~~~~~~~~~~~~~~~~]"
+msgid "Chimes for purchases and rewards."
+msgstr "[Çĥîméš ƒôŕ þûŕçĥàšéš àñð ŕéŵàŕðš. ~~~~~~~~~]"
 
 #: ui/settings_panel.gd:538
 msgid "Wind and animals"
@@ -16207,6 +16243,10 @@ msgstr "[Vôļûmé ~]"
 msgid "Everything you hear."
 msgstr "[Évéŕýţĥîñĝ ýôû ĥéàŕ. ~~~~]"
 
+#: ui/settings_panel.gd:550
+msgid "Background music and the jukebox."
+msgstr "[Bàçķĝŕôûñð mûšîç àñð ţĥé ĵûķébôx. ~~~~~~~~~]"
+
 #: ui/settings_panel.gd:552 ui/settings_panel.gd:1018
 msgid "Interface"
 msgstr "[Îñţéŕƒàçé ~]"
@@ -16219,29 +16259,37 @@ msgstr "[Çļîçķš îñ méñûš ļîķé ţĥîš ôñé. ~~~~~~~]"
 msgid "Rendering"
 msgstr "[Ŕéñðéŕîñĝ ~]"
 
-#: ui/settings_panel.gd:561 ui/settings_panel.gd:567
-msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
-msgstr "[Ļôŵ ŕûñš ƒàšţéšţ. Ûļţŕà ļôôķš béšţ àñð ñééðš à šţŕôñĝ ĝŕàþĥîçš çàŕð. ~~~~~~~~~~~~~~~~~~~~~]"
+#: ui/settings_panel.gd:561
+msgid "Low runs faster. Ultra needs a fast graphics card."
+msgstr "[Ļôŵ ŕûñš ƒàšţéŕ. Ûļţŕà ñééðš à ƒàšţ ĝŕàþĥîçš çàŕð. ~~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:562
-msgid "The Light renderer always uses Low."
-msgstr "[Ţĥé Ļîĝĥţ ŕéñðéŕéŕ àļŵàýš ûšéš Ļôŵ. ~~~~~~~~~]"
+msgid "This renderer uses Low for lighting and shadows."
+msgstr "[Ţĥîš ŕéñðéŕéŕ ûšéš Ļôŵ ƒôŕ ļîĝĥţîñĝ àñð šĥàðôŵš. ~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:564
-msgid "Detected: %s for %s. "
-msgstr "[Ðéţéçţéð: %s ƒôŕ %s. ~~~~] "
+msgid ""
+"Detected %s\n"
+"%s"
+msgstr ""
+"[Ðéţéçţéð %s\n"
+"%s ~~]"
 
 #: ui/settings_panel.gd:565
-msgid "Your choice (hardware: %s). "
-msgstr "[Ýôûŕ çĥôîçé (ĥàŕðŵàŕé: %s). ~~~~~~~] "
+msgid ""
+"Selected manually\n"
+"%s"
+msgstr ""
+"[Šéļéçţéð màñûàļļý\n"
+"%s ~~~~]"
 
 #: ui/settings_panel.gd:577
 msgid "Restart the game to switch."
 msgstr "[Ŕéšţàŕţ ţĥé ĝàmé ţô šŵîţçĥ. ~~~~~~]"
 
 #: ui/settings_panel.gd:577
-msgid "Light can run better on an older computer."
-msgstr "[Ļîĝĥţ çàñ ŕûñ béţţéŕ ôñ àñ ôļðéŕ çômþûţéŕ. ~~~~~~~~~~~~]"
+msgid "Try Light on an older computer."
+msgstr "[Ţŕý Ļîĝĥţ ôñ àñ ôļðéŕ çômþûţéŕ. ~~~~~~~~]"
 
 #: ui/settings_panel.gd:579
 msgid "Renderer"
@@ -16260,8 +16308,8 @@ msgid "Render scale"
 msgstr "[Ŕéñðéŕ šçàļé ~]"
 
 #: ui/settings_panel.gd:590
-msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
-msgstr "[Ļôŵéŕ ŕûñš ƒàšţéŕ bûţ bļûŕš ţĥé 3Ð vîéŵ. Méñûš šţàý šĥàŕþ. ~~~~~~~~~~~~~~~~~]"
+msgid "Lower for speed. Only the 3D view gets softer."
+msgstr "[Ļôŵéŕ ƒôŕ šþééð. Ôñļý ţĥé 3Ð vîéŵ ĝéţš šôƒţéŕ. ~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:591
 msgid "Display"
@@ -16272,8 +16320,8 @@ msgid "V-Sync"
 msgstr "[V-Šýñç ~]"
 
 #: ui/settings_panel.gd:597
-msgid "Stops the picture from tearing when you look around."
-msgstr "[Šţôþš ţĥé þîçţûŕé ƒŕôm ţéàŕîñĝ ŵĥéñ ýôû ļôôķ àŕôûñð. ~~~~~~~~~~~~~~~]"
+msgid "Helps stop the picture tearing when you turn."
+msgstr "[Ĥéļþš šţôþ ţĥé þîçţûŕé ţéàŕîñĝ ŵĥéñ ýôû ţûŕñ. ~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:600
 msgid "Start the test"
@@ -16284,16 +16332,16 @@ msgid "Speed test"
 msgstr "[Šþééð ţéšţ ~]"
 
 #: ui/settings_panel.gd:602
-msgid "Walks a short route by itself and shows how smoothly the game runs."
-msgstr "[Ŵàļķš à šĥôŕţ ŕôûţé bý îţšéļƒ àñð šĥôŵš ĥôŵ šmôôţĥļý ţĥé ĝàmé ŕûñš. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Lumi takes a short walk to test performance."
+msgstr "[Ļûmî ţàķéš à šĥôŕţ ŵàļķ ţô ţéšţ þéŕƒôŕmàñçé. ~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:606
 msgid "Keys and buttons"
 msgstr "[Ķéýš àñð bûţţôñš ~~~]"
 
 #: ui/settings_panel.gd:609
-msgid "Pick a key or button to change it."
-msgstr "[Þîçķ à ķéý ôŕ bûţţôñ ţô çĥàñĝé îţ. ~~~~~~~~~]"
+msgid "Pick a key or button to edit."
+msgstr "[Þîçķ à ķéý ôŕ bûţţôñ ţô éðîţ. ~~~~~~~]"
 
 #: ui/settings_panel.gd:612
 msgid "KEYBOARD / MOUSE"
@@ -16304,28 +16352,28 @@ msgid "CONTROLLER"
 msgstr "[ÇÔÑŢŔÔĻĻÉŔ ~]"
 
 #: ui/settings_panel.gd:631
-msgid "Reset keys and buttons"
-msgstr "[Ŕéšéţ ķéýš àñð bûţţôñš ~~~~~]"
+msgid "Reset bindings"
+msgstr "[Ŕéšéţ bîñðîñĝš ~~]"
 
 #: ui/settings_panel.gd:637
 msgid "Every key and button is back to normal."
 msgstr "[Évéŕý ķéý àñð bûţţôñ îš bàçķ ţô ñôŕmàļ. ~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:639
-msgid "Start again"
-msgstr "[Šţàŕţ àĝàîñ ~]"
+msgid "Key assignments"
+msgstr "[Ķéý àššîĝñméñţš ~~]"
 
 #: ui/settings_panel.gd:639
-msgid "Puts every key and button back to normal."
-msgstr "[Þûţš évéŕý ķéý àñð bûţţôñ bàçķ ţô ñôŕmàļ. ~~~~~~~~~~~]"
+msgid "Resets keyboard, mouse and controller bindings."
+msgstr "[Ŕéšéţš ķéýbôàŕð, môûšé àñð çôñţŕôļļéŕ bîñðîñĝš. ~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:641
 msgid "Button prompts"
 msgstr "[Bûţţôñ þŕômþţš ~~]"
 
 #: ui/settings_panel.gd:643
-msgid "Button icons. Automatic matches your controller."
-msgstr "[Bûţţôñ îçôñš. Àûţômàţîç màţçĥéš ýôûŕ çôñţŕôļļéŕ. ~~~~~~~~~~~~~~]"
+msgid "Automatic matches your controller’s buttons."
+msgstr "[Àûţômàţîç màţçĥéš ýôûŕ çôñţŕôļļéŕ’š bûţţôñš. ~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:645
 msgid "Mouse sensitivity"
@@ -16336,8 +16384,8 @@ msgid "Stick look speed"
 msgstr "[Šţîçķ ļôôķ šþééð ~~~]"
 
 #: ui/settings_panel.gd:651
-msgid "Invert look Y"
-msgstr "[Îñvéŕţ ļôôķ Ý ~~]"
+msgid "Reverse up and down"
+msgstr "[Ŕévéŕšé ûþ àñð ðôŵñ ~~~~]"
 
 #: ui/settings_panel.gd:652
 msgid "Mouse smoothing"
@@ -16352,8 +16400,8 @@ msgid "More controls"
 msgstr "[Môŕé çôñţŕôļš ~~]"
 
 #: ui/settings_panel.gd:659
-msgid "Old keys, menus, robot orders and photo mode."
-msgstr "[Ôļð ķéýš, méñûš, ŕôbôţ ôŕðéŕš àñð þĥôţô môðé. ~~~~~~~~~~~~~]"
+msgid "Extra keys, menus, robot orders and photos."
+msgstr "[Éxţŕà ķéýš, méñûš, ŕôbôţ ôŕðéŕš àñð þĥôţôš. ~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:670
 msgid "Show"
@@ -16457,8 +16505,8 @@ msgid "Lumi and Juno's chats"
 msgstr "[Ļûmî àñð Ĵûñô'š çĥàţš ~~~~]"
 
 #: ui/settings_panel.gd:1024
-msgid "Lumi's thoughts and Juno's words appear in bubbles."
-msgstr "[Ļûmî'š ţĥôûĝĥţš àñð Ĵûñô'š ŵôŕðš àþþéàŕ îñ bûbbļéš. ~~~~~~~~~~~~~~~]"
+msgid "Chat bubbles also need subtitles turned on."
+msgstr "[Çĥàţ bûbbļéš àļšô ñééð šûbţîţļéš ţûŕñéð ôñ. ~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16478,12 +16526,20 @@ msgid "Hidden"
 msgstr "[Ĥîððéñ ~]"
 
 #: ui/settings_panel.gd:1026
-msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
-msgstr "[Mîñîmàļ ƒàðéš éxţŕàš àƒţéŕ à ƒéŵ šéçôñðš. Ĥîððéñ ķééþš ôñļý þŕômþţš àñð méššàĝéš. ~~~~~~~~~~~~~~~~~~~~~~~~~]"
+msgid "Minimal fades extras. Hidden keeps prompts."
+msgstr "[Mîñîmàļ ƒàðéš éxţŕàš. Ĥîððéñ ķééþš þŕômþţš. ~~~~~~~~~~~~]"
+
+#: ui/settings_panel.gd:1030
+msgid "Raise this to see more to either side."
+msgstr "[Ŕàîšé ţĥîš ţô šéé môŕé ţô éîţĥéŕ šîðé. ~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1031
 msgid "Camera shake"
 msgstr "[Çàméŕà šĥàķé ~]"
+
+#: ui/settings_panel.gd:1032
+msgid "Lower this if camera shake makes you dizzy."
+msgstr "[Ļôŵéŕ ţĥîš îƒ çàméŕà šĥàķé màķéš ýôû ðîžžý. ~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1033
 msgid "About"
@@ -16494,8 +16550,8 @@ msgid "Read"
 msgstr "[Ŕéàð ~]"
 
 #: ui/settings_panel.gd:1038
-msgid "Notices for the engine, fonts, models and textures."
-msgstr "[Ñôţîçéš ƒôŕ ţĥé éñĝîñé, ƒôñţš, môðéļš àñð ţéxţûŕéš. ~~~~~~~~~~~~~~~]"
+msgid "Engine, fonts, models and textures."
+msgstr "[Éñĝîñé, ƒôñţš, môðéļš àñð ţéxţûŕéš. ~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1061
 msgid "Text"
@@ -16506,8 +16562,8 @@ msgid "Text size"
 msgstr "[Ţéxţ šîžé ~]"
 
 #: ui/settings_panel.gd:1067
-msgid "Larger text everywhere: menus, HUD, cards and subtitles."
-msgstr "[Ļàŕĝéŕ ţéxţ évéŕýŵĥéŕé: méñûš, ĤÛÐ, çàŕðš àñð šûbţîţļéš. ~~~~~~~~~~~~~~~~~]"
+msgid "Text and interface scale together up to 150%."
+msgstr "[Ţéxţ àñð îñţéŕƒàçé šçàļé ţôĝéţĥéŕ ûþ ţô 150%. ~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1073
 msgid "Interface scale"
@@ -16522,8 +16578,8 @@ msgid "Subtitles"
 msgstr "[Šûbţîţļéš ~]"
 
 #: ui/settings_panel.gd:1079
-msgid "WREN's lines and story captions, with the speaker's name."
-msgstr "[ŴŔÉÑ'š ļîñéš àñð šţôŕý çàþţîôñš, ŵîţĥ ţĥé šþéàķéŕ'š ñàmé. ~~~~~~~~~~~~~~~~~]"
+msgid "Shows WREN’s words and story captions. Chats need this too."
+msgstr "[Šĥôŵš ŴŔÉÑ’š ŵôŕðš àñð šţôŕý çàþţîôñš. Çĥàţš ñééð ţĥîš ţôô. ~~~~~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1080
 msgid "Subtitle size"
@@ -16571,8 +16627,8 @@ msgid "Colour-blind mode"
 msgstr "[Çôļôûŕ-bļîñð môðé ~~~]"
 
 #: ui/settings_panel.gd:1088
-msgid "Makes red, green and amber easier to tell apart in the interface."
-msgstr "[Màķéš ŕéð, ĝŕééñ àñð àmbéŕ éàšîéŕ ţô ţéļļ àþàŕţ îñ ţĥé îñţéŕƒàçé. ~~~~~~~~~~~~~~~~~~~~]"
+msgid "Compare the colours in the sample below."
+msgstr "[Çômþàŕé ţĥé çôļôûŕš îñ ţĥé šàmþļé béļôŵ. ~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16583,8 +16639,8 @@ msgid "Reduced motion"
 msgstr "[Ŕéðûçéð môţîôñ ~~]"
 
 #: ui/settings_panel.gd:1093
-msgid "No screen flashes, shaking or flicker; a steadier camera."
-msgstr "[Ñô šçŕééñ ƒļàšĥéš, šĥàķîñĝ ôŕ ƒļîçķéŕ; à šţéàðîéŕ çàméŕà. ~~~~~~~~~~~~~~~~~]"
+msgid "Try this for motion sickness. It steadies the camera and reduces flashes."
+msgstr "[Ţŕý ţĥîš ƒôŕ môţîôñ šîçķñéšš. Îţ šţéàðîéš ţĥé çàméŕà àñð ŕéðûçéš ƒļàšĥéš. ~~~~~~~~~~~~~~~~~~~~~~~]"
 
 #: ui/settings_panel.gd:1346
 msgid "WREN"

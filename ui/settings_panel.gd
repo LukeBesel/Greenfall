@@ -433,12 +433,12 @@ func _build_basics(p: VBoxContainer) -> void:
 	_slider(p, tr("Overall volume"), Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes())
-	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, tr("Music and CD songs"), Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
 		Settings.songs_volume = v  # here Music is all of it, the title's song too; the Sound page has a slider for each
 		Audio.apply_volumes())
 	_mix_sliders(p, false)  # [v10snd] owner: reward sounds too loud, too much wind and birds: "add setting"
-	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality)
+	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, tr("Try Low if the game stutters."))
 	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
 		Settings.fullscreen = v
 		Settings.apply_display())
@@ -452,7 +452,7 @@ func _build_basics(p: VBoxContainer) -> void:
 			if Settings.last_input_pad:
 				Settings.stick_sensitivity = clampf(v, 0.5, 2.0)
 			else:
-				Settings.mouse_sensitivity = v * 0.0035)
+				Settings.mouse_sensitivity = v * 0.0035, tr("For the mouse or stick you’re using."))
 	_language_row(p)
 	var more := Button.new()
 	more.text = tr("More settings")
@@ -470,7 +470,7 @@ func _build_basics(p: VBoxContainer) -> void:
 func _language_row(p: VBoxContainer) -> void:
 	var langs: Array = picker_languages()  # [v6screens] no "Pseudo (test)" for players
 	var codes: Array = langs.map(func(l: Array) -> String: return str(l[0]))
-	var names: Array = langs.map(func(l: Array) -> String: return tr("System default") if str(l[0]) == "" else str(l[1]))
+	var names: Array = langs.map(func(l: Array) -> String: return tr("System language") if str(l[0]) == "" else str(l[1]))
 	_cycler(p, tr("Language"), names, maxi(0, codes.find(Settings.language)), func(i: int) -> void:
 		Settings.language = codes[i]
 		Settings.apply_language()
@@ -534,7 +534,7 @@ func _mix_sliders(p: VBoxContainer, with_sfx: bool) -> void:
 	_slider(p, tr("Reward sounds"), Settings.jingle_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.jingle_volume = v
 		Audio.apply_volumes()
-		Audio.play("chime", 1.0, -6.0), tr("The tunes and chimes when you finish or earn something.") if with_sfx else "")
+		Audio.play("chime", 1.0, -6.0), tr("Chimes for purchases and rewards.") if with_sfx else "")
 	_slider(p, tr("Wind and animals"), Settings.ambience_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.ambience_volume = v
 		Audio.apply_volumes()
@@ -545,9 +545,9 @@ func _build_audio(p: VBoxContainer) -> void:
 	_slider(p, tr("Overall volume"), Settings.master_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # l10n
 		Settings.master_volume = v
 		Audio.apply_volumes(), tr("Everything you hear."))
-	_slider(p, "Music", Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
+	_slider(p, tr("Music"), Settings.music_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:
 		Settings.music_volume = v
-		Audio.apply_volumes())
+		Audio.apply_volumes(), tr("Background music and the jukebox."))
 	_mix_sliders(p, true)
 	_slider(p, tr("Interface"), Settings.ui_volume, 0.0, 1.0, 0.05, _pct, func(v: float) -> void:  # [v6sound]
 		Settings.ui_volume = v
@@ -558,13 +558,13 @@ func _build_audio(p: VBoxContainer) -> void:
 
 func _build_graphics(p: VBoxContainer) -> void:
 	_section(p, tr("Rendering"))
-	var hint: String = tr("Low runs fastest. Ultra looks best and needs a strong graphics card.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
-		else tr("The Light renderer always uses Low.")
+	var hint: String = tr("Low runs faster. Ultra needs a fast graphics card.") if RenderingServer.get_current_rendering_method() == "forward_plus" \
+		else tr("This renderer uses Low for lighting and shadows.")
 	if Settings.quality_note != "":  # [deck] auto-detected preset
-		hint = (tr("Detected: %s for %s. ") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
-			else (tr("Your choice (hardware: %s). ") % Settings.quality_note)
-		# Some translations end without the space of the English line.
-		hint = hint.strip_edges() + " " + tr("Low runs fastest. Ultra looks best and needs a strong graphics card.")
+		var hardware: String = (tr("Detected %s\n%s") % [QualityDetect.preset_name(Settings.quality), Settings.quality_note]) if Settings.quality_auto \
+			else (tr("Selected manually\n%s") % Settings.quality_note)
+		# Keep renderer advice visible alongside the detected hardware.
+		hint = hardware + "\n" + hint
 	_cycler(p, tr("Quality preset"), [tr("Low"), tr("Medium"), tr("High"), tr("Ultra")], Settings.quality, _queue_quality, hint)  # [deck] a manual choice turns auto-detection off
 	# [deck] Renderer: Mobile is lighter on old integrated GPUs (always the Low look). Restart needed.
 	var methods: Array[String] = ["forward_plus", "mobile"]
@@ -574,7 +574,7 @@ func _build_graphics(p: VBoxContainer) -> void:
 	var hint_l: Array[Label] = [null]
 	var say: Callable = func(i: int) -> void:
 		var waits: bool = i != _renderer_at_start
-		hint_l[0].text = tr("Restart the game to switch.") if waits else tr("Light can run better on an older computer.")
+		hint_l[0].text = tr("Restart the game to switch.") if waits else tr("Try Light on an older computer.")
 		hint_l[0].add_theme_color_override("font_color", UITheme.GOLD if waits else UITheme.MUTED)
 	hint_l[0] = _cycler(p, tr("Renderer"), [tr("Standard"), tr("Light")], cur_m, func(i: int) -> void:
 		Settings.set_renderer_override(methods[i])
@@ -587,26 +587,26 @@ func _build_graphics(p: VBoxContainer) -> void:
 			idx = k
 	_cycler(p, tr("Render scale"), ["50%", "67%", "75%", "85%", "100%"], idx, func(i: int) -> void:
 		Settings.render_scale = scales[i]
-		Settings.apply_display(), tr("Lower runs faster but blurs the 3D view. Menus stay sharp."))
+		Settings.apply_display(), tr("Lower for speed. Only the 3D view gets softer."))
 	_section(p, tr("Display"))
 	_toggle(p, tr("Fullscreen"), Settings.fullscreen, func(v: bool) -> void:
 		Settings.fullscreen = v
 		Settings.apply_display())
 	_toggle(p, tr("V-Sync"), Settings.vsync, func(v: bool) -> void:
 		Settings.vsync = v
-		Settings.apply_display(), tr("Stops the picture from tearing when you look around."))
+		Settings.apply_display(), tr("Helps stop the picture tearing when you turn."))
 	if offer_speed_test:
 		var go := _value_button()
 		go.text = tr("Start the test")
 		go.pressed.connect(func() -> void: speed_test_requested.emit())
-		_row(p, tr("Speed test"), go, tr("Walks a short route by itself and shows how smoothly the game runs."))
+		_row(p, tr("Speed test"), go, tr("Lumi takes a short walk to test performance."))
 
 
 func _build_controls(p: VBoxContainer) -> void:
 	_section(p, tr("Keys and buttons"))
 	var head := HBoxContainer.new()
 	head.add_theme_constant_override("separation", 12)
-	var h0 := UITheme.label(tr("Pick a key or button to change it."), HINT_PX, UITheme.MUTED)
+	var h0 := UITheme.label(tr("Pick a key or button to edit."), HINT_PX, UITheme.MUTED)
 	h0.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(h0)
 	for t: String in [tr("KEYBOARD / MOUSE"), tr("CONTROLLER")]:
@@ -628,7 +628,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	_bind_warning.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	p.add_child(_bind_warning)
 	var reset := _value_button()
-	reset.text = tr("Reset keys and buttons")
+	reset.text = tr("Reset bindings")
 	reset.pressed.connect(func() -> void:
 		_end_capture()
 		Settings.reset_bindings()
@@ -636,11 +636,11 @@ func _build_controls(p: VBoxContainer) -> void:
 		_refresh_bindings()
 		_say(tr("Every key and button is back to normal."), UITheme.ICE)
 		Audio.play("click", 0.9, -8.0))
-	_row(p, tr("Start again"), reset, tr("Puts every key and button back to normal."))
+	_row(p, tr("Key assignments"), reset, tr("Resets keyboard, mouse and controller bindings."))
 	_refresh_bindings()
-	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES, Settings.glyph_style, func(i: int) -> void:  # [deck]
+	_cycler(p, tr("Button prompts"), PadGlyphs.STYLE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.glyph_style, func(i: int) -> void:  # [deck]
 		Settings.glyph_style = i
-		_refresh_bindings(), tr("Button icons. Automatic matches your controller."))
+		_refresh_bindings(), tr("Automatic matches your controller’s buttons."))
 	_section(p, tr("Camera"))
 	_mouse_slider = _slider(p, tr("Mouse sensitivity"), Settings.mouse_sensitivity, 0.001, 0.008, 0.00025,
 		func(v: float) -> String: return "x%.1f" % (v / 0.0035),
@@ -648,7 +648,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	_stick_slider = _slider(p, tr("Stick look speed"), Settings.stick_sensitivity, 0.5, 2.0, 0.1,  # [deck]
 		func(v: float) -> String: return "x%.1f" % v,
 		func(v: float) -> void: Settings.stick_sensitivity = v)
-	_toggle(p, tr("Invert look Y"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
+	_toggle(p, tr("Reverse up and down"), Settings.invert_y, func(v: bool) -> void: Settings.invert_y = v)
 	_toggle(p, tr("Mouse smoothing"), Settings.mouse_smoothing, func(v: bool) -> void: Settings.mouse_smoothing = v,
 		tr("Smoother mouse look, slight delay."))
 	AccessRows.camera(self, p)
@@ -656,7 +656,7 @@ func _build_controls(p: VBoxContainer) -> void:
 	_fold_button.pressed.connect(func() -> void:
 		_unfold(not _fold_open)
 		Audio.play("click", 1.0, -8.0))
-	_row(p, tr("More controls"), _fold_button, tr("Old keys, menus, robot orders and photo mode."))
+	_row(p, tr("More controls"), _fold_button, tr("Extra keys, menus, robot orders and photos."))
 	_fold = VBoxContainer.new()
 	_fold.add_theme_constant_override("separation", 4)
 	p.add_child(_fold)
@@ -1021,21 +1021,21 @@ func _build_gameplay(p: VBoxContainer) -> void:
 	_toggle(p, tr("Show control hints"), Settings.show_control_hints, func(on: bool) -> void:
 		Settings.show_control_hints = on, tr("The small list of keys in the corner while you play."))
 	_toggle(p, tr("Lumi and Juno's chats"), Settings.companion_chats, func(on: bool) -> void:
-		Settings.companion_chats = on, tr("Lumi's thoughts and Juno's words appear in bubbles."))
+		Settings.companion_chats = on, tr("Chat bubbles also need subtitles turned on."))
 	_cycler(p, tr("HUD"), [tr("Full", "HUD mode"), tr("Minimal"), tr("Hidden")], Settings.hud_mode, func(i: int) -> void:  # [hud]
-		Settings.hud_mode = i, tr("Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."))
+		Settings.hud_mode = i, tr("Minimal fades extras. Hidden keeps prompts."))
 	_section(p, tr("Camera"))
 	_slider(p, tr("Field of view"), Settings.fov, 50.0, 90.0, 1.0,
 		func(v: float) -> String: return "%d°" % roundi(v),
-		func(v: float) -> void: Settings.fov = v)
+		func(v: float) -> void: Settings.fov = v, tr("Raise this to see more to either side."))
 	_slider(p, tr("Camera shake"), Settings.shake_intensity, 0.0, 1.0, 0.05, _pct,
-		func(v: float) -> void: Settings.shake_intensity = v)
+		func(v: float) -> void: Settings.shake_intensity = v, tr("Lower this if camera shake makes you dizzy."))
 	_section(p, tr("About"))
 	var lic := _value_button()
 	lic.text = tr("Read")
 	lic.pressed.connect(open_licenses)
 	_licenses_btn = lic
-	_row(p, tr("Licenses"), lic, tr("Notices for the engine, fonts, models and textures."))
+	_row(p, tr("Licenses"), lic, tr("Engine, fonts, models and textures."))
 
 
 var _licenses_btn: Button
@@ -1064,7 +1064,7 @@ func _build_access(p: VBoxContainer) -> void:
 		if absf(Settings.TEXT_SCALES[k] - Settings.text_scale) < 0.02:
 			tidx = k
 	_cycler(p, tr("Text size"), Settings.TEXT_SCALES.map(func(v: float) -> String: return "%d%%" % roundi(v * 100.0)), tidx, func(i: int) -> void:
-		Settings.text_scale = Settings.TEXT_SCALES[i], tr("Larger text everywhere: menus, HUD, cards and subtitles."))
+		Settings.text_scale = Settings.TEXT_SCALES[i], tr("Text and interface scale together up to 150%."))
 	var idx: int = 2
 	for k: int in UI_SCALES.size():
 		if absf(UI_SCALES[k] - Settings.ui_scale) < 0.02:
@@ -1076,7 +1076,7 @@ func _build_access(p: VBoxContainer) -> void:
 	AccessRows.hud_size(self, p)
 	_section(p, tr("Subtitles"))
 	_toggle(p, tr("Subtitles"), Settings.subtitles_enabled, func(v: bool) -> void: Settings.subtitles_enabled = v,
-		tr("WREN's lines and story captions, with the speaker's name."))
+		tr("Shows WREN’s words and story captions. Chats need this too."))
 	_cycler(p, tr("Subtitle size"), [tr("Small"), tr("Medium"), tr("Large"), tr("Extra large")], Settings.subtitle_size, func(i: int) -> void:
 		Settings.subtitle_size = i)
 	_cycler(p, tr("Subtitle backing"), [tr("None"), tr("Soft"), tr("Solid")], Settings.subtitle_backing, func(i: int) -> void:
@@ -1085,12 +1085,12 @@ func _build_access(p: VBoxContainer) -> void:
 	AccessRows.subtitles(self, p)
 	_section(p, tr("Colour"))
 	_cycler(p, tr("Colour-blind mode"), ColorblindPalette.MODE_NAMES.map(func(n: String) -> String: return tr(n)), Settings.colorblind_mode, func(i: int) -> void:
-		Settings.colorblind_mode = i, tr("Makes red, green and amber easier to tell apart in the interface."))
+		Settings.colorblind_mode = i, tr("Compare the colours in the sample below."))
 	p.add_child(ColourSample.new())
 	AccessRows.shapes(self, p)
 	_section(p, tr("Motion"))
 	_toggle(p, tr("Reduced motion"), Settings.reduced_motion, func(v: bool) -> void: Settings.reduced_motion = v,
-		tr("No screen flashes, shaking or flicker; a steadier camera."))
+		tr("Try this for motion sickness. It steadies the camera and reduces flashes."))
 	AccessRows.motion(self, p)
 	AccessRows.holding(self, p)
 	AccessRows.help(self, p)

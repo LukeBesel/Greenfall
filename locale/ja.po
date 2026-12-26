@@ -12353,19 +12353,27 @@ msgstr "ブリキのロケット"
 msgid "Voices"
 msgstr "声"
 
+#: ui/access_rows.gd:32
+msgid "The beeps as dialogue appears."
+msgstr "セリフが出る時の電子音。"
+
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
 #: ui/codex_screen.gd:1217 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "ロボット"
 
+#: ui/access_rows.gd:33
+msgid "Robots starting up and working nearby."
+msgstr "近くのロボットが起動したり働いたりする音。"
+
 #: ui/access_rows.gd:34
 msgid "CD songs"
 msgstr "CDの曲"
 
 #: ui/access_rows.gd:34
-msgid "The songs while you play and in films."
-msgstr "プレイ中やムービーで流れる曲です。"
+msgid "Songs on the title screen, in play and in films."
+msgstr "タイトル画面やプレイ中、映像で流れる曲。"
 
 #: ui/access_rows.gd:35
 msgid "Listening"
@@ -12376,8 +12384,8 @@ msgid "Mono sound"
 msgstr "モノラル音声"
 
 #: ui/access_rows.gd:38
-msgid "The same sound in both ears."
-msgstr "左右の耳に同じ音が聞こえます。"
+msgid "Hear both channels in either ear."
+msgstr "片耳でも左右両方の音が聞こえる。"
 
 #: ui/access_rows.gd:39
 msgid "Mute in the background"
@@ -12396,8 +12404,8 @@ msgid "Walk with the right stick, look with the left."
 msgstr "右スティックで歩き、左スティックで見まわします。"
 
 #: ui/access_rows.gd:46
-msgid "Invert look X"
-msgstr "視点の左右を反転"
+msgid "Reverse left and right"
+msgstr "視点の左右を逆にする"
 
 #: ui/access_rows.gd:47
 msgid "Up and down speed"
@@ -12406,6 +12414,10 @@ msgstr "上下の視点速度"
 #: ui/access_rows.gd:48
 msgid "Look stick dead zone"
 msgstr "視点スティックの遊び"
+
+#: ui/access_rows.gd:48
+msgid "Raise this if the view drifts on its own."
+msgstr "勝手に視点が動く時は値を上げよう。"
 
 #: ui/access_rows.gd:49
 msgid "Camera turns with Lumi"
@@ -12429,8 +12441,8 @@ msgid "Normal"
 msgstr "標準"
 
 #: ui/access_rows.gd:50
-msgid "Off: the view only turns when you turn it."
-msgstr "オフ：自分で動かしたときだけ視点が回ります。"
+msgid "Turn off to steer the view yourself as you walk."
+msgstr "「オフ」にすると歩いても視点が自動で回らない。"
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
@@ -12439,6 +12451,10 @@ msgstr "加速時にカメラが引く"
 #: ui/access_rows.gd:51
 msgid "A little"
 msgstr "少し"
+
+#: ui/access_rows.gd:51
+msgid "Off also stops the view widening on boost."
+msgstr "加速で視野も広がる。「オフ」なら変わらない。"
 
 #: ui/access_rows.gd:55
 msgid "Hold or tap"
@@ -12456,6 +12472,10 @@ msgstr "長押し"
 msgid "Toggle"
 msgstr "切り替え"
 
+#: ui/access_rows.gd:56 ui/access_rows.gd:57
+msgid "Toggle means tap to start and tap again to stop."
+msgstr "「切り替え」は一度押すと開始、次で停止。"
+
 #: ui/access_rows.gd:57
 msgid "Boost button"
 msgstr "加速ボタン"
@@ -12469,8 +12489,12 @@ msgid "No need to hold the button for the highest jump."
 msgstr "ボタンを長押ししなくても、いちばん高く跳べます。"
 
 #: ui/access_rows.gd:60
-msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr "中クリックで歩き、右クリックで使います。ホイールを上に回すとジャンプ、下に回すとほかの操作を表示。"
+msgid ""
+"Middle click to walk, right click to use or press a bale.\n"
+"Scroll up to jump, down for the action bar."
+msgstr ""
+"中クリックで歩く。右クリックで使うか、ベールに圧縮。\n"
+"ホイールを上に回すとジャンプ、下に回すと操作バー。"
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
@@ -12485,8 +12509,8 @@ msgid "Strong"
 msgstr "強め"
 
 #: ui/access_rows.gd:66
-msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr "「強め」は次の目標への道をいつも表示し、迷ったときに早めに声をかけます。"
+msgid "Strong adds more arrows and gives hints sooner."
+msgstr "「強め」は矢印が増え、ヒントも早く出る。"
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
@@ -12497,23 +12521,23 @@ msgid "Easier"
 msgstr "やさしい"
 
 #: ui/access_rows.gd:67
-msgid "Easier, can be skipped"
-msgstr "やさしい、スキップ可"
+msgid "Easier with Juno"
+msgstr "やさしい＋Juno"
 
 #: ui/access_rows.gd:68
-msgid "Skipping is in Juno's tabs. You keep every reward."
-msgstr "スキップはJunoのタブにあります。報酬はすべてもらえます。"
+msgid "Juno can finish some steps. You keep the rewards."
+msgstr "一部の手順をJunoに任せても報酬はもらえる。"
 
 #: ui/access_rows.gd:72
 msgid "HUD size"
 msgstr "HUDの大きさ"
 
 #: ui/access_rows.gd:73
-msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
-msgstr "プレイ中のカウンター、目標、操作表示、矢印。メニューは変わりません。"
+msgid "Enlarges counters and goals. Menus stay the same."
+msgstr "カウンターと目標を拡大。メニューはそのまま。"
 
 #: ui/access_rows.gd:77
-msgid "Subtitles stay"
+msgid "Subtitle duration"
 msgstr "字幕の表示時間"
 
 #: ui/access_rows.gd:77
@@ -12533,24 +12557,24 @@ msgid "Sound captions"
 msgstr "音の字幕"
 
 #: ui/access_rows.gd:79
-msgid "Labels important sounds and shows their direction."
-msgstr "大切な音の名前と聞こえてくる方向を表示します。"
+msgid "Read key sounds and see where nearby ones come from."
+msgstr "大事な音を文字で表示。近くの音には方向も表示する。"
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
 msgstr "色に加えて形でも表示"
 
 #: ui/access_rows.gd:84
-msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr "ロボットやスキャン、マップの表示を形でも区別します。色覚モードでは常にオンです。"
+msgid "Adds symbols and patterns. Always on in colour-blind modes."
+msgstr "記号や模様を追加。色覚モードでは常にオン。"
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
 msgstr "点滅を減らす"
 
 #: ui/access_rows.gd:88
-msgid "Lights and beams stay steady. Reduced motion includes this."
-msgstr "光やビームが点滅しなくなります。「動きを減らす」をオンにしても同じです。"
+msgid "Steadies flickering lights. Included in Reduced motion."
+msgstr "光の点滅を抑える。「動きを減らす」でも有効になる。"
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -13511,15 +13535,15 @@ msgid "%dm %02ds"
 msgstr "%d分%02d秒"
 
 #: ui/colorblind_palette.gd:24
-msgid "Protanopia (red-weak)"
+msgid "Protanopia (red)"
 msgstr "P型色覚（赤）"
 
 #: ui/colorblind_palette.gd:24
-msgid "Deuteranopia (green-weak)"
+msgid "Deuteranopia (green)"
 msgstr "D型色覚（緑）"
 
 #: ui/colorblind_palette.gd:24
-msgid "Tritanopia (blue-weak)"
+msgid "Tritanopia (blue)"
 msgstr "T型色覚（青）"
 
 #: ui/contracts_panel.gd:27
@@ -14232,7 +14256,7 @@ msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "持ち上げた：%s。別の場所に置くか、しまっておこう。"
 
 #: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:131
-#: ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
+#: ui/settings_panel.gd:548 ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "ミュージック"
 
@@ -16112,9 +16136,17 @@ msgstr "このページを最初の設定に戻しました。"
 msgid "Overall volume"
 msgstr "全体の音量"
 
+#: ui/settings_panel.gd:436
+msgid "Music and CD songs"
+msgstr "音楽とCDの曲"
+
 #: ui/settings_panel.gd:441 ui/settings_panel.gd:568
 msgid "Quality preset"
 msgstr "画質プリセット"
+
+#: ui/settings_panel.gd:441
+msgid "Try Low if the game stutters."
+msgstr "動きがカクカクしたら「低」を試そう。"
 
 #: ui/settings_panel.gd:442 ui/settings_panel.gd:592
 msgid "Fullscreen"
@@ -16123,6 +16155,10 @@ msgstr "フルスクリーン"
 #: ui/settings_panel.gd:449
 msgid "Look speed"
 msgstr "視点の速さ"
+
+#: ui/settings_panel.gd:455
+msgid "For the mouse or stick you’re using."
+msgstr "今使っているマウスかスティックに適用。"
 
 #: ui/settings_panel.gd:458
 msgid "More settings"
@@ -16137,8 +16173,8 @@ msgid "Graphics, controls, subtitles and accessibility."
 msgstr "グラフィック、操作、字幕、アクセシビリティ。"
 
 #: ui/settings_panel.gd:473
-msgid "System default"
-msgstr "システムの設定"
+msgid "System language"
+msgstr "システムの言語"
 
 #: ui/settings_panel.gd:474 ui/settings_panel.gd:1015
 msgid "Language"
@@ -16157,8 +16193,8 @@ msgid "Reward sounds"
 msgstr "ごほうびの音"
 
 #: ui/settings_panel.gd:537
-msgid "The tunes and chimes when you finish or earn something."
-msgstr "何かを達成したり手に入れたりしたときの音です。"
+msgid "Chimes for purchases and rewards."
+msgstr "買い物や報酬の時に鳴る音。"
 
 #: ui/settings_panel.gd:538
 msgid "Wind and animals"
@@ -16176,6 +16212,10 @@ msgstr "音量"
 msgid "Everything you hear."
 msgstr "聞こえる音すべてです。"
 
+#: ui/settings_panel.gd:550
+msgid "Background music and the jukebox."
+msgstr "BGMとジュークボックスの音楽。"
+
 #: ui/settings_panel.gd:552 ui/settings_panel.gd:1018
 msgid "Interface"
 msgstr "インターフェース"
@@ -16188,29 +16228,37 @@ msgstr "このようなメニューのクリック音です。"
 msgid "Rendering"
 msgstr "レンダリング"
 
-#: ui/settings_panel.gd:561 ui/settings_panel.gd:567
-msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
-msgstr "「低」は最も軽快です。「最高」は最も美しく、高性能なグラフィックカードが必要です。"
+#: ui/settings_panel.gd:561
+msgid "Low runs faster. Ultra needs a fast graphics card."
+msgstr "「低」は軽く「最高」は高性能なGPUが必要。"
 
 #: ui/settings_panel.gd:562
-msgid "The Light renderer always uses Low."
-msgstr "レンダラーが「軽量」のときは、常に「低」になります。"
+msgid "This renderer uses Low for lighting and shadows."
+msgstr "ここでは光と影の品質が「低」になる。"
 
 #: ui/settings_panel.gd:564
-msgid "Detected: %s for %s. "
-msgstr "検出：%s（%s）。 "
+msgid ""
+"Detected %s\n"
+"%s"
+msgstr ""
+"自動設定「%s」\n"
+"%s"
 
 #: ui/settings_panel.gd:565
-msgid "Your choice (hardware: %s). "
-msgstr "現在の設定（ハードウェア：%s）。 "
+msgid ""
+"Selected manually\n"
+"%s"
+msgstr ""
+"手動設定\n"
+"%s"
 
 #: ui/settings_panel.gd:577
 msgid "Restart the game to switch."
 msgstr "ゲームを再起動すると切り替わります。"
 
 #: ui/settings_panel.gd:577
-msgid "Light can run better on an older computer."
-msgstr "古いパソコンでは「軽量」のほうが快適に動くことがあります。"
+msgid "Try Light on an older computer."
+msgstr "古いパソコンでは「軽量」を試そう。"
 
 #: ui/settings_panel.gd:579
 msgid "Renderer"
@@ -16229,8 +16277,8 @@ msgid "Render scale"
 msgstr "レンダースケール"
 
 #: ui/settings_panel.gd:590
-msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
-msgstr "下げると軽快に動きますが、3D画面がぼやけます。メニューはくっきりしたままです。"
+msgid "Lower for speed. Only the 3D view gets softer."
+msgstr "下げると軽くなり、3Dの景色だけがぼやける。"
 
 #: ui/settings_panel.gd:591
 msgid "Display"
@@ -16241,8 +16289,8 @@ msgid "V-Sync"
 msgstr "垂直同期"
 
 #: ui/settings_panel.gd:597
-msgid "Stops the picture from tearing when you look around."
-msgstr "視点を動かしたときに画面がずれて見えるのを防ぎます。"
+msgid "Helps stop the picture tearing when you turn."
+msgstr "視点を動かす時の画面のずれを抑える。"
 
 #: ui/settings_panel.gd:600
 msgid "Start the test"
@@ -16253,16 +16301,16 @@ msgid "Speed test"
 msgstr "スピードテスト"
 
 #: ui/settings_panel.gd:602
-msgid "Walks a short route by itself and shows how smoothly the game runs."
-msgstr "短い道を自動で歩き、ゲームがどれだけなめらかに動くかを調べます。"
+msgid "Lumi takes a short walk to test performance."
+msgstr "Lumiが少し歩いて、動きの滑らかさを調べる。"
 
 #: ui/settings_panel.gd:606
 msgid "Keys and buttons"
 msgstr "キーとボタン"
 
 #: ui/settings_panel.gd:609
-msgid "Pick a key or button to change it."
-msgstr "変更するキーかボタンを選んでください。"
+msgid "Pick a key or button to edit."
+msgstr "変えるキーかボタンを選ぼう。"
 
 #: ui/settings_panel.gd:612
 msgid "KEYBOARD / MOUSE"
@@ -16273,28 +16321,28 @@ msgid "CONTROLLER"
 msgstr "コントローラー"
 
 #: ui/settings_panel.gd:631
-msgid "Reset keys and buttons"
-msgstr "キーとボタンをリセット"
+msgid "Reset bindings"
+msgstr "キー設定をリセット"
 
 #: ui/settings_panel.gd:637
 msgid "Every key and button is back to normal."
 msgstr "キーとボタンをすべて初期設定に戻しました。"
 
 #: ui/settings_panel.gd:639
-msgid "Start again"
-msgstr "初期設定に戻す"
+msgid "Key assignments"
+msgstr "キーの割り当て"
 
 #: ui/settings_panel.gd:639
-msgid "Puts every key and button back to normal."
-msgstr "キーとボタンをすべて初期設定に戻します。"
+msgid "Resets keyboard, mouse and controller bindings."
+msgstr "キー、マウス、パッドの割り当てを戻す。"
 
 #: ui/settings_panel.gd:641
 msgid "Button prompts"
 msgstr "ボタン表示"
 
 #: ui/settings_panel.gd:643
-msgid "Button icons. Automatic matches your controller."
-msgstr "ボタンのアイコンです。「自動」は使用中のコントローラーに合わせます。"
+msgid "Automatic matches your controller’s buttons."
+msgstr "「自動」でコントローラーのボタンに合わせる。"
 
 #: ui/settings_panel.gd:645
 msgid "Mouse sensitivity"
@@ -16305,8 +16353,8 @@ msgid "Stick look speed"
 msgstr "スティックの視点速度"
 
 #: ui/settings_panel.gd:651
-msgid "Invert look Y"
-msgstr "視点の上下を反転"
+msgid "Reverse up and down"
+msgstr "視点の上下を逆にする"
 
 #: ui/settings_panel.gd:652
 msgid "Mouse smoothing"
@@ -16321,8 +16369,8 @@ msgid "More controls"
 msgstr "その他の操作"
 
 #: ui/settings_panel.gd:659
-msgid "Old keys, menus, robot orders and photo mode."
-msgstr "以前のキー、メニュー、ロボットへの指示、フォトモード。"
+msgid "Extra keys, menus, robot orders and photos."
+msgstr "追加キー、メニュー、ロボットへの指示、写真。"
 
 #: ui/settings_panel.gd:670
 msgid "Show"
@@ -16426,8 +16474,8 @@ msgid "Lumi and Juno's chats"
 msgstr "LumiとJunoのおしゃべり"
 
 #: ui/settings_panel.gd:1024
-msgid "Lumi's thoughts and Juno's words appear in bubbles."
-msgstr "Lumiの考えやJunoの一言を吹き出しで表示します。"
+msgid "Chat bubbles also need subtitles turned on."
+msgstr "ふきだしを出すには字幕もオンにしよう。"
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16447,12 +16495,20 @@ msgid "Hidden"
 msgstr "非表示"
 
 #: ui/settings_panel.gd:1026
-msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
-msgstr "「最小」は数秒後に補助表示を消します。「非表示」はプロンプトとメッセージだけを残します。"
+msgid "Minimal fades extras. Hidden keeps prompts."
+msgstr "「最小」は簡略表示。「非表示」も案内は残す。"
+
+#: ui/settings_panel.gd:1030
+msgid "Raise this to see more to either side."
+msgstr "上げると左右がより広く見える。"
 
 #: ui/settings_panel.gd:1031
 msgid "Camera shake"
 msgstr "カメラの揺れ"
+
+#: ui/settings_panel.gd:1032
+msgid "Lower this if camera shake makes you dizzy."
+msgstr "画面の揺れで酔う時は値を下げよう。"
 
 #: ui/settings_panel.gd:1033
 msgid "About"
@@ -16463,8 +16519,8 @@ msgid "Read"
 msgstr "読む"
 
 #: ui/settings_panel.gd:1038
-msgid "Notices for the engine, fonts, models and textures."
-msgstr "エンジン、フォント、モデル、テクスチャの利用許諾。"
+msgid "Engine, fonts, models and textures."
+msgstr "エンジン、フォント、モデル、テクスチャ。"
 
 #: ui/settings_panel.gd:1061
 msgid "Text"
@@ -16475,8 +16531,8 @@ msgid "Text size"
 msgstr "文字サイズ"
 
 #: ui/settings_panel.gd:1067
-msgid "Larger text everywhere: menus, HUD, cards and subtitles."
-msgstr "すべての文字を大きく：メニュー、HUD、カード、字幕。"
+msgid "Text and interface scale together up to 150%."
+msgstr "画面表示の倍率と合わせて最大150％。"
 
 #: ui/settings_panel.gd:1073
 msgid "Interface scale"
@@ -16491,8 +16547,8 @@ msgid "Subtitles"
 msgstr "字幕"
 
 #: ui/settings_panel.gd:1079
-msgid "WREN's lines and story captions, with the speaker's name."
-msgstr "WRENのセリフとストーリーの字幕。話し手の名前つき。"
+msgid "Shows WREN’s words and story captions. Chats need this too."
+msgstr "WRENの言葉と物語の字幕を表示。おしゃべりも可能になる。"
 
 #: ui/settings_panel.gd:1080
 msgid "Subtitle size"
@@ -16540,8 +16596,8 @@ msgid "Colour-blind mode"
 msgstr "色覚モード"
 
 #: ui/settings_panel.gd:1088
-msgid "Makes red, green and amber easier to tell apart in the interface."
-msgstr "画面の赤、緑、琥珀色を見分けやすくします。"
+msgid "Compare the colours in the sample below."
+msgstr "下の見本で色の違いを比べよう。"
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16552,8 +16608,8 @@ msgid "Reduced motion"
 msgstr "動きを減らす"
 
 #: ui/settings_panel.gd:1093
-msgid "No screen flashes, shaking or flicker; a steadier camera."
-msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏やかに。"
+msgid "Try this for motion sickness. It steadies the camera and reduces flashes."
+msgstr "酔いやすい時に。カメラの動きと光の点滅を抑える。"
 
 #: ui/settings_panel.gd:1346
 msgid "WREN"
@@ -48977,6 +49033,126 @@ msgstr "今、あの花がきみを見た気がする。"
 msgid "I'll stand up straight, then."
 msgstr "じゃあ、背すじをのばそう。"
 
+#~ msgid "The songs while you play and in films."
+#~ msgstr "プレイ中やムービーで流れる曲です。"
+
+#~ msgid "The same sound in both ears."
+#~ msgstr "左右の耳に同じ音が聞こえます。"
+
+#~ msgid "Invert look X"
+#~ msgstr "視点の左右を反転"
+
+#~ msgid "Off: the view only turns when you turn it."
+#~ msgstr "オフ：自分で動かしたときだけ視点が回ります。"
+
+#~ msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
+#~ msgstr "中クリックで歩き、右クリックで使います。ホイールを上に回すとジャンプ、下に回すとほかの操作を表示。"
+
+#~ msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
+#~ msgstr "「強め」は次の目標への道をいつも表示し、迷ったときに早めに声をかけます。"
+
+#~ msgid "Easier, can be skipped"
+#~ msgstr "やさしい、スキップ可"
+
+#~ msgid "Skipping is in Juno's tabs. You keep every reward."
+#~ msgstr "スキップはJunoのタブにあります。報酬はすべてもらえます。"
+
+#~ msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
+#~ msgstr "プレイ中のカウンター、目標、操作表示、矢印。メニューは変わりません。"
+
+#~ msgid "Subtitles stay"
+#~ msgstr "字幕の表示時間"
+
+#~ msgid "Labels important sounds and shows their direction."
+#~ msgstr "大切な音の名前と聞こえてくる方向を表示します。"
+
+#~ msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
+#~ msgstr "ロボットやスキャン、マップの表示を形でも区別します。色覚モードでは常にオンです。"
+
+#~ msgid "Lights and beams stay steady. Reduced motion includes this."
+#~ msgstr "光やビームが点滅しなくなります。「動きを減らす」をオンにしても同じです。"
+
+#~ msgid "Protanopia (red-weak)"
+#~ msgstr "P型色覚（赤）"
+
+#~ msgid "Deuteranopia (green-weak)"
+#~ msgstr "D型色覚（緑）"
+
+#~ msgid "Tritanopia (blue-weak)"
+#~ msgstr "T型色覚（青）"
+
+#~ msgid "System default"
+#~ msgstr "システムの設定"
+
+#~ msgid "The tunes and chimes when you finish or earn something."
+#~ msgstr "何かを達成したり手に入れたりしたときの音です。"
+
+#~ msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
+#~ msgstr "「低」は最も軽快です。「最高」は最も美しく、高性能なグラフィックカードが必要です。"
+
+#~ msgid "The Light renderer always uses Low."
+#~ msgstr "レンダラーが「軽量」のときは、常に「低」になります。"
+
+#~ msgid "Detected: %s for %s. "
+#~ msgstr "検出：%s（%s）。 "
+
+#~ msgid "Your choice (hardware: %s). "
+#~ msgstr "現在の設定（ハードウェア：%s）。 "
+
+#~ msgid "Light can run better on an older computer."
+#~ msgstr "古いパソコンでは「軽量」のほうが快適に動くことがあります。"
+
+#~ msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
+#~ msgstr "下げると軽快に動きますが、3D画面がぼやけます。メニューはくっきりしたままです。"
+
+#~ msgid "Stops the picture from tearing when you look around."
+#~ msgstr "視点を動かしたときに画面がずれて見えるのを防ぎます。"
+
+#~ msgid "Walks a short route by itself and shows how smoothly the game runs."
+#~ msgstr "短い道を自動で歩き、ゲームがどれだけなめらかに動くかを調べます。"
+
+#~ msgid "Pick a key or button to change it."
+#~ msgstr "変更するキーかボタンを選んでください。"
+
+#~ msgid "Reset keys and buttons"
+#~ msgstr "キーとボタンをリセット"
+
+#~ msgid "Start again"
+#~ msgstr "初期設定に戻す"
+
+#~ msgid "Puts every key and button back to normal."
+#~ msgstr "キーとボタンをすべて初期設定に戻します。"
+
+#~ msgid "Button icons. Automatic matches your controller."
+#~ msgstr "ボタンのアイコンです。「自動」は使用中のコントローラーに合わせます。"
+
+#~ msgid "Invert look Y"
+#~ msgstr "視点の上下を反転"
+
+#~ msgid "Old keys, menus, robot orders and photo mode."
+#~ msgstr "以前のキー、メニュー、ロボットへの指示、フォトモード。"
+
+#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
+#~ msgstr "Lumiの考えやJunoの一言を吹き出しで表示します。"
+
+#~ msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
+#~ msgstr "「最小」は数秒後に補助表示を消します。「非表示」はプロンプトとメッセージだけを残します。"
+
+#~ msgid "Notices for the engine, fonts, models and textures."
+#~ msgstr "エンジン、フォント、モデル、テクスチャの利用許諾。"
+
+#~ msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+#~ msgstr "すべての文字を大きく：メニュー、HUD、カード、字幕。"
+
+#~ msgid "WREN's lines and story captions, with the speaker's name."
+#~ msgstr "WRENのセリフとストーリーの字幕。話し手の名前つき。"
+
+#~ msgid "Makes red, green and amber easier to tell apart in the interface."
+#~ msgstr "画面の赤、緑、琥珀色を見分けやすくします。"
+
+#~ msgid "No screen flashes, shaking or flicker; a steadier camera."
+#~ msgstr "画面のフラッシュ・揺れ・ちらつきなし。カメラも穏やかに。"
+
 #~ msgid "Bump the beetles back into their pipes. Leave the ducks alone."
 #~ msgstr "虫にぶつかってパイプにもどそう。アヒルはそっとしておくこと。"
 
@@ -50818,9 +50994,6 @@ msgstr "じゃあ、背すじをのばそう。"
 
 #~ msgid "ACTION   (select a binding to rebind it)"
 #~ msgstr "アクション   （割り当てを選んで変更）"
-
-#~ msgid "Reset bindings"
-#~ msgstr "キー設定をリセット"
 
 #~ msgid "Restore every key and controller binding."
 #~ msgstr "キーとコントローラーの割り当てをすべて元に戻します。"

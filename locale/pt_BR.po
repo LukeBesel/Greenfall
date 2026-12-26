@@ -12379,19 +12379,27 @@ msgstr "Foguete de lata"
 msgid "Voices"
 msgstr "Vozes"
 
+#: ui/access_rows.gd:32
+msgid "The beeps as dialogue appears."
+msgstr "Bipes que acompanham as falas."
+
 #: ui/access_rows.gd:33 ui/bench_bots.gd:456 ui/bench_bots.gd:733
 #: ui/codex_screen.gd:1217 ui/juno_hub.gd:20 ui/locker_panel.gd:310
 #: ui/upgrades_screen.gd:14 data/codex.json:categories[robots].name
 msgid "Robots"
 msgstr "Robôs"
 
+#: ui/access_rows.gd:33
+msgid "Robots starting up and working nearby."
+msgstr "Robôs ligando e trabalhando por perto."
+
 #: ui/access_rows.gd:34
 msgid "CD songs"
 msgstr "Músicas dos CDs"
 
 #: ui/access_rows.gd:34
-msgid "The songs while you play and in films."
-msgstr "As músicas enquanto você joga e nas cenas."
+msgid "Songs on the title screen, in play and in films."
+msgstr "Músicas da tela inicial, do jogo e dos filmes."
 
 #: ui/access_rows.gd:35
 msgid "Listening"
@@ -12402,8 +12410,8 @@ msgid "Mono sound"
 msgstr "Som mono"
 
 #: ui/access_rows.gd:38
-msgid "The same sound in both ears."
-msgstr "O mesmo som nos dois ouvidos."
+msgid "Hear both channels in either ear."
+msgstr "Ouça os dois canais em cada ouvido."
 
 #: ui/access_rows.gd:39
 msgid "Mute in the background"
@@ -12422,8 +12430,8 @@ msgid "Walk with the right stick, look with the left."
 msgstr "Ande com o analógico direito, olhe com o esquerdo."
 
 #: ui/access_rows.gd:46
-msgid "Invert look X"
-msgstr "Inverter eixo X"
+msgid "Reverse left and right"
+msgstr "Inverter esquerda e direita"
 
 #: ui/access_rows.gd:47
 msgid "Up and down speed"
@@ -12432,6 +12440,10 @@ msgstr "Velocidade vertical"
 #: ui/access_rows.gd:48
 msgid "Look stick dead zone"
 msgstr "Zona morta da câmera"
+
+#: ui/access_rows.gd:48
+msgid "Raise this if the view drifts on its own."
+msgstr "Aumente se a câmera se mover sozinha."
 
 #: ui/access_rows.gd:49
 msgid "Camera turns with Lumi"
@@ -12455,8 +12467,8 @@ msgid "Normal"
 msgstr "Normal"
 
 #: ui/access_rows.gd:50
-msgid "Off: the view only turns when you turn it."
-msgstr "Desligado: a visão só gira quando você a gira."
+msgid "Turn off to steer the view yourself as you walk."
+msgstr "Desligue para controlar a câmera ao caminhar."
 
 #: ui/access_rows.gd:51
 msgid "Camera moves back on boost"
@@ -12465,6 +12477,10 @@ msgstr "A câmera se afasta no turbo"
 #: ui/access_rows.gd:51
 msgid "A little"
 msgstr "Um pouco"
+
+#: ui/access_rows.gd:51
+msgid "Off also stops the view widening on boost."
+msgstr "O turbo amplia a visão. Desligue para evitar isso."
 
 #: ui/access_rows.gd:55
 msgid "Hold or tap"
@@ -12482,6 +12498,10 @@ msgstr "Segurar"
 msgid "Toggle"
 msgstr "Alternar"
 
+#: ui/access_rows.gd:56 ui/access_rows.gd:57
+msgid "Toggle means tap to start and tap again to stop."
+msgstr "Com Alternar, um toque inicia e outro para."
+
 #: ui/access_rows.gd:57
 msgid "Boost button"
 msgstr "Botão do turbo"
@@ -12495,8 +12515,12 @@ msgid "No need to hold the button for the highest jump."
 msgstr "Não é preciso segurar o botão para o pulo mais alto."
 
 #: ui/access_rows.gd:60
-msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
-msgstr "Botão do meio para andar, direito para usar. Role para cima para pular ou para baixo para ver mais ações."
+msgid ""
+"Middle click to walk, right click to use or press a bale.\n"
+"Scroll up to jump, down for the action bar."
+msgstr ""
+"Clique do meio para andar, direito para usar ou prensar um fardo.\n"
+"Role pra cima para pular e pra baixo para a barra de ações."
 
 #: ui/access_rows.gd:64
 msgid "When you are stuck"
@@ -12511,8 +12535,8 @@ msgid "Strong"
 msgstr "Forte"
 
 #: ui/access_rows.gd:66
-msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
-msgstr "No modo Forte, o caminho até o objetivo fica visível e a ajuda chega antes se você se perder."
+msgid "Strong adds more arrows and gives hints sooner."
+msgstr "Forte mostra mais setas e dá dicas mais cedo."
 
 #: ui/access_rows.gd:67
 msgid "Puzzles"
@@ -12523,23 +12547,23 @@ msgid "Easier"
 msgstr "Mais fáceis"
 
 #: ui/access_rows.gd:67
-msgid "Easier, can be skipped"
-msgstr "Mais fáceis, dá para pular"
+msgid "Easier with Juno"
+msgstr "Mais fácil com Juno"
 
 #: ui/access_rows.gd:68
-msgid "Skipping is in Juno's tabs. You keep every reward."
-msgstr "A opção de pular fica nas abas do Juno. Você mantém todas as recompensas."
+msgid "Juno can finish some steps. You keep the rewards."
+msgstr "Juno faz certas etapas. Você fica com os prêmios."
 
 #: ui/access_rows.gd:72
 msgid "HUD size"
 msgstr "Tamanho do HUD"
 
 #: ui/access_rows.gd:73
-msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
-msgstr "Contador, objetivos, indicações e setas durante o jogo. Os menus não mudam."
+msgid "Enlarges counters and goals. Menus stay the same."
+msgstr "Amplia contadores e metas. Os menus ficam iguais."
 
 #: ui/access_rows.gd:77
-msgid "Subtitles stay"
+msgid "Subtitle duration"
 msgstr "Duração das legendas"
 
 #: ui/access_rows.gd:77
@@ -12559,24 +12583,24 @@ msgid "Sound captions"
 msgstr "Legendas de sons"
 
 #: ui/access_rows.gd:79
-msgid "Labels important sounds and shows their direction."
-msgstr "Identifica os sons importantes e indica de onde vêm."
+msgid "Read key sounds and see where nearby ones come from."
+msgstr "Identifica sons importantes e indica de onde vêm os mais próximos."
 
 #: ui/access_rows.gd:83
 msgid "Shapes as well as colours"
 msgstr "Formas além de cores"
 
 #: ui/access_rows.gd:84
-msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
-msgstr "As formas ajudam a identificar robôs, varreduras e símbolos do mapa. Sempre ativo no Modo daltônico."
+msgid "Adds symbols and patterns. Always on in colour-blind modes."
+msgstr "Adiciona símbolos e padrões. Sempre ativo no modo daltônico."
 
 #: ui/access_rows.gd:88
 msgid "Less flashing"
 msgstr "Menos clarões"
 
 #: ui/access_rows.gd:88
-msgid "Lights and beams stay steady. Reduced motion includes this."
-msgstr "As luzes e os feixes ficam estáveis. Movimento reduzido já inclui isso."
+msgid "Steadies flickering lights. Included in Reduced motion."
+msgstr "Reduz luzes piscando. Incluído em Movimento reduzido."
 
 #: ui/allocation_board.gd:13
 msgid "ALLOCATION BOARD   ·   MULTIBOTS"
@@ -13539,15 +13563,15 @@ msgid "%dm %02ds"
 msgstr "%dm %02ds"
 
 #: ui/colorblind_palette.gd:24
-msgid "Protanopia (red-weak)"
+msgid "Protanopia (red)"
 msgstr "Protanopia (vermelho)"
 
 #: ui/colorblind_palette.gd:24
-msgid "Deuteranopia (green-weak)"
+msgid "Deuteranopia (green)"
 msgstr "Deuteranopia (verde)"
 
 #: ui/colorblind_palette.gd:24
-msgid "Tritanopia (blue-weak)"
+msgid "Tritanopia (blue)"
 msgstr "Tritanopia (azul)"
 
 #: ui/contracts_panel.gd:27
@@ -14262,7 +14286,7 @@ msgid "Picked up: %s. Put it down somewhere else, or leave it in storage."
 msgstr "Pegou: %s. Coloque em outro lugar ou deixe guardado."
 
 #: ui/glim_panel.gd:74 ui/juno_hub.gd:20 ui/pause_menu.gd:131
-#: ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
+#: ui/settings_panel.gd:548 ui/tunes_picker.gd:348 data/glim.json:tracks[music].name
 msgid "Music"
 msgstr "Música"
 
@@ -16146,9 +16170,17 @@ msgstr "Esta página voltou a ser como era no início."
 msgid "Overall volume"
 msgstr "Volume geral"
 
+#: ui/settings_panel.gd:436
+msgid "Music and CD songs"
+msgstr "Música e faixas dos CDs"
+
 #: ui/settings_panel.gd:441 ui/settings_panel.gd:568
 msgid "Quality preset"
 msgstr "Predefinição de qualidade"
+
+#: ui/settings_panel.gd:441
+msgid "Try Low if the game stutters."
+msgstr "Se o jogo engasgar, tente Baixo."
 
 #: ui/settings_panel.gd:442 ui/settings_panel.gd:592
 msgid "Fullscreen"
@@ -16157,6 +16189,10 @@ msgstr "Tela cheia"
 #: ui/settings_panel.gd:449
 msgid "Look speed"
 msgstr "Velocidade da câmera"
+
+#: ui/settings_panel.gd:455
+msgid "For the mouse or stick you’re using."
+msgstr "Vale para o mouse ou o analógico em uso."
 
 #: ui/settings_panel.gd:458
 msgid "More settings"
@@ -16171,8 +16207,8 @@ msgid "Graphics, controls, subtitles and accessibility."
 msgstr "Gráficos, controles, legendas e acessibilidade."
 
 #: ui/settings_panel.gd:473
-msgid "System default"
-msgstr "Padrão do sistema"
+msgid "System language"
+msgstr "Idioma do sistema"
 
 #: ui/settings_panel.gd:474 ui/settings_panel.gd:1015
 msgid "Language"
@@ -16191,8 +16227,8 @@ msgid "Reward sounds"
 msgstr "Sons de recompensa"
 
 #: ui/settings_panel.gd:537
-msgid "The tunes and chimes when you finish or earn something."
-msgstr "As melodias e os sininhos quando você termina ou ganha algo."
+msgid "Chimes for purchases and rewards."
+msgstr "Sons de compras e recompensas."
 
 #: ui/settings_panel.gd:538
 msgid "Wind and animals"
@@ -16210,6 +16246,10 @@ msgstr "Volume"
 msgid "Everything you hear."
 msgstr "Tudo o que você ouve."
 
+#: ui/settings_panel.gd:550
+msgid "Background music and the jukebox."
+msgstr "Música de fundo e da jukebox."
+
 #: ui/settings_panel.gd:552 ui/settings_panel.gd:1018
 msgid "Interface"
 msgstr "Interface"
@@ -16222,29 +16262,37 @@ msgstr "Cliques em menus como este."
 msgid "Rendering"
 msgstr "Renderização"
 
-#: ui/settings_panel.gd:561 ui/settings_panel.gd:567
-msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
-msgstr "Baixo é o mais rápido. Ultra é o mais bonito e exige uma placa de vídeo potente."
+#: ui/settings_panel.gd:561
+msgid "Low runs faster. Ultra needs a fast graphics card."
+msgstr "Baixo é mais leve. Ultra exige uma boa placa de vídeo."
 
 #: ui/settings_panel.gd:562
-msgid "The Light renderer always uses Low."
-msgstr "O renderizador Leve sempre usa a predefinição Baixo."
+msgid "This renderer uses Low for lighting and shadows."
+msgstr "Aqui, luz e sombras usam o nível Baixo."
 
 #: ui/settings_panel.gd:564
-msgid "Detected: %s for %s. "
-msgstr "Detectado: %s para %s."
+msgid ""
+"Detected %s\n"
+"%s"
+msgstr ""
+"Nível detectado %s\n"
+"%s"
 
 #: ui/settings_panel.gd:565
-msgid "Your choice (hardware: %s). "
-msgstr "Sua escolha (hardware: %s)."
+msgid ""
+"Selected manually\n"
+"%s"
+msgstr ""
+"Escolha manual\n"
+"%s"
 
 #: ui/settings_panel.gd:577
 msgid "Restart the game to switch."
 msgstr "Reinicie o jogo para mudar."
 
 #: ui/settings_panel.gd:577
-msgid "Light can run better on an older computer."
-msgstr "Leve pode rodar melhor em um computador antigo."
+msgid "Try Light on an older computer."
+msgstr "Em um computador antigo, experimente Leve."
 
 #: ui/settings_panel.gd:579
 msgid "Renderer"
@@ -16263,8 +16311,8 @@ msgid "Render scale"
 msgstr "Escala de renderização"
 
 #: ui/settings_panel.gd:590
-msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
-msgstr "Reduzir a escala melhora o desempenho. Só o 3D perde nitidez."
+msgid "Lower for speed. Only the 3D view gets softer."
+msgstr "Diminua para ganhar fluidez. Só o 3D perde nitidez."
 
 #: ui/settings_panel.gd:591
 msgid "Display"
@@ -16275,8 +16323,8 @@ msgid "V-Sync"
 msgstr "V-Sync"
 
 #: ui/settings_panel.gd:597
-msgid "Stops the picture from tearing when you look around."
-msgstr "Evita rasgos na imagem ao girar a câmera."
+msgid "Helps stop the picture tearing when you turn."
+msgstr "Ajuda a evitar cortes na imagem ao virar a câmera."
 
 #: ui/settings_panel.gd:600
 msgid "Start the test"
@@ -16287,16 +16335,16 @@ msgid "Speed test"
 msgstr "Teste de velocidade"
 
 #: ui/settings_panel.gd:602
-msgid "Walks a short route by itself and shows how smoothly the game runs."
-msgstr "Faz um percurso curto sozinho e mostra se o jogo roda com fluidez."
+msgid "Lumi takes a short walk to test performance."
+msgstr "Lumi caminha um pouco para testar o desempenho."
 
 #: ui/settings_panel.gd:606
 msgid "Keys and buttons"
 msgstr "Teclas e botões"
 
 #: ui/settings_panel.gd:609
-msgid "Pick a key or button to change it."
-msgstr "Escolha uma tecla ou um botão para mudar."
+msgid "Pick a key or button to edit."
+msgstr "Escolha uma tecla ou botão."
 
 #: ui/settings_panel.gd:612
 msgid "KEYBOARD / MOUSE"
@@ -16307,28 +16355,28 @@ msgid "CONTROLLER"
 msgstr "CONTROLE"
 
 #: ui/settings_panel.gd:631
-msgid "Reset keys and buttons"
-msgstr "Redefinir teclas e botões"
+msgid "Reset bindings"
+msgstr "Redefinir atalhos"
 
 #: ui/settings_panel.gd:637
 msgid "Every key and button is back to normal."
 msgstr "Teclas e botões restaurados."
 
 #: ui/settings_panel.gd:639
-msgid "Start again"
-msgstr "Restaurar padrões"
+msgid "Key assignments"
+msgstr "Atribuição de teclas"
 
 #: ui/settings_panel.gd:639
-msgid "Puts every key and button back to normal."
-msgstr "Restaura todas as teclas e botões originais."
+msgid "Resets keyboard, mouse and controller bindings."
+msgstr "Restaura os comandos do teclado, mouse e controle."
 
 #: ui/settings_panel.gd:641
 msgid "Button prompts"
 msgstr "Ícones de botões"
 
 #: ui/settings_panel.gd:643
-msgid "Button icons. Automatic matches your controller."
-msgstr "Ícones dos botões. Automático segue o seu controle."
+msgid "Automatic matches your controller’s buttons."
+msgstr "Automático mostra os botões do seu controle."
 
 #: ui/settings_panel.gd:645
 msgid "Mouse sensitivity"
@@ -16339,8 +16387,8 @@ msgid "Stick look speed"
 msgstr "Velocidade do analógico"
 
 #: ui/settings_panel.gd:651
-msgid "Invert look Y"
-msgstr "Inverter eixo Y"
+msgid "Reverse up and down"
+msgstr "Inverter cima e baixo"
 
 #: ui/settings_panel.gd:652
 msgid "Mouse smoothing"
@@ -16355,8 +16403,8 @@ msgid "More controls"
 msgstr "Mais controles"
 
 #: ui/settings_panel.gd:659
-msgid "Old keys, menus, robot orders and photo mode."
-msgstr "Teclas antigas, menus, ordens aos robôs e modo foto."
+msgid "Extra keys, menus, robot orders and photos."
+msgstr "Mais teclas, menus, ordens de robôs e fotos."
 
 #: ui/settings_panel.gd:670
 msgid "Show"
@@ -16460,8 +16508,8 @@ msgid "Lumi and Juno's chats"
 msgstr "Conversas de Lumi e do Juno"
 
 #: ui/settings_panel.gd:1024
-msgid "Lumi's thoughts and Juno's words appear in bubbles."
-msgstr "Mostra em balões o que Lumi pensa e o que Juno diz."
+msgid "Chat bubbles also need subtitles turned on."
+msgstr "Os balões de conversa também precisam das legendas ativadas."
 
 #: ui/settings_panel.gd:1025
 msgid "HUD"
@@ -16481,12 +16529,20 @@ msgid "Hidden"
 msgstr "Oculto"
 
 #: ui/settings_panel.gd:1026
-msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
-msgstr "Mínimo esconde os extras depois de alguns segundos. Oculto mantém só avisos e mensagens."
+msgid "Minimal fades extras. Hidden keeps prompts."
+msgstr "Mínimo oculta extras. Oculto mantém os avisos."
+
+#: ui/settings_panel.gd:1030
+msgid "Raise this to see more to either side."
+msgstr "Aumente para ver mais dos dois lados."
 
 #: ui/settings_panel.gd:1031
 msgid "Camera shake"
 msgstr "Tremor da câmera"
+
+#: ui/settings_panel.gd:1032
+msgid "Lower this if camera shake makes you dizzy."
+msgstr "Diminua se o tremor da câmera der tontura."
 
 #: ui/settings_panel.gd:1033
 msgid "About"
@@ -16497,8 +16553,8 @@ msgid "Read"
 msgstr "Ler"
 
 #: ui/settings_panel.gd:1038
-msgid "Notices for the engine, fonts, models and textures."
-msgstr "Licenças do motor, fontes, modelos e texturas."
+msgid "Engine, fonts, models and textures."
+msgstr "Motor, fontes, modelos e texturas."
 
 #: ui/settings_panel.gd:1061
 msgid "Text"
@@ -16509,8 +16565,8 @@ msgid "Text size"
 msgstr "Tamanho do texto"
 
 #: ui/settings_panel.gd:1067
-msgid "Larger text everywhere: menus, HUD, cards and subtitles."
-msgstr "Texto maior em tudo: menus, HUD, cartões e legendas."
+msgid "Text and interface scale together up to 150%."
+msgstr "Texto e interface juntos vão até 150%."
 
 #: ui/settings_panel.gd:1073
 msgid "Interface scale"
@@ -16525,8 +16581,8 @@ msgid "Subtitles"
 msgstr "Legendas"
 
 #: ui/settings_panel.gd:1079
-msgid "WREN's lines and story captions, with the speaker's name."
-msgstr "As falas do WREN e os textos da história, com o nome de quem fala."
+msgid "Shows WREN’s words and story captions. Chats need this too."
+msgstr "Mostra as falas de WREN e a narração. Necessário para as conversas."
 
 #: ui/settings_panel.gd:1080
 msgid "Subtitle size"
@@ -16574,8 +16630,8 @@ msgid "Colour-blind mode"
 msgstr "Modo daltônico"
 
 #: ui/settings_panel.gd:1088
-msgid "Makes red, green and amber easier to tell apart in the interface."
-msgstr "Ajuda a distinguir o vermelho, o verde e o âmbar na interface."
+msgid "Compare the colours in the sample below."
+msgstr "Compare as cores na amostra abaixo."
 
 #: ui/settings_panel.gd:1091
 msgid "Motion"
@@ -16586,8 +16642,8 @@ msgid "Reduced motion"
 msgstr "Movimento reduzido"
 
 #: ui/settings_panel.gd:1093
-msgid "No screen flashes, shaking or flicker; a steadier camera."
-msgstr "Sem clarões, tremores ou piscadas; uma câmera mais estável."
+msgid "Try this for motion sickness. It steadies the camera and reduces flashes."
+msgstr "Se sentir enjoo, experimente. Estabiliza a câmera e reduz os clarões."
 
 #: ui/settings_panel.gd:1346
 msgid "WREN"
@@ -49011,6 +49067,126 @@ msgstr "Acho que aquela flor acabou de olhar para você."
 msgid "I'll stand up straight, then."
 msgstr "Então vou ficar bem retinho."
 
+#~ msgid "The songs while you play and in films."
+#~ msgstr "As músicas enquanto você joga e nas cenas."
+
+#~ msgid "The same sound in both ears."
+#~ msgstr "O mesmo som nos dois ouvidos."
+
+#~ msgid "Invert look X"
+#~ msgstr "Inverter eixo X"
+
+#~ msgid "Off: the view only turns when you turn it."
+#~ msgstr "Desligado: a visão só gira quando você a gira."
+
+#~ msgid "Middle click walks, right click uses, wheel up jumps, wheel down opens a bar with everything else."
+#~ msgstr "Botão do meio para andar, direito para usar. Role para cima para pular ou para baixo para ver mais ações."
+
+#~ msgid "Strong keeps the way to the next goal in view and speaks up sooner when you are lost."
+#~ msgstr "No modo Forte, o caminho até o objetivo fica visível e a ajuda chega antes se você se perder."
+
+#~ msgid "Easier, can be skipped"
+#~ msgstr "Mais fáceis, dá para pular"
+
+#~ msgid "Skipping is in Juno's tabs. You keep every reward."
+#~ msgstr "A opção de pular fica nas abas do Juno. Você mantém todas as recompensas."
+
+#~ msgid "Counter, goals, prompts and arrows during play. Menus stay as they are."
+#~ msgstr "Contador, objetivos, indicações e setas durante o jogo. Os menus não mudam."
+
+#~ msgid "Subtitles stay"
+#~ msgstr "Duração das legendas"
+
+#~ msgid "Labels important sounds and shows their direction."
+#~ msgstr "Identifica os sons importantes e indica de onde vêm."
+
+#~ msgid "Robots, scans and the map also show what they mean by shape. Always on with a colour-blind mode."
+#~ msgstr "As formas ajudam a identificar robôs, varreduras e símbolos do mapa. Sempre ativo no Modo daltônico."
+
+#~ msgid "Lights and beams stay steady. Reduced motion includes this."
+#~ msgstr "As luzes e os feixes ficam estáveis. Movimento reduzido já inclui isso."
+
+#~ msgid "Protanopia (red-weak)"
+#~ msgstr "Protanopia (vermelho)"
+
+#~ msgid "Deuteranopia (green-weak)"
+#~ msgstr "Deuteranopia (verde)"
+
+#~ msgid "Tritanopia (blue-weak)"
+#~ msgstr "Tritanopia (azul)"
+
+#~ msgid "System default"
+#~ msgstr "Padrão do sistema"
+
+#~ msgid "The tunes and chimes when you finish or earn something."
+#~ msgstr "As melodias e os sininhos quando você termina ou ganha algo."
+
+#~ msgid "Low runs fastest. Ultra looks best and needs a strong graphics card."
+#~ msgstr "Baixo é o mais rápido. Ultra é o mais bonito e exige uma placa de vídeo potente."
+
+#~ msgid "The Light renderer always uses Low."
+#~ msgstr "O renderizador Leve sempre usa a predefinição Baixo."
+
+#~ msgid "Detected: %s for %s. "
+#~ msgstr "Detectado: %s para %s."
+
+#~ msgid "Your choice (hardware: %s). "
+#~ msgstr "Sua escolha (hardware: %s)."
+
+#~ msgid "Light can run better on an older computer."
+#~ msgstr "Leve pode rodar melhor em um computador antigo."
+
+#~ msgid "Lower runs faster but blurs the 3D view. Menus stay sharp."
+#~ msgstr "Reduzir a escala melhora o desempenho. Só o 3D perde nitidez."
+
+#~ msgid "Stops the picture from tearing when you look around."
+#~ msgstr "Evita rasgos na imagem ao girar a câmera."
+
+#~ msgid "Walks a short route by itself and shows how smoothly the game runs."
+#~ msgstr "Faz um percurso curto sozinho e mostra se o jogo roda com fluidez."
+
+#~ msgid "Pick a key or button to change it."
+#~ msgstr "Escolha uma tecla ou um botão para mudar."
+
+#~ msgid "Reset keys and buttons"
+#~ msgstr "Redefinir teclas e botões"
+
+#~ msgid "Start again"
+#~ msgstr "Restaurar padrões"
+
+#~ msgid "Puts every key and button back to normal."
+#~ msgstr "Restaura todas as teclas e botões originais."
+
+#~ msgid "Button icons. Automatic matches your controller."
+#~ msgstr "Ícones dos botões. Automático segue o seu controle."
+
+#~ msgid "Invert look Y"
+#~ msgstr "Inverter eixo Y"
+
+#~ msgid "Old keys, menus, robot orders and photo mode."
+#~ msgstr "Teclas antigas, menus, ordens aos robôs e modo foto."
+
+#~ msgid "Lumi's thoughts and Juno's words appear in bubbles."
+#~ msgstr "Mostra em balões o que Lumi pensa e o que Juno diz."
+
+#~ msgid "Minimal fades extras after a few seconds. Hidden keeps only prompts and messages."
+#~ msgstr "Mínimo esconde os extras depois de alguns segundos. Oculto mantém só avisos e mensagens."
+
+#~ msgid "Notices for the engine, fonts, models and textures."
+#~ msgstr "Licenças do motor, fontes, modelos e texturas."
+
+#~ msgid "Larger text everywhere: menus, HUD, cards and subtitles."
+#~ msgstr "Texto maior em tudo: menus, HUD, cartões e legendas."
+
+#~ msgid "WREN's lines and story captions, with the speaker's name."
+#~ msgstr "As falas do WREN e os textos da história, com o nome de quem fala."
+
+#~ msgid "Makes red, green and amber easier to tell apart in the interface."
+#~ msgstr "Ajuda a distinguir o vermelho, o verde e o âmbar na interface."
+
+#~ msgid "No screen flashes, shaking or flicker; a steadier camera."
+#~ msgstr "Sem clarões, tremores ou piscadas; uma câmera mais estável."
+
 #~ msgid "Bump the beetles back into their pipes. Leave the ducks alone."
 #~ msgstr "Empurre os besouros de volta para os canos. Deixe os patos em paz."
 
@@ -50852,9 +51028,6 @@ msgstr "Então vou ficar bem retinho."
 
 #~ msgid "ACTION   (select a binding to rebind it)"
 #~ msgstr "AÇÃO   (selecione um atalho para trocar)"
-
-#~ msgid "Reset bindings"
-#~ msgstr "Redefinir atalhos"
 
 #~ msgid "Restore every key and controller binding."
 #~ msgstr "Restaura todas as teclas e botões do controle."
