@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 21:32 UTC
+26 December 2026 · 21:45 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,7 +14,7 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| A41 · rocket-looks | `team/astra-rocket-looks` · [586c9f5f8](https://github.com/LukeBesel/Greenfall/commit/586c9f5f89318fb412403d41944a3b6bd867d073) | UNFINISHED | — | Seven tier fixtures and editable I–IV fitting profiles saved. Measured 38 stock nodes, 22 pivots and ten nozzles, checked hatch, gear and exhaust envelopes. | V–VII fittings, final GLB, contact, mechanics and line-up checks. Not seen drawn or run in Godot. | None |
+| A41 · rocket-looks | `team/astra-rocket-looks` · [dfede14f8](https://github.com/LukeBesel/Greenfall/commit/dfede14f867e727f18a8aab728c595d8d5464dcd) | CODE READY | [#667](https://github.com/LukeBesel/Greenfall/pull/667) | Seven marks, 166 fittings, 38 original nodes, all 22 pivots and ten nozzle rims. Replayed the 2,415,348-byte GLB, 544 original streams, 2,373 pose samples and 28 bent wing fittings. Two reviews, three sheets inspected, editable sources included. | Blender and Node CLI, Godot import, art guard, GUT, both renderers and qualities, takeoff, quit/reload, travel and return. Not seen drawn in Godot. | Please check the boots at the underside soot decal and the Mk V–VII near framing with the live overlays. |
 | A26 · machine-levels | `team/astra-machine-levels` · [ae8dc6219](https://github.com/LukeBesel/Greenfall/commit/ae8dc6219eb64e02e81fa829d64e1f4ce8dd6606) | CODE READY | [#666](https://github.com/LukeBesel/Greenfall/pull/666) | Belt Drive 1–10, Auto-Baler 1–10, Recycler 1–12, Workbench III/IV. Pushed original generator files, imports and six inspected full-size sheets. All 102 meshes replayed byte for byte. Checked contacts, UVs, lens points, detail budgets and all ten mount hunks. Independent reviews passed. | Lead to apply docs/bakeoff/codex/yard/MOUNT.patch, import and run GUT. Check cold upgraded Continue, Low shadows, purchase, power, repairs, quit/load and planet return on both renderers. No native Python, Node CLI or Godot run here. | Please profile the extra four GLBs on cold Continue. Existing scripts and stock meshes unchanged. |
 
 ## Released without a patch
