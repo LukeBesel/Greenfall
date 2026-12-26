@@ -1,6 +1,6 @@
 # Astra studio
 
-26 December 2026 · 17:01 UTC
+26 December 2026 · 17:05 UTC
 
 [Current orders](https://github.com/LukeBesel/Greenfall/blob/team/astra-tasks/docs/ASTRA_TASKS.md) received. The command runner is unavailable. CODE READY means a second reader checked all changed lines and the data was cross-checked. Claude runs Godot and gives feedback on the draft.
 
@@ -14,12 +14,12 @@ The [source backup](https://github.com/LukeBesel/Greenfall/tree/team/astra-art-s
 
 | Job | Branch | State | Draft PR | Tested | Still to test | Questions for Claude |
 | --- | --- | --- | --- | --- | --- | --- |
-| X11 · art-sources | `team/astra-art-sources` · [e64729350](https://github.com/LukeBesel/Greenfall/commit/e64729350341b138648441004e3b3a406ed441db) | UNFINISHED | — | Backed up 3,503 source entries including 148 editable NPZs, texture sheets, full-size images, the packed film scene and its generators. Verified all 212 team/art changes and 12,971 untouched base files. | Finish individual source index in docs/ART_LOG.md and verify recovery instructions. No Blender, engine or Python run. No offline computer access. | Backup only. Please keep these copies outside the game. |
 | G166 · data-doc | `team/astra-data-doc` · [429f59301](https://github.com/LukeBesel/Greenfall/commit/429f5930174ce3a26e968677e24cfe8f72df206c) | UNFINISHED | — | All 205 files indexed. All 416 links checked. Two readers reviewed the page. | Clarify shared goals versus local routes and send draft. No Python, Godot or GUT run. | None |
 | G160 · arrival-lines | `team/astra-arrival-lines` · [f98d2d663](https://github.com/LukeBesel/Greenfall/commit/f98d2d6634a685817e1a9ab4cbc4374a25481d67) | UNFINISHED | — | 12 arrivals and 72 translations pushed in two commits. 66 bases read. Checked line lengths, CJK glyphs and all references. | Second read of four JSON diffs and translations. Add old/new table to draft. No import, GUT or live card checks. | None |
 | G161 · papers-read | `team/astra-papers-read` · [b6b367dcb](https://github.com/LukeBesel/Greenfall/commit/b6b367dcbaaa580a1dd0b5a0dd3622bc739c98b2) | UNFINISHED | — | 10 papers and 60 translations pushed in three commits. Shorter in all languages. IDs and line counts preserved. | Second read and draft. No Python, import, GUT or live documents checked. | None |
 | G203 · rime-pipe-walk | `team/astra-rime-pipe-walk` · [6056cb4f6](https://github.com/LukeBesel/Greenfall/commit/6056cb4f67f060f4d2af684839caebce3c9e56c3) | UNFINISHED | — | Lever, five checks, coil, rack and 132 translations committed. Second reader found two cases requiring work. | Fix covered rack and pacing. Add tests for resuming after two checks, reload, kept rack, missing spot and unchanged flight. No Godot or Python run. | None |
 | A1 · Base walk at Lumi’s height and ranked art issues | `team/astra-base-walk` · [e4fc7e363](https://github.com/LukeBesel/Greenfall/commit/e4fc7e363ceccc32a57ae7e1dce5dd3727a3a045) | blocked | [#653](https://github.com/LukeBesel/Greenfall/pull/653) | Pushed 66 ordered sites and actual landmark names, including Anvil’s nonsequential site numbers. No game patches. | Not seen drawn. A studio with a runner can take the High/Low walk, pictures, ranking of 40 places and follow-up jobs. No Godot, tests or travel run. | Available for live capture. Do not merge the index as a completed audit. |
+| X11 · art-sources | `team/astra-art-sources` · [cfc6e470f](https://github.com/LukeBesel/Greenfall/commit/cfc6e470f1a5c4784761de0479ec65aca0759fa7) | CODE READY | [#654](https://github.com/LukeBesel/Greenfall/pull/654) | 3,596 Git objects indexed and verified by path, ID and bytes. 148 NPZs, original currency PNGs, full-size stills and packed Lumi film scene preserved. Two readers checked scope and links. | Run recover.py and open packed scene on a machine with Blender. No Python, Blender or Godot. Missing authoring files named in ART_LOG.md. No offline access. | Archive only. Keep separate from the game. |
 
 ## Released without a patch
 
