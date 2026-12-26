@@ -79,7 +79,7 @@ func stand() -> void:
 			bracket.box(Pots.ASH, Vector3(1.62, 0.11, 0.035), KitMesh.xf(Vector3(0, 0.78, -0.3), Vector3(-12, 0, 0)), 0.009)
 			bracket.box(Pots.RAIL, Vector3(0.12, 0.07, 0.052), KitMesh.xf(Vector3(0, 0.78, -0.277)), 0.004)
 			put(KitMesh.instance(bracket), _seat)
-		_reader = use_at(_seat.translated_local(Vector3(0, 0.62, 0.25)), tr("%s   read the seed tickets"), _read, 2.15)
+		_reader = use_at(_seat.translated_local(Vector3(0, 0.62, 0.25)), _ticket_prompt, _read, 2.15)
 	var hook := Vector3(0, 0.25, Pots.BOARD)
 	_rack = put(Node3D.new(), _seat.translated_local(BASE + hook + Vector3.RIGHT * float(LANES[slot])))
 	var pot := Node3D.new()
@@ -123,7 +123,31 @@ func ticket() -> String:
 	return ""
 
 
+## Only an actual visit to Ochre counts. Keep the backs available on a
+## finished save too, after StoryArc.can_revisit_verdance() has closed.
+func _back_waits() -> bool:
+	if not def.has("ticket_back") or Homeward.world_of(1) < 0 or Homeward.current_planet() != 0:
+		return false
+	var history: Variant = GameState.flags.get(CleanMarks.STATE)
+	var own: Variant = history.get("own") if history is Dictionary else null
+	var saved: Variant = own.get(id) if own is Dictionary else null
+	return saved is Dictionary and saved.get("last") == id and saved.get("back_read") != true
+
+
+func _ticket_prompt() -> String:
+	# Same prompt marker as CleanMarks.use_at. The HUD substitutes the binding.
+	var words := tr("%s   turn the seed ticket over") if _back_waits() else tr("%s   read the seed tickets")
+	return words % "E"
+
+
 func _read() -> void:
+	# An extra press after the first pot's front. Leave both cursors alone,
+	# including when another pot has arrived since the last visit.
+	if _back_waits():
+		state()["back_read"] = true
+		_lift()
+		tell(tr(str(def["ticket_back"]["text"])))
+		return
 	var stops: Array[CleanMark] = []
 	for m: CleanMark in marks.marks.values():
 		if m.standing and m.site() == site() and m.def.has("pot") and m.has_method("ticket"):
