@@ -194,3 +194,45 @@ export function draw(files,id,tier,grade,working=null){
   if(junk&&id!=="keeper"&&grade!=="far")addPart(id+"_scrap_salvage");
   return m;
 }
+
+// Scoopie supplies the size reference, assembled at its restored rest pose
+// from RobotVisual.SC and its untouched worker meshes. The helmet is a live
+// sphere pair in-game. Use the game's LOD face set for the ears and crescents.
+export function scoo(files,grade){
+  const rig=pose(files,{paint:[242,176,33],pale:[224,219,204],glow:[255,186,71],
+    accent:[222,160,30],bucket:[220,161,30],trim:[45,46,51],dark:[33,35,37]},grade);
+  const {frame,addPart,emit,m,tool}=rig;
+  const part=(id,xyz=[0,0,0],rot=[],scl=[1,1,1])=>frame(xyz,rot,scl,()=>addPart("sc_"+id));
+  part("base");
+  for(const s of [-1,1]){
+    for(const z of [-.25,.27])part("tyre",[.355*s,.15,z]);
+    const deg=Math.atan2(.15,.37)*180/Math.PI;
+    part("ram_cyl",[s*.312,.25,.12],[deg]);
+    part("ram_rod",[s*.312,.40,-.25],[-deg,180]);
+  }
+  for(const f of files.sc_body)emit(f,f.material==="trim"?"pale":"");
+  for(const key of ["lamps","ring","status"])part(key);
+  for(const f of files.sc_patch)emit(f,"pale");
+  part("boom",[0,.53,0]);
+  part("bucket",[0,.2,-.535]);
+  part("guard",[0,.7,-.2]);
+  for(const key of ["antenna","beacon"])part(key,[.11,1.048,-.16],[],[2.1,1.75,2.1]);
+  tool("dark",p=>p.turn([0,750,-200],[[-80,110],[80,85]],12,"iron"));
+  frame([0,.875,-.21],[],[1,1,1],()=>{
+    const stock=key=>addPart("r3_face_0.520_"+key);
+    for(const glass of [false,true]){
+      const pos=glass?[0,-.0078,-.104]:[0,0,0],s=glass?[.4784,.31616,.3224]:[.52,.416,.4472];
+      frame(pos,[],s,()=>{
+        if(grade==="low")stock(glass?"1":"0_vc");
+        else tool(glass?"glass":"paint",p=>p.turn([0,0,0],each(13,i=>{
+          const a=(i-6)*Math.PI/12.1;
+          return [500*Math.sin(a),500*Math.cos(a)];
+        }),22,"paint"));
+      });
+    }
+    stock("3_vc");stock("4");
+    for(const s of [-1,1])frame([s*.1066,.0104,-.24856],[0,-22*s,s>0?67.5:-172.5],
+      [1,1,1],()=>addPart("eye_0520_open"));
+  });
+  return m;
+}

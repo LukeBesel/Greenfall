@@ -163,13 +163,14 @@ export function pose(files,palette,grade="high"){
 export function render(m,width,height,direction=[0.5,0.45,1],options={}) {
   const smooth=options.samples||2,W=width*smooth,H=height*smooth;
   const view=unit(direction), light=unit(options.light||[-0.75,1,-0.75]), side=unit(cross(up,view)), roof=cross(view,side);
-  const mid=m.bounds()[1][1]*0.41, ctr=[0,mid,0];
+  const mid=options.aim??(m.bounds()[1][1]*0.41), ctr=[0,mid,0];
   const loc=m.p.map(v=>sub(v,ctr));
   let halfX=0,halfY=0;
   for (const v of loc){halfX=Math.max(halfX,Math.abs(dot(v,side)));halfY=Math.max(halfY,Math.abs(dot(v,roof)))}
   let k=options.scale?smooth*options.scale:Math.min(W*.439/halfX,H*.401/halfY);
   const shiftX=W/2,shiftY=H*.49;
-  const base=0.66*Math.hypot(...sub(m.bounds()[1],m.bounds()[0]));
+  const span=0.66*Math.hypot(...sub(m.bounds()[1],m.bounds()[0]));
+  const base=options.localSize||span;
   const sm=options.shadows||Math.max(380,Math.min(1024,W));
   function draw(f,r,t,size,w,h,x0,y0,cull) {
     const matrix=v=>[dot(v,r)*size+x0,y0-dot(v,t)*size,dot(v,f)];
@@ -191,7 +192,7 @@ export function render(m,width,height,direction=[0.5,0.45,1],options={}) {
     return {z,face,bary,matrix};
   }
   const lr=unit(cross(up,light)),lu=cross(light,lr);
-  const key=draw(light,lr,lu,sm/(base*2),sm,sm,sm/2,sm/2,false);
+  const key=draw(light,lr,lu,sm/(span*2),sm,sm,sm/2,sm/2,false);
   const shot=draw(view,side,roof,k,W,H,shiftX,shiftY,true);
   const rgb=new Float32Array(width*height*3);
   function clamp(a){return Math.min(1,Math.max(a,0))}
