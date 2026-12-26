@@ -411,6 +411,8 @@ func _process(delta: float) -> void:
 			_follow_aim(1.0 - exp(-11.0 * delta))
 			if him.length() > WAKE_M:
 				put_back()
+	if (phase == Phase.LOADED or phase == Phase.ROLLING) and him.z < 0.0 and him.length() < 6.0:
+		_watch_the_lane(delta)
 	if tidying:
 		return
 	_mind_lumi(him)
@@ -425,6 +427,16 @@ func _process(delta: float) -> void:
 			_count()
 	elif _disturbed() and not _in_the_way(him):
 		_tidy()
+
+
+## He walks backwards to pull the spring. Once he stands he turns round to where the ball will go, or goes.
+func _watch_the_lane(delta: float) -> void:
+	var up: Vector3 = lumi.up()
+	if lumi.sphere_motor == null or lumi.velocity.slide(up).length() > 0.4:
+		return
+	var ahead: Vector3 = (global_basis * Vector3(sin(aim), 0, cos(aim))).slide(up).normalized()
+	var now: Vector3 = lumi.sphere_motor.fwd
+	lumi.sphere_motor.fwd = now.rotated(up, now.signed_angle_to(ahead, up) * (1.0 - exp(-7.0 * delta)))  # the walk keeps his heading
 
 
 ## Lumi among the drums knocks them about like anything else, but it does not count.

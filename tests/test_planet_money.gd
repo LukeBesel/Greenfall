@@ -58,11 +58,29 @@ func test_every_system_planet_is_covered_and_the_names_differ() -> void:
 		seen[nm] = true
 
 
-func test_every_money_icon_is_drawn_by_hud_icons() -> void:
-	var src: String = FileAccess.get_file_as_string("res://ui/hud_icons.gd")
+func test_every_planets_money_has_its_own_art() -> void:
+	var seen: Dictionary = {}
 	for pid: String in WANT:
 		var kind: String = Currencies.local_icon(pid)
-		assert_true(src.contains("\"%s\":" % kind), "HudIcons draws '%s' (not the fallback ring)" % kind)
+		assert_true(CurrencyIcon.ART.has(kind), "%s's money has a picture, not a line drawing" % pid)
+		var tex: Texture2D = CurrencyIcon.ART[kind]["tex"]
+		assert_false(seen.has(tex.resource_path), "%s's picture is its own" % pid)
+		seen[tex.resource_path] = true
+		assert_eq(tex.get_width(), tex.get_height(), "%s is square" % kind)
+		assert_true(tex.get_image().has_mipmaps(), "%s stays clean at price size" % kind)
+		assert_eq(tex.get_image().get_pixel(0, 0).a, 0.0, "%s has a clear background" % kind)
+
+
+func test_a_save_slot_shows_its_own_planets_money() -> void:
+	PlanetCfg.current = "ochre"
+	var picker := ProfilePicker.new()
+	var row := picker._wealth("Rimeport  ·  Bloom 4%  ·  1,200 ice  ·  3 Parts", "rime")
+	var icons := row.get_children().filter(func(n: Node) -> bool: return n is CurrencyIcon)
+	assert_eq(icons.size(), 2)
+	assert_eq((icons[0] as CurrencyIcon).planet, "rime")
+	assert_eq((icons[1] as CurrencyIcon).currency, "parts")
+	row.free()
+	picker.free()
 
 
 func test_salt_reads_different_from_cubes_on_the_hud() -> void:

@@ -1,24 +1,24 @@
 # Greenfall currency icons
 
-These are the original transparent PNGs Lucas selected. Use these files everywhere a price, wallet balance, or reward uses the corresponding mark.
+The cube and the gear are the original transparent PNGs Lucas selected; they stay as they are. Glass, Salt, Ice and Ingots were made to match them (26 Dec 2026). Use these files everywhere a price, wallet balance, or reward uses the corresponding mark.
 
 | Currency | Currency ID | Resolved icon key | Godot texture |
 | --- | --- | --- | --- |
 | Blue-grey metal cube with cyan lights | `cubes` | `cube` | [`res://assets/currency/cube.png`](cube.png) |
 | Red glowing gear for Parts | `parts` | `part` | [`res://assets/currency/parts.png`](parts.png) |
+| Ochre: brick of melted amber glass | `cubes` on Ochre | `glass` | [`res://assets/currency/glass.png`](glass.png) |
+| Tidewell: pressed salt drum with crystals | `cubes` on Tidewell | `salt` | [`res://assets/currency/salt.png`](salt.png) |
+| Rime: blue ice shards in a steel collar | `cubes` on Rime | `ice` | [`res://assets/currency/ice.png`](ice.png) |
+| Anvil: three strapped iron bars | `cubes` on Anvil | `ingot` | [`res://assets/currency/ingots.png`](ingots.png) |
 
-<img src="cube.png" width="200" alt="Blue-grey cube with cyan circuitry"> <img src="parts.png" width="200" alt="Red gear with luminous inner rim">
+<img src="cube.png" width="200" alt="Blue-grey cube with cyan circuitry"> <img src="parts.png" width="200" alt="Red gear with luminous inner rim"> <img src="glass.png" width="200" alt="Amber glass brick"> <img src="salt.png" width="200" alt="Salt drum"> <img src="ice.png" width="200" alt="Ice shards"> <img src="ingots.png" width="200" alt="Stacked iron bars">
 
-## For Claude on the lead branch
+## How the game draws them
 
-1. Merge the art branch with both PNGs and their `.import` files. Update the two preloads in [`ui/currency_icon.gd`](../../ui/currency_icon.gd). The current `draw_token` draws the shapes in code, so changing the preloads alone leaves the old blue glass cube and gold gear on screen.
-2. Inside `CurrencyIcon.draw_token`, keep the `Currencies.icon(currency_id)` lookup. For the `cube` and `part` keys, draw the corresponding texture centred in the existing square. Keep the fallback for Glass, Salt, Ice and Ingots. Preserve opacity and the existing gain animation. Use the original RGB values so price and affordability colours affect the text without recolouring the metal.
-3. The wallet, cost rows, rewards, prompts, hotbar and flying receipts already share this path. Check [`HudIcons.draw`](../../ui/hud_icons.gd) and [`StepIcons`](../../ui/step_icons.gd) for direct calls. Keep generic cargo and machine symbols separate. No currency ID or save changes are needed.
+`CurrencyIcon.ART` in [`ui/currency_icon.gd`](../../ui/currency_icon.gd) holds the picture, the small-size lift and the glow of each icon key, and `CurrencyIcon.draw_token` / `draw_art` is the only place that draws money. The wallet, prices, rewards, prompts, hotbar, goal card, messages, save slots and flying receipts all go through it. `HudIcons` still has a line cube and gear for bales and machines; those are not money. A new planet's money needs a PNG here, a line in `ART` and its entry in `data/currencies.json`.
 
-[Verdance wallet preview](../../docs/bakeoff/codex/production/currency54_wallet.jpg) · [Size check](../../docs/bakeoff/codex/production/currency54_sizes.png)
+Glass, Salt, Ice and Ingots are rendered from models built in code: `python tools/render_currency.py glass out.png 1024 96` (needs `bpy` 4.2). Same view as the cube, top light, dark worn fittings, one small lamp. Each has its own outline, so they stay easy to tell apart at counter size.
 
-The preview uses a temporary overlay on the Verdance HUD with sample balances. The small 24 px cube and 20 px gear use a neutral 1.34× brightness lift for legibility on charcoal. The inset shows the imported art at normal brightness. The game scripts still need the renderer change above.
+The cube and the gear are 1,254 × 1,254 RGBA, the other four 1,024 × 1,024. The two originals retain their original transparent margins. The Godot import uses a 512 px maximum, lossless compression, straight alpha, alpha border correction and nine mip levels. Use linear filtering with mipmaps. Keep the gear centre transparent.
 
-Both originals are 1,254 × 1,254 RGBA and retain their original transparent margins. The Godot import uses a 512 px maximum, lossless compression, straight alpha, alpha border correction and nine mip levels. Use linear filtering with mipmaps. Keep the gear centre transparent.
-
-Source — Original Greenfall image generation in this project, selected by Lucas. Recovered unchanged from the original artwork. No external icon pack or additional licence.
+Source of the cube and the gear: original Greenfall image generation in this project, selected by Lucas. Recovered unchanged from the original artwork. No external icon pack or additional licence.

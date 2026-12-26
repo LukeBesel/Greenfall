@@ -1,8 +1,7 @@
 class_name ResearchIcons
 extends RefCounted
-## Little line icons for research nodes, codex entries and achievements, drawn in code.
-## Kinds: beam, hopper, sort, magnet, tractor, chip, bot, gear, swarm, sprout, leaf, flower, tree,
-## drop, wave, pipe, data, belt, press, recycle, rocket, star, lock, check, book, map, trophy, junk.
+## Icons for research, Codex entries, achievements and heirlooms. See tests/test_icon_names.gd.
+## Original heart and lightning bolt drawn in code with OpenAI Codex for Greenfall.
 
 
 static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color, w: float = 2.0) -> void:
@@ -13,6 +12,25 @@ static func draw(ci: CanvasItem, kind: String, c: Vector2, r: float, col: Color,
 				var a: float = PI * (1.3 + k * 0.2)
 				ci.draw_line(c + Vector2(cos(a), sin(a)) * r * 0.75, c + Vector2(cos(a), sin(a)) * r * 1.0, col, w, true)
 			ci.draw_line(c + Vector2(-r * 0.5, r * 0.55), c + Vector2(r * 0.5, r * 0.55), col, w, true)
+		"scoop", "seed":
+			HudIcons.draw(ci, kind, c, r, col, w)
+		"cube":
+			CurrencyIcon.draw_token(ci, "cubes", c, r, col, w)
+		"heart":
+			# Mirror the curve from the notch to the tip. A single fill keeps dim badges translucent.
+			var pts := PackedVector2Array()
+			for k: int in 17:
+				var p := Vector2(0, -0.34).bezier_interpolate(Vector2(0.68, -1.26),
+					Vector2(1.27, -0.33), Vector2(0, 0.76), k / 16.0)
+				pts.append(c + p * r)
+			for k: int in range(15, 0, -1):
+				pts.append(Vector2(2.0 * c.x - pts[k].x, pts[k].y))
+			ci.draw_colored_polygon(pts, col)
+		"bolt":  # Quick Beam
+			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0.29, -0.88) * r,
+				c + Vector2(-0.58, 0.12) * r, c + Vector2(-0.08, 0.12) * r,
+				c + Vector2(-0.27, 0.88) * r, c + Vector2(0.58, -0.15) * r,
+				c + Vector2(0.08, -0.15) * r]), col)
 		"hopper":
 			ci.draw_polyline(PackedVector2Array([c + Vector2(-r * 0.75, -r * 0.5), c + Vector2(-r * 0.4, r * 0.6), c + Vector2(r * 0.4, r * 0.6), c + Vector2(r * 0.75, -r * 0.5)]), col, w, true)
 			ci.draw_line(c + Vector2(-r * 0.85, -r * 0.5), c + Vector2(r * 0.85, -r * 0.5), col, w, true)
@@ -179,6 +197,8 @@ class IconView extends Control:
 		disc = p_disc
 		custom_minimum_size = Vector2(p_size, p_size)
 		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if kind == "cube":
+			texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 	func _draw() -> void:
 		var r: float = minf(size.x, size.y) * 0.5

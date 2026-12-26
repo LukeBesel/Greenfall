@@ -169,6 +169,44 @@ static func _g(env: Node, g: String) -> Node3D:
 
 # --- Ore barge --------------------------------------------------------------------------------------
 
+## Ore as it was tipped into a hopper: three soft cones that run into each other and out to the
+## coaming all round. (Three lumps stood in it before, with corners and straight shadows.)
+static func _ore_heap(tops: Array[Vector2], phase: float) -> Array:
+	const NX := 32
+	const NZ := 22
+	const HALF := Vector2(3.85, 2.65)
+	var points := PackedVector3Array()
+	var uvs := PackedVector2Array()
+	var indices := PackedInt32Array()
+	var height := func(x: float, z: float) -> float:
+		var h: float = 0.0
+		for j: int in tops.size():
+			var peak: float = 1.05 + 0.3 * sin(phase * 2.0 + j * 2.4)
+			var d: float = (Vector2(x, z) - tops[j]).length()
+			h += pow(maxf(0.0, peak - sqrt(d * d + 0.12) * 0.52), 3.0)
+		h = pow(h, 1.0 / 3.0)
+		h += 0.05 * sin(x * 3.1 + phase) * sin(z * 3.7 + phase * 1.3) + 0.025 * sin(x * 7.3 + z * 5.9)
+		var rim: float = minf(HALF.x - absf(x), HALF.y - absf(z))
+		return lerpf(-0.12, h, smoothstep(0.0, 0.7, rim))
+	for row: int in NZ + 1:
+		for col: int in NX + 1:
+			var x: float = lerpf(-HALF.x, HALF.x, float(col) / NX)
+			var z: float = lerpf(-HALF.y, HALF.y, float(row) / NZ)
+			points.append(Vector3(x, height.call(x, z), z))
+			uvs.append(Vector2(x, z) * 0.5)
+			if row and col:
+				var d: int = points.size() - 1
+				var a: int = d - NX - 2
+				indices.append_array([a, a + 1, d, a, d, d - 1])
+	var normals := PackedVector3Array()
+	for q: Vector3 in points:
+		normals.append(Vector3(height.call(q.x - 0.1, q.z) - height.call(q.x + 0.1, q.z), 0.2, height.call(q.x, q.z - 0.1) - height.call(q.x, q.z + 0.1)).normalized())
+	var colors := PackedColorArray()
+	colors.resize(points.size())
+	colors.fill(Color.WHITE)
+	return [points, normals, colors, uvs, indices]
+
+
 ## The Ledger's half-sunk ore barge (about 52 x 12 m) at local p: settled by the stern with a roll,
 ## hoppers with slid hatch lids, a funnelled wheelhouse aft, a lattice conveyor boom, forecastle
 ## windlass and anchor chain, a lost container alongside. Restored: lit bridge and lamps, string
@@ -212,8 +250,10 @@ static func barge(env: Node, p: Vector3, yaw: float) -> void:
 		box(a, o, bs, Vector3(0, y + 0.45, hz), Vector3(8.6, 1.0, 6.2), m(env, "ledger"))
 		striped_edge(a, o, bs, Vector3(0, y + 0.97, hz), Vector3(8.7, 0.08, 6.3), 0.32, m(env, "hazard"))
 		box(a, o, bs, Vector3(0, y + 0.7, hz), Vector3(7.6, 0.4, 5.2), m(env, "dark"))
+		var tops: Array[Vector2] = []
 		for j: int in 3:
-			add_mesh(ruin, m(env, "ore"), env.call("_lumpy", j + k, 0.4, 2.2), Transform3D(bs * Basis.from_scale(Vector3(2.4, 0.9, 1.8)), o + bs * Vector3(-2.2 + j * 2.2, y + 0.9, hz + rng.randf_range(-1, 1))))
+			tops.append(Vector2(-2.2 + j * 2.2, rng.randf_range(-1, 1)))
+		ruin.add(m(env, "ore"), _ore_heap(tops, k * 1.7), Transform3D(bs, o + bs * Vector3(0, y + 0.9, hz)))
 		var lid_x: float = [0.0, 3.5, -2.0, 6.0][k]
 		var tilt: Vector3 = [Vector3(0, 0, 0), Vector3(0, 0, -9), Vector3(4, 8, 0), Vector3(0, 12, -24)][k]
 		var lid_y: float = y + 1.25 + absf(tilt.z) * 0.04

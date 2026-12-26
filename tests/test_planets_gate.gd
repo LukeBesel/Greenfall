@@ -316,11 +316,8 @@ func test_arrival_card_lists_the_planets_own_kit() -> void:
 		var t: String = WorldBanner.kit_text(k)
 		var pid: String = str(Homeward.planet_def(k).get("id", ""))
 		assert_false("just Lumi" in t, "%s: the kit is listed ('%s')" % [pid, t])
-		if float(a.get("cubes", 0)) > 0.0:
-			assert_true(Currencies.local_name(pid).to_lower() in t.to_lower(), "%s: the money is named %s ('%s')" % [pid, Currencies.local_name(pid), t])
-		var bots: int = (a.get("robots", []) as Array).size()
-		if bots > 0:
-			assert_true(str(bots) in t, "%s: %d robots waiting ('%s')" % [pid, bots, t])
+		assert_eq(a.keys(), ["research_tier"], "%s: no money, no Parts and no robots on landing (Lucas, 26 Dec 2026)" % pid)
+		assert_true(str(int(a["research_tier"])) in t, "%s: what is known is named ('%s')" % [pid, t])
 	var was: String = TranslationServer.get_locale()
 	for loc: String in ["de", "fr", "es", "pt_BR", "zh_CN", "ja"]:
 		TranslationServer.set_locale(loc)
