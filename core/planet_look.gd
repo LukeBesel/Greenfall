@@ -88,7 +88,9 @@ static func register_junk(id: String) -> Dictionary:
 				v = (v as Dictionary).get(key, {})
 			if v is Dictionary and not (v as Dictionary).is_empty():
 				Economy.biome_sets[bid] = v
-	var bs: Dictionary = Economy.biome_set(bid)
+	# "pieces": the loose junk comes from another set, while the ground keeps its name (animals, wrecks and
+	# goals go by it).
+	var bs: Dictionary = Economy.biome_set(str(j.get("pieces", bid)))
 	if bs.is_empty():
 		push_warning("[planet-looks] %s: junk biome set '%s' not found; Verdance's junk" % [id, bid])
 	return bs

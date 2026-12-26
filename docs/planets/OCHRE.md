@@ -55,9 +55,9 @@ Two data facts found on the way (both in shared files, neither changes the pace)
 
 - The density the game uses is **1.25** (`data/planets.json` `ochre.look.junk.density`). The 1.6 in
   `data/planet_looks.json` is overridden by it, and `ochre.pieces_mult` 1.6 is not read on the globe.
-- The same `look.junk` block sets `biome` to `dust_dunes`, so the globe draws the shared Dust Dunes
-  junk set. `planet/planets/ochre/junk_biome.json` (drill bits, ore sacks, crates, tailings) is not
-  used on the globe today. The log line says so: `[planet-looks] ochre junk: set dust_dunes`.
+- The same `look.junk` block sets `biome` to `dust_dunes` (animals, big wrecks and goals go by that name) and
+  since 26 December `pieces` to `ochre_pit`: the loose junk on the globe is Ochre's own mining junk
+  (`planet/planets/ochre/junk_biome.json`, meshes in `assets/junk/field/ochre.glb`).
 
 ### With all eight bases in the story (23 December, later)
 

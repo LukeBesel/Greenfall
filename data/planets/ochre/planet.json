@@ -95,7 +95,7 @@
       "clean": [1.1, 0.92, 0.74],
       "grass": [1.0, 1.0, 0.7]
     },
-    "junk": {"biome": "dust_dunes", "tint": [0.86, 0.6, 0.38, 0.32], "density": 1.25}
+    "junk": {"biome": "dust_dunes", "pieces": "ochre_pit", "tint": [0.86, 0.6, 0.38, 0.32], "density": 1.25}
   },
   "hub_defaults": {
     "main_path": 8,

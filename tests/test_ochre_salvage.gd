@@ -26,3 +26,9 @@ func test_pit_and_globe_resolve_their_own_meshes_after_each_visit() -> void:
 
 func test_ochre_uses_grounded_reductions_with_the_deck_shader() -> void:
 	check_field_meshes("ochre", PIECES)
+
+
+## The set was in the planet's folder for weeks and never seen on the globe: the look named the shared dunes.
+func test_the_globe_lays_the_pit_pieces_and_keeps_the_name_of_its_ground() -> void:
+	assert_eq(PlanetLook.register_junk("ochre")["name"], "Ochre Pit")
+	assert_eq(PlanetLook.junk("ochre")["biome"], "dust_dunes", "animals, wrecks and goals go by this name")
