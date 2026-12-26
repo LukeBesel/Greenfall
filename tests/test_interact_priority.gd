@@ -146,7 +146,7 @@ func test_launch_note_names_the_origin_for_a_stack_partial_or_incoming_load() ->
 	map.travel = true
 	var old := CradleMode.profile
 	CradleMode.profile = CradleMode.default_profile()
-	var note := tr("Your load stays on %s. Parts travel with you.") % Homeward.planet_name(0)
+	var note := tr("Your load stays on %s.") % Homeward.planet_name(0)
 	assert_eq(map._cargo_note(), "")
 	yard.patch.compartment.reserve(1.875)
 	assert_eq(map._cargo_note(), note)
