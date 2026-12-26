@@ -178,7 +178,7 @@ G181 covers both Parts balances on the survey and the flight card in #619. X07 i
 | X07 · weather-turn | `team/astra-weather-turn` · [a54b5ca8c](https://github.com/LukeBesel/Greenfall/commit/a54b5ca8c88df9846e962e91967ee8560d47157b) | CODE READY | [#624](https://github.com/LukeBesel/Greenfall/pull/624) | Two readers. 110,592 modeled combinations, 27 spells. Six GUT cases written, including camera and heard-at-save thresholds. | Import and Godot tests with G159, screenshots, saved bubble and travel. No local runner. | Pair with #621 to enable the dialogue. |
 | G166 · data-doc | `team/astra-data-doc` | claimed | — | None, starting at `2a0d81b87` | Every file is named; every reader exists | None |
 | G176 · late-favour-order | `team/astra-late-favour-order` | claimed | — | None, starting at `2a0d81b87` | All 66 bases in one table | None |
-| G157 · calm-check | `team/astra-calm-check` | claimed | — | None, starting at `20c122b26` | Test: the state at the end is the same with and without | None |
+| G157 · calm-check | `team/astra-calm-check` | claimed | — | None, starting at `2a0d81b87` | Test: the state at the end is the same with and without | None |
 | G160 · arrival-lines | `team/astra-arrival-lines` | claimed | — | None, starting at `2a0d81b87` | A table of old and new; each named thing exists at that base | None |
 
 Every row awaiting engine review still needs a clean Godot import, relevant tests, a fresh isolated save with `--no-intro`, quit and load, departure and return, and High and Low image checks. DONE records Claude’s acceptance. No local engine runs here.
