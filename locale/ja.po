@@ -18764,6 +18764,70 @@ msgstr "WRENの凧"
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
 msgstr "WRENの鳥の形をした凧。柱につながれて、いつも空を泳いでいる。"
 
+#: data/decor.json:types[truck_bench].name
+msgid "Truck Door Bench"
+msgstr "トラックドアのベンチ"
+
+#: data/decor.json:types[truck_bench].desc
+msgid "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns."
+msgstr "2つのホイールに板をわたし、トラックのドアを背もたれにした。窓のハンドルは今も回る。"
+
+#: data/decor.json:types[hubcap_flowers].name
+msgid "Hubcap Flowers"
+msgstr "ホイールキャップの花"
+
+#: data/decor.json:types[hubcap_flowers].desc
+msgid "Three flowers made of hubcaps and cut tin. They never need water."
+msgstr "ホイールキャップと切ったブリキでできた3本の花。水やりはいらない。"
+
+#: data/decor.json:types[spoon_chime].name
+msgid "Spoon Wind Chime"
+msgstr "スプーンの風鈴"
+
+#: data/decor.json:types[spoon_chime].desc
+msgid "Spoons and forks on wires between two old oars. They sway in the wind."
+msgstr "古いオール2本の間に、スプーンとフォークを針金でつるした。風にゆれる。"
+
+#: data/decor.json:types[dinghy_bed].name
+msgid "Boat Flower Bed"
+msgstr "ボートの花壇"
+
+#: data/decor.json:types[dinghy_bed].desc
+msgid "This old rowing boat has come ashore for good. Now it is full of flowers."
+msgstr "もう海に出ない古い手こぎボート。今は花でいっぱい。"
+
+#: data/decor.json:types[drum_lantern].name
+msgid "Washing Drum Lantern"
+msgstr "洗濯ドラムのランタン"
+
+#: data/decor.json:types[drum_lantern].desc
+msgid "The drum of a washing machine with a lamp inside. Warm light comes out of every hole."
+msgstr "洗濯機のドラムの中にランプを入れた。どの穴からも、あたたかい光がもれる。"
+
+#: data/decor.json:types[kettle_house].name
+msgid "Kettle Bird House"
+msgstr "やかんの巣箱"
+
+#: data/decor.json:types[kettle_house].desc
+msgid "An enamel kettle with a round door in its side. A teaspoon is the doorstep."
+msgstr "横に丸い入口をあけたホーローのやかん。小さなスプーンが入口の段になっている。"
+
+#: data/decor.json:types[cog_sundial].name
+msgid "Cog Sundial"
+msgstr "歯車の日時計"
+
+#: data/decor.json:types[cog_sundial].desc
+msgid "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day."
+msgstr "レールの切れはしに大きな歯車をのせた。レールのくぎの影が、一日かけて動いていく。"
+
+#: data/decor.json:types[shovel_heron].name
+msgid "Scrap Heron"
+msgstr "くず鉄のサギ"
+
+#: data/decor.json:types[shovel_heron].desc
+msgid "A heron made of shovel blades, with a spring for a neck. It stands very still."
+msgstr "シャベルの刃でできたサギ。首はバネ。じっと動かない。"
+
 #: data/designs.json:designs[aurora].tagline
 msgid "Always looking for a lost treasure."
 msgstr "いつも失われた宝を探している。"

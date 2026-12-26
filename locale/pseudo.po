@@ -18795,6 +18795,70 @@ msgstr "[ŴŔÉÑ Ŵîñð Ķîţé ~~]"
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
 msgstr "[À ķîţé šĥàþéð ļîķé ŴŔÉÑ'š bîŕð, ţéţĥéŕéð ţô à þôšţ àñð àļŵàýš ƒļýîñĝ. ~~~~~~~~~~~~~~~~~~~~~]"
 
+#: data/decor.json:types[truck_bench].name
+msgid "Truck Door Bench"
+msgstr "[Ţŕûçķ Ðôôŕ Béñçĥ ~~~]"
+
+#: data/decor.json:types[truck_bench].desc
+msgid "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns."
+msgstr "[Þļàñķš ôñ ţŵô ŵĥééļ ŕîmš, ŵîţĥ à ţŕûçķ'š ðôôŕ ţô ļéàñ ôñ. Ţĥé ŵîñðôŵ ŵîñðéŕ šţîļļ ţûŕñš. ~~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[hubcap_flowers].name
+msgid "Hubcap Flowers"
+msgstr "[Ĥûbçàþ Fļôŵéŕš ~~]"
+
+#: data/decor.json:types[hubcap_flowers].desc
+msgid "Three flowers made of hubcaps and cut tin. They never need water."
+msgstr "[Ţĥŕéé ƒļôŵéŕš màðé ôƒ ĥûbçàþš àñð çûţ ţîñ. Ţĥéý ñévéŕ ñééð ŵàţéŕ. ~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[spoon_chime].name
+msgid "Spoon Wind Chime"
+msgstr "[Šþôôñ Ŵîñð Çĥîmé ~~~]"
+
+#: data/decor.json:types[spoon_chime].desc
+msgid "Spoons and forks on wires between two old oars. They sway in the wind."
+msgstr "[Šþôôñš àñð ƒôŕķš ôñ ŵîŕéš béţŵééñ ţŵô ôļð ôàŕš. Ţĥéý šŵàý îñ ţĥé ŵîñð. ~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[dinghy_bed].name
+msgid "Boat Flower Bed"
+msgstr "[Bôàţ Fļôŵéŕ Béð ~~]"
+
+#: data/decor.json:types[dinghy_bed].desc
+msgid "This old rowing boat has come ashore for good. Now it is full of flowers."
+msgstr "[Ţĥîš ôļð ŕôŵîñĝ bôàţ ĥàš çômé àšĥôŕé ƒôŕ ĝôôð. Ñôŵ îţ îš ƒûļļ ôƒ ƒļôŵéŕš. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[drum_lantern].name
+msgid "Washing Drum Lantern"
+msgstr "[Ŵàšĥîñĝ Ðŕûm Ļàñţéŕñ ~~~~]"
+
+#: data/decor.json:types[drum_lantern].desc
+msgid "The drum of a washing machine with a lamp inside. Warm light comes out of every hole."
+msgstr "[Ţĥé ðŕûm ôƒ à ŵàšĥîñĝ màçĥîñé ŵîţĥ à ļàmþ îñšîðé. Ŵàŕm ļîĝĥţ çôméš ôûţ ôƒ évéŕý ĥôļé. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[kettle_house].name
+msgid "Kettle Bird House"
+msgstr "[Ķéţţļé Bîŕð Ĥôûšé ~~~]"
+
+#: data/decor.json:types[kettle_house].desc
+msgid "An enamel kettle with a round door in its side. A teaspoon is the doorstep."
+msgstr "[Àñ éñàméļ ķéţţļé ŵîţĥ à ŕôûñð ðôôŕ îñ îţš šîðé. À ţéàšþôôñ îš ţĥé ðôôŕšţéþ. ~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[cog_sundial].name
+msgid "Cog Sundial"
+msgstr "[Çôĝ Šûñðîàļ ~]"
+
+#: data/decor.json:types[cog_sundial].desc
+msgid "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day."
+msgstr "[À bîĝ çôĝ ôñ à þîéçé ôƒ ŕàîļ. Ţĥé šĥàðôŵ ôƒ à ŕàîļ šþîķé môvéš ŕôûñð îţ ŵîţĥ ţĥé ðàý. ~~~~~~~~~~~~~~~~~~~~~~~~~~~]"
+
+#: data/decor.json:types[shovel_heron].name
+msgid "Scrap Heron"
+msgstr "[Šçŕàþ Ĥéŕôñ ~]"
+
+#: data/decor.json:types[shovel_heron].desc
+msgid "A heron made of shovel blades, with a spring for a neck. It stands very still."
+msgstr "[À ĥéŕôñ màðé ôƒ šĥôvéļ bļàðéš, ŵîţĥ à šþŕîñĝ ƒôŕ à ñéçķ. Îţ šţàñðš véŕý šţîļļ. ~~~~~~~~~~~~~~~~~~~~~~~~]"
+
 #: data/designs.json:designs[aurora].tagline
 msgid "Always looking for a lost treasure."
 msgstr "[Àļŵàýš ļôôķîñĝ ƒôŕ à ļôšţ ţŕéàšûŕé. ~~~~~~~~~]"

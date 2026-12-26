@@ -18798,6 +18798,70 @@ msgstr "Cerf-volant WREN"
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
 msgstr "Un cerf-volant qui a la forme de l'oiseau de WREN, attaché à un poteau et toujours en vol."
 
+#: data/decor.json:types[truck_bench].name
+msgid "Truck Door Bench"
+msgstr "Banc à portière de camion"
+
+#: data/decor.json:types[truck_bench].desc
+msgid "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns."
+msgstr "Des planches sur deux jantes, avec une portière de camion comme dossier. La manivelle de la vitre tourne encore."
+
+#: data/decor.json:types[hubcap_flowers].name
+msgid "Hubcap Flowers"
+msgstr "Fleurs en enjoliveurs"
+
+#: data/decor.json:types[hubcap_flowers].desc
+msgid "Three flowers made of hubcaps and cut tin. They never need water."
+msgstr "Trois fleurs faites d'enjoliveurs et de tôle découpée. Elles n'ont jamais besoin d'eau."
+
+#: data/decor.json:types[spoon_chime].name
+msgid "Spoon Wind Chime"
+msgstr "Carillon de cuillères"
+
+#: data/decor.json:types[spoon_chime].desc
+msgid "Spoons and forks on wires between two old oars. They sway in the wind."
+msgstr "Des cuillères et des fourchettes sur des fils entre deux vieilles rames. Elles se balancent au vent."
+
+#: data/decor.json:types[dinghy_bed].name
+msgid "Boat Flower Bed"
+msgstr "Barque fleurie"
+
+#: data/decor.json:types[dinghy_bed].desc
+msgid "This old rowing boat has come ashore for good. Now it is full of flowers."
+msgstr "Cette vieille barque reste à terre pour de bon. Maintenant, elle est pleine de fleurs."
+
+#: data/decor.json:types[drum_lantern].name
+msgid "Washing Drum Lantern"
+msgstr "Lanterne en tambour de machine"
+
+#: data/decor.json:types[drum_lantern].desc
+msgid "The drum of a washing machine with a lamp inside. Warm light comes out of every hole."
+msgstr "Le tambour d'une machine à laver avec une lampe dedans. Une lumière chaude sort de chaque trou."
+
+#: data/decor.json:types[kettle_house].name
+msgid "Kettle Bird House"
+msgstr "Bouilloire à oiseaux"
+
+#: data/decor.json:types[kettle_house].desc
+msgid "An enamel kettle with a round door in its side. A teaspoon is the doorstep."
+msgstr "Une bouilloire émaillée avec une porte ronde sur le côté. Une petite cuillère sert de seuil."
+
+#: data/decor.json:types[cog_sundial].name
+msgid "Cog Sundial"
+msgstr "Cadran solaire en roue dentée"
+
+#: data/decor.json:types[cog_sundial].desc
+msgid "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day."
+msgstr "Une grande roue dentée sur un bout de rail. L'ombre d'un clou de voie en fait le tour au fil du jour."
+
+#: data/decor.json:types[shovel_heron].name
+msgid "Scrap Heron"
+msgstr "Héron de ferraille"
+
+#: data/decor.json:types[shovel_heron].desc
+msgid "A heron made of shovel blades, with a spring for a neck. It stands very still."
+msgstr "Un héron fait de lames de pelle, avec un ressort pour cou. Il ne bouge pas du tout."
+
 #: data/designs.json:designs[aurora].tagline
 msgid "Always looking for a lost treasure."
 msgstr "Toujours en quête d'un trésor perdu."

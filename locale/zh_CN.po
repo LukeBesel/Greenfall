@@ -18764,6 +18764,70 @@ msgstr "WREN 风筝"
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
 msgstr "一只做成 WREN 小鸟形状的风筝，系在柱子上，一直在天上飞。"
 
+#: data/decor.json:types[truck_bench].name
+msgid "Truck Door Bench"
+msgstr "卡车门长椅"
+
+#: data/decor.json:types[truck_bench].desc
+msgid "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns."
+msgstr "两个轮圈上架着木板，卡车门当靠背。摇窗的把手还能转。"
+
+#: data/decor.json:types[hubcap_flowers].name
+msgid "Hubcap Flowers"
+msgstr "车轮盖花"
+
+#: data/decor.json:types[hubcap_flowers].desc
+msgid "Three flowers made of hubcaps and cut tin. They never need water."
+msgstr "用车轮盖和剪开的铁皮做成的三朵花。永远不用浇水。"
+
+#: data/decor.json:types[spoon_chime].name
+msgid "Spoon Wind Chime"
+msgstr "勺子风铃"
+
+#: data/decor.json:types[spoon_chime].desc
+msgid "Spoons and forks on wires between two old oars. They sway in the wind."
+msgstr "两支旧船桨之间用铁丝挂着勺子和叉子，随风轻轻摇摆。"
+
+#: data/decor.json:types[dinghy_bed].name
+msgid "Boat Flower Bed"
+msgstr "小船花坛"
+
+#: data/decor.json:types[dinghy_bed].desc
+msgid "This old rowing boat has come ashore for good. Now it is full of flowers."
+msgstr "这条旧划艇再也不下水了。现在里面开满了花。"
+
+#: data/decor.json:types[drum_lantern].name
+msgid "Washing Drum Lantern"
+msgstr "洗衣筒灯"
+
+#: data/decor.json:types[drum_lantern].desc
+msgid "The drum of a washing machine with a lamp inside. Warm light comes out of every hole."
+msgstr "洗衣机的滚筒里放了一盏灯。每个小孔都透出温暖的光。"
+
+#: data/decor.json:types[kettle_house].name
+msgid "Kettle Bird House"
+msgstr "水壶鸟屋"
+
+#: data/decor.json:types[kettle_house].desc
+msgid "An enamel kettle with a round door in its side. A teaspoon is the doorstep."
+msgstr "搪瓷水壶的侧面开了一扇圆门。一把茶匙当门前的台阶。"
+
+#: data/decor.json:types[cog_sundial].name
+msgid "Cog Sundial"
+msgstr "齿轮太阳钟"
+
+#: data/decor.json:types[cog_sundial].desc
+msgid "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day."
+msgstr "一截铁轨上放着一个大齿轮。道钉的影子随着时间在上面慢慢移动。"
+
+#: data/decor.json:types[shovel_heron].name
+msgid "Scrap Heron"
+msgstr "废铁苍鹭"
+
+#: data/decor.json:types[shovel_heron].desc
+msgid "A heron made of shovel blades, with a spring for a neck. It stands very still."
+msgstr "用铁锹头做成的苍鹭，脖子是一根弹簧。它站着一动不动。"
+
 #: data/designs.json:designs[aurora].tagline
 msgid "Always looking for a lost treasure."
 msgstr "总在寻找失落的宝藏。"

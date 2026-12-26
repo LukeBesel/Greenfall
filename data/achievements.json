@@ -948,7 +948,7 @@
    "icon": "check",
    "cond": {
     "type": "stat",
-    "target": 10,
+    "target": 18,
     "key": "decor_kinds"
    }
   },

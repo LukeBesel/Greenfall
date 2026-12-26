@@ -9,6 +9,8 @@ static var _mats: Dictionary = {}
 
 
 static func build(type_id: String) -> Node3D:
+	if type_id in DecorScrap.KINDS:
+		return DecorScrap.build(type_id)
 	match type_id:
 		"path": return path()
 		"flower_bed": return flower_bed()

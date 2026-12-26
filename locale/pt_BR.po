@@ -18798,6 +18798,70 @@ msgstr "Pipa do WREN"
 msgid "A kite shaped like WREN's bird, tethered to a post and always flying."
 msgstr "Uma pipa no formato do pássaro do WREN, presa a um poste e sempre no ar."
 
+#: data/decor.json:types[truck_bench].name
+msgid "Truck Door Bench"
+msgstr "Banco com porta de caminhão"
+
+#: data/decor.json:types[truck_bench].desc
+msgid "Planks on two wheel rims, with a truck's door to lean on. The window winder still turns."
+msgstr "Tábuas sobre dois aros de roda, com a porta de um caminhão como encosto. A manivela da janela ainda gira."
+
+#: data/decor.json:types[hubcap_flowers].name
+msgid "Hubcap Flowers"
+msgstr "Flores de calota"
+
+#: data/decor.json:types[hubcap_flowers].desc
+msgid "Three flowers made of hubcaps and cut tin. They never need water."
+msgstr "Três flores feitas de calotas e lata recortada. Nunca precisam de água."
+
+#: data/decor.json:types[spoon_chime].name
+msgid "Spoon Wind Chime"
+msgstr "Sino dos ventos de colheres"
+
+#: data/decor.json:types[spoon_chime].desc
+msgid "Spoons and forks on wires between two old oars. They sway in the wind."
+msgstr "Colheres e garfos em arames entre dois remos velhos. Balançam ao vento."
+
+#: data/decor.json:types[dinghy_bed].name
+msgid "Boat Flower Bed"
+msgstr "Barco florido"
+
+#: data/decor.json:types[dinghy_bed].desc
+msgid "This old rowing boat has come ashore for good. Now it is full of flowers."
+msgstr "Este velho barco a remo ficou em terra de vez. Agora está cheio de flores."
+
+#: data/decor.json:types[drum_lantern].name
+msgid "Washing Drum Lantern"
+msgstr "Lanterna de tambor de lavadora"
+
+#: data/decor.json:types[drum_lantern].desc
+msgid "The drum of a washing machine with a lamp inside. Warm light comes out of every hole."
+msgstr "O tambor de uma lavadora com uma lâmpada dentro. Sai luz quentinha de cada furo."
+
+#: data/decor.json:types[kettle_house].name
+msgid "Kettle Bird House"
+msgstr "Chaleira para passarinhos"
+
+#: data/decor.json:types[kettle_house].desc
+msgid "An enamel kettle with a round door in its side. A teaspoon is the doorstep."
+msgstr "Uma chaleira esmaltada com uma porta redonda do lado. Uma colher de chá serve de degrau."
+
+#: data/decor.json:types[cog_sundial].name
+msgid "Cog Sundial"
+msgstr "Relógio de sol de engrenagem"
+
+#: data/decor.json:types[cog_sundial].desc
+msgid "A big cog on a piece of rail. The shadow of a rail spike moves round it with the day."
+msgstr "Uma grande engrenagem sobre um pedaço de trilho. A sombra de um prego de trilho anda por ela ao longo do dia."
+
+#: data/decor.json:types[shovel_heron].name
+msgid "Scrap Heron"
+msgstr "Garça de sucata"
+
+#: data/decor.json:types[shovel_heron].desc
+msgid "A heron made of shovel blades, with a spring for a neck. It stands very still."
+msgstr "Uma garça feita de lâminas de pá, com uma mola no pescoço. Fica bem quietinha."
+
 #: data/designs.json:designs[aurora].tagline
 msgid "Always looking for a lost treasure."
 msgstr "Sempre atrás de um tesouro perdido."
