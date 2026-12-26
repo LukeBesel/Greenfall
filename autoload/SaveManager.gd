@@ -375,6 +375,10 @@ const NOTICE_DELAY: float = 2.0
 func _tell_damage(delta: float) -> void:
 	if damage_notice == "" or loading() or _on_title():
 		return
+	# Nor over the opening film, whose captions stand in the same place. intro_done is already set
+	# while the pod still falls, so the film itself is asked too.
+	if not GameState.flags.get("intro_done", false) or StoryScene.busy(get_tree().current_scene):
+		return
 	_notice_wait -= delta
 	if _notice_wait <= 0.0:
 		EventBus.toast.emit(damage_notice, "story")
@@ -988,7 +992,7 @@ func has_save(s: int = -1) -> bool:
 func save_game(gather: bool = true, background: bool = false) -> bool:
 	if not (enabled or dev_dir != "") or not is_inside_tree():  # [beat] --save-dir saves even with --fresh
 		return false
-	if loading():
+	if loading() or _on_title():  # --save-dir saves without `enabled`: the title's blank game went over the save
 		return false
 	if _half_built:  # [ss-damage] never over the file the world could not be built from
 		return false

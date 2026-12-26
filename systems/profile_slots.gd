@@ -181,3 +181,15 @@ static func date_text(unix: float) -> String:
 			TranslationServer.translate("Oct"), TranslationServer.translate("Nov"), TranslationServer.translate("Dec")]:
 		months.append(m)
 	return "%d %s %02d:%02d" % [dt["day"], months[int(dt["month"]) - 1], dt["hour"], dt["minute"]]
+
+
+## A save set aside, or a side copy, still lies in profile n: a new game there would erase it.
+static func has_kept(n: int) -> bool:
+	var dir: String = SaveManager.profile_dir(n)
+	if not DirAccess.dir_exists_absolute(dir):  # as in played(): listing a missing folder logs an error
+		return false
+	for nm: String in DirAccess.get_files_at(dir):
+		var low: String = nm.to_lower()
+		if low.begins_with("slot_") and (".save.broken" in low or ".save.v" in low or ".save.other" in low):
+			return true
+	return false

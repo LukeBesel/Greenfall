@@ -310,12 +310,12 @@ func _continue_world(i: int) -> void:
 
 func _new(n: int, empty: bool) -> void:
 	var start := _ask_name.bind(n)
-	if empty:
+	if empty and not ProfileSlots.has_kept(n):
 		start.call()
 		return
 	_confirm(tr("Start over in %s?") % ProfileSlots.summary(n)["name"],
 		tr("Everything in this profile will be erased. The other profiles stay as they are."),
-		tr("Erase and start"), start, Vector2i(n - 1, 1), true)
+		tr("Erase and start"), start, Vector2i(n - 1, 0 if empty else 1), true)
 
 
 ## No slot changes until the player commits. Empty input keeps the existing
