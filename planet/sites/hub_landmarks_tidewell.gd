@@ -61,6 +61,8 @@ static func raft(b: KitMesh.Builder, kind: String, order: int, state: String) ->
 			_north_quay(m)
 		[5, "radio_mast"]:
 			_coral_reach(m)
+		[6, "lighthouse"]:
+			_bell_moorings(m)
 
 
 ## Native ships and rigs already have all four phase builders. Call at
@@ -215,3 +217,31 @@ static func _coral_reach(m: Mount) -> void:
 	m.pipe(m.awake, "lamp_red", Vector3(-3.32, 15.955, 0), Vector3(-3.32, 16.31, 0), 0.169)
 	m.pipe(m.awake, "lamp_cool", Vector3(3.32, 15.955, 0), Vector3(3.32, 16.31, 0), 0.169)
 	m.pipe(m.future, "cream", Vector3(0, 13.51, 0), Vector3(0, 13.75, 0), 0.73, 10)
+
+
+## Bell Buoy. A bronze fog bell hangs under its own gallows, well below the turning optic.
+static func _bell_moorings(m: Mount) -> void:
+	m.pipe(m.fixed, "navy", Vector3(0, 11.84, 0), Vector3(0, 12.159, 0), 0.836, 16)
+	m.pipe(m.fixed, "navy", Vector3(0, 8.12, 0), Vector3(0, 8.57, 0), 0.981, 16)
+	m.box(m.fixed, "#973e32", Vector3(-2.19, 12.026, 0), Vector3(3.93, 0.393, 0.532))
+	m.pipe(m.fixed, "steel", Vector3(-0.62, 8.27, -0.54), Vector3(-1.71, 12, -0.164), 0.119, 6)
+	m.pipe(m.fixed, "dark", Vector3(-0.37, 12.956, -0.23), Vector3(-3.89, 12.179, -0.155), 0.062, 6)
+	m.pipe(m.fixed, "steel", Vector3(-0.62, 8.27, 0.54), Vector3(-1.71, 12, 0.164), 0.119, 6)
+	m.pipe(m.fixed, "dark", Vector3(-0.37, 12.956, 0.23), Vector3(-3.89, 12.179, 0.155), 0.062, 6)
+	m.pipe(m.fixed, "steel", Vector3(0, 12.854, 0), Vector3(0, 13.1, 0), 0.681, 10)
+	m.box(m.fixed, "dark", Vector3(-3.04, 11.633, 0), Vector3(0.475, 0.572, 0.536))
+	m.pipe(m.fixed, "steel", Vector3(-3.04, 11.562, -0.3455), Vector3(-3.04, 11.562, 0.3675), 0.286, 10)
+	m.pipe(m.fixed, "ledger", Vector3(-3.04, 11.562, 0.3035), Vector3(-3.04, 11.562, 0.4525), 0.172, 10)
+	m.pipe(m.fixed, "dark", Vector3(-3.04, 11.111, 0), Vector3(-3.04, 11.47, 0), 0.169, 10)
+	m.pipe(m.fixed, "#c28f4a", Vector3(-3.04, 10.966, 0), Vector3(-3.04, 11.229, 0), 0.554, 12)
+	m.sleeve(m.fixed, "#ad7038", Vector3(-3.04, 9.79, 0), Vector3(-3.04, 11.065, 0), 0.874, 0.51)
+	m.sleeve(m.fixed, "#c08a46", Vector3(-3.04, 9.38, 0), Vector3(-3.04, 9.839, 0), 1.18, 0.852)
+	m.sleeve(m.fixed, "#704127", Vector3(-3.04, 9.31, 0), Vector3(-3.04, 9.453, 0), 1.197, 1.173)
+	m.pipe(m.fixed, "steel", Vector3(-3.04, 9.14, 0), Vector3(-3.04, 11.105, 0), 0.084)
+	m.pipe(m.fixed, "dark", Vector3(-3.04, 8.834, 0), Vector3(-3.04, 9.262, 0), 0.226, 10)
+	m.box(m.ruin, "#326757", Vector3(-3.135, 10.114, 0.724), Vector3(0.46, 0.67, 0.112), Vector3(-16, 0, -18))
+	m.pipe(m.ruin, "rope", Vector3(-3.04, 9.14, 0), Vector3(-2.527, 7.414, 0.16), 0.04, 5)
+	m.pipe(m.awake, "rope", Vector3(-3.04, 8.94, 0), Vector3(-1.09, 8.02, -0.01), 0.04, 5)
+	m.pipe(m.awake, "steel", Vector3(-1.165, 7.954, -0.01), Vector3(-0.58, 8.459, 0), 0.081)
+	m.box(m.awake, "lamp_warm", Vector3(-3.956, 12.065, 0.26), Vector3(0.153, 0.164, 0.106))
+	m.box(m.future, "cream", Vector3(-2.692, 12.22, 0), Vector3(2.15, 0.103, 0.55))
