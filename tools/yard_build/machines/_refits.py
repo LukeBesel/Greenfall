@@ -10,7 +10,7 @@ import numpy as np
 import kit
 
 
-def _remove_castings(surface, volumes, expected):
+def _remove_castings(surface, volumes, expected, *, extract=False):
     """Weld positions for connectivity only. Keep UV and hard-normal seams."""
     p, n, uv, color, faces = surface
     if not expected:
@@ -40,7 +40,7 @@ def _remove_castings(surface, volumes, expected):
     remove = drop[labels[faces[:, 0]]]
     if remove.sum() != expected:
         raise ValueError(f"Stock casting changed: expected {expected} faces, found {remove.sum()}")
-    kept = faces[~remove]
+    kept = faces[remove if extract else ~remove]
     used, remap = np.unique(kept.reshape(-1), return_inverse=True)
     return p[used], n[used], uv[used], color[used], remap.reshape(-1, 3)
 
@@ -58,9 +58,10 @@ def _append(k, name, surfaces):
         k.parts[name].chunks.append(c)
 
 
-def fit(k, names, draw, stock=None, part=None, volumes=(), removed=()):
-    """Generate one shell per (name, level). With no stock, make attachments."""
-    base = {}
+def fit(k, names, draw, stock=None, part=None, volumes=(), removed=(), base=None):
+    """Generate one shell per (name, level). With no stock module, use the pre-baked base."""
+    if base is None:
+        base = {}
     if stock is not None:
         model = kit.Kit(k.lod, seed=getattr(stock, "SEED", 7))
         stock.build(model)

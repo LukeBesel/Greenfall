@@ -1,16 +1,17 @@
 """Research Desk and Request Board for the repaired workbench.
 
-Mount just one fitting under Upper in its existing local frame (+Z front).
-Requests includes the microscope. The original shelf, tools, drawer and
-lamps stay in workbench.glb. All fittings use the standard Yard surface.
+Use the Desk or Requests mesh on the existing Upper pivot (+Z front).
+Requests includes the microscope. The drawer, counter, loose tools and
+lantern stay in workbench.glb. The worn version is never changed.
 """
 from machines._refits import fit
+from machines._shelf import upper
 
 NAME = "bench_levels"
 
 
 def build(k):
-    fit(k, [("Desk", 3), ("Requests", 4)], _attachments)
+    fit(k, [("Desk", 3), ("Requests", 4)], _attachments, base=upper(k.lod))
 
 
 def _attachments(k, level):

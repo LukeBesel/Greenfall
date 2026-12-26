@@ -100,7 +100,7 @@ def _drive(k, level):
             k.box((.012, .033, .007), pos, orange if angle < -80 else iron,
                   (0, 0, angle), bevel=0, keep=0)
     if level >= 9:
-        for x in (1.022, 1.64):
+        for x in (1.044, 1.618):
             box(x, 1.358, -.46, .147, .525, .231, teal)
             box(x, 1.556, -.46, .17, .078, .269, nickel, 0)
     if level >= 10:
