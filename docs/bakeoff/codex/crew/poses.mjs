@@ -4,12 +4,14 @@ import { pose } from "./light_table.mjs";
 import { add, sub, spin, mul, unit, each } from "./forge.mjs";
 
 export const bodies={
+  keeper:"planet_keeper",
   scrap_cutter:"planet_cutter",
   dredger:"planet_dredger",
   sand_sifter:"planet_sifter",
   frost_plow:"planet_plow"
 };
 const paintJobs={
+  keeper:{paint:[110,149,103],pale:[227,219,191],trim:[52,57,58],glow:[255,193,85],heat:[249,153,64],lens:[255,200,119],patch:[96,111,116]},
   scrap_cutter:{paint:[199,127,31],pale:[215,207,189],glow:[255,174,51],heat:[255,146,43],lamp:[255,209,139],patch:[131,99,77]},
   dredger:{paint:[41,107,92],pale:[215,204,178],hull:[41,107,92],bottom:[42,47,48],trim:[35,55,48],glow:[114,255,154]},
   sand_sifter:{paint:[64,97,140],pale:[230,219,199],glow:[141,169,255],heat:[255,194,127],dust:[182,145,93]},
@@ -22,6 +24,7 @@ export function draw(files,id,tier,grade,working=null){
     colors.paint=colors.paint.map((v,i)=>.22*v+.78*[110,89,71][i]);
     colors.pale=[94,80,72];
     if(id==="dredger")colors.hull=colors.paint;
+    if(id==="keeper"){colors.paint=[117,128,104];colors.pale=[179,171,144];}
   }
   const rig=pose(files,colors,grade);
   const {m,frame,group,head,tool,addPart}=rig;
@@ -132,6 +135,35 @@ export function draw(files,id,tier,grade,working=null){
           mount("saw",spindle);
         });
       });
+    });
+  }
+  if(id==="keeper"){
+    frame([0,hover?.05:0,0],[],[1,1,1],()=>{
+      mount("tower");
+      mount("mast");
+      if(hover)mount("pod");
+      else{
+        mount("base");
+        for(let i=0;i<3;i++){
+          const a=2*Math.PI*i/3;
+          mount("wheel",[.23*Math.sin(a),.068,-.23*Math.cos(a)]);
+        }
+      }
+      if(junk)mount("repair",[0,0,0],[],[1,1,1],{trim:"patch"});
+      else mount("service");
+      if(tier>=3)mount("seam");
+      tool("glow",p=>p.box([-19,.73*1000,-181],[62,14,4],"white"));
+      cap([0,1.18,0],.5,.8,false);
+      const [yaw,pitch]=working||[38,-48];
+      frame([.3,1.3,.31],[0,yaw],[1,1,1],()=>{
+        mount("yoke");
+        mount("dish",[0,.028,0],[pitch]);
+        mount("feed",[0,.028,0],[pitch]);
+      });
+      // The inspection stand shows a lit sleeve in place of refracting glass.
+      const lp=[.06,1.45,.31];
+      mount("lantern",lp,[],[1,1,1],{paint:junk?"trim":"paint",glass:"lens"});
+      if(junk)mount("tape",lp);
     });
   }
   if(id==="frost_plow"){
