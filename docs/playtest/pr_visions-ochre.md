@@ -1,6 +1,6 @@
 Requested by Lucas: TVs "give you visions or flashbacks from history of what the planet use to be, not neccessarily human life either".
 
-NOT READY: nobody has looked at the pictures yet, and the tests have been asked for but have no result. Needs a review.
+NOT READY: nobody has looked at the pictures yet, and the tests have been asked for but have no result. Reviewed by a second helper, by reading every line of the scripts and shaders and the code they call.
 
 ## What is new
 
@@ -10,6 +10,12 @@ Two more old TVs on Ochre, so it has five.
 - **Tea by sunlight** (Mirror Field): the field of mirrors turns to face the morning. B shift borrows one ray and hands it from hand mirror to hand mirror to the tea boiler. The first cup goes to the one who holds the last mirror. It is the sun line from the side job "Light Sam's old sun line", when it still worked. Nobody is named.
 
 A save with Ochre's three old visions keeps them and shows 3 of 5. The two new TVs appear the next time Lumi comes to those bases.
+
+## What the review found
+
+- Changed: the small snail in "The first roads" starts 1 m further back. By calculation its head was up to 0.9 m inside the big one's tail from second 13 to 15. Now it is about 0.3 m at most, while the big one draws in. It still ends in the shade.
+- Read and found in order: leaving with Esc, quitting in the middle, saving during a film, watching again, light and camera afterwards, the six languages.
+- A wind storm that begins during a film pushes nobody. Its "Strong winds" sign can run out unseen under the film; Juno's line comes afterwards.
 
 ## Files
 
@@ -34,6 +40,6 @@ The new test plays both to the end, leaves both with Esc, counts them in the Cod
 - How both look and sound. Where everybody stands in the picture was only calculated.
 - Finding the two TVs at their bases in the drawn game, and how long the first picture takes to come.
 - The six translations were checked by eye only: the checking script needs python, which this laptop does not have.
-- `docs/STORY_ARC.md` and `docs/STORY_VERDANCE.md` still say that the later planets have three TVs each. Four branches would change that sentence, so it is best done once after merging.
+- The small snail's head at the big one's tail, seconds 12 to 15: look at it closely.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
