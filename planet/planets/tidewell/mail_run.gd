@@ -507,12 +507,12 @@ func _put(id: String, leg: int, k: int) -> void:
 		n.add_child(look)
 		if kind == "toy":
 			_sail_round(n, look)
-		_use(n, Words.prompt(kind) % "E", _haul.bind(id, leg, k))
+		_use(n, func() -> String: return Words.prompt(kind) % "E", _haul.bind(id, leg, k))
 		return
 	n.add_child(Props.buoy(leg + k, done, 1.0, kind == "lamp"))
 	_lean(n, 0.0 if done else _tilt(kind))
 	if not done:
-		_use(n, Words.prompt(kind) % "E", _right.bind(id, leg, k))
+		_use(n, func() -> String: return Words.prompt(kind) % "E", _right.bind(id, leg, k))
 
 
 ## A lamp buoy only hangs askew: it is dark, not sunk.
@@ -538,8 +538,9 @@ func _put_landing(id: String, stop: int) -> void:
 	var leg: int = stop - 1
 	_dress_landing(n, stop)
 	if not _read(leg):
-		var words: String = tr("%s   open the letter box") if stop == (cfg["stops"] as Array).size() - 1 else tr("%s   post the letter")
-		_use(n, words % "E", _post.bind(id, stop), float(cfg["landing_m"]))
+		var last: bool = stop == (cfg["stops"] as Array).size() - 1
+		var words := func() -> String: return (tr("%s   open the letter box") if last else tr("%s   post the letter")) % "E"
+		_use(n, words, _post.bind(id, stop), float(cfg["landing_m"]))
 
 
 func _dress_landing(n: Node3D, stop: int) -> void:
@@ -549,7 +550,8 @@ func _dress_landing(n: Node3D, stop: int) -> void:
 	n.add_child(Props.great_bell(true, filled) if int((cfg["stops"] as Array)[stop]) < 0 else Props.landing(filled))
 
 
-func _use(n: Node3D, words: String, on_use: Callable, reach: float = float(cfg["use_m"])) -> void:
+## `words` is asked for each time it is shown: the thing outlives a change of the language.
+func _use(n: Node3D, words: Callable, on_use: Callable, reach: float = float(cfg["use_m"])) -> void:
 	var use: Interactables = _world.get("interactables") as Interactables
 	use.mark_build(use.register(n, reach, words, on_use, func() -> bool: return boat.aboard), true)  # E before a bale lying there
 

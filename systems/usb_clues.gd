@@ -157,7 +157,7 @@ func _place(hub: int) -> void:
 		drive.add_to_group("film_hide")
 		drive.global_position = anchor + anchor.normalized() * 1.15
 		var ia := orbit.w.get("interactables") as Interactables
-		ia.register(drive, REACH, tr("E   Read USB drive"), _read, func() -> bool: return drive != null and drive.visible)
+		ia.register(drive, REACH, func() -> String: return tr("E   Read USB drive"), _read, func() -> bool: return drive != null and drive.visible)
 		return
 
 

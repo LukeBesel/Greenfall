@@ -986,7 +986,7 @@ func _start_hiccup(_d: Dictionary, _force: bool) -> bool:
 	marker.position = Vector3(0, 2.2, 0)
 	r.add_child(marker)
 	active["marker"] = marker
-	world.interactables.register(r, 2.8, tr("E   fix %s's hiccup") % r.robot_name, _fix_hiccup)
+	world.interactables.register(r, 2.8, func() -> String: return tr("E   fix %s's hiccup") % r.robot_name, _fix_hiccup)
 	return true
 
 
@@ -1206,7 +1206,7 @@ func _start_wildlife(d: Dictionary, force: bool) -> bool:
 	active["pos"] = at
 	active["goal"] = _visit_point("goal", c, at)
 	active["name"] = tr("Wildlife Visit: %s") % tr(str(pick["name"]))
-	world.interactables.register(an, 3.4, tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
+	world.interactables.register(an, 3.4, func() -> String: return tr("E   take a photo of the %s") % tr(str(pick["name"])), _photo)
 	return true
 
 

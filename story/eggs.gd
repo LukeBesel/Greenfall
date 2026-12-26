@@ -513,9 +513,10 @@ func _spawn(p: Dictionary) -> void:
 		var head: Node3D = node.get_node_or_null("Anim")
 		if head:
 			head.rotation.z = atan2(to.y, Vector2(to.x, to.z).length()) * 0.6
-	var prompt: String = tr(str(d.get("final_prompt", ""))) if bool(p["final"]) else tr(str(d.get("prompt", "")))
+	var prompt: String = str(d.get("final_prompt" if bool(p["final"]) else "prompt", ""))
 	if prompt != "" and world.get("interactables") != null:
-		world.interactables.register(node, float(d.get("use_range", 2.6)), prompt, _use.bind(e))
+		# Translated when it is shown: an egg stands here the whole visit, and the language can change.
+		world.interactables.register(node, float(d.get("use_range", 2.6)), func() -> String: return tr(prompt), _use.bind(e))
 
 
 static func _pin_ribbon(potato: Node3D) -> void:

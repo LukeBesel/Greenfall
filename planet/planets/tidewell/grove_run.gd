@@ -353,9 +353,11 @@ func _put(id: String, i: int, k: int) -> void:
 	_dress(n, i, k)
 	if _done(i, k):
 		return
-	var words: String = tr("%s   plant the mangrove") if k < _spots(i).size() - 1 else str(Words.of(_find(i))["do"])
+	var plant: bool = k < _spots(i).size() - 1
+	# Asked for each time it is shown: the spot outlives a change of the language.
+	var words := func() -> String: return (tr("%s   plant the mangrove") if plant else str(Words.of(_find(i))["do"])) % "E"
 	var use: Interactables = get_parent().get("interactables") as Interactables
-	use.mark_build(use.register(n, float(cfg["use_m"]), words % "E", _use.bind(i, k),
+	use.mark_build(use.register(n, float(cfg["use_m"]), words, _use.bind(i, k),
 		func() -> bool: return not mail.boat.aboard and _clean(i, k) and i == islet_now()), true)  # E before a bale lying there
 
 

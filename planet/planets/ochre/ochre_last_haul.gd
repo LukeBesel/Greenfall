@@ -381,7 +381,7 @@ func _tend() -> void:
 	if use == null:
 		return
 	if _cab == null and str(def.get("part")) == "call" and _on_stop(CAB) != null:
-		_cab = _anchor(use, _on_stop(CAB), tr("%s   answer OH-7") % "E", _answer)
+		_cab = _anchor(use, _on_stop(CAB), func() -> String: return tr("%s   answer OH-7") % "E", _answer)
 	if truck != null:
 		_tend_snags(use)
 		_tend_fallen(use)
@@ -392,8 +392,8 @@ func _tend() -> void:
 					var side: float = -7.0 if i % 2 == 0 else 7.0
 					@warning_ignore("integer_division")
 					var xf: Transform3D = _beside(_leave_m[int(LOADS[part])], Vector2(side, -5.5 + 5.0 * (i / 2)))
-					var words: String = tr("%s   load the crate") if part == "load_glass" else tr("%s   load the plant")
-					var thing: Node3D = _anchor(use, xf, words % "E", _load_piece.bind(part, i))
+					var words := func() -> String: return (tr("%s   load the crate") if part == "load_glass" else tr("%s   load the plant")) % "E"
+					var thing: Node3D = _anchor(use, xf, words, _load_piece.bind(part, i))
 					thing.add_child(_piece("glass" if part == "load_glass" else "pot", i))
 					_things["%s:%d" % [part, i]] = thing
 	if str(def.get("part")) == "garden" and not str(_state["garden"]).contains("0") and _things.has("garden:5") and not over and not _busy:
@@ -402,7 +402,8 @@ func _tend() -> void:
 		_tend_garden(use, str(def.get("part")) == "garden")
 
 
-func _anchor(use: Interactables, xf: Transform3D, words: String, on_use: Callable) -> Node3D:
+## `words` is asked for each time it is shown: the thing outlives a change of the language.
+func _anchor(use: Interactables, xf: Transform3D, words: Callable, on_use: Callable) -> Node3D:
 	var n := Node3D.new()
 	add_child(n)
 	n.global_transform = xf
@@ -444,7 +445,8 @@ func _tend_snags(use: Interactables) -> void:
 				add_child(n)
 				n.global_transform = _frame_at(float(_snags[i]["m"]))
 			else:
-				n = _anchor(use, _frame_at(float(_snags[i]["m"])), (tr("%s   roll the stone aside") if stone else tr("%s   open the gate")) % "E", _clear_snag.bind(i))
+				var words := func() -> String: return (tr("%s   roll the stone aside") if stone else tr("%s   open the gate")) % "E"
+				n = _anchor(use, _frame_at(float(_snags[i]["m"])), words, _clear_snag.bind(i))
 			n.add_child(_stone(i) if stone else _gate())
 			_snag_nodes[i] = n
 			if cleared:
@@ -476,7 +478,7 @@ func _set_snag(i: int, k: float) -> void:
 
 func _tend_fallen(use: Interactables) -> void:
 	if float(_state["off"]) >= 0.0 and _fallen == null and truck != null:
-		_fallen = _anchor(use, _beside(float(_state["off"]), Vector2(1.6, 0.0)), tr("%s   put the crate back") % "E", _put_back)
+		_fallen = _anchor(use, _beside(float(_state["off"]), Vector2(1.6, 0.0)), func() -> String: return tr("%s   put the crate back") % "E", _put_back)
 		var box: Node3D = _piece("glass", 0)
 		box.rotation.y = 0.7
 		_fallen.add_child(box)
@@ -541,7 +543,7 @@ func _tend_garden(use: Interactables, asked: bool) -> void:
 			add_child(bed)
 			bed.global_transform = xf
 		else:
-			bed = _anchor(use, xf, tr("%s   plant it here") % "E", _plant.bind(i))
+			bed = _anchor(use, xf, func() -> String: return tr("%s   plant it here") % "E", _plant.bind(i))
 		bed.add_child(_bed(i))
 		(bed.get_child(0).get_node("Plant") as Node3D).scale = Vector3.ONE * (1.0 if planted else 0.001)
 		(bed.get_child(0).get_node("Plant") as Node3D).visible = planted
