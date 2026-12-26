@@ -11,7 +11,7 @@ extends Node3D
 ## idle_fidgets plays all five fidgets one after another. --cam=front looks at his face (3/4 front),
 ## --idle-seed=N picks another stretch.
 ## press: one bale pressed as Patch._handle_cubing drives it, with a block for the bale. --quiet plays the
-## smaller act of an ordinary press, --plain leaves the act out, --cam=closeup is near him, from the side he looks back over.
+## smaller act of an ordinary press, --plain leaves the act out, --cam=closeup is near him, from the side he looks back over (--cam-yaw=0 is in front).
 ## This is the model's half of the motion (pose, springs, timing). What Patch adds in play (dust,
 ## camera, sound) is not here: check those in a rendered globe run (--walk-jump-shots).
 const ACCEL := 16.0
@@ -206,7 +206,7 @@ func _process(delta: float) -> void:
 		_cam.position = c + hb * Vector3(0.8, 3.0, -7.4)
 		_cam.look_at(c + hb * Vector3(0, 0.45, -0.9), Vector3.UP)
 	elif _cam_mode == "closeup":
-		_cam.position = c + _holder.global_basis * Vector3(-2.75, 1.0, -1.35)
+		_cam.position = c + _holder.global_basis * (Basis(Vector3.UP, deg_to_rad(DevHooks.get_f("cam-yaw", 64.0))) * Vector3(0.0, 1.0, -3.06))
 		_cam.look_at(c + Vector3(0, 0.62, 0), Vector3.UP)
 	elif _cam_mode == "play":
 		# from behind and above, as the game camera sits when he runs toward +X
