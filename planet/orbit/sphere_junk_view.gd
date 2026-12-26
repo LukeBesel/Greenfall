@@ -266,7 +266,7 @@ func _street_offset(pid: int, g: int, xf: Transform3D) -> float:
 
 const LAY_MAX_M: float = 0.15    # a piece further than this from the drawn ground does not lie on it
 const SUNK_M: float = 0.032      # the field's 20 mm and the shaders' 12
-const SUNK_SHARE: float = 0.35   # of its own height: the most of a thin thing that is under
+const SUNK_SHARE: float = 0.2    # of its own height: the most of a thin thing that is under
 
 
 ## The field seats a loose piece on the terrain's height, upright. The ground is drawn as triangles

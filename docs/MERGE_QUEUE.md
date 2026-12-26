@@ -375,6 +375,10 @@ Lucas, 24 Dec: "Continue making improvements for now." Branch `team/update-one`,
 | `team/astra-arrival-lines` e7960629e (PR 657) | twelve landings on planets 2 to 5 name something Lumi can see from the pad |
 | `team/astra-papers-read` b6b367dcb (PR 658) | ten letters and notes are shorter, each with one wish of its writer |
 | `team/astra-rime-pipe-walk` 063b433c1 (PR 656) | Rime, Pipe Bend: after the wake a walk along the warm pipe to the toast rack, two to three minutes |
+| `team/astra-junk-rime` bc42fe6c8 (PR 659) | nine pieces of ice-road salvage in Rime's piles. Drawn beside the old ones: more like Rime, about 20% fewer triangles in the same view |
+| `team/astra-junk-ochre` e55c85366 (PR 660) | nine pieces of mining junk for Ochre. The globe named the shared dunes set, so they would never have been seen: `look.junk.pieces` now names Ochre's own |
+| `team/astra-junk-tidewell` (PR 661) | nine pieces of harbour salvage for Tidewell's piles on land |
+| `team/astra-junk-anvil` (PR 662) | nine pieces of foundry salvage for Anvil's piles |
 | `team/astra-calm-films` 882d38064 (PR 650) | Flashes and flicker in ten films and wake shows heed the two calm settings |
 | `team/astra-ochre-tidewell-leads` 393b5eae2 (PR 651) | The same quiet line on Ochre and Tidewell |
 | `team/astra-place-names-grammar` 7305e6e7e (PR 652) | Base names in sentences, six languages; without nine short ones that read worse |
@@ -428,7 +432,7 @@ Compared branch by branch on 26 Dec. 103 of its 193 branches are in whole, most 
 | fps-*, w-gpu, load, map | speed on slow computers | open, measured on the old state only |
 | visions-rime 76adf14a9 | two more old-TV films on Rime | in `team/update-next`, drawn and looked at |
 | roads-ochre f96c7ef6e | surprises along Ochre's lamp roads, six small events, machines that answer | in `team/update-next`, played and looked at |
-| drift-tidewell 7f6dfae9a | things that drift past, odd catches | after that, unfinished |
+| drift-tidewell 7f6dfae9a | ten things that drift past Tidewell's islands, fourteen odd catches and their shelf | in `team/update-next`, finished, translated and played |
 | anvil-small-two b95465ef3 | the rest of Anvil's second half | open |
 | faster-plays 9e72032d4, tests-anvil fb1bee476 | test tools, tests | open |
 
