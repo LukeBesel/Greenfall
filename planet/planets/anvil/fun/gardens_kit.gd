@@ -715,6 +715,7 @@ static func _light_patch() -> MeshInstance3D:
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	mat.disable_fog = true  # added light: thick air would show its whole card
 	mat.albedo_texture = fade
 	var mi := MeshInstance3D.new()
 	var plane := PlaneMesh.new()
