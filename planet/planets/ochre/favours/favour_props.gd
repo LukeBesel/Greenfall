@@ -11,7 +11,7 @@ static func stand(k: int, note: bool) -> Node3D:
 	root.name = "Note" if note else "Stand%d" % (k + 1)
 	# Far: only the enamel sign and pole. Low: the rack too. Small things cut at 19 m.
 	var post := Kit.kit(71 + k, func(b: KitMesh.Builder) -> void:
-		b.box_on(Kit.PLANK_DARK, Vector3(0.115, 2.72, 0.115), Vector3(0, -0.18, -0.28), Vector3.ZERO, 0)
+		b.box_on(Kit.PLANK_DARK, Vector3(0.115, 2.6, 0.07), Vector3(0, -0.18, -0.28), Vector3.ZERO, 0)
 		b.box_on(Kit.TEAL if note else Kit.RIG, Vector3(0.77, 0.73, 0.09), Vector3(0, 1.78, -0.28), Vector3.ZERO, 0.03)
 	)
 	post.visibility_range_end = 82
@@ -71,7 +71,6 @@ static func display(site: int, p: Array, k: int) -> Node3D:
 static func _note(tray: Node3D, done: bool) -> void:
 	var pad := Kit.kit(131, func(b: KitMesh.Builder) -> void:
 		b.box_on(Kit.PLANK_DARK, Vector3(0.48, 0.66, 0.05), Vector3(0, 0, -0.18))
-		b.box_on(Kit.CREAM, Vector3(0.41, 0.53, 0.012), Vector3(0, 0.06, -0.148))
 		b.box_on("steel", Vector3(0.16, 0.045, 0.024), Vector3(0, 0.57, -0.14))
 		for i: int in 5:
 			b.box_on(Kit.BLUE, Vector3(0.3 - 0.025 * (i % 3), 0.014, 0.01), Vector3(0, 0.46 - i * 0.065, -0.137))
@@ -81,6 +80,15 @@ static func _note(tray: Node3D, done: bool) -> void:
 	)
 	pad.visibility_range_end = 26
 	tray.add_child(pad)
+	# The worn paint of the kit turns nearly black on something this thin, so the paper has a coat of its own.
+	var paper := MeshInstance3D.new()
+	var sheet := BoxMesh.new()
+	sheet.size = Vector3(0.41, 0.53, 0.012)
+	sheet.material = Kit.colour_mat(Kit.PAPER)
+	paper.mesh = sheet
+	paper.position = Vector3(0, 0.325, -0.148)
+	paper.visibility_range_end = 26
+	tray.add_child(paper)
 
 
 static func _mugs(b: KitMesh.Builder, p: Array, k: int) -> void:
