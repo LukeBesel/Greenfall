@@ -1159,7 +1159,10 @@ const LOT_HALF: float = 9.0  # VerdanceSite's lot ground patch (18 x 18 m)
 const LOT_KERB_M: float = 0.8
 const PLATE_TOP: float = 0.12
 var keep_off: Callable  # a planet's own roads: takes a slot's place, true where nothing is planted (Ochre's haul roads)
-var _paving: Dictionary = {}  # slot -> [on paving, lift (m)] (known)
+## All that _ground_info answers: on paving + 2 * on a lot's plates. The slots share these four: an array of
+## its own for every slot was the garden's largest part in memory (docs/QA_LOG.md).
+const GROUND: Array[Array] = [[false, 0.0], [true, 0.0], [false, PLATE_TOP], [true, PLATE_TOP]]
+var _paving: Dictionary = {}  # slot -> [on paving, lift (m)] (known), one of GROUND
 var _soil_towns: Variant = null
 ## The same while no town is loaded (Lumi far from every base), forgotten as soon as one is. Each hex
 ## that greens was counted slot by slot every second: 140 ms with 3,000 of them.
@@ -1181,13 +1184,14 @@ func _ground_info(s: int) -> Array:
 	if _paving.has(s):
 		return _paving[s]
 	if keep_off.is_valid() and keep_off.call(slot_pos[s]):
-		_paving[s] = [true, 0.0]
+		_paving[s] = GROUND[1]
 		return _paving[s]
 	var towns: Array = _soil_towns if _soil_towns != null else _towns()
 	if towns.is_empty():
-		return [false, 0.0]  # no town loaded here yet: open ground (asked again later)
+		return GROUND[0]  # no town loaded here yet: open ground (asked again later)
 	var p: Vector3 = slot_pos[s]
-	var out: Array = [false, 0.0]
+	var on: bool = false
+	var plates: bool = false
 	for t: Array in towns:
 		var vs: VerdanceSite = t[0]
 		var loc: Vector3 = (t[1] as Transform3D) * p
@@ -1195,18 +1199,18 @@ func _ground_info(s: int) -> Array:
 			continue
 		for o: Vector2 in [Vector2.ZERO, Vector2(MOUND_R, 0), Vector2(-MOUND_R, 0), Vector2(0, MOUND_R), Vector2(0, -MOUND_R)]:
 			if paved(vs.layout, loc.x + o.x, loc.z + o.y):
-				out[0] = true
+				on = true
 		var lots: Variant = vs.get("_lots")
 		for lot: Dictionary in lots if lots is Array else []:
 			var d: Vector2 = (Vector2(loc.x, loc.z) - (lot["c"] as Vector2)).abs()
 			var m: float = maxf(d.x, d.y)
 			if m < LOT_HALF + MOUND_R:
 				if m > LOT_HALF - LOT_KERB_M - MOUND_R:
-					out[0] = true  # the patch's kerb band
+					on = true  # the patch's kerb band
 				else:
-					out[1] = PLATE_TOP
-	_paving[s] = out
-	return out
+					plates = true
+	_paving[s] = GROUND[int(on) + 2 * int(plates)]
+	return _paving[s]
 
 
 ## Paving in a town layout at site-local (x, z): its streets (only round blocks the town kept),
@@ -1287,7 +1291,7 @@ func add_bed(points: PackedVector3Array) -> PackedInt32Array:
 		slot_progress.append(0.0)
 		slot_water.append(0.0)
 		slot_yaw.append(float(bed_slots.size()) * 2.4)
-		_paving[s] = [false, 0.0]  # on the bed's top already: no plate lift, never paving
+		_paving[s] = GROUND[0]  # on the bed's top already: no plate lift, never paving
 		var ck: Vector2i = _chunk_of(s)
 		_chunk_cap[ck] = int(_chunk_cap.get(ck, 0)) + 1
 		var k: int = bed_slots.size()

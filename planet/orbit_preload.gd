@@ -260,7 +260,22 @@ static func done() -> void:
 	AssetLib.surf_clear()
 
 
+## The other planets' big machines go when the next planet is built: 6 to 14 MB of mesh each, and only
+## that planet shows them. Flown to again, they load as they did the first time.
+static func _drop_others() -> void:
+	var stay: Array = YardModels.PLANET_PATHS.get(planet, [])
+	for id: String in YardModels.PLANET_PATHS:
+		for path: String in YardModels.PLANET_PATHS[id]:
+			if path in stay:
+				continue
+			YardModels._files.erase(path)
+			for i: int in range(_held.size() - 1, -1, -1):
+				if _held[i].resource_path == path:
+					_held.remove_at(i)
+
+
 static func start() -> int:
+	_drop_others()
 	_paths.clear()
 	_waiting.clear()
 	_serial.clear()

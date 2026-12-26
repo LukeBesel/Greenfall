@@ -852,14 +852,11 @@ func prepare_async() -> void:
 		for fl: Array in SphereField.FLOATERS:  # the lakes' floating junk
 			if not todo.has(str(fl[1])) and not _groups.has(str(fl[1])) and AssetLib.has_model(str(fl[1])):
 				todo.append(str(fl[1]))
-		var sets: Array = [Economy.landmarks]
-		for bk: Variant in Economy.biome_sets:
-			sets.append((Economy.biome_sets[bk] as Dictionary).get("landmarks", []))
-		for lst: Variant in sets:
-			for d: Variant in (lst as Array):
-				var lid: String = str((d as Dictionary).get("id", "")) if d is Dictionary else ""
-				if lid != "" and not marks.has(lid) and AssetLib.has_model(lid):
-					marks.append(lid)
+		# This planet's wrecks only: another planet's would stay in memory unseen (8 models on Verdance).
+		for d: Variant in (sfield.landmark_defs if sfield else Economy.landmarks):
+			var lid: String = str((d as Dictionary).get("id", "")) if d is Dictionary else ""
+			if lid != "" and not marks.has(lid) and AssetLib.has_model(lid):
+				marks.append(lid)
 		# Main thread first: the models' surfaces and their materials' average colours (texture
 		# reads), so the worker below never asks the rendering server for anything.
 		var was_tracing: bool = AssetLib.tracing
